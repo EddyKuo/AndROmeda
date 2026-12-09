@@ -162,6 +162,7 @@ void load_settings(const Preferences& prefs, ClientSettings& s, const GivenFlags
     // This client's own switches.
     if (!given.contains("--no-shadows")) s.shadows = prefs.get_bool("Client.shadows", s.shadows);
     if (!given.contains("--no-map-effects")) s.map_effects = prefs.get_bool("Client.mapEffects", s.map_effects);
+    if (!given.contains("--no-weather")) s.weather = prefs.get_bool("Client.weather", s.weather); // weather-switch
     if (!given.contains("--homun-ai")) s.homun_ai = std::clamp(prefs.get_int("Client.homunAI", s.homun_ai), 0, 2);
     s.merc_ai = std::clamp(prefs.get_int("Client.mercAI", s.merc_ai), 0, 2); // verify-companions
     // ui-polish: WhisperBox.js Preferences.get('WhisperBox', {open1to1Stranger, open1to1Friend, alarm1to1}).
@@ -186,6 +187,7 @@ void store_settings(Preferences& prefs, const ClientSettings& s, const GivenFlag
     if (!given.contains("--no-fog")) prefs.set("Map.fog", s.fog ? "true" : "false");
     if (!given.contains("--no-shadows")) prefs.set("Client.shadows", s.shadows ? "true" : "false");
     if (!given.contains("--no-map-effects")) prefs.set("Client.mapEffects", s.map_effects ? "true" : "false");
+    if (!given.contains("--no-weather")) prefs.set("Client.weather", s.weather ? "true" : "false"); // weather-switch
     if (!given.contains("--homun-ai")) prefs.set("Client.homunAI", std::to_string(s.homun_ai));
     prefs.set("Client.mercAI", std::to_string(s.merc_ai)); // verify-companions
     prefs.set("WhisperBox.open1to1Stranger", s.open1to1_stranger ? "true" : "false"); // ui-polish

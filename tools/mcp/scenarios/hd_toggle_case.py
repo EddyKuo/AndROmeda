@@ -43,9 +43,9 @@ from manual_shots_case import put_back, snapshot  # noqa: E402
 
 # Walkable town cells (camera_hd_case.py MAPS).
 CELLS = {"prontera": (156, 191), "veins": (257, 219), "umbala": (130, 212)}
-# settings_window.cpp: rows 26 px from title_h (24) + 8; 「HD 材質」 is row 10
-# (2 headings and 8 rows above it), its button at x 172..280, 20 high.
-HD_BUTTON = (172 + 54, 24 + 8 + 10 * 26 + 10)
+# settings_window.cpp: rows 26 px from title_h (24) + 8; 「HD 材質」 is row 11
+# (2 headings and 9 rows above it), its button at x 172..280, 20 high.
+HD_BUTTON = (172 + 54, 24 + 8 + 11 * 26 + 10)
 SWITCH_LINE = re.compile(r"HD pack: (\S+) switched (on|off), (\d+) of (\d+) textures read again, (\d+) from the pack, "
                          r"(\d+) MiB, (\d+) ms")
 

@@ -55,6 +55,12 @@ public:
     // The map shown; a new name drops all weather (each class keeps _mapName)
     // and starts the map's own one (ScreenEffectManager.startMapflagEffect).
     void enter_map(const std::string& name, double now_ms);
+    // weather-switch (settings window 天氣): off drops every weather at once and
+    // start() refuses new ones (snow, rain, sakura, leaves, fireworks, clouds;
+    // the hd2d dust and sunbeams have their own switches). What this map
+    // asked for meanwhile is kept and starts again when it is turned on.
+    void set_enabled(bool on, double now_ms);
+    [[nodiscard]] bool enabled() const { return enabled_; }
 
     struct Frame {
         const Mat4& projection;
@@ -224,6 +230,9 @@ private:
     ambient::Dust dust_;
     ambient::Sunbeams beams_;
     bool dust_wanted_ = false, beams_wanted_ = false; // options
+    bool enabled_ = true; // weather-switch
+    std::vector<std::pair<std::string, int>> held_; // weather-switch: kind, effect asked for while off
+    void hold(std::string_view kind, int effect);
     bool dust_command_ = false, beams_command_ = false; // /weather dust|sunbeam
     float dust_level_ = 0, beams_level_ = 0;            // fade 0..1
     double ambient_last_ms_ = -1;

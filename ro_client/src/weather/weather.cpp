@@ -205,6 +205,10 @@ Weather::~Weather() {
 }
 
 bool Weather::start(std::string_view kind, int effect, double now) {
+    if (!enabled_ && kind != "Dust" && kind != "Sunbeams") { // weather-switch
+        hold(kind, effect);
+        return false;
+    }
     // *.startOrRestart: keep a running weather (bring back one fading out).
     if (kind == "Snow") {
         if (snow_) {
@@ -265,9 +269,41 @@ void Weather::stop(double now) {
     dust_command_ = beams_command_ = false; // hd2d phase 2: they fade out (options keep theirs)
 }
 
+void Weather::hold(std::string_view kind, int effect) {
+    // One per kind; Sakura keeps the latest look (EF_SAKURA or EF_MAPLE).
+    std::erase_if(held_, [&](const auto& h) { return h.first == kind; });
+    held_.emplace_back(std::string(kind), effect);
+}
+
+void Weather::set_enabled(bool on, double now) {
+    if (on == enabled_) return;
+    if (!on) {
+        // Keep what runs now, so turning it on again brings it back.
+        if (snow_ && snow_->end_ms < 0) hold("Snow", 162);                    // EF_SNOW
+        if (rain_ && rain_->end_ms < 0) hold("Rain", 161);                    // EF_RAIN
+        if (sakura_ && sakura_->end_ms < 0) hold("Sakura", sakura_->maple ? 333 : 163); // EF_MAPLE, EF_SAKURA
+        if (pokjuk_) hold("PokJuk", 297);                                     // EF_POKJUK
+        if (clouds_ && clouds_->end_ms < 0) hold("Cloud", clouds_->effect);
+        // Gone at once, as on a map change (enter_map): stop()'s fade out
+        // (fadeout_tail_ms, 25 s for the snow) is too slow for a switch.
+        // The /weather dust and sunbeams stay (not weather here).
+        snow_.reset();
+        end_rain();
+        sakura_.reset();
+        pokjuk_.reset();
+        clouds_.reset();
+        overlay_ = {};
+        enabled_ = false;
+        return;
+    }
+    enabled_ = true;
+    for (const auto& [kind, effect] : std::exchange(held_, {})) start(kind, effect, now);
+}
+
 void Weather::enter_map(const std::string& name, double now) {
     if (name == map_) return;
     map_ = name;
+    held_.clear(); // weather-switch: the old map's weather
     snow_.reset();
     end_rain();
     sakura_.reset();

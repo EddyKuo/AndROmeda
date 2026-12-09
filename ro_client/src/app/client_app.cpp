@@ -77,6 +77,7 @@ void ClientApp::init() {
     game_windows.settings.fog = options.fog;
     game_windows.settings.shadows = options.shadows;
     game_windows.settings.map_effects = options.map_effects;
+    game_windows.settings.weather = options.weather; // weather-switch
     if (options.homun_ai >= 0) game_windows.settings.homun_ai = options.homun_ai; // homun_ai.hpp
     game_windows.settings.ui_scale = ui_scale::setting(); // dpi-scale: --ui-scale or the early read
     game_windows.settings.window_opacity = ui::window_opacity(); // window-alpha: --window-opacity or the early read

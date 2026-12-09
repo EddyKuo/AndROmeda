@@ -14,7 +14,7 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
     if (drawn_ == s.version && panel.width()) return;
     drawn_ = s.version;
     constexpr int w = 300;
-    const int h = title_h + 8 + 21 * 26 + 10; // companion-menu: +2 rows (傭兵); window-alpha: +1; hd_pack: +1; hd-render: +1
+    const int h = title_h + 8 + 22 * 26 + 10; // companion-menu: +2 rows (傭兵); window-alpha: +1; hd_pack: +1; hd-render: +1; weather-switch: +1
     panel.begin(text, w, h, "設定", "Alt+O");
     int y = title_h + 8;
     const auto heading = [&](const std::string& value) {
@@ -43,6 +43,8 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
     switch_row("霧（/fog）", s.fog ? "開" : "關", s.fog, fog);
     switch_row("地面陰影", s.shadows ? "開" : "關", s.shadows, shadows);
     switch_row("地圖特效", s.map_effects ? "開" : "關", s.map_effects, map_effects);
+    // weather-switch: Weather::set_enabled (render_effects.cpp).
+    switch_row("天氣（雨、雪、櫻花等）", s.weather ? "開" : "關", s.weather, weather);
     // dpi-scale: automatic (Windows display scale) or 100% .. 200%.
     switch_row("介面縮放", ui_scale::label(s.ui_scale, ui_scale::current()), s.ui_scale != ui_scale::automatic,
                interface_scale);
@@ -89,6 +91,7 @@ void SettingsWindow::on_hot(const Hot& hot, ClientSettings& s) {
     case fog: s.fog = !s.fog; break;
     case shadows: s.shadows = !s.shadows; break;
     case map_effects: s.map_effects = !s.map_effects; break;
+    case weather: s.weather = !s.weather; break; // weather-switch
     case homun_ai: s.homun_ai = (std::clamp(s.homun_ai, 0, 2) + 1) % 3; break;
     case merc_ai: s.merc_ai = (std::clamp(s.merc_ai, 0, 2) + 1) % 3; break;
     case whisper_stranger: s.open1to1_stranger = !s.open1to1_stranger; break; // ui-polish

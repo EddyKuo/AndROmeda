@@ -21,8 +21,13 @@ std::optional<std::string> WeatherExtra::command(const std::string& line, Weathe
     case WeatherCommand::Action::stop: weather.stop(now); break; // each class's stop(): fade out
     default: break;
     }
-    if (trace) std::cerr << "/weather: " << parsed->reply << '\n';
-    return parsed->reply;
+    // weather-switch: Weather::start keeps it until the switch is on again.
+    auto reply = parsed->reply;
+    if (parsed->action == WeatherCommand::Action::start && parsed->effect != 0 && !weather.enabled()) {
+        reply += "（天氣在設定視窗 Alt+O 裡關著，打開後才會出現）";
+    }
+    if (trace) std::cerr << "/weather: " << reply << '\n';
+    return reply;
 }
 
 void WeatherExtra::before_draw(MapRenderer& renderer, const std::string& map, bool night, double now, bool trace) {

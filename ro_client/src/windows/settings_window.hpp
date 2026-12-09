@@ -31,6 +31,9 @@ struct ClientSettings {
     bool hd_textures = false;
     // hd-render: supersampling, percent per axis (supersample_plan.hpp; 100 off).
     int render_scale = 100;
+    // weather-switch: snow, rain, sakura, leaves, fireworks and clouds
+    // (Weather::set_enabled); off keeps what the map asks for until it is on.
+    bool weather = true;
     unsigned version = 0; // bumped on every change
 };
 
@@ -42,7 +45,7 @@ class SettingsWindow {
 public:
     enum Action { bgm_toggle = 1, bgm_down, bgm_up, sound_toggle, sound_down, sound_up, aura, fog, shadows,
                   map_effects, shortcuts, homun_ai, merc_ai, whisper_stranger, whisper_friend, whisper_alarm, interface_scale,
-                  window_alpha, hd_textures, render_scale };
+                  window_alpha, hd_textures, render_scale, weather };
     ui::Panel panel;
     SettingsWindow() { panel.place = {false, 420, 160}; }
 

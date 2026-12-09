@@ -42,7 +42,7 @@ void usage() {
                  "                 [--shop-test buy|sell:ITEM_ID:AMOUNT] [--storage-test ITEM_ID]\n"
                  "                 [--map-time MS] [--chrome-time SECONDS] [--no-fog] [--no-shadows] [--occluder-fade off|dither|alpha]\n"
                  "                 [--effect-test ID [--effect-shot-ms MS] [--effect-cast-ms MS]] [--aura 0|1|2]\n"
-                 "                 [--effect-test ID [--effect-cell X,Y]] [--no-map-effects] [--homun-ai 0|1|2]\n"
+                 "                 [--effect-test ID [--effect-cell X,Y]] [--no-map-effects] [--no-weather] [--homun-ai 0|1|2]\n"
                  "                 [--effect-sweep LIST [--effect-sweep-dir DIR] [--effect-sweep-ms 100,300,600,1000]\n"
                  "                  [--effect-sweep-settle-ms 4000]]\n"
                  "                 [--blur-test 1|3|4|5] [--status-test EFST[,EFST...]] [--lock-on-test]\n"
@@ -140,6 +140,10 @@ std::optional<Options> parse(int argc, char** argv) {
         if (arg == "--render-scale") {
             options.render_scale = supersample::parse(value());
             if (!options.render_scale) throw std::invalid_argument("--render-scale: 1, 1.5, 2 or 3");
+            continue;
+        }
+        if (arg == "--no-weather") { // weather-switch
+            options.weather = false;
             continue;
         }
         if (arg == "--render-scale-msaa") {

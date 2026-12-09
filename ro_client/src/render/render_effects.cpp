@@ -147,6 +147,7 @@ void ClientApp::render_effects() {
             effect_events.push_back(EffectEvent{id, online ? online->self() : 0u});
             if (!online) effect_events.back().spot = std::array<float, 2>{float(hero.x), float(hero.z)};
         }
+        weather.set_enabled(game_windows.settings.weather, now); // weather-switch: before the map's own weather
         weather.enter_map(world.name, now); // before this map's weather events
         screen_effects.enter_map(world.name);
         take_procedural_statuses(effect_events, now); // fx-rest: statuses on and off

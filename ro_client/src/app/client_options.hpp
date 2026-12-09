@@ -138,6 +138,7 @@ struct Options {
     // prints GPU times (gpu_timer.hpp).
     std::vector<std::string> graphics;
     bool gpu_timing = false;
+    bool weather = true; // weather-switch: --no-weather (settings window 天氣)
     // hd2d phase 2: --post-bench N, once 5 s after the first map is in: the
     // post-process passes N times in a row, GPU ms per run (gpu_timer.hpp measure).
     int post_bench = 0;

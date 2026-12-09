@@ -89,16 +89,23 @@ void ClientApp::run_control() {
             // settings window's switch for tests (the window is online
             // only). Applied with the window's changes in update_session();
             // read the result from state hd_textures on a later frame.
-            const auto& value = pending->request["hd_textures"];
-            if (!value.is_bool()) {
-                pending->fail("bad_input", "settings takes hd_textures: true or false");
+            // weather-switch: also "weather":true|false (state weather).
+            const auto& hd = pending->request["hd_textures"];
+            const auto& weather_on = pending->request["weather"];
+            if ((!hd.is_bool() && !weather_on.is_bool()) || (!hd.is_null() && !hd.is_bool()) ||
+                (!weather_on.is_null() && !weather_on.is_bool())) {
+                pending->fail("bad_input", "settings takes hd_textures and/or weather: true or false");
             } else {
                 auto& s = game_windows.settings;
-                if (s.hd_textures != value.as_bool()) {
-                    s.hd_textures = value.as_bool();
+                if (hd.is_bool() && s.hd_textures != hd.as_bool()) {
+                    s.hd_textures = hd.as_bool();
                     ++s.version;
                 }
-                pending->answer(Json(Json::Object{{"hd_textures", s.hd_textures}}));
+                if (weather_on.is_bool() && s.weather != weather_on.as_bool()) {
+                    s.weather = weather_on.as_bool();
+                    ++s.version;
+                }
+                pending->answer(Json(Json::Object{{"hd_textures", s.hd_textures}, {"weather", s.weather}}));
             }
         } else if (cmd == "screenshot") {
             control_shots.push_back(std::move(pending)); // read in present()
@@ -402,6 +409,10 @@ Json ClientApp::control_state(const Json& request) {
             j.set("buttons", buttons);
             out.set("memorial", j);
         }
+    }
+    if (want("weather")) { // weather-switch: the setting and the weather drawn (Weather::describe)
+        out.set("weather", Json(Json::Object{{"enabled", game_windows.settings.weather},
+                                             {"active", weather.describe()}}));
     }
     if (want("hd_textures")) {
         // hd_pack.hpp: the setting, the packs found, and whether the current
