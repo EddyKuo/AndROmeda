@@ -46,6 +46,6 @@
 | 12/04–12/05 `64a8fdc` → `c356a46` | 地圖顯示 NPC 與怪物，加入戰鬥、坐下與站起、拾取物品。 | [最初線上審查](../archive/issues/code-review-2026-12-05.md) |
 | 12/06 `868e283` → `34d022e` → `09910db` → `b78711c` | 合併線上系統，建立全專案程式碼審查，納入 3 個新參考 repo，再合併客戶端修正。 | [系統表](../project/17-client-systems.md) · [程式碼審查](../development/issues/README.md) · [早期重構評估](../archive/15-codebase-refactor-review.md) |
 | 12/06–12/07 `137514c` → `076f789` | 技能流程、特效和掃描三線整合後合併至本機 `main`。全技能與音效實機驗證仍待完成。 | [功能索引](../development/ro-client-features/README.md) · [測試紀錄](../archive/18-skill-testing-and-docs-master.md) · [分支狀態](../project/16-branch-status.md) |
-| 12/07 `56e97d1` → `af21557` | AGY 將 48 份過程文件封存，補客戶端比較與接手資料，之後建立缺口總表。 | [歸檔索引](../archive/README.md) · [接手手冊](../development/19-claude-skill-handoff.md) · [缺口總表](../development/20-project-gap-and-bug-master.md) |
+| 12/07 `56e97d1` → `af21557` | AGY 將 48 份過程文件封存，補客戶端比較與接手資料，之後建立缺口總表。 | [歸檔索引](../archive/README.md) · [接手手冊](../development/19-skill-handoff.md) · [缺口總表](../development/20-project-gap-and-bug-master.md) |
 
 目前測試證據、各模組審查範圍與可驗收的下一步見 [21 文件與程式碼核對](../development/21-history-and-code-audit.md)。

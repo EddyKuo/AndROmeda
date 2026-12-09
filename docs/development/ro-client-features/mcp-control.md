@@ -16,7 +16,7 @@ build/ro_client/Release/ro_client.exe --online --user skilltest1 --password test
 - `--control-mode`：`input`（預設）四項工具都能用；`observe` 拒絕 `input`，只能看。
 - `--event-log FILE`：每筆事件另外附加一行 JSON 到 FILE。`--skill-sweep` 沒指定時會自動寫到 `OUT/events.jsonl`（見 §4）。
 
-MCP host 的設定範例（Claude Code 的 `.mcp.json`）：
+MCP host 的設定範例（以 `.mcp.json` 為例）：
 
 ```json
 { "mcpServers": { "ro-client": {
@@ -143,5 +143,5 @@ MCP host 的設定範例（Claude Code 的 `.mcp.json`）：
 - 使用者回報的無聲技能還沒有具體 ID。拿到後用 `skill_case.py --skills` 跑，結果記在這裡。
 - 伺服器拒絕、取消詠唱、兩個角色同時放同一招這幾種歸因情境還沒實測。地面單位、缺素材、延遲效果的實機案例也還沒跑。
 - `--skill-sweep` 寫 `events.jsonl` 的部分只編譯過，還沒在掃描中實跑（規則是不整批重測，等下次補測時一起看）。
-- 沒有和 Claude Code 等實際 MCP host 對接過，目前只用腳本模擬 host。
+- 沒有和實際的 MCP host 對接過，目前只用腳本模擬 host。
 - Unix socket、三種輸入（真實／`--ui-test`／控制命令）的視窗與焦點對照、像素比對還沒做。MCP-11 到 MCP-20 都在後續清單。

@@ -57,7 +57,7 @@ rathena 本身有多語系功能，但 `LANG_ENABLE` 是編譯期開關（`upstr
 
 ## 4. 翻譯流程
 
-用 Claude Code 的 Workflow 跑多個 agent，翻譯用 Sonnet，審查用 Opus。
+用多個 AI agent 並行，翻譯用 Sonnet，審查用 Opus。
 
 ### 4.1 第一輪 workflow（37 個 agent）
 

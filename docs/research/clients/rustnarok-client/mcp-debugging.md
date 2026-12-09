@@ -34,5 +34,5 @@ LLM 呼叫 MCP 工具。獨立的 `rustnarok-client-mcp` 程序透過 stdio 接�
 交付順序、程式入口與驗收條件見 [22 C++ 客戶端 MCP 除錯實作清單](../../../development/22-client-mcp-implementation-checklist.md)。
 
 1. 保留 C++20 客戶端與現有 `--ui-test`、`--effect-sweep`、`--skill-sweep`。先把可重用的狀態查詢、截圖、指定事件及單次施法接到本機測試介面。沿用 SDL 的輸入與主執行緒處理，讓 LLM 查到的狀態和玩家實際操作一致。 [現行測試參數](../../../../ro_client/src/app/client_options.cpp#L40)
-2. 針對使用者已回報的技能與地形問題，各保留一份可重跑證據。技能記錄動作 ID、伺服器結果、效果 cue、畫面及找檔／解碼／混音／音訊輸出。地形記錄固定場景的 PNG 差異。用簡單的場景腳本執行同一批步驟，再用 MCP 讓 LLM 追查失敗。上游的 `visual.py` 直接用 socket 跑情境與截圖，可供固定回歸參考。 [上游場景工具](../../../../upstream/rustnarok-client/.claude/skills/rustnarok-dev/visual.py) · [本地驗收清單](../../client-research/09-client-gap-review.md)
+2. 針對使用者已回報的技能與地形問題，各保留一份可重跑證據。技能記錄動作 ID、伺服器結果、效果 cue、畫面及找檔／解碼／混音／音訊輸出。地形記錄固定場景的 PNG 差異。用簡單的場景腳本執行同一批步驟，再用 MCP 讓 LLM 追查失敗。上游的 `visual.py` 直接用 socket 跑情境與截圖，可供固定回歸參考。 [本地驗收清單](../../client-research/09-client-gap-review.md)
 3. 若加入 MCP，啟動前固定測試模式與帳號，明確拒絕未註冊工具，所有內層命令同樣檢查權限，並用本地白名單決定可讀狀態與可用操作。上游 MCP 對無分級的工具名稱仍轉送，socket 檢查主要擋測試級操作，`launch` 也可在啟動時選模式。這套分級適合作為開發者使用設定。 [MCP 呼叫](../../../../upstream/rustnarok-client/src/bin/rustnarok-client-mcp.rs#L202) · [socket 分級](../../../../upstream/rustnarok-client/src/control.rs#L433)

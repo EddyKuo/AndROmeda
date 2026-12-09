@@ -17,7 +17,7 @@ stage reached per skill), events.jsonl, *.png, client.log.
       --cwd . --out <tmp>/coldbolt --user skilltest1 --password tester \
       --char-id 150008 --packet-lengths upstream/roBrowserLegacy/src/Network/Packets/packets2025_len_main.js
 
-Only the test accounts in .claude/skills/ro-live-test may be used. The
+Use test accounts only (skilltest1..9, skillally). The
 character must be offline (the hotkey row is read at login).
 """
 import argparse

@@ -1,7 +1,7 @@
 # `ro_client` 功能索引
 
 本目錄現在只保留**現行活躍的覆蓋率盤點與全技能測試文件**；其餘 40 份已合併結案的單輪功能開發日誌已歸檔至 [../archive/ro-client-features/](../../archive/ro-client-features/)。
-常用操作見 [工具使用說明](../../guides/12-tools-usage.md)，最新專案全貌與後續技能測試計畫見 [18-skill-testing-and-docs-master.md](../../archive/18-skill-testing-and-docs-master.md) 與 [19-claude-skill-handoff.md](../19-claude-skill-handoff.md)。
+常用操作見 [工具使用說明](../../guides/12-tools-usage.md)，最新專案全貌與後續技能測試計畫見 [18-skill-testing-and-docs-master.md](../../archive/18-skill-testing-and-docs-master.md) 與 [19-skill-handoff.md](../19-skill-handoff.md)。
 
 ## 現行活躍文件
 

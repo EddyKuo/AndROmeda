@@ -4,7 +4,7 @@
 
 ## 2026-12-07 技能整合快照
 
-下表保留上一輪核對當時的分支狀態。 [18 技能測試與文件盤點](../archive/18-skill-testing-and-docs-master.md) · [19 接手手冊](../development/19-claude-skill-handoff.md)
+下表保留上一輪核對當時的分支狀態。 [18 技能測試與文件盤點](../archive/18-skill-testing-and-docs-master.md) · [19 接手手冊](../development/19-skill-handoff.md)
 
 | 分支 | 狀態 |
 | --- | --- |

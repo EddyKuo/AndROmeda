@@ -1,7 +1,7 @@
-# Claude 接手實作手冊：全技能補齊、音效診斷與跨 Repo 參考指南
+# 接手實作手冊：全技能補齊、音效診斷與跨 Repo 參考指南
 
 > 建立日期：2026-12-07｜適用分支：**`feature/ro-client-skill-complete`**（已自合併完 `feature/ro-client-skills` 的最新 `main` 切出）
-> 給接手寫程式的 Claude Code：本文件整理了**你先前尚未閱讀過的新上游 client 研究**（`rustnarok-client`、`korangar`）、**已完成的技能修復與截圖掃描現況**，以及**依序執行的寫碼與測試清單**。
+> 給接手寫程式的人：本文件整理了**你先前尚未閱讀過的新上游 client 研究**（`rustnarok-client`、`korangar`）、**已完成的技能修復與截圖掃描現況**，以及**依序執行的寫碼與測試清單**。
 > **重要補充**：針對目前 `assets/skill-test/full/` 實測暴露的 **24 個具體 Bug（B1–B24）與修法**，以及**全專案對比開源 Repo 的 12 大功能缺口（G1–G12）與 6 批執行順序（Batch 1 → Batch 6）**，請務必先看 **[20-project-gap-and-bug-master.md](20-project-gap-and-bug-master.md)**，先修完 B1–B24 再重跑全職業掃描！
 
 掃描分類已重現的問題及整合基準見 [本輪證據核對](21-history-and-code-audit.md) 與 [跨客戶端實作差距](../research/client-research/09-client-gap-review.md)。先釐清分類，再使用「成功但無效果」的清單排定補做順序。
@@ -57,7 +57,7 @@
 
 ---
 
-## 三、給 Claude 的分階段寫碼與測試清單（請依序執行）
+## 三、分階段寫碼與測試清單（請依序執行）
 
 ### P0：驗證基線並跑完 79 職全技能掃描
 1. 確認目標分支、commit 與建置選項，建置 Release，跑 `ctest --test-dir build -C Release --output-on-failure`，記下該 build 測試數，並檢查 `--list-modules`／`--list-handlers`。12/07 現有 Windows Release 基準為 40/40。

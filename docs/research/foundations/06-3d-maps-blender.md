@@ -1,14 +1,14 @@
-# Claude + Blender 做 3D 地圖
+# 用 AI 代理＋Blender 做 3D 地圖
 
 > 紀錄日期：2026-05（配合 Blender Lab MCP 推出後評估）
 
 結論：做 RO 風格的原創地圖可行；1:1 還原 RO 地圖屬衍生著作，不可行。若要沿用 SFML，採「Blender 預渲染背景」方案。
 
-## Claude ↔ Blender 連接
+## AI 代理 ↔ Blender 連接
 
-- 官方：Blender Lab MCP server，2026-04-28 隨 Anthropic 九個創作類 connector 推出；需 Blender 5.1+。
-- 社群：blender-mcp / mcp-for-blender，`claude mcp add blender uvx mcp-for-blender`。
-- 或不接 MCP：Claude 寫 `bpy` 腳本，以 Blender headless 模式執行。
+- 官方：Blender Lab MCP server，2026-04-28 推出；需 Blender 5.1+。
+- 社群：blender-mcp / mcp-for-blender。
+- 或不接 MCP：AI 代理寫 `bpy` 腳本，以 Blender headless 模式執行。
 
 | 擅長（腳本化／程序化） | 不擅長（美術判斷） |
 | --- | --- |

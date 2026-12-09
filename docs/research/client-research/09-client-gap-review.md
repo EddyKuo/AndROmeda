@@ -1,6 +1,6 @@
 # 跨客戶端實作差距與接手清單
 
-2026-12-07。比對本專案 `feature/ro-client-skill-complete @ 56e97d1` 的接手基準，客戶端程式與 `main @ 076f789` 相同。涵蓋登入／連線、資源、地圖、角色、技能、音訊、UI、遊戲系統及測試／發佈。其他 repo 指本工作區已固定版本的 RO 客戶端與相關工具。這是系統層級的原始碼比較，檢查各差異的入口與執行路徑。未逐行審計全部上游，也未跑上游客戶端或線上矩陣；本機既有 Windows Release **40/40 CTest 通過**，另以合成輸入跑了掃描分類函式。 [版本基準](../repos.md) · [已完成系統](../../project/17-client-systems.md) · [技能實作手冊](../../development/19-claude-skill-handoff.md)
+2026-12-07。比對本專案 `feature/ro-client-skill-complete @ 56e97d1` 的接手基準，客戶端程式與 `main @ 076f789` 相同。涵蓋登入／連線、資源、地圖、角色、技能、音訊、UI、遊戲系統及測試／發佈。其他 repo 指本工作區已固定版本的 RO 客戶端與相關工具。這是系統層級的原始碼比較，檢查各差異的入口與執行路徑。未逐行審計全部上游，也未跑上游客戶端或線上矩陣；本機既有 Windows Release **40/40 CTest 通過**，另以合成輸入跑了掃描分類函式。 [版本基準](../repos.md) · [已完成系統](../../project/17-client-systems.md) · [技能實作手冊](../../development/19-skill-handoff.md)
 
 ## 參考對象與可直接借鏡的部分
 
@@ -12,7 +12,7 @@
 | **open-midgard `b750963`** | 同語言的參考。有 GR2 讀取、姿態及實資源回歸檢查，也有獨立的環境音觸發幾何測試，適合借鏡驗收案例。 | 目標為 2008-09-10 Sakexe，封包不可直接套到 `20260219`。GPL-3.0，只對照行為與測試設計。 [版本](../../../upstream/open-midgard/PACKET_VERSION_ALIGNMENT.md) · [GR2 回歸](../../../upstream/open-midgard/tools/tests/check_gr2_monsters.py) · [環境音測試](../../../upstream/open-midgard/tools/tests/AmbientSoundTests.cpp) |
 | **WARP `9b1173e`、OpenKore `da7c87d`** | WARP 的版本化相容性與設定筆記有助核對官方客戶端行為。OpenKore 的逐服封包表與無畫面測試概念有助整理版本資料。 | 分別是修補工具與無畫面客戶端，應按各自用途比較。伺服器規則和欄位以本機 rAthena 對應建置為準。 [WARP](../clients/WARP/client-facing-notes.md) · [OpenKore](../bots/openkore/client-facing-notes.md) · [版本矩陣](../../project/version-matrix.md) |
 
-## Claude 接手順序
+## 接手順序
 
 每項先更新現況證據，再交付最小修正和表中的驗收案例。`缺少` 指現有路徑缺對應行為，`部分` 指已有元件仍缺接線或資料，`待驗證` 指已接上但還缺可重跑證據。優先順序按目前使用者回報與實作依賴排列。
 

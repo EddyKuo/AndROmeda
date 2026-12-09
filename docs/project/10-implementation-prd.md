@@ -61,7 +61,7 @@ git clone https://huggingface.co/datasets/EXPM02/CasualRO_FullClient_20211103_ch
 
 ## 3. 專案目錄結構與建置規格（Monorepo & CMake）
 
-依 [CLAUDE.md](../../CLAUDE.md)，單一 CMake 專案位於本 repo 根目錄。下圖包含已建立的目錄和後續規劃。
+單一 CMake 專案位於本 repo 根目錄。下圖包含已建立的目錄和後續規劃。
 
 ```
 ro-research/

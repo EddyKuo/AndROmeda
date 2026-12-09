@@ -6,7 +6,7 @@
 
 - `806e405` 開始保留設計與參考程式的可追溯紀錄。前期個人研究以回顧呈現，台服改版附同期資料，後續實作節點附 commit。要判斷哪篇文件反映目前行為，可先查 [時間軸](../history/00-ro-community-history-and-journey.md) 和 [主索引](../README.md)。
 - `56e97d1` 將 40 份功能日誌、6 份分冊審查和編號 14、15 兩份文件原文搬入封存。這次按 Git 的搬移清單修了 1,306 個相對路徑，涵蓋檔案搬移前後的引用、GM 指令對 rAthena 的原始碼參考及舊 issue 引用。功能運作以現行覆蓋清單為入口，歷史測試情境仍能回查原文。 [功能索引](ro-client-features/README.md) · [歷史歸檔](../archive/README.md)
-- AGY 的合併前盤點保留當時的數據和交付快照。四條技能分支均已合入本機 `main`，目前四個 worktree 仍登記。後續接手用現行分支資訊與本輪複核，原始承諾和測試計畫可回溯。 [分支狀態](../project/16-branch-status.md) · [AGY 盤點](../archive/18-skill-testing-and-docs-master.md) · [Claude 接手](19-claude-skill-handoff.md)
+- AGY 的合併前盤點保留當時的數據和交付快照。四條技能分支均已合入本機 `main`，目前四個 worktree 仍登記。後續接手用現行分支資訊與本輪複核，原始承諾和測試計畫可回溯。 [分支狀態](../project/16-branch-status.md) · [AGY 盤點](../archive/18-skill-testing-and-docs-master.md) · [接手手冊](19-skill-handoff.md)
 
 ## 自研程式碼核對與驗收
 

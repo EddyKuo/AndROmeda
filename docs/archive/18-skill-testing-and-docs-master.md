@@ -30,7 +30,7 @@
 
 ---
 
-## 第二章：現況總結 — Worktree 技能分支與 Claude 截圖實測成果
+## 第二章：現況總結 — Worktree 技能分支與截圖實測成果
 
 ### 2.1 四條技能分支的交付快照
 
@@ -59,7 +59,7 @@
 | `empty` / `drawn_partly` | **5** | 3 個空定義（`450`、`517`、`white_pulse`）＋2 個部分繪製 |
 | `not_drawn` | **0** | **渲染器層面已無不明原因畫不出來的特效** |
 
-### 2.3 Claude 線上全職業技能截圖實測結果（`assets/skill-test/`）
+### 2.3 線上全職業技能截圖實測結果（`assets/skill-test/`）
 
 `assets/skill-test/` 下保存了多批截圖與紀錄（`skill-flow/` 代表職業實測、`skill-fx/` 修前修後對照、`skill-sweep/` 5 職試跑 67 張圖，以及主實測 **`assets/skill-test/full/`**）：
 

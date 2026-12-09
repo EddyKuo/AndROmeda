@@ -40,7 +40,7 @@
 
 ## 這次同步調整與驗證
 
-- [README](../../README.md) 指向分類入口。[CLAUDE.md](../../CLAUDE.md)、[AGENT.md](../../AGENT.md) 和 [AGENTS.md](../../AGENTS.md) 說明路徑和工作準則。專案內的 Claude skills 也更新了常用文件與指令路徑。
+- [README](../../README.md) 指向分類入口。工作準則和專案內的開發工具設定也更新了常用文件與指令路徑。
 - Docker context、初始 SQL bind mount、封包表自動搜尋以及技能掃描與基線工具預設路徑已跟著搬移。封包搜尋仍可讀舊版工作區的根目錄結構。未改遊戲流程。 [Docker](../../server/docker-compose.yml) · [封包表搜尋](../../ro_core/src/net.cpp#L214) · [技能掃描](../../tools/testing/skill_sweep.py)
 - 核對了九個子模組的 commit 及狀態。196 份 Markdown 都能從文件索引找到，掃描未發現失效的相對連結或標題錨點。Windows Release 重建協定測試後，既有測試目錄 58 項全數通過。`ro_connect_test` 在連線前成功自動載入新位置的封包表，Python 工具的預設路徑也已核對。Docker Compose 設定解析通過，build context、Dockerfile 與初始化 SQL 的路徑已確認。這次未啟動或重啟 Docker 測試服。
 - 程式碼圖索引需要用根工作區重建才會採用新的 `upstream/` 路徑。本次未重建該索引。

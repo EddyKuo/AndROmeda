@@ -1,14 +1,14 @@
-# 全專案盤點、技能測試管線除錯與剩餘實作總表（Claude 實作指引）
+# 全專案盤點、技能測試管線除錯與剩餘實作總表（實作指引）
 
 > 盤點日期：2026-12-07｜基準分支：`feature/ro-client-skill-complete`（已含 `main` 合併之 `feature/ro-client-skills`）
 > 本文件整合全專案程式碼（`ro_core`、`ro_client`、`ro_studio`、`tools`、69.6k LOC C++20＋3.9k LOC Python）、全 `./docs`（審查／覆蓋率／功能文件）、`assets/skill-test/full/` 實測紀錄，以及 5 個上游開源參考 repo（`rustnarok-client`、`korangar`、`roBrowserLegacy`、`rathena`、`open-midgard`）。
-> **定位**：這份文件專為 Claude 接手寫程式設計，分為 **(一) 技能測試管線 24 個具體 Bug 與修法**、**(二) Code Review 缺口（Critical／High 已修）**、**(三) 對比開源 Repo 尚未實作的功能清單**、**(四) 建議執行批次順序（Batch 1 → Batch 6）**。
+> **定位**：這份文件給接手寫程式的人用，分為 **(一) 技能測試管線 24 個具體 Bug 與修法**、**(二) Code Review 缺口（Critical／High 已修）**、**(三) 對比開源 Repo 尚未實作的功能清單**、**(四) 建議執行批次順序（Batch 1 → Batch 6）**。
 
 ---
 
 ## 一、`assets/skill-test/full/` 實測鑑識與技能管線 24 個具體錯誤＋修法
 
-> Claude 目前跑出的 `assets/skill-test/full/` 紀錄（最後更新 `2026-12-07 00:02`）已揭露多個程式與工具 bug；**請先修完本節錯誤，再重跑全職業掃描**，否則會重複浪費時間並覆蓋結果。
+> 目前跑出的 `assets/skill-test/full/` 紀錄（最後更新 `2026-12-07 00:02`）已揭露多個程式與工具 bug；**請先修完本節錯誤，再重跑全職業掃描**，否則會重複浪費時間並覆蓋結果。
 
 ### 1.1 為什麼 `full/` 的數據看起來殘缺？（現場還原）
 1. **`results.tsv` 只剩 28 列（只有 Sorcerer `4067`）**：`client.log` 顯示 Run 1（`L2–L7644`）其實跑完了 73 個男／通用職業（934 技）；但 Run 2（`L7646–L7765`）單跑 `--sweep-jobs 4067` 時，`tools/testing/skill_sweep.py:198-226, 372` 的 `report()` 把整份 `results.tsv` 覆寫成只有 Sorcerer；接著 Run 3（`L7767–L9479`）跑 `--redo`，先用 `drop_rows()`（`skill_sweep.py:288-312`）**破壞性刪除**了 `raw.tsv` 內的重測列，又在 `Meister 4253`（`MT_AXE_STOMP`）中斷，導致 `report()` 沒跑到且 `4253..4308` 的紀錄被刪光。
@@ -132,7 +132,7 @@ Medium 中，`char_select.cpp` 沒等分頁收完（C2）已修 `69fea0f`。其�
 
 ---
 
-## 四、建議 Claude 執行順序（Batch 1 → Batch 6）
+## 四、建議執行順序（Batch 1 → Batch 6）
 
 > **原則**：先修會讓測試失真的 bug，再補資料與高風險底層缺陷，最後再做新功能擴充。每一批做完都跑 `ctest --test-dir build -C Release --output-on-failure` 並確認 9 個唯讀上游子目錄乾淨。
 
