@@ -3,8 +3,8 @@
 
 Online with skilltest2 / SkillTest2 (char_id 150009) by default; the
 character must be offline. It gives itself a Red Potion stack and a Cotton
-Shirt (@item), opens the bag (Alt+E), rests the mouse on each and takes a
-shot, puts the shirt on (double-click), opens the equipment window (Alt+Q)
+Shirt and a costume whose description holds a <NAVI> link (@item), opens the bag (Alt+E), rests the mouse on each and takes a
+shot (the costume also with its item information window, right click), puts the shirt on (double-click), opens the equipment window (Alt+Q)
 and rests the mouse on the shirt's row (state windows.equip, the worn rows).
 The shots are Gravity's art: they stay in OUT, out of git. Afterwards
 (offline) every row of the character's tables this can touch is put back and
@@ -25,6 +25,7 @@ import manual_shots_case as m  # noqa: E402  (snapshot, put_back, Run, sql)
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 POTION, SHIRT = 501, 2301  # Red Potion, Cotton Shirt (rathena item_db)
+NAVI_ITEM = 20988  # a costume whose twRO description has a <NAVI> link (ui_partials.tsv)
 
 
 def rest_on(r, x, y, name):
@@ -72,7 +73,8 @@ def main():
         time.sleep(3)
         r = m.Run(client, out, log_path, report)
         r.say(f"@item {POTION} 3", 0.5)
-        r.say(f"@item {SHIRT} 1", 1.0)
+        r.say(f"@item {SHIRT} 1", 0.5)
+        r.say(f"@item {NAVI_ITEM} 1", 1.0)
         r.key("E", ["alt"], 1.0)
 
         slots = r.state("windows").get("bag", {}).get("slots", [])  # the first tab (items)
@@ -87,6 +89,13 @@ def main():
             r.click(bag_frame[0] + bag_frame[2] * 0.37, bag_frame[1] + 34, pause=0.8)
         shirt = next((s for s in r.state("windows").get("bag", {}).get("slots", []) if s["item_id"] == SHIRT), None)
         checks["shirt in the bag"] = shirt is not None
+        navi = next((s for s in r.state("windows").get("bag", {}).get("slots", []) if s["item_id"] == NAVI_ITEM), None)
+        checks["NAVI item in the bag"] = navi is not None
+        if navi:
+            rest_on(r, navi["x"], navi["y"], "bag_navi")  # the link's label, no <NAVI> / <INFO>
+            r.click(navi["x"], navi["y"], pause=1.0, button="right")  # the item information window
+            r.shot("iteminfo_navi.png")
+            r.key("Escape", None, 0.6)
         if shirt:
             rest_on(r, shirt["x"], shirt["y"], "bag_shirt")
             r.click(shirt["x"], shirt["y"], pause=1.5, clicks=2)  # put it on

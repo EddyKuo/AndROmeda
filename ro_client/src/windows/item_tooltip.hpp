@@ -24,7 +24,14 @@ struct Item {
     bool in_equip_window = false; // the equipment window: "double-click to take off"
 };
 
-// Description lines with the ^RRGGBB colour codes removed, trailing blank
+// The link markup of iteminfo descriptions taken out, the label kept:
+// <NAVI>[name]<INFO>map,x,y,...</INFO></NAVI> -> "[name]", and the same for
+// URL, ITEM, ITEMLINK and TIPBOX (the forms npc_markup.hpp reads in NPC
+// text); also <b>, <i>, <font ...>. ^RRGGBB codes stay. Any other text in
+// angle brackets is kept ("<Alt + S>").
+[[nodiscard]] std::string strip_links(const std::string& line);
+
+// Description lines with links (strip_links) and the ^RRGGBB colour codes removed, trailing blank
 // lines dropped; at most max_lines lines (the last one then says the rest
 // is in the item information window).
 [[nodiscard]] std::vector<std::string> description_lines(const std::string& description, std::size_t max_lines);

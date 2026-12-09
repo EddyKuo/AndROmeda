@@ -23,6 +23,18 @@ int main() {
     const auto sep = description_lines("Heals.\n_\nWeight: 7", 0);
     require(sep.size() == 3 && sep[1].empty() && sep[2] == "Weight: 7", "the _ separator is a blank row");
 
+    // iteminfo links (ui_partials.tsv): the label stays, the target goes.
+    require(strip_links("<NAVI>^4D4DFF[可至綿綿島附魔]^000000<INFO>mal_in01,19,110,0,100,0,0</INFO></NAVI>") ==
+                "^4D4DFF[可至綿綿島附魔]^000000",
+            "NAVI keeps the coloured label");
+    require(strip_links("見<URL>[強化石箱子]<INFO>http://x/y</INFO></URL>。") == "見[強化石箱子]。", "URL");
+    require(strip_links("<navi>a<info>m,1,2</info></navi>b") == "ab", "lower-case tags");
+    require(strip_links("按 <Alt + S> 開啟") == "按 <Alt + S> 開啟", "other angle brackets are text");
+    require(strip_links("<b>粗</b><font color=FF0000>紅</font>") == "粗紅", "b and font");
+    require(strip_links("a < b") == "a < b", "a lone <");
+    const auto navi = description_lines("說明\n<NAVI>^4D4DFF[前往]^000000<INFO>prontera,1,2</INFO></NAVI>", 0);
+    require(navi.size() == 2 && navi[1] == "[前往]", "tooltip line without tags or colours");
+
     const auto cut = description_lines("1\n2\n3\n4\n5", 3);
     require(cut.size() == 3 && cut[0] == "1" && cut[1] == "2" && cut[2] == more_note, "cut to 3 with the note");
     require(description_lines("", 5).empty(), "no description, no lines");

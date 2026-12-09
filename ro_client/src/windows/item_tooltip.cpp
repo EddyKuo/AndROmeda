@@ -29,6 +29,11 @@ std::string strip_colours(const std::string& line) {
     return out;
 }
 
+std::string upper(std::string s) {
+    for (auto& c : s) c = char(std::toupper(static_cast<unsigned char>(c)));
+    return s;
+}
+
 bool blank(const std::string& s) {
     for (const char c : s) {
         if (!std::isspace(static_cast<unsigned char>(c))) return false;
@@ -38,13 +43,50 @@ bool blank(const std::string& s) {
 
 } // namespace
 
+std::string strip_links(const std::string& line) {
+    static constexpr const char* tags[]{"NAVI", "URL", "ITEM", "ITEMLINK", "TIPBOX", "B", "I", "FONT"};
+    std::string out;
+    out.reserve(line.size());
+    for (std::size_t i = 0; i < line.size();) {
+        if (line[i] != '<') {
+            out += line[i++];
+            continue;
+        }
+        const auto close = line.find('>', i);
+        if (close == std::string::npos) {
+            out.append(line, i, std::string::npos);
+            break;
+        }
+        // The tag's name: after "<" or "</", up to a space or ">".
+        std::size_t at = i + 1 + (i + 1 < line.size() && line[i + 1] == '/');
+        std::size_t end = at;
+        while (end < close && line[end] != ' ' && line[end] != '=') ++end;
+        const auto name = upper(line.substr(at, end - at));
+        if (name == "INFO" && line[i + 1] != '/') {
+            // <INFO>map,x,y...</INFO>: the link target, not shown.
+            const auto stop = upper(line).find("</INFO>", close);
+            i = stop == std::string::npos ? line.size() : stop + 7;
+            continue;
+        }
+        bool known = name == "INFO";
+        for (const char* tag : tags) known = known || name == tag;
+        if (known) {
+            i = close + 1;
+            continue;
+        }
+        out.append(line, i, close + 1 - i); // "<Alt + S>": text
+        i = close + 1;
+    }
+    return out;
+}
+
 std::vector<std::string> description_lines(const std::string& description, std::size_t max_lines) {
     std::vector<std::string> lines;
     std::size_t at = 0;
     while (at <= description.size()) {
         auto end = description.find('\n', at);
         if (end == std::string::npos) end = description.size();
-        auto line = strip_colours(description.substr(at, end - at));
+        auto line = strip_colours(strip_links(description.substr(at, end - at)));
         if (!line.empty() && line.back() == '\r') line.pop_back();
         // A lone "_" is the separator line of iteminfo descriptions
         // (before the weight / level rows): a blank row here.

@@ -2,6 +2,7 @@
 #include "windows/social_data.hpp"
 
 #include "windows/misc_windows.hpp"
+#include "windows/item_tooltip.hpp" // strip_links
 
 #include <algorithm>
 #include <ctime>
@@ -119,6 +120,8 @@ void ItemInfoWindow::refresh(const WindowContext& ctx, const PartialsDb& db) {
         name = (very_id ? ctx.social->msg(very_id, "") : std::string{}) + " " + owner + ctx.social->msg(elem_id, "") + " " + name;
     }
     std::string description = info ? (known ? info->description : info->unid_description) : std::string{};
+    // item tooltip: <NAVI>/<URL> link markup shown as its label (item_tooltip.hpp).
+    description = item_tooltip::strip_links(description);
     if (description.empty()) description = "（沒有說明）";
     // HireExpireDate: msg 1255 ("%s" the end time) above the description.
     if (item_.expire_time > 0) {
