@@ -16,6 +16,10 @@ void ClientApp::render_map() {
     glViewport(0, 0, pixel_w, pixel_h); // dpi-scale: real pixels
     gpu_timer.mark(0); // hd2d: --gpu-timing
     post_process.begin(pixel_w, pixel_h, game_windows.graphics.options); // entity-fx: scene buffer
+    // hd-render x hd2d: Supersample::finish() clears the scene's depth, which the
+    // depth of field reads (post_process.cpp uDepth), so no supersampling while it is on.
+    supersample.begin(game_windows.graphics.options.dof ? supersample::off : game_windows.settings.render_scale,
+                      options.render_scale_msaa); // hd-render: no-op at 1
     {
         // hd_pack.hpp coverage_cutoff: the next map's HD mipmaps follow the
         // samples of the buffer the scene goes to now.

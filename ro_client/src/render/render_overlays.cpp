@@ -44,6 +44,7 @@ void ClientApp::render_weather() {
             screen_effects.update(online->statuses.contains(883) || (health & 0x1),
                                   online->statuses.contains(887) || (health & 0x10), online->statuses.contains(34));
         }
+        supersample.finish(); // hd-render: the big picture averaged into the scene (no-op at 1)
         gpu_timer.mark(1); // hd2d: --gpu-timing
         const auto post_start = SDL_GetTicksNS();
         post_process.finish(); // entity-fx: GraphicsOption effects, then the scene to the window

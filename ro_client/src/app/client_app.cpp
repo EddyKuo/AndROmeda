@@ -81,6 +81,8 @@ void ClientApp::init() {
     game_windows.settings.ui_scale = ui_scale::setting(); // dpi-scale: --ui-scale or the early read
     game_windows.settings.window_opacity = ui::window_opacity(); // window-alpha: --window-opacity or the early read
     game_windows.settings.hd_textures = hd_pack::enabled(); // hd_pack.hpp: --hd-pack or the early read
+    if (options.render_scale) game_windows.settings.render_scale = *options.render_scale; // hd-render
+    supersample.set_timing(options.gpu_timing);
     if (!options.no_prefs) {
         if (!options.prefs_file.empty()) {
             prefs = Preferences(std::filesystem::path(reinterpret_cast<const char8_t*>(options.prefs_file.c_str())));

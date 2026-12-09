@@ -26,6 +26,7 @@
 | [round-corners.md](round-corners.md) | 視窗圓角：照 twRO `titlebar_left.bmp` 等貼圖的角切掉 3 個像素，邊框沿斜邊畫，霓虹外框跟著繞；2026-12-08 實測 |
 | [gps.md](gps.md) | GPS 自動尋路：小地圖左邊改成一欄 40×18 的小按鈕（商城、輪盤、GPS）；GPS 依導航路線自己走、找卡普拉付費傳送再走進目標地圖，碰到玩家操作、別的對話、Zeny 不夠就停；`state` 的 `gps` 欄位與 2026-12-08 實測；換圖後伺服器不理移動請求的補救、「指令」按鈕、拿掉左上資訊框、快捷列拖曳（2026-12-09） |
 | [scrollbar.md](scrollbar.md) | 捲軸拖曳：背包、倉庫、手推車、商店、技能視窗的捲軸可以拖，點軌道翻一頁，點擊範圍 10 px；`state` 的 `scrollbars` 欄位；哪些視窗沒有捲軸；2026-12-08 實測 |
+| [supersampling.md](supersampling.md) | 超取樣（SSAA）：世界用 1.5x、2x、3x 解析度畫再縮回視窗，名字與視窗維持原解析度；縮圖濾鏡與大圖 MSAA 的取捨、倍率 1 與 main 的像素比對、GPU 時間表、2026-12-09 skilltest1 實測；開景深時不作用（2026-12-10 合併 main） |
 | [ambient-uv.md](ambient-uv.md) | 地圖環境音（RSW 音源依範圍框距離調音量、按循環重播、換地圖停止）與 RSM 2.3 貼圖捲動（UV 軌道套到模型頂點）；用 `ro_map_media_scan` 找測試地圖，2026-12-08 prontera、ba_go 離線驗證 |
 | [memorial.md](memorial.md) | 記憶迷宮（副本）視窗：`0x02cb`–`0x02ce` 收、`0x02cf` 送，副本名稱、等候順序、限制時間與進場期限倒數，「副本關閉」先問再送；2026-12-08 無限之塔實測 |
 | [test-shops.md](test-shops.md) | 本機伺服器的免費服飾商店（zeny 0）與商城（每件 1 點）：2181 件 twRO 服飾、rathena 的價格限制、一行過長讓 map-server 當機的原因、給玩家帳號的點數與物品 |

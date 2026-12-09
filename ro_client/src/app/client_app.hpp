@@ -15,6 +15,7 @@
 #include "world/unit_models.hpp" // gr2.md
 #include "world/camera_rig.hpp" // hd2d
 #include "render/gpu_timer.hpp" // hd2d
+#include "render/supersample.hpp" // hd-render
 
 #include <SDL3/SDL.h>
 
@@ -370,6 +371,7 @@ public:
     Weather weather{files};             // weather.cpp (rain, snow, sakura, fireworks, clouds)
     ScreenEffects screen_effects;       // screen_effects.cpp (poison, blind, illusion)
     PostProcess post_process;           // entity-fx: GraphicsOption effects and scene resolution
+    Supersample supersample;            // hd-render: the world drawn bigger and averaged down
     FpsCounter fps_counter;             // entity-fx: GraphicsOption "FPS" (UI/Components/FPS)
     unsigned graphics_applied = ~0u;    // entity-fx: the GraphicsOptions version last applied
     game_cursor::Runtime cursor_rt;     // cursor: GraphicsOption "cursor", the animated game cursor

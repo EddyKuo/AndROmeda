@@ -120,6 +120,10 @@ struct Options {
     std::string screenshot_dir;       // --screenshot-dir DIR: where Alt+P writes (hotkeys; default <Pictures>/ro_client)
     std::optional<int> ui_scale;      // --ui-scale auto|1.5|150: interface scale (ui_scale.hpp)
     std::optional<int> window_opacity; // --window-opacity 10..100: window backgrounds (ui.hpp window-alpha)
+    // hd-render (supersample.hpp): --render-scale 1|1.5|2|3, the world drawn
+    // that much bigger per axis and averaged down; percent, 100 is off.
+    std::optional<int> render_scale;
+    int render_scale_msaa = -1; // --render-scale-msaa 0|2|4|8: MSAA inside the supersampled picture; -1 as the window
     std::set<std::string> given;      // every "--" flag on the command line (preferences.hpp)
     bool hud = true;              // --no-hud: no top-left read-out
     // control (docs/22): --control FILE opens the loopback control socket and

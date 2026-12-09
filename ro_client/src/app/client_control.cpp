@@ -145,6 +145,10 @@ Json ClientApp::control_state(const Json& request) {
                                           {"dof", g.dof}, {"dof_focus", double(post_process.dof_focus())},
                                           {"ambient_dust", g.ambient_dust}, {"ambient_sunbeams", g.ambient_beams},
                                           {"ambient_by_map", g.ambient_auto}}));
+        // hd-render: the supersampling setting and the picture it draws (0 x 0 when off).
+        out.set("render_scale", Json(Json::Object{{"percent", game_windows.settings.render_scale},
+                                                  {"width", supersample.width()}, {"height", supersample.height()},
+                                                  {"msaa", supersample.samples()}, {"gpu_ms", supersample.gpu_ms()}}));
     }
     if (want("scene")) {
         out.set("scene", online ? "online" : "offline");

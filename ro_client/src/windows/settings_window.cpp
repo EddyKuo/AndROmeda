@@ -2,6 +2,7 @@
 
 #include "app/hd_pack.hpp"
 #include "world/emotions.hpp"
+#include "render/supersample_plan.hpp"
 #include "ui/ui_scale.hpp"
 
 #include <algorithm>
@@ -13,7 +14,7 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
     if (drawn_ == s.version && panel.width()) return;
     drawn_ = s.version;
     constexpr int w = 300;
-    const int h = title_h + 8 + 20 * 26 + 10; // companion-menu: +2 rows (傭兵); window-alpha: +1; hd_pack: +1
+    const int h = title_h + 8 + 21 * 26 + 10; // companion-menu: +2 rows (傭兵); window-alpha: +1; hd_pack: +1; hd-render: +1
     panel.begin(text, w, h, "設定", "Alt+O");
     int y = title_h + 8;
     const auto heading = [&](const std::string& value) {
@@ -56,6 +57,8 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
     } else {
         switch_row("HD 材質", s.hd_textures ? "開" : "關", s.hd_textures, hd_textures);
     }
+    // hd-render: supersampling (supersample.hpp), off / 1.5x / 2x / 3x per axis.
+    switch_row("超取樣（SSAA）", supersample::label(s.render_scale), s.render_scale > supersample::off, render_scale);
     // skill-polish: the client-side homunculus AI (homun_ai.hpp, /homai).
     heading("生命體");
     static const char* homun_ai_names[]{"關閉", "協助主人", "協助＋主動"};
@@ -94,6 +97,7 @@ void SettingsWindow::on_hot(const Hot& hot, ClientSettings& s) {
     case interface_scale: s.ui_scale = ui_scale::next(s.ui_scale); break; // dpi-scale
     case window_alpha: s.window_opacity = ui::next_opacity(s.window_opacity); break;
     case hd_textures: s.hd_textures = !s.hd_textures; break; // hd_pack.hpp
+    case render_scale: s.render_scale = supersample::next(s.render_scale); break; // hd-render
     default: return;
     }
     ++s.version;

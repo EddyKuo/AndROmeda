@@ -3,6 +3,7 @@
 
 #include "app/hd_pack.hpp"
 
+#include "render/supersample_plan.hpp"
 #include "ui/ui_scale.hpp"
 
 #include <SDL3/SDL.h>
@@ -27,6 +28,7 @@ void usage() {
                  "                  [--on-disconnect reconnect|login] [--on-disconnect-script STEPS]\n"
                  "                  [--prefs FILE] [--no-prefs] [--ui-scale auto|1.25|150]\n"
                  "                  [--window-opacity 10..100]\n"
+                 "                  [--render-scale 1|1.5|2|3] [--render-scale-msaa 0|2|4|8] [--gpu-timing]\n"
                  "                 [--no-hud] [--pincode-console] [--pincode-ui-test SEED[:STATE[:DIGITS]]]\n"
                  "                  [--char-select] [--login-script STEPS] [--resume-script STEPS] [--server-list-test]\n"
                  "                  [--mount-check OUT.tsv] [--gr2-preview JOB[,JOB...] [--gr2-preview-dir 0..7]]\n"
@@ -133,6 +135,17 @@ std::optional<Options> parse(int argc, char** argv) {
             return argv[++i];
         };
         if (arg.starts_with("--")) options.given.insert(arg);
+        // hd-render: own statements, outside the else-if chain below (MSVC C1061
+        // limits how deep that chain may nest).
+        if (arg == "--render-scale") {
+            options.render_scale = supersample::parse(value());
+            if (!options.render_scale) throw std::invalid_argument("--render-scale: 1, 1.5, 2 or 3");
+            continue;
+        }
+        if (arg == "--render-scale-msaa") {
+            options.render_scale_msaa = std::clamp(std::stoi(value()), 0, 16);
+            continue;
+        }
         if (arg == "--map") options.map = value();
         else if (arg == "--on-disconnect") options.disconnect_to_login = value() == "login";
         else if (arg == "--on-disconnect-script") options.disconnect_script = value();

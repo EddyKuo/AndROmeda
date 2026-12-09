@@ -29,6 +29,8 @@ struct ClientSettings {
     // hd_pack.hpp: read the HD texture packs (the shown map switches at once).
     // Off by default: only when the user turns it on (user request 2026-12-09).
     bool hd_textures = false;
+    // hd-render: supersampling, percent per axis (supersample_plan.hpp; 100 off).
+    int render_scale = 100;
     unsigned version = 0; // bumped on every change
 };
 
@@ -40,7 +42,7 @@ class SettingsWindow {
 public:
     enum Action { bgm_toggle = 1, bgm_down, bgm_up, sound_toggle, sound_down, sound_up, aura, fog, shadows,
                   map_effects, shortcuts, homun_ai, merc_ai, whisper_stranger, whisper_friend, whisper_alarm, interface_scale,
-                  window_alpha, hd_textures };
+                  window_alpha, hd_textures, render_scale };
     ui::Panel panel;
     SettingsWindow() { panel.place = {false, 420, 160}; }
 

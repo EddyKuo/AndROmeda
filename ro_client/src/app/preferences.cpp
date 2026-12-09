@@ -1,5 +1,6 @@
 #include "app/preferences.hpp"
 
+#include "render/supersample_plan.hpp"
 #include "ui/ui.hpp"
 #include "ui/ui_scale.hpp"
 
@@ -170,6 +171,9 @@ void load_settings(const Preferences& prefs, ClientSettings& s, const GivenFlags
     if (!given.contains("--ui-scale")) s.ui_scale = read_ui_scale(prefs); // dpi-scale
     if (!given.contains("--window-opacity")) s.window_opacity = read_window_opacity(prefs); // window-alpha
     if (!given.contains("--hd-pack")) s.hd_textures = prefs.get_bool("Client.hdTextures", s.hd_textures); // hd_pack.hpp
+    if (!given.contains("--render-scale")) { // hd-render: an unknown value is off
+        s.render_scale = supersample::parse(prefs.get("Client.renderScale").value_or("100")).value_or(supersample::off);
+    }
     ++s.version;
 }
 
@@ -190,6 +194,7 @@ void store_settings(Preferences& prefs, const ClientSettings& s, const GivenFlag
     if (!given.contains("--ui-scale")) prefs.set("Client.uiScale", std::to_string(s.ui_scale)); // dpi-scale
     if (!given.contains("--window-opacity")) prefs.set("Client.windowOpacity", std::to_string(s.window_opacity));
     if (!given.contains("--hd-pack")) prefs.set("Client.hdTextures", s.hd_textures ? "true" : "false"); // hd_pack.hpp
+    if (!given.contains("--render-scale")) prefs.set("Client.renderScale", std::to_string(s.render_scale)); // hd-render
 }
 
 int read_window_opacity(const Preferences& prefs) {

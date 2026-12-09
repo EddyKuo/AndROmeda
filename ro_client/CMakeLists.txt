@@ -108,6 +108,8 @@ target_sources(ro_client PRIVATE src/windows/social_data.cpp src/windows/social_
 target_sources(ro_client PRIVATE src/world/camera_rig.cpp src/world/camera_rig.hpp src/app/client_camera.cpp src/render/gpu_timer.cpp src/render/gpu_timer.hpp)
 target_sources(ro_client PRIVATE src/world/line_of_sight.cpp src/world/line_of_sight.hpp)
 target_sources(ro_client PRIVATE src/effects/entity_fx.cpp src/effects/entity_fx.hpp src/effects/rank_names.cpp src/effects/rank_names.hpp src/render/graphics_option.cpp src/render/graphics_option.hpp src/render/graphics_option_window.cpp src/render/graphics_option_tables.hpp src/render/post_process.cpp src/render/post_process.hpp)
+# Supersampling: the world drawn bigger and averaged down (hd-render).
+target_sources(ro_client PRIVATE src/render/supersample.cpp src/render/supersample.hpp src/render/supersample_plan.hpp)
 # Pet talk and the server clock (final-polish).
 target_sources(ro_client PRIVATE src/windows/pet_talk.cpp src/windows/pet_talk.hpp src/net/server_clock.cpp src/net/server_clock.hpp)
 # Interface scale for high-DPI screens (dpi-scale).
@@ -654,4 +656,11 @@ if(BUILD_TESTING)
         target_compile_options(ro_hd_pack_test PRIVATE /utf-8)
     endif()
     add_test(NAME ro_hd_pack_test COMMAND ro_hd_pack_test)
+    # hd-render: supersampling sizes, filters, rebuild rules (supersample_plan.hpp).
+    add_executable(ro_supersample_test tests/supersample_test.cpp)
+    target_compile_features(ro_supersample_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_supersample_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_supersample_test COMMAND ro_supersample_test)
 endif()
