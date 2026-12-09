@@ -128,7 +128,7 @@ RO 先天就是「3D 場景網格 ＋ 2D 像素紙娃娃立牌（Billboard）」
 2. **NPC 對話自動特寫**：
    當 `npc_dialog` 處於開啟狀態且記錄了互動 NPC 的世界座標 $P_{\text{npc}}$ 時（可於設定開關）：
    - `goal_pos` 自動移往 $\frac{1}{2}(P_{\text{hero}} + P_{\text{npc}}) + (0, 3.5, 0)$；
-   - `goal_distance` 縮近為 $\min(\text{user\_distance}, 260.0\text{f})$、`goal_pitch` 柔和壓至 $\min(\text{user\_pitch}, 34.0\text{f})$；
+   - `goal_distance` 縮近為 `min(user_distance, 260.0f)`、`goal_pitch` 柔和壓至 `min(user_pitch, 34.0f)`；
    - 由於 DoF 的 $z_{\text{focus}}$ 綁定當前 `camera.distance`，主角與 NPC 會正好落在清晰焦平面上，背後的街道與路人自然虛化。關閉對話框後自動平滑彈回玩家原本的 `user_distance` 與 `user_pitch`。
 3. **打擊微震動（Trauma Shake）**：
    `Camera` 新增 `float trauma = 0`（範圍 `0..1`，每秒線性衰減 `3.0`）。收到自身暴擊或大招命中封包時呼叫 `add_trauma(0.35f)`，在 `Camera::update` 計算 `eye` 時疊加振幅與 $\text{trauma}^2$ 成正比的高頻正弦微偏移（最大約 `1.2` world units）。
