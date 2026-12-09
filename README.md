@@ -72,6 +72,26 @@ AndROmeda（仙女座）是非官方的 Ragnarok Online 客戶端，用 C++20、
 
 ![NPC 對話特寫](docs/images/hd2d_closeup.jpg)
 
+#### 景深
+
+景深以角色站的位置為焦點：同一個距離的東西清楚，越往前或往後越模糊。畫面上下緣再多糊一點，模仿移軸鏡頭，整張地圖看起來像桌上的微縮模型。名字、血條和視窗最後才畫，不會跟著糊。
+
+![拉遠：遠處的城牆和最前面的樹都糊掉，只有角色那一圈清楚](docs/images/hd2d_dof_far.jpg)
+
+| 中距離 | 拉近 |
+| --- | --- |
+| ![中距離：角色身邊的樹清楚，右下前景的樹糊掉](docs/images/hd2d_dof_mid.jpg) | ![拉近：角色清楚，上方的路和右下的樹糊掉](docs/images/hd2d_dof_near.jpg) |
+
+焦點跟著鏡頭走，滾輪拉遠拉近都對在角色身上；NPC 對話特寫時改對在你和 NPC 中間。在聊天框打 `/graphics dof on` 單獨打開，或按 Alt+F11 跟其他 HD-2D 效果一起開。`/graphics` 視窗的「HD-2D」分頁有三個滑桿可以調：
+
+| 滑桿 | 指令 | 預設 | 作用 |
+| --- | --- | --- | --- |
+| 模糊強度 | `/graphics dofStrength 0~1` | 0.3 | 最糊的地方糊到什麼程度 |
+| 光圈（景深淺） | `/graphics dofAperture 0~1` | 0.35 | 越大，清楚的範圍外越快變糊 |
+| 移軸（上下） | `/graphics dofTilt 0~1` | 0.15 | 畫面上下緣額外模糊的量 |
+
+景深開著時超取樣不作用（見[超取樣](docs/development/ro-client-features/supersampling.md) §4）。
+
 每個效果的參數、指令和實測數據見 [HD-2D 畫面](docs/development/ro-client-features/hd2d.md)。
 
 ### HD 材質包
