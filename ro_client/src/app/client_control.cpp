@@ -255,6 +255,18 @@ Json ClientApp::control_state(const Json& request) {
             out.set("bag", bag(inventory, online->inventory()));
             out.set("storage", bag(storage_window, online->storage()));
             out.set("cart", bag(cart_window, online->cart()));
+            // item tooltip check: the worn items' rows in the equipment window.
+            Json worn = Json(Json::Array{});
+            if (equip_window.place.visible) {
+                for (const auto& [index, item] : online->inventory()) {
+                    if (!item.wear_state) continue;
+                    const auto at = equip_window.row_centre(index);
+                    if (!at) continue;
+                    worn.push(Json(Json::Object{{"index", int(index)}, {"item_id", int(item.item_id)},
+                                                {"x", double((*at)[0])}, {"y", double((*at)[1])}}));
+                }
+            }
+            out.set("equip", Json(Json::Object{{"visible", equip_window.place.visible}, {"slots", worn}}));
         }
         Json amount;
         amount.set("visible", amount_prompt.visible);

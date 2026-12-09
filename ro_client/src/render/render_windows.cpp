@@ -3,6 +3,9 @@
 #include "app/client_app.hpp"
 #include "ui/window_stack.hpp" // ui-finish
 #include "ui/minimap_column.hpp" // gps
+#include "ui/game_windows.hpp" // item tooltip: the iteminfo descriptions
+#include "ui/ui_panel.hpp"     // item tooltip: Panel::wrap
+#include "windows/item_tooltip.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -14,6 +17,52 @@ namespace client {
 
 void ClientApp::render_windows() {
     if (text) {
+        // item tooltip (item_tooltip.hpp): name, notes, then the iteminfo
+        // description wrapped to the box, beside the mouse.
+        const auto draw_item_tip = [&](const InventoryWindow::Entry& entry, bool in_equip_window) {
+            using ro::protocol::ItemType;
+            const auto& item = entry.item;
+            item_tooltip::Item tip;
+            tip.name = entry.name;
+            tip.refine = item.refine;
+            tip.amount = item.amount;
+            tip.identified = item.identified;
+            tip.worn = item.wear_state != 0;
+            tip.usable = item.type == ItemType::it_healing || item.type == ItemType::it_usable ||
+                         item.type == ItemType::it_cash;
+            tip.card = item.type == ItemType::it_card;
+            tip.in_equip_window = in_equip_window;
+            auto lines = item_tooltip::head_lines(tip);
+            if (const auto* info = game_windows.partials.db.item(item.item_id)) {
+                const auto& description = item.identified ? info->description : info->unid_description;
+                // 260 px wide, 16 rows: own choice, the box stays beside the
+                // bag; the ItemInfo window (right click) shows the rest.
+                constexpr int wrap_w = 260;
+                constexpr std::size_t max_rows = 16;
+                std::vector<std::string> rows;
+                for (const auto& line : item_tooltip::description_lines(description, 0)) {
+                    if (line.empty()) {
+                        rows.emplace_back(" ");
+                        continue;
+                    }
+                    for (auto& piece : ui::Panel::wrap(*text, line, wrap_w, 13)) rows.push_back(std::move(piece));
+                }
+                if (rows.size() > max_rows) {
+                    rows.resize(max_rows - 1);
+                    rows.emplace_back(item_tooltip::more_note);
+                }
+                if (!rows.empty()) {
+                    lines.emplace_back(" ");
+                    lines.insert(lines.end(), rows.begin(), rows.end());
+                }
+            }
+            const auto box = ui::tooltip(*text, lines);
+            // Kept inside the window: flipped left / up when it would run off.
+            float x = mouse_x + 14, y = mouse_y + 14;
+            if (x + float(box.image.width) > float(width)) x = std::max(0.f, mouse_x - 14 - float(box.image.width));
+            if (y + float(box.image.height) > float(height)) y = std::max(0.f, float(height) - float(box.image.height));
+            world.renderer->draw_overlay(box, x, y, width, height);
+        };
         game_cursor::probe::begin(mouse_x, mouse_y); // cursor: the windows under the mouse
         // Minimap in the top-right corner, under the other windows (final-polish:
         // drawn before them, as MiniMapCommon.js needFocus = false keeps it
@@ -204,28 +253,22 @@ void ClientApp::render_windows() {
             const auto under = inventory.pick(mouse_x, mouse_y);
             ui_stack::recorder().tag(ui_stack::over); // ui-finish: only for the slot that is not covered
             if (under.part == InventoryWindow::Pick::Part::slot && on_top(MainLayer::inventory, mouse_x, mouse_y)) {
-                if (const auto* entry = inventory.entry(under.index)) {
-                    const auto& item = entry->item;
-                    std::vector<std::string> lines;
-                    lines.push_back((item.refine ? "+" + std::to_string(item.refine) + " " : std::string{}) +
-                                    entry->name + (item.amount > 1 ? " x" + std::to_string(item.amount) : ""));
-                    if (!item.identified) lines.push_back("未鑑定");
-                    if (item.wear_state) lines.push_back("已裝備");
-                    using ro::protocol::ItemType;
-                    if (item.type == ItemType::it_healing || item.type == ItemType::it_usable ||
-                        item.type == ItemType::it_cash) {
-                        lines.push_back("雙擊使用");
-                    }
-                    if (item.type == ItemType::it_card) lines.push_back("雙擊插卡");
-                    world.renderer->draw_overlay(InventoryWindow::tooltip(*text, lines), mouse_x + 14,
-                                                 mouse_y + 14, width, height);
-                }
+                if (const auto* entry = inventory.entry(under.index)) draw_item_tip(*entry, false);
             }
         }
         if (equip_window.place.visible && online) {
             tag_layer(MainLayer::equip);
             world.renderer->draw_overlay(equip_window.image(*text), std::round(equip_window.place.x),
                                          std::round(equip_window.place.y), width, height);
+            // item tooltip: the worn item under the mouse (its inventory row).
+            if (on_top(MainLayer::equip, mouse_x, mouse_y)) {
+                if (const auto index = equip_window.item_at(mouse_x, mouse_y)) {
+                    if (const auto* entry = inventory.entry(*index)) {
+                        ui_stack::recorder().tag(ui_stack::over);
+                        draw_item_tip(*entry, true);
+                    }
+                }
+            }
         }
         ui_stack::recorder().tag(ui_stack::over); // ui-finish: the dragged icons over every window
         if (dragged_skill && online && db && std::hypot(mouse_x - drag_from_x, mouse_y - drag_from_y) > 6) {

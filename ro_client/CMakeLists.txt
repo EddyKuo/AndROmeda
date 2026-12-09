@@ -91,7 +91,7 @@ target_sources(ro_client PRIVATE src/windows/gps.cpp src/windows/gps.hpp src/ui/
                src/app/client_gps.cpp)
 # Announce bar, item obtain, map name, item information, whisper boxes, Private
 # Airship, prompts, forging materials, slot machine (ui-partials).
-target_sources(ro_client PRIVATE src/windows/partials_db.cpp src/windows/partials_db.hpp src/windows/partials_data.cpp src/windows/partials_data.hpp
+target_sources(ro_client PRIVATE src/windows/item_tooltip.cpp src/windows/item_tooltip.hpp src/windows/partials_db.cpp src/windows/partials_db.hpp src/windows/partials_data.cpp src/windows/partials_data.hpp
                src/windows/partials_hud.cpp src/windows/partials_hud.hpp src/windows/partials_ui.cpp src/windows/partials_ui.hpp
                src/windows/partials_windows.cpp src/windows/partials_windows.hpp)
 # BasicInfo menu, hotkey rows, drag and drop, window hints, whisper options (ui-polish).
@@ -528,6 +528,13 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_command_table_test PRIVATE cxx_std_20)
     add_test(NAME ro_command_table_test COMMAND ro_command_table_test)
+    add_executable(ro_item_tooltip_test tests/item_tooltip_test.cpp src/windows/item_tooltip.cpp)
+    target_include_directories(ro_item_tooltip_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_item_tooltip_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_item_tooltip_test PRIVATE cxx_std_20)
+    add_test(NAME ro_item_tooltip_test COMMAND ro_item_tooltip_test)
     # Cursor action table, hot spot, frame timing and the setType calls (cursor).
     add_executable(ro_game_cursor_test tests/game_cursor_test.cpp src/ui/game_cursor.cpp)
     target_link_libraries(ro_game_cursor_test PRIVATE ro_core SDL3::SDL3)
