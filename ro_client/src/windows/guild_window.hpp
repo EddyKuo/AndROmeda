@@ -1,0 +1,73 @@
+#pragma once
+
+#include "render/text.hpp"
+#include "ui/ui.hpp"
+
+#include "ro/texture.hpp"
+
+#include <array>
+#include <cstdint>
+#include <map>
+#include <optional>
+#include <string>
+#include <vector>
+
+// What the client knows about its guild (ZC_UPDATE_GDID, ZC_GUILD_INFO,
+// ZC_MEMBERMGR_INFO): its name and level, and the members by character ID.
+struct GuildState {
+    struct Member {
+        std::uint32_t account_id = 0, char_id = 0;
+        std::string name;
+        std::uint16_t job = 0, level = 0;
+        bool online = false;
+        std::uint32_t position = 0;
+    };
+    // Positions by ID (ZC_POSITION_ID_NAME_INFO, ZC_POSITION_INFO): title,
+    // rights (GUILD_PERM_*) and experience tax in percent.
+    struct Position {
+        std::string name;
+        std::uint32_t mode = 0, pay_rate = 0;
+    };
+    std::map<std::uint32_t, Position> positions;
+    // Guild skills (ZC_GUILD_SKILLINFO): points left and each skill, with the
+    // display name filled in from the skill table.
+    struct Skill {
+        std::uint16_t id = 0, level = 0, max_level = 0;
+        bool upgradable = false;
+        std::string name;
+    };
+    // Allied (relation 0) and enemy (1) guilds (ZC_MYGUILD_BASIC_INFO).
+    struct Relation {
+        std::uint32_t relation = 0, guild_id = 0;
+        std::string name;
+    };
+    std::vector<Relation> relations;
+    std::uint32_t emblem = 0; // emblem version (ZC_UPDATE_GDID, ZC_CHANGE_GUILD)
+    std::uint16_t skill_points = 0;
+    std::vector<Skill> skills;
+    std::uint32_t id = 0;
+    std::string name, master;
+    bool is_master = false;
+    std::uint32_t level = 0, members_now = 0, members_max = 0, exp = 0, max_exp = 0;
+    std::string notice_subject, notice;
+    std::map<std::uint32_t, Member> members;
+    unsigned version = 0;
+};
+
+// Guild window (Alt+G): name, level and experience, the notice, then one row
+// per member, online first. The look is this project's own.
+class GuildWindow {
+public:
+    ui::Placement place{false, 500, 330};
+    [[nodiscard]] int width() const;
+    [[nodiscard]] int height(const GuildState& guild) const;
+    [[nodiscard]] bool contains(float mx, float my, const GuildState& guild) const;
+    const ro::RasterImage& image(const TextRenderer& text, const GuildState& guild);
+    // The guild skill whose "+" is under the mouse, if any.
+    [[nodiscard]] std::optional<std::uint16_t> skill_plus_at(float mx, float my, const GuildState& guild) const;
+    [[nodiscard]] std::optional<std::array<float, 2>> skill_plus_centre(std::uint16_t id, const GuildState& guild) const;
+
+private:
+    ro::RasterImage image_;
+    unsigned drawn_ = ~0u;
+};

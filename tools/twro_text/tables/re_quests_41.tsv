@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_rockridge.txt
+say	[Karam Pucci]\nHello, up-and-coming adventurer!\nMay I talk to you for a second?	[卡蘭 普奇]\n你好啊，前途無量的冒險家！\n可以跟你聊一下嗎？
+menu	What can I do for you?	有什麼事嗎？
+say	[Karam Pucci]\nThat's heartless.\nI was going to tell you about a new continent, but if you don't want to know, that's fine by me.	[卡蘭 普奇]\n真無情。\n我本來想跟你說新大陸的事，不過你不想知道的話，我也無所謂。
+say	[Karam Pucci]\nOn second look, you're too weak to go there, anyway.\nAlright, go on your way.\nIf you have friends who are at least ^4d4dffLevel 100^000000, tell them to come talk to me, alright?	[卡蘭 普奇]\n仔細一看，你要去那裡也還太弱了。\n好吧，你走吧。\n要是你有朋友已經^4d4dff100 級^000000以上，叫他們來找我，好嗎？
+say	[Karam Pucci]\nHave you heard the news about the new continent?\nMy company, Pink Rose, stumbled across it while looking for new markets.	[卡蘭 普奇]\n你聽說新大陸的消息了嗎？\n我們公司「粉紅玫瑰」在開拓新市場時，意外發現了那片土地。
+say	[Karam Pucci]\nNow there's a city named ^4d4dffRock Ridge^000000,\nand many people already have flocked there, wanting a share of gold that the new land has to offer.	[卡蘭 普奇]\n現在那裡有座叫^4d4dff洛克理奇^000000的城鎮，\n已經有很多人蜂擁而至，想分一杯新大陸的黃金。
+say	[Karam Pucci]\nIf you want, I can send you there.\nWhat do you say?	[卡蘭 普奇]\n你想去的話，我可以送你過去。\n怎麼樣？
+say	[Karam Pucci]\nUsually, the ship fare is ^4d4dff10,000 Zeny^000000 for a one-way trip,\nbut I can waive it for you just this once.	[卡蘭 普奇]\n平常單程船票是^4d4dff10,000 Zeny^000000，\n不過這次我可以特別幫你免費。
+menu	I'm in! I'm in!	我要去！我要去！
+menu	Let me take a rain check.	下次再說吧。
+say	[Karam Pucci]\nHuh? Sure, no problem.\nBut bring lots of friends with you next time, alright?\nRock Ridge is the land of dreams and opportunities.	[卡蘭 普奇]\n嗯？好啊，沒問題。\n不過下次多帶點朋友來喔！\n洛克理奇可是夢想與機會之地。
+say	[Karam Pucci]\nGood! Then let's go to\nRock Ridge, the land of gold and opportunities!	[卡蘭 普奇]\n很好！那我們出發吧，\n前往黃金與機會之地——洛克理奇！
+say	[Karam Pucci]\nYou look like a capable adventurer.\nI've been looking for someone like you.	[卡蘭 普奇]\n你看起來是個能幹的冒險家。\n我一直在找像你這樣的人。
+menu	Why are you looking for adventurers?	為什麼要找冒險家？
+menu	Are you looking for settlers?	你們在招募移民嗎？
+say	[Karam Pucci]\nActually...\nRock Ridge is having a tiny bit of a problem,\nand it's not something the citizens can handle.	[卡蘭 普奇]\n其實呢……\n洛克理奇現在遇到了一點小麻煩，\n不是當地居民處理得了的。
+say	[Karam Pucci]\nRock Ridge is a mining city,\nso most of its citizens are miners and merchants.	[卡蘭 普奇]\n洛克理奇是座礦業城鎮，\n居民大多是礦工和商人。
+say	[Karam Pucci]\nRecently, a group of ^4d4dffbandits have decided that they want the mine^000000.	[卡蘭 普奇]\n最近有一群^4d4dff草寇盯上了那座礦山^000000。
+menu	So this is a mission.	所以這是一項任務。
+say	[Karam Pucci]\nHuh? Yes, in a way, I guess.\nYou can find out more about it if you talk to Mr. ^4d4dffCostello^000000, the mayor of Rock Ridge.\nI don't know much, except that the city needs help from capable adventurers.	[卡蘭 普奇]\n嗯？算是吧。\n想知道更多的話，去找洛克理奇的鎮長^4d4dff科斯特^000000先生。\n我知道的不多，只知道鎮上需要能幹的冒險家幫忙。
+menu	I'm not doing it.	我不幹。
+say	[Karam Pucci]\n*Groan* Alright, then I'd better look for someone else.\nThank you for your time.	[卡蘭 普奇]\n*唉*好吧，那我只好再找別人了。\n謝謝你撥空。
+say	[Karam Pucci]\nOkay, then off we go to Rock Ridge.\nThat place is pretty far and it's expensive to get there, but I can waive the ship fare for you just this once.	[卡蘭 普奇]\n好，那我們就出發去洛克理奇吧。\n那裡很遠，旅費也很貴，不過這次我可以特別幫你免船票。
+say	[Karam Pucci]\nThen let's go.	[卡蘭 普奇]\n那就走吧。
+say	[Karam Pucci]\nHey, welcome back.\nIt's a perfect day to visit Rock Ridge, isn't it?	[卡蘭 普奇]\n嘿，歡迎回來。\n今天正適合去洛克理奇，對吧？
+menu	Off we go to Rock Ridge!	出發去洛克理奇！
+say	[Karam Pucci]\nHmpf, why are you so heartless?\nAlright, but come back if you change your mind.	[卡蘭 普奇]\n哼，你怎麼這麼無情？\n好吧，改變心意的話再來找我。
+say	[Karam Pucci]\nBy the way, you've grown pretty strong.\nYou look like a capable adventurer.	[卡蘭 普奇]\n對了，你變強很多了嘛。\n看起來是個能幹的冒險家了。
+say	[Karam Pucci]\nWould you be interested in taking on a job in Rock Ridge?	[卡蘭 普奇]\n有沒有興趣到洛克理奇接個工作？
+say	[Karam Pucci]\nHave you heard about the bandits in Rock Ridge?\nRecently, a group of ^4d4dffbandits have decided that they want the mine^000000.	[卡蘭 普奇]\n你聽說洛克理奇草寇的事了嗎？\n最近有一群^4d4dff草寇盯上了那座礦山^000000。
+say	[Karam Pucci]\nYou can find out more about it if you talk to Mr. ^4d4dffCostello^000000, the mayor of Rock Ridge.\nI don't know much, except that the city needs help from capable adventurers.	[卡蘭 普奇]\n想知道更多的話，去找洛克理奇的鎮長^4d4dff科斯特^000000先生。\n我知道的不多，只知道鎮上需要能幹的冒險家幫忙。
+say	[Karam Pucci]\nHm, I don't think you have enough money to pay the fare.\nThe place is pretty far, so it's expensive to get there.\nDidn't I tell you it's ^4d4dff10,000 Zeny^000000 to get there?	[卡蘭 普奇]\n嗯，我看你的錢不夠付船票。\n那裡很遠，旅費很貴。\n我不是說過要^4d4dff10,000 Zeny^000000嗎？
+say	[Karam Pucci]\nHold on to the rail if you don't want to get swept away by the waves!	[卡蘭 普奇]\n不想被浪捲走的話，就抓緊欄杆！
+say	[Costello]\n*Ahem* Yes, this is him.\nI'm Costello, mayor of Rock Ridge.\nYou know me because...?	[科斯特]\n*咳咳*對，就是我。\n我是洛克理奇的鎮長科斯特。\n你怎麼會認識我……？
+menu	Mr. Karam Pucci sent me.	卡蘭 普奇先生叫我來的。
+say	[Costello]\nOh, he did!\nWelcome! I've been waiting for you!\nSo how much did Karam tell you?	[科斯特]\n喔，是他啊！\n歡迎！我等你好久了！\n卡蘭跟你說了多少？
+say	[Costello]\nAh, so he told you about the bandits.\nAs you see, Rock Ridge is a village of pioneers built on a wasteland.	[科斯特]\n啊，原來他跟你說了草寇的事。\n你也看到了，洛克理奇是拓荒者在荒地上建起來的村子。
+say	[Costello]\nAnd, of course, most of its residents came from Midgard.	[科斯特]\n當然，居民大多是從米德加茲來的。
+menu	Was it unoccupied until you arrived?	你們來之前這裡沒人住嗎？
+say	[Costello]\nNo. There's a couple of native tribes.\nOne of them is the ^4d4dffCacti^000000, cute-looking people that live nearby.	[科斯特]\n不，這裡有幾個原住民部族。\n其中一族是^4d4dff凱特族^000000，就住在附近，長得很可愛。
+say	[Costello]\nWe couldn't have built Rock Ridge if it weren't for them.\nThey're very good friends to us.	[科斯特]\n要不是有他們，我們根本建不起洛克理奇。\n他們是我們很好的朋友。
+say	[Costello]\nThe other tribe is the ^4d4dffTauruses^000000.\nThese Tauruses are warlike, and pillaging is their only way of living.	[科斯特]\n另一族是^4d4dff金牛族^000000。\n金牛族生性好戰，靠掠奪過活。
+say	[Costello]\nThe Cacti and we the people of Rock Ridge call them the ^4d4dffBuffalo Bandits^000000.	[科斯特]\n凱特族和我們洛克理奇的人都叫他們^4d4dff草寇^000000。
+say	[Costello]\nIt's because they've been preying on us, and it's getting worse.\nNow, our vigilante group and sheriff's office aren't enough to keep them at bay.	[科斯特]\n因為他們一直在打劫我們，而且越來越過分。\n現在光靠我們的巡守隊和警長辦公室已經擋不住了。
+say	[Costello]\nThe Pink Rose Headquarters has decided that it needs capable adventurers from Midgard to take care of this situation.\nAnd that's why you've been invited to Rock Ridge.	[科斯特]\n粉紅玫瑰總部決定，需要從米德加茲找能幹的冒險家來處理這件事。\n所以才邀請你來洛克理奇。
+say	[Costello]\nRecently, the bandits ^4d4dffstole the freight train^000000 that we use to transport ores.\nAnd as if that wasn't enough, they took up residence inside our mine. Now I can't produce any profits and the company is not happy with me.	[科斯特]\n最近草寇^4d4dff搶走了我們運礦石的貨運列車^000000。\n這樣還不夠，他們還佔據了我們的礦山。現在我完全賺不到錢，公司對我很不滿。
+say	[Costello]\nAnd what about the miners? They came here full of hope, but now they're living on the street without jobs or money.\n*Gasp* Don't tell anyone there's no work to do in the village.\nI can't have people leaving as soon as they arrive.	[科斯特]\n那礦工們呢？他們滿懷希望來到這裡，現在卻沒工作也沒錢，只能流落街頭。\n*嚇*別跟任何人說村裡沒工作做。\n我可不能讓人一到就走。
+say	[Costello]\nAnyway, I'll appreciate if you can take care of the Buffalo Bandits.\nI don't care how you do it, as long as you do it.	[科斯特]\n總之，如果你能解決草寇，我會很感激。\n用什麼方法我不管，只要解決就好。
+say	[Costello]\nGo to the Sheriff and tell him that you came to help with the Buffalo Bandits situation. He'll tell you what to do.\nPlease help Pink Rose? I mean, Rock Ridge.	[科斯特]\n去找警長，說你是來幫忙處理草寇的。他會告訴你該怎麼做。\n請幫幫粉紅玫瑰？我是說，洛克理奇。
+menu	Who's the sheriff?	警長是誰？
+say	[Costello]\nOh, I'm sorry, I didn't tell you his name, did I?\nFollow the main road in the village east, and you'll see the sheriff's office.\nYou could also ask the guide in front of me for the directions.	[科斯特]\n喔，抱歉，我還沒跟你說他的名字吧？\n沿著村裡的大路往東走，就會看到警長辦公室。\n你也可以問我前面的嚮導怎麼走。
+say	[Costello]\nWhen you get there, ask for Mr. ^4d4dffWyatt Warp^000000.\nYes, that was his name.\nHah hah hah!	[科斯特]\n到了之後，找^4d4dff艾亞特 沃普^000000先生。\n對，他就叫這個名字。\n哈哈哈！
+say	[Costello]\nFollow the main road in the village east, and you'll see the sheriff's office.\nMr. ^4d4dffWyatt Warp^000000 is the sheriff of this village, and he can tell you more about the bandits.	[科斯特]\n沿著村裡的大路往東走，就會看到警長辦公室。\n^4d4dff艾亞特 沃普^000000先生是這裡的警長，他會告訴你更多草寇的事。
+say	[Costello]\nYou look grim. What's wrong?\nThe Buffalo Bandits want to make a bargain with us.\nFor the ores. What do they want in exchange?	[科斯特]\n你臉色好難看，怎麼了？\n草寇想跟我們談條件？\n為了礦石？他們要拿什麼來換？
+menu	You.	你。
+say	[Costello]	[科斯特]
+say	What? Does it make sense to you?\nThey must have lost their minds!	什麼？這說得通嗎？\n他們一定是瘋了！
+say	[Costello]\nWhy would they want me, anyway?\nYou're just joking, right? Please say you are.	[科斯特]\n他們要我幹嘛？\n你只是在開玩笑吧？拜託說你是開玩笑的。
+say	[Costello]\nAnd they want to talk to me and Wyatt and no one else.\nHah! I don't want to do this to Wyatt, but I'm just going to leave Rock Ridge on the next ship.	[科斯特]\n而且他們只想跟我和艾亞特談，其他人都不要。\n哈！我是不想這樣對艾亞特啦，不過我要搭下一班船離開洛克理奇了。
+say	[Costello]\nWhy are you looking at me like that?\nProtecting my company's profits is important, sure, but I can't do that if I'm dead, now can I?	[科斯特]\n你幹嘛那樣看我？\n保住公司的利潤當然重要，可是我死了就什麼都保不住了，不是嗎？
+menu	I was joking.	我是開玩笑的。
+say	[Costello]\nWhat about their wanting to bargain? Were you joking about that too?\nThat's real, I see.	[科斯特]\n那他們要談條件呢？那也是開玩笑的嗎？\n看來是真的。
+say	[Costello]\nCan't you just attend the meeting, maybe pretend to be someone from HQ?\nYou could listen to what they have to say,	[科斯特]\n你能不能代替我出席，假裝是總部派來的人？\n你可以聽聽他們想說什麼，
+say	[Costello]\nand tell them you'd have to talk to the Headquarters first.\nMm, and...	[科斯特]\n然後跟他們說得先和總部商量。\n嗯，還有……
+say	[Costello]\nWhat was that strange look on your face?\n...Anyway, Wyatt and you can attend the meeting without me.\nNow, excuse me. I'd better find a place to hide...	[科斯特]\n你剛剛那是什麼奇怪的表情？\n……總之，你和艾亞特去開會就好，不用我。\n那麼，失陪了。我得找個地方躲起來……
+say	^4d4dffCostello is looking around him and babbling anxiously.\nI should go tell Wyatt that Costello wants to hear what the bandits have to say.^000000	^4d4dff科斯特一邊東張西望，一邊焦慮地喃喃自語。\n我該去告訴艾亞特，科斯特想聽聽草寇要說什麼。^000000
+say	[Costello]\nI-I'll be counting on you, Adventurer.\nYou could listen to what they have to say,	[科斯特]\n我、我就靠你了，冒險家。\n你可以聽聽他們想說什麼，
+say	[Costello]\nand tell them you'd have to talk to the Headquarters first.\n...Anyway, Wyatt and you can attend the meeting without me.\nI'll be here somewhere in case you need me.	[科斯特]\n然後跟他們說得先和總部商量。\n……總之，你和艾亞特去開會就好，不用我。\n有事的話，我會在這附近。
+say	[Costello]\nI've heard the news.\nYou've caught Johnny James, the infamous leader of the Buffalo Bandits.\nThis means we have a bargaining chip now.	[科斯特]\n我聽說了。\n你抓到了草寇那個惡名昭彰的首領喬尼 詹姆斯。\n這下我們有談判籌碼了。
+say	[Costello]\nWhat bargain? Maybe we could just extract the location of the ores out of him.\nI'll let Sheriff Warp take care of this.	[科斯特]\n談什麼條件？說不定直接從他嘴裡逼問出礦石的下落就好了。\n這件事就交給沃普警長吧。
+say	[Costello]\nMm, how about we just pay them ^4d4dffa million Zeny or so^000000 for the ores?\nThat'll make things easier for both parties.	[科斯特]\n嗯，不如我們乾脆付他們^4d4dff一百萬 Zeny 左右^000000把礦石買回來？\n這樣雙方都省事。
+menu	Do you have that kind of money?	你有那麼多錢嗎？
+say	[Costello]\nOf course, not.\nBut I'm pretty sure you do.\nJustice can be so costly sometimes...	[科斯特]\n當然沒有。\n不過我很確定你有。\n正義有時候真是昂貴啊……
+say	[Costello]\nI'm sorry I said that. That was thoughtless.\nYou and the Sheriff take care of it. I'll stay out of it.\nYou do that.	[科斯特]\n抱歉，我不該那樣說，太欠考慮了。\n你和警長去處理吧，我不插手。\n就這樣吧。
+say	[Costello]\nI've heard you're still bargaining with them.\nI've also heard a strange rumor,\nbut you should know that I don't hold a grudge against you.	[科斯特]\n聽說你們還在跟他們談判。\n我還聽到一個奇怪的傳聞，\n不過你要知道，我對你沒有任何怨恨。
+say	[Costello]\nI'm safe as long as you're acting mayor.	[科斯特]\n只要你當代理鎮長，我就安全了。
+say	[Costello]\nHow's it going?\nSheriff Warp only smiles at me.	[科斯特]\n進行得怎麼樣？\n沃普警長只對我笑。
+say	[Costello]\nAnd why am I hearing that you'd be the next mayor?\nWhat on earth is going on?	[科斯特]\n還有，為什麼我聽說你會是下一任鎮長？\n到底發生什麼事了？
+menu	You should pack and leave.	你最好打包走人。
+say	[Costello]\nWhy, is this some sort of secret operation?\nThis has to do with your pretending to be mayor for the meeting with the bandits.	[科斯特]\n怎麼，這是什麼秘密行動嗎？\n跟你假扮鎮長去和草寇談判有關吧。
+say	[Costello]\nI'm okay, as long as you don't want to be mayor.\nAll I have to do is just wait.	[科斯特]\n只要你不想當鎮長，我就沒事。\n我只要等著就好。
+say	[Costello]\nWh-wha...?\n...!	[科斯特]\n什、什麼……？\n……！
+menu	I'm messing with you. Breathe.	我逗你的啦，深呼吸。
+say	[Costello]\n*Pant Pant*\nYou're mean, do you know that?\nI'm at the dock for personal safety issues,	[科斯特]\n*呼呼*\n你很壞耶，你知道嗎？\n我待在碼頭是為了人身安全，
+say	[Costello]\nand that's not enough reason to be dismissed from office.\nIf that was a joke, it wasn't funny.\nI'm going to talk to Sheriff Warp about you.	[科斯特]\n這不能當作罷免我的理由。\n如果那是玩笑，一點都不好笑。\n我要去跟沃普警長說你的事。
+say	[Costello]\nIf only we didn't have to worry about those Buffalo Bandits...!	[科斯特]\n要是不用擔心那些草寇就好了……！
+say	[Costello]\nI'd like to thank you on behalf of Rock Ridge and my company.\n...\nI'm really grateful for everything you've done, and... and...\nMm, I don't know what else to say.	[科斯特]\n我代表洛克理奇和我們公司向你道謝。\n……\n你做的一切我真的很感激，還有……還有……\n嗯，我不知道還能說什麼了。
+say	[Costello]\nBy the way, you've declared war against Albert Ford.\nI guess I'll have to stay at the dock for a little longer.\nTo, you know, recruit more adventurers and all.\nAh, I'm busy, and I wouldn't mind being busier!	[科斯特]\n對了，你已經對艾伯特 福特宣戰了。\n看來我得在碼頭多待一陣子了。\n你知道的，招募更多冒險家之類的。\n啊，好忙啊，再忙一點我也不介意！
+say	- You are carrying too many items to proceed with this quest. -	- 你身上的物品太多，無法繼續進行任務。 -
+say	[Wyatt Warp]\nAre you a new settler?\nPeople just won't stop coming to this village.\nHey, we're not hiring.	[艾亞特 沃普]\n你是新來的移民嗎？\n一直有人來這個村子。\n嘿，我們這裡不缺人。
+say	[Wyatt Warp]\nIf you're looking for a job, go somewhere else.\nMaybe Costello could hire you to work at the mine.	[艾亞特 沃普]\n想找工作的話去別的地方。\n或許科斯特會雇你去礦山工作。
+say	[Wyatt Warp]\nWhat is it?\nI have a very urgent and grave matter at hand. Please don't interrupt me.	[艾亞特 沃普]\n什麼事？\n我手上有件非常緊急又嚴重的事，請別打擾我。
+menu	I know about the Buffalo Bandits.	我知道草寇的事。
+say	[Wyatt Warp]\nMm? Wait, did Costello send you?\nThe Pink Rose headquarters said it'd send help to deal with the Buffalo Bandits.\nIt sent me adventurers.	[艾亞特 沃普]\n嗯？等等，是科斯特派你來的？\n粉紅玫瑰總部說會派人來處理草寇。\n結果派來的是冒險家。
+say	[Wyatt Warp]\nBy the way, where's Costello? He's the mayor? He can't disappear on me at a critical time like this!\nOh, right? He didn't disappear. He's at the dock, so he could leave at a moment's notice.	[艾亞特 沃普]\n對了，科斯特在哪？他是鎮長耶？這種緊要關頭他可不能給我消失！\n喔，對喔？他沒消失。他在碼頭，好隨時能開溜。
+say	[Wyatt Warp]\nWhy do I keep forgetting I can't expect anything from that man?\nAt least I have you, Adventurer. I'm sure we can handle this between us two.	[艾亞特 沃普]\n我怎麼老是忘記，那傢伙根本靠不住？\n至少還有你，冒險家。我相信我們兩個能搞定這件事。
+say	[Wyatt Warp]\nDid you hear that the bandits attacked our freight train and stole all the ores in it?\nGood, then you also must know they took up residence in our mine.	[艾亞特 沃普]\n你聽說草寇襲擊我們的貨運列車，把車上的礦石全搶走了嗎？\n很好，那你也知道他們佔據了我們的礦山。
+say	[Wyatt Warp]\nI understand why Pink Rose is not happy about this.\nThe ^4d4dffpurple ores^000000 produced in the mine are pretty lucrative. In fact, they're Pink Rose's best-selling product.	[艾亞特 沃普]\n我能理解粉紅玫瑰為什麼不高興。\n礦山產的^4d4dff紫色礦石^000000利潤很高，其實是粉紅玫瑰最暢銷的商品。
+say	[Wyatt Warp]\nHell, they're the reason this village exists.\nAnd the bandits stole them from the company.\nIt's completely understandable why the company is so agitated.	[艾亞特 沃普]\n見鬼，這村子就是因為那些礦石才存在的。\n草寇從公司手上把礦石搶走了。\n公司會這麼焦躁也完全可以理解。
+say	[Wyatt Warp]\nAnd now, I've just received a letter from those barbarians.\nThey want to bargain over the ores that they've stolen.\nI don't know what they'd demand in exchange for the ores,	[艾亞特 沃普]\n然後，我剛收到那群野蠻人寄來的信。\n他們想拿搶走的礦石來談條件。\n我不知道他們要用礦石換什麼，
+say	[Wyatt Warp]\nbut according to that letter, the bandit leader ^4d4dffJohnny James^000000 wants to talk to someone from our side, one on one.\nIt has to be Costello, right?	[艾亞特 沃普]\n不過照信上說，草寇首領^4d4dff喬尼 詹姆斯^000000想跟我們這邊派一個人單獨談。\n應該得是科斯特吧？
+say	[Wyatt Warp]\nOr maybe you could meet him instead, pretending to be someone from Headquarters. I'll go with you.	[艾亞特 沃普]\n或者你可以代替他去見對方，假裝是總部的人。我陪你去。
+menu	We should talk to Mayor Costello first.	我們應該先跟科斯特鎮長談談。
+menu	That's an interesting idea.	這主意挺有意思的。
+say	[Wyatt Warp]\nAlright, then go talk to him.\nIf we can't avoid this meeting, then we'd better be prepared.	[艾亞特 沃普]\n好，那就去找他談吧。\n既然躲不掉這次會面，最好先做好準備。
+say	[Wyatt Warp]\nI'm sure you can find Costello by the dock, as usual.\nI already know what he's going to say, but he's the mayor; at least he needs to know what's going on.	[艾亞特 沃普]\n科斯特應該跟平常一樣在碼頭附近。\n我早就知道他會怎麼說，不過他是鎮長，至少得讓他知道狀況。
+say	[Wyatt Warp]\nThe company sent a capable adventurer this time.\nWe can take care of this between us two, but the mayor needs to know what's going on in his village.	[艾亞特 沃普]\n公司這次派來的是能幹的冒險家。\n我們兩個就能搞定，不過鎮長得知道自己村子裡發生了什麼事。
+say	[Wyatt Warp]\nAlright, then go talk to him.\nIn the meantime, I'll prepare for the meeting.	[艾亞特 沃普]\n好，那就去找他談吧。\n我這段時間先準備開會的事。
+say	[Wyatt Warp]\nI'm sure you can find Costello by the dock, as usual.	[艾亞特 沃普]\n科斯特應該跟平常一樣在碼頭附近。
+say	I'll meet you here again later.	我們待會兒在這裡碰面。
+say	[Wyatt Warp]\nI'm sure you can find Costello by the dock, as usual.\nI'll meet you here again later.	[艾亞特 沃普]\n科斯特應該跟平常一樣在碼頭附近。\n我們待會兒在這裡碰面。
+say	[Wyatt Warp]\nAh, you're back.\nI'm ready for the meeting.\nIt'll be just you and me, right?	[艾亞特 沃普]\n啊，你回來了。\n我準備好去開會了。\n就你跟我兩個，對吧？
+say	[Wyatt Warp]\nWhat about Costello?\nThere's no way he'd want to go there.\nI knew it'd be you instead of him.	[艾亞特 沃普]\n科斯特呢？\n他怎麼可能想去。\n我就知道會是你代替他。
+say	[Wyatt Warp]\nIt's about time to meet the bandits.\nExit the village through the eastern gate, and you'll be in the ^4d4dffKiwawa Desert^000000.\nThat's what the Cacti call the wasteland. Anyway, there's an ^4d4dffunmoving freight train^000000 on the north side of the desert.	[艾亞特 沃普]\n差不多該去見草寇了。\n從村子東門出去，就是^4d4dff契瓦瓦沙漠^000000。\n那是凱特族對這片荒地的稱呼。總之，沙漠北邊有一列^4d4dff停駛的貨運列車^000000。
+say	[Wyatt Warp]\nIf you don't think you can find it, then just follow the railroad.\nWe'll wait for him by the train.\nLet's go see how ugly that leader of the Buffalo Bandits, ^4d4dffJohnny James^000000, is.	[艾亞特 沃普]\n如果你怕找不到，就沿著鐵軌走。\n我們在列車旁等他。\n來看看草寇首領^4d4dff喬尼 詹姆斯^000000長得有多醜。
+say	[Wyatt Warp]\nExit through the eastern gate and follow the railroad north. You'll see an ^4d4dffunmoving freight train^000000.\nLet's wait for the bandit by the train.	[艾亞特 沃普]\n從東門出去，沿著鐵軌往北走，就會看到一列^4d4dff停駛的貨運列車^000000。\n我們在列車旁等那個草寇。
+say	[Wyatt Warp]\nWelcome.\n*Chuckle* You're so useful. Just having you standing next to us works like a charm.	[艾亞特 沃普]\n歡迎。\n*呵呵*你真好用，光是站在我們旁邊就有奇效。
+say	[Wyatt Warp]\nAnyway, Johnny James is more stubborn than I thought.\nHe still hasn't told us where the stolen ores are.	[艾亞特 沃普]\n總之，喬尼 詹姆斯比我想的還頑固。\n他到現在還不肯說出被搶的礦石在哪。
+say	[Wyatt Warp]\nThat's possible.\nI'm guessing Albert Ford would want to talk to us soon.	[艾亞特 沃普]\n有可能。\n我猜艾伯特 福特很快就會想找我們談了。
+say	[Wyatt Warp]\nBut that's just temporary.	[艾亞特 沃普]\n不過那只是暫時的。
+say	That's right. We have to reclaim the mine too.	沒錯。我們還得把礦山搶回來。
+say	[Wyatt Warp]\nSo we've been discussing our next move.\nIvoka wants to turn him against the rest of his gang.	[艾亞特 沃普]\n所以我們一直在討論下一步。\n伊伏卡想讓他跟同夥反目。
+menu	He could just tell us where the ores are, and walk out of here free.	他只要說出礦石在哪，就能自由離開這裡。
+say	[Wyatt Warp]\nNormally, that'd be the first thing to come to mind.\nThe problem is,\nthis Johnny guy is not normal.\nOr maybe he's waiting for something.	[艾亞特 沃普]\n一般人第一個想到的就是這招。\n問題是，\n這個喬尼不是一般人。\n或者他在等什麼。
+say	[Wyatt Warp]\nEither way, his refusal to cooperate is making things difficult for us.\nI'm thinking we should wait until Albert contacts us for a meeting,	[艾亞特 沃普]\n不管怎樣，他不肯合作讓我們很頭痛。\n我是覺得應該等艾伯特聯絡我們開會，
+say	[Wyatt Warp]\nbut Ivoka has a different idea.\nLet's listen to what he has to say.	[艾亞特 沃普]\n不過伊伏卡有別的想法。\n聽聽他怎麼說吧。
+say	[Wyatt Warp]\nLet's listen to what Ivoka has to say.	[艾亞特 沃普]\n聽聽伊伏卡怎麼說吧。
+say	[Wyatt Warp]\n^4d4dffJohnny James is locked up in the basement^000000.\nLet's try to make him believe that Albert has betrayed him, and his only chance to get out of here is talking to us.	[艾亞特 沃普]\n^4d4dff喬尼 詹姆斯被關在地下室^000000。\n我們試著讓他相信艾伯特背叛了他，而他唯一的出路就是跟我們談。
+say	[Wyatt Warp]\nDid Johnny even give you the password to signal Albert?\nHe's helping us catch Albert.	[艾亞特 沃普]\n喬尼還真的把呼叫艾伯特的暗號告訴你了？\n他在幫我們抓艾伯特呢。
+say	[Wyatt Warp]\nAlright, then go meet with Albert.\nIn the meantime, I'll scare Johnny a little bit further.\nMwa hah hah!	[艾亞特 沃普]\n好，那你去見艾伯特吧。\n我趁這段時間再嚇嚇喬尼。\n哇哈哈哈！
+say	[Wyatt Warp]\nOh, right! I almost forgot that ^4d4dffShawn McCurdy^000000 wants to talk to you about the mine.\nYou can find him on the way out. Why don't you talk to him?	[艾亞特 沃普]\n喔，對了！我差點忘了，^4d4dff沙恩 麥考迪^000000想跟你談礦山的事。\n你出去的路上就會看到他，去跟他聊聊吧？
+say	[Wyatt Warp]\nWho knows? You might find something to use against the Buffalo Bandits.	[艾亞特 沃普]\n誰知道呢？說不定你能找到對付草寇的東西。
+say	[Wyatt Warp]\nI'll let you handle the negotiation with Albert.\nI want to get him while he thinks you really came from Headquarters.	[艾亞特 沃普]\n跟艾伯特談判就交給你了。\n我想趁他還以為你真的是總部的人時抓住他。
+say	[Wyatt Warp]\nOh, and you should talk to Shawn McCurdy on your way out.\nHe said he has something important to tell you.	[艾亞特 沃普]\n喔，還有，出去的路上記得找沙恩 麥考迪談談。\n他說有重要的事要告訴你。
+say	[Wyatt Warp]\nI see.\nWe could use it to convince the bandits that the mine is not as useful as they think it is.\nAnd that's not a complete lie. Or it won't be, soon.	[艾亞特 沃普]\n原來如此。\n我們可以用這個讓草寇相信，礦山沒有他們想的那麼有用。\n而且這也不完全是謊話。或者說，很快就不是了。
+say	[Wyatt Warp]\nThis depends on you and Shawn.\nLike Shawn said, go to the second level in the mine, get an ore, and show it to Albert.\nThat'll tame him further.	[艾亞特 沃普]\n這就看你和沙恩了。\n就照沙恩說的，去礦山 2 樓拿一塊礦石給艾伯特看。\n這樣能讓他更服貼。
+say	[Wyatt Warp]\nHow can I get to the mine?\nFollow the railroad east.\nTry to stay in the right track.	[艾亞特 沃普]\n要怎麼去礦山？\n沿著鐵軌往東走，\n盡量走在正確的軌道上。
+say	[Wyatt Warp]\nShawn was right.\nGive me the ore.\nI'll give it to Shawn.	[艾亞特 沃普]\n沙恩說得沒錯。\n把礦石給我，\n我拿去給沙恩。
+say	[Wyatt Warp]\nUm? What's that hair in your hand?\nAlbert's mane?\nDid you really take care of him?	[艾亞特 沃普]\n嗯？你手上那撮毛是什麼？\n艾伯特的鬃毛？\n你真的把他解決了？
+say	[Wyatt Warp]\nGeez, you adventurers are a scary sort.\nMm? No? Oh, he gave it to you.\nAh, to fool Johnny!	[艾亞特 沃普]\n天啊，你們冒險家真可怕。\n嗯？沒有？喔，是他給你的。\n啊，是為了騙喬尼！
+say	[Wyatt Warp]\n*Shakes his head* Hah hah hah.\nAlright, go talk to Johnny one last time.\nWe should at least let him have good dreams, right?	[艾亞特 沃普]\n*搖頭*哈哈哈。\n好吧，最後再去跟喬尼談一次。\n至少讓他做個好夢，對吧？
+say	[Wyatt Warp]\nAlright, then I'll let Shawn handle this.\nCould you go tell Shawn where the ores are?\nI'll talk to Costello.	[艾亞特 沃普]\n好，那這件事就交給沙恩處理。\n你可以去告訴沙恩礦石在哪嗎？\n我去跟科斯特談。
+say	[Wyatt Warp]\nOh, and\nI think it's time we warn Albert.\nTell him the longer they stay inside the mine, the slimmer their chances of living.	[艾亞特 沃普]\n喔，還有，\n我想是時候警告艾伯特了。\n告訴他，他們在礦山待得越久，活命的機會就越小。
+menu	Are you just going to fight them?	你打算直接跟他們開打嗎？
+say	[Wyatt Warp]\nYes, we're done talking.\nIt's time to threaten them.\nFor now, ^4d4dfflook for the ores with Shawn.^000000	[艾亞特 沃普]\n對，談判結束了。\n該威脅他們了。\n現在先^4d4dff跟沙恩一起找礦石。^000000
+say	[Wyatt Warp]\nOnce we get the ores back, we'll have nothing to worry about.\nEliminate Buffalo Bandits around Rock Ridge and the mine,\nand show their ^4d4dffmufflers and scarves to Albert.^000000	[艾亞特 沃普]\n只要拿回礦石，我們就沒什麼好擔心的了。\n消滅洛克理奇和礦山附近的草寇，\n再把他們的^4d4dff圍巾和領巾拿給艾伯特看。^000000
+say	[Wyatt Warp]\nHe's stupid, but even he'd know what that means.\n*Chuckle* Who knew adventurers could be so useful?\nI'm going to tell Costello to recruit more adventurers like you!	[艾亞特 沃普]\n他雖然笨，但也會懂那是什麼意思。\n*呵呵*誰想得到冒險家這麼好用？\n我要叫科斯特多招募一些像你這樣的冒險家！
+say	[Wyatt Warp]\nNow go to ^4d4dffShawn McCurdy^000000, will you?\nWe're almost done with the bandits!\nHang in there!	[艾亞特 沃普]\n現在去找^4d4dff沙恩 麥考迪^000000吧？\n草寇的事就快解決了！\n撐著點！
+say	[Wyatt Warp]\nNow go to ^4d4dffShawn McCurdy^000000, will you?\nWe're almost done with the bandits!	[艾亞特 沃普]\n現在去找^4d4dff沙恩 麥考迪^000000吧？\n草寇的事就快解決了！
+say	[Wyatt Warp]\nOnce we retrieve our ores, we'll take down the bandits!\nDon't forget to teach Albert a lesson this time.	[艾亞特 沃普]\n等拿回礦石，我們就去收拾草寇！\n這次別忘了給艾伯特一點教訓。
+say	[Wyatt Warp]\n*Chuckle* What should I do with the Buffalo Bandits?\nJust the thought of toying with them gets me excited.	[艾亞特 沃普]\n*呵呵*該怎麼處置那些草寇呢？\n光想到要好好整他們，我就興奮起來了。
+say	[Wyatt Warp]\nShawn said you'd bring the ore box. Where is it?\nIf you left it somewhere because it's heavy, please go bring it.	[艾亞特 沃普]\n沙恩說你會把礦石箱帶來，在哪裡？\n如果你嫌太重放在哪裡了，請去拿過來。
+say	[Wyatt Warp]\nHow did it go?\nYou've declared war against Albert Ford.	[艾亞特 沃普]\n結果怎麼樣？\n你已經對艾伯特 福特宣戰了。
+say	[Wyatt Warp]\nMwa hah hah hah!\nThis is exactly what I've wanted!\nWe'd better bring in more adventurers, so we could get rid of the bandits at once!	[艾亞特 沃普]\n哇哈哈哈哈！\n這正是我想要的！\n我們最好再找更多冒險家來，一口氣把草寇清光！
+say	[Wyatt Warp]\nYou're the hero of Rock Ridge.\nThe first level in the mine is done for, but the second floor has enough reserve to keep us going for a while. The problems with the mine are solved.	[艾亞特 沃普]\n你是洛克理奇的英雄。\n礦山 1 樓已經挖不出東西了，不過 2 樓的蘊藏量還夠我們撐一陣子。礦山的問題解決了。
+say	[Wyatt Warp]\nThe only thing left for me to do is reward you.\nHere, pick one you like.\nRock Ridge thanks you\nfor your help.	[艾亞特 沃普]\n我剩下要做的就是獎勵你。\n來，挑一個你喜歡的。\n洛克理奇感謝你\n的幫忙。
+say	[Wyatt Warp]\nBoth badges are worn by us Vigilantes, but they provide different effects.\nI have {*}\nand {*}.\nPick one you like.	[艾亞特 沃普]\n這兩種徽章都是我們巡守隊配戴的，不過效果不同。\n我有{*}\n和{*}。\n挑一個你喜歡的。
+menu	Vigilante Badge (L)	巡守隊徽章（左）
+menu	Vigilante Badge (R)	巡守隊徽章（右）
+say	[Wyatt Warp]\nDo you want {*}?\nExcellent choice!\nAre you certain you want this?	[艾亞特 沃普]\n你要{*}嗎？\n好眼光！\n確定要這個嗎？
+say	[Wyatt Warp]\nYou want to be careful\nabout what you get, I see.\nTake your time.	[艾亞特 沃普]\n看來你很謹慎\n挑選要拿什麼。\n慢慢來。
+say	[Wyatt Warp]\nHere, you've earned it.\nBe proud of yourself.\nAnd this is reward money.	[艾亞特 沃普]\n來，這是你應得的。\n為自己驕傲吧。\n這是獎金。
+say	[Wyatt Warp]\nYou've brought hope back to Rock Ridge.\nYoung hero,\nStand tall and travel the world like you own it!	[艾亞特 沃普]\n你為洛克理奇帶回了希望。\n年輕的英雄，\n抬頭挺胸，像這世界屬於你一樣去闖蕩吧！
+say	[Ivoka Skudi]\nThis is the sheriff's office.\nIt's where those who did something that they shouldn't come in handcuffs.	[伊伏卡 史庫迪]\n這裡是警長辦公室。\n做了不該做的事的人，會戴著手銬被帶來這裡。
+say	[Ivoka Skudi]\nJohnny must be worried about losing his place in his gang, even though he acts as if he's not.\nAlbert ran once already.	[伊伏卡 史庫迪]\n喬尼一定很擔心自己在幫裡的地位不保，雖然他裝得一副不在乎的樣子。\n艾伯特已經逃過一次了。
+say	[Ivoka Skudi]\nAh, of course, Albert ran. That's so he could bring his friends with him.\nWell, let me rephrase that? We let him run.	[伊伏卡 史庫迪]\n啊，當然，艾伯特逃走了，好回去把他的同伴帶來。\n嗯，我換個說法吧？是我們故意放他逃的。
+say	[Ivoka Skudi]\nAnd what do you think Johnny thought when he saw that?	[伊伏卡 史庫迪]\n那你覺得喬尼看到那一幕會怎麼想？
+menu	He probably thought Albert betrayed him.	他大概會以為艾伯特背叛了他。
+say	[Ivoka Skudi]\nThat's right. The seeds of distrust have been planted. All we have to do now is	[伊伏卡 史庫迪]\n沒錯。不信任的種子已經種下了。我們現在只要
+say	[Ivoka Skudi]\ntell Johnny that Albert and the others have abandoned him. Albert is their leader now!\nIt's a cliche, but totally convincing, isn't it?	[伊伏卡 史庫迪]\n告訴喬尼，艾伯特他們拋棄他了。現在艾伯特才是老大！\n雖然老套，但很有說服力吧？
+say	[Ivoka Skudi]\nAh, you have a point. And that's more plausible, isn't it?\nAnd this is where you come into play, Adventurer.	[伊伏卡 史庫迪]\n啊，你說得有道理。這樣更可信，對吧？\n接下來就輪到你上場了，冒險家。
+say	[Ivoka Skudi]\nSomeone needs to convince Albert that Johnny isn't worth a dime as a hostage,\nand we're hoping that'd be you.	[伊伏卡 史庫迪]\n得有人讓艾伯特相信，喬尼當人質一文不值，\n我們希望那個人是你。
+say	[Ivoka Skudi]\nTell him\nwe don't need the ores\nand make him think that he has no bargaining chip.	[伊伏卡 史庫迪]\n告訴他，\n我們不需要那些礦石，\n讓他以為自己手上沒有談判籌碼。
+say	[Ivoka Skudi]\nAnd that it's Johnny that we've wanted all this time.\nIf we can make him believe that, then we can negotiate from a position of strength.	[伊伏卡 史庫迪]\n還有，我們從頭到尾要的就是喬尼。\n只要能讓他相信這點，我們就能站在優勢談判。
+menu	What about the mine?	那礦山呢？
+say	[Ivoka Skudi]\nYou could just tell him that HQ is considering to shut it down.\nIt's not like those buffaloes have a way to confirm that.	[伊伏卡 史庫迪]\n你就跟他說總部正在考慮關閉礦山。\n反正那些水牛也沒辦法確認。
+say	[Ivoka Skudi]\nIf it's necessary, I could spread a rumor that all the job openings in the village are filled. *Chuckle*	[伊伏卡 史庫迪]\n必要的話，我可以放出風聲，說村裡的職缺都補滿了。*呵呵*
+say	[Ivoka Skudi]\nWe could tell him Albert has given up on him,\nand that he's turning everyone else against him to become their leader.	[伊伏卡 史庫迪]\n我們可以跟他說艾伯特已經放棄他了，\n還煽動其他人跟他作對，想自己當老大。
+say	[Wyatt Warp]\nHmm, this isn't a bad idea.\nI wonder what Costello thinks.\nHe'd probably say something stupid, like ^4d4dffpaying them a million Zeny or so for the ores^000000.	[艾亞特 沃普]\n嗯，這主意不錯。\n不知道科斯特怎麼想。\n他大概會說些蠢話，像是^4d4dff付他們一百萬 Zeny 左右把礦石買回來^000000。
+say	[Wyatt Warp]\nHe wants to solve everything with money? Other people's money.\nI say we should go with our plan for now.	[艾亞特 沃普]\n他想什麼事都用錢解決？還是用別人的錢。\n我看我們先照我們的計畫走。
+say	[Wyatt Warp]\nYou have a very important role in this gig.\nIt was good we lied in the first meeting and said that you were from Headquarters.	[艾亞特 沃普]\n你在這次行動裡扮演很重要的角色。\n還好第一次會面時我們撒了謊，說你是總部派來的。
+say	[Wyatt Warp]\nNow, let's take care of Johnny first, shall we?\nAlbert's spy has been going in and out of the basement.	[艾亞特 沃普]\n好，我們先處理喬尼吧？\n艾伯特的探子一直在地下室進進出出。
+say	[Wyatt Warp]\nIvoka's right.\nLet the spy see you talk to Johnny.\nAnd convince Johnny that Albert has given up on you.	[艾亞特 沃普]\n伊伏卡說得對。\n讓那個探子看到你跟喬尼說話。\n然後讓喬尼相信艾伯特已經放棄他了。
+say	[Ivoka Skudi]\nWe'll be counting on you, Adventurer!\nDon't give Johnny a chance to think.	[伊伏卡 史庫迪]\n就靠你了，冒險家！\n別給喬尼思考的機會。
+say	[Ivoka Skudi]\nJohnny is locked up in the underground jail.\nLet's go play him!	[伊伏卡 史庫迪]\n喬尼被關在地下牢房。\n我們去耍耍他吧！
+say	[Ivoka Skudi]\nKnock on the rock in front of the mine three times, and Albert would come out.\nI thought that was the signal the miners use for mealtime.	[伊伏卡 史庫迪]\n在礦山前的岩石上敲三下，艾伯特就會出來。\n我還以為那是礦工們用來喊吃飯的暗號。
+say	[Ivoka Skudi]\nStupid buffaloes.\nThey can't even come up with their own signals.	[伊伏卡 史庫迪]\n笨水牛。\n連自己的暗號都想不出來。
+say	[Ivoka Skudi]\nIt worked!\nCome on, let's go play Johnny!\n*Chuckle*	[伊伏卡 史庫迪]\n成功了！\n走吧，去耍耍喬尼！\n*呵呵*
+say	[Ivoka Skudi]\nI can imagine how the buffaloes would react.\nI'd better train our vigilantes harder.	[伊伏卡 史庫迪]\n我想像得到那些水牛會有什麼反應。\n我最好把我們的巡守隊練得更勤一點。
+say	[Ivoka Skudi]\nYou can't get in there.\nIt's a jail cell.	[伊伏卡 史庫迪]\n你不能進去。\n那是牢房。
+say	[Ivoka Skudi]\nI told you I can take care of him.\nYou didn't have to come down here to talk to him.	[伊伏卡 史庫迪]\n我說過我能搞定他。\n你不必下來這裡跟他說話。
+say	[Ivoka Skudi]\nWhat negotiation?\nEven his second-in-command has given up on him.\nHe's useless as a hostage.	[伊伏卡 史庫迪]\n談什麼判？\n連他的副手都放棄他了。\n他當人質一點用也沒有。
+say	[Ivoka Skudi]\nThe only thing left to do is hang him, so the others will learn not to mess with us again!\nMr. Future Mayor.	[伊伏卡 史庫迪]\n剩下能做的就是把他吊死，讓其他人學乖，別再來惹我們！\n對吧，未來的鎮長先生。
+say	[Ivoka Skudi]\nEven the Sheriff agrees with me.\nHow does tomorrow sound? Or the day after tomorrow?\nWait, today's better. It's a perfect day to hang a buffalo!	[伊伏卡 史庫迪]\n連警長都同意我的看法。\n明天如何？還是後天？\n等等，今天更好。今天正適合吊死一頭水牛！
+say	[Johnny James]\nYou've been telling me strange stuff.\nWhat do you want?	[喬尼 詹姆斯]\n你一直跟我講些莫名其妙的話。\n你到底想怎樣？
+menu	Albert is the new leader of your gang now.	艾伯特現在是你們幫派的新老大了。
+say	[Johnny James]\nWhat are you talking about?!\nDo you think I'd believe you?	[喬尼 詹姆斯]\n你在說什麼鬼話？！\n你以為我會信嗎？
+menu	He said he'd sell the ores to us for a million Zeny.	他說要用一百萬 Zeny 把礦石賣給我們。
+say	[Johnny James]\nWhat? Albert, that moron!\nAre you not lying?\nWhy are you telling me this?	[喬尼 詹姆斯]\n什麼？艾伯特那個白癡！\n你沒騙我？\n你為什麼要告訴我這些？
+menu	So you could prepare yourself for your punishment.	好讓你有心理準備接受懲罰。
+say	[Johnny James]\nHey, hey!\nDo I have no chance to get out of here?\nAm I going to die here?	[喬尼 詹姆斯]\n喂、喂！\n我沒機會出去了嗎？\n我會死在這裡嗎？
+say	[{*}]\nAlbert wants us to pay him for the ores.\nBut we don't have to pay him if you tell us where they are.	[{*}]\n艾伯特要我們花錢買回礦石。\n不過只要你告訴我們礦石在哪，我們就不必付錢給他。
+say	[{*}]\nBesides, we also want the mine back. We're not at all comfortable making a deal with him.\nJohnny, if you help us, we could get the ores back without spending money.	[{*}]\n而且我們也想把礦山拿回來，一點也不想跟他做交易。\n喬尼，只要你幫我們，我們就能不花一毛錢拿回礦石。
+say	[{*}]\nAnd if you help us, we'll take care of Albert for you. He gets in our way to get the mine back, anyway.\nWhat do you say?	[{*}]\n而且只要你幫我們，我們會替你收拾艾伯特。反正他也擋著我們拿回礦山。\n你覺得怎麼樣？
+say	[{*}]\nJust so you know, this offer won't be on the table too long.\nI hope you'll make the right decision.	[{*}]\n先說清楚，這個提議不會等太久。\n希望你做出正確的決定。
+menu	Stop looking outside the window.	別再看窗外了。
+say	[Ivoka Skudi]\nYes, we've known about the spy.\nHe's here to see when you'd finally be hanged.	[伊伏卡 史庫迪]\n對，我們早就知道有探子了。\n他是來看你什麼時候被吊死的。
+say	[Ivoka Skudi]\nIf he was here to save you, he would've tried to talk to you through the bars, wouldn't he?\nIf I were him, I would've tried to pass you a note.	[伊伏卡 史庫迪]\n他要是來救你的，早就隔著鐵窗跟你說話了，不是嗎？\n換成是我，會想辦法塞張紙條給你。
+say	[Ivoka Skudi]\nHas he passed you a note?\nHas he at least made an inmate deposit for you?	[伊伏卡 史庫迪]\n他有塞紙條給你嗎？\n至少有幫你存點牢飯錢嗎？
+say	[Johnny James]\nI'll tell you where the ores are\nif you let me go.\nAnd one more condition.	[喬尼 詹姆斯]\n只要你們放我走，\n我就告訴你們礦石在哪。\n還有一個條件。
+say	[Johnny James]\n...Can you take care of that traitor, Albert?\nI'll tell you the password you can use to call him out of hiding.	[喬尼 詹姆斯]\n……你們能幫我解決那個叛徒艾伯特嗎？\n我告訴你們把他從藏身處叫出來的暗號。
+say	[Johnny James]\n^4d4dffKnock on the concave rock in front of the mine three times,^000000 and Albert will come out.\nYou can take care of him, then.	[喬尼 詹姆斯]\n^4d4dff在礦山前那塊凹陷的岩石上敲三下，^000000艾伯特就會出來。\n到時候你們就可以收拾他。
+say	[Johnny James]\nAnd bring me ^4d4dffhis mane^000000 as proof.\nIf Albert is still alive by the time I'm out of here, I can't go back to my gang.\nI want him gone.	[喬尼 詹姆斯]\n然後把^4d4dff他的鬃毛^000000帶來當證據。\n要是我出去時艾伯特還活著，我就回不了幫裡了。\n我要他消失。
+say	[Johnny James]\nI'll tell you where the ores are afterward.	[喬尼 詹姆斯]\n之後我就告訴你們礦石在哪。
+say	[Johnny James]\n...Damn it!\nDon't come back until you have ^4d4dffAlbert's mane^000000 to show to me, got it?\nNow get outta here!	[喬尼 詹姆斯]\n……可惡！\n沒拿到^4d4dff艾伯特的鬃毛^000000給我看之前別回來，聽到沒？\n現在給我滾！
+say	[Johnny James]\nDon't come back until you have ^4d4dffAlbert's mane^000000 to show to me, got it?\nNow get outta here!	[喬尼 詹姆斯]\n沒拿到^4d4dff艾伯特的鬃毛^000000給我看之前別回來，聽到沒？\n現在給我滾！
+say	[Johnny James]\nBring me that bastard's mane!	[喬尼 詹姆斯]\n把那個混蛋的鬃毛帶來給我！
+say	[Johnny James]\nThat sly bastard, he betrayed me!\nWhen he got drunk, he used to tell me he'd live longer than I would.	[喬尼 詹姆斯]\n那個狡猾的混蛋，竟敢背叛我！\n他以前喝醉時常說他會活得比我久。
+say	[Johnny James]\nHis spy outside the window even pointed his fingers like guns at me!\nHow's Albert?	[喬尼 詹姆斯]\n他在窗外的探子還用手指比槍對著我！\n艾伯特怎麼樣了？
+menu	Show him his mane.	拿出他的鬃毛給喬尼看。
+say	[Johnny James]\n...Are you sure he's dead?\nBecause his spy just pointed his fingers like guns at me.	[喬尼 詹姆斯]\n……你確定他死了？\n他的探子剛剛還用手指比槍對著我。
+menu	He probably hasn't heard.	他大概還沒聽說吧。
+say	[Johnny James]\n...Maybe you're right. Did you come here as soon as you were done with him?\nThat's why his spy hasn't heard about his death.	[喬尼 詹姆斯]\n……說不定你說得對。你一解決他就直接來這裡了？\n所以他的探子才還沒聽說他死了。
+say	[Johnny James]\nAlright, that makes sense.\nWhen I get out of here, I'll send that guy to join Albert in Hell.\n*Chuckle*	[喬尼 詹姆斯]\n好，這說得通。\n等我出去，就送那傢伙下地獄跟艾伯特作伴。\n*呵呵*
+say	[Johnny James]\nThat traitor thought he'd live longer than I would.\nLook who's still breathing now!	[喬尼 詹姆斯]\n那個叛徒以為自己會活得比我久。\n看看現在是誰還有氣在！
+say	[Johnny James]\nAlright, I'll tell you where the ores are.\nThey're ^4d4dffunder the elevator on the second floor of the mine^000000.\nWe broke the elevator, so we could hide them underneath it.	[喬尼 詹姆斯]\n好，我告訴你們礦石在哪。\n就在^4d4dff礦山 2 樓的升降梯底下^000000。\n我們把升降梯弄壞，好把礦石藏在下面。
+say	[Johnny James]\nIt'll take many of you wimps to lift the elevator.\nGood luck.\nAnd don't forget to tell the sheriff I cooperated.	[喬尼 詹姆斯]\n你們這些弱雞得很多人才抬得動升降梯。\n祝你們好運。\n還有，別忘了跟警長說我有合作。
+say	[Johnny James]\nGrr, if I get out of here...\n*Chuckle* I'll make you pay for humiliating me.	[喬尼 詹姆斯]\n哼，等我出去……\n*呵呵*我會讓你為羞辱我付出代價。
+say	[Johnny James]\nWhat's taking you so long?\nI don't like waiting.	[喬尼 詹姆斯]\n你怎麼這麼慢？\n我討厭等人。
+say	[Ivoka Skudi]\n(Whispering) He's more simpleminded than I thought. Let's go report to the Sheriff.	[伊伏卡 史庫迪]\n（小聲）他比我想的還單純。我們去跟警長報告吧。
+menu	I'm from Headquarters.	我是總部派來的。
+menu	I'm the mayor.	我是鎮長。
+say	It's worthless and abandoned.	那裡沒價值，已經廢棄了。
+say	[Wyatt Warp]\nIvoka's plan worked flawlessly.\nAnd it only worked because he and his friends are Cacti.	[艾亞特 沃普]\n伊伏卡的計畫進行得完美無缺。\n而且正因為他和他的朋友是凱特族，這招才行得通。
+say	[Wyatt Warp]\nIf Costello was with us, this plan might not have worked.\nYou being a stranger has distracted them more effectively than we thought.	[艾亞特 沃普]\n要是科斯特跟我們在一起，這計畫可能就不管用了。\n你是生面孔，比我們想的更能讓他們分心。
+say	[Wyatt Warp]\nAnd now we can negotiate with the bandits on equal footing.\nWho knows? We could trade Johnny for the stolen ores.	[艾亞特 沃普]\n現在我們可以跟草寇平起平坐地談判了。\n誰知道呢？說不定能拿喬尼換回被搶的礦石。
+say	[Wyatt Warp]\nLet's go back to my office.	[艾亞特 沃普]\n回我的辦公室吧。
+say	[Shawn McCurdy]\nI'm worried we miners might not be able to work for a long time,\nand we can't afford that.\nThis is because of the bandits, right?	[沙恩 麥考迪]\n我擔心我們礦工會有好長一段時間不能工作，\n我們可撐不了那麼久。\n這都是草寇害的，對吧？
+say	[Shawn McCurdy]\nOh, are you the adventurer who I've heard might become our new mayor?\nNice to meet you! My name's Shawn McCurdy, and I'm a foreman at the mine.\nYou can call me Shawn.	[沙恩 麥考迪]\n喔，你就是聽說可能會當我們新鎮長的那位冒險家嗎？\n幸會！我叫沙恩 麥考迪，是礦山的工頭。\n叫我沙恩就好。
+say	[Shawn McCurdy]\nSheriff Warp told you everything, right?\nI've heard you've been busy because of the negotiation with the bandits.	[沙恩 麥考迪]\n沃普警長都跟你說了吧？\n聽說你為了跟草寇談判忙得很。
+say	[Shawn McCurdy]\nIt also has to do with the mine, doesn't it?\nI might have a weapon you could use against one of them, Albert Ford.	[沙恩 麥考迪]\n這也跟礦山有關吧？\n我或許有個武器，可以用來對付他們其中一個——艾伯特 福特。
+menu	What would that be?	是什麼？
+say	[Shawn McCurdy]\nUnprocessed ores. Just like the ones that the bandits stole from us.\nThese ores are worthless unless they're processed,	[沙恩 麥考迪]\n原礦。就跟草寇從我們這裡搶走的一樣。\n這些礦石沒經過加工就一文不值，
+say	[Shawn McCurdy]\njust like diamonds.\nIn other words, the ores have no use for the bandits.	[沙恩 麥考迪]\n就跟鑽石一樣。\n換句話說，那些礦石對草寇根本沒用。
+say	[Shawn McCurdy]\nThe ores that they stole equal three months worth of work.\nAnd that's not a lot, contrary to what most people think.	[沙恩 麥考迪]\n他們搶走的礦石大概是三個月的工作量。\n跟大家想的不一樣，那其實不算多。
+say	[Shawn McCurdy]\nThere was only one floor inside the mine,\nbut recently, we've drilled another floor below it.\nThere are a lot of ores buried in that floor, so we've been producing several times the amount we did on the first floor.	[沙恩 麥考迪]\n礦山原本只有一層，\n不過最近我們在下面又挖了一層。\n那一層埋了很多礦石，所以產量是 1 樓的好幾倍。
+say	[Shawn McCurdy]\nIf necessary, we could produce a few weeks worth of ores in a matter of days.\nWe just can't work because of the bandits squatting in the mine.	[沙恩 麥考迪]\n必要的話，我們幾天內就能挖出好幾週份的礦石。\n只是草寇賴在礦山裡，我們沒辦法工作。
+menu	So the mine is useless at the moment.	所以礦山現在沒用了。
+say	[Shawn McCurdy]\nNo. Because there's a way to get to the second floor of the mine.\nAnd that's the weapon I was talking about.\nThe bandits are only on the first floor. We could sneak into the second floor and continue to mine.	[沙恩 麥考迪]\n不。因為有條路能通到礦山 2 樓。\n這就是我說的武器。\n草寇只待在 1 樓，我們可以偷偷溜進 2 樓繼續挖礦。
+say	[Shawn McCurdy]\nAnd that'll show those bandits they've been wasting their time squatting in the mine.	[沙恩 麥考迪]\n這樣就能讓那些草寇知道，他們賴在礦山裡根本是白費工夫。
+menu	Then what are you waiting for?	那你還在等什麼？
+say	[Shawn McCurdy]\nNow, this is the problem.\nWhen we first opened the second floor, there was no elevator,\nso we had to drill the vents and the workers' passage directly from the ground level.	[沙恩 麥考迪]\n問題就在這裡。\n我們剛開 2 樓的時候還沒有升降梯，\n所以通風口和工人通道都是直接從地面挖下去的。
+say	[Shawn McCurdy]\nSince the elevator started operating, we stopped using the passage,\nbut it's not blocked. We can still use it.	[沙恩 麥考迪]\n升降梯開始運作後，我們就不走那條通道了，\n不過通道沒有封起來，還能用。
+say	[Shawn McCurdy]\nAnd I don't think the bandits know about it.\nThat temporary passage is connected to the farthest corner on the second floor,	[沙恩 麥考迪]\n而且我想草寇不知道這條路。\n那條臨時通道連到 2 樓最深處的角落，
+say	[Shawn McCurdy]\nand the bandits didn't bother checking so deep.\nI can tell because no bandit is there around the opening.	[沙恩 麥考迪]\n草寇懶得檢查那麼深的地方。\n我看得出來，因為入口附近一個草寇也沒有。
+say	[Shawn McCurdy]\nSo I'm thinking we should sneak into the second floor and gather ores.\nSince the bandits set up shop in the mine, most of the experienced miners left.	[沙恩 麥考迪]\n所以我想偷偷溜進 2 樓採礦石。\n自從草寇在礦山裡安營紮寨，有經驗的礦工大多走了。
+say	[Shawn McCurdy]\nAnd the temporary passage isn't safe, not since it was re-drilled.\nOnly people as strong as you could go in and out of it without getting hurt.	[沙恩 麥考迪]\n而且那條臨時通道重新挖過之後就不安全了。\n只有像你這麼強的人，才能進出而不受傷。
+say	[Shawn McCurdy]\nYou have to go to the mine for the negotiation with Albert, anyway.\nYou could pick up a few ores on your way to the meeting place and show them to him.	[沙恩 麥考迪]\n反正你也得去礦山跟艾伯特談判。\n你可以在去會面地點的路上順便撿幾塊礦石，拿給他看。
+say	[Shawn McCurdy]\nThe entrance to the second floor of the mine is ^4d4dfffarther south from the main entrance of the mine^000000.\nI need to make some arrangements. I'll meet you there.	[沙恩 麥考迪]\n礦山 2 樓的入口在^4d4dff礦山正門再往南的地方^000000。\n我得先安排一些事，我們在那裡碰面。
+say	[Shawn McCurdy]\nThe temporary passage drilled for development purposes will stay useful.\nFor adventurers like you, and for Rock Ridge, of course.	[沙恩 麥考迪]\n當初為了開發挖的臨時通道還會派上用場。\n對你這樣的冒險家，當然對洛克理奇也是。
+say	[Shawn McCurdy]\nSo I've heard.\nI've made all the necessary arrangements.\nWho knew they'd be hidden right under our nose?	[沙恩 麥考迪]\n我聽說了。\n需要的安排我都準備好了。\n誰想得到礦石就藏在我們眼皮底下？
+say	[Shawn McCurdy]\nThis explains why the bandits have been standing guard around the mine.\nNow it all clicks into place.	[沙恩 麥考迪]\n難怪草寇一直在礦山周圍站崗。\n現在一切都說得通了。
+say	[Shawn McCurdy]\nWe know another passage leads to the second floor of the mine.\nLet's go!	[沙恩 麥考迪]\n我們知道還有另一條路通往礦山 2 樓。\n走吧！
+say	[Shawn McCurdy]\nSoon, I'm going to take a few miners who recovered enough to work on the second floor of the mine.\nWe'll have to be careful, of course, since the bandits are still inside the mine.	[沙恩 麥考迪]\n過不久，我會帶幾個已經恢復到能工作的礦工去礦山 2 樓。\n當然得小心點，因為草寇還在礦山裡。
+say	[Shawn McCurdy]\nThey're on the first floor, so we're just going to block the elevator.\nThere are many things to do.	[沙恩 麥考迪]\n他們在 1 樓，所以我們只要把升降梯堵住就好。\n要做的事可多了。
+say	[Shawn McCurdy]\nWah! Who are you?	[沙恩 麥考迪]\n哇！你是誰？
+say	[Shawn McCurdy]\nOh, whew. Adventurer.\nBeing in such a dangerous place is making me nervous.\nI'm glad you came here safely.	[沙恩 麥考迪]\n喔，呼，是冒險家啊。\n待在這麼危險的地方害我好緊張。\n還好你平安到了。
+say	[Shawn McCurdy]\nLast time when I came here,\nI hid the entrance, just in case.\nWould you like to go downstairs?	[沙恩 麥考迪]\n上次來的時候，\n我以防萬一把入口藏起來了。\n要下去嗎？
+say	[Shawn McCurdy]\nThis shows your experience as an adventurer.\nYou've found a big, good-quality ore, even though I didn't tell you what to look for.	[沙恩 麥考迪]\n果然是有經驗的冒險家。\n我都沒說要找什麼，你就找到一塊又大品質又好的礦石。
+say	[Shawn McCurdy]\nGood job! This should convince Albert.\nLet's go negotiate with him!	[沙恩 麥考迪]\n做得好！這應該能說服艾伯特。\n我們去跟他談判吧！
+say	[Shawn McCurdy]\nWe need an ore to fool Albert and the other bandits. Do you want to go get it now?	[沙恩 麥考迪]\n我們需要一塊礦石來唬艾伯特和其他草寇。現在要去拿嗎？
+menu	Let's do that.	就這麼辦。
+say	[Shawn McCurdy]\nIt's dangerous to stay here too long.\nPlease hurry up.	[沙恩 麥考迪]\n在這裡待太久很危險。\n請快一點。
+say	[Shawn McCurdy]\nWatch your feet.	[沙恩 麥考迪]\n小心腳下。
+say	[Shawn McCurdy]\nAll right!\nNow, you better head over to see Albert. Good luck negotiating with him!\nThe entrance to the mine is just a little bit north of here.	[沙恩 麥考迪]\n好了！\n現在你最好去找艾伯特。祝你談判順利！\n礦山入口就在這裡北邊一點。
+say	[Shawn McCurdy]\nI hope my opinion will be helpful to you!	[沙恩 麥考迪]\n希望我的意見對你有幫助！
+say	[Shawn McCurdy]\nAdventurer, where did you leave that big, beautiful ore you had? Did you lose it?\nDo you need to mine again?	[沙恩 麥考迪]\n冒險家，你那塊又大又漂亮的礦石放哪去了？弄丟了嗎？\n要再挖一次嗎？
+say	[Shawn McCurdy]\nI hope you'll not lose it this time.\nWatch your feet.	[沙恩 麥考迪]\n希望這次別再弄丟了。\n小心腳下。
+say	[Shawn McCurdy]\nI'm looking into how we can go ahead and use this place.\nOf course, I'm not sure if you'll be able to just talk to their leader, but...	[沙恩 麥考迪]\n我正在研究怎麼好好利用這個地方。\n當然，我也不確定你能不能直接跟他們的老大談，不過……
+say	[Shawn McCurdy]\nOkay, you better get going and see the Buffalo Bandits before they can find this place.	[沙恩 麥考迪]\n好了，你最好趁草寇發現這裡之前，趕快去找他們。
+say	[Shawn McCurdy]\nNow the only one left is Albert Ford.\nHe must be waiting for Johnny's execution, so he could become the leader of his gang.	[沙恩 麥考迪]\n現在只剩艾伯特 福特了。\n他一定在等喬尼被處刑，好當上幫派老大。
+say	[Shawn McCurdy]\nBut it's possible the bandits know we're searching the mine for the box.\nNow it's our turn to be firm with them.	[沙恩 麥考迪]\n不過草寇可能知道我們在礦山裡找箱子。\n現在輪到我們對他們強硬了。
+say	[Shawn McCurdy]\nPlease ^4d4dffeliminate Buffalo Bandits and take 5 Brown Mufflers and 5 Bandit Scarves with you^000000 on your way there.\nLet's drive Albert into a corner!	[沙恩 麥考迪]\n去的路上請^4d4dff消滅草寇，帶上 5 條棕色圍巾和 5 條草寇領巾^000000。\n把艾伯特逼到絕境吧！
+say	[Shawn McCurdy]\nI'm cautious because I don't want the bandits to find out about this entrance.\nPlease be careful, Adventurer.	[沙恩 麥考迪]\n我這麼小心，是因為不想讓草寇發現這個入口。\n冒險家，請你也小心。
+say	[Shawn McCurdy]\nLet's get to work, shall we?\nFollow this narrow passage, and you'll see a vein of mineral.\nThis place is abundant in minerals.\nJust get ^4d4dff1 Purple Ore^000000 of adequate size.	[沙恩 麥考迪]\n開始幹活吧？\n沿著這條窄路走，就會看到礦脈。\n這裡礦藏很豐富。\n只要拿^4d4dff1 塊紫色礦石^000000，大小適中就好。
+say	[Shawn McCurdy]\nIn the meantime, I'll check the pulley that we need to use to go back up.\nWe made it in a hurry, so it's a bit unsafe sometimes. Hah hah.	[沙恩 麥考迪]\n這段時間我去檢查回上面要用的滑輪。\n那是趕工做的，有時候不太安全。哈哈。
+say	[Shawn McCurdy]\nAdventurer, get ^4d4dff1 Purple Ore^000000.\nI'll check the pulley that we need to use to go back up.	[沙恩 麥考迪]\n冒險家，去拿^4d4dff1 塊紫色礦石^000000。\n我去檢查回上面要用的滑輪。
+say	[Shawn McCurdy]\nGood job! This should convince Albert.\nAlright, let's go back up.	[沙恩 麥考迪]\n做得好！這應該能說服艾伯特。\n好，我們回上面吧。
+say	[Shawn McCurdy]\nMake sure you have the ore with you.\nAre you ready to go back up?	[沙恩 麥考迪]\n確認礦石帶在身上了。\n準備好回上面了嗎？
+menu	Let me go get a different one.	我再去拿另一塊。
+say	[Shawn McCurdy]\nI'll wait here.	[沙恩 麥考迪]\n我在這裡等你。
+say	[Shawn McCurdy]\nAlright, up we go!	[沙恩 麥考迪]\n好，上去囉！
+say	[Shawn McCurdy]\nHow did the negotiation go?\nLet's go back to the village. The people must be waiting for us.	[沙恩 麥考迪]\n談判怎麼樣了？\n我們回村子吧，大家一定在等我們。
+say	[Shawn McCurdy]\nMove to the north from the center of the mine, and you'll see the broken elevator.\nStupid bandits, I can't believe they broke the elevator just to hide the ores.	[沙恩 麥考迪]\n從礦山中央往北走，就會看到壞掉的升降梯。\n笨草寇，真不敢相信他們為了藏礦石把升降梯弄壞。
+say	[Shawn McCurdy]\nThey think they're smart,\nbut this proves their stupidity.	[沙恩 麥考迪]\n他們自以為聰明，\n這下正好證明他們有多蠢。
+say	[Shawn McCurdy]\nCheck the location of the ores, and bring only ^4d4dff1 Ore Box^000000 with you.\nI'll move the rest someplace else.	[沙恩 麥考迪]\n確認礦石的位置，只要帶^4d4dff1 個礦石箱^000000回來就好。\n剩下的我會搬到別的地方。
+say	[Shawn McCurdy]\nThe bandits might stand guard around the mine.\nPlease be careful.	[沙恩 麥考迪]\n草寇可能會在礦山周圍站崗。\n請小心。
+say	[Shawn McCurdy]\nThe broken elevator is to the north from the center of this mine.\nCheck the location of the ores, and bring only ^4d4dff1 Ore Box^000000 with you.\nI'll move the rest someplace else.	[沙恩 麥考迪]\n壞掉的升降梯在這座礦山中央的北邊。\n確認礦石的位置，只要帶^4d4dff1 個礦石箱^000000回來就好。\n剩下的我會搬到別的地方。
+say	[Shawn McCurdy]\nAh, I should've known\nthey'd patrol around the elevator.\nGet rid of any Buffalo Bandits you see, and get ores.	[沙恩 麥考迪]\n啊，我早該想到\n他們會在升降梯附近巡邏。\n看到草寇就收拾掉，然後去拿礦石。
+say	[Shawn McCurdy]\nYes, you brought the correct box.\n^4d4dffAlbert Ford^000000 will hit the roof if he sees this.	[沙恩 麥考迪]\n對，你拿對箱子了。\n^4d4dff艾伯特 福特^000000看到這個一定會氣炸。
+say	[Shawn McCurdy]\nLet's get out of here before Albert finds out why his bandits can't come back from their patrol duty.\nOh, but you first need to ^4d4dfftalk to him.^000000	[沙恩 麥考迪]\n趁艾伯特發現他的手下為什麼巡邏回不來之前，我們快離開這裡吧。\n喔，不過你得先^4d4dff去跟他談談。^000000
+say	[Shawn McCurdy]\nPlease ^4d4dffeliminate Buffalo Bandits and take 5 Brown Mufflers and 5 Bandit Scarves with you^000000 on your way there.	[沙恩 麥考迪]\n去的路上請^4d4dff消滅草寇，帶上 5 條棕色圍巾和 5 條草寇領巾^000000。
+say	[Shawn McCurdy]\nThey'll help create the situation Sheriff Warp wants.\nLet's go up, shall we?	[沙恩 麥考迪]\n這些能幫忙營造沃普警長想要的局面。\n我們上去吧？
+say	[Shawn McCurdy]\nCome on, you need to get rid of Buffalo Bandits and catch Albert off guard!\nUp we go!	[沙恩 麥考迪]\n快點，你得收拾掉草寇，殺艾伯特一個措手不及！\n上去囉！
+say	There's a broken elevator.	有一座壞掉的升降梯。
+say	[????]\nHey look,\na rat has sneaked in.	[？？？？]\n喂，你看，\n有隻老鼠溜進來了。
+say	[????]\nIt's good we've caught it,\nisn't it?	[？？？？]\n還好我們逮到牠了，\n對吧？
+say	I removed the plate from the bottom of the elevator and found boxes of ores underneath it.	我拆開升降梯底部的板子，發現下面有好幾箱礦石。
+say	This must be the signaling rock Johnny James told me about.	這一定是喬尼 詹姆斯說的那塊暗號岩石。
+menu	Knock, knock-knock-knock, knock.	叩、叩叩叩、叩。
+menu	Knock, knock, knock.	叩、叩、叩。
+say	I feel as if I should help them make a snowman.\nNothing happened.	總覺得好像該幫他們堆雪人。\n什麼事也沒發生。
+say	I knocked on the signaling rock, and Albert Ford came out running.	我敲了敲暗號岩石，艾伯特 福特跑了出來。
+say	I don't have to use this right now.	現在還不需要用這個。
+say	I'd better get rid of Buffalo Bandits, enough to scare Albert Ford.	我最好多收拾一些草寇，足以嚇到艾伯特 福特。
+say	I don't have a box of ores to show to Albert Ford.	我沒有礦石箱可以拿給艾伯特 福特看。
+say	I have no use for this anymore.	我已經用不到這個了。
+say	This rock creates a deep, echoing sound when struck.\nThe miners use it to signal the others inside the mine.	敲這塊岩石會發出低沉的回聲。\n礦工們用它來向礦山裡的人打暗號。
+say	[Albert Ford]\nWho the hell are you?\nHow did you know the password only the Boss and I know?	[艾伯特 福特]\n你他X的是誰？\n你怎麼知道只有老大和我知道的暗號？
+menu	I came to negotiate with you.	我是來跟你談判的。
+say	[Albert Ford]\nYou got to be joking.\nThe negotiation was off the table the moment you took the Boss by surprise.	[艾伯特 福特]\n你在開玩笑吧。\n你們偷襲老大的那一刻起，談判就沒得談了。
+menu	You're right. I'm not here to negotiate.	你說得對。我不是來談判的。
+menu	I'm here to tell you that Johnny is about to betray you.	我是來告訴你，喬尼快要背叛你了。
+say	[{*}]\nI'm telling you the truth.\nI came to tell you what HQ has decided.\nWe've saved a lot of ores, enough not to miss the tiny amount you've stolen from us.	[{*}]\n我說的是實話。\n我是來告訴你總部的決定。\n我們已經存了很多礦石，你們搶走的那一點點不算什麼。
+say	[{*}]\nWe have no use for them, and you're stuck with them.	[{*}]\n那些礦石我們用不到，你們只能抱著它們乾瞪眼。
+say	[{*}]\nWe have no use for him, either.\nBut the Sheriff has always wanted him.\nSoon he'll be tried in a court of law.	[{*}]\n他我們也用不到。\n不過警長一直想抓他。\n他很快就會上法庭受審。
+say	[{*}]\nBesides Johnny has given up.\nHe thinks you've betrayed him since? You know? You ran without him.	[{*}]\n而且喬尼已經放棄了。\n他覺得你背叛他了，畢竟……你知道的，你丟下他自己跑了。
+say	[{*}]\nHe even offered us to tell us where the ores are in exchange for his freedom.\nBut of course, we don't need his information.\nI want you to know how cowardly your boss is.	[{*}]\n他甚至提議，只要放他自由，就告訴我們礦石在哪。\n當然，我們不需要他的情報。\n我只是想讓你知道你們老大有多孬。
+say	[Albert Ford]\nWhat are you talking about?\nThe Boss has betrayed us?\nWhy would he do that?\nStop lying!	[艾伯特 福特]\n你在說什麼？\n老大背叛了我們？\n他幹嘛那樣做？\n別說謊了！
+say	[Albert Ford]\nI know Costello is still your mayor because I checked!\nYou lied in the last meeting that you'd be the new mayor!	[艾伯特 福特]\n我查過了，科斯特還是你們的鎮長！\n上次會面時你騙我說你會當新鎮長！
+say	[{*}]\nWell, I'm still from HQ.\nI'm in charge of this case.\nWhen I solve this case, I'll replace Costello as mayor.	[{*}]\n嗯，我確實是總部的人。\n這件事由我負責。\n等我解決這件事，就會取代科斯特當鎮長。
+say	[{*}]\nCostello wants to leave.\nHe's here only because HQ is keeping him here.\nDon't compare me to him.	[{*}]\n科斯特想走。\n他會在這裡，只是因為總部要他留下。\n別拿我跟他比。
+say	[{*}]\nHQ has decided\nthat we've got enough ores without the ones you've stolen.\nSo...	[{*}]\n總部已經判斷，\n就算少了你們搶走的那些，我們的礦石也夠了。\n所以……
+say	[{*}]\nHe even offered us to tell us where the ores are in exchange for his freedom.\nBecause he's made this offer official, we can't ignore it.	[{*}]\n他甚至提議，只要放他自由，就告訴我們礦石在哪。\n因為他已經正式提出，我們也不能不理。
+say	[{*}]\nI want you to know how cowardly your boss is.	[{*}]\n我只是想讓你知道你們老大有多孬。
+say	[{*}]\nIf we want the ores back, then we can always talk to Johnny\ninstead of dealing with you.	[{*}]\n如果我們想要回礦石，隨時都能找喬尼談，\n不必跟你打交道。
+say	[Albert Ford]\nto call for help.\nWe could always invade your village and bring the Boss back with us!\nI can't believe the Boss thinks so little of me...	[艾伯特 福特]\n去找救兵。\n我們隨時可以攻進你們村子把老大搶回來！\n真不敢相信老大這麼看不起我……
+say	[Albert Ford]\nBut then again, you could be lying to me.\nYou're not trying to drive a wedge between me and my boss, are you?	[艾伯特 福特]\n不過話說回來，你也可能在騙我。\n你該不會是想挑撥我跟老大的關係吧？
+menu	Who do you think told me how to signal you?	你覺得是誰告訴我怎麼對你打暗號的？
+say	[Albert Ford]\n...!\nDid he tell you?\nDid he really betray us?	[艾伯特 福特]\n……！\n是他告訴你的？\n他真的背叛我們了？
+say	[Albert Ford]\nWe've been thinking about ways to rescue him,\nwhile he made friends with our enemies. We don't need a selfish traitor like him.	[艾伯特 福特]\n我們一直在想辦法救他，\n他卻跟我們的敵人交上朋友。我們不需要他那種自私的叛徒。
+say	[Albert Ford]\nYou came all the way here to tell me this. Why?	[艾伯特 福特]\n你大老遠跑來就是要告訴我這個？為什麼？
+menu	Tell us where the ores are.	告訴我們礦石在哪。
+say	[Albert Ford]\nYou said you don't need them!	[艾伯特 福特]\n你不是說你們不需要嗎！
+menu	No, but they're necessary for punishing Johnny.	是不需要，但要懲罰喬尼就需要。
+say	[{*}]\nI mean,\nthe company wants to milk the mine for everything it's worth,\nand Johnny knows that. He's trying to use the ores as his get-out-of-jail-free card.	[{*}]\n我是說，\n公司想把礦山榨得一乾二淨，\n喬尼知道這一點，想拿礦石當他的免死金牌。
+say	[{*}]\nBut Sheriff Warp doesn't want that.\nHe wants Johnny to be hanged for all the world to see.\nHe doesn't want to let go of a criminal in exchange for a pile of ores.	[{*}]\n可是沃普警長不想這樣。\n他要讓喬尼在眾人面前被吊死，\n不想拿一個罪犯去換一堆礦石。
+menu	Show him the ore.	拿礦石給他看。
+say	[{*}]\nI've brought this in case you don't believe me.\nBeautiful, isn't it?\nWe've discovered a new vein. Its location is secret.	[{*}]\n我怕你不信，所以帶了這個來。\n很漂亮吧？\n我們發現了新礦脈，位置是秘密。
+say	[{*}]\nYou could have this dead pit for all we care.	[{*}]\n這個廢礦坑你們要就拿去，我們才不在乎。
+say	[{*}]\nAlright, let me rephrase that.\nYou could give up on Johnny and lead your gang yourself.\nOnce that coward Costello leaves for the mainland, I'll be the new mayor.	[{*}]\n好，我換個說法。\n你可以放棄喬尼，自己帶領幫派。\n等科斯特那個膽小鬼回本土，我就是新鎮長。
+say	[{*}]\nIf you're the leader of your gang, I'm willing to do business with you.\nThink about your future.	[{*}]\n只要你當上老大，我很樂意跟你做生意。\n想想你的未來吧。
+say	[{*}]\nYou want to share profits from this mine with us.\nJohnny betrayed you first.\nWhat is there to think about?	[{*}]\n你想跟我們分這座礦山的利潤吧。\n是喬尼先背叛你的。\n還有什麼好考慮的？
+say	[Albert Ford]\nIf he really betrayed us, then we want to punish him on our own.\nAnd the others need to know the truth.	[艾伯特 福特]\n如果他真的背叛我們，我們要自己懲罰他。\n其他人也得知道真相。
+say	[Albert Ford]\nI need time.	[艾伯特 福特]\n我需要時間。
+say	...Alright, we're not going to worry about that traitor anymore.	……好吧，我們不會再管那個叛徒了。
+say	[Albert Ford]\nBut I'm not going to tell you the location of the ores until we get rid of him.\nThose goddamn ores are the reason why we're in this mess.	[艾伯特 福特]\n不過在除掉他之前，我不會告訴你們礦石在哪。\n我們會落到這步田地，都是那些該死的礦石害的。
+say	[Albert Ford]\nNow scram.	[艾伯特 福特]\n現在滾吧。
+menu	Sorry, but can I have a lock of your mane?	不好意思，可以給我一撮你的鬃毛嗎？
+say	[Albert Ford]\nWhy? What are you scheming?	[艾伯特 福特]\n為什麼？你在打什麼主意？
+say	[Albert Ford]\nThat jerk of a sheriff,\nhe can't even trust his own people, can he?\nHmpf.\nThere.\nNow, get!	[艾伯特 福特]\n那個混帳警長，\n連自己人都信不過是吧？\n哼。\n拿去。\n快滾！
+say	[Albert Ford]\nNext time we meet, we'll meet at Johnny's funeral, got it?	[艾伯特 福特]\n下次見面，就是在喬尼的葬禮上了，聽到沒？
+say	[Albert Ford]\nWhat is it this time?\nDid something happen to the traitor?	[艾伯特 福特]\n這次又怎樣？\n那個叛徒出了什麼事嗎？
+menu	Can I have another lock of your mane?	可以再給我一撮鬃毛嗎？
+say	[Albert Ford]\nDid you lose the one I gave you?\nThis doesn't make me more sure of my decision to trust you.\nWe don't have time to argue.	[艾伯特 福特]\n我給你的那撮弄丟了？\n這讓我更不確定信任你是不是對的。\n我們沒時間吵了。
+say	[Albert Ford]\nHere, take it.	[艾伯特 福特]\n拿去。
+say	(I don't have enough Brown Mufflers and Bandit's Scarves to threaten Albert Ford with.)	（我的棕色圍巾和草寇領巾不夠，還不足以威脅艾伯特 福特。）
+say	[Albert Ford]\nWhat? What is it?\nDon't call me unless you have something to tell me!	[艾伯特 福特]\n什麼？什麼事？\n沒事要說就別叫我！
+say	[Albert Ford]\nWhat is it this time?\nI'm busy.	[艾伯特 福特]\n這次又怎樣？\n我很忙。
+menu	Did something happen inside the mine?	礦山裡發生什麼事了嗎？
+say	[Albert Ford]\nYes. Some guys I sent on a patrol duty didn't come back, and some of our ores?	[艾伯特 福特]\n對。我派去巡邏的幾個傢伙沒回來，還有我們的一些礦石……
+say	[Albert Ford]\nThat box!\nYou're the thief!\nWhat happened to our negotiation?\nIs Johnny free?	[艾伯特 福特]\n那個箱子！\n你就是小偷！\n我們的談判呢？\n喬尼被放出來了嗎？
+menu	Huh? No.	咦？沒有啊。
+say	[{*}]\nWhy would you think that?\nHe told us where the ores were, yes, but we haven't held up our end of the bargain yet.	[{*}]\n你為什麼這麼想？\n他確實告訴我們礦石在哪，但我們還沒履行約定。
+say	[{*}]\nHe gave up the location because he thought you were dead.\nIf he gets out and realizes you're still alive, you'll be in trouble, won't you?	[{*}]\n他會說出位置，是因為他以為你死了。\n要是他出來發現你還活著，你就麻煩了，不是嗎？
+say	[{*}]\nDon't worry. Johnny can't evade the law.\nSheriff Warp is determined to hang him.	[{*}]\n別擔心，喬尼逃不過法律制裁。\n沃普警長鐵了心要吊死他。
+say	[{*}]\nOh, and I don't think I'll become the next mayor.\nI came to tell you this.	[{*}]\n喔，還有，我想我不會當下一任鎮長了。\n我是來跟你說這件事的。
+say	[{*}]\nIf I told you about sharing profits from the mine, I don't remember.\nI probably said it as I went along with the conversation.	[{*}]\n我有說過要跟你分礦山的利潤嗎？我不記得了。\n大概是聊著聊著隨口說的吧。
+say	[Albert Ford]\nWhat the hell have you done to us?\nDo you think we'll forgive you, after hearing all this?	[艾伯特 福特]\n你他X的到底對我們做了什麼？\n聽完這些，你以為我們會原諒你嗎？
+say	[Albert Ford]\nWhat? Hang the Boss?\nWe'll hang you? All of you!\nYou sly bastards!	[艾伯特 福特]\n什麼？吊死老大？\n我們會把你們吊死！你們全部！\n你們這些狡猾的混蛋！
+say	[Albert Ford]\nWe'll attack your village and raze it to the ground!	[艾伯特 福特]\n我們會攻進你們村子，把它夷為平地！
+say	[Albert Ford]\nWhat are you trying to do this time?	[艾伯特 福特]\n你這次又想幹嘛？
+say	[Albert Ford]\nWait! ...You!\nWhat did you do to my men?	[艾伯特 福特]\n等等！……你！\n你對我的手下做了什麼？
+menu	Your threat is not going to work.	你的威脅沒用。
+say	[{*}]\nCome to the village if you want.\nYou'll be dead before you set foot in Rock Ridge.	[{*}]\n想來村子就來啊。\n你還沒踏進洛克理奇就會先沒命。
+say	[{*}]\nAlbert, you're no use for us anymore, but I'll leave you alone. For now.\nGood luck living to a ripe old age.	[{*}]\n艾伯特，你對我們已經沒用了，不過我暫時放你一馬。\n祝你長命百歲。
+say	[Albert Ford]\nHmpf, we may have lost this battle with you,\nbut we're not going to give the mine back to you, even if it's no use for us!\nWe'll have the last laugh!	[艾伯特 福特]\n哼，這一仗我們或許輸了，\n但就算礦山對我們沒用，我們也不會還給你們！\n笑到最後的會是我們！
+say	[Mrs. Cacturon]\nI'm pretty sure I haven't seen you around. What brings you to this village?	[凱特倫]\n我應該沒見過你。你來這個村子有什麼事？
+say	[Mrs. Cacturon]\nI'm pretty sure I haven't seen you around. You're carrying a really heavy bag. Why, do you need something to keep you rooted because it's so windy?	[凱特倫]\n我應該沒見過你。你的包包好重喔。怎麼，是風太大，需要東西壓著才站得穩嗎？
+say	[Mrs. Cacturon]\n...I'm joking. But you'd better lighten your bag. Unless you have family to feed, carrying so much is counterproductive.	[凱特倫]\n……開玩笑的。不過你最好減輕一下包包。除非有家要養，不然帶這麼多東西只會礙事。
+say	[Little Lecter]\nYay, Mom's home! Mom, did you buy the juice? My agave-flavored juice!	[小鬼瑞特]\n耶，媽媽回來了！媽媽，你有買果汁嗎？我的龍舌蘭口味果汁！
+say	[Little Lecter]\nErr? Mom, did you fall and hurt yourself? Why're your clothes so dirty?	[小鬼瑞特]\n咦？媽媽，你跌倒受傷了嗎？衣服怎麼這麼髒？
+say	[Mrs. Cacturon]\nYes, I'm home. Mm, Lecter, I have something to tell you.	[凱特倫]\n對，我回來了。嗯，瑞特，我有件事要跟你說。
+say	[Mrs. Cacturon]\n...I'm sorry, Lecter, but I don't have any agave-flavored juice today.	[凱特倫]\n……對不起，瑞特，今天沒有龍舌蘭口味的果汁。
+say	[Little Lecter]\nErr? Why not? I thought you went to the Rock Ridge Market today.\nGramps said you'd bring agave-flavored juice. I've been waiting all day. Wah!	[小鬼瑞特]\n咦？為什麼？你今天不是去洛克理奇市場嗎？\n爺爺說你會帶龍舌蘭口味的果汁回來。我等了一整天耶。哇！
+say	[{*}]\n(Boy, it's loud here. Is something going on?)	[{*}]\n（哇，這裡好吵。發生什麼事了嗎？）
+say	[Mrs. Cacturon]\nBecause Lecter... Stop crying. Smart Cactus children don't cry so easily!	[凱特倫]\n因為瑞特……別哭了。聰明的凱特族孩子不會隨便哭的！
+menu	Hello. Is there a problem?	你好，有什麼問題嗎？
+say	[{*}]\n(I'd better not get involved. I'm tired of taking care of other people's mess.)	[{*}]\n（我最好別插手。幫別人收拾爛攤子我已經受夠了。）
+say	[{*}]\nExcuse me, is something wrong?	[{*}]\n不好意思，出了什麼事嗎？
+say	[Mrs. Cacturon]\nWe're just dealing with a little family problem here. Who are you? I can tell you're not from around here.	[凱特倫]\n只是在處理一點家務事。你是誰？看得出來你不是本地人。
+say	[{*}]\nI'm an adventurer. I was wondering if you needed help.	[{*}]\n我是冒險家。想說你們是不是需要幫忙。
+say	[Mrs. Cacturon]\nAn adventurer? All the way here in Rock Ridge?\n...Well, then could you hear me out? I'd like to ask you a favor.	[凱特倫]\n冒險家？大老遠跑來洛克理奇？\n……那麼，可以聽我說說嗎？我想拜託你一件事。
+say	[Little Lecter]\nWah! My agave-flavored juice! Wah!	[小鬼瑞特]\n哇！我的龍舌蘭口味果汁！哇！
+say	[Mrs. Cacturon]\nI was on my way back from the Rock Ridge Market today when I got attacked by some coyotes.	[凱特倫]\n我今天從洛克理奇市場回來的路上，被幾隻郊狼襲擊了。
+say	[Mrs. Cacturon]\nI fought tooth and nail to protect my groceries. I managed to save most of my stuff except the agave drink mix that my son loves.	[凱特倫]\n我拚了命保護買的東西，大部分都保住了，只有我兒子最愛的龍舌蘭果汁粉弄丟了。
+say	[{*}]\nAgave drink mix?	[{*}]\n龍舌蘭果汁粉？
+say	[Mrs. Cacturon]\nIt's agave-flavored drink powder.\nIt's easy to use and tastes similar to real agave juice. Young Cacti love this drink.	[凱特倫]\n就是龍舌蘭口味的沖泡粉。\n用起來很方便，喝起來跟真的龍舌蘭果汁差不多。凱特族的孩子都很愛喝。
+say	[Mrs. Cacturon]\nIt's too sweet for me, though. Well, that's not important.\nStrange adventurer, would you be so kind as to find the agave drink mix I lost in the wasteland?	[凱特倫]\n不過對我來說太甜了。嗯，這不重要。\n陌生的冒險家，可以請你幫我找回掉在荒野的龍舌蘭果汁粉嗎？
+say	[Mrs. Cacturon]\nWhile you're at it, maybe you could cull ^0000CDcoyotes^000000, too. Hunt ^0000CD30^000000 of them for me.	[凱特倫]\n順便的話，也幫我清掉一些^0000CD郊狼^000000吧。幫我獵 ^0000CD30^000000 隻。
+say	[Mrs. Cacturon]\nThe ^0000CDagave drink mix^000000 comes in a set of 7 packs. I lost the whole set, and I doubt you could find the whole set intact. I'll be happy if you could find just ^0000CD5 packs^000000.	[凱特倫]\n^0000CD龍舌蘭果汁粉^000000一組有 7 包。我整組都弄丟了，大概不可能完整找回來。只要能找到 ^0000CD5 包^000000我就很開心了。
+menu	Sure, I can do that.	好，我可以幫忙。
+menu	I'd love to help, but...	我很想幫忙，可是……
+say	[{*}]\nI'm sorry. I'd love to help, but I've got enough on my plate.	[{*}]\n抱歉，我很想幫忙，可是我手上的事已經夠多了。
+say	[Mrs. Cacturon]\nI understand. Everyone has enough on their plate lately.	[凱特倫]\n我懂。最近大家手上的事都夠多了。
+say	[{*}]\nSure, I can do that. You want me to ^0000CDfind 5 Agave Juice Mixes and hunt 30 Coyotes^000000, right?	[{*}]\n好，我可以幫忙。你要我^0000CD找到 5 包龍舌蘭果汁粉，再獵 30 隻郊狼^000000，對吧？
+say	[Mrs. Cacturon]\nYes. Thank you.\nI doubt you could find all 7 packs. At least a couple of them must be torn and spilled by now.	[凱特倫]\n對，謝謝你。\n我想你不可能 7 包全找到，至少有幾包現在應該破掉灑光了。
+say	[Mrs. Cacturon]\nJust bring ^0000CD5 Agave Juice Mixes^000000. That'll be enough to make my son happy.\n^FF0000They could be buried in the ground, picked up by someone, or found by coyotes.^000000	[凱特倫]\n只要帶 ^0000CD5 包龍舌蘭果汁粉^000000回來就好，這樣就夠讓我兒子開心了。\n^FF0000果汁粉可能埋在土裡、被別人撿走，或被郊狼叼走了。^000000
+say	[Mrs. Cacturon]\nLook around while you hut, will you? Thank you.	[凱特倫]\n打獵時順便四處找找好嗎？謝謝你。
+say	[Mrs. Cacturon]\nStrange Adventurer. I've asked you to hunt ^0000CD30 Coyotes^000000. How are you doing with it?\nThank you for doing this for me. And finding ^0000CD5 juice mixes^000000. Things would've been a lot more difficult if it weren't for you. Thank you.	[凱特倫]\n陌生的冒險家，我請你獵 ^0000CD30 隻郊狼^000000，進行得怎麼樣？\n謝謝你幫我這個忙，還找到了 ^0000CD5 包果汁粉^000000。要不是有你，事情會麻煩得多。謝謝你。
+say	[Mrs. Cacturon]\nYou've found more agave juice mixes than I thought. Thank you, Strange Adventurer.\nI don't want to impose on your kindness, but could you hunt ^0000CD30^000000 ^0000CDCoyotes^000000?	[凱特倫]\n你找到的龍舌蘭果汁粉比我想的還多。謝謝你，陌生的冒險家。\n我不想太麻煩你，不過可以幫我獵 ^0000CD30^000000 隻^0000CD郊狼^000000嗎？
+say	[Mrs. Cacturon]\nThank you for hunting coyotes for me. By the way, haven't you seen some ^0000CDjuice mix packages^000000 around them?\nThere have to be some juice mixes still left in there. I'll appreciate if you can just find 5.	[凱特倫]\n謝謝你幫我獵郊狼。對了，你在牠們附近有沒有看到^0000CD果汁粉的包裝^000000？\n那附近一定還有剩下幾包。只要找到 5 包我就很感激了。
+say	[Little Lecter]\nIs this agave-flavored juice? Did you find this agave-flavored juice for me? Yippee! Lecter wants to drink it now!	[小鬼瑞特]\n這是龍舌蘭口味的果汁嗎？是你幫我找到的嗎？耶！瑞特現在就要喝！
+say	[Mrs. Cacturon]\nLecter, you should thank the adventurer first.	[凱特倫]\n瑞特，你應該先跟冒險家道謝。
+say	[{*}]\nI think he's too busy stirring the juice to hear you. It's okay. I didn't do this to get thanked. He really must love it.	[{*}]\n我看他忙著攪果汁，沒聽到你說話。沒關係，我不是為了被感謝才做的。他一定真的很愛喝。
+say	[Little Lecter]\nYes, I love it! A lot! Heh heh! Thank you!	[小鬼瑞特]\n對，我好愛喝！超愛的！嘿嘿！謝謝你！
+say	[Mrs. Cacturon]\nSigh...	[凱特倫]\n唉……
+say	[{*}]\nHe's happy. Why are you sighing?	[{*}]\n他很開心啊。你怎麼在嘆氣？
+say	[Mrs. Cacturon]\nWatching him so happy to drink that fake juice reminds me of the real agave juice I used to drink when I was young.	[凱特倫]\n看他喝那種假果汁喝得那麼開心，讓我想起小時候喝的真正的龍舌蘭果汁。
+say	[Mrs. Cacturon]\nIt wasn't factory-made powder. Real agave juice took so much time and effort to make that we only drank it on special occasions.	[凱特倫]\n那可不是工廠做的粉。真正的龍舌蘭果汁要花很多時間和工夫才做得出來，所以只有特別的日子才喝得到。
+say	[Mrs. Cacturon]\nOn those days, my whole family would gather around and make agave juice together. We'd also grill steaks wrapped in agave leaves, and sometimes relatives from far away would also visit us to play music and dance together all night.	[凱特倫]\n每到那種日子，全家人都會聚在一起做龍舌蘭果汁。我們還會用龍舌蘭葉包著牛排烤，有時遠方的親戚也會來，大家一起演奏、跳舞跳一整晚。
+say	[Mrs. Cacturon]\nI had so much fun as a child, but my child never got to experience any of that. Nowadays, everyone's just too busy to gather or stay up all night, singing and dancing.	[凱特倫]\n我小時候玩得好開心，可是我的孩子從來沒體驗過。現在大家都太忙了，沒空聚在一起，也沒空熬夜唱歌跳舞。
+say	[Mrs. Cacturon]\nBut we Cacti want to preserve our traditions as best we can, to teach them to our children.	[凱特倫]\n不過我們凱特族想盡量保存傳統，教給我們的孩子。
+say	[Mrs. Cacturon]\nAh, I've talked too much. I'm sorry I took up your time, Adventurer.\nThank you. Please take this. It's not much, but I hope you'll like it.	[凱特倫]\n啊，我說太多了。抱歉耽誤你的時間，冒險家。\n謝謝你。請收下這個，不是什麼貴重的東西，希望你會喜歡。
+say	[Mrs. Cacturon]\nAnd if you're not busy, could you come back and hunt some more coyotes? There've been more coyotes lately than before. They're part of nature, just like we are, but they're threatening our safety.	[凱特倫]\n還有，如果你不忙，可以再回來多獵一些郊狼嗎？最近郊狼比以前多。牠們跟我們一樣是大自然的一部分，可是已經威脅到我們的安全了。
+say	[Mrs. Cacturon]\nI may not be able to give my son real agave juice, but I at least want to be able to go buy things he wants.	[凱特倫]\n我或許沒辦法讓兒子喝到真正的龍舌蘭果汁，但至少想能去買他想要的東西。
+say	[Mrs. Cacturon]\nI'll appreciate if you can help me every day, starting from today.\nI'll really appreciate if you can help for a little longer. You inspire me to try harder to make a better life for my son.	[凱特倫]\n如果從今天起你每天都能幫我，我會很感激。\n要是你能再多幫一陣子，我真的很感激。你讓我想更努力，給兒子更好的生活。
+say	[Mrs. Cacturon]\nYou need to stop what you're doing and look at it sometimes, or you'll miss important details.	[凱特倫]\n有時候得停下手邊的事好好看一看，不然會錯過重要的細節。
+say	[Mrs. Cacturon]\nAs always, I'm grateful for your help, but you need to come back in the morning. Thanks.	[凱特倫]\n一如往常，很謝謝你幫忙，不過你得早上再來。謝謝。
+say	Strange Adventurer, thank you for coming back.\nYou came to hunt coyotes for me, right?	陌生的冒險家，謝謝你再來。\n你是來幫我獵郊狼的吧？
+menu	No, I came to talk.	不，我是來聊天的。
+say	[Mrs. Cacturon]\nYou're not as busy as usual, huh?\nI'm not too busy myself either, thanks to you.	[凱特倫]\n你今天沒平常那麼忙嘛？\n託你的福，我也沒那麼忙。
+say	[Mrs. Cacturon]\nHaving something to do is a blessing.\nWe wake up in the morning, work to repay nature's gifts, and go to bed at night.	[凱特倫]\n有事可做是一種福氣。\n早上起床，工作回報大自然的恩賜，晚上就去睡覺。
+say	[Mrs. Cacturon]\nBut of course, you need time to rest, like now. Working all day and not resting makes one's life dull.	[凱特倫]\n不過當然，也需要像現在這樣休息一下。整天工作不休息，人生會很乏味。
+say	[Mrs. Cacturon]\nAs always, please hunt ^0000CD30 Coyotes^000000 for me.\nEvery night, they show up in groups, yipping as if to say we'd never be able to get rid of all of them.	[凱特倫]\n跟平常一樣，請幫我獵 ^0000CD30 隻郊狼^000000。\n每天晚上牠們都成群出現，嚎叫得好像在說我們永遠也除不光牠們。
+say	[Mrs. Cacturon]\nBut I believe one small change a day can eventually make a huge difference.\nAnd you're making it possible. Thank you.	[凱特倫]\n不過我相信，每天一點小小的改變，最後就能帶來很大的不同。\n而你讓這件事成為可能。謝謝你。
+say	[Mrs. Cacturon]\nI asked you to hunt 30 Coyotes. How many did you hunt?\nIf you're tired, get some rest first. I don't want to burden you with my request.	[凱特倫]\n我請你獵 30 隻郊狼，你獵了幾隻？\n累了的話先休息吧，我不想讓我的請求成為你的負擔。
+say	[Mrs. Cacturon]\nYou came back from hunting. I'm not burdening you with this, am I?\nPlease keep hunting coyotes as often as you can. They'll be just as troublesome to you as they are to us if you plan to visit this place frequently.	[凱特倫]\n你打獵回來了。我沒有讓你太辛苦吧？\n請盡量常來獵郊狼。如果你打算常來這裡，牠們對你來說也會跟對我們一樣麻煩。
+say	[Mrs. Cacturon]\nThis is the best I can do. I hope you'll like it. I'd like to thank you for your help on behalf of my family.	[凱特倫]\n我只能做到這樣了，希望你會喜歡。我代表全家感謝你的幫忙。
+say	[Little Lecter]\nI love agave-flavored juice. I want to drink it every day.	[小鬼瑞特]\n我最愛龍舌蘭口味的果汁了。我想每天都喝。
+say	[Little Lecter]\nAgave juice? Do you mean my favorite agave-flavored juice?	[小鬼瑞特]\n龍舌蘭果汁？你是說我最愛的龍舌蘭口味果汁嗎？
+say	[Little Lecter]\nMom said she'd bring me agave-flavored juice. My agave-flavored juice...	[小鬼瑞特]\n媽媽說會帶龍舌蘭口味的果汁給我。我的龍舌蘭口味果汁……
+say	[Little Lecter]\nWah! WAH! My agave-flavored juice!\n*Sniffle* How many days do I have to wait to get my agave-flavored juice? Lecter doesn't want to wa... wait... BOOHOO!	[小鬼瑞特]\n哇！哇啊！我的龍舌蘭口味果汁！\n*抽抽噎噎*我還要等幾天才有龍舌蘭口味果汁喝？瑞特不想等……等……嗚哇！
+say	[Little Lecter]\nWhoa, agave-flavored juice! Thank you, Adventurer!\nCould you talk to my mom? I can't drink it until she says I can.	[小鬼瑞特]\n哇，龍舌蘭口味果汁！謝謝你，冒險家！\n你可以去跟我媽媽說嗎？她說可以我才能喝。
+say	- A tattered fabric pouch is half buried in the mound of sand, but I'm carrying too much to examine it. I'd better lighten my bag first. -	- 一個破舊的布袋半埋在沙堆裡，但我身上東西太多，沒辦法仔細查看。最好先減輕包包。 -
+say	- A tattered fabric pouch is half buried in the mound of sand. I think it's just trash. -	- 一個破舊的布袋半埋在沙堆裡。看來只是垃圾。 -
+say	- A tattered fabric pouch is half buried in the mound of sand. It could be Mrs. Cacturon's juice mix package. -	- 一個破舊的布袋半埋在沙堆裡。說不定是凱特倫太太的果汁粉包裝。 -
+say	- I moved close and picked up the pouch. It has the juice mix brand logo on it. Fortunately, it's not torn. -	- 我走近撿起布袋，上面印著果汁粉的品牌標誌。幸好沒有破。 -
+say	- I shook the sand off the pouch and put it in my bag. -	- 我抖掉布袋上的沙子，放進包包。 -
+say	[{*}]\nEven Mrs. Cacturon doesn't think she could get all seven packages back.\nThis should be enough. I'd better end; to the village and report to her.	[{*}]\n連凱特倫太太都不覺得 7 包能全部找回來。\n這樣應該夠了。我最好回村子跟她報告。
+say	[{*}]\nOh, right? I also need to hunt 30 Coyotes.	[{*}]\n喔，對了……我還得獵 30 隻郊狼。
+say	- There's something weird about this mound of sand, but but I'm carrying too much to examine it. I'd better lighten my bag first. -	- 這個沙堆有點古怪，但我身上東西太多，沒辦法仔細查看。最好先減輕包包。 -
+say	- Someone must have piled this mound of sand. -	- 這個沙堆一定是有人堆起來的。 -
+say	- I picked up the pouch. Sweet-smelling powder started pouring out through the tears at the bottom. -	- 我撿起布袋，香甜的粉末從底部的破洞漏了出來。 -
+say	- It's not usable. I'll just have to leave it and look for another one. -	- 這包不能用了，只好放著，再去找別包。 -
+say	[Wasteland Cactuten]\nIt seems all strangers are greedy, and you're not an exception.\nWhy are you carrying so much?	[荒野的凱特平]\n看來外地人都很貪心，你也不例外。\n你幹嘛帶這麼多東西？
+say	- I'd better lighten my bag and talk to him again. -	- 我最好減輕包包再跟他說話。 -
+say	[Wasteland Cactuten]\nWhy, haven't you seen a Cactus in this wasteland before? I'm busy. Go on your way.	[荒野的凱特平]\n怎麼，沒在這片荒野看過凱特族嗎？我很忙，你走吧。
+menu	Ask if he's seen a juice mix package.	問他有沒有看到果汁粉包裝。
+say	[{*}]\nHave you seen some juice mix packages around here?	[{*}]\n你有沒有在這附近看到果汁粉的包裝？
+say	[Wasteland Cactuten]\nJuice mix package? If you're talking about the package I found stuck in between rocks, then yes, I have.	[荒野的凱特平]\n果汁粉包裝？如果你是說我在石頭縫裡找到的那包，那我有看到。
+say	[{*}]\nIt's Mrs. Cacturon's. Let me bring it back to her.	[{*}]\n那是凱特倫太太的，讓我拿回去給她。
+say	[Wasteland Cactuten]\nNo. Why would I give you something Cacturon has lost?	[荒野的凱特平]\n不行。凱特倫弄丟的東西，我憑什麼給你？
+menu	Persuade him.	說服他。
+say	[{*}]\nI'm here on her behalf. If you keep being stubborn,\nthen I'll have to use force.	[{*}]\n我是替她來的。你要是再這麼固執，\n我就只好動粗了。
+say	[Wasteland Cactuten]\nBlood will have blood, and I don't want that. You can have the package, stranger.\nBut Cacturon should be ashamed of herself for trusting thugs like you.	[荒野的凱特平]\n冤冤相報何時了，我不想那樣。包裝給你吧，外地人。\n不過凱特倫竟然相信你這種惡棍，真該感到羞恥。
+say	- I've got the juice mix package, but I feel bad that I threatened him to get them. -	- 我拿到了果汁粉包裝，但為此威脅他，心裡有點過意不去。 -
+say	[{*}]\nI've been looking for some juice mix packages because I know someone has lost them.	[{*}]\n我一直在找果汁粉的包裝，因為我知道有人弄丟了。
+say	[{*}]\nAnd this one of them, and it doesn't belong to you.	[{*}]\n這就是其中一包，而且不是你的。
+say	[Wasteland Cactuten]\nYou're right. It doesn't belong to me.	[荒野的凱特平]\n沒錯，這不是我的。
+say	[{*}]\nThen why don't you let me bring it back to its owner? Mrs. Cacturon's child is upset because he can't have his favorite juice. I only want him to be happy.	[{*}]\n那就讓我拿回去還給失主吧？凱特倫太太的孩子喝不到最愛的果汁，正在鬧脾氣。我只是想讓他開心。
+say	[Wasteland Cactuten]\nMm... Your logic isn't completely flawless, but at least it proves that you know Cacturon and Lecter.	[荒野的凱特平]\n嗯……你的說法不算無懈可擊，不過至少證明你認識凱特倫和瑞特。
+say	[Wasteland Cactuten]\nOkay, I'll give it to you. But if I find out you lied to me, I'll see that you pay for betraying a Cactus's trust.	[荒野的凱特平]\n好，我給你。不過要是我發現你騙我，我一定讓你為背叛凱特族的信任付出代價。
+say	[{*}]\nI swear I'm not lying.	[{*}]\n我發誓我沒騙你。
+say	- I've got the juice mix package. -	- 我拿到了果汁粉包裝。 -
+say	[{*}]\nEven Mrs. Cacturon doesn't think she could get all seven packages back.\nThis should be enough. I'd better return to the village and report to her.	[{*}]\n連凱特倫太太都不覺得 7 包能全部找回來。\n這樣應該夠了。我最好回村子跟她報告。
+say	- A coyote has something in its mouth and it's shaking its head, playing with the thing. But I'm carrying too much to check what it has in its mouth. I'd better lighten my bag first. -	- 一隻郊狼嘴裡叼著東西，正甩著頭玩。但我身上東西太多，沒辦法查看牠叼著什麼。最好先減輕包包。 -
+say	- A coyote has something in its mouth and it's shaking its head, playing with the thing. It could be Mrs. Cacturon's juice mix package. -	- 一隻郊狼嘴裡叼著東西，正甩著頭玩。說不定是凱特倫太太的果汁粉包裝。 -
+say	- Maybe I should yell and scare it away. What should I yell? -	- 也許該大喊一聲把牠嚇跑。要喊什麼呢？ -
+say	[{*}]\n*Clear throat* {*}!	[{*}]\n*清清喉嚨*{*}！
+say	[Curious Coyote]\nYIP!	[好奇的郊狼]\n嗷嗚！
+say	- Startled, the coyote scuttled backward. I moved close to check what it dropped. It's a juice mix package! -	- 郊狼嚇了一跳，往後竄開。我走近查看牠掉下的東西，是果汁粉的包裝！ -
+say	[Cactus Girl]\nStranger...	[凱特少女]\n外地人……
+say	[Cactus Girl]\nYou're obsessed with materials. Don't you know they only weigh you down?	[凱特少女]\n你太執著於身外之物了。你不知道那只會拖累你嗎？
+say	[Cactus Girl]\nStranger...\nDon't come near me, or else.	[凱特少女]\n外地人……\n別靠近我，不然你就知道。
+menu	Have you seen some juice mix packages?	你有沒有看到果汁粉的包裝？
+say	[Cactus Girl]\nJuice mix package?\n...Are you looking for this? I've found it buried in the sand.	[凱特少女]\n果汁粉包裝？\n……你是在找這個嗎？我在沙子裡挖到的。
+say	[{*}]\nThat's it. Mrs. Cacturon has lost it. Let me bring it back to her.	[{*}]\n就是這個。這是凱特倫太太弄丟的，讓我拿回去給她。
+say	[Cactus Girl]\n...\n...I see.\nYou said Mrs. Cacturon has lost it. Who are you?	[凱特少女]\n……\n……原來如此。\n你說是凱特倫太太弄丟的。那你是誰？
+say	[{*}]\nI'm an adventurer, and I'm here on her behalf.\nIf you don't believe me, then you can go to the village and talk to her.	[{*}]\n我是冒險家，替她來找的。\n你不信的話，可以去村子問她。
+say	[Cactus Girl]\n*Snort* Do you think I'm stupid? If you're a thief, you wouldn't be here by the time I come back from the village.\nHere, take it.	[凱特少女]\n*哼*你當我笨蛋嗎？你要是小偷，等我從村子回來你早就跑了。\n拿去吧。
+say	[{*}]\nAre you just going to give it to me?	[{*}]\n你就這樣給我了？
+say	[Cactus Girl]\nYou said Mrs. Cacturon sent you, and I trust her. Why, do you want me to give you a hard time?	[凱特少女]\n你說是凱特倫太太叫你來的，而我信任她。怎麼，你想要我刁難你嗎？
+say	[{*}]\nNo. Thank you for giving it to me.	[{*}]\n不用了。謝謝你給我。
+say	- I've received the juice mix package from the Cactus girl. -	- 我從凱特少女那裡拿到了果汁粉包裝。 -
+say	- A coyote is so absorbed in playing with something in its mouth that it doesn't know I'm near. Maybe it has Mr. Cacturon's juice mix package. -	- 一隻郊狼專心玩著嘴裡的東西，完全沒發現我靠近。說不定牠叼的是凱特倫太太的果汁粉包裝。 -
+say	[{*}]\n*Inhale deeply* {*}!	[{*}]\n*深吸一口氣*{*}！
+say	[Absorbed Coyote]\nYIP!	[專注的郊狼]\n嗷嗚！
+say	[Crouched Horse]\nHello.\nMay the sun and earth\nbless you.	[溫克]\n你好。\n願太陽與大地\n祝福你。
+say	[Crouched Horse]	[溫克]
+say	You're one of those strangers from a far land.\nI'm Crouched Horse,\na brave warrior of the Cacti.	你是從遠方來的外地人吧。\n我是溫克，\n凱特族勇敢的戰士。
+say	[Crouched Horse]\nNot everything in your village\nhas settled.\nThere's a time for everything.\nGo back and\nhelp your village get settled first.	[溫克]\n你們村子的事\n還沒全部平定。\n凡事都有時機。\n先回去\n幫你們村子安定下來吧。
+say	[Crouched Horse]\nYou've resolved\none of the greatest challenges your village faced.\nI applaud you for your bravery and wisdom.	[溫克]\n你解決了\n你們村子面臨的最大難題之一。\n我為你的勇氣和智慧喝采。
+say	[Crouched Horse]\nIf you're not busy,\ncould you also help my village?\nIt's not difficult.	[溫克]\n如果你不忙，\n可以也幫幫我的村子嗎？\n不難的。
+say	[{*}]\n- What can I do for you?	[{*}]\n- 有什麼我能幫忙的？
+say	[Crouched Horse]\nThis place\nhas been\nour home\nfor many,\nmany generations.	[溫克]\n這片土地\n是我們\n世世代代\n居住的\n家園。
+say	[Crouched Horse]\nAnd for a long time,\nwe lived in harmony with nature.\nThen a few years ago\nyou came from a far land.\nYour way of life\nwas different from ours.	[溫克]\n很長一段時間，\n我們與大自然和諧共處。\n後來，幾年前\n你們從遠方來了。\n你們的生活方式\n和我們不同。
+say	[Crouched Horse]\nWe repay Nature\nfor her gifts,\nand we don't take\nmore than we need.	[溫克]\n我們回報大自然\n給予的恩賜，\n從不拿取\n超過所需的東西。
+say	[Crouched Horse]\nBut you do.\nYou liked to\ntake more things\nthan what you need.	[溫克]\n可是你們會。\n你們喜歡\n拿走比需要\n更多的東西。
+say	[{*}]\n- Because we're greedy,\n- and I'm ashamed of it.	[{*}]\n- 因為我們貪心，\n- 我對此感到羞愧。
+say	[Crouched Horse]\nI'm not trying to blame you.\nIt's just that\nyou take so much\nthat there's\nnothing left\nfor us.	[溫克]\n我不是在責怪你。\n只是\n你們拿得太多，\n多到\n什麼也沒留\n給我們。
+say	[{*}]\n- What do you need?\n- How can I help?	[{*}]\n- 你需要什麼？\n- 我能怎麼幫你？
+say	[Crouched Horse]\nIf you find purple ore fragments\nwhile exploring this land,\nI'd like you to\nbring them to me.	[溫克]\n你在這片土地探險時\n如果找到紫色礦石碎片，\n希望你能\n帶來給我。
+say	[Crouched Horse]\nSince you opened the mine,\nwe've been having a hard time\nfinding the ores.\nSay, can you do that?	[溫克]\n自從你們開了礦山，\n我們就很難\n找到礦石了。\n怎麼樣，你願意嗎？
+menu	Mm, not now.	嗯，現在不行。
+menu	Sure thing. I'll be right back.	沒問題，我馬上回來。
+say	[Crouched Horse]\nOh, I see.\nHm... I understand.\nYou can come back when you're not busy.	[溫克]\n喔，這樣啊。\n嗯……我明白了。\n等你不忙再來吧。
+say	[Crouched Horse]\nOh, thank you!\nYou can find\npurple ore fragments\nwhile hunting in this area.\nJust bring me 10. That's all I need.	[溫克]\n喔，謝謝你！\n在這附近狩獵時\n就能找到\n紫色礦石碎片。\n只要帶 10 個給我就好，我只需要這些。
+say	[Crouched Horse]\nThank you.\nMay the sun and earth bless you!	[溫克]\n謝謝你。\n願太陽與大地祝福你！
+say	Ah, you're back.\nDid you find the ore fragments I asked?	啊，你回來了。\n我請你找的礦石碎片找到了嗎？
+say	[Crouched Horse]\nHm, you don't have\nall of them.\nYou can find them\nfrom coyotes\nand the Buffalo Bandits.	[溫克]\n嗯，你還沒\n全部找齊。\n郊狼和草寇\n身上找得到。
+say	[{*}]\n- Yes, I did.	[{*}]\n- 對，找到了。
+say	[Crouched Horse]\nI don't feel good about\nhaving to sacrifice\nothers\nfor my own sake.\nThank you for doing this for me.	[溫克]\n為了自己\n而犧牲\n其他生命，\n我心裡不太好受。\n謝謝你替我做這件事。
+say	[Crouched Horse]\nPlease take this small token of my appreciation.\nI've received it from your village,\nand I don't need it.	[溫克]\n請收下這份小小的謝禮。\n這是你們村子給我的，\n我用不到。
+say	[Crouched Horse]\nHm, you've brought\nmore than\nI asked.\nI know you mean well,\nbut I don't need so many.	[溫克]\n嗯，你帶來的\n比我要的\n還多。\n我知道你是好意，\n但我不需要這麼多。
+say	[Crouched Horse]\nNext time,\nplease just bring\nas many as I ask.\nBut thanks.	[溫克]\n下次\n請只帶\n我要的數量就好。\n不過還是謝謝你。
+say	For now,\nI don't need more ores.\nBut I will\nwhen the sun comes up tomorrow.	目前\n我不需要更多礦石。\n不過等明天\n太陽升起，就會需要了。
+say	Ah, it's you.\nI'm running out of\nthe ores.\nSay, could you\nhelp me again?	啊，是你。\n我的礦石\n快用完了。\n怎麼樣，可以\n再幫我一次嗎？
+menu	Not this time.	這次不行。
+menu	Sure thing. It'd be my pleasure.	沒問題，我很樂意。
+say	[Crouched Horse]\nOh, I see.\nHm... I understand.\nFeel free to come back if you change your mind.	[溫克]\n喔，這樣啊。\n嗯……我明白了。\n改變心意的話，隨時再來。
+say	[Crouched Horse]\nOh, thank you!\nYou're as reliable as I thought.	[溫克]\n喔，謝謝你！\n你果然跟我想的一樣可靠。
+say	[Exotic Merchant]\nOh, I close today. Come back tomorrow.	[異國商人]\n喔，我今天關門。明天再來。
+say	[Exotic Merchant]\nNice to meet you.\nI'm Abraham Iven Hudin. I'm originally from different country.	[異國商人]\n很高興見到你。\n我是亞伯拉罕 伊文 胡定。我本來是別的國家來。
+say	[Exotic Merchant]\nSo you have things that I might have interest in on buying?	[異國商人]\n所以你有我可能有興趣買的東西？
+menu	What kinds of things?	什麼樣的東西？
+menu	I'm not selling anything!	我沒有要賣東西！
+say	[Exotic Merchant]\nWhoa, whoa! Adventurer is violent. I not do business with barbarians.	[異國商人]\n哇、哇！冒險家好暴力。我不跟野蠻人做生意。
+say	[Exotic Merchant]\nI travels the world and bought valuable things. This time I collecting specialty products of this new continent.	[異國商人]\n我旅行全世界，買了有價值的東西。這次我收集這個新大陸的特產。
+menu	(I can barely understand his English.)	（他的話我幾乎聽不懂。）
+say	[Exotic Merchant]\nMm? What have you said?	[異國商人]\n嗯？你剛剛說什麼？
+menu	Nothing. Go on.	沒什麼，你繼續說。
+menu	I said I can't understand what you're saying.	我說我聽不懂你在說什麼。
+say	[Exotic Merchant]\nAdventurer have a cold heart!	[異國商人]\n冒險家心好冷！
+say	[Exotic Merchant]\nAnyway, I looking for things that can only find in this place. If you found them, gimme them.	[異國商人]\n總之，我找只有這個地方才能找到的東西。如果你找到，給我。
+say	[Exotic Merchant]\nI'll pay you good. You welcomes all the time.	[異國商人]\n我會付你好價錢。隨時歡迎你。
+say	[Exotic Merchant]\nWhat have you brought my today?	[異國商人]\n今天你帶什麼給我來？
+say	[Exotic Merchant]\nMm, do you want your things back?	[異國商人]\n嗯，你要你的東西拿回去嗎？
+say	[Exotic Merchant]\nMm? Where are they? The things you said will give me.	[異國商人]\n嗯？它們在哪裡？你說要給我的東西。
+say	[Exotic Merchant]\nIt good business. These I didn't see anywhere else. I like them very much!	[異國商人]\n好生意。這些我在別的地方沒看過。我非常喜歡！
+say	[Food Distributer]\nWhat? I don't have enough food for you!	[餐飲服務員]\n什麼？我沒有足夠的食物給你！
+say	[Food Distributer]\nHey, don't you see the line over there? I don't care who you are? go stand in line if you want to eat.	[餐飲服務員]\n喂，你沒看到那邊在排隊嗎？我才不管你是誰，想吃就去排隊。
+menu	I'm not here to eat.	我不是來吃飯的。
+menu	I'll stand in line.	我去排隊。
+say	[Food Distributer]\n*Snort* You'd better.	[餐飲服務員]\n*哼*最好是。
+say	[Food Distributer]\nYou're not here to eat. Err, is that...? Ah, my apologies.	[餐飲服務員]\n你不是來吃飯的。呃，那是……？啊，失禮了。
+say	[Food Distributer]\nWait, then why are you bothering me? Can't you see I'm upset because of the missing shipment?	[餐飲服務員]\n等等，那你幹嘛來煩我？沒看到我因為貨沒送到正在火大嗎？
+menu	What missing shipment?	什麼貨沒送到？
+menu	That's your business.	那是你家的事。
+say	[Food Distributer]\nGrr, you're a jerk. I don't have time for this. Get out of here!	[餐飲服務員]\n哼，你真是個混蛋。我沒空跟你耗，給我出去！
+say	[Food Distributer]\nLook at that. Those people have been waiting for their food for hours. How can I tell them that I don't have enough ingredients to cook for them?	[餐飲服務員]\n你看看，那些人已經等飯等了好幾個小時。我要怎麼跟他們說，我的食材不夠煮給他們吃？
+say	[Food Distributer]\nThe food ingredients that were supposed to come from Midgard didn't arrive, and I can't keep these people waiting.	[餐飲服務員]\n本來該從米德加茲運來的食材沒到，我又不能讓這些人一直等下去。
+menu	Why don't you procure some ingredients from the outside?	何不從外面張羅一些食材？
+menu	I'm sorry to hear that. Good luck.	真遺憾，祝你好運。
+say	[Food Distributer]\nI thought about it. I was desperate enough to try anything.	[餐飲服務員]\n我想過了。我都快急到什麼方法都願意試了。
+say	[Food Distributer]\nBut there are only sand and rocks out there, and nothing edible. I can't believe I thought I could run a kitchen in a place like this.	[餐飲服務員]\n可是外面只有沙子跟石頭，沒半樣能吃的。真不敢相信我以為能在這種地方開廚房。
+say	[Hungry Laborer]\n^990000Wait, did you just say you have no ingredients? You ran out of them?^000000	[飢餓勞動者]\n^990000等等，你剛說沒有食材？用光了？^000000
+say	[Food Distributer]\n^990000No, I didn't say that! It's just taking a little longer to cook today. Stop panicking!^000000	[餐飲服務員]\n^990000不，我沒那樣說！只是今天煮得比較久而已。別慌！^000000
+say	[Food Distributer]\nYou can help. How?	[餐飲服務員]\n你可以幫忙？怎麼幫？
+menu	You need food ingredients, don't you?	你需要食材，對吧？
+menu	That depends on you.	那就看你了。
+say	[Food Distributer]\nAlright, then let's do this. I'll jot down everything I need. Can you bring them from Midgard?	[餐飲服務員]\n好，那就這麼辦。我把需要的東西全寫下來，你能從米德加茲帶過來嗎？
+menu	It'd be a waste of my time if I say no now.	都到這一步了，現在說不就白跑一趟了。
+say	[Food Distributer]\nGood! We've made a deal. I need some time to take inventory. Talk to me again later.	[餐飲服務員]\n太好了！就這麼說定了。我需要點時間盤點庫存，待會兒再來找我。
+say	[Food Distributer]\nThis should be enough for the day today.	[餐飲服務員]\n今天這樣應該夠了。
+say	[Food Distributer]\nAww, here's the list of ingredients I need. Bring them quickly, will you?	[餐飲服務員]\n唉，這是我需要的食材清單。快點帶來好嗎？
+say	[Food Distributer]\nOh, come on. Help me out here. People are starving.	[餐飲服務員]\n拜託，幫幫我吧。大家都在餓肚子。
+say	[Food Distributer]\nSweet potato croquettes are on the menu today, and I can't make them because I didn't get the regular shipment from the mainland.	[餐飲服務員]\n今天的菜單有番薯可樂餅，可是本土的固定貨沒送到，我做不出來。
+say	[Food Distributer]\nBring me 160 {*} from Midgard. You can buy them from merchants in big cities.	[餐飲服務員]\n從米德加茲帶 160 個{*}給我。大城市的商人就有賣。
+say	[Food Distributer]\nThere are so many mouths to feed, and yet I've got no meat? This is disaster!	[餐飲服務員]\n這麼多張嘴要餵，我卻連一塊肉都沒有？這下慘了！
+say	[Food Distributer]\nWhat? I could always feed them veggies, you say? Sure, but all they want is meat.	[餐飲服務員]\n什麼？你說我可以餵他們吃菜就好？是可以啦，可是他們只想吃肉。
+say	[Food Distributer]\nBring me 50 {*} from Midgard. You can buy them from merchants in big cities.	[餐飲服務員]\n從米德加茲帶 50 個{*}給我。大城市的商人就有賣。
+say	[Food Distributer]\nHave you seen the carrots growing in the garden in the back?	[餐飲服務員]\n你看過後面菜園種的紅蘿蔔了嗎？
+say	[Food Distributer]\nThey're as thin as fingers, and once I almost put my fingers into a stew instead of them.	[餐飲服務員]\n細得跟手指一樣，有一次我差點把手指當紅蘿蔔丟進燉菜裡。
+say	[Food Distributer]\nI shouldn't have put that banana bread on the menu. Who knew they wouldn't arrive in time?	[餐飲服務員]\n我不該把香蕉麵包排進菜單的。誰知道香蕉會來不及送到？
+say	[Food Distributer]\nI have to cook a pumpkin stew, but I don't have pumpkins. This is the equivalent of making toast without bread.	[餐飲服務員]\n我得煮南瓜濃湯，卻沒有南瓜。這就跟沒有麵包要做吐司一樣。
+say	[Food Distributer]\nThe only thing I can cook with the ingredients I have is mushroom soup, but I don't have the main ingredient: mushrooms.	[餐飲服務員]\n用我手上的食材，唯一能煮的就是蘑菇湯，可是我偏偏沒有主食材：蘑菇。
+say	[Food Distributer]\nBring me 60 {*} from Midgard. You can buy them from merchants in big cities.	[餐飲服務員]\n從米德加茲帶 60 個{*}給我。大城市的商人就有賣。
+say	[Food Distributer]\nBring me {*} {*} from Midgard. You can buy them from merchants in big cities.	[餐飲服務員]\n從米德加茲帶{*}個{*}給我。大城市的商人就有賣。
+say	[Food Distributer]\nWhew, thank you. This should be enough for the day today.	[餐飲服務員]\n呼，謝謝你。今天這樣應該夠了。
+say	[Steel Vigilante]\nSorry, but we need someone stronger than you.	[鋼鐵巡守隊]\n抱歉，我們需要比你更強的人。
+say	[Steel Vigilante]\nHey, buddy. You look pretty strong. You're here to work, right?	[鋼鐵巡守隊]\n嘿，老兄。你看起來挺強的。你是來工作的吧？
+menu	No. I'm just a tourist.	不，我只是觀光客。
+say	[Steel Vigilante]\nCome on, don't be so heartless. I'm trying to strike up a conversation here. I've got a proposition that you might be interested. What do you say?	[鋼鐵巡守隊]\n別這樣，別那麼無情嘛。我是想跟你聊聊。我有個提議，你可能會有興趣。怎麼樣？
+menu	Alright, let me hear it.	好吧，說來聽聽。
+say	[Steel Vigilante]\nOh, you don't. *Smacks his lips* How disappointing!	[鋼鐵巡守隊]\n喔，沒興趣啊。*咂嘴*真可惜！
+say	[Steel Vigilante]\nAh, so you're not as snobbish as I thought.	[鋼鐵巡守隊]\n啊，原來你沒我想的那麼跩。
+say	[Steel Vigilante]\nFor Rock Ridge to become a transport hub, the monsters that live around it have got to go, but we can't find the right people for the job.	[鋼鐵巡守隊]\n洛克理奇要成為交通樞紐，就得清掉周圍的魔物，可是我們一直找不到適合的人選。
+menu	What about all these people?	那這裡這麼多人呢？
+say	[Steel Vigilante]\n*Snort* These? Yeah, we thought they were good enough until we realized how strong the monsters out there were.	[鋼鐵巡守隊]\n*哼*這些人？對啦，我們本來也覺得他們夠用，直到發現外面的魔物有多強。
+say	[Steel Vigilante]\nNone of these guys would come back alive, let alone earn their keep. And then we'd have to go out there to collect their remains, which is doubly bad for us.	[鋼鐵巡守隊]\n這些傢伙沒一個能活著回來，更別說賺到飯錢了。到時候我們還得出去收屍，等於雙重損失。
+say	[Steel Vigilante]\nThen I saw you, and you stood out like a wolf among sheep. That is, you've passed! Congratulations!	[鋼鐵巡守隊]\n然後我看到了你，你在人群裡就像羊群中的狼一樣顯眼。也就是說，你合格了！恭喜！
+menu	I never said I wanted to work with you.	我可從沒說過想跟你們合作。
+say	[Steel Vigilante]\nAh, come on, don't be like that. Help this poor man out here.	[鋼鐵巡守隊]\n啊，別這樣嘛。幫幫我這個可憐人吧。
+say	[Steel Vigilante]\nOkay, okay, I understand if you're busy. But I'm offering you benefits both of us.	[鋼鐵巡守隊]\n好啦好啦，你忙的話我能理解。不過我提供的是對我們雙方都有好處的事。
+say	[Steel Vigilante]\nHow about I show you the list of things you could do for us? If you're interested, come back later. I promise I'll pay you generously.	[鋼鐵巡守隊]\n不然我把你能幫我們做的事列給你看？有興趣的話晚點再來。我保證報酬很豐厚。
+say	[Steel Vigilante]\nThe worst is over. I'll need your help again. Save your energy until then, alright?	[鋼鐵巡守隊]\n最糟的時候過去了。之後還會需要你幫忙，在那之前先保存體力，好嗎？
+say	[Steel Vigilante]\nDid you forget what you have to do? Then, I'll tell you again.	[鋼鐵巡守隊]\n你忘記要做什麼了嗎？那我再說一次。
+say	[Steel Vigilante]\nThe biggest threat in the fields around here is the Buffalo Bandits. They're smart and ruthless, and they won't listen to reason.	[鋼鐵巡守隊]\n這附近原野最大的威脅就是草寇。他們聰明又凶殘，而且完全講不通。
+say	[Steel Vigilante]\nAnd they've been invading this village every so often, as if to test how long we could last.	[鋼鐵巡守隊]\n他們還不時入侵這個村子，好像在試探我們能撐多久。
+say	[Steel Vigilante]\nWe want to set an example and keep them in check. Get rid of ^0000ff15 Buffalo Bandits with rifles^000000.	[鋼鐵巡守隊]\n我們想殺雞儆猴，牽制住他們。去消滅 ^0000ff15 隻拿步槍的草寇^000000。
+say	[Steel Vigilante]\nWe want to set an example and keep them in check. Get rid of ^0000ff15 Buffalo Bandits wearing red masks^000000.	[鋼鐵巡守隊]\n我們想殺雞儆猴，牽制住他們。去消滅 ^0000ff15 隻戴紅色面罩的草寇^000000。
+say	[Steel Vigilante]\nWe want to set an example and keep them in check. Get rid of ^0000ff15 Buffalo Bandits wearing an eye patch^000000.	[鋼鐵巡守隊]\n我們想殺雞儆猴，牽制住他們。去消滅 ^0000ff15 隻戴眼罩的草寇^000000。
+say	[Steel Vigilante]\nThe Cacti and the members of this village are on good terms, and recently more coyotes have been seen along the road that leads to their village.	[鋼鐵巡守隊]\n凱特族和這個村子的人關係很好，最近通往他們村子的路上出現了更多郊狼。
+say	[Steel Vigilante]\nCoyotes aren't aggressive, but they still keep the Cacti from coming in and out of their village freely.	[鋼鐵巡守隊]\n郊狼不太主動攻擊，但還是害得凱特族沒辦法自由進出村子。
+say	[Steel Vigilante]\nPlease hunt ^0000ff20 Coyotes^000000 and help our friends.	[鋼鐵巡守隊]\n請獵 ^0000ff20 隻郊狼^000000，幫幫我們的朋友。
+say	[Steel Vigilante]\nThe workers who were sent down to the basement of the village went missing one after another, so we investigated. We believe they were killed by monsters.	[鋼鐵巡守隊]\n派到村子地下的工人一個接一個失蹤，所以我們調查了一下。我們認為他們是被魔物殺了。
+say	[Steel Vigilante]\nSwamp Arclouzes are fast, carnivorous insects living down there, and their number has been increasing at such an alarming rate that workers now refuse to go in there to work.	[鋼鐵巡守隊]\n沼澤捲甲蟲是住在地下、動作很快的肉食性昆蟲，數量增加得驚人，現在工人都不肯下去工作了。
+say	[Steel Vigilante]\nIf you have business down there, please exterminate 10 ^0000ffSwamp Arclouzes^000000.	[鋼鐵巡守隊]\n如果你要到地下辦事，請消滅 10 隻^0000ff沼澤捲甲蟲^000000。
+say	[Steel Vigilante]\nThe bodies of the workers who went missing in the basement have been found. They were mangled so badly that even their families had a hard time recognizing them.	[鋼鐵巡守隊]\n在地下失蹤的工人，屍體已經找到了。殘缺得很嚴重，連家屬都很難認出來。
+say	[Steel Vigilante]\nI think they were killed by brown rats that thrive in the basement. Rumor has it they even attack living people, and if it holds true, that's serious.	[鋼鐵巡守隊]\n我想他們是被在地下大量繁殖的溝鼠殺的。聽說牠們連活人都會攻擊，如果是真的，那就嚴重了。
+say	[Steel Vigilante]\nIf you have business in the basement, please exterminate 10 ^0000ffBrown Rats^000000.	[鋼鐵巡守隊]\n如果你要到地下辦事，請消滅 10 隻^0000ff溝鼠^000000。
+say	[Steel Vigilante]\nYou're amazing? I didn't know you could really do this! Thanks!	[鋼鐵巡守隊]\n你太厲害了……我沒想到你真的辦得到！謝啦！
+say	[Steel Vigilante]\nHah hah, thank you for your interest, but we're not desperate enough to need help from little kids like you.	[鋼鐵巡守隊]\n哈哈，謝謝你有興趣，不過我們還沒落魄到需要你這種小鬼幫忙。
+say	^0000ffYou must be Level 140 or above to receive this quest.^000000	^0000ff必須達到 140 級以上才能接這個任務。^000000
+say	[Steel Vigilante]\nMm? You're not one of us. If you need a job, then you should look elsewhere.	[鋼鐵巡守隊]\n嗯？你不是我們的人。要找工作的話去別的地方。
+say	[Steel Vigilante]\nYou're good. I'd love to work with you again.	[鋼鐵巡守隊]\n你很行。我很想再跟你合作。
+say	[Steel Vigilante]\nYou're pretty strong. Can you handle something tough?	[鋼鐵巡守隊]\n你挺強的。能接點棘手的工作嗎？
+say	[Steel Vigilante]\nAlright, take your time.	[鋼鐵巡守隊]\n好，慢慢來。
+say	[Steel Vigilante]\nElite Buffalo Bandits are leaders among the Buffalo Bandits, and this is about them.	[鋼鐵巡守隊]\n菁英草寇是草寇裡的頭目，這次就是要對付他們。
+say	[Steel Vigilante]\nYou've dealt with the buffaloes with rifles before, haven't you? Then you must have seen those with ^0000ffglowing blue eyes^000000.	[鋼鐵巡守隊]\n你對付過拿步槍的水牛了吧？那你一定看過那些^0000ff眼睛發出藍光^000000的。
+say	[Steel Vigilante]\nThey're the middle-ranking officers of rifle buffaloes. I want you to get rid of 10 ^0000ffrifle Buffalo Bandits with glowing blue eyes^000000.	[鋼鐵巡守隊]\n他們是步槍水牛的中階幹部。我要你消滅 10 隻^0000ff眼睛發出藍光、拿步槍的草寇^000000。
+say	[Steel Vigilante]\nYou've dealt with the masked buffaloes before, haven't you? Then you must have seen those wearing ^0000ffgreen masks^000000.	[鋼鐵巡守隊]\n你對付過戴面罩的水牛了吧？那你一定看過那些戴^0000ff綠色面罩^000000的。
+say	[Steel Vigilante]\nThey're the middle-ranking officers of masked buffaloes. I want you to get rid of 10 ^0000ffBuffalo Bandits wearing green masks^000000.	[鋼鐵巡守隊]\n他們是面罩水牛的中階幹部。我要你消滅 10 隻^0000ff戴綠色面罩的草寇^000000。
+say	[Steel Vigilante]\nYou've dealt with the buffaloes with an eye patch before, haven't you? Then you must have seen those wearing ^0000ffpale green vests^000000.	[鋼鐵巡守隊]\n你對付過戴眼罩的水牛了吧？那你一定看過那些穿著^0000ff淺綠色背心^000000的。
+say	[Steel Vigilante]\nThey're the middle-ranking officers of sword buffaloes. I want you to get rid of 10 ^0000ffBuffalo Bandits wearing an eye patch and a pale green vest^000000.	[鋼鐵巡守隊]\n他們是持劍水牛的中階幹部。我要你消滅 10 隻^0000ff戴眼罩、穿淺綠色背心的草寇^000000。
+say	[Steel Vigilante]\nSome miners have reported to us about gas-like monsters that spread a neurotoxin.	[鋼鐵巡守隊]\n有些礦工向我們通報，有種像氣體一樣的魔物會散播神經毒素。
+say	[Steel Vigilante]\nThey're purple monsters named Gasters. They don't attack unless they're provoked, but they still pose a threat.	[鋼鐵巡守隊]\n那是叫瓦斯特的紫色魔物。不去招惹的話不會主動攻擊，但還是很危險。
+say	[Steel Vigilante]\nPlease hunt 10 ^0000ffGasters^000000 in the mine outside the village.	[鋼鐵巡守隊]\n請到村外的礦山獵 10 隻^0000ff瓦斯特^000000。
+say	[Desalination Facility Manager]\nWhat are you doing here? You're not good enough to earn your keep. Out!	[淡水設備管理所長]\n你在這裡做什麼？你的本事還不夠賺這份錢。出去！
+say	[Desalination Facility Manager]\nMy office is filled with thieves. Everyone expects to be paid? Without doing their job!	[淡水設備管理所長]\n我的辦公室裡全是小偷。每個人都想領錢……卻不做事！
+say	[Desalination Facility Manager]\nAnd you. How much were you going to ask me for? Just so you know, we don't allow payroll advances.	[淡水設備管理所長]\n還有你。你打算跟我要多少？先說清楚，我們不准預支薪水。
+menu	I'm just a passersby.	我只是路過的。
+menu	I want 100 million Zeny in advance.	我要預支 1 億 Zeny。
+say	[Desalination Facility Manager]\n...	[淡水設備管理所長]\n……
+say	[Desalination Facility Manager]\nYou're out of your mind.	[淡水設備管理所長]\n你瘋了。
+say	[Desalination Facility Manager]\nMm? But you look too strong to be a simple passersby.	[淡水設備管理所長]\n嗯？不過你看起來太強了，不像只是路過的。
+menu	Well, I don't have any business here. I should go.	嗯，我在這裡沒事要辦，該走了。
+say	[Desalination Facility Manager]\nWAIT!	[淡水設備管理所長]\n等一下！
+say	[Desalination Facility Manager]\nWait. Yes.	[淡水設備管理所長]\n等等。對。
+say	[Desalination Facility Manager]\nHey, Jamie! How many more workers did you say we need in the culvert?	[淡水設備管理所長]\n喂，潔美！你說地下水道還缺幾個工人？
+say	[Jamie]\n^000077Since 2 more disappeared yesterday, 15. No one wants to go down there.^000000	[潔美]\n^000077昨天又有 2 個失蹤，所以是 15 個。沒人想下去。^000000
+say	[Desalination Facility Manager]\nHear that? Our office is severely understaffed.	[淡水設備管理所長]\n聽到了吧？我們辦公室嚴重缺人。
+menu	But what about all these people who are eager to work?	可是這裡不是有很多想工作的人嗎？
+menu	Not my business.	不關我的事。
+say	[Desalination Facility Manager]\nHey, come on! I'm not finished!	[淡水設備管理所長]\n喂，等一下！我還沒說完！
+say	[Desalination Facility Manager]\nThey're eager, all right, but none of them is strong enough to be useful.	[淡水設備管理所長]\n他們是很想工作沒錯，可是沒一個強到派得上用場。
+say	[Desalination Facility Manager]\nWe need a lot of people at a construction site. It's... a little bit dangerous down there, but you look like you know how to deal with danger.	[淡水設備管理所長]\n工地那邊需要很多人手。那裡……有一點點危險，不過你看起來很懂得應付危險。
+say	[Desalination Facility Manager]\nSay, how'd you like to work for me? I'll pay you generously.	[淡水設備管理所長]\n怎麼樣，要不要來替我工作？報酬很豐厚。
+menu	Tell me what this job entails.	告訴我這份工作要做什麼。
+say	[Desalination Facility Manager]\nYou don't have to think! This benefits both of us!	[淡水設備管理所長]\n不用想了！這對我們雙方都有好處！
+say	[Desalination Facility Manager]\nLet me tell you a little bit about this village. It's built above the remains of a city that sank into the sea.	[淡水設備管理所長]\n我先跟你介紹一下這個村子。它是蓋在一座沉入海底的城市遺跡上的。
+say	[Desalination Facility Manager]\nWe can't completely fill up the basement because it's where our desalination system is.	[淡水設備管理所長]\n地下室不能完全填平，因為我們的海水淡化系統就在那裡。
+menu	Can't you get water elsewhere?	不能從別的地方取水嗎？
+say	[Desalination Facility Manager]\nThis area is a desert. Desalinating is cheaper than importing water.	[淡水設備管理所長]\n這一帶是沙漠。淡化海水比進口水便宜。
+say	[Desalination Facility Manager]\nAnyway, the desalination system itself is in good order, but the cobweb of pipes that forms the system is prone to erosion and breakage. They need constant maintenance.	[淡水設備管理所長]\n總之，淡化系統本身運作正常，可是組成系統、像蜘蛛網一樣的管線很容易腐蝕破損，需要經常維修。
+say	[Desalination Facility Manager]\nThen some time ago, monsters started showing up in the basement, and now our workers are too scared to work. That's the situation we're in right now.	[淡水設備管理所長]\n然後前陣子地下室開始出現魔物，現在工人都嚇得不敢去工作。這就是我們目前的處境。
+menu	What happens if I say no?	如果我拒絕會怎樣？
+say	[Desalination Facility Manager]\nThis village will run out of drinking water. Someone has to do this. Believe it or not, I'm doing doing this entirely for profit.	[淡水設備管理所長]\n這個村子會沒有飲用水。總得有人做這件事。信不信由你，我做這件事完全是為了賺錢。
+say	[Desalination Facility Manager]\nSay, is that good enough motivation for you? If you still don't want to help us, I won't force you.	[淡水設備管理所長]\n怎麼樣，這個動機夠了嗎？如果你還是不想幫忙，我也不勉強。
+say	[Jamie]\n^000077Mr. Chairman, I've just got a call from the basement. Five more workers have been attacked by monsters.^000000	[潔美]\n^000077所長，剛剛地下室打電話來，又有 5 個工人被魔物攻擊了。^000000
+say	[Desalination Facility Manager]\nUh-oh, I'd better go take care of that situation. Come back if you change your mind.	[淡水設備管理所長]\n糟了，我得去處理一下。改變心意的話再來吧。
+say	[Desalination Facility Manager]\nAren't you tired? The pipes don't need cleaning at this moment. Why don't you go take care of whatever else you have to do?	[淡水設備管理所長]\n你不累嗎？管線現在不需要清理。何不先去忙你其他的事？
+say	[Desalination Facility Manager]\nDoes this mean you're willing to go downstairs?	[淡水設備管理所長]\n這表示你願意下去了？
+say	[Desalination Facility Manager]\nAlright, take your time.	[淡水設備管理所長]\n好，慢慢來。
+say	[Desalination Facility Manager]\nGood. Let me tell you what to do. Take a look at the door at the bottom of the water storage to the left side of me. It's connected to the basement.	[淡水設備管理所長]\n很好，我來告訴你該做什麼。看看我左邊儲水槽底下那扇門，那扇門通往地下室。
+menu	Do you mean the door that looks like a portal?	你是說那扇看起來像傳送門的門？
+say	[Desalination Facility Manager]\nYes. Usually it's closed, and only those who have business in the basement can use it,	[淡水設備管理所長]\n對。那扇門平常是關著的，只有在地下室有事要辦的人才能使用，
+say	[Desalination Facility Manager]\nYou know, people who help the Vigilantes, clean the sewer, and maintain the desalination pipes, like you.	[淡水設備管理所長]\n你知道的，像是幫巡守隊的忙、清理下水道、維修淡水管線的人，就像你。
+say	[Desalination Facility Manager]\nYour job is to find four different types of pipes and fasten their bolts to prevent leakage.	[淡水設備管理所長]\n你的工作是找到 4 種不同的管線，鎖緊上面的螺栓防止漏水。
+say	[Desalination Facility Manager]\nThe pipes that need maintenance are colored differently for easy recognition. When you're ready, enter the door on the left side.	[淡水設備管理所長]\n需要維修的管線塗了不同顏色，很好辨認。準備好了就從左邊的門進去。
+say	[Desalination Facility Manager]\nYou haven't finished cleaning the pipes. We'll run out of water soon. Could you hurry up?	[淡水設備管理所長]\n你還沒清理完管線。水快用完了，可以快一點嗎？
+say	[Desalination Facility Manager]\nGood job. The villagers can enjoy clean water for the rest of the day, and it's all because of you.	[淡水設備管理所長]\n做得好。村民今天剩下的時間都有乾淨的水可以用，全是你的功勞。
+say	[Jamie]\nCould you stop hitting on me? I'm the Chairman's personal secretary.	[潔美]\n可以別再搭訕我了嗎？我是所長的私人秘書。
+say	^0000ffWarning: This place is not for the weak or faint-hearted.^000000	^0000ff警告：此處不適合弱者或膽小的人。^000000
+say	^0000ffDo you want to move to the underground village?^000000	^0000ff要移動到地下村落嗎？^000000
+menu	Move.	移動。
+say	You have decided not to use the underground passage.	你決定不使用地下通道。
+say	^0000ffDo you want to go above ground?^000000	^0000ff要回到地面上嗎？^000000
+say	You have decided not to use the menu.	你決定不使用選單。
+say	[Donovan]\nHello.	[多諾萬]\n你好。
+say	[Donovan]	[多諾萬]
+say	You're one of the adventurers from the mainland, right?\nMy name is Donovan,\nsewer system manager.	你是從本土來的冒險家吧？\n我叫多諾萬，\n是下水道系統管理員。
+say	[Donovan]\nThere are so many problems\nthe Buffalo Bandits, the mine, just to name a couple?\nthat no one else cares about their own sewer system right now.\nThe Buffalo Bandits\nneed to be taken care of first.	[多諾萬]\n現在問題實在太多了，\n草寇啦、礦山啦，隨便舉都有好幾個，\n根本沒人有心思管自家的下水道。\n得先解決\n草寇才行。
+say	The pipes are\nclear of sea anemones at this moment.\nWhy don't you\ncome back later?	管線上的海葵\n目前已經清乾淨了。\n你何不\n晚點再來？
+say	Ah, welcome back!\nI've been thinking\nit's time to\nget rid of sea anemones again.	啊，歡迎回來！\n我正想說\n差不多又該\n清海葵了。
+menu	I can do that.	我可以幫忙。
+say	[Donovan]\nOh, I see.\nI understand.\nBut come back if you change your mind.	[多諾萬]\n喔，這樣啊。\n我明白了。\n不過改變心意的話再來吧。
+say	[Donovan]\nYou know how to enter the basement, right?\nThank you for your help.	[多諾萬]\n你知道怎麼進地下室吧？\n謝謝你幫忙。
+say	Oh, so you're\nthe adventurer who took care of the Buffalo Bandits!\nNice to meet you!	喔，原來你就是\n解決草寇的那位冒險家！\n幸會！
+say	[Donovan]\nSo, you're strong enough to\ntake care of the bandits.\nWould you be so kind\nas to help me with something?	[多諾萬]\n既然你強到能\n收拾那些草寇，\n可以請你\n幫我一個忙嗎？
+say	[{*}]\n- Alright, what can I do for you?	[{*}]\n- 好啊，有什麼我能幫忙的？
+say	[Donovan]\nOh, where are my manners?\nMy name is Donovan,\nsewer system manager.\nI manage the underground water pump\nand sewage system.	[多諾萬]\n喔，我真失禮。\n我叫多諾萬，\n是下水道系統管理員。\n負責管理地下抽水機\n和汙水系統。
+say	[Donovan]\nGroundwater keeps welling up\nfrom the basement of the village,\nand it has to be pumped out into the sea\nto prevent flooding.	[多諾萬]\n村子地下室\n一直有地下水湧出來，\n必須抽到海裡\n才不會淹水。
+say	[Donovan]\nMy job is to make sure\nthe pumps and sewage system are\nin working order\nat all times,	[多諾萬]\n我的工作就是確保\n抽水機和汙水系統\n隨時\n都能正常運作，
+say	[Donovan]\nand it's not a job for just one man.\nThere are so many things to do\nthat I need help.\nThe work itself isn't complicated.\nCould you help me?	[多諾萬]\n這不是一個人做得來的工作。\n要做的事太多了，\n我需要幫手。\n工作本身不複雜，\n你能幫我嗎？
+say	[Donovan]\nWow, thank you!\nAll you have to do is\ngo down to the basement\nand get rid of sea anemones\non the pipes and water pump.	[多諾萬]\n哇，謝謝你！\n你只要\n下到地下室，\n清掉管線和抽水機上的\n海葵就好。
+say	[Donovan]\nYou can go down to the basement\nby talking to\nJoe, who's a bit east of here.\nHe'll let you\ngo down to the basement.	[多諾萬]\n要下去地下室，\n就去找\n這裡東邊一點的喬伊。\n他會讓你\n下去地下室。
+say	[Donovan]\nWe call him Quiet Joe.\nThank you for your help.	[多諾萬]\n我們都叫他沉默的喬伊。\n謝謝你幫忙。
+say	Go east,\nand you'll see Joe.\nHe'll let you\ngo down to the basement\nif you tell him I sent you.	往東走\n就會看到喬伊。\n跟他說是我叫你去的，\n他就會讓你\n下去地下室。
+say	Ah, Adventurer, welcome back.\nHow was it, getting rid of sea anemones?\nIt wasn't too difficult, was it?	啊，冒險家，歡迎回來。\n清海葵的工作怎麼樣？\n不會太難吧？
+say	[{*}]\n- No, it wasn't.\n- It was boring, though.	[{*}]\n- 不難。\n- 不過很無聊。
+say	[Donovan]\nHah hah, it's a boring job, sure.\nBut it must not be boring to those sea anemones\nbecause they spring up every day,\nno matter how hard I try\nto keep them in check.	[多諾萬]\n哈哈，是很無聊沒錯。\n不過對那些海葵來說一定不無聊，\n因為不管我怎麼努力\n控制數量，\n牠們每天都會冒出來。
+say	[Donovan]\nGetting rid of them\ntakes up a lot of my time.\nThank you for your help.\nI could always use help getting rid of sea anemones.\nPlease come again.	[多諾萬]\n清掉牠們\n很花我的時間。\n謝謝你幫忙。\n清海葵這件事我隨時都需要幫手，\n請再來喔。
+say	[Midnight]\nWhat are you looking at? Scram before I put holes in your face! Git!	[米德納]\n看什麼看？不想臉上多幾個洞就快滾！滾！
+say	[Midnight]\nI should go. He's just being stubborn.	[米德納]\n我該走了。他只是在鬧彆扭。
+say	[Midnight]\nFrankly, I don't understand why he would want to do this, but I don't want to stop him.	[米德納]\n老實說，我不懂他為什麼想這麼做，但我不想阻止他。
+say	[Midnight]\nThank you for helping us.	[米德納]\n謝謝你幫我們。
+say	[Midnight]\n...	[米德納]\n……
+say	[Midnight]\nDemon, some strange kid is just hanging out around us. Do you know him?	[米德納]\n戴蒙，有個奇怪的小鬼在我們旁邊晃來晃去。你認識嗎？
+say	[Demon]\nWho? Where? I don't see him. Send him to me.	[戴蒙]\n誰？在哪？我沒看到啊。叫他過來找我。
+say	[Demon]\nYou're carrying so much stuff, I'm worried you might break your shoulder. Why don't you go lighten your bag first?	[戴蒙]\n你帶這麼多東西，我真怕你把肩膀壓斷。何不先去減輕一下包包？
+say	[Demon]\nYou're still wet behind the ears. This place is too dangerous for you. Come back later, alright?	[戴蒙]\n你還是個乳臭未乾的小鬼。這裡對你來說太危險了，晚點再來，好嗎？
+say	[Demon]\nYou have no idea how dangerous this place is, do you? Get out of here while you can.	[戴蒙]\n你根本不知道這裡有多危險吧？趁還來得及快離開。
+say	[Demon]\nYou came back quickly. Ah, I miss being young.	[戴蒙]\n你回來得真快。啊，真懷念年輕的時候。
+say	[Demon]\nBut look, I still have left some of the materials you brought me yesterday. I can't use all these.	[戴蒙]\n不過你看，你昨天帶來的材料我還剩一些，用不完這麼多。
+say	[Demon]\nWhy don't you go home and come back next morning?	[戴蒙]\n你何不先回家，明天早上再來？
+say	[Demon]\nHey, kiddo! It's very nice to see you again. The bomb I made with the materials you brought is in the aging process. Did you know wine and bombs get better the older they are?	[戴蒙]\n嘿，小鬼！很高興又見到你。用你帶來的材料做的炸彈正在熟成。你知道葡萄酒和炸彈都是越陳越好嗎？
+say	[Demon]\nNow, could you bring some more materials today? We're a long way from having all the bombs we need.	[戴蒙]\n那麼，今天可以再帶點材料來嗎？離我們需要的炸彈數量還差得遠呢。
+say	[Demon]\nAs usual, get ^0000cd10 Deadly Poison Powders and 1 Explosive Powder^000000, and ^0000cdhunt 15 Gasters^000000. Got it?	[戴蒙]\n跟平常一樣，拿 ^0000cd10 個劇毒粉末和 1 個炸藥粉^000000，再^0000cd獵 15 隻瓦斯特^000000。懂了嗎？
+say	[Demon]\nWe'll be counting on you, kiddo!	[戴蒙]\n就靠你了，小鬼！
+say	[Demon]\nAlright, this should do. You know what I need, right? Are you sure you could sneak in? Maybe I should go.	[戴蒙]\n好，這樣就行了。你知道我需要什麼吧？你確定溜得進去？說不定該我去。
+say	[Midnight]\nI'll go while everyone's in bed.	[米德納]\n我趁大家睡覺時去。
+say	[Demon]\nBut the noise could wake them up. There'll be guards, too.	[戴蒙]\n可是聲音可能會把他們吵醒，而且也會有守衛。
+say	[Midnight]\nI'll be alright. We all look alike? They won't know I'm not one of them.	[米德納]\n我不會有事的。我們都長得差不多，他們不會發現我不是他們的人。
+menu	Mister, what are you doing here?	大叔，你們在這裡做什麼？
+say	[Midnight]\n*Glance*	[米德納]\n*瞥*
+say	[{*}]\nWhy are you playing with fire in the middle of nowhere? You're suspicious.	[{*}]\n你們幹嘛在這種荒郊野外玩火？很可疑耶。
+say	[Demon]\nHey, a kid is asking you a question. He looks so curious that I'm worried he might die if you don't tell him.	[戴蒙]\n喂，小鬼在問你話。他看起來好奇得要命，你不告訴他，我怕他會好奇死。
+say	[Demon]\nLittle kids like him are full of curiosity. You'd better tell him before he starts crying.	[戴蒙]\n像他這種小鬼好奇心最重了。你最好在他哭出來之前告訴他。
+say	[Midnight]\nYo tell him.	[米德納]\n你跟他說。
+say	[Demon]\nNo. Why should I? He asked you. Plus, kids usually give me heartburn.	[戴蒙]\n不要。我幹嘛說？他是問你。而且小鬼通常會讓我胃食道逆流。
+say	[Demon]\nI had my favorite bean dish for breakfast today. I can't lose it. I want it to become part of me.	[戴蒙]\n我今天早餐吃了我最愛的豆子料理，可不能吐出來。我要它成為我身體的一部分。
+say	[Midnight]\nSome of it has to come out of you eventually. Poor beans. They'd be angry to be eaten by jerks like you.	[米德納]\n總有一部分會從你身上排出來的。可憐的豆子，被你這種混蛋吃掉一定很生氣。
+say	[Demon]\nOh, right! Why don't we ask this kid?	[戴蒙]\n喔，對了！我們何不問問這個小鬼？
+say	[Midnight]\nWhat? But we can't trust him? We've just met him!	[米德納]\n什麼？可是我們不能信任他……我們才剛認識他耶！
+say	[Demon]\nYes, we can. People are supposed to trust each other. You didn't know that, did you? Now that he's here, he's one of us now. And I told you, everyone's born good.	[戴蒙]\n可以啊。人本來就該互相信任，你不知道吧？他既然來了，現在就是我們的人了。而且我說過，人性本善。
+say	[Demon]\nPlus, doesn't he look like he's used to rough things? He has a runner's body and keen eyes that miss nothing. I like kids like him.	[戴蒙]\n而且，他看起來不是很習慣闖蕩嗎？跑者的身材，加上什麼都逃不過的銳利眼神。我喜歡這種小鬼。
+say	[Demon]\nHey, kiddo. How'd you like to join us in business?	[戴蒙]\n嘿，小鬼。要不要加入我們的生意？
+menu	What business?	什麼生意？
+say	[{*}]\nYou look dangerous. I don't want to do anything dangerous.	[{*}]\n你們看起來很危險。我不想做危險的事。
+say	[Demon]\nYou don't? Alright, then I won't force you. Take care now. This place is dangerous. You'd better get out of here.	[戴蒙]\n不想？好吧，那我不勉強你。保重啊，這裡很危險，你最好快離開。
+say	[Midnight]\nAre you sure we can let him go? He's seen us.	[米德納]\n你確定可以放他走？他看到我們了。
+say	[Demon]\nWhy are you so paranoid? It's okay, kiddo. Just go. But come back if you change your mind!	[戴蒙]\n你幹嘛那麼多疑？沒事的，小鬼，走吧。不過改變心意的話再回來喔！
+say	[{*}]\nWhat business?	[{*}]\n什麼生意？
+say	[Demon]\nWe've got a great plan.	[戴蒙]\n我們有個很棒的計畫。
+say	[Demon]\nUnless you're going to explain it yourself, just shut up and let me do it!	[戴蒙]\n除非你要自己解釋，不然就閉嘴讓我說！
+say	[Demon]\nThat's more like it. Anyway, we're going to rob the ^0000cdmine^000000.	[戴蒙]\n這才對嘛。總之，我們要去搶^0000cd礦山^000000。
+menu	Rob the mine?	搶礦山？
+say	[Midnight]\nYou didn't have to tell him that. You could've just asked him to get the things for us.	[米德納]\n你不必跟他說這個。叫他幫我們拿東西就好了啊。
+say	[Demon]\nWe can't make him do things for us without explanation. He has the right to know what he's getting himself into.	[戴蒙]\n不解釋就叫他幫我們做事，這樣不行。他有權知道自己蹚的是什麼渾水。
+say	[Midnight]\nYou want to take advantage of a stranger.	[米德納]\n你是想利用一個陌生人。
+say	[Demon]\nNo. I'm asking you to be in on our great plan. Anyway, you know the mine east of here? It used to belong to Gold Moon?	[戴蒙]\n不，我是邀你加入我們的偉大計畫。總之，你知道這裡東邊的礦山吧？那以前是金月的……
+say	[Demon]\nSo, anyway, the Buffalo Bandits realized how lucrative the mine was and took up residence in there.	[戴蒙]\n然後呢，草寇發現那座礦山很有油水，就在裡面住了下來。
+say	[{*}]\nI've heard that.	[{*}]\n這我聽說過。
+say	[Demon]\nYou have? From where?	[戴蒙]\n聽說過？從哪聽的？
+say	[{*}]\nAt the sheriff's office.	[{*}]\n在警長辦公室。
+say	[Demon]\nHey, did you just get released? So are we! In fact, we've met there. I've met most of my best friends while we were in the system.	[戴蒙]\n嘿，你剛被放出來？我們也是！其實我們就是在那裡認識的。我大部分的好朋友都是在牢裡認識的。
+say	[Midnight]\nI miss the smell of the stone floor. And the coolness.	[米德納]\n真懷念石頭地板的味道，還有那股涼意。
+say	[Demon]\nI liked the food, too. I hated beans until I went to jail. All the beans I've eaten aren't half as good as those I ate in there.	[戴蒙]\n我也很喜歡那裡的伙食。坐牢以前我討厭豆子，可是我吃過的豆子，沒有一種比得上在牢裡吃的一半好吃。
+menu	Why did you go to jail?	你們為什麼會坐牢？
+say	[Demon]\nOh, that.	[戴蒙]\n喔，那件事啊。
+say	[Midnight]\nAre you going to tell him that too?	[米德納]\n你連那個也要跟他說？
+say	[Demon]\nWhy not? I loved that story. You want to hear it, don't you?	[戴蒙]\n有何不可？我最愛那個故事了。你想聽吧？
+say	[Demon]\nI'm really good with my hands, and I like fireworks. What do you think would be the best job for someone like me?	[戴蒙]\n我手很巧，又喜歡煙火。你覺得像我這樣的人最適合做什麼工作？
+say	[{*}]\nFirecracker maker?	[{*}]\n做鞭炮的？
+say	[Demon]\nClose, but I make something stronger: ^0000cdbombs^000000. And mines are just about the best thing that could happen to people like me.	[戴蒙]\n很接近，不過我做的東西更猛：^0000cd炸彈^000000。對我這種人來說，礦山簡直是天上掉下來的好機會。
+say	[Demon]\nPeople working at the mines always need bombs. I came here, hoping I could make some money while doing what I love.	[戴蒙]\n在礦山工作的人總是需要炸彈。我來這裡，就是希望能一邊做喜歡的事一邊賺錢。
+say	[Midnight]\nBut it didn't work out.	[米德納]\n可是沒成功。
+say	[Demon]\nAnd it's because of you! One night, some guys came to me and said they heard I was a bomb specialist. They demanded I donate bombs to them.	[戴蒙]\n還不都是因為你們！有天晚上，幾個傢伙來找我，說聽說我是炸彈專家，要我把炸彈「捐」給他們。
+say	[Demon]\nOne look at them, and I knew they were the infamous ^0000cdBuffalo Bandits^000000. It was obvious why they wanted my bombs.	[戴蒙]\n我一看就知道他們是惡名昭彰的^0000cd草寇^000000。他們要炸彈幹嘛，再明顯不過了。
+say	[Midnight]\nAnd you still gave them to them.	[米德納]\n結果你還是給了。
+say	[Demon]\nWhat else could I do? A bunch of scary-looking buffaloes who were at least a head taller than me, mind you? Demanded I give them my bombs.	[戴蒙]\n不然我能怎樣？一群至少比我高一個頭、長相凶惡的水牛耶，你想想看？逼我把炸彈交出來。
+say	[Midnight]\nYou could've stood?	[米德納]\n你可以堅持……
+say	[Demon]\nNo, I couldn't have stood my ground. You weren't there. Anyway, those buffaloes used my bombs to blow up the ore train and take over the mine. Guess what happened to me afterward.	[戴蒙]\n不，我才堅持不了。你又不在場。總之，那些水牛用我的炸彈炸了運礦列車，佔領了礦山。猜猜我後來怎麼了。
+say	[Demon]\nThe sheriff traced the bombs back to me and dragged me with him.	[戴蒙]\n警長循著炸彈追查到我，把我抓走了。
+say	[Midnight]\nAnd you got thrown in jail.	[米德納]\n然後你就被關進牢裡了。
+say	[Demon]\nAnd guess who I met there: this guy. He was caught in the explosion that blew up the train, and those heartless buffaloes left him to die.	[戴蒙]\n猜猜我在那裡遇到誰：就是這傢伙。他被炸列車的爆炸波及，那些無情的水牛就丟下他等死。
+say	[Demon]\nAnd the sheriffs were no better than them. They just left him bleeding all over the cell. What could I do? I couldn't let anyone die if I could help it, so I treated him.	[戴蒙]\n警長那幫人也好不到哪去，就讓他在牢房裡流血流得到處都是。我能怎麼辦？能救的人我不能見死不救，所以我幫他治療了。
+say	[Demon]\nHe's been following me around since then.	[戴蒙]\n從那之後他就一直跟著我。
+say	[Midnight]\nWho? Me?	[米德納]\n誰？我嗎？
+say	[Demon]\nYes. Or why did you save me when I came to the mine to get even with the buffaloes? They kicked you out because of me.	[戴蒙]\n對。不然我去礦山找水牛報仇時，你為什麼要救我？他們就是因為我才把你趕出來的。
+say	[{*}]\nDid you get your revenge after you were released?	[{*}]\n你們出獄後有報仇嗎？
+say	[Demon]\nI don't want to talk about it. I made so many stupid mistakes, which wasn't like me at all. That's why we were hiding out in this dark, dank place.	[戴蒙]\n我不想談那件事。我犯了好多蠢錯，一點都不像我。所以我們才會躲在這個又暗又溼的地方。
+menu	So, what can I do to help?	那我能幫什麼忙？
+say	[Demon]\nAre you sure you want to help? Because I don't like forcing people, or sending them in harm's way. If you really want to help, then you can get some bomb materials for me.	[戴蒙]\n你確定想幫忙？我不喜歡勉強別人，也不想讓人去冒險。如果你真的想幫忙，可以幫我弄點做炸彈的材料。
+say	[{*}]\nWhy, so you could rob the mine?	[{*}]\n為什麼？好讓你們去搶礦山？
+say	[Demon]\nNo. Technically speaking, we'd ^0000cdreclaim the mine^000000. Have you seen what's going in the village? Since those buffaloes took over the mine, most of the people lost their jobs.	[戴蒙]\n不，嚴格來說，我們是要^0000cd奪回礦山^000000。你看過村子現在的狀況了嗎？自從那些水牛佔了礦山，大部分的人都丟了工作。
+say	[Demon]\nWithout a job, they can't make money, and without money, they can't feed themselves. This is terrible.	[戴蒙]\n沒工作就賺不到錢，沒錢就沒飯吃。這太慘了。
+say	[Demon]\nI want to throw a ^0000cdfirework party inside the mine^000000 and ^0000cdscare away the bandits^000000.	[戴蒙]\n我想在^0000cd礦山裡辦一場煙火派對^000000，^0000cd把草寇嚇跑^000000。
+say	[{*}]\nBut, Mr. Midnight, they used to be your...	[{*}]\n可是，米德納先生，他們以前是你的……
+say	[Demon]\nDon't worry about him. He cut ties with them a long time ago. He has no love for those buffaloes who abandoned him. Am I right?	[戴蒙]\n別擔心他。他早就跟他們一刀兩斷了。他對拋棄他的那些水牛沒有半點感情。我說得對吧？
+say	[Demon]\nWell, I'll be dipped in buttermilk.	[戴蒙]\n哎呀呀，這下可有意思了。
+say	[Midnight]\nNo, I'm not worried about them, but I am worried about us. If this goes wrong?	[米德納]\n不，我不是擔心他們，我是擔心我們。萬一出了差錯……
+say	[Demon]\nThe sheriffs will throw us in jail if the bandits don't kill us. But it's okay. I like the beans there.	[戴蒙]\n草寇沒殺了我們的話，警長也會把我們關進牢裡。不過沒關係，我喜歡那裡的豆子。
+say	[Demon]\nIf this goes well, we can get out of this cesspit and I can work at the mine again. So can you.	[戴蒙]\n要是順利的話，我們就能離開這個臭水溝，我也能回礦山工作了。你也是。
+say	[Demon]\nAnyway, kiddo, are you sure you can help us? There are monsters inside the mine that looks like cotton balls. Hunt them, and they'll leave behind deadly poisonous powder and explosive powder.	[戴蒙]\n總之，小鬼，你確定能幫我們？礦山裡有種長得像棉花球的魔物。獵牠們就會掉劇毒粉末和炸藥粉。
+say	[Demon]\nI need 10 Deadly Poison Powders and.. let me see.. 1 Explosive Powder.	[戴蒙]\n我需要 10 個劇毒粉末，還有……我看看……1 個炸藥粉。
+say	[{*}]\nDeadly poisonous powder? Are you going to kill them? You said you just want to scare them away.	[{*}]\n劇毒粉末？你要殺了他們嗎？你不是說只想把他們嚇跑？
+say	[Demon]\nIt's deadly only to humans and Dorams. To those Tauruses, it only causes allergic reactions, like itching and sneezing.	[戴蒙]\n那只對人類和喵族致命。對那些金牛族來說，只會引起過敏反應，像是發癢跟打噴嚏。
+say	[Midnight]\nI can go.	[米德納]\n我可以去。
+say	[Demon]\nNo. You're going to get caught and ruin our plan before it even begins.	[戴蒙]\n不行。你會被抓到，計畫還沒開始就毀了。
+say	[Demon]\nAh kiddo, speaking of which, could you cull some Gasters? That'll help us set up bombs later.	[戴蒙]\n啊，小鬼，說到這個，你可以幫忙清掉一些瓦斯特嗎？這樣之後我們裝炸彈會比較方便。
+say	[Demon]\nThe buffaloes would get out of the mine when the fireworks starts, but those clumps of gas could trigger chain reaction and blow up the entire mine. Hunt 15 of them for now. Can you do it?	[戴蒙]\n煙火一開始，水牛就會逃出礦山，可是那些氣團可能會引發連鎖反應，把整座礦山炸掉。先獵 15 隻就好，辦得到嗎？
+say	[{*}]\nSure.	[{*}]\n好啊。
+say	[Demon]\nI asked yes or no. Oh well, I'll take that as a yes.	[戴蒙]\n我是問你要或不要。算了，我就當你說要。
+say	[Demon]\nNow, here's the lowdown: get ^0000cd10 Deadly Poison Powders and 1 Explosive Powder^000000, and ^0000cdhunt 15 Gasters^000000. Got it?	[戴蒙]\n好，重點如下：拿 ^0000cd10 個劇毒粉末和 1 個炸藥粉^000000，再^0000cd獵 15 隻瓦斯特^000000。懂了嗎？
+say	[Demon]\nWe'll be counting on you, kiddo! I'll repay you generously when you come back. I was able to nab a few things while in jail at the sheriff's office. Now, off you go!	[戴蒙]\n就靠你了，小鬼！你回來時我會好好報答你。我在警長辦公室坐牢時順手摸了幾樣東西。好了，去吧！
+say	[Demon]\nLet's see... Mm, kiddo, you forgot to hunt all the Gasters. We can't have Gasters around while we work.	[戴蒙]\n我看看……嗯，小鬼，你還沒把瓦斯特獵完。我們做事時周圍可不能有瓦斯特。
+say	[Demon]\nHunt just 15 Gasters. There's no rush. You can take your time. Just come back before the end of the day today. I want to see you again.	[戴蒙]\n只要獵 15 隻瓦斯特就好。不急，慢慢來。只要在今天結束前回來就好，我想再見到你。
+say	[Demon]\nLet's see... Mm, you didn't bring 10 Deadly Poison Powders. That's the least amount I need to make a bomb.	[戴蒙]\n我看看……嗯，你沒帶 10 個劇毒粉末來。那是做一顆炸彈最少需要的量。
+say	[Demon]\nKiddo, you can do this, right? Get 10 Deadly Poison Powders and 1 Explosive Powder from Gasters.	[戴蒙]\n小鬼，你辦得到吧？從瓦斯特身上拿 10 個劇毒粉末和 1 個炸藥粉。
+say	[Demon]\nLet's see... Mm, you didn't bring 1 Explosive Powder. That's the least amount I need to make a bomb.	[戴蒙]\n我看看……嗯，你沒帶 1 個炸藥粉來。那是做一顆炸彈最少需要的量。
+say	[Demon]\nKiddo, you can do this, right? Get 1 Explosive Powder from Gasters.	[戴蒙]\n小鬼，你辦得到吧？從瓦斯特身上拿 1 個炸藥粉。
+say	[Demon]\nLet's see... Ooh, kiddo, you got everything done! You hunted Gasters and brought what I asked.	[戴蒙]\n我看看……喔，小鬼，你全都辦好了！瓦斯特也獵了，東西也帶來了。
+say	[Demon]\nThis is enough to keep me awake all night.	[戴蒙]\n這些夠我熬一整晚了。
+say	[Demon]\nHey kiddo, do you mind helping me again tomorrow? I need more than one bomb to throw a firework party.	[戴蒙]\n嘿，小鬼，明天可以再幫我一次嗎？要辦煙火派對，一顆炸彈可不夠。
+say	[Demon]\nGo rest today and come back tomorrow in the morning. See ya!	[戴蒙]\n今天先去休息，明天早上再來。再見啦！
+say	[Frail Ghast]\nAww, just one look at them,\nand all I want to do is sneeze...	[柔弱的賈斯特]\n唉，光是看牠們一眼，\n我就只想打噴嚏……
+say	[Frail Ghast]\nWhat are you looking at? Were you eavesdropping on me?\nGet your butt outta here! Git!	[柔弱的賈斯特]\n看什麼看？你在偷聽我說話嗎？\n給我滾出去！滾！
+say	[Frail Ghast]\nOh, you want to help me again.\nThanks, but I only have to patrol once a day. Why don't you come back tomorrow after 4:00 a.m.?	[柔弱的賈斯特]\n喔，你又想幫我啊。\n謝啦，不過我一天只要巡邏一次。你明天凌晨 4 點以後再來吧？
+say	[Frail Ghast]\nAh, stranger! You came to help again, right?	[柔弱的賈斯特]\n啊，外地人！你又來幫忙了，對吧？
+say	[Frail Ghast]\nWhy not? Are you too busy today?	[柔弱的賈斯特]\n為什麼不要？今天太忙嗎？
+say	[Frail Ghast]\nDon't worry about your payment; I've got it covered. Just go get the job done.	[柔弱的賈斯特]\n報酬的事別擔心，我會搞定。你去把事情辦好就行。
+say	[Frail Ghast]\n*Groan* What do I do?\nMaybe I should take a giant fan with me.\nNo. No, then everyone will find out.\nWho's there?!	[柔弱的賈斯特]\n*唉*該怎麼辦？\n也許我該帶一把大扇子去。\n不行，不行，這樣大家都會發現。\n是誰？！
+say	[Frail Ghast]\nMm? I'm pretty sure I haven't seen you around.\nYou're not one of the vigilantes.	[柔弱的賈斯特]\n嗯？我應該沒見過你。\n你不是巡守隊的人。
+say	[Frail Ghast]\nWait, you're the stranger\nwho's been interfering with us!	[柔弱的賈斯特]\n等等，你就是那個\n一直在妨礙我們的外地人！
+say	[Frail Ghast]\n...Oh, that's right! Hey stranger,\nhave you seen the monsters\ncalled Gasters inside the mine?	[柔弱的賈斯特]\n……喔，對了！嘿，外地人，\n你有沒有在礦山裡看過\n叫做瓦斯特的魔物？
+menu	Gasters?	瓦斯特？
+say	[Frail Ghast]\nYes, those clumps of gas. They make me sneeze something fierce,\nand turn into a weeping, drooling, sniffling mess. *Shudder*	[柔弱的賈斯特]\n對，就是那些氣團。牠們害我狂打噴嚏，\n弄得我眼淚鼻涕口水流滿臉。*發抖*
+say	[Frail Ghast]\nNow, I've been assigned to go on patrol inside the mine, and I can't do it because of them.\nBut we Taurases take pride in our physical superiority. How can I tell the others that I can't do my job because I'm allergic to some gas?	[柔弱的賈斯特]\n現在我被派去礦山裡巡邏，可是因為牠們我根本沒辦法去。\n我們金牛族以強壯的體魄為傲。我怎麼能跟其他人說，我因為對某種氣體過敏而沒辦法工作？
+say	[Frail Ghast]\nSo I'm thinking\nmaybe you could help me.	[柔弱的賈斯特]\n所以我在想，\n也許你可以幫我。
+say	[Frail Ghast]\nHunt ^FF000020 Gasters^000000 before I get in there.\nI'll repay you. Please?	[柔弱的賈斯特]\n在我進去之前，幫我獵 ^FF000020 隻瓦斯特^000000。\n我會報答你的。拜託？
+say	[Frail Ghast]\nCome on, I said I'd repay you.\nBah! Alright, then I won't force you.\nBut you'd better not tell anyone about this. Got it?	[柔弱的賈斯特]\n拜託，我說了會報答你。\n哼！好吧，那我不勉強你。\n不過你最好別跟任何人說這件事，懂嗎？
+say	[Frail Ghast]\nReally? Thanks! I'll be counting on you!	[柔弱的賈斯特]\n真的？謝啦！就靠你了！
+say	[Frail Ghast]\nOh, and make sure no one knows about this.\nThat'll be bad for both of us.	[柔弱的賈斯特]\n喔，還有，絕對不能讓任何人知道這件事。\n對我們兩個都不好。
+say	[Frail Ghast]\nHow many Gasters did you hunt?\nI'm ready to go on patrol. Let me know when you're done.\nI'll be counting on you, stranger.	[柔弱的賈斯特]\n你獵了幾隻瓦斯特？\n我準備好去巡邏了。好了就跟我說。\n就靠你了，外地人。
+say	[Frail Ghast]\nDid you hunt all of them? By the way, why are you carrying so much stuff?\nGo ^FF0000lighten your bag^000000 first.	[柔弱的賈斯特]\n全都獵完了嗎？話說，你怎麼帶這麼多東西？\n先去^FF0000減輕包包^000000吧。
+say	[Frail Ghast]\nDid you catch them all? I'd better finish my rounds before more of them spring up.\nThanks! Here, take this.	[柔弱的賈斯特]\n全都收拾掉了？我最好趁牠們又冒出來之前巡完。\n謝啦！來，拿去。
+say	[Frail Ghast]\nIf you're not busy, come by tomorrow and help me again. I'll repay you.\nThis works for both of us, don't you agree?	[柔弱的賈斯特]\n如果你不忙，明天再來幫我吧。我會報答你的。\n這對我們兩個都好，你不覺得嗎？
+say	[Mrs. McPhy]\nHello. Are you new to this place? You should be ^FF0000at least Level 100^000000 to stay here comfortably?	[麥皮太太]\n你好。你是第一次來這裡嗎？你至少要^FF0000 100 級以上^000000才能在這裡過得自在喔？
+say	[Mrs. McPhy]\nWait, what is my husband feeding that dog? Honey! That was our dinner!	[麥皮太太]\n等等，我老公在餵那隻狗吃什麼？老公！那是我們的晚餐耶！
+say	[Mr. McPhy]\nS-sweetheart, you shouldn't be outside when it's so windy. Let's go in.	[麥皮先生]\n親、親愛的，風這麼大，你不該在外面。我們進去吧。
+say	[Mrs. McPhy]\nGrr, I can't believe you! You're getting only half your dinner tonight!	[麥皮太太]\n哼，真不敢相信你！今天晚餐你只能吃一半！
+say	[Mrs. McPhy]\nHe's an angel when he's in sleep, but... sigh... I already have a headache, just thinking about what he might do when he wakes up ^FF0000after 4:00 a.m.^000000	[麥皮太太]\n牠睡著時是個天使，可是……唉……光想到牠^FF0000凌晨 4 點以後^000000醒來會做什麼，我就已經頭痛了。
+say	[Mrs. McPhy]\nAdventurer, thank you for coming back. We've checked all the holes Spotty dug inside the village, but we couldn't find what we were looking for. He must have taken it to the wasteland.	[麥皮太太]\n冒險家，謝謝你再來。小白在村子裡挖的洞我們全都找過了，還是找不到要找的東西。一定是被牠叼到荒野去了。
+say	[Mrs. McPhy]\nAs I told you before, we've got something for you this time: ^0000CD1 Rock Ridge Coin^000000. Say, could you help us?	[麥皮太太]\n我之前說過，這次我們準備了東西要給你：^0000CD1 個洛克理奇硬幣^000000。怎麼樣，可以幫幫我們嗎？
+say	[Mrs. McPhy]\nWe have no one else to turn to. Please come back if you change your mind.	[麥皮太太]\n我們已經沒有其他人可以拜託了。改變心意的話請再來。
+say	[Mrs. McPhy]\nToday Spotty took a {*}. Could you look for it? It may be easily replaceable, but I can't keep buying things every time Spotty takes something.	[麥皮太太]\n小白今天叼走了{*}。可以幫忙找嗎？雖然也許很容易再買，可是我不能每次小白叼走東西就再買一個。
+say	[Mrs. McPhy]\nGo outside the village and talk to my husband. He'll tell you where it might be.	[麥皮太太]\n到村子外面找我老公談談。他會告訴你東西可能在哪。
+say	[Mrs. McPhy]\nSpotty would be a perfect dog if he doesn't take things out of the house. Sigh...	[麥皮太太]\n小白要是不把家裡的東西叼出去，就是一隻完美的狗了。唉……
+say	[Mrs. McPhy]\nAdventurer, we've found the ring!\nAfter all the time we spent searching the village, we've found it inside his house.	[麥皮太太]\n冒險家，我們找到戒指了！\n在村子裡找了那麼久，結果是在牠的狗屋裡找到的。
+say	[Mrs. McPhy]\nBy the way, what's that shining thing in your hand?	[麥皮太太]\n對了，你手上那個閃閃發亮的東西是什麼？
+say	[Mrs. McPhy]\nOh, you want to ^FF0000lighten your bag^000000 first before showing it to me. Sure!	[麥皮太太]\n喔，你想先^FF0000減輕包包^000000再拿給我看啊。好啊！
+menu	Show what's in your hand.	拿出手上的東西給她看。
+say	[Mrs. McPhy]\nThis is a Rock Ridge Coin. You can use it like money inside the village. I wasn't comfortable letting you help us for free. I'm glad you can at least have this.	[麥皮太太]\n這是洛克理奇硬幣，在村子裡可以當錢用。讓你白白幫我們，我心裡過意不去。很高興至少能給你這個。
+say	[Mrs. McPhy]\nThat Rock Ridge Coin is yours. Thank you for helping us.	[麥皮太太]\n那個洛克理奇硬幣是你的了。謝謝你幫我們。
+say	[Mrs. McPhy]\nAnd, mm... Do you mind helping us again tomorrow? Spotty keeps taking things from the house to the wasteland, and we need them back.	[麥皮太太]\n還有，嗯……明天可以再幫我們一次嗎？小白一直把家裡的東西叼到荒野去，我們得拿回來。
+say	[Mrs. McPhy]\nSpotty tired itself out and fell asleep. Could you come back tomorrow after 4:00 a.m.? We'll have something to give you next time.	[麥皮太太]\n小白玩累睡著了。你可以明天凌晨 4 點以後再來嗎？下次我們會準備東西給你。
+say	[Mrs. McPhy]\nDid you find what we asked? I can't see it because you're carrying too much stuff with you. Could you ^FF0000lighten your bag^000000 first?	[麥皮太太]\n我們拜託的東西找到了嗎？你身上東西太多，我看不到。可以先^FF0000減輕包包^000000嗎？
+say	[Mrs. McPhy]\nYou've found it! Thank you so much. We've been trying to correct Spotty's behavior, and it's difficult.	[麥皮太太]\n你找到了！太感謝你了。我們一直想改掉小白的壞習慣，可是好難。
+say	[Mrs. McPhy]\nHere's the Rock Ridge Coin we promised. Thank you for searching the wasteland for us.	[麥皮太太]\n這是說好的洛克理奇硬幣。謝謝你幫我們去荒野找東西。
+say	[Mrs. McPhy]\nCould you come back again? If you're not busy, you're welcome anytime after 4:00 a.m each day.	[麥皮太太]\n可以再來嗎？如果你不忙，每天凌晨 4 點以後隨時歡迎。
+say	[Mrs. McPhy]\nHow many times do I have to tell you to keep your dog away from our things? Do you really want me to send it away on a ship?	[麥皮太太]\n我要跟你說幾次，叫你的狗別碰我們的東西？你真的要我把牠丟上船送走嗎？
+say	[Mr. McPhy]\nWhy? What did he do this time?	[麥皮先生]\n怎麼了？牠這次又做了什麼？
+say	[Mrs. McPhy]\nI can't live like this anymore! Guess what Spotty stole this time? My ring!	[麥皮太太]\n我再也受不了了！猜猜小白這次偷了什麼？我的戒指！
+menu	Check what's going on.	看看發生了什麼事。
+say	[Mrs. McPhy]\nHONEY! Are you even listening to me?!	[麥皮太太]\n老公！你到底有沒有在聽我說話？！
+say	[Mrs. McPhy]\nMy mom gave me that ring before I left for this foreign land. I was keeping it for a rainy day, and that mongrel stole it from me!	[麥皮太太]\n那枚戒指是我來這片異鄉之前，我媽送我的。我一直留著以備不時之需，結果被那隻雜種狗偷走了！
+say	[Mr. McPhy]\nYou mean the gold ring you love? Uh-oh, Spotty is in big trouble.	[麥皮先生]\n你是說你很寶貝的那枚金戒指？糟了，小白這下麻煩大了。
+say	[Mrs. McPhy]\nI tried to be understanding when it took our shoes and laundry and buried them in the ground, but no, not my ring!	[麥皮太太]\n牠把我們的鞋子和衣服叼去埋在土裡，我都盡量體諒了，可是我的戒指不行！
+say	[Mr. McPhy]\nSweetheart, please calm down. Is it possible you left it where he could reach it?	[麥皮先生]\n親愛的，請冷靜一點。會不會是你放在牠搆得到的地方？
+say	[Mrs. McPhy]\nAre you kidding me? I never take it off except when I do the dishes or laundry,\nand even then I keep it in my pocket. I dropped it just this once, and that mongrel got ahold of it!	[麥皮太太]\n你在開玩笑嗎？除了洗碗跟洗衣服，我從來不拿下來，\n就算拿下來也會放在口袋裡。我只掉了這麼一次，就被那隻雜種狗叼走了！
+say	[Mrs. McPhy]\nIt's been two months since you quit your job, and instead of helping around the house, you've been spoiling that dog. You're responsible for its misbehavior!	[麥皮太太]\n你辭職都兩個月了，不幫忙做家事，只會寵那隻狗。牠會這麼不乖都是你害的！
+say	[Mrs. McPhy]\nI saw it run to the wasteland. Go find my ring. You'd better not come back home without it!	[麥皮太太]\n我看到牠往荒野跑了。去找我的戒指。沒找到就別回家！
+say	[Mr. McPhy]\nWhat? I'm a miner, not a fighter? I can't go out there! You know I couldn't stay out there long enough to find my hat when it flew away in that direction.	[麥皮先生]\n什麼？我是礦工，又不是戰士……我不能去那裡！你知道上次我的帽子被風吹到那個方向，我都不敢在外面待到找到它。
+say	[Mrs. McPhy]\nI don't know, and I don't care!	[麥皮太太]\n我不知道，我也不在乎！
+menu	Join the conversation.	加入他們的對話。
+say	- That's none of my business. I'm just going to pass. -	- 不關我的事。我還是別管了。 -
+say	[Mr. McPhy]\nWah! Geez, who are you?	[麥皮先生]\n哇！天啊，你是誰？

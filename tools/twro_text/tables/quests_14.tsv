@@ -1,0 +1,588 @@
+# source: rathena/npc/quests/quests_brasilis.txt
+say	[Angelo]\nPets went out the village~!!\nGosh... what can I do... ?	[安傑洛]\n寵物們跑出村子了～！！\n天啊……我該怎麼辦才好……？
+say	[Angelo]\nThe day is not finished yet.\nYou can only help once a day. Hehe.	[安傑洛]\n今天還沒過完喔。\n一天只能幫忙一次。嘿嘿。
+say	[Angelo]\nMy pets are in the field outside of the village.\nWhy did they leave? Please find them.	[安傑洛]\n我的寵物們跑到村子外面的原野去了。\n為什麼要跑走呢？請幫我找找牠們。
+say	[Angelo]\nOh, thank you. You found all of 3 puppies.\nThanks a lot.\nI hope this is useful to you. hoho.	[安傑洛]\n喔，謝謝你。3隻小狗都找到了。\n真的非常感謝。\n希望這個對你有用。呵呵。
+say	[Angelo]\nAre you an adventurer? You came here right on time.\nPuppies have been disappearing.\nAnd someone said that they saw them out on the field just outside the village....	[安傑洛]\n你是冒險家嗎？來得正是時候。\n小狗們一直不見。\n有人說在村子外面的原野看到牠們……
+say	[Angelo]\nIt's pretty difficult and dangerous to find 'em.\nYou have to find ^0000FF3 puppies^000000.	[安傑洛]\n要找到牠們可是又難又危險喔。\n你得找到^0000FF3隻小狗^000000。
+say	[Puppy]\nbow! wow wow!	[小狗]\n汪！汪汪汪！
+say	Good. I found all 3 puppies.\nNow I need to go tell Angelo.	很好，3隻小狗都找到了。\n現在得去告訴安傑洛。
+say	Ah... who's a good puppy?\nOk, where are the others?	啊……誰是乖狗狗呀？\n好，其他的在哪裡呢？
+say	[Lucia]\nHello.\nI'm worried about ^FF0000Strange Hydra^000000's on\nthe south beach.\nI hope some experienced adventurers\nwill come to help.	[露西婭]\n你好。\n我很擔心南邊海灘上的^FF0000變異海葵^000000。\n希望有經驗豐富的冒險家\n能來幫忙。
+say	[Lucia]\nHello.\nHave you come here to hunt ^FF0000Strange Hydra^000000s?	[露西婭]\n你好。\n你是來獵捕^FF0000變異海葵^000000的嗎？
+menu	^006400What is happening here?^000000	^006400這裡發生了什麼事？^000000
+say	[Lucia]\nHere, take this ^006400Hydra Ball^000000.\nUse it to capture a ^FF0000Strange Hydra^8B4513.^000000\nI hope you can do it~!	[露西婭]\n來，這個^006400海葵球^000000給你。\n用它來捕捉^FF0000變異海葵^8B4513吧。^000000\n希望你能成功～！
+say	[Lucia]\nAh, I misunderstood.\nSee you then.	[露西婭]\n啊，是我誤會了。\n那再見囉。
+say	[Lucia]\nOne day ^FF0000Strange Hydra^000000s\ncame here and surrounded the town.\nWe're not sure what attracted them but some say that it's because of you adventurers.	[露西婭]\n有一天，^FF0000變異海葵^000000\n跑來這裡，把整個鎮都包圍了。\n我們不知道是什麼把牠們引來的，有人說是因為你們這些冒險家。
+say	[Lucia]\nIn any case, to contain the ^FF0000Strange Hydra^000000s,\nyou have to use this specially designed tool a.k.a. a ^8B4513Hydra Ball^000000	[露西婭]\n總之，想要控制住^FF0000變異海葵^000000，\n就得用這個特別設計的道具，也就是^8B4513海葵球^000000。
+say	[Lucia]\nIf you still have the ^006400Hydra Ball^000000,\nplease use it on the ^FF0000Strange Hydra^000000s that\nyou can find at the beach.\nIf you are lucky, the tool will work perfectly.	[露西婭]\n如果你還留著^006400海葵球^000000，\n請拿去對海灘上的^FF0000變異海葵^000000使用。\n運氣好的話，道具就會順利發揮作用。
+say	[Lucia]\nI hope many adventurers\nvolunteer for this job.\n \nI really hate Hydra!	[露西婭]\n希望有很多冒險家\n願意來幫這個忙。\n \n我真的好討厭海葵！
+say	[Lucia]\nHello, you really did it!	[露西婭]\n你好，你真的辦到了！
+say	I hope you will come\nagain to help me.\nHave a nice day~!	希望你下次\n還能再來幫我。\n祝你有美好的一天～！
+say	 \nI'd like to reward you,\nhowever your bags are full.\nPlease make room and come back!	\n我想給你獎勵，\n可是你的背包已經滿了。\n請整理出空間後再回來！
+say	[Lucia]	[露西婭]
+say	Did you need another ^006400Hydra Ball^000000?\nI will give you one more.	還需要一個^006400海葵球^000000嗎？\n我再給你一個。
+say	Any problems?	有什麼問題嗎？
+menu	^006400Tell me again what happened^000000	^006400再告訴我一次發生了什麼事^000000
+say	[Lucia]\nOk, please do me a favor.	[露西婭]\n好，請幫我一個忙。
+say	[Lucia]\nOh, ^0000FF{*}^000000 you're back.	[露西婭]\n喔，^0000FF{*}^000000你回來啦。
+say	I'm so grateful for your help.\nEach ^006400Hydra Ball^000000 is provided ^006400every 24 hours^000000\nPlease come at the appropriate time.	真的很感謝你的幫忙。\n^006400海葵球^000000^006400每24小時^000000提供一個，\n請在適當的時間再過來。
+say	Did you come here to hunt ^FF0000Strange Hydra^000000s?	你是來獵捕^FF0000變異海葵^000000的嗎？
+say	- You can't start the quest. Please reduce the weight in your inventory. -	- 無法開始任務。請減輕背包的負重。 -
+say	[Candy Maker]\nYo, do you know a berry called ^FF0000Guarana^000000?	[糖果製作業者]\n喲，你知道一種叫^FF0000瓜拿那^000000的莓果嗎？
+say	[Candy Maker]\nGuarana is a really special berry raised in a specific area, it relieves physical fatigue, and gives power to the body. It even detoxes waste from the body.	[糖果製作業者]\n瓜拿那是只在特定地區生長的特殊莓果，能消除身體疲勞、讓人充滿力量，甚至還能幫身體排毒。
+say	[Candy Maker]\nI used to sell the candy made of it back in the day.\nI got a prize sometimes every year in the <annual best product contest>. Those were the good 'ol days.	[糖果製作業者]\n以前我都在賣用它做的糖果。\n每年的＜年度最佳產品大賽＞我還常常得獎呢。那真是美好的時光啊。
+say	[Candy Maker]\nSince then, the output of that fruit has reduced and the price has gone up so now candy ingredients were changed to coconuts or other tropical fruits instead. I miss the guarana candy.	[糖果製作業者]\n後來那種果實的產量變少，價格也漲了，所以糖果的原料就改成椰子或其他熱帶水果了。好懷念瓜拿那糖果啊。
+menu	How can I taste this guarana candy?	要怎樣才能嚐到瓜拿那糖果？
+say	[Candy Maker]\nHmm? I already sold out of all my old supply.	[糖果製作業者]\n嗯？以前的存貨早就賣光了。
+say	[Candy Maker]\nBut if you can find some guarana, I can make it for you.	[糖果製作業者]\n不過如果你能找到瓜拿那，我就做給你。
+menu	How do I find guarana?	要怎麼找到瓜拿那？
+say	[Candy Maker]\nWill you find the guarana?? Hoooooh~	[糖果製作業者]\n你要去找瓜拿那？？喔～～～
+say	[Candy Maker]\nCan you find it?\nIt's probably very expensive.\nTrading isn't my thing. Let me think.	[糖果製作業者]\n你找得到嗎？\n應該會非常貴喔。\n做買賣不是我的專長，讓我想想。
+say	[Candy Maker]\nLet me introduce you to someone with whom I used to do guarana business with.\nHe might still be dealing it.	[糖果製作業者]\n我介紹一個以前跟我做瓜拿那生意的人給你。\n他可能現在還有在做。
+say	[Candy Maker]\nHis name is Cherto.\nIf you can't find him in the city, go to museum.\nHe's a vain person so he likes to act big.\nHe's probably wandering in the museum trying to show off to someone for sure.	[糖果製作業者]\n他叫切爾托。\n如果在城裡找不到他，就去博物館看看。\n他很愛面子，喜歡裝闊。\n肯定是在博物館裡晃來晃去，想找人炫耀。
+say	[Candy Maker]\nDon't you want to try the guarana candy?	[糖果製作業者]\n你不想嚐嚐瓜拿那糖果嗎？
+say	[Candy Maker]\nThose were the good 'ole days...	[糖果製作業者]\n那真是美好的時光啊……
+say	[Candy Maker]\nIf you want to get the guarana, find Cherto.\nMaybe he will be in the museum.	[糖果製作業者]\n想要瓜拿那的話，就去找切爾托。\n他大概在博物館。
+say	- The guarana that I had has disappeared. -	- 我身上的瓜拿那不見了。 -
+say	[Candy Maker]\nDid you get the guarana?	[糖果製作業者]\n拿到瓜拿那了嗎？
+say	- You give the guarana to him. -	- 你把瓜拿那交給他。 -
+say	[Candy Maker]\nWow! You have special talent.\nIt's the best thing I have ever seen so far. Cool~!	[糖果製作業者]\n哇！你真有本事。\n這是我到目前為止看過最棒的。酷～！
+say	[Candy Maker]\nGood, let's make the candy~!\nLong time no see my wonderful guarana candy...	[糖果製作業者]\n好，來做糖果吧～！\n好久不見了，我美妙的瓜拿那糖果……
+say	- hash hash hash hash hash hash -\n- hash hash hash hash hash hash -	- 唰唰唰唰唰唰 -\n- 唰唰唰唰唰唰 -
+say	[Candy Maker]\nLook! It's the popular guarana candy.\nTry to savor its amazing taste hey~ take it easy. hahaha!!	[糖果製作業者]\n你看！這就是大受歡迎的瓜拿那糖果。\n好好品嚐它的美妙滋味吧，嘿～慢慢吃。哈哈哈！！
+say	[Candy Maker]\nGuarana candy. That was the most unique masterpiece in my life for sure!	[糖果製作業者]\n瓜拿那糖果，絕對是我這輩子最獨一無二的傑作！
+say	[Candy Maker]\nSince you helped me, guarana supply has been steadily rising.\nSo, naturally I'm back to making guarana candy.	[糖果製作業者]\n多虧你的幫忙，瓜拿那的供應量一直在增加。\n所以我自然又開始做瓜拿那糖果了。
+say	[Candy Maker]\nWhat about it? Wanna buy some?\nIt's 4000 zeny each.	[糖果製作業者]\n怎麼樣？要不要買一些？\n一個4000 Zeny。
+menu	Buy a Guarana Candy.	購買瓜拿那糖果。
+say	[Candy Maker]\nHere is a delicious guarana candy.	[糖果製作業者]\n這是美味的瓜拿那糖果。
+say	[Candy Maker]\nWhat? You should say before if you don't have money!\nEven if you are poor, I can't give this away for free.	[糖果製作業者]\n什麼？沒錢要早說啊！\n就算你很窮，我也不能白送你。
+say	[Candy Maker]\nSometimes some people don't like it due to it's arousal effect.	[糖果製作業者]\n有些人不喜歡它的提神效果就是了。
+say	[Cherto]\nHmm... hey man, you are from outside, aren't you?	[切爾托]\n嗯……嘿，老兄，你是外地來的吧？
+say	[Cherto]\nCherto can figure it out even if it's the first time. You can't trick Cherto.\nCherto has sharp eyes like an eagle! Hahaha!	[切爾托]\n就算第一次見面，切爾托也看得出來。你騙不了切爾托的。\n切爾托的眼睛可是像老鷹一樣銳利！哈哈哈！
+say	[Cherto]\nOk, ok. Yes, yes. I see!	[切爾托]\n好啦好啦，對對，我懂了！
+say	[Cherto]\nAnyway, you arrived in Brasilis but don't know what to do?\nAm I right?\nYou don't know how fortunate you are to have found a really proper helper as myself.	[切爾托]\n總之，你來到巴西卻不知道該做什麼？\n我說對了吧？\n能找到像我這麼稱職的幫手，你真不知道自己有多幸運。
+say	[Cherto]\nCherto takes it by your expression that you want to say, ''You are a master!'' Right?\nCherto, I can read and figure out all at once! That is written in your face!	[切爾托]\n從你的表情，切爾托看得出你想說「你真是大師！」對吧？\n我切爾托一眼就全看穿了！都寫在你臉上啦！
+say	[Cherto]\nCherto would love to stay here and explain everything to you but he is a busy man.	[切爾托]\n切爾托很想留在這裡跟你解釋一切，可惜他是個大忙人。
+say	[Cherto]\nIf you have a curious thing to ask to Cherto. Cherto will be kind enough to answer.	[切爾托]\n如果有什麼好奇的事想問切爾托，切爾托會好心回答你的。
+menu	Guarana?	瓜拿那？
+say	[Cherto]\nWhat? Do you want to find a guarana?	[切爾托]\n什麼？你想找瓜拿那？
+say	[Cherto]\nGuarana is only raised in this area, it has a soft inside and is coverd with a light fur.\nIt seems a little bit weird but the flower is really big and smells beautiful.	[切爾托]\n瓜拿那只生長在這一帶，果實裡面很軟，外面覆著一層細毛。\n看起來有點怪，不過花非常大，香味也很好聞。
+say	[Cherto]\nA long time ago, guarana was used to relieve desease and thirst. But recently it's getting popular to revitalize body power and increase blood circulation.	[切爾托]\n很久以前，瓜拿那是用來治病和解渴的。不過最近則是因為能恢復體力、促進血液循環而越來越受歡迎。
+say	[Cherto]\nAlthough it has such great effects, Cherto is sorry to inform you that we can't get it anymore.	[切爾托]\n雖然效果這麼好，但切爾托很遺憾地告訴你，現在已經弄不到了。
+menu	Whaaaat??	什麼～～？？
+say	[Cherto]\nFor a while now, guarana berries haven't been growing here.	[切爾托]\n這陣子，這裡已經長不出瓜拿那莓果了。
+say	[Cherto]\nEven if Cherto managed to find one, it will rot quickly.	[切爾托]\n就算切爾托好不容易找到一顆，也很快就會爛掉。
+say	[Cherto]\nIf only it didn't happen!	[切爾托]\n要是那件事沒發生就好了！
+say	[Cherto]\nQuiet!!!!!!!!!!!!!!!!\nThis story has been forbidden! Someone might be listening to our conversation...	[切爾托]\n噓！！！！！！！！！！！\n這件事是禁止談論的！可能有人在偷聽我們說話……
+say	[Cherto]\nIf Cherto tells you, you might get us into trouble. But you look like you really wanna know so let me give you a tip.\nCome closer. Cherto will whisper so nobody can listen in.	[切爾托]\n切爾托要是告訴你，我們可能會惹上麻煩。不過看你這麼想知道，就給你一點提示吧。\n靠過來一點，切爾托小聲說，免得被人聽到。
+say	[Cherto]\nA Guarana boy was born.	[切爾托]\n瓜拿那之子誕生了。
+menu	Guarana kid?	瓜拿那之子？
+say	[Cherto]\nThere was woman who was an expert botanist.\nThe woman was really popular to all living creatures.	[切爾托]\n以前有個精通植物的女人，\n所有生物都非常喜歡她。
+say	[Cherto]\nAt around the time her baby was born, she started a guarana farm. For some reason, her brothers were jealous so they destroyed the farm and disappeared.\nThat kind of story...	[切爾托]\n差不多在她的孩子出生的時候，她開了一座瓜拿那農場。不知為何，她的兄弟們很嫉妒，就把農場毀了，然後消失無蹤。\n大概就是這樣的故事……
+say	[Cherto]\nWe can't be sure that baby was born in the world but since that time, all guarana in Brasilis disappeared.	[切爾托]\n我們不確定那孩子是否真的來到這個世上，不過從那時候起，巴西的瓜拿那就全都消失了。
+say	[Cherto]\nWho is the guarana kid?\nPedro who is famous as a greedy man?\nMeto who can't endure about all the fruits?\nHovenue who is gloomy?\nThey might know~!	[切爾托]\n誰是瓜拿那之子呢？\n是以貪心出名的費迪南多？\n還是看到水果就忍不住的梅托？\n還是陰沉的侯維努？\n他們或許知道～！
+say	[Cherto]\nWhat about you?\nWho is the guarana kid?\nWill you figure out it? hohohhhhh~	[切爾托]\n你覺得呢？\n誰是瓜拿那之子？\n你找得出來嗎？呵呵呵～
+say	[Cherto]\nCan you find the guarana kid?\nMaybe yes? Maybe no?	[切爾托]\n你找得到瓜拿那之子嗎？\n也許找得到？也許找不到？
+say	[Cherto]\nDid you find guarana kid?	[切爾托]\n找到瓜拿那之子了嗎？
+say	- I tell Cherto about the kid making animal-like sounds. -	- 我告訴切爾托，有個孩子會發出像動物一樣的聲音。 -
+say	[Cherto]\nHoooh. That's unbelievable.\nThat kid might be a guarana kid. Sure...\nAccording to the story the kid can have conversations with animals.	[切爾托]\n喔～真是難以置信。\n那孩子說不定就是瓜拿那之子。沒錯……\n根據傳說，那孩子能跟動物對話。
+say	[Cherto]\nIf he can make crying sounds of animals, they might be able to converse!	[切爾托]\n既然他能發出動物的叫聲，說不定真的能跟牠們溝通！
+say	[{*}]\nNow, what can I do?\nIf he is the kid from the legend, is there any way to raise the guarana again?	[{*}]\n那我現在該怎麼做？\n如果他真是傳說中的孩子，有辦法讓瓜拿那再長出來嗎？
+say	[Cherto]\nHaha!! What'd Cherto say?\nCherto knows all~!!\nCherto's already thought\nof the next step.	[切爾托]\n哈哈！！切爾托說什麼來著？\n切爾托無所不知～！！\n下一步切爾托早就想好了。
+say	[Cherto]\nIn Brasilis there is an expert Mage.\nHis name is Paje.\nTake this note over to him.\nHe will show the solution for you and the kid.	[切爾托]\n巴西有一位厲害的魔法師，\n他叫巴傑。\n把這張紙條拿去給他。\n他會告訴你和那孩子解決的辦法。
+say	[Cherto]\nhoho tickle~tickle~~~~!!!	[切爾托]\n呵呵，搔癢癢～搔癢癢～～～～！！
+say	[Strange Kid]\n................	[奇特的小孩]\n……………
+menu	Try to talk.	試著跟他說話。
+menu	Pretend to pass by.	假裝路過。
+say	What can I say to him?	該跟他說什麼好呢？
+menu	What's your name?	你叫什麼名字？
+menu	How old are you?	你幾歲？
+say	[Strange Kid]\nKaaaaaaao~\nGrrrrrrrrr - kaaan-	[奇特的小孩]\n嘎～～～喔～\n咕嚕嚕嚕嚕－嘎～安－
+say	[Strange Kid]\nBooooowoooooo-\nBooooowoooooo- -	[奇特的小孩]\n嗚～～～喔～～～－\n嗚～～～喔～～～－－
+say	[Strange Kid]\nchamber pot braeee chamber pot brae chamber pot brae -\nBbeeeebbeee -	[奇特的小孩]\n咩～咩咩～咩咩～\n咩咩～咩咩－
+say	[{*}]\nHe makes strange sound like an animals.\nShould I ask advice from Cherto?	[{*}]\n他發出像動物一樣的奇怪聲音。\n要不要去問問切爾托的意見？
+say	[{*}]\nHe makes strange sounds like an animal.\nShould I ask advice from Cherto?	[{*}]\n他發出像動物一樣的奇怪聲音。\n要不要去問問切爾托的意見？
+say	[Strange Kid]\nAh...? ah.....?	[奇特的小孩]\n啊……？啊……？
+say	[Strange Kid]\nah... ahah.....	[奇特的小孩]\n啊……啊啊……
+say	[{*}]\nI don't have a story but there are lots of friends waiting outside.	[{*}]\n我沒有故事可以講，不過外面有好多朋友在等你喔。
+say	- You give the feather, fresh meat and branch of grapes to the kid -	- 你把羽毛、新鮮的肉和一串葡萄交給孩子 -
+say	[Strange Kid]\nAh.............	[奇特的小孩]\n啊…………
+say	[Strange Kid]\nUn, uhh....\nmooo... mommy.....	[奇特的小孩]\n嗯、嗯……\n媽……媽媽……
+say	[Strange Kid]\nAh..........\nbird....\nmon, mon, mon...key......\nboo, booow...........	[奇特的小孩]\n啊…………\n鳥……\n猴、猴、猴……子……\n汪、汪……
+say	[{*}]\nDog?!\nkkk yes. Lots of friends want to meet you.\nDon't be lonely anymore and be happy with your friends.	[{*}]\n狗？！\n呵呵，對。有好多朋友想跟你見面喔。\n不要再孤單了，和朋友們開開心心的吧。
+say	[Strange Kid]\nah....he...hehe....	[奇特的小孩]\n啊……嘿……嘿嘿……
+say	- He starts to smile lightly and laughs. -	- 他開始露出淡淡的微笑，笑了出來。 -
+say	[Strange Kid]\nYe......yes.......\ntha... than......thank......yo.........you.	[奇特的小孩]\n好……好的……\n謝……謝……謝謝……你。
+say	[{*}]\nAlright such a cute smile!\nBe a happy kid as always.	[{*}]\n好可愛的笑容！\n要一直當個快樂的孩子喔。
+say	[Strange Kid]\nUh......	[奇特的小孩]\n嗯……
+say	[{*}]\nwhat?	[{*}]\n怎麼了？
+say	[Strange Kid]\nhey..........	[奇特的小孩]\n那個……
+say	[{*}]\nDo you want to say anything?	[{*}]\n你想說什麼嗎？
+say	- You get closer and pretend to take caution. -	- 你靠過去，假裝很小心的樣子。 -
+say	(kiss~)	（啾～）
+say	- The kid laughs again lightly then puts something in your hand. -	- 孩子又輕輕笑了，把某樣東西放進你手裡。 -
+say	- It's a fresh berry that's colored red and hard. -	- 是一顆紅色、硬硬的新鮮莓果。 -
+say	[Strange Kid]\nga...ra..........na...	[奇特的小孩]\n瓜……拿…………那……
+say	[{*}]\nOops, guarana berry?\nAh! Thank you very much!	[{*}]\n咦，瓜拿那莓果？\n啊！真是太謝謝你了！
+say	[{*}]\nIf I have this, I can make a guarana candy.\nI better find that Candy Maker!	[{*}]\n有了這個就能做瓜拿那糖果了。\n得趕快去找那位糖果製作業者！
+say	[Strange Kid]\nHe.........	[奇特的小孩]\n嘿…………
+say	- The kid is smiling. -	- 孩子笑著。 -
+say	[Mage Paje]\nAbracadabra~	[魔法師巴傑]\n阿布拉卡達布拉～
+say	[Mage Paje]\nOhoooh~!\nI have a guest.\nGood to see you.\nI am the Mage Paje.	[魔法師巴傑]\n喔～！\n有客人來了。\n很高興見到你。\n我是魔法師巴傑。
+say	[{*}]\nHello. Mr. Cherto told me to find you.	[{*}]\n你好，是切爾托先生要我來找你的。
+say	[Mage Paje]\nUm.. Mr. Cherto? What's happened?\nHave you come here to ask about lots of weird rumors?	[魔法師巴傑]\n嗯……切爾托先生？發生什麼事了？\n你是來打聽那些奇怪傳聞的嗎？
+say	- You give the note to Paje-	- 你把紙條交給巴傑 -
+say	[Mage Paje]\nOhoooh~\nHmm gosh.. that's what happened.	[魔法師巴傑]\n喔～\n嗯，天啊……原來發生了這種事。
+say	[Mage Paje]\nI can't help you directly.\nBut I will give you simple magic so you can figure it out by yourself.	[魔法師巴傑]\n我沒辦法直接幫你，\n不過我會傳授你簡單的魔法，讓你自己找出答案。
+menu	What kind of magic?	什麼樣的魔法？
+say	[Mage Paje]\nIt's a magic that will make you appear as an animal to other animals. Pretty cool huh?	[魔法師巴傑]\n這種魔法能讓其他動物把你看成動物。很酷吧？
+say	[Mage Paje]\nOk~ I will give you the magic.\nMost animals are really sensitive so they might be aware of it. Find a Toucan in the field that's oblivious to the spell. You'll know when you talk to it.	[魔法師巴傑]\n好～我把魔法傳給你。\n大部分動物都很敏感，可能會察覺。去原野找一隻沒發現這個咒語的巨嘴鳥，跟牠說話你就知道了。
+say	[Mage Paje]\nGood luck~!	[魔法師巴傑]\n祝你好運～！
+say	[Toucan]\nBaaeecc!\nI've never seen you before.\nBaaeec!	[巨嘴鳥]\n嘎嘎！\n我從來沒見過你。\n嘎嘎！
+say	[Toucan]\nIt's the middle of the new and old continent... I know I've never seen you before but you seem familiar, like a woman dancing a samba. 	[巨嘴鳥]\n這裡是新舊大陸的中間……我確定沒見過你，但你看起來好眼熟，就像跳森巴舞的女人。
+say	[Toucan]\nI can feel some similar power like guarana kid. bbaaaeeeccc!	[巨嘴鳥]\n我感覺到一股跟瓜拿那之子很像的力量。嘎嘎嘎！
+say	[Toucan]\nThat kid has had a really lonely time, baaecc! Perhaps you are a friend of him? Baaeec!!	[巨嘴鳥]\n那孩子一直都很孤單，嘎嘎！你也許是他的朋友？嘎嘎！！
+menu	Not yet... but I want to be a friend.	還不是……不過我想成為他的朋友。
+say	[Toucan]\nThe kid who received care from guarana woman is also a friend of animals. Bbaaeecc!	[巨嘴鳥]\n受過瓜拿那女人照顧的那孩子，也是動物們的朋友。嘎嘎！
+say	[Toucan]\nI'd like to give the symbol of a toucan representative for the kid. Bbaaeecc!	[巨嘴鳥]\n我想把巨嘴鳥代表的信物交給那孩子。嘎嘎！
+say	[Toucan]\nIf you want to relieve his loneliness, can you help me?	[巨嘴鳥]\n如果你想排解他的孤單，可以幫我嗎？
+menu	Absolutely!	當然！
+say	[Toucan]\nIt's my feather.\nSend it to the kid.\nWe will keep our promise of friendship between guarana kid and Toucan forever. Bbaaeecc!	[巨嘴鳥]\n這是我的羽毛。\n把它交給那孩子吧。\n瓜拿那之子和巨嘴鳥的友誼約定會永遠守下去。嘎嘎！
+say	- You take a feather from Toucan. - 	- 你從巨嘴鳥那裡拿到一根羽毛。 -
+say	[Toucan]\nThere have to be others around here like me.\nWhy don't you find a jaguar Bbaaeecc!	[巨嘴鳥]\n這附近一定還有其他像我一樣的動物。\n去找找美洲虎吧，嘎嘎！
+say	[Toucan]\nI will give a blessing from Toucan to you.	[巨嘴鳥]\n我把巨嘴鳥的祝福送給你。
+say	[Toucan]\nFly fly far away. bbaaaeeeccckkk--!	[巨嘴鳥]\n飛吧飛吧，飛到遠方。嘎嘎嘎嘎－－！
+say	[Toucan]\nBbbaaeec~! Baaeec~!	[巨嘴鳥]\n嘎嘎～！嘎～！
+say	[Jaguar]\nHhooww..hhooww.....	[美洲虎]\n吼……吼……
+say	[Jaguar]\nSmelling! This smell is from a human!\nSomewhere, a human!\nI got it. You are!!!	[美洲虎]\n有味道！這是人類的味道！\n附近有人類！\n找到了，就是你！！！
+say	[Jaguar]\nDon't be afraid human.\nI don't have enough power to hunt humans, just waiting time to end my lifetime in this jungle.	[美洲虎]\n別害怕，人類。\n我已經沒有力氣獵捕人類了，只是在這片叢林裡等待生命結束而已。
+say	[Jaguar]\nAnyway you can talk with me, are you a guarana kid?	[美洲虎]\n話說回來，你能跟我說話，難道你是瓜拿那之子？
+menu	Yes? N...o......actually....	是？不……不是……其實……
+say	[Jaguar]\nThe son of guarana woman became our friend also.\nThey treated all life preciously.\nI hope you are same the as her.	[美洲虎]\n瓜拿那女人的兒子也成了我們的朋友。\n他們珍惜所有的生命。\n希望你也跟她一樣。
+say	[Jaguar]\nBird's chirpings informed me.\nThe son of guarana woman has a diseased heart.\nHer brothers made him lonely, don't you think?	[美洲虎]\n鳥兒的鳴叫告訴了我，\n瓜拿那女人的兒子心裡生了病。\n是她的兄弟們害他變得這麼孤單的，你不覺得嗎？
+say	[Jaguar]\nHere is fresh meat that I hunted just a few days ago.\nTake it and give it to the poor kid.	[美洲虎]\n這是我前幾天才獵到的新鮮的肉。\n拿去給那可憐的孩子吧。
+say	[Jaguar]\nI can give this tiny thing to you so, don't forget it.\nThe jungle will welcome you whenever!	[美洲虎]\n我能給你的只有這點小東西，別忘了喔。\n叢林隨時都歡迎你！
+say	- You get fresh meat from Jaguar. -	- 你從美洲虎那裡拿到新鮮的肉。 -
+say	[Jaguar]\nMonkey, who's always meddling with others, wants to meet you.	[美洲虎]\n老愛多管閒事的猴子想見見你。
+say	[Jaguar]\nI will give you a Jaguar's high blessing.\nGo to monkey by flowing through the wind like a bee.\nLet's meet again my friend!	[美洲虎]\n我把美洲虎的崇高祝福送給你。\n像蜜蜂一樣乘著風去找猴子吧。\n朋友，我們後會有期！
+say	[Jaguar]\nkrrrrrr....	[美洲虎]\n咕嚕嚕嚕嚕……
+say	[Monkey]\nWhat is it??!!\nWe don't tolerate humans? Get out~!!	[猴子]\n什麼東西？？！！\n我們不歡迎人類！滾出去～！！
+say	[Monkey]\nNono... wait.... that scent!!\nI can smell Jaguar from you, who are you?\nGosh, maybe there's no jaguar without fur and weird shape!	[猴子]\n不不……等等……這個味道！！\n你身上有美洲虎的味道，你是誰？\n天啊，總不會有沒毛又長得這麼怪的美洲虎吧！
+say	[{*}]\n........................\nAre you saying that I look like an animal?!?!	[{*}]\n…………………………\n你是說我看起來像動物嗎？！？！
+say	[Monkey]\nUh? Aren't you a jaguar?	[猴子]\n咦？你不是美洲虎嗎？
+say	[Monkey]\nAhhha. Jaguar send you to me, right?? kkkikkki\nBut you don't look like guarana kid.	[猴子]\n啊哈，是美洲虎叫你來找我的吧？？吱吱吱\n可是你看起來不像瓜拿那之子耶。
+menu	I've come here to help him.	我是來幫他的。
+say	[Monkey]\nI heard guarana kid became lonely, is he?\nWe are experts in acrobatic acts, does kid like it?? kkkickkksk!	[猴子]\n聽說瓜拿那之子變得很孤單，是嗎？\n我們可是特技表演的專家，那孩子會喜歡嗎？？吱吱吱！
+say	[Monkey]\nGive this branch of grapes to guarana kid.\nWe will make him have fun during the whole night whenever he comes to us!! kkkickkksk!	[猴子]\n把這串葡萄拿給瓜拿那之子。\n只要他來找我們，我們就陪他玩上一整晚！！吱吱吱！
+say	- You get a bunch of grapes from Monkey. -	- 你從猴子那裡拿到一串葡萄。 -
+say	[{*}]\nGood~ Now it's time to go back to the kid~!!	[{*}]\n很好～現在該回去找那孩子了～！！
+say	[Monkey]\nkkkickkksk!	[猴子]\n吱吱吱！
+say	[Karmen]\nBrasilis' climate is special.\nThis climate offers special cases in botany classes different from any other regions of the world.	[卡門]\n巴西的氣候很特別。\n這種氣候能讓植物學課程看到世界其他地方沒有的特殊案例。
+say	[Karmen]\nThe plants here have robust frames and are clear and colorful.\nHere the plants are really huge and we can feel their presence.	[卡門]\n這裡的植物枝幹粗壯，色彩鮮明亮麗。\n植物都長得非常巨大，讓人能感受到它們的存在感。
+say	[Karmen]\nOne of them, a Water Lily, is a really gorgeous and unique plant.\nThis flower is quite sensitive so it doesn't bloom everywhere.	[卡門]\n其中的睡蓮是非常華麗又獨特的植物。\n這種花相當敏感，不是到處都會開。
+menu	Interesting.	真有意思。
+say	[Karmen]\nI guess you aren't interested in botany.	[卡門]\n看來你對植物學沒什麼興趣。
+say	[Karmen]\nIt doesn't appear easily and it is a mysterious flower even to the natives, so the Brasilis people believe that a person will get great luck if someone finds it.	[卡門]\n它不容易出現，就連當地人都覺得是神祕的花，所以巴西人相信，只要找到它就會有好運。
+say	[Karmen]\nAs a botanist, I have been hanging around here to find the lucky flower but as I expected, it hasn't shown itself yet.	[卡門]\n身為植物學家，我一直在這附近尋找這朵幸運之花，但不出所料，它到現在還沒現身。
+say	[Karmen]\nI believe that with enough perseverence, this flower will show me it's beautiful brilliance.	[卡門]\n我相信只要有足夠的毅力，這朵花一定會讓我看見它美麗的光彩。
+say	[Karmen]\nAh, if you are interested more in the Water Lily story, find someone named Marta.\nShe is wise and knows lots of stories here in Brasilis.	[卡門]\n啊，如果你想多知道一點睡蓮的故事，就去找一位叫瑪爾塔的人。\n她很有智慧，知道很多巴西的故事。
+say	- You show a lotus flower to Karmen and talk about the story so far. -	- 你拿蓮花給卡門看，並說了到目前為止的經過。 -
+say	[Karmen]\nWow!! You had a really good experience.\nSo~~~ the water lily lives in the depths of brasilis, right?\nI wil try to find it again by myself, I won't give up!!	[卡門]\n哇！！你的經歷真是太棒了。\n所以～～～睡蓮生長在巴西的深處對吧？\n我會自己再去找一次，絕不放棄！！
+say	[Karmen]\nI am so grateful that I met you.\nThe water lily must truly be a lucky flower. hahaha	[卡門]\n能遇見你真是太好了。\n睡蓮果然是幸運之花呢。哈哈哈
+say	[Karmen]\nThis climate offers special cases in botany classes different from any other regions of the world.	[卡門]\n這種氣候能讓植物學課程看到世界其他地方沒有的特殊案例。
+say	[Karmen]\nIt's a botanist's dream.	[卡門]\n這裡是植物學家的夢想之地。
+say	[Brasilis Boy]\nGrandma! That person has a weird smell.	[巴西 少年]\n奶奶！那個人身上有怪味道。
+say	[Marta]\nThis person isn't from here.\nSay hello to our guest.	[瑪爾塔]\n這個人不是本地人。\n跟客人打聲招呼吧。
+say	[Brasilis Boy]\nheee~ hi!!\nI am Kaka!!\nWhats your name?	[巴西 少年]\n嘿～嗨！！\n我是卡卡！！\n你叫什麼名字？
+say	[Brasilis Boy]\nThe outsider has a weird name!\nThas ok! If we keep talking we'll be friends! Cheer up!	[巴西 少年]\n外地人的名字好奇怪喔！\n沒關係！多聊聊我們就會變成朋友了！打起精神來！
+say	[Marta]\nHehe...\nSo, why have you come here stranger~?	[瑪爾塔]\n呵呵……\n那麼，陌生人，你為什麼來這裡呢～？
+say	[{*}]\nI heard you knows lots of stories, is that true?	[{*}]\n聽說您知道很多故事，是真的嗎？
+say	[Kaka]\nWooo! how you know my grandma knows lots of stories, amazing~?\nGrandma is really wise and kind so, I heard lotsa things.	[卡卡]\n哇！你怎麼知道我奶奶知道很多故事，好厲害～？\n奶奶很有智慧又很親切，所以我聽了好多好多故事。
+say	[Marta]\nHehe. Kaka always listens to many stories every night, he really likes my stories.\nKaka always makes me happy because he asks so many curious things. That is pure happiness.	[瑪爾塔]\n呵呵。卡卡每天晚上都會聽很多故事，他真的很喜歡我說的故事。\n卡卡總是會問好多好奇的問題，讓我很開心。那就是純粹的幸福啊。
+say	[Marta]\nOk, Kaka why don't you invite our guest today to our small meeting?	[瑪爾塔]\n好了，卡卡，要不要邀請今天的客人來參加我們的小聚會呢？
+say	[Kaka]\nOk grandma~!!	[卡卡]\n好的，奶奶～！！
+say	[Marta]\nHey~ do you have special story that you want to listen to?	[瑪爾塔]\n嘿～你有什麼特別想聽的故事嗎？
+say	[{*}]\nAbout the mysterious water lily?	[{*}]\n關於神祕的睡蓮呢？
+say	[Marta]\nWater lily....\nIt's from a long long time ago.	[瑪爾塔]\n睡蓮啊……\n那是很久很久以前的事了。
+say	[Marta]\nBefore Brasilis was established.\nA tribe that lived with the giant waterfall and jungle as friends spent their whole time with nature.	[瑪爾塔]\n在巴西建立之前，\n有一個部落把巨大的瀑布和叢林當作朋友，一輩子都和大自然一起生活。
+say	[Marta]\nOne of tribe chiefs had a pretty daughter called 'Naia'.	[瑪爾塔]\n其中一位部落酋長有個漂亮的女兒，名叫「娜婭」。
+say	[Marta]\nNaia liked listening to stories like Kaka so, her mom told her stories every night about nature and gods.	[瑪爾塔]\n娜婭跟卡卡一樣喜歡聽故事，所以她的媽媽每天晚上都會跟她說大自然和神明的故事。
+say	[Kaka]\nWoooa, she's just like me!\nMaybe she would be pretty... hehe.	[卡卡]\n哇，她跟我一模一樣耶！\n她應該很漂亮吧……嘿嘿。
+say	[Marta]\nAccording to her mother...\nIf the moon in the sky loves some woman in the earth, he turns her into a star so that they can stay together forever.	[瑪爾塔]\n根據她媽媽的說法……\n如果天上的月亮愛上了地上的某個女人，他就會把她變成星星，讓他們能永遠在一起。
+say	[Marta]\nAfter Naia heard this story, she went to her dad to ask if it was true or not.	[瑪爾塔]\n娜婭聽了這個故事之後，就去問爸爸這是不是真的。
+say	[Kaka]\nSo, what did he say?	[卡卡]\n那他怎麼說？
+say	[Marta]\n^3131FF'My dear, Naia the moon is one of the bravest men. But he can no longer have a bride. So you can't become a star... Sorry~.^000000	[瑪爾塔]\n^3131FF「親愛的娜婭，月亮是最勇敢的男人之一，但他已經不能再娶新娘了，所以妳沒辦法變成星星……抱歉囉～。」^000000
+say	[Kaka]\nDid Naia wants to be the bride of the man?	[卡卡]\n娜婭想當那個男人的新娘嗎？
+say	[Marta]\nYes Kaka, imagine the moon how beautiful and mysterious, that's just ideal for girls.	[瑪爾塔]\n是啊，卡卡。你想想看，月亮多麼美麗又神祕，對女孩子來說正是理想的對象。
+say	[Kaka]\nBut the moon doesn't meet a human as his wife anymore? What was going on with Naia?	[卡卡]\n可是月亮已經不再娶人類當妻子了？那娜婭後來怎麼了？
+say	[Marta]\nNaia was really a nice girl.	[瑪爾塔]\n娜婭真的是個好女孩。
+say	[Marta]\nAlthough her parents tried to prevent her, she still went to the forest to meet the moon every night.\nSadly, even with all of her effort, the moon didn't show any reaction to her.	[瑪爾塔]\n雖然爸媽想阻止她，她還是每天晚上都到森林裡去見月亮。\n可惜不管她多努力，月亮都沒有任何回應。
+say	[Marta]\nOne day she also went to the top of the mountain to be closer to him. She decided to take a rest for a while around the lake.	[瑪爾塔]\n有一天，她為了離月亮近一點，爬到了山頂，然後決定在湖邊休息一下。
+say	[Marta]\nThat's when.. Naia saw it.\nIt was the moon he was shining beautifully over the waving lake lightly.	[瑪爾塔]\n就在那時候……娜婭看見了。\n是月亮，他在輕輕蕩漾的湖面上美麗地閃耀著。
+say	[Kaka]\nI know, it's just the moon reflecting on the water. Right?!	[卡卡]\n我知道，那只是月亮倒映在水面上嘛，對吧？！
+say	[Marta]\nYes, but to her, the image made her fall into the lake without hesitating and drowned.	[瑪爾塔]\n對，但是對她來說，那幅景象讓她毫不猶豫地跳進湖裡，結果就淹死了。
+say	[Kaka]\nOh no.	[卡卡]\n怎麼會這樣。
+say	[Marta]\nThe moon was also watching her from the sky.\nHe felt sad and pitied her. So he decided to turn her into a beautiful flower to thank her for her love.	[瑪爾塔]\n月亮也一直從天上看著她。\n他既難過又憐惜她，於是決定把她變成一朵美麗的花，感謝她的愛。
+say	[Marta]\nThat is the story of the mysterious flower people called the Brasilis Water Flower.\nThis Naia flower appears as light white during daytime but in the night turns into red due to it's love connection to the moon.	[瑪爾塔]\n這就是人們稱為巴西睡蓮的神祕之花的故事。\n這朵娜婭之花白天是淡淡的白色，到了晚上因為和月亮的愛情牽絆，會變成紅色。
+say	[Kaka]\nHow sad but beautiful!	[卡卡]\n好悲傷，可是好美喔！
+say	[Marta]\nHow about you stranger?\nDid you enjoy this story?\nIf you want to listen to another story, just come to me.\nIf you don't mind playing with my grandson a ~ little. hoohoo.	[瑪爾塔]\n陌生人，你覺得呢？\n喜歡這個故事嗎？\n想聽別的故事的話，隨時來找我。\n只要你不介意稍微陪我孫子玩一下～呵呵。
+say	[Kaka]\nMy grandma is really a bit tired doing some tribe stuff!\nCould you come another day?	[卡卡]\n我奶奶忙部落的事真的有點累了！\n你可以改天再來嗎？
+say	[Marta]\nYou are not from around here.\nI can sense a strange earth smell.	[瑪爾塔]\n你不是這附近的人。\n我聞得到一股陌生的泥土味。
+say	[Marta]\nBut your eyes shine with strength.\nIndeed you are spreading out spirit and will from your whole body.	[瑪爾塔]\n不過你的眼睛閃耀著力量，\n全身散發著精神與意志。
+say	[Marta]\nIf you work at it you will be a great person someday.	[瑪爾塔]\n只要努力，總有一天你會成為了不起的人。
+say	- wait a second!! -\n- you have too many items -\n- so you can't get any more items. -\n- make your body lighter -\n- then try again. -	- 等一下！！ -\n- 你身上的物品太多了， -\n- 沒辦法再拿更多物品。 -\n- 請減輕負重 -\n- 之後再試一次。 -
+say	[Distant Sound]\nJasira!!!\nWhere are you going again?!!\ncome back~, please!!	[遠方傳來的聲音]\n雅希拉！！！\n妳又要去哪裡？！！\n快回來～拜託！！
+say	[Brasilis Girl]\nMom, I have to go out!!	[巴西 少女]\n媽，我一定要出去！！
+say	[Distant Sound]\nNo way~!! You shouldn't!!	[遠方傳來的聲音]\n不行～！！妳不能出去！！
+say	[Brasilis Girl]\nGosh.. today also failed.	[巴西 少女]\n唉……今天又失敗了。
+say	[Brasilis Girl]\n......\nWhat's up? Why are you looking at me?\nI don't want to be a showgirl!! Get out!!	[巴西 少女]\n……\n幹嘛？你在看什麼？\n我才不想當表演給人看的女孩！！走開！！
+menu	Nothing, sorry.	沒事，抱歉。
+say	[Brasilis Girl]\nI am so sad!!!	[巴西 少女]\n我好難過！！！
+say	[Brasilis Girl]\nIt's not your business.\nYou are just an outsider!	[巴西 少女]\n不關你的事。\n你只是個外地人！
+menu	How rude!	真沒禮貌！
+menu	Just trying to help.	我只是想幫忙。
+say	[Brasilis Girl]\nWhat's it matter to you that I'm rude??!!	[巴西 少女]\n我沒禮貌又關你什麼事？？！！
+say	[{*}]\nI know that I'm just passing by but I might be able to help you. What do you think?	[{*}]\n我知道我只是路過，不過說不定能幫上妳的忙。妳覺得呢？
+say	[{*}]\nThis kind of meeting could be more than just a coincidence.	[{*}]\n這樣的相遇也許不只是巧合。
+say	[Brasilis Girl]\n......................	[巴西 少女]\n…………………
+say	[{*}]\nHmm can you tell me your name?	[{*}]\n嗯，可以告訴我妳的名字嗎？
+say	[Brasilis Girl]\nja...\nJasira.\nMy name is Jasira.	[巴西 少女]\n雅……\n紫希雅。\n我叫紫希雅。
+say	[{*}]\nNice name~.\nJasira what's going on?	[{*}]\n好名字～。\n雅希拉，發生什麼事了？
+say	[Jasira]\n.............	[紫希雅]\n…………
+say	[Jasira]\nI have to meet 'Jasi' but I can't go out....	[紫希雅]\n我得去見「喬希」，可是我出不去……
+say	[{*}]\nwho is Jasi?\nYour.... lover?	[{*}]\n喬希是誰？\n妳的……情人？
+say	[Jasira]\nl...o...v...e...lover??!!\nNo way~	[紫希雅]\n情……情……人……情人？？！！\n才不是啦～
+say	[Jasira]\nIf he is my lover, it would be great... but...	[紫希雅]\n如果他是我的情人就好了……可是……
+say	[Jasira]\nJasi is......\nthe great moon.	[紫希雅]\n雅希是……\n偉大的月亮。
+say	[{*}]\nThe moon?\nMaybe... are you talking about the moon from the story?	[{*}]\n月亮？\n難道……妳是說故事裡的那個月亮？
+say	[Jasira]\nYeah!\nDear Jasi is from the moon from the sky!	[紫希雅]\n對！\n親愛的喬希就是天上的月亮！
+say	[{*}]\nWhy are you thinking like that?	[{*}]\n妳為什麼會這麼想？
+say	[Jasira]\nCuz' Jasi is really gorgeous and the most important thing is he is taking care of the water lily in Brasilis.	[紫希雅]\n因為喬希真的很帥，最重要的是他在照顧巴西的睡蓮。
+say	[{*}]\nBrasilis water lily??!!\nIsn't it the uniqe flower?	[{*}]\n巴西睡蓮？？！！\n那不是很稀有的花嗎？
+say	[Jasira]\nRight. It's a really mysterious flower and difficult to find.\nBut around Jasi there are lots of water lilies.\nThat's why I believe Jasi is the moon.	[紫希雅]\n對。那是很神祕又很難找的花，\n可是喬希身邊有好多睡蓮。\n所以我相信喬希就是月亮。
+say	[{*}]\nWhere is Jasi?	[{*}]\n喬希在哪裡？
+say	[Jasira]\nHe is deep inside the Jungle.\nAs you can see I am so weak so, I've been staying home. But once, I was strong enough to leave this village.	[紫希雅]\n他在叢林的深處。\n你也看到了，我身體很虛弱，所以一直待在家裡。不過有一次，我身體好到可以離開村子。
+say	[Jasira]\nI just wandered the jungle and fell down somewhere and that's where I saw him.\nHe was so nice. He helped heal me and guided me back home.\nThat was really really great time.	[紫希雅]\n我在叢林裡亂晃，在某個地方摔下去，就是在那裡遇見他的。\n他人好好，幫我治療還帶我回家。\n那真是一段非常非常美好的時光。
+say	[Jasira]\nSince I came back home, my parents punished me.\nI can understand why they are worrying but i missed Jasi a lot!	[紫希雅]\n回家以後，爸媽就處罰我。\n我懂他們為什麼擔心，可是我好想念喬希！
+say	[{*}]\nWhy don't you meet him after recovering your strength?	[{*}]\n等妳恢復體力再去見他不就好了？
+say	[Jasira]\n.................\nI wanna see him right now...	[紫希雅]\n………………\n我現在就想見他……
+menu	Help Jasira.	幫助紫希雅。
+menu	Ignore her.	不理她。
+say	[{*}]\nSorry I can't help you. Cheer up!	[{*}]\n抱歉，我幫不了妳。打起精神來吧！
+say	[Jasira]\nCrying........	[紫希雅]\n嗚嗚……
+say	[{*}]\nJasira I came here to find the Brasilis water lily.\nDon't you think fate has brought us together?	[{*}]\n雅希拉，我是來找巴西睡蓮的。\n妳不覺得是命運讓我們相遇的嗎？
+say	[{*}]\nIf you tell me how to find Jasi, I can help you.	[{*}]\n如果妳告訴我怎麼找到喬希，我就能幫妳。
+say	[Jasira]\nReally? But I don't know exactly how to get there. I was just wandering around when I met him.	[紫希雅]\n真的嗎？可是我也不確定怎麼去那裡，我是亂晃的時候遇見他的。
+say	[{*}]\nCan't you remember anything?\nIf you know something you've gotta tell me.	[{*}]\n妳什麼都想不起來嗎？\n如果知道什麼一定要告訴我。
+say	[Jasira]\nLet's see... I was wandering around a waterfall then fell down into the water then I was sucked into somewhere.	[紫希雅]\n我想想……我在瀑布附近亂晃，然後掉進水裡，接著就被吸到某個地方去了。
+say	[{*}]\nGood, that's better than nothing! I will look for a similar place.	[{*}]\n很好，總比什麼都沒有強！我去找類似的地方。
+say	[Jasira]\nI gave you your information, so can you do me a favor?\nIt's really simple...	[紫希雅]\n我告訴你消息了，那你可以幫我一個忙嗎？\n很簡單的……
+say	[Jasira]\nI'd like to give a delicious fruit.\nThe place where Jas seemed cozy but I didn't see any food around... So if he sees a yummy fruit he will be happy!	[紫希雅]\n我想送他好吃的水果。\n雅希住的地方看起來很舒適，可是我沒看到附近有什麼食物……所以如果他看到好吃的水果一定會很開心！
+say	[Jasira]\nGive him 10 Banana and tell him that I really miss him.\nSorry for ignoring you before. Please, only you can help me!	[紫希雅]\n把10個香蕉交給他，跟他說我真的很想他。\n剛才不理你真是抱歉。拜託，只有你能幫我了！
+say	[Jasira]\nIf you meet Jasi, give him 10 Bananas.\nLet's see... I was wandering around a waterfall then fell down into the water then I was sucked into somewhere.	[紫希雅]\n如果遇見喬希，就把10個香蕉交給他。\n我想想……我在瀑布附近亂晃，然後掉進水裡，接著就被吸到某個地方去了。
+say	[Jasira]\nIf you can't find the way, go up to the waterfall and ask the kids in Brasilis village.\nI heard one of the children went to a strange place before. He might've gone to the same place as me!	[紫希雅]\n如果找不到路，就到瀑布上面去，或是問問巴西村的孩子們。\n聽說有個孩子以前去過一個奇怪的地方，說不定跟我去的是同一個地方！
+say	[Jasira]\nDid you meet Jasi?\nDid you talk about me?\nYou didn't? Uh? Stupid! Gosh~!	[紫希雅]\n你見到喬希了嗎？\n有提到我嗎？\n沒有？什麼？笨蛋！真是的～！
+say	[{*}]\nHey girl~ you've got a short temper.\nI did see him and I talked about you!	[{*}]\n喂，小姑娘～妳脾氣也太急了吧。\n我有見到他，也有提到妳啦！
+say	[Jasira]\nDid you?\nWhat did he say?\nDoes he remember me?	[紫希雅]\n真的嗎？\n他說什麼？\n他還記得我嗎？
+say	[{*}]\nThat you have a really good heart~\nI told him that you will try to meet him when your condition gets better.	[{*}]\n他說妳心地真的很好～\n我跟他說，等妳身體好一點就會去見他。
+say	[Jasira]\nYeahhhhh!!\nThank you! You are more reliable than I thought you would be.	[紫希雅]\n耶～～～！！\n謝謝你！你比我想的還要可靠。
+say	[{*}]\nAnyway, I'm looking for a fruit that's brown and has a hard shell.\nIt has juice inside and can be used as a cup to drink out of.	[{*}]\n對了，我在找一種褐色、外殼很硬的水果。\n裡面有汁，殼還能當杯子用來喝東西。
+say	[Jasira]\nDuh! You mean a coconut right?!\nThey're everywhere here in Brasilis.	[紫希雅]\n拜託！你是說椰子對吧？！\n巴西到處都是啊。
+say	[{*}]\nThanks Jasira!	[{*}]\n謝啦，紫希雅！
+say	[Jasira]\nI should take care of my strength by myself!\nI can't just lie in my bed forever. Don't you agree?	[紫希雅]\n我要自己好好養身體！\n總不能一直躺在床上吧。你說對不對？
+say	[Jasira]\nUh? Why have you come back?	[紫希雅]\n咦？你怎麼又回來了？
+say	- You tell her what Jasi told you to tell her -	- 你把喬希要你轉告的話告訴她 -
+say	[Jasira]\nOh... really?\nDid he say that?\nGosh! Gosh!!!\nKkkkkaaaaa - !!	[紫希雅]\n喔……真的嗎？\n他真的這麼說？\n天啊！天啊！！！\n呀～～～～－！！
+say	[{*}]\nThanks to you, I was able to get a flower.\nThanks a lot!!	[{*}]\n多虧了妳，我才能拿到花。\n真的很謝謝妳！！
+say	[Jasira]\nWooow. It's so beautiful.	[紫希雅]\n哇～好漂亮喔。
+say	[Jasira]\nAh... can I see it for a second?	[紫希雅]\n啊……可以借我看一下嗎？
+say	[Jasira]\nSurprise~!!\nI've been working on this hat while you were gone and now it's complete with the water lily flower!	[紫希雅]\n驚喜～！！\n你不在的時候我一直在做這頂帽子，現在加上睡蓮就完成了！
+say	[Jasira]\nI know, I know! I'm the best...	[紫希雅]\n我知道、我知道！我最厲害了……
+say	[Jasira]\nI just need to get a little bit stronger!\nI can't just lie in bed forever. My Jasi is waiting for me~	[紫希雅]\n我只要再變強壯一點就好了！\n總不能一直躺在床上，我的喬希還在等我呢～
+say	[Distant Sound]\nJasira!!!\nWhere are you going again?!!\nCome back~, please!!	[遠方傳來的聲音]\n雅希拉！！！\n妳又要去哪裡？！！\n快回來～拜託！！
+say	[Brasilis Girl]\nPlease mom~!\nPlease let me go!	[巴西 少女]\n媽～拜託！\n讓我出去啦！
+say	[Recluse]\nOh, I haven't seen another person in such a long time.	[洞窟裡的隱居者]\n喔，好久沒見到別人了。
+menu	Keep going.	繼續說。
+menu	Are you the moon?	你是月亮嗎？
+say	[Recluse]\nYou don't have specific business with me.	[洞窟裡的隱居者]\n你找我應該沒什麼特別的事吧。
+say	[Recluse]\nMoon?\nMy name is Jasi.\nMy family has worked to take care of the water lily from generation to generation.	[洞窟裡的隱居者]\n月亮？\n我叫喬希。\n我們家族世世代代都在照顧睡蓮。
+say	[Jasi]\nBasically the Brasilis water lily is too shy to appear in front of people so, they only bloom in rare places. I guess they like it here, though, that's why I've been staying here for such a long time.	[喬希]\n巴西睡蓮基本上很害羞，不太在人前出現，所以只在少數地方開花。不過它們好像很喜歡這裡，所以我才在這裡待了這麼久。
+say	[Jasi]\nMy family has taken care of the water lily calmly to prevent harm from people's hand or monsters.	[喬希]\n我們家族一直默默照顧睡蓮，不讓它們被人或魔物傷害。
+say	[{*}]\nDo you remember a girl named Jasi.	[{*}]\n你還記得一個叫喬希的女孩嗎？
+say	[Jasi]\nJa...si..........\nAh!! a hurry scurry girl. \nGosh.. I was in trouble due to that girl.	[喬希]\n雅……希…………\n啊！！那個冒冒失失的女孩。\n唉……我被那女孩害得好慘。
+say	[{*}]\nTrouble?	[{*}]\n好慘？
+say	[Jasi]\nOne day a young lady appeared with lots of scars so I helped her. Then suddenly she tried to pick up the water lily and asked me to accept her as my wife or make her into a water lily what a nutcase!	[喬希]\n有一天，一位渾身是傷的小姐出現，我就幫了她。結果她突然想摘睡蓮，還要我娶她當老婆，不然就把她變成睡蓮，真是個怪人！
+say	[Jasi]\nI was barely able to calm down and send her to the village.\nMy life is that water lily so I didn't want anything embarrassing to happen.	[喬希]\n我好不容易才讓她冷靜下來，送她回村子。\n睡蓮就是我的生命，我可不想發生什麼丟臉的事。
+say	[{*}]\nThis is a gift from Jasira to say sorry for that time.\nShe is really sad that can't come here by herself due to private difficulties.	[{*}]\n這是紫希雅為了那時候的事向你道歉的禮物。\n她因為一些私人的難處沒辦法自己過來，真的很難過。
+say	[Jasi]\nWhat are you saying?	[喬希]\n你在說什麼？
+say	- Oh yeah, I forgot to bring 10 Bananas -	- 啊對了，我忘了帶10個香蕉 -
+say	[Jasi]\nAh! Bananas! Wow it's been a long time. She's pretty considerate isn't she?	[喬希]\n啊！香蕉！哇，好久沒吃了。她還真貼心呢，不是嗎？
+say	[Jasi]\nAnyway is that all the business you have with me?	[喬希]\n話說回來，你找我就只有這件事嗎？
+say	[{*}]\nUmm honestly I was wondering to find water lily and met you by coincidence. Jasira told me her sad story so that's what led me here.	[{*}]\n嗯，老實說我本來在找睡蓮，碰巧遇到你。紫希雅跟我說了她難過的故事，所以我才會來到這裡。
+say	[Jasi]\nI got it.\nAs you can see, there are lots of Brasilis water lily around here.\nIf you make sure that you won't destroy them you can appreciate them as you wish.	[喬希]\n我明白了。\n你也看到了，這附近有很多巴西睡蓮。\n只要保證不破壞它們，你想怎麼欣賞都可以。
+say	[Jasi]\nDid you enjoy the water lily?	[喬希]\n睡蓮看得還開心嗎？
+say	[Jasi]\nI forgot what the name of that fruit was...	[喬希]\n我忘了那種水果叫什麼名字了……
+say	[Jasi]\nDid you find the fruit?\nOh right this is....?	[喬希]\n找到水果了嗎？\n喔對，這就是……？
+say	[{*}]\nIt's called a 'coconut'.	[{*}]\n這叫「椰子」。
+say	[Jasi]\nAhah! COCONUT!!\nNow I remember thank you very much. I can't remember the last time I had this fruit.	[喬希]\n啊哈！椰子！！\n我想起來了，真是太謝謝你了。我都不記得上次吃這種水果是什麼時候了。
+say	[Jasi]\nI guess I should keep my promise.\nYou can take one Water lily.	[喬希]\n看來我得遵守約定了。\n你可以拿走一朵睡蓮。
+say	[Jasi]\nI hope the Brasilis water lily will understand me.\nYou better grab the flower while you have a chance~	[喬希]\n希望巴西睡蓮能體諒我。\n趁還有機會，快把花摘走吧～
+say	[Jasi]\nOh, can you tell that girl Jasira something for me?\nTell her that I am not the moon from the story, but I want to become the moon to shine only for her.	[喬希]\n喔，可以幫我轉告那個叫紫希雅的女孩一句話嗎？\n跟她說，我不是故事裡的月亮，但我想成為只為她一人閃耀的月亮。
+say	[Jasi]\nThe flowers blooming from the Water lily today is wonderful.	[喬希]\n今天睡蓮開的花真是美極了。
+say	An unusual Water lily is blooming here. You can't stop staring at it, knowing that few people have seen this flower bloom.	這裡開著一朵不尋常的睡蓮。想到很少人見過這種花綻放，你忍不住一直盯著它看。
+menu	Pick up the flower.	摘下花朵。
+menu	Keep gazing.	繼續凝視。
+say	- You can't avoid staring at it's beauty. -	- 你忍不住一直凝望它的美麗。 -
+say	[Jasi]\nUh! What are you doing??!!	[喬希]\n喂！你在做什麼？？！！
+say	[{*}]\nThere is a person who really needs this flower, can I just take one of 'em?	[{*}]\n有個人非常需要這朵花，我可以只拿一朵嗎？
+say	[Jasi]\nAs I said earlier, I am the guardian of this water lily.\nI can't just stand by here and watch you pluck even a single flower from it.	[喬希]\n我剛才說過了，我是這些睡蓮的守護者。\n就算只是一朵，我也不能站在這裡眼睜睜看你摘走。
+say	[{*}]\nHey man~ I brought these delicious fruits for you... try it! They are really well matured and fresh bananas.	[{*}]\n嘿，老兄～我帶了好吃的水果給你……吃吃看！這些香蕉又熟又新鮮喔。
+say	[Jasi]\nHmm... It's been so long since I've had this fruit.	[喬希]\n嗯……好久沒吃到這種水果了。
+say	[Jasi]\nI will just try one. That's all.	[喬希]\n我就吃一根，就一根。
+say	- munch -\n- mumble mumble mumble -	- 嚼嚼 -\n- 嚼嚼嚼 -
+say	[Jasi]\nUh, this taste... is!\nI remember my mom baking these into a tasty bread!	[喬希]\n咦，這個味道……是！\n我想起媽媽用這個烤出來的好吃麵包了！
+say	[Jasi]\nIt makes me miss my childhood.	[喬希]\n讓我好懷念小時候。
+say	[Jasi]\nHoho!!!!\nI've been here for as long as I can remember...\nI don't have enough time to even do simple things like eat delicious fruit.	[喬希]\n呵呵！！！！\n打從我有記憶以來就一直待在這裡……\n連吃好吃的水果這種小事都沒空做。
+say	[Jasi]\nIt was a really delicious banana.\nBut rules are rules!\nI must do my duty.	[喬希]\n這香蕉真的很好吃。\n但規矩就是規矩！\n我必須盡我的職責。
+say	[{*}]\nPlease! I just need one flower~ What can I do to convince you?	[{*}]\n拜託！我只需要一朵花～要怎樣你才肯答應？
+say	[Jasi]\nRules are rules, what do you want from me?	[喬希]\n規矩就是規矩，你到底想要我怎樣？
+say	[{*}]\nDidn't that banana remind you of your childhood? What can I get for you?	[{*}]\n那根香蕉不是讓你想起小時候了嗎？我能幫你找些什麼來？
+say	[Jasi]\nNow that you mention it, there is one fruit that I really miss.\nIt was my favorite when I was young but I don't remember what it was called.	[喬希]\n你這麼一說，我倒是有一種很想念的水果。\n那是我小時候最喜歡的，可是我不記得它叫什麼了。
+say	[Jasi]\nIt's brown and has a hard shell around it. It has juice inside and you can use it as a cup when you're done eating the fruit.\nDo you know what it is?	[喬希]\n它是褐色的，外面包著硬殼。裡面有汁，吃完以後殼還可以當杯子用。\n你知道是什麼嗎？
+say	[Jasi]\nIf you bring 5 of those things, I will reconsider your suggestion.	[喬希]\n如果你帶5個那種東西來，我就重新考慮你的請求。
+say	[{*}]\nOk so I have to bring 5 fruits with hard shells.\nHmm what is it?	[{*}]\n好，所以我要帶5個有硬殼的水果來。\n嗯，到底是什麼呢？
+say	[Jasi]\nIt was my favorite when I was young but I don't remember what it was called.	[喬希]\n那是我小時候最喜歡的，可是我不記得它叫什麼了。
+say	- You take a beautiful water lily carefully in your hands. -	- 你小心翼翼地把美麗的睡蓮捧在手中。 -
+say	[Pedro]\nWow it's really a great statue!	[費迪南多]\n哇，這座雕像真是太壯觀了！
+say	[Mariana]\nIt is, isn't it?\nThis statue is called Verass Monument.	[瑪莉亞娜]\n對吧？\n這座雕像叫做維拉斯紀念碑。
+say	[Mariana]\nA long time ago there was a really brave adventurer named Verass, thanks to his dedicated exploration, Brasilis was able to develop into this great city.	[瑪莉亞娜]\n很久以前有一位非常勇敢的冒險家叫維拉斯，多虧他全心投入的探險，巴西才能發展成這麼偉大的城市。
+say	[Pedro]\nAwesome!!\ni wanna become a real man like Verass.	[費迪南多]\n好厲害！！\n我也想成為像維拉斯那樣的真男人。
+say	[Mariana]\nPedro, you can become whatever you want.	[瑪莉亞娜]\n費迪南多，你想成為什麼都可以喔。
+say	[Pedro]\nMariana is so smart, isn't she? hehe.	[費迪南多]\n瑪莉亞娜好聰明喔，對吧？嘿嘿。
+say	[Fabio]\nOoooh! You love her don't you!	[法比奧]\n喔～～！你喜歡她對不對！
+say	[Daniel]\nWooooaaaa Pedro and Mari sitting in a tree!	[丹尼爾]\n喔～～～費迪南多和瑪莉坐在樹上！
+say	[Fabio]\nWoooo k-i-s-s-i-n-g~!!!	[法比奧]\n喔～～在～親～親～～！！！
+say	[Daniel]\nNya nya nya!	[丹尼爾]\n羞羞臉！
+say	[Fabio]\nHahahahaha.	[法比奧]\n哈哈哈哈哈。
+say	[Pedro]\nStop acting like babies!	[費迪南多]\n不要再像小嬰兒一樣了！
+say	[Mariana]\nBoys~!	[瑪莉亞娜]\n男生真是的～！
+say	[Daniel]\nYah yah...\nHey guys, did you hear that something happened a few days ago?	[丹尼爾]\n好啦好啦……\n欸，你們有聽說前幾天發生的事嗎？
+say	[Mariana]\nOh yeah~ I heard that something really scary happened.	[瑪莉亞娜]\n喔對～聽說發生了很可怕的事。
+say	[Fabio]\nUh, yeah that's why Mariana got scared of going ot the bathroom for 3 days and everything was stinky. Ewwww~	[法比奧]\n呃，對啊，所以瑪莉亞娜嚇得3天不敢上廁所，弄得臭死了。噁～
+say	[Daniel]\nHa ha ha! Smelly Mari!	[丹尼爾]\n哈哈哈！臭臭瑪莉！
+say	[Mariana]\nI hate you~!\nStop spreading rumors about me. I'm not scared of the bathroom.\nPedro, do you think that I stink?	[瑪莉亞娜]\n討厭鬼～！\n不要再亂造我的謠了，我才不怕廁所。\n費迪南多，你覺得我很臭嗎？
+say	[Pedro]\nUh? Uh?\nN......no... no way.\nHey guys~ be nice to her~	[費迪南多]\n呃？呃？\n不……不會……才不會。\n喂，你們～對她好一點啦～
+say	[Fabio]\nkkkickkkkkkkkick	[法比奧]\n嘻嘻嘻嘻嘻嘻
+say	[Daniel]\nkkkickkkkkkkk	[丹尼爾]\n嘻嘻嘻嘻嘻
+menu	Walk by.	走過去。
+menu	Ask about the gossip.	問問那個傳聞。
+say	[Fabio]\nMariana~ smells~ Nya nya~	[法比奧]\n瑪莉亞娜～臭臭～羞羞臉～
+say	[Daniel]\nOh man you stink too~! Nya nya~	[丹尼爾]\n哎呀，你也好臭～！羞羞臉～
+say	[Fabio]\nHaven't you heard?\nThe ghost story in the art museum.	[法比奧]\n你沒聽說嗎？\n美術館的鬼故事。
+say	[Daniel]\nOoohhhh! Scary~~~!	[丹尼爾]\n喔～～～！好可怕～～～！
+menu	Can you tell me more?	可以多告訴我一點嗎？
+say	[Fabio]\nA coupla days ago we went to the art museum for a picnic at school.\nYou know nothing special, just a ordinary field trip.	[法比奧]\n前幾天我們學校去美術館郊遊。\n就沒什麼特別的，普通的校外教學啦。
+say	[Fabio]\nMuseums are boring so me and some friends snuck away from the group~!	[法比奧]\n博物館很無聊，所以我跟幾個朋友就偷偷脫隊了～！
+say	[Fabio]\nThat's when we heard a scream echoing through the whole museum.	[法比奧]\n就在那時候，我們聽到一聲尖叫響遍整個博物館。
+say	[Daniel]\nkkakkakkaaaah!!\nkkieeeeeeh!\nkehkeh..	[丹尼爾]\n呀啊啊啊啊！！\n咿～～～～！\n嘿嘿……
+say	[Mariana]\nI heard the scream too...\nYou boys are always making noises where you're not supposed to.	[瑪莉亞娜]\n我也有聽到尖叫聲……\n你們男生老是在不該吵的地方吵鬧。
+say	[Pedro]\nWhat else are we supposed to do? If we don't do it someone else will.	[費迪南多]\n不然我們要幹嘛？我們不吵也會有別人吵啊。
+say	[Mariana]\nArgh~ Boys are so frustrating sometimes.	[瑪莉亞娜]\n唉～男生有時候真的很讓人受不了。
+menu	So then what happened?	然後發生了什麼事？
+say	[Fabio]\nDaniel and me guessed something weird was goin' on so we ran to where we thought the screams were comin' from.	[法比奧]\n我跟丹尼爾猜一定有什麼怪事，就跑去我們覺得尖叫聲傳來的地方。
+say	[Fabio]\nThey were coming from the bathroom.\nSome kids got so scared that they started screaming too and closing their eyes. It got pretty bad.	[法比奧]\n聲音是從廁所傳來的。\n有些小孩嚇到也跟著尖叫，還把眼睛閉起來，場面亂成一團。
+say	[Daniel]\nI think you pissed or pooped your pants. It smelled freakin' gross.	[丹尼爾]\n我看你是尿褲子還是大在褲子上了吧，臭死人了。
+say	[Fabio]\nNah uh~ Your mom pissed her pants~ Nyah!	[法比奧]\n才沒有～是你媽尿褲子～略！
+say	[Daniel]\nNah uh~ You~ pissed your pants~	[丹尼爾]\n才沒有～是你～尿褲子～
+say	[Fabio]\nAnyway, so yeah, anyway that's how the rumor of the ghost in the museum started.	[法比奧]\n總之，對啦，博物館有鬼的傳聞就是這樣開始的。
+say	[Daniel]\nLiar, there's no such thing as ghosts~	[丹尼爾]\n騙人，世界上才沒有鬼～
+menu	So was it a ghost?	所以真的是鬼嗎？
+say	[Fabio]\nHow should I know?\nNo one could say they saw one and no one wanted to get in trouble from the teachers.	[法比奧]\n我怎麼會知道？\n沒人敢說自己看到了，也沒人想被老師罵。
+say	[Pedro]\nI heard if you say special magic words that the ghost will come out.	[費迪南多]\n我聽說只要唸出特別的咒語，鬼就會出來。
+say	[Daniel]\nQuit butting into our conversation Pedro.	[丹尼爾]\n費迪南多，不要插嘴我們的對話啦。
+say	[Fabio]\nYah, what are you talking about, Pedro?\nSo did you see the ghost?	[法比奧]\n對啊，你在說什麼啊，費迪南多？\n那你有看到鬼嗎？
+say	[Pedro]\nN... no. I'm scared of ghosts.\nBut my friends said they saw one and they're not liars.	[費迪南多]\n沒……沒有，我怕鬼。\n可是我朋友說他們看到了，而且他們不會說謊。
+menu	Did anyone tell you the magic words?	有人告訴你咒語是什麼嗎？
+say	[Pedro]\nI heard it in a kind of song.\nthe special magic words are...	[費迪南多]\n我是在一首像歌的東西裡聽到的。\n特別的咒語是……
+say	[Pedro]\n'^3131FFMother the door won't open!^000000'\n'^FF0000Turn the key as many times as there are colors in the rainbow.^000000'\n'^3131FFMother the water is flooding!^000000'\n'^FF0000If the moon disappears 3 times, don't worry.^000000'\n'^3131FFMother the drought has started!^000000'\n'^FF0000Don't worry, the waterfall will help it.^000000'\n'^3131FFMother where are my friends?^000000'\n'^FF0000Your 7 friends are sleeping. now it's time to wake them.^000000'\n'^3131FFWhere are you mom?^000000'	[費迪南多]\n「^3131FF媽媽，門打不開！^000000」\n「^FF0000彩虹有幾種顏色，鑰匙就轉幾次。^000000」\n「^3131FF媽媽，大水淹過來了！^000000」\n「^FF0000月亮消失3次就不用擔心。^000000」\n「^3131FF媽媽，乾旱開始了！^000000」\n「^FF0000別擔心，瀑布會幫忙的。^000000」\n「^3131FF媽媽，我的朋友們在哪裡？^000000」\n「^FF0000你的7個朋友在睡覺，現在該叫醒他們了。^000000」\n「^3131FF媽媽，妳在哪裡？^000000」
+say	[Mariana]\nUmm it seems like a riddle.	[瑪莉亞娜]\n嗯，好像是個謎語。
+menu	Wanna help me find this ghost?	要不要幫我一起找這個鬼？
+say	[Pedro]\nYou're on your own pal~.	[費迪南多]\n你自己去吧，老兄～。
+say	[Mariana]\nI don't like scary things!	[瑪莉亞娜]\n我不喜歡可怕的東西！
+say	[Fabio]\nPfft, I can't believe you're gonna believe that story.	[法比奧]\n噗，真不敢相信你會相信那種故事。
+say	[Daniel]\nI'll do whatever Fabio does, as always!	[丹尼爾]\n法比奧做什麼我就做什麼，一直都是這樣！
+say	[Fabio]\nMaybe you're just scared...	[法比奧]\n你該不會只是害怕吧……
+say	[Pedro]\nDo you wanna hear the magic words again?	[費迪南多]\n要再聽一次咒語嗎？
+say	[Pedro]\nI wonder what I need to do to have a statue made of me?	[費迪南多]\n不知道要怎麼做，才能讓人幫我做一座雕像呢？
+say	[Mariana]\nCan you guys stop talking about the ghosts?\nI've already got goosebumps all over.	[瑪莉亞娜]\n你們可以不要再聊鬼了嗎？\n我已經全身起雞皮疙瘩了。
+say	[Mariana]\nWhy do Fabio and Daniel always bother us?	[瑪莉亞娜]\n為什麼法比奧和丹尼爾老是來煩我們？
+say	[Fabio]\nYou still wasting your time with that ghost story?	[法比奧]\n你還在浪費時間搞那個鬼故事喔？
+say	[Fabio]\nMariana, wanna see something cool?	[法比奧]\n瑪莉亞娜，要不要看個酷東西？
+say	[Mariana]\nkkkkkkkaaaaaacck!! Bugs!! Get 'em away!	[瑪莉亞娜]\n呀啊啊啊啊啊！！蟲！！快拿走！
+say	[Daniel]\nNyah nyah nyah~	[丹尼爾]\n羞羞臉～羞羞臉～
+say	[Daniel]\nKeke Here~ I found more bugs~	[丹尼爾]\n嘻嘻，這裡～我又找到更多蟲了～
+say	- A key is inserted in the locked door.-	- 上鎖的門上插著一把鑰匙。-
+menu	Turn the key.	轉動鑰匙。
+say	You start saying the first line of the magic words.	你開始唸出咒語的第一句。
+say	Seems like you said something wrong.	好像唸錯了什麼。
+say	[Sobbing Voice]\n'^FF0000Turn the key as many times as there are colors in the rainbow.^000000'	[啜泣聲]\n「^FF0000彩虹有幾種顏色，鑰匙就轉幾次。^000000」
+menu	Open the door	開門
+menu	Knock on the door.	敲門。
+menu	Take the key out.	拔出鑰匙。
+say	The door is locked.\nSo nothing happens.	門鎖著。\n所以什麼事也沒發生。
+say	How many times should I try to knock?	要敲幾次門呢？
+say	You knocked on the door {*} times.	你敲了{*}次門。
+say	But, nothing happens.	可是什麼事也沒發生。
+say	How many times should I turn the key?	鑰匙要轉幾次呢？
+say	You turn the key 7 times.	你把鑰匙轉了7次。
+say	Click! Click! Click!\nClick! Click! Click!\nClick...!	喀！喀！喀！\n喀！喀！喀！\n喀……！
+say	[Distant Sound]\n^FF0000kkkkhee- hihihihi!!!^000000\nYou hear water flushing.	[遠方傳來的聲音]\n^FF0000嘻嘻－嘻嘻嘻嘻！！！^000000\n你聽到沖水的聲音。
+say	Faint laughing can be heard off in the direction of the toilet.	馬桶那邊隱約傳來笑聲。
+say	You turned over the key {*} times.	你把鑰匙轉了{*}次。
+say	But nothing doesn't happened.	可是什麼事也沒發生。
+say	How many times should I insert the key into the door?	鑰匙要插進門裡幾次呢？
+say	You inserted the key {*} times.	你把鑰匙插了{*}次。
+say	But nothing happened.	可是什麼事也沒發生。
+say	Mother the door won't open!	媽媽，門打不開！
+say	You do nothing.	你什麼也沒做。
+say	- Looks like an ordinary toilet -	- 看起來是普通的馬桶 -
+menu	Flush the toilet.	沖馬桶。
+menu	Doing nothing.	什麼也不做。
+say	After flushing the toilet, you suddenly feel dizzy and are suddenly swept away somewhere.	沖完馬桶後，你突然一陣頭暈，被捲到了某個地方。
+say	The water in the toilet looks gross.	馬桶裡的水看起來好噁心。
+menu	Use the toilet	使用馬桶
+say	- What was the second line to that spell now? -	- 咒語的第二句是什麼來著？ -
+say	[Sobbing Voice]\n^FF0000If the moon disappears 3 times... don't worry.....^000000	[啜泣聲]\n^FF0000月亮消失3次……就不用擔心……^000000
+menu	Close the lid.	蓋上馬桶蓋。
+say	How many times should I flush?	要沖幾次水呢？
+say	You flush the toilet 3 times.	你沖了3次馬桶。
+say	qwaaaaaaaaa!\nkwaaaaaaaaaa!\nkwaaaaaaaaaaaaaaaaaaa!	嘩啦啦啦啦啦！\n嘩啦啦啦啦啦啦！\n嘩啦啦啦啦啦啦啦啦啦啦！
+say	[Distant Sound]\n^FF0000kkkkhee- hihihihi!!!^000000\nSuddenly the sink sounds like water is flowing freely from it.	[遠方傳來的聲音]\n^FF0000嘻嘻－嘻嘻嘻嘻！！！^000000\n洗手台突然傳來嘩嘩的流水聲。
+say	Faint laughing can be heard off in the direction of the faucet.	水龍頭那邊隱約傳來笑聲。
+say	You flush the toilet {*} times.	你沖了{*}次馬桶。
+say	But nothing happens.	可是什麼事也沒發生。
+say	You close the lid of the toilet.\nNothing seems to be happening.	你蓋上馬桶蓋。\n好像什麼事也沒發生。
+say	Nothing happens.	什麼事也沒發生。
+say	- It seems like an ordinary faucet -	- 看起來是普通的水龍頭 -
+menu	Examine it.	調查看看。
+say	- What was the next line to that spell now? -	- 咒語的下一句是什麼來著？ -
+say	[Sobbing Voice]\n^FF0000Don't worry... the waterfall will help it....^000000	[啜泣聲]\n^FF0000別擔心……瀑布會幫忙的……^000000
+menu	Tap on the faucet.	敲敲水龍頭。
+menu	Turn on the water.	打開水龍頭。
+say	How many times will you tap the faucet?	要敲幾次水龍頭呢？
+say	You tap the faucet {*} times.	你敲了{*}次水龍頭。
+say	How many times should I turn the water on?	水龍頭要開幾次呢？
+say	You turn the faucet on once.	你把水龍頭打開1次。
+say	swwwaaaaaaa-	嘩啦啦啦－
+say	[Distant Sound]\n^FF0000kkkkhee- hihihihi!!!^000000\nYou see the carpet move.	[遠方傳來的聲音]\n^FF0000嘻嘻－嘻嘻嘻嘻！！！^000000\n你看到地毯動了一下。
+say	Faint laughing can be heard off in the direction of the carpet.	地毯那邊隱約傳來笑聲。
+say	You turn the faucet on {*} times.	你把水龍頭開了{*}次。
+say	- A carpet with an intricate pattern on it -	- 一塊有著繁複花紋的地毯 -
+say	[Sobbing Voice]\n^FF0000your 7 friends....are...sleeping... now it...'s time ....to wake them........^000000	[啜泣聲]\n^FF0000你的7個朋友……在……睡覺……現在……該……叫醒他們了……^000000
+menu	Jump on the carpet.	在地毯上跳。
+menu	Lie on the carpet.	躺在地毯上。
+menu	Shake the carpet.	抖動地毯。
+say	How many times should I jump?	要跳幾次呢？
+say	You jump on the carpet {*} times.	你在地毯上跳了{*}次。
+say	How many times should I lie on the carpet?	要在地毯上躺幾次呢？
+say	You lie on the carpet {*} times.	你在地毯上躺了{*}次。
+say	How many times should I shake the carpet?	地毯要抖幾次呢？
+say	You shake the carpet 7 times.	你把地毯抖了7次。
+say	- fly~ fly~ fly~ fly~ fly~ fly~ fly~ -	- 啪～啪～啪～啪～啪～啪～啪～ -
+say	[Distant Sound]\n^FF0000kkkkhee- hihihihi!!!^000000	[遠方傳來的聲音]\n^FF0000嘻嘻－嘻嘻嘻嘻！！！^000000
+say	Faint laughing can be heard off in the direction of the mirror.	鏡子那邊隱約傳來笑聲。
+say	You shake the carpet {*} times.	你把地毯抖了{*}次。
+say	- You can see a clean mirror without any marks or dust -	- 你看到一面乾淨的鏡子，沒有任何痕跡或灰塵 -
+say	[Distant Sound]\n^FF0000kihe! hit! hit! hit! hit!^000000	[遠方傳來的聲音]\n^FF0000嘻嘿！嘿！嘿！嘿！嘿！^000000
+say	[Distant Sound]\n^FF0000kihe! hit! hit! hit! hit!^000000\n^FF0000kihe! hit! hit! hit! hit!^000000	[遠方傳來的聲音]\n^FF0000嘻嘿！嘿！嘿！嘿！嘿！^000000\n^FF0000嘻嘿！嘿！嘿！嘿！嘿！^000000
+say	[Distant Sound]\nBehind you...	[遠方傳來的聲音]\n在你背後……
+say	[{*}]\nThe stories about the ghost are true~!	[{*}]\n鬼的傳聞是真的～！
+say	[Ghost]\n^FF0000my baby....^000000	[幽魂]\n^FF0000我的孩子……^000000
+say	[Ghost]\n^FF0000I can't see.... my eye....^000000\n^FF0000What's going on....?^000000	[幽魂]\n^FF0000我看不見……我的眼睛……^000000\n^FF0000發生什麼事了……？^000000
+say	- You take a deep breath and then look at the Ghost and notice it has an eye patch -	- 你深吸一口氣，看向幽魂，發現它戴著眼罩 -
+say	[Ghost]\n^FF0000My eyes are so tight... can you take this off?^000000	[幽魂]\n^FF0000我的眼睛好緊……可以幫我拿掉這個嗎？^000000
+say	You step carefully towards the ghost.	你小心翼翼地走向幽魂。
+say	His face was covered with dust making strange contortions with it's face.	他的臉上滿是灰塵，五官扭曲成奇怪的模樣。
+say	[Ghost]\n^FF0000Come on help mom.....^000000	[幽魂]\n^FF0000拜託，幫幫媽媽……^000000
+menu	Take the eye bandage off.	拿掉眼罩。
+menu	Run away~.	逃跑～。
+say	[Ghost]\n^FF0000Go away!^000000	[幽魂]\n^FF0000走開！^000000
+say	[Ghost]\n^FF0000Ahh!^000000\nThe Ghost disappeared into the toilet.	[幽魂]\n^FF0000啊！^000000\n幽魂消失在馬桶裡了。
+say	You run away from the ghost.	你從幽魂面前逃走了。
+say	[Curator]\nI'm sorry but this area is under construction right now.	[館長]\n抱歉，這一區目前正在施工。
+say	[Curator]\nWhat can I do for you?	[館長]\n有什麼需要幫忙的嗎？
+menu	I need to use the bathroom.	我需要上廁所。
+say	[Curator]\nSorry we are remodeling inside right now so, it's closed.\nPlease use the other one.	[館長]\n抱歉，裡面正在整修，所以暫停使用。\n請使用別的廁所。
+menu	But I forgot something inside.	可是我有東西忘在裡面了。
+menu	Give up.	放棄。
+say	[Curator]\nThat's tooooo bad.\nBut my manager ordered me to stop anyone from entering this bathroom so, I should follow his orders.	[館長]\n那真是太～～～可惜了。\n不過經理交代我不准任何人進這間廁所，我得聽他的。
+menu	It's such a hot day!	今天真是熱死了！
+say	[Curator]\nIt's always hot in Brasilis but today is ridiculously hot.\nMaybe I need to drink some coconut juice to cool down.	[館長]\n巴西一直都很熱，不過今天熱得太誇張了。\n也許我該喝點椰子汁消消暑。
+say	You give a coconut to the Curator.	你把椰子交給館長。
+say	[Curator]\nOh really can I have it?\nThanks a lot!	[館長]\n喔，真的可以給我嗎？\n太感謝了！
+say	[Curator]\nPay it forward right?\nOk I'll let you through this one time.	[館長]\n好心有好報對吧？\n好，這次就讓你進去。
+say	The curator looks around calmly then opens the door.	館長若無其事地看看四周，然後打開了門。
+say	You give up trying to enter.	你放棄進去了。
+say	[Curator]\nHey thanks for the Coconut earlier it really helped me cool down.	[館長]\n嘿，謝謝你剛才的椰子，真的讓我涼快多了。
+say	[Curator]\nIs it just me? Or is it hotter than it's ever been today!	[館長]\n是只有我這樣覺得嗎？還是今天真的熱到前所未有！
+say	The entrance has been blocked.	入口被封住了。
+say	[Ghost]\nI am a ghost who died while wandering the jungle many years ago.	[幽魂]\n我是很多年前在叢林裡迷路而死的幽魂。
+say	[Ghost]\nI found a pipeline in the jungle and followed the voice of a man to this very spot.	[幽魂]\n我在叢林裡發現一條管線，跟著一個男人的聲音來到了這裡。
+say	[Ghost]\nThat's also where I hurt one of my eyes while walking around in the dark.	[幽魂]\n我也是在黑暗中摸索的時候，傷了一隻眼睛。
+say	[Ghost]\nI wandered these sewers for days until I found the end of this line connected to the toilet in the museum. I shouted forever begging for help but no one answered my calls.	[幽魂]\n我在下水道裡徘徊了好幾天，才發現這條管線的盡頭連到博物館的馬桶。我一直大聲呼救，卻沒有人回應。
+say	[Ghost]\nYou finally answered my call but it's already way too late. Thank you for at least checking. No one else has bothered to this day.	[幽魂]\n你終於回應了我的呼喚，但已經太遲了。至少謝謝你來看看，直到今天都沒有人願意理會。
+say	[Ghost]\nThere are many dangerous creatures at the end of this sewer.\nYou seem brave though. I bet you wouldn't worry about the monsters there anyways.	[幽魂]\n這條下水道的盡頭有很多危險的生物。\n不過你看起來很勇敢，我想你應該不會怕那裡的魔物吧。
+say	[Ghost]\nI guess now I can finally rest in peace.\nThank you friend.	[幽魂]\n我想我終於可以安息了。\n謝謝你，朋友。
+say	You see a rusty pipe. It seems to be linked to somewhere beneath the jungle.	你看到一根生鏽的管子，好像連接到叢林底下的某個地方。
+menu	Examine it	調查看看
+say	You swim through a gap in the pipe and are swept by a sudden rush of water.	你從管子的縫隙游進去，被一股突如其來的水流捲走了。
+say	It might be dangerous, I better not act rashly.	這可能很危險，最好不要輕舉妄動。
+say	[Anori]\nI'm still preparing.\nI don't require your help at this time.\nPlease come back later...	[阿娜麗]\n我還在準備中。\n目前不需要你的幫忙。\n請晚點再來……
+say	[Anori]\nTo block Iara \nseducing the tribes\nwe need a purifying potion...	[阿娜麗]\n為了阻止亞拉\n誘惑部落的人，\n我們需要淨化藥水……
+say	[Anori]\nDid you bring the materials\nto make the purifying potion?	[阿娜麗]\n製作淨化藥水的材料\n帶來了嗎？
+say	[Anori]\nUm... it seems to be okay.\nI'll make you a potion which will\nweaken Iara's power.	[阿娜麗]\n嗯……看起來沒問題。\n我來幫你做一瓶能削弱\n亞拉力量的藥水。
+say	[Anori]\nLet's see grind this...\nand mix in that...\nthen add some magic...	[阿娜麗]\n我看看，把這個磨碎……\n再混進那個……\n然後加點魔法……
+say	[Anori]\nHere, it's completed.\nTake this.\nIt will make Iara stop\ntraining at the cave\nfor a while.	[阿娜麗]\n好了，完成了。\n拿去吧。\n這能讓亞拉暫時\n停止在洞窟裡的修練。
+say	[Anori]\nPlease block the Iara threatening the security of the tribe.	[阿娜麗]\n請阻止威脅部落安全的亞拉。
+say	[Anori]\nYou haven't brought enough materials yet.\nWe cannot make the purification potion with only these.	[阿娜麗]\n你帶來的材料還不夠。\n光靠這些做不出淨化藥水。
+say	[Anori]\nAh... we need a strong adventurer.\nThe tribe is facing a major threat.	[阿娜麗]\n啊……我們需要一位強大的冒險家。\n部落正面臨重大的威脅。
+say	[Anori]\nyou are...\nthe adventurer who came for the\npurification potion...	[阿娜麗]\n你是……\n之前來拿淨化藥水的\n那位冒險家……
+say	[Anori]\nMaybe because of the purification potion...\nAfter that, the Iara stopped seducing tribesmen but the effect didn't last long.	[阿娜麗]\n也許是淨化藥水的關係……\n那之後亞拉就不再誘惑部落的人了，可是效果沒有持續很久。
+say	[Anori]\nCould you get the same\nmaterials as before...\nI need your power.	[阿娜麗]\n可以請你再找一次\n跟上次一樣的材料嗎……\n我需要你的力量。
+menu	Okay, I'll do it.	好，我來吧。
+say	[Anori]\nThis, ah...\nThere is no other way.	[阿娜麗]\n這個嘛，啊……\n也沒有別的辦法了。
+say	[Anori]\nYou are truly brave!\nI, on behalf of the tribe,\noffer you my thanks.	[阿娜麗]\n你真是勇敢！\n我代表部落\n向你致謝。
+say	[Anori]\nMaterials are the same as before.\nIf you just get^ff0000 20 Hearts of Mermaids,\n10 Leopard Claws and\n3 Ancient Lips^000000,\nI will make you a potion that purifies evil spirits\nby using a secret formula handed down to the tribe.	[阿娜麗]\n材料跟上次一樣。\n只要帶來^ff0000 20個人魚之心、\n10個花豹指甲和\n3個人魚嘴巴^000000，\n我就用部落代代相傳的秘方，\n幫你做出能淨化惡靈的藥水。
+say	[Anori]\nThe destiny of the tribe is up to you.\nplease get the materials quickly.\nI will be preparing to make\nthe purification potion right here.	[阿娜麗]\n部落的命運就交給你了。\n請盡快把材料找來。\n我會在這裡準備\n製作淨化藥水。
+say	[Anori]\nThere are some people I haven't seen before around here.\nIt's a good sign...	[阿娜麗]\n這附近出現了一些沒見過的人。\n這是個好兆頭……
+say	[Anori]\nHey you...\nCould you listen to my stories for a moment.\nThere's an emergency in our tribe.	[阿娜麗]\n嘿，你……\n可以聽我說一下嗎？\n我們部落發生了緊急狀況。
+say	[Anori]\nYou are a heartless person...\nYou don't seem the helpful type.\nJust keep on going your way.	[阿娜麗]\n你真是個冷漠的人……\n看來你不是會幫忙的那種人。\n走你自己的路吧。
+say	[Anori]\nThank you, I met a kind person.\nIt's a secret of our tribe that\nyou cannot tell anyone.	[阿娜麗]\n謝謝你，我遇到好心人了。\n這是我們部落的祕密，\n你不能告訴任何人。
+say	[Anori]\nLately young men from\nthe tribe are disappearing.\nOur entire tribe is being threatened.	[阿娜麗]\n最近部落裡的年輕男人\n一個接一個失蹤。\n我們整個部落都受到威脅。
+say	[Anori]\nIt is likely because of a witch called Iara.\nShe is a water nymph seducing the hearts of young tribesmen at a cave behind the waterfall.	[阿娜麗]\n這很可能是一個叫亞拉的魔女搞的鬼。\n她是水精靈，在瀑布後面的洞窟裡誘惑部落年輕男人的心。
+say	[Anori]\nHow can I stop these young tribesmen?\nBut I discovered a way to make a purification potion to reverse the effects of the Iara's spells.	[阿娜麗]\n要怎樣才能阻止這些年輕人呢？\n不過我找到了製作淨化藥水的方法，能解除亞拉的咒語。
+say	[Anori]\nThis potion has been handed down from many generations in our tribe.\nThis purification potion possesses the power to cleanse evil spirits.	[阿娜麗]\n這種藥水是我們部落世世代代流傳下來的。\n淨化藥水擁有淨化惡靈的力量。
+say	[Anori]\nIf you could get the materials\nI will make you\nthe purification potion.\nCould you do that for me?	[阿娜麗]\n如果你能找來材料，\n我就幫你做\n淨化藥水。\n你願意幫我嗎？
+menu	Yes, I can.	好，沒問題。
+say	[Anori]\nHm...\nWell, then.\nIf you change your mind you can come to me again.	[阿娜麗]\n嗯……\n那好吧。\n如果改變主意可以再來找我。
+say	[Anori]\nYou shouldn't talk about\nwhat you heard now to anyone\nIt's kind of embarrassing...	[阿娜麗]\n剛才聽到的事\n不可以告訴任何人。\n說起來有點丟臉……
+say	[Anori]\nOh! You are the savior\nof our tribe indeed.\nOn behalf of the tribe, I offer you my thanks.	[阿娜麗]\n喔！你果然是\n我們部落的救星。\n我代表部落向你致謝。
+say	[Anori]\nWell, what we need is this.\nIt's all you can get from near here.\nNote down well.	[阿娜麗]\n好，我們需要的是這些。\n全都能在這附近找到。\n好好記下來。
+say	[Anori]\n^ff0000 20 Hearts of Mermaids\n10 Leopard Claws\n3 Ancient Lips^000000\nare the only ones that are needed as the materials.	[阿娜麗]\n^ff0000 20個人魚之心\n10個花豹指甲\n3個人魚嘴巴^000000\n需要的材料就只有這些。
+say	[Anori]\nWhen you get those, I will make you a potion that purifies evil spirits using a secret formula handed down to the tribe.	[阿娜麗]\n等你拿到這些，我就用部落代代相傳的秘方，幫你做出能淨化惡靈的藥水。
+say	[Anori]\nThe destiny of the tribe is up to you.\nI hope you move quickly.\nEven at this moment, the village men are being seduced and slipping way...	[阿娜麗]\n部落的命運就交給你了。\n希望你動作快一點。\n就在這一刻，村裡的男人還在被誘惑、一個個離去……
+say	[{*}]\nShould I use a Purification Potion?	[{*}]\n要使用淨化藥水嗎？
+say	[Iara]\nAh...this light is...\nIt's like getting cleansed of evil thoughts\nfrom deep within my heart.	[亞拉]\n啊……這道光是……\n好像把我內心深處的邪念\n都洗淨了。
+say	[Iara]\nAt last I can forget the curse that I placed on myself when I drowned in the water.	[亞拉]\n我終於能忘掉自己溺水時加在身上的詛咒了。
+say	[Iara]\nDo you think I can be born again as a kind water nymph?	[亞拉]\n你覺得我能重生為善良的水精靈嗎？
+say	[Iara]\nAh... Thank you for helping me recover my consciousness for a while.\nBut... I think that the curse has been with me too long.\nGet away from me quickly.	[亞拉]\n啊……謝謝你讓我暫時恢復了意識。\n可是……這個詛咒跟著我太久了。\n快離我遠一點。
+say	[Iara]\nAhhh~...	[亞拉]\n啊啊～……
+say	[Iara]\nThe curse is too strong for me to keep contained.\nLeave now while you are safe.	[亞拉]\n詛咒太強了，我壓制不住。\n趁還安全，快離開吧。
+say	[{*}]\n(I guess I should ignore her.)	[{*}]\n（看來還是別理她好了。）
+say	[Iara]\nAaaaaaaaaaaaaaaaaaaaaah.\nEeeeeeeeeeeeeeeeeeeh.\nOooooooooooooooooh.	[亞拉]\n啊啊啊啊啊啊啊啊啊啊啊。\n咿咿咿咿咿咿咿咿咿咿咿。\n喔喔喔喔喔喔喔喔喔喔喔。
+say	[{*}]\nUgh! What's this strange voice?	[{*}]\n呃！這奇怪的聲音是什麼？
+say	[Native Warrior]\nAh... the face I would never forget even in my dreams.	[原住民戰士]\n啊……那是我連作夢都忘不了的臉。
+say	[Native Warrior]\nWhen will she come out of the waterfall again...?	[原住民戰士]\n她什麼時候才會再從瀑布裡出來呢……？
+say	[{*}]\n(Wh...what's this guy?)	[{*}]\n（這……這傢伙是怎麼回事？）
+say	[{*}]\n(This guy will never\nget over Iara's curse...)	[{*}]\n（這傢伙永遠擺脫不了\n亞拉的詛咒了……）

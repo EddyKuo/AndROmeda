@@ -1,0 +1,51 @@
+# refactor stage C: ro_client --list-modules --check (ctest ro_module_order).
+# docs/ro-client-features/refactor.md §11.
+#
+# order PHASE MODULE...: the phase lists of module_order(). Each one is the
+# call order the code had before stage C (online.cpp handle / handle_unclaimed /
+# update, game_windows.cpp, ui_polish_windows.cpp bag_drop, game_windows.hpp
+# typing, at b693c3e). One difference in writing only: GameWindows::contains
+# asked shop_enchant's cash shop buttons right after partials and its windows
+# after equip_misc; contains is a pure "or", so the module sits once, after
+# equip_misc.
+# bugfix 2 (docs/ro-client-features/bugfix.md §2): contains, mouse_down and
+# wheel are now the reverse of draw (the top window takes the click first);
+# --list-modules fails when one of them (or bag_drop) is not.
+order observe shop_enchant partials social pet_talk fx
+order claim shops_inv ranks fx extras partials social family world_info mail_refine equip_misc shop_enchant window_data companions memorial
+order drain window_data mail_refine shop_enchant companions equip_misc world_info partials extras shops_inv social family pet_talk ranks fx memorial
+order command partials social mail_refine equip_misc shop_enchant world_info graphics memorial
+order key partials shops_inv social mail_refine shop_enchant world_info equip_misc
+order typing mail_refine shop_enchant world_info partials social
+order text_input partials social mail_refine shop_enchant world_info
+order contains memorial partials social shops_inv shop_enchant equip_misc mail_refine graphics world_info
+order mouse_down memorial partials social shops_inv shop_enchant equip_misc mail_refine graphics world_info
+order mouse_up partials shops_inv social mail_refine equip_misc shop_enchant world_info graphics memorial
+order mouse_move partials shops_inv social mail_refine equip_misc shop_enchant world_info graphics memorial
+order wheel memorial partials social shops_inv shop_enchant equip_misc mail_refine graphics world_info
+order bag_drop partials shop_enchant equip_misc mail_refine
+order draw_under partials shop_enchant world_info
+order draw world_info graphics mail_refine equip_misc shop_enchant shops_inv social partials memorial
+
+# shared ID FIRST LATER: two modules register the ID; LATER sees it only when
+# FIRST leaves it (claim order). Anything not listed fails, and so does a
+# module registering an ID Online's handler table takes.
+shared 0x0af7 ranks social             # ZC_ACK_REQNAME_BYGID: ranks takes only the names it asked for
+shared 0x0ae2 world_info shop_enchant  # ZC_UI_OPEN: world_info leaves the types it does not open
+shared 0x0188 mail_refine window_data  # ZC_ACK_ITEMREFINING: falls through to window_data on purpose
+shared 0x02d9 equip_misc companions    # ZC_CONFIG: equip_misc takes types 0 / 1 / 5, companions 2 / 3 (bugfix.md §1, config-types.md)
+
+# finding NAME VALUE: what the ZC_CONFIG check found (refactor.md §11.6,
+# fixed in docs/ro-client-features/bugfix.md §1): type 0 stays with
+# equip_misc, types 2 / 3 reach companions.
+finding zc_config_type0_taken_by equip_misc
+finding zc_config_type0_show_equip on
+finding zc_config_type1_taken_by equip_misc
+finding zc_config_type1_call_flag on
+finding zc_config_type2_taken_by companions
+finding zc_config_type2_reaches_companions yes
+finding zc_config_type2_companions_alone takes
+finding zc_config_type3_taken_by companions
+finding zc_config_type3_reaches_companions yes
+finding zc_config_type5_taken_by equip_misc
+finding zc_config_type5_hide_costumes on

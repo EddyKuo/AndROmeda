@@ -1,0 +1,817 @@
+# source: rathena/npc/other/marriage.txt
+# source: rathena/npc/other/mercenary_rent.txt
+# source: rathena/npc/other/monster_museum.txt
+# source: rathena/npc/other/monster_race.txt
+# source: rathena/npc/other/poring_war.txt
+# source: rathena/npc/other/powernpc.txt
+# source: rathena/npc/other/pvp.txt
+say	[Marry Happy]\nSorry but you can't get married right now.\nThe wedding is only available for subscribed players.\nBut if you have a ^FF0000Marriage Covenant^000000, then you'll be able to get married!	[瑪莉哈比]\n抱歉，你現在還不能結婚。\n婚禮只開放給付費玩家。\n不過，如果你有^FF0000結婚契約書^000000，就可以結婚喔！
+say	[Marry Happy]\nHello~\nMy name is Marry Happy\nand I'm here to provide you\nwith information related to\nmarriage. Now, did you\nhave any questions?	[瑪莉哈比]\n你好～\n我叫瑪莉哈比，\n負責提供結婚相關的資訊。\n請問你有什麼問題嗎？
+menu	I want to get married.	我想結婚。
+menu	I don't need your help!	我不需要你幫忙！
+say	[Marry Happy]\nOh, I'm sorry, but\nadopted characters\naren't allowed to get\nmarried. For now, why\ndon't you enjoy the simple\npleasures of childhood?	[瑪莉哈比]\n喔，很抱歉，被領養的角色不能結婚。\n現在就先好好享受童年單純的快樂吧？
+say	[Marry Happy]\nOh, of course you\ndon't! Little children\ncan't get married-- there\nare too many laws against\nthat~ Aren't you the most\nadorable little thing?	[瑪莉哈比]\n喔，當然不需要囉！\n小朋友是不能結婚的──\n有好多法律禁止呢～\n你怎麼這麼可愛呀？
+say	[Marry Happy]\nMarriage is the beautiful\nunion of two souls that have\nchosen to be together forever,\nto share their joy and lives.\nIs there a special someone\nlike that in your life?	[瑪莉哈比]\n婚姻是兩個靈魂美麗的結合，\n他們選擇永遠在一起，\n分享彼此的喜悅與人生。\n你的生命中有這樣特別的人嗎？
+menu	Ask about Wedding Ceremony	詢問婚禮儀式
+menu	Ask about Procedure	詢問結婚程序
+menu	Apply for Wedding	申請結婚
+menu	We are the Invincible Single Army!	我們是無敵單身軍團！
+say	[Marry Happy]\nWise and benevolent\nKing Tristram III used to\nconduct wedding ceremonies,\nbut he's no longer able to do\nso because of his royal duties\nand freneticly paced schedule.	[瑪莉哈比]\n英明仁慈的特力斯坦三世國王\n以前會親自主持婚禮，\n但因為王室事務繁忙、行程緊湊，\n現在已經沒辦法了。
+say	[Marry Happy]\nBishop Vomars, the bishop\nof love, is now the officiator\nof the marriage ceremony.\nHe is truly a treasure to the\nRune-Midgarts Kingdom.	[瑪莉哈比]\n現在由愛之主教──沃瑪斯主教\n擔任婚禮的證婚人。\n他真的是盧恩-米德加茲王國的瑰寶。
+say	[Marry Happy]\nWhen you marry someone,\nit's for the rest of your life, so think carefully before making or\naccepting a marriage proposal.\nKeep in mind that a man can only\nmarry a woman and vice versa.	[瑪莉哈比]\n跟一個人結婚就是一輩子的事，\n所以求婚或接受求婚前請仔細考慮。\n請記得，男性只能和女性結婚，\n反之亦然。
+say	[Marry Happy]\nIf you're lucky enough to\nfind someone that you really\nwant to spend the rest of your\nlife with, you might want to pop the question. I hope everyone\nfinds their perfect match~	[瑪莉哈比]\n如果你夠幸運，\n找到真心想共度餘生的人，\n或許可以考慮開口求婚。\n希望每個人都能找到完美的另一半～
+say	[Marry Happy]\nThe first part of the\nwedding procedure is to\ncomplete the application.\nOnce the bride and bridegroom\nhave finished applying, they\nmust form a party of two.	[瑪莉哈比]\n結婚程序的第一步是完成申請。\n新娘和新郎都申請完畢後，\n兩人必須組成2人隊伍。
+say	[Marry Happy]\nAfter forming a party of two,\nthe couple must then speak to\nBishop Vomars. The bridegroom\nspeaks first and must tell his\nbride's exact name to the Bishop. Otherwise, the ceremony will stop.	[瑪莉哈比]\n組成2人隊伍後，\n兩人要去找沃瑪斯主教。\n新郎先說話，\n並且要告訴主教新娘的正確名字，\n否則儀式就會中止。
+say	[Marry Happy]\nAfterwards, the bride will\nspeak to the Bishop and tell\nhim the name of her groom.\nIf these names are correctly\ntold to the Bishop, they will\nbe able to exchange rings.	[瑪莉哈比]\n接著，新娘要和主教說話，\n告訴他新郎的名字。\n只要正確說出名字，\n兩人就可以交換戒指了。
+say	[Marry Happy]\nOnce the wedding rings are\nexchanged, the couple is forever bound in matrimony. Of course,\nbefore this point, there are many chances to change your mind, so...	[瑪莉哈比]\n一旦交換了結婚戒指，\n兩人就永遠結為夫妻。\n當然，在那之前\n你們還有很多機會可以反悔……
+say	[Marry Happy]\nIf there are too many\ncouples who want to get\nmarried at one time, please\nform a line and speak to Bishop\nVomars in order since only one couple can be married at a time.	[瑪莉哈比]\n如果同時有太多對想結婚，\n請排隊依序和沃瑪斯主教說話，\n因為一次只能為一對新人舉行婚禮。
+say	[Marry Happy]\nFinally, be sure to tell\nBishop Vomars your partner's\nexact name without wasting too much time. If you take too long,\nthe ceremony will automatically stop and you'll have to try again.	[瑪莉哈比]\n最後，請務必盡快把\n另一半的正確名字告訴沃瑪斯主教。\n如果拖太久，\n儀式會自動中止，你們就得重來。
+say	[Marry Happy]\nBrides need to remember\nthat they only have 3 minutes\nto finish speaking to Bishop\nVomars after their grooms\nhave finished speaking to him.	[瑪莉哈比]\n新娘要記得，\n新郎和沃瑪斯主教說完話後，\n新娘只有3分鐘的時間\n可以和主教把話說完。
+menu	Thanks, that helps a lot!	謝謝，幫了大忙！
+menu	Easiest way to say my partner's name?	另一半的名字怎麼輸入最簡單？
+say	[Marry Happy]\nWell, I'm here to help\nweddings proceed as\nsmoothly as possible.\nIf there was something\nyou didn't understand,\nfeel free to ask me again.	[瑪莉哈比]\n我在這裡就是為了\n讓婚禮盡可能順利進行。\n如果有什麼不懂的地方，\n歡迎再來問我。
+say	[Marry Happy]\nThe easiest way to write\nyour partner's name for the\nbishop is to send a private\nmessage to your partner, and\nthen left-click the name section that is left of the chat prompt.	[瑪莉哈比]\n要把另一半的名字寫給主教，\n最簡單的方法是先傳悄悄話給另一半，\n然後用左鍵點一下\n聊天輸入欄左邊的名字欄位。
+say	[Marry Happy]\nPress the ''Ctrl'' and ''C''\nkeys to copy the name. Then,\nyou can paste the name into\nthe input prompt by pressing\nthe ''Insert'' and ''Shift'' keys. That sounds easy, right?	[瑪莉哈比]\n按「Ctrl」和「C」鍵複製名字，\n然後按「Insert」和「Shift」鍵，\n就能把名字貼到輸入欄裡。\n聽起來很簡單吧？
+say	[Marry Happy]\nAlright, now let's try\nit. Practice giving me the\nname of your partner using\nthe method I just described.	[瑪莉哈比]\n好，現在來試試看吧。\n用我剛才說的方法，\n練習把另一半的名字告訴我。
+say	[Marry Happy]\nAlright, after you've\ndecided to get married,\ncome back to me and\nsubmit your application.\nI'll see you later, adventurer~	[瑪莉哈比]\n好的，等你決定要結婚之後，\n再回來找我提出申請吧。\n冒險家，下次見囉～
+say	[Marry Happy]\n^FF0000Wait!^000000\n^FF0000If your account in not a premium, you must have a Marriage Covenant to get married.^000000\n^FF0000Please check the current state of your account, and the one of your lover, before register for a wedding.^000000	[瑪莉哈比]\n^FF0000等一下！^000000\n^FF0000如果你的帳號不是付費帳號，必須要有結婚契約書才能結婚。^000000\n^FF0000申請婚禮之前，請先確認你和另一半的帳號狀態。^000000
+say	[Marry Happy]\nSo you'd like to get married?\nAs a groom, you need to prepare	[瑪莉哈比]\n你想結婚嗎？\n身為新郎，你需要準備
+say	^3377FF1 Tuxedo^000000 and give me your ^3377FF1 Marriage Covenant^000000.\nBrides have to provide their own Wedding Dresses and pay a fee\nof 1,200,000 zeny or also bring a Marriage Covenant.	^3377FF燕尾服1件^000000，並交給我^3377FF結婚契約書1張^000000。\n新娘則要自備結婚禮服，\n並支付1,200,000 Zeny或同樣帶來結婚契約書。
+say	^3377FF1 Tuxedo^000000 and pay ^3377FF1,300,000 zeny^000000.\nBrides have to provide their own Wedding Dresses and pay a fee\nof 1,200,000 zeny.	^3377FF燕尾服1件^000000，並支付^3377FF1,300,000 Zeny^000000。\n新娘則要自備結婚禮服，\n並支付1,200,000 Zeny的費用。
+say	[Marry Happy]\nSo you'd like to get married?\nAs a bride, you need to prepare	[瑪莉哈比]\n你想結婚嗎？\n身為新娘，你需要準備
+say	^3377FF1 Wedding Dress^000000 and give me your ^3377FFMarriage Covenant^000000.\nGrooms must bring a Tuxedo and pay\n1,300,000 zeny or also bring a Marriage Covenant.	^3377FF結婚禮服1件^000000，並交給我^3377FF結婚契約書^000000。\n新郎則要帶燕尾服，\n並支付1,300,000 Zeny或同樣帶來結婚契約書。
+say	^3377FF1 Wedding Dress^000000 and pay a fee of 1,200,000 zeny. Grooms must\nbring a Tuxedo and pay 1,300,000 zeny to get married.	^3377FF結婚禮服1件^000000，並支付1,200,000 Zeny的費用。\n新郎則要帶燕尾服，並支付1,300,000 Zeny才能結婚。
+say	[Marry Happy]\nBrides and grooms also need\nto have ^3377FF1 Diamond Ring^000000 to be\nexchanged with their partners.\nYou'll need all of these items\nprepared when you submit your\nwedding ceremony application.	[瑪莉哈比]\n新娘和新郎還都需要\n^3377FF鑽石戒指1個^000000，用來和另一半交換。\n提出婚禮申請時，\n這些東西都要準備好喔。
+say	[Marry Happy]\nThe prospective bride and\ngroom must both complete\napplication process before\nthe wedding can take place.\nNow, would you like to\napply for marriage?	[瑪莉哈比]\n準新娘和準新郎都必須完成申請程序，\n婚禮才能舉行。\n那麼，你要申請結婚嗎？
+say	[Marry Happy]\nI'm sorry, but you can't\napply for another marriage!\nI can't allow you to betray\nyour spouse like that, and\nbesides, polygamy isn't\nlegal here in Rune-Midgarts.	[瑪莉哈比]\n很抱歉，你不能再申請一次結婚！\n我不能讓你那樣背叛你的配偶，\n而且，在盧恩-米德加茲\n一夫多妻是不合法的。
+say	[Marry Happy]\nDidn't you already\ncomplete the application?\nHmm, make sure that your\npartner also finished the\napplication process, and\nthen talk to Bishop Vomars.	[瑪莉哈比]\n你不是已經申請完了嗎？\n嗯，請確認你的另一半也完成了申請，\n然後再去找沃瑪斯主教。
+say	[Marry Happy]\nHmm, you need to be\nstrong enough to protect\nthe one that you love before\nyou can consider marriage.\nAfter you grow stronger,\ncome and talk to me again.	[瑪莉哈比]\n嗯，在考慮結婚之前，\n你得先變得夠強，\n才能保護你所愛的人。\n等你變強之後，再來找我吧。
+say	[Marry Happy]\nMm? Did you forget to\nbring the Diamond Ring\nto exchange with your partner\nduring the wedding ceremony?\nLook for it carefully and come\nback after you find it, okay?	[瑪莉哈比]\n嗯？你是不是忘了帶\n婚禮上要和另一半交換的鑽石戒指？\n仔細找找，找到之後再回來，好嗎？
+say	[Marry Happy]\nI'm sorry, but all brides\nmust pay the 1,200,000\nzeny fee or bring a Marriage\nCovenant to proceed with the\nwedding ceremony. Perhaps\nyou could ask your partner\nto help you with the funds?	[瑪莉哈比]\n很抱歉，所有新娘都必須\n支付1,200,000 Zeny的費用\n或帶來結婚契約書，才能舉行婚禮。\n或許你可以請另一半幫忙出錢？
+say	[Marry Happy]\nOh dear, did you forget\nyour Wedding Dress?\nHurry and find it, then\nbring it to me-- you\nabsolutely need it\nfor the wedding!	[瑪莉哈比]\n哎呀，你忘了帶結婚禮服嗎？\n快去找出來，拿來給我──\n婚禮上一定要穿的！
+say	[Marry Happy]\nI'm sorry, but you don't\nhave the 1,300,000 zeny\nor the Marriage Covenant\nthat all grooms must pay\nfor the wedding ceremony.\nDid you misplace your money?	[瑪莉哈比]\n很抱歉，你沒有所有新郎\n都必須支付的1,300,000 Zeny\n或結婚契約書。\n你是不是把錢放錯地方了？
+say	[Marry Happy]\nWhere's your Tuxedo?\nYou absolutely have to\nwear it during the wedding\nceremony! Find it, bring it\nto me, and then we can finally\nbegin the wedding, okay?	[瑪莉哈比]\n你的燕尾服呢？\n婚禮上一定要穿的！\n找到之後拿來給我，\n我們就終於可以開始婚禮了，好嗎？
+say	[Marry Happy]\nWell, it looks like you\nhave everything ready.\nAlthough I'm not sure who\nyour partner is, let me be\nthe first to congratulate you\non your upcoming wedding~	[瑪莉哈比]\n嗯，看來你都準備好了。\n雖然我不知道你的另一半是誰，\n就讓我第一個恭喜你\n即將舉行婚禮吧～
+say	[Marry Happy]\nNow, let's begin the\napplication. Please write\ndown your exact name here.	[瑪莉哈比]\n那麼，我們開始申請吧。\n請在這裡寫下你正確的名字。
+say	[Marry Happy]\nHmmm, you have to write\ndown your name exactly as\nit is displayed. Maybe you\nneed to copy and paste it?\nAnyway, let's try it again.	[瑪莉哈比]\n嗯……你的名字必須寫得\n和顯示出來的一模一樣。\n或許你需要複製貼上？\n總之，我們再試一次吧。
+say	[Marry Happy]\nGreat, it looks like we\nfinished your application.\nRemember that you'll need\nto tell Bishop Vomars your\npartner's exact name when\nyou talk to him later, okay?	[瑪莉哈比]\n太好了，看來你的申請完成了。\n記住，等一下和沃瑪斯主教說話時，\n要告訴他另一半的正確名字，好嗎？
+say	[Marry Happy]\nWhen your partner is\nfinished with the application\nprocess, both of you should\nspeak to the Bishop to begin\nthe wedding ceremony.	[瑪莉哈比]\n等你的另一半也完成申請程序，\n你們兩人就去找主教，\n開始舉行婚禮吧。
+say	[Marry Happy]	[瑪莉哈比]
+say	Since you're the bride,\nyou need to wait for the\ngroom to speak to Bishop\nVomars first. When he's\nfinished, it'll be your turn\nto speak to Bishop Vomars.	因為你是新娘，\n所以要等新郎先和沃瑪斯主教說話。\n等他說完，\n就輪到你和沃瑪斯主教說話了。
+say	Since you're the groom,\nyou need to speak to the\nBishop first. When you're\nfinished, it will be your\nbride's turn to speak to\nBishop Vomars.	因為你是新郎，\n所以你要先和主教說話。\n等你說完，\n就輪到你的新娘和沃瑪斯主教說話了。
+say	[Marry Happy]\nNo...?\nWell, when you're\nready for marriage,\nfeel free to come back to\nme so that you can apply,\nokay? Have a good day~	[瑪莉哈比]\n不要……？\n嗯，等你準備好要結婚了，\n隨時歡迎回來找我申請，好嗎？\n祝你有美好的一天～
+say	[Single Army]\n^CC9933You have to refine\nitems on your own to\nmake great equipment!^000000	[單身軍團]\n^CC9933想要有好裝備，\n就得自己動手精煉道具！^000000
+say	[Single Army]\n^330099It's a waste to\nform parties in\ndungeons! I can\nmake it on my own!^000000	[單身軍團]\n^330099在地城組隊根本是浪費！\n我一個人就搞得定！^000000
+say	[Single Army]\n^666666Hell, I've trained\nall by myself since\nbirth, all the way\nto my job change!^000000	[單身軍團]\n^666666拜託，我從出生開始\n就一路自己練功練到轉職耶！^000000
+say	[Single Army]\n^666600I CHOOSE to spend\nChristmas alone...\nplaying Solitaire and\ndoing crossword puzzles!^000000	[單身軍團]\n^666600聖誕節一個人過\n是我自己的選擇……\n玩接龍、填字謎！^000000
+say	[Single Army]\n^CC9966Women may break my\nspirit, but they'll never\ntake... my FREEDOM!^000000	[單身軍團]\n^CC9966女人或許能擊垮我的心，\n但她們永遠奪不走……我的自由！^000000
+say	[Single Army]\n^669900...We're the free! We're\nthe Invincible Single Army!^000000	[單身軍團]\n^669900……我們是自由的！\n我們是無敵單身軍團！^000000
+say	[Single Army]\n^CC9966Women may break my\n spirit, but they'll never\ntake... my FREEDOM!^000000	[單身軍團]\n^CC9966女人或許能擊垮我的心，\n但她們永遠奪不走……我的自由！^000000
+say	[Vomars]\nGreetings, child.\nAre you lost? Hmmm.\nDo you know where your\nmommy and daddy are?	[沃瑪斯主教]\n你好，孩子。\n你迷路了嗎？嗯……\n你知道爸爸媽媽在哪裡嗎？
+say	[Vomars]\nYoung lovers, please\nremember this moment for\nthe rest of your lives. May your future be blessed with peace\nand joy. May the love you share\ngrow with each passing day.	[沃瑪斯主教]\n年輕的戀人們，\n請一輩子記住這一刻。\n願你們的未來充滿平安與喜樂，\n願你們的愛與日俱增。
+say	[Vomars]\nUntil the end of the\nworld, may you stand\nby the side of the one\nwhom you love, to support\nher and protect her. Now, may\nI know the name of your bride?	[沃瑪斯主教]\n直到世界的盡頭，\n願你都陪伴在所愛之人身旁，\n支持她、保護她。\n現在，可以告訴我你新娘的名字嗎？
+say	[Vomars]\nMr. {*}...\nDo you swear on your life\nthat you will forever cherish\nand care for your bride,\nMiss {*}?	[沃瑪斯主教]\n{*}先生……\n你是否以生命起誓，\n永遠珍惜、照顧你的新娘\n{*}小姐？
+say	[Vomars]\nNow, it is time for\nyour bride to make\nher wedding vows.\nIf she will come forward...	[沃瑪斯主教]\n現在，輪到新娘立下結婚誓言了。\n請新娘上前……
+say	[Vomars]\nI'm sorry, but the groom\nmust speak to me first in\norder to begin the wedding.\nIt's old fashioned protocol,\nbut I'll admit that it does\nkeep things running smoothly.	[沃瑪斯主教]\n很抱歉，必須由新郎先和我說話，\n婚禮才能開始。\n這是老派的規矩，\n但我承認這樣確實能讓一切順利進行。
+say	[Vomars]\nBefore you can be\nmarried, you must\nfirst form a party of\ntwo with your partner.\nThen, we can proceed\nwith the ceremony.	[沃瑪斯主教]\n在結婚之前，\n你必須先和另一半組成2人隊伍。\n這樣我們才能進行儀式。
+say	[Vomars]\nYou must apply for\nmarriage with Happy Marry\nbefore you can get married.\nHappy Marry will let you know\nwhat else you'll need to do\nto prepare for marriage.	[沃瑪斯主教]\n你必須先向瑪莉哈比申請結婚，\n才能舉行婚禮。\n瑪莉哈比會告訴你\n準備結婚還需要做些什麼。
+say	[Vomars]\nMiss {*}...\nDo you swear to stay\ntrue to {*},\nto be by his side, no matter\nwhat the dangers may be?	[沃瑪斯主教]\n{*}小姐……\n你是否發誓永遠忠於{*}，\n不論面臨什麼危險，\n都陪伴在他身旁？
+menu	^FF0000No.^000000	^FF0000不。^000000
+say	[Vomars]\nSo {*}\nisn't the one you\nwant to marry? Hmm.\nI'm truly sorry for this\nmisunderstanding...	[沃瑪斯主教]\n所以{*}\n不是你想嫁的人？嗯。\n對於這場誤會，我真的很抱歉……
+say	[Vomars]\nDo you truly swear\nfidelity and patience?\nWill you marry {*}?	[沃瑪斯主教]\n你是否真心發誓忠誠與忍耐？\n你願意嫁給{*}嗎？
+say	[Vomars]\nBy the power invested\nin me as Royal Bishop of\nthe Rune-Midgarts Kingdom,\nI now pronounce you husband\nand wife. May your future be\nblessed with many great joys.	[沃瑪斯主教]\n憑藉盧恩-米德加茲王國\n王室主教所賦予我的權力，\n我在此宣布你們結為夫妻。\n願你們的未來充滿無盡的喜悅。
+say	[Vomars]\nAnd lastly...\nAlways be happy,\ndear {*}...	[沃瑪斯主教]\n最後……\n要永遠幸福喔，\n親愛的{*}……
+say	[Vomars]\nHm. It seems that\nyour groom left before\nthe ceremony has finished\nPlease try again once he's\nreturned.	[沃瑪斯主教]\n嗯。看來你的新郎在儀式結束前\n就離開了。\n等他回來之後請再試一次。
+say	[Vomars]\nHm. It seems that\nyou've changed your\nmind. Although I feel\nsorry for the groom, you\nmust do what your heart\ntells you is right. Now, run!	[沃瑪斯主教]\n嗯。看來你改變心意了。\n雖然我為新郎感到難過，\n但你必須照自己的心意去做。\n現在，快跑吧！
+say	[Vomars]\nHm? It appears that\nHappy Marry still hasn't\nreceived your marriage\napplication. Please speak\nto her so that we can begin\nthe wedding ceremony.	[沃瑪斯主教]\n嗯？看來瑪莉哈比\n還沒收到你的結婚申請。\n請去找她，\n我們才能開始舉行婚禮。
+say	[Vomars]\nI wish you eternal\nhappiness. No matter\nhow dark the present may\nbe, always stand by your\nloved one's side and look\nto the future with hope.	[沃瑪斯主教]\n願你們永遠幸福。\n不論眼前多麼黑暗，\n都要永遠陪伴在所愛之人身旁，\n懷抱希望看向未來。
+say	[Vomars]\nThe wedding of\nMiss {*} and\nMister {*}\nis currently in progress.\nPlease keep your voice down.	[沃瑪斯主教]\n{*}小姐與\n{*}先生的婚禮\n正在進行中。\n請保持安靜。
+say	[Vomars]\nI'm conducting a wedding\nfor another couple now, so\nplease wait patiently for your\nturn. Thanks for understanding...	[沃瑪斯主教]\n我現在正在為另一對新人舉行婚禮，\n請耐心等候輪到你們。\n謝謝你的體諒……
+say	[Vomars]\nWh-who are you?\nYou must know the\npassword to invoke\nmy awesome powers.	[沃瑪斯主教]\n你、你是誰？\n要喚醒我強大的力量，\n你必須知道密碼。
+say	[Vomars]\nThis is\nno place for\nfooling around.	[沃瑪斯主教]\n這裡不是胡鬧的地方。
+say	[Wedding Switch]\nIs there a problem with\nthe wedding ceremony?\nI can reset the Bishop\nVomars NPC if you like.	[婚禮開關]\n婚禮儀式出了什麼問題嗎？\n需要的話，\n我可以重設沃瑪斯主教NPC。
+menu	No, thanks	不用了，謝謝
+menu	RESET	重設
+say	[Wedding Switch]\nAlright, then.\nHowever, if the\nBishop Vomars\nNPC is stuck, it may\nbe best to reset it.	[婚禮開關]\n好吧。\n不過，如果沃瑪斯主教NPC卡住了，\n最好還是重設一下。
+say	[Wedding Switch]\nThe Bishop Vomars NPC\nhas now been reactivated.\nIt should now be possible\nto proceed with weddings.	[婚禮開關]\n沃瑪斯主教NPC已經重新啟動了。\n現在應該可以繼續舉行婚禮了。
+say	[Bad Ending]\nUh oh...\nYou know I can't\ndo anything for you.	[壞結局]\n哎呀……\n你知道我幫不了你什麼的。
+say	[Bad Ending]\nHmm...\nYou really\nshouldn't be\nin this place...	[壞結局]\n嗯……\n你真的不該出現在這裡……
+say	[Bad Ending]\nGreat, you know the\npassword! Now, did you\nwant me to remove the\nWedding Ring in your\ninventory?	[壞結局]\n很好，你知道密碼！\n那麼，你要我把你物品欄裡的\n結婚戒指拿掉嗎？
+menu	Drop 1 Wedding Ring.	丟掉1個結婚戒指。
+menu	Keep it.	留著。
+say	[Bad Ending]\nIt's done!	[壞結局]\n搞定了！
+say	[Bad Ending]\nI couldn't find\nthe Wedding Ring...\nPlease make sure\nthat it's not equipped.	[壞結局]\n我找不到結婚戒指……\n請確認它沒有被裝備在身上。
+say	[Bad Ending]\nYou sure you want\nto keep that ring?\nAlright, but if it becomes\na problem, you come to me.	[壞結局]\n你確定要留著那枚戒指？\n好吧，不過如果出了問題，再來找我。
+say	[Wedding Again]\nHmm...?\nWhat exactly are\nyou doing here?	[再婚小幫手]\n嗯……？\n你在這裡做什麼？
+say	[Wedding Again]\nAhk!\nAn adventurer\nlike you shouldn't\nbe in this place!	[再婚小幫手]\n啊！\n像你這樣的冒險家\n不該出現在這種地方！
+say	[Wedding Again]\nHmm...\nI can only create\na Wedding Ring if the\ncharacter is married.	[再婚小幫手]\n嗯……\n角色必須是已婚狀態，\n我才能做結婚戒指。
+say	[Wedding Again]\nAh, I see that you\nknow the password.\nAlright, if you somehow\nlost your Wedding Ring,\nI can make you a new one.	[再婚小幫手]\n啊，看來你知道密碼。\n好吧，如果你不小心弄丟了結婚戒指，\n我可以幫你做一個新的。
+menu	Make new Wedding Ring.	製作新的結婚戒指。
+say	[Wedding Again]\nWait, wait...\nYou're wearing your\nWedding Ring. I better\nnot make you another since\nyou don't need more than one.	[再婚小幫手]\n等等，等等……\n你身上正戴著結婚戒指。\n你不需要第二枚，\n我還是別再幫你做了。
+say	[Wedding Again]\nHere you go~\nIt's your brand\nnew Wedding Ring!	[再婚小幫手]\n拿去吧～\n這是你全新的結婚戒指！
+say	[Wedding Again]\nAlright. If you ever\nlose your Wedding Ring,\ncome to me if you happen\nto need a new one, okay?	[再婚小幫手]\n好吧。如果你哪天弄丟了結婚戒指，\n需要新的話就來找我，好嗎？
+menu	Spear	長槍
+menu	Sword	劍
+menu	SPEAR_MERC_GUILD	{keep}
+menu	SWORD_MERC_GUILD	{keep}
+menu	ARCH_MERC_GUILD	{keep}
+say	[Mercenary Manager]\nWelcome to the\n{*} Mercenary Guild.\nWhat can I do for you?	[傭兵公會相關人員]\n歡迎來到{*}傭兵公會。\n有什麼需要幫忙的嗎？
+menu	Hire Mercenary	雇用傭兵
+menu	Mercenary Info	傭兵說明
+menu	10th Grade Mercenaries	10級傭兵
+say	[Mercenary Manager]\nYou want to hire a\n{*} Mercenary?\nWhich Grade were you\ninterested in hiring?	[傭兵公會相關人員]\n你想雇用{*}傭兵嗎？\n你想雇用哪個等級的？
+say	[Mercenary Manager]\nSo you want to hire a {*}\nGrade {*} Mercenary?\nYou need to have attained\nBase Level {*} or higher, and\nmust pay the {*},000 zeny fee.	[傭兵公會相關人員]\n你想雇用{*}傭兵{*}級嗎？\n你的基本等級必須達到{*}以上，\n並且要支付{*},000 Zeny的費用。
+say	[Mercenary Manager]\nOh, really? Well, now\nmight not be a good time\nfor you to consider hiring\na Mercenary, but please feel\nfree to come back if your\nneeds change. Thank you~	[傭兵公會相關人員]\n喔，這樣啊？\n現在或許不是你考慮雇用傭兵的好時機，\n如果需求有變，歡迎再回來。謝謝～
+say	[Mercenary Manager]\nOh... Your Loyalty rating\nwith the {*} Mercenary\nGuild isn't high enough to\nhire this Mercenary. Please\ncome back after you earn\n{*} or more Loyalty with us.	[傭兵公會相關人員]\n喔……你在{*}傭兵公會的忠誠度\n還不夠高，無法雇用這名傭兵。\n請在你的忠誠度達到{*}以上後再來。
+say	[Mercenary Manager]\nI'm sorry, but your Base\nLevel isn't high enough\nto hire this Mercenary.\nPlease come back to me\nonce you reach Base Level {*}.	[傭兵公會相關人員]\n很抱歉，你的基本等級不夠高，\n無法雇用這名傭兵。\n請在基本等級達到{*}後再來找我。
+say	[Mercenary Manager]\nI'm sorry, but you\ndon't have enough zeny\nto hire this Mercenary.\nThe hiring fee is {*},000 zeny.	[傭兵公會相關人員]\n很抱歉，你的Zeny不夠，\n無法雇用這名傭兵。\n雇用費用是{*},000 Zeny。
+say	[Mercenary Manager]\nGreat! Our Mercenaries\nare sincere and devoted\nto protecting their clients.\nSummoned Mercenaries will\noffer their support to you for\n30 minutes. Take care now.	[傭兵公會相關人員]\n太好了！我們的傭兵\n都誠心誠意、全力保護委託人。\n召喚出來的傭兵會協助你30分鐘。\n請多保重。
+say	[Mercenary Manager]\nMercenaries are soldiers\nthat will fight at your side\non the battlefield, but there\nare a few terms and conditions\nyou must fulfill to hire them.	[傭兵公會相關人員]\n傭兵是會在戰場上與你並肩作戰的士兵，\n不過要雇用他們，\n你必須符合幾項條件。
+say	[Mercenary Manager]\nYou must fulfill a level\nrequirement and pay a zeny\nfee to hire a Mercenary.\nHigher grade Mercenaries\nwill also require that you\nbuild a Loyalty rating with us.	[傭兵公會相關人員]\n雇用傭兵必須達到等級要求\n並支付Zeny費用。\n較高等級的傭兵，\n還需要你在我們這裡累積忠誠度。
+say	[Mercenary Manager]\nMercenary contracts can't be\ntransferred to other people,\nand we only allow a 5 Base Level difference between the Mercenary\nand client so you can't hire one much stronger than you.	[傭兵公會相關人員]\n傭兵契約不能轉讓給別人，\n而且傭兵與委託人的基本等級\n最多只能差5級，\n所以你無法雇用比你強太多的傭兵。
+say	[Mercenary Manager]\nWell, you can figure out the\ndetails when you actually form\na contract with one of our\nMercenaries, and receive\nthe Summon Scroll that will\ncall a Mercenary to your side.	[傭兵公會相關人員]\n總之，等你實際和我們的傭兵簽約、\n拿到能把傭兵召喚到身邊的召喚書，\n就會了解詳細情形了。
+say	[Mercenary Manager]\nYou can't give this scroll\nto anyone else, and the\nMercenary will only remain\nwith you for 30 minutes after\nyou summon him. Don't forget\nabout the time limit, okay?	[傭兵公會相關人員]\n這張召喚書不能交給別人，\n而且召喚後傭兵只會陪你30分鐘。\n別忘了時間限制，好嗎？
+say	[Mercenary Manager]\nNo? You didn't need any\nhelp? Well, feel free to\nask me if you have any\nquestions about Mercenaries.	[傭兵公會相關人員]\n不用嗎？你不需要幫忙？\n嗯，如果對傭兵有任何問題，\n隨時都可以問我。
+say	[Mercenary Manager]\n10th Grade Mercenaries are\nthe best we have to offer,\nand we use different criteria\nfor our clients to hire them.\nThere's no zeny fee, but you\nmust have 500 Loyalty.	[傭兵公會相關人員]\n10級傭兵是我們最頂尖的傭兵，\n雇用他們的條件也不一樣。\n不用支付Zeny，\n但你必須有500點忠誠度。
+say	[Mercenary Manager]\nOnce you make a contract\nwith a 10th Grade Mercenary,\nyour Loyalty rating will be\ndecreased by 400. In other\nwords, you pay 400 Loyalty\nto hire a 10th Grade Mercenary.	[傭兵公會相關人員]\n和10級傭兵簽約之後，\n你的忠誠度會減少400點。\n換句話說，\n雇用10級傭兵要付出400點忠誠度。
+say	[Mercenary Manager]\nYou must also be at\nBase Level 90 or higher to\nhire a 10th Grade Mercenary.\nAre you still interested in\nforming this contract?	[傭兵公會相關人員]\n你的基本等級還必須達到90以上，\n才能雇用10級傭兵。\n你還是想簽這份契約嗎？
+say	[Mercenary Manager]\nI understand... It takes\nhard work and sacrifice to\neven reach the point where\nyou can hire a 10th Grade\nMercenary. Have you considered\nhiring a lower grade Mercenary?	[傭兵公會相關人員]\n我了解……光是要達到\n能雇用10級傭兵的程度，\n就需要努力和犧牲。\n要不要考慮雇用等級低一點的傭兵？
+say	[Mercenary Manager]\nI'm sorry, but your\nLoyalty rating is too\nlow to hire a 10th Grade\nMercenary. You must have\n500 or more Loyalty to\nform a contract with one.	[傭兵公會相關人員]\n很抱歉，你的忠誠度太低，\n無法雇用10級傭兵。\n必須有500點以上的忠誠度才能簽約。
+say	[Mercenary Manager]\nI'm sorry, but you must\nbe at Base Level 90 or\nhigher to form a contract\nwith a 10th Grade Mercenary.	[傭兵公會相關人員]\n很抱歉，你的基本等級\n必須達到90以上，\n才能和10級傭兵簽約。
+say	[Mercenary Manager]\nCongratulations! It looks\nlike you're planning in taking\non some very dangerous work\nsince you're hiring a 10th\nGrade Mercenary. I wish you\nthe best of luck with him.	[傭兵公會相關人員]\n恭喜！既然你要雇用10級傭兵，\n看來你打算去做非常危險的工作。\n祝你和他一切順利。
+say	[Mercenary Goods Merchant]\nHello, I sell goods\nthat Mercenaries can\nuse. Is there anything\nin particular that\nyou're looking for?	[傭兵用品商人]\n你好，我賣傭兵可以使用的物品。\n有什麼特別想找的嗎？
+say	[Mercenary Goods Merchant]\neach cost {*} zeny.\nHow many would you like?	每個{*} Zeny。\n你要買幾個？
+say	[Mercenary Goods Merchant]\nYou changed your mind?\nAlright, feel free to come\nback to me whenever you want\nto buy any Mercenary Potions.	[傭兵用品商人]\n你改變主意了？\n好吧，想買傭兵藥水的時候，\n隨時歡迎再來找我。
+say	[Mercenary Goods Merchant]\nI'm sorry, but you\ncan only buy up to\n10,000 of these potions\nat a time. Please enter\na number from 1 to 10,000.	[傭兵用品商人]\n很抱歉，這種藥水\n一次最多只能買10,000個。\n請輸入1到10,000之間的數字。
+say	[Mercenary Goods Merchant]\nI'm sorry, but you don't\nhave enough zeny for this\nmany potions. Well, I'll be\nbe here when you're ready\nto purchase something\nfor your Mercenaries.	[傭兵用品商人]\n很抱歉，你的Zeny\n不夠買這麼多藥水。\n嗯，等你準備好要幫傭兵買東西時，\n我都會在這裡。
+say	[Mercenary Goods Merchant]\nIf I gave you that many\npotions, you wouldn't be\nable to carry them with you.\nPlease come back after\nyou free up some space\nin your Inventory.	[傭兵用品商人]\n如果給你這麼多藥水，\n你會拿不動的。\n請先清出一些物品欄的空間再來。
+say	[Mercenary Goods Merchant]	[傭兵用品商人]
+say	Here's your {*}.	這是你的{*}。
+say	Here you are, this is exactly\n{*}.	來，這是剛好\n{*}。
+say	Thank you, and please come\nagain when you need more\npotions for your Mercenaries.	謝謝，需要更多傭兵藥水時\n請再來光顧。
+say	[Checker]\nPlease input a password.	[檢查員]\n請輸入密碼。
+say	[Checker]	[檢查員]
+say	Error.	錯誤。
+say	Wrong number	數字錯誤
+say	Please select.	請選擇。
+menu	Turn off Mercenary NPC	關閉傭兵NPC
+menu	Turn on Mercenary NPC	開啟傭兵NPC
+say	NPCs are turned off.	NPC已關閉。
+say	NPCs are turned on.	NPC已開啟。
+say	[Cenia]\nWelcome to the Monster Museum.	[賽尼亞]\n歡迎來到魔物博物館。
+menu	Monster Museum?	魔物博物館？
+menu	Tips	小提示
+say	[Cenia]\nThe Monster Museum was founded by\nthe Sages of the Schweicherbil\nMagic Academy after researching\nevery creature dwelling in the\nMidgard continent.	[賽尼亞]\n魔物博物館是由\n斯韋徹比爾魔法學院的賢者們\n研究過米德加爾特大陸上\n所有生物之後所創立的。
+say	[Cenia]\nIn this museum, you can see every\nsingle monster in Midgard,\neven the ones you hardly ever encounter.	[賽尼亞]\n在這座博物館裡，\n你可以看到米德加爾特的每一種魔物，\n連平常幾乎遇不到的也有。
+say	[Cenia]\nThe glass tubes holding monsters\nwas developed with the latest\ntechnology as a part of the\nSchwarz Project. Rest assured,\nyou'll be well protected.	[賽尼亞]\n收容魔物的玻璃管\n是用修瓦茲計畫的最新技術開發的。\n請放心，你會受到妥善的保護。
+say	[Cenia]\nPlease check on the Opaque option\non your option windows by\npressing ALT + O, if you want to\nsee the monsters better.	[賽尼亞]\n如果想把魔物看得更清楚，\n請按ALT + O，\n在設定視窗裡勾選「不透明」選項。
+say	[Cenia]\nFeel free to talk to me anytime.	[賽尼亞]\n有任何事隨時都可以來找我。
+say	 \nScientific name : Deviace\nSize : Medium\nAttribute : Water	 \n學名：狄奧斯\n體型：中型\n屬性：水
+say	Explanation :\nThis monster dwells under the deep\nsea and has a round body with a\nacetabulum on its dorsal side.\nAlthough its sharp teeth are\nintimidating, it has a very mellow\ncharacter.	說明：\n這種魔物棲息在深海底，\n身體圓圓的，背上有吸盤。\n雖然尖銳的牙齒看起來很嚇人，\n但個性其實非常溫和。
+say	Therefore, it never initiates\nattack on an undersea traveler\nunless it's attacked first.\nHowever, once it becomes upset, it\nuses high level magic skills. So\nit's better to be careful with this monster.	因此，除非先遭到攻擊，\n牠絕不會主動攻擊海底的旅人。\n不過，一旦被激怒，\n牠會使用高等級的魔法技能。\n所以面對這種魔物最好還是小心一點。
+say	 \nScientific name : Seal\nSize : Medium\nAttribute : Water	 \n學名：海豹寶寶\n體型：中型\n屬性：水
+say	Explanation :\nWhen you take a look at this\nmonster carefully, you will find\nthat it's not actually a seal but\nan unidentified monster hiding\ninside the seal-like leather\nclothing.	說明：\n仔細觀察這種魔物，\n你會發現牠其實不是海豹，\n而是躲在海豹造型皮衣裡的\n不明魔物。
+say	It is rumored that the monster\nwears this clothing in order\nto protect its sensitive skin\nfrom the weather. The Seal's\nclothing is a very good material\nfor people to produce winter coats.	據說這種魔物穿著這套衣服，\n是為了保護敏感的皮膚不受天候影響。\n海豹寶寶的衣服\n是人們製作冬季大衣的上等材料。
+say	 \nScientific name : Sage Worm\nSize : Small\nAttribute : Neutral	 \n學名：賢者蟲\n體型：小型\n屬性：無
+say	Explanation :\nA strange beast with the head of\nan old scholar and the tail of a\nworm. Although it is physically\nweak, it has the intelligence\nto support its comrades with\nmagic skills.	說明：\n一種長著老學者的頭\n和蟲子尾巴的奇怪生物。\n雖然體能很弱，\n卻有足夠的智慧\n用魔法技能支援同伴。
+say	As its scholarly appearance\nindicates, it's usually seen near books or book shelves.	正如牠學者般的外表，\n通常會出現在書本或書架附近。
+say	 \nScientific name : Penomena\nSize : Medium\nAttribute : Poison	 \n學名：梅納海葵\n體型：中型\n屬性：毒
+say	Explanation :\nThis monster dwells inside the\ndeepest part of caves where there\nis enough moisture to keep it from\ngetting dried up.	說明：\n這種魔物棲息在洞窟最深處，\n那裡有足夠的濕氣讓牠不會乾掉。
+say	Unlike Hydra, a similar looking\ncreature, it can move itself\ntowards its enemy using many\nsmall appendixes on its acetabulum.	和外型相似的海葵不同，\n牠能利用吸盤上許多細小的突起\n移動身體接近敵人。
+say	The long, thin tentacles on the\nbody shoot deadly poison which is\nenough to kill its enemy at once.	身上又細又長的觸手\n會射出致命的毒液，\n足以一擊斃敵。
+say	 \nScientific name : Galapago\nSize : Small\nAttribute : Earth	 \n學名：啤酒企鵝\n體型：小型\n屬性：地
+say	Explanation :\nIt's a kind of bird, but sadly, its body is too heavy to fly.\nIt's very sensitive to sunlight so it carries a water bottle and wears sunglasses all the time.	說明：\n牠是一種鳥，可惜身體太重飛不起來。\n牠對陽光非常敏感，\n所以總是帶著水壺、戴著太陽眼鏡。
+say	Although gluttonous, it will\nalways cooperate to attack\nprey, as well as predators.\nOtherwise, Galapago is a\ngenerally laid back monster.	雖然貪吃，\n但不論是攻擊獵物或對付掠食者，\n牠總是會互相合作。\n除此之外，\n啤酒企鵝大致上是很悠哉的魔物。
+say	 \nScientific name : Raydric\nSize : Large\nAttribute : Shadow	 \n學名：幽靈劍士\n體型：大型\n屬性：暗
+say	Explanation :\nA suit of armor animated by the\nspirit of a castle guard. The\nspirit is bound to this armor by\na powerful curse.	說明：\n一副被城堡衛兵的靈魂附身\n而動起來的盔甲。\n這個靈魂被強大的詛咒束縛在盔甲裡。
+say	Since Raydric used to be a castle\nguard, it possesses fast movements\nand powerful attack strength.	因為幽靈劍士生前是城堡衛兵，\n所以動作迅速，攻擊力強大。
+say	 \n Scientific name : Chepet\n Size : Medium\n Attribute : Fire	 \n 學名：魔靈娃娃\n 體型：中型\n 屬性：火
+say	Explanation :\nAn evil creature hiding in a\npretty doll. It attacks passersby\nby striking matchsticks held in\nthe doll's hand. A very rare\nmonster since it dwells in\nonly a few places.	說明：\n躲在漂亮娃娃裡的邪惡生物。\n牠會用娃娃手上的火柴\n點火攻擊路過的人。\n由於只棲息在少數地方，\n是非常稀有的魔物。
+say	 \n Scientific name : Violy\n Size : Medium\n Attribute : Neutral	 \n 學名：薇歐莉\n 體型：中型\n 屬性：無
+say	Explanation :\nA pretty doll looking creature with beautiful golden hair.\nSince It plays violin all the time with a peaceful look on its face, people don't realize at first that it's a monster.	說明：\n外表像漂亮娃娃的生物，\n有一頭美麗的金髮。\n因為牠總是一臉平靜地拉著小提琴，\n人們一開始都不會發現牠是魔物。
+say	Exercise extreme caution upon encountering a Violy. Otherwise, it will snatch your soul in no time with its charming song.	遇到薇歐莉時務必提高警覺。\n否則，牠會用迷人的歌聲\n瞬間奪走你的靈魂。
+say	 \n Scientific name : Alice \n Size : Medium\n Attribute : Neutral	 \n 學名：愛麗絲女僕\n 體型：中型\n 屬性：無
+say	Explanation :\nAlice is a robot made to assist as\na castle housemaid. They've been\nknown to remain and automatically\ndo their tasks long after the\ncastle has been abandoned.	說明：\n愛麗絲女僕是為了協助城堡家務\n而製造的機器人。\n據說即使城堡荒廢已久，\n她們仍留在原地自動執行工作。
+say	Without any discernable power\nsource, how it moves and operates\nis still a scientific mystery.	她沒有任何可辨識的動力來源，\n究竟如何移動和運作，\n至今仍是科學之謎。
+say	 \n Scientific name : Assulter\n Size : Medium\n Attribute : Wind	 \n 學名：風靈龜\n 體型：中型\n 屬性：風
+say	Explanation :\nUnlike other turtles on Turtle\nIsland, this turtle stands on two\nlegs and attacks passersby with\nthe other two legs, wielding a\nbig shuriken from its back.	說明：\n和烏龜島上的其他烏龜不同，\n這種烏龜用兩條腿站立，\n另外兩條腿揮舞著背上的大手裡劍，\n攻擊路過的人。
+say	Interestingly, it creates a clone\nto do more damage when it\nencounters dangerous enemies.\nIt does very powerful damage using\nits shuriken, but its nail attack\nis more threatening.	有趣的是，\n遇到危險的敵人時，\n牠會製造分身來造成更多傷害。\n牠的手裡劍威力非常強大，\n但牠的爪擊更具威脅。
+say	 \n Scientific name : Wanderer\n Size : Medium\n Attribute : Wind	 \n 學名：邪骸浪人\n 體型：中型\n 屬性：風
+say	Explanation :\nUndead warrior who came back to\nlife through a curse. Considering\nits technical fencing skill, he\nmust have been a very honorable\nwarrior as a living human.	說明：\n藉由詛咒復活的不死戰士。\n從牠高超的劍術來看，\n生前一定是一位非常可敬的戰士。
+say	Wanderer can move amazingly fast\nand can slay enemies with a single\nstroke of its sword.	邪骸浪人移動速度快得驚人，\n揮一劍就能斬殺敵人。
+say	 \n Scientific name : Caterpillar\n Size : Small\n Attribute : Earth	 \n 學名：毛毛蟲\n 體型：小型\n 屬性：地
+say	Explanation :\nAlthough the eyes of this creature\nhave atrophied due to living under\nthe earth, it uses a feeler and\nappendices on its body to sense\nobjects in its dark surroundings.	說明：\n這種生物因為長期生活在地底，\n眼睛已經退化，\n但牠會用觸角和身上的突起，\n感知黑暗環境中的物體。
+say	Caterpillar is rumored to be the\nlarva of Creamy Fear, the advanced\nCreamy.	據說毛毛蟲是\n克瑞米的進化型──克瑞米菲爾的幼蟲。
+say	 \n Scientific name : Thief Bug\n ^FFFFFFScientific name :^000000 (Male)\n Size : Medium\n Attribute : Shadow	 \n 學名：盜蟲\n ^FFFFFF學名：^000000（雄）\n 體型：中型\n 屬性：暗
+say	Explanation :\nAlthough it has a big blue body,\nit's also fast and voracious, just like other Thief Bugs.	說明：\n雖然有著巨大的藍色身體，\n但牠和其他盜蟲一樣，\n動作快又貪吃。
+say	However, it is stronger than other Thief Bugs because it's designated to protect the females and babies from danger.	不過，因為牠負責保護雌蟲和幼蟲免受危險，\n所以比其他盜蟲更強。
+say	 \n Scientific name : Tri Joint\n Size : Small\n Attribute : Earth	 \n 學名：三葉蟲\n 體型：小型\n 屬性：地
+say	Explanation :\nTri Joint is a prehistoric\nmonster that is covered with\na hard shell, and uses a feeler\ninstead of eyes so that it can\nlive in dark places.	說明：\n三葉蟲是史前時代的魔物，\n全身覆蓋堅硬的外殼，\n用觸角代替眼睛，\n所以能生活在黑暗的地方。
+say	Recently, since many Tri Joints have been discovered inside many caves, Sages are very excited to study them to learn more about the evolution of monsters in Midgard.	最近在許多洞窟裡發現了大量三葉蟲，\n賢者們都很興奮地想研究牠們，\n以更加了解米德加爾特魔物的演化。
+say	 \n Scientific name : Arclouz\n Size : Medium\n Attribute : Earth	 \n 學名：捲甲蟲\n 體型：中型\n 屬性：地
+say	Explanation :\nHard shelled monster that coils\nits body to attack its enemy.\nArclouz tend to stay in groups\nand are very aggressive\ncreatures.	說明：\n捲起身體攻擊敵人的硬殼魔物。\n捲甲蟲喜歡成群行動，\n是非常有攻擊性的生物。
+say	They have incredibly fast\nmovement speed, contrary to\ntheir looks, and are often\ncompared to PecoPecos.	和外表相反，\n牠們的移動速度快得驚人，\n常被拿來和大嘴鳥相比。
+say	 \n Scientific name : Dragon Tail\n Size : Medium\n Attribute : Wind	 \n 學名：刺尾蜻蜓\n 體型：中型\n 屬性：風
+say	Explanation :\nAn insect which is considered as\na Libelluidae, or Dragon Fly. It\nuses its strong tail to suck the\nblood out of an enemy, or to put\nthe enemy to sleep by shooting\na sleeping poison.	說明：\n一種被歸類為蜻蜓科的昆蟲。\n牠會用強壯的尾巴吸取敵人的血，\n或射出催眠毒液讓敵人睡著。
+say	 \n Scientific name : Owl Duke\n Size : Large\n Attribute : Neutral 	 \n 學名：鴞裊首領\n 體型：大型\n 屬性：無
+say	Explanation:\nAn owl that wears a count costume.\nIt's very intimidating looking\nwith its dark, yet suave look.\nOwl Duke is not actually an owl,\nbut a devil with very sharp claws\non its big feet.	說明：\n穿著伯爵服裝的貓頭鷹。\n外表陰暗又優雅，看起來非常有威嚇感。\n鴞裊首領其實不是貓頭鷹，\n而是大腳上長著銳利爪子的惡魔。
+say	It's skillful at using many\nlightning magic spells. When\nyou see it attacking an enemy,\nyou can sense the Owl Duke's\naristocratic pompousness.	牠擅長使用許多雷電魔法。\n看牠攻擊敵人的模樣，\n就能感受到鴞裊首領貴族般的傲慢。
+say	 \n Scientific name : Marine Sphere\n Size : Small\n Attribute : Water	 \n 學名：氣泡蟲\n 體型：小型\n 屬性：水
+say	Explanation :\nA strange creature that wanders\nin the deep oceans. It explodes\nwith great power when it's\ntouched, earning it the name\n'The Sea Bomb.'	說明：\n在深海中漂流的奇怪生物。\n一被碰到就會產生強力爆炸，\n因此得到「海中炸彈」的稱號。
+say	If there is a Marine Sphere\ncaught in the explosion of\nanother, a trigger explosion\nwill result, and can lead to\na dangerous chain reaction.	如果有氣泡蟲被另一隻的爆炸波及，\n就會被引爆，\n可能造成危險的連鎖反應。
+say	 \n Scientific name : Mandragora\n Size : Medium\n Attribute : Earth	 \n 學名：曼陀羅魔花\n 體型：中型\n 屬性：地
+say	Explanation :\nAn insectivore that swallows\nanything alive. When it finds\nits prey, it strikes it first\nwith a long tentacle to\nto paralyze it.	說明：\n一種會吞下任何活物的食蟲植物。\n發現獵物時，\n牠會先用長長的觸手攻擊，\n讓獵物麻痺。
+say	Once paralyzed, its prey is\nput in a large tube attached\nto its body where it is slowly\ndigested. Although this tube\nhas a skull mark, Mandragora\ndoes not actually contain any\npoison.	獵物一旦麻痺，\n就會被放進牠身上的大管子裡，\n慢慢消化。\n雖然這根管子上有骷髏標誌，\n但曼陀羅魔花其實並沒有毒。
+say	This digestive tube\napparatus also has a very unique,\nbut disgusting smell that is far\nfrom useful in attracting prey.	這個消化管還會散發一種非常獨特、\n卻令人作噁的氣味，\n根本無法拿來引誘獵物。
+say	 \n Scientific name : Geographer\n Size : Medium\n Attribute : Earth	 \n 學名：邪惡向日葵\n 體型：中型\n 屬性：地
+say	Explanation :\nAn insectivore that looks like\na sunflower. It uses the petal\nlike tentacles around its\nmouth to attract and snare\nits prey.	說明：\n一種長得像向日葵的食蟲植物。\n牠會用嘴巴周圍花瓣般的觸手\n吸引並捕捉獵物。
+say	Unlike Mandragora, Geographer\ndoes not have a tube to\nstore its prey. So it slowly\neats it's prey, little by little.	和曼陀羅魔花不同，\n邪惡向日葵沒有儲存獵物的管子，\n所以會一點一點慢慢吃掉獵物。
+say	Although Geographer has small\nand short roots, the roots are\ntough and strong enough to\nbear the weight of the upper body.	雖然邪惡向日葵的根又小又短，\n卻堅韌到足以撐起上半身的重量。
+say	The namesake of this monster, a\nhuman geographer that was\npromptly eaten upon discovering\nthis species of beast, will\nnever be forgotten...	這種魔物的英文名稱來自一位地理學家──\n他發現這種野獸後立刻就被吃掉了，\n人們永遠不會忘記他……
+say	 \n Scientific name : Rafflesia\n Size : Small\n Attribute : Earth	 \n 學名：草精\n 體型：小型\n 屬性：地
+say	Explanation :\nA puffy, leafy monster\nthreatened with extinction.\nRafflesia is the rarest\nmonster in Midgard and\nis thus protected by law.	說明：\n一種蓬鬆、長滿葉子的魔物，\n正面臨絕種的威脅。\n草精是米德加爾特最稀有的魔物，\n因此受到法律保護。
+say	Due to this situation, most Sages\nare having a hard time to\nresearch this monster.\nHowever, a few Sages are\ncurrently seeking methods to\ncultivate and save the Rafflesias.	因為這樣，\n大部分賢者都很難研究這種魔物。\n不過，有少數賢者\n正在尋找培育並拯救草精的方法。
+say	 \n Scientific name : Stem Worm\n Size : Medium\n Attribute : Wind	 \n 學名：灰森靈\n 體型：中型\n 屬性：風
+say	Explanation :\nA mutated Worm Tail that has a\nround, brownish grey body with\na small head. It is covered\nwith scales and has a long\nstem-like tail which is used\nas a whip in attacks.	說明：\n森靈的突變種，\n身體圓圓的，呈灰褐色，頭很小。\n全身覆蓋鱗片，\n長長的莖狀尾巴\n在攻擊時會當成鞭子使用。
+say	 \n Scientific name : Blazzer\n Size : Medium\n Attribute : Fire	 \n 學名：火焰妖\n 體型：中型\n 屬性：火
+say	Explanation :\nThis is a fire ball that has been\nseen near volcanic zones.\nBecause of this monster's sudden\nappearance, Sages believe that\nvolcanic activity may occur\nsooner or later near Juno.	說明：\n這是在火山地帶附近出現的火球。\n由於這種魔物突然出現，\n賢者們認為朱諾附近\n遲早可能會有火山活動。
+say	Blazzer blows out noxious gas\nwhich harm passersby. It is\nunknown whether or not these\nare attacks or the Blazzer's\nform of communication.	火焰妖會噴出有害的氣體，\n傷害路過的人。\n目前還不清楚\n這究竟是攻擊，\n還是火焰妖的溝通方式。
+say	 \n Scientific name : Ride Word\n Size : Small\n Attribute : Neutral	 \n 學名：飛行魔書\n 體型：小型\n 屬性：無
+say	Explanation :\nIt's a cursed magic book with\nsharp teeth. It exists to attack any living thing nearby.	說明：\n一本長著利牙、被詛咒的魔法書。\n牠存在的目的就是攻擊附近的所有生物。
+say	 \n Scientific name : Megalodon\n Size : Medium\n Attribute : Undead	 \n 學名：邪骸食人魚\n 體型：中型\n 屬性：不死
+say	Explanation :\nA skeleton fish that was brought\nback to life by a curse. Although\nIt looks very threatening, it's\nbenign and will not attack\nundersea travellers outright.	說明：\n一條因詛咒而復活的骨頭魚。\n雖然看起來很有威脅性，\n但牠其實很溫和，\n不會主動攻擊海底的旅人。
+say	 \n Scientific name : Sleeper\n Size : Medium\n Attribute : Earth	 \n 學名：沙妖\n 體型：中型\n 屬性：地
+say	Explanation :\nUnidentified sand creature.\nUsually it stays under the earth,\nbut when travellers step on the\nsand, it may abruptly\nappear to attack them.	說明：\n身分不明的沙地生物。\n平常待在地底下，\n但旅人踩到沙子時，\n牠可能會突然冒出來攻擊。
+say	It's smaller than Sandman and can\ncause indirect attacks by causing a sand storm.	牠比泥人小，\n能掀起沙塵暴進行間接攻擊。
+say	 \n Scientific name : Ancient Mummy\n Size : Medium\n Attribute : Undead	 \n 學名：狂暴木乃伊\n 體型：中型\n 屬性：不死
+say	Explanation :\nA mummy cursed with eternal life.\nAlthough wrapped in decaying\nbandages, Ancient Mummy also\nwears a splendid hair ornament\nadorned with a snake.	說明：\n被詛咒永生不死的木乃伊。\n雖然身上纏著腐爛的繃帶，\n狂暴木乃伊頭上\n卻戴著有蛇裝飾的華麗髮飾。
+say	This kind of head ornament\nindicates that the Ancient\nMummy was a person of high rank\nwhile he was still alive.	這種頭飾表示\n狂暴木乃伊生前是地位崇高的人。
+say	Since Ancient Mummy has\nbeen wandering the underworld\nfor a long time, it does not have\nany consciousness and will\nattack any living thing nearby.	因為狂暴木乃伊\n已經在冥界徘徊了很久，\n牠沒有任何意識，\n會攻擊附近的所有生物。
+say	 \n Scientific name : Incubus\n Size : Medium\n Attribute : Shadow	 \n 學名：惡魔侍者\n 體型：中型\n 屬性：暗
+say	Explanation :\nThis demon attracts humans\nwith its stunningly beautiful\nappearance. When it poses as a\nmale human, we call it Incubus.\nAs a female, we call it Succubus.	說明：\n這種惡魔會用美得驚人的外表引誘人類。\n當牠化身為男性時，\n我們稱牠為惡魔侍者；\n化身為女性時，則稱為惡魔女僕。
+say	This devil targets people with\nmental vulnerabilities so that\nit can eventually take them to hell.	這種惡魔會鎖定心靈脆弱的人，\n最終把他們帶往地獄。
+say	 \n Scientific name : Succubus\n Size : Medium\n Attribute : Shadow	 \n 學名：惡魔女僕\n 體型：中型\n 屬性：暗
+say	Explanation :\nThis demon attracts humans\nwith its stunningly beautiful\nappearance. When it poses as a\nfemale human, we call it Succubus.\nAs a male, we call it Incubus.	說明：\n這種惡魔會用美得驚人的外表引誘人類。\n當牠化身為女性時，\n我們稱牠為惡魔女僕；\n化身為男性時，則稱為惡魔侍者。
+say	[Ticket Helper]\nWelcome to the\nMonster Race Arena.\nIf you'd like to participate\nin the ^3131FFSingle Monster Race^000000,\nthen please select 1 out of\nthe 6 monsters from the list.	[票券服務員]\n歡迎來到魔物賽跑場。\n如果想參加^3131FF單場魔物賽跑^000000，\n請從清單中的6隻魔物裡選1隻。
+say	[Ticket Helper]\nWait, wait...\nI can't give you\nanything right now.\nYou're carrying way\ntoo many things...	[票券服務員]\n等等，等等……\n我現在沒辦法給你任何東西。\n你身上帶的東西太多了……
+menu	Monster Status	魔物狀態
+menu	Monster 1	魔物1
+menu	Monster 2	魔物2
+menu	Monster 3	魔物3
+menu	Monster 4	魔物4
+menu	Monster 5	魔物5
+menu	Monster 6	魔物6
+say	Monster {*} [^CC6600Luck^000000: {*}] [^EE0000HP^000000: {*}]	魔物{*} [^CC6600幸運^000000：{*}] [^EE0000HP^000000：{*}]
+say	[Ticket Helper]\nYou have selected\nMonster ^FF0000{*}^000000 for the\nSingle Monster Race.\nThe start of the race\nwill be announced soon,\nso please wait. Thank you.	[票券服務員]\n你在單場魔物賽跑中\n選擇了魔物^FF0000{*}^000000。\n比賽即將宣布開始，\n請稍候。謝謝。
+say	[Ticket Helper]\nYou've chosen Monster {*}?\nAlright then, please wait\nuntil the start of the race is\nannounced. If the monster you\npicked wins, then please use this ticket to redeem your prize.	[票券服務員]\n你選了魔物{*}？\n好的，請等候比賽開始的宣布。\n如果你選的魔物贏了，\n請用這張票券兌換獎品。
+say	[Ticket Helper]\nI'm sorry, but a Monster\nRace is now in progress.\nIf you'd like to participate, then please wait for the next race.	[票券服務員]\n很抱歉，魔物競賽正在進行中。\n如果想參加，請等下一場比賽。
+say	[Medal Distributor]\nI'm sorry, but I can't\nreward you with any medals\nuntil you make more space\navailable in your Inventory.	[獎牌發放員]\n很抱歉，\n在你清出物品欄空間之前，\n我沒辦法發獎牌給你。
+say	[Medal Distributor]\nHello there~\nIf you've wagered on the\nwinning monster in a recent\nrace, then you can exchange\nyour game ticket here for\nsome Prize Medals.	[獎牌發放員]\n你好～\n如果你在剛才的比賽中押中了獲勝的魔物，\n可以在這裡用比賽票券\n兌換神奇的獎牌。
+say	[Medal Distributor]\nPlease remember that you can\nonly exchange winning Game\nTickets for Prize Medals right\nafter the race finishes. Prize\nMedals may be given to Wayne\nin Hugel in exchange for items.	[獎牌發放員]\n請記得，獲勝的比賽票券\n只能在比賽結束後立刻\n兌換神奇的獎牌。\n神奇的獎牌可以交給毀葛的偉吟\n換取道具。
+say	[Medal Distributor]\nOh, congratulations, you\nhave a winning ticket for\na Single Monster Race! So \nwould you like to exchange your\nRacing Ticket for Prize Medals?	[獎牌發放員]\n喔，恭喜，\n你有一張單場魔物賽跑的中獎票券！\n要把你的比賽票券\n換成神奇的獎牌嗎？
+say	[Medal Distributor]\nUm, are you sure? You \ncan only exchange a winning\nRacing Ticket for Prize Medals\nfor a short time after the race. If you made a mistake, you\nshould ask me again quickly.	[獎牌發放員]\n呃，你確定嗎？\n中獎的比賽票券\n只能在比賽後短時間內兌換神奇的獎牌。\n如果是按錯了，要趕快再來問我喔。
+say	[Medal Distributor]\nLet me see your ticket...\nOh! Congratulations, you\nwon! May I have your name?	[獎牌發放員]\n讓我看看你的票券……\n喔！恭喜，你贏了！\n請問你的名字是？
+say	[Medal Distributor]\nAh, {*}.\nYou can exchange this\nticket for a Prize Medal by\nentering your ticket exchange\nnumber now. Your ticket\nexchange number is ^FF0000{*}^000000.	[獎牌發放員]\n啊，{*}。\n現在輸入你的票券兌換號碼，\n就可以用這張票券兌換神奇的獎牌。\n你的票券兌換號碼是^FF0000{*}^000000。
+say	[Medal Distributor]\nOh? You don't want\nto exchange your\nwinning ticket?	[獎牌發放員]\n咦？你不想兌換\n你的中獎票券嗎？
+say	[Medal Distributor]\nThank you! You entered\nthe correct number...\nEverything seems to\nbe in order. Alright!	[獎牌發放員]\n謝謝！你輸入的號碼正確……\n一切看起來都沒問題。好了！
+say	[Medal Distributor]\nNow please accept your\nPrize Medals! You can\nexchange these with\nWayne in Hugel for some\ninteresting items. Thank you~	[獎牌發放員]\n請收下你的神奇的獎牌！\n你可以拿去毀葛找偉吟\n換一些有趣的道具。謝謝～
+say	[Medal Distributor]\nI'm sorry, but it seems\nthat you entered the\nincorrect ticket number.\nWould you mind coming\nback again in a while?	[獎牌發放員]\n很抱歉，\n你輸入的票券號碼好像不對。\n可以請你過一會兒再來嗎？
+say	[Medal Distributor]\nWhat's this...?\nI think there's a problem...\nDid you enter your name\nincorrectly? Please check\nyour name, and then try again.	[獎牌發放員]\n這是怎麼回事……？\n好像出了點問題……\n你是不是把名字輸入錯了？\n請確認你的名字後再試一次。
+say	[Medal Distributor]\nYou may not have wagered\non the winning monster in\nthe last race, but I hope that\nyou get lucky next time~	[獎牌發放員]\n雖然你上一場比賽\n沒有押中獲勝的魔物，\n但希望你下次好運～
+say	[Exit Guide]\nIf you have a winning Racing\nTicket, please make sure that\nyou redeem it for Prize Medals\nnow. All Racing Tickets become\nvoid once the next race begins.	[出口嚮導]\n如果你有中獎的比賽票券，\n請務必現在兌換成神奇的獎牌。\n下一場比賽開始後，\n所有比賽票券都會失效。
+say	[Exit Guide]\nIf you wish to leave\nthe arena, then I can guide\nyou outside. Would you like\nto leave the arena right now?	[出口嚮導]\n如果你想離開競賽場，\n我可以帶你出去。\n你現在要離開競賽場嗎？
+say	[Exit Guide]\nAlright, then.\nJust let me know\nwhenever you're\nready to leave.	[出口嚮導]\n好的。\n準備好要離開時隨時告訴我。
+say	[Exit Guide]\nThank you for\nyour patronage, and\nI hope that you come\nvisit us again soon~	[出口嚮導]\n感謝您的光臨，\n希望您很快再來玩～
+say	[Exit Guide]\nIn accordance with our\npolicies, I must take your\nRacing Ticket before you leave.\nThank you for your patronage,\nand I hope you enjoy your time\nhere in the Monster Race Arena.	[出口嚮導]\n依照我們的規定，\n離開前我必須收回你的比賽票券。\n感謝您的光臨，\n希望您在魔物賽跑場玩得愉快。
+say	[Eckar Ellebird]\nWelcome to the biggest\nattraction in Hugel, the\nMonster Race Arena.\nHow may I help you today?	[愛卡樂 伊樂伯特]\n歡迎來到毀葛最大的景點──\n魔物賽跑場。\n今天有什麼能為您服務的嗎？
+menu	Monster Race Info	魔物賽跑說明
+menu	Enter Monster Race	參加魔物賽跑
+say	[Eckar Ellebird]\nMonster Races originated from\nsimple children's games in which\nCute Pets would race against each other. This grew into an adult\npastime that is so popular, we've built a racing arena in Hugel.	[愛卡樂 伊樂伯特]\n魔物賽跑起源於小孩子的簡單遊戲，\n讓可愛的寵物互相賽跑。\n後來變成大人的消遣，\n而且大受歡迎，\n所以我們在毀葛蓋了一座競賽場。
+say	[Eckar Ellebird]\nOur Monster Race Arena hosts\ntwo types of monster races. First, we have the Single Monster Race,\nin which those that wagered on the 1st place monster are rewarded.	[愛卡樂 伊樂伯特]\n我們的魔物賽跑場\n舉辦兩種魔物賽跑。\n首先是單場魔物賽跑，\n押中第1名魔物的人就能得到獎勵。
+say	[Eckar Ellebird]\nThen, we have the Dual Monster\nRace in which the house odds and rewards are greater than in Single\nMonster Races: you must wager on 2 monsters, and they must place in\n1st and 2nd for you to win.	[愛卡樂 伊樂伯特]\n接著是雙場魔物賽跑，\n賠率和獎勵都比單場魔物賽跑高：\n你必須押2隻魔物，\n而且牠們要拿下第1名和第2名\n你才算贏。
+say	[Eckar Ellebird]\nAlthough a small entrance\nfee is required, we only use\nthe money to give rewards to\nparticipants and maintain this\narena. Therefore, we're not\nprofiting from this enterprise.	[愛卡樂 伊樂伯特]\n雖然要收一點入場費，\n但這些錢只用來發獎勵給參加者\n和維護競賽場。\n所以，我們並沒有從中獲利。
+say	[Eckar Ellebird]\nAlso, we prohibit others\nfrom making personal bets\nand wagers, using items and\nzeny, based on the outcomes\nof these races. That kind of\ngambling is illegal here...	[愛卡樂 伊樂伯特]\n另外，我們禁止任何人\n根據比賽結果\n私下用道具或Zeny打賭下注。\n那種賭博在這裡是違法的……
+say	[Eckar Ellebird]\nOnce you enter the Race Arena, you will receive a Racing Ticket.\nKeep in mind that winning Racing Tickets can only be exchanged for\nPrize Medals during a 5 minute window after the end of the race.	[愛卡樂 伊樂伯特]\n進入競賽場後，你會拿到一張比賽票券。\n請記住，中獎的比賽票券\n只能在比賽結束後5分鐘內\n兌換神奇的獎牌。
+say	[Eckar Ellebird]\nThe entrance fee for all races\nin the Monster Race Arena is\n2,000 zeny. If you'd like to wager on a Dual Monster Race, then\nplease ask my brother Erenes,\nand he will help you.	[愛卡樂 伊樂伯特]\n魔物賽跑場所有比賽的入場費\n都是2,000 Zeny。\n如果想押雙場魔物賽跑，\n請去找我弟弟伊勒尼思，\n他會幫你。
+say	[Eckar Ellebird]\nOtherwise, I'll help get you\nstarted if you're interested\nin a Single Monster Race.\nWould you like wager on\na Single Monster Race?	[愛卡樂 伊樂伯特]\n如果你對單場魔物賽跑有興趣，\n我可以幫你開始。\n你要押單場魔物賽跑嗎？
+say	[Eckar Ellebird]\nVery well. I hope that\nyou enjoy your time here\nin the Monster Race Arena~	[愛卡樂 伊樂伯特]\n好的。\n希望您在魔物賽跑場玩得愉快～
+say	[Eckar Ellebird]\nOh, wow. You're carrying\nan awful lot of stuff... Yeah,\nyou better put some of it away\nin Kafra Storage or something.	[愛卡樂 伊樂伯特]\n哇喔，你身上帶了好多東西……\n對啊，你最好把一些\n放進卡普拉倉庫之類的地方。
+say	[Eckar Ellebird]\nI'm sorry, but you\ndon't have enough\nmoney to pay the\n2,000 zeny entrance fee. 	[愛卡樂 伊樂伯特]\n很抱歉，\n你的錢不夠付2,000 Zeny的入場費。
+say	[Eckar Ellebird]\nHm? What are you doing\nwith an expired Racing Ticket?\nWell, I better get rid of it for you before it can get mixed up\nwith your new Racing Ticket.	[愛卡樂 伊樂伯特]\n嗯？你拿著過期的比賽票券做什麼？\n嗯，我最好在它跟你的新比賽票券\n搞混之前幫你處理掉。
+say	[Eckar Ellebird]\nAlright, I think you\nshould be all set. I hope\nthat you enjoy the race~\nLet me guide you inside\nthe Monster Race Arena now.	[愛卡樂 伊樂伯特]\n好了，我想你應該都準備好了。\n希望你喜歡這場比賽～\n現在讓我帶你進入魔物賽跑場。
+say	[Eckar Ellebird]\nThanks, I hope that\nyou enjoy this race.\nLet me guide you now\nto the Monster Race Arena.	[愛卡樂 伊樂伯特]\n謝謝，希望你喜歡這場比賽。\n現在讓我帶你到魔物賽跑場。
+say	[Eckar Ellebird]\nWe're still finishing our\npreparations for the next\nSingle Monster Race, so\nwe ask that you please\nwait a little while longer...	[愛卡樂 伊樂伯特]\n下一場單場魔物賽跑\n還在做最後準備，\n請再稍等一下……
+say	[Eckar Ellebird]\nRight now, a Monster Race\nis in progress. It's too late to place a wager, but if you'd like\nto watch, the fee is 500 zeny\nfor spectators. Would you like to enter the Monster Race Arena?	[愛卡樂 伊樂伯特]\n現在有一場魔物賽跑正在進行。\n已經來不及下注了，\n但如果你想觀賽，觀眾費是500 Zeny。\n你要進入魔物賽跑場嗎？
+menu	Enter	進入
+say	[Eckar Ellebird]\nAlright, then. If you'd like\nto wager on a monster\nrace, please wait for the\ncurrent race to finish. I hope\nthat you enjoy your time here\nin the Monster Race Arena~	[愛卡樂 伊樂伯特]\n好的。如果你想押魔物賽跑，\n請等目前這場比賽結束。\n希望您在魔物賽跑場玩得愉快～
+say	[Eckar Ellebird]\nThank you~\nI hope you enjoy\nwatching this race!	[愛卡樂 伊樂伯特]\n謝謝～\n祝你觀賽愉快！
+say	[Eckar Ellebird]\nI'm sorry, but you don't\nhave enough money to pay\nthe 500 zeny spectator fee.	[愛卡樂 伊樂伯特]\n很抱歉，\n你的錢不夠付500 Zeny的觀眾費。
+say	[Eckar Ellebird]\nI'm sorry, but a monster\nrace has just ended, so we're\nhaving the 5 minute period in\nwhich the winners can claim\ntheir Prize Medals. The gate\nwill open soon, so please wait.	[愛卡樂 伊樂伯特]\n很抱歉，一場魔物競賽剛結束，\n現在是讓得獎者領取神奇的獎牌的\n5分鐘時間。\n大門很快就會打開，請稍候。
+say	[Game Guide]\nWelcome to the\nMonster Race Arena.\nHow can I help you?	[遊戲嚮導]\n歡迎來到魔物賽跑場。\n有什麼需要幫忙的嗎？
+menu	Wager Info	下注說明
+menu	Ticket Redemption Info	票券兌換說明
+say	[Game Guide]\nMonster Races originated from\nsimple children's games in which\nCute Pets would race against each other. This grew into an adult\npastime that is so popular, we've built a racing arena in Hugel.	[遊戲嚮導]\n魔物賽跑起源於小孩子的簡單遊戲，\n讓可愛的寵物互相賽跑。\n後來變成大人的消遣，\n而且大受歡迎，\n所以我們在毀葛蓋了一座競賽場。
+say	[Game Guide]\nOur Monster Race Arena hosts\ntwo types of monster races. First, we have the Single Monster Race,\nin which those that wagered on the 1st place monster are rewarded.	[遊戲嚮導]\n我們的魔物賽跑場\n舉辦兩種魔物賽跑。\n首先是單場魔物賽跑，\n押中第1名魔物的人就能得到獎勵。
+say	[Game Guide]\nThen, we have the Dual Monster\nRace in which the house odds and rewards are greater than in Single\nMonster Races: you must wager on 2 monsters, and they must place in\n1st and 2nd for you to win.	[遊戲嚮導]\n接著是雙場魔物賽跑，\n賠率和獎勵都比單場魔物賽跑高：\n你必須押2隻魔物，\n而且牠們要拿下第1名和第2名\n你才算贏。
+say	[Game Guide]\nAlthough a small entrance\nfee is required, we only use\nthe money to give rewards to\nparticipants and maintain this\narena. Therefore, we're not\nprofiting from this enterprise.	[遊戲嚮導]\n雖然要收一點入場費，\n但這些錢只用來發獎勵給參加者\n和維護競賽場。\n所以，我們並沒有從中獲利。
+say	[Game Guide]\nAlso, we prohibit others\nfrom making personal bets\nand wagers, using items and\nzeny, based on the outcomes\nof these races. That kind of\ngambling is illegal here...	[遊戲嚮導]\n另外，我們禁止任何人\n根據比賽結果\n私下用道具或Zeny打賭下注。\n那種賭博在這裡是違法的……
+say	[Game Guide]\nOnce you enter the Race Arena, you will receive a Racing Ticket.\nKeep in mind that winning Racing Tickets can only be exchanged for\nPrize Medals during a 5 minute window after the end of the race.	[遊戲嚮導]\n進入競賽場後，你會拿到一張比賽票券。\n請記住，中獎的比賽票券\n只能在比賽結束後5分鐘內\n兌換神奇的獎牌。
+say	[Game Guide]\nBefore placing a wager, you\nmust get a free Racing Ticket\nfrom the Ticket Helper. There,\nI've marked the Ticket Helper\non your Mini-Map, so you can\nfind him pretty easily.	[遊戲嚮導]\n下注之前，\n你必須先向票券服務員\n領取免費的比賽票券。\n來，我已經在你的小地圖上\n標出票券服務員的位置，\n你應該很容易找到他。
+say	[Game Guide]\nIf you wagered on the winner\nof a Single Monster Race, or\non the 1st or 2nd place winners\nin a Dual Monster Race, then\nyou can exchange your Racing\nTicket for Prize Medals.	[遊戲嚮導]\n如果你押中單場魔物賽跑的冠軍，\n或押中雙場魔物賽跑的第1、2名，\n就可以用比賽票券兌換神奇的獎牌。
+say	[Game Guide]\nHowever, you must exchange\nyour Racing Ticket with the\nMedal Distributor within the\n5 minute window after the end\nof the race. ^FF0000Your ticket becomes^FFFFFF ^FF0000 void after these 5 minutes.^000000	[遊戲嚮導]\n不過，你必須在比賽結束後5分鐘內\n找獎牌發放員兌換比賽票券。\n^FF0000超過這5分鐘，^FFFFFF ^FF0000你的票券就會失效。^000000
+say	[Game Guide]\nWhen this 5 minute window\nelapses, you will be teleported outside, and we will immediately\nbegin preparing for the next race. Make sure that you remember this\ninformation when you wager.	[遊戲嚮導]\n這5分鐘一過，\n你就會被傳送到外面，\n我們會立刻開始準備下一場比賽。\n下注時請務必記住這些資訊。
+say	[Game Guide]\nIf you haven't received\nyour free Racing Ticket,\nthen please visit the Ticket\nHelper. There, I've just marked\nhis location on your Mini-Map.	[遊戲嚮導]\n如果你還沒領取免費的比賽票券，\n請去找票券服務員。\n來，我剛在你的小地圖上\n標出他的位置了。
+say	[Game Guide]\nThank you, and\nI hope you enjoy\nyour time here in the\nMonster Racing Arena.	[遊戲嚮導]\n謝謝，\n希望您在魔物競賽場玩得愉快。
+say	[Eckar Erenes]\nWelcome to the\nMonster Race Arena,\nthe pride and joy of\nthe village of Hugel!\nHow may I help you?	[愛卡樂 伊勒尼思]\n歡迎來到毀葛村的驕傲──\n魔物賽跑場！\n有什麼能為您服務的嗎？
+say	[Eckar Erenes]\nMonster Races originated from\nsimple children's games in which\nCute Pets would race against each other. This grew into an adult\npastime that is so popular, we've built a racing arena in Hugel.	[愛卡樂 伊勒尼思]\n魔物賽跑起源於小孩子的簡單遊戲，\n讓可愛的寵物互相賽跑。\n後來變成大人的消遣，\n而且大受歡迎，\n所以我們在毀葛蓋了一座競賽場。
+say	[Eckar Erenes]\nOur Monster Race Arena hosts\ntwo types of monster races. First, we have the Single Monster Race,\nin which those that wagered on the 1st place monster are rewarded.	[愛卡樂 伊勒尼思]\n我們的魔物賽跑場\n舉辦兩種魔物賽跑。\n首先是單場魔物賽跑，\n押中第1名魔物的人就能得到獎勵。
+say	[Eckar Erenes]\nThen, we have the Dual Monster\nRace in which the house odds and rewards are greater than in Single\nMonster Races: you must wager on 2 monsters, and they must place in\n1st and 2nd for you to win.	[愛卡樂 伊勒尼思]\n接著是雙場魔物賽跑，\n賠率和獎勵都比單場魔物賽跑高：\n你必須押2隻魔物，\n而且牠們要拿下第1名和第2名\n你才算贏。
+say	[Eckar Erenes]\nAlthough a small entrance\nfee is required, we only use\nthe money to give rewards to\nparticipants and maintain this\narena. Therefore, we're not\nprofiting from this enterprise.	[愛卡樂 伊勒尼思]\n雖然要收一點入場費，\n但這些錢只用來發獎勵給參加者\n和維護競賽場。\n所以，我們並沒有從中獲利。
+say	[Eckar Erenes]\nAlso, we prohibit others\nfrom making personal bets\nand wagers, using items and\nzeny, based on the outcomes\nof these races. That kind of\ngambling is illegal here...	[愛卡樂 伊勒尼思]\n另外，我們禁止任何人\n根據比賽結果\n私下用道具或Zeny打賭下注。\n那種賭博在這裡是違法的……
+say	[Eckar Erenes]\nOnce you enter the Race Arena, you will receive a Racing Ticket.\nKeep in mind that winning Racing Tickets can only be exchanged for\nPrize Medals during a 5 minute window after the end of the race.	[愛卡樂 伊勒尼思]\n進入競賽場後，你會拿到一張比賽票券。\n請記住，中獎的比賽票券\n只能在比賽結束後5分鐘內\n兌換神奇的獎牌。
+say	[Eckar Erenes]\nThe entrance fee for all races\nin the Monster Race Arena is\n2,000 zeny. If you'd like to wager on a Single Monster Race,\nthen please ask my brother\nEllebird to help you.	[愛卡樂 伊勒尼思]\n魔物賽跑場所有比賽的入場費\n都是2,000 Zeny。\n如果想押單場魔物賽跑，\n請找我哥哥伊樂伯特幫你。
+say	[Eckar Erenes]\nOtherwise, I'll help get you\nstarted if you're interested\nin a Dual Monster Race.\nWould you like to wager\non a Dual Monster Race?	[愛卡樂 伊勒尼思]\n如果你對雙場魔物賽跑有興趣，\n我可以幫你開始。\n你要押雙場魔物賽跑嗎？
+say	[Eckar Erenes]\nVery well. I hope that\nyou enjoy your time here\nin the Monster Race Arena~	[愛卡樂 伊勒尼思]\n好的。\n希望您在魔物賽跑場玩得愉快～
+say	[Eckar Erenes]\nHmm... You're toting\ntoo many things with you\nright now. You better put\nsome of your stuff away in\nKafra Storage before you can\nwager on any monster races...	[愛卡樂 伊勒尼思]\n嗯……你現在身上帶太多東西了。\n押魔物賽跑之前，\n最好先把一些東西放進卡普拉倉庫……
+say	[Eckar Erenes]\nI'm sorry, but you\ndon't have enough\nmoney to pay the\n2,000 zeny entrance fee. 	[愛卡樂 伊勒尼思]\n很抱歉，\n你的錢不夠付2,000 Zeny的入場費。
+say	[Eckar Erenes]\nHm? What are you doing\nwith an expired Racing Ticket?\nWell, I better get rid of it for you before it can get mixed up\nwith your new Racing Ticket.	[愛卡樂 伊勒尼思]\n嗯？你拿著過期的比賽票券做什麼？\n嗯，我最好在它跟你的新比賽票券\n搞混之前幫你處理掉。
+say	[Eckar Erenes]\nAlright, I think you\nshould be all set. I hope\nthat you enjoy the race~\nLet me guide you inside\nthe Monster Race Arena now.	[愛卡樂 伊勒尼思]\n好了，我想你應該都準備好了。\n希望你喜歡這場比賽～\n現在讓我帶你進入魔物賽跑場。
+say	[Eckar Erenes]\nWe're still finishing our\npreparations for the next\nDouble Monster Race, so\nwe ask that you please\nwait a little while longer...	[愛卡樂 伊勒尼思]\n下一場雙場魔物賽跑\n還在做最後準備，\n請再稍等一下……
+say	[Eckar Erenes]\nThanks, I hope that\nyou enjoy this race.\nLet me guide you now\nto the Monster Race Arena.	[愛卡樂 伊勒尼思]\n謝謝，希望你喜歡這場比賽。\n現在讓我帶你到魔物賽跑場。
+say	[Eckar Erenes]\nRight now, a Monster Race\nis in progress. It's too late to place a wager, but if you'd like\nto watch, the fee is 500 zeny\nfor spectators. Would you like to enter the Monster Race Arena?	[愛卡樂 伊勒尼思]\n現在有一場魔物賽跑正在進行。\n已經來不及下注了，\n但如果你想觀賽，觀眾費是500 Zeny。\n你要進入魔物賽跑場嗎？
+say	[Eckar Erenes]\nAlright, then. If you'd like\nto wager on a monster\nrace, please wait for the\ncurrent race to finish. I hope\nthat you enjoy your time here\nin the Monster Race Arena~	[愛卡樂 伊勒尼思]\n好的。如果你想押魔物賽跑，\n請等目前這場比賽結束。\n希望您在魔物賽跑場玩得愉快～
+say	[Eckar Erenes]\nThank you~\nI hope you enjoy\nwatching this race!	[愛卡樂 伊勒尼思]\n謝謝～\n祝你觀賽愉快！
+say	[Eckar Erenes]\nI'm sorry, but you don't\nhave enough money to pay\nthe 500 zeny spectator fee.	[愛卡樂 伊勒尼思]\n很抱歉，\n你的錢不夠付500 Zeny的觀眾費。
+say	[Eckar Erenes]\nI'm sorry, but a monster\nrace has just ended, so we're\nhaving the 5 minute period in\nwhich the winners can claim\ntheir Prize Medals. The gate\nwill open soon, so please wait.	[愛卡樂 伊勒尼思]\n很抱歉，一場魔物競賽剛結束，\n現在是讓得獎者領取神奇的獎牌的\n5分鐘時間。\n大門很快就會打開，請稍候。
+say	[Ticket Helper]\nWelcome to the\nMonster Race Arena.\nIf you'd like to participate\nin the ^3131FFDouble Monster Race^000000,\nthen please select 1 out of\nthe 6 monsters from the list.	[票券服務員]\n歡迎來到魔物賽跑場。\n如果想參加^3131FF雙場魔物賽跑^000000，\n請從清單中的6隻魔物裡選1隻。
+say	[Ticket Helper]\nHello there!\nInterested in wagering on\nthe Dual Monster Race?\nI'm here to help you if you've\ngot any questions, or if you\nwant to place your wager.	[票券服務員]\n你好！\n想押雙場魔物賽跑嗎？\n如果你有任何問題或想下注，\n我都可以幫你。
+menu	Check Monster Status	查看魔物狀態
+menu	Wager on Race	下注
+menu	Monster Race?	魔物賽跑？
+say	[Ticket Helper]\nAlright, please choose which\ntwo monsters that you think\nwill win 1st and 2nd place.\nIf both your monsters come\nin 1st and 2nd, in any order,\nyou'll win the wager.	[票券服務員]\n好的，請選出你認為\n會拿下第1名和第2名的兩隻魔物。\n只要你選的兩隻魔物\n拿下第1名和第2名，不論順序，\n你就贏了。
+say	[Ticket Helper]\nNow, please tell me\nyour first choice for one\nof the monsters that\nwill win this race.	[票券服務員]\n現在，請告訴我\n你認為會贏得這場比賽的\n第一隻魔物。
+menu	a friendly	友善的
+menu	Poring type monster	波利型魔物
+menu	an adorable	可愛的
+menu	Lunatic type monster	瘋兔型魔物
+menu	a darling	惹人憐愛的
+menu	Savage Babe monster	小野豬魔物
+menu	a gentle baby	溫和的
+menu	Desert Wolf monster	沙漠幼狼魔物
+menu	a small, yet	雖然小，卻很
+menu	demonic, Deviruchi	邪惡的小惡魔
+menu	a naughty	調皮的
+menu	Baphomet Jr. monster	小巴風特魔物
+say	[Ticket Helper]\nYou've chosen\n^0000FFMonster {*}^000000, {*}\n{*}.\nAre you sure you want\nto choose this monster?	[票券服務員]\n你選擇了\n^0000FF魔物{*}^000000，{*}\n{*}。\n確定要選這隻魔物嗎？
+say	[Ticket Helper]\nYou have canceled\nyour wager. Okay,\nI understand. Perhaps\nyou'd feel more comfortable\nchecking the monsters first?	[票券服務員]\n你取消了下注。\n好的，我了解。\n或許先查看一下魔物的狀態\n會讓你比較安心？
+say	[Ticket Helper]\nNow, please make\nyour second choice\nfor the monster that\nyou think will place\n1st or 2nd in this race.	[票券服務員]\n現在，請選出你認為\n會在這場比賽拿下第1名或第2名的\n第二隻魔物。
+say	[Ticket Helper]\nYou've wagered on\n^0000FFMonster {*}^000000 and ^0000FFMonster {*}^000000\nto win this race. Good luck!\nI really hope that the odds\nwork out in your favor~	[票券服務員]\n你押了\n^0000FF魔物{*}^000000和^0000FF魔物{*}^000000\n會贏得這場比賽。祝你好運！\n真心希望好運站在你這邊～
+say	[Ticket Helper]\nI'm very sorry, but a\nmonster race is underway.\nPlease wait, and then place\nyour wager for the next race.	[票券服務員]\n非常抱歉，魔物賽跑正在進行中。\n請稍候，等下一場比賽再下注。
+say	[Ticket Helper]\nMonster Races originated from\nsimple children's games in which\nCute Pets would race against each other. This grew into an adult\npastime that is so popular, we've built a racing arena in Hugel.	[票券服務員]\n魔物賽跑起源於小孩子的簡單遊戲，\n讓可愛的寵物互相賽跑。\n後來變成大人的消遣，\n而且大受歡迎，\n所以我們在毀葛蓋了一座競賽場。
+say	[Ticket Helper]\nOur Monster Race Arena hosts\ntwo types of monster races. First, we have the Single Monster Race,\nin which those that wagered on the 1st place monster are rewarded.	[票券服務員]\n我們的魔物賽跑場\n舉辦兩種魔物賽跑。\n首先是單場魔物賽跑，\n押中第1名魔物的人就能得到獎勵。
+say	[Eclar Ellbird]\nThen, we have the Dual Monster\nRace in which those that wagered on the 1st and 2nd place monsters\nare equally rewarded. The house\nodds and wager rewards are greater in Dual Races than Single Races.	[愛卡樂 伊樂伯特]\n接著是雙場魔物競賽，\n押中第1名和第2名魔物的人\n都能得到同等的獎勵。\n雙場競賽的賠率和獎勵\n都比單場競賽高。
+say	[Ticket Helper]\nAlthough a small entrance\nfee is required, we only use\nthe money to give rewards to\nparticipants and maintain this\narena. Therefore, we're not\nprofiting from this enterprise.	[票券服務員]\n雖然要收一點入場費，\n但這些錢只用來發獎勵給參加者\n和維護競賽場。\n所以，我們並沒有從中獲利。
+say	[Ticket Helper]\nAlso, we prohibit others\nfrom making personal bets\nand wagers, using items and\nzeny, based on the outcomes\nof these races. That kind of\ngambling is illegal here...	[票券服務員]\n另外，我們禁止任何人\n根據比賽結果\n私下用道具或Zeny打賭下注。\n那種賭博在這裡是違法的……
+say	[Ticket Helper]\nOnce you enter the Race Arena, you will receive a Racing Ticket.\nKeep in mind that winning Racing Tickets can only be exchanged for\nPrize Medals during a 5 minute window after the end of the race.	[票券服務員]\n進入競賽場後，你會拿到一張比賽票券。\n請記住，中獎的比賽票券\n只能在比賽結束後5分鐘內\n兌換神奇的獎牌。
+say	[Ticket Helper]\nYou're already here\ninside the Monster Race\nArena, so you may as well\ntry placing a wager. It's\nmore fun than you'd think~	[票券服務員]\n你都已經在魔物賽跑場裡面了，\n不如試著下注看看。\n比你想像的還要好玩喔～
+say	[Ticket Helper]\nYou've wagered on\n^0000FFMonster {*}^000000 and ^0000FFMonster {*}^000000\nfor this Dual Monster Race.	[票券服務員]\n你在這場雙場魔物賽跑中押了\n^0000FF魔物{*}^000000和^0000FF魔物{*}^000000。
+say	[Ticket Helper]\nThe start of the race will be\nannounced through a broadcast.\nYou can refer to your Mini-Map\nto track the monsters' race\npositions. Thank you, and\nhave a good time!	[票券服務員]\n比賽開始時會透過廣播通知。\n你可以參考小地圖\n追蹤魔物在比賽中的位置。\n謝謝，祝你玩得愉快！
+say	[Medal Distributor]\nCongratulations! It's really\ndifficult to guess the winners\nof a Dual Monster Race, so you\nmust be really lucky! Would you\nlike to exchange your winning\nRacing Ticket for Prize Medals?	[獎牌發放員]\n恭喜！雙場魔物賽跑的贏家很難猜中，\n你的運氣一定很好！\n要把你的中獎比賽票券\n換成神奇的獎牌嗎？
+say	[Medal Distributor]\nOkay, everything looks good,\nso here's your Prize Medals~\nIf you want to trade these\nmedals for items, please\nvisit Wayne in Hugel. We hope\nyou enjoyed the Monster Race~	[獎牌發放員]\n好的，一切都沒問題，\n這是你的神奇的獎牌～\n如果想用這些獎牌換道具，\n請去毀葛找偉吟。\n希望你喜歡魔物賽跑～
+say	[Medal Distributor]\nWell, better luck next time...\nAlthough you can't always\nbe lucky, it's always fun to\nwager on the monster races!	[獎牌發放員]\n嗯，祝你下次好運……\n雖然不可能每次都走運，\n但押魔物賽跑總是很好玩的！
+say	[Medal Distributor]\nThanks for visiting the\nMonster Race Arena, and\nI hope you enjoy your time\nhere. I'll see you next time~	[獎牌發放員]\n感謝您光臨魔物賽跑場，\n希望您在這裡玩得愉快。\n下次見～
+menu	poring	{keep}
+menu	lunatic	{keep}
+menu	savagebebe	{keep}
+menu	desertwolf	{keep}
+menu	deviruchi	{keep}
+menu	baphomet	{keep}
+say	[Ei'felle]\nCurses! We need to deliver\nwhat our customers ordered,\nbut we've been making nothing\nbut shipshod products! If we\nonly had that metal, we could\npump up our product quality!	[艾菲爾]\n可惡！我們得把客人訂的貨交出去，\n可是做出來的全是粗製濫造的東西！\n要是有那種金屬，\n我們就能提升產品品質了！
+menu	What metal are you talking about?	你說的是什麼金屬？
+say	[Ei'felle]\nThere's a small village\nat the outskirts of the\nSchwarzwald Republic that\ngives these special medals\nthat are made of this metal\nwhich we desperately need...	[艾菲爾]\n秀發茲發德共和國的郊外\n有個小村子，\n他們會發一種特別的獎牌，\n那種獎牌就是用我們急需的金屬做的……
+say	[Ei'felle]\nWe've sent one of our best\nguildsmen to get some of those\nmedals for us, but he hasn't\nreported back to us quite yet.\nI'm getting pretty anxious...	[艾菲爾]\n我們派了一位最優秀的公會成員\n去幫我們拿那種獎牌，\n可是他到現在都還沒回報。\n我越來越焦急了……
+say	[Ei'felle]\nI mean, we need a whole\nlot of that metal to fill out\nour orders and finish our\nmanufacturing research,\nbut so far, none of us have\nbeen able to get any medals...	[艾菲爾]\n我是說，我們需要一大堆那種金屬\n才能完成訂單和製造研究，\n但到目前為止，\n我們沒有一個人拿到獎牌……
+say	[{*}]\nOh! Are you talking\nabout the medals that\nthey give as rewards in\nthe Monster Race Arena?\nI have some of those.	[{*}]\n喔！你說的是\n魔物賽跑場發的獎牌嗎？\n我有一些耶。
+say	[Ei'felle]\nHuh? Show them to me...\nYes! That's exactly what\nwe need! Would you please\ndonate your medals so that we\ncan finally make some quality\nproducts for our customers?	[艾菲爾]\n咦？給我看看……\n沒錯！這正是我們需要的！\n可以請你捐出你的獎牌，\n讓我們終於能為客人\n做出優質的產品嗎？
+say	[Ei'felle]\nIf you happen to obtain any\nmedals from the Monster\nRace Arena in Hugel, then\nplease bring some of them\nto me. I'll be sure to repay\nyou for your kindness...	[艾菲爾]\n如果你從毀葛的魔物競賽場\n拿到任何獎牌，\n請帶一些來給我。\n我一定會報答你的好意……
+say	[Ei'felle]\nOh, how have you been?\nThank you so much for\ndonating so many medals,\nthey've been helpful in my\nresearch. Still, I need more\nand more of them everyday...	[艾菲爾]\n喔，最近好嗎？\n非常感謝你捐了這麼多獎牌，\n對我的研究很有幫助。\n不過，我每天都需要越來越多……
+say	[Ei'felle]\nThe other Blacksmith\nGuildsmen are doing their\nbest to collect Prize Medals\nin Hugel, but they keep failing\nto win them! If you have any\nmedals, then may I have some?	[艾菲爾]\n其他鐵匠公會的成員\n都在毀葛努力收集神奇的獎牌，\n可是他們一直贏不到！\n如果你有獎牌，可以給我一些嗎？
+say	[Ei'felle]\nGoodness, you're carrying\nso many things with you!\nYou'd better put some of\nit away in Kafra Storage\nbefore you're overwhelmed\nby the bulk of your items!	[艾菲爾]\n天啊，你身上帶了好多東西！\n最好先把一些放進卡普拉倉庫，\n免得被一大堆道具壓垮！
+say	[Ei'felle]\nAh, welcome back! I've finally\nmade a breakthrough in my\nmetal research! Look, I've\ndeveloped this Glittering\nJacket! It's lightweight and\nvery durable, you see?	[艾菲爾]\n啊，歡迎回來！\n我的金屬研究終於有突破了！\n你看，我開發出這件秘衣 惡德！\n很輕，又非常耐用，對吧？
+say	[Ei'felle]\nI wouldn't be able to have\ncompleted this without your\nhelp. Now, would you like to\nreceive this Glittering Jacket\nas my way of repaying you?	[艾菲爾]\n沒有你的幫忙，我不可能完成這件衣服。\n那麼，你願意收下這件秘衣 惡德，\n當作我對你的回報嗎？
+menu	Wait for Further Development	等之後開發新東西
+say	[Ei'felle]\nAh, I see. You'd rather wait\nuntil we develop something\nmore to your liking. In that\ncase, would you please donate\nmore medals to my research?\nWe're always low on them...	[艾菲爾]\n啊，我懂了。\n你想等我們開發出更合你心意的東西。\n既然這樣，\n可以請你再捐一些獎牌給我做研究嗎？\n我們一直都缺獎牌……
+say	[Ei'felle]\nOh, you're back!\nThanks to all the medals\nthat you've donated, I'm now\nable to manufacture a set\nof slotted armor imbued\nwith a property of your choice.	[艾菲爾]\n喔，你回來了！\n多虧你捐的那些獎牌，\n我現在能製作附帶你指定屬性、\n有插槽的鎧甲了。
+say	[Ei'felle]\nIf you'd like, I can repay you\nnow by creating a set of slotted elemental armor for you, or we\ncan wait for you to donate more\nmedals until I can develop\nsomething else for you.	[艾菲爾]\n如果你願意，\n我現在就可以幫你做一套有插槽的屬性鎧甲\n當作回報；\n或者你也可以再捐更多獎牌，\n等我幫你開發出別的東西。
+menu	Accept Armor	收下鎧甲
+menu	Can I have something else?	可以給我別的東西嗎？
+say	[Ei'felle]\nI can manufacture one set of\nslotted Armor imbued with the\nFire, Earth, Wind, or Water\nproperty. Which property would\nyou like your armor to have?	[艾菲爾]\n我可以製作一套有插槽、\n帶有火、地、風或水屬性的鎧甲。\n你想要哪一種屬性的鎧甲？
+say	[Ei'felle]\nSomething else...?\nOh, you must mean\nthe Glittering Jacket that\nI developed earlier. After\nall, I have any other items\nto offer you for now...	[艾菲爾]\n別的東西……？\n喔，你一定是說\n我之前開發的秘衣 惡德吧。\n畢竟，我現在也沒有其他東西\n可以給你了……
+say	[Ei'felle]\nAh, you're back! I've\nextracted all the metal\nfrom the medals you've\ngiven me, and I think I have\nenough to create a Level 4\nWeapon. Isn't that incredible?	[艾菲爾]\n啊，你回來了！\n我把你給我的獎牌裡的金屬全部提煉出來了，\n我想應該夠做一把4級武器。\n很厲害吧？
+say	[Ei'felle]\nIf you like, I can create\none of these weapons for you\nas my way of repaying you for\nyour help. What do you think?	[艾菲爾]\n如果你願意，\n我可以幫你做一把這種武器，\n當作你幫忙的回報。你覺得怎樣？
+menu	Yes, I want a Level 4 Weapon.	好，我要4級武器。
+say	[Ei'felle]\nSomething else?\nOh, alright then, would\nyou like to have a Glittering\nJacket, or a set of slotted\nelemental Armor? Please go\nahead and make your choice~	[艾菲爾]\n別的東西？\n喔，好吧，那你想要秘衣 惡德，\n還是一套有插槽的屬性鎧甲？\n請選吧～
+menu	Glittering Jacket	秘衣 惡德
+menu	Fire Property Armor	火屬性鎧甲
+menu	Earth Property Armor	地屬性鎧甲
+menu	Wind Property Armor	風屬性鎧甲
+menu	Water Property Armor	水屬性鎧甲
+menu	One Handed Sword	單手劍
+menu	Two Handed Sword	雙手劍
+menu	Axe	斧
+menu	Musical Instrument	樂器
+say	[Ei'felle]\nSo you'd like to have a\n{*}? Please choose\nwhich Level 4 Weapon\nthat you want me to create.	[艾菲爾]\n所以你想要{*}？\n請選擇你要我製作哪一把4級武器。
+menu	Sure	好啊
+say	[Ei'felle]\nOh, alright...\nStill, I really need\nthose medals, so if you\nchange your mind, please\ncome back as soon as you can.	[艾菲爾]\n喔，好吧……\n不過我真的很需要那些獎牌，\n如果你改變主意，請盡快回來找我。
+say	[Ei'felle]\nOh, thank you so much!\nI can use the metal in those\nmedals to produce some high\nquality products. Now, how\nshall I repay you for giving me\nsome of your Prize Medals?	[艾菲爾]\n喔，太感謝你了！\n我可以用這些獎牌裡的金屬\n做出一些高品質的產品。\n那麼，你給了我神奇的獎牌，\n我該怎麼回報你呢？
+menu	Base Experience	基本經驗值
+menu	Job Experience	職業經驗值
+menu	No, I'm just glad to help.	不用了，能幫上忙我就很高興了。
+menu	How's your research progressing?	你的研究進行得怎麼樣？
+say	[Ei'felle]\nYou just want to improve\nyourself, huh? Well, I dunno\nif you want to get stronger,\nsmarter, or faster, but I can\ncoach you on some visualization if you like. Now, relax with me~\nphysical development.	[艾菲爾]\n你只是想提升自己啊？\n嗯，我不知道你是想變得更強、\n更聰明還是更快，\n不過如果你願意，\n我可以指導你做些意象訓練。\n來，跟我一起放輕鬆～\n身體的成長。
+say	[Ei'felle]\nFocus... and believe.\nBelieve that you are\nbecoming what you want\nto be! B-believe... with\nall of your freakin' heart!	[艾菲爾]\n專注……然後相信。\n相信你正在變成你想成為的樣子！\n相、相信……用你整顆該死的心去相信！
+say	[Ei'felle]\n*Phew* How's that?\nNow do you see the\npower of hope?	[艾菲爾]\n*呼*怎麼樣？\n現在你看到希望的力量了吧？
+say	[Ei'felle]\nYou want to become more\ncompetent in your job? Um...\nAlright, we can do that. Just\nmeditate with me, and we'll go\ndo some imagery work together.\nI'm real good at this you know.	[艾菲爾]\n你想在你的職業上更有能力？嗯……\n好吧，這也辦得到。\n跟我一起冥想，\n我們一起來做點意象訓練。\n你知道嗎，我很擅長這個的。
+say	[Ei'felle]\nJ-just... visualize\nyourself... being...\nt-totally... awesome!\nYou've gotta see it, and\nyou've gotta feel it in your\nfreakin' heart and mind!	[艾菲爾]\n就、就是……想像\n你自己……變得……\n超、超級……厲害！\n你得看見它，\n還得用你該死的心和腦去感受它！
+say	[Ei'felle]\nYeap, it doesn't matter\nif it's real or imagined...\nYour mind will work on\nwhatever you feed it.\nPlacebos and psychosomatic symptoms-- it all ties together.	[艾菲爾]\n是啊，不管是真的還是想像的都沒差……\n你餵給大腦什麼，它就會照著運作。\n安慰劑效應、身心症狀──\n全都是有關聯的。
+say	[Ei'felle]\nWhat th--?! You sure\nyou don't want anything?\nHm, well, I think it's kind\nof bad karma if I don't give\nyou anything in return, so...\nThink of something. Quick.	[艾菲爾]\n搞什──？！\n你確定什麼都不要？\n嗯，我覺得不回報你點什麼\n好像會有報應，所以……\n快想點什麼吧。快點。
+say	[{*}]\nEr, just use the medals\nto further your manufacturing\nresearch, and then you can\npay me back if your develop\nsomething new. It's, um, like\nan investment in your work!	[{*}]\n呃，就把獎牌拿去推進你的製造研究，\n等你開發出新東西再回報我就好。\n這，呃，就像是投資你的工作嘛！
+say	[Ei'felle]\nYeah... Yeah.\nOkay, I see where\nyou're coming from.\nThat's pretty smart.\nOkay, I'll repay you when\nwe develop something new!	[艾菲爾]\n對……對。\n好，我懂你的意思了。\n真聰明。\n好，等我們開發出新東西，\n我再回報你！
+say	[Ei'felle]\nAnyway, I need as many\nmedals as I can get as\nsoon as I can. How many\nmedals do you think you\ncan give me right now?	[艾菲爾]\n總之，我需要盡快拿到越多獎牌越好。\n你覺得你現在能給我幾個？
+menu	Take them all.	全部拿去吧。
+menu	How about this much?	這些怎麼樣？
+menu	No, I changed my mind.	不了，我改變主意了。
+say	[Ei'felle]\nTh-thank you!\nThank you so much!\nYour help will greatly\nadvance my research,\nand I promise to repay\nyou as soon as I can!	[艾菲爾]\n謝、謝謝你！\n真的太感謝你了！\n你的幫忙會讓我的研究大有進展，\n我保證會盡快回報你！
+say	[Ei'felle]\nAlright, please enter the\nnumber of medals that\nyou're willing to give me.\nPlease don't enter any\nnumber greater than 100.	[艾菲爾]\n好，請輸入\n你願意給我的獎牌數量。\n請不要輸入超過100的數字。
+say	[Ei'felle]\nAw, so you've decided\nto cancel? Well, it's your\nchoice, but I'm still so\ndisappointed. Please come\nback if you change your mind...	[艾菲爾]\n啊，你決定取消了？\n嗯，這是你的選擇，\n但我還是好失望。\n如果你改變主意，請再回來……
+say	[Ei'felle]\nRemember, you can only\nenter a number from 1 to 100.\nIf you want to give me more\nmedals, then perhaps you\nshould just give them all to me~	[艾菲爾]\n記住，你只能輸入1到100之間的數字。\n如果你想給我更多獎牌，\n或許乾脆全部給我就好～
+say	[Ei'felle]\nI'm sorry, but I don't\nthink you have that many\nmedals with you. Make sure\nthat you offer me an amount of\nmedals that you actually have.	[艾菲爾]\n抱歉，我覺得你身上\n沒有那麼多獎牌。\n請確認你給的是你實際擁有的數量。
+say	[Ei'felle]\nWell, I've been able to\ncreate a Glittering Jacket\nusing the medals that you've\nbrought to me. But I just know\nI can make something better\nif you'd bring me more!	[艾菲爾]\n嗯，我已經用你帶來的獎牌\n做出秘衣 惡德了。\n但我知道，只要你再多帶一些來，\n我就能做出更好的東西！
+say	[Ei'felle]\nAs of now, I have the metal\nfrom ^FF0000{*}^000000 Prizes Medals that\nyou've donated to me. The more\nthat you bring, the closer I can get to making a new breakthrough!	[艾菲爾]\n目前我手上有你捐的\n^FF0000{*}^000000個神奇的獎牌的金屬。\n你帶來的越多，\n我就越接近新的突破！
+say	[Ei'felle]	[艾菲爾]
+say	Do you really want\nthis {*}?\nYou may want to forego this\nreward in favor of getting\nsomething better later...	你真的想要這件{*}嗎？\n或許你可以先放棄這次的回報，\n之後換更好的東西……
+say	Are you sure that you want\nto accept this set of slotted	你確定要收下這套有插槽的
+say	Fire property Armor? If you do,	火屬性鎧甲嗎？如果是的話，
+say	Earth property Armor? If you do,	地屬性鎧甲嗎？如果是的話，
+say	Wind property Armor? If you do,	風屬性鎧甲嗎？如果是的話，
+say	Water property Armor? If you do,\nI'll need more medals from you\nto make further advancements\nin my manufacturing research.	水屬性鎧甲嗎？如果是的話，\n我就需要你再捐更多獎牌，\n才能讓我的製造研究更進一步。
+say	So you wish to have a\n{*}? If you choose\nto have this Level 4 Weapon,\nI'll need to melt many of the\nmedals that you've donated\nto me. Shall we proceed?	所以你想要{*}？\n如果你選這把4級武器，\n我就得熔掉很多你捐給我的獎牌。\n要繼續嗎？
+menu	Decline	拒絕
+say	[{*}]\nW-wait, I changed my\nmind. Would it be fine\nif I asked you to give\nme a reward later?	[{*}]\n等、等一下，我改變主意了。\n可以之後再跟你拿回報嗎？
+say	Of course, of course.\nRemember, if you donate\nmore medals to me, then\nI'll be able to create items\nof higher quality for you~	當然，當然。\n記住，只要你再捐更多獎牌給我，\n我就能幫你做出品質更高的道具～
+say	I don't think I can develop\nanything better than these Level 4 Weapons, but after making\nsuch a big investment, you should decide on what you want carefully.	我想我應該開發不出比這些4級武器更好的東西了，\n不過既然投入了這麼多，\n你應該仔細決定自己想要什麼。
+say	Here you are, I trust that\nthis {*} will\nserve you well. Thank you\nfor your help, and I hope that\nyou'll continue to donate your\nmedals for my metal research~	拿去吧，我相信這把{*}\n一定能派上用場。\n謝謝你的幫忙，\n希望你繼續把獎牌捐給我做金屬研究～
+say	Great choice! I'm sure	選得好！我相信
+say	that this set of slotted Fire	這套有插槽的火
+say	that this set of slotted Earth	這套有插槽的地
+say	that this set of slotted Wind	這套有插槽的風
+say	that this set of slotted Water\nproperty Armor will serve you\nwell. Thank you for your help,\nand if you get more medals,\nplease donate them to me~	這套有插槽的水\n屬性鎧甲一定能派上用場。\n謝謝你的幫忙，\n如果你拿到更多獎牌，請捐給我～
+say	Once again, I'd like to\nthank you for providing\nme with all of those medals.\nI imagine it must have been\ndifficult. In any case, I would\nappreciate your continued help~	再一次，\n謝謝你提供我那麼多獎牌。\n我想一定很不容易吧。\n總之，希望你繼續幫忙～
+say	[Wayne]\nHold on a second...\nIf you want to exchange\nyour Prize Medals for items,\nyou'd better free up more space\nin your Inventory first. Why don't you use your Kafra Storage?	[偉吟]\n等一下……\n如果你想用神奇的獎牌換道具，\n最好先清出更多物品欄空間。\n要不要利用一下卡普拉倉庫？
+say	[Wayne]\nHello, there! Ever wonder\nwhat you could do with all\nthe Prize Medals you can win\nin Monster Race Arena? You\ncan donate them in Einbroch\nto the Blacksmith Guild...	[偉吟]\n你好啊！\n你有沒有想過，\n在魔物賽跑場贏來的神奇的獎牌\n可以拿來做什麼？\n你可以拿去艾音布羅克捐給鐵匠公會……
+say	[Wayne]\n...Or you can exchange them\nfor items, right here and right\nnow, with me. As always, the\nchoice is really up to you.	[偉吟]\n……或者，你也可以現在就在這裡\n跟我換道具。\n一如往常，選擇權在你。
+menu	Prize Medal Exchange	兌換神奇的獎牌
+say	[Wayne]\nWell, just keep in mind\nthat you can always come\nto me to trade in your Prize\nMedals for consumable items.\nThat guy in Einbroch? Not sure\nwhat he'd give you for them...	[偉吟]\n嗯，記住，\n你隨時都可以來找我\n用神奇的獎牌換消耗品。\n艾音布羅克那傢伙？\n我可不知道他會拿什麼跟你換……
+say	[Wayne]\nAll I know is that he\nneeds a whole lot of medals\nfor the work that he's doing.\nStill, I hear that he just may\nmake your donations worth\nall your effort, you know?	[偉吟]\n我只知道他做的工作\n需要一大堆獎牌。\n不過，我聽說他可能會讓你的捐獻\n值回你所有的辛苦喔？
+say	[Wayne]\nNow, how many Prize Medals\nwould you like to exchange?\nIt doesn't take a genius to\nfigure out that you can get\nmore valuable items by trading\nmore Prize Medals at a time.	[偉吟]\n那麼，你想兌換幾個神奇的獎牌？\n不用天才也想得到，\n一次換越多神奇的獎牌，\n就能換到越有價值的道具。
+say	[Wayne]\nNow, please choose\nwhich of the following item\nsets that you'd like to receive\nin exchange for {*} Prize Medal.{*}	[偉吟]\n那麼，請選擇你想用\n{*}個神奇的獎牌兌換\n下列哪一組道具。{*}
+say	[Wayne]\nHey, you don't have\nenough Prize Medals with\nyou. Go and get some more\nif you want to exchange\nthem with me for anything.	[偉吟]\n喂，你身上的神奇的獎牌不夠。\n想跟我換東西的話，\n再去多拿一些來吧。
+say	[Wayne]\nThere you go~\nThanks for using my\nservice, and I hope that\nyou come visit me again\nsoon. Enjoy the monster\nraces, fair adventurer~	[偉吟]\n拿去吧～\n謝謝你光顧，\n希望你很快再來找我。\n好好享受魔物競賽吧，冒險家～
+say	[Eocatt]\nThere's an old, humble\nvillage on the outskirts of\nthe Schwarzwald Republic.\nIt was just a tiny blip on the\nmap until they opened up\ntheir Monster Race Arena!	[易歐凱]\n秀發茲發德共和國的郊外\n有個古老又樸實的村子。\n在他們開了魔物賽跑場之前，\n那裡只是地圖上一個小點而已！
+say	[Eocatt]\nIf you win wagers on the\nmonster race games, you'll\nbe rewarded with these Prize\nMedals that are made of some\nreally rare metal. I hear this metal's in demand in Einbroch...	[易歐凱]\n如果你在魔物賽跑中押中了，\n就能得到神奇的獎牌當獎勵，\n那是用某種非常稀有的金屬做的。\n聽說艾音布羅克很需要這種金屬……
+say	[Eocatt]\nRight, right...\nI remember now, the\ntown was named Hugel.\nI'm sure there's other fun\nthings to do there, but I'm sure that the Race Arena is a must!	[易歐凱]\n對，對……\n我想起來了，那個城鎮叫毀葛。\n我相信那裡還有其他好玩的東西，\n但競賽場絕對是必去的！
+say	[Mudie]\nThe Monster Races\nare probably the biggest\nattraction here in Hugel.\nWe don't have much else\ngoing on here, I'm afraid.	[吳迪]\n魔物賽跑大概是毀葛最大的景點了。\n恐怕我們這裡也沒什麼其他的活動。
+say	[Mudie]\nIf you want to go visit\nthe Monster Race Arena,\njust head towards the\n7 'o clock direction on\nyour Mini-Map, and look for\nthe hill surrounded by a fence.	[吳迪]\n如果你想去魔物賽跑場，\n就往小地圖上7點鐘的方向走，\n找一座被柵欄圍起來的山丘。
+say	[Mudie]\nYou should find the arena\nsomewhere around that area.\nAnyway, if you want to wager\nor just watch the races, just\nask one of the Eckar brothers. I hope you enjoy our little town~	[吳迪]\n競賽場應該就在那附近。\n總之，如果你想下注或只是觀賽，\n找愛卡樂兄弟其中一位就行了。\n希望你喜歡我們的小鎮～
+say	[Eccentric Scholar]\nLet's see now...\nMonster 1's average speed\nand luck, as affected by\nwind resistance, fatigue...\nWhat's the approximate\nprobability of winning...?	[古怪的學者]\n我看看……\n1號魔物的平均速度和幸運，\n受風阻、疲勞影響……\n獲勝機率大概是多少呢……？
+say	[Eccentric Scholar]\nCrunch it into my\nalgorithm... Carry the two...\nWait, how many significant\nfigures should I be using?\nAh, right, 7, to account for x,\na value representing--	[古怪的學者]\n代入我的演算法……進位2……\n等等，有效位數該取幾位？\n啊，對了，7位，\n要考慮代表某個值的x──
+say	[{*}]\nExcuse me, but\nwhat are you doing?	[{*}]\n不好意思，\n請問你在做什麼？
+say	[Eccentric Scholar]\nS-silence!\nI must complete\nmy calculations!\nNow, where was I...?	[古怪的學者]\n安、安靜！\n我得把計算做完！\n剛才算到哪了……？
+say	[Blacksmith Guildsman]\nHow many times must\nI wager on these races?!\nI haven't won even once!\nOh, I must have the worst\nluck in wagering history!	[鐵匠公會相關人員]\n這比賽我到底要押幾次啊？！\n我連一次都沒贏過！\n喔，我一定是史上下注運最差的人！
+say	[Blacksmith Guildsman]\nI've been assigned by my\nguild to bring back some\nPrize Medals to Einbroch...\nThey're apparently made\nwith some rare metal, but...\nIt's too hard for me to win~!	[鐵匠公會相關人員]\n公會派我帶一些神奇的獎牌\n回艾音布羅克……\n聽說是用某種稀有金屬做的，\n可是……要贏實在太難了～！
+say	[Blacksmith Guildsman]\nRun! Go go go!\nI need to win some\nmedals! Otherwise, I'll\nbe too ashamed to return\nhome to Einbroch! F-faster!	[鐵匠公會相關人員]\n跑啊！衝衝衝！\n我得贏到一些獎牌！\n不然我就沒臉回艾音布羅克了！\n快、快一點！
+say	[Valiant Knight]\nHey, have you been\nwagering on the races?\nIf you've got a hot tip, then\nwould you share it with me?\nI've won some wagers... But\nI really wanna win more!	[英勇的騎士]\n嘿，你有在押比賽嗎？\n如果你有內線消息，可以分享給我嗎？\n我是贏過幾次……\n但我真的想贏更多！
+say	[Valiant Knight]\nHah hah! It's like I tell\nthose Blacksmiths! If they\ndon't wanna lose all the time,\nthen they should just bet on the same monster. Me? I always\nbet on the black Deviruchi~	[英勇的騎士]\n哈哈！就像我跟那些鐵匠說的！\n不想一直輸的話，\n就押同一隻魔物就好啦。\n我嗎？我永遠押黑色的小惡魔～
+say	[Valiant Knight]\nYou too...!\nAlways bet\non Deviruchi!	[英勇的騎士]\n你也一樣……！\n永遠押小惡魔就對了！
+say	[Familiar Drunkard]\nGrrr...! ^333333*Hiccup*^000000\nI just gotta win this\nnext game! I hafta do it!\nHey, you! Which number is\nyour lucky number? Huh?	[眼熟的醉漢]\n咕嚕嚕……！^333333*嗝*^000000\n下一場我非贏不可！\n我一定要贏！\n喂，你！你的幸運數字是幾號？啊？
+say	[{*}]\nI, er...	[{*}]\n我、呃……
+say	[Familiar Drunkard]\nC'mon, I need your\nlucky number cuz I ran\nout of mine! Tell me!\nTell me! ^333333*Hiccup~*^000000	[眼熟的醉漢]\n快點，我的幸運數字用完了，\n得借你的來用！\n告訴我！告訴我啦！^333333*嗝～*^000000
+say	[Blacksmith Guildsman]\nHow can this be so hard?\nWhy can't I win at least\none of these races? Argh!\nI can't go back until I get\nat least one Prize Medal!	[鐵匠公會相關人員]\n怎麼會這麼難？\n為什麼我連一場都贏不了？啊啊！\n至少拿到一個神奇的獎牌之前，\n我都不能回去！
+say	[Blacksmith Guildsman]\nYeah, I've been assigned\nby the Einbroch Factory to\nget some Prize Medals since\nthey're made of this rare medal. But it looks like they picked\nthe wrong guy for this job...	[鐵匠公會相關人員]\n是啊，艾音布羅克工廠派我來\n拿神奇的獎牌，\n因為那是用稀有金屬做的。\n不過看來他們找錯人了……
+say	[Blacksmith Guildsman]\nI mean, I've been here\nforever and I haven't won\nanything yet! Hey, do me\na favor and give any extra\nPrize Medals you might have\nto the Einbroch Factory, okay?	[鐵匠公會相關人員]\n我是說，我在這裡待了超久，\n卻什麼都沒贏到！\n嘿，幫我個忙，\n如果你有多的神奇的獎牌，\n就拿去給艾音布羅克工廠吧，好嗎？
+say	[Absent Minded Man]\nSay, are you here to bet\non the monster races? I've\ncome all the way here, just\nbecause some strange man\nasked me to win medals. It's\nthe only reason I'm in Hugel...	[心不在焉的男子]\n喂，你也是來押魔物賽跑的嗎？\n我大老遠跑來這裡，\n只是因為有個怪人叫我來贏獎牌。\n這是我來毀葛的唯一理由……
+say	[Absent Minded Man]\nBut I've made more than\n100 wagers, and haven't won\nany of them! I mean, if I bet\non the same monster 6 times,\nI should win at least once,\nright? What's going on?!	[心不在焉的男子]\n可是我已經押了100多次，\n一次都沒贏過！\n我是說，同一隻魔物押6次，\n總該贏一次吧？\n到底是怎麼回事？！
+say	[Monster Race Manager]\nI can activate and\ndeactivate the Arena\nEntry NPCs for the Single\nand Dual Monster Races.	[魔物賽跑 入場管理者]\n我可以開啟或關閉\n單場與雙場魔物賽跑的\n競賽場入場NPC。
+menu	Single Race Entry - ON	單場競賽入場 - 開
+menu	Dual Race Entry - ON	雙場競賽入場 - 開
+menu	Single Race Entry - OFF	單場競賽入場 - 關
+menu	Dual Race Entry - OFF	雙場競賽入場 - 關
+say	[Monster Race Manager]\nPlease enter\nthe password.	[魔物賽跑 入場管理者]\n請輸入密碼。
+say	[Monster Race Manager]\nError.	[魔物賽跑 入場管理者]\n錯誤。
+say	[Monster Race Manager]\nIncorrect password.	[魔物賽跑 入場管理者]\n密碼錯誤。
+say	[Monster Race Manager]	[魔物賽跑 入場管理者]
+say	The Single Monster\nRace Entry NPC is ON.	單場魔物競賽\n入場NPC已開啟。
+say	The Dual Monster\nRace Entry NPC is ON.	雙場魔物競賽\n入場NPC已開啟。
+say	The Single Monster\nRace Entry NPC is OFF.	單場魔物競賽\n入場NPC已關閉。
+say	The Dual Monster\nRace Entry NPC is OFF.	雙場魔物競賽\n入場NPC已關閉。
+say	[Poring]\n!!!!!\nWhoa-! Humans, ring~!!\nGotta hide, hide, right~!\nThey're tempting us with Jellopy! Don't be fooled!	[波利]\n！！！！！\n哇──！是人類，噗～！！\n快躲起來，躲起來，對吧～！\n他們想用傑勒比結晶引誘我們！別上當！
+say	[Poring]\nHwak!!\nRing, Ring~ What's wrong with you people..?\nHey.. Hey, there. Hu.. Humans...\nPoring..	[波利]\n哇啊！！\n噗、噗～你們這些人是怎麼了……？\n嘿……嘿，那邊的。人……人類……\n波利……
+say	[Poring]\nI.. I've got some interesting work for ya.. Would you be interested?\nWe.. we porings need lots and lots of brave human worriers, ring~.	[波利]\n我……我有個有趣的工作要給你……你有興趣嗎？\n我……我們波利需要好多好多勇敢的人類戰士，噗～。
+menu	Alright, I'm with you!	好，我加入！
+menu	What's that?	那是什麼？
+menu	Ignore	不理牠
+say	[Poring]\nOh, and there's an entrance fee of 500 zeny, ring.\nHave a good time, ring.	[波利]\n喔，還有，入場費是500 Zeny，噗。\n祝你玩得愉快，噗。
+say	[Poring]\nOh, and there's an entrance fee of 500 zeny, ring.\n...........\nHey, that's life, ring. We need zeny too you know~!	[波利]\n喔，還有，入場費是500 Zeny，噗。\n…………\n嘿，人生就是這樣嘛，噗。我們也需要Zeny的啦～！
+say	[Poring]\nThat's.. because there's been a.. slight confliction in our.. Ring Society..\nSo we've got to.............have a battle to settle this problem..\nYou'll see when you get there!	[波利]\n那是……因為我們的……波利社會……\n起了一點……小衝突……\n所以我們得……………打一仗來解決這個問題……\n你到了就知道了！
+say	[Poring]\nHuhhhh! Hu.. Humans are so cold and cruel!!!	[波利]\n嗚嗚嗚！人……人類好冷酷、好殘忍喔！！！
+say	- You are carrying too much items in order to use the Vending Machine. -	－你身上的物品太多，無法使用販賣機。－
+say	It's a vending machine. You can use Poring Coints to purchase.	這是販賣機。可以用波利代幣購買。
+menu	Read the descriptions of goods.	閱讀商品說明。
+say	You need Poring Coins to purchase items.\nYou cannot use any zeny.\nItem name - Price Poring Coin(P.Co)	購買物品需要波利代幣。\n不能使用Zeny。\n物品名稱－價格 波利代幣(P.Co)
+menu	Marvelous Medal - 4 P.Co	神奇的獎牌－4 P.Co
+menu	Union of Tribe - 20 P.Co	組織的團結力－20 P.Co
+menu	Poring Box - 30 P.Co	波利箱子－30 P.Co
+menu	Next	下一頁
+say	This is a special item.\nItem name - Poring Coin(P.Co)	這是特殊物品。\n物品名稱－波利代幣(P.Co)
+menu	Wild Rose - 15 P.Co	狂暴野貓－15 P.Co
+menu	Doppelganger - 20 P.Co	死靈－20 P.Co
+menu	Egnigem Cenia - 20 P.Co	闇●劍士 賽尼亞－20 P.Co
+menu	Collection Item	收藏品
+say	Figures of 1st Job Class Characters including Novice are finally on sale!\nFigures except for Novice are all ^4d4dffCharacter bound items^000000.\nPlease be aware before you make a purchase~\nItem name - Poring Coin(P.Co)	包含初學者在內的一轉職業角色公仔終於開賣了！\n除了初學者以外的公仔都是^4d4dff角色綁定道具^000000。\n購買前請注意～\n物品名稱－波利代幣(P.Co)
+menu	Novice Figure - 50 P.Co	初學者小公仔－50 P.Co
+menu	Swordman Figure - 100 P.Co	劍士小公仔－100 P.Co
+menu	Thief Figure - 100 P.Co	盜賊小公仔－100 P.Co
+menu	Merchant Figure - 100 P.Co	商人小公仔－100 P.Co
+menu	Acolyte Figure - 100 P.Co	服事小公仔－100 P.Co
+menu	Mage Figure - 100 P.Co	魔法師小公仔－100 P.Co
+menu	Archer Figure - 100 P.Co	弓箭手小公仔－100 P.Co
+menu	Random Draw - 50 P.Co	隨機抽－50 P.Co
+say	You have chosen Random Draw.\n1 of 7 diffeent kinds of figures will be selected.	你選擇了隨機抽。\n會從7種不同的公仔中抽出1種。
+menu	Draw	抽
+say	Insert the Poring coin and pull the lever.\nClick~ The item came out of the mouth of the Poring with a rumbling sound.\nWhat could it be?	投入波利代幣，拉下拉桿。\n喀嚓～隨著一陣轟隆聲，物品從波利的嘴巴裡掉了出來。\n會是什麼呢？
+say	A nice {*}.	是一個不錯的{*}。
+say	Not enough coins.	代幣不足。
+say	[{*}]\n... Maybe next time...	[{*}]\n……下次再說吧……
+say	Selling Item List\n====================\n[Marvelous Medal]\n : A medal made of special metal only produced in Hugel.\n \n[Union of Tribe]\n : A statue with the image of a strong union of Tribes. People believe watching this statue actually helps strengthen the relationships between Tribes.\n \n[Poring Box]\n : A box wrapped with Poring patterned wrapping paper. Something's inside.\n \n[Wild Rose]\n : Your friend Wild Rose will come and help you.\n \n[Mr. Doppel]\n : A young nobe, Doppelganger will come and help you.\n \n[Egnigem Cenia]\n : A beautiful girl, Egnigem Cenia from Somatology Laboratory, is going to come and help you.\n \n[Novice Figure]\n : A fine figure of a Novice. Can be equiped as an '^4d4dffaccessory^000000'.\n HP + 70, extra effect of HP + 30 when equipped by a Novices.\n \n[Swordman Figure]\n : A nice figure of a Swordman. Can be equipped as an '^4d4dffaccessory^000000'.\n VIT + 1, extra effect of DEF + 2 when equipped by Swordman classes.\n \n[Merchant Figure]\n : A fine figure of a Merchant. Can be equipped as an '^4d4dffaccessory^000000'.\n STR + 1, extra effect of CRI + 5 when equipped by Merchant classes.\n \n[Thief Figure]\n : A fine Figure of a Thief. Can be equipped as an '^4d4dffaccessory^000000'.\n AGI + 1, extra effectASPD + 3% when equipped by Thief classes.\n \n[Mage Figure]\n : A fine figure of a Mage. Can be equipped as an '^4d4dffaccessory^000000'.\n INT + 1, an extra SP Recovery increase by 5% when equipped by Mage classes.\n \n[Acolyte Figure]\n : A fine figure of an Acolyte. Can be equipped as an '^4d4dffaccessory^000000'.\n INT + 1, extra effct of SP + 50 when equipped by Acolyte classes.\n \n[Archer Figure]\n : A fine figure of an Archer. Can be equipped as an '^4d4dffaccessory^000000'.\n DEX + 1, extra effct of ATK + 10 when equipped by Archer classes.	販賣物品清單\n====================\n[神奇的獎牌]\n：用只有毀葛出產的特殊金屬做成的獎牌。\n \n[組織的團結力]\n：刻有各族緊密團結模樣的雕像。人們相信看著這座雕像真的能加強各族之間的關係。\n \n[波利箱子]\n：用波利圖案包裝紙包起來的箱子。裡面有東西。\n \n[狂暴野貓]\n：你的朋友狂暴野貓會前來幫助你。\n \n[死靈先生]\n：年輕的貴族──死靈會前來幫助你。\n \n[闇●劍士 賽尼亞]\n：來自人體研究所的美少女──闇●劍士 賽尼亞會前來幫助你。\n \n[初學者小公仔]\n：精緻的初學者公仔。可裝備為「^4d4dff飾品^000000」。\n HP + 70，初學者裝備時額外HP + 30。\n \n[劍士小公仔]\n：精緻的劍士公仔。可裝備為「^4d4dff飾品^000000」。\n VIT + 1，劍士系職業裝備時額外DEF + 2。\n \n[商人小公仔]\n：精緻的商人公仔。可裝備為「^4d4dff飾品^000000」。\n STR + 1，商人系職業裝備時額外CRI + 5。\n \n[盜賊小公仔]\n：精緻的盜賊公仔。可裝備為「^4d4dff飾品^000000」。\n AGI + 1，盜賊系職業裝備時額外ASPD + 3%。\n \n[魔法師小公仔]\n：精緻的魔法師公仔。可裝備為「^4d4dff飾品^000000」。\n INT + 1，魔法師系職業裝備時額外SP恢復量增加5%。\n \n[服事小公仔]\n：精緻的服事公仔。可裝備為「^4d4dff飾品^000000」。\n INT + 1，服事系職業裝備時額外SP + 50。\n \n[弓箭手小公仔]\n：精緻的弓箭手公仔。可裝備為「^4d4dff飾品^000000」。\n DEX + 1，弓箭手系職業裝備時額外ATK + 10。
+say	Click~ The item came out of the mouth of the Poring with a rumbling sound.	喀嚓～隨著一陣轟隆聲，物品從波利的嘴巴裡掉了出來。
+say	[Deviruchi]\nOh, Another Human Warrior!\nHow come so many humans want to join our Poring War these days?	[小惡魔]\n喔，又一個人類戰士！\n最近怎麼這麼多人類想參加我們的波利大戰？
+say	[Deviruchi]\nWell, whatever, as long as I make money out of it~\nOk, Warriors-! Hahaha How badly have I wanted to shout it out~!!	[小惡魔]\n嗯，算了，只要我能賺到錢就好～\n好，戰士們──！哈哈哈，我想喊這句想好久了～！！
+say	[Deviruchi]\nYou, brave warrior, are you ready to join the holy battle of Angeling and Deviling?	[小惡魔]\n勇敢的戰士，你準備好參加天使波利與惡魔波利的神聖之戰了嗎？
+say	[Deviruchi]\nHehehee, I feel kinda shy now.\nAnyway, human. Do you want to join our Poring War?	[小惡魔]\n嘿嘿嘿，我突然有點害羞了。\n總之，人類，你要參加我們的波利大戰嗎？
+menu	Am I qualified to join?	我有資格參加嗎？
+menu	How do I join the war?	要怎麼參戰？
+menu	Let me out of here, please!	拜託讓我離開這裡！
+say	[Deviruchi]\nNo racial discrimination! Anyone can join if they're willing to fight.\nBut the weird thing is that you humans who used to be our greatest enemies are now our participants.	[小惡魔]\n不分種族！只要願意戰鬥，誰都可以參加。\n不過奇怪的是，你們這些曾經是我們頭號敵人的人類，現在竟然成了參賽者。
+say	[Deviruchi]\nIf you really want to fight in the war or whatever.. the Team recruiter's right there.\nAlso, it's totally up to you which team you want to fight for~	[小惡魔]\n如果你真的想參戰還是怎樣的話……隊伍招募員就在那邊。\n另外，要幫哪一隊打完全由你決定～
+say	[Deviruchi]\nIt's simple. You see that Team recruiting room?\nEach team is composed of 5 people. As soon as 5 members are collected, the battle starts.\nYou win if you kill the other team's Porings.	[小惡魔]\n很簡單。看到那間隊伍招募室了嗎？\n每隊由5個人組成。5名成員一湊齊，戰鬥就開始。\n殺掉對方隊伍的波利就贏了。
+say	[Deviruchi]\nThis also means that the battle needs the total of 10 members.	[小惡魔]\n也就是說，一場戰鬥總共需要10名成員。
+say	[Deviruchi]\nWhen all 10 members are collected, those participants get to choose a team. Each team then should have 5 members who are in the SAME party.	[小惡魔]\n10名成員湊齊後，參賽者就可以選隊伍。每隊的5名成員必須在同一個隊伍裡。
+say	[Deviruchi]\nSo, finally, half of the members joins the Angeling Team\nand the other half joins the Deviling Team.	[小惡魔]\n所以最後，一半的成員加入天使波利隊，\n另一半加入惡魔波利隊。
+say	[Deviruchi]\nIf you're a member of the Angeling Team, your goal is to kill the Devilings at the other team's base and vice versa.	[小惡魔]\n如果你是天使波利隊的成員，你的目標就是殺掉對方基地裡的惡魔波利，反之亦然。
+say	[Deviruchi]\nEach team should try killing both Porings in the other team's base. After killing one Poring, you have a limited time to kill the other Poring. Otherwise, the one you killed will come back alive.	[小惡魔]\n每隊都要設法殺掉對方基地裡的兩隻波利。殺掉一隻之後，你只有有限的時間殺掉另一隻。否則，你殺掉的那隻會復活。
+say	[Deviruchi]\nIt's sort of like a capture the flag game but with Porings instead. Understood?\nAnd you need to make sure you know who's in which party.	[小惡魔]\n有點像搶旗遊戲，只是旗子換成了波利。懂了嗎？\n還有，你得確認清楚誰在哪個隊伍裡。
+say	[{*}]\nhmm, I see.	[{*}]\n嗯，原來如此。
+say	[Deviruchi]\nOh, Alright. I can help.\nI'll send you back to your savepoint.	[小惡魔]\n喔，好吧。我可以幫你。\n我會把你送回儲存點。
+say	[Mr. Doppel]\nSo, everyone joined the party?\nThe name of the party is... {*}, right?\nI'll transfer you to the battle staging area.	[死靈先生]\n所以，大家都加入隊伍了？\n隊伍名稱是……{*}，對吧？\n我會把你傳送到戰鬥集結區。
+menu	No! Wait!	不！等一下！
+menu	Go to the staging area.	前往集結區。
+say	[Mr. Doppel]\nWhat is it now?\nCan't you have a little more consideration?\nYou don't have much time. Decide now!	[死靈先生]\n又怎麼了？\n你就不能多體諒一點嗎？\n你沒多少時間了。現在就決定！
+say	[Mr. Doppel]\nIf you don't get there in time, you won't make it to the battle.	[死靈先生]\n如果你沒及時趕到，就趕不上戰鬥了。
+say	[Mr. Doppel]\nSo, you are the leader. Before going to the battlefield, you should check all your members.	[死靈先生]\n所以，你是隊長。前往戰場之前，你應該確認所有隊員。
+menu	Very well. I'll be the last.	好。我最後一個走。
+menu	I am the last. Send me to the battlefield.	我是最後一個。送我去戰場。
+say	[Mr. Doppel]\nFirst, make sure all the members are in your party.	[死靈先生]\n首先，確認所有成員都在你的隊伍裡。
+say	[Mr. Doppel]\nVery well. Nice you have done everything on time.	[死靈先生]\n很好。真不錯，你都準時完成了。
+say	[Mr. Doppel]\nRight. I'm gonna send you to the battle staging area.\nWait for all the other party members there.	[死靈先生]\n好。我會把你送到戰鬥集結區。\n在那裡等其他所有隊員。
+say	[Mr. Doppel]\nSo, you are the party leader of Angeling Team.\nAre you sure all the members are in your party?\nFirst, lets register your party name, after, we'll check the members.	[死靈先生]\n所以，你是天使波利隊的隊長。\n你確定所有成員都在你的隊伍裡了嗎？\n首先，我們來登記你的隊伍名稱，之後再確認成員。
+say	[Mr. Doppel]\nLets see... The name of the party is...\n \n^4d4dff {*} ^000000\n \nRight? That is the name you wish?	[死靈先生]\n我看看……隊伍名稱是……\n \n^4d4dff {*} ^000000\n \n對嗎？這就是你想要的名稱？
+menu	No! You're wrong.	不！你弄錯了。
+menu	Yes. I would like to register that name.	對。我要登記這個名稱。
+say	[Mr. Doppel]\nHey, I don't have all day! Make your mind and register as fast as you can.\nDon't forget to let all the members join the party. Only the members of a registered party can join the battle.	[死靈先生]\n喂，我可沒一整天的時間！快點決定，盡快登記。\n別忘了讓所有成員加入隊伍。只有已登記隊伍的成員才能參戰。
+say	[Mr. Doppel]\nSo, I'll register your party name as - {*} -.\nNow, Tell your ^4d4dffmembers to confirm your party^000000.\nI'll send you to the battlefield as soon as I confirm your party.	[死靈先生]\n那麼，我會把你的隊伍名稱登記為 - {*} -。\n現在，請叫你的^4d4dff成員確認你的隊伍^000000。\n我一確認完你的隊伍，就會送你去戰場。
+say	[Mr. Doppel]\nThe clock is ticking. Make up your mind and register as soon as you can.	[死靈先生]\n時間在走。快點決定，盡快登記。
+say	[Mr. Doppel]\nSo, you are the leader of the party.\nHaven't you finished the party registration yet?\nYou must stay on the one that has been registered!	[死靈先生]\n所以，你是這個隊伍的隊長。\n你還沒完成隊伍登記嗎？\n你必須待在已經登記的那個隊伍裡！
+say	[Mr. Doppel]\nThe name of the party is \n {*} \nPlease, confirm.	[死靈先生]\n隊伍名稱是\n {*} \n請確認。
+say	[Mr. Doppel]\nIf you aren't a registered member of the party, you can't join the battle.	[死靈先生]\n如果你不是已登記隊伍的成員，就不能參戰。
+say	[Mr. Doppel]\nI'll check again and, after the registeration of the party name, you'll be sent to the battlefield.\nWe must stay together as a party, since this is a team game. Otherwise, we'll have problems.	[死靈先生]\n我會再確認一次，登記完隊伍名稱後，就會送你去戰場。\n這是團隊遊戲，所以我們必須以隊伍為單位行動。否則會出問題。
+say	[Mr. Doppel]\nSo, you are the party leader of Deviling Team.\nAre you sure all the members are in your party?\nFirst, lets register your party name, after, we'll check the members.	[死靈先生]\n所以，你是惡魔波利隊的隊長。\n你確定所有成員都在你的隊伍裡了嗎？\n首先，我們來登記你的隊伍名稱，之後再確認成員。
+say	[Devi]\nGood work!\nThanks to you, we increased our chances of victory.\nPlease, accept these Poring Coins as a sign of our appreciation.	[迪比]\n做得好！\n多虧了你，我們獲勝的機會提高了。\n請收下這些波利代幣，當作我們的謝禮。
+say	[Devi]\nGoodbye, my human friend.	[迪比]\n再見了，我的人類朋友。
+say	[Devi]\nWait a minute, you look suspicious!!\nAh, I got it! You are on the side of the Devilings?!\nYou are spying on us!\nI will never forgive you!	[迪比]\n等一下，你看起來很可疑！！\n啊，我知道了！你是惡魔波利那邊的人？！\n你是來刺探我們的！\n我絕不原諒你！
+say	[Devi]\nYou did the best you could.\nI' ts a shame the battle was tied...\nEven so, thanks for coming to fight for us. Please, accept this Poring Coin.	[迪比]\n你已經盡力了。\n可惜這場戰鬥打成平手……\n即便如此，還是謝謝你來幫我們作戰。請收下這枚波利代幣。
+say	[Devi]\nWait a minute, you look suspicious!!\nAh, I got it! You are on the side of the Devilings?!\nYou are spying on us!\nIt must have been you that made us tie the battle!!\nI will never forgive you!	[迪比]\n等一下，你看起來很可疑！！\n啊，我知道了！你是惡魔波利那邊的人？！\n你是來刺探我們的！\n一定是你害我們打成平手的！！\n我絕不原諒你！
+say	[Devi]\nWell, I guess we had bad luck...\nI cant give you anything, since we lost and everything...	[迪比]\n嗯，我想我們運氣不好……\n我們輸了，所以沒辦法給你任何東西……
+say	[Devi]\nWait a minute... There is a traitor here!\nAh, I got it! You are on the side of the Devilings?!\nYou are spying on us, Angelings!	[迪比]\n等一下……這裡有叛徒！\n啊，我知道了！你是惡魔波利那邊的人？！\n你是來刺探我們天使波利的！
+say	[Devi]\nYou should be ashamed!	[迪比]\n你應該感到羞恥！
+say	[Devi]\nWait a minute, you look suspicious!!\nAh, I got it! You are on the side of the Angelings?!\nYou are spying on us!!\nI will never forgive you!	[迪比]\n等一下，你看起來很可疑！！\n啊，我知道了！你是天使波利那邊的人？！\n你是來刺探我們的！！\n我絕不原諒你！
+say	[Devi]\nYou did the best you could.\nIt's a shame the battle was tied...\nEven so, thanks for coming to fight for us. Please, accept this Poring Coin.	[迪比]\n你已經盡力了。\n可惜這場戰鬥打成平手……\n即便如此，還是謝謝你來幫我們作戰。請收下這枚波利代幣。
+say	[Devi]\nWait a minute, you look suspicious!!\nAh, I got it! You are on the side of the Angelings?!\nYou are spying on us!\nIt must have been you that made us tie the battle!!\nI will never forgive you!	[迪比]\n等一下，你看起來很可疑！！\n啊，我知道了！你是天使波利那邊的人？！\n你是來刺探我們的！\n一定是你害我們打成平手的！！\n我絕不原諒你！
+say	[Devi]\nI will allow you to return to your human world.	[迪比]\n我允許你回到你們人類的世界。
+say	[Devi]\nWait a minute, you look suspicious!!\nAh, I got it! You are on the side of the Angelings?!\nYou are spying on us, Devilings!	[迪比]\n等一下，你看起來很可疑！！\n啊，我知道了！你是天使波利那邊的人？！\n你是來刺探我們惡魔波利的！
+say	[Devi]\nThis is weird...Your party name ain't registered.\nIm sorry, but rules are rules. I can't help you if your party ain't registered.	[迪比]\n真奇怪……你的隊伍名稱沒有登記。\n抱歉，規定就是規定。你的隊伍沒登記的話，我幫不了你。
+say	There is a device to equip the War Badges.\nI can see the empty slots to equip the Badges.	這裡有個裝設戰鬥徽章的裝置。\n可以看到用來裝設徽章的空槽。
+menu	Equip War Badge.	裝設戰鬥徽章。
+say	War Badge equipped.	已裝設戰鬥徽章。
+say	Gate Activated.	大門已啟動。
+say	All War Badges equipped.\nNo need to equip any more.	所有戰鬥徽章都已裝設。\n不需要再裝設了。
+say	^4d4dff - War Badge missing. You can obtain a War badge by killing members of the other team. - ^000000	^4d4dff－缺少戰鬥徽章。擊倒對方隊伍的成員就能取得戰鬥徽章。－^000000
+say	Cancel.	取消。
+say	There is a device to equip a War Badge.\nBe carefull to not allow the enemy to take and equip your War Badge here.	這裡有個裝設戰鬥徽章的裝置。\n小心別讓敵人拿走你的戰鬥徽章裝設在這裡。
+say	All War Badges have been equipped.	所有戰鬥徽章都已裝設完畢。
+say	[Porings]\nP~ooooooooo -!!!\nLet's teach them a lesson, ring!\nWe are no longer betting our lives for Jellopies, ring!!!	[波利們]\n噗～～～～～～～－！！！\n給他們點顏色瞧瞧，噗！\n我們再也不為了傑勒比結晶賭命了，噗！！！
+say	[Porings]\nLet's go! Let's fight! Let's win, win, win!!!	[波利們]\n衝啊！戰鬥吧！贏、贏、贏！！！
+say	[Porings]\nOhhhhhh, there he is, the warrior that fought for us!!\nOh my god... Nice, ring!\nPoring~ Poring~ Poooooo~\nParty of Angeling~ Popopo, Poring!	[波利們]\n喔喔喔喔，他來了，那位為我們而戰的戰士！！\n天啊……太棒了，噗！\n波利～波利～噗噗噗～\n天使波利隊～噗噗噗，波利！
+say	[Porings]\nWait, YOU! Aren't you on the side of the Devilings?!\nGet out now! Leave!!\nBooooo~ Boo~ Boooo~	[波利們]\n等等，你！你不是惡魔波利那邊的嗎？！\n滾出去！快走！！\n噓～～噓～噓～～
+say	[Porings]\nHey, human. How about fighting for us Porings on Angeling's side??!	[波利們]\n嘿，人類。要不要站在天使波利這邊，為我們波利而戰？？！
+say	[Porings]\nParty of Angeling~ Popopo, Poring!\nVictory~ Victory~ Pooooooo~	[波利們]\n天使波利隊～噗噗噗，波利！\n勝利～勝利～噗噗噗～
+say	- Porings are cheerfully shouting for the victory. -	－波利們正開心地為勝利歡呼。－
+say	[Marins]\nWoooooaaaaaaaaaaa!\nFinally, it's time for us to teach those stupid pigs a lesson!!\nThose Porings with low-grades are all idiots!!	[冰波利們]\n喔喔喔喔喔喔喔！\n終於到了給那些蠢豬一點教訓的時候了！！\n那些低等的波利全都是白痴！！
+say	[Marins]\nLet's go! Let's fight! Fight for Triumph!!!!	[冰波利們]\n衝啊！戰鬥吧！為了勝利而戰！！！！
+say	[Marins]\nOhhhh... Here is the warrior that fought for us!!\nAmazing!\nThis proves that humans recognize us as true monsters!!	[冰波利們]\n喔喔喔……為我們而戰的戰士來了！！\n太厲害了！\n這證明了人類承認我們是真正的魔物！！
+say	[Marins]\nWait, YOU! Aren't you on the side of the Angelings?!\nGet out now! Leave!!\nBooooo~ Boo~ Boooo~	[冰波利們]\n等等，你！你不是天使波利那邊的嗎？！\n滾出去！快走！！\n噓～～噓～噓～～
+say	[Marins]\nHey, human. Don't you wanna fight for Deviling, the noble of darkness? What do you say?!	[冰波利們]\n嘿，人類。你不想為黑暗貴族──惡魔波利而戰嗎？你說呢？！
+say	[Marins]\nThe world's Best Miraculous Poring! Deviling has it all! Go, Deviling, Go-!!	[冰波利們]\n世界第一的奇蹟波利！惡魔波利什麼都有！加油，惡魔波利，加油－！！
+say	- Marins are cheerfully shouting for the victory. -	－冰波利們正開心地為勝利歡呼。－
+say	[Songmoodoo]\nChildren are not allowed in here.	[宋茂斗]\n小孩子不能進來這裡。
+say	[Songmoodoo]\nHey hey~ This is not something\nyou can see everyday.\nOh~ you look strong!\nWanna try?	[宋茂斗]\n嘿嘿～這可不是每天都看得到的喔。\n喔～你看起來很強嘛！\n要不要試試看？
+menu	Why not?	有何不可？
+say	[Songmoodoo]\nHaha~ I knew you would try.\nIf you could lift this up,\nI'll tell you something interesting.\nReady?	[宋茂斗]\n哈哈～我就知道你會試。\n如果你舉得起這個，\n我就告訴你一件有趣的事。\n準備好了嗎？
+say	^0000FFSongmoodoo points to a rock\nand asks you to lift it.	^0000FF宋茂斗指著一塊石頭，\n要你把它舉起來。
+say	[Songmoodoo]\nThat's not a big deal.\nIf you believe you're strong,\nthis might be a good chance to experience\nsomething new. Wanna try??	[宋茂斗]\n這沒什麼大不了的。\n如果你相信自己很強，\n這也許是個體驗新事物的好機會。\n要試試看嗎？？
+say	[Songmoodoo]\nI guess not...	[宋茂斗]\n看來不要啊……
+say	[Songmoodoo]\nGood to see you again!\nWanna go??	[宋茂斗]\n很高興又見到你！\n要去嗎？？
+menu	Maybe next time	下次再說吧
+say	[Songmoodoo]\nGood! Haha.\nI like your confidence.\nGood luck to you~	[宋茂斗]\n很好！哈哈。\n我喜歡你的自信。\n祝你好運～
+say	[Songmoodoo]\nWell... alright.\nI'll see you next time then.	[宋茂斗]\n嗯……好吧。\n那就下次見了。
+say	[Songmoodoo]\nYou ran away from there?\nGuess you're not strong enough!\nI'll give you another chance.\nSee you again.	[宋茂斗]\n你從那裡逃走了？\n看來你還不夠強嘛！\n我再給你一次機會。\n下次見。
+say	You lifted the Stone lightly.^000000	你輕鬆地舉起了石頭。^000000
+say	[Songmoodoo]\nWow~ Excellent~\nI'll take you to someplace nice\nnext time I see you.\nSee ya~	[宋茂斗]\n哇～太棒了～\n下次見到你時，\n我帶你去個好地方。\n再見～
+say	Looks too heavy for you.^000000	看起來對你來說太重了。^000000
+say	[Songmoodoo]\nYou lack training.\nCome back after more practice.	[宋茂斗]\n你的修練還不夠。\n多練習之後再來吧。
+say	[Administrator]	[管理員]
+say	Children are not allowed in here.	小孩子不能進來這裡。
+say	Sorry, the field of fight\nis occupied right now.\nTry again later.	抱歉，戰鬥場現在有人使用中。\n請稍後再試。
+say	Are you ready?\n \nRemember, you have to pay\n500z to fight.	準備好了嗎？\n \n記住，要戰鬥\n得支付500 Zeny。
+menu	Yes, let me fight!	好，讓我上場！
+menu	One moment, please.	請稍等一下。
+say	[Administrator]\nOk, see you later.	[管理員]\n好，待會見。
+say	[Administrator]\nI'm sorry but you don't have enough zeny.	[管理員]\n很抱歉，你的Zeny不夠。
+say	[SongYeunWoo]	[宋延宇]
+say	Please come back after registration.	請登記後再來。
+say	You had a single match already.\nYou can have a match once at a time.\nPlease re-enter if you want a match\nwith other monsters.	你已經進行過一場單挑了。\n一次只能進行一場比賽。\n如果想和其他魔物比賽，\n請重新進場。
+say	Welcome.\nWhich monster will you recall?	歡迎。\n你要召喚哪一隻魔物？
+menu	Group 1	第1組
+menu	Group 2	第2組
+menu	Group 3	第3組
+menu	Group 4	第4組
+menu	Group 5	第5組
+menu	Group 6	第6組
+menu	Group 7	第7組
+menu	Group 8	第8組
+menu	Group 9	第9組
+menu	Group 10	第10組
+menu	Group 11	第11組
+say	[SongYeunWoo]\nLet the fight begin!	[宋延宇]\n戰鬥開始！
+menu	Leather ribbon	皮革緞帶
+menu	Sitotoxism	食物中毒
+menu	Certificate of blood donation	捐血證明
+menu	Tarantulla	狼蛛
+menu	DangRangKwon	螳螂拳
+menu	Molar of Desert	沙漠臼齒
+menu	Hog Skeleton	豬骷髏
+menu	Cannibal Bear	食人熊
+menu	Miner	礦工
+menu	Fighting Dog	鬥犬
+menu	Mermaid Princess	人魚公主
+menu	Only Son	獨生子
+menu	SamYeupchoom	三葉蟲
+menu	Hunting Dog	獵犬
+menu	Nutcracker	胡桃鉗
+menu	Sea Horse	海馬
+menu	JAKK	傑克
+menu	Corpse	屍體
+menu	Onion Stem	洋蔥莖
+menu	Worm	蟲子
+menu	Autodoll	自動人偶
+menu	Girl with Matches	賣火柴的少女
+menu	Red Evil	紅魔
+menu	Naga	那伽
+menu	Mold	黴菌
+menu	Tracing Missiles	追蹤飛彈
+menu	Aryong	阿龍
+menu	Abiryong	阿比龍
+menu	Bacterium	細菌
+menu	Winning System	必勝系統
+menu	Fat Archer	胖弓手
+menu	Little black goat	小黑山羊
+menu	Perverted	變態
+menu	Treasure Box	寶箱
+menu	Greenhorn	菜鳥
+menu	Hurricane	颶風
+menu	External Hog	外來豬
+menu	Landlord of Maze	迷宮地主
+menu	Knight of grudge	怨恨騎士
+menu	Archer of grudge	怨恨弓手
+menu	Papillon	蝴蝶犬
+menu	Lip	嘴唇
+menu	Wendigo	溫迪哥
+menu	E Card	E卡
+menu	Tentacle Monster	觸手怪
+menu	Muscular Alarm	肌肉鬧鐘
+menu	Devil Cross	惡魔十字
+menu	Maggot	蛆
+menu	Large Frame	大骨架
+menu	Season of reading	讀書之秋
+menu	Shining Fingers	閃耀之指
+menu	Handbag	手提包
+menu	Major knight of grudge	怨恨騎士長
+menu	Queen	女王
+menu	Man of Fire	火之男
+menu	Sword of Executor	處刑人之劍
+menu	Mutant Dragon	突變龍
+menu	Mixed Soup	大雜燴湯
+menu	Great Sword	巨劍
+menu	Monster Bird	怪鳥
+menu	Torturer	拷問者
+menu	Warrior	戰士
+menu	Vice-Torturer	副拷問者
+menu	Huge Sword	大劍
+say	[SongHeeYeon]\n.....\nHi, there~\nThis is a field of fight.\nGot any questions?	[宋熙妍]\n……\n你好～\n這裡是戰鬥場。\n有什麼問題嗎？
+menu	A field of fight?	戰鬥場？
+menu	You got a minute lady?	小姐，妳有空嗎？
+menu	Get in.	進場。
+menu	Out.	離開。
+menu	Nope.	沒有。
+say	[SongHeeYeon]\nJust like the name of this place,\nit is a field for matches.\nWe have various monsters\nin different levels.	[宋熙妍]\n就像這裡的名字一樣，\n這是比賽用的場地。\n我們有各種不同等級的魔物。
+say	[SongHeeYeon]\n1st Class Boss Monsters are in middle of preparation yet.\nWe charge you a small fee to enter here.	[宋熙妍]\n1級頭目魔物還在準備中。\n進場要收一點費用。
+say	[SongHeeYeon]\nEh.... excuse me?\nAh, I'm afraid I have to work right now...\nSorry...	[宋熙妍]\n呃……什麼？\n啊，我現在恐怕得工作……\n抱歉……
+say	[SongHeeYeon]\nYes, thank you.\nHave a good time.	[宋熙妍]\n好的，謝謝。\n祝你玩得愉快。
+say	[SongHeeYeon]\nThank you.\nPlease come again.	[宋熙妍]\n謝謝。\n歡迎再來。
+say	[SongHeeYeon]\n........\nGoodbye...	[宋熙妍]\n……\n再見……
+say	[ChowAnAn]\nWant to go back?	[周安安]\n要回去嗎？
+say	[ChowAnAn]\nThank you.\nPlease come again.	[周安安]\n謝謝。\n歡迎再來。
+say	[ChowAnAn]\nThank you.	[周安安]\n謝謝。
+say	[PVP Narrator]\nHello and welcome!\nI am in charge of\nexplaining the PVP Modes.\nI am the PVP Narrator!	[PVP解說員]\n你好，歡迎！\n我負責說明PVP模式。\n我是PVP解說員！
+menu	What is PVP?	什麼是PVP？
+menu	What are the PVP Modes?	PVP有哪些模式？
+menu	What are the rules for PVP?	PVP有什麼規則？
+menu	Save Position.	儲存位置。
+menu	End Dialog.	結束對話。
+say	[PVP Narrator]\nIn short, PVP means\n' Player VS Player Mode '\nIt's a unique place for people\nto duel with each other.	[PVP解說員]\n簡單來說，PVP就是\n「玩家對戰模式」，\n是讓大家互相決鬥的特別場所。
+say	[PVP Narrator]\nJust tell the\n^3355FFGate Keeper^000000\nthat you want to try. He will\nlet you enter the PVP square.	[PVP解說員]\n只要告訴^3355FF守門人^000000你想試試看，\n他就會讓你進入PVP廣場。
+say	[PVP Narrator]\nBut, you need to be at\nleast level 31. And you\nmust pay 500 zeny entrance fee in order\nto enter a PVP fight square.	[PVP解說員]\n不過，你至少要31級，\n而且要支付500 Zeny的入場費\n才能進入PVP戰鬥廣場。
+say	[PVP Narrator]\nWhen you are qualified, you\ncan choose one of the two modes.\nYoyo Mode or Nightmare Mode.	[PVP解說員]\n符合資格的話，\n你可以從兩種模式中選一種：\n溜溜球模式或惡夢模式。
+say	[PVP Narrator]\nYoyo Mode is risk free.\nYou can experience PVP\nwithout any restriction or\npunishment. It is recommended\nthat you practice your skills\nhere before you move on.	[PVP解說員]\n溜溜球模式沒有風險。\n你可以體驗PVP，\n沒有任何限制或懲罰。\n建議你先在這裡練習技巧，\n再挑戰下一步。
+say	[PVP Narrator]\nNightmare Mode is very\ndangerous! Please be cautious,\nyou will lose some of your\nEXP when you are defeated. And\nthere is a small chance that\nyou will drop some equipment.	[PVP解說員]\n惡夢模式非常危險！請小心，\n被打倒時會失去一些經驗值，\n而且有小機率會掉落裝備。
+say	[PVP Narrator]\nHowever, if you win, the\nrewards can be great!\nTo avoid misunderstanding,\nyou should think twice\nbefore you go there...\nGood Luck!	[PVP解說員]\n不過，如果你贏了，\n獎勵可是很豐厚的！\n為了避免誤會，\n去之前請三思……\n祝你好運！
+say	[PVP Narrator]\nEach of the fight squares\nhave a row of Narrators and\nchoose them based on your\nqualifications.	[PVP解說員]\n每個戰鬥廣場都有一排解說員，\n請依照你的資格選擇。
+say	[PVP Narrator]\nEach Narrator will ask\nwhich of the five PVP maps\nyou wish to go to.\nChoose, and go in!	[PVP解說員]\n每位解說員都會問你\n要去5張PVP地圖中的哪一張。\n選好就進去吧！
+say	[PVP Narrator]\nEach map has a limitation on\nthe number of people who can\nparticipate. So you will see\nfigures in the corner showing\n'Attendee/Total'.	[PVP解說員]\n每張地圖都有參加人數上限。\n所以你會在角落看到\n「參加人數／總人數」的數字。
+say	[PVP Narrator]\nAlso, there is a hidden EXP\nvalue in PVP mode. This EXP\nscore will only apply inside\nof the PVP zone, so do not\nworry.	[PVP解說員]\n另外，PVP模式有隱藏的經驗值。\n這個經驗值分數只在PVP區域內有效，\n所以不用擔心。
+say	[PVP Narrator]\nEvery player's EXP at the\nbeginning is usually 5 points.\nIf you win, it will\nincrease by 1 point	[PVP解說員]\n每位玩家一開始的經驗值通常是5點。\n贏了的話，會增加1點
+say	[PVP Narrator]\nIn the same way, when you\nlose... Your EXP will\ndrop by 5 points.\nSo be careful!	[PVP解說員]\n同樣地，輸了的話……\n你的經驗值會減少5點。\n所以要小心！
+say	[PVP Narrator]\nWhen you are defeated\nAnd your EXP is equal\nto or less than 0,\nYou will be removed from PVP\nand your duel is finished!	[PVP解說員]\n當你被打倒，\n而且經驗值等於或低於0時，\n你就會被移出PVP，\n你的決鬥也就結束了！
+say	[PVP Narrator]\nHowever, if your EXP is more\nthan 0. You can still get help\nthrough other players healing...\nDo you get it?	[PVP解說員]\n不過，如果你的經驗值大於0，\n還是可以靠其他玩家治療來幫你……\n懂了嗎？
+say	[PVP Narrator]\nThe fighting commands inside of\nPVP are the same as the normal.\nAll the basic controls are the\nsame.	[PVP解說員]\nPVP裡的戰鬥指令和平常一樣。\n所有基本操作都相同。
+say	[PVP Narrator]\nHowever, there is one thing...\nWithin the PVP fight square\nand PVP fighting zones,\nyou cannot save your position.\nRemember well... These rules\ncan help to ensure your victory.	[PVP解說員]\n不過，有一件事……\n在PVP戰鬥廣場和PVP戰鬥區域內，\n不能儲存位置。\n好好記住……這些規則能幫你確保勝利。
+say	[PVP Narrator]\nPosition successfully saved...\nThank you very much!\nWe will see you again soon.	[PVP解說員]\n位置儲存成功……\n非常感謝！\n很快再見。
+say	[PVP Narrator]\nWith war raging between monsters\nand humans, this competition\namong people - PVP -\nencourages us all to get\nstronger. Come again,\nwe welcome your challenge!	[PVP解說員]\n魔物與人類之間戰火正烈，\n而人與人之間的競賽──PVP──\n激勵我們所有人變得更強。\n歡迎再來，我們期待你的挑戰！
+say	[Gate Keeper]\nGlad to be of service.\nI will open the PVP fight\nsquare for you! If you have\nany questions about the PVP\nmodes or rules, Please ask\nthe Narrator...	[守門人]\n很高興為您服務。\n我會為你開啟PVP戰鬥廣場！\n如果對PVP模式或規則有任何問題，\n請問解說員……
+menu	^FF5533' PvP Nightmare Mode'^000000	^FF5533「PvP惡夢模式」^000000
+menu	^3355FF' PvP Yoyo Mode'^000000	^3355FF「PvP溜溜球模式」^000000
+menu	^3355FF' PvP Event Mode'^000000	^3355FF「PvP活動模式」^000000
+say	[Gate Keeper]\nI am sorry, but currently the Nightmare mode service is not available.\nPlease use the Yoyo Mode instead. We apologize for the inconvenience.	[守門人]\n很抱歉，目前不提供惡夢模式服務。\n請改用溜溜球模式。造成不便，敬請見諒。
+say	[Gate Keeper]\nThe admission fee is 500 Zeny.\nDo you want to move\nto the Yoyo Mode\nfight square?	[守門人]\n入場費是500 Zeny。\n你要移動到溜溜球模式戰鬥廣場嗎？
+menu	Move	移動
+say	[Gate Keeper]\nExcuse me, but\ndid you not come prepared?\nDouble check that you have the\n500 Zeny entrance fee, and\nthat you are at least level 31!	[守門人]\n不好意思，你是不是沒準備好？\n請再確認你有500 Zeny的入場費，\n而且至少有31級！
+say	[Gate Keeper]\nWith war raging between monsters\nand humans, this competition\namong people - PVP -\nencourages us all to get\nstronger. Come again,\nwe welcome your challenge!	[守門人]\n魔物與人類之間戰火正烈，\n而人與人之間的競賽──PVP──\n激勵我們所有人變得更強。\n歡迎再來，我們期待你的挑戰！
+say	[Gate Keeper]\nWelcome!\nPlease double check\nthat you have the admission or viewing ticket.	[守門人]\n歡迎！\n請再確認你有入場券或觀賽券。
+say	[Gate Keeper]\nEh? You don't have it? Then I\nam sorry, this fight square is\nonly for people who have\nadmission or viewing tickets.\nYou cannot come in without it.	[守門人]\n咦？你沒有嗎？那很抱歉，\n這個戰鬥廣場只開放給\n有入場券或觀賽券的人。\n沒有的話不能進來。
+say	[Gate Keeper]\nYes, thank you for participating. Have fun!	[守門人]\n好的，謝謝你的參加。祝你玩得愉快！
+say	[Gate Keeper]\nWith war raging between monsters\nand humans, This competition\namong people - PVP -\nencourages us all to get\nstronger. Come again,\nwe welcome your challenge!	[守門人]\n魔物與人類之間戰火正烈，\n而人與人之間的競賽──PVP──\n激勵我們所有人變得更強。\n歡迎再來，我們期待你的挑戰！
+say	[PVP Fight Square Reception Staff]\nSorry, but you base level has to be between LV {*} and LV {*}.	[PVP戰鬥廣場接待員]\n抱歉，你的基本等級必須在{*}級到{*}級之間。
+menu	pvp_n_8-1	{keep}
+menu	pvp_n_8-2	{keep}
+menu	pvp_n_8-3	{keep}
+menu	pvp_n_8-4	{keep}
+menu	pvp_n_8-5	{keep}
+menu	Sandwich	三明治室
+menu	Lock on	雷達鎖定室
+menu	Four Room	四通道室
+menu	Under cross	反十字室
+menu	Compass Room	羅盤室
+say	[PVP Fight Square Reception Staff]\nThis map is currently full.	[PVP戰鬥廣場接待員]\n這張地圖目前已滿。
+say	[PVP Combat Square Register Staff]\nEh? How did you get in here?\nThis is the entrance for players only.\nFor details about viewers please proceed to the Register Staff on your right.	[PVP戰鬥廣場登記員]\n咦？你是怎麼進來的？\n這裡是選手專用入口。\n觀眾相關事宜請找你右手邊的登記員。
+menu	Combat Square one	戰鬥廣場一
+say	[PVP Combat Square Register Staff]\n'{*}'\nAre you ready?!	[PVP戰鬥廣場登記員]\n「{*}」\n準備好了嗎？！
+say	[PVP Combat Square Register Staff]\nOK! I will send you inside\nGood luck!	[PVP戰鬥廣場登記員]\n好！我這就送你進去。\n祝你好運！
+say	[PVP Combat Square Register Staff]\nCome back anytime you are ready.	[PVP戰鬥廣場登記員]\n準備好了隨時再來。
+say	[PVP Compete Square Register Staff]\nThis is the entrance for viewers.\nFor details about players entrance please proceed to the Register Staff on your left.	[PVP競技廣場登記員]\n這裡是觀眾入口。\n選手入場相關事宜請找你左手邊的登記員。
+menu	Compete Square one	競技廣場一
+say	[PVP Combat Square Register Staff]\nYou got it, thanks for participating. Have fun!	[PVP戰鬥廣場登記員]\n沒問題，謝謝你的參加。祝你玩得愉快！
+say	[Combat Square Staff]\nMay I help you?	[戰鬥廣場職員]\n有什麼需要幫忙的嗎？
+menu	To the center viewer seat.	前往中央觀眾席。
+menu	Leave Combat Square.	離開戰鬥廣場。
+menu	To the side viewer seat.	前往側邊觀眾席。
+say	[Combat Square Staff]\nDid you have fun in Combat Square?\nMay I ask where you want to go?	[戰鬥廣場職員]\n在戰鬥廣場玩得開心嗎？\n請問你想去哪裡？
+menu	Alberta.	艾爾貝塔。

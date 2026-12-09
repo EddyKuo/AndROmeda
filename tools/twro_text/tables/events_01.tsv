@@ -1,0 +1,170 @@
+# source: rathena/npc/events/gdevent_aru.txt
+# source: rathena/npc/events/god_se_festival.txt
+say	[Dwarf]\nHey did you see an ugly Goblin come by? He stole something from me!	[得臥普]\n喂，你有沒有看到一隻醜哥布靈經過？他偷了我的東西！
+say	[Dwarf]\nHelp me!\nPlease, help me!	[得臥普]\n救救我！\n拜託，救救我！
+menu	What happened?	發生什麼事了？
+menu	Nevermind.	沒事。
+say	[Dwarf]\nI am Morestone and I collect rare gems.	[得臥普]\n我叫魔惡斯屯，專門收集稀有寶石。
+say	[Morestone]\nIn my travels, I was told that there were a lot of gems in Valfreyja and Nidhoggur, so I came down here.\nBut here, the soil is very hard to dig into. Fortunately, my ^3131FFPickaxe^000000 never lets me down!	[魔惡斯屯]\n我在旅途中聽說發菲依雅和尼德霍格一帶有很多寶石，所以就來到這裡了。\n可是這裡的土非常難挖。幸好我的^3131FF十字鎬^000000從來沒讓我失望過！
+menu	Pickaxe!	十字鎬！
+say	[Morestone]\nYes, my beloved pickaxe!\nI always carry it with me, you know?	[魔惡斯屯]\n對，我心愛的十字鎬！\n我總是隨身帶著它，你知道嗎？
+say	[Morestone]\nWe started working here together.\nAfter a few days, we finally found something!	[魔惡斯屯]\n我們一起在這裡開工。\n挖了幾天之後，終於挖到東西了！
+menu	Something strange??	奇怪的東西？？
+say	[Morestone]\nNo, but it was worth quite a lot.\nBut we did not have much time to celebrate. Suddenly, a monster appeared that stole my pickaxe.\nHis name was^3131FFKublin^000000!	[魔惡斯屯]\n不是，不過那東西相當值錢。\n可是我們還來不及慶祝，突然就冒出一隻魔物，把我的十字鎬偷走了。\n牠的名字叫^3131FF庫布林^000000！
+say	[Morestone]\nHe stole my Pickaxe!\nI can't live without it...	[魔惡斯屯]\n牠偷了我的十字鎬！\n沒有它我活不下去啊……
+say	[{*}]\nIs this the pickaxe that you've been looking for?	[{*}]\n這就是你在找的十字鎬嗎？
+say	[Morestone]\nYou found my Pickaxe?\nShow me, please!	[魔惡斯屯]\n你找到我的十字鎬了？\n拜託，讓我看看！
+say	[Morestone]\nOh, my! You've returned it to me!\nMy precious pickaxe, I thought I lost you forever.	[魔惡斯屯]\n喔，天啊！你把它還給我了！\n我寶貝的十字鎬，我還以為永遠失去你了。
+say	[Morestone]\nYou are great! What guild are you from?\nCould it be Gravity or Mercury?	[魔惡斯屯]\n你真了不起！你是哪個公會的？\n該不會是 Gravity 還是 Mercury 吧？
+say	[{*}]\nI am a member of the ^3131FF{*}^.	[{*}]\n我是^3131FF{*}^公會的成員。
+say	[Morestone]\nOh... That guild will receive my greatest respect.	[魔惡斯屯]\n喔……我會給那個公會最崇高的敬意。
+say	[Morestone]\nOh! My friend, I am very grateful for your help.\nAs a reward, I will tell you about a mysterious area I have discovered recently.	[魔惡斯屯]\n喔！朋友，真的很感謝你的幫忙。\n作為謝禮，我告訴你一個我最近發現的神秘區域吧。
+menu	A mysterious area?	神秘區域？
+say	[Morestone]\nThat's right. I found it when I was digging around here.\nIt looks like it was made for some special purpose, but since there are no gems around there, I have no interest in it.	[魔惡斯屯]\n沒錯。是我在這附近挖掘時發現的。\n看起來像是為了某種特殊目的建造的，不過那附近沒有寶石，所以我沒什麼興趣。
+say	[Morestone]\nInstead of going there alone, I think it would be more fun to go with your friends...	[魔惡斯屯]\n與其一個人去，我想跟朋友們一起去應該會更好玩……
+say	[Morestone]\nIf you want, I can take ^3131FFyou and your guild members^000000 to explore that area.\nDo you want to go there now?	[魔惡斯屯]\n如果你想去，我可以帶^3131FF你和你的公會成員^000000去探索那個區域。\n要現在就去嗎？
+menu	Wait! I'm not ready yet.	等等！我還沒準備好。
+say	[Morestone]\nTake your time, and find a place to gather your friends.	[魔惡斯屯]\n慢慢來，找個地方把你的朋友們集合起來吧。
+say	[Morestone]\nAlright! Let's go.\nIf your friends visit me again later, I will guide them to that area again.\nDon't forget, dwarves are grateful beings! Hahaha!	[魔惡斯屯]\n好！我們走吧。\n之後你的朋友再來找我的話，我也會再帶他們去那個區域。\n別忘了，得臥普可是知恩圖報的！哈哈哈！
+say	[Morestone]\nI will tell you how to find him.\nKublin wears a ridiculous golden hat, It should be easy to recognise him by that.	[魔惡斯屯]\n我告訴你怎麼找到牠吧。\n庫布林戴著一頂可笑的金色帽子，應該很容易認出來。
+say	[Dwarf]\nAhhh...	[得臥普]\n啊啊……
+say	[Morestone]\nI, Morestone, have made an alliance with the {*} guild.\nOh, you are a member.\nWould you like to go to the mysterious area?	[魔惡斯屯]\n我，魔惡斯屯，已經和{*}公會結盟了。\n喔，你是成員啊。\n要去那個神秘區域嗎？
+menu	Let's go.	走吧。
+say	[Morestone]\nI hope you enjoy yourself, my friend.	[魔惡斯屯]\n祝你玩得愉快，朋友。
+say	[Morestone]\nIf you need my assistance, just ask.\nAh! Dont forget, I hate monsters! So I don't want to see them. It will be better if you ask for another favour.	[魔惡斯屯]\n需要我幫忙的話儘管說。\n啊！別忘了，我最討厭魔物了！所以我不想看到牠們。你最好拜託我別的事。
+say	[Dwarf]\nAh....	[得臥普]\n啊……
+say	[Morestone]\nI, Morestone, have made an alliance with the {*} guild.\nHm, you're not a member.\nCould you please give them my greetings?	[魔惡斯屯]\n我，魔惡斯屯，已經和{*}公會結盟了。\n嗯，你不是成員。\n可以幫我向他們問好嗎？
+say	[Morestone]\n[Morestone]\nI, Morestone, have made an alliance with the {*} guild.\nOh, you are a member.\nWould you like to go to the mysterious area?	[魔惡斯屯]\n[魔惡斯屯]\n我，魔惡斯屯，已經和{*}公會結盟了。\n喔，你是成員啊。\n要去那個神秘區域嗎？
+say	[Morestone]\nTake your time, and find a place to gather you friends.	[魔惡斯屯]\n慢慢來，找個地方把你的朋友們集合起來吧。
+say	- Wait!! -\n- You're carrying too many items, -\n- you can't receive the materials. -\n- Please use the Kafra Services, -\n- and come back later. -	- 等一下！！ -\n- 你身上的物品太多了， -\n- 無法領取材料。 -\n- 請先利用卡普拉服務， -\n- 之後再來。 -
+say	A lonely clown is juggling.	一個孤單的小丑正在耍雜耍。
+say	When looked at closely, the clown is just a puppet that looks like a human.	仔細一看，這個小丑只是一個長得像人的人偶。
+say	The clown stops, then starts moving in accordance to your movements, noises start to emit from it's mouth.	小丑停了下來，接著配合你的動作動了起來，嘴裡開始發出聲音。
+say	[Pierrot Pier]\nBeep beep beep.\nHello, my friends!	[小丑皮埃爾]\n嗶嗶嗶。\n哈囉，我的朋友們！
+say	[Pierrot Pier]\nI am the loyal servant of Gergath, and I have finally received my orders.\nI am happy to hear all the laughter, but without my master's permission, I can't do anything.	[小丑皮埃爾]\n我是傑爾高斯忠實的僕人，終於接到命令了。\n聽到大家的笑聲我很開心，但沒有主人的許可，我什麼都不能做。
+say	[Pierrot Pier]\nDid you get permission from Gergath?	[小丑皮埃爾]\n你有得到傑爾高斯的許可嗎？
+menu	I need to check that.	我需要確認一下。
+say	[Pierrot Pier]\nPlease give me the palm of your hand.	[小丑皮埃爾]\n請把手掌伸出來給我。
+say	[Pierrot Pier]\nLet me see...	[小丑皮埃爾]\n讓我看看……
+say	[Pierrot Pier]\nHm...	[小丑皮埃爾]\n嗯……
+say	[Pierrot Pier]\nOkay, I see...	[小丑皮埃爾]\n好，我懂了……
+say	[Pierrot Pier]\nIndeed...	[小丑皮埃爾]\n原來如此……
+say	[Pierrot Pier]\nVerification completed!	[小丑皮埃爾]\n驗證完成！
+say	[Pierrot Pier]\nHm? that's right.\nWhen is that person coming? I am very bored~!	[小丑皮埃爾]\n嗯？沒錯。\n那個人什麼時候才會來？我好無聊喔～！
+say	[Pierrot Pier]\n^3131FF<You're someone who can only think about nonsense everyday, you have no focus at all.>^000000	[小丑皮埃爾]\n^3131FF<你每天只會想些有的沒的，一點專注力都沒有。>^000000
+say	[Pierrot Pier]\nHm? You don't think so?	[小丑皮埃爾]\n嗯？你不這麼覺得？
+say	[Pierrot Pier]\nHaha, I'm just kidding. Beep beep.\nAh, you are the one my master speaks of.	[小丑皮埃爾]\n哈哈，開玩笑的啦。嗶嗶。\n啊，你就是我主人說的那個人。
+say	[Pierrot Pier]\nCome, the Gergath has left a message for you.\nIt's a bit old, but it should still be legible.	[小丑皮埃爾]\n來，傑爾高斯留了一段訊息給你。\n有點舊了，不過應該還看得清楚。
+say	[Pierrot Pier]\nAlright, let's begin!	[小丑皮埃爾]\n好，我們開始吧！
+say	[Pierrot Pier]\nLet's talk after I finished reading my master's message. Beep beep.	[小丑皮埃爾]\n等我讀完主人的訊息再聊吧。嗶嗶。
+say	[Pierrot Pier]\nMy master Gergath sincerely wishes you joy for you and your family everyday.	[小丑皮埃爾]\n我的主人傑爾高斯衷心祝福你和你的家人天天快樂。
+say	[Pierrot Pier]\nAlright, would you like to play the game Gergath has prepared for you?	[小丑皮埃爾]\n好了，要不要玩玩傑爾高斯為你準備的遊戲呢？
+menu	Game instructions.	遊戲說明。
+menu	Skip instructions.	跳過說明。
+menu	Refuse game.	拒絕遊戲。
+say	[Pierrot Pier]\nThe game prepared by my master is very unique, yet simple and fun!	[小丑皮埃爾]\n我主人準備的遊戲非常獨特，卻又簡單好玩！
+say	[Pierrot Pier]\nIt's called "Find the Treasure Map"!!	[小丑皮埃爾]\n遊戲名稱叫做「尋找藏寶圖」！！
+say	[Pierrot Pier]\nDo you see this large and green field? Beep, beep?\nI will show you the most incredible magic here.\nI will turn this place very white. Veeery white!	[小丑皮埃爾]\n你看到這片綠油油的廣大原野了嗎？嗶，嗶？\n我要在這裡表演最不可思議的魔法。\n我會把這裡變成一片雪白。超～級白！
+say	[Pierrot Pier]\nThe game instruction is just to find the treasure map within the time limit.\nSounds easy, right?	[小丑皮埃爾]\n遊戲規則就是在時間限制內找到藏寶圖。\n聽起來很簡單吧？
+say	[Pierrot Pier]\nOh, you don't want to play?	[小丑皮埃爾]\n喔，你不想玩嗎？
+say	[Pierrot Pier]\nOkay, I'm ready to begin.\nShall we start? Beep, beep?	[小丑皮埃爾]\n好，我準備好了。\n要開始了嗎？嗶，嗶？
+menu	Start.	開始。
+say	[Pierrot Pier]\nLet me know when you are ready.	[小丑皮埃爾]\n準備好了就告訴我。
+say	[Pierrot Pier]\nAlright! Let us begin!	[小丑皮埃爾]\n好！我們開始吧！
+say	[Pierrot Pier]\nLadies, and gentlemen.	[小丑皮埃爾]\n各位女士，各位先生。
+say	[Pierrot Pier]\nWho will find the treasure map in this white world?	[小丑皮埃爾]\n誰能在這片雪白的世界裡找到藏寶圖呢？
+say	[Pierrot Pier]\nAmongst all of you, who shall be the lucky one?	[小丑皮埃爾]\n在你們之中，誰會是那位幸運兒呢？
+say	[Pierrot Pier]\nLet the game.. Begin!	[小丑皮埃爾]\n遊戲……開始！
+say	[Pierrot Pier]\nDid you find the treasure map?\nShow me what you have in your hands! Beep, beep!	[小丑皮埃爾]\n你找到藏寶圖了嗎？\n讓我看看你手上拿著什麼！嗶，嗶！
+say	[Pierrot Pier]\nWow~~!!\nSuccess~!!\nWhat a success~!!	[小丑皮埃爾]\n哇～～！！\n成功了～！！\n大成功～！！
+say	[Pierrot Pier]\nAhh, what a shame, it seems like you haven't found the treasure map yet.\nQuickly! Your time is running out! Hurry up!	[小丑皮埃爾]\n啊，真可惜，你好像還沒找到藏寶圖。\n快點！時間快不夠了！動作快！
+say	[Pierrot Pier]\nI don't see anything. Have you even started yet? Beep?\nHehe, while you're talking to me, the time is slowly ticking away~	[小丑皮埃爾]\n我什麼都沒看到。你到底開始了沒？嗶？\n嘿嘿，你在跟我說話的時候，時間也在一點一點流逝喔～
+say	[Pierrot Pier]\nWah, why is it like this~!!\nNot enough? But this makes the game fun, no? Hahaha!	[小丑皮埃爾]\n哇，怎麼會這樣～！！\n不夠？可是這樣遊戲才好玩嘛，不是嗎？哈哈哈！
+say	[Pierrot Pier]\nWhat did you think?	[小丑皮埃爾]\n你覺得怎麼樣？
+menu	It was pretty hard.	滿難的。
+menu	I should've been successful...	我應該要成功的……
+say	[Pierrot Pier]\nIt's like trying to find a needle in a haystack!\nIt's hard, but if you find it, it's worth ten times the effort. Beep, beep.	[小丑皮埃爾]\n這就像大海撈針一樣！\n雖然很難，但只要找到了，就值得十倍的努力。嗶，嗶。
+say	[Pierrot Pier]\nAaah~! Time is gold.\nPrecious time goes by so fast.	[小丑皮埃爾]\n啊～～！一寸光陰一寸金。\n寶貴的時間過得好快啊。
+say	[Pierrot Pier]\nI, Pierrot Piere, am not a heartless clown! Beep beep.	[小丑皮埃爾]\n我，小丑皮埃爾，可不是什麼冷血的小丑！嗶嗶。
+say	[Pierrot Pier]\nYour success is my happiness!\nI'll give you one more chance. How's that? Beep?	[小丑皮埃爾]\n你的成功就是我的幸福！\n我再給你一次機會，怎麼樣？嗶？
+say	[Pierrot Pier]\nHow did you do it?	[小丑皮埃爾]\n你是怎麼辦到的？
+say	[Pierrot Pier]\nYou managed to find a needle in a haystack!\nAmazing!	[小丑皮埃爾]\n你竟然大海撈針成功了！\n太厲害了！
+say	[Pierrot Pier]\nYou've completeled an unbelievable task, I will give you the wonderful gift master has prepared!! Ha!	[小丑皮埃爾]\n你完成了一項不可思議的任務，我就把主人準備的美妙禮物送給你吧！！哈！
+say	[Pierrot Pier]\nIncredible! Unbelievable! Beep beep!	[小丑皮埃爾]\n太驚人了！難以置信！嗶嗶！
+say	[Pierrot Pier]\nDid you have fun?	[小丑皮埃爾]\n玩得開心嗎？
+say	[Pierrot Pier]\nSeeing your smiles, makes Pierrot feel very happy~	[小丑皮埃爾]\n看到你們的笑容，皮爾也覺得好開心～
+say	[Pierrot Pier]\nI hope to see you again very soon, I must go back to being a doll now.\nSee you next time!	[小丑皮埃爾]\n希望很快能再見到你，我得變回人偶了。\n下次見！
+say	[Pierrot Pier]\nLet me see.	[小丑皮埃爾]\n讓我看看。
+say	[Pierrot Pier]\nDid you get permission from the Gergath?	[小丑皮埃爾]\n你有得到傑爾高斯的許可嗎？
+say	[Pierrot Pier]\n^3131FF<Although you're a weirdo, you seem to be very dedicated>^000000. Beep beep.	[小丑皮埃爾]\n^3131FF<雖然你是個怪人，但好像非常專注>^000000。嗶嗶。
+say	[Pierrot Pier]\nThe one my lord appointed is ^3131FF< someone who leads many people >^000000. Beep.	[小丑皮埃爾]\n我主人指定的人是^3131FF<帶領眾人的人>^000000。嗶。
+say	[Pierrot Pier]\nPierrot wants to be someone like that, too. Beep.	[小丑皮埃爾]\n皮爾也想成為那樣的人。嗶。
+say	[Pierrot Pier]\nCongratulations, you have succeeded!\nI will talk to your leader about other details.	[小丑皮埃爾]\n恭喜，你成功了！\n其他細節我會再跟你們的會長說。
+say	[Pierrot Pier]\nDid you find the treasure?\nShow me that thing you are holding, now!	[小丑皮埃爾]\n你找到寶藏了嗎？\n快讓我看看你拿著的東西！
+say	Incorrect password.	密碼錯誤。
+say	How can I help you?	有什麼需要幫忙的嗎？
+menu	Reset.	重設。
+say	Completed.	完成。
+say	Good bye~	再見～
+say	[Festival Manager]\nI am the festival NPC manager for the God SE quest.\nPlease enter your password.	[慶典管理員]\n我是 God SE 任務的慶典 NPC 管理員。\n請輸入密碼。
+say	[Festival Manager]\nPassword is incorrect.	[慶典管理員]\n密碼錯誤。
+say	[Festival Manager]\nWhat would you like to do?	[慶典管理員]\n你想做什麼？
+menu	Disable festival NPCs	關閉慶典 NPC
+menu	Enable festival NPCs	啟用慶典 NPC
+say	[Festival Manager]\nEnding festivals and disabling NPCs.	[慶典管理員]\n結束慶典，關閉 NPC。
+say	[Festival Manager]\nResetting festivals and enabling NPCs.	[慶典管理員]\n重設慶典，啟用 NPC。
+say	[Rmimi Ravies]\nThis is the flower.\nThis is just a formality, but let me check your qualifications.	[蕾咪咪 拉比斯]\n這就是那朵花。\n只是例行手續，讓我確認一下你的資格。
+say	[Rmimi Ravies]\nYour qualification is verified as a Guild master.	[蕾咪咪 拉比斯]\n已確認你具備公會會長的資格。
+say	[Rmimi Ravies]\nI wonder if you know what this flower's use is... Let me explain it to you.	[蕾咪咪 拉比斯]\n不知道你曉不曉得這朵花的用途……我來跟你說明吧。
+say	[Rmimi Ravies]\nThis is the holy flower given by the Wish Maiden in Valkyrie, it can summon certain monsters by certain summoners.	[蕾咪咪 拉比斯]\n這是巴基力的祈願女神賜予的聖花，能由特定的召喚師召喚出特定的魔物。
+say	[Rmimi Ravies]\nThere are only two summoners in this world...\nMe and my sister Rhehe...	[蕾咪咪 拉比斯]\n這世上只有兩位召喚師……\n就是我和我妹妹蕾嘿嘿……
+say	[Rmimi Ravies]\nWe are totllly different, but we can...	[蕾咪咪 拉比斯]\n我們完全不一樣，不過我們能……
+say	[Rmimi Ravies]\n...................................	[蕾咪咪 拉比斯]\n…………………………………
+say	[Rmimi Ravies]\nAnyway,\nDo you want to summon monsters?	[蕾咪咪 拉比斯]\n總之，\n你想召喚魔物嗎？
+menu	Do not summon	不召喚
+menu	Summon, please	請召喚
+say	[Rmimi Ravies]\nI don't like to be interrupted by others..	[蕾咪咪 拉比斯]\n我不喜歡被別人打擾……
+say	[Rmimi Ravies]\nBut it's just business.	[蕾咪咪 拉比斯]\n不過這也只是工作。
+say	[Rmimi Ravies]\nI will explain to you how to summon monsters.\nThis flower can summon the monsters 'Valkyrie's Blessing' and 'Valkyrie's Present' for one hour here in Juno.	[蕾咪咪 拉比斯]\n我來說明怎麼召喚魔物。\n這朵花可以在朱諾這裡召喚「巴基力的祝福」和「巴基力的禮物」這兩種魔物，持續1小時。
+say	[Rmimi Ravies]\nAn announcement will be made stating which monster is summoned.\nThis festival is given by the Wish maiden for all adventurers to enjoy all over the world.	[蕾咪咪 拉比斯]\n召喚時會發布公告，說明召喚了哪一種魔物。\n這場慶典是祈願女神為了讓世界各地的冒險家同樂而舉辦的。
+say	[Rmimi Ravies]\nNow, are you ready to summon monsters?	[蕾咪咪 拉比斯]\n那麼，準備好召喚魔物了嗎？
+menu	No, I'm not ready now.	不，我還沒準備好。
+menu	Yes! I'm ready for that.	是！我準備好了。
+say	[Rmimi Ravies]\nIf you are not ready, why did you come to me?	[蕾咪咪 拉比斯]\n沒準備好的話，你來找我做什麼？
+say	[Rmimi Ravies]\nI'll be waiting until you are ready.\nIt is just business afterall.	[蕾咪咪 拉比斯]\n我會等到你準備好為止。\n畢竟這只是工作。
+say	[Rmimi Ravies]\nNow we are ready.	[蕾咪咪 拉比斯]\n好，準備完成了。
+say	[Rmimi Ravies]\nOk, we would ge started to summon monsters.	[蕾咪咪 拉比斯]\n好，我們要開始召喚魔物了。
+say	[Rmimi Ravies]\nHave a good time.	[蕾咪咪 拉比斯]\n祝你玩得愉快。
+say	[Rmimi Ravies]\nIt seems that a Valkyrie's Blessing summoning ritual is already in progress elsewhere.	[蕾咪咪 拉比斯]\n其他地方好像已經在進行巴基力的祝福召喚儀式了。
+say	[Rmimi Ravies]\nPlease try again later.	[蕾咪咪 拉比斯]\n請稍後再試。
+say	[Rmimi Ravies]\nIt seems you are not worthy.	[蕾咪咪 拉比斯]\n看來你不夠格。
+say	[Rmimi Ravies]\nI don't know how you obtained that flower, but if you're not capable of leading others.. then you cannot continue.	[蕾咪咪 拉比斯]\n我不知道你是怎麼拿到那朵花的，不過如果你沒有帶領他人的能力……就不能繼續。
+say	[Rmimi Ravies]\nToo tough?\nWell, what can you do, that's part of the job.	[蕾咪咪 拉比斯]\n太嚴格了？\n嗯，沒辦法，這是工作的一部分。
+say	[Rmimi Ravies]\nDon't you have any voucher?	[蕾咪咪 拉比斯]\n你沒有任何憑證嗎？
+say	[Rhehe Ravies]\nA flower!!\nShall we proceed?	[蕾嘿嘿 拉比斯]\n是花耶！！\n我們開始吧？
+say	[Rhehe Ravies]\nEeeeh, so young and yet you're a guild master? Your guildsmen must be jealous.	[蕾嘿嘿 拉比斯]\n咦～～這麼年輕就當上公會會長了？你的公會成員一定很羨慕吧。
+say	[Reumimi Ravies]\nI'm not sure if you understand the uses for that flower, so I'll briefly explain.	[蕾咪咪 拉比斯]\n我不確定你懂不懂那朵花的用途，所以簡單說明一下。
+say	[Reumimi Ravies]\nThat flower has been passed down as a gift from the Valkyrie Wish Maiden herself.\nIt may be used to summon special monsters through summoners in special areas.	[蕾咪咪 拉比斯]\n那朵花是巴基力的祈願女神親自賜予、代代相傳下來的禮物。\n可以透過召喚師，在特殊區域召喚出特殊的魔物。
+say	[Rhehe Ravies]\nThere are only two summoners in existence who are capable of using that flower.\nOne is me, and the other is my twin sister Reumimi.	[蕾嘿嘿 拉比斯]\n這世上能使用那朵花的召喚師只有兩位。\n一位是我，另一位是我的雙胞胎姊姊蕾咪咪。
+say	[Rhehe Ravies]\nTwin sisters, but we do not have much alike, little fingers in front of you ...	[蕾嘿嘿 拉比斯]\n雖然是雙胞胎姊妹，但我們一點都不像，在你面前的小指頭……
+say	[Rhehe Ravies]\n..................................\n.....Oops! I wasn't supposed to tell anyone...	[蕾嘿嘿 拉比斯]\n…………………………………\n……哎呀！這不能跟任何人說的……
+say	[Rhehe Ravies]\n... Hehehe, anyways let's move on.\nSo do you wish to summon or not!?	[蕾嘿嘿 拉比斯]\n……嘿嘿嘿，總之我們繼續吧。\n你到底要不要召喚！？
+menu	Summon	召喚
+say	[Rhehe Ravies]\n...*Cries*.	[蕾嘿嘿 拉比斯]\n……*哭哭*。
+say	[Rhehe Ravies]\nIf you've got no business with me, please don't start a conversation.\nIf it were my sister, she would've humiliated you for it.	[蕾嘿嘿 拉比斯]\n沒事找我的話，就不要跟我搭話。\n要是我姊姊，早就把你羞辱一頓了。
+say	[Rhehe Ravies]\nOkay then, I'll explain a little about the summoning ritual.\nHere in Juno, the summoning ritual through the use of that flower will summon Valkyrie's Blessing and Valkyrie's Gift.\nThe effects of the summoning ritual will last approximately one hour.	[蕾嘿嘿 拉比斯]\n好吧，我來稍微說明一下召喚儀式。\n在朱諾這裡，用那朵花進行召喚儀式，會召喚出巴基力的祝福和巴基力的禮物。\n召喚儀式的效果大約會持續1小時。
+say	[Rhehe Ravies]\nDuring the summoning ritual, continuous broadcasts will be made.\nIt is a courtesy of the Valkyrie Wish Maiden, in order to unite adventurers from all over to participate in the festival.	[蕾嘿嘿 拉比斯]\n召喚儀式進行期間，會持續發布廣播。\n這是巴基力的祈願女神的好意，為了讓各地的冒險家一起來參加慶典。
+say	[Rhehe Ravies]\nAre you ready to begin the summoning ritual~?	[蕾嘿嘿 拉比斯]\n準備好開始召喚儀式了嗎～？
+menu	No, not yet.	不，還沒。
+menu	Yes! I'm ready!	是！我準備好了！
+say	[Rhehe Ravies]\nYou're not even ready, why bother talking to me?	[蕾嘿嘿 拉比斯]\n你根本還沒準備好，幹嘛跟我說話？
+say	[Rhehe Ravies]\nOh well, if you've got other things to do then I'll wait.\nAfter all, that's also part of my job.	[蕾嘿嘿 拉比斯]\n好吧，如果你還有別的事要做，那我就等你。\n畢竟這也是我工作的一部分。
+say	[Rhehe Ravies]\nVery well, then I will check for a reasonable time to begin the summoning ritual.	[蕾嘿嘿 拉比斯]\n好，那我來看看什麼時候適合開始召喚儀式。
+say	[Rhehe Ravies]\nGood! Now seems like a good time, so let's begin!	[蕾嘿嘿 拉比斯]\n很好！現在看起來時機不錯，我們開始吧！
+say	[Rhehe Ravies]\nI hope you enjoy yourself!	[蕾嘿嘿 拉比斯]\n祝你玩得開心！
+say	[Rhehe Ravies]\n*Cries*\nIt doesn't seem like now is a good time.	[蕾嘿嘿 拉比斯]\n*哭哭*\n現在好像不是好時機。
+say	[Rhehe Ravies]\nPlease try again later.	[蕾嘿嘿 拉比斯]\n請稍後再試。
+say	[Rhehe Ravies]\n...Seems like you're not in a worthy position for me to talk to?	[蕾嘿嘿 拉比斯]\n……看來你的身分不夠格跟我說話？
+say	[Rhehe Ravies]\nI don't know how you obtained that flower, but if you're not capable of leading others.. then you cannot continue.	[蕾嘿嘿 拉比斯]\n我不知道你是怎麼拿到那朵花的，不過如果你沒有帶領他人的能力……就不能繼續。
+say	[Rhehe Ravies]\nToo tough?\nWell, what can you do, that's part of the job.	[蕾嘿嘿 拉比斯]\n太嚴格了？\n嗯，沒辦法，這是工作的一部分。
+say	[Rhehe Ravies]\nDon't you have anything to give me to prove yourself?	[蕾嘿嘿 拉比斯]\n你沒有什麼能證明自己的東西可以給我嗎？

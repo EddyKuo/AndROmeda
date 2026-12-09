@@ -1,0 +1,288 @@
+skill_id	state	area	done_at	note
+6	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+402	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2292	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2293	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2294	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2295	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2296	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2297	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2207	server	server	2026-12-07T10:00:00	目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+277	server	server	2026-12-07T10:00:00	需要目標正在詠唱（spellbreaker.cpp:29）
+77	server	server	2026-12-07T10:00:00	需要不死屬性目標（turnundead.cpp:14）
+108	server	server	2026-12-07T10:00:00	目標要有損壞的武器才會送效果封包（clif.cpp:7193、skill.cpp:10550）
+2341	ok	effect	2026-12-07T10:00:00	對隊友施放有播 ef_powervelocity；對魔物失敗是因為只能對玩家（powervelocity.cpp:16）
+54	server	server	2026-12-07T10:00:00	需要已死亡的玩家目標（resurrection.cpp:35、valleyofdeath.cpp:17）
+2421	server	server	2026-12-07T10:00:00	需要已死亡的玩家目標（resurrection.cpp:35、valleyofdeath.cpp:17）
+5205	server	server	2026-12-07T10:00:00	目標要先有 SC_SERVANT_SIGN（servantweapondemolition.cpp:39）
+5068	server	server	2026-12-07T10:00:00	需要 SC_ENSEMBLEFATIGUE（skilledspecialsinger.cpp:15）；效果 848 在 EffectTable.js:14930 被註解掉
+427	server	server	2026-12-07T10:00:00	會跳確認視窗而不是直接施放（feelingthesunmoonandstars.cpp:18）；效果 432 在 EffectTable.js:9533 被註解掉
+2424	server	server	2026-12-07T10:00:00	推論：20% 機率沒成功（improvisedsong.cpp:15）
+2212	server	plan	2026-12-07T10:00:00	前一個技能 WL_STASIS 也作用在施放者，擋住魔法（stasis.cpp、status.cpp:2181）；測試順序要把 WL_STASIS 排最後
+2216	server	plan	2026-12-07T10:00:00	前一個技能 WL_STASIS 也作用在施放者，擋住魔法（stasis.cpp、status.cpp:2181）；測試順序要把 WL_STASIS 排最後
+2201	server	plan	2026-12-07T10:00:00	前一個技能 WL_STASIS 也作用在施放者，擋住魔法（stasis.cpp、status.cpp:2181）；測試順序要把 WL_STASIS 排最後
+5446	server	plan	2026-12-07T10:00:00	SC_KI_SUL_RAMPAGE 的 NoCast（status.yml:9592）；測試順序要把 SH_KI_SUL_RAMPAGE 排最後
+5507	server	plan	2026-12-07T10:00:00	SC_KI_SUL_RAMPAGE 的 NoCast（status.yml:9592）；測試順序要把 SH_KI_SUL_RAMPAGE 排最後
+5361	server	plan	2026-12-07T10:00:00	單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+5362	server	plan	2026-12-07T10:00:00	單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+5364	server	plan	2026-12-07T10:00:00	單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+5338	server	plan	2026-12-07T10:00:00	單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+5439	server	plan	2026-12-07T10:00:00	單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+2214	server	effect	2026-12-07T10:00:00	跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2217	server	effect	2026-12-07T10:00:00	跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2261	server	effect	2026-12-07T10:00:00	跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2557	server	effect	2026-12-07T10:00:00	跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+3006	server	effect	2026-12-07T10:00:00	跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2553	server	effect	2026-12-07T10:00:00	跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+5317	server	effect	2026-12-07T10:00:00	跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+24	server	effect	2026-12-07T10:00:00	跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+362	server	plan	2026-12-07T10:00:00	groundEffectId 沒有任何 client 播（roBrowserLegacy 也不播），fx-rest 已從測試計畫拿掉
+2443	server	plan	2026-12-07T10:00:00	groundEffectId 沒有任何 client 播（roBrowserLegacy 也不播），fx-rest 已從測試計畫拿掉
+2444	server	plan	2026-12-07T10:00:00	groundEffectId 沒有任何 client 播（roBrowserLegacy 也不播），fx-rest 已從測試計畫拿掉
+2420	server	plan	2026-12-07T10:00:00	groundEffectId 沒有任何 client 播（roBrowserLegacy 也不播），fx-rest 已從測試計畫拿掉
+401	ok	sweep	2026-12-07T10:00:00	特效有播，只是被算在詠唱期間；fx-rest 改了分類，重新產生報表即可（skill_sweep.py classify）
+389	ok	sweep	2026-12-07T10:00:00	特效有播，只是被算在詠唱期間；fx-rest 改了分類，重新產生報表即可（skill_sweep.py classify）
+5411	ok	sweep	2026-12-07T10:00:00	特效有播，只是被算在詠唱期間；fx-rest 改了分類，重新產生報表即可（skill_sweep.py classify）
+73	ok	sweep	2026-12-07T10:00:00	特效有播，只是被算在詠唱期間；fx-rest 改了分類，重新產生報表即可（skill_sweep.py classify）
+5230	fixed	client	2026-12-07T09:40:00	詠唱條被前一個技能的地面封包清掉；fx-rest 改成只有同技能的封包才結束詠唱（cast_cancel::ends_cast）
+5046	open	client	2026-12-07T10:00:00	只看到詠唱，沒有傷害也沒有失敗封包；要開封包追蹤單獨測一次
+3025	open	effect	2026-12-07T10:00:00	狀態 656 的殘影（rustnarok effects.txt:5532、game.rs:2438）還沒移植
+5039	open	effect	2026-12-07T10:00:00	狀態 919 的鮪魚環繞（rustnarok effects.txt:5570、world_fx/summoner.rs）還沒移植
+3021	ok	effect	2026-12-07T10:00:00	只能對敵人；效果就是換位置，沒有任何參考列特效（SkillEffect.js:1162 為空）
+2053	ok	effect	2026-12-07T10:00:00	只有詠唱光環，已播；SkillEffect.js:845 為空，rustnarok 也只有詠唱光環
+142	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+143	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+146	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+157	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+147	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+148	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+156	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+153	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+154	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+155	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+2544	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+149	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+150	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+151	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+152	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+495	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1001	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1014	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1006	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+459	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1013	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+499	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1009	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1004	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1002	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1015	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1016	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1007	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1008	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1017	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1018	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1019	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1005	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+243	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+244	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+247	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+446	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+496	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+497	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+498	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1010	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1011	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+387	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+485	fixed	sweep	2026-12-07T10:05:00	任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+502	fixed	plan	2026-12-07T10:05:00	槍手技能原本給了箭矢；改成子彈加左輪槍（rathena pc.cpp ammo_check_weapon）
+503	fixed	plan	2026-12-07T10:05:00	槍手技能原本給了箭矢；改成子彈加左輪槍（rathena pc.cpp ammo_check_weapon）
+508	fixed	plan	2026-12-07T10:05:00	槍手技能原本給了箭矢；改成子彈加左輪槍（rathena pc.cpp ammo_check_weapon）
+2563	fixed	plan	2026-12-07T10:05:00	槍手技能原本給了箭矢；改成子彈加左輪槍（rathena pc.cpp ammo_check_weapon）
+355	fixed	sweep	2026-12-07T10:05:00	5 秒內武器沒裝上；再測一次確認是不是時間不夠
+356	fixed	sweep	2026-12-07T10:05:00	5 秒內武器沒裝上；再測一次確認是不是時間不夠
+397	fixed	sweep	2026-12-07T10:05:00	5 秒內武器沒裝上；再測一次確認是不是時間不夠
+399	fixed	sweep	2026-12-07T10:05:00	5 秒內武器沒裝上；再測一次確認是不是時間不夠
+10	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+26	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+40	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+41	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+261	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+269	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+290	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+220	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+221	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+222	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+228	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+232	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+233	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+521	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+477	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+493	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2240	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2246	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2281	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2283	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2025	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2456	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2457	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2458	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2459	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2460	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2462	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3008	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3012	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3015	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3016	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3017	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3018	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2552	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2554	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5036	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5327	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5346	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5468	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+6512	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2603	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2609	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3010	ok	effect	2026-12-07T10:05:00	rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+51	ok	effect	2026-12-07T10:05:00	隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+3001	ok	effect	2026-12-07T10:05:00	隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+2033	ok	effect	2026-12-07T10:05:00	隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+2290	ok	effect	2026-12-07T10:05:00	隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+5020	ok	effect	2026-12-07T10:05:00	隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+5022	ok	effect	2026-12-07T10:05:00	隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+412	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+414	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+416	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+418	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+420	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+61	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+531	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+543	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+3022	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+5053	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+279	ok	effect	2026-12-07T10:05:00	只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+495	fixed	sweep	2026-12-07T10:52:00	IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self
+459	fixed	sweep	2026-12-07T10:52:00	IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self
+499	fixed	sweep	2026-12-07T10:52:00	IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self
+446	fixed	sweep	2026-12-07T10:52:00	IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self
+496	fixed	sweep	2026-12-07T10:52:00	IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self
+497	fixed	sweep	2026-12-07T10:52:00	IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self
+498	fixed	sweep	2026-12-07T10:52:00	IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self
+243	fixed	sweep	2026-12-07T10:52:00	@questskill 改在 @allskill 之前，AM_BIOETHICS 先學到，AM_REST／CALLHOMUN 才學得到
+244	fixed	sweep	2026-12-07T10:52:00	@questskill 改在 @allskill 之前，AM_BIOETHICS 先學到，AM_REST／CALLHOMUN 才學得到
+247	fixed	sweep	2026-12-07T10:52:00	@questskill 改在 @allskill 之前，AM_BIOETHICS 先學到，AM_REST／CALLHOMUN 才學得到
+357	fixed	sweep	2026-12-07T10:52:00	前面的 LK_BERSERK（NoCast）擋住；改成最後才施放
+358	fixed	sweep	2026-12-07T10:52:00	前面的 LK_BERSERK（NoCast）擋住；改成最後才施放
+398	fixed	sweep	2026-12-07T10:52:00	前面的 LK_BERSERK（NoCast）擋住；改成最後才施放
+368	fixed	sweep	2026-12-07T10:52:00	前面對自己的 PA_GOSPEL 擋住（status.cpp）；改成最後才施放
+480	fixed	sweep	2026-12-07T10:52:00	前面對自己的 PA_GOSPEL 擋住（status.cpp）；改成最後才施放
+264	fixed	sweep	2026-12-07T10:52:00	前面的 MO_STEELBODY（NoCast）擋住；改成最後才施放
+2204	fixed	sweep	2026-12-07T10:52:00	WL_STASIS 也打到自己；改成最後才施放
+2213	fixed	sweep	2026-12-07T10:52:00	WL_STASIS 也打到自己；改成最後才施放
+2234	fixed	sweep	2026-12-07T10:52:00	騎狼（RA_WUGRIDER）時沒有 AllowOnWarg 的技能無聲失敗（skill.cpp）；改成最後才施放
+5002	fixed	sweep	2026-12-07T10:52:00	騎狼（RA_WUGRIDER）時沒有 AllowOnWarg 的技能無聲失敗（skill.cpp）；改成最後才施放
+2302	fixed	sweep	2026-12-07T10:52:00	前面的 SC_INVISIBILITY（NoCast）擋住；改成最後才施放
+3005	fixed	sweep	2026-12-07T10:52:00	KO_ZANZOU 把自己往後擊退 7 格，假人超出射程；改成最後才施放
+3014	fixed	sweep	2026-12-07T10:52:00	KO_ZANZOU 把自己往後擊退 7 格，假人超出射程；改成最後才施放
+3024	fixed	sweep	2026-12-07T10:52:00	KO_ZANZOU 把自己往後擊退 7 格，假人超出射程；改成最後才施放
+2414	fixed	sweep	2026-12-07T10:52:00	rathena 是 TargetType Attack + IsTrap，之前被當地面施放而被丟掉；改成對敵人施放
+373	fixed	sweep	2026-12-07T10:52:00	SP 全滿時無聲失敗（skill.cpp）；施放前 @heal 0 -100
+444	server	server	2026-12-07T10:52:00	要 Soul Linker 對自己施放 SL_STAR（SC_SPIRIT val2=SL_STAR），假人環境做不到
+2030	server	server	2026-12-07T10:52:00	要先格擋到近戰攻擊才有 SC_WEAPONBLOCK_ON；假人 2410 不會攻擊
+272	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+273	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+371	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+372	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+413	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+415	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+417	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+419	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+2329	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+2592	open	sweep	2026-12-07T10:52:00	連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程
+124	open	sweep	2026-12-07T10:52:00	目標類型是陷阱單位：要先放自己的陷阱，再對陷阱 unit id 施放；sweep 還不支援
+131	open	sweep	2026-12-07T10:52:00	目標類型是陷阱單位：要先放自己的陷阱，再對陷阱 unit id 施放；sweep 還不支援
+469	open	sweep	2026-12-07T10:52:00	要先對假人打中 SL_STUN/SL_SKE（SC_SMA 3 秒）或 SP_SPA（5 秒）再立刻施放
+2604	open	sweep	2026-12-07T10:52:00	要先對假人打中 SL_STUN/SL_SKE（SC_SMA 3 秒）或 SP_SPA（5 秒）再立刻施放
+2322	open	sweep	2026-12-07T10:52:00	對敵人版本沒有 Range（射程 0），要貼著假人
+495	fixed	sweep	2026-12-07T10:56:25	SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+459	fixed	sweep	2026-12-07T10:56:25	SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+499	fixed	sweep	2026-12-07T10:56:25	SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+446	fixed	sweep	2026-12-07T10:56:25	SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+496	fixed	sweep	2026-12-07T10:56:25	SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+497	fixed	sweep	2026-12-07T10:56:25	SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+498	fixed	sweep	2026-12-07T10:56:25	SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+243	fixed	sweep	2026-12-07T10:56:25	多開時篩過的計畫沒有 AM_BIOETHICS，沒送 @questskill；同職業的 IsQuest 技能一併放進計畫
+244	fixed	sweep	2026-12-07T10:56:25	多開時篩過的計畫沒有 AM_BIOETHICS，沒送 @questskill；同職業的 IsQuest 技能一併放進計畫
+247	fixed	sweep	2026-12-07T10:56:25	多開時篩過的計畫沒有 AM_BIOETHICS，沒送 @questskill；同職業的 IsQuest 技能一併放進計畫
+2575	fixed	effect	2026-12-07T10:55:00	EFST 1038 → 1215 月之架式符文（rustnarok world_fx/star.rs Glyphs），fx_prims/group_f.cpp
+2578	fixed	effect	2026-12-07T10:55:00	EFST 1043 → 1216 星之架式符文（rustnarok world_fx/star.rs Glyphs），fx_prims/group_f.cpp
+2583	fixed	effect	2026-12-07T10:55:00	EFST 1039 → 1217 宇宙架式日月星符文（rustnarok world_fx/star.rs Glyphs），fx_prims/group_f.cpp
+2591	fixed	effect	2026-12-07T10:55:00	EFST 1040 → 1214 太陽架式符文（rustnarok world_fx/star.rs Glyphs），fx_prims/group_f.cpp
+2242	fixed	effect	2026-12-07T10:55:00	EFST 358 的殘影（rustnarok actor.rs blur_colour／ghost_alpha，每 10 tick），second_body.cpp；752 在 rustnarok 沒畫法
+3025	fixed	effect	2026-12-07T10:55:00	EFST 656 → 1004 背後灰色殘影（rustnarok actor.rs shadow_alpha／leave_ghost），second_body.cpp、body_effects.cpp
+3026	fixed	effect	2026-12-07T10:55:00	EFST 657 → 1003 藍色加法副本（rustnarok actor.rs status_body），fx_prims/group_f.cpp；body_glow.cpp 改 GL_LEQUAL 才看得到
+3027	fixed	effect	2026-12-07T10:55:00	EFST 659 → 1005 霧（rustnarok world_fx/ninja.rs Orbs）與 963 暗灰身體（prims/guard.rs grey），fx_prims/group_f.cpp
+5039	fixed	effect	2026-12-07T10:55:00	EFST 919 → 1097 鮪魚繞圈（rustnarok world_fx/summoner.rs Orbit::tuna），fx_prims/group_f.cpp
+3011	fixed	effect	2026-12-07T10:55:00	EFST 646 → 394 鮭魚色地板，外觀表 status_effects（build_appearance.py --status-effect-extra）
+2569	fixed	effect	2026-12-07T10:55:00	EFST 760 → 1136 RL_anti_material STR，外觀表 status_effects（build_appearance.py --status-effect-extra）
+3025	fixed	sweep	2026-12-07T11:06:22	sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+3026	fixed	sweep	2026-12-07T11:06:22	sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2569	fixed	sweep	2026-12-07T11:06:22	sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+5039	fixed	sweep	2026-12-07T11:06:22	sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2575	fixed	sweep	2026-12-07T11:06:22	sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2578	fixed	sweep	2026-12-07T11:06:22	sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2583	fixed	sweep	2026-12-07T11:06:22	sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2591	fixed	sweep	2026-12-07T11:06:22	sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+3025	fixed	sweep	2026-12-07T11:07:43	影子複本畫在身體上，分類器看不到；原站位在樹下看不到角色，改到 prt_fild01 227,167 再看截圖
+3025	open	effect	2026-12-07T11:10:07	--no-models 截圖看得到角色，但灰色殘影 0.1 秒就淡掉，靜態截圖看不清；要人工實機看
+272	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+273	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+371	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+372	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+413	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+415	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+417	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+419	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+2329	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+2592	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+469	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+2604	fixed	sweep	2026-12-07T11:16:58	sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+2593	fixed	sweep	2026-12-07T11:16:58	State Sunstance 先放 SJ_SUNSTANCE（skill_sweep_list.py pre_skill）；上次失敗是 SJ_LUNARSTANCE 換掉了太陽架式
+124	fixed	sweep	2026-12-07T11:16:58	改成先放 HT_TALKIEBOX 再對陷阱單位施放（skill_sweep_combo.cpp）；伺服器有回應，但目標是技能單位，client 不播效果（roBrowserLegacy 也不把陷阱當 entity）
+131	fixed	sweep	2026-12-07T11:16:58	改成先放 HT_TALKIEBOX 再對陷阱單位施放（skill_sweep_combo.cpp）；伺服器有回應，但目標是技能單位，client 不播效果（roBrowserLegacy 也不把陷阱當 entity）
+24	ok	client	2026-12-08T01:00:00	光獵靠 option 0x2000 顯示，不在技能封包；client 改成 option 開啟時播 EF_RUWACH 33、關閉時拿掉（option_effects.hpp，roBrowserLegacy Entity.js onEntityOptionChange）。2026-12-08 重測播出 33，截圖有藍光繞身。分類器期待的 1 是 hitEffectId，roBrowserLegacy 只在傷害封包播（EffectManager.js spamSkillHit），光獵沒有傷害，所以不算缺
+10	fixed	client	2026-12-08T01:00:00	火狩（MG_SIGHT）靠 option 0x1 顯示，同 24 的修法播 EF_SIGHT 22（option_effects.hpp）；2026-12-08 重測播出 22
+124	fixed	client	2026-12-08T19:30:00	對陷阱施放時目標不是 body，改在陷阱格子播 effectId／successEffectId（online_skills.cpp on_zc_use_skill；rustnarok effects.txt 389、391 行）
+131	fixed	client	2026-12-08T19:30:00	對陷阱施放時目標不是 body，改在陷阱格子播 effectId／successEffectId（online_skills.cpp on_zc_use_skill；rustnarok effects.txt 389、391 行）
+143	fixed	client	2026-12-08T19:30:00	EFST 29（TRICKDEAD）開啟時播倒地動作、解除時站起（online_units.cpp；roBrowserLegacy Entity.js 的 TRICKDEAD 處理）
+147	fixed	sweep	2026-12-08T19:30:00	施放前補材料 Jellopy 909×5（skill_sweep_combo.cpp list_materials；rathena db/create_arrow_db.yml）
+1007	fixed	sweep	2026-12-08T19:30:00	施放前補材料 Blank Scroll 7433、Red Blood 990 各 5 個（skill_sweep_combo.cpp list_materials；db/re/produce_db.txt 392 行）
+1008	fixed	sweep	2026-12-08T19:30:00	目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob；Boss 狀態免疫：mob.cpp 5543 行，elementalchangewater.cpp）
+1017	fixed	sweep	2026-12-08T19:30:00	目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob；Boss 狀態免疫：mob.cpp 5543 行）
+1018	fixed	sweep	2026-12-08T19:30:00	目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob；Boss 狀態免疫：mob.cpp 5543 行）
+1019	fixed	sweep	2026-12-08T19:30:00	目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob；Boss 狀態免疫：mob.cpp 5543 行）
+2260	fixed	client	2026-12-08T19:30:00	補上 rustnarok 的 ground caster 791（冰凍雪片），移植 snow.rs cold_slower 為 fx_prims/group_g（effects.txt 5288 行）
+2414	fixed	plan	2026-12-08T19:30:00	清單補上 Bow 1728：箭矢類彈藥沒給武器時，選職業能裝的弓／樂器／鞭（skill_sweep_list.py；rathena pc.cpp pc_isequip AMMO_ARROW）
+2563	fixed	plan	2026-12-08T19:30:00	清單的彈藥裝備改成 Bullet 13201 加 Revolver 13109（skill_sweep_list.py ammo_type）
+3025	fixed	sweep	2026-12-08T19:30:00	目標改叫非 Boss 的 MM_MAGIC_SEAL 2938，sweep 把 EFST 656 的殘影 1004 算進效果（second_body::ghost_effect）
+3024	fixed	sweep	2026-12-08T19:30:00	目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob）
+499	fixed	sweep	2026-12-08T20:12:00	目標改叫昆蟲型 NIHILITY_ZEM 2035：HT_POWER 只打動物、獸人、昆蟲（rathena skills/archer/beaststrafing.cpp castendDamageId）
+264	fixed	client	2026-12-08T20:12:00	Snap 只送 0x08d2（skills/acolyte/snap.cpp → clif_snap），玩家移動後加 EF_MAKEBLUR 166 殘影 1600 ms（online.cpp；rustnarok events.rs 1488 行 actor.snap）
+2257	fixed	sweep	2026-12-08T20:12:00	魔導機甲組第一列送了兩次 @mount，把機甲又卸下（skill_sweep.cpp prep_skill 的 state_was_on）
+508	fixed	sweep	2026-12-08T20:25:00	目標改叫 NIHILITY_ZEM 2035（Boss 抗暈眩，status.yml Stun BossResist）；sweep 把目標的 opt1 暈眩／睡眠（頭上 status-stun／status-sleep）算進效果
+143	ok	effect	2026-12-08T20:40:00	截圖 0_143_NV_TRICKDEAD.png：角色倒地；SkillEffect.js 沒列這個技能
+146	ok	effect	2026-12-08T20:40:00	截圖 1_146_SM_AUTOBERSERK.png：頭上技能名稱和狀態圖示 132；SkillEffect.js 沒列，rustnarok 也沒有
+147	ok	effect	2026-12-08T20:40:00	截圖 3_147_AC_MAKINGARROW.png：伺服器送來製作清單（Jellopy）並開出選擇視窗；SkillEffect.js 沒列
+154	ok	effect	2026-12-08T20:40:00	截圖 5_154_MC_CHANGECART.png：開出換手推車視窗；SkillEffect.js 沒列
+2544	ok	effect	2026-12-08T20:40:00	截圖 5_2544_MC_CARTDECORATE.png：開出手推車裝飾視窗；SkillEffect.js 沒列
+150	ok	effect	2026-12-08T20:40:00	截圖 6_150_TF_BACKSLIDING.png：角色從 (190,173) 退到 (190,168)；SkillEffect.js 沒列
+151	ok	effect	2026-12-08T20:40:00	截圖 6_151_TF_PICKSTONE.png：撿到石頭 7049，有撿東西的動作；SkillEffect.js 沒列
+1007	ok	effect	2026-12-08T20:40:00	截圖 16_1007_SA_CREATECON.png：開出製作清單（火屬性轉換器）；SkillEffect.js 沒列
+243	ok	effect	2026-12-08T20:40:00	截圖 18_243_AM_CALLHOMUN.png：人工生命體出現在角色旁；SkillEffect.js 沒列
+358	ok	effect	2026-12-08T20:40:00	截圖 4008_358_LK_TENSIONRELAX.png：角色坐下、有狀態圖示；SkillEffect.js 沒列
+499	ok	effect	2026-12-08T20:40:00	截圖 11_499_HT_POWER.png：打出 8887×2、合計 17774；rustnarok 只有 caster 16，SkillEffect.js 沒列
+2414	ok	effect	2026-12-08T20:40:00	截圖 4068_2414_WM_REVERBERATION.png：打出 835 多段傷害；rustnarok 的程式畫效果 1569、1594 還沒移植（fx-procedural.md §6）
+3025	ok	effect	2026-12-08T20:40:00	對隊友有播 1004 殘影（4211_3025_KG_KAGEMUSYA_ally.png）；對魔物時狀態不會送給 client（status.cpp 16424 行，status.yml 5575 行 Kagemusya 沒有 BlEffect）
+3024	server	server	2026-12-08T20:40:00	KG_KYOMU 只能對敵人；狀態 Kyomu 沒有 BlEffect，只對玩家送 EFST（rathena status.cpp 16424 行、status.yml 5572 行、clif.cpp 6557 行），伺服器只送 DMGVAL_IGNORE 傷害封包（skills/ninja/emptyshadow.cpp），畫面不會有變化
+2414	fixed	effect	2026-12-08T20:43:00	移植 rustnarok 程式畫的效果 1569（白色音符和紫色環帶）、1594（漂出的小音符），在 fx_prims/group_h.cpp；外觀表 2414 補上 damageEffectIdOnTarget 1569、1594

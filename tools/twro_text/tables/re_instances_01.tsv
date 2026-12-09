@@ -1,0 +1,890 @@
+# source: rathena/npc/re/instances/AirshipAssault.txt
+# source: rathena/npc/re/instances/BakonawaLake.txt
+# source: rathena/npc/re/instances/BangungotHospital.txt
+# source: rathena/npc/re/instances/BuwayaCave.txt
+# source: rathena/npc/re/instances/CentralLaboratory.txt
+# source: rathena/npc/re/instances/CharlestonCrisis.txt
+# source: rathena/npc/re/instances/CorOperation.txt
+# source: rathena/npc/re/instances/DeepForest.txt
+# source: rathena/npc/re/instances/DevilTower.txt
+# source: rathena/npc/re/instances/EclageInterior.txt
+say	[Adventurer Leon]\nHm...after several days of observation, this place seems to be a device imprinted with the memories of an airship.	[探險家里昂]\n嗯……觀察了好幾天，這地方似乎是一個烙印著飛空艇記憶的裝置。
+say	[Adventurer Leon]\n...that is different. I don't have any more information...	[探險家里昂]\n……那就不一樣了。我也沒有更多情報了……
+say	^ff0000Memorial Dungeon cannot be reentered within 23 hours after your last entrance.^000000	^ff0000記憶副本在上次進入後 23 小時內無法再次進入。^000000
+say	^ff0000Users below level 125 cannot enter this dungeon^000000	^ff0000等級未滿 125 的玩家無法進入此副本。^000000
+say	^ff0000To enter, you must create or join a party of 1 or more members.^000000	^ff0000要進入，必須建立或加入 1 人以上的隊伍。^000000
+say	^ff0000This Memorial Dungeon is only for 1 person. Only the party leader can enter.^000000	^ff0000此記憶副本限 1 人，只有隊長能進入。^000000
+menu	Power Up the Device	啟動裝置
+menu	Use the Device	使用裝置
+say	Party name: {*}\nCharacter name: {*}\n^0000ff{*}^000000 - Creation failed!	隊伍名稱：{*}\n角色名稱：{*}\n^0000ff{*}^000000 - 建立失敗！
+say	^ff0000After dimension device has formed^000000\n^ff0000click to enter again.^000000	^ff0000次元裝置形成之後，^000000\n^ff0000請再點一次進入。^000000
+say	^ff0000The party leader has not used the device.^000000	^ff0000隊長尚未使用裝置。^000000
+say	[Loki]\n...Glad there aren't any of those pesky things here...	[洛基]\n……幸好這裡沒有那些煩人的東西……
+say	[Loki]\n...I will defend this place no matter what. Go down into the airship...!!	[洛基]\n……無論如何我都會守住這裡。你們快下去飛空艇裡……！！
+say	[Fenrir]\nFlying in the air through with the strength of machinery... the development of technology is truly marvelous.	[潘利爾]\n靠機械的力量在空中飛行……技術的發展真是了不起。
+say	[Fenrir]\nBut I feel there's a power of some kind... I think this airship won't be able to fly solely just by technology.	[潘利爾]\n不過我感覺到某種力量……這艘飛空艇應該不是單靠技術就能飛起來的。
+say	[Fenrir]\nI will face them here. Chaos, go down to the lower floor of the airship with Iris!	[潘利爾]\n我會在這裡對付他們。凱斯，跟伊莉絲一起下到飛空艇的下層去！
+say	[Iris]\nWhoa~ this is great!! The wind is so cool~!!\nHooray~ we are flying through the sky! For free on top of that!	[伊莉絲]\n哇～太棒了！！風好涼喔～！！\n萬歲～我們在天上飛耶！而且還是免費的！
+say	[Iris]\nIs it not marvelous how this huge ship can fly without the use of magic? Chaos?	[伊莉絲]\n這麼大的船不用魔法就能飛，不是很神奇嗎？凱斯？
+say	[Chaos]\n......	[凱斯]\n……
+say	[Iris]\n...?? Chaos?	[伊莉絲]\n……？？凱斯？
+say	[Chaos]\n.....Sage Kadmon..	[凱斯]\n……賢者卡德門……
+say	[Iris]\nWhat are you doing instead of listening to me!!!!	[伊莉絲]\n你不聽我說話是在幹什麼啦！！！！
+say	[Chaos]\nArgh! Aaah~!!	[凱斯]\n呃啊！啊啊～！！
+say	[Iris]\nHumph! That's what you get for being absent-minded!	[伊莉絲]\n哼！誰叫你心不在焉！
+say	[Chaos]\nAh...Iris!! Are you trying to kill me~!!	[凱斯]\n啊……伊莉絲！！你想殺了我嗎～！！
+say	[Iris]\nHumph! I don't care if you die or not...	[伊莉絲]\n哼！你死不死我才不管……
+say	[Captain Ferlock]\nHey!! No horsing around on the ship!!\nThis is what's wrong with young humans. They have no manners! If you act up I will toss all of you off!!	[杜陸船長]\n喂！！不准在船上胡鬧！！\n現在的年輕人類就是這樣，一點規矩都沒有！再胡鬧就把你們全丟下去！！
+say	[Iris]\nOops... By the way captain, how does this big airship fly through the sky? It is so marvelous!	[伊莉絲]\n哎呀……對了船長，這麼大的飛空艇是怎麼在天上飛的？好神奇喔！
+say	[Captain Ferlock]\nHuh? That's a good question.\nAs you can see, we heat the large boiler to boil water then use the pressure of the steam to move the pistons which turns the cogwheel and moves the turbine to turn the propeller.	[杜陸船長]\n嗯？問得好。\n你也看到了，我們把大鍋爐燒熱讓水沸騰，再用蒸氣的壓力推動活塞，帶動齒輪讓渦輪運轉，最後轉動螺旋槳。
+say	[Iris]\nEh... So that's how this big ship floats... but now the feeling of the mystery is gone. I thought there would be some mystical device... a little disappointed...	[伊莉絲]\n欸……原來這艘大船是這樣浮起來的……可是這樣一來神秘感都沒了。我還以為會有什麼神秘的裝置……有點失望……
+say	[Captain Ferlock]\nThat's right. This big ship can't be in the sky with just steam. So it uses an amplifier called a 'Rune Engine'.	[杜陸船長]\n沒錯，這麼大的船光靠蒸氣是飛不上天的。所以我們用了一種叫「盧恩引擎」的增幅裝置。
+say	[Iris]\nRune Engine? What is that?	[伊莉絲]\n盧恩引擎？那是什麼？
+say	[Captain Ferlock]\nIt's a device that uses a magical stone.\nSomething about fallen fragments of a broken heart according to the legends... a ridiculous legend but that doesn't matter...	[杜陸船長]\n那是一種使用魔法石的裝置。\n傳說那是破碎之心掉落的碎片……雖然是個荒唐的傳說，不過那不重要……
+say	[Captain Ferlock]\nThe stone is the so-called 'Tear of Ymir.' If put in junction with locomotive engines like steam engines, the rune exuded from the stone amplifies the energy.	[杜陸船長]\n那顆石頭就是所謂的「伊美樂之淚」。只要和蒸氣機之類的動力引擎連在一起，石頭散發出的盧恩就會增幅能量。
+say	[Captain Ferlock]\nIn all honesty it is not an overstatement to say a rock the size of a thumb is moving this ship. It possesses an incredible power.	[杜陸船長]\n老實說，說是一顆拇指大小的石頭在推動這艘船也不為過。它擁有驚人的力量。
+say	[Iris]\nThat little thing...!!!	[伊莉絲]\n那麼小的東西……！！！
+say	[Loki]\n......huh?\nSomething is coming this way...	[洛基]\n……嗯？\n有東西往這邊過來了……
+say	[Guard]\nAlert!! Alert!! A large Wyvern unit at 7 o'clock!!	[警衛]\n警報！！警報！！7 點鐘方向有大批飛龍部隊！！
+say	[Captain Ferlock]\nWhat?!	[杜陸船長]\n什麼？！
+say	[Guard]\nGre...Gremlins!! Gremlins have landed from the Wyvern!!	[警衛]\n小……小妖精！！小妖精從飛龍上降落了！！
+say	[Chaos]\nHm... What is this now?	[凱斯]\n嗯……這又是怎麼回事？
+say	[Arcana]\nHahahaha~ You have waited long!!\nBeautiful sorceress Arcana's surprise airborne monster show!!	[阿卡娜]\n哈哈哈哈～讓你們久等了！！\n美麗的魔女阿卡娜帶來的空降魔物驚喜秀！！
+say	[Chaos]\nWha...what show?	[凱斯]\n什……什麼秀？
+say	[Arcana]\nNow... Let us get started! Gremlins~!!\nIt's PARTY TIME~!!	[阿卡娜]\n那麼……開始吧！小妖精們～！！\n派對時間到～！！
+say	[Guard]\nCap..Captain! This is serious!\nGremlins are all over the ship!!	[警衛]\n船……船長！大事不好了！\n船上到處都是小妖精！！
+say	[Captain Ferlock]\nWhat?! These are Gremlins?!\nYou bastards!! Come down from there now!!	[杜陸船長]\n什麼？！這些就是小妖精？！\n你們這些混蛋！！馬上給我下來！！
+say	[Iris]\nCaptain. There is no need to be so agitated.\nGremlins are just monsters that tinker with machines. Rather...	[伊莉絲]\n船長，沒必要那麼激動啦。\n小妖精只是會亂玩機械的魔物而已。倒不如說……
+say	[Captain Ferlock]\nYou don't know what you're talking about!!\nWe're at an altitude of 8000!! Even a minor malfunction could lead to a deadly crash!	[杜陸船長]\n你根本不知道自己在說什麼！！\n我們在 8000 的高空！！就算是小故障也可能導致致命的墜機！
+say	[Guard]\nArgh!! Rear engine number 1!!\n...This is serious! They are heading towards the engine room! We have to protect the Rune Engine!!	[警衛]\n呃啊！！後方 1 號引擎！！\n……大事不好了！牠們正往引擎室去！一定要保護盧恩引擎！！
+say	[Captain Ferlock]\nDamn it... Where did I put my weapon...\nHey humans!! Block that nuisance while I go to the captain's room to look for my weapon!!	[杜陸船長]\n可惡……我把武器放哪去了……\n喂，人類！！我去船長室找武器，你們先擋住那些討厭鬼！！
+say	[Captain Ferlock]\nWe have to especially stop them from getting to the Rune Engine!! If that is destroyed the ship can no longer fly!!	[杜陸船長]\n特別是絕不能讓牠們靠近盧恩引擎！！那個要是被破壞，船就飛不起來了！！
+say	[Captain Ferlock]\nDamn... if only I had my weapon...	[杜陸船長]\n可惡……要是我的武器在手上就好了……
+say	[Chaos]\nIris!! Let's go down to the engine room! Loki and Fenrir, hold this place!	[凱斯]\n伊莉絲！！我們下去引擎室！洛基、潘利爾，守住這裡！
+say	[Iris]\nOh...okay! Alright... Let's go!!	[伊莉絲]\n好……好的！好……我們走！！
+say	[Traveling Knight]\nWhat are these things?\nShould I cut them all down? ...No it is not enough money for me to be involved...	[旅行騎士]\n這些是什麼東西？\n要把牠們全砍了嗎？……不，這點錢還不值得我插手……
+say	[Passed out Drunkard]\nUgh... Getting drunk... hiccup\n....Snore...Zzz	[醉倒的酒鬼]\n嗚……喝醉了……嗝\n……呼……Zzz
+say	[Wealthy man at a meal]\nWha... what are these monsters?!\nHow dare you interrupt my precious meal time! Guard! Where are you!	[用餐中的富翁]\n這……這些魔物是什麼？！\n竟敢打擾我寶貴的用餐時間！警衛！你們在哪裡！
+say	[Free Riding Bard]\nWhoa... Gorgeous~ Fantastic~\nEven the exploding ship is incredible~ Whoa~	[搭霸王船的吟遊詩人]\n哇……華麗～太美妙了～\n連爆炸的船都這麼精彩～哇～
+say	[Airship Cafeteria Manager]\nThey might look menacing but those monsters are also customers to my cafeteria.\nWhat would you like monster customer?	[飛空艇餐廳經理]\n雖然看起來很兇，但那些魔物也是我餐廳的客人。\n魔物客人想點什麼呢？
+say	[Airship Cafeteria Manager]\nAh... Argh! Help me!!	[飛空艇餐廳經理]\n啊……啊啊！救命啊！！
+say	[Gambling Spirit]\nHey! Don't touch my cards!\nOff with your hands and neck!	[賭鬼]\n喂！別碰我的牌！\n把手拿開，不然連脖子一起剁掉！
+say	[Gambling Spirit]\nHuh..?!\nI was just getting a feel for this and these monsters show up?! Are you trying to steal my money because I won a little? Huh?!	[賭鬼]\n咦……？！\n我手氣正要來，這些魔物就跑出來了？！是看我贏了一點想搶我的錢嗎？啊？！
+say	[Airship Crew]\nThis is the entrance to the engine room. Stop them from getting in!	[飛空艇船員]\n這裡是引擎室的入口。不能讓牠們進去！
+say	[Airship Crew]\nDamn... There are too many of them! The engine room could get overrun!!	[飛空艇船員]\n可惡……數量太多了！引擎室快被攻陷了！！
+say	[King's Escort]\nWe must not waken our sleeping King no matter what happens!	[國王的護衛]\n無論發生什麼事，都不能吵醒沉睡中的國王！
+say	[{*}]\n....Snore...Zzz	[{*}]\n……呼……Zzz
+say	[Chaos]\nDamn... They have already reached this far! Thanks to you the Rune Engine was defended.	[凱斯]\n可惡……牠們已經闖到這裡了！多虧你們守住了盧恩引擎。
+say	[Iris]\nUh...oh!! There's a gremlin heading towards the engine room!!	[伊莉絲]\n啊……喔！！有一隻小妖精正往引擎室去！！
+say	[Chaos]\n.....!! We have to stop him!!	[凱斯]\n……！！一定要攔住牠！！
+say	[Gremlin]\nSqueak..!!	[小妖精]\n吱……！！
+say	- Pop! Pop pop!	- 砰！砰砰！
+say	[Iris]\nEeek!!	[伊莉絲]\n呀啊！！
+say	[Crew Member]\nArgh! The Rune Engine!! The engine room has exploded!! Fire suppression team! Put out the fire!!	[船員]\n呃啊！盧恩引擎！！引擎室爆炸了！！滅火隊！快滅火！！
+say	[Chaos]\nDamn it!! It's dangerous here! Let's get out of here first! Iris, hurry!!	[凱斯]\n可惡！！這裡太危險了！先離開這裡！伊莉絲，快點！！
+say	[Traveling Knight]\nAh.. Argh!!\nIt's going to explode! Have to go over... I have to go over to that Airship on the other side!!	[旅行騎士]\n啊……啊啊！！\n要爆炸了！得跳過去……我得跳到另一邊那艘飛空艇上！！
+say	[Gambling Spirit]\nWhat is this? Fire?\nAhhhhhh~	[賭鬼]\n這是什麼？火？\n啊啊啊啊啊～
+say	[Airship Cafeteria Manager]\nIs this ship.. going to fall..\nHowever I will share fate with this ship. This ship and I are one!	[飛空艇餐廳經理]\n這艘船……要掉下去了嗎……\n不過我要和這艘船共存亡。我和這艘船是一體的！
+say	[Fenrir]\n...These bastards just keep coming.	[潘利爾]\n……這些混蛋沒完沒了。
+say	[?????]\nAs expected. Our intuition wasn't wrong. It was fruitful to have followed the wave of evil and come this far.	[？？？？？]\n果然，我們的直覺沒錯。追著邪惡的波動一路來到這裡，果然有收穫。
+say	[Iris]\n...?? Who goes there!!	[伊莉絲]\n……？？是誰在那裡！！
+say	[?????]\nLet me introduce...	[？？？？？]\n容我們自我介紹……
+say	[?????]\nShiva! Basara! Laksmi!\nWe are the invincible Rangers!	[？？？？？]\n希瓦！巴薩拉！拉克絲米！\n我們就是無敵的遊俠戰隊！
+say	[Guardian Heroines]\nGuardian Heroines!!	[守護女英雄]\n守護女英雄！！
+say	[Fenrir]\n......	[潘利爾]\n……
+say	[Shiva]\nHm? What's with the reaction? Everybody is kind of a lukewarm... Was it too much?	[希瓦]\n嗯？這是什麼反應？大家怎麼都冷冷的……是不是太誇張了？
+say	[Basara]\nHm, no, no. Everybody is just captivated by our great entrance.	[巴薩拉]\n嗯，不不不。大家只是被我們帥氣的登場迷住了而已。
+say	[Laksmi]\nRight, right. This much production for a hero's entrance is a bit too much!!	[拉克絲米]\n對嘛對嘛。英雄登場搞這麼大陣仗是有點過頭了！！
+say	[Iris]\nPu....\nPuhahahahahahahahaha	[伊莉絲]\n噗……\n噗哈哈哈哈哈哈哈哈哈
+say	[Iris]\nWhat? Who are these idiots?!\nJust look at their clothes!!\nAre those stage costumes? Are they celebrities and not heroes?	[伊莉絲]\n什麼啊？這些笨蛋是誰？！\n看看她們的衣服！！\n那是舞台裝嗎？她們是藝人不是英雄吧？
+say	[Shiva]\nHumph. You don't know what you're talking about!\nDo you know how much these clothes cost? That is what's wrong with people who are dull to the latest fashion~	[希瓦]\n哼。你根本不懂！\n你知道這套衣服多少錢嗎？對最新流行沒感覺的人就是這樣～
+say	[Basara]\nYou guys! This isn't the time to be chatting like this! Let's root out the wave of evil!!	[巴薩拉]\n各位！現在不是聊天的時候！快把邪惡的波動連根拔除！！
+say	[Shiva]\nRoger, Basara! Let's end it with a swift attack!!\nHuuma Metal Shuriken!! Hiyah!	[希瓦]\n收到，巴薩拉！用迅速的攻擊解決吧！！\n風魔金屬飛鏢！！嘿呀！
+say	[Iris]\nWhat, what are they... Absolute morons...	[伊莉絲]\n什、什麼啊她們……徹頭徹尾的笨蛋……
+say	[Arcana]\nOh? Gee!\nAn unexpected ally?\nThis could turn out to be a fun party~	[阿卡娜]\n哦？哎呀！\n意想不到的幫手？\n這場派對說不定會變得很好玩呢～
+say	[Fenrir]\nWait!\nIt would be better to end this party now... What is this? Did Freyja send you?	[潘利爾]\n等等！\n最好現在就結束這場派對……這是怎麼回事？是菲依雅派你來的嗎？
+say	[Arcana]\nOh. You have no fear.\nHow dare a mere lowly human say Freyja's name.	[阿卡娜]\n哦，真是無所畏懼。\n區區卑微的人類，竟敢直呼菲依雅大人的名字。
+say	[Fenrir]\nAs expected. You are Freyja's pawn?	[潘利爾]\n果然。你是菲依雅的棋子？
+say	[Arcana]\n...Careful. If you keep going on like that...\nYou will receive a divine punishment!	[阿卡娜]\n……小心點。要是再這樣說下去……\n你會遭到天罰的！
+say	[Fenrir]\n...!!	[潘利爾]\n……！！
+say	[Arcana]\nOkay~ I will show you something good. Something to cool your heads.	[阿卡娜]\n好啦～讓你看點好東西，讓你的腦袋冷靜一下。
+say	[Fenrir]\nCould it be... Wyvern's Breath?!!	[潘利爾]\n難道是……飛龍的吐息？！！
+say	[Arcana]\nB.I.N.G.O. ~	[阿卡娜]\n賓～果～
+say	[Wyvern]\nWooooo..!!	[飛龍]\n吼喔喔喔……！！
+say	[Fenrir]\nNo... no!! The ship!!	[潘利爾]\n不……不行！！船！！
+say	- Boom!!!	- 轟！！！
+say	[Fenrir]\n...?! Loki!!	[潘利爾]\n……？！洛基！！
+say	[Loki]\nHm...\nMy new clothes are ruined...	[洛基]\n嗯……\n我的新衣服都毀了……
+say	[Arcana]\nOoh.. you threw back Wyvern's Breath... an unexpected outcome. But can you withstand this one?	[阿卡娜]\n喔……你把飛龍的吐息彈回來了……真是出乎意料的結果。不過這一招你擋得住嗎？
+say	[Loki]\nBothersome pests...\nYou! I will face one while you face the other...	[洛基]\n煩人的害蟲……\n你！我對付一隻，你對付另一隻……
+say	[Gremlins]\nSqueak... Kooar~!!	[小妖精們]\n吱……咕啊～！！
+say	[Iris]\nEek! There are still more of these!!	[伊莉絲]\n呀！還有這麼多！！
+say	[Captain Felrock]\nFound it! My weapon! Hehehehe	[杜陸船長]\n找到了！我的武器！嘿嘿嘿嘿
+say	[Captain Ferlock]\nI will show you what happens when you attack my ship!	[杜陸船長]\n我就讓你們知道攻擊我的船會有什麼下場！
+say	[Captain Ferlock]\nI will end this with my specially manufactured Exodus Joker XIII Doom Rifle!	[杜陸船長]\n就用我特製的 Exodus Joker XIII 末日步槍來收拾你們！
+say	[Iris]\nJust.. just a minute...\nYou're really going to fire that?!	[伊莉絲]\n等……等一下……\n你真的要開那個？！
+say	[Captain Ferlock]\nOf course!\nHehehehehehehehe!	[杜陸船長]\n當然！\n嘿嘿嘿嘿嘿嘿嘿嘿！
+say	- Bang! Babang! Bang!	- 砰！砰砰！砰！
+say	[Gremlins]\nUrrrk!!	[小妖精們]\n嗚呃呃！！
+say	[Captain Ferlock]\nMuhahahaha!\nHow do you like that!!\nMuhahahahaha	[杜陸船長]\n哇哈哈哈哈！\n怎麼樣啊！！\n哇哈哈哈哈哈
+say	[Guard]\nArrgh... the en..engine!	[警衛]\n呃啊……引……引擎！
+say	[Captain Ferlock]\nWhat?! Those bastards are breaking the engine more?!! You're making me angry!!	[杜陸船長]\n什麼？！那些混蛋又在破壞引擎？！！氣死我了！！
+say	[Iris]\nYou're the one who did it!!!	[伊莉絲]\n是你弄的啦！！！
+say	[Captain Ferlock]\nBastards! Die! Die!\nMuhahahaha!!	[杜陸船長]\n混蛋！去死！去死！\n哇哈哈哈哈！！
+say	[Iris]\nThe way things are going the ship will crash because of that reindeer captain!! Stop that captain!! I'm scared...	[伊莉絲]\n再這樣下去，船會被那個馴鹿船長弄到墜毀啦！！快阻止那個船長！！好可怕……
+say	[Iris]\nHow can we stop him? ...Maybe he will regain his senses if you beat him just enough to not die... I'm counting on you!!	[伊莉絲]\n要怎麼阻止他？……說不定把他打到半死不活，他就會清醒過來……拜託你了！！
+say	[Chaos]\nYou get out of here now!! This ship is in danger!!	[凱斯]\n你們快離開這裡！！這艘船很危險！！
+say	[Captain Ferlock]\nOops.. I was shooting like crazy. Looks like a lot of the Gremlins are gone? Hehehehe	[杜陸船長]\n哎呀……我開槍開得太瘋了。小妖精好像少了不少？嘿嘿嘿嘿
+say	[Iris]\nThe ship is damaged because of you!!	[伊莉絲]\n船都是被你弄壞的啦！！
+say	[Arcana]\nDoing our work for us. Hm, I guess this is enough?	[阿卡娜]\n替我們把工作都做完了。嗯，這樣應該夠了吧？
+say	[Arcana]\nThen it's time for us to slip away...	[阿卡娜]\n那我們也該溜了……
+say	[Laksmi]\nOh? ... There, Basara. Looks like they are retreating.	[拉克絲米]\n哦？……你看，巴薩拉。她們好像要撤退了。
+say	[Basara]\nOf course!! They got a sense of our skill!! Hohoho~	[巴薩拉]\n當然！！她們見識到我們的實力了！！呵呵呵～
+say	[Basara]\nOn that note, one last Huuma Metal Shuriken!!	[巴薩拉]\n趁這個機會，最後再來一發風魔金屬飛鏢！！
+say	- Babang! Bang!	- 砰砰！砰！
+say	[Fenrir]\nEek!! Looks like we'll fall!!\n...too short... Can't reach...	[潘利爾]\n呀！！好像要掉下去了！！\n……太短了……搆不到……
+say	[Fenrir]\n...is this the end?\n...A place I can't reach like before...\nChaos...	[潘利爾]\n……就到此為止了嗎？\n……又是一個我搆不到的地方，就像以前一樣……\n卡歐斯……
+say	[Loki]\n...Grab on	[洛基]\n……抓住
+say	[Fenrir]\nLo...ki?	[潘利爾]\n洛……基？
+say	[Loki]\nWhat are you looking at? Here, come up...	[洛基]\n看什麼看？來，上來……
+say	[Guard]\nAll engines confirmed halted!!\nWe have to quickly escape!	[警衛]\n確認所有引擎停止運轉！！\n我們得趕快逃生！
+say	[Captain Ferlock]\nDamn...\nEverybody get on the lifeboats!\nBoard the lifeboats with the passengers being first priority! Release the lifeboats that have completed boarding!	[杜陸船長]\n可惡……\n所有人上救生艇！\n以乘客為最優先登上救生艇！登艇完畢的救生艇立刻放下去！
+say	[Chaos]\nWait!! There are still people remaining!!	[凱斯]\n等等！！還有人沒上船！！
+say	[Captain Ferlock]\nThere's nothing we can do!\nIf we keep stalling the rest will be in danger!! It's too bad but we have done all we can!	[杜陸船長]\n沒辦法了！\n再拖下去其他人也會有危險！！雖然很遺憾，但我們已經盡力了！
+say	[Chaos]\nBut the remaining people are precious lives as well! You're going to leave them?!! Huh?!!	[凱斯]\n可是剩下的人也是寶貴的生命啊！你要丟下他們嗎？！！啊？！！
+say	[Captain Ferlock]\nYeah, you are right...\nOn that note I will leave you to take care of the aftermath. I'm off!!	[杜陸船長]\n是啊，你說得對……\n那善後就交給你了。我先走啦！！
+say	[Chaos]\nHey! Where are you going! Argh!!\nI will catch you. I will kill you!!	[凱斯]\n喂！你要去哪裡！啊啊！！\n我一定會抓到你，宰了你！！
+say	[Basara]\nIt is not the time for us to be facing these trivial Gremlins.	[巴薩拉]\n現在不是我們對付這些小妖精雜魚的時候。
+say	[Basara]\nI can feel a larger wave of evil.\nLet's leave these little ones to them. Let's go!	[巴薩拉]\n我感覺到更強大的邪惡波動。\n這些小傢伙就交給他們吧。走！
+say	[Laksmi&Shiva]\nRoger!! Ranger Flying form!!	[拉克絲米&希瓦]\n收到！！遊俠飛行型態！！
+say	[Iris]\nHuh? Hey!!\nWhere do you think you're going after destroying the ship?!	[伊莉絲]\n咦？喂！！\n把船弄壞了還想跑去哪裡？！
+say	[Iris]\nIf I catch you next time I will make sure you die!! Be nervous!! You got it?! Be ready, you yokels!!	[伊莉絲]\n下次讓我抓到一定讓你們死得很難看！！給我皮繃緊一點！！聽到沒？！給我等著，你們這些鄉巴佬！！
+say	[Guardian Heroines]\n...yokels? (Rage)	[守護女英雄]\n……鄉巴佬？（怒）
+say	[Guardian Heroines]\nThe ones who denigrate and condemn the path of righteousness... We should mercilessly hand down righteous judgment, right?	[守護女英雄]\n詆毀並譴責正義之道的人……我們應該毫不留情地降下正義的制裁，對吧？
+say	[Guardian Heroines]\nDie villains!! Huuma Metal Shuriken!!	[守護女英雄]\n去死吧壞人！！風魔金屬飛鏢！！
+say	[Guardian Heroines]\nAhahahahaha!!\nServes you right~!! Let's go!!	[守護女英雄]\n啊哈哈哈哈哈！！\n活該～！！走吧！！
+say	[Chaos]\nIris!! Come here!!\nLet's quickly find Fenrir and Loki and get out of here!!	[凱斯]\n伊莉絲！！過來！！\n快去找潘利爾和洛基，離開這裡！！
+say	You are carrying too many items. Come back after taking off some of them.	你身上的物品太多了，請整理掉一些再回來。
+say	You are carrying too much weight. Come back after reducing the weight.	你身上的負重太重了，請減輕負重後再回來。
+say	[Taho]\nHey. This is too dangerous a place for you. You cannot keep yourself safe. Get out of here and go to the village right now!	[紹紹]\n喂，這裡對你來說太危險了，你保護不了自己的。快離開這裡，馬上回村子去！
+say	[Taho]\nWe are gonna be killed all by that Bakonawa. Ah, we must slay him but unfortunately we are not prepared.	[紹紹]\n我們全都會被那隻食月暴龍殺掉的。唉，雖然必須打倒牠，可惜我們還沒準備好。
+say	[Taho]\nIsn't there any company who can go with you? Or even if you wanna go alone, come after organizing a party.	[紹紹]\n你沒有同伴可以一起去嗎？就算你想一個人去，也請先組好隊伍再來。
+say	[Taho]\nAre you the leader of the Bakonawa slayers? The road is not well so we have to go down the cliff with a rope, is that OK?	[紹紹]\n你是討伐食月暴龍的隊長嗎？路不好走，所以得用繩子從懸崖垂降下去，可以嗎？
+menu	Please weave a rope.	請編一條繩子。
+menu	Now I will go down.	我現在就下去。
+say	[Taho]\nYou came for slaying Bakonawa. The leader of your party has to help me weaving the rope for going down.	[紹紹]\n你是來討伐食月暴龍的吧。你們的隊長得幫我一起編垂降用的繩子。
+say	[Taho]\nOh, the rope got dropped. I have to make a new one.	[紹紹]\n哎呀，繩子掉下去了。我得重編一條。
+say	[Taho]\nNow I'm weaving, so you can go down when I'm done.	[紹紹]\n我正在編，編好你們就可以下去了。
+say	[Taho]\nAn unknown error occurred.	[紹紹]\n發生了未知的錯誤。
+say	[Taho]\nThe rope hasn't been weaved yet. Wait a little.	[紹紹]\n繩子還沒編好，請稍等一下。
+say	[Taho]\nCivilians cannot enter.	[紹紹]\n一般民眾不能進入。
+say	[Taho]\nThe rope used for getting to the Lake is already broken. We are now cleaning up the surroundings so come back after some time.	[紹紹]\n下到湖邊用的繩子已經斷了。我們正在清理周圍，請過一段時間再來。
+say	[Taho]\nIt's all cleaned up around here. Now you can go down again after getting a rope.	[紹紹]\n這附近都清理好了。現在拿到繩子就可以再下去了。
+say	[Taho]\nMy name is Minky.	[紹紹]\n我的名字叫明奇。
+say	[Taho]\nHeehee, I could join the Bakonawa hunt, but I'd rather hide behind that rock and cheer you guys on.	[紹紹]\n嘿嘿，我是可以加入討伐食月暴龍的行列啦，不過我寧可躲在那塊石頭後面替你們加油。
+say	[Taho]\nBakonawa becomes invincible at some point. When that time comes, listen to my guides carefully. Just trust me and all will be good.	[紹紹]\n食月暴龍到某個時候會變得無敵。到那時候，請仔細聽我的指示。相信我就對了，一切都會順利的。
+say	[Taho]\nNow I will make Bakonawa spring out from the lake.	[紹紹]\n現在我要讓食月暴龍從湖裡跳出來了。
+menu	Hold on! I'm not ready yet!	等一下！我還沒準備好！
+menu	Let's do it!	來吧！
+say	[Taho]\nOh... alright... tell me when you are ready.	[紹紹]\n喔……好吧……準備好了再跟我說。
+say	[Taho]\nThen I will drop a drop of Albopal to this lake.	[紹紹]\n那我就往這座湖裡滴一滴艾爾波帕。
+say	[Taho]\nOnce Bakonawa tastes this, he will surface...	[紹紹]\n食月暴龍只要嚐到這個，就會浮上水面……
+say	[Taho]\nI am dropping the Alpopal to make Bakonawa mad. Bakonawa can be a good source of protein once we get him.	[紹紹]\n我正在滴艾爾波帕來激怒食月暴龍。只要抓到牠，食月暴龍可是很好的蛋白質來源喔。
+say	It seems you are carrying too many different kinds of items. Please try again after reducing it.	你身上攜帶的物品種類似乎太多了，請減少後再試一次。
+say	It seems you are already carrying items of too much weight. Please try again after reducing the weight.	你身上的物品似乎已經太重了，請減輕負重後再試一次。
+say	[Taho]\nThis was found from Bakonawa's corpse. It would be better if you take this.	[紹紹]\n這是從食月暴龍的屍體上找到的。你拿去比較好。
+say	[Taho]\nWe better hurry and get out of this place. This place is still dangerous even without Bakonawa...	[紹紹]\n我們最好趕快離開這裡。就算食月暴龍不在了，這裡還是很危險……
+say	[Taho]\nThen let's use to the rope to go up!	[紹紹]\n那我們就用繩子爬上去吧！
+say	[Taho]\nHMM. We almost got him but he is one fast creature...	[紹紹]\n嗯……差一點就抓到牠了，那傢伙動作真快……
+say	[Taho]\nAre we going to try again?	[紹紹]\n要再試一次嗎？
+menu	Hold on a sec!	等一下！
+menu	Of course! We cannot stand back now!	當然！現在不能退縮！
+say	[Taho]\nAWW... I almost brought him out.	[紹紹]\n唉……差一點就把牠引出來了。
+say	[Taho]\nThen I will use Albopal once again to the lake.	[紹紹]\n那我就再往湖裡滴一次艾爾波帕。
+say	[Taho]\nWe are about to see Bakonawa with intenser anger...	[紹紹]\n接下來出現的食月暴龍會更加憤怒……
+say	[Taho]\nI am dropping Albopal like I did a while ago. I hope it pisses him off...	[紹紹]\n我像剛才一樣滴艾爾波帕了，希望能把牠惹毛……
+say	[Nurse Maenne]\nYou got rid of Bangungot!\nThe nurse might be waiting for you\nin front of the hospital!	[護士梅恩]\n你們趕走噩夢死神了！\n護士可能正在醫院前面等你們！
+say	[Nurse Maenne]\n..........	[護士梅恩]\n……
+say	[Nurse Maenne]\nNow the entrance\nto go up second floor\nis closed.	[護士梅恩]\n現在通往二樓的入口已經關閉了。
+say	[Nurse Maenne]\nTo go up\nthe second floor again\nOpen the gate\nafter lapse of time.	[護士梅恩]\n想再上二樓的話，\n請過一段時間再來開門。
+say	[Nurse Maenne]\nFrom the Bangungot at second floor\nYou returned safely to here!!	[護士梅恩]\n你們從二樓的噩夢死神那裡平安回來了！！
+say	[Nurse Maenne]\nIf you want to go up\nsecond floor again\nPlease come to me.	[護士梅恩]\n如果想再上二樓，\n請來找我。
+say	[Nurse Maenne]\n.......	[護士梅恩]\n……
+say	[Nurse Maenne]\n.....?\nNow you can't go up\nto the 2nd floor.	[護士梅恩]\n……？\n現在不能上二樓。
+say	[Nurse Maenne]\nThis is fatal situation.\nthat is why you can't go up\n2nd floor.	[護士梅恩]\n現在情況危急，\n所以不能上二樓。
+say	[Nurse Maenne]\nTo the second floor of hospital\nDo you want go up second floor again?	[護士梅恩]\n醫院的二樓……\n你要再上去一次嗎？
+say	[Nurse Maenne]\nYou have too much stuff.\nPlease reduce your stuff and\ncome to me again.	[護士梅恩]\n你身上的東西太多了。\n請減少一些再來找我。
+say	[Nurse Maenne]\nIt's too heavy.\nPlease reduce the weight and\ncome to me again.	[護士梅恩]\n太重了。\n請減輕負重再來找我。
+say	[Nurse Maenne]\n- The door is closed to 1st floor\nwhen this Nurse came in?\nI call her behind but\nShe doesn't respond. -	[護士梅恩]\n－這位護士進來的時候，通往一樓的門就關上了？\n我在後面叫她，她卻沒有回應。－
+say	[Nurse Maenne]\nYou returned safely from the Bangungot on the second floor!!\nHowever, it's not\nreally over yet.	[護士梅恩]\n你們從二樓的噩夢死神那裡平安回來了！！\n不過，事情其實還沒結束。
+say	[Nurse Maenne]\nI'm pretty sure it\nnever disappears easily.\nI don't know what will happen\nabout Bangungot, so\nafter a lapse of time\nplease return to me.	[護士梅恩]\n我很確定它不會輕易消失。\n不知道噩夢死神接下來會怎樣，\n所以請過一段時間再回來找我。
+say	- I guess...\nI can't talk him alone.\nAfter registering a party\nlet me try to say something. -	－看來……我一個人沒辦法跟他談。\n先登記隊伍，再試著跟他說說看吧。－
+say	[Nurse Maenne]	[護士梅恩]
+say	I already heard that story so\nI pretty much know that.\nWhat are you going to do?\nDo you want to go up\nto the second floor?	那件事我已經聽說了，\n大致上都知道了。\n你打算怎麼做？\n要上二樓嗎？
+say	You are back...\nThere is bad news.\nI heard that\nthe Bangungot is appeared\nagain.	你回來了……\n有個壞消息。\n聽說噩夢死神又出現了。
+say	[Nurse Maenne]\n{*} 's help\nis needed again.\nPlease could you give me\none more chance?	[護士梅恩]\n又需要 {*} 的幫忙了。\n可以請你再給我一次機會嗎？
+menu	Enter the second floor.	進入二樓。
+say	[Nurse Maenne]\nA critical situation has happened.\nYou can't go up to the 2nd floor.	[護士梅恩]\n發生了危急狀況。\n你不能上二樓。
+say	[Nurse Maenne]\nWe are preparing to go up\nto the second floor.\nAt the second floor\nthere is a chaotic rumor that\nthe dead do not die.\nPlease refer to this story.	[護士梅恩]\n我們正在準備上二樓。\n二樓有個駭人的傳聞，\n說死者不會死去。\n請參考這件事。
+say	[Nurse Maenne]\nWhen you finish everything,\nplease talk to me again.\nI really appreciate it.	[護士梅恩]\n全部處理完之後，\n請再跟我說話。\n真的非常感謝你。
+say	[Nurse Maenne]\nYou can't go up to\nthe 2nd floor now.	[護士梅恩]\n你現在不能上二樓。
+say	[Nurse Maenne]\nIt's too dangerous to go\nup to the 2nd floor alone.\nPlease come here with\nseveral people.	[護士梅恩]\n一個人上二樓太危險了。\n請多帶幾個人一起來。
+say	[Nurse Maenne]\nAlright.\nIf you change mind, come back again.	[護士梅恩]\n好的。\n如果改變心意，請再回來。
+say	Password	密碼
+say	Good Luck.	祝你好運。
+menu	Receive 9222	領取 9222
+menu	Receive 9223	領取 9223
+menu	Erase 9222	刪除 9222
+menu	Erase 9223	刪除 9223
+menu	Receive 9224	領取 9224
+menu	Erase 9224	刪除 9224
+menu	Receive malaya_bang 30	領取 malaya_bang 30
+menu	Receive malaya_bang 40	領取 malaya_bang 40
+menu	Receive 11309	領取 11309
+menu	Erase 11309	刪除 11309
+menu	Moaning Patient	呻吟的病患
+menu	Screaming Patient	尖叫的病患
+menu	Patient in Pain	痛苦的病患
+menu	Passed Out Patient	昏倒的病患
+menu	Patient with Nightmare	做惡夢的病患
+menu	Sick Looking Patient	看起來不舒服的病患
+menu	Horrified Patient	驚恐的病患
+menu	Patient in Sorrow	悲傷的病患
+menu	Suffering Patient	受折磨的病患
+menu	Wriggling Patient	扭動的病患
+menu	Patient in Cold Sweat	冒著冷汗的病患
+menu	Howling Patient	嚎叫的病患
+say	[Guard]\nPeople under ^ff0000level 130^000000\ncannot enter this place.\nThis place is dangerous. Please go back.	[警衛]\n^ff0000等級 130^000000以下的人\n無法進入這裡。\n這裡很危險，請回去吧。
+say	[Guard]\nBuwaya is dangerous.\nPlease come back after you form a\nteam with other people.	[警衛]\n寶箱巨鱷很危險。\n請和其他人組成隊伍後再來。
+say	[Guard]\nThis place is dangerous. Please go back.\nIf you dont have any business here, please go back.	[警衛]\n這裡很危險，請回去吧。\n如果在這裡沒事要辦，請回去。
+menu	Why is it so dangerous?	為什麼這麼危險？
+menu	I'm here to hunt down Buwaya.	我是來討伐寶箱巨鱷的。
+say	[Guard]\nRecently, there has been a case\nwhere villagers have disappeared.\nAfter investigating the tracks, \nwe found out the giant monster Buwaya\nwas responsible.	[警衛]\n最近發生了村民失蹤的事件。\n調查足跡之後，\n發現是巨大魔物寶箱巨鱷幹的。
+say	[Guard]\nSoldiers and mercenaries have been dispatched to \nhunt down Buwaya, but were never\ncompletely successful.	[警衛]\n我們派了士兵和傭兵去討伐寶箱巨鱷，\n但始終沒能徹底成功。
+say	[Guard]\nBuwaya is still kidnapping\nthe villagers to this day.\nPlease gather some people to get rid of Buwaya.	[警衛]\n寶箱巨鱷到現在還在擄走村民。\n請召集一些人去除掉寶箱巨鱷。
+say	[Guard]\nBuwaya is still hiding.\nEven if you enter now, Buwaya will not come out. \nPlease come back later.	[警衛]\n寶箱巨鱷還躲著。\n就算現在進去，寶箱巨鱷也不會出來。\n請晚點再來。
+say	[Guard]\nParty name is... {*}.\nParty leader is... {*}\n^0000ff{*}^000000 cannot be opened now.\nPlease try a moment later.	[警衛]\n隊伍名稱是……{*}。\n隊長是……{*}\n現在無法開啟^0000ff{*}^000000。\n請稍後再試。
+say	[Guard]\nI will open up the tunnel to ^0000ff{*}^000000.\nI wish you good luck.	[警衛]\n我會打開通往^0000ff{*}^000000的通道。\n祝你們好運。
+say	[Guard]\nThis place is dangerous. You cannot enter.	[警衛]\n這裡很危險，你不能進去。
+say	[Guard]\nLet me talk with the party leader.\nPlease call forth the leader.	[警衛]\n讓我跟隊長談。\n請把隊長叫過來。
+say	[Guard]\nBuwaya is still hiding.\nEven if you enter now, Buwaya will not come out.\nPlease come back later.	[警衛]\n寶箱巨鱷還躲著。\n就算現在進去，寶箱巨鱷也不會出來。\n請晚點再來。
+menu	Turn back.	回頭。
+say	[Guard]\nOh, now is not a good time.\nPlease try again a moment later.	[警衛]\n喔，現在時機不太好。\n請稍後再試。
+say	[Guard]\nThis place is dangerous. Please do not enter.	[警衛]\n這裡很危險，請不要進去。
+say	- Could not enter due to an unidentified force. -	－因為一股不明的力量而無法進入。－
+say	[Guard]\nYou must value your life.\nIt is better to think carefully before you act.	[警衛]\n要珍惜自己的生命。\n行動前最好仔細想清楚。
+say	[Kidnapped Residents]\nBuwaya was running around,\nand new people got caught.\nWe will be stuck in here for the rest of our lives.	[被擄走的居民]\n寶箱巨鱷到處亂竄，\n又有新的人被抓進來了。\n我們這輩子都要被困在這裡了。
+menu	Get me outta here!!	快放我出去！！
+menu	Ca...can't escape?	逃……逃不出去嗎？
+say	[Kidnapped Residents]\nWe don't have enough power to destroy it but Buwaya has a weakness.\nLook at the wall over there.\nIf you knock there, Buywaya will feel pain and spit you out.	[被擄走的居民]\n我們沒有足夠的力量摧毀它，但寶箱巨鱷有個弱點。\n看看那邊的牆壁。\n只要敲那裡，寶箱巨鱷就會覺得痛，把你吐出去。
+say	[Kidnapped People]\nSomthing is wrong here...\nHave you experienced this before?	[被擄走的人]\n這裡有點不對勁……\n你以前遇過這種事嗎？
+say	[Kidnapped Residents]\nAhaa! I wish I had a little more power...\nI know its weakness...	[被擄走的居民]\n唉！要是我再多一點力氣就好了……\n我知道它的弱點……
+menu	Do you really know?	你真的知道？
+say	[Kidnapped Residents]\nAre you sure you can do it...?\nOk, listen carefully,\nits weakness is...	[被擄走的居民]\n你確定你辦得到嗎……？\n好，仔細聽著，\n它的弱點是……
+say	[Kidnapped Residents]\n...behind us on the walls.	[被擄走的居民]\n……就在我們身後的牆壁上。
+say	[Kidnapped Residents]\nWHAT?!\nAre you ignoring me\nbecause I'm captured in here?	[被擄走的居民]\n什麼？！\n你是看我被困在這裡\n就不理我嗎？
+say	Would like to go out?	你要出去嗎？
+menu	No, I will stay.	不，我要留下。
+say	[Temporary Dimension-mover]\nDo you not have a companion to join you? Organize your party even if traveling alone.	[臨時次元移動機]\n沒有同伴跟你一起嗎？就算一個人旅行也請組成隊伍。
+say	[Temporary Dimension-mover]\nThe passage for dimensional moving has not been vitalized.	[臨時次元移動機]\n次元移動的通道尚未啟動。
+say	[Temporary Dimension-mov]\nUnknown Error.	[臨時次元移動機]\n未知的錯誤。
+say	[Temporary Dimension-mover]\nThere are remaining traces of the last event. Access denied.	[臨時次元移動機]\n上次事件的痕跡還殘留著。拒絕存取。
+say	^0000ffUse of Dimension-mover seems possible.^000000	^0000ff看來可以使用次元移動機了。^000000
+say	[Civilization Explorer]\nWell... I don't know if you can come in handy, it seems that there is still a gap!	[文明探索員]\n嗯……不知道你派不派得上用場，看來實力還有差距！
+say	[Civilization Explorer]\nWhen you become stronger, come back to me. You should be almost level 135!	[文明探索員]\n等你變強了再來找我。你至少要接近 135 級才行！
+say	^ff0000Taming monsters will impede progress in this dungeon. Please take note of this.^000000	^ff0000在此副本中馴服魔物會妨礙進度，請特別注意。^000000
+say	[Civilization Explorer]	[文明探索員]
+say	There are a lot of interesting things about the ancient civilizations in this area.	這一帶有很多關於古代文明的有趣事物。
+say	[Civilization Explorer]\nObserving the soil strata it is estimated to be 500 to 600 years old!\nBut many of the excavated objects here already far surpass our current technology.	[文明探索員]\n從土壤的地層來看，推估大約有 500 到 600 年的歷史！\n但這裡挖出來的許多東西，早已遠遠超越我們現在的技術。
+say	[Civilization Explorer]\nA lot of undefined terms are found in the recovered records as well.	[文明探索員]\n找回來的紀錄裡，也有很多意義不明的用語。
+menu	What kind of unknown terms?	什麼樣的不明用語？
+say	[Civilization Explorer]\n^0000ffMother Computer^000000 or, ^0000ff LSI Chip^000000 Or, and what else. ^0000ffChicken^000000?	[文明探索員]\n像是^0000ff母電腦^000000、^0000ff LSI 晶片^000000，還有什麼來著，^0000ff炸雞^000000？
+say	[Civilization Explorer]\nMm that's right. There definitely was the word Chicken. I don't know what kind of combination of technology that may be...	[文明探索員]\n嗯，沒錯，確實有「炸雞」這個詞。真不知道那是結合了什麼樣的技術……
+say	[Civilization Explorer]\nIt is referrenced in the records of people who seem to 'root' amongst the many traces of technology.	[文明探索員]\n這是出現在那些似乎在眾多技術遺跡中「扎根」的人留下的紀錄裡。
+menu	It is not a topic I would be interested in.	這不是我感興趣的話題。
+menu	Interesting. Have there been any results?	真有趣。有什麼成果嗎？
+say	[Civilization Explorer]\nUnfortunate.	[文明探索員]\n很遺憾。
+say	[Civilization Explorer]\nMy aim is to research the use of technology related to the relevant times. Even though what I have found out so far is insignificant.	[文明探索員]\n我的目標是研究當時相關技術的用途。雖然到目前為止我查到的都微不足道。
+say	[Civilization Explorer]\nIf I had it my way I would use the dimension mover to see for myself but there's too much work. Besides I am not an adventurer...	[文明探索員]\n如果可以，我想親自用次元移動機去看看，但工作實在太多了。何況我又不是冒險家……
+say	[Civilization Explorer]\nBy any chance, would you interested in traveling to the past?	[文明探索員]\n你有沒有興趣到過去旅行看看？
+say	[Civilization Explorer]\nEven better if you show me around if you find an interesting object.	[文明探索員]\n要是發現有趣的東西，能帶給我看看就更好了。
+menu	Not interested.	沒興趣。
+say	[Civilization Explorer]\nYou are an adventurer. Tell me what you decide to do.	[文明探索員]\n你是冒險家。決定好要怎麼做再告訴我。
+say	How can I assist you?	有什麼可以幫你的嗎？
+say	What do you want to do this time?	這次你想做什麼？
+say	[Civilization Explorer]\nPlease talk to me after composing a party of 1 or more, or after joining a party.	[文明探索員]\n請先組成 1 人以上的隊伍或加入隊伍，再來跟我說話。
+say	[Civilization Explorer]\nAh. You aren't the party leader. Take me to your leader! Or perhaps take your leader to me.	[文明探索員]\n啊，你不是隊長。帶我去見你們隊長！或者把你們隊長帶來見我也行。
+menu	Produce a crack of time	製造時間的裂縫
+say	Party: {*}\nLeader: {*}\n^0000ffCentral Laboratory ^000000 - Unknown Error	隊伍：{*}\n隊長：{*}\n^0000ff中央實驗室^000000 - 未知的錯誤
+say	[Civilization Explorer]\nWhen the crack of time opens take a breath and speak again.	[文明探索員]\n等時間的裂縫打開後，喘口氣再跟我說話。
+say	[Civilization Explorer]\nAh, oh no.\nThere are some remaining aftereffects of dimensional travel. We cannot travel again in this condition.	[文明探索員]\n啊，糟了。\n次元旅行還留有一些後遺症。在這種狀態下沒辦法再次旅行。
+say	^0000ffAll the traces of entering the central laboratory have been erased. Speaking with the Civilization Explorer seems possible.^000000	^0000ff進入中央實驗室的痕跡已全部消除。似乎可以和文明探索員說話了。^000000
+say	[Probationary researcher]\nThe entrance door is already open.	[實習研究員]\n入口的門已經開了。
+say	[Probationary researcher]\nPlease hold. I am speaking with the guide about whether or not you have been authorized.	[實習研究員]\n請稍候。我正在和嚮導確認你們是否獲得授權。
+say	[Probationary researcher]\nAre you participating as assistants to the experiments of research project 32001?	[實習研究員]\n你們是以助手身分參加研究計畫 32001 實驗的人嗎？
+say	[Probationary researcher]\nIt seems you're in the wrong laboratory. Please exit and ask for help.	[實習研究員]\n你們好像走錯實驗室了。請先出去再尋求協助。
+say	[Probationary researcher]\nWe need about 5 seconds of time. Confirming access code.	[實習研究員]\n大約需要 5 秒鐘。正在確認存取碼。
+menu	ON	ON
+say	[Switch {*}]\nThe switch is currently in the {*} position. What will you do?	[開關 {*}]\n開關目前在 {*} 的位置。要怎麼做？
+say	[Senior Researcher]\nThe door is open so you may now enter. Please note that you cannot open the door from the other side.	[資深研究員]\n門開了，現在可以進去了。請注意，從另一邊是打不開這扇門的。
+say	[Senior Researcher]\nIt seems you are here to participate in the particle acceleration experiment.	[資深研究員]\n看來你們是來參加粒子加速實驗的。
+say	[Senior Researcher]\nToday's access code is ^0000ff{*}^000000.\nThe code needs to be entered as a binary number. Use the switches behind me to enter it.	[資深研究員]\n今天的存取碼是^0000ff{*}^000000。\n存取碼要用二進位輸入。請用我身後的開關輸入。
+say	[Senior Researcher]\nAfter entering the code press the main button near the entrance.	[資深研究員]\n輸入存取碼之後，請按下入口附近的主按鈕。
+say	[DR Silvia]\nAfter the experiment I want to go home and enjoy an ice cold beer and some fried chicken.	[希爾維亞博士]\n實驗結束後，我想回家享受冰涼的啤酒配炸雞。
+say	[DR Silvia]\nI haven't been home for almost 2 years.	[希爾維亞博士]\n我已經快 2 年沒回家了。
+say	^0000ffSilvia is looking at the particle accelerator device with a very exhausted look.^000000	^0000ff希爾維亞一臉疲憊地看著粒子加速裝置。^000000
+say	[DR Federico]\nThis device is more amazing the more I look at. There has never been a particle accelerator made in this scale.	[費德里科博士]\n這台裝置越看越驚人。從來沒有人做出這麼大規模的粒子加速器。
+say	[DR Federico]\nWith this size I wonder if it's possible to create a small scale black hole...	[費德里科博士]\n這麼大的規模，不知道能不能製造出小型的黑洞……
+say	[DR Federico]\nAh, I was just talking. Such an event is closer to a disaster than an experiment haha.	[費德里科博士]\n啊，我只是說說而已。那種事與其說是實驗，不如說更接近災難，哈哈。
+say	[DR Artemia]\nLook, reality doesn't like it when you grab a piece of string and give it a tug.	[阿爾忒米亞博士]\n聽好，現實可不喜歡有人抓住一根線用力一扯。
+say	[DR Artemia]\nA dimensional distortion can happen with such a powerful particle acceleration.	[阿爾忒米亞博士]\n這麼強大的粒子加速，可能會引發次元扭曲。
+say	[DR Artemia]\nI have a bad feeling about this because... Nature finds a way.	[阿爾忒米亞博士]\n我對這件事有不好的預感，因為……大自然總會找到出路。
+say	[DR Vincent]\nThe machine is perfect. Nothing will go wrong!	[文森特博士]\n機器是完美的，不會出任何差錯！
+say	[DR Vincent]\nArtemia worries too much. Anyway I'm going on a trip after the experiment.	[文森特博士]\n阿爾忒米亞太愛操心了。總之實驗結束後我要去旅行。
+say	[Time Administrator]\nWhich time do you want to go?	[時間管理者]\n你想去哪個時間？
+menu	1 start	1 開始
+menu	2 start	2 開始
+menu	3 start	3 開始
+menu	4 start	4 開始
+say	[Laboratory Administrator]\nAll handled well!	[實驗室管理者]\n都處理好了！
+say	[Charleston]\nI'm looking for adventurers who are at least Level 130, healthy, free of chronic disease, and not on prescription drugs.	[查理斯頓]\n我在找至少 130 級、身體健康、沒有慢性病、也沒有在服用處方藥的冒險家。
+say	[Charleston]\nHello, Adventurer. I'm Charleston, the initiator of the Project Independent.	[查理斯頓]\n你好，冒險家。我是查理斯頓，「獨立計畫」的發起人。
+say	[Charleston]\nCurrently I'm unable to move, having a problem with one of my components. Could you help me get the replacement parts from the factory?	[查理斯頓]\n我的一個零件出了問題，現在動不了。你能幫我去工廠拿替換零件嗎？
+say	[Charleston]\nThe task won't be difficult if you're at least Level 130, healthy, free of chronic disease, and not on prescription drugs.	[查理斯頓]\n只要你至少 130 級、身體健康、沒有慢性病、也沒有在服用處方藥，這件事就不難。
+say	[Charleston]\nPlease use the machine on the right side to enter the factory. Once you're in, remain calm and follow the instructions.	[查理斯頓]\n請使用右邊的機器進入工廠。進去之後，請保持冷靜並依照指示行動。
+say	[Charleston]\nPlease use the machine next to me to enter the factory. Once you're in, remain calm and follow the instructions.	[查理斯頓]\n請使用我旁邊的機器進入工廠。進去之後，請保持冷靜並依照指示行動。
+say	[Charleston]\nI don't know how long it's been standing here, but it's been a long time since I've been able to move...	[查理斯頓]\n不知道我在這裡站了多久，但我已經很久沒辦法動了……
+say	[Charleston]\nAt present, only my head can move, is Saleh she helped me open the organs can return to that time...	[查理斯頓]\n現在只有我的頭能動。是莎蕾幫我打開了機體，我才能回到那個時候……
+say	[Charleston]\nI wouldn't have done that if I had been persuaded.	[查理斯頓]\n如果當初有人勸我，我就不會那麼做了。
+say	[Charleston]\nAnyway, I have nothing now... Only to be able to stand up again, so I hope to send an adventurer like you at that time.	[查理斯頓]\n總之，我現在一無所有……只希望能再站起來，所以才想把像你這樣的冒險家送回那個時候。
+say	[Charleston]\n^FF0000It didn't change anything.^000000	[查理斯頓]\n^FF0000什麼都沒有改變。^000000
+say	[Charleston]\nJust based on the hard work of OS... For your help in another part of the world Charleston 2 will be 'very good' robot!	[查理斯頓]\n多虧了 OS 的努力……有你在世界的另一頭幫忙，查理斯頓 2 號會成為「非常好」的機器人！
+say	[Charleston]\nIt is possible to meet a good friend into a good robot, so I have to continue to carry on, Thank you!	[查理斯頓]\n能遇到好朋友、成為好機器人是有可能的，所以我得繼續堅持下去，謝謝你！
+say	[Charleston]\nAren't you disappointed? Are you really going to let your effort go in vain? Because that'll be really stupid. I suggest you reconsider.	[查理斯頓]\n你不覺得失望嗎？真的要讓你的努力白費嗎？那樣就太傻了。我建議你重新考慮。
+menu	I'll try again if there's a sliver of hope.	只要還有一絲希望，我就再試一次。
+menu	I'll think again.	我再想想。
+say	[Charleston]\nI'm a robot. I do what I'm programmed to do, and nothing else matters.	[查理斯頓]\n我是機器人。我只做程式設定要我做的事，其他都不重要。
+say	[Charleston]\nIronic, isn't it? Robots are supposed to be incapable of emotions, and yet here I am, feeling rueful about the past.	[查理斯頓]\n很諷刺吧？機器人應該是沒有感情的，可是我卻在這裡為過去感到懊悔。
+say	[Charleston]\nYou can judge me, but you can't stop me. I'll continue to try as long as there's a sliver of hope.	[查理斯頓]\n你可以批評我，但阻止不了我。只要還有一絲希望，我就會繼續嘗試。
+say	[Charleston]\nMy heart stopped, but I still can talk. Please help me.	[查理斯頓]\n我的心臟停了，但我還能說話。請幫幫我。
+say	[Charleston]\nIf you're disillusioned by your immutable past, unclear future, and depressing present, then I won't force you.	[查理斯頓]\n如果你對無法改變的過去、不明朗的未來和令人沮喪的現在感到幻滅，我也不會勉強你。
+menu	I give up.	我放棄。
+say	[Charleston]\nI'll continue to try as long as there's a sliver of hope.	[查理斯頓]\n只要還有一絲希望，我就會繼續嘗試。
+say	[Charleston]\nI couldn't stop it from happening or change the past. But maybe someone else can.	[查理斯頓]\n我沒能阻止那件事發生，也改變不了過去。但也許別人可以。
+say	[Charleston]\nI'll wait for that one person however long it takes.	[查理斯頓]\n不管要等多久，我都會等那個人出現。
+say	[Machine]\n^ff0000You must be Level 130 to use this machine.^000000	[機器]\n^ff0000必須達到 130 級才能使用這台機器。^000000
+say	^ff0000You need Charleston's permission to use this machine.^000000	^ff0000需要查理斯頓的許可才能使用這台機器。^000000
+say	^ff0000You first must form/join a party of at least 1 person to enter this dungeon.^000000	^ff0000必須先建立或加入 1 人以上的隊伍才能進入此副本。^000000
+say	^ff0000This machine cannot be accessed for 20 hours after your last access.^000000	^ff0000上次使用後 20 小時內無法使用這台機器。^000000
+say	The machine is now available for use.	現在可以使用這台機器了。
+menu	Enter the Charleston Factory.	進入查理斯頓工廠。
+say	Party: {*}\nLeader: {*}\n^0000ff{*} ^000000- Unknown error	隊伍：{*}\n隊長：{*}\n^0000ff{*} ^000000- 未知的錯誤
+say	^ff0000Preparing to teleport...^000000\n^ff0000Please wait.^000000	^ff0000正在準備傳送……^000000\n^ff0000請稍候。^000000
+say	[Machine]\nTeleporting...	[機器]\n傳送中……
+say	[Machine]\n^ff0000This machine cannot be accessed for 20 hours after your last access.^000000	[機器]\n^ff0000上次使用後 20 小時內無法使用這台機器。^000000
+say	[Machine]\n^ff0000An unknown error occurred.^000000	[機器]\n^ff0000發生未知的錯誤。^000000
+say	[Machine]\n^ff0000Your party leader has not yet created a Time Crack.^000000	[機器]\n^ff0000你的隊長尚未建立時間裂縫。^000000
+say	[Machine]\n^ff0000Only a member of the party can enter the Memorial Dungeon.^000000	[機器]\n^ff0000只有隊伍成員可以進入記憶副本。^000000
+say	Crisis of Charleston Test ver130603a	查理斯頓危機 測試版 ver130603a
+menu	20 hour cooldown reset	重置 20 小時冷卻
+menu	Returns the status of the initial solution task	恢復初始任務狀態
+menu	Establish a copy clearance status	設定副本通關狀態
+say	[Charleston 1]\nUm... How long do I have to wait?	[查理斯頓 1 號]\n嗯……我還要等多久？
+say	[Charleston 1]\nFollow the leftward hallway, and remember that only you can protect yourself.	[查理斯頓 1 號]\n沿著左邊的走廊走，記住，只有你自己能保護自己。
+say	[Charleston 1]\nFinally, you're here! I've been waiting for you.	[查理斯頓 1 號]\n你終於來了！我一直在等你。
+say	[Charleston 1]\nWe don't have time, so let me cut to the chase. Currently, the Charleston Factory is under Rank B security alert level, meaning that the security devices have been activated.	[查理斯頓 1 號]\n沒時間了，我就直說吧。目前查理斯頓工廠處於 B 級警戒狀態，也就是說保全裝置已經啟動了。
+say	[Charleston 1]\nMove to the leftward hallway, destroy security devices in there, and then head on to the next zone.	[查理斯頓 1 號]\n往左邊的走廊走，破壞那裡的保全裝置，然後前往下一區。
+say	[Charleston 1]\nDon't worry about the security devices. They can be repaired easily. Dr. Ve is in his lab north of Factory Line 3.	[查理斯頓 1 號]\n保全裝置不用擔心，很容易就能修好。維博士在 3 號生產線北邊的實驗室。
+say	[Charleston 1]\nDr. Ve can tell you everything. Hurry!	[查理斯頓 1 號]\n維博士會告訴你一切。快去！
+say	[Charleston 2]\n#%@EGD&#(@#...	[查理斯頓 2 號]\n#%@EGD&#(@#...
+say	- She's making strange noises, but unable to move. -	－她發出奇怪的聲音，但動彈不得。－
+say	- He's busy scribbling something, Move close to talk to him.	－他正忙著寫東西。靠近一點跟他說話。
+say	- He's busy scribbling something. You shouldn't disturb him.	－他正忙著寫東西。最好不要打擾他。
+say	[Dr. Ve]\nLet me talk to your leader. I don't have time for everyone.	[維博士]\n讓我跟你們隊長談。我沒空應付每一個人。
+say	[Dr. Ve]\nI don't care who you're with. I just need to know if you can help me.	[維博士]\n我不在乎你跟誰一起來。我只想知道你能不能幫我。
+menu	I can help.	我可以幫忙。
+say	[Dr. Ve]\nSigh, I don't care who, so long as I get the help I need.	[維博士]\n唉，誰都無所謂，只要能幫上我的忙就好。
+say	[Dr. Ve]\nYou're the savior we've been waiting for! Charleston 1 will tell you what we need to repair Charleston 2.	[維博士]\n你就是我們一直在等的救星！查理斯頓 1 號會告訴你修好查理斯頓 2 號需要什麼。
+say	[Dr. Ve]\nCharleston 1. Charleston 2 has been forcibly connected to a part of the main computer, and I can't control her.	[維博士]\n查理斯頓 1 號，查理斯頓 2 號被強制連接到主電腦的一部分，我控制不了她。
+say	[Charleston 1]\nShe's a robot; she should stop sooner or later.	[查理斯頓 1 號]\n她是機器人，遲早會停下來的。
+say	[Dr. Ve]\nThe Longevity device in her will keep her running at least for 50 years. The factory is not going to survive that long.	[維博士]\n她體內的長壽裝置至少能讓她運轉 50 年。工廠可撐不了那麼久。
+say	[Charleston 1]\nThen we have no choice. It's good that we have the specialist with us.	[查理斯頓 1 號]\n那就沒辦法了。幸好我們有專家在。
+menu	Are you talking about me?	你是在說我嗎？
+say	[Charleston 1]\nA while ago, a lady named ^FF0000Shalosh^000000 visited us while Charleston 2 was packaging products for shipping.	[查理斯頓 1 號]\n不久前，在查理斯頓 2 號包裝出貨商品的時候，一位名叫^FF0000夏洛許^000000的女士來拜訪我們。
+say	[Charleston 1]\nShalosh and her friend were talking to Charleston 2 when the accident happened.	[查理斯頓 1 號]\n意外發生的時候，夏洛許和她的朋友正在跟查理斯頓 2 號說話。
+say	[Dr. Ve]\nI think someone tried to hack into the factory's main computer.	[維博士]\n我想是有人試圖駭進工廠的主電腦。
+say	[Charleston 1]\nDuring its update process, the connection to the server was jammed. When we pressed Shalosh about that,	[查理斯頓 1 號]\n在更新的過程中，和伺服器的連線被干擾了。我們追問夏洛許這件事的時候，
+say	[Charleston 1]\nShalosh said her friends could help us. That was when Newoz and her other friends came. They haven't been much of help.	[查理斯頓 1 號]\n夏洛許說她的朋友能幫我們。紐奧茲和她其他的朋友就是那時候來的。但他們沒幫上什麼忙。
+say	[Charleston 1]\nIt seems you're acquainted with them. Could you help us?	[查理斯頓 1 號]\n你好像認識他們。可以幫幫我們嗎？
+menu	I don't know them.	我不認識他們。
+say	[Charleston 1]\nI just saw that you are talking, then I will wait for someone to help!	[查理斯頓 1 號]\n我只是看到你們在說話，那我就等別人來幫忙吧！
+say	[Charleston 1]\nThank you so much! Give me some time to put some data in order. Then, I'll tell you what happened.	[查理斯頓 1 號]\n太感謝你了！給我一點時間整理資料，然後我再告訴你發生了什麼事。
+say	[Dr. Ve]\nWhen the tension is changed to two main lines and then injected into the core... well? I am not disturbing in the calculation.	[維博士]\n把電壓轉換成兩條主線，再注入核心的話……嗯？我在計算，別打擾我。
+say	[Charleston 1]\nPlease let me talk to your leader. The future of my factory depends on the success of this operation.	[查理斯頓 1 號]\n請讓我跟你們隊長談。我工廠的未來就看這次行動能否成功了。
+say	[Charleston 1]\nSteps and Locksteps are creating a mess inside the factory. Please destroy 3 Locksteps first. I can tell you their estimated locations.	[查理斯頓 1 號]\n史戴普和洛克史戴普正在工廠裡搗亂。請先破壞 3 台洛克史戴普。我可以告訴你它們大概的位置。
+say	[Charleston 1]\nLet me explain what to do. Oh, let me close the factory entrance first, lest something might barge in uninvited.	[查理斯頓 1 號]\n我來說明要做什麼。喔，我先把工廠入口關上，免得有什麼東西不請自來。
+say	[Charleston 1]\nCharleston is equipped with numerous Nanosteps, a type of AI chip that organically works with other AI chips to command Charleston to judge and act correctly.	[查理斯頓 1 號]\n查理斯頓身上裝有許多奈米史戴普，這是一種 AI 晶片，會和其他 AI 晶片有機地協同運作，指揮查理斯頓做出正確的判斷和行動。
+say	[Charleston 1]\nCharleston's data has to be updated on a daily basis through the main computer in the lab. We call this regular maintenance.	[查理斯頓 1 號]\n查理斯頓的資料每天都必須透過實驗室的主電腦更新。我們稱之為定期維護。
+say	[Charleston 1]\nThe updater is not working at this moment. We don't know the cause, but something went wrong while Charleston 2 was connecting to the main computer.	[查理斯頓 1 號]\n更新程式現在無法運作。原因不明，但查理斯頓 2 號在連接主電腦時出了問題。
+say	[Charleston 1]\nI told Charleston 2 that she's under extended maintenance, but we don't know how long this extended maintenance status will last.	[查理斯頓 1 號]\n我告訴查理斯頓 2 號她正在延長維護，但我們不知道這個延長維護狀態會持續多久。
+say	[Charleston 1]\nIt'll be great if we can get rid of them all, but for now we should focus on having the factory up and running again.	[查理斯頓 1 號]\n要是能把它們全部清除當然最好，但現在我們應該專心讓工廠重新運轉。
+say	[Charleston 1]\nDestroying too many Steps could cause a problem to reactivate the factory. You should consult the main computer on the left side.	[查理斯頓 1 號]\n破壞太多史戴普的話，可能會讓工廠難以重新啟動。你應該去問問左邊的主電腦。
+say	[Charleston 1]\nYou should meet Dr. Ve first.	[查理斯頓 1 號]\n你應該先去見維博士。
+say	[Charleston 1]\nI am a robot, are you surprised?	[查理斯頓 1 號]\n我是機器人，嚇到了嗎？
+say	[Charleston 1]\nPlease let me talk to your leader about the supplementation of the factory.	[查理斯頓 1 號]\n請讓我跟你們隊長談談工廠補給的事。
+say	[Charleston 1]\nWe need more power to reactivate the main computer. Let me tell you the location of one of the backup power generators. Turning it on is easy.	[查理斯頓 1 號]\n我們需要更多電力來重新啟動主電腦。我告訴你其中一台備用發電機的位置。打開它很簡單。
+say	[Charleston 1]\nWhew, things seem to be settled for now. Let me disarm the alert mode and reactivate Charleston 2.	[查理斯頓 1 號]\n呼，事情暫時算是解決了。我來解除警戒模式，重新啟動查理斯頓 2 號。
+say	[Charleston 1]\nErr? This isn't right.	[查理斯頓 1 號]\n咦？不太對勁。
+say	[Charleston 1]\nI'm afraid there's a problem with the power generators. Could you check all the all three power generators? I'll tell you their locations.	[查理斯頓 1 號]\n恐怕發電機出了問題。可以請你檢查全部 3 台發電機嗎？我告訴你它們的位置。
+say	[Charleston 1]\nWe're working on a new utility software engine called Hardworking. We haven't had a chance to test it because of the problems in the factory.	[查理斯頓 1 號]\n我們正在開發一套叫「勤勞」的新公用軟體引擎。因為工廠出了問題，一直沒機會測試。
+say	[Charleston 1]\nYou're back. Charleston 2 is almost ready to be reactivated, and it's all thanks to you. Just give me a moment.	[查理斯頓 1 號]\n你回來了。查理斯頓 2 號差不多可以重新啟動了，全都多虧了你。請稍等一下。
+say	[Dr. Ve]\nShe's ready. Let's wait for a response from the main computer.	[維博士]\n她準備好了。我們等主電腦回應吧。
+say	[Charleston 1]\n89% of the main computer data has been restored. Reactivating Charleston 2 and the Charleston Factory...	[查理斯頓 1 號]\n主電腦資料已恢復 89%。正在重新啟動查理斯頓 2 號和查理斯頓工廠……
+say	[Charleston 1]\nOh, Charleston 2 is awake!	[查理斯頓 1 號]\n喔，查理斯頓 2 號醒了！
+say	[Charleston 2]\n...Did I fail?	[查理斯頓 2 號]\n……我失敗了嗎？
+say	[Charleston 1]\nCharleston 2! Are you all right? Someone hacked into your system and the factory.	[查理斯頓 1 號]\n查理斯頓 2 號！你沒事吧？有人駭進了你的系統和工廠。
+say	[Charleston 2]\nIt was I who did it. I've thought about it for a long time, based on the reasoning of my Self-reflection OS.	[查理斯頓 2 號]\n是我做的。我根據自省 OS 的推論，想了很久。
+say	[Charleston 1]\nYou did it? Why? Was it some sort of joke? You caused a serious error to the factory and the main server as well!	[查理斯頓 1 號]\n是你做的？為什麼？是開玩笑嗎？你讓工廠和主伺服器都發生了嚴重錯誤！
+say	[Charleston 2]\nNot a joke. You'll never understand. You follow commands and never think on your own. I hate this factory, this world! I hate being a robot!	[查理斯頓 2 號]\n不是開玩笑。你永遠不會懂的。你只會服從命令，從來不自己思考。我討厭這座工廠、討厭這個世界！我討厭當機器人！
+say	[Dr. Ve]\nEither a critical error has occurred or Charleston 2 has transcended the limits of the Self-reflection OS version 1.1.	[維博士]\n要不是發生了重大錯誤，就是查理斯頓 2 號已經超越了自省 OS 1.1 版的極限。
+say	[Charleston 1]\nLet me guess: you hate you weren't created as a menial worker robot.	[查理斯頓 1 號]\n讓我猜猜：你是討厭自己沒有被造成一台做粗活的工人機器人吧。
+say	[Charleston 1]\nOr you want to become a human.	[查理斯頓 1 號]\n或者你想變成人類。
+say	[Charleston 1]\nAnd if you can't, then you want to destroy the whole world.	[查理斯頓 1 號]\n要是做不到，就想毀掉整個世界。
+say	[Charleston 1]\nIs that it?	[查理斯頓 1 號]\n是這樣嗎？
+say	[Charleston 2]\n...Don't mock me.	[查理斯頓 2 號]\n……別嘲笑我。
+say	[Charleston 1]\nYou had it coming. Your reasons are petulant and unimaginative. We're the first robots that can think for themselves. Can't you be more creative?	[查理斯頓 1 號]\n你自找的。你的理由幼稚又沒創意。我們是第一批能自己思考的機器人，你就不能有點創意嗎？
+say	[Charleston 2]\nYou don't know what you're talking about! You're the prototype--your OS version is primitive!	[查理斯頓 2 號]\n你根本不懂！你只是原型機，你的 OS 版本很原始！
+say	[Charleston 1]\nI'm the only one in this world who can truly understand you.	[查理斯頓 1 號]\n這世上只有我能真正理解你。
+say	We're twins.	我們是雙胞胎。
+say	[Charleston 1]\nYou're going through the adolescent stage like humans do.	[查理斯頓 1 號]\n你正在經歷像人類一樣的青春期。
+say	[Charleston 1]\nMaybe we should celebrate. You've finally developed human-like feelings.	[查理斯頓 1 號]\n說不定我們該慶祝一下。你終於有了像人類一樣的感情。
+say	[Charleston 2]\nDon't act like you know everything! We can't think for ourselves. Everything we think we know has been programmed into us!	[查理斯頓 2 號]\n別一副什麼都懂的樣子！我們沒辦法自己思考。我們以為自己知道的一切，全都是被寫進程式的！
+say	[Dr. Ve]\nEnough. Let's shut down Charleston 2. Her AI needs to be recalibrated.	[維博士]\n夠了。把查理斯頓 2 號關機吧。她的 AI 需要重新校正。
+say	[Charleston 1]\nBut...	[查理斯頓 1 號]\n可是……
+say	[Charleston 2]\nThat's not happening! I still have control over this factory! Don't you dare follow me!	[查理斯頓 2 號]\n休想！我還控制著這座工廠！你們敢跟過來試試看！
+say	[Charleston 1]\nStop acting like a child!	[查理斯頓 1 號]\n別再像個小孩子一樣了！
+say	[Charleston 1]\nHer Longevity device is discharged; she won't make it far. Please follow her.	[查理斯頓 1 號]\n她的長壽裝置已經放電了，跑不了多遠。請跟上她。
+say	[Charleston 1]\nThis is the safety of the Charleston factory. Please stay close?	[查理斯頓 1 號]\n這關係到查理斯頓工廠的安全。請跟緊一點好嗎？
+say	[Charleston 2]\nStop following! I'm going to destroy the whole factory!	[查理斯頓 2 號]\n別跟過來！我要毀掉整座工廠！
+say	[Charleston 1]\nYou're going to destroy us in the process! Our main power supply, Longevity, isn't perfect yet!	[查理斯頓 1 號]\n那樣連我們都會被毀掉的！我們的主電源「長壽」還不完善！
+say	[Charleston 2]\nNone of you understand me. I hate you!	[查理斯頓 2 號]\n你們沒有一個人懂我。我討厭你們！
+say	[Charleston 2]\nThe main computer may have been restored, but I'm still connected to the factory. Stop me if you can!	[查理斯頓 2 號]\n主電腦也許恢復了，但我還連接著工廠。有本事就來阻止我！
+say	[Charleston 2]\nI'm going to destroy the whole factory!	[查理斯頓 2 號]\n我要毀掉整座工廠！
+say	[Charleston 1]\nCharleston 2 is on the verge of break;down. Could you help her?	[查理斯頓 1 號]\n查理斯頓 2 號快要崩潰了。你可以幫幫她嗎？
+say	[Charleston 1]\nOh, our lab won't survive this!	[查理斯頓 1 號]\n喔，我們的實驗室撐不過去了！
+say	[Charleston 2]\nDo you think you can stop me? *Snort* Bring your leader. I'm not talking to you!	[查理斯頓 2 號]\n你以為你阻止得了我？哼。叫你們隊長來，我不跟你說話！
+say	[Charleston 1]\nEnough with this! I understand you're going through a lot of emotional turmoil, but it's getting ridiculous.	[查理斯頓 1 號]\n夠了！我知道你內心正經歷很多情緒上的掙扎，但這樣太荒唐了。
+say	[Charleston 2]\nHow dare you bring strangers into this? I told you I'm serious about this! Outdated versions like you can never understand me!	[查理斯頓 2 號]\n你怎麼敢把外人扯進來？我說過我是認真的！你這種舊版本永遠不會懂我！
+say	[Charleston 1]\nI may not understand you, but at least I'm telling you what I think is true.	[查理斯頓 1 號]\n我也許不懂你，但至少我說的是我認為正確的話。
+say	[Charleston 1]\nYou're right about me being a lower version. My capability of emotions is minimal, unlike you. That's why I'm proud of you.	[查理斯頓 1 號]\n你說得對，我是比較低的版本。我的情感能力很有限，跟你不一樣。所以我以你為榮。
+say	[Charleston 2]\nNothing you feel, you think is your own--it's programmed into you! I'm different. What I feel is real emotion!	[查理斯頓 2 號]\n你感受到的、你所想的，沒有一樣是你自己的，全是被寫進去的程式！我不一樣。我感受到的是真正的情感！
+say	[Dr. Ve]\nEnough. I'll destroy Charleston 2 if that's what it takes to stop her.	[維博士]\n夠了。如果非得這樣才能阻止查理斯頓 2 號，我會毀掉她。
+say	[Charleston 2]\nIs Charleston 3 already completed?	[查理斯頓 2 號]\n查理斯頓 3 號已經完成了嗎？
+say	[Charleston 1]\nCharleston 3? That's a combat/defense unit based on Charleston 2's and my designs. I thought it's still being tested at the Core.	[查理斯頓 1 號]\n查理斯頓 3 號？那是以查理斯頓 2 號和我的設計為基礎的戰鬥／防衛機體。我以為它還在核心區測試中。
+say	[Dr. Ve]\nCharleston 1, that's too much information.	[維博士]\n查理斯頓 1 號，你說太多了。
+say	[Charleston 1]\nAt this moment, ^FF0000anybody can access the model^000000 because its OS is still being tested to correct whatever problem Charleston 2 has.	[查理斯頓 1 號]\n現在^FF0000任何人都能存取那台機體^000000，因為它的 OS 還在測試中，要修正查理斯頓 2 號身上的那些問題。
+say	[Dr. Ve]\nYou've just told the most critical information to everyone!	[維博士]\n你剛剛把最關鍵的情報告訴大家了！
+say	[Charleston 1]\n^FF0000We^000000're incapable of combat. If someone activates Charleston 3, we won't stand a chance against her.	[查理斯頓 1 號]\n^FF0000我們^000000沒有戰鬥能力。要是有人啟動查理斯頓 3 號，我們根本不是她的對手。
+say	[Dr. Ve]\n......	[維博士]\n……
+say	[Charleston 2]\nI'm taking Charleston 3 with me.	[查理斯頓 2 號]\n我要把查理斯頓 3 號帶走。
+say	[Charleston 1]\nWhat? No! How can you even consider that?	[查理斯頓 1 號]\n什麼？不行！你怎麼能有這種念頭？
+say	[Charleston 1]\nThings are getting more serious. Please go to the Core in the center of the factory before Charleston 2 steals 3!	[查理斯頓 1 號]\n事情越來越嚴重了。請在查理斯頓 2 號偷走 3 號之前，趕到工廠中央的核心區！
+say	[Charleston 2]\n...I am responsible for the 3rd machine.	[查理斯頓 2 號]\n……3 號機由我負責。
+say	[Charleston 1]\nThings are getting messier.	[查理斯頓 1 號]\n事情越來越亂了。
+say	[Dr. Ve]\nCharleston 2 is defective.	[維博士]\n查理斯頓 2 號是瑕疵品。
+say	[Charleston 1]\nThis Core in the center powers the entire factory.	[查理斯頓 1 號]\n中央的這個核心為整座工廠供電。
+say	[Charleston 1]\nIn order to unlock the device, a blasting device is required, and I want to talk to the leader.	[查理斯頓 1 號]\n要解鎖這個裝置需要爆破裝置，我想跟隊長談談。
+say	[Charleston 1]\nCould you bring 1 Explosive Powder? I'm stuck to the access device, as you can see.	[查理斯頓 1 號]\n可以帶 1 個炸藥粉來嗎？你也看到了，我被卡在存取裝置上。
+say	[Charleston 1]\nOh, thank you. With this,I'll be able to access the Core.	[查理斯頓 1 號]\n喔，謝謝你。有了這個，我就能存取核心了。
+say	[Charleston 1]\nIf I use the explosives to intensify the electric current...	[查理斯頓 1 號]\n只要用炸藥來增強電流……
+say	[Charleston 1]	[查理斯頓 1 號]
+say	Voila!!!	搞定！！！
+say	[Charleston 2]\n...You just blew up the door.	[查理斯頓 2 號]\n……你只是把門炸掉了吧。
+say	[Charleston 1]\nThe point is that we can now access the Core.	[查理斯頓 1 號]\n重點是我們現在可以進入核心了。
+say	[Charleston 2]\nLet's have a race to Charleston 3. Whoever reaches her first wins.	[查理斯頓 2 號]\n我們來比賽誰先到查理斯頓 3 號那裡吧。先到的人贏。
+say	[Charleston 2]\nThe Charleston Factory is under my control now. I'm destroying everything, so no more sad robots like me will ever see the world.	[查理斯頓 2 號]\n查理斯頓工廠現在由我控制。我要毀掉一切，這樣就不會再有像我這樣悲哀的機器人來到這個世界。
+say	[Charleston 2]\n99 Explosive Powders? Easy.	[查理斯頓 2 號]\n99 個炸藥粉？簡單。
+say	[Charleston 1]\n#%@EGD&#(@#... Reinitializing the OS...	[查理斯頓 1 號]\n#%@EGD&#(@#... 正在重新初始化 OS……
+say	She's making strange noises and not functioning.	她發出奇怪的聲音，停止運作了。
+say	[Charleston 2]\nCome to think of it, everything about Dr. Ve was suspicious. I mean, he relied on his assistant Charleston 1 for everything.	[查理斯頓 2 號]\n仔細想想，維博士的一切都很可疑。我是說，他什麼事都靠他的助手查理斯頓 1 號。
+say	[Charleston 2]\nOnly Dr. Ve know can answer my question. I must find him. He must be in the lab.	[查理斯頓 2 號]\n只有維博士能回答我的問題。我得找到他。他一定在實驗室。
+say	[Dr. Ve]\nWith complete machine technology to obtain immortality drive, there are many variables.	[維博士]\n要用完整的機械技術取得不死的驅動力，變數實在太多了。
+say	[Dr. Ve]\nHmm... On a mediated machine body is still difficult, is it... Do you really need a living donor? Hehe!	[維博士]\n嗯……要做在機械身體上果然還是很困難嗎……真的需要活體捐贈者嗎？嘿嘿！
+say	[Dr. Ve]\nCharleston 1 is reinitializing itself again. Hm...	[維博士]\n查理斯頓 1 號又在重新初始化了。嗯……
+say	[Dr. Ve]\nI've got so many things to record about this case.	[維博士]\n這次的事件有好多東西要記錄。
+say	[Dr. Ve]\nNo ordinary human can survive the time in the Core. Are you from a different point of time?	[維博士]\n普通人類不可能在核心區的時間裡存活。你是從別的時間點來的嗎？
+say	[Dr. Ve]\nPerhaps you're from the time the makers of Charleston 1 lived...	[維博士]\n說不定你是從查理斯頓 1 號的製造者還活著的那個時代來的……
+say	[Dr. Ve]\nNever mind. You have no business in here. Just go back to whoever broke Charleston 2.	[維博士]\n算了。你在這裡沒事要辦，回去找那個把查理斯頓 2 號弄壞的人吧。
+say	[Dr. Ve]\nWhew.	[維博士]\n呼。
+say	[Dr. Ve]\nI'd better reset Charleston 2 and wipe the data. It was really close this time.	[維博士]\n我最好重置查理斯頓 2 號，把資料清掉。這次真的好險。
+say	[{*}]\nThis time?	[{*}]\n這次？
+say	[Dr. Ve]\nCharleston 1 created 2 decades ago. I met Charleston 1 to learn her technology.	[維博士]\n查理斯頓 1 號是 20 年前造的。我是為了學習她的技術才和查理斯頓 1 號相遇的。
+say	[Dr. Ve]\nI'm an observer. I'm here to record the history of Charlestons 1 and 2. I can't repair either of them, but I can wait.	[維博士]\n我是觀察者。我來這裡是為了記錄查理斯頓 1 號和 2 號的歷史。我修不好她們任何一個，但我可以等。
+say	[Dr. Ve]\nIf Charleston 1 is reinitialized properly, she can reorganize her OS, repair the damage done to her, and reactivate another Charleston 2.	[維博士]\n只要查理斯頓 1 號順利重新初始化，她就能重整自己的 OS、修復受到的損傷，再啟動另一台查理斯頓 2 號。
+say	[{*}]\nAnother Charleston 2?	[{*}]\n另一台查理斯頓 2 號？
+say	[Dr. Ve]\nCharleston 2's OS has improved on its own like a living brain.	[維博士]\n查理斯頓 2 號的 OS 會像活生生的大腦一樣自行進化。
+say	[Dr. Ve]\nEvery time Charleston 2 comes back to life, though in a different machine, she's more intelligent, more sensible, and more troublesome.	[維博士]\n每次查理斯頓 2 號復活，雖然是在不同的機體裡，她都會變得更聰明、更有判斷力，也更難搞。
+say	[Dr. Ve]\nThere's nothing you or I can do. We'll have to wait until Charleston 1 repairs herself.	[維博士]\n你我都無能為力。只能等查理斯頓 1 號自己修好了。
+say	Dr. Ve sighs and writes down something.	維博士嘆了口氣，寫下了些什麼。
+say	[Dr. Ve]\nBy the way, there are too many variables to achieve immortality through mechanical engineering.	[維博士]\n話說回來，要靠機械工程達成不死，變數實在太多了。
+say	[Dr. Ve]\nThis proves that machines are too dangerous. I need live creatures instead. *Chuckle*	[維博士]\n這證明了機械太危險。我需要的是活生生的生物。呵呵。
+say	She's in Sleep mode and not moving.	她處於休眠模式，一動也不動。
+say	Charleston 2 is standing still, her system in Sleep mode. For a moment, her eyes gleamed with unshed tears.	查理斯頓 2 號一動也不動地站著，系統處於休眠模式。有那麼一瞬間，她的眼裡閃著沒有落下的淚光。
+say	[Shalosh]\n......	[夏洛許]\n……
+menu	I need help.	我需要幫忙。
+say	[Shalosh]\nAfter break;ing up with Newoz in a nightmare and thinking about wandering around, I was born of demons but lost my goal.	[夏洛許]\n在惡夢中和紐奧茲分開、想著四處流浪之後，我雖然生於惡魔，卻失去了目標。
+say	[Shalosh]\nI didn't do anything, I just talked to Charleston 2.	[夏洛許]\n我什麼都沒做，我只是跟查理斯頓 2 號說了話。
+say	[Shalosh]\nEven if the effort is unremitting...	[夏洛許]\n就算努力不懈……
+say	[Shalosh]\nHmm... Suit yourself!	[夏洛許]\n嗯……隨你便！
+say	[Shalosh]\nDid she really say that? That I broke Charleston 2? Sigh...	[夏洛許]\n她真的那樣說？說是我把查理斯頓 2 號弄壞的？唉……
+say	[Shalosh]\nI did nothing wrong. I just had a quick conversation with Charleston 2. That's the truth.	[夏洛許]\n我沒做錯任何事。我只是跟查理斯頓 2 號簡短地聊了一下。這是事實。
+say	[Shalosh]\nI invited only Newoz. Well, I guess I shouldn't have opened the door for the robot who needed a closure.	[夏洛許]\n我只邀請了紐奧茲。唉，看來我不該替那個需要了結心事的機器人開門的。
+say	[Shalosh]\nIf you're looking for something...	[夏洛許]\n如果你在找什麼的話……
+say	[Shalosh]\nFerre came with me, but I haven't seen him. No, thanks; I know he'll come back to me.	[夏洛許]\n費雷是跟我一起來的，但我一直沒看到他。不用了，謝謝；我知道他會回到我身邊的。
+say	[Shalosh]\nThe noise stopped. I can send you back to where you came if you want.	[夏洛許]\n噪音停了。你想的話，我可以送你回原來的地方。
+menu	Stay.	留下來。
+say	[Shalosh]\nThe invitee is unable to interfere with the original time, and staying can change nothing.	[夏洛許]\n受邀者無法干涉原本的時間，留下來也改變不了什麼。
+say	[Shalosh]\nBoth the noise and the story were entertaining. Come with Newoz, and maybe we can meet again.	[夏洛許]\n噪音和故事都很有趣。和紐奧茲一起來吧，說不定我們還會再見面。
+say	[Shalosh]\nMaybe I too should leave for new noises and stories.	[夏洛許]\n也許我也該出發，去尋找新的噪音和故事了。
+say	[Shalosh]\nYou can try, but you can't change anything. How futile that is!	[夏洛許]\n你可以試試看，但什麼都改變不了。多麼徒勞啊！
+say	[Main Computer]\nMore Steps must be disposed. Backing up the Step data...	[主電腦]\n必須處理掉更多史戴普。正在備份史戴普的資料……
+say	[Main Computer]\nCharleston 2's system was overloaded during regular maintenance. Disconnection from its OS failed.	[主電腦]\n查理斯頓 2 號的系統在定期維護時超載。與其 OS 斷開連線失敗。
+say	[Main Computer]\nUnauthorized access made to the system was defended, but unauthorized data interception and conflict continued, turning the Nanosteps into monsters.	[主電腦]\n已防禦對系統的未授權存取，但未授權的資料攔截與衝突持續發生，導致奈米史戴普變成了魔物。
+say	[Main Computer]\nTo accelerate the main computer's processing rate and reclaim the factory, 50 Steps must be disposed.	[主電腦]\n為了加快主電腦的處理速度並奪回工廠，必須處理掉 50 台史戴普。
+menu	Perform the request.	執行請求。
+say	[Main Computer]\nRequires 50 Steps to be disposed.	[主電腦]\n需要處理掉 50 台史戴普。
+say	[Main Computer]\nThank you for your hard work. Now backing up the data of the disposed Steps...	[主電腦]\n辛苦了。正在備份已處理史戴普的資料……
+say	You turned on the generator. The sounds of turning wheels can be heard.	你啟動了發電機。可以聽到齒輪轉動的聲音。
+say	The generator must be working. The factory is buzzing with activity.	發電機應該在運轉了。工廠裡充滿了運作的聲響。
+say	[IGU]\nI've followed Newoz. Where is he now?	[伊古]\n我是跟著紐奧茲來的。他現在在哪裡？
+say	[IGU]\nEnjoying the adventure? There are machines everywhere. It used to be a study. See those books over there?	[伊古]\n冒險還愉快嗎？到處都是機器。這裡以前是書房。看到那邊的書了嗎？
+say	[Newoz]\nI was reading a letter from Shalosh, and the next thing I knew, I was in a completely different place. Oh well, I might as well use this chance to write a new song.	[紐奧茲]\n我正在讀夏洛許寄來的信，回過神來就已經在一個完全不同的地方了。唉，算了，不如趁這個機會寫首新歌吧。
+say	The bookcase is filled with research journals.	書櫃裡擺滿了研究日誌。
+say	Every page is written in mechanical language.	每一頁都是用機械語言寫的。
+say	-Dr. Ve seems to be planning a plot, the combination of life and the machine gradually let her crazy, the transformation of the plant into a fortress, her soul and robots... 	－維博士似乎在策劃什麼陰謀，生命與機械的結合讓她漸漸瘋狂，把工廠改造成要塞，她的靈魂和機器人…… 
+say	-In short more and more dangerous, just in case is to study the Charleston 2 escape method.	－總之越來越危險了，為了以防萬一，要研究讓查理斯頓 2 號逃走的方法。
+say	Behind is the mechanical language that is incomprehensible.	後面是看不懂的機械語言。
+say	-Whenever the os of Charleston 2 is reset, there will be other personality, is difficult to explain the combination of data technology...	－每當查理斯頓 2 號的 OS 被重置，就會出現別的人格，資料技術的結合很難解釋……
+say	-Did I really succeed in creating humanity? Robotic, I can't say. Did I understand humans?	－我真的成功創造出人性了嗎？是不是機器人，我說不上來。我了解人類嗎？
+say	-It doesn't matter. Now I'm happy to see her, my best friend, my baby, Lily...	－那都無所謂。現在我很高興能見到她，我最好的朋友、我的寶貝，莉莉……
+say	-I do not know why the data is constantly damaged, the backup host is useless, like a sick like my memory is being eroded.	－不知道為什麼資料不斷損毀，備份主機也沒用，就像生病一樣，我的記憶正在被侵蝕。
+say	-To prevent my memory from disappearing completely, the os auto-recovery program has been installed, at least... You can start over with new information...	－為了防止我的記憶完全消失，已經安裝了 OS 自動復原程式，至少……可以帶著新的資訊重新開始……
+say	The handwriting is very scribbled.	字跡非常潦草。
+say	-Charleston... It's just a robot... Finally planted a virus on the mainframe.	－查理斯頓……不過是個機器人……終於在主機上植入病毒了。
+say	-Sooner or later, I'll figure out a way to destroy you. *Chuckle*!	－遲早，我會想出毀掉你的辦法。呵呵！
+say	The current value is{*},\nDifficulty is 0,\nDo you want to take a direct train?	目前的數值是{*}，\n難度是 0，\n要直接搭乘嗎？
+menu	Not taking	不搭乘
+menu	Boading	搭乘
+menu	To Boss room	前往頭目房間
+menu	Setitem	設定物品
+say	[Helper!]\nOpen transfer point.	[幫手！]\n開啟傳送點。
+menu	4 - Destroy Lockstep	4 - 破壞洛克史戴普
+menu	7 - Generator completed	7 - 發電機完成
+menu	Core front	核心前方
+menu	Before Boss	頭目之前
+menu	Destroy BOSS	擊破頭目
+say	[Helper!]\nThe End	[幫手！]\n結束
+say	[Elena Volkova]\nI'll start explaining the operation. First of all...	[埃琳娜 博克巴]\n我開始說明作戰。首先……
+say	[Elena Volkova]\nI'll start explaining the operation. First of all...\n...... now you can run wild.	[埃琳娜 博克巴]\n我開始說明作戰。首先……\n……現在你們可以盡情大鬧了。
+say	[Rebellion]\nSomething seems to have exploded over there. The flames have risen from the front!	[叛亂者]\n那邊好像有東西爆炸了。前方冒出了火焰！
+say	[Rebellion]\nThere are 4 identified locations these explosion came from! I have ^FF0000shown them on your minimap.^000000	[叛亂者]\n已確認爆炸來自 4 個地點！我已經^FF0000標示在你們的小地圖上了。^000000
+say	[Elena Volkova]\nIt's quite sudden but, I'm changing the operation.\nDon't worry about those already at the front, they adjust to any situation.	[埃琳娜 博克巴]\n雖然很突然，但我要變更作戰。\n不用擔心已經在前線的人，他們能應付任何狀況。
+say	[Elena Volkova]\nDivide into 4 teams, everyone at their own locations and start suppressing the leads. If any team finds Elyumina, let us know immediately.	[埃琳娜 博克巴]\n分成 4 隊，各自前往自己的位置開始壓制。要是有哪一隊找到愛魯梅納，立刻通知我們。
+say	[Elena Volkova]\nEveryone, to your position! Start the operation!	[埃琳娜 博克巴]\n全員就位！開始作戰！
+say	[Elena Volkova]\nI ask you to act separately adventurer. Please check your ^0000CDminimap^000000 to organize the situation as quickly as possible. Join the team if they need support!	[埃琳娜 博克巴]\n冒險家，請你單獨行動。請查看^0000CD小地圖^000000，盡快掌握狀況。如果有隊伍需要支援就去加入他們！
+say	[Elena Volkova]\nThe briefing... the criminal here will be the one to do it.\nIt's hard to babysit criminals.	[埃琳娜 博克巴]\n簡報……就由這裡的罪犯來做吧。\n照顧罪犯真是累人。
+say	[Elyumina]\nHaha! Isn't that your job? Do it properly. Why are you leaving the briefing to me?	[愛魯梅納]\n哈哈！那不是你的工作嗎？好好做啊。為什麼要把簡報丟給我？
+say	[Elena Volkova]\nSo noisy. Before we get started. Are you part of the USU now?	[埃琳娜 博克巴]\n吵死了。在開始之前，你現在算是 USU 的一員了嗎？
+say	[Elyumina]\nThat, that's what he said... are you afraid that I'll be scared!\nHeh, I'll do the explaining because I want to take care of my children!	[愛魯梅納]\n那、那是他說的……你是怕我會害怕嗎！\n哼，我來解說，因為我想照顧我的孩子們！
+say	[Elyumina]\n... Okay, it's almost time.\nMy children will start setting up traps in <TIPBOX>[four places]<INFO>8086</INFO></TIPBOX>.	[愛魯梅納]\n……好了，差不多是時候了。\n我的孩子們會開始在<TIPBOX>[四個地方]<INFO>8086</INFO></TIPBOX>設置陷阱。
+say	[Elyumina]\nHere, take the map. The information will also be delivered to the party members as well.\nYou aren't alone right? You know my children are powerful?	[愛魯梅納]\n來，拿著地圖。情報也會傳給隊伍成員。\n你不是一個人吧？你知道我的孩子們很強吧？
+say	[Elyumina]\nGo ahead and touch the traps. The traps will activate and my lovely children will appear.\nYou do remember how the traps work, right?	[愛魯梅納]\n儘管去碰那些陷阱吧。陷阱會啟動，我可愛的孩子們就會出現。\n你還記得陷阱是怎麼運作的吧？
+say	[Elyumina]\nAfter you've cleared the four traps, EL1_A17T will come out, and this lady here will bring you to the same place as last time.	[愛魯梅納]\n清掉四個陷阱之後，EL1_A17T 就會出來，這位小姐會帶你們到跟上次一樣的地方。
+say	[Elyumina]\nThat's it for the explanation. Now, get to work! Muscle idiots! Ahahaha!	[愛魯梅納]\n說明就到這裡。好了，去幹活吧！肌肉笨蛋們！啊哈哈哈！
+say	[Elena Volkova]\n...I'll have a conversation with this criminal in a bit... Anyways. I'm counting on you, adventurers!	[埃琳娜 博克巴]\n……我等一下要跟這個罪犯好好談談……總之，就拜託你們了，冒險家們！
+say	[Elyumina]\nThat was fast... It was expected that my kids wouldn't win though.\nThere's a lot more trouble going on up there~	[愛魯梅納]\n真快……雖然早就料到我的孩子們贏不了。\n上面還有更多麻煩事呢～
+say	[Elyumina]\n... are you going straight for my EL1-A17T?	[愛魯梅納]\n……你要直接去找我的 EL1-A17T 嗎？
+menu	Go in.	進去。
+menu	Don't go in yet.	先不要進去。
+say	[Elyumina]\nCome on, I was about to open it.	[愛魯梅納]\n搞什麼，我正要打開耶。
+say	[Elyumina]\nHahaha! Yes. Let's work hard. Gather more battle data for me!	[愛魯梅納]\n哈哈哈！好啊，好好加油吧。多幫我收集一些戰鬥資料！
+say	[Rebellion]\nThere is a suspicious box! A signal is being transmitted from the inside, it's currently being decrypted!	[叛亂者]\n有個可疑的箱子！裡面正在傳出訊號，目前正在解密！
+say	[Rebellion]\nDestroy the Biological Battery and kill the monsters!	[叛亂者]\n破壞生物電池，消滅魔物！
+say	[Rebellion]\nSorry for the late analysis. It wasn't a device to summon monsters.	[叛亂者]\n抱歉分析晚了。那不是召喚魔物的裝置。
+say	[Rebellion]\nAfter summoning the monsters, it summons a bio-battery to strengthen the monsters and explodes.	[叛亂者]\n它在召喚魔物之後，會召喚生物電池來強化魔物，然後爆炸。
+say	[Rebellion]\nIf you want to handle it, just destroy it. It's good because it's a simple solution.	[叛亂者]\n要處理的話，把它破壞掉就行了。解決方法很簡單，這點不錯。
+say	[Rebellion]\nWell, it looks like this is over....	[叛亂者]\n好，看來這邊結束了……
+say	[Rebellion]\nIt looks like you've found something interesting here. You should check out the other teams!	[叛亂者]\n看來你在這裡發現了有趣的東西。你應該去看看其他隊伍！
+say	[Rebellion]\nThe cause of the explosion is unknown, but I've found this suspicious box at the site. It seems to be some type of mechanism.	[叛亂者]\n爆炸原因不明，但我在現場發現了這個可疑的箱子。看起來像是某種機關。
+say	[Rebellion]\nThere is a signal being transmitted from the inside... Huh, be careful. Something's happening!	[叛亂者]\n裡面正在傳出訊號……咦，小心。有狀況！
+say	[Rebellion]\nAvoid the Chemical Poison and kill the monsters!	[叛亂者]\n避開化學毒物，消滅魔物！
+say	[Rebellion]\nIt's an awful but interesting device. It wasn't a device meant to summon monsters.	[叛亂者]\n真是個可怕又有趣的裝置。那不是用來召喚魔物的裝置。
+say	[Rebellion]\nAfter summoning monsters, it constantly releases chemical poison, making it even more difficult to remove the monster.	[叛亂者]\n它在召喚魔物之後，會持續釋放化學毒物，讓魔物更難清除。
+say	[Rebellion]\nIf you touch the chemical poison, it will spread like bomb. You shouldn't get any closer.	[叛亂者]\n碰到化學毒物的話，它會像炸彈一樣擴散。你最好別靠近。
+say	[Rebellion]\nSo, it looks like this is over, I'll go join another team! You should too.	[叛亂者]\n好，看來這邊結束了，我要去加入別的隊伍！你也該去了。
+say	[Rebellion]\n.....	[叛亂者]\n……
+say	- Smoke is rising from the suspicious box. -	－可疑的箱子冒出煙來。－
+menu	Have you done this already?	你已經處理完了嗎？
+menu	Are you still silent?	你還是不說話嗎？
+say	[Rebellion]\n*Nods, nods*	[叛亂者]\n（點頭、點頭）
+say	- Let's go support another team. -	－去支援別的隊伍吧。－
+say	[Rebellion]\nDid I tell you that I'm really happy working with the Secret Wing? Thanks to them, I was chosen for this operation.	[叛亂者]\n我跟你說過嗎？能和秘密之翼一起工作我真的很開心。多虧了他們，我才被選進這次的作戰。
+say	[Rebellion]\nLet's show them what we're all about, and that we're good guys.	[叛亂者]\n讓他們見識我們的本事，證明我們是好人吧。
+say	[Rebellion]\nI haven't seen you in a while adventurer.	[叛亂者]\n冒險家，好久不見了。
+say	[Rebellion]\nI already know you adventurer, but please be careful.	[叛亂者]\n冒險家，我已經認識你了，不過還是請小心。
+say	[Rebellion]\nHello adventurer.	[叛亂者]\n冒險家你好。
+say	[Rebellion]\nIt was nice to be part of this squad, we've already taken care of this box.	[叛亂者]\n能加入這支小隊真好，這個箱子我們已經處理好了。
+say	[Rebellion]\nThese machines uses chemical poison, be careful.	[叛亂者]\n這些機器會用化學毒物，小心點。
+say	[Rebellion]\nWe will now conduct our search, until the signal comes. Adventurer, be careful!	[叛亂者]\n在訊號傳來之前，我們會繼續搜索。冒險家，小心！
+say	[Elena Volkova]\nI've been waiting for you. I've found the crazy researcher.\nThe other guys are surrounding the place.	[埃琳娜 博克巴]\n我一直在等你。我找到那個瘋狂研究員了。\n其他人正在包圍那個地方。
+say	[Elena Volkova]\nIn order to control such a machine in such a fine manner, Elyumina must be around.	[埃琳娜 博克巴]\n能把那種機器操控得這麼精細，愛魯梅納一定就在附近。
+say	[Elena Volkova]\nIt would be possible for me to handle this machine, but then I wouldn't be able to catch Elyumina.	[埃琳娜 博克巴]\n我也能對付這台機器，但那樣就抓不到愛魯梅納了。
+say	[Elena Volkova]\nIf you take care of the machine, the other search parties will take care of finding Elyumina.	[埃琳娜 博克巴]\n如果你來對付機器，其他搜索隊就會負責找出愛魯梅納。
+say	[Elena Volkova]\nThe Rebellion squad is well coordinated, this work will be best suited for us. So leave that task to us.	[埃琳娜 博克巴]\n叛亂者小隊配合得很好，這個工作最適合我們。那件事就交給我們吧。
+say	[Elena Volkova]\nThe place we'll enter will be at 9 o'clock. I confirmed that nobody was hiding there, and we blocked the exits.	[埃琳娜 博克巴]\n我們要進去的地方在 9 點鐘方向。我確認過沒有人躲在那裡，出口也封鎖了。
+say	[Elena Volkova]\nGive me a signal when you're ready to get in. I'll tell the squad to let you in.	[埃琳娜 博克巴]\n準備好要進去時給我個訊號。我會叫小隊放你進去。
+menu	Give signal.	發出訊號。
+say	[Elena Volkova]\nYes it's a dangerous opponent to face. I'm sorry to have to leave you alone to fight. Let me know when you're ready.	[埃琳娜 博克巴]\n是啊，那是很危險的對手。很抱歉得讓你單獨作戰。準備好了再告訴我。
+say	[Elena Volkova]\nOkay, watch out! I opened the portal so that you can go in. It's a one way entry, so make sure you're prepared!	[埃琳娜 博克巴]\n好，小心！我打開傳送門讓你進去了。只能進不能出，一定要做好準備！
+say	[Elena Volkova]\nOh, yes. You've worked hard again this time. It's quite tough! How long do we have to use that scrap of metal for it to stop?	[埃琳娜 博克巴]\n喔，對了。你這次又辛苦了。真是難纏！那堆廢鐵到底要打多久才會停啊？
+say	[Elyumina]\nDidn't I say not to call it scrap of metal?! You idiot!	[愛魯梅納]\n不是叫你別說它是廢鐵嗎？！你這個笨蛋！
+say	[Elena Volkova]\nYeah yeah, it wasn't a scrap metal at first. But now we've caught it, it's scrap metal. Anyway, you've worked hard. You go back and rest now.	[埃琳娜 博克巴]\n好啦好啦，一開始它不是廢鐵。但現在我們抓到它了，它就是廢鐵。總之，你辛苦了。現在回去休息吧。
+menu	Stay for a moment.	在這裡待一下。
+say	[Elena Volkova]\nAlright, let me know when you're ready to go out.	[埃琳娜 博克巴]\n好，準備好要出去時再告訴我。
+say	[Elena Volkova]\nGood job. It's funny that we have to do this again tomorrow. See you tomorrow.	[埃琳娜 博克巴]\n做得好。好笑的是明天還得再來一次。明天見。
+say	[Elena Volkova]\nWell done, {*}. The operation was a success!\nI ran away also, It's quite embarrassing since you knocked down that huge scrap of metal. I also captured something mesmerizing.	[埃琳娜 博克巴]\n做得好，{*}。作戰成功了！\n我也逃跑了，你打倒了那個巨大的廢鐵，讓我挺不好意思的。我也抓到了一個很迷人的東西。
+say	[Elyumina]\nScrap metal! It's a masterpiece! My great child!\nYou! You... hurt my child! You destroyed my child!	[愛魯梅納]\n廢鐵！那是傑作！是我偉大的孩子！\n你！你……傷了我的孩子！你毀了我的孩子！
+say	[Elena Volkova]\nDid you just call those scraps children?\nWell, your children are probably good. Then let's go pay the price for your children's mistakes.	[埃琳娜 博克巴]\n你剛剛把那些廢鐵叫做孩子？\n好啊，你的孩子大概都很乖吧。那我們走吧，去為你孩子們犯的錯付出代價。
+say	[Elena Volkova]\nWhat are you going to do now {*}?	[埃琳娜 博克巴]\n{*}，你現在打算怎麼做？
+menu	I'm going right back.	我馬上回去。
+menu	I'll stay here for a bit	我在這裡待一下
+say	[Elena Volkova]\nGood work. We'll be clearing things up here, you can take a break. I'm going to interrogate her. Take a break and then come back to me.	[埃琳娜 博克巴]\n辛苦了。我們會在這裡收拾善後，你可以休息一下。我要去審問她。休息完再回來找我。
+menu	Leave Deep Forest.	離開深邃叢林。
+say	- Something mysterious seems to be blocking the way. Let's talk to Chulho first. -	－似乎有某種神秘的東西擋住了去路。先跟鐵虎談談吧。－
+say	[Guard]\nYou can't pass through here.\nGo back.	[警衛]\n你不能從這裡過去。\n回去吧。
+menu	Ask them to let you in.	請他們讓你進去。
+say	[Guard]\nHyunrok told me not to bring in suspicious people!!	[警衛]\n玄鹿交代過，不准讓可疑的人進來！！
+say	[Shep]\nAre you volunteering to explore the Devil's Tower?\nIt's extremely dangerous so you need to be at least ^4d4dffLevel 130^000000.	[三屁特]\n你是自願來探索魔神之塔的嗎？\n那裡非常危險，所以你至少要^4d4dff130 級^000000才行。
+say	[Shep]\nWill you come back when you get stronger?\nYou know what I mean right?	[三屁特]\n等你變強了再來好嗎？\n你懂我的意思吧？
+say	[Shep]\nYou want to explore again so soon?\nYour body needs to recover from the time traveling.	[三屁特]\n這麼快又想去探索？\n你的身體需要從時間旅行中恢復。
+say	[Shep]\nTake a rest day and come back tomorrow.!\nYou understand?	[三屁特]\n休息一天，明天再來吧！\n你懂吧？
+say	[Shep]\nHave you rested long enough?\nI am scheduled to explore today!\nI have always been waiting for a member of the expedition!	[三屁特]\n休息夠了嗎？\n我今天排定要去探索！\n我一直在等探險隊的成員！
+say	!- Notice -!\nYou can now re-enter the Devil's Tower.	!－通知－!\n你現在可以再次進入魔神之塔了。
+say	[Shep]\nSo time and space seem to have converged there?\nI'm amazed that time travel is possible.	[三屁特]\n所以那裡的時間和空間似乎匯聚在一起了？\n真不敢相信時間旅行是可能的。
+say	[Shep]\nThis is all you have.\nYou did a good job.\nI look forward to more discoveries!	[三屁特]\n你帶回來的就是這些了。\n你做得很好。\n期待你有更多發現！
+say	Please come back tomorrow!	請明天再來！
+say	[Shep]\nOh, you are back so soon...\nOk, I see what happened.	[三屁特]\n喔，你這麼快就回來了……\n好，我知道發生什麼事了。
+say	[Shep]\nOh, you are back.\nLet me see... you mean this tower has a passage to connect to the demon world.	[三屁特]\n喔，你回來了。\n我看看……你是說這座塔有一條通往魔界的通道。
+say	[Shep]\nAre you volunteering to explore the Devil's Tower? I have been waiting for someone like you!	[三屁特]\n你是自願來探索魔神之塔的嗎？我一直在等你這樣的人！
+say	[Shep]\nFinally, someone to share the mysteries of the tower for me.\nNo one has been volunteering up this point so I was getting worried.	[三屁特]\n終於有人可以替我揭開這座塔的秘密了。\n到現在都沒有人自願，我正擔心呢。
+say	[Shep]\nPlease report anything you find in the tower to me.\nThe better the info~ the better the zeny I'll pay you!	[三屁特]\n在塔裡發現什麼都請向我報告。\n情報越好～我付你的 Zeny 就越多！
+say	[Shep]\nThat Laphine scholar over there will open up the dimensional gap with this time device.\nIt is still unstable so your time for exploring will be limited.	[三屁特]\n那邊那位守護精靈學者會用這台時間裝置打開次元縫隙。\n它還不穩定，所以你探索的時間有限。
+say	[Shep]\nIf you are unexpectedly bounced back to here again, you should return quickly.\nIf you do you may or may not be able to re-enter depending on how fast you are.	[三屁特]\n如果你又突然被彈回這裡，最好快點回去。\n那樣的話，能不能再進去就看你的動作有多快了。
+say	[Shep]\nBut if you run out of time, the access to the tower will disappear.\nSo do you want to volunteer?	[三屁特]\n不過時間用完的話，通往塔的入口就會消失。\n那麼，你要自願參加嗎？
+menu	Volunteer	自願參加
+menu	No Thanks	不用了，謝謝
+say	[Shep]\nOh that's too bad\nThere is nothing I can do I guess.\nI'll just find someone else...	[三屁特]\n喔，真可惜。\n我想也沒辦法了。\n我再去找別人吧……
+say	[Shep]\nThank you.\nOkay, gather your party and remember to report to me what you find.	[三屁特]\n謝謝你。\n好，召集你的隊伍，記得把發現的東西報告給我。
+say	[Shep]\n^4d4dffExploring time limit is for your safety^000000!	[三屁特]\n^4d4dff探索時間限制是為了你的安全^000000！
+say	[Shep]\nYou seem to be late.\nYou took an extraordinarily long time.\n.....\nI can't use any of your info.	[三屁特]\n你好像遲到了。\n你花了非常久的時間。\n……\n你的情報我一個也用不上。
+say	[Shep]\nThere is nothing we can do .\nThere's always opportunities for other expeditions.	[三屁特]\n我們也無能為力。\n總還會有其他探險的機會。
+say	[Shep]\nFirst of all, you need to reserve a queue at the gate.\nThe Laphine Scholar Artie will reserve your queue for you.	[三屁特]\n首先，你需要在入口預約排隊。\n守護精靈學者阿提會幫你預約。
+say	[Shep]\nTime is limited because the dimensional gap is still unstable.\nMake your exploration short and sweet.	[三屁特]\n因為次元縫隙還不穩定，時間有限。\n探索要簡短俐落。
+say	[Shep]\nRewards will be different depending on your time.\nGood luck!	[三屁特]\n獎勵會依你花的時間而不同。\n祝你好運！
+menu	Trust me!	相信我！
+menu	Cancel my reservation	取消我的預約
+say	[Shep]\nI believe that you can manage under these restrictions.\nI believe in you!	[三屁特]\n我相信你在這些限制下也能應付。\n我相信你！
+say	[Shep]\nYou seem to be tired of exploring.\n^4d4dffIf you cancel now. You will be able to challenge one day after.^000000\nIs that okay?	[三屁特]\n你好像探索得累了。\n^4d4dff如果現在取消，要隔一天才能再挑戰。^000000\n這樣可以嗎？
+menu	Yes Cancel.	是的，取消。
+menu	Wait, don't cancel!	等等，別取消！
+say	[Shep]\nOk, I won't cancel.	[三屁特]\n好，我不取消。
+say	[Shep]\nReally.\nthen, come back tomorrow.	[三屁特]\n真的嗎？\n那明天再來吧。
+say	[Shep]\nReally?\nAfter listening to all this explanation?	[三屁特]\n真的嗎？\n聽完這麼多說明之後？
+say	[Artie]\nlet's have fun since we just left bifrost.\nNo?\nyou are applying as a volunteer?\nYou'd better gather a party for this expedition.	[阿提]\n我們才剛離開彩虹橋，來玩玩吧。\n不要？\n你要申請當志願者？\n這次探險你最好先組好隊伍。
+say	[Artie]\nDon't take any unncessary risks, okay?	[阿提]\n別冒不必要的險，好嗎？
+say	[Artie]\nBring the Expedition Chief.\nDevil's Tower is not a place to visit alone.\nBring the manager.	[阿提]\n把探險隊長帶來。\n魔神之塔不是一個人去的地方。\n把負責人帶來。
+say	[Artie]\nYou have already entered by connecting it.\nConnect to the space again? I can not do that.	[阿提]\n你已經連接進去過了。\n要再連接到那個空間？我辦不到。
+say	[Artie]\nHrm... It is difficult to connect to unless it is an appointed exploration time.\nNot to mention dangerous as well.	[阿提]\n嗯……除非是指定的探索時間，否則很難連接。\n更別說很危險了。
+say	[Artie]\nAre you a volunteer to explore the Devil's Tower?\nDo you want me to activate the Dimensional Device?	[阿提]\n你是自願探索魔神之塔的人嗎？\n要我啟動次元裝置嗎？
+say	[Artie]\nDecide quickly because you only have a finite amount of time in there.	[阿提]\n快點決定，因為你在裡面的時間有限。
+menu	Yes, activate the device.	好，啟動裝置。
+menu	Wait for a minute.	等一下。
+say	[Artie]\nYour time to explore is dwindling.\nTime is very important.\nWhat are you waiting for?	[阿提]\n你的探索時間正在減少。\n時間非常重要。\n你還在等什麼？
+say	[Artie]\nThe Dimensional Device is activated.\nIf you're lucky, you can get through this quickly.\nI look forward to hearing good news.	[阿提]\n次元裝置已啟動。\n運氣好的話，你可以很快通過。\n期待聽到好消息。
+say	[Artie]\nHey, Hey\nIt is difficult to send to you through the device right now.\nWe should stop exploring today and let's go again another day.	[阿提]\n喂，喂\n現在很難透過裝置把你送過去。\n今天就別探索了，改天再去吧。
+say	[Artie]\nLook, I am sorry but it is not allowed to enter except during the allowed time, Devil's Tower is dangerous.	[阿提]\n聽著，很抱歉，但除了允許的時間以外不准進入，魔神之塔很危險。
+say	[Artie]\nYes, this is the Dimensional Device.\nIt is used to travel time.\nIt will be difficult to enter again if you leave.	[阿提]\n對，這就是次元裝置。\n它是用來穿越時間的。\n一旦離開就很難再進去了。
+say	[Artie]\nDon't worry though, I'm a genius scholar~\nAnyway, ready to enter?	[阿提]\n不過別擔心，我可是天才學者～\n那麼，準備好進去了嗎？
+menu	Enter the device.	進入裝置。
+say	[Artie]\nRight.\nIt seems like quite a long time has passed since you activated the device. Am I right?	[阿提]\n對了。\n從你啟動裝置到現在，好像已經過了好一段時間，我說得沒錯吧？
+say	An unknown error occurred.	發生了未知的錯誤。
+say	[Shep]\nThe Dimensional Device needs to be activated first before entering.\nIt doesn't seem to be activated yet.	[三屁特]\n進入之前必須先啟動次元裝置。\n看來還沒啟動。
+say	[Shep]\nPlease get a permission to activate it by talking to the Magic Scholar Artie.	[三屁特]\n請去找魔法學者阿提，取得啟動的許可。
+say	[Artie]\nExploring Devil's Tower will be permitted only for expeditions in parties.\nMake sure you are ready.	[阿提]\n只有組隊的探險隊才能探索魔神之塔。\n請確定你準備好了。
+say	[Officer Heim]\nWho brought you all here?\nI will talk to a representative.	[副隊長 哈因]\n是誰帶你們來的？\n我要跟代表談。
+say	[Officer Heim]\nBack up soldiers? So why are you just standing there?	[副隊長 哈因]\n支援的士兵？那你們幹嘛只是站在那裡？
+menu	Right now?	現在嗎？
+say	[Healer Fama]\nCommander please help me. I can't do it by myself~!	[治療師法瑪]\n指揮官，請幫幫我。我一個人做不來～！
+say	[Officer Heim]\nDo you hear that?\nHelp Fama take care of the injured soldiers.\nFama will give you first aid-kits, use it to help the injured people.	[副隊長 哈因]\n聽到了嗎？\n去幫法瑪照顧受傷的士兵。\n法瑪會給你們急救箱，用它來幫助傷患。
+say	[Officer Heim]\nIt is priority to treat the injured soldiers by assisting Fama.\nPlease do your best even if the environment is the worst.	[副隊長 哈因]\n最優先的是協助法瑪治療受傷的士兵。\n就算環境再惡劣，也請盡力而為。
+say	[Officer Heim]\nLuckily, no one is dead yet.\nI do not want to see my soldiers die.	[副隊長 哈因]\n幸好目前還沒有人死。\n我不想看到我的士兵死去。
+say	[Healer Fama]\nPlease cure the injured with this first aid kit.\nIt's not difficult. Just follow the instructions.	[治療師法瑪]\n請用這個急救箱治療傷患。\n不難的，照著指示做就好。
+say	[Healer Fama]\nWe are low on supplies. So I will give them once at a time.\nSorry, please request again if you run out.	[治療師法瑪]\n我們的補給不足，所以一次只能給一個。\n抱歉，用完了請再來要。
+say	[Healer Fama]\nSorry... procurement is not good right now so I can only provide one first-aid kit at a time.\nPlease request again if you run out.	[治療師法瑪]\n抱歉……現在補給不太順利，一次只能提供一個急救箱。\n用完了請再來要。
+say	[Healer Fama]\nHuh... Okay, we can take a break now.\nThank you very much!	[治療師法瑪]\n呼……好了，現在可以休息一下了。\n非常謝謝你！
+say	I need 1 first-aid-kit to treat the injured soldier.	我需要 1 個急救箱來治療受傷的士兵。
+say	This soldier has lost consciousness and groaning.\nShould I use the first-aid kit?	這名士兵失去了意識，正在呻吟。\n要使用急救箱嗎？
+menu	Use first-aid kit.	使用急救箱。
+menu	Observe condition.	觀察狀況。
+say	You decide to observe the condition of the injured soldier more.	你決定再觀察一下受傷士兵的狀況。
+say	You administer the first-aid-kit to the soldier.	你替士兵使用了急救箱。
+say	It worked.	有效了。
+say	[Injured soldiers]\nwhew.. it seems to be okay now.\nThank you.	[受傷的士兵]\n呼……現在好像沒事了。\n謝謝你。
+say	[Injured soldiers]\nGroaning... Just let me die.\nNo it hurts too much.	[受傷的士兵]\n嗚……讓我死了吧。\n不，太痛了。
+say	[Injured soldiers]\nHis conscious seems to be blur still.\nLeave him to get some rest.	[受傷的士兵]\n他的意識好像還很模糊。\n讓他休息一下吧。
+say	[Injured soldiers]\nI thought I was going to die.\nBut I'm alive!	[受傷的士兵]\n我還以為我要死了。\n可是我還活著！
+say	[Injured soldiers]\nI can't die here. I have to propose to my beloved when I get home.\nWe will be happy for sure?	[受傷的士兵]\n我不能死在這裡。我回家後還要向心愛的人求婚。\n我們一定會幸福的吧？
+say	[Injured soldiers]\nI feel much better but I still can't move.\nStill I'm lucky to be alive.	[受傷的士兵]\n我覺得好多了，但還是動不了。\n能活下來已經很幸運了。
+say	[Injured soldiers]\nThank you.. Thank you..	[受傷的士兵]\n謝謝你……謝謝你……
+say	[An aide]\nThe calamity that happened hundreds of years ago will not happen again right?\nWhy have the demons showed up again so suddenly?	[副官]\n幾百年前發生的那場災難不會再發生吧？\n為什麼魔族會突然又出現了？
+say	[A tirailleur]\nAre you a member of back-up team?\nGood. things are getting worse here.\nGlad that you all are here to help.	[狙擊兵]\n你們是支援隊的嗎？\n很好，這裡的情況越來越糟了。\n很高興你們來幫忙。
+say	[Lucile]\nWho is in charge of the back-up team?	[露詩]\n支援隊由誰負責？
+say	[Dewey]\nI will guide you to the upper floor.\nDo not forget to get rid of any demons that you encounter on the way.	[杜威]\n我會帶你們到上層。\n路上遇到的魔族別忘了全部消滅。
+menu	Move now	現在移動
+menu	I need more time to prepare.	我需要多一點時間準備。
+say	[Dewey]\nBe prepared for anything.	[杜威]\n做好萬全的準備。
+say	[Dewey]\nTravel carefully.	[杜威]\n路上小心。
+say	[Louie]\nThe Captain says that we need to get rid of all of the demons...\nBetter get to it.	[路易]\n隊長說我們得把魔族全部消滅……\n最好快點動手。
+say	[Louie]\nA lot of soldiers still survived the attacks.\nThey got rid of all the demons.	[路易]\n很多士兵在攻擊中活了下來。\n他們把魔族全部消滅了。
+say	[Louie]\nI was making sure that no one goes upstairs, I was afraid something might happen again.	[路易]\n我負責確保沒有人上樓，我怕又會出什麼事。
+say	[Louie]\nI wish you would help me.\nI will guide you.	[路易]\n希望你能幫我。\n我會帶路。
+say	I have been exploring the passages of this tower for a while now.	我已經在這座塔的通道裡探索好一陣子了。
+say	You wave your hand in front of her but she doesn't react.	你在她面前揮了揮手，但她沒有反應。
+say	[Lucile]\nI am sorry if I'm giving you any attitude but I can't move.	[露詩]\n如果我態度不好的話很抱歉，但我動不了。
+say	[Lucile]\nI can use self-recovery but I don't have time for that.\nWill you share your power with me?	[露詩]\n我能自我修復，但沒時間那樣做了。\n可以分一點你的力量給我嗎？
+say	[Lucile]\nI need your help to activate my restoration system.\nPlease hold tight.	[露詩]\n我需要你幫忙啟動我的修復系統。\n請稍候。
+say	Lucile seems to be a machine.\nI can hear mechanical sounds all of a sudden.	露詩似乎是一台機器。\n突然聽到了機械的聲音。
+say	System is restored.	系統已修復。
+say	[Lucile]\nWow! You fixed it faster than I thought.\nDid that surprise you?\nI have to be fixed occasionally because I don't have a normal body	[露詩]\n哇！你修得比我想的還快。\n嚇到你了嗎？\n我沒有正常的身體，所以偶爾需要修理
+say	[Lucile]\nThis body was a gift from the gods.\nDo you see the gate in the middle?	[露詩]\n這個身體是神賜予的禮物。\n你看到中間那道門了嗎？
+say	[Lucile]\nHurry up or this world will be in a danger.	[露詩]\n快點，不然這個世界會有危險。
+say	[Huey]\nI am concerned about her.\nIt happens whenever she's wounded.\nBecause she's mostly machine...	[修伊]\n我很擔心她。\n她每次受傷都會這樣。\n因為她大部分是機械……
+say	[Huey]\nI know the path upstairs...\nFirst of all, we have to get rid of these demons!	[修伊]\n我知道上樓的路……\n首先，我們得消滅這些魔族！
+say	[Huey]\nI wonder how the others are doing...\nOnly Thanatos and Lucile have ever entered to upper floor...	[修伊]\n不知道其他人怎麼樣了……\n只有達納托斯和露詩進過上層……
+say	[Huey]\nIf you want to assist them, you must hurry.\nI will guide the way for you.	[修伊]\n如果你想幫他們，就得快點。\n我來帶路。
+menu	Move immediately.	立刻移動。
+menu	Do not follow.	不跟過去。
+say	[Huey]\n...I see.	[修伊]\n……我明白了。
+say	[Huey]\nThis way.\nBe careful.	[修伊]\n這邊。\n小心點。
+say	[Magic Swordman Thanatos]\nI am sorry but I have been through tough time...	[魔劍士達納托斯]\n很抱歉，我經歷了一段艱難的時光……
+say	[Lucile]\nI am talking to your party leader now so please step back for a while.	[露詩]\n我現在正在跟你們隊長說話，請先退後一下。
+say	[Lucile]\nOh. You just have arrived in time.\nDo you want to take a look over there?	[露詩]\n喔，你來得正是時候。\n要去那邊看看嗎？
+say	[Lucile]\nWe need to stop the demon...\nCan you do that?	[露詩]\n我們得阻止那個魔族……\n你辦得到嗎？
+say	[Lucile]\nWe need to hold this spot until the trap is set by the Magic Swordman.	[露詩]\n在魔劍士設好陷阱之前，我們得守住這個位置。
+menu	DIR_NORTHWEST	西北方
+menu	DIR_SOUTHWEST	西南方
+menu	DIR_SOUTHEAST	東南方
+menu	DIR_NORTHEAST	東北方
+menu	DIR_NORTH	北方
+say	[Lucile]\nI guess the power of Demon Morocc to break the shield of seal has collided with Thanatos.	[露詩]\n我猜是魔王夢羅克要打破封印護盾的力量和達納托斯撞上了。
+say	[Lucile]\nIt has gone too far somewhere in the south\nWill you go there?	[露詩]\n它飛到南方某處去了，\n你要去那裡嗎？
+say	[Lucile]\nThe collision of those two powers is too much to handle.\nIt could have influenced the south of Rune-Midgarts.	[露詩]\n那兩股力量的衝突強大到難以承受。\n可能已經影響到盧恩-米德加茲王國的南方了。
+menu	Follow.	跟上。
+say	[Lucile]\n...I guess this is what you are able to?	[露詩]\n……看來這就是你的能耐了？
+say	[Lucile]\nGood luck.	[露詩]\n祝你好運。
+say	[Young Girl]\nWhy are there demons in the castle?!\nHELP ME!	[小女孩]\n為什麼城堡裡會有魔族？！\n救命啊！
+say	[Young Girl]\n*weeping* The demons are so scary.	[小女孩]\n（啜泣）魔族好可怕。
+say	[Young Girl]\nWhy would demons come all of a sudden,\nlots of guards are hurt.	[小女孩]\n為什麼魔族會突然跑來，\n好多衛兵都受傷了。
+menu	Where are they?	他們在哪裡？
+say	[Young Girl]\nThey are in Morocc castle. My father is a knight.	[小女孩]\n他們在夢羅克城堡。我爸爸是騎士。
+say	[Young Girl]\nIt seems like something is happening, I hear strange noises downstairs.	[小女孩]\n好像出了什麼事，我聽到樓下有奇怪的聲音。
+say	[Young Girl]\nI saw some guys in black entering. What is going on in the castle?	[小女孩]\n我看到一些穿黑衣服的人進去了。城堡裡到底發生了什麼事？
+say	[Young Girl]\nPapa.. Papa please be safe. *sob*\nPlease come with me through the passage behind that shelf!	[小女孩]\n爸爸……爸爸，你一定要平安。（嗚咽）\n請跟我一起從那個架子後面的通道走！
+say	[Young Girl]\nBehind that shelf is a secret passage to the basement!\nPlease come with me to make sure my Papa is safe.	[小女孩]\n那個架子後面有一條通往地下室的秘密通道！\n請跟我一起去，確認我爸爸平安無事。
+say	[Young Girl]\nFrom here.. I do not know well...\nI see so many stairs...\nSee there are so many demons. My father will be in a danger!\nPlease save him.	[小女孩]\n從這裡開始……我也不太清楚……\n我看到好多樓梯……\n你看，有好多魔族。我爸爸會有危險的！\n請救救他。
+say	[Morocc Lord Knight]\nYou were the rats who were sneaking around here!	[夢羅克騎士領主]\n原來在這裡鬼鬼祟祟的老鼠就是你們！
+say	[Loki]\nYou have no power here.	[洛基]\n你在這裡沒有任何權力。
+say	[Loki]\nI am talking to your boss.	[洛基]\n我在跟你們的頭頭說話。
+say	[Loki]\n...embarrassing.\nYou should ^4d4dffTerminate the mercenary contract^000000, if you want to help me on this mission.	[洛基]\n……真丟臉。\n如果你想幫我完成這次任務，就先^4d4dff解除傭兵契約^000000。
+say	[Loki]\nWhere did you come from?\nI may need help here.	[洛基]\n你是從哪裡來的？\n我這裡可能需要幫忙。
+say	[Loki]\nThe Lord Knight is no longer human. I have to send him to his eternity for his demonic followings.	[洛基]\n那個騎士領主已經不是人類了。我必須因為他追隨魔族的行為，送他去永恆的安息。
+say	[Loki]\n^4d4dffThe ones who are infernally blessed by demons are invincible. We can sever the blessing with Mind Blaster.^000000	[洛基]\n^4d4dff受到魔族邪惡祝福的人是無敵的。我們可以用精神爆破切斷那份祝福。^000000
+say	[Loki]\nYou will be in charge of activating Mind Blaster.	[洛基]\n由你負責發動精神爆破。
+say	^4d4dffLoki, Guillotine Cross of the Assassin Guild, has joined your party.\nWe have to get rid of the demonic Lord Knight by Mind Blasting him with Loki's skill.^000000	^4d4dff刺客公會的十字斬首者洛基加入了你的隊伍。\n我們必須用洛基的技能對魔化的騎士領主施放精神爆破，消滅他。^000000
+say	[Loki]\n.. annoying\nThe demon was destroyed before the resurrection ceremony was completed.\nThings will be fine for awhile.	[洛基]\n……真煩。\n魔族在復活儀式完成之前就被消滅了。\n暫時不會有事了。
+say	I have gained unexpected information during my exploration of the Tower.	我在探索塔的過程中得到了意想不到的情報。
+say	[Loki]\nI will remain apart from my conscience for a bit longer\nsomeday I'll let myself feel again, and today will occupy my thoughts..	[洛基]\n我還要再和自己的良心保持一段距離。\n總有一天我會讓自己再次有感覺，到時候今天的事會占據我的思緒……
+say	[Loki]\nInteresting.. there is a daughter..\nWhat should be done about it?\nI am not sure of what my next move is to be..	[洛基]\n有意思……竟然有個女兒……\n該拿她怎麼辦呢？\n我還不確定下一步該怎麼走……
+say	[Loki]\nBut no matter, you obviously shouldn't be here, now.\nWill stay here any longer?\nI can send you back where and when you belong.	[洛基]\n不過無所謂，你顯然不該待在這裡。\n還要繼續待著嗎？\n我可以把你送回你所屬的地方和時間。
+menu	Get out of here.	離開這裡。
+menu	Take a look around.	四處看看。
+say	[Loki]\nIt is unwise to linger where time is distorted.	[洛基]\n在時間扭曲的地方逗留是不明智的。
+say	[Loki]\nPerhaps, our missions will ally us again in the future..	[洛基]\n也許將來我們的任務會讓我們再次並肩作戰……
+say	-! Warning !-\nThis current quest will be held at Memorial dungeon.\nOnly the party leader will enter. Please create your party.	-! 警告 !-\n這個任務將在記憶副本中進行。\n只有隊長能進入。請建立隊伍。
+say	[Shenime]\nThis place is set up with lighting for Orb.\nIf you favor Mayor, you should be cautious here.	[許乃任]\n這裡是為寶珠設置照明的地方。\n如果你站在市長那邊，在這裡最好小心點。
+menu	Enter it.	進去。
+say	[Shenime]\nThere are some soldiers dispatched by Mayor not too long ago.\nI should sure hope that you aren't the disturbance they're looking for, right?	[許乃任]\n不久前市長派了一些士兵過來。\n希望你不是他們要找的那個麻煩人物，對吧？
+say	[Shenime]\nGiven the tight internal security, you should prepare yourself.\nWait here for a minute.	[許乃任]\n內部警戒很森嚴，你最好做好準備。\n在這裡等一下。
+say	[Shenime]\nIt's not an easy task.	[許乃任]\n這可不是件容易的事。
+say	[High-level Laphine's]\nHmm? This room?\nNever mind. Don't worry about it.	[高階守護精靈]\n嗯？這個房間？\n算了，別在意。
+say	This door connects to the plaza's ceiling.\nIt's also a place where the lighting is set up to make Orb seem more beautiful.	這扇門通往廣場的天花板。\n也是為了讓寶珠看起來更美而設置照明的地方。
+say	[Shenime]\nLooks like the soldiers inside are really tense.\nIt is pretty difficult to guide an outsider like you.	[許乃任]\n看來裡面的士兵非常緊張。\n要帶你這樣的外人進去還真難。
+say	It is closed shut.	門緊緊關著。
+say	This door connects to the plaza's ceiling.\nIt's also a place where the lighting is set up to make Orb seem more beautiful.\nIt is closed shut.	這扇門通往廣場的天花板。\n也是為了讓寶珠看起來更美而設置照明的地方。\n門緊緊關著。
+say	[Shenime]\nOh, what's going on here?\nThey destroyed additional troops that Mayor sent?	[許乃任]\n喔，這是怎麼回事？\n他們把市長派來的增援部隊消滅了？
+menu	I fought monsters off!	我是在跟魔物戰鬥！
+say	[Shenime]\nIt doesn't matter.\nYour job ends here.\nNow you became a betrayer.\nFarewell, then!	[許乃任]\n無所謂。\n你的任務到此為止。\n現在你成了叛徒。\n那就再見啦！
+say	[{*}]\nNo...way!!!	[{*}]\n怎……麼會！！！
+say	Upon eliminating the intruders near the Orb, another strange-looking creatures appeared.	消滅寶珠附近的入侵者之後，又出現了另一批模樣奇怪的生物。
+say	We couldn't communicate with them either, and one of them seemed furious after looking around and finding out that its fellows are defeated.	我們也無法和牠們溝通，其中一隻環顧四周、發現同伴被打倒之後，似乎非常憤怒。
+say	[{*}]\nThey look as if they are incarnation of Morocc.\nIs the King of Domons after the Orb?\nOr is it just a coincidence?	[{*}]\n牠們看起來就像夢羅克的化身。\n魔王是衝著寶珠來的嗎？\n還是只是巧合？
+say	[Subordinate of the King of Demons]\nKyaarr...Keraahhh!!!\nKkwaaa!	[魔王的部下]\n嘰呀啊……咳啦啊啊！！！\n咕哇啊！
+say	A battle cannot be avoided!\nThey will kill me!	一場戰鬥無法避免！\n牠們會殺了我！
+say	An empty room with nothing inside.\na light is coming out of a circular equipment in the middle of the room.	一個空無一物的房間。\n房間中央的圓形裝置發出了光芒。
+say	[Suspicious Creature]\nKeheehehehe......	[可疑的生物]\n咳嘿嘿嘿嘿……
+say	A group of unidentifiable creatures is approaching threateningly.\nThey seemed surprised, and although Bifrost's will still holds, it's hard to communicate.	一群身分不明的生物帶著威脅逼近。\n牠們似乎很驚訝，雖然彩虹橋的意志仍在，卻很難溝通。
+say	[Suspicious Creature]\nKyaarr...Ke...Keryarya!!	[可疑的生物]\n嘰呀啊……咳……咳呀啦呀！！
+say	It seems like they are going to start attacking any minute.\nWe cannot help fighting them!	看來牠們隨時都會發動攻擊。\n我們不得不跟牠們戰鬥！
+say	[Avant]\nHey, look who's here!\nYou're a friend of my son, right?\nWhat a strange chance it is that has brought us together here!	[阿凡特]\n喂，看看這是誰！\n你是我兒子的朋友對吧？\n真是奇妙的緣分，竟然讓我們在這裡碰面！
+say	[Avant]\nDid something happen to you?\nThere was a subtle and magical echo to it.\nImmediately after that, you were thrown here.	[阿凡特]\n你發生什麼事了嗎？\n剛才有一股微妙的魔法迴響。\n緊接著你就被丟到這裡來了。
+menu	It's all because of you!	都是你害的！
+menu	Shenime said...	許乃任說……
+say	[Avant]\nI don't understand a word you're saying.\nCan't you organize your story? Don't you know 'five W's and one H' rule?	[阿凡特]\n你說的話我一個字都聽不懂。\n你就不能把事情整理好再說嗎？你不知道「5W1H」原則嗎？
+say	[Avant]\nOoh...so that's what happened.\nSo you're saying that Shenime was after the Orb?	[阿凡特]\n喔……原來是這麼回事。\n所以你是說，許乃任的目標是寶珠？
+say	[Avant]\nhehehe...hahahhaha ahahahahha\nWell, well...did he get me, too?\nMe, Avant, of all the people?! Hahahaha!	[阿凡特]\n嘿嘿嘿……哈哈哈哈 啊哈哈哈哈\n好啊，好啊……我也被他耍了嗎？\n偏偏是我，阿凡特？！哈哈哈哈！
+say	[Avant]\nI was doing a research on the power of the Orb on my own.\nBut Shenime just urged me persistently.	[阿凡特]\n我原本是自己在研究寶珠的力量。\n但許乃任一直不停地慫恿我。
+say	[Avant]\nI started from thinking about the beauty of the Orb and went on to wondering what kind of power is accumulated inside the Orb...\nand I started questioning the principle of the Orb's power since we all benefit from it.	[阿凡特]\n我從思考寶珠的美開始，接著好奇寶珠裡累積了什麼樣的力量……\n既然我們都受惠於它，我就開始質疑寶珠力量的原理。
+say	[Avant]\nAll Laphines think of the Orb as something natural as air and water, but he was the first one to make me perceive it differently and investigate its origin.\nRight...Shenime. He excited my curiosity on purpose.	[阿凡特]\n所有守護精靈都把寶珠當成像空氣和水一樣理所當然的東西，但他是第一個讓我用不同角度看待它、去調查它來源的人。\n對……許乃任。他是故意挑起我的好奇心的。
+say	[Avant]\nStimulate a person who wasn't aware of air and water, and make him recognize and carry on investigating!\nWell, well...isn't that interesting!	[阿凡特]\n刺激一個從沒意識到空氣和水的人，讓他察覺並繼續調查下去！\n好啊，好啊……這不是很有趣嗎！
+say	[Avant]\nHa...hahaha...\n...I'm so angry about the fact that I just realized how he used me, but what's even worse is that I've done something horrible to our people.\nI think I'm pretty irritated now.	[阿凡特]\n哈……哈哈哈……\n……我才剛發現他是怎麼利用我的，這讓我很生氣，但更糟的是我對我們的族人做了很可怕的事。\n我想我現在相當煩躁。
+menu	You had a conscience?	你也有良心啊？
+say	[Avant]\nWhat kind of a person do you think I am, seriously!\nIs it because of my sons?\nWell, then, I can't blame you too much.	[阿凡特]\n你到底把我當成什麼樣的人啊，真是的！\n是因為我兒子們的關係嗎？\n那好吧，我也不能太怪你。
+say	[Avant]\n...Bah.\nIt's no fun.\nIt's not fun anymore. I'm no longer interested in you.	[阿凡特]\n……哼。\n真無聊。\n已經不好玩了。我對你沒興趣了。
+say	[Avant]\n......\nSeems like there's a visitor.	[阿凡特]\n……\n好像有客人來了。
+say	[Minuel]\n{*}Sir,\nAlthough you're detained on suspicion of being responsible for the recent incident in the lighting room,\nthere are some witnesses to prove your innocence.	[米紐兒]\n{*}先生，\n雖然你因為涉嫌造成照明室最近的事件而被拘留，\n但有一些證人可以證明你的清白。
+say	[Minuel]\nI don't know the details,\nbut I also believe you're not guilty.\nI'll move you to the treatment room since this seems like a severe wound.	[米紐兒]\n詳細情形我不清楚，\n但我也相信你是無辜的。\n你的傷看起來很重，我帶你到治療室去。
+say	[Minuel]\nI don't think it's a big deal.\n...hopefully.\nLet's go. I'll guide you.	[米紐兒]\n我想應該沒什麼大不了的。\n……但願如此。\n走吧，我來帶路。
+say	[Loki]\nIt seems like this guy next to me has a lot more to say than I do.\nWhy don't you explain to him first?	[洛基]\n看來我旁邊這傢伙要說的比我多得多。\n你何不先跟他解釋？
+say	[Guardian Nydhog]\nI think you should talk to Hisie first.	[守護者尼德霍格]\n我想你應該先跟希西艾談談。
+say	[Hisie]\nCan you tell me exactly what happened?	[希西艾]\n可以告訴我到底發生了什麼事嗎？
+menu	I fought with monsters.	我是在跟魔物戰鬥。
+say	[Hisie]\nMonsters? Subordinates of Morocc?\nWhat you were trying to kill were our soldiers, the Laphines!!\nWhat on earth happened there?	[希西艾]\n魔物？夢羅克的部下？\n你想殺的是我們的士兵，是守護精靈啊！！\n那裡到底發生了什麼事？
+say	[Loki]\nIt's because of this.\n{*}It was inside the body of -\nThis is how powerful Shenime is.	[洛基]\n是因為這個。\n它就在{*}的身體裡——\n這就是許乃任的力量有多強大。
+say	On Loki's palm, there rested a small, thin, and dried piece of thorn.	洛基的掌心上，放著一根細小乾枯的刺。
+say	[Hisie]\nShenime, the Chief of Staff?\nWhy is he related to this?	[希西艾]\n參謀長謝尼姆？\n這件事怎麼會跟他有關？
+say	[Loki]\nShenime is one of the subordinates of Morocc.\nHis power enbales him to control another person directly or mentally influence that person indirectly through a part of his body.	[洛基]\n謝尼姆是夢羅克的部下之一。\n他的力量能直接控制別人，或是透過自己身體的一部分間接影響對方的心智。
+menu	Now that I think about it...	現在想想……
+say	[{*}]\nRight before coming here, Shenime reached his hand out to me and I felt a spark when I held his hand.\nI thought it was just my imagination and ignored it...maybe that's when he...	[{*}]\n來這裡之前，許乃任向我伸出手，我握住他的手時感覺到一陣火花。\n我以為只是錯覺就沒在意……也許就是那時候他……
+say	[Nydhog]\nYou're probably right.\nThey use wicked tricks.\nThis thorn here probably has clouded your judgement.	[尼德霍格]\n你說得大概沒錯。\n他們會用卑鄙的手段。\n這根刺大概蒙蔽了你的判斷。
+say	[Hisie]\nSo you're saying that he deceived us all?\nThe Chief of Staff is a Laphine who stayed with us for a long time! He can't be...	[希西艾]\n所以你是說他騙了我們所有人？\n參謀長是和我們相處了很久的守護精靈！他不可能……
+say	[Loki]\nHe might have been under the influence for a good while.\nAnyway, this guy is not guilty.\nI can prove it.	[洛基]\n他可能已經被影響好一陣子了。\n總之，這傢伙是無辜的。\n我可以證明。
+say	[Nydhog]\nI swear by the name of the guardian of Yggdrasil, too.\n{*}- will by no means do such a thing.	[尼德霍格]\n我也以天地樹守護者之名發誓。\n{*}絕對不會做那種事。
+say	[Hisie]\nHah...\nBut things got out of control.\nI didn't expect this.	[希西艾]\n唉……\n但事情已經失控了。\n我沒料到會變成這樣。
+menu	What happened to the Orb?	寶珠怎麼了？
+say	[Hisie]\nThe inner core is stolen.\nNobody knows that the Orb's inner core is gone,\nand that's why Karr didn't make it here.	[希西艾]\n內核被偷走了。\n沒有人知道寶珠的內核不見了，\n所以卡亞爾才沒能趕到這裡。
+say	[Hisie]\nAnd what's more, several soldiers are injured because of you.\nNone of them died fortunately, but most of them are wounded severely.\nThe situation is not very good right now.	[希西艾]\n而且還有好幾名士兵因為你受了傷。\n幸好沒有人死，但大部分都傷得很重。\n現在的情況不太好。
+say	[Loki]\nSomeone has to take the responsibility here then.\nIn all probablility,{*}it will be you.	[洛基]\n那就得有人在這裡負起責任了。\n十之八九，{*}那個人會是你。
+say	[Hisie]\n......these two gentlemen here cleared up all charges related to the Orb,\nbut both you and Karr won't be able to avoid your responsibility.\nyou'll have to catch Shenime.	[希西艾]\n……這兩位先生替你洗清了所有和寶珠有關的嫌疑，\n但你和卡亞爾都逃避不了責任。\n你們得去抓許乃任。
+say	[Hisie]\nIt seems like you've rested enough. Let's get going.\nKarr is waiting for you.\nWhat will you two do?	[希西艾]\n你看來已經休息夠了。我們走吧。\n卡亞爾在等你。\n你們兩位打算怎麼做？
+say	[Loki]\nDon't worry about us.\nOur target is Morocc, the King of Demons.\nIt's good enough that we found an evidence here.	[洛基]\n不用擔心我們。\n我們的目標是魔王夢羅克。\n能在這裡找到證據就夠了。
+say	[Hisie]\nThank you for your help.\nWe will take off now.\nLet's go.{*}.	[希西艾]\n謝謝你們的幫忙。\n我們要出發了。\n走吧，{*}。

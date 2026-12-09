@@ -1,0 +1,828 @@
+# source: rathena/npc/quests/seals/brisingamen_seal.txt
+# source: rathena/npc/quests/seals/god_global.txt
+# source: rathena/npc/quests/seals/god_weapon_creation.txt
+say	[Nelliorde]\nOh, I guess all is going well for you. So how has everything else been?	[奈利歐德]\n喔，看來你一切順利嘛。其他事情都還好嗎？
+say	[Nelliorde]\nI may be being overly sensitive, but it feels like something might happen soon. Aaah, don't mind me. It's no big deal. Maybe I'm just being weird.	[奈利歐德]\n也許是我太敏感了，但總覺得好像快要發生什麼事。\n啊，別在意，沒什麼大不了的。大概只是我自己怪怪的吧。
+say	[Nelliorde]\nRight, right, let me play a song for you. Would you care to listen?	[奈利歐德]\n對了對了，我來為你演奏一首歌吧。要聽聽看嗎？
+menu	Sure, why not~	好啊，有何不可～
+menu	How about some news?	有沒有什麼消息？
+say	[Nelliorde]\nSo, which song\nwould you like to hear?\nGo ahead, pick one~	[奈利歐德]\n那麼，你想聽哪一首呢？\n儘管挑吧～
+menu	Bragi's Poem	布萊奇之詩
+menu	Eternal Chaos	永遠的混沌
+menu	Assassin in the Sunset	刺客的黃昏
+menu	Der Ring des Nibelungen	尼貝隆根之戒指
+say	[Nelliorde]\nBragi's Poem!\nWhat a good choice!\nI must say this song\nrepresents the\nheart of a poet!	[奈利歐德]\n布萊奇之詩！\n選得真好！\n這首歌可以說是\n代表了詩人的心啊！
+say	[Nelliorde]\nEternal Chaos...\nSounds too chaotic.\nBy the way, I wonder\nwhat the title really\nmeans. Is it the chaos\nof hell or our own reality?	[奈利歐德]\n永遠的混沌……\n聽起來太混亂了。\n話說，我一直很好奇這個標題到底是什麼意思。\n是地獄的混沌，還是我們現實中的混沌呢？
+say	[Nelliorde]\nAssassin in the Sunset!\nYes, no one looks cooler than an Assassin, the bringer of death, standing alone in the sunset! Heh heh~	[奈利歐德]\n刺客的黃昏！\n沒錯，帶來死亡的刺客獨自站在夕陽下，\n沒有比這更帥的畫面了！嘿嘿～
+say	[Nelliorde]\nDer Ring des Nibelungen.....\nOkay, are you ready to listen?\nHum hum hum....	[奈利歐德]\n尼貝隆根之戒指……\n好，準備好要聽了嗎？\n嗯嗯嗯～……
+say	^4D4DFFRheingold...\nHidden in the Rhein river.\nIf made into a ring,\nCould rule the world~^000000	^4D4DFF萊茵黃金……\n藏在萊茵河底。\n若打造成戒指，\n便能統治世界～^000000
+say	^4D4DFFProtected by a spell\nCursing its thief\nTo never find love.\nAlberich had known\nNonetheless stole it.\nLove was forsaken for power.^000000	^4D4DFF黃金受咒語守護，\n詛咒偷走它的人\n永遠得不到愛。\n阿爾貝里希明知如此，\n仍將它偷走。\n為了力量，捨棄了愛。^000000
+say	^4D4DFFGiants built beautiful Valhalla\nMatrimony with Freya\nGoddess of beauty\nTheir supposed payment.\nIn not receiving it\nThey forcefully took her.^000000	^4D4DFF巨人們建起美麗的英靈殿，\n約定的報酬\n是與美之女神\n菲依雅成婚。\n報酬遲遲未到，\n巨人便強行將她帶走。^000000
+say	^4D4DFFThe gods would\ngive Alberich's treasure\nTo the Giants for Freya's return.\nLoki tricked Alberich,\nStealing his ring or power.^000000	^4D4DFF眾神打算以阿爾貝里希的寶藏\n向巨人換回菲依雅。\n洛基設計騙了阿爾貝里希，\n奪走他的力量之戒。^000000
+say	^4D4DFFBut Alberich cursed his ring\nBefore it was returned to him,\nEnvy and death would\nbefall its wearers.^000000	^4D4DFF但阿爾貝里希在戒指被奪走前\n對它下了詛咒：\n戴上它的人，\n都將招來嫉妒與死亡。^000000
+say	^4D4DFFThe ring was given to the giants\nFreya was returned to the gods\nThe giants killed themselves\nFighting over the rheingold,\nVictims of Alberich's curse~^000000	^4D4DFF戒指交給了巨人，\n菲依雅回到眾神身邊。\n巨人們為了萊茵黃金\n自相殘殺，\n成了阿爾貝里希詛咒的犧牲者～^000000
+say	[Nelliorde]\nSome news you say..\nWhat kind of news do\nyou wish to hear about?	[奈利歐德]\n你說消息啊……\n想聽哪方面的消息呢？
+menu	About Prontera!	普隆德拉的消息！
+menu	About coastal areas.	海岸地區的消息。
+menu	Is the desert still hot?	沙漠還是那麼熱嗎？
+menu	How about the borderlands?	邊境地區怎麼樣？
+say	[Nelliorde]\nWhat?! Prontera?!\nCan you not see that the front\ngate of Prontera is right before you? You should at least know where you are, adventurer.	[奈利歐德]\n什麼？！普隆德拉？！\n普隆德拉的正門不就在你眼前嗎？\n冒險者，你至少要知道自己在哪裡吧。
+say	[Nelliorde]\nAnyways, I have one interesting news about Prontera. But, it's a secret. Shh! Are you... Single?	[奈利歐德]\n不過呢，我倒是有一則普隆德拉的有趣消息。\n但這是祕密，噓！你……是單身嗎？
+say	[Nelliorde]\nIf so, go visit the tavern. I met a guy there who took to me a nice place. Oh yes. He took me to 'the place' where singles are forbidden~!	[奈利歐德]\n如果是的話，就去酒館看看吧。\n我在那裡遇到一個男生，他帶我去了一個好地方。\n喔對，他帶我去的是單身者禁止進入的「那個地方」喔～！
+say	[Nelliorde]\nCoastal areas?\nThat's a funny question. I mean, there's Alberta and a few other places where you can see the sea.	[奈利歐德]\n海岸地區？\n這問題真有趣。\n我是說，艾爾貝塔和其他幾個地方都看得到海啊。
+say	[Nelliorde]\nTo the southwest there's\nKokomo Beach. But, I suppose it's too dangerous just to go there to take a stroll.	[奈利歐德]\n西南方有克克魔海邊。\n不過我想，只是去那裡散個步也太危險了。
+say	[Nelliorde]	[奈利歐德]
+say	Kokomo Beach is a large\nexpanse of sand. The nearby water is filled with sea animals, so you can enjoy catching Shellfishes.	克克魔海邊是一大片沙灘。\n附近的海裡有很多海洋生物，\n可以享受抓貝殼魔靈的樂趣。
+say	[Nelliorde]\nHowever, there are always bullies in that kind of place. Once, I met a threatening looking hoodlum with red spiky hair.	[奈利歐德]\n不過那種地方總是有惡霸。\n有一次，我遇到一個紅色刺蝟頭、\n看起來很兇的小混混。
+say	He was chewing on something and spat it on the ground. The big buffoon managed to intimidate me into giving him all of my Zeny!	他嘴裡嚼著東西，還往地上一吐。\n那個大笨蛋竟然把我嚇得把所有 Zeny 都交給他！
+say	[Nelliorde]\n^333333*Sigh...*^000000\nThis world is too\ndangerous for a young\nand fragile Bard.	[奈利歐德]\n^333333＊唉……＊^000000\n這個世界對年輕又柔弱的吟遊詩人來說，\n實在太危險了。
+say	[Nelliorde]\nBy the way, Alberta doesn't seem to have changed. The Sunken Ship looks the same as well, with all of its Skeleton Pirates and whatnot. You know how it is.	[奈利歐德]\n對了，艾爾貝塔好像都沒什麼變。\n沉船也還是老樣子，到處都是骷髏海盜什麼的。\n你懂的。
+say	The event agency in charge of expeditions into the Sunken Ship is still making tons of money. If you have nothing to do, why don't you hunt for monsters down there?	負責沉船探險的活動公司還是賺得很兇。\n要是你閒著沒事，何不去那裡打打魔物？
+say	[Nelliorde]\nOh, hell yes!\nWhen is it not?\nThe desert is hot, has\nbeen hot and probably\nalways will be...!	[奈利歐德]\n喔，當然熱啊！\n什麼時候不熱過？\n沙漠以前熱、現在熱，\n大概永遠都會這麼熱……！
+say	[Nelliorde]\nGiant worms still jump out of nowhere, freaking out innocent travellers like myself, and the Sandmen still kick people in the, well... You know where.	[奈利歐德]\n巨大的蟲子還是會突然冒出來，\n把我這種無辜的旅人嚇得半死，\n泥人也還是會踢人的……嗯，你知道是哪裡。
+say	[Nelliorde]\nEven if the desert is filled with hideous monsters, the view of the ocean there is so magnificent. Hah, it makes me want to play a song.	[奈利歐德]\n雖然沙漠裡到處是可怕的魔物，\n但在那裡看到的海景真的很壯觀。\n哈，讓我好想演奏一首歌。
+say	[Nelliorde]\nI must say there is\none place you may wish\nto see in the desert.	[奈利歐德]\n我得說，沙漠裡有個地方\n你可能會想去看看。
+say	I'm talking about the Assassin Guild. Supposedly, it's hidden behind a sandstorm in the Morocc Desert!	我說的是刺客公會。\n據說它就藏在夢羅克沙漠的沙塵暴後面！
+say	But you should know what I am talking about! So when are you gonna take me to the guild, eh?	不過你應該知道我在說什麼吧！\n那你什麼時候要帶我去公會呢，嗯？
+say	Have you ever been there before?	你以前去過那裡嗎？
+say	[Nelliorde]\nWell, to the north is the Schwaltzwald Republic.\nThere, you'll find Juno,\nthe 'City of Sages.'	[奈利歐德]\n嗯，北方是秀發茲發德共和國。\n在那裡你會看到「賢者之都」朱諾。
+say	The people there say that there is one major nuisance, a man known as\nthe 'Mad Scientist.' He's antisocial and creates a lot of public disturbances with his experiments.	那裡的人說，有個大麻煩人物，\n人稱「瘋狂科學家」。\n他孤僻又不合群，\n做實驗時常常引起騷動。
+say	[Nelliorde]\nIt seems everyone in Juno\nhates him with a passion. Even one of the Tool Shop owners begged a passing adventurer to stop this Mad Scientist's research!	[奈利歐德]\n朱諾的人好像都恨透他了。\n甚至有一位道具店老闆\n拜託路過的冒險者去阻止這位瘋狂科學家的研究！
+say	[Nelliorde]\nBut I have a different opinion about him. I believe it's not a good idea to interrupt the work of any scientist.	[奈利歐德]\n不過我對他的看法不一樣。\n我認為打擾任何科學家的研究都不是好事。
+say	[Nelliorde]\nAfter all, he might just discover something important, even if his experiments are a little hazardous.	[奈利歐德]\n畢竟就算他的實驗有點危險，\n說不定也會發現什麼重要的東西。
+say	[Nelliorde]\nSpeaking of discoveries, you know how Juno floats in the air, right?	[奈利歐德]\n說到發現，你知道朱諾是浮在空中的吧？
+say	It's said that a piece of Ymir's Heart generates enough power\nto keep the entire city aloft in the sky. Isn't that amazing?	據說是一塊伊美樂心臟碎片產生的力量，\n讓整座城市浮在天上。\n是不是很驚人？
+say	[Nelliorde]\nEven more recent is the news about the discovery of Ymir's Book. You can read it in Juno's Sage Castle. I hear that it contains the secret to meeting Valkyrie...	[奈利歐德]\n更新的消息是，有人發現了伊美樂之書。\n可以在朱諾的賢者城堡閱讀。\n聽說裡面記載了見到巴基力的祕密……
+say	[Nelliorde]\nHuh? Okay then, talk to you later. May Bragi bless you on your journeys.	[奈利歐德]\n嗯？好吧，那下次再聊。\n願布萊奇保佑你的旅程。
+say	[Nelliorde]\nSo, have you\nmet Mr. Kaili?\nPlease do your best.\nAfter all, I especially\nrecommended you~	[奈利歐德]\n那麼，你見過凱利先生了嗎？\n請好好加油喔。\n畢竟是我特別推薦你的～
+menu	Sing a song for me.	為我唱首歌吧。
+say	[Nelliorde]\nHmm. What would\nbe a good story for\nyou this time...? Ah yes, I've got it. Let me tell you about one of my own adventures. It was a pretty amazing experience.	[奈利歐德]\n嗯，這次要說什麼故事給你聽好呢……？\n啊，有了。就說說我自己的一段冒險吧。\n那可是很驚人的經歷喔。
+say	[Nelliorde]\nI went to Morocc, the city of the desert. On my way there, I became exhausted from the heat. Luckily, I found a hole beneath the shadows and climbed in to rest.	[奈利歐德]\n我去了沙漠之城夢羅克。\n路上我被熱得筋疲力盡，\n幸好在陰影下找到一個洞，就爬進去休息。
+say	[Nelliorde]\nOh my God...\nIf I had known\nbetter, I would have\nnever gone inside that place...	[奈利歐德]\n天啊……\n早知道的話，\n我絕對不會進去那個地方……
+say	[Nelliorde]\nI actually crawled into the infamous ^FF0000Ant Hell^000000! I don't sound like a coward to you, do I?	[奈利歐德]\n我居然爬進了惡名昭彰的 ^FF0000螞蟻地獄^000000！\n你不會覺得我是膽小鬼吧？
+say	[Nelliorde]\nWell, the ants aren't the only ones living there. I wasn't afraid of them at all. Except, of course, when they attacked in groups.	[奈利歐德]\n其實住在那裡的不只有螞蟻。\n我一點都不怕牠們。\n當然啦，牠們成群攻擊的時候除外。
+say	[Nelliorde]\nWhat I was really afraid of was this type of strawberry colored... tongue thing. Phreeoni!	[奈利歐德]\n我真正害怕的，\n是一種草莓色的……舌頭之類的東西。\n皮里恩！
+say	[Nelliorde]\nFortunately, I survived the whole incident, although I still have nightmares of that man-sized tongue.	[奈利歐德]\n幸好我平安度過了那次事件，\n不過到現在還是會夢到那條跟人一樣大的舌頭。
+say	[Nelliorde]\nOnce I got out of there, I craved human companionship to restore my sense of normalcy. The closest place that I knew was Paros Lighthouse.	[奈利歐德]\n一出來，我就好想見到人，好讓自己恢復正常。\n我知道最近的地方就是發樂斯燈塔。
+say	[Nelliorde]\nYet again, I decided to traverse the desert, despite the fact that the Kafra Ladies provide a very convenient teleport service there.	[奈利歐德]\n雖然卡普拉小姐們有很方便的傳送服務能到那裡，\n我還是決定再次橫越沙漠。
+say	[Nelliorde]\nAnyway, the fortress of Sandaruman is on the way to Paros Lighthouse. I remember Serutero, a guy I met in south Morocc, telling me about its scenic beauty.	[奈利歐德]\n總之，前往發樂斯燈塔的路上會經過山特樂曼要塞。\n我記得在夢羅克南邊遇到的山特樂曼要塞看守人，\n跟我說過那裡的風景很美。
+say	[Nelliorde]\nI was so excited\nabout seeing it\nfor myself. After all, doesn't 'Sandaruman' sound like the\nname of a beautiful place?	[奈利歐德]\n我好興奮，想親眼看看。\n畢竟「山特樂曼」聽起來\n就像個美麗地方的名字，不是嗎？
+say	[Nelliorde]\nBut I immediately regretted my decision once I arrived. Of course, the view was breathtaking: the sandy hills near the ocean, as\nwell as the ruins.	[奈利歐德]\n可是一到那裡我馬上就後悔了。\n當然，風景真的美得令人屏息：\n海邊的沙丘，還有那些遺跡。
+say	[Nelliorde]\nAnd of course I forgot Serutero's warning about all the monsters. Argh! It was a nightmare! Instead of enjoying the scenary, I ended up running for my life.	[奈利歐德]\n然後我當然忘了看守人警告過那裡有一堆魔物。\n啊啊！簡直是一場惡夢！\n我沒能欣賞風景，反而是一路逃命。
+say	[Nelliorde]\nI was still trying to escape those monsters when I stumbled upon\nan old house, West of Sandaruman, that seemed to be in a state of decay.	[奈利歐德]\n我還在拚命甩開那些魔物時，\n無意間在山特樂曼西邊\n撞見一棟看起來快要倒塌的老房子。
+say	[Nelliorde]\nI recalled that Serutero said that no one was living in that area, so I began to worry a bit. Still, I was desperate and needed refuge.	[奈利歐德]\n我想起看守人說過那一帶沒有人住，\n就開始有點擔心。\n不過我已經走投無路，需要地方躲。
+say	[Nelliorde]\nIn my panic, I violently knocked on the door and screamed for someone to let me inside. Then do you know what I heard?	[奈利歐德]\n我慌得拚命敲門，大叫要人讓我進去。\n結果你知道我聽到什麼嗎？
+say	^FF0000Who's there?!\nWho would dare to intrude\nupon my territory?^000000\nI was freaked out! Whoever owned that house must have been some\nkind of lunatic!	^FF0000是誰？！\n誰敢闖進我的地盤？^000000\n我嚇壞了！\n那棟房子的主人一定是個瘋子！
+say	[Nelliorde]\nTh-then, with the specter of Death nipping at my heels, he told me to get lost! Luckily, I was saved by a mysterious, wandering SuperNovice, but that's another story.	[奈利歐德]\n然、然後，死神都追到我腳跟了，\n他居然叫我滾開！\n幸好有一位神祕的流浪超級初心者救了我，\n不過那是另一個故事了。
+say	[Nelliorde]\nIn any case, I finally arrived at Paros Lighthouse. There, I learned that the old house was a secret camp for the Rogue Guild. 	[奈利歐德]\n總之，我終於到了發樂斯燈塔。\n在那裡我才知道，那棟老房子是流氓公會的祕密據點。
+say	[Nelliorde]\nIt's amazing, how they can live in such dangerous areas. Only Rogues would be able to survive there, you know?	[奈利歐德]\n真驚人，他們竟然能住在那麼危險的地方。\n只有流氓才活得下去吧，你說是不是？
+say	Ah...\nI'm so tired from talking so much. But if I happen to have another adventure, I shall share that tale with you.	啊……\n說了這麼多話，好累喔。\n如果我又有了新的冒險，\n再說給你聽吧。
+say	[Nelliorde]\nAh, you wish\nto hear a song?\nOkay! I shall then\nperform my favorite.	[奈利歐德]\n啊，你想聽歌？\n好！那我就來演奏我最喜歡的一首。
+say	[Nelliorde]\nI chased after fame.\nIt eluded me.\nI ran after happiness\nBut never caught it.	[奈利歐德]\n我追逐名聲，\n它卻離我而去。\n我追尋幸福，\n卻始終抓不住。
+say	[Nelliorde]\nBut tomorrow will still\nBe there, I'm sure.\nLike the Water Mill\nIn Al De Baran\nWhich turns as\nLife goes on.	[奈利歐德]\n但我相信，\n明天依然會到來。\n就像艾爾帕蘭的水車，\n隨著人生前進\n不停轉動。
+say	[Nelliorde]\nCheer up! Life goes on.\nAs surely as the Water\nMill turns, tomorrow\nWill come.	[奈利歐德]\n打起精神！人生還是要繼續。\n就像水車一定會轉動，\n明天也一定會來臨。
+say	[Nelliorde]\nSay...\nHave we met before?\nHmm? Never? Well...\nThat's rather odd.	[奈利歐德]\n我說……\n我們以前見過嗎？\n嗯？從來沒有？這樣啊……\n真奇怪。
+say	[Nelliorde]\nI seem to recall that you've asked me to give you some information if I ever have any. Well, now I have and shall share it with you~	[奈利歐德]\n我好像記得，你拜託過我\n如果有什麼消息就告訴你。\n嗯，現在我有消息了，就跟你分享吧～
+say	[Nelliorde]\nThe usefulness of this information all depends on you. Now, have you heard of the ^3333CCMonster Research Organization^000000?	[奈利歐德]\n這消息有沒有用，全看你自己。\n那麼，你聽說過 ^3333CC魔物研究組織^000000 嗎？
+say	[Nelliorde]\nI happened to get this information from its headquarters in Juno. So how does that sound?	[奈利歐德]\n這消息是我碰巧從他們在朱諾的總部得到的。\n你覺得怎麼樣？
+menu	Wee~ I want to hear!	哇～我想聽！
+menu	Booooring~	好無聊～
+say	[Nelliorde]\nWell...!\nYou seem to be\nvery excited about\nthis new tidbit of\nknowledge I have~	[奈利歐德]\n哎呀……！\n你好像對我這則新消息\n非常感興趣嘛～
+say	[Nelliorde]\nAlas, this information doesn't seem to be very valuable to someone such as yourself.	[奈利歐德]\n可惜，這消息對你這樣的人來說\n好像沒什麼價值。
+say	[Nelliorde]\nI'm so very sorry to have excited you, but only people that are strong enough to handle grueling work can benefit from this.	[奈利歐德]\n很抱歉讓你空歡喜一場，\n不過只有夠強、能應付艱苦工作的人\n才能從中得到好處。
+say	[Nelliorde]\nWhy don't you travel around and gain more experiences? I will let you know when you're ready, you know~	[奈利歐德]\n何不四處旅行，多累積一些經驗呢？\n等你準備好了，我會告訴你的～
+say	[Nelliorde]\nOoh...\nAnd you look\nlike you can handle\nthis kind of information.\nI'll share everything I know!	[奈利歐德]\n喔……\n你看起來應付得了這種消息。\n我就把知道的全都告訴你吧！
+say	[Nelliorde]\nOne day, an adventurer discovered a strange, mysterious object. Unable to figure out what it could do, he visited the Monster Organization.	[奈利歐德]\n有一天，一位冒險者發現了一個奇怪又神祕的東西。\n他搞不懂那是做什麼用的，\n就去拜訪了魔物研究組織。
+say	[Nelliorde]\nThere, it was entrusted to a scholar by the name of Mr. Kaili. He still hasn't uncovered the truth about that item and wishes for assistance in his investigation.	[奈利歐德]\n在那裡，東西被交給一位名叫凱利的學者。\n他到現在還沒查出那個東西的真相，\n希望有人能協助他調查。
+say	[Nelliorde]\nMr. Kaili suspects that the item might be part of an undiscovered ancient relic. Fortunately, he is also researching ancient relics as a project assigned by the royal court.	[奈利歐德]\n凱利先生懷疑那東西可能是\n某件尚未被發現的古代遺物的一部分。\n幸好他也正在研究古代遺物，\n那是王室指派給他的研究項目。
+say	[Nelliorde]\nSo what do you think? Isn't that interesting? Of course, you'd better speak to Mr. Kaili if you wish to learn more. If you'd like, I shall write you a letter or recommendation.	[奈利歐德]\n你覺得呢？很有意思吧？\n當然，想知道更多就去找凱利先生談談。\n你願意的話，我可以幫你寫一封推薦信。
+menu	Sure! Sounds good.	好啊！聽起來不錯。
+menu	Sorry, I am not that interested.	抱歉，我沒那麼有興趣。
+say	[Nelliorde]\nExcellent...!\nSo your name is...\n{*}?	[奈利歐德]\n太好了……！\n你的名字是……\n{*}，對吧？
+say	[Nelliorde]\nAlright, I shall contact him right away! Oh, and you can find the Monster Organization west of Juno's central plaza. It shouldn't be hard to find. Good luck!	[奈利歐德]\n好，我馬上就跟他聯絡！\n喔對了，魔物研究組織在朱諾中央廣場的西邊，\n應該不難找。祝你好運！
+say	[Nelliorde]\nAh, it's disappointing to hear that. I thought that you'd be perfect to help out Mr. Kaili. Oh well, talk to you later~	[奈利歐德]\n啊，真令人失望。\n我還以為你是幫助凱利先生的最佳人選呢。\n算了，下次再聊吧～
+say	[Nelliorde]\nBoring, you say?\nPerhaps, but not as\nboring as an adventurer\nthat passes up a chance\nfor an adventure, yes?	[奈利歐德]\n你說無聊？\n也許吧，但總不會比\n放過冒險機會的冒險者還無聊吧？
+say	[Nelliorde]\nOh my God...\nIf I had known\nbetter, I never\nwould have gone\ninside that place...	[奈利歐德]\n天啊……\n早知道的話，\n我絕對不會進去那個地方……
+say	[Nelliorde]\n^FF0000Who's there?!\nWho would dare to intrude\nupon my territory?^000000\nI was freaked out! Whoever owned that house must have been some\nkind of lunatic!	[奈利歐德]\n^FF0000是誰？！\n誰敢闖進我的地盤？^000000\n我嚇壞了！\n那棟房子的主人一定是個瘋子！
+say	[Nelliorde]\nAh...\nI'm so tired from talking so much. But if I happen to have another adventure, I shall share that tale with you.	[奈利歐德]\n啊……\n說了這麼多話，好累喔。\n如果我又有了新的冒險，\n再說給你聽吧。
+say	[Nelliorde]\nHello there!\nIsn't it such\na glorious day?\nYou know of me,\ndo you not?	[奈利歐德]\n你好啊！\n今天天氣真好，不是嗎？\n你認識我吧？
+say	Hahahaha, forgive my rudeness,\nbut I fail to remember your name, although your face does seem rather familiar.	哈哈哈，請原諒我的失禮，\n你的臉看起來很眼熟，\n但我想不起你的名字。
+say	Oh well well...\nHow could I ever\nforget the lovely\n{*}?	喔，哎呀呀……\n我怎麼可能忘記\n可愛的 {*} 呢？
+say	[Nelliorde]\nSo, aren't you curious about me? Feel free to ask me whatever you like! I'm the vagabond that will wander the earth till the end of his days, your friend who loves to sing under the moonlight~	[奈利歐德]\n怎麼樣，你對我不好奇嗎？想問什麼儘管問！\n我是會在大地上流浪到生命盡頭的浪人，\n也是愛在月光下唱歌的你的朋友～
+menu	What's new?	有什麼新鮮事？
+menu	Can you sing?	你會唱歌嗎？
+say	[Nelliorde]\nWhy, I am Nelliorde, the Bard.\nIn truth, my real name is Elliorde.	[奈利歐德]\n我啊，是吟遊詩人奈利歐德。\n其實我的本名是艾利歐德。
+say	[Nelliorde]\nHowever, while I was singing at a Tavern, as per usual, a man with long blonde hair angrily demanded that I change my name!	[奈利歐德]\n可是有一次我照常在酒館唱歌時，\n有個金色長髮的男人氣沖沖地要我改名！
+say	[Nelliorde]\nNever before have I seen such a flailing and a fuss over someone coincidentally sharing the same name!	[奈利歐德]\n只不過是碰巧同名，\n我從來沒看過有人為這種事鬧成那樣！
+say	[Nelliorde]\nAnd so, that little altercation\nwas settled with me being named Nelliorde.	[奈利歐德]\n就這樣，那場小爭執\n以我改名叫奈利歐德收場。
+say	[Nelliorde]\nI don't sound like a coward to you, do I? Do you believe I should have fought for the right to keep my original name?	[奈利歐德]\n你不會覺得我是膽小鬼吧？\n你認為我應該為了保住本名而戰嗎？
+say	[Nelliorde]\nIf so, you're wrong! I just don't believe that violence can solve anything, as the romantic Bard\nthat cherishes peace...	[奈利歐德]\n如果你這麼想，那就錯了！\n身為珍愛和平的浪漫吟遊詩人，\n我只是不相信暴力能解決任何事……
+say	^3355FFSeeing as it's not worth\nlistening to Nelliorde's lies, you decide to simply tune him out.^000000	^3355FF奈利歐德的謊話不值得聽，\n你決定乾脆左耳進右耳出。^000000
+say	^3355FF...\n......^000000	^3355FF……\n…………^000000
+say	^3355FF...\n......\n.........^000000	^3355FF……\n…………\n………………^000000
+say	[Nelliorde]\nAnd that's how I convinced wise\nand benevolent King Tristram III to build a paradise where married lovers could enjo--Hm? Are you even listening?!	[奈利歐德]\n就這樣，我說服了英明仁慈的特力斯坦三世國王，\n蓋了一座讓已婚戀人享受的樂園——\n嗯？你到底有沒有在聽啊？！
+say	[Nelliorde]\nYou wish to\nhear of some news?\nWhat kind of news do\nyou wish to know about?	[奈利歐德]\n你想聽消息嗎？\n想知道哪方面的消息呢？
+menu	About seaside areas.	海邊地區的消息。
+say	[Nelliorde]\nAnyways, I know one interesting bit of news about Prontera. But it's a secret. Shh! Are you... Single?	[奈利歐德]\n不過呢，我倒是知道一則普隆德拉的有趣消息。\n但這是祕密，噓！你……是單身嗎？
+say	[Nelliorde]\nIf so, go visit the tavern. I met a guy there who took me a nice place. Oh yes. He took me the place where singles are forbidden~!	[奈利歐德]\n如果是的話，就去酒館看看吧。\n我在那裡遇到一個男生，他帶我去了一個好地方。\n喔對，他帶我去的是單身者禁止進入的地方喔～！
+say	[Nelliorde]\nSeaside areas?\nThat's a funny question. I mean, there's Alberta and a few other places where you can see the sea.	[奈利歐德]\n海邊地區？\n這問題真有趣。\n我是說，艾爾貝塔和其他幾個地方都看得到海啊。
+say	[Nelliorde]\nKokomo Beach is a large\nexpanse of sand. The nearby water is filled with sea animals, so you can enjoy catching Shellfishes.	[奈利歐德]\n克克魔海邊是一大片沙灘。\n附近的海裡有很多海洋生物，\n可以享受抓貝殼魔靈的樂趣。
+say	[Nelliorde]\nHe was chewing on something and spat on the ground. The big buffoon managed to intimidate me into giving him all of my Zeny!	[奈利歐德]\n他嘴裡嚼著東西，還往地上一吐。\n那個大笨蛋竟然把我嚇得把所有 Zeny 都交給他！
+say	[Nelliorde]\nThe event agency in charge of expeditions into the Sunken Ship is still making tons of money. If you have nothing to do, why don't you hunt for monsters down there?	[奈利歐德]\n負責沉船探險的活動公司還是賺得很兇。\n要是你閒著沒事，何不去那裡打打魔物？
+say	[Nelliorde]\nOh yes!\nWhen is it not?\nThe desert is hot, has\nbeen hot and probably\nalways will be...!	[奈利歐德]\n喔，當然！\n什麼時候不熱過？\n沙漠以前熱、現在熱，\n大概永遠都會這麼熱……！
+say	[Nelliorde]\nI'm talking about the Assassin Guild. Supposedly, it's hidden behind a sandstorm in the Morocc	[奈利歐德]\n我說的是刺客公會。\n據說它就藏在夢羅克
+say	Desert! But you should know what I am talking about! So when are you gonna take me to the guild, eh?	沙漠的沙塵暴後面！\n不過你應該知道我在說什麼吧！\n那你什麼時候要帶我去公會呢，嗯？
+say	Desert! Have you ever been there before?	沙漠的沙塵暴後面！\n你以前去過那裡嗎？
+say	[Nelliorde]\nThe people there say that there is one major nuisance, a man known\nas the 'Mad Scientist.' He's antisocial and creates a lot of public disturbances with his experiments.	[奈利歐德]\n那裡的人說，有個大麻煩人物，\n人稱「瘋狂科學家」。\n他孤僻又不合群，\n做實驗時常常引起騷動。
+say	[Nelliorde]\nIt seems everyone in Juno hates\nhim with a passion. Even one of the Tool Shop owners begged a passing adventurer to stop this Mad Scientist's research!	[奈利歐德]\n朱諾的人好像都恨透他了。\n甚至有一位道具店老闆\n拜託路過的冒險者去阻止這位瘋狂科學家的研究！
+say	[Nelliorde]\nIt's said that a piece of Ymir's Heart generates enough power\nto keep the entire city aloft in the sky. Isn't that amazing?	[奈利歐德]\n據說是一塊伊美樂心臟碎片產生的力量，\n讓整座城市浮在天上。\n是不是很驚人？
+say	[Nelliorde]\nCan I sing, you ask?\nCertainly, and if I may say so, pleasureably. Which song would\nyou care to hear?	[奈利歐德]\n你問我會不會唱歌？\n當然會，而且容我說一句，唱得還挺動聽的。\n你想聽哪一首呢？
+say	[Nelliorde]\nPlease forgive me, but I cannot play a song for free. The world is harsh, and a frail Bard such as myself must have some means\nto survive~	[奈利歐德]\n請見諒，我沒辦法免費演奏。\n世道艱難，我這樣柔弱的吟遊詩人\n總得有些謀生之道嘛～
+say	[Nelliorde]\nYou must like robust\nand energetic music, eh?\nAs you wish~	[奈利歐德]\n你一定喜歡雄壯有活力的音樂吧？\n如你所願～
+say	[Nelliorde]\nExcellent choice!\nSomehow, the image of\nthe setting sun fits\nwell with Assassins.\nDon't you agree?	[奈利歐德]\n選得好！\n不知怎麼的，夕陽的景象\n跟刺客就是很搭。\n你不覺得嗎？
+say	[Studying Scholar]\nHmmm...\nThe highest quality Red Potion ever...	[埋首研究的學者]\n嗯……\n有史以來品質最好的紅色藥水……
+say	[Studying Scholar]\nIf only I could figure a way to balance the consistency of the ground Red Herbs mixed with the water. That part is most crucial...	[埋首研究的學者]\n要是能想辦法把磨碎的紅色藥草和水\n調到剛好的濃度就好了。\n那部分是最關鍵的……
+say	[Enrico Kaili]\nAh, {*},\nyou've returned.	[安立奎．凱利]\n啊，{*}，\n你回來了。
+say	[Enrico Kaili]\nLearning about Brisingamen was truly fascinating. But since we've hit a plateau for now, I've started a new research project.	[安立奎．凱利]\n研究女神頸鍊真的非常有意思。\n不過目前遇到瓶頸，\n所以我開始了新的研究計畫。
+say	[Enrico Kaili]\nHahahaha~\nI'm sorry, but I cannot tell you about it for now, since it's confidential. But once I get a chance, I'll ask you for help.	[安立奎．凱利]\n哈哈哈哈～\n抱歉，這是機密，現在還不能告訴你。\n不過等有機會，我會再請你幫忙的。
+say	[Enrico Kaili]\nAh, I see. So it's true that Berling sealed himself in the ripple where the goddess' tear\nfell into the waters.	[安立奎．凱利]\n啊，原來如此。\n所以貝林真的把自己封印在\n女神眼淚落入水中所泛起的漣漪裡了。
+say	[Enrico Kaili]\nOh! I'm so excited! I don't know what to do first! Should I report to His Majesty or publish my findings or...	[安立奎．凱利]\n喔！我好興奮！都不知道該先做什麼了！\n是該向陛下報告，還是發表研究成果，還是……
+menu	^333333*Ahem!*^000000 My reward!	^333333＊咳咳！＊^000000我的報酬呢！
+say	[Enrico Kaili]\nOh, right.\nThank you for all the trouble you have endured for my sake. You are truly one of the best researchers I've ever met.	[安立奎．凱利]\n喔，對喔。\n謝謝你為我吃了這麼多苦。\n你真的是我見過最優秀的研究者之一。
+say	[Enrico Kaili]\nThen as promised...\nI will give you something from my precious collection! Now, let me see what we have here...	[安立奎．凱利]\n那麼就照約定……\n我會從我珍貴的收藏裡送你一樣東西！\n來，讓我看看有什麼……
+say	[Enrico Kaili]\nPlease...\nTake this.	[安立奎．凱利]\n請……\n收下這個。
+say	[Enrico Kaili]\nPlease accept this as my way of thanking you for assisting in my\nresearch. If the opportunity arises, I would like to ask you for your help once again. Now please, take care.	[安立奎．凱利]\n請收下這份謝禮，\n感謝你協助我的研究。\n有機會的話，希望能再請你幫忙。\n那麼，請多保重。
+say	[Enrico Kaili]\nWhy are you still here?\nI asked you to go find Alfrik.\nAh~ I cannot wait...	[安立奎．凱利]\n你怎麼還在這裡？\n我不是請你去找阿爾弗里克嗎？\n啊～我等不及了……
+say	[Enrico Kaili]\nI guess it's true that\nthe four Dwarves have been\nawakened. Does this mean that Brisingamen can now be created?	[安立奎．凱利]\n看來四位矮人真的已經甦醒了。\n這是不是表示現在可以打造女神頸鍊了？
+say	[Enrico Kaili]\nIf such a thing is possible, what do we need in order to create it? Let's review the information you've gathered...	[安立奎．凱利]\n如果真的辦得到，那需要哪些東西呢？\n我們來整理一下你收集到的資訊……
+say	[Enrico Kaili]\nThere's Freya's Tear Drop Crystal, Freya's Jewel, the Never-Melting Snow Crystal found where Alfrik\nused to stay, the Drifting Air from the path where Dvalin slept. Hmm.	[安立奎．凱利]\n有菲依雅的淚滴結晶、菲力亞寶石、\n阿爾弗里克待過之處的永不融化的雪結晶，\n還有德瓦林沉睡之路上的空氣雕像。嗯。
+say	[Enrico Kaili]\nPerhaps we could find something from the pond of Freya's Gold Tears where Berling is sleeping,\nthough I am unsure.	[安立奎．凱利]\n也許能在貝林沉睡的\n菲依雅金色眼淚之池找到什麼，\n不過我不太確定。
+say	[Enrico Kaili]\nI also assume that the splendid Silver Ornament constructed by\nGher is also needed to create Brisingamen.	[安立奎．凱利]\n我也推測，要打造女神頸鍊，\n還需要格雷爾做的那件精美銀飾品。
+say	[Enrico Kaili]\nSo what\ndo you think?	[安立奎．凱利]\n你覺得呢？
+menu	I suppose you're right.	我想你說得沒錯。
+say	[{*}]\nI'm not sure...\nI mean, maybe\nAlfrik would\nprobably know, bu--	[{*}]\n我不太確定……\n我是說，阿爾弗里克\n大概會知道，不過——
+say	[Enrico Kaili]\nOf course!\nThat's a great idea! I'll wait here while you go and ask Alfrik. You're my only hope in completing this research!	[安立奎．凱利]\n對啊！\n真是好主意！\n你去問阿爾弗里克，我在這裡等。\n要完成這項研究，就只能靠你了！
+say	[{*}]\n(^333333I shouldn't have said anything...^000000)	[{*}]\n（^333333早知道就不該多嘴……^000000）
+say	[Enrico Kaili]\nWell, what are\nwaiting for? Please\ncome back as soon\nas possible.	[安立奎．凱利]\n你還在等什麼？\n請盡快回來。
+say	[{*}]\nI suppose\nyou're right.	[{*}]\n我想你說得沒錯。
+say	[{*}]\nStill, who knows what exactly is in the Pond of Freya's Golden Tears.	[{*}]\n不過，誰知道菲依雅金色眼淚之池裡\n到底有什麼呢。
+say	[Enrico Kaili]\nYes.\nAh! Right.\nHm, perhaps it would be\nbest to ask Alfrik first?	[安立奎．凱利]\n是啊。\n啊！對了。\n嗯，也許最好先去問問阿爾弗里克？
+say	[Enrico Kaili]\nHurry and seek him\nout! And I thank you\nin advance.	[安立奎．凱利]\n快去找他吧！\n先跟你道謝了。
+say	[Enrico Kaili]\nI guess he finally sang for you?\nBy the way, why didn't you speak to Grer the Dwarf? Oh right, the mine is heavily populated with monsters.	[安立奎．凱利]\n看來他終於唱歌給你聽了？\n話說，你怎麼沒去找矮人格雷爾談談？\n喔對，礦坑裡有一大堆魔物。
+say	[Enrico Kaili]\nI know it won't be easy,\nbut please seek him out\nand get more information.\nThank you in advance.	[安立奎．凱利]\n我知道不容易，\n但請去找他，打聽更多消息。\n先跟你道謝了。
+say	[Enrico Kaili]\nHm...?\nDid you forget the words to the song? Well, I didn't write them down either. Hahahaha! I guess there's only one thing you can do~	[安立奎．凱利]\n嗯……？\n你忘了歌詞嗎？\n嗯，我也沒寫下來。哈哈哈哈！\n看來你只剩一個辦法了～
+say	[Enrico Kaili]\nYou've got to go back to Berling and ask him for the lyrics again. Good luck, and don't forget to memorize them this time.	[安立奎．凱利]\n你得回去找貝林，再問他一次歌詞。\n祝你好運，這次別忘了把歌詞背起來。
+say	[Enrico Kaili]\nIt looks like you were able to answer that riddle. Good work!	[安立奎．凱利]\n看來你解開那個謎題了。做得好！
+say	[Enrico Kaili]\nThat strange, unearthly feeling of dampness... Ah, you've brought Freya's Tear Drops! That means Grer must have awakened on his own now.	[安立奎．凱利]\n這種奇異又不像人間的潮濕感……\n啊，你帶來了菲依雅的淚滴！\n這表示格雷爾現在應該已經自己甦醒了。
+say	[Enrico Kaili]\nI suppose your next course of action should be to enter the mine. I'm sorry for the trouble, but I grow more excited with each new thing we learn.	[安立奎．凱利]\n我想你下一步應該是進入礦坑。\n很抱歉給你添麻煩，\n不過每多知道一件新事，我就更興奮。
+say	[Enrico Kaili]\nIt's only with your help that I've been able to make such progress with my research. Anyway, I shall share my conclusions with you later.	[安立奎．凱利]\n多虧有你幫忙，我的研究才能有這麼大的進展。\n總之，之後我會把我的結論告訴你。
+say	[Enrico Kaili]\nSo are you heading for the mine now? Be careful around those monsters.	[安立奎．凱利]\n你現在要去礦坑了嗎？\n小心那些魔物。
+say	[Enrico Kaili]\nDvalin's riddle?\nHe must have been\ntalking about the\nendless war that\nFreya had to cause.	[安立奎．凱利]\n德瓦林的謎題？\n他說的一定是\n菲依雅不得不引發的\n那場永無止境的戰爭。
+say	[Enrico Kaili]\nThere were two kings that\neach had twenty knights. The kings and these knights fought and killed each other, and would be brought back to life the next morning by Freya until thousands of Valkyries filled Valhalla.	[安立奎．凱利]\n有兩位國王，各自擁有二十名騎士。\n國王與騎士們互相廝殺，\n隔天早上又被菲依雅復活，\n直到數千名巴基力充滿英靈殿為止。
+say	[Enrico Kaili]\nAll forty-two\nof them did this...\nEveryday. It's an old\nstory that everyone knows.	[安立奎．凱利]\n他們四十二人\n每天都這樣……\n這是大家都知道的古老故事。
+say	[Enrico Kaili]\nIn any case, it's about time that you investigated Berling. There's\na stream that begins northwest of Prontera and passes through a mine in Mount Mjolnir.	[安立奎．凱利]\n總之，你也該去調查貝林了。\n有一條溪流從普隆德拉西北方發源，\n流經妙勒尼山脈的礦坑。
+say	[Enrico Kaili]\nIt may be wise to\nstart your search there and investigate any streams and\npuddles that you can find.	[安立奎．凱利]\n從那裡開始找起，\n調查你能找到的所有溪流和水窪，\n應該是明智的做法。
+say	[Enrico Kaili]\nAre you sure?!\nThose items were\nintended to create\nFreya's necklace,\nBrisingamen?	[安立奎．凱利]\n你確定嗎？！\n那些東西是用來打造\n菲依雅的項鍊，\n也就是女神頸鍊的？
+say	[Enrico Kaili]\nIf the four Dwarves\nawaken, Brisingamen may\nappear before human eyes?\nFascinating. Just fascinating.	[安立奎．凱利]\n如果四位矮人甦醒，\n女神頸鍊就可能出現在人類眼前？\n太有意思了。真是太有意思了。
+say	[Enrico Kaili]\nLet's see....\nThe place where\nDvalin is sleeping?\nI assume it may be near\nthe place where the Monks\ntrain, but I am unsure.	[安立奎．凱利]\n我想想……\n德瓦林沉睡的地方？\n我推測可能在武道家修行的地方附近，\n但我不太確定。
+say	[Enrico Kaili]\nIn any case, it would\nto no harm to investigate\nany leads yes? The monastery,\nI believe, is to the east\nof Prontera.	[安立奎．凱利]\n總之，調查任何線索都沒有壞處，對吧？\n我記得修道院就在普隆德拉東邊。
+say	[Enrico Kaili]\nWhat...?\nYou actually\nmet Alfrik...?\nI can't believe\nthe legendary Alfrick\nis still alive...	[安立奎．凱利]\n什麼……？\n你真的見到阿爾弗里克了……？\n真不敢相信，\n傳說中的阿爾弗里克居然還活著……
+say	[Enrico Kaili]\nAlfrik is one of the four Dwarves who created Brisingamen, the world's most beautiful necklace, for the goddess Freya.	[安立奎．凱利]\n阿爾弗里克是為女神菲依雅\n打造世上最美項鍊「女神頸鍊」的\n四位矮人之一。
+say	[Enrico Kaili]\nNow I realize...\nWe've been gathering information related to an item containing the power of the gods!	[安立奎．凱利]\n我現在才明白……\n我們一直在收集的，\n是一件蘊含眾神力量的物品的資訊！
+say	[Enrico Kaili]\nLet's see...\nThere's another Dwarf, Dvalin.\nDid Alfrik tell you anything about where Dvalin may be sleeping? Hmm...	[安立奎．凱利]\n我想想……\n還有另一位矮人，德瓦林。\n阿爾弗里克有沒有告訴你德瓦林可能在哪裡沉睡？嗯……
+say	[Enrico Kaili]\nFor now, I suppose\nit would be best to\ninvestigate Lutie.	[安立奎．凱利]\n目前我想，\n最好先去調查薑餅城。
+say	[Enrico Kaili]\nSomewhere there, I'm\nsure you can find a remaining trace of the goddess Freya. If you were able to meet Valkyrie, I'm sure you'll be able to do this.	[安立奎．凱利]\n我相信你一定能在那裡某處\n找到女神菲依雅留下的痕跡。\n既然你能見到巴基力，一定也辦得到。
+say	[Enrico Kaili]\nI've been thinking...\nAbout those words\nValkyrie told you\nto remember...	[安立奎．凱利]\n我一直在想……\n巴基力要你記住的那些話……
+say	[Enrico Kaili]\n^4d4dffThe beauty of the stars\nWanes in comparison.\nWe lost our hearts\nTo that golden hair\nAnd those dazzling eyes.^000000	[安立奎．凱利]\n^4d4dff星辰之美\n也相形失色。\n我們失去了心，\n給那金色秀髮\n與耀眼的雙眸。^000000
+say	[Enrico Kaili]\nWhat could that mean?\nI'm beginning to doubt\nwhat I think I know...	[安立奎．凱利]\n那會是什麼意思呢？\n我開始懷疑自己以為知道的事了……
+say	[Enrico Kaili]\nI can tell you've\ngone through a lot...\nSo what did you hear\nfrom Hermite?	[安立奎．凱利]\n看得出來你經歷了不少……\n那麼，你從赫米特那裡聽到了什麼？
+say	^3355FFYou tell Enrico Kaili\nwhat you were told by Hermite,\nas well as your experiences\nwith Valkyrie.^000000	^3355FF你把赫米特告訴你的話，\n以及你和巴基力的經歷，\n都告訴了安立奎．凱利。^000000
+say	[Enrico Kaili]\nI can scarcely believe this!\nBut if what you say is true, it may be possible for humans to possess godly power.	[安立奎．凱利]\n真令人難以置信！\n不過如果你說的是真的，\n人類也許就能擁有神的力量。
+say	[Enrico Kaili]\nHm? There's a reaction coming\nfrom this thing that was sent from the royal court. Hm, come closer and take a look.	[安立奎．凱利]\n嗯？王室送來的這個東西起反應了。\n嗯，靠近一點看看。
+say	^3355FFEnrico opened a locked chest, revealing an incredibly clear, shimmering jewel.^000000	^3355FF安立奎打開一個上鎖的箱子，\n裡面是一顆清澈無比、閃閃發亮的寶石。^000000
+say	[Enrico Kaili]\nIsn't it amazing?\nIf what Valkyrie said is true, this jewel must be a crystal from Freya's teardrop.	[安立奎．凱利]\n很驚人吧？\n如果巴基力說的是真的，\n這顆寶石一定是菲依雅眼淚化成的結晶。
+say	[Enrico Kaili]\nI don't understand why all of this is happening so suddenly. For now, I'll have to think about the poem you heard from Valkyrie.	[安立奎．凱利]\n我不明白為什麼這一切來得這麼突然。\n現在我得好好想想你從巴基力那裡聽到的詩。
+say	[Enrico Kaili]\nA cold snowy path on\nwhich the goddess tread.\nA blue river the goddess crossed.\nA narrow path the goddess passed.\nFour Dwarves that the goddess met...	[安立奎．凱利]\n女神走過的寒冷雪徑，\n女神渡過的藍色河流，\n女神經過的狹窄小路，\n女神遇見的四位矮人……
+say	[Enrico Kaili]\nI'm sure the four Dwarves are the famous craftsmen I've studied, but I can't determine what the rest of the poem means.	[安立奎．凱利]\n我確定四位矮人就是我研究過的那些著名工匠，\n但詩的其他部分是什麼意思，我就無法斷定了。
+say	[Enrico Kaili]\nNow...\nI'll need your\nhelp once again!	[安立奎．凱利]\n那麼……\n我又需要你幫忙了！
+menu	Wah? It's not over?!	哇？還沒結束？！
+menu	What is it this time?	這次又是什麼事？
+say	[Enrico Kaili]\nHah...!\nOur work has just begun!\nNow, head over to Lutie\nand find some clues.	[安立奎．凱利]\n哈……！\n我們的工作才剛開始呢！\n現在去薑餅城找找線索吧。
+say	[Enrico Kaili]\nThe poem mentions a snowy path, and this jewel was found there, so Lutie is a pretty well educated guess as the location of our next clue.	[安立奎．凱利]\n詩裡提到雪徑，這顆寶石也是在那裡找到的，\n所以下一個線索在薑餅城，\n是相當合理的推測。
+say	[Enrico Kaili]\nI hope we'll be\nable to learn what\nthe goddess Freya has\nleft behind in Midgard...	[安立奎．凱利]\n希望我們能查出\n女神菲依雅在米德加德留下了什麼……
+say	[Enrico Kaili]\nHahahaha...!\nI like your attitute!\nOnce again, Nelliorde has\nproven to be an excellent\njudge of character.	[安立奎．凱利]\n哈哈哈哈……！\n我喜歡你的態度！\n奈利歐德果然又一次證明了\n他看人的眼光很準。
+say	[Enrico Kaili]\nThe poem mentions\na snowy path, and this jewel was found in Lutie. So Lutie would be a pretty good place to search for the next clue.	[安立奎．凱利]\n詩裡提到雪徑，這顆寶石又是在薑餅城找到的，\n所以薑餅城很適合去找下一個線索。
+say	[Enrico Kaili]\nHmm...?\nI see...\nI know the work\nI'm having you do might\nbe quite troublesome...	[安立奎．凱利]\n嗯……？\n原來如此……\n我知道我請你做的事\n可能很麻煩……
+say	[Enrico Kaili]\nBut rest assured,\nI will reward you\nonce our work is completed.\nGood help such as the kind\nyou provide is hard to find.	[安立奎．凱利]\n不過請放心，\n等工作完成，我一定會報答你。\n像你這樣的好幫手可不好找。
+say	[Enrico Kaili]\nSo have you\nmet Hermite? Hm?\nHe actually asked\nyou to do that?	[安立奎．凱利]\n那麼，你見到赫米特了嗎？嗯？\n他真的要你做那件事？
+say	[Enrico Kaili]\nFor now, it looks like you might have no alternative. It would probably be wise to do what he wants. Knowing Charles, it's probably won't be too bad.	[安立奎．凱利]\n看來你目前別無選擇。\n照他的意思去做，大概比較明智。\n以我對查爾斯的了解，應該不會太過分。
+say	[Enrico Kaili]\nHermite...?\nDo you need more\ninformation about him?\nLet's see...	[安立奎．凱利]\n赫米特……？\n你需要更多關於他的資訊嗎？\n我想想……
+say	[Enrico Kaili]\nOh, that's right!\nHe's a registered member of that Monster Research Organization. Why don't you ask the lady over there for more information on him?	[安立奎．凱利]\n喔，對了！\n他是魔物研究組織的登記成員。\n何不去問問那邊那位小姐，打聽他的事呢？
+say	[Enrico Kaili]\nIf she'll let you look at her records, you can probably find out where he lives. Now why don't you talk to that lady towards the left part of this room?	[安立奎．凱利]\n如果她肯讓你看紀錄，\n應該就能查到他住在哪裡。\n去跟這房間左邊那位小姐談談吧？
+say	[Enrico Kaili]\nSo, have you\nconsidered my proposal?\nWork for me, and I shall\nsurely repay you.	[安立奎．凱利]\n那麼，你考慮過我的提議了嗎？\n為我工作，我一定會報答你。
+menu	Sure, why not.	好啊，有何不可。
+say	[Enrico Kaili]\nWhat...?!\nThen why bother\nto speak to me?\nIf you just intend to\nbother me, then please\nleave right away.	[安立奎．凱利]\n什麼……？！\n那你幹嘛來找我說話？\n如果只是想來煩我，\n請馬上離開。
+say	[Enrico Kaili]\nReally?\nIf you could help me, that would be great! Before we start, would you take a look at this?	[安立奎．凱利]\n真的嗎？\n你願意幫忙就太好了！\n開始之前，可以先看看這個嗎？
+say	^3355FFEnrico Kaili showed you a small white crystallization inside a box. It looked very fragile, but emanated an intensely\ncold aura.^000000	^3355FF安立奎．凱利給你看箱子裡一小塊白色結晶。\n它看起來非常脆弱，\n卻散發出一股強烈的寒氣。^000000
+say	[Enrico Kaili]\nI call this the Snow Crystal.\nIt looks just like a snowflake, doesn't it? Strangely enough,\nit's never melted.	[安立奎．凱利]\n我稱它為雪的結晶。\n看起來就像雪花一樣，對吧？\n奇怪的是，它從來沒有融化過。
+say	[Enrico Kaili]\nA few years ago,\na young adventurer\ngave this to me. I need to find this person so that I can find out exactly what this is, as well as where it came from.	[安立奎．凱利]\n幾年前，一位年輕的冒險者把這個交給我。\n我得找到這個人，\n才能查清楚這到底是什麼、又是從哪裡來的。
+say	[Enrico Kaili]\nNow, the person\nwho brought this to\nme is, let's see, ah...\nHermite Charles.	[安立奎．凱利]\n那麼，把這個帶來給我的人是，\n我想想，啊……\n赫米特．查爾斯。
+say	[Enrico Kaili]\nWhen you find him,\nplease give him this letter.	[安立奎．凱利]\n找到他之後，\n請把這封信交給他。
+say	^3355FFEnrico gave you a small\nletter addressed to Hermite\nCharles that is sealed with\nred wax.^000000	^3355FF安立奎給了你一封小小的信，\n收件人是赫米特．查爾斯，\n用紅色封蠟封著。^000000
+say	[Enrico Kaili]\nAh, you've arrived!\n{*}, right?\nYes, I was told by Nelliorde that you'd come. He always manages\nto find me good, reliable help.	[安立奎．凱利]\n啊，你來了！\n是 {*} 對吧？\n是的，奈利歐德跟我說過你會來。\n他總是能幫我找到可靠的好幫手。
+say	[Enrico Kaili]\nAs Nelliorde probably mentioned,\nI need some help in completing my research. Since you adventurers are always traveling, I was hoping you'd help me find someone.	[安立奎．凱利]\n奈利歐德大概也提過，\n我需要有人幫忙完成研究。\n你們冒險者總是四處旅行，\n所以我希望你能幫我找一個人。
+menu	I'm no good at finding people.	我不擅長找人。
+menu	I can do that!	這我辦得到！
+say	[Enrico Kaili]\nOh... Really?\nI was really hoping that you'd be able to help me. But I understand if it's not within your capacity.	[安立奎．凱利]\n喔……真的嗎？\n我真的很希望你能幫我。\n不過如果你力有未逮，我也能理解。
+say	[Enrico Kaili]\nI suppose I can try to find another adventurer to help me. But if you change your mind later, please do not hesitate to lend me your assistance.	[安立奎．凱利]\n我想我可以試著找別的冒險者幫忙。\n不過如果你之後改變主意，\n請別客氣，儘管來幫我。
+say	[Enrico Kaili]\nI'm not exactly sure why you've come to me, but I apologize for the fact that I'm unable to help you.	[安立奎．凱利]\n我不太清楚你為什麼來找我，\n不過很抱歉，我幫不上你的忙。
+say	[Enrico Kaili]\nRight now, I'm far\ntoo busy trying to\ncomplete my research.\nPlease leave me alone\nto do my work.	[安立奎．凱利]\n我現在忙著完成研究，\n實在太忙了。\n請讓我專心工作。
+say	[Studying Scholar]\nDo you know how\nto make Red Potions?\nYou grind a lot of Red Herbs and carefully shake the liquid until you achieve the desire consistency.	[埋首研究的學者]\n你知道紅色藥水怎麼做嗎？\n把大量紅色藥草磨碎，\n再小心搖晃液體，直到調出想要的濃度。
+say	[Studying Scholar]\nIf I could find a way\nto produce them much faster,\nI'd become rich in no time...	[埋首研究的學者]\n要是能找到更快做出來的方法，\n我馬上就能發財了……
+say	[Praying Man]\nLet everyone live a life\nof happiness. Let there be\npeace in the world...	[祈禱的男子]\n願每個人都過著幸福的生活，\n願世界和平……
+say	[Praying Man]\nMay I hit it rich with this\nOld Blue Box that I spend this\nmonth's paycheck on...	[祈禱的男子]\n希望我花掉這個月薪水買的神秘箱子\n能讓我大賺一筆……
+say	[Praying Man]\nNow is the time to reflect upon the past to prepare for the future.	[祈禱的男子]\n現在正是反省過去、為未來做準備的時候。
+say	[Praying Man]\nIt is in stillness that we find the wisdom to know which steps we must take to move forward. Let's pray.	[祈禱的男子]\n唯有在寧靜之中，\n我們才能找到智慧，\n知道該如何向前邁進。來祈禱吧。
+say	^3355FFHermite Charles continues to fervently pray. His eyes are closed and his hands are clasped to his chest. There seems to be an air of faint sadness about him.^000000	^3355FF赫米特．查爾斯仍在虔誠地祈禱。\n他閉著雙眼，雙手緊握在胸前，\n身上似乎帶著一股淡淡的哀傷。^000000
+say	[Hermite Charles]\nWhat did you just say?\nDid she really become an\nEinherjar? That's the greatest honor for any warrior...	[赫米特．查爾斯]\n你剛剛說什麼？\n她真的成了英靈戰士？\n那可是每個戰士最高的榮耀……
+say	[Hermite Charles]\nShe must\nbe so happy.\nI guess in the end,\nI never really had\nany place in her heart.\nLowen...	[赫米特．查爾斯]\n她一定很幸福吧。\n說到底，\n她心裡從來就沒有我的位置。\n羅溫……
+say	[Hermite Charles]\nBut I know one thing\nfor sure. She should have blamed me for what happened. Why did she take everything upon herself?	[赫米特．查爾斯]\n但我很確定一件事。\n發生那件事，她應該怪我才對。\n為什麼她要一個人扛下所有的事？
+say	[Hermite Charles]\nI guess she just saw me as a little brother. She obviously didn't take me very seriously.	[赫米特．查爾斯]\n我想她只把我當成弟弟吧。\n她顯然沒把我當一回事。
+say	[Hermite Charles]\nHaha... Hahaha...\nNow I feel better!\nSo, what did you say?	[赫米特．查爾斯]\n哈哈……哈哈哈……\n現在我舒坦多了！\n那麼，你剛剛說什麼？
+say	[Hermite Charles]\nYes, right.\nPlease tell Enrico this.\nThe object he's interested in was given by His Majesty to a guild that possessed a castle.	[赫米特．查爾斯]\n對，沒錯。\n請轉告安立奎：\n他感興趣的那件東西，\n是國王陛下賜給一個擁有城堡的公會的。
+say	[Hermite Charles]\nIt can never be made through just human technology. But I guess that His Majesty will let scholars study it and let men possess it if they prove capable.	[赫米特．查爾斯]\n那東西光靠人類的技術絕對造不出來。\n不過我想，陛下會讓學者研究它，\n如果有人證明自己有能力，也會讓人擁有它。
+say	[Hermite Charles]\nI wasn't powerful enough to\nearn it. Frankly, I stole it. But soon I began to fear its presense and my heart would pound with trepidation when I saw it.	[赫米特．查爾斯]\n我沒有足夠的實力得到它。\n老實說，是我偷來的。\n但沒多久我就開始害怕它的存在，\n每次看到它都心驚膽跳。
+say	[Hermite Charles]\nOne day, I think it actually possessed me and I ended up\ngoing on a journey. I'm not really sure exactly where though...	[赫米特．查爾斯]\n有一天，我想我是真的被它附身了，\n結果踏上了一趟旅程。\n不過我也不太確定到底去了哪裡……
+say	[Hermite Charles]\nAll I remember was that I was in Lutie, the town of snow. I went over a bridge to a hill to the West...	[赫米特．查爾斯]\n我只記得自己在雪之城薑餅城，\n過了一座橋，往西邊的山丘走去……
+say	[Hermite Charles]\nBut once I arrived there, I was seized with this feeling of terror I can't explain.	[赫米特．查爾斯]\n可是一到那裡，\n我就被一股說不出來的恐懼籠罩。
+say	[Hermite Charles]\nI ended up running away.\nThat's why I gave it to Mr. Enrico. You can laugh at me for being a coward if you want.	[赫米特．查爾斯]\n最後我逃走了。\n所以我才把它交給安立奎先生。\n你想笑我是膽小鬼也沒關係。
+say	[Hermite Charles]\nYou know everything now.\nPlease leave me alone.\n^333333*Sigh...*^000000	[赫米特．查爾斯]\n你現在全都知道了。\n請讓我一個人靜一靜。\n^333333＊唉……＊^000000
+say	[Hermite Charles]\nI'll be waiting.\nFor some reason, I believe you'll be able to find some sort of clue about what happened these past\ntwo years one of these days.	[赫米特．查爾斯]\n我會等著。\n不知為什麼，我相信總有一天，\n你能找到這兩年來發生了什麼事的線索。
+say	[Hermite Charles]\nLohen Phelicia?\nThe person I asked you to find is Lowen, not Lohen. Lowen Ellenen.	[赫米特．查爾斯]\n羅恩．菲莉希亞？\n我要你找的是羅溫，不是羅恩。\n羅溫．愛麗尼。
+say	[Hermite Charles]\nI'm sorry\nfor the trouble,\nbut I think you\nbetter try again.	[赫米特．查爾斯]\n抱歉給你添麻煩，\n不過我想你最好再找一次。
+say	[Hermite Charles]\nYes...\nLowen is no\nlonger with us.	[赫米特．查爾斯]\n是的……\n羅溫已經不在人世了。
+say	[Hermite Charles]\nI've heard different rumors, but she definitely passed away. I was even at her funeral.	[赫米特．查爾斯]\n我聽過各種傳聞，但她確實已經過世了。\n我甚至參加了她的葬禮。
+say	[Hermite Charles]\nThe last time I saw her alive\nwas in Geffen. Two years after that, I saw her buried in her grave. Didn't I tell you this?	[赫米特．查爾斯]\n我最後一次見到活著的她，是在吉芬。\n兩年後，我看著她被葬進墳墓。\n我沒跟你說過嗎？
+say	[Hermite Charles]\nI wanted you to find out what happened in those two years before she died. I wanted to know what led to her death.	[赫米特．查爾斯]\n我想要你查出她死前那兩年發生了什麼事。\n我想知道是什麼導致了她的死。
+say	[Hermite Charles]\nWhat the hell\nkilled her?!\nDon't you understand\nthe way I feel?	[赫米特．查爾斯]\n到底是什麼害死了她？！\n你難道不懂我的心情嗎？
+say	[Hermite Charles]\nLowen was a Crusader, a knight in the service of holiness preparing for the Holy War.	[赫米特．查爾斯]\n羅溫是一名十字軍，\n是為聖戰做準備、侍奉神聖的騎士。
+say	[Hermite Charles]\nI always expected her to\nbecome a Knight in the Prontera Chivalry, but suddenly she changed her mind and became a Crusader.\nI saw her for the last time in Geffen.	[赫米特．查爾斯]\n我一直以為她會成為普隆德拉騎士團的騎士，\n她卻突然改變心意，成了十字軍。\n我最後一次見到她是在吉芬。
+say	[Hermite Charles]\nI beg you...\nPlease learn\nanything you can\nabout what happened\nto Lowen.	[赫米特．查爾斯]\n我求求你……\n請查出羅溫到底發生了什麼事，\n什麼都好。
+say	[Hermite Charles]\nYou're still here.\nDoes that mean you\nwant to hear my\nstory after all?	[赫米特．查爾斯]\n你還在啊。\n這表示你還是想聽我的故事嗎？
+menu	Yes, I would like to.	是的，我想聽。
+say	[Hermite Charles]\nThank you...\nPerhaps you're doing this\nmerely out of consideration,\nbut I still appreciate your kindness. The story I will\ntell you is very old.	[赫米特．查爾斯]\n謝謝……\n也許你只是出於體貼，\n但我還是很感激你的好意。\n我要說的是一個很久以前的故事。
+say	[Hermite Charles]\nLong ago, there was a little boy who never knew his parents. Just\nto survive, he became a Thief and eventually joined the Rogue Guild.	[赫米特．查爾斯]\n很久以前，有個從來不認識父母的小男孩。\n為了活下去，他成了盜賊，\n後來加入了流氓公會。
+say	[Hermite Charles]\nWithout any goals or dreams, his life was pretty aimless. He pretty much only lived so that he could see tomorrow.	[赫米特．查爾斯]\n他沒有目標也沒有夢想，\n日子過得渾渾噩噩，\n活著幾乎只是為了看見明天。
+say	[Hermite Charles]\nHowever, the little boy met someone who was full of hope and kindess. He admired her and she became his reason for living.	[赫米特．查爾斯]\n但是，小男孩遇見了一個\n充滿希望又溫柔的人。\n他仰慕她，她成了他活下去的理由。
+say	[Hermite Charles]\nShe will never know that the little boy loved her more than anything else. Unlike the boy, her dream was devote her life to God.	[赫米特．查爾斯]\n她永遠不會知道，小男孩愛她勝過一切。\n和男孩不同，她的夢想是把一生奉獻給神。
+say	[Hermite Charles]\nAlthough he never understood that, he knew that he would be happy to just be near her, watching from a distance.	[赫米特．查爾斯]\n雖然他始終不懂這一點，\n但他知道，只要能待在她身邊，\n遠遠看著她，就很幸福了。
+say	[Hermite Charles]\nBut one day, because of one fatal mistake, he lost her and she never came back.	[赫米特．查爾斯]\n可是有一天，因為一個致命的錯誤，\n他失去了她，她再也沒有回來。
+say	[Hermite Charles]\nEver since, that boy has been coming to the Sanctuary everyday\nto pray for her safety, even into adulthood.	[赫米特．查爾斯]\n從那之後，那個男孩每天都到聖所\n為她的平安祈禱，直到長大成人。
+say	[Hermite Charles]\n...\n^333333*Sob*^000000\nPlease find\nher for me.\nFind Lowen.	[赫米特．查爾斯]\n……\n^333333＊啜泣＊^000000\n請幫我找到她。\n找到羅溫。
+say	[Hermite Charles]\nI know that Enrico has sent you. I'm guessing he needs something from me. Am I wrong?	[赫米特．查爾斯]\n我知道是安立奎派你來的。\n我猜他需要我的什麼東西。\n我說錯了嗎？
+say	[Hermite Charles]\nI'll do whatever you want if you do what I want you to do. It's simple: find out anything you can about Lowen.	[赫米特．查爾斯]\n只要你照我的意思做，\n你要什麼我都答應。\n很簡單：查出任何關於羅溫的事。
+say	[Hermite Charles]\nIt's doesn't matter how insignificant the clues may be, anything will do. I want to know everything related to her!	[赫米特．查爾斯]\n不管線索多微不足道都沒關係，什麼都好。\n我想知道和她有關的一切！
+menu	Uhhhhh...	呃呃呃……
+menu	When was the last time you saw her?	你最後一次見到她是什麼時候？
+say	[Hermite Charles]\nPlease consider my\nproposal. If you can\nfind Lowen for me, I'll\ngive you what you want.	[赫米特．查爾斯]\n請考慮我的提議。\n只要你能幫我找到羅溫，\n我就給你想要的東西。
+say	[Hermite Charles]\nPlease, I beg you.\nYou are a strong and well-experienced adventurer. Isn't this a simple thing for you to do?	[赫米特．查爾斯]\n拜託你了。\n你是個強大又經驗豐富的冒險者，\n這對你來說不是很簡單的事嗎？
+say	[Hermite Charles]\nIf you've ever dearly loved someone, then you'd know how desperate I am. Please find Lowen for me. Please...	[赫米特．查爾斯]\n如果你曾深愛過一個人，\n就會懂我有多絕望。\n請幫我找到羅溫。拜託……
+menu	...Alright.	……好吧。
+menu	I'm sorry, I don't think I can do it.	抱歉，我想我辦不到。
+say	[{*}]\nAlright.\nI'll try my best to find her. Would you tell me more about Lowen?	[{*}]\n好吧。\n我會盡力找到她。\n可以再多告訴我一些羅溫的事嗎？
+say	[Hermite Charles]\nShe is a Crusader.\nThe last time I saw her was\ndeep inside Geffen Dungeon.	[赫米特．查爾斯]\n她是一名十字軍。\n我最後一次見到她，是在吉芬地下密穴的深處。
+say	[Hermite Charles]\nLong ago, some Crusaders entered the Geffen Dungeon on a monster subjugation expedition.	[赫米特．查爾斯]\n很久以前，有一群十字軍\n為了討伐魔物，進入了吉芬地下密穴。
+say	[Hermite Charles]\nPlease find\nanything that\nyou can. I beg\nof you...	[赫米特．查爾斯]\n請盡可能找到任何線索。\n我求求你……
+say	[Hermite Charles]\n^333333*Sigh*^000000\nI understand.\nBut if you don't help me, then Kaili won't get the help he needs...	[赫米特．查爾斯]\n^333333＊唉＊^000000\n我明白了。\n不過你不幫我的話，\n凱利也得不到他需要的幫助……
+say	[Hermite Charles]\nYou don't understand!\nIf I weren't this much of a coward, I would already have gone out to find out what I could for myself.	[赫米特．查爾斯]\n你不懂！\n要不是我這麼膽小，\n我早就自己去查了。
+say	[Hermite Charles]\nI'm not afraid of monsters or dying. It's the fact that she might hate me now. That's what I fear: Lowen's reproach.	[赫米特．查爾斯]\n我不怕魔物，也不怕死。\n我怕的是她現在可能恨我。\n我害怕的是羅溫的責備。
+say	[Hermite Charles]\nAll I can do for her is just earnestly pray. I had no idea it'd be so horrible not to be able to see her anymore...	[赫米特．查爾斯]\n我能為她做的，只有誠心祈禱。\n我沒想到再也見不到她，竟是這麼痛苦……
+say	[Hermite Charles]\nThe last time\nI saw her was deep\ninside the Geffen Dungeon.	[赫米特．查爾斯]\n我最後一次見到她，\n是在吉芬地下密穴的深處。
+say	[Hermite Charles]\nAlthough it was created by humans, that dungeon is now cursed and inhabited with horrific monsters.	[赫米特．查爾斯]\n那座地下密穴雖然是人類建造的，\n現在卻受到詛咒，住滿了可怕的魔物。
+say	[Hermite Charles]\nI'm guessing the Crusaders saw that it was necessary to exterminate the monsters there to keep it from getting even worse.	[赫米特．查爾斯]\n我猜十字軍認為有必要消滅那裡的魔物，\n免得情況變得更糟。
+say	[Hermite Charles]\nLowen accompanied\na group of other Crusaders\nfor the good of the people,\nbut I haven't heard anything\nabout her since...	[赫米特．查爾斯]\n為了百姓，羅溫和其他十字軍同行，\n但從那之後，我就再也沒聽到她的消息……
+say	[Hermite Charles]\nThat was the last time...\nPlease find out anything\nyou can. I beg you...	[赫米特．查爾斯]\n那是最後一次……\n請盡可能查出任何事。\n我求求你……
+say	[Hermite Charles]\nI misunderstood you.\nI should have realized that people never really listen unless it's of some benefit to them.	[赫米特．查爾斯]\n是我誤會你了。\n我早該明白，人只會聽對自己有好處的事。
+say	[Hermite Charles]\nI won't waste any more of\nyour time. I'll accept Kaili's letter and wait until I find someone who'll listen to\nmy story and help me.	[赫米特．查爾斯]\n我不會再浪費你的時間了。\n我收下凱利的信，\n等到有人願意聽我的故事、幫助我為止。
+say	[Hermite Charles]\n...\n^333333*Sob...*^000000\nI'm sorry.\nI'm so sorry, Lowen.\nIt was all my fault...	[赫米特．查爾斯]\n……\n^333333＊啜泣……＊^000000\n對不起。\n對不起，羅溫。\n全都是我的錯……
+say	[Hermite Charles]\nWhat do you\nwant from me?\nWere you sent by\nthe Rogue Guild?	[赫米特．查爾斯]\n你找我做什麼？\n是流氓公會派你來的嗎？
+say	[Hermite Charles]\nTell them\nI quit already.\nLeave me alone!	[赫米特．查爾斯]\n告訴他們，我已經不幹了。\n別來煩我！
+menu	Give him Kaili's Letter.	把凱利的信交給他。
+say	^3355FFYou're not sure why he's so upset, but it doesn't seem to be the best time to try to speak with him. Perhaps later would be better...^000000	^3355FF你不清楚他為什麼這麼激動，\n不過現在似乎不是跟他說話的好時機。\n也許晚點再來比較好……^000000
+say	[Hermite Charles]\nHuh...\nEnrico Kaili.\nYeah, I remember\nhim. So what..?	[赫米特．查爾斯]\n哈……\n安立奎．凱利。\n嗯，我記得他。\n那又怎樣……？
+say	^3355FFHermite nonchalantly\ntosses the letter back to you.^000000	^3355FF赫米特滿不在乎地\n把信丟回給你。^000000
+say	[Hermite Charles]\n...\n^333333*Sigh...*^000000	[赫米特．查爾斯]\n……\n^333333＊唉……＊^000000
+say	[Hermite Charles]\nYou...\nWould you like to\nlisten to my story?	[赫米特．查爾斯]\n你……\n願意聽聽我的故事嗎？
+menu	I'm busy, actually.	其實我很忙。
+say	[Sad-looking Man]\n...\n^333333*Sob...*^000000\nI am so\nsorry, Lowen.\nIt's all fault...	[神情哀傷的男子]\n……\n^333333＊啜泣……＊^000000\n對不起，\n羅溫。\n全都是我的錯……
+say	[{*}]\nExcuse me.\nI am looking\nfor someone named...\nHermite?	[{*}]\n不好意思，\n我在找一個叫……\n赫米特的人？
+say	[Hermite Charles]\nHm...?\nHermite? That's me.\nBut if you don't mind,\nI want to be alone...	[赫米特．查爾斯]\n嗯……？\n赫米特？就是我。\n不過如果你不介意，\n我想一個人靜一靜……
+say	[Sad-looking Man]\n...\n^333333*Sob...*\nLowen...\nI'm so sorry.\nIt's all my fault.\nPlease be okay...	[神情哀傷的男子]\n……\n^333333＊啜泣……＊\n羅溫……\n對不起。\n全都是我的錯。\n求求妳平安無事……
+say	[Librarian]\nWhat are you doing here?\nDon't touch anything!	[圖書館員]\n你在這裡做什麼？\n什麼都別碰！
+say	[Librarian]\nZzzzz...\n...Zzzzz...\n......Zzzzzz...	[圖書館員]\n呼呼……\n……呼呼……\n…………呼呼呼……
+say	^3355FFThis librarian seems to be deeply asleep. It'd be smarter not to wake him if you want to check the Crusader Personnel Records.^000000	^3355FF這位圖書館員似乎睡得很熟。\n想查閱十字軍人事紀錄的話，\n最好別吵醒他。^000000
+say	[Librarian]\nAll confidential personnel records are kept here in the royal library. However, you need authorization\nfor full access.	[圖書館員]\n所有機密人事紀錄都保管在這座皇家圖書館裡。\n不過要完整查閱，必須經過授權。
+say	[Librarian]\nDid you say that you\nneed to find a person?\nPlease give me that\nperson's name, as well\nas your relationship.	[圖書館員]\n你說你要找人？\n請告訴我那個人的名字，\n以及你和對方的關係。
+menu	Lowen, Sibling	羅溫，手足
+menu	Lowen, Spouse	羅溫，配偶
+menu	Lowen, Enemy	羅溫，仇人
+menu	Lowen, a Friend	羅溫，朋友
+say	[Librarian]\nHow dare you\nlie to the royal\nlibrarian!	[圖書館員]\n竟敢對皇家圖書館員說謊！
+say	[Librarian]\nIt says here\nin the records\nthat Lowen did not\nhave any male siblings!	[圖書館員]\n紀錄上寫著，\n羅溫沒有任何兄弟！
+say	[Librarian]\n^333333(Crap...!\nI just disclosed\n^666666classified^000000 ^333333info!)^000000	[圖書館員]\n^333333（糟了……！\n我剛剛洩漏了\n^666666機密^000000 ^333333資訊！）^000000
+say	[Librarian]\nThe Royal Library won't\ntolerate identity fraud!\nPlease leave!	[圖書館員]\n皇家圖書館不容許冒用身分！\n請離開！
+say	[Librarian]\nYou're related to Miss Lowen? How have you not received any news about her before?	[圖書館員]\n你是羅溫小姐的親人？\n怎麼以前都沒收到過她的消息呢？
+say	[Librarian]\nI see...\nSeparated at birth,\nthat's truly tragic.\nOkay, let me check.	[圖書館員]\n原來如此……\n一出生就分開了，真是太可憐了。\n好，我查查看。
+say	[Librarian]\nI feel terrible telling you this, but it's too late to find Lowen Ellenen, according to the records.	[圖書館員]\n很遺憾要告訴你這件事，\n根據紀錄，要找羅溫．愛麗尼已經太遲了。
+say	[Librarian]\nDuring the monster subjugation mission in Geffen dungeon she reportedly disappeared and... was later pronounced dead.	[圖書館員]\n據報她在吉芬地下密穴的魔物討伐任務中失蹤……\n之後被宣告死亡。
+say	[Librarian]\nI'm sorry, but\nthat's all I know.\nThank you...	[圖書館員]\n很抱歉，我知道的就這些。\n謝謝……
+say	[Librarian]\nSpouse...?\nWell, I guess you look like a husband. Heh, I've got a girlfriend myself. Well, at least I think so. Anyway...	[圖書館員]\n配偶……？\n嗯，你看起來確實像個丈夫。\n嘿，我自己也有女朋友喔。\n至少我是這麼認為啦。總之……
+say	[Librarian]\nLowen Ellenen\nthe Crusader, right?\nI'm so... sorry.\nYou might want\nto have a seat.	[圖書館員]\n十字軍羅溫．愛麗尼，對吧？\n真是……很遺憾。\n你最好先坐下來。
+say	[Librarian]\nDuring the monster\nsubjugation in Geffen\nDungeon, she reportedly\ndisappeared. And later,\nshe was pronounced dead.	[圖書館員]\n據報她在吉芬地下密穴的\n魔物討伐中失蹤，\n之後被宣告死亡。
+say	[Librarian]\nThat's all the\ninformation I have,\nsir. I'm truly sorry\nfor your loss.	[圖書館員]\n先生，我手上的資訊就這些。\n請節哀順變。
+say	[Librarian]\nHmmm...?\nSpouse?\nOr ^333333*Ahem*^000000\ncohabitational partners?	[圖書館員]\n嗯……？\n配偶？\n還是說^333333＊咳咳＊^000000\n同居伴侶？
+say	^3355FFThe librarian\nnow seems awfully\ndistracted, as if\nhe were lost in\nvivid daydream...^000000	^3355FF圖書館員現在看起來心不在焉，\n好像沉浸在生動的白日夢裡……^000000
+say	[{*}]\nI'm looking\nfor Ellenen.\nLowen Ellenen.\nMy sworn arch-enemy.	[{*}]\n我在找愛麗尼。\n羅溫．愛麗尼。\n我的宿敵。
+say	[Librarian]\nArch-enemy...?\nUm, uh ^666666*Ahem!*^000000\nAll I can tell you is that there was a Crusader by that name.	[圖書館員]\n宿敵……？\n嗯，呃^666666＊咳咳！＊^000000\n我只能告訴你，\n確實有一位叫這個名字的十字軍。
+say	[Librarian]\nI'm sorry, but\nI can't tell you\nmore than that.	[圖書館員]\n很抱歉，\n我不能再透露更多了。
+say	[Librarian]\n^333333*Cough*^000000\n^666666Nutcase!^000000	[圖書館員]\n^333333＊咳＊^000000\n^666666神經病！^000000
+say	[Librarian]\nA friend...?\nWell, we have a\nrecord of someone\nnamed Lohen Phelica.	[圖書館員]\n朋友……？\n嗯，我們有一位叫\n羅恩．菲莉希亞的人的紀錄。
+say	[Librarian]\nHe retired from the service a few years ago. I'd like to give you his address, but we don't have any of that information.	[圖書館員]\n他幾年前就退役了。\n我很想把他的地址給你，\n但我們沒有那方面的資料。
+say	[Librarian]\nNow, may\nI excuse myself?\nThank you!	[圖書館員]\n那麼，我可以先失陪了嗎？\n謝謝！
+say	[Woman]\nHm?\nWhat brings\nyou here? It's\nkind of strange\nto come just to\ntake a walk.	[女子]\n嗯？\n你來這裡做什麼？\n只是來散步的話，\n有點奇怪呢。
+say	[Rosa Ellenen]\nAre you the one\nwho visited me before?\nAh, of course.	[羅紗．愛麗尼]\n你是之前來找過我的人嗎？\n啊，當然是了。
+say	[Rosa Ellenen]\nI'm not sure how\nto tell you this, but...\nThis is Lowen's grave.\nAnd thank you.	[羅紗．愛麗尼]\n我不知道該怎麼跟你說……\n這是羅溫的墳墓。\n還有，謝謝你。
+say	[Rosa Ellenen]\nWhat are you\ntalking about?\nA message from Lowen?	[羅紗．愛麗尼]\n你在說什麼？\n羅溫捎來的訊息？
+say	[Rosa Ellenen]\nWhat?!\nWhy hasn't she\ngone to heaven yet?	[羅紗．愛麗尼]\n什麼？！\n她為什麼還沒去天堂？
+say	[Rosa Ellenen]\nI hope you remember\neverything I'm going\nto tell you. She should\ngo to heaven right now!\nI still don't understand...	[羅紗．愛麗尼]\n希望你把我接下來說的話全部記住。\n她應該馬上去天堂才對！\n我還是不明白……
+say	[Rosa Ellenen]\nAnd please tell that praying fool that he shouldn't waste his time blaming himself. ^333333*Sigh*^000000 I still don't know why she chose to\nspeak to you.	[羅紗．愛麗尼]\n還有，請告訴那個只會祈禱的傻瓜，\n別再浪費時間責怪自己了。\n^333333＊唉＊^000000\n我還是不懂她為什麼選擇跟你說話。
+say	[Rosa Ellenen]\nLet me tell you something. Lowen was a fencing prodigy. However, she always had trouble enduring the rigorous training and bearing the weight of the armor...	[羅紗．愛麗尼]\n我跟你說吧。羅溫是劍術天才。\n不過她一直很難撐過嚴苛的訓練，\n也承受不了盔甲的重量……
+say	[Rosa Ellenen]\nBut she loved fencing and always tried twice as hard to develop her physical strength so that she could serve God in battle.	[羅紗．愛麗尼]\n但她熱愛劍術，\n總是加倍努力鍛鍊體力，\n好在戰場上侍奉神。
+say	[Rosa Ellenen]\nFinally, she became a Crusader.\nFor a while things were great, but then she suddenly disappeared while on a mission to Geffen Dungeon.	[羅紗．愛麗尼]\n最後，她成了十字軍。\n有一陣子一切都很順利，\n但她在吉芬地下密穴執行任務時突然失蹤了。
+say	[Rosa Ellenen]\nTwo years later, she was buried in this grave after her body was found by some adventurers. I was given the broken shards of armor and a blood stained ribbon she left behind.	[羅紗．愛麗尼]\n兩年後，冒險者發現了她的遺體，\n她就被葬在這座墳墓裡。\n我收到的是她留下的盔甲碎片\n和一條沾血的緞帶。
+say	[Rosa Ellenen]\nI never really learned what exactly happened. And Hermite was always following her like she was his real sister. Ever since she died, he's changed. I hope he doesn't hurt himself...	[羅紗．愛麗尼]\n我始終不知道到底發生了什麼事。\n赫米特一直把她當親姐姐一樣跟在身邊。\n她死後他就變了。\n希望他別傷害自己……
+say	[Rosa Ellenen]\nSomething suspicious seems to have happened in the military, but they won't even talk to me about it. What could have happened?!	[羅紗．愛麗尼]\n軍中好像發生了什麼可疑的事，\n但他們連提都不肯跟我提。\n到底發生了什麼事？！
+say	[Rosa Ellenen]\nIn the end, I gave up trying to find the truth. After all, nothing can bring her back...	[羅紗．愛麗尼]\n最後我放棄追查真相了。\n畢竟，什麼都換不回她……
+say	[Rosa Ellenen]\nPlease tell her I'm fine,\nbut I want to know why her\nsoul hasn't moved on to\nheaven! Maybe...	[羅紗．愛麗尼]\n請告訴她我很好，\n但我想知道她的靈魂\n為什麼還沒去天堂！說不定……
+say	[Rose Ellenen]\nMaybe there's\nsomething in the\nCrusader Personnel\nRecords that might\nexplain something?	[羅紗．愛麗尼]\n說不定十字軍人事紀錄裡\n有什麼能解釋這件事？
+say	[Rosa Ellenen]\nThis is my little\nsister's grave...\nHer name was Lowen.	[羅紗．愛麗尼]\n這是我妹妹的墳墓……\n她叫羅溫。
+say	[Rosa Ellenen]\nAre you a friend\nof Lowen's? Hmmm?\nThe man in the Sanctuary?\nThat must be Hermite.	[羅紗．愛麗尼]\n你是羅溫的朋友嗎？嗯？\n聖所裡的那個男人？\n那一定是赫米特。
+say	[Rosa Ellenen]\nHe was shocked when Lowen\ndied but he doesn't have to blame himself for her death. I don't want him to suffer from the guilt.	[羅紗．愛麗尼]\n羅溫死的時候他大受打擊，\n但他不必為她的死責怪自己。\n我不希望他被罪惡感折磨。
+say	[Rosa Ellenen]\nAnyway, thank you for visiting\nmy little sister. It's good to know she has friends, even after she's passed on.	[羅紗．愛麗尼]\n總之，謝謝你來看我妹妹。\n知道她走了以後還有朋友，真好。
+say	[Rosa Ellenen]\nOh hello...\nHave you come\nto pay your respects\nto someone here as well?	[羅紗．愛麗尼]\n喔，你好……\n你也是來這裡祭拜某人的嗎？
+say	Lowen Ellenen\n \n XXXX. XX. XX.\nHer noble spirit\nwas sent to the holy\nplace by Valkyrie's will.	羅溫．愛麗尼\n \n XXXX. XX. XX.\n她高貴的靈魂\n依巴基力的旨意\n被送往聖地。
+say	^3355FFYou couldn't read the rest of the epitaph since the tombstone has been eroded with time.^000000	^3355FF墓碑因歲月侵蝕，\n墓誌銘其餘的部分已經看不清楚了。^000000
+say	^3355FFIt's just an\nordinary gravestone.^000000	^3355FF只是一塊普通的墓碑。^000000
+say	^3355FFNothing really\nsets it apart from the rest of the tombstones here in the Prontera cemetary.^000000	^3355FF和普隆德拉墓地裡的其他墓碑\n沒什麼兩樣。^000000
+say	^3355FFIt's just an old,\ndry piece of wood.^000000	^3355FF只是一塊又老又乾的木頭。^000000
+say	^3355FFWill you\nsummon her?^000000	^3355FF要召喚她嗎？\n（請用英文輸入她的名字）^000000
+say	[Lowen Ellenen]\n^6E7B8B...Y-you're...\nI-I can't stay long,\nI'm feeling too weak.\nCome closer, I want\nto show you something...^000000	[羅溫．愛麗尼]\n^6E7B8B……你、你是……\n我、我不能待太久，\n我太虛弱了。\n靠近一點，我想給你看樣東西……^000000
+say	^3355FFHer voice grew\nsofter and softer\nuntil you could no\nlonger hear her.^000000	^3355FF她的聲音越來越微弱，\n最後再也聽不見了。^000000
+say	[Lowen Ellenen]\n^6E7B8BPlease tell Rosa\nnot to worry about me anymore. You might be able to find her beside my grave. I don't want her to suffer anymore...^000000	[羅溫．愛麗尼]\n^6E7B8B請告訴羅紗，不用再為我擔心了。\n你應該能在我的墳墓旁找到她。\n我不希望她再難過下去……^000000
+say	[Lowen Ellenen]\n^6E7B8BYou've come back.\nHave you met Rosa?\nHm, yes, it sounds like she'd say that. But thank you for sending her my message.^000000	[羅溫．愛麗尼]\n^6E7B8B你回來了。\n見到羅紗了嗎？\n嗯，是啊，她確實會這麼說。\n不過謝謝你替我把話帶給她。^000000
+say	[Lowen Ellenen]\n^6E7B8BAh, it's too dangero--\nThis place is too dangerous for you. I hate myself for not being able to help protect you from\nthese evil creatures. Be careful...^000000	[羅溫．愛麗尼]\n^6E7B8B啊，太危——\n這裡對你來說太危險了。\n我恨自己沒辦法保護你不受這些邪惡生物傷害。\n小心點……^000000
+say	[Lowen Ellenen]\n^6E7B8BMy spirit is\ngrowing weaker...\nPlease be careful...\nThis place is too dangerous.^000000	[羅溫．愛麗尼]\n^6E7B8B我的靈魂越來越虛弱了……\n請小心……\n這裡太危險了。^000000
+say	[The voice of a female]\n^6E7B8BI-It's dangerous...\nBe careful...^000000	[女子的聲音]\n^6E7B8B危、危險……\n小心……^000000
+say	[The voice of a female]\n^6E7B8B...No way...\nYou can hear me?\nI can't believe this.\nIt's impossible...\nBut if you don't mind,\nmay I talk to you...?^000000	[女子的聲音]\n^6E7B8B……不會吧……\n你聽得到我的聲音？\n真不敢相信。\n這不可能……\n不過如果你不介意，\n我可以跟你說說話嗎……？^000000
+menu	Holy...! Run!	天……天啊！快逃！
+menu	What are you?!	你是什麼東西？！
+say	[The voice of a female]\n^6E7B8BI...\nI don't have my body anymore, so... I think I'm a ghost. Yes, I've been wandering in this place ever since I got here.^000000	[女子的聲音]\n^6E7B8B我……\n我已經沒有身體了，所以……\n我想我是個幽靈吧。\n對，自從來到這裡，我就一直在這裡徘徊。^000000
+say	[The voice of a female]\n^6E7B8BI'm still not sure why I'm\nbound to this realm. If you\ndon't mind, would you visit\nmy sister for me?	[女子的聲音]\n^6E7B8B我還是不明白自己為什麼被束縛在這個世界。\n如果你不介意，\n可以替我去看看我姐姐嗎？
+say	[The voice of a female]\n^6E7B8BPlease tell her...\nPlease tell her that her\nlittle sister Lowen is fine.^000000	[女子的聲音]\n^6E7B8B請告訴她……\n請告訴她，她的妹妹羅溫過得很好。^000000
+say	[The voice of a female]\n^6E7B8BUm...\nIf you want to meet me again, just say my name out loud. '^000000Lowen^6E7B8B.'^000000	[女子的聲音]\n^6E7B8B嗯……\n如果還想見我，就大聲喊出我的名字吧。\n「^000000Lowen^6E7B8B」（請用英文輸入）。^000000
+say	^3355FFYou find a piece of twisted, dry wood. Looking at it seems to bring out a feeling of sadness within you for some reason.^000000	^3355FF你找到一塊扭曲乾枯的木頭。\n看著它，不知為何\n心中湧起一股哀傷。^000000
+say	Would you\nlike to summon her? 	要召喚她嗎？\n（請用英文輸入她的名字）
+say	[Lowen Ellenen]\n^6E7B8BYou came back!\nYou'll be with me\n...Won't you?^000000	[羅溫．愛麗尼]\n^6E7B8B你回來了！\n你會陪著我……\n對吧？^000000
+menu	Sorry, I don't think I can...	抱歉，我想我沒辦法……
+say	[Lowen Ellenen]\n^6E7B8BThank you,\nthank you so much...^000000	[羅溫．愛麗尼]\n^6E7B8B謝謝你，\n真的非常謝謝你……^000000
+say	[Lowen Ellenen]\n^6E7B8BI understand.\nPlease take\ncare of yourself...^000000	[羅溫．愛麗尼]\n^6E7B8B我明白了。\n請多保重……^000000
+say	[Lowen Ellenen]\n^6E7B8BAh yes. This is it.\nYou look very curious about me, yet I am amazed that you can hear my voice. Please let me tell you an old story.^000000	[羅溫．愛麗尼]\n^6E7B8B啊，沒錯，就是這裡。\n你看起來對我很好奇，\n而我也很驚訝你竟然聽得見我的聲音。\n讓我跟你說一個以前的故事吧。^000000
+say	[Lowen Ellenen]\nCan you see me now?\nYou must be surprised.\nThis is the story I will\nshare with you.	[羅溫．愛麗尼]\n現在看得到我了嗎？\n你一定很驚訝吧。\n這就是我要跟你分享的故事。
+say	[Lowen Ellenen]\nLook around.\nRecognize it?\nWe're still in the same place, except now we're in my past.	[羅溫．愛麗尼]\n看看四周。\n認得出來嗎？\n我們還在同一個地方，\n只是現在身處我的過去。
+say	[Lowen Ellenen]\nAll of us came here to Geffen to cleanse this area of evil spirits. You asked for the reason I remained in this awful place?	[羅溫．愛麗尼]\n我們所有人來到吉芬，\n是為了淨化這一帶的邪靈。\n你問我為什麼一直留在這個可怕的地方？
+say	[Lowen Ellenen]\nI couldn't forgive myself for what I've done to my comrades. They\nwere killed because of me.	[羅溫．愛麗尼]\n我無法原諒自己對戰友們做的事。\n他們是因為我才被殺的。
+menu	You were cursed...?	你被詛咒了……？
+menu	You still have something to do.	你還有該做的事。
+say	[{*}]\nYou're saying...\nThe anger of your\ncomrades manifested\ninto a curse?	[{*}]\n你是說……\n戰友們的怒氣\n化成了詛咒？
+say	[Lowen Ellenen]\nCursed by my fallen comrades... Yes, that's what I thought at first. So I tried to redeem myself as well as avenge their deaths.	[羅溫．愛麗尼]\n被死去的戰友詛咒……\n對，我一開始是這麼想的。\n所以我想要贖罪，也想替他們報仇。
+say	[Lowen Ellenen]\nI have been trying my best to comfort their spirits for 2 years.	[羅溫．愛麗尼]\n這兩年來，我一直盡全力撫慰他們的靈魂。
+say	[{*}]\nEver since you guys failed on a mission, you've spent two years here killing monsters?	[{*}]\n自從你們任務失敗，\n你就在這裡打了兩年的魔物？
+say	[Lowen Ellenen]\nYes, that's right.\nI thought it would bring comfort to the spirits of my comrades.	[羅溫．愛麗尼]\n是的，沒錯。\n我以為這樣能撫慰戰友們的靈魂。
+say	[Lowen Ellenen]\nBut once I died, I met all of my old friends in Niflheim, the town of the dead. You've heard of it, haven't you?	[羅溫．愛麗尼]\n可是我死了之後，\n在死者之城尼芙菲姆遇見了所有老朋友。\n你聽說過那裡吧？
+say	[Lowen Ellenen]\nNo one seemed to\nblame me for what\nhad happened. In fact, they all seemed worried about me.	[羅溫．愛麗尼]\n似乎沒有人為那件事怪我。\n其實，大家反而都很擔心我。
+menu	Then why?	那為什麼？
+say	[Lowen Ellenen]\nThey waited for me in Niflheim for two years, since they didn't want me to misunderstand them. They never blamed me for what happened.	[羅溫．愛麗尼]\n他們不希望我誤會，\n所以在尼芙菲姆等了我兩年。\n他們從來沒有為那件事怪過我。
+say	[Lowen Ellenen]\nBut I still feel like something is wrong. Out of all of us, I'm the only one unable to rest in peace. Everyone else was selected to go to Valhalla.	[羅溫．愛麗尼]\n可是我還是覺得哪裡不對。\n我們之中，只有我無法安息。\n其他人都被選中前往英靈殿了。
+say	[Lowen Ellenen]\nBut Valhalla is where all honorable Crusaders are supposed to go. What have I done wrong?	[羅溫．愛麗尼]\n英靈殿應該是所有光榮的十字軍\n都會去的地方。\n我到底做錯了什麼？
+say	[Lowen Ellenen]\nI don't think I have any unfinished business. But who knows, maybe there is something I have to do.	[羅溫．愛麗尼]\n我不覺得自己還有什麼未了的心願。\n不過誰知道呢，\n也許真的有什麼事是我得去做的。
+say	[Lowen Ellenen]\nAll of my late comrades that I met in Niflheim were selected by Valkyrie and sent to Valhalla. That's how honorable Crusaders spend the afterlife. But it looks like I don't deserve it...	[羅溫．愛麗尼]\n我在尼芙菲姆遇到的已故戰友，\n全都被巴基力選中，送往英靈殿。\n光榮的十字軍死後就是這樣度過的。\n但看來我並不配……
+menu	I can help you!	我可以幫你！
+say	[Lowen Ellenen]\nYou can\nhelp me?\nHow...?	[羅溫．愛麗尼]\n你能幫我？\n要怎麼幫……？
+say	[{*}]\nYou said this is the place where the subjugation mission happened, right? I'll fight with you!	[{*}]\n你說這裡就是那次討伐任務的地點，對吧？\n我跟你一起戰鬥！
+say	[{*}]\nNow come on, you don't deserve to feel guilty like this. Let's think about how we're gonna fight these monsters!	[{*}]\n好了，別這樣，你不該這麼自責。\n我們來想想該怎麼對付這些魔物吧！
+say	[Lowen Ellenen]\n...\nThank you.\nThank you so much.	[羅溫．愛麗尼]\n……\n謝謝你。\n真的非常謝謝你。
+say	[{*}]\nNow,\nshall we go in?	[{*}]\n那麼，我們進去吧？
+say	[Lowen Ellenen]\nWalk down the stairs\nahead. From this point\nI can only travel with\nyou in your mind...	[羅溫．愛麗尼]\n走下前面的樓梯。\n從這裡開始，\n我只能在你心中與你同行……
+say	[Lowen Ellenen]\nHow come...\nYou're here?	[羅溫．愛麗尼]\n為什麼……\n你會在這裡？
+say	[Soldier]\nHave you volunteered for monster subjugation? Would you like to start the mission now?	[士兵]\n你是自願參加魔物討伐的嗎？\n要現在開始任務嗎？
+menu	I need more time.	我還需要一點時間。
+say	[Soldier]\nWe're you're ready,\ncome and stand in\nfront of me.	[士兵]\n準備好了，\n就站到我面前來。
+say	[Soldier]\nNo problem, just come back when your preparations are completed.	[士兵]\n沒問題，準備好了再回來吧。
+say	[Soldier]\nPlease back away.\nYou are not permitted\nto enter!	[士兵]\n請退後。\n你不得進入！
+say	[{*}]\nWhere am I?\nIsn't this...?!	[{*}]\n這是哪裡？\n這裡不是……？！
+say	[{*}]\nAh, I see.\nThis must be the place where everything happened two years ago. Good, good...	[{*}]\n啊，原來如此。\n這裡一定就是兩年前一切發生的地方。\n很好，很好……
+say	[Lowen Ellenen]\nShshh...\nThis is just a reflection of the past. Here, you'll see what happened at the time for yourself.	[羅溫．愛麗尼]\n噓……\n這只是過去的倒影。\n在這裡，你會親眼看到當時發生了什麼事。
+say	[Lowen Ellenen]\nIt wasn't any trouble\ngetting down here. But...\nWe've got problems now.	[羅溫．愛麗尼]\n下來這裡並沒有遇到什麼麻煩。\n可是……\n現在我們有麻煩了。
+say	[{*}]\nWhat...?!\nDoppelganger?!	[{*}]\n什麼……？！\n是死靈？！
+say	[{*}]\nWhat's going on?\nDid you really fight with that creature? H-hey! Answer me!	[{*}]\n這是怎麼回事？\n你真的跟那傢伙打過？\n喂、喂！回答我啊！
+say	[Lowen Ellenen]\nYes, this was the place...\nThe commander gave orders\nand then... What happened?	[羅溫．愛麗尼]\n對，就是這個地方……\n指揮官下了命令，然後……\n發生了什麼事？
+say	^4E2F2F[Crusader Commander]\nEveryone, get into your positions! Front line, block its movement! Rear line, support the defense!^000000	^4E2F2F[十字軍指揮官]\n全員就定位！\n前排，擋住牠的行動！\n後排，支援防守！^000000
+say	[Lowen Ellenen]\nN-no!\nI'm not running away!	[羅溫．愛麗尼]\n不、不！\n我不會逃！
+say	^3355FFYou're filled with a great anxiety, and you experience for yourself the fear and pressure Lowen felt during those very moments.^000000	^3355FF你心中充滿強烈的不安，\n親身體會到羅溫在那一刻\n所感受到的恐懼與壓力。^000000
+say	^4E2F2F[Crusader Commander]\nGo, Lowen!\nCast Grand Cross, now!^000000	^4E2F2F[十字軍指揮官]\n上吧，羅溫！\n快施放聖十字審判！^000000
+say	[Male Voice]\nLowen!\nNoooooooooo!!!	[男子的聲音]\n羅溫！\n不要啊啊啊啊啊！！！
+say	[{*}]\nWhere am I?\nIsn't that...\nWhat's Hermite\ndoing here?!	[{*}]\n這是哪裡？\n那不是……\n赫米特在這裡做什麼？！
+say	[Hermite Charles]\nNo, no, no!\nLowen don't...!\nHe's gonna kill you!	[赫米特．查爾斯]\n不、不、不！\n羅溫，不要……！\n牠會殺了妳的！
+say	[Hermite Charles]\nGrand Cross?!\nUsing that's\ncommitting suicide!\nLowen, don't do it!\nDon't do that, Lowen!	[赫米特．查爾斯]\n聖十字審判？！\n用那招根本是自殺！\n羅溫，不要！\n不要用那招，羅溫！
+say	[Hermite Charles]\nLowen!\nNoooooooooo!!!	[赫米特．查爾斯]\n羅溫！\n不要啊啊啊啊啊！！！
+say	[{*}]\nWhere did he go?\nWas... Was that\nfrom his mind?	[{*}]\n他去哪了？\n那……那是\n他的記憶嗎？
+say	[Lowen Ellenen]\n...\nI see now.\nI know...\nWhat happened...	[羅溫．愛麗尼]\n……\n我明白了。\n我知道……\n發生了什麼事……
+say	[Lowen Ellenen]\nI was a fool.\nNow I remember Hermite. He must have been the one who rescued me. But when I came to my senses, no one was there.	[羅溫．愛麗尼]\n我真傻。\n現在我想起赫米特了。\n救了我的一定是他。\n但我醒過來時，一個人也沒有。
+say	[Lowen Ellenen]\nI blamed myself for surviving alone. I should have died there with my friends. I felt so useless.	[羅溫．愛麗尼]\n我責怪自己獨自活了下來。\n我應該和朋友們一起死在那裡的。\n我覺得自己好沒用。
+say	[Lowen Ellenen]\nNow I realize that there were many people who loved me. But at the time, I felt only guilt.	[羅溫．愛麗尼]\n現在我才明白，有很多人愛著我。\n但當時，我心裡只有罪惡感。
+say	[Lowen Ellenen]\nI returned 3 days later to my commander. It was stupid, but at the moment I couldn't think of anything else.	[羅溫．愛麗尼]\n3 天後我回到指揮官那裡。\n那樣做很傻，\n但當時我什麼都想不到。
+say	[Lowen Ellenen]\nThe higher ups and the politicians were looking for a scapegoat for the failure of the mission.	[羅溫．愛麗尼]\n高層和政客們\n在找人替任務失敗背黑鍋。
+say	[Lowen Ellenen]\nSo I was the one who was blamed. Then, they took away everything I had. My status, the holy power granted to me...	[羅溫．愛麗尼]\n所以被怪罪的就是我。\n接著，他們奪走了我的一切。\n我的地位、賜予我的神聖力量……
+say	[Lowen Ellenen]\nI thought I deserved that punishment. After all, why should\nI have survived when all my comrades died?	[羅溫．愛麗尼]\n我覺得那是我應得的懲罰。\n畢竟，戰友們都死了，\n憑什麼只有我活下來？
+say	[Lowen Ellenen]\nIt was then that I decided to avenge my friends, and salvage\nwhat was left of my sense of honor.	[羅溫．愛麗尼]\n就在那時，我決定替朋友們報仇，\n挽回僅存的一點榮譽。
+say	[Lowen Ellenen]\nI went back to that place.\nI fought and I fought, trying to make penance for what I had\ndone wrong...	[羅溫．愛麗尼]\n我回到了那個地方。\n我不停地戰鬥，\n想為自己犯的錯贖罪……
+say	[Lowen Ellenen]\nThat voice...\nIsn't that...?	[羅溫．愛麗尼]\n那個聲音……\n難道是……？
+say	[Lowen Ellenen]\nAre you giving me another chance? But I no longer have a body to fight monsters anymore...	[羅溫．愛麗尼]\n您要再給我一次機會嗎？\n可是我已經沒有身體可以和魔物戰鬥了……
+say	[{*}]\nDon't worry,\nI'm with you!\nLet's do it!	[{*}]\n別擔心，\n有我在！\n我們上吧！
+say	[Valkyrie]\nYou have passed\nthe test, Lowen.\nI don't have much\ntime to speak.	[巴基力]\n羅溫，妳通過考驗了。\n我能說話的時間不多。
+say	[Valkyrie]\nHave you found the strength to release yourself from the guilt and the pain? I have been waiting for you. Will you accept my invitation to Valhalla?	[巴基力]\n妳找到擺脫罪惡感與痛苦的力量了嗎？\n我一直在等妳。\n妳願意接受我的邀請，前往英靈殿嗎？
+menu	Yes, I will follow you.	是的，我願意跟隨您。
+menu	Um... I'm not Lowen.	呃……我不是羅溫。
+say	[Valkyrie]\nLowen Ellenen, misunderstood hero. I will now promote you\nto Einherjar with\nthe will of God.	[巴基力]\n受到誤解的英雄，羅溫．愛麗尼。\n我現在依神的旨意，\n將妳晉升為英靈戰士。
+say	[Valkyrie]\nYour soul and spirit will be reborn in Valhalla as a holy warrior preparing for the holy war.	[巴基力]\n妳的靈魂與精神將在英靈殿重生，\n成為為聖戰做準備的神聖戰士。
+say	[Valkyrie]\nAnd...\n{*},\nYour exploits are known to me. But I am curious as to what has brought you here?	[巴基力]\n還有……\n{*}，\n我知道你的事蹟。\n不過我很好奇，是什麼帶你來到這裡？
+say	^3355FFYou explained what happened to the Valkyrie, starting from the Snow Crystal which never melts.^000000	^3355FF你從那顆永不融化的雪的結晶說起，\n向巴基力說明了事情的經過。^000000
+say	[Valkyrie]\nI understand.\nThe story begins a long, long time ago with Freya, the patron goddess of beauty and love.	[巴基力]\n我明白了。\n這個故事要從很久很久以前，\n美與愛的守護女神菲依雅說起。
+say	[Valkyrie]\nHer teardrop became a beautiful jewel. The snow on which Freya's teardrops have fallen will always retain its crystalline beauty.	[巴基力]\n她的淚珠化成了美麗的寶石。\n菲依雅的眼淚落下的雪，\n將永遠保有結晶般的美麗。
+say	[Valkyrie]\nYou seek traces of the goddess? Perhaps this is a sign of the end of the thousand year peace. When the time comes, I hope humans will not abandon their faith.	[巴基力]\n你在尋找女神的痕跡？\n這或許是千年和平即將結束的徵兆。\n到了那個時候，希望人類不會拋棄信仰。
+say	[Valkyrie]\nPerhaps, I was also sent to meet you. I wish that humans will use the power derived from the traces of the gods to protect justice.	[巴基力]\n或許我也是被派來與你相見的。\n但願人類能用從眾神痕跡中得到的力量\n來守護正義。
+say	[Valkyrie]\n{*}...\nListen. This is\nwhat you must find.	[巴基力]\n{*}……\n聽好。\n這就是你必須尋找的東西。
+say	[Valkyrie]\nA cold snowy path on\nwhich the goddess tread.\nA blue river the goddess crossed.\nA narrow path the goddess passed.\nFour dwarves that the goddess met...	[巴基力]\n女神走過的寒冷雪徑，\n女神渡過的藍色河流，\n女神經過的狹窄小路，\n女神遇見的四位矮人……
+say	[Valkyrie]\n^4d4dffThe beauty of the stars\nWanes in comparison.\nWe lost our hearts\nTo that golden hair\nAnd those dazzling eyes.^000000	[巴基力]\n^4d4dff星辰之美\n也相形失色。\n我們失去了心，\n給那金色秀髮\n與耀眼的雙眸。^000000
+say	[Valkyrie]\nRemember this.\nI shall send you\nback to where you\nbelong.	[巴基力]\n記住這些話。\n我會送你回到你該去的地方。
+say	[Valkyrie]\nFor Odin's honor...	[巴基力]\n為了奧丁的榮耀……
+say	[Valkyrie]\nHahahaha...\nIt has been\na while since\na mortal has\nmade me laugh.	[巴基力]\n哈哈哈哈……\n已經好久沒有凡人\n讓我發笑了。
+say	[Valkyrie]\n{*},\nI am speaking to the\nspirit that rests within you, the girl to whom you lent your body so that she may learn the truth of the past.	[巴基力]\n{*}，\n我是在對你體內安息的靈魂說話，\n也就是你借出身體、\n讓她得以知道過去真相的那位女孩。
+say	[Valkyrie]\nLowen Ellenen,\nmisunderstood hero.\nI will now promote you to Einherjar with the will of God.	[巴基力]\n受到誤解的英雄，羅溫．愛麗尼。\n我現在依神的旨意，\n將妳晉升為英靈戰士。
+say	[Valkyrie]\nYour soul and\nspirit will be reborn in Valhalla as a holy warrior preparing for the holy war.	[巴基力]\n妳的靈魂與精神將在英靈殿重生，\n成為為聖戰做準備的神聖戰士。
+say	[Valkyrie]\nA cold snowy path on\nwhich the goddess tread.\nA blue river the goddess crossed.\nA narrow path the goddess passed.	[巴基力]\n女神走過的寒冷雪徑，\n女神渡過的藍色河流，\n女神經過的狹窄小路。
+say	^3355FFA lot of snow\nis heavily piled\nhere on the ground.^000000	^3355FF這裡的地上堆了厚厚的雪。^000000
+say	^3355FFHowever, this particular mound strikes you as curious for some reason.^000000	^3355FF不過不知為什麼，\n這一堆雪特別引起你的注意。^000000
+menu	Sweep the snow away with your hand.	用手撥開雪。
+menu	Poke the snow with your finger.	用手指戳戳雪。
+say	^3355FFAs you sweep the snow with the palm of your hand, some of the snow melts, revealing a strange puzzle cube. It's multi-faceted, but you can read that each facet is inscribed with a lyric.	^3355FF你用手掌撥開雪，一部分雪融化了，\n露出一個奇怪的拼圖方塊。\n它有很多面，每一面都刻著一句歌詞。
+menu	Adjust the puzzle.	調整拼圖。
+say	[{*}]\nOkay, um...\nI guess I should\nchoose a lyric...	[{*}]\n好，嗯……\n我想我該選一句歌詞……
+menu	Wanes in comparison	也相形失色
+menu	To that beautiful hair	給那美麗秀髮
+menu	All of our hearts	我們全部的心
+menu	The beauty of the stars	星辰之美
+menu	To those dazzling eyes	給那耀眼的雙眸
+say	[{*}]\nwe gave...	[{*}]\n我們獻出……
+say	[{*}]\nTo that beautiful hair	[{*}]\n給那美麗秀髮
+say	[{*}]\nAll of our hearts in	[{*}]\n我們全部的心在
+say	[{*}]\nThe beauty of the stars	[{*}]\n星辰之美
+say	[{*}]\nTo those dazzling eyes	[{*}]\n給那耀眼的雙眸
+menu	We gave	我們獻出
+menu	Wanes in comparison.	也相形失色。
+menu	All of our hearts in	我們全部的心在
+menu	To the steps in	朝著步伐
+say	we gave..	我們獻出……
+say	Wanes in comparison.	也相形失色。
+say	All of our hearts in	我們全部的心在
+say	To the steps in	朝著步伐
+say	To those dazzling eyes	給那耀眼的雙眸
+menu	We lost our hearts	我們失去了心
+say	We gave	我們獻出
+say	To that beautiful hair	給那美麗秀髮
+say	We lost our hearts	我們失去了心
+menu	To that golden hair	給那金色秀髮
+say	To that golden hair	給那金色秀髮
+menu	And those dazzling eyes.	與耀眼的雙眸。
+say	And those dazzling eyes.	與耀眼的雙眸。
+say	[Old dwarf]\nWho are you?!\nAnd why the hell\ndid you wake me up?	[老矮人]\n你是誰？！\n你到底為什麼把我吵醒？
+say	[{*}]\nHuh...?\nNothing happened.\nDid I do something wrong, or is this just a completely ordinary puzzle cube?	[{*}]\n咦……？\n什麼事都沒發生。\n是我哪裡弄錯了，\n還是這只是個普通的拼圖方塊？
+say	[{*}]\nThis...\nThis better not\nbe just some regular\npuzzle cube that someone\njust dropped in the snow!	[{*}]\n這……\n這最好不要只是\n哪個人掉在雪地裡的普通拼圖方塊！
+say	^3355FFYou use your finger to poke the pile of snow. However, you hurt your finger a little bit after hitting something really solid.^000000	^3355FF你用手指戳了戳雪堆，\n結果戳到某個很硬的東西，\n手指有點痛。^000000
+say	[Alfrik]\nI've got nothing\nmore to say! Now\nget out of here!\nI don't want to\nbe found!	[阿爾弗里克]\n我沒什麼好說的了！\n快離開這裡！\n我可不想被發現！
+say	[Alfrik]\nWhat's up, human?\nAll of us have awakened.	[阿爾弗里克]\n怎麼了，人類？\n我們全都醒過來了。
+menu	I just wanted to say hello.	我只是想打個招呼。
+menu	What are Brisingamen's materials?	女神頸鍊的材料是什麼？
+say	[Alfrik]\nYour gesture is appreciated, but I'd rather hide than socialize. I don't want to be found by the crows of Odin!	[阿爾弗里克]\n謝謝你的好意，\n但我寧可躲起來，也不想跟人打交道。\n我可不想被奧丁的烏鴉發現！
+say	[Alfrik]\nMaterials for Brisingamen? For the human imitation, the materials are pretty easy to gather...	[阿爾弗里克]\n女神頸鍊的材料？\n如果是人類的仿製品，\n材料其實很好收集……
+say	[Alfrik]\nThe power of weapons used by gods, when they battled demons a thousand years ago, and everything detached from Brisingamen. That's basically what you need.	[阿爾弗里克]\n一千年前眾神與惡魔交戰時\n所用武器的力量，\n加上從女神頸鍊分離出來的一切。\n基本上需要的就是這些。
+say	[Alfrik]\nIf you want to\ncreate a Brisingamen,\nyou will need.....	[阿爾弗里克]\n如果你想打造女神頸鍊，\n就需要……
+say	[Alfrik]\n^4d4dffFreya's Jewel\nSilver Ornament\nSnow Crystal\nRipple\nDrifting Air^000000	[阿爾弗里克]\n^4d4dff菲力亞寶石\n銀飾品\n雪的結晶\n安靜的水波\n空氣雕像^000000
+say	[Alfrik]\nYou might need some gems, like Saphire, Peal, Opal, Curse Ruby, and maybe even some Gold to decorate the necklace.	[阿爾弗里克]\n你可能還需要一些寶石，\n像是藍寶石、珍珠、白寶石、詛咒紅寶石，\n說不定還要一些黃金來裝飾項鍊。
+say	[Alfrik]\nAlthough I give freely of my advice, we four Dwarves will no longer do smithing work unless it be Freya's command.	[阿爾弗里克]\n雖然我不吝給你建議，\n但除非是菲依雅的命令，\n我們四位矮人不會再打造任何東西了。
+say	[Alfrik]\nBut I can promise you one thing. Since the four of us have awakened, humans will obtain the Brisingamen for sure.	[阿爾弗里克]\n不過我可以向你保證一件事。\n既然我們四個都醒了，\n人類一定能得到女神頸鍊。
+say	[Alfrik]\nNow...\nLeave me\nin peace.	[阿爾弗里克]\n好了……\n讓我清靜一下吧。
+say	[Alfrik]\n^333333*Yawn...*^000000\nIt's been a long time since I've been outside! W-wait! You're not...	[阿爾弗里克]\n^333333＊呵欠……＊^000000\n好久沒到外面來了！\n等、等等！你不是……
+say	[Alfrik]\nWho sent you?!\nLoki? Heimdall?\nOr was it Freya?	[阿爾弗里克]\n是誰派你來的？！\n洛基？海姆達爾？\n還是菲依雅？
+menu	No one, it was an accident!	沒有人，這是意外！
+menu	It was Valkyrie.	是巴基力。
+say	[Alfrik]\nDon't even think of lying to me, human! There's no way you could have awoken me without knowing\nthe password! Now, speak!	[阿爾弗里克]\n人類，別想騙我！\n不知道暗語，\n你根本不可能把我叫醒！\n快說！
+menu	Valkyrie told me.	是巴基力告訴我的。
+menu	It was a coincidence!	只是巧合！
+say	[Alfrik]\nValkyrie...?\nOdin's warmonger?\nWhat could Odin want,\nI haven't done anything wrong!	[阿爾弗里克]\n巴基力……？\n奧丁的戰爭使者？\n奧丁想要什麼？\n我又沒做錯什麼事！
+say	^3355FFYou explained everything to Alfrik, who seems to worry about being targeted by Odin.^000000	^3355FF阿爾弗里克似乎很擔心被奧丁盯上，\n你把一切都向他解釋清楚了。^000000
+say	[Alfrik]\nSo that's it.\nSeeking out our\nmasterpiece? You\nhumans must desire\nthe power of the gods.\nInteresting.	[阿爾弗里克]\n原來如此。\n在找我們的傑作？\n你們人類一定是渴望眾神的力量吧。\n有意思。
+say	[Alfrik]\nThe time for us to revive may actually have come! Alright then,\nI, Alfrik shall cooperate with you humans.	[阿爾弗里克]\n說不定我們復活的時候真的到了！\n好吧，\n我阿爾弗里克就跟你們人類合作。
+say	[Alfrik]\nAfter all, getting on Odin's good side like this is much better than being tortured by Loki.	[阿爾弗里克]\n畢竟，像這樣討好奧丁，\n總比被洛基折磨好多了。
+say	[Alfrik]\nNow...\nUnderstand that\nthere can only be\none true Brisingamen.\nAfter all, it's our\nmasterpiece.	[阿爾弗里克]\n那麼……\n你要明白，真正的女神頸鍊只有一條。\n畢竟那是我們的傑作。
+say	[Alfrik]\nHowever, that doesn't mean an imitation, with the same power as that godly item, can't be made. Isn't it tempting, the power of a god?	[阿爾弗里克]\n不過，這不代表做不出\n和那件神器擁有同樣力量的仿製品。\n眾神的力量，很誘人吧？
+say	[Alfrik]\nFirst things first. If you want to make the necklace, you must\nawaken all four of us. Because of Loki's threat, we all hid ourselves in different places.	[阿爾弗里克]\n首先，如果你想打造項鍊，\n就得把我們四個全部叫醒。\n因為洛基的威脅，\n我們各自躲到了不同的地方。
+say	[Alfrik]\nGo wake all my brothers!\nLet's see if the Brisingamen can be made once again! First, go and wake Dvalin before the gods and giants find out!	[阿爾弗里克]\n去把我的兄弟們都叫醒吧！\n來看看女神頸鍊能不能再次打造出來！\n首先，趁眾神和巨人發現之前，\n去叫醒德瓦林！
+say	[Alfrik]\nCoincidence?\nImpossible! How dare you lie! Don't ever come back, or the gods will find me!	[阿爾弗里克]\n巧合？\n不可能！竟敢說謊！\n別再回來了，不然眾神會找到我的！
+say	[Alfrik]\nWhy are you still here?\nI told you go wake Dvalin!	[阿爾弗里克]\n你怎麼還在這裡？\n我不是叫你去叫醒德瓦林嗎！
+menu	Where is he?	他在哪裡？
+menu	Tell me more about Brisingamen.	再多告訴我一些女神頸鍊的事。
+say	[Alfrik]\nAh. Right.\nI forgot to tell\nyou. Poor Dvalin.\nNow, where was it?	[阿爾弗里克]\n啊，對了。\n我忘了告訴你。\n可憐的德瓦林。\n嗯，是在哪裡來著？
+say	[Alfrik]\nWe were afraid that Odin and Heimdall would punish us because, well, in their eyes we disgraced the goddess.	[阿爾弗里克]\n我們怕奧丁和海姆達爾會懲罰我們，\n因為嘛，在他們眼裡，\n我們玷污了女神。
+say	[Alfrik]\nOh course, they never would have been angered if it weren't for Loki's trickery.	[阿爾弗里克]\n當然，要不是洛基耍詭計，\n他們根本不會生氣。
+say	[Alfrik]\nWe loved Freya so much that we decided to hide ourselves beneath the path that she walked. To be as close to any trace of her as we could.	[阿爾弗里克]\n我們太愛菲依雅了，\n所以決定躲在她走過的路底下，\n盡可能靠近她留下的任何痕跡。
+say	[Alfrik]\nPoor Dvalin is sleeping\nunder the path in the East. Once there, you'll feel the scent the goddess. I can't remember where the others are sleeping, but you cannot forget these words...	[阿爾弗里克]\n可憐的德瓦林睡在東邊那條路底下。\n到了那裡，你會聞到女神的香氣。\n我不記得其他人睡在哪裡了，\n但你千萬不能忘記這些話……
+say	[Alfrik]\n^4d4dffHer lovely scent\nStill lingers in the wind.\nWe surrendered our hearts\nTo those tender teardrops\nThose seductive red lips.^000000	[阿爾弗里克]\n^4d4dff她迷人的香氣\n仍在風中飄盪。\n我們交出了心，\n給那溫柔的淚珠\n與誘人的紅唇。^000000
+say	[Alfrik]\nBrisingamen is our masterpiece, a necklace we forged for Freya. Even if we tried making it again, I doubt it would be as good.	[阿爾弗里克]\n女神頸鍊是我們為菲依雅打造的項鍊，\n是我們的傑作。\n就算再做一次，\n我也不認為能做得一樣好。
+say	[Alfrik]\nIt looked perfect on Freya. Very difficult to create jewelry that actually enhances the attractiveness of the goddess of beauty.	[阿爾弗里克]\n它戴在菲依雅身上完美極了。\n要打造出能讓美之女神更加迷人的首飾，\n可是非常困難的。
+say	[Alfrik]\nPerhaps our greatest reward was that beautiful smile of satisfaction she gave us when that we gave her that necklace. We loved her so.	[阿爾弗里克]\n我們最大的回報，\n大概就是把項鍊送給她時，\n她露出的那抹滿足的美麗笑容吧。\n我們是那麼愛她。
+say	[Alfrik]\nIs it that wrong for dwarves to love a goddess? Perhaps we were punished because the gods, even Odin, loved her as well.	[阿爾弗里克]\n矮人愛上女神，真的有那麼不對嗎？\n也許我們被懲罰，\n是因為眾神，甚至連奧丁也愛著她。
+say	[Alfrik]\nIn any case, we've never seen the true Brisingamen again. But something very similar to it can be created...	[阿爾弗里克]\n總之，我們再也沒見過真正的女神頸鍊。\n不過可以做出非常相似的東西……
+say	[Alfrik]\nYou'll need materials that have been graced by the goddess' presense. Traces of the goddess in the earth, water and the wind.	[阿爾弗里克]\n你需要受過女神眷顧的材料，\n也就是女神留在大地、水與風中的痕跡。
+say	[Alfrik]\nAnd if the Brisingamen is recreated, the power of a god will be in the hands of a human. That human could be you!	[阿爾弗里克]\n如果女神頸鍊再次被打造出來，\n神的力量就會落入人類手中。\n那個人類可能就是你！
+say	[Alfrik]\nPoor Dvalin is sleeping under the path in the East. Once there, you'll feel the scent the goddess.	[阿爾弗里克]\n可憐的德瓦林睡在東邊那條路底下。\n到了那裡，你會聞到女神的香氣。
+say	[Alfrik]\nI can't remember where the others are sleeping, but you cannot forget these words...	[阿爾弗里克]\n我不記得其他人睡在哪裡了，\n但你千萬不能忘記這些話……
+say	[Alfrik]\nWill you please!\nGet lost before Loki and Heimdall find out I've awakened! Now hurry, find Dvalin, and wake him up!	[阿爾弗里克]\n拜託你！\n趁洛基和海姆達爾發現我醒來之前快走！\n快點，去找德瓦林，把他叫醒！
+say	[Alfrik]\nOh, finally all of us have awakened! Now, the power of the goddess can be retrieved from the earth, water and the wind!	[阿爾弗里克]\n喔，我們終於全都醒了！\n現在可以從大地、水與風中\n取回女神的力量了！
+say	[Alfrik]\nHahahahaha!\nThis should be\ninteresting!	[阿爾弗里克]\n哈哈哈哈哈！\n這下可有趣了！
+say	[Alfrik]\nMmm...?\nI've got\nno business\nwith you.	[阿爾弗里克]\n嗯……？\n我跟你沒什麼好說的。
+say	^3355FFIt's just an\nordinary rock.^000000	^3355FF只是一塊普通的石頭。^000000
+say	^3355FFIt's just an ordinary rock underneath the shadow of\na tree. But on closer inspection, you notice that the moss on top of the rock looks perfectly flat.^000000	^3355FF只是一塊樹蔭下的普通石頭。\n不過仔細一看，\n你發現石頭上的青苔平整得出奇。^000000
+menu	Step on it.	踩上去。
+menu	Sweep the surface.	撥開表面。
+menu	Scratch the surface.	刮開表面。
+menu	Kick it.	踢它一腳。
+say	^3355FFYou gingerly place your foot on the top of the stone. The entire rock suddenly swings downward\ninto the ground, and you fall helplessly...^000000	^3355FF你小心翼翼地把腳放在石頭上。\n整塊石頭突然往地底翻落，\n你毫無抵抗地掉了下去……^000000
+say	^3355FFAs you sweep away the moss with your hand, you scratch your palm from the sharp edges of the rock.^000000	^3355FF你用手撥開青苔時，\n被石頭銳利的邊緣割傷了手掌。^000000
+say	[{*}]\nDamn...!\nI'm bleeding!\nBut why didn't\nanything else\nhappen?!	[{*}]\n可惡……！\n流血了！\n為什麼什麼事都沒發生？！
+say	[{*}]\nThis rock had\nbetter be one of\nthose secret rocks!\nOr else...!	[{*}]\n這塊石頭最好是那種祕密石頭！\n不然的話……！
+say	^3355FFYou scratch away\nat the moss, and feel that the surface of the rock has even recesses.	^3355FF你把青苔刮掉，\n摸到石頭表面有整齊的凹槽。
+say	^3355FFAfter peeling off the moss, a series of tiles, etched with faint words, are revealed on top of the rock. These tiles could be moved around, like in a puzzle.^000000	^3355FF剝掉青苔後，石頭上露出一排\n刻著模糊字跡的磁磚。\n這些磁磚可以像拼圖一樣移動。^000000
+say	[{*}]\nAnother puzzle?\nThis was just like when I had to give Alfrik's password. Okay, let me see...	[{*}]\n又是拼圖？\n就跟要說出阿爾弗里克的暗語時一樣。\n好，我看看……
+menu	To the tear drops dripping on the way	給路上滴落的淚珠
+menu	Her lovely scent	她迷人的香氣
+menu	To the seducing red lips	給那勾人的紅唇
+menu	Our hearts in	我們的心在
+say	[{*}]\nTo the tear drops dripping on the way	[{*}]\n給路上滴落的淚珠
+say	[{*}]\nHer lovely scent	[{*}]\n她迷人的香氣
+say	[{*}]\nWe gave	[{*}]\n我們獻出
+say	[{*}]\nTo the seducing red lips	[{*}]\n給那勾人的紅唇
+say	[{*}]\nOur hearts in	[{*}]\n我們的心在
+menu	Still lingers in the wind.	仍在風中飄盪。
+menu	To the scent drifted in the wind	給風中飄來的香氣
+say	Still lingers in the wind.	仍在風中飄盪。
+say	To the scent drifted in the wind	給風中飄來的香氣
+say	To the seducing red lips	給那勾人的紅唇
+say	Our hearts in	我們的心在
+menu	We surrendered our hearts	我們交出了心
+say	To the tear drops dripping on the way	給路上滴落的淚珠
+say	We surrendered our hearts	我們交出了心
+menu	To those tender teardrops	給那溫柔的淚珠
+say	To those tender teardrops	給那溫柔的淚珠
+menu	Those seductive red lips	與誘人的紅唇
+say	Those seductive red lips	與誘人的紅唇
+say	[Dvalin]\n...?\nAlfrik?\nIs that you?	[德瓦林]\n……？\n阿爾弗里克？\n是你嗎？
+say	[{*}]\n^333333*Cough cough!*\nAaaack!\nIt's so dusty!	[{*}]\n^333333＊咳咳！＊\n啊啊啊！\n灰塵好多！
+say	^3355FFJust a normal\nrock, covered in moss.^000000	^3355FF只是一塊長滿青苔的普通石頭。^000000
+say	[Dvalin]\nA human?\nYou woke me up?	[德瓦林]\n人類？\n是你把我叫醒的？
+say	[Dvalin]\nHmm...\nAnd you'd be acting pretty pushy right about now if you were acting on behalf of a god. What could you want...?	[德瓦林]\n嗯……\n如果你是替神辦事的，\n現在早就囂張起來了。\n你想要什麼呢……？
+say	[Dvalin]\nIt makes sense that you want a replica of Brisingamen for its power. But remember, we originally made Brisingamen as a necklace fit for a goddess.	[德瓦林]\n你想要女神頸鍊的仿製品來取得它的力量，\n這也說得通。\n但別忘了，女神頸鍊原本\n是我們為了配得上女神而做的項鍊。
+say	[Dvalin]\nSome might say that we seduced Freya with the necklace, but we really loved her with all of our hearts.	[德瓦林]\n有人說我們是用項鍊誘惑了菲依雅，\n但我們是真心全意地愛著她。
+say	[Dvalin]\nWah, it's not Alfrik?\nWho are you to wake Dvalin?\nTell me right now, or I'll...\nI'll kick your ass!	[德瓦林]\n哇，不是阿爾弗里克？\n你是誰，竟敢叫醒德瓦林？\n馬上給我說清楚，不然我就……\n我就揍扁你！
+menu	Help!	救命啊！
+menu	Alfrik sent me to wake you up!	是阿爾弗里克派我來叫醒你的！
+say	[Dvalin]\nI don't know\nwhat the hell\nyou're doing here,\nbut leave!	[德瓦林]\n我不知道你到底在這裡做什麼，\n總之給我滾！
+say	[Dvalin]\nDid you just say Alfrik sent you? How do you know my brother?!	[德瓦林]\n你剛剛說是阿爾弗里克派你來的？\n你怎麼會認識我哥哥？！
+say	[Dvalin]\nBrisingamen?!\nThen, that means\nwe can meet Freya again?!	[德瓦林]\n女神頸鍊？！\n那表示我們可以再見到菲依雅了？！
+say	[{*}]\nUmm...\nI'm afraid not.\nOr, at least, that's\nnot why I'm here.	[{*}]\n呃……\n恐怕不行。\n至少我不是為了這個來的。
+say	[Dvalin]\nOkay...\nI understand.\nSorry, I was just\nhoping you were a\nherald of Freya.	[德瓦林]\n好吧……\n我明白了。\n抱歉，我只是希望你是菲依雅的使者。
+say	[Dvalin]\nSo, an imitation\nof Brisingamen...\nEven if it's not the original, I'm sure it can possess power comparable to the real thing. Yes...	[德瓦林]\n所以是女神頸鍊的仿製品……\n就算不是原版，\n我相信它也能擁有和真品相當的力量。\n是啊……
+say	[Dvalin]\nIt's no use trying to predict the future, but I can't help but wonder what would mankind do with the power of the gods?	[德瓦林]\n預測未來沒什麼用，\n但我還是忍不住好奇，\n人類拿到眾神的力量會做什麼？
+say	[Dvalin]\nIf my brother Alfrik already approved of you, then I'll help you out. I'll tell you how to wake my brother Berling.	[德瓦林]\n既然我哥哥阿爾弗里克已經認同你，\n那我也會幫你。\n我來告訴你怎麼叫醒我哥哥貝林。
+say	[Dvalin]\nWe hid ourselves near traces of Freya. The path where I am staying is one that my goddess has walked through.	[德瓦林]\n我們躲在菲依雅留下的痕跡附近。\n我待的這條路，就是我的女神走過的路。
+say	[Dvalin]\nThe air that quietly drifts here holds her fragrant scent. You can use this wind to borrow her power.	[德瓦林]\n這裡靜靜飄盪的空氣中\n留有她的芬芳。\n你可以借這陣風來取得她的力量。
+say	[Dvalin]\nAside from Freya, I have\nno special love for the gods or giants. But I am intrigued by you humans. Your race is one of both love and hatred, life and destruction.	[德瓦林]\n除了菲依雅，\n我對眾神和巨人都沒有特別的感情。\n但我對你們人類很感興趣。\n你們這個種族既有愛也有恨，\n既能創造生命，也會帶來毀滅。
+say	[Dvalin]\nGo now and seek Berling. He is sleeping near a river linked to Mount Mjolnir. Travel West to find the river were Freya's Teardrops have fallen.	[德瓦林]\n現在去找貝林吧。\n他睡在與妙勒尼山脈相連的河流附近。\n往西走，找到菲依雅眼淚落下的那條河。
+say	[Dvalin]\nIf the phantom of water gives you a question, answer it. The answer is the punishment that Odin gave to our goddess.	[德瓦林]\n如果水之幻影向你提問，就回答它。\n答案就是奧丁給我們女神的懲罰。
+say	[Dvalin]\nUntil thousands of Valkyries filled up Valhala, they had to repeatedly live, die, then be reborn the next day only to die again.	[德瓦林]\n直到數千名巴基力充滿英靈殿為止，\n他們必須反覆地活著、死去，\n隔天重生後又再次死去。
+say	[Dvalin]\nThink about\nwho they were.\nThat's all I can tell you.	[德瓦林]\n想想他們是誰。\n我能告訴你的就這些。
+say	[Dvalin]\nSomehow, I know\nyou are the one who\ncan answer the question.\nHahahaha!	[德瓦林]\n不知為什麼，\n我知道你就是能回答那個問題的人。\n哈哈哈哈！
+say	[Dvalin]\nWhy do you keep calling me? I did everything I can do for you. I even gave you the key to the question.	[德瓦林]\n你幹嘛一直叫我？\n我能為你做的都做了。\n連問題的關鍵都告訴你了。
+say	[Dvalin]\nFrom now on,\nit's all up to you.\nNow, go wake Berling...	[德瓦林]\n接下來就全看你了。\n現在，去叫醒貝林吧……
+say	^3355FFThe sight of this bubbling stream refreshes you just by looking at it.^000000	^3355FF光是看著這條冒著泡的溪流，\n就讓人神清氣爽。^000000
+say	[Echoing Voice]\nAlfrik: confirmed.\nDvalin: confirmed.	[迴盪的聲音]\n阿爾弗里克：已確認。\n德瓦林：已確認。
+say	[Echoing Voice]\nPlease answer me.\nOdin punished beautiful\nFreya, and made her curse\nsome humans with her power.	[迴盪的聲音]\n請回答我。\n奧丁懲罰了美麗的菲依雅，\n命她用自己的力量詛咒一些人類。
+say	[Echoing Voice]\nFreya caused an eternal battle, where the combatants were all killed and brought back to life everyday. How many humans were cursed to participate?	[迴盪的聲音]\n菲依雅引發了一場永無止境的戰鬥，\n參戰者每天都被殺死再復活。\n被詛咒參戰的人類有多少人？
+menu	How should I know?!	我怎麼會知道？！
+say	[Echoing Voice]\nFailed.\nFailed...	[迴盪的聲音]\n失敗。\n失敗……
+say	[Echoing Voice]\n...Confirmed.\nShutting down barrier.\nInitiating summoning.	[迴盪的聲音]\n……已確認。\n解除結界。\n開始召喚。
+say	[Berling]\n^333333*Gasp--!*^000000\nThought I was\ngonna drown to death!\nWho woke me up?	[貝林]\n^333333＊噗哈——！＊^000000\n還以為要淹死了！\n是誰把我叫醒的？
+say	[Berling]\nYou're the one that's awakened us? Hahaha, perhaps that's a sign we may see Freya again! Hahahaha!	[貝林]\n是你把我們叫醒的？\n哈哈哈，也許這是我們能再見到菲依雅的徵兆！\n哈哈哈哈！
+say	[Berling]\nWe are indebted to you for reviving us. Okay, I know what you want, and will help you obtain the power of the gods.	[貝林]\n你讓我們復活，我們欠你一份情。\n好，我知道你想要什麼，\n我會幫你得到眾神的力量。
+say	[Berling]\nWhat the...?\nIt's a human?!\nWhat do you want?\nWh-who are you?	[貝林]\n什麼……？\n是人類？！\n你想幹嘛？\n你、你是誰？
+menu	Dvalin wants you to wake up!	德瓦林要我叫醒你！
+menu	Tell me who you are first!	先告訴我你是誰！
+say	[Berling]\nDvalin?!\nYou mean my brother!\nBut he can only be revived if Alfrik is revived. What happened?	[貝林]\n德瓦林？！\n你是說我弟弟！\n可是只有阿爾弗里克復活，他才能復活。\n發生了什麼事？
+say	[{*}]\nUmm...\nLet me explain...	[{*}]\n呃……\n我來解釋一下……
+say	[{*}]\n...So I guess I need to wake up all four of you dwarves so that Brisingamen, which holds Freya's power, can be made again.	[{*}]\n……所以我想，我得叫醒你們四位矮人，\n才能再次打造出蘊含菲依雅力量的女神頸鍊。
+say	[Berling]\nOh! Say that name once again! Freya, the goddess who took my body and soul! Did you just say you want to make her necklace?	[貝林]\n喔！再說一次那個名字！\n菲依雅，奪走我身心的女神！\n你剛剛說想打造她的項鍊？
+say	[Berling]\nHahahaha!\nStop joking around.\nThe Brisingamen is\na one of a kind\nmasterpiece!	[貝林]\n哈哈哈哈！\n別開玩笑了。\n女神頸鍊可是獨一無二的傑作！
+menu	I don't mean the original one, but...	我不是說原版的，而是……
+say	[Berling]\nAh, now I see! You want a replica that has roughly the same power.\nA Brisingamen used by humans!\nVery clever!	[貝林]\n啊，我懂了！\n你想要一個力量差不多的複製品。\n人類用的女神頸鍊！\n真聰明！
+say	[Berling]\nI, on the other hand, do not desire power. I would be happy to own but a strand of my goddess' hair.	[貝林]\n至於我，並不渴望力量。\n只要能擁有一根我的女神的頭髮，\n我就心滿意足了。
+say	[Berling]\nOh Freya...\nThe more of her beauty exists in this world, the happier I'll be. I'm more than willing to help you recreate this memento of Freya.	[貝林]\n喔，菲依雅……\n這世上她的美越多，我就越幸福。\n我非常樂意幫你重現這件菲依雅的紀念品。
+say	[Berling]\nNow, please go and find the last one of my brothers! Poor Grer, perhaps he is still digging silver in that mine for her...	[貝林]\n那麼，請去找我最後一位兄弟吧！\n可憐的格雷爾，\n說不定他還在那座礦坑裡為她挖銀……
+say	[Berling]\nGo and find Grer. I will give you Freya's golden teardrop, but he might have revived on his own...	[貝林]\n去找格雷爾吧。\n我會給你菲依雅的金色淚珠，\n不過他也可能已經自己復活了……
+say	[Berling]\nIf he doesn't trust you, sing this song. You must remember each\nand every word...	[貝林]\n如果他不相信你，就唱這首歌。\n你必須記住每一個字……\n（之後要用英文一字不差地輸入）
+say	[Berling]\n^4d4dffNo jewel in the world can compare.^000000	[貝林]\n^4d4dffNo jewel in the world can compare.\n（世上沒有任何寶石比得上。）^000000
+say	[Berling]\n^4d4dffOur masterpiece made from love.^000000	[貝林]\n^4d4dffOur masterpiece made from love.\n（我們用愛打造的傑作。）^000000
+say	[Berling]\n^4d4dffShe wanted the dazzling necklace.^000000	[貝林]\n^4d4dffShe wanted the dazzling necklace.\n（她想要那耀眼的項鍊。）^000000
+say	[Berling]\n^4d4dffWe wanted the goddess of beauty.^000000	[貝林]\n^4d4dffWe wanted the goddess of beauty.\n（我們想要那美之女神。）^000000
+say	[Berling]\n^4d4dffOur happiest times were with her.^000000	[貝林]\n^4d4dffOur happiest times were with her.\n（和她在一起是我們最幸福的時光。）^000000
+say	[Berling]\nMemorize all five lines of this song exactly. Now take this golden teardrop and please seek out Grer.	[貝林]\n這首歌的五句歌詞要一字不差地背下來\n（包括英文的大小寫和句點）。\n現在帶著這顆金色淚珠，去找格雷爾吧。
+say	[Berling]\nWhere the hell\ndid you come from?\nI, Berling, refuse to\ngive my name to a rude,\nill-bred human like yourself!	[貝林]\n你到底是從哪冒出來的？\n我貝林才不會把名字\n告訴你這種沒禮貌、沒教養的人類！
+say	[{*}]\nWait...\nYour name\nis Berling?	[{*}]\n等等……\n你的名字叫貝林？
+say	[Berling]\nBaaaaahhh!\nQuiet you!\nMind your own\nbusiness!	[貝林]\n吧啊啊啊啊！\n閉嘴！\n少管閒事！
+say	[Berling]\nDid you already forget the lyrics? Let me tell them to you again, so don't forget this time.	[貝林]\n你已經忘了歌詞嗎？\n我再告訴你一次，這次可別忘了。
+say	[{*}]\nBah, no way out.	[{*}]\n唉，沒路了。
+say	[Grer]\nWhat!	[格雷爾]\n什麼！
+say	[{*}]\nLet's see.\nUm, that song.\nWhat was the first line...?	[{*}]\n我想想。\n嗯，那首歌。\n第一句是什麼來著……？\n（請用英文輸入）
+say	[{*}]\n {*}\nThen...ummm..\nThe second line?	[{*}]\n {*}\n然後……嗯……\n第二句呢？
+say	[{*}]\n {*}\nNow, what was\nthe third line...?	[{*}]\n {*}\n接下來，\n第三句是什麼……？
+say	[{*}]\n {*}\nNow, the fourth\nline after that...	[{*}]\n {*}\n然後是第四句……
+say	[{*}]\n {*}\nAlright, now\nfor the last line...	[{*}]\n {*}\n好，最後一句……
+say	[{*}]\n {*}\nAlright, let's give it a try.	[{*}]\n {*}\n好，來試試看吧。
+say	[Grer]\nWha--?\nBerling\ndid send you!	[格雷爾]\n什——？\n真的是貝林派你來的！
+say	[Grer]\nBah!\nI knew it!\nI can't trust you!	[格雷爾]\n哼！\n我就知道！\n不能相信你！
+say	^3355FFYou found a hole filled with some clod and a lump of coal.^000000	^3355FF你找到一個洞，\n裡面有些土塊和一塊煤炭。^000000
+say	[{*}]\nBeh, no way out.	[{*}]\n唉，沒路了。
+say	[Male Voice]\nDon't come any closer!\nHow the hell do I feel\nFreya's presense on you?\nTell me who you are!	[男子的聲音]\n別再靠近了！\n為什麼我會在你身上感覺到菲依雅的氣息？\n說，你是誰！
+menu	I am sent by Berling.	是貝林派我來的。
+menu	Wah, you freaked me out!	哇，嚇死我了！
+say	[Male Voice]\nLies! Lies!\nProve it!\nProve yourself!	[男子的聲音]\n騙人！騙人！\n證明給我看！\n證明你自己！
+say	[Male Voice]\nGet out of here!	[男子的聲音]\n滾出去！
+say	[Male Voice]\nProve it!\nOtherwise, leave me alone and let me mine silver. Silver...! Heh heh heh...	[男子的聲音]\n證明給我看！\n不然就別煩我，讓我挖銀。\n銀……！嘿嘿嘿……
+say	[Grer]\nAs we promised,\nBrisingamen will appear in front of human's eyes. But until then, I shall make jewelry of silver. Mwahahaha~	[格雷爾]\n就像我們約定的，\n女神頸鍊會出現在人類眼前。\n在那之前，我要用銀打造首飾。\n哇哈哈哈～
+say	[Grer]\nMy name is Grer.\nI should have been\nthe last one to be awakened. Now I see that I haven't mined as much silver as I may need.	[格雷爾]\n我叫格雷爾。\n我本該是最後一個醒來的。\n現在看來，我挖的銀還不夠多。
+say	[Grer]\nYou might think gold would better suit a goddess, but no. Silver is what makes her golden hair more beautiful.	[格雷爾]\n你可能以為金子比較配女神，\n但不是。\n銀才能讓她的金髮更加美麗。
+say	[Grer]\nNow that we're revived, there's a good chance that we may see her again. I don't really mind anything else.	[格雷爾]\n既然我們都復活了，\n很有機會再見到她。\n其他的事我都不太在乎。
+say	[Grer]\nI want her spirit and scent to fill this world. I don't want Odin or Heimdall to know our plan.	[格雷爾]\n我希望她的靈魂與香氣充滿這個世界。\n我可不想讓奧丁或海姆達爾知道我們的計畫。
+say	[Grer]\nNow, this doesn't mean\nthat I prefer humans over\ngods or giants, but if it's for Freya, I'll do anything.	[格雷爾]\n這可不代表我喜歡人類勝過眾神或巨人，\n但只要是為了菲依雅，我什麼都願意做。
+say	[Grer]\nAnyway, now my brothers\nhave been revived. For that, I give you my thanks. Someday, you will have the power to challenge the gods.	[格雷爾]\n總之，我的兄弟們都復活了。\n為此，我要向你道謝。\n總有一天，你會擁有挑戰眾神的力量。
+say	[Grer]\nNow, I need to\nget back to my work.\nYou'll need a silver ornament for the necklace, so I'll continue to mine silver.	[格雷爾]\n好了，我得回去工作了。\n項鍊需要銀飾品，\n所以我要繼續挖銀。
+say	[Grer]\nI will be working\nhard to make the most\nbeautiful ornament\nin the world.	[格雷爾]\n我會努力打造出\n世上最美的飾品。
+say	[Grer]\nOkay, you\nmay go back now!\nFarewell.	[格雷爾]\n好了，你可以回去了！\n再會。
+say	[Grer]\nHeh heh...\nWhy are you still\nhere? Your job is done.\nNow, go back to where\nyou came from!	[格雷爾]\n嘿嘿……\n你怎麼還在這裡？\n你的任務已經完成了。\n快回你來的地方去吧！
+say	[Grer]\nWho the\nhell are you?!	[格雷爾]\n你到底是誰？！
+say	[Check]\nPlease enter the password.	[檢查]\n請輸入密碼。
+say	[Check]\nPlease choose a menu.	[檢查]\n請選擇選單。
+menu	No.1	No.1
+menu	No.2	No.2
+menu	No.3	No.3
+menu	No.4	No.4
+menu	god_sl_1	{keep}
+menu	god_eremes	{keep}
+menu	god_brising	{keep}
+menu	god_mjo_0	{keep}
+menu	god_mjo_1	{keep}
+menu	god_mjo_2	{keep}
+menu	god_mjo_3	{keep}
+menu	god_mjo_4	{keep}
+say	^0000FF$God1^000000 = ^FF0000{*}^000000.\n^0000FF$God2^000000 = ^FF0000{*}^000000.\n^0000FF$God3^000000 = ^FF0000{*}^000000.\n^0000FF$God4^000000 = ^FF0000{*}^000000.	{keep}
+say	[Check]\nAre you really sure that you want to reset the entire list of God Globalvar?\nPlease enter the password.	[檢查]\n確定要重設整個 God Globalvar 清單嗎？\n請輸入密碼。
+say	[Check]\nNow, the entire list of God Globalvar is being reset.	[檢查]\n正在重設整個 God Globalvar 清單。
+say	[Check]\nThe command has been canceled.	[檢查]\n指令已取消。
+say	[Check]\nIncorrect password.	[檢查]\n密碼錯誤。
+say	[Check]\nWould you like to change to {*}?\nPlease enter the password.	[檢查]\n要變更為 {*} 嗎？\n請輸入密碼。
+say	[Check]\nThe command {*} has been confirmed.	[檢查]\n指令 {*} 已確認。
+say	[Check]\nDone.	[檢查]\n完成。
+say	[Dwarf Grunburti]\nA human?!\nThis land is full\nof your kind. What\nbrings you here?	[矮人 格倫布路替]\n人類？！\n這片土地到處都是你們這種人。\n你來這裡做什麼？
+say	[Dwarf Grunburti]\nLiving in Midgard and away from\nmy home town is painful enough, let alone facing a whiny human. Leave me alone!	[矮人 格倫布路替]\n離開故鄉住在米德加德已經夠痛苦了，\n更別說還要應付愛發牢騷的人類。\n別煩我！
+menu	Ask him about Dwarves.	問他關於矮人的事。
+menu	Ask him what he is doing.	問他在做什麼。
+menu	Request weapon creation.	請他打造武器。
+say	[Dwarf Grunburti]\nWhat's to know about Dwarves?\nWe're the toughest race. After all, we can live anywhere, no matter\nhow harsh the environment may be.	[矮人 格倫布路替]\n矮人有什麼好問的？\n我們是最強韌的種族。\n畢竟不管環境多嚴苛，我們哪裡都能生活。
+say	[Dwarf Grunburti]\nI doubt your feeble mind can comprehend the how unendurable\nit must be for you to live in my homeland, but you can try.\nTry to imagine.	[矮人 格倫布路替]\n我想你那脆弱的腦袋\n很難理解在我的故鄉生活有多難熬，\n不過你可以試試看。\n試著想像吧。
+say	[Dwarf Grunburti]\nMost of the knowledge and skills that you humans are so proud of were probably handed down from Dwarves.	[矮人 格倫布路替]\n你們人類引以為傲的知識和技術，\n大部分可能都是從矮人傳下來的。
+say	[Dwarf Grunburti]\nThis is especially true in the\ncase of smithing. Even the tools and weapons of the gods were made by my ancestors. You know that?	[矮人 格倫布路替]\n鍛造更是如此。\n就連眾神的工具和武器\n都是我的祖先打造的。\n你知道嗎？
+say	[Dwarf Grunburti]\nWe have the greatest knowlege and skills, but have accepted our fate to live in the cold, barren lands of the Giants.	[矮人 格倫布路替]\n我們擁有最豐富的知識和技術，\n卻接受了命運，\n住在巨人那片寒冷貧瘠的土地上。
+say	[Dwarf Grunburti]\nDid you just ask what I am doing here? Mwahahaha! Waiting for any humans stupid enough to come\nhere so I can kick their ass!	[矮人 格倫布路替]\n你問我在這裡做什麼？\n哇哈哈哈！\n在等笨到跑來這裡的人類，\n好好揍他們一頓！
+say	[Dwarf Grunburti]\nOh don't worry. I'd only humiliate myself by fighting with a weakling like you. Humans are so fragile, but they stubbornly cling to their arrogance and fight amongst\neach other.	[矮人 格倫布路替]\n喔，別擔心。\n跟你這種弱者打只會丟我自己的臉。\n人類那麼脆弱，\n卻頑固地抱著傲慢，還自相殘殺。
+say	[Dwarf Grunburti]\nAs a race, your people are just hopeless. I wouldn't even share the same continent with a human! But alas, I have no choice.	[矮人 格倫布路替]\n你們這個種族真是無藥可救。\n我連跟人類待在同一塊大陸上都不願意！\n可惜我別無選擇。
+say	[Dwarf Grunburti]\nThe path to my hometown\ndisappeared after the war 1,000 years ago. Somehow, I can no longer find the way through the Yggdrasil Tree that will take me back...	[矮人 格倫布路替]\n1,000 年前的戰爭之後，\n回故鄉的路就消失了。\n不知為什麼，我再也找不到\n穿過天地樹回去的路……
+say	[Dwarf Grunburti]\nI'm stuck here in Midgard.\nAt least I was fortunate enough to find this cave. We Dwarves are most cozy living underground, after all.	[矮人 格倫布路替]\n我被困在米德加德了。\n至少我運氣不錯，找到了這個洞窟。\n畢竟我們矮人最喜歡住在地底下了。
+say	[Dwarf Grunburti]\nHmm...\nI'll need some things to make a weapon for you. What exactly were you interested in having?	[矮人 格倫布路替]\n嗯……\n要幫你打造武器，我需要一些東西。\n你到底想要什麼？
+menu	Brisingamen	女神頸鍊
+menu	Megingjard	雷神腰帶
+menu	Sleipnir	史雷普尼爾之靴
+menu	Mjolnir	雷神之錘
+say	[Dwarf Grunburti]\nI will need...\n^0000FF4 Freya's Jewel\n4 Silver Ornament\n3 Snow Crystal\n3 Ripple\n3 Drifting Air\n2 Sapphire\n3 Pearl\n10 Opal\n5 Cursed Ruby\n20 Gold^000000\n1 Necklace^000000...	[矮人 格倫布路替]\n我需要……\n^0000FF菲力亞寶石 4 個\n銀飾品 4 個\n雪的結晶 3 個\n安靜的水波 3 個\n空氣雕像 3 個\n藍寶石 2 個\n珍珠 3 個\n白寶石 10 個\n詛咒紅寶石 5 個\n黃金 20 個^000000\n體力項鍊 1 個^000000……
+say	[Dwarf Grunburti]\nHowever, the time for me to create this Brisingamen has not yet come. You'll have to wait until the seals are released. Mwahahaha!	[矮人 格倫布路替]\n不過，我打造女神頸鍊的時候還沒到。\n你得等到封印解除才行。\n哇哈哈哈！
+say	[Dwarf Grunburti]\nI will need...\n^0000FF1 Gleipnir\n20 Gold\n10 Sapphire\n10 Oridecon\n1 Belt^000000	[矮人 格倫布路替]\n我需要……\n^0000FF魔法鐵鏈 1 個\n黃金 20 個\n藍寶石 10 個\n神之金屬 10 個\n皮帶 1 個^000000
+say	[Dwarf Grunburti]\nHowever, the seals on Megingjard have not yet been released. Until then, you'll have to wait! Bwahahaha!	[矮人 格倫布路替]\n不過雷神腰帶的封印還沒解除。\n在那之前，你只能等！\n噗哈哈哈！
+say	[Dwarf Grunburti]\nI will need...\n^0000FF3 Wheel of the Unknown\n5 Feather of Angel Wing\n3 Sprit of Fish\n4 Amblem of the Sun God\n3 Breath of Spirit\n20 Gold\n10 Elunium\n1 Slotted Boots^000000	[矮人 格倫布路替]\n我需要……\n^0000FF未知的鋸齒輪子 3 個\n天使翅膀羽毛 5 個\n魚的靈魂 3 個\n太陽神的象徵 4 個\n靈魂的呼吸聲音 3 個\n黃金 20 個\n鋁 10 個\n有插槽的戰士長靴 1 個^000000
+say	[Dwarf Grunburti]\nBut even so, I can't create Sleipnir until the seals have been broken. Otherwise, you're out of luck, human. Hahaha~!	[矮人 格倫布路替]\n不過即使如此，\n封印沒破除之前，\n我也做不出史雷普尼爾之靴。\n人類，你運氣不好啊。哈哈哈～！
+say	[Dwarf Grunburti]\nI will need...\n^0000FF2 Thor's Gauntlets\n4 Iron Maiden\n5 Wrath of Valkyrie\n5 Omen of Tempest\n5 Billow\n20 Oridecon\n5 Elunium\n40 Gold\n1 Stunner^000000	[矮人 格倫布路替]\n我需要……\n^0000FF拖爾的鐵手套 2 個\n拷問器具 4 個\n巴基力的憤怒 5 個\n爆風雨的徵兆 5 個\n海浪雕像 5 個\n神之金屬 20 個\n鋁 5 個\n黃金 40 個\n昏迷之錘 1 個^000000
+say	[Dwarf Grunburti]\nBut I can't even create a replica of Mjolnir if the seals are still in place. Until they're released, you'll just have to wait. Bwahaha!	[矮人 格倫布路替]\n不過封印還在的話，\n我連雷神之錘的複製品都做不出來。\n在封印解除之前，你就等著吧。噗哈哈！
+say	[Dwarf Grunburti]\nWe Dwarves have too much pride to demonstrate our skills in front of a lowly human!	[矮人 格倫布路替]\n我們矮人可是很有自尊的，\n才不會在卑微的人類面前展現手藝！
+say	[Dwarf Grunburti]\nStop bothering me and get out of here! Go play with some monsters, you simple minded fool!	[矮人 格倫布路替]\n別煩我，快滾！\n去跟魔物玩吧，你這頭腦簡單的笨蛋！
+say	[Dwarf Grunburti]\nI'll only present\nmy magnificent skills\nto a human of incredibly\nhigh standing!	[矮人 格倫布路替]\n我只會向地位極高的人類\n展現我高超的手藝！
+say	[Dwarf Grunburti]\nAlthough I hate\nmost humans, I have\nno choice but to respect the ones chosen by destiny. Go and bring your ^0000FFguildmaster^000000!	[矮人 格倫布路替]\n雖然我討厭大部分的人類，\n但被命運選中的人，我也不得不尊重。\n去把你們的 ^0000FF公會會長^000000 帶來！
+say	[Dwarf Grunburti]\nAlthough it is very humiliating to present my valuable skills to a human being...	[矮人 格倫布路替]\n雖然在人類面前展現我寶貴的手藝\n是件非常屈辱的事……
+say	[Dwarf Grunburti]\nAll the seals have been released, and he who holds the Emperium is chosen by destiny. I have no choice but to respect you.	[矮人 格倫布路替]\n所有封印都已解除，\n持有華麗金屬的人就是命運選中的人。\n我不得不尊重你。
+say	[Dwarf Grunburti]\nFirst of all, I shall confirm whether or not you have brought all the necessary materials to forge a godly item! I hate it when humans come here without any purpose!	[矮人 格倫布路替]\n首先，我要確認你是否帶齊了\n鍛造神器所需的所有材料！\n我最討厭人類漫無目的地跑來這裡！
+say	[Dwarf Grunburti]\nHmm...\nI guess you\nwant to have\n^0000FFBrisingamen^000000!	[矮人 格倫布路替]\n嗯……\n我猜你想要\n^0000FF女神頸鍊^000000！
+say	[Dwarf Grunburti]\nHmm...\nI guess you\nwant to have\n^0000FFMegingjard^000000!	[矮人 格倫布路替]\n嗯……\n我猜你想要\n^0000FF雷神腰帶^000000！
+say	[Dwarf Grunburti]\nHmm...\nI guess you\nwant to have\n^0000FFSleipnir^000000!	[矮人 格倫布路替]\n嗯……\n我猜你想要\n^0000FF史雷普尼爾之靴^000000！
+say	[Dwarf Grunburti]\nHmm...\nI guess you\nwant to have\n^0000FFMjolnir^000000!	[矮人 格倫布路替]\n嗯……\n我猜你想要\n^0000FF雷神之錘^000000！
+say	[Dwarf Grunburti]\n...\n......	[矮人 格倫布路替]\n……\n…………
+say	[Dwarf Grunburti]\n...\n......\n.........	[矮人 格倫布路替]\n……\n…………\n………………
+say	[Dwarf Grunburti]\n...\n......\n.........\n.............	[矮人 格倫布路替]\n……\n…………\n………………\n……………………
+say	[Dwarf Grunburti]\nHow dare you come here unprepared?! Did you forget what you needed to bring? Listen carefully this time!	[矮人 格倫布路替]\n竟敢沒準備好就跑來？！\n你忘了要帶什麼嗎？\n這次給我仔細聽好！
+say	[Dwarf Grunburti]\nHmmm, but now\nthat the seals have\nbeen released, you must hurry before another human can claim\none of the godly items...	[矮人 格倫布路替]\n嗯，不過既然封印已經解除，\n你得趕在其他人類\n拿走神器之前動作快……
+say	[Dwarf Grunburti]\nHurry...!\nOnce I forge\nBrisingamen,\nthe seals will\nactivate again!	[矮人 格倫布路替]\n快點……！\n我一打造出女神頸鍊，\n封印就會再次啟動！
+say	[Dwarf Grunburti]\nHurry...!\nOnce I forge\nMegingjard,\nthe seals will\nactivate again!	[矮人 格倫布路替]\n快點……！\n我一打造出雷神腰帶，\n封印就會再次啟動！
+say	[Dwarf Grunburti]\nHurry...!\nOnce I forge\nSleipnir,\nthe seals will\nactivate again!	[矮人 格倫布路替]\n快點……！\n我一打造出史雷普尼爾之靴，\n封印就會再次啟動！
+say	[Dwarf Grunburti]\nI will need...\n^0000FF2 Thor's Gauntlets\n4 Iron Maiden\n5 Wrath of Valkyrie\n5 Omen of Tempest\n5 Billow\n20 Oridecon\n5 Elunium\n40 Gold	[矮人 格倫布路替]\n我需要……\n^0000FF拖爾的鐵手套 2 個\n拷問器具 4 個\n巴基力的憤怒 5 個\n爆風雨的徵兆 5 個\n海浪雕像 5 個\n神之金屬 20 個\n鋁 5 個\n黃金 40 個
+say	[Dwarf Grunburti]\nHurry...!\nOnce I forge\nthe Mjolnir,\nthe seals will\nactivate again!	[矮人 格倫布路替]\n快點……！\n我一打造出雷神之錘，\n封印就會再次啟動！
+say	[Dwarf Grunburti]\nHmpf.\nI can't get any work done in here. Come with me to the ^0000FFunderground laboratory^000000 as my guest, human.	[矮人 格倫布路替]\n哼。\n在這裡什麼事都做不成。\n人類，以客人的身分跟我到 ^0000FF地下研究所^000000 來吧。
+say	[Dwarf Grunburti]\nNow hurry up! ^0000FFOnly one of each godly item^000000 will be given to the humans ^FF0000right after all the seals are released^000000!	[矮人 格倫布路替]\n動作快！\n^FF0000所有封印解除後^000000，\n每種神器 ^0000FF只會給人類一件^000000！
+say	[Dwarf Grunburti]\nMuhahahahahaha!\nOut of my sight,\nyou dirty, filthy\nhuman...!	[矮人 格倫布路替]\n哞哈哈哈哈哈哈！\n從我眼前消失吧，\n你這骯髒汙穢的人類……！
+say	[Entrance Notice]\nOnly the most\nworthy of humans\nwill possess the\npower of the gods.	[入口告示]\n只有最有資格的人類\n才能擁有眾神的力量。
+say	[Dwarf Grunburti]\nOne of the godly\nitems has been created,\nand the seals have been\nrestored. You'll have to\nwait until they're all\nreleased again...!	[矮人 格倫布路替]\n已經有一件神器打造出來了，\n封印也已恢復。\n你得等到封印全部再次解除……！
+say	[Dwarf Grunburti]\nBwahahahahahahaa!\nEven though you're\njust a human, I feel\npity for you~	[矮人 格倫布路替]\n噗哈哈哈哈哈哈哈！\n雖然你只是個人類，\n我還是有點同情你～
+say	[Dwarf Grunburti]\nHow in the...\nGet out of here!	[矮人 格倫布路替]\n你到底怎麼……\n給我出去！
+say	[Dwarf Grunburti]\nHow did one of you\nstupid humans get in\nhere?! Only those who\nhold the Emperium can\neven think of entering\nthis place...!	[矮人 格倫布路替]\n你們這些笨人類\n是怎麼跑進來的？！\n只有持有華麗金屬的人\n才有資格進入這裡……！
+say	[Dwarf Grunburti]\nIt's incredibly\nhumiliating to do work for a human. But since destiny has chosen you as the bearer of an Emperium, I have no choice but to oblige your requests.	[矮人 格倫布路替]\n替人類做事真是奇恥大辱。\n不過既然命運選擇你成為華麗金屬的持有者，\n我也只好答應你的要求。
+say	[Dwarf Grunburti]\nWe only have\n^FF000010 minutes^000000 to recreate one godly treasure. After that, the seals will restore themselves and I won't be able to create anything until they're released again...	[矮人 格倫布路替]\n我們只有 ^FF000010 分鐘^000000 能重現一件神器。\n時間一過，封印就會自行恢復，\n在封印再次解除之前，我什麼都做不出來……
+say	[Dwarf Grunburti]\n^FF0000Don't be too slow^000000,\notherwise ^FF0000I will give\nthe chance to another\nhuman^000000 right away!	[矮人 格倫布路替]\n^FF0000動作別太慢^000000，\n不然 ^FF0000我馬上就把機會\n讓給其他人類^000000！
+say	[Dwarf Grunburti]\nNow...!\nChoose the item\nyou wish for me\nto create!	[矮人 格倫布路替]\n那麼……！\n選擇你想要我打造的東西吧！
+say	[Dwarf Grunburti]\nB-Brisingamen?!\nI've never expected\nsuch insolence...!\nThis necklace will never have any meaning in my eyes unless it's worn by the goddess Freya.	[矮人 格倫布路替]\n女、女神頸鍊？！\n沒想到你竟然這麼放肆……！\n除非是女神菲依雅戴著，\n否則這條項鍊在我眼中毫無意義。
+say	[Dwarf Grunburti]\nBut who am I to judge your worthiness? These treasures\nselect their owners with their own will. Let's see if Brisingamen will find you worthy!	[矮人 格倫布路替]\n不過，我又有什麼資格評斷你配不配呢？\n這些寶物會憑自己的意志選擇主人。\n就看女神頸鍊認不認同你吧！
+say	[Dwarf Grunburti]\nOnce again, I need following materials in order to reproduce\nthis godly treasure...	[矮人 格倫布路替]\n再說一次，\n要重現這件神器，我需要以下材料……
+say	[Dwarf Grunburti]\n^0000FF4 Freya's Jewel\n4 Silver Ornament\n3 Snow Crystal\n3 Ripple\n3 Drifting Air\n2 Sapphire\n3 Pearl\n10 Opal\n5 Cursed Ruby\n20 Gold\n1 Necklace^000000	[矮人 格倫布路替]\n^0000FF菲力亞寶石 4 個\n銀飾品 4 個\n雪的結晶 3 個\n安靜的水波 3 個\n空氣雕像 3 個\n藍寶石 2 個\n珍珠 3 個\n白寶石 10 個\n詛咒紅寶石 5 個\n黃金 20 個\n體力項鍊 1 個^000000
+menu	Make Brisingamen.	打造女神頸鍊。
+say	[Dwarf Grunburti]\nNever in my wildest\nimaginings have I thought that I'd be crafting this masterpiece for a mere human. Give me a moment.	[矮人 格倫布路替]\n我做夢也沒想到，\n會替區區一個人類打造這件傑作。\n稍等一下。
+say	[Dwarf Grunburti]\nBut...\nThe seals\nhave just been\nrestored. You'll have to\nwait until they're all\nreleased again...!	[矮人 格倫布路替]\n不過……\n封印才剛恢復。\n你得等到封印全部再次解除……！
+say	[Dwarf Grunburti]\nAh, just look at this dazzling beauty. No other piece of jewelry complemented Freya as well as Brisingamen.	[矮人 格倫布路替]\n啊，看看這耀眼的美麗。\n沒有任何首飾\n能像女神頸鍊這樣襯托菲依雅。
+say	[Dwarf Grunburti]\nIdiot human!\nYou didn't bring\neverything I need to\nrecreate Brisingamen!\nHurry...!	[矮人 格倫布路替]\n笨人類！\n重現女神頸鍊需要的東西，\n你沒帶齊！\n快點……！
+say	[Dwarf Grunburti]\nMuhahahaha~\nSomehow, I figured\nyou'd back out, human!	[矮人 格倫布路替]\n哞哈哈哈哈～\n人類，我就猜到你會打退堂鼓！
+say	[Dwarf Grunburti]\nM- Megingjard?!\nThe girdle of might?!	[矮人 格倫布路替]\n雷、雷神腰帶？！\n那條力量腰帶？！
+say	[Dwarf Grunburti]\nThis belt was worn long ago by Thor, the mightest warrior ever. But since these treasures select their owners, we'll see whether or not it recognizes you as worthy!	[矮人 格倫布路替]\n這條腰帶很久以前\n是由史上最強的戰士索爾所繫。\n不過這些寶物會自己選擇主人，\n就看它認不認同你吧！
+say	[Dwarf Grunburti]\n^0000FF1 Gleipnir\n20 Gold\n10 Sapphire\n10 Oridecon\n1 Belt^000000...	[矮人 格倫布路替]\n^0000FF魔法鐵鏈 1 個\n黃金 20 個\n藍寶石 10 個\n神之金屬 10 個\n皮帶 1 個^000000……
+menu	Make Megingjard.	打造雷神腰帶。
+say	[Dwarf Grunburti]\nTwenty years ago,\nI'd never believe that\nsomething so powerful and dangerous as Megingjard would end up in the hands of a human...	[矮人 格倫布路替]\n二十年前，我絕對不會相信，\n像雷神腰帶這麼強大又危險的東西，\n最後會落到人類手中……
+say	[Dwarf Grunburti]\nHere...\nBe careful with how\nyou use the strength\nof a god. Just a fair\nwarning, human...	[矮人 格倫布路替]\n拿去……\n使用神的力量時要小心。\n人類，我可是先警告你了……
+say	[Dwarf Grunburti]\nIdiot human!\nYou didn't bring\neverything I need to\nrecreate Megingjard!\nHurry...!	[矮人 格倫布路替]\n笨人類！\n重現雷神腰帶需要的東西，\n你沒帶齊！\n快點……！
+say	[Dwarf Grunburti]\nSleipnir...\nNow, understand\nthat I can't create\nthe eight-legged stallion\nof legend. However...	[矮人 格倫布路替]\n史雷普尼爾……\n你要明白，\n我可造不出傳說中的八腳神駒。\n不過……
+say	[Dwarf Grunburti]\nI can create a pair\nof shoes that will possess the power of Sleipnir. It's a strange, but feasible process...	[矮人 格倫布路替]\n我能打造一雙擁有史雷普尼爾力量的鞋子。\n過程很奇特，但做得到……
+say	[Dwarf Grunburti]\n^0000FF3 Wheel of the Unknown\n5 Feather of Angel Wing\n3 Sprit of Fish\n4 Amblem of the Sun God\n3 Breath of Spirit\n20 Gold\n10 Elunium\n1 Slotted Boots^000000...	[矮人 格倫布路替]\n^0000FF未知的鋸齒輪子 3 個\n天使翅膀羽毛 5 個\n魚的靈魂 3 個\n太陽神的象徵 4 個\n靈魂的呼吸聲音 3 個\n黃金 20 個\n鋁 10 個\n有插槽的戰士長靴 1 個^000000……
+menu	Make Sleipnir.	打造史雷普尼爾之靴。
+say	[Dwarf Grunburti]\nI never believed\nthat the speed of\nSleipnir would be\nused by a human.\nGive me a moment...	[矮人 格倫布路替]\n我從沒想過，\n史雷普尼爾的速度\n會被人類拿來用。\n稍等一下……
+say	[Dwarf Grunburti]\nThere...\nWear these, and\nmove with the speed of\nthe legendary Sleipnir...	[矮人 格倫布路替]\n好了……\n穿上它，\n用傳說中史雷普尼爾的速度奔馳吧……
+say	[Dwarf Grunburti]\nIdiot human!\nYou didn't bring\neverything I need to\nrecreate Sleipnir!\nHurry...!	[矮人 格倫布路替]\n笨人類！\n重現史雷普尼爾之靴需要的東西，\n你沒帶齊！\n快點……！
+say	[Dwarf Grunburti]\nM-M-Mjolnir!?\nEven though the\nmoment is at hand,\nI can scarcely believe...	[矮人 格倫布路替]\n雷、雷、雷神之錘！？\n雖然這一刻就在眼前，\n我還是不太敢相信……
+say	[Dwarf Grunburti]\n^333333*Sigh...*^000000\nThis is almost a disgrace to gods and the Dwarf race. But perhaps, wielding Mjolnir may be your destiny...	[矮人 格倫布路替]\n^333333＊唉……＊^000000\n這簡直是眾神和矮人一族的恥辱。\n不過，或許揮舞雷神之錘正是你的命運……
+say	[Dwarf Grunburti]\n^0000FF2 Thor's Gauntlets\n4 Iron Maiden\n5 Wrath of Valkyrie\n5 Omen of Tempest\n5 Billow\n20 Oridecon\n5 Elunium\n40 Gold\n1 Stunner^000000...	[矮人 格倫布路替]\n^0000FF拖爾的鐵手套 2 個\n拷問器具 4 個\n巴基力的憤怒 5 個\n爆風雨的徵兆 5 個\n海浪雕像 5 個\n神之金屬 20 個\n鋁 5 個\n黃金 40 個\n昏迷之錘 1 個^000000……
+menu	Make Mjolnir.	打造雷神之錘。
+say	[Dwarf Grunburti]\nDo not disgrace\nThor, lord of Thunder,\nor you will regret it.\nMark my words...	[矮人 格倫布路替]\n別讓雷神索爾蒙羞，\n不然你會後悔的。\n記住我的話……
+say	[Dwarf Grunburti]\nIt's done.\nTake it. How does\nit feel to hold the world's most powerful weapon in your grasp?	[矮人 格倫布路替]\n完成了。\n拿去吧。\n把世上最強的武器握在手中，\n感覺如何？
+say	[Dwarf Grunburti]\nIdiot human!\nYou didn't bring\neverything I need\nto recreate Mjolnir!\nHurry...!	[矮人 格倫布路替]\n笨人類！\n重現雷神之錘需要的東西，\n你沒帶齊！\n快點……！
+say	[Use in case of emergency]\nPlease enter password.\nIf you wish to cancel, please enter 0.	[緊急時使用]\n請輸入密碼。\n要取消請輸入 0。
+say	[Use in case of emergency]\nPassword is incorrect.	[緊急時使用]\n密碼錯誤。
+say	[Use in case of emergency]\nYou have canceled your request.	[緊急時使用]\n你已取消要求。
+say	[Use in case of emergency]\nWhat services would you like to use?	[緊急時使用]\n要使用什麼服務？
+menu	Turn off Warps.	關閉傳送點。
+menu	Reset Timer.	重設計時器。
+menu	Reset chat room.	重設聊天室。
+say	[Use in case of emergency]\nPress the 'Next' button to turn off warps.	[緊急時使用]\n按下「下一步」按鈕以關閉傳送點。
+say	[Use in case of emergency]\nYou have successfully turned off warps.	[緊急時使用]\n已成功關閉傳送點。
+say	[Use in case of emergency]\nPress the 'Next' button to reset timer.	[緊急時使用]\n按下「下一步」按鈕以重設計時器。
+say	[Use in case of emergency]\nYou have successfully reset timer.	[緊急時使用]\n已成功重設計時器。
+say	[Use in case of emergency]\nPlease press the 'Next' button to reset the arena chat room in que_god01.	[緊急時使用]\n請按下「下一步」按鈕，\n重設 que_god01 的競技場聊天室。
+say	[Use in case of emergency]\nYou have successfully reset the arena chat room (Laboratory Entrance 1/2).	[緊急時使用]\n已成功重設競技場聊天室（研究所入口 1/2）。

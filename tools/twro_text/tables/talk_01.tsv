@@ -1,0 +1,731 @@
+# twro-text-all: npctalk / unittalk / mapannounce / announce / areaannounce / dispbottom / message / showscript / waitingroom text (tools/twro_text_prepare.py)
+# source: upstream/rathena/npc/airports/airships.txt
+# source: upstream/rathena/npc/battleground/flavius/flavius01.txt
+# source: upstream/rathena/npc/battleground/kvm/kvm01.txt
+# source: upstream/rathena/npc/battleground/kvm/kvm03.txt
+# source: upstream/rathena/npc/battleground/tierra/tierra01.txt
+# source: upstream/rathena/npc/cities/louyang.txt
+# source: upstream/rathena/npc/cities/umbala.txt
+# source: upstream/rathena/npc/events/gdevent_aru.txt
+# source: upstream/rathena/npc/events/god_se_festival.txt
+# source: upstream/rathena/npc/instances/EndlessTower.txt
+# source: upstream/rathena/npc/instances/NydhoggsNest.txt
+# source: upstream/rathena/npc/instances/OrcsMemory.txt
+# source: upstream/rathena/npc/instances/SealedShrine.txt
+# source: upstream/rathena/npc/kafras/dts_warper.txt
+# source: upstream/rathena/npc/kafras/functions_kafras.txt
+# source: upstream/rathena/npc/other/arena/arena_aco.txt
+# source: upstream/rathena/npc/other/arena/arena_lvl50.txt
+# source: upstream/rathena/npc/other/arena/arena_lvl60.txt
+# source: upstream/rathena/npc/other/arena/arena_lvl70.txt
+# source: upstream/rathena/npc/other/arena/arena_lvl80.txt
+# source: upstream/rathena/npc/other/arena/arena_party.txt
+# source: upstream/rathena/npc/other/arena/arena_room.txt
+# source: upstream/rathena/npc/other/hugel_bingo.txt
+# source: upstream/rathena/npc/other/marriage.txt
+# source: upstream/rathena/npc/other/monster_race.txt
+# source: upstream/rathena/npc/other/poring_war.txt
+# source: upstream/rathena/npc/other/powernpc.txt
+# source: upstream/rathena/npc/other/pvp.txt
+# source: upstream/rathena/npc/other/turbo_track.txt
+# source: upstream/rathena/npc/quests/okolnir.txt
+talk	We are heading to Einbroch.	我們正前往艾音布羅克。
+talk	We will arrive in Einbroch shortly.	即將抵達艾音布羅克。
+talk	Welcome to Einbroch. Have a safe trip.	歡迎來到艾音布羅克，祝您旅途平安。
+talk	Currently we are in Einbroch. The Airship will take off shortly.	目前停靠於艾音布羅克，飛空艇即將起飛。
+talk	The Airship is now taking off. Our next destination is Lighthalzen.	飛空艇現在起飛，下一個目的地是里希塔樂鎮。
+talk	We are heading to Lighthalzen.	我們正前往里希塔樂鎮。
+talk	We will arrive in Lighthalzen shortly.	即將抵達里希塔樂鎮。
+talk	Welcome to Lighthalzen. Have a safe trip.	歡迎來到里希塔樂鎮，祝您旅途平安。
+talk	Currently we are in Lighthalzen. The Airship will leave shortly.	目前停靠於里希塔樂鎮，飛空艇即將起飛。
+talk	The Airship is leaving the ground. Our next destination is Einbroch.	飛空艇正在離開地面，下一個目的地是艾音布羅克。
+talk	The Airship is now taking off. Our next destination is Juno.	飛空艇現在起飛，下一個目的地是朱諾。
+talk	We are heading to Juno.	我們正前往朱諾。
+talk	We will arrive in Juno shortly.	即將抵達朱諾。
+talk	Welcome to Juno. Have a safe trip.	歡迎來到朱諾，祝您旅途平安。
+talk	Currently we are in Juno. The Airship will leave shortly.	目前停靠於朱諾，飛空艇即將起飛。
+talk	The Airship is leaving the ground. Our next destination is Hugel.	飛空艇正在離開地面，下一個目的地是毀葛。
+talk	We are heading to Hugel.	我們正前往毀葛。
+talk	We will arrive in Hugel shortly.	即將抵達毀葛。
+talk	Welcome to Hugel. Have a safe trip.	歡迎來到毀葛，祝您旅途平安。
+talk	Currently we are in Hugel. The Airship will leave shortly.	目前停靠於毀葛，飛空艇即將起飛。
+talk	The Airship is leaving the ground. Our next destination is Juno.	飛空艇正在離開地面，下一個目的地是朱諾。
+talk	We are heading to Izlude.	我們正前往依斯魯得。
+talk	We will arrive in Izlude shortly.	即將抵達依斯魯得。
+talk	Welcome to Izlude. Have a safe trip.	歡迎來到依斯魯得，祝您旅途平安。
+talk	We are currently in Izlude. The Airship will take off shortly.	目前停靠於依斯魯得，飛空艇即將起飛。
+talk	We are currently in Juno. The Airship will leave shortly.	目前停靠於朱諾，飛空艇即將起飛。
+talk	The Airship is leaving the ground. Our next destination is Rachel.	飛空艇正在離開地面，下一個目的地是拉赫。
+talk	We are heading to Rachel.	我們正前往拉赫。
+talk	We will arrive in Rachel shortly.	即將抵達拉赫。
+talk	Welcome to Rachel. Have a safe trip.	歡迎來到拉赫，祝您旅途平安。
+talk	We are currently in Rachel. The Airship will take off shortly.	目前停靠於拉赫，飛空艇即將起飛。
+talk	The Airship is now taking off. Our next destination is Izlude.	飛空艇現在起飛，下一個目的地是依斯魯得。
+talk	Battle Station	戰場休息站
+talk	Guillaume's Crystal has been destroyed.	吉約姆的水晶已被摧毀。
+talk	Croix's Crystal has been destroyed.	克洛伊的水晶已被摧毀。
+talk	The Guardian protecting Guillaume's Crystal has been slain.	守護吉約姆水晶的守衛已被擊倒。
+talk	The Guardian protecting Croix's Crystal has been slain.	守護克洛伊水晶的守衛已被擊倒。
+talk	Guillaume Vintenar Axl Rose : Let's attack to destroy that Crystal!	吉約姆 二十人隊長 艾克索羅斯：進攻吧，把那顆水晶打碎！
+talk	Croix Vintenar Swandery : Even though Guillaume is struggling to win against us, the victory is ours. Let's show them our power.	克洛伊 二十人隊長 斯萬德里：吉約姆那邊雖然拚命掙扎，勝利終究是我們的。讓他們見識我們的實力吧！
+talk	Marollo VII : Guillaume Marollo, Croix Marollo! And their followers!	馬樂羅七世：吉約姆．馬樂羅、克洛伊．馬樂羅！還有你們的追隨者們！
+talk	Marollo VII : Both camps are competitive, so it's hard to judge which team is superior.	馬樂羅七世：兩邊旗鼓相當，實在難分高下。
+talk	Marollo VII : This battle of Flavian is such a waste of time. I will decide victory and defeat by your progress.	馬樂羅七世：這場瀑拉畢烏斯之戰簡直是浪費時間，我將依你們的戰績來決定勝負。
+talk	Marollo VII : If you can't accept the results, try again in another valley battle!	馬樂羅七世：如果你們不服這個結果，就到別的山谷戰場再戰一場吧！
+talk	Axl Rose, Swandery : Yes, sir.	艾克索羅斯、斯萬德里：遵命，陛下。
+talk	Battle Station 5 Players	戰場休息站 5 人
+talk	The number of Guillaumes is {*}.	吉約姆的人數是 {*} 人。
+talk	The number of Croixes is {*}.	克洛伊的人數是 {*} 人。
+talk	In 1 minute, KVM will start.	1 分鐘後，KVM 戰場即將開始。
+talk	The maximum time for a KVM battle is 5 minutes.	KVM 戰場的時間上限是 5 分鐘。
+talk	Please prepare for the KVM battle.	請為 KVM 戰場做好準備。
+talk	You can buff your people.	現在可以為隊友施放輔助魔法。
+talk	30 seconds remaining to start KVM battle.	距離 KVM 戰場開始還有 30 秒。
+talk	15 seconds remaining to start KVM battle.	距離 KVM 戰場開始還有 15 秒。
+talk	10 seconds remaining to start KVM battle.	距離 KVM 戰場開始還有 10 秒。
+talk	5 seconds remaining to start KVM battle.	距離 KVM 戰場開始還有 5 秒。
+talk	KVM is now commencing.	KVM 戰場現在開始。
+talk	There are not enough players to start the battle	人數不足，無法開始戰鬥。
+talk	1 minute remaining to finish the KVM battle.	距離 KVM 戰場結束還有 1 分鐘。
+talk	30 seconds remaining to finish the KVM battle.	距離 KVM 戰場結束還有 30 秒。
+talk	15 seconds remaining to finish the KVM battle.	距離 KVM 戰場結束還有 15 秒。
+talk	10 seconds remaining to finish the KVM battle.	距離 KVM 戰場結束還有 10 秒。
+talk	5 seconds remaining to finish the KVM battle.	距離 KVM 戰場結束還有 5 秒。
+talk	The KVM battle is over.	KVM 戰場已經結束。
+talk	This battle has ended in a draw.	這場戰鬥以平手收場。
+talk	Guillaume wins!	吉約姆獲勝！
+talk	Congratulations to Guillaume members.	恭喜吉約姆的成員。
+talk	Everyone will be moved to the start point.	所有人即將被移到出發地點。
+talk	Croix wins!	克洛伊獲勝！
+talk	Congratulations to Croix members.	恭喜克洛伊的成員。
+talk	Please apply with the Officer to acquire KVM points.	請向軍官申請以獲得 KVM 點數。
+talk	The Officer will grant you the points for 30 seconds.	軍官會在 30 秒內發放點數。
+talk	In 30 seconds, the Officer will be sent away.	30 秒後，軍官將被送走。
+talk	Unless you talk to the Officer, you cannot gain the points.	沒有和軍官對話的話，就無法獲得點數。
+talk	Please be careful.	請多加留意。
+talk	You will be sent back.	你將被送回去。
+talk	KVM has ended.	KVM 戰場已結束。
+talk	Croix Vintenar Swandery: We destroyed Guillaume's Food Storage. We won that! Wow!	克洛伊 二十人隊長 斯萬德里：我們摧毀了吉約姆的糧倉，我們贏了！哇！
+talk	Guillaume Vintenar Axl Rose : We destroyed Croix's Food Storage. We won that! Wow!	吉約姆 二十人隊長 艾克索羅斯：我們摧毀了克洛伊的糧倉，我們贏了！哇！
+talk	Guillaume Vintenar Axl Rose : The Barricade in the valley has been destroyed! Where's the Blacksmith? We need to rebuild the Barricade!	吉約姆 二十人隊長 艾克索羅斯：山谷裡的路障被摧毀了！鐵匠在哪裡？我們得重建路障！
+talk	Croix Vintenar Swandery : The Barricade in the valley has been destroyed! Where's the Blacksmith? We need to rebuild the Barricade!	克洛伊 二十人隊長 斯萬德里：山谷裡的路障被摧毀了！鐵匠在哪裡？我們得重建路障！
+talk	Guillaume captured a Neutrality Flag, so they have an advantage.	吉約姆占領了中立旗幟，取得優勢。
+talk	Croix captured a Neutrality Flag, so they have an advantage.	克洛伊占領了中立旗幟，取得優勢。
+talk	Guillaume Vintenar Axl Rose : Let's attack to burn down Croix's Food Depot!	吉約姆 二十人隊長 艾克索羅斯：進攻吧，燒掉克洛伊的糧倉！
+talk	Croix Vintenar Swandery : Master of Valhalla! Let us be gifted with unfailing faith and courage!	克洛伊 二十人隊長 斯萬德里：英靈殿的主宰啊！請賜予我們堅定不移的信念與勇氣！
+talk	Marollo VII : Guillaume Marollo, Croix Marollo! Marollo followers!	馬樂羅七世：吉約姆．馬樂羅、克洛伊．馬樂羅！馬樂羅的追隨者們！
+talk	Marollo VII : Both camps are competitive, so no camp would be destroyed easily. That means the Marollo kingdoms will never be defeated!	馬樂羅七世：兩邊旗鼓相當，哪一方都不會輕易潰敗。這代表馬樂羅王國永遠不會被擊敗！
+talk	Marollo VII : I think we'd better terminate the battle, and call it a draw.	馬樂羅七世：我看還是結束這場戰鬥，算平手吧。
+talk	Marollo VII : Hold your royalty and faith for a moment, and let's settle up the battle of Tierra Gorge.	馬樂羅七世：暫且放下你們的忠誠與信念，讓我們來了結提耶拉峽谷之戰吧。
+talk	Axl Rose, Swandery : Yes sir.	艾克索羅斯、斯萬德里：遵命，陛下。
+talk	{*} : Oh God, I'm faaaaaaaaaaaalling~~!!!!	{*}：天啊，我在往下掉啊啊啊啊啊～～！！！！
+talk	Bungee Jump: {*} : Kyaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~~~~~~~	高空彈跳：{*}：呀啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊～～～～～～～
+talk	Bungee Jump: {*} : Wooooooaaaaaaaaaaaaaahhhhhhhhhhhh~~~~~~!	高空彈跳：{*}：喔喔喔喔啊啊啊啊啊啊啊啊啊啊啊啊～～～～～～！
+talk	Kublin: Aargh!	庫布林：啊啊啊！
+talk	Morestone: Stop righ there! You thief!	魔惡斯屯：站住！你這小偷！
+talk	Morestone: I thought I heard Kublin screaming!! Who is there? What happened to Kublin? Hey you!	魔惡斯屯：我好像聽到庫布林在尖叫！！誰在那裡？庫布林怎麼了？喂，說你呢！
+talk	Pierrot Pier: Beep beep beep! Hello, my friends!	小丑皮埃爾：嗶嗶嗶！朋友們，大家好！
+talk	Pierrot Pier: I am happy to hear all the laughter, but without my master's permission, I can't do anything.	小丑皮埃爾：聽到大家的笑聲我很開心，可是沒有主人的許可，我什麼也不能做。
+talk	Pierrot Pier: Did you get permission from Gergath?	小丑皮埃爾：你有得到傑爾高斯的許可嗎？
+talk	Pierrot Pier: Please give me the palm of your hand.	小丑皮埃爾：請把你的手掌伸出來。
+talk	Pierrot Pier: Let me see...	小丑皮埃爾：讓我看看……
+talk	Pierrot Pier: Hm...	小丑皮埃爾：嗯……
+talk	Pierrot Pier: Okay, I see...	小丑皮埃爾：好，我明白了……
+talk	Pierrot Pier: Indeed...	小丑皮埃爾：原來如此……
+talk	Pierrot Pier: Verification completed!	小丑皮埃爾：確認完畢！
+talk	Pierrot Pier: <You're someone who can only think about nonsense everyday, you have no focus at all.>	小丑皮埃爾：「你這個人每天只會胡思亂想，完全無法專心。」
+talk	Pierrot Pier: Hm? You don't think so?	小丑皮埃爾：嗯？你不這麼認為嗎？
+talk	Pierrot Pier: Haha, I'm just kidding. Beep beep. You are the one my master speaks of.	小丑皮埃爾：哈哈，開玩笑的啦。嗶嗶。你就是我主人提到的那個人。
+talk	Pierrot Pier: The game prepared by my lord is very unique, yet simple and fun!	小丑皮埃爾：我家主人準備的遊戲非常特別，簡單又好玩！
+talk	Pierrot Pier: It's called "Find the Treasure Map"!!	小丑皮埃爾：遊戲名稱叫做「尋找藏寶圖」！！
+talk	Pierrot Pier: I will turn this place very white. Veeery white!	小丑皮埃爾：我要把這裡變成一片白茫茫。超～級白茫茫！
+talk	Pierrot Pier: The game instruction is just to find the treasure map within the time limit. ounds easy, right?	小丑皮埃爾：遊戲規則就是在時間限制內找到藏寶圖。聽起來很簡單吧？
+talk	Pierrot Pier: Ladies, and gentlemen.	小丑皮埃爾：各位女士先生。
+talk	Pierrot Pier: Who will find the treasure map in this white world?	小丑皮埃爾：在這個白色的世界裡，誰能找到藏寶圖呢？
+talk	Pierrot Pier: Amongst all of you, who shall be the lucky one?	小丑皮埃爾：在場各位當中，誰會是幸運兒呢？
+talk	Pierrot Pier: Let the game.. Begin!	小丑皮埃爾：遊戲……開始！
+talk	Pierrot Pier: Wow~~!! Success~!! What a success~!!	小丑皮埃爾：哇～～！！成功了～！！大成功～！！
+talk	Pierrot Pier: I, Pierrot Piere, am not a heartless clown! Beep beep.	小丑皮埃爾：我皮埃爾可不是冷血的小丑！嗶嗶。
+talk	Pierrot Pier: I'll give you one more chance. How's that? Beep?	小丑皮埃爾：我再給你一次機會。怎麼樣？嗶？
+talk	Pierrot Pier: Okay, I'm ready to begin. Shall we start? Beep, beep?	小丑皮埃爾：好，我準備好了。我們開始吧？嗶，嗶？
+talk	Pierrot Pier: How did you do it?	小丑皮埃爾：你是怎麼做到的？
+talk	Pierrot Pier: You managed to find a needle in a haystack! Amazing!!	小丑皮埃爾：你居然能大海撈針！太驚人了！！
+talk	Pierrot Pier: You've completeled an unbelievable task, I will give you the wonderful gift my master has prepared!! Ha!	小丑皮埃爾：你完成了不可思議的任務，我要送你我家主人準備的絕妙禮物！！哈！
+talk	Pierrot Pier: Here, take Pierre's Treasure Boxes.	小丑皮埃爾：來，收下皮爾的寶箱吧。
+talk	Pierrot Pier: Seeing your smiles, makes Pierrot feel very happy~ See you next time!	小丑皮埃爾：看到你們的笑容，皮埃爾也好開心～下次再見囉！
+talk	Pierrot Pier: Time is running out, hurry up!	小丑皮埃爾：時間快沒了，快點快點！
+talk	Pierrot Pier: Time is up!	小丑皮埃爾：時間到！
+talk	Gergath : My dear friend, how have you been? This is something I prepared for you.	傑爾高斯：我親愛的朋友，你過得好嗎？這是我為你準備的東西。
+talk	Gergath : Do you still remember when we were young? We fought everyday like we were sworn enemies.	傑爾高斯：你還記得我們小時候嗎？我們天天打架，就像死對頭一樣。
+talk	Gergath : No matter how hard the adults tried, we had no intentions to change. Haha.	傑爾高斯：不管大人怎麼勸，我們都不想改變。哈哈。
+talk	Gergath : But I believe that deep inside, we valued our friendship with each other.	傑爾高斯：不過我相信，在內心深處，我們都很珍惜彼此的友誼。
+talk	Gergath : After I lost my mother's remnants in Mt. Mjolnir, you came to find me.	傑爾高斯：我在妙勒尼山脈弄丟母親的遺物後，是你來找我的。
+talk	Gergath : When you, handed me my mother's remnants, I couldn't even say thank you.	傑爾高斯：你把母親的遺物交到我手上時，我連一聲謝謝都說不出口。
+talk	Gergath : I couldn't say it even as I became an old man.	傑爾高斯：直到我變成老頭子，這句話還是沒能說出口。
+talk	Gergath : I found out about your whereabouts not long ago. I heard you were taking care of orphaned children?	傑爾高斯：我前不久才打聽到你的下落。聽說你在照顧孤兒？
+talk	Gergath : Please accept this as a gift from a useless friend to you and your beloved children. I hope you will like it, haha.	傑爾高斯：請收下這份禮物，這是一個沒用的朋友送給你和你心愛孩子們的心意。希望你會喜歡，哈哈。
+talk	Gergath : Pierrot Pier will help you. I hope you can use this chance to return to the past and enjoy yourself with your children.	傑爾高斯：小丑皮埃爾會幫你的忙。希望你能藉這個機會回到過去，和孩子們好好玩一場。
+talk	[{*}] member of [{*}] is summoning a 'Valkyrie's Present' in 'Juno'.	[{*}]是[{*}]公會的成員，正在朱諾召喚「巴基力的禮物」。
+talk	The summoning ceremony will start in 5 min in Juno.	召喚儀式將於 5 分鐘後在朱諾開始。
+talk	Please come to Juno to encounter the summoning ceremony.	請前往朱諾參與召喚儀式。
+talk	The summoning ceremony will start in 3 min in Juno.	召喚儀式將於 3 分鐘後在朱諾開始。
+talk	The summoning ceremony will start in 1 min in Juno.	召喚儀式將於 1 分鐘後在朱諾開始。
+talk	The first 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第一個「巴基力的禮物」。
+talk	The summoning ceremony will be performed 12 times at five-minute intervals for about one hour.	召喚儀式每隔 5 分鐘進行一次，共 12 次，約持續 1 小時。
+talk	The second 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第二個「巴基力的禮物」。
+talk	The third 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第三個「巴基力的禮物」。
+talk	The fourth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第四個「巴基力的禮物」。
+talk	The fifth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第五個「巴基力的禮物」。
+talk	The sixth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第六個「巴基力的禮物」。
+talk	The seventh 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第七個「巴基力的禮物」。
+talk	The eighth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第八個「巴基力的禮物」。
+talk	The ninth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第九個「巴基力的禮物」。
+talk	The first0 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第十個「巴基力的禮物」。
+talk	The eleventh 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第十一個「巴基力的禮物」。
+talk	The twelfth 'Valkyrie's Present' has been summoned here in Juno by the Wish maiden.	祈願女神在朱諾召喚出了第十二個「巴基力的禮物」。
+talk	The final ceremony will be performed for 5 minutes.	最後一場儀式將進行 5 分鐘。
+talk	The entire ceremony is over now, I am sure all of you had fun.	整場召喚儀式到此結束，相信大家都玩得很開心。
+talk	[{*}] member of [{*}] is summoning a 'Valkyrie's Present' in 'Rachel'.	[{*}]是[{*}]公會的成員，正在拉赫召喚「巴基力的禮物」。
+talk	The summoning ceremony will start in 5 min in Rachel.	召喚儀式將於 5 分鐘後在拉赫開始。
+talk	Please come to Rachel to encounter the summoning ceremony.	請前往拉赫參與召喚儀式。
+talk	The summoning of Valkyrie's Gift will begin in approximately 3 min in Rachel.	巴基力的禮物召喚儀式將於約 3 分鐘後在拉赫開始。
+talk	The summoning ceremony will start in 1 min in Rachel.	召喚儀式將於 1 分鐘後在拉赫開始。
+talk	The first 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第一個「巴基力的禮物」。
+talk	The second 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第二個「巴基力的禮物」。
+talk	The third 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第三個「巴基力的禮物」。
+talk	The fourth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第四個「巴基力的禮物」。
+talk	The fifth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第五個「巴基力的禮物」。
+talk	The sixth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第六個「巴基力的禮物」。
+talk	The seventh 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第七個「巴基力的禮物」。
+talk	The eighth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第八個「巴基力的禮物」。
+talk	The ninth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第九個「巴基力的禮物」。
+talk	The tenth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第十個「巴基力的禮物」。
+talk	The eleventh 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第十一個「巴基力的禮物」。
+talk	The twelfth 'Valkyrie's Present' has been summoned here in Rachel by the Wish maiden.	祈願女神在拉赫召喚出了第十二個「巴基力的禮物」。
+talk	[{*}] member of the [{*}] party has entered the Sealed Shrine.	[{*}]（隊伍[{*}]的成員）已進入封印神殿。
+talk	All apostles of Baphomet are dead!	巴風特的門徒已全數死亡！
+talk	Ancient Hero's Soul : I'll wait for you in front of the altar of fire located at the center	古代英雄之魂：我在位於中央的火之祭壇前等你們。
+talk	Ancient Hero's Soul : Now you can go to the Main Altar's gate. It is located in the Southeast	古代英雄之魂：現在你們可以前往主祭壇的大門了。它就在東南方。
+talk	Ancient Hero's Soul : We don't have enough time! Hurry up!	古代英雄之魂：我們沒有足夠的時間了！快點！
+talk	Ancient Hero's Soul : My body is disappearing... Hurry up!	古代英雄之魂：我的身體正在消失……快點！
+talk	Ancient Hero's Soul : Everything is over... There is no other way but to wait for the next chance...	古代英雄之魂：一切都結束了……只能等待下一次機會了……
+talk	Ancient Hero's Soul : We failed... However... We still have a chance. I hope you will train yourselves until the time comes.	古代英雄之魂：我們失敗了……不過……我們還有機會。希望你們在那一刻來臨之前好好鍛鍊自己。
+talk	You've failed to open the seal of main altar.	你們沒能解開主祭壇的封印。
+talk	Baphomet : Humans... interfering again...	巴風特：人類……又來礙事了……
+talk	Apostle of Baphomet : Humans! Humans have invaded our sanctum!	巴風特的門徒：人類！人類入侵了我們的聖地！
+talk	Apostle of Baphomet : Kill the humans! Do not stop the revival of our Master!	巴風特的門徒：殺了那些人類！不能阻止我們主人的復活！
+talk	Apostle of Baphomet : Hurry up and release the seals of the altars! Our Master's return is upon us!	巴風特的門徒：快解開祭壇的封印！我們主人的歸來就在眼前！
+talk	Apostle of Baphomet : Kill the humans! Don't let them interrupt the revival of our Master!	巴風特的門徒：殺了那些人類！別讓他們打斷我們主人的復活！
+talk	The seal activated by putting magical power into the altar.	注入魔力到祭壇後，封印便啟動了。
+talk	Ancient Hero's Soul : My God! The seal of the Main Altar is weakening!	古代英雄之魂：天啊！主祭壇的封印正在減弱！
+talk	Ancient Hero's Soul : My descendants... Listen carefully to what I'm going to say.	古代英雄之魂：我的後代們……仔細聽我說。
+talk	Ancient Hero's Soul : The altars that control the Main Altar's power are located in the Northeast, Southeast, Southwest and Northwest corners of this room.	古代英雄之魂：掌管主祭壇力量的祭壇，位於這個房間的東北、東南、西南與西北四個角落。
+talk	Ancient Hero's Soul : Find these altars and activate their seals before Baphomet revives.	古代英雄之魂：在巴風特復活之前，找到這些祭壇並啟動它們的封印。
+talk	Baphomet : It's too late, weaklings... Now, you'll feel the despair of death!	巴風特：太遲了，弱者們……現在，你們將感受到死亡的絕望！
+talk	Baphomet : No one can harm me here. You will be my first sacrifice.	巴風特：在這裡沒有人能傷得了我。你們就是我的第一份祭品。
+talk	Baphomet : No! Nonono! How dare these weaklings defeat me!... No!!...	巴風特：不！不不不！這些弱者怎麼敢打敗我！……不！！……
+talk	Ancient Hero's Soul : Don't be discouraged, Baphomet can still be defeated!	古代英雄之魂：別氣餒，巴風特還是可以被打倒的！
+talk	Ancient Hero's Soul : Go to the altars and activate their seals.	古代英雄之魂：前往祭壇，啟動它們的封印。
+talk	Ancient Hero's Soul : Once the seals recover their power, Baphomet will be vulnerable.	古代英雄之魂：只要封印恢復力量，巴風特就會變得不堪一擊。
+talk	Ancient Hero's Soul : You should lure Baphomet to the unsealed Altars. Otherwise, your efforts will be futile.	古代英雄之魂：你們必須把巴風特引到已解開封印的祭壇旁，否則一切努力都是白費。
+talk	Ancient Hero's Soul : We have only 1 hour to stop Baphomet. If time runs out, the power of the seals will be useless.	古代英雄之魂：我們只有 1 小時可以阻止巴風特。時間一到，封印的力量就沒用了。
+talk	Baphomet : It's useless. Make more seals. I'll crush them all. None of you will survive!	巴風特：沒用的。再多設幾道封印吧，我會把它們全部粉碎。你們誰也別想活下來！
+talk	Ancient Hero's Soul : The magical power of the central seal is running out. Go to the central seal and put the magical power.	古代英雄之魂：中央封印的魔力快要耗盡了。前往中央封印，注入魔力。
+talk	Baphomet : krrrr... Now you can't stop me with the seals. All you can do is wait for death!	巴風特：咕嚕嚕……現在你們再也無法用封印阻止我了。你們只能等死！
+talk	Ancient Hero's Soul : We can't stop Baphomet with the magical power of the seals anymore. Now everything depends on God...	古代英雄之魂：我們已經無法再用封印的魔力阻止巴風特了。現在一切只能交給神……
+talk	Ancient Hero's Soul : The seal of the Main Altar is running out. Strengthen the Main Altar's seal!	古代英雄之魂：主祭壇的封印快要耗盡了。加強主祭壇的封印！
+talk	Ancient Hero's Soul : The magical power of the seal at 2 o'clock is running out. Go to 2 o'clock and put the magical power in the seal.	古代英雄之魂：2 點鐘方向封印的魔力快要耗盡了。前往 2 點鐘方向，將魔力注入封印。
+talk	Ancient Hero's Soul : The magical power of the seal at 4 o'clock is running out. Go to 4 o'clock and put the magical power in the seal.	古代英雄之魂：4 點鐘方向封印的魔力快要耗盡了。前往 4 點鐘方向，將魔力注入封印。
+talk	Ancient Hero's Soul : The magical power of the seal at 8 o'clock is running out. Go to 8 o'clock and put the magical power in the seal.	古代英雄之魂：8 點鐘方向封印的魔力快要耗盡了。前往 8 點鐘方向，將魔力注入封印。
+talk	Ancient Hero's Soul : The magical power of the seal at 10 o'clock is running out. Go to 10 o'clock and put the magical power in the seal.	古代英雄之魂：10 點鐘方向封印的魔力快要耗盡了。前往 10 點鐘方向，將魔力注入封印。
+talk	{*} of the party, {*}, is entering the dungeon, Endless Tower.	{*}（隊伍 {*}）正在進入魔物終結塔。
+talk	[ {*} ], seems to be engulfed by a huge vortex	[ {*} ] 似乎被巨大的漩渦吞沒了
+talk	The Purification Stone will be destroyed in one minute.	淨化之石將在 1 分鐘後被摧毀。
+talk	{*}. You will be warped to the {*} Level.	{*}，你將被傳送到第 {*} 層。
+talk	Notice : Taming a monster does not count towards defeating them.	注意：馴服魔物不算擊敗魔物。
+talk	Remaining Monsters on the 1st Level - {*}	第 1 層剩餘魔物 - {*}
+talk	All Monsters on the 1st Level have been defeated.	第 1 層的魔物已全數擊敗。
+talk	Remaining Monsters on the {*} Level - {*}	第 {*} 層剩餘魔物 - {*}
+talk	All Monsters on the {*} Level have been defeated.	第 {*} 層的魔物已全數擊敗。
+talk	Notice : In any abnormal situation where you defeat a monster, you can't advance to the next level!	注意：若以任何異常方式擊敗魔物，將無法前進到下一層！
+talk	Remaining Monsters on the 26th Level - {*}	第 26 層剩餘魔物 - {*}
+talk	All Monsters on the 26th Level have been defeated.	第 26 層的魔物已全數擊敗。
+talk	Remaining Monsters on the 51st Level - {*}	第 51 層剩餘魔物 - {*}
+talk	All Monsters on the 51st Level have been defeated.	第 51 層的魔物已全數擊敗。
+talk	Remaining Monsters on the 76th Level - {*}	第 76 層剩餘魔物 - {*}
+talk	All Monsters on the 76th Level have been defeated.	第 76 層的魔物已全數擊敗。
+talk	Mysterious Voice: Who are you to dare intrude upon my sanctuary?!	神秘的聲音：你是誰，竟敢闖入我的聖域？！
+talk	Guests, huh? I hope you've come here knowing that you'll be buried in this place. If you didn't know, well... it's too late!	客人嗎？希望你們來這裡之前就知道自己會被埋葬在此。如果不知道……那就太遲了！
+talk	This is why you adventurers always end up dead.	所以說，你們這些冒險家才會一個個送命。
+talk	I may applaud you for your courage... Of course, I intend to play with you a little bit first.	我該為你們的勇氣鼓掌……當然，我打算先陪你們玩一玩。
+talk	You know, I like watching humans running around in fear.	你知道的，我喜歡看人類嚇得到處亂跑。
+talk	Let's see who runs fastest. Are you ready?	來看看誰跑得最快。準備好了嗎？
+talk	Remaining Targets {*}ea	剩餘目標 {*} 隻
+talk	Well, I guess they aren't too challenging for you.	嗯，看來這對你們來說並不算太難。
+talk	Let's speed up a little bit, shall we?	那我們把速度加快一點吧？
+talk	I demand an encore!	我要求再來一次！
+talk	Yes, this is getting exciting!	對，越來越刺激了！
+talk	I'll remember you as one of a few that have managed to entertain me.	我會記住你們，你們是少數能讓我開心的人。
+talk	How would you like to play one more round?	要不要再玩一輪？
+talk	Okay, the time has come to make my appearance!	好了，我登場的時刻到了！
+talk	Do you want to know who I am?	你想知道我是誰嗎？
+talk	You'll soon know. Mine is the face of death!	你們很快就會知道。我就是死亡的面貌！
+talk	This... This can't be happening! I can't be defeated!	這……這不可能！我不可能被打敗！
+talk	Nooo! My soul... My shell...! Nooo~!	不～！我的靈魂……我的軀殼……！不～！
+talk	Naght Sieger's body has turned into dark ashes that scattered in the wind.	夜勝魔的身軀化為黑色的灰燼，隨風飄散了。
+talk	{*} party's member {*} has entered the Orc's Memory.	{*} 隊伍的成員 {*} 已進入獸人的記憶。
+talk	High Orc: We need more defenses! Get more people here!	獸人戰士長：我們需要更多防禦！多找些人過來！
+talk	Where are the High Orcs!? Get them to stop the enemies!	獸人戰士長在哪裡！？叫他們去擋住敵人！
+talk	Caution: The army's starting to concentrate at Zone No. 4.	注意：敵軍開始集結在第 4 區。
+talk	Shouts of the Chief Orc of Safeguards: Looks like this will take longer than expected. Summon the Stalactic Golems!	守衛獸人首領大喊：看來會比預期的久。召喚鐘乳巨石怪！
+talk	Stalactic Golems are digging out of the deep underground.	鐘乳巨石怪正從深深的地底鑽出來。
+talk	High Orc: Attack them from behind! Cut off their support!	獸人戰士長：從後面攻擊他們！切斷他們的支援！
+talk	Kruger: Damn... What took you so long!! I don't have all day!!	克魯格：可惡……你們怎麼這麼慢！！我可沒那麼多時間！！
+talk	Kruger: My plan was to let our comrades open the gate, but it's all ruined since I got busted by the Orc Shaman.	克魯格：我原本打算讓同伴們打開大門，但我被獸人薩滿逮到，全都泡湯了。
+talk	Shouts of the Chief Orc of Safeguards: I smell a rat.. Send some patrols to the entrance!!	守衛獸人首領大喊：我聞到不對勁的味道……派幾支巡邏隊到入口去！！
+talk	Kruger: Darn it.. They'll be here any minute. Ok. Listen to me now.	克魯格：該死……他們隨時會到。好，現在聽我說。
+talk	Kruger: The Orc Shaman has sealed the 1st basement by dividing it into 4 zones. Each zone has one Enchanted Orc who has the power to unseal the next zone.	克魯格：獸人薩滿把地下 1 樓封印起來，分成 4 個區域。每個區域都有一隻擁有解開下一區封印之力的被附魔獸人。
+talk	Kruger: Find those Enchanted Orcs and get rid of them to move to the next zone.	克魯格：找出那些被附魔的獸人並解決掉，才能前進到下一區。
+talk	Kruger: Try to avoid encountering Orcs other then the Enchanted ones. Everytime you kill a normal Orc, High Orcs will gather at the last path to the 2nd floor.	克魯格：盡量避免遇到被附魔獸人以外的獸人。每殺死一隻普通獸人，獸人戰士長就會聚集到通往 2 樓的最後一條路上。
+talk	Kruger: In the worst case, the path to the 2nd floor could be completely blocked. For your own sake, you should be as sneaky as possible.	克魯格：最糟的情況下，通往 2 樓的路可能會被完全堵死。為了你們自己好，要盡可能偷偷行動。
+talk	Mission: Sneak in and get rid of the 'Enchanted Orcs'. Avoiding battles with other Orcs is the best way of getting into the 2nd floor.	任務：潛入並解決「被附魔的獸人」。避開與其他獸人的戰鬥，是進入 2 樓的最佳方式。
+talk	Kruger's Whisper: The Orcs here used to be my companions. They just lost their will ever since the Orc Shaman started to control them with her magic.	克魯格的低語：這裡的獸人以前是我的同伴。自從獸人薩滿用魔法控制他們之後，他們就失去了意志。
+talk	Kruger's Whisper: There's nothing we can do but to defeat the Orc Shaman if we want to save the remaining tribes.	克魯格的低語：想拯救剩下的部族，除了打倒獸人薩滿，別無他法。
+talk	Kruger's Whisper: I saw the bodies of our tribe. It seems that the Orc Shaman used those Orcs for her rituals.	克魯格的低語：我看到了我們族人的屍體。獸人薩滿似乎把那些獸人拿去做了儀式。
+talk	Kruger's Whisper: ... It all has to do with me. I am responsible for this evil.	克魯格的低語：……這一切都與我有關。這場災禍是我的責任。
+talk	Please, hang in there!	請撐住！
+talk	We'll get some rest when we get to the 2nd basement after passing through here.	通過這裡抵達地下 2 樓後，我們就能休息一下。
+talk	Warning: High Orcs are gathering near area 3.	警告：獸人戰士長正在第 3 區附近集結。
+talk	Caution: The Forces have started to concentrate at the Shaman's Altar.	注意：敵軍開始集結在薩滿的祭壇。
+talk	Voice from somewhere: Foolish... Do you really think the altar would fall like that?	不知哪裡傳來的聲音：愚蠢……你真以為祭壇會這樣輕易陷落嗎？
+talk	[ Wraiths were summoned by an unknown power ]	[ 惡靈被不明的力量召喚出來了 ]
+talk	Warning: Orc Archer teams are gathering near the altar.	警告：獸人弓箭手部隊正在祭壇附近集結。
+talk	Kruger's Whisper: I'll tell you how to get to the Shaman's altar.	克魯格的低語：我來告訴你們怎麼前往薩滿的祭壇。
+talk	Kruger's Whisper: Do you see the braziers that light the path? Unseal the next zone by strengthening their flames.	克魯格的低語：看到照亮道路的火盆了嗎？加強它們的火焰，就能解開下一區的封印。
+talk	Kruger's Whisper: Of course those monsters won't let you touch the braziers that easily.	克魯格的低語：當然，那些魔物不會讓你們輕易碰到火盆。
+talk	Kruger's Whisper: But still, try keep the battles not too noticable so the Shaman won't guard the altar with her army squad.	克魯格的低語：不過，還是盡量別把戰鬥鬧得太大，免得薩滿派出軍隊守住祭壇。
+talk	Kruger's Whisper: Only the Party Leader can strengthen the flames, so protect your leader.	克魯格的低語：只有隊長能加強火焰，所以要保護好你們的隊長。
+talk	Mission: Unseal the zone by lighting the braziers. They can only be lit in a certain order, so be careful.	任務：點燃火盆來解開區域封印。火盆只能依特定順序點燃，要小心。
+talk	The Chief Orc of Safeguards: Oh!! Looks like I have company. Defeat me if you can!!	守衛獸人首領：喔！！看來有客人來了。有本事就打倒我吧！！
+talk	Orc Sniper: Hah! Pretty impressive that you made it this far, but your foolish little trip ends here...	獸人狙擊手：哈！能走到這裡還真不簡單，不過你們愚蠢的小旅程到此為止了……
+talk	Depraved Orc Spirit: I smell flesh! Hungry! Wanna try some human meat!!	墮落獸人之魂：我聞到肉的味道了！好餓！我想嚐嚐人肉！！
+talk	Shaman Cargalache: Hahaha!! So, you finally made it here. The assassin you sent was just terrible. That stupid Orc is getting cold under my feet.	薩滿 卡爾加拉切：哈哈哈！！你們終於來到這裡了。你們派來的刺客真是差勁。那隻蠢獸人已經在我腳下變冷了。
+talk	Shaman Cargalache: My loyal slave, go get those intruders!	薩滿 卡爾加拉切：我忠誠的奴隸，去抓住那些入侵者！
+talk	Depraved Orc Hero: Whatever you say, my lord.	墮落獸人英雄：遵命，主人。
+talk	Caution: You have been discovered by Shaman Cargalache. Kruger's plan to assassinate the Shaman has failed. You must defeat Cargalache and find traces of Kruger.	注意：你們被薩滿卡爾加拉切發現了。克魯格暗殺薩滿的計畫已經失敗。你們必須打倒卡爾加拉切，並找出克魯格的下落。
+talk	Shaman Cargalache: How... How could this be... How could someone like you...!!	薩滿 卡爾加拉切：怎……怎麼會……像你們這種人怎麼可能……！！
+talk	Shaman Cargalache: How is it that I've been overpowered by mere humans!	薩滿 卡爾加拉切：我怎麼會被區區人類壓制！
+talk	Shaman Cargalache: This... This can't be the end...	薩滿 卡爾加拉切：這……這不可能就這樣結束……
+talk	Shaman Cargalache: I... Can't die... Yet...!	薩滿 卡爾加拉切：我……還不能死……！
+talk	Shaman Cargalache: Defeated by these fools... It can't be happening...!	薩滿 卡爾加拉切：敗給這些蠢貨……不可能……！
+talk	{*}'s party member {*} has entered Nidhoggur's Nest.	{*} 隊伍的成員 {*} 已進入尼德霍格巢穴。
+talk	Nidhoggur's Guardian : Protect the Guardian's Sanctuary. Get rid of the intruders.	尼德霍格的守護者：保護守護者的聖域，排除入侵者。
+talk	All of Nidhoggur's Guardians have been defeated!	尼德霍格的守護者已全數被擊倒！
+talk	World Tree Yggdrasil : There's not much time left. Please hurry.	天地樹：剩下的時間不多了，請快一點。
+talk	World Tree Yggdrasil : My powers are slowly disappearing. Please hurry.	天地樹：我的力量正在慢慢消失，請快一點。
+talk	World Tree Yggdrasil : I'm... almost at my limit... please hurry up.	天地樹：我……快到極限了……請快一點。
+talk	World Tree Yggdrasil : You've failed... but I will use what power I have left... to send you out of here.	天地樹：你們失敗了……不過我會用盡剩下的力量……把你們送出這裡。
+talk	Opening of the Gate has failed.	開啟大門失敗。
+talk	Nidhoggur's Shadow : No more... I can't stand this anymore...	尼德霍格幻影：不要了……我受不了了……
+talk	Nidhoggur's Shadow : I need... I need the World Tree Yggdrasil's powers...	尼德霍格幻影：我需要……我需要天地樹的力量……
+talk	Nidhoggur's Shadow : Destroy... everything...	尼德霍格幻影：毀滅……一切……
+talk	Nidhoggur's Shadow : I will devour all of you... you and the World Tree Yggdrasil.	尼德霍格幻影：我要吞噬你們所有人……連同你們和天地樹。
+talk	Nidhoggur's Shadow : In this chaos... your blood is just what I need.	尼德霍格幻影：在這片混沌中……你們的血正是我所需要的。
+talk	Nidhoggur's Shadow : I will freeze every last drop of your blood.	尼德霍格幻影：我要把你們的每一滴血都凍結。
+talk	Nidhoggur's Shadow : Sleep for eternity in an empty illusion.	尼德霍格幻影：在空虛的幻象中永遠沉睡吧。
+talk	Nidhoggur's Shadow : I'll let you enjoy the pain of dying slowly.	尼德霍格幻影：我會讓你們好好享受慢慢死去的痛苦。
+talk	Nidhoggur's Shadow : World Tree Yggdrasil's guardian... his powers are disappearing...	尼德霍格幻影：天地樹的守護者……他的力量正在消失……
+talk	World Tree Yggdrasil : You did good. Have everyone go to the Magic Circle in the middle, and get ready for the destruction of the nest.	天地樹：你們做得很好。請大家前往中央的魔法陣，準備摧毀巢穴。
+talk	Nidhoggur's Shadow : You're not bad... but I will be your opponent this time.	尼德霍格幻影：你們不賴嘛……不過這次由我來當你們的對手。
+talk	Currently, the Dungeon Teleport Service Provider Election is being held in all major cities. Your participation is appreciated.	目前各大城市正在舉辦地下城傳送服務業者選舉，誠摯歡迎您參與投票。
+talk	All the votes for the Dungeon Teleport Service Provider Election have been received and counted.	地下城傳送服務業者選舉的選票已全數收齊並完成計票。
+talk	The results are now in...	結果出爐了……
+talk	This time, Cool Event Corp. will be the Dungeon Teleport Service Provider.	本次由准它企劃公司擔任地下城傳送服務業者。
+talk	Many thanks to all of you who have voted and shown your support.	感謝所有投票支持的各位。
+talk	This time, Kafra Corporation will be the Dungeon Teleport Service Provider.	本次由卡普拉公司擔任地下城傳送服務業者。
+talk	Wrong storage password.	倉庫密碼錯誤。
+talk	Personal Force, Acolyte Class	個人激鬥，服事系
+talk	Good day! I am Trocco, your host for the Acolyte Class Time Force Battle!	大家好！我是特羅可，服事系限時激鬥的主持人！
+talk	Make your decisions carefully. Here, the right choices make the difference between victory and defeat!	請謹慎做出決定。在這裡，正確的選擇將決定勝負！
+talk	You now have 8 minutes to complete this challenge. Enter the Left Entrance now to begin. Remember that you will be traveling clockwise as you clear the stages.	你們有 8 分鐘可以完成這項挑戰。現在請進入左側入口開始。請記住，你們過關時是依順時針方向前進。
+talk	Time left: 7 Minutes	剩餘時間：7 分鐘
+talk	Time left: 6 Minutes	剩餘時間：6 分鐘
+talk	Time left: 5 Minutes	剩餘時間：5 分鐘
+talk	Time left: 4 Minutes	剩餘時間：4 分鐘
+talk	Time left: 3 Minutes	剩餘時間：3 分鐘
+talk	Time left: 2 Minutes	剩餘時間：2 分鐘
+talk	Time left: 1 Minute	剩餘時間：1 分鐘
+talk	Time's up! I hope you had fun!	時間到！希望你們玩得開心！
+talk	Objective: Destroy all Red Plants!	目標：摧毀所有紅草！
+talk	The North Exit has opened!	北側出口已開啟！
+talk	Objective: Kill at least 10 Drops!	目標：至少擊殺 10 隻土波利！
+talk	Objective: Terminate all Zombies!	目標：消滅所有腐屍！
+talk	The East Exit has opened!	東側出口已開啟！
+talk	As a courtesy, we'll restore some of your HP and SP. Now, head to the next room! Go go go!!	為了表示誠意，我們會回復你們一部分的 HP 和 SP。現在，前往下一個房間吧！衝啊衝啊衝啊！！
+talk	Objective: Obliterate all Orc Zombies!	目標：殲滅所有獸人腐屍！
+talk	The South Exit has opened!	南側出口已開啟！
+talk	Objective: Reach the South Exit while dodging Hydras!	目標：閃避海葵，抵達南側出口！
+talk	Objective: Kill all Archer Skeletons and Firelock Soldiers!	目標：擊殺所有邪骸弓箭手和武士火槍兵！
+talk	The West Exit has opened!	西側出口已開啟！
+talk	Objective: Boss Battle. Please proceed to the room to the north!	目標：頭目戰。請前往北邊的房間！
+talk	Objective: Kill Zombie Prisoners, Skel Prisoners and Zombie Troops!	目標：擊殺腐屍戰俘、邪骸戰俘和腐屍部隊！
+talk	Boss Defeated! The North Exit has opened. Thank you.	頭目已被擊倒！北側出口已開啟。謝謝。
+talk	Objective: Kill all Zombies!	目標：擊殺所有腐屍！
+talk	Objective: Defeat all monsters!	目標：擊敗所有魔物！
+talk	Objective: Obliterate every monster!	目標：殲滅所有魔物！
+talk	Objective: Defeat Gargoyle!	目標：擊敗蝙蝠弓箭手！
+talk	Objective: Kill all Khalitzburgs!	目標：擊殺所有卡利斯格！
+talk	Objective: Kill 1 Ancient Mummy!	目標：擊殺 1 隻狂暴木乃伊！
+talk	The time has come for the Boss Battle. Please move north into the next room...	頭目戰的時刻到了。請往北前進到下一個房間……
+talk	Objective: Defeat the Boss Monster!	目標：擊敗頭目魔物！
+talk	Boss Cleared! The North Exit has opened! Thank you.	頭目已清除！北側出口已開啟！謝謝。
+talk	This broadcast is to inform you about the Acolyte Class Arena.	這是關於服事系競技場的廣播。
+talk	For smoother game play, the Warp Portal in the Final Waiting Room will activate in 1 minute.	為了讓遊戲更順暢，最終等候室的傳送點將於 1 分鐘後啟動。
+talk	Thank you.	謝謝。
+talk	Vendigos: {*} has made a new record in the Arena Time Force Battle - Acolyte Mode. Congratulations!	文迪戈斯：{*} 刷新了競技場限時激鬥（服事系）的紀錄，恭喜！
+talk	Vendigos: {*} has made a new record in the Arena Time Force Battle - Priest: Level 70 or lower. Congratulations!	文迪戈斯：{*} 刷新了競技場限時激鬥（祭司：70 級以下）的紀錄，恭喜！
+talk	Vendigos: {*} has made a new record in the Arena Time Force Battle - Priest: Level 80 or lower. Congratulations!	文迪戈斯：{*} 刷新了競技場限時激鬥（祭司：80 級以下）的紀錄，恭喜！
+talk	Vendigos: {*} has made a new record in the Arena Time Force Battle - Priest: Level 90 or lower. Congratulations!	文迪戈斯：{*} 刷新了競技場限時激鬥（祭司：90 級以下）的紀錄，恭喜！
+talk	Vendigos: {*} has made a new record in the Arena Time Force Battle - Priest: Level 91~{*}. Congratulations!	文迪戈斯：{*} 刷新了競技場限時激鬥（祭司：91～{*} 級）的紀錄，恭喜！
+talk	Individual; Level 50 to 69	個人戰；50 至 69 級
+talk	Good day, my name is Heel and Toe, the guide of Time Force Battle for lvl 50s!	大家好，我叫腳跟與腳尖，是 50 級限時激鬥的嚮導！
+talk	Remember your right decision will save a lot of your time!	記住，正確的決定能替你省下很多時間！
+talk	In order to complete this battle course, you must start from the far left of this room to the clock wise direction. Please move to the far left side. You have 5 minutes from now.	要完成這個戰鬥路線，必須從這個房間的最左側開始，依順時針方向前進。請移動到最左側。從現在起你們有 5 分鐘。
+talk	Remaining Time : 4 minutes 	剩餘時間：4 分鐘 
+talk	Remaining Time : 3 minutes 	剩餘時間：3 分鐘 
+talk	Remaining Time : 2 minutes 	剩餘時間：2 分鐘 
+talk	Remaining Time : 1 minute 	剩餘時間：1 分鐘 
+talk	Your time is over. I hope you had a good time~	時間到了。希望你們玩得愉快～
+talk	In order to clear this battle, you must kill all Smokies!	要通過這場戰鬥，必須擊殺所有狸貓！
+talk	A door to the north room has opened!	通往北邊房間的門已開啟！
+talk	Please escape to the door from monsters!	請逃離魔物，前往那扇門！
+talk	In order to clear this battle, you must kill all Karakasa!	要通過這場戰鬥，必須擊殺所有傘妖！
+talk	Clear! A door to the east room has opened!	通關！通往東邊房間的門已開啟！
+talk	In order to clear this battle, you must kill all Kobolds and escape to the east room!	要通過這場戰鬥，必須擊殺所有犬妖，並逃往東邊的房間！
+talk	A door to the east room has opened!	通往東邊房間的門已開啟！
+talk	In order to clear this battle, you must kill all monsters except obstructor monsters!	要通過這場戰鬥，必須擊殺除了阻礙用魔物以外的所有魔物！
+talk	Clear! A door to the south room has opened!	通關！通往南邊房間的門已開啟！
+talk	In order to clear this battle, you must kill all Drops and escape to the south room!	要通過這場戰鬥，必須擊殺所有土波利，並逃往南邊的房間！
+talk	A door to the south room has opened!	通往南邊房間的門已開啟！
+talk	In order to clear this battle, you must get rid of a Red Plant in the center of this room while dodging attacks from Hydras!	要通過這場戰鬥，必須閃避海葵的攻擊，並消滅房間中央的一隻紅草！
+talk	Clear! A door to the west room has opened!	通關！通往西邊房間的門已開啟！
+talk	Please escape to the north exit!	請逃往北邊出口！
+talk	In order to clear this battle, you must defeat a Vocal!	要通過這場戰鬥，必須擊敗一隻搖滾蝗蟲！
+talk	Boss Clear! - A door at the north has opened. Thank you. 	頭目通關！北邊的門已開啟。謝謝。 
+talk	This broadcast informs you about the restriction for arena lvl 50s.	這是關於 50 級競技場限制的廣播。
+talk	For a smooth game play, exit warp portal will be activated in 1 minute.	為了讓遊戲更順暢，出口傳送點將於 1 分鐘後啟動。
+talk	Please proceed your battle quickly as possible in order to avoid disadvantage. Thank you for your cooperation.	為避免吃虧，請盡快完成戰鬥。感謝您的配合。
+talk	Arena will be reactivated due to an error occurred during battle.	由於戰鬥中發生錯誤，競技場將重新啟動。
+talk	Arena will be activated due to an error occurred in the waiting room.	由於等候室發生錯誤，競技場將啟動。
+talk	Arena will be reactivated.	競技場將重新啟動。
+talk	Individual; Level 60 to 79	個人戰；60 至 79 級
+talk	Good day, my name is Minilover, the guide of Time Force Battle for lvl 60s!	大家好，我叫迷你愛好者，是 60 級限時激鬥的嚮導！
+talk	In order to complete this battle course, you must start from the far left of this room to the clock wise direction. Please move to the far left side. You have 6 minutes from now.	要完成這個戰鬥路線，必須從這個房間的最左側開始，依順時針方向前進。請移動到最左側。從現在起你們有 6 分鐘。
+talk	Remaining Time : 5 minutes 	剩餘時間：5 分鐘 
+talk	In order to clear this battle, you must kill at least 5 Goblins while dodging Rotar Zairos!	要通過這場戰鬥，必須閃避直升機哥布靈，並至少擊殺 5 隻哥布靈！
+talk	Escape to the north exit from the monsters!	請逃離魔物，前往北邊出口！
+talk	In order to clear this battle, you must kill all Mantises!	要通過這場戰鬥，必須擊殺所有螳螂！
+talk	In order to clear this battle, you must kill all non-aggressive monsters while dodging aggressive monsters!	要通過這場戰鬥，必須閃避主動攻擊的魔物，並擊殺所有非主動攻擊的魔物！
+talk	In order to clear this battle, you must kill all monsters except Hydras and Kaphas!	要通過這場戰鬥，必須擊殺除了海葵和釣魚河童以外的所有魔物！
+talk	In order to clear this battle, you must kill all Miyabi Dolls and escape to the south exit!	要通過這場戰鬥，必須擊殺所有米雅畢，並逃往南邊出口！
+talk	In order to clear this battle, you must kill all monsters!	要通過這場戰鬥，必須擊殺所有魔物！
+talk	In order to clear this battle, you must defeat a Goblin Leader!	要通過這場戰鬥，必須擊敗一隻哥布靈首領！
+talk	Boss Clear! - North exit has opened. Thank you.	頭目通關！北邊出口已開啟。謝謝。
+talk	This broadcast informs you about the restriction for arena lvl 60s.	這是關於 60 級競技場限制的廣播。
+talk	Arena will be reactivated due to an error occurred in the waiting room.	由於等候室發生錯誤，競技場將重新啟動。
+talk	Individual; Level 70 to 89	個人戰；70 至 89 級
+talk	Good day, my name is Cadillac, the guide of Time Force Battle for lvl 70s!	大家好，我叫凱迪拉克，是 70 級限時激鬥的嚮導！
+talk	In order to complete this battle course, you must start from the far left of this room to the clock wise direction. Please move to the far left side. You have 7 minutes from now.	要完成這個戰鬥路線，必須從這個房間的最左側開始，依順時針方向前進。請移動到最左側。從現在起你們有 7 分鐘。
+talk	Remaining Time : 6 minutes 	剩餘時間：6 分鐘 
+talk	In order to clear this battle, you must kill all Kobolds!	要通過這場戰鬥，必須擊殺所有犬妖！
+talk	In order to clear this battle, you must kill all Horongs and escape!	要通過這場戰鬥，必須擊殺所有鬼火並逃離！
+talk	In order to clear this battle, you must kill all monsters except Enchanted Peach Trees!	要通過這場戰鬥，必須擊殺除了猴桃木以外的所有魔物！
+talk	In order to clear this battle, you must kill all Stem Worms while dodging Bathories!	要通過這場戰鬥，必須閃避巫婆，並擊殺所有灰森靈！
+talk	In order to clear this battle, you must kill all Argiopes!	要通過這場戰鬥，必須擊殺所有艾吉歐蜈蚣！
+talk	In order to clear this battle, you must kill all Hammer Goblins!	要通過這場戰鬥，必須擊殺所有榔頭哥布靈！
+talk	In order to clear this battle, you must kill an Alice in the center!	要通過這場戰鬥，必須擊殺中央的一隻愛麗絲女僕！
+talk	In order to clear this battle, you must kill a Kobold Leader and all Kobolds!	要通過這場戰鬥，必須擊殺一隻犬妖首領和所有犬妖！
+talk	This broadcast informs you about the restriction for arena lvl 70s.	這是關於 70 級競技場限制的廣播。
+talk	Individual; Level 80 to {*}	個人戰；80 至 {*} 級
+talk	Good day, my name is Octus, the guide of Time Force Battle for lvl 80s!	大家好，我叫歐克特斯，是 80 級限時激鬥的嚮導！
+talk	Remaining Time : 7 minutes 	剩餘時間：7 分鐘 
+talk	In order to clear this battle, you must kill all Nightmares!	要通過這場戰鬥，必須擊殺所有夢魘！
+talk	In order to clear this battle, you must kill all Assaulters!	要通過這場戰鬥，必須擊殺所有風靈龜！
+talk	In order to clear this battle, you must kill all Nine Tails!	要通過這場戰鬥，必須擊殺所有九尾狐！
+talk	In order to clear this battle, you must kill all Walking Petites!	要通過這場戰鬥，必須擊殺所有畢帝特地龍！
+talk	In order to clear this battle, kill all monsters in this room!	要通過這場戰鬥，必須擊殺這個房間裡的所有魔物！
+talk	In order to clear this battle, kill all Fur-Seals while dodging Mermen!	要通過這場戰鬥，必須閃避人魚士兵，並擊殺所有海豹寶寶！
+talk	In order to clear this battle, you must defeat an Ancient Mummy!	要通過這場戰鬥，必須擊敗一隻狂暴木乃伊！
+talk	This broadcast informs you about the restriction for arena lvl 80s.	這是關於 80 級競技場限制的廣播。
+talk	Party Mode - 5 Member Parties	組隊模式 - 5 人隊伍
+talk	Good day, my name is Slipslowrun! I am here to assist you in the party arena battles!	大家好，我叫斯利普斯洛倫！我來協助各位進行組隊競技場的戰鬥！
+talk	The goal of the party arena is eliminating every monster in each room.	組隊競技場的目標，是消滅每個房間裡的所有魔物。
+talk	There is no order to enter one among 3 rooms at 3 direction. But remember you will eliminate all monsters in a room in order to procceed to the next step.	三個方向的 3 個房間，進入順序沒有限制。但請記住，必須消滅一個房間裡的所有魔物，才能進行下一步。
+talk	You have 10 minutes from now. I expect you will do your best! 	從現在起你們有 10 分鐘。期待你們全力以赴！
+talk	Remaining Time : 9 minutes 	剩餘時間：9 分鐘 
+talk	Remaining Time : 8 minutes 	剩餘時間：8 分鐘 
+talk	Time is over! Please make sure you do not leave anything behind you before you leave .	時間到！離開前請確認沒有遺落任何東西。
+talk	A door to the west room has opened!	通往西邊房間的門已開啟！
+talk	A door to the 4th room at the east has opened!	通往東邊第 4 個房間的門已開啟！
+talk	A warp portal at the west has opened! Please clear the 5th room at the end of the west hall! 	西邊的傳送點已開啟！請清除西側走廊盡頭的第 5 個房間！
+talk	A warp portal at the west north room has opened! 	西北邊房間的傳送點已開啟！
+talk	A door to the east room has opened~	通往東邊房間的門已開啟～
+talk	A door to the north room has opened~	通往北邊房間的門已開啟～
+talk	A door at the north has opened~	北邊的門已開啟～
+talk	A door to the west hall has opened~	通往西側走廊的門已開啟～
+talk	A west exit has opened!	西邊出口已開啟！
+talk	Boss stage cleared! An exit at the east has opened! Thank you.	頭目關卡通關！東邊出口已開啟！謝謝。
+talk	This broadcast informs you about the restriction for party arena.	這是關於組隊競技場限制的廣播。
+talk	{*} has renewed the top record in the Arena Time Force Battle level 50. Congratulations!	{*} 刷新了競技場限時激鬥 50 級的最高紀錄，恭喜！
+talk	{*} has renewed the top record in the Arena Time Force Battle level 60. Congratulations!	{*} 刷新了競技場限時激鬥 60 級的最高紀錄，恭喜！
+talk	{*} has renewed the top record in the Arena Time Force Battle level 70. Congratulations!	{*} 刷新了競技場限時激鬥 70 級的最高紀錄，恭喜！
+talk	{*} has renewed the top record in the Arena Time Force Battle level 80. Congratulations!	{*} 刷新了競技場限時激鬥 80 級的最高紀錄，恭喜！
+talk	Party {*} has renewed the top record in the Arena Time Force Battle. Congratulations!	隊伍 {*} 刷新了競技場限時激鬥的最高紀錄，恭喜！
+talk	Givu : You should keep time with popping emotion icons~	吉布：跟著跳出來的表情圖示打拍子吧～
+talk	Emoticon : /lv	表情：/lv
+talk	Emoticon : /gawi	表情：/gawi
+talk	Emoticon : /no1	表情：/no1
+talk	Emoticon : /huk	表情：/huk
+talk	Emoticon : /gg	表情：/gg
+talk	Emoticon : /kis	表情：/kis
+talk	Time is over. Thank you for using my services.	時間到了。感謝您使用我的服務。
+talk	Bingo Waiting Room - 5 People	賓果等候室 - 5 人
+talk	Eukran: Hello, everyone! I'm Eukran, your Bingo Guide~	游克藍：大家好！我是游克藍，你們的賓果嚮導～
+talk	Eukran: Game participants, please enter the Warp Portal at the bottom of your screen and choose a Bingo Plate by entering a number.	游克藍：參加遊戲的各位，請進入畫面下方的傳送點，輸入數字選擇賓果盤。
+talk	Eukran: All participants must choose their Bingo Plates within 3 minutes, or the game will be canceled.	游克藍：所有參加者都必須在 3 分鐘內選好賓果盤，否則遊戲將會取消。
+talk	Eukran: Please enter a number in 5 seconds, or the game will be canceled.	游克藍：請在 5 秒內輸入數字，否則遊戲將會取消。
+talk	Eukran: I'm sorry, but the game has been canceled. Please come again and enjoy a game of Bingo with us!	游克藍：很抱歉，遊戲已被取消。歡迎再來和我們一起玩賓果！
+talk	Eukran: Great, everyone seems to be ready~	游克藍：太好了，大家似乎都準備好了～
+talk	Eukran: Now, let the game begin!	游克藍：那麼，遊戲開始！
+talk	Eukran: I'll announce the Bingo Numbers. If you get 5 lines by matching 5 Bingo Numbers in a straight line on your Bingo Plate, yell out ''Bingo'' to win~	游克藍：我會公布賓果號碼。只要在你的賓果盤上連成 5 條線，就大聲喊出「Bingo」獲勝～
+talk	Eukran: I've announced all of the selected numbers, but I haven't heard anyone yell ''Bingo.''	游克藍：所有選出的號碼都公布完了，但我沒聽到有人喊「Bingo」。
+talk	Eukran: I'll give you all 10 seconds to check if any of you have won. If no one can yell ''Bingo'' in 10 seconds, this game will end without a winner.	游克藍：我給大家 10 秒鐘確認有沒有人獲勝。如果 10 秒內沒人喊「Bingo」，這場遊戲就會在沒有贏家的情況下結束。
+talk	Eukran: I'm sorry, but this game has ended without a winner. Thanks for playing, everyone~	游克藍：很抱歉，這場遊戲沒有產生贏家。謝謝大家參與～
+talk	Eukran: Wow, Bingo! It's Bingo!	游克藍：哇，賓果！賓果了！
+talk	Eukran: {*} has said Bingo!	游克藍：{*} 喊了「Bingo」！
+talk	Eukran: Congratulations, {*}! You will be rewarded with 50 Marvelous Medals.	游克藍：恭喜 {*}！你將獲得 50 個神奇的獎牌。
+talk	Eukran: Congratulations, {*}! You will be rewarded with 1 Marvelous Medal.	游克藍：恭喜 {*}！你將獲得 1 個神奇的獎牌。
+talk	Eukran: Thank you all for participating in the game. See you next time!	游克藍：感謝大家參加遊戲。下次見！
+talk	Eukran: The {*} number is {*}. Please check your Bingo Plate.	游克藍：第 {*} 個號碼是 {*}。請確認你的賓果盤。
+talk	It's the marriage proposal from the groom, Mr. {*}...	這是新郎 {*} 先生的求婚……
+talk	The groom, Mr. {*}, has made his vows to Miss {*}...	新郎 {*} 先生已向 {*} 小姐許下誓言……
+talk	Let's hear what the bride, Miss {*}, has to say...	讓我們聽聽新娘 {*} 小姐怎麼說……
+talk	Next couple, please proceed...	請下一對新人上前……
+talk	I now pronounce you, {*} and {*}, husband and wife.	我現在宣布，{*} 與 {*} 結為夫妻。
+talk	Alas! {*} has rejected {*}'s marriage proposal!	唉呀！{*} 拒絕了 {*} 的求婚！
+talk	You've responded too slowly... Next couple, please proceed.	你們回應得太慢了……請下一對新人上前。
+talk	The Single Monster Race will soon begin. We hope to see many of you participate!	單場魔物賽跑即將開始，期待各位踴躍參加！
+talk	The Single Monster Race Arena has just opened.	單場魔物賽跑競賽場剛剛開放。
+talk	The Single Monster Race arena is now open. Participants should enter the Arena as soon as they can.	單場魔物賽跑競賽場現已開放，參賽者請盡快進入競技場。
+talk	The entrance to the Single Monster Race Arena will close shortly. Participants, please enter the arena now.	單場魔物賽跑競賽場的入口即將關閉，參賽者請現在進入競技場。
+talk	The Single Monster Race Arena's entrance will soon close.	單場魔物賽跑競賽場的入口即將關閉。
+talk	Participants, please enter the Arena before the doors close.	參賽者請在大門關閉前進入競技場。
+talk	The race is now starting. If you missed your chance to enter this race, please try again next time~!	比賽現在開始。如果你錯過了這次入場機會，請下次再來～！
+talk	Welcome to the Monster Race Arena.	歡迎來到魔物賽跑競賽場。
+talk	Feel free to inquire at the help desk whenever you have questions.	有任何問題，歡迎隨時到服務台詢問。
+talk	The Single Monster Race will start in 3 minutes.	單場魔物賽跑將於 3 分鐘後開始。
+talk	Please ask a Ticket Helper if you wish to wager on the race.	如果想在比賽中下注，請洽詢票券服務員。
+talk	The Single Monster Race will start shortly.	單場魔物賽跑即將開始。
+talk	The Monster Race has already begun. Good luck to all the participants.	魔物賽跑已經開始。祝所有參賽者好運。
+talk	We have a winner...!	優勝者出爐了……！
+talk	Monster {*} is the winner of this race!	{*} 號魔物是本場比賽的優勝者！
+talk	If you wagered on Monster {*} in this race, talk to the Medal Distributor to receive your prize!	如果你在這場比賽中押注了 {*} 號魔物，請找獎牌發放員領取獎品！
+talk	Please remember that we can distribute Prize Medals for only 5 minutes after each race.	請注意，每場比賽結束後，我們只會發放神奇的獎牌 5 分鐘。
+talk	The Monster Race is finished! Congratulations to all the winners!	魔物賽跑結束！恭喜所有得獎者！
+talk	Please give your Racing Ticket to the Medal Distributor if you bet on the winning monster.	如果你押中了優勝魔物，請把比賽票券交給獎牌發放員。
+talk	You have 5 minutes to exchange a winning ticket for Prize Medals from the Medal Distributor.	你有 5 分鐘可以向獎牌發放員用中獎的比賽票券兌換神奇的獎牌。
+talk	All tickets become void after this 5 minute period, so winners should claim their prize now.	超過這 5 分鐘後，所有比賽票券都會作廢，得獎者請盡快領獎。
+talk	Please leave the Race Arena before this 5 minute period elapses. Thank you.	請在這 5 分鐘結束前離開賽場。謝謝。
+talk	Attention. We will being preparing for the next race shortly...	請注意。我們即將開始準備下一場比賽……
+talk	We will close the Racing Arena in 1 minute to prepare for the next race.	為了準備下一場比賽，賽場將於 1 分鐘後關閉。
+talk	Participants in the last race should leave the arena as soon as possible.	上一場比賽的參賽者請盡快離開競技場。
+talk	Thank you for your cooperation.	感謝您的配合。
+talk	We hope that you enjoyed the Monster Race arena. Come back again soon~	希望你喜歡魔物賽跑競賽場。歡迎再來～
+talk	The Dual Monster Race will soon begin. We hope to see many of you participate!	雙場魔物賽跑即將開始，期待各位踴躍參加！
+talk	The Dual Monster Race Arena has just opened.	雙場魔物賽跑競賽場剛剛開放。
+talk	The Dual Monster Race arena is now open. Participants should enter the Arena as soon as they can.	雙場魔物賽跑競賽場現已開放，參賽者請盡快進入競技場。
+talk	The entrance to the Dual Monster Race Arena will close shortly. Participants, please enter the arena now.	雙場魔物賽跑競賽場的入口即將關閉，參賽者請現在進入競技場。
+talk	The Dual Monster Race Arena's entrance will soon close.	雙場魔物賽跑競賽場的入口即將關閉。
+talk	The Dual Monster Race will start in 3 minutes.	雙場魔物賽跑將於 3 分鐘後開始。
+talk	The Dual Monster Race will start shortly.	雙場魔物賽跑即將開始。
+talk	The Monster Race is starting now. Good luck, everybody!	魔物賽跑現在開始。大家加油！
+talk	Monster {*} has reached the Finish Line!	{*} 號魔物抵達終點線了！
+talk	The race is over! Monster {*} has reached the Finish Line!	比賽結束！{*} 號魔物抵達終點線了！
+talk	[Recruiting 10 Battle Participants]	[招募 10 名戰鬥參加者]
+talk	[Angeling Team Recruiter]	[天使波利隊招募員]
+talk	The greatest battle of all time, the recruitment for the Deviling Team is over, ring!	史上最偉大的戰鬥，惡魔波利隊的招募已經結束啦，波利！
+talk	Join the proud Angeling Team with angel wings!!	加入擁有天使翅膀的驕傲天使波利隊吧！！
+talk	You got one minute to join the Angeling Team. The battle will be cancelled in 1 minute if not ready!!	你們有 1 分鐘可以加入天使波利隊。1 分鐘內沒準備好，戰鬥就會取消！！
+talk	This is the time to join the great Angeling Team, ring!	現在正是加入偉大天使波利隊的時候，波利！
+talk	This battle is the proud of the porings! Ring! Join the Angeling Team!!	這場戰鬥是波利們的驕傲！波利！加入天使波利隊吧！！
+talk	We don't have much time, ring. Don't let the Devilings contaminate you!	時間不多了，波利。別讓惡魔波利們汙染你！
+talk	Come! Join us!	來吧！加入我們！
+talk	What a pitty! I can't believe that brave warriors are missing!	真可惜！我不敢相信勇敢的戰士竟然不夠！
+talk	Deviling: You can't leave us waiting for ever!! We're going to cancel the battle, ring!	惡魔波利：你們不能讓我們一直等下去！！我們要取消這場戰鬥了，波利！
+talk	...There is nothing we can do, ring... Lets cheer for the next one, ring.	……沒辦法了，波利……為下一次加油吧，波利。
+talk	[Deviling Team Recruiter]	[惡魔波利隊招募員]
+talk	No more good people, the recruitment for the Angeling Team is over, ring!	沒有好人了，天使波利隊的招募已經結束啦，波利！
+talk	Nice members of the Deviling Team! Lets gather, ring!!	惡魔波利隊的好夥伴們！集合吧，波利！！
+talk	The battle will be cancelled if the members aren't recruited in one minute!!	如果 1 分鐘內招募不到成員，戰鬥就會取消！！
+talk	This is the time to join the brave Deviling Team, ring!	現在正是加入勇敢的惡魔波利隊的時候，波利！
+talk	D,E,V,I,L,I,N,G! Deviling Team! Come and join us!	惡、魔、波、利！惡魔波利隊！快來加入我們！
+talk	There ain't much time left, ring! If you wish to became a member of Deviling Team, Come and Join!	剩下的時間不多了，波利！想成為惡魔波利隊的一員，就快來加入！
+talk	D,E,V,I,L,I,N,G! Deviling Team! Come and Join us!!	惡、魔、波、利！惡魔波利隊！快來加入我們！！
+talk	What a pitty! I can't believe there aren't enough players!	真可惜！我不敢相信玩家竟然不夠！
+talk	Angeling: We got no time to wait, stupid Deviling! The battle has been cancelled, ring!	天使波利：我們沒時間等了，笨惡魔波利！戰鬥取消了，波利！
+talk	...Ughhhhhh... Tell me that isn't happening, ring! Right, Be ready for the next one, ring!!	……嗚嗚嗚嗚嗚……告訴我這不是真的，波利！好吧，準備迎接下一次吧，波利！！
+talk	Porings: I am giving you 1 minute. Choose your team, ring!	波利們：給你們 1 分鐘。選擇你們的隊伍，波利！
+talk	Porings: 30 seconds left! Come on, Choose a team now, ring?!!	波利們：只剩 30 秒了！快點，現在就選一隊，波利？！！
+talk	Porings: You sure you're a warrior?!!! I'm disappointed, ring!	波利們：你們確定自己是戰士嗎？！！！我好失望，波利！
+talk	The battle has been canceled since not all teams are full!!	由於不是所有隊伍都已招滿，戰鬥已被取消！！
+talk	The registration of the Angeling Team has been confirmed. The party members must confirm their team with Mr. Doppel.	天使波利隊的登錄已確認。隊伍成員必須向死靈先生確認自己的隊伍。
+talk	The registration of the Deviling Team has been confirmed. The party members must confirm their team with Mr. Doppel.	惡魔波利隊的登錄已確認。隊伍成員必須向死靈先生確認自己的隊伍。
+talk	Deviling Team Recruitment is complete. The battle will be canceled automatically if the Angeling Team Recruitment isn't ready in 1 minute.	惡魔波利隊招募完成。如果天使波利隊在 1 分鐘內還沒招募完成，戰鬥將自動取消。
+talk	Angeling Team Recruitment is complete. The battle will be canceled automatically if the Deviling Team Recruitment isn't ready in 1 minute.	天使波利隊招募完成。如果惡魔波利隊在 1 分鐘內還沒招募完成，戰鬥將自動取消。
+talk	Deviling Team Recruitment failed. The battle will be canceled shortly.	惡魔波利隊招募失敗。戰鬥即將取消。
+talk	Angeling Team Recruitment failed. The battle will be canceled shortly.	天使波利隊招募失敗。戰鬥即將取消。
+talk	Mr. Doppel: Angeling Team of party {*} won the battle!	死靈先生：隊伍 {*} 的天使波利隊贏得了這場戰鬥！
+talk	Mr. Doppel: Deviling Team of party {*} won the battle!	死靈先生：隊伍 {*} 的惡魔波利隊贏得了這場戰鬥！
+talk	Mr. Doppel: Welcome to all the warriors that have come to fight the battle.	死靈先生：歡迎所有前來參加戰鬥的戰士。
+talk	Mr. Doppel: Each member of the team must join the group, and the leader will register their team name.	死靈先生：隊伍的每位成員都必須加入隊伍，並由隊長登錄隊伍名稱。
+talk	Mr. Doppel: You have 50 seconds. Join the group, register it's name and go to the battlefield.	死靈先生：你們有 50 秒。請加入隊伍、登錄隊伍名稱，然後前往戰場。
+talk	Mr. Doppel: You still have 30 seconds. Join the group, register it's name and go to the battlefield.	死靈先生：你們還有 30 秒。請加入隊伍、登錄隊伍名稱，然後前往戰場。
+talk	Mr. Doppel: Time is up. The rules will be explained shortly before the battle.	死靈先生：時間到。戰鬥開始前會馬上說明規則。
+talk	Mr. Doppel: All ready? Let me explain the battle rules.	死靈先生：都準備好了嗎？我來說明戰鬥規則。
+talk	Mr. Doppel: The Angeling Team has to protect 2 Angelings on their bases and, at the same time, eliminate the Devilings on their Deviling Team bases, and vice-versa.	死靈先生：天使波利隊必須保護自己基地上的 2 隻天使波利，同時消滅惡魔波利隊基地上的惡魔波利，反之亦然。
+talk	Mr. Doppel: Your team wins if you eliminate the 2 monsters of the enemy team. The rules are as simple as that.	死靈先生：只要消滅敵隊的 2 隻魔物，你們的隊伍就獲勝。規則就是這麼簡單。
+talk	Mr. Doppel: But the Angelings or the Devilings return to life after a certain period of time, so it's important to eliminate the other Poring quickly, after you have eliminated the first.	死靈先生：不過天使波利或惡魔波利會在一段時間後復活，所以消滅第一隻之後，要盡快消滅另一隻波利。
+talk	Mr. Doppel: Also know that those Porings are furious and will attack everybody, it doesnt matter to what team they belong.	死靈先生：另外要知道，那些波利非常狂暴，不管屬於哪一隊，牠們都會攻擊所有人。
+talk	Mr. Doppel: Basically, the Porings are natural enemies of the humans, so the attack is innevitable, even if both are on the same team.	死靈先生：基本上，波利是人類的天敵，所以就算同隊的人也無法避免被攻擊。
+talk	Mr. Doppel: In certain areas, you will need War Badges that are obtained by eliminating members of the other team. Alright, lets begin!	死靈先生：在某些區域，你們需要戰鬥徽章，那要靠消滅對方隊伍的成員取得。好了，我們開始吧！
+talk	Mr. Doppel: Time is up. Soon, you will be teleported to the Winners Stage.	死靈先生：時間到。你們很快就會被傳送到勝者舞台。
+talk	Mr. Doppel: The Angeling on the 1st base has been killed! 1 point lost!!	死靈先生：第 1 基地的天使波利被擊殺了！失去 1 分！！
+talk	Mr. Doppel: The Angeling on the 1st base has been revived! 1 point gained!!	死靈先生：第 1 基地的天使波利復活了！獲得 1 分！！
+talk	Mr. Doppel: The Angeling on the 2nd base has been killed! 1 point lost!!	死靈先生：第 2 基地的天使波利被擊殺了！失去 1 分！！
+talk	Mr. Doppel: The Angeling on the 2nd base has been revived! 1 point gained!!	死靈先生：第 2 基地的天使波利復活了！獲得 1 分！！
+talk	Mr. Doppel: The Deviling on the 1st base has been killed! 1 point lost!!	死靈先生：第 1 基地的惡魔波利被擊殺了！失去 1 分！！
+talk	Mr. Doppel: The Deviling on the 1st base has been revived! 1 point gained!!	死靈先生：第 1 基地的惡魔波利復活了！獲得 1 分！！
+talk	Mr. Doppel: The deviling on the 2nd base has been killed! 1 point lost!!	死靈先生：第 2 基地的惡魔波利被擊殺了！失去 1 分！！
+talk	Mr. Doppel: The deviling on the 2nd base has been revived! 1 point gained!!	死靈先生：第 2 基地的惡魔波利復活了！獲得 1 分！！
+talk	Mr. Doppel: Allow me to offer a souvenir to the humans that fought bravely for the Porings! Please, speak to Devi.	死靈先生：我要送一份紀念品給為波利英勇奮戰的人類！請找迪比談談。
+talk	Mr. Doppel: Time is up! Let me teleport you.	死靈先生：時間到！我來傳送你們。
+talk	1 min. left	剩餘 1 分鐘
+talk	Time Over.	時間結束。
+talk	Thank you. Please come again.	謝謝。歡迎再度光臨。
+talk	Combat Square players entrance only	戰鬥廣場選手專用入口
+talk	Compete Square viewer's entrance	競技廣場觀眾入口
+talk	Solo Mode	單人模式
+talk	You are now in the Waiting Room where you can check your items and prepare for the race.	你現在位於等候室，可以在這裡檢查道具、為比賽做準備。
+talk	You will have 30 seconds before you are transported to the Starting Line.	你有 30 秒的時間，之後會被傳送到起跑線。
+talk	Please make sure that you have suitable equipment and items with you.	請確認身上帶著合適的裝備與道具。
+talk	The 30 second countdown will begin shortly.	30 秒倒數即將開始。
+talk	30 seconds remaining.	剩餘 30 秒。
+talk	20 seconds remaining.	剩餘 20 秒。
+talk	10 seconds remaining.	剩餘 10 秒。
+talk	5 seconds remaining.	剩餘 5 秒。
+talk	4 seconds remaining.	剩餘 4 秒。
+talk	3 seconds remaining.	剩餘 3 秒。
+talk	2 seconds remaining.	剩餘 2 秒。
+talk	1 second remaining.	剩餘 1 秒。
+talk	You will be transported to the Starting Line shortly.	你即將被傳送到起跑線。
+talk	Welcome to the Turbo Track.	歡迎來到競速場地。
+talk	The game will be hosted for 15 minutes and at least one person must complete the entire course.	遊戲將進行 15 分鐘，且至少要有一個人跑完整個賽道。
+talk	We hope you will do your best.	希望各位全力以赴。
+talk	The game will begin after a 5 second countdown. Everyone, please take your positions behind the Starting Line.	遊戲將在 5 秒倒數後開始。請大家在起跑線後方就位。
+talk	The countdown will commence shortly.	倒數即將開始。
+talk	Now! The race has begun! Go Go Go!!	現在！比賽開始了！衝啊衝啊衝啊！！
+talk	Remember that this is a 15 minute race. After 15 minutes, everyone will be transported out of the race track.	請記住，這是一場 15 分鐘的比賽。15 分鐘後，所有人都會被傳送出賽道。
+talk	You have 14 minutes left.	你還剩 14 分鐘。
+talk	You have 13 minutes left.	你還剩 13 分鐘。
+talk	You have 12 minutes left.	你還剩 12 分鐘。
+talk	You have 11 minutes left.	你還剩 11 分鐘。
+talk	You have 10 minutes left.	你還剩 10 分鐘。
+talk	You have 9 minutes left.	你還剩 9 分鐘。
+talk	You have 8 minutes left.	你還剩 8 分鐘。
+talk	You have 7 minutes left.	你還剩 7 分鐘。
+talk	You have 6 minutes left.	你還剩 6 分鐘。
+talk	You have 5 minutes left.	你還剩 5 分鐘。
+talk	You have 4 minutes left.	你還剩 4 分鐘。
+talk	You have 3 minutes left.	你還剩 3 分鐘。
+talk	You have 2 minutes left.	你還剩 2 分鐘。
+talk	You have 1 minute left.	你還剩 1 分鐘。
+talk	You have 30 seconds left.	你還剩 30 秒。
+talk	You have 20 seconds left.	你還剩 20 秒。
+talk	You have 10 seconds left.	你還剩 10 秒。
+talk	You have 5 seconds left.	你還剩 5 秒。
+talk	You have 4 seconds left.	你還剩 4 秒。
+talk	You have 3 seconds left.	你還剩 3 秒。
+talk	You have 2 seconds left.	你還剩 2 秒。
+talk	You have 1 second left.	你還剩 1 秒。
+talk	Time's up!	時間到！
+talk	The race is over.	比賽結束。
+talk	[Everyone will be transported to a Waiting Room.]	[所有人將被傳送到等候室。]
+talk	{*} has just passed the Log Bridge course!	{*} 剛通過了獨木橋路段！
+talk	{*} has just passed the Cube Hills course!	{*} 剛通過了方塊山丘路段！
+talk	{*} has just passed the Cursed Desert!	{*} 剛通過了詛咒沙漠！
+talk	{*} has just passed the Single Snail course!	{*} 剛通過了單行蝸牛路段！
+talk	{*} has just passed the Snake Dice course!	{*} 剛通過了蛇行骰子路段！
+talk	{*} has just passed the Small Cave course! Hurry, you're almost at the finish!	{*} 剛通過了小洞窟路段！快點，終點就在眼前了！
+talk	{*} has just arrived at the Finish Line! Congratulations!	{*} 剛抵達終點線！恭喜！
+talk	{*} is second to reach the Finish Line! Congratulations!	{*} 第二個抵達終點線！恭喜！
+talk	{*} is third to reach the Finish Line! Congratulations!	{*} 第三個抵達終點線！恭喜！
+talk	{*} has just passed the Flasher Maze!	{*} 剛通過了閃光迷宮！
+talk	{*} has joined the Turbo Track Hall of Honor!	{*} 加入了競速場地榮譽殿堂！
+talk	This is the ending broadcast for Turbo Track {*}.	這是競速場地 {*} 的結束廣播。
+talk	For smooth game play, the game will end in approximately 1 minute.	為了讓遊戲更順暢，遊戲將在約 1 分鐘後結束。
+talk	At that time, a Warp portal will open.	屆時傳送點將會開啟。
+talk	Players in the arena must be ready to leave through the Warp Portal.	賽場內的玩家請準備好從傳送點離開。
+talk	In the meantime, winners must proceed to receive their rewards as soon as possible.	在此期間，得獎者請盡快前往領取獎品。
+talk	Players within the arena must be in ready to enter the warp.	賽場內的玩家請準備好進入傳送點。
+talk	Thank you for visiting Al De Baran Turbo Track.	感謝您造訪艾爾帕蘭競速場地。
+talk	In the meantime, winners must procceed to receive their rewards as soon as possible.	在此期間，得獎者請盡快前往領取獎品。
+talk	Al De Baran Turbo Track is brought to you by...	艾爾帕蘭競速場地由以下單位贊助……
+talk	[Al De Baran Kafra Corporation Headquarters]	[艾爾帕蘭卡普拉公司總部]
+talk	[Al De Baran Guild Castle Management Luina]	[艾爾帕蘭公會城管理員 路易南]
+talk	[Blacksmith Union]	[鐵匠公會]
+talk	And [Comodo Casino].	以及[克魔島賭場]。
+talk	Once again, we'd like to thank our sponsors.	再次感謝我們的贊助商。
+talk	Have a good day.	祝您有愉快的一天。
+talk	This is the ending broadcast of Turbo Track Solo Mode.	這是競速場地單人模式的結束廣播。
+talk	For smooth game play, the game will end in approximately 1 minute from now.	為了讓遊戲更順暢，遊戲將在約 1 分鐘後結束。
+talk	At this time, the warp portal will open.	屆時傳送點將會開啟。
+talk	Players within the arena must be ready for this.	賽場內的玩家請做好準備。
+talk	In the meantime, the winner must procceed to receive rewards as soon as possible.	在此期間，得獎者請盡快前往領取獎品。
+talk	{*} is now entering the Small Cave! {*} is now in the lead!	{*} 現在進入小洞窟！{*} 目前領先！
+talk	{*} is now entering the Single Snail! {*} is now in the lead!	{*} 現在進入單行蝸牛路段！{*} 目前領先！
+talk	{*} is currently in First Place!	{*} 目前位居第一！
+talk	A [Normal Mode - Solo] game will end shortly.	[普通模式 - 單人] 遊戲即將結束。
+talk	A [Normal Mode - 4 Person] game will end shortly.	[普通模式 - 4 人] 遊戲即將結束。
+talk	A [Normal Mode - 8 Person] game will end shortly.	[普通模式 - 8 人] 遊戲即將結束。
+talk	A [Normal Mode - 16 Person] game will end shortly.	[普通模式 - 16 人] 遊戲即將結束。
+talk	A [Expert Mode - 4 Person] game will end shortly.	[專家模式 - 4 人] 遊戲即將結束。
+talk	A [Expert Mode - 8 Person] game will end shortly.	[專家模式 - 8 人] 遊戲即將結束。
+talk	A [Expert Mode - 16 Person] game will end shortly.	[專家模式 - 16 人] 遊戲即將結束。
+talk	Congratulations! {*} has ranked Number One in the Turbo Track Hall of Honor!	恭喜！{*} 登上競速場地榮譽殿堂第一名！
+talk	Congratulations! {*} has ranked Second in the Turbo Track Hall of Honor!	恭喜！{*} 登上競速場地榮譽殿堂第二名！
+talk	Congratulations! {*} has ranked Third in the Turbo Track Hall of Honor!	恭喜！{*} 登上競速場地榮譽殿堂第三名！
+talk	Congratulations! {*} has ranked Fourth in the Turbo Track Hall of Honor!	恭喜！{*} 登上競速場地榮譽殿堂第四名！
+talk	Congratulations! {*} has ranked Fifth in the Turbo Track Hall of Honor!	恭喜！{*} 登上競速場地榮譽殿堂第五名！
+talk	Congratulations! {*} just won a [Normal Mode - 4 Person] game!	恭喜！{*} 剛贏得一場 [普通模式 - 4 人] 的遊戲！
+talk	Congratulations! {*} just won a [Normal Mode - 8 Person] game!	恭喜！{*} 剛贏得一場 [普通模式 - 8 人] 的遊戲！
+talk	Congratulations! {*} just won a [Normal Mode - 16 Person] game!	恭喜！{*} 剛贏得一場 [普通模式 - 16 人] 的遊戲！
+talk	Congratulations! {*} just won an [Expert Mode - 4 Person] game!	恭喜！{*} 剛贏得一場 [專家模式 - 4 人] 的遊戲！
+talk	Congratulations! {*} just won an [Expert Mode - 8 Person] game!	恭喜！{*} 剛贏得一場 [專家模式 - 8 人] 的遊戲！
+talk	Congratulations! {*} just won an [Expert Mode - 16 Person] game!	恭喜！{*} 剛贏得一場 [專家模式 - 16 人] 的遊戲！
+talk	Wish Maiden: The gate of Okolnir is open! Don't forget you only have one hour.	祈願女神：奧克尼勒的大門已經開啟！別忘了你們只有一個小時。
+talk	[{*}], of the guild [{*}] has opened the gates to the realm of Okolnir.	[{*}]（[{*}]公會）開啟了通往奧克尼勒領域的大門。
+talk	Wish Maiden: How does it feel to see shadows of the past. This is only the beginning.	祈願女神：看到過去的幻影，感覺如何？這只是個開始。
+talk	Wish Maiden: The things you seeing are not real, don't be caught in the Mystic garden.	祈願女神：你們所見的一切都不是真實的，別被困在神秘花園裡。
+talk	The Mystic garden exit is now open.	神秘花園的出口現已開啟。
+talk	Wish Maiden : Do your best, Okolnir will disappear in one hour!	祈願女神：加油吧，奧克尼勒將在一小時後消失！
+talk	Okolnir will disappear in 30 minutes.	奧克尼勒將在 30 分鐘後消失。
+talk	Okolnir will disappear in 20 minutes.	奧克尼勒將在 20 分鐘後消失。
+talk	Okolnir will disappear in 10 minutes.	奧克尼勒將在 10 分鐘後消失。
+talk	Okolnir will disappear in 5 minutes.	奧克尼勒將在 5 分鐘後消失。
+talk	Okolnir will disappear in 4 minutes.	奧克尼勒將在 4 分鐘後消失。
+talk	Okolnir will disappear in 3 minutes.	奧克尼勒將在 3 分鐘後消失。
+talk	Okolnir will disappear in 2 minutes.	奧克尼勒將在 2 分鐘後消失。
+talk	Okolnir will disappear in 1 minutes.	奧克尼勒將在 1 分鐘後消失。
+talk	Okolnir has begun to disappear.	奧克尼勒已開始消失。
+talk	Wish Maiden: ... You will fall into a deep sleep within Okolnir... 	祈願女神：……你們將在奧克尼勒中陷入沉睡……
+talk	Wish Maiden: ..Have courage ... and await your chance again... 	祈願女神：……拿出勇氣……等待下一次機會吧……

@@ -1,0 +1,553 @@
+# source: rathena/npc/quests/first_class/tu_merchant.txt
+# source: rathena/npc/quests/first_class/tu_sword.txt
+# source: rathena/npc/quests/first_class/tu_thief01.txt
+say	[Guarnien]	[加甯]
+say	Hello stranger.\nI wish I could\noffer you help\non your adventures...	你好啊，陌生人。\n真希望我能在你的冒險路上幫上點忙……
+say	[Guarnien]\nHowever, what I have to teach would only benefit Merchants. Trading and money making are my areas of expertise. If you have any Merchant friends, send them to me.	[加甯]\n不過，我能教的東西只對商人有用。買賣和賺錢是我的專長。\n如果你有商人朋友，就叫他們來找我吧。
+say	[Guarnien]\nTechnically, yes, you're a Merchant, but I know an expert when I see one. You've been through the Merchant life before, I can tell!	[加甯]\n嚴格說來，你確實是商人沒錯，但行家一眼就看得出來。\n你以前就當過商人了，我看得出來！
+say	We can't even begin\nto fathom the number\nof markets and people\nout there in this wide,\nwide world of ours.	這個廣闊無邊的世界裡，\n市場和人多到我們根本無從想像。
+say	[Guarnien]\nAll of them are possible customers and business partners. Of course, it'll be up to you to meet them.\nIf you can be sincerely kind to everyone that you meet, you'll\nhave no problem.	[加甯]\n他們全都可能是你的客人或生意夥伴。當然，能不能認識他們就看你自己了。\n只要你真心善待遇到的每個人，就不會有問題。
+say	I believe it's time\nfor my final lecture.\nI'll discuss the definitive\nskill of the Merchant: ^871F78Vending^000000. Please listen carefully.	我想，是時候上最後一堂課了。\n我要講的是商人最具代表性的技能：^871F78露天商店^000000。請仔細聽好。
+say	[Guarnien]\nThe Vending skill is an active skill which allows you to open your own shop where you stand. Vending allows you to do real business with other people.	[加甯]\n露天商店是主動技能，可以讓你在站著的地方開起自己的商店。\n有了露天商店，你就能跟其他人做真正的生意。
+say	[Guarnien]\nHowever, you can only vend items that are stored in your PushCart,\nso you'll need one of those. The maximum price you can set for\neach item is 99,990,000 Zeny.	[加甯]\n不過，你只能販賣手推車裡的物品，所以得先有一台手推車。\n每樣物品最高可以定價 99,990,000 Zeny。
+say	[Guarnien]\nBasically, you've got to learn the Push Cart skill first before you can learn the Vending skill.	[加甯]\n基本上，你得先學會手推車使用，才能學露天商店。
+say	[Guarnien]\nThe higher the level of the Vending skill, the more items you can vend at one time. Vending is mastered at Skill Level 10.	[加甯]\n露天商店的等級越高，一次能販賣的物品就越多。\n露天商店最高可以學到 10 級。
+say	[Guarnien]\nLevel 1 Vending allows you\nto vend a total of 3 items at one time. Each time you level up the Vending skill, the total number of items you can vend will\nincrease by one.	[加甯]\n1 級露天商店一次可以販賣 3 樣物品。\n露天商店每升 1 級，能販賣的物品總數就多 1 樣。
+say	But I see that you must already know that, huh? Well, seeing as you're so clever, I think you've earned this little prize~	不過看來你早就知道了吧？既然你這麼聰明，這份小獎品就送給你吧～
+say	But it looks like I just put my foot in my mouth. I'm sorry, I didn't notice that you already mastered the Vending skill...	不過看來我說錯話了。抱歉，我沒注意到你已經把露天商店練滿了……
+say	[Guarnien]\nYou're such an\nexcellent student!\nPlease, take this\nlittle reward for\nall your efforts~	[加甯]\n你真是個優秀的學生！\n請收下這份小禮物，犒賞你的努力～
+say	For your final assignment, I will ask you to learn the Vending skill up to Skill Level 4. Of course, once you do, I'll give you a little reward. I'll be waiting, so do your best~	最後一項作業，我要你把露天商店學到 4 級。\n當然，學會之後我會給你一點小獎勵。我等你，加油喔～
+say	So...\nHow much have\nyou learned\nabout Vending?	那麼……\n露天商店你學得怎麼樣了？
+say	Excellent!\nYou've taught yourself well. Here, you've earned this little reward~	太棒了！\n你自學得很好。來，這份小獎勵是你應得的～
+say	Oh, I see that you're very serious about being a Merchant. I'm proud that you've managed to master this skill! Here, you deserve this reward!	喔，看來你是認真想當個商人。你把這個技能練滿了，我真為你驕傲！來，這份獎勵是你應得的！
+say	Hmm...\nHaven't learned Level 4 Vending yet, huh? Just keep in mind that being able to vend things is one\nof the defining characteristics of being a Merchant!	嗯……\n還沒學到 4 級露天商店啊？要記住，能擺攤做生意正是商人最大的特色之一！
+say	[Guarnien]\nAh, now you have mastered the fundamentals of the Merchant class. Just keep practicing the basic principles, like researching the market for item prices, and you should be fine.	[加甯]\n啊，現在你已經掌握商人的基本功了。只要持續練習基本原則，像是調查物品的市場行情，就不會有問題。
+say	[Guarnien]\nAlthough everything we do is for money, never forget customer needs and always sell your products at a suitably fair price. Otherwise, no one may buy your goods!	[加甯]\n雖然我們做什麼都是為了錢，但千萬別忘了顧客的需求，商品一定要賣得公道。\n不然的話，可能沒人會買你的東西！
+say	[Guarnien]\nWell, there's nothing more I can teach you for now. Go out into the world and make your mark as a Merchant.	[加甯]\n好了，目前我已經沒什麼能教你的了。出去闖蕩世界，以商人的身分闖出名號吧。
+say	[Guarnien]\nAnd feel free to\nvisit me whenever\nthe mood strikes you.\nGood luck to you~	[加甯]\n有空的話，隨時歡迎來找我。\n祝你好運～
+say	Now to talk about\n^871F78Push Cart^000000. First off, you need to know Level 5 Increase Weight Limit before you can even learn the Push Cart skill.	接下來談談^871F78手推車使用^000000。首先，你得先把負重量上升學到 5 級，才能學手推車使用。
+say	[Guarnien]\nPush Cart can be mastered at\nSkill Level 10. This skill allows you to carry a Push Cart with you. You can carry a maximum of 100 different kinds of items that weigh less than 8,000.	[加甯]\n手推車使用最高可以學到 10 級。這個技能讓你可以帶著手推車走。\n手推車最多可以裝 100 種物品，總重量要在 8,000 以內。
+say	[Guarnien]\nAs you can see, this skill is an advanced form of the Increase Weight Limit skill. You can procure a PushCart from most Kafra Ladies for a certain fee.	[加甯]\n你也看得出來，這個技能算是負重量上升的進階版。\n手推車可以付一筆費用，向大部分的卡普拉職員租用。
+say	[Guarnien]\nOnce you have rented a Cart, you can hold on to it so long as you don't take it off. The disadvantage to using a PushCart is that your movement speed is reduced to\nalmost half! Horrible, isn't it?	[加甯]\n租了手推車之後，只要不卸下就能一直帶著。\n用手推車的缺點是移動速度會降到將近一半！很糟吧？
+say	[Guarnien]\nFortunately, when you increase\nthe level of the Push Cart skill, your movement speed will slowly be restored. With Push Cart Level 10, a PushCart won't slow you\ndown at all!	[加甯]\n幸好，手推車使用的等級提升後，移動速度就會慢慢恢復。\n手推車使用到 10 級時，推著手推車也完全不會變慢！
+say	Ah, and I see that you've been focusing on learning Push Cart. Although you might still have a problem with your movement\nspeed, it shouldn't be a big deal.\nWell done~	啊，看來你一直專心在學手推車使用。雖然移動速度可能還是有點問題，但應該不礙事了。\n做得好～
+say	Wonderful! You've already\nmastered the Push Cart skill.\nYou truly deserve a little bit of a reward~	太棒了！你已經把手推車使用練滿了。\n這點小獎勵是你應得的～
+say	For now, why don't\nyou learn the Push Cart\nskill up to Level 4? Once\nyou do that, I can go on to\nmy next lecture.	現在，你先把手推車使用學到 4 級吧？\n學會之後，我就可以開始下一堂課了。
+say	So, have you\nlearned Push Cart up\nto Level 4 like I asked?	那麼，你照我說的，把手推車使用學到 4 級了嗎？
+say	Well done~\nYou've been a very\ncooperative student.\nYou deserve a little\nreward for your effort~	做得好～\n你真是個配合度很高的學生。\n這點小獎勵是你努力應得的～
+say	Excellent!\nYou've actually went above and beyond mastered the Push Cart skill. Great work!	太棒了！\n你居然超出要求，把手推車使用練滿了。做得很好！
+say	Still not there, huh?\nWell, remember that you need\nLevel 5 Increase Weight Limit before you can learn the Push\nCart skill. I hope that helps.	還沒學到啊？\n記得，要先把負重量上升學到 5 級，才能學手推車使用。希望這對你有幫助。
+say	[Guarnien]\nNext time, I'll talk about the skill that sets Merchants apart from all the other classes: ^871F78Vending^000000. So don't miss it!	[加甯]\n下次我要講的技能，是讓商人跟其他職業截然不同的：^871F78露天商店^000000。可別錯過了！
+say	Ah, ready to\nlearn already,\nare you? Alright,\nlet me tell you\nabout ^871F78Over Charge^000000.	啊，已經準備好要學了嗎？\n好，那我來跟你說說^871F78高價賣出^000000。
+say	[Guarnien]\nLike Discount, Over Charge is a Passive skill that can be mastered at Skill Level 10. Therefore, it doesn't require SP to use it.	[加甯]\n高價賣出跟低價買進一樣是被動技能，最高可以學到 10 級。\n所以使用時不需要消耗 SP。
+say	[Guarnien]\nOver Charge allows you to sell items to NPC shops for more Zeny. The higher your Over Charge Skill Level, the more Zeny you'll receive for items sold to NPCs.	[加甯]\n高價賣出可以讓你把物品賣給 NPC 商店時拿到更多 Zeny。\n高價賣出等級越高，賣東西給 NPC 拿到的 Zeny 就越多。
+say	Ah, you've already learned Level 4 Over Charge. Perfect! Let me give you a little reward~	啊，你已經把高價賣出學到 4 級了。太好了！給你一點小獎勵吧～
+say	Amazing! You've already mastered the Over Charge skill! You must have wanted this reward badly~	真厲害！你已經把高價賣出練滿了！你一定很想要這份獎勵吧～
+say	Personally, I think you should learn this skill for sure! For your next assignment, learn Over Charge up to Level 4. It shouldn't be too difficult to do.	我個人認為這個技能一定要學！\n下一項作業，請把高價賣出學到 4 級。應該不會太難才對。
+say	[Guarnien]\nOnce you do that,\nwe can talk about\nmore advanced stuff.\nDo your best~	[加甯]\n學會之後，我們就可以談更進階的東西了。\n加油喔～
+say	So...\nHow is it going\nwith learning that\n^871F78Over Charge^000000 skill?	那麼……\n^871F78高價賣出^000000學得怎麼樣了？
+say	Nice work!\nI can tell that\nyou've done just\nas I asked. Please,\ntake this little reward~	做得好！\n看得出來你完全照我說的做了。\n來，請收下這份小獎勵～
+say	Whoa...\nYou actually\nmastered Over Charge?\nMost impressive! You deserve a small reward for your work!	哇……\n你居然把高價賣出練滿了？\n真了不起！這份小獎勵是你努力應得的！
+say	Mm? You haven't\nlearned Over Charge\nup to Skill Level 4 yet?\nThere's no rush, but I won't be able to lecture on anything until you finish this little task.	嗯？你還沒把高價賣出學到 4 級嗎？\n不用急，不過在你完成這項小任務之前，我沒辦法再教你別的東西。
+say	[Guarnien]\nNext time, I'll discuss the\nPush Cart skill. Be ready for this lecture, as Push Cart is one of the more important skills for a Merchant.	[加甯]\n下次我要講手推車使用。好好準備這堂課吧，手推車使用可是商人比較重要的技能之一。
+say	Let me see those\nRed Potions. Now,\nhow much did you\npay for these...?	讓我看看那些紅色藥水。\n那麼，你花了多少錢買的……？
+say	[Guarnien]\nAh...!\nIt looks like...\nYou were scammed!\nD-don't worry, though,\nI won't tell anybody.	[加甯]\n啊……！\n看來……\n你被坑了！\n別、別擔心，我不會告訴任何人的。
+say	[Guarnien]\nOh well, it happens even to the best of us. Just think of this as an invaluable learning experience.	[加甯]\n唉，再厲害的人也會碰上這種事。就當作是一次寶貴的學習經驗吧。
+say	[Guarnien]\nNow, why don't you go to Prontera and try to buy 10 Red Potions from an NPC for the cheapest price again?	[加甯]\n那麼，你再去普隆德拉一趟，試著用最便宜的價格向 NPC 買 10 瓶紅色藥水吧？
+say	Let me see those\nRed Potions. Ah, it seems you researched the market and bought the cheapest ones! Great work!	讓我看看那些紅色藥水。\n啊，看來你有調查過行情，買到最便宜的了！做得好！
+say	[Guarnien]\nAlright, next time, we'll talk about the skill that you can learn after knowing how to Discount:\n^871F78Over Charge^000000.	[加甯]\n好，下次我們來談學會低價買進之後可以學的技能：\n^871F78高價賣出^000000。
+say	Hmm...\nYou'll find some NPCs\nselling 10 Red Potions\nin Prontera. Your task\nis to buy the potions\nfor the cheapest price.	嗯……\n普隆德拉有幾個 NPC 在賣紅色藥水。\n你的任務是用最便宜的價格買到 10 瓶。
+say	[Guarnien]\nFirst, you'll probably want to research the market price for Red Potions. And always, be careful of scammers and cheats!	[加甯]\n首先，你大概會想先調查紅色藥水的市場行情。還有，隨時都要小心騙子和奸商！
+say	Alright...\nI've given it some thought and I've come up with a little challenge for you. Bring me... 10 Red Potions!	好……\n我想了想，替你準備了一個小挑戰。帶 10 瓶紅色藥水來給我！
+say	[Guarnien]\nIt's not too hard, but the stipulation I'm adding is that you've got to find the merchant selling Red Potions for the cheapest price.	[加甯]\n這不算太難，不過我加了一個條件：你得找到紅色藥水賣得最便宜的商人。
+say	[Guarnien]\nSo first, you'll need to research the market price for Red Potions. Also, be careful of scammers! If the price is too good to be true, it usually is.	[加甯]\n所以首先，你得調查紅色藥水的市場行情。還有，小心騙子！\n價格好到不像真的，通常就不是真的。
+say	[Guarnien]\nHa ha ha, let me make your goal a bit less confusing. You will need to buy 10 Red Potions from an NPC in Prontera.	[加甯]\n哈哈哈，我把目標講得簡單一點吧。你要在普隆德拉向 NPC 買 10 瓶紅色藥水。
+say	[Guarnien]\nProntera's a bit far from here, isn't it? I'll just use this Kafra Warp-- Mahnsoo has a bunch for\nsome reason --to send you there right now. Get ready...!	[加甯]\n普隆德拉離這裡有點遠吧？我就用這張卡普拉傳送券──曼秀不知道為什麼有一大堆──現在就把你送過去。準備好……！
+say	Ah, you're back!\nNow, I was going\nto tell you about\nthe Discount skill, right?	啊，你回來啦！\n我剛才是要跟你講低價買進這個技能，對吧？
+say	[Guarnien]\nThe ^871F78Discount^000000 skill allows you to buy items at lower prices from NPC shops. It is a ^871F78Passive Skill^000000 which is always in effect and does not consume SP.	[加甯]\n^871F78低價買進^000000可以讓你用更低的價格向 NPC 商店買東西。\n這是^871F78被動技能^000000，效果一直存在，不消耗 SP。
+say	[Guarnien]\nThe Discount skill is\nmastered at ^871F78Level 10^000000. The higher the skill level, the less you have to pay for items at NPC shops.	[加甯]\n低價買進最高可以學到^871F78 10 級^000000。\n技能等級越高，在 NPC 商店買東西付的錢就越少。
+say	Oooh, good work.\nI see that you've\nraised your Discount\nto Level 4 already.\nHere, take this\nsmall reward~	喔～做得好。\n看來你已經把低價買進升到 4 級了。\n來，收下這份小獎勵～
+say	Incredible!\nYou've actually mastered the Discount skill! You're such a great student. You deserve a bit of a reward!	真不可思議！\n你居然把低價買進練滿了！你真是個好學生。這點獎勵是你應得的！
+say	Alright! Now, in order to become closer towards becoming a true Merchant, I want you to learn the Discount skill up to Level 4.	好！為了離真正的商人更近一步，我要你把低價買進學到 4 級。
+say	[Guarnien]\nIt'd be nicer if you could\nmaster it, but you might be more interested in devoting your time to other skills.	[加甯]\n能練滿當然更好，不過你可能比較想把時間花在其他技能上。
+say	[Guarnien]\nStill, you can't ignore the fact that bargaining is an essential skill for a Merchant! Come back to me when you're ready~	[加甯]\n不過，殺價是商人必備的技能，這點你可不能忽視！準備好了再來找我吧～
+say	So, how is it going with learning the Discount skill? Like I always say, if you can't make a bargain, you can't be a Merchant!	低價買進學得怎麼樣了？我常說，不會殺價就當不了商人！
+say	Ah, you've learned\nhow to use the Discount skill\nwell enough. Good, here's a little reward for your hard work~	啊，你已經把低價買進學得很不錯了。很好，這是犒賞你努力的小獎勵～
+say	Not yet, huh?\nWell, you should be able to reach that goal soon. After all, it's one of the basics of being a Merchant!	還沒啊？\n嗯，你應該很快就能達成目標了。畢竟這是商人的基本功之一！
+say	[Guarnien]\nAlright, my next lesson will hopefully offer you a bit more of a challenge. Come back when you think you're ready, alright?	[加甯]\n好，下一堂課希望能給你多一點挑戰。覺得自己準備好了再來找我，好嗎？
+say	Ah, you've come back to learn more. Let's see, what was I going to tell you about... Right, Mammonite!	啊，你回來繼續學啦。我看看，接下來要講什麼……對了，金錢攻擊！
+say	[Guarnien]\n^871F78Mammonite^000000 is a skill that lets you greatly damage targets with Zeny. Money really is power!	[加甯]\n^871F78金錢攻擊^000000是用 Zeny 對目標造成大量傷害的技能。\n錢果然就是力量！
+say	[Guarnien]\nThe upside is that it inflicts great damage and only uses a little SP. However, the downside is that it will also consume your Zeny!	[加甯]\n優點是傷害很高，而且只消耗一點 SP。\n不過缺點是也會消耗你的 Zeny！
+say	[Guarnien]\nSo if you use this skill too often, you might end up bankrupt! So be really careful. Also, as the Skill Level for Mammonite increases, so does the attack strength and Zeny consumption.	[加甯]\n所以這個技能用太兇的話，可能會害你破產！一定要非常小心。\n另外，金錢攻擊的技能等級越高，攻擊力和消耗的 Zeny 也會跟著增加。
+say	Ah, I see that you've already tried this skill. How much money have you wasted using Mammonite? Not too much, I hope.	啊，看來你已經試過這個技能了。你用金錢攻擊花掉多少錢了？希望不會太多。
+say	[Guarnien]\nWell, since you're still green, I feel awfully sorry if you've wasted Zeny. Why don't you take this as compensation?	[加甯]\n你還是新手，要是害你浪費了 Zeny，我會很過意不去。這個就當作補償吧？
+say	[Guarnien]\nOkay. Now I think we're ready for me to discuss the ^871F78Discount^000000 skill. Come back when you'd like me to tell you more about it, okay?	[加甯]\n好。我想現在可以來講^871F78低價買進^000000了。想聽的時候再來找我，好嗎？
+say	Okay. Now I think we're ready for me to discuss the ^871F78Discount^000000 skill. Come back when you'd like me to tell you more about it, okay?	好。我想現在可以來講^871F78低價買進^000000了。想聽的時候再來找我，好嗎？
+say	So...\nDid you learn the\nIncrease Weight Limit\nskill up to Level 4\nlike I asked?	那麼……\n你照我說的，把負重量上升學到 4 級了嗎？
+say	Ah. I can tell that you have. Not bad! By now you should be able to learn the ^871F78Discount^000000 skill, but I'll teach you about that later.	啊，看得出來你學了。不錯嘛！現在你應該可以學^871F78低價買進^000000了，不過那個我之後再教。
+say	[Guarnien]\nThere are a few other basic skills which you can learn right away that I'll talk about first. Let's not rush~	[加甯]\n還有幾個馬上就能學的基本技能，我先講那些。別急嘛～
+say	[Guarnien]\nFirst, there's the ^871F78Item Appraisal^000000 skill. This ability, once you've learned it, allows you to ^871F78identify unknown items^000000.	[加甯]\n首先是^871F78物品鑑定^000000。學會這個能力後，就可以^871F78鑑定未知的物品^000000。
+say	[Guarnien]\nThis skill works exactly like a ^871F78Magnifier^000000, so you won't have to spend any Zeny on them. Also, this skill is mastered at ^871F78Level 1^000000.	[加甯]\n這個技能的效果跟^871F78放大鏡^000000完全一樣，所以你不必再花 Zeny 買放大鏡。\n另外，這個技能^871F78 1 級^000000就練滿了。
+say	[Guarnien]\nI see in your eyes that you've already learned to appraise items. Haha, although having that knowledge is reward in itself, let me give you something extra!	[加甯]\n從你的眼神看得出來，你已經學會鑑定物品了。哈哈，雖然學到這些知識本身就是獎勵，我還是額外送你點東西吧！
+say	[Guarnien]\nAlright, next time\nI'll talk about the Mammonite skill. For now, let me take a little bit of a break from all of this arduous lecture. ^666666*Whew!*^000000	[加甯]\n好，下次我來講金錢攻擊。現在先讓我從這累人的講課中稍微喘口氣。^666666＊呼！＊^000000
+say	No? That's fine.\nBut I can't teach you\nmuch more if you can't grasp these simple basics, so hurry and learn those skills, okay?	沒有嗎？沒關係。\n不過你要是連這些簡單的基本功都學不會，我也沒辦法再教你更多，所以快去學那些技能吧，好嗎？
+say	Alright, next time\nI'll talk about the Mammonite skill. For now, let me take a little bit of a break from all of this arduous lecture. ^666666*Whew!*^000000	好，下次我來講金錢攻擊。現在先讓我從這累人的講課中稍微喘口氣。^666666＊呼！＊^000000
+say	You've just started out as a Merchant, haven't you? How would you like to learn the fundamentals of business from an experienced colleague?	你才剛成為商人，對吧？想不想跟有經驗的前輩學學做生意的基本功？
+menu	I'll make it on my own!	我要靠自己闖！
+say	[Guarnien]\nBut first things first!\nYou better learn the\n^871F78Increase Weight Limit^000000 skill!	[加甯]\n不過，凡事都有先後！\n你最好先學會^871F78負重量上升^000000！
+say	[Guarnien]\nYou can't really be a Merchant if you can't even carry around goods to sell. As you increase the level of this skill, you can carry around more items.	[加甯]\n連要賣的貨都扛不動，哪算得上是商人。\n這個技能等級越高，能帶的物品就越多。
+say	[Guarnien]\nWhy don't you upgrade your\nIncrease Weight Limit skill up to Level 4? After that, we can talk more about becoming a true Merchant.	[加甯]\n你先把負重量上升升到 4 級吧？\n之後我們再來多聊聊怎麼成為真正的商人。
+say	[Guarnien]\nGreat...!\nAh, and I see that you've learned the ^871F78Increase Weight Limit^000000 skill to at least Level 4. You're a real go-getter, aren't you?	[加甯]\n太好了……！\n啊，看來你已經把^871F78負重量上升^000000學到至少 4 級了。你真是個積極的人，對吧？
+say	[Guarnien]\nSince your Increase Weight\nLimit skill level is high enough, you must be able to see a new skill in your Skill Window: ^871F78Discount^000000!	[加甯]\n既然你的負重量上升等級夠高了，技能視窗裡應該會出現一個新技能：^871F78低價買進^000000！
+say	[Guarnien]\nBut we'll discuss the Discount skill later. There are a few other basic skills which you can learn right away that I'll talk about first. Let's not rush~	[加甯]\n不過低價買進我們之後再談。還有幾個馬上就能學的基本技能，我先講那些。別急嘛～
+say	I see in your eyes that you've already learned to appraise items. Haha, although having that knowledge is reward in itself, let me give you something extra!	從你的眼神看得出來，你已經學會鑑定物品了。哈哈，雖然學到這些知識本身就是獎勵，我還是額外送你點東西吧！
+say	Alright, next time\nI'll talk about the Mammonite skill. For now, let me take a little bit of a break from all of this arduous study.	好，下次我來講金錢攻擊。\n現在先讓我從這累人的課業中稍微喘口氣。
+say	[Guarnien]\nOh...\nAnd I'll tell you\nmore about the Discount\nskill later. I always manage\nto forget about that!	[加甯]\n喔……\n還有，低價買進的事我之後再跟你多說。我老是會忘記這件事！
+say	[Guarnien]\nOn your own?\nHahaha, that's the spirit!\nBut still, the advice I'm giving is free. It couldn't hurt to give what I say a little bit of thought.	[加甯]\n靠自己？\n哈哈哈，有志氣！\n不過我給的建議可是免費的。稍微參考一下我說的話也沒什麼損失吧。
+say	[Guarnien]\nWell, if you ever change your mind, stop by and talk to me anytime. And as a Merchant, you should know that free advice is the best!	[加甯]\n如果你改變主意，隨時都可以來找我聊聊。身為商人，你應該知道免費的建議最划算！
+say	[Sagle]	[賽格]
+say	It's on the tip\nof my tongue, but\nI can't quite remember...	話都到嘴邊了，\n可就是想不起來……
+say	[Sagle]\nYou know, the name of the company that has all those beautiful ladies working for it. Ka... Ka-something. Anyway, I hear they're concerned about their growing competition. 	[賽格]\n就是那家公司嘛，有一堆漂亮小姐在那裡工作的。卡……卡什麼的。總之，聽說她們很擔心競爭對手越來越多。
+say	[Sagle]\nIt's none of my business, but it's good to know what's going on in\nthe world, particularly if it'll affect the markets.	[賽格]\n雖然不關我的事，不過了解世上發生的事總是好的，特別是會影響到市場的事。
+say	Hello, hello~\nWhy don't you buy\nsome Red Potions?\nThey're essential for travel, and these Red Potions are the best for newer adventurers~	你好你好～\n要不要買點紅色藥水？\n旅行必備喔，而且這些紅色藥水最適合新手冒險家了～
+say	[Sagle]\nI will sell you 10 Red Potions for ^871F78{*} zeny^000000. You'd better get them now while they're still here!	[賽格]\n10 瓶紅色藥水算你^871F78 {*} Zeny^000000。\n趁還有貨快買吧！
+say	[Sagle]\nExcellent!\nYou certainly have an eye for bargains. Here you go, 10 Red Potions fresh from the... Potioner...	[賽格]\n太好了！\n你真有眼光，懂得挑便宜貨。來，10 瓶紅色藥水，剛從……藥水師傅那裡出爐的……
+say	[Sagle]\nWhoa, hold on!\nYou can't afford\nthese potions...\nPlease come back\nwhen you have enough\nZeny, alright?	[賽格]\n哇，等一下！\n你買不起這些藥水……\n等 Zeny 夠了再來吧，好嗎？
+say	[Sagle]\nWhoa, hold on!\nThere's no way you carry all of this! Why don't you put some of your stuff in Kafra Storage before coming back?	[賽格]\n哇，等一下！\n你根本拿不動這些東西！先把一些東西存到卡普拉倉庫再回來吧？
+say	[Sagle]\nAlright...\nBut don't\ncomplain if\nthese potions\nare sold out!	[賽格]\n好吧……\n不過這些藥水要是賣光了，可別來抱怨喔！
+say	[Kellion]	[凱利恩]
+say	Recently, I hear that something\nhas happened to the royal family.	最近聽說王室好像出了什麼事。
+say	[Kellion]\nIt's probably not even a reliable rumor, but I've heard that members of the royal family have been dying from some unknown cause.	[凱利恩]\n這大概連可靠的傳言都算不上，不過我聽說王室成員一個接一個死於不明原因。
+say	[Kellion]\nHuh.\nNow that's some morbid news!\nWell, hopefully, there's no truth to it whatsoever. None at all...	[凱利恩]\n唉。\n這消息還真不吉利！\n希望這完全不是真的。一點都不是……
+say	I'm selling sets of\n10 Red Potions for {*} Zeny.\nWould you like some?	我這裡 10 瓶紅色藥水一組，賣 {*} Zeny。\n要不要來一點？
+say	[Kellion]\nGood choice~\nThank you for\nusing my shop.	[凱利恩]\n好選擇～\n謝謝光臨本店。
+say	[Kellion]\nOoops!\nI'm sorry, but you don't have enough Zeny. I've got to stay in business somehow, you know?	[凱利恩]\n哎呀！\n抱歉，你的 Zeny 不夠。我也得做生意過活嘛，你懂吧？
+say	[Kellion]\n...Huh?\nYou better put some of your stuff in Kafra Storage, you can't carry much else!	[凱利恩]\n……咦？\n你最好先把一些東西存到卡普拉倉庫，你已經拿不了多少東西了！
+say	[Kellion]\nWell, I'm sorry\nto hear that. But\nI guess I'll see\nyou later.	[凱利恩]\n真遺憾。\n那就下次見囉。
+say	[Aigie]	[艾琪]
+say	It's true that money isn't everything. I'm sure other things are important to have in order to be happy.	錢確實不是萬能的。要過得幸福，一定還有其他重要的東西。
+say	[Aigie]\nHowever, money can be much more dependable than some people I know. You can rely on money more than anything else in this world.	[艾琪]\n不過，錢可比我認識的某些人可靠多了。在這世上，錢比什麼都靠得住。
+say	Welcome to my shop.\nI'm just a young girl who's a victim of circumstance, forced to sell potions on the street for dirt cheap prices.	歡迎光臨。\n我只是個被命運捉弄的小女孩，不得不在街頭用超便宜的價格賣藥水。
+say	[Aigie]\nWould you like\nto buy 10 Red Potions\nfor {*} Zeny, kind adventurer?	[艾琪]\n好心的冒險家，要不要用 {*} Zeny 買 10 瓶紅色藥水呢？
+say	[Aigie]\nThank you so much.\nNow I can finally\nafford food again...	[艾琪]\n真是太謝謝你了。\n這下我終於又買得起東西吃了……
+say	[Aigie]\nWait, wait!\nI am sorry, but you don't have enough money. Would you please get some more Zeny before coming back?	[艾琪]\n等等，等等！\n不好意思，你的錢不夠。可以請你多準備一點 Zeny 再來嗎？
+say	[Aigie]\nWait, wait!\nYou can't possibly carry any more items. Why don't you put your things in Kafra Storage first?	[艾琪]\n等等，等等！\n你已經拿不了更多東西了。要不要先把東西存到卡普拉倉庫？
+say	[Aigie]\nI understand.\nBut I hope you\nsee that I'm offering\nyou a really good price.\n^666666*Sniff Sniff*^000000	[艾琪]\n我明白了。\n不過希望你知道，我開的價錢真的很划算。\n^666666＊抽泣＊^000000
+say	[Jayon]	[傑揚]
+say	The Schwarzwald Republic...\nIt's a really interesting country. There's Juno and a few other places worth looking around. 	秀發茲發德共和國……\n真是個有趣的國家。朱諾和其他幾個地方都很值得逛逛。
+say	[Jayon]\nThey may not be the best places\nfor sight seeing, but I'm sure they'll offer something of interest to you adventurers.	[傑揚]\n那些地方也許不是最好的觀光景點，不過我相信對你們冒險家來說，一定有些有趣的東西。
+say	If you've checked out the market for Red Potions, you know that my price is the best. I'm offering 10 Red Potions for only {*} Zeny!	如果你調查過紅色藥水的行情，就知道我的價錢最划算。\n10 瓶紅色藥水只要 {*} Zeny！
+say	[Jayon]\nHeh heh...!\nIt looks like\nyou know your\nstuff. You're a\nMerchant yourself,\naren't you?	[傑揚]\n嘿嘿……！\n看來你很內行嘛。\n你自己也是商人吧？
+say	[Jayon]\nBut sorry buddy.\nRules are rules.\nYou gotta meet my price\nif you want these potions.	[傑揚]\n不過抱歉啦，老兄。\n規矩就是規矩。\n想要這些藥水，就得照我的價錢付。
+say	[Jayon]\nBut sorry buddy. I can't let you carry more than you can handle.\nYou ought to free up some of your inventory space when you get the chance.	[傑揚]\n不過抱歉啦，老兄。我可不能讓你拿超過負荷的東西。\n有機會的話，最好先清出一些物品欄的空間。
+say	[Jayon]\nJust looking\naround, eh?\nI understand.\nBut you better take\nadvantage of a real\ndeal when you see one!	[傑揚]\n只是看看啊？\n我懂。\n不過看到真正划算的交易，最好還是把握機會喔！
+say	[Maos]	[馬歐斯]
+say	I see too many people struggling to scrape every penny and put it all into their savings...	我看過太多人拚命省下每一分錢，全都存起來……
+say	[Maos]\nNow, don't get me wrong. It's a good idea to invest in the future. But money exists to be spent! Enjoy every moment, that's what I say~	[馬歐斯]\n別誤會，為將來投資是好事。可是錢就是要拿來花的！\n享受每一刻，這是我的座右銘～
+say	[Maos]\nBesides...\nYou can't take\nyour money with you\nwhen your time's up,\nyou know?	[馬歐斯]\n再說……\n人死了，錢也帶不走啊，你說是吧？
+say	Don't say anything.\nI know what you want.\n10 Red Potions, right?\nI'll sell them to you\nfor the low price of {*} Zeny~	不用說了。\n我知道你要什麼。\n10 瓶紅色藥水，對吧？\n就用 {*} Zeny 的低價賣給你～
+say	[Maos]\nExcellent choice!\nGood products at affordable prices! That's my ethic as a merchant.	[馬歐斯]\n好選擇！\n好東西、好價錢！這就是我身為商人的原則。
+say	[Maos]\nOoh, but you don't even have enough Zeny to purchase these potions. I'm sorry, but I can't sell these just to lose money, you know?	[馬歐斯]\n喔，可是你連買這些藥水的 Zeny 都不夠。\n抱歉，我總不能賠錢賣吧？
+say	[Maos]\nOoh, but it doesn't look like you've got enough inventory space to carry any more items.	[馬歐斯]\n喔，可是看來你的物品欄已經沒空間再放東西了。
+say	[Maos]\nWell, I can't force you to buy these, but I'm telling you that you're passing up a real bargain!	[馬歐斯]\n嗯，我不能強迫你買，不過我跟你說，你錯過的可是真正的好康！
+say	[Shurank]	[施蘭克]
+say	Still wondering\nwhat to do with\nyour future, eh?	還在煩惱將來要做什麼嗎？
+say	[Shurank]\nIf I may be so bold,\nI suggest that you follow\nthe path of strength.\nBecome... A Swordman.	[施蘭克]\n恕我冒昧，\n我建議你走上力量之道。\n成為……劍士。
+say	[Shurank]\nIf you wish to stake your life on the way of the sword, speak to the Swordman Association representative to the left.	[施蘭克]\n如果你願意把性命押在劍之道上，就去找左邊那位劍士協會的代表吧。
+say	[Shurank]\nWhatever you do,\nI hope that you live out your life without any regrets. And if you do happen to become a Swordman,\ncome back to me...	[施蘭克]\n不論你做什麼，我都希望你這一生活得無怨無悔。如果你真的成為劍士，就回來找我……
+say	From your raiment,\nI see that you are	從你的打扮看得出來，\n你是
+say	a man of the sword.	一位用劍的男子。
+say	a woman of the sword.\nYour eyes tell me that\nyou've seen many a battle.	一位用劍的女子。\n從你的眼神看得出來，你身經百戰。
+say	[Shurank]\nThere's nothing that I can actually offer to teach you. But if you know any new Swordmen that show potential, please direct them to me.	[施蘭克]\n我其實沒有什麼能教你的。不過如果你認識有潛力的新手劍士，請叫他們來找我。
+say	Greetings adventurer.\nIf you happen to know\nany new Swordmen,\nplease direct them to me.	你好，冒險家。\n如果你認識剛轉職的劍士，請叫他們來找我。
+say	[Shurank]\nMy specialty happens to be teaching the fundamentals of the Swordman job to green recruits that have just made the job change.	[施蘭克]\n我的專長是替剛轉職的新兵，傳授劍士這個職業的基本功。
+say	[Shurank]\nAlthough it would be great if everyone can wield a sword,\nI'm afraid there's nothing I can effectively teach to you. The methods of your job are...\nForeign to me.	[施蘭克]\n要是人人都能揮劍當然很好，不過恐怕我沒有什麼能真正教你的。\n你這個職業的門道……我並不熟悉。
+say	Greetings, my friend.\nThere is nothing more\nthat I can teach you...	你好，朋友。\n我已經沒有什麼能教你的了……
+say	[Shurank]\nTo improve your skills,\nyou must explore this vast world and experience all sorts of battle situations. And always commit yourself to your training.	[施蘭克]\n要提升自己的本領，就得去探索這個廣闊的世界，體驗各式各樣的戰鬥。\n還有，務必持續不懈地鍛鍊。
+say	This will be my\nfinal lecture to you.\nPlease listen carefully\nas I tell you all about\nMagnum Break.	這是我給你的最後一堂課。\n請仔細聽好，我要把怒爆的一切都告訴你。
+say	[Shurank]\nMagnum Break, mastered at Skill Level 10, requires ^5D478BLevel 5 Bash^000000. When used, this skill inflicts splash damage to enemies surrounding the caster.	[施蘭克]\n怒爆最高可以學到 10 級，學習條件是^5D478B狂擊 5 級^000000。\n使用時，會對施放者周圍的敵人造成範圍傷害。
+say	[Shurank]\nEnemies struck by Magnum Break\nwill be pushed back by a Fire property attack. Afterwards, your weapon will temporarily inflict 20% more damage with Fire property attacks.	[施蘭克]\n被怒爆擊中的敵人，會被火屬性攻擊擊退。\n之後，你的武器在一段時間內會附加火屬性，額外造成 20% 傷害。
+say	[Shurank]\nMagnum Break is ideal for use\nwhen surrounded by foes, but also keep in mind that it also inflicts a little damage on its caster.	[施蘭克]\n被敵人包圍時，怒爆最好用，不過也要記住，它也會對施放者自己造成一點傷害。
+say	[Shurank]\nI see that you've been training in the use of Magnum Break. Although it is an awesome skill, it's not for every Swordman. Still, there's no harm in learning it.	[施蘭克]\n看來你一直在練怒爆。雖然這個技能很強，但不是每個劍士都適合。\n不過，學了也沒有壞處。
+say	[Shurank]\nHere is a humble reward for\nyour great efforts. But do not let your talents allow you to grow arrogant!	[施蘭克]\n這是給你的一點薄禮，犒賞你的努力。\n不過，可別因為有天分就變得驕傲！
+say	[Shurank]\nThat is all I have to teach you about Swordman skills. Hopefully, I've been able to clear up anything you haven't understood about your job and skills.	[施蘭克]\n關於劍士技能，我能教的就這麼多了。\n希望我已經幫你弄懂了職業和技能上不明白的地方。
+say	[Shurank]\nAs for the matter concerning\nthat murderer, it's no longer in our hands. At this time, there's nothing that we can effectively\ndo about it.	[施蘭克]\n至於那個殺人兇手的事，已經不歸我們管了。\n目前我們也沒有什麼能做的。
+say	[Shurank]\nHowever, I'd like\nto ask that you keep the\ninformation you've learned\nto yourself. This matter is considered highly classified...	[施蘭克]\n不過，我想請你把知道的事情放在心裡，不要說出去。\n這件事屬於高度機密……
+say	[Shurank]\nIn any case, there's no need to worry about it anymore. But if we ever need assistance, I'll remember to ask you for your help.	[施蘭克]\n總之，你已經不必再為這件事操心了。\n不過要是我們需要幫手，我會記得找你幫忙的。
+say	[Shurank]\nYou've done very well. Continue training and if you reach ^5D478BJob Level 40^000000, you can be promoted to a Knight or a Crusader.	[施蘭克]\n你做得非常好。繼續鍛鍊吧，等你到了^5D478B職業等級 40^000000，就可以轉職成騎士或十字軍。
+say	[Shurank]\nWell...\nWe Swordmen typically aren't prone to being sentimental, but I'm glad to have met you. Do your best and become a splendid Swordman.	[施蘭克]\n嗯……\n我們劍士一般不太會多愁善感，不過我很高興認識你。\n盡你所能，成為一名出色的劍士吧。
+say	[Shurank]\nAs for the matter concerning\nthat murderer, it's no longer in our hands. At this time, there's nothing that we can effectively do about it.	[施蘭克]\n至於那個殺人兇手的事，已經不歸我們管了。\n目前我們也沒有什麼能做的。
+say	[Shurank]\nBefore you go, please take this.\nI hope that you make good use of it as you train to become stronger and stronger. Good luck out there.	[施蘭克]\n走之前，請收下這個。\n希望你在變得越來越強的修練路上好好運用它。祝你一路順利。
+say	Ah, you've returned. I've just received a communique from\nDequ'ee. It seems you've been working very hard and that you've made the most of this experience.	啊，你回來了。我剛收到德奇的消息。\n看來你非常努力，也充分把握了這次的經驗。
+say	[Shurank]\nFor now, I believe you'll benefit from learning some more about Swordman skills. First, let me tell you more about the Sword Masteries.	[施蘭克]\n現在，我想你多學一點劍士技能會比較有幫助。\n首先，我來多講一點劍的熟練度。
+say	[Shurank]\nThere are two different kinds:\n^5D478BOne Handed Sword Mastery^000000 and\n^5D478BTwo Handed Sword Mastery^000000. Both\nare Passive Skills that increase your Attack Power as these skills are leveled up.	[施蘭克]\n劍的熟練度有兩種：\n^5D478B單手劍使用熟練度^000000和^5D478B雙手劍使用熟練度^000000。\n兩者都是被動技能，等級越高，攻擊力就越高。
+say	[Shurank]\nOne Handed Sword Mastery\nincreases the damage of Daggers and One Handed Swords while Two Handed Sword Mastery increases the damage of Two Handed Swords.	[施蘭克]\n單手劍使用熟練度會提高短劍和單手劍的傷害，\n雙手劍使用熟練度則會提高雙手劍的傷害。
+say	[Shurank]\nAh, from the way you handle your Sword, I see that you have mastered a Sword Mastery. I'm thoroughly impressed.	[施蘭克]\n啊，從你使劍的樣子看得出來，你已經把劍的熟練度練滿了。\n我真的很佩服。
+say	[Shurank]\nLet me give you\nthis small reward\nin recognition of\nyour accomplishment.	[施蘭克]\n這份小獎勵送給你，表揚你的成就。
+say	[Shurank]\nNext time, I will tell you more about the Magnum Break skill.\nI'll be here when you're ready to learn more.	[施蘭克]\n下次我會再多講一點怒爆。\n你準備好要學了，我就在這裡等你。
+say	You should leave as soon as possible to meet Dequ'ee in Geffen. You do remember where to find him, don't you?	你最好盡快出發，到吉芬去找迪丘。\n你還記得去哪裡找他吧？
+say	So how has your\ntraining for the Endure\nskill coming along?	霸體練得怎麼樣了？
+say	[Shurank]\nFrom that gleen of toughness upon your skin, I see now that I was foolish to ask. Well done~	[施蘭克]\n從你皮膚上那股堅韌的光澤看來，我問這個真是多此一舉。做得好～
+say	[Shurank]\nAh, once again, I have\nanother task for you to perform. Please visit Dequ'ee in Geffen since it seems he has something\nto ask of you.	[施蘭克]\n啊，我又有一件事要請你去辦。\n請到吉芬找迪丘，他好像有事要拜託你。
+say	[Shurank]\nHurry and meet with Dequ'ee and return to me when you complete whatever it is that he wishes for you to do.	[施蘭克]\n快去見迪丘，不管他要你做什麼，完成之後就回來找我。
+say	[Shurank]\nHmm...\nYou're not quite\nthere yet. In the\nmeantime, I encourage\nyou to double your efforts!	[施蘭克]\n嗯……\n你還差一點。\n這段時間，我鼓勵你加倍努力！
+say	So have you\nlearned how to use\nthe Endure skill yet?	那麼，你學會怎麼用霸體了嗎？
+say	[Shurank]\nI see that you\nknow how to use the\nEndure skill. Still, it wouldn't hurt if I review the basic details regarding its use...	[施蘭克]\n看來你已經會用霸體了。\n不過，複習一下它的基本用法也沒有壞處……
+say	[Shurank]\nAs you've noticed, receiving any damage causes you to reel in pain, stunning you for an instant. Thus, rapidly attacking enemies are dangerous since it's difficult to counter or escape them.	[施蘭克]\n你應該也注意到了，只要受到傷害，你就會痛得一個踉蹌，瞬間停頓。\n所以攻擊速度快的敵人很危險，因為很難反擊或逃跑。
+say	[Shunrank]\nActivating Endure enables you to shrug off attacks. You'll receive damage, but enemy attacks will not impede you as much. This means you can counter enemy attacks or escape if you need to.	[施蘭克]\n發動霸體後，你就能頂住攻擊。雖然還是會受傷，但敵人的攻擊不太會打斷你的行動。\n也就是說，你可以反擊，必要時也能逃跑。
+say	[Shurank]\nOf course, you can't use Endure forever. However, the more you increase the level of the Endure\nskill, the longer Endure's effect will last. Also, remember that Endure also has a skill delay.	[施蘭克]\n當然，霸體不能永遠持續。不過霸體的等級越高，效果持續得就越久。\n另外要記住，霸體也有技能延遲。
+say	[Shurank]\nSince you've learned the Endure skill already, I don't think I need to explain it any further. You've done well.	[施蘭克]\n既然你已經學會霸體，我想就不必再多解釋了。你做得很好。
+say	[Shurank]\nNo...?\nI recommend that you learn it as soon as you can. Endure is an invaluable skill for any Swordman to have!	[施蘭克]\n還沒有……？\n我建議你盡快學起來。霸體對任何劍士來說都是非常寶貴的技能！
+say	The time has come\nfor me to tell you\nall I know about\nthe Endure skill.	是時候把我對霸體的了解全都告訴你了。
+say	[Shurank]\nAlright. Now I want you to train in the use of the Endure skill. You can become a great Swordman\nif you can endure attacks\nfrom your enemies!	[施蘭克]\n好。現在我要你練習使用霸體。\n只要你頂得住敵人的攻擊，就能成為一名偉大的劍士！
+say	[Shurank]\nActivating Endure enables you to shrug off attacks. You'll receive damage, but enemy attacks will not impede you as much. This means you can counter enemy attacks or escape if you need to.	[施蘭克]\n發動霸體後，你就能頂住攻擊。雖然還是會受傷，但敵人的攻擊不太會打斷你的行動。\n也就是說，你可以反擊，必要時也能逃跑。
+say	[Shurank]\nHm. But judging from the gleen of toughness on your skin, I suppose teaching you about Endure would be a waste of your time. Well done!	[施蘭克]\n嗯。不過從你皮膚上那股堅韌的光澤看來，再教你霸體大概只是浪費你的時間。做得好！
+say	So have you been\nlearning more about\nthe use of the Provoke skill?	挑釁的用法，你學得更多了嗎？
+say	[Shurank]\nAh, I see that you have a fairly good understanding of the Provoke skill. Let me reward you in this small way for your efforts.	[施蘭克]\n啊，看來你對挑釁已經相當了解了。\n這點小獎勵就當作你努力的回報吧。
+say	[Shurank]\nNext time we speak, I will tell you what I know about the ^5D478BEndure^000000 skill. When you're ready to learn, come back to me.	[施蘭克]\n下次見面時，我會把我對^5D478B霸體^000000的了解告訴你。\n準備好要學了，就回來找我。
+say	[Shurank]\nY-you've mastered\nProvoke? Impressive!\nI see that you've made\nup your mind to become\nan outstanding Swordman.\nHere is a small reward...	[施蘭克]\n你、你把挑釁練滿了？了不起！\n看來你已經下定決心要成為傑出的劍士了。\n這是一點小獎勵……
+say	[Shurank]\nHmm, I acknowledge\nyour progress, but you're not quite there yet. You've got to become more skilled in Provoke before\nI can continue my lectures.	[施蘭克]\n嗯，我承認你有進步，不過還差一點。\n你得把挑釁練得更熟練，我才能繼續上課。
+say	Ah, you've returned.\nSo how has your training\nin the use of the Provoke\nskill been progressing?	啊，你回來了。\n挑釁練得怎麼樣了？
+say	[Shurank]\nAh, now I can see that you\nknow how to use it. That's a vast improvement over not being able to use it at all. Let me refesh you on Provoke's details.	[施蘭克]\n啊，現在看得出來你會用了。比起完全不會用，這已經是很大的進步了。\n我來幫你複習一下挑釁的細節。
+say	[Shurank]\nIn order to effectively use Provoke, you must understand\nhow it works: Provoke infuriates your opponents, making them\nwant to attack you.	[施蘭克]\n想要有效運用挑釁，就得先了解它的原理：\n挑釁會激怒對手，讓對方想要攻擊你。
+say	[Shurank]\nWhen provoked, an enemy will have greater attack strength, making it more dangerous, but will also have reduced defense, making your enemy easier to defeat.	[施蘭克]\n被挑釁的敵人攻擊力會提高，變得更危險，但防禦力也會降低，變得更容易打倒。
+say	[Shurank]\nIdeally, you may wish to use Provoke on enemies when they are weakened enough so that you can finish them off more quickly. But that's up to you.	[施蘭克]\n比較理想的用法，是在敵人被削弱到一定程度時使用挑釁，好更快解決對方。\n不過這就看你自己了。
+say	[Shurank]\nAlso, the higher the level of Provoke that is used, the higher the attack increase and defense decrease of your target.	[施蘭克]\n另外，使用的挑釁等級越高，目標的攻擊力提升和防禦力下降的幅度就越大。
+say	[Shurank]\nAs an Active Skill, Provoke will consume a small amount of SP, just like Bash. So be careful not to run out of SP when using this skill.	[施蘭克]\n挑釁跟狂擊一樣是主動技能，會消耗少量 SP。\n所以使用這個技能時，小心別把 SP 用光了。
+say	[Shurank]\nAlright, come back to me when you become sufficiently skilled in the use of Provoke. In the meantime, keep training.	[施蘭克]\n好，等你把挑釁練得夠熟練了，再回來找我。\n在那之前，繼續鍛鍊吧。
+say	Next time we speak, I will tell you what I know about the ^5D478BEndure^000000 skill. When you're ready to learn, come back to me.	下次見面時，我會把我對^5D478B霸體^000000的了解告訴你。\n準備好要學了，就回來找我。
+say	[Shurank]\nStill haven't learned Provoke, eh? As a Swordman, I believe that it's important that you at least be able to use Provoke!	[施蘭克]\n還沒學會挑釁啊？身為劍士，我認為至少要會用挑釁才行！
+say	Ah, you've returned. For a new Swordman, you are doing quite\nwell. So what is the message\nfrom Dequ'ee?	啊，你回來了。以新手劍士來說，你表現得相當不錯。\n那麼，迪丘傳了什麼話？
+say	[Shurank]\nI see...\nWell, now that we taken care\nof that, let me continue your instruction on Swordman skills. This time, we'll cover Provoke.	[施蘭克]\n原來如此……\n好，既然那件事處理完了，我就繼續教你劍士技能吧。\n這次我們來講挑釁。
+say	[Shurank]\nYou haven't\nlearned Provoke yet?\nHm. All the more reason why\nI should explain it to you then.	[施蘭克]\n你還沒學會挑釁？\n嗯。那我就更應該好好跟你解釋了。
+say	[Shurank]\nNow I ask that you train yourself in the use of Provoke. Come back\nto me when you have a sufficient understanding of the use of the Provoke skill.	[施蘭克]\n現在我要你好好練習使用挑釁。\n等你對挑釁有足夠的了解，再回來找我。
+say	[Shurank]\nHm. You seem to have a basic understanding of Provoke, but let me give you a few details so that you can better understand the use of that skill.	[施蘭克]\n嗯。你對挑釁好像有基本的了解，不過我再補充一些細節，讓你更懂得怎麼用這個技能。
+say	I wish for you to find a Knight named ^5D478BDequ'ee^000000 in ^5D478BGeffen^000000. Listen carefully, this is the message\nI want you to give him.	我要你到^5D478B吉芬^000000去找一位名叫^5D478B迪丘^000000的騎士。\n仔細聽好，這是我要你轉達給他的話。
+say	[Shurank]\n^0000FFWhat happened\nto the murderer?^000000\n^0000FFDid you find out who he is? If you did, what are we supposed to do now?^000000	[施蘭克]\n^0000FF那個殺人兇手怎麼樣了？^000000\n^0000FF你查出他是誰了嗎？如果查出來了，我們現在該怎麼做？^000000
+say	[Shurank]\nIf you use those exact words, Dequ'ee will understand what\nyou're talking about. Remember his response and let me know his answer.	[施蘭克]\n只要你一字不差地照說，迪丘就會明白你在說什麼。\n記住他的回答，再回來告訴我。
+say	[Shurank]\nIt shouldn't be too hard fighting the monsters on the way to Geffen, but if you encounter any that are too strong, there's no shame in running away.	[施蘭克]\n去吉芬路上的魔物應該不會太難對付，不過要是遇到太強的，逃跑也不丟臉。
+say	[Shurank]\nBut now that I think about it, it may take you a while to travel to Geffen. I shall send you there myself! Good luck!	[施蘭克]\n不過仔細想想，你走到吉芬可能要花上一段時間。\n我就親自送你過去吧！祝你好運！
+say	Ah, you've returned. I know I said that I would teach you what I know about the Provoke skill, but...	啊，你回來了。我知道我說過要把我對挑釁的了解教給你，不過……
+say	[Shurank]\nI actually have an important task that I'd like for you to perform. It's not very difficult: All you must do is deliver a message.	[施蘭克]\n其實我有一件重要的事想請你去辦。\n不會很難，你只要幫我傳個話就好。
+say	[Shurank]\nI wish for you to find a Knight named ^5D478BDequ'ee^000000 in ^5D478BGeffen^000000. Listen carefully, this is the message\nI want you to give him.	[施蘭克]\n我要你到^5D478B吉芬^000000去找一位名叫^5D478B迪丘^000000的騎士。\n仔細聽好，這是我要你轉達給他的話。
+say	[Shurank]\nAlthough there's a Warp service,\nI recommend traveling by foot. You cannot grow strong without testing your strength and practicing your skills!	[施蘭克]\n雖然有傳送服務，但我建議你用走的。\n不考驗自己的實力、不磨練技能，是不會變強的！
+say	Since you've mastered Bash,\nI feel that you're ready to learn more about Swordman skills.	既然你已經把狂擊練滿了，\n我覺得你已經準備好學更多劍士技能了。
+say	[Shurank]\nNow, you must be familiar with the ^5D478BIncrease HP Recovery Skill^000000. When\nit comes to damage, you must be\nable to both take it and dish it out.	[施蘭克]\n那麼，你一定得熟悉^5D478B快速恢復^000000。\n說到傷害，你得既打得出去，也挨得住才行。
+say	[Shurank]\nBut judging from that\nscrawny frame of yours,\nits looks like you haven't learned the Increase HP Recovery Skill at all...!	[施蘭克]\n不過看你那副瘦巴巴的身板，你好像完全沒學過快速恢復……！
+say	[Shurank]\nThe Increase HP Recovery Skill\nis a passive skill that is always in effect and does not consume\nany of your SP.	[施蘭克]\n快速恢復是被動技能，效果一直存在，不會消耗任何 SP。
+say	[Shurank]\nIt enables you to regenerate your health twice as fast. This might not seem like a big deal, but it will reduce the time you need to rest from battles.	[施蘭克]\n它能讓你的體力恢復速度變成兩倍。\n這也許看起來沒什麼，但可以縮短你戰鬥後需要休息的時間。
+say	[Shurank]\nI strongly suggest that you\nlearn this skill! Of course, there are other Swordman skills that are just as important, though...	[施蘭克]\n我強烈建議你學這個技能！\n當然，其他劍士技能也一樣重要就是了……
+say	[Shurank]\nAh! That healthy glow!\nI see that you've mastered this skill already. Let me give you a little reward for your hard training!	[施蘭克]\n啊！好健康的氣色！\n看來你已經把這個技能練滿了。\n給你一點小獎勵，犒賞你辛苦的鍛鍊！
+say	[Shurank]\nAh, and I see that you've already learned a little bit about it. But let me briefly tell you more about Increase HP Recovery.	[施蘭克]\n啊，看來你已經學了一點。\n不過我還是簡單跟你多講一點快速恢復吧。
+say	[Shurank]\nIncrease HP Recovery is a fairly important skill, but whether or not you want to master that is really up to you.	[施蘭克]\n快速恢復是相當重要的技能，不過要不要練滿，就看你自己了。
+say	[Shurank]\nBy now, I believe that you know enough about the Increase HP Recovery skill. Next time, I shall teach you what I know about the Provoke skill.	[施蘭克]\n我想你現在對快速恢復已經夠了解了。\n下次我會把我對挑釁的了解教給你。
+say	If you want to be\nable to use the full\npower of the Bash skill,\nyou better have mastered it\nif you want me to acknowledge\nyou as a fellow Swordman.	如果你想發揮狂擊的全部威力，\n想讓我承認你是劍士同伴，\n你最好已經把它練滿了。
+say	[Shurank]\nThose calluses...!\nOnly a master of the Bash skill has those kinds of hands. Great work, Swordman. I'm very impressed.	[施蘭克]\n那些老繭……！\n只有練滿狂擊的人才會有這樣的手。\n幹得好，劍士。我非常佩服。
+say	[Shurank]\nHere's a small prize in recognition of your efforts thus far. But don't relax yet! You still have a long way to go before grasping\nall of the basics.	[施蘭克]\n這是一點小獎品，表揚你到目前為止的努力。\n不過還不能鬆懈！要掌握所有基本功，你還有很長的路要走。
+say	[Shurank]\nHmm, you might be able to\nuse Bash quite well, but you are not a master of it yet. I encourage you to master Bash in order to unleash its true potential!	[施蘭克]\n嗯，你也許狂擊用得相當好，但還沒練滿。\n我鼓勵你把狂擊練滿，發揮它真正的潛力！
+say	I hope you've been\ntraining yourself in using\nBash. If you want to grow as a Swordman, you will have great\nneed to master this skill.	希望你有好好練習狂擊。\n想成為更強的劍士，你非常需要把這個技能練滿。
+say	[Shurank]\nHm. It doesn't look like you've gained mastery of Bash, but it seems like you're trying hard.	[施蘭克]\n嗯。看來你還沒把狂擊練滿，不過你似乎很努力。
+say	[Shurank]\nLet me review the use of the Bash skill to you. If you've heard this before, it'll be a good refresher.	[施蘭克]\n我來幫你複習一下狂擊的用法。\n如果你之前聽過，就當作溫習吧。
+say	[Shurank]\nBash is an active skill, mastered at Level 10, which allows you to smash your target. In essense,\nit's a highly damaging attack!	[施蘭克]\n狂擊是主動技能，最高可以學到 10 級，可以重重砸向目標。\n說穿了，就是一記傷害很高的攻擊！
+say	[Shurank]\nSince it's an active skill, Bash consumes SP each time it is\nused. If you're not careful, you'll be out of SP in no time...!	[施蘭克]\n因為是主動技能，狂擊每次使用都會消耗 SP。\n一不小心，SP 一下子就用光了……！
+say	[Shurank]\nHere's a little reward for all of your hard work. I hope you realize the importance of using Bash as\nyou grow stronger.	[施蘭克]\n這是給你的一點小獎勵，犒賞你的努力。\n希望你在變強的過程中，能體會到運用狂擊的重要性。
+say	Have you been learning\nthe art of using Bash? I fervently believe that the Bash skill is the essense of Swordmanship!	你有在學狂擊的用法嗎？\n我深信狂擊正是劍術的精髓！
+say	[Shurank]\nI see that you understand\na little bit about the Bash skill. But still, it's not enough. Let me explain in detail...	[施蘭克]\n看來你對狂擊懂一點了。\n不過還不夠。我來詳細說明……
+say	[Shurank]\nWell, that's all I can tell you about Bash for now. As for its subtle nuances, you'll have to experience them for yourself\nin battle.	[施蘭克]\n好，關於狂擊，目前我能告訴你的就這些。\n至於其中的微妙之處，就得靠你自己在戰鬥中體會了。
+say	[Shurank]\nStill, for your training efforts, let me give you a humble reward. But remember, we still have more\nof the fundamentals to cover!	[施蘭克]\n不過，看在你努力鍛鍊的份上，送你一點薄禮。\n但要記住，我們還有更多基本功要學！
+say	[Shurank]\nHmm...\nStill haven't mastered Bash, eh? Well, in any case, I think you've made some progress.	[施蘭克]\n嗯……\n還沒把狂擊練滿啊？不過不管怎樣，我覺得你有些進步了。
+say	[Shurank]\nLet me explain the use of the Bash skill to you. If you've heard this before, it'll be a good refresher.	[施蘭克]\n我來跟你說明狂擊的用法。\n如果你之前聽過，就當作溫習吧。
+say	[Shurank]\nFor your efforts and patience, I offer you this small reward. Please take it and grow even stronger...	[施蘭克]\n看在你的努力和耐心，這份小獎勵送給你。\n請收下，變得更強吧……
+say	[Shurank]\nI believe that every true Swordman should master the Bash skill. If you ever do master the skill as a Swordman, come back to me.	[施蘭克]\n我認為每個真正的劍士都應該把狂擊練滿。\n身為劍士的你如果練滿了，就回來找我吧。
+say	[Shurank]\nYou still can't even use Bash...? What's the use of a sword if not to smash things?! Come back to me\nonce you've learned how to use\nthat skill!	[施蘭克]\n你居然連狂擊都還不會用……？劍不拿來砍東西，還有什麼用？！\n等你學會那個技能再來找我！
+say	Ah, a comrade in arms.\nAllow me to introduce myself. I am Shurank Chainlier, a Knight in the service of the Prontera Chivalry.	啊，一位戰友。\n請容我自我介紹，我是施蘭克．錢利爾，效力於普隆德拉騎士團的騎士。
+say	[Shurank]\nIt concerns me deeply that the Swordmen of today may not truly understand the way of the sword. And to think that they may become Knights later...	[施蘭克]\n我非常擔心，現在的劍士也許根本不懂劍之道。\n一想到他們以後可能會成為騎士……
+say	[Shurank]\nHave you been training\nto be an expert Swordman?\nIf so, you must learn the\nfundamentals, the first of\nwhich is the ^5D478BBash^000000 skill.	[施蘭克]\n你有在鍛鍊，想成為精通劍術的劍士嗎？\n如果是的話，你就得學會基本功，第一個就是^5D478B狂擊^000000。
+say	[Shurank]\n^333333*Gasp*^000000\nThose soft, delicate hands! You've never learned how to use Bash, haven't you?! How do you expect to lead battles without knowing Bash?	[施蘭克]\n^333333＊倒抽一口氣＊^000000\n這麼細嫩的手！你從來沒學過狂擊吧？！\n不會狂擊，你要怎麼在戰鬥中帶頭衝鋒？
+say	[Shurank]\nNow, if you wish to become a true Swordman, you must learn the Bash skill. There's no question about it: You've got to know these basics! Take this, and learn to Bash!	[施蘭克]\n聽好，如果你想成為真正的劍士，就一定要學狂擊。\n這毫無疑問：這些基本功你非會不可！拿著這個，去學狂擊吧！
+say	[Shurank]\nI see that you've gained some proficiency with the Bash skill. But still, it's not enough. Let me explain...	[施蘭克]\n看來你對狂擊已經有點熟練了。\n不過還不夠。我來說明……
+say	[Shurank]\nBut if you wish to become an expert Swordman in my eyes, you must master Bash!	[施蘭克]\n不過，如果你想讓我認可你是精通劍術的劍士，就一定要把狂擊練滿！
+say	[Dequ'ee]\nHey there.\nFrustrated with\nbeing a Novice?\nI know, I know,\nwe've all been\nthere once.	[迪丘]\n嘿。\n當初學者當得很煩嗎？\n我懂，我懂，\n我們都經歷過。
+say	[Dequ'ee]\nIf you want to become stronger,\nwhy don't you consider becoming a Swordman? It'll require discipline on your part, but that job will shape you into a tough warrior.	[迪丘]\n想變強的話，要不要考慮當劍士？\n雖然需要自我紀律，但這個職業會把你磨練成一名強悍的戰士。
+say	[Dequ'ee]\nIt's ultimately your decision.\nI don't know how you want to live your life, but you should give the Swordman job some serious thought...	[迪丘]\n最後還是由你決定。\n我不知道你想過什麼樣的人生，不過劍士這個職業值得你認真考慮一下……
+say	[Dequ'ee]\nAh...\nA fellow sword wielder!\nHow have you been doing?	[迪丘]\n啊……\n一位用劍的同伴！\n最近過得怎麼樣？
+say	[Dequ'ee]\nThere must be many who must\ndepend on the strength of your blade. It's an awesome responsibility, but we can never let our allies down in battle...	[迪丘]\n一定有很多人仰賴著你手中的劍吧。\n這責任很重大，但在戰鬥中，我們絕不能讓同伴失望……
+say	[Dequ'ee]\nHello there.\nNot a fan of swords, are you?\nWell, if you were, we'd have\nsomething to talk about.	[迪丘]\n你好啊。\n你不太喜歡劍吧？\n要是你喜歡，我們就有話聊了。
+say	[Dequ'ee]\nYeah.\nNot much\nconversation\nhappening here.\nPretty boring...	[迪丘]\n是啊。\n這裡沒什麼好聊的。\n真無聊……
+say	[Dequ'ee]\nI hope you continue\nto train yourself in\nthe ways of the sword.\nThere's an art to\nwielding a blade...	[迪丘]\n希望你繼續鍛鍊劍之道。\n使劍可是一門學問……
+say	[Dequ'ee]\nHuh...?\nAren't you supposed\nto keep an eye on Bankley?\nWhat happened?	[迪丘]\n咦……？\n你不是應該盯著邦克利嗎？\n發生什麼事了？
+say	[Dequ'ee]\nSuicide...?\nAre you serious?!\nBut there's no need to kill\nhimself if he suspected that he's been caught. Something shady's going on here!	[迪丘]\n自殺……？\n你說真的嗎？！\n就算他懷疑自己被抓包了，也沒必要自殺啊。這裡面一定有鬼！
+say	[Dequ'ee]\nWell, you've done a good job.\nAs for the other three suspects, I'll make sure that they're monitored by members of the Swordman Association.	[迪丘]\n總之，你做得很好。\n至於另外三個嫌犯，我會確保劍士協會的成員好好監視他們。
+say	[Dequ'ee]\nStill, I don't think we'll learn anything new from those three.\nIt looks like this case is closed for now. Once again, thanks for your help.	[迪丘]\n不過，我想從那三個人身上應該問不出什麼新東西了。\n看來這個案子暫時告一段落。再次謝謝你的幫忙。
+say	[Dequ'ee]\nWhy don't you report back to Shurank now? I guess he still\nwants to show you the ropes of Swordmanship.	[迪丘]\n你現在要不要回去向施蘭克報告？我想他應該還想教你劍術的門道。
+say	[Dequ'ee]\nWhat are still doing here?\nHurry and check on Bankley!\nThere's no telling what\nhe might be up to!	[迪丘]\n你怎麼還在這裡？\n快去看看邦克利！\n誰知道他會做出什麼事來！
+say	[Dequ'ee]	[迪丘]
+say	TheisWesomeof\nConBanfoevidehi\nvictkleyundncem\nhekdlfiDrindkelsd	{keep}
+say	hekdlfiDrindkelsd\nTheisWesomeof\nConBanfoevidehi\nvictkleyundncem	{keep}
+say	[Dequ'ee]\nI get it now!\nThis is a complex transposition cipher in which we remove one person's code from the rest of them. So who do you think is\nthe murderer?	[迪丘]\n我懂了！\n這是一種複雜的換位密碼，要把其中一個人的密碼從其他人的裡面抽掉。\n那你覺得兇手是誰？
+menu	Hans	漢斯
+menu	Bankley	邦克利
+menu	Geil	蓋爾
+menu	Muetro	穆特羅
+say	[Dequ'ee]\nHans...?\nThat can't be right.\nIt doesn't match with\nthis algorithm I just\nmade up. You've got\nto try it again!	[迪丘]\n漢斯……？\n不對吧。\n跟我剛想出來的這套演算法對不上。\n你得再試一次！
+say	[Dequ'ee]\nBankley...?\nHey, you might be\nright. Let me check...	[迪丘]\n班克利……？\n嘿，你可能說對了。\n我來確認一下……
+say	[Dequ'ee]\nYeah, when you take out Bankley's password from the rest of them and read it all in the right order...	[迪丘]\n對，把邦克利的密碼從其他人的裡面抽掉，再照正確的順序讀下來……
+say	[Dequ'ee]\nAlright! It looks like Bankley is the murderer! Although we can't trust this 100%, this evidence is pretty conclusive.	[迪丘]\n好！看來邦克利就是兇手！\n雖然不能百分之百相信，但這個證據相當有說服力。
+say	[Dequ'ee]\nHurry over to Morocc and monitor Bankley in case he does anything desperate. If something happens, report to me right away!	[迪丘]\n快去夢羅克盯著邦克利，以免他狗急跳牆。\n要是發生什麼事，馬上回來向我報告！
+say	[Dequ'ee]\nGeil...?\nThat can't be right.\nIt doesn't match with\nthis algorithm I just\nmade up. You've got\nto try it again!	[迪丘]\n蓋爾……？\n不對吧。\n跟我剛想出來的這套演算法對不上。\n你得再試一次！
+say	[Dequ'ee]\nMuetro...?\nThat can't be right.\nIt doesn't match with\nthis algorithm I just\nmade up. You've got\nto try it again!	[迪丘]\n穆埃特羅……？\n不對吧。\n跟我剛想出來的這套演算法對不上。\n你得再試一次！
+say	[Dequ'ee]\nI guess these codes need to be arranged in a certain order before we can figure out its secrets.	[迪丘]\n我想這些密碼得照某種順序排好，才能解開其中的祕密。
+say	[Dequ'ee]\nHm, you guess the order and I'll try to formulate a cryptanalysis based on your guess.	[迪丘]\n嗯，你來猜順序，我再根據你猜的試著破解看看。
+say	[Dequ'ee]\nOkay, Muetro's\ncode is what we'll\nuse first. Now, whose\ncode do you think\nshould go second?	[迪丘]\n好，第一個先用穆特羅的密碼。\n那你覺得第二個該放誰的？
+say	[Dequ'ee]\nHans...?\nAlright, then\nthe person with\nthe third code\nwould be...?	[迪丘]\n漢斯的……？\n好，那排第三的人是……？
+say	[Dequ'ee]\nMuetro, Hans,\nGeil and Bankley.\nSo then the full\ncode would be...	[迪丘]\n穆埃特羅、漢斯、蓋爾、邦克利。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nConBanfoevidehi\nvictkleyundncem\nTheisWesomeof\nhekdlfiDrindkelsd	[迪丘]\n \nConBanfoevidehi\nvictkleyundncem\nTheisWesomeof\nhekdlfiDrindkelsd
+say	[Dequ'ee]\nNo...\nThere's no way\nI can decode it the\nway it is now. Let's\ntry another combination.	[迪丘]\n不行……\n照現在這樣根本解不出來。\n換個組合試試看吧。
+say	[Dequ'ee]\n \nConBanfoevidehi\nvictkleyundncem\nhekdlfiDrindkelsd\nTheisWesomeof	[迪丘]\n \nConBanfoevidehi\nvictkleyundncem\nhekdlfiDrindkelsd\nTheisWesomeof
+say	[Dequ'ee]\nGeil's...?\nAlright, then\nthe person with\nthe third code\nwould be...?	[迪丘]\n蓋爾的……？\n好，那排第三的人是……？
+say	[Dequ'ee]\nMuetro, Geil,\nHans and Bankley.\nSo then the full\ncode would be...	[迪丘]\n穆埃特羅、蓋爾、漢斯、邦克利。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nConBanfoevidehi\nTheisWesomeof\nvictkleyundncem\nhekdlfiDrindkelsd	[迪丘]\n \nConBanfoevidehi\nTheisWesomeof\nvictkleyundncem\nhekdlfiDrindkelsd
+say	[Dequ'ee]\nMuetro, Geil,\nBankley and Hans.\nSo then the full\ncode would be...	[迪丘]\n穆埃特羅、蓋爾、班克利、漢斯。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nConBanfoevidehi\nTheisWesomeof\nhekdlfiDrindkelsd\nvictkleyundncem	[迪丘]\n \nConBanfoevidehi\nTheisWesomeof\nhekdlfiDrindkelsd\nvictkleyundncem
+say	[Dequ'ee]\nBankley's...?\nAlright, then\nthe person with\nthe third code\nwould be...?	[迪丘]\n班克利的……？\n好，那排第三的人是……？
+say	[Dequ'ee]\nMuetro, Bankley,\nHans and Geil.\nSo then the full\ncode would be...	[迪丘]\n穆埃特羅、邦克利、漢斯、蓋爾。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nConBanfoevidehi\nhekdlfiDrindkelsd\nvictkleyundncem\nTheisWesomeof	[迪丘]\n \nConBanfoevidehi\nhekdlfiDrindkelsd\nvictkleyundncem\nTheisWesomeof
+say	[Dequ'ee]\nMuetro, Bankley,\nGeil and Hans.\nSo then the full\ncode would be...	[迪丘]\n穆埃特羅、邦克利、蓋爾、漢斯。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nConBanfoevidehi\nhekdlfiDrindkelsd\nTheisWesomeof\nvictkleyundncem	[迪丘]\n \nConBanfoevidehi\nhekdlfiDrindkelsd\nTheisWesomeof\nvictkleyundncem
+say	[Dequ'ee]\nOkay, Hans's\ncode is what we'll\nuse first. Now, whose\ncode do you think\nshould go second?	[迪丘]\n好，第一個先用漢斯的密碼。\n那你覺得第二個該放誰的？
+say	[Dequ'ee]\nMuestro's...?\nAlright, then\nthe person with\nthe third code\nwould be...?	[迪丘]\n穆埃特羅的……？\n好，那排第三的人是……？
+say	[Dequ'ee]\nHans, Muetro,\nGeil and Bankley.\nSo then the full\ncode would be...	[迪丘]\n漢斯、穆特羅、蓋爾、邦克利。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nvictkleyundncem\nConBanfoevidehi\nTheisWesomeof\nhekdlfiDrindkelsd	[迪丘]\n \nvictkleyundncem\nConBanfoevidehi\nTheisWesomeof\nhekdlfiDrindkelsd
+say	[Dequ'ee]\nHans, Muetro,\nBankley and Geil.\nSo then the full\ncode would be...	[迪丘]\n漢斯、穆特羅、班克利、蓋爾。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nvictkleyundncem\nConBanfoevidehi\nhekdlfiDrindkelsd\nTheisWesomeof	[迪丘]\n \nvictkleyundncem\nConBanfoevidehi\nhekdlfiDrindkelsd\nTheisWesomeof
+say	[Dequ'ee]\nHans, Geil,\nMuetro and Bankley.\nSo then the full\ncode would be...	[迪丘]\n漢斯、蓋爾、穆埃特羅、邦克利。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nvictkleyundncem\nTheisWesomeof\nConBanfoevidehi\nhekdlfiDrindkelsd	[迪丘]\n \nvictkleyundncem\nTheisWesomeof\nConBanfoevidehi\nhekdlfiDrindkelsd
+say	[Dequ'ee]\nHans, Geil,\nBankley and Muetro.\nSo then the full\ncode would be...	[迪丘]\n漢斯、蓋爾、班克利、穆特羅。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nvictkleyundncem\nTheisWesomeof\nhekdlfiDrindkelsd\nConBanfoevidehi	[迪丘]\n \nvictkleyundncem\nTheisWesomeof\nhekdlfiDrindkelsd\nConBanfoevidehi
+say	[Dequ'ee]\nHans, Bankley,\nMuetro and Geil.\nSo then the full\ncode would be...	[迪丘]\n漢斯、邦克利、穆埃特羅、蓋爾。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nvictkleyundncem\nhekdlfiDrindkelsd\nConBanfoevidehi\nTheisWesomeof	[迪丘]\n \nvictkleyundncem\nhekdlfiDrindkelsd\nConBanfoevidehi\nTheisWesomeof
+say	[Dequ'ee]\nHans, Bankley,\nGeil and Muetro.\nSo then the full\ncode would be...	[迪丘]\n漢斯、邦克利、蓋爾、穆特羅。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nvictkleyundncem\nhekdlfiDrindkelsd\nTheisWesomeof\nConBanfoevidehi	[迪丘]\n \nvictkleyundncem\nhekdlfiDrindkelsd\nTheisWesomeof\nConBanfoevidehi
+say	[Dequ'ee]\nOkay, Geil's\ncode is what we'll\nuse first. Now, whose\ncode do you think\nshould go second?	[迪丘]\n好，第一個先用蓋爾的密碼。\n那你覺得第二個該放誰的？
+say	[Dequ'ee]\nGeil, Muetro,\nHans and Bankley.\nSo then the full\ncode would be...	[迪丘]\n蓋爾、穆特羅、漢斯、邦克利。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nTheisWesomeof\nConBanfoevidehi\nvictkleyundncem\nhekdlfiDrindkelsd	[迪丘]\n \nTheisWesomeof\nConBanfoevidehi\nvictkleyundncem\nhekdlfiDrindkelsd
+say	[Dequ'ee]\nNo...\nThere's no way\nI can decode it the\nway it is now. Let's\ntry... Wait!	[迪丘]\n不行……\n照現在這樣根本解不出來。\n換個組合試……等等！
+say	[Dequ'ee]\nI think that we\ncan make sense of this\nthing! Give me a while\nto formulate an algorithm!	[迪丘]\n我覺得這個好像解得開！\n給我一點時間想出演算法！
+say	[Dequ'ee]\nGeil, Muetro,\nBankley and Hans.\nSo then the full\ncode would be...	[迪丘]\n蓋爾、穆特羅、班克利、漢斯。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nTheisWesomeof\nConBanfoevidehi\nhekdlfiDrindkelsd\nvictkleyundncem	[迪丘]\n \nTheisWesomeof\nConBanfoevidehi\nhekdlfiDrindkelsd\nvictkleyundncem
+say	[Dequ'ee]\nHan's...?\nAlright, then\nthe person with\nthe third code\nwould be...?	[迪丘]\n漢斯的……？\n好，那排第三的人是……？
+say	[Dequ'ee]\nGeil, Hans,\nMuetro and Bankley.\nSo then the full\ncode would be...	[迪丘]\n蓋爾、漢斯、穆埃特羅、邦克利。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nTheisWesomeof\nvictkleyundncem\nConBanfoevidehi\nhekdlfiDrindkelsd	[迪丘]\n \nTheisWesomeof\nvictkleyundncem\nConBanfoevidehi\nhekdlfiDrindkelsd
+say	[Dequ'ee]\nGeil, Hans,\nBankley and Muetro.\nSo then the full\ncode would be...	[迪丘]\n蓋爾、漢斯、班克利、穆特羅。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nTheisWesomeof\nvictkleyundncem\nhekdlfiDrindkelsd\nConBanfoevidehi	[迪丘]\n \nTheisWesomeof\nvictkleyundncem\nhekdlfiDrindkelsd\nConBanfoevidehi
+say	[Dequ'ee]\nGeil, Bankley,\nMuetro and Hans.\nSo then the full\ncode would be...	[迪丘]\n蓋爾、邦克利、穆埃特羅、漢斯。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nTheisWesomeof\nhekdlfiDrindkelsd\nConBanfoevidehi\nvictkleyundncem	[迪丘]\n \nTheisWesomeof\nhekdlfiDrindkelsd\nConBanfoevidehi\nvictkleyundncem
+say	[Dequ'ee]\nGeil, Bankley,\nHans and Muetro.\nSo then the full\ncode would be...	[迪丘]\n蓋爾、邦克利、漢斯、穆特羅。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nTheisWesomeof\nhekdlfiDrindkelsd\nvictkleyundncem\nConBanfoevidehi	[迪丘]\n \nTheisWesomeof\nhekdlfiDrindkelsd\nvictkleyundncem\nConBanfoevidehi
+say	[Dequ'ee]\nOkay, Bankley's\ncode is what we'll\nuse first. Now, whose\ncode do you think\nshould go second?	[迪丘]\n好，第一個先用邦克利的密碼。\n那你覺得第二個該放誰的？
+say	[Dequ'ee]\nBankley, Muetro,\nHans and Geil.\nSo then the full\ncode would be...	[迪丘]\n班克利、穆特羅、漢斯、蓋爾。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nhekdlfiDrindkelsd\nConBanfoevidehi\nvictkleyundncem\nTheisWesomeof	[迪丘]\n \nhekdlfiDrindkelsd\nConBanfoevidehi\nvictkleyundncem\nTheisWesomeof
+say	[Dequ'ee]\nBankley, Muetro,\nGeil and Hans.\nSo then the full\ncode would be...	[迪丘]\n班克利、穆特羅、蓋爾、漢斯。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nhekdlfiDrindkelsd\nConBanfoevidehi\nTheisWesomeof\nvictkleyundncem	[迪丘]\n \nhekdlfiDrindkelsd\nConBanfoevidehi\nTheisWesomeof\nvictkleyundncem
+say	[Dequ'ee]\nHans's...?\nAlright, then\nthe person with\nthe third code\nwould be...?	[迪丘]\n漢斯的……？\n好，那排第三的人是……？
+say	[Dequ'ee]\nBankley, Hans,\nMuetro and Geil.\nSo then the full\ncode would be...	[迪丘]\n班克利、漢斯、穆埃特羅、蓋爾。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nhekdlfiDrindkelsd\nvictkleyundncem\nConBanfoevidehi\nTheisWesomeof	[迪丘]\n \nhekdlfiDrindkelsd\nvictkleyundncem\nConBanfoevidehi\nTheisWesomeof
+say	[Dequ'ee]\nBankley, Hans,\nGeil and Muetro.\nSo then the full\ncode would be...\n \nhekdlfiDrindkelsd\nvictkleyundncem\nTheisWesomeof\nConBanfoevidehi	[迪丘]\n班克利、漢斯、蓋爾、穆特羅。\n這樣的話，完整的密碼就是……\n \nhekdlfiDrindkelsd\nvictkleyundncem\nTheisWesomeof\nConBanfoevidehi
+say	[Dequ'ee]\nBankley, Geil,\nMuetro, and Hans.\nSo then the full\ncode would be...	[迪丘]\n班克利、蓋爾、穆埃特羅、漢斯。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nhekdlfiDrindkelsd\nTheisWesomeof\nConBanfoevidehi\nvictkleyundncem	[迪丘]\n \nhekdlfiDrindkelsd\nTheisWesomeof\nConBanfoevidehi\nvictkleyundncem
+say	[Dequ'ee]\nBankley, Geil,\nHans, Muetro.\nSo then the full\ncode would be...	[迪丘]\n班克利、蓋爾、漢斯、穆特羅。\n這樣的話，完整的密碼就是……
+say	[Dequ'ee]\n \nhekdlfiDrindkelsd\nTheisWesomeof\nvictkleyundncem\nConBanfoevidehi	[迪丘]\n \nhekdlfiDrindkelsd\nTheisWesomeof\nvictkleyundncem\nConBanfoevidehi
+say	[Dequ'ee]\nAh, you're back.\nI've just got a new\nlead on the possible\nidentity of the killer.	[迪丘]\n啊，你回來了。\n關於兇手可能的身分，我剛得到一條新線索。
+say	[Dequ'ee]\nI've just heard that all our suspects have pieces of some\nsort of code. If we can put the code together and decipher it, we can figure out who the murderer might be.	[迪丘]\n我剛聽說，所有嫌犯身上都有某種密碼的片段。\n只要把密碼拼起來解讀出來，就能查出兇手可能是誰。
+say	[Dequ'ee]\nDid you get all the codes\nfrom all the suspects? First,\ntell me the code that Hans had.	[迪丘]\n你從所有嫌犯那裡拿到密碼了嗎？\n首先，告訴我漢斯的密碼。
+say	[Dequ'ee]\nvictkleyundncem?\nThat's certainly\nstrange sounding.\nNow, tell me Bankley's.	[迪丘]\nvictkleyundncem？\n聽起來真奇怪。\n接下來，告訴我邦克利的。
+say	[Dequ'ee]\nhekdlfiDrindkelsd..\nWhat the hell is that...?\nIt's certainly cryptic.\nWhat about Muetro's?	[迪丘]\nhekdlfiDrindkelsd……\n這到底是什麼鬼……？\n還真是莫名其妙。\n穆特羅的呢？
+say	[Dequ'ee]\nConBanfoevidehi.\nThis is going to\nbe tough to figure\nout. Alright, now\ntell me Geil's.	[迪丘]\nConBanfoevidehi。\n這可難解了。\n好，現在告訴我蓋爾的。
+say	[Dequ'ee]\nTheisWesomeof...\nAlright, great.\nNow all we have to\ndo is figure out what\nall of this means.	[迪丘]\nTheisWesomeof……\n好，很好。\n現在只要弄清楚這些到底是什麼意思就行了。
+say	[Dequ'ee]\nThis is going to\nbe really difficult.\nDo you have any ideas?\nWe have to figure this\nout, it's the only clue\nthat we have...	[迪丘]\n這會非常難解。\n你有什麼頭緒嗎？\n我們一定得解開，這是我們唯一的線索了……
+say	[Dequ'ee]\n...Are you sure that you heard\nhim right? Why don't you go check it out again?	[迪丘]\n……你確定沒聽錯嗎？\n要不要再去確認一次？
+say	[Dequ'ee]\nAre you sure that's right?\nNo, no, I don't think it is.\nWould you check that code and interrogate the suspects again\nif you need to?	[迪丘]\n你確定是這樣嗎？\n不，不，我覺得不對。\n可以再確認一下密碼嗎？必要的話，再去審問嫌犯一次。
+say	[Dequ'ee]\nDidn't I ask you\nto interrogate the\nsuspects over in Morocc?\nWe need to finish this\ninvestigation as soon\nas possible!	[迪丘]\n我不是叫你去夢羅克審問嫌犯嗎？\n我們得盡快結束這次調查！
+say	[Dequ'ee]\nAh, you're here!\nShurank must have\nasked you to help me.\nI really appreciate that.	[迪丘]\n啊，你來了！\n一定是修朗克請你來幫我的吧。\n真的很感謝。
+say	[Dequ'ee]\nAs you've probably figured out, I'm currently investigating a murder. Basically, I want you to help me figure out who the killer is.	[迪丘]\n你大概也猜到了，我正在調查一起謀殺案。\n簡單說，我想請你幫我找出兇手是誰。
+say	[Dequ'ee]\nAs for the victim, well, that's classified information. You understand, don't you?	[迪丘]\n至於被害人嘛，那是機密情報。\n你能理解吧？
+say	[Dequ'ee]\nNow, I want you to go to Morocc and interrogate four suspects. Their names are ^5D478BMuetro^000000, ^5D478BGeil^000000, ^5D478BHans^000000\nand ^5D478BBankley^000000. It shouldn't be too difficult.	[迪丘]\n現在，我要你到夢羅克審問四個嫌犯。\n他們的名字是^5D478B穆特羅^000000、^5D478B蓋爾^000000、^5D478B漢斯^000000和^5D478B邦克利^000000。\n應該不會太難。
+say	[Dequ'ee]\nAfter you speak to all of them, come back and report to me. And it's especially important that you remember or write down any important clues you might get\nfrom our suspects.	[迪丘]\n跟他們全部談過之後，回來向我報告。\n特別重要的是，從嫌犯那裡得到的任何重要線索，都要記住或寫下來。
+say	[Dequ'ee]\nAlso, keep in mind that this is a special mission for the Swordman Association. So keep everything you learn a secret. Understood?	[迪丘]\n還有，要記住這是劍士協會的特別任務。\n所以你查到的一切都要保密。明白嗎？
+say	[Dequ'ee]\nNow go and see if you can learn anything from Muetro, Geil, Hans and Bankley. We've got to figure out the killer's identity as soon as we can!	[迪丘]\n現在就去，看看能不能從穆特羅、蓋爾、漢斯和邦克利那裡問出什麼。\n我們得盡快查出兇手的身分！
+say	[Dequ'ee]\nOh wait...\nMorocc is a little far. Alright, I'll drop you off somewhere\nnear that city.	[迪丘]\n喔，等等……\n夢羅克有點遠。好吧，我送你到那座城市附近。
+say	[Dequ'ee]\nHmm...\nStill receiving\nspecial training\nfrom Shurank?	[迪丘]\n嗯……\n還在接受施蘭克的特訓嗎？
+say	[Dequ'ee]\nThat's great.\nSwordmen nowadays are getting sloppier and sloppier. Someone has to keep the new guys in line and on their toes!	[迪丘]\n那很好。\n現在的劍士越來越散漫了。總得有人把新人管好，讓他們繃緊神經！
+say	[Dequ'ee]\nWhat are you\nstill doing here?\nGo and deliver my\nmessage to Shurank.	[迪丘]\n你怎麼還在這裡？\n快去把我的話轉達給施蘭克。
+say	[Dequ'ee]\nLet him now that we aren't\nsure of the killer's identity,\nbut we have a list of suspects.\nSooner or later, we'll figure\nout who he is.	[迪丘]\n告訴他，我們還不確定兇手的身分，不過已經有一份嫌犯名單。\n遲早會查出他是誰。
+say	[Dequ'ee]\nAh...!\nAre you the Swordman\nsent by Shurank? Good,\nI've been waiting...	[迪丘]\n啊……！\n你就是施蘭克派來的劍士嗎？很好，我一直在等你……
+say	[Dequ'ee]\nNow tell me...\nWhat message does\nShurank have for me?	[迪丘]\n那麼告訴我……\n修朗克要給我什麼口信？
+menu	Killer...	殺手……
+menu	Murderer...	殺人兇手……
+say	[{*}]\nWhat happened\nto the killer?	[{*}]\n那個殺手怎麼樣了？
+menu	Who he is...	他是誰……
+menu	Who is behind...	幕後主使……
+say	[{*}]\nDid you find\nout who he is?\nIf you did...	[{*}]\n你查出他是誰了嗎？\n如果查出來了……
+menu	Why are we...	為什麼我們……
+menu	What are we...	我們現在……
+say	[{*}]\nWhy are sitting\naround, doing nothing?!	[{*}]\n為什麼我們還坐著，什麼都不做？！
+say	[Dequ'ee]\nSo Shurank is asking,\n'What happened to the killer?\nDid you find out who he is? If you did, why are we sitting around, doing nothing?'	[迪丘]\n所以施蘭克是在問：\n「那個殺手怎麼樣了？你查出他是誰了嗎？如果查出來了，為什麼我們還坐著，什麼都不做？」
+say	[Dequ'ee]\nHmm...\nThat doesn't seem to\nbe the message I'm supposed to receive from Shurack. I need his exact message or I can't send\na response...	[迪丘]\n嗯……\n這好像不是修朗克要傳給我的話。\n我需要他一字不差的口信，不然我沒辦法回覆……
+say	[{*}]\nWhat are we\nsupposed to do now?	[{*}]\n我們現在該怎麼做？
+say	[Dequ'ee]\nSo Shurank is asking,\n'What happened to the killer?\nDid you find out who he is? If you did, what are we supposed to do now?'	[迪丘]\n所以施蘭克是在問：\n「那個殺手怎麼樣了？你查出他是誰了嗎？如果查出來了，我們現在該怎麼做？」
+say	[{*}]\nDid you figure out\nwho's behind all this?\nIf you did...	[{*}]\n你查出這一切的幕後主使是誰了嗎？\n如果查出來了……
+say	[Dequ'ee]\nSo Shurank is asking,\n'What happened to the killer?\nDid you figure out who's behind all this? If you did, why are we sitting around, doing nothing?'	[迪丘]\n所以施蘭克是在問：\n「那個殺手怎麼樣了？你查出這一切的幕後主使是誰了嗎？如果查出來了，為什麼我們還坐著，什麼都不做？」
+say	[Dequ'ee]\nSo Shurank is asking,\n'What happened to the killer?\nDid you figure out who's behind all this? If you did, what are we supposed to do now?'	[迪丘]\n所以施蘭克是在問：\n「那個殺手怎麼樣了？你查出這一切的幕後主使是誰了嗎？如果查出來了，我們現在該怎麼做？」
+say	[{*}]\nWhat happened\nto the murderer?	[{*}]\n那個殺人兇手怎麼樣了？
+say	[Dequ'ee]\nSo Shurank is asking,\n'What happened to the\nmurderer? Did you find\nout who he is? If you did,\nwhy are we sitting around,\ndoing nothing?'	[迪丘]\n所以施蘭克是在問：\n「那個殺人兇手怎麼樣了？你查出他是誰了嗎？如果查出來了，為什麼我們還坐著，什麼都不做？」
+say	[Dequ'ee]\nSo Shurank is asking,\n'What happened to the\nmurderer? Did you find\nout who he is? If you did,\nwhat are we supposed to do now?'	[迪丘]\n所以施蘭克是在問：\n「那個殺人兇手怎麼樣了？你查出他是誰了嗎？如果查出來了，我們現在該怎麼做？」
+say	[Dequ'ee]\nHmm...\nI understand\nhis concerns.\nAlright, now please\ngive him this answer.	[迪丘]\n嗯……\n我明白他的顧慮。\n好，現在請你把這個答覆帶給他。
+say	[Dequ'ee]\nWe haven't found\nout who the murderer\nis for sure. However,\nwe have a list of suspects\nand we'll figure it out soon.	[迪丘]\n我們還不確定殺人兇手是誰。\n不過，我們有一份嫌犯名單，很快就會查出來。
+say	[Dequ'ee]\nThank you for taking the trouble to come this far. Let me reward you with some experience points.	[迪丘]\n謝謝你辛苦跑這麼遠。\n我給你一些經驗值當作獎勵吧。
+say	[Dequ'ee]\nTake care\nof yourself,\nbrave Swordman.	[迪丘]\n保重了，\n勇敢的劍士。
+say	[Dequ'ee]\nSo Shurank is asking,\n'What happened to the\nmurderer? Did you figure\nout who's behind all this?\nIf you did, why are we sitting around, doing nothing?'	[迪丘]\n所以施蘭克是在問：\n「那個殺人兇手怎麼樣了？你查出這一切的幕後主使是誰了嗎？如果查出來了，為什麼我們還坐著，什麼都不做？」
+say	[Dequ'ee]\nSo Shurank is asking,\n'What happened to the\nmurderer? Did you figure\nout who's behind all this?\nIf you did, what are we\nsupposed to do now?	[迪丘]\n所以施蘭克是在問：\n「那個殺人兇手怎麼樣了？你查出這一切的幕後主使是誰了嗎？如果查出來了，我們現在該怎麼做？」
+say	Hmm...?\nDo you have any\nbusiness with me?	嗯……？\n你找我有事嗎？
+say	[Geil]	[蓋爾]
+say	Were you sent by the authorities? Quit giving me such a hard time! I'm not the murderer! I don't even know who was killed. I'm not the one you're looking for!	你是官方派來的嗎？別再找我麻煩了！我不是兇手！我連誰被殺了都不知道。\n你要找的人不是我！
+say	[Geil]\nSure, some weird\nguy told me some\nkind of code related to all this, but that's it! That's all I know! I'm not the killer, I'm not an accessory, nothing!	[蓋爾]\n沒錯，是有個怪傢伙告訴我一串跟這件事有關的密碼，但就只有這樣！\n我知道的就這些！我不是兇手，也不是共犯，什麼都不是！
+say	[Geil]\n^5D478BTheisWesomeof^000000\nThat's the code. I can't believe that I'm unable to forget this.\nI mean, I think I was drunk\nwhen that guy told me.	[蓋爾]\n^5D478BTheisWesomeof^000000\n密碼就是這個。真不敢相信我居然忘不掉。\n我是說，那傢伙跟我說的時候，我好像喝醉了。
+say	[Geil]\nWhat's so important about this code, and why do you guys keep hounding me about the murder?!	[蓋爾]\n這密碼到底有什麼重要的？你們為什麼一直拿謀殺案的事纏著我？！
+say	We should all\nstrive to live in\npeace and harmony\nwith our fellow man.	我們都應該努力跟身邊的人和平相處。
+say	[Geil]\nBut fear, distrust and panic always seem to get in the way and mess up world events. We've got to find it within ourselves to get along with others. Don't you agree?	[蓋爾]\n可是恐懼、猜忌和恐慌總是從中作梗，把世界搞得一團亂。\n我們得從自己做起，學會跟別人好好相處。你不覺得嗎？
+say	[Muetro]	[穆特羅]
+say	You're just\nlike all the others.\nYou want the code\nI know, right?	你跟其他人都一樣。\n你想要我知道的密碼，對吧？
+say	[Muetro]\n^5D478BConBanfoevidehi^000000\nHappy now? Now\nleave me alone and\ncatch the murderer.	[穆特羅]\n^5D478BConBanfoevidehi^000000\n滿意了吧？\n那就別煩我，去抓兇手吧。
+say	^666666*Sigh*^000000\nI try and I try, but sometimes ridiculous things happen and\nI can't do anything about them.	^666666＊唉＊^000000\n我一再努力，可是有時候就是會發生莫名其妙的事，我也無能為力。
+say	[Muetro]\nI suppose it's fate. There's no escaping what I can't possibly\nhope to control or understand.	[穆特羅]\n我想這就是命吧。我無法掌控、也無法理解的事，根本逃不掉。
+say	[Hans]	[漢斯]
+say	Help me!\nPlease help me!\nI'm no murderer!\nI'm practically\nharmless!	救命啊！\n拜託救救我！\n我不是兇手！\n我根本人畜無害！
+say	[Hans]\n^5D478Bvictkleyundncem^000000\nThis is code I know.\nSome strange person\ntold it to me earlier and said\nthat I'd need to know it soon!	[漢斯]\n^5D478Bvictkleyundncem^000000\n這是我知道的密碼。\n剛才有個怪人告訴我的，還說我很快就會用到！
+say	[Hans]\nHe said that this code\nwould save my life. First,\nI thought he was crazy, but for\nsome reason I can't forget it.	[漢斯]\n他說這組密碼能救我一命。\n一開始我還以為他瘋了，可是不知道為什麼，我就是忘不掉。
+say	[Hans]\nIt's like he used magic or something to make it stick out in my brain. Please leave me alone, this is all I know!	[漢斯]\n好像他用了魔法還什麼的，硬是把它刻進我腦子裡。\n拜託放過我吧，我知道的就這些了！
+say	I'm sorry...\nBut I don't think I can be of any help to you. Right now, it seems that I've got problems of my own...	抱歉……\n我想我幫不上你什麼忙。\n現在我自己好像也有麻煩……
+say	^3355FFBankley had a pitiable\nexpression on his face.^000000\n^3355FFHis body is completely lifeless. There's a long, deep wound in his chest, and a blood drenched knife is clenched in his right hand.^000000	^3355FF邦克利臉上帶著可憐的表情。^000000\n^3355FF他的身體已經完全沒有生氣。胸口有一道又長又深的傷口，右手緊握著一把沾滿鮮血的刀。^000000
+say	^3355FFHe's dead!^000000	^3355FF他死了！^000000
+say	^3355FFBankley had a sad, pitiable expression on his face. Since the color is still fresh in his cheeks, he died only a little while ago.\n^3355FFThere is a long, deep wound in his chest, and a blood drenched knife is clenched in his right hand.^000000	^3355FF邦克利臉上帶著悲傷又可憐的表情。他的臉頰還有血色，看來才剛死不久。\n^3355FF胸口有一道又長又深的傷口，右手緊握著一把沾滿鮮血的刀。^000000
+say	[Bankley]	[邦克利]
+say	I didn't kill anybody...!\nI'm innocent and don't\nhave anything to hide!	我沒有殺人……！\n我是清白的，沒什麼好隱瞞的！
+say	[Bankley]\nBut look...\nIf it helps, let me give you this weird code that some strange guy gave me. I guess it's supposed to be some kind of clue.	[邦克利]\n不過你聽好……\n如果有幫助的話，我把一個怪傢伙給我的奇怪密碼告訴你。\n我想那應該是某種線索吧。
+say	[Bankley]\n^5D478BhekdlfiDrindkelsd^000000\nDo you understand what\nit means? I have no idea, but\nI told you everything I know!	[邦克利]\n^5D478BhekdlfiDrindkelsd^000000\n你看得懂是什麼意思嗎？\n我完全不懂，但我知道的全都告訴你了！
+say	[Bankley]\nI feel so violated!\nOnce you prove I'm innocent, are you going to compensate me for\nmy mental suffering!?	[邦克利]\n我覺得受到侵犯了！\n等你證明我是清白的，你會賠償我的精神損失嗎！？
+say	[Bankley]\nStop bothering me\nand wasting your time.\nYou're better off hunting\nfor the real culprit!	[邦克利]\n別再煩我，浪費你的時間了。\n你還不如去找真正的兇手！
+say	Even though I can't afford it now, my dream is to travel around the world and visit all of its great cities!	雖然現在沒那個錢，但我的夢想是環遊世界，走遍所有偉大的城市！
+say	[Bankley]\nSomeday, I'm sure I'll get the chance to make my dreams\ncome true. But for now, I'll have to live as best as I can.	[邦克利]\n總有一天，我一定會有機會實現夢想。\n不過現在，我只能盡力過好每一天。
+say	[Yierhan]	[伊爾漢]
+say	Eh...?\nA Novice?\nStill thinking\nwhat job you're\ngonna choose...\nAm I right?	呃……？\n初學者？\n還在想要選什麼職業……\n我說對了吧？
+say	[Yierhan]\nListen, if you ever decide to become a Thief--a smart choice\nI might add--come and talk to me. I'll show you the ropes!	[伊爾漢]\n聽著，要是你哪天決定當盜賊──我得說，這可是聰明的選擇──就來找我聊聊。\n我會教你怎麼混！
+say	Whaaaat are you\ndoin' here? There's\nnothing I can teach you!\nYou're waaay beyond me!	你來這裡幹～嘛？\n我沒什麼能教你的啦！\n你比我厲害太～多了！
+say	[Yierhan]\nIn fact, I think\nyou're qualified\nto teach me some stuff!\nCome on! I need new moves!	[伊爾漢]\n說真的，我看你都有資格教我了！\n來嘛！我需要新招式！
+say	Heya pal.\nI'm Yierhan.\nI happen to be\nthe guy in charge\nof training new Thieves.	嘿，老兄。\n我是伊爾漢。\n剛好是負責訓練新手盜賊的人。
+menu	Training?	訓練？
+menu	Training? Right now?	訓練？現在嗎？
+say	[Yierhan]\nYeah, training. I mean, this kind of stuff is second nature to some people, but other guys need a little more help. So this is one of those 'just in case' things.	[伊爾漢]\n對啊，訓練。我是說，這種東西對某些人來說是天生的，但有些人需要多一點幫忙。\n所以這算是「以防萬一」啦。
+say	[Yierhan]\nRight now?\nYeah, right now!\nBut if you're not ready for some reason, I guess I can wait.	[伊爾漢]\n現在嗎？\n對啊，就是現在！\n不過要是你因為什麼原因還沒準備好，我想我可以等。
+say	[Yierhan]\nAlright, first of all, Thieves use melee attacks. Well, most of us do. There are a few who like using long range Bows. But all of us are good at bein' fast!	[伊爾漢]\n好，首先，盜賊用的是近身攻擊。嗯，大部分是啦。\n也有幾個喜歡用遠距離的弓。不過我們每個都很快！
+say	[Yierhan]\nSo for melee attacks, which stat increases your damage? Come on\nnow, you should know this if you didn't skip the Novice Training Grounds.	[伊爾漢]\n那麼，近身攻擊的話，哪個素質能提高傷害？\n拜託，要是你沒跳過初學者修練場，應該知道這個才對。
+menu	^6B8E23INT^000000	{keep}
+menu	^2F4F2FSTR^000000	{keep}
+menu	^23238EDEX^000000	{keep}
+say	[Yierhan]\nSay whaaat? ^6B8E23INT^000000 affects magic damage, magic defense and some skills. Thieves don't even work with magic!	[伊爾漢]\n你說啥～？^6B8E23INT^000000影響的是魔法傷害、魔法防禦和一些技能。\n盜賊根本不碰魔法好嗎！
+say	[Yierhan]\nYou musta skipped the Novice Training Grounds altogether! Not that I blame you though. Anyway, it's ^2F4F2FSTR^000000 that increases your attack damage, got it?	[伊爾漢]\n你一定整個跳過初學者修練場了！不過我也不怪你啦。\n總之，能提高攻擊傷害的是^2F4F2FSTR^000000，懂了沒？
+say	[Yierhan]\nSo if you're feeling like the damage you're making is pretty weak, you might want more stat points in ^2F4F2FSTR^000000. How high your raise your own STR is really up to you.	[伊爾漢]\n所以，要是你覺得自己打出來的傷害很弱，可能就要多加點素質點數到^2F4F2FSTR^000000。\nSTR 要加多高，就看你自己了。
+say	[Yierhan]\nYeah, that's right! If you wanna increase your damage, you need\nto put some stat points into ^2F4F2FSTR^000000. Increasing STR also increases\nyour Max Weight Limit too.	[伊爾漢]\n對，沒錯！想提高傷害，就要把素質點數加到^2F4F2FSTR^000000。\n提高 STR 也會增加你的最大負重量。
+say	[Yierhan]\nSure, ^23238EDEX^000000 and LUK can\nalso increase your attack damage, but they're insignificant compared to STR. I repeat: ^660000insignificant^000000.	[伊爾漢]\n當然，^23238EDEX^000000和 LUK 也能提高攻擊傷害，不過跟 STR 比起來根本微不足道。\n我再說一次：^660000微不足道^000000。
+say	[Yierhan]\nSay whaaat? ^23238EDEX^000000 affects\nyour attack accuracy, not your damage! Well, unless you're using\na Bow. Otherwise, it increases your damage only by a tiny bit.	[伊爾漢]\n你說啥～？^23238EDEX^000000影響的是攻擊命中率，不是傷害！\n嗯，除非你用的是弓。不然它只會讓傷害增加一點點。
+say	Alright, enough about stats.\nYou know what? I think I'll just talk to you about the skills that we Thieves use.	好啦，素質講夠了。\n你知道嗎？我看我直接跟你講講我們盜賊用的技能好了。
+say	[Yierhan]\nSo level up your skills, learn a few new ones if you want, and\nthen come back over here.	[伊爾漢]\n所以，去把技能升一升，想的話也學幾個新的，然後再回來這裡。
+say	Okay, let me see your skills. You know you gotta change your battle strategy depending on what skills you have, right? Skills are just as important as stats!	好，讓我看看你的技能。\n你知道戰鬥策略要看你有什麼技能來調整吧？技能跟素質一樣重要！
+say	[Yierhan]\nYou haven't learned any skills yet? Come on, it's your skills that'll set you apart from Novices and everyone else!	[伊爾漢]\n你連一個技能都還沒學？拜託，就是技能才讓你跟初學者還有其他人不一樣啊！
+say	[Yierhan]\nAh, so you've learned\nLevel {*} Double Attack.\nNice! This skill gives you the chance to attack twice in one\nattack. Wicked!	[伊爾漢]\n喔，原來你學了 {*} 級的二刀連擊。\n讚！這個技能讓你有機率一次攻擊打兩下。\n超猛的！
+say	[Yierhan]\nIt's a Passive skill, so it's always in effect and won't have to use any SP to use it. The higher your Double Attack skill level, the more double attacks you'll do.	[伊爾漢]\n這是被動技能，所以效果一直存在，不用花任何 SP。\n二刀連擊的等級越高，打出兩下的次數就越多。
+say	[Yierhan]\nLet's see...\nLevel {*} Increase Dodge?\nThat increases your Flee Rate, meaning you've got a better chance of dodging attacks from your enemies.	[伊爾漢]\n我看看……\n{*} 級的殘影？\n那會提高你的迴避率，也就是說你更有機會閃過敵人的攻擊。
+say	[Yierhan]\nJust like the Double Attack skill, Increase Dodge is a Passive skill. It won't use SP and it's always in\neffect. If you don't like to bruise, this is your skill.	[伊爾漢]\n殘影跟二刀連擊一樣是被動技能，不用花 SP，效果一直存在。\n不想鼻青臉腫的話，這就是你的技能。
+say	[Yierhan]\nWhoa, so you've\ngot Level {*} Steal~\nNow that's the skill which gives our job its name! You can't use\nit against people, though...	[伊爾漢]\n哇，你有 {*} 級的偷竊耶～\n這可是我們職業名稱的由來！\n不過不能對人用就是了……
+say	[Yierhan]\nBut you can use Steal to take items from monsters. If you're lucky, you can get some good items that way. Oh, and Steal doesn't affect monster drop rates.	[伊爾漢]\n不過你可以用偷竊從魔物身上拿東西。運氣好的話，可以弄到一些好東西。\n喔對了，偷竊不會影響魔物的掉寶率。
+say	[Yierhan]\nYou've learned\nLevel {*} Hiding?\nLet's see, you can only learn\nthat after learning the Steal skill up to a certain level.	[伊爾漢]\n你學了 {*} 級的隱匿？\n我想想，那要先把偷竊學到一定等級才能學。
+say	[Yierhan]\nOf course, you use \nthe Hiding skill to hide underground in an emergency, like when you're surrounded by tough enemies. Be careful though...	[伊爾漢]\n當然，隱匿是讓你在緊急狀況下躲到地底下用的，像是被強敵包圍的時候。\n不過要小心……
+say	[Yierhan]\nCertain monsters will still be able to find you, no matter how well you hide. There are even a few monsters that can flush you out of hiding!	[伊爾漢]\n不管你躲得多好，有些魔物還是找得到你。\n甚至有幾種魔物能把你從躲藏中逼出來！
+say	[Yierhan]\nAlright, I see that you\nknow Level {*} Envenom.\nYou like being dangerous,\ndon't you?	[伊爾漢]\n好，看來你會 {*} 級的施毒。\n你喜歡當危險人物，對吧？
+say	[Yierhan]\nThis attack skill has the chance\nto poison your enemy for a set amount of time. While poisoned, an enemy will constantly lose its HP and will have decreased defense.	[伊爾漢]\n這個攻擊技能有機率讓敵人中毒一段時間。\n中毒的敵人會持續損失 HP，防禦力也會降低。
+say	[Yierhan]\nEh, but remember.\nIf the monster's too strong for you, you might not be able to poison it. So don't go crazy.	[伊爾漢]\n呃，不過要記住。\n如果魔物對你來說太強，你可能就毒不了它。\n所以別太衝動。
+say	[Yierhan]\nLevel {*} Detoxify.\nIf you took the trouble to learn that, you must be the cautious\ntype or something.	[伊爾漢]\n{*} 級的解毒。\n會特地去學這個，你一定是那種很謹慎的人吧。
+say	[Yierhan]\nYou can only learn Detoxify\nafter you learn the Envenom skill. Detoxify allows you to counteract the effects of poison on a target.	[伊爾漢]\n解毒要先學施毒才能學。\n解毒可以解除目標身上的中毒效果。
+say	[Yierhan]\nAlright, I guess\nif you want to know\nabout any other skills,\nI can explain real quick.	[伊爾漢]\n好啦，如果你想知道其他技能，我可以很快解釋一下。
+say	So...\nAre there any\nskills you want\nexplained or is this\npretty much stuff you\nalready know?	那麼……\n有沒有想聽我解釋的技能？\n還是這些你大概都知道了？
+menu	Double Attack	二刀連擊
+menu	Increase Dodge	殘影
+menu	Steal	偷竊
+menu	Detoxify	解毒
+menu	I know enough.	我知道得夠多了。
+say	[Yierhan]\nJust like its name,\nDouble Attack gives your attacks the chance to be a double attack, two strikes in one blow.	[伊爾漢]\n就跟名字一樣，二刀連擊讓你的攻擊有機率變成連擊，一下打兩次。
+say	[Yierhan]\nIncrease Dodge\ngives a nice boost\nto your Flee Rate that\nthe other jobs don't offer.\nWhy take your lumps when you\ncan avoid them altogether?	[伊爾漢]\n殘影能大幅提升你的迴避率，這可是其他職業沒有的。\n能整個閃掉，幹嘛要硬挨打？
+say	[Yierhan]\nSteal is an Active Skill that has the chance of nabbing you some\nfree items! You can't use it against other people, though.	[伊爾漢]\n偷竊是主動技能，有機率讓你白拿一些東西！\n不過不能對其他人用就是了。
+say	[Yierhan]\nBut you can use Steal to take items from monsters! If you're lucky, you can get some good items that way. Oh, and Steal doesn't affect monster drop rates.	[伊爾漢]\n不過你可以用偷竊從魔物身上拿東西！運氣好的話，可以弄到一些好東西。\n喔對了，偷竊不會影響魔物的掉寶率。
+say	[Yierhan]\nHiding is an active skill where you submerge yourself underground. You can only stay hidden so long, and you can't move, but sometimes it's better than being found!	[伊爾漢]\n隱匿是主動技能，可以讓你躲到地底下。\n你只能躲一段時間，而且不能移動，不過有時候總比被發現好！
+say	[Yierhan]\nEnvenom is an offensive Active Skill that every Thief should know. But that's just what I think.	[伊爾漢]\n施毒是每個盜賊都該會的攻擊型主動技能。\n不過這只是我個人的看法啦。
+say	[Yierhan]\nThis attack skill has the chance\nto poison your enemy for a set amount of time. While poisoned, an enemy will constantly lose its HP and will have decreased defense.\nRemember that.	[伊爾漢]\n這個攻擊技能有機率讓敵人中毒一段時間。\n中毒的敵人會持續損失 HP，防禦力也會降低。\n記住這點。
+say	[Yierhan]\nSince Thieves deal\nquite a bit with poison,\nwe've got to have a way\nto, well, have a taste\nof our own medicine.	[伊爾漢]\n既然盜賊常常跟毒打交道，\n我們總得有辦法，呃，嘗嘗自己的苦頭吧。
+say	[Yierhan]\nYou can learn Detoxify\nafter you learn the Envenom skill. Detoxify allows you to counteract the effects of poison on a target.	[伊爾漢]\n學了施毒之後就能學解毒。\n解毒可以解除目標身上的中毒效果。
+say	[Yierhan]\nYeah...\nI'm tired of explaining these skills anyway. Let's move on to\nthe next part of Thief training...	[伊爾漢]\n是啊……\n反正我也講技能講累了。\n我們進入盜賊訓練的下一個部分吧……
+say	[Yierhan]\nNow that you're such an expert on skills, I want you to level up your skills and come back, got it?	[伊爾漢]\n既然你對技能這麼內行了，我要你去把技能練上去再回來，懂了沒？
+say	Alright, we studied the skills and you've been practicing a little, right? You better have...	好，技能我們研究過了，你也練了一下，對吧？最好是有啦……
+say	[Yierhan]\nAlright, now I got some actual fight training I want you to do. Here's a chance for you to figure what skills are best for which situations.	[伊爾漢]\n好，現在我要你做一些真正的戰鬥訓練。\n這是讓你搞清楚什麼情況該用什麼技能的好機會。
+say	[Yierhan]\nGo and get me\n10 ^ff0000Feather of Birds^000000.\nYou can go ahead and kill Pickies to get those. It really shouldn't be that hard. Oh, and use this Wing thingee to come back.	[伊爾漢]\n去幫我拿 10 個^ff0000羽毛^000000來。\n打小雞就拿得到。應該真的不會太難。\n喔對了，回來的時候用這個翅膀玩意兒。
+say	'Ey, you don't have the 10 ^ff0000Feather of Birds^000000 I asked you for! You gotta apply what you know, you know.\nNow hurry up and do it!	欸，你沒帶我要的 10 個^ff0000羽毛^000000來嘛！\n你要把學到的東西用出來啊，懂吧。\n快去辦！
+say	Alright...!\nNice work, pal.\nSeeing as you got these feathers, you must be really gung-ho about becoming a good Thief.	好……！\n幹得好，老兄。\n看你把這些羽毛帶來了，你一定很想當個好盜賊。
+say	[Yierhan]\nI hope you keep\nputting in the work\nto get better and better.\nAlways do your best! Oh,\nand do you have any questions?	[伊爾漢]\n希望你繼續努力，越來越強。\n永遠全力以赴！\n喔對了，你有什麼問題嗎？
+menu	About those traces...	關於那些痕跡……
+say	[Yierhan]\nYou found out, eh?\nWell, I didn't really\nwanna tell you this, on\naccount of you bein' a brand\nbrand new Thief and all, but...	[伊爾漢]\n被你發現啦？\n嗯，我本來不太想告訴你，畢竟你是剛轉職的新手盜賊，不過……
+say	[Yierhan]\nThere was this\nfight that was in\nthe Southern part\nof this town.	[伊爾漢]\n這座城鎮的南邊發生過一場打鬥。
+say	[Yierhan]\nSince it happened late at night, only a few people actually know about it. As for me, I stayed late at a guild meeting, so it was\ndumb luck that I saw it.	[伊爾漢]\n因為是深夜發生的，只有少數人知道這件事。\n至於我嘛，那天公會開會開到很晚，所以純粹是運氣好才看到的。
+say	[Yierhan]\nI went back to where the fight happened and I found traces that showed that the guys who were fighting went south.	[伊爾漢]\n我回到打鬥的地方，發現了一些痕跡，顯示打鬥的那些傢伙往南邊去了。
+say	[Yierhan]\nSince poison was used in\nthe fight, I'm guessing an Assassin was involved, but I can't be too sure. If you wanna check it out, follow the traces of that fight.	[伊爾漢]\n因為打鬥中有人用毒，我猜有刺客牽涉在內，不過我也不敢肯定。\n想去看看的話，就跟著那場打鬥留下的痕跡走。
+say	[Yierhan]\nEh, but be careful\nnot to get too close\nto the poison! That stuff\nis pretty strong!	[伊爾漢]\n欸，不過小心別太靠近那些毒！\n那玩意兒很猛的！
+say	[Yierhan]\nGood!\nLess work for me!\nAlright, you better get stronger the next time I see you. Oh, and you can have this stuff. You know, since you're so gangster and all.	[伊爾漢]\n很好！\n我可以少做點事了！\n好，下次見面時你最好變強一點。\n喔，這些東西給你。誰叫你這麼帥氣呢。
+menu	It was nice to meet you.	很高興認識你。
+say	[Yierhan]\nYeah, it was pretty cool just hanging out. Keep fighting\nmonsters the way you do and\nyou'll be a great Thief in no time.	[伊爾漢]\n是啊，跟你混在一起還滿酷的。\n繼續照你的方式打魔物，你很快就會成為厲害的盜賊。
+say	[Yierhan]\nAnd since I like\nyou so much, kid,\nyou can have this.\nTake it, it's yours!	[伊爾漢]\n因為我很欣賞你，小子，\n這個給你。\n拿去吧，是你的了！
+say	[Yierhan]\nYou know...\nThere was this\nfight that was in\nthe Southern part\nof this town.	[伊爾漢]\n你知道嗎……\n這座城鎮的南邊發生過一場打鬥。
+say	[Yierhan]\nHey, you might run into\npoison, so remember that\nGreen Herbs and Green Potions\nwill counteract it. Oh, and keep in mind that Red Gemstones can\nbe used in poison attacks.	[伊爾漢]\n嘿，你可能會碰到毒，所以要記得，綠色藥草和綠色藥水可以解毒。\n喔，還有要記住，紅色魔力礦石可以用在毒性攻擊上。
+say	[Yierhan]\nHey, if you do\ndecide to check it\nout, be real careful\nother there, okay?	[伊爾漢]\n嘿，要是你真的決定去看看，在那裡一定要非常小心，好嗎？
+say	Heya pal.\nYou doin' alright?	嘿，老兄。\n最近還好嗎？
+say	[Yierhan]\nFighting against something\nyou know nothing about is always risky. Since I've heard there are outsiders around flaunting their power, you better be careful.	[伊爾漢]\n跟自己一無所知的東西打，總是很冒險。\n我聽說附近有外地人在耀武揚威，你最好小心點。
+say	[Yierhan]\nIt's a good policy to just be really careful on your adventures. Look out for monsters and look\nout for people! Got it?	[伊爾漢]\n冒險的時候，凡事小心準沒錯。\n要提防魔物，也要提防人！懂了沒？
+say	I heard there was\nthis one Assassin\nthat went on a mission\nand never returned.	我聽說有個刺客出任務之後，就再也沒回來了。
+say	[Yierhan]\nWhat's so weird about it was that the Assassin Guild reported that the mission was completed!\nI remember hearing that guy\nwas really good...	[伊爾漢]\n怪就怪在刺客公會回報說任務已經完成了！\n我記得聽說那傢伙很厲害的……
+say	[Yierhan]\nCrazy, isn't it?\nAnyway, take\ncare of yourself.	[伊爾漢]\n很扯吧？\n總之，照顧好自己。
+say	'Ey, did you\ncomplete your mission?\nI know, I know, the thing you've gotta do is pretty rough.	欸，你的任務完成了嗎？\n我知道，我知道，你要做的事挺棘手的。
+menu	I'm still investigating.	我還在調查。
+menu	Yes, I did.	對，我完成了。
+say	[Yierhan]\nAh, gotcha. Well, that's understandable. I mean, these things take time, you know?	[伊爾漢]\n啊，了解。嗯，這也難怪。\n我是說，這種事需要時間，你懂吧？
+say	[Yierhan]\nYeah...?\nThat's alright.\nI guess these kinds of things require patience. And thinking.\nYou know, things I'm horrible at.	[伊爾漢]\n是喔……？\n沒關係。\n我想這種事需要耐心，還有動腦。\n你知道的，就是我最不擅長的東西。
+say	[Yierhan]\nAlright...!\nSo what's up?\nHit me up with\nwhat you know~	[伊爾漢]\n好……！\n怎麼樣？\n把你知道的告訴我吧～
+say	^3355FFYou explain the results of your investigation to Yierhan and tell him about the scrap of cloth you found on your mission.^000000	^3355FF你向伊爾漢說明調查結果，並告訴他你在任務中找到的那塊碎布。^000000
+say	[Yierhan]\nScrap of cloth?\nHuh, alright. Say,\nlemme have a looksee.	[伊爾漢]\n碎布？\n嗯，好。\n欸，讓我瞧瞧。
+say	[Yierhan]\nWhoa!\nYou did great.\nThis is some pretty\nimportant information!	[伊爾漢]\n哇！\n你做得太好了。\n這可是相當重要的情報！
+say	[Yierhan]\nYou see, the pattern on this cloth is sort of like one of the codes Assassins use. And this particular pattern looks like something from one of those higher Assassins.	[伊爾漢]\n你看，這塊布上的圖案有點像刺客用的某種暗號。\n而且這個圖案，看起來像是出自某個高階刺客。
+say	[Yierhan]\nI might be able to figure out what happened that night with the new information this cloth might lead me to. Thanks a lot!	[伊爾漢]\n靠這塊布可能帶出的新線索，我也許能查出那天晚上到底發生了什麼事。\n太感謝你了！
+say	[Yierhan]\nFrom here on,\nthe higher ups in the\nguild will take over this investigation. You did your job perfectly, so it's time for you to hone your skills.	[伊爾漢]\n接下來，這件事就交給公會的高層去調查了。\n你的工作做得很完美，現在該是你磨練技能的時候了。
+say	[Yierhan]\nHey, this stuff is yours. Think of it as a reward for helping us out. Take care of yourself now~	[伊爾漢]\n嘿，這些東西給你。就當作是幫我們忙的獎勵吧。\n照顧好自己喔～
+say	[Yierhan]\nHey...\nYou got dreams,\ndon't you? I know,\nit's a bit of a deep\nsubject I pulled outta\nnowhere, but...	[伊爾漢]\n嘿……\n你有夢想吧？\n我知道，我突然扯到這麼深的話題，不過……
+say	[Yierhan]\nI just like telling people to follow their dreams. So do it. Life without anything to look forward to is pretty boring, doncha think?	[伊爾漢]\n我就是喜歡叫別人追隨自己的夢想。所以去做吧。\n人生要是沒什麼好期待的，不是很無聊嗎？
+say	[Yierhan]\nHeya.\nI'm the Thief trainer around here. Sure, it looks like we don't got much in common, but...	[伊爾漢]\n嘿。\n我是這裡負責訓練盜賊的人。\n雖然看起來我們沒什麼共通點，不過……
+say	[Yierhan]\nI actually got a few magic using friends here and there. That mystic stuff is waaay over my head, but\nI got a lotta respect for it.	[伊爾漢]\n其實我也有幾個會用魔法的朋友。\n那些神祕的東西我完～全搞不懂，不過我很尊敬它。
+say	Hm...?\nThat's weird, usually only\nThieves hang around this joint. What's someone like you doing\nhere? Unless...	嗯……？\n真奇怪，平常只有盜賊會在這裡出沒。\n像你這樣的人來這裡幹嘛？除非……
+menu	I'm here on behalf of 'Mana.'	我是代表「瑪娜」來的。
+say	[Yierhan]\nRight, you must be the help that Mana sent! You came just at the right time. You see, we found something weird in South Morocc.	[伊爾漢]\n對了，你一定是瑪娜派來幫忙的人！你來得正是時候。\n是這樣的，我們在夢羅克南邊發現了一個奇怪的東西。
+say	[Yierhan]\nBasically, we found traces of poison that were used in a fight. We were going to investigate it, but we've been swamped with all this other work.	[伊爾漢]\n簡單說，我們發現了打鬥時用過的毒留下的痕跡。\n我們本來要去調查，但其他工作多到忙不過來。
+say	[Yierhan]\nThat's why we've been asking\nfor help from the Mage Guild. Fortunately, I'm pals with Mana, so...	[伊爾漢]\n所以我們才向魔法師公會求助。\n幸好我跟瑪娜是好朋友，所以……
+say	[Yierhan]\nAnyway, head over to\nSouth Morocc since it seems to be a good place to start investigating. You'll see what we found right outside the South Morocc gate.	[伊爾漢]\n總之，先去夢羅克南邊吧，那裡看起來是開始調查的好地方。\n一出夢羅克南門，就會看到我們發現的東西。
+say	[Yierhan]\nBe careful, pal.\nIt seems your\ninvestigation\nmight be related to\nthat mysterious Assassin...	[伊爾漢]\n小心點，老兄。\n你調查的事，可能跟那個神祕的刺客有關……
+say	So how's the\ninvestigation\ncoming along?\nI've been so busy,\nI couldn't focus\non it at all...	調查得怎麼樣了？\n我一直很忙，完全沒辦法專心處理這件事……
+menu	I'm not done yet...	我還沒做完……
+menu	Oh, I finished~	喔，我做完了～
+say	[Yierhan]\nHey, this stuff is yours. Think of it as a reward for helping us out. Right, and I'll let Mana know you did a great job. Take care of yourself now~	[伊爾漢]\n嘿，這些東西給你。就當作是幫我們忙的獎勵吧。\n對了，我會跟瑪娜說你表現得很好。照顧好自己喔～
+say	Just as I thought,\nmore than one group\nwas involved in all this.\nHuh. Something real bad\nmight happen soon...	果然跟我想的一樣，\n這整件事牽涉到不只一夥人。\n嗯，可能很快就會出大事了……
+say	Some people think\nthe desert is just a\ndangerous, uncomfortable\nplace where no one wants\nto be. But there's all\nsorts of great stuff here.	有些人覺得沙漠只是個危險又不舒服、沒人想待的地方。\n不過這裡其實有各種很棒的東西。
+say	[Yierhan]\nWe got the blazing heat that encourages skimpy outfits, we got... Cacti. We got more sand than the beach. Um... Sandstorms?	[伊爾漢]\n我們有讓人想穿清涼一點的炙熱陽光，我們有……仙人掌。\n我們的沙子比海灘還多。呃……還有沙塵暴？

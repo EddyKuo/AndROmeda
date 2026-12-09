@@ -1,0 +1,629 @@
+# source: rathena/npc/quests/the_sign_quest.txt
+menu	Please look at this.	請看看這個。
+say	[Engel]\nOh?\nIsn't this...?\nI see, I see!	[恩格爾]\n喔？\n這不是……？\n原來如此，原來如此！
+say	[Engel]\nLong ago, my old master told me that there are these strange ores that have fallen from the sky. The most beautiful and mysterious is the one shines just like a star.	[恩格爾]\n很久以前，我的師父跟我說過，有一種從天上掉下來的奇特礦石。\n其中最美麗、最神祕的，就是會像星星一樣閃耀的那一種。
+say	[Engel]\nMost people may know it as Sobbing Starlight, but my master used to call it God's Tear Drop.	[恩格爾]\n大部分人都叫它星淚石，不過我師父都叫它「神之淚」。
+say	[Engel]\nHowever, this ore has been shattered into pieces. Judging from the smoothness of the edges, its inner power must have caused it to break apart. So you want me to put this back together, don't you?	[恩格爾]\n可是這塊礦石已經碎成好幾片了。\n從斷面的平滑程度看來，應該是它內部的力量讓它自己裂開的。\n所以你是想要我把它拼回去，對吧？
+say	[Engel]\nThis will be a good challenge\nfor me! However, I'll need some\nspecial tools and materials to repair this kind of ore. Now, I want you to bring me the following things...	[恩格爾]\n這對我來說可是個好挑戰！\n不過要修復這種礦石，我需要一些特別的工具和材料。\n現在，我要你把下面這些東西帶來……
+say	[Engel]\n^FF00005 Mini Furnace^000000,\n^FF00002 Oridecon Hammer^000000,\nand ^ff00001 good quality Anvil^000000.\nNow keep in mind that ordinary anvils won't be good enough for\nthis kind of work.	[恩格爾]\n^FF00005 個攜帶用熔礦爐^000000、\n^FF00002 把神之金屬錘子^000000，\n還有^ff00001 個品質好的鐵砧^000000。\n記住，普通的鐵砧可做不了這種活。
+say	[Engel]\nNow, an Emperium Anvil would be ideal for this job. I used to have one, but a while back I ended up giving it to someone. Anyway, I'll wait here for you while you gather everything you need.	[恩格爾]\n用華麗金屬鐵砧來做是最理想的。\n我以前也有一個，不過前陣子送給別人了。\n總之，你去準備東西的時候，我就在這裡等你。
+say	[Engel]\nRight. Let me guide you to a shortcut to the exit of these mines, just in case you don't know your way out of here. Good luck~	[恩格爾]\n好，要是你不知道怎麼走出這座礦坑，我帶你走條捷徑到出口吧。\n祝你好運～
+say	[Engel]\nAlright, then.\nTake care.	[恩格爾]\n好吧。\n路上小心。
+say	[Engel]\n...?\nDo you have any business\nme? I'm sorry, but right\nnow I'm very busy. Please leave\nme alone to my research.	[恩格爾]\n……？\n你找我有事嗎？\n抱歉，我現在非常忙。\n請別打擾我做研究。
+say	As I've told you before, I'm more likely to succeed in my work if I'm able to use a higher quality anvil. Let's me see what you've brought...	我之前說過了，用品質越好的鐵砧，我成功的機會就越高。\n讓我看看你帶了什麼來……
+say	A...\nRegular Anvil?\nAlright, I guess I'll try it.\nBut I can't guarantee success.	一個……\n普通的鐵砧？\n好吧，我就試試看。\n不過我不保證會成功。
+say	Ah...\nAn Oridecon Avil.\nThis isn't too bad,\nbut there's a good risk\nthat this might not work.	啊……\n神之金屬鐵砧。\n還不算太差，\n不過失敗的風險不小。
+say	Ah...\nA Golden Anvil.\nThis just might be able to do the job. This might take a while, so I have something to ask of you.	啊……\n黃金鐵砧。\n這個說不定行得通。\n這會花上一段時間，所以我想拜託你一件事。
+say	Oh wow, an Emperium Anvil!\nAnd this looks like one I might have actually made. Great, I should be able to do this so long as I don't make any critical mistakes~	哇，是華麗金屬鐵砧！\n而且這看起來好像就是我以前做的那一個。\n太好了，只要我不犯什麼大錯，應該就沒問題～
+say	[Engel]\nWhile I'm working on this, would you deliver a letter to my family for me? I'm sorry, but please consider that I'm waiving the fee for restoring this Sobbing Starlight.	[恩格爾]\n我在處理這個的時候，你能幫我送封信給我的家人嗎？\n不好意思，不過就當作是我免費幫你修復星淚石的交換吧。
+say	[Engel]\nWell then...\nI wish you safety\nin your travels.	[恩格爾]\n那麼……\n祝你一路平安。
+say	[Engel]\nOh, you don't have everything ready yet? Take your time, so long as you didn't forget what you needed to bring. You do remember, right?	[恩格爾]\n喔，東西還沒準備好嗎？\n慢慢來沒關係，只要別忘了要帶什麼就好。\n你還記得吧？
+say	[Engel]\n^FF00005 Mini Furnace^000000,\n^FF00002 Oridecon Hammer^000000,\nand ^ff00001 good quality Anvil^000000.\nThat's all you need!	[恩格爾]\n^FF00005 個攜帶用熔礦爐^000000、\n^FF00002 把神之金屬錘子^000000，\n還有^ff00001 個品質好的鐵砧^000000。\n就這些而已！
+say	[Engel]\nRemember that I have a greater chance of repairing the Sobbing Starlight if I have access to a higher quality Anvil. Otherwise...	[恩格爾]\n記住，鐵砧的品質越好，我修好星淚石的機會就越大。\n不然的話……
+say	[Engel]\nStill don't have everything ready? That's fine, just take your time. So long as you haven't forgotten all the things that you need. I mean, how can you forget when you have such an important ore on you?	[恩格爾]\n還沒準備好嗎？沒關係，慢慢來。\n只要別忘了要帶的東西就好。\n話說，身上帶著這麼重要的礦石，怎麼可能會忘呢？
+say	Are you back already?\nSorry, but I haven't quite finished yet. I won't be done for a while, so why don't you deliver that letter to my family?	你已經回來啦？\n抱歉，我還沒做完。\n還要再一陣子，你要不要先去幫我把信送給家人？
+say	Are you back already?\nWhile you were gone, I managed to restore this Sobbing Starlight. Why don't you go ahead and take a look?	你已經回來啦？\n你不在的這段時間，我已經把星淚石修好了。\n你看看吧？
+say	[Engel]\nThis was one of the most difficult jobs I've ever done. But look! It was beautiful when broken in fragments but now it's absolutely dazzling! This was really worth my effort.	[恩格爾]\n這是我做過最困難的工作之一。\n不過你看！碎成片的時候就已經很美了，現在更是耀眼奪目！\n真是不枉費我的心血。
+say	[Engel]\nIn any case, I worked really hard to do a good job on this, so I hope you treasure this Sobbling Starlight, young adventurer.	[恩格爾]\n總之，我很用心地做好了這件工作，希望你好好珍惜這顆星淚石，年輕的冒險家。
+say	You've returned?\nWell, I don't know how to put this, but once you hear it, don't take it the wrong way...	你回來了？\n嗯，我不知道該怎麼說，不過聽了之後請別誤會……
+say	[Engel]\n^333333*Ahem*^000000\nJust as I've warned you, this attempt to restore the Sobbling Starlight failed because the anvil you gave me wasn't up to the job. I'm sorry about that.	[恩格爾]\n^333333*咳咳*^000000\n就像我之前警告過的，因為你給我的鐵砧不夠好，這次修復星淚石失敗了。\n真是抱歉。
+say	[Engel]\nHowever, I only\nbroke all of the tools\nand the ore pieces are still intact. Now, if you bring me the tools one more time, I can try this again.	[恩格爾]\n不過壞掉的只有工具，礦石碎片都還完好無缺。\n只要你再把工具帶來一次，我就能再試一次。
+say	[Engel]\nSince I'm a bit more familiar with this material, I won't take so much time. Once again, let me tell you which things you need to bring...	[恩格爾]\n我對這種材料已經比較熟了，所以不會花太多時間。\n我再跟你說一次要帶哪些東西……
+say	[Engel]\n^FF00005 Mini Furnace^000000,\n^FF00002 Oridecon Hammer^000000,\nand ^ff00001 good quality Anvil^000000.\nAnd this time, bring\nme a better anvil, huh?	[恩格爾]\n^FF00005 個攜帶用熔礦爐^000000、\n^FF00002 把神之金屬錘子^000000，\n還有^ff00001 個品質好的鐵砧^000000。\n這次幫我帶個好一點的鐵砧來，好嗎？
+say	[Engel]\nAlthough it'd be perfect if I had an Emperium Anvil, I'm pretty sure it'll be alright if we used a Golden Anvil.	[恩格爾]\n雖然有華麗金屬鐵砧是最好，不過我想用黃金鐵砧應該也行。
+say	Oh good, you're back.\nI've got some bad news,\nso please don't overreact~\nUm, are you ready?	喔，你回來啦。\n我有個壞消息，所以請別太激動～\n呃，你準備好了嗎？
+say	[Engel]\nWhile I was trying to restore the \nSobbling Starlight, I was attacked \nby monsters all of a sudden. If only\nI paid more attention to my\nsurroundings...	[恩格爾]\n我在修復星淚石的時候，突然被魔物攻擊了。\n要是我有多注意一下周圍就好了……
+say	[Engel]\nPlease understand that I get very deeply engrossed in my smithing work. If you don't mind, I'll try this again you'll bring all the tools just like the last time.	[恩格爾]\n請體諒我一打鐵就會非常投入。\n如果你不介意的話，只要你像上次一樣把工具都帶來，我就再試一次。
+say	[Engel]\n^FF00005 Mini Furnace^000000 and\n^FF00002 Oridecon Hammer^000000.\nDon't forget the ^FF0000Golden Anvil^000000! But if you can get your hands on one, an ^FF0000Emperium Anvil^000000 would be better.	[恩格爾]\n^FF00005 個攜帶用熔礦爐^000000和\n^FF00002 把神之金屬錘子^000000。\n別忘了^FF0000黃金鐵砧^000000！不過如果你弄得到的話，^FF0000華麗金屬鐵砧^000000會更好。
+say	Didn't I tell you to bring me a Golden Anvil or an Emperium Anvil? Anything less isn't good enough to do any restoration work on this Sobbing Starlight.	我不是叫你帶黃金鐵砧或華麗金屬鐵砧來嗎？\n比那個差的鐵砧，都不夠拿來修復星淚石。
+say	[Engel]\nNext time you come\nhere, bring a Golden or Emperium Anvil and make sure to leave all of your other anvils in Kafra Storage or something, okay?	[恩格爾]\n下次來的時候，帶黃金或華麗金屬鐵砧來，其他的鐵砧記得先放在卡普拉倉庫之類的地方，好嗎？
+say	Good, good.\nI see that you've brought a Golden Anvil. Now I can get started right away! Still, I'm a little about those monsters showing up again, so would you keep a lookout?	很好，很好。\n你帶了黃金鐵砧來。這樣我馬上就能開工了！\n不過我還是有點擔心那些魔物又跑出來，你能幫我把風嗎？
+say	Excellent! You've brought an Emperium Anvil! Now, keep a lookout for monsters while I repair these ore fragments. We can't have those beasts ruin my work again, right? Thank you.	太棒了！你帶了華麗金屬鐵砧來！\n我修這些礦石碎片的時候，你幫我留意一下魔物。\n可不能再讓那些傢伙毀了我的工作，對吧？謝謝你。
+say	^3355FF*Clink*\n*Clink Clink Clink*\n*Clink Clink Clink*\n*Cliiiiiiiiiiiiink*^000000	^3355FF*鏗*\n*鏗 鏗 鏗*\n*鏗 鏗 鏗*\n*鏗～～～～～～～～～*^000000
+say	^3355FF*Clink*\n*Clink-Clink*\n*Clink-Clink-Clink*\n*Claaaaaaaaaaack*^000000	^3355FF*鏗*\n*鏗鏗*\n*鏗鏗鏗*\n*喀啦啦啦啦啦啦啦*^000000
+say	[Engel]\nIt's almost done.\nJust be a bit more patient...	[恩格爾]\n快好了。\n再耐心等一下……
+say	^3355FF*Tink Tink*^000000\n \n...*Tonk*^000000	^3355FF*叮 叮*^000000\n \n……*咚*^000000
+say	[Engel]\nFinally... Completed.\n^333333*Phew!*^000000 That was one of the toughest jobs I've ever done, but this was well worth all of our efforts. Just look at the dazzling beauty of this Sobbing Starlight!	[恩格爾]\n終於……完成了。\n^333333*呼！*^000000這是我做過最辛苦的工作之一，不過我們的努力都值得了。\n你看這顆星淚石，多麼耀眼美麗！
+say	[Engel]\nWe've both gone through a lot of trouble to make this, so I hope you treasure your Sobbing Starlight. Good luck on your adventures...	[恩格爾]\n為了做出這個，我們兩個都吃了不少苦頭，希望你好好珍惜你的星淚石。\n祝你冒險順利……
+say	Oh, you don't have everything ready yet? Take your time, so long as you didn't forget what you needed to bring. You do remember, right?	喔，東西還沒準備好嗎？\n慢慢來沒關係，只要別忘了要帶什麼就好。\n你還記得吧？
+say	Still don't have everything ready? That's fine, just take your time. So long as you haven't forgotten all the things that you need. I mean, how can you forget when you have such an important ore on you?	還沒準備好嗎？沒關係，慢慢來。\n只要別忘了要帶的東西就好。\n話說，身上帶著這麼重要的礦石，怎麼可能會忘呢？
+say	How have you been doing lately? Feel free to ask me if you ever think that you need my expertise, alright?	最近過得怎麼樣？\n要是需要我的手藝，隨時來找我，好嗎？
+say	How have you been\ndoing lately? You seem\nquite well. So is there anything\nI can help you with today?	最近過得怎麼樣？\n你看起來氣色不錯。\n今天有什麼我能幫忙的嗎？
+menu	I need your help again.	我又需要你幫忙了。
+say	[Engel]\nHaha, so what have\nyou brought me this time?\nIt must be fairly important if you've brought it all the way\ndown here.	[恩格爾]\n哈哈，這次又帶了什麼來？\n大老遠帶到這裡來，一定是很重要的東西吧。
+say	[Engel]\nIsn't this...?!\nAmazing, just by looking at it,\nI can feel its power! You really\nare something! How do you come across all of this amazing stuff?	[恩格爾]\n這不是……？！\n太驚人了，光是看著它，我就能感受到它的力量！\n你真是不簡單！這些厲害的東西你到底都是怎麼弄到的？
+say	[Engel]\nYou know, I consider myself\nlucky to even see this kind of stuff. Most smiths might be able to see this kind of thing only once in their entire lives. And to be able to work on it...	[恩格爾]\n說真的，能親眼看到這種東西，我已經覺得很幸運了。\n大部分的鐵匠一輩子大概只能看到一次。\n而且還能親手處理它……
+say	[Engel]\nHmmm...\nIt's going to take quite\na while to work on this. Unfortunately, I can't even\ngive you a time estimate...\nBut I'll do my best for you.	[恩格爾]\n嗯……\n處理這個要花上好一段時間。\n可惜的是，我連要花多久都沒辦法估計……\n不過我會盡力的。
+say	It's so...\nBeautiful! I don't know\nif I'll ever see anything\nlike this again in my life...	真是……\n太美了！\n不知道這輩子還有沒有機會再看到這樣的東西……
+say	[Engel]\nOh, you're back just in time.\nAlthough it was one of my most difficult jobs, I believe you'll be pleased with my work. Only a few smiths are privileged enough to work with this, even just once.	[恩格爾]\n喔，你回來得正好。\n雖然這是我做過最困難的工作之一，不過我相信你會滿意的。\n只有少數鐵匠有幸能處理這種東西，就算只有一次也好。
+say	[Engel]\nThis is now yours to keep.\nThank you for giving me the\nhonor of working on a worthy\nsmithing challenge.	[恩格爾]\n現在這是你的了。\n謝謝你讓我有幸接下這麼值得挑戰的工作。
+say	I haven't completed it yet, but please understand that I've got to be really careful when working with something so valuable. But don't worry, its inner power will be revealed when I'm finished.	我還沒做完，不過處理這麼貴重的東西，我得非常小心，請你諒解。\n別擔心，等我完成之後，它內在的力量就會顯現出來。
+say	Sometimes, you can only\nimprove yourself by training in solitude. But don't ever forget about the ones who really care about you. It's those people who make everything worth it.	有時候，只有獨自修練才能讓自己成長。\n不過千萬別忘了那些真正關心你的人。\n就是因為有他們，一切才有意義。
+say	[Dhota]	[多塔]
+say	Hmmm...\nThat can't be right...\nWhat could possibly be\nthe answer I'm looking\nfor? ^333333*Sigh...*^000000	嗯……\n不可能啊……\n我要找的答案到底是什麼？\n^333333*唉……*^000000
+say	Wah~\nWhy the hell did he even go there...!	哇～\n他到底跑去那裡幹嘛啦……！
+say	You're not even a Mage,\nmuch less a Wizard, Sage, Warlock or a Sorcerer.\nWhy bother climbing this tower?	你連魔法師都不是，更別說是巫師、賢者、咒術士或妖術師了。\n爬這座塔要做什麼？
+say	What are you doing here?!	你在這裡做什麼？！
+say	[Dhota]\nEh?	[多塔]\n嗯？
+say	Did you just say you're\nhere for Metz Brayde?	你剛剛說，你是來找梅茲．布雷德的？
+say	For that Sobbing Starlight, is that right?	是為了那顆星淚石，對吧？
+say	[Dhota]\n...	[多塔]\n……
+say	[Dhota]\n...\n......	[多塔]\n……\n…………
+say	[Dhota]\n...\n......\nBWAAAAH~!	[多塔]\n……\n…………\n哇啊啊啊啊～！
+say	[Dhota]\nRight, he wants that guy\nwho's good at working with\ngems and stuff. Eh, he's not\nhere right now. Went somewhere\nnear Comodo to investigate some\ntribal people or whatever.	[多塔]\n對啦，他要找的是那個很會弄寶石什麼的傢伙。\n呃，那傢伙現在不在這裡。\n跑去克魔島附近調查什麼部落民族之類的了。
+say	[Dhota]\nSay what...?\nI have no idea what\nyou're talking about!\nIf you've got nothing\nto say, then leave me alone!	[多塔]\n你說什麼……？\n我完全不知道你在說什麼！\n沒話要說的話，就別來煩我！
+say	[Laotan]	[勞坦]
+say	Oh, I wish I had\na Mr. Smile mask!\nBut where can I get\none of those? Well, I'd\nbe happy if I had some\nMeat to eat, I guess!	喔，好想要笑臉面具喔！\n可是要去哪裡才拿得到呢？\n嗯，有肉可以吃的話，我應該也會很開心吧！
+say	Mmm...?\nA new guy in our village?\nI think I know him! Yea, I do!	嗯……？\n村子裡來了新人？\n我好像知道他耶！對，我知道！
+say	Oh my gosh!\nYou've got a Mr. Smile mask!\nWould you give that to me?\nPretty please...?	天啊！\n你有笑臉面具耶！\n可以給我嗎？\n拜託拜託……？
+menu	Sure~	好啊～
+say	[Laotan]\nHooooray!\nThank you thank you\nthank you thank you\nsoooooooooo much!	[勞坦]\n耶～～！\n謝謝謝謝謝謝謝謝你～～～～！
+say	[Laotan]\nOh right~!\nThe weird man in the funny clothes was in our village for a while, but ever since he went into that big tree, nobody's seen him!	[勞坦]\n對了～！\n那個穿著怪衣服的怪叔叔在我們村子待過一陣子，可是自從他走進那棵大樹以後，就再也沒有人看過他了！
+say	[Laotan]\nI...\nI was...\nI just...\nWaaaaaaahhhh!	[勞坦]\n我……\n我剛剛……\n我只是……\n哇啊啊啊啊啊～
+say	Waaaait.\nI knooow~!\nI know if you get\nme a Mr. Smile, okay?	等～一下。\n我知～道喔～！\n你給我笑臉面具，我就告訴你，好不好？
+say	I love my Mr. Smile mask\nsoooo much! I'm gonna show\nit to all my friends! Thank you\nso much again! You're really\nreally nice, you know that?	我好～喜歡我的笑臉面具！\n我要拿去給我所有的朋友看！\n再說一次謝謝你！\n你人真的真的好好喔，你知道嗎？
+say	[??????]\nChuuuba?\nChu-chu-chu-chu-chaba?\nOom oom oom daba. Blip blip?\nSabaloo koombah Solo. Ho ho~	{keep}
+say	^333333*Giggle*^000000\nSo if I do this,\nthen that and then...\nOoh, these calculations\nare absolutely perfect!	^333333*嘻嘻*^000000\n如果這樣做，\n然後再那樣……\n喔，這計算簡直完美！
+say	[Cyon]\nWh-what?!\nWho are you?\nH-how did you get\nin here? I demand\nthat you leave, right now!	[西昂]\n什、什麼？！\n你是誰？\n你、你是怎麼進來的？\n我要你現在就出去！
+say	[Cyon]\n^333333*Giggle*^000000\nSo if I do this,\nthen that and then...\nOoh, these calculations\nare absolutely perfect!	[西昂]\n^333333*嘻嘻*^000000\n如果這樣做，\n然後再那樣……\n喔，這計算簡直完美！
+menu	I'm here for Metz Brayde.	我是為了梅茲．布雷德來的。
+menu	My apologies.	抱歉打擾了。
+menu	Would you look at this?	你看看這個好嗎？
+say	[Cyon]\nHuh? Brayde?\nDo you expect me\nto just trust you without\na single shred of proof that\nhe sent you? Get out now!	[西昂]\n嗯？布雷德？\n你連一點他派你來的證據都沒有，就想要我相信你？\n馬上給我出去！
+say	[Cyon]\nIf you're so sorry,\nthen hurry up and get\nout of here! Not just anyone\nis allowed here! Leave!	[西昂]\n既然知道抱歉，就快點給我出去！\n這裡可不是誰都能進來的！出去！
+say	[Cyon]\nWhat could be so\nspecial about what\nyou've brought here?!\nFine, you've piqued my\nscientific curiosity...	[西昂]\n你帶來的東西到底有什麼了不起的？！\n好吧，你勾起我的科學好奇心了……
+say	[Cyon]\nSweet lord...\nThis is 'God's Tear Drop!'\nThe Sobbling Starlight!\nHe finally made it....	[西昂]\n我的天啊……\n這是「神之淚」！\n是星淚石！\n他終於做到了……
+say	[Cyon]\n^333333*Giggle*^000000\nWell, since he's kept his promise, I suppose that I should keep mine\nas well. Now, within this Sobbing Starlight are these tiny letters... ^FFFFFFcobo^000000	[西昂]\n^333333*嘻嘻*^000000\n好吧，既然他遵守了約定，我想我也該遵守我的。\n這顆星淚石裡面有一些很小很小的文字……^FFFFFFcobo^000000
+say	[Cyon]\nThe text is so small that even Hunters skilled in Vulture's Eye are unable to read them. However, I've read that this Sobbing\nStarlight will respond\nto really old papers...	[西昂]\n這些字小到連精通蒼鷹之眼的獵人都看不清楚。\n不過我在書上讀過，這顆星淚石會跟非常古老的紙張產生反應……
+say	[Cyon]\nNow, if we want to figure out\nwhat's written in the Sobbing\nStarlight, we'd need at least\n10 ancient pieces of paper...	[西昂]\n所以，如果想知道星淚石裡寫了什麼，我們至少需要 10 張古老的紙……
+say	[Cyon]\nNot listening, eh?\nFine, if you don't\nunderstand words, then\nI'll have to use force!\nGet out here right now!	[西昂]\n不聽是吧？\n好啊，既然你聽不懂人話，我就只好動粗了！\n現在就給我滾出去！
+say	[Cyon]\nYou've come back.\nI hope you were able\nto find some ancient\nor really aged paper...	[西昂]\n你回來了。\n希望你有找到古老或很陳舊的紙……
+say	[Cyon]\nHow did you find these\nWorn Out Pages? This is great,\nI'm sure the Sobbing Starlight\nwill respond to these!	[西昂]\n你是怎麼找到這些破舊書頁的？\n太好了，星淚石一定會對這些產生反應！
+say	[Cyon]\nYes. Yes...\nThis should be enough.\nNow give them to me\nand wait here while\nI try a few things...	[西昂]\n對，對……\n這樣應該夠了。\n把它們交給我，然後在這裡等我試幾件事……
+say	[Cyon]\nJust as I thought!\nThe Sobbing Starlight is responding to these Worn Out Pages! Excellent! I've finally fulfilled my promise to Metz! Now he can leave\nme alone!	[西昂]\n果然沒錯！\n星淚石對這些破舊書頁起反應了！太好了！\n我終於履行了對梅茲的承諾！\n這下他總該放過我了！
+say	[Cyon]\nHow did you find these\n^FF0000Worn Out Pages^000000? This is great,\nI'm sure the Sobbing Starlight\nwill respond to these!	[西昂]\n你是怎麼找到這些^FF0000破舊書頁^000000的？\n太好了，星淚石一定會對這些產生反應！
+say	[Cyon]\nWait, we don't have enough\nof them to make the Sobbing\nStarlight respond. Find more\nof these papers and bring\nthem all to me!	[西昂]\n等等，數量不夠，星淚石不會有反應。\n再去找更多這種紙，全部帶來給我！
+say	[Cyon]\nYou haven't found anything?\nWhat kind of scientist are you?\nNow go out and find some old and ancient papers so that we can learn what's written in the Sobbing Starlight! Go!	[西昂]\n你什麼都沒找到？\n你這算哪門子的科學家？\n快去找些古老的舊紙來，我們才能知道星淚石裡寫了什麼！快去！
+say	[Cyon]\n...?\nWhy are you still here?\nLeave and do what I told\nyou to do, alright?! Don't\nmake me get violent...	[西昂]\n……？\n你怎麼還在這裡？\n快去做我交代的事，聽到沒？！\n別逼我動手……
+say	[Cyon]\nMy business with you is finished, so you go along on your way now. And tell Metz not to bother me anymore! I'm done doing favors!	[西昂]\n我跟你之間的事已經結束了，你走你的路吧。\n還有，叫梅茲別再來煩我了！\n我再也不幫忙了！
+say	[Cyon]\nHow dare you intrude\non my property?! Now,\nget out now before I get\nviolent! Didn't you hear me?\nGET OUT OF HERE!	[西昂]\n竟敢擅闖我的地盤？！\n趁我還沒動手之前，快給我出去！\n你沒聽到嗎？\n給我滾出去！
+say	[Frank]	[法蘭克]
+say	My back~\nIt's so sore!\nAnd my eyes are\nhurting worse and worse.\n^333333*Sigh*^000000 I'm getting old...	我的腰啊～\n好痠喔！\n眼睛也越來越不舒服了。\n^333333*唉*^000000我老了啊……
+say	My vision's getting\nblurrier and I get headaches\nwhen I read. I guess this old\nman's got no choice but to get\nsome sort of seeing aid...	我的視線越來越模糊，一看書就頭痛。\n看來我這老頭子不得不找個什麼東西來輔助視力了……
+menu	Wait, I've got a pair of glasses...	等等，我這裡有一副眼鏡……
+menu	Pass on by.	直接走過去。
+say	[Frank]\nOh, you've brought me\nthese Glasses? Thanks\nso much, youngster. Now that\nI can see better, what can\nI do for you in return?	[法蘭克]\n喔，你帶眼鏡來給我了？\n真是太感謝了，年輕人。\n現在我看得比較清楚了，我能為你做些什麼當作回報呢？
+menu	About Geffen's Hidden Power	關於吉芬隱藏的力量
+menu	About Sobbing Starlight	關於星淚石
+menu	Interpret Ancient Document	解讀古代文書
+say	[Frank]\nGeffen's hidden power?\nI don't know much about it, but I'm sure that Geffen Tower is more than just a simple building. I'm sure it was created to restrain or contain some powerful force.	[法蘭克]\n吉芬隱藏的力量？\n我知道的不多，不過我確定吉芬中央塔不只是一棟普通的建築。\n我相信它是為了壓制或封印某種強大的力量而建造的。
+say	[Frank]\nIt's even possible that the fountain in front of Geffen Tower also plays the same role, but I've got no hard evidence. Since I'm not too interested in Geffen, I haven't really investigated...	[法蘭克]\n吉芬中央塔前面的噴水池，甚至也可能扮演同樣的角色，不過我沒有確切的證據。\n我對吉芬沒什麼興趣，所以也沒有認真調查過……
+say	[Frank]\nStill...\nThere's a strong possibility that some enormous power is being sealed beneath the Geffen Tower.	[法蘭克]\n不過……\n吉芬中央塔底下很有可能封印著某種龐大的力量。
+say	[Frank]\nThe Sobbing Starlight?\nTo the experts, it's known as God's Tear Drop. Now, some believe it was created from the voice of God.	[法蘭克]\n星淚石？\n專家都稱它為「神之淚」。\n有些人相信，它是由神的聲音所化成的。
+say	[Frank]\nOf course, it probably isn't made from God's voice or tear drops, but who knows? In any case, it's said that something's written in the Sobbing Starlight. What ever it is, it must be something important...	[法蘭克]\n當然，它大概不是用神的聲音或眼淚做成的，不過誰知道呢？\n總之，據說星淚石裡面寫著某些東西。\n不管寫的是什麼，一定是很重要的事……
+say	[Frank]\nI don't believe it!\nThis is... I see. You want me to translate this ancient language. Ah, you're rather fortunate. I'm probably the only person in the world who can translate this.	[法蘭克]\n真不敢相信！\n這是……原來如此。你要我翻譯這種古代語言。\n啊，你運氣真好。全世界能翻譯這個的，大概只有我一個人了。
+say	[Frank]\nHmm, as far as I can tell, this is a sophisticated language spoken by the ancient gods. It's complex and confusing, but I'll do my best for you. Come back to me later, and I'll what I've learned.	[法蘭克]\n嗯，就我所知，這是古代眾神使用的一種精深語言。\n既複雜又難懂，不過我會盡力幫你。\n晚點再來找我，我會告訴你我解讀出來的內容。
+say	[Frank]\nOooh~\nHow will I ever\nbe able to continue\nmy life's work? I'm\nhelpless if I can't read...	[法蘭克]\n唉～\n這樣我要怎麼繼續我畢生的研究啊？\n看不了書，我就什麼都做不了……
+say	I've finally completed the translation. It was a challenge deciphering the meaning of some\nof these words. Even translated in our own language, this contents of this text are fairly ambiguous.	我終於翻譯完了。\n有些字的意思真的很難解讀。\n就算翻成我們的語言，這段文字的內容還是相當模稜兩可。
+say	[Frank]\nWell, I've written down the best translation that I could for you. It's been a long time since I've had this kind of challenge. Thanks, youngster.\nHa ha ha~	[法蘭克]\n總之，我已經盡我所能把譯文寫下來給你了。\n好久沒遇到這種挑戰了。謝啦，年輕人。\n哈哈哈～
+say	I'm sorry, but I haven't finished translating this text. It's taking quite a long time since I don't have any reference material for this particular language. Why\ndon't you come back later?	抱歉，這段文字我還沒翻譯完。\n這種語言完全沒有參考資料，所以要花很多時間。\n你何不晚點再來？
+say	There are many things out\nthere that defy our understanding of the world and are beyond our imagination. Many fear the unknown, but the truly brave will always seek out the truth.	這世上有許多事超乎我們的理解與想像。\n很多人害怕未知，但真正勇敢的人總是會去追尋真相。
+say	^6B8E23It seems that\nsomething in the\nvicinity is reacting\nwith the Sobbing Starlight\nin your possession. Perhaps\nyou can find it nearby...^000000	^6B8E23附近似乎有什麼東西，正在跟你身上的星淚石產生反應。\n說不定就在這附近……^000000
+say	[{*}]\nWhat the...?\nWhat's happening?!	[{*}]\n怎麼回事……？\n發生什麼事了？！
+say	^3355FFFor some reason, in\nthis particular spot, the\nSobbing Starlight is reacting\nwith the Resin, Stone Hearts\nand Coral Reefs that you're\nholding. All the objects are\nviolently resonating...^000000	^3355FF不知道為什麼，在這個地方，星淚石跟你身上的枯木汁、石心和珊瑚產生了反應。\n所有東西都在劇烈地共鳴……^000000
+say	^3355FFAll of a sudden these\nobjects emit a bright flash\nof light that envelops your\nentire body, then you gently\nfall into unconsciousness...^000000	^3355FF這些東西突然發出一道耀眼的閃光，籠罩你的全身，接著你慢慢失去了意識……^000000
+say	^3355FFNothing seems to\nhappen when you\napproach this area now.^000000	^3355FF現在靠近這裡，似乎什麼事都沒有發生。^000000
+say	[Valkyrie Sandra]	[巴基力 珊卓]
+say	Only the chosen\ncan enter this place.\nI will not ask how you've\ngained entrance, but I will\nrequire you to leave.	只有被選中的人才能進入這裡。\n我不會問你是怎麼進來的，但我要請你離開。
+say	Welcome, {*},\nto this realm of holiness.\nYou have endured great difficulty and tested your courage to obtain the Sobbing Starlight, which will be the certificate for your test.	{*}，歡迎來到這片神聖之地。\n你歷經重重困難、考驗了自己的勇氣，才得到星淚石，而它將成為你接受試煉的憑證。
+menu	Test...?	試煉……？
+say	[Valkyrie Sandra]\nThe gods have decided that\nyou are worthy of undergoing\na special test that will judge\nyour merits. If you are a true\nhero who is pure of heart,\nyou will certainly succeed...	[巴基力 珊卓]\n眾神已經決定，你有資格接受一場特別的試煉來評斷你的價值。\n如果你是心地純潔的真正英雄，一定能夠成功……
+say	[Valkyrie Sandra]\nNow, there is a critical\nsituation in the ^FF0000realm where\nthe fallen warriors dwell^000000. The\ngods wish for you to restore the balance by quelling a specific\nevil influence in that place.	[巴基力 珊卓]\n現在，^FF0000墮落戰士所居住的國度^000000正陷入危急的狀況。\n眾神希望你平息那裡某股邪惡的勢力，恢復平衡。
+say	[Valkyrie Sandra]\nThere will be many obstacles.\nFirst, the fallen, who will target their anger and hatred towards\nyou. Where they have failed to\nenter Valhalla, you have a rare\nand wondrous opportunity...	[巴基力 珊卓]\n你會遇到許多阻礙。\n首先是那些墮落者，他們會把憤怒與仇恨全都發洩在你身上。\n他們沒能進入英靈殿，而你卻擁有一次難得又奇妙的機會……
+say	[Valkyrie Sandra]\nSecondly, and more\nimportantly, you must find\nthis evil influence on your\nown. This will judge your\nability to discern good from evil. Do not trust appearances...	[巴基力 珊卓]\n其次，也是更重要的，你必須靠自己找出那股邪惡的勢力。\n這將考驗你分辨善惡的能力。\n不要相信外表……
+say	[Valkyrie Sandra]\nThis is your task.\nI cannot tell you more.\nIt is now your duty to\ntravel there and ferret\nout true darkness from\none of the hearts there...	[巴基力 珊卓]\n這就是你的任務。\n我不能再告訴你更多了。\n現在你的職責是前往那裡，從那裡的某個人心中揪出真正的黑暗……
+say	I commend your ability\nto survive in the realm\nof the dead. I imagine it\nmust be very difficult for\na mortal to endure its cruelty.	你能在亡者的國度存活下來，值得稱許。\n我想，凡人要忍受那裡的殘酷，一定非常辛苦。
+say	Regrettably, I can't really\nprovide any answers for you.\nYou must overcome the ordeals\nof the gods on your own. All I can do is offer my guidance and prayer. ^FFFFFFcobo^000000	很遺憾，我沒辦法給你任何答案。\n你必須靠自己克服眾神的試煉。\n我能做的，只有給你指引並為你祈禱。^FFFFFFcobo^000000
+say	[Valkyrie Sandra]\nRemember that the\ndemonstration of your belief,\nrather than the decision to\nblindly adhere to faith, is\nwhat the gods want to see.	[巴基力 珊卓]\n記住，眾神想看到的是你展現出來的信念，而不是盲目地服從信仰。
+say	[Valkyrie Sandra]\nAlways step forward\nwith wisdom and courage.\nThat is all I can tell you.	[巴基力 珊卓]\n永遠要以智慧和勇氣向前邁進。\n我能告訴你的就只有這些了。
+say	Welcome back.\nNot only have you passed the trials that the gods have set for you, you have tested your courage in the realm of the dead and protected Midgard from attack.	歡迎回來。\n你不只通過了眾神為你設下的試煉，還在亡者的國度考驗了自己的勇氣，保護米德加爾特免受攻擊。
+say	[Valkyrie Sandra]\nI'm pleased to announce that the gods have been watching you and decided to invite you to Valhalla. However, Midgard still has great need of you.	[巴基力 珊卓]\n我很高興地宣布，眾神一直在看著你，並決定邀請你前往英靈殿。\n不過，米德加爾特仍然非常需要你。
+say	[Valkyrie Sandra]\nAs a symbol of this promise to invite you to Valhalla, you shall be rewarded with 'The Sign' which will show all others that you are a great warrior whose courage was tested by the gods themselves.	[巴基力 珊卓]\n作為邀請你前往英靈殿的約定信物，你將獲得「標示」。\n它會向所有人證明，你是一位勇氣經過眾神親自考驗的偉大戰士。
+say	[Valkyrie Sandra]\nCongratulations,\n{*}. Verily,\nyou are an honorable\nhero worthy of praise!	[巴基力 珊卓]\n恭喜你，{*}。\n你確實是一位值得讚揚的光榮英雄！
+say	The gods are watching\nyou. Prove your courage,\nand at that moment, you\nwill earn the honor of being\nselected by the gods.	眾神正注視著你。\n證明你的勇氣吧，到那時，你將獲得被眾神選中的榮耀。
+say	You have yet to\nfully prove your courage.\nOnce you do, you will be\nsummoned by the gods.	你還沒有完全證明你的勇氣。\n等你證明之後，眾神就會召喚你。
+say	The gods are disappointed\nin what you have decided to\ndo. Unfortunately, you have\nbeen banished from Valhalla\nand this place as well.	眾神對你的決定感到失望。\n很遺憾，你已經被逐出英靈殿，也不能再踏入這裡。
+say	[Valkyrie Sandra]\nAlthough you have failed,\nI hope that you find your\nanother way to win back\nthe favor of the gods...	[巴基力 珊卓]\n雖然你失敗了，但我希望你能找到其他方法，重新贏回眾神的眷顧……
+say	Great warrior,\nyour time has not yet\ncome. Please focus on\nyour training until you\nare summoned by the gods...	偉大的戰士，你的時機還沒到。\n在眾神召喚你之前，請專心修練……
+say	[Serin]\n....?	[瑟琳]\n……？
+say	[Serin]\nAs its magic power grows,\nthe Magic Circle is nearing completion. The symbol which I've asked you for is the last material needed for summoning Dark Lord.	[瑟琳]\n隨著魔力增強，魔法陣就快完成了。\n我向你要的那個印記，是召喚黑暗之王所需的最後一樣材料。
+say	[Serin]\nHowever, the power of that\nsymbol can be used to complete\nthe Magic Circle or destroy it.\nWould you hand it over to me?\nI choose to destroy this...	[瑟琳]\n不過，那個印記的力量既能完成魔法陣，也能摧毀它。\n你願意把它交給我嗎？\n我選擇摧毀它……
+say	[Serin]\nPlease...\nLet me have the symbol.	[瑟琳]\n拜託……\n把印記交給我吧。
+menu	Give Serin the symbol.	把印記交給瑟琳。
+say	[Serin]\nThis could be\npretty dangerous\nso please step back...	[瑟琳]\n這可能會相當危險，請你退後……
+say	[Serin]\nI'm sorry.\nBut I have to do this\nto summon Dark Lord.	[瑟琳]\n對不起。\n為了召喚黑暗之王，我不得不這麼做。
+menu	But why...?	可是為什麼……？
+say	[Serin]\nIt was never the witch\nthat wanted Dark Lord summoned,\nbut me. I've always wanted to return to my human form. I'm sick and tired of being bound here in Niflheim!	[瑟琳]\n想召喚黑暗之王的從來就不是魔女，而是我。\n我一直都想恢復人類的樣子。\n我受夠了被束縛在尼芙菲姆！
+say	[Serin]\nUnfortunately, the symbol\nwhich Lady Hell gave you is\nlimited to a one time use. Its\npower wasn't enough to bring me\nback, so summoning Dark Lord is\nmy last chance.	[瑟琳]\n可惜赫爾女王給你的印記只能用一次。\n它的力量不足以讓我復活，所以召喚黑暗之王是我最後的機會。
+menu	But if Dark Lord comes to Midgard...	可是如果黑暗之王來到米德加爾特……
+say	[Serin]\nOh, I'm pretty sure of\nwhat will happen if Dark Lord\nenters the realm of the living. He'll destroy Midgard and bring death to thousands and thousands of people.	[瑟琳]\n喔，我很清楚黑暗之王進入生者的世界會發生什麼事。\n他會毀滅米德加爾特，讓成千上萬的人死去。
+say	[Serin]\nSo if I came back to life\nand everyone else were dead,\nHowever, by summoning Dark Lord,\nyou might be thinking it'd be pretty pointless for me to come back. But you know what? I don't care.	[瑟琳]\n所以，如果我復活了，其他人卻全都死了……\n你可能會覺得，靠召喚黑暗之王復活根本沒有意義。\n可是你知道嗎？我不在乎。
+say	[Serin]\nThe living don't appreciate\nwhat they have, so they ought\nto be punished. They can all go to Niflheim while I enjoy the warmth of the sun and the fresh outside air.	[瑟琳]\n活著的人不懂得珍惜自己擁有的一切，所以他們活該受罰。\n就讓他們全都去尼芙菲姆吧，而我要去享受溫暖的陽光和外面的新鮮空氣。
+say	[Serin]\nMaybe you might not\npity my situation since you've\nnever been bound to Niflheim,\nbut I'm begging you. Don't get\nin my way.	[瑟琳]\n你從來沒有被束縛在尼芙菲姆過，或許不會同情我的處境，但我求求你。\n別擋我的路。
+menu	Alright. I'll let you go.	好吧，我放你走。
+menu	No, you have to be stopped.	不，我必須阻止你。
+say	[Serin]\nAre you really willing\nto throw so much away for\nmy sake? You do understand\nthat you'll be failing the ordeals set before you by the gods...	[瑟琳]\n你真的願意為了我放棄這麼多嗎？\n你應該明白，這樣一來你就無法通過眾神為你設下的試煉了……
+menu	I changed my mind for Midgard.	為了米德加爾特，我改變主意了。
+menu	I do, and it's alright...	我明白，沒關係……
+say	[Serin]\n...\nI really don't want to fight you,\nbut I've come too far to give up now. If you insist on interfering, then you leave me no choice...	[瑟琳]\n……\n我真的不想跟你打，可是我已經走到這一步，不能現在放棄。\n如果你堅持要阻撓，那我也別無選擇了……
+say	[Dark Lord]\n^330033Insolent mortal!\nDo you really think\nyou have a chance of\nstopping me? Hmpf.\nEvery fool must learn.\nPrepare to die!^000000	[黑暗之王]\n^330033無禮的凡人！\n你真以為你有機會阻止我嗎？哼。\n每個蠢貨都得學到教訓。\n準備受死吧！^000000
+say	[Serin]\nThe least I can\ndo is send you back\nto Midgard and\nask the Dark Lord to spare\nyou. Thank you so much...	[瑟琳]\n我至少能做的，就是把你送回米德加爾特，並請黑暗之王饒你一命。\n真的很謝謝你……
+say	[Serin]\nI see now.\nSoon, I'll lose my memories\nand remain dead in Niflheim.\nJust like all the others. Still,\nmay I ask you one question?	[瑟琳]\n我明白了。\n很快我就會失去記憶，永遠死在尼芙菲姆，就跟其他人一樣。\n不過，我可以問你一個問題嗎？
+say	[Serin]\nWith that symbol, you\ncould order the dead to do\nwhatever you want. Why didn't\nyou use it to command me to quit?	[瑟琳]\n有了那個印記，你可以命令亡者做任何事。\n你為什麼不用它命令我住手呢？
+say	[Serin]\n...\n......\n..........	[瑟琳]\n……\n…………\n……………
+say	[Serin]\nI see it now.\nThe kindness in your eyes\ntells me everything. You wanted to give me another chance. But in the end, I managed to destroy the\nchance you had given me.	[瑟琳]\n我現在明白了。\n你眼中的溫柔已經告訴我一切。\n你是想再給我一次機會。\n可是到頭來，我卻親手毀了你給我的機會。
+say	[Serin]\nEven though I'm nothing but\na spirit now, it was an honor\nfor me to meet somebody like you. Although I'll lose my memories, I'll try not to forget you.	[瑟琳]\n雖然我現在只是個靈魂，但能遇見像你這樣的人，是我的榮幸。\n就算我會失去記憶，我也會努力不忘記你。
+say	[Serin]\nMy memories of your\ncourage and kindness\nare more precious to\nme than life itself.	[瑟琳]\n關於你的勇氣和溫柔的回憶，對我來說比生命本身還要珍貴。
+say	[Serin]\nFarewell, now.\nAnd good luck on\nyour travels, my friend...	[瑟琳]\n再見了。\n祝你旅途順利，我的朋友……
+say	^3355FFYou helped the\nunconscious Serin\nand returned to Niflheim.^000000	^3355FF你扶起昏迷的瑟琳，回到了尼芙菲姆。^000000
+say	[Serin]\nEven though you tried\nto stop me, I still don't wish\nto take your life. I understand\nthat you've merely trying to\nprotect your Midgard.	[瑟琳]\n雖然你試圖阻止我，我還是不想取你的性命。\n我明白你只是想保護你的米德加爾特。
+say	[Serin]\nHowever...\nI do not think you\nhave the courage to\novercome the ordeals \nof the gods. Please don't\ncome here anymore...	[瑟琳]\n不過……\n我不認為你有克服眾神試煉的勇氣。\n請別再來這裡了……
+say	[Serin]\nFarewell...	[瑟琳]\n再見了……
+say	[Serin]\nHaven't you\ngiven up yet?\nPlease don't\ntry to stop me!	[瑟琳]\n你還沒放棄嗎？\n請別再試著阻止我了！
+say	[Serin]\nLet me guide\nyou to where\nyou belong.	[瑟琳]\n讓我帶你回到你該去的地方吧。
+say	[Serin]\n...\n......	[瑟琳]\n……\n…………
+say	[Serin]\nYou're finally here.\nThat witch has been watching\nmy every move, so she probably\nknows what I'm up to by now...	[瑟琳]\n你終於來了。\n那個魔女一直在監視我的一舉一動，她現在大概已經知道我想做什麼了……
+menu	Why are you doing this...	你為什麼要這麼做……
+say	[Serin]\nYou don't understand\nthe horrific experience\nof being bound to Niflheim.\nI'm sick of breathing death\nand feeding on despair.\nI want to live again!	[瑟琳]\n你不會懂被束縛在尼芙菲姆有多可怕。\n我受夠了呼吸死亡的氣息、靠絕望過活。\n我想再活一次！
+menu	Is that why you want Dark Lord...?	所以你才想召喚黑暗之王……？
+say	[Serin]\nSo if I came back to life\nand everyone else were dead,\nHowever, by summoning Dark\nLord, you might be thinking it'd be pretty pointless for me to come back. But I don't care.	[瑟琳]\n所以，如果我復活了，其他人卻全都死了……\n你可能會覺得，靠召喚黑暗之王復活根本沒有意義。\n可是我不在乎。
+say	[Serin]\nThe living don't appreciate\nwhat they have, so they ought\nto be punished. They can all go to Niflheim while I enjoy the warmth of the sun and the fresh outside air. Everyone should die...	[瑟琳]\n活著的人不懂得珍惜自己擁有的一切，所以他們活該受罰。\n就讓他們全都去尼芙菲姆吧，而我要去享受溫暖的陽光和外面的新鮮空氣。\n所有人都該死……
+say	[Serin]\nMaybe you might not\npity my situation since you've\nnever been bound to Niflheim,\nbut I'm begging you. Don't get\nin my way, {*}.	[瑟琳]\n你從來沒有被束縛在尼芙菲姆過，或許不會同情我的處境，但我求求你。\n別擋我的路，{*}。
+menu	I can't let you do this!	我不能讓你這麼做！
+menu	Okay, have it your way.	好吧，隨便你。
+say	[Serin]\nIf you think that\nI can't summon Dark Lord\nwithout the symbol, then you're\nmistaken. I've been collecting\nthe power of despair!	[瑟琳]\n如果你以為沒有印記我就召喚不了黑暗之王，那你就錯了。\n我一直在收集絕望的力量！
+say	[Serin]\nDo you remember what\nhappened to the dead that you\nhelped on my behalf? Even if they seemed to have found shelter at first, they cannot escape my\ndeep hollow of despair...	[瑟琳]\n你還記得你替我幫助過的那些亡者後來怎麼了嗎？\n就算他們一開始好像找到了依靠，最後還是逃不出我那深不見底的絕望……
+say	[Serin]\nAnd that poor little girl,\nAlakina Anne? She still\nhasn't realized that she's dead!	[瑟琳]\n還有那個可憐的小女孩，阿拉奇娜．安？\n她到現在都還沒發現自己已經死了！
+say	[Serin]\nYou gave her hope,\nbut ultimately, you can't\nkeep your promise to bring her home. Oh, her disappointment\nmust be so crushing...	[瑟琳]\n你給了她希望，可是到頭來，你根本沒辦法遵守帶她回家的約定。\n喔，她一定失望透頂了……
+say	[Serin]\nYes...\nBy trying to help,\nyou gave them nothing\nbut pain, just as I planned.\nNow I have enough despair\nto summon Dark Lord!	[瑟琳]\n沒錯……\n你想幫助他們，結果只帶給他們痛苦，一切都如我所料。\n現在我已經有足夠的絕望來召喚黑暗之王了！
+say	[Serin]\nI don't want us to fight,\nbut I can't let you stop me.\nI've already sold my soul to\nDark Lord to become a living\nhuman again so I can't give up\nnow! We'll have to battle!	[瑟琳]\n我不想跟你打，但我不能讓你阻止我。\n為了再次成為活生生的人，我已經把靈魂賣給了黑暗之王，現在不能放棄！\n我們只能一戰了！
+say	[Serin]\nWhat most adventurers\ndon't know is that many of the\nsouls in Niflheim are simply\ndoomed to suffer. That's the\nnature of this realm and one\nof the rules of balance...	[瑟琳]\n大部分冒險家不知道的是，尼芙菲姆裡很多靈魂注定只能受苦。\n這就是這個國度的本質，也是平衡的法則之一……
+say	[Serin]\nIt was child's play to ask\nsome adventurers to help\nthese souls. But once they learn that these souls can't be helped,\nit's too late! In failing them, the adventurers add to their despair!	[瑟琳]\n要拜託一些冒險家幫助這些靈魂，簡直易如反掌。\n可是等他們發現這些靈魂根本救不了，就已經太遲了！\n冒險家一旦辜負了他們，他們的絕望就會更深！
+say	[Serin]\nAnd by increasing\nthe despair here, it\nalso adds to the power I'll\nuse to summon Dark Lord!	[瑟琳]\n這裡的絕望越深，我用來召喚黑暗之王的力量也就越強！
+say	^3355FFSerin took\n1 Witch's Tonic\nfrom you.^000000	^3355FF瑟琳從你身上拿走了 1 瓶魔女藥水。^000000
+say	[Serin]\nI'm sorry...\nBut I'm taking\nyour Witch's Tonic\nto help me summon\nDark Lord. Farewell...	[瑟琳]\n對不起……\n我要拿走你的魔女藥水，用來幫我召喚黑暗之王。\n再見了……
+say	[Serin]\nLet me guide\nyou to where\nyou belong.\n.......	[瑟琳]\n讓我帶你回到你該去的地方吧。\n……
+say	[Serin]\n.........	[瑟琳]\n……
+say	[Serin]\nI'm sorry,\nbut you're not\nthe person I'm\nlooking for. No...	[瑟琳]\n抱歉，你不是我要找的人。\n不是……
+say	[Serin]\nKind adventurer...\nYou're the one I'm looking\nfor, the one who's been on\na long journey to prove	[瑟琳]\n善良的冒險家……\n你就是我要找的人，是那個為了證明
+say	his courage.	自己的勇氣而踏上漫長旅程的人。
+say	her courage.	自己的勇氣而踏上漫長旅程的人。
+say	[Serin]\nEven in the darkness of\nNiflheim, I can recognize\nyou. You shine out to me like\na star! I beg of you, please\nlisten to my story...	[瑟琳]\n就算在尼芙菲姆的黑暗中，我也認得出你。\n你在我眼中就像星星一樣閃耀！\n求求你，請聽我說說我的故事……
+menu	I'm busy, sorry.	我很忙，抱歉。
+menu	Sure, go ahead.	好啊，請說。
+say	[Serin]\nI know I can't stop\nyou from pursing your\npath to glory. But if you\nshould change your mind...!	[瑟琳]\n我知道我沒辦法阻止你追求榮耀。\n不過，要是你改變主意的話……！
+say	[Serin]\nThank you...\nNow, if you've heard\nfrom the others and as\nyou can tell by my appearance,\nI clearly don't belong here.	[瑟琳]\n謝謝你……\n你應該已經聽其他人說過了，而且從我的樣子你也看得出來，我顯然不屬於這裡。
+say	[Serin]\nI might not have\nthe luck to be selected\nby Valkyrie, but I need\nyour help to get out of\nhere as soon as I can~	[瑟琳]\n我或許沒有被巴基力選中的運氣，但我需要你幫我盡快離開這裡～
+menu	Er, I'm busy, now that I think about it.	呃，仔細想想，我現在很忙。
+menu	Sure, let's do it.	好啊，就這麼辦。
+say	[Serin]\nI know I'm asking too much\nof you, but if you'd also help\nthe other unfortunate souls in\nthis place, I'd be truly grateful. Somehow, I think solving their problems will help me get back.	[瑟琳]\n我知道這樣要求太多了，但如果你也能幫幫這裡其他不幸的靈魂，我會非常感激。\n不知道為什麼，我覺得解決他們的問題能幫助我回去。
+menu	Why should I help them?	我為什麼要幫他們？
+say	[Serin]\nI knew you'd understand!\nYou really are a kind person.\nNow, in order to help the other\nmisfortunate in Niflheim, you've got to remember to gain their trust first and get close to them, okay?	[瑟琳]\n我就知道你會明白！\n你真是個善良的人。\n要幫助尼芙菲姆其他不幸的人，記得先取得他們的信任、跟他們拉近距離，好嗎？
+say	[Serin]\nI... I understand.\nAlthough I asked too much in asking you to help the other people here, I was hoping you'd realize that\nwould be the best way to learn clues for a way to escape for now.	[瑟琳]\n我……我明白了。\n雖然要你幫這裡其他人是我要求太多了，但我本來希望你能明白，那是目前找出逃離線索的最好方法。
+say	[Serin]\nHmm...?\nYou don't know which\npeople you need to help\nhere in Niflheim? Mmm,\nlet me think about it...	[瑟琳]\n嗯……？\n你不知道在尼芙菲姆要幫誰嗎？\n嗯，讓我想想……
+say	[Serin]\nIn this doomed place,\nthere isn't too much trust\namongst some of the people\nhere, but some will share their\nproblems if you ^3355FFapproach them\nclosely^000000, ^3355FFface to face^000000. Okay?	[瑟琳]\n在這個被詛咒的地方，人和人之間沒什麼信任，不過只要你^3355FF靠近他們^000000、^3355FF面對面^000000，有些人還是會說出自己的煩惱。\n好嗎？
+say	[Serin]\nIn this way, if they talk\nto you first, they might\nbe more willing to accept\nhelp or tell you what you\nreally need to know.\nI hope this helps...	[瑟琳]\n這樣一來，如果是他們先開口跟你說話，或許會比較願意接受幫助，或是告訴你真正需要知道的事。\n希望這對你有幫助……
+say	[Serin]\nThank you so much for\nyour help. This is all I have,\nand it means a lot to me, but\nI want you to have this ring. It's the only way I can properly express my gratitude for your aid so far.	[瑟琳]\n非常謝謝你的幫忙。\n這是我僅有的東西，對我意義重大，但我想把這枚戒指送給你。\n這是我唯一能好好表達感謝的方式了。
+say	[Serin]\nTo the dead,\nliving people\nare either good\nprey or good marks.	[瑟琳]\n對亡者來說，活人不是好獵物，就是好下手的對象。
+say	[Serin]\nHello, adventurer.\nHow have you been doing?\nI'm surprised to still see you\naround this dangerous town.	[瑟琳]\n你好，冒險家。\n最近過得好嗎？\n真意外你還待在這個危險的城鎮。
+say	[Serin]\nIf you wander around\nNiflheim, you'll find that\nsome of the deceased here are\ndifferent than most of the others in this town. Please talk to them and see if you can be of any help.	[瑟琳]\n如果你在尼芙菲姆四處走走，就會發現這裡有些亡者跟鎮上其他人不太一樣。\n請去跟他們聊聊，看看能不能幫上忙。
+say	[Serin]\nThere's a Bard in\nNiflheim with a very\nsweet, yet melancholy voice.\nHe sings for strangers just\nlike you, adventurer.	[瑟琳]\n尼芙菲姆有個吟遊詩人，嗓音甜美卻又帶著憂傷。\n他會為像你這樣的陌生人唱歌，冒險家。
+say	[Serin]\nI think he might know\nsome useful information,\nso it might be a good\nidea to speak with him.	[瑟琳]\n我想他可能知道一些有用的消息，去跟他談談或許是個好主意。
+say	[Serin]\nHello, {*},\nI'm surprised that\nyou've managed to survive\nhere all this time. It's no small feat for a mortal to be able to remain alive in Niflheim...	[瑟琳]\n你好，{*}，\n真意外你一直在這裡活了下來。\n凡人能在尼芙菲姆活下來，可不是件容易的事……
+say	[Serin]\nAh, {*}~\nHow is everything?\nOnce again, I want to\nthank you for helping the\npoor souls in this place.	[瑟琳]\n啊，{*}～\n一切都好嗎？\n我想再次謝謝你幫助這裡那些可憐的靈魂。
+say	[Serin]\nHmm...?\nWhat's with that\nlook on your face?\nDo you have something\nyou want to ask me?	[瑟琳]\n嗯……？\n你那是什麼表情？\n有什麼想問我的嗎？
+say	[Serin]\nAh, {*}~\nHow is everything?	[瑟琳]\n啊，{*}～\n一切都好嗎？
+menu	About the Queen of the Dead...	關於亡者女王……
+say	[Serin]\nWell, if you ever\nneed my help, please\ndon't hesitate to ask.	[瑟琳]\n嗯，如果你需要我幫忙，儘管開口別客氣。
+say	[Serin]\nThe Queen of the Dead?\nWhy, she's the ruler of Niflheim.\nAs Loki and Angrboda's last child, she was given complete control of this realm by Odin.	[瑟琳]\n亡者女王？\n她是尼芙菲姆的統治者啊。\n她是洛基和安格爾柏達最小的孩子，奧丁把這個國度的統治權完全交給了她。
+say	[Serin]\nShe usually rules from her\ncastle, Hell, but sometimes she goes out to tour Niflheim. That's all I really know about her.	[瑟琳]\n她平常在她的城堡「赫爾城」裡統治，不過偶爾也會出來巡視尼芙菲姆。\n我知道的就只有這些了。
+menu	About the Symbol of Nine Realms	關於九重世界的權威
+say	[Serin]\nOh that...?\nSometimes it's called\nthe Voucher of the Dead.\nOdin gave it to the Queen\nof the Dead to signify her\nauthority over Niflheim.	[瑟琳]\n喔，那個……？\n有時候也被稱為「亡者的憑證」。\n奧丁把它交給亡者女王，象徵她對尼芙菲姆的統治權。
+say	[Serin]\nThere are many rumors\nfloating around about that\nsymbol and its abilities, but\nall we know for sure is that it can be used to command the dead...	[瑟琳]\n關於那個印記和它的能力，有很多傳聞，不過我們唯一能確定的，就是它可以用來命令亡者……
+menu	About Angrboda	關於安格爾柏達
+say	[Serin]\nAngrboda...?\nShe's the mother of the\nQueen of Hell, as well as\nsome of the most powerful\nmonsters in this universe.	[瑟琳]\n安格爾柏達……？\n她是赫爾女王的母親，也是這個世界上幾隻最強大的怪物的母親。
+say	[Serin]\nThe gods feared her monstrous\nchildren so much that they bound\nthem and sealed Angrboda away.\nNothing has been heard\nof her since...	[瑟琳]\n眾神非常害怕她那些怪物般的孩子，所以把他們綁了起來，還把安格爾柏達封印了。\n從那之後就再也沒有她的消息了……
+menu	I was told by the Witch that you're...	魔女跟我說，你是……
+say	[Serin]\nOh, the Witch was\ntalking about me? I'm\naware that she doesn't\nthink very highly of me.\nThen again, it's not like\nI can trust her either.	[瑟琳]\n喔，魔女在說我的事？\n我知道她對我評價不高。\n話說回來，我也不怎麼信任她就是了。
+say	[Serin]\nWell, it can't be helped.\nAt least we both agree that\nsomehow I don't really belong\nhere in Niflheim.	[瑟琳]\n唉，這也沒辦法。\n至少我們兩個都同意，我好像不太屬於尼芙菲姆這裡。
+say	[Serin]\nI'm sorry that I sort of\nrambled on and on that last\ntime we spoke. Now that I think\nabout it, I didn't really give you any information that might have been very useful to you.	[瑟琳]\n抱歉，上次聊天時我有點說個沒完。\n現在回想起來，我好像沒給你什麼真正有用的消息。
+say	[Serin]\nBut lately I've heard that the\nQueen of the Dead is seeking her\nmother, Angrboda. It's strange that even the queen, with all of her\npower, is unable to find her.	[瑟琳]\n不過最近我聽說，亡者女王正在尋找她的母親安格爾柏達。\n奇怪的是，就連擁有那麼強大力量的女王都找不到她。
+say	[Serin]\nI have no idea how,\nbut it seems like Angrboda\nhas been sealed away in the\nworld of Midgard...	[瑟琳]\n我不知道是怎麼辦到的，不過安格爾柏達好像被封印在米德加爾特的世界裡……
+say	[Serin]\nI've told you\neverything I know.\nBut if you want to learn more\nabout Angrboda, you probably need to talk to someone who actually communicates with the gods.	[瑟琳]\n我知道的都告訴你了。\n如果你想知道更多關於安格爾柏達的事，大概得去找真正能跟眾神溝通的人。
+say	[Serin]\nPerhaps Valkyrie\nor someone who actually\nlived in Asgard may know\nmore about where Angrboda\nis sealed away.	[瑟琳]\n或許巴基力，或是真正在阿斯嘉特住過的人，會比較清楚安格爾柏達被封印在哪裡。
+say	[Serin]\nAlso, why would you want\nthe Symbol of the Nine Realms?\nIt's a very dangerous object that could cause a lot of trouble if it fell into the wrong hands...	[瑟琳]\n還有，你為什麼想要九重世界的權威？\n那是非常危險的東西，要是落入壞人手中，可能會惹出大麻煩……
+menu	What do you mean??	你是什麼意思？？
+menu	Don't worry, it won't.	別擔心，不會的。
+say	[Serin]\nThere are plenty of dead\npeople in Niflheim that are\ndriven by regret and despair.\nThe rage of being dead may result in some of them performing horrific deeds if they had the symbol.	[瑟琳]\n尼芙菲姆有很多亡者被悔恨和絕望驅使著。\n要是他們拿到那個印記，死亡帶來的憤怒可能會讓其中一些人做出可怕的事。
+menu	Then what should I do?	那我該怎麼辦？
+menu	Thanks for the concern, but I'm not worried.	謝謝關心，不過我不擔心。
+say	[Serin]\nI really think that you\nshould bring that symbol\nto me before you show it to anybody else. Then, I want you to know why I really need its power.	[瑟琳]\n我真的覺得，你在給任何人看那個印記之前，應該先把它帶來給我。\n到時候，我想讓你知道我為什麼真的需要它的力量。
+say	[Serin]\nI can't explain myself\nnow, but I want to use the\npower of the symbol to do\nsomething really helpful\nfor you. You'll just need\nto trust me on this.	[瑟琳]\n我現在沒辦法解釋，但我想用那個印記的力量為你做一件很有幫助的事。\n這件事你只能相信我了。
+say	[Serin]\nThen I will\nwait for you here.	[瑟琳]\n那我就在這裡等你。
+say	[Serin]\nAlright...\nIt's your decision.	[瑟琳]\n好吧……\n這是你的決定。
+say	[Serin]\nAh...\nAlright, I suppose\nthat if you're worthy\nof obtaining the symbol,\nyou should also be able\nto protect it from abuse.	[瑟琳]\n啊……\n好吧，我想如果你有資格得到那個印記，應該也有能力保護它不被濫用。
+say	[Serin]\nIf you obtain the\nSymbol of Nine Realms,\nplease bring it to me\nright away, {*}.	[瑟琳]\n{*}，如果你拿到了九重世界的權威，請馬上帶來給我。
+say	[Serin]\nYes...\nThis is the Symbol of the\nNine Realms. It only has enough\npower for one use, but it's still not easy to get this. Now, what were you planning to use this for?	[瑟琳]\n沒錯……\n這就是九重世界的權威。\n它的力量只夠用一次，但要拿到它還是很不容易。\n那麼，你本來打算拿它做什麼？
+menu	Tell her your story.	把你的經歷告訴她。
+say	[Serin]\nAh, so you're here\nin Niflheim to overcome\nthe ordeals of the gods and\nprove your courage to Valkyrie.	[瑟琳]\n啊，原來你來尼芙菲姆，是為了克服眾神的試煉，向巴基力證明你的勇氣。
+say	[Serin]\nSo wait...\nYou've obtained that symbol\njust for that witch? This may\nseem rude, but I want to tell\nyou exactly how I feel about her.	[瑟琳]\n等等……\n你拿到那個印記，就只是為了那個魔女？\n這樣說也許很失禮，但我想老實告訴你我對她的看法。
+say	[Serin]\nIsn't it suspicious that she\nhasn't explained her intentions to you? The Symbol of Nine Realms\nis one of the most powerful objects in Niflheim. Whatever she's planning has to be large scale.	[瑟琳]\n她一直沒跟你說明她的目的，你不覺得很可疑嗎？\n九重世界的權威是尼芙菲姆最強大的東西之一。\n不管她在計畫什麼，規模一定不小。
+say	[Serin]\nThen, there's that Metz Brayde.\nDo you really believe that after he completes his research, he'll just give it back to you? You can't just trust someone to hold an object of enormous power and give it back!	[瑟琳]\n還有那個梅茲．布雷德。\n你真的相信他做完研究之後，就會乖乖把它還給你嗎？\n你不能隨便相信別人拿著擁有龐大力量的東西還會還給你啊！
+menu	W-what should I do?	我、我該怎麼辦？
+menu	I can't believe this!	真不敢相信！
+say	[Serin]\nWell, I can't really tell\nyou what to do, but I don't think it's a good idea to let that witch have the Symbol of Nine Realms. There's no telling what she'll\nuse its power for.	[瑟琳]\n嗯，我沒辦法告訴你該怎麼做，但我覺得把九重世界的權威交給那個魔女不是個好主意。\n誰也不知道她會拿它的力量做什麼。
+say	[Serin]\nActually...\nThere is this rumor\ngoing around, but I don't\nknow if you want to hear it...	[瑟琳]\n其實……\n最近有個傳聞，不過我不知道你想不想聽……
+say	[Serin]\nI'm sorry if you were offended.\nI know I can't really convince you to believe anything, but please understand that I just don't want anyone to take advantage of you. Forgive my rudeness.	[瑟琳]\n如果冒犯到你，我很抱歉。\n我知道我沒辦法說服你相信什麼，但請你明白，我只是不想看到有人利用你。\n請原諒我的失禮。
+say	^3355FFThis is only\na lingering trace\nof Serin, a manifestation\nof her definitive memory.^000000	^3355FF這只是瑟琳殘留的一絲痕跡，是她最深刻的記憶所化成的形影。^000000
+menu	Give Serin her ring.	把戒指還給瑟琳。
+menu	Keep the ring.	留下戒指。
+say	[Serin]\n...\n......\n.............	[瑟琳]\n……\n…………\n………………
+say	[Serin]\n....{*}.....\nI don't want to forget you.\nI can forget my obsession with\nlife and all my other memories,\nBut if I can keep just one memory, I want it to be of your kindness.	[瑟琳]\n……{*}……\n我不想忘記你。\n我可以忘掉對生命的執著，忘掉其他所有的記憶，\n可是如果能留下一段記憶，我希望是關於你的溫柔。
+say	[Serin]\nEven now, you're still\nso very kind to me. Thank\nyou for giving back my ring,\nmy most precious possession.\nThank you, thank you...	[瑟琳]\n直到現在，你還是對我這麼溫柔。\n謝謝你把戒指還給我，那是我最珍貴的東西。\n謝謝你，謝謝你……
+say	^3355FFThe sound of Serin's voice\nsoftened and when it grew silent, her eyes blankly stared ahead as\nif she were in a trance. It looks like she has already forgotten\neverything...^000000	^3355FF瑟琳的聲音漸漸變得輕柔，等到她安靜下來時，她的雙眼茫然地望著前方，彷彿出了神。\n看來她已經忘記了一切……^000000
+say	^3355FFBut Serin has also been able\nto forget her sadness. The tears streaked across her cheeks and\nthe faint smile on her lips tell you that her memories of you\nwill always remain in her heart.^000000	^3355FF但瑟琳也因此忘卻了她的悲傷。\n她臉頰上的淚痕和嘴角淡淡的微笑告訴你，關於你的記憶將永遠留在她心裡。^000000
+say	[Serin]\n...........	[瑟琳]\n……………
+say	[Serin]\n........	[瑟琳]\n…………
+menu	Tell me the rumors about the witch.	告訴我關於魔女的傳聞。
+say	[Serin]\nWell, I've heard that the witch has been hiding deep in Niflheim and will only speak to those who pass her test. Apparently, she's been preparing some sort of ritual\nto gain more power...	[瑟琳]\n嗯，我聽說那個魔女一直躲在尼芙菲姆深處，只跟通過她考驗的人說話。\n她好像在準備某種儀式，好得到更多力量……
+say	[Serin]\nIt's almost too horrible\nto believe, but I think that\nshe's preparing the ritual to\nsummon Dark Lord, ruler of\nthe Realm of Fiends.	[瑟琳]\n這實在可怕得令人難以置信，不過我認為她正在準備召喚魔界的統治者——黑暗之王的儀式。
+menu	Dark Lord...?	黑暗之王……？
+say	[Serin]\nWell, most people don't\nknow this, but Dark Lord\ncomes from the Realm of Fiends.\nIn his own domain, he's so powerful that even the gods fear his might.	[瑟琳]\n嗯，大部分人都不知道，黑暗之王來自魔界。\n在他自己的領域裡，他強大到連眾神都畏懼他的力量。
+say	[Serin]\nNow, sometimes Dark Lord can\nenter the world of Midgard, but only in a manifestation that represents just a small portion\nof his full power.	[瑟琳]\n黑暗之王有時候能進入米德加爾特的世界，但只能以化身的形式出現，而且只有他全部力量的一小部分。
+say	[Serin]\nYou see, it takes too much energy to travel from the Realm of Fiends to Midgard. And since the life force in Midgard conflicts with his powers, Dark Lord can't reach your world directly.	[瑟琳]\n你知道嗎，從魔界到米德加爾特需要耗費太多能量。\n而且米德加爾特的生命力跟他的力量互相衝突，所以黑暗之王沒辦法直接來到你們的世界。
+menu	Wouldn't Lady Hell stop him?	赫爾女王不會阻止他嗎？
+say	[Serin]\nWell, Dark Lord only wants\nMidgard, so the Queen of the Dead doesn't feel threatened about her control of Niflheim.	[瑟琳]\n嗯，黑暗之王只想要米德加爾特，所以亡者女王並不覺得自己對尼芙菲姆的統治受到威脅。
+say	[Serin]\nIn fact, I'm sure she's aware\nthat Dark Lord will cause thousands of deaths in Midgard, meaning that there would be thousands more souls for her to rule over. So it's not to her advantage to stop him.	[瑟琳]\n其實，我相信她很清楚，黑暗之王會在米德加爾特造成成千上萬人死亡，也就是說，她能統治的靈魂會多出成千上萬個。\n所以阻止他對她沒有好處。
+menu	Then what should we do...?	那我們該怎麼辦……？
+say	[Serin]\nNo matter what the cost,\nwe've got to stop her from\nsummoning Dark Lord in order\nto protect Midgard from\ntotal annihiliation.	[瑟琳]\n不管付出什麼代價，我們都要阻止她召喚黑暗之王，保護米德加爾特免於徹底毀滅。
+say	[Serin]\nI used to be a pretty\nskilled Wizard, so I know\nthat she needs to draw a really huge magic circle in Niflheim if she wants to summon Dark Lord.	[瑟琳]\n我以前是個相當厲害的巫師，所以我知道，她想召喚黑暗之王的話，就得在尼芙菲姆畫一個非常巨大的魔法陣。
+menu	Can you tell me where?	你能告訴我在哪裡嗎？
+say	[Serin]\nWell, there are certain rules\nand conditions to perform the summoning. There aren't any spaces wide enough in the Valley of Gyoll, and Niflheim's entrance is watched by too many people...	[瑟琳]\n嗯，召喚有一定的規則和條件。\n鬼峽谷沒有夠寬敞的空間，尼芙菲姆的入口又有太多人在看守……
+say	[Serin]\nNow, if I were to summon\nDark Lord, I would probably\ndo it somewhere inside town\nto avoid attention. Hmmm...\nI'll send you there once I figure out where the circle might be.	[瑟琳]\n如果是我要召喚黑暗之王，大概會在鎮上某個地方進行，才不會引人注意。嗯……\n等我想出魔法陣可能在哪裡，就送你過去。
+say	[Serin]\nI need to finish\nmy preparations to send\nyou to the magic circle,\nso I need a little more time...	[瑟琳]\n我得先做完送你去魔法陣的準備，所以還需要一點時間……
+say	[Serin]\nAlright...\nSo are you\nready to leave?	[瑟琳]\n好了……\n你準備好出發了嗎？
+menu	Not yet	還沒
+say	[Serin]\nOkay~\nLet's go...	[瑟琳]\n好～\n我們走吧……
+say	[Serin]\nMy preparations\nare taking longer\nthan I thought. Would\nyou wait a little while?	[瑟琳]\n準備花的時間比我想的還久。\n你能再等一下嗎？
+say	^3355FFThis is just a lingering\ntrace of Serin, an impression\nof her soul and memories that\nyou can still sense somehow.^000000	^3355FF這只是瑟琳殘留的一絲痕跡，是她的靈魂與記憶留下的印象，你仍然隱約感覺得到。^000000
+say	[Serin]\n...\n......\nW-who...\nWho are you?	[瑟琳]\n……\n…………\n你、你是……\n你是誰？
+say	^3355FFThis is just a lingering\ntrace of Serin, an impression\nof her soul and memories that\nyou can still sense somehow.\nWhat could have happened to her?^000000	^3355FF這只是瑟琳殘留的一絲痕跡，是她的靈魂與記憶留下的印象，你仍然隱約感覺得到。\n她到底發生了什麼事？^000000
+say	^33555FFSuddenly, Serin's\ngold ring sparkled\nwith a soft glow and\nfaded away.^000000	^33555FF瑟琳的金戒指突然閃爍著柔和的光芒，然後漸漸消失了。^000000
+say	[Serin]\nThank you...	[瑟琳]\n謝謝你……
+say	^3355FFYou returned\nSerin's gold ring.^000000	^3355FF你把金戒指還給了瑟琳。^000000
+say	[Kirkena]	[克爾凱娜]
+say	That Witch's Medal...\nYou must be here to\nhelp your friend take\ncare of Serin. Are you\nready to go, {*}?	那個魔女之證……\n你一定是來幫你的朋友對付瑟琳的吧。\n{*}，你準備好出發了嗎？
+menu	Go directly to Serin	直接前往瑟琳那裡
+menu	Path Towards Serin	通往瑟琳的路
+say	[Kirkena]\nThank you\nfor your help.\nSerin's threat may\nbe too much for just\none adventurer alone...	[克爾凱娜]\n謝謝你的幫忙。\n瑟琳的威脅，對一個冒險家來說可能太沉重了……
+say	[Kirkena]\nPlease hurry...\nTime is of the essence...	[克爾凱娜]\n請快一點……\n時間緊迫……
+say	That bastard stole\ntwo spell books from me.\nYou've brought one of them\nback, but the other book\nis still missing.	那個混帳從我這裡偷走了兩本咒文書。\n你帶回了其中一本，但另一本還下落不明。
+say	[Kirkena]\nWould you please\nretrieve my other\nspell book for me,\nadventurer?	[克爾凱娜]\n冒險家，你能幫我把另一本咒文書找回來嗎？
+say	Some bastard stole\ntwo of my spell books.\nI'd be grateful if you can\nfind him in Niflheim and\nbring my books back to me.	有個混帳偷走了我兩本咒文書。\n如果你能在尼芙菲姆找到他，把書帶回來給我，我會很感激的。
+say	Once that fool stole my spell\nbooks, he was cursed after he\ncast those spells without my\npermission. I'm so relieved to\nfinally hold these in my\nhands again.	那個蠢貨偷走我的咒文書之後，沒經過我允許就施展了那些咒語，結果被詛咒了。\n終於能再把它們拿在手上，我真是鬆了一口氣。
+say	[Kirkena]\nNow mortal...\nWhy is it that\nyou've come to see me?\nI'm sure that there must\nbe something you want.	[克爾凱娜]\n那麼，凡人……\n你來見我是為了什麼？\n我想你一定是有什麼想要的東西吧。
+menu	He asked me to see you for....	是他要我來找你，為了……
+say	[Kirkena]\nAs I expected,\nthere is something behind\nall of this. Now, you may\nknow where you are, but\ndo you understand why\nthe dead are here?	[克爾凱娜]\n果然，這一切背後另有隱情。\n你或許知道自己身在何處，但你明白亡者為什麼會在這裡嗎？
+say	[Kirkena]\nThis realm is a place\nfor warriors that have failed\nto prove their courage. Keep in\nmind that it's not too late for\nyou to join their ranks.	[克爾凱娜]\n這個國度是那些沒能證明自己勇氣的戰士所待的地方。\n記住，你現在加入他們的行列也還不算太遲。
+say	[Kirkena]\nThe realm of Niflheim\nis ruled by the Queen of the\nDead. Sometimes she appears\nin her shining armor and makes the rounds. Everyone who sees her is stunned by the image of authority.	[克爾凱娜]\n尼芙菲姆這個國度由亡者女王統治。\n她有時會穿著閃亮的鎧甲出現，四處巡視。\n每個看到她的人都會被那股威嚴震懾住。
+say	[Kirkena]\nNow...\nWhat I need you to do is\nask the Queen of the Dead\nfor the Symbol of Nine Realms.	[克爾凱娜]\n那麼……\n我要你做的，就是去向亡者女王要九重世界的權威。
+say	[Kirkena]\nThe symbol acts as\na voucher of the queen's\nauthority and represents her\nundeniable right to rule over\nthe dead. But right now, I can't\nexplain why I need it.	[克爾凱娜]\n那個印記是女王權威的憑證，代表她統治亡者不容質疑的權力。\n不過現在，我還不能解釋我為什麼需要它。
+say	[Kirkena]\nI'll tell you why I need\nit once you bring me the\nqueen's symbol. Now, please\nkeep this secret and tell no one that I asked you to bring the symbol to me.	[克爾凱娜]\n等你把女王的印記帶來給我，我就會告訴你我為什麼需要它。\n還有，請保守祕密，別告訴任何人是我要你把印記帶來的。
+menu	How am I supposed to get the symbol?	我要怎麼拿到那個印記？
+say	[Kirkena]\nTaking the symbol\nby force is out of the\nquestion. Not even the gods\nwould consider battling the\nQueen of the Dead.	[克爾凱娜]\n用武力奪取印記是不可能的。\n就連眾神也不會考慮跟亡者女王交手。
+say	[Kirkena]\nYou will need to\nearn the queen's favor\nin order to even have\na chance of obtaining\nthe Symbol of Nine Realms.	[克爾凱娜]\n你必須先贏得女王的好感，才有機會得到九重世界的權威。
+say	[Kirkena]\nNow, there is a rumor\nthat the Queen of the Dead\nis searching for her lost mother, Angrboda. Now, if you could find where Angrboda has been\nsealed away...	[克爾凱娜]\n據說亡者女王正在尋找她失蹤的母親安格爾柏達。\n如果你能找到安格爾柏達被封印的地方……
+say	Hmm...?\nWhy haven't you\nbrought my books\nback to me yet?	嗯……？\n你怎麼還沒把我的書帶回來？
+say	If you need to learn more\nabout Angrboda, why don't you\njust ask around? I'm sure that\neveryone is aware that the queen\nis searching for her mother.	如果你想知道更多關於安格爾柏達的事，何不到處問問看？\n我相信大家都知道女王在找她的母親。
+say	[Kirkena]\nOnce again, don't let\nanyone know that I've asked\nyou to bring me the Symbol of\nthe Nine Realms. I especially\ndon't want Serin to find out.	[克爾凱娜]\n我再說一次，別讓任何人知道是我要你把九重世界的權威帶來給我的。\n我尤其不想讓瑟琳發現。
+say	[Kirkena]\nIf I can help it,\nI won't tolerate\nSerin's presense here\nin Niflheim. If I could\nbanish her, I'd do it!	[克爾凱娜]\n要是可以的話，我絕不容許瑟琳待在尼芙菲姆。\n如果能把她趕走，我早就這麼做了！
+say	I almost hate\nsuggesting it, but\nI think Serin might\nhave some information\non Angrboda's whereabouts.	雖然我很不想這麼建議，不過我想瑟琳可能知道一些安格爾柏達下落的消息。
+say	[Kirkena]\nBut remember to be\ncareful around her.\nSomething about that\nSerin isn't quite right...	[克爾凱娜]\n不過記得，在她身邊要小心。\n那個瑟琳有些地方不太對勁……
+say	It may be almost\nimpossible to obtain\nthe Symbol of Nine Realms.\nStill, you and I both need it.	要得到九重世界的權威，可能幾乎是不可能的事。\n可是你和我都需要它。
+say	[Kirkena]\nI hope you understand\nthat the symbol is more\nthan just a mere voucher.\nIt actually contains\nenormous power...	[克爾凱娜]\n希望你明白，那個印記不只是一張單純的憑證。\n它其實蘊含著龐大的力量……
+say	The Symbol of Nine Realms?\nHow were you able to get that?!\nAh, you must have found the Queen of the Dead's mother, Angrboda, right? Great work~	九重世界的權威？\n你是怎麼拿到的？！\n啊，你一定是找到了亡者女王的母親安格爾柏達，對吧？\n做得好～
+say	[Kirkena]\nNow, if you'll just\nhand me the symbol, I'll tell\nyou what we need to do next.	[克爾凱娜]\n現在，只要你把印記交給我，我就告訴你接下來該怎麼做。
+menu	Give the symbol.	交出印記。
+menu	Don't give the symbol.	不交出印記。
+say	[Kirkena]\nListen carefully.\nSince you were actually\nable to get the symbol, I believe that you're the only person capable of performing this next task.	[克爾凱娜]\n仔細聽好。\n既然你真的拿到了印記，我相信你是唯一能完成下一個任務的人。
+say	[Kirkena]\nWe're going to use this\nsymbol to create something,\nbut we need one last item.\nI need you to find something\nimbued with Serin's vibes.	[克爾凱娜]\n我們要用這個印記做出某樣東西，但還缺最後一樣材料。\n我需要你找一樣帶有瑟琳氣息的東西。
+say	[Kirkena]\nSerin's already hid herself\ndeep within Niflheim, but I'm\nsure you can find something\nif you can find any remaining\ntrace of her.	[克爾凱娜]\n瑟琳已經躲到尼芙菲姆深處了，不過只要你找得到她留下的任何痕跡，我相信一定能找到些什麼。
+say	[Kirkena]\nHuh...?\nDon't tell me that\nyou've taken that wench's\nside! Well, I won't take the\nsymbol against your will, but\nyou better think this over...	[克爾凱娜]\n嗯……？\n你該不會是站到那個女人那邊去了吧！\n好吧，我不會違背你的意願強拿印記，但你最好仔細想清楚……
+say	This is Serin's gold ring?\nExcellent, this has been\nstrongly infused with her\nvibes. It's really tough to find something like this that resonates so strongly with its owner.	這是瑟琳的金戒指？\n太好了，這上面充滿了她的氣息。\n要找到跟主人共鳴這麼強烈的東西，真的很不容易。
+say	Hmm, you don't have\nanything related to Serin.\nThis isn't good. She's hid\nherself already and it might\nbe too late to find any trace of her. I'll have to do something...	嗯，你身上沒有任何跟瑟琳有關的東西。\n這可不妙。她已經躲起來了，現在要找她的痕跡可能太遲了。\n我得想想辦法……
+say	Now that the potion I'm\nmaking is being processed,\nI can finally tell you what\nI've been trying to do with\nthe objects I've asked you\nto get for me.	我正在調製的藥水已經在處理中了，我終於可以告訴你，我要你幫我拿來的那些東西是要做什麼的。
+say	[Kirkena]\nI didn't explain the\nreason I wanted the Symbol\nof Nine Realms to prevent Serin\nfrom getting suspicious and forcing you to reveal my plans. You see, Serin isn't fit for Niflheim.	[克爾凱娜]\n我之前沒說明為什麼想要九重世界的權威，是為了避免瑟琳起疑，逼你說出我的計畫。\n你知道嗎，瑟琳並不適合待在尼芙菲姆。
+say	[Kirkena]\nAlthough she's in the\nworld of the dead, Serin\nhas never accepted death and\nhas desired to return to life. Of course, that's the natural response for everyone that comes here...	[克爾凱娜]\n雖然她身在亡者的世界，瑟琳卻從來沒有接受死亡，一直渴望能夠復活。\n當然，來到這裡的每個人都會這麼想……
+say	[Kirkena]\nHowever, unlike the others\nwho have despaired, lost\nhope and accepted their fate,\nSerin has never given up her hope to return to life. With her hope, she retains her beauty and light.	[克爾凱娜]\n不過，跟其他陷入絕望、失去希望、接受命運的人不同，瑟琳從來沒有放棄復活的希望。\n正因為懷抱希望，她才能保有她的美麗和光彩。
+say	[Kirkena]\nBut she's only denying\nthe fate she deserves.\nWhat she's trying to do\nis wrong and we need to\nstop her before it's too late.	[克爾凱娜]\n可是她只是在否認自己應得的命運。\n她想做的事是錯的，我們必須在太遲之前阻止她。
+menu	What does she want?	她想要什麼？
+menu	What is she going to do?	她打算做什麼？
+say	[Kirkena]\nMake no mistake:\nSerin wants the Symbol\nof the Nine Realms. 	[克爾凱娜]\n可別搞錯了：\n瑟琳想要的是九重世界的權威。
+say	[Kirkena]\nNow, if she could use it\nmultiple times, she could just\ncommand the guards of Niflheim\nto just let her pass and re-enter the world of the living. But your symbol can be used just once...	[克爾凱娜]\n如果它能用好幾次，她只要命令尼芙菲姆的守衛放她過去，就能回到生者的世界。\n可是你的印記只能用一次……
+say	[Kirkena]\nI believe Serin is going to\nsummon the Dark Lord. Since\nshe used to be a great wizard,\nit's entirely possible. However, she might need the Symbol of the Nine Realms in order to do it.	[克爾凱娜]\n我相信瑟琳打算召喚黑暗之王。\n她以前是個偉大的巫師，所以完全有可能辦得到。\n不過，她可能需要九重世界的權威才能做到。
+say	[Kirkena]\nNow, you may believe that\nDark Lord can be defeated by\nhumans, but what you might not\nknow is that the manifestation of Dark Lord in your world is limited to a fraction of his true power.	[克爾凱娜]\n你或許以為人類能打敗黑暗之王，但你可能不知道，黑暗之王在你們世界的化身，只有他真正力量的一小部分。
+say	[Kirkena]\nSometimes Dark Lord can\ncross over into Midgard,\nbut traveling from his world into\nours takes vast amounts of energy. Also the life force in your world conflicts with his dark powers.	[克爾凱娜]\n黑暗之王有時候能跨越到米德加爾特，但從他的世界來到我們這裡需要耗費大量的能量。\n而且你們世界的生命力，也跟他的黑暗力量互相衝突。
+say	[Kirkena]\nNow, if Dark Lord were\nsummoned into Niflheim,\nhe would have easy access\nto Midgard and the use\nof all of his destructive power.	[克爾凱娜]\n可是，要是黑暗之王被召喚到尼芙菲姆，他就能輕易進入米德加爾特，發揮他全部的毀滅之力。
+say	[Kirkena]\nSerin plans to strike\na deal with Dark Lord:\nIn exchange for summoning\nhim to Niflheim, Serin will\nbe brought back to life.	[克爾凱娜]\n瑟琳打算跟黑暗之王做一筆交易：\n她把他召喚到尼芙菲姆，交換條件是讓她復活。
+say	[Kirkena]\nAlthough you've found\nfavor with Lady Hell, she\nwill probably not stop Dark\nLord's approach. Dark Lord\nonly wants Midgard.	[克爾凱娜]\n雖然你得到了赫爾女王的賞識，但她大概不會阻止黑暗之王到來。\n黑暗之王要的只有米德加爾特。
+say	[Kirkena]\nNow that I think about\nit, massive death would\nactually increase Lady Hell's\nsphere of influence. I don't think she'll help Dark Lord, but she\nalso won't get in his way.	[克爾凱娜]\n現在想想，大量的死亡其實會擴大赫爾女王的勢力範圍。\n我不認為她會幫黑暗之王，但她也不會擋他的路。
+say	[Kirkena]\nI need you to take\nthis tonic and have\nSerin drink it. This\nspecial potion will erase\nmost of her memories.	[克爾凱娜]\n我需要你帶著這瓶藥水，讓瑟琳喝下去。\n這種特殊的藥水會抹去她大部分的記憶。
+say	[Kirkena]\nWithout her memories,\nSerin should also lose\nher twisted ambitions.\nNow, with the Symbol of Nine Realms, Serin cannot refuse drinking this potion.	[克爾凱娜]\n沒了記憶，瑟琳應該也會失去她扭曲的野心。\n只要有九重世界的權威，瑟琳就無法拒絕喝下這瓶藥水。
+say	[Kirkena]\nThat's why having the\nsymbol is so crucial.\nSerin is clever enough\nto avoid drinking this\nfor quite a while now...	[克爾凱娜]\n所以那個印記才會這麼重要。\n瑟琳很聰明，一直到現在都有辦法避開這瓶藥水……
+say	The potion is finally\ncompleted. Now, take this\nand command Serin to drink it.	藥水終於做好了。\n拿著它，命令瑟琳喝下去。
+say	Luckily, I was able to\nuse Serin's gold ring to\ntrace her location. I'm going\nto send you there, so please\ndo whatever it takes to stop her.	幸好我能用瑟琳的金戒指追蹤到她的位置。\n我會把你送過去，請你不惜一切阻止她。
+say	[Kirkena]\nPlease take these with you\nas they'll probably be useful\nwhen you deal with her. As for\nthese vouchers, give them to your allies. They'll send them straight to where Serin is located.	[克爾凱娜]\n這些請你帶著，對付她的時候應該派得上用場。\n至於這些憑證，就交給你的同伴吧。\n它們會把同伴直接送到瑟琳所在的地方。
+say	[Kirkena]\nWhen you're finished\ndealing with Serin, don't\nforget to bring back all\nof the vouchers I've\ngiven you, alright?	[克爾凱娜]\n對付完瑟琳之後，別忘了把我給你的憑證全部帶回來，好嗎？
+say	I'm not exactly sure\nwhere Serin is hiding,\nbut I'll send you to her\ngeneral location. Do\neverything in your\npower to stop her.	我不太確定瑟琳躲在哪裡，不過我會把你送到她大概的位置。\n請盡你所能阻止她。
+say	[Kirkena]\nNow, I'm lending you\nthese Witch's Medals. You\nmay lend these to your allies\nto help you deal with Serin.\nRemember, if they carry more\nthan one, they won't work.	[克爾凱娜]\n我把這些魔女之證借給你。\n你可以把它們借給同伴，幫你一起對付瑟琳。\n記住，如果他們身上帶了超過一個，就會失效。
+say	[Kirkena]\nLet your allies know\nthat they have to take\nthe secret passge through\nthe right side of the portrait\non the castle's second floor.\nThen, I can send them to Serin. 	[克爾凱娜]\n告訴你的同伴，他們要從城堡二樓畫像的右邊走密道。\n這樣我就能把他們送到瑟琳那裡。
+say	[Kirkena]\nWhen you're finished\ndealing with Serin, don't\nforget to bring back all of\nthe Witch's Medals that\nI've lent to you, alright?	[克爾凱娜]\n對付完瑟琳之後，別忘了把我借給你的魔女之證全部帶回來，好嗎？
+say	Please wait\na bit. I'm still\ntrying to finish\nthese preparations...	請稍等一下。\n我還在努力完成這些準備……
+say	You're finally\nback. We might not\nhave enough time to\nstop her, but we have\nto try. Are you ready?	你終於回來了。\n我們可能沒有足夠的時間阻止她，但還是得試試看。\n你準備好了嗎？
+say	[Kirkena]\nHurry up, then!\nThere's no time\nto waste!	[克爾凱娜]\n那就快點！\n沒時間可以浪費了！
+say	We've got to\nstop Serin before\nshe does something\ntruly horrible. Are\nyou ready to go?	我們得在瑟琳做出真正可怕的事之前阻止她。\n你準備好出發了嗎？
+say	[Kirkena]\nOkay then.\nGood luck,\n{*}...	[克爾凱娜]\n好吧。\n祝你好運，{*}……
+say	Hmmm...?\nWhere are all the\nvouchers I've lent to you?\nPlease retrieve them all\nbefore coming back to me.	嗯……？\n我借給你的那些憑證呢？\n請先把它們全部找回來，再來找我。
+say	You've done well.\nWithout her memories of her\nprevious life, Serin can remain\nhere in Niflheim peacefully.	你做得很好。\n失去前世的記憶後，瑟琳就能平靜地待在尼芙菲姆了。
+say	[Kirkena]\nAlthough she failed to return to life, I'm sure she is glad to have met you. I think she's also started to learn that life's meaning is not in living alone...	[克爾凱娜]\n雖然她沒能復活，但我相信她很高興遇見你。\n我想她也開始明白，生命的意義並不在於獨自活著……
+say	[Kirkena]\nOnce again, thank\nyou so much for your\nhelp. Once you finish here,\nplease visit our queen, Lady Hell. I believe she wants to see you for some reason, {*}...	[克爾凱娜]\n再一次，非常謝謝你的幫忙。\n這裡的事結束之後，請去拜見我們的女王赫爾。\n{*}，我想她因為某些原因想見你……
+say	[Kirkena]\nOnce again, thank\nyou so much for your\nhelp. Once you finish here,\nplease visit our queen, Lady Hell. I believe she wants to see you for some reason...	[克爾凱娜]\n再一次，非常謝謝你的幫忙。\n這裡的事結束之後，請去拜見我們的女王赫爾。\n我想她因為某些原因想見你……
+say	I'm so relieved that\nmy expectations about\nyou weren't wrong.	我對你的期待果然沒有錯，真是讓我鬆了一口氣。
+say	[Kirkena]\nYou've done well.\nWithout her memories of her\nprevious life, Serin can remain\nhere in Niflheim peacefully.	[克爾凱娜]\n你做得很好。\n失去前世的記憶後，瑟琳就能平靜地待在尼芙菲姆了。
+say	How could you fail when\nthe stakes are so high?\nSerin almost summoned\nthe Dark Lord, but luckily,\nsomebody else stopped\nher in the nick of time.	事關重大，你怎麼會失敗呢？\n瑟琳差點就召喚出黑暗之王了，幸好在千鈞一髮之際，有別人阻止了她。
+say	[Kirkena]\nFortunately, there are many people who are coming to Niflheim as part of the ordeals set before them by the gods. It looks like you just failed that ordeal, and Valkyrie will choose someone else.	[克爾凱娜]\n幸好，有很多人為了眾神給他們的試煉來到尼芙菲姆。\n看來你沒通過那場試煉，巴基力會選擇別人。
+say	[Kirkena]\nIt's over. You failed.\nStill, consider yourself\nlucky. Your soul could have\nbeen bound to Niflheim if it\nweren't for Serin's wish for\nyou to remain free.	[克爾凱娜]\n結束了。你失敗了。\n不過你還算幸運。\n要不是瑟琳希望你保有自由，你的靈魂可能已經被束縛在尼芙菲姆了。
+say	[Kirkena]\nYou really should thank\nher for that. Though, it's\nironic that you failed your\nordeals for her sake...	[克爾凱娜]\n你真的該好好謝謝她。\n不過說來諷刺，你竟然是為了她才沒通過試煉……
+say	Hmpf.\nI don't really\nwant to talk to\nyou anymore.	哼。\n我不太想再跟你說話了。
+say	You've got to hurry\nand stop Serin!	你得快點去阻止瑟琳！
+say	Hm? Still exploring\nNiflheim? Although you're\nstrong enough to survive,\nI still think you're risking\nyour life by remaining here\nwhen you don't have to.	嗯？還在探索尼芙菲姆嗎？\n雖然你強到能活下來，但我還是覺得，明明沒必要卻待在這裡，是在拿自己的命冒險。
+say	[Kirkena]\nW-what's this?\nWhy is it that\nyou have one of\nmy lost spell books?	[克爾凱娜]\n這、這是什麼？\n你怎麼會有我遺失的咒文書？
+menu	From a cursed soul...	從一個被詛咒的靈魂那裡……
+say	[Kirkena]\nOh. That bastard must have\nstolen my spell books and got cursed when he cast the spells without my permission. Still, it's a relief to have my spells back.	[克爾凱娜]\n喔，一定是那個混帳偷了我的咒文書，沒經過我允許就施展了咒語，結果被詛咒了。\n不過，能拿回我的咒文書真是鬆了一口氣。
+say	[Kirkena]\nSo mortal...\nYou must be here for\nsome reason. Speak\nyour mind.	[克爾凱娜]\n那麼，凡人……\n你來這裡一定有什麼原因。\n有話就說吧。
+menu	Send me back to my world.	送我回我的世界。
+menu	There's a lost child here that I want to help...	這裡有個迷路的孩子，我想幫她……
+say	[Kirkena]\nUnderstood.\nLet me send\nyou back to the\nrealm of the living\nwhere you belong...	[克爾凱娜]\n明白了。\n讓我把你送回你所屬的生者國度吧……
+say	[Kirkena]\nThere's a living child?\nHere in Niflheim? That's\nmost peculiar. Well, let me\ngive you this. It will send\na living human back to one\nof the towns in your realm.	[克爾凱娜]\n有個活著的孩子？\n在尼芙菲姆這裡？\n這可真奇怪。\n好吧，這個給你。\n它能把活人送回你們世界的某個城鎮。
+say	[Kirkena]\nA mortal? What are you doing\nhere? I'm not sure how more\nof you are able to get here,\nor your reasons for coming,\nbut this place is dangerous\nfor the living.	[克爾凱娜]\n凡人？你在這裡做什麼？\n我不知道為什麼越來越多你們這種人能來到這裡，也不知道你們來的原因，但這裡對活人來說很危險。
+say	[Kirkena]\nI'm sending you back\nto the realm of the living.\nIf you can help it, you should\nprobably avoid coming back\nto Niflheim...	[克爾凱娜]\n我這就把你送回生者的國度。\n可以的話，你最好別再來尼芙菲姆了……
+say	[Kirkena]\nYou lost the wing?\nHere, let me give you\nmy last one. Now, hurry\nup and save that lost child!	[克爾凱娜]\n你把烏鴉翅膀弄丟了？\n來，我把最後一個給你。\n快去救那個迷路的孩子吧！
+say	[Kirkena]\nI just gave you\nthat wing, right?\nHurry and save that\npoor child stuck in\nNiflheim!	[克爾凱娜]\n我剛剛才給你烏鴉翅膀，對吧？\n快去救那個被困在尼芙菲姆的可憐孩子！
+say	[Kirkena]\nHmm...\nIf you don't have\nanything important to\naccomplish in Niflheim,\nyou should probably return\nto the realm of the living...	[克爾凱娜]\n嗯……\n如果你在尼芙菲姆沒什麼重要的事要做，最好還是回到生者的國度吧……
+say	[Kirkena]\nSo did you already\nuse the wing to save\nthat poor, lost child?	[克爾凱娜]\n那麼，你已經用烏鴉翅膀救了那個可憐的迷路孩子嗎？
+say	[Kirkena]\nWhat...?!\nIt didn't work?\nThat's impossible!\nWait, give me a moment to\nthink. What could be wrong?	[克爾凱娜]\n什麼……？！\n沒有用？\n不可能！\n等等，讓我想一下。\n到底是哪裡出了問題？
+say	[Kirkena]\nAlright.\nNow I understand\nwhy the wing didn't\nwork for that poor girl...	[克爾凱娜]\n好了。\n我現在明白烏鴉翅膀為什麼對那個可憐的女孩沒用了……
+say	[Kirkena]\nShe's so young that\nshe doesn't even know\nthat she's dead. It's tragic,\nbut there's no way for her\nto get out of here...	[克爾凱娜]\n她年紀太小，連自己已經死了都不知道。\n雖然很悲哀，但她沒有辦法離開這裡……
+say	[Kirkena]\nWhen people don't fully\nknow the situation that\nthey're in, they become more\nwilling to take their chances.	[克爾凱娜]\n人在不完全清楚自己處境的時候，反而會比較願意碰碰運氣。
+say	[Kirkena]\nWhen you need to meet\nme from now on, go ahead\nand take the ^FF0000secret passage\nthrough the right side of the\nportrait on the second floor^000000\nof this castle, {*}.	[克爾凱娜]\n{*}，以後你要找我的話，就走這座城堡^FF0000二樓畫像右邊的密道^000000吧。
+say	[Kirkena]\nIf you use that piano\nto find me, I'll probably\nmistake you for one of the\nhumans that need guidance\nout of Niflheim. So don't\nforget to use that passage.	[克爾凱娜]\n如果你是用那架鋼琴來找我，我大概會把你誤認成需要指引離開尼芙菲姆的人類。\n所以別忘了要走那條密道。
+say	[Kirkena]\nDid you need my help?\nI know that I'm one of the few in Niflheim that are sympathetic with mortals, I've got a problem of my own that I need to deal with...	[克爾凱娜]\n你需要我幫忙嗎？\n我知道我是尼芙菲姆少數同情凡人的人之一，不過我自己也有個問題得處理……
+menu	Never mind, sorry!	算了，抱歉！
+menu	What happened...?	發生什麼事了……？
+say	[Kirkena]\n...\nHrrmmmpf...	[克爾凱娜]\n……\n哼嗯嗯……
+say	[Kirkena]\nRecently, I've found that\ntwo of my spell books are\nmissing. They contain some\npretty potent spells that\ncould cause disaster in\nincompetent hands...	[克爾凱娜]\n最近我發現我有兩本咒文書不見了。\n裡面有一些相當強大的咒語，要是落入無能的人手中，可能會釀成災難……
+say	[Kirkena]\nI'm pretty sure they\nwere stolen, so if you'd\nretrieve them for me from\nthe thief, I'd be truly grateful. Then, I'd have my hands free\nto give the help you came for.	[克爾凱娜]\n我很確定它們是被偷走的，如果你能從小偷那裡幫我拿回來，我會非常感激。\n這樣我才能騰出手來，給你想要的幫助。
+say	[Kirkena]\nOh, and next time you come\nto see me, go ahead and use\nthe passage to the right of the portrait on the second floor\nof the castle.	[克爾凱娜]\n喔，還有，下次來找我的時候，就走城堡二樓畫像右邊的密道吧。
+say	[Kirkena]\n...Hm?\nIs there\nsomething that\nyou need to ask me?	[克爾凱娜]\n……嗯？\n你有什麼事要問我嗎？
+menu	How can I get the symbol?	我要怎麼拿到那個印記？
+say	[Kirkena]\nWhen you need to\nmeet me from now on,\ngo ahead and take passage\nthrough the right side of the\nportrait on the second\nfloor of this castle.	[克爾凱娜]\n以後你要找我的話，就走這座城堡二樓畫像右邊的密道吧。
+say	[Lady Hell]	[赫爾女王]
+say	^8C1717You wish to have\nan audience with the\nQueen of the Dead without\ninvitation? Insolent mortal!\nGo back to where you belong!^000000	^8C1717沒有受邀，就想謁見亡者女王？\n無禮的凡人！\n回到你該待的地方去！^000000
+say	^8C1717I have been told\nby Ganglati that you\nare the mortal that has\nguided Mother's soul to me.^000000	^8C1717我聽岡格拉提說了，你就是那個把母親的靈魂帶到我面前的凡人。^000000
+say	[Lady Hell]\n^8C1717Do not fear me,\nhero of Midgard.\nYou have won the favor\nof the Queen of the Dead\nand may ask me of any\nreward if I deem it fair.^000000	[赫爾女王]\n^8C1717不必怕我，米德加爾特的英雄。\n你已經贏得亡者女王的賞識，只要我認為合理，你可以向我要求任何獎賞。^000000
+menu	The Symbol of the Nine Realms...	九重世界的權威……
+say	[Lady Hell]\n^8C1717The true Symbol of the\nNine Realms cannot be freely\ngiven or lent. However, I sense\nyour purpose and will give you\na symbol imbued with enough\npower to be used only once.^000000	[赫爾女王]\n^8C1717真正的九重世界的權威，不能隨意給予或出借。\n不過，我明白你的目的，我會給你一個蘊含足夠力量、只能使用一次的印記。^000000
+say	[Lady Hell]\n^8C1717With the symbol I give you,\nyou can command the dead to\ncarry out your will without\nquestion. However, keep in\nmind that after one use,\nits power will be consumed.^000000	[赫爾女王]\n^8C1717只要有我給你的印記，你就能命令亡者毫無疑問地執行你的意志。\n不過記住，用過一次之後，它的力量就會耗盡。^000000
+say	[Lady Hell]\n^8C1717I have also decided\nto reward you with one\nmore special permission.\nYou may now freely draw\nwater from the fountain\nin my mansion, brave hero.^000000	[赫爾女王]\n^8C1717我還決定再賜予你一項特別的許可。\n從今以後，你可以自由汲取我宅邸裡噴泉的水，勇敢的英雄。^000000
+say	^3355FFYou received the\nSymbol of the Nine Realms.^000000	^3355FF你得到了九重世界的權威。^000000
+say	^8C1717Greetings, mortal.\nMake sure that you\nuse the power of the\nsymbol wisely. You will\nbe responsible for the\nconsequences...^000000	^8C1717你好，凡人。\n務必要明智地使用那個印記的力量。\n你必須為後果負起責任……^000000
+say	^8C1717Ah.\nYou are the\nmortal called\n{*}, are you not?\nYes, you are known to me.^000000	^8C1717啊。\n你就是那個叫做{*}的凡人，對吧？\n沒錯，我知道你。^000000
+say	[Lady Hell]\n^8C1717I've wanted to see you\nas I've sensed that you\ncarry something which feels\nvery familiar to me. Do you\nhave something extraordinarily\nspecial in your possession?^000000	[赫爾女王]\n^8C1717我一直想見你，因為我感覺到你身上帶著某樣讓我覺得非常熟悉的東西。\n你身上是不是有什麼非常特別的東西？^000000
+menu	The Sign	標示
+menu	Sobbing Starlight	星淚石
+say	[Lady Hell]\n^8C1717The Sign...?\nHmm, no, that's not\nwhat I sensed. It's actually\nsomething quite different...^000000	[赫爾女王]\n^8C1717標示……？\n嗯，不，我感覺到的不是那個。\n而是某種完全不同的東西……^000000
+say	[Lady Hell]\n^8C1717Yes, that's it!\nI never expected a mortal\nto have such an interesting\nartifact in {*} possession.^000000	[赫爾女王]\n^8C1717沒錯，就是它！\n我從沒想過，一個凡人竟然會把這麼有趣的神器帶在{*}身上。^000000
+say	[Lady Hell]\n^8C1717As queen of Niflheim,\nI command you to lend the\nSobbing Starlight to me! Fear\nnot, I shall quickly return it. For a mortal, it must have\ntaken great pains to obtain this...^000000	[赫爾女王]\n^8C1717以尼芙菲姆女王的身分，我命令你把星淚石借給我！\n別怕，我很快就會還你。\n對凡人來說，要得到這東西一定吃了不少苦頭吧……^000000
+menu	Please take it...	請拿去吧……
+menu	N-no! Don't take it!	不、不行！別拿走！
+say	[Lady Hell]\n^8C1717Thank you mortal.\nNow, I shall show\nyou something truly\ninteresting...^000000	[赫爾女王]\n^8C1717謝謝你，凡人。\n現在，我就讓你看看真正有趣的東西……^000000
+say	[Lady Hell]\n^8C1717Ha ha ha!\nYou amuse me,\nmortal! To think,\nyou even have courage\nto refuse the queen of\nNiflheim! Ha ha ha!^000000	[赫爾女王]\n^8C1717哈哈哈！\n你真有趣，凡人！\n沒想到你竟然有膽拒絕尼芙菲姆的女王！哈哈哈！^000000
+say	[Lady Hell]\n^8C1717Mercy is not a quality\nthat I am known for, but\nsince you are my favored\nmortal, I shall not kill you.\nStill, it would be unwise\nto displease me~^000000	[赫爾女王]\n^8C1717我向來不以仁慈出名，不過既然你是我欣賞的凡人，我就不殺你。\n但是，惹我不高興可不是明智之舉～^000000
+say	^8C1717As queen of this realm,\nI am unaccustomed to labor.\nBut give me a moment to finish\nmy work on this priceless\nartifact, mortal.^000000	^8C1717身為這個國度的女王，我不習慣親自動手。\n不過給我一點時間，讓我處理完這件無價的神器，凡人。^000000
+say	[Lady Hell]\n^8C1717It is done.\nThis is the true\nform of the object\nyou humans call the\nSobbing Starlight.^000000	[赫爾女王]\n^8C1717完成了。\n這就是你們人類稱為星淚石的東西真正的樣貌。^000000
+say	[Lady Hell]\n^8C1717Although you may also know\nthis object as God's Tear Drop, keep in mind that history, as you humans know it, may actually be different than the truth.^000000	[赫爾女王]\n^8C1717雖然你們也稱這東西為「神之淚」，但記住，你們人類所知道的歷史，或許跟真相並不一樣。^000000
+say	[Lady Hell]\n^8C1717In other words, there\nare some older tales about\nthe gods and their enemies that\nmay have been confused and twisted as they were handed down from generation to generation.^000000	[赫爾女王]\n^8C1717換句話說，關於眾神和他們的敵人，有一些更古老的傳說，在一代傳一代的過程中，可能已經被混淆、扭曲了。^000000
+say	[Lady Hell]\n^8C1717That is all I can tell\nyou for now, mortal. It will\nbe your job to discover the\ntruth of the legends...^000000	[赫爾女王]\n^8C1717我現在能告訴你的就只有這些了，凡人。\n找出傳說背後的真相，就是你的工作了……^000000
+say	^8C1717Greetings, mortal.\nIs the realm of the living\nthat boring and tedious?\nHa ha ha! Well, there shall\nalways be a place for you\nhere in Niflheim.^000000	^8C1717你好，凡人。\n生者的國度就那麼無聊乏味嗎？\n哈哈哈！好吧，尼芙菲姆永遠都有你的容身之處。^000000
+say	[????]\nLeave me be,\nruffian! I'm disinclined\ntowards conversation\nat the moment.	[？？？？]\n別煩我，粗魯的傢伙！\n我現在不想跟人說話。
+say	[????]\nDon't go judging\npeople based on just\nhow they look. Try to look\ninside and find the truth\nwithin their hearts.	[？？？？]\n別光憑外表就評斷一個人。\n試著看進他們的內心，找出藏在心裡的真相。
+say	[Gen]\nYou lookin' for\nsomething? Crayu\nmust have sent you.\nAlright then, let's get\nstraight to the point.	[根]\n你在找什麼嗎？\n一定是克雷佑叫你來的吧。\n好吧，那我們就直接切入正題。
+say	[Gen]\nSo, why is it that you\nwanna become one\nof Valkyrie's chosen?	[根]\n那麼，你為什麼想成為巴基力選中的人？
+menu	To prove my courage	為了證明我的勇氣
+menu	For honor	為了榮譽
+menu	To help people	為了幫助別人
+say	[Gen]\nAlright...\nNow, did Crayu\ntell you why I'm here?	[根]\n好吧……\n那克雷佑有跟你說我為什麼在這裡嗎？
+say	[Gen]\nGood, then you\nalready know what\nyou need to do. Now go\nsee the witch of Niflheim.	[根]\n很好，那你已經知道該做什麼了。\n現在去見尼芙菲姆的魔女吧。
+say	[Gen]\nAnd, off the record,\nI think you should be\nreally careful if you find\nyourself dealing with Serin...	[根]\n還有，私下跟你說，如果你跟瑟琳打交道，我覺得你要特別小心……
+say	[Gen]\nYou know, I was an\nadventurer myself. In fact,\nI even came here to Niflheim\nfor the ordeals set by the gods. However, I failed and ended up being bound to this realm...	[根]\n你知道嗎，我以前也是個冒險家。\n其實我也曾經為了眾神的試煉來到尼芙菲姆。\n可是我失敗了，結果就被束縛在這個國度……
+say	[Gen]\nI just wanted to warn you.\nBe careful and don't justify\nyour greed for any sort of reward using the excuse that you're just gonna prove your courage.\nThat's what I did...	[根]\n我只是想提醒你。\n小心點，別拿「只是要證明勇氣」當藉口，來合理化你對任何獎賞的貪念。\n我當初就是那樣……
+say	[Gen]\nAnyway, I've already talked\ntoo much. First, go and see\nthe witch and ask her to\nhelp you out, okay?	[根]\n總之，我已經說太多了。\n先去見魔女，請她幫你吧，好嗎？
+say	[Gen]\nOne last thing. Off the\nrecord, I think you should\nbe really careful if you find\nyourself dealing with Serin.\nShe seems nice enough, but\nsomething's weird about her.	[根]\n最後一件事。\n私下跟你說，如果你跟瑟琳打交道，我覺得你要特別小心。\n她看起來人很好，但總覺得她有些古怪。
+say	[Gen]\nShe's awfully persuasive,\nand the fact that she used\nto be a great wizard when she\nwas alive bothers me. She's a lot different than the rest of the guys stuck in Niflheim...	[根]\n她非常會說服人，而且她生前是個偉大的巫師，這點讓我很在意。\n她跟其他被困在尼芙菲姆的傢伙很不一樣……
+say	[Gen]\nAre you here\nto prove your\ncourage to the gods?	[根]\n你是來向眾神證明你的勇氣的嗎？
+say	[Gen]\nHuh... I hear you're\nlooking for something\npretty important. It's going\nto be a dangerous search.	[根]\n嗯……聽說你在找某樣非常重要的東西。\n這會是一趟危險的搜尋。
+say	[Gen]\nThey are plenty of\nother parties that are\ninterested in the thing\nwhich you're seeking...	[根]\n還有很多其他勢力也對你在找的東西有興趣……
+say	[Gen]\nYou must be a very\nresourceful mortal.\nNot even Lady Hell, with\nall her power, could find\nthe soul of her mother\nfor a long time.	[根]\n你一定是個很有辦法的凡人。\n就連擁有強大力量的赫爾女王，都找了她母親的靈魂好長一段時間也找不到。
+say	[Gen]\nThere's no need\nfor me to hide my\ntrue identity any longer.\nMy real name is Ganglati,\nservant of Lady Hell, the\nruler of Niflheim.	[根]\n我已經沒必要再隱瞞真實身分了。\n我的本名是岡格拉提，是尼芙菲姆的統治者赫爾女王的僕人。
+say	[Gen]\nHer highness would\nhave words with you.\nShall I send you to her\nmansion, Eljudnir,\nright now?	[根]\n女王陛下有話要跟你說。\n要我現在就送你去她的宅邸埃琉德尼爾嗎？
+say	[Gen]\nRemember to be\ncareful and especially\npolite when you speak to\nLady Hell. Otherwise, the\nconsequences will be severe...	[根]\n記住，跟赫爾女王說話的時候要小心，尤其要有禮貌。\n否則後果會很嚴重……
+say	[Gen]\nI understand.\nMeeting with a deity is\nno small matter. However,\nI advise you to make haste\nas her highness is eager\nto see you soon.	[根]\n我明白。\n跟神祇見面可不是小事。\n不過，我建議你動作快一點，因為女王陛下急著想早點見到你。
+say	[Gen]\nYou must be most favored\nto receive the Symbol of the\nNine Realms. Of course, it\ncan be used only once, but\nit is still a great honor.	[根]\n能得到九重世界的權威，你一定很受賞識。\n當然，它只能用一次，但這仍然是莫大的榮耀。
+say	[Gen]\nOnce again, I ask that\nyou be on guard against\nSerin. She may already be\naware of what you plan to\ndo with this symbol...	[根]\n我再次提醒你，要提防瑟琳。\n她可能已經知道你打算拿這個印記做什麼了……
+say	[Gen]\nYou must hurry and\nstop the summoning\nbefore your world in\ncast into immense peril!	[根]\n你得快點阻止召喚，免得你們的世界陷入極大的危險！
+say	[Gen]\nAlthough Lady Hell\nis being rather blase\nabout this matter, I beseech\nyou to do what you can for\nthe realm of the living!	[根]\n雖然赫爾女王對這件事相當漠不關心，但我懇求你，為了生者的國度盡你所能！
+say	[Gen]\nI should have\nknown you couldn't\nstop her. Still, I had\na little hope that you'd\nbe able to do it.	[根]\n我早該知道你阻止不了她。\n不過，我還是抱著一點希望，以為你辦得到。
+say	[Gen]\nPerhaps I expected\nfar too much of you.\nGoodbye for now, mortal.	[根]\n也許是我對你期望太高了。\n再見了，凡人。
+say	[Gen]\nYou've done a great\njob of stopping Serin.\nExcellent! Such great\nservice on behalf of\nthe realm of the living!	[根]\n你成功阻止了瑟琳，做得太好了。\n太棒了！你為生者的國度立了大功！
+say	[Gen]\nI'm pleased to inform\nyou that you've been\ninvited to Lady Hell's\nmansion once again.\nAre you ready to go?	[根]\n很高興通知你，你再次受邀前往赫爾女王的宅邸。\n你準備好出發了嗎？
+say	[Gen]\nI see.\nWell then, come\nback to me when you\nfeel fully prepared.	[根]\n我明白了。\n那等你完全準備好之後，再回來找我吧。
+say	[Gen]\nGood, good.\nDon't forget to\nspeak to her highness\nwith the utmost respect!	[根]\n很好，很好。\n別忘了，跟女王陛下說話時要畢恭畢敬！
+say	[Laichin]	[萊秦]
+say	What? I look familiar to you?\nEh, you know what they say.\nEveryone has a lookalike in the\nworld somewhere. Am I right\nor am I right?	什麼？你覺得我很眼熟？\n欸，俗話說得好，世界上總有個人跟你長得很像。\n我說得對不對啊？
+say	Niflheim ain't such a bad\nplace to live. Sure, Asgard's\nall pretty and stuff, but there's too many rules. In this place, you\ncan enjoy a lot more freedom. After you get used to all the stink.	尼芙菲姆其實沒那麼糟啦。\n當然，阿斯嘉特漂漂亮亮的，可是規矩太多了。\n在這裡自由多了，只要你習慣這股臭味。
+say	[Laichin]\nDid I say 'stink?'\nI meant... 'fragrance.'\nAlright, so the gods expelled\nme, but I really oughtta thank\n'em for sending me here!	[萊秦]\n我剛剛說「臭味」？\n我是說……「香味」啦。\n好啦，眾神是把我趕出來了，可是我真該謝謝他們把我送來這裡！
+say	[Laichin]\nWhat's that look for...?\nWhat, you can't believe\nthat someone like me used\nto live in Valhalla? Me neither! They really made a mistake when they put me up to live in Asgard!	[萊秦]\n你那是什麼表情……？\n怎樣，不相信像我這種人以前住過英靈殿？\n我也不信啊！他們讓我住在阿斯嘉特，根本就是搞錯了！
+say	Angrboda...?\nYeah, yeah!\nI remember hearing something\nabout her when I usedta hang\nwith the gods up in Asgard.	安格爾柏達……？\n對對對！\n我以前在阿斯嘉特跟眾神混在一起的時候，有聽過她的事。
+say	[Laichin]\nYeah, those guys were pretty\ngangster about it. I mean, they took her soul, broke it in four pieces and stashed them in the deepest hole in Midgard!	[萊秦]\n對啊，那些傢伙做得可狠了。\n我是說，他們把她的靈魂拿走，打成 4 塊，藏在米德加爾特最深的洞裡！
+say	[Laichin]\nSure, she was a giant, but\nthey were pretty scared of her.\nAll her children ended up to be legendary monsters! Well, I'm\nnot sure if Lady Hell counts.	[萊秦]\n是啦，她是個巨人，可是他們很怕她。\n她的孩子全都成了傳說中的怪物！\n嗯，不知道赫爾女王算不算就是了。
+say	[Laichin]\nThat's pretty harsh.\nI mean, even if you die,\nyour soul has no place to\nrest. Angrboda's soul is\nall cut up and stuff!	[萊秦]\n真的很殘忍耶。\n我是說，就算死了，靈魂也沒地方安息。\n安格爾柏達的靈魂被切得一塊一塊的！
+menu	So where are the soul pieces again?	所以靈魂碎片在哪裡來著？
+say	[Laichin]\nWhat...? I just said,\nthe deepest underground\nplace in Midgard.\nIt's a dangerous joint\nprotected by gangs\nof monsters.	[萊秦]\n什麼……？我剛剛說了啊，在米德加爾特地底最深的地方。\n那是個危險的地方，有成群的魔物守著。
+say	[Laichin]\nWait, you tellin' me\nthat you're gonna find\nall of Angrboda's soul?!\nYou're crazy! If they end up\nmissing, the gods'll know I was\nthe one who tipped you off!	[萊秦]\n等等，你是說你要去把安格爾柏達的靈魂全部找出來？！\n你瘋了嗎！要是靈魂碎片不見了，眾神就會知道是我給你通風報信的！
+say	[Laichin]\nIf I was gonna risk my soul,\nI'd wanna enjoy the rest of my\nafterlife as my much as I could\nbefore the gods offed me. Man,\nI'd need at least 40,000 Zeny to even have a decent time...	[萊秦]\n要是我得賭上自己的靈魂，那在眾神把我做掉之前，我可要盡情享受剩下的死後生活。\n唉，至少也要 40,000 Zeny 才能好好享受一下吧……
+menu	Pay Laichin 40,000 Zeny	付給萊秦 40,000 Zeny
+menu	Don't pay Laichin.	不付錢給萊秦。
+say	[Laichin]\nHey...\nThis is sooo\nnot enough money\nfor me to enjoy myself\nif my soul ends up getting\nbusted by the gods.	[萊秦]\n喂……\n這點錢根本不夠啊，要是我的靈魂被眾神抓去，我哪能好好享受。
+say	[Laichin]\nNow we're talkin'!\nYou're a true hero!\nRight, you gotta go to the\nlowest part of Glast Heim to\nfind Angrboda's soul pieces.	[萊秦]\n這才像話嘛！\n你真是個英雄！\n好，你要去克雷斯特漢姆的最底層，才能找到安格爾柏達的靈魂碎片。
+say	[Laichin]\nCheck out the\nbig 1 o' clock,\nbig 5 o' clock,\nbig 7 o' clock and\nthe small 6 o' clock.	[萊秦]\n去看看大的 1 點鐘方向、\n大的 5 點鐘方向、\n大的 7 點鐘方向，\n還有小的 6 點鐘方向。
+say	[Laichin]\nCheck out the\nbig 4 o' clock,\nbig 10 o' clock,\nsmall 6 o' clock and the\nvery small 11 o' clock.	[萊秦]\n去看看大的 4 點鐘方向、\n大的 10 點鐘方向、\n小的 6 點鐘方向，\n還有非常小的 11 點鐘方向。
+say	[Laichin]\nCheck out the\nbig 5 o' clock,\nsmall 11 o' clock,\nsmall 6 o' clock and the\nvery small 11 o' clock.	[萊秦]\n去看看大的 5 點鐘方向、\n小的 11 點鐘方向、\n小的 6 點鐘方向，\n還有非常小的 11 點鐘方向。
+say	[Laichin]\nCheck out the\nbig 4 o' clock,\nbig 5 o' clock,\nbig 10 o' clock and\nthe small 11 o' clock.	[萊秦]\n去看看大的 4 點鐘方向、\n大的 5 點鐘方向、\n大的 10 點鐘方向，\n還有小的 11 點鐘方向。
+say	[Laichin]\nHeh heh!	[萊秦]\n嘿嘿！
+say	[Laichin]\nHer soul pieces are really\nwell hidden, so you gotta look around, even if you know the general location. And don't\ntell anyone else about these locations or there'll be trouble.	[萊秦]\n她的靈魂碎片藏得很隱密，就算你知道大概的位置，還是得四處找找。\n還有，別把這些地點告訴別人，不然會出事的。
+menu	I promise.	我保證。
+menu	What do you mean by big and small?	你說的大和小是什麼意思？
+say	[Laichin]\nAlright, kid.\nHave fun!	[萊秦]\n好啦，小鬼。\n玩得開心點！
+say	[Laichin]\nWhat do I mean by\nbig and small? Hey man,\nthe answer to that is worth\nat least... 20,000 Zeny.\nIf you wanna know,\ncough up the cash!	[萊秦]\n大和小是什麼意思？\n嘿，老兄，這個答案至少值……20,000 Zeny。\n想知道的話，就把錢掏出來吧！
+menu	Don't pay him.	不付錢給他。
+menu	Pay him.	付錢給他。
+say	[Laichin]\nFine, fine.\nJust don't come\ncrawling back when\nyou can't figure out\nwhere the soul pieces are!	[萊秦]\n好啦好啦。\n等你找不到靈魂碎片在哪裡，可別哭著爬回來找我！
+say	[Laichin]\nHehehehe~	[萊秦]\n嘿嘿嘿嘿～
+say	[Laichin]\nWhat is this?\nYou tryin to welch\nme or somethin'?	[萊秦]\n這是什麼？\n你想賴帳還是怎樣？
+say	[Laichin]\nAlright, listen up.\nBig, small and very small\nmean the distances from the\ncenter of the map. So for big,\nI mean look near the border of\nthe map. Easy, huh?	[萊秦]\n好，聽好了。\n大、小和非常小，指的是離地圖中心的距離。\n所以說大，就是要在地圖邊緣附近找。\n很簡單吧？
+say	[Laichin]\nWhen I say small, you\ngotta look in areas closer\nthan the borders of the map.\nFor very small, you gotta\nlook near the center. Got it?	[萊秦]\n說小的時候，就要在比地圖邊緣更靠內的地方找。\n非常小的話，就要在中心附近找。\n懂了吧？
+say	[Laichin]\nEh heh\nheh heh heh!	[萊秦]\n欸嘿\n嘿嘿嘿！
+say	[Laichin]\nHuh...?\nOkay pal.	[萊秦]\n嗯……？\n好吧，老兄。
+say	Oh yeah, about those\ndirections I gave you\nlast time? They work, but\nyou gotta know what I mean\nby 'big' or 'small' whatever\no' clock means. That's right... 	對了，上次我給你的那些方向？\n是有用啦，可是你得知道我說的「大」、「小」幾點鐘方向是什麼意思才行。\n沒錯……
+say	[Laichin]\nMatter of fact, I'll\ntell you all about it.\nRight after you pay me,\noh, I don't know, ^FF000020,000 zeny^000000.	[萊秦]\n說真的，我可以全部告訴你。\n只要你先付我，嗯，我想想，^FF000020,000 Zeny^000000。
+say	[Laichin]\nBwahahaha!	[萊秦]\n哇哈哈哈！
+say	[Laichin]\nWhatever, dude!\nFreakin' cheapskate...	[萊秦]\n隨便你啦，老兄！\n死小氣鬼……
+say	Oh yeah. Uh, I forgot to tell\nyou that Angrboda's soul pieces are sealed with the power of the gods. You can't just smash them open.	對了，呃，我忘了告訴你，安格爾柏達的靈魂碎片被眾神的力量封印著。\n你可沒辦法隨便就把它們敲開。
+say	[Laichin]\n...Or maybe you could.\nAnyway, it'll be better\nif you had a weapon that\nwas solid, heavy and powerful.	[萊秦]\n……也說不定可以啦。\n總之，最好帶一把又堅固、又重、又強力的武器。
+say	[Laichin]\nBut yeah, think about\nwhat it means to break\na godly seal. Remember there's\n^FF0000some kinda rule^000000 that the gods imposed which you gotta follow\nto release Angrboda's soul.	[萊秦]\n不過啊，你要好好想想打破神的封印代表什麼。\n記住，眾神定下了^FF0000某種規則^000000，你得遵守它才能釋放安格爾柏達的靈魂。
+say	[Laichin]\nAh, right. If you wanna\ntry different weapons for\nbreaking those seals, make\nsure you got 'em in your\ninventory and that they're\nnot equipped, alright?	[萊秦]\n啊，對了。\n如果你想試試用不同的武器打破封印，記得把它們放在物品欄裡，而且不要裝備著，好嗎？
+menu	Thanks~!	謝啦～！
+menu	Where am I supposed to go again?	我剛剛是要去哪裡來著？
+say	[Laichin]\nOh no...\nThank you for all\nof this zeny! Money\nmight not be able to\nbuy happiness, but it\nsure comes real close!	[萊秦]\n喔不……\n謝謝你給我這麼多 Zeny！\n錢也許買不到幸福，但可是很接近了！
+say	[Laichin]\nHey... You gotta\ngo to the lowest part\nof Glast Heim to find all\nof Angrboda's soul pieces.\nOnce you get there...	[萊秦]\n嘿……你要去克雷斯特漢姆的最底層，才能找到安格爾柏達的所有靈魂碎片。\n到了那裡之後……
+say	Check out the\nbig 1 o' clock,\nbig 5 o' clock,\nbig 7 o' clock and\nthe small 6 o' clock.	去看看大的 1 點鐘方向、\n大的 5 點鐘方向、\n大的 7 點鐘方向，\n還有小的 6 點鐘方向。
+say	Check out the\nbig 4 o' clock,\nbig 10 o' clock,\nsmall 6 o' clock and the\nvery small 11 o' clock.	去看看大的 4 點鐘方向、\n大的 10 點鐘方向、\n小的 6 點鐘方向，\n還有非常小的 11 點鐘方向。
+say	Check out the\nbig 5 o' clock,\nsmall 11 o' clock,\nsmall 6 o' clock and the\nvery small 11 o' clock.	去看看大的 5 點鐘方向、\n小的 11 點鐘方向、\n小的 6 點鐘方向，\n還有非常小的 11 點鐘方向。
+say	Check out the\nbig 4 o' clock,\nbig 5 o' clock,\nbig 10 o' clock and\nthe small 11 o' clock.	去看看大的 4 點鐘方向、\n大的 5 點鐘方向、\n大的 10 點鐘方向，\n還有小的 11 點鐘方向。
+say	And break those seals\nin that order, okay?	然後照那個順序打破封印，好嗎？
+say	[Laichin]\nBig, small and very small\nmean the distances from the\ncenter of the map. So for big,\nI mean look near the border of\nthe map. Easy, huh?	[萊秦]\n大、小和非常小，指的是離地圖中心的距離。\n所以說大，就是要在地圖邊緣附近找。\n很簡單吧？
+say	Dude, Niflheim rocks.\nIt's like, a million times\nbetter than that boring\nold Asgard. Hell yeah!	老兄，尼芙菲姆超讚的。\n比那個無聊的老阿斯嘉特好上一百萬倍。\n讚啦！
+say	[Laichin]\nEh, I don't even wanna\nknow if you manage to\nfind all of Angrboda's soul\npieces, but if you do, don't\ngo bringin' close to me. If the\ngods find out you have 'em... 	[萊秦]\n欸，你有沒有找齊安格爾柏達的靈魂碎片，我根本不想知道，不過要是找齊了，別拿到我附近來。\n要是眾神發現你身上有那些東西……
+say	[Laichin]\nBut for the sake of\nargument, let's say you\ndo happen to get them all.\nIn that case, you oughta get\nAngrboda's soul to the Queen\nof Hell right away, alright?	[萊秦]\n不過，假設你真的全部找齊了。\n那樣的話，你應該馬上把安格爾柏達的靈魂交給赫爾女王，好嗎？
+say	[Laichin]\nOoh.. But not just any\nyahoo can waltz up to her.\nThe best thing would be to\ngive it to one of her really\ntrusted retainers, I guess.\nNow, who was he again?	[萊秦]\n喔……不過可不是隨便什麼阿貓阿狗都能走到她面前的。\n我想，最好的辦法就是交給她非常信任的家臣之一。\n那傢伙叫什麼來著？
+say	[Laichin]\nI know he's always in\ndisguise as some sorta\nreally ^666666despressing guy^000000\nand I can't remember his\nname for the life of me, but\nhe's around here somewhere...	[萊秦]\n我知道他總是偽裝成一個看起來^666666很憂鬱的傢伙^000000，我怎麼樣都想不起他的名字，不過他就在這附近某個地方……
+say	Whoa...\n.................\nMy freakin' head hurts.	哇……\n……………………\n我的頭痛死了。
+say	Whoa...\n.................	哇……\n……………………
+say	[Ashe Bruce]\nLeave now, or I will\nremove you by force....	[艾旭．布魯斯]\n馬上離開，不然我就用武力把你趕出去……
+menu	Pick up the 1st book.	拿起第 1 本書。
+menu	Pick up the 2nd book.	拿起第 2 本書。
+menu	Pick up the 3rd book.	拿起第 3 本書。
+menu	Leave immediately.	馬上離開。
+menu	Kleitos	克雷托斯（Kleitos）
+menu	^FFFFFFNictu^000000	^FFFFFF尼克圖（Nictu）^000000
+say	[Ashe Bruce]\nThat was the right\nspell! But nothing\nhappened. Madness!	[艾旭．布魯斯]\n咒語是對的！\n可是什麼事都沒發生。\n太荒唐了！
+say	[Ashe Bruce]\nThat spell...\nYou removed my curse?\nI don't believe it. I'm free!	[艾旭．布魯斯]\n那道咒語……\n你解除了我的詛咒？\n真不敢相信。我自由了！
+say	[Ashe Bruce]\nBut do not underestimate\nmy awesome powers! In fact,\nI command you to take this\nbook and give it to that\nweak, pathetic witch!	[艾旭．布魯斯]\n不過別小看我驚人的力量！\n我命令你，把這本書拿去交給那個軟弱又可悲的魔女！
+say	[Ashe Bruce]\nMuhahahahahaha!\nThat's not the right spell!\nNow, death awaits you!	[艾旭．布魯斯]\n呼哈哈哈哈哈哈！\n咒語錯了！\n現在，等著受死吧！
+say	[Crayu]\nMountain sunset to the west\nWhere the purple dusk falls \nSurrounded by beautiful melody\n^You become the key that ignores its master	[克雷佑]\n西方山頭的夕陽\n紫色暮光落下之處\n被美妙的旋律環繞\n^你成為無視主人的鑰匙
+say	[Crayu]\nMountain sunset to the west\nWhere the purple dusk falls \nSurrounded by beautiful melody\nYou become the key that ignores its master	[克雷佑]\n西方山頭的夕陽\n紫色暮光落下之處\n被美妙的旋律環繞\n你成為無視主人的鑰匙
+say	[Crayu]\nHello adventurer.\nI know this is rather\nabrupt, but what do\nyou think of Serin?	[克雷佑]\n你好，冒險家。\n我知道這有點突然，不過你覺得瑟琳怎麼樣？
+menu	She's good.	她是好人。
+menu	She's evil!	她是壞人！
+menu	She could go either way.	她可好可壞。
+say	[Crayu]\nHm...?\nAnd why do\nyou think so?	[克雷佑]\n嗯……？\n你為什麼這麼認為？
+menu	Just my opinion.	只是我的看法。
+menu	It's the truth!	這是事實！
+say	[Crayu]\nAh, I understand.\nNow, how may I help you?	[克雷佑]\n啊，我明白了。\n那麼，有什麼我能幫你的嗎？
+menu	What exactly is Niflheim?	尼芙菲姆到底是什麼地方？
+menu	How do I become one of the chosen?	要怎麼樣才能成為被選中的人？
+say	[Crayu]\nNiflheim is commonly\nknown as the city of the\ndead, but it's also the\nresting place of warriors\nwho failed to enter Valhalla.	[克雷佑]\n尼芙菲姆一般被稱為亡者之城，但它也是那些沒能進入英靈殿的戰士安息的地方。
+say	[Crayu]\nSome heroes may think\nof Niflheim as the tragic end,\nbut it really all depends on\nyour point of view.	[克雷佑]\n有些英雄可能會覺得尼芙菲姆是悲慘的終點，但這其實全看你從什麼角度來看。
+say	[{*}]\nWhat do I need\nto do to become one\nof the chosen warriors?	[{*}]\n我要怎麼做，才能成為被選中的戰士？
+say	[Crayu]\nFirst and foremost,\nyou must prove your courage.\nIt will be up to you to decide\nhow you will demonstrate your\nbravery. The gods will only\nbe watching and judging.	[克雷佑]\n最重要的是，你必須證明你的勇氣。\n要怎麼展現你的勇敢，由你自己決定。\n眾神只會在一旁看著、評斷。
+say	[Crayu]\nHmm...\nI think it would\nbe a good idea if\nyou talk to someone\nin Niflheim named ^FF0000Gen^000000.	[克雷佑]\n嗯……\n我想你最好去找尼芙菲姆一個叫做^FF0000根^000000的人談談。
+say	Hmm...\nI think it would\nbe a good idea if\nyou talk to someone\nin Niflheim named ^FF0000Gen^000000.	嗯……\n我想你最好去找尼芙菲姆一個叫做^FF0000根^000000的人談談。
+say	[Alakina Ann]\n^333333*Cries*^000000\nWhere am I?\nI... I wanna go home~	[阿拉奇娜．安]\n^333333*哭*^000000\n這裡是哪裡？\n我……我想回家～
+say	[Alakina Ann]\nW-will you help me get\nback home? Please? I miss\nmy mommy and my daddy and\nI don't know how I got here.\n^333333*Sniff*^000000	[阿拉奇娜．安]\n你、你可以幫我回家嗎？\n拜託？我好想我的媽咪和爹地，我不知道我是怎麼來到這裡的。\n^333333*抽泣*^000000
+menu	What can I do?	我能做什麼？
+menu	You can't go back...	你回不去了……
+say	[Alakina Ann]\nI dunno. I-I think a \nsinging man told me to\ngo meet a witch, but it's\ntoo scary to go outside...	[阿拉奇娜．安]\n我不知道。\n我、我記得有個唱歌的叔叔叫我去找一個魔女，可是外面好可怕……
+say	[Alakina Ann]\n^333333*Sniff*^000000\nN-no...\nI wanna go home...	[阿拉奇娜．安]\n^333333*抽泣*^000000\n不、不要……\n我想回家……
+say	[Alakina Ann]\nI... I can use\nthis to go back home?\nThank you! Thank you so much!	[阿拉奇娜．安]\n我……我用這個就可以回家了嗎？\n謝謝你！真的好謝謝你！
+say	[Alakina Ann]\nHow am I gonna\nfind that witch?\nShe's the only one\nwho knows how to\nget me back home...\n^333333*Cries*^000000	[阿拉奇娜．安]\n我要怎麼找到那個魔女？\n只有她知道怎麼讓我回家……\n^333333*哭*^000000
+say	[Alakina Ann]\nY-you lied to me!\nThis wing doesn't do\nanything! I-I'm still here\nin this scary place! ^333333*Cries*^000000	[阿拉奇娜．安]\n你、你騙我！\n這個翅膀根本沒用！\n我、我還在這個好可怕的地方！^333333*哭*^000000
+say	[Alakina Ann]\nYou said that you\ncould help me get home,\nbut you didn't help me\nat all. Y-you lied to me!\nI... I hate you! ^333333*Wah~!*^000000	[阿拉奇娜．安]\n你說你可以幫我回家，可是你根本沒有幫我。\n你、你騙我！\n我……我討厭你！^333333*哇～！*^000000
+say	^3355FFYou hit the seal as hard\nas you can with the weapon in your hand. However, the seal is merely shaken by the force of your blow. Perhaps you need something\nmore powerful to break the seal...^000000	^3355FF你用手上的武器使盡全力敲打封印，但封印只是被你的力道震了一下。\n或許你需要更強力的東西才能打破封印……^000000
+say	^3355FFThe weapon you're holding\nright now doesn't look like it has any chance of breaking this seal. You'll definitely need something\nmore powerful...^000000	^3355FF你現在拿的武器看起來完全沒有機會打破這個封印。\n你一定需要更強力的東西……^000000
+say	^3355FFUpon obtaining the last piece\nof Agrboda's soul, all four soul pieces emitted a strange light, rose to the air and combined into\na single transparent jewel.^000000	^3355FF拿到安格爾柏達靈魂的最後一塊碎片後，4 塊靈魂碎片同時發出奇異的光芒，升到空中，合而為一，變成一顆透明的寶石。^000000
+say	^3355FFThe jewel floated\ndown to your waiting\nhands, and you hear its\nvoice speak directly into\nthe depths of your heart...^000000	^3355FF寶石緩緩飄落到你伸出的手中，你聽見它的聲音直接傳進你的內心深處……^000000
+say	[Agrboda's Soul]\n^333333I'm...\nI'm leaving my soul\nwith you. Please guide\nme to the queen of the dead...^000000	[安格爾柏達之魂]\n^333333我……\n我把我的靈魂託付給你了。\n請帶我去見亡者女王……^000000
+say	^3355FFOnce you strike the seal,\nit cracks open and a flash of mysterious light floods out of it. Inside of the seal, you find a very peculiar object...^000000	^3355FF你一敲下封印，它就裂了開來，一道神祕的光芒從裡面湧出。\n你在封印裡面發現了一樣非常奇特的東西……^000000
+say	^3355FFYou have\nobtained a^6E7B8B\nPiece of Spirit^3355FF.^000000	^3355FF你得到了^6E7B8B靈魂的碎片^3355FF。^000000
+say	^3355FFYou sense a strange,\nmysterious energy emanating from this area. For some reason, this power strikes you with a faint feeling of sadness.^000000	^3355FF你感覺到這附近散發出一股奇特又神祕的能量。\n不知道為什麼，這股力量讓你感到一絲淡淡的悲傷。^000000
+say	^3355FFThe water in this\nfountain looks clean\nenough to drink...^000000	^3355FF這座噴泉的水看起來很乾淨，應該可以喝……^000000
+menu	Drink.	喝。
+menu	Don't Drink.	不喝。
+say	^3355FFThe water in this\nfountain looks clean\nenough to be bottled...^000000	^3355FF這座噴泉的水看起來很乾淨，應該可以裝瓶……^000000
+menu	Bottle the water.	把水裝進瓶子。
+menu	Don't bottle the water.	不裝水。
+say	^3355FFUnfortunately, it\nlooks like you don't\nhave enough inventory\nspace to carry any more items...^000000	^3355FF很可惜，你的物品欄看起來已經沒有空間再放東西了……^000000
+say	^3355FFUnfortunately, it\nlooks like you don't\nhave any Empty Bottles\nto carry any of this water... ^000000	^3355FF很可惜，你身上好像沒有空瓶可以裝水……^000000
+say	^3355FFAs you approach the fountain,\na strange light begins to emit from the Lucifer's Lament in your pocket and from something deep within\nthe fountain's water.^000000	^3355FF你一靠近噴泉，口袋裡的魔王之眼淚和噴泉水底深處的某樣東西就開始發出奇異的光芒。^000000
+menu	Throw Lucifer's Lament into the fountain.	把魔王之眼淚丟進噴泉。
+menu	Ignore the light.	不理會那道光。
+say	^3355FFOnce the Lucifer's Lament\nsplashes into the water, the\nlight reveals a peculiar warp\nin front of the fountain...^000000	^3355FF魔王之眼淚一落入水中，光芒就在噴泉前方照出一道奇特的傳送門……^000000
+say	.......	……
+say	^3355FFThis is the\nGeffen Fountain.^000000	^3355FF這是吉芬噴水池。^000000
+say	^3355FFSome sort of\nstrange force\nis blocking you\nfrom entering.^000000	^3355FF有某種奇怪的力量擋住了你，讓你無法進入。^000000
+say	^FF0000You stumble and drop the your^000000	^FF0000你一個踉蹌，身上的^000000
+say	^FF0000and^000000	^FF0000和^000000
+say	^FF0000pieces on the ground and they vanish! Perhaps you should talk to Lachin.^000000	^FF0000碎片掉到地上就消失了！\n也許你該去找萊秦談談。^000000
+say	^FF0000You see that Engel has forgotten to look at 'The Sign', how you got it back is a mystery too you, but you should remind Engel that he needs to look at it.^000000	^FF0000你發現恩格爾忘了看「標示」。\n你也不知道它是怎麼回到你手上的，不過你應該提醒恩格爾，他需要看一下這個東西。^000000
+say	^FF0000Something is wrong, perhaps you should go talk to Serin again.^000000	^FF0000好像有哪裡不對勁，也許你該再去找瑟琳談談。^000000
+say	^FF0000You see that Metz has forgotten to look at 'The Sign', how you got it back is a mystery too you, but you should remind Metz that he needs to look at it.^000000	^FF0000你發現梅茲忘了看「標示」。\n你也不知道它是怎麼回到你手上的，不過你應該提醒梅茲，他需要看一下這個東西。^000000

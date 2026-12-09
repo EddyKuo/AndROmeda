@@ -1,0 +1,496 @@
+# source: rathena/npc/quests/obb_quest.txt
+# source: rathena/npc/quests/okolnir.txt
+# source: rathena/npc/quests/partyrelay.txt
+say	- Wait a moment! -\n- Currently you're carrying -\n- too many items with you. -\n- Please enlighten your weight -\n- and try again. -	－請稍等！－\n－你身上帶的物品太多了，－\n－請減輕負重後再試一次。－
+say	[Tourist]\n...........	[旅行家]\n…………
+say	[Tourist]\nYou're that meanie...	[旅行家]\n你就是那個壞心眼的人……
+say	[Tourist]\nAren't you...?	[旅行家]\n你不就是……？
+say	[Tourist]\nAlright, alright, but you don't have to be mean.	[旅行家]\n好啦好啦，你也不用那麼兇嘛。
+say	[Tourist]\nI didn't think you were that\nmean. Scram, I ain't in the mood\nto talk to you.	[旅行家]\n沒想到你這麼冷漠。\n走開啦，我現在沒心情跟你說話。
+say	[Tourist]\n..........	[旅行家]\n…………
+menu	So do you have business in Lutie?	你要去薑餅城辦事嗎？
+menu	You don't want to go to Lutie for a tour.	你其實不想去薑餅城觀光吧。
+menu	What made you come over here?	你怎麼會跑來這裡？
+say	[Tourist]\nYes.\nWell, actually...	[旅行家]\n是啊。\n其實呢……
+say	[Tourist]\nI wanted to give my girlfriend\nsome well baked cookies.\nSadly, in my hometown of\nMorocc, we don't have fancy\nfoods like that.	[旅行家]\n我想送女朋友一些烤得香噴噴的餅乾。\n可惜我的故鄉夢羅克沒有那麼高級的食物。
+say	[Tourist]\nI've been asking all these\nmerchants about it, and I was\ntold that I could only get them\nin Lutie...that's my story.	[旅行家]\n我問遍了這裡的商人，\n他們說只有薑餅城買得到……\n事情就是這樣。
+say	[Tourist]\nNow I'm running out of money and\nfood...I can't stay here much longer...	[旅行家]\n現在我錢也快花光了，糧食也快吃完了……\n我在這裡待不了多久了……
+menu	Well, good luck with everything.	那就祝你一切順利。
+say	[Tourist]\nThank god! Thank you so much.\nI knew you would help me~!	[旅行家]\n謝天謝地！真是太感謝你了。\n我就知道你會幫我～！
+say	[Tourist]\nUmm...\nBefore we talk about that help...\nEr, hmmmm...\nWell, you know I'm pretty\nmuch starving to death now...	[旅行家]\n嗯……\n在談幫忙的事之前……\n呃，那個……\n你也知道，我現在快餓死了……
+say	[Tourist]\nCould you please get me some Meat?\nI know I'm asking you too much,\nbut I'm pretty much penniless\nso I don't really have much\nof a choice...	[旅行家]\n可以幫我弄點肉來嗎？\n我知道這要求有點過分，\n可是我身上幾乎一毛錢都沒有，\n實在沒有別的辦法……
+say	[Tourist]\n.........\nHow could you be so cold\nhearted after hearing my story?\n...You're pretty mean!	[旅行家]\n………\n聽完我的遭遇，你怎麼還能這麼冷血？\n……你真的好壞！
+say	[Tourist]\n...Oh really? Hmm...people said I\ncould only get the well baked\ncookie in Lutie.	[旅行家]\n……真的嗎？嗯……\n大家都說香噴噴的薑餅只有薑餅城才有。
+say	[Tourist]\nI was told that I could only find\nthe entrance to Lutie in\nAl De Baran...	[旅行家]\n有人跟我說，\n薑餅城的入口只有在艾爾帕蘭才找得到……
+say	[Tourist]\nSo I came here after searching\nfor Al De Baran...almost\nkilling myself when I passed the desert...*Sob*	[旅行家]\n所以我一路找艾爾帕蘭找到這裡……\n穿越沙漠的時候差點就沒命了……嗚嗚……
+say	[Tourist]\nI see...I can understand that you\ncan't help me. It's alright...\nIt's not like I have the right\nto demand anything of you...\nBut...	[旅行家]\n我明白……我能理解你沒辦法幫我。沒關係……\n我本來就沒資格要求你什麼……\n可是……
+say	[Tourist]\n*Sob*...so... hungry...	[旅行家]\n嗚……好……餓……
+say	[Tourist]\nAh...thanks! Thank you so much!	[旅行家]\n啊……謝謝！真是太謝謝你了！
+say	[Tourist]\nI appreciate that you're\nhelping me out of the\ngoodness of your heart,\nbut...	[旅行家]\n你好心幫我，我真的很感激，\n可是……
+say	[Tourist]\nWhat are you...\nCheap?! You can feed\na starving man more\nthan this...bring me\nmore Meat!	[旅行家]\n你這是……\n也太小氣了吧？！\n要餵飽一個快餓死的人，這點哪夠……\n再多拿點肉來！
+say	[Tourist]\nI appreciate you bringing\nall this for me but...	[旅行家]\n謝謝你幫我帶來這麼多，可是……
+say	[Tourist]\nGeez, you want I should\nchoke myself to death?\nI can't eat all of this!\nBring me less Meat, yeah?	[旅行家]\n天啊，你是想把我撐死嗎？\n這麼多我哪吃得完！\n肉少拿一點來啦，好嗎？
+say	^3355FFHe seemed to have been\nstarving for a long time.\nHe ate all the meat I gave him\nand it was all gone in a flash.^000000	^3355FF他好像真的餓了很久，\n轉眼間就把我給的肉吃得一乾二淨。^000000
+say	^0000FF...Oh my! He took my cookies without even asking and ate all of those too!!^000000	^0000FF……天啊！他連問都沒問就把我的餅乾拿去，也全部吃光了！！^000000
+say	[Tourist]\n*Phew*...thanks.\nAt long last...\nI feel stuffed.\n...Oh. Right.\nMy girlfriend.	[旅行家]\n呼……謝啦。\n總算……\n吃得好飽。\n……啊，對了。\n我女朋友。
+say	[Tourist]\nEr...about the well-baked\ncookie I told you about? Um... I\nknow I'm being rude and selfish\n...But I don't think I can find\nit on my own.	[旅行家]\n呃……就是我剛才說的那個香噴噴的餅乾？\n嗯……我知道這樣很失禮又很自私……\n可是我覺得我自己一個人是找不到的。
+say	[Tourist]\nSo, could you bring me ^0000FF20 Well-baked Cookies^000000?	[旅行家]\n所以，可以請你幫我帶^0000FF20個薑餅^000000來嗎？
+say	[Tourist]\nAlthough I shouldn't be asking for\nany more favors, and you'd have\nto go through all this trouble...\nwhile I'd be safe over here...	[旅行家]\n雖然我不該再拜託你了，\n而且你得到處奔波……\n我卻在這裡安安穩穩的……
+say	[Tourist]\nI really want to make my\ngirlfriend happy. Everything\nwould be worth it for\nthat smile on her face...\nI just can't pass this chance up!	[旅行家]\n我真的很想讓女朋友開心。\n只要能看到她臉上的笑容，\n一切都值得……\n這個機會我不能錯過！
+say	[Tourist]\nHaven't you been in love...?\nSurely you understand the\nsway that this woman has\nover me! Otherwise...I'd be\nselling jewels...anything\nother than this.	[旅行家]\n你沒談過戀愛嗎……？\n你一定懂吧，她對我的影響力有多大！\n不然的話……我早就去賣珠寶……\n或是做別的事了。
+say	[Tourist]\nI'm begging you, since you're\nstronger and less delicate\nthan me, please bring me\n^0000FF20 Well-baked Cookies^000000!\nFor me, it's impossible!!	[旅行家]\n拜託你了，你比我強壯，也沒我這麼嬌弱，\n請幫我帶^0000FF20個薑餅^000000來！\n這對我來說根本不可能！！
+say	[Tourist]\nAh~!! Thank you so much!!\nThere really are many good\npeople like you in this world.	[旅行家]\n啊～！！太感謝你了！！\n這世界上果然有很多像你這樣的好人。
+say	[Tourist]\nI appreciate what you've done for\nme...now I can see her smile with\nhappiness.	[旅行家]\n謝謝你為我做的一切……\n現在我終於可以看到她幸福的笑容了。
+say	[Tourist]\nHmm, there is still one problem\nleft for me though...How do I\nget back home to Morocc??\nWell, if it can make my girl\nhappy...	[旅行家]\n嗯，不過我還有一個問題……\n我要怎麼回夢羅克的家啊？？\n算了，只要能讓我女朋友開心……
+say	[Tourist]\n...I'll get around to it.\nSooner or later. Man,\nthat desert's really big,\nyou know?	[旅行家]\n……總會想到辦法的。\n早晚的事啦。唉，\n那片沙漠真的超大的，你知道嗎？
+say	[Tourist]\nThank you so much!	[旅行家]\n真是太感謝你了！
+say	[Tourist]\nHmm...I wanna pay you back...\nAnd you're an adventurer...\nBut I don't got any like...\nmagic armor or those\ncards you guys are\nalways playing with...	[旅行家]\n嗯……我想報答你……\n你是個冒險家……\n可是我身上沒有什麼……\n魔法鎧甲，或是你們整天在玩的那些卡片……
+say	[Tourist]\nHmmm...\n....I got it!\nSooner or later, you\nwanna visit some sort\nof wise man or...\n...something, right?	[旅行家]\n嗯……\n……有了！\n你早晚會想去拜訪某個賢者……\n之類的吧，對不對？
+say	[Tourist]\nVisit my pal ^649664Jacob^000000 in\nMorocc. Tell him that I\nintroduced you. He knows\nabout a wise man...\nThough, he isn't one\nhimself...	[旅行家]\n去夢羅克找我的朋友^649664嘉克夫^000000，\n跟他說是我介紹你去的。\n他知道一位賢者的事……\n雖然他本人不是什麼賢者啦……
+say	[Tourist]\nAh, sorry, I haven't even told\nyou my name. My name is...\n^0000FFPandger Mayer^000000.	[旅行家]\n啊，抱歉，我都還沒跟你說我的名字。\n我叫做……\n^0000FF潘杰．梅耶^000000。
+say	[Tourist]\nSo yeah, tell my pal Jacob\nthat Pandger Mayer introduced you.	[旅行家]\n所以啦，跟我的朋友嘉克夫說，\n是潘杰．梅耶介紹你來的。
+say	[Tourist]\nSo...you tell 'em:\n^0000FFPandger Mayer introduced you^000000\nExactly like that~\n^0000FFPandger Mayer introduced you^000000\n^FF0000Don't forget it~^000000	[旅行家]\n所以……你就跟他說：\n^0000FF是潘杰．梅耶介紹我來的^000000\n就照這樣講～\n^0000FF是潘杰．梅耶介紹我來的^000000\n^FF0000可別忘了喔～^000000
+say	[Tourist]\nSorry I can't pay you back with\nmore than this, though. Kinda\nstinks, huh?	[旅行家]\n不好意思，我只能用這種方式報答你。\n有點遜，對吧？
+say	[Tourist]\nHere, take this as an extra\ntoken of my gratitute.\nThis doohickey has been\npretty handy in sticky\nsituations...	[旅行家]\n來，這個也收下，\n算是額外的謝禮。\n這玩意兒在緊要關頭還挺好用的……
+say	[Tourist]\nHopefully, it'll be useful.	[旅行家]\n希望對你有幫助。
+say	Umm...it seems you're carrying too much stuff with you.\nDoncha want me to help you?	嗯……你身上好像帶太多東西了。\n要不要我幫你一下？
+say	[Tourist]\nHeh...once gain, thanks for\nthe help. Take care, guy.	[旅行家]\n嘿……再次謝謝你的幫忙。\n保重啊，朋友。
+say	[Tourist]\nHey, thanks a bunch for your\nhelp. Anyways...now I remember\nI gotta go back through the\ndesert again...*Sigh*\nYeah, I better get back...	[旅行家]\n嘿，真的很謝謝你的幫忙。話說……\n我現在才想起來，我還得再穿越一次沙漠……唉……\n是啊，我還是得回去……
+say	[Tourist]\n...no matter how hard it is.\nBut...yeah. It's gonna be pretty\nhard. Crossing the desert...\nalone. By myself...crud.	[旅行家]\n……不管有多辛苦。\n不過……是啊，一定會很辛苦。\n要穿越沙漠……\n一個人。孤零零的……可惡。
+say	[Tourist]\nHey, thanks a bunch for your\nhelp....I ain't sure if I\ncan make it back to Morocc\nin one piece...	[旅行家]\n嘿，真的很謝謝你的幫忙。\n……我也不確定能不能平安回到夢羅克……
+say	[Tourist]\nBut I better go back\nto my girlfriend. That's\nthe point of me coming\nhere in the first place,\nanyway.	[旅行家]\n可是我還是得回到女朋友身邊。\n我會來這裡，本來就是為了她嘛。
+say	[Tourist]\nHey, thanks a bunch for your\nhelp. Man...Morocc is a long\nway off, isn't it? Aw nuts...\nI guess if I was crazy\nenough to come here because\nof my girlfriend...	[旅行家]\n嘿，真的很謝謝你的幫忙。\n唉……夢羅克好遠喔，對吧？可惡……\n不過既然我都能為了女朋友瘋到跑來這裡……
+say	[Tourist]\nI'm crazy enough to walk all\nway back to Morocc...\n...\n...unless...\nYou'll gimme a piggy-back ride?	[旅行家]\n應該也能瘋到一路走回夢羅克吧……\n……\n……除非……\n你願意背我回去？
+say	[Tourist]\n...kidding. I'm not that\nbig of a jerk, I guess.\nTry not to look so\nsurprised!	[旅行家]\n……開玩笑的啦。我應該還沒那麼過分。\n別一臉驚訝的樣子嘛！
+say	[Tourist]\nWhere am I...?\n...Who am I?	[旅行家]\n我在哪裡……？\n……我是誰？
+say	[Tourist]\n.........	[旅行家]\n…………
+say	[Tourist]\n.....	[旅行家]\n……
+say	[Tourist]\nMahahahahahaha!!	[旅行家]\n哇哈哈哈哈哈哈！！
+say	[Tourist]\n*Drools*...I love chocolate!	[旅行家]\n（流口水）……我最愛巧克力了！
+say	[Tourist]\nWait...\nI have a girlfriend...\nand...and...\ncookies...?\nI feel sooo lost...	[旅行家]\n等等……\n我有女朋友……\n還有……還有……\n餅乾……？\n我覺得好迷惘……
+say	^3355FFWe don't talk to crazy people~^000000	^3355FF我們不跟瘋子說話～^000000
+say	[Tourist]\nWhere am I?\n*Sob*...I guess I got lost...\nHey, where is this!?	[旅行家]\n我在哪裡？\n嗚嗚……我好像迷路了……\n喂，這裡是哪裡！？
+menu	This is Alberta.	這裡是艾爾貝塔。
+menu	This is Al De Baran.	這裡是艾爾帕蘭。
+say	[Tourist]\nAh...I see. So this is\nAlberta...crud. I'm\nsupposed to go to ^0000FFLutie^000000...	[旅行家]\n啊……原來如此。這裡是艾爾貝塔啊……可惡。\n我本來是要去^0000FF薑餅城^000000的……
+say	[Tourist]\nHey, thanks for letting me know.\nNow at least I know where I am.\nGeez...they got boats here\nthat go everywhere, yeah?	[旅行家]\n嘿，謝謝你告訴我。\n至少現在我知道自己在哪裡了。\n天啊……這裡的船可以開到任何地方，對吧？
+say	[Tourist]\nOh right, everywhere...but Lutie.\nMan, this stinks.	[旅行家]\n喔對，任何地方……除了薑餅城。\n唉，真是倒楣。
+say	[Tourist]\nOh...oh right!\nYeah, Al De Baran...\nGuess I'm not lost\nafter all.	[旅行家]\n喔……喔對了！\n是啊，艾爾帕蘭……\n看來我沒迷路嘛。
+say	[Tourist]\nI was told that I can see a ^FF0000Clock Tower^000000 in Al De Baran.\nCan you tell me where I can find the ^FF0000Clock Tower^000000?	[旅行家]\n聽說在艾爾帕蘭可以看到^FF0000時計塔^000000。\n可以告訴我^FF0000時計塔^000000在哪裡嗎？
+menu	It's in the center of the town.	在城鎮的正中央。
+menu	Eh, I think I gave you the wrong town name.	呃，我好像跟你說錯城鎮名了。
+say	[Tourist]\n..............\nYou know, I'm beginning\nto feel like...\nyou're pullin' my\nchain...	[旅行家]\n………\n我怎麼開始覺得……\n你是在耍我……
+say	[Tourist]\nHah~!...I knew it! Well, it's\npretty hard to admit when\nyou do something wrong.\nThanks for being honest, pal.	[旅行家]\n哈～！……我就知道！嗯，\n要承認自己做錯事還挺難的。\n謝謝你這麼老實啊，朋友。
+say	[Tommy]\nWahhhh~~~!!\nDad~~ let me have a Munak~~~!\nWaaahhhh!	[托米]\n哇啊啊～～！！\n爸爸～～我要殭屍～～～！\n哇啊啊啊！
+say	[Tommy]\nI want Munak, Munakkkk~~!!\nOther people have a Munak, why can't I~~?	[托米]\n我要殭屍，殭屍啦～～！！\n別人都有殭屍，為什麼我沒有～～？
+say	[Tommy]\nMunak Munak Munak Munak~~~!	[托米]\n殭屍殭屍殭屍殭屍～～～！
+say	[Jacob]\nEr...Ummm...	[嘉克夫]\n呃……那個……
+say	[Jacob]\nTommy, daddy is kind of busy right now...	[嘉克夫]\n托米，爸爸現在有點忙……
+say	[Jacob]\n*Sigh*...alright...alright. If you want it that bad...	[嘉克夫]\n唉……好啦……好啦。既然你這麼想要……
+say	[Jacob]\nGosh...being a dad is not an easy\nthing to do...Hmmm? Do you have any business with me?\n \n[Tommy]\n^FF0000Munak Munak Munak Munak!!^000000	[嘉克夫]\n天啊……當爸爸真不容易……\n嗯？你找我有什麼事嗎？\n \n[托米]\n^FF0000殭屍殭屍殭屍殭屍！！^000000
+say	[Jacob]\n....Sorry, what did you say? I have no idea what you're talking about.	[嘉克夫]\n……抱歉，你說什麼？我完全聽不懂你在講什麼。
+say	[{*}]\nPandger Mayer introduced you.	[{*}]\n是潘杰．梅耶介紹我來的。
+say	[Jacob]\nOh, you mean that guy in love?\nLast time I saw him, he was\nleaving to find cookies somewhere...	[嘉克夫]\n喔，你是說那個戀愛中的傢伙？\n我上次看到他，他正要出發去某個地方找餅乾……
+say	[Jacob]\nThere is only one reason he could have mentioned my name to you...\n \n \n[Tommy]\n^FF0000Munak Munak Munak Munak!!^000000	[嘉克夫]\n他會跟你提到我的名字，理由只有一個……\n \n \n[托米]\n^FF0000殭屍殭屍殭屍殭屍！！^000000
+say	[Jacob]\n......\n*Sigh* For now, I have a favor to\nask of you. Could you bring me\n^0000FF1 No Recipient^000000?	[嘉克夫]\n……\n唉，現在我先拜託你一件事。\n可以幫我帶^0000FF1個魔物信件^000000來嗎？
+say	[Jacob]\nI need this kid to calm down first...\n \n \n[Tommy]\n^FF0000Munak Munak Munak Munak!!^000000	[嘉克夫]\n我得先讓這孩子安靜下來……\n \n \n[托米]\n^FF0000殭屍殭屍殭屍殭屍！！^000000
+say	[Tommy]\n^FF0000Munak Munak Munak Munak!!^000000	[托米]\n^FF0000殭屍殭屍殭屍殭屍！！^000000
+say	[Jacob]\nOh, thank you so much...\nLet me calm this kid down\nfirst. Sorry my little boy is being so loud.	[嘉克夫]\n喔，真是太謝謝你了……\n讓我先安撫一下這孩子。\n不好意思，我兒子這麼吵。
+say	[Jacob]\nTommy, Tommy?	[嘉克夫]\n托米，托米？
+say	[Tommy]\n^FF0000Moo^9F0000naah^5F0000ahhh^3F0000ahhh^000000kkk!!..Err?\nWhat's this, Daddy?	[托米]\n^FF0000殭^9F0000屍～^5F0000殭^3F0000屍～^000000屍……咦？\n爸爸，這是什麼？
+say	[Jacob]\nThis is called No Recipient~\nWith this, I can get you a Munak~	[嘉克夫]\n這個叫做魔物信件～\n有了它，爸爸就能幫你抓殭屍喔～
+say	[Tommy]\nAre you serious, Daddy?!	[托米]\n爸爸，你說真的嗎？！
+say	[Jacob]\nYes, I am~\nHave you ever heard me lie?	[嘉克夫]\n當然是真的～\n你有聽過爸爸說謊嗎？
+say	[Tommy]\n.......\nI know you always lie to Mommy.	[托米]\n………\n我知道你常常騙媽媽。
+say	[Jacob]\n..........\nNo no no no no...that's not\nconsidered lying, Tommy.\nI am just trying to make it sound better to Mommy~	[嘉克夫]\n…………\n不不不不不……托米，那個不算說謊啦。\n爸爸只是想讓媽媽聽了比較開心～
+say	[Tommy]\n.......	[托米]\n………
+say	^3355FFHe looks at his father in\ndoubt. Kids are too smart\nto lie to nowadays...^000000	^3355FF他用懷疑的眼神看著爸爸。\n現在的小孩太聰明了，根本騙不了……^000000
+say	[Tommy]	[托米]
+say	So, mister, do you think my Daddy can catch a Munak with this?	那，大哥哥，你覺得我爸爸用這個抓得到殭屍嗎？
+say	So, lady, do you think my Daddy can catch a Munak with this?	那，大姊姊，你覺得我爸爸用這個抓得到殭屍嗎？
+menu	...not sure.	……不太確定。
+menu	No, ^FF0000never^000000.	不，^FF0000絕對^000000不可能。
+say	[Tommy]\nHeh!! I knew my Daddy\nwouldn't tell me a lie!! Thank you!!	[托米]\n嘿嘿！！我就知道爸爸不會騙我！！謝謝你！！
+say	[Jacob]\n(...*Phew!* Thank you~)	[嘉克夫]\n（……呼！謝謝你～）
+say	So tell me, mister. Did he lie to me, then?	那你告訴我，他是不是在騙我？
+say	So tell me, lady. Did he lie to me, then?	那你告訴我，他是不是在騙我？
+say	[Jacob]\nWait...wait, Tommy, that's not true...\n(^0000FFGosh, why are you doing this to me, help me already!!^000000)	[嘉克夫]\n等……等一下，托米，不是那樣的……\n（^0000FF天啊，你幹嘛這樣害我，快幫我說話啦！！^000000）
+say	[Tommy]\nCan we catch a Munak with this or\nnot, huh? Tell meeeeehhhh~~~!	[托米]\n到底用這個能不能抓到殭屍啦？\n告訴我嘛～～～！
+menu	Yes, we can.	可以抓到。
+menu	No, we can't.	抓不到。
+say	[Tommy]\nHeh heh! I knew it!\nThank you~!!!	[托米]\n嘿嘿！我就知道！\n謝謝你～！！！
+say	[Tommy]\nNow I can have a Munak!	[托米]\n這樣我就有殭屍了！
+say	[Jacob]\n(...*Phew* Thank you~)	[嘉克夫]\n（……呼，謝謝你～）
+say	[Tommy]\nI knew it!! Daddy, you're a liar!!	[托米]\n我就知道！！爸爸是騙子！！
+say	[Tommy]\nI hate you...I hate you!!!\nI wish Baphomet would take you somewhere and eat you!!	[托米]\n我討厭你……我討厭你！！！\n希望巴風特把你抓走吃掉！！
+say	[Jacob]\nShoot...Tommy, Tommy...\nListen to me....	[嘉克夫]\n糟了……托米，托米……\n聽我說……
+say	[Tommy]\nI don't wanna listen to you!!!\nI hate yoooooouhhhh!!	[托米]\n我才不要聽！！！\n我討厭你～～～！！
+say	[Jacob]\n....You.	[嘉克夫]\n……都是你。
+say	[Jacob]\nI don't want to see your ugly face\naround here any more...\nLeave~!\nHow could you do this to me, huh?	[嘉克夫]\n我不想再看到你這張臉……\n走開～！\n你怎麼可以這樣害我？
+say	[Tommy]\nI hate yoooooouhhhh!!\n \n \n[Jacob]\nTommy...Tommy please...\nWill you let me explain...?	[托米]\n我討厭你～～～！！\n \n \n[嘉克夫]\n托米……托米，拜託……\n讓爸爸解釋一下好嗎……？
+say	[Tommy]\nI hate you...I hate you!!!\nI wish Baphomet will take you somewhere and eat you!!	[托米]\n我討厭你……我討厭你！！！\n希望巴風特把你抓走吃掉！！
+say	[Jacob]\nI don't want to see\nyour ugly face any more.\nLeave!\nHow could you do this to me, huh?	[嘉克夫]\n我不想再看到你這張臉。\n走開！\n你怎麼可以這樣害我？
+say	[Tommy]\nI hate yoooooouhhhh!!\n[Jacob]\nTommy...Tommy, please...\nWill you let me explain...?	[托米]\n我討厭你～～～！！\n[嘉克夫]\n托米……托米，拜託……\n讓爸爸解釋一下好嗎……？
+say	[Jacob]\n*Sigh*...that's my boy. Please get me a No Recipient as soon as you can!	[嘉克夫]\n唉……真是我的好兒子。請盡快幫我帶魔物信件來！
+say	[Jacob]\n....*Sigh* Okay.\nI will give you a chance\nto make up for your mistake.\nPlease get me a No Recipient as soon as you can.	[嘉克夫]\n……唉，好吧。\n我給你一個彌補的機會。\n請盡快幫我帶魔物信件來。
+say	[Jacob]\n....I don't want to talk to YOU\nanymore. Get outta here~!\nIt's your fault my little\nboy thinks I'm a big liar!	[嘉克夫]\n……我不想再跟「你」說話了。\n給我出去～！\n都是你害我兒子以為我是個大騙子！
+say	[Jacob]\n*Phew* Now I can leave him alone.\nKids nowadays are so impatient...I am worried about my son.	[嘉克夫]\n呼，現在總算可以讓他自己玩了。\n現在的小孩都好沒耐性……真擔心我兒子。
+say	[Jacob]\nHowever, I can't do anything\nabout his temper...I think\nhe's just too young to know\nwhat he's doing.	[嘉克夫]\n不過他的脾氣我也拿他沒辦法……\n我想他只是年紀太小，還不懂事。
+say	[Jacob]\nI'm having a hard time trying to\nbe a good parent, and I'm\nbeginning to appreciate my\nown parents' efforts to raise me.	[嘉克夫]\n要當個好父母真的很辛苦，\n我也開始體會到爸媽當年養育我的辛勞。
+say	[Jacob]\nRespect your parents while they're\nstill alive. It's too late to be\nsorry after you've lost them.	[嘉克夫]\n趁父母還在的時候好好孝順他們。\n等失去了再後悔就來不及了。
+say	[Jacob]\nI was a wild kid as well...my\nparents had a hard time raising\nme. I'm ashamed of what I've done\nwhen I was young...	[嘉克夫]\n我小時候也很野……\n爸媽養我養得很辛苦。\n想起年輕時做過的事，我就覺得很慚愧……
+say	[Jacob]\nThose days, my parents couldn't\nafford to feed me three meals a\nday. And there were many\ncreditors that always came\nto our house early\nearly in the morning.	[嘉克夫]\n那時候，爸媽連讓我一天吃三餐都辦不到。\n還有一大堆債主，\n總是一大清早就跑來我們家。
+say	[Jacob]\nHave you every heard about\ndistraint-papers? As soon\nas those creditors put that\ndistraint-paper on any of my\nthings,it would no longer be\nmine.	[嘉克夫]\n你聽過查封單嗎？\n債主只要把查封單貼在我的東西上，\n那樣東西就不再是我的了。
+say	[Jacob]\nI hated my parents for not providing me with a sweet home,\nand I became rebellious.\nBut, no matter how bad I was,\nEven in those difficult circumstances...	[嘉克夫]\n我怨恨爸媽沒給我一個溫暖的家，\n變得很叛逆。\n可是，不管我有多壞，\n就算處境那麼艱難……
+say	[Jacob]\nThey never gave up on me.\nLater, they told me that I was their one and only hope...\neven though I was more of a burden than anything else at the moment.	[嘉克夫]\n他們從來沒有放棄過我。\n後來他們跟我說，我是他們唯一的希望……\n雖然那時候我根本只是個累贅。
+say	[Tommy]\nDaddy, do you realize you've told\nthat story hundreds of times already? *Piff~*\nStop it already~	[托米]\n爸爸，你知不知道這個故事你已經講幾百遍了？哼～\n不要再講了啦～
+say	^3355FFTommy was jumping and running\naround like a crazy rabbit and\neventually bumped against me.^000000	^3355FF托米像隻瘋兔子一樣跑跑跳跳，\n結果撞到了我。^000000
+say	[Jacob]\n...Tommy, respect your dad.\nThis is the story of your father's life.	[嘉克夫]\n……托米，對爸爸尊重一點。\n這可是你老爸的人生故事。
+say	[Jacob]\nA.aa.aand.!!!	[嘉克夫]\n還、還、還有！！！
+say	[Jacob]\nHow many times have I told you\nto behave in front of other people?!	[嘉克夫]\n我跟你說過多少次，\n在別人面前要守規矩？！
+say	[Jacob]	[嘉克夫]
+say	Say you're sorry to him!	快跟大哥哥道歉！
+say	Say you're sorry to her!	快跟大姊姊道歉！
+say	[Tommy]\n*Piff~*	[托米]\n哼～
+say	[Jacob]\nI don't hear it~!!	[嘉克夫]\n我沒聽到喔～！！
+say	[Tommy]\n...I'm sorry...*bows head*	[托米]\n……對不起……（低頭）
+say	[Jacob]\nAh~ yes! Didn't you say Pandger Mayer introduced me to you?\nHe wouldn't introduce me to just anyone. Oh, you must be\n...an adventurer.	[嘉克夫]\n啊～對了！你剛才是不是說，是潘杰．梅耶介紹你來找我的？\n他可不會隨便把我介紹給別人。喔，你一定是……\n……冒險家吧。
+say	[Jacob]\nRight.\nI have something to tell you.	[嘉克夫]\n好。\n我有件事要告訴你。
+say	[Jacob]\nWhen you go west from Morocc, and\npass through a cave, you will\narrive at a town called Comodo.	[嘉克夫]\n從夢羅克往西走，穿過一座洞窟，\n就會到達一個叫克魔島的城鎮。
+say	[Jacob]\nWhen you get there, you will see an old man named ^0000FFElder Creek^000000.\nAs a Sage, he has gained the respect of many.	[嘉克夫]\n到了那裡，你會看到一位叫^0000FF克里克長老^000000的老人。\n他是位賢者，受到很多人的尊敬。
+say	[Jacob]\nPeople say that many adventurers\nare visiting this man for some\nreason. Why don't you go talk to him and see if he has some wisdom for you?	[嘉克夫]\n聽說有很多冒險家為了某些原因去拜訪他。\n你要不要也去跟他談談，看他有沒有什麼智慧能傳授給你？
+say	[Jacob]\nRespect your parents when they're\nstill alive. It's too late to be sorry after you've lost them.	[嘉克夫]\n趁父母還在的時候好好孝順他們。\n等失去了再後悔就來不及了。
+say	[{*}]\n(Hmmm...I just know that there's more that this guy can tell me...)	[{*}]\n（嗯……我總覺得這個人還有話沒說完……）
+say	[Jacob]\nWhen you have a kid,\ndon't forget to teach them\nthis one thing:	[嘉克夫]\n等你有了孩子，\n別忘了教他這件事：
+say	[Jacob]\n'^0000FFBe good to other people.^000000'\n'^0000FFTry to be in someone else's shoes before judging that person.^000000'\nDo you understand?	[嘉克夫]\n「^0000FF要善待別人。^000000」\n「^0000FF評斷別人之前，先站在對方的立場想一想。^000000」\n你懂嗎？
+say	[{*}]\n(There's more this guy can tell me, I just know it...)	[{*}]\n（我就知道，這個人一定還有話可以告訴我……）
+say	[Jacob]\nNow, why don't you visit the Sage?\nAnd I thank you for your kindness.	[嘉克夫]\n好了，你去拜訪那位賢者吧？\n謝謝你的好意。
+say	[Jacob]\nHe's in Comodo, if you didn't\ncatch that. An adventurer like you should be able to get there with no problem.	[嘉克夫]\n如果你剛剛沒聽清楚，他在克魔島。\n像你這樣的冒險家，應該不難到那裡。
+say	[Jacob]\nThank you for the favour you did\nfor me...although we couldn't\ncatch a Munak in the end...	[嘉克夫]\n謝謝你幫我的忙……\n雖然最後還是沒抓到殭屍……
+say	[Jacob]\nIt seems he learned something\nthrough the experience.\nHe no longer demands something\nI cannot do for him, or\nmisbehaves.	[嘉克夫]\n他好像從這次經驗學到了些什麼。\n現在他不會再吵著要我辦不到的事，\n也不會再調皮搗蛋了。
+say	[Jacob]\nThat was another favor you did for me, even if you didn't mean to. Thank you.	[嘉克夫]\n就算你不是故意的，這也算是幫了我一個忙。謝謝你。
+say	[Jacob]\n*Yawns*....\nToday is such a boring day~.\nI guess I'd better go take a walk\nwith my son. Do you want to walk with me?	[嘉克夫]\n（打哈欠）……\n今天真無聊～\n我看我還是帶兒子去散散步好了。你要一起來嗎？
+say	[Jacob's son]\nI'm happy to hear that, daddy~	[嘉克夫的兒子]\n聽到你這麼說我好開心喔，爸爸～
+say	[Elder Creek]\nGood day, adventurer.\nWhat kind of business\ndo you have with me?	[克里克長老]\n你好，冒險家。\n你找我有什麼事？
+say	[Elder Creek]\nAre you seeking fortune or\nmental relief? If not, do\nyou wish to finish something\nyou've started?	[克里克長老]\n你是在追求財富，還是心靈的平靜？\n如果都不是，那你是想完成某件已經開始的事嗎？
+say	[Elder Creek]\nAnswer me, adventurer!	[克里克長老]\n回答我，冒險家！
+menu	I seek fortune!	我在追求財富！
+menu	I seek...wisdom.	我在追求……智慧。
+menu	I want to finish what I've started.	我想完成已經開始的事。
+say	[Elder Creek]\nYou're honest...!\nHowever, I suggest that you try not to be enamored with wealth.	[克里克長老]\n你很老實……！\n不過我勸你，不要太迷戀財富。
+say	[Elder Creek]\nDo you know the exact meaning\nof the old saying...\n^0000FFToo much is as bad as too little^000000?\nI will give you what you want if\nyou answer the way I expect you to.	[克里克長老]\n你知道那句老話真正的意思嗎……\n^0000FF過猶不及^000000？\n只要你的回答符合我的期待，我就給你想要的東西。
+menu	It's necessary to have a lot!	東西越多越好！
+menu	Too dumb to see the future.	笨到看不見未來。
+menu	Too much of a good thing can be bad.	好東西太多也會變成壞事。
+menu	Cringe to the powerful.	向有權勢的人低頭。
+say	[Elder Creek]\n...\nGet out of my sight,\nyou greedy fool.	[克里克長老]\n……\n從我眼前消失吧，\n你這個貪心的蠢貨。
+say	[Elder Creek]\nBah! The more ignorant they are, the more arrogantly they act!\nDid you think that I would accept just any meaning?\nTake care, you ignorant fool.	[克里克長老]\n哼！越是無知的人，態度就越傲慢！\n你以為隨便說個意思我都會接受嗎？\n保重吧，無知的傢伙。
+say	[Elder Creek]\nThat's right. You know it pretty\nwell. That adage serves as a lesson in greed.	[克里克長老]\n沒錯，你很清楚嘛。\n這句格言正是在告誡人不要貪心。
+say	[Elder Creek]\nThere is a man I've known for a\nlong time...he was so greedy for\nmoney and fortune, he didn't care what other people thought of him.	[克里克長老]\n我認識一個人很久了……\n他對金錢和財富貪得無厭，\n完全不在乎別人怎麼看他。
+say	[Elder Creek]\nConsequently, people around him\ndidn't like him at all. In the end, he lost his friends due to his greed.	[克里克長老]\n結果，他身邊的人都很討厭他。\n最後，他因為貪心而失去了所有朋友。
+say	[Elder Creek]\nOf course, this rule applies to\nyou as well. That sort of thing is a universal principle, after all.	[克里克長老]\n當然，這個道理也適用在你身上。\n畢竟這是放諸四海皆準的道理。
+say	[Elder Creek]\n.....\nDid you think that I would accept just any meaning??\nTake care, you ignorant fool.	[克里克長老]\n……\n你以為隨便說個意思我都會接受嗎？？\n保重吧，無知的傢伙。
+say	[Elder Creek]\nI see. I have been trying to help\nother people who need advice in\norder to improve their lives.	[克里克長老]\n原來如此。我一直在幫助那些需要建議的人，\n讓他們的生活過得更好。
+say	[Elder Creek]\nSince you need my advice\nas well, I will try to\nimpart my wisdom in a\nway that you will understand.	[克里克長老]\n既然你也需要我的建議，\n我會盡量用你聽得懂的方式，\n把我的智慧傳授給你。
+say	[Elder Creek]\nNow, tell me what is bothering right now.	[克里克長老]\n好了，告訴我你現在在煩惱什麼。
+menu	Boy/girlfriend issue.	感情問題。
+menu	Financial problem.	經濟問題。
+menu	Bored to death.	無聊得要死。
+menu	Career issue.	前途問題。
+menu	I want money.	我想要錢。
+menu	Give me items, old man.	老頭，給我道具。
+say	[Elder Creek]\nI'm envious of you! Still, young\nfolk like you are lucky to\nhave such problems...sadly,\nno one but yourself can really\nhelp you in those kinds of\nsituations...	[克里克長老]\n真羨慕你！年輕人能有這種煩惱，\n其實是種幸福……可惜啊，\n這種事除了你自己，誰也幫不上忙……
+say	[Elder Creek]\nHowever, the advice I can give you\nis this: Be honest with your\nbeloved. One lie leads to\nanother lie in no time.	[克里克長老]\n不過我能給你的建議是：\n對你心愛的人要誠實。\n說了一個謊，很快就得用另一個謊來圓。
+say	[Elder Creek]\nIf you treat the person you love\nas special to you, that person\nwill eventually come to\nunderstand your feelings...	[克里克長老]\n只要你把心愛的人當成特別的存在來對待，\n對方總有一天會明白你的心意……
+say	[Elder Creek]\nAnd, remember this...\nEveryone has a different way of showing that they love someone.\nSo...don't be discouraged if your feelings aren't returned.	[克里克長老]\n還有，記住……\n每個人表達愛意的方式都不一樣。\n所以……就算感情沒有得到回應，也別灰心。
+say	[Elder Creek]\nBut still, I believe being honest\nis the best way to gain your\ntrue love.	[克里克長老]\n不過我還是相信，\n誠實是贏得真愛最好的方法。
+say	[Elder Creek]\n....well, that is all I can tell\nyou. I hope you will be happy\nwith that nugget of wisdom.	[克里克長老]\n……好了，我能告訴你的就這些。\n希望這點小小的智慧能讓你滿意。
+say	[Elder Creek]\n...yes, everybody has their own\nfinancial problems. However, think of it in this way:	[克里克長老]\n……是啊，每個人都有自己的經濟問題。\n不過，你可以這樣想：
+say	[Elder Creek]\nMoney is important to make\na living, but it's not what life is all about.	[克里克長老]\n錢是生活所需，\n但並不是人生的全部。
+say	[Elder Creek]\nSome may have the life goal of\nmaking fortunes, but I don't think it's the happiest way of living.	[克里克長老]\n有些人把賺大錢當成人生目標，\n但我不認為那是最幸福的活法。
+say	[Elder Creek]\nAs you see, there are powerful\npeople in this world who can control our lives. But oftentimes...	[克里克長老]\n你也看到了，這世上有些有權勢的人，\n能夠左右我們的生活。可是往往……
+say	[Elder Creek]\nThey are too greedy to be in that\nposition and they don't have\ntheir priorities straight.\nInstead of improving the world, they use their power to only help themselves.	[克里克長老]\n他們太貪心，根本不配坐在那個位子上，\n也搞不清楚事情的輕重緩急。\n他們不是用權力改善這個世界，而是只拿來圖利自己。
+say	[Elder Creek]\nIf I were them, I wouldn't want to\nrule the world in that way.	[克里克長老]\n如果我是他們，\n我才不想用那種方式統治世界。
+say	[Elder Creek]\nDon't you think we need somebody who can change this world??	[克里克長老]\n你不覺得我們需要一個能改變這個世界的人嗎？？
+say	[Elder Creek]\n.....I apologize for being short\ntempered. I just wanted to let\nyou know that money is not everything. But, it is something you need to live.	[克里克長老]\n……抱歉，我太激動了。\n我只是想讓你知道，錢不是萬能的。\n但要活下去，錢也是不可少的。
+say	[Elder Creek]\nI'm aware that greedy people\nridicule this belief, saying\nthat it is a poor man's effort\nto protect his pride.	[克里克長老]\n我知道貪心的人會嘲笑這種想法，\n說這只是窮人在維護自尊罷了。
+say	[Elder Creek]\nBut, I still believe I am right.\nAfter all...I am a Sage.\nI hope you will be happy with my wise advice.	[克里克長老]\n但我還是相信自己是對的。\n畢竟……我是個賢者。\n希望我的忠告能讓你滿意。
+say	[Elder Creek]\nYes, we always need to be\nentertained. But...it\nseems you may not be satisfied with anything.	[克里克長老]\n是啊，人總是需要一些娛樂。\n不過……你好像對什麼都提不起勁。
+say	[Elder Creek]\nIt's all about the various tastes\nand interests people will have.\nThings other people enjoy might not\ndisplease you. Also, if your\nmind is unwilling to be happy,\nyou will not enjoy life.	[克里克長老]\n這全看每個人的喜好和興趣。\n別人覺得有趣的事，你不一定會討厭。\n而且，如果你的心不願意快樂，\n你就無法享受人生。
+say	[Elder Creek]\nHere's an example of having\nthe right frame of mind.\nLet's say we're cleaning\nthe street for the town,\nwhich can be hard, grueling work...	[克里克長老]\n我舉個例子，說明什麼是正確的心態。\n假設我們在幫城鎮打掃街道，\n這可是又辛苦又累人的工作……
+say	[Elder Creek]\nYou're always covered in dust.\nIn the summer, your body is\nsticky with sweat...\nIn the winter, you'll be\nbe out in the freezing cold...	[克里克長老]\n你會整天灰頭土臉。\n夏天全身黏答答的都是汗……\n冬天還得在冰天雪地裡工作……
+say	[Elder Creek]\nHowever, even so, it will be different to someone with a different perspective.	[克里克長老]\n不過，即使如此，\n換個角度看的人，感受就會完全不同。
+say	[Elder Creek]\nIdeally, we should try\nto find joy in making\nother people happy.\nBy cleaning the street, we can\ngive others a reason to smile.	[克里克長老]\n最理想的是，\n我們應該試著從讓別人快樂中找到喜悅。\n打掃街道，就能讓別人露出笑容。
+say	[Elder Creek]\nTourists passing through the street\ncan enjoy its cleanliness...\nOverall, it makes the entire community look good.	[克里克長老]\n經過這條街的觀光客，\n可以享受乾淨的街道……\n整體來說，也能讓整個社區看起來更好。
+say	[Elder Creek]\nIf your parents see you cleaning\nthe street, they will be proud of\ntheir child.\n...But now, I think I'm beginning to make no sense.	[克里克長老]\n如果你的父母看到你在打掃街道，\n他們也會以自己的孩子為榮。\n……不過，我好像開始講得有點離題了。
+say	[Elder Creek]\nOh well, I apologize.\nJust try to think positively.\nWith the right attitude, eventually you will find something to enjoy.	[克里克長老]\n唉，抱歉。\n總之試著積極一點吧。\n只要心態正確，總有一天你會找到樂趣的。
+say	[Elder Creek]\nHaha~ I can see you're just\nclicking the 'next' button on these\nwindows, because you're sick and tired of this NPC conversation.	[克里克長老]\n哈哈～我看得出來你只是一直在按「下一步」，\n因為你已經受夠了跟 NPC 對話了。
+say	[Elder Creek]\n....anyway, that is all.\nI hope you will be happy\nwith my wise advice.	[克里克長老]\n……總之，就是這樣。\n希望我的忠告能讓你滿意。
+say	[Elder Creek]\nThat's an agonizing thought for every young person.\nBut you have a lot time to think about what you want to do in the future.	[克里克長老]\n這是每個年輕人都會苦惱的問題。\n不過你還有很多時間，可以好好思考將來想做什麼。
+say	[Elder Creek]\nExperience more in many different\nplaces, and read as many books\nas you can. Focus on broadening your perspective.	[克里克長老]\n多到各種不同的地方累積經驗，\n盡量多讀點書。\n專心拓展你的眼界。
+say	[Elder Creek]\nThen, you will realize what you really want to do.\n....that's all I can say.\nI hope you will be happy with my wise advice.	[克里克長老]\n這樣一來，你就會明白自己真正想做什麼。\n……我能說的就這些。\n希望我的忠告能讓你滿意。
+say	[Elder Creek]\n....\nI see, you chose the wrong answer in the first place.	[克里克長老]\n……\n原來如此，你一開始就選錯答案了。
+say	[Elder Creek]\nI believe this will be a lesson to be more honest with yourself.\nChoose the right answer next time!	[克里克長老]\n我想這會讓你學到，要對自己更誠實一點。\n下次要選對答案！
+say	[Elder Creek]\nYou rascal!	[克里克長老]\n你這個無賴！
+say	[Elder Creek]\nGet out of my sight immediately! I don't talk to trash!	[克里克長老]\n馬上從我眼前消失！我不跟人渣說話！
+say	[Elder Creek]\nYes, you need to see things to the end.	[克里克長老]\n是啊，事情要有始有終。
+say	[Elder Creek]\n....*Sigh* Okay.\nI forgive you.	[克里克長老]\n……唉，好吧。\n我原諒你。
+say	[Elder Creek]\nI do not wish to continue this conversation with you.\nGet out of my sight immediately!	[克里克長老]\n我不想再跟你說下去了。\n馬上從我眼前消失！
+say	[Elder Creek]\n...I was just testing you\nin order to give you something\nspecial. I'm the only person in the world that can give you this...	[克里克長老]\n……我剛才只是在考驗你，\n因為我打算給你一樣特別的東西。\n這世上只有我能給你這個……
+say	[Elder Creek]\nI had to check if you are the right person as I initially thought.\n....Hmm.	[克里克長老]\n我得確認你是不是如我所想的那種人。\n……嗯。
+say	[Elder Creek]\nBut you don't expect me to give something special without any compensation, do you?\nWould you bring the items I want?	[克里克長老]\n不過，你總不會以為我會無條件給你特別的東西吧？\n你願意幫我帶我要的東西來嗎？
+say	[Elder Creek]\nIt's not a hard thing to do.\nThat is...	[克里克長老]\n這並不難。\n就是……
+say	[Elder Creek]\n10 Brigan,\n15 Clam Shell,\n10 Crab Shell\nand 50 Cyfar.	[克里克長老]\n10個布里刊、\n15個蛤蜊外殼、\n10個螃蟹外殼\n和50個賽依伐。
+say	[Elder Creek]\nWell, I am collecting those as my hobby.	[克里克長老]\n嗯，收集這些是我的嗜好。
+say	[Elder Creek]\nI have no doubt that you will be able to gather them all.	[克里克長老]\n我相信你一定能把它們全部收集齊全。
+say	[Elder Creek]\nDo me this favor, young man.	[克里克長老]\n年輕人，幫我這個忙吧。
+say	[Elder Creek]\n....hmm. I see you want more.\nCome back later.	[克里克長老]\n……嗯。看來你還想要更多。\n晚點再來吧。
+say	[Elder Creek]\nIs there any business left between\nus? Tell me, young adventurer...	[克里克長老]\n我們之間還有什麼事嗎？\n告訴我吧，年輕的冒險家……
+say	^3355FFYou feel there may be something you missed.^000000	^3355FF你覺得自己好像漏掉了什麼。^000000
+say	[Elder Creek]\nI see you know how the world\nworks. When you need something\nfrom someone, you must give\nin order to receive.\nThank you for your kindness.	[克里克長老]\n看來你很明白這世界運作的道理。\n想從別人那裡得到東西，\n就得先付出。\n謝謝你的好意。
+say	[Elder Creek]\nPlease, take this first.\nIf you would, please go talk to my\ngrandson later. He seemed to witness something horrible a while ago...	[克里克長老]\n請先收下這個。\n方便的話，之後去跟我孫子談談吧。\n他前陣子好像目睹了什麼可怕的事……
+say	[Elder Creek]\nI have no idea what he saw,\nbecause the shock took away\nhis ability to speak.\nWhen he recovers, I will tell you.	[克里克長老]\n我不知道他看到了什麼，\n因為受到驚嚇，他說不出話來了。\n等他康復了，我再告訴你。
+say	[Elder Creek]\nIn fact, the items I have asked\nfor will be used to cure\nhis condition. I don't\nreally collect these as a\nhobby...	[克里克長老]\n其實，我請你帶來的東西是要拿來治療他的。\n我並不是真的把收集這些當嗜好……
+say	[Elder Creek]\nI am sorry to cause you\nmuch trouble for my own good.	[克里克長老]\n為了我自己的事給你添了這麼多麻煩，真是抱歉。
+say	[Elder Creek]\nRemember, when you want something,\nespecially when it's special, you\nshould always offer something in exchange.	[克里克長老]\n記住，當你想要某樣東西，\n尤其是特別的東西時，\n一定要拿東西來交換。
+say	[Elder Creek]\nI want...	[克里克長老]\n我要的是……
+say	[Elder Creek]\n10 Brigan,\n15 Clam Shell,\n10 Crab Shell and\n50 Cyfar.	[克里克長老]\n10個布里刊、\n15個蛤蜊外殼、\n10個螃蟹外殼和\n50個賽依伐。
+say	[Elder Creek]\nFeel free to come back anytime...\nAnd if you need advice, I am more than willing to help you.	[克里克長老]\n隨時歡迎你再來……\n如果你需要建議，我很樂意幫忙。
+say	[Elder Creek]\nDo you wish for me to give you advice, adventurer?	[克里克長老]\n冒險家，你希望我給你一些建議嗎？
+say	[Elder Creek]\nNow, tell me what bothers you at the moment.	[克里克長老]\n好了，告訴我你現在在煩惱什麼。
+say	[Elder Creek]\nYes, we always need to be\nentertained. But...it seems\nyou may not be satisfied\nwith anything.	[克里克長老]\n是啊，人總是需要一些娛樂。\n不過……你好像對什麼都提不起勁。
+say	[Elder Creek]\nIt's all about the various tastes\nand interests people will have.\nThings other people enjoy might\ndisplease you. Also, if your\nmind is unwilling to be happy,\nyou will not enjoy life.	[克里克長老]\n這全看每個人的喜好和興趣。\n別人覺得有趣的事，你可能會討厭。\n而且，如果你的心不願意快樂，\n你就無法享受人生。
+say	[Elder Creek]\nTourists passing through the\nstreet can enjoy its\ncleanliness...\nOverall, it makes the entire community look good.	[克里克長老]\n經過這條街的觀光客，\n可以享受乾淨的街道……\n整體來說，也能讓整個社區看起來更好。
+say	[Elder Creek]\nHaha~ I can see you're just\nclicking the 'next' button on\nthese windows, because you're sick and tired of this NPC conversation.	[克里克長老]\n哈哈～我看得出來你只是一直在按「下一步」，\n因為你已經受夠了跟 NPC 對話了。
+say	[Elder Creek]\nI hope you will enjoy your life. Remember, time flies and you live only once.	[克里克長老]\n希望你能享受人生。記住，光陰似箭，人生只有一次。
+say	[Elder Creek]\nI have been helping people by giving them advice to improve their lives.	[克里克長老]\n我一直在給人建議，幫助他們把日子過得更好。
+say	[Elder Creek]\nSince you need my help as well, I shall endeavor to impart some wisdom.	[克里克長老]\n既然你也需要我的幫忙，我就盡力傳授你一些智慧吧。
+say	[Elder Creek]\nNow tell me, what bothers you right now?	[克里克長老]\n好了，告訴我，你現在在煩惱什麼？
+say	[Tommy]\nWahhhhhh~~~!!\nDaddy~~ let me have a Munak~~~!\nWaaaahhhh....	[托米]\n哇啊啊啊～～～！！\n爸爸～～我要殭屍～～～！\n哇啊啊啊……
+say	[Tommy]\nI want my Munak~~!!\nOther people have one, why can't I have one too?!	[托米]\n我要我的殭屍～～！！\n別人都有，為什麼我不能有？！
+say	[Tommy]\nMunak Munak Munak Munak~~~	[托米]\n殭屍殭屍殭屍殭屍～～～
+say	[Jacob]\nUmm..Tommy...	[嘉克夫]\n呃……托米……
+say	[Jacob]\nTommy, your daddy is kind of busy now...	[嘉克夫]\n托米，爸爸現在有點忙……
+say	[Tommy]\nMunak Munak Munak Munak!	[托米]\n殭屍殭屍殭屍殭屍！
+say	[Jacob]\nSigh...alright, alright...	[嘉克夫]\n唉……好啦，好啦……
+say	[Tommy]\n*cries*...I want Munak!....*cries*\nMy friends all have Munak, and I don't have it...\nWaaaahhhhh~~	[托米]\n（哭）……我要殭屍！……（哭）\n我朋友都有殭屍，只有我沒有……\n哇啊啊啊～～
+say	[Tommy]\nDaddy, I hate you!!\nI hate all of you!!!	[托米]\n爸爸，我討厭你！！\n我討厭你們所有人！！！
+say	[Tommy]\nWaaaahhh~~~!\nI don't care what anybody's telling\nme! I'll be bad because I hate everyone!	[托米]\n哇啊啊～～～！\n不管別人跟我說什麼我都不管！\n我就是要當壞小孩，因為我討厭所有人！
+say	[Tommy]\nHeh~!\nI'm so happy~\nWe're gonna get a Munak~!\nHeh heh heh~!	[托米]\n嘿～！\n我好開心喔～\n我們要去抓殭屍了～！\n嘿嘿嘿～！
+say	[Tommy]\nHeh~!\nI am so happy~\nWe're gonna get a Munak~!\nHeh heh heh~!	[托米]\n嘿～！\n我好開心喔～\n我們要去抓殭屍了～！\n嘿嘿嘿～！
+say	[Tommy]\nHeh~!\nI like you~ \nCuz now we're gonna\nget a Munak~\nSo happy! *smiles*	[托米]\n嘿～！\n我喜歡你～\n因為我們要去抓殭屍了～\n好開心！（笑）
+say	[Tommy]\nDaddy...I won't ask you for something that's too hard for you.	[托米]\n爸爸……我不會再要你做太難的事了。
+say	[Tommy]\nI saw you're huffing and puffing when we went to catch a Munak.\nI'm so sorry that I gave you a hard time, daddy...	[托米]\n我看到我們去抓殭屍的時候，你累得氣喘吁吁的。\n爸爸，對不起，讓你那麼辛苦……
+say	[Tommy]\nI will be good from now on.\nI will be nice to my Daddy, to you and to anyone.	[托米]\n從今以後我會乖乖的。\n我會對爸爸好，對你好，對每個人都好。
+say	[Tommy]\nMy dad told me that I will be a good kid if I don't behave bad sometimes.	[托米]\n爸爸跟我說，只要我不調皮，就會是個好孩子。
+say	[Tommy]\nI hate to see my daddy resting in his room all day in the weekends.\nBut I am so happy today because my daddy and I will take a walk together!!	[托米]\n我最討厭看到爸爸週末一整天都在房間裡休息。\n不過今天我好開心，因為爸爸要跟我一起去散步！！
+say	[Guide]\nThis castle has a hidden secret.\nThat is the ^4d4dff'Okolnir'^000000.	[解說員]\n這座城堡藏著一個秘密。\n那就是^4d4dff「奧克尼勒」^000000。
+menu	About Okolnir.	關於奧克尼勒。
+menu	Go to Okolnir.	前往奧克尼勒。
+say	[Guide]\nOkolnir is a kind of virtual realm...\nI don't know how Okolnir exists, but I guess only Valkyrie knows.	[解說員]\n奧克尼勒是一種虛擬的領域……\n我不知道奧克尼勒為何存在，大概只有巴基力知道吧。
+say	[Guide]\nAs you know this is a place to test the adventurers made by Valkyrie...\n...you know the qualifications to enter Okolnir.	[解說員]\n你也知道，這裡是巴基力用來考驗冒險家的地方……\n……你應該知道進入奧克尼勒的資格吧。
+menu	Qualifications?	資格？
+say	[Guide]\nYes, Valkyrie definitely prefers strong adventurers.\nOnly the qualified can enter Okolnir and Valhalla.	[解說員]\n是的，巴基力當然偏好強大的冒險家。\n只有具備資格的人，才能進入奧克尼勒和英靈殿。
+say	[Guide]\nIt only opens when everyone comes together to work it out.\nThe key is in the castle.	[解說員]\n只有大家同心協力，它才會開啟。\n關鍵就在城堡裡。
+say	[Guide]\nIf a castle's ^4d4dffeconomy is over 65 and defense also over 30^000000, this will be acceptable to access Okolnir.	[解說員]\n如果城堡的^4d4dff商業發展度超過65，防禦值也超過30^000000，\n就可以進入奧克尼勒。
+say	[Guide]\nAnd, if you pass all of the tests given by Valkyrie in Okolnir!\nYou will also receive a mysterious gift.	[解說員]\n而且，如果你們通過巴基力在奧克尼勒給的所有考驗！\n還會得到一份神秘的禮物。
+say	[Guide]\nWould you like to try to enter here?	[解說員]\n你們要試著進去嗎？
+say	[Guide]\nGreat! Economy and Defense are OK.\nYou can enter Okolnir now....\nDo you want to go there?	[解說員]\n太好了！商業發展度和防禦值都沒問題。\n你們現在可以進入奧克尼勒了……\n要前往那裡嗎？
+menu	Sure let's go there.	好，我們走吧。
+say	[Guide]\nOk......\nPlease follow me...	[解說員]\n好的……\n請跟我來……
+say	[Guide]\nYou can try this anytime in the future...\nIf you are ready to protect this castle.	[解說員]\n以後隨時都可以來挑戰……\n只要你們準備好守護這座城堡。
+say	[Guide]\nYou are not qualified yet.\nPlease develop your castle more...	[解說員]\n你們還沒有資格。\n請再多發展你們的城堡……
+say	[Guide]\n... OK...\nGood luck.	[解說員]\n……好的……\n祝你們好運。
+menu	Enter now.	現在進入。
+say	[Guide]\nHope you get everything you want...	[解說員]\n希望你們能得到想要的一切……
+say	[Guide]\nReally?\nSorry to hear that.	[解說員]\n真的嗎？\n真是遺憾。
+say	[Guide]\nBuilding Okolnir needs quite a long time.\n....even though it's only virtual...	[解說員]\n建造奧克尼勒需要相當長的時間。\n……就算它只是虛擬的……
+say	[Guide]\nIt takes about 12 - 13 hours to create the virtual realm.	[解說員]\n創造這個虛擬領域大約需要12～13個小時。
+say	[Guide]\nYou'll have to wait.	[解說員]\n你們得等一等。
+say	[Guide]\n... I've never seen you before.\nYou are strangers here. You'd better get out of here right now.	[解說員]\n……我從沒見過你。\n你們是外人吧。最好馬上離開這裡。
+say	[Wish Maiden]\nI am... Wish maiden.\nMourning in this virtual realm, Okolnir.\nOn behalf of the humanbeings who defeated God here.	[祈願女神]\n我是……祈願女神。\n在這個虛擬領域奧克尼勒中哀悼著，\n代替在此擊敗神的人類。
+say	[Wish Maiden]\nAre you ready to endure the trials to get the Goddess' glory?	[祈願女神]\n你們準備好承受試煉，以獲得女神的榮耀了嗎？
+menu	Yes, I am	是的，我準備好了
+menu	Sorry, I'll try later	抱歉，我晚點再來
+say	[Wish Maiden]\nI will test whether or not you deserve the Goddess shine...\nIsn't it simple?	[祈願女神]\n我會測試你們是否配得上女神的光輝……\n很簡單吧？
+say	[Wish Maiden]\nOkolnir is a virtual place.\nThere is no room for error there.\n^ff0000You only have one hour.^000000	[祈願女神]\n奧克尼勒是個虛擬的地方。\n在那裡沒有犯錯的餘地。\n^ff0000你們只有1個小時。^000000
+say	[Wish Maiden]\nIf you have not finished in that time, Okolnir will be destroyed, and I will go to rest.\nYou will have to wait again...	[祈願女神]\n如果時間內沒有完成，奧克尼勒就會毀滅，我也會去休息。\n你們就得再等一次……
+say	[Wish Maiden]\nAre you ready to go through?\n^4d4dffYou need to have 16 to 20 members present^000000.	[祈願女神]\n你們準備好通過了嗎？\n^4d4dff必須有16～20名成員在場^000000。
+say	[Wish Maiden]\nI will open the gate of Okolnir if your members are ready.	[祈願女神]\n如果你們的成員都準備好了，我就開啟奧克尼勒之門。
+menu	We are ready.	我們準備好了。
+menu	We need more time.	我們還需要一點時間。
+say	[Wish Maiden]\nNow I will open the gate of Okolnir where I am.\nI will wait for you on the top of Okolnir...	[祈願女神]\n現在我要在我所在之處開啟奧克尼勒之門。\n我會在奧克尼勒的頂端等你們……
+say	[Wish Maiden]\nI hope that you can complete all of the trials before the virtual Okolnir is destroyed...\nGood luck.	[祈願女神]\n希望你們能在虛擬的奧克尼勒毀滅前完成所有試煉……\n祝你們好運。
+say	[Wish Maiden]\nYou need to have 16 to 20 members present to open the gate of Okolnir.\nCome back when you are ready.	[祈願女神]\n必須有16～20名成員在場，才能開啟奧克尼勒之門。\n準備好了再來吧。
+say	[Wish Maiden]\nDon't hesitate to try.\nYou should catch the chance when it comes to you.\nJust gather your fellow members.	[祈願女神]\n不要猶豫，勇敢嘗試吧。\n機會來臨時就要好好把握。\n去召集你們的夥伴吧。
+say	[Wish Maiden]\n... Are you afraid of\nthe trials facing you?\n....	[祈願女神]\n……你們害怕\n眼前的試煉嗎？\n……
+say	[Wish Maiden]\nDo you think that you can defeat the Goddess shine easily?\nI feel disappointed by all of you.\nJust go away...	[祈願女神]\n你們以為能輕易贏得女神的光輝嗎？\n你們真讓我失望。\n走吧……
+say	[Wish Maiden]\nDo you wish to enter?\nOnly those prepared may enter here.\nYou must bring several items to enter Okolnir.	[祈願女神]\n你們想進去嗎？\n只有做好準備的人才能進入這裡。\n要進入奧克尼勒，必須帶幾樣東西來。
+say	[Wish Maiden]	[祈願女神]
+say	Dusk Glow\nDawn Essence\nCold Moonlight\nHazy Starlight.	黃昏的光芒\n黎明的清水\n冰冷的月光\n黑螢螢的星光。
+say	[Wish Maiden]\nPlease bring those four things, 10 Agate, 10 Rose Quartz, and 20 Elunium,\na Heavenly Maiden's Robe, as well as 100 Soft feathers.	[祈願女神]\n請帶來這4樣東西，還有10個瑪瑙、10個玫瑰石英、20個鋁、\n1件薄紗圍巾，以及100個柔軟的羽毛。
+say	Goddess Tear\nValkyrie's Token\nBrynhild Armor Piece\nHero Remains\nValkyrie Armor\nAndvari's Ring.	女神的眼淚\n巴基力的象徵\n布林喜德的鎧甲一角\n英雄的遺骸\n巴基力的鎧甲\n安德巴里的戒指。
+say	[Wish Maiden]\nYou must bring those six things, 10 Gold, and 20 Elunium.\nMany Valhala's Flowers are also required as an offering.	[祈願女神]\n你們必須帶來這6樣東西、10個黃金和20個鋁。\n另外還需要許多巴哈拉的花作為供品。
+say	[Wish Maiden]\nOnce all of those are prepared, the gate will open.	[祈願女神]\n只要這些都準備好，門就會開啟。
+say	[Wish Maiden]\n.... \n...........The Goddess shines brightly down on you, you should be stronger to deserve it...	[祈願女神]\n……\n…………女神的光輝明亮地照耀著你們，你們必須變得更強，才配得上它……
+say	[Wish Maiden]\nRemember...\nYou need to collect many soft feathers.\nI hope that your dreams come true.	[祈願女神]\n記住……\n你們需要收集很多柔軟的羽毛。\n願你們的夢想成真。
+say	[Wish Maiden]\nI will answer all your requests if you bring these to me.	[祈願女神]\n只要你們把這些帶來，我就會回應你們所有的請求。
+say	[Wish Maiden]\nBring me the one who brought you to this place.\n.. Deliver him to my will.	[祈願女神]\n把帶你們來這裡的人帶到我面前。\n……將他交給我的意志。
+say	[Wish Maiden]\n...You are not qualified.	[祈願女神]\n……你們沒有資格。
+say	There are too many people, you can't enter.	人數太多，無法進入。
+menu	Seyren Windsor	闇●騎士領主
+menu	Kathryne Keyron	闇●超魔導師
+menu	Cecil Damon	闇●神射手
+menu	Margaretha Sorin	闇●神官
+menu	Eremes Guile	闇●十字刺客
+menu	Howard Alt-Eisen	闇●神工匠
+say	The Warp Gate responds to the Crystal Key.	傳送門對水晶鑰匙產生了反應。
+say	You need the Crystal Key to activate the Warp Gate.	必須有水晶鑰匙才能啟動傳送門。
+menu	Piamette	匹阿漫特
+menu	One white bird has dropped with its wing pierced by an arrow.	一隻白鳥被箭射穿了翅膀，墜落下來。
+menu	One bird is caught in a snare, and dropped into a lake.	一隻鳥被陷阱捕獲，掉進了湖裡。
+menu	One bird has died trapped in it's cage.	一隻鳥被困在籠子裡死去了。
+menu	One bird was poisoned to death.	一隻鳥被毒死了。
+menu	One bird vomited blood while singing seven days and seven nights.	一隻鳥唱了七天七夜，吐血而亡。
+menu	The last one broke her neck wriggling to get out of from it's eggshell!	最後一隻想從蛋殼裡掙扎出來，結果折斷了脖子！
+menu	Ball of Piamette	匹阿漫特之球
+menu	Violy	薇歐莉
+menu	Ancient Mimic	狂暴邪惡箱
+say	[Wish Maiden]\nAs I declared, I will give the Goddess' shine to you.\nYou have the requirements to carry it...	[祈願女神]\n如我所宣告的，我會將女神的光輝賜給你們。\n你們具備承載它的條件……
+say	[Wish Maiden]\nYou will be granted the power of the great Valkyrie...	[祈願女神]\n你們將獲得偉大的巴基力之力……
+say	[Wish Maiden]\nI will give you some things for fun.\nAll of you enjoy them together...	[祈願女神]\n我會給你們一些好玩的東西。\n大家一起好好享受吧……
+say	[Wish Maiden]\nGo to Rachel and Juno to meet the Ravies sisters.	[祈願女神]\n去拉赫和朱諾見拉比斯姊妹吧。
+say	[Wish Maiden]\nI will open the gate for you to come back here.\n...Okolnir won't last forever...	[祈願女神]\n我會為你們開啟回到這裡的門。\n……奧克尼勒不會永遠存在……
+say	[Wish Maiden]\nAs I declared, you are worthy of holding the {*}.\nHowever, you do not have the requirements on you...	[祈願女神]\n如我所宣告的，你們有資格持有{*}。\n可是，你們身上並沒有具備所需的條件……
+say	[Wish Maiden]\n...Did you forget something?	[祈願女神]\n……你們是不是忘了什麼？
+say	[Wish Maiden]\nAll of you worked together as a team...\nHumans are strong when they are united, but are easily swayed by lust.	[祈願女神]\n你們全體團結合作……\n人類團結時很強大，卻也容易被慾望左右。
+say	[Wish Maiden]\nHumans are imperfect, so their chief god is there for them when they need help.\n....	[祈願女神]\n人類並不完美，所以在他們需要幫助時，主神會在他們身邊。\n……
+say	[Wish Maiden]\nAlways be real.\nDo not regret your actions...	[祈願女神]\n永遠保持真誠。\n不要後悔自己的所作所為……
+say	[Ledrion]\nHm? I'm afraid that you've\nmisunderstood me earlier...\nYou're not ready to see\nme until you bring enough\nof your group members with you.	[雞婆]\n嗯？恐怕你誤會我剛才的意思了……\n你得帶足夠的團隊成員一起來，\n才有資格見我。
+say	[Ledrion]\nAh, you've brought the\nlast ticket from Rospii.\nNow I'm convinced that\nyou and your group really\nwork well together. Good\njob on passing the trials!	[雞婆]\n啊，你帶來了羅斯皮的最後一張票。\n現在我相信你和你的團隊真的合作無間。\n恭喜你們通過試煉！
+say	[Ledrion]\nYour group must truly\nunderstand the value of\nteamwork. And thanks to\nyou, I've won the bet! Er, but\nwhat's more important is you\nproving my faith in you guys.	[雞婆]\n你們的團隊一定真正明白團隊合作的價值。\n多虧了你們，我打賭贏了！呃，\n更重要的是，你們證明了我沒有看錯人。
+say	[Ledrion]\nI'm really proud of\nyou guys for your great\naccomplishment. Here...\nYou deserve a real reward!	[雞婆]\n我真的以你們的偉大成就為榮。\n來……\n這是你們應得的真正獎賞！
+say	[Ledrion]\nWell, I hope you like it!\nIf you can't use it, then\nwhy don't you share it with\nsomeone in your guild? Feel\nfree to come back if you want\nto try my trials again, okay?	[雞婆]\n希望你會喜歡！\n如果你用不到，\n何不分給公會裡的其他人？\n想再挑戰我的試煉，隨時歡迎回來，好嗎？
+say	[Ledrion]\nOnce again, I'd like to\nthank you. I'm not sure\nif we'll ever meet again,\nbut I'll be praying for you as\nyou go on your adventures.	[雞婆]\n再一次謝謝你。\n不知道我們還會不會再見面，\n但我會在你冒險的路上為你祈禱。
+say	[Ledrion]\nHm? Why aren't your\ncomrades with you?\nYou must bring your\ngroup members here to\nproceed with these trials.	[雞婆]\n嗯？你的夥伴怎麼沒跟你一起來？\n你必須帶團隊成員來這裡，\n才能繼續進行試煉。
+say	[Ledrion]\nAren't you supposed to\nask one a Swordman or\nMage Class member of \nyour group to bring a ticket\nover to Gatan right now?	[雞婆]\n你現在不是應該請團隊裡的劍士系或魔法師系成員，\n把票送去給蓋坦嗎？
+say	[Ledrion]\nGreat, you've brought\nme the eighth ticket from\nLospii. Your group must\nwork pretty well together,\neh? It usually isn't easy to\ngather people like that...	[雞婆]\n太好了，你帶來了羅斯皮的第8張票。\n你們的團隊合作得很不錯嘛？\n要湊到這樣的一群人通常可不容易……
+say	[Ledrion]\nPlease keep up the good\nwork until you finish all\nof the trials, okay? Here's\na little reward for your\neffort thus far, and the\nnineth ticket for your guild.	[雞婆]\n請繼續保持，直到完成所有試煉，好嗎？\n這是給你們到目前為止的努力的小小獎勵，\n還有給你們公會的第9張票。
+say	[Ledrion]\nPlease give that ticket\nto someone in your guild\nthat's a Swordman or Mage\nClass character, and tell\nhim to deliver it to Gatan.\nOkay? I'll be seeing you.	[雞婆]\n請把這張票交給公會裡的劍士系或魔法師系角色，\n請他送去給蓋坦。\n好嗎？待會見。
+say	[Ledrion]\nHm? Aren't you supposed to\nask a Mage Class character\nin your group to deliver\na ticket to Gatan?	[雞婆]\n嗯？你不是應該請團隊裡的魔法師系角色\n把票送去給蓋坦嗎？
+say	[Ledrion]\nI see that you've brought\nme the fourth ticket from\nLospii. Good work, good work.\nPlease hang in there, and\nfinish all the trials we've\nset before you guys, alright?	[雞婆]\n我看到你帶來了羅斯皮的第4張票。\n做得好，做得好。\n請撐下去，把我們為你們安排的試煉全部完成，好嗎？
+say	[Ledrion]\nHere's a little something\nto reward you for your\nefforts for now. Now, please\ngive this ticket to a Mage\nClass character, and tell\nhim to bring it to Gatan.	[雞婆]\n這是給你們目前努力的一點小獎勵。\n好了，請把這張票交給魔法師系角色，\n請他帶去給蓋坦。
+say	[Ledrion]\nYou didn't finish what\nI asked you to do, did you?\nIt's not time for you to\ncome to me, not yet.	[雞婆]\n我交代你的事你還沒做完吧？\n現在還不是你來找我的時候。
+say	[Ledrion]\nAs I mentioned earlier,\nI'm challenging guild\nparties with missions\nthat will require \ncooperation between\nthe group members.	[雞婆]\n我之前說過，\n我正在向公會隊伍發起挑戰，\n這些任務需要團隊成員之間的合作。
+say	[Ledrion]\nThese challenges are\nsomething of a relay\nrace, where we'll ask\nfor an item to be passed\nto a member of a specific\nClass to deliver for us.	[雞婆]\n這些挑戰有點像接力賽，\n我們會要求把一樣物品\n傳給特定職業系的成員，由他替我們送過去。
+say	[Ledrion]\nOf course, we, the\nadministrators of this\ntest, might add our own\nlittle challenges here and\nthere to see just how\ncapable your group is.	[雞婆]\n當然，我們這些負責測驗的管理者，\n也可能會在這裡那裡加上一些小挑戰，\n看看你們的團隊到底有多少能耐。
+say	[Ledrion]\nWhy don't you give it\na shot? You won't lose\nanything by trying our\ntest. I guarantee that\nyou'll benefit from\nour little exercise.	[雞婆]\n要不要試試看？\n參加我們的測驗不會有任何損失。\n我保證你們會從這個小小的練習中獲益。
+say	[Ledrion]\nHeh! Let's start with you!\nHere, take this ticket, and\ngive it to a Swordman Class\nmember of your guild, and\nask him to bring it to Gatan.\nThe relay has started~	[雞婆]\n嘿！就從你開始吧！\n來，拿著這張票，\n交給你公會裡的劍士系成員，\n請他帶去給蓋坦。\n接力開始了～
+say	[Ledrion]\nNow, since you're the\none that started the relay,\nyou'll have to come back\nto me later on. Don't\nworry, we'll let you know\nonce the time is right.	[雞婆]\n好了，既然接力是你開始的，\n之後你還得回來找我。\n別擔心，時候到了我們會通知你。
+say	[Ledrion]\nAs leader of your\nParty, you should\nalways think of what\nwould be best for all\nof your partners.	[雞婆]\n身為隊長，\n你應該時時想著\n怎麼做對所有夥伴最好。
+say	[Ledrion]\nI'm sorry, but there's\nnothing I can really offer\nyou... Unless you formed\na Party and became its\nleader, there's absolutely\nnothing I can do for you...	[雞婆]\n抱歉，我實在沒什麼能提供給你的……\n除非你組了隊伍並成為隊長，\n不然我完全幫不上忙……
+say	[Ledrion]\nAh, pleased to make your\nacquaintance, adventurer.\nI am Ledrion, a man of great\nintelligence, mystery, and\nmost importantly, wealth.\nYes, I'm a philanthropist.	[雞婆]\n啊，很高興認識你，冒險家。\n我是雞婆，一個極有智慧、充滿神秘，\n而且最重要的是，非常有錢的人。\n沒錯，我是個慈善家。
+say	[Ledrion]\nI'm always working to make\na meaningful contribution\nto all of Rune-Midgarts, which\nbrings me to why I am here.\nThere are many adventurers like you, but we have a problem.	[雞婆]\n我一直致力於為整個盧恩-米德加茲王國做出有意義的貢獻，\n這也是我來這裡的原因。\n像你這樣的冒險家很多，但我們遇到了一個問題。
+say	[Ledrion]\nSo many adventurers have\nchosen the ways of greed,\nand have forgotten how to\nwork well together with their\ncolleagues. Such selfishness\nsickens me to no end! Ugh!	[雞婆]\n太多冒險家選擇了貪婪之道，\n忘記了怎麼和夥伴好好合作。\n這種自私真讓我反感到極點！呃！
+say	[Ledrion]\nI may not be an adventurer,\nbut I have the money to do\nsomething. I am hosting\nmy own little challenge\nto adventurers to encourage\ncamaraderie and teamwork.	[雞婆]\n我或許不是冒險家，\n但我有錢能做點事。\n我舉辦了自己的小挑戰，\n鼓勵冒險家之間的情誼與團隊合作。
+say	[Ledrion]\nPlease, I invite you to\ngive it a try! Allow me to\nstate some of my conditions.\nFirstly, you must be part of\na group of 6 or more members,\nsuch as a Party or a Guild.	[雞婆]\n誠摯邀請你來試試看！\n讓我說明一下條件。\n第一，你必須屬於一個6人以上的團體，\n例如隊伍或公會。
+say	[Ledrion]\nSecondly, only the leader\nof the group can begin the\nfirst part of my challenge.\nIf you are not the leader,\nlet him know that he should\nspeak to me for the challenge.	[雞婆]\n第二，只有團體的領導者\n才能開始我的挑戰的第一部分。\n如果你不是領導者，\n請告訴他來找我接受挑戰。
+say	[Ledrion]\nThirdly, you must have a\nSwordman Class, Mage Class,\nAcolyte Class, Archer Class,\nThief Class, and Merchant\nClass character to complete\nthe challenges you'll receive.	[雞婆]\n第三，你們必須有劍士系、魔法師系、\n服事系、弓箭手系、盜賊系和商人系的角色，\n才能完成你們將接到的挑戰。
+say	[Ledrion]\nTranscended characters\nare good too. Fourthly, all\ngroup members must be\nat least Base Level 40.\nEverything else, well,\nyou'll learn along the way.	[雞婆]\n轉生後的角色也可以。\n第四，所有團體成員的基本等級\n至少要40。\n其他的嘛，你們之後就會知道了。
+say	[Ledrion]\nDon't fret, I won't have you\njumping through hoops for\nno reason at all. I'll provide\nplenty of rewards as an\nincentive for your group.\nWould you like to participate?	[雞婆]\n別擔心，我不會無緣無故要你們瞎忙。\n我會準備豐富的獎勵\n作為你們團體的動力。\n你想參加嗎？
+say	[Ledrion]\nGreat! Let's see...\nWell, you meet all the\nrequirements. It looks\nlike I'll win the bet! Er, let\nme give you your first\nset of instructions.	[雞婆]\n太好了！我看看……\n嗯，你符合所有條件。\n看來我打賭會贏了！呃，\n我先給你第一組指示吧。
+say	[Ledrion]\nJust--^666666*Cough!*^000000\nLemme clear my\nthroat for a second...	[雞婆]\n先──^666666咳！^000000\n讓我清一下喉嚨……
+say	[Ledrion]\nThat's great! Still,\nyou're not ready to tackle\nmy little challenge until\nyou fulfill all of my\nconditions. Come back\nonce you do that, alright?	[雞婆]\n很好！不過，\n在你符合我所有的條件之前，\n還沒準備好接受我的小挑戰。\n符合條件之後再來吧，好嗎？
+say	[Ledrion]\nReally? Trust me, this\nlittle challenge will be\nworthwhile for you, and it\nwould bring a greater sense\nof solidarity and teamwork\nto Rune-Midgarts. It's win-win!	[雞婆]\n真的嗎？相信我，這個小挑戰對你來說很值得，\n而且能為盧恩-米德加茲王國\n帶來更強的團結與團隊合作。\n這是雙贏啊！
+say	[Gatan]\nSay, aren't you forgetting\nsomething? Try to remember...\nEarlier, you received some\ninstructions, didn't you?	[蓋坦]\n喂，你是不是忘了什麼？\n想想看……\n你之前應該有收到一些指示吧？
+say	[Gatan]\nSay, I don't think it's\nyour turn to meet up with\nme. I think you need to ask a\nThief or Acolyte Class member\nof your group to bring the\ntenth ticket to Bafhail.	[蓋坦]\n喂，我想現在還沒輪到你來找我。\n你應該要請團隊裡的盜賊系或服事系成員，\n把第10張票帶去給巴夫海爾。
+say	[Gatan]\nAh, very nice! Please\ngive this ticket to a Thief\nor Acolyte Class member\nof your group, and ask him\nto bring it to Bafhail. Ah, and\nhere's a little reward for you~	[蓋坦]\n啊，很好！請把這張票交給團隊裡的盜賊系或服事系成員，\n請他帶去給巴夫海爾。\n啊，這是給你的小獎勵～
+say	[Gatan]\nAlright, get that done.\nI'll see you around.	[蓋坦]\n好了，快去辦吧。\n再見囉。
+say	[Gatan]\nGreat, you gained some\nlevels, just like I asked.\nLet me find your next--I swore\nI left it around somewhere--\nand I'll give you your next set\nof instructions. Hang on...	[蓋坦]\n太好了，你照我說的提升了等級。\n讓我找找你的下一個──我發誓我放在這附近的──\n然後我再給你下一組指示。等一下……
+say	[Gatan]\nYour mission is to\ngain 3 more Base Levels.\nCome see me during my\nworking hours once you\naccomplish that, alright?	[蓋坦]\n你的任務是再提升3個基本等級。\n完成之後，在我的上班時間來找我，好嗎？
+say	[Gatan]\nI can't tell you exactly\nwhen I work, but my work\nhours are in the afternoon...\nPacific Standard Time, anyway.\nI might not be here if you\ncome here too late, alright?	[蓋坦]\n我沒辦法告訴你我確切的上班時間，\n不過我是在下午上班……\n太平洋標準時間就是了。\n你太晚來的話我可能不在喔，好嗎？
+say	[Gatan]\nYour mission is to\ngain 2 more Base Levels.\nCome see me during my\nworking hours once you\naccomplish that, alright?	[蓋坦]\n你的任務是再提升2個基本等級。\n完成之後，在我的上班時間來找我，好嗎？
+say	[Gatan]\nGreat, you gained a\nlevel, just like I asked.\nLet me find your next--I swore\nI left it around somewhere--\nand I'll give you your next set\nof instructions. Hang on...	[蓋坦]\n太好了，你照我說的提升了1級。\n讓我找找你的下一個──我發誓我放在這附近的──\n然後我再給你下一組指示。等一下……
+say	[Gatan]\nYour mission is to\ngain 1 more Base Level.\nCome see me during my\nworking hours once you\naccomplish that, alright?	[蓋坦]\n你的任務是再提升1個基本等級。\n完成之後，在我的上班時間來找我，好嗎？
+say	[Gatan]\nOh, um... Is that...?\nThat's a ticket from\nLedrion, huh? (^666666Nuts! I've\ngot to work now?^000000) It's nice\nto meet you. I'm Gatan.	[蓋坦]\n喔，呃……那是……？\n那是雞婆給的票吧？（^666666可惡！我現在得工作了嗎？^000000）\n很高興認識你。我是蓋坦。
+say	[Gatan]\nWell, now I've got a little\ntest for you. You ready?\nYour objective is to gain\nmore levels! Let's see...\nWhat would be fair?	[蓋坦]\n好，現在我要給你一個小測驗。準備好了嗎？\n你的目標是提升更多等級！我看看……\n怎樣才算公平呢？
+say	[Gatan]\nActually, you're already\npretty strong. I don't feel\nlike doing much work either,\nso we'll just say that you\nfinished my test, alright?\nJust don't tell anyone!	[蓋坦]\n其實，你已經相當強了。\n我也不太想做太多事，\n所以就當你通過我的測驗了，好嗎？\n只是別告訴任何人喔！
+say	[Gatan]\nHold on a second...\nI'm supposed to tell\nyou something... Give\nme a minute, will you?	[蓋坦]\n等一下……\n我應該要跟你說些什麼……\n給我一點時間，好嗎？
+say	[Gatan]\nYou're pretty strong,\nbut it wouldn't kill\nyou to gain 1 more\nBase Level. Go ahead\nand do that, alright?	[蓋坦]\n你已經相當強了，\n不過再升1個基本等級也不會要你的命。\n去升一下吧，好嗎？
+say	[Gatan]\nI'll go ahead and take\nyour ticket now. Come\nback after you finish what\nI've asked, and then we can\nmove on to the next part.	[蓋坦]\n你的票我就先收下了。\n完成我交代的事之後再回來，\n我們就可以進行下一部分。
+say	[Gatan]\nYou're pretty strong,\nbut it wouldn't kill\nyou to gain 2 more\nBase Levels. Go ahead\nand do that, alright?	[蓋坦]\n你已經相當強了，\n不過再升2個基本等級也不會要你的命。\n去升一下吧，好嗎？
+say	[Gatan]\nYou know, you'd probably\nbenefit from being just\na little bit stronger. Now\ngo out and gain 3 Base\nLevels for me, okay?	[蓋坦]\n你知道嗎，你再稍微變強一點應該會比較好。\n好了，去幫我升3個基本等級吧，好嗎？
+say	[Gatan]\nOh, um... Is that...?\nThat's a ticket from\nLedrion, huh? It's nice\nto meet you. I'm Gatan.	[蓋坦]\n喔，呃……那是……？\n那是雞婆給的票吧？\n很高興認識你。我是蓋坦。
+say	[Gatan]\nI'm not on shift right\nnow, though: even I need\nto take some off time to\navoid getting swamped with\nwork. Come back to me during\nmy work hours, alright?	[蓋坦]\n不過我現在沒在值班：\n就連我也需要休息一下，\n免得被工作淹沒。\n請在我的上班時間再來找我，好嗎？
+say	[Gatan]\nI can't tell you exactly\nwhen I'm working (^666666well,\nI just want to avoid working\naltogether to be honest^000000) but\ncome back in the afternoon,\nPacific Standard Time, that is.	[蓋坦]\n我沒辦法告訴你我確切什麼時候上班\n（^666666嗯，說實話，我只是想完全不工作^000000），\n不過請在下午來，\n就是太平洋標準時間的下午。
+say	[Gatan]\nSay, it's not time for\nyou to meet up with me\njust yet. I think you need\nto ask an Acolyte Class\nmember in your group to bring\nyour sixth ticket to Bafhail.	[蓋坦]\n喂，現在還不是你來找我的時候。\n你應該要請團隊裡的服事系成員，\n把第6張票帶去給巴夫海爾。
+say	[Gatan]\nAh, very nice! Please\ngive this ticket to an\nAcolyte Class member\nof your group, and ask him\nto bring it to Bafhail. Ah, and\nhere's a little reward for you~	[蓋坦]\n啊，很好！請把這張票交給團隊裡的服事系成員，\n請他帶去給巴夫海爾。\n啊，這是給你的小獎勵～
+say	[Gatan]\nNow I work three hours\njust before I have lunch,\nand three hours around\nmidnight. Go ahead and\nlook me up around those\ntimes. A bit confusing, I know~	[蓋坦]\n現在我在午餐前工作3個小時，\n半夜前後再工作3個小時。\n在那些時間來找我吧。\n我知道有點複雜啦～
+say	[Gatan]\nDid you give that ticket\nto the Thief Class member\nof your group? ^666666*Yawn*^000000 If you\nwanna finish all of these\nchallenges, then that's\nwhat you gotta do~	[蓋坦]\n你把那張票交給團隊裡的盜賊系成員了嗎？\n^666666（打哈欠）^000000\n如果你想完成所有挑戰，\n就得那樣做喔～
+say	[Gatan]\nAh, very nice!\nNow please give this\nticket to the Thief Class\nmember of the your group,\nand ask him to deliver\nit to Bafhail. Easy, right?	[蓋坦]\n啊，很好！\n現在請把這張票交給團隊裡的盜賊系成員，\n請他送去給巴夫海爾。\n很簡單吧？
+say	[Gatan]\nHere you are...\nJust a little\nsomething for\nyour troubles~	[蓋坦]\n給你……\n一點小東西，\n辛苦你了～
+say	[Gatan]\nDon't forget to make\nsure that Bafhail gets\nthat ticket from a Thief\nClass character in your\ngroup. I'll see you around.	[蓋坦]\n別忘了確認，要由團隊裡的盜賊系角色\n把那張票交給巴夫海爾。\n再見囉。
+say	[Gatan]\nNice work. I guess\nthat Ledrion really knows\ngood adventurers when he\nsees them. Now, you mind\nwaiting a bit? Um, there's\nsomething I have to give you...	[蓋坦]\n幹得好。看來雞婆真的很會看人，\n一眼就認得出好冒險家。\n好了，你介意稍等一下嗎？呃，\n我有東西要給你……
+say	[Gatan]\nYou didn't forget that\nyou had to gain 3 more\nBase Levels, did you?\nOh, and come back during\nmy regular working hours.\nDon't bother me when I'm off~	[蓋坦]\n你沒忘記還要再提升3個基本等級吧？\n喔，還有，請在我的正常上班時間回來。\n我下班的時候別來吵我～
+say	[Gatan]\nI'll tell you when I work\none more time: come from\n11 AM to 2 PM, or 12 AM to\n3 AM, Pacific Standard Time.\nGood luck to you, alright?	[蓋坦]\n我再說一次我的上班時間：\n太平洋標準時間上午11點到下午2點，\n或是凌晨12點到3點來。\n祝你好運，好嗎？
+say	[Gatan]\nYou didn't forget that\nyou had to gain 2 more\nBase Levels, did you?\nOh, and come back during\nmy regular working hours.\nDon't bother me when I'm off~	[蓋坦]\n你沒忘記還要再提升2個基本等級吧？\n喔，還有，請在我的正常上班時間回來。\n我下班的時候別來吵我～
+say	[Gatan]\nYou didn't forget that\nyou had to gain 1 more\nBase Level, did you?\nOh, and come back during\nmy regular working hours.\nDon't bother me when I'm off~	[蓋坦]\n你沒忘記還要再提升1個基本等級吧？\n喔，還有，請在我的正常上班時間回來。\n我下班的時候別來吵我～
+say	[Gatan]\nLedrion wanted me to give\na little test if any Swordman\nClass guys brought me a ticket,\nand were working with a group.\nReady? Increasing your Base\nLevel will be my test for you.	[蓋坦]\n雞婆要我在劍士系的人帶票來，\n而且是跟團隊一起行動時，給他們一個小測驗。\n準備好了嗎？我給你的測驗就是提升基本等級。
+say	[Gatan]\nI'll keep your ticket.\nWhen you're finished, please come back.	[蓋坦]\n你的票我先收著。\n完成之後請再回來。
+say	[Gatan]\nHate to tell you, but\nI'm not on duty right now.\nYou should really come back\nand talk to me during my\nwork hours, okay? I need\nmy rest from work, you know?	[蓋坦]\n很抱歉，我現在沒在值班。\n你真的應該在我的上班時間再來找我，好嗎？\n我也需要休息的，你知道吧？
+say	[Gatan]\nI'll tell you when I work,\njust don't forget: come from\n11 AM to 2 PM, or 12 AM to\n3 AM, Pacific Standard Time.\nGood luck to you, alright?	[蓋坦]\n我告訴你我的上班時間，可別忘了：\n太平洋標準時間上午11點到下午2點，\n或是凌晨12點到3點來。\n祝你好運，好嗎？
+say	[Gatan]\nHey, nice meeting you.\nI'm Gatan. I'm not up to\nmuch, just helping out\na friend. He's loaded, but\nhe's also a really good guy.\nWorking me to the bone, though.	[蓋坦]\n嘿，很高興認識你。\n我是蓋坦。我沒在忙什麼，\n只是在幫朋友的忙。他很有錢，\n人也很好。\n不過把我操得要死就是了。
+say	[Bafhail]\nYou must be confused...\nIt's not time for you\nto see me just yet.\nHave you tried meeting\nwith any of the other guys?	[巴夫海爾]\n你一定搞混了……\n現在還不是你來找我的時候。\n你有試著去找其他人嗎？
+say	[Bafhail]\nDid you give that ticket\nto an Archer or Merchant\nClass member of your group?\nJust a reminder in case\nyou've already forgotten.	[巴夫海爾]\n你把那張票交給團隊裡的弓箭手系\n或商人系成員了嗎？\n怕你忘了，提醒你一下。
+say	[Bafhail]\nWell, it looks like you came\nat the right time and brought\neverything I asked. Good work.\nPlease take your next ticket\nand this small reward for you.	[巴夫海爾]\n嗯，看來你在對的時間來了，\n也帶齊了我要的所有東西。做得好。\n請收下你的下一張票和這份小獎勵。
+say	[Bafhail]\nMake sure that you give\nthat ticket to an Archer\nor Merchant Class member\nof your group, and have him\nbring it to a boy named Lospii.\nGoodbye now, and good luck~	[巴夫海爾]\n記得把那張票交給團隊裡的弓箭手系\n或商人系成員，\n請他帶去給一個叫羅斯皮的男孩。\n那就再見了，祝你好運～
+say	[Bafhail]\nMy mission for you is\nto bring me some items\nat the right time. I'll only\naccept your items for 3 hours\nonce the day starts, and for 3\nhours in the middle of the day.	[巴夫海爾]\n我給你的任務是\n在對的時間帶一些物品給我。\n我只在一天開始後的3個小時，\n以及中午的3個小時收你的物品。
+say	[Bafhail]\nI need\n^4D4DFF20 Frills^000000,\n^4D4DFF20 Anolian Skins^000000, and\n^4D4DFF20 Horrendous Hairs^000000.\nDon't forget now, alright?	[巴夫海爾]\n我需要\n^4D4DFF20個傘蜥頸^000000、\n^4D4DFF20個虎蜥皮^000000和\n^4D4DFF20個蛇髮^000000。\n可別忘了喔，好嗎？
+say	[Bafhail]\nOh, isn't that ticket...?\nAh, good, good. Judging\nfrom your Job, Gatan must\nhave sent you, right? Nice\nto meet you, I'm Bafhail~\nNow, let's get to business.	[巴夫海爾]\n喔，那不是那張票嗎……？\n啊，很好很好。從你的職業來看，\n一定是蓋坦派你來的吧？\n很高興認識你，我是巴夫海爾～\n好，我們來談正事吧。
+say	[Bafhail]\nMy mission is\nfor you to collect\n^4D4DFF20 Frills^000000,\n^4D4DFF20 Anolian Skins^000000, and\n^4D4DFF20 Horrendous Hairs^000000.	[巴夫海爾]\n我的任務是要你收集\n^4D4DFF20個傘蜥頸^000000、\n^4D4DFF20個虎蜥皮^000000和\n^4D4DFF20個蛇髮^000000。
+say	[Bafhail]\nUnderstood?\nAlright then, if you'll\njust hand me your ticket,\nyou can start gathering\nthose items I listed.\nI'll see you later~	[巴夫海爾]\n懂了嗎？\n那好，只要你把票交給我，\n就可以開始收集我列出的物品了。\n待會見～
+say	[Bafhail]\nUnderstood?\nUnderstood?\nAlright then, if you'll\njust hand me your ticket,\nyou can start gathering\nthose items I listed.\nI'll see you later~	[巴夫海爾]\n懂了嗎？\n懂了嗎？\n那好，只要你把票交給我，\n就可以開始收集我列出的物品了。\n待會見～
+say	[Bafhail]\nOh, isn't that ticket...?\nAh, good, good. Judging\nfrom your Job, Gatan must\nhave sent you, right? Nice\nto meet you, I'm Bafhail~	[巴夫海爾]\n喔，那不是那張票嗎……？\n啊，很好很好。從你的職業來看，\n一定是蓋坦派你來的吧？\n很高興認識你，我是巴夫海爾～
+say	[Bafhail]\nWould you mind coming \nback to me later? Now\nisn't the right time to talk\nto me. I'm available for 3\nhours at the start of the day,\nand 3 hours in midday.	[巴夫海爾]\n你介意晚點再來找我嗎？\n現在不是跟我談話的時候。\n我在一天開始後的3個小時，\n以及中午的3個小時有空。
+say	[Bafhail]\nDo me a favor and make\nsure that the Merchant\nClass character in your\ngroup delivers that ticket\nto Lospii. Alright, I guess\nI'll see you later, then.	[巴夫海爾]\n幫我個忙，確認團隊裡的商人系角色\n把那張票送去給羅斯皮。\n好了，那就待會見吧。
+say	[Bafhail]\nRemember to bring me\nthe items I requested\nat the right time, during\nthe 3 hours after noon or\n3 hours in the early evening.\nNow, I want you to bring...	[巴夫海爾]\n記得在對的時間，\n也就是中午過後的3個小時，\n或傍晚的3個小時，\n把我要的物品帶來。\n好，我要你帶來的是……
+say	[Bafhail]\n^4D4DFF10 Tongues^000000,\n^4D4DFF10 Leopard Claws^000000, and\n^4D4DFF10 Poisonous Toad Skins^000000.\nI'll be waiting for you here\nand will accept those items\nwhen the time is right.	[巴夫海爾]\n^4D4DFF10個細長舌頭^000000、\n^4D4DFF10個花豹指甲^000000和\n^4D4DFF10個牛蛙之皮^000000。\n我會在這裡等你，\n時間對了就收下那些物品。
+say	[Bafhail]\nRemember that your\nmission from me is\nto collect some items,\nand to bring them to\nme at the right time.	[巴夫海爾]\n記住，我給你的任務是\n收集一些物品，\n並在對的時間帶來給我。
+say	[Bafhail]\nI'll only accept your\nitems for 3 hours after\nthe day starts, and for\n3 hours during midday.\nThese are the items\nthat I want you to bring...	[巴夫海爾]\n我只在一天開始後的3個小時，\n以及中午的3個小時收你的物品。\n我要你帶來的物品是……
+say	[Bafhail]\n^4D4DFF10 Dark Masks^000000,\n^4D4DFF10 Dokebi Horns^000000, and\n^4D4DFF10 PecoPeco Feathers^000000.\nI'll be here waiting for\nyou during the hours\nI just described, okay?	[巴夫海爾]\n^4D4DFF10個黑色覆面^000000、\n^4D4DFF10個土人之角^000000和\n^4D4DFF10個七彩大嘴鳥之羽^000000。\n我會在剛才說的時間\n在這裡等你，好嗎？
+say	[Bafhail]\nAlright, let's get down\nto what you came for.\nMy mission is for you to\ncollect some items, and\nfor you to bring them at\nthe right time. Bring me...	[巴夫海爾]\n好了，來談你來這裡的目的吧。\n我的任務是要你收集一些物品，\n並在對的時間帶來。\n請帶給我……
+say	[Bafhail]\n^4D4DFF10 Dark Masks^000000,\n^4D4DFF10 Dokebi Horns^000000, and\n^4D4DFF10 PecoPeco Feathers^000000.	[巴夫海爾]\n^4D4DFF10個黑色覆面^000000、\n^4D4DFF10個土人之角^000000和\n^4D4DFF10個七彩大嘴鳥之羽^000000。
+say	[Bafhail]\n^4D4DFF10 Tongues^000000,\n^4D4DFF10 Leopard Claws^000000, and\n^4D4DFF10 Poisonous Toad Skins^000000.	[巴夫海爾]\n^4D4DFF10個細長舌頭^000000、\n^4D4DFF10個花豹指甲^000000和\n^4D4DFF10個牛蛙之皮^000000。
+say	[Bafhail]\nOh, did you already\ndeliver the ticket that\nI gave you? If that's the\ncase, we won't have any\nbusiness with each other\nfor a while, I suppose.	[巴夫海爾]\n喔，你已經把我給你的票送出去了嗎？\n如果是這樣，\n我們暫時應該沒什麼事要談了。
+say	[Bafhail]\nPlease give that\nticket to the Archer\nClass member of your\ngroup, and have him\ndeliver it to Lospii, okay?\nGood luck on your travels~	[巴夫海爾]\n請把那張票交給團隊裡的弓箭手系成員，\n請他送去給羅斯皮，好嗎？\n祝你旅途順利～
+say	[Bafhail]\nYour mission\nis to bring me\n^4D4DFF10 Wooden Hearts^000000,\n^4D4DFF10 Wolf Claws^000000, and\n^4D4DFF10 Shoulder Protectors^000000\nduring hours I accept items.	[巴夫海爾]\n你的任務\n是在我收物品的時間，\n帶給我\n^4D4DFF10個樹木心臟^000000、\n^4D4DFF10個狼指甲^000000和\n^4D4DFF10個木製護肩^000000。
+say	[Bafhail]\nRemember that I only\naccept items from 8 AM\nto 11 AM, and from 9 PM\nto 12 AM. That's Pacific\nStandard Time. Don't forget!	[巴夫海爾]\n記住，我只在上午8點到11點，\n以及晚上9點到12點收物品。\n是太平洋標準時間喔。可別忘了！
+say	[Bafhail]\nYour mission\nis to bring me\n^4D4DFF10 Fish Tails^000000,\n^4D4DFF10 Porcupine Quills^000000, and\n^4D4DFF10 Elder Pixie's Moustaches^000000\nduring hours I accept items.	[巴夫海爾]\n你的任務\n是在我收物品的時間，\n帶給我\n^4D4DFF10個魚尾^000000、\n^4D4DFF10個刺蝟尖刺^000000和\n^4D4DFF10個老妖精鬍鬚^000000。
+say	[Bafhail]\n^4D4DFF10 Wooden Hearts^000000,\n^4D4DFF10 Wolf Claws^000000, and\n^4D4DFF10 Shoulder Protectors^000000	[巴夫海爾]\n^4D4DFF10個樹木心臟^000000、\n^4D4DFF10個狼指甲^000000和\n^4D4DFF10個木製護肩^000000
+say	[Bafhail]\nRemember that I won't\naccept your items, even\nif you have everything,\nif you don't come during\nthe hours when I accept\nitems for missions, okay?	[巴夫海爾]\n記住，就算你東西都帶齊了，\n如果不是在我收任務物品的時間來，\n我也不會收喔，好嗎？
+say	[Bafhail]\n^4D4DFF10 Fish Tails^000000,\n^4D4DFF10 Porcupine Quills^000000, and\n^4D4DFF10 Elder Pixie's Moustaches^000000	[巴夫海爾]\n^4D4DFF10個魚尾^000000、\n^4D4DFF10個刺蝟尖刺^000000和\n^4D4DFF10個老妖精鬍鬚^000000
+say	[Bafhail]\nWould you mind coming\nback to me later? Now\nisn't the right time to\ntalk to me. I'm available\nfrom 8 AM to 11 AM, and\nfrom 9 PM to 12 AM.	[巴夫海爾]\n你介意晚點再來找我嗎？\n現在不是跟我談話的時候。\n我在上午8點到11點，\n以及晚上9點到12點有空。
+say	[Bafhail]\n...Hm? I don't think\nwe have any business\nwith each other. You mind\nleaving me alone? I'm pretty\nbusy administering a bunch\nof these missions for a friend.	[巴夫海爾]\n……嗯？我想我們之間沒什麼事吧。\n你介意別來煩我嗎？\n我正忙著幫朋友管理一大堆任務。
+say	[Bafhail]\nIf we're lucky, maybe\nyou'll be one of those\nadventurers that'll carry\nout these fun little missions\nfor my friend Ledrion.	[巴夫海爾]\n運氣好的話，\n說不定你會是幫我朋友雞婆\n執行這些有趣小任務的冒險家之一。
+say	[Lospii]\nHey, didn't you figure\nout what you need to do?\nYou're not supposed to\ntalk to me now! Mmm...\nI don't know who you\nhave to meet either, but...	[羅斯皮]\n喂，你還沒搞懂你要做什麼嗎？\n你現在不應該來找我啦！嗯……\n我也不知道你要去找誰就是了……
+say	[Lospii]\nHey! Did you give\nthat ticket to the\nleader of your group\nyet? The guy that started\nthis whole relay thing!	[羅斯皮]\n喂！你把那張票交給你們團體的領導者了沒？\n就是開始這整個接力的那個人啦！
+say	[Lospii]\nOh! You brought so many\nfriends! One... T-two...\nYou brought {*}?! Hmpf.\nMaybe I gave you something\ntoo easy to do. I didn't know\nyou knew this many people!	[羅斯皮]\n哇！你帶了好多朋友來！\n1個……2、2個……\n你帶了{*}個來？！哼。\n也許我給你的任務太簡單了。\n我不知道你認識這麼多人耶！
+say	[Lospii]\nOh well, thanks for\nbringing everyone here.\nFor that, you get this\ngift from me. Cool, huh?	[羅斯皮]\n好吧，謝謝你把大家都帶來。\n所以，我送你這個禮物。\n很酷吧？
+say	[Lospii]\nOkay, now take this\nticket, and give it to\nyour leader, the guy that\nstarted this whole relay\nthing. He needs to give\nthe ticket to Ledrion, okay?	[羅斯皮]\n好，現在拿著這張票，\n交給你們的領導者，\n就是開始這整個接力的那個人。\n他要把票交給雞婆，知道嗎？
+say	[Lospii]\nYou're almost done!\n...I think. Um, I'm not\nreally sure what will\nhappen next. I can only\nremember the parts I have\nto do. C'mon! I'm just a kid!	[羅斯皮]\n你快完成了！\n……應該吧。嗯，\n我也不太確定接下來會怎樣。\n我只記得我要做的部分。\n拜託！我只是個小孩耶！
+say	[Lospii]\nOkay, you have to bring\nme 10 of your friends when\nI'm working, okay? That's, uh,\n3 hours before noon, and then\nanother 3 hours after midnight.\nJust only those times, okay?	[羅斯皮]\n好，你要在我上班的時候\n帶10個朋友來給我看，好嗎？\n就是，呃，中午前的3個小時，\n還有半夜過後的3個小時。\n只有那些時間喔，好嗎？
+say	[Lospii]\nHi, I'm Lospii! Maybe\nI'm younger than you, but\nI'm in charge of this mission!\nSo you have to listen, okay?\nHeh heh! Don't be scared~	[羅斯皮]\n嗨，我是羅斯皮！\n我可能比你小，\n可是這個任務是我負責的喔！\n所以你要聽我的，好嗎？\n嘿嘿！別害怕～
+say	[Lospii]\nI'm working now for this\nmission thing so you came\nat a good time! Let's see...\nI need to give you... Some\nmission for you to doooo...\nOh! I know! I got it!	[羅斯皮]\n我現在正在幫這個任務上班，\n所以你來得正是時候！我看看……\n我要給你……一個任務來做～\n喔！我知道了！有了！
+say	[Lospii]\nWe're seeing if you\nknow about teamwork, right?\nWhy don't you show me a lot\nof your friends? Bring me...\n14 of them! Yes, that's good!	[羅斯皮]\n我們是在看你懂不懂團隊合作，對吧？\n那你帶很多朋友來給我看吧？\n帶……14個來！對，這樣不錯！
+say	[Lospii]\nI need to be able to\nsee them, you know, so\nI know you're not lying\nto me. Bring them reeeally\nclose so I know they're your\nfriends, not some other guys.	[羅斯皮]\n我要能看到他們才行喔，\n這樣我才知道你沒騙我。\n讓他們站得超～級近，\n我才知道他們是你的朋友，不是別人。
+say	[Lospii]\nOkay, I'll be right\nhere! Oh! And you have\nto come with your friends\nwhile I'm at work! That's\nimportant to know!	[羅斯皮]\n好，我會在這裡等！\n喔！還有，你要在我上班的時候\n帶朋友一起來！這很重要喔！
+say	[Lospii]\nUh oh... I forgot\nthat I'm not supposed\nto be working now. Come\nback when I'm working, okay?	[羅斯皮]\n糟糕……我忘了\n我現在不應該上班。\n等我上班的時候再來，好嗎？
+say	[Lospii]\nI... I work before\nnoon for 3 hours, and\nthen... 3 hours after\nmidnight? Yes, those\nare the times when\nI'm working!	[羅斯皮]\n我……我在中午前上班3個小時，\n然後……半夜過後3個小時？\n對，那就是我上班的時間！
+say	[Lospii]\nHuh? No, no, you're\nnot supposed to be here!\nGive the eighth ticket to\nyour leader so he can give\nit to Ledrion! Your leader...\nYou know him, right?	[羅斯皮]\n咦？不對不對，你不應該在這裡！\n把第8張票交給你們的領導者，\n讓他交給雞婆！你們的領導者……\n你認識他吧？
+say	[Lospii]\nOkay, you have to bring\nme 12 of your friends when\nI'm working, okay? That's, uh,\n3 hours before noon, and then\nanother 3 hours after midnight.\nJust only those times, okay?	[羅斯皮]\n好，你要在我上班的時候\n帶12個朋友來給我看，好嗎？\n就是，呃，中午前的3個小時，\n還有半夜過後的3個小時。\n只有那些時間喔，好嗎？
+say	[Lospii]\nWe're seeing if you\nknow about teamwork, right?\nWhy don't you show me a lot\nof your friends? Bring me...\n12 of them! Yes, that's good!	[羅斯皮]\n我們是在看你懂不懂團隊合作，對吧？\n那你帶很多朋友來給我看吧？\n帶……12個來！對，這樣不錯！
+say	[Lospii]\nUmm... Did you bring\nthe fourth ticket to your\nleader yet? You know,\nthe leader of the group.\nThe one that started this\nwhole relay test thingee.	[羅斯皮]\n嗯……你把第4張票交給你們的領導者了沒？\n就是團體的領導者啦。\n開始這整個接力測驗的那個人。
+say	[Lospii]\nBring 10 of your friends\nhere to me while I'm working,\nokay? Umm... I work frooom...\n2 PM to 5 PM, and 6 PM to 9 PM.\nI think those are the times.\nI... I can't read watches...	[羅斯皮]\n在我上班的時候帶10個朋友來這裡給我看，\n好嗎？嗯……我上班的時間是……\n下午2點到5點，還有晚上6點到9點。\n應該是那些時間吧。\n我……我不會看時鐘……
+say	[Lospii]\nWe're seeing if you\nknow about teamwork, right?\nWhy don't you show me a lot\nof your friends? Bring me...\n10 of them! Yes, that's good!	[羅斯皮]\n我們是在看你懂不懂團隊合作，對吧？\n那你帶很多朋友來給我看吧？\n帶……10個來！對，這樣不錯！
+say	[Lospii]\nI work frooom... Uh...\n2 PM to 5 PM? Oh!\nAnd also 6 PM to 9 PM.\nI think those are the\ntimes... I mean, clocks\nare hard to read, man!	[羅斯皮]\n我上班的時間是……呃……\n下午2點到5點？喔！\n還有晚上6點到9點。\n應該是那些時間吧……\n我是說，時鐘好難看懂耶！
+say	[Lospii]\nHi! I'm Lospii!\nHey, does it look like\nI'm at work? Ha ha!\nI got a job! I'm helping\nmy friends a lot!	[羅斯皮]\n嗨！我是羅斯皮！\n喂，我看起來像在上班嗎？哈哈！\n我有工作了喔！\n我幫了朋友很多忙！

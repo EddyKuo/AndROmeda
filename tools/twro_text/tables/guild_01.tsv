@@ -1,0 +1,97 @@
+# source: rathena/npc/guild/agit_controller.txt
+# source: rathena/npc/guild/agit_main.txt
+# source: rathena/npc/guild/aldeg_cas01.txt
+menu	aldeg_cas01	露依納娜易修番斯塔引
+menu	aldeg_cas02	露依納乎汗修番佳烏
+menu	aldeg_cas03	露依納紐藍貝勒克
+menu	aldeg_cas04	露依納布勒刺布勒克
+menu	aldeg_cas05	露依納羅探布勒克
+menu	gefg_cas01	怖立特離亞雷普立溫
+menu	gefg_cas02	怖立特離亞耀布力格
+menu	gefg_cas03	怖立特離亞易司那普
+menu	gefg_cas04	怖立特離亞培勒格
+menu	gefg_cas05	怖立特離亞眉撒絲達刺
+menu	payg_cas01	青林湖明亭
+menu	payg_cas02	青林湖天壇
+menu	payg_cas03	青林湖佛影
+menu	payg_cas04	青林湖紅樓
+menu	payg_cas05	青林湖竹林峴
+menu	prtg_cas01	巴基力雷恩克林希特
+menu	prtg_cas02	巴基力雷恩斯般希特
+menu	prtg_cas03	巴基力雷恩拉茲立克斯
+menu	prtg_cas04	巴基力雷恩司葵古
+menu	prtg_cas05	巴基力雷恩關德
+say	[Kafra Employee]\nWelcome. ^ff0000{*}^000000 Member.\nThe Kafra Corporation will stay with you wherever you go.	[卡普拉職員]\n歡迎光臨，^ff0000{*}^000000的成員。\n無論您走到哪裡，卡普拉公司都與您同在。
+say	[Kafra Employee]\nI'm sorry, but you\nneed the Novice's\nBasic Skill Level 6 to\nuse the Storage Service.	[卡普拉職員]\n很抱歉，必須學會初學者的\n基本技能 6 級才能使用倉庫服務。
+menu	-> 200z	-> 200z
+say	[Kafra Employee]\nI'm sorry, but you don't have\nenough zeny for the Teleport\nService. The fee to teleport\nto {*} is 200 zeny.	[卡普拉職員]\n很抱歉，您的 Zeny 不足以支付傳送服務的費用。\n傳送到{*}的費用是 200 Zeny。
+say	[Kafra Employee]\nI'm sorry, but the\nPushcart rental service\nis only available to Merchants,\nBlacksmiths, Master Smiths,\nAlchemists, Biochemists,\nMechanics and Geneticists.	[卡普拉職員]\n很抱歉，手推車租用服務\n只提供給商人、鐵匠、神工匠、\n鍊金術師、創造者、\n機械工匠與基因學者。
+say	[Kafra Employee]\nThe Pushcart rental\nfee is 800 zeny. Would\nyou like to rent a Pushcart?	[卡普拉職員]\n手推車的租金是 800 Zeny。\n請問要租用手推車嗎？
+say	[Kafra Employee]\nI'm sorry, but you\ndon't have enough\nzeny to pay the Pushcart\nrental fee of 800 zeny.	[卡普拉職員]\n很抱歉，您的 Zeny 不足以支付\n手推車的租金 800 Zeny。
+say	[Kafra Employee]\nWe, here at Kafra Corporation,\nare always endeavoring to provide you with the best services. We hope that we meet your adventuring needs and standards of excellence.	[卡普拉職員]\n我們卡普拉公司一直努力為您提供最好的服務。\n希望我們的服務能滿足您冒險的需求與期待。
+say	[Kafra Employee]\nI am instructed to only offer my services to the ^ff0000{*}^000000 Guild. Please try another Kafra Employee around here. Sorry for the inconvenience.	[卡普拉職員]\n我奉命只為^ff0000{*}^000000公會提供服務。\n請找附近其他的卡普拉職員，造成不便，敬請見諒。
+say	[{*}]\nI have been waiting for a master to fulfill my destiny.\nBrave soul... fate will guide you towards your future...	[{*}]\n我一直在等待一位能讓我完成使命的主人。\n勇敢的人啊……命運會引領你走向未來……
+say	[{*}]\nNo matter how much you pester me, I'll still follow my master ^ff0000{*}^000000. Where are the Guardians?! Send these ruffians away right now!	[{*}]\n不管你怎麼糾纏，我都只追隨我的主人^ff0000{*}^000000。\n守護者們在哪裡？！快把這些無禮之徒趕出去！
+say	[{*}]\nWelcome. My honorable master, ^ff0000{*}^000000...\nYour humble servent, {*}, is here to serve you.	[{*}]\n歡迎回來，尊貴的主人^ff0000{*}^000000……\n您謙卑的僕人{*}在此聽候差遣。
+menu	Castle briefing	城堡狀況報告
+menu	Invest in commercial growth	投資商業發展
+menu	Invest in Castle Defenses	投資城堡防禦
+menu	Summon Guardian	召喚守護者
+menu	Hire / Fire a Kafra Employee	僱用／解僱卡普拉職員
+menu	Go into Master's room	進入主人的房間
+say	[{*}]\nI will report the Castle briefing, Master.\n \n^0000ffNow, the commercial growth level is {*}.	[{*}]\n主人，我來報告城堡的狀況。\n \n^0000ff目前商業發展等級為{*}。
+say	 You invested {*} times in past 1 day.	 過去 1 天內已投資{*}次。
+say	 Now, the Castle Defense level is {*}.^000000	 目前城堡防禦等級為{*}。^000000
+say	 ^0000ff- You invested {*} times in past 1 day.^000000	 ^0000ff- 過去 1 天內已投資{*}次。^000000
+say	 \nThat's all I have to report, Master.	 \n以上就是我要報告的內容，主人。
+say	[{*}]\nIf you invest in commercial growth, the quantity of goods made by the guild will increase. Therfore, if you consider our future, investments will be a necessity.\n \nInitially, you are able to invest just once but if you pay more money, you will be able to invest twice.	[{*}]\n投資商業發展可以增加公會生產的物品數量。\n考慮到我們的未來，投資是必要的。\n \n一開始只能投資一次，但若再多付些錢，就能投資第二次。
+say	 \n^ff0000The commercial growth level of our Castle is at it's highest, 100%. No more investments are needed. Just as I have expected from a great economist like you, Master.^000000	 \n^ff0000本城堡的商業發展等級已達最高的 100%，不需要再投資了。\n不愧是像主人這樣偉大的經濟學家。^000000
+say	 \n^ff0000You have already invested twice today. You cannot invest any more.^000000 I expect riches of the guild to grow at a high rate.	 \n^ff0000今天已經投資兩次，無法再投資了。^000000\n相信公會的財富會大幅成長。
+say	 \nThe current investment amount required is ^ff0000{*}^000000 zeny. Will you invest?	 \n目前所需的投資金額為 ^ff0000{*}^000000 Zeny。\n要投資嗎？
+say	 \nYou've invested once today... if you wish to invest once more, ^ff0000{*}^000000 more zeny will be needed.	 \n今天已經投資過一次了……\n若要再投資一次，還需要 ^ff0000{*}^000000 Zeny。
+say	[{*}]\nI'm sorry but there is not enough zeny to invest. You will have to try again when you have the funds, Master.	[{*}]\n很抱歉，Zeny 不足以投資。\n等資金足夠時再來吧，主人。
+say	[ {*}]\nWe finished the investment safely. I expect that our growth level will be increased by tomorrow.	[ {*}]\n投資已順利完成。\n相信明天我們的發展等級就會提升。
+say	[{*}]\nI'll do as you bid, my master... There is no hurry. We will do our best.	[{*}]\n遵命，我的主人……\n不用急，我們會盡力而為。
+say	[{*}]\nIf you raise Castle Defenses, the durability of Guardians and the Emperium will increase. Therefore, if you consider our coming battles, some investment in this area will be required.\n \nOriginally you can invest just once but if you pay more money, you can invest twice.	[{*}]\n提升城堡防禦可以增加守護者與華麗金屬的耐久度。\n考慮到接下來的戰鬥，這方面也需要投資。\n \n原本只能投資一次，但若再多付些錢，就能投資第二次。
+say	 \n^ff0000But the Castle Defense level of our Castle is at it's highest, 100%. No more investments are needed. Just as I have expected from a great strategist like you, Master.^000000	 \n^ff0000不過本城堡的防禦等級已達最高的 100%，不需要再投資了。\n不愧是像主人這樣偉大的戰略家。^000000
+say	 \n^ff0000You have already invested twice today. You cannot invest any more.^000000 I expect the Defenses of the guild to grow at a high rate.	 \n^ff0000今天已經投資兩次，無法再投資了。^000000\n相信公會的防禦力會大幅提升。
+menu	Invest in Castle Defenses.	投資城堡防禦。
+say	[ {*}]\nWe finished the investment safely. I expect that our Castle Defense level will be increased by tomorrow.	[ {*}]\n投資已順利完成。\n相信明天我們的城堡防禦等級就會提升。
+say	[{*}]\nWill you summon a Guardian? It'll be a protector to defend us loyally.\nPlease select a guardian to defend us.	[{*}]\n要召喚守護者嗎？它會忠心地保護我們。\n請選擇要守護我們的守護者。
+menu	- Implemented (	- 已配置 (
+menu	- Not Implemented	- 未配置
+say	[{*}]\nWill you summon the chosen guardian? 10,000 zeny are required to summon a Guardian.	[{*}]\n要召喚所選的守護者嗎？\n召喚守護者需要 10,000 Zeny。
+say	[{*}]\nMaster, we have not the resources to Summon the Guardian. If you want to accumulate them, you have to learn the Guild skill. We failed to summon the Guardian.	[{*}]\n主人，我們沒有召喚守護者的能力。\n若要具備這項能力，必須先學會公會技能。\n召喚守護者失敗了。
+say	[{*}]\nMaster, you already have summoned that Guardian. We cannot summon another.	[{*}]\n主人，這名守護者已經召喚過了，無法再召喚。
+say	[{*}]\nWell... I'm sorry but we don't have funds to summon the Guardian. We failed to summon the Guardian.	[{*}]\n這個……很抱歉，我們沒有召喚守護者的資金。\n召喚守護者失敗了。
+say	[{*}]\nWe completed the summoning of the Guardian. Our defenses are now increased with it in place.	[{*}]\n守護者已召喚完成。\n有了它，我們的防禦更加穩固了。
+say	[{*}]\nI did as you ordered. But please remember if you the have money to spare, it'll be better to set it up.	[{*}]\n已遵照您的吩咐。\n不過請記得，若有餘錢，最好還是配置一下。
+say	[{*}]\nWe are currently hiring a Kafra Employee... Do you want to fire the Kafra Employee?	[{*}]\n目前我們有僱用卡普拉職員……\n要解僱她嗎？
+say	[ Hired Kafra Employee ]\nI worked so hard... How can you do that, Master?... Please... Please reconsider... Check it again, Master... Please...	[ 受僱的卡普拉職員 ]\n我這麼努力工作……主人怎麼能這樣對我？……\n拜託……請再考慮一下……\n請再想想，主人……拜託……
+say	[ Hired Kafra Employee ]\nOh, my goodness! This is nonsense!	[ 受僱的卡普拉職員 ]\n天啊！這太沒道理了！
+say	[ Hired Kafra Employee ]\nI'll work hard for you... Thank you!	[ 受僱的卡普拉職員 ]\n我會為您努力工作的……謝謝您！
+say	[{*}]\nShe worked hard in my opinion. It was a good decision to keep her.	[{*}]\n我覺得她工作很認真，留下她是正確的決定。
+say	[{*}]\n....\nI have discharged the Kafra Employee... But... are you unsatisfied with something?	[{*}]\n……\n我已經解僱那位卡普拉職員了……\n不過……您是對哪裡不滿意嗎？
+say	[{*}]\nWill you contact the kafra Main Office and Hire a Employee for our Castle?\n^ff0000 10,000 zeny is required for their services. 	[{*}]\n要聯絡卡普拉總公司，為城堡僱用一位職員嗎？\n^ff0000 這項服務需要 10,000 Zeny。
+menu	Hire.	僱用。
+say	[{*}]\nMaster, we can't hire a Kafra Employee because we don't have a contract with the Kafra Main Office. If you want to obtain a contract with the Kafra Main Office, you will need to learn the Guild skill first.	[{*}]\n主人，我們沒有和卡普拉總公司簽約，所以無法僱用卡普拉職員。\n若要和卡普拉總公司簽約，必須先學會公會技能。
+say	[{*}]\nWell... I'm sorry but we don't have enough funds to hire a Kafra Employee.	[{*}]\n這個……很抱歉，我們沒有足夠的資金僱用卡普拉職員。
+say	[{*}]\nWe obtained a contract with the kafra Main Office, and hired a Kafra Employee.	[{*}]\n我們已和卡普拉總公司簽約，並僱用了一位卡普拉職員。
+say	[ Hired Kafra Employee ]\nHow do you do? I was dispatched from the Main Office.\nI'll do my best to not tarnish the reputation of the Guild.	[ 受僱的卡普拉職員 ]\n您好，我是總公司派來的。\n我會盡全力，不讓公會的名聲蒙羞。
+say	[{*}]\nThe Contract terms of the hired Kafra Employee are for 1 month and after this term, you will need to pay an additional fee.\nIt will be useful for our members.	[{*}]\n受僱卡普拉職員的合約期限為 1 個月，期滿後需要再支付費用。\n她對我們的成員會很有幫助。
+say	[{*}]\nI did as you ordered, but some of our members will be unhappy. It will be better to hire a Kafra Employee quickly.	[{*}]\n已遵照您的吩咐，不過有些成員會不高興。\n最好盡快僱用一位卡普拉職員。
+say	[{*}]\nDo you want to visit the room where our valuables are stored?\nThat room is restricted to you... you are the only one with access to it.	[{*}]\n要去存放我們珍寶的房間看看嗎？\n那個房間只限主人您……只有您能進入。
+menu	Go into Master's room.	進入主人的房間。
+say	[{*}]\nI'll show you the secret path. Follow me...please.\nWhen you want to return here, please press the secret switch.	[{*}]\n我帶您走密道，請跟我來……\n想回來這裡時，請按下秘密開關。
+say	[{*}]\nGoods are produced once a day... if you don't remove them in time, they will not be produced anymore.\nTherefore, it will be better if you check up on them from time to time.	[{*}]\n物品一天生產一次……若沒有及時取出，就不會再生產了。\n所以最好不時去查看一下。
+say	[Ringing Voice]\n'Those who overcome an ordeal shows a great deal of bravery... and will find their way to another ordeal.'	[迴響的聲音]\n「克服考驗的人展現了莫大的勇氣……\n並將找到通往下一個考驗的道路。」
+say	[Ringing Voice]\n'Only the truly brave can take the test.'	[迴響的聲音]\n「唯有真正的勇者才能接受考驗。」
+say	 \nThere's a small lever. Will you pull it?	 \n這裡有個小拉桿，要拉下去嗎？
+menu	Pull.	拉下去。
+menu	Don't pull.	不要拉。
+say	 \nNothing happened.	 \n什麼事也沒發生。
+say	[ Edict of the Divine Rune-Midgarts Kingdom ]\n \n1. Follow the ordinance of The Divine Rune-Midgarts Kingdom, \nWe declare that\nthere is no formal master of this castle.\n \n2. To the one who can \novercome all trials\nand destroy the Emperium,\nthe king will endow the one with\nownership of this castle.	[ 神聖盧恩-米德加茲王國詔書 ]\n \n1. 依神聖盧恩-米德加茲王國之法令，\n我們宣告此城堡目前沒有正式的主人。\n \n2. 能克服所有考驗並摧毀華麗金屬者，\n國王將賜予其此城堡的所有權。
+say	[ Echoing Voice ]\nBrave ones...\nDo you wish to return to your honorable place?	[ 迴響的聲音 ]\n勇者們啊……\n要回到你們榮耀的所在嗎？
+menu	Return to the guild castle.	回到公會城堡。
+say	[ Edict of the Divine Rune-Midgarts Kingdom ]\n \n1. Follow the ordinance of The Divine Rune-Midgarts Kingdom, \nwe approve that this place is in\nthe private prossession of ^ff0000{*}^000000 Guild.\n \n2. The guild Master of ^ff0000{*}^000000 Guild is\n^ff0000{*}^000000\nIf there is anyone who objects to this,\nprove your strength and honor with a steel blade in your hand.	[ 神聖盧恩-米德加茲王國詔書 ]\n \n1. 依神聖盧恩-米德加茲王國之法令，\n我們承認此地為^ff0000{*}^000000公會的私有財產。\n \n2. ^ff0000{*}^000000公會的會長是\n^ff0000{*}^000000。\n若有任何人對此有異議，\n就手持鋼刃證明你的實力與榮譽吧。
+menu	Do not.	不要。

@@ -1,0 +1,384 @@
+# source: rathena/npc/cities/aldebaran.txt
+say	[Munster]\nMy family used to live in Geffen. So I guess it was natural that we studied forging and eventually became Blacksmiths. Then, we finally moved to this town,\nAl De Baran.	[門斯特]\n我們家以前住在吉芬，所以很自然地就學了鍛造，後來都成了鐵匠。\n最後，我們終於搬到這座城市──艾爾帕蘭。
+menu	About ^3355FFItem Upgrade^000000	關於^3355FF物品精煉^000000
+menu	Quit	離開
+say	[Munster]\nMy father was a famous blacksmith in Geffen, and he taught me a lot about forging equipment.	[門斯特]\n我父親以前是吉芬有名的鐵匠，教了我很多鍛造裝備的知識。
+say	[Munster]\nOne of the fundamentals is that the success probability of upgrading an item depends on the level of the weapon.	[門斯特]\n最基本的一點是：物品精煉的成功率，取決於武器的等級。
+say	[Munster]\nFor level 1 weapons, you may upgrade up to + 7 without the risk of breaking the weapon. Level 2 weapons can be upgraded to +6. Level 3 weapons can be upgraded to +5 safely.	[門斯特]\n等級1的武器，最多可以安全精煉到+7，不用擔心武器損壞。\n等級2的武器可以到+6，等級3的武器可以安全精煉到+5。
+say	[Munster]\nFor level 4 weapons, you can upgrade + 4 without too much risk. As for armors, you can upgrade them to +4. But if the upgrade for the equipment fails, it will be destroyed!	[門斯特]\n等級4的武器，精煉到+4還不會有太大風險。防具的話，可以精煉到+4。\n不過裝備精煉失敗的話，就會壞掉喔！
+say	[Munster]\nHmm...\nIf you get a chance, try to visit my father's workshop here in Al de Baran. If I may say so, he's a pretty talented Blacksmith.	[門斯特]\n嗯……\n有機會的話，去艾爾帕蘭這裡我父親的工坊看看吧。\n不是我自誇，他可是相當厲害的鐵匠。
+say	[Quatro]\nHave you heard that a famous Blacksmith moved here from Geffen?	[夸特羅]\n你聽說了嗎？有位有名的鐵匠從吉芬搬到這裡來了。
+menu	Famous Blacksmith?	有名的鐵匠？
+menu	End Conversation	結束對話
+say	[Quatro]\nFrom what I've heard, he's one of those Blacksmiths that can upgrade your weapons and armor. When you upgrade a weapon, its attack strength is increased.	[夸特羅]\n聽說他是那種能幫你精煉武器和防具的鐵匠。\n武器精煉之後，攻擊力就會提升。
+say	[Quatro]\nFor each upgrade level, attack strength increases by 2 for level 1 weapons. On level 2 weapons, 3 attack strength is added.	[夸特羅]\n每精煉一級，等級1的武器攻擊力加2，等級2的武器攻擊力加3。
+say	[Quatro]\nOn level 3 weapons, 5 attack strength is added for each level, and for level 4 weapons, 7 attack strength is added for each level.	[夸特羅]\n等級3的武器每級加5，等級4的武器每級加7。
+say	[Quatro]\nThis Blacksmith's family lives here, since his wife is sick and weak. Because of her condition, she needs to take medicinal herbs that grow near Al de Baran.	[夸特羅]\n那位鐵匠的家人住在這裡，因為他太太體弱多病，需要服用艾爾帕蘭附近生長的藥草。
+say	[Quatro]\nThey also have a dutiful son who's always helping out with the family business. I'm sure that kid will grow up to become a good Blacksmith like his father.	[夸特羅]\n他們還有個孝順的兒子，總是在幫家裡的生意。\n那孩子長大以後，一定會成為像他父親一樣出色的鐵匠。
+say	[Miller]\nAren't level 4 weapons cool!\nI can't believe such powerful\nweapons exist!	[米勒]\n等級4的武器很帥吧！\n真不敢相信世上有那麼強的武器！
+say	[Miller]\nWell, they're rarely seen in the open market, but boss monsters will drop them by a low chance if you happen to be able to kill them.	[米勒]\n不過市面上很少看到。\n要是你打得倒頭目級魔物，牠們偶爾會掉出來。
+say	[Joanne]\nI enjoy gathering shells from the sea. It's really fun and relaxing~	[喬安]\n我喜歡在海邊撿貝殼，又好玩又放鬆～
+menu	Shell Gathering?	撿貝殼？
+say	[Joanne]\nWhen you see bubbles popping up from the sand or muddy puddles, try digging into the ground a bit. You might find some shells underneath the ground!	[喬安]\n看到沙地或泥水坑冒出泡泡時，往地下挖挖看。\n說不定會在底下找到貝殼喔！
+say	[Joanne]\nHave you heard\nof Ambernite?\nThat shell monster\nis pretty tough~	[喬安]\n你聽過蝸牛嗎？\n那種貝殼魔物可是很硬的～
+say	[Joanne]\nIt's usually seen at the beach near the west province of Prontera. If you ever try attacking it without being prepared, you might be in trouble.	[喬安]\n牠通常出現在普隆德拉西邊的海灘。\n要是沒做好準備就去攻擊牠，可能會吃苦頭喔。
+say	[Joanne]\nAmbernite is\npretty strong!\nSo look out for it!	[喬安]\n蝸牛很強的！\n要小心牠喔！
+say	[Panama]\nAl De Baran is known world wide as the City of Canals. The waterways really add a sophisticated, romantic touch to our fair city.	[帕拿馬]\n艾爾帕蘭以「運河之都」聞名全世界。\n這些水道讓我們美麗的城市更添高雅與浪漫。
+menu	About the Canals	關於運河
+say	[Panama]\nWell, a canal is an artificial waterway used for travel,\nshipping, or irrigation.	[帕拿馬]\n運河呢，就是人工開鑿的水道，用來交通、運輸或灌溉。
+say	[Panama]\nHowever, the canals over here are just for show. If we needed to transport anything, we just use the Kafra Corporation Teleport service!	[帕拿馬]\n不過這裡的運河純粹是裝飾用的。\n要運送東西的話，用卡普拉公司的傳送服務就好啦！
+say	[Panama]\nI have that you will enjoy your stay in Al De Baran.	[帕拿馬]\n希望你在艾爾帕蘭玩得愉快。
+say	[Isenberg]\nMt. Mjolnir and Payon Forest.\nBoth of those places are tough\nto travel through.	[伊森堡]\n妙勒尼山脈和斐揚森林，\n這兩個地方都很難通過。
+menu	Mt.Mjolnir?	妙勒尼山脈？
+menu	Payon Forest...?	斐揚森林……？
+say	[Isenberg]\nTo arrive here from Prontera or Geffen, you've got to cross the Mjolnir Mountains.	[伊森堡]\n要從普隆德拉或吉芬到這裡，就得翻越妙勒尼山脈。
+say	[Isenberg]\nIf you've made it here by foot without using the Kafra Teleportation service,\nthen good job!	[伊森堡]\n如果你沒用卡普拉傳送服務，是一路走過來的，\n那可真了不起！
+say	[Isenberg]\nThe Mjolnir Mountains are really steep, and it's full of aggressive and hostile monsters. So it's always a risk to travel through there alone.	[伊森堡]\n妙勒尼山脈非常陡峭，到處都是兇猛好戰的魔物。\n所以一個人穿越那裡總是很危險。
+say	[Isenberg]\nIf you wish to visit Alberta or the city of Payon, you must first travel through the Payon Forest.	[伊森堡]\n想去艾爾貝塔或斐揚的話，得先穿過斐揚森林。
+say	[Isenberg]\nThe Payon Forest is a winding, intricate maze where it's easy to get lost. Unless you concentrate and keep track of your path, you might be stuck wandering in that dangerous place.	[伊森堡]\n斐揚森林像座曲折複雜的迷宮，很容易迷路。\n要是不專心記住走過的路，可能會被困在那個危險的地方。
+say	[Isenberg]\nPayon, the Archer Village, was built deep inside this steep and rugged forest so that it may be protected from outside invaders. So I guess that a good decision on their part.	[伊森堡]\n弓箭手村斐揚蓋在這片崎嶇森林的深處，好抵禦外來的侵略者。\n我想他們這個決定做得不錯。
+say	[Isenberg]\nThe huge mountains surrounding this town\nblocks people from outside to come into this town.\nThat may be a part of the reason how we have been able to\nkeep this beautiful canal and mysterious alchemy\nwithout any influence from outside.	[伊森堡]\n環繞這座城市的高山，擋住了外地人進城的路。\n也許正因如此，我們才能保有美麗的運河和神秘的鍊金術，不受外界影響。
+say	[Epthiel]\nSome weapons or armor have Slots where you can insert Cards obtained from monsters.	[艾普希爾]\n有些武器或防具上有插槽，可以鑲嵌從魔物身上得到的卡片。
+menu	About the number of Slots	關於插槽數量
+menu	Relation between Cards and Slots	卡片與插槽的關係
+say	[Epthiel]\nItems dropped by monsters possess more Slots than ordinary weapons or armor sold in NPC shops.	[艾普希爾]\n魔物掉落的物品，插槽比NPC商店賣的普通武器、防具還多。
+say	[Epthiel]\nI guess you can assume that an item with more Slots is more valuable than the same item with fewer Slots.	[艾普希爾]\n同樣的物品，插槽越多，價值通常也越高。
+say	[Epthiel]\nOnce a Card is inserted into a Slot, it is impossible to remove it. So please be careful when you insert Cards into weapons or armor.	[艾普希爾]\n卡片一旦插進插槽，就再也拿不出來了。\n所以把卡片插進武器或防具時要小心。
+say	[Epthiel]\nAlso, when you mouse over equipment in the Item Window or Vending Window, the name of the item will be followed by the number of its Slots in brackets.	[艾普希爾]\n另外，在物品視窗或露天商店視窗把滑鼠移到裝備上，物品名稱後面的中括號會顯示插槽數。
+say	[Epthiel]\nFor example, a Shield with 1 Slot, when moused over, would display the name 'Shield [1].'	[艾普希爾]\n比方說，有1個插槽的鋼盾，滑鼠移上去會顯示「鋼盾 [1]」。
+say	[Epthiel]\nYou may also right-click an item, and check the Card Slot window below the item description window for the number of Slots.	[艾普希爾]\n你也可以在物品上按右鍵，從說明視窗下方的卡片插槽視窗確認插槽數。
+say	[Epithiel]\nHave you ever obtained a card from a monster?	[艾普希爾]\n你有從魔物身上拿到過卡片嗎？
+say	[Joy]\nLevel 1 weapons, which are the lowest grade, need a metal named ^3355FFPhracon^000000 in order to be upgraded.	[喬伊]\n最低等級的等級1武器，需要一種叫^3355FF強化武器金屬-級數一^000000的金屬才能精煉。
+menu	About Phracon	關於強化武器金屬-級數一
+menu	Advice about Phracon	取得強化武器金屬-級數一的建議
+say	[Joy]\nPhracon is a pretty common metal and can be found all over the Midgard continent.	[喬伊]\n強化武器金屬-級數一是很常見的金屬，在米德加爾特大陸各地都找得到。
+say	[Joy]\nAlthough it lacks the strength of other metals, it's easy to find and obtain. You can get Phracons by killing monsters or by buying them in Forging Shops in towns.	[喬伊]\n它雖然不像其他金屬那麼堅固，卻很容易取得。\n打倒魔物，或到城裡的鍛造店買都可以。
+say	[Joy]\nWhen you no longer need Phracons because you are using higher level weapons, you can sell them for some zeny!	[喬伊]\n等你改用更高等級的武器，用不到它的時候，還可以拿去賣點Zeny！
+say	[Joy]\nWell, I hear lots of monsters carry Phracons and will drop them once killed. Why don't you go hunting for them?	[喬伊]\n聽說很多魔物身上都帶著這種金屬，打倒後就會掉落。\n要不要去打打看？
+say	[Joy]\nIt shouldn't be too difficult. Once I found a Phracon that dropped after killing a Bebe Savage! But if you're desperate, you can always buy them at the Forging Shop.	[喬伊]\n應該不會太難。我就曾經打倒小野豬撿到過一塊！\n真的急著要的話，也可以到鍛造店買。
+say	[Joy]\nGood luck with finding Phracons!	[喬伊]\n祝你順利找到強化武器金屬-級數一！
+say	[Chemirre]\nAlchemists, one of the 2nd Jobs, are able to create items out of several materials using knowledge from the ancient age of Al De Baran.	[凱米爾]\n鍊金術師是二轉職業之一，能運用艾爾帕蘭古代傳下的知識，把各種材料製成物品。
+menu	About Alchemy in Payon	關於斐揚的鍊金術
+menu	Definition of Alchemy	鍊金術的定義
+say	[Chemirre]\nMost people don't know that there was an oriental form of Alchemy that developed in Payon.	[凱米爾]\n大多數人都不知道，斐揚曾經發展出一種東方的鍊金術。
+say	[Chemirre]\nThese Payon Alchemists were able to create Gold out of different materials. However, Payon Alchemy never advanced as much as the Alchemy in Al De Baran.	[凱米爾]\n斐揚的鍊金術師能用各種材料煉出黃金。\n不過斐揚的鍊金術始終沒有艾爾帕蘭的鍊金術那麼進步。
+say	[Chemirre]\nMaterials for Alchemy in Payon were scarce and interest in that field eventually waned. Now, you can only study Alchemy here in Al De Baran.	[凱米爾]\n斐揚鍊金術的材料稀少，大家對這門學問的興趣也慢慢淡了。\n現在只有在艾爾帕蘭才學得到鍊金術。
+say	[Chemirre]\nStill, I can't help but wonder what secrets were lost after the Payon art of Alchemy disappeared from the face of the Earth...	[凱米爾]\n不過，我還是忍不住好奇，斐揚的鍊金術從世上消失以後，到底有哪些秘密跟著失傳了……
+say	[Chemirre]\nAlchemists specialize in chemical research in order to create useful items out of various things.	[凱米爾]\n鍊金術師專門研究化學，把各種東西製成有用的物品。
+say	[Chemirre]\nI also hear that they create all sorts of Potions, and can even summon certain monsters! It seems that their studies have all sorts of nifty applications.	[凱米爾]\n聽說他們會做各式各樣的藥水，甚至能召喚某些魔物！\n他們的研究好像有很多妙用呢。
+say	[Chemirre]\nYou are bored, aren't you?\nAlright then, I will tell you a story about monster cards and item slots.\nAs you already know, if you ever have obtained a monster card before,	[凱米爾]\n你覺得無聊對吧？\n好吧，那我來講講魔物卡片和物品插槽的事。\n你如果拿到過魔物卡片，應該已經知道，
+say	[Chemirre]\nyou can only insert a monster card to an item\nthat satisfies the card's location requirement.\nFor instance, let's say, you have obtained a Poring Card.	[凱米爾]\n魔物卡片只能插進符合卡片裝備位置的物品。\n舉例來說，假設你拿到了一張波利卡片。
+say	[Chemirre]\nWhen you right click on the card, you will see\nits ability as LUK+2 and Perfect Dodge+1\nand its location as 'Armor'. 	[凱米爾]\n在卡片上按右鍵，可以看到它的能力是LUK+2、完全迴避+1，\n裝備位置是「鎧甲」。
+say	[Chemirre]\nIf you try to insert this card to a dagger with many slots,\nit is not going to work because the card only can be inserted to\narmor items.	[凱米爾]\n如果你想把這張卡片插進有很多插槽的短劍，是插不進去的，\n因為這張卡片只能插在鎧甲上。
+say	[Chemirre]\nAlmost every armor items that are being sold\nin town shops do not have slots on them.\nThat means, you can only obtain\nslotted armors by hunting monsters.	[凱米爾]\n城裡商店賣的鎧甲幾乎都沒有插槽。\n也就是說，有插槽的鎧甲只能靠打魔物取得。
+say	[Chemirre]\nAh, let me tell you how you can insert a card to an item.\nIf you want to insert a card on your equipped armor,\nyou must unequip the armor first.\nAnd then, double click a card that you want to use.\nThen a list of armor, that you can insert the card, will be displayed.	[凱米爾]\n啊，我來教你怎麼把卡片插進物品吧。\n如果要插在身上穿著的鎧甲，得先把鎧甲脫下來。\n接著在想用的卡片上點兩下，\n就會列出可以插這張卡片的鎧甲。
+say	[Chemirre]\nIt is not that complicated, is it?	[凱米爾]\n不會很複雜吧？
+say	[Chemirre]\nYou can talk about Rune-Midgarts' alchemy\nwithout talking about the Al De Baran Alchemist Guild!\nLong Live Alchemists!	[凱米爾]\n講到盧恩-米德加茲王國的鍊金術，就不能不提艾爾帕蘭的鍊金術師公會！\n鍊金術師萬歲！
+say	[Bebe]\nA while ago I went out for a walk toward Mt. Mjolnir with my pet Savage Bebe. His name is NukNuk!\nWe got attacked, but luckily we weren't hurt.	[貝貝]\n前陣子我帶著寵物小野豬「努克努克」往妙勒尼山脈散步。\n我們遭到攻擊，還好都沒受傷。
+menu	Attacked?	遭到攻擊？
+menu	About Mt.Mjolnir	關於妙勒尼山脈
+say	[Bebe]\nI was walking up a narrow path, and out of the blue, a giant and ugly plant started to attack me and NukNuk!	[貝貝]\n我走在一條小路上，突然有一株又大又醜的植物攻擊我和努克努克！
+say	[Bebe]\nI was so surprised, so me and NukNuk had to run away. I threw rocks at it, but I don't think I hurt it. It must have been really strong!	[貝貝]\n我嚇了一大跳，只好跟努克努克一起逃跑。\n我朝它丟了石頭，可是好像沒傷到它。它一定很強！
+say	[Bebe]\nWhat really surprised me was the plant that attacked me was a huge flower with the face of a person! So, look out for those. They're dangerous!	[貝貝]\n最讓我吃驚的是，攻擊我的植物是一朵長著人臉的大花！\n所以要小心那種東西，很危險的！
+say	[Bebe]\nEven though people are fascinated by the scenic beauty of Mt. Mjolnir, it's full of dangerous monsters!	[貝貝]\n雖然大家都很著迷妙勒尼山脈的美景，但那裡到處都是危險的魔物！
+say	[Bebe]\nThere are Flowers, Insects, Bees, Butterflies and Moths that are big enough to kill you if you're not careful!	[貝貝]\n那裡的花、昆蟲、蜜蜂、蝴蝶和飛蛾都大得嚇人，一不小心就會被打死！
+say	[Bebe]\nThen again, most of these monsters won't hurt you if you don't attack first. But some of them will attack you once they see you!	[貝貝]\n不過話說回來，大部分魔物只要你不先動手，就不會傷害你。\n但也有些一看到你就會撲上來！
+say	[Bebe]\nBy the way, where is my NukNuk...?\nNukNuk! Come out!	[貝貝]\n對了，我的努克努克跑哪去了……？\n努克努克！快出來！
+say	[Stromme]\nEven to a strong Swordman, the Insects or Mt. Mjolnir pose a considerable threat. You've got to know your enemy before engaging it in battle!	[史特羅姆]\n就算是強壯的劍士，妙勒尼山脈的昆蟲也是不小的威脅。\n開戰之前，一定要先了解你的敵人！
+menu	About Insects	關於昆蟲
+say	[Stromme]\nHoney Bees, Butterflies and Moths seem like simple creatures, but that doesn't mean you should underestimate them.	[史特羅姆]\n蜜蜂、蝴蝶和飛蛾看起來很單純，但可別因此小看牠們。
+say	[Stromme]\nThese Insects have evolved over time, and can counter attacks from threats like you adventurers!	[史特羅姆]\n這些昆蟲經過長時間的演化，已經能反擊像你們這些冒險者的威脅了！
+say	[Stromme]\nThere are also carnivorous Insects, such as praying Spiders, praying Mantises, and the millipede like Argiopes.	[史特羅姆]\n也有肉食性的昆蟲，像是蜘蛛、螳螂，還有長得像蜈蚣的艾吉歐蜈蚣。
+say	[Stromme]\nThese monsters have mutated and are too strong for a person at certain levels. You should especially watch out for Argiopes.	[史特羅姆]\n這些魔物都發生了突變，對某些等級的人來說太強了。\n尤其要小心艾吉歐蜈蚣。
+say	[Stromme]\nLuckily, their eyesight is pretty bad, so it won't notice you if you walk a safe distance away from it.	[史特羅姆]\n幸好牠的視力很差，只要保持安全距離走過去，牠就不會發現你。
+say	[Stromme]\nNo matter how harmless and pretty insects are,\ntake heed to not touch them.\nThey are extremely strong unlike their innocent looking.\nDon't belittle the livings in the Mt. Mjolnir.	[史特羅姆]\n不管昆蟲看起來多無害、多漂亮，都千萬別去碰。\n牠們和天真的外表不同，強得不得了。\n別小看妙勒尼山脈的生物。
+say	[Sylvia]\nI came all the way here from Prontera because I heard the Kafra Main Office was somewhere here in Al De Baran.	[小姐]\n我聽說卡普拉總公司在艾爾帕蘭，所以大老遠從普隆德拉跑來。
+say	[Sylvia]\nIt shouldn't be that hard to find, but I'm awful at following directions. I always get lost, no matter how hard I try!	[小姐]\n照理說應該不難找，可是我超不會看路。\n不管再怎麼努力，我還是老是迷路！
+say	[Sylvia]\nIf that wasn't bad enough, I left my Magnifiers back in Prontera, so now I have to find someone to help me with these weapons I've got to appraise!	[小姐]\n更糟的是，我把放大鏡忘在普隆德拉了。\n現在得找人幫我鑑定手上這些武器！
+menu	Appraise?	鑑定？
+menu	That's very nice.	那真是太好了。
+say	[Sylvia]\nEquipment that is dropped by monsters can't be equipped right away.	[小姐]\n魔物掉落的裝備，沒辦法馬上裝備。
+say	[Sylvia]\nIf you right-click the equippable item in the Item Inventory, you'll see that it is Unidentified and that Appraisal is needed. What to do?	[小姐]\n在物品欄對可裝備的物品按右鍵，會看到它是「未鑑定」，需要鑑定。\n這時該怎麼辦呢？
+say	[Sylvia]\nWell, in that case, you've gotta use ^3355FF Magnifier^000000!	[小姐]\n這種時候，就要用^3355FF放大鏡^000000啦！
+say	[Sylvia]\nEven without a Blacksmith, Alchemist or Merchant in your party, you can appraise your equipment! Of course, a Magnifier is consumed each time you use one...	[小姐]\n就算隊伍裡沒有鐵匠、鍊金術師或商人，也能鑑定裝備！\n當然，放大鏡每用一次就會消耗一個……
+say	[Sylvia]\nHey...\nWas that a hint of sarcasm in your voice when you said that?	[小姐]\n喂……\n你剛剛那句話是不是有點在諷刺我？
+say	[Issei]\nAl De Baran is such a wonderful place with its romantic canals and classic architecture. I love nothing more than to stroll through this city with my beautiful girlfriend.	[長腿少年]\n艾爾帕蘭真是個好地方，有浪漫的運河和古典的建築。\n我最喜歡和美麗的女朋友在城裡散步了。
+menu	You have a girlfriend?	你有女朋友？
+menu	End Conversation.	結束對話。
+say	[Issei]\nHey...\nIs that so hard to believe?! Yeah, ask anyone! She really exists! Although, sometimes, just sometimes mind you, she gets too excited about weapons and armor.	[長腿少年]\n喂……\n有那麼難相信嗎？！不信你去問啊！她真的存在！\n只是偶爾，我是說偶爾喔，她一講到武器防具就太激動了。
+say	[Issei]\nI mean, instead of enjoying a romantic dinner, she'll just go on about how equipment dropped from monsters is higher quality than those sold in shops...	[長腿少年]\n本來該享受浪漫的晚餐，她卻一直講魔物掉落的裝備比商店賣的品質更好……
+say	[Issei]\nI mean, why should I care if equipment dropped by monsters tend to have more Slots?! I can't even kill a Poring!	[長腿少年]\n我幹嘛在乎魔物掉的裝備插槽比較多啊？！\n我連波利都打不贏耶！
+say	[Issei]\nAs you can see,\nI'm a lover,\n not a fighter.	[長腿少年]\n你也看到了，\n我是情人，\n不是戰士。
+say	[Issei]\nSo, you don't think of me stupid, do you?	[長腿少年]\n所以，你不會覺得我很蠢吧？
+say	[Joo Jahk]\nI'm a tourist\nfrom Payon,\nthe City of Forests.	[東方人]\n我是從森林之都斐揚來的觀光客。
+say	[Joo Jahk]\nThe tempature here in Al De Baran is very cool, probably because of the waterways. Do you think the water in the canals is drinkable?	[東方人]\n艾爾帕蘭這裡很涼爽，大概是因為有水道吧。\n你覺得運河的水能喝嗎？
+say	[Joo Jahk]\nWell, it's too late for me, since I already drank some. Still, I'm a little worried...	[東方人]\n反正我已經喝過了，現在說什麼都太遲了。\n不過還是有點擔心……
+menu	Continue.	繼續。
+menu	End conversation.	結束對話。
+say	[Joo Jahk]\nOn one of my travels around Midgard, I've heard from a really high level Mage that physical attacks, or magic with Neutral Property, won't damage Spiritual Property monsters.	[東方人]\n我在米德加爾特四處旅行時，聽一位很高等的魔法師說，\n物理攻擊或無屬性魔法，都傷不了念屬性的魔物。
+say	[Joo Jahk]\nMaybe that advice will come in handy, now that you know that. Always remember the importance of the Properties of your skills and weapons when battling monsters.	[東方人]\n現在你知道了，說不定哪天會派上用場。\n跟魔物戰鬥時，要記得技能和武器的屬性很重要。
+say	[Joo Jahk]\nOn the other hand, the water I drank did taste pretty good. Hopefully it didn't have anything too weird in it...	[東方人]\n話說回來，我喝的水味道還挺不錯的。\n希望裡面沒有什麼奇怪的東西……
+say	[Gavin]\nWelcome!\nThe town of\nAl De Baran\nwelcomes you!	[蓋文]\n歡迎！\n艾爾帕蘭\n歡迎你！
+say	[Gavin]\nWell, that might be an exaggeration. After all, it's just me that's welcoming you.\nHey there!	[蓋文]\n嗯，這麼說好像有點誇張。畢竟歡迎你的只有我一個人。\n嗨！
+menu	Now, tell me about monsters.	那麼，跟我說說魔物的事吧。
+say	[Gavin]\nMonsters...?\nAren't we straying off topic a little bit? Ah, you must be one of those adventurers!	[蓋文]\n魔物……？\n我們是不是有點離題了？啊，你一定是那種冒險者吧！
+say	[Gavin]\nCan't get your mind off the job, eh? Alright, now there was some monster that I saw just recently...	[蓋文]\n腦子裡只有工作，是吧？好吧，最近我剛好看到某種魔物……
+say	[Gavin]\nAh, now I remember! Just a few days ago, I saw a really interesting looking monster! It was a Poring with Angel's wings!	[蓋文]\n啊，我想起來了！就在幾天前，我看到一隻很有意思的魔物！\n是一隻長著天使翅膀的波利！
+say	[Gavin]\nI swear! He was jumping around somewhere near Mt. Mjolnir with some ordinary Porings. I think he was, like, their leader.	[蓋文]\n我發誓！牠和一群普通的波利在妙勒尼山脈附近跳來跳去。\n我想牠應該是牠們的老大吧。
+say	[Gavin]\nAwww...\nDon't be too disappointed that there's only one person in your welcome wagon!	[蓋文]\n唉唷……\n歡迎你的只有我一個人，別太失望嘛！
+say	[Nastasia]\nSomewhere in the world there is an ^3355FFAssassin Guild^000000, where they teach people the subtle art of assassination.	[娜斯塔西亞]\n世界上某個地方有個^3355FF刺客公會^000000，專門教人暗殺的技巧。
+say	[Nastasia]\nBut isn't killing illegal? And do they even collect educational tuition?	[娜斯塔西亞]\n可是殺人不是犯法嗎？\n而且他們會收學費嗎？
+menu	Continue conversation.	繼續對話。
+say	[Nastasia]\nAlthough Assassins benefit from being very quick and having lots of AGI, they should still have some DEX.	[娜斯塔西亞]\n刺客雖然速度很快、AGI很高，但還是需要一點DEX。
+say	[Nastasia]\nDEX is especially important if you want to hit monsters with wings. Those monsters are quick moving and fast in attacking.	[娜斯塔西亞]\n要打中有翅膀的魔物，DEX特別重要。\n那些魔物移動和攻擊都很快。
+say	[Nastasia]\nIn general, if you want to hit monsters that are as fast, or even faster, than you are, you're going to need some DEX.	[娜斯塔西亞]\n一般來說，要打中跟你一樣快、甚至比你還快的魔物，就需要一些DEX。
+say	[Nastasia]\nIt's usually said that in this world, nothing is free. Still, if you don't have to pay money to learn to be an Assassin...	[娜斯塔西亞]\n人家常說，這世上沒有白吃的午餐。\n不過，要是學當刺客不用付錢的話……
+say	[Bell Keeper]\nI have been charged by the Committee of 'Heaven on Earth' to guard this entrance of the Clock Tower.	[鐘樓怪人]\n我受「人間天堂」委員會之託，看守鐘塔的這個入口。
+menu	About Clock Tower.	關於鐘塔。
+menu	Quit.	離開。
+say	[Bell Keeper]\nEvery floor of this tower is connected to each other by a certain device we like to call 'Warp Gear.'	[鐘樓怪人]\n這座塔的每一層，都靠一種我們稱為「傳送齒輪」的裝置互相連接。
+say	[Bell Keeper]\nEven though there are interconnecting warps everywhere in the Clock Tower, beware the 'Random Warp.'	[鐘樓怪人]\n雖然鐘塔裡到處都有互通的傳送點，但要小心「隨機傳送點」。
+say	[Bell Keeper]\nThe 'Random Warp' will transport you to an unknown spot. Be advised if you don't want to suddenly be separated from your party...	[鐘樓怪人]\n「隨機傳送點」會把你傳到未知的地方。\n如果不想突然和隊伍走散，就要多加留意……
+say	[Bell Keeper]\nRemember, Random Warps are shown in green on the mini-map. So keep your eyes peeled for that, as well as for those dangerous Clocks.	[鐘樓怪人]\n記住，隨機傳送點在小地圖上會顯示成綠色。\n所以要留意這點，也要小心那些危險的時鐘。
+say	[Bell Keeper]\nPlease take heed that this Clock Tower is filled with extremely dangerous monsters.	[鐘樓怪人]\n請注意，這座鐘塔裡滿是極度危險的魔物。
+say	[RS125]\nI may sound inhuman rather robotic\nhowever, I hope you will not be afraid of me. I am as humane as you are.	[艾爾帕蘭小市民]\n我說話也許聽起來不像人類，比較像機器人，\n但希望你不要怕我。我和你一樣有人性。
+say	[RS125]\nI may have a machine heart and I may disturb you with loud noises from the heart,\nthat will never stop me from running for future of Al De Baran.	[艾爾帕蘭小市民]\n我也許有顆機械心臟，運轉的噪音可能會吵到你，\n但這絕對擋不住我為艾爾帕蘭的未來奔跑。
+menu	Listen to his story.	聽他說故事。
+say	[RS125]\nIt's been 3 years already.\nMy brother 996 used to be a short track athlete in the Al De Baran city field team.\nBack then, people gave him a nickname, 'Al De Baran's Peco Peco',\nfor his amazingly fast legs...	[艾爾帕蘭小市民]\n已經過了3年了。\n我哥哥996以前是艾爾帕蘭城市田徑隊的短跑選手。\n那時候大家因為他飛快的雙腿，給他取了個綽號叫「艾爾帕蘭的大嘴鳥」……
+say	[RS125]\nHe became so popular for his exciting play,\nso every time when the 'Al De Baran Turbo Track' was held once every 4 years,\nmany people from all over the continent came to this city only to see my brother.\nI was his manager at the time and I was so stressed out because of his fans.	[艾爾帕蘭小市民]\n他的比賽很精彩，所以人氣超高。\n每4年舉辦一次的「艾爾帕蘭渦輪田徑賽」，總有大陸各地的人專程來看我哥哥。\n當時我是他的經紀人，他的粉絲讓我壓力好大。
+say	[RS125]\nHowever, there is nothing last forever...\nOne day, a girl from Payon beat my brother from a game.	[艾爾帕蘭小市民]\n可是，沒有什麼能永遠持續……\n有一天，一個從斐揚來的女孩在比賽中打敗了我哥哥。
+say	[RS125]\nMy brother couldn't accept the fact that he lost the game\nso he did too much of practice and had a serious heart attack.\nHe is still in bed.	[艾爾帕蘭小市民]\n我哥哥無法接受輸掉比賽，拚命過度練習，結果心臟病嚴重發作。\n他到現在還躺在床上。
+say	[RS125]\nI am my brother's only hope and the future of Al De Baran!\nPlease wish me luck, I will beat her, 'Breezy Havana' from Payon!	[艾爾帕蘭小市民]\n我是哥哥唯一的希望，也是艾爾帕蘭的未來！\n請祝我好運，我一定要打敗斐揚的「微風哈瓦那」！
+say	[RS125]\nI want to travel around the world one of these days.\nIf I can see the ocean from the port of Alberta, it must be so wonderful.\nAfter the next year's athletic competition, I will go on a round-the-world tour with my brother.	[艾爾帕蘭小市民]\n總有一天，我想去環遊世界。\n要是能從艾爾貝塔的港口看到大海，一定很棒。\n等明年的田徑賽結束，我要和哥哥一起去環遊世界。
+say	[Threatening-Looking Man]\nHey, you don't come inside someone else's house without permission.\nThis is ridiculous!\nHow dare you to come inside of my house and talk to me as if that is a normal thing to do?	[凶悍的大叔]\n喂，沒經過允許不准進別人家。\n太誇張了吧！\n你竟敢跑進我家，還一副理所當然地跟我講話？
+say	[Threatening-Looking Man]\nHahahaha...chill out, I was just joking.	[凶悍的大叔]\n哈哈哈哈……放輕鬆，我開玩笑的啦。
+menu	Continue	繼續
+say	[Threatening-Looking Man]\nYou may know this already, but\nwe have a system called, the mercenary system in this world.\nYes, I am a mercenary soldier.	[凶悍的大叔]\n你可能已經知道了，這個世界有種叫做傭兵的制度。\n沒錯，我就是傭兵。
+say	[Threatening-Looking Man]\nIt is simple. You just pay for someone to aid you in fight.\nBetter mercenary soldier you want, more money you have to pay, you know?	[凶悍的大叔]\n很簡單，就是花錢請人幫你打仗。\n想要越好的傭兵，就得付越多錢，懂吧？
+say	[Threatening-Looking Man]\nLet's stop talking about boring stuffs.\nI will tell you how you can find a good mercenary soldier.	[凶悍的大叔]\n無聊的事就別講了。\n我來告訴你怎麼找到好傭兵。
+say	[Threatening-Looking Man]\nCheck its nose if it is clean and wet.\nA good mercenary soldier must have the wet nose\nbecause it shows that the soldier is at his best in health condition.\nIf the nose is dry, that means that he caught a cold.	[凶悍的大叔]\n先看他的鼻子是不是乾淨又濕潤。\n好傭兵的鼻子一定是濕的，\n因為這代表他身體狀況最好。\n鼻子乾乾的，就表示他感冒了。
+say	[Threatening-Looking Man]\nAnd don't forget to check the soldier's ankle.\nThe best mercenary soldier has thin ankles and a white neck!\nIf he has long hair, it's better! If the hair is permed and wavy, that's perfect!	[凶悍的大叔]\n還有別忘了看他的腳踝。\n最好的傭兵腳踝細、脖子白！\n頭髮長更好！要是燙成波浪捲，那就完美了！
+say	[Threatening-Looking Man]\nLastly, you have to check whether he is ready to serve you with quality service!\nThat means, he must do his best in aiding you in fight!	[凶悍的大叔]\n最後，要確認他是不是準備好提供優質服務！\n也就是說，他必須在戰鬥中全力幫你！
+say	[Threatening-Looking Man]\nGet out, now!\nIf you a cop, show me a warrant,\nif you are a member of my family, prove it with your birth mark!	[凶悍的大叔]\n馬上給我出去！\n你要是警察，就拿搜索票出來，\n要是我家人，就拿胎記來證明！
+say	[Friendly-Looking Man]\nYou don't have to listen to a guy right next to my room.\nTwo years ago, he was in a mercenary training center and fell off from a tree\nwhile trying to gather a nut from it.	[形象良好的大叔]\n隔壁那傢伙說的話不用理他。\n兩年前他在傭兵訓練所，為了摘樹上的果子，從樹上摔了下來。
+say	[Friendly-Looking Man]\nHe keeps talking to himself loud and it gives me a headache...\nGosh!	[形象良好的大叔]\n他一直大聲自言自語，吵得我頭好痛……\n真受不了！
+say	[Fussy Man]\nAaaaarrrggghhh...I AM IN TROUBLE!\nMy little chicken has left me!\nOh, my god! Oh, my god!	[小題大作的青年]\n啊啊啊啊啊……我完蛋了！\n我的小雞跑掉了！\n天啊！天啊！
+menu	What do you call the chicken?	你的小雞叫什麼名字？
+say	[Fussy Man]\nI used to call it 'Amazing Picky'...\n*Sob* What should I do! How could this happen!\nPlease, please help me to find my sweet little chicken!	[小題大作的青年]\n我都叫牠「神奇小雞」……\n嗚嗚，我該怎麼辦！怎麼會這樣！\n拜託，拜託幫我找回我可愛的小雞！
+menu	What? That is such a boring name!	什麼？好無聊的名字！
+say	[Fussy Man]\nDon't be so ridiculous!\n'Amazing Picky' is the most wonderful and the most unique name\nin this world, and my chicken deserves the name!	[小題大作的青年]\n別胡說了！\n「神奇小雞」是全世界最棒、最獨特的名字，\n我的小雞配得上這個名字！
+say	[Fussy Man]\nYou don't care, do you?\nI am only child in my family, so I have been thinking of my little chicken as my brother!\nI want my chicken back...*Sob*	[小題大作的青年]\n你根本不在乎對吧？\n我是家裡的獨生子，一直把我的小雞當成弟弟！\n我要我的小雞回來……嗚嗚
+say	[Master]\nThe Kafra Corporation Headquarters is located here in Al De Baran.\nDo you know\nwhat that means?	[酒店娛樂夥伴]\n卡普拉公司的總部就在艾爾帕蘭這裡。\n你知道這代表什麼嗎？
+say	[Master]\nThat means those cute Kafra Employees come here for their lunch breaks! Isn't that great?!	[酒店娛樂夥伴]\n代表那些可愛的卡普拉職員都會來這裡吃午餐！很棒吧？！
+say	[Master]\nAlright, then!\nPop Quiz Time!\nWho's your\nfavorite Kafra girl?	[酒店娛樂夥伴]\n好啦！\n隨堂測驗時間！\n你最喜歡哪位卡普拉小姐？
+say	[Master]\nOh, and don't worry. I know that girls have some kind of opinion about how pretty other girls are.	[酒店娛樂夥伴]\n喔，別擔心。我知道女生對其他女生漂不漂亮也有自己的看法。
+menu	Awesome!	太棒了！
+menu	No way, I ain't a perv.	才不要，我又不是色狼。
+say	[Master]\nAlright, here we go!\nChoose your favorite Kafra Lady!	[酒店娛樂夥伴]\n好，開始囉！\n選出你最喜歡的卡普拉小姐！
+say	[Master]\nThe original Kafra Mascot, the classic blue haired lady! Candidate Number One: ^3355FFPavianne^000000!	[酒店娛樂夥伴]\n最早的卡普拉代言人，經典的藍髮小姐！\n1號候選人：^3355FF帕薇安^000000！
+say	[Master]\nHer graceful ponytail takes men's breath away! The fan favorite amongst teen males! Candidate Number Two: ^5533FFBlossom^000000!	[酒店娛樂夥伴]\n她優雅的馬尾讓男人看得屏息！十幾歲男生的最愛！\n2號候選人：^5533FF布蘿森^000000！
+say	[Master]\nHer long, straight hair, like silk from the East, is her charm point. Direct from Payon, it's Candidate Number Three: ^555555Jasmine^000000!	[酒店娛樂夥伴]\n她的魅力在於像東方絲綢般的黑長直髮。\n直接來自斐揚，3號候選人：^555555潔絲敏^000000！
+say	[Master]\nA tomboy with bright orange, shortly cut hair. Candidate Number Four: ^1133DDRoxie^000000!	[酒店娛樂夥伴]\n一頭亮橘色短髮的男孩子氣女生。\n4號候選人：^1133DD蘿希^000000！
+say	[Master]\nIntelligent, sophisticated and never seen without her luxurious glasses. It's Candidate Number Five: ^33FF55Leilah^000000!	[酒店娛樂夥伴]\n聰明幹練，永遠戴著她那副高級眼鏡。\n5號候選人：^33FF55萊拉^000000！
+say	[Master]\nPretty, cute and fresh faced. Although She looks young and immature, she's the best staff!\nCandidate Number (6) ^AAAA00Curly Sue^000000 !!	[酒店娛樂夥伴]\n漂亮、可愛又清新。雖然看起來年紀小又稚氣，卻是最棒的職員！\n6號候選人：^AAAA00卷毛蘇^000000！！
+menu	(1) Pavianne	(1) 帕薇安
+menu	(2) Blossom	(2) 布蘿森
+menu	(3) Jasmine	(3) 潔絲敏
+menu	(4) Roxie	(4) 蘿希
+menu	(5) Leilah	(5) 萊拉
+menu	(6) Curly Sue	(6) 卷毛蘇
+say	[Master]\nOh~\nSo you're a lover of classics. I respect that very much.	[酒店娛樂夥伴]\n喔～\n原來你喜歡經典款，我非常尊重。
+say	[Master]\nI'll also guess that you tend to enjoy the original movie more than sequels, and dislike bad imitations. Am I right?	[酒店娛樂夥伴]\n我猜你也比較喜歡原版電影勝過續集，而且討厭拙劣的模仿品。\n對吧？
+say	[Master]\nHmmm...\nBlossom strikes me as the girl-next-door type. So I guess that's the type of girl you're attracted to, eh?	[酒店娛樂夥伴]\n嗯……\n布蘿森給人一種鄰家女孩的感覺。\n所以你喜歡的就是這種類型囉？
+say	[Master]\nSo...\nLong, luxurious hair is important to you, hmm? I suppose it such hair makes a woman look quite elegant.	[酒店娛樂夥伴]\n所以……\n你很重視一頭亮麗的長髮，嗯？\n那樣的頭髮的確讓女人看起來很優雅。
+say	[Master]\nAh, so you tend to like active, spontaneous types. I can understand that...	[酒店娛樂夥伴]\n啊，原來你喜歡活潑、率性的類型。\n我懂我懂……
+say	[Master]\nSince Roxie isn't exactly the demure housewife type, you probably have an open mind when it comes to defining femininity, right?	[酒店娛樂夥伴]\n蘿希可不是那種端莊的家庭主婦型，\n所以你對「女人味」的定義應該很開明吧？
+say	[Master]\nAh, so you like the intellectual type. That's good, that's good.	[酒店娛樂夥伴]\n啊，原來你喜歡知性型。很好，很好。
+say	[Master]\nStill, that Leilah can be cold as stone sometimes. I've seen her shrug off many young men and crush even more hearts!	[酒店娛樂夥伴]\n不過萊拉有時候冷得像石頭一樣。\n我看過她甩掉好多年輕男子，傷透更多人的心！
+say	[Master]\nSay whaaat?!\nShe's too young!	[酒店娛樂夥伴]\n你說什麼？！\n她年紀太小了吧！
+say	[Master]\nBut I worked so hard on this delightful survey! Come now, be a sport! Admiring a pretty woman is like appreciating fine art.	[酒店娛樂夥伴]\n可是我很用心準備這份有趣的問卷耶！\n來嘛，配合一下！欣賞美女就跟欣賞藝術品一樣。
+say	[Kafra Pavianne]\nWelcome! I'm Pavianne,\none of the senior Kafra Employees. The Kafra Corporation Service is always trying to satisfy 100 % of our customers' expectations.	[卡普拉 帕薇安]\n歡迎光臨！我是帕薇安，資深的卡普拉職員之一。\n卡普拉公司的服務，一直努力達到客人百分之百的期待。
+say	[Kafra Pavianne]\nDue to a change in customer support policy, we no longer accept Kafra Passes. However, we are offering refunds for our customers who still possess these passes.	[卡普拉 帕薇安]\n由於客服政策變更，我們已經不再受理卡普拉使用券。\n不過，還持有使用券的客人，我們可以為您辦理退款。
+menu	Sell Kafra Pass	賣出卡普拉使用券
+menu	Alright, bye~	好，再見～
+say	[Kafra Pavianne]\nI'm sorry,\nbut you don't\nhave any Kafra Passes.	[卡普拉 帕薇安]\n很抱歉，您身上沒有卡普拉使用券。
+say	[Kafra Pavianne]\nLet's see...	[卡普拉 帕薇安]\n我看看……
+say	You have 1 Kafra Pass.\nYou can sell that pass to us for 2000 zeny. Would you like to sell this Kafra Pass back to the Kafra Corporation?	您有1張卡普拉使用券。\n這張使用券可以用2000 Zeny賣給我們。\n要把這張卡普拉使用券賣回給卡普拉公司嗎？
+say	You have {*} Kafra Passes.\nIf you want to sell them to us, you will receive {*} zeny. Would you like to sell these back to the Kafra Corporation?	您有{*}張卡普拉使用券。\n賣給我們的話，可以拿到{*} Zeny。\n要把這些賣回給卡普拉公司嗎？
+menu	Yes	是
+menu	No	否
+say	[Kafra Pavianne]\nI'm sorry, but you don't have any Kafra Passes.	[卡普拉 帕薇安]\n很抱歉，您身上沒有卡普拉使用券。
+say	[Kafra Pavianne]\nThank you.	[卡普拉 帕薇安]\n謝謝您。
+say	[Kafra Pavianne]\nThank you,\nhave a good day.	[卡普拉 帕薇安]\n謝謝您，\n祝您有美好的一天。
+say	[Kafra Blossom]\nWelcome to the\nKafra Corporation.\nThe Kafra Employees are\nalways here to serve you.	[卡普拉 布蘿森]\n歡迎來到卡普拉公司。\n卡普拉職員隨時為您服務。
+say	[Kafra Blossom]\nWe appreciate your continued use of the Kafra Service. Please feel free to ask me if you have any questions.	[卡普拉 布蘿森]\n感謝您長期使用卡普拉服務。\n有任何問題都歡迎問我。
+menu	How does Kafra Storage work?	卡普拉倉庫怎麼用？
+menu	How do you teleport people?	你們是怎麼傳送人的？
+say	[Kafra Blossom]\nWell, adventurers like yourself can place items into Kafra Storage, so that you don't have to carry all of your stuff around.	[卡普拉 布蘿森]\n像您這樣的冒險者，可以把物品放進卡普拉倉庫，就不用把所有東西都帶在身上了。
+say	[Kafra Blossom]\nNow, the Kafra Storage Window is separated into three tabs into which items are automatically sorted.	[卡普拉 布蘿森]\n卡普拉倉庫視窗分成三個分頁，物品會自動分類放進去。
+say	[Kafra Blossom]\nThe ^3355FFItem^000000, ^3355FFEquip^000000, and ^3355FFEtc^000000 tabs work just like the tabs in your character Item Inventory.	[卡普拉 布蘿森]\n^3355FF消耗^000000、^3355FF裝備^000000和^3355FF其他^000000三個分頁，就跟角色物品欄的分頁一樣。
+say	[Kafra Blossom]\nMultiple items of the same type will only take up one Slot in the Item and Etc. tabs. For example, 324 Jellopies would take up only one Slot, and 22 Red Potions would take another Slot.	[卡普拉 布蘿森]\n在消耗和其他分頁裡，同種物品只佔一格。\n例如324個傑勒比結晶只佔一格，22瓶紅色藥水再佔另一格。
+say	[Kafra Blossom]\nHowever, in the Equip tab, each and every single item takes up its own Slot. I guess that's because each and every single equipment can be uniquely upgraded by forging or through Cards.	[卡普拉 布蘿森]\n不過在裝備分頁，每一件物品都各佔一格。\n我想是因為每件裝備都可能經過精煉或插卡，各不相同吧。
+say	[Kafra Blossom]\nThere's a total of 300 Slots for all three item categories in the Kafra Storage, so it might be helpful to remember that.	[卡普拉 布蘿森]\n卡普拉倉庫三個分類加起來總共有300格，記住這點應該會有幫助。
+say	[Kafra Blossom]\nOh, I get that question all the time. '^CC0066Oh Blossom, how do you do it?^000000' Well...	[卡普拉 布蘿森]\n喔，這個問題我常被問到。\n「^CC0066布蘿森呀，你們是怎麼辦到的？^000000」這個嘛……
+say	[Kafra Blossom]\nWell, I couldn't really go too much into detail, of course. That's confidential information. But I can tell you our teleportation works through a mix of magic and technology.	[卡普拉 布蘿森]\n細節我當然不能說太多，那是機密。\n不過可以告訴您，我們的傳送是結合魔法和科技運作的。
+say	[Kafra Blossom]\nAlso, the Kafra girls alone can't teleport our customers. We just receive and process your teleportation request.	[卡普拉 布蘿森]\n另外，光靠卡普拉小姐是沒辦法傳送客人的。\n我們只負責受理和處理您的傳送申請。
+say	[Kafra Blossom]\nBehind the scenes, skilled professionals and technicians are working 24 hours a day to ensure that you teleport quickly and safely to your destination.	[卡普拉 布蘿森]\n在幕後，有熟練的專業人員和技術人員24小時輪班，確保您能又快又安全地傳送到目的地。
+say	[Kafra Blossom]\nAnyway, I hope you enjoy your visit here in the Kafra Corporation Headquarters.	[卡普拉 布蘿森]\n總之，希望您在卡普拉公司總部玩得愉快。
+say	[Kafra Blossom]\n...	[卡普拉 布蘿森]\n……
+say	[Kafra Blossom]\n...\n......	[卡普拉 布蘿森]\n……\n………
+say	[Kafra Blossom]\nOh Mansoo...	[卡普拉 布蘿森]\n喔，萬秀……
+say	[Kafra Jasmine]\nWelcome!\nThe Kafra service is\nalways on your side.	[卡普拉 潔絲敏]\n歡迎光臨！\n卡普拉服務永遠站在您這邊。
+say	[Kafra Jasmine]\nThank you for coming all the way to visit us at the Kafra Corporation Headquarters here in Al De Baran!	[卡普拉 潔絲敏]\n感謝您大老遠來到艾爾帕蘭的卡普拉公司總部！
+say	[Kafra Jasmine]\nThe Kafra Service is always behind our customers with a dependable reputation that has been established over five thousand, eight hundred years...	[卡普拉 潔絲敏]\n卡普拉服務一直是客人的後盾，可靠的信譽已經建立了五千八百年……
+menu	What?! I can't believe that!	什麼？！怎麼可能！
+menu	Ahh~ Shut Up!	啊～閉嘴啦！
+menu	Your service is great!	你們的服務很棒！
+say	[{*}]\nWhat?!\nI can't\nbelieve that!	[{*}]\n什麼？！\n怎麼可能！
+say	[{*}]\nFIVE THOUSAND AND EIGHT HUNDRED YEARS?! THAT'S INSANE!	[{*}]\n五千八百年？！太扯了吧！
+say	[Kafra Jasmine]\nArrrrghh! Shut up and listen! It took me a week to memorize all this! My memory isn't as good as the other Kafra Employees...!	[卡普拉 潔絲敏]\n啊啊啊！閉嘴聽我說！我花了一個禮拜才背起來耶！\n我的記性又沒有其他卡普拉職員那麼好……！
+say	[Kafra Jasmine]\nNow, um...\nAs I was saying, the Kafra Corporation was founded eight thousand, five hundred years ago by, um, Emilio Alexander Kafra... Inventor of the word 'Kafra?'	[卡普拉 潔絲敏]\n那個，呃……\n我剛剛說到，卡普拉公司是在八千五百年前，由，呃，艾米里歐．亞歷山大．卡普拉創立的……\n「卡普拉」這個詞的發明人？
+say	[Kafra Jasmine]\nHe...\nHe was a great man. He... Argh! I can't remember!	[卡普拉 潔絲敏]\n他……\n他是個偉大的人。他……啊！我想不起來了！
+say	[Kafra Jasmine]\nOh no...!\nThis can't be the right story! Five million, eight hundred years?! It's impossible!	[卡普拉 潔絲敏]\n糟了……！\n故事應該不是這樣！五百萬零八百年？！怎麼可能！
+say	[Kafra Jasmine]\nListen...\nPunk.	[卡普拉 潔絲敏]\n聽好了……\n臭小子。
+say	[Kafra Jasmine]\nI was a member of the Kafra Garrison before joining the Kafra Service Team. My specialty was ^990000Magnum Break^000000, so if you know what's good for you, don't mess with me.	[卡普拉 潔絲敏]\n我加入卡普拉服務團隊之前，是卡普拉守備隊的一員。\n我的拿手絕活是^990000怒爆^000000，識相的話就別惹我。
+say	[Kafra Jasmine]\nI'm trying my best to live as quietly and as femininely as I can, so don't make me break your knuckles! You got it?!	[卡普拉 潔絲敏]\n我正努力過著安靜又有女人味的生活，\n別逼我扭斷你的指關節！聽懂了沒？！
+say	[Kafra Jasmine]\nHooray!\nThat's great news to hear. We're always working hard to make sure that our customers are satisfied with the services that we provide.	[卡普拉 潔絲敏]\n太好了！\n聽到這句話真開心。\n我們一直很努力，讓客人對我們的服務感到滿意。
+say	[Kafra Roxie]\nWelcome~!\nThe Kafra Corporation will always support Midgard's adventurers with our excellent services.	[卡普拉 蘿希]\n歡迎光臨～！\n卡普拉公司會一直用優質的服務支援米德加爾特的冒險者。
+say	[Kafra Roxie]\nMy name is Roxie!\nI hope you enjoy\nyour visit here in\nKafra Corporation's\nHeadquarters.	[卡普拉 蘿希]\n我叫蘿希！\n希望您在卡普拉公司總部玩得愉快。
+say	[Kafra Roxie]\nI'm here to answer any of your questions regarding Kafra Corporations policies, as well as take note of any of your feedback.	[卡普拉 蘿希]\n我負責解答關於卡普拉公司政策的任何問題，也會記下您的意見。
+menu	Kafra Policies	卡普拉的政策
+menu	I love Kafra!	我愛卡普拉！
+say	[Kafra Roxie]\nSo, you'd like more details on our policies and eligibility for our services? What would you like me to explain?	[卡普拉 蘿希]\n您想進一步了解我們的政策和服務資格嗎？\n要我說明哪一項呢？
+menu	Kafra Storage	卡普拉倉庫
+menu	Cart Rental	手推車租借
+menu	Actually, never mind.	算了，沒事。
+say	[Kafra Roxie]\nAs you probably already know, our customers must have at least Basic Skill level 6 in order to use the Kafra Storage.	[卡普拉 蘿希]\n您應該已經知道，客人必須有基本技能等級6以上，才能使用卡普拉倉庫。
+say	[Kafra Roxie]\nAs for the reason for this certain policy, we've had problems with young, fresh faced Novices that would put everything into their Storage.	[卡普拉 蘿希]\n訂這條規定的原因，是以前常有剛出道的初學者，把所有東西都放進倉庫。
+say	[Kafra Roxie]\nNow you remember your days as a Novice. Everything was new and exciting, but zeny was scarce. Well, a lot of Novices would even put their weapons and armor in Kafra Storage.	[卡普拉 蘿希]\n您還記得當初學者的日子吧。什麼都很新鮮，可是Zeny很少。\n很多初學者甚至把自己的武器和防具都放進卡普拉倉庫。
+say	[Kafra Roxie]\nHowever, by this time, they've already spent what little zeny they had to open their Storage. But they don't have enough to access their Storage again!	[卡普拉 蘿希]\n可是那時候，他們已經把僅有的一點Zeny花在開倉庫上，\n根本沒錢再開一次倉庫！
+say	[Kafra Roxie]\nSo, these weaponless, armorless Novices must fight monsters with their bare hands until they gather the zeny to open their Kafra Storage again!	[卡普拉 蘿希]\n結果這些沒武器、沒防具的初學者，只能赤手空拳打魔物，\n直到湊夠Zeny再開卡普拉倉庫！
+say	[Kafra Roxie]\nIt's a silly mistake, to be sure, but we here at Kafra Corporation value human life, and decided on the Basic Skill Level 6 Requirement to prevent this kind of mishap.	[卡普拉 蘿希]\n這當然是很蠢的錯誤，但我們卡普拉公司重視人命，\n所以訂了基本技能等級6的門檻，避免這種意外。
+say	[Kafra Roxie]\nAs you may know, the Kafra Corporation has a special relationship with the Merchant Guild, as well as the Blacksmith and Alchemist guilds in Midgard.	[卡普拉 蘿希]\n您可能知道，卡普拉公司和商人公會，還有米德加爾特的鐵匠、鍊金術師公會都有特殊合作關係。
+say	[Kafra Roxie]\nThe Kafra Corporation only rents Carts to Merchants, Blacksmiths and Alchemists since these job associations have a special contract with us.	[卡普拉 蘿希]\n卡普拉公司只租手推車給商人、鐵匠和鍊金術師，因為這些職業公會和我們簽有特約。
+say	[Kafra Roxie]\nAlso, it'd be really impractical to rent carts out to people who couldn't create or sell goods.	[卡普拉 蘿希]\n而且，把手推車租給不能製作或販賣物品的人，也實在沒什麼意義。
+say	[Kafra Roxie]\nAs for Super Novices, well, we're really not supposed to rent carts to them since the Super Novice Society in Al De Baran doesn't have a contract with us.	[卡普拉 蘿希]\n至於超級初學者嘛，我們其實不應該租手推車給他們，\n因為艾爾帕蘭的超級初學者協會沒有和我們簽約。
+say	[Kafra Roxie]\nIf a Kafra Employee rented a Cart to a Super Novice, she'd probably get in big trouble with Leilah...	[卡普拉 蘿希]\n要是有卡普拉職員把手推車租給超級初學者，大概會被萊拉狠狠修理一頓……
+say	[Kafra Roxie]\nOh, alright~!\nIf you have any questions,\nplease let me know!	[卡普拉 蘿希]\n喔，好的～！\n有任何問題都可以跟我說喔！
+say	[Kafra Roxie]\nThank you!\nIt's great to know that we're appreciated by our customers! All of us are working hard to make sure that our service meets your standards of excellence~	[卡普拉 蘿希]\n謝謝您！\n知道客人喜歡我們，真的很開心！\n我們全體都很努力，讓服務達到您的高標準～
+say	[Kafra Curly Sue]\nHello, hello!!\nI'm Curly Sue,\nthe newest member\nof the Kafra Staff!	[卡普拉 卷毛蘇]\n哈囉哈囉！！\n我是卷毛蘇，\n卡普拉職員裡最新的成員！
+say	[Kafra Curly Sue]\nI may still need to learn more about serving our customers, but I'm always doing my best!	[卡普拉 卷毛蘇]\n服務客人的事我可能還有很多要學，但我每次都會盡全力！
+menu	Where's your mommy, kid?	小朋友，你媽媽呢？
+say	[Kafra Curly Sue]\nWaaaaaaah~!\nI'm not a kid!	[卡普拉 卷毛蘇]\n哇啊啊啊啊～！\n我才不是小孩子！
+say	[Kafra Curly Sue]\nHere at Kafra Corporation, we are all doing our very best to give you the excellent service that you expect from us.	[卡普拉 卷毛蘇]\n在卡普拉公司，我們全體都會盡全力，提供您期待的優質服務。
+say	^3355FFWait a minute! Right now,\nyou're carrying too many items\nin your inventory. Please come\nback after storing some of\nyour things in Kafra Storage.	^3355FF等一下！您現在身上的物品太多了。\n請先把一些東西存進卡普拉倉庫再回來。
+say	[Kafra Employee]\nWelcome, {*}~\nHere, you can exchange\nthe Special Reserve Points\nyou've earned by using the\nKafra Services for some\nneat and useful prizes~	[卡普拉職員]\n歡迎，{*}～\n在這裡，您可以用使用卡普拉服務累積的特別點數，兌換實用的好禮～
+say	[Kafra Employee]\nPlease remember that each window has a different amount of special reserve points you can Use\nYou can use ^7D0781from 100p to 3000p^000000 in here.	[卡普拉職員]\n請記得，每個窗口可使用的特別點數都不一樣。\n在這裡可以使用^7D0781100點到3000點^000000。
+say	[Kafra Employee]	[卡普拉職員]
+say	Um, but I don't think\nyou're able to carry\nvery much right now.\nIt looks like you have\ntoo much stuff inside\nyour inventory.	呃，不過您現在好像拿不了太多東西。\n您的物品欄裡東西好像太多了。
+say	[Kafra Employee]\nPlease put some of\nyour things into Kafra\nStorage. To use this\nservice, we ask that you\nhave about ^FF00001,100^000000 free units\nof weight in your inventory.	[卡普拉職員]\n請先把一些東西放進卡普拉倉庫。\n要使用這項服務，物品欄需要有大約^FF00001,100^000000的空餘負重。
+say	Let's see...\n{*}...\nAh, you have a total of\n{*} Special Reserve Points.\nNow what you would like\nto exchange them for?	我看看……\n{*}……\n啊，您總共有{*}點特別點數。\n您想兌換什麼呢？
+menu	100 = Potato 7 ea	100 = 蕃薯 7個
+menu	200 = Potato 15 ea	200 = 蕃薯 15個
+menu	300 = Potato 25 ea	300 = 蕃薯 25個
+menu	400 = Potato 35 ea	400 = 蕃薯 35個
+menu	500 = Potato 50 ea	500 = 蕃薯 50個
+menu	600 = Potato 60 ea	600 = 蕃薯 60個
+menu	700 = Potato 75 ea	700 = 蕃薯 75個
+menu	800 = Potato 85 ea	800 = 蕃薯 85個
+menu	900 = Potato 100 ea	900 = 蕃薯 100個
+menu	1000 = 1st Lottery Chance!	1000 = 第1次抽獎機會！
+menu	Next Articles	下一頁
+menu	Cancel	取消
+menu	1100 = Red Potion 7 ea	1100 = 紅色藥水 7瓶
+menu	1300 = Red Potion 15 ea	1300 = 紅色藥水 15瓶
+menu	1500 = Red Potion 25 ea	1500 = 紅色藥水 25瓶
+menu	1700 = Red Potion 35 ea	1700 = 紅色藥水 35瓶
+menu	1900 = Red Potion 50 ea	1900 = 紅色藥水 50瓶
+menu	2100 = Red Potion 60 ea	2100 = 紅色藥水 60瓶
+menu	2300 = Red Potion 75 ea	2300 = 紅色藥水 75瓶
+menu	2500 = Red Potion 85 ea	2500 = 紅色藥水 85瓶
+menu	2800 = Red Potion 100 ea	2800 = 紅色藥水 100瓶
+menu	3000 = 2nd Lotery Chance!	3000 = 第2次抽獎機會！
+say	I'm sorry, but you don't\nenough Special Reserve\nPoints to exchange for this\nreward. You need at least\n^0000FF{*}^000000 more points.	很抱歉，您的特別點數不夠兌換這項獎品。\n至少還需要^0000FF{*}^000000點。
+say	After receiving this\nreward, you'll have\n^AC0000{*}^000000 Special Reserve\nPoints left. Would you\nlike to redeem your\npoints for this reward?	兌換這項獎品後，\n您還會剩下^AC0000{*}^000000點特別點數。\n要用點數兌換這項獎品嗎？
+menu	Exchange.	兌換。
+say	^0000FF1st Lottery Chance!!^000000\nIt's time to test out\nyour luck. Get ready!	^0000FF第1次抽獎機會！！^000000\n來試試您的手氣吧。準備好囉！
+say	Uh oh...\nIt's that time again~\nIt's Kafra Lottery Time!\nLet's see how good your\nluck is today. Ready?	喔喔……\n又到了那個時候～\n卡普拉抽獎時間！\n來看看您今天手氣如何。準備好了嗎？
+say	[Kafra Employee]\nHow many times\nwould you like to spin\nthe lottery machine?\nYou can spin it 1 to 5 times.	[卡普拉職員]\n您想轉幾次抽獎機呢？\n可以轉1到5次。
+say	[Kafra Employee]\nExcuse me...?\nPlease choose\na number from 1 to 5.	[卡普拉職員]\n不好意思……？\n請選1到5之間的數字。
+say	^3355FFDrrrrrrrrrrrrrrrrrr...\nTuum tuum tuum!^000000	^3355FF嘰哩哩哩哩哩哩哩哩……\n咚咚咚！^000000
+say	^3355FFChika chika chika\nShooooooooooom~^000000	^3355FF喀嚓喀嚓喀嚓\n咻～～～～～～^000000
+say	^3355FFTuk tuk tuk tuk\nFlaaaaaavaaaaah~^000000	^3355FF咚咚咚咚\n噗啦～～～～～^000000
+say	Ooh, something\ncame out! Let's see\nwhat you've won~\nOh goodness, it's...!	喔，有東西出來了！\n來看看您抽到什麼～\n哎呀，是……！
+say	Hm? F-fourth prize?\nYou got the 4th prize!!\nWell, that's not too bad.\nThat's 100 Potatoes!\nWhen they're sliced, then fried, they make a great snack when\ndrinking with your friends~	嗯？四、四獎？\n您抽中四獎了！！\n嗯，還不錯啦。\n是100個蕃薯！\n切片油炸之後，跟朋友喝酒時配著吃最棒了～
+say	It's Third Prize!\n4 Butterfly Wings~\nWhen you're in trouble,\njust wave one of these\nto take you away...\nTo your safe place.	是三獎！\n4個蝴蝶翅膀～\n遇到危險的時候，\n揮一揮它就能帶您離開……\n回到安全的地方。
+say	Second Prize!\nA brand new shiny pair\nof Shoes! Its elegant design\nand durability comes with our\nhighest recommendation. We\nhope you enjoy your new shoes~	二獎！\n一雙全新閃亮的長靴！\n優雅的設計加上耐穿，是我們最強力推薦的商品。\n希望您喜歡這雙新鞋～
+say	Whoa...!\nFirst Prize!\nYour very own	哇……！\n頭獎！\n是屬於您的
+say	set of Wooden Mail!\nToday must be your\nlucky day, adventurer!	一套木製鎧甲！\n今天一定是您的幸運日，冒險者！
+say	It looks like\nsomething came\nout! What could it be?\nOoh, you just won...	好像有東西出來了！\n會是什麼呢？\n喔，您抽中了……
+say	F-fourth prize...?!\nBoooo! 100 Red Potions.\nWait.. That's actually pretty\ngood! Yaaaaaay~ Now you\ncan look like a high roller by\nsharing them with your friends!	四、四獎……？！\n噓～～！100瓶紅色藥水。\n等等……其實還滿不錯的！耶～～\n現在您可以大方分給朋友，當個闊氣的人了！
+say	Third Prize!\nYour very own pair\nof suave Sunglasses!\nIt'll give you an edge in\nthe war of looking cool,\nor when playing poker~	三獎！\n一副帥氣的太陽眼鏡！\n不管是比帥還是打撲克牌，\n都能讓您佔上風～
+say	Second Prize!\nA... Cap? Hmmm,\nthese have pretty good\nDefense, but I'm not so\nsure of how fashionable\nthis hat is. Oh well...	二獎！\n一頂……無邊帽？嗯，\n防禦力是挺不錯的，\n但我不太確定這頂帽子夠不夠時髦。\n算了啦……
+say	Oh wow...!\nFirst Prize!\n3 Blue Potions~\nWith enough of these,\nyou can use your skills\nwith a bit more impunity~	哇喔……！\n頭獎！\n3瓶藍色藥水～\n有了這些，\n用技能就可以更放心一點了～
+say	[Kafra Employee]\nAlright then. Please\nuse our services to\ncollect more and more\nSpecial Reserve Points\nfor even better rewards.\nThank you for your patronage.	[卡普拉職員]\n好的。\n請多多使用我們的服務，累積更多特別點數，換更好的獎品。\n感謝您的惠顧。
+say	[Kafra Employee]\nWelcome~ {*}.\nCurrently, we, Kafra Center is having a special event for our customers.	[卡普拉職員]\n歡迎～{*}。\n卡普拉中心目前正在為客人舉辦特別活動。
+say	[Kafra Employee]\nYou can get free gifts by using special reserve points with ^FF0000Special Kafra ^529DFFGift Event!^000000\nKafra Corporation added new gifts in this event.	[卡普拉職員]\n參加^FF0000卡普拉特別^529DFF贈禮活動！^000000，可以用特別點數免費換禮物！\n卡普拉公司在這次活動中加入了新禮物。
+say	[Kafra Employee]\nDo you want to use your points?	[卡普拉職員]\n您要使用點數嗎？
+menu	Yes, I do	好，我要用
+menu	Maybe in next time	下次再說吧
+say	....Oh dear... What are you carrying so many things...?\nI don't think you can keep the received items~	……哎呀……您怎麼帶了這麼多東西……？\n這樣恐怕拿不了獎品喔～
+say	[Kafra Employee]\nI'm sorry~ but~\nPlease, visit Kafra warehouse and store your items until you have free space of ^0000FF1100^000000 and come back.\nI apologize for inconvenience~	[卡普拉職員]\n很抱歉～不過～\n請先到卡普拉倉庫存放物品，空出^0000FF1100^000000的負重再回來。\n造成不便，敬請見諒～
+say	Your special reserve points are ^FF0000{*}^000000~\nChoose a category to test your luck.	您的特別點數有^FF0000{*}^000000點～\n請選一個類別來試試手氣。
+menu	5000p = 1st Lottery Chance!	5000點 = 第1次抽獎機會！
+menu	7000p = 2nd Lottery Chance!	7000點 = 第2次抽獎機會！
+menu	10000p = 3rd Lottery Chance!	10000點 = 第3次抽獎機會！
+say	I'm sorry~ dear~\nYou can't choose the selected chance because you do not have enough special reserve points.\nPlease check your special reserve points and choose another one~	很抱歉～親愛的～\n您的特別點數不夠，不能選這個抽獎機會。\n請確認您的特別點數後，再選其他項目～
+say	^0000FF{*} Lottery Chance!!^000000	^0000FF{*} 抽獎機會！！^000000
+say	[Kafra Employee]\nIt's time to try your luck.	[卡普拉職員]\n來試試您的手氣吧。
+say	[Kafra Employee]\nLet's see how lucky you are. Now! Get ready!	[卡普拉職員]\n來看看您的運氣有多好。來！準備好囉！
+say	'Drrrrrr~ Drrrrrr~'	「嘰哩哩哩～嘰哩哩哩～」
+say	'Rrrrrrr...'	「咕嚕嚕嚕嚕……」
+say	'Boing.. Boing.. Clink!'	「咚……咚……叮！」
+say	[Kafra Employee]\nSomething has come out~ Let's see what you got~\nG~ U~ E~ S~ S~ W~ H~ A~ T~	[卡普拉職員]\n有東西出來了～來看看您抽到什麼～\n猜～猜～看～是～什～麼～
+say	[Kafra Employee]\n^FF0000Oh, my goodness! It's!!^000000	[卡普拉職員]\n^FF0000天啊！是……！！^000000
+say	What a pity!\nYou got the 4th prize!!\nThe prize is ^00FF00150 Red Potions~^000000	好可惜！\n您抽中四獎了！！\n獎品是^00FF00150瓶紅色藥水～^000000
+say	[Kafra Employee]\nWhoa~ 150 potions! It is enough to share with your friends~	[卡普拉職員]\n哇～150瓶藥水！夠您分給朋友了～
+say	The 3rd~~\nThe 3rd prize!\nThe prize is ^00FF0015 Concentration Potion~^000000	三～～\n是三獎！\n獎品是^00FF0015瓶集中藥水～^000000
+say	[Kafra Employee]\nWe always use this when we need to concentrate on something.\nHowever, overdose is not good for your body~	[卡普拉職員]\n我們需要專心做事的時候都會用這個。\n不過喝太多對身體不好喔～
+say	The 2nd~~\nThe 3rd prize~~\nThe prize is ^00FF003 Blue Potions~^000000	二～～\n是三獎～～\n獎品是^00FF003瓶藍色藥水～^000000
+say	[Kafra Employee]\nTry these when your spiritual power is low~	[卡普拉職員]\n精神力不夠的時候試試看吧～
+say	Whoa~!! The first... The First!!!\nCongratulations~~ You got the 1st prize~\nThe prize is ^00FF001 Yggdrasil Seed~^000000	哇～！！頭……頭獎！！！\n恭喜恭喜～～您抽中頭獎了～\n獎品是^00FF001個天地樹芽～^000000
+say	[Kafra Employee]\nI guess you spent entire luck for this lottery chance~	[卡普拉職員]\n我看您這次抽獎把運氣都用光了吧～
+say	What a pity!\nYou got the 4th prize!!\nThe prize is ^00FF0010 White Potions~^000000	好可惜！\n您抽中四獎了！！\n獎品是^00FF0010瓶白色藥水～^000000
+say	[Kafra Employee]\nThe greatest among potions! Use it before you fall into faint~	[卡普拉職員]\n藥水中的極品！在昏倒之前趕快用吧～
+say	The 3rd~~\nThe 3rd prize!\nThe prize is ^00FF0015 Awakening Potions~^000000	三～～\n是三獎！\n獎品是^00FF0015瓶覺醒藥水～^000000
+say	[Kafra Employee]\nAn awakening potion is better than a concentration potion!\nOverdose is not good for your body~	[卡普拉職員]\n覺醒藥水比集中藥水更好喔！\n喝太多對身體不好喔～
+say	The 2nd~~\nThe 3rd prize~~\nThe prize is ^00FF0010 Berserk Potions~^000000	二～～\n是三獎～～\n獎品是^00FF0010瓶菠色克藥水～^000000
+say	[Kafra Employee]\nOverdose may cause madness~	[卡普拉職員]\n喝太多可能會發瘋喔～
+say	Whoa~!! The first... The First!!!\nCongratulations~~ You got the 1st prize~\nThe prize is ^00FF001 Yggdrasilberry~^000000\nThe prize is ^00FF001 Yggdrasil Seed~^000000	哇～！！頭……頭獎！！！\n恭喜恭喜～～您抽中頭獎了～\n獎品是^00FF001個天地樹果實～^000000\n獎品是^00FF001個天地樹芽～^000000
+say	What a pity!\nYou got the 4th prize!!\nThe prize is ^00FF0030 White Potions~^000000	好可惜！\n您抽中四獎了！！\n獎品是^00FF0030瓶白色藥水～^000000
+say	The 3rd~~\nThe 3rd prize!\nThe prize is ^00FF0010 Blue Potions~^000000	三～～\n是三獎！\n獎品是^00FF0010瓶藍色藥水～^000000
+say	The 2nd~~\nThe 3rd prize~~\nThe prize is ^00FF001 Yggdrasil Seed~^000000\nThe prize is ^00FF0010 Royal Jellies~^000000	二～～\n是三獎～～\n獎品是^00FF001個天地樹芽～^000000\n獎品是^00FF0010個蜂膠～^000000
+say	[Kafra Employee]\nWhat a gift set~\nThese are very healthy food so ~	[卡普拉職員]\n好豐盛的禮物組合～\n這些都是很健康的食物喔～
+say	Whoa~!! The first... The First!!!\nCongratulations~~ You got the 1st prize~\nThe prize is ^00FF003 Yggdrasilberries~^000000\nThe prize is ^00FF002 Yggdrasil Seeds~^000000	哇～！！頭……頭獎！！！\n恭喜恭喜～～您抽中頭獎了～\n獎品是^00FF003個天地樹果實～^000000\n獎品是^00FF002個天地樹芽～^000000
+say	Congratulations~~	恭喜恭喜～～
+say	[Kafra Employee]\nNo Problem~\nCollect more~ and more~ special reserve points~\nThank you for using Kafra Corporation's services~~	[卡普拉職員]\n沒問題～\n請收集更多～更多～特別點數喔～\n感謝您使用卡普拉公司的服務～～
+say	[Gatekeeper Boy]\nWelcome to\nKinase - Blue Gallino\nThe one of Local Speciality in Aldebaran.\nYou can't go through from {*} Floor,\nPlease go back.	[守門少年]\n歡迎來到艾爾帕蘭的名產之一──\n「激酶－藍色加利諾」。\n您無法從{*}樓通過，\n請回去吧。
+menu	About Clock Tower	關於鐘塔
+menu	About the	關於
+menu	Floor	樓
+menu	Move to the	前往
+menu	End Dialogue	結束對話
+say	[Gatekeeper Boy]\nHomeland of Alchemy, Aldebaran!\nLong Time ago, there were\n3 Legendary Alchemists...They are\nBruke Seimer\nPhilip Warisez\nAnd ..	[守門少年]\n鍊金術的故鄉，艾爾帕蘭！\n很久很久以前，有3位傳說中的鍊金術師……\n他們是布魯克．賽莫、\n菲利普．瓦里塞茲，\n還有……
+say	[Gatekeeper Boy]\nRomero Specialre!\nThis venerable architecture is\ntheir masterpiece.\nI assume you would feel something unusual\nWhile on the way to this floor,\nEvery feature of This Clocktower 	[守門少年]\n羅梅洛．斯佩夏雷！\n這座古老莊嚴的建築就是他們的傑作。\n我想您在來到這一層的路上，應該感覺到了什麼不尋常的地方。\n這座鐘塔的一切，
+say	[Gatekeeper Boy]\nConsists of Mysterious Ancient Magics.\nIf you just wander around here,\n without any intention	[守門少年]\n都是由神秘的古代魔法構成的。\n如果您漫無目的地在這裡閒晃，
+say	[Gatekeeper Boy]\nBy any means,\nYou will meet with a mishap\nby Gatekeeper Creatures.\nPlease be careful ..	[守門少年]\n不管怎樣，\n都會被守門的魔物找麻煩。\n請小心……
+say	[Gatekeeper Boy]\nAncient Alchemists\nSealed the Gate of 4th Floor using an Alchemistic Device \nTo keep something\nFrom Evil Creatures and Human Enemies.\nTo go through this door	[守門少年]\n古代的鍊金術師用鍊金裝置封印了4樓的大門，\n為的是保護某樣東西，不讓邪惡的魔物和人類敵人奪走。\n要通過這扇門，
+say	[Gatekeeper Boy]\nIt needs a Key.\nThat Key has rumored to be possessed by Gatekeeper Creatures\nProwling around here.	[守門少年]\n需要一把鑰匙。\n傳說那把鑰匙在這附近徘徊的守門魔物身上。
+say	[Gatekeeper Boy]\nThe Key is the Intensiveness of Ancient Alchemy,\nBy hearsay When used once,\nIt will be released from being spelled\nAnd be disappeared.	[守門少年]\n那把鑰匙是古代鍊金術的精華，\n聽說只要使用一次，\n封印就會解除，\n鑰匙也會消失。
+say	[Gatekeeper Boy]\nIf that key\nComes into your possession,\nPlease show me.\nThe one who possesses the Key\nWill have access to go through\nThis Gate with his own will!	[守門少年]\n如果您拿到了那把鑰匙，\n請拿給我看。\n擁有鑰匙的人，\n可以憑自己的意志通過這扇門！
+say	[Gatekeeper Boy]\nI will give you a chance.\n. . . . .	[守門少年]\n我給您一次機會。\n……
+say	[Gatekeeper Boy]\nHmm! I already felt that you are not an Ordinary person,\nNow it seems to be successful in Speculation.\nPlease, you may enter.\nMay God bless you ..	[守門少年]\n嗯！我早就覺得您不是普通人，\n看來我的猜測沒錯。\n請進吧。\n願神保佑您……
+say	[Gatekeeper Boy]\n. . . . . .\nUnfortunately you don't have a privilege\nTo enter this Gate ..\nYou won't be able to go through\nAs long as Ancient Alchemists\n Don't grant you.	[守門少年]\n………\n很遺憾，您沒有資格進入這扇門……\n只要古代的鍊金術師不允許，\n您就無法通過。
+say	[Gatekeeper Boy]\nThis Clock Tower\nIs the place where the 3 Ancient Legendary Alchemists\nHas left their Spirits and Skills.\nPlease Do not Scribble or Damage on the Interior.	[守門少年]\n這座鐘塔是3位古代傳說鍊金術師留下他們靈魂與技藝的地方。\n請不要在內部塗鴉或破壞。

@@ -1,0 +1,905 @@
+# source: rathena/npc/re/instances/Regenschirm.txt
+# source: rathena/npc/re/instances/RitualOfBlessing.txt
+# source: rathena/npc/re/instances/RoomOfConsciousness.txt
+# source: rathena/npc/re/instances/SaraMemory.txt
+# source: rathena/npc/re/instances/SarahAndFenrir.txt
+# source: rathena/npc/re/instances/SealedOs.txt
+# source: rathena/npc/re/instances/SkyFortress.txt
+# source: rathena/npc/re/instances/TempleOfDemonGod.txt
+# source: rathena/npc/re/instances/ThorGunsuBase.txt
+# source: rathena/npc/re/instances/TwilightGarden.txt
+# source: rathena/npc/re/instances/VillaofDeception.txt
+# source: rathena/npc/re/instances/VillaofHighPriest.txt
+# source: rathena/npc/re/instances/WaterGarden.txt
+# source: rathena/npc/re/instances/WeekendDungeon.txt
+say	[Oscar]\nThe captain sneaked in the control panel room.\nMove quietly.	[奧斯卡]\n隊長已經潛入控制室了。\n動作放輕一點。
+say	[Aas]\nThe door is normally locked with the security system, so I have to stay there and work with the controller.\nAs you can see most of the entrances have been blocked already.\nHi	[亞斯]\n這扇門平常是由保全系統鎖住的，所以我得待在那裡操作控制器。\n你也看到了，大部分的入口都已經被封鎖了。\n嗨
+say	[Aas]\nIt will take some time to go through them one by one.\nI'll keep helping you through the intercom.	[亞斯]\n要一個一個解開得花點時間。\n我會繼續透過對講機協助你。
+say	[Aas]\nYou'll have to go through the restaurant to reach the hallway.\nEst will be performing the operation alone.	[亞斯]\n你得穿過餐廳才能到走廊。\n艾絲特會單獨執行行動。
+say	[Aas]\nIf there's a disturbance, Est may have caused it. So please check out with her before continuing.	[亞斯]\n如果發生騷動，可能是艾絲特搞出來的。\n所以繼續前進之前，請先跟她確認一下。
+say	[Aas]\nYou should go now adventurer. I'll keep working on securing the security controller.\nThere may be researchers detained inside.	[亞斯]\n冒險家，你該出發了。我會繼續設法掌控保全控制器。\n裡面可能有被拘禁的研究員。
+say	[Aas]\nPlease consider their safety first.\nNow go ahead.	[亞斯]\n請以他們的安全為優先。\n好，去吧。
+say	[Researcher]\nThe biometric scan is still operational, I'll be staying here to keep the door open.\nIf you're in a hurry, please go...	[研究員]\n生物辨識掃描器還在運作，我會留在這裡讓門保持開啟。\n你趕時間的話，就快走吧……
+say	[Est]\nAre you the one who removed the poison gas outside?\nYou arrived at a good time.\nBecause of the gas, the door was forcibly locked down!	[艾絲特]\n外面的毒氣是你清掉的嗎？\n你來得正好。\n因為毒氣的關係，門被強制鎖上了！
+say	[Est]\nIt takes time for Aas to come hack the controller and release the gas.\nI was going to do it myself.	[艾絲特]\n要等亞斯來駭進控制器、排掉毒氣還得花點時間。\n我本來打算自己動手的。
+say	[Est]\nThe guards here were wearing the same clothes as those Heart Hunters we saw before.\nI don't think I can save all the researchers alone.	[艾絲特]\n這裡的守衛穿的衣服，跟我們之前看到的那些邪心獵人一模一樣。\n我一個人恐怕救不了所有的研究員。
+say	[Est]\nIt seems we've gathered most of them here already.\nLet's organize our next strategy.	[艾絲特]\n看來大部分的人都已經集合到這裡了。\n我們來安排下一步的作戰吧。
+say	[Est]\nThere are laboratories on the other side and it's likely to be a mess.\nI wonder if there will be a big fight.	[艾絲特]\n另一頭有好幾間實驗室，裡面八成一團亂。\n不知道會不會有一場大戰。
+say	[Est]\nFrom now on the Rebellion Special Forces will prioritize on rescuing the Detained Researchers.\nIf you get it, move quickly!	[艾絲特]\n從現在起，叛亂者特種部隊將以救出被拘禁的研究員為第一優先。\n明白的話，就快行動！
+say	[Est]\nOkay, adventurer, find a communication device and get in contact with Aas.	[艾絲特]\n好了，冒險家，去找通訊裝置跟亞斯取得聯絡。
+say	[Est]\nYou have to open the entrance of the private labs.	[艾絲特]\n你得打開私人實驗室的入口。
+say	[Est]\nHuh. We'll focus on rescuing the hostages first.\nLook for the Security Guard's room that Aas talked about.	[艾絲特]\n嗯。我們先專心救人質。\n去找亞斯說的那間保全警衛室。
+say	Code is inactive.\nThe communication has been terminated.	密碼未啟用。\n通訊已中斷。
+say	Voice Transmission Connected.	語音通訊已連線。
+say	[Aas]\nHey, Did you check all the labs yet?\nPlease check if there are still Detained Researchers.	[亞斯]\n喂，實驗室都檢查過了嗎？\n請確認還有沒有被拘禁的研究員。
+say	[Aas]\nThe spare Master Key still remains.\nWithout it, I wouldn't have been able to control over the security systems. Are you okay?	[亞斯]\n備用的萬能鑰匙還在。\n要是沒有它，我根本控制不了保全系統。你還好嗎？
+say	[Aas]\nNow you only need to check the Central Room.\nDid you say Heart Hunters?\nThe traitors from Schlein have already escaped.	[亞斯]\n現在只剩中央室要確認了。\n你說邪心獵人？\n施萊恩那些叛徒已經逃走了。
+say	[Aas]\nWe've got our focus on that room.\nThat's the main idea.\nWhere is Est?	[亞斯]\n我們把重點放在那個房間。\n這就是主要目標。\n艾絲特人呢？
+say	[Goni]\n... ... ...	[高尼]\n…………
+say	[Aas]\nYou have to keep looking for all the Researchers?\nThat's necessary, I understand.	[亞斯]\n你還得繼續找所有的研究員？\n確實有必要，我明白。
+say	[Aas]\nAdventurer, we head to the Central Room.\nMeet me over there.	[亞斯]\n冒險家，我們前往中央室。\n到那邊跟我會合。
+say	[Researcher]\nMy... my search... materials...\nThey took it all!\nThey took everything!	[研究員]\n我、我的研究……資料……\n全被他們拿走了！\n什麼都被拿走了！
+say	Oh, you're here to protect me?\nI'll go with you, thank you!	喔，你是來保護我的嗎？\n我跟你走，謝謝你！
+say	[Researcher]\nOh, you're there to protect me?\nI'll go with you, thank you!	[研究員]\n喔，你是來保護我的嗎？\n我跟你走，謝謝你！
+say	[Researcher]\nI thought they kicked out all the crazy guy...\nI hit the back of my head like this.\nTsk.	[研究員]\n我還以為那些瘋子都被趕走了……\n我的後腦杓就這樣撞到了。\n嘖。
+say	[Researcher]\nAre you here to save us?\nGet me out of here!\nWe couldn't flee because they put poisonous gas outside the doors!	[研究員]\n你是來救我們的嗎？\n快帶我離開這裡！\n他們在門外放了毒氣，我們根本逃不出去！
+say	[Researcher]\nYeah, I know a little bit about the Heart Hunters, I will tell you everything!	[研究員]\n對，我知道一些邪心獵人的事，我全都告訴你！
+say	[Est]\nAh? Do you have more information to share?\nDo you want to go outside and talk about it calmly with me?	[艾絲特]\n啊？你還有情報要分享嗎？\n要不要到外面跟我冷靜地談一談？
+say	[Est]\nI'll take this guy out of here and you look at the other rooms.	[艾絲特]\n我先把這傢伙帶出去，你去看看其他房間。
+say	[Researcher]\nPlease help me!\nI worked a lot and I'm not getting paid!	[研究員]\n救救我！\n我做了那麼多工作，卻一毛錢都沒拿到！
+say	[Researcher]\nSchlein, where is Schlein?\nHe's a traitor!\nI've seen it with my own eyes, he just killed the guards...	[研究員]\n施萊恩，施萊恩在哪裡？\n他是叛徒！\n我親眼看到的，他把守衛都殺了……
+menu	Calm down.	冷靜一點。
+say	[Researcher]\nIs it safe now?\nI'm glad when I was hired at Rekenber, but what the hell is going with such a big company...	[研究員]\n現在安全了嗎？\n當初被雷根貝勒錄取時我還很高興，這麼大的公司到底在搞什麼鬼……
+say	[Researcher]\nSay what? The Rebellions are coming to save us?\nCan't I just run away with you instead?	[研究員]\n你說什麼？叛亂者要來救我們？\n我不能直接跟你一起逃走嗎？
+say	[Researcher]\nOh... you're part of the recon team?\nAlright. I'll wait for the rescue team.\nMany people escaped by breaking the windows and ran away..	[研究員]\n喔……你是偵察隊的人啊？\n好吧，我等救援隊來。\n很多人都打破窗戶逃走了……
+say	[Researcher]\nOh you already know.\nOkay. I'll be quiet now and wait.\nYour uniform is really cool though.	[研究員]\n喔，你已經知道了啊。\n好，我現在會安靜地等。\n不過你的制服真的好帥。
+say	[Researcher]\nI know. I know.\nIf I wait here, will the Rebellions come and save me?\nI'll be fine then.	[研究員]\n我知道，我知道。\n只要在這裡等，叛亂者就會來救我嗎？\n那我就放心了。
+say	[Researcher]\nBut again, your uniform is really cool.	[研究員]\n不過說真的，你的制服真的很帥。
+say	This is the list of the Enterprise security teams.\nSome have circles around them... others are crossed out.	這是企業保全團隊的名單。\n有些名字被圈了起來……有些則被劃掉了。
+say	[Aas]\nThe ones circled are probably those who accepted to be recruited...\nMy team is the one with a X marked next to it.	[亞斯]\n被圈起來的，大概是接受招募的人……\n我的隊伍旁邊被打了個X。
+say	[Aas]\nIt's a mercenary contract...\nThere's a rough plan for the day of the raid.\nI can't believe it came to this...	[亞斯]\n這是傭兵合約……\n上面還有突襲當天的大致計畫。\n真不敢相信事情會變成這樣……
+say	[Aas]\nThis is meant to provoke me.\nIt won't work this time. I'll track this to the end.	[亞斯]\n這是故意要激怒我。\n這次不會讓他們得逞的。我會追查到底。
+say	[Aas]\nI'd better take it back to Tess and analyze it.	[亞斯]\n我最好把這個帶回去給菲洛芬泰斯分析。
+say	I've already got the data here.\nThere's nothing else to see here.	資料已經拿到了。\n這裡沒有其他東西可看了。
+say	The device does not work.	這個裝置無法運作。
+say	[Aas]\nThat's the Central Room right ahead.	[亞斯]\n前面就是中央室了。
+menu	Wait.	等一下。
+say	[Aas]\nPlease speak to me when you're ready.\nI don't know why, but it's tightly closed;. It takes some time to maintain access.	[亞斯]\n準備好了就跟我說。\n不知道為什麼，門關得死死的。要取得進入權限得花點時間。
+say	[Aas]\nAs confirmed by the security system, nothing is being detected on the inside...\nI still want to confirm inside the room regardless.	[亞斯]\n根據保全系統確認，裡面沒有偵測到任何東西……\n但我還是想親自進去確認。
+say	[Aas]\nFirst I'll need to disable the auto-locking mechanism, and then I'll follow right away.	[亞斯]\n我得先解除自動上鎖機制，然後馬上就跟過去。
+say	[Est]\nI don't believe there are any enemies left inside, I'm going to pull out.\nJust check the Central Room and then get out.	[艾絲特]\n我想裡面應該沒有敵人了，我要先撤退。\n你確認完中央室就出來吧。
+say	This device has an unknown purpose.\nThere are four buttons in the room.	用途不明的裝置。\n房間裡有四個按鈕。
+menu	Press the button.	按下按鈕。
+menu	Red Button.	紅色按鈕。
+menu	Blue Button.	藍色按鈕。
+menu	White Button.	白色按鈕。
+menu	Yellow Button.	黃色按鈕。
+say	This device has already been activated.	這個裝置已經啟動過了。
+say	[Aas]\nEst has handled everything else on the inside.\nSorry for not being able to help you at all.	[亞斯]\n裡面其他的事艾絲特都處理好了。\n抱歉，我完全沒幫上忙。
+say	[Aas]\nLet's go back to Einbroch.\nI'll... I'll go to my office and join you.	[亞斯]\n我們回艾音布羅克吧。\n我……我會先去我的辦公室，再跟你們會合。
+menu	Move to Einbroch.	移動到艾音布羅克。
+menu	Move to Lighthalzen.	移動到里希塔樂鎮。
+menu	Stay for a while.	再待一會兒。
+say	[Aas]\nDo you have anything else to investigate?\nI'll wait  here.	[亞斯]\n你還有其他要調查的嗎？\n我在這裡等你。
+say	[Aas]\nWe're going to wait for you in the Cat on Bullet.\nPlease head there and meet us in the headquarters.	[亞斯]\n我們會在「子彈上的貓」等你。\n請到總部跟我們會合。
+say	An unknown entity has been detected. Access Denied.	偵測到不明個體。拒絕進入。
+say	[Detained Researcher]\nWhy do I have to feed this traitors?	[被拘禁的研究員]\n為什麼我得餵這些叛徒吃飯？
+say	[Detained Researcher]\nI want to go home... I just want to go home...	[被拘禁的研究員]\n我想回家……我只想回家……
+say	[Detained Researcher]\nAre you here to save us?\nThank you! Thank you!	[被拘禁的研究員]\n你是來救我們的嗎？\n謝謝你！謝謝你！
+say	[Detained Researcher]\nWhat the hell is happening?\nAaaah... I just want to go home...	[被拘禁的研究員]\n到底發生什麼事了？\n啊啊啊……我只想回家……
+say	[Detained Researcher]\nWhy did you come here to save me?\nThe Enterprise's guards... no wait...	[被拘禁的研究員]\n你為什麼要來救我？\n企業的守衛……不對，等等……
+say	[Detained Researcher]\nI thought that you were the one who kept us in custody...!\nWhy would they do that?	[被拘禁的研究員]\n我還以為你就是把我們關起來的人……！\n他們為什麼要這麼做？
+say	[Detained Researcher]\nThese scumbags took my Research Report and I escaped here.\nIt was a spray repellent to block blood-sucking insects!	[被拘禁的研究員]\n那些人渣搶走了我的研究報告，我才逃到這裡來。\n那可是用來阻擋吸血昆蟲的驅蟲噴霧！
+say	[Detained Researcher]\nThat was my private research, I don't know why they took it!\nYou can't just take away someone else's Research Report.	[被拘禁的研究員]\n那是我私人的研究，我不知道他們為什麼要拿走！\n怎麼可以隨便拿走別人的研究報告。
+say	[Rebellion Crew]\nI've come prepared, but this was easier than thought.\nNow I'm stuck here. Hehehehe!	[叛亂者隊員]\n我做足了準備，結果比想像中簡單。\n現在反而被困在這裡了。嘿嘿嘿嘿！
+say	[Rebellion Crew]\nThe remaining researchers are gathered here for their security.\nThe Rebellions will protect them and help them escape.	[叛亂者隊員]\n為了安全起見，剩下的研究員都集中在這裡。\n叛亂者會保護他們並協助他們逃離。
+say	[Rebellion Crew]\nI thought they had less forces on the inside, but I didn't think they'd have installed toxic gas.\nMost people have fled already, only the enemies are remaining.	[叛亂者隊員]\n我以為裡面的兵力比較少，沒想到他們居然裝了毒氣。\n大部分的人都已經逃走了，只剩下敵人。
+say	It is a data on new efficiency and side effect of new potions.\nHowever there is information about the core ingredients.	這是新藥水的新效能與副作用的資料。\n不過上面有關於核心成分的資訊。
+say	Some of the drawing has been torn.\nSomebody intentionally destroyed the relevant parts.	圖面有一部分被撕掉了。\n有人刻意毀掉了相關的部分。
+say	Parts of the documents were severely damaged.\nIt seems to have been about attempting to create a device using the refraction of light.	文件有部分嚴重損毀。\n內容似乎是關於嘗試利用光的折射製作裝置。
+say	Lloyds's enchantment and processing data.\nOnly the title was left, all the text was removed.	洛伊特的附魔與加工資料。\n只剩下標題，內文全被刪掉了。
+say	The booklet is missing some pages. Someone has deliberately omitted the material.	這本小冊子少了幾頁。有人刻意拿掉了這些資料。
+say	The experimental data has been removed. There are clear traces of someone destroying the information.	實驗數據被刪除了。有人毀掉資料的痕跡非常明顯。
+say	[Skia]\nWelcome!\nI've been wondering when you would arrive.	[斯基亞]\n歡迎！\n我一直在想你什麼時候會到。
+say	[Nyhill]\nYou are here!\nThe people from other families all have taken their seats.	[尼西]\n你來了！\n其他家族的人都已經入座了。
+say	[Nyhill]\nBy the way.........\nAfter I left the Banquet Hall\n....No, never mind.	[尼西]\n對了………\n我離開宴會廳之後\n……不，沒事。
+say	[Nyhill]\nNothing good can be heard if we keep them waiting for any longer. Let's get going.	[尼西]\n再讓他們等下去可沒什麼好話聽。我們走吧。
+say	[Skia]\n^4d4dffThere is a seat left next to Lord Richard. It must be the seat reserved for an observer.^000000	[斯基亞]\n^4d4dff理查大人旁邊還有一個空位。那應該是保留給觀察者的座位。^000000
+say	[Skia]\nWell, let's go.	[斯基亞]\n好，我們走吧。
+say	[Isenhonor]\nWhat is going on...\nWe shall leave this place first.	[阿伊建阿諾]\n到底怎麼回事……\n我們先離開這裡。
+say	[Isenhonor]\nIs everyone all right...	[阿伊建阿諾]\n大家都沒事吧……
+say	[Helmut]\nAll seem well.\n...I shall get going. The brothers don't look so good.	[海茉特]\n大家看起來都沒事。\n……我先走了。那兩兄弟的狀況看起來不太好。
+say	[Skia]\nPhew, let's get out of here.\nSis, let's get out!\nNyhill, you should come with us!	[斯基亞]\n呼，我們離開這裡吧。\n姊姊，快出去！\n尼西，你也跟我們一起走！
+say	[Skia]\nOther people will get out on their own!	[斯基亞]\n其他人會自己出去的！
+say	[Friedrich]\n...There seems to be no one dead.	[弗里德里希]\n……看來沒有人死亡。
+say	[Kronecker]\nPeter is in a critical condition.\n...Would you mind fighting against the intruder for us?	[克羅內克]\n派特傷勢危急。\n……可以請你替我們對付入侵者嗎？
+say	[Kronecker]\n....\n.... ^4d4dffTerra Gloria^000000 is missing...	[克羅內克]\n……\n……^4d4dff泰拉格洛利亞^000000不見了……
+menu	Terra Gloria?	泰拉格洛利亞？
+say	[Kronecker]\nIt is the crown passed down in the palace of Rune-Midgarts.\nIt means more than an ordinary crown.	[克羅內克]\n那是盧恩-米德加茲王宮代代相傳的王冠。\n它的意義遠超過一頂普通的王冠。
+say	[Kronecker]\nHas it been taken by them?\nWhat on earth...!	[克羅內克]\n被他們拿走了嗎？\n到底是怎麼……！
+say	[Kronecker]\nWhat is hidden here is not known to anyone... Except the seven royal families...!	[克羅內克]\n藏在這裡的東西沒有任何人知道……除了七個王族家族以外……！
+say	[Kronecker]\nDoes it mean...\n...Well, first things first, There are things to find out.	[克羅內克]\n難道說……\n……算了，先處理眼前的事，還有事情要查清楚。
+say	[Kronecker]\nLet's get out of here now.\nThere is much left for use to find out.	[克羅內克]\n我們現在就離開這裡。\n還有很多事情等著我們查明。
+say	[Kronecker]\nWhoever left here, clear out with the wounded near you!\nThe Room of Consciousness will be closed for a while!	[克羅內克]\n還留在這裡的人，帶著身邊的傷者撤離！\n意識之間將暫時關閉！
+say	[Kronecker]\nPeter has been wounded.\nWe need to move him fast.	[克羅內克]\n派特受傷了。\n我們得趕快把他移走。
+say	[Kronecker]\nI'll see you out there.\nYou can leave through the door you have entered.\nLet's meet at the Past Memories of the Royal Family.	[克羅內克]\n外面見。\n你可以從進來的那扇門離開。\n我們在王室的過去記憶會合。
+say	[Nyhill]\n...This... Is all... My fault...	[尼西]\n……這……全都是……我的錯……
+say	[{*}]\nWe should watch the Ritual of Blessing.\nDon't get out now.	[{*}]\n我們應該觀看祝福儀式。\n現在不要出去。
+say	[Fenrir]\nSealed in the underground\nof the Prontera Castle...\nI didn't expect it to be this huge...	[潘利爾]\n沒想到封印在\n普隆德拉城地底下的\n竟然這麼巨大……
+say	[Iris]\nWhat on earth is there inside?	[伊莉絲]\n裡面到底有什麼？
+say	[Fenrir]\nI don't know. Let's investigate the inside, first.	[潘利爾]\n我也不知道。我們先進去調查看看。
+say	[Iris]\nThis...this must be...\nYmir's Heart!	[伊莉絲]\n這……這該不會是……\n伊美樂心臟！
+say	[Fenrir]\nThis...\nThis is Ymir's Heart...	[潘利爾]\n這……\n這就是伊美樂心臟……
+say	~Rumbling~	～轟隆隆～
+say	[Iris]\nWhy is this place shaking?!	[伊莉絲]\n這裡怎麼在搖晃？！
+say	[Fenrir]\n~Grunts~ They must've started attacking this place, too.	[潘利爾]\n～咕～他們一定也開始攻擊這裡了。
+say	[Bijou]\n~Grins~ Delighted to see you all.	[保羅瓦朱]\n～咧嘴笑～很高興見到各位。
+say	[Fenrir]\n!!\nYou've got to be kidding me!	[潘利爾]\n！！\n開什麼玩笑！
+say	[Bijou]\nFrom this moment on, we the Immortal Legion by Lord Valkyrie Himelmez\nwill take over here.	[保羅瓦朱]\n從這一刻起，這裡由希梅爾梅茲．巴基力大人麾下的不死軍團\n接管了。
+say	[Iris]\nWhat? How dare you!\nI'm game. Bring it on!	[伊莉絲]\n什麼？好大的膽子！\n我奉陪。放馬過來吧！
+say	[Bijou]\n~Grins~ Do I look like I have the time to deal with a petty thing like you, human?\nBut, out of pure mercy, I'll let you taste the fearful power of the Immortal Legion just a little bit.	[保羅瓦朱]\n～咧嘴笑～人類，你覺得我有空理會你這種小角色嗎？\n不過，看在我純粹的慈悲上，就讓你稍微嘗嘗不死軍團的可怕力量吧。
+say	[Fenrir]\n~Grunts~ When did all the legionnaires get here?	[潘利爾]\n～咕～那些軍團士兵是什麼時候來的？
+say	[Bijou]\n~Chuckles~ I think you're not that bad for a human.	[保羅瓦朱]\n～呵呵～以人類來說，你還不算太差嘛。
+say	[Bijou]\nBut do you think you can get away from this, again? Wake up, my underlings!	[保羅瓦朱]\n不過你以為這次還逃得掉嗎？醒來吧，我的手下們！
+say	[Iris]\nWhat...what's up with this monster?!	[伊莉絲]\n這……這隻魔物是怎麼回事？！
+say	[Bijou]\nAh...\nI'll let you in on me before I go.\nI'm Bijou.\nI'm the adjutant to Lord Valkyrie Himelmez.	[保羅瓦朱]\n啊……\n走之前就告訴你吧。\n我是保羅瓦朱。\n希梅爾梅茲．巴基力大人的副官。
+say	[Fenrir]\n~Groans~\nNo Valkyrie's subordinates ever disappointed me and neither did you.\nYmir's Heart is a huge energy source. For what do you want to use it anyway?	[潘利爾]\n～呻吟～\n巴基力的部下從來沒讓我失望過，你也一樣。\n伊美樂心臟是巨大的能量來源。你們到底想拿它做什麼？
+say	[Bijou]\n......\nYou don't need to know. You're going to be wiped out soon anyway.	[保羅瓦朱]\n……\n你不需要知道。反正你們很快就會被消滅了。
+say	[Fenrir]\nI don't think you'd use it for any good cause.\nI'll stop Bijou from taking Ymir's Heart. You go ahead and take care of that huge monster!	[潘利爾]\n我看你們也不會拿它做什麼好事。\n我去阻止保羅瓦朱奪走伊美樂心臟。你去對付那隻巨大的魔物！
+menu	a	a
+menu	b	b
+menu	c	c
+menu	d	d
+say	[Iris]\nWas that it...? Has it gone now?\nSo what's left now is...	[伊莉絲]\n就這樣了嗎……？牠已經不見了嗎？\n那剩下的就是……
+say	[Bijou]\nMe...I'm the only one left...	[保羅瓦朱]\n我……只剩我一個了……
+say	[Iris]\nWhat?!	[伊莉絲]\n什麼？！
+say	~POW!~	～砰！～
+say	[Iris]\nAaarrghhh---!!!	[伊莉絲]\n啊啊啊啊——！！！
+say	[Bijou]\nI must say it was rather unexpected. ~Chuckles~\nI didn't expect anyone to defeat Amdarais that I spent three good years to complete.	[保羅瓦朱]\n不得不說，這還真是出乎意料。～呵呵～\n沒想到竟然有人能打倒我花了整整三年才完成的闇答萊屍。
+say	[Bijou]\nYou will pay\nfor ruining my three-year efforts!!\nSlowly...\nAnd horribly painfully...!!	[保羅瓦朱]\n你們毀了我三年的心血，\n一定要付出代價！！\n慢慢地……\n而且痛苦萬分地……！！
+say	[Fenrir]\n~Groans~ I can't believe nothing seems to work!	[潘利爾]\n～呻吟～真不敢相信，什麼都沒用！
+say	[Bijou]\n~Chuckles~\nI'll let you taste what despair feels like.	[保羅瓦朱]\n～呵呵～\n就讓你嘗嘗絕望的滋味吧。
+say	[Bijou]\nFrost Diver!	[保羅瓦朱]\n冰凍術！
+say	[Fenrir]\n~Groans~	[潘利爾]\n～呻吟～
+say	[Bijou]\nHow does it feel? Painful, eh?\nYou must become paralyzed by now.\n...But don't expect me to kill you that easily...	[保羅瓦朱]\n感覺如何？很痛吧？\n你現在應該動彈不得了。\n……不過別以為我會讓你死得那麼輕鬆……
+say	[Bijou]\nI should take care of this downright annoying cleric gal first.	[保羅瓦朱]\n我得先解決這個煩死人的聖職丫頭。
+say	[Fenrir]\nI...Iris!!	[潘利爾]\n伊……伊莉絲！！
+say	[Sarah]\n......	[莎拉]\n……
+say	[Bijou]\nSarah...?	[保羅瓦朱]\n莎拉……？
+say	[Sarah]\nSo this is it...\nThis is the underground of Prontera Castle.\nThe place where the first Ymir's Heart is sealed.	[莎拉]\n原來就是這裡……\n普隆德拉城的地底下。\n封印第一顆伊美樂心臟的地方。
+say	[Sarah]\nAnd that must be...\nYmir's Heart...	[莎拉]\n而那個一定就是……\n伊美樂心臟……
+say	[Bijou]\nWhat brought you all the way up here?\nSarah Irine.\nI didn't expect you would show up here.	[保羅瓦朱]\n是什麼風把妳吹來的？\n莎拉．艾琳。\n沒想到妳會出現在這裡。
+say	[Sarah]\nWhat do you think you're doing here, Bijou?	[莎拉]\n保羅瓦朱，妳在這裡做什麼？
+say	[Bijou]\nYes, I was in the middle of taking care of the annoying bugs.	[保羅瓦朱]\n是的，我正在處理一些煩人的小蟲子。
+say	[Sarah]\nWhat kind of answer is that, Bijou?	[莎拉]\n保羅瓦朱，這算什麼回答？
+say	[Sarah]\nMy question was: what are you still doing here, totally goofing off, and, why didn't you break any sealing off of Ymir's Heart?	[莎拉]\n我的問題是：妳為什麼還在這裡摸魚，為什麼伊美樂心臟的封印一個都還沒破解？
+say	[Bijou]\nWell, that's uh...I did break the 1st seal, though.\nThis place will be cleaned up in no time. There is nothing for you to worry about, Sarah.	[保羅瓦朱]\n這個嘛，呃……第一道封印我已經破解了。\n這裡很快就會收拾乾淨，莎拉，妳不用擔心。
+say	[Bijou]\nTrust me and consider it done. Please be yourself as proud Valkyrie.	[保羅瓦朱]\n請相信我，就當作已經完成了吧。請您繼續當那位驕傲的巴基力就好。
+say	[Bijou]\n(~Scoffs~ What an uptight, pathetic Valkyrie she is! I can't believe a greenhorn like you are treated the same as Himelmez. That is so unfair.)	[保羅瓦朱]\n（～嗤～真是個死板又可悲的巴基力！像妳這種菜鳥居然跟希梅爾梅茲大人平起平坐，太不公平了。）
+say	[Sarah]\nYou must be out of your mind, Bijou...There is no Himelmez here.	[莎拉]\n保羅瓦朱，妳是瘋了嗎……這裡可沒有希梅爾梅茲。
+say	[Bijou]\n....~Gasps~\nI'm out of breath!	[保羅瓦朱]\n……～倒抽一口氣～\n我喘不過氣了！
+say	[Sarah]\nYou'd better keep your mouth shut!	[莎拉]\n妳最好給我閉嘴！
+say	[Bijou]\n~Coughs~\n~Keeps coughing~	[保羅瓦朱]\n～咳咳～\n～咳個不停～
+say	[Sarah]\nI can certainly do without a subordinate who wastes time for this kind of petty job.\nLet me take that Ymir's Heart...myself.	[莎拉]\n我可不需要一個在這種小事上浪費時間的部下。\n伊美樂心臟……就由我親自來拿。
+say	[Bijou]\n(She is Valkyrie, indeed. Oh, what can you do about that?)	[保羅瓦朱]\n（她果然是巴基力。唉，又能怎麼辦呢？）
+say	[Fenrir]\nThe time is right!\nFrost Diver!	[潘利爾]\n就是現在！\n冰凍術！
+say	[Bijou]\nWhat did you say?!	[保羅瓦朱]\n妳說什麼？！
+say	[Bijou]\nWhoa...That was a close; call.\nHow could this happen?	[保羅瓦朱]\n哇……好險。\n怎麼會這樣？
+say	[Fenrir]\nThis magic...\nThis must be high-level magic as I expected. It's pretty tough to cast it.	[潘利爾]\n這個魔法……\n果然是高階魔法，施展起來相當吃力。
+say	[Bijou]\n(What is this?! Did she just master the magic that I used on her?)	[保羅瓦朱]\n（這是怎麼回事？！她剛剛就學會了我對她用的魔法？）
+say	[Fenrir]\nIris! This is a healing potion.\nDrink it and you'll come to your senses.	[潘利爾]\n伊莉絲！這是治療藥水。\n喝下去妳就會清醒過來。
+say	[Iris]\n~Muffled sound~	[伊莉絲]\n～嗚嗚～
+say	[Fenrir]\nOh, you woke up now?	[潘利爾]\n喔，妳醒了嗎？
+say	[Iris]\nUmm....\n~Vomiting sound~\nYuck! Is this bitter!\nWhat the heck is this?!\nWhat did you give to me?	[伊莉絲]\n嗯……\n～嘔～\n噁！好苦！\n這到底是什麼？！\n妳給我喝了什麼？
+say	[Fenrir]\nSo you woke up, Iris.\nI'm so relieved.	[潘利爾]\n伊莉絲，妳醒了。\n我總算放心了。
+say	[Iris]\n~Sighs~ By the way, Fenrir!\nWhat about Ymir's Heart?	[伊莉絲]\n～嘆氣～對了，潘利爾！\n伊美樂心臟呢？
+say	[Bijou]\n(...Fenrir? I thought too much about Ymir's Heart and totally forgot about her. If my guess is right, she must be...!)	[保羅瓦朱]\n（……潘利爾？我太專注在伊美樂心臟上，完全忘了她。如果我猜得沒錯，她一定就是……！）
+say	[Bijou]\n~Exhales~ I see. That's right.\nThat beast's blood flowing through your body...That was the answer!	[保羅瓦朱]\n～呼～原來如此，沒錯。\n流在妳體內的那頭野獸之血……那就是答案！
+say	[Bijou]\nThen, let me serve you the right way! ~Chuckles~\nI didn't expect to see the hero from a thousand years ago!	[保羅瓦朱]\n那麼，就讓我好好招待妳吧！～呵呵～\n沒想到能見到一千年前的英雄！
+say	[Bijou]\nDie!!	[保羅瓦朱]\n去死吧！！
+say	[Fenrir]\n...Be careful. She's about to attack!	[潘利爾]\n……小心。她要攻擊了！
+say	[Iris]\n~Grunts~	[伊莉絲]\n～咕～
+say	[Bijou]\n~Evil laughter~ Die!\nClerics deserve to die!	[保羅瓦朱]\n～邪惡的笑聲～去死吧！\n聖職者都該死！
+say	[Fenrir]\nIris!!\nNo! Stop!!	[潘利爾]\n伊莉絲！！\n不要！住手！！
+say	[Bijou]\n~Chuckles~\nSo you're looking for a partner, eh?\nGood idea, but...I think it's too late.	[保羅瓦朱]\n～呵呵～\n想找幫手是吧？\n主意不錯，不過……我看已經太遲了。
+say	[Bijou]\nBecause...\nThis will be the final, fatal blow to you. Wahahaha!	[保羅瓦朱]\n因為……\n這將是給妳的最後致命一擊。哇哈哈哈！
+say	[Bijou]\n....~Sighs~\nHuh?...In my stomach...\nThis knife...\nSa...Sarah...? How?	[保羅瓦朱]\n……～嘆氣～\n咦？……我的肚子……\n這把刀……\n莎……莎拉……？為什麼？
+say	[Sarah]\nIs that all you want to say?\nDon't worry. I'll let Himelmez know of your brave contribution. Don't blame me, Bijou.	[莎拉]\n妳想說的就只有這些嗎？\n放心，我會讓希梅爾梅茲知道妳英勇的貢獻。保羅瓦朱，別怪我。
+say	[Bijou]\nWhy...? Tell me why!\n...That...that little chick...Was that it? Because she's your sister? Was that it? Tell me, Sarah!	[保羅瓦朱]\n為什麼……？告訴我為什麼！\n……那……那個小丫頭……就是因為這樣嗎？因為她是妳妹妹？是這樣嗎？告訴我，莎拉！
+say	[Bijou]\n~Groans~	[保羅瓦朱]\n～呻吟～
+say	[Sarah]\n......\nYour soul has been set free, Bijou.	[莎拉]\n……\n妳的靈魂已經得到解脫了，保羅瓦朱。
+say	[Iris]\n(Did she save me...?)	[伊莉絲]\n（她救了我……？）
+say	[Iris]\nSarah...\nIt's Sarah, right?\nPeople say we parted when we were little...	[伊莉絲]\n莎拉……\n妳是莎拉，對吧？\n聽說我們小時候就分開了……
+say	[Iris]\n...So what's your plan, huh? Why...why did you save me?!\nDon't you ever think this will ever change my belief! I will never, ever forgive you!	[伊莉絲]\n……所以妳到底打什麼主意？為什麼……為什麼要救我？！\n妳別以為這樣就能改變我的信念！我絕對、絕對不會原諒妳！
+say	[Iris]\nMom...Dad...Every people in our town. I'm going to revenge!	[伊莉絲]\n媽媽……爸爸……還有鎮上所有的人。我一定要報仇！
+say	[Sarah]\nShut that mouth!\nDon't be a drama queen as if you're the only victim here.\nThey just paid the price for what they sinned. The sin that they committed by killing my mother 12 years ago.	[莎拉]\n閉嘴！\n別裝得好像只有妳是受害者一樣。\n他們只是為自己的罪付出代價。為12年前殺害我母親所犯下的罪。
+say	[Sarah]\nDo you want me to tell you the truth? Those 'loved ones' you're incessantly talking about...Our great elder and the people in our town were actually...	[莎拉]\n要我告訴妳真相嗎？妳一直掛在嘴邊的那些「親愛的人」……我們偉大的長老和鎮上的人其實……
+say	[Sarah]\n......\nStop it...\nYmir's Heart comes first, no matter what.	[莎拉]\n……\n算了……\n無論如何，伊美樂心臟優先。
+say	[Sarah]\nMark my word.\nI didn't let you live.\nI will let you die soon.\nI make sure you no longer see the light of day the next time when we meet.	[莎拉]\n記住我的話。\n我不是放過妳。\n我很快就會讓妳死。\n下次見面時，我保證妳再也見不到天日。
+say	[Sarah]\nDon't you ever let anyone kill you until then, Iris.\nI'd better bid farewell for today, then.	[莎拉]\n在那之前，可別讓任何人殺了妳，伊莉絲。\n今天就先道別吧。
+say	[Fenrir]\n~Grunts~ That Valkyrie destroyed the ceiling when taking Ymir's Heart!	[潘利爾]\n～咕～那個巴基力在奪走伊美樂心臟時把天花板打壞了！
+say	[Fenrir]\nWe'd better get out of here, too! This place is too dangerous!	[潘利爾]\n我們也趕快離開這裡！這裡太危險了！
+say	[Adventurer Leon]\nYou know... this place doesn't seem to be safe for you. Please return to me once you have achieved ^0000FFLevel 99^000000 or higher.	[探險家雷文]\n我說……這裡對你來說好像不太安全。等你達到^0000FF等級99^000000以上再回來找我吧。
+say	[Adventurer Leon]\nI am not sure you have fully explored the crack in space and time yet. Perhaps you should look a bit further into it.	[探險家雷文]\n我不確定你是否已經把時空裂縫探索透徹了。或許你該再深入調查一下。
+say	[Adventurer Leon]\nWhat did you see in there?!	[探險家雷文]\n你在裡面看到了什麼？！
+say	[Adventurer Leon]\nHrumph, Sara Irene?! She's one of the 12 Valkyries. I didn't know her story was that tragic...	[探險家雷文]\n哼，莎拉．艾琳？！她是12位巴基力之一。沒想到她的身世這麼悲慘……
+say	[Adventurer Leon]\nIt seems that you caused a huge misunderstanding between her and her father.	[探險家雷文]\n看來是你造成了她和她父親之間的一場大誤會。
+say	[Adventurer Leon]\nYou should not blame yourself for what occurred, or all the blood that was spilled. It seems that the events that day were fated to happen no matter who was there.	[探險家雷文]\n你不必為發生的事，或是流下的那些血自責。看來那天的事件無論是誰在場，都注定會發生。
+say	[Adventurer Leon]\nPlease don't tell anyone about your time travelling adventure. We can't have anyone thinking you more important than old Leon. Plus they wouldn't believe such a story anyway.	[探險家雷文]\n請別跟任何人說你穿越時空的冒險。可不能讓別人覺得你比我老雷文還重要。再說，這種故事也沒人會相信。
+say	[Adventurer Leon]\nI think in about 20 hours after you last entered the rift, it will be stable enough for you to transverse it again.	[探險家雷文]\n我想在你最後一次進入裂縫的大約20小時後，它就會穩定到可以讓你再次穿越。
+say	^0000FF[ Sara's Memories ] Cooldown has been cleared. It is now possible to use the dimensional device again.^000000	^0000FF[ 莎拉的記憶 ] 冷卻時間已解除。現在可以再次使用次元裝置。^000000
+say	[Adventurer Leon]\nYou wish to relive the past again?	[探險家雷文]\n你想再次重溫過去嗎？
+say	[Adventurer Leon]\nPlease venture through the dimensional device and report to me what you find within.	[探險家雷文]\n請穿過次元裝置，然後把你在裡面看到的告訴我。
+say	[Adventurer Leon]\nThough I should warn you. It might be unstable. Make sure you enter as soon as you can.	[探險家雷文]\n不過我得先提醒你，它可能不太穩定。盡快進去吧。
+say	[Adventurer Leon]\nWell... I can't force you. But if you ever find the courage please talk to me again.	[探險家雷文]\n唉……我也不能強迫你。不過哪天你鼓起勇氣了，再來找我說話吧。
+menu	Give up	放棄
+say	[Adventurer Leon]\nI am glad to hear that! Maybe someday you can be as brave as old Leon the Lion!	[探險家雷文]\n聽你這麼說我很高興！說不定哪天你也能像獅子雷文我一樣勇敢！
+say	[Adventurer Leon]\nExcuse my rudeness! I am Pon de Leon, the famous adventurer!	[探險家雷文]\n恕我失禮！我是彭．德．雷文，大名鼎鼎的探險家！
+say	[Adventurer Leon]\nMy friends call me Leon the Lion! For my tough appearance and attitude. Plus I have quite the bite!	[探險家雷文]\n朋友們都叫我獅子雷文！因為我外表強悍、作風硬派。而且我咬起人來可是很痛的！
+say	[Adventurer Leon]\nYou know, this is such a strange location...	[探險家雷文]\n你知道嗎，這個地方真的很奇怪……
+say	[Adventurer Leon]\nAs you explore it you start to see cracks in space and time. Each one covered by a dimensional device.	[探險家雷文]\n往裡面探索，就會開始看到時空的裂縫。每一道裂縫都被次元裝置覆蓋著。
+say	[Adventurer Leon]\nFor example, I think I have caught glimpses of Payon through the one closest to us. But it doesn't seem right. Almost like it is a little bit older than it should be.	[探險家雷文]\n比方說，我好像從離我們最近的那一道裂縫裡瞥見了斐揚。但感覺又不太對，好像比現在的斐揚還要舊一些。
+say	[Adventurer Leon]\nI want to explore it, but with my old age and my knees I don't seem to be quite up to the task.	[探險家雷文]\n我很想去探索，可是我年紀大了，膝蓋也不行，恐怕做不來。
+say	[Adventurer Leon]\nSo, I would like to ask something of you.	[探險家雷文]\n所以，我想拜託你一件事。
+say	[Adventurer Leon]\nThough; I should warn you. It might be unstable. Make sure you enter as soon as you can.	[探險家雷文]\n不過，我得先提醒你，它可能不太穩定。盡快進去吧。
+say	[Adventurer Leon]\nHey! You are too young to be playing with that! Come back when you are at least ^0000FFLevel 99^000000!	[探險家雷文]\n喂！你還太年輕，不能玩那個！至少等到^0000FF等級99^000000再來！
+say	[Adventurer Leon]\nBefore you go playing around with that; Why don't you come over here and talk to me?	[探險家雷文]\n在你亂玩那個東西之前，何不先過來跟我聊聊？
+say	[Adventurer Leon]\nBefore you enter you need to organize a party! Don't you know how? Type /organize PARTYNAMEHERE.	[探險家雷文]\n進去之前你得先組隊！不知道怎麼組嗎？輸入 /organize 隊伍名稱。
+say	^FF0000The dimensional device boots up cleanly. Use the device to enter the crack in space and time.^000000	^FF0000次元裝置順利啟動了。使用裝置進入時空裂縫。^000000
+say	The memorial dungeon {*} does not exist.\nThe party leader did not generate the dungeon yet.	記憶迷宮 {*} 不存在。\n隊長尚未建立副本。
+say	Only the registered members can enter the instance {*}.	只有已登記的成員可以進入副本 {*}。
+say	^FF0000The party leader did not boot up the dimensional device.^000000	^FF0000隊長尚未啟動次元裝置。^000000
+say	[{*}]\nWhere am I?	[{*}]\n這裡是哪裡？
+say	[A Girl]\nHello! This is the village of Payon. You don't seem to be from around here...	[小女孩]\n你好！這裡是斐揚村。你好像不是這附近的人……
+say	[{*}]\nAre you from here? You don't seem to quite match the locals either.	[{*}]\n妳是這裡的人嗎？妳看起來也不太像本地人。
+say	[A Girl]\nYes! I was born here! My name is Sara, Sara Irene!	[小女孩]\n是啊！我在這裡出生的！我叫莎拉，莎拉．艾琳！
+say	[Sara Irene]\nMy father is doyen of this village! I just take after my mother.	[莎拉．艾琳]\n我爸爸是這個村子的村長！我長得比較像媽媽。
+say	[{*}]\nOh! I am sorry! Uh... Why are you standing out here all alone?	[{*}]\n喔！抱歉！呃……妳怎麼一個人站在這裡？
+say	[Sara Irene]\nI am waiting for my father. He said that he will be here soon.	[莎拉．艾琳]\n我在等爸爸。他說馬上就會來。
+say	^FF0000An older man exits the house. Sara's face brightens at the sight of him.^000000	^FF0000一位年長的男子從屋裡走出來。莎拉一看到他，臉上就亮了起來。^000000
+say	[Sara Irene]\nHi Daddy!	[莎拉．艾琳]\n爸爸！
+say	[Doyen Irene]\nSweetheart you look so happy.	[艾琳村長]\n寶貝，妳看起來好開心。
+say	[Sara Irene]\nYou said you would come back soon! I waited for you and you lied!	[莎拉．艾琳]\n你說會很快回來的！我一直等你，你騙人！
+say	[Doyen Irene]\nSweetheart, I am sorry I made you wait so long. The meeting with the village elders took longer than expected.	[艾琳村長]\n寶貝，對不起讓妳等那麼久。跟村裡長老們開會花的時間比預期還久。
+say	[Sara Irene]\nI hate those old fogeys.	[莎拉．艾琳]\n我最討厭那些老頑固了。
+say	[Doyen Irene]\nDon't say that sweetheart... Who is this with you?	[艾琳村長]\n寶貝，別這麼說……跟妳在一起的這位是誰？
+say	^FF0000Doyen Irene stares at you with fire in his eyes.^000000	^FF0000艾琳村長用充滿怒火的眼神瞪著你。^000000
+say	^FF0000Sara starts humming and singing softly to herself. She picks some wild flowers nearby and presents them to the Doyen.^000000	^FF0000莎拉開始輕聲哼起歌來。她摘了附近的幾朵野花，送給村長。^000000
+say	[Sara Irene]\nHere you go daddy!	[莎拉．艾琳]\n爸爸，給你！
+say	[Doyen Irene]\nOh Sara, may I have them?	[艾琳村長]\n喔，莎拉，這是要給我的嗎？
+say	[Sara Irene]\nOf course silly daddy!	[莎拉．艾琳]\n當然啊，傻爸爸！
+say	^FF0000After being given the flowers the Doyen's mood seems to greatly improve.^000000	^FF0000收到花之後，村長的心情似乎好了很多。^000000
+say	[Doyen Irene]\nAlright my princess, where should we go now?	[艾琳村長]\n好了，我的小公主，接下來要去哪裡？
+say	[Sara Irene]\nOh daddy! Lets go to the top of that hill over there!	[莎拉．艾琳]\n爸爸！我們去那邊的山丘頂上！
+say	[Doyen Irene]\nHah! Ok, hold onto me tight!	[艾琳村長]\n哈！好，抓緊我喔！
+say	^FF0000As they wander off you hear strange voices from around the corner...^000000	^FF0000他們走遠之後，你聽到轉角處傳來奇怪的說話聲……^000000
+say	[Strange Old Man]\nI can feel Sara's power growing. We cannot just stand by and let her achieve her full potential!	[奇怪的老人]\n我感覺得到莎拉的力量正在增強。我們不能袖手旁觀，讓她發揮全部的潛力！
+say	[Mysterious Old Man]\nShe was born under a bad sign and her mother isn't even one of us!	[神秘的老人]\n她是在不祥的星象下出生的，而且她母親根本不是我們的人！
+say	[Mysterious Old Man]\nSomeday she will cause blood to flow in our streets.	[神秘的老人]\n總有一天，她會讓我們的街道血流成河。
+say	[Strange Old Man]\nWe have to do something before the Holy creatures select her. I asked 'HIM' to take care of it.	[奇怪的老人]\n我們得在神聖生物選上她之前採取行動。我已經拜託「那個人」去處理了。
+say	[Mysterious Old Man]\nWe will see... I look forward to hearing the bad news that has befallen her...	[神秘的老人]\n走著瞧吧……我等著聽她遭遇不幸的壞消息……
+say	^FF0000The old men wander off. It seems Sara might be in danger. We have to do something!^000000	^FF0000老人們走遠了。莎拉似乎有危險。我們得做點什麼！^000000
+say	[Sara Irene]\nOh! Hello again! I remember you, what's up?	[莎拉．艾琳]\n喔！又見面了！我記得你，有什麼事嗎？
+say	[Sara Irene]\nI am here to give flowers to my mommy!	[莎拉．艾琳]\n我要來送花給媽媽！
+say	^FF0000Sara leaps forward to open the door, flowers at the ready.^000000	^FF0000莎拉拿著花，蹦蹦跳跳地上前開門。^000000
+say	[Sara Irene]\nMom! Dad! Look what I found!	[莎拉．艾琳]\n媽媽！爸爸！你們看我找到什麼！
+say	^FF0000The door opens to reveal a woman near death laying on the floor and the Doyen standing over the woman with a bloody sword.^000000	^FF0000門一打開，只見一名奄奄一息的女子倒在地上，村長拿著沾血的劍站在她身旁。^000000
+say	[Sara Irene]\n...	[莎拉．艾琳]\n……
+say	[Sara's Mother]\nSara...Ru-...away...	[莎拉的母親]\n莎拉……快……逃……
+say	^FF0000A gem rolls from the woman's hand and comes to a rest in front of Sara. Unconsciously Sara reaches down and picks up the gem.^000000	^FF0000一顆寶石從女子手中滾落，停在莎拉面前。莎拉下意識地彎腰撿起了寶石。^000000
+say	^FF0000The Doyen turns around and notices Sara.^000000	^FF0000村長轉過身來，發現了莎拉。^000000
+say	[Doyen Irene]\nAhh Sara! I was just looking for you...	[艾琳村長]\n啊，莎拉！我正在找妳……
+menu	Escape with Sara.	帶著莎拉逃走。
+say	[Doyen Irene]\nGuards! GUARDS!! There is a murderer here! Catch him!	[艾琳村長]\n衛兵！衛兵！！這裡有殺人犯！快抓住他！
+say	^FF0000The sound of many pairs of boots can be heard running outside!^000000	^FF0000外面傳來許多人奔跑的腳步聲！^000000
+say	[Sara Irene]\nMommy NO!!!!!!!!!!	[莎拉．艾琳]\n媽媽，不要！！！！！！！！！！
+say	^FF0000Sara runs away and the sound of the guards is getting closer...^000000	^FF0000莎拉逃走了，衛兵的聲音越來越近……^000000
+say	[Sara Irene]\nMommy!	[莎拉．艾琳]\n媽媽！
+say	[Doyen Irene]\nSara...	[艾琳村長]\n莎拉……
+say	[Sara Irene]\nNo!	[莎拉．艾琳]\n不要！
+say	[Doyen Irene]\nI have been looking for you Sara. Please come with daddy, it is very dangerous here!	[艾琳村長]\n莎拉，我一直在找妳。快跟爸爸走，這裡很危險！
+say	[{*}]\nI won't let you take Sara!	[{*}]\n我不會讓你把莎拉帶走！
+say	[Doyen Irene]\nThe murderer is here! Guards! We will finish him once and for all!	[艾琳村長]\n殺人犯在這裡！衛兵！我們一次把他解決掉！
+say	[{*}]\nSara... run! Save yourself!	[{*}]\n莎拉……快逃！保護好自己！
+say	[Sara Irene]\n...okay.	[莎拉．艾琳]\n……好。
+say	[Doyen Irene]\nYou... were too strong for me.	[艾琳村長]\n你……實在太強了。
+say	[Doyen Irene]\nWhy... *hack* are you trying to kill my wife and daughter?	[艾琳村長]\n為什麼……咳……你要殺我的妻子和女兒？
+say	[{*}]\nWhat are you talking about? We saw you standing over Sara's mother with your sword COVERED in blood!	[{*}]\n你在說什麼？我們明明看到你拿著沾滿鮮血的劍站在莎拉母親身旁！
+say	[Doyen Irene]\nYou... think I killed Sara's mother?	[艾琳村長]\n你……以為是我殺了莎拉的母親？
+say	[Doyen Irene]\nShe *cough* had already been stabbed by an assassin. I slew him *hack* that is why my blade was covered in blood...	[艾琳村長]\n她……咳……早就被刺客刺傷了。我殺了那個刺客……咳……所以我的劍上才會沾滿血……
+say	^FF0000Thinking back, you seem to recall another body laying in the left corner of the room. Maybe that was the assassin the Doyen is talking about.^000000	^FF0000回想起來，房間左邊角落似乎還倒著另一具屍體。那或許就是村長說的刺客。^000000
+say	[Doyen Irene]\nIf... you are the not the assassin sent to kill my wife and daughter, who are you?	[艾琳村長]\n如果……你不是派來殺我妻女的刺客，那你是誰？
+say	[{*}]\nI am just an adventurer who was passing through. I heard some strange men plotting their deaths and needed to intervene.	[{*}]\n我只是路過的冒險家。我聽到幾個奇怪的人在密謀殺害她們，所以才出手。
+say	[Doyen Irene]\nIf... you are telling the truth... forgive me. I thought you were one of them.	[艾琳村長]\n如果……你說的是真的……請原諒我。我以為你是他們的同夥。
+say	[Doyen Irene]\nStrange men? ...I bet they were some of the village elders. Ugh...	[艾琳村長]\n奇怪的人？……八成是村裡的那些長老。可惡……
+say	[Doyen Irene]\nThere might be more assassins so we have to find Sara as fast as we can!	[艾琳村長]\n可能還有其他刺客，我們得盡快找到莎拉！
+say	[{*}]\nSara believes that you killed her mother. We need to tell her the truth!	[{*}]\n莎拉以為是你殺了她母親。我們得告訴她真相！
+say	[Doyen Irene]\nWe must do our best to find her. Lets split up and search for her. Please help me find my daughter and explain everything to her.	[艾琳村長]\n我們一定要盡全力找到她。分頭去找吧。請幫我找到女兒，把一切都告訴她。
+say	^FF0000As you are about to call out to Sara, a sudden blow knocks you down from behind.^000000	^FF0000正當你要呼喚莎拉時，背後突然遭到一擊，你被打倒在地。^000000
+say	[?????]\nThe time travellers cannot interfere any longer. You cannot stop us from meeting Sara.	[？？？？？]\n時間旅人不能再插手了。你阻止不了我們和莎拉見面。
+say	[?????]\nYou should go back to the time where you belong.	[？？？？？]\n你該回到屬於你的時代了。
+say	^FF0000As you fall to the ground, two dark figures approach Sara.^000000	^FF0000你倒在地上，看著兩個黑影走向莎拉。^000000
+say	[?????]\nA girl full of betrayal, despair, and hate. We will guide you to your ultimate fate.	[？？？？？]\n充滿背叛、絕望與仇恨的女孩啊。我們會引導妳走向最終的命運。
+say	[?????]\nSara Irene, 'he' will make your dreams come true.	[？？？？？]\n莎拉．艾琳，「他」會實現妳的夢想。
+say	^FF0000One of the cloaked strangers covers Sara with their cloak and all three figures disappear.^000000	^FF0000其中一名披著斗篷的陌生人用斗篷蓋住莎拉，三個身影就這樣消失了。^000000
+say	- You may proceed after reaching level 145 or over -	- 達到等級145以上才能前進 -
+say	[Professor Bernhard]\nI would say I am Professor Bernhard, the best weapons researcher in Schwarzwald.	[邦海德博士]\n說到我，我就是邦海德博士，秀發茲發德最優秀的武器研究家。
+say	[Professor Bernhard]\nAfter endless research I have created various weapons, but I felt something was missing so I found the ancient texts.\nI found out about the Dimensional Device during my research.	[邦海德博士]\n經過無數次研究，我做出了各式各樣的武器，但總覺得少了點什麼，於是我找出了古代文獻。\n在研究的過程中，我得知了次元裝置的存在。
+say	[Professor Bernhard]\nI also realized that relics from the glorious past were also needed to create more powerful and superior weapons.\nThat is why..I need you..	[邦海德博士]\n我也明白了，要做出更強大、更優秀的武器，還需要光輝過往留下的遺物。\n所以……我需要你……
+say	[Professor Bernhard]	[邦海德博士]
+say	A longing for accomplishing a powerful weapon as a genuine professor!\nIn order to accomplish that, we need shards of Gigantes that once appeared in the past battle of Fenrir and Sarah.	身為一名真正的博士，我渴望完成一把強大的武器！\n為了實現這個目標，我們需要過去潘利爾與莎拉之戰中出現過的基勘特斯的碎片。
+say	[Professor Bernhard]\nI cannot leave my post.\nI need a warrior who can bring me the shards instead..\nYou seem capable.	[邦海德博士]\n我無法離開崗位。\n我需要一位能代替我把碎片帶回來的戰士……\n你看起來很有能力。
+say	[Professor Bernhard]\nI will continue discussing this further with your party leader rather than with you.	[邦海德博士]\n這件事我會跟你的隊長進一步詳談，而不是跟你。
+say	I need a warrior who can bring me the shard of Gigantes instead..\nYou seem capable.	我需要一位能代替我把基勘特斯的碎片帶回來的戰士……\n你看起來很有能力。
+say	[Professor Bernhard]\nWhat do you think?\nWould you go to the past and bring me back the shards of Gigantes?\nI will make sure to compensate you sufficiently.	[邦海德博士]\n你覺得如何？\n願意回到過去，幫我把基勘特斯的碎片帶回來嗎？\n我一定會給你足夠的報酬。
+say	[Professor Bernhard]\nVisit me again if you change your mind.	[邦海德博士]\n如果改變心意，再來找我吧。
+say	[Professor Bernhard]\nI set the Dimensional Device to Glast Heim of the past, where Fenrir and Sarah once fought.\nThe operating time isn't long so hurry up and come back.	[邦海德博士]\n我已經把次元裝置設定到過去的克雷斯特漢姆古城，也就是潘利爾與莎拉交戰的地方。\n運作時間不長，快去快回。
+say	[Professor Bernhard]\nDid you successfully bring back the shards of Gigantes?\nYou probably faced a lot of danger so thank you for the effort.	[邦海德博士]\n你成功把基勘特斯的碎片帶回來了嗎？\n想必經歷了不少危險，辛苦你了。
+say	[Professor Bernhard]\nI don't expect to receive the shards for nothing when you have risked your life for them!	[邦海德博士]\n你拚上性命取得碎片，我可不打算白白收下！
+say	I will give you a useful looking earring from the relics I have happened to have obtained during my previous research.	我就把之前研究時碰巧得到的遺物中，一個看起來很有用的耳環送給你吧。
+say	- The left earring of Sarah -\nUsable for Heal 1Lv\n- The right earring of Sarah -\nUsable for Teleport 1Lv	- 莎拉的左耳環 -\n可使用治癒術 1級\n- 莎拉的右耳環 -\n可使用瞬間移動 1級
+menu	The left earring of Sarah	莎拉的左耳環
+menu	The right earring of Sarah	莎拉的右耳環
+say	[Professor Bernhard]\nIf you hand the shards of Gigantes to my chief assistant, I will make sure the earrings will be correspondingly great through an enchantment.	[邦海德博士]\n只要把基勘特斯的碎片交給我的首席助手，我保證他會透過附魔讓耳環變得相應地強大。
+say	[Professor Bernhard]\nThe more shards of Gigantes are collected, the better.\nHowever, there isn't a stable supply of energy needed to work the Dimensional Device.	[邦海德博士]\n基勘特斯的碎片收集得越多越好。\n不過，驅動次元裝置所需的能量供應並不穩定。
+say	[Professor Bernhard]\nCome back and find me after one week has passed for the supply of Dimensional Device energy.\nI need you to find shards of Gigantes again.	[邦海德博士]\n等一個星期後次元裝置的能量補充好了，再回來找我。\n到時候我需要你再去找基勘特斯的碎片。
+say	[Professor Bernhard]\nWe lack the shards of Gigantes in order to make powerful weapons.\nBecause a lot of energy is needed to open a dimension device, come back and find me when the energy has accumulated.	[邦海德博士]\n要做出強大的武器，基勘特斯的碎片還不夠。\n開啟次元裝置需要大量能量，等能量累積好了再來找我。
+say	[Professor Bernhard]\nI have been waiting.\nHow is everything going?\nWhile you were gone I have succeeded in accumulating dimensional energy.\nWe can open the dimension device again.	[邦海德博士]\n我一直在等你。\n一切還順利嗎？\n你不在的這段期間，我成功累積了次元能量。\n我們可以再次開啟次元裝置了。
+say	[Professor Bernhard]\nA longing for accomplishing a powerful weapon as a genuine professor!\nIn order to accomplish that, we need shards of Gigantes that once appeared in the past battle of Fenrir and Sarah.	[邦海德博士]\n身為一名真正的博士，我渴望完成一把強大的武器！\n為了實現這個目標，我們需要過去潘利爾與莎拉之戰中出現過的基勘特斯的碎片。
+say	[Professor Bernhard]\nBecause I cannot leave my post, \nI need a warrior who can bring me the shards instead.\nI think you can assist me once again..	[邦海德博士]\n因為我無法離開崗位，\n需要一位能代替我把碎片帶回來的戰士。\n我想你可以再幫我一次……
+say	[Professor Bernhard]\nThere, all the preparations are finished.\nCan you go back in time again and bring me the shards of Gigantes?\nI will make sure to compensate you sufficiently.	[邦海德博士]\n好了，準備都完成了。\n你能再回到過去，幫我把基勘特斯的碎片帶回來嗎？\n我一定會給你足夠的報酬。
+say	[Professor Bernhard]\nI set the Dimensional Device to Glast Heim of the past, where Fenrir and Sarah once were.\nIt won't last long so hurry up and come back.	[邦海德博士]\n我已經把次元裝置設定到過去的克雷斯特漢姆古城，也就是潘利爾與莎拉曾經所在的地方。\n維持不了多久，快去快回。
+say	- You must be level 145 or over\nIt seems entry is possible. -	- 等級必須達到145以上\n看來可以進入。 -
+say	- The Dimensional Device has closed.\nIt seems entry is not possible. -	- 次元裝置已經關閉了。\n看來無法進入。 -
+menu	Do not enter the device.	不進入裝置。
+menu	Enter the time device	進入時間裝置
+say	- It seems the Dimensional Device \nwill contort space time -	- 次元裝置似乎\n會扭曲時空 -
+say	- There is a damp presence. -	- 有一股潮濕的氣息。 -
+say	Memorial Dungeon {*} does not exist.\nThe party leader has not created the Memorial Dungeon.	記憶迷宮 {*} 不存在。\n隊長尚未建立記憶迷宮。
+say	Only party members can enter the Memorial Dungeon.	只有隊伍成員可以進入記憶迷宮。
+say	[Chief Assistant]\nI've heard about you from the professor.\nThe professor has told me to sufficiently compensate you for risking your life and bringing the shards of Gigantes.	[首席助手]\n我聽博士提過你。\n博士交代我，要好好報答你冒著生命危險帶回基勘特斯的碎片。
+menu	Enchant earring.	耳環附魔。
+menu	Purchase earring	購買耳環
+menu	Exit conversation	結束對話
+say	[Chief Assistant]\nSarah's earrings we have discovered at the archaeological site must certainly have great potential.	[首席助手]\n我們在考古遺址發現的莎拉耳環，肯定蘊藏著巨大的潛力。
+menu	Enchant Sarah's earrings	為莎拉的耳環附魔
+menu	Initialize enchantment on Sarah's earrings	初始化莎拉耳環的附魔
+say	[Chief Assistant]\n2 enchantments are possible on one earring.\nWhich earring do you wish to enchant?	[首席助手]\n一個耳環可以附魔2次。\n你想為哪一個耳環附魔？
+say	[Chief Assistant]\nIf you want an enchantment \non Sarah's earrings, \ncome and find me again.	[首席助手]\n如果想為莎拉的耳環\n附魔，\n再來找我吧。
+say	[Chief Assistant]\nYou must equip the item to make enchantment possible.\nWhich column do you wish to enchant?	[首席助手]\n必須裝備著物品才能附魔。\n你想為哪一欄附魔？
+menu	Left column	左欄
+menu	Right column	右欄
+say	[Chief Assistant]\nIf you wish to enchant, you must equip Sarah's {*} earring.	[首席助手]\n想附魔的話，必須裝備莎拉的{*}耳環。
+say	[Chief Assistant]\nA fully enchanted earring of Sarah cannot be enchanted any further.	[首席助手]\n已經完全附魔的莎拉耳環無法再附魔了。
+say	[Chief Assistant]\nSarah's Earring is currently in a state of enchantment in slot 4.	[首席助手]\n莎拉的耳環目前第4格已附魔。
+say	[Chief Assistant]\nSarah's Earring is currently in a state without enchantment.	[首席助手]\n莎拉的耳環目前尚未附魔。
+say	[Chief Assistant]\nWhich ability do you want as an enchantment on slot {*}?	[首席助手]\n你想在第{*}格附上哪一種能力？
+menu	CRI or Critical	暴擊或致命
+menu	Expert archer or Bleed	名弓或流溢
+menu	Conservation or MATK	節約或MATK
+menu	Delay Attack or Delay Skill	攻擊後延遲或技能後延遲
+say	[Chief Assistant]\nSelected for CRI or Critical Enchantment slot {*}.	[首席助手]\n已選擇第{*}格的暴擊或致命附魔。
+say	[Chief Assistant]\nSelected for Expert Archer or Bleed Enchantment slot {*}.	[首席助手]\n已選擇第{*}格的名弓或流溢附魔。
+say	[Chief Assistant]\nSelected for Conservation or MATK Enchantment slot {*}.	[首席助手]\n已選擇第{*}格的節約或MATK附魔。
+say	[Chief Assistant]\nSelected for Delay Attack or Delay Skill Enchantment slot {*}.	[首席助手]\n已選擇第{*}格的攻擊後延遲或技能後延遲附魔。
+say	[Chief Assistant]\n4 shards of Gigantes is required for one enchantment.	[首席助手]\n每次附魔需要4個基勘特斯的碎片。
+say	[Chief Assistant]\nBecause enchantment is a high risk process, there is risk of Sarah's earring being destroyed.\nDo you still want to do it?	[首席助手]\n附魔是高風險的作業，莎拉的耳環有可能會損毀。\n你還是要進行嗎？
+say	[Chief Assistant]\nPlease speak to me again after making a clear decision!	[首席助手]\n請先做好決定再來找我！
+say	[Chief Assistant]\nThere are not enough shards of Gigantes.\n4 shards of Gigantes is required to do one enchantment.	[首席助手]\n基勘特斯的碎片不夠。\n每次附魔需要4個基勘特斯的碎片。
+say	[Chief Assistant]\nGood. I will start the enchantment!\nI wish you luck~!	[首席助手]\n好，我要開始附魔了！\n祝你好運～！
+say	[Chief Assistant]\nAahhhh!!	[首席助手]\n啊啊啊啊！！
+say	[Chief Assistant]\nSadly... it is..\ndestroyed...\nWhew.. \nenchantment is not an easy task..	[首席助手]\n很遺憾……耳環……\n損毀了……\n呼……\n附魔果然不是件容易的事……
+say	[Chief Assistant]\nEnchantment completed!	[首席助手]\n附魔完成了！
+say	[Chief Assistant]\nWhich earring do you wish to initialize?	[首席助手]\n你想初始化哪一個耳環？
+say	[Chief Assistant]\nIf you want to initialize an enchantment on Sarah's earrings, come and find me again.	[首席助手]\n如果想初始化莎拉耳環的附魔，再來找我吧。
+say	[Chief Assistant]\nOn Sarah's earring. 1 shard of Gigantes is required to initialize the enchantment..	[首席助手]\n初始化莎拉耳環的附魔，需要1個基勘特斯的碎片……
+say	[Chief Assistant]\nThere are not enough shards of Gigantes.\nYou will need them in order for initialization to take place.	[首席助手]\n基勘特斯的碎片不夠。\n要進行初始化就需要它。
+say	[Chief Assistant]\nYou must equip the item to make initialization possible.\nWhich column's earring do you wish to initialize?	[首席助手]\n必須裝備著物品才能初始化。\n你想初始化哪一欄的耳環？
+say	[Chief Assistant]\nTo initialize an enchantment, the relevant column must be equipped with gear.	[首席助手]\n要初始化附魔，該欄位必須裝備著道具。
+say	[Chief Assistant]\nTo initialize an enchantment, the relevant column must be equipped with Sarah's earring.	[首席助手]\n要初始化附魔，該欄位必須裝備著莎拉的耳環。
+say	[Chief Assistant]\nSarah's earring without an enchantment cannot be initialized.	[首席助手]\n沒有附魔的莎拉耳環無法初始化。
+say	[Chief Assistant]\nYou have selected Sarah's {*} earring on the {*} column.\nIt is impossible to restore abilities that are gone after initialization.\nDo you still want to proceed?	[首席助手]\n你選擇的是莎拉的{*}耳環，位於{*}欄。\n初始化後消失的能力無法恢復。\n你還是要繼續嗎？
+say	[Chief Assistant]\nYes sir. Initialization will start.	[首席助手]\n是的，馬上開始初始化。
+say	[Chief Assistant]\nInitialization completed.\nPlease find me if you need me.	[首席助手]\n初始化完成了。\n有需要再來找我。
+say	[Chief Assistant]\nIf you want an enchantment on Sarah's earrings, come and find me again.	[首席助手]\n如果想為莎拉的耳環附魔，再來找我吧。
+say	[Chief Assistant]\nRelated to Glast Heim, this is an unique and rare earring found during an excavation with the professor.	[首席助手]\n這是和博士一起挖掘時找到的、與克雷斯特漢姆古城有關的獨特稀有耳環。
+say	[Chief Assistant]\nI think this has been worn by Sarah in the past and seems to have a great ability to draw out potential strength.	[首席助手]\n我想這應該是莎拉過去戴過的，似乎有很強的能力可以引出潛藏的力量。
+say	[Chief Assistant]\nI will specially trade it for 1 shard since you are the warrior who brought shards of Gigantes for the professor's work.	[首席助手]\n你是替博士的研究帶回基勘特斯碎片的戰士，所以我特別只用1個碎片跟你交換。
+say	[Chief Assistant]\n- The left earring of Sarah -\nUsable for Heal 1Lv\n- The right earring of Sarah -\nUsable for Teleport 1Lv\n-----------------------\nWhich one do you wish?	[首席助手]\n- 莎拉的左耳環 -\n可使用治癒術 1級\n- 莎拉的右耳環 -\n可使用瞬間移動 1級\n-----------------------\n你想要哪一個？
+say	[Chief Assistant]\nThere are not enough shards of Gigantes.\nYou will need them for me to trade with you.	[首席助手]\n基勘特斯的碎片不夠。\n要跟我交換就需要它。
+say	[Chief Assistant]\nProfessor Bernhard is the professor I respect the most.\nDo you have someone you respect?	[首席助手]\n邦海德博士是我最尊敬的博士。\n你有尊敬的人嗎？
+say	[Fenrith Fenrir]\nYou arrived safely!\nThe dangerous situation\nhad me worried.\nIt was difficult and dangerous work\nso I am grateful for your help.	[潘利爾]\n你平安回來了！\n當時情況那麼危險，\n我一直很擔心。\n那是既艱難又危險的工作，\n謝謝你的幫忙。
+say	[Fenrir]\nI feel we will meet again\nbut perhaps it is just my imagination?\nMm.. that would be nice.	[潘利爾]\n我覺得我們還會再見面，\n還是那只是我的錯覺？\n嗯……如果能再見就好了。
+say	[Fenrir]\nWe worked well together\nso I hope we will meet again.\nAnd watch for Sarah,\nharm can come your way as well.	[潘利爾]\n我們合作得很愉快，\n希望還能再見面。\n還有，小心莎拉，\n你也可能會受到傷害。
+say	[Fenrir]\nWe worked well together\nso I hope we will meet again.	[潘利爾]\n我們合作得很愉快，\n希望還能再見面。
+say	[Ridsh]\nOh?\nWhat are you doing here?	[莉德希]\n咦？\n你在這裡做什麼？
+say	[Ridsh]\nWe're in trouble~~\nWe can't have anyone know we're here~~	[莉德希]\n糟糕了～～\n不能讓任何人知道我們在這裡～～
+say	[Dien]\nThe adventurer is here too!\nWhy are you scared!	[狄恩]\n冒險家也在這裡！\n妳怕什麼啦！
+say	[Dien]\nHello {*}.	[狄恩]\n{*}，你好。
+say	We've came here to do something... It was too troublesome to tell the youngsters.	我們來這裡辦點事……跟年輕人解釋太麻煩了。
+say	[Dien]\nIf you keep it a secret that you saw us...	[狄恩]\n如果你能保密，不說看到過我們……
+say	[Ridsh]\nSister~~\nWhat are you talking about, I don't see the adventurer!	[莉德希]\n姊姊～～\n妳在說什麼，我沒看到什麼冒險家啊！
+say	[Cotnes]\nOh~\nYeah?\nI don't see the adventurer either~	[柯特蕾絲]\n喔～\n是嗎？\n我也沒看到什麼冒險家～
+say	[Cotnes]\nSo what now?\nWe're already inside.	[柯特蕾絲]\n那現在怎麼辦？\n我們都已經進來了。
+say	[Ridsh]\nIt can't be helped~~\nWe have to go with the adventurer.	[莉德希]\n沒辦法了～～\n只好跟冒險家一起走了。
+say	[Dien]\nIt's dangerous, so please come with us.	[狄恩]\n這裡很危險，請跟我們一起走吧。
+say	- There is a pipe going through the floor. -	- 有一根管子穿過地板。 -
+menu	Crush it.	把它砸爛。
+menu	Put it down.	放著不管。
+say	- Nothing happened. -	- 什麼事也沒發生。 -
+say	- The machine stopped with a strange noise when the pipe was broken. -	- 管子一被打破，機器就發出奇怪的聲音停了下來。 -
+say	[Dien]\nOh my! What's that thing in the front?	[狄恩]\n哎呀！前面那是什麼東西？
+say	[Dien]\nOh my! I think it's precise device that's placed here in the abandoned mine.	[狄恩]\n哎呀！我想那是放在這座廢棄礦坑裡的精密裝置。
+say	[Dien]\nIf you don't break the machine on the other side, we will not be able pass it!	[狄恩]\n不把另一頭的機器破壞掉，我們就過不去！
+say	[Dien]\nIt's dangerous to go through right now, so let's turn around and go where the device is!	[狄恩]\n現在直接過去很危險，我們掉頭去裝置那邊吧！
+say	[Dien]\nOh!\nIf you go to the right, I think you can go back on the railroad without having to break the door.	[狄恩]\n喔！\n往右邊走的話，應該不用破壞門就能沿著鐵軌回去。
+say	[Cotnes]\nOh, is this gate too hard?\nIt will take some time to break it~	[柯特蕾絲]\n喔，這道門太硬了嗎？\n要打破得花點時間呢～
+say	[Ridsh]\nArgh!	[莉德希]\n啊啊！
+say	[Est]\nOh...\nI'm in a hurry, what are you doing here?	[艾絲特]\n喔……\n我在趕時間，你們在這裡做什麼？
+say	[Est]\nPlease go back and enjoy your tea gracefully.	[艾絲特]\n請回去優雅地喝妳們的茶吧。
+say	[Ridsh]\nHuh!\nHow did you sneak in here anyway?	[莉德希]\n哼！\n妳到底是怎麼溜進來的？
+say	[Est]\nThis is only a surveillance routine.\nIf you close your eyes for a second, you may run into an accident.	[艾絲特]\n這只是例行監視而已。\n只要閉上眼睛一下下，就可能發生意外。
+say	[Ridsh]\nWhat makes you think we need your help?	[莉德希]\n妳憑什麼認為我們需要妳幫忙？
+say	[Est]\nDidn't you just did now?\nI don't think I heard that wrong. Did I?	[艾絲特]\n妳剛剛不就需要了嗎？\n我應該沒聽錯吧？
+say	[Cotnes]\nYou two really~\nPlease stop fighting.	[柯特蕾絲]\n妳們兩個真是的～\n別再吵了。
+say	[Dien]\nHow do you always fight like that?	[狄恩]\n妳們怎麼老是這樣吵？
+say	[Cotnes]\nI'm so excited about this~ I'm getting old and I'm tired of fighting.	[柯特蕾絲]\n這讓我好興奮～不過我年紀大了，吵架吵累了。
+say	[Dien]\nIs that so?	[狄恩]\n是這樣嗎？
+say	[Cotnes]\nYeah~\nI'm tired of fighting, let's go back to work.\nThe road is open now.	[柯特蕾絲]\n是啊～\n吵累了，我們回去工作吧。\n路已經通了。
+say	[Dien]\nFinally..\nIf you cross this door...	[狄恩]\n終於……\n只要穿過這扇門……
+say	[Est]\nLet's head back now before they gather more troops.	[艾絲特]\n趁他們集結更多兵力之前，我們先回去吧。
+say	[Dien]\nExcuse me.	[狄恩]\n不好意思。
+say	[Est]\n?	[艾絲特]\n？
+say	[Ridsh]\nWhy?	[莉德希]\n怎麼了？
+say	[Dien]\nOh my, oh my!\nWhat should we do!	[狄恩]\n哎呀，哎呀！\n怎麼辦才好！
+say	[Ridsh]\nWhy, what's going on?	[莉德希]\n怎麼了，發生什麼事？
+say	[Dien]\nI think I've left it.	[狄恩]\n我好像忘了帶。
+say	[Ridsh]\nLeft what?	[莉德希]\n忘了帶什麼？
+say	[Dien]\nMy protection charm!\nI get nervous if I don't have it with me.	[狄恩]\n我的護身符！\n沒帶在身上我會很緊張。
+say	[Ridsh]\nYou've been fine so far without it?!	[莉德希]\n妳到現在沒帶不也都好好的嗎？！
+say	[Dien]\n...	[狄恩]\n……
+say	[Ridsh]\nAh... Sorry..\nAlright.	[莉德希]\n啊……對不起……\n好啦。
+say	[Ridsh]\nWhile we open the last door, would you mind going back to ^FF0000Clana Nemieri^000000?	[莉德希]\n我們去開最後一扇門的時候，可以麻煩你回^FF0000克萊納 奈米艾利^000000那裡一趟嗎？
+say	[Ridsh]\nI have to contact a few people anyway, and Dien won't go anywhere until she gets her protection charm.	[莉德希]\n反正我也得聯絡幾個人，而狄恩沒拿到她的護身符之前是哪裡都不會去的。
+say	[Ridsh]\nSister, tell me where it is.	[莉德希]\n姊姊，告訴他東西在哪裡。
+say	[Dien]\nOh!\nThank you so much for that	[狄恩]\n喔！\n真是太謝謝你了
+say	[Dien]\nIt's hard for me to get it back because it's far...\nPlease do me a favor.	[狄恩]\n那裡太遠，我很難回去拿……\n請幫我這個忙。
+say	[Dien]\n^FF0000Go back to my room and look for a chest on the left side of the window, near a vase.	[狄恩]\n^FF0000回到我的房間，找窗戶左邊、花瓶附近的箱子。
+say	[Dien]\nIt should be easy to get since we're here.	[狄恩]\n既然我們都在這裡了，應該很好拿。
+say	[Ridsh]\nOh!\nShouldn't we tell them where we are?	[莉德希]\n喔！\n我們是不是該告訴她們我們在哪裡？
+say	[Cotnes]\nIt's good sometimes to take a quick walk like this~	[柯特蕾絲]\n偶爾像這樣散散步也不錯呢～
+say	[Est]\nI eager to explore the area beyond here.	[艾絲特]\n我很想去探索這裡後面的區域。
+say	[Ridsh]\nI'm tired!\nI want to go home.	[莉德希]\n好累喔！\n我想回家。
+say	[Dien]\nIt would be better to just go around the door.	[狄恩]\n還是繞過那扇門比較好。
+say	[Han]\nThere must be a ton of monsters\nattacking the center of Prontera.\n***	[阿威]\n一定有成群的魔物\n正在攻擊普隆德拉市中心。\n***
+say	[Han]\nMy family...My friends...\nThey're all there...\nI must protect them...\nBut...I have an even more important\njob to do here...	[阿威]\n我的家人……我的朋友……\n他們全都在那裡……\n我必須保護他們……\n但是……我在這裡還有\n更重要的任務……
+say	[Han]\nI, scientist Doyeon, can do it.\nI can obliterate that dirty source place,\nceaselessly spawning the monsters...\nThat's why I'm protecting him.\n***	[阿威]\n我相信科學家爾尼做得到。\n那個不斷生出魔物的骯髒源頭，\n他一定能把它摧毀……\n所以我才要保護他。\n***
+say	[Han]\nProtecting him and destroying this fortress\nis what ultimately protects my family\nand friends.	[阿威]\n保護他、摧毀這座要塞，\n最終就是在保護我的家人\n和朋友。
+say	[Doek]\nCan this scientist you're seeing here\nreally protect Prontera?\nCan she?\nDo you believe so?	[阿山]\n你眼前這位科學家，\n真的能保護普隆德拉嗎？\n辦得到嗎？\n你相信嗎？
+say	[Doek]\nHonestly, I don't...\nBut...	[阿山]\n老實說，我不相信……\n可是……
+say	[Doek]\nAll my loved ones were...\n...by those monsters....	[阿山]\n我所愛的人全都……\n……被那些魔物……
+say	[Doek]\nThis is the last hope I can have...\nThis is the last.\nSo please help me.\nHelp Doyeon...	[阿山]\n這是我僅存的希望……\n最後的希望了。\n所以拜託你幫幫忙。\n幫幫爾尼……
+say	- And then, she remained silent -\n- for quite a while. -	- 之後，他沉默了 -\n- 好一段時間。 -
+say	- It's full of items\nso you can't proceed to conversation. -	- 身上道具太多，\n無法繼續對話。 -
+say	- You should be level 145 or higher\nto proceed. -	- 等級必須達到145以上\n才能繼續。 -
+say	[Scientist Doyeon]\nI'm a scientist\nliving in Prontera.\nI'm just an ordinary scientist\nteaching children and doing research.\nAnd then...things came up\nin Prontera all of a sudden....	[科學家 爾尼]\n我是住在普隆德拉的\n科學家。\n只是個教教小孩、做做研究的\n普通科學家。\n然後……普隆德拉突然\n出了大事……
+menu	About Sky Fortress	關於空中要塞
+menu	Enter the Sky Fortress.	進入空中要塞。
+menu	End the dialogue.	結束對話。
+say	[Scientist Doyeon]\nI think I can open the warp,\nat least for once, with the magic\nthat I've been collecting so hard.\nI hope you would help me\ndestroy the fortress and\nget back our Prontera.	[科學家 爾尼]\n用我辛辛苦苦收集來的魔力，\n應該至少能開啟一次傳送點。\n希望你能幫我摧毀那座要塞，\n奪回我們的普隆德拉。
+say	[Scientist Doyeon]\nCome back\nif you change your mind...\nJust know that time is running out...	[科學家 爾尼]\n如果你改變心意\n再回來吧……\n只是要知道，時間不多了……
+say	[Scientist Doyeon]\nThere! I opened the warp\nto the Sky Fortress!\nThe warp will be activated\nonly for a limited period of time.\nStep inside it, quick!	[科學家 爾尼]\n好了！通往空中要塞的\n傳送點打開了！\n傳送點只會在\n有限的時間內啟動。\n快進去！
+say	Party Name: {*}\nParty Leader: {*}\n^0000ffSky Fortress Invasion ^000000- Reservation Failed!	隊伍名稱：{*}\n隊長：{*}\n^0000ff空中要塞入侵^000000 - 預約失敗！
+say	[Scientist Doyeon]\nI'm so worried about\nthe future of Prontera...\nIt appears this fortress\nmust be the source of all evil...	[科學家 爾尼]\n我非常擔心\n普隆德拉的未來……\n看來這座要塞\n就是一切邪惡的根源……
+say	You're back unscathed.\nSo...whatever happened\ninside?	你毫髮無傷地回來了。\n那……裡面到底\n發生了什麼事？
+say	- I told her everything that\nhappened inside the Sky Fortress. -	- 我把空中要塞裡發生的\n一切都告訴了他。 -
+say	[Scientist Doyeon]\nHow could that be...\nStill, I think we have every reason to remain hopeful\nfor eliminating that huge Golem\nin the Sky Fortress.	[科學家 爾尼]\n怎麼會這樣……\n不過，既然消滅了空中要塞裡\n那隻巨大的魔像，\n我們還是有充分的理由抱持希望。
+say	[Scientist Doyeon]\nStill, those filthy monsters\nkeep spawning in Prontera.\nSo I think what we've done\nmust not be enough.\n***	[科學家 爾尼]\n但是，那些骯髒的魔物\n還是不斷在普隆德拉出現。\n所以我想我們做的\n應該還不夠。\n***
+say	[Scientist Doyeon]\nTo operate the warp,\na lot of magic is required.\nBring me the item called the -Dungeon Pass-,\nor I need about\nthree days to collect magic.	[科學家 爾尼]\n要啟動傳送點\n需要大量的魔力。\n把名叫「副本通行證」的道具帶來給我，\n不然我得花\n大約三天來收集魔力。
+say	[Scientist Doyeon]\nI hope you'd enter the Sky Fortress\nand help us save\nProntera.	[科學家 爾尼]\n希望你能進入空中要塞，\n幫助我們拯救\n普隆德拉。
+menu	Show the -Dungeon Pass-.	出示「副本通行證」。
+say	[Scientist Doyeon]\nI don't think this works\nwithout the -Dungeon Pass-.\nI can't open the warp without it.	[科學家 爾尼]\n沒有「副本通行證」\n恐怕行不通。\n少了它我打不開傳送點。
+say	[Scientist Doyeon]\nOh! Where did you\nget the -Dungeon Pass-?\nWith this item,\nI can pretty much open the warp.	[科學家 爾尼]\n喔！你是從哪裡\n拿到「副本通行證」的？\n有了這個道具，\n我應該就能打開傳送點了。
+menu	Activate the warp.	啟動傳送點。
+say	[Scientist Doyeon]\nAre you not going\nto help Prontera?	[科學家 爾尼]\n你不打算\n幫助普隆德拉嗎？
+say	[Scientist Doyeon]\nYou've come back! You didn't get away!\nThanks so much!	[科學家 爾尼]\n你回來了！你沒有逃走！\n真是太感謝了！
+say	[Scientist Doyeon]\nBut still...\nA ton of undead monsters kept swarming about\nfrom that entrance seen behind me\nas if the sap monster spits out the sap.\nThey kept coming out\nno matter how many were killed.	[科學家 爾尼]\n可是……\n從我身後那個入口，\n成群的不死系魔物像樹液魔物吐出樹液般\n源源不絕地湧出來。\n不管殺了多少，\n牠們還是不斷出現。
+say	[Scientist Doyeon]\nI suppose the monsters are being made up\ninside the fortress.\nMy guess is that if we can defeat their ringleader in the fortress,\nthe monsters will go away\nand Prontera will become stabilized.\n***	[科學家 爾尼]\n我猜魔物是在\n要塞裡面製造出來的。\n只要能打倒要塞裡的首腦，\n魔物應該就會消失，\n普隆德拉也能恢復安定。\n***
+say	[Scientist Doyeon]\nI'm a scientist\nliving in Prontera.\nI'm just an ordinary scientist\nteaching children and doing research.	[科學家 爾尼]\n我是住在普隆德拉的\n科學家。\n只是個教教小孩、做做研究的\n普通科學家。
+say	[Scientist Doyeon]\nBut now...the life at least as I know it\nhas become shattered.	[科學家 爾尼]\n但是現在……至少我所熟悉的生活\n已經支離破碎了。
+say	[Scientist Doyeon]\nThanks to this fortress\nlooking like a huge trash can,\nour village has turned into a trash heap\nthat doesn't even decay.	[科學家 爾尼]\n都是因為這座\n像個巨大垃圾桶的要塞，\n我們的村子變成了一座\n連腐爛都不會的垃圾堆。
+say	[Scientist Doyeon]\nBuildings fall down,\npeople keep dying out...\nI have to wonder what the nobility and soldiers at the Prontera Palace\nare up to when things are like this.	[科學家 爾尼]\n建築物倒塌，\n人們接連死去……\n事情都這樣了，真不知道普隆德拉王宮的\n貴族和士兵們在做什麼。
+say	[Scientist Doyeon]\nA ton of undead monsters kept swarming about\nfrom that entrance seen behind me\nas if the sap monster spits out the sap.\nThey kept coming out\nno matter how many were killed.	[科學家 爾尼]\n從我身後那個入口，\n成群的不死系魔物像樹液魔物吐出樹液般\n源源不絕地湧出來。\n不管殺了多少，\n牠們還是不斷出現。
+say	[Scientist Doyeon]\nI suppose the monsters are being made up\ninside the fortress.\nMy guess is that if we can defeat their ringleader in the fortress,\nthe monsters will get away\nand Prontera will become stabilized.\n***	[科學家 爾尼]\n我猜魔物是在\n要塞裡面製造出來的。\n只要能打倒要塞裡的首腦，\n魔物應該就會離開，\n普隆德拉也能恢復安定。\n***
+say	[Scientist Doyeon]\nSo I really wanted to enter the fortress\nbut couldn't find any entrance.\nI studied day and night\nand finally located it.	[科學家 爾尼]\n所以我很想進入要塞，\n卻怎麼也找不到入口。\n我日以繼夜地研究，\n終於找到了入口的位置。
+say	[Scientist Doyeon]\nTo enter the fortress,\nthe warp should be activated.\nTo do so, a lot of magic\nis indispensable!	[科學家 爾尼]\n要進入要塞，\n就得啟動傳送點。\n為此，大量的魔力\n是不可或缺的！
+say	[Scientist Doyeon]\nAnd then...I've been preparing\na lot of magic necessary for the warp.\nNow I could use a warrior\nwho can shatter the fortress\nand bring peace to Prontera.	[科學家 爾尼]\n所以……我一直在準備\n傳送點所需的大量魔力。\n現在我需要一位\n能摧毀要塞、\n為普隆德拉帶來和平的戰士。
+menu	Don't step into the warp.	不踏進傳送點。
+menu	Step into the warp.	踏進傳送點。
+say	- The warp doesn't seem to work.\nYou can't seem to enter... -	- 傳送點似乎沒有作用。\n好像無法進入…… -
+menu	Put the - Dungeon Pass - near to the warp.	把「副本通行證」靠近傳送點。
+say	- The warp is emanating bright lights. -	- 傳送點散發出明亮的光芒。 -
+say	- You don't have -\n- the Dungeon Pass. -	- 你沒有 -\n- 副本通行證。 -
+say	Memorial Dungeon {*} doesn't exist.\nParty leader hasn't created the Memorial Dungeon.	記憶迷宮 {*} 不存在。\n隊長尚未建立記憶迷宮。
+say	Only the party members may enter the Memorial Dungeon.	只有隊伍成員可以進入記憶迷宮。
+say	- The warp doesn't seem to work.\nYou can't seem to enter. -	- 傳送點似乎沒有作用。\n好像無法進入。 -
+say	[Scientist Doyeon]\nBut now...my normal life\nhas become shattered.	[科學家 爾尼]\n但是現在……我平凡的生活\n已經支離破碎了。
+say	[Scientist Doyeon]\nTo enter the fortress,\nthe warp should be activated.\nTo do so,\nthe -Dungeon Pass-\nis indispensable!	[科學家 爾尼]\n要進入要塞，\n就得啟動傳送點。\n為此，\n「副本通行證」\n是不可或缺的！
+say	[Scientist Doyeon]\nI'm a scientist\nliving in Prontera.\nI teach children and perform research activities.\nBut it has become\nso dangerous there,\nso I moved in here.	[科學家 爾尼]\n我是住在普隆德拉的\n科學家。\n平常教小孩、做研究。\n但是那裡變得\n太危險了，\n所以我搬到了這裡。
+say	[Scientist Doyeon]\nA ton of undead monsters kept swarming about\nas if the sap monster spits out the sap.\nThey kept coming out\nno matter how many were killed.\n***	[科學家 爾尼]\n成群的不死系魔物像樹液魔物吐出樹液般\n源源不絕地湧出來。\n不管殺了多少，\n牠們還是不斷出現。\n***
+say	[Scientist Doyeon]\nSo I wanted to enter the fortress\nbut couldn't find any entrance.\nI studied day and night\nand finally located it.	[科學家 爾尼]\n所以我很想進入要塞，\n卻怎麼也找不到入口。\n我日以繼夜地研究，\n終於找到了入口的位置。
+say	[Scientist Doyeon]\nAnd then...I've been preparing\na lot of magic necessary for the warp.\nNow I could use a warrior\nwho can shatter the fortress\nand bring peace to Prontera.\nThat's why I'm here.	[科學家 爾尼]\n所以……我一直在準備\n傳送點所需的大量魔力。\n現在我需要一位\n能摧毀要塞、\n為普隆德拉帶來和平的戰士。\n這就是我在這裡的原因。
+say	[Scientist Doyeon]\nTo operate the warp,\na lot of magic is required.\nDon't forget to bring me\nthe -Dungeon Pass-.\nThat's the only way to open\nthe warp to the Sky Fortress.	[科學家 爾尼]\n要啟動傳送點\n需要大量的魔力。\n別忘了把\n「副本通行證」帶來給我。\n只有這樣才能打開\n通往空中要塞的傳送點。
+say	[Scientist Doyeon]\nDon't forget to bring me\nthe -Dungeon Pass-.\nEnter the Sky Fortress\nand help us save\nthe invaded Prontera.	[科學家 爾尼]\n別忘了把\n「副本通行證」帶來給我。\n進入空中要塞，\n幫助我們拯救\n被入侵的普隆德拉。
+say	[Scientist Doyeon]\nOh! Where did you\nget the -Dungeon Pass-?\nThis item is enough\nto open the warp.	[科學家 爾尼]\n喔！你是從哪裡\n拿到「副本通行證」的？\n有這個道具就足以\n打開傳送點了。
+say	- Dreary warp -\n- Black light is shining. -	- 陰森的傳送點 -\n- 閃耀著黑色的光芒。 -
+say	- Black Warp is swirling about. -	- 黑色傳送點正在旋轉。 -
+menu	Desactivate the warp.	關閉傳送點。
+say	- Move the fortress to a special place -\n- Accessible door -\n- You seen an accessible door -	- 將要塞移動到特殊地點 -\n- 可通行的門 -\n- 你看到一扇可以通行的門 -
+say	- To operate the warp -\n- You need a key to the Sky Fortress. -	- 要啟動傳送點 -\n- 需要空中要塞的鑰匙。 -
+say	- Warp has been -\n- successfully activated -\n- Dreary warp -\n- is brought up -\n- shining in black -	- 傳送點 -\n- 成功啟動了 -\n- 陰森的傳送點 -\n- 浮現出來 -\n- 閃耀著黑光 -
+say	- You've found -\n- the Shining Treasure Box. -	- 你發現了 -\n- 閃閃發光的寶箱。 -
+menu	Do not open the box.	不打開寶箱。
+say	- If you open the box, -\n- there must be some good items. -	- 打開寶箱的話， -\n- 裡面一定有好東西。 -
+say	- Those other than the party leader -\n- don't seem to be able to open the box. -	- 除了隊長以外的人 -\n- 似乎都打不開寶箱。 -
+say	- It's full of items -\n- so you can't open the box. -	- 身上道具太多， -\n- 無法打開寶箱。 -
+say	- In that treasure box, -	- 在那個寶箱裡， -
+say	- you've found the {*}. -	- 你找到了{*}。 -
+say	- The treasure box is opening up -\n- and something suddenly -\n- showed up in the front. -	- 寶箱打開了， -\n- 突然有東西 -\n- 出現在面前。 -
+menu	Examine the test tube.	檢查試管。
+menu	Do not examine the test tube.	不檢查試管。
+say	- I'm sure there is something -\n- extremely fearsome. -	- 裡面一定有 -\n- 非常可怕的東西。 -
+say	- Those other than the party leader -\n- don't seem to be able operate the test tube. -	- 除了隊長以外的人 -\n- 似乎都無法操作試管。 -
+say	- The test tube is opening up -\n- and something suddenly -\n- showed up in the front. -	- 試管打開了， -\n- 突然有東西 -\n- 出現在面前。 -
+menu	Do not go outside of the Sky Fortress.	不離開空中要塞。
+menu	Go outside of the Sky Fortress.	離開空中要塞。
+say	- You start to transport. -	- 開始傳送。 -
+say	[Nidhogg]\nThis place is too dangerous for you to explore alone.\nPlease form a party and come with your comrades.	[尼德霍格]\n這裡太危險，不適合單獨探索。\n請組成隊伍，和夥伴們一起來吧。
+say	[Nidhogg]\nOnly party leaders can control access to the Temple of the Demon God.\nIt's to ensure the safety of the entire Expedition. Please let your leader talk to me instead.	[尼德霍格]\n只有隊長能管理進入魔神殿的權限。\n這是為了整個遠征隊的安全。請讓你的隊長來跟我談。
+say	[Nidhogg]\nI'm sorry, but you can't enter this place without approval from the Commander.\nYou must be on the quest to subjugate the Demon God to enter this place.	[尼德霍格]\n很抱歉，沒有指揮官的許可不能進入這裡。\n必須接下討伐魔神的任務才能進入。
+say	[Nidhogg]\nPlease go to Commander Hiva Agip and receive the Demon God Subjugation quest.	[尼德霍格]\n請去找希巴 阿吉普指揮官，接下討伐魔神的任務。
+say	[Nidhogg]\nI've been waiting for you, hero-in-waiting. \nLet me guide you to the depth of the temple where Morroc lies in wait.	[尼德霍格]\n我一直在等你，未來的英雄。\n讓我引導你前往夢羅克等候著的神殿深處吧。
+say	[Nidhogg]\nThis tree is the spitting image of Yggdrasil.\nI just hope Morroc is not intent on what I fear most.\nThrough this tree the door is opened.	[尼德霍格]\n這棵樹跟天地樹簡直一模一樣。\n只希望夢羅克打的不是我最擔心的那個主意。\n門將透過這棵樹開啟。
+say	[Nidhogg]\nI can sense that\nthis tree is generating mana at certain intervals as if it's breathing.\nI'm going to catch a moment between its breaths to open up a path for you. Are you ready?	[尼德霍格]\n我感覺得到，\n這棵樹每隔一段時間就會像呼吸般產生魔力。\n我會抓住它換氣的空檔替你打開一條路。準備好了嗎？
+say	[Nidhogg]\nOkay.\nI understand if you need time.\nTake your time. I can wait as long as you want me to.	[尼德霍格]\n好。\n需要時間的話我能理解。\n慢慢來。要等多久都沒關係。
+say	[Nidhogg]\nJust wait a while, and the entrance will open.\nEnter through the tree.\nDon't be scared, even though it's not an ordinary tree.	[尼德霍格]\n稍等一下，入口就會打開。\n從樹的地方進去。\n雖然它不是普通的樹，但不用害怕。
+say	[Nidhogg]\nYou have eliminated the God of Despair!?\nI can only say that his ambition was too big...\nAlways talk about creating a new world and becoming a god...	[尼德霍格]\n你消滅了絕望之神！？\n我只能說他的野心太大了……\n老是說要創造新世界、要成為神……
+say	[Nidhogg]\nBut seriously, he didn't create anything at all!\nAbandon the body that used to be a demon, and the appearance after rebirth is just imitating the god...	[尼德霍格]\n但說真的，他根本什麼都沒創造出來！\n拋棄了曾經是惡魔的身體，重生後的模樣也只是在模仿神……
+say	[Nidhogg]\nThe result is just what a human looks like,\nHe can't escape the so-called god frame,\n...you can only say that you are eating bad luck!	[尼德霍格]\n結果就只是人類的樣子，\n終究逃不出所謂神的框架，\n……只能說是自討苦吃！
+say	[Nidhogg]\nI will give you approval for the quest, and you can report to the commander.\nThank you!	[尼德霍格]\n我會給你任務的認可，你可以去向指揮官報告了。\n謝謝你！
+say	[Nidhogg]\nPlease go to Commander Hiva Agip and receive the 'Demon God Subjugation' quest.	[尼德霍格]\n請去找希巴 阿吉普指揮官，接下「討伐魔神」任務。
+say	You touched the tree and felt a strange flow of mana.\nPerhaps the flow of mana will guide you to the depth of the temple.	你摸了摸那棵樹，感受到一股奇妙的魔力流動。\n或許這股魔力的流動會引導你前往神殿深處。
+say	[Nidhogg]\nNo entry permission has been issued under the name of your party.\nPlease let your party leader submit an entry request, and I'll open the gate to the temple.	[尼德霍格]\n你的隊伍名下沒有核發任何進入許可。\n請讓你的隊長提出進入申請，我就會打開神殿的大門。
+say	[Nidhogg]\nYou are to comply with the rules set by the Expedition.\nIt's for everyone's safety.	[尼德霍格]\n請遵守遠征隊訂下的規則。\n這是為了大家的安全。
+say	[Nidhogg]\nUm...how could this happen... the flow of magic power becomes unstable,\nIt hurts my brain, this is the gap I finally made...\nmay not be able to enter at the moment...	[尼德霍格]\n嗯……怎麼會這樣……魔力的流動變得不穩定，\n頭好痛，這是我好不容易打開的縫隙……\n目前可能無法進入……
+say	[Ahat]\nWelcome\nto the Temple of the Demon God.\nIt's my honor to be your host today.	[阿哈特]\n歡迎\n來到魔神殿。\n今天能擔任各位的接待，是我的榮幸。
+say	[Ahat]\nSo, you've come.\nGosh, you're so persistent.\nHah hah, are you surprised to see me here?	[阿哈特]\n你們果然來了。\n天啊，真是死纏爛打。\n哈哈，看到我在這裡很驚訝嗎？
+say	[Ahat]\nDidn't you expect this at all?\nWhy don't I introduce myself officially?\nI'm Ahat, the first servant of the Demon God.	[阿哈特]\n完全沒料到嗎？\n那我就正式自我介紹吧。\n我是阿哈特，魔神的第一僕人。
+say	[Ahat]\nWell, well, maybe I forfeit my life today.\nDon't look at me like that. Everything is as planned.	[阿哈特]\n哎呀哎呀，也許今天我會把命丟在這裡。\n別那樣看著我。一切都在計畫之中。
+say	[Ahat]\nMy master wishes for Shnaim and I to put you to the test.\nTo see if you deserve to be our guests.	[阿哈特]\n主人希望我和許乃任來考驗你們，\n看看你們是否夠格當我們的客人。
+say	[Ahat]\nIf you think you've come this far on your own,\nyou're mistaken.	[阿哈特]\n如果你以為能走到這裡是靠自己的本事，\n那就大錯特錯了。
+say	[Ahat]\nEverything is as the Master has planned.\nFor now, let's see if you can open this door.	[阿哈特]\n一切都在主人的計畫之中。\n現在，就看看你們能不能打開這扇門吧。
+say	Only party leaders can perform this event.	只有隊長可以進行這個事件。
+say	If you want to activate the soul globes, you need Shnaim's soul.	要啟動靈魂球，需要許乃任的靈魂。
+say	Inject {*}'s soul into the empty soul globe.	將{*}的靈魂注入空的靈魂球。
+say	Successfully activated {*}'s soul globe.	成功啟動了{*}的靈魂球。
+say	[Boy]\nYou insignificant creature.\nHow dare you lay a hand on a god-in-waiting?!	[少年]\n你這微不足道的傢伙。\n竟敢對即將成神的我出手？！
+say	[Boy]\nFirst, let me applaud you for coming this far.\nYou've been a good pawn.	[少年]\n首先，讓我為你們能走到這裡鼓鼓掌吧。\n你們是很稱職的棋子。
+say	[Boy]\nI've been waiting for this day.\nTo get out of that corner of the demon world and rule the entire universe.	[少年]\n我一直在等這一天。\n離開魔界的那個角落，統治整個宇宙。
+say	[Boy]\nTo achieve that, I realized I must abandon my old body.\nSo I died--well, I let you kill me.	[少年]\n為了達成目的，我明白必須拋棄舊的身體。\n所以我死了——應該說，我讓你們殺了我。
+say	[Boy]\nDeath is an inevitable step to take before rebirth.\nSo I'm reborn--again, you brought me back.	[少年]\n死亡是重生之前無法避免的步驟。\n所以我重生了——一樣是你們讓我復活的。
+say	[Boy]\nAll this has been arranged so that I could be reborn as God.	[少年]\n這一切都是為了讓我以神的身分重生而安排的。
+say	[Morroc]\nThat's right, you foolish humans!\nI died once, so that I could circle around the world and embrace it in my arms.\nI've been reborn to engulf this world.	[夢羅克]\n沒錯，愚蠢的人類！\n我死過一次，就是為了環繞這個世界，將它擁入懷中。\n我重生，就是為了吞噬這個世界。
+say	[Morroc]\nI'll create a new world and become its Creator.\nLet me ask you, the first creatures that have stepped into my newborn land.	[夢羅克]\n我要創造一個新世界，成為它的創造者。\n讓我問問你們，第一批踏上我新生之地的生物。
+say	[Morroc]\nHow'd you like to follow me and watch the birth of a new world?	[夢羅克]\n要不要追隨我，見證新世界的誕生？
+say	[Loki]\nYou're helpless.\nAnd disgusting.	[洛基]\n你真是無藥可救。\n而且令人作嘔。
+say	[Nidhogg]\nYou're with a mercenary.\nCould you dismiss your current mercenary and hire me instead?	[尼德霍格]\n你帶著傭兵。\n能請你解除目前的傭兵，改僱用我嗎？
+say	[Nidhogg]\nI already assisted you once.\nPlease be careful!	[尼德霍格]\n我已經協助過你一次了。\n請小心！
+say	[Nidhogg]\n{*},\nallow me to aid you in this battle.	[尼德霍格]\n{*}，\n請讓我在這場戰鬥中助你一臂之力。
+say	[Nidhogg]\nMy duty as the guardian isn't over yet.	[尼德霍格]\n我身為守護者的職責還沒結束。
+say	^4d4dffGuardian Nidhogg has joined your party.^000000	^4d4dff守護者尼德霍格加入了你的隊伍。^000000
+say	[Nidhogg]\nThat was a tough battle.\nThis may not be good enough, but I hope it'll help your growth.	[尼德霍格]\n真是一場苦戰。\n這也許不算什麼，但希望能幫助你成長。
+say	^4d4dffGuardian Nidhogg has rewarded you with a large amount of EXP for defeating Brinaranea.^000000	^4d4dff因為打倒了巴利納拉雷亞，守護者尼德霍格給了你大量的經驗值。^000000
+say	[Nidhogg]\nCan this dreadful place compete with the Frost of the Genesis?\nI can't say.\nHe's created nothing on his own. How did he convince himself to think that he could be a creator?	[尼德霍格]\n這個可怕的地方比得上創世的冰霜嗎？\n我說不上來。\n他自己什麼都沒創造過。他怎麼會說服自己相信能成為創造者？
+say	[Morroc]\nYou're good.\nCan you take on the wolf that swallowed the sun?	[夢羅克]\n你們還不錯嘛。\n對付得了吞下太陽的那頭狼嗎？
+say	[Morroc]\nIf you can't handle him, then you can't handle a god now, can you?	[夢羅克]\n要是連牠都應付不了，那就更別想對付神了，不是嗎？
+say	[Morroc]\nI'll watch you. Mwa hah hah!	[夢羅克]\n我會看著你們的。哇哈哈哈！
+say	It can be used to block the flow of lava using a Frost Crystal.	可以用萬年冰霜擋住岩漿的流動。
+menu	Use a Frost Crystal	使用萬年冰霜
+menu	Do not use a Frost Crystal	不使用萬年冰霜
+say	[Nidhogg]\nGood job, again.\nThis may not be good enough, but I hope it'll help your growth.	[尼德霍格]\n又做得很好。\n這也許不算什麼，但希望能幫助你成長。
+say	^4d4dffGuardian Nidhogg has rewarded you with a large amount of EXP for defeating Muspellskoll.^000000	^4d4dff因為打倒了穆希貝斯寇，守護者尼德霍格給了你大量的經驗值。^000000
+say	[Nidhogg]\nSkoll... Skoll and Haati...\nEverything in here is a mere copy of that in the outside world.\nHe's not a creator.	[尼德霍格]\n斯寇爾……斯寇爾和卡崙……\n這裡的一切都只是外面世界的複製品。\n他不是創造者。
+say	[Nidhogg]\nI don't know what to say.\nWe stopped the god-in-waiting.\nWe accomplished our goal.\nBut I'm still unnerved.	[尼德霍格]\n我不知道該說什麼。\n我們阻止了即將成神的他。\n也達成了目標。\n可是我還是心神不寧。
+say	[Nidhogg]\nThis world is created in the mind of Morroc's.\nHe'll live forever in this garden he couldn't finish.	[尼德霍格]\n這個世界是在夢羅克的心中創造出來的。\n他將永遠活在這座他未能完成的庭園裡。
+say	[Nidhogg]\nHe probably doesn't know his body is destroyed forever.\nHe was far too ambitious, even for him.\nHe wanted to create a new world and become its creator,	[尼德霍格]\n他大概不知道自己的身體已經永遠毀滅了。\n就連對他來說，他的野心都太大了。\n他想創造新世界，成為它的創造者，
+say	[Nidhogg]\nbut he couldn't create anything on his own.\nHe abandoned his Demon body, just to become a mere facsimile of an existing god.	[尼德霍格]\n卻什麼都無法靠自己創造。\n他拋棄了魔族的身體，只為了成為既有之神的拙劣仿製品。
+say	[Nidhogg]\nHe took the shape of a man.\nHe wasn't creative enough to reinvent the concept of God.\nHe was a paradox.	[尼德霍格]\n他化成了人的模樣。\n他沒有足夠的創造力去重新定義神的概念。\n他就是個矛盾。
+say	[Nidhogg]\nNow we need to get out of this trap in time and end; to reality.\nThis world only exists in the Demon God's mind. The same day repeats forever.	[尼德霍格]\n現在我們得及時脫離這個陷阱，回到現實。\n這個世界只存在於魔神的心中。同樣的一天會永遠重複。
+say	[Nidhogg]\nEveryone who enters this world will be dragged into the same loop.\nIn that sense, he succeeded in making his own world.	[尼德霍格]\n每個進入這個世界的人都會被捲入同樣的循環。\n從這個意義上說，他確實成功打造了屬於自己的世界。
+say	[Nidhogg]\nToday's despair will repeat day after day.\nEven though we know this, we'll come back to walk the same path again. I hope I'll be able to fight by you every time...	[尼德霍格]\n今天的絕望會日復一日地重演。\n即使明白這一點，我們還是會回來再走同一條路。希望每一次我都能在你身旁並肩作戰……
+say	[Nidhogg]\nI've talked too much. The Commander must be waiting. Let me validate your feat, so you can report to him.\nYou did great today.	[尼德霍格]\n我說太多了。指揮官一定在等著。我來認證你的功績，你就可以去向他報告了。\n今天你做得很好。
+say	[Nidhogg]\n...It feels like things are not over yet,\nThis is very close to Morroc's spiritual world,\nHe should be here to keep thinking about the past!	[尼德霍格]\n……感覺事情還沒結束，\n這裡非常接近夢羅克的精神世界，\n他一定還在這裡不斷回想著過去！
+menu	Exit.	離開。
+say	[Nidhogg]\nOf course. You must be exhausted.\nLet me send you to the other members of your Expedition, free of charge.	[尼德霍格]\n當然。你一定累壞了。\n讓我免費送你到其他遠征隊成員那裡吧。
+say	Wrong.	錯誤。
+say	What Boss?	哪個頭目？
+menu	Brinaranea	巴利納拉雷亞
+menu	Muspellskoll	穆希貝斯寇
+menu	Demigod	半神
+menu	Despair God	絕望之神
+say	Brinaranea health was set to 2.000.000.	巴利納拉雷亞的HP已設定為2.000.000。
+say	Muspellskoll health was set to 2.000.000.	穆希貝斯寇的HP已設定為2.000.000。
+say	Demigod health was set to 2.000.000.	半神的HP已設定為2.000.000。
+say	Despair God health was set to 2.000.000.	絕望之神的HP已設定為2.000.000。
+say	[Maram]\nYou've arrived, adventurer!\nThank you for coming all the way here.	[馬藍]\n冒險家，你來了！\n謝謝你大老遠跑來。
+say	[Maram]\nIt seems like this is the real deal after all. The security here is different from what it has been so far....\nLet's be careful not to be caught by the guards and explore the inside.	[馬藍]\n看來這次是玩真的。這裡的警備跟之前完全不一樣……\n小心別被守衛發現，進去裡面探查吧。
+say	[Maram]\nTry to move away from the security guard's line of sight as much as possible.\nIf you get caught, you might be attacked, so if you can't break through, we'll meet again here.	[馬藍]\n盡量避開警衛的視線移動。\n被發現的話可能會遭到攻擊，如果闖不過去，我們就在這裡重新會合。
+say	[Maram]\nLet's try to go in while avoiding the guard tower as much as possible.	[馬藍]\n我們盡量避開警戒塔進去吧。
+say	^FF0000Caution : If you perform arbitrary processing within the dungeon, such as monster taming, it will not be considered normal progress.^000000	^FF0000注意：如果在副本內進行馴服魔物等非常規操作，將不被視為正常進行。^000000
+say	[Maram]\nWhen the application is complete, talk to me again and select ^0000CD{*} entry^000000	[馬藍]\n申請完成後，再跟我說話並選擇^0000CD進入{*}^000000
+say	[Maram]\n^ff0000An unknown error occurred.^000000	[馬藍]\n^ff0000發生了不明的錯誤。^000000
+say	[Maram]\nIt seems like you haven't created the dungeon yet. Please check again in a moment.	[馬藍]\n你好像還沒建立副本。請稍後再確認一次。
+say	[Maram]\n^ff0000Only a member of the party can enter the Memorial Dungeon.^000000	[馬藍]\n^ff0000只有隊伍成員可以進入記憶迷宮。^000000
+say	[Maram]\nBe careful and explore inside.\nFrom what I heard from Dandelion earlier, there aren't many people, but there are watchtowers here and there that monitor a fairly wide area.	[馬藍]\n小心探查裡面吧。\n照丹達倫之前說的，裡面人不多，但到處都有監視範圍相當廣的監視塔。
+say	[Maram]\nIf you get caught by the watchtower, soldiers will appear, so be careful not to get caught.\nWell, if you find anything, please contact me!	[馬藍]\n被監視塔發現的話，士兵就會出現，所以小心別被發現。\n好了，找到什麼的話，請聯絡我！
+say	[Pile of documents]\nAll kinds of documents are all mixed up.\nI took out a few pages from the middle and found that they were weapons expiration dates and sales records.	[一疊文件]\n各式各樣的文件全都混在一起。\n從中間抽出幾張一看，是武器的有效期限和銷售紀錄。
+say	[Pile of documents]\nEven the date is very recent. There is also a record of handing over a large amount of weapons to Mr. Dandelion.\nIt looks like I found what I was looking for. I put the documents in my arms.	[一疊文件]\n連日期都非常新。還有大量武器交給丹達倫先生的紀錄。\n看來找到要找的東西了。我把文件抱在懷裡。
+say	[Pile of documents]\nAll kinds of documents are all mixed up.\nOn the top page... is it a battle to decide the menu for lunch?	[一疊文件]\n各式各樣的文件全都混在一起。\n最上面那張……是決定午餐菜色的投票大戰？
+say	[Pile of documents]\nIt looks like the menu has been set on fried fish covered in sauce....\nIt looks like he left behind only unimportant documents. Let's take care of them for now.	[一疊文件]\n看來菜色決定是淋醬炸魚……\n他好像只留下了不重要的文件。先收起來吧。
+say	[Pile of documents]\nAll kinds of documents are all mixed up.\nI took one out from the middle and saw... a map of the security guards at the military base?	[一疊文件]\n各式各樣的文件全都混在一起。\n從中間抽出一張一看……是軍事基地的警衛配置圖？
+say	[Pile of documents]\nLooking at the date, it's a long time ago document.\nIt looks like he left behind only unimportant documents. Let's take care of them for now.	[一疊文件]\n看日期，是很久以前的文件了。\n他好像只留下了不重要的文件。先收起來吧。
+say	[Pile of documents]\nAll kinds of documents are all mixed up.\nThe top chapter is... ��If you feed a magmaring a potato and then hunt it after a while, should it drop a baked potato?'	[一疊文件]\n各式各樣的文件全都混在一起。\n最上面那一章是……「給岩漿波利餵馬鈴薯，過一陣子再去獵牠，會掉烤馬鈴薯嗎？」
+say	[Pile of documents]\n...Why is this here? But I'm curious about the results!\nIt looks like he left behind only unimportant documents. Let's take care of them for now.	[一疊文件]\n……這怎麼會在這裡？不過我也很好奇結果！\n他好像只留下了不重要的文件。先收起來吧。
+say	[Pile of documents]\nAll kinds of documents are all mixed up.\nWhen I pulled one out from the middle... I found an illustration of the Pope drawn with Pope cookie icing using a pen.	[一疊文件]\n各式各樣的文件全都混在一起。\n從中間抽出一張……是用筆畫的、以教皇餅乾糖霜描繪的教皇插畫。
+say	[Pile of documents]\nWhat kind of picture is this? And it's really well drawn....\nIt looks like he left behind only unimportant documents. Let's take care of them for now.	[一疊文件]\n這是什麼畫啊？而且畫得還真好……\n他好像只留下了不重要的文件。先收起來吧。
+say	[Miriam]\nAs expected, you are talented, adventurer. I used all my connections to find out the location.\nIt looks like you found the adventurer and Maram right away.	[米麗安]\n冒險家，果然很有本事。我動用了所有人脈才查到這個位置。\n看來你和馬藍一下子就找到了。
+say	[Miriam]\nPlease read these documents. They contain what we are looking for.\nRather than having me explain everything to you, I think it would be better for you to see it for yourself.	[米麗安]\n請看看這些文件。裡面有我們在找的東西。\n與其由我一一說明，我想你親眼看看會比較好。
+say	[Mini Elly]\nGet it out of the bag. Put it on your head.	[迷你愛麗]\n從袋子裡拿出來。放在頭上。
+say	[Miriam]\n.......	[米麗安]\n……
+say	[Maram]\nNo, Miriam! How are you here?\nThey said they would conduct a separate investigation!	[馬藍]\n咦，米麗安！妳怎麼會在這裡？\n不是說要另外進行調查嗎！
+say	[Miriam]\nHow did you and the adventurer dig this far?\nAs expected, your skills are good. I used all my connections to find out the location, but you found it right away.	[米麗安]\n你和冒險家是怎麼挖到這麼深的？\n果然身手不錯。我動用了所有人脈才查到位置，你們卻一下子就找到了。
+say	[Maram]\nLet's do something about it, right, adventurer?\nAnyway, what information did you get?	[馬藍]\n總得想點辦法嘛，對吧，冒險家？\n總之，妳拿到了什麼情報？
+say	[Miriam]\nLook at this document here.	[米麗安]\n看看這份文件。
+say	[Mini Elly]\nThis document is a weapon sales record. Please show it to me.\nAll of the weapons and firearms that these people disposed of have less than a year left before their expiration date.	[迷你愛麗]\n這份文件是武器銷售紀錄。請給我看看。\n這些人處理掉的武器和槍械，距離有效期限全都不到一年。
+say	[Miriam]\nYou sell weapons like this so recklessly.\nIf a weapon is not properly maintained, it may not function properly.	[米麗安]\n竟然這麼草率地賣這種武器。\n武器沒有妥善保養的話，可能會無法正常運作。
+say	[Maram]\nThe quality of all weapons coming out of the back hole is the same.\n...But I guess it's at this point in time.	[馬藍]\n從後門流出來的武器，品質全都一樣。\n……不過，偏偏是這個時間點。
+say	[Maram]\nOne year is not a long expiration date, but it is not too tight.\nWhy did it pour out at this moment when we were preparing for the protest?	[馬藍]\n一年的期限不算長，但也沒有緊迫到那種程度。\n為什麼偏偏在我們準備抗議的這個時候大量流出？
+say	[Maram]\nThere wouldn't have been a need to dispose of it right away.	[馬藍]\n應該沒有必要馬上處理掉才對。
+say	[Miriam]\nThis is one of the military bases managed by my adoptive father.\nI was wondering if it would really pop out at a time like this.	[米麗安]\n這裡是我養父管轄的軍事基地之一。\n我還在想，會不會真的在這種時候冒出來。
+menu	If it's your adoptive father, is it Priest Amal?	說到妳的養父，是阿瑪爾神官嗎？
+menu	That adoptive father who is a hardliner and pro-war?	就是那位強硬的主戰派養父？
+say	[Miriam]\nThat's right, adventurer. When I looked at the ledger, it doesn't seem like my adoptive father was involved.\nI think it's an isolated corruption at the lowest level, the weapons leak incident.	[米麗安]\n沒錯，冒險家。我看過帳冊，我養父似乎沒有參與其中。\n我想這次武器外流事件，是基層單獨發生的貪汙。
+say	[Miriam]\nI'll have to dig a little deeper, but that's my guess for now.\nOh, please give me the documents. I'll take them as evidence.	[米麗安]\n我還得再深入調查，不過目前我是這麼推測的。\n喔，請把文件交給我。我要帶走當作證據。
+say	[Miriam]\n...Just a moment, I'm reading the document.	[米麗安]\n……請稍等，我正在看文件。
+say	[Maram]\nI didn't know Miriam would be here. Right, adventurer?	[馬藍]\n沒想到米麗安會在這裡。對吧，冒險家？
+say	[Maram]\nThey moved separately, but ended up in the same place.\nStill, what I gained from the process was different, so I guess it has some meaning.	[馬藍]\n我們分頭行動，最後卻到了同一個地方。\n不過過程中得到的東西不一樣，我想還是有它的意義。
+say	[Miriam]\nThen I guess I'll have to leave for a while.\nI'll have to relay what I found out to my adoptive father.	[米麗安]\n那我得暫時離開一下了。\n我得把查到的事轉告我養父。
+say	[Miriam]\nIf it's an isolated corruption, there's a chance that even my adoptive father doesn't know about it yet.	[米麗安]\n如果是基層單獨的貪汙，說不定連我養父都還不知道。
+say	[Maram]\nIs this really an isolated case of corruption? That is something that bothers me.\nI also have something to deliver to Rachel, so Miriam, let's go together.	[馬藍]\n這真的是單獨的貪汙案嗎？這點讓我很在意。\n我也有東西要送到拉赫，米麗安，我們一起走吧。
+say	[Maram]\nI will tell you a shortcut to get out, so would you, adventurer, tell Suad what you found out here?\nWe will follow shortly, so please go and tell us first.	[馬藍]\n我告訴你一條出去的捷徑，冒險家，可以麻煩你把在這裡查到的事告訴蘇亞德嗎？\n我們很快就會跟上，請你先去告訴他。
+say	[Est]\nThey must have been waiting too.\nLet's do this more quietly.	[艾絲特]\n他們應該也在等著。\n我們動作再安靜一點吧。
+say	[Est]\nI don't know if we should set a trap, or give you a chance.\nActivate the tracker that we got from Elyumina.	[艾絲特]\n不知道該設陷阱，還是給你一個機會。\n啟動我們從愛魯梅納那裡拿到的追蹤器吧。
+say	[Est]\nThat's a loud thing.\nWill you move out first?\nI have a place to go for a second.	[艾絲特]\n那東西還真吵。\n你要先出發嗎？\n我得去個地方一下。
+say	[Est]\nI'll join you soon.	[艾絲特]\n我很快就會跟上。
+say	[Est]\nI thought it might be better to throw in more bait, so I went to ask for the help of the automatic dolls.\nAlso, Almond said she had to go out and check something.	[艾絲特]\n我想多丟點誘餌可能比較好，所以去請自動人偶幫忙了。\n還有，阿蒙德說她得出去確認一些事情。
+say	[Almond]\nThe repeater is dead again. That's why I have to fix it.\nThe repeater is the favorite target of the intruders, so we can't just leave it broken, right?	[阿蒙德]\n轉播器又壞了。所以我得去修理。\n轉播器是入侵者最喜歡的目標，總不能就這樣放著壞掉不管吧？
+say	[Est]\nFor that reason, I'd like to ask you to escort Almon here to check the repeater.\nI'll look around and find other routes.	[艾絲特]\n所以，我想請你護送阿蒙德去檢查轉播器。\n我會四處看看，找找其他路線。
+say	[Almond]\nLet's go together whenever you're ready.	[阿蒙德]\n你準備好了，我們隨時一起出發吧。
+say	[Est]\nTalk to Almond, when you're ready to move.	[艾絲特]\n準備好要出發的話，就跟阿蒙德說。
+say	[Almond]\nEveryone was supposed to be in the mansion today.\nSomething important came up. That's why I'm here with Est.	[阿蒙德]\n今天大家本來都應該待在宅邸裡的。\n但發生了重要的事，所以我才跟艾絲特在這裡。
+say	There is no way to find out what the state of the repeater is. The communication chip seems to be properly installed.	無從得知轉播器的狀態。通訊晶片似乎安裝得好好的。
+say	[Est]\nI've heard the report. You found a guy who looked like the leader?\nI think the rest of the members are somewhat good too.	[艾絲特]\n報告我聽說了。你發現一個看起來像首領的傢伙？\n我想其他成員應該也都有兩下子。
+say	[Est]\nWhat happened to the repeater?	[艾絲特]\n轉播器怎麼樣了？
+say	[Almond]\nWere on the way to the other one.\nBut it's quite far from here.	[阿蒙德]\n我們正要去另一個。\n不過離這裡相當遠。
+say	[Est]\nHmm... Shall we do this?\nThe guy you missed is a boy with purple hair, right?\nWe're going to bait him out.	[艾絲特]\n嗯……這樣吧？\n讓你跑掉的那傢伙，是個紫色頭髮的少年對吧？\n我們來把他引出來。
+say	[Est]\nI'll deal with the rest who's hiding in the garden.\nAh. I'll also escort Almond.	[艾絲特]\n躲在庭園裡的其他人就交給我處理。\n啊，我也會護送阿蒙德。
+say	[Est]\nHe probably went to the western part of the mansion, so head over there.\nYou have Elyumina's tracker. It will activate, if you get near him.	[艾絲特]\n他大概往宅邸西邊去了，你往那邊走吧。\n你身上有愛魯梅納的追蹤器。靠近他的話就會啟動。
+say	[Est]\nHe probably went to the western part of the mansion, so head over there.\nYou have Elyumina's tracker, if you get near him, it will activate.	[艾絲特]\n他大概往宅邸西邊去了，你往那邊走吧。\n你身上有愛魯梅納的追蹤器，靠近他的話就會啟動。
+say	[Est]\nDon't worry, I'll take care of Almond from here.	[艾絲特]\n別擔心，接下來阿蒙德就交給我照顧。
+say	The electricity bounces and doesn't move, as if the machine is broken.\nSeeing that he averts his gaze, he doesn't seem completely broken.	電流劈啪亂跳，機器像是壞了一樣動也不動。\n不過看它移開了視線，似乎還沒完全壞掉。
+say	[Est]\nIt's a little late, but it's over.\nSo that's you. The guy who was dragging his feet in the garden.	[艾絲特]\n雖然有點晚了，不過結束了。\n原來就是你。在庭園裡拖拖拉拉的傢伙。
+say	[Est]\nDid this guy think that controlling the automatic dolls will help him buy time?	[艾絲特]\n這傢伙以為控制自動人偶就能幫他拖延時間嗎？
+say	[Est]\nAfter all, they're just automatic dolls, right?\nI had no choice but to blow the automatic dolls of the mansion...	[艾絲特]\n說到底，它們也只是自動人偶，對吧？\n我只好把宅邸的自動人偶都炸掉了……
+say	[Est]\nLet's get out of here.\nI'll be waiting at the guesthouse.	[艾絲特]\n我們離開這裡吧。\n我會在賓館等你。
+say	[Sweety]\nHey, are you ready?\nCome at me anytime.\nI'm sure I'll feel better once I beat you.	[斯威蒂]\n喂，準備好了嗎？\n隨時放馬過來。\n打倒你之後，我心情一定會好一點。
+menu	Wait a bit.	再等一下。
+say	[Sweety]\nWhat, did you come here to explore the garden?\nThe heart hunter don't know what happened to me, but...	[斯威蒂]\n怎樣，你是來探索庭園的嗎？\n邪心獵人不知道我發生了什麼事，不過……
+say	[Sweety]\nWhat, why?\nI'm not like them at all, I'm an excellent creature!\nSo did the teachers.\nBut, those guys are nothing but failures.	[斯威蒂]\n怎樣，幹嘛？\n我跟他們完全不一樣，我是優秀的生物！\n老師們也是這麼說的。\n但那些傢伙，全都只是失敗品。
+say	He is not responding to anything.\nI think he fainted from my attacks.	他對什麼都沒有反應。\n我想他是被我打昏了。
+say	I passed out from the shock.\nLooks like he passed out.	他受到衝擊昏過去了。\n看來是昏倒了。
+say	[Almond]\nI can't understand.\nWhy Sweety likes to push his body to the limit...	[阿蒙德]\n我真搞不懂。\n為什麼斯威蒂老是喜歡把自己的身體逼到極限……
+say	[Almond]\nAnd it's my job to fix his destroyed body.\nPlease deal with him enough to make him satisfied.	[阿蒙德]\n而修理他被弄壞的身體是我的工作。\n請陪他打到他滿意為止吧。
+say	[Almond]\nI will take care of moving Sweety.\nDo you want to wrap up now?	[阿蒙德]\n搬運斯威蒂的事交給我。\n你要現在收尾嗎？
+menu	Let's wrap up.	我們收尾吧。
+menu	I'll explore the garden first.	我先探索一下庭園。
+say	[Almond]\nThere is still some intruders out there.\nAre you aware of it?	[阿蒙德]\n外面還有一些入侵者。\n你知道嗎？
+say	[Almond]\nThen, shall we?	[阿蒙德]\n那麼，我們走吧？
+say	The body of Manager Beta is hidden under the landscapes.	管理者β的身體被藏在造景底下。
+say	The core slot is empty.	核心插槽是空的。
+say	I've recovered the core.	核心回收了。
+say	I'll let Alpha know later so she can retrieve the doll's body.	之後我會通知α，讓她來回收人偶的身體。
+say	The core part is empty.	核心部分是空的。
+say	[Aira]\nPlease wait the end of the quest delay.	[艾拉]\n請等待任務冷卻時間結束。
+say	^0000ff All the aftereffects of access are gone.^000000	^0000ff進入後的副作用已全部消失。^000000
+say	[Aira]\n{*}Thanks to Mr. I arrived safely in the village.\nBut it seems that something has been revived in the villa. I think I need to get help one more time.	[艾拉]\n多虧{*}，我平安抵達了村子。\n不過別墅裡好像有什麼東西復活了。我想得再請你幫一次忙。
+menu	Entry	進入
+say	[Aira]\nYou must be at least BaseLevel 170 to enter.	[艾拉]\n基本等級必須達到170以上才能進入。
+say	[Aira]\nYou must be at least BaseLevel 200 to enter.	[艾拉]\n基本等級必須達到200以上才能進入。
+say	^ff0000An unknown error occurred.^000000	^ff0000發生了不明的錯誤。^000000
+say	^0000ff The dungeon has not been created or you are trying to enter a dungeon different from the party leader.^000000	^0000ff副本尚未建立，或是你想進入的副本與隊長的不同。^000000
+say	^ff0000Only a member of the party can enter the Memorial Dungeon.^000000	^ff0000只有隊伍成員可以進入記憶迷宮。^000000
+say	[Aira]\nYou must be at least BaseLevel 170 to create the instance.	[艾拉]\n基本等級必須達到170以上才能建立副本。
+say	[Aira]\nYou must be at least BaseLevel 200 to create the instance.	[艾拉]\n基本等級必須達到200以上才能建立副本。
+say	[Aira]\nWhere is the {*}?	[艾拉]\n{*}在哪裡？
+say	[Unidentified grudge]\nAre you here to set me free?	[不明的怨念]\n你是來解放我的嗎？
+menu	Do it	動手吧
+say	Ddispel the circle ^ff0000requires your health and mana.^000000 During the process, you ^ff0000becomes immobile and defenseless.^000000 Are you sure you want to start dispelling?	解除魔法陣^ff0000需要消耗你的HP和SP。^000000過程中你將^ff0000無法移動，也毫無防備。^000000確定要開始解除嗎？
+menu	Proceed	進行
+say	^0000ffThe magic stone that absorbed your stamina and magic resonates. The magic circle that has been wandering disappears.^000000	^0000ff吸收了你體力與魔力的魔石產生共鳴。四處遊蕩的魔法陣消失了。^000000
+say	- Wait a minute !! -\n- Currently you're carrying -\n- too many items with you. -\n- Please try again -\n- after you loose some weight. -	- 請稍等！！ -\n- 你目前身上 -\n- 攜帶的道具太多了。 -\n- 請減輕負重後 -\n- 再試一次。 -
+say	^0000ffFound something in a bright glowing halo.^000000	^0000ff在明亮的光環中發現了某樣東西。^000000
+say	^0000ffI think you can get out now.^000000	^0000ff現在應該可以出去了。^000000
+say	[Ira]\nThe entrance to the villa? The key is at the entrance.\nSome sort of teleportation magic is applied there.\nIf you're ready, shall I guide you to the villa?	[伊菈]\n別墅的入口？鑰匙就在入口處。\n那裡施加了某種傳送魔法。\n準備好的話，要我帶你去別墅嗎？
+say	[Ira]\nAnd... We don't know what might happen inside.\nIf you have companions, I recommend going together.	[伊菈]\n還有……我們不知道裡面會發生什麼事。\n如果有同伴，建議一起去。
+menu	Apply for '	申請 '
+menu	Enter '	進入 '
+say	^4d4dff This is a memorial event.\nMemorial dungeon requests must be made as a party leader.^000000	^4d4dff這是記憶迷宮事件。\n記憶迷宮必須由隊長申請。^000000
+say	[Ira]\nThen allow me to escort you.	[伊菈]\n那就讓我護送你吧。
+say	[Ira]\n^ff0000An unknown error occurred.^000000	[伊菈]\n^ff0000發生了不明的錯誤。^000000
+say	[Ira]\nHm? Could you please check if the party leader has requested entrance to the villa?	[伊菈]\n嗯？可以請你確認一下隊長是否已經申請進入別墅了嗎？
+say	[Ira]\n^ff0000Only a member of the party can enter the Memorial Dungeon.^000000	[伊菈]\n^ff0000只有隊伍成員可以進入記憶迷宮。^000000
+say	[Miriam]\nAre you all gathered?	[米麗安]\n大家都到齊了嗎？
+say	[Miriam]\nI think I should check to see if there are other employees and go up to the second floor.	[米麗安]\n我想我該先確認還有沒有其他員工，再上二樓。
+say	[Miriam]\nI feel a sharp presence beyond the central stairs.\nProbably the Heart Hunter who fought in the temple.	[米麗安]\n我感覺到中央樓梯的另一頭有股銳利的氣息。\n大概是在神殿交手過的邪心獵人。
+say	[Miriam]\nI'm worried about the missing piece of Ymir's heart.\nIf it's about inciting trouble, what happened at the temple is enough.	[米麗安]\n我很擔心伊美樂心臟失蹤的那一塊。\n如果目的是挑起紛爭，神殿發生的事就已經足夠了。
+say	[Miriam]\nWhat if my father has other plans...\nIf you try to go down the wrong path again, I have to stop him.	[米麗安]\n要是我父親另有打算的話……\n如果他又要走上歧路，我必須阻止他。
+say	[Miriam]\nFirst, shall we get some information from the villa employees?\nI see a male employee over there.	[米麗安]\n首先，我們要不要從別墅員工那裡打聽些情報？\n我看到那邊有一位男員工。
+say	[Miriam]\nI'll go to that employee.\nAdventurer, please find another employee and ask him about the mansion.	[米麗安]\n我去找那位員工。\n冒險家，請你去找另一位員工問問宅邸的事。
+say	[Villa Employee]\nThis is my first time meeting you. Who are you?\nAre you the elder's guest?	[別墅員工]\n這是我第一次見到你。你是誰？\n是長老的客人嗎？
+menu	Where is Amal?	阿瑪爾在哪裡？
+say	[Villa Employee]\nWouldn't he be at the chapel?\nWhenever you come here, please look for the chapel first...	[別墅員工]\n他應該在禮拜堂吧？\n你每次來這裡，請先去禮拜堂找找看……
+say	[Villa Employee]\nYes. He seemed to be a man of faith, so he built a chapel inside the mansion.	[別墅員工]\n是的。他似乎是個虔誠的人，所以在宅邸裡蓋了一座禮拜堂。
+menu	What about other people?	其他人呢？
+say	[Villa Employee]\nMost were suddenly fired.\nI also heard someone tell me to leave a little while ago. Is this a sign of mass layoff!?	[別墅員工]\n大部分人都突然被解僱了。\n剛才我也聽到有人叫我離開。難道這是大裁員的前兆！？
+say	[Villa Employee]\nThe atmosphere was so heavy that I couldn't even ask.\nThe chapel can be reached by going up the central stairs and past the banquet hall.\nThen, go do your business.	[別墅員工]\n氣氛沉重到我連問都不敢問。\n從中央樓梯上去，穿過宴會廳就能到禮拜堂。\n那麼，去辦你的事吧。
+say	[Villa Employee]\nSir Amal went to chapel.\nGo up the central stairs, pass the banquet hall, and you will reach the chapel.	[別墅員工]\n阿瑪爾大人去禮拜堂了。\n從中央樓梯上去，穿過宴會廳，就會到禮拜堂。
+say	This is the person Miriam decided to investigate. Let's find another one.	這是米麗安決定要調查的人。去找另一個人吧。
+say	Firmly Locked Door.\nThere is a Silver Key hole.	鎖得緊緊的門。\n上面有一個銀鑰匙孔。
+say	[Miriam]\nYou found the key.\nIt appears that several of the Villa's employees are trapped inside.\nI'll be on guard, so go in.	[米麗安]\n你找到鑰匙了。\n看來有幾位別墅員工被關在裡面。\n我來警戒，你進去吧。
+say	[Miriam]\nIf we leave it like this, all of these people will be disposed.\nWe need to evacuate them before more Heart Hunters come in.	[米麗安]\n如果放著不管，這些人全都會被處理掉。\n我們得在更多邪心獵人進來之前讓他們撤離。
+say	[Miriam]\nThen, I will leave the investigation of the chapel to the adventurer.\nI will take those people and evacuate them.\nPlease.	[米麗安]\n那麼，禮拜堂的調查就交給冒險家了。\n我會帶這些人撤離。\n拜託你了。
+say	[Villa Employee]\nYou're going to dispose the evidence huh! Murderer!\nHuh?	[別墅員工]\n你們是要來湮滅證據的吧！殺人兇手！\n咦？
+say	[Villa Employee]\nYou! You're here to save us, right?\nThe voice I heard outside was Miriam, right?	[別墅員工]\n你！你是來救我們的，對吧？\n我在外面聽到的聲音是米麗安小姐吧？
+say	[Villa Employee]\nInvestigate the chapel! Something definitely suspicious here!\nWhat? Is the banquet hall closed?	[別墅員工]\n去調查禮拜堂！那裡一定有可疑的地方！\n什麼？宴會廳被關起來了？
+say	[Villa Employee]\nHere's the key to the side door.\nYou can leave this room and open the door right in front of you.\nI have a spare key because this is the door I usually use to deliver food.	[別墅員工]\n這是側門的鑰匙。\n離開這個房間，就能打開正前方的門。\n那是我平常送餐用的門，所以我有備用鑰匙。
+say	[Villa Employee]\nAnd please save us.\nWe are not guilty of anything.	[別墅員工]\n還有，請救救我們。\n我們什麼罪都沒有。
+say	You got a ^4d4dffSpare Key^000000.	獲得了^4d4dff備用鑰匙^000000。
+say	Firmly Locked Door.\nThere is a small key hole.	鎖得緊緊的門。\n上面有一個小鑰匙孔。
+say	I used a spare key.	使用了備用鑰匙。
+say	The door won't budge.\nIt feels like a strong magical force is blocking the door.	門一動也不動。\n感覺有股強大的魔力擋住了門。
+say	There is a flower-shaped device.	有一個花朵形狀的裝置。
+say	Nothing happened.	什麼事也沒發生。
+say	There is a door with an elegant ^4d4dffLily^000000 engraved on it.\nI feel an unknown magical power.	門上刻著優雅的^4d4dff百合^000000。\n感覺到一股不明的魔力。
+say	[Schulang]\nadventurer... didn't you come alone?\nWho is your boss?	[舒朗]\n冒險家……你不是一個人來的吧？\n你的老闆是誰？
+say	[Schulang]\nComing this far is not normal.\nHe's a talent you don't want to miss.\nHow about joining hands with us?	[舒朗]\n能走到這裡可不簡單。\n是不想錯過的人才。\n要不要跟我們聯手？
+menu	Nonsense.	胡說八道。
+say	[Schulang]\nI see.\nI didn't think you were this fool.	[舒朗]\n原來如此。\n沒想到你這麼愚蠢。
+say	[Schulang]\nAdventurers always seek strength.\nThe strength you want, we can give it to you.	[舒朗]\n冒險家總是在追求力量。\n你想要的力量，我們可以給你。
+menu	Why are you offering me that?	你為什麼要給我這種提議？
+say	[Schulang]\nI think I can communicate better than that stubborn guy.	[舒朗]\n我想你應該比那個頑固的傢伙好溝通。
+menu	If you're a stubborn guy, what do you mean?	你說的頑固傢伙是什麼意思？
+say	[Schulang]\nIt was that kind of name. A talent who can become stronger if he just changes his old-fashioned personality.\nUnfortunately, the opportunity has passed.	[舒朗]\n就是有那樣一個人。只要改掉老派的個性就能變得更強的人才。\n可惜，機會已經過去了。
+say	[Schulang]\nFrom the looks of it, it doesn't look like you'll accept our offer huh.\nIt can't be helped.	[舒朗]\n看樣子，你是不會接受我們的提議了。\n那也沒辦法。
+say	[Youth]\nDo not touch me! The blasphemy!	[年輕人]\n別碰我！褻瀆者！
+say	[Amal]\nThese abominable heretics somehow managed to come this far.\nBut it doesn't matter.\nYou will soon kneel before the Supreme Divinity.	[阿瑪爾]\n這些可憎的異端居然有辦法走到這裡。\n不過無所謂。\n你們很快就會跪在至高神明面前。
+say	[Amal]\nI will show miracles to the arrogant servants of Odin.\nBagot, please continue with the ritual.	[阿瑪爾]\n我要讓奧丁那些傲慢的僕人見識神蹟。\n巴格特，請繼續進行儀式。
+say	[Amal]\nThey will personally witness Freyja's miracles.\nBow down at the feet of God and be reborn as a servant of God!	[阿瑪爾]\n他們將親眼見證菲依雅的神蹟。\n拜倒在神的腳下，以神的僕人身分重生吧！
+say	[Bagot]\nWow... the way you talk.. such inspiration. Anyway,\nI made a promise, so I will keep it. Do you understand?	[巴格特]\n哇……你說話的方式……真是充滿靈感。總之，\n我答應過的事就會做到。懂嗎？
+say	[Bagot]\nFirst of all, are you THE adventurer?\nWould you like to take a look at my work?\nYou too can experience the feeling of taking beautifully crafted pottery out of the kiln.	[巴格特]\n首先，你就是那位冒險家嗎？\n要不要看看我的作品？\n你也能體會把精美陶器從窯裡取出來的感覺喔。
+say	[Bagot]\nTa-da~ The essence of science and magic is right here!\nI will descend a being in the form of a god!	[巴格特]\n噹噹～科學與魔法的精華就在這裡！\n我要讓一個神的形體降臨！
+say	[Bagot]\nBeing a vessel for God to descend on is no problem for this bar!	[巴格特]\n要當神降臨的容器，這傢伙完全沒問題！
+say	[A Being Called God]\n....	[被稱為神的存在]\n……
+say	[Amal]\nOh.. .Oooh...! Beautiful Freyja... ! Are you my God?	[阿瑪爾]\n喔……喔喔……！美麗的菲依雅……！您就是我的神嗎？
+say	^4d4dffThe so-called divine being looks like a grown-up version of the Pope.^000000\n^4d4dffA vessel for the goddess Freyja to descend to this world. Its essential purpose.^000000	^4d4dff這個所謂的神聖存在，看起來就像長大後的教皇。^000000\n^4d4dff讓女神菲依雅降臨這個世界的容器。這就是它根本的用途。^000000
+menu	Could it be the Pope?!	難道是教皇？！
+say	[Bagot]\nWhat kind of sound is that?\nNo matter how bad Bagot was, he wasn't so mean that he would mess with the Pope!	[巴格特]\n你在說什麼鬼話？\n巴格特再怎麼壞，也沒壞到去對教皇動手吧！
+say	[Bagot]\nHow rude are you to my masterpiece?!\nAre you afraid of my ability to even create a vessel for God to descend on?	[巴格特]\n你怎麼能對我的傑作這麼無禮？！\n是怕我連讓神降臨的容器都做得出來嗎？
+say	[Amal]\nOh.. .Oooh...! My beautiful Goddess Freyja... !	[阿瑪爾]\n喔……喔喔……！我美麗的女神菲依雅……！
+say	[Bagot]\nYou're not listening to me. Then what is it? Oh~! Yes, a miracle. All you have to do is show me a miracle, right?	[巴格特]\n你根本沒在聽我說話。那要怎樣？喔～！對了，神蹟。只要讓你看看神蹟就行了吧？
+say	[A Being Called God]\n.....	[被稱為神的存在]\n……
+say	We	虛
+say	..a..	……弱……
+say	k..	……的……
+say	[Bagot]\nHere's the proof. Miracle~\nOld priest. Since I summoned your god as promised, I will take the ^4d4dffHeart^000000 with me.	[巴格特]\n這就是證據。神蹟～\n老神官。既然我依約召喚了你的神，那我就把^4d4dff心臟^000000帶走了。
+say	[Bagot]\nI hope you live forever~	[巴格特]\n祝你長命百歲～
+say	[Amal]\nA lowly servant has witnessed the miracles of God!	[阿瑪爾]\n卑微的僕人見證了神的神蹟！
+say	[Bagot]\nAre you even listening?\nSchulang is a bit of a waste, but that's the end of his role.	[巴格特]\n你到底有沒有在聽？\n舒朗是有點可惜，不過他的戲份到此為止了。
+say	[Bagot]\nIn the meantime, I kept my promise because I let you live with ^4d4dffstrong taste^000000.\nI'll go~ So adventurer? Hello~!	[巴格特]\n總之，我讓你們^4d4dff好好嘗了點滋味^000000還留你們一命，也算守約了。\n我走啦～那麼冒險家？再見～！
+say	[Miriam]\nWhat did he do? It suddenly flew out.\nAre you alright?	[米麗安]\n他做了什麼？突然就飛出去了。\n你沒事吧？
+say	[Amal]\nWhat have you done to God!!!!!!!!!!\nYou can't do that!\nWhat have I been doing while waiting for this day...!	[阿瑪爾]\n你們對神做了什麼！！！！！！！！！！\n不可以這樣！\n我等這一天等了這麼久，到底是為了什麼……！
+say	[Miriam]\nDo you still believe that is God?\nAre you really saying that?	[米麗安]\n您還相信那是神嗎？\n您真的這麼認為？
+menu	This Embryo fell out.	掉出了這個艾普理歐。
+say	[Miriam]\nIndeed...\nIt was similar to the Pope's...\nIf you look at the Embryo that has fallen, it must have been something created by someone named Bagot.	[米麗安]\n果然……\n跟教皇的很像……\n看看掉下來的艾普理歐，那一定是叫巴格特的人做出來的東西。
+menu	I'll do the analysis here.	我會在這裡進行分析。
+say	[Amal]\nMiriam! Catch that insolent fool!\nThis person deserves divine punishment!\nYou are a blasphemer!	[阿瑪爾]\n米麗安！抓住那個無禮的蠢貨！\n這個人應該遭受天譴！\n你這個褻瀆者！
+say	[Miriam]\nIt can't be.\nThe adventurer came this far to help us.	[米麗安]\n不可能的。\n冒險家是為了幫助我們才一路來到這裡的。
+say	[Miriam]\nIt was like that at the temple too.\nIt looks like they blinded my father too.	[米麗安]\n在神殿的時候也是這樣。\n看來他們也蒙蔽了我父親的雙眼。
+say	[Amal]\nAre you trying to tell me that I fell for their trick!	[阿瑪爾]\n妳是想說我中了他們的詭計嗎！
+say	[Miriam]\nLet's get out of here first.\nYou can discuss the details after examining the Embryo.	[米麗安]\n我們先離開這裡吧。\n等調查完艾普理歐再來詳談。
+say	[Miriam]\nAdventurer, please let me know if the identity of the Twisted God is revealed after the investigation is complete.\nI will take care of my father.	[米麗安]\n冒險家，調查結束後，如果查明了扭曲之神的真面目，請告訴我。\n我父親就交給我照顧。
+say	[Miriam]\nI need to take care of my father, so let's get out of here.	[米麗安]\n我得照顧我父親，我們離開這裡吧。
+say	[Harad]\nHello, guest.\nThis place is the docks.	[哈洛德]\n您好，客人。\n這裡是碼頭。
+say	[Harad]\nWe don't have any ships operating right now. But the scenery is nice, feel free to take a look around for a while!	[哈洛德]\n我們現在沒有船隻營運。不過這裡風景很好，請隨意逛逛吧！
+say	[Harad]\nIn accordance with the Gardeners' plant cultivation and herbicide plans. Admission to the water garden is limited once per day for both the normal and hard water garden.	[哈洛德]\n配合園丁們的植物栽培與除草計畫，水上花園一般與困難模式都限制每天只能進入一次。
+say	[Harad]\nThank you for your understanding.\nPlease take enough rest and come back again after dawn!	[哈洛德]\n感謝您的諒解。\n請好好休息，天亮之後再來吧！
+say	[Harad]\nWould you like to take a ride to the water garden?\nThe ship only run once a day!	[哈洛德]\n要搭船去水上花園嗎？\n船一天只開一班喔！
+say	^FF0000Please note that, any abnormal monster handling inside the instance such as taming, is not considered normal.^000000\n\n^FF0000The party leader who received the quest for the 'Water Garden' or 'Water Garden Hard' must enter the instance to proceed. In the case of party leader changes, the instance will be cancelled and you may not proceed.^000000	^FF0000請注意，在副本內進行馴服等非常規的魔物處理，將不被視為正常進行。^000000\n\n^FF0000必須由接下「水上花園」或「水上花園 困難」任務的隊長進入副本才能進行。如果更換隊長，副本將被取消，無法繼續進行。^000000
+menu	Create Water Garden	建立水上花園
+menu	Create Water Garden Hard	建立水上花園 困難
+menu	^0000CDGarden Entrance^000000	^0000CD花園入口^000000
+say	[Harad]\nYou can tell me if you want to enter the water garden.\nBut it's dangerous inside. You can't enter right now.	[哈洛德]\n想進入水上花園的話可以跟我說。\n不過裡面很危險。你現在還不能進去。
+say	- This MD is for level 180 or above. -	- 這個副本限等級180以上。 -
+say	[Harad]\nThe instance has not been created yet.\nPlease check it.	[哈洛德]\n副本還沒建立。\n請確認一下。
+say	[Harad]\nEnter the ^CC0000{*}^000000.	[哈洛德]\n進入^CC0000{*}^000000。
+menu	^0000CDEnter Water Garden	^0000CD進入水上花園
+menu	Enter Water Garden Hard^000000	進入水上花園 困難^000000
+say	[Harad]\nWhen the {*} MD has opened, please speak to me again and select ^0000CDEnter {*}^000000.	[哈洛德]\n{*}副本開啟後，請再跟我說話並選擇^0000CD進入{*}^000000。
+say	- You can enter the water garden after the party leader has entered the MD. -	- 隊長進入副本後，你就可以進入水上花園。 -
+say	[Hetilla]\n Guests, welcome to the water garden,\nAre you going to see Papilla? Papilla's been very sensitive about the intruders lately...	[赫蒂拉]\n客人們，歡迎來到水上花園。\n你們是要去看帕皮利亞嗎？帕皮利亞最近對入侵者非常敏感……
+say	[Hetilla]\nPapillas are playing around here and there.\nThey use psychedelic materials from their wings to make short distance movements or use a dangerous magic over them.	[赫蒂拉]\n帕皮拉們在到處玩耍。\n牠們會利用翅膀上的迷幻物質做短距離移動，或是施展危險的魔法。
+say	[Hetilla]\nI warned you on advanced, but be careful.\nPruning all overgrown plants and animals opens the door to the next area at 3 o'clock.	[赫蒂拉]\n我先警告過了，請小心。\n把過度繁殖的動植物全部修剪掉，就會打開3點鐘方向通往下一區的門。
+say	[Juventus]\nBe careful, Papillas' and other type of Papillas seems to be wandering around.	[尤文圖斯]\n請小心，帕皮拉和其他種類的帕皮拉好像在四處徘徊。
+say	[Juventus]\nThe attack range varies depending on the color of the Papilla.	[尤文圖斯]\n攻擊範圍會依帕皮利亞的顏色而不同。
+say	[Juventus]\nAlso some of the gardeners were destroyed by the intruders.	[尤文圖斯]\n還有，有些園丁被入侵者破壞了。
+say	[Juventus]\nIf they ever attack the guest, they're all broken gardeners, so don't hesitate to take it down.	[尤文圖斯]\n如果它們攻擊客人，那全都是壞掉的園丁，請不要猶豫，直接打倒。
+say	[Juventus]\nIf the gardeners ever attack the guest, they're all broken gardeners, so don't hesitate to take it down.	[尤文圖斯]\n如果園丁攻擊客人，那全都是壞掉的園丁，請不要猶豫，直接打倒。
+say	[Aditura]\nThe rose garden is a very beautiful place, but recently, we are having trouble maintaining it because of the swarms of animals and plants that appeared in groups.	[阿迪圖拉]\n玫瑰花園是非常美麗的地方，但最近成群出現的動植物讓我們很難維護。
+say	[Aditura]\nGuest, I'd like you to please prune the plants and animals.	[阿迪圖拉]\n客人，希望您能幫忙修剪那些動植物。
+say	[Aditura]\nAt the end of the garden, there is a manager waiting to open the next area, so please speak to her when you reach there.	[阿迪圖拉]\n花園盡頭有一位管理者在等著開啟下一區，到了那裡請跟她說話。
+say	[Aditura]\nIt's a little slow, so you might have to wait, but... the next area will definitely open.	[阿迪圖拉]\n她動作有點慢，可能得等一下，不過……下一區一定會開的。
+say	[Higel]\nNext garden... portal creation complete... Move into the 12 o'clock direction... to use... Thank you...	[希格爾]\n下一座花園……傳送門建立完成……往12點鐘方向移動……就能使用……謝謝您……
+say	[Higel]\nAfter the move... Papilla in the maze... Please prune all of them.	[希格爾]\n移動之後……迷宮裡的帕皮利亞……請全部修剪掉。
+say	[Velkina]\nIf a Papilla shows up during the battle, make it follow you to the pillar of the same color.	[薇爾琪娜]\n戰鬥中如果出現帕皮利亞，就把牠引到同顏色的柱子那裡。
+say	[Velkina]\nIf the Papilla touches the light, it will take damage and die.	[薇爾琪娜]\n帕皮利亞碰到光就會受到傷害而死。
+say	[Velkina]\nIf you can safely stop Silva Papilla, we will handle the rest!	[薇爾琪娜]\n只要能安全地阻止席瓦帕皮利亞，剩下的就交給我們！
+say	[Velkina]\nThen, I'll burn the incense that calls out Silva Papilla...	[薇爾琪娜]\n那麼，我要點燃召喚席瓦帕皮利亞的薰香了……
+say	[Velkina]\nYou didn't forget your request from Seiyu, and came in here, right?	[薇爾琪娜]\n您沒忘記塞尤的委託才進來的吧？
+say	[Velkina]\nDon't forget to go out and talk to Seiyu to ^0000CDReceive your rewards^000000 from todays work.	[薇爾琪娜]\n別忘了出去跟塞尤說話，^0000CD領取今天工作的報酬^000000。
+say	[Velkina]\nThen, I'll show you the way outside again!	[薇爾琪娜]\n那麼，我再帶您到外面去吧！
+say	[Marry Jae]	[瑪利亞久]
+say	Your base level is too low, come back when you hit level 60+.	你的基本等級太低了，等到60級以上再來吧。
+say	^ff0000If you attempt to tame any monsters, it will not count as a kill. Please be careful.^000000	^ff0000如果試圖馴服任何魔物，將不會計入擊殺數。請注意。^000000
+say	[Marry Jae]\nOh, a curious onlooker? I'm Marry Jae, the person in charge of weekends among the days of the week.	[瑪利亞久]\n喔，好奇來看看的人？我是瑪利亞久，一週七天裡負責週末的人。
+say	[Marry Jae]\nWhat is the weekend dungeon? Actually, it's a specially designed space for new adventurers to train.	[瑪利亞久]\n週末副本是什麼？其實這是專門為新手冒險家修練而設計的空間。
+say	^0000FFLooking around, it's obvious that Marry Jae is talking to you.^000000	^0000FF看看四周，瑪利亞久很明顯是在跟你說話。^000000
+say	[Marry Jae]\nFor those who do not have a party on the weekends, this place is hunting and experience gaining grounds for lonely adventurers!	[瑪利亞久]\n週末沒有隊伍的人，這裡就是孤單冒險家們的狩獵與賺經驗的好地方！
+say	[Marry Jae]\nBesides, the experience gain here is very generous.	[瑪利亞久]\n而且，這裡的經驗值非常大方。
+say	[Marry Jae]\nThe dungeon will be open during:\n^0000FFSaturday 00:00 ~ Sunday 23:59^000000	[瑪利亞久]\n副本開放時間：\n^0000FF星期六 00:00 ～ 星期日 23:59^000000
+say	[Marry Jae]\nI hope to see you when the weekend arrives~	[瑪利亞久]\n希望週末到了能見到你～
+say	[Marry Jae]\nYou need to form a party of one member or more.	[瑪利亞久]\n你需要組成1人以上的隊伍。
+say	[Marry Jae]\nSorry, but the entry period to the {*} has expired.\nTake a rest while waiting for the dungeon to be available again.	[瑪利亞久]\n抱歉，{*}的進入時間已經結束了。\n在副本重新開放之前先休息一下吧。
+say	[Marry Jae]\nThe cooldown has expired.\nYou may re-enter the Memorial Dungeon.	[瑪利亞久]\n冷卻時間已經結束。\n你可以再次進入記憶迷宮。
+say	[Marry Jae]\nI think you're just about ready.\nNow, would you like to enter it now?	[瑪利亞久]\n我想你差不多準備好了。\n那麼，現在要進去嗎？
+menu	Enter Weekend Dungeon	進入週末副本
+say	[Marry Jae]\nThe Memorial Dungeon has been created.\nYou may now enter.	[瑪利亞久]\n記憶迷宮已經建立了。\n現在可以進入。
+say	[Marry Jae]\nOff you go!	[瑪利亞久]\n出發吧！
+say	[Marry Jae]\nYou have not prepared?\nCan't really help it I guess.	[瑪利亞久]\n你還沒準備好嗎？\n那也沒辦法了。
+say	[Gift Supplies Clerk]\nI offer packaging services for those who wish to present a precious gift to a cherished one.	[禮品店店員]\n想送珍貴的禮物給重要的人，可以來找我包裝。
+say	[Gift Supplies Clerk]\nIf you have 5 units of <ITEM>{*}<INFO>23143</INFO></ITEM> or <ITEM>{*}<INFO>23142</INFO></ITEM>, I can pack it for just ^FF0000{*}^000000 Zeny!\nDo you want to pack it right now?	[禮品店店員]\n如果你有5個<ITEM>{*}<INFO>23143</INFO></ITEM>或<ITEM>{*}<INFO>23142</INFO></ITEM>，只要^FF0000{*}^000000 Zeny就能幫你包裝！\n要現在包裝嗎？
+menu	Growth Elixir Packing	包裝成長靈藥
+menu	Job Elixir Packing	包裝職業靈藥
+say	[Gift Supplies Clerk]\nCome back whenever you need packaging services!	[禮品店店員]\n需要包裝服務的話，隨時再來喔！
+say	[Gift Supplies Clerk]	[禮品店店員]
+say	Please come back when you have enough materials.	材料足夠了再來吧。
+say	Please come back when you have enough Zeny.\n{*}z to be specific.	Zeny足夠了再來吧。\n具體來說需要{*}z。
+say	Confirm to spend {*}z to package 5 <ITEM>{*}<INFO>{*}</INFO></ITEM> into <ITEM>{*}<INFO>{*}</INFO></ITEM>?	確定要花費{*}z，將5個<ITEM>{*}<INFO>{*}</INFO></ITEM>包裝成<ITEM>{*}<INFO>{*}</INFO></ITEM>嗎？
+say	[Marry Jae]\nBefore we start setting up the environment here, we'll give you the chance to choose an appropriate difficulty level.\nI could make my own choice, but each person handles it differently based on their abilities.	[瑪利亞久]\n在開始布置這裡的環境之前，先讓你選擇適合的難度。\n我也可以自己決定，但每個人的能力不同，應付的方式也不一樣。
+menu	Lv60 ~ 79	Lv60 ～ 79
+menu	Lv80 ~ 99	Lv80 ～ 99
+menu	Lv100 ~ 119	Lv100 ～ 119
+menu	Lv120 ~ 139	Lv120 ～ 139
+menu	Lv140 ~ 159	Lv140 ～ 159
+menu	Lv160 ~	Lv160 ～
+say	Your base level is too low to select this, you need to be level {*} + .	你的基本等級太低，無法選擇這一項，需要達到等級{*}以上。
+say	Good luck finding the treasures!	祝你順利找到寶藏！

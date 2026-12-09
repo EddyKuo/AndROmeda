@@ -1,0 +1,882 @@
+# Every difference between protocol/packet_lengths_20260219.txt and roBrowserLegacy
+# src/Network/Packets/packets2025_len_main.js (the table ro_client used before).
+# Checked by tools/testing/check_packet_lengths.py; kinds are explained in docs/development/packet-table.md section 7.
+# kind: client_sends   rathena parses it (clif_parse_*): the client sends it, the reader never sees it
+#       not_sent       only rathena's packet_db lists it (legacy length or placeholder); 20260219 sends another ID
+#       length_field   rathena sends it with its packet_db length written at offset 2: -1 and N read the same bytes
+#       robrowser_only rathena 20260219 neither sends nor parses it
+id	robrowser	generated	kind
+0x006D	157	149	not_sent
+0x0073	11		robrowser_only
+0x0078	55		robrowser_only
+0x007E	46	105	client_sends
+0x0086	16		robrowser_only
+0x008A	29		robrowser_only
+0x008B	23	2	not_sent
+0x0092	28		robrowser_only
+0x0095	30		robrowser_only
+0x0097	-1		robrowser_only
+0x0098	3		robrowser_only
+0x009E	19	17	not_sent
+0x00A0	33		robrowser_only
+0x00A3	-1		robrowser_only
+0x00A4	-1		robrowser_only
+0x00A5	-1		robrowser_only
+0x00A6	-1		robrowser_only
+0x00A8	7		robrowser_only
+0x00A9	6		robrowser_only
+0x00AA	9		robrowser_only
+0x00AC	7		robrowser_only
+0x00E7	3		robrowser_only
+0x00E9	29		robrowser_only
+0x00F4	31		robrowser_only
+0x00FE	30		robrowser_only
+0x0106	10		robrowser_only
+0x011A	15		robrowser_only
+0x011C	68		robrowser_only
+0x0122	-1		robrowser_only
+0x0123	-1		robrowser_only
+0x0124	31		robrowser_only
+0x0133	-1		robrowser_only
+0x0136	-1		robrowser_only
+0x0137	6		robrowser_only
+0x013D	6		robrowser_only
+0x013E	24		robrowser_only
+0x0158		-1	not_sent
+0x015A	66		robrowser_only
+0x015C	90		robrowser_only
+0x0163	-1		robrowser_only
+0x016D	14		robrowser_only
+0x0194	30		robrowser_only
+0x0195	102		robrowser_only
+0x01B4	12		robrowser_only
+0x01C4	32		robrowser_only
+0x01C5	32		robrowser_only
+0x01CD	30		robrowser_only
+0x01D8	58	54	not_sent
+0x01D9	57	53	not_sent
+0x01DA	64	60	not_sent
+0x01E9	81		robrowser_only
+0x01EE	-1		robrowser_only
+0x01EF	-1		robrowser_only
+0x020F		10	client_sends
+0x0210		22	not_sent
+0x022A	62	58	not_sent
+0x022B	61	57	not_sent
+0x022C	69	65	not_sent
+0x022E	73	71	not_sent
+0x023D	6	-1	not_sent
+0x0275	37		robrowser_only
+0x0276	-1		robrowser_only
+0x0281	4	-1	client_sends
+0x0295	-1		robrowser_only
+0x0296	-1		robrowser_only
+0x0297	-1		robrowser_only
+0x029A	37		robrowser_only
+0x02A0		-1	not_sent
+0x02A1		-1	not_sent
+0x02A3		-1	not_sent
+0x02A4		-1	not_sent
+0x02A8		162	not_sent
+0x02A9		58	not_sent
+0x02B8	32		robrowser_only
+0x02BF		-1	not_sent
+0x02C0		-1	not_sent
+0x02D0	-1		robrowser_only
+0x02D1	-1		robrowser_only
+0x02D2	-1		robrowser_only
+0x02D4	39		robrowser_only
+0x02D7	-1		robrowser_only
+0x02E1	33		robrowser_only
+0x02E8	-1		robrowser_only
+0x02E9	-1		robrowser_only
+0x02EA	-1		robrowser_only
+0x02EC	71	67	not_sent
+0x02ED	63	59	not_sent
+0x02EE	64	60	not_sent
+0x02F4	3	-1	not_sent
+0x02F5	7	-1	not_sent
+0x02F6	7	-1	not_sent
+0x02FA		-1	not_sent
+0x02FB		-1	not_sent
+0x02FC		-1	not_sent
+0x02FD		-1	not_sent
+0x02FE		-1	not_sent
+0x02FF		-1	not_sent
+0x0300		-1	not_sent
+0x0301		-1	not_sent
+0x0302		-1	not_sent
+0x0303		-1	not_sent
+0x0304		-1	not_sent
+0x0305		-1	not_sent
+0x0306		-1	not_sent
+0x0307		-1	not_sent
+0x0308		-1	not_sent
+0x0309		-1	not_sent
+0x030A		-1	not_sent
+0x030B		-1	not_sent
+0x030C		-1	not_sent
+0x030D		-1	not_sent
+0x030E		-1	not_sent
+0x030F		-1	not_sent
+0x0310		-1	not_sent
+0x0311		-1	not_sent
+0x0312		-1	not_sent
+0x0313		-1	not_sent
+0x0314		-1	not_sent
+0x0315		-1	not_sent
+0x0316		-1	not_sent
+0x0317		-1	not_sent
+0x0318		-1	not_sent
+0x0319		-1	not_sent
+0x031A		-1	not_sent
+0x031B		-1	not_sent
+0x031C		-1	not_sent
+0x031D		-1	not_sent
+0x031E		-1	not_sent
+0x031F		-1	not_sent
+0x0320		-1	not_sent
+0x0321		-1	not_sent
+0x0322		-1	not_sent
+0x0323		-1	not_sent
+0x0324		-1	not_sent
+0x0325		-1	not_sent
+0x0326		-1	not_sent
+0x0327		-1	not_sent
+0x0328		-1	not_sent
+0x0329		-1	not_sent
+0x032A		-1	not_sent
+0x032B		-1	not_sent
+0x032C		-1	not_sent
+0x032D		-1	not_sent
+0x032E		-1	not_sent
+0x032F		-1	not_sent
+0x0330		-1	not_sent
+0x0331		-1	not_sent
+0x0332		-1	not_sent
+0x0333		-1	not_sent
+0x0334		-1	not_sent
+0x0335		-1	not_sent
+0x0336		-1	not_sent
+0x0337		-1	not_sent
+0x0338		-1	not_sent
+0x0339		-1	not_sent
+0x033A		-1	not_sent
+0x033B		-1	not_sent
+0x033C		-1	not_sent
+0x033D		-1	not_sent
+0x033E		-1	not_sent
+0x033F		-1	not_sent
+0x0340		-1	not_sent
+0x0341		-1	not_sent
+0x0342		-1	not_sent
+0x0343		-1	not_sent
+0x0344		-1	not_sent
+0x0345		-1	not_sent
+0x0346		-1	not_sent
+0x0347		-1	not_sent
+0x0348		-1	not_sent
+0x0349		-1	not_sent
+0x034A		-1	not_sent
+0x034B		-1	not_sent
+0x034C		-1	not_sent
+0x034D		-1	not_sent
+0x034E		-1	not_sent
+0x034F		-1	not_sent
+0x0350		-1	not_sent
+0x0351		-1	not_sent
+0x0352		-1	not_sent
+0x0353		-1	not_sent
+0x0354		-1	not_sent
+0x0355		-1	not_sent
+0x0356		-1	not_sent
+0x0357		-1	not_sent
+0x0358		-1	not_sent
+0x0359		-1	not_sent
+0x035A		-1	not_sent
+0x035B		-1	not_sent
+0x0389		-1	not_sent
+0x03DD	18		robrowser_only
+0x03DE	18		robrowser_only
+0x040C		-1	not_sent
+0x040D		-1	not_sent
+0x040E		-1	not_sent
+0x040F		-1	not_sent
+0x0410		-1	not_sent
+0x0411		-1	not_sent
+0x0412		-1	not_sent
+0x0413		-1	not_sent
+0x0414		-1	not_sent
+0x0415		-1	not_sent
+0x0416		-1	not_sent
+0x0417		-1	not_sent
+0x0418		-1	not_sent
+0x0419		-1	not_sent
+0x041A		-1	not_sent
+0x041B		-1	not_sent
+0x041C		-1	not_sent
+0x041D		-1	not_sent
+0x041E		-1	not_sent
+0x041F		-1	not_sent
+0x0420		-1	not_sent
+0x0421		-1	not_sent
+0x0422		-1	not_sent
+0x0423		-1	not_sent
+0x0424		-1	not_sent
+0x0425		-1	not_sent
+0x0426		-1	not_sent
+0x0427		-1	not_sent
+0x0428		-1	not_sent
+0x0429		-1	not_sent
+0x042A		-1	not_sent
+0x042B		-1	not_sent
+0x042C		-1	not_sent
+0x042D		-1	not_sent
+0x042E		-1	not_sent
+0x042F		-1	not_sent
+0x0430		-1	not_sent
+0x0431		-1	not_sent
+0x0432		-1	not_sent
+0x0433		-1	not_sent
+0x0434		-1	not_sent
+0x0435		-1	not_sent
+0x0445	12	10	not_sent
+0x044B	2		robrowser_only
+0x07DB	8		robrowser_only
+0x07DC	6		robrowser_only
+0x07DD	54		robrowser_only
+0x07DE	30		robrowser_only
+0x07DF	54		robrowser_only
+0x07E0	58		robrowser_only
+0x07E5	4	8	not_sent
+0x07EA	2		robrowser_only
+0x07EB	-1		robrowser_only
+0x07ED	10		robrowser_only
+0x07EE	6		robrowser_only
+0x07EF	8		robrowser_only
+0x07F0	6		robrowser_only
+0x07F1	18		robrowser_only
+0x07F2	8		robrowser_only
+0x07F3	6		robrowser_only
+0x07F4	3		robrowser_only
+0x07FB	25		robrowser_only
+0x07FE	26		robrowser_only
+0x0800	-1		robrowser_only
+0x080C	2		robrowser_only
+0x080D	3		robrowser_only
+0x080F	30		robrowser_only
+0x081B	12	10	not_sent
+0x081F	-1		robrowser_only
+0x0821	2		robrowser_only
+0x0822	9		robrowser_only
+0x0823	-1		robrowser_only
+0x0836	-1		robrowser_only
+0x0839	66		robrowser_only
+0x0845	10		robrowser_only
+0x0847	-1		robrowser_only
+0x084B	21	19	not_sent
+0x084C	10		robrowser_only
+0x084D	10		robrowser_only
+0x084E	5		robrowser_only
+0x084F	6		robrowser_only
+0x0850	7		robrowser_only
+0x0851	-1		robrowser_only
+0x0852	2		robrowser_only
+0x0853	-1		robrowser_only
+0x0854	-1		robrowser_only
+0x0855	6		robrowser_only
+0x0859	-1		robrowser_only
+0x085A	2	90	client_sends
+0x085B	2		robrowser_only
+0x085C	2		robrowser_only
+0x085D	2	18	client_sends
+0x085E	2		robrowser_only
+0x085F	2		robrowser_only
+0x0860	2		robrowser_only
+0x0861	2	8	client_sends
+0x0862	2	10	client_sends
+0x0863	2	10	client_sends
+0x0864	2		robrowser_only
+0x0865	2	6	client_sends
+0x0866	2		robrowser_only
+0x0867	2		robrowser_only
+0x0868	2	-1	client_sends
+0x0869	2		robrowser_only
+0x086A	2	19	client_sends
+0x086B	2		robrowser_only
+0x086C	2	8	client_sends
+0x086D	2	26	client_sends
+0x086E	2		robrowser_only
+0x086F	2	26	client_sends
+0x0870	2	-1	client_sends
+0x0871	2	5	client_sends
+0x0872	2		robrowser_only
+0x0873	2		robrowser_only
+0x0874	2	8	client_sends
+0x0875	2		robrowser_only
+0x0876	2		robrowser_only
+0x0877	2		robrowser_only
+0x0878	2		robrowser_only
+0x0879	2	41	client_sends
+0x087A	2		robrowser_only
+0x087B	2		robrowser_only
+0x087C	2		robrowser_only
+0x087D	2		robrowser_only
+0x087E	2		robrowser_only
+0x087F	2		robrowser_only
+0x0880	2		robrowser_only
+0x0881	2	5	client_sends
+0x0882	2		robrowser_only
+0x0883	2		robrowser_only
+0x0884	2	6	client_sends
+0x0885	2	5	client_sends
+0x0887	2	6	client_sends
+0x0888	2	19	client_sends
+0x0889	2	90	client_sends
+0x088A	2	6	client_sends
+0x088C	2		robrowser_only
+0x088D	2	26	client_sends
+0x088E	2	7	client_sends
+0x088F	2		robrowser_only
+0x0890	2	5	client_sends
+0x0891	2	6	client_sends
+0x0892	2		robrowser_only
+0x0893	2	8	client_sends
+0x0894	2		robrowser_only
+0x0895	2		robrowser_only
+0x0896	2		robrowser_only
+0x0897	2	5	client_sends
+0x0898	2	6	client_sends
+0x0899	2		robrowser_only
+0x089A	2		robrowser_only
+0x089B	2	10	client_sends
+0x089C	2	26	client_sends
+0x089D	2		robrowser_only
+0x089E	2	6	client_sends
+0x089F	2	6	client_sends
+0x08A0	2	8	client_sends
+0x08A1	2	6	client_sends
+0x08A2	2	14	client_sends
+0x08A3	2		robrowser_only
+0x08A4	2		robrowser_only
+0x08A5	2	18	client_sends
+0x08A6	2	8	client_sends
+0x08A7	2		robrowser_only
+0x08A8	2	36	client_sends
+0x08A9	2		robrowser_only
+0x08AA	2	7	client_sends
+0x08AB	2	-1	client_sends
+0x08AC	2	8	client_sends
+0x08AD	2	90	client_sends
+0x08AF	10		robrowser_only
+0x08B0	17		robrowser_only
+0x08B1	-1		robrowser_only
+0x08B2	-1		robrowser_only
+0x08B4	2		robrowser_only
+0x08B5	6		robrowser_only
+0x08B6	3		robrowser_only
+0x08BB	8		robrowser_only
+0x08BC	10		robrowser_only
+0x08BD	8		robrowser_only
+0x08BF	8		robrowser_only
+0x08C1	2		robrowser_only
+0x08C2	2		robrowser_only
+0x08C3	10		robrowser_only
+0x08C4	8		robrowser_only
+0x08C6	4		robrowser_only
+0x08C7	-1	20	not_sent
+0x08CB	-1		robrowser_only
+0x08CC	109		robrowser_only
+0x08CD	10		robrowser_only
+0x08CE	2		robrowser_only
+0x08D0	9		robrowser_only
+0x08D1	7		robrowser_only
+0x08D3	10		robrowser_only
+0x08D5	-1		robrowser_only
+0x08E3	157	149	not_sent
+0x08E4	6		robrowser_only
+0x08E5		41	client_sends
+0x08E6		4	not_sent
+0x08E7		10	client_sends
+0x08E8		-1	not_sent
+0x08E9		2	client_sends
+0x08EA		4	not_sent
+0x08EB		39	client_sends
+0x08EC		73	not_sent
+0x08ED		43	not_sent
+0x08EE		6	not_sent
+0x08EF		6	client_sends
+0x08F0		6	not_sent
+0x08F1		6	client_sends
+0x08F2		36	not_sent
+0x08F3		-1	not_sent
+0x08F4		6	not_sent
+0x08F5		-1	client_sends
+0x08F6		22	not_sent
+0x08F7		3	not_sent
+0x08F8		7	not_sent
+0x08F9		6	not_sent
+0x08FA		6	not_sent
+0x08FB		6	client_sends
+0x08FF	24		robrowser_only
+0x0900	-1		robrowser_only
+0x0901	-1		robrowser_only
+0x0902	-1		robrowser_only
+0x0903	-1		robrowser_only
+0x0904	-1		robrowser_only
+0x0905	-1		robrowser_only
+0x0906	-1		robrowser_only
+0x090D	-1		robrowser_only
+0x0910	10		robrowser_only
+0x0911	30		robrowser_only
+0x0912	10		robrowser_only
+0x0913	30		robrowser_only
+0x0917	2		robrowser_only
+0x0918	2		robrowser_only
+0x0919	2		robrowser_only
+0x091A	2		robrowser_only
+0x091B	2		robrowser_only
+0x091C	2	26	client_sends
+0x091D	2	41	client_sends
+0x091E	2		robrowser_only
+0x091F	2		robrowser_only
+0x0920	2		robrowser_only
+0x0921	2		robrowser_only
+0x0922	2	-1	client_sends
+0x0923	2		robrowser_only
+0x0924	2		robrowser_only
+0x0925	2		robrowser_only
+0x0926	2		robrowser_only
+0x0927	2		robrowser_only
+0x0928	2		robrowser_only
+0x0929	2	26	client_sends
+0x092A	2		robrowser_only
+0x092B	2		robrowser_only
+0x092C	2		robrowser_only
+0x092D	2		robrowser_only
+0x092E	2		robrowser_only
+0x092F	2		robrowser_only
+0x0930	2		robrowser_only
+0x0931	2		robrowser_only
+0x0932	2		robrowser_only
+0x0933	2	6	client_sends
+0x0934	2		robrowser_only
+0x0935	2		robrowser_only
+0x0936	2		robrowser_only
+0x0937	2		robrowser_only
+0x0938	2	-1	client_sends
+0x0939	2		robrowser_only
+0x093A	2		robrowser_only
+0x093B	2	8	client_sends
+0x093C	2		robrowser_only
+0x093D	2		robrowser_only
+0x093E	2		robrowser_only
+0x093F	2	5	client_sends
+0x0940	2		robrowser_only
+0x0941	2		robrowser_only
+0x0942	2		robrowser_only
+0x0943	2		robrowser_only
+0x0944	2		robrowser_only
+0x0945	2	-1	client_sends
+0x0946	2		robrowser_only
+0x0947	2	36	client_sends
+0x0948	2		robrowser_only
+0x0949	2		robrowser_only
+0x094A	2	6	client_sends
+0x094B	2	19	client_sends
+0x094C	2	6	client_sends
+0x094D	2		robrowser_only
+0x094E	2	-1	client_sends
+0x094F	2		robrowser_only
+0x0950	2		robrowser_only
+0x0951	2		robrowser_only
+0x0952	2		robrowser_only
+0x0953	2	5	client_sends
+0x0954	2		robrowser_only
+0x0955	2		robrowser_only
+0x0956	2		robrowser_only
+0x0957	2		robrowser_only
+0x0958	2		robrowser_only
+0x0959	2	10	client_sends
+0x095A	2		robrowser_only
+0x095B	2		robrowser_only
+0x095C	2		robrowser_only
+0x095D	2		robrowser_only
+0x095E	2		robrowser_only
+0x095F	2		robrowser_only
+0x0960	2	5	client_sends
+0x0961	2	36	client_sends
+0x0962	2		robrowser_only
+0x0963	2	8	client_sends
+0x0964	2		robrowser_only
+0x0965	2		robrowser_only
+0x0966	2		robrowser_only
+0x0967	2		robrowser_only
+0x0968	2		robrowser_only
+0x0969	2		robrowser_only
+0x096A	2	6	client_sends
+0x096B	4		robrowser_only
+0x096C	6		robrowser_only
+0x0970	31		robrowser_only
+0x0971	6		robrowser_only
+0x0975	-1		robrowser_only
+0x0976	-1		robrowser_only
+0x0981	-1		robrowser_only
+0x0982	7		robrowser_only
+0x0985	-1		robrowser_only
+0x0986	10		robrowser_only
+0x0987	-1		robrowser_only
+0x098B	2		robrowser_only
+0x098C	4		robrowser_only
+0x098F	-1		robrowser_only
+0x0990	41		robrowser_only
+0x0991	-1		robrowser_only
+0x0992	-1		robrowser_only
+0x0993	-1		robrowser_only
+0x0994	-1		robrowser_only
+0x0995	-1		robrowser_only
+0x0996	-1		robrowser_only
+0x0997	-1		robrowser_only
+0x099C	6		robrowser_only
+0x099D	-1		robrowser_only
+0x099E	12		robrowser_only
+0x099F	-1	22	not_sent
+0x09A2	6		robrowser_only
+0x09A3	-1		robrowser_only
+0x09A4	18		robrowser_only
+0x09A5	7		robrowser_only
+0x09AE	19	20	client_sends
+0x09BA	2		robrowser_only
+0x09BB	6		robrowser_only
+0x09BE	2		robrowser_only
+0x09BF	4		robrowser_only
+0x09C2	-1		robrowser_only
+0x09C3	10	8	client_sends
+0x09C5	1042		robrowser_only
+0x09C6	-1		robrowser_only
+0x09C7	18		robrowser_only
+0x09C8	-1		robrowser_only
+0x09C9	-1		robrowser_only
+0x09CA	-1	23	length_field
+0x09CC	-1		robrowser_only
+0x09CF	-1		robrowser_only
+0x09D0	-1		robrowser_only
+0x09D2	-1		robrowser_only
+0x09D3	-1		robrowser_only
+0x09D5	-1		robrowser_only
+0x09D9	4		robrowser_only
+0x09E0	-1		robrowser_only
+0x09E1	8		robrowser_only
+0x09E2	8		robrowser_only
+0x09E3	8		robrowser_only
+0x09E4	8		robrowser_only
+0x09EB	-1		robrowser_only
+0x09F7	77	75	not_sent
+0x0A05	63		robrowser_only
+0x0A09	55		robrowser_only
+0x0A0A	57		robrowser_only
+0x0A0B	57		robrowser_only
+0x0A0C	66		robrowser_only
+0x0A0D	-1		robrowser_only
+0x0A0F	-1		robrowser_only
+0x0A10	-1		robrowser_only
+0x0A11	-1		robrowser_only
+0x0A18	14		robrowser_only
+0x0A29	6		robrowser_only
+0x0A2A	6		robrowser_only
+0x0A2B	14		robrowser_only
+0x0A2C	12		robrowser_only
+0x0A2D	-1		robrowser_only
+0x0A31	-1		robrowser_only
+0x0A33	7		robrowser_only
+0x0A34	6		robrowser_only
+0x0A36	7		robrowser_only
+0x0A37	69		robrowser_only
+0x0A38	3		robrowser_only
+0x0A3A	12		robrowser_only
+0x0A3C	-1		robrowser_only
+0x0A3E	-1		robrowser_only
+0x0A40	11		robrowser_only
+0x0A42	43		robrowser_only
+0x0A43	85		robrowser_only
+0x0A4D	-1		robrowser_only
+0x0A5E	26		robrowser_only
+0x0A5F	8		robrowser_only
+0x0A60	3		robrowser_only
+0x0A6F	-1		robrowser_only
+0x0A71	-1		robrowser_only
+0x0A72	61		robrowser_only
+0x0A73	2		robrowser_only
+0x0A74	8		robrowser_only
+0x0A76	80		robrowser_only
+0x0A79	-1		robrowser_only
+0x0A7B	-1		robrowser_only
+0x0A7C	-1		robrowser_only
+0x0A7E	-1		robrowser_only
+0x0A7F	-1		robrowser_only
+0x0A80	6		robrowser_only
+0x0A81	4		robrowser_only
+0x0A84	94		robrowser_only
+0x0A85	82		robrowser_only
+0x0A86	-1		robrowser_only
+0x0A87	-1		robrowser_only
+0x0A89	61		robrowser_only
+0x0A8A	6		robrowser_only
+0x0A8B	2		robrowser_only
+0x0A8C	2		robrowser_only
+0x0A8D	-1		robrowser_only
+0x0A8E	2		robrowser_only
+0x0A8F	2		robrowser_only
+0x0A90	3		robrowser_only
+0x0A91	-1		robrowser_only
+0x0A92	-1		robrowser_only
+0x0A93	3		robrowser_only
+0x0A94	2		robrowser_only
+0x0A95	4		robrowser_only
+0x0A96	61		robrowser_only
+0x0A9E	2		robrowser_only
+0x0A9F	2		robrowser_only
+0x0AA6	36		robrowser_only
+0x0AA8	5		robrowser_only
+0x0AA9	-1		robrowser_only
+0x0AAA	-1		robrowser_only
+0x0AAB	-1		robrowser_only
+0x0AAC	69		robrowser_only
+0x0AAD	51		robrowser_only
+0x0AAE	2		robrowser_only
+0x0AAF	6		robrowser_only
+0x0AB0	6		robrowser_only
+0x0AB1	14		robrowser_only
+0x0AB3	19		robrowser_only
+0x0AB8	2		robrowser_only
+0x0AB9	47		robrowser_only
+0x0ABA	2		robrowser_only
+0x0ABB	2		robrowser_only
+0x0ABC	-1		robrowser_only
+0x0ABF	-1		robrowser_only
+0x0AC3	2		robrowser_only
+0x0AC6	156		robrowser_only
+0x0AC8	2		robrowser_only
+0x0AC9	-1		robrowser_only
+0x0ACA	3		robrowser_only
+0x0ACD	23		robrowser_only
+0x0AD0	11		robrowser_only
+0x0AD1	-1		robrowser_only
+0x0AD2	30		robrowser_only
+0x0AD3	-1		robrowser_only
+0x0AD4	-1		robrowser_only
+0x0AD5	2		robrowser_only
+0x0AD6	2		robrowser_only
+0x0AD7	8		robrowser_only
+0x0AD8	8		robrowser_only
+0x0AD9	-1		robrowser_only
+0x0ADC	6		robrowser_only
+0x0AE0	30		robrowser_only
+0x0AE1	28		robrowser_only
+0x0AE9	13		robrowser_only
+0x0AEC	2		robrowser_only
+0x0AED	2		robrowser_only
+0x0AEE	2		robrowser_only
+0x0AF1	102		robrowser_only
+0x0AF2	40		robrowser_only
+0x0AF3	-1		robrowser_only
+0x0AF5	3		robrowser_only
+0x0AF9	6		robrowser_only
+0x0AFE	-1		robrowser_only
+0x0AFF	-1		robrowser_only
+0x0B00	8		robrowser_only
+0x0B01	56		robrowser_only
+0x0B02	26		robrowser_only
+0x0B03	-1		robrowser_only
+0x0B04	190		robrowser_only
+0x0B05	63		robrowser_only
+0x0B07	-1		robrowser_only
+0x0B0A	-1		robrowser_only
+0x0B0C	155		robrowser_only
+0x0B0E	-1		robrowser_only
+0x0B13	48		robrowser_only
+0x0B1F	14		robrowser_only
+0x0B23	6		robrowser_only
+0x0B25	6		robrowser_only
+0x0B2B	11		robrowser_only
+0x0B2F	73		robrowser_only
+0x0B30	-1		robrowser_only
+0x0B31	17		robrowser_only
+0x0B32	-1		robrowser_only
+0x0B33	17		robrowser_only
+0x0B34	50		robrowser_only
+0x0B3C	4		robrowser_only
+0x0B3E	-1		robrowser_only
+0x0B48	18		robrowser_only
+0x0B49	4		robrowser_only
+0x0B4A	6		robrowser_only
+0x0B4B	4		robrowser_only
+0x0B4D	-1		robrowser_only
+0x0B4F	2		robrowser_only
+0x0B50	2		robrowser_only
+0x0B51	2		robrowser_only
+0x0B52	2		robrowser_only
+0x0B53	52		robrowser_only
+0x0B54	8		robrowser_only
+0x0B55	-1		robrowser_only
+0x0B56	-1		robrowser_only
+0x0B5F	-1		robrowser_only
+0x0B60	-1		robrowser_only
+0x0B61	-1		robrowser_only
+0x0B62	-1		robrowser_only
+0x0B6A	-1		robrowser_only
+0x0B71	177		robrowser_only
+0x0B74	1026		robrowser_only
+0x0B75	1026		robrowser_only
+0x0B76	77		robrowser_only
+0x0B7E	60		robrowser_only
+0x0B7F	10		robrowser_only
+0x0B80	10		robrowser_only
+0x0B94	14		robrowser_only
+0x0B95	-1		robrowser_only
+0x0B96	26		robrowser_only
+0x0B99	10		robrowser_only
+0x0BA6	-1		robrowser_only
+0x0BA7	-1		robrowser_only
+0x0BA9	-1		robrowser_only
+0x0BAA	22		robrowser_only
+0x0BAB	22		robrowser_only
+0x0BAC	22		robrowser_only
+0x0BAD	2		robrowser_only
+0x0BB2	2		robrowser_only
+0x0BB3	-1		robrowser_only
+0x0BB4	31		robrowser_only
+0x0BB6	18		robrowser_only
+0x0BB7	-1		robrowser_only
+0x0BB8	16		robrowser_only
+0x0BB9	27		robrowser_only
+0x0BBB	-1		robrowser_only
+0x0BBC	22		robrowser_only
+0x0BBD	6		robrowser_only
+0x0BBF	12		robrowser_only
+0x0BC0	3		robrowser_only
+0x0BC1	-1		robrowser_only
+0x0BC2	5		robrowser_only
+0x0BC3	10		robrowser_only
+0x0BC4	2		robrowser_only
+0x0BC5	7		robrowser_only
+0x0BC6	9		robrowser_only
+0x0BC7	6		robrowser_only
+0x0BC8	-1		robrowser_only
+0x0BC9	10		robrowser_only
+0x0BCA	-1		robrowser_only
+0x0BCB	4		robrowser_only
+0x0BCC	-1		robrowser_only
+0x0BCD	-1		robrowser_only
+0x0BCE	8		robrowser_only
+0x0BCF	9		robrowser_only
+0x0BD0	8		robrowser_only
+0x0BD1	13		robrowser_only
+0x0BD2	8		robrowser_only
+0x0BD3	13		robrowser_only
+0x0BD4	2		robrowser_only
+0x0BD5	9		robrowser_only
+0x0BD6	8		robrowser_only
+0x0BD7	9		robrowser_only
+0x0BD8	14		robrowser_only
+0x0BD9	51		robrowser_only
+0x0BDA	-1		robrowser_only
+0x0BDB	19		robrowser_only
+0x0BDC	18		robrowser_only
+0x0BDE	-1		robrowser_only
+0x0BDF	3		robrowser_only
+0x0BE0	3		robrowser_only
+0x0BE1	3		robrowser_only
+0x0BE3	34		robrowser_only
+0x0BE4	14		robrowser_only
+0x0BE5	8		robrowser_only
+0x0BE6	8		robrowser_only
+0x0BE7	4		robrowser_only
+0x0BE8	4		robrowser_only
+0x0BEA	10		robrowser_only
+0x0BEB	7		robrowser_only
+0x0BEC	7		robrowser_only
+0x0BED	9		robrowser_only
+0x0BEE	5		robrowser_only
+0x0BEF	-1		robrowser_only
+0x0BF0	14		robrowser_only
+0x0BF1	18		robrowser_only
+0x0BF2	13		robrowser_only
+0x0BF4	-1		robrowser_only
+0x0BF6	-1		robrowser_only
+0x0BF7	-1		robrowser_only
+0x0BF8	6		robrowser_only
+0x0BF9	11		robrowser_only
+0x0BFA	9		robrowser_only
+0x0BFB	35		robrowser_only
+0x0BFC	6		robrowser_only
+0x0BFD	4		robrowser_only
+0x0BFE	-1		robrowser_only
+0x0BFF	24		robrowser_only
+0x0C00	6		robrowser_only
+0x0C01	6		robrowser_only
+0x0C02	6		robrowser_only
+0x0C03	6		robrowser_only
+0x0C04	8		robrowser_only
+0x0C05	30		robrowser_only
+0x0C06	8		robrowser_only
+0x0C07	12		robrowser_only
+0x0C08	6		robrowser_only
+0x0C09	116		robrowser_only
+0x0C0A	30		robrowser_only
+0x0C0D	167		robrowser_only
+0x0C0E	689		robrowser_only
+0x0C0F	610		robrowser_only
+0x0C10	15		robrowser_only
+0x0C11	11		robrowser_only
+0x0C12	7		robrowser_only
+0x0C13	11		robrowser_only
+0x0C14	14		robrowser_only
+0x0C15	-1		robrowser_only
+0x0C16	9		robrowser_only
+0x0C17	10		robrowser_only
+0x0C18	20		robrowser_only
+0x0C19	8		robrowser_only
+0x0C1A	20		robrowser_only
+0x0C1B	8		robrowser_only
+0x0C1C	-1		robrowser_only
+0x0C1D	-1		robrowser_only
+0x0C1E	10		robrowser_only
+0x0C1F	1000		robrowser_only
+0x0C20	-1		robrowser_only
+0x0C21	-1		robrowser_only
+0x0C23	9		robrowser_only
+0x0C24	979		robrowser_only
+0x0C25	12		robrowser_only
+0x0C26	94		robrowser_only
+0x0C27	2		robrowser_only
+0x0C28	-1		robrowser_only
+0x0C29	-1		robrowser_only
+0x0C2A	4		robrowser_only
+0x0C2B	8		robrowser_only
+0x0C2C	4		robrowser_only
+0x0C2D	3		robrowser_only
+0x0C2E	15		robrowser_only
+0x0C2F	2		robrowser_only
+0x0C30	15		robrowser_only
+0x0C31	-1		robrowser_only
+0x0C32	-1		robrowser_only
+0x0C33	8		robrowser_only
+0x0C34	3		robrowser_only
+0x0C35	6		robrowser_only
+0x0C36	12		robrowser_only
+0x0C37	-1		robrowser_only
+0x0C38	-1		robrowser_only
+0x0C39	-1		robrowser_only
+0x0C3A	-1		robrowser_only
+0x0C3B	33		robrowser_only
+0x0C3C	6		robrowser_only
+0x0C3D	6		robrowser_only
+0x0C3E	8		robrowser_only
+0x0C3F	7		robrowser_only
+0x0C40	19		robrowser_only
+0x0C41	2		robrowser_only
+0x0C42	19		robrowser_only
+0x0C43	18		robrowser_only
+0x0C44	-1		robrowser_only
+0x26AC	23		robrowser_only

@@ -1,0 +1,901 @@
+# source: rathena/npc/quests/quests_nameless.txt
+say	[????]\nAre you {*}?\nI've been waiting for you.\n^6B8E23Priest Bamph^000000 is expecting\nyour arrival at ^6B8E23Prontera\nChurch^000000. Please visit him\nas soon as you can.	[？？？？]\n你就是{*}嗎？\n我等你很久了。\n^6B8E23班夫祭司^000000正在^6B8E23普隆德拉大聖堂^000000等你。\n請盡快去找他。
+say	[Larjes]\nDamn it, I lost again!\nThis game is rigged!\nNo matter what I try,\nI can never seem to win!\nBut Comodo Hold 'Em\nis so... It's so addicting!	[拉樂希司]\n可惡，又輸了！\n這遊戲根本有詐！\n不管怎麼玩，我就是贏不了！\n可是克魔島德州撲克實在太……太讓人上癮了！
+say	[Larjes]\nArgh, I lost at this game\nso many times that I've\ncompletely lost track!\nI've got to win sometime...	[拉樂希司]\n啊啊，這遊戲我已經輸到數不清幾次了！\n總有一次會贏吧……
+say	[Larjes]\nOh! Uh... Hmm...\nHow may I help you?	[拉樂希司]\n喔！呃……嗯……\n有什麼事嗎？
+menu	^6B8E23Priest Bamph^000000 sent me.	是^6B8E23班夫祭司^000000派我來的。
+say	[Larjes]\nOh, I see. I apologize\nif my screaming and yelling\nmade you a bit uncomfortable.\nI'm just here to kill some\ntime... I now see firsthand\nthat gambling is truly evil!	[拉樂希司]\n喔，原來如此。\n剛才大吼大叫，讓你不舒服了，真抱歉。\n我只是在這裡打發時間……\n現在我總算親身體會到，賭博真的是萬惡之源！
+say	[Larjes]\nEr, would you come\nover this way? I don't\nwant anyone else to\noverhear us talking.	[拉樂希司]\n呃，可以過來這邊嗎？\n我不想讓別人聽到我們說話。
+say	[Larjes]\nWhat?! I lost again?\nHow does... How does\nthis game even work?!	[拉樂希司]\n什麼？！又輸了？\n這……這遊戲到底是怎麼玩的啊？！
+say	[Larjes]\n^666666*Sigh...*^000000\nThis isn't good at all.\nI don't know what to do...	[拉樂希司]\n^666666*唉……*^000000\n情況真的很不妙。\n我不知道該怎麼辦……
+say	[Larjes]\nGood, no one should be\nable to hear us from here.\nAfter I sent a message to\nthe place, I found some\nnew information that should\nreally help my investigation.	[拉樂希司]\n好，這裡應該沒人聽得到了。\n我傳了消息到那邊之後，得到了一些新情報，對我的調查應該很有幫助。
+say	[Larjes]\nI learned that two details\nabout the night when that\nhigh ranking man vanished.\nFirstly, he left the guards for\na bit to meet a woman. It's\nalways a woman, isn't it?	[拉樂希司]\n關於那位高官失蹤的那天晚上，我查到兩件事。\n第一，他為了和一個女人見面，暫時離開了護衛。\n每次都是女人，對吧？
+say	[Larjes]\nSecondly, after he left to\nmeet that woman, some other\npeople came in, and then they\ncarried some really large\nbaggage with them when\nthey left to the west.	[拉樂希司]\n第二，他離開去見那個女人之後，有另一批人進來，\n然後他們扛著非常大的行李往西邊離開了。
+say	[Larjes]\nThose bags were so big,\nit's suspicious. It seems\nlike some organization has\nkidnapped him, and wants to\nbring him west for some reason.	[拉樂希司]\n那些袋子大得可疑。\n看來是某個組織綁架了他，\n而且為了某種理由想把他帶往西邊。
+menu	Why to the west?	為什麼是西邊？
+say	[Larjes]\nThis is just a guess, but\nI think whoever kidnapped\nhim are from ^2F4F2FArunafeltz^000000.\nI'm prohibited from entering\nArunafeltz so I wasn't able\nto investigate any further.	[拉樂希司]\n這只是我的猜測，\n我認為綁走他的人來自^2F4F2F阿盧納貝茲^000000。\n我被禁止進入阿盧納貝茲，\n所以沒辦法再繼續調查下去。
+say	[Larjes]\nI gambled away\nthis much money?\nHow am I gonna pay\noff all of this debt?!	[拉樂希司]\n我竟然賭輸了這麼多錢？\n這些債要怎麼還啊？！
+say	[Waiter]\nWelcome to\nRachel's Palate, one\nof Rachel's finest and\nmost exquisite restraunts.	[服務生]\n歡迎光臨拉赫最高級、最講究的餐廳之一「拉赫美食館」。
+say	[Waiter]\nWhat would you like\nto order? Or... If I'm\nnot mistaken, you're\nhere for something else?	[服務生]\n請問要點什麼呢？\n還是說……如果我沒看錯，\n您是為了別的事情來的？
+menu	I'd like to order.	我想點餐。
+menu	Yes, I've come for another reason.	是的，我是為了別的事來的。
+say	[Waiter]\nSure, no problem.\nDid you come alone?	[服務生]\n好的，沒問題。\n請問您是一位嗎？
+say	[Waiter]\nRight this way.	[服務生]\n這邊請。
+say	[Waiter]\nHm, okay. Well, whatever\nit is, I hope you enjoy your\nstay at Rachel's Palate.	[服務生]\n嗯，好的。\n不管是什麼事，都希望您在拉赫美食館待得愉快。
+say	[Waiter]\nThe food in this\nrestaurant is the\nbest in Rachel--no,\nit is the best in all\nof Arunafeltz!	[服務生]\n本餐廳的料理是拉赫最棒的……\n不，是全阿盧納貝茲最棒的！
+say	[Normal-Looking Man]\nMmm-Mmm!\nI love the food in\nthis restaurant!\nThey don't serve\nanything this this\ngood anywhere else!	[看似正常的男子]\n嗯～好吃！\n我最愛這家餐廳的菜了！\n別的地方都吃不到這麼好吃的東西！
+say	[Common-Looking Man]\nThe food here isn't bad,\nbut my favorite restaurants\nare over in Hugel. The food\nover there is definitely best.	[相貌平凡的男子]\n這裡的菜是不差啦，\n不過我最喜歡的餐廳在毀葛。\n那邊的料理絕對是最棒的。
+say	[Suspicious-Looking Man]\nEach dish has its own\nunique taste that you must\nlearn to relish. Of course,\nunhealthy junk food is the\nexception to this rule.	[看似可疑的男子]\n每道菜都有獨特的風味，必須學會細細品嚐。\n當然，不健康的垃圾食物例外。
+say	[Waiter]\nWhat would you like to order?\nOur special today is Fried\nVeins Stripe Stickleback\nsince we received some\nhigh quality fish from Veins\njust this morning.	[服務生]\n請問要點什麼呢？\n今天的特餐是炸菲音斯條紋刺魚，\n因為今天早上剛從菲音斯進了一批高品質的魚。
+menu	...Yes, that sounds good.	……好，聽起來不錯。
+say	[Waiter]\nExcellent choice.\nJust to let you know,\nthat dish is ^9932CD3,000 zeny^000000.\nI'll be right back.	[服務生]\n很好的選擇。\n先跟您說一聲，這道菜是^9932CD3,000 Zeny^000000。\n馬上為您送來。
+say	^3355FFThe waiter took your\norder, and left to go to\nthe kitchen. You decide to\neavesdrop on the people\ntalking at the next table\nwhile you're waiting.^000000	^3355FF服務生記下你的點餐後，往廚房走去。\n等待的時候，你決定偷聽隔壁桌的人在聊什麼。^000000
+say	[Husky Male Voice]\n...............................\nI really saw it, the greatest\nfish in the world! Last time\nI went to Veins, I glimpsed\nthe Veins Golden Stripe\nStickleback! It's true!	[沙啞的男聲]\n…………………………\n我真的看到了，世界上最棒的魚！\n上次我去菲音斯的時候，瞄到了菲音斯金條紋刺魚！\n是真的！
+say	[Gloomy Male Voice]\nSo were you able to taste\nthat Veins Golden Stripe\nStickleback juice?	[陰沉的男聲]\n那你有喝到那個菲音斯金條紋刺魚的魚汁嗎？
+say	[Average Male Voice]\nAw man, if I did, that\nwould've been a once\nin a lifetime experience!\nVeins Golden Stripe\nSticklebacks are only\ncaught once a decade!	[普通的男聲]\n哇，如果有的話，那可是一輩子只有一次的經驗耶！\n菲音斯金條紋刺魚十年才捕得到一次！
+say	[Husky Male Voice]\nOh yeah, that juice is\nincredible. My voice even\nchanged after I drank it!\nIt was just... So profound.	[沙啞的男聲]\n喔對啊，那魚汁真是不可思議。\n我喝完之後連聲音都變了！\n那滋味……實在太深奧了。
+say	[Average Male Voice]\nOh! So that's why\nyou sound different.	[普通的男聲]\n喔！難怪你的聲音聽起來不一樣。
+say	[Gloomy Male Voice]\nHow did you get to drink\nsuch rare juice? I mean,\nthere must be tons of people\nin line with reservations,\njust waiting to drink it!	[陰沉的男聲]\n你是怎麼喝到那麼稀有的魚汁的？\n應該有一大堆人預約排隊等著喝吧！
+say	[Husky Male Voice]\nI got damn lucky: I went\nto this tavern in Veins, and\noverheard that ^DB7093a group of\nsmugglers were arrested\nby the guards at the\nsoutheast beach^000000.	[沙啞的男聲]\n我運氣超好的：\n我去菲音斯的一間酒館，\n無意間聽到^DB7093有一群走私販在東南方的海邊被衛兵逮捕了^000000。
+say	[Husky Male Voice]\nThen I started thinking:\nmaybe the smugglers were\nfishing. So I checked the\nbeach to see if I could\nfind their fishing boat.	[沙啞的男聲]\n然後我就想：\n說不定那些走私販在捕魚。\n所以我去海邊看看能不能找到他們的漁船。
+say	[Average Male Voice]\nMan, you must be obsessed\nwith food. I mean, how else\nwould you figure out that the\nsmugglers were illegally\nfishing so quickly?	[普通的男聲]\n老兄，你一定是個吃貨。\n不然怎麼能那麼快就想到走私販在非法捕魚？
+say	[Husky Male Voice]\nHa, I guess you're right!\nAnyway, there was only one\nfishing boat, and the guards\nwere inspecting it. I was about\nto turn back in disappointment\nbut then... I saw a fisherman!	[沙啞的男聲]\n哈，你說得沒錯！\n總之，那裡只有一艘漁船，衛兵正在檢查。\n我本來失望地準備回去，結果……我看到了一個漁夫！
+say	[Husky Male Voice]\nOut of the corner of my eye,\nI saw him bringing in his\ncatch for the day, Veins\nGolden Strip Stickleback!\nI bought all of his fish\nright then and there.	[沙啞的男聲]\n我用眼角餘光看到他正把今天的漁獲搬上岸，\n就是菲音斯金條紋刺魚！\n我當場就把他的魚全買下來了。
+say	[Gloomy Male Voice]\nBoy, were you lucky.\nAnd you never hesitate\nto splurge when it comes\nto food, do you? Heh heh~	[陰沉的男聲]\n你運氣真好。\n而且只要跟吃有關，你花錢從來不手軟，對吧？嘿嘿～
+say	[Husky Male Voice]\nOh, that wasn't even a\nsplurge. I'm sure you guys\nwould do the same thing\nif you were in my situation.\nI'm just grateful that I was\nable to taste such rare fish.	[沙啞的男聲]\n喔，那根本不算揮霍。\n換作是你們，一定也會這麼做。\n能吃到那麼稀有的魚，我只覺得很感恩。
+say	^3355FF...............................\nThen, the men started\nto compliment each other.^000000	^3355FF…………………………\n接著，那些男人開始互相吹捧起來。^000000
+say	[Waiter]\nAh, here's your Fried\nVeins Stripe Stickleback.\nPlease enjoy your meal.	[服務生]\n啊，這是您的炸菲音斯條紋刺魚。\n請慢用。
+say	[{*}]\n^ff0000Veins^000000, huh? I might want\nto check that place one\nof these days to see if\nI can find more of this fish.	[{*}]\n^ff0000菲音斯^000000嗎？\n改天也許該去那裡看看，能不能找到更多這種魚。
+say	[{*}]\nWhoa, this fish tastes...\nI've never tasted anything\nlike it! It's almost like\na dessert. God, it's good!	[{*}]\n哇，這魚的味道……\n我從來沒吃過這種味道！\n簡直就像甜點一樣。天啊，太好吃了！
+say	[Al Hamad]\nArgh! Why must this\nhappen to me, especially\njust when I'm about to\nretire! A-ah! My ulcer...\nJust all of a sudden, it--!	[阿爾哈瑪德]\n啊啊！為什麼偏偏是我遇到這種事，\n而且還是在我快退休的時候！\n啊……我的胃潰瘍……\n突然就……！
+say	[Al Hamad]\nMan, this is probably\nthe biggest hassle of my\ncareer. Why does this have\nto happen now? Retirement\nis so close, yet so far.	[阿爾哈瑪德]\n唉，這大概是我職業生涯中最麻煩的事了。\n為什麼偏偏是現在？\n退休明明近在眼前，卻又那麼遙遠。
+menu	Are you in trouble?	你遇到麻煩了嗎？
+say	[Al Hamad]\nHuh? You don't look like\nyou're from around here.\nListen, I appreciate your\nconcern, but I'm really not\ncomfortable talking to complete\nstrangers about my problems.	[阿爾哈瑪德]\n嗯？你看起來不像本地人。\n聽著，謝謝你的關心，\n但我實在不習慣跟完全不認識的人談我的問題。
+say	[Al Hamad]\nUnless you've got special\nbusiness here, you're not\nallowed to enter this place.\nWe're here to keep the public\npeace, and letting anyone\nin here will cause trouble.	[阿爾哈瑪德]\n除非你有特別的公務，否則不能進入這裡。\n我們在這裡維持治安，隨便讓人進來會惹麻煩的。
+say	[Al Hamad]\nI thought I told you\nthat you weren't allowed\nto come in here. Why do\nyou keep coming back?	[阿爾哈瑪德]\n我不是說過你不能進來這裡嗎？\n為什麼還一直跑來？
+menu	I'm sorry.	對不起。
+menu	I want to know about the smugglers.	我想知道走私販的事。
+say	[Al Hamad]\nIt's fine. Just leave,\nand don't come back\nunless you've got a\nreally good reason.	[阿爾哈瑪德]\n沒關係。\n離開吧，除非有很好的理由，不然別再來了。
+say	[Al Hamad]\nHey, how'd you find out\nabout the smugglers? Did\nword spread around town?\nWell, I'm sorry, but I can't\ndisclose any details about\nan ongoing investigation.	[阿爾哈瑪德]\n喂，你怎麼會知道走私販的事？\n消息在城裡傳開了嗎？\n抱歉，調查還在進行中，我不能透露任何細節。
+say	[Al Hamad]\n^9370DBIf you insist on learning\nmore, then you'd need to\nbring me a written order\nfrom a higher ranking officer.^000000\nOh, and you're prohibited\nasking anyone else, so behave.	[阿爾哈瑪德]\n^9370DB如果你堅持要知道更多，就得帶一份上級長官的書面命令來。^000000\n喔，還有，你不准去問其他人，給我安分點。
+say	[Al Hamad]\nI don't blame you for\nbeing curious, but getting\ninvolved when you're not\nsupposed to will just cause\ntrouble. Be careful, got it?	[阿爾哈瑪德]\n你會好奇我不怪你，\n但不該插手的事硬要插手，只會惹麻煩。\n小心點，懂嗎？
+say	[Al Hamad]\nHuh, that's weird. You're not\neven a citizen of Arunafeltz,\nbut somehow you know such\na high ranking priest. Alright,\nI guess I can tell you more\nabout our investigation.	[阿爾哈瑪德]\n咦，真奇怪。\n你明明不是阿盧納貝茲的國民，\n卻認識這麼高位的神官。\n好吧，我想可以再多告訴你一些調查的事。
+say	[Al Hamad]\nI should let you know that\nwhat I tell you might not be\nworth all that trouble. This\ninformation probably isn't\nas valuable as you think.	[阿爾哈瑪德]\n我得先跟你說，我告訴你的事可能不值得你這麼大費周章。\n這些情報大概沒有你想的那麼有價值。
+say	[Al Hamad]\nThe smugglers we caught are\nthe worst kind of scoundrels:\nthey deal in human trafficking, but we caught them this time when they\nwere crossing the ocean. Their background info is pretty typical.	[阿爾哈瑪德]\n我們抓到的走私販是最惡劣的那種壞蛋：\n他們做的是人口販賣，這次是在他們渡海的時候被我們逮到的。\n他們的背景資料倒是很普通。
+say	[Al Hamad]\nLet's see... They kidnapped\nsome man from Comodo.\nThat's a place in the southwest\npart of Rune-Midgarts. Anyway,\nthe smugglers thought he'd be\nwealthy, so they set a trap.	[阿爾哈瑪德]\n我看看……他們從克魔島綁架了一個男人。\n克魔島在盧恩-米德加茲王國的西南部。\n總之，走私販以為他很有錢，所以設下了陷阱。
+say	[Al Hamad]\nThey lured him away from his\nguards by sending a woman,\nbut when they captured him,\nthey found that he was not only\nrich, he was also a high ranked\nofficial of Rune-Midgarts.	[阿爾哈瑪德]\n他們派一個女人把他從護衛身邊引開，\n但抓到他之後才發現，他不只有錢，\n還是盧恩-米德加茲王國的高官。
+say	[Al Hamad]\nThat's when they got sloppy:\nthey were so scared that the\nkingdom's troops might pursue\nthem that they crossed the\nocean that we patrol. That's\nwhere we caught them.	[阿爾哈瑪德]\n從那時起他們就亂了陣腳：\n他們怕王國的軍隊追上來，\n怕到直接橫越我們巡邏的海域。\n我們就是在那裡抓到他們的。
+say	[Al Hamad]\nWhat I don't understand is\nwhy they were so scared.\nI mean, they mainly deal\nin human trafficking so...\nKidnapping an official isn't\nthat big a difference, is it?	[阿爾哈瑪德]\n我不懂的是，他們為什麼那麼害怕。\n我是說，他們本來就是做人口販賣的……\n綁架一個官員也沒差多少，不是嗎？
+say	[Al Hamad]\nWe contacted the temple,\nand reported the smugglers,\nour investigation, and the\nhigh ranking man from the\nRune-Midgarts kingdom.	[阿爾哈瑪德]\n我們聯絡了神殿，\n報告了走私販、我們的調查，\n還有那位盧恩-米德加茲王國高官的事。
+say	[Al Hamad]\nThen, some people from\nthe temple interrupted our\ninvestigation, took away the\nsmugglers before we finished\nour interrogations, and we\nhaven't seen them since.	[阿爾哈瑪德]\n結果神殿派了一些人來干涉我們的調查，\n在我們審問完之前就把走私販帶走了，\n從此再也沒見過他們。
+say	[Al Hamad]\nI asked an acquaintance that\nworks at the temple, but he\ndoesn't know what's going\non either. The ^32CD32Rune-Midgarts\nofficial^000000 has gone missing too.\nIt's all very frustrating.	[阿爾哈瑪德]\n我問過一個在神殿工作的熟人，\n但他也不知道到底怎麼回事。\n那位^32CD32盧恩-米德加茲的官員^000000也失蹤了。\n真是讓人很火大。
+say	[Al Hamad]\nThat happens to be all\nI know. Does this mean\nwe have to capture the\nsmugglers again? I don't\nknow what's going on...	[阿爾哈瑪德]\n我知道的就只有這些。\n這是說我們得再去把走私販抓回來嗎？\n我完全搞不懂現在是什麼狀況……
+say	[Al Hamad]\nEven if I could make headway\ninto the investigation, I've\nbeen ordered to stop by upper\nmanagement. It looks like\nthis case is more trouble\nthan it's worth to them?	[阿爾哈瑪德]\n就算我能讓調查有所進展，\n上頭也已經命令我停手了。\n看來對他們來說，這案子麻煩到不值得處理？
+say	[Al Hamad]\nI don't want to be involved\nin this anymore. I should be\nretired already! If you want to\nlearn more, your only choice\nwould be to find out on your\nown. Fat chance, right?	[阿爾哈瑪德]\n我不想再跟這件事扯上關係了。\n我早就該退休了！\n如果你想知道更多，只能自己去查。\n不太可能查得到啦，對吧？
+say	[Al Hamad]\nI've suffered enough\nalready! Why can't this\ncase just be done?!	[阿爾哈瑪德]\n我受夠了！\n這案子為什麼就不能趕快結束啊？！
+say	[Himus]\nHuh. The magistrate\nstill seems pretty upset\nover the case that happened\nat least a few months ago...	[希姆斯]\n唉，好幾個月前發生的那件案子，\n地方長官到現在好像還是很不高興……
+say	[Himus]\nHm? Oh, the magistrate\ngave you the brush-off?\nWell, he hasn't really been\nhimself ever since we arrested\nthose ^32CD32smugglers coming from\nthe south^000000 a few months ago.	[希姆斯]\n嗯？喔，地方長官把你打發走了？\n自從幾個月前我們逮捕了那些^32CD32從南方來的走私販^000000，\n他就一直不太對勁。
+say	[Himus]\nOnce we reported the arrest\nto the temple, the pope's\nsoldiers came and took the\nsmugglers away. We have no\nclue what happened to them\nor where they even are now.	[希姆斯]\n我們向神殿報告逮捕的事之後，\n教皇的士兵就來把走私販帶走了。\n我們完全不知道他們後來怎麼了，甚至連他們現在在哪裡都不知道。
+say	[Himus]\nIt might not seem like\na big deal to you, but\nthe magistrate is pretty\nmeticulous, and he hates\nit when people interfere\nwith his job, you know?	[希姆斯]\n對你來說可能不是什麼大事，\n但地方長官做事很一絲不苟，\n最討厭別人干涉他的工作，你懂吧？
+menu	Who are the smugglers?	走私販是什麼人？
+say	[Himus]\nWell, I don't really know.\nMaybe the magistrate would\nknow if he was able to finish\ninterrogating the smugglers.\nI'm not sure if he did since the smugglers were taken away.	[希姆斯]\n這個嘛，我也不太清楚。\n如果地方長官有審問完那些走私販，他也許會知道。\n不過走私販被帶走了，我也不確定他到底審完了沒有。
+say	[Himus]\nThe magistrate is about\nto retire, so I hope he can\nfinally quit work and just\nforget about this whole\nbusiness. He does nothing\nbut stress out about it!	[希姆斯]\n地方長官就快退休了，\n真希望他能早點卸下工作，把這整件事忘掉。\n他整天就只為這件事煩惱！
+say	[Himus]\nNice day, isn't it?	[希姆斯]\n今天天氣真好，對吧？
+say	[Drunkard]\nMan, I feel great! Hah hah!\nHey, gimme one more drink!	[酒鬼]\n哇，爽啊！哈哈！\n喂，再給我來一杯！
+say	[Drunkard]\nSo--*Hic* What I was...\nOog, dizzy... I say sayin',\nthat guy that ^32CD32snuck out to\nsea on a boat^000000? You know\n*Hic* why he came back\nso early? You won't believe it!	[酒鬼]\n所以——*嗝* 我剛剛說到……\n嗚，好暈……我是說啊，\n那個^32CD32偷偷開船出海的傢伙^000000？\n你知道*嗝*他為什麼那麼早就回來嗎？\n你一定不會相信！
+say	[Drunkard]\nHah hah! He--*Hic*\nHe thought he saw a ^DBDB70ghost^000000!\nBwah hah hah! Oooog... Hey...	[酒鬼]\n哈哈！他——*嗝*\n他以為自己看到^DBDB70鬼^000000了！\n噗哈哈哈！嗚嗚……喂……
+say	[{*}]\nThat's right!\nMaybe I should check\non ^32CD32Kurdi's father since\nhe's a fisherman^000000	[{*}]\n沒錯！\n也許我該去找^32CD32庫爾迪的爸爸問問，他是個漁夫^000000。
+say	[Drunkard]\nZzzz...\nUmm... Zzz...	[酒鬼]\nZzzz……\n嗯……Zzz……
+say	[Drunkard]\nWhy?! Why can't I take\nmy boat out to sea? I hafta\ncatch fish to make a living!\nWhat, they expect me to starve\nto death or something?! Huh?!	[酒鬼]\n為什麼？！為什麼我不能開船出海？\n我得靠捕魚過活啊！\n怎樣，是要我餓死嗎？！啊？！
+say	[Drunkard]\nHohohoho~\nOh~ Hohohoho~	[酒鬼]\n呵呵呵呵～\n喔～呵呵呵呵～
+say	[{*}]\nShe's kind of strange...	[{*}]\n她有點奇怪……
+say	^3355FFThis boat seems to \nbe in decent condition.\nWho could its owner be?^000000	^3355FF這艘船的狀況看起來還不錯。\n船主會是誰呢？^000000
+say	^3355FFThis must be the boat that\nKaryn was talking about.\nIt seems to be in pretty\ngood shape. Now, the\nmonastery should be\nsouthwest from here...^000000	^3355FF這一定就是卡琳說的那艘船。\n狀況看起來相當好。\n那麼，修道院應該在這裡的西南方……^000000
+say	[Larjes]\nLong time no see,\n{*}.	[拉樂希司]\n好久不見了，{*}。
+say	[{*}]\nLarjes!	[{*}]\n拉樂希司！
+say	[Larjes]\nI had a tough time following\nyou, you know? I actually\nalmost lost you once. You\nmust be wondering why\nI'm here. If you'll listen,\nI'll explain everything.	[拉樂希司]\n要跟上你可真不容易，你知道嗎？\n其實有一次我差點跟丟了。\n你一定很好奇我為什麼在這裡。\n如果你願意聽，我就把一切都告訴你。
+say	[Larjes]\nAccording to our investigation, Arunafeltz is definitely involved\nin this case. We've been watching you since you're somehow related\nto that high ranked official from Arunafeltz. I apologize for that.	[拉樂希司]\n根據我們的調查，阿盧納貝茲肯定跟這件案子有關。\n因為你跟阿盧納貝茲的那位高官有些關係，所以我們一直在監視你。\n這點我向你道歉。
+say	[Larjes]\nThis is an international\nincident, so to prevent any\nintel leaks to Arunafeltz,\nwe've had to be much stricter\nwith securing and protecting\nall information for this case.	[拉樂希司]\n這是國際事件，\n為了防止情報洩漏到阿盧納貝茲，\n這件案子的所有情報我們都必須更嚴格地保密與保護。
+say	[Larjes]\nAnyway, I've decided to\nreveal myself to you since\nI'm the only one that can help\nyou right now. You're thinking\nof using that boat, aren't you?	[拉樂希司]\n總之，因為現在只有我能幫你，\n所以我決定在你面前現身。\n你正打算用那艘船，對吧？
+say	[Larjes]\nIf you don't have the skills,\nknowledge, and preparation\nto sail those waters ahead,\nyou'll probably wreck the\nboat. You'll make it if you're lucky but... That's a lot of luck.	[拉樂希司]\n如果沒有在前方那片海域航行的技術、知識和準備，\n船大概會翻掉。\n運氣好的話是到得了啦……但那需要很大的運氣。
+say	[Larjes]\nI'll help you sail this\nboat to get where you're\ngoing. But if you fail, there's\na chance you might have to\nsail this boat on your own if I'm not here. So, you ready to go?	[拉樂希司]\n我會幫你開這艘船到你要去的地方。\n不過如果你失敗了，我可能不在這裡，\n到時候你就得自己開船了。\n那麼，準備好出發了嗎？
+menu	Yes, I'm ready.	是的，我準備好了。
+menu	Give me more time.	再給我一點時間。
+say	[Larjes]\nAlright, let's go.\nHold on to something:\nthis will probably be\na pretty rocky ride...	[拉樂希司]\n好，出發吧。\n抓緊了：\n這趟大概會很顛簸……
+say	[Larjes]\nAlright. Just let me know\nwhenever you're ready.	[拉樂希司]\n好。\n準備好了隨時跟我說。
+say	^3355FFThis is the boat that\ncan take you to the\nmonastery.^000000	^3355FF這艘船可以載你到修道院。^000000
+menu	Go to Monastery	前往修道院
+say	^3355FFYou set sail for\nthe monastery...^000000	^3355FF你啟航前往修道院……^000000
+say	^3355FFYou decide to\nstay ashore.^000000	^3355FF你決定留在岸上。^000000
+say	[Larjes]\nAre you ready to go\naboard? I'll help you\nsail to that monastery,\nbut if you fail while you're\nthere, I might not be here\nwhen you come back.	[拉樂希司]\n準備好上船了嗎？\n我會幫你開到那座修道院，\n不過如果你在那裡失敗了，\n你回來的時候我可能已經不在了。
+say	^3355FFThe village is totally\nsilent, as if all life had\nabandoned it. You look\naround and see that something\nwas here a few hours ago, but\nit's somewhere else now.^000000	^3355FF村子裡一片死寂，彷彿所有生命都拋棄了這裡。\n你環顧四周，發現幾個小時前有什麼東西在這裡，\n但現在已經到別的地方去了。^000000
+say	^3355FFWhatever it was,\nit definitely wasn't\nhuman. What kind of\ncreature could it be?^000000	^3355FF不管那是什麼，絕對不是人類。\n那會是什麼樣的生物呢？^000000
+say	^3355FFThere are traces of\nhumans around here,\nalong with some kind\nof creature that you\ncan't clearly identify.^000000	^3355FF這附近有人類的痕跡，\n還有某種你無法清楚辨認的生物留下的痕跡。^000000
+say	^3355FFA strange scent strikes\nyou as you enter this field of\ngrass. A few ^32CD32animal corpses^3355FF\nare strewn around the ground.^000000	^3355FF一走進這片草地，就聞到一股奇怪的氣味。\n地上散落著幾具^32CD32動物屍體^3355FF。^000000
+say	^3355FFThere is a dead crow on the ground.	^3355FF地上有一隻死掉的烏鴉。
+say	^3355FFThe sight of this ^32CD32dead\ncrow^3355FF makes you feel\nuneasy for some reason.^000000	^3355FF不知為何，看到這隻^32CD32死烏鴉^3355FF讓你感到不安。^000000
+say	^3355FFYou decide not to touch\nthe animal's carcass.^000000	^3355FF你決定不去碰那具動物屍體。^000000
+say	^3355FFYou notice some grass sap\non the crow's beak, so it\nmust have been nibbling on\nsome grass. Some feathers\nare missing, revealing\nscaly, snake-like skin.^000000	^3355FF你注意到烏鴉的嘴上沾著草汁，\n牠一定啃過一些草。\n有些羽毛掉了，露出像蛇一樣長著鱗片的皮膚。^000000
+say	[{*}]\nWait...\nDid this grass...?	[{*}]\n等等……\n難道這種草……？
+say	^3355FFThis grass must be the\nmain ingredient of the\npoison used to kill the\nGeoborg family princes.^000000	^3355FF這種草一定就是毒死凱渥寶樂格家王子們的毒藥主要成分。^000000
+say	[{*}]\nLooks like I just hit\nthe jackpot. Huh?\nSomeone behi--	[{*}]\n看來我挖到寶了。\n咦？\n後面有人——
+say	^3355FFA sharp, throbbing pain\nassails the back of your\nhead as you fall into\nunconsciousness...^000000	^3355FF後腦勺傳來一陣劇烈的抽痛，\n你失去了意識……^000000
+say	^3355FFThe pressure on your\nstomach and the blood\nrushing to your head tells\nyou someone is carrying you\nover his shoulder. He stops,\nand you hear a faint voice.^000000	^3355FF肚子被壓著，血液往頭上衝，\n你知道自己正被某人扛在肩上。\n他停下腳步，你聽到一個微弱的聲音。^000000
+say	^3355FFThe faint voice steadily\ngrows stronger and more\ndistinct--someone's calling\nyour name. You feel cold water\ntrickle through your lips, and\nthen you regain your senses.^000000	^3355FF那個微弱的聲音越來越大、越來越清楚——\n有人在叫你的名字。\n你感覺到冰冷的水流過嘴唇，接著恢復了意識。^000000
+say	That was too close...\nFor a second there,\nI thought I lost you.	好險……\n有那麼一瞬間，\n我還以為你沒救了。
+say	[{*}]\nLarjes...? What...\nWhat happened?\nUgh, my head...	[{*}]\n拉樂希司……？\n發……發生什麼事了？\n唔，我的頭……
+say	[Larjes]\nTry not to move for a while.\nI had a bad feeling waiting\nfor you on the boat. Lucky\nthing. When I found you,\nthese strange creatures\nwere savagely attacking you!	[拉樂希司]\n先別亂動。\n我在船上等你的時候有種不好的預感。\n還好我來了。\n我找到你的時候，有一群奇怪的生物正在兇狠地攻擊你！
+say	[{*}]\nYou saved me?\nThank you. Do you\nhappen to know what\nthose creatures were?	[{*}]\n是你救了我？\n謝謝。\n你知道那些生物是什麼嗎？
+say	[Larjes]\nNo clue. They looked\nlike humans, but... They\ndefinitely weren't. Once\nI killed them, they all\nturned into sand.	[拉樂希司]\n完全不知道。\n牠們看起來像人類，但是……絕對不是。\n我把牠們殺掉之後，牠們全都變成了沙子。
+say	[Larjes]\n?!?!?!!!!!	[拉樂希司]\n？！？！？！！！！
+say	[{*}]\n!!!!?!?!!!!!!\nIsn't... Isn't that...?	[{*}]\n！！！！？！？！！！！！\n那……那不是……？
+say	[Larjes]\nIt seems it's just like the\ncreatures that kidnapped\nyou, but... I wonder why\nhe's not attacking us.	[拉樂希司]\n看起來跟綁走你的那些生物一樣，\n可是……不知道他為什麼沒有攻擊我們。
+say	[{*}]\nI guess you'll have to go\nright up to him and ask.	[{*}]\n看來只能直接走過去問他了。
+say	[Larjes]\nBe careful. That guy\nlooks pretty dangerous.	[拉樂希司]\n小心點。\n那傢伙看起來很危險。
+say	[???????]\nGrrr~!!!	[???????]\n吼～！！！
+say	^3355FFThe door won't budge:\nyou can't go through.^000000	^3355FF門紋風不動：\n你無法通過。^000000
+say	[{*}]\nWhat the hell...!?	[{*}]\n這到底是……！？
+say	[Larjes]\nSo... This is the\nisland's true nature.	[拉樂希司]\n原來……\n這就是這座島的真面目。
+say	[Larjes]\nSomeone like me won't\nsurvive long in a place\nlike this. I'm going to wait\nfor you in the boat. Learn\nwhat you need to learn, and then come back safe, {*}.	[拉樂希司]\n像我這種人在這種地方活不久的。\n我會在船上等你。\n查清楚你該查的事，然後平安回來，{*}。
+say	[Larjes]\nI don't like this place.\nYou'd be better be careful\naround here with those weird\ncreatures running around.	[拉樂希司]\n我不喜歡這個地方。\n那些怪東西到處亂跑，你在這附近最好小心點。
+say	[Larjes]\nGood, you're back\nI know that there's still\nthings on this island that\nyou want to investigate,\nbut did you want to leave\nthis place for a while?	[拉樂希司]\n很好，你回來了。\n我知道這座島上還有你想調查的事，\n不過你要不要先暫時離開這裡？
+say	[Larjes]\nAlight, let's go.	[拉樂希司]\n好，走吧。
+say	[Larjes]\nAlright, but becareful.\nThose creatures almost\ngot you once, you know.	[拉樂希司]\n好，不過要小心。\n那些生物差點就把你解決了，你知道吧。
+say	[Larjes]\nDid you still want to\ninvestigate the island?	[拉樂希司]\n你還想繼續調查這座島嗎？
+say	[Larjes]\nAlright, let's go.	[拉樂希司]\n好，走吧。
+say	[Larjes]\nAlright, but be careful.\nThose creatures almost\ngot you once, you know.	[拉樂希司]\n好，不過要小心。\n那些生物差點就把你解決了，你知道吧。
+say	[Larjes]\nGood, you're back.\nI know that there's still\nthings on this island that\nyou want to investigate,\nbut did you want to leave\nthis place for a while?	[拉樂希司]\n很好，你回來了。\n我知道這座島上還有你想調查的事，\n不過你要不要先暫時離開這裡？
+say	[Larjes]\nI don't believe it...\nThat guy was Tristam III?!\nThis explains a lot, I suppose.\nI'll report this along with the\nvoucher. So Arunafeltz was\nbehind that poison grass too...	[拉樂希司]\n真不敢相信……\n那傢伙就是特力斯坦3世？！\n這樣很多事就說得通了。\n我會連同證明文件一起報告上去。\n所以那種毒草背後也是阿盧納貝茲……
+say	[Larjes]\nI'm shocked over this\nwhole debacle. I'm sure\nthe Rune-Midgarts royal family\nwill be in an uproar over this.\nTo think that we're involved\nin something this huge...	[拉樂希司]\n這整件事真讓我震驚。\n盧恩-米德加茲王室一定會為此大亂。\n沒想到我們竟然捲進了這麼大的事件……
+say	[Larjes]\nAnyway, we better get\ngoing... This is huge!	[拉樂希司]\n總之，我們最好快點走……\n這可是大事！
+say	^3355FFIt's just a bunch\nof old, moldy books.^000000	^3355FF只是一堆發霉的舊書。^000000
+say	^3355FFThere's a book stained\nwith blood amongst all\nthese old, moldy books.^000000	^3355FF在這些發霉的舊書中，有一本沾著血跡的書。^000000
+say	^3355FFThat book was probably\nworthless to you anyway.^000000	^3355FF那本書對你來說大概沒什麼價值。^000000
+say	^3355FFThere are old books\nscattered all over here.^000000	^3355FF這裡到處散落著舊書。^000000
+say	^3355FFYou find a man lying on\nthe floor, wearing torn\nyet luxurious clothing.\nHe doesn't seem to be\nbreathing at all...^000000.	^3355FF你發現一個男人倒在地上，身上穿著破爛卻華麗的衣服。\n他看起來完全沒有呼吸……^000000。
+say	^3355FFHe's dead.^000000	^3355FF他死了。^000000
+say	^3355FFYou bring your ears more\nclosely to his mouth: it\nseems that he really is\nstill barely alive.^000000	^3355FF你把耳朵湊近他的嘴邊：\n他似乎真的還有一口氣。^000000
+menu	Touch Him	觸碰他
+menu	Ignore Him	不理他
+say	[{*}]\nThis man...\nHe's so familiar\nfor some reason.	[{*}]\n這個人……\n不知道為什麼，覺得好眼熟。
+say	^3355FFAs you touch him, the\nman suddenly jumps\nup with a crazed yowl.^000000	^3355FF你一碰到他，那男人突然發出瘋狂的嚎叫跳了起來。^000000
+say	^3355FFYou don't feel\ncomfortable enough\nto touch this man.^000000	^3355FF你不太敢去碰這個男人。^000000
+say	^3355FFHe's dead... Now...^000000	^3355FF他死了……這次是真的……^000000
+say	^3355FFYou have no idea why\nthis dead man is moving\naround, so you decided to\nexamine him. In his jacket,\nyou find a shining medal...^000000	^3355FF你不知道這個死人為什麼會到處走動，於是決定檢查他的身體。\n你在他的外套裡發現了一枚閃閃發亮的勳章……^000000
+say	[{*}]\nThis medal...\nThis means that\nthis man is...!	[{*}]\n這枚勳章……\n這代表這個男人是……！
+say	[{*}]\nThere is a low wall here against the other wall, if I climb it I could reach the resting place of Tristan III...	[{*}]\n這面牆邊有一道矮牆，爬上去的話，應該就能到達特力斯坦3世的安息之處……
+menu	Stay here	留在這裡
+menu	Climb the wall	爬上牆
+say	[Patch]\nInput.	[帕奇]\n請輸入。
+menu	Now	現在
+menu	How much?	多少？
+menu	P- How much?	P- 多少？
+menu	Others	其他
+say	[High Priestess Niren]\nSo you wanted to talk to me?\nI'm pretty tired right now, but\nI can spare a moment or two.\nWhat would you like to ask?	[尼樂研大神官]\n你想跟我談談？\n我現在很累，不過還能撥出一點時間。\n你想問什麼？
+menu	Ask About Veins Smugglers	詢問菲音斯走私販的事
+menu	Ask About Zhed	詢問傑德的事
+say	[Niren]\nVeins smugglers...\nWould you explain\nexactly what you mean\nby Veins smugglers?	[尼樂研]\n菲音斯走私販……\n可以說清楚一點，你說的菲音斯走私販是指什麼嗎？
+say	[Niren]\nOh, them. Yes, I know\na little bit about them.\nI'm afraid that I can't really\ndisclose certain information\nabout them since they're\na classified case...	[尼樂研]\n喔，他們啊。\n是的，我知道一點他們的事。\n不過那是機密案件，恐怕有些情報我不能透露……
+say	[Niren]\nI'm afraid that I cannot give you information about them easily\nas they mean a lot to us.	[尼樂研]\n他們對我們來說非常重要，\n恐怕我不能輕易把他們的情報告訴你。
+say	[{*}]\nActually, I was curious\nabout who they kidnapped.	[{*}]\n其實，我是好奇他們綁架的是什麼人。
+say	[Niren]\nOh, well, I suppose\nI can tell you more\nabout their captive.\nBut first, I'd like to\nask you for a favor.	[尼樂研]\n喔，這樣的話，\n關於他們抓的那個人，我倒是可以多告訴你一些。\n不過在那之前，我想先請你幫個忙。
+menu	Do Not Refuse	不拒絕
+say	[Niren]\nWhen we realized the\nkind of hostage the\nsmugglers captured, we\ndidn't know what to do with\nhim. We've had too many\ninternal problems to handle...	[尼樂研]\n當我們知道走私販抓到的是什麼樣的人質時，\n我們不知道該拿他怎麼辦。\n我們內部要處理的問題實在太多了……
+say	[Niren]\nStill, we felt that we\ncould use him in our plan,\nso we held him in a secret\nplace whose location is only\nknown to a few people. But\nthen... We lost all contact.	[尼樂研]\n不過，我們認為他能派上用場，\n所以把他關在一個只有少數人知道的秘密地點。\n可是後來……我們就完全失去聯絡了。
+say	[Niren]\nWe sent investigators, but\nwe still have no idea what\nhappened. All they found was\na message left by one survivor:\n''They're all demons.'' The\nhostage is probably dead.	[尼樂研]\n我們派了調查員，但還是不知道發生了什麼事。\n他們只找到一名倖存者留下的訊息：\n「他們全都是惡魔。」\n人質大概已經死了。
+say	[Niren]\nHe may have been a high\nranking official, but we\nwere too preoccupied\nwith other matters. In fact,\nI haven't gotten the chance\nto think of what to do with him...	[尼樂研]\n他也許是位高官，\n但我們忙著處理其他事情。\n老實說，我連該拿他怎麼辦都還沒時間考慮……
+say	[Niren]\nI want to ask you to\ngo to that place, and\nfigure out what happened\nthere, and if that high ranking\nofficial from Rune-Midgarts is\nstill alive. I doubt it, but...	[尼樂研]\n我想請你去那個地方，查清楚那裡發生了什麼事，\n還有那位盧恩-米德加茲的高官是不是還活著。\n雖然我很懷疑就是了……
+say	[Niren]\nThe investigators we employ\nin our temple usually pale\nin comparison to you foreign\nadventurers, so I have faith\nthat you can do it. Still,\nit'll be quite dangerous.	[尼樂研]\n我們神殿雇用的調查員通常比不上你們這些外國冒險者，\n所以我相信你辦得到。\n不過，這還是會相當危險。
+say	[Niren]\nIf you can do this, I'll\ntell you the location of\nthat place: we usually call\nit the monastery. It used to\nbe an actual monastery, but we\nuse it to hold captives now.	[尼樂研]\n如果你願意，我就告訴你那個地方在哪裡：\n我們通常叫它修道院。\n那裡以前真的是修道院，不過現在被我們用來關押俘虜。
+say	[Niren]\nI'm sorry, but I can't tell\nyou anything else about that\nold place. It's located to the\nsouthwest of Veins across the\nsea. You should be able to find\na boat at South Veins Beach.	[尼樂研]\n抱歉，關於那個老地方，我不能再多說了。\n它位於菲音斯西南方的海的另一邊。\n你應該可以在菲音斯南邊的海灘找到船。
+say	[Niren]\nHowever... Never mind.\nI'd like to help you more,\nbut I'd be compromising my\nposition. I'm sorry. Please\ncome back and tell me if\nyou learn anything there.	[尼樂研]\n不過……算了。\n我很想多幫你一點，但那會危及我的立場。\n抱歉。\n如果你在那裡查到了什麼，請回來告訴我。
+say	[Niren]\nI'll send a message to the\nmagistrate of Veins. If you\ntalk to him, he'll provide you\nwith some useful information\nfor your journey. Good luck.	[尼樂研]\n我會傳訊息給菲音斯的地方長官。\n你去跟他談談，他會提供你一些對這趟旅程有用的情報。\n祝你好運。
+say	[Niren]\nGoing to the monastery\nisn't the problem: coming\nback here alive will probably\nbe the real challenge for you.	[尼樂研]\n去修道院不是問題：\n能活著回來，恐怕才是你真正的挑戰。
+say	[Niren]\nWe can't send any troops\nthere until we understand\nwhat they'd be confronting\nthere. That's why we need\nyou to investigate the area.	[尼樂研]\n在弄清楚那裡有什麼之前，我們沒辦法派任何軍隊過去。\n所以我們才需要你去調查那一帶。
+say	[Niren]\nStill investigating the\nmonastery? Perhaps if\nyou found any records\nleft behind by one of\nthe residents over there...	[尼樂研]\n還在調查修道院嗎？\n如果你能找到那裡的住民留下的記錄的話……
+say	[Niren]\nYou found this journal\nin the monastery? Perfect.\nLet me read it, and see\nwhat we can learn...	[尼樂研]\n你在修道院找到了這本日記？太好了。\n讓我讀讀看，看能知道些什麼……
+say	[Niren]\nHmm, this sounds really\nbad. This is tragic, especially\nwe kept so many important\npeople over there. I'll request\nto dispatch troops there right\naway. Something must be done.	[尼樂研]\n嗯，情況聽起來非常糟糕。\n這真是悲劇，尤其我們在那裡關了那麼多重要人物。\n我會立刻請求派兵過去。\n必須採取行動才行。
+say	[Niren]\nThere are too many problems\nwe have to confront now, but\nthis monastery issue needs\ntop priority. We won't be able\nto handle it if another threat\ncomes from that place.	[尼樂研]\n我們現在要面對的問題太多了，\n但修道院的問題必須最優先處理。\n萬一那裡又出現其他威脅，我們會應付不來的。
+say	[Niren]\nI suppose that Arunafeltz\nand Rune-Midgarts will be too\nbusy with their own internal\nissues to commit to war.\nHigh Priest Zhed will be\nglad to know about this.	[尼樂研]\n我想阿盧納貝茲和盧恩-米德加茲都忙著處理各自的內部問題，\n應該沒有餘力開戰。\n傑德大神官知道了應該會很高興。
+say	[High Priestess Niren]\nI'm sorry...\nI really don't want\nto think about Zhed\nright now. He's just...	[尼樂研大神官]\n抱歉……\n我現在真的不想去想傑德的事。\n他根本就是……
+say	[High Priestess Niren]\nYou wanted to ask me about\nBeken--High Priest Zhed?\nI can't do anything for him.\nHe dug his own grave by\nallowing you into the\nholy ground, didn't he?	[尼樂研大神官]\n你想問我貝肯——傑德大神官的事？\n我幫不了他。\n是他自己放你進入聖域，自掘墳墓的，不是嗎？
+say	[High Priestess Niren]\nI thought I warned you\nbefore to stay out of trouble.	[尼樂研大神官]\n我記得我之前就警告過你，別惹麻煩。
+say	[{*}]\nI'm not here to discuss\nthat. But I happened to\nhear that you're the only\nperson that can help him now.	[{*}]\n我不是來討論那件事的。\n但我聽說，現在只有你能幫他。
+say	[High Priestess Niren]\n...............................\n...............................\n...............................	[尼樂研大神官]\n…………………………\n…………………………\n…………………………
+say	[High Priestess Niren]\nIt's true that Zhed and\nI used to work well together,\nbut we no longer share the\nsame dream. You'd better find\nsomeone else. Unlike him,\nI actually want a war.	[尼樂研大神官]\n我和傑德以前的確合作得很好，\n但我們已經不再懷抱同樣的夢想了。\n你最好去找別人。\n跟他不一樣，我其實希望開戰。
+say	[{*}]\nWeren't you guys friends?\nBesides, you don't seem as\naggressive as those other\nhard liner priests.	[{*}]\n你們不是朋友嗎？\n而且，你看起來不像其他強硬派神官那麼激進。
+say	[High Priestess Niren]\nAggressive? Hmpf. If you\ntake a good look at those\nmoderates, you'll see that\nthey oppose war, but they're\nalso totally corrupt. In fact, they committed worse atrocities!	[尼樂研大神官]\n激進？哼。\n你好好看看那些溫和派就知道了，\n他們是反對戰爭沒錯，但也腐敗透頂。\n事實上，他們犯下的暴行更糟糕！
+say	[High Priestess Niren]\nThe moderates conducted\ninhumane testing on living\ncreatures, even humans!\nAnd Zhed and I... Could do\nnothing but pray to Freya.\nOnly war can this this chaos!	[尼樂研大神官]\n溫和派對活生生的生物做不人道的實驗，連人類也不放過！\n而我和傑德……除了向菲依雅祈禱之外什麼也做不了。\n只有戰爭才能終結這場混亂！
+say	[High Priestess Niren]\nWe need to start all\nover again. I can't help\nZhed. Please leave...	[尼樂研大神官]\n我們必須從頭來過。\n我幫不了傑德。\n請離開吧……
+say	^3355FFIt doesn't look like\nyou can change High\nPriestess Niren's mind.\nFor now, you'd better talk\nto High Priest Zhed.^000000	^3355FF看來你沒辦法改變尼樂研大神官的想法。\n現在你最好先去找傑德大神官談談。^000000
+say	[High Priestess Niren]\nI already told you\nhow I feel about Zhed.\nWe were wrong all along...\nThis time, war is the answer.	[尼樂研大神官]\n我已經告訴過你我對傑德的看法了。\n我們一直都錯了……\n這一次，戰爭才是答案。
+say	[{*}]\nFine. If you're so sure\nof yourself, then you won't\nmind reading this letter\nfrom High Priest Zhed.	[{*}]\n好吧。\n既然你這麼有把握，那讀一下傑德大神官寫的這封信應該也無妨吧。
+say	^3355FFNiren angrily grabbed the\nletter, ripped the envelope\nopen, and began to read his\nmessage. Her stern face slowly\nsoftened as she slowly scanned\nwhat Zhed had to tell her.^000000	^3355FF尼樂研氣沖沖地搶過信，撕開信封讀了起來。\n隨著她慢慢讀著傑德想對她說的話，嚴肅的表情漸漸柔和下來。^000000
+say	[High Priestess Niren]\n.................\n.................\n.................	[尼樂研大神官]\n………………\n………………\n………………
+say	[High Priestess Niren]\nThat Zhed... He always\ndid have a way with words.\nI suppose the old saying is\ntrue: the pen truly is mightier\nthan the sword. *Sigh...*	[尼樂研大神官]\n那個傑德……\n他總是那麼會說話。\n看來老話說得沒錯：筆真的比劍更有力量。\n*唉……*
+say	[Sippie]\nHigh Priestess\nNiren? Are you okay?	[信徒 希皮]\n尼樂研大神官？\n您還好嗎？
+say	[High Priestess Niren]\nOh, I'm fine,\nthank you. I guess\nI'm just a little tired.	[尼樂研大神官]\n喔，我沒事，謝謝。\n大概只是有點累了。
+say	[High Priestess Niren]\n...............................\nI have to admit, there's truth\nin what Zhed's saying. We\nhave a duty to protect our\npeople, the pope, our holy\nground. But I need to think...	[尼樂研大神官]\n…………………………\n我必須承認，傑德說的話有道理。\n我們有責任保護我們的人民、教皇、我們的聖域。\n但我需要想一想……
+say	[High Priestess Niren]\nWould you give me some\ntime to myself? I'll let you\nknow once I've made a decision.	[尼樂研大神官]\n可以讓我一個人靜一靜嗎？\n等我做好決定，會再通知你。
+say	[High Priestess Niren]\n...................\n...................\n...................	[尼樂研大神官]\n…………………\n…………………\n…………………
+say	[Sippie]\nHigh Priestess Niren,\nyou must be really tired.\nYou look pale for some reason.	[信徒 希皮]\n尼樂研大神官，您一定很累了。\n不知道為什麼，您的臉色看起來好蒼白。
+say	[High Priestess Niren]\nI do feel rather drained.\nI don't know why I've been\nholding on to this hatred for\nso long. I guess I can finally\njust cast it to the winds...	[尼樂研大神官]\n我確實覺得很疲憊。\n不知道自己為什麼一直抱著這份恨意這麼久。\n我想，終於可以把它拋開了……
+say	[High Priestess Niren]\nAdventurer...\nWhat was your name?	[尼樂研大神官]\n冒險者……\n你叫什麼名字？
+say	[High Priestess Niren]\nAdventurer...\nYou had the chance to talk\nwith our pope once, but I doubt\nyou'll be able to do so again\n^3311FFin private^000000. You'll definitely\nneed our help for that end.	[尼樂研大神官]\n冒險者……\n你曾經有機會和我們的教皇說話，\n但我想你很難再有機會^3311FF私下^000000見她了。\n要做到這點，你一定需要我們的幫忙。
+say	[{*}]\nDoes this mean that\nyou've decided to work\nwith Zhed again?	[{*}]\n這表示你決定再次和傑德合作了嗎？
+say	^3355FFNiren quietly nodded\nher head, and then\nresumed talking.^000000	^3355FF尼樂研默默地點了點頭，接著繼續說下去。^000000
+say	[High Priestess Niren]\nI'm still not sure if\nI can join him in the long\nrun. I mean, talking to the\npope might not result in\nanything, actually. But\nit's still worth a try.	[尼樂研大神官]\n長遠來看，我還不確定能不能和他站在一起。\n說實話，和教皇談話也許不會有任何結果。\n但還是值得一試。
+say	[High Priestess Niren]\nHowever, I've never\ndoubted Zhed's dedication\nto Arunafeltz. He deserves\nanother chance from me.	[尼樂研大神官]\n不過，我從來沒懷疑過傑德對阿盧納貝茲的忠誠。\n他值得我再給他一次機會。
+say	[High Priestess Niren]\nOur pope is always surrounded \nby priests and followers sent\nby High Priest Vildt. He always\nmanages to keep his eyes and\nears on her. We need to get\nthose spies away somehow...	[尼樂研大神官]\n我們的教皇身邊總是圍繞著維爾德大神官派來的神官和信徒。\n他總是有辦法監視她的一舉一動。\n我們得想辦法把那些眼線支開……
+say	[{*}]\nWhat can we do\nabout them, then?	[{*}]\n那我們該怎麼對付他們呢？
+say	[High Priestess Niren]\nFor now, just approach\nthe pope as if you just\nwanted to leisurely chat.\nWhile you're doing that,\ntry to gather information\nfrom the priests around her.	[尼樂研大神官]\n現在你就裝作只是想跟教皇輕鬆聊聊天，去接近她。\n趁那個時候，試著從她身邊的神官那裡蒐集情報。
+say	[{*}]\nSure thing. You\ncan count on me!	[{*}]\n沒問題。\n交給我吧！
+say	[High Priestess Niren]\nUgh, this is giving me\na headache. There's\ntoo much to consider...\nToo much at stake here...	[尼樂研大神官]\n唉，真讓人頭痛。\n要考慮的事情太多了……\n要賭上的東西也太多了……
+say	[High Priestess Niren]\nJust approach the pope\nfor a chat, and see what\nyou can learn from the\nother priests around her.	[尼樂研大神官]\n去找教皇聊聊天，\n看看能從她身邊的其他神官那裡打聽到什麼。
+say	[High Priestess Niren]\nHow is the pope?\nI haven't had the chance\nto meet her recently, so...	[尼樂研大神官]\n教皇還好嗎？\n我最近都沒機會見她，所以……
+say	[{*}]\nWell, she doesn't seem\nvery well, just like the\nlast time I saw her. I didn't\nlearn anything about all those\npriests. Just that they've been\nworking in the temple non-stop.	[{*}]\n嗯，她看起來不太好，跟我上次見到她時一樣。\n關於那些神官，我什麼也沒查到。\n只知道他們一直不停地在神殿裡工作。
+say	[High Priestess Niren]\nYes, they've been by her\nside twenty-fours a day.\nIt's been like that for years.	[尼樂研大神官]\n是的，他們一天24小時都待在她身邊。\n好幾年來一直都是這樣。
+say	[Sippie]\nOh, High Priestess Niren,\nI love working for you, but\nsometimes I wish I could leave\njust to see my family. Even\njust once a year would be nice.	[信徒 希皮]\n喔，尼樂研大神官，我很喜歡為您工作，\n但有時候我真希望能離開一下去看看家人。\n就算一年只有一次也好。
+say	[High Priestess Niren]\n...............................\nYou're absolutely right.\nThat gives me an idea.	[尼樂研大神官]\n…………………………\n你說得完全正確。\n這讓我想到一個主意。
+say	[Sippie]\nHuh? What is it?	[信徒 希皮]\n咦？什麼主意？
+say	[High Priestess Niren]\nYou all need a vacation.	[尼樂研大神官]\n你們都需要放個假。
+say	[High Priestess Niren]\n{*}.	[尼樂研大神官]\n{*}。
+say	[{*}]\nYes?	[{*}]\n是？
+say	[High Priestess Niren]\nI should reward everyone\nin the Sky Garden for their\ncontribution. However,\nthey were hired by Vildt,\nso I can't directly give them\nleave for vacation. Hmm...	[尼樂研大神官]\n空中庭園的每個人都很盡心盡力，我應該犒賞他們。\n不過他們是維爾德雇用的，所以我不能直接讓他們休假。\n嗯……
+say	[High Priestess Niren]\nSippie...\nI'll need a pen\nand some paper.	[尼樂研大神官]\n希皮……\n幫我拿紙和筆來。
+say	[Sippie]\nYes, ma'am.\nThere you go!	[信徒 希皮]\n是的，大神官。\n請用！
+say	^3355FF*Scribble Scribble*^000000\n^3355FF*Scribble Scribble*^000000\n^3355FF*Scribble Scribble*^000000\n^3355FF*Scribble Scribble*^000000	^3355FF*沙沙沙沙*^000000\n^3355FF*沙沙沙沙*^000000\n^3355FF*沙沙沙沙*^000000\n^3355FF*沙沙沙沙*^000000
+say	[High Priestess Niren]\nI administered a blessing\nfor a child from a native\nfamily, and they were very\ngrateful since most of the\npriests shun the natives.	[尼樂研大神官]\n我曾為一個原住民家庭的孩子祈福，\n因為大部分的神官都排斥原住民，所以他們非常感激我。
+say	[High Priestess Niren]\nIt turns out that this\nchild is gifted at forgery.\nShe doesn't like being too\nclose to other people, but\nthat's beside the point.\nHere, take this letter.	[尼樂研大神官]\n後來我才知道，那孩子很有偽造文書的天分。\n她不太喜歡和別人太親近，不過那不是重點。\n來，收下這封信。
+say	[High Priestess Niren]\nAh, and take this file that\ncontains a sample of Vildt's\nhandwriting. Bring them to\na girl named Ishmael in a\nvillage in North Rachel.\nI hope she'll help us...	[尼樂研大神官]\n啊，還有這份文件，裡面有維爾德的筆跡樣本。\n把它們交給拉赫北方村子裡一個叫伊斯馬爾的女孩。\n希望她願意幫我們……
+say	[High Priestess Niren]\nPlease deliver my letter\nand that file to Ishmael in\nNorth Rachel. Hopefully,\nshe can use her talents\nto help us out.	[尼樂研大神官]\n請把我的信和那份文件交給拉赫北方的伊斯馬爾。\n希望她能用她的才能幫我們一把。
+say	[High Priestess Niren]\nHave you met with Ishmael?	[尼樂研大神官]\n你見到伊斯馬爾了嗎？
+say	^3355FFYou handed Niren the\nfile forged by Ishmael.^000000	^3355FF你把伊斯馬爾偽造的文件交給了尼樂研。^000000
+say	[High Priestess Niren]\nPerfect! This forgery is\nso well done, I'm sure\nthat even Vildt won't be\nknow if he wrote it or not.	[尼樂研大神官]\n太完美了！\n這份偽造文件做得真好，\n我敢說連維爾德自己都分不出是不是他寫的。
+say	[High Priestess Niren]\n{*}...\nI'm going to use this to\nsend the priests and followers\non vacation. Then me and Zhed\ncan talk to the pope without\nany unecessary interruptions.	[尼樂研大神官]\n{*}……\n我要用這個讓那些神官和信徒去休假。\n這樣我和傑德就能跟教皇談話，不會有不必要的打擾。
+say	[High Priestess Niren]\nI really don't want to burden\nour pope with what Zhed and I\nhave to say... But that's much\npreferable to doing nothing\nand experiencing the downfall\nof our beloved Arunafeltz.	[尼樂研大神官]\n我實在不想讓我和傑德要說的話成為教皇的負擔……\n但總比什麼都不做，眼睜睜看著我們深愛的阿盧納貝茲衰亡要好得多。
+say	[High Priestess Niren]\nSippie, please\ndeliver this vacation\napproval to the priests and\nfollowers in the Sky Garden.	[尼樂研大神官]\n希皮，請把這份休假許可交給空中庭園的神官和信徒們。
+say	[Sippie]\nYes, ma'am!	[信徒 希皮]\n是的，大神官！
+say	[High Priestess Niren]\n{*},\nplease go back to Zhed,\nand let him know everything\nis ready. Then I want you to\nmeet us in the ^3131FFSky Garden^000000.	[尼樂研大神官]\n{*}，\n請回去找傑德，告訴他一切都準備好了。\n然後到^3131FF空中庭園^000000和我們會合。
+say	[{*}]\nYes!	[{*}]\n好的！
+say	[High Priestess Niren]\nWe need to hurry and\ndo this before High\nPriest Vildt realizes\nwhat we are doing.	[尼樂研大神官]\n我們得趕在維爾德大神官發現之前，趕快把這件事辦好。
+say	^3131FFYou seem to have\nmisplaced Ishmael's file.^000000	^3131FF你好像把伊斯馬爾的文件弄丟了。^000000
+say	[High Priestess Niren]\nPlease hurry back\nto High Priest Zhed.	[尼樂研大神官]\n請快點回到傑德大神官那裡。
+say	[High Priestess Niren]\nI'm so proud of our pope!\nDid you hear her wonderful\nspeech? Well, I should say\nthose are the words of Freya,\nbut... Well, you know. Hohoho!	[尼樂研大神官]\n我真為我們的教皇感到驕傲！\n你聽到她那段精彩的演說了嗎？\n嗯，應該說那是菲依雅的話語，\n不過……你懂的。呵呵呵！
+say	[High Priestess Niren]\nOur priests may have acted\nselfishly, but they are still\ncommitted to Arunafeltz's\nwelfare. Things should\nchange for the better now.	[尼樂研大神官]\n我們的神官們也許行事自私，\n但他們仍然心繫阿盧納貝茲的福祉。\n現在情況應該會好轉了。
+say	[High Priestess Niren]\nI'm ashamed that I strayed\nfrom the path of peace and\nalmost endangered my country.\nI'm glad Zhed brought me back\nmy senses. From now on, I'll\nrepent for my sins with Zhed.	[尼樂研大神官]\n我很慚愧自己偏離了和平之路，差點讓國家陷入危險。\n很高興傑德讓我清醒過來。\n從現在起，我會和傑德一起贖罪。
+say	[High Priestess Niren]\nI hope the goddess can\nforgive me. Ah, and you\nshould know that Zhed is\nwaiting for you. Why don't\nyou go see him now?	[尼樂研大神官]\n希望女神能原諒我。\n啊，對了，傑德正在等你。\n你何不現在就去見他呢？
+say	^3355FFNiren softly smiles\nat you, and you realize\nthat it's the first time\nthat you've seen that\nexpression on her face.^000000	^3355FF尼樂研溫柔地對你微笑，\n你這才發現，這是你第一次在她臉上看到這種表情。^000000
+say	[High Priestess Niren]\nThanks to you and\nBekento, I think I've\nfinally found my way.	[尼樂研大神官]\n多虧了你和貝肯托，\n我想我終於找到了自己的路。
+say	[Sippie]\nNow I finally have some\ntime to take a break.\nToo many followers are\ncrowding High Priestess\nNiren, and they're giving\nme so much work to do!	[信徒 希皮]\n我終於有時間可以休息一下了。\n來找尼樂研大神官的信徒太多了，\n害我有一大堆工作要做！
+say	[Sippie]\nExcuse me, but are you\na friend of our pope?\nI think I saw you talk\nto her a while ago...	[信徒 希皮]\n不好意思，請問您是教皇大人的朋友嗎？\n我好像有看到您之前跟她說過話……
+say	[Sippie]\nI don't understand why\nHigh Priestess Niren wants\nto go to war. I actually think\nthat in her heart, she doesn't\nwant it. She's sweet and kind\nonce you get to know her.	[信徒 希皮]\n我不懂尼樂研大神官為什麼想開戰。\n其實我覺得她心裡並不想。\n只要了解她，就會知道她是個溫柔善良的人。
+say	[Sippie]\nShe loves children...\nShe's like a mother to\nall the kids in Arunafeltz.\nShe even brought our pope to\nRachel when she was a baby,\nraising her like her own child.	[信徒 希皮]\n她很喜歡小孩……\n她就像是阿盧納貝茲所有孩子的母親。\n教皇大人還是嬰兒的時候，就是她帶到拉赫來，\n像親生孩子一樣把她撫養長大的。
+say	[Sippie]\nIf you didn't know she\nwas our pope, it'd be easy\nto mistake her for High\nPriestess Niren's daughter.	[信徒 希皮]\n如果不知道她是教皇大人，\n很容易會誤以為她是尼樂研大神官的女兒呢。
+say	[Foreign Merchant]\nI never thought the desert\nwould be this hot! They built\na town here?! How can they call\nthis place inhabitable! What's\nmore, the crowds make things\naround here so much hotter!	[異國商人]\n我從沒想過沙漠會這麼熱！\n他們竟然在這裡蓋了城鎮？！\n這種地方怎麼能住人啊！\n而且人這麼多，讓這裡變得更熱了！
+say	[Foreign Merchant]\nI heard that I could make\na killing in Morocc, which is\nwhy I moved my business here.\nBut it looks like the weather\nis going to kill me first!	[異國商人]\n我聽說在夢羅克可以大賺一筆，\n所以才把生意搬到這裡來。\n不過看來我會先被這種天氣熱死！
+menu	How did you hear of Morocc?	你是怎麼聽說夢羅克的？
+say	[Foreign Merchant]\nI... I just told you.\nI heard that Morocc is\nfull customers willing to\nbuy things at premium prices.\nUgh, but it's a burning hell!	[異國商人]\n我……我剛剛不是說了。\n我聽說夢羅克到處都是願意出高價買東西的客人。\n唉，可是這裡簡直是火燒地獄！
+say	[Foreign Merchant]\nI don't even care about making\nmoney anymore! I just want to\nbe somewhere cool, drinking\na nice, frosty drink! You know,\nI might just leave this town\ntomorrow. Forget this desert!	[異國商人]\n我已經不在乎賺不賺錢了！\n我只想待在涼快的地方，喝一杯冰涼的飲料！\n說不定我明天就離開這個城鎮了。\n去他的沙漠！
+say	[Foreign Merchant]\nAh, that's right. Don't they\nsell some sweet, heavenly\ndrink around here? You know,\nnear the pond in the middle\nof Morocc? Before I leave,\nI want to taste that drink...	[異國商人]\n啊，對了。\n這附近不是有賣一種香甜得像天堂一樣的飲料嗎？\n就在夢羅克中央的池塘附近？\n離開之前，我想嚐嚐那種飲料……
+say	[Foreign Merchant]\nSay, isn't there a wandering\ndrink merchant near the pond\nin the middle of Morocc. Oh,\nwhat I would do to have that\ndelicious drink he's selling...	[異國商人]\n對了，夢羅克中央的池塘附近不是有個流浪的飲料商人嗎？\n喔，要是能喝到他賣的那種好喝的飲料，要我做什麼都行……
+say	[Foreign Merchant]\nOh, the heat's getting to me...\nAnd I'm running out of sweat\nto sweat... I think I'm going\nto faint soon! I need a drink!	[異國商人]\n喔，我快熱昏了……\n連汗都快流不出來了……\n我覺得我快暈倒了！\n我需要喝點東西！
+say	[Foreign Merchant]\n*Pant Pant*\n*Sweat*	[異國商人]\n*呼哈呼哈*\n*滿身大汗*
+menu	Give Fruit Wine	給他水果酒
+menu	Quietly Watch Him	靜靜地看著他
+say	[Foreign Merchant]\nOh, thank you! This\nsmells so heavenly...\nIs this that famous drink\nthat I keep hearing about?	[異國商人]\n喔，謝謝你！\n聞起來好香……\n這就是我一直聽說的那種有名的飲料嗎？
+say	^3355FF*Gulp Gulp Gulp Gulp*^000000\n^3355FF*Gulp Gulp Gulp Gulp*^000000\n^3355FF*Gulp Gulp Gulp Gulp*^000000\n^3355FF*Gulp Gulp Gulp Gulp*^000000\n^3355FF*Gulp Gulp Gulp Gulp*^000000	^3355FF*咕嘟咕嘟咕嘟咕嘟*^000000\n^3355FF*咕嘟咕嘟咕嘟咕嘟*^000000\n^3355FF*咕嘟咕嘟咕嘟咕嘟*^000000\n^3355FF*咕嘟咕嘟咕嘟咕嘟*^000000\n^3355FF*咕嘟咕嘟咕嘟咕嘟*^000000
+say	[Foreign Merchant]\nAhhh! That hit the spot!\nIt's so refreshing and so\nexotic, like... Like... Those\ndancers in Comodo! Ahhhh!\nThank you so much, friend!	[異國商人]\n啊～！太過癮了！\n好清爽又好有異國風情，就像……\n就像克魔島的那些舞孃一樣！啊～！\n朋友，真是太謝謝你了！
+say	[Foreign Merchant]\nThere must be some\nway I can repay you.\nAh, here we go. Take it.\nIsn't your name, {*}?	[異國商人]\n我一定要報答你才行。\n啊，有了，收下這個吧。\n你的名字是{*}，對吧？
+say	[{*}]\nWhat th--?\nHow did you know?	[{*}]\n什——？\n你怎麼知道？
+say	^3355FFThe merchant giggled,\nnote from under his sleeve.\nYou open the note, and\nread its message.^000000	^3355FF商人咯咯笑著，從袖子裡拿出一張紙條。\n你打開紙條，讀了上面的訊息。^000000
+say	^666666{*}.\n \nThe time for us to act\nhas come once again.\nPlease come see me\nonce you get the chance.\n \n - Bekento^000000	^666666{*}：\n \n我們行動的時刻再次來臨了。\n有機會的話，請來見我。\n \n - 貝肯托^000000
+say	[{*}]\nSo... This means...\nYou're not really a\nmerchant, are you?	[{*}]\n所以……這表示……\n你根本不是商人，對吧？
+say	^3355FFThe merchant quietly\nlooks at you with a\nmischievous grin.^000000	^3355FF商人默默地看著你，露出一抹淘氣的笑容。^000000
+say	[{*}]\nSo you asked me to get\nyou a drink as an excuse\njust to talk to you?!	[{*}]\n所以你叫我幫你拿飲料，只是為了找藉口跟我說話？！
+say	[{*}]\nOh well, thanks for\nbringing me the note.\nBut I'm not buying you\nany more drinks, got it?	[{*}]\n算了，謝謝你幫我送紙條來。\n不過我不會再請你喝飲料了，懂嗎？
+say	[Foreign Merchant]\nHeh, understood.\nNow why don't you\nspeak to him now?\nGood luck!	[異國商人]\n嘿，了解。\n那你現在何不去找他談談？\n祝你好運！
+say	[Foreign Merchant]\nWha-- Do you just\nenjoy watching me\nslowly sweat to death?	[異國商人]\n什——你就這麼喜歡看我慢慢熱到流汗而死嗎？
+say	[Foreign Merchant]\nWell, I'm already here.\nI guess I may as well go\nsightseeing around Morocc.\n*Pant Pant* But it's so hot!	[異國商人]\n好吧，既然都來了，\n我乾脆在夢羅克四處觀光好了。\n*呼哈呼哈* 可是真的好熱啊！
+say	[Foreign Merchant]\n*Pant Pant*\nMan, I think I'm going\nto die from all this heat!	[異國商人]\n*呼哈呼哈*\n天啊，我覺得我會被這種熱度熱死！
+say	[{*}]\nExcuse me, but I heard\nthat I could buy some\ngood drinks around here.\nWould you happen to be\nthe one selling them?	[{*}]\n不好意思，我聽說在這附近可以買到好喝的飲料。\n請問是您在賣的嗎？
+say	[Foreign Merchant]\nOh, you mean my fruit wine?\nI'm afraid it's not as good\nas people chalk it up to be.\nIt's just a little something\nI brew at home, and share\nwith my friends after dinner.	[異國商人]\n喔，你是說我的水果酒嗎？\n恐怕沒有大家說的那麼好喝。\n那只是我在家裡隨便釀的，\n晚餐後跟朋友分著喝而已。
+say	[{*}]\nWell, I ran into this\nmerchant that really wants\nto have a taste of that wine.\nDo you think that you'd be\nable to sell me some?	[{*}]\n是這樣的，我遇到一個商人，他非常想嚐嚐那種酒。\n您能賣一些給我嗎？
+say	[Foreign Merchant]\nOh, I'm sorry, but I'm\nall sold out for today.	[異國商人]\n喔，抱歉，今天已經全部賣完了。
+say	[{*}]\nOh, no...	[{*}]\n喔，不會吧……
+say	[Foreign Merchant]\n...............................\n...............................\n...............................	[異國商人]\n…………………………\n…………………………\n…………………………
+say	[Foreign Merchant]\nYou know, I save a small\nbottle of wine for myself\nso I'll just give that to you.\nI can always brew more, and\nI'm flattered that your friend\nis so interested in my wine.	[異國商人]\n這樣吧，我有留一小瓶自己喝的酒，就送給你吧。\n我隨時都可以再釀，\n而且你的朋友對我的酒這麼有興趣，我也很開心。
+say	[{*}]\nReally? Thank you!\nI'm sure that he's really\nappreciate your generosity.	[{*}]\n真的嗎？謝謝您！\n他一定會很感激您的慷慨。
+say	[Foreign Merchant]\nOh, don't mention it.\nWell, I should head back\nhome now. I'll be sure to\nkeep an extra bottle in case\nyou want more next time. Take\ncare, and I'll see you later!	[異國商人]\n喔，別客氣。\n好了，我該回家了。\n我會多留一瓶，以防你下次還想要。\n保重，下次見！
+say	^3355FFYou received a bottle\nof the famous fruit wine\nfrom the old man. That\nguy's pretty nice!^000000	^3355FF你從老人那裡拿到了一瓶有名的水果酒。\n那位老先生人真好！^000000
+say	[Foreign Merchant]\nI'm sorry, but I'm all\nsold out of fruit wine.\nI hope that's not too\nmuch of an inconvenience.	[異國商人]\n抱歉，水果酒已經全部賣完了。\n希望沒有給你帶來太大的不便。
+say	[Sappie]\nI work really hard to keep\nthis room clean and cozy so\nthat the High Priestess can\nrest and refresh herself in\ncomfort. Take a deep breath:\nsmell that relaxing aroma?	[莎皮]\n我很努力地把這個房間打掃得乾淨又舒適，\n讓大神官可以在這裡舒服地休息、恢復精神。\n深呼吸看看：\n有沒有聞到那股讓人放鬆的香氣？
+say	[{*}]\nOh, you're right, that\nis a nice smell! So, is\nPriestess Niren away\nfrom her office today?	[{*}]\n喔，真的耶，好香！\n那麼，尼樂研大神官今天不在辦公室嗎？
+say	[Sappie]\nOh, yes, she's out since\nthere are many followers\nthat wish to meet her,\neven early in the morning.	[莎皮]\n喔，是的，她出去了，\n因為有很多信徒想見她，連一大早都有。
+say	[{*}]\nDo you know where\nI could find her?	[{*}]\n你知道我可以在哪裡找到她嗎？
+say	[Sappie]\nHm... Sippie mentioned\nsomething... Ah, right. Sippie\nsaid that High Priestess Niren\ndecided to go to Cheshrumnir\nGarden. That garden is very\nlarge, and quite beautiful.	[莎皮]\n嗯……希皮有提到……\n啊，對了。\n希皮說尼樂研大神官決定去瑟斯隆尼勒庭園。\n那座庭園非常大，而且相當漂亮。
+say	[{*}]\nThe High Priestess\nmust be very busy.	[{*}]\n大神官一定很忙吧。
+say	[Sappie]\nOh, you can't even imagine!\nShe's been passing her wisdom\nto the people ever since she\nwas a baby, and crowds of\npeople still clamor for\nher sage teachings.	[莎皮]\n喔，你根本想像不到！\n她從還是嬰兒的時候就開始向人們傳授智慧，\n到現在還是有一大群人吵著要聽她睿智的教誨。
+say	[Sappie]\nIf you really want\nto talk to her, it'd\nbe best if you catch her\nbefore she's surrounded\nby Freya's followers.	[莎皮]\n如果你真的想跟她說話，\n最好在她被菲依雅的信徒們包圍之前找到她。
+say	[Sappie]\nHigh Priestess Niren must\nbe in Cheshrumnir Garden.\nYou should try to talk to her\nbefore the crowds show up.	[莎皮]\n尼樂研大神官一定在瑟斯隆尼勒庭園。\n你最好在人潮出現之前去找她談談。
+say	[Sappie]\nIt's rumored that the\nGoddess Freya spoke to\nour pope, giving her an\nimportant message. Now\neveryone wants to hear\nwhat Freya told her...	[莎皮]\n聽說菲依雅女神對教皇大人說了話，給了她一個重要的訊息。\n現在大家都想聽聽菲依雅對她說了什麼……
+say	[Ishmael]\nI-I don't know you, do I?\nSorry, but would you, um,\njust step away? I... I don't\nlike being too close to\nother people. Please!	[伊斯馬爾]\n我、我不認識你吧？\n對不起，可以請你，呃，走開一點嗎？\n我……我不喜歡跟別人靠太近。\n拜託！
+say	[Ishmael]\nI-I don't know you, do I?\nSorry, but would you, um,\njust step away? Wait, you\ndon't have something you\nneed from me, do you?	[伊斯馬爾]\n我、我不認識你吧？\n對不起，可以請你，呃，走開一點嗎？\n等等，你不是有事要找我吧？
+menu	Give Her Niren's File	把尼樂研的文件交給她
+menu	Leave Her Alone	不打擾她
+say	[{*}]\nYou know High Priestess\nNiren, right? This is from her.	[{*}]\n你認識尼樂研大神官吧？\n這是她交給你的。
+say	[Ishmael]\nOh, really? Okay, just...\nJust toss the file over\nto me. I-I don't want\nyou coming any closer.	[伊斯馬爾]\n喔，真的嗎？好，那就……\n就把文件丟過來給我。\n我、我不想讓你再靠近了。
+say	[Ishmael]\nI'll be glad to help out\nthe priestess. Even though\nwe're natives, she's never\ndiscriminated against us.\nHmm... What does she want?	[伊斯馬爾]\n我很樂意幫大神官的忙。\n雖然我們是原住民，她從來沒有歧視過我們。\n嗯……她想要什麼呢？
+say	[Ishmael]\nLet's see... She wants\nme to forge a copy of this\nfile? Piece of cake, I'm an\nexpert at forging writing!\nJust give me a moment and--	[伊斯馬爾]\n我看看……她要我偽造一份這個文件？\n小事一樁，我可是偽造筆跡的專家！\n給我一點時間就——
+say	[Ishmael]\nDang it! I completely forgot!\nSomeone stole my pen yesterday!\nNow how am I gonna do this...?	[伊斯馬爾]\n糟了！我完全忘了！\n我的筆昨天被人偷走了！\n這下要怎麼辦……？
+say	[Ishmael]\nMy pen was made of a very\nrare gemstone called ^FF0000Sardonyx^000000.\n*Sob* I don't think anyone\nsells Sardonyx in Arunafeltz.\nYou can only get that in the\ncountries next to us...	[伊斯馬爾]\n我的筆是用一種非常稀有的寶石做的，叫做^FF0000大紅寶石^000000。\n*嗚嗚* 我想阿盧納貝茲應該沒有人在賣大紅寶石。\n只有我們的鄰國才買得到……
+say	[Ishmael]\nI really want to help\nHigh Priestess Niren...\nI can't let her down after\nshe's been so good to us...	[伊斯馬爾]\n我真的很想幫尼樂研大神官……\n她對我們那麼好，我不能讓她失望……
+say	^3355FFYou seem to have\nmisplaced Niren's file...^000000	^3355FF你好像把尼樂研的文件弄丟了……^000000
+say	[Ishmael]\nI... I don't see you\nbacking away. Stay back,\nand don't you dare touch me!	[伊斯馬爾]\n我……我沒看到你退後啊。\n站遠一點，不准碰我！
+say	[{*}]\nWould you be able to forge\na copy of High Priestess\nNiren's file if you had\nthis gemstone?	[{*}]\n如果有這顆寶石，你就能偽造尼樂研大神官的文件了嗎？
+say	[Ishmael]\nOh, you found\na Sardonyx for me?\nIt looks perfect!	[伊斯馬爾]\n喔，你幫我找到大紅寶石了？\n看起來完美極了！
+say	[Ishmael]\nEr, but, um...\nWould you please\nnot come any closer?\nI still... Uh... I don't mean\nto be rude... It's just...\nI'm just not good with...	[伊斯馬爾]\n呃，不過，那個……\n可以請你不要再靠近了嗎？\n我還是……呃……我不是故意沒禮貌……\n只是……我就是不太擅長……
+say	[Ishmael]\nIf you just toss the\nSardonyx over here,\nI'll be able to forge\nyour copy right away.	[伊斯馬爾]\n只要把大紅寶石丟過來，\n我馬上就能幫你偽造一份。
+menu	Don't Give It to Her	不給她
+menu	Give It to Her	交給她
+say	[Ishmael]\nHuh? I thought you\nneeded my help? I can't\ndo anything unless you\ngive me that gemstone.	[伊斯馬爾]\n咦？你不是需要我幫忙嗎？\n你不把那顆寶石給我的話，我什麼都做不了。
+say	[Ishmael]\nYay, thank you so much!\nNow I can get to work~	[伊斯馬爾]\n耶，太謝謝你了！\n這下可以開工了～
+say	^3355FF*Scribble*\n*Scribble*^000000	^3355FF*沙沙*\n*沙沙*^000000
+say	^3355FF*Scribble*\n*Scribble*^000000\n^3355FF*Scribble*\n*Scribble*^000000	^3355FF*沙沙*\n*沙沙*^000000\n^3355FF*沙沙*\n*沙沙*^000000
+say	[Ishmael]\nThere you go! I made the\nbest quality copy I could for\nyou since High Priestess\nNiren requested for it.\nWould you please send\nher my regards? Heh heh~	[伊斯馬爾]\n好了！\n因為是尼樂研大神官拜託的，我盡全力做出了最高品質的複本。\n可以幫我向她問好嗎？嘿嘿～
+say	^3355FFYou received a file\ncontaining a forged\nwritten approval for\nvacation from Ishmael.^000000	^3355FF你從伊斯馬爾那裡拿到一份裝有偽造休假許可書的文件。^000000
+say	[Ishmael]\nIf only I only had\nmy precious pen made\nof Sardonyx! Waaaah~!	[伊斯馬爾]\n要是我那支大紅寶石做的寶貝筆還在就好了！\n哇啊啊～！
+say	[Ishmael]\nHigh Priestess Niren is\nsuch a nice lady. I have to\nhelp her out whenever I get\nthe chance. Er, do you mind\nstepping back a bit? I just...\nI don't like being near people!	[伊斯馬爾]\n尼樂研大神官真是個好人。\n只要有機會，我一定要幫她。\n呃，可以請你退後一點嗎？\n我只是……不喜歡靠近別人！
+say	^3355FFHigh Priest Zhed and High\nPriestess Niren have already\narrived, and are carefully\nwatching the pope's face.\nThey seem worried about\nwhat will happen...^000000	^3355FF傑德大神官和尼樂研大神官已經到了，\n正小心翼翼地觀察教皇的臉色。\n他們似乎很擔心接下來會發生什麼事……^000000
+say	[Zhed]\nHow have you been, Your\nEminence? I apologize for\nnot visiting you sooner, but\nI've been too ashamed about\nmy competency as a high priest.	[傑德]\n教皇大人，您近來可好？\n很抱歉沒能早點來拜見您，\n我對自己身為大神官的能力感到太過慚愧了。
+say	[Pope]\nHigh Priest Zhed...\nYou came... Thank you...	[教皇]\n傑德大神官……\n你來了……謝謝你……
+say	^3355FFThe pope faintly smiled\nat High Priest Zhed, glad\nto finally see him again.^000000	^3355FF教皇對傑德大神官露出淡淡的微笑，\n很高興終於又見到他了。^000000
+say	[Niren]\nYour Eminence...\nI hope you understand\nthat I've tried my best\nto only show you what is\nbeautiful in this world...	[尼樂研]\n教皇大人……\n希望您能明白，我一直盡力只讓您看到這世界美好的一面……
+say	[Pope]\n...............................\nHigh Priestess Niren...	[教皇]\n…………………………\n尼樂研大神官……
+say	[Niren]\nHowever, today I must\nreveal to you the world's\nugliness as well. I'm sorry...\nI gave the Sky Garden people\na vacation today so that we\ntell you something in private.	[尼樂研]\n不過，今天我必須讓您看看這世界醜陋的一面。\n很抱歉……\n我今天讓空中庭園的人都去休假了，\n這樣我們才能私下跟您說一些事。
+say	[Pope]\nNiren... What is it?	[教皇]\n尼樂研……\n是什麼事呢？
+say	[Zhed]\nYou may want to brace\nyourself, Your Eminence,\nfor what we are about to\ntell you. You may very\nwell be shocked...	[傑德]\n教皇大人，接下來我們要說的事，\n請您做好心理準備。\n您很可能會感到震驚……
+say	^3355FFHigh Priest Zhed explained\nall of Arunafeltz's secrets\nin detail. He revealed the\nsplit between the moderates\nand hard liners among the\npriests, the corruption...^000000	^3355FF傑德大神官詳細說明了阿盧納貝茲的所有秘密。\n他揭露了神官之間溫和派與強硬派的分裂，以及腐敗……^000000
+say	^3355FFHe also explained the role\nof the priests in the inhumane\ntesting conducted by the\nRekenber Corporation, and\nthe hard liner priests grab\nfor power at Thor Volcano.^000000	^3355FF他也說明了神官們在雷根貝勒公司進行的不人道實驗中扮演的角色，\n以及強硬派神官在托爾火山奪取權力的企圖。^000000
+say	^3355FFThe pope stared at\nHigh Priest Zhed in\nshock as he spoke.^000000	^3355FF傑德大神官說話時，教皇震驚地盯著他。^000000
+say	[Zhed]\nWe all understand that\nyou're already burdened\nenough with your duties\nas pope, but we feel that\nyou should take action soon.	[傑德]\n我們都明白，身為教皇的職責已經讓您負擔夠重了，\n但我們認為您應該盡快採取行動。
+say	[Pope]\n...............................\n...............................\n...............................	[教皇]\n…………………………\n…………………………\n…………………………
+say	[Niren]\nWe don't mean to force\nyou, Your Eminence, but\nwe don't have much time.\nWe're facing the possibility\nof war, and we must stop it\nin order to save Arunafeltz.	[尼樂研]\n教皇大人，我們並不是想逼您，\n但我們的時間不多了。\n我們正面臨開戰的可能，\n為了拯救阿盧納貝茲，必須阻止這場戰爭。
+say	[Pope]\n...............................\n...............................\n...............................\n.......................Finally.	[教皇]\n…………………………\n…………………………\n…………………………\n……………………終於。
+say	[Zhed, Niren]\nExcuse me?	[傑德、尼樂研]\n您說什麼？
+say	[Pope]\nNiren, Zhed...\nI'm glad that you all\nfinally came to me for\na solution to all this.\nI'm young, but I remember\nwhat I saw in the holy ground.	[教皇]\n尼樂研、傑德……\n很高興你們終於來找我商量這一切的解決辦法。\n我雖然年紀小，但我還記得在聖域看到的東西。
+say	[Pope]\nDon't you remember, Niren?\nYou found me in the holy\nground, and safely led me\nout. But while I was there,\nI saw ^3131FFYmir's Heart^000000.	[教皇]\n尼樂研，你不記得了嗎？\n你在聖域找到我，安全地帶我出來。\n但我在那裡的時候，看到了^3131FF伊美樂心臟^000000。
+say	[Zhed]\nHow... How did you know\nthat was Ymir's Heart?	[傑德]\n您……您怎麼知道那是伊美樂心臟？
+say	[Pope]\nThe priests in the Sky\nGarden don't mind talking\nfreely around me. I guess\nthey looked at me more as\na child, rather than as pope.	[教皇]\n空中庭園的神官們在我身邊說話從不避諱。\n大概是因為他們把我當成小孩，而不是教皇吧。
+say	[Pope]\nI'm already aware of the\nmoderate priest group\nconducting their cruel tests,\nand of the hard liners building\ntheir military power. However,\nI couldn't really do anything.	[教皇]\n我早就知道溫和派神官在進行殘酷的實驗，\n也知道強硬派在擴張軍力。\n但是，我什麼也做不了。
+say	[Pope]\nMost people don't take my\nposition seriously because\nof my age. Nobody believes\nI can change the situation.\nI've also heard everything\nabout what you did, Zhed.	[教皇]\n因為我的年紀，大部分的人都不把我的地位當一回事。\n沒有人相信我能改變現況。\n傑德，你做的事我也全都聽說了。
+say	[Pope]\nI'm sorry that you were\npunished by the other priests\nfor allowing an outsider to\nenter the holy ground, but\nI understand your reasons.\nIsn't this the adventurer?	[教皇]\n你因為讓外人進入聖域而受到其他神官的懲罰，我很遺憾，\n但我明白你的理由。\n這位就是那位冒險者吧？
+say	[Pope]\n{*}...\nI'm very glad to see you\nagain. Not only did you\nshare news of the outside\nworld with me, but you've\nbeen protecting our peace.	[教皇]\n{*}……\n很高興能再見到你。\n你不只告訴我外面世界的消息，\n還一直守護著我們的和平。
+say	[Niren]\nI really didn't know...\nHow'd you feel about this,\nor how much you actually\nknew. I'm truly sorry, Your\nEminence. I'm ashamed\nfor underestimating you.	[尼樂研]\n我真的不知道……\n不知道您是怎麼想的，也不知道您其實知道這麼多。\n教皇大人，真的很對不起。\n我很慚愧自己小看了您。
+say	[Pope]\nPlease don't apologize,\nNiren. If it weren't for you,\nI'd be drawn into the utter\nfoolishness of the selfish\npeople in this temple. Niren,\nyou're like a mother to me.	[教皇]\n尼樂研，請別道歉。\n要不是有你，我早就被這座神殿裡那些自私的人的愚蠢給拖下水了。\n尼樂研，你就像我的母親一樣。
+say	[Niren]\nYour Eminence...\nThank you. I feel\nthe same way...	[尼樂研]\n教皇大人……\n謝謝您。\n我也是這麼想的……
+say	[Pope]\nZhed...?\nI need you to do\nsomething for me.	[教皇]\n傑德……？\n我需要你幫我做一件事。
+say	[Zhed]\nOf course,\nYour Eminence.	[傑德]\n當然，教皇大人。
+say	[Pope]\nWrite a report about the\ntests conducted by the\nmoderates in Arunafeltz and\nthe Schwarzwald Republic,\nand their relationship with\nthat Schwarzwald Corporation.	[教皇]\n請寫一份報告，內容是溫和派在阿盧納貝茲和秀發茲發德共和國進行的實驗，\n以及他們和那家秀發茲發德企業的關係。
+say	[Zhed]\nI'll get it done immediately,\nYour Eminence. Thank you.	[傑德]\n教皇大人，我立刻去辦。\n謝謝您。
+say	[Pope]\nNiren.	[教皇]\n尼樂研。
+say	[Niren]\nYes, Your Eminence?	[尼樂研]\n是的，教皇大人？
+say	[Pope]\nPlease collect the\nevidence that proves\nthat the hard liners have\nbeen gearing for war.	[教皇]\n請蒐集證據，證明強硬派一直在為戰爭做準備。
+say	[Niren]\nYes, Your Eminence.	[尼樂研]\n是的，教皇大人。
+say	[Pope]\nI'll summon all the High\nPriests and Priestesses\nsoon. I'd like the two of\nyou to stand by my side.\nI won't let anyone disgrace\nour holy ground with bloodshed.	[教皇]\n我很快就會召集所有的大神官。\n希望你們兩位能站在我身邊。\n我絕不允許任何人用流血玷污我們的聖域。
+say	[Zhed]\nAs you command,\nYour Eminence.	[傑德]\n遵命，教皇大人。
+say	[Pope]\n{*}...\nI appreciate all your work\non behalf of Arunafeltz.\nMy influence may still be\nweak, but I'll do my best\nwith Zhed and Niren's support.	[教皇]\n{*}……\n感謝你為阿盧納貝茲所做的一切。\n我的影響力也許還很薄弱，\n但有傑德和尼樂研的支持，我會盡力而為。
+say	[Pope]\nI would be expecting\ntoo much to ask you to\nstay by my side. But I'd like\nto thank you for all you've\ndone. But if it is Freya's\nwill, we'll meet again...	[教皇]\n要你留在我身邊，大概是太過奢求了。\n但我想謝謝你所做的一切。\n如果這是菲依雅的旨意，我們一定會再見面的……
+say	[Pope]\nMay Freya bless you...	[教皇]\n願菲依雅祝福你……
+say	^3355FFThe pope prayed in earnest\nfor you, and you feel a strong\naura of warmth and kindness\npermeate your entire being.^000000	^3355FF教皇真誠地為你祈禱，\n你感覺到一股強烈的溫暖與慈愛的氣息充滿了全身。^000000
+say	[Muff]\nYou're carrying way too\nmuch stuff right now.\nCome back after you put\nyour stuff in Kafra Storage.	[穆夫]\n你現在身上帶的東西太多了。\n先把東西放進卡普拉倉庫再來吧。
+say	[Muff]\nWhat th-?! Geez,\nyou didn't have to\nscare me like that!\nWhat is it that you want?	[穆夫]\n什——？！天啊，\n你幹嘛那樣嚇我！\n你想做什麼？
+menu	You look troubled.	你看起來很煩惱。
+menu	Nothing. Take care!	沒事。保重！
+say	[Muff]\nOh. That's awfully\nthoughtful of you.\nI was thinking about\nasking you for help,\nbut you don't look like\nyou could handle it. Sorry.	[穆夫]\n喔，你真是體貼。\n我本來想請你幫忙，\n但你看起來不像能應付得來的樣子。\n抱歉。
+say	[Muff]\nWell, I'm actually in\npretty big trouble.\nI borrowed some money\nfrom this loan shark\nnamed ^0000FFBelder^000000 in Alberta.\nIt was a bad move!	[穆夫]\n其實我遇上了大麻煩。\n我跟艾爾貝塔一個叫^0000FF貝爾德^000000的放高利貸的借了錢。\n真是走錯了一步！
+say	[Muff]\nMy business hasn't been\ngood, but I felt like I didn't\nhave a choice. I made enough\nmoney to repay him now, but\nthen I lost my bond of debt.	[穆夫]\n我的生意一直不太好，但我覺得自己別無選擇。\n現在我賺夠錢可以還他了，\n可是我卻把借據弄丟了。
+say	[Muff]\nWhen I asked Belder if\nI could pay him back without\nthat bond, he insisted that\nhe didn't remember loaning\nmoney to me. I bet he just\nwants to keep my collateral!	[穆夫]\n我問貝爾德能不能不用借據直接還錢，\n他卻堅持說他不記得有借錢給我。\n他一定是想吞掉我的抵押品！
+say	[Muff]\nI knew that guy was shady!\nWould you help me find my\nlost bond of debt? You see,\nthe collateral I gave him\nis really valuable to me.	[穆夫]\n我就知道那傢伙很可疑！\n你能幫我找回弄丟的借據嗎？\n你知道，我抵押給他的東西對我來說非常珍貴。
+menu	Do you know where you lost it?	你知道在哪裡弄丟的嗎？
+menu	I'm sorry to hear that. Bye!	真遺憾。再見！
+say	[Muff]\nIf I knew where I lost\nit, then it wouldn't be\nlost now, would it? Well,\nI remember going to a union\nmeeting, and I had a drink\nor two. Okay, I had a lot.	[穆夫]\n要是知道在哪裡弄丟的，那就不叫弄丟了吧？\n嗯，我記得我去參加了一場公會聚會，喝了一兩杯。\n好吧，是喝了很多。
+say	[Muff]\nOn the way home,\nI stumbled in a field\nnear Comodo... I remember\nseeing some water... That\nmust be where I dropped my\nwallet with the bond of debt.	[穆夫]\n回家的路上，我在克魔島附近的原野裡跌跌撞撞的……\n我記得有看到一些水……\n我一定是在那裡把裝著借據的錢包弄丟了。
+say	[Muff]\nIf you can find my\nwallet, I'll make sure\nto repay you. Please\nhelp me if you can!	[穆夫]\n如果你能找到我的錢包，我一定會好好報答你。\n可以的話請幫幫我！
+say	[Muff]\nH-hey! Where are you\ngoing?! You can't just\nleave me here! I need help!	[穆夫]\n喂、喂！你要去哪裡？！\n你不能就這樣丟下我！\n我需要幫忙啊！
+say	[Muff]\nWhat, are you trying to\nmake me mad on purpose?\nI get it. You're working for\nBelder! I'm gonna get\nmy treasure from that\nbastard, no matter what!	[穆夫]\n怎樣，你是故意要惹我生氣嗎？\n我懂了。你是貝爾德的人！\n不管怎樣，我都要從那個混蛋手上拿回我的寶物！
+menu	I don't understand.	我聽不懂你在說什麼。
+menu	I'm sorry, I was just kidding...	對不起，我只是開玩笑……
+say	[Muff]\nYou think you can\nfool me?! Get lost!\nI'm not telling you\nanything, you snake!	[穆夫]\n你以為騙得了我嗎？！滾開！\n我什麼都不會告訴你的，你這條毒蛇！
+say	[Muff]\nSo you're not spying on\nme for Belder? Well, then\nwhy are you pestering me?	[穆夫]\n所以你不是貝爾德派來監視我的？\n那你幹嘛一直來煩我？
+say	[Muff]\nWait a second...\nYou're not as strong\nas you were earlier.\nYou'd better train first\nso you can be better\nprepared to help me.	[穆夫]\n等一下……\n你沒有之前那麼強了。\n你最好先去修練，做好準備再來幫我。
+menu	What was the collateral?	抵押品是什麼？
+menu	Bye!	再見！
+say	[Muff]\nI took this path in the\nPapuchicha Forest to head\nback home, and I must have\npassed out near a river.\nAfter that, my wallet with the\nbond of debt was missing.	[穆夫]\n我走巴不其卡森林裡的這條路回家，\n然後一定是在河邊昏過去了。\n醒來之後，裝著借據的錢包就不見了。
+say	[Muff]\nI don't care about the\nother stuff in my wallet,\nbut I really need my bond\nof debt to get my collateral\nback from that Belder.	[穆夫]\n錢包裡的其他東西我不在乎，\n但我真的需要那張借據，才能從貝爾德那裡拿回我的抵押品。
+say	[Muff]\nWell, the collateral was\nthis huge, stunningly\nbeautiful jewel. It's really\nprecious to me. But well,\nI don't want to tell you\nmore about it.	[穆夫]\n嗯，抵押品是一顆超大、美得驚人的寶石。\n它對我來說真的很珍貴。\n不過，我不想再多說了。
+say	[Muff]\nI understand if you don't\nwant to help me after\nhearing that, but if you\nchange your mind, please\ncome talk to me again.	[穆夫]\n聽完這些，如果你不想幫我，我也能理解。\n不過如果你改變主意，請再來找我。
+say	[Muff]\nYou didn't leave to\nlook for my wallet yet?\nI think it's somewhere\nin the Papuchicha Forest.\nPlease find the bond of debt\ninside as soon as you can.	[穆夫]\n你還沒出發去找我的錢包嗎？\n我想應該在巴不其卡森林的某個地方。\n請盡快找到裡面的借據。
+say	[{*}]\nIs this wet, tattered\npiece of paper the bond\nof debt that you need?	[{*}]\n你要的借據是這張濕答答、破破爛爛的紙嗎？
+say	[Muff]\nYes, that's it!\nUgh, but look at it...\nIt's ruined! You can't\neven read what's written\non it! I need... I need\nto fix this somehow!	[穆夫]\n對，就是這個！\n唉，可是你看看……\n全毀了！上面寫什麼根本看不清楚！\n我得……我得想辦法修好它才行！
+say	[{*}]\nDo you have any ideas?\nI mean, if we dried the\npaper, the letters would\nstill be faded, right?	[{*}]\n你有什麼辦法嗎？\n我是說，就算把紙弄乾，字還是會很模糊吧？
+say	[Muff]\nI got it! There's this\nfamous inventor named\n^FF0000Dorian^000000 in Izlude. I heard\nhe just invented something\nlike a Magic Dryer. Yeah,\nthat should work perfectly!	[穆夫]\n有了！\n依斯魯得島有個有名的發明家叫^FF0000杜立安^000000。\n聽說他剛發明了一種像是魔法吹風機的東西。\n對，那個應該再適合不過了！
+say	[Muff]\nI don't know exactly\nhow it works, but it\nshould be able to restore\nmy bond of debt. I mean...\nIt's magic, right? Will you\nask Dorian to help me out?	[穆夫]\n我不太清楚它是怎麼運作的，\n但應該能修復我的借據。\n我是說……那是魔法嘛，對吧？\n你能去請杜立安幫我嗎？
+menu	Accept His Request	接受他的請求
+menu	Decline His Request	拒絕他的請求
+say	[Muff]\nThank you so much!\nPlease talk to Inventor\nDorian in Izlude, and ask\nhim to restore my bond of\ndebt. I'll be waiting for\nyou right here, okay?	[穆夫]\n太謝謝你了！\n請去找依斯魯得島的發明家杜立安，\n請他幫忙修復我的借據。\n我會在這裡等你，好嗎？
+say	[Muff]\nReally? I was hoping\nthat you'd continue to\nhelp me, but... Alright.\nI'm sure you've got other\nproblems. If you change your\nmind, though, just come back.	[穆夫]\n真的嗎？我本來希望你能繼續幫我……\n好吧。我想你也有自己的事要忙。\n不過如果你改變主意，就再回來吧。
+say	[Muff]\nOh, I knew you'd come\nback and help me restore\nmy bond of debt! You look\ntoo nice to just leave\nme hanging like that.	[穆夫]\n喔，我就知道你會回來幫我修復借據！\n你看起來人這麼好，不會就這樣丟下我不管的。
+say	[Muff]\nWould you please visit\n^FF0000Inventor Dorian^000000 in Izlude,\nand ask him to use his\nMagic Dryer to restore\nmy bond of debt?	[穆夫]\n可以請你去找依斯魯得島的^FF0000發明家杜立安^000000，\n請他用魔法吹風機修復我的借據嗎？
+say	[Muff]\nYou're back! So how\ndid it go? I was getting\npretty anxious... So did\nDorian's Magic Dryer work?	[穆夫]\n你回來了！結果怎麼樣？\n我等得好緊張……\n杜立安的魔法吹風機有用嗎？
+say	[Muff]\nOh! It worked much better\nthan I expected! Belder\ncan't complain now! Haha!\nYou've done well, my friend.\nHere, please take these as\na meager reward for your help.	[穆夫]\n喔！效果比我想的還要好！\n這下貝爾德沒話說了！哈哈！\n朋友，你做得很好。\n來，請收下這些，當作我小小的謝禮。
+say	[Muff]\nNow that I have my bond\nof debt, I should get my\njewel back from Belder.\nHe won't have any excuse\nto keep my treasure now!	[穆夫]\n既然借據拿回來了，我該去找貝爾德拿回我的寶石了。\n這下他再也沒有藉口扣著我的寶物了！
+say	[Muff]\nH-hey! Where's my\nbond of debt?! Don't\ntell me you lost it!\nYou'd better go back\nto Dorian... Hopefully\nyou left it with him!	[穆夫]\n喂、喂！我的借據呢？！\n別跟我說你弄丟了！\n你最好回去找杜立安……\n希望你是把它留在他那裡！
+say	[Muff]\nYes! Finally, I'm\nfree of debt! I've got\nmy jewel back, business\nis doing well... Life sure\nis good right now. Hahaha!	[穆夫]\n太好了！我終於無債一身輕了！\n寶石拿回來了，生意也很順利……\n現在的人生真是太美好了。哈哈哈！
+say	[Muff]\nListen to me: never\ntake out a loan if you\ncan help it. And if you do,\nborrow from someone\nmore reputable than...\nWell, you know my story.\n*Sigh*	[穆夫]\n聽我說：能不借錢就別借錢。\n真要借的話，也要找比……\n比較有信用的人借。\n唉，你知道我的遭遇嘛。\n*唉*
+say	[Belder]\nI ought to hire some\npart-time promotional\nworkers... Some sexy\nladies ought to bring in\nthe customers by th--Oh!\nWelcome to Belder Loans!	[貝爾德]\n我應該請幾個兼職的宣傳人員……\n找幾個性感的小姐應該能吸引一大堆客人上門——喔！\n歡迎光臨貝爾德借貸！
+menu	I'll promote your loans!	我來幫你宣傳借貸業務！
+menu	Uh...	呃……
+say	[Belder]\nYou? But you're a dude!\nNo sweaty, stinky, sleazy\nman should be the image\nof Belder Loans! We need\nto exude trust, dependability,\nand... And lady charms.	[貝爾德]\n你？可是你是男的耶！\n貝爾德借貸的形象怎麼能是一個滿身臭汗、邋裡邋遢的男人！\n我們要散發出信任、可靠，還有……還有女性魅力。
+say	[Belder]\nYou? Well, don't take\nthis the wrong way, but\nall your curves? Wrong\nplaces, honey. Later!	[貝爾德]\n你？呃，別誤會喔，\n可是你那身曲線……長錯地方了，親愛的。\n下次見！
+say	[Belder]\nHey, aren't you\ninterested in a loan?\nBetter you come to\nme than you relying\non some guy that'll\ntry to rip you off!	[貝爾德]\n嘿，你對借錢沒興趣嗎？\n與其被別人坑，還不如來找我！
+say	[Belder]\nWelcome! So, do you\nneed money fast? Belder\nLoans get you the money\nyou need at low interest rates!	[貝爾德]\n歡迎光臨！\n急需用錢嗎？\n貝爾德借貸，低利率借給你需要的錢！
+menu	Ask About Muff	詢問穆夫的事
+say	[Belder]\nMuff? Oh! Is that\nsupposed to be a name?\nI thought you meant--No.\nNope. Doesn't ring a bell.	[貝爾德]\n穆夫？喔！那是個名字嗎？\n我還以為你說的是——不。\n不對。沒印象。
+say	[Belder]\nHuh? Collateral?\nNow why would I refuse\nto take back his money\nif I really loaned it to him?\nLeave me alone now, this kind\nof talk is bad for business!	[貝爾德]\n嗯？抵押品？\n如果我真的借錢給他，\n我幹嘛不收他還的錢？\n別煩我了，講這種話對生意不好！
+say	[Belder]\nHe really found his bond\nof debt? Damn it--I mean,\nwhat a surprise! That's,\nuh, real good for him.\nNow that I think of it, I did\nloan a Muff money once.	[貝爾德]\n他真的找到借據了？\n可惡——我是說，真是意外啊！\n那、那對他來說真是太好了。\n現在想起來，我好像確實借過錢給一個叫穆夫的人。
+say	[Belder]\nWhat's with that dirty look?\nI've got nothing to hide!\nCan't you see that I'm\nthe victim here? Me!\nJust... Scram before you\nmake me more upset.	[貝爾德]\n幹嘛用那種眼神看我？\n我又沒什麼好隱瞞的！\n你看不出來我才是受害者嗎？我！\n總之……在我更不爽之前快滾。
+say	[Belder]\nWelcome! Did you need\nmoney fa--Oh. Hey, it's\nyou again, the do-gooder.\nWhy don't you do me some\ngood, and go back where\nyou came from. Jerk.	[貝爾德]\n歡迎光臨！急需用——喔。\n嘿，又是你啊，大善人。\n你何不也對我行行好，從哪裡來就滾回哪裡去。\n討厭鬼。
+say	[Belder]\nCash flow problems?\nWell, I'm your solution!\nI offer unsecured loans\nat an extremely low interest\nrate, twenty-four hours a day!\nBelder Loans is Alberta's best!	[貝爾德]\n周轉不靈嗎？\n我就是你的解決之道！\n24小時提供超低利率的無擔保貸款！\n貝爾德借貸，艾爾貝塔第一！
+say	^3355FFIt looks like someone\ndug a hole in the ground,\nand then covered it again.^000000	^3355FF看起來有人在地上挖了個洞，又把它填了回去。^000000
+menu	Dig Up the Spot	挖開這個地方
+say	[{*}]\nThere must be something\nin the ground. I better\ndig it up and check...	[{*}]\n地底下一定有什麼東西。\n最好挖開來看看……
+say	[{*}]\nErgh...! Ugh!\nThis would be a lot\neasier with a shovel!\nOnly a little more to go...	[{*}]\n嘿咻……！唔！\n要是有鏟子就輕鬆多了！\n只差一點了……
+say	[{*}]\nHm? I hit something?\nLet's--Yucky! It's so\nwet and--Ugh! Nasty\nlittle thing. Now what?\nI dropped it! I have to\ntry to dig it up again...	[{*}]\n嗯？挖到東西了？\n來看看——噁！好濕又——唔！\n噁心的小東西。\n現在怎麼辦？我把它弄掉了！\n得再挖一次才行……
+say	[{*}]\nSomething isn't quite\nkosher about all this.\nNope, this time, I'm\nnot going to do this.	[{*}]\n這一切好像有點不太對勁。\n不，這次我不幹了。
+say	[{*}]\nHere we are... It's...\nA soggy wallet? This\nmust be the one Muff\nlost. Oh, and the bond\nof debt is inside... Mm...\nUgh, it's really soaked...	[{*}]\n找到了……這是……\n一個濕透的錢包？\n這一定是穆夫弄丟的那個。\n喔，借據也在裡面……嗯……\n唉，整個都濕透了……
+say	[{*}]\nWell, I've done all\nI can for now. I should\nbring this back to Muff.	[{*}]\n好吧，我現在能做的都做了。\n應該把這個拿回去給穆夫。
+say	[{*}]\nThis is the same spot\nI dug up from before.\nIt's useless to me now!	[{*}]\n這是我之前挖過的地方。\n現在對我已經沒用了！
+say	[{*}]\nHuh. There's a weird\nbump in the ground. Well,\nI can't just go looking at\nanything that's slightly\nout of the ordinary. Heh.\nI'm not weird like that.	[{*}]\n咦，地上有個奇怪的凸起。\n嗯，我總不能看到什麼有點不尋常的東西就去翻吧。\n嘿，我才沒那麼怪。
+say	[Dorian]\nUgh, just like a member\nof the working class:\nhoarding all your items\nlike a packrat? Have the\ndecency to relocate your\ngoods to Kafra Storage, please.	[杜立安]\n唉，果然是勞動階級的作風：\n像倉鼠一樣囤積一大堆東西？\n麻煩你有點品味，把你的東西移到卡普拉倉庫去吧。
+say	[Dorian]\nYou must be in awe\nof my elegant, artistic\ntouch. In my hands, almost\nanything can become a\nwork of art... Even you~	[杜立安]\n你一定是被我優雅又富藝術感的手藝震懾住了吧。\n在我手中，幾乎任何東西都能成為藝術品……\n連你也不例外～
+say	[Dorian]\nI am Inventor Dorian,\nand I welcome you to my\nworkship. All I create is\ninfused with art's essence~\nSo... How may I assist you?	[杜立安]\n我是發明家杜立安，歡迎來到我的工作室。\n我創造的一切都注入了藝術的精髓～\n那麼……有什麼我能為你效勞的嗎？
+menu	I want to use your Magic Dryer.	我想借用你的魔法吹風機。
+menu	I want to be your student.	我想當你的徒弟。
+say	[Dorian]\nMagic Dryer? No, no, no.\nThat, my friend, is my\nMystic Heater de Elegance.\nDon't disgrace my creation\nlike that. What, pray tell,\ndo you need to dry?	[杜立安]\n魔法吹風機？不，不，不。\n朋友，那可是我的「優雅神秘暖風機」。\n別那樣貶低我的作品。\n那麼，請問你需要烘乾什麼呢？
+menu	This Bond of Debt	這張借據
+menu	My Hair	我的頭髮
+menu	I'm just curious.	我只是好奇。
+say	[Dorian]\nMm? My masterpiece is far\ntoo sophisticated for such\npetty purposes, but... You\nintrigue me. Show me this\n''bond of debt'' you wish\nto restore. 	[杜立安]\n嗯？我的傑作對這種瑣碎的用途來說太過精密了，\n不過……你引起了我的興趣。\n給我看看你想修復的那張「借據」吧。
+say	[Dorian]\nAh, now I understand.\nThis print is beyond\nrecognition. Only my creation\ncan restore the life that\nnature has taken away! Yes...\nYou were right to come here.	[杜立安]\n啊，我明白了。\n上面的字跡已經完全無法辨認。\n只有我的作品，才能讓被大自然奪走的生命重生！\n是的……你來這裡是對的。
+say	[Dorian]\nAllow me to explain how\nthe Mystic Dryer de Elegance\nworks. A glamourous ruby\nengine whose design was born\nof my genius, generates a\npowerful magnetic field.	[杜立安]\n容我說明「優雅神秘烘乾機」的運作原理。\n由我的天才所設計、華麗的紅寶石引擎，\n會產生強大的磁場。
+say	[Dorian]\nThe ruby engine's\nmagnetic field operates\naccording to the ^FF00003 Centrifuge\nWavelength Theory^000000. Now,\npearl inset sensors detect\nthe amount of calibration...	[杜立安]\n紅寶石引擎的磁場是依照^FF0000「3 Centrifuge Wavelength Theory」（三重離心波長理論）^000000運作的。\n接著，鑲嵌珍珠的感應器會偵測校準量……
+say	[Dorian]\n...............................\n...............................\n...............................\n...............................\n...............................\n...............................	[杜立安]\n…………………………\n…………………………\n…………………………\n…………………………\n…………………………\n…………………………
+say	[Dorian]\n...............................\n...............................\n...............................\n...............................\nBlah-blah--that's just\nabout it in a nutshell.	[杜立安]\n…………………………\n…………………………\n…………………………\n…………………………\n巴拉巴拉——簡單來說大概就是這樣。
+menu	Zzz...	Zzz……
+menu	Oh, please!	喔，拜託！
+say	[Dorian]\nYou... You fell asleep?\nBut I was dutifully explaining\nthe machine's operation!\nNo, no, I won't hear your\nexcuses. What's that?\nYou were listening?	[杜立安]\n你……你睡著了？\n我可是盡心盡力在說明機器的運作耶！\n不，不，我不聽你的藉口。\n什麼？你說你有在聽？
+say	[Dorian]\nHm. Well then, let me\nask you this: what is the\nmain theory by which the\nMystic Heater de Elegance\noperates? Hmm? Well?	[杜立安]\n哼。那麼我問你：\n「優雅神秘暖風機」運作的主要理論是什麼？\n嗯？說啊？\n（請用英文輸入理論名稱）
+say	[Dorian]\nThat's right. My apologies.\nI suppose I misjudged you.\nYes, the magnetic field can\nrestore the shape and integrity\nof damaged, inanimate objects.\nHowever, there is a problem.	[杜立安]\n沒錯。我向你道歉。\n看來我錯看你了。\n是的，這個磁場能讓受損的無生命物體恢復原本的形狀與完整。\n不過，有個問題。
+say	[Dorian]\nThe ruby engine is broken,\nand I've been too busy with\nother projects as ordered by\nthe Rune-Midgarts Kingdom.\nI'll need your assistance\nto fix the engine. Alright?	[杜立安]\n紅寶石引擎壞了，\n而我一直忙著盧恩-米德加茲王國交代的其他計畫。\n我需要你協助我修理引擎。\n可以嗎？
+say	[Dorian]\nIf you help me fix the\nMystic Dryer de Elegance,\nI'll allow you to use it\nas much as you like. First,\nI'd like you to gather all\nof the repair materials.	[杜立安]\n如果你幫我修好「優雅神秘烘乾機」，\n我就讓你愛用多久就用多久。\n首先，請你把修理材料全部收集齊。
+say	[Dorian]\nPlease procure\n^FF000020 Rusty Screws^000000,\n^FF000010 Iron Ores^000000,\n^FF00005 Steel^000000,\n^FF00002 Rubies^000000, and\n^FF000010 Red Gemstones^000000.	[杜立安]\n請準備\n^FF000020個生鏽的螺絲^000000、\n^FF000010個鐵礦石^000000、\n^FF00005個鋼鐵^000000、\n^FF00002個紅寶石^000000，以及\n^FF000010個紅色魔力礦石^000000。
+say	[Dorian]\nOnce you bring all the\nrepair materials, I'll\nexplain how you can\nrepair the Mystic\nDryer de Elegance.	[杜立安]\n等你把修理材料都帶來，\n我再告訴你怎麼修理「優雅神秘烘乾機」。
+say	[Dorian]\nOh? You sound dissatisfied\nwith my explanation. Well...\nI surely can't let you use the\nmachine unless you fathom\nhow it works. Otherwise,\nyou just might break it.	[杜立安]\n喔？你好像對我的說明不太滿意。\n嗯……除非你弄懂它的原理，\n否則我絕不能讓你使用這台機器。\n不然你說不定會把它弄壞。
+say	[Dorian]\nWere you too bored while\nlistening to me speak?\nAh! This wound! It's so...\nAlas! It's too emotional!\nI am seriously hurt!	[杜立安]\n聽我說話讓你覺得太無聊了嗎？\n啊！這道傷口！它是如此……\n唉！太令人激動了！\n我受到嚴重的傷害了！
+say	[Dorian]\nHow can you compare my\nMystic Dryer de Elegance\nto a simple hair dryer?\nYour comment offends me!\nI'm no mere engineer...\nI'm a true virtuoso!	[杜立安]\n你怎麼能把我的「優雅神秘烘乾機」\n跟區區一台吹風機相提並論？\n你的話冒犯了我！\n我可不是普通的工程師……\n我是真正的大師！
+say	[Dorian]\nI know, I know.\nAstounding, isn't it?	[杜立安]\n我知道，我知道。\n很驚人吧？
+say	[Dorian]\nAh, my apologies.\nToo many have asked, so\nI now only accept beautiful\nfemale students. Don't be\ntoo disappointed: I know\nyou can find someone else.	[杜立安]\n啊，真是抱歉。\n想拜師的人實在太多，\n所以我現在只收美麗的女學生。\n別太失望：\n我相信你能找到別的老師。
+say	[Dorian]\nMademoiselle, it is my\nhonor to meet you: even\nthe moon covers its face,\nand roses raise their thorns,\nshameful of themselves\nand jealous of your beauty.	[杜立安]\n小姐，能見到您是我的榮幸：\n就連月亮也遮起了臉，\n玫瑰也豎起了刺，\n只因自慚形穢，嫉妒您的美貌。
+say	[Dorian]\nAh! But why go under the\npretense of being my student\nwhen we can leisurely spend\ntime together as lovers?\nWon't you--Mademoiselle?\nWait, where are you going?	[杜立安]\n啊！可是既然我們能以戀人的身分悠閒共度時光，\n又何必假裝是我的學生呢？\n您不願意嗎──小姐？\n等等，您要去哪裡？
+say	[Dorian]\nI don't have enough\ntime for trivel, so\nplease leave me to my\nartistic endeavors and\nbother me no longer.	[杜立安]\n我沒時間陪你閒扯，\n請讓我專心從事我的藝術創作，\n別再來打擾我了。
+say	[Dorian]\nUgh, your behavior\nfrom before disgusts me...\nBut those pitiful eyes...\nSeeking sympathy. Ah,\nyou're only human.\nI shall forgive you.	[杜立安]\n唉，你之前的行為真讓我反感……\n但那可憐的眼神……\n在乞求同情。啊，\n你終究只是凡人。\n我就原諒你吧。
+say	[Dorian]\nAlright then. Please\nlisten carefully this time,\nand don't insult my pride\nagain. When you are ready,\nplease come talk to me.	[杜立安]\n好吧。\n這次請仔細聽，\n別再傷害我的自尊了。\n準備好了就來找我。
+say	[Dorian]\nAh, did you bring all\nthe materials I need to\nrepair the Mystic Dryer\nde Elegance? Let me take\na glance at what you brought...	[杜立安]\n啊，修理「優雅神秘烘乾機」需要的材料\n你都帶來了嗎？\n讓我看看你帶了些什麼……
+say	[Dorian]\nAh, well done. Now\nthat the materials are\nready, I can instruct you on\nhow to repair the machine.	[杜立安]\n啊，做得好。\n既然材料都準備好了，\n我就來教你怎麼修理這台機器。
+say	[Dorian]\nI expect you to fail\na few times, but the\nMystic Dryer de Elegance\nis designed for durability:\neven if you tried, you'd\nhave trouble scratching it.	[杜立安]\n我想你應該會失敗幾次，\n不過「優雅神秘烘乾機」設計得非常耐用：\n就算你想刮傷它，恐怕都很難。
+say	[Dorian]\nFirst, insert a new rough\nruby into the ruby engine,\nand tighten the screw on\nthe joint until you hear\na ^0000FFclick^000000. You'll break it\nif you tighten it further.	[杜立安]\n首先，把一顆新的原石紅寶石裝進紅寶石引擎，\n然後鎖緊接頭上的螺絲，\n直到聽見「^0000FF喀^000000」一聲。\n再鎖下去就會壞掉。
+say	[Dorian]\nNext you'll need to\noperate the four switches\ncoded by the colors red,\nblue, yellow, and green.	[杜立安]\n接下來，你得操作4個開關，\n分別是紅、藍、黃、綠4種顏色。
+say	[Dorian]\nPress the ^0000FFRed^000000 switch\nif the engine is in 1st\nGear. Press the ^0000FFBlue^000000\nswitch in 2nd Gear,\n^0000FFYellow^000000 for 3rd, and\n^0000FFGreen^000000 for 4th.	[杜立安]\n引擎在1檔時，按^0000FF紅色^000000開關。\n2檔時按^0000FF藍色^000000開關，\n3檔按^0000FF黃色^000000，\n4檔按^0000FF綠色^000000。
+say	[Dorian]\nThe engine's sound is the\nonly indicator of which\ngear is running. You'll\nhave to figure that out\non your own. I'm sorry\nI designed it that way...	[杜立安]\n只有引擎的聲音能告訴你\n現在是哪一檔在運轉。\n你得自己去判斷。\n抱歉，我就是這樣設計的……
+say	[Dorian]\nAh, one last tip!\nIf you enter the correct\nengine gear, the machine\nwill start without a problem,\neven if you press the same\nswitch more than once.	[杜立安]\n啊，最後一個提示！\n只要輸入正確的引擎檔位，\n就算同一個開關按了不只一次，機器也會順利啟動。
+say	[Dorian]\nPlease let me know\nif you get it started so\nI can verify if the Mystic\nDryer de Elegance is fully\noperational. Good luck now~	[杜立安]\n啟動之後請告訴我，\n我好確認「優雅神秘烘乾機」是否完全正常運作。\n祝你好運～
+say	[Dorian]\nOh? You're still missing\nsome materials. Well, we're\nin no rush. If you already\nforgot, then let me remind\nyou what you need to bring...	[杜立安]\n喔？你還缺一些材料。\n嗯，我們不急。\n如果你已經忘了，就讓我再提醒你需要帶些什麼來……
+say	[Dorian]\nDid you already forget\nmy instructions for fixing my\nMystic Dryer de Elegance?\nI can't blame you since\nthey're a bit complicated.	[杜立安]\n你已經忘了我教你修理「優雅神秘烘乾機」的方法了嗎？\n這也不能怪你，畢竟是有點複雜。
+menu	Instructions	說明
+say	[Dorian]\nReally? It's no problem\nfor me to explain it again\nto you. Don't be shy now:\nnot all of us can be geniuses~	[杜立安]\n真的嗎？再跟你解釋一次也沒問題。\n別害羞嘛：\n不是每個人都能當天才的～
+say	[Dorian]\nAh, so you failed to\nfix the Mystic Dryer de\nElegance? That's expected:\nI didn't really design it for the common user in mind. Well,\nwhy don't you try it again?	[杜立安]\n啊，所以你沒能修好「優雅神秘烘乾機」？\n這在預料之中：\n我設計的時候本來就沒考慮到一般使用者。\n那麼，何不再試一次呢？
+say	[Dorian]\nAh, I underestimated you.\nYou really repaired the\nMystic Dryer de Elegance~\nThis is a testament to my\nincredible teaching prowess.\nCongratulations are in order!	[杜立安]\n啊，我小看你了。\n你真的修好了「優雅神秘烘乾機」～\n這證明了我驚人的教學功力。\n值得好好恭喜一番！
+say	[Dorian]\nNow all you have to do\nis insert the damaged\ndocument and press the\nswitch. Simple, yes?	[杜立安]\n現在你只要把受損的文件放進去，再按下開關就好。\n很簡單吧？
+say	[Dorian]\nWell, I'm afraid my\nusefulness to you has\nbeen all used up. Ah,\nbut I'll make sure to\ncontact you if I need\nyour kind of help. Farewell~	[杜立安]\n好了，恐怕我對你已經沒有用處了。\n啊，不過如果我需要你這種人幫忙，一定會聯絡你的。\n再會了～
+say	[Dorian]\nAh, hello! How have\nyou been? Are you in need\nof my artistic inventions?\nOr did you just miss me?	[杜立安]\n啊，你好！最近過得如何？\n需要我富有藝術感的發明嗎？\n還是你只是想我了？
+say	[Dorian]\nWh-what are you doing?\nD-don't sully my wonderful\nmasterpieces with your\nuncultured hands!	[杜立安]\n你、你在做什麼？\n別、別用你那雙沒教養的手弄髒我美妙的傑作！
+say	[Dorian]\nCan't you see that the\nmachine won't work without\nthe materials? Even a simple\nchild should understand that!	[杜立安]\n你看不出來沒有材料機器就動不了嗎？\n連小孩子都該懂吧！
+say	^3355FFThis must be Dorian's\nMystic Dryer de Elegance.\nWhat do you want to do?^000000	^3355FF這一定就是杜立安的「優雅神秘烘乾機」。\n你要做什麼？^000000
+menu	Check the Machine	檢查機器
+menu	Replace the Engine	更換引擎
+menu	Tighten the Screw	鎖緊螺絲
+menu	Press a Switch	按下開關
+say	^3355FFThere's no power\nin this behemoth\nof a machine.^000000	^3355FF這台巨大的機器沒有通電。^000000
+say	^3355FFYou replace the rough\nruby in the ruby engine\nwith a new rough ruby.\nIt clicks into place\ninside the engine core.^000000	^3355FF你把紅寶石引擎裡的原石紅寶石換成新的原石紅寶石。\n它喀一聲卡進了引擎核心。^000000
+say	^3355FFThe ruby in the\nengine has already\nbeen replaced.^000000	^3355FF引擎裡的紅寶石已經換過了。^000000
+say	^3355FFYou probably need\nto replace the ruby\nin the engine first.^000000	^3355FF你大概得先把引擎裡的紅寶石換掉。^000000
+say	^3355FF*Krrrr-Krrrrr*^000000\n^3355FF*Krrrr-Krrrrr*^000000	^3355FF*嘎吱——嘎吱——*^000000\n^3355FF*嘎吱——嘎吱——*^000000
+say	^3355FF*Krrrr-Krrrrr*^000000\n^0000FF*Click*^000000	^3355FF*嘎吱——嘎吱——*^000000\n^0000FF*喀*^000000
+say	^3355FF*Krrrr-Krrrrr*^000000\n^3355FF*KrrICK-ICK-ICK-KOOM*^000000	^3355FF*嘎吱——嘎吱——*^000000\n^3355FF*嘎吱、嘰、嘰、嘰、碰*^000000
+say	^3355FFYou tightened the\nscrew too tightly!\nThe joint is broken...\nYou should go back\nto Dorian for help.^000000	^3355FF你把螺絲鎖得太緊了！\n接頭壞掉了……\n你應該回去找杜立安幫忙。^000000
+say	^3355FFSomething must have\ngone wrong. You'd be\nbetter off starting\nfrom the beginning...^000000	^3355FF一定是哪裡出了錯。\n你最好從頭開始……^000000
+say	^3355FFYou need to replace\nthe engine's ruby and\ntighten the main screw\nbefore you mess with\nthese switches.^000000	^3355FF在動這些開關之前，你得先更換引擎的紅寶石，並且鎖緊主螺絲。^000000
+say	^3355FFYou need to tighten\nthe scren before you can\nstart the engine safely.	^3355FF你得先鎖緊螺絲，才能安全地啟動引擎。
+say	^3355FFThe Mystic Dryer de\nElegance started with\na mighty buzz, and the\nsound lowers to a calm\nhum as it stabilizes.\nIt looks like you fixed it!^000000	^3355FF「優雅神秘烘乾機」發出一陣巨大的嗡嗡聲啟動了，\n穩定下來之後，聲音變成平靜的低鳴。\n看來你修好了！^000000
+say	^3355FFYou should tell Dorian\nfirst so that you can\nuse this machine.^000000	^3355FF你應該先告訴杜立安，才能使用這台機器。^000000
+say	^3355FF*Buzz Buzz*^000000\n^3355FF*Buzz Buzz*^000000\n^3355FFThe machine is\nvibrating weakly.\nWhich switch do\nyou want to press?^000000	^3355FF*嗡嗡*^000000\n^3355FF*嗡嗡*^000000\n^3355FF機器微弱地震動著。\n你要按哪個開關？^000000
+menu	Red Switch	紅色開關
+menu	Blue Switch	藍色開關
+menu	Yellow Switch	黃色開關
+menu	Green Switch	綠色開關
+say	^3355FF*Whiz Whiz*^000000\n^3355FF*Whiz Whiz*^000000	^3355FF*咻咻*^000000\n^3355FF*咻咻*^000000
+say	^3355FFThe machine made some\nviolent, erratic sounds,\nand vibrated violently\nbefore coming to a sudden\nstop. That was the wrong\nswitch. You'd better ask Dorian...	^3355FF機器發出一陣猛烈又雜亂的聲音，劇烈震動之後突然停了下來。\n按錯開關了。\n你最好去問問杜立安……
+say	^3355FF*Buzzz Buzzz*^000000\n^3355FF*Clang...!*^000000	^3355FF*嗡——嗡——*^000000\n^3355FF*鏘……！*^000000
+say	^3355FFThe machine's\nvibrations have\ngrown stronger.\nIt looks like you\nchose the right switch.^000000	^3355FF機器的震動變強了。\n看來你選對開關了。^000000
+say	^3355FF*Purr Purr*^000000\n^3355FF*Purr Purr*^000000\n^3355FFThe machine is vibrating\na little bit more strongly.\nWhich switch will\nyou try now?^000000	^3355FF*呼嚕呼嚕*^000000\n^3355FF*呼嚕呼嚕*^000000\n^3355FF機器震動得更強了一點。\n接下來要試哪個開關？^000000
+say	^3355FF*Purrr Purr*^000000\n^3355FF*Clang...!*^000000	^3355FF*呼嚕——呼嚕*^000000\n^3355FF*鏘……！*^000000
+say	^3355FF*Bzzz Bzzz*\n*Bzzz Bzzz*\nThe machine's vibrations\nare a bit more stable now.\nWhich switch will you try?^000000	^3355FF*滋滋滋 滋滋滋*\n*滋滋滋 滋滋滋*\n機器的震動現在穩定了一些。\n你要試哪個開關？^000000
+say	^3355FF*Bzzzz Bzzzz*^000000\n^3355FF*Clang...!*^000000	^3355FF*滋滋滋滋 滋滋滋滋*^000000\n^3355FF*鏘……！*^000000
+say	^3355FF*Pzzzz Pzzz*\n*Pzzzz Pzzz*\nThe machine is vibrating\nfairly strongly now. Which\nswitch will you try?^000000	^3355FF*噗滋滋滋 噗滋滋*\n*噗滋滋滋 噗滋滋*\n機器現在震動得相當強烈。\n你要試哪個開關？^000000
+say	^3355FFPzzzzz Pzzzz*^000000\n^3355FF*Clang...!*^000000	^3355FF噗滋滋滋滋 噗滋滋滋*^000000\n^3355FF*鏘……！*^000000
+say	[Dorian]\nIt sounds like you're\ndone fixing my Mystic\nDryer de Elegance.\nWhy don't you come\nback so I can explain\nhow you can use it?	[杜立安]\n聽起來你已經修好我的「優雅神秘烘乾機」了。\n何不回來一趟，讓我告訴你怎麼使用它？
+say	^3355FFYou lift the main\noperational switch,\nturning on a light and\nopening a convenient\nslot. You insert the\nwet bond of debt.^000000	^3355FF你扳起主操作開關，一盞燈亮了起來，\n一個方便的插槽也隨之打開。\n你把濕掉的借據放了進去。^000000
+say	^3355FFThe engine's pistons\nand cylinders churn\nwith a lively din, and\nwhen the heater stops,\nthe slot reopens.^000000	^3355FF引擎的活塞和汽缸發出熱鬧的轟隆聲運轉起來，\n暖風機停下之後，插槽又打開了。^000000
+say	[{*}]\nSo this is the original\nbond of debt that Muff\nlost? It looks... Perfect!	[{*}]\n這就是穆夫弄丟的借據原本的樣子？\n看起來……完美無缺！
+say	You already used this\nmachine to restore the\nbond of debt. There's no\nneed to mess around\nwith it any longer.	你已經用這台機器修復過借據了。\n沒必要再去亂動它了。
+say	[Dorian]\nWho are you?\nDon't you dare lay\na hand on my precious\nmasterpiece inventions! 	[杜立安]\n你是誰？\n不准用你的手碰我珍貴的傑作發明！
+say	[Ibrahim]\nYou're carrying too much\nstuff with you. Dump it\nin Kafra Storge, sell it,\ndrop it, whatever, before\nyou come talk to me, okay?	[伊布拉印]\n你身上帶太多東西了。\n不管是存進卡普拉倉庫、賣掉還是丟掉都好，\n弄好再來找我，好嗎？
+say	[Ibrahim]\nHave you heard of the\nFour Cursed Jewels?\nI hear that one of them,\nthe Diamond of Destruction,\njust appeared recently.\nWhat I'd do to find it...	[伊布拉印]\n你聽說過四大詛咒寶石嗎？\n聽說其中之一的破滅之鑽石最近出現了。\n要是能找到它，要我做什麼都行……
+say	[Ibrahim]\n{*}, right?\nDon't be too suprised.\nI've heard of you here\nand there. Heh heh~!	[伊布拉印]\n你是{*}，對吧？\n別太驚訝。\n我到處都聽過你的名字。嘿嘿～！
+menu	How can I help you?	有什麼我能幫忙的嗎？
+menu	What'd you hear?	你聽說了什麼？
+say	[Ibrahim]\nI wanted to ask you about\nthe Four Cursed Jewels.\nAll the merchants in the\narea are talking about them.\nAnyway, I was able to obtain\nthe Diamond of Destruction!	[伊布拉印]\n我想問你四大詛咒寶石的事。\n這一帶的商人都在談論它們。\n總之，我弄到了破滅之鑽石！
+say	[{*}]\n(^666666Hmm... He might\nbe talking about that\njewel Muff gave to Belder\nas collateral for his debt.^000000)	[{*}]\n（^666666嗯……他說的可能就是穆夫抵押給貝爾德的那顆寶石。^000000）
+say	[Ibrahim]\nI paid a hefty sum for it,\nbut then I lost it after\njust a few days. I kept it\nunder high security, but\nthat didn't stop the thief...	[伊布拉印]\n我花了一大筆錢買下它，\n結果才過幾天就弄丟了。\n我把它放在戒備森嚴的地方，\n但還是擋不住小偷……
+say	[Ibrahim]\nIt's a risky job, but\nI want to employ you to\nfind where my diamond went.\nIt'd be best if you could get\nit back, but I can understand\nif you can't. You up for it?	[伊布拉印]\n這份工作有風險，\n但我想雇你去查出我的鑽石跑到哪裡去了。\n能拿回來最好，拿不回來我也能理解。\n你願意接嗎？
+menu	No, sorry.	不，抱歉。
+say	[Ibrahim]\nGreat! I knew it was\na good idea to find you.\nThe thief didn't leave any\nclues, but he should have\nsome problems selling the gem.\nIt's one of a kind, you know.	[伊布拉印]\n太好了！我就知道找你是對的。\n小偷沒留下任何線索，\n但他要賣掉那顆寶石應該不容易。\n你知道，那可是獨一無二的。
+say	[Ibrahim]\nVisiting the large\njewelry shops in the\nRune-Midgarts Kingdom\nwould be a good start.\nTheir merchants know the\nmost about those jewels.	[伊布拉印]\n先去盧恩-米德加茲王國的大型珠寶店看看會是個好開始。\n那些店的商人對那種寶石最清楚了。
+say	[Ibrahim]\nThe thief will also have\nto sell the jewel to a jeweler\nthat can afford astronomical\nprices. There are three big\nlocations you should check.	[伊布拉印]\n而且小偷也只能把寶石賣給出得起天價的珠寶商。\n有三個大地方你應該去查查看。
+say	[Ibrahim]\nFind ^0000FFJhonnita^000000 in Alberta,\n^0000FFKimeunbang^000000 in Payon, and\n^0000FFLeblo^000000 in Geffen. They wanted \nthat diamond badly too, so\nthey'll remember if they\nheard any clues about it.	[伊布拉印]\n去找艾爾貝塔的^0000FF喬尼達^000000、斐揚的^0000FF金銀房^000000，\n還有吉芬的^0000FF雷布羅^000000。\n他們也很想要那顆鑽石，\n如果聽到什麼線索，一定會記得。
+say	[Ibrahim]\nPlease don't let them\nknow I've hired you to\ninvestigate that diamond.\nThey won't speak to you\nif they figure out that\nI've sent you to them.	[伊布拉印]\n請別讓他們知道是我雇你調查那顆鑽石的。\n要是他們發現是我派你去的，就不會跟你說話了。
+say	[Ibrahim]\nWell, I'll be right\nhere. I hope you come\nback with some good news.	[伊布拉印]\n那麼，我就在這裡等。\n希望你能帶好消息回來。
+say	[Ibrahim]\nReally? I went through\na lot of trouble to find\nyou, but... I understand.\nIf you have a change of\nheart, I'll be willing to\nhire you for your expertise.	[伊布拉印]\n真的嗎？我費了好大功夫才找到你，\n不過……我明白了。\n如果你改變心意，我還是很樂意借重你的專長。
+say	[Ibrahim]\nSo it's true...\nPeople say you're\njust a Novice, but\nyou still help them\nout with their problems.	[伊布拉印]\n原來是真的……\n大家都說你只是個初學者，\n但你還是會幫大家解決問題。
+say	[Ibrahim]\nI've got a few buddies\nin the Swordman Association.\nThey dropped your name when\nI mentioned I was looking\nfor someone smart and strong.	[伊布拉印]\n我在劍士協會有幾個朋友。\n我說我在找一個聰明又強悍的人，他們就提到了你的名字。
+say	[Ibrahim]\nHeh, so you really\nare one of those holy\nknights. I'm glad to\nhave met you for myself.	[伊布拉印]\n嘿，原來你真的是那些神聖騎士之一。\n很高興能親眼見到你。
+say	[Ibrahim]\nI didn't think a member\nof the clergy would be so\nstrong, but you know, your\nreputation precedes you.	[伊布拉印]\n沒想到神職人員竟然這麼強，\n不過你也知道，你的名聲早就傳開了。
+say	[Ibrahim]\nHey, if I didn't know\nyour name, how could I call\nmyself a Merchant? You set\nan example for us all~	[伊布拉印]\n嘿，連你的名字都不知道，我還能自稱商人嗎？\n你是我們大家的榜樣～
+say	[Ibrahim]\nWe have a mutual friend,\nyou know that? Aragham\nreally spoke highly of you.	[伊布拉印]\n我們有個共同的朋友，你知道嗎？\n阿拉缸可是對你讚不絕口。
+say	[Ibrahim]\nI know a guy who knows\na guy in the Alchemist Guild.\nAround their parts, it sounds\nlike you're pretty hot stuff.	[伊布拉印]\n我認識一個人，他認識鍊金術師公會的人。\n聽說在他們那邊，你可是個大紅人。
+say	[Ibrahim]\nMagic is totally beyond\nmy understanding, but\nif it gets the job done,\nit can't be all bad.\nI hear you're really\ngood at that stuff.	[伊布拉印]\n魔法完全超出我的理解範圍，\n不過只要能把事情辦好，就不會太差。\n聽說你在這方面非常厲害。
+say	[Ibrahim]\nHeh, it sounds like almost\nanyone who's anyone in\nMorocc knows who you are.\nPleasure to make your\nacquaintance~	[伊布拉印]\n嘿，看來夢羅克有頭有臉的人幾乎都認識你。\n很榮幸認識你～
+say	[Ibrahim]\nAnyone who's used\na bow seems to drop\nyour name when it comes\nto accuracy and heroism.\nHard to believe that I'm\nactually talking to you~	[伊布拉印]\n只要是用過弓的人，一講到精準和英勇就會提到你的名字。\n真不敢相信我竟然在跟你說話～
+say	[Ibrahim]\nIs it really true?\nI hear you sing\nlike an angel...	[伊布拉印]\n是真的嗎？\n聽說你唱起歌來像天使一樣……
+say	[Ibrahim]\nIs it really true?\nI hear you dance\nlike the devil...	[伊布拉印]\n是真的嗎？\n聽說你跳起舞來像惡魔一樣……
+say	[Ibrahim]\nMe and your old master,\nPhoenix, we go way back.\nHe had nothing but pride\nwhen he talked about you~	[伊布拉印]\n我跟你的老師鳳凰是老交情了。\n他一說起你，就只有滿滿的驕傲～
+say	[Ibrahim]\nI heard your name from\nthis spiritual message\nI got from a dream. That\ndoesn't sound crazy to\nyou, does it?	[伊布拉印]\n我是在夢裡得到的一則靈性啟示中聽到你的名字的。\n你不會覺得這聽起來很瘋狂吧？
+say	[Ibrahim]\nAren't you the least\nbit curious how I know\nabout you? Wait, come back!\nI'm not really that suspicious!	[伊布拉印]\n你一點都不好奇我為什麼會知道你嗎？\n等等，回來啊！\n我真的沒那麼可疑啦！
+say	[Ibrahim]\nAre you still investigating\nthe diamond's whereabouts?\nWell, I hope you can bring\nme back good news soon.	[伊布拉印]\n你還在調查鑽石的下落嗎？\n希望你能早點帶好消息回來。
+say	[Ibrahim]\nOh, you're back.\nMade any headway in\nyour investigation of the\nDiamond of Destruction?	[伊布拉印]\n喔，你回來了。\n破滅之鑽石的調查有什麼進展嗎？
+menu	Explain What You Learned	說明你查到的事
+say	[Ibrahim]\nWhat?! The Z Gang stole\nmy diamond? No wonder!\nI bet they wanted to use its\ncurse for something evil.\nHow about the jewel?\nDid you retrieve it?	[伊布拉印]\n什麼？！是Z團偷了我的鑽石？難怪！\n他們一定是想利用它的詛咒做壞事。\n那寶石呢？\n你拿回來了嗎？
+menu	Give Diamond of Destruction	交出破滅之鑽石
+say	[Ibrahim]\nOh! Great! So it was\nin the Z Gang's hideout?\nWow, even after hearing so\nmuch about you, you still\nexceeded my expectations!	[伊布拉印]\n喔！太好了！\n原來它在Z團的藏身處？\n哇，就算聽說過你那麼多事蹟，\n你還是超出了我的期待！
+say	[Ibrahim]\nThank God, I finally\nhave this back! Ah, and\nas for your payment...\nWell, I don't know if\nit's enough for what you\ndid, but I hope you like it.	[伊布拉印]\n謝天謝地，我終於拿回來了！\n啊，至於你的報酬……\n嗯，我不知道這夠不夠回報你做的事，\n但希望你會喜歡。
+say	[Ibrahim]\nNow that I have the\nDiamond of Destruction\nagain, I can research\nmore about its strange\nproperties. I'll contact you\nagain if I need your help.	[伊布拉印]\n既然破滅之鑽石又回到我手上了，\n我就能進一步研究它奇特的性質。\n如果需要你幫忙，我會再聯絡你。
+say	[Ibrahim]\nAh, I hear from a friend\nin Morocc that you happened\nto obtain the Unlucky Emerald.\nI'm sure it's one of the Four\nCursed Jewels. You wouldn't\nmind if I look at it, do you?	[伊布拉印]\n啊，我聽夢羅克的朋友說，你碰巧得到了不吉利的綠寶石。\n它肯定是四大詛咒寶石之一。\n讓我看看應該不介意吧？
+say	[Ibrahim]\nNo? Well, I'm sure you\nhave your reasons. Still,\nmaybe I can learn something\nthat would benefit both of\nus if I examined it.	[伊布拉印]\n不行？嗯，你一定有你的理由。\n不過，讓我檢查一下，\n說不定能查到對我們雙方都有好處的事。
+say	[Ibrahim]\nAh, I appreciate it!\nNow, let's see here...	[伊布拉印]\n啊，感激不盡！\n那麼，我來看看……
+say	[Ibrahim]\nYes, judging from its\ncharacteristic shape, this\nis the cursed emerald.\nLike me, you now possess\none of the Four Cursed Jewels.	[伊布拉印]\n沒錯，從它獨特的形狀來看，這就是那顆被詛咒的綠寶石。\n跟我一樣，你現在也擁有四大詛咒寶石之一了。
+say	[Ibrahim]\nHm? Did you happen to\nmisplace your emerald?\nI mean, it's not with you...	[伊布拉印]\n嗯？你是不是把綠寶石放錯地方了？\n我是說，它不在你身上……
+say	[Ibrahim]\nTell me, what were\nyou planning to do with\nthe Unlucky Emerald?	[伊布拉印]\n告訴我，你打算拿這顆不吉利的綠寶石做什麼？
+menu	I'm going to sell it.	我要把它賣掉。
+menu	I'm going to study it.	我要研究它。
+say	[Ibrahim]\nOh, you weren't going\nto keep it? I wish I could\nafford to buy it from you...\nBut I've had enough trouble\nbuying the Diamond of\nDestruction.	[伊布拉印]\n喔，你不打算留著它？\n真希望我買得起……\n不過光是買破滅之鑽石就已經夠讓我頭痛了。
+say	[Ibrahim]\nYou already met several\nrenown jewelers while\nyou were looking for the\ndimaond. Why don't you ask\nthem if they'll buy that\nUnlucky Emerald from you?	[伊布拉印]\n你找鑽石的時候已經見過好幾位有名的珠寶商了。\n何不去問問他們願不願意買下那顆不吉利的綠寶石？
+say	[Ibrahim]\nAh, I applaud your\nthirst for knowledge,\nyour quest to seek truth.\nIf you really want an expert\nto look at the emerald, talk\nto this scholar in Comodo.	[伊布拉印]\n啊，我很佩服你的求知慾和追求真相的精神。\n如果你真的想請專家看看那顆綠寶石，\n就去找克魔島的這位學者吧。
+say	[Ibrahim]\nThis man is an antique\nappraiser, an specialist in\nancient artifacts and treasure.\nI highly recommend consulting\nhim since he's been invaluable\nin my own jewel research.	[伊布拉印]\n這個人是古董鑑定師，專門研究古代文物和寶藏。\n他在我自己的寶石研究上幫了大忙，\n所以我非常推薦你去請教他。
+say	[Ibrahim]\nI heard that you obtained\nthe Unlucky Emerald from\na friend in Morocc. Let me\nwarn you that you might not\nbe strong enough to handle\nits power. Be careful.	[伊布拉印]\n我聽夢羅克的朋友說你得到了不吉利的綠寶石。\n我得警告你，你可能還不夠強，駕馭不了它的力量。\n要小心。
+say	[Ibrahim]\nIf you're not wary,\nits curse might destroy\nyou. Understand?	[伊布拉印]\n如果不小心提防，它的詛咒可能會毀了你。\n懂嗎？
+say	[Ibrahim]\nThank you for all\nyou've done for me. I'll\ncontinue my research in the\ncursed jewel's powers, and\nI'll contact you if I need your\nhelp again. Take care~	[伊布拉印]\n謝謝你為我做的一切。\n我會繼續研究詛咒寶石的力量，\n如果還需要你幫忙，我會再聯絡你。\n保重～
+say	[Ibrahim]\nI don't have the funds\nto buy your emerald at\na fair price, but why don't\nyou ask the other jewelers?\nThey might be interested\nin buying your jewel.	[伊布拉印]\n我沒有足夠的資金用合理的價格買下你的綠寶石，\n何不去問問其他珠寶商？\n他們也許會有興趣買你的寶石。
+say	[Ibrahim]\nAh, you're back~\nSo were you able to\nsell the Unlucky Emerald?	[伊布拉印]\n啊，你回來了～\n那麼，不吉利的綠寶石賣掉了嗎？
+menu	Everyone seems scared!	大家好像都很害怕！
+say	[Ibrahim]\nAh, I see now. They\nmust be too afraid of\nthat particular jewel's\ncurse. Huh. Weird.	[伊布拉印]\n啊，原來如此。\n他們一定是太害怕那顆寶石的詛咒了。\n嗯，真奇怪。
+say	[Ibrahim]\nI guess the Diamond of\nDestruction is considered\npretty safe since it's been\naround for a while without\nany strange incidents.	[伊布拉印]\n我想破滅之鑽石應該被認為還算安全，\n畢竟它存在這麼久了，也沒發生過什麼怪事。
+say	[Ibrahim]\nYou just dug up the\nemerald? I suppose it\nmight be too soon to sell it.\nNot too many people will\ntest their luck with that gem,\nnow that I think about it.	[伊布拉印]\n你才剛把綠寶石挖出來？\n那現在要賣掉可能還太早了。\n這麼一想，應該沒多少人願意拿那顆寶石去賭自己的運氣。
+say	[Ibrahim]\nAh, here's an idea.\nWhy don't you ask my\nscholar friend in Comodo\nto examine it? Maybe you\ncan learn more about the\nemerald's so-called curse.	[伊布拉印]\n啊，我有個主意。\n何不請我在克魔島的學者朋友幫你鑑定看看？\n說不定你能更了解那顆綠寶石所謂的詛咒。
+say	[Ibrahim]\nI'll go ahead and send\nhim a message ahead of\ntime so that he'll know to\nexpect your arrival, okay?	[伊布拉印]\n我會先傳個訊息給他，讓他知道你要過去，好嗎？
+say	[Ibrahim]\nWhy don't you visit my\nscholar friend in Comodo,\nand ask him to examine your\nUnlucky Emerald? The more\nyou learn about that so-called\ncurse, the better. Good luck!	[伊布拉印]\n何不去拜訪我在克魔島的學者朋友，\n請他鑑定你的不吉利的綠寶石？\n對那個所謂的詛咒了解得越多越好。\n祝你好運！
+say	[Ibrahim]\nOh, so what have you\nlearned about the Unlucky\nEmerald so far? Hmmm. Yes,\nvery intriguing. Good luck\nwith your research efforts~	[伊布拉印]\n喔，那你目前對不吉利的綠寶石了解了多少？\n嗯嗯。是的，非常有意思。\n祝你研究順利～
+say	[Ibrahim]\nHave you heard of\nthe Four Cursed Jewels?\nI wish to retrieve my\nDiamond of Destruction,\nbut whoever has it has\nkept it well hidden...	[伊布拉印]\n你聽說過四大詛咒寶石嗎？\n我想找回我的破滅之鑽石，\n但不管是誰拿走了它，都把它藏得很好……
+say	[Ibrahim]\nPsst, adventurer!\nYou're {*}, right?\nThere's something\nI'd like to discuss\nwith you in private!	[伊布拉印]\n噓，冒險者！\n你是{*}，對吧？\n我有件事想私下跟你談談！
+say	[Jhonnita]\nOh, it's always nice\nto see a new face~\nSo were you interested\nin selling or buying\na jewel? We only carry\nthe best. Hahahaha!	[喬尼達]\n喔，看到新面孔總是很開心～\n那麼，你是想賣寶石還是買寶石呢？\n我們只賣最好的。哈哈哈哈！
+menu	What's the most popular jewel?	最受歡迎的寶石是什麼？
+menu	Do you know Diamond of Destruction?	你知道破滅之鑽石嗎？
+say	[Jhonnita]\nAh, take a look at this\nlustrous ruby. Isn't it\njust breathtaking? It can\nbe yours for the specially\ndiscounted price of just\n1,000,000 zeny!	[喬尼達]\n啊，看看這顆閃亮的紅寶石。\n是不是美得讓人屏息？\n特價只要1,000,000 Zeny就是你的了！
+say	[Jhonnita]\nWait, where are you--?\nDamn, I shouldn't have\nmarked it up so much.\nRookie mistake, rookie\nmistake! I'm a professional!	[喬尼達]\n等等，你要去哪——？\n可惡，我不該把價錢喊那麼高的。\n菜鳥才會犯的錯，菜鳥才會犯的錯！\n我可是專業的！
+say	[Jhonnita]\nDiamond of Destruction?\nHeh heh! A rookie like you\nwouldn't appreciate its true\nvalue. I wanted it so badly,\nbut that Ibrahim was much\nluckier that I was...	[喬尼達]\n破滅之鑽石？\n嘿嘿！像你這種菜鳥是不會懂它真正價值的。\n我好想要它啊，可是那個伊布拉印的運氣比我好多了……
+say	[Jhonnita]\nIt makes me so upset to\nthink about how I lost to\nhim. All the big jewelers\nare trying to snatch up\nthe Four Cursed Jewels...\nBut only one showed up so far.	[喬尼達]\n一想到輸給他我就一肚子火。\n所有大珠寶商都在搶四大詛咒寶石……\n但到現在只出現了一顆。
+say	[Jhonnita]\nHey. You look familiar.\nYou're not one of my\nregulars, are you?\nNo, couldn't be.\nYou're not dressed\nrichly enough. No offense.	[喬尼達]\n嘿，你看起來很眼熟。\n你不是我的常客吧？\n不，不可能。\n你穿得不夠有錢。\n沒有冒犯的意思。
+say	[Jhonnita]\nSo you here to sell\nany Garlets, or did you\ncome to spend your life\nsavings on my jewels?	[喬尼達]\n你是來賣加勒結晶的，\n還是來把一輩子的積蓄花在我的寶石上的？
+menu	Show me some jewels...	給我看看寶石……
+menu	I have a rare emerald to sell...	我有一顆稀有的綠寶石要賣……
+say	[Jhonnita]\nIt couldn't hurt to\nshow you my wares, but...\nI doubt you can afford them.\nJewels aren't cheap, you know?	[喬尼達]\n給你看看我的商品是無妨，不過……\n我很懷疑你買不買得起。\n寶石可不便宜，你知道吧？
+say	[Jhonnita]\nOh, I get it now. You want\nto give one as a present to\nsome woman. Isn't that typical?\nCan't you come up with a more\ncreative way to buy some\nwoman's love? Huh?	[喬尼達]\n喔，我懂了。\n你想買一顆送給哪個女人吧。\n還真是老套啊？\n就不能想點更有創意的方法去贏得女人的心嗎？\n嗯？
+say	[Jhonnita]\nSorry, sweetheart, but\nI have a strict ''no window\nshopping'' policy. 	[喬尼達]\n抱歉啦，親愛的，\n我嚴格執行「只看不買免談」的規定。
+say	[Jhonnita]\nRare emerald, eh?\nIt better not be something\nlike a Garlet or a Zargon!\nSometimes you guys make\nthat kind of mistake.\nOkay, let's see...	[喬尼達]\n稀有的綠寶石，是嗎？\n最好不是加勒結晶或剎勒空結晶之類的東西！\n你們這些人有時候就是會搞錯。\n好，我看看……
+say	[Jhonnita]\n......\nUmm...	[喬尼達]\n……\n嗯……
+say	[Jhonnita]\n...........................Um.\nIt's an incredibly nice\nemerald, but I can't take\nthis off your hands. Er,\nwould you be on your way?	[喬尼達]\n………………………嗯。\n這是一顆非常棒的綠寶石，\n但我不能收下它。\n呃，你可以走了嗎？
+say	[{*}]\nHuh? But why?	[{*}]\n咦？為什麼？
+say	[Jhonnita]\nJ-just get out of my\nshop! Go... Go to Payon\nand talk to Kimeunbang!\nY-yeah, and don't come back!	[喬尼達]\n給、給我滾出我的店！\n去……去斐揚找金銀房！\n對、對，而且別再回來了！
+say	[Jhonnita]\nWhat'd I tell you, huh?\nI don't want you here\nin my shop anymore!	[喬尼達]\n我剛剛是怎麼說的，嗯？\n我不想再在我的店裡看到你了！
+say	[Jhonnita]\nLook, I'll level with you.\nRumors spread fast amongst\nus jewelers. Nobody will get\nnear you if they know you\nhave that jewel. You get it\nnow? Please... Stay back...	[喬尼達]\n好吧，我就跟你直說了。\n我們珠寶商之間的傳言傳得很快。\n要是知道你有那顆寶石，沒有人會靠近你的。\n現在懂了嗎？\n拜託……站遠一點……
+say	[Jhonnita]\nI don't want anything\nto do with your weird\nemerald or with you.\nAren't you leaving\nalready? Go away!	[喬尼達]\n我不想跟你那顆怪綠寶石扯上任何關係，\n也不想跟你扯上關係。\n你還不走嗎？\n走開！
+say	[Jhonnita]\nAre you here to buy or\nsell any jewels? I always\nbuy high and sell low.\nCome to me for all of\nyour gem related needs~	[喬尼達]\n你是來買寶石還是賣寶石的？\n我永遠高價收購、低價出售。\n跟寶石有關的需求，儘管來找我～
+say	[Kimeunbang]\nZzzz... Huh?\nWhy'd you wake me?\nSuch a good dream too.\nGo to another jewelry shop,\nI don't feel like opening up.	[金銀房]\nZzzz……嗯？\n你幹嘛吵醒我？\n我正在做好夢耶。\n去別家珠寶店吧，我不想開店。
+menu	Diamond of Destruction?	破滅之鑽石？
+say	[Kimeunbang]\nI'm just disappointed.\nI was so close to getting\nthat Diamond of Destruction.\nSo close! Belder, my business\npartner, actually snatched\nit up from some poor sap.	[金銀房]\n我只是很失望。\n我差一點就能拿到那顆破滅之鑽石了。\n就差那麼一點！\n我的生意夥伴貝爾德，從某個倒楣鬼手上把它弄到手了。
+say	[Kimeunbang]\nSomehow, Belder ended up\nreturning the jewel. I was\ngoing to buy the jewel from\nthe original owner, but then\nthis upstart jeweler got to\nit before I could. Damn it!	[金銀房]\n不知道為什麼，貝爾德最後把寶石還回去了。\n我本來打算跟原本的主人買，\n結果被一個新冒出來的珠寶商搶先了一步。\n可惡！
+say	[Kimeunbang]\nThis was a monumental\nfailure. I haven't been\nable to sleep, I don't want\nto work. Ugh. Well, thanks\nfor letting me get that off\nmy chest. I feel a bit better.	[金銀房]\n這真是天大的失敗。\n我一直睡不著，也不想工作。\n唉。好啦，謝謝你聽我吐苦水。\n我覺得好多了。
+say	[Kimeunbang]\nHere, take this as\na little gift. Not all of us\njewelers are as greedy\nas you think we are. Heh.	[金銀房]\n來，收下這個當作小禮物。\n我們珠寶商可不是每個人都像你想的那麼貪心。\n嘿。
+say	[Kimeunbang]\nOh! That diamond is the\nvery reason for my agony!\nI was so close to getting it...\nBut then someone got to the\ndiamond before I did. Argh!	[金銀房]\n喔！那顆鑽石正是我痛苦的根源！\n我差一點就拿到了……\n結果卻被別人搶先一步。\n啊啊！
+say	[Kimeunbang]\nI don't feel like opening\nmy shop any time soon, but\nyou can always come back later.	[金銀房]\n我最近都不想開店，\n不過你隨時可以再來。
+say	[Kimeunbang]\nOh, hello. Looks like\nI'm back in business~	[金銀房]\n喔，你好。\n看來我又重新開張了～
+menu	I have a jewel to sell.	我有一顆寶石要賣。
+menu	How are you?	你好嗎？
+say	[Kimeunbang]\nReally? Alright, just\ngive me a minute to\nappraise your gem.	[金銀房]\n真的嗎？好，\n給我一點時間鑑定你的寶石。
+say	[Kimeunbang]\n...........\n...........	[金銀房]\n…………\n…………
+say	[Kimeunbang]\nI'm sorry, but I just\ncan't buy this emerald.\nIt's... It's too big of\na risk. The rumors I keep\nhearing, they're just horrible.	[金銀房]\n抱歉，這顆綠寶石我實在不能買。\n風……風險太大了。\n我一直聽到的那些傳言，實在太可怕了。
+say	[Kimeunbang]\nHm? Where's this\njewel you were talking\nabout? Did you forget\nto bring it with you?	[金銀房]\n嗯？你說的寶石在哪裡？\n你忘了帶來嗎？
+say	[Kimeunbang]\nI don't even feel like\ntalking about my business.\nI've been considering closing\nup shop for good, actually.	[金銀房]\n我連生意的事都不想談。\n其實，我一直在考慮乾脆把店收掉算了。
+say	[Kimeunbang]\nNo jeweler around will\nbuy that cursed emerald.\nI'm really sorry. You can\ntry talking to Ibrahim, though.\nHe's the one that got that\nDiamond of Destruction.	[金銀房]\n這附近沒有珠寶商會買那顆被詛咒的綠寶石。\n真的很抱歉。\n不過你可以去找伊布拉印談談。\n破滅之鑽石就是他買到的。
+say	[Kimeunbang]\nUgh... The stress\nof the jewel business\nis finally getting to me.\nOh well, I've had a good run...	[金銀房]\n唉……\n珠寶生意的壓力終於把我壓垮了。\n算了，我也風光過一陣子了……
+say	[Leblo]\nOh, I've heard about\nyou. You're the one that's\nbeen asking questions about\nthe Diamond of Destruction.	[雷布羅]\n喔，我聽說過你。\n你就是到處打聽破滅之鑽石的那個人。
+say	[Leblo]\nDon't be so suprised:\nword travels fast in the\njewel industry. Well, if you\nwant to learn more, you'll\nhave to do something for\nme first. We have a deal?	[雷布羅]\n別那麼驚訝：\n珠寶業的消息傳得很快。\n嗯，如果你想知道更多，得先幫我做一件事。\n成交嗎？
+say	[Leblo]\nI've been suffering back\npain lately, and none of\nthe medicines do any good.\nI resorted to seeing this\nfamous doctor in Payon, but\nthen I totally screwed it up.	[雷布羅]\n我最近背痛得厲害，吃什麼藥都沒用。\n我只好去找斐揚一位有名的醫生，\n結果卻被我完全搞砸了。
+say	[Leblo]\nShe was such a nag, and\nI said something... unpleasant\nto her. Now she refuses to\nexamine me! But if I sent\nyou, then you could get\nsome medicine for me.	[雷布羅]\n她實在太囉唆了，我就對她說了些……不太好聽的話。\n現在她不肯幫我看病了！\n不過如果派你去，你就能幫我拿到藥。
+say	[Leblo]\nShe knows my symptoms\nso if you make her happy,\nshe'll give you my medicine...\nI hope. Anyway, her name is\n^0000FFWola^000000, and she's in Payon.	[雷布羅]\n她知道我的症狀，所以只要你讓她開心，\n她就會把我的藥給你……希望啦。\n總之，她的名字叫^0000FF月兒^000000，在斐揚。
+say	[Leblo]\nOh, yeah? Well, that's\nfine with me. I don't\nhave anything to lose.	[雷布羅]\n喔，是嗎？\n好吧，我無所謂。\n反正我也沒什麼損失。
+say	[Leblo]\nPlease look for a female\ndoctor named ^0000FFWola^000000 in Payon.\nDo what you can to get my\nmedicine from her... Oh,\nand try to be nice~ 	[雷布羅]\n請去斐揚找一位叫^0000FF月兒^000000的女醫生。\n盡量想辦法從她那裡拿到我的藥……\n喔，還有，態度要好一點～
+say	[Leblo]\nOh? Is that... Is that my\nmedicine? Thank goodness!\n Hm? Oh, so I misunderstood\n her. I thought she was awfully\n arrogant, but she was just\n concerned for my health.	[雷布羅]\n喔？那……那是我的藥嗎？\n謝天謝地！\n嗯？喔，原來是我誤會她了。\n我還以為她很傲慢，\n其實她只是擔心我的健康。
+say	[Leblo]\nI better make it a point\nto properly apologize to\nher the next time I see her.	[雷布羅]\n下次見到她的時候，我一定要好好跟她道個歉。
+say	[Leblo]\nRight, I need to tell\nyou about the Diamond of\nDestruction. Listen carefully.\nA while ago, a young couple\ntried to sell me that very\njewel. Suspicious, eh?	[雷布羅]\n對了，我得告訴你破滅之鑽石的事。\n仔細聽好。\n前陣子，有一對年輕男女想把那顆寶石賣給我。\n很可疑吧？
+say	[Leblo]\nI had no interest in\nbuying it, so I actually\noffered them a much lower\nprice than they hoped.\nNow that I think about it...	[雷布羅]\n我沒興趣買，\n所以其實開了一個比他們期望低很多的價錢。\n現在想想……
+say	[Leblo]\nThat man and woman looked\nlike the members of that\ninfamous Z Gang. Heh!\nI should have reported it,\nbut... You know. Back\npain and all that.	[雷布羅]\n那對男女看起來像是那個惡名昭彰的Z團成員。\n嘿！\n我應該去舉報的，可是……你知道的。\n背痛之類的嘛。
+say	[Leblo]\nI hear the Rogue Guild\nis secretly investigating\nthe Z Gang, so that couple\nmust have plenty of enemies.\nSo... Yeah. The Z Gang has\nthe Diamond of Destruction.	[雷布羅]\n聽說流氓公會正在秘密調查Z團，\n所以那對男女一定有很多仇家。\n所以……沒錯。\n破滅之鑽石在Z團手上。
+say	[Leblo]\nYou should talk with one\nof the investigators of the\nRogue Guild if you want to\nlearn more about the Z Gang.\nPretty useful info, huh?\nTake care, my friend.	[雷布羅]\n如果你想多了解Z團，\n應該去找流氓公會的調查員談談。\n很有用的情報吧？\n保重了，朋友。
+say	[Leblo]\nHm? I'm sorry, but\nI'm pretty busy with\nall my other customers.\nBesides, you don't strike\nme as a jewel seller or\nbuyer. Please excuse me...	[雷布羅]\n嗯？抱歉，我正忙著招呼其他客人。\n而且，你看起來也不像是來賣寶石或買寶石的。\n失陪了……
+say	[Leblo]\nOh, hey. Did you\nhave any business\nwith me today?	[雷布羅]\n喔，嘿。\n你今天找我有什麼事嗎？
+say	[Leblo]\nOh, yeah? Well then,\nI'm curious now. You\nmind if I take a look?	[雷布羅]\n喔，是嗎？\n那我倒是好奇了。\n介意讓我看看嗎？
+say	[Leblo]\nNow, what do we ha--\nOh. I'm sorry, but I just\ncan't buy this. I hate to\nbreak it to you, but I hear\nthat thing has an awful curse.\nSee what you can do about that!	[雷布羅]\n來看看是什麼——\n喔。抱歉，這個我實在不能買。\n雖然不想潑你冷水，但我聽說那東西有可怕的詛咒。\n你自己想想辦法吧！
+say	[Leblo]\nHmm. The jewel\nyou were just\ntalking about...\nDid you remember\nto bring it with you?	[雷布羅]\n嗯。你剛才說的寶石……\n你有記得帶來嗎？
+say	[Leblo]\nOh, yeah? Well, that's\nfine too. No skin off\nmy nose, that's what\nI always say.	[雷布羅]\n喔，是嗎？\n那也無妨。\n反正跟我無關，我一向這麼說。
+say	[Leblo]\nOh. I'm sorry, but I just\ncan't buy this. I hate to\nbreak it to you, but I hear\nthat thing has an awful curse.\nSee what you can do about that!	[雷布羅]\n喔。抱歉，這個我實在不能買。\n雖然不想潑你冷水，但我聽說那東西有可怕的詛咒。\n你自己想想辦法吧！
+say	[Leblo]\nI'm sorry that you're\nthe one that currently\nhas that jewel. Hopefully,\nthe curse is just a rumor...\nBut, well, I didn't get this\nold by taking chances...	[雷布羅]\n很遺憾現在拿著那顆寶石的人是你。\n希望詛咒只是謠言……\n不過，嗯，我能活到這把年紀，靠的就是不冒險……
+say	[Leblo]\nHello, are you interested\nin buying or selling any\nprecious jewels?	[雷布羅]\n你好，有興趣買賣珍貴的寶石嗎？
+say	[{*}]\nHello? I'm here to\nsee Doctor Wola.	[{*}]\n你好？\n我是來找月兒醫生的。
+say	[Wola]\nOh... Ah... Um...	[月兒]\n喔……啊……呃……
+say	[{*}]\nExcuse me, but do you\nknow where I can find her?	[{*}]\n不好意思，請問你知道在哪裡可以找到她嗎？
+say	[Wola]\nI, um...\nOh no! Wah!\nSee what you did?!	[月兒]\n我、呃……\n喔不！哇！\n你看你做了什麼好事？！
+say	[{*}]\nI... I don't know\nwhat you're talking\nabout. I'm just wanted\nto talk to Doctor Wola.	[{*}]\n我……我不知道你在說什麼。\n我只是想找月兒醫生談談。
+say	[Wola]\nI'm Doctor Wola!\nAnd look! You made me\ndrop the herbal medicine\nI was brewing! The pot\nis all broken now...	[月兒]\n我就是月兒醫生！\n你看！你害我把正在熬的草藥弄掉了！\n鍋子全破了……
+say	[{*}]\nHuh? Oh, I'm...\nI'm really sorry.	[{*}]\n咦？喔，我……\n真的很抱歉。
+say	[Wola]\nThat's... That's\nquite alright. It's\nmy fault, really.\nWaaah~! My pot!	[月兒]\n沒……沒關係。\n其實是我的錯。\n哇啊啊～！我的鍋子！
+say	[{*}]\nI'm sorry, I don't know\nwhat's going on exactly.\nWas that pot expensive?	[{*}]\n抱歉，我不太清楚到底發生了什麼事。\n那個鍋子很貴嗎？
+say	[Wola]\nOh, I'm acting stupid\nagain! I don't have time\nto cry over a broken pot!\nI need to check my hands\nfor any cuts! If they're\nhurt, I can't help anyone!	[月兒]\n喔，我又在犯傻了！\n沒時間為了一個破鍋子哭了！\n我得檢查我的手有沒有割傷！\n手受傷的話，我就沒辦法幫任何人了！
+say	[{*}]\nThat's, uh, that\nsounds pretty serious.\nSo how are your hands?\nThey don't hurt, do they?	[{*}]\n那、呃，聽起來很嚴重。\n那你的手怎麼樣？\n不會痛吧？
+say	[Wola]\nOooh, never mind that!\nThey're fine, thank goodness.\nWhat's important now is that\nyou help me fix my herbal\nmedicine pot. You're partly\nresponsible, you know.	[月兒]\n喔喔，那不重要！\n手沒事，謝天謝地。\n現在重要的是，你要幫我修好熬草藥的鍋子。\n你也有一部分責任喔。
+say	[{*}]\nOkay. Just tell\nme what I should do.\nHold on, I came here to\nask you if you'd give me\nsome medicine. You see--	[{*}]\n好吧，告訴我該怎麼做。\n等等，我是來請你給我一些藥的。\n是這樣的——
+say	[Wola]\nPerfect! All the more\nreason you should help\nme fix this pot! I can't\nmake any medicine without\nthis pot now, can I? Let's\nsee... I'll need glue, glue...	[月兒]\n太好了！那你更應該幫我修好這個鍋子了！\n沒有這個鍋子，我就做不出任何藥了，不是嗎？\n我看看……需要黏著劑，黏著劑……
+say	[Wola]\nHurry and get\n^0000FF20 Fine Sands^000000,\n^0000FF5 Empty Bottles^000000,\n^0000FF10 Brigans^000000, and\n^0000FF10 Soft Blades of Grass^000000.\nThere's no time to waste!	[月兒]\n快去拿\n^0000FF20個黃晶沙^000000、\n^0000FF5個空瓶^000000、\n^0000FF10個布里刊^000000和\n^0000FF10個柔軟的草葉^000000來。\n沒時間浪費了！
+say	[{*}]\nYou... You got it.	[{*}]\n知……知道了。
+say	[Wola]\nGood, you're back.\nSo you brought everything\nI need to glue my pot\nback together again?	[月兒]\n很好，你回來了。\n我黏鍋子需要的東西都帶來了嗎？
+say	[Wola]\nGreat. Give them here.\nI should grind this, mix\nthat... Wait, was that right?\nWhat were these for again?\nArgh, I'm acting stupid again!\nYou mind not watching me?	[月兒]\n太好了，拿過來吧。\n這個要磨碎，那個要混合……\n等等，是這樣嗎？\n這些是要做什麼用的？\n啊啊，我又在犯傻了！\n你可以不要一直看著我嗎？
+say	[Wola]\nJust... Just sit in\nthat corner, don't say\nanything, and wait till\nI say I'm done, okay?!	[月兒]\n你就……就坐在那個角落，什麼都別說，\n等我說好了再說，好嗎？！
+say	[Wola]\n...............................\n...............................\n...............................	[月兒]\n…………………………\n…………………………\n…………………………
+say	[Wola]\n...............................\n...............................\n...............................\n...............................	[月兒]\n…………………………\n…………………………\n…………………………\n…………………………
+say	[Wola]\n...............................\n...............................\n...............................\n...............................\n...............................	[月兒]\n…………………………\n…………………………\n…………………………\n…………………………\n…………………………
+say	[Wola]\nThere. It's finally\nfixed. Oh wait, did you\nsay something about needing\nsome medicine? I completely\nforgot about that for a while.\nWhat did you say exactly?	[月兒]\n好了，終於修好了。\n喔等等，你剛才是不是說需要什麼藥？\n我完全忘了這件事。\n你剛剛到底說了什麼？
+menu	Will you go out with me?	可以跟我交往嗎？
+menu	Leblo's back medicine?	雷布羅的背痛藥？
+say	[Wola]\n^666666*Blush*^000000 But it's too\nearly for us to just go\non a date. I'm sorry, it's...\nI have someone in mind.\nStill, I'm flattered that\nyou think of me that way.	[月兒]\n^666666*臉紅*^000000 可是我們現在就約會還太早了。\n對不起，我……我已經有喜歡的人了。\n不過，你這樣看待我，我還是很開心。
+say	[Wola]\nWow, I can't believe\nI'm turning you down--\na little surprised,\nactually. But yes.\nI have someone I like.\nAnd it's not really you. Sorry.	[月兒]\n哇，真不敢相信我竟然在拒絕你——\n其實有點意外。\n不過沒錯，我有喜歡的人了。\n而且不太是你。\n對不起。
+say	[Wola]\nLeblo... Oh, that\nman in Geffen? Finally...\nHe has the sense to send\nsomeone to get his meds.\nI already prepared it.\nWhere did I put it now?	[月兒]\n雷布羅……喔，吉芬的那個男人？\n終於……他總算懂得派人來拿藥了。\n我早就準備好了。\n我放到哪裡去了呢？
+say	[Wola]\nI want to double check\nhis medicine first so\nplease tell him that I'll\nhave it delivered to him\nshortly. In a while, maybe?	[月兒]\n我想先再確認一次他的藥，\n所以請告訴他，我很快就會把藥送過去。\n大概過一陣子吧？
+say	[{*}]\nUm, you're not mad or\nanything? I gathered that\nyou didn't like him much...	[{*}]\n呃，你不生氣嗎？\n我以為你不太喜歡他……
+say	[Wola]\nWhat are saying?\nI'm a doctor: we're duty\nbound to heal everyone we can!\nThat's not to say that some\npatients suffer longer and\nmore painful treatment...	[月兒]\n你在說什麼？\n我是醫生：我們有義務治好每一個能治的人！\n當然，這不代表有些病人不會經歷比較漫長、比較痛苦的治療……
+say	[{*}]\n(^666666She hates him!\nBut I guess Leblo's life\nshould be okay in her hands.^000000)	[{*}]\n（^666666她很討厭他！\n不過我想雷布羅的命交到她手上應該還沒問題。^000000）
+say	[Wola]\nAlright, just let Leblo\nknow that I'm taking care\nof him, that his life should\nbe okay in my hands. I need\nto get back to work: please\ntake care of yourself!	[月兒]\n好了，告訴雷布羅我會照顧他，\n他的命交到我手上應該沒問題。\n我得回去工作了：\n請好好保重！
+say	[Wola]\nSorry, I completely\nmissed what you said\nearlier. Something about\nneeding medicine from me?	[月兒]\n抱歉，你剛才說的話我完全沒聽到。\n是說需要我給你什麼藥嗎？
+say	^666666*Blush*^000000 But it's too\nearly for us to just go\non a date. I'm sorry, it's...\nI have someone in mind.\nStill, I'm flattered that\nyou think of me that way.	^666666*臉紅*^000000 可是我們現在就約會還太早了。\n對不起，我……我已經有喜歡的人了。\n不過，你這樣看待我，我還是很開心。
+say	[Wola]\nFood has a dramatic\neffect on your body:\ntreat it like a drug, and\nwatch what you eat. Oh,\nand do your research!	[月兒]\n食物對身體的影響很大：\n要把它當作藥一樣看待，注意你吃的東西。\n喔，還有，要自己做功課！
+say	[Wola]\nYou know, your lifestyle\nand habits determine\nyour health in the future.\nTake care of yourself!	[月兒]\n你知道嗎，你的生活方式和習慣會決定你將來的健康。\n要好好照顧自己喔！
+say	[Wola]\nOh, how can this be\nhappening? What \nshould I do?	[月兒]\n喔，怎麼會這樣？\n我該怎麼辦？
+say	[Investigator]\nOh, remember me?\nIt's been a long time\nso I can't blame you:\nI was there when you\nfirst joined our guild!\nSo what brings you here?	[調查員]\n喔，還記得我嗎？\n已經很久了，你不記得也不能怪你：\n你剛加入我們公會的時候我也在場！\n那麼，你來這裡有什麼事？
+menu	Ask About the Z Gang	詢問Z團的事
+say	[Investigator]\nAh, Z Gang, you said?	[調查員]\n啊，你說Z團？
+say	[Investigator]\nOh, yeah, we're investigating\nthose guys. We actually found\ntheir hideout, but then they\nescaped before we could even\ncatch them. Wily bastards...\nI think they were tipped off!	[調查員]\n喔，對，我們正在調查那些傢伙。\n其實我們找到了他們的藏身處，\n但在我們抓到他們之前就被他們逃走了。\n狡猾的混蛋……\n我覺得是有人通風報信！
+say	[Investigator]\nA few of our Rogue agents\nare investigating the hideout,\nbut I doubt they can find\nanything useful there.	[調查員]\n我們有幾個流氓探員正在調查那個藏身處，\n但我懷疑他們能找到什麼有用的東西。
+menu	Where's the hideout?	藏身處在哪裡？
+say	[Investigator]\nWell, it's a large\nwarehouse over in Comodo.\nYou're free to scope out\nthe place if you really want.\nBut chances are slim that\nyou'll find anything at all.	[調查員]\n嗯，那是克魔島的一間大倉庫。\n如果你真的想去，可以自己去探查一下。\n不過找到東西的機會很渺茫。
+say	[Investigator]\nHey, how's it going?\nYou ever consider joining\nthe Rogues? It'd be a lot\nof fun. You're welcome to\nlook around, so feel free\nto ask me any questions.	[調查員]\n嘿，你好嗎？\n你有考慮過加入流氓嗎？\n會很好玩喔。\n歡迎四處看看，有什麼問題儘管問我。
+say	[Investigator]\nWell, I'm not sure if\nI can just tell you that\nkind of information. I mean,\nyou're not a member of our\nguild... Yet. What can I do?	[調查員]\n嗯，我不確定能不能直接告訴你這種情報。\n我是說，你又不是我們公會的成員……\n還不是。\n我該怎麼辦呢？
+say	[Investigator]\nI got it. I'll just tell my\nboss that you bribed me\nwith 10,000 zeny. Not too\nmuch, is it? We Rogues are\npretty bad... But not that bad.	[調查員]\n有了。\n我就跟老大說你用10,000 Zeny賄賂我。\n不算太多吧？\n我們流氓是挺壞的……但也沒那麼壞。
+menu	Sounds good!	好啊！
+menu	Never mind, I'll find it myself...	算了，我自己去找……
+say	[Investigator]\nThanks for the money~\nOf course, if you became\na Rogue, this amount is\nnothing compared to what\nyou can gank. ^666666*Ahem*^000000	[調查員]\n謝謝你的錢～\n當然，如果你成為流氓，\n這點錢跟你能撈到的相比根本不算什麼。\n^666666*咳咳*^000000
+say	[Investigator]\nThe Z Gang's old hideout\nis a large warehouse over\nin Comodo. I doubt you'll\nfind anything there, but\nyou can go check it out. 	[調查員]\nZ團以前的藏身處是克魔島的一間大倉庫。\n我懷疑你能在那裡找到什麼，\n不過你可以去看看。
+say	[Investigator]\nAw, what am I gonna\ndo if my boss askes to\nsee the money? We've got\nto make this bribe authentic!	[調查員]\n唉，要是老大要看錢，我該怎麼辦？\n這筆賄賂得做得像真的一樣才行！
+say	[Investigator]\nBe my guest, maybe it'll be\na good learning experience.\nBut yeah, come back when\nyou think about changing\nyour job, okay? Be a Rogue~	[調查員]\n請便，說不定會是個不錯的學習經驗。\n不過啊，哪天想轉職的話就回來吧，好嗎？\n來當流氓吧～
+say	[Investigator]\nWhoa, what are you doin'\nhere? I've got no beef with\nyou, but some Rogues, see,\nsome Rogues, have got a \nlot of beef. Uh, what'd you\nwant? Not a fight, I hope.	[調查員]\n哇，你在這裡幹嘛？\n我跟你是沒什麼過節，不過有些流氓，\n你懂的，有些流氓對你們可是很有意見。\n呃，你想幹嘛？\n希望不是來打架的。
+say	[Investigator]\nThose guys have been\nbothering everyone!\nYeah, I guess you can\nsay we're united on this.	[調查員]\n那些傢伙一直在找大家麻煩！\n是啊，我想在這件事上我們算是同一陣線的。
+say	[Investigator]\nUh, I can't just give\nyou that information\nif you're not a member\nof our guild. But since\nwe're together on this,\nI'll just ask for 10,000 zeny.	[調查員]\n呃，你不是我們公會的人，我不能就這樣把情報給你。\n不過既然我們在這件事上是同一陣線，\n我就只收你10,000 Zeny吧。
+menu	Forget it...	算了……
+say	[Investigator]\nRight on, right on.\nAlright, I didn't charge\nyou much since the hideout\nis a large warehouse in\nComodo where I doubt you'll\nfind anything. But who knows? 	[調查員]\n很好，很好。\n我沒跟你收多少錢，\n因為那個藏身處是克魔島的一間大倉庫，\n我懷疑你能在那裡找到什麼。\n不過誰知道呢？
+say	[Investigator]\nHey, this isn't enough\nmoney. I thought people\nin your job made more\nzeny than this everyday!	[調查員]\n喂，錢不夠啦。\n我還以為做你這行的每天賺的Zeny不只這些！
+say	[Investigator]\nAlright, but I think\nyou'll need a little\nextra help finding that\nplace. I mean, Rogues are\nhiding experts, and even\nwe had some trouble!	[調查員]\n好吧，不過我覺得你要找到那個地方，可能需要一點額外的幫助。\n我是說，流氓可是躲藏的專家，連我們都費了一番功夫！
+say	[Investigator]\nGeez, I'm so sleepy...\nEveryone's out on a mission,\nand I'm stuck here on guard\nduty. When can I see some\naction again? Ugh! Rogues\nhate standing in one place!	[調查員]\n唉，好睏……\n大家都出任務去了，只有我被困在這裡站崗。\n什麼時候才能再有點行動啊？\n唉！流氓最討厭待在同一個地方了！
+say	[Investigator]\nHey, pal. You part\nof the guild? Nice.\nIf they sent you to help\nout, well, there's nothing\nto do here. This place is\npretty much cleaned out.	[調查員]\n嘿，老兄。\n你是公會的人？不錯嘛。\n如果他們派你來幫忙，嗯，這裡沒什麼事好做的。\n這地方差不多都被搬空了。
+say	[Investigator]\nWhat do you want?\nOh, your guild musta\nsent you to help out.\nYeah. We investigated.\nDidn't find anything.\nThe Z Gang's long gone.	[調查員]\n你想幹嘛？\n喔，一定是你的公會派你來幫忙的。\n是啊，我們調查過了。\n什麼也沒找到。\nZ團早就跑了。
+say	[Investigator]\nFeel free to look\naround, but if you ask\nme, it's a waste of time.	[調查員]\n你可以隨便看看，\n不過要我說，這根本是浪費時間。
+say	[Investigator]\nYeesh, I'm stuck here\ntill I receive my new\norders from the guild.\nThey didn't... They didn't\nforget about me, did they?	[調查員]\n唉，在公會下新命令之前，我都得困在這裡。\n他們沒有……他們沒有把我忘了吧？
+say	^3355FFThere is a small\nsafe hidden under the\nshadows of these boxes.^000000	^3355FF這些箱子的陰影下藏著一個小保險箱。^000000
+say	[{*}]\nLooks like the Z Gang\nforgot to take this with\nthem in their rush to escape.\nHmmm... How do I open this?\nIs there a key, a switch,\nsomething I can use?	[{*}]\n看來Z團匆忙逃走的時候忘了把這個帶走。\n嗯……要怎麼打開呢？\n有沒有鑰匙、開關之類可以用的東西？
+say	[{*}]\nHey, the safe opened!\nThose switches must have\ndone the trick. Now...\nLet's look inside.	[{*}]\n喔，保險箱打開了！\n一定是那些開關起了作用。\n那麼……來看看裡面有什麼。
+say	[{*}]\nAwesome! It's a huge\nred diamond! Is this\nIbrahim's Diamond\nof Destruction?	[{*}]\n太棒了！是一顆超大的紅色鑽石！\n這就是伊布拉印的破滅之鑽石嗎？
+say	[Investigator]\nZzz... Zzz...	[調查員]\nZzz……Zzz……
+say	[{*}]\nLucky for me, this\nguy is asleep. I better\nsneak out of here, and\nreturn this big diamond\nto Ibrahim as soon as I can.	[{*}]\n幸好這傢伙睡著了。\n我最好偷偷溜出去，\n盡快把這顆大鑽石還給伊布拉印。
+say	[{*}]\nThere was something here\nfixed to the ground, but now\nit looks like something yanked\nit out forcefully. How weird.	[{*}]\n這裡原本有個東西固定在地上，\n但現在看起來被人硬生生拔走了。\n真奇怪。
+say	[{*}]\nWhat is this?\nOh well, I don't\nthink it's important.	[{*}]\n這是什麼？\n算了，應該不重要吧。
+say	^3355FFThere is a tiny\nswitch on the ground\nnear the whiskey barrels.^000000	^3355FF威士忌酒桶旁邊的地上有一個很小的開關。^000000
+say	[{*}]\nWas this here before?\nWhat happens if I press\nthis teeny little switch?	[{*}]\n這個本來就在這裡嗎？\n按下這個小小的開關會怎樣呢？
+say	^3355FF*Click Click*^000000	^3355FF*喀喀*^000000
+say	[{*}]\nThat sound...!\nSomething happened,\nbut what could it be?	[{*}]\n那個聲音……！\n好像發生了什麼事，會是什麼呢？
+say	^3355FFThere is a tiny\nswitch on the ground\nunder the boxes' shadows.^000000	^3355FF箱子陰影下的地上有一個很小的開關。^000000
+say	====National Wanted Notice====\nPlease report any information\nregarding these criminals to\nthe Rune-Midgarts Kingdom's\nHomeland Security Office.	====全國通緝令====\n關於以下罪犯的任何情報，\n請向盧恩-米德加茲王國國土安全局通報。
+say	====National Wanted Notice====\n^0000ffLouis Von Silokens^000000 - Human Male\n^0000ffMartha Hertizan^000000 - Human Female\n^0000ffCatfoii^000000 - Pet Cat	====全國通緝令====\n^0000ff路易斯．馮．席洛肯斯^000000－人類男性\n^0000ff瑪莎．赫蒂贊^000000－人類女性\n^0000ff凱特佛伊^000000－寵物貓
+say	====National Wanted Notice====\nThese infamous members\nof the Z Gang are suspected\nof stealing national treasure,\ncommitting fraud, forgery,\nand promoting overall\ndepravity and immorality.	====全國通緝令====\n這幾名Z團惡名昭彰的成員，\n涉嫌竊取國寶、詐欺、偽造文書，\n以及散播各種墮落與敗德的行為。
+say	====National Wanted Notice====\nAnyone that captures\nthe listed criminals will\nbe rewarded with the Book\nof Forbidden Mystery, one\nof the kingdom's treasures.	====全國通緝令====\n凡是逮捕上列罪犯者，\n將獲得王國寶物之一「禁止的神秘術書」作為獎賞。
+say	[Chief Officer]\nEver since you captured\nthe Z Gang, crime has gone\ndown to an all time low.\nThanks for helping us out~	[保安隊長]\n自從你逮到Z團之後，犯罪率降到了歷史新低。\n謝謝你的幫忙～
+say	[Chief Officer]\nPeace never lasts long...\nSome other fiends will\nreplace the Z Gang soon.\nWhen that happens, I hope\nwe can count on you again.	[保安隊長]\n和平總是無法長久……\n很快就會有其他惡徒取代Z團。\n到時候，希望我們還能再仰賴你。
+say	[Chief Officer]\nYou're carrying far too\nmuch right now. Please\nlighten your load by\nplacing your items\nin the Kafra Storage.	[保安隊長]\n你現在帶的東西太多了。\n請把物品存放到卡普拉倉庫，減輕一下負擔。
+say	[Chief Officer]\nAdventurers, this is\nyour chance to protect\nand serve your country!\nPlease read the National\nWanted Notice for more details.	[保安隊長]\n冒險者們，這是你們保家衛國的機會！\n詳情請閱讀全國通緝令。
+say	[Chief Officer]\nAttention, attention.\nThe Homeland Security Office\nof the Rune-Midgarts Kingdom\nis looking for any information\nregarding the Z Gang.	[保安隊長]\n注意，注意。\n盧恩-米德加茲王國國土安全局正在徵求任何有關Z團的情報。
+say	[Chief Officer]\nThere are three members:\nLouis Von Silokens a.k.a.\nLouis, Martha Hertizan a.k.a.\nMartha, and Catfoii a.k.a.\nCatfoii must be captured!	[保安隊長]\n成員共有三名：\n路易斯．馮．席洛肯斯，又名路易斯；\n瑪莎．赫蒂贊，又名瑪莎；\n以及凱特佛伊，又名凱特佛伊。\n務必將他們逮捕歸案！
+say	[Chief Officer]\nOh, were you interested\nin pursuing the criminals\nlisted in the Wanted notice?\nI'm sorry, but you're not\nready for that kind of task...\nBut I encourge you to train!\nThank you.	[保安隊長]\n喔，你有興趣追捕通緝令上的罪犯嗎？\n抱歉，你還沒準備好接下這種任務……\n不過我鼓勵你多加修練！\n謝謝。
+say	[Chief Officer]\nHello, Rune-Midgartian.\nWhat brings you here?	[保安隊長]\n你好，盧恩-米德加茲的國民。\n有什麼事嗎？
+menu	National Wanted Notice	全國通緝令
+menu	Z Gang	Z團
+menu	What crimes did Z Gang commit?	Z團犯了什麼罪？
+say	[Chief Officer]\nAh, were you interested\nin pursuing the Z Gang?\nPlease carefully read the\nWanted notice posted right\nnext to me. We desperately\nneed help to catch them.	[保安隊長]\n啊，你有興趣追捕Z團嗎？\n請仔細閱讀貼在我旁邊的通緝令。\n我們非常需要幫手來抓住他們。
+say	[Chief Officer]\nIf you want to learn\nmore about the Z Gang,\nI suggest talking to\na knight named Valdes.\nHe's fairly familiar with\ntheir brand of antics.	[保安隊長]\n如果你想多了解Z團，\n建議你去找一位叫發兌司的騎士談談。\n他對那幫人的伎倆相當熟悉。
+say	[Chief Officer]\nUnfortunately, I fear\nthat he may be ashamed\nof his failure to catch\nthem. However, I am sure\nthat he will be of service\nin your quest for justice.	[保安隊長]\n可惜，恐怕他對自己沒能抓到他們感到很羞愧。\n不過我相信，在你伸張正義的路上，他一定能幫上忙。
+say	[Chief Officer]\nYou wanted to know more\nabout the Z Gang members?\nI don'tknow much about them,\nbut I can divulge what\nlittle I've heard.	[保安隊長]\n你想多了解Z團的成員？\n我知道的不多，\n不過可以把我聽到的一點消息告訴你。
+menu	Louis	路易斯
+menu	Martha	瑪莎
+menu	Catfoii	凱特佛伊
+menu	Book of Forbidden Mystery?	禁止的神秘術書？
+say	[Chief Officer]\nLouis Von Silokens was\nthe third son of the noble\nSilokens family which was\nruined many years ago.\nAccording to record, he failed\nMagic Academy three times.	[保安隊長]\n路易斯．馮．席洛肯斯是多年前沒落的貴族席洛肯斯家的三男。\n根據記錄，他魔法學院考了三次都沒考上。
+say	[Chief Officer]\nIt is believed that he formed\nthe Z Gang as a result of\nhis personal failure. He\nalso stole the Book of\nForbidden Mystery from\nthe Royal Library.	[保安隊長]\n一般認為，他是因為個人的挫敗才組成了Z團。\n他還從皇家圖書館偷走了禁止的神秘術書。
+say	[Chief Officer]\nWe must capture him and\nretrieve that book before\nhe can abuse its power.\nWe need the help of the\npeople in order to find him\nand bring Louis to justice!	[保安隊長]\n我們必須在他濫用那本書的力量之前逮捕他，把書拿回來。\n我們需要民眾的協助，才能找到路易斯，將他繩之以法！
+say	[Chief Officer]\nMartha Hertizan is the\nsecond daughter of Alberta's\nHertizan family. No one knows\nwhy she ran away from home\nat the age of twenty.	[保安隊長]\n瑪莎．赫蒂贊是艾爾貝塔赫蒂贊家的次女。\n沒有人知道她為什麼在20歲那年離家出走。
+say	[Chief Officer]\nMartha handles the Z Gang's\nfinances. It's a shame that\nsuch a talented merchant\nhas stooped to thievery. 	[保安隊長]\n瑪莎負責Z團的財務。\n那麼有才華的商人竟然淪落到當小偷，真是可惜。
+say	[Chief Officer]\nWe initially believed\nthat Catfoii was just\nLouis and Martha's pet\ncat... But it's actually a\nmaster criminal. Approach\nit with extreme caution!	[保安隊長]\n我們一開始以為凱特佛伊只是路易斯和瑪莎養的寵物貓……\n但牠其實是個犯罪大師。\n接近牠時要格外小心！
+say	[Chief Officer]\nThat's all I know about\nthat animal. The true\nnature of Catfoii is\nshrouded in mystery.	[保安隊長]\n關於那隻動物，我知道的就只有這些。\n凱特佛伊的真面目仍然是個謎。
+say	[Chief Officer]\nOut of all their crimes,\ntheir theft of the Book of\nForbidden Mystery poses the\ngreatest danger to the kingdom.\nIf they misuse that book, it\nwill cause grave disaster.	[保安隊長]\n在他們犯下的所有罪行中，\n偷走禁止的神秘術書對王國的威脅最大。\n要是他們濫用那本書，將會釀成嚴重的災難。
+say	[Chief Officer]\nThat damned Z Gang seems\nto be in the center of all the\ncrime that's happening in\nRune-Midgarts. They caused\na riot in Geffen by spreading\nrumors about ghosts...	[保安隊長]\n那個可惡的Z團似乎是盧恩-米德加茲所有犯罪的核心。\n他們在吉芬散播鬧鬼的謠言，引起了暴動……
+say	[Chief Officer]\nThey poisoned the\ndrinking water in the\nwells of Payon, seized\ncountless goods, profited\noff illegal trade... The list\njust keeps going on and on...	[保安隊長]\n他們在斐揚的井水裡下毒，\n搶奪了數不清的貨物，靠非法交易牟利……\n罪狀多到數不完……
+say	[Chief Officer]\nOh, you were that nice\nadventurer that dropped\nby the other day. How\nmay I help you?	[保安隊長]\n喔，你就是前幾天來過的那位好心冒險者。\n有什麼能幫你的嗎？
+say	[Chief Officer]\nWhat's that?! You really\nfound the Z Gang's hideout,\ncaptured them, and retrieved\nthe forbidden book?	[保安隊長]\n什麼？！\n你真的找到了Z團的藏身處，逮到了他們，還把禁書拿回來了？
+say	[Chief Officer]\nSplendid! Just splendid!\nOn behalf of the king,\nlet me give you a well\ndeserved reward. Thank\nyou for your work on\nbehalf of our kingdom!	[保安隊長]\n太好了！真是太好了！\n讓我代表國王頒給你應得的獎賞。\n感謝你為王國所做的一切！
+say	[Chief Officer]\nYour bravery and ardent\npatriotism will forever\nbe recorded in the annals\nof Rune-Midgarts history.\nCongratulations! 	[保安隊長]\n你的勇氣與熾熱的愛國心，\n將永遠記載在盧恩-米德加茲的史冊上。\n恭喜你！
+say	[Chief Officer]\nAll those that oppose\nthe peace and safety of\nour kingdom will not be\nspared the fury of our\nrighteous swords!	[保安隊長]\n凡是危害我國和平與安全的人，\n都逃不過我們正義之劍的制裁！
+say	[Valdes]\n^666666*Urp*^000000 What?\nYou here to... \nUm, commiserate\nabout failing life too?	[發兌司]\n^666666*嗝*^000000 幹嘛？\n你也是來……\n呃，一起感嘆人生失敗的嗎？
+say	[{*}]\nAre you Valdes?\nI came to ask you\nfor your help...	[{*}]\n你是發兌司嗎？\n我是來請你幫忙的……
+say	[Valdes]\n^666666*Hiccup*^000000 Why~?\nI'm-I'm no good\nto anybody anymore!	[發兌司]\n^666666*嗝*^000000 為什麼～？\n我、我已經對誰都沒用了！
+menu	Ask About Z Gang	詢問Z團的事
+menu	The chief officer is worried about you.	保安隊長很擔心你。
+say	[Valdes]\nThat Z Gang...\nRuined my life!\nMy career, my pension...\nIt's all gone because\nof those damn criminals!	[發兌司]\n那個Z團……\n毀了我的人生！\n我的前途、我的退休金……\n全都因為那些可惡的罪犯沒了！
+say	[Valdes]\nYou? Capture them?\nGood luck! Just... Just\ntry not to end up like me.\nOh, you want info-information?\n^666666*Hic*^000000 Heh, scratch my back,\nwell, you know the rest.	[發兌司]\n你？抓他們？\n祝你好運啦！\n只是……只是別落得跟我一樣。\n喔，你要情、情報？\n^666666*嗝*^000000 嘿，你幫我，我就幫你，\n你懂的。
+say	[Valdes]\nHeh, I just ran out of wine!\nGimme, um, ^0000FFMorocc Fruit Wine^000000!\n5 bottles! Then... Maybe...\nI'll tell you want you really\nwanna know. Heh heh~ ^666666*Hic!*^000000	[發兌司]\n嘿，我的酒剛好喝完了！\n給我，呃，^0000FF夢羅克水果酒^000000！\n5瓶！然後……也許……\n我就會告訴你你真正想知道的事。\n嘿嘿～ ^666666*嗝！*^000000
+say	[Valdes]\nR-really? Well...\nI don't care! Just\nlet me drink in peace!	[發兌司]\n真、真的嗎？好吧……\n我才不在乎！\n讓我安安靜靜地喝酒就好！
+say	[Valdes]\nWha--? Who do you think\nyou're messing with, ^666666*Hic!*^000000\njust comin' by to say ''bye?!''\nI useta be a knight once,\nyou know that? I could\ntotally kick your--^666666*Urp!*^000000	[發兌司]\n什——？你以為你在跟誰鬧啊，^666666*嗝！*^000000\n跑來只說一聲「再見」？！\n我以前可是騎士喔，你知道嗎？\n我絕對可以把你打得——^666666*嗝！*^000000
+say	[Valdes]\nHeeeey yoooou~\nYou bring me wine?	[發兌司]\n嘿～～你～～\n你帶酒來了嗎？
+say	[Valdes]\n^666666*Sniff*^000000 Yeeesh, that\nsmeells good. This must\nbe it. Oh, yeah. Knight's\nhonor. First I talk, then\nI can drink theesh...	[發兌司]\n^666666*嗅嗅*^000000 呀～好香啊。\n一定就是這個了。\n喔，對了。騎士的榮譽。\n先說話，然後才能喝這些……
+say	[Valdes]\nWell, maybe...\nJust one tashte~\n^666666*Gulp Gulp Gulp*^000000	[發兌司]\n嗯，也許……\n就喝一口～\n^666666*咕嘟咕嘟咕嘟*^000000
+say	[{*}]\nYou just...\nThat was three bottles!	[{*}]\n你剛剛……\n那可是三瓶耶！
+say	[Valdes]\nAh, delicious!\nAlright, fellow,\nnow I feel better\nable to speak now~	[發兌司]\n啊，真好喝！\n好了，老兄，\n現在我覺得比較能說話了～
+say	[{*}]\n(^666666Whaaaat~?^000000)	[{*}]\n（^666666什～麼～？^000000）
+say	[Valdes]\nI assume you already know\nthe basic information about\nthe Z Gang, their members,\net cetera. I'm not sure why\nthey've gone on such a brazen\ncrime spree so suddenly.	[發兌司]\n我想你已經知道Z團的基本情報，\n像是有哪些成員之類的。\n我不確定他們為什麼突然這麼明目張膽地四處犯案。
+say	[Valdes]\nTheir success is unprecedented:\nthey've even managed to elude\nthe Rogue Guild repeatedly.\nI investigated them six\nmonths ago, but I was\ndismissed for my failure.	[發兌司]\n他們的成功前所未見：\n甚至一再甩掉流氓公會的追查。\n我6個月前調查過他們，\n但因為失敗被革職了。
+say	[Valdes]\nI am aware that the Z Gang\nhas many informers in their\nemploy, and that the Rogue\nGuild are still investigating\nthe Z Gang on their own.	[發兌司]\n我知道Z團雇用了很多眼線，\n而流氓公會也還在自己調查Z團。
+say	[Valdes]\nI suggest meeting one\nof the Rogue agents,\nMarybell, in the Rogue\nGuild. The password you\nmust give her is ''^0000FFThe\ndawn is yet to come^000000.''	[發兌司]\n我建議你去流氓公會，\n找一位叫梅莉貝爾的流氓探員。\n你要對她說的暗號是\n「^0000FFThe dawn is yet to come^000000」\n（黎明尚未到來）。
+say	[Valdes]\nThat is all I can tell you.\nPlease give my regards to\nMarybell for me, and catch\nthose Z Gang bastards.\n^666666*Sigh*^000000 I think I'll go rest\na bit now. Good luck!	[發兌司]\n我能告訴你的就這些。\n請代我向梅莉貝爾問好，\n把那些Z團的混蛋抓起來。\n^666666＊嘆氣＊^000000我想我該去休息一下了。\n祝你好運！
+say	[Valdes]\nYou stinkface!\nWhere's my wine?!\nMy ^0000FF5 bottles of\nMorocc Fruit Wine^000000?!\nI'm not gonna talk\nto you without it!	[發兌司]\n你這臭傢伙！\n我的酒呢？！\n我的^0000FF5瓶夢羅克水果酒^000000呢？！\n沒有酒，我才不跟你說話！
+say	[Valdes]\nI suggest meeting\nMarybell in the Rogue\nGuild, and giving her the\npassword, ''^0000FFThe dawn\nis yet to come^000000.''	[發兌司]\n我建議你去流氓公會找梅莉貝爾，\n對她說暗號\n「^0000FFThe dawn is yet to come^000000」\n（黎明尚未到來）。
+say	[Valdes]\n^666666*Sigh*^000000 It is my greatest\nwish that the knight master\nwill allow me to rejoin the\ncorps. However, I doubt that\nhe's forgiven my failure. ^666666*Sob*^000000\nIt's like my life is over...	[發兌司]\n^666666＊嘆氣＊^000000我最大的心願，\n就是騎士團長讓我重回騎士團。\n不過，我想他還沒原諒我的失敗吧。^666666＊嗚＊^000000\n我的人生好像已經完了……
+say	[Valdes]\n^666666*Sigh*^000000 Goddamn thieves.\nWhy should I even care\nabout them?! They're not\nmy problem anymore...\n^666666*Hiccup*^000000	[發兌司]\n^666666＊嘆氣＊^000000該死的盜賊。\n我幹嘛還在乎他們？！\n他們已經不關我的事了……\n^666666＊嗝＊^000000
+say	[Marybell]\nHey. What do you want?	[梅莉貝爾]\n嘿。你想幹嘛？
+menu	Password	暗號
+say	[Marybell]\nCan't hear you.\nCome a little closer,\nand talk right in my ear.	[梅莉貝爾]\n聽不到。\n再靠近一點，\n在我耳邊說。
+say	[Marybell]\nValdes sent you?!\nI'm surprised he finally\ndecided to talk to someone!\nAlright, if you're his friend,\nthen I'll do what I can to\nhelp. What do you need?	[梅莉貝爾]\n是發兌司叫你來的？！\n真意外，他終於肯跟人說話了！\n好吧，既然你是他的朋友，\n我會盡量幫你。你需要什麼？
+menu	Valdes says, ''Hi.''	發兌司說：「嗨。」
+say	[Marybell]\nThe Z Gang again?\nI guess he's still mad\nabout capturing them.\nIt's not a big deal for me\nto tell you what I know, but\ncan I really trust you?	[梅莉貝爾]\n又是Z團？\n我看他還在為抓不到他們生氣吧。\n把我知道的告訴你也沒什麼大不了，\n但我真的能信任你嗎？
+say	[Marybell]\nLet me test you out.\nGo to Payon, find an old\nguy named Moonho Ahn. He's\na legendary gambler better\nknown as the White Meteor.\nIf he trusts you, I trust you.	[梅莉貝爾]\n讓我考驗你一下。\n去斐揚找一個叫安文浩的老頭。\n他是傳奇賭徒，\n更有名的稱號是「白色流星」。\n他信得過你，我就信得過你。
+say	[Marybell]\nHeh, but he'll only trust\nyou if you can beat him at\ngambling. Whether you return\nor not, I'm gonna continue\ninvestigating the Z Gang for\nthe Rogue Guild and Valdes.	[梅莉貝爾]\n嘿，不過他只會信任賭贏他的人。\n不管你回不回來，\n我都會繼續為流氓公會和發兌司調查Z團。
+say	[Marybell]\nWeird. It's not like him\nto send his regards like that.\nHe's not sick or anything,\nis he? If he's still drinking\nthe next time I see him,\nI'm gonna clobber that guy!	[梅莉貝爾]\n怪了。他才不會這樣跟人問好。\n他沒生病什麼的吧？\n要是下次見到他還在喝酒，\n我一定要揍那傢伙一頓！
+say	[Marybell]\nGeez. Doesn't he know\nI volunteered for this\njob for his sake? Oh well,\nit's really nice to know\nthat he's thinking of me.\nWhat? Rogues can have friends!	[梅莉貝爾]\n真是的。\n他不知道我是為了他才自願接這份工作的嗎？\n算了，知道他有想到我，還是很開心。\n幹嘛？流氓也可以有朋友啊！
+say	[Marybell]\nCan't tell what\nyou're saying exactly.	[梅莉貝爾]\n聽不太懂你在說什麼。
+say	[Marybell]\nIf this is some kind\nof weird come-on, you'd\nbetter have something\nbetter to say than that!	[梅莉貝爾]\n如果這是什麼奇怪的搭訕方式，\n你最好想點更像樣的台詞！
+say	[Marybell]\nWhat, are you coming\non to me? I'm down with\nany gender, but, heh,\nyou sure about this?\nHahahahahahahahaha!	[梅莉貝爾]\n怎樣，你在把我嗎？\n我是男女通吃啦，不過，嘿，\n你確定嗎？\n哈哈哈哈哈哈哈哈哈！
+say	[Marybell]\nWhat, you're back?\nAww, nuts! That signature\non your arm... You really\nbeat him? How the hell--?	[梅莉貝爾]\n什麼，你回來了？\n啊，可惡！你手臂上那個簽名……\n你真的贏了他？到底怎麼──？
+say	[Marybell]\nWait, lemme check\nand make sure. Yeap.\nThat's the one. That's\nthe signature he used when\nhe was the White Meteor.	[梅莉貝爾]\n等等，讓我確認一下。\n沒錯，就是這個。\n這是他還是「白色流星」時用的簽名。
+say	[Marybell]\nHow did you beat him?\nLast time, he cleaned me\nout of all my money! You\nmust be some kinda genius\nto beat that guy. Heh. Guess\nI underestimated you.	[梅莉貝爾]\n你是怎麼贏他的？\n上次他把我的錢全贏光了！\n能贏那傢伙，你一定是什麼天才。\n嘿，看來我小看你了。
+say	[Marybell]\nHold on, before anything\nelse, I gotta tell everyone\nthat someone actually beat\nthe White Meteor. They're\ntotally not gonna believe it!	[梅莉貝爾]\n等一下，在講別的之前，\n我得先告訴大家有人真的贏了「白色流星」。\n他們絕對不會相信的！
+say	[Marybell]\nWell, I promised to tell\nyou what I know about the\nZ Gang, so I gotta make good.\nWhat did you want to ask me?	[梅莉貝爾]\n好啦，我答應過要把我知道的Z幫情報告訴你，\n我得說話算話。\n你想問什麼？
+menu	Z Gang's Goal	Z團的目的
+menu	Z Gang's Recent Movements	Z團最近的動向
+menu	Z Gang's Stronghold	Z團的據點
+menu	Thanks for the tip!	謝謝你的情報！
+say	[Marybell]\nActually, I don't know\nwhat they plan to do, but\nobviously it isn't something\nvery good. Personally, I think\nthey just want to harass\npeople as much as they can.	[梅莉貝爾]\n其實我不知道他們打算做什麼，\n但顯然不是什麼好事。\n我個人覺得，他們只是想盡量找大家麻煩。
+say	[Marybell]\nYou could conquer the\nworld, I guess, with that\nBook of Forbidden Mystery,\nbut I don't think they're\nthat... Calculating.	[梅莉貝爾]\n我想有了那本「禁止的神秘術書」，\n要征服世界也不是不可能，\n但我覺得他們沒那麼……有心機。
+say	[Marybell]\nWell, the Z Gang is\nresponsible for a series\nof thefts lately. They've\nonly been stealing jewels\nlike diamonds, rubies,\nemeralds. Not sure why...	[梅莉貝爾]\n嗯，最近一連串的竊案都是Z團幹的。\n他們只偷寶石，\n像是鑽石、紅寶石、祖母綠。\n不知道為什麼……
+say	[Marybell]\nWell, we don't know where\nthey're hiding out. If that\nwas the case, the Z Gang\nwould already be caught!\nThey even got away from\nus Rogues. Crazy, huh?	[梅莉貝爾]\n嗯，我們不知道他們躲在哪裡。\n要是知道的話，Z團早就被抓了！\n他們連我們流氓都甩得掉。\n很誇張吧？
+say	[Marybell]\nThe Rogue Guild has got\nthe best intel network so...\nThe Z Gang probably has\ninformers everywhere in\nall the towns. It's the only\nway they can escape us.	[梅莉貝爾]\n流氓公會的情報網是最好的，所以……\nZ團大概在每個城鎮都有眼線。\n他們只有這樣才躲得過我們。
+say	[Marybell]\nHey, we can use that...\nIf we can catch one of\ntheir informers, one of\nthem'll spill the beans\non where the Z Gang is\nhiding. Worth a shot, yeah?	[梅莉貝爾]\n嘿，這點我們可以利用……\n只要抓到他們的一個眼線，\n總會有人把Z團的藏身處供出來。\n值得一試，對吧？
+say	[Marybell]\nOh, and one more thing...\nI hear that they're trying\nto secretly recruit more\ngang members in Morocc.\nThe nerve of those guys...!	[梅莉貝爾]\n喔，還有一件事……\n聽說他們正想在夢羅克偷偷招募更多成員。\n那些傢伙真是膽大包天……！
+say	[Marybell]\nIt might be a good idea\nfor you to go to Morocc\nand check it out. Good\nluck finding those Z Gang\nguys. And take care!	[梅莉貝爾]\n你去夢羅克看看也許是個好主意。\n祝你順利找到那些Z團的傢伙。\n保重！
+say	[Marybell]\nHey, I'm willing to\nlet you in on everything\nI know. After all the trouble\nyou went through, I'm sure\nyou've got a ton of questions!	[梅莉貝爾]\n嘿，我很樂意把我知道的全告訴你。\n你吃了那麼多苦頭，\n一定有一堆問題想問吧！
+say	[Marybell]\nOh, and one more thing...\nI hear that they're trying\nto secretly recruit more\ngang members in Morocc.\nThe nerve of those guys...! 	[梅莉貝爾]\n喔，還有一件事……\n聽說他們正想在夢羅克偷偷招募更多成員。\n那些傢伙真是膽大包天……！
+say	[Marybell]\nI haven't heard anything\nelse, but would you let me\nknow if you get any new leads?\nThe Rogue Guild wants these\nZ Gang guys really bad!	[梅莉貝爾]\n其他的我就沒聽說了，\n不過如果你有新線索，可以告訴我嗎？\n流氓公會超想抓到那些Z幫的傢伙！
+say	[Marybell]\nHey, I've been looking for\nyou! One of the Rogues\ndispatched to Comodo found\nthis envelope on a Z Gang\ninformer. Could be a clue!	[梅莉貝爾]\n嘿，我正在找你！\n有個派去克魔島的流氓，\n從一個Z團眼線身上搜到這個信封。\n說不定是條線索！
+say	[Marybell]\nWhat's weird is that the\ninformer was fighting so\nhard to hold on to blank\npiece of paper... But we \nknow that's not really\nthe case here, is it?	[梅莉貝爾]\n奇怪的是，那個眼線拚了命\n也要護住一張白紙……\n不過我們都知道事情沒那麼單純，對吧？
+say	[Marybell]\nThey must've been using\nsome kinda secret invisible\nink. Anyway, I gave the paper\nto a professional decoder to\ncrack, and he oughta be\ndone by now. Anyway...	[梅莉貝爾]\n他們一定是用了某種祕密的隱形墨水。\n總之，我把那張紙交給專業的解碼師破解了，\n他現在應該已經解完了。總之……
+say	[Marybell]\nI thought maybe you'd\nwant to go talk to him,\nsee if he's finished with it.\nHis name's Gooho Ahn over\nin Payon, one of the best\ndecoders in this kingdom.	[梅莉貝爾]\n我想你也許會想去找他談談，\n看看他解好了沒有。\n他叫安久浩，在斐揚，\n是這個王國最厲害的解碼師之一。
+say	[{*}]\nGooho Ahn?\nWhy does it feel like\nI should know that\nname? It's so familiar...	[{*}]\n安久浩？\n為什麼這個名字我好像應該知道？\n好耳熟……
+say	[Marybell]\nI guess it's 'cause\nGooho is the younger brother\nof Moonho, that legendary\ngambler you happened to beat.	[梅莉貝爾]\n大概是因為安久浩\n是安文浩的弟弟吧，\n就是被你賭贏的那個傳奇賭徒。
+say	[Marybell]\nEh, that's not what's\nimportant right now.\nWould you talk to Gooho\nAhn and see what he found?	[梅莉貝爾]\n欸，那不是現在的重點。\n你可以去找安久浩，\n看看他查到了什麼嗎？
+say	[Marybell]\nHey, why don't you talk\nto Gooho Ahn in Payon,\nand ask if he finished\ndecoding that secret letter\nfrom the Z Gang already?	[梅莉貝爾]\n嘿，你何不去斐揚找安久浩，\n問問他Z團那封密信解完了沒有？
+say	[Marybell]\nOh, Gooho decoded everything?\nLet's see... Something about\nthe Book of Forbidden Mystery... Ah. There we go! The location\nof the Z Gang's hideout!\nHeh heh! We got 'em!	[梅莉貝爾]\n喔，安久浩全都解出來了？\n我看看……有提到「禁止的神秘術書」……\n啊，在這裡！Z團藏身處的位置！\n嘿嘿！逮到他們了！
+say	[Marybell]\nOne of the Rogues followed\nthe informer carrying this\nletter, but he just vanished\nduring the chase... Like, by\nmagic, I guess. So we don't\nthe hideout's exact place.	[梅莉貝爾]\n我們有個流氓跟蹤帶這封信的眼線，\n但追到一半人就不見了……\n大概是用了魔法吧。\n所以我們不知道藏身處的確切位置。
+say	[Marybell]\nEven so, we're definitely\nsure that it's around the\nsecret path to the South\nMorocc underground. Um,\nbut we can't let you come\nwith the Rogue Guild.	[梅莉貝爾]\n即使如此，我們很確定\n就在通往南夢羅克地下的祕密通道附近。\n呃，不過我們不能讓你跟流氓公會一起行動。
+say	[Marybell]\nSorry, I know, it's official\nbusiness and all that hooplah.\nTell you what. We'll each go\nhunt them down separately, and\nwhoever finds 'em first gets\ndibs on beating them up!	[梅莉貝爾]\n抱歉，我知道啦，這是公務，有一堆囉嗦的規矩。\n這樣吧，我們各自去追捕他們，\n誰先找到，誰就先揍他們一頓！
+say	[Marybell]\nWe're definitely sure\nthat the Z Gang's hideout\nis near the secret path\nto the South Morocc\nunderground. You\nknow where that is?	[梅莉貝爾]\n我們很確定Z團的藏身處\n就在通往南夢羅克地下的祕密通道附近。\n你知道那在哪裡嗎？
+say	[Marybell]\nTell you what. We'll each go\nhunt them down separately, and\nwhoever finds 'em first gets\ndibs on beating them up!	[梅莉貝爾]\n這樣吧，我們各自去追捕他們，\n誰先找到，誰就先揍他們一頓！
+say	[Marybell]\nNice work! You captured\nthe Z Gang! The kingdom\nmusta given you a really\nbig reward, huh?	[梅莉貝爾]\n幹得好！你抓到Z團了！\n王國一定給了你一大筆獎賞吧？
+say	[Marybell]\nValdes really wanted to\ncapture them himself, but\nI'm sure he'll be real happy\nto hear the news. Maybe he\nand I can celebrate with\na little drink later.	[梅莉貝爾]\n發兌司其實很想親手抓他們，\n不過我相信他聽到這個消息一定會很高興。\n也許我們晚點可以一起小酌慶祝一下。
+say	[Marybell]\nHey, it's been a real\nthrill working with you,\nreal thrill. Maybe we can\nteam up again for a good\ncause some other time, yeah?	[梅莉貝爾]\n嘿，跟你一起工作真的很刺激，\n真的。\n也許改天我們可以為了正義再聯手，對吧？
+say	[Marybell]\nThat Z Gang has been\na pain the Rogue Guild's\nass. No one runs away\nfrom us! Nobody! But...\nThey can do it somehow.	[梅莉貝爾]\n那個Z團一直是流氓公會的眼中釘。\n沒有人逃得出我們的手掌心！沒有人！\n可是……他們就是有辦法。
+say	[Marybell]\nThere's not much here\nthat might interest you,\nbut knock yourself out\nif you wanna look around.	[梅莉貝爾]\n這裡沒什麼你會感興趣的東西，\n不過想到處看看就請便吧。
+say	[Moonho Ahn]\nHahaha, now what brings\na youngster like you before\nme? You're not here for what\nI think you are... Are you?	[安文浩]\n哈哈哈，是什麼風把你這年輕人吹到我面前？\n你該不會是為了我想的那件事來的吧……？
+menu	Are you the White Meteor?	你就是「白色流星」嗎？
+menu	I'm here to challenge you.	我是來挑戰你的。
+say	[Moonho Ahn]\nIt's been so long since\nI've heard that name...\nI'm retired now, and it\nseems no one wants to\nchallenge me anymore.	[安文浩]\n好久沒聽到這個名號了……\n我現在已經退休了，\n好像也沒人想再挑戰我了。
+say	[Moonho Ahn]\nThose were some good\ntimes. Back then, only\nDalho Kwak was able to\ngive me a real challenge.\nI wonder what he's doing now?	[安文浩]\n那真是段美好的時光。\n當年只有郭達浩能跟我一較高下。\n不知道他現在在做什麼？
+say	[Moonho Ahn]\nOh, I was right...!\nYou're here to challenge\nme! It's been a long time...\nAlright. I accept. However,\nI set all of the terms.	[安文浩]\n喔，我果然猜對了……！\n你是來挑戰我的！\n真是好久沒這樣了……\n好，我接受。\n不過，規則全由我來定。
+say	[Moonho Ahn]\nI'm too old to play the\ncomplicated games I loved\nin the past. Let's just\nplay a simple game that\nI call Coin Shake.	[安文浩]\n我老了，玩不動以前喜歡的那些複雜遊戲了。\n我們就玩個簡單的遊戲吧，\n我叫它「搖銅板」。
+say	[Moonho Ahn]\nThis is basically\na guessing game played\nin rounds, best 2 out of 3.\nOne of us will be the coin\nshaker, and the other will\nbe the guesser.	[安文浩]\n基本上這是個猜謎遊戲，\n分回合進行，3戰2勝。\n我們一個人負責搖銅板，\n另一個人負責猜。
+say	[Moonho Ahn]\nThe coin shaker begins\nthe round by grabbing\na random amount of coins,\nshaking them in his closed\nhands, and then stopping,\nkeeping the coins concealed.	[安文浩]\n每回合開始時，\n搖銅板的人隨意抓一把銅板，\n握在手中搖一搖再停下，\n不讓對方看到銅板。
+say	[Moonho Ahn]\nThe other person, the\nguesser, will then declare\na guess on whether the total\nvalue of the coins is ^0000FFOdd^000000 or\n^0000FFEven^000000. Afterwards, the coin\nshaker reveals the coins...	[安文浩]\n接著，猜的人要說出銅板的總數\n是^0000FF單數（Odd）^000000還是^0000FF雙數（Even）^000000。\n然後，搖銅板的人再把銅板亮出來……
+say	[Moonho Ahn]\nIf the guesser is right,\nthen he wins the round.\nHowever, if he guessed\nwrong, then it's a victory\nfor the coin shaker. 	[安文浩]\n如果猜的人猜對了，這回合就是他贏。\n但如果猜錯了，\n就算搖銅板的人贏。
+say	[Moohno Ahn]\nWe each take turns,\nswitching roles.\nIf it's your turn to\nguess, remember to\ncall out ^0000FFOdd^000000 or ^0000FFEven^000000.	[安文浩]\n我們輪流交換角色。\n輪到你猜的時候，\n記得用英文說出^0000FFOdd^000000（單數）或^0000FFEven^000000（雙數）。
+say	[Moonho Ahn]\nLastly, I'm the house,\nso I'll charge a game\nparticipation fee. It's\nnot much, just 500 zeny.\nWe're only playing for fun,\nnot to break the bank.	[安文浩]\n最後，我是莊家，\n所以要收一點參加費。\n不多，只要500 Zeny。\n我們只是玩玩，不是要讓人傾家蕩產。
+say	[Moonho Ahn]\nWhy don't you give me\nsome time to prep the\ngame? When you return,\nwe'll be ready to play~	[安文浩]\n給我一點時間準備遊戲吧？\n等你回來，我們就可以開始了～
+say	[Moonho Ahn]\nAre you ready to\nplay Coin Shake?	[安文浩]\n準備好玩「搖銅板」了嗎？
+menu	Yes, let's play!	好，來玩吧！
+menu	How does this game work again?	這遊戲要怎麼玩來著？
+say	[Moonho Ahn]\nGood, let's get started!\nI'll let you go first~	[安文浩]\n很好，開始吧！\n讓你先來～
+say	*Shake Shake*\nGuess! Is it\nOdd or Even?	＊搖搖＊\n猜吧！是單數（Odd）還是雙數（Even）？\n（請用英文輸入）
+say	[Moonho Ahn]\n^0000ff{*}^000000?\nOkay, you won.	[安文浩]\n^0000ff{*}^000000？\n好，你贏了。
+say	^3355FF*Shake Shake*\nGuess! Is it\nOdd or Even?^000000	^3355FF＊搖搖＊\n猜吧！是單數（Odd）還是雙數（Even）？\n（請用英文輸入）^000000
+say	[Moonho Ahn]\nWell, it's ^0000FFEven^000000.\nI won.	[安文浩]\n嗯，是^0000FF雙數（Even）^000000。\n我贏了。
+say	[Moonho Ahn]\nAh, you win this round.\nHowever, the game has\njust started. The next\nround will be mine~	[安文浩]\n啊，這回合你贏了。\n不過遊戲才剛開始。\n下一回合就是我的了～
+say	[Moonho Ahn]\nIt looks like I win\nthis round. I guess\nmy gambling skills\nhaven't left me yet~	[安文浩]\n看來這回合是我贏了。\n看來我的賭技還沒退步嘛～

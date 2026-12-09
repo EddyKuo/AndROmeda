@@ -1,0 +1,758 @@
+# source: rathena/npc/re/jobs/3-2/genetic.txt
+# source: rathena/npc/re/jobs/3-2/minstrel.txt
+# source: rathena/npc/re/jobs/3-2/royal_guard.txt
+say	[Alchemist Union Member]	[鍊金術師公會人員]
+say	- You still have unused skill points. Come back when you have used all of them. -	－你還有沒用完的技能點數。全部用完再來吧。－
+say	Our Alchemist Union brings up many junior alchemists with various promotions and investigations.	我們鍊金術師公會透過各種推廣與研究，培養出許多年輕的鍊金術師。
+say	[Alchemist Union Member]\nThey have spread to all corners of Midgard and were active in many fields like sciences or special item production methods.	[鍊金術師公會人員]\n他們遍布米德加茲的每個角落，在科學、特殊道具製作法等許多領域都很活躍。
+say	[Alchemist Union Member]\nWe call the members of our new union ^3131FF'Geneticists'^000000.	[鍊金術師公會人員]\n我們把公會的新成員稱為^3131FF「基因學者」^000000。
+say	[Alchemist Union Member]\nGeneticists are the ones who have reached their peak potential in the world of Alchemy. They are the ones who currently spearhead alchemy throughout all of Midgard.	[鍊金術師公會人員]\n基因學者是在鍊金術領域發揮到極致的人。\n如今正是他們帶領著整個米德加茲的鍊金術。
+say	[Alchemist Union Member]\nIt looks like you are an expert in this field, how about meeting other geneticists?	[鍊金術師公會人員]\n看來你在這方面也是專家，要不要去見見其他基因學者？
+say	[Alchemist Union Member]\nNot long ago there was a Geneticist who announced a sensational new life studying research.\nYou are very knowledgeable. Do you think you might understand her work?	[鍊金術師公會人員]\n不久前有位基因學者發表了一份轟動的生命研究。\n你這麼博學，說不定能看懂她的研究喔？
+say	[Alchemist Union Member]\nHer study may help you gain the knowledge to help you make a Geneticist!	[鍊金術師公會人員]\n她的研究也許能讓你學到成為基因學者所需的知識！
+say	[Alchemist Union Member]\nHow's that sound? Do you want to meet a Geneticist?	[鍊金術師公會人員]\n怎麼樣？要不要去見見基因學者？
+menu	Of course, I want to meet a Geneticist.	當然，我想見基因學者。
+menu	I don't want to meet a Geneticist.	我不想見基因學者。
+say	[Alchemist Union Member]\nWise choice!\nThe infamous Geneticist 'Devries'.	[鍊金術師公會人員]\n明智的選擇！\n就是那位鼎鼎大名的基因學者「德布梨絲」。
+say	[Alchemist Union Member]\nYou can find her in the Alchemy Lab at the western part of Lighthalzen. There is also another Geneticist studying weaponry there, you might want to pay her a visit as well.	[鍊金術師公會人員]\n她在里希塔樂鎮西邊的鍊金術研究所。\n那裡還有另一位研究武器的基因學者，你也可以順便去拜訪她。
+say	[Alchemist Union Member]\nAren't you interested in the study of life?	[鍊金術師公會人員]\n你對生命研究沒興趣嗎？
+say	The infamous Geneticist is studying at the Alchemy Lab in the western part of Lighthalzen.\nIf you are interested, go meet with her.	那位鼎鼎大名的基因學者就在里希塔樂鎮西邊的鍊金術研究所做研究。\n有興趣的話就去見她吧。
+say	- You still have some unused skill points. -	－你還有沒用完的技能點數。－
+say	[Devries]\nOh! The bloodsucking plant sample C is withering again.\nShould I change the ingredient of the growth care?\nHey please cheer up soon!	[德布梨絲]\n唉呀！吸血植物樣本C又枯掉了。\n是不是該換一下生長照護的材料？\n拜託你快點打起精神來啦！
+say	[Devries]\nOh? A stranger?\nYour look tells me that you are doing Alchemy as well right?	[德布梨絲]\n咦？陌生人？\n看你的樣子，你也是搞鍊金術的吧？
+say	[Devries]\nPeople say the number of alchemists is increasing nowadays though there aren't may who study this field properly!	[德布梨絲]\n大家都說最近鍊金術師變多了，可是好好研究這門學問的人根本沒幾個！
+say	[Devries]\nThey're all too worried about saying things like, ''Look at my bomb damage!'' or ''isn?t my homunculus prettier?''	[德布梨絲]\n每個人都只顧著說「看我的炸彈威力！」\n或是「我的生命體是不是比較可愛？」
+say	[Devries]\nThe Alchemist Union was saying they'd support the researchers but actually what you get from the studying is just 'Spores Which Can Be Easily Raised'!	[德布梨絲]\n鍊金術師公會說要支援研究者，結果研究換來的只有「很容易養的孢子」！
+say	[Devries]\nThanks to that, there are spores everywhere in my lab! There are spores everywhere!	[德布梨絲]\n託他們的福，我的研究室到處都是孢子！到處都是孢子啦！
+menu	Why do you talk like that?	妳說話怎麼這種腔調？
+say	[Devries]\n'Cause I'm from Rune-Midgarts!\nHave you ever been to Rune-Midgarts? Everyone in Rune-Midgarts speaks like this.	[德布梨絲]\n因為我是盧恩-米德加茲出身的啊！\n你去過盧恩-米德加茲嗎？那裡的人說話都是這樣喔。
+menu	Impossible?!	不可能吧？！
+menu	I'm also from Rune-Midgarts.	我也是盧恩-米德加茲出身的。
+say	[Devries]\nImpossible?\nDo you come from a Rune-Midgarts village?\nMy village is very big, everyone there speaks like this.	[德布梨絲]\n不可能？\n你是盧恩-米德加茲哪個村子來的？\n我們村子很大，大家說話都這樣啊。
+say	[Devries]\nReally! That's why I felt some kind of familiar atmosphere around you.\nMeeting a hometown person in Schwarzwald, it's my pleasure to meet you!	[德布梨絲]\n真的嗎！難怪我覺得你身上有股熟悉的感覺。\n能在秀發茲發德遇到同鄉，真是太開心了！
+say	- Thump!! -	－砰！！－
+say	[Devries]\nUghhhhh! That woman started again!	[德布梨絲]\n呃啊啊啊！那個女人又開始了！
+menu	What's that sound?	那是什麼聲音？
+say	[Devries]\nThat's the sound of an experiment being carried out by my roommate, Demi Calberine..\nDemi's a fire shell technician so she's always noisy like that.	[德布梨絲]\n那是我室友黛米凱柏林在做實驗的聲音……\n黛米是火砲技師，所以老是那麼吵。
+say	[Devries]\nLook at that!\nMy spores and plants are all freaked out!\nI can't do my work with those noisy sounds. It gives me so much stress!!	[德布梨絲]\n你看看！\n我的孢子跟植物都嚇壞了！\n吵成這樣我根本沒辦法工作，壓力好大啊！！
+say	- Munch Crunch -	－喀滋喀滋－
+say	[Devries]\nWhen I don't feel good, I savor Mr. Orlean's handmade cookies little by little.	[德布梨絲]\n心情不好的時候，我就會一點一點品嚐歐羅萊昂先生親手做的餅乾。
+say	[Devries]\nIt's a high-quality cookie that I got from Prontera. When I get one bite, it seems like I'm floating to Asgard.\nThe softness of the sweet cookie drowns out the clashing sounds from Demi Calberine.	[德布梨絲]\n這是我從普隆德拉弄來的高級餅乾，咬一口就好像飄到阿斯嘉特去了。\n甜甜軟軟的口感，連黛米凱柏林那邊的乒乓聲都蓋過去了。
+say	[Devries]\nWanna try one?\nAh, I've eaten all of it.	[德布梨絲]\n要不要吃一塊？\n啊，我已經全部吃光了。
+say	[Devries]\nBut it's okay! On the 2nd floor of my room, there are boxes of those!\nI couldn't stop buying it all in bulk. Ho ho ho.	[德布梨絲]\n不過沒關係！我房間2樓還有好幾箱！\n我忍不住就整批買下來了。呵呵呵。
+say	- Zooooooooooooooooing -	－嗡嗡嗡嗡嗡嗡嗡嗡嗡嗡－
+say	- (Screeching Sounds)!!! -\n- (Screeching)!!! -	－（刺耳的聲音）！！！－\n－（刺耳聲）！！！－
+say	- Bump! Bump! Bump! -	－碰！碰！碰！－
+say	[Devries]\n..................	[德布梨絲]\n………………
+say	[Devries]\nYoooooooooooow\nYipeeeeeeeeee!!!	[德布梨絲]\n呀啊啊啊啊啊啊\n咿呀啊啊啊啊！！！
+say	[Devries]\nDemiiiiiiiiiiiiiiiiiiiiiiii!!!\nDemiiiiiiiiiiiiiiiiiiiii!!!	[德布梨絲]\n黛米米米米米米米米米米！！！\n黛米米米米米米米米！！！
+say	- For now it seems that I -\n- need to calm down Devries. -	－看來得先讓德布梨絲冷靜下來才行。－
+say	[Devries]\nYipeeeeeeeeee!!!\nDemiiiiii!!!\nDemiiiiiiiii!!!	[德布梨絲]\n咿呀啊啊啊啊！！！\n黛米米米！！！\n黛米米米米米！！！
+say	- Hmm. -\n- What'll make her calm? -	－嗯……\n怎麼做才能讓她冷靜下來呢？－
+menu	Hand Devries a cookie.	遞給德布梨絲一塊餅乾。
+say	- Devries quickly snatches -\n- away the cookie and stuffs -\n- it all in her mouth. -	－德布梨絲一把搶過餅乾，整塊塞進嘴裡。－
+say	- Crunch Crunch Crunch -\n- Crunch Crunch Crunch -\n- Crunch Crunch Crunch -	－喀滋喀滋喀滋－\n－喀滋喀滋喀滋－\n－喀滋喀滋喀滋－
+say	[Devries]\nAh, The sweet buttery taste remains at the end of my tongue.\nThis really gives me peace of mind.	[德布梨絲]\n啊，甜甜的奶油香留在舌尖上。\n這真的能讓人平靜下來。
+say	[Devries]\nDemi is studying hard today as well\nHuhuhu. She's really a hard worker.	[德布梨絲]\n黛米今天也在努力做研究呢。\n呼呼呼，她真的很認真。
+say	- That cookie changed her mood quick. -	－那塊餅乾讓她的心情一下子就變好了。－
+say	[Devries]\nYou came here with a love for Alchemy?	[德布梨絲]\n你是因為熱愛鍊金術才來的嗎？
+say	[Devries]\nOh wait, We haven't introduced ourselves yet.\nMy name is Devries.\nI'm very interested in making living things that show new and peculiar growth.	[德布梨絲]\n啊等等，我們還沒自我介紹呢。\n我叫德布梨絲。\n我對培育出有新奇特殊生長方式的生物很有興趣。
+say	[Devries]\nWhat's your name, young alchemist?	[德布梨絲]\n年輕的鍊金術師，你叫什麼名字？
+menu	I'm	我是
+say	[Devries]\nOh, {*}!\nThat's a very unusual name. Pleased to meet you.	[德布梨絲]\n喔，{*}！\n好特別的名字，很高興認識你。
+say	[Devries]\nBut I can't memorize the name well.\nSo I'll just call you <Popo>. Would that be ok?	[德布梨絲]\n不過這名字我記不太起來。\n我就叫你<波波>吧，可以嗎？
+menu	I uhh...	我、呃……
+say	[Devries]\nGreat...\nPopo, have you heard of my research?\nYou came here because of that, am I right?	[德布梨絲]\n太好了……\n波波，你聽說過我的研究吧？\n你就是為了這個來的，對不對？
+say	[Devries]\nWell, it's all over your face.\nYou don't have to be shy.	[德布梨絲]\n哎呀，都寫在你臉上了。\n不用害羞啦。
+say	[Devries]\nThat's right huh?\nWell, as I expected, there really is something that makes homeland people get each other	[德布梨絲]\n我說對了吧？\n果然同鄉之間就是有種互相吸引的力量。
+say	[Devries]\nWhen you saw me in that feverish state, you remembered what I said before and that calmed me down.	[德布梨絲]\n看到我那樣抓狂的時候，你想起我之前說的話，讓我冷靜了下來。
+say	[Devries]\nI like the way you manage yourself and take care to remember small details.\nYou have the talent to become a Geneticist.	[德布梨絲]\n我喜歡你這種沉得住氣、又會留意小細節的作風。\n你有成為基因學者的天分。
+say	[Devries]\n^FF0000If you become a Geneticist, you can't take the Alchemist's or Biochemist study course that you haven't investigated before.^000000\nIf that's all right for you, how about giving it a shot right now?.	[德布梨絲]\n^FF0000成為基因學者之後，就不能再去學你以前沒學過的鍊金術師或生物學者的課程了。^000000\n如果你不介意，要不要現在就試試看？
+menu	I'll try later.	我晚點再試。
+menu	I want to become a Geneticist!	我想成為基因學者！
+say	[Devries]\nAlright.\nEven though your knowledge is not that great as that of Geneticists, a fundamental knowledge is also important.\nPopo, come back to me once you've finished your studies.	[德布梨絲]\n好吧。\n就算你的知識比不上基因學者，基礎知識也很重要。\n波波，等你學完了再回來找我。
+say	[Devries]\nGood!\nLet's do it!	[德布梨絲]\n很好！\n那就開始吧！
+say	[Devries]\nPopo!\nAre you ready to give it a shot?	[德布梨絲]\n波波！\n你準備好挑戰了嗎？
+say	[Devries]\nYou have to do your best! There is no easy way when looking for knowledge!	[德布梨絲]\n你一定要盡全力！追求知識沒有捷徑！
+say	[Devries]\nVery good!\nLet's do it!	[德布梨絲]\n非常好！\n那就開始吧！
+say	[Devries]\nWhat do you think of plants, Popo\nDo you like plants? What kind of plants are you interested in?	[德布梨絲]\n波波，你覺得植物怎麼樣？\n你喜歡植物嗎？對哪種植物有興趣？
+say	- Boom, Boom, Boom -	－轟、轟、轟－
+say	[Devries]\nAh, please tell me Demi Calberine is not starting again?\nPlease let my expectation be wrong ... Please... Demi, please...	[德布梨絲]\n啊，拜託告訴我黛米凱柏林不是又開始了吧？\n拜託是我想錯了……拜託……黛米，拜託……
+say	[Devries]\nWhere did I stop talking\nOh, right. Plants are very important in Alchemy.	[德布梨絲]\n我剛剛講到哪裡？\n喔對，植物在鍊金術裡是很重要的。
+say	[Devries]\nAlchemy can make Flora's and Geographers grow immensely fast, so they can help in battle, like those Alchemists...	[德布梨絲]\n鍊金術能讓噬人花跟邪惡向日葵長得飛快，所以就像那些鍊金術師一樣，它們能在戰鬥中幫上忙……
+say	- Boom!! Boom!! Boom!! Boom!! -	－轟！！轟！！轟！！轟！！－
+say	[Devries]\n.......................	[德布梨絲]\n………………………
+say	[Devries]\nTechniques, plants are relatively easy to...	[德布梨絲]\n技術上來說，植物算是比較容易……
+say	- Boom!!!!!! -	－轟！！！！！！－
+say	[Devries]\nCrossbreed...	[德布梨絲]\n雜交……
+say	- Pop!!!!!! -\n- Keeeeeeeeeeeeeh!!!! -\n- Boooooooooooooom!!!! -\n- Boom!! Boom!! Boom!! -	－啪！！！！！！－\n－嘰咿咿咿咿咿！！！！－\n－轟隆隆隆隆隆！！！！－\n－轟！！轟！！轟！！－
+say	[Devries]\nPopo.	[德布梨絲]\n波波。
+say	[Devries]\nI'll give you the test to become a Geneticist.	[德布梨絲]\n我來給你成為基因學者的考驗吧。
+say	[Devries]\nThe subject is <The Perfect Soundproof System>!\nPlease think of a way to save me from Demi Calberine's noise, using plants and experimental equipment that are here on the 1st floor of the lab.	[德布梨絲]\n題目是<完美隔音系統>！\n請用研究所1樓這裡的植物和實驗器材，想個辦法把我從黛米凱柏林的噪音裡拯救出來。
+say	[Devries]\nWell, you better get started!	[德布梨絲]\n好啦，快點開始吧！
+say	[Devries]\nThe subject is <The Perfect Soundproof System>!\nPlease think of a way to save me from Demi Calbereine's noise, using plants and experimental equipment that are here on the 1st floor of the lab.	[德布梨絲]\n題目是<完美隔音系統>！\n請用研究所1樓這裡的植物和實驗器材，想個辦法把我從黛米凱柏林的噪音裡拯救出來。
+say	[Devries]\nThere are some guides in the cabinet that you may use.\nWell, you better get started!	[德布梨絲]\n櫃子裡有幾本指南，你可以拿來參考。\n好啦，快點開始吧！
+say	[Devries]\nIs there a problem?	[德布梨絲]\n有什麼問題嗎？
+menu	The experiment failed.	實驗失敗了。
+say	[Devries]\nBetter get started, or I'll start to scream!!!	[德布梨絲]\n快點開始，不然我要尖叫了喔！！！
+say	[Devries]\nYou can start from the beginning then?\nWhy are you asking me such things?	[德布梨絲]\n那就從頭再來一次不就好了？\n幹嘛問我這種事？
+say	- Zing Zing Zigi Zigi -	－嗞嗞嗞嗞嘰嘰嘰嘰－
+say	[Devries]\nWhat the hell is Demi Calberine doing?\nThat's really a noisy one.	[德布梨絲]\n黛米凱柏林到底在搞什麼鬼？\n真的吵死人了。
+say	[Devries]\nYour study is done, Popo?\nGive me those seeds.	[德布梨絲]\n波波，研究完成了嗎？\n把種子給我吧。
+say	[Devries]\nWhat happened?\nHow could you say the study is completed without any result?\nStart again.	[德布梨絲]\n怎麼回事？\n連個成果都沒有，怎麼能說研究完成了？\n重新來過。
+say	[Devries]\nWell, I'll take a look at the seeds Popo made.\nWhat's the result?	[德布梨絲]\n好，我來看看波波做的種子。\n結果如何呢？
+say	[Devries]\nWhen you put a seed in a Super Cultivator, and adjust the temperature...	[德布梨絲]\n把種子放進超級培養器，再調整溫度……
+say	[Devries]\nDamn!	[德布梨絲]\n天啊！
+say	[Devries]\nPopo, look at that!\nThat's really a mysterious plant!	[德布梨絲]\n波波，你看！\n這真是不可思議的植物！
+say	[Devries]\nThe inside of the Cultivator is now full of thorny stems!\nIt's as if the stems are making a wall and growing very sturdily and those are getting tangled!	[德布梨絲]\n培養器裡面長滿了帶刺的莖！\n那些莖就像在築一道牆，長得非常結實，還互相纏在一起！
+say	[Devries]\nThis is it, Popo!\nThis plant's properties can be used for many applications!	[德布梨絲]\n就是這個，波波！\n這種植物的特性能應用在很多地方！
+say	[Devries]\nThis is really great, Popo.\nI knew that you were knowledgeable but your ability is more than that!	[德布梨絲]\n真是太厲害了，波波。\n我知道你很博學，沒想到你的能力還不只這樣！
+say	[Devries]\nI will tell the outcome to the Alchemist Union.\nI will send a recommendation letter saying that your ability is really great and that you could be a brilliant member.	[德布梨絲]\n我會把這個成果告訴鍊金術師公會。\n我會寄一封推薦信，說你的能力非常出色，一定能成為優秀的成員。
+say	[Devries]\nGetting an answer from the Union will take some time, so could you wait a moment?\nWhy don't you go up to Demi Calberine?	[德布梨絲]\n公會回覆需要一點時間，你可以稍等一下嗎？\n不如你先上樓去找黛米凱柏林吧？
+say	[Devries]\nShe is a fellow Geneticist, specializing in mini cannons.\nGo take a look at her experiment results.\nCould you give this message to her? Tell her to conduct her experiments quietly.	[德布梨絲]\n她也是基因學者，專門研究迷你加農砲。\n去看看她的實驗成果吧。\n可以幫我帶句話給她嗎？叫她做實驗安靜一點。
+say	[Devries]\nUh oh! You failed, Popo.\nIt didn't grow at all, it's withered already.\nGo and start over!	[德布梨絲]\n唉呀！波波，你失敗了。\n完全沒長，已經枯掉了。\n回去重新來過吧！
+say	[Devries]\nOh, wait a second.\nIt seems that the mail's has arrived.	[德布梨絲]\n喔，等一下。\n好像有信寄來了。
+say	[Devries]\nYou can take a look at the Demi Calberine's work place while we get an answer from the Union.	[德布梨絲]\n等公會回覆的這段時間，你可以去黛米凱柏林的工作室看看。
+say	[Devries]\nPopo!\nI've got good news for you!	[德布梨絲]\n波波！\n我有好消息要告訴你！
+say	[Devries]	[德布梨絲]
+say	Oh, it looks like you're not ready to hear it.	唉呀，看來你還沒準備好聽這個消息。
+say	First take off that heavy and dirty cart, that doesn't suit you on this happy moment.	先把那台又重又髒的手推車卸下來吧，在這麼開心的時刻，它跟你一點都不配。
+say	But you look like you have a lingering desire for previous studies.	不過你看起來好像還對以前的學業念念不忘呢。
+say	A letter has arrived from the Alchemist Union.\nI'll read it to you, Popo!	鍊金術師公會寄信來了。\n我唸給你聽喔，波波！
+say	<Dearest Miss Devries,>\n<We are very aware of the brilliant activities you've shown lately.>	<親愛的德布梨絲小姐：>\n<我們都很清楚您近來的傑出表現。>
+say	<Miss. Devries>\nThis guy is also from my hometown.	<德布梨絲小姐>\n這傢伙也是我的同鄉喔。
+say	<I heard very good news that your research results are taking the step of commercial use.>\n<I'm sure it will be a great inspiration for other Alchemists.>	<聽說您的研究成果即將進入商業化階段，真是令人振奮的好消息。>\n<相信這會帶給其他鍊金術師很大的啟發。>
+say	<Come to think of it, you've attached a paper?>\n<It was a new plant which makes plants grow super-fast, discovered by an Alchemist named, {*}>	<說到這裡，您還附上了一份論文？>\n<那是一種能讓植物超快速生長的新植物，發現者是一位名叫{*}的鍊金術師。>
+say	<Myself and many other Alchemists from the Alchemist union are taking great interest in this.>	<我本人以及鍊金術師公會的許多鍊金術師，都對此非常感興趣。>
+say	<We are looking forward to more volumes of study papers and outcomes, especially from other Geneticists who?ve heard this news.>	<期待看到更多研究論文與成果，尤其是聽說這個消息的其他基因學者們。>
+say	<Miss. Devries>\n<I think that {*} has enough ability and talent to be a Geneticist.>	<德布梨絲小姐>\n<我認為{*}有足夠的能力與天分成為基因學者。>
+say	<Please tell {*} as soon as possible that we are expecting remarkable activities as a Geneticist from now on.>	<請儘快轉告{*}，我們期待他今後以基因學者的身分大展身手。>
+say	<The Alchemist Union is very proud of Miss Devries, Miss Demi Calberine and {*} who are excellent talented people.>\n<We hope that you yield good fruits in the future as well.>	<鍊金術師公會非常以德布梨絲小姐、黛米凱柏林小姐，以及{*}這幾位傑出人才為榮。>\n<希望各位今後也能結出豐碩的果實。>
+say	Congratulations, Popo!\nYou are a Geneticist from now on!!	恭喜你，波波！\n從現在起你就是基因學者了！！
+say	[Devries]\nJust like the word from the Union, I'm also looking forward to your awesome activities.\nLet's try hard together! To become the best Geneticist!	[德布梨絲]\n就像公會說的，我也很期待你的精彩表現。\n我們一起努力吧！成為最棒的基因學者！
+say	[Devries]\nPopo, do you want to join my Love Orleans club? It's a club for those that love cookies. Of course, we don't think of doing weird things with Charles Orleans.	[德布梨絲]\n波波，要不要加入我的「愛歐羅萊昂俱樂部」？那是熱愛餅乾的人的社團。當然，我們可沒打算對夏羅樂 歐羅萊昂做什麼奇怪的事喔。
+say	[Devries]\nAm I that pretty to you? Why are you staring at me like that?	[德布梨絲]\n我有那麼漂亮嗎？幹嘛一直盯著我看？
+say	- There's a big box. -	－這裡有個大箱子。－
+menu	Check the address.	查看地址。
+say	- There are several cookie bags which are packed carefully in the box. -	－箱子裡有好幾袋包裝得很仔細的餅乾。－
+menu	Take out a cookie bag.	拿出一袋餅乾。
+say	- You've taken out a cookie bag out of the box. -	－你從箱子裡拿出了一袋餅乾。－
+say	[From: Rune-Midgarts Kingdom, Prontera, Charles Orleans]\n[Recipient: Schwarzwald Republic, Lighthalzen, Devries]	[寄件人：盧恩-米德加茲王國　普隆德拉　夏羅樂 歐羅萊昂]\n[收件人：秀發茲發德共和國　里希塔樂鎮　德布梨絲]
+say	<The Easiest Alchemy in the World>\nWritten by Bob Ross.	<世界上最簡單的鍊金術>\n作者：鮑伯羅斯
+menu	Animals	動物
+menu	Plants	植物
+menu	Minerals	礦物
+menu	Etc	其他
+say	...Using animals in Alchemy can easily be practiced by anyone.\nYou can put the animals that you want to use on the white tray, imagine the goal you want to make and then practice the alchemy.\nIt's very easy.	……用動物進行鍊金術，誰都能輕鬆上手。\n把想用的動物放在白色托盤上，想像你想做出的成品，然後施展鍊金術就行了。\n非常簡單。
+say	...The animals that are used in Alchemy might in the danger of getting extinct because of being captured by thoughtless alchemists.\nSo I won't mention them.	……鍊金術用的動物，可能會因為被不負責任的鍊金術師大量捕捉而瀕臨絕種。\n所以這裡就不提了。
+say	...The guide of Alchemy using plants is easy to follow, even for a little kid.\nYou can put the plants on the table, and break or cut them, connect them using a simple tool, then do alchemy.\nThat's really an extraordinary method.	……用植物進行鍊金術的指南，連小孩子都看得懂。\n把植物放在桌上，折斷或切開，用簡單的工具接起來，再施展鍊金術。\n真是非比尋常的方法。
+say	...The plants usually used for Alchemy are Bigibigi Grass and Muka Trees that have sharp thorns but are delicate inside and Bogi Creeper whose growth speed is really fast but parasitic on living things.	……鍊金術常用的植物有：帶著尖刺、內部卻很脆弱的比基比基草和摩卡樹，以及生長速度非常快、但會寄生在生物身上的波基藤。
+say	...Using minerals in Alchemy is a way that beginners find pretty easy.\nYou can put the minerals you want to in the beautifully crafted box, and sing any song that you can think of twice and then practice the alchemy.\nThat's really an easy way.	……用礦物進行鍊金術，是初學者覺得最簡單的方法。\n把想用的礦物放進精美的盒子裡，隨便想一首歌唱兩遍，然後施展鍊金術就行了。\n真的很簡單。
+say	...A mineral that's usually used for Alchemy is 'Phracon' which doesn't cost a lot.	……鍊金術常用的礦物是價格便宜的「強化武器金屬-級數一」。
+say	...Alchemy is the easiest thing in the world.\nThis writer shows a cobalt blue Alchemy demonstration in front of students every week, and always get a big applaud from them.\nI'm sure that you would be into the Alchemy world at the moment you read this book.	……鍊金術是世界上最簡單的事。\n本書作者每週都會在學生面前示範鈷藍色的鍊金術，每次都博得滿堂彩。\n相信你一讀這本書，就會立刻迷上鍊金術的世界。
+menu	Use it as a material.	拿來當作材料。
+say	- You've acquired {*}. -	－獲得了{*}。－
+say	- This plant doesn't look suitable as an experiment sample. -	－這種植物看起來不適合當實驗樣本。－
+say	- You've already acquired {*}. -	－已經拿到{*}了。－
+say	Information related to this plant can be found in the Plant Guide in the cabinet.	關於這種植物的資訊，可以在櫃子裡的植物圖鑑中找到。
+say	- This is a testing table with a lot of equipment. I think I can study the combinations here with plants. -	－這是一張擺滿器材的實驗桌。我應該可以在這裡研究植物的組合。－
+menu	Conduct an experiment.	進行實驗。
+menu	Do not conduct an experiment.	不進行實驗。
+say	- It's not the time to start an experiment. -	－現在不是做實驗的時候。－
+say	[{*}]\nHmm, I need to gather plant materials first.	[{*}]\n嗯，我得先收集植物材料。
+say	What shall I do with these plant materials?	這些植物材料要怎麼處理呢？
+menu	Break.	折斷。
+menu	Smash into little pieces.	搗成碎片。
+menu	Crush.	壓碎。
+say	What shall I do now?	接下來要怎麼做呢？
+menu	Burn into Ashes.	燒成灰。
+menu	Dip into distilled water.	泡進蒸餾水。
+menu	Steam.	蒸。
+menu	Put it into a Testing Flask and Shake.	放進試驗燒瓶搖一搖。
+menu	Freeze.	冷凍。
+menu	Heat.	加熱。
+menu	Inject it into a testing seed.	注入試驗種子。
+say	What kind of seed should I pick?	要選哪一種種子呢？
+menu	Testing Seed - Type A	試驗種子－A型
+menu	Testing Seed - Type B	試驗種子－B型
+menu	Testing Seed - Type C	試驗種子－C型
+menu	Testing Seed - Type D	試驗種子－D型
+say	I've put the prepared materials into the chosen testing seed.	我把準備好的材料放進選好的試驗種子裡了。
+say	[{*}]\nGood. Now I can let Miss Devries take a look at this seed!	[{*}]\n好，現在可以拿這顆種子給德布梨絲小姐看了！
+say	- It looks like the experiment has failed. I better start over. -	－實驗好像失敗了。最好重新來過。－
+say	 - It looks like I need to let Miss Devries take a look at this seed! -	－看來要拿這顆種子給德布梨絲小姐看了！－
+say	[Demi Calberine]	[黛米凱柏林]
+say	Hmm~ Where'd that bolt go?	嗯～那顆螺栓跑到哪去了？
+say	Oh that blue cart~\nLoad picture-like cannon~\nWith my lovely darling~\nWanna shoot cannon foereva~~	喔那台藍色手推車～\n裝上畫一般的加農砲～\n跟我親愛的寶貝一起～\n永遠永遠發射加農砲～～
+say	[Demi Calberine]\nEr~ Where's the bolt?\nWhy aren't their enough screws? Didn't I order new ones just recently?	[黛米凱柏林]\n呃～螺栓在哪？\n螺絲怎麼不夠？我不是前陣子才訂了新的嗎？
+menu	Hello~?	哈囉～？
+say	[Demi Calberine]\nOh, my~?\nWhen did you... Who are you?	[黛米凱柏林]\n喔，天啊～？\n你什麼時候……你是誰？
+say	[Demi Calberine]\nOh, my god!\nHey! Please help me!	[黛米凱柏林]\n我的天啊！\n喂！拜託幫幫我！
+say	[Demi Calberine]\nI need to complete and ordered mini cannon today, but I can't find the parts!	[黛米凱柏林]\n我今天得把訂做的迷你加農砲完成，可是零件找不到！
+say	[Demi Calberine]\nUgh~ I think they dropped around here somewhere.\nI only need 10! I need to put the other parts together first... Please could you help me?!	[黛米凱柏林]\n唉～應該是掉在這附近某個地方。\n我只要10個就好！我得先把其他零件組起來……拜託你幫幫我好嗎？！
+say	Ah, oh no, oh no~~~\nDid you find the parts? No, not yet? You promised, please hurry up!	啊，糟了糟了～～～\n找到零件了嗎？還沒？你答應過我的，拜託快一點！
+say	With this cart, the firepower won't do well, then let's put it in this way...	裝這台手推車的話火力會不夠，那就這樣裝吧……
+menu	I've got the parts.	我找到零件了。
+say	[Demi Calberine]\nOh, gosh!\nYou scared me to death!!\nOh, are these my lost screws and bolts?\nWhere did you find these?	[黛米凱柏林]\n喔，天啊！\n嚇死我了！！\n喔，這些是我弄丟的螺絲跟螺栓嗎？\n你在哪找到的？
+menu	You asked me to find them!	是妳叫我去找的耶！
+say	[Demi Calberine]\nOh?, really?\nDid I? Hohohohoho.\nI don't even know where my mind is.	[黛米凱柏林]\n喔？真的嗎？\n我有說過？呵呵呵呵呵。\n我連自己的心思飛到哪去都不知道了。
+say	[Demi Calberine]\nPlease wait a moment.\nI will be done quickly with these.	[黛米凱柏林]\n請稍等一下。\n我很快就弄好了。
+say	- Snap Snap Snap -	－喀嚓喀嚓喀嚓－
+say	[Demi Calberine]\nOkay, I've connected the cannon to the cart... Now shall we test the performance?	[黛米凱柏林]\n好，加農砲已經接到手推車上了……那來測試一下性能吧？
+say	- Sizlle... -	－滋滋……－
+say	- Pop! Pop! Pop! Pop! -	－砰！砰！砰！砰！－
+say	[Demi Calberine]\nGreat! Success!\nWhew. You've been a lot of help to me.\nThank you very much.	[黛米凱柏林]\n太好了！成功了！\n呼，你幫了我好大的忙。\n真的很謝謝你。
+say	[Demi Calberine]\nOh, by the way what made you come here?\nDid you come here to order something	[黛米凱柏林]\n喔，對了，你是來做什麼的？\n是來訂東西的嗎？
+say	[{*}]\nI'm a Geneticist applicant.\nI heard that you were very knowledgeable about portable mini cannons and stuff.	[{*}]\n我是基因學者的應徵者。\n聽說您對攜帶式迷你加農砲這類東西非常在行。
+say	[Demi Calberine]\nYep, I deal with many kinds of cannons.\nNowadays, there are those who want to remodel their carts, so I've been installing several additional functions such as mini cannons to their carts.	[黛米凱柏林]\n是啊，我經手很多種加農砲。\n最近有不少人想改裝手推車，所以我在幫他們的手推車加裝迷你加農砲之類的附加功能。
+say	[{*}]\nCart remodeling?	[{*}]\n改裝手推車？
+say	[Demi Calberine]\nYes, didn't you want to race out when you went downhill?\nOr haven't you ever thought that it was so boring dragging around that plain old cart?	[黛米凱柏林]\n對啊，你下坡的時候不會想衝一下嗎？\n還是說你從來沒覺得，拖著那台普通的手推車到處走很無聊？
+say	[Demi Calberine]\nCarts are no longer just a wagon for storage.\nYou could hang a cannon on a cart to make it help you boost your attack power.	[黛米凱柏林]\n手推車已經不只是用來放東西的推車了。\n在手推車上掛一門加農砲，就能幫你提升攻擊力。
+say	[Demi Calberine]\nMiss Devries seems to be studying childish experiments downstairs.\nI don't understand why those research papers get so popular.	[黛米凱柏林]\n德布梨絲小姐好像在樓下做些幼稚的實驗。\n我搞不懂那種研究論文為什麼會那麼受歡迎。
+say	[Demi Calberine]\nSee this mini-mini cannon.\nThis is the smallest and the lightest cannon in the world.\nThis is what I made but isn?t this so cute? Yipee~	[黛米凱柏林]\n你看這門迷你迷你加農砲。\n這是世界上最小、最輕的加農砲。\n是我做的喔，是不是超可愛的？耶～
+menu	Can I get my cart remodeled?	可以幫我改裝手推車嗎？
+say	[Demi Calberine]\nUnfortunately, the cart remodeling is only allowed for Geneticists.\nIt's a rule from the Alchemist Union, so I can't help it.	[黛米凱柏林]\n很可惜，手推車改裝只限基因學者。\n這是鍊金術師公會的規定，我也沒辦法。
+say	[Demi Calberine]\nBut don't get disappointed.\nYou can be a Geneticist too!\nHohoho.	[黛米凱柏林]\n不過別失望。\n你也可以成為基因學者啊！\n呵呵呵。
+say	[Demi Calberine]\nAnd what's more, you can?t so the cart remodeling to just any cart.\nIt can only be done on quality certified carts that've been polished for a long time.	[黛米凱柏林]\n還有喔，手推車改裝可不是隨便哪台車都能做。\n只有長年磨練過、通過品質認證的手推車才行。
+say	[Demi Calberine]\nYou should practice your cart skills whenever you have time until you become a Geneticist.\nTill your muscles are dealing with your cart in powerful harmony and your cart moves beautifully,	[黛米凱柏林]\n在成為基因學者之前，有空就多練習手推車技巧吧。\n練到你的肌肉跟手推車配合得強而有力，手推車也動得漂漂亮亮，
+say	[Demi Calberine]\nIf you want, ^FF0000I'll show you a good training spot.^000000\n^FF0000Devries won't like it much^000000, but it's the best place. Haha.	[黛米凱柏林]\n你願意的話，^FF0000我可以介紹一個好的訓練場所給你。^000000\n^FF0000德布梨絲應該不會太高興^000000，不過那裡是最棒的地方。哈哈。
+say	[Demi Calberine]\nHow about you swing your cart around as practice?\nWhen you swing your cart at least ^FF0000100^000000 times, you can get rid of stress and the cart will be polished up enough.	[黛米凱柏林]\n去那裡甩甩手推車當作練習怎麼樣？\n只要甩手推車至少^FF0000100^000000次，就能消除壓力，手推車也會被磨得夠亮了。
+say	[Demi Calberine]\nWell, I need to get to work for the next order.\nCome and find me whenever you need training.\nI'll help you out whenever you need your cart remodeled.	[黛米凱柏林]\n好了，我得去做下一筆訂單了。\n需要訓練的時候隨時來找我。\n你想改裝手推車的時候，我隨時都會幫你。
+say	- Rattle -	－喀啦－
+say	- What's this? I feel like the floor is missing somewhere. -	－這是什麼？感覺地板好像少了一塊。－
+say	It seem Miss Devries found out that I put you in her spore pen.\nIt's funny when you look at her face. After you've killed all those spores.	德布梨絲小姐好像發現我把你放進她的孢子培育區了。\n你把那些孢子全部打倒之後，她的表情真是好笑。
+say	Sigh, haven't you finished practicing?\nDo you want to enter the spore pen?	唉，你還沒練習完嗎？\n要進孢子培育區嗎？
+say	[Demi Calberine]\nHave fun swinging your cart around~	[黛米凱柏林]\n好好享受甩手推車的樂趣吧～
+say	[Demi Calberine]\nWhat a shame! I wanted to see Miss Devries's angry face.	[黛米凱柏林]\n真可惜！我還想看德布梨絲小姐生氣的臉呢。
+say	- There are so many scattered things on the floor that the lab is in chaos. -	－地上散落著一大堆東西，研究室裡一片混亂。－
+say	- You found a little metal fragment. -	－你找到了一小塊金屬碎片。－
+say	- I think I've gathered all of the parts. -	－零件應該都收集齊了。－
+say	= Warning =\nIf you bully my spores, I'll scream!!!	＝警告＝\n誰敢欺負我的孢子，我就尖叫喔！！！
+menu	Get out of the pen.	離開培育區。
+menu	Stay still.	待著不動。
+say	- I'd better get out before I get caught by Miss Devries. -	－還是趁被德布梨絲小姐抓到之前出去吧。－
+say	- I decide to stay still. -	－我決定待著不動。－
+say	- 'Monthly Bang!' magazines are piled up in disorder. -	－一堆《月刊砰！》雜誌亂七八糟地堆在一起。－
+say	- A checker patterned blanket set which looks like it was picked carefully is too good for this dirty bed. -	－一套看得出精心挑選的格紋寢具，放在這張髒床上實在太可惜了。－
+say	< Do you want to have my pretty room? Do you have enough zeny? Is there enough room? Run to the Lighthalzen Department Store right away and get the most high-end wall papers and interior accessories! >	<想擁有我這樣漂亮的房間嗎？Zeny夠嗎？空間夠嗎？立刻衝到里希塔樂鎮百貨公司，買下最高級的壁紙和室內擺飾吧！>
+say	< Luxurious candles that'll lighten up your room, a huge golden mirror that every lady owns, you cannot miss any of them! >	<讓房間更亮眼的豪華蠟燭、每位淑女都有的大金鏡，一樣都不能少！>
+say	- It's a room that looks like a storehouse, thanks to so many parcels piled up in the room. -	－房間裡堆滿了包裹，看起來就像倉庫一樣。－
+say	[Bard]\nThe voice of heaven revolves around in my ears\nlike a wandering wind,	[吟遊詩人]\n天堂之聲如流浪的風，\n在我耳邊縈繞，
+say	[Bard]\nEven though I close my eyes and cover my ears,\nI can hear a voice from somewhere,	[吟遊詩人]\n就算閉上眼睛、摀住耳朵，\n仍能聽見某處傳來的聲音，
+say	[Bard]\nIt put temptation in exhausted crewman to deep sleep,\nmade them feel as if they were in a land of dreams.	[吟遊詩人]\n那誘惑讓疲憊的船員沉沉睡去，\n彷彿置身夢境之中。
+say	[Girl]\nAhhh!! Awesome!!	[小女生]\n哇啊！！好棒喔！！
+say	[Boy]\nEncore!! Encore!!!	[男孩]\n安可！！安可！！！
+say	[Old Man passing by]\nEeeee~ that's not real song...	[路過的老爺爺]\n咿～那才不是真正的歌……
+say	[{*}]\nClap.\nI can feel the rhythm.\nCan I hear one more song?	[{*}]\n（拍手）\n我感受到節奏了。\n可以再聽一首嗎？
+say	[Bard]\nHum?\nJudging by your outfit I think you are good at singing, why don't you sing us a song?	[吟遊詩人]\n嗯？\n看你這身打扮，歌應該唱得不錯吧，要不要唱一首給我們聽？
+say	[Bard]\nHahaha!\nJust kidding.\nWere you serious? Haha.	[吟遊詩人]\n哈哈哈！\n開玩笑的啦。\n你當真了？哈哈。
+say	[Karian]\nSorry~\nDon't be upset...\nMy name is Karian, I'm just going around.	[卡利安]\n抱歉～\n別生氣嘛……\n我叫卡利安，只是到處走走而已。
+say	[Karian]\nDo you want to go somewhere?\nAlberta is perfect for traveling.	[卡利安]\n你想去哪裡嗎？\n艾爾貝塔最適合旅行了。
+say	[Karian]\nBut when you go to sea, you have to be careful.\nIf you run into a Siren, then it's only a matter of time before she kills you.	[卡利安]\n不過出海的時候要小心。\n要是遇上賽蓮，被她殺掉只是遲早的事。
+say	[Karian]\nNo man can survive after hearing ^f57d7dthe voice of a Siren^000000.	[卡利安]\n聽過^f57d7d賽蓮的歌聲^000000的人，沒有一個活得下來。
+say	[{*}]\nI'm {*}.\nAre you here in Alberta to travel?	[{*}]\n我是{*}。\n你是來艾爾貝塔旅行的嗎？
+say	[Karian]\nUm... I'm not trying to leave...\n...	[卡利安]\n嗯……我沒打算離開……\n……
+say	[Karian]\nYes!\nI'm looking for '^f57d7dMaestro Song^000000'.	[卡利安]\n對！\n我在找「^f57d7d宮廷樂師宋^000000」。
+say	[{*}]\n^f57d7d'Maestro Song'^000000, you mean the poet of legend?	[{*}]\n^f57d7d「宮廷樂師宋」^000000，你是說那位傳說中的詩人？
+say	[Karian]\nThat's right.\nAccording to a rumor that I heard, he is a rich noble.\nBut other than that fact, I can't get any more information.	[卡利安]\n沒錯。\n根據我聽到的傳聞，他是個有錢的貴族。\n可是除此之外，我就查不到更多消息了。
+say	[{*}]\nWhy can't you get any more information?	[{*}]\n為什麼查不到更多消息？
+say	[Karian]\nWell?\nThat's why I tried to go Prontera...\nUmm...	[卡利安]\n這個嘛……\n所以我才想去普隆德拉……\n嗯……
+say	[Karian]\nIf you are interested, why don't help me find out where ^f57d7d'Maestro Song'^000000 is?	[卡利安]\n你有興趣的話，要不要幫我找出^f57d7d「宮廷樂師宋」^000000在哪裡？
+say	[{*}]\nI'm not interested.	[{*}]\n我沒興趣。
+say	[Karian]\nAre you? It can't be helped.\nSee you later~	[卡利安]\n是嗎？那也沒辦法。\n下次見囉～
+say	[{*}]\nOk, I will.	[{*}]\n好，我幫你。
+say	[Karian]\nIt's good to travel by yourself but sometimes you feel that you want to have friends around.	[卡利安]\n一個人旅行是不錯，不過有時候也會想要有朋友在身邊。
+say	[Karian]\nThen {*}.\nCan you collect some ^f57d7dInformation on 'Maestro Song'^000000 in ^f57d7dProntera^000000?\nBecause I have something to investigate in Alberta.	[卡利安]\n那麼，{*}。\n可以幫我在^f57d7d普隆德拉^000000收集^f57d7d「宮廷樂師宋」的情報^000000嗎？\n因為我在艾爾貝塔還有事要調查。
+say	[Karian]\nPlease come back here after finishing the investigation.	[卡利安]\n調查完之後請回來這裡。
+say	[Bard]\nYou have to be careful when you are going to sea.\nIf a Siren fascinates you, then it's only a matter of time before she kills you.	[吟遊詩人]\n出海的時候要小心。\n要是被賽蓮迷住，被她殺掉只是遲早的事。
+say	[Bard]\nNo man can survive after hearing ^f57d7dthe voice of a Siren^000000.	[吟遊詩人]\n聽過^f57d7d賽蓮的歌聲^000000的人，沒有一個活得下來。
+say	[Karian]\nCan you collect some ^f57d7d information on 'Maestro Song'^000000 in ^f57d7dProntera^000000?\nBecause I have something to investigate in Alberta.	[卡利安]\n可以幫我在^f57d7d普隆德拉^000000收集^f57d7d「宮廷樂師宋」的情報^000000嗎？\n因為我在艾爾貝塔還有事要調查。
+say	[Karian]\n{*}! Did you already go to Prontera?\nDid you get any useful information?	[卡利安]\n{*}！你已經去過普隆德拉了嗎？\n有打聽到什麼有用的情報嗎？
+say	[Karian]\nHum~ did you?\nI think that's not enough to use...	[卡利安]\n嗯～這樣啊？\n我覺得這些還不太夠用……
+say	[Karian]\nHuhu~ But I got some useful information from some of the captains here in Alberta.	[卡利安]\n呼呼～不過我從艾爾貝塔的幾位船長那裡打聽到一些有用的情報。
+say	[Karian]\nI heard that there is a ship which had a man who could be ^f57d7dMaestro Song^000000.\nA few years ago, it was a ship headed for ^f57d7dHugel^000000.	[卡利安]\n聽說有艘船上，載過一個可能就是^f57d7d宮廷樂師宋^000000的人。\n那是幾年前開往^f57d7d毀葛^000000的船。
+say	[Karian]\nIt doesn't exist any more, so I need to take an airship...\nIt's my first time to take it.	[卡利安]\n那艘船現在已經沒了，所以我得搭飛空艇……\n這還是我第一次搭。
+say	[Karian]\nUm..\nAnyway let's meet at the airship in Izlude.	[卡利安]\n嗯……\n總之，我們在依斯魯得島的飛空艇碰面吧。
+say	[Karian]\nThe voice of heaven revolves around my ears\nlike a wandering wind,	[卡利安]\n天堂之聲如流浪的風，\n在我耳邊縈繞，
+say	[Bard]\nIt put temptation in exhausted crewman to deep sleep,\nmake them feel as if they are in the land of dreams.	[吟遊詩人]\n那誘惑讓疲憊的船員沉沉睡去，\n彷彿置身夢境之中。
+say	[Karian]\nAh!!! {*} Long time no see!\nWhat? What am I doing here?	[卡利安]\n啊！！！{*}，好久不見！\n什麼？我在這裡做什麼？
+say	[Karian]\nWell?\nLet me leave here?	[卡利安]\n這個嘛……\n讓我離開這裡吧……
+say	[Minstrel Song]\nWhenever you want to see me, visit me.\nIf you have time come by and have a chat with me.	[宮廷樂師宋]\n想見我的話，隨時來找我。\n有空就過來陪我聊聊天吧。
+say	[Minstrel Song]\nDid you visit somewhere fun?\nI'm excited!	[宮廷樂師宋]\n你去了什麼好玩的地方嗎？\n我好期待喔！
+say	[Minstrel Song]\nThen pass by here next time.	[宮廷樂師宋]\n那下次再過來吧。
+say	[Bard]\nThe voice of heaven revolves around in my ears\nlike wandering wind,	[吟遊詩人]\n天堂之聲如流浪的風，\n在我耳邊縈繞，
+say	[Bard]\nEven though I close my eyes and cover my ears,\nI can hear the voice from somewhere,	[吟遊詩人]\n就算閉上眼睛、摀住耳朵，\n仍能聽見某處傳來的聲音，
+say	[Warmhearted woman]	[親切的阿姨]
+say	Maestro Song?\nI haven't heard that name before.	宮廷樂師宋？\n我沒聽過這個名字耶。
+say	[Warmhearted woman]\nIs he a legendary poet?\nI don't know who he is, but I guess he is a grand man?	[親切的阿姨]\n他是傳說中的詩人？\n我不知道他是誰，不過應該是個了不起的人吧？
+say	[Warmhearted woman]\nAh! Ask a ^f57d7dman wearing glasses near the gate of the castle^000000 about a song.\nHe will make a book of 100 hit songs~	[親切的阿姨]\n啊！你可以去問問^f57d7d城堡大門附近那個戴眼鏡的人^000000跟歌有關的事。\n他要出一本百大暢銷歌曲集喔～
+say	[Warmhearted woman]\nHe must know something about making that book.	[親切的阿姨]\n他在編那本書，一定知道些什麼。
+say	Ah! Ask a ^f57d7dman wearing glasses near the gate of the castle^000000 about the song.\nThey will make a book of 100 hit songs~	啊！你可以去問問^f57d7d城堡大門附近那個戴眼鏡的人^000000跟歌有關的事。\n他要出一本百大暢銷歌曲集喔～
+say	I heard that a ^f57d7dman wearing glasses near the gate of the castle^000000 is making a 100 hit song book~	聽說^f57d7d城堡大門附近那個戴眼鏡的人^000000在編一本百大暢銷歌曲集～
+say	[Glasses-wearing Man]	[戴眼鏡的人]
+say	You mean Maestro Song?\nI don't know details of his life but I heard that he wrote great songs.	你是說宮廷樂師宋？\n我不清楚他的生平，不過聽說他寫了很多很棒的歌。
+say	[Glasses-wearing Man]\nI don't get how a boy raised in a rich environment could write a song like this.	[戴眼鏡的人]\n真搞不懂一個在有錢人家長大的少爺，怎麼寫得出這樣的歌。
+say	[Glasses-wearing Man]\nHe is still on a trip, but these days we haven't heard new songs from him.	[戴眼鏡的人]\n他還在旅行中，不過最近都沒聽到他的新歌了。
+say	[Glasses-wearing Man]\nSo we are worried.	[戴眼鏡的人]\n所以大家都很擔心。
+say	[Glasses-wearing Man]\nIt would be better to ask the ^f57d7dwoman standing in front of the tool shop^000000.	[戴眼鏡的人]\n你最好去問問^f57d7d站在道具店前面的那位女士^000000。
+say	It would better to ask the ^f57d7dwoman standing in front of the tool shop^000000.	你最好去問問^f57d7d站在道具店前面的那位女士^000000。
+say	100 hit songs!!\nWhoever want to be a Minstrel should know about this!	百大暢銷歌曲！！\n想當宮廷樂師的人一定要知道這些！
+say	[Glasses-wearing Man]\nOnce this book is completed, I'll be rich!\nHaha!!	[戴眼鏡的人]\n等這本書編好，我就發財了！\n哈哈！！
+say	[Woman]\nDo you know who Maestro Song is?\nI think he must be my little boy.	[婦人]\n你知道宮廷樂師宋是誰嗎？\n我想他一定是我的寶貝兒子。
+say	[Woman]\nA few years ago, he went off to sea but he never came back.	[婦人]\n幾年前他出海之後，就再也沒有回來了。
+say	[Woman]\nHe liked to sing a lot but we didn't let him sing.	[婦人]\n他很喜歡唱歌，可是我們都不讓他唱。
+say	[Woman]\nHis father didn't like him singing much.	[婦人]\n他爸爸很不喜歡他唱歌。
+say	[Woman]\nSo he broke every instrument in the house...\nIt was terrible.\nWhere is my little boy... sniff.	[婦人]\n所以把家裡的樂器全都砸爛了……\n真是太可怕了。\n我的寶貝兒子到底在哪裡……嗚嗚。
+say	- I can't get anymore -\n- useful information. -\n- I'll go back to Alberta -\n- and talk to that Bard. -	－問不到更多有用的情報了。\n回艾爾貝塔找那位吟遊詩人談談吧。－
+say	- I can't get any more -\n- useful information. -\n- Go back to Alberta. -\n- and talk to that Bard. -	－問不到更多有用的情報了。\n回艾爾貝塔，\n找那位吟遊詩人談談吧。－
+say	[Woman]\nWhere is my little boy... sniff.	[婦人]\n我的寶貝兒子到底在哪裡……嗚嗚。
+say	[Karian]\nYup!!!!!!!!!!!!!!!!!!	[卡利安]\n嘔！！！！！！！！！！！！！！
+say	[Karian]\nPlease leave me alone.\nI feel nauseated.	[卡利安]\n拜託讓我靜一靜。\n我好想吐。
+say	[Karian]\nAcchh...	[卡利安]\n嘔……
+say	[Karian]	[卡利安]
+say	Eeeeh it's so painful.\nI don't want to feel like this ever again.	咿～好難受。\n我再也不想有這種感覺了。
+say	[Karian]\n...\nNo...	[卡利安]\n……\n不要……
+say	[{*}]\nI'm feeling ok.\nSo, I'm going to find out information in town, you can take a rest.	[{*}]\n我還好。\n那我去鎮上打聽情報，你先休息吧。
+say	[Karian]\nSorry, blech! I still feel bad...\nYou can get good information from the ^f57d7dPub^000000. Owww...	[卡利安]\n抱歉，嘔！我還是很不舒服……\n去^f57d7d酒館^000000應該能打聽到好情報。嗚……
+say	[{*}]\nYou don't have to tell me everything. I can take care of it.	[{*}]\n你不用全部交代啦，我自己會處理。
+say	[Karian]\n...	[卡利安]\n……
+say	Sorry... Owww!\nYou can get good information from the ^f57d7dPub^000000. Owww...	抱歉……嗚！\n去^f57d7d酒館^000000應該能打聽到好情報。嗚……
+say	Wooo.\nDid you get anything?	嗚……\n有打聽到什麼嗎？
+say	- Karian doesn't look -\n- like he's doing well. -\n- You can get information -\n- from a man in the Pub. -	－卡利安看起來很不舒服。\n可以去酒館找一個男人打聽情報。－
+say	Owww...	嗚……
+say	[{*}]\nHow do you feel?	[{*}]\n你覺得怎麼樣？
+say	[Karian]\nOww...\nI feel better.	[卡利安]\n嗚……\n好多了。
+say	[Karian]\nDid you get anything?\nI'm sorry that I can't be more helpful to you.	[卡利安]\n有打聽到什麼嗎？\n抱歉，沒辦法多幫你一點忙。
+say	[{*}]\nNo, it's ok.\nI met a man in the Pub, he said that he got a song from 'Maestro Song'.	[{*}]\n不會，沒關係。\n我在酒館遇到一個男人，他說他從「宮廷樂師宋」那裡拿到一首歌。
+say	[Karian]\nPub?\nYou got a song?\n.....\nBleech...	[卡利安]\n酒館？\n你拿到一首歌？\n……\n嘔……
+say	[{*}]\nHey! Are you sure that you are ok?	[{*}]\n喂！你真的沒事嗎？
+say	[Karian]\nI don't become airsick,\nIt's just bad memories.\nSo did you hear something?	[卡利安]\n我不是暈飛空艇，\n只是想起了不好的回憶。\n所以你聽到什麼了嗎？
+say	[{*}]\nI heard a song named ^f57d7d'Metallic Sound'^000000.	[{*}]\n我聽了一首叫^f57d7d「金屬之聲」^000000的歌。
+say	[Karian]\nWhat?!?!?!?!!!!!\nYou heard that?!	[卡利安]\n什麼？！？！？！？！！！！\n你聽了那首歌？！
+say	[{*}]\nWhy? Do you know that song?	[{*}]\n怎麼了？你知道那首歌嗎？
+say	[Karian]\nAhh...\nY-yes...	[卡利安]\n啊……\n知、知道……
+say	[Karian]\nI met him before.\nHe has a great voice...	[卡利安]\n我以前見過他。\n他的歌聲很棒……
+say	[{*}]\nYes.\nI blacked out as I heard that song.	[{*}]\n對啊。\n我一聽到那首歌就昏過去了。
+say	[Karian]\nHe has the destructive power of voice.\nAnd he...\nWhat else?	[卡利安]\n他的歌聲有毀滅性的威力。\n然後他……\n還有呢？
+say	[{*}]\nAh!!\n^f57d7d'Maestro Song'^000000 went to ^f57d7dThanatos Tower^000000.\nI don't know why he went there.	[{*}]\n啊！！\n^f57d7d「宮廷樂師宋」^000000去了^f57d7d達納托斯塔^000000。\n我不知道他為什麼要去那裡。
+say	[Karian]\nDid he? I must go there!	[卡利安]\n是嗎？那我非去不可！
+say	What are you doing? Let's go to Thanatos tower.	你在做什麼？我們去達納托斯塔吧。
+say	Of course it's easy to take an airship, but sometimes it can be good to walk.	搭飛空艇當然很輕鬆，不過有時候走路也不錯啊。
+say	[Karian]\nIt isn't about my sickness.	[卡利安]\n這跟我暈不暈船無關啦。
+say	[Tone-deaf person]\nLala~ lala~\nHumming~?	[走音大叔]\n啦啦～啦啦～\n哼哼～？
+say	[Tone-deaf person]\nlalala~\nlullula~	[走音大叔]\n啦啦啦～\n嚕嚕啦～
+say	- It's very hard to hear. -\n- You start to have doubts -\n- that such sounds could -\n- be made from humans. -	－聲音非常難聽。\n你開始懷疑人類真的發得出這種聲音嗎？－
+menu	You move to other side.	你移動到另一邊。
+say	[Tone-deaf person]\nTuruturu~\nDadada~	[走音大叔]\n嘟嚕嘟嚕～\n噠噠噠～
+say	[Tone-deaf person]\nShubashuba~ shaaa~\nBlahblah~\nLalala...\n......!!	[走音大叔]\n咻巴咻巴～咻～\n嘰哩呱啦～\n啦啦啦……\n……！！
+say	[Tone-deaf person]\nHum!! Hey you, you were listening to my song.\nYou look like a {*}, how about you sing for me as rewarding my song?	[走音大叔]\n嗯！！喂，你剛剛在聽我唱歌吧。\n你看起來像個{*}，換你唱一首來回報我的歌吧？
+say	[Tone-deaf person]\nSing for me.\nCome on~	[走音大叔]\n唱給我聽。\n來嘛～
+say	[{*}]\nOk...\nHum hum...	[{*}]\n好吧……\n咳咳……
+say	[{*}]\nYou are standing in the middle of Asgard's field.\nYou hand the fruit of heaven over to me~\nYou are loved by every god~	[{*}]\n你站在阿斯嘉特的原野中央，\n把天堂的果實遞給了我～\n你受到眾神的寵愛～
+say	[Tone-deaf person]\nHooo~ You sing well. I can feel better when I hear ^f57d7d'Idun's apple'^000000~	[走音大叔]\n喔～你唱得不錯嘛。聽到^f57d7d「伊敦的蘋果」^000000心情都變好了～
+say	[Tone-deaf person]\nAs you can see!\nI'm a guy who can enjoy songs!	[走音大叔]\n你也看到了！\n我可是懂得享受歌曲的人！
+say	[Tone-deaf person]\nI think it is nothing to be proud of. But I'm good at singing.\nWhen I was young, I tried to be a Bard but I had to succeed the family business.	[走音大叔]\n這也沒什麼好驕傲的，不過我很會唱歌。\n年輕的時候我想當吟遊詩人，可是不得不繼承家業。
+say	[Tone-deaf person]\nFor a long time I lost my dream, I'm already old.	[走音大叔]\n我放下夢想好久了，現在都已經老了。
+say	[Tone-deaf person]\nI have family that needed my protection.\nBut one day I believe that my dreams come true!	[走音大叔]\n我有需要我保護的家人。\n不過我相信總有一天夢想會實現的！
+say	[Tone-deaf person]\nIn my spare time, I heard the stories of a tourist in the Pub.\nWhen I left there, I didn't want to become a laughing stock.	[走音大叔]\n有空的時候，我會在酒館聽旅人講故事。\n離開那裡的時候，我可不想變成大家的笑柄。
+say	[Tone-deaf person]\nAnd I can show my song to those who know the song.	[走音大叔]\n然後我就能唱歌給懂歌的人聽。
+say	[Tone-deaf person]\nThey are usually surprised when they hear the song.\nThey are surprised by my skill.\nHuhu	[走音大叔]\n他們聽到我的歌通常都很驚訝。\n被我的歌藝嚇到了。\n呼呼
+say	[Tone-deaf person]\nBut ^f57d7d'Maestro Song'^000000 didn't get discouraged by my song.\nOf course he isn't good enough to me.	[走音大叔]\n不過^f57d7d「宮廷樂師宋」^000000聽了我的歌卻沒有退縮。\n當然啦，他還是比不上我。
+say	[{*}]\nDid you meet ^f57d7d'Maestro Song'^000000?	[{*}]\n你見過^f57d7d「宮廷樂師宋」^000000？
+say	[Tone-deaf person]\nHmm? Have you met him?\nI did. A few years ago.	[走音大叔]\n嗯？你見過他嗎？\n我見過喔，幾年前的事了。
+say	[Tone-deaf person]\nWhen he heard my song, he said that he can't hear songs like this anywhere.	[走音大叔]\n他聽了我的歌，說這種歌在別的地方都聽不到。
+say	[Tone-deaf person]\nI could have the opportunity to sing for him in Hugel.\nThere is no one who has skill like that.	[走音大叔]\n我在毀葛有機會唱歌給他聽。\n沒有人有那樣的歌藝。
+say	[Tone-deaf person]\nBefore he left, I got a song that reminds me of him.	[走音大叔]\n他離開之前，我拿到了一首讓我想起他的歌。
+say	[Tone-deaf person]\nHe said that he will go to Thanatos.	[走音大叔]\n他說他要去達納托斯。
+say	[{*}]\nDid you get a song?	[{*}]\n你拿到一首歌？
+say	[Tone-deaf person]\nYes!\nHe conceded my ability!	[走音大叔]\n對！\n他認可了我的實力！
+say	[{*}]\nCan I hear the song?	[{*}]\n可以讓我聽聽那首歌嗎？
+say	[Tone-deaf person]\nHum...\nWait.\nI have to find a piece of paper.\nI put it in my vest.	[走音大叔]\n嗯……\n等一下。\n我得找一張紙。\n我放在背心裡了。
+say	[Tone-deaf person]\nRummaging rummaging.\nBrowsing browsing .	[走音大叔]\n翻翻找找。\n東翻西翻。
+say	[Tone-deaf person]\nI got it.\nHum!\nListen carefully!\n^f57d7d'Metallic Sound!!'^000000	[走音大叔]\n找到了。\n嗯！\n仔細聽好！\n^f57d7d「金屬之聲！！」^000000
+say	[Tone-deaf person]\n$$$$$$@@@@@!!!!\n&&$%&@@@$#$~~\n$#^#$####$$!!!@@#!!!!!	[走音大叔]\n$$$$$$@@@@@!!!!\n&&$%&@@@$#$~~\n$#^#$####$$!!!@@#!!!!!
+say	[Tone-deaf person]\n!@@@$$%^@@#%^%!!!!!!\n!!!!!!!##$$^^^#^!!!\n&$$%@@@%@##%~~~	[走音大叔]\n!@@@$$%^@@#%^%!!!!!!\n!!!!!!!##$$^^^#^!!!\n&$$%@@@%@##%~~~
+say	-You lose consciousness.-\n-This voice must have-\n-huge destructive-\n-power.-	－你失去了意識。\n這歌聲一定有巨大的毀滅性威力。－
+say	-And I can't remember-\n-the end of this song.-	－而且我想不起這首歌的結尾了。－
+say	[Tone-deaf person]\nHey~	[走音大叔]\n喂～
+say	[Tone-deaf person]\nOpen your eyes~	[走音大叔]\n睜開眼睛啊～
+say	[Tone-deaf person]\nClap\nHey~	[走音大叔]\n（啪）\n喂～
+say	[{*}]\nEeeee...	[{*}]\n呃呃呃……
+say	[Tone-deaf person]\nI think you are qualified, but you seem to need more training.	[走音大叔]\n我覺得你是有資格啦，不過好像還需要多加練習。
+say	-You're so exhausted.-\n-So go back to the hotel.-	－你累壞了。\n先回旅館吧。－
+say	[{*}]\nThank you for your song.\nI have to go back...	[{*}]\n謝謝你的歌。\n我得回去了……
+say	[Tone-deaf person]\nAh?\nOk see you later.\nIf you want to hear my song, you can visit me.\nHahahh	[走音大叔]\n啊？\n好，下次見。\n想聽我唱歌的話，隨時來找我。\n哈哈哈
+say	-I'm so exhausted.-\n-You got information-\n-so go back to the hotel.-	－我累壞了。\n情報已經到手，回旅館吧。－
+say	[Tone-deaf person]\nAre you leaving??\nIf you want to hear my song, you can visit me.\nHahahah	[走音大叔]\n你要走了喔？？\n想聽我唱歌的話，隨時來找我。\n哈哈哈
+say	[Tone-deaf person]\nOh!!\nYou seem to be strong!\nYou are no less competent than I am.	[走音大叔]\n喔！！\n你看起來很強嘛！\n你的實力一點也不輸我。
+say	[Tone-deaf person]\nLala~ lalal~\nLulu~?	[走音大叔]\n啦啦～啦啦啦～\n嚕嚕～？
+say	[Tone-deaf person]\nLalalal~\nLululul~	[走音大叔]\n啦啦啦啦～\n嚕嚕嚕嚕～
+say	-It's very hard to hear.-\n-You start to have doubts-\n-that such a sound can be-\n-coming out a human.-	－聲音非常難聽。\n你開始懷疑這真的是人類發出來的聲音嗎？－
+say	-There is a piece of paper on the ground.-	－地上有一張紙。－
+say	[{*}]\nWhat is this?	[{*}]\n這是什麼？
+say	[Karian]\nWhat does it say?	[卡利安]\n上面寫了什麼？
+say	===================\n==photo exchange==\n======receipt======\n===================\nName : Maestro Song	===================\n==相片兌換==\n======收據======\n===================\n姓名：宮廷樂師宋
+say	- Bring this receipt and exchange it\n- Juno's store manager : Mr. Click.	－請持本收據兌換\n－朱諾商店店長：店長金喀嚓
+say	- Directions : Around Juno's plaza.	－位置：朱諾廣場附近
+say	[{*}]\nPhoto exchange receipt?\nHow did he drop it...	[{*}]\n相片兌換收據？\n他怎麼會掉了這個……
+say	[Karian]\nJuno's store...\nLet's go to Juno...	[卡利安]\n朱諾的商店……\n我們去朱諾吧……
+say	[Mr. Click]	[店長金喀嚓]
+say	Hi~ welcome~\nI can take a picture for you.\nDo you want to take a pic?	嗨～歡迎光臨～\n我可以幫你拍照喔。\n要拍一張嗎？
+say	[{*}]\nNo...\nDo you remember this receipt?	[{*}]\n不用……\n你記得這張收據嗎？
+say	[Mr. Click]\nLet me see~\nUmm...	[店長金喀嚓]\n讓我看看～\n嗯……
+say	[Mr. Click]\nYes...\nIt looks so old.	[店長金喀嚓]\n嗯……\n這張看起來好舊喔。
+say	[Mr. Click]\nIt's okay.\nTourists usually don't pick up their pictures.	[店長金喀嚓]\n沒關係。\n觀光客通常都不會回來拿照片。
+say	[Mr. Click]\nSo there are plenty of photos I've been holding on to.	[店長金喀嚓]\n所以我這裡保管了一大堆照片。
+say	[Mr. Click]\nI can find that so easily.\nI keep lots of old stuff.\nNo problem.	[店長金喀嚓]\n很容易就能找到的。\n舊東西我都留著。\n沒問題。
+say	[Mr. Click]\nbrowsing~	[店長金喀嚓]\n翻找中～
+say	[Mr. Click]\nI think I found it!\nThe photo crashed down, but it's ok.\nNo problem.	[店長金喀嚓]\n好像找到了！\n照片有點壓壞了，不過沒關係。\n沒問題。
+say	[Mr. Click]\nHere, take a look.	[店長金喀嚓]\n來，你看看。
+say	[{*}]\nThe picture!\nLet me see it!	[{*}]\n照片！\n讓我看看！
+say	[Karian]\nHurry.	[卡利安]\n快點。
+say	[Karian]\nOh~ Good pic, isn't it?	[卡利安]\n喔～拍得不錯嘛？
+say	[{*}]\nI expected I would see the face of 'Maestro Song', but he's wearing a mask...\nHe's wearing a mask?!\nWe came here for this?	[{*}]\n我還以為能看到「宮廷樂師宋」的長相，結果他戴著面具……\n戴面具？！\n我們大老遠跑來就為了這個？
+say	[Karian]\nAh! look at this!\nSomething is on the back of the picture.	[卡利安]\n啊！你看這個！\n照片背面寫了東西。
+say	-I want to have a Teddy Bear. I need 33?\n-In front of Thanatos tower.\n-Maestro Song.	－我想要泰迪熊。需要33隻？\n－在達納托斯塔前。\n－宮廷樂師宋。
+say	[Karian]\nWell...	[卡利安]\n這個嘛……
+say	[Karian]\nUm... Teddy Bear...\nBetween Einbroch and Lighthalzen, there is an area that teddy bears live.	[卡利安]\n嗯……泰迪熊……\n艾音布羅克和里希塔樂鎮之間，有個玩偶熊棲息的地方。
+say	[Karian]\nWe might be able to get something there.	[卡利安]\n我們說不定能在那裡找到些什麼。
+say	[{*}]\nThen why would he need 33?	[{*}]\n那他為什麼需要33隻？
+say	[Karian]\nWell... Go there and we might be able to find out something.	[卡利安]\n這個嘛……去那裡說不定就知道了。
+say	[Karian]\nUmm... Then I'll pass by Einbroch and go to Lighthalzen. Why don't you go to the place where Teddy Bears are?	[卡利安]\n嗯……那我經過艾音布羅克去里希塔樂鎮。你要不要去玩偶熊出沒的地方看看？
+say	[{*}]\nOk. Then let's meet at Lighthalzen's hotel.\nI'll get the 33 Teddy Bears.	[{*}]\n好。那我們在里希塔樂鎮的旅館碰面。\n我會帶33隻泰迪熊過去。
+say	Then take care.	那就路上小心。
+say	[Karian]\nLet's go there!	[卡利安]\n我們走吧！
+say	[Karian]\nThen I'll pass by Einbroch and go to Lighthalzen. Why don't you go to the place where Teddy Bears are?	[卡利安]\n那我經過艾音布羅克去里希塔樂鎮。你要不要去玩偶熊出沒的地方看看？
+say	[{*}]\nThen let's meet at Lighthalzen's hotel.\nI'll get the 33 Teddy Bears.	[{*}]\n那我們在里希塔樂鎮的旅館碰面。\n我會帶33隻泰迪熊過去。
+say	[Little Girl]\nAh!!!!\nTeddy bear!!!	[小女生]\n啊！！！！\n泰迪熊！！！
+say	[Little Girl]\nWhy do you have lots of teddy bears?\nWhere did you get them old man?	[小女生]\n你怎麼有這麼多泰迪熊？\n大叔，你在哪裡拿到的？
+say	[{*}]\nHey, I'm not an old man.	[{*}]\n喂，我才不是大叔。
+say	[Little Girl]\nAnd my name isn't 'Hey'!\nMy name is 'Rion'!	[小女生]\n我的名字也不叫「喂」！\n我叫「莉恩」！
+say	[{*}]\nSorry~ sorry~\nWhat if I give you a teddy bear.	[{*}]\n抱歉～抱歉～\n那我送妳一隻泰迪熊好不好？
+say	[Rion]\nAh!\nAre you sure?\nHooray!!!	[莉恩]\n啊！\n真的嗎？\n好耶！！！
+say	[Rion]\nA man who I saw before didn't give me teddy bears even though he had lots of them!	[莉恩]\n我之前看到的一個叔叔，明明有很多泰迪熊卻一隻都不給我！
+say	[{*}]\nIs he the guy in this pic?	[{*}]\n是這張照片裡的人嗎？
+say	[Rion]\nI can't remember well.\nBut I think he is.	[莉恩]\n我記不太清楚了。\n不過應該是他。
+say	[Rion]\nMy mother said that he was rolling in a room with teddy bears.	[莉恩]\n我媽媽說，他在一個放滿泰迪熊的房間裡滾來滾去。
+say	[Rion]\nAnd he wears teddy bear outfits and goes to the ^f57d7dIce Cave^000000.	[莉恩]\n然後他還穿著泰迪熊裝，跑去^f57d7d冰洞^000000。
+say	[Rion]\nMy mother works here.	[莉恩]\n我媽媽在這裡工作。
+say	[{*}]\nIce Cave?	[{*}]\n冰洞？
+say	[Rion]\nMother said that it's freezing.	[莉恩]\n媽媽說那裡冷得要命。
+say	[Karian]\nHey~ {*}~	[卡利安]\n嘿～{*}～
+say	[{*}]\nAh, Karian. Did you just get here?	[{*}]\n啊，卡利安。你剛到嗎？
+say	[Karian]\nYes.\nIt was much farther away than I'd expected.	[卡利安]\n對啊。\n比我想像的遠多了。
+say	[{*}]\nYou... walked here?	[{*}]\n你……是走路來的？
+say	[Karian]\n...\nI didn't want to take the airship again...	[卡利安]\n……\n我不想再搭飛空艇了……
+say	[{*}]\nOh... got it.\nThen did you get anything in Einbroch?	[{*}]\n喔……了解。\n那你在艾音布羅克有查到什麼嗎？
+say	[Karian]\nI think 'Maestro Song' went to Einbroch, but he left soon because of air.\nHow about you? Did you find something about the teddy bears?	[卡利安]\n「宮廷樂師宋」好像去過艾音布羅克，不過因為空氣太差很快就離開了。\n你呢？泰迪熊那邊有查到什麼嗎？
+say	[{*}]\n'Maestro Song' might be in an Ice Cave.	[{*}]\n「宮廷樂師宋」可能在冰洞裡。
+say	[Karian]\nMight be?	[卡利安]\n可能？
+say	[{*}]\nThis little... ah... Rion saw him.	[{*}]\n這個小……啊……莉恩看到他了。
+say	[Karian]\nThen it's time to go to the Ice Cave?\nHuu... legs hurt.\nOk, let's go to there.	[卡利安]\n那該去冰洞了吧？\n呼……腳好痠。\n好，我們走吧。
+say	[{*}]\nThanks, Rion.\nI'll give you all the teddy bears I have.	[{*}]\n謝謝妳，莉恩。\n我身上的泰迪熊全部送給妳。
+say	[Rion]\nReally?!\nWaaah!!!!!!!!!\nI'm so happy!!!\nThank you, {*}.	[莉恩]\n真的嗎？！\n哇啊啊啊！！！！！！！！！\n我好開心！！！\n謝謝你，{*}。
+say	[Rion]\nI heard that 'Maestro Song' when I went to the Ice Cave.\nThank you for the Teddy Bears!	[莉恩]\n我去冰洞的時候聽說過「宮廷樂師宋」。\n謝謝你的泰迪熊！
+say	[Rion]\nI'm having a lot of fun playing with the Teddy Bears!	[莉恩]\n跟泰迪熊一起玩好好玩喔！
+say	[Little Girl]\nI'm having a lot of fun playing with the Teddy Bears!	[小女生]\n跟泰迪熊一起玩好好玩喔！
+say	[Little Girl]\nDo you like teddy bears?\nI love 'em!!!!!	[小女生]\n你喜歡泰迪熊嗎？\n我超～愛的！！！！！
+say	-A long time ago-	－很久很久以前－
+say	-The giant born to ice-	－生於冰的巨人－
+say	-died-	－死去了－
+say	-His body became the ground-	－他的身體化為大地－
+say	-His bones became a mountain-	－他的骨骼化為山脈－
+say	-His skin became soil-	－他的皮膚化為土壤－
+say	-His blood became a river-	－他的血液化為河流－
+say	-His hair became a plant-	－他的頭髮化為草木－
+say	-His head became the sky-	－他的頭顱化為天空－
+say	-His tears from his-	－他眼中流下的淚水－
+say	-eyes became dew-	－化為露珠－
+say	-on the leaves-	－停留在葉片上－
+say	[Old Woman]\nHuu!!\nWake up!	[奶奶]\n呼！！\n醒醒！
+say	[{*}]\nWhere am I...?	[{*}]\n我在哪裡……？
+say	[Old Woman]	[奶奶]
+say	Huu!!\nWake up!	呼！！\n醒醒！
+say	You're in Rachel.\nYou are strange. You have to wear warmer clothes if you want to go into the Ice Cave.	這裡是拉赫。\n你這人真奇怪，要進冰洞就得穿暖一點啊。
+say	[Old Woman]\nYou're lucky that my husband found you when he did.	[奶奶]\n幸好我老伴及時發現了你。
+say	[{*}]\nSorry.	[{*}]\n對不起。
+say	[Old Woman]\nAnyway!! Be careful!\nYou don't believe your youth alone will protect you.	[奶奶]\n總之！！要小心！\n別以為年輕就能保護你。
+say	[{*}]\nI'll be careful.	[{*}]\n我會小心的。
+say	[{*}]\nDo you know that song written on the wall of the Ice cave?	[{*}]\n妳知道冰洞牆上寫的那首歌嗎？
+say	[Old Woman]\nDid you go there to see?\nA few years ago, one man wearing a mask carved that on the Ice cave.	[奶奶]\n你是去看那個的嗎？\n幾年前，有個戴面具的男人把那首歌刻在冰洞裡。
+say	[Old Woman]\nI couldn't see his face because of the mask,	[奶奶]\n他戴著面具，所以我看不到他的臉，
+say	[Old Woman]\nbut he got a cold and felt so painful.	[奶奶]\n不過他得了感冒，非常難受。
+say	[Old Woman]\nAnd then he decided to go to Comodo.	[奶奶]\n後來他決定去克魔島。
+say	[{*}]\nComodo?	[{*}]\n克魔島？
+say	[Old Woman]\nYes, I heard that Comodo is a very fun place, I want to go there before I die.	[奶奶]\n對，聽說克魔島是很好玩的地方，我死前也想去一次。
+say	[Old Woman]\nIf you want to go there you have to take an airship to the Rune-Midgarts Kingdom.	[奶奶]\n要去那裡的話，得搭飛空艇到盧恩-米德加茲王國。
+say	[Old Woman]\nThat's not easy.	[奶奶]\n那可不容易。
+say	[Karian]\nWhat?! An Airship?!\nEee I don't want to go on an airship again!	[卡利安]\n什麼？！飛空艇？！\n咿，我不要再搭飛空艇了！
+say	[{*}]\nTake it easy...\nIs there another way to go there?	[{*}]\n冷靜點……\n有沒有其他方法可以去那裡？
+say	[Old Woman]\nWithout an airship?\nYou can walk...\nBut it takes a long time...	[奶奶]\n不搭飛空艇？\n你可以用走的……\n不過要走很久……
+say	[Old Woman]\nAh! It's Comodo over southern Veins.	[奶奶]\n啊！克魔島就在菲音斯南邊的海對面。
+say	[Old Woman]\nWe don't have a proper boat.\nIn southern of Veins, there is a port. If you are lucky you can take it...	[奶奶]\n我們沒有像樣的船。\n菲音斯南邊有個港口，運氣好的話也許搭得到船……
+say	Ah! It's Comodo over southern Veins.	啊！克魔島就在菲音斯南邊的海對面。
+say	I heard that Comodo is a very fun place, I want to go there before I die.	聽說克魔島是很好玩的地方，我死前也想去一次。
+say	[Old Woman]\nIf you want to go there you have to take an Airship to the Rune-Midgarts Kingdom.	[奶奶]\n要去那裡的話，得搭飛空艇到盧恩-米德加茲王國。
+say	[Old Woman]\nIt's the fastest way.	[奶奶]\n那是最快的方法。
+say	===Notice===\nMaestro Song, Go to Comodo by boat!\nBe ambitious!	===公告===\n宋大師，搭船去克魔島吧！\n要胸懷大志！
+say	[{*}]\nWill it be okay...	[{*}]\n這樣真的沒問題嗎……
+say	[Karian]\nDon't worry, trust me!!	[卡利安]\n別擔心，相信我！！
+say	-It's not easy to trust her-	－實在很難相信她－
+menu	I don't like this.	我不喜歡這樣。
+menu	Take the kayak.	搭獨木舟。
+say	[Karian]\nI never ride airships ever...	[卡利安]\n我絕對不搭飛空艇……
+say	[Karian]\nOk then let's go!!!!!	[卡利安]\n好，那我們出發吧！！！！！
+say	-If you take a small boat,-\n-and go ahead-\n-to Comodo,-\n-You should see-\n-other small boats.-	－搭上小船，\n一路往克魔島前進的話，\n應該會看到其他小船。－
+say	[{*}]\nHmm...\nI didn't think that there was anyone who would cross over this sea with a boat.\nYou sure I'll see other boats?	[{*}]\n嗯……\n我沒想到會有人搭小船橫渡這片海。\n你確定會看到其他船嗎？
+say	[Karian]\nThey will be headed the other direction.	[卡利安]\n他們會往另一個方向去。
+say	[{*}]\nWhere are you going?	[{*}]\n你要去哪裡？
+say	[Karian]\nWell? I haven't heard of the place's name before.\nIt's just called 'island' from what I heard.	[卡利安]\n這個嘛……我也沒聽過那個地方的名字。\n聽說大家都只叫它「島」。
+say	-For a while the silence-\n-continues. Karian starts-\n-to hum as she rows.-	－沉默持續了一陣子。\n卡利安一邊划船，一邊哼起歌來。－
+say	-Listening to Karian hum-\n-You suddenly feel like-\n-you're sitting in water.-	－聽著卡利安的哼歌，\n你突然覺得自己好像坐在水裡。－
+say	[{*}]\nHey! There's a water leak!!	[{*}]\n喂！船在漏水！！
+say	[Karian]\nAhhhh!!!!!!!!!!!!!!	[卡利安]\n啊啊啊啊！！！！！！！！！！！！！！
+say	-I've escaped from the-\n-throes of death a-\n-countless amount of times.-	－我已經數不清多少次從鬼門關前逃回來了。－
+say	I'll row and you just throw the water out!!	我來划船，你把水舀出去！！
+say	The boat is sinking!!!	船要沉了！！！
+say	What the hell do you think you're doing?	你到底在幹嘛啦？
+say	[{*}]\nI'm... I'm alive~	[{*}]\n我……我還活著～
+say	[Karian]\nThat was a close call.	[卡利安]\n好險。
+say	[{*}]\nYou're the one that insisted that we ride on that boat. That's how we ended up like this in the first place!	[{*}]\n是你堅持要搭那艘船的耶。我們會落到這種下場都是因為你！
+say	[{*}]\nWe wouldn't have suffered like this if we just took the Airship.	[{*}]\n早知道就搭飛空艇，也不會吃這種苦了。
+say	[Karian]\nBut I told you that I don't ride airships!	[卡利安]\n可是我說過我不搭飛空艇啊！
+say	[{*}]\nI can't believe this!	[{*}]\n真是不敢相信！
+say	[Karian]\nWell, let's forget about the past!\nSince we're in Comodo, let's just have some fun okay?	[卡利安]\n好啦，過去的事就別提了！\n既然都到克魔島了，就好好玩一下吧？
+say	[{*}]\nThen what should we do about looking for 'Maestro Song'??	[{*}]\n那找「宮廷樂師宋」的事怎麼辦？？
+say	[Karian]\nOh yeah...\nWhy don't we ask the villagers?	[卡利安]\n喔對……\n我們去問問村民吧？
+say	[Kayak Master]	[獨木舟達人]
+say	What?\nMaestro Song?\nI don't know~	什麼？\n宋大師？\n不知道耶～
+say	[Kayak Master]\nGo to the diner located in the northern part of Comodo.\nIf he visits this town, he would likely go there first.	[獨木舟達人]\n去克魔島北邊的餐館看看吧。\n他要是來過這個鎮，應該會先去那裡。
+say	[Kayak Master]\nThe hostess is good at memorizing the faces of customers.\nIt's good for business you know?	[獨木舟達人]\n那裡的老闆娘很會記客人的臉。\n做生意嘛，你懂的？
+say	The sea is man's dream.	大海是男人的夢想。
+say	[Kayak Master]\nIt's my hope that I can cross over to Hugel someday!	[獨木舟達人]\n我希望有一天能划到毀葛去！
+say	[Woman Roasting Meat]	[阿姨]
+say	Maestro Song?\nYes, I remember that face because he visited a few years ago.	宮廷樂師宋？\n對，我記得那張臉，他幾年前來過。
+say	[Woman Roasting Meat]\nHe ate a whole plate of baby back ribs by himself...\nHow can I forget his face?	[阿姨]\n他一個人吃光了一整盤豬肋排……\n我怎麼可能忘記他的臉？
+say	[Woman Roasting Meat]\nIt was kind of a big fuss.\nIt was so crowded because of him.	[阿姨]\n那時候可熱鬧了。\n因為他，店裡擠滿了人。
+say	[Woman Roasting Meat]\nFinally, he became exhausted and he wanted to go somewhere quiet.	[阿姨]\n最後他累壞了，說想去安靜一點的地方。
+say	[Woman Roasting Meat]\nI told him that there was a quiet place near Morocc, and he left.	[阿姨]\n我跟他說夢羅克附近有個安靜的地方，他就走了。
+say	[Woman Roasting Meat]\nI regret that.	[阿姨]\n我真後悔。
+say	[Woman Roasting Meat]\nHe raised our income a lot while he was here...	[阿姨]\n他在這裡的時候，我們的收入可是多了好多……
+say	Where is the quiet place?\nWell I'm not sure but there is a mysterious building in south-eastern part of Morocc.	安靜的地方在哪裡？\n這個嘛，我也不太確定，不過夢羅克東南邊有一棟神祕的建築。
+say	[Woman Roasting Meat]\nI heard that some mysterious people gather there.\nI think they're part of some secret guild called ash... or assa... Oh I forget...	[阿姨]\n聽說有些神祕的人會聚集在那裡。\n好像是什麼秘密公會，叫「刺……」還是「暗……」什麼的，我忘了……
+say	He ate a whole plate of baby back ribs by himself.	他一個人吃光了一整盤豬肋排。
+say	[Woman Roasting Meat]\nI'll never forget him.	[阿姨]\n我永遠忘不了他。
+say	[{*}]\nUm? What is this?\nSomething covered by sand?	[{*}]\n嗯？這是什麼？\n有東西被沙子埋住了？
+say	[{*}]\nAh It's!!\nI think 'Maestro Song' dropped it!	[{*}]\n啊，這是！！\n應該是「宮廷樂師宋」掉的！
+say	[Karian]\nWhat?! How do you know?	[卡利安]\n什麼？！你怎麼知道？
+say	[{*}]\nThe lyrics from the man I met in Hugel on the receipt...	[{*}]\n我在毀葛遇到的那個人給我的歌詞、那張收據……
+say	[{*}]\nand this poem written on this paper.\nThe calligraphy style is the same.	[{*}]\n還有這張紙上寫的詩。\n筆跡是一樣的。
+say	[Karian]\nI want to see clock tower...	[卡利安]\n我想去看鐘塔……
+say	[{*}]\nBut this poem can't be a clue...\n...\nWhat?	[{*}]\n可是這首詩也不像是線索……\n……\n你說什麼？
+say	[Karian]\n......\nI want to see clock tower.	[卡利安]\n……\n我想去看鐘塔。
+say	[{*}]\nClock tower?\nWhat are you saying all of a sudden?	[{*}]\n鐘塔？\n你怎麼突然說這個？
+say	[Karian]\nThe... huge clock tower in Al De Baran.	[卡利安]\n就是……艾爾帕蘭那座巨大的鐘塔。
+say	[{*}]\nI know but...	[{*}]\n我知道啦，可是……
+say	[Karian]\nWill you join me?	[卡利安]\n你要跟我一起去嗎？
+say	[Karian]\nCome on~Come on~\nCome on~Come on~\nCome on~~~~~~~~~	[卡利安]\n走嘛～走嘛～\n走嘛～走嘛～\n走嘛～～～～～～～～～
+say	[Karian]\nWe don't have any more clues.	[卡利安]\n反正我們也沒有其他線索了。
+say	[{*}]\nOk that's not a bad idea...	[{*}]\n好吧，這主意也不壞……
+say	[Karian]\nOk!!!	[卡利安]\n好耶！！！
+say	Hey! Let's go~~	嘿！我們走吧～～
+say	[{*}]\nAnyway why do you want to visit this place?	[{*}]\n話說回來，你為什麼想來這裡？
+say	[Karian]\n......	[卡利安]\n……
+say	[Karian]\nThis is my friend's favorite place.\nWhen we feel tired, we see that tower.	[卡利安]\n這是我朋友最喜歡的地方。\n累的時候，我們就會來看這座鐘塔。
+say	[Karian]\nLet me go back to my hometown.\nThere are many beautiful flowers.\nThe birds sing for me.\nIt's this old town.	[卡利安]\n讓我回到我的故鄉。\n那裡開滿美麗的花朵，\n鳥兒為我歌唱，\n那是座古老的小鎮。
+say	[Karian]\nI harvest crops\nfor my church.\nThere is no warmer\nplace than where\nI was raised.	[卡利安]\n我為教會\n收割作物。\n再也沒有比我\n長大的地方\n更溫暖的所在。
+say	[Karian]\nLet me go back to my hometown.\nLet me play in the lake until I die.\nI'll take a rest\nat the end of my life.	[卡利安]\n讓我回到我的故鄉。\n讓我在湖邊嬉戲直到死去。\n我將在生命的盡頭\n好好歇息。
+say	[Karian]\nWhere is Misa and Masa.\nThey already went to the\nbrilliant mountain where\nit is full of freedom and\npleasure I want to go\nthere soon.	[卡利安]\n米莎和瑪莎在哪裡？\n她們早已前往\n那座充滿自由與\n歡樂的燦爛山峰，\n我也想早點去那裡。
+say	[Karian]\nIt's a song that my friend always sang for me.\nI haven't sung it in a long time...	[卡利安]\n這是我朋友以前常常唱給我聽的歌。\n我已經好久沒唱了……
+say	[Karian]\nWhy don't we go back to Prontera?	[卡利安]\n我們回普隆德拉吧？
+say	[Karian]\nI can't get rid of the memories that I was impressed with when I entered Prontera's gates.	[卡利安]\n第一次走進普隆德拉城門時的感動，我到現在都忘不了。
+say	[Karian]\nLet's go back to Prontera?	[卡利安]\n我們回普隆德拉吧？
+say	[Karian]\nI've finally come back.\nBack to Prontera...	[卡利安]\n終於回來了。\n回到普隆德拉……
+say	[Karian]\nI'm so tired.\nI want to take a rest~\nCome here, {*}.	[卡利安]\n好累喔。\n我想休息一下～\n過來這裡，{*}。
+say	-Let me go back to my hometown.-	－讓我回到我的故鄉。－
+say	-There are many beautiful flowers.-	－那裡開滿美麗的花朵。－
+say	-The birds sing for me.-	－鳥兒為我歌唱。－
+say	-It's this old town.-	－那是座古老的小鎮。－
+say	[Karian]\nHey... Don't you know how to use your skill points?\nYou should use them.	[卡利安]\n喂……你不知道怎麼用技能點數嗎？\n你應該把它們用掉。
+say	^3355FFWait a minute! You're\ncarrying too many items\nright now, store some of\nyour extra things in Kafra\nStorage, and then come back.^000000	^3355FF等一下！你現在身上的道具太多了，先把多的東西存進卡普拉倉庫再回來吧。^000000
+say	[Karian]\nHey... why are you so low?\nHow did you lose levels?	[卡利安]\n喂……你等級怎麼這麼低？\n怎麼會掉等級？
+say	[Karian]\nHey... you changed your outfit?\nHow'd you do that?	[卡利安]\n喂……你換了衣服？\n怎麼換的？
+say	[{*}]\n-It's a poem that you picked up in the desert.-	[{*}]\n－這是在沙漠撿到的一首詩。－
+say	[{*}]\n-How does Karian know-\n-that song's not a poem?-	[{*}]\n－卡利安怎麼會知道\n這首不是詩，而是歌？－
+say	[Karian]\nWhy are you looking at me?\nHow was it? Have fun??	[卡利安]\n幹嘛一直看我？\n怎麼樣？玩得開心嗎？
+say	While you are on a trip, you gain lots of stuff. Make yourself lighter.	旅行中會撿到很多東西，讓自己輕鬆一點吧。
+say	Ah~! Did you know that you still have skill points?\nHandle that quickly.	啊～！你知道你還有技能點數沒用嗎？\n快去處理一下。
+say	Ah~! Your level looks lower than before.\nHow did you degrade?	啊～！你的等級好像比之前低了。\n怎麼會降級呢？
+say	Please unequip your riding pet and try again!	請先解除騎乘寵物再試一次！
+say	Huh?	咦？
+say	I'm sorry about the lie.\nThe song written on this paper...	對不起，我說了謊。\n這張紙上寫的歌……
+say	[Karian]\nI really want to find my friend's article left behind.\nI couldn't find it by myself.	[卡利安]\n我真的很想找到朋友留下的東西。\n可是我一個人找不到。
+say	[Karian]\nI gave it to my friend but he kept it precious...	[卡利安]\n那是我送給朋友的，他一直很珍惜……
+say	[{*}]\nDid you give it to him?\nWait a second!\nJust who are you?	[{*}]\n是你送給他的？\n等一下！\n你到底是誰？
+say	[Maestro Song]\nYes! I'm 'Maestro Song'!\nAre you surprised!?	[宮廷樂師宋]\n沒錯！我就是「宮廷樂師宋」！\n嚇到了吧！？
+say	[Maestro Song]\nThis is my present to you.	[宮廷樂師宋]\n這是我送你的禮物。
+say	[Maestro Song]\nYou are also my friend.	[宮廷樂師宋]\n你也是我的朋友。
+say	[Maestro Song]\nThe name 'Karian'?\nHe gave it to me.	[宮廷樂師宋]\n「卡利安」這個名字？\n是他幫我取的。
+say	[Maestro Song]\nHe said that when he hears my song, he feels warmhearted.\n'Kallianga' means hot air.	[宮廷樂師宋]\n他說聽到我的歌，就會覺得心裡暖暖的。\n「卡利安加」就是熱風的意思。
+say	[Maestro Song]\nHe likes to sing...	[宮廷樂師宋]\n他很喜歡唱歌……
+say	[Maestro Song]\nAnd he's good at singing for sure?	[宮廷樂師宋]\n而且他唱得確實很好吧？
+say	[Maestro Song]\nAh! If it's okay with you, I want to take a pic with you in Juno?	[宮廷樂師宋]\n啊！如果你不介意，我想跟你去朱諾拍張照片好嗎？
+say	[Maestro Song]\nI want to have something to remember you by.	[宮廷樂師宋]\n我想留個東西紀念你。
+say	[Maestro Song]\nSee you.\nIt was really fun.	[宮廷樂師宋]\n再見了。\n真的很開心。
+say	[Karian]\nHow did you get in here?	[卡利安]\n你是怎麼進來的？
+say	[Middle-aged Gentleman]\nUh? What am I doing? I came here for an errand...	[中年紳士]\n嗯？我在做什麼？我是來辦點事的……
+say	^000099Maybe my feeling has moved to another body.^000000	^000099也許我的感情已經轉移到另一具身體上了。^000000
+say	[Middle-aged Gentleman]\nOh you are so young. Keep working hard.	[中年紳士]\n喔，你還這麼年輕。繼續努力吧。
+say	[Middle-aged Gentleman]\nYou are dragging something. If you're riding something you better dismount it before proceeding.	[中年紳士]\n你拖著什麼東西。如果你騎著東西，最好先下來再繼續。
+say	[Middle-aged Gentleman]\nI don't have anything to say to you. Find another person.	[中年紳士]\n我沒什麼話要跟你說，去找別人吧。
+say	[Middle-aged Gentleman]\nWhat was I saying... (mumble) the remaining segment is in Glast Heim around 13.......	[中年紳士]\n我剛剛說到哪……（喃喃自語）剩下的那一塊在克雷斯特漢姆13附近……
+say	[Middle-aged Gentleman]\nUhh?\nDid you need something?	[中年紳士]\n嗯？\n你有什麼事嗎？
+menu	I haven't seen you before.	我以前沒見過你。
+say	[Middle-aged Gentleman]\nHehehe, don't worry about me.	[中年紳士]\n嘿嘿嘿，別在意我。
+say	[Middle-aged Gentleman]\nIf you don't have business with me, just keep going my friend.	[中年紳士]\n要是沒事找我，就繼續走你的路吧，朋友。
+menu	You don't look like a Knight...	你看起來不像騎士……
+say	[Middle-aged Gentleman]\nYou're a curious one. Who are you? What do you want?	[中年紳士]\n你還真好奇。你是誰？想做什麼？
+menu	Just looking around!	只是隨便看看！
+menu	This is my office!	這裡是我的辦公室！
+menu	Who am I? Who are you?	我是誰？那你又是誰？
+say	[Middle-aged Gentleman]\nDo you want to argue with me? Do you know who I am?	[中年紳士]\n你想跟我吵嗎？你知道我是誰嗎？
+menu	Not really, who are you?	不知道，你是誰？
+menu	Sorry, I won't hurt your feelings.	抱歉，我不會冒犯你的。
+say	[{*}]\nSorry. I had to be sure. I didn't know that you are from the royal palace.	[{*}]\n抱歉，我得確認一下。我不知道您是從王宮來的。
+say	[Middle-aged Gentleman]\nThat's enough. Don't make this mistake again.	[中年紳士]\n夠了。別再犯同樣的錯。
+say	[{*}]\nI'm a member here and have the authority to find out what your business is here.	[{*}]\n我是這裡的成員，有權查明你在這裡做什麼。
+say	[{*}]\nYou are a stranger and I'm not sure if you belong here.	[{*}]\n你是外人，我不確定你是不是這裡的人。
+say	[{*}]\nIf you tell me your identity, I will apologize.	[{*}]\n如果你表明身分，我就向你道歉。
+say	[Middle-aged Gentleman]\nYou are so persistent.\nIf you really want, I will introduce myself.	[中年紳士]\n你還真固執。\n既然你這麼想知道，我就自我介紹吧。
+say	[Middle-aged Gentleman]\nI am Heinrich.\nI'm collecting information about King Schmidtz's trace which has disappeared.	[中年紳士]\n我是哈因理希。\n我正在收集已經消失的施密茲王的蹤跡。
+menu	Schmidzt's trace? Is it a treasure?	施密茲王的蹤跡？是寶藏嗎？
+say	[Heinrich]\nMost archaeologists are eager to get treasure. I'm looking for traces of the ^000099Royal Guard^000000 and their sons who belong to the Schmidtz line.	[哈因理希]\n大部分考古學家都只想要寶藏。我在找的是屬於施密茲王一脈的^000099皇家禁衛隊^000000和他們子孫的蹤跡。
+menu	Royal Guard?	皇家禁衛隊？
+say	[Heinrich]\nSounds interesting doesn't it? I can't really say but their history and files are under strict security.	[哈因理希]\n聽起來很有意思吧？我不能說太多，他們的歷史和檔案都受到嚴密保護。
+menu	Can't you tell me?	不能告訴我嗎？
+say	[Heinrich]\nI can't really talk about the Royal Guard to just anyone who asks about them.	[哈因理希]\n皇家禁衛隊的事，我不能隨便告訴任何來問的人。
+say	[Heinrich]\nBUT!! I want to believe you...	[哈因理希]\n不過！！我願意相信你……
+say	[Heinrich]\nYou are impetuous.	[哈因理希]\n你太衝動了。
+say	[Heinrich]\nIt's not a simple story to tell a person like you. Go back.	[哈因理希]\n這不是能跟你這種人輕易說的故事。回去吧。
+say	[Heinrich]\nGood idea.	[哈因理希]\n好主意。
+say	[Heinrich]\nJust forget it and let your mind do more worthy things.	[哈因理希]\n忘了這件事吧，把心思放在更有價值的事情上。
+say	[Heinrich]	[哈因理希]
+say	[Heinrich]\nYou are persistent friend.\nDo you have more things to talk to me about?	[哈因理希]\n你還真執著啊，朋友。\n還有什麼話要跟我說嗎？
+menu	If you can't trust me, test me pal.	如果你不信任我，就考驗我吧，老兄。
+say	[Heinrich]\nTest?\nDid you say the test? Huhu!	[哈因理希]\n考驗？\n你說考驗？呼呼！
+say	[Heinrich]\nFriend, you have shown your interest about my job, are you sure? Or are you kidding me?	[哈因理希]\n朋友，你對我的工作表現出興趣，你是認真的嗎？還是在開我玩笑？
+menu	I'm serious!	我是認真的！
+say	[Heinrich]\nReally?\nGood. You might have the wrong idea about what a Royal Guard is. So, in your opinion, what do you think is the key to being a Royal Guard?	[哈因理希]\n真的嗎？\n很好。你對皇家禁衛隊可能有些誤解。那麼依你看，成為皇家禁衛隊最重要的是什麼？
+menu	Decision and Bravery	果斷與勇氣
+menu	Calm Judgment	冷靜的判斷
+menu	Sharp wisdom	敏銳的智慧
+menu	Benevolent spirit	仁慈的精神
+say	[Heinrich]\nGood choice.\nActually, the other 3 are also needed to have the Royal Guard spirit, friend.	[哈因理希]\n好選擇。\n其實要具備皇家禁衛隊的精神，其他3項也都是必要的，朋友。
+say	[Heinrich]\nBut according to research documents about the Royal Guard, the best belief is 'asceticism and endurance'.	[哈因理希]\n不過根據皇家禁衛隊的研究文獻，他們最重要的信念是「克己與忍耐」。
+say	[Heinrich]\nDid you get it?\nAsceticism and Endurance young one. It is a bit different from what you answered.	[哈因理希]\n懂了嗎？\n年輕人，是克己與忍耐。跟你的答案有點不一樣。
+say	[Heinrich]\nYou seem to have a large interest about this story but I can't tell you more.	[哈因理希]\n你似乎對這個故事很感興趣，不過我不能再多說了。
+say	[Heinrich]\nOnly those who have qualification can hear the Royal Guard history.	[哈因理希]\n只有具備資格的人，才能聽皇家禁衛隊的歷史。
+menu	What can I do to hear that story?	我要怎麼做才能聽那個故事？
+say	^000099Heinrich has an agonized look on his face. Then he looked like he fell asleep. Finally he says with reckless abandon.^000000	^000099哈因理希露出痛苦的表情，接著像是睡著了一樣。最後他豁出去似地開口了。^000000
+say	[Heinrich]\nYou are too stubborn.\nIf so I will test you to see your asceticism and endurance.	[哈因理希]\n你真是太固執了。\n既然如此，我就來考驗你的克己與忍耐。
+say	[Heinrich]\nLong ago King Schmidtz gave a title to a brave soldier who come back with 100 Sacred Marks.	[哈因理希]\n很久以前，施密茲王曾賜予一位帶回100個聖印的勇敢士兵稱號。
+say	[Heinrich]\nIf you want to hear more story, you have to show me your similar attitude.	[哈因理希]\n如果你想聽更多故事，就得讓我看看你有同樣的決心。
+menu	That's an unfair demand.	這個要求太不公平了。
+menu	I will try.	我會試試看。
+say	[Heinrich]\nGood idea, it would better to find something more worthy.	[哈因理希]\n好主意，去找些更有價值的事做比較好。
+say	[Heinrich]\nOk, let's do it this way. Actually it's too difficult to collect 100 Sacred Marks, just show your ambition by collecting 100 Burning Hearts.	[哈因理希]\n好，就這麼辦吧。其實要收集100個聖印太難了，你只要收集100個燃燒的心臟來展現你的決心就好。
+say	[Heinrich]\nIf you bring them I can tell you more of the story. That means you show your endurance to me.	[哈因理希]\n只要你把它們帶來，我就告訴你更多故事。這代表你向我證明了你的忍耐。
+say	[Heinrich]\nDon't forget to bring the 100 Burning Hearts.	[哈因理希]\n別忘了帶100個燃燒的心臟來。
+say	Don't forget to bring 100 Burning Heart.	別忘了帶100個燃燒的心臟來。
+say	Did you get all of them?\nMost people just ignore me or give up the mission.	都收集齊了嗎？\n大部分人不是不理我，就是半途放棄。
+say	[Heinrich]\nWait while I arrange the stuff that you brought.	[哈因理希]\n等一下，我整理一下你帶來的東西。
+say	...\nGood. I can feel truth from your heart. Now I can tell you more of the story.	……\n很好。我能從你心中感受到真誠。現在我可以告訴你更多故事了。
+menu	Ok tell me more.	好，請繼續說。
+say	[Heinrich]\nThe best members of the Crusader and Paladin classes can gain the qualification of the Royal Guard.	[哈因理希]\n十字軍和聖殿十字軍中最優秀的人，才能獲得皇家禁衛隊的資格。
+say	[Heinrich]\nThey are agents of the divine order and judge with swift punishment.	[哈因理希]\n他們是神聖秩序的代行者，以迅速的懲罰進行審判。
+say	[Heinrich]\nWe still have many opinions about how they could have survived. Surely someone had to have believed that their history was not false.	[哈因理希]\n關於他們是怎麼存續下來的，至今仍眾說紛紜。一定有人相信他們的歷史並非虛假。
+menu	Are there still documents?	還有留下文獻嗎？
+say	[Heinrich]\nHmm, documents you say...	[哈因理希]\n嗯，你說文獻啊……
+say	[Heinrich]\nUnfortunately after King Schmidtz disappeared, traces of the Royal Guard disappeared.	[哈因理希]\n很遺憾，施密茲王消失之後，皇家禁衛隊的蹤跡也跟著消失了。
+say	[Heinrich]\nTheir history, belief, vision and fighting skill seemingly disappeared without any of the documents being saved.	[哈因理希]\n他們的歷史、信念、理想和戰鬥技巧，似乎都沒有留下任何文獻就消失了。
+say	[Heinrich]\nIt's like it disappeared with the king.	[哈因理希]\n就好像跟著國王一起消失了一樣。
+menu	So the reason of finding their traces...	所以你尋找他們蹤跡的原因是……
+say	[Heinrich]\nI was worried about past Royal Guards that might not have been able to pass down their history.	[哈因理希]\n我很擔心過去的皇家禁衛隊沒能把他們的歷史傳承下來。
+say	[Heinrich]\nThe mysterious power... can't appear anymore in the world. How disappointing is it~!	[哈因理希]\n那股神祕的力量……再也不會出現在這個世界上了。真是太可惜了～！
+say	[Heinrich]\nThat's why I'm concentrating to revive their job.	[哈因理希]\n所以我才專心致力於讓這個職業重新復活。
+menu	How much progress have you made?	你進展到哪裡了？
+say	[Heinrich]\nFortunately, I excavated most of the treasures and interpreted them. I just have one trace left to find.	[哈因理希]\n幸運的是，大部分的寶物我都已經挖掘出來並解讀完畢。只剩下最後一個蹤跡要找。
+menu	The rest of the traces?	剩下的蹤跡是？
+say	[Heinrich]\nThe Royal Guard carved the mark of King Schmidtz on their clothes. The trace of this custom is the last clue.	[哈因理希]\n皇家禁衛隊會在衣服上繡上施密茲王的徽記。這個習俗留下的痕跡就是最後的線索。
+say	[Heinrich]\nAccording to reports from other cities the last trace possibly exists in a monastery inside of Glass Heim.	[哈因理希]\n根據其他城市的報告，最後的蹤跡可能在克雷斯特漢姆裡的修道院。
+say	[Heinrich]\nBut it is too dangerous for me there so I almost gave up.	[哈因理希]\n可是那裡對我來說太危險了，我幾乎都要放棄了。
+say	[Heinrich]\nNow I can't tell you why the trace is there.	[哈因理希]\n我現在還不能告訴你為什麼蹤跡會在那裡。
+menu	Interesting. Can I go there?	真有意思。我可以去那裡嗎？
+menu	Seems really dangerous.	看起來真的很危險。
+say	[Heinrich]\nGood idea, that's useless work to explore there.	[哈因理希]\n好主意，去那裡探索也是白費工夫。
+say	[Heinrich]\nAre you kidding?\nYou shouldn't treat it like it's just some normal chore.	[哈因理希]\n你在開玩笑嗎？\n可別把這當成什麼普通的雜事。
+menu	I'm not kidding. I'm serious.	我沒開玩笑，我是認真的。
+say	[Heinrich]\nIf you say it like that I don't have any more options.	[哈因理希]\n既然你都這麼說了，我也沒別的選擇了。
+say	[Heinrich]\nI don't know if it will be helpful or not. I will write an explanation in detail.	[哈因理希]\n不知道會不會有幫助，我會詳細寫下說明給你。
+say	^000099Here's the last trace of the Royal Guard. Open the quest window and check the position.^000000	^000099這是皇家禁衛隊最後的蹤跡。請打開任務視窗確認位置。^000000
+say	Our staff has already left to find the last trace, so don't work too hard.	我們的人員已經出發去找最後的蹤跡了，你不用太拚命。
+say	No, it's not the correct one that I want.	不，這不是我要的那個。
+say	[Hainrich]\nYou surprised me. How did you get it? So far no one could get it.	[哈因理希]\n你嚇了我一跳。你是怎麼拿到的？到目前為止還沒有人拿到過。
+say	[Heinrich]\nThank you so much.\nThanks to your effort I can find the last clue. How amazing~!	[哈因理希]\n真是太感謝你了。\n多虧你的努力，我才能找到最後的線索。太了不起了～！
+say	^000099Heinrich hesitated and brought an old shield from the side of the office.^000000	^000099哈因理希猶豫了一下，從辦公室一旁拿出一面古老的盾牌。^000000
+say	[Heinrich]\nOur staff excavated it. They assumed that King Schmidtz used it. But it wasn't used by him.	[哈因理希]\n這是我們的人員挖出來的。他們推測是施密茲王用過的，但其實不是他用的。
+menu	Sure it's wasn't used by the King?	確定不是國王用過的嗎？
+say	[Heinrich]\nI can't be entirely sure.\nMaybe you are right but, according to when we did the initial identification we can be sure it wasn't used.	[哈因理希]\n我也不能完全確定。\n也許你說得對，不過根據最初的鑑定結果，我們可以確定它沒被用過。
+say	[Heinrich]\nBut it's an old treasure so, somehow it will be useful. I might know how to use it.	[哈因理希]\n不過這畢竟是古老的寶物，總會派上用場的。我可能知道該怎麼用它。
+menu	Can I keep it?	我可以留著它嗎？
+say	[Heinrich]\nOf course.\nSomeday it might be useful to you.	[哈因理希]\n當然。\n說不定哪天對你會有用。
+say	^000099You get the shield from Heinrich. There are some letters carved on the inside of the shield.^000000 	^000099你從哈因理希那裡拿到了盾牌。盾牌內側刻著一些文字。^000000 
+say	^000099If you want to see the letters, please check the quest window.^000000	^000099想看那些文字的話，請確認任務視窗。^000000
+say	[Heinrich]\nOk~~ now.\nI'll be deciphering the cloth for now so I will be very busy!	[哈因理希]\n好～～那麼。\n我現在要忙著解讀這塊布了！
+say	What? Did you lose the shield? What is the one on your back?	什麼？你把盾牌弄丟了？那你背上那個是什麼？
+say	Thanks to your help I can finish the excavation work. Thanks a lot.	多虧你的幫忙，我才能完成挖掘工作。非常感謝。
+say	 Please unequip your riding pet and try again!	 請先解除騎乘寵物再試一次！
+say	^000099You seem to have lost the shield. Go back to Heinrich and ask for help^000000.	^000099你好像把盾牌弄丟了。回去找哈因理希幫忙吧^000000。
+say	[Memory of King Schmidtz]\nWho are you?	[施密茲王的記憶]\n你是誰？
+menu	I brought a relic...	我帶來了一件遺物……
+say	[Memory of King Schmidtz]\nMy relic?	[施密茲王的記憶]\n我的遺物？
+say	[Memory of King Schmidtz]\nToo bad. Here is one more friend who has been cheated by Heinrich.	[施密茲王的記憶]\n真可惜。又多了一個被哈因理希騙了的朋友。
+menu	Do you know Heinrich?	你認識哈因理希嗎？
+say	[Memory of King Schmidtz]\nHe was my faithful adjutant. And he has continued to be so for hundreds of years.	[施密茲王的記憶]\n他曾是我忠實的副官，而且這幾百年來一直都是。
+menu	How has he lived for hundreds...	他怎麼能活好幾百……
+say	[Memory of King Schmidtz]\nMaybe his body is just a cast. He found a way to move from body to body in order to stay alive.	[施密茲王的記憶]\n他的身體也許只是個軀殼。他找到了在身體之間轉移的方法，藉此活了下來。
+say	[Memory of King Schmidtz]\nHe doesn't want to accept my death and wanders the world, continuing to find Royal Guards.	[施密茲王的記憶]\n他不願接受我的死，在世界各地流浪，持續尋找皇家禁衛隊。
+menu	What's the meaning of this shield?	這面盾牌有什麼意義？
+say	[Memory of King Schmidtz]\nThe shield from Heinrich is our contract before I died.	[施密茲王的記憶]\n哈因理希給你的盾牌，是我死前和他立下的契約。
+say	[Memory of King Schmidtz]\nHeinrich was charged with finding the proper people to become Royal Guards, the shield was to be the contract.	[施密茲王的記憶]\n海因里希負責尋找適合成為皇家禁衛隊的人，而這面盾牌就是契約的信物。
+say	[Memory of King Schmidtz]\nTo him, this was the last order that I gave to him.	[施密茲王的記憶]\n對他來說，這是我給他的最後一道命令。
+say	[Memory of King Schmidtz]\nNow he doesn't need to do it anymore, but will remain as a fool whom can't forget his King's final order.	[施密茲王的記憶]\n現在他已經不需要再做這件事了，卻仍是個忘不了國王最後命令的傻瓜。
+menu	So what now? Can I leave?	那現在呢？我可以走了嗎？
+say	[Memory of King Schmidtz]\nSorry but I can't send you now.	[施密茲王的記憶]\n抱歉，我現在還不能讓你走。
+say	[Memory of King Schmidtz]\nThis is a contract with Heinrich so I have to keep it. You look faithful and brave.	[施密茲王的記憶]\n這是和哈因理希的契約，我必須遵守。你看起來忠誠又勇敢。
+say	[Memory of King Schmidtz]\nNow, it's time to keep the promise with Heinrich. It's up to you.	[施密茲王的記憶]\n現在是履行和哈因理希約定的時候了。接下來就看你了。
+say	[Memory of King Schmidtz]\nI'm planning to accept you as a member of the Royal Guard to continue their lost traditions. Are you ready to do it?	[施密茲王的記憶]\n我打算接納你成為皇家禁衛隊的一員，延續他們失落的傳統。你準備好了嗎？
+menu	Sure, of course	當然，沒問題
+say	[Memory of King Schmidtz]\nUmm, maybe Heinrich had wrong judgement.	[施密茲王的記憶]\n嗯，也許哈因理希看錯人了。
+say	[Memory of King Schmidtz]\nIf so, I will proceed to making you a Royal Guard.	[施密茲王的記憶]\n既然如此，我就讓你成為皇家禁衛隊吧。
+menu	Great.	太好了。
+say	[Memory of King Schmidtz]\nPerhaps Heinrich had the wrong image of you.	[施密茲王的記憶]\n也許哈因理希對你的印象錯了。
+say	[Memory of King Schmidtz]	[施密茲王的記憶]
+say	Look at your body before that!	先看看你自己的身體吧！
+say	[Memory of King Schmidtz]\nAre still sentimentally attached to yourself?\nYou cannot inherit the Royal Guard!	[施密茲王的記憶]\n你還對自己的身體戀戀不捨嗎？\n這樣是無法繼承皇家禁衛隊的！
+say	Congratulations! Young Royal Guard.\nBe a symbol of honor and continue the great tradition of your new name.	恭喜你！年輕的皇家禁衛隊。\n成為榮耀的象徵，延續你新名號的偉大傳統吧。
+say	While investigating, the topography breaks. It would be better to dig other places for a while.	調查的時候地形崩塌了。最好先去別的地方挖挖看。
+say	There is a trace that someone has already dug here.	這裡有被人挖過的痕跡。
+say	I can feel strong power around here. It would be better to explore around here.	我能感覺到這附近有一股強大的力量。最好在這附近探索看看。
+menu	Royal Guard	皇家禁衛隊
+menu	Rune Knight	盧恩騎士
+menu	Sorcerer	妖術師
+say	1~5	1~5
+say	Set item to adjust the Royal Guard\nYou can only set a number between 1 to 5.	設定要調整的皇家禁衛隊道具\n只能設定1到5之間的數字。
+say	Completed	完成
+say	1~24	1~24
+say	Set item to adjust the Rune Knight\nYou can only set a nbumber between 1 to 24.	設定要調整的盧恩騎士道具\n只能設定1到24之間的數字。
+say	Set item to adjust the Sorcerer\nYou can only set a number between 1 to 5.	設定要調整的妖術師道具\n只能設定1到5之間的數字。

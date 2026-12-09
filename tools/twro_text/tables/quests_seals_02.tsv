@@ -1,0 +1,885 @@
+# source: rathena/npc/quests/seals/megingard_seal.txt
+# source: rathena/npc/quests/seals/mjolnir_seal.txt
+# source: rathena/npc/quests/seals/seal_status.txt
+say	- You are carrying too many items! -	－ 你身上的物品太多了！ －
+say	[Rebarev Doug]\nWhat's this?\nYou...! You have\neverything I need to\ncreate Gleipnir!	[雷巴雷夫 道格]\n這是什麼？\n你……！你身上有我製作魔法鐵鏈所需的全部材料！
+menu	Make Gleipnir.	製作魔法鐵鏈。
+say	[Rebarev Doug]\nI'm the only human on earth\nblessed with the ability to create Gleipnir. Aside from the Dwarves, I'm the only person that can make this item!	[雷巴雷夫 道格]\n世上只有我這個人類，受上天眷顧能製作魔法鐵鏈。\n除了矮人之外，只有我能做出這東西！
+say	[Rebarev Doug]\nThere you go!	[雷巴雷夫 道格]\n拿去吧！
+say	[Rebarev Doug]\nGleipnir is said to be so strong that not even the Fenrir Wolf could break it! I take great pride in being able to create this!	[雷巴雷夫 道格]\n據說魔法鐵鏈堅固到連芬里爾狼都掙不斷！\n能做出這東西，我非常自豪！
+say	[Rebarev Doug]\nWe are Crusaders that have\nbeen training in preparation\nfor the Holy War that is to come.	[雷巴雷夫 道格]\n我們是十字軍，\n一直在為即將到來的聖戰進行修練。
+say	[Rebarev Doug]\nAs our forefathers have\ndone a thousand years ago, we shall vanquish the hordes of Demons when the day comes.	[雷巴雷夫 道格]\n就像我們的先祖千年前所做的一樣，\n當那天到來時，我們必將殲滅成群的惡魔。
+say	[Rebarev Doug]\nIf you have any questions about Crusaders, feel free to ask me.\nI may be too old and weak for fighting, but I will spread our message as much as I can.	[雷巴雷夫 道格]\n如果你對十字軍有任何疑問，儘管問我。\n我或許已經老到無法上陣，但我會盡我所能傳揚我們的理念。
+menu	What is Holy Cross?	什麼是聖十字攻擊？
+menu	What is Grand Cross?	什麼是聖十字審判？
+menu	What is Sacrifice?	什麼是犧牲？
+menu	What is Gleipnir?	什麼是魔法鐵鏈？
+say	[Rebarev Doug]\nHoly Cross is the first manifestation of a Crusader's faith. By making the sign of the cross, Crusader's can inflict a holy attack on their enemies.	[雷巴雷夫 道格]\n聖十字攻擊是十字軍信仰的第一個展現。\n十字軍劃出十字的手勢，就能對敵人施以神聖攻擊。
+say	[Rebarev Doug]\nMonsters that are weak against holiness, particularly the Undead, will be blinded by the light of the Holy Cross. All they can do is wait for holy judgment.	[雷巴雷夫 道格]\n怕聖屬性的魔物，特別是不死族，會被聖十字的光芒弄瞎雙眼。\n牠們只能等待神聖的審判。
+say	[Rebarev Doug]\nBased on our latest research,\nthe Holy Cross can inflict 4.5 times more damage than a normal attack once it is mastered.	[雷巴雷夫 道格]\n根據我們最新的研究，\n聖十字攻擊練到精通後，傷害可達一般攻擊的4.5倍。
+say	[Rebarev Doug]\nGrand Cross...!\nThe righteous fury of God is\ngiven form in this destructive skill.	[雷巴雷夫 道格]\n聖十字審判……！\n這個毀滅性的技能，就是神的正義怒火化成的形體。
+say	[Rebarev Doug]\nGod grants us his power so that\nwe may punish the forces of evil, and one's rage is embodied in a giant crucifix of power.	[雷巴雷夫 道格]\n神將祂的力量賜予我們，讓我們懲罰邪惡勢力，\n而人的憤怒會化作一座巨大的力量十字架。
+say	[Rebarev Doug]\nThe power of the crucifix of light can damage the enemy three times. Each strike will have five times the strength of your normal attacks.	[雷巴雷夫 道格]\n光之十字架的力量能對敵人造成三次傷害。\n每一擊都有一般攻擊五倍的威力。
+say	[Rebarev Doug]\nHowever, when Crusaders use Grand Cross, they must exercise extreme caution. The human body is too weak to fully embrace the will of God.	[雷巴雷夫 道格]\n不過，十字軍使用聖十字審判時必須極度小心。\n人類的肉體太過脆弱，無法完全承受神的意志。
+say	[Rebarev Doug]\nTherefore, using this skill, will cause the Crusader to suffer from damage. However, this damage can\nbe reduced to half with Faith.	[雷巴雷夫 道格]\n因此，使用這個技能時十字軍自己也會受傷。\n不過，靠著信任可以把這份傷害減半。
+say	[Rebarev Doug]\nIn practicing what we preach, Crusaders choose to protect\nothers by bearing the suffering of their fellow man.	[雷巴雷夫 道格]\n為了實踐我們所傳的道，\n十字軍選擇替同胞承受苦難來保護他人。
+say	[Rebarev Doug]\nThe Sacrifice skill allows Crusaders to keep their comrades safe from harm by receiving the damage that was intended for them.	[雷巴雷夫 道格]\n犧牲這個技能，能讓十字軍代替同伴承受原本要打在他們身上的傷害，保護同伴免受傷害。
+say	[Rebarev Doug]\nIt is the greatest demonstration of faith,\nas well as of love for your comrades. Such an attitude is essential for a servant of God!	[雷巴雷夫 道格]\n這是信仰最偉大的展現，\n也是對同伴之愛的展現。\n身為神的僕人，這樣的態度是不可或缺的！
+say	[Rebarev Doug]\nHowever, if the people you want to protect stray away from you, you cannot use the Sacrifice skill for them unless they are close to you again.	[雷巴雷夫 道格]\n不過，如果你想保護的人離你太遠，\n除非他們再次靠近你，否則你無法對他們使用犧牲。
+say	[Rebarev Doug]\nAs you visualize the suffering of those you want to protect, you'll never hesitate to sacrifice yourself.	[雷巴雷夫 道格]\n只要你想像那些你想保護的人所受的苦，\n你就永遠不會猶豫犧牲自己。
+say	[Rebarev Doug]\nThank you, God, for granting me with the power to protect my people.	[雷巴雷夫 道格]\n感謝神，賜予我保護子民的力量。
+say	[Rebarev Doug]\nGleipnir is the essence of Megingjard which I have been researching.	[雷巴雷夫 道格]\n魔法鐵鏈是我一直在研究的雷神腰帶的精髓。
+say	[Rebarev Doug]\nIt's the only binding strong enough that will allow a human to wear Megingjard around his waist.	[雷巴雷夫 道格]\n只有它的束縛力夠強，人類才能把雷神腰帶繫在腰上。
+say	[Rebarev Doug]\nAlthough I can no longer fight, I've been studying how to create Gleipnir for years. I will be more than willing to create it for you if you can bring me...	[雷巴雷夫 道格]\n雖然我已經不能戰鬥，但這些年來我一直在研究怎麼製作魔法鐵鏈。\n只要你帶來……我非常樂意替你製作。
+say	[Rebarev Doug]\n^0000FF4 Cat Tread^000000,\n^0000FF5 Woman's Moustache^000000,\n^0000FF4 Root of Stone^000000,\n^0000FF3 Sputum of Bird^000000 and\n^0000FF3 Sinew of Bear^000000.	[雷巴雷夫 道格]\n^0000FF4個貓腳步聲音^000000、\n^0000FF5個女人的鬍鬚^000000、\n^0000FF4個石頭的根^000000、\n^0000FF3個鳥的口水^000000和\n^0000FF3個熊的筋^000000。
+say	[Rebarev Doug]\n...	[雷巴雷夫 道格]\n……
+say	[Rebarev Doug]\nWhy are you wandering\naround this sacred place?\nDo you not understand that\nwe must prepare for\nthe Holy War?	[雷巴雷夫 道格]\n你為什麼在這片聖地閒晃？\n難道你不明白我們必須為聖戰做準備嗎？
+say	[Rebarev Doug]\nNo matter how much I explain, the ignorant never fully understand the importance of our task. The balance of power will shift when we least expect it!	[雷巴雷夫 道格]\n不管我怎麼解釋，無知的人永遠不懂我們任務的重要性。\n力量的平衡會在我們最意想不到的時候改變！
+say	[Rebarev Doug]\nI wish I could go back\nto those times when I would\ntrain Crusaders, rather than\npreach to the ignorant.	[雷巴雷夫 道格]\n真希望能回到從前，\n那時我是在訓練十字軍，而不是對無知的人說教。
+say	[Rebarev Doug]\nI miss my Crusaders who\nwere enthusiastic to listen to what I had to say, and carried out their orders with loyalty.	[雷巴雷夫 道格]\n我好懷念我的十字軍弟兄們，\n他們總是熱切地聽我說話，忠誠地執行命令。
+say	[Rebarev Doug]\nI am wonder\nwhere they have\nall gone now...	[雷巴雷夫 道格]\n不知道他們現在\n都到哪裡去了……
+say	[Rebarev Doug]\n...\n......\n.........	[雷巴雷夫 道格]\n……\n…………\n………………
+say	[Rebarev Doug]\nAdventurer, if you have the time to listen to me speak to myself, why don't you perform a task for me?	[雷巴雷夫 道格]\n冒險者，既然你有空聽我自言自語，\n何不替我辦件事？
+say	[Rebarev Doug]\nIt may be an enriching\nexperience for you. It's possible that you'll even have a greater appreciation for Crusaders.	[雷巴雷夫 道格]\n這對你來說可能是很充實的經驗。\n說不定你還會更了解十字軍。
+menu	I'm sick and tired of doin' favors.	我受夠幫人跑腿了。
+say	[Rebarev Doug]\nI want you to find the members of the 1st Squad in the 3rd Platoon of the 3rd Company. If you happen to encounter them in your travels, please ask them how they are doing.	[雷巴雷夫 道格]\n我要你找到第3中隊第3小隊第1分隊的成員。\n如果你在旅途中碰到他們，請替我問候他們過得好不好。
+say	[Rebarev Doug]\nIt shouldn't be that difficult to do and won't be a waste of your time if you are already planning\nto explore the world.	[雷巴雷夫 道格]\n這應該不難，\n如果你本來就打算周遊世界，也不會浪費你的時間。
+menu	I'm sorry, but no.	抱歉，我不要。
+say	[Rebarev Doug]\nExcellent!\nAll I want you to do is find my old comrades, and inform me of how\nthey are doing.	[雷巴雷夫 道格]\n太好了！\n我只要你找到我的老戰友，\n然後告訴我他們過得如何。
+say	[Rebarev Doug]\nHowever...\nThere is one problem.\nI don't where they are.	[雷巴雷夫 道格]\n不過……\n有個問題。\n我不知道他們在哪裡。
+say	[Rebarev Doug]\nYou could try to find a record of residency changes by citizens of the Rune-Midgarts Kingdom in\nthe Prontera Library...	[雷巴雷夫 道格]\n你可以去普隆德拉圖書館，\n找找盧恩-米德加茲王國國民的遷居紀錄……
+say	[Rebarev Doug]\nHowever, the records of\nCrusader personnel is considered confidential, so I am not sure of whether or not you can view them.	[雷巴雷夫 道格]\n不過，十字軍人員的紀錄屬於機密，\n我不確定你能不能看得到。
+say	[Rebarev Doug]\nYou must understand, my position requires me to remain in this area 24 hours, 7 days a week. I cannot leave without the consent of the upper hierarchy.	[雷巴雷夫 道格]\n你要明白，我的職位要求我一週7天、一天24小時都得待在這裡。\n沒有上級許可，我不能離開。
+say	[Rebarev Doug]\nHowever, I know you have the freedom and the time to go wherever you please. I'd appreciate if you would do this for me.	[雷巴雷夫 道格]\n不過，我知道你有自由也有時間想去哪就去哪。\n如果你願意替我辦這件事，我會很感激。
+say	[Rebarev Doug]\nMy old comrades in arms.\nYou have no idea how much\nI miss them...	[雷巴雷夫 道格]\n我昔日的戰友們。\n你不知道我有多想念他們……
+say	[Rebarev Doug]\n^333333*Sigh...*^000000\nPlease understand that\nI would not be asking this\nof you if it were not for\nthe restraints of\nmy position.	[雷巴雷夫 道格]\n^333333*唉……*^000000\n請你諒解，要不是職位所限，\n我也不會開口拜託你。
+say	[Rebarev Doug]\nI have an obligation to this Kingdom to keep my post and\ninform adventurers about the\nCrusader class. Because of this\nawesome responsibility, I must\nremain here, ever vigilant.	[雷巴雷夫 道格]\n我對這個王國有義務，必須堅守崗位，\n向冒險者介紹十字軍這個職業。\n因為這份重大的責任，我必須留在這裡，時時警戒。
+say	[Rebarev Doug]\nIf you can't understand, then you must be taking your freedom for granted...	[雷巴雷夫 道格]\n如果你無法理解，那你一定是把自己的自由視為理所當然了……
+say	[Rebarev Doug]\nAs far as I remember, this is the first time I have asked you to do me a favor.	[雷巴雷夫 道格]\n就我記憶所及，這是我第一次請你幫忙。
+say	[Rebarev Doug]\nUnlike you, I know the meaning\nof responsibility. I remain here, helping inquisitive adventurers for the sake of King and country.	[雷巴雷夫 道格]\n跟你不同，我懂得責任的意義。\n我為了國王和國家留在這裡，幫助好奇的冒險者。
+say	[Rebarev Doug]\nStill...\nKnow this.\nAlthough the results may not be immediate, you will always be rewarded when you help others.	[雷巴雷夫 道格]\n不過……\n你要知道。\n就算回報不會馬上出現，幫助別人總是會有回報的。
+say	[Rebarev Doug]\nPlease reconsider\nwhen you get the chance.	[雷巴雷夫 道格]\n有機會的話，\n請再考慮看看。
+say	[Rebarev Doug]\nI wonder how my old\ncomrades are doing now.\nI can't even remember\nthe last time I saw them...	[雷巴雷夫 道格]\n不知道我的老戰友們現在過得怎樣。\n我甚至想不起上次見到他們是什麼時候了……
+say	[Rebarev Doug]\nHmm...?\nHaven't you left\nto search for them yet?	[雷巴雷夫 道格]\n嗯……？\n你還沒出發去找他們嗎？
+menu	Where should I go?	我該去哪裡？
+menu	I am about to leave.	我正要出發。
+menu	What do you mean by final mission?	你說的最後任務是什麼？
+say	[Rebarev Doug]\nWell...\nYou should be able\nfind some clue as to\nwhere to find them through\n^0000FFThe Platoon Records^000000 in\nthe Prontera Library.	[雷巴雷夫 道格]\n這個嘛……\n你應該能從普隆德拉圖書館的^0000FF小隊紀錄^000000裡，\n找到他們下落的線索。
+say	[Rebarev Doug]\nOh, you are...\nI wonder what they\nhave been doing since\nour ^0000FFfinal mission^000000...	[雷巴雷夫 道格]\n喔，你是……\n不知道他們在我們的^0000FF最後任務^000000之後，\n都在做些什麼……
+say	[Rebarev Doug]\nFinal mission...?\nWell, I can't recall\neverything at the moment,\nbut it was the reason why\nour squad broke up.	[雷巴雷夫 道格]\n最後任務……？\n嗯，我一時想不起全部的細節，\n但那就是我們分隊解散的原因。
+say	[Rebarev Doug]\nWe were a great team.\nBut in the military system,\nyou need to follow the orders\nof your superiors...	[雷巴雷夫 道格]\n我們曾是很棒的團隊。\n但在軍隊體制裡，你必須服從上級的命令……
+say	[Rebarev Doug]\nIf only...\n^660000He^000000 hadn't interfered...	[雷巴雷夫 道格]\n要是……\n^660000他^000000沒有插手的話……
+say	[Rebarev Doug]\n...\n......	[雷巴雷夫 道格]\n……\n…………
+say	[Rebarev Doug]\nLet's not talk about that. What's important that our squad was disbanded because of we failed our final mission. Now, will you please go find ^0000FFThe 3rd Platoon Records^000000 in the Prontera Library for me?	[雷巴雷夫 道格]\n別提那件事了。重要的是，我們分隊因為最後任務失敗而被解散。\n好了，可以請你去普隆德拉圖書館，\n替我找^0000FF第3小隊紀錄^000000嗎？
+say	[Rebarev Doug]\nRemember, it might be helpful to ask the librarian for the file with a record on ^660000the 1st squad's final mission^000000.	[雷巴雷夫 道格]\n記住，向圖書館員要那份記載\n^660000第1分隊最後任務（the 1st squad's final mission）^000000的檔案，\n可能會有幫助。
+say	[Rebarev Doug]\nWell...\nYou should be able\nfind some clue as to\nwhere to find them through\n^0000FFThe 3rd Platoon Records^000000 in\nthe Prontera Library.	[雷巴雷夫 道格]\n這個嘛……\n你應該能從普隆德拉圖書館的^0000FF第3小隊紀錄^000000裡，\n找到他們下落的線索。
+say	[Rebarev Doug]\nHuh...?\nThe librarian\ndidn't let you\nread the records?	[雷巴雷夫 道格]\n咦……？\n圖書館員不讓你看紀錄？
+say	[Rebarev Doug]\nHe may have responsibility,\nbut at the end of the day, he's just like you and me. You can find some way to convince him to help you, I'm sure.	[雷巴雷夫 道格]\n他或許有他的職責，\n但說到底，他跟你我一樣都是普通人。\n我相信你一定能想辦法說服他幫你。
+say	[Rebarev Doug]\nPlease, I beg you,\nwould you find out\nwhat happened to the\nrest of the 1st Squad?	[雷巴雷夫 道格]\n拜託你了，\n能不能查出第1分隊其他人後來怎麼了？
+say	[Rebarev Doug]\nOh...\nIt might be helpful to know that we were the ^660000Crusader Third Company, Third Platoon, First Squad^000000.	[雷巴雷夫 道格]\n喔……\n告訴你，我們是^660000十字軍第3中隊第3小隊第1分隊^000000，\n這可能會有幫助。
+say	[Rebarev Doug]\nOh...\nSo did you meet them?\nAre they all okay?	[雷巴雷夫 道格]\n喔……\n那你見到他們了嗎？\n他們都還好嗎？
+say	^3355FFYou tell Rebarev Doug\nthat although they are\nsuffering from migraines\nand memory loss, the rest\nof the 1st Squad is fine.	^3355FF你告訴雷巴雷夫 道格，\n第1分隊的其他人雖然飽受偏頭痛和失憶之苦，\n但都還平安。
+say	^3355FFYou tell Rebarev Doug\nthat you have read the\n3rd Platoon records and\nexplain what you have\nmanaged to learn.^000000	^3355FF你告訴雷巴雷夫 道格，\n你已經看過第3小隊紀錄，\n並說明了你查到的內容。^000000
+say	[Rebarev Doug]\nOh, I'm glad to hear that\nyou were able to read the\nrecords! But I don't trust\nwhat's written on paper.\nAfter all, it may be\nout of date...	[雷巴雷夫 道格]\n喔，真高興聽到你看到紀錄了！\n不過我不相信紙上寫的東西。\n畢竟那可能已經過時了……
+say	[Rebarev Doug]\nIf it's possible, I hope you can meet the rest of the 1st Squad face to face, so I can know for sure that they're all alright.	[雷巴雷夫 道格]\n可以的話，希望你能親自去見第1分隊的其他人，\n讓我確定他們都平安無事。
+say	[Rebarev Doug]\nA man's life is too\nshort and his friends\nare too few. Please find\nout how my old comrades\nare doing for me.	[雷巴雷夫 道格]\n人生苦短，知己難尋。\n請替我去看看我的老戰友們過得如何。
+say	[Rebarev Doug]\nWelcome back~\nIt's been a while since I've last seen you. Have you met the rest\nof the 1st Squad?	[雷巴雷夫 道格]\n歡迎回來～\n好一陣子沒見到你了。\n你見到第1分隊的其他人了嗎？
+say	[Rebarev Doug]\nHm...?\nWhat's that\nstrange look for?	[雷巴雷夫 道格]\n嗯……？\n你那是什麼奇怪的表情？
+menu	Confront Rebarev Doug.	質問雷巴雷夫 道格。
+menu	Act unsuspicious.	裝作若無其事。
+say	^3355FFYou confront Rebarev Doug about the memory problems and migraines of the 1st Squad...^000000	^3355FF你向雷巴雷夫 道格質問第1分隊成員失憶和偏頭痛的事……^000000
+say	^3355FFThinking about Royal Myst's story and the mentions of Egnigem begin to jumble your thoughts...^000000	^3355FF想著羅亞爾 米斯特的故事，再加上提到伊格尼建的事，你的思緒開始混亂起來……^000000
+say	[Rebarev Doug]\nWhat are you talking about? I don't understand, you're talking about lots of different things at once!	[雷巴雷夫 道格]\n你在說什麼？我聽不懂，\n你一次講了一大堆不相干的事！
+say	[Rebarev Doug]\nDon't look at me like that. If you're done speaking, please\nexcuse me and tell me your news some other time.	[雷巴雷夫 道格]\n別那樣看著我。\n如果你說完了，失陪了，有消息改天再告訴我吧。
+say	[Rebarev Doug]\nI appreciate that you've delivered news of my old comrades to me.\nNow, I need to continue my research under the command of his Majesty.	[雷巴雷夫 道格]\n謝謝你帶來我老戰友們的消息。\n現在我得遵照陛下的命令繼續我的研究了。
+say	^3355FFYou keep your suspicions to yourself and tell Rebarev Doug about the members of\nthe 1st Squad.^000000	^3355FF你把疑慮藏在心裡，\n向雷巴雷夫 道格說起第1分隊成員的近況。^000000
+say	^3355FFOf course, you withhold some details and only tell him what he seems to want to hear.^000000.	^3355FF當然，你隱瞞了一些細節，只說了他似乎想聽的話。^000000。
+say	[Rebarev Doug]\nGreat!\nI'm glad to hear\nthey're doing so well!\nHa ha! Hahahahahahaahah!	[雷巴雷夫 道格]\n太好了！\n真高興聽到他們都過得這麼好！\n哈哈！哈哈哈哈哈哈哈哈哈！
+say	[Rebarev Doug]\nI appreciate that you've delivered news of my old comrades to me.\nNow, I need to continue my research under the command of his Majesty. Once again, thank you for your help.	[雷巴雷夫 道格]\n謝謝你帶來我老戰友們的消息。\n現在我得遵照陛下的命令繼續我的研究了。\n再次感謝你的幫忙。
+say	^3355FFYou confront\nRebarev Doug with the\ninformation you learned\nfrom Egnigem.^000000	^3355FF你拿從伊格尼建那裡得知的消息\n質問雷巴雷夫 道格。^000000
+say	^3355FFHowever, he didn't\nseem the least bit agitated. In fact, he exuded a calmness that makes you feel nervous.^000000	^3355FF然而，他看起來絲毫不慌張。\n事實上，他散發出的冷靜反而讓你緊張起來。^000000
+say	[Rebarev Doug]\nIt's far too late to talk about that, though I feel sorry for you for knowing too much. At this point, there's nothing you can prove.	[雷巴雷夫 道格]\n現在才說這些已經太遲了。\n你知道得太多，我倒是替你感到可惜。\n事到如今，你什麼都證明不了。
+say	[Rebarev Doug]\nDon't you get it?\nThe elite and powerful rule this world. I am untouchable! And the weak and the lowly can rot in hell! Heh heh!	[雷巴雷夫 道格]\n你還不懂嗎？\n這個世界是由菁英和權貴統治的。\n沒人動得了我！卑賤的弱者就在地獄裡爛掉吧！嘿嘿！
+say	[Rebarev Doug]\nDo you hate me?\nDo you really hate me?\nTake a look at this face.	[雷巴雷夫 道格]\n你恨我嗎？\n你真的恨我嗎？\n看看這張臉。
+say	[Rebarev Doug]\nThis is the\nface of authority!\nGo ahead and report me to the judge in charge of all military crimes! He's right behind me!	[雷巴雷夫 道格]\n這就是權威的臉！\n你儘管去向主管所有軍事犯罪的法官告發我啊！\n他就在我後面！
+say	[Rebarev Doug]\nIf at least 100 people report the same crime, then maybe he'll hold\na trial. But do you really want to reveal this to the public?	[雷巴雷夫 道格]\n如果至少有100個人告發同一件罪行，\n他或許會開庭審判。\n但你真的想把這件事公諸於世嗎？
+say	[Rebarev Doug]\nI didn't think\nyou'd actually do it.\nBut you'll be sorry later...	[雷巴雷夫 道格]\n沒想到你真的會去告發。\n但你以後會後悔的……
+say	[Rebarev Doug]\nYou're not fit\nto even speak to me.\nEven if you are an adventurer...	[雷巴雷夫 道格]\n你根本不配跟我說話。\n就算你是個冒險者也一樣……
+say	[Max Von Shedough]\nWelcome, friend!\nHere in the Prontera Castle, we Crusaders are busily preparing for the Holy War that is to come.	[麥克斯 馮 謝多]\n歡迎你，朋友！\n在普隆德拉城裡，我們十字軍正忙著為即將到來的聖戰做準備。
+say	[Max Von Shedough]\nLet me introduce myself.\nMy name is Max Von Shedough, the military judge! Do you have any business with me?	[麥克斯 馮 謝多]\n容我自我介紹。\n我是軍事法官麥克斯 馮 謝多！\n你找我有什麼事嗎？
+say	^3355FFYou handed\nMax Von Shedough\nyour petition against\nRebarev Doug based on\nyour investigation\nwith Egnigem.^000000	^3355FF你把根據與伊格尼建一同調查的結果\n寫成的訴狀交給麥克斯 馮 謝多，\n控告雷巴雷夫 道格。^000000
+say	[Max Von Shedough]\nHm? This is serious.\nAlright, I will investigate your claim to the best of my ability.	[麥克斯 馮 謝多]\n嗯？這事態嚴重。\n好，我會盡全力調查你的指控。
+say	[Max Von Shedough]\nHowever, as of now, the petition you've just given me is considered classified information. Please keep this a military secret.	[麥克斯 馮 謝多]\n不過，從現在起，你剛交給我的訴狀屬於機密資料。\n請把這當作軍事機密保守。
+say	[Max Von Shedough]\nUnfortunately, I'm not sure if it's possible to hold a trial against Rebarev Doug.	[麥克斯 馮 謝多]\n很遺憾，我不確定能不能對雷巴雷夫 道格提起審判。
+say	[Max Von Shedough]\nRegrettably, it seems that he still has too much influence. Still, let me assure you that I'll do everything I can...	[麥克斯 馮 謝多]\n可惜的是，他的影響力似乎還太大。\n不過我向你保證，我會盡一切努力……
+say	[Max Von Shedough]\nBut count on me,\nI'll be doing my\nbest to get him indicted.	[麥克斯 馮 謝多]\n但請相信我，\n我會盡全力讓他被起訴。
+say	[Max Von Shedough]\nLet me introduce myself.\nMy name is Max Von Shedough, the military judge! Sadly, even we Crusaders are not immune to corruption...	[麥克斯 馮 謝多]\n容我自我介紹。\n我是軍事法官麥克斯 馮 謝多！\n可悲的是，就連我們十字軍也難逃腐敗……
+say	[Max Von Shedough]\nLet me introduce myself.\nMy name is Max Von Shedough,\nthe military judge! Sadly, even we Crusaders are not immune to corruption...	[麥克斯 馮 謝多]\n容我自我介紹。\n我是軍事法官麥克斯 馮 謝多！\n可悲的是，就連我們十字軍也難逃腐敗……
+say	^3355FFYou have found\n^660000The 3rd Platoon Records^3355FF!^000000	^3355FF你找到了\n^660000第3小隊紀錄^3355FF！^000000
+say	^3355FFYou see a shelf filled with many files. You begin searching through them, one by one.^000000	^3355FF你看到一個擺滿檔案的書架。\n你開始一本一本翻找。^000000
+say	[Librarian Jekan]\nI'm sorry {*},\nbut special authorization is required to browse that section. Otherwise, it's off limits.	[圖書館員 傑坎]\n{*}，很抱歉，\n瀏覽那一區需要特別許可。\n否則禁止進入。
+say	[Librarian Jekan]\nW-wait...!\nThat section\nis off limits!	[圖書館員 傑坎]\n等、等一下……！\n那一區禁止進入！
+say	You have found ^0000FFThe 3rd Platoon Records^000000!	你找到了^0000FF第3小隊紀錄^000000！
+say	You have found\n^0000FFThe 3rd Platoon Records^000000!	你找到了\n^0000FF第3小隊紀錄^000000！
+say	[Librarian Jekan]\nAh, please do\nnot touch the files\nin this section.	[圖書館員 傑坎]\n啊，請不要碰這一區的檔案。
+say	[Librarian Jekan]\nSome of the information\nhere is classified, and it is therefore prohibited by the Prontera Military to browse\nthrough them.	[圖書館員 傑坎]\n這裡有些資料是機密，\n因此普隆德拉軍方禁止翻閱。
+say	[Librarian Jekan]\nI'm currently in the process of searching for the classified files in that section, so that I can separate it from the information that is public domain.	[圖書館員 傑坎]\n我正在那一區找機密檔案，\n好把它和公開資料分開。
+say	[Librarian Jekan]\nI'd highly\nappreciate it\nif you ^660000didn't^000000\ninterfere with my work.	[圖書館員 傑坎]\n如果你^660000不要^000000妨礙我工作，\n我會非常感激。
+say	[Librarian Jekan]\nDarn it...!\nI can't read anything when the light is this dim! It's bad enough my eyes have gone bad...	[圖書館員 傑坎]\n可惡……！\n光線這麼暗，什麼都看不清楚！\n我的眼睛已經夠差了……
+menu	You have bad eyes?	你的眼睛不好嗎？
+menu	I want to read some documents.	我想看一些文件。
+menu	Let me help you find those files...	讓我幫你找那些檔案吧……
+menu	What kind of files are you looking for?	你在找什麼樣的檔案？
+say	[Librarian Jekan]\nI've worked\nunder dim light\nfor so long, my eyes have\ngone bad. They should get me ^0000FFa new light^000000, otherwise I'll go blind sooner or later...	[圖書館員 傑坎]\n我在昏暗的燈光下工作太久，眼睛都變差了。\n他們應該給我一盞^0000FF新的燈^000000，\n不然我遲早會瞎掉……
+say	[Librarian Jekan]\nHey, that's some pretty useful stuff that you've got with you. Do you mind letting me borrow it for a while? It'll help me in finding those files...	[圖書館員 傑坎]\n嘿，你身上那東西挺有用的。\n可以借我用一下嗎？\n它能幫我找到那些檔案……
+say	[Librarian Jekan]\n^333333*Sniff*^000000\nN-never mind...	[圖書館員 傑坎]\n^333333*吸鼻子*^000000\n算、算了……
+say	[Librarian Jekan]\nOh, you are so kind!\nY-you really do want\nto help me, don't you?	[圖書館員 傑坎]\n喔，你人真好！\n你、你真的想幫我，對吧？
+say	[Librarian Jekan]\nThank you...\nNow I won't have to\nworry so much about\nfinding that file.	[圖書館員 傑坎]\n謝謝你……\n這下我就不用那麼擔心找不到那份檔案了。
+say	[Librarian Jekan]\nIf it's alright,\nwould you help me\nlook for it...?	[圖書館員 傑坎]\n如果可以的話，\n你能幫我找找看嗎……？
+say	[Librarian Jekan]\nThank you...\nThe stuff you let\nme borrow will really\nhelp me in looking for\nall of those files...	[圖書館員 傑坎]\n謝謝你……\n你借我的東西對我找那些檔案真的很有幫助……
+say	[Librarian Jekan]\nRead some documents?\nWell, you've come here\nto the Library. That's\na good start.	[圖書館員 傑坎]\n看文件？\n嗯，你來到圖書館了，\n這是個好的開始。
+say	[Librarian Jekan]\nWell, as long as\nyou know what kind\nof document you're\nlooking for, you might\nbe able to find it.	[圖書館員 傑坎]\n嗯，只要你知道自己在找什麼樣的文件，\n或許就能找到。
+say	[Librarian Jekin]\nI've got to find that\nclassified file as soon\nas I can!	[圖書館員 傑金]\n我得盡快找到那份機密檔案才行！
+say	[Librarian Jekan]\nHmm...?\nHey, haven't\nI told you already?	[圖書館員 傑坎]\n嗯……？\n喂，我不是已經跟你說過了嗎？
+say	[Librarian Jekan]\nThe public is prohibited from browsing the files in this section! How many times do I need to repeat myself?	[圖書館員 傑坎]\n這一區的檔案禁止一般民眾翻閱！\n到底要我講幾遍？
+say	[Librarian Jekan]\nI'd gladly accept your\nhelp if it weren't for the fact that I cannot allow classified information to be released to the public.	[圖書館員 傑坎]\n要不是我不能讓機密資料外流，\n我很樂意接受你的幫忙。
+say	[Librarian Jekan]\nI have no idea how something so important was shuffled into the files here in Prontera Library, but we can't allow the public to access it.	[圖書館員 傑坎]\n我完全不知道這麼重要的東西，\n怎麼會混進普隆德拉圖書館的檔案裡，\n但我們不能讓一般民眾接觸到它。
+say	[Librarian Jekan]\nStill, that file doesn't seem to be that important, but I still have to waste my time on finding it...	[圖書館員 傑坎]\n不過，那份檔案看起來也沒那麼重要，\n我卻還是得浪費時間去找……
+say	[Librarian Jekan]\nDamn, my eyes are sore.\nWorking as a government official is easy except for the times when the beaucrats make you do stuff like this.	[圖書館員 傑坎]\n可惡，眼睛好痠。\n當公務員其實很輕鬆，\n除了官僚叫你做這種事的時候。
+say	[Librarian Jekan]\nI think I'm going to go\ninsane looking for this file...!	[圖書館員 傑坎]\n找這份檔案找到我快發瘋了……！
+say	[Librarian Jekan]\nHuh...?\nDid you just say\nthat you wanted to\nhelp me? I-I'd appreciate it.	[圖書館員 傑坎]\n咦……？\n你剛才說想幫我嗎？\n那、那就太感謝了。
+say	[Librarian Jekan]\nUm, you're not even\nsupposed to know what\nkind of file I'm looking for. Even if you did, I'm not allowed to show you what's inside!	[圖書館員 傑坎]\n呃，你根本不該知道我在找什麼檔案。\n就算你知道，我也不能讓你看裡面的內容！
+say	[Librarian Jekan]\nHmm. I'm not really allowed to disclose any information related to that file. I'm sorry about that.	[圖書館員 傑坎]\n嗯。跟那份檔案有關的資料，\n我不能透露。很抱歉。
+say	[{*}]\nBut isn't\nthe file about...	[{*}]\n可是那份檔案不就是關於……\n（請用英文輸入）
+say	[Librarian Jekan]\nHmm...?\nHow did you\nknow about that?	[圖書館員 傑坎]\n嗯……？\n你怎麼會知道這件事？
+say	[Librarian Jekan]\nErrmmm...\nI don't think so....?	[圖書館員 傑坎]\n呃嗯嗯……\n我想不是吧……？
+say	[Librarian Jekan]\nAh, please do not touch the files in this section. Usually, it's public domain but it seems that a classified file managed to get misplaced there.	[圖書館員 傑坎]\n啊，請不要碰這一區的檔案。\n這裡平常是公開資料，\n但好像有份機密檔案被放錯地方了。
+say	[Librarian Jekan]\nFor now, I cannot let anyone without special authorization to look through that section. I must find that file and send it to the Prontera military as soon as I can.	[圖書館員 傑坎]\n目前沒有特別許可的人，我不能讓他翻閱那一區。\n我必須找到那份檔案，盡快送回普隆德拉軍方。
+say	[Librarian Jekan]\nErgh! This light isn't bright enough for my eyes. They're starting to get sore again...	[圖書館員 傑坎]\n唉！這燈光對我的眼睛來說太暗了。\n眼睛又開始痠了……
+say	[Librarian Jekan]\nSo what brings you here? If you're looking for something in particular, you should try another section.	[圖書館員 傑坎]\n你來這裡有什麼事？\n如果你要找特定的東西，應該去別區找找。
+menu	Do you have bad eyes?	你的眼睛不好嗎？
+menu	Let me help you to find the files.	讓我幫你找那些檔案吧。
+say	[Librarian Jekan]\nI told you already! The files in this section aren't open to the public right now! Don't make me repeat myself!	[圖書館員 傑坎]\n我已經說過了！這一區的檔案現在不對外開放！\n別讓我一直重複！
+say	[Librarian Jekan]\nSince I have worked under a dim light for a long time, my eyes have gone bad.\nThey should get me a new light, otherwise I will be gone blind sooner or later...	[圖書館員 傑坎]\n我在昏暗的燈光下工作太久，眼睛都變差了。\n他們應該給我一盞新的燈，不然我遲早會瞎掉……
+say	[Librarian Jekan]\nUm? How do you know what file I am looking for?\nYou don't even know what is written inside?\nStop interrupting me, leave!	[圖書館員 傑坎]\n嗯？你怎麼知道我在找什麼檔案？\n你連裡面寫什麼都不知道吧？\n別打擾我了，走開！
+say	[Librarian Jekan]\nHmm... I am not supposed to reveal anything related to the file.	[圖書館員 傑坎]\n嗯……跟那份檔案有關的事，我不該透露。
+say	[{*}]\nIsn't the file...	[{*}]\n那份檔案不就是……\n（請用英文輸入）
+say	[Librarian Jekan]\nMaybe...\nMaybe not~	[圖書館員 傑坎]\n也許是……\n也許不是～
+say	[Librarian Jekan]\nHmm? So did you find it? I've been searching for that file for a long time, but I haven't been able to find it.	[圖書館員 傑坎]\n嗯？你找到了嗎？\n我找那份檔案找了好久，一直都找不到。
+say	[Librarian Jekan]\nI'll go ahead and search the right side, so do you think you could search the left?	[圖書館員 傑坎]\n我來找右邊，你可以找左邊嗎？
+say	[Librarian Jekan]\nDid you find it yet? All this time, and I still haven't been able to dig up that file.	[圖書館員 傑坎]\n找到了嗎？\n找了這麼久，我還是挖不出那份檔案。
+say	[Librarian Jekan]\nI'll go ahead and check the left side, so would you look for it in the middle or the right side?	[圖書館員 傑坎]\n我來找左邊，你可以找中間或右邊嗎？
+say	[Librarian Jekan]\nAh! There it is!\nThank you so much!\nI'm glad to see that there are still kind and thoughtful people like you in the world.	[圖書館員 傑坎]\n啊！就是這個！\n太感謝你了！\n真高興這世上還有像你這樣親切又體貼的人。
+say	[Librarian Jekan]\nI really want to give you something to show you my gratitude, but I've got to send this back to the Prontera Military right away.	[圖書館員 傑坎]\n我很想送你點東西表達謝意，\n但我得馬上把這個送回普隆德拉軍方。
+menu	I want to read the document.	我想看那份文件。
+say	[Librarian Jekan]\nOh, right, you mentioned that, didn't you? It doesn't seem seem\nso important, but I'm not really quite sure...	[圖書館員 傑坎]\n喔，對了，你提過這件事對吧？\n它看起來不是很重要，但我也不太確定……
+say	[Librarian Jekan]\nWell, it couldn't hurt if I made a copy of this first for you to read, but I'll need some materials.	[圖書館員 傑坎]\n嗯，先複製一份給你看應該無妨，\n不過我需要一些材料。
+say	[Librarian Jekan]\nI'll even cast the\nSearch Magic on it, so that it'll be just like the original. All right, I need the following things to make a copy...	[圖書館員 傑坎]\n我還會對它施展搜尋魔法，讓它跟正本一模一樣。\n好，複製需要以下這些東西……
+say	[Librarian Jekan]\n2 Slick Paper,\n1 Oil Paper,\n3 Squid Ink,\n3 Feather of Birds and\n20 Blue Gemstones.	[圖書館員 傑坎]\n2個光滑的紙、\n1個油紙、\n3個墨汁、\n3個羽毛和\n20個藍色魔力礦石。
+say	[Librarian Jekan]\nPlease get those as soon as possible, and I'll be here making the other preparations to make a copy.	[圖書館員 傑坎]\n請盡快把這些東西帶來，\n我會在這裡做好複製的其他準備。
+say	[Librarian Jekan]\nAlso, I'll keep this copy in the Library for you to read, and to prevent it from being leaked to the public. So you'll have to come visit each time you wish to read it, okay?	[圖書館員 傑坎]\n另外，這份副本我會留在圖書館裡讓你閱讀，\n以免外流。\n所以你每次想看都得來這裡一趟，好嗎？
+say	[Librarian Jekan]\nOkay, now...\nCome back here\nas soon as you can.	[圖書館員 傑坎]\n好了……\n請盡快回來這裡。
+say	[Librarian Jekan]\nOh, you came back.\nI didn't expect you to return here so quickly. Whatever's inside must be really important for you to know.	[圖書館員 傑坎]\n喔，你回來了。\n沒想到你這麼快就回來。\n裡面的內容對你來說一定非常重要吧。
+say	[Librarian Jekan]\nAnyway, please\ngive me a moment\nwhile I make that\ncopy for you.	[圖書館員 傑坎]\n總之，請稍等一下，\n我這就替你複製。
+say	[Librarian Jekan]\nAlright then...\nI'll see you in a bit.	[圖書館員 傑坎]\n那就這樣……\n待會見。
+say	[Librarian Jekan]\nHave you forgotten\nwhat you need to make\na copy? Alright, let me\ntell you again...	[圖書館員 傑坎]\n你忘了複製需要哪些東西嗎？\n好吧，我再跟你說一次……
+say	[Librarian Jekan]\nPlease come\nback with those items\nas soon as you can.	[圖書館員 傑坎]\n請盡快帶著那些東西回來。
+say	[Librarian Jekan]\nLet me go over and review the document before I make a copy...	[圖書館員 傑坎]\n複製之前，讓我先把文件看過一遍……
+say	[Librarian Jekan]\nThere you go. As I thought, the document didn't seem to contain any crucially important data.	[圖書館員 傑坎]\n好了。跟我想的一樣，\n這份文件看起來沒有什麼極重要的資料。
+say	[Librarian Jekan]\nJust remember, this copy needs to stay in the Prontera Library. That means you have to come back if you need to read the document again.	[圖書館員 傑坎]\n只是要記得，這份副本必須留在普隆德拉圖書館。\n也就是說，如果你要再看這份文件，就得再回來這裡。
+say	[Librarian Jekan]\nWelcome, my friend!\nSo, what do you need today?	[圖書館員 傑坎]\n歡迎你，朋友！\n今天需要什麼呢？
+menu	Record Search.	搜尋紀錄。
+menu	Quit searching.	停止搜尋。
+menu	Search Help	搜尋說明
+menu	Converse.	聊天。
+say	^663300- Search Magic Initiated -\n- Please enter a keyword. -\n \n*Search Magic is\n case sensitive.\nPlease do not use\ncapital letters.^000000	^663300－ 搜尋魔法啟動 －\n－ 請輸入關鍵字（請用英文輸入）。 －\n \n*搜尋魔法會區分大小寫。\n請不要使用大寫字母。^000000
+say	^663300[Keyword: ^996633Crusader^663300]\nCrusaders are warriors preparing for the upcoming Holy War against Evil. Experienced swordsmen, usually with remarkable spiritual prowess.^000000	^663300[關鍵字：^996633Crusader^663300]\n十字軍是為即將到來的對抗邪惡之聖戰做準備的戰士。\n通常是經驗豐富的劍士，具備過人的精神力量。^000000
+say	^663300[Keyword: ^9966333rd Company^663300]\nOnly the best Crusaders are selected to form the ranks of all squads in the 3rd Company. Most transfer records for 3rd Company Squads are unavailable.^000000	^663300[關鍵字：^9966333rd Company^663300]\n第3中隊各分隊的成員，\n只從最優秀的十字軍中挑選。\n第3中隊各分隊的調動紀錄大多無法查閱。^000000
+say	^663300[Keyword: ^9966333rd Company^663300]\nThe 1st Squad of the 3rd Platoon is an exception, as all members retired or were transferred to other forces. More specific information can be found by searching ^9966333rd Platoon^663300.	^663300[關鍵字：^9966333rd Company^663300]\n第3小隊第1分隊是例外，因為所有成員都已退役或調往其他部隊。\n更詳細的資料請搜尋^9966333rd_platoon^663300。
+say	^663300[Keyword: ^9966333rd Platoon^663300]\nThe 3rd Platoon is considered the elite force in the 3rd Company. Only records for the 1st Squad in the 3rd Platoon currently exist due to special circumstances.^000000	^663300[關鍵字：^9966333rd Platoon^663300]\n第3小隊被視為第3中隊的精銳部隊。\n由於特殊情況，目前只存有第3小隊第1分隊的紀錄。^000000
+say	^663300[Keyword: ^9966333rd Platoon^663300]\nMore specific information can be found by searching ^9966331st Squad^663300.	^663300[關鍵字：^9966333rd Platoon^663300]\n更詳細的資料請搜尋^9966331st_squad^663300。
+say	^663300[Keyword: ^9966331st Squad^663300]\n1st Squad.\nComplete\nMember Roster\n...^000000	^663300[關鍵字：^9966331st Squad^663300]\n第1分隊\n完整成員名冊\n……^000000
+say	^663300[Keyword: ^9966331st Squad^663300]\n^0000FF : Rebarev Doug\n : Jack O\n : Zan.Huadoku\n : Cuaque Donon\n : Emma Searth\n : Royal Myst\n : The Nineball^000000	^663300[關鍵字：^9966331st Squad^663300]\n^0000FF : 雷巴雷夫 道格（Rebarev Doug）\n : 傑克 歐（Jack O）\n : 贊.華多庫（Zan.Huadoku）\n : 庫阿奎 多儂（Cuaque Donon）\n : 艾瑪 瑟斯（Emma Searth）\n : 羅亞爾 米斯特（Royal Myst）\n : 九號球（The Nineball）^000000
+say	^663300[Keyword: ^9966331st Squad Record^663300]\nThe 1st Squad was famous as the most skilled search party within the Crusaders. However, it was disbanded as a result of its final mission.^000000	^663300[關鍵字：^9966331st Squad Record^663300]\n第1分隊是十字軍中最有名、技術最好的搜索隊。\n然而，它因最後一次任務而解散。^000000
+say	^663300[Keyword: ^9966331st Squad Record^663300]\nThe 1st Squad was secretly\nassigned by the royal court to find and acquire ^996633godly artifacts^663300.\nHowever, the mission failed due to a factional dispute caused by one member's act of insubordination.^000000	^663300[關鍵字：^9966331st Squad Record^663300]\n第1分隊秘密受王室指派，\n負責尋找並取得^996633神器^663300。\n然而，因一名成員抗命引發派系紛爭，任務以失敗告終。^000000
+say	^663300[Keyword: ^9966331st Squad Record^663300]\nThe member guilty of insubordination was dropped from the squad during this mission. However, his actions were enough to result in the failure of the 1st Squad's final mission.^000000	^663300[關鍵字：^9966331st Squad Record^663300]\n犯下抗命罪的成員在這次任務中被逐出分隊。\n然而，他的行為已足以讓第1分隊的最後任務失敗。^000000
+say	^663300[Keyword: ^9966331st Squad Record^663300]\nDue to this disgraceful incident, the 1st Squad was disbanded and\nits members have been sent to disciplinary retraining for 3 months.	^663300[關鍵字：^9966331st Squad Record^663300]\n由於這起不名譽事件，第1分隊遭到解散，\n成員被送去接受為期3個月的懲戒再訓練。
+say	^663300[Keyword: ^9966331st Squad Record^663300]\nMost of the members of the 1st Squad were transferred to other squads or retired. Their former leader, Rebarev Doug, is currently in charge of researching godly artifacts under royal edict.^000000	^663300[關鍵字：^9966331st Squad Record^663300]\n第1分隊的成員大多調往其他分隊或已退役。\n前隊長雷巴雷夫 道格目前奉王命負責研究神器。^000000
+say	^663300[Keyword: ^996633{*}^663300]\n- No result has been found.-	^663300[關鍵字：^996633{*}^663300]\n－ 查無結果。－
+say	^663300[Keyword: ^996633{*}^663300]\nEach Company consists\nof 4 Platoons. Please\nspecify Company.^000000	^663300[關鍵字：^996633{*}^663300]\n每個中隊由4個小隊組成。\n請指定中隊。^000000
+say	^663300[Keyword: ^996633{*}^663300]\nThe 1st Squad : Crusaders.\nEach platoon consists of 4 squads. Please specify Company and Platoon for information on a specific squad.^000000	^663300[關鍵字：^996633{*}^663300]\n第1分隊：十字軍。\n每個小隊由4個分隊組成。\n要查詢特定分隊的資料，請指定中隊與小隊。^000000
+say	^663300[Keyword: ^996633{*}^663300]\n^663300[Keyword: ^996633{*}^663300]\n-search with a keyword : {*} -\n- No result has been found.-	^663300[關鍵字：^996633{*}^663300]\n^663300[關鍵字：^996633{*}^663300]\n－以關鍵字搜尋：{*} －\n－ 查無結果。－
+say	^663300[Keyword: ^996633{*}^663300]\n^663300[Keyword: ^9966333rd Company^663300]\nOnly the best Crusaders are selected to form the ranks of all squads in the 3rd Company. Most transfer records for 3rd Company Squads are unavailable.^000000	^663300[關鍵字：^996633{*}^663300]\n^663300[關鍵字：^9966333rd Company^663300]\n第3中隊各分隊的成員，\n只從最優秀的十字軍中挑選。\n第3中隊各分隊的調動紀錄大多無法查閱。^000000
+say	^663300[Keyword: ^996633{*}^663300]\nThe 3rd Platoon : \n- No result has been found.-\n- Suggested to enter a more specific keyword.-	^663300[關鍵字：^996633{*}^663300]\n第3小隊：\n－ 查無結果。－\n－ 建議輸入更具體的關鍵字。－
+say	^663300[Keyword: ^996633{*}^663300]\nThe 3rd Company : \n- No result has been found.-\n- Suggested to enter a more specific keyword.-	^663300[關鍵字：^996633{*}^663300]\n第3中隊：\n－ 查無結果。－\n－ 建議輸入更具體的關鍵字。－
+say	^663300[Keyword: ^996633{*}^663300]\n- No result has been found.-\n- Suggested to enter a specific name of the force for a better research.-	^663300[關鍵字：^996633{*}^663300]\n－ 查無結果。－\n－ 建議輸入部隊的具體名稱，以便搜尋。－
+say	^663300[Keyword: ^996633{*}^663300]\nFormer leader of\n3rd Company, 3rd Platoon,\n1st Squad. Serves as instructor of Crusader Boot Camp and is currently\nconducting research by royal edict.^000000	^663300[關鍵字：^996633{*}^663300]\n第3中隊第3小隊第1分隊前隊長。\n擔任十字軍新兵訓練營教官，\n目前奉王命進行研究。^000000
+say	^663300[Keyword: ^996633{*}^663300]\nCurrent location:\n^996633Prontera Castle, Prontera^663300.^000000	^663300[關鍵字：^996633{*}^663300]\n目前所在地：\n^996633普隆德拉，普隆德拉城^663300。^000000
+say	^663300[Keyword: ^996633{*}^663300]\n^FF0000Prohibited Search Term!^000000	^663300[關鍵字：^996633{*}^663300]\n^FF0000禁止搜尋的字詞！^000000
+say	^663300[Keyword: ^996633{*}^663300]\nFormer member of\n3rd Company, 3rd Platoon\n1st Squad. Serving as weapon quartermaster since disbanding\nof 1st Squad.	^663300[關鍵字：^996633{*}^663300]\n第3中隊第3小隊第1分隊前成員。\n第1分隊解散後擔任武器軍需官。
+say	^663300[Keyword: ^996633{*}^663300]\nCurrent location:\n^996633Blacksmith Guild, Geffen^663300.^000000	^663300[關鍵字：^996633{*}^663300]\n目前所在地：\n^996633吉芬，鐵匠公會^663300。^000000
+say	^663300[Keyword: ^996633{*}^663300]\nFormer member of\n3rd Company, 3rd Platoon\n1st Squad. Retired from service\nand now works at an Inn.	^663300[關鍵字：^996633{*}^663300]\n第3中隊第3小隊第1分隊前成員。\n已退役，現在在旅館工作。
+say	^663300[Keyword: ^996633{*}^663300]\nCurrent location:\n^996633Inn, Morocc^663300.^000000	^663300[關鍵字：^996633{*}^663300]\n目前所在地：\n^996633夢羅克，旅館^663300。^000000
+say	^663300[Keyword: ^996633{*}^663300]\nFormer member of\n3rd Company, 3rd Platoon\n1st Squad. Serving as recruiting officer since disbanding of 1st Squad.	^663300[關鍵字：^996633{*}^663300]\n第3中隊第3小隊第1分隊前成員。\n第1分隊解散後擔任募兵官。
+say	^663300[Keyword: ^996633{*}^663300]\nCurrent location:\n^996633Alberta Port^663300.^000000	^663300[關鍵字：^996633{*}^663300]\n目前所在地：\n^996633艾爾貝塔港^663300。^000000
+say	^663300[Keyword: ^996633{*}^663300]\nFormer member of\n3rd Company, 3rd Platoon\n1st Squad. Retired since\ndisbanding of 1st Squad.	^663300[關鍵字：^996633{*}^663300]\n第3中隊第3小隊第1分隊前成員。\n第1分隊解散後退役。
+say	^663300[Keyword: ^996633{*}^663300]\nCurrent location:\n^996633Al De Baran^663300.^000000	^663300[關鍵字：^996633{*}^663300]\n目前所在地：\n^996633艾爾帕蘭^663300。^000000
+say	^663300[Keyword: ^996633{*}^663300]\nFormer member of\n3rd Company, 3rd Platoon\n1st Squad. Current duty is unknown.	^663300[關鍵字：^996633{*}^663300]\n第3中隊第3小隊第1分隊前成員。\n目前職務不明。
+say	^663300[Keyword: ^996633{*}^663300]\nCurrent location:\n^996633Casino, Comodo^663300.^000000	^663300[關鍵字：^996633{*}^663300]\n目前所在地：\n^996633克魔島，賭場^663300。^000000
+say	^663300[Keyword: ^996633{*}^663300]\nFormer member of\n3rd Company, 3rd Platoon\n1st Squad. Serves as security officer since disbanding of 1st Squad.	^663300[關鍵字：^996633{*}^663300]\n第3中隊第3小隊第1分隊前成員。\n第1分隊解散後擔任警備官。
+say	^663300[Keyword: ^996633{*}^663300]\nCurrent location:\n^996633Tavern, Jawaii^663300.^000000	^663300[關鍵字：^996633{*}^663300]\n目前所在地：\n^996633蜜月島爪哇，酒館^663300。^000000
+say	^663300[Keyword: ^996633{*}^663300]\n^663300[Keyword: ^996633{*}^663300]\n^663300[Keyword: ^996633{*}^663300]\nNo result has been found.	^663300[關鍵字：^996633{*}^663300]\n^663300[關鍵字：^996633{*}^663300]\n^663300[關鍵字：^996633{*}^663300]\n查無結果。
+say	^663300- Search Magic -\n- is being shut down. -^000000	^663300－ 搜尋魔法 －\n－ 正在關閉。 －^000000
+say	^663300- ... -^000000	^663300－ …… －^000000
+say	^663300- ... -^000000\n^663300- ... -^000000	^663300－ …… －^000000\n^663300－ …… －^000000
+say	^663300- Search Magic -\n- Deactivated. -^000000	^663300－ 搜尋魔法 －\n－ 已關閉。 －^000000
+say	[Librarian Jekan]\nWell...\nThis is a pretty\nobsolete version\nof Search Magic,\nso I understand if\nit's giving you trouble.	[圖書館員 傑坎]\n這個嘛……\n這版搜尋魔法相當老舊了，\n用起來不順手也是難免的。
+say	[Librarian Jekan]\nNow...\nFirst, if you're going to enter a single search term, like someone's name, you would enter '^660000lee_hester^000000' if you were looking up 'Lee Hester.'	[圖書館員 傑坎]\n好……\n首先，如果你要輸入單一的搜尋字詞，例如人名，\n要查「Lee Hester」的話，就輸入「^660000lee_hester^000000」。
+say	[Librarian Jekan]\nDon't use any\ncapital letters!\nAnd use underscores to\nindicate spaces between first and last names and within military unit names.	[圖書館員 傑坎]\n不要用任何大寫字母！\n名字和姓氏之間，以及部隊名稱裡的空格，都要用底線代替。\n（請用英文輸入）
+say	[Librarian Jekan]\nFor example, the Fourth Company would be entered as ^6600004th_company^000000. Now... bear with me.	[圖書館員 傑坎]\n例如，第4中隊就要輸入「^6600004th_company^000000」。\n好……再聽我說下去。
+say	[Librarian Jekan]\nIf you're looking for information on a specific squad, you need to know the Platoon and Company it falls under.	[圖書館員 傑坎]\n如果你要找特定分隊的資料，\n就得知道它隸屬哪個中隊和小隊。
+say	[Librarian Jekan]\nFor example, if you wanted to look up the Crusader 4th Squad of the 4th Platoon of the 4th Company, you would input...	[圖書館員 傑坎]\n例如，你想查十字軍第4中隊第4小隊第4分隊，\n就要輸入……
+say	[Librarian Jekan]\n'^660000crusader 4th_company 4th_platoon 4th_squad record^000000' all in one line exactly like that. I hope this helps you in your search...	[圖書館員 傑坎]\n「^660000crusader 4th_company 4th_platoon 4th_squad record^000000」，\n像這樣全部打在同一行。\n希望這對你的搜尋有幫助……
+say	[Librarian Jekan]\nYou can tell our\ngovernment doesn't\nreally know how to\nallocate its funds\nand resources.	[圖書館員 傑坎]\n看得出來，我們的政府\n根本不懂怎麼分配資金和資源。
+say	[Librarian Jekan]\nFirst, there's Jawaii.\nDo newlyweds really need\nan entire island for themselves? Then again, I am single so I'm probably biased.	[圖書館員 傑坎]\n首先是爪哇。\n新婚夫妻真的需要一整座島嗎？\n話說回來，我是單身，大概有點偏見吧。
+say	[Librarian Jekan]\nAnd look at me.\nGeniuses aren't supposed to waste their precious time doing useless things for libraries!	[圖書館員 傑坎]\n再看看我。\n天才不該把寶貴的時間浪費在替圖書館做無用的雜事上！
+say	[Librarian Jekan]\nAh, please do not touch any books in that section. ...I'm sure there's nothing there that could be useful to you.	[圖書館員 傑坎]\n啊，請不要碰那一區的書。\n……我想那裡沒有任何對你有用的東西。
+menu	Ignore him and check books.	不理他，去翻書。
+say	[Librarian Jekan]\nHey...!\nI thought I said\nnot to touch those!	[圖書館員 傑坎]\n喂……！\n我不是說過不要碰那些書嗎！
+say	[Librarian Jekan]\nThank you. Feel\nfree to browse through\nthe other sections.	[圖書館員 傑坎]\n謝謝你。\n其他區請隨意瀏覽。
+say	[Librarian Jekan]\nIt's really nice to have visitors in the Library, especially when so many people don't read books nowadays.	[圖書館員 傑坎]\n有人來圖書館真好，\n尤其是現在這麼多人都不看書了。
+say	[Librarian Jekan]\nAh, please do not\ntouch any books in\nthat section. There's\nnothing useful over in\nthat section anyway.	[圖書館員 傑坎]\n啊，請不要碰那一區的書。\n反正那一區也沒什麼有用的東西。
+say	[Librarian Jekan]\nI told you...!\nDon't touch\nthe books here!	[圖書館員 傑坎]\n我就說了……！\n別碰這裡的書！
+say	[Zan.Huadoku]\n^333333*Phew...*^000000\nThis work is really getting to me. Going on a mission with my war buddies sounds a lot better than this.	[贊.華多庫]\n^333333*呼……*^000000\n這工作真讓我受不了。\n跟戰友們一起出任務還比這好多了。
+say	[Zan.Huadoku]\nAt least in those days, I felt like I was actually doing something useful!	[贊.華多庫]\n至少在那時候，我覺得自己真的在做有意義的事！
+say	[Zan.Huadoku]\nHey...\nCan I help you\nwith anything?	[贊.華多庫]\n嘿……\n有什麼我能幫忙的嗎？
+menu	Ask him about the 1st Squad.	問他第1分隊的事。
+menu	Ask him how he's been doing.	問他最近過得如何。
+menu	Ask him about the 1st Squad's last mission.	問他第1分隊最後一次任務的事。
+say	[Zan.Huadoku]\nYeah, I was a member of the 1st Squad in the 3rd Platoon a long time ago. How did you know that?	[贊.華多庫]\n對，很久以前我是第3小隊第1分隊的成員。\n你怎麼知道的？
+say	[Zan.Huadoku]\nI miss the guys back in the squad. I wonder how our leader's been doing recently...	[贊.華多庫]\n我很想念分隊的弟兄們。\n不知道我們隊長最近過得怎麼樣……
+say	^3355FFYou tell Zan about Rebarev Doug, and about how he is now an instructor for Crusader Boot Camp. He seems to be absorbed in his thoughts of the past.^000000	^3355FF你告訴贊雷巴雷夫 道格的事，\n還有他現在是十字軍新兵訓練營的教官。\n他似乎沉浸在對過去的回憶中。^000000
+say	[Zan.Huadoku]\n...\n......	[贊.華多庫]\n……\n…………
+say	[Zan.Huadoku]\nBefore we went out on our last mission, the seven of us were like brothers and sisters. If ^FF0000he^000000 didn't disobey the order, we'd still be together today.	[贊.華多庫]\n在出最後一次任務之前，我們七個人就像兄弟姊妹一樣。\n要是^FF0000他^000000沒有抗命，我們今天應該還在一起。
+say	[Zan.Huadoku]\nWait...\nWhat was his name...?\nThere's no way I could forget something like that...	[贊.華多庫]\n等等……\n他叫什麼名字來著……？\n這種事我不可能忘記的……
+say	[Zan.Huadoku]\nH-how can I not\nremember his name!\nHe's the reason\nmy life is...!	[贊.華多庫]\n我、我怎麼會想不起他的名字！\n他就是害我的人生變成……的原因！
+say	[Zan.Huadoku]\n^333333*Groan...*^000000\nI.... My head...\nMy head hurts...	[贊.華多庫]\n^333333*呻吟……*^000000\n我……我的頭……\n我的頭好痛……
+say	[Zan.Huadoku]\n^3355FFZan looks very confused and his eyes begin to glaze with a dazed look. You try speaking to him again, but he doesn't respond at all.^000000	[贊.華多庫]\n^3355FF贊看起來非常困惑，眼神開始變得呆滯。\n你試著再跟他說話，但他完全沒有反應。^000000
+say	[Zan.Huadoku]\nHow am I been doing?\nWell, I work for the Blacksmith Guild, picking out good weapons\nto supply the Crusaders.	[贊.華多庫]\n我過得怎樣？\n嗯，我在鐵匠公會工作，\n負責挑選好武器供應給十字軍。
+say	[Zan.Huadoku]\nSometimes, I get really\nbored with what I'm doing. I keep trying to convince myself that my job's important to future Crusaders, but...	[贊.華多庫]\n有時候我對自己做的事感到很無聊。\n我一直試著說服自己，我的工作對未來的十字軍很重要，但是……
+say	[Zan.Huadoku]\nYou know what?\nA lot of people have been asking me weird questions about me recently. I feel like I'm getting spied on, but maybe I'm just getting paranoid.	[贊.華多庫]\n你知道嗎？\n最近很多人問我一些關於我的怪問題。\n我覺得自己好像被監視了，不過也許只是我太多疑。
+say	[Zan.Huadoku]\nYeah, on our\nfinal mission...	[贊.華多庫]\n對，我們的最後一次任務……
+say	[Zan.Huadoku]\nFinal...? What the? I know it happened, but for some reason, all I can envision is a complete blank when I try to think about it.	[贊.華多庫]\n最後……？怎麼回事？\n我知道確實發生過，\n但不知道為什麼，一想到那件事，腦袋就一片空白。
+say	[Zan.Huadoku]\nI...\nI guess I need something to remind me? I know it happened, but... I'm so confused.	[贊.華多庫]\n我……\n我大概需要點東西提醒我？\n我知道確實發生過，但是……我好混亂。
+say	^3355FFZan seems to be having a very difficult time recalling that specific memory of his past.^000000	^3355FF贊似乎很難想起過去那段特定的記憶。^000000
+say	[Zan.Huadoku]\nThe last mission...	[贊.華多庫]\n最後一次任務……
+say	[Zan.Huadoku]\nUmm...\nHuh. I don't\nremember anything.\nThat's weird. Maybe\nI need a bit of a clue?	[贊.華多庫]\n嗯……\n咦，我什麼都想不起來。\n真奇怪。也許我需要一點提示？
+say	^3355FFZan.Huadoku seemed to\nhave a hard time remembering what had happened in the past. You begin to share with him what you had read in the library about the 1st Squad...^000000	^3355FF贊.華多庫似乎很難想起過去發生的事。\n你開始把在圖書館讀到的第1分隊紀錄告訴他……^000000
+say	[Zan.Huadoku]\nY-yeah that's right! And then three days after we started the mission, we found some kind of...	[贊.華多庫]\n對、對，沒錯！\n然後任務開始三天後，我們發現了某種……
+say	[Zan.Huadoku]\nWell, I'm not sure what it was. But we found an ^0000FFunknown fragment^000000 that was a sign from God! And then...!	[贊.華多庫]\n嗯，我不確定那是什麼。\n但我們找到了一塊^0000FF不明的碎片^000000，\n那是神的啟示！然後……！
+say	[Zan.Huadoku]\nAnd then...\nOh. Oh God.\nI can't remember...	[贊.華多庫]\n然後……\n喔，天啊。\n我想不起來……
+say	[Zan.Huadoku]\nI can't think about anything further than that. I can't even remember what we found. But I'm sure it was damned important.	[贊.華多庫]\n再之後的事我就完全想不起來了。\n我甚至記不得我們找到了什麼。\n但我確定那東西非常重要。
+say	^3355FFZan stood still in silence, with a pained look on his face.^000000	^3355FF贊沉默地站著，臉上滿是痛苦的神情。^000000
+say	...\n.....	……\n…………
+say	[Zan.Huadoku]\nI can't think about anything further than that. I can't even remember what we found. Three months after that all happened, I've had these head problems...	[贊.華多庫]\n再之後的事我就完全想不起來了。\n我甚至記不得我們找到了什麼。\n那一切發生的三個月後，我的頭就開始出毛病……
+say	^3355FFGrabbing his head,\ntearing his hair and writhing in Agony, Zan kept repeating the same words over and over again...^000000	^3355FF贊抱著頭、扯著頭髮，痛苦地扭動著，\n不停地重複同樣的話……^000000
+say	[Zan.Huadoku]\n3 days later!\nWe f-found some ^0000FFfragment^000000!\nIt was G-God's sign! But why\ncan't I remember?! Why?!	[贊.華多庫]\n3天後！\n我們找、找到了一塊^0000FF碎片^000000！\n那是神、神的啟示！\n可是為什麼我想不起來？！為什麼？！
+say	[Zan.Huadoku]\nHey yo.\nCan I help you?	[贊.華多庫]\n嘿。\n需要幫忙嗎？
+say	[Zan.Huadoku]\nGood day!\nDo you know the\nimportance of supply?	[贊.華多庫]\n你好！\n你知道補給的重要性嗎？
+say	[Zan.Huadoku]\nAny military force or party needs their supplies to be replenished if they are to continue battling for a prolonged period of time.	[贊.華多庫]\n不論是軍隊還是隊伍，\n要長時間持續作戰，都需要補充補給品。
+say	[Zan.Huadoku]\nFor instance, let's say your group go on hunting without a healer. In this case, everyone would consume health restoration items, like potions.	[贊.華多庫]\n舉例來說，假設你們隊伍沒有補師就去狩獵。\n這樣的話，每個人都會消耗藥水之類的回復道具。
+say	[Zan.Huadoku]\nSince you can only carry so many items at once, you'll eventually run out of potions.	[贊.華多庫]\n一次能攜帶的道具有限，\n你們遲早會把藥水用光。
+say	[Zan.Huadoku]\nBut if one of your party members traveled between town and the hunting area, he could supply your party with new healing items.	[贊.華多庫]\n但如果有一名隊員在城鎮和狩獵場之間往返，\n他就能替隊伍補充新的回復道具。
+say	[Zan.Huadoku]\nSupplying your party in this way would let you hunt with less worry. For that duty, the Merchant class would be the best by using their Carts.	[贊.華多庫]\n這樣替隊伍補給，狩獵時就能少操點心。\n這份工作最適合由會用手推車的商人系職業來擔任。
+say	[Zan.Huadoku]\nI suppose that's why I'm working here in the Blacksmith Guild. As weapon quartermaster, I'm obligated to provide supplies for the Crusader forces.	[贊.華多庫]\n我想這就是我在鐵匠公會工作的原因吧。\n身為武器軍需官，我有義務替十字軍部隊提供補給。
+say	[Zan.Huadoku]\nThe Blacksmiths in this guild also help me provide high quality weapons for the Crusades as well.	[贊.華多庫]\n這個公會的鐵匠們也會幫我替十字軍提供高品質的武器。
+say	[Zan.Huadoku]\nIf you happen to run out of health items while hunting, why don't you ask a Merchant for help?	[贊.華多庫]\n如果你狩獵時回復道具用光了，\n何不請商人幫忙呢？
+say	[Zan.Huadoku]\nMost likely, they will have some spare items and would be willing to share with you if you ask nicely enough.	[贊.華多庫]\n他們很可能有多餘的道具，\n只要你夠客氣地開口，他們應該願意分給你。
+say	[Zan.Huadoku]\nI hope to see you later again! May Odin protect you on your journeys.	[贊.華多庫]\n希望以後還能見到你！\n願奧丁在旅途中保佑你。
+say	[Zan.Huadoku]\nOh...\nWell then.\nIn that case.	[贊.華多庫]\n喔……\n這樣啊。\n既然如此。
+say	[Zan.Huadoku]\nLet me tell you about some useful knowledge I learned while working with the Blacksmiths.	[贊.華多庫]\n讓我告訴你一些跟鐵匠共事時學到的實用知識。
+say	[Zan.Huadoku]\nA Blacksmith character's forging skills are affected by the DEX and LUK stats. DEX and LUK also affect the item creation skills for Alchemists.	[贊.華多庫]\n鐵匠的鍛造技能受DEX和LUK影響。\nDEX和LUK也會影響鍊金術師的物品製作技能。
+say	[Zan.Huadoku]\nSince I've been staying here in the Blacksmith guild, I'm trying to better understand Blacksmiths and develop a deeper appreciation of their work.	[贊.華多庫]\n既然我待在鐵匠公會，\n我就努力更了解鐵匠，\n也更懂得欣賞他們的工作。
+say	[Zan.Huadoku]\nAlright then...\nTake it easy.	[贊.華多庫]\n好啦……\n保重。
+say	^3355FFThe Inn Employee\neyes you suspiciously.^000000	^3355FF旅館服務生用懷疑的眼神打量你。^000000
+say	[Inn Employee]\nExcuse me.\nHow can I help you?\nAre you looking for\nsomeone...?	[旅館服務生]\n不好意思，\n有什麼能為您效勞的？\n您在找人嗎……？\n（請用英文輸入名字）
+say	[{*}]\nDo you happen to know a person named {*} ...?	[{*}]\n妳認不認識一個叫{*}的人……？
+say	[Inn Employee]\nI don't think\nI know that person.\nI guess that guy left\nbefore I started working\nhere, maybe?	[旅館服務生]\n我好像不認識這個人。\n大概是在我來這裡工作之前就離開了吧？
+say	^3355FFOnce you said that name, she immediately drew closer to you\nand began speaking in a low, threatening tone.^000000	^3355FF你一說出那個名字，她立刻湊近你，\n用低沉而充滿威脅的語氣開口。^000000
+say	[Scary Inn Employee]\nWho the hell are you?\nIf you try anything funny,\nI'll rip your heart out!\nWhy are you so curious?!\nAre you one of them?!	[可怕的旅館服務生]\n你到底是誰？\n敢耍什麼花樣，我就把你的心挖出來！\n你幹嘛這麼好奇？！\n你是他們的人嗎？！
+menu	Rebarev Doug sent me!	是雷巴雷夫 道格派我來的！
+menu	Wait, is he in hiding?	等等，他在躲人嗎？
+menu	Just... curious.	只是……好奇而已。
+say	[Ms. Scary Inn Employee]\nRebarev Doug...?!\nThat old coot must be afraid\nof the rumors we're spreading around. Is already deperate enough to send his men?!	[可怕的旅館服務生小姐]\n雷巴雷夫 道格……？！\n那個老傢伙一定是怕了我們放出去的傳聞。\n已經急到要派手下來了嗎？！
+say	[Ms. Scary Inn Employee]\nBut...\nI'm not in the mood\nto guide you over to\nCuaque Donon...	[可怕的旅館服務生小姐]\n不過……\n我沒心情帶你去見庫阿奎 多儂……
+say	^3355FFThe Inn Employee\nknocks you out~^000000	^3355FF旅館服務生把你打昏了～^000000
+say	[Ms. Scary Inn Employee]\nHmm...\nIt might not be a bad idea to let someone like you talk to Cuaque Donon. You don't seem like the bad sort...	[可怕的旅館服務生小姐]\n嗯……\n讓你這種人跟庫阿奎 多儂談談，或許也不壞。\n你看起來不像壞人……
+say	[Ms. Scary Inn Employee]\nBut you only get a hint,\nand I'm saying it just once...\n^0000FFAragham never hoarded\nupgrade items.^000000	[可怕的旅館服務生小姐]\n不過我只給你一個提示，\n而且只說一次……\n^0000FF阿拉缸從來不囤積精煉材料。^000000
+say	[Ms. Scary Inn Employee]\nRight.\nIf you're here\nlooking for him,\nyou definitely know\nwhy he's hiding.	[可怕的旅館服務生小姐]\n是嗎。\n你既然是來找他的，\n一定知道他為什麼要躲起來。
+say	[Ms. Scary Inn Employee]\nHow dare you...\nHow dare you play\ndumb with me?!	[可怕的旅館服務生小姐]\n你竟敢……\n你竟敢在我面前裝傻？！
+say	[Ms. Scary Inn Employee]\nWell, maybe not.\nWho knows what kind\nof friends Cuaque made\nwhen he was a Crusader.\nAlright, but listen...	[可怕的旅館服務生小姐]\n嗯，也許不是。\n誰知道庫阿奎當十字軍的時候交了什麼樣的朋友。\n好吧，不過你聽好……
+say	[Ms. Scary Inn Employee]\nI'm only giving\nyou this hint once...\n^0000FFAragham never hoarded\nupgrade items.^000000	[可怕的旅館服務生小姐]\n這個提示我只給你一次……\n^0000FF阿拉缸從來不囤積精煉材料。^000000
+say	[Ms. Scary Inn Employee]\nJust curious?\nHuh. You've got a lot of nerve, don't you? I'm sorry to tell you this but...	[可怕的旅館服務生小姐]\n只是好奇？\n哼，你膽子還真大啊？\n很遺憾告訴你……
+say	[Ms. Scary Inn Employee]\nI'm not in the mood\nto guide you over to\nCuaque Donon...\nHeh heh heh...	[可怕的旅館服務生小姐]\n我沒心情帶你去見庫阿奎 多儂……\n嘿嘿嘿……
+say	[Ms. Scary Inn Employee]\nI can't really tell\nyou exactly where he\nis. The most I can do\nis give you a small hint.\nListen carefully now...\nI'll only say it once.	[可怕的旅館服務生小姐]\n我不能告訴你他確切在哪裡。\n我最多只能給你一點小提示。\n仔細聽好……\n我只說一次。
+say	[Ms. Scary Inn Employee]\n^0000FFAragham never\nhoarded upgrade items.^000000\nNow, don't forget!	[可怕的旅館服務生小姐]\n^0000FF阿拉缸從來不囤積精煉材料。^000000\n好了，別忘了！
+say	[Inn Employee]\nWhat...?\nI don't know\nanyone named that.\nIf that's even a name...	[旅館服務生]\n什麼……？\n我不認識叫這個名字的人。\n如果那真的是名字的話……
+say	[Inn Employee]\nWelcome to the Inn.\nWhen you move to the entrance, you can also enter a PvP zone though a PvP doorman.	[旅館服務生]\n歡迎光臨旅館。\n走到入口那邊，還可以透過PvP引導員進入PvP區。
+say	[Inn Employee]\nUsually, you can visit inns in big towns. If you want to take a rest or compete with others, an Inn is the place to go.	[旅館服務生]\n通常大城鎮都有旅館。\n想休息或想跟別人較量，就來旅館吧。
+say	^3355FFShe welcomed you\nvery professionally,\nas if nothing\nhad happened.^000000	^3355FF她用非常專業的態度招呼你，\n彷彿什麼事都沒發生過。^000000
+say	[Inn Employee]\nOh, and I have a bit of a secret...! I hear the Inn's owner is planning some kind of shady business. It's some sort of major project, but don't let anyone know I told you!	[旅館服務生]\n喔，我跟你說個小秘密……！\n聽說旅館老闆在策劃什麼見不得人的生意。\n好像是個大計畫，可別告訴別人是我說的！
+say	[Cuaque Donon]\nWh-who are you?!\nHow the hell did\nyou get in here?!\nGet away from me!\nGeeeet awwwway!	[庫阿奎 多儂]\n你、你是誰？！\n你到底是怎麼進來的？！\n離我遠一點！\n走～開～啦～！
+say	^3355FFYou try your best to calm him down and to tell him what you've found in the document.^000000	^3355FF你盡力讓他冷靜下來，\n並告訴他你在文件裡發現的事。^000000
+say	^3355FFYou pulled out a {*}\nto cover your face, and wiggled its arms as if it were talking.^000000	^3355FF你拿出一個{*}遮住自己的臉，\n擺動它的手臂，假裝它在說話。^000000
+say	^3355FFYou must find something\nthat can calm Cuaque Donon.^000000	^3355FF你必須找到能讓庫阿奎 多儂冷靜下來的東西。^000000
+say	^3355FFSadly, Chaque Donon seems\nto have regressed to a very childish mentality. Perhaps if you brought something that children like. Something that would offer them comfort...^000000	^3355FF很遺憾，庫阿奎 多儂的心智似乎退化得像小孩一樣。\n也許帶點小孩子喜歡、能讓他們安心的東西來會有用……^000000
+say	^3355FFChaque Donon nodded his head\nand happily sucked his thumb. It saddens you to see a former Crusader reduced to this state.^000000	^3355FF庫阿奎 多儂點點頭，開心地吸著大拇指。\n看到昔日的十字軍淪落成這樣，你不禁感到難過。^000000
+menu	Ask him about the Inn Maid.	問他旅館服務生的事。
+menu	Ask about 1st Squad's Final Mission.	問他第1分隊最後一次任務的事。
+say	[Cuaque Donon]\nS-she's my sister.\nAnd she's also a Rogue.\nWhen I was retired from service....	[庫阿奎 多儂]\n她、她是我姊姊。\n她也是個流氓。\n我退役的時候……
+say	[Cuaque Donon]\n...\n......	[庫阿奎 多儂]\n……\n…………
+say	[Cuaque Donon]\nMy family always expected\ntoo much of me. That's why I used to be a Crusader. I mean, they're paid well and respected.	[庫阿奎 多儂]\n我家人總是對我期望太高。\n所以我以前才會當十字軍。\n我是說，十字軍薪水高，又受人尊敬。
+say	[Cuaque Donon]\nWhen I retired, my sister was so mad. She's the only one I can depend upon, but now that I've messed up my life like this...	[庫阿奎 多儂]\n我退役的時候，姊姊氣壞了。\n她是我唯一能依靠的人，\n可是現在我把人生搞成這樣……
+say	[Cuaque Donon]\nBut even after yelling at me, and saying I was worthless, she got \nme a job at her Inn anyway.	[庫阿奎 多儂]\n但就算她罵我、說我沒用，\n她還是在她的旅館替我找了份工作。
+say	[Cuaque Donon]\nI've been working there,\nliving a quiet life. But now, for some reason, a lot of people want to talk to me about something important.	[庫阿奎 多儂]\n我一直在那裡工作，過著平靜的日子。\n可是現在，不知道為什麼，\n好多人想跟我談某件重要的事。
+say	[Cuaque Donon]\nI don't know what I said or did, but I think when I gave them the right answer, after I could finally remember something, they tried to hurt me.	[庫阿奎 多儂]\n我不知道自己說了什麼或做了什麼，\n但我想，在我終於想起某件事、給了他們正確答案之後，\n他們就想傷害我。
+say	[Cuaque Donon]\nSo now my sister's been hiding\nme here. It's boring and lonely, and the guy downstairs is always yelling at me to leave.	[庫阿奎 多儂]\n所以現在姊姊把我藏在這裡。\n這裡又無聊又寂寞，\n樓下那傢伙還老是吼著要我離開。
+say	[Cuaque Donon]\nEven the Rogue Guild that\nmy sister's a part of comes in sometimes to yell at me. They all want me to tell them something I'm supposed to know!	[庫阿奎 多儂]\n就連姊姊所屬的流氓公會也會不時跑來對我大吼。\n他們都要我說出某件我應該知道的事！
+say	[Cuaque Donon]\nBut I can't remember anything!\nThis place is safe from dangerous people, but I don't know for how long.	[庫阿奎 多儂]\n可是我什麼都想不起來！\n這裡很安全，危險的人進不來，\n但我不知道能安全多久。
+say	[Cuaque Donon]\nEven my sister says I have to tell the Rogue Guild what I should know, or they won't protect us anymore.	[庫阿奎 多儂]\n連姊姊都說，我得把該知道的事告訴流氓公會，\n不然他們就不會再保護我們了。
+say	[Cuaque Donon]\nShe looked really sad when she\nsaid that. I don't want to let her down or make her upset. She's\nall I have left...	[庫阿奎 多儂]\n她說那些話的時候看起來好難過。\n我不想讓她失望，也不想讓她難過。\n她是我僅剩的親人了……
+say	[Cuaque Donon]\nOh, I do remember something!\nMy sister told me not to tell anyone, but I'm gonna tell you...	[庫阿奎 多儂]\n喔，我想起一件事了！\n姊姊叫我不要告訴任何人，\n但我要告訴你……
+say	^3355FFCuaque Donon\nwhispers into your ears.^000000	^3355FF庫阿奎 多儂在你耳邊低語。^000000
+say	[Cuaque Donon]\n^666666She said the Rogue Guild wants something from me. So she's gonna send to me to good people that we can trust and can help me.^000000	[庫阿奎 多儂]\n^666666她說流氓公會想從我這裡得到某樣東西。\n所以她會把我送去值得信任、又能幫我的好人那裡。^000000
+say	[Cuaque Donon]\n^666666Still, this is the safest place for me for a while. But I'm always ready to run away if I have to.^000000	[庫阿奎 多儂]\n^666666不過，這裡暫時是我最安全的地方。\n但必要的時候，我隨時準備逃走。^000000
+say	[Cuaque Donon]\nHow have I been doing?\nLots of people have been coming\nto see me. They all want me to tell them something I don't even know!	[庫阿奎 多儂]\n我過得怎麼樣？\n好多人跑來找我。\n他們都要我說出一件我根本不知道的事！
+say	[Cuaque Donon]\nThe Rogue Guild promised to\nprotect me, but they scare the hell out of me sometimes by coming out of the floor all of a sudden.	[庫阿奎 多儂]\n流氓公會答應要保護我，\n可是他們有時候突然從地板冒出來，把我嚇得半死。
+say	[Cuaque Donon]\nOh, and my sister said she's\ngonna complain to my old boss about something. She said I used to be fine, but now that I've retired, I'm not the same anymore.	[庫阿奎 多儂]\n喔，還有，姊姊說她要去向我以前的上司抱怨某件事。\n她說我以前好好的，可是退役之後，就跟以前不一樣了。
+say	[Cuaque Donon]\nBut my old boss from when I was a Crusader doesn't wanna meet my sister. So she's gonna ask help from other Rogues to spread some rumors...	[庫阿奎 多儂]\n可是我當十字軍時的老上司不想見我姊姊。\n所以她要找其他流氓幫忙散播一些傳聞……
+say	[Cuaque Donon]\nLike anyone who works as a Crusader under my old boss will end up like me. You know... broken.	[庫阿奎 多儂]\n像是在我老上司底下當十字軍的人，\n最後都會變得跟我一樣。\n你知道的……壞掉了。
+say	[Cuaque Donon]\nI don't know...\nI can't even remember.	[庫阿奎 多儂]\n我不知道……\n我連想都想不起來。
+say	[Cuaque Donon]\nWait, that's right!\n^0000FFMegingjard^000000! Right.\nWe found it, and\nwe knew what it was\njust by looking at it!	[庫阿奎 多儂]\n等等，對了！\n^0000FF雷神腰帶^000000！沒錯。\n我們找到了它，\n光看一眼就知道那是什麼！
+menu	^FF0000Megingjard^000000!	^FF0000雷神腰帶^000000！
+menu	^FFFFFFListen to him quietly^000000.	^FFFFFF靜靜聽他說^000000。
+say	[Cuaque Donon]\nWaaaaaaaah~!\nYou're the same\nas all the others!\nGo away from me!	[庫阿奎 多儂]\n哇啊啊啊啊～！\n你跟其他人都一樣！\n走開啦！
+say	[Cuaque Donon]\nI remember after we found it. One of us in the squad had a argument with our old leader. I was keeping night watch and happened to hear it. I think our leader was out of line...	[庫阿奎 多儂]\n我記得找到它之後，分隊裡有人跟我們的老隊長吵了一架。\n那時我在守夜，剛好聽見了。\n我覺得是隊長太過分了……
+say	[Cuaque Donon]\nErgh...\nI can't remember\nmore than that...	[庫阿奎 多儂]\n呃……\n我只記得這些了……
+menu	^FFFFFFMegingjard!^000000.	^FFFFFF雷神腰帶！^000000。
+menu	^FFFFFFListen to him quitely^000000	^FFFFFF靜靜聽他說^000000
+say	[Cuaque Donon]\nI remember after we found Megingjard. One of us in the squad had a argument with our old leader. I was keeping night watch and happened to hear it. I think our leader was out of line...	[庫阿奎 多儂]\n我記得找到雷神腰帶之後，分隊裡有人跟我們的老隊長吵了一架。\n那時我在守夜，剛好聽見了。\n我覺得是隊長太過分了……
+say	[Cuaque Donon]\nI'm getting sleepy\nand my head hurts.\nLet me rest now...	[庫阿奎 多儂]\n我好睏，頭又好痛。\n讓我休息一下……
+say	[Cuaque Donon]\nWh-who are you?!\nHow the hell did\nyou get in here?!	[庫阿奎 多儂]\n你、你是誰？！\n你到底是怎麼進來的？！
+say	[Cuaque Donon]\nWahhhhh...!\nMy head!\nIt's hurting so bad!\nI'm so s-scared!	[庫阿奎 多儂]\n哇啊啊……！\n我的頭！\n好痛好痛！\n我好、好害怕！
+say	[Jack O]\n^333333*Yawn...*^000000\nIt's quiet and boring, as per usual. Let's see if there's any Swordmen I can recruit today.	[傑克 歐]\n^333333*呵欠……*^000000\n跟平常一樣，又安靜又無聊。\n來看看今天能不能招到劍士吧。
+say	[Jack O]\nEh...?	[傑克 歐]\n嗯……？
+menu	Ask him about Rebarev Doug.	問他雷巴雷夫 道格的事。
+menu	Ask him about the last mission of the 1st Squad.	問他第1分隊最後一次任務的事。
+say	[Jack O]\nAh! Yeah, our old leader back in the 1st Squad. Heh. I haven't seen him since we were disbanded.	[傑克 歐]\n啊！對，那是我們第1分隊的老隊長。\n嘿，分隊解散後我就沒再見過他了。
+say	[Jack O]\nMe? Yeah, I'm always busy recruiting future Crusaders.\nWe always welcome Swordmen\nof great ability!	[傑克 歐]\n我？對啊，我一直忙著招募未來的十字軍。\n我們隨時歡迎有實力的劍士！
+say	[Jack O]\nHow does it sound? Why don't you volunteer to become a Crusader?	[傑克 歐]\n怎麼樣？\n要不要自願成為十字軍啊？
+say	[Jack O]\nLast mission?\nEh, I don't really remember it.	[傑克 歐]\n最後一次任務？\n呃，我不太記得了。
+menu	Ask about 1st Squad's final mission.	問他第1分隊最後一次任務的事。
+say	[Jack O]\nAh right. Our old leader.\nNow I remember: He was\na pretty self righteous jerk\nnow that I think about it!	[傑克 歐]\n啊，對。我們的老隊長。\n我想起來了：現在回想起來，\n他真是個自以為是的混蛋！
+say	[Jack O]\nCan you believe he used to say that ^0000FFno one is more religious than him in this world^000000?! That's egoism right there. And maybe insanity.	[傑克 歐]\n你相信嗎？他以前常說\n^0000FF這世上沒有人比他更虔誠^000000？！\n這根本是自大狂。說不定還是瘋了。
+say	[Jack O]\nAnyway, everyone in the squad\ntook pride in their faith. When\nyou're having a rough time in the\nreal world, you depend on religion, you know?	[傑克 歐]\n總之，分隊裡每個人都以自己的信仰為榮。\n在現實世界過得辛苦的時候，就會依靠信仰，你懂吧？
+say	[Jack O]\nAnyways, in the records about\nour squad, it says that one of us was punished for insubordination, rebelling or something. That's\na complete lie.	[傑克 歐]\n總之，我們分隊的紀錄上寫說，\n我們之中有人因為抗命還是叛變之類的被懲處。\n那完全是謊言。
+say	[Jack O]\nDuring our final mission,\nour old leader had a huge argument with one us over something we found. I remember it being some kind of godly artifact, but I can't clearly remember what it was.	[傑克 歐]\n在最後一次任務中，\n我們的老隊長為了找到的某樣東西，跟我們其中一人大吵了一架。\n我記得那是某種神器，但想不清楚到底是什麼。
+say	[Jack O]\nAlthough there was an obvious dispute, I think it was our squad leader who was out of line.\nI... I can't really say...	[傑克 歐]\n雖然很明顯起了爭執，\n但我覺得太過分的是我們的隊長。\n我……我也說不準……
+say	[Jack O]\nI can't for the life of me\nremember how the guy who\nargued with the squad leader\nlooked like. The higher-ups\nmusta did something to me...	[傑克 歐]\n我怎麼樣都想不起來，\n跟隊長吵架的那傢伙長什麼樣子。\n上頭一定對我做了什麼……
+say	[Jack O]\nAnyway, I know for sure that whatever that guy did, it wasn't insubordination. In fact, I think he might've been right!	[傑克 歐]\n總之，我很確定不管那傢伙做了什麼，\n都不是抗命。\n事實上，我覺得他可能才是對的！
+say	[Jack O]\nThat's all I can remember.\nI better take some Green Herbs now. My head throbs like crazy whenever I think about that time.	[傑克 歐]\n我記得的就這些了。\n我最好去吃點綠色藥草。\n只要一想起那段時間，我的頭就痛得要命。
+say	[Jack O]\nMe? Yeah, I'm not doing so bad. Keeping busy recruiting future Crusaders. We welcome all\nSwordmen if they show potential~	[傑克 歐]\n我？對啊，過得還不錯。\n忙著招募未來的十字軍。\n只要有潛力，我們歡迎所有劍士～
+say	[Jack O]\nHuh...?\nWhy would\nyou want to know?	[傑克 歐]\n咦……？\n你問這個做什麼？
+say	^3355FFYou tell him what you've read in the records for the 1st Squad. Afterwards, Jack O looks a little confused.^000000	^3355FF你把在第1分隊紀錄上讀到的內容告訴他。\n聽完之後，傑克 歐看起來有點困惑。^000000
+say	[Jack O]\nHuh...?\nI might not be able to remember\na whole lot from back then, but the part about ^0000FFinsubordination^000000 can't be right. I'm sure of that.	[傑克 歐]\n咦……？\n那時候的事我或許記不太清楚，\n但^0000FF抗命^000000那部分不可能是真的。\n這點我很確定。
+say	[Jack O]\nOur old leader was\nso arrogant to the point\nof being a little off his rocker.	[傑克 歐]\n我們的老隊長傲慢到\n有點腦袋不正常的地步。
+say	[Jack O]\nI mean, normal people\ndon't say things like '^0000FFI am the most religious man in the universe! Kneel before me!^000000' Yeah. Not a normal thing to say.	[傑克 歐]\n我是說，正常人不會說出\n「^0000FF我是全宇宙最虔誠的人！給我跪下！^000000」\n這種話吧。對，正常人不會這麼說。
+say	[Jack O]\nAnyway, if the squad\nleader punished anyone for insubordination, I'm sure that it was unwarranted. I don't remember too much, but I'm sure of that.	[傑克 歐]\n總之，如果隊長以抗命為由懲處了誰，\n我確定那是沒有根據的。\n我記得的不多，但這點我很確定。
+say	[Jack O]\nExcuse me, I need to take some Green Herbs. Taking these seems\nto be the only thing that works for my headache.	[傑克 歐]\n不好意思，我得吃點綠色藥草。\n好像只有這東西能治我的頭痛。
+say	^3355FFJack O busily chewed\non some Green Herbs.\nIt seemed to greatly relieve him from the pain of his headaches.^000000	^3355FF傑克 歐忙著嚼綠色藥草。\n這似乎大大減輕了他的頭痛。^000000
+say	[Jack O]\nHey kid!\nEver think about\nbein' a Crusader?	[傑克 歐]\n嘿，小鬼！\n有沒有想過當十字軍啊？
+say	[Jack O]\nBasically, you'd be volunteering to be part of our military, as well as train for the Holy War.	[傑克 歐]\n基本上，你就是自願加入我們的軍隊，\n同時為聖戰進行訓練。
+say	[Jack O]\nIf you have some faith and know how to wield a sword, you'll be more than welcome here.	[傑克 歐]\n只要你有信仰，又懂得怎麼揮劍，\n我們這裡非常歡迎你。
+say	[Jack O]\nJust think about my suggestion\nand come back if you're interested. Alright then, see you later~	[傑克 歐]\n考慮一下我的建議，\n有興趣的話再回來找我。\n好啦，下次見～
+say	[Jack O]\nHuh...?\nAre you interested in knowing more about Crusaders? Hahaha, I guess that must be the case.	[傑克 歐]\n咦……？\n你想多了解十字軍嗎？\n哈哈哈，我猜一定是這樣。
+say	[Jack O]\nBy the way, bring a doll to\nthe kid in front of me. If you're lucky, she'll give you something neat in return. What it is, I don't know. I've got no dolls.	[傑克 歐]\n對了，拿個娃娃給我前面那個小孩吧。\n運氣好的話，她會回送你不錯的東西。\n是什麼我就不知道了。我又沒有娃娃。
+say	[Jack O]\nIn accordance with the Crusader code, I'm not supposed to lie. So yeah, you can trust me!	[傑克 歐]\n依照十字軍的守則，我不能說謊。\n所以啦，你可以相信我！
+say	- You are carrying too many items!	－ 你身上的物品太多了！
+say	[Emma Searth]\n^333333*Sigh...*^000000 I haven't gotten any response from them. I don't know\nif I can wait much longer to join the Kafra Corporation.	[艾瑪 瑟斯]\n^333333*唉……*^000000\n他們還是沒有回音。\n我不知道自己還能不能再等下去，\n我好想進卡普拉公司。
+say	[Emma Searth]\nOh, an adventurer! I actually used to work in the same field that you do. More specifically, I used to be a Crusader.	[艾瑪 瑟斯]\n喔，是冒險者！\n其實我以前跟你做的是同一行。\n更確切地說，我以前是十字軍。
+say	[Emma Searth]\nMy name is Emma Searth. Right now, I'm following my dream and applying to be a Kafra Lady. So my days of wielding a sword are over.	[艾瑪 瑟斯]\n我叫艾瑪 瑟斯。\n現在我正在追逐我的夢想，應徵卡普拉職員。\n所以我揮劍的日子已經結束了。
+say	[Emma Searth]\nSadly, I haven't succeeded yet because I was diagnosed with\nsome weird ^0000FFamnesia^000000.	[艾瑪 瑟斯]\n可惜我還沒成功，\n因為我被診斷出有某種奇怪的^0000FF失憶症^000000。
+say	[Emma Searth]\nOf course, I understand that\nKafra Corporation is a large, professional company, but\nif I can work for them even if it's just part-time...	[艾瑪 瑟斯]\n當然，我明白卡普拉公司是間專業的大公司，\n但只要能在那裡工作，就算只是打工也好……
+say	[Emma Searth]\nIs it that big of a problem?\nI suppose they're worried\nthat I'd forget important customer information once I'm hired.	[艾瑪 瑟斯]\n這真的是那麼大的問題嗎？\n我想他們是擔心我錄取之後，\n會忘記重要的客戶資料吧。
+say	[Emma Searth]\nIt's strange. When I was\na Crusader, I remembered\neverything lucidly, and I never had any problems recalling the past.	[艾瑪 瑟斯]\n真奇怪。\n我當十字軍的時候，什麼都記得清清楚楚，\n回想過去從來沒有問題。
+say	[Emma Searth]\nBut now I get these migraines whenever I try to focus on my memories from those times\nwhen I used to fight in the Prontera Military.	[艾瑪 瑟斯]\n可是現在，只要我試著回想在普隆德拉軍隊作戰的那段日子，\n就會偏頭痛。
+say	[Emma Searth]\n^333333*Sigh...*^000000	[艾瑪 瑟斯]\n^333333*唉……*^000000
+menu	About her past.	關於她的過去。
+menu	Why be a Kafra Lady?	為什麼想當卡普拉職員？
+menu	About memories she can remember.	關於她還記得的事。
+say	^3355FFThe scent of your\nMemory Bookmark\nseems to bring clarity\nto her thoughts.^000000	^3355FF回憶書籤的香氣\n似乎讓她的思緒清晰了起來。^000000
+say	[Emma Searth]\nI was born in a wealthy family where I was raised to learn etiquette, fencing, Peco riding, and music lessons since I was\nborn. I suppose you can say I'm pretty well educated.	[艾瑪 瑟斯]\n我出生在富裕的家庭，\n從小就學習禮儀、劍術、騎大嘴鳥和音樂。\n可以說我受過相當好的教育吧。
+say	[Emma Searth]\nHowever, my parents weren't\npleased when they learned that I wanted to become a Kafra Lady.	[艾瑪 瑟斯]\n不過，我爸媽知道我想當卡普拉職員的時候，\n很不高興。
+say	[Emma Searth]\nMy parents insisted that\nI become a Sage or a Scholar.\nIn the end, I ended up running\naway from them by joining the Crusaders.	[艾瑪 瑟斯]\n我爸媽堅持要我當賢者或學者。\n最後，我加入了十字軍，算是逃離了他們。
+say	[Emma Searth]\nLuckily, the Crusaders were advertising their recruitment at the time, so I took that chance. Plus, having military experience might even help me join Kafra!	[艾瑪 瑟斯]\n幸好那時十字軍剛好在招募，我就抓住了這個機會。\n而且，有從軍經驗說不定還有助於進卡普拉公司呢！
+say	[Emma Searth]\nSince I did so well in Boot Camp,\nI got the chance to join an elite squad. My squad was often assigned difficult missions, and we never failed to complete those.	[艾瑪 瑟斯]\n因為我在新兵訓練營表現很好，\n就有機會加入精銳分隊。\n我們分隊常被派去執行困難的任務，而且從來沒有失敗過。
+say	[Emma Searth]\nEventually, my reputation as a female Crusader, and being in a respectable military position, was enough to satisfy my family.	[艾瑪 瑟斯]\n後來，身為女性十字軍的名聲，\n加上受人尊敬的軍職，總算讓我家人滿意了。
+say	[Emma Searth]\nBut after that day,\neverything went wrong.\nI only remember that it\nwas very sad and depressing.\nSomehow, I feel like we were\neven betrayed...	[艾瑪 瑟斯]\n可是那天之後，一切都變了調。\n我只記得那段日子非常悲傷、令人消沉。\n不知怎麼的，我總覺得我們甚至被背叛了……
+say	[Emma Searth]\nI think I can\ntry to remember\nmy comrades...	[艾瑪 瑟斯]\n我想我可以試著想想我的戰友們……
+say	[Emma Searth]\nAh, let's not talk about it. It's too depressing. Maybe if you had some sort of ^0000FFmemory^000000 aid, I might be able to recall my forgotten past. Anything, like a reminder, a scheduler, a bookmark, a string...	[艾瑪 瑟斯]\n啊，我們別聊這個了。太令人難過了。\n如果你有什麼幫助^0000FF記憶^000000的東西，\n也許我能想起遺忘的過去。\n什麼都好，像是備忘錄、行事曆、書籤、繩子……
+say	[Emma Searth]\nOne day, I happened to see Ms. Leilah at work here in Al De Baran. She was shining with confidence and commanded respect, even from her customers!	[艾瑪 瑟斯]\n有一天，我剛好看到萊拉小姐在艾爾帕蘭這裡工作。\n她散發著自信的光芒，連客人都對她肅然起敬！
+say	[Emma Searth]\nShe carried herself like a professional, no matter what the situation. Even though I knew she was tired from working in the summer heat, she made everything look effortless!	[艾瑪 瑟斯]\n不管遇到什麼狀況，她都表現得非常專業。\n雖然我知道她在夏天的酷熱中工作一定很累，\n她卻讓一切看起來毫不費力！
+say	[Emma Searth]\nWhen the male customers try to flirt with her, she never loses her poise. She just adjusts her glasses and does what she needs to do.	[艾瑪 瑟斯]\n男客人想跟她搭訕的時候，她也從不失態。\n她只是推推眼鏡，做她該做的事。
+say	[Emma Searth]\nTo me, she's like a lone, guardian angel. At that moment, it seemed the world existed just to be mocked by Ms. Leila.	[艾瑪 瑟斯]\n對我來說，她就像一位孤高的守護天使。\n那一刻，彷彿整個世界的存在，\n就只是為了讓萊拉小姐嘲弄而已。
+say	[Emma Searth]\nI've also heard that Kafra Ladies are always traveling around the world, which is something I've always dreamed of doing.	[艾瑪 瑟斯]\n我還聽說卡普拉職員總是在世界各地旅行，\n那正是我一直夢想做的事。
+say	[Emma Searth]\nMs. Leilah is my idol,\nand she's the reason why\nI want to become a Kafra Lady.	[艾瑪 瑟斯]\n萊拉小姐是我的偶像，\n也是我想當卡普拉職員的原因。
+say	^3355FFEmma Searth clutches her head and winces as she suffers from another migraine.^000000	^3355FF艾瑪 瑟斯抱著頭，皺起眉頭，\n又被偏頭痛折磨了。^000000
+say	^3355FFRemembering that a Green Herb was able to relieve Jack O, you gave a Green Herb to Emma. She takes it, and looks a little more relaxed.^000000	^3355FF你想起綠色藥草曾讓傑克 歐舒緩下來，\n就給了艾瑪一個綠色藥草。\n她收下後，看起來放鬆了一些。^000000
+say	[Emma Searth]\nI'm not even sure\nhow much I can remember\nand how much I've actually\nforgotten.	[艾瑪 瑟斯]\n我甚至不確定\n自己還記得多少、\n又到底忘了多少。
+say	[Emma Searth]\nLet me...\nTry to remember every one in our squad. Let's see, there was Jack O, The Nineball. Z-Zan. Zan.H-Huadoku. C-Cuaque Donon. Myself. Um, E... Eni... Egni... Um...	[艾瑪 瑟斯]\n讓我……\n試著想起分隊裡的每個人。\n我想想，有傑克 歐、九號球。\n贊、贊.華、華多庫。庫、庫阿奎 多儂。我自己。\n嗯，伊……伊格……伊格尼……嗯……
+say	[Emma Searth]\nEgni...\nEgnigem?^000000\nWho was that?\nOh no. I'm sure he might\nhave, no, was there someone\nnamed that with us?	[艾瑪 瑟斯]\n伊格尼……\n伊格尼建？^000000\n那是誰？\n糟了。我確定他可能……\n不，我們之中有叫這個名字的人嗎？
+say	[Emma Searth]\n^0000FFJack O, The Nineball, Zan.Huadoku, Cuaque Donon, Egnigem.^000000 Oh, I really miss those guys...	[艾瑪 瑟斯]\n^0000FF傑克 歐、九號球、贊.華多庫、庫阿奎 多儂、伊格尼建。^000000\n喔，我真的好想念他們……
+say	[Emma Searth]\nEgnigem...\nThat name makes\nme so sad. I'm not\nquite sure why, but...	[艾瑪 瑟斯]\n伊格尼建……\n這個名字讓我好難過。\n我也說不上為什麼，但是……
+say	^3355FFEmma turns away before you can see her cry. Still, her shoulders heave with each sob as you imagine the hardship she's had to endure.^000000	^3355FF艾瑪在你看見她的眼淚前轉過身去。\n但她的肩膀隨著每一聲啜泣起伏，\n你不禁想像她曾承受過多少苦難。^000000
+say	[Emma Searth]\nI wish I knew what that name really means. I'm sure it's linked to an important memory from my past.	[艾瑪 瑟斯]\n真希望我知道這個名字代表什麼。\n我確定它跟我過去某段重要的記憶有關。
+say	[Emma Searth]\nI really appreciate you coming here to talk to me about the old days. I, I want you to have this.	[艾瑪 瑟斯]\n真的很謝謝你來這裡陪我聊過去的事。\n我、我想把這個送給你。
+say	[Emma Searth]\nI hear the Kafra Ladies always travel around the world, something I've always dreamed of doing! Hopefully, one of these days, I'll be able to work for the Kafra Corporation too.	[艾瑪 瑟斯]\n聽說卡普拉職員總是在世界各地旅行，\n那正是我一直夢想做的事！\n希望總有一天，我也能在卡普拉公司工作。
+say	[Emma Searth]\n^333333*Sigh...*^000000\nStill, it's discouraging. I haven't heard anything from them...	[艾瑪 瑟斯]\n^333333*唉……*^000000\n不過還是很令人灰心。\n他們一直沒消息……
+say	[Royal Myst]\nWha...?\nYou wanna talk?	[羅亞爾 米斯特]\n啥……？\n你想聊天？
+say	[Royal Myst]\nWhat am I, your personal psychiatrist?! Lemme alone,\nI'm busy here! Awright, now\nwhich one do I bet on...?	[羅亞爾 米斯特]\n我是你的私人心理醫生嗎？！\n別煩我，我正忙著呢！\n好啦，該押哪一個呢……？
+menu	Speak of Rebarev Doug.	提起雷巴雷夫 道格。
+menu	Speak of the 1st Squad.	提起第1分隊。
+menu	Talk about gambling.	聊賭博。
+menu	Discuss hobbies.	聊興趣。
+say	[Royal Myst]\nWha--? Him again?! Tell him I'm fine! Dandy, even! Why's he gotta send all these people just to ask\na silly question?	[羅亞爾 米斯特]\n啥——？又是他？！\n告訴他我很好！好得很！\n他幹嘛老是派一堆人來，\n就為了問個蠢問題？
+say	[Royal Myst]\n1st Squad? Yeah, I used to be in that. All of us in the squad used to be real good buddies too.	[羅亞爾 米斯特]\n第1分隊？對，我以前待過。\n分隊裡的人以前都是我的好哥兒們。
+say	[Royal Myst]\nZan.Huadoku, Cuaque Donon,\nJack O, Emma Searth and The Nineball. Yeah... I wonder what they're all up to?	[羅亞爾 米斯特]\n贊.華多庫、庫阿奎 多儂、傑克 歐、艾瑪 瑟斯，還有九號球。\n是啊……不知道他們現在都在幹嘛？
+say	[Royal Myst]\nGambling? I love it, you\nknow? Eh, I don't win all the time, but I love it the most when I leave with more Zeny than I came in with! Hahaha!	[羅亞爾 米斯特]\n賭博？我超愛的，你懂嗎？\n呃，我不是每次都贏啦，\n但我最愛離場時Zeny比來的時候還多！哈哈哈！
+say	[Royal Myst]\nHobbies?\nWhat, you comin'\non to me?	[羅亞爾 米斯特]\n興趣？\n怎樣，你在跟我搭訕喔？
+say	[Royal Myst]\nA man's hobby is drinking, or didn't you know that? I happen to be real good at it too! Mwahahaha!	[羅亞爾 米斯特]\n男人的興趣就是喝酒，你不知道嗎？\n剛好我也很會喝！哇哈哈哈！
+say	[Royal Myst]\nHmm?\nWhat's up?	[羅亞爾 米斯特]\n嗯？\n幹嘛？
+menu	Speak of the 3rd squad.	提起第3分隊。
+say	[Royal Myst]\nHuh? What's that old geezer want this time? Tell 'em I'm fine, dandy even! Why the hell does he keep sending people...	[羅亞爾 米斯特]\n啥？那老頭這次又想幹嘛？\n告訴他我很好，好得很！\n他到底為什麼一直派人來……
+say	[Royal Myst]\nWhat the hell!? Stop talking about him! I never wanna see his face again! Tell him to leave me the hell alone!	[羅亞爾 米斯特]\n搞什麼鬼！？別再提他了！\n我這輩子都不想再看到他那張臉！\n叫他離我遠一點！
+say	[Royal Myst]\nDamn geezer...\nHow much is he being paid for studying what we all found?! Eh, somehow, I don't care as long as\nhe pays me...	[羅亞爾 米斯特]\n該死的老頭……\n研究我們找到的東西，他到底領多少錢啊？！\n呃，反正只要他付錢給我，我也無所謂……
+say	[Royal Myst]\nYeah...\nI just don't\ncare anymore.	[羅亞爾 米斯特]\n是啊……\n我已經什麼都不在乎了。
+say	[Royal Myst]\n1st Squad?\nDon't know, don't care~\nDo I look like a stupid Crusader?	[羅亞爾 米斯特]\n第1分隊？\n不知道，也不在乎～\n我看起來像個蠢十字軍嗎？
+say	[Royal Myst]\nGambling? ! Oh man...\nI love gambling, you know!\nHeh, but I haven't been lucky enough to win yet. Hahaha~!	[羅亞爾 米斯特]\n賭博？！喔，老兄……\n我超愛賭博的，你懂吧！\n嘿，不過我手氣一直不好，還沒贏過。哈哈哈～！
+say	[Royal Myst]\nGambling...!\nHeh heh! Some risks you take,\nand others you really shouldn't.\nI can't help but feel sorry for that guy, E--	[羅亞爾 米斯特]\n賭博……！\n嘿嘿！有些險可以冒，\n有些險真的不該冒。\n我忍不住替那傢伙感到可惜，伊——
+say	[Royal Myst]\nErgh...?\nDamn, I can never remember his name. You'd think I wouldn't forget the guy whose rap I'm taking but... Eh, I'll remember once I sober up.	[羅亞爾 米斯特]\n呃……？\n可惡，我老是想不起他的名字。\n照理說我替他背黑鍋，不該忘了他才對……\n呃，等我酒醒就會想起來了。
+say	[Royal Myst]\nHey, what do you think happens to Crusaders when they're framed and killed, huh? Where exactly do they go? Niflheim, Vahalla...?	[羅亞爾 米斯特]\n喂，你覺得被陷害殺死的十字軍會怎麼樣啊？\n他們到底會去哪裡？\n尼芙菲姆、英靈殿……？
+say	Hobbies?\nWhat, you comin'\non to me?	興趣？\n怎樣，你在跟我搭訕喔？
+say	[Royal Myst]\nSpeaking of which,\nI haven't had a drink\nfor a looong time. Almost\na couple hours now.	[羅亞爾 米斯特]\n說到這個，\n我已經好～久沒喝酒了。\n都快兩個小時了。
+say	[Royal Myst]\nOooh, looks like you've got a tasty beverage I can enjoy. Bwahahaha! Gimmie~!	[羅亞爾 米斯特]\n喔喔，看來你身上有好喝的東西讓我享受。\n哇哈哈哈！給我～！
+say	^3355FFBefore you can even think,\nRoyal Myst dips his hand into your inventory and helps himself to an Alcohol.^000000	^3355FF你還來不及反應，\n羅亞爾 米斯特就把手伸進你的背包，\n自己拿走了一個酒精。^000000
+say	[Royal Myst]\nWhy mention it? You gonna bring me something I'll like? Cuz I'm more than willing to take it! Bwahahaha!	[羅亞爾 米斯特]\n幹嘛提這個？你要帶我喜歡的東西來嗎？\n那我可是非常樂意收下！哇哈哈哈！
+say	[Royal Myst]\n^333333*Hiccup*^000000 Oh yeah, this is the stuff. Not like that imitation junk they've been serving at the Bars nowadays...	[羅亞爾 米斯特]\n^333333*嗝*^000000\n喔耶，就是這個味。\n可不像現在酒館賣的那些冒牌貨……
+say	[Royal Myst]\nHey! There anything you wanna\nknow about me? You did me a favor, so I'll tell you anything! Eeeeeverythiiing~~!!	[羅亞爾 米斯特]\n嘿！有什麼想知道關於我的事嗎？\n你幫了我一個忙，所以我什麼都告訴你！\n所～有～事～～！！
+say	[Royal Myst]\nEh heh heh~\nI just know\nI'm gonna win\nthis time!	[羅亞爾 米斯特]\n嘿嘿嘿～\n我就知道，\n這次我一定會贏！
+say	[The Nineball]\nWelcome to Jawaii,\nthe paradise resort!	[九號球]\n歡迎來到度假天堂\n蜜月島爪哇！
+say	[The Nineball]\nI'm the 'The Nineball', the security officer of Jawaii! If you encounter any trouble, or find any Singles, please don't hesitate to report to me as soon as you can~	[九號球]\n我是「九號球」，蜜月島爪哇的警備官！\n如果遇到任何麻煩，或發現任何單身的人，\n請不要猶豫，盡快向我報告～
+say	[The Nineball]\nI've been told that there have\nbeen many unruly drunkards here\nlately, but it is in our best interest to make your experience here as enjoyable as possible.	[九號球]\n聽說最近這裡有很多鬧事的醉漢，\n不過我們會盡全力讓您在這裡玩得愉快。
+say	[The Nineball]\nI'm the 'The Nineball, the security officer of Jawaii! If you encounter any trouble, or find any Singles, please don't hesitate to report to me as soon as you can~	[九號球]\n我是「九號球」，蜜月島爪哇的警備官！\n如果遇到任何麻煩，或發現任何單身的人，\n請不要猶豫，盡快向我報告～
+say	[The Nineball]\nI've been told that there have\nbeen many unruly drunkards here lately, but it is in our best interest to make your experience here as enjoyable as possible.	[九號球]\n聽說最近這裡有很多鬧事的醉漢，\n不過我們會盡全力讓您在這裡玩得愉快。
+say	^3355FFHe acted very bright and friendly, but for a fleeting moment, you were able to glimpse a hint of sadness in his eyes.^000000	^3355FF他表現得非常開朗友善，\n但有那麼一瞬間，你在他眼中瞥見了一絲哀傷。^000000
+say	^3355FFIt doesn't seem that\nyou'll be able to get him\nto talk about what exactly\nhappened in the 1st Squad...^000000	^3355FF看來沒辦法讓他說出\n第1分隊到底發生了什麼事……^000000
+say	[Egnigem]\nWhy have you returned to\nthis lonely place of darkness?	[伊格尼建]\n你為什麼又回到這個孤寂的黑暗之地？
+say	[Egnigem]\nPlease go back to the world\nof the living. To be here is to suffer, such is the nature of Niflheim.	[伊格尼建]\n請回到活人的世界吧。\n待在這裡就是受苦，這就是尼芙菲姆的本質。
+say	[Egnigem]\nGreetings...\n{*}.\nI've been watching you in the\nworld of the living. I see you've been busy looking for the truth about the 1st Squad, haven't you?	[伊格尼建]\n你好……\n{*}。\n我一直在活人的世界裡看著你。\n你一直在忙著追查第1分隊的真相，對吧？
+say	[Egnigem]\nI can provide you with the answers. After all, I'm the only member of the 1st Squad to retain all of my memories...	[伊格尼建]\n我可以給你答案。\n畢竟，第1分隊裡只有我保有全部的記憶……
+say	[Egnigem]\nHeh heh...\nLet me tell you everything\nabout the 1st Squad that's\nbeen forgotten...	[伊格尼建]\n嘿嘿……\n讓我把第1分隊被遺忘的一切都告訴你吧……
+menu	The Mission	任務
+menu	Fate of the 1st Squad	第1分隊的命運
+menu	Why are you in Niflheim?	你為什麼在尼芙菲姆？
+menu	Thanks, I've heard enough.	謝謝，我聽夠了。
+say	[Egnigem]\nFirst of all, the official record of our mission is misleading.\nIt contains some truth, based\non verbal evidence, but the most important details have been left out or changed.	[伊格尼建]\n首先，我們任務的官方紀錄是誤導人的。\n裡面根據口供，有部分是真的，\n但最重要的細節不是被刪掉就是被竄改了。
+say	[Egnigem]\nNow, we were secretly assigned\nto find ^0000FFgodly artifacts^000000 by royal decree. In only three days, we succeeded and found Megingjard!	[伊格尼建]\n當時，我們奉王命秘密尋找^0000FF神器^000000。\n只花了三天，我們就成功找到了雷神腰帶！
+say	[Egnigem]\nNow, the records say the mission was unsatisfactory, correct? That would be because of me.	[伊格尼建]\n紀錄上說任務結果不盡理想，對吧？\n那是因為我。
+say	[Egnigem]\nAre you aware that Megingjard\nwas a belt worn by gods? It was actually one of the keys to Thor's great strength. Another name for it is the 'Girdle of Might.'	[伊格尼建]\n你知道雷神腰帶是神所繫的腰帶嗎？\n它其實是索爾強大力量的關鍵之一。\n它的另一個名字是「力量腰帶」。
+say	[Egnigem]\nNow, if a human were to wear\nthat, there's a possibility that Megingjard would give him strength comparable to a god. Naturally, you'd be afraid of such a thing falling into the wrong hands.	[伊格尼建]\n如果人類繫上它，\n雷神腰帶有可能賜予他足以媲美神的力量。\n自然地，你會擔心這種東西落入壞人手中。
+say	[Egnigem]\nIn Rebarev Doug's mind, he\nwas the only person worthy of the belt since he considered himself the most religious person alive, and thus, closest to the gods.	[伊格尼建]\n在雷巴雷夫 道格心裡，\n他自認是世上最虔誠、因此最接近神的人，\n所以只有他配得上這條腰帶。
+say	[Egnigem]\nHe made it clear to us that only he would wear Megingjard. Although he was our leader, some of us felt uneasy about him wearing the belt and not giving it to his superiors, our mission objective.	[伊格尼建]\n他明白告訴我們，雷神腰帶只能由他來繫。\n雖然他是我們的隊長，\n但有些人對他自己繫上腰帶、\n而不交給上級完成任務目標，感到很不安。
+say	[Egnigem]\nNaturally, I opposed him. He was clearly unbalanced, and it would be dangerous to give him control of such power. It led to something of a fist fight between us.	[伊格尼建]\n我當然反對他。\n他顯然精神不穩定，讓他掌控那樣的力量太危險了。\n結果我們之間幾乎打了起來。
+say	[Egnigem]\nThe rest of the squad couldn't\nagree on whether or not we should simply obey our leader and let him have the belt. Some just wanted to complete the mission, while others were afraid of what might happen.	[伊格尼建]\n分隊其他人對於該不該乖乖服從隊長、\n讓他拿走腰帶，意見不一。\n有些人只想完成任務，有些人則害怕會發生什麼事。
+say	[Egnigem]\nBut Rebarev didn't wait for us to decide. He destroyed Megingjard into pieces, intending to keep most of it and somehow reconstruct it later, and only bring one piece to the Prontera Military.	[伊格尼建]\n但雷巴雷夫沒等我們做出決定。\n他把雷神腰帶毀成碎片，\n打算自己留下大部分，日後設法重新組合，\n只拿一塊交給普隆德拉軍方。
+say	[Egnigem]\nHe knew that he couldn't get\naway with keeping all of Megingjard to himself, as the entire squad could easily discredit him.	[伊格尼建]\n他知道自己不可能獨吞整條雷神腰帶，\n因為整個分隊都能輕易揭穿他。
+say	[Egnigem]\nBut Rebarev knew\nthat he could deceive his\nsuperiors by giving them just a fragment of the artifact, and say that the rest of it was destroyed.	[伊格尼建]\n但雷巴雷夫知道，\n只要把神器的一塊碎片交給上級，\n再說其餘部分都毀了，就能騙過他們。
+say	[Egnigem]\nI discovered his intention when\nI found him taking Megingjard apart. Before I could stop him,\nI was killed. That bastard had\na trap ready for me...	[伊格尼建]\n我發現他在拆解雷神腰帶時，才察覺他的意圖。\n還來不及阻止他，我就被殺了。\n那混蛋早就替我設好了陷阱……
+say	[Egnigem]\nAfter the mission, Rebarev Doug only gave a piece of the belt back to the higher-ups, and gave them\na different account than what had actually happened...	[伊格尼建]\n任務結束後，雷巴雷夫 道格只把腰帶的一塊碎片交給上頭，\n還向他們報告了與事實完全不同的經過……
+say	[Egnigem]\nOnce the mission was completed, Rebarev Doug reported back to the Prontera Military with the intent of keeping most of Megingjard for himself.	[伊格尼建]\n任務完成後，雷巴雷夫 道格回報普隆德拉軍方，\n打算把雷神腰帶的大部分據為己有。
+say	[Egnigem]\nFor some reason, he has a very strong influence in the military hierarchy. Now, by this time, I'm sure the squad pretty much figured out that he killed me.	[伊格尼建]\n不知為何，他在軍方高層有非常大的影響力。\n到了那時，我相信分隊的人大概都已經猜到是他殺了我。
+say	[Egnigem]\nBut Rebarev Doug expected this, and explained to his superiors that the squad was tempted by Megingjard's power and that I led some of us in a mutiny against him.	[伊格尼建]\n但雷巴雷夫 道格早料到了，\n他向上級解釋說，分隊成員受到雷神腰帶力量的誘惑，\n是我帶頭煽動一些人對他叛變。
+say	[Egnigem]\nHe told his superiors that Megingjard was damaged as we\nfought amongst each other, and that the fragment he gave them was all that remained.	[伊格尼建]\n他告訴上級，雷神腰帶在我們內鬨時損壞了，\n交給他們的那塊碎片就是僅存的部分。
+say	[Egnigem]\nBecause of the confidential nature of our mission, the 1st Squad was disbanded and we weren't given the story Rebarev fed the beaureaucrats until it was too late.	[伊格尼建]\n由於我們的任務屬於機密，第1分隊被解散，\n等我們知道雷巴雷夫跟官僚們編了什麼說詞，已經太遲了。
+say	[Egnigem]\nThe squad was punished and\nsent for disciplinary retraining for three months. During this time, specific memories were unnaturally erased from the squad members.	[伊格尼建]\n分隊受到懲處，被送去接受三個月的懲戒再訓練。\n在這段期間，分隊成員的特定記憶被不自然地抹除了。
+say	[Egnigem]\nIn the end, everyone was transferred to other squads and positions. My name had to be removed from all the records since hearing or reading my name might undo the brain washing.	[伊格尼建]\n最後，所有人都被調往其他分隊和職位。\n我的名字必須從所有紀錄中刪除，\n因為聽到或讀到我的名字，可能會讓洗腦失效。
+say	[Egnigem]\nHowever, they still needed an official scapegoat, so they used Royal Myst's name in the records. That's probably why he's been going through hard times right now.	[伊格尼建]\n不過，他們還是需要一個官方的代罪羔羊，\n所以在紀錄上用了羅亞爾 米斯特的名字。\n這大概就是他現在日子這麼難過的原因。
+say	[Egnigem]\nAnd now Rebarev Doug has been studying godly artifacts based on the pieces of Megingjard that we found on that mission using kingdom research funds. Someday, he might be able to reconstruct the belt.	[伊格尼建]\n現在雷巴雷夫 道格正用王國的研究經費，\n根據我們那次任務找到的雷神腰帶碎片研究神器。\n總有一天，他可能會把腰帶重新組合起來。
+say	[Egnigem]\nThere are also\na few questions that\nI've never been able\nto answer.	[伊格尼建]\n還有一些問題，\n是我一直無法解答的。
+say	[Egnigem]\nI've never known why the King Tristram III ordered the research of godly artifacts. It also bothers me that Rebarev Doug is in charge of Megingjard's research. There must be some reason.	[伊格尼建]\n我一直不知道特力斯坦三世國王為什麼下令研究神器。\n雷巴雷夫 道格負責雷神腰帶的研究也讓我很在意。\n這一定有什麼原因。
+say	[Egnigem]\nIn any case, for the sake of Midgard, it will be your responsibility to find the answers.	[伊格尼建]\n無論如何，為了米德加德，\n找出答案就是你的責任了。
+say	[Egnigem]\nThere's not much a dead man\ncan do. But what's worse is that no one remembers me any more. I died alone and I'm still lonely in this place for the dead.	[伊格尼建]\n死人能做的事不多。\n但更糟的是，已經沒有人記得我了。\n我孤獨地死去，在這死者之地也依然孤獨。
+say	[Egnigem]\nThe worst part of the squad\nhaving their memories erased is\nthat Emma Searth has absolutely\nno recollection of me.	[伊格尼建]\n分隊成員的記憶被抹除，\n最讓我難受的是，艾瑪 瑟斯完全不記得我了。
+say	[Egnigem]\nDo you mind listening\nto me for a while? You're\nthe only person with whom\nI can talk about this...	[伊格尼建]\n你介意聽我說一會兒嗎？\n你是唯一能讓我說這件事的人……
+say	[Egnigem]\nFrom here, I've seen that Emma\nis chasing her dream again, and\nI'm happy for her. But it's still\nnot easy, knowing the woman you\nlove has totally forgotten you.	[伊格尼建]\n在這裡，我看到艾瑪又在追逐她的夢想，\n我替她高興。\n但知道自己深愛的女人完全忘了自己，\n還是很不好受。
+say	[Egnigem]\nI remember the first time I met her. I guess it was love at first sight. But I was too cowardly to confess my love, so I despaired when she joined the Crusaders.	[伊格尼建]\n我記得第一次見到她的時候。\n我想那就是一見鍾情吧。\n但我太懦弱，不敢告白，\n所以她加入十字軍時，我絕望極了。
+say	[Egnigem]\nIt took me a while, but I made up my mind to enlist as a Crusader\nas well. I wanted to be closer to her so much.	[伊格尼建]\n我猶豫了好一陣子，\n最後還是下定決心也去當十字軍。\n我好想離她近一點。
+say	[Egnigem]\nNow, after all our adventures and good times together, I'm in the worst possible scenario.	[伊格尼建]\n如今，在我們一起經歷過那麼多冒險和美好時光之後，\n我卻落到最糟糕的下場。
+say	[Egnigem]\nI'm dead...\nBut I don't even have the consolation that she is\nmourning my loss.	[伊格尼建]\n我死了……\n卻連她為我哀悼的安慰都得不到。
+say	[Egnigem]\nI suppose that's why I'm here\nin Niflheim. I can't quite move on to heaven, Valhalla or anywhere else without her.	[伊格尼建]\n我想這就是我待在尼芙菲姆的原因。\n沒有她，我無法前往天國、英靈殿或任何其他地方。
+say	[Egnigem]\nAnyway, go and visit the Crusader Headquarters. You might be able to learn more about Rebarev Doug and stop any new shadiness he might be plotting. Good luck, my friend.	[伊格尼建]\n總之，去十字軍總部看看吧。\n你或許能查到更多雷巴雷夫 道格的事，\n阻止他策劃新的陰謀。祝你好運，我的朋友。
+say	[Egnigem]\nThank you for\nlistening to me...	[伊格尼建]\n謝謝你聽我說話……
+say	[Egnigem]\nAs a Crusader...\nThis is the best thing\nI can do in return for\nwhat you have done for me.	[伊格尼建]\n身為十字軍……\n這是我所能給你最好的回報，\n感謝你為我所做的一切。
+say	[Egnigem]\nListen...\nI'm going to\nimbue you with the\n^666666last vestiges of my strength^000000...	[伊格尼建]\n聽著……\n我要把我\n^666666最後殘存的力量^000000\n注入你體內……
+say	[Egnigem]\nMay the heavens\nanswer me as I call upon the\nlight of justice that empowers the defenders of truth, and threaten the enemies of peace.	[伊格尼建]\n願上天回應我的呼喚，\n賜下正義之光，\n使真理的守護者強大，使和平之敵畏懼。
+say	[Egnigem]\nMay you always shine with\nthe light of truth. Let the light within you eradicate the shadows\nof deception, fear and malice.	[伊格尼建]\n願你永遠閃耀著真理之光。\n讓你心中的光，驅散欺騙、恐懼與惡意的陰影。
+say	[Egnigem]\nBy the holy power\ninvested in me, I humbly bestow upon you my remaining strength. Fight honorably, and do not lose sight of righteousness.	[伊格尼建]\n以賦予我的神聖力量之名，\n我謙卑地將剩下的力量授予你。\n光明正大地戰鬥，不要迷失正義。
+say	[Egnigem]\nWere you betrayed by fate as well, or are you simply a wanderer that's stumbled into this land of darkness?	[伊格尼建]\n你也是被命運背叛的人嗎？\n還是只是誤闖這片黑暗之地的流浪者？
+say	[Egnigem]\nHmm, the living don't deserve\nto be in this realm of cold and suffering. But I can only help you escape by telling you what little\nI know.	[伊格尼建]\n嗯，活人不該待在這個寒冷又痛苦的世界。\n但我能做的，只有把我所知的一點點告訴你，\n幫你逃離這裡。
+menu	Ask him about buildings.	問他建築物的事。
+menu	Remove marks on mini-map.	清除小地圖上的標記。
+say	[Egnigem]\nI see. If you better understand Niflheim's layout, you have a greater chance of surviving and escaping.	[伊格尼建]\n原來如此。\n如果你更了解尼芙菲姆的地形，\n就更有機會活下來並逃出去。
+menu	Witch's Castle	魔女城
+menu	Tool Shop	道具商店
+menu	Weapon Shop	武器商店
+menu	Tavern	酒館
+say	[Egnigem]\nThe witch of Niflheim...\nYou can find her castle at the ^FF3355+^000000 mark I've made on your mini-map.	[伊格尼建]\n尼芙菲姆的魔女……\n她的城堡就在我在你小地圖上標的^FF3355+^000000記號那裡。
+say	[Egnigem]\nHrrrm...\nIt seems that the living who wind up in Niflheim are seeking out the witch. But I don't quite understand what's so important about her.	[伊格尼建]\n嗯……\n誤入尼芙菲姆的活人似乎都在找那個魔女。\n但我不太明白她到底有什麼重要的。
+say	[Egnigem]\nThe Tool shop? Here in Niflheim, they sell some unique items that\nyou can't buy anywhere else.	[伊格尼建]\n道具商店？\n尼芙菲姆這裡賣一些別的地方買不到的特殊道具。
+say	[Egnigem]\nYou might want to see their\nwares for yourself. I've drawn\na ^CE6300+^000000 on your mini-map to mark\nits location.	[伊格尼建]\n你可以親自去看看他們的商品。\n我在你的小地圖上畫了^CE6300+^000000，\n標出它的位置。
+say	[Egnigem]\nI've marked the location of the Weapon Shop at ^55FF33+^000000. There's nothing too special over there, though.	[伊格尼建]\n我把武器商店的位置標在^55FF33+^000000了。\n不過那裡沒什麼特別的。
+say	[Egnigem]\nTavern is at ^3355FF+^000000. They only sell drinks to the dead, though...	[伊格尼建]\n酒館在^3355FF+^000000。\n不過他們只賣酒給死人……
+say	[Egnigem]\nChoose 'Remove marks on mini-map' from the menu to remove all the building location marks I've made.	[伊格尼建]\n在選單中選擇「清除小地圖上的標記」，\n就能清除我標的所有建築物位置記號。
+say	[Egnigem]\nAlright, all the marks I've made have been removed from your mini-map. If you want to check the locations in Niflheim again, go ahead and ask me.	[伊格尼建]\n好了，我標的記號都已經從你的小地圖上清除了。\n如果想再確認尼芙菲姆的位置，儘管問我。
+say	[Egnigem]\nYou're gonna explore this place on your own? Pretty brave, aren't you? Just be careful: here in Niflheim, darkness reigns supreme.	[伊格尼建]\n你要自己探索這地方？\n膽子挺大的嘛？\n小心點：在尼芙菲姆，黑暗主宰一切。
+say	[Egnigem]\nI really wish that\nEmma Searth could\nremember me...	[伊格尼建]\n真希望艾瑪 瑟斯能記起我……
+say	^3355FFHis eyes seemed\nto moisten with sadness.\nIs it really possible for the\ndead to shed tears?^000000	^3355FF他的眼眶似乎因悲傷而濕潤了。\n死人真的會流淚嗎？^000000
+say	[Egnigem]\n...I see. Now, let me introduce you all buildings in Niflheim!	[伊格尼建]\n……原來如此。\n那就讓我為你介紹尼芙菲姆的所有建築物吧！
+say	[Tialfi]\nHmmm...\nI can feel a strange force growing stronger and stronger, somewhere in Midgard.	[替爾匹]\n嗯……\n我感覺到在米德加德的某處，\n有股奇怪的力量越來越強。
+say	[Tialfi]\nCan you feel it?\nSomething must be\ngoing on!	[替爾匹]\n你感覺到了嗎？\n一定有什麼事要發生了！
+say	[Tialfi]\nI'm waiting for the day when I'll finally get to see Thor's thunder for myself. I believe that one of these days, my dream will become reality.	[替爾匹]\n我一直在等待親眼見到索爾雷霆的那一天。\n我相信總有一天，我的夢想會成真。
+say	[Tialfi]\nYou came back!\nIn exchange for the ores that you have brought me, I will give you one of my family treasures.	[替爾匹]\n你回來了！\n為了交換你帶來的礦石，\n我會送你一件我們家的傳家寶。
+say	[Tialfi]\nYou have two options in choosing a treasure. You can have a treasure that will be useful to yourself, or something that may suit one of your friends.	[替爾匹]\n寶物有兩種可以選。\n你可以選對你自己有用的寶物，\n或是適合你朋友的東西。
+say	[Tialfi]\nSo which treasure\nwould you like to have?	[替爾匹]\n那麼，你想要哪一種寶物呢？
+menu	An item that I can use.	我自己能用的道具。
+menu	An item that my friend can use.	我朋友能用的道具。
+say	[Tialfi]\nI see...\nGive me a moment\nto find a suitable\nitem for you.	[替爾匹]\n我明白了……\n稍等一下，\n我找找適合你的道具。
+say	[Tialfi]\nI see...\nGive me a moment\nto find a suitable\nitem for your friend.	[替爾匹]\n我明白了……\n稍等一下，\n我找找適合你朋友的道具。
+say	[Tialfi]\nOkay, let's see...\nI seem to recall that I put it somewhere around... Hmm.\nIt must be around--Ah!\nHere we are~	[替爾匹]\n好，我看看……\n我記得好像放在這附近……嗯。\n應該就在——啊！\n在這裡～
+say	Unknown error occurred.	發生不明錯誤。
+say	[Tialfi]\nOnce again, I thank you for the trouble you've gone through on my behalf. I'm unsure of how this works, but I hope it will be useful to you. From what I know, I believe this is a rare item.	[替爾匹]\n再次感謝你為我費了這麼多心力。\n我不太清楚這東西怎麼用，但希望對你有用。\n據我所知，這應該是很稀有的道具。
+say	[Tialfi]\nI'll be waiting for the day when I'll see Thor's thunder for myself. I believe that the dream I've had will come true, one of these days.	[替爾匹]\n我會一直等待親眼見到索爾雷霆的那一天。\n我相信我的夢想總有一天會成真。
+say	[Tialfi]\nI need\n50 Rough Oridecon\nand 50 Rough Elunium.	[替爾匹]\n我需要50個神之金屬原石\n和50個鋁原石。
+say	[Tialfi]\nI don't have much time, so go ahead and continue on your journeys if you can't bring those to me.	[替爾匹]\n我的時間不多，\n如果你帶不來那些東西，就繼續你的旅程吧。
+say	[Tialfi]\nI sense a strange energy growing more powerful somewhere on this continent...	[替爾匹]\n我感覺到這片大陸的某處，\n有股奇怪的能量越來越強……
+say	[Tialfi]\nCan you feel it?\nSomething must be going on!	[替爾匹]\n你感覺到了嗎？\n一定有什麼事要發生了！
+say	[Tialfi]\nI think we'd better wait and see what's happening. Someone will deliver the news to us. Though, I am unsure of whether or not it will be good news or bad...	[替爾匹]\n我想我們最好靜觀其變。\n會有人把消息帶給我們的。\n只是我不確定那會是好消息還是壞消息……
+say	[Tialfi]\nYou've met the four Dwarven Blacksmiths. I've heard that they rarely speak to humans. So you must be special if you were able to talk to them.	[替爾匹]\n你見到四位矮人鐵匠了。\n聽說他們很少跟人類說話。\n你能跟他們談話，一定很特別。
+say	[Tialfi]\nDo you think that my dream will come true? Do you believe Thor's Mjolnir will appear before the eyes of humans? I'm afraid great change will come to this world.	[替爾匹]\n你覺得我的夢想會成真嗎？\n你相信索爾的雷神之錘會出現在人類眼前嗎？\n我擔心這個世界將會迎來巨大的變化。
+say	[Tialfi]\nThank you for going through such trouble on my behalf. I wish to give you one of my family treasures as a token of my gratitude.	[替爾匹]\n謝謝你為我費了這麼多心力。\n我想送你一件我們家的傳家寶，表達我的感謝。
+say	[Tialfi]\nHowever, I hope you understand that my family would grow suspicious if one of the treasures were to just go missing.	[替爾匹]\n不過希望你能諒解，\n如果傳家寶就這樣不見了，我家人會起疑的。
+say	[Tialfi]\nHmm, however, I don't think they'll complain if I exchanged one of the treasures for something else. Let me think...	[替爾匹]\n嗯，不過如果是拿傳家寶交換別的東西，\n我想他們應該不會有意見。讓我想想……
+say	[Tialfi]\nI should be able to give you\none of our family heirlooms if you can bring be 50 Rough Oridecons and 50 Rough Eluniums.	[替爾匹]\n只要你能帶來50個神之金屬原石和50個鋁原石，\n我應該就能給你一件我們家的傳家寶。
+say	[Tialfi]\nYou don't have to do that if you don't want to. But it seems our family heirlooms would be more useful to an adventurer such as yourself...	[替爾匹]\n如果你不想，可以不用這麼做。\n不過我們家的傳家寶，\n對你這樣的冒險者來說應該更有用……
+say	[Tialfi]\nHmm...\nThe Dwarven Blacksmiths\nmust be upset at you for\nsome reason.	[替爾匹]\n嗯……\n矮人鐵匠們一定是為了什麼事在生你的氣。
+say	[Tialfi]\nRemember my sister's\nsuggestion and speak to\nthem with great courtesy.\nCarefully choose words\nof respect lest they\nbe insulted.	[替爾匹]\n記住我妹妹的建議，\n要非常有禮貌地跟他們說話。\n小心選擇尊敬的用詞，\n免得冒犯他們。
+say	[Tialfi]\nYou should be okay now.\nBy this time, they've probably forgotten the insult. But make sure you speak to my sister for advice first.	[替爾匹]\n你現在應該沒問題了。\n到了這時候，他們大概已經忘了被冒犯的事。\n不過一定要先去找我妹妹聽聽她的建議。
+say	[Tialfi]\nSorry for the trouble.\nI wish you good luck\nin finding the Dwarves!\nJust... Don't insult them!	[替爾匹]\n抱歉給你添麻煩了。\n祝你順利找到矮人！\n只是……千萬別冒犯他們！
+say	[Tialfi]\nOne of my ancestors supposedly was a servant of Thor. Still, I find it difficult to believe.	[替爾匹]\n據說我有位祖先曾是索爾的僕人。\n不過我還是很難相信。
+say	[Tialfi]\nIf the gods have all these powers, how could a mere human be of any real assistance?	[替爾匹]\n如果神擁有那麼大的力量，\n區區一個人類又怎麼幫得上忙呢？
+say	[Tialfi]\nLast night, I had the most amazing dream where I was the servant of Thor, god of thunder.	[替爾匹]\n昨晚我做了一個最神奇的夢，\n夢見我成了雷神索爾的僕人。
+say	[Tialfi]\nIn this dream, I traveled\nwith Thor to Jotunnheim, land of giants. During our journey, he told me many interesting stories about gods and heroes.	[替爾匹]\n在夢裡，我跟著索爾前往巨人之地約頓海姆。\n旅途中，他告訴我許多關於眾神和英雄的有趣故事。
+say	[Tialfi]\nOf course, I can't remember everything clearly, but it was truly fantastic.	[替爾匹]\n當然，我沒辦法全部記得清清楚楚，\n但那真的太奇妙了。
+say	[Tialfi]\nFor some reason, I can vividly recall what Thor told me about his weapon, Mjolnir. Mjolnir is a Dwarven masterpiece.	[替爾匹]\n不知為何，索爾跟我說的那些關於他武器雷神之錘的事，\n我記得特別清楚。\n雷神之錘是矮人的傑作。
+say	[Tialfi]\nThor told me that Dwarves are extremely talented artisans, and their works are supreme. So as\nI was thinking about my dream,\nI remembered...	[替爾匹]\n索爾告訴我，矮人是技藝非常高超的工匠，\n他們的作品是最頂級的。\n所以我在回想那個夢的時候，想起了……
+say	[Tialfi]\nThere is a mountain that\nhas the same name as Thor's\nweapon. Surely, the two have\nsome relation to each other.	[替爾匹]\n有座叫妙勒尼的山，\n跟索爾的武器雷神之錘（Mjolnir）同名。\n兩者之間一定有什麼關聯。
+say	[Tialfi]\nI've also recently heard a rumor that Dwarven Blacksmiths also reside on Mount Mjolnir.\nI understand the mountain is dangerous, and that I'm in no position to ask such a thing...	[替爾匹]\n我最近還聽到傳聞，說妙勒尼山脈也住著矮人鐵匠。\n我知道那座山很危險，\n也知道我沒有立場拜託你這種事……
+say	[Tialfi]\nI can't help wanting to know for myself whether or not there is truth to my dream. Is it possible for Mjolnir to resurface?	[替爾匹]\n但我還是忍不住想親自確認我的夢是不是真的。\n雷神之錘有可能重現世間嗎？
+say	[Tialfi]\nIf you don't mind, I'd like to ask you to explore this mountain and search for these Dwarven Blacksmiths.	[替爾匹]\n如果你不介意，\n我想請你去探索那座山，找找那些矮人鐵匠。
+say	[Tialfi]\nI see. But I still appreciate that you took the time to listen to me.\nHopefully someday I'll learn the truth about my dreams and about Mjolnir itself.	[替爾匹]\n我明白了。\n不過還是謝謝你花時間聽我說。\n希望有一天，我能知道我的夢和雷神之錘的真相。
+say	[Tialfi]\nThank you,\nthank you so much!\nEven though it won't be easy, I have faith that if the Dwarven Blacksmiths do exist, you'll be able to find them.	[替爾匹]\n謝謝你，\n真的太謝謝你了！\n雖然這不容易，但我相信只要矮人鐵匠真的存在，\n你一定能找到他們。
+say	[Tialfi]\nOh, and please speak to my sister Roskva first. She is outside the North Entrance of Prontera.	[替爾匹]\n喔，還有，請先去找我妹妹羅斯克巴。\n她就在普隆德拉北門外。
+say	[Tialfi]\nI'm sure that she can\ngive you useful information if you're fortunate enough to encounter the Dwarves.	[替爾匹]\n如果你有幸遇到矮人，\n我相信她能給你有用的資訊。
+say	[Tialfi]\nI'm truly lucky to meet such an adventurer like yourself. I wish you the best of luck.	[替爾匹]\n能遇到你這樣的冒險者，我真的很幸運。\n祝你一切順利。
+say	[Tialfi]\nI believe in you.\nJust be courageous!	[替爾匹]\n我相信你。\n拿出勇氣吧！
+say	[Roskva]\nYou should know that Dwarven Blacksmiths are extremely offended if you do not speak to them with the utmost respect.	[羅斯克巴]\n你要知道，跟矮人鐵匠說話時，\n如果不是極為恭敬，他們會非常不高興。
+say	[Roskva]\nSo it's really\nimportant that you\nspeak to the Dwarves\nas courteously as you can.\nThe first Dwarf you must visit\ncan be found to the East.	[羅斯克巴]\n所以跟矮人說話時，\n盡可能有禮貌是非常重要的。\n你第一個要拜訪的矮人在東邊。
+say	[Roskva]\nTravel in a clock wise direction around Midgard and seek out the other Dwarves in order. Your final destination will be to the North.	[羅斯克巴]\n以順時針方向繞行米德加德，\n依序去找其他矮人。\n你最後的目的地會在北邊。
+say	[Roskva]\nIf you happen to speak to them in the wrong order, please go talk to my brother Tialfi again.	[羅斯克巴]\n如果你拜訪他們的順序錯了，\n請再去跟我哥哥替爾匹談談。
+say	[Roskva]\nSo it's really\nimportant that you\nspeak to the Dwarves\nas courteously as you can.\nThe first Dwarf you must visit\ncan be found to the North.	[羅斯克巴]\n所以跟矮人說話時，\n盡可能有禮貌是非常重要的。\n你第一個要拜訪的矮人在北邊。
+say	[Roskva]\nTravel in a counter clock wise direction around Midgard and seek out the other Dwarves in order. Your final destination will be to the East.	[羅斯克巴]\n以逆時針方向繞行米德加德，\n依序去找其他矮人。\n你最後的目的地會在東邊。
+say	[Roskva]\nA long time ago, many people used to frequent this area. Friends and families would live here, sharing happiness and sadness.	[羅斯克巴]\n很久以前，很多人常來這一帶。\n親朋好友住在這裡，一起分享喜悅與悲傷。
+say	[Roskva]\nBut they're all gone now. My parents and my friends have all gone to a place whose name I don't even know.	[羅斯克巴]\n但現在他們都不在了。\n我的父母和朋友，都去了一個我連名字都不知道的地方。
+say	[Roskva]\nI can't help\nbut feel lonesome...	[羅斯克巴]\n我忍不住覺得好寂寞……
+say	[Austri]\nSomething is happening somewhere on this continent. You might not believe me, but I keep getting visions of the Fenrir-Wolf.	[奧古斯特力]\n這片大陸的某處正在發生某件事。\n你可能不相信，但我一直看見芬里爾狼的幻象。
+say	[Austri]\nWhen my people finally retrieve the memories of their past, we will be able to grant the power of the gods to humans.	[奧古斯特力]\n當我的族人終於找回過去的記憶，\n我們就能把神的力量賜予人類。
+say	[Austri]\nI believe that\ntime is coming...	[奧古斯特力]\n我相信那個時刻就快到了……
+say	[Austri]\nHm? I sense that you were asked to do a favor for that human. If I were you, I'd finish that task as soon as I could. Somehow, that human's fate, as well as that of the Dwarves, are intertwined...	[奧古斯特力]\n嗯？我感覺得到，那個人類拜託你辦件事。\n如果我是你，就會盡快把它辦完。\n不知為何，那個人類的命運和矮人的命運交織在一起……
+say	[Austri]\nWhat is it?! I refuse to speak to human as rude and contemptible\nas you! Now, get out of my sight!	[奧古斯特力]\n什麼事？！\n我才不跟你這種無禮又可鄙的人類說話！\n給我滾出我的視線！
+say	[Austri]\nWhat...?\nI have nothing\nto say to you.	[奧古斯特力]\n什麼……？\n我沒什麼好跟你說的。
+say	[Austri]\nHm...?\nWhy have you\ncome to me, human?	[奧古斯特力]\n嗯……？\n人類，你為何來找我？
+menu	Hey, 'sup!	嘿，最近怎樣啊！
+say	[Austri]\n...	[奧古斯特力]\n……
+say	[Austri]\nWhat...?!\nDo not greet the\nDwarves lightly,\nmortal!	[奧古斯特力]\n什麼……？！\n凡人，不准對矮人如此輕率地打招呼！
+say	[Austri]\nWhat has made\nyou come to me?	[奧古斯特力]\n你為何來找我？
+menu	Excuse me, sir.	打擾了，先生。
+say	[Austri]\nAh, I see that the entire human race is not worthy of scorn. Unlike many of your kind, I see that you respect your elders.	[奧古斯特力]\n啊，看來人類也並非全都不值一顧。\n跟你的許多同類不同，你懂得尊敬長輩。
+say	[Austri]\nSo what did\nwant to ask\nme about?	[奧古斯特力]\n那麼，你想問我什麼？
+menu	About Mjolnir.	關於雷神之錘。
+say	[Austri]\nMjolnir...?\nThor's legendary weapon?\nThe hammer than can shake the earth and tear the sky asunder? Out of all of legendary weapons, Mjolnir is perhaps greatest.	[奧古斯特力]\n雷神之錘……？\n索爾的傳說武器？\n那把能撼動大地、撕裂天空的錘子？\n在所有傳說武器中，雷神之錘或許是最偉大的。
+say	[Austri]\nAs a matter of fact, it was forged by my ancestor. Mjolnir was the perfect weapon, except for one minor flaw.	[奧古斯特力]\n事實上，它是我的祖先鍛造的。\n雷神之錘是把完美的武器，只有一個小缺點。
+say	[Austri]\nThe hilt of Mjolnir was forged shorter than intended. Are you still listening to me?	[奧古斯特力]\n雷神之錘的握柄鍛造得比預定的短。\n你還有在聽我說嗎？
+say	[Austri]\nOne day, Loki came to our village and showed off his treasures. He boasted that we couldn't possibly create something to surpass their quality.	[奧古斯特力]\n有一天，洛基來到我們村子炫耀他的寶物。\n他誇口說我們絕對造不出比那些寶物更好的東西。
+say	[Austri]\nFrankly his treasures were\nmade by another Dwarf tribe, but we couldn't tolerate his insult. So my ancestors created three treasures of their own.	[奧古斯特力]\n老實說，他那些寶物是另一族矮人做的，\n但我們無法容忍他的侮辱。\n所以我的祖先們打造了屬於他們自己的三件寶物。
+menu	Boooring!	好～無～聊！
+menu	Oh, wow.	喔，哇。
+say	[Austri]\nOf the three treasures my ancestors created, Mjolnir was the last and greatest.	[奧古斯特力]\n在我祖先打造的三件寶物中，\n雷神之錘是最後完成、也最偉大的一件。
+say	[Austri]\nHowever, while it was created, a strange fly bit my ancestor on the hand. Because of this interruption, Mjolnir's hilt is a little flawed.	[奧古斯特力]\n然而，在打造的過程中，\n一隻奇怪的蒼蠅叮了我祖先的手。\n因為這次干擾，雷神之錘的握柄有點瑕疵。
+say	[Austri]\nIt's very sad. Although Mjolnir is the greatest weapon ever, it was very close to being the epitome of craftsmanship.	[奧古斯特力]\n真是遺憾。\n雖然雷神之錘是史上最偉大的武器，\n它本來差一點就能成為工藝的極致。
+menu	Epito--what?	極……什麼？
+menu	Yes sir, I agree.	是的，先生，我同意。
+say	[Austri]\nDespite this minor flaw, Mjolnir is still considered the greatest of legendary weapons.	[奧古斯特力]\n儘管有這個小瑕疵，\n雷神之錘仍被視為傳說武器中最偉大的一件。
+say	[Austri]\nMjolnir was the trusted weapon Thor wielded on the battlefield, and every giant feared its power.	[奧古斯特力]\n雷神之錘是索爾在戰場上信賴的武器，\n每個巨人都畏懼它的力量。
+say	[Austri]\nI must say, a Blacksmith's greatest pride comes when he creates the weapon and armor that can be considered his life's work.	[奧古斯特力]\n我必須說，鐵匠最大的驕傲，\n就是打造出能稱為畢生傑作的武器和防具。
+menu	I agree, sir!	先生，我同意！
+menu	Um, yeah.	呃，是喔。
+say	[Austri]\nThe reason this mountain is called Mount Mjolnir is because it was actually created by the hammer.	[奧古斯特力]\n這座山之所以叫妙勒尼山（Mjolnir），\n是因為它其實是那把錘子造出來的。
+say	[Austri]\nIn a battle against demons a thousand years ago, Thor struck the earth with Mjolnir. The impact caused the ground to rise, creating this mountain.	[奧古斯特力]\n千年前在與惡魔的戰鬥中，\n索爾用雷神之錘重擊大地。\n衝擊讓地面隆起，形成了這座山。
+say	[Austri]\nYou can imagine just\nhow powerful Mjolnir is.\nHowever, humans can never hope to see or even wield Mjolnir. Only a god can handle that kind of force.	[奧古斯特力]\n你可以想像雷神之錘有多強大。\n不過，人類永遠別想見到，更別說揮動雷神之錘了。\n只有神才能駕馭那種力量。
+menu	Wah wah wah~!	哇啦哇啦哇啦～！
+menu	Ah, I understand sir!	啊，先生，我明白了！
+say	[Austri]\nHmm... But perhaps an ambitious dwarf can forge something similar to Mjolnir so that it can actually be used by humans. It would have less power, but it'd be perfectly crafted.	[奧古斯特力]\n嗯……不過，也許有野心的矮人能打造出類似雷神之錘、\n人類也能使用的東西。\n威力會比較弱，但工藝會完美無瑕。
+say	[Austri]\nYes, it's possible to create\na Mjolnir suited to humans. Still, it wouldn't be very easy.	[奧古斯特力]\n是的，打造一把適合人類的雷神之錘是有可能的。\n不過，這可不容易。
+menu	Yeah, whatever.	是啦是啦，隨便。
+say	[Austri]\nWell, I happened to speak much longer than I intended. But I hope you learned what you wished to\nknow about Mjolnir.	[奧古斯特力]\n嗯，我不小心說得比預期的還久。\n不過希望你已經知道了你想了解的雷神之錘的事。
+say	[Austri]\nI feel that a great change is coming. I do not know what kind\nof effect it will have on our world, but something important will happen...	[奧古斯特力]\n我感覺到巨大的變化即將到來。\n我不知道它會對我們的世界造成什麼影響，\n但一定會發生重要的事……
+say	[Austri]\nPerhaps only the gods can be\nsure as to what the future will bring. In any case, we must prepare ourselves for what will happen.	[奧古斯特力]\n也許只有神才能確定未來會如何。\n無論如何，我們都必須為即將發生的事做好準備。
+menu	Yes?	是？
+say	[Austri]\nAlright then...\nIf you wish to learn more, you should speak to my brothers.\nTake care, human.	[奧古斯特力]\n那就這樣……\n如果你想知道更多，去跟我的兄弟們談談吧。\n保重，人類。
+say	[Austri]\nGrrr...!\nYou're not listening, are you?! What a waste of my time!	[奧古斯特力]\n吼……！\n你根本沒在聽，對吧？！\n真是浪費我的時間！
+say	[Austri]\nThis is why I don't want to associate with humans. They always shut me out when I'm talking!	[奧古斯特力]\n這就是我不想跟人類打交道的原因。\n我說話的時候他們總是充耳不聞！
+say	[Austri]\nYou don't seem to\nunderstand. If you\nwish to prove to me that you understand blacksmiths, you should bring something related to my work!	[奧古斯特力]\n你好像不明白。\n如果你想向我證明你了解鐵匠，\n就帶點跟我工作有關的東西來！
+say	[Austri]\nA respectable blacksmith cherishes his tools and crafts with diligence and care.	[奧古斯特力]\n值得尊敬的鐵匠會珍惜他的工具，\n並且勤勉細心地打造作品。
+say	[Austri]\nWhen it comes to humans, I believe the ones who can appreciate my line of work are the only ones worth talking to.	[奧古斯特力]\n說到人類，我認為只有懂得欣賞我這行的人，\n才值得交談。
+say	[Austri]\nEvery good blacksmith knows the value of a good hammer. If you can understand that, I shall consider speaking with you.	[奧古斯特力]\n每個好鐵匠都知道一把好鎚子的價值。\n如果你能明白這點，我會考慮跟你談談。
+say	[Austri]\nNow go, human.\nI wish you safety\nin your travels.	[奧古斯特力]\n去吧，人類。\n祝你旅途平安。
+say	[Austri]\nZzzz Zzzz...	[奧古斯特力]\nZzzz Zzzz……
+say	[Austri]\nWhat is it...?\nI have nothing\nto say to you.	[奧古斯特力]\n什麼事……？\n我沒什麼好跟你說的。
+say	[Austri]\nWhat made you come to me?	[奧古斯特力]\n你為何來找我？
+menu	Hey, sup!	嘿，最近怎樣啊！
+say	[Austri]\nWhat?!\nLeave immediately and go study your english properly!	[奧古斯特力]\n什麼？！\n馬上給我離開，回去好好學學怎麼說話！
+say	[Austri]\nAlright then...\nTake care of\nyourself, human.	[奧古斯特力]\n那就這樣……\n保重，人類。
+say	[Austri]\nAh...\nIt feels like today's going to be a great day.	[奧古斯特力]\n啊……\n感覺今天會是美好的一天。
+say	[Austri]\nI've got the warm sun, fresh forest air, and my hammer and anvil are at the ready. It's a perfect day for smithing!	[奧古斯特力]\n有溫暖的陽光、清新的森林空氣，\n鎚子和鐵砧也都準備好了。\n真是打鐵的好日子！
+say	[Sudri]\nI want to compete\nand fight with stronger and stronger opponents!	[蘇德里]\n我想跟越來越強的對手較量、戰鬥！
+say	[Sudri]\nOne day, I'll return to Svartalfaheimr and defeat Ivaldi! Mwahahaha!	[蘇德里]\n總有一天，我會回到斯瓦特阿爾海姆，\n打敗伊瓦爾迪！哇哈哈哈！
+say	[Sudri]\nWait, this is\nnot the right time\nfor fighting...	[蘇德里]\n等等，現在不是打架的時候……
+say	[Sudri]\nSomething that has been hidden is about to be born out of the sweat of determination and tears of sacrifice. We must wait until then.	[蘇德里]\n某樣被隱藏的東西，\n即將從決心的汗水與犧牲的淚水中誕生。\n我們必須等到那時候。
+say	[Sudri]\nI want to compete with a stronger one!\nI will be stronger and stronger,\none day when I get back to Svartalfaheimr\nI shall defeat Ivaldi!\nMuhahahaha...!	[蘇德里]\n我想跟更強的人較量！\n我會變得越來越強，\n總有一天回到斯瓦特阿爾海姆時，\n我一定要打敗伊瓦爾迪！\n哞哈哈哈哈……！
+say	[Sudri]\nI must admit that you're a really strong human. Let us fight again when we have a chance. The next time, you may not be so lucky!	[蘇德里]\n我得承認你是個非常強的人類。\n有機會我們再打一場。\n下次你可就沒這麼好運了！
+say	[Sudri]\nGo back to where you belong before I beat you to death!	[蘇德里]\n在我把你揍死之前，滾回你該待的地方去！
+say	[Sudri]\nAll you can gain here are a few herbs.	[蘇德里]\n你在這裡只能得到幾株藥草。
+say	[Sudri]\nThat was a great fight!\nMwahahaha! I'm satisfied with the results. I may have lost, but we fought honorably with everything we had.	[蘇德里]\n真是一場好戰鬥！\n哇哈哈哈！我對結果很滿意。\n雖然我輸了，但我們都光明正大地全力以赴了。
+say	[Sudri]\nSo...\nWhat brings\nyou here?	[蘇德里]\n那麼……\n你來這裡做什麼？
+say	[Sudri]\nYou have too much time on your hands. Why don't you log out and hang out with your friends instead?	[蘇德里]\n你的時間也太多了吧。\n何不登出去跟朋友出去玩？
+say	[Sudri]\nWhy should\nI excuse you?	[蘇德里]\n我為什麼要原諒你？
+say	[Sudri]\nIf there's\nanything I hate,\nit's insincerity and\nsarcasm. What, you\nwanna fight?!	[蘇德里]\n如果說有什麼是我討厭的，\n那就是虛情假意和冷嘲熱諷。\n怎樣，你想打架嗎？！
+say	Sudri : {*} HP\n{*} : {*} HP\n--------------------\n{*}\ninitiated\nan attack!	蘇德里：{*} HP\n{*}：{*} HP\n--------------------\n{*}\n發動了攻擊！
+menu	Strike Head!	攻擊頭部！
+menu	Strike Chest!	攻擊胸部！
+menu	Strike Legs!	攻擊腿部！
+menu	Take a break.	休息一下。
+say	{*}\nattacks Sudri's head!	{*}\n攻擊蘇德里的頭部！
+say	{*}\nstrikes Sudri's chest!	{*}\n攻擊蘇德里的胸部！
+say	{*}\naims for Sudri's legs!	{*}\n瞄準蘇德里的腿部！
+say	{*}\nrequests a break!	{*}\n要求休息一下！
+say	{*}'s\nweak point revealed!	{*}的\n弱點暴露了！
+say	--------------------\nSudri easily dodges\nyour attack by twisting\nhis small, yet svelte, body.\n--------------------\n{*} misses!	--------------------\n蘇德里扭動他矮小卻靈活的身體，\n輕鬆躲開了你的攻擊。\n--------------------\n{*}沒打中！
+say	--------------------\nSudri blocks your\nattack by crossing\nhis stout arms.\n--------------------\n{*}'s attack is blocked!	--------------------\n蘇德里交叉他粗壯的雙臂，\n擋下了你的攻擊。\n--------------------\n{*}的攻擊被擋下了！
+say	--------------------\nSudri dodges your\nattack with a graceful\nleap to the heavens.\n--------------------\n{*} misses!	--------------------\n蘇德里優雅地往高空一躍，\n躲開了你的攻擊。\n--------------------\n{*}沒打中！
+say	--------------------\n{*}\nhas gained 10 HP!	--------------------\n{*}\n恢復了10 HP！
+say	--------------------\nYou successfully hit\nSudri on the head!\n--------------------\nSudri has lost {*} HP!	--------------------\n你成功擊中了蘇德里的頭部！\n--------------------\n蘇德里失去了{*} HP！
+say	--------------------\nYou successfully hit\nSudri on the chest!\n--------------------\nSudri has\nlost {*} HP!	--------------------\n你成功擊中了蘇德里的胸部！\n--------------------\n蘇德里失去了{*} HP！
+say	--------------------\nYou successfully hit\nSudri on the legs!\n--------------------\nSudri has\nlost {*} HP!	--------------------\n你成功擊中了蘇德里的腿部！\n--------------------\n蘇德里失去了{*} HP！
+say	--------------------\nYou were hit by\nSudri's counter attack!\n--------------------\n{*} has lost 10 HP!	--------------------\n你被蘇德里反擊了！\n--------------------\n{*}失去了10 HP！
+say	Defeated...	被打敗了……
+say	--------------------\nSomething happened\nand the fight has stopped!	--------------------\n發生了某些狀況，\n戰鬥中止了！
+say	{*} wins!	{*}獲勝！
+say	Sudri : {*} HP\n{*} : {*} HP\n--------------------\nSudri attacks...!	蘇德里：{*} HP\n{*}：{*} HP\n--------------------\n蘇德里發動攻擊……！
+menu	Dodge!	閃避！
+menu	Block!	格擋！
+menu	Jump!	跳躍！
+menu	Counter back!	反擊！
+say	Sudri aims for the head!	蘇德里瞄準頭部！
+say	Sudri strikes the chest!	蘇德里攻擊胸部！
+say	Sudri attacks the legs!	蘇德里攻擊腿部！
+say	--------------------\n{*}\nquickly dodged!\nSudri's arms were\ntoo short and missed!\n--------------------\nSudri has failed to attack.	--------------------\n{*}\n迅速閃開了！\n蘇德里的手臂太短，沒打中！\n--------------------\n蘇德里攻擊失敗。
+say	--------------------\n{*}\nbarely blocked\nSudri's attack.\n--------------------\nSudri has failed to attack.	--------------------\n{*}\n勉強擋下了蘇德里的攻擊。\n--------------------\n蘇德里攻擊失敗。
+say	--------------------\n{*} jumped,\ndodged Sudri's attack at ease.\n--------------------\nSudri has failed to attack.	--------------------\n{*}跳了起來，\n輕鬆躲開了蘇德里的攻擊。\n--------------------\n蘇德里攻擊失敗。
+say	--------------------\n{*}\ncounters!	--------------------\n{*}\n反擊！
+say	You successfully\ncounter attacked!\n--------------------\nSudri has lost 20 HP!	你反擊成功了！\n--------------------\n蘇德里失去了20 HP！
+say	{*} won!	{*}獲勝！
+say	You've taken\ncritical damage\non your weak spot!\n--------------------\n{*} has lost 30 HP!	你的弱點受到了致命傷害！\n--------------------\n{*}失去了30 HP！
+say	--------------------\nSudri successfully\nhit {*}\non the head!\n--------------------\n{*} has lost {*} HP!	--------------------\n蘇德里成功擊中了\n{*}的頭部！\n--------------------\n{*}失去了{*} HP！
+say	--------------------\nSudri successfully\nhit {*}\non the chest!\n--------------------\n{*} has lost {*} HP!	--------------------\n蘇德里成功擊中了\n{*}的胸部！\n--------------------\n{*}失去了{*} HP！
+say	--------------------\nSudri successfully\nhit {*}\non the legs!\n--------------------\n{*} has lost {*} HP!	--------------------\n蘇德里成功擊中了\n{*}的腿部！\n--------------------\n{*}失去了{*} HP！
+say	--------------------\nSudri successfully\nhits {*}\nduring a moment of\nabsent-mindedness!\n--------------------\n{*} has lost {*} HP!	--------------------\n蘇德里趁著\n{*}\n一時分心，成功擊中！\n--------------------\n{*}失去了{*} HP！
+say	Sudri won!	蘇德里獲勝！
+say	[Sudri]\nMuhahahaha!\nYou're not strong enough to beat me! I want someone who can offer\nme a challenge!	[蘇德里]\n哞哈哈哈哈！\n你還不夠強，打不贏我！\n我要的是能給我挑戰的對手！
+say	[Sudri]\nGo out, train some and get stronger before you even think about coming back!	[蘇德里]\n出去好好修練、變強一點，\n再考慮回來吧！
+say	[Sudri]\nYou're stronger than me. I never thought I'd meet a human as strong as you.	[蘇德里]\n你比我強。\n沒想到我會遇到像你這麼強的人類。
+say	[Sudri]\nI'm impressed! Alright, I'll tell my friends good things about you. Hopefully, my brothers will give you the help you're looking for.	[蘇德里]\n我佩服你！好，我會跟朋友們說你的好話。\n希望我的兄弟們能給你想要的幫助。
+say	[Sudri]\nOkay then,\nbe safe on\nyour travels!	[蘇德里]\n那就這樣，\n旅途上小心！
+say	[Sudri]\nSo...\nWhat brings\nyou here, human?	[蘇德里]\n那麼……\n人類，你來這裡做什麼？
+say	[Sudri]\nYou have too much time on your hands. Why don't you log out and hang out with your buddies for a while?	[蘇德里]\n你的時間也太多了吧。\n何不登出去跟哥兒們出去玩一下？
+say	[Sudri]\nHuh. You're different than other humans. But still, trusting you because you know how to speak respectfully isn't very wise.	[蘇德里]\n哼，你跟其他人類不一樣。\n不過，只因為你懂得用敬語就相信你，\n可不是很聰明。
+say	[Sudri]\nIf there's anything I love,\nit's bare knuckle brawling,\nold school style.	[蘇德里]\n如果說有什麼是我喜歡的，\n那就是老派的赤手空拳互毆。
+say	[Sudri]\nWords can be deceptive,\nbut if you can beat me in\na fight, I think I might\njust talk to you.\nHow about it?	[蘇德里]\n言語會騙人，\n但如果你能在打架中贏我，\n我或許會跟你談談。\n怎麼樣？
+menu	Yes, I accept your challenge.	好，我接受你的挑戰。
+menu	No, I'm scared!	不，我好怕！
+say	[Sudri]\nYou didn't\neven answer me!\nFine! Whatever!	[蘇德里]\n你根本沒回答我！\n好啦！隨便你！
+say	[Sudri]\nAh, I like you already, human! Now why don't you go do some warm ups, and we'll fight when you're ready.	[蘇德里]\n啊，我已經開始喜歡你了，人類！\n去暖暖身吧，你準備好了我們就開打。
+say	[Sudri]\nEh...?\nWhy are you being\nsuch a coward?\nAre you afraid of\nthis old and tiny Dwarf?	[蘇德里]\n咦……？\n你怎麼這麼膽小？\n你怕我這個又老又矮的矮人嗎？
+say	[Sudri]\nCome on, I'll even let you have the first hit. Just come to me when you're ready to fight!	[蘇德里]\n來吧，我甚至讓你先出手。\n準備好要打的時候再來找我！
+say	[Sudri]\nZzzz Zzzz...	[蘇德里]\nZzzz Zzzz……
+say	[Sudri]\n[Sudri]\nGet out of here before I beat you to death! All you can gain over here is a few herbs, anyway!	[蘇德里]\n[蘇德里]\n在我把你揍死之前快滾！\n反正你在這裡也只能得到幾株藥草！
+say	[Sudri]\nThat was a great fight!\nHahahahahahahahahaah!\nI regret nothing.\nI may have lost, but\nI gave it my all!	[蘇德里]\n真是一場好戰鬥！\n哈哈哈哈哈哈哈哈哈哈！\n我毫無遺憾。\n雖然輸了，但我已經全力以赴！
+say	[Sudri]\nWhat made you come to me?	[蘇德里]\n你為何來找我？
+say	[Sudri]\nYou have too much\ntime on your hands.\nWhy don't you log out and go out with your friends instead?	[蘇德里]\n你的時間也太多了吧。\n何不登出去跟朋友出去玩？
+say	[Sudri]\nWhy should\nI excuse you?\nDo you want to\nfight with me, huh?	[蘇德里]\n我為什麼要原諒你？\n你想跟我打一架是吧？
+say	[Sudri]\nCool, let's fight!	[蘇德里]\n好，來打吧！
+say	--------------------\n{*} quickly dodged,\nSudri's arms were too\nshort to reach at you.\n--------------------\nSudri has failed to attack.	--------------------\n{*}迅速閃開了，\n蘇德里的手臂太短，碰不到你。\n--------------------\n蘇德里攻擊失敗。
+say	[Sudri]\nIn a one on one fight, you put everything on the line to show your might to your opponent.	[蘇德里]\n在一對一的戰鬥中，\n你會押上一切，向對手展現你的實力。
+say	[Sudri]\nHave you ever felt the same way I do, human? Win or lose, just giving your all is the most satisfying accomplishment.	[蘇德里]\n人類，你有過跟我一樣的感受嗎？\n不論輸贏，全力以赴就是最令人滿足的成就。
+say	[Vestri]\nIf you want something, you should earn it through your own efforts.	[威斯特里]\n想要什麼，就該靠自己的努力去爭取。
+say	[Vestri]\nNo matter what other people say, if you're confident and your will is unwavering, you'll always be satisfied with the results.	[威斯特里]\n不管別人怎麼說，\n只要你有自信、意志堅定，\n你永遠都會對結果感到滿意。
+say	[Vestri]\nWhat do you think?\nKids these days...	[威斯特里]\n你覺得呢？\n現在的年輕人啊……
+say	[Vestri]\nI don't feel\nlike doing anything\ntoday. Anything at all...	[威斯特里]\n今天什麼都不想做。\n什麼都不想……
+say	[Vestri]\nSomeone must have forged something really monstrous, otherwise I wouldn't be feeling so worthless!	[威斯特里]\n一定是有誰打造出什麼驚人的東西，\n不然我不會覺得自己這麼沒用！
+say	[Vestri]\nYeah, I think I need a break! Don't you think I need a break, human?	[威斯特里]\n對，我想我需要休息一下！\n人類，你不覺得我需要休息一下嗎？
+say	[Vestri]\nThere's nothing like taking a relaxing break after putting your heart into your work.	[威斯特里]\n全心投入工作之後，\n好好放鬆休息一下，真是再好不過了。
+say	[Vestri]\nWhat do you think,\nhuman? Isn't that one\nof life's simple pleasures?	[威斯特里]\n人類，你覺得呢？\n這不就是人生中簡單的樂趣之一嗎？
+say	[Vestri]\nI really hope I meet a decent human being next time. So far, I haven't met one useful human.	[威斯特里]\n真希望下次能遇到像樣的人類。\n到目前為止，我還沒遇過一個有用的人類。
+say	[Vestri]\nPerfect preparation does not always result in success. There's a point when you've got to just go out and do it.	[威斯特里]\n準備得再完美，也不一定會成功。\n到了某個時候，你就得放手去做。
+say	[Vestri]\nI don't know how\nbig your goals are,\nbut put your heart into\nwhatever it is that you\nplan to accomplish in life.	[威斯特里]\n我不知道你的目標有多遠大，\n但不管你這輩子打算完成什麼，\n都要全心投入。
+say	[Vestri]\nWhat do you want?	[威斯特里]\n你想幹嘛？
+say	[Vestri]\nYou didn't answer the question! Now, you've probably got the wrong Dwarf here...	[威斯特里]\n你沒回答我的問題！\n看來你找錯矮人了……
+say	[Vestri]\nGet out of here, and go to your human Blacksmiths if you want equipment upgrades!	[威斯特里]\n出去，想精煉裝備的話，去找你們人類的鐵匠！
+say	[Vestri]\nGreat...!\nWhich one should I upgrade first, huh? My heart is pounding with anticipation...	[威斯特里]\n太好了……！\n該先精煉哪一個呢？\n我期待得心臟都怦怦跳了……
+say	[Vestri]\nWhat...?!\nThis isn't upgradable!\nWhat the hell do you want\nme to do with this?	[威斯特里]\n什麼……？！\n這東西不能精煉！\n你到底要我拿它怎樣？
+say	[Vestri]\nOh, this is excellent! This piece here has been perfectly refined! But this isn't what I want. I can't do any work on this at all.	[威斯特里]\n喔，這太棒了！這件精煉得完美無缺！\n但這不是我要的。\n這東西我根本沒辦法再動手。
+say	[Vestri]\nThis item isn't even a challenge to upgrade. You can get humans to do this kind of beginner's stuff. Get them to refine it first.	[威斯特里]\n精煉這件道具根本毫無挑戰性。\n這種初學者的東西，交給人類去做就好。\n先叫他們精煉吧。
+say	[Vestri]\nCome on...\nBring me something\nthat presents an\nelement of risk!	[威斯特里]\n拜託……\n給我帶點有風險的東西來！
+say	[Vestri]\nArmor?!\nDidn't I tell\nyou that I only work\non Level 4 weapons?	[威斯特里]\n防具？！\n我不是跟你說過，我只處理4級武器嗎？
+say	[Vestri]\nYou can have a human\nBlacksmith work on that kind of stuff! Now, a Dwarf like me needs something that's more of a challenge!	[威斯特里]\n那種東西交給人類鐵匠就行了！\n像我這樣的矮人，需要更有挑戰性的東西！
+say	[Vestri]\nHey...\nDon't insult me by expecting me to work on anything less than a Level 4 weapon.	[威斯特里]\n喂……\n別想叫我處理4級以下的武器，這是在侮辱我。
+say	[Vestri]\nBring me a Level 4 weapon for me to work on next time, got it?	[威斯特里]\n下次帶4級武器來給我處理，懂嗎？
+say	[Vestri]\nOkay, let me give you the mandatory warning. If your weapon happens to be destroyed by chance during the upgrade, you'll never see the weapon again.	[威斯特里]\n好，我先給你必要的警告。\n如果你的武器在精煉時不幸毀掉，\n你就再也見不到那把武器了。
+say	[Vestri]\nThat also means that if the weapon is destroyed, any ^FF0000Cards^000000 inserted into the weapon will also be gone.	[威斯特里]\n這也表示，如果武器毀了，\n插在武器上的^FF0000卡片^000000也會一起消失。
+say	[Vestri]\nIf you understand,\nthen let's get on with it!	[威斯特里]\n如果你明白了，\n那就開始吧！
+menu	Sure, let's do it!	好，來吧！
+menu	N-no, I changed my mind!	不、不，我改變主意了！
+say	[Vestri]\nBah...!\nHow do you survive\nin this world with that\nkind of cowardice?!	[威斯特里]\n呸……！\n你這麼膽小，是怎麼在這世上活下來的？！
+say	[Vestri]\nOh, forget it.\nI know you're just being careful. Damn, I was just so eager to get\nto work!	[威斯特里]\n喔，算了。\n我知道你只是小心而已。\n可惡，我正迫不及待想開工呢！
+say	[Vestri]\nHuh...\nYou forgot to\nbring an Oridecon.\nHurry up and get one.	[威斯特里]\n咦……\n你忘了帶神之金屬。\n快去拿一個來。
+say	^3355FF*Clang Clang!*^000000	^3355FF*鏗鏘鏗鏘！*^000000
+say	[Vestri]\nMwahahaha~\nI've still got it!\nSo aren't you happy\nwith an even more\npowerful weapon?	[威斯特里]\n哇哈哈哈～\n我寶刀未老！\n武器變得更強了，\n你不開心嗎？
+say	[Vestri]\n^3355FF*Clang Clang!*^000000	[威斯特里]\n^3355FF*鏗鏘鏗鏘！*^000000
+say	[Vestri]\nWaaahhhhh!\nDear God, no!	[威斯特里]\n哇啊啊啊啊！\n天啊，不！
+say	[Vestri]\nI-It's alright!\nBad things happen\nsometimes. Let's just\nthink of it as both us\nof us having a bad day.\nYeah, no regrets!	[威斯特里]\n沒、沒關係！\n壞事偶爾也會發生。\n就當作我們倆今天都運氣不好吧。\n對，沒有遺憾！
+say	[Vestri]\nWell, my friend,\nif you ever visit my brothers, please give them my regards.\nTake care.	[威斯特里]\n好啦，朋友，\n如果你去拜訪我的兄弟們，\n請代我向他們問好。\n保重。
+say	[Vestri]\nHuh...\nI don't know how I can be much help to an adventurer like you. Aside from being a Blacksmith...	[威斯特里]\n咦……\n除了當鐵匠之外，\n我不知道還能幫你這樣的冒險者什麼忙……
+say	[Vestri]\nThere's nothing I enjoy more than upgrading high level weapons that are on the verge of breaking.	[威斯特里]\n我最愛的，就是精煉那些快要碎掉的高等級武器。
+say	[Vestri]\nDon't you like the idea of challenging the limit? To me, upgrading feels like climbing unconquered mountains!	[威斯特里]\n你不喜歡挑戰極限的感覺嗎？\n對我來說，精煉就像攀登無人征服過的高山！
+say	[Vestri]\nAlright. Perhaps I'm meant to help you out, so I'll upgrade a weapon for you. All you need to do is bring me the weapon and material.	[威斯特里]\n好吧。也許我命中注定要幫你，\n我就替你精煉一把武器吧。\n你只要把武器和材料帶來就行了。
+say	[Vestri]\nHere's the condition: You've got to bring me a Level 4 Weapon that's been upgraded to the point where it might break. Oh, and bring an Oridecon!	[威斯特里]\n條件是：你得帶一把已經精煉到可能會碎掉的4級武器來。\n喔，還要帶一個神之金屬！
+say	[Vestri]\nZzzz Zzzz Zzzz...	[威斯特里]\nZzzz Zzzz Zzzz……
+menu	...no, I am out.	……不了，我不幹了。
+say	[Vestri]\nIt's always a pleasure to engage myself in hard work, especially smithing.	[威斯特里]\n能投入辛苦的工作總是件樂事，\n尤其是打鐵。
+say	[Vestri]\nUpgrading is always enjoyable!\nI have no regrets when failure, and I'm always pleased when I'm successful. I'll upgrade everyday to make the best of my life~	[威斯特里]\n精煉永遠都很有趣！\n失敗了我不後悔，成功了我總是很開心。\n我要每天精煉，好好過我的人生～
+say	[Nordri]\nWhat...?\nI don't have any\nEluniums or Oridecons!	[諾德里]\n什麼……？\n我沒有任何鋁或神之金屬！
+say	[Nordri]\nVestri took them all. ^333333*Sigh*^000000 Those were my treasures, you know...	[諾德里]\n全被威斯特里拿走了。\n^333333*唉*^000000\n你知道嗎，那些可是我的寶貝……
+say	[Nordri]\nWhat's happening?\nI sense change in the winds, but what that change may be, I cannot tell.	[諾德里]\n發生什麼事了？\n我感覺到風向在變，\n但會是什麼樣的變化，我說不上來。
+say	[Nordri]\nShould I go into the cave to figure it out? Huh. This is most peculiar.	[諾德里]\n我該進洞窟去查個清楚嗎？\n哼，這真是太奇怪了。
+say	[Nordri]\nBwahahah!\nEven the gods know that we Dwarves are the most talented of artisans! Maybe it doesn't seem that way now, but someday we shall return.	[諾德里]\n哇哈哈哈！\n連眾神都知道我們矮人是最有天分的工匠！\n現在或許看不出來，但總有一天我們會再度崛起。
+say	[Nordri]\nVestri took them all.\nDon't you understand?	[諾德里]\n全被威斯特里拿走了。\n你不懂嗎？
+say	[Nordri]\nEh heh heh~\nIt's nice being in the Mjolnir Forest. To be surrounded by the quiet, peaceful air and not having to worry about anything...	[諾德里]\n嘿嘿嘿～\n待在妙勒尼森林真好。\n被安靜祥和的空氣包圍，什麼都不用煩惱……
+say	[Nordri]\nShouldn't you be on your way by now? Eh, it's none of my business.	[諾德里]\n你不是該上路了嗎？\n呃，這不關我的事。
+say	[Nordri]\nIf you have the Zeny to spare, why don't you buy some snacks for your travels? Perhaps some delicious Bananas, or even some Pumpkins...	[諾德里]\n如果你有多餘的Zeny，\n何不買些點心帶在路上吃？\n像是好吃的香蕉，或是南瓜……
+say	[Nordri]\nWhat business\ndo you have with\nme, human?	[諾德里]\n人類，你找我有什麼事？
+say	[Nordri]\nHuh.\nIf that's the case,\nthen leave me alone.	[諾德里]\n哼。\n既然如此，那就別煩我。
+say	[Nordri]\nHuh.\nThat's fine. Still...\nI'm surprised to see\nsuch a polite human.	[諾德里]\n哼。\n那也沒關係。不過……\n真沒想到會看到這麼有禮貌的人類。
+say	[Nordri]\nAh, you've brought\nme a Red Potion, just\nlike I asked. In return,\nI will tell you an old story.\nI'm sure you'll like it.	[諾德里]\n啊，你照我說的帶了紅色藥水來。\n作為回報，我來說個古老的故事給你聽。\n我相信你會喜歡的。
+say	[Nordri]\nThis is a legend about one\nof Thor's journeys into Utgard,\nland of the giants.	[諾德里]\n這是關於索爾前往巨人之地烏特加爾德的傳說。
+say	[Nordri]\nThere, he made a wager with their king in which he would challenge\nthe giants of their land in tests of skill and strength.	[諾德里]\n在那裡，他跟巨人國王打了個賭，\n要在技巧和力量的比試中挑戰那片土地上的巨人。
+say	[Nordri]\nThe first was an eating contest. Thor ate all of the meat on his table, but his opponent, Utgardaloki, ate his meat, the bones and even the plates.	[諾德里]\n第一場是大胃王比賽。\n索爾吃光了桌上所有的肉，\n但他的對手烏特加爾德-洛基\n連肉帶骨頭，甚至連盤子都吃掉了。
+say	[Nordri]\nIn truth, Thor was tricked, and the opponent that defeated him was not\nactually a giant. Illusion was used to disguise Thor's opponent, but I forget was it was. Do you know?	[諾德里]\n其實索爾被騙了，打敗他的對手並不是巨人。\n那是用幻術偽裝成索爾對手的東西，\n但我忘了那是什麼。你知道嗎？
+menu	Greed	貪婪
+menu	Sea	海洋
+menu	Blaze	烈火
+menu	Hog	豬
+say	[Nordri]\nYes, only a Blaze could have effortlessly consumed meat, bones and plates by burning. Of course!\nI remember now!	[諾德里]\n對，只有烈火才能輕鬆地把肉、骨頭和盤子都燒光吞掉。\n當然！\n我想起來了！
+say	[Nordri]\nThe next contest was a race. In that match, Thor's servant, Tialfi competed with the king's servant, Hugi. However, no matter how many matches they had, Hugi would win every time.	[諾德里]\n下一場是賽跑。\n在那場比賽中，索爾的僕人替爾匹和國王的僕人胡基比賽。\n然而，不管比了幾次，每次都是胡基贏。
+say	[Nordri]\nOnce again, illusion magic was\nused to disguise the competitor. Do you know what Tialfi was really racing against?	[諾德里]\n參賽者又一次被幻術偽裝了。\n你知道替爾匹真正的比賽對手是什麼嗎？
+menu	Language	語言
+menu	Thoughts	思想
+menu	Turtle	烏龜
+menu	Wolf	狼
+say	[Nordri]\nYes, right! Tialfi was racing 'thoughts!' Nothing can move faster than the speed of thought, so it's no wonder Tialfi would always lose.	[諾德里]\n對，沒錯！替爾匹是在跟「思想」賽跑！\n沒有東西能比思想的速度更快，\n難怪替爾匹每次都輸。
+say	[Nordri]\nFor the final contest, Thor would challenge an old woman in a wrestling match. At first, Thor thought his victory was assured, but he learned that he could not defeat the old crone.	[諾德里]\n最後一場比賽，索爾要跟一位老婆婆比摔角。\n起初，索爾以為自己贏定了，\n但他發現自己根本打不倒那個老太婆。
+say	[Nordri]\nOnce again, Thor was the victim\nof illusion magic. He didn't realize he wasn't actually wrestling with an old woman. Do you know what his opponent really was?	[諾德里]\n索爾又一次成了幻術的受害者。\n他沒發現自己其實不是在跟老婆婆摔角。\n你知道他的對手到底是什麼嗎？
+menu	Old Age	衰老
+say	[Nordri]\nYes, Thor was wrestling with 'Old Age!' No matter how strong anybody is, you can't fight against aging.	[諾德里]\n對，索爾是在跟「衰老」摔角！\n不管一個人多強，都無法對抗衰老。
+say	[Nordri]\nAfter Thor lost every match,\nthe king told him the truth about the contests. Thor grew furious, but it was too late. The king and the giants all vanished by then.	[諾德里]\n索爾每場比賽都輸了之後，\n國王才把比賽的真相告訴他。\n索爾勃然大怒，但已經太遲了。\n那時國王和巨人們都已經消失了。
+say	[Nordri]\nThere are two lessons\nto be learned from this tale. First, don't believe everything you see. Second, never be overconfident of your own power.	[諾德里]\n這個故事有兩個教訓。\n第一，不要相信你看到的一切。\n第二，永遠不要對自己的力量過度自信。
+say	[Nordri]\nThere will always be someone or something more powerful than you. It is important to always do your best and have an attitude of humility.	[諾德里]\n永遠都會有比你更強大的人或東西。\n重要的是永遠盡力而為，並保持謙虛的態度。
+say	[Nordri]\nTry to live as good a life as you can. Remember that you can't have everything that you want. Obssession and irrationality go hand in hand.	[諾德里]\n試著盡可能好好過生活。\n記住，你不可能得到想要的一切。\n執念和不理智總是形影不離。
+say	[Nordri]\nThank you for listening to my long story. If you meet someone with a dangerous obsession, please tell this story of Thor and the illusions of the giant king.	[諾德里]\n謝謝你聽我說了這麼長的故事。\n如果你遇到有危險執念的人，\n請把索爾和巨人國王幻術的故事告訴他。
+say	[Nordri]\nHuh...?\nI don't think that's right. Let me think, maybe I can remember it. Hopefully, it'll come to me sooner or later...	[諾德里]\n咦……？\n我想不是那樣。讓我想想，也許我想得起來。\n希望我遲早會想起來……
+say	[Nordri]\nShall we talk more of this once again after enjoying another Red Potion? Hahahahaha~	[諾德里]\n我們再喝一瓶紅色藥水之後，再來聊這個吧？\n哈哈哈哈哈～
+say	[Nordri]\nOooh...\nI'm sooo thirsty!	[諾德里]\n喔……\n我好～渴喔！
+say	[Nordri]\nHm, didn't I ask you to bring a Red Potion? There's no way I can tell any stories with such a dry throat~	[諾德里]\n嗯，我不是叫你帶紅色藥水來嗎？\n喉嚨這麼乾，我哪能說故事呢～
+say	[Nordri]\nOdd. Recently, too many humans have been interested in meeting with me and my brothers. Still, I cannot say their visits have been unpleasant.	[諾德里]\n奇怪。最近有太多人類想來見我和我的兄弟們。\n不過，我也不能說他們的來訪讓人不愉快。
+say	[Nordri]\nI'm a little thirsty. Would you bring me a Red Potion. If you do that for me, I will tell you an important story. Heh heh heh~	[諾德里]\n我有點渴。你能帶一瓶紅色藥水來給我嗎？\n如果你肯幫我，我就告訴你一個重要的故事。\n嘿嘿嘿～
+say	[Nordri]\nZzzz Zzzz...	[諾德里]\nZzzz Zzzz……
+say	[Nordri]\nAh, you've brought\nme a Red Potion...?\nIn return, I will\ntell you an old story.\nI'm sure you'll like it.	[諾德里]\n啊，你帶紅色藥水來了……？\n作為回報，我來說個古老的故事給你聽。\n我相信你會喜歡的。
+say	[Nordri]\nThere is a story of a Dwarf named Alvis who contained more knowledge than a library and was braver than Siegfried the warrior.	[諾德里]\n有個故事，講的是一個叫阿爾維斯的矮人，\n他的學識比一座圖書館還多，\n比戰士齊格飛還勇敢。
+say	[Nordri]\nUnfortunately...\nHe was too ambitious.\nHe fell in love with Thrud, Thor's first daughter, at first sight.	[諾德里]\n可惜……\n他野心太大了。\n他對索爾的長女特魯德一見鍾情。
+say	[Nordri]\nHe asked Thor for permission to marry Thrud, but as was expected, Thor refused. Alvis should have given up there, but he didn't.	[諾德里]\n他請求索爾允許他娶特魯德，\n不出所料，索爾拒絕了。\n阿爾維斯本該就此放棄，但他沒有。
+say	[Nordri]\nSo Thor decided to test his knowledge by asking him some questions. The first question was, 'What is the name of the ground in human terms?' Do you know the answer?	[諾德里]\n於是索爾決定問他幾個問題，考驗他的學識。\n第一個問題是：「地面在人類的語言中叫什麼？」\n你知道答案嗎？
+menu	Ymir's body	尤彌爾的身體
+menu	Lane	道路
+menu	Universe	宇宙
+say	[Nordri]\nYes, that's right, 'Earth.' Alvis was able to also answer Thor's question correctly.	[諾德里]\n對，沒錯，就是「大地」。\n阿爾維斯也正確回答了索爾的問題。
+say	[Nordri]\nThor then gave Alvis another question. What is the giant's term for the round shell that covers the earth?	[諾德里]\n接著索爾又問了阿爾維斯另一個問題。\n覆蓋大地的圓形外殼，在巨人的語言中叫什麼？
+menu	Ymir's Head	尤彌爾的頭顱
+menu	Cloud Factory	雲的工廠
+menu	High House	高處之屋
+say	[Nordri]\nThat's it, 'High House.' Since the giants are so huge, it might have looked that way to them.	[諾德里]\n就是這個，「高處之屋」。\n因為巨人非常巨大，在他們看來大概就是那樣吧。
+say	[Nordri]\nSo Thor gave him another question. What is the term for the ball that rises in the sky at night, as used by the gods?	[諾德里]\n於是索爾又問了一個問題。\n夜晚升上天空的那顆球，在眾神的語言中叫什麼？
+menu	Circling Wheel	旋轉之輪
+menu	Moon	月亮
+menu	False Sun	假太陽
+menu	Fast Stranger	疾行的旅人
+say	[Nordri]\nYes! Gods refer to the\nmoon as the 'false sun.'\nAlthough Alvis answered all of Thor's questions, he didn't notice the sun was rising.	[諾德里]\n沒錯！眾神把月亮稱為「假太陽」。\n雖然阿爾維斯答對了索爾所有的問題，\n他卻沒發現太陽已經升起了。
+say	[Nordri]\nYes...\nThor prolonged his test so that Alvis would be turned to stone\nonce the sun rose.	[諾德里]\n是的……\n索爾故意拖長考驗，\n好讓阿爾維斯在太陽升起時變成石頭。
+say	[Nordri]\nThere are two\nthings we can learn\nfrom this story. First, do not covet something to the point of challenging fate or the gods.	[諾德里]\n從這個故事，我們能學到兩件事。\n第一，不要貪求某樣東西到挑戰命運或眾神的地步。
+say	[Nordri]\nSecondly, do not have too much pride in yourself. No matter how much ability or talent you may have, you cannot get everything\nyou want.	[諾德里]\n第二，不要太過自傲。\n不管你多有能力或天分，\n都不可能得到你想要的一切。
+say	[Nordri]\nIt's most\nimportant to live a\ngood and virtuous life. It's great to achieve your desires, but be aware that some desires are not meant to be fulfilled.	[諾德里]\n最重要的是過著善良正直的生活。\n實現願望固然很好，\n但要明白，有些願望注定不會實現。
+say	[Nordri]\nThank you for listening to my long story. If you meet anyone afflicted with an insatiable desire, please tell him this story of Thor and Alvis, a brave yet very defiant Dwarf.	[諾德里]\n謝謝你聽我說了這麼長的故事。\n如果你遇到被無止盡的慾望折磨的人，\n請把索爾和阿爾維斯這個勇敢卻非常叛逆的矮人的故事告訴他。
+say	[Nordri]\nYou're funny, leave me alone.	[諾德里]\n你真好笑，別煩我。
+say	[Nordri]\nZzzz Zzzz Zzzz...	[諾德里]\nZzzz Zzzz Zzzz……
+say	[Nordri]\nI am Nordri,\nDwarven Blacksmith.	[諾德里]\n我是諾德里，\n矮人鐵匠。
+say	[Nordri]\nI am in charge of this Northern part of Mount Mjolnir. If you wish to pass, you must first secure my approval!	[諾德里]\n我負責妙勒尼山脈的北部。\n如果你想通過，就得先得到我的同意！
+say	[Nordri]\nHo ho ho...\nCalm down, it\nwas only a joke.\nHahahahaha!	[諾德里]\n呵呵呵……\n冷靜點，只是開個玩笑。\n哈哈哈哈哈！
+say	======== God Seal Status ========	======== 神器封印狀態 ========
+say	{*} Seal: {*}	{*}封印：{*}
+say	 \n======= Your Seal Status ========	 \n======= 你的封印狀態 ========
+say	^ff0000Sleipnir Seal: Not Completed^000000	^ff0000史雷普尼爾封印：未完成^000000
+say	^00ff00Sleipnir Seal: Completed^000000	^00ff00史雷普尼爾封印：已完成^000000
+say	^ff0000Megingjard Seal: Not Completed^000000	^ff0000雷神腰帶封印：未完成^000000
+say	^00ff00Megingjard Seal: Completed^000000	^00ff00雷神腰帶封印：已完成^000000
+say	^ff0000Brisingamen Seal: Not Completed^000000	^ff0000女神頸鍊封印：未完成^000000
+say	^00ff00Brisingamen Seal: Completed^000000	^00ff00女神頸鍊封印：已完成^000000
+say	^ff0000Mjolnir Seal: Not Completed^000000	^ff0000雷神之錘封印：未完成^000000
+say	^00ff00Mjolnir Seal: Completed^000000	^00ff00雷神之錘封印：已完成^000000

@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_18.txt
+say	[Est]\nTake care of yourself.	[艾絲特]\n請多保重。
+say	[Rookie]\nIt's unfortunate, but it is what it is.\nWe also have a company job to do, so we can't just sit around and play.\nSee you when it's all resolved.	[小蟲]\n雖然很可惜，但也沒辦法。\n我們也有公司的工作要做，不能一直閒著玩。\n等事情解決了再見吧。
+say	Someone is giving a speech in a loud voice.	有人正在大聲地演講。
+say	[Mini Elly]\nPlease take it out of the bag and put it on top of my head.	[迷你愛麗]\n請把我從包包裡拿出來，放在頭上。
+say	[Mini Elly]\nI've received a signal that you've arrived at your local coordinates.\nIs this the location I called you to?	[迷你愛麗]\n我收到訊號，您已經抵達當地座標了。\n這裡就是我呼叫您來的地方嗎？
+menu	Correct	沒錯
+say	[{*}]\nRight, here we are.	[{*}]\n對，就是這裡。
+say	[{*}]\nI don't think it's here.	[{*}]\n我覺得不在這裡。
+say	[Mini Elly]\nThat's odd, but it seems to fit with the information coming from Mini Elly right now, so let's check around.	[迷你愛麗]\n雖然很奇怪，但這跟迷你愛麗現在收到的資訊好像吻合，我們在附近查看一下吧。
+say	[Mini Elly]\nDoes the guest see anything suspicious?\nI've never seen anyone who was neither an intruder nor a guest, but I know that those masked people are suspicious.	[迷你愛麗]\n客人有看到什麼可疑的東西嗎？\n我從沒見過既不是入侵者也不是客人的人，但我知道那些戴面具的人很可疑。
+say	[{*}]\nThose people are residents here...	[{*}]\n那些人是這裡的居民啦……
+say	[Mini Elly]\nIsn't that an interesting outfit?\nI'll remember that.	[迷你愛麗]\n那不是很有趣的打扮嗎？\n我會記住的。
+say	[Spokesman]\n...No.\nWe're not talking about peace with your neighbors or anything like that.\nWhat we need is a slightly better future.	[演講者]\n……不是的。\n我們不是在談什麼跟鄰居和平相處之類的事。\n我們需要的，是稍微好一點的未來。
+say	[Spokesman]\nIf this isn't repetition, what else can you call it?\nHow can we ignore this when it's clearly a sign of a divided country?	[演講者]\n如果這不叫重蹈覆轍，還能叫什麼？\n這明明就是國家分裂的徵兆，我們怎能視而不見？
+say	[Spokesman]\nWhy did this happen?\nWhy can't you respect the other person?\nI'm sure everyone has their own thoughts, but I'd say this.	[演講者]\n為什麼會變成這樣？\n為什麼不能尊重對方？\n我相信每個人都有自己的想法，但我要這麼說。
+say	[Spokesman]\nWhat does it mean to you as a citizen of this country to entrust all your values to your birth lineage and commit violence against it?\nWhat does it mean to you?	[演講者]\n身為這個國家的國民，把自己所有的價值都交給出身血統，還因此對人施暴，這對你來說代表什麼？\n對你來說到底代表什麼？
+say	[Spokesman]\nDon't you think it's strange to get angry over such a story?	[演講者]\n為了這種事情生氣，你們不覺得很奇怪嗎？
+say	[Spokesman]\nI don't wish for you to fight.\nUnless we all come together, we have no future.	[演講者]\n我不希望你們爭鬥。\n除非我們團結一心，否則就沒有未來。
+say	The speaker continued their speech without paying any attention to the voice from the audience.	演講者完全不理會台下觀眾的聲音，繼續演講。
+say	[Mini Elly]\nIt's interesting. There are quite a few people wearing masks. It seems like even if we all have the same face like us, we can still distinguish each other.	[迷你愛麗]\n真有趣，有不少人戴著面具。看來即使大家都像我們一樣長著同一張臉，還是能分辨彼此呢。
+say	[Mini Elly]\nWhy is this person interrupting someone who is saying the right thing?	[迷你愛麗]\n這個人為什麼要打斷說正確話的人呢？
+say	[{*}]\nBecause I believe it's not right.	[{*}]\n因為我認為那不對。
+say	[Mini Elly]\nIt seems like the fuss is getting louder.\nEveryone seems to think they're right and don't want to listen to what anyone else has to say.	[迷你愛麗]\n吵鬧聲好像越來越大了。\n每個人都覺得自己是對的，不想聽別人說話。
+say	[Mini Elly]\nThe noise seems to be getting louder than before.	[迷你愛麗]\n吵鬧聲好像比剛才更大了。
+say	[Nervous Priest]\nWhat should we do... Should we intervene?	[焦急的神官]\n怎麼辦……我們該出面制止嗎？
+say	The speech knows no end.\nThe atmosphere around is hostile.	演講沒完沒了。\n周圍的氣氛充滿敵意。
+say	The speech knows no end.\nThe unfortunate priest is looking the other way.	演講沒完沒了。\n可憐的神官把目光移開了。
+say	[Masked Person]\nSomeone here gave a speech while wearing a mask?\nHmmm...	[戴面具的人]\n有人在這裡戴著面具演講？\n嗯……
+say	[Masked Person]\nDon't get me wrong, you outsiders might not know it, but we recognize each other through this half-covered mask.	[戴面具的人]\n別誤會，你們外地人可能不知道，但我們是靠這半遮的面具認出彼此的。
+say	[Masked Person]\nHe's a brave man, no disguise.\nYou're probably the only one who can't tell the difference between him and me.	[戴面具的人]\n他是個勇敢的人，沒有偽裝。\n大概只有你分不出他跟我的差別吧。
+say	[Masked Person]\nFreya is love.	[戴面具的人]\n菲依雅即是愛。
+say	Where did the droopy Elly go?	垂頭喪氣的愛麗跑到哪去了？
+say	[Girl]\nOh my! Everyone is running away!	[少女]\n天啊！大家都在逃跑！
+say	[Guard Gala]\nWe'll talk about that in a minute.	[保安隊員 加拉]\n那件事我們待會再談。
+say	[Guard Izu]\nSigh...	[保安隊員 伊茲]\n唉……
+say	- You can't proceed with the quest because you have too many items in your possession. -	- 您身上的物品太多，無法進行任務。 -
+say	[Nervous Priest]\n...?\nOh, did you hear me, I'm sorry.	[焦急的神官]\n……？\n啊，您聽到了嗎？真不好意思。
+say	[Nervous Priest]\nUm... Well, you see. There have been a lot of these kinds of disturbances lately.	[焦急的神官]\n嗯……這個嘛，最近發生了很多這類的騷動。
+say	[Nervous Priest]\nSo... Is the adventurer visiting Rachel for the first time?	[焦急的神官]\n那麼……冒險家是第一次來拉赫嗎？
+say	[Nervous Priest]\nWell...\nI'm not sure how much you know about Arunafeltz, but...\nAre you aware of any disputes between residents of... origin...	[焦急的神官]\n這個……\n我不確定您對阿盧納貝茲了解多少……\n您知道居民之間因為……出身……而起的紛爭嗎？
+menu	I've heard	我有聽說
+say	[Nervous Priest]\nOkay, shamefully... this is an ongoing situation.\nI've seen some people doing this kind of stump speech lately...	[焦急的神官]\n是的，說來慚愧……這是正在發生的狀況。\n最近我看到有些人在做這種街頭演講……
+say	[Nervous Priest]\nI've had people interrupt me like that.\nBut as much as I'd like to stop them, I can't, as you can see...	[焦急的神官]\n我也曾被人那樣打斷過。\n不過如您所見，雖然我很想阻止他們，卻辦不到……
+say	[Nervous Priest]\n...for fear of being seen as siding with the ruling class, the migrants.\nBut that doesn't mean you can pretend you didn't see it...	[焦急的神官]\n……因為怕被看成是站在統治階層、也就是移民那一邊。\n但這也不代表可以裝作沒看到……
+say	[Nervous Priest]\nOnce again, I was nervously watching a speech by someone I had never seen before, and before I knew it,...	[焦急的神官]\n這次我又緊張地看著一個從沒見過的人演講，結果一回神……
+say	[Nervous Priest]\n...	[焦急的神官]\n……
+say	[Nervous Priest]\nThis is bad...\nAdventurer, have you ever...	[焦急的神官]\n這下糟了……\n冒險家，您有沒有……
+menu	You want me to stop?	要我去阻止嗎？
+say	[Nervous Priest]\n..May the protection of Freya be upon us.	[焦急的神官]\n……願菲依雅保佑我們。
+say	What should we do?	該怎麼做呢？
+menu	Please try to be quiet.	請安靜一點。
+menu	What's wrong with you? Why are you behaving like this?	你們是怎麼了？為什麼要這樣？
+menu	Hey, you pot-bellied old man over there!	喂，那邊那個大肚子的老頭！
+say	[Stuffed Crowd]\nWho are you calling an old man?	[群眾裡的胖子]\n你叫誰老頭啊？
+menu	What is it? It's an adventurer.	怎樣？我是冒險家。
+say	[Stuffed Crowd]\nHuh? Who wasn't an adventurer in their youth?\nHow far have you been? I'm the guy who climbed to the top of the Thor volcano up there.\nNot like those fragile natives.	[群眾裡的胖子]\n哈？誰年輕時沒當過冒險家？\n你去過多遠的地方？我可是爬上那邊托爾火山頂的人。\n可不像那些弱不禁風的原住民。
+menu	I am at the Temple of Sessrumnir	我在瑟斯隆尼勒神殿
+say	[{*}]\nI am at the Temple of Sessrumnir, and...	[{*}]\n我在瑟斯隆尼勒神殿，而且……
+say	[Girl]\nSecurity officer! There he is!	[少女]\n保安隊員！他在那裡！
+say	[Stuffed Crowd]\nGoodness, who called for security again?	[群眾裡的胖子]\n天哪，又是誰叫保安隊來的？
+say	[Guard Gala]\nI heard there was a fight, so I came to see...\nAdventurer?	[保安隊員 加拉]\n聽說有人打架，我就過來看看……\n冒險家？
+say	[Nervous Priest]\nOh, no, no, no! Adventurer here is trying to help me...\nAh, I am Priest Junok. I have returned to Sessrumnir this time.	[焦急的神官]\n啊，不、不、不是的！這位冒險家是在幫我……\n啊，我是神官朱洛。這次回到瑟斯隆尼勒來。
+say	[{*}]\n{*}.\nAdventurer.	[{*}]\n{*}。\n是冒險家。
+say	[Guard Gala]\nThank you.\nWith the atmosphere being so grim these days...	[保安隊員 加拉]\n謝謝你。\n最近氣氛這麼緊張……
+menu	What exactly is going on?	到底發生什麼事了？
+say	[{*}]\nWhat on earth is happening?\nTo think such a brawl is happening...	[{*}]\n到底發生什麼事了？\n竟然會有這樣的鬥毆……
+say	The security officer and the priest paused for a moment, looked around, exchanged glances, and nodded in agreement.	保安隊員和神官停頓了一下，環顧四周，互相交換眼神後點頭同意。
+say	[Junok]\nAdventurer, what did you say earlier at the Temple of Sethrunir?\nSince I also have something to attend to at the temple, it seems like a good idea to have a chat over there for a while.\nLet's continue talking in front of the temple.	[朱洛]\n冒險家，您剛才說在瑟斯隆尼勒神殿是嗎？\n既然我在神殿也有事要辦，不如到那邊聊一會兒吧。\n我們到神殿前面繼續談。
+say	[Junok]\nI'll follow you shortly.\nSee you at <NAVI>[in front of the temple]<INFO>ra_temple,72,54,0,101,0</INFO></NAVI>.	[朱洛]\n我隨後就到。\n在<NAVI>[神殿前面]<INFO>ra_temple,72,54,0,101,0</INFO></NAVI>見。
+say	[Mini Elly]\nGuest, just a moment, please.	[迷你愛麗]\n客人，請稍等一下。
+menu	Elly, what's going on?	愛麗，怎麼了？
+menu	Because of the clues?	是因為線索嗎？
+say	[Mini Elly]\nWell, that's one thing.	[迷你愛麗]\n嗯，那是其中一個原因。
+say	[Mini Elly]\nYou've been here before, right?	[迷你愛麗]\n您以前來過這裡，對吧？
+say	[Mini Elly]\nI've been getting some strange looks on the way here. I'm sure my guest felt it too...\nIs it a neighborhood with a lot of people with that kind of outlook?	[迷你愛麗]\n來這裡的路上，一直有人用奇怪的眼神看我們。我想客人應該也感覺到了……\n這一帶有很多抱著那種想法的人嗎？
+menu	That wasn't the case.	以前不是這樣的。
+say	[Mini Elly]\nCould they be associated with the 'intruders'?	[迷你愛麗]\n他們會不會跟「入侵者」有關？
+say	[Mini Elly]\nDo you think they recognized the guest?	[迷你愛麗]\n您覺得他們認出客人了嗎？
+say	[{*}]\nThey doesn't.	[{*}]\n他們沒認出來。
+say	[Junok]\nAdventurer, why are you thinking so deeply?	[朱洛]\n冒險家，您在想什麼想得這麼入神？
+menu	It's nothing	沒什麼
+say	[Junok]\nAnyway... it seems like we can talk a bit more quietly here.	[朱洛]\n總之……在這裡應該可以安靜一點說話了。
+say	[Junok]\nI've only just returned to Rachel, so I don't know, but...\nIt's gotten pretty ugly compared to what it used to be.	[朱洛]\n我也才剛回到拉赫，所以不太清楚……\n但跟以前比起來，情況變得相當糟糕。
+say	[Junok]\nThe conflict between natives and migrants is growing.\nThere are some people who are a little more... out there than usual, who are openly encouraging it.	[朱洛]\n原住民和移民之間的衝突越來越嚴重。\n還有一些比平常更……偏激的人，公開地煽動對立。
+say	[Junok]\nThere are also those who, if detained by security for reasons that could have led to a fight for other reasons, would label all as your natives, your immigrants... and use that as an excuse.	[朱洛]\n還有些人，明明是因為別的原因起衝突而被保安隊拘留，卻把一切都歸咎於你是原住民、你是移民……拿來當藉口。
+say	[Junok]\nI am making efforts to resolve this, but...	[朱洛]\n我也在努力想辦法解決，但是……
+say	[Guard Gala]\nRecently, unidentified individuals have been attempting to invade the Temple of Sethrunir.	[保安隊員 加拉]\n最近有身分不明的人一直企圖入侵瑟斯隆尼勒神殿。
+say	[Guard Gala]\nIt's one thing to keep trying to break into the most secure temple in the capital city of Rachel, but...	[保安隊員 加拉]\n一直想闖進拉赫首都戒備最森嚴的神殿也就算了，但是……
+say	[Guard Gala]\nWith the temple currently on high alert to deal with them, there are times when we're unable to respond promptly to civilian disputes.	[保安隊員 加拉]\n神殿目前為了對付他們處於高度警戒，有時就無法及時處理民眾之間的紛爭。
+say	[Guard Gala]\nGiven the uncertainty of how far it might escalate and where such incidents might suddenly emerge, we can't rashly resort to a full-scale response...\nExpanding the security force excessively isn't a viable option either.	[保安隊員 加拉]\n不知道事態會擴大到什麼程度，也不知道這種事件會突然在哪裡冒出來，所以不能貿然全面應對……\n過度擴編保安隊也不可行。
+say	[Guard Gala]\nIt's a truly difficult situation... Huh?	[保安隊員 加拉]\n真是兩難的局面……咦？
+say	[Guard Gala]\nThey're attacking in broad daylight again! Let's go!\nAdventurer, please come with us!	[保安隊員 加拉]\n他們又在大白天來襲擊了！走吧！\n冒險家，請跟我們一起來！
+menu	Why would you trust me?	你為什麼會相信我？
+say	[{*}]\nDo you even know who I am?\nWhat if they're intruders?	[{*}]\n你們真的知道我是誰嗎？\n萬一我是入侵者呢？
+say	[Guard Gala]\nI've been guarding the temple for quite a long time.\nWould you have told this story to someone you didn't even know?	[保安隊員 加拉]\n我守護神殿已經很久了。\n你會對一個完全不認識的人說這些事嗎？
+say	[Guard Gala]\nLet's hurry!	[保安隊員 加拉]\n快走吧！
+say	[Mini Elly]\nYou look familiar, do I know you?	[迷你愛麗]\n您看起來好眼熟，我認識您嗎？
+say	[Mini Elly]\nYou found me faster than I expected.	[迷你愛麗]\n您比我預想的還要快找到我呢。
+menu	You still don't know the situation at the mansion, do you?	你還不知道宅邸那邊的狀況吧？
+say	[{*}]\nThe ones dispatched to the mansion could be from a different team...	[{*}]\n被派去宅邸的可能是另一個小隊……
+say	[Guard Izu]\nYou are surrounded! Surrender!	[保安隊員 伊茲]\n你們被包圍了！投降吧！
+say	[Heart Hunter]\nHmph, calling this a surround. Just as the rumors say.	[邪心獵人]\n哼，這也叫包圍。果然跟傳聞說的一樣。
+say	[Guard Izu]\nWhat? You guys have failed and run away a whopping 14 times so far!	[保安隊員 伊茲]\n什麼？你們到目前為止已經失敗逃跑了整整14次！
+say	[Guard Calsort]\nIt's actually 15 times.	[保安隊員 卡爾索特]\n其實是15次。
+say	[Heart Hunter]\nThat was our rookie scouts we sent!\nNow we've mapped out all your patrol routes. Be prepared.	[邪心獵人]\n那些是我們派出的菜鳥偵察兵！\n現在我們已經摸清你們所有的巡邏路線了。做好覺悟吧。
+say	[Guard Gala]\nWe'll have to change tactics.	[保安隊員 加拉]\n看來得改變戰術了。
+say	[Heart Hunter]\n...	[邪心獵人]\n……
+say	[Guard]\n...	[保安隊員]\n……
+say	[Heart Hunter]\nThis time it's over! The special forces are already at the temple...	[邪心獵人]\n這次你們完了！特種部隊已經到神殿了……
+say	[Marshal Chive]\nIf it's the special forces, are these the ones?	[隊長 奇夫]\n你說的特種部隊，是這些傢伙嗎？
+say	[Guard Gala]\nSeems like it's over.	[保安隊員 加拉]\n看來結束了。
+say	[Heart Hunter]\n...Next time, we'll definitely succeed!	[邪心獵人]\n……下次我們一定會成功！
+say	[Guard Gala]\n...\nIt's strange indeed. They've been coming in so carelessly, so conspicuously, multiple times, and now they're resorting to such obvious lies and theatrics.\nEven placing bait has become suspicious at this point.	[保安隊員 加拉]\n……\n真的很奇怪。他們已經好幾次這麼粗心又招搖地闖進來，現在還用這麼明顯的謊言和把戲。\n到了這個地步，連放誘餌都顯得可疑了。
+say	[Guard Gala]\nWhere did they send them...	[保安隊員 加拉]\n他們到底把人派到哪裡去了……
+menu	The truth is, the reason I came to Rachel was...	其實我來拉赫的原因是……
+say	[{*}]\nI've come to find those who are connected to them...	[{*}]\n我是來找跟他們有關的人……
+say	[Junok]\nI see. Was there a connection?	[朱洛]\n原來如此。有什麼關聯嗎？
+say	[{*}]\nNot so much a connection, but rather...	[{*}]\n與其說是關聯，倒不如說……
+say	I explained that I couldn't give a full explanation of the situation, but that their purpose was to break in.	我說明了雖然無法完整解釋狀況，但他們的目的是闖入。
+say	[Guard Gala]\nHmmm...\nHave you met Niren?\nSince it's been a while since you dropped by, you probably haven't greeted everyone yet.	[保安隊員 加拉]\n嗯……\n你見過尼樂研大神官了嗎？\n你好久沒來了，大概還沒跟大家打過招呼吧。
+say	[Guard Gala]\nNot forcing you or anything, but...\nAnyway, you have to go in and see them eventually. Why not pay a visit while you're here?	[保安隊員 加拉]\n我不是要勉強你啦……\n反正你遲早都得進去見她。既然來了，何不順便拜訪一下？
+say	[Guard Gala]\nLet's discuss the details... over there.	[保安隊員 加拉]\n詳細情形……我們到那邊再談吧。
+say	[Eridanus]\nHaha, the main gate is that way, adventurer.\nYou have to climb the stairs.	[艾力達]\n哈哈，正門在那邊喔，冒險家。\n你得爬樓梯上去。
+say	[Eridanus]\nMaintenance work, as you can see.\n...But I'm feeling a little uneasy.	[艾力達]\n如你所見，我在做維修工作。\n……不過我覺得有點不安。
+say	[Eridanus]\nHmm. You're an adventurer.\nI've been hearing a strange noise coming from the holy ground recently.	[艾力達]\n嗯，你是冒險家吧。\n最近我一直聽到聖地裡傳來奇怪的聲音。
+say	[Eridanus]\nI think it's because of the accident a while ago...	[艾力達]\n我想是因為前陣子那場意外……
+say	[Eridanus]\n(In a low voice)\nThere was a tiny accident of mana leakage in there.\nThe higher-ups are trying to hush it up, but I heard the accident caused some monster emergence.	[艾力達]\n（壓低聲音）\n裡面發生過一起小小的魔力外洩意外。\n上頭想把這件事壓下來，但我聽說那場意外導致魔物出現了。
+say	[Eridanus]\nMy superiors dismissed it as a hogwash,\nbut listen.\n...Can't you hear this strange noise coming from below?	[艾力達]\n我的上司說那是胡說八道，\n但你聽。\n……你沒聽到下面傳來的怪聲嗎？
+say	[Eridanus]\nIf this really is a monster, it means there's a monster trapped in the holy temple, which is a big problem.\nUgh...	[艾力達]\n如果這真的是魔物，就代表神聖的神殿裡關著魔物，那可是大問題。\n唉……
+say	[Eridanus]\nOh right! You can get rid of the monster for our goddess!\nI'm sure the higher-ups will reprimand me for being indulgent, but I can't turn my eyes away from a monster problem!	[艾力達]\n對了！你可以為了我們的女神消滅魔物！\n我相信上頭會罵我太放縱，但魔物的問題我不能視而不見！
+say	[Eridanus]\nWe should step up for the pope!\nSo? Are you up for it?	[艾力達]\n我們應該為教皇挺身而出！\n怎麼樣？你願意嗎？
+say	[Eridanus]\nThere would be fanatics who went mad and became monsters.\nKill ^4d4dffIsilla, Vanberk, and Hodremlin^000000.	[艾力達]\n裡面應該有發瘋變成魔物的狂信者。\n請消滅^4d4dff伊西拉、潘貝勒克和異型^000000。
+say	[Eridanus]\nGrr, I can't just stand by when monsters are rampaging in there...!	[艾力達]\n嘖，魔物在裡面肆虐，我不能就這樣袖手旁觀……！
+say	[Eridanus]\nThank you for doing this.\nPlease be careful.\nTake this ventilation shaft. It leads to the place where monsters are running amok.	[艾力達]\n謝謝你願意幫忙。\n請小心。\n從這個通風口進去，就能通到魔物橫行的地方。
+say	[Guard Dent]\n<FONT SIZE = 16><B>Hold on!!</FONT></B>\n<FONT SIZE = 14>Hey!</FONT>\nCan't you see the line?\n^e5555eIf you're here to see ^000000Niren^000000, then follow the order!	[保安隊員 丹特]\n<FONT SIZE = 16><B>等一下！！</FONT></B>\n<FONT SIZE = 14>喂！</FONT>\n你沒看到在排隊嗎？\n^e5555e如果你是來見^000000尼樂研大神官^000000的，就照順序排隊！
+say	[Elly]\nThere are really a lot of people.\nBut it'll be a problem if we don't meet Niren soon.	[愛麗]\n人真的好多喔。\n可是如果不趕快見到尼樂研大神官就麻煩了。
+menu	It's said to be an urgent matter.	聽說是緊急的事。
+say	[Guard Dent]\n<FONT SIZE = 16><B>What?</FONT></B>\n<FONT SIZE = 14>I'm in a hurry too, you know?</FONT>	[保安隊員 丹特]\n<FONT SIZE = 16><B>什麼？</FONT></B>\n<FONT SIZE = 14>我也很趕好嗎？</FONT>
+say	[Guard Dent]\n<FONT SIZE = 14><B>Ugh~</FONT></B>\nDo you even know how many times I've been dispatched to stop fights just today alone?!\nPeople keep fighting left and right, and it's driving us crazy too!	[保安隊員 丹特]\n<FONT SIZE = 14><B>唉～</FONT></B>\n你知道光是今天我就被派去勸架幾次了嗎？！\n大家到處打來打去，我們也快被搞瘋了！
+say	[Guard Dent]\nThey don't even pretend to listen when we try to stop the fights!\nThey've been fighting over whether they're ^e5555eimmigrants^000000 or ^e5555enatives^000000 for ages, but these days, it's really no joke!	[保安隊員 丹特]\n我們去勸架時，他們連裝個樣子聽都不肯！\n他們為了自己是^e5555e移民^000000還是^e5555e原住民^000000吵了好久，但最近真的不是開玩笑的！
+say	[Guard Dent]\nThey start yEllyng about ^e5555ediscrimination^000000 against natives as soon as we say anything...\nJust thinking about it makes my headache.	[保安隊員 丹特]\n我們一開口，他們就開始大喊對原住民有^e5555e歧視^000000……\n光想到就頭痛。
+say	[Security Officer Dent]\nHow have you been lately? Neil?	[保安隊員 丹特]\n最近過得怎麼樣？尼爾？
+say	[Guard Dent]\nHow have you been lately? Neil?	[保安隊員 丹特]\n最近過得怎麼樣？尼爾？
+say	[Guard Dent]\nSigh~\nIf only everyone would stop fighting for once...	[保安隊員 丹特]\n唉～\n要是大家能有一次不吵架就好了……
+say	[Guard Neil]\n<FONT SIZE = 14><B>Hey, cut it out!</FONT></B>\nBut still, you're better than me.\nYou know as well as I do that. I'm a native.	[保安隊員 尼爾]\n<FONT SIZE = 14><B>喂，別說了！</FONT></B>\n不過你還算比我好啦。\n你跟我一樣清楚，我是原住民。
+say	[Guard Neil]\nBefore I even start talking, they tell me to call another security guard from a native.	[保安隊員 尼爾]\n我話都還沒開始說，他們就叫我去找別的原住民出身的保安隊員來。
+say	[Guard Neil]\nI'm tired of hearing things like 'Do you even know who I am?' when it comes to my native background.\nWhat do they even think the security guard is for!	[保安隊員 尼爾]\n講到我原住民的出身，就一直聽到「你知道我是誰嗎？」這種話，我已經聽膩了。\n他們到底以為保安隊是幹嘛的！
+say	[Guard Neil]\nTo be honest, things have been really strange lately.\nEven people who never caused these problems before are getting involved in fights, turning small fights into big ones.	[保安隊員 尼爾]\n老實說，最近情況真的很奇怪。\n連以前從來不惹這種麻煩的人都捲進打架裡，把小衝突鬧成大事。
+say	[Guard Neil]\nExactly!\nIt's been chaotic everywhere lately.\nNow that I think about it, I also came to the temple yesterday.\nThe priest over there is the one who called me yesterday, right?\nHow's the temple these days?	[保安隊員 尼爾]\n就是說啊！\n最近到處都很亂。\n這麼說來，我昨天也有來神殿。\n那邊那位神官就是昨天叫我來的人吧？\n神殿最近怎麼樣？
+say	[Guard Neil]\nExactly!\nThings have been chaotic everywhere lately.\nCome to think of it, I was also at the temple yesterday.\nWas the priest there the one who called me yesterday?\nHow's the temple these days?	[保安隊員 尼爾]\n就是說啊！\n最近到處都很亂。\n這麼說來，我昨天也有來神殿。\n昨天叫我來的就是那邊那位神官嗎？\n神殿最近怎麼樣？
+say	[Guard Neil]\nAh~\nNiren seems to be very busy...	[保安隊員 尼爾]\n啊～\n尼樂研大神官好像非常忙……
+say	[High Priestess Niren]\nNeil, did you happen to see ^e5555eMaram^000000 today?	[尼樂研大神官]\n尼爾，你今天有看到^e5555e馬藍^000000嗎？
+say	[Guard Neil]\nMaram?\nI think I saw him around the ^e5555eplaza^000000 on my way to the temple earlier...	[保安隊員 尼爾]\n馬藍？\n我剛才來神殿的路上，好像在^e5555e廣場^000000附近看到他……
+say	[Guard Neil]\nI'm not sure if he's still at the plaza, but maybe we could ask the people there to find out where Maram went?	[保安隊員 尼爾]\n我不確定他是不是還在廣場，不過或許可以問問那邊的人，打聽馬藍去了哪裡？
+say	[High Priestess Niren]\nHmm... I see.\nThe task I asked to {*} earlier, my son Maram will help with that.\nHe knows more about this matter than anyone else.	[尼樂研大神官]\n嗯……原來如此。\n我剛才拜託{*}的事，我兒子馬藍會幫忙。\n他比任何人都了解這件事。
+say	[High Priestess Niren]\nI would introduce him myself, but as you can see, I can't leave my post right now.\nIf you ask around ^e5555enear the plaza^000000, you should be able to find him.	[尼樂研大神官]\n我本想親自介紹他，但如您所見，我現在無法離開崗位。\n只要在^e5555e廣場附近^000000打聽一下，應該就能找到他。
+say	[Guard Neil]\nUgh...\nWhere could High Priestess Niren have gone...	[保安隊員 尼爾]\n唉……\n尼樂研大神官到底去哪了……
+say	[Priest Freya]\nWe always pray for the true faith and peace of mind of our believers.	[菲依雅祭司]\n我們時時為信徒真正的信仰與內心平靜祈禱。
+say	[Guard Neil]\nUgh, enough with those scripted greetings~\nI saw it myself, what~\nAnd besides, if it's nothing serious, there's no reason for the priest to be standing here like this.	[保安隊員 尼爾]\n唉，別再說那些制式的問候了～\n我親眼看到了嘛～\n而且如果沒什麼大事，祭司也沒理由這樣站在這裡吧。
+say	[Guard Neil]\nDon't we need to know the situation of the people these days so that the security guards can be prepared?\nEspecially since we don't know much about the situation of people coming to the temple.	[保安隊員 尼爾]\n我們保安隊不是應該掌握最近民眾的狀況，才能做好準備嗎？\n尤其我們對來神殿的人的狀況不太了解。
+say	[Guard Dent]\nGive us some information~	[保安隊員 丹特]\n給我們一點情報嘛～
+say	[Priest Freya]\nThe temple is a place for praying for Priest Freya.\nWith a calm heart...	[菲依雅祭司]\n神殿是向菲依雅祈禱的地方。\n請以平靜的心……
+say	[Guard Neil]\nI saw it yesterday.\n<FONT SIZE = 14>Here, in the middle of people fighting each other, this priest with half a mask off...</FONT>	[保安隊員 尼爾]\n我昨天看到了。\n<FONT SIZE = 14>就在這裡，一群人打成一團，這位祭司的面具還掉了一半……</FONT>
+say	[Priest Freya]\n<FONT SIZE = 16><B>Oh no!!!</FONT></B>\n<FONT SIZE = 14><B>Wait a moment!</FONT></B>\n<FONT SIZE = 14><B>Stop right there!!!</FONT></B>	[菲依雅祭司]\n<FONT SIZE = 16><B>糟了！！！</FONT></B>\n<FONT SIZE = 14><B>等一下！</FONT></B>\n<FONT SIZE = 14><B>就說到這裡！！！</FONT></B>
+say	[Priest Freya]\n<FONT SIZE = 10>Sigh...</FONT>	[菲依雅祭司]\n<FONT SIZE = 10>唉……</FONT>
+say	[Priest Freya]\nActually...	[菲依雅祭司]\n其實……
+say	[Priest Freya]\nIt's true that there have been more people causing problems at the temple lately.	[菲依雅祭司]\n最近在神殿鬧事的人確實變多了。
+say	[Priest Freya]\nMostly, they're people venting personal grievances rather than raising official complaints, causing disturbances or shouting at the entrance of the temple.	[菲依雅祭司]\n大多是發洩個人不滿的人，而不是正式提出陳情，他們在神殿門口鬧事或大吼大叫。
+say	[High Priestess Niren]\nHold on...\nCould we hear more details about this?	[尼樂研大神官]\n請等一下……\n能告訴我更詳細的情形嗎？
+say	[Priest Freya]\nHigh Priestess Niren!!!!	[菲依雅祭司]\n尼樂研大神官！！！！
+say	[Priest Freya]\nAh, well...\nIt's been common for people with personal grievances to come to the temple and shout, and we've been trying to calm them down and send them away,	[菲依雅祭司]\n啊，這個……\n有個人不滿的人跑來神殿大吼大叫是常有的事，我們一直都是安撫他們，再請他們離開，
+say	[Priest Freya]\nBut recently, there have been more incidents of physical fights among the people visiting the temple...	[菲依雅祭司]\n但最近，來神殿的人之間發生肢體衝突的事件變多了……
+say	[High Priestess Niren]\nPhysical fights in the sacred temple...\nWas there no way to resolve their grievances through dialogue?	[尼樂研大神官]\n在神聖的神殿裡發生肢體衝突……\n難道沒辦法透過對話化解他們的不滿嗎？
+say	[Priest Freya]\nSome people, even though we try to reconcile their opinions, accuse us of being heretics and cause disturbances, while others ask how long we will tolerate these heretics. It's not easy for us to resolve these situations.	[菲依雅祭司]\n有些人即使我們試著調解雙方意見，還是指責我們是異端並鬧事，也有人問我們要容忍這些異端到什麼時候。要化解這些狀況並不容易。
+say	[Priest Freya]\nBut since they are complaining like that, it seems like they can't complain to Niren directly and take their anger out on the temple.\nBecause they know how important Niren values harmony	[菲依雅祭司]\n不過他們會這樣抱怨，似乎是因為不能直接向尼樂研大神官抱怨，才把怒氣發洩在神殿上。\n因為他們知道尼樂研大神官有多重視和諧。
+say	[High Priestess Niren]\nSigh...\nHeretics...\nIt seems that our efforts to eliminate discrimination haven't reached their hearts.	[尼樂研大神官]\n唉……\n異端……\n看來我們消除歧視的努力，並沒有傳達到他們心裡。
+say	[High Priestess Niren]\nMoreover, causing fights even at the temple is not an issue we can easily overlook.	[尼樂研大神官]\n而且連在神殿都發生打架，這不是我們能輕易忽視的問題。
+say	[High Priestess Niren]\nI've heard some disagreements to some extent, but... I may have been wrong to think that they would naturally resolve if we lived together, got to know each other, and understood each other.	[尼樂研大神官]\n我多少聽說過一些不同的意見，但……我以為只要大家一起生活、彼此認識、互相理解，問題自然就會解決，或許是我想錯了。
+say	[Priest Freya]\nEven though the hardliners have stepped back, it's not easy for the hearts of those who supported them to change all at once.	[菲依雅祭司]\n雖然強硬派已經退下，但支持他們的人，心意並不會一下子就改變。
+say	[High Priestess Niren]\nSadly, that's true.\nThe time we waited for self-healing has turned into the result of festering wounds.\nNow, even dialogue for reconciliation won't be easy...	[尼樂研大神官]\n很遺憾，確實是這樣。\n我們等待傷口自然癒合的時間，結果卻讓傷口化膿了。\n現在就連和解的對話都不容易了……
+say	[High Priestess Niren]\n<FONT SIZE = 10>We need some kind of catalyst...</FONT>	[尼樂研大神官]\n<FONT SIZE = 10>我們需要某種契機……</FONT>
+say	[Guard Dent]\nHigh Priestess Niren.\nHow about this adventurer here as a catalyst?\nThey're a complete outsider.\nWell... wouldn't it be possible to at least start a conversation?	[保安隊員 丹特]\n尼樂研大神官。\n讓這位冒險家來當契機怎麼樣？\n他完全是個局外人。\n這個嘛……至少開啟對話應該是有可能的吧？
+say	[Guard Dent]\nAnyway, they came here to see you because they have something to say to you.	[保安隊員 丹特]\n總之，他是有話要對您說才來找您的。
+say	[High Priestess Niren]\nOh my...!\n{*}!!!\nI didn't even notice that {*} was here because I've been so distracted.	[尼樂研大神官]\n哎呀……！\n{*}！！！\n我太心不在焉了，連{*}來了都沒注意到。
+say	[High Priestess Niren]\nAs you can see, we're currently swamped with internal issues regarding ^e5555eRachel^000000.\nBut what is it that you want to tell me?	[尼樂研大神官]\n如您所見，我們目前正忙著處理^e5555e拉赫^000000的內部問題。\n不過，您想告訴我什麼呢？
+menu	About the intruder.	關於入侵者的事。
+say	[High Priestess Niren]\nAh...\n<FONT SIZE = 10>It's a bit difficult to discuss that here.</FONT>\nPlease follow me.	[尼樂研大神官]\n啊……\n<FONT SIZE = 10>這件事在這裡有點不方便談。</FONT>\n請跟我來。
+say	[Priest Freya]\nIt seems High Priestess Niren was looking for you. Did you not meet him?	[菲依雅祭司]\n尼樂研大神官好像在找您。您沒見到她嗎？
+say	[High Priestess Niren]\n{*}, please follow me this way.	[尼樂研大神官]\n{*}，請往這邊跟我來。
+say	[Priest Freya]\nWe always pray for the sincere faith and peace of mind of our believers.	[菲依雅祭司]\n我們時時為信徒虔誠的信仰與內心平靜祈禱。
+say	[High Priestess Niren]\nIt seems there won't be anyone listening here.\n^e5555eEspecially on sensitive matters^000000 like this,\nI apologize for having to discuss it in a place like this.	[尼樂研大神官]\n這裡應該不會有人偷聽。\n^e5555e尤其是這種敏感的事情^000000，\n很抱歉得在這種地方談。
+menu	Explain about the intruder's identity.	說明入侵者的身分。
+say	[High Priestess Niren]\n<FONT SIZE = 14>That's possible!!!</FONT>\n^e5555eHeart Hunters^000000 are already targeting ^e5555eYmir's Heart fragments^000000, so we can't afford to ignore this!	[尼樂研大神官]\n<FONT SIZE = 14>這很有可能！！！</FONT>\n^e5555e邪心獵人^000000已經在覬覦^e5555e伊美樂心臟碎片^000000了，我們不能置之不理！
+say	[High Priestess Niren]\nThey infiltrated so easily...\nWe need to immediately ^e5555eStrengthen the security near the Heart Vault^000000 and actively cooperate with ^e5555eRebEllyon^000000.	[尼樂研大神官]\n他們竟然這麼輕易就潛入了……\n我們必須立刻^e5555e加強心臟寶庫附近的警備^000000，並積極與^e5555e叛亂者^000000合作。
+say	[High Priestess Niren]\nBut no matter how much we reinforce the security near the Heart Vault, with the recent tense atmosphere among the residents, it's actually an ideal situation for intruders to run rampant.	[尼樂研大神官]\n但不管我們怎麼加強心臟寶庫附近的警備，最近居民之間氣氛這麼緊張，對入侵者來說反而是橫行無阻的絕佳狀況。
+say	[High Priestess Niren]\nI'll focus on reinforcing the security for now, so could I ask you, {*}, to ^e5555eMediate among the residents^000000?	[尼樂研大神官]\n我先專心加強警備，可以請{*}您^e5555e在居民之間調解^000000嗎？
+say	[High Priestess Niren]\nNo...\nRather than mediating, just listening to their stories and relaying them would be enough.	[尼樂研大神官]\n不……\n與其說調解，只要聽聽他們的心聲並轉達給我就夠了。
+say	[High Priestess Niren]\nWhen making a decision that I thought would make many people happy, I failed to properly consider the feelings of those who didn't support that choice.	[尼樂研大神官]\n我在做出自認為能讓許多人幸福的決定時，沒有好好顧及那些不支持這個選擇的人的感受。
+say	[High Priestess Niren]\nIt's not realistic to expect everyone to get along overnight.\nJust...\nIf we can understand what the grievances are...\nI believe we can start over.	[尼樂研大神官]\n期待大家一夕之間和睦相處並不實際。\n只是……\n如果能了解他們的不滿是什麼……\n我相信我們就能重新開始。
+say	[High Priestess Niren]\nRight now, it seems like nobody is willing to listen, but like Dent said, perhaps an outsider like {*} might be able to help with the conversation.	[尼樂研大神官]\n現在好像沒有人願意傾聽，但就像丹特說的，像{*}這樣的局外人，或許能幫忙促成對話。
+say	[Elly]\nHuman relationships are complicated.	[愛麗]\n人際關係真複雜。
+say	[High Priestess Niren]\nHaha... indeed.\nShall we head back to the entrance of the temple for now?\n^e5555eWe need to check with the security^000000 team as well...	[尼樂研大神官]\n哈哈……確實是。\n我們先回神殿入口吧？\n^e5555e也得跟保安^000000隊確認一下……
+say	[High Priestess Niren]\nShall we head back to the entrance of the temple for now?\n^e5555eWe need to check with the security^000000 team as well...	[尼樂研大神官]\n我們先回神殿入口吧？\n^e5555e也得跟保安^000000隊確認一下……
+say	[High Priestess Niren]\nI'm a bit busy right now...\nSorry about that.	[尼樂研大神官]\n我現在有點忙……\n真抱歉。
+menu	Ask if they've seen Maram.	詢問是否見過馬藍。
+say	[Villager]\nWhat?\nI don't know!\nWhy would I know where that guy is.	[村民]\n什麼？\n我不知道！\n我怎麼會知道那傢伙在哪。
+say	[Villager]\nCome to think of it, you!\nYou're a new face around here...	[村民]\n話說回來，你！\n你是這附近的生面孔……
+say	[Villager]\nWhy are you looking for him?\nIs there something suspicious going on?	[村民]\n你為什麼要找他？\n有什麼可疑的事嗎？
+say	[Elly]\nThey're not very friendly.\nSince they don't seem like they'll tell us where Maram is, let's ask someone else.	[愛麗]\n他們不太友善呢。\n看起來不會告訴我們馬藍在哪，我們去問別人吧。
+say	[Villager]\n...	[村民]\n……
+say	[Villager]\nI'm not sure?	[村民]\n我不太清楚耶？
+say	[Villager]\nBut who are you?\nWhy are you looking for Maram?	[村民]\n可是你是誰？\n為什麼要找馬藍？
+say	[Villager]\nHow do you know Maram?	[村民]\n你怎麼認識馬藍的？
+say	[Elly]\nThis person doesn't seem like they'll tell us where Maram is either.\nLet's ask someone else.	[愛麗]\n這個人好像也不會告訴我們馬藍在哪。\n去問別人吧。
+say	[Villager]\nWho are you?\nWhy are you looking for Maram?	[村民]\n你是誰？\n為什麼要找馬藍？
+say	[Villager]\nIf you're looking for Maram, they mentioned having an appointment nearby.\nThey passed by here, so if you go ^e5555eUpwards^000000 from here, you might meet them.	[村民]\n如果你在找馬藍，他說在附近有約。\n他剛從這裡經過，從這裡往^e5555e上面^000000走，說不定能碰到他。
+say	[Villager]\nThese days, the atmosphere in Rachel seems a bit gloomy.\nIs there something going on?	[村民]\n最近拉赫的氣氛好像有點沉悶。\n是發生什麼事了嗎？
+say	[Maram]\nI wonder when Miriam will arrive~	[馬藍]\n不知道米麗安什麼時候會到～
+say	[Maram]\nHello.\nI believe it's our first meeting. Is this your first time in Rachel?\nMay the blessings of Freyja be with you, traveler.	[馬藍]\n您好。\n我們應該是第一次見面吧。您是第一次來拉赫嗎？\n願菲依雅祝福您，旅人。
+menu	Deliver Niren's message.	轉達尼樂研大神官的話。
+say	[Maram]\nAh!\nIf it's a task entrusted by my mother, then I must do my best to help!!!	[馬藍]\n啊！\n如果是母親交代的事，我一定要全力幫忙！！！
+say	[Elly]\nBut we don't know much about the situation here. How can we mediate between people?	[愛麗]\n可是我們不太了解這裡的狀況，要怎麼在人們之間調解呢？
+say	[Maram]\nFrom my perspective...\nBefore mediating between people, I hope you understand the situation faced by the natives and our Gray Children.	[馬藍]\n以我的立場來說……\n在調解人們之前，希望您能先了解原住民和我們灰色孩子們所面對的處境。
+menu	Who are the Gray Children?	灰色孩子們是什麼？
+say	[Maram]\nRachel...\nIt's a city with a beautiful temple now, but it used to be a ^e5555eBarren Wasteland^000000 where the natives lived.	[馬藍]\n拉赫……\n現在雖然是有著美麗神殿的城市，但以前是原住民居住的^e5555e不毛荒地^000000。
+say	[Maram]\nBut one day, ^e5555eFreyja's Disciples^000000 suddenly came and pushed the natives aside, building the temple.	[馬藍]\n但有一天，^e5555e菲依雅的信徒^000000突然來了，排擠原住民，蓋起了神殿。
+say	[Maram]\nSome people who followed the temple to settle down here tried to live together with the newcomers, but ^e5555emany couldn't bear it and left^000000 or... some ^e5555esuffered^000000.	[馬藍]\n有些人追隨神殿在這裡定居，試著和新來的人共同生活，但^e5555e很多人無法忍受而離開^000000，或者……有些人^e5555e吃盡苦頭^000000。
+say	[Maram]\nIt would have been good if those were just things of the past... but they've ^e5555econtinued until now^000000.\nAs a result, there are ^e5555echildren who have lost their place to go^000000, and I am one of them.	[馬藍]\n要是那些都只是過去的事就好了……但這些事^e5555e一直持續到現在^000000。\n結果就有了^e5555e無處可去的孩子^000000，我也是其中之一。
+say	[Maram]\nMy adoptive mother, who felt sorry for us, adopted me. And since she became a high-ranking priestess, she has been leading the way in ^e5555eadopting us into the homes of wealthy immigrants^000000.	[馬藍]\n我的養母可憐我們，收養了我。而且自從她成為高階神官後，就一直帶頭^e5555e讓富裕的移民家庭收養我們^000000。
+say	[Maram]\nSome people found this unacceptable and ^e5555ediscriminated against us^000000, calling us the Gray Children. But my mother hoped that we would become bridges between immigrants and natives.	[馬藍]\n有些人無法接受這件事，叫我們灰色孩子們並^e5555e歧視我們^000000。但母親希望我們能成為移民和原住民之間的橋樑。
+say	[Maram]\n<FONT SIZE = 14>We couldn't fit in anywhere properly, just remained as an outsiders</FONT>.	[馬藍]\n<FONT SIZE = 14>我們哪裡都融入不了，只能一直當個局外人</FONT>。
+say	[Maram]\nIt would be better to hear such stories ^e5555edirectly from people^000000, but...	[馬藍]\n這些事最好還是^e5555e直接聽當事人說^000000，不過……
+say	[Maram]\nI have an ^e5555eimportant appointment with a friend^000000 right now, so could you please allow me to meet my friend and explain the situation later?	[馬藍]\n我現在跟^e5555e朋友有個重要的約^000000，可以讓我先去見朋友，之後再跟您說明狀況嗎？
+say	[Maram]\nThe time we agreed to meet...	[馬藍]\n我們約好見面的時間……
+say	[???]\nIt's already been 5 minutes, hasn't it?	[？？？]\n已經過了5分鐘了，不是嗎？
+say	[Maram]\n<FONT SIZE = 14>^e5555eMiriam!</FONT>\nSince when have you been here?	[馬藍]\n<FONT SIZE = 14>^e5555e米麗安！</FONT>\n妳什麼時候來的？
+say	[Miriam]\nBut more importantly...	[米麗安]\n先別說這個……
+say	[Maram]\nOh!\nThis is my ^e5555eFriend Miriam^000000.\nMiriam, these are {*} and... Elly?\nThey've come to see me at my mother's request.	[馬藍]\n啊！\n這是我的^e5555e朋友米麗安^000000。\n米麗安，這兩位是{*}和……愛麗？\n他們是應我母親的請託來找我的。
+say	[Maram]\nI'm sorry, {*} but could we leave after I quickly buy something?\nIt'll be quick if I just place the order.	[馬藍]\n{*}，不好意思，可以讓我先去買個東西再走嗎？\n只要下個訂單，很快就好。
+say	[Maram]\nBuying the item isn't as easy as I thought.	[馬藍]\n買東西比我想像的還要難。
+say	[Maram]\nAh!\n{*}, you are here.\nWe've gathered the necessary personnel, although we're a bit short.	[馬藍]\n啊！\n{*}，您來了。\n需要的人手雖然還差一點，不過已經召集到了。
+say	[Maram]\nWhen Miriam returns... Oh!	[馬藍]\n等米麗安回來……啊！
+say	[Tamarin]\nOh!\nIt's Lord Niren's son!	[塔莫琳]\n喔！\n是尼樂研大人的兒子！
+say	[Maram]\nAh, you're the ones who came looking for my mother last time.\nTamarin, Mark, and Maggi, right?	[馬藍]\n啊，你們是上次來找我母親的人。\n塔莫琳、馬克和米奇，對吧？
+say	[Miriam]\nMaram.	[米麗安]\n馬藍。
+say	[Maram]\nMiriam, you're back?\nDid you find the clothes?	[馬藍]\n米麗安，妳回來了？\n找到衣服了嗎？
+say	[Miriam]\nI brought some, but...\nIs this enough?	[米麗安]\n我是帶了一些來，不過……\n這樣夠嗎？
+say	[Maram]\n<FONT SIZE = 14>Hahaha!</FONT>\nThat outfit, could it be...\nIt's perfect!	[馬藍]\n<FONT SIZE = 14>哈哈哈！</FONT>\n那套衣服，難道是……\n太完美了！
+say	[Maram]\nNow that we've gathered all the necessary personnel and prepared the clothes, let me explain the plan.	[馬藍]\n現在需要的人手都到齊了，衣服也準備好了，我來說明計畫吧。
+say	[Maram]\nWe'll wear the clothes brought by Miriam and head to the top of this exotic town to move the goods.\nI can't disclose the destination yet, so just follow me.	[馬藍]\n我們穿上米麗安帶來的衣服，到這個異國小鎮的上方搬運貨物。\n目的地現在還不能透露，請跟著我走就好。
+say	[Maram]\n{*}, please go to the ^e5555estore where you bought the items^000000 and inform them that you will be leaving soon.\nThe others will change into the clothes with me and head to the entrance of the village first.	[馬藍]\n{*}，請到^e5555e您買東西的那家店^000000，通知他們我們馬上就要出發了。\n其他人跟我一起換衣服，先到村子入口。
+say	[Maram]\nNow that all the necessary personnel are gathered and the clothes are ready, let me explain the plan.	[馬藍]\n現在需要的人手都到齊了，衣服也準備好了，我來說明計畫吧。
+say	[Maram]\nWe'll ^e5555eput on the clothes Miriam brought and pretend to be a foreign merchant^000000, then move the goods.\nI can't disclose the destination yet, so just follow me.	[馬藍]\n我們要^e5555e穿上米麗安帶來的衣服，假扮成外國商人^000000，然後搬運貨物。\n目的地現在還不能透露，請跟著我走就好。
+say	[Maram]\n{*}, could you please go to the shop where you bought the items earlier and inform them that we'll be leaving soon?\nThe others will change into the clothes with me and head to the entrance of the village first.	[馬藍]\n{*}，可以請您到剛才買東西的店，通知他們我們馬上就要出發了嗎？\n其他人跟我一起換衣服，先到村子入口。
+say	[Maram]\n{*}, thanks to you, it seems like things are going quite smoothly!	[馬藍]\n{*}，多虧了您，事情好像進行得相當順利！
+say	[Miriam]\nHello, how are you?\nNice to meet you.\n{*}.\nI'm Miriam, a friend of Maram.	[米麗安]\n您好。\n很高興認識您。\n{*}。\n我是米麗安，馬藍的朋友。
+say	[Maram]\nSo, Miriam, here's the thing.\nMy mother asked you to help {*}, so I might not be able to go with you this time.\nCan you go alone?	[馬藍]\n所以，米麗安，是這樣的。\n母親要我幫{*}的忙，這次我可能沒辦法跟妳一起去了。\n妳可以自己去嗎？
+say	[Miriam]\nIf it's something Niren asked for, then there's no helping it.\nBut we can't even leave because we don't have the items.	[米麗安]\n如果是尼樂研大神官交代的，那也沒辦法。\n可是我們沒有物資，根本走不了。
+say	[Maram]\nWhat?\nDidn't you buy them?	[馬藍]\n什麼？\n妳沒買嗎？
+say	[Miriam]\nHere, a check.	[米麗安]\n喏，支票。
+say	[Maram]\nUgh...\nYou didn't make a mistake while buying the items or something, did you?	[馬藍]\n唉……\n妳該不會是買東西時出了什麼差錯吧？
+say	[Miriam]\nMe...?	[米麗安]\n我……？
+say	[Maram]\nYou're good most of the time, but sometimes you get annoyed...	[馬藍]\n妳大部分時候都很好，但有時候會發脾氣……
+say	[Miriam]\n<FONT SIZE = 16><B>No, right?</FONT></B>	[米麗安]\n<FONT SIZE = 16><B>才沒有，好嗎？</FONT></B>
+say	[Maram]\nSigh...\nThis is really a big problem...	[馬藍]\n唉……\n這下真的麻煩大了……
+say	[Miriam]\nCan't you buy from those merchants last time?	[米麗安]\n不能跟上次那些商人買嗎？
+say	[Maram]\nHmm...\nIf I want to deal with them, ^e5555eI have to go myself^000000...	[馬藍]\n嗯……\n要跟他們交易的話，^e5555e我得親自去^000000……
+say	[Maram]\n{*}, I'm sorry, but would it be okay if I just quickly buy the items and then leave?\nIt'll be quick because I just need to place the order.	[馬藍]\n{*}，不好意思，可以讓我先快速買個東西再走嗎？\n只要下個訂單，很快就好。
+say	[Maram]\nHello.\nMerchant Sreen.	[馬藍]\n您好。\n史琳商人。
+say	[Merchant Sreen]\n<FONT SIZE = 16><B>What are you here for!</FONT></B>\n<FONT SIZE = 14><B>We have nothing to sell to you, get out from here!</FONT></B>	[商人 史琳]\n<FONT SIZE = 16><B>你來幹什麼！</FONT></B>\n<FONT SIZE = 14><B>沒東西賣給你，給我滾！</FONT></B>
+say	[Maram]\nPlease don't say that.	[馬藍]\n請別這麼說。
+say	[Merchant Sreen]\n<FONT SIZE = 16><B>Just because of Niren, I won't forcibly chase you away!</FONT></B>	[商人 史琳]\n<FONT SIZE = 16><B>是看在尼樂研大神官的份上，我才沒動手把你趕出去！</FONT></B>
+say	[Miriam]\n<FONT SIZE = 14>Stop it.</FONT>\nLet's go back.	[米麗安]\n<FONT SIZE = 14>別說了。</FONT>\n我們回去吧。
+say	[Miriam]\n<B>I apologize.</B>\nMerchant Sreen.	[米麗安]\n<B>很抱歉。</B>\n史琳商人。
+say	[Maram]\nBut Miriam...	[馬藍]\n可是米麗安……
+say	[Miriam]\n<FONT SIZE = 14><B>Let's go!</FONT></B>	[米麗安]\n<FONT SIZE = 14><B>走了！</FONT></B>
+say	[Maram]\nYou were so confident, but ended up looking embarrassed from the start.\nShall we try ^e5555eanother store^000000 then?	[馬藍]\n本來信心滿滿，結果一開始就出糗了。\n那我們去^e5555e別家店^000000試試吧？
+say	[Merchant Sreen]\nHmm... Have you come from another region?	[商人 史琳]\n嗯……您是從其他地方來的嗎？
+say	[Maram]\nHello.\nMr. Sannat.\nIs Mrs. Sannat doing well too?	[馬藍]\n您好。\n薩納特先生。\n薩納特太太也還好嗎？
+say	[Merchant Sannat]\nAh...\nOkay...\nWhat's the matter?\nMaram.	[商人 薩納特]\n啊……\n好……\n有什麼事嗎？\n馬藍。
+say	[Merchant Sannat]\n...	[商人 薩納特]\n……
+say	[Maram]\nI'm interested in buying some of the items listed here.	[馬藍]\n我想買這上面列的一些物品。
+say	[Merchant Sannat]\nAh... um...\nI'm sorry, but we don't have much stock at the moment.	[商人 薩納特]\n啊……嗯……\n不好意思，我們現在存貨不多。
+say	[Maram]\nThen, could you please check the list and see if there are any items are available?	[馬藍]\n那可以請您看看清單，有沒有現貨的東西嗎？
+say	[Merchant Sannat]\nUm...\nI'm sorry, but the items we have here are all low in stock...	[商人 薩納特]\n嗯……\n不好意思，這裡的東西庫存都很少……
+say	[Maram]\nThat's alright, even if they're a bit low in stock.	[馬藍]\n沒關係，就算庫存少一點也可以。
+say	[Merchant Sannat]\nI'm sorry...	[商人 薩納特]\n對不起……
+say	[Maram]\nThen, what about bread and meat...	[馬藍]\n那麵包和肉呢……
+say	[Merchant Sannat]\nAh...\n<FONT SIZE = 10>Those are already reserved...</FONT>	[商人 薩納特]\n啊……\n<FONT SIZE = 10>那些已經被預訂了……</FONT>
+say	[Maram]\n...	[馬藍]\n……
+say	[Maram]\nAlright... I'm sorry.\nThen, next time...	[馬藍]\n好吧……不好意思。\n那下次再……
+say	[Merchant Sannat]\n<FONT SIZE = 10>Okay...</FONT>	[商人 薩納特]\n<FONT SIZE = 10>好……</FONT>
+say	[Maram]\nThen, how about bread and meat...	[馬藍]\n那麵包和肉呢……
+say	[Maram]\nYes... I'm sorry.\nThen, next time...	[馬藍]\n好的……不好意思。\n那下次再……
+say	[Merchant Sannat]\n<FONT SIZE = 10>Alright...</FONT>	[商人 薩納特]\n<FONT SIZE = 10>好的……</FONT>
+say	[Miriam]\nUghhh...	[米麗安]\n唔唔唔……
+say	[Miriam]\nBefore confessing my embarrassing behavior, let me apologize in advance.\nI'm sorry.	[米麗安]\n在坦白我失禮的行為之前，我先道歉。\n對不起。
+say	[Maram]\n???	[馬藍]\n？？？
+say	[Miriam]\nI know it's impolite, but truthfully, I overheard a bit of the conversation between {*} and Maram earlier.	[米麗安]\n我知道這樣很沒禮貌，但老實說，剛才我稍微聽到了{*}和馬藍的對話。
+say	[Miriam]\nWhile I cannot be certain of how Niren and {*} perceive the current ^e5555econflict among Rachel residents^000000, I believe what you've seen just now would have given you a clear indication.	[米麗安]\n我不確定尼樂研大神官和{*}怎麼看待現在^e5555e拉赫居民之間的衝突^000000，但我想剛才您看到的，應該已經說明得很清楚了。
+say	[Miriam]\nSaying there are no goods to sell to the ^e5555eGray Children^000000...	[米麗安]\n說沒有東西可以賣給^e5555e灰色孩子們^000000……
+say	[Maram]\nMiriam, it's not...	[馬藍]\n米麗安，不是那樣的……
+say	[Miriam]\n<FONT SIZE = 14>Maram, this is reality.</FONT>\n<FONT SIZE = 14>You know it as well.</FONT>	[米麗安]\n<FONT SIZE = 14>馬藍，這就是現實。</FONT>\n<FONT SIZE = 14>你也很清楚。</FONT>
+say	[Maram]\nMiriam...	[馬藍]\n米麗安……
+say	[Miriam]\n...	[米麗安]\n……
+say	[Maram]\n<FONT SIZE = 10>Yeah, you're right.</FONT>\nBoth Mr. Sreen and Mr. Sannat were ^e5555eparticipants in selling goods^000000 until recently...\nBut now, even they are reluctant to sell.	[馬藍]\n<FONT SIZE = 10>嗯，妳說得對。</FONT>\n史琳先生和薩納特先生直到最近都還^e5555e願意賣東西給我們^000000……\n但現在就連他們也不太願意賣了。
+say	[Maram]\n<FONT SIZE = 16><B>Yeah!!!</FONT></B>\n<FONT SIZE = 16><B>That's right!!!</FONT></B>\n<FONT SIZE = 14><B>It would be easier if we just admit it to ourselves!!!</FONT></B>	[馬藍]\n<FONT SIZE = 16><B>對啊！！！</FONT></B>\n<FONT SIZE = 16><B>沒錯！！！</FONT></B>\n<FONT SIZE = 14><B>我們自己承認的話反而輕鬆多了！！！</FONT></B>
+say	[Maram]\nInstead of constantly complaining about how things are, let's think about how to acquire the goods!	[馬藍]\n與其一直抱怨現狀，不如想想要怎麼弄到物資！
+say	[Maram]\nThis is really a big problem.\nWe need to acquire the goods somehow, quickly.	[馬藍]\n這真的是大問題。\n得想辦法盡快弄到物資才行。
+say	[Maram]\nIt might be better to go to another city to buy them, although it'll be tough...\nBut with the situation in Rachel and <FONT SIZE = 10>also with what Mother has asked,</FONT> it's difficult to go to another city...	[馬藍]\n去別的城市買或許比較好，雖然會很辛苦……\n但拉赫現在這種狀況，<FONT SIZE = 10>再加上母親交代的事，</FONT>要去別的城市實在很難……
+say	[Maram]\nAt times like this, it would be great if we had a passing ^e5555eTrade delegation from another country^000000.\n<FONT SIZE = 10>From another country...</FONT>	[馬藍]\n這種時候，要是有路過的^e5555e外國貿易商團^000000就好了。\n<FONT SIZE = 10>外國的……</FONT>
+say	[Maram]\n<FONT SIZE = 16><B>!!!</FONT></B>	[馬藍]\n<FONT SIZE = 16><B>！！！</FONT></B>
+say	[Maram]\n<FONT SIZE = 16><B>Oh!!!!</FONT></B>\n<FONT SIZE = 16><B>That's it!!!!</FONT></B>\n<FONT SIZE = 14><B>{*}!!!!</FONT></B>	[馬藍]\n<FONT SIZE = 16><B>喔！！！！</FONT></B>\n<FONT SIZE = 16><B>就是這個！！！！</FONT></B>\n<FONT SIZE = 14><B>{*}！！！！</FONT></B>
+say	[Maram]\n<FONT SIZE = 14>I have a favor to ask!</FONT>\n^e5555eCould you please help me secretly buy the goods for Mother?	[馬藍]\n<FONT SIZE = 14>我有事想拜託您！</FONT>\n^e5555e可以請您幫我偷偷替母親買物資嗎？
+say	[Maram]\n^e5555eWith an outsider^000000 like {*}, we might be able to buy the goods!	[馬藍]\n^e5555e有{*}這樣的外地人^000000，我們說不定就能買到物資了！
+menu	Reason for Buying Goods	購買物資的理由
+say	[Maram]\nAh~\nThat's...	[馬藍]\n啊～\n那個是……
+say	[Miriam]\nHow long do you plan to keep it a secret?\nIf someone asks for such a favor without knowing the reason, it's natural to refuse.	[米麗安]\n你打算瞞到什麼時候？\n不說明理由就拜託人家這種事，被拒絕也是理所當然的。
+say	[Maram]\nRight.\nI understand.	[馬藍]\n說得也是。\n我明白了。
+say	[Maram]\n{*}...\nActually, Miriam and I are ^e5555eHelping indigenous people struggling in another area^000000.\n^e5555eProcure the supplies needed to live^000000 is one of those tasks.	[馬藍]\n{*}……\n其實我和米麗安正在^e5555e幫助在其他地方受苦的原住民^000000。\n^e5555e籌措生活所需的物資^000000就是其中一項工作。
+say	[Maram]\nAlthough it's called ^e5555eDiscrimination and Persecution^000000, in reality, it's almost like escaping from ^e5555eHardliners or Extremists^000000.\nFor those ^e5555eFugitives^000000, the only way to survive was ^e5555eTo Hide^000000.	[馬藍]\n雖說是^e5555e歧視與迫害^000000，但實際上幾乎等於是在躲避^e5555e強硬派或激進分子^000000。\n對那些^e5555e逃亡者^000000來說，唯一的活路就是^e5555e躲起來^000000。
+say	[Maram]\nLiving in hiding... Even if they could survive without our help... <FONT SIZE = 10>Or rather, even if they couldn't</FONT> it would have been better if they could somehow make a living, but unfortunately, that's not the case.	[馬藍]\n躲躲藏藏地過日子……就算沒有我們的幫忙也能活下去……<FONT SIZE = 10>不，就算活不下去也好，</FONT>要是他們能想辦法自己謀生就好了，可惜事實並非如此。
+say	[Miriam]\nI also request the same.\n<FONT SIZE = 14>To prevent children exhausted from hunger from following the same path as me...</FONT> <FONT SIZE = 10>Experiencing the same suffering</FONT>.	[米麗安]\n我也拜託您。\n<FONT SIZE = 14>為了不讓餓得筋疲力盡的孩子們走上跟我一樣的路……</FONT><FONT SIZE = 10>承受同樣的痛苦</FONT>。
+menu	Help them.	幫助他們。
+menu	Don't help them.	不幫助他們。
+menu	Inform Niren.	告訴尼樂研大神官。
+say	[Maram]\n<FONT SIZE = 14><B>Thank you!</FONT></B>\n<FONT SIZE = 14><B>Let's go right away!</FONT></B>\nSince it would be strange to go back to the shop we just visited, it's better to go to the ^e5555eShop across the square^000000.	[馬藍]\n<FONT SIZE = 14><B>謝謝您！</FONT></B>\n<FONT SIZE = 14><B>我們馬上出發吧！</FONT></B>\n再回剛才去過的店會很奇怪，最好去^e5555e廣場對面的店^000000。
+say	[Maram]\nHello~\nMerchant Rencia~	[馬藍]\n您好～\n倫西亞商人～
+say	[Merchant Rencia]\nWhat's up.\nNot for you......	[商人 倫西亞]\n幹嘛。\n不是賣給你的……
+say	[Maram]\nActually, <FONT SIZE = 14><B>this merchant here</FONT></B> is the one.	[馬藍]\n其實，是<FONT SIZE = 14><B>這位商人</FONT></B>要買。
+say	[Merchant Rencia]\nHmm...\n<FONT SIZE = 10>Doesn't look like a merchant?</FONT>	[商人 倫西亞]\n嗯……\n<FONT SIZE = 10>看起來不像商人啊？</FONT>
+say	[Maram]\nThis person is actually a Merchant {*} from Maroll.\nSince they travel around trading in various places, they often encounter dangerous areas, so they're armed~	[馬藍]\n這位其實是從馬樂來的{*}商人。\n因為到處經商，常常會經過危險的地方，所以有武裝～
+say	[Merchant Rencia]\nMaroll, heard of it before...	[商人 倫西亞]\n馬樂，以前好像聽過……
+say	[Maram]\nMeeting <FONT SIZE = 14>monsters</FONT> on the road would be a big problem~	[馬藍]\n在路上遇到<FONT SIZE = 14>魔物</FONT>可就麻煩大了～
+say	[Merchant Rencia]\n<FONT SIZE = 10>That's true.</FONT>	[商人 倫西亞]\n<FONT SIZE = 10>說得也是。</FONT>
+say	[Maram]\n<FONT SIZE = 16><B>Now!</FONT></B>\n<FONT SIZE = 14><B>Here's the list of items!</FONT></B>	[馬藍]\n<FONT SIZE = 16><B>來！</FONT></B>\n<FONT SIZE = 14><B>這是物品清單！</FONT></B>
+say	[Merchant Rencia]\nYou're buying all this alone?	[商人 倫西亞]\n這些全部你一個人買？
+say	[Maram]\n<FONT SIZE = 16><B>Of course~</FONT></B> The other merchants are waiting elsewhere.\n<FONT SIZE = 14><B>Right?</FONT></B>	[馬藍]\n<FONT SIZE = 16><B>當然不是～</FONT></B>其他商人在別的地方等。\n<FONT SIZE = 14><B>對吧？</FONT></B>
+menu	Said to be at the tavern.	說是在酒館。
+menu	Said to be at the inn.	說是在旅館。
+menu	Said to be at the temple.	說是在神殿。
+say	[Merchant Rencia]\nHmm, I've heard rumors of outsiders occasionally showing up these days...	[商人 倫西亞]\n嗯，最近是有聽說偶爾會有外地人出現……
+say	[Merchant Rencia]\nAnyway, since it seems you didn't bring separate carriers, just let us know when you're leaving town, and we'll deliver it to the town entrance.	[商人 倫西亞]\n總之，看來你們沒帶搬運工，要離開鎮上時跟我們說一聲，我們會送到鎮的入口。
+say	[Maram]\nYou really don't have to go through all this trouble...	[馬藍]\n真的不用這麼麻煩……
+say	[Merchant Rencia]\nHuh?\nWhy not?	[商人 倫西亞]\n嗯？\n為什麼不用？
+say	[Maram]\nWe haven't even decided on a departure time yet...	[馬藍]\n我們連出發時間都還沒決定……
+say	[Merchant Rencia]\nI'll prepare in advance, so just let me know when the time is set.\nYou're buying this much, so I should provide this level of <FONT SIZE = 14><B>service</FONT></B>~!	[商人 倫西亞]\n我會先準備好，時間決定了再告訴我就好。\n你們買了這麼多，我當然要提供這種程度的<FONT SIZE = 14><B>服務</FONT></B>～！
+say	[Miriam]\nThank you for offering to deliver.\nWe'll inform you once the departure time is decided.\nSee you when we depart.	[米麗安]\n謝謝您願意幫忙送貨。\n出發時間決定後我們會通知您。\n出發時見。
+say	[Merchant Rencia]\nThank you for your purchase.\nMerchant {*} from Maroll.	[商人 倫西亞]\n謝謝惠顧。\n馬樂來的{*}商人。
+say	[Miriam]\nLet's have a little chat ^e5555eover here^000000.	[米麗安]\n我們到^e5555e這邊^000000聊一下吧。
+say	[Merchant Rencia]\nI'll prepare in advance, so just let me know when the time is set.\nYou're buying this much, so I should provide this level of <FONT SIZE = 14><B>Service</FONT></B>~!	[商人 倫西亞]\n我會先準備好，時間決定了再告訴我就好。\n你們買了這麼多，我當然要提供這種程度的<FONT SIZE = 14><B>服務</FONT></B>～！
+say	[Merchant Rencia]\nAh!\nSo you're that merchant from earlier.\nDid you forget something?	[商人 倫西亞]\n啊！\n你是剛才那位商人。\n忘了什麼東西嗎？
+menu	I'm ready to depart.	我準備好要出發了。
+say	[Merchant Rencia]\nIs that so?\nThen I'll have my employee contact you, and you can pick up the goods at the ^e5555eWestern Entrance^000000 of the town.	[商人 倫西亞]\n是嗎？\n那我會叫店員跟你聯絡，你到鎮上的^e5555e西側入口^000000領貨就可以了。
+say	[Merchant Rencia]\nAh!\nYou're the merchant from earlier.\nDid you forget something?	[商人 倫西亞]\n啊！\n你是剛才那位商人。\n忘了什麼東西嗎？
+say	[Merchant Rencia]\nThank you for your purchase!\nIf you need more items in the future, please feel free to ask~	[商人 倫西亞]\n謝謝惠顧！\n以後需要更多物品，歡迎再來找我～
+say	[Miriam]\nYou're not even looking this way while we talk...	[米麗安]\n我們說話時，他連看都不看這邊……
+say	[Maram]\nWell...\nThere's nothing I can do about it.\nLet's just be grateful that we were able to buy the items safely thanks to you, {*}.	[馬藍]\n這個嘛……\n也沒辦法。\n能多虧{*}平安買到東西，就該心存感激了。
+say	[Miriam]\nWe shouldn't let our guard down until everything is completely in our hands.	[米麗安]\n在東西完全到手之前，我們都不能鬆懈。
+say	[Maram]\nYeah, it seems like Rencia is a bit suspicious because we're together.	[馬藍]\n嗯，倫西亞好像因為我們在一起，有點起疑了。
+say	[Miriam]\nA person who doesn't want to sell items.\nAnd a merchant who came with combat attire.\nOther unseen members of the merchant group.\nEven if they agree to deliver the items, they hesitate...	[米麗安]\n一個不想賣東西的人。\n一個穿著戰鬥裝束來的商人。\n還有看不到人影的其他商團成員。\n就算答應送貨，也還是猶豫不決……
+say	[Miriam]\n<FONT SIZE = 14>It's natural to be suspicious, isn't it?</FONT>	[米麗安]\n<FONT SIZE = 14>會起疑也是理所當然的吧？</FONT>
+say	[Maram]\n<FONT SIZE = 14><B>Haha?!</FONT></B>\n<FONT SIZE = 14>Well, it's all lies in reality~</FONT>	[馬藍]\n<FONT SIZE = 14><B>哈哈？！</FONT></B>\n<FONT SIZE = 14>反正實際上全都是謊話嘛～</FONT>
+say	[Miriam]\n<FONT SIZE = 16><B>Is this a time to laugh!!!!</FONT></B>	[米麗安]\n<FONT SIZE = 16><B>現在是笑的時候嗎！！！！</FONT></B>
+say	[Maram]\nSorry sorry~\nAnyway, even though it's a service, seeing as they say it will be delivered right before departure, I think I'd like to check ^e5555edirectly at the top^000000.	[馬藍]\n抱歉抱歉～\n總之，雖說是服務，但他們說要在出發前才送到，我想還是^e5555e直接到上面去確認^000000比較好。
+say	[Maram]\nTo ensure that you receive your goods safely, it would be a good idea to ^e5555edecorate it to look like a real merchant^000000.	[馬藍]\n為了確保能平安收到貨，最好^e5555e打扮得像真正的商人^000000。
+say	[Maram]\nI can only see a future ^e5555ejust the three of us went and our things were taken away on the spot^000000.	[馬藍]\n要是^e5555e只有我們三個人去，東西當場就會被搶走^000000，我只看得到這種未來。
+say	[Maram]\nThen, we'll need ^e5555epeople who will pretend to be a merchant^000000..	[馬藍]\n那麼，我們需要^e5555e假扮商人的人^000000……
+say	[Maram]\nIt's dangerous for this matter to be heard by other merchants.\nI will ^e5555ehire adventurers from outside as escort mercenaries^000000.\nMiriam, could you please find some clothes that a merchant would wear?	[馬藍]\n這件事被其他商人聽到就危險了。\n我會^e5555e從外面僱用冒險家當護衛傭兵^000000。\n米麗安，可以請妳找些商人會穿的衣服嗎？
+say	[Miriam]\nGot it.	[米麗安]\n知道了。
+say	[Maram]\nAs for you, {*}...\n<FONT SIZE = 14>Hmm......</FONT>\n<FONT SIZE = 16>Well......</FONT>	[馬藍]\n至於{*}您……\n<FONT SIZE = 14>嗯……</FONT>\n<FONT SIZE = 16>這個嘛……</FONT>
+say	[Maram]\nWould you like to rest here in this shop for a moment?\nI'll order ^e5555efood^000000 for you, so when you're finished eating, please come to the ^e5555eunder the tree we first met^000000.	[馬藍]\n要不要在這家店休息一下？\n我幫您點些^e5555e食物^000000，吃完後請到^e5555e我們初次見面的那棵樹下^000000。
+say	[Maram]\nIf you happen to meet anyone you know, please casually mention about hiring mercenaries.	[馬藍]\n如果碰巧遇到認識的人，請順便提一下要僱傭兵的事。
+say	[Elly]\nIt seems like our tasks keep changing.	[愛麗]\n我們的任務好像一直在變呢。
+menu	Eat the food Maram ordered.	吃馬藍點的食物。
+say	[Tamarin]\n<FONT SIZE = 16><B>Oh?</FONT></B>\nHey, {*}!\nNice to see you!	[塔莫琳]\n<FONT SIZE = 16><B>咦？</FONT></B>\n嘿，{*}！\n很高興見到你！
+say	[Tamarin]\nWhat a coincidence to meet here!	[塔莫琳]\n竟然在這裡遇到，真巧！
+say	[Tamarin]\nIs the food here really good?\nI tried it when I visited Rachel before and it was so delicious that I always make sure to visit this place whenever I'm here.	[塔莫琳]\n這裡的東西真的很好吃吧？\n我以前來拉赫時吃過一次，好吃到每次來這裡都一定要來光顧。
+say	[Tamarin]\n<FONT SIZE = 14>Excuse me, could I have one dumpling, please?</FONT>	[塔莫琳]\n<FONT SIZE = 14>不好意思，可以給我一份餃子嗎？</FONT>
+menu	Ask what they're doing.	問他們在做什麼。
+say	[Tamarin]\nAre you eating dumplings?\n<FONT SIZE = 14><B>Oh!</FONT></B>\n<FONT SIZE = 14>Are you here in Rachel?</FONT>	[塔莫琳]\n你在吃餃子嗎？\n<FONT SIZE = 14><B>喔！</FONT></B>\n<FONT SIZE = 14>你也來拉赫了？</FONT>
+say	[Tamarin]\nWell... I can't go into details, but I received a request, and after meeting with Niren, I suddenly needed extra guards, so I brought Duran and Alph with me.	[塔莫琳]\n這個嘛……細節我不能說，不過我接了一個委託，跟尼樂研大神官見面後，突然需要額外的護衛，所以我把杜蘭和艾芙也帶來了。
+say	[Tamarin]\nSo we're waiting for them, and if we have to wait too long, we might consider moving on to the next area...\nBut we'll see.	[塔莫琳]\n所以我們正在等他們，如果要等太久，可能會考慮先去下一個地區……\n再看看吧。
+menu	Request assistance with the merchant disguise.	請他們協助假扮商人。
+say	[Tamarin]\n<FONT SIZE = 14><B>Oh!</FONT></B>\nThat sounds like a good idea.\nLet's go find Mark and Maggie and head over together.\nThey're probably shopping near the square.	[塔莫琳]\n<FONT SIZE = 14><B>喔！</FONT></B>\n聽起來是個好主意。\n我們去找馬克和米奇，一起過去吧。\n他們大概在廣場附近買東西。
+say	[Tamarin]\nOnce you finish the dumplings, let's find Mark and Maggie and go together.\nThey're probably shopping near the square.	[塔莫琳]\n等你吃完餃子，我們去找馬克和米奇一起過去吧。\n他們大概在廣場附近買東西。
+say	- The dumplings look delicious. -	- 餃子看起來很好吃。 -
+say	[Mark]\nHello.\n{*}.	[馬克]\n你好。\n{*}。
+say	[Maggi]\nOh... Hello...	[米奇]\n啊……你好……
+say	[Tamarin]\nMark, Maggi, are you done with your business?\n{*} introduced you to a job, right?\nWe're going to meet the client now, so let's go together.	[塔莫琳]\n馬克、米奇，你們事情辦完了嗎？\n{*}介紹了一份工作給我們，對吧？\n我們現在要去見委託人，一起走吧。
+say	[Mark]\nOh...\nI found the book Alph requested.\nBut I couldn't find the snacks that Dew asked for.	[馬克]\n喔……\n艾芙要的書我找到了。\n可是杜爾要的零食沒找到。
+say	[Tamarin]\nThen we can leave now.\nLet's head to the meeting place.	[塔莫琳]\n那我們現在可以走了。\n去會合地點吧。
+say	[Mark]\nHello\n{*}.	[馬克]\n你好\n{*}。
+say	[Merchant Rencia]\nThen please check if the ordered items are correct...	[商人 倫西亞]\n那請確認一下訂購的物品對不對……
+menu	Hand over the check.	交出支票。
+say	[Merchant Rencia]\nAh~\nThe amount is just right!\nThank you!\nPlease use our service again next time~!	[商人 倫西亞]\n啊～\n金額剛剛好！\n謝謝！\n下次請再多多利用我們的服務～！
+say	[Maram]\nBefore you leave {*}, let's ^e5555echeck the path outside the door^000000.	[馬藍]\n{*}出發前，我們先^e5555e確認一下門外的路^000000吧。
+say	[Disguised Maram]\nFrom now on, please escort {*} along with Miriam and Tamarin to ^e5555eOz Gorge^000000 located to the west.	[變裝的馬藍]\n從現在起，請跟米麗安和塔莫琳一起護送{*}，前往西邊的^e5555e歐茲峽谷^000000。
+say	[Disguised Maram]\nConsidering the circumstances, I don't think we can take all these people with us, so I'll send them back and follow afterwards.	[變裝的馬藍]\n考量到狀況，我想沒辦法帶這麼多人一起去，所以我會先讓他們回去，之後再跟上。
+say	[Disguised Maram]\nTo avoid revealing our destination, it's best to move to a different location and send the people back.	[變裝的馬藍]\n為了不暴露目的地，最好先移動到別的地方，再讓大家回去。
+say	[Merchant]\nThe wind is rough...	[商人]\n風好大……
+say	[Maram]\n<FONT SIZE = 14><B>Ah!</FONT></B>\nFinally, I'm out!	[馬藍]\n<FONT SIZE = 14><B>啊！</FONT></B>\n終於出來了！
+say	[Maram]\nIf you head a bit ^e5555ewest^000000 from here, you'll find the entrance to the ^e5555evillage^000000.	[馬藍]\n從這裡往^e5555e西^000000走一點，就是^e5555e村子^000000的入口。
+menu	Village?	村子？
+say	[Maram]\nIt's more like a ^e5555ehideout^000000 where people who fled from Rachel hide rather than a village.	[馬藍]\n與其說是村子，倒不如說是從拉赫逃出來的人們躲藏的^e5555e藏身處^000000。
+say	[Maram]\nIt's better to see it for yourself than to hear me explain.	[馬藍]\n與其聽我說明，不如親眼去看看。
+say	[Camper]\nHoooray~~~\nSometimes, camping like this isn't so bad~~~	[露營者]\n呼～～～\n偶爾像這樣露營也不錯嘛～～～
+say	[Maram]\n<FONT SIZE = 14><B>It's me! Me!</FONT></B>	[馬藍]\n<FONT SIZE = 14><B>是我！我啦！</FONT></B>
+say	[Camper]\nYou?\nDo we know each other?	[露營者]\n你？\n我們認識嗎？
+say	[Maram]\nWhat are you talking about?	[馬藍]\n你在說什麼啊？
+say	[Miriam]\nIs this the reaction when you bring an ^e5555eoutsider^000000?	[米麗安]\n帶^e5555e外人^000000來，就會得到這種反應嗎？
+say	[Maram]\nAh...	[馬藍]\n啊……
+say	[Imril]\nThen I'll go ahead.	[伊姆利]\n那我先走了。
+say	[Maram]\n<FONT SIZE = 14><B>Oops!! Imril, wait a moment!!!!</FONT></B>	[馬藍]\n<FONT SIZE = 14><B>糟了！！伊姆利，等一下！！！！</FONT></B>
+say	[Maram]\nSuad is late...\nWhat if she doesn't come at all?	[馬藍]\n蘇亞德遲到了……\n要是他根本不來怎麼辦？
+say	[Miriam]\nWe should return to Rachel.\nIf trust is already broken, ^e5555ewe might not be able to enter the village again.^000000	[米麗安]\n我們應該回拉赫。\n如果信任已經破裂，^e5555e我們可能就再也進不了村子了。^000000
+say	[Maram]\nBut if we continue like this, the people in the village will only suffer more.\nIf necessary, even the help of outsiders...	[馬藍]\n可是再這樣下去，村裡的人只會更苦。\n必要的話，就算是外人的幫助……
+say	[Miriam]\nYou don't understand.	[米麗安]\n你不懂。
+say	[Maram]\nI also... want to understand... you all...	[馬藍]\n我也……想要了解……你們大家……
+say	[Suad]\nTo bring an outsider without any consultation...\nConsider yourself fortunate that I came to hear your last excuse, considering our past relationship.	[蘇亞德]\n連商量都沒有就帶外人來……\n看在過去的交情上，我才來聽你最後的藉口，你該覺得慶幸。
+say	[Maram]\nSuad!\nBringing an outsider to the village entrance without saying a word was reckless of me!	[馬藍]\n蘇亞德！\n什麼都沒說就帶外人到村子入口，是我太魯莽了！
+say	[Maram]\nBut these individuals are trustworthy enough for Mother to entrust important tasks to them!\nThere's no need to worry; nothing bad will happen!	[馬藍]\n但這些人值得信任，連母親都把重要的任務交給他們！\n不用擔心，不會有壞事發生的！
+say	[Suad]\nIs Niren giving you that much trust to handle tasks?\nWhat does it matter if you have Niren's trust?	[蘇亞德]\n尼樂研有那麼信任你，把事情交給你處理嗎？\n就算有尼樂研的信任，那又怎樣？
+say	[Suad]\n<FONT SIZE = 14>Niren doesn't even know that you're delivering goods here.</FONT>	[蘇亞德]\n<FONT SIZE = 14>尼樂研根本不知道你把物資送到這裡來。</FONT>
+say	[Maram]\nThat's...	[馬藍]\n那是……
+say	[Miriam]\nStop mocking Suad.	[米麗安]\n蘇亞德，別再挖苦人了。
+say	[Suad]\nI'm not mocking.\nI'm just stating the truth...	[蘇亞德]\n我不是在挖苦。\n只是在陳述事實……
+say	[Miriam]\nIf it's the truth, ^e5555ethen in Rachel, we won't have anyone to sell goods to us anymore,^000000 and we'll all starve to death like this.	[米麗安]\n如果那是事實，^e5555e那在拉赫就再也沒有人會賣東西給我們了，^000000我們都會這樣餓死。
+say	[Maram]\nYou can buy goods from Veins or other villages, but ^e5555ethe number of people who can pass through Oz Labyrinth is decreasing.^000000	[馬藍]\n雖然可以去菲音斯或其他村子買物資，但^e5555e能通過歐茲迷宮的人越來越少了。^000000
+say	[Maram]\nFor now, ^e5555eif you have combat skills, you can pass by killing monsters,^000000 but later it might not be about combat skills; ^e5555ethe entire maze might be locked in lava.^000000	[馬藍]\n目前^e5555e有戰鬥能力的話，還能靠打倒魔物通過，^000000但以後可能就不是戰鬥能力的問題了，^e5555e整座迷宮說不定會被熔岩封住。^000000
+say	[Maram]\nBy then, the people who could help wouldn't even be able to come this far.	[馬藍]\n到那時候，能幫忙的人連這裡都來不了。
+say	[Maram]\nAnd if only ^e5555emediation between the natives and immigrants requested by Mother could be achieved, we could cross Oz's Gorge again with a bridge!	[馬藍]\n而且只要^e5555e母親請託的原住民和移民之間的調解能夠實現，我們就能再架橋越過歐茲峽谷了！
+say	[Suad]\nMediation? It seems like Niren is having another dreamy idea.\nJust like when the ^e5555egray children^000000 appeared.	[蘇亞德]\n調解？看來尼樂研又有了什麼夢幻的想法。\n就跟^e5555e灰色之子^000000出現的時候一樣。
+say	[Miriam]\nBut thanks to that, we were able to avoid hunger, and now we can help the children in the village.	[米麗安]\n但多虧了那樣，我們才能免於飢餓，現在還能幫助村裡的孩子。
+say	[Suad]\nFine.\nThen let's give them a chance.\nJust like Niren gave us a chance.	[蘇亞德]\n好吧。\n那就給他們一次機會。\n就像尼樂研給了我們機會一樣。
+say	[Miriam]\nWhat?	[米麗安]\n什麼？
+say	[Maram]\nReally?!	[馬藍]\n真的嗎？！
+say	[Maram]\nSeriously?	[馬藍]\n真的假的？
+say	[Suad]\nWhat is it?\nThat reaction.	[蘇亞德]\n怎樣？\n那是什麼反應。
+say	[Maram]\nNo~ No~\nThank you~	[馬藍]\n沒有～沒有～\n謝謝你～
+say	[Maram]\nThen let's go to the ^e5555eVillage^000000 before Suad changes his mind!	[馬藍]\n那我們趁蘇亞德改變心意之前，趕快去^e5555e村子^000000吧！
+say	[Maram]\nLet's discuss the details inside.	[馬藍]\n詳細的事進去再談吧。
+say	[Maram]\nThen let's hurry and go to the ^e5555evillage^000000 before Suad changes his mind!	[馬藍]\n那我們趁蘇亞德改變心意之前，趕快去^e5555e村子^000000吧！
+say	[Maram]\nHoo~\nShall we try lighting a campfire or something?	[馬藍]\n呼～\n我們來生個營火什麼的吧？
+say	[Imril]\nWhy.	[伊姆利]\n為什麼。
+say	[Maram]\nDon't go alone, help us a little.	[馬藍]\n別一個人走嘛，幫我們一下。
+say	[Imril]\nNot bringing outsiders is our ^e5555erule^000000.\nEven if you ask for help, there's nothing I can do.	[伊姆利]\n不帶外人來是我們的^e5555e規矩^000000。\n就算你要我幫忙，我也無能為力。
+say	[Maram]\nHmm...	[馬藍]\n嗯……
+say	[Maram]\nThen how about going to the village and calling for ^e5555eSuad^000000?	[馬藍]\n那你去村子叫^e5555e蘇亞德^000000來怎麼樣？
+say	[Maram]\nBecause of bringing outsiders, I don't think even I will be allowed to enter the village.	[馬藍]\n因為帶了外人來，我想連我都不會被允許進村子。
+say	[Imril]\n^e5555eSuad^000000 is sensitive about that.\nShould have told him in advance.	[伊姆利]\n^e5555e蘇亞德^000000對這種事很敏感。\n你應該事先告訴他的。
+say	[Maram]\nThis time, things got messed up before I could tell.\nYou roughly know the ^e5555eRachel situation^000000 right now.	[馬藍]\n這次我還來不及說，事情就搞砸了。\n你大概也知道現在^e5555e拉赫的狀況^000000。
+say	[Imril]\nThat's why I went to ^e5555eVeins^000000 to buy goods.	[伊姆利]\n所以我才跑去^e5555e菲音斯^000000買物資。
+say	[Imril]\nI owe him a favor for helping earlier, so I'll ask ^e5555eSuad^000000.\nBut don't expect much.	[伊姆利]\n剛才他幫了忙，我欠他一個人情，我會去問問^e5555e蘇亞德^000000。\n不過別抱太大期望。
+say	[Maram]\nGot it.	[馬藍]\n知道了。
+say	[Maram]\n{*}, to enter the village, it seems we'll need to meet and persuade ^e5555eSuad^000000.\nI'm not sure if he'll agree to meet us though...	[馬藍]\n{*}，要進村子的話，看來得先見到^e5555e蘇亞德^000000並說服他。\n不過我不確定他願不願意見我們……
+say	[Maram]\nLet's wait for ^e5555eSuad^000000 to arrive first.	[馬藍]\n我們先等^e5555e蘇亞德^000000來吧。
+say	[Imril]\n<FONT SIZE = 14>Hey!</FONT>\nYou really came in, didn't you?	[伊姆利]\n<FONT SIZE = 14>喂！</FONT>\n你還真的進來了啊？
+say	[Imril]\nI did convey the message.\nBut ^e5555eSuad^000000 won't allow outsiders to enter the village!	[伊姆利]\n我是有把話轉達過去。\n但^e5555e蘇亞德^000000不會允許外人進村子的！
+say	[Miriam]\nThat probably indicates that the village situation isn't that good.	[米麗安]\n這大概表示村子的狀況不太好。
+say	[Elly]\nIt's difficult to be self-sufficient in this environment.\nEven the trees are as hard as rocks.\nOr perhaps they're not trees, but rocks?	[愛麗]\n在這種環境很難自給自足。\n連樹都跟石頭一樣硬。\n還是說它們根本不是樹，是石頭？
+say	[Maram]\nI think the situation will improve if we can receive a little help from the outside.	[馬藍]\n我想只要能從外面得到一點幫助，狀況就會改善。
+say	[Imril]\nThat would be good if it happens.\nSuad may not have said it, but he must have been thinking about it for quite some time.	[伊姆利]\n真能那樣就好了。\n蘇亞德雖然沒說出口，但他應該也想了很久了。
+say	[Maram]\nAnd it seems that {*}'s help with purchasing items was effective!	[馬藍]\n而且{*}幫忙購買物品，好像也發揮效果了！
+say	[Maram]\n^e5555eThey may say that entry is only permitted when acquiring supplies^000000, but once they realize that you're ^e5555esomeone trustworthy^000000, they might feel more at ease.	[馬藍]\n^e5555e他們或許會說只有取得物資時才准進來^000000，但只要他們發現您是^e5555e值得信任的人^000000，或許就會比較放心。
+say	[Maram]\nSo, shall we start by talking to ^e5555ethe villagers^000000 for now?	[馬藍]\n那麼，我們先從跟^e5555e村民^000000聊聊開始吧？
+say	[Maram]\n^e5555eListening to the stories^000000 of the people and getting to know them might reveal ^e5555ethe key to what my mother entrusted^000000.	[馬藍]\n^e5555e聆聽人們的故事^000000、認識他們，或許就能找到^e5555e母親交代之事的關鍵^000000。
+say	[Imril]\nThanks to you, I was able to safely pass through ^e5555eOz Labyrinth^000000.\nThank you.	[伊姆利]\n多虧了你，我才能平安通過^e5555e歐茲迷宮^000000。\n謝謝你。
+say	[Imril]\nIn the past, as long as I was careful, traveling alone wasn't a big issue. But these days, it's getting harder to go alone.	[伊姆利]\n以前只要小心一點，一個人走也沒什麼大問題。但最近一個人走越來越難了。
+say	[Imril]\nConsidering our village's current situation, I can't always have an escort, and besides, it's risky to attract attention by traveling in a group.	[伊姆利]\n以我們村子現在的狀況，不可能每次都有護衛，而且一群人一起走又怕引人注目。
+say	[Imril]\nIt would be great if we could investigate deeper into Oz Labyrinth.\n<FONT SIZE = 14>Status of the lava...</FONT>\n<FONT SIZE = 16><B>Distribution of monsters...</FONT></B>	[伊姆利]\n要是能更深入調查歐茲迷宮就好了。\n<FONT SIZE = 14>熔岩的狀態……</FONT>\n<FONT SIZE = 16><B>魔物的分布……</FONT></B>
+say	[Imril]\nHmm...\nAdventurer, since you're strong, would you accompany me to ^e5555eOz Labyrinth when you have some free time^000000?\nIt might be a shameless request, but it's not every day that I have the chance to meet someone as strong as an adventurer like you.	[伊姆利]\n嗯……\n冒險家，你這麼強，^e5555e有空的時候能陪我去一趟歐茲迷宮嗎^000000？\n這個請求或許很厚臉皮，但能遇到像你這麼強的冒險家，可不是天天都有的機會。
+menu	Depart now!	現在就出發！
+say	[Imril]\nAlright!\nIf you're busy right now, I guess there's nothing to be done.	[伊姆利]\n好吧！\n如果你現在很忙，那也沒辦法。
+say	[Imril]\nIf you have time later, will you come with me?	[伊姆利]\n之後有空的話，願意跟我一起去嗎？
+say	[Imril]\nWow!\nReally?\nYou're willingly accepting my request like this? I'm touched!	[伊姆利]\n哇！\n真的嗎？\n你這麼爽快地答應我的請求？我好感動！
+say	[Imril]\nThen let's meet at ^e5555eOz Labyrinth entrance^000000 first!\nYou remember the way, right?	[伊姆利]\n那我們先在^e5555e歐茲迷宮入口^000000會合吧！\n你記得路吧？
+say	[Imril]\nThe monsters that were moving or dealing with lava are obstacles.\nIt would be great if there were a way to completely eliminate them.	[伊姆利]\n那些搬東西或處理熔岩的魔物很礙事。\n要是有辦法把牠們徹底消滅就好了。
+say	[Imril]\nAh...\nMy skin feels prickly.	[伊姆利]\n啊……\n皮膚刺刺的。
+say	[Suad]\nWhere's the fool who dared to venture deep into the maze with such attire?\nBe grateful you're not roasted alive!	[蘇亞德]\n是哪個笨蛋敢穿成這樣深入迷宮？\n沒被活活烤熟就該偷笑了！
+say	[Imril]\nAnyway, no matter what you say!	[伊姆利]\n總之，不管你怎麼說！
+say	[Imril]\nAnyway, ^e5555eOz Labyrinth situation is getting worse^000000.\n^e5555eThe lava area is expanding^000000.	[伊姆利]\n總之，^e5555e歐茲迷宮的狀況越來越糟了^000000。\n^e5555e熔岩區域正在擴大^000000。
+say	[Imril]\nAt this rate, there won't be much time left to navigate through Maze of Oz.	[伊姆利]\n照這樣下去，能穿越歐茲迷宮的時間不多了。
+say	[Suad]\nIndeed, if the lava has spread to that extent, we need a solution as soon as possible.	[蘇亞德]\n確實，如果熔岩已經擴散到那種程度，我們得盡快想出辦法。
+say	[Suad]\nFor now...\nTo send workers, we need to reduce the number of monsters in Maze of Oz.	[蘇亞德]\n目前……\n為了派人手過去，得先減少歐茲迷宮裡的魔物數量。
+say	^4d4dffYou receive a favorable evaluation about you.^000000	^4d4dff你獲得了好評。^000000
+say	[Imril]\nMonsters that were moving luggage or dealing with lava are obstacles.\nIt would be great if there were a way to eliminate them completely.	[伊姆利]\n那些搬行李或處理熔岩的魔物很礙事。\n要是有辦法把牠們徹底消滅就好了。
+say	[Imril]\nWhat do you say, adventurer?\n^e5555eInterested in monster extermination^000000?	[伊姆利]\n怎麼樣，冒險家？\n^e5555e有興趣去討伐魔物嗎^000000？
+say	[Imril]\nYou did a great job today. Thank you.\nWill you help me tomorrow too?.	[伊姆利]\n今天辛苦你了。謝謝你。\n明天也願意幫我嗎？
+say	[Imril]\n^e5555ePlease defeat about 20 {*} on the 1st floor of Oz Labyrinth.^000000\nEven if the number of monsters decreases slightly, it will greatly help travelers passing through the maze.	[伊姆利]\n^e5555e請在歐茲迷宮1樓打倒大約20隻{*}。^000000\n就算魔物數量只減少一點點，對穿越迷宮的旅人也有很大幫助。
+menu	Stop here.	就到這裡吧。
+say	[Imril]\nWhy~? Are you busy?	[伊姆利]\n為什麼～？你很忙嗎？
+say	[Imril]\nThen be careful on your way back~	[伊姆利]\n那回去的路上小心喔～
+say	[Imril]\nAre you done already?\nBecause it's reliable!	[伊姆利]\n已經完成了嗎？\n真是可靠！
+say	[Imril]\nThis is still too dangerous, so ^ff0000wait until you're around level 200^000000 to try again!	[伊姆利]\n這裡還太危險了，^ff0000等你大約200等^000000再來挑戰吧！
+say	[Imril]\n^e5555eDefeat about 20^000000 {*} in the second floor of the maze of Oz.\nBecause even a small reduction in the number of monsters will be of great help to the hawkers who pass through the maze.	[伊姆利]\n^e5555e請在歐茲迷宮2樓打倒大約20隻^000000{*}。\n因為就算魔物數量只減少一點點，對穿越迷宮的小販也有很大幫助。
+say	[Imril]\nThen be careful and go there~	[伊姆利]\n那路上小心喔～
+say	[Village Boy]\nThe tournament is about to begin.\nIt's not a small-scale meeting that happens frequently; it's a tournament where trustworthy people from all around participate!	[村落少年]\n大會快要開始了。\n這可不是常常舉辦的小型聚會，而是各地值得信任的人都會參加的大會！
+say	[Village Boy]\n<NAVI>[Over there]<INFO>wolfvill,144,151,0,101,0</INFO></NAVI> is where you should go. There's a spot for the adventurer too.\nOf course, now that you're an adventurer, you're someone we can trust.	[村落少年]\n你該去的地方是<NAVI>[那邊]<INFO>wolfvill,144,151,0,101,0</INFO></NAVI>。也有冒險家的位子喔。\n當然，現在你是冒險家，就是我們可以信任的人。
+say	[Boy]\nThe meeting is about to start! Not just any meeting, but a competition!\n<NAVI>[People]<INFO>wolfvill,144,151,0,101,0</INFO></NAVI> They're gathered together. Adventurers, go quickly!	[少年]\n聚會快要開始了！不是普通的聚會，是大會喔！\n<NAVI>[大家]<INFO>wolfvill,144,151,0,101,0</INFO></NAVI>都聚在那裡了。冒險家，快去吧！
+say	[Boy]\nIn our village, meetings are held frequently. Everyone gathers to share their opinions at those times.\nBut competitions are different! It's a really important occasion!	[少年]\n我們村子常常開會。那種時候大家會聚在一起分享意見。\n但大會可不一樣！那是非常重要的場合！
+say	[Boy]\nOf course, not just anyone can participate.\nThey said only trustworthy friends from the village can join.	[少年]\n當然，不是誰都能參加。\n聽說只有村子信任的朋友才能加入。
+say	[Boy]\nCan adventurers participate in the event too?\nWell, that's up to you, the adventurer!	[少年]\n冒險家也可以參加嗎？\n這個嘛，就看你自己囉，冒險家！
+say	[Mini Elly]\nTake it out of the bag. Please put it on top of your head.	[迷你愛麗]\n請把我從包包裡拿出來，放在頭上。
+say	[Suad]\nYou're a little late. No, there's no blame.\nCome this way. The meeting will start soon.	[蘇亞德]\n你來得有點晚。不，我沒有要怪你。\n往這邊來。會議馬上就要開始了。
+say	[Maram]\nFinally being invited to this place, Adventurer, you're truly amazing.\nWell, we hoped for the same treatment too.	[馬藍]\n終於受邀來到這裡，冒險家，您真的很了不起。\n唉，我們也希望能受到同樣的待遇呢。
+say	[Miriam]\n... Nonsense. Adventurer, don't pay too much attention to Maram's words.\nIt's an important occasion. Maram, don't behave like usual.	[米麗安]\n……胡說什麼。冒險家，別太在意馬藍說的話。\n這是重要的場合。馬藍，別像平常那樣。
+say	[Maram]\nNo, Miriam! If you say it like that, it sounds like I did something wrong.\nOh, okay, okay. I'll focus.	[馬藍]\n不是啦，米麗安！妳這樣說，好像我做錯了什麼一樣。\n啊，好啦好啦。我會專心的。
+say	[Maram]\nEven if it's late, Suad is the exception, and actually, there is still time before the meeting starts.\nAdventurer, how about hearing people's opinions in advance before coming?	[馬藍]\n雖然晚了，但蘇亞德是例外，其實離會議開始還有一點時間。\n冒險家，要不要先去聽聽大家的意見再過來？
+say	[Maram]\nI think it would be helpful for sure to participate in the meeting....\nAs you listen to the story, please also organize your perspective as an adventurer.	[馬藍]\n我想這對參加會議一定會有幫助……\n聽大家說話時，也請整理一下您身為冒險家的看法。
+say	[Suad]\nSure. That's not bad either.\nIf you've heard enough, go ahead and tell me. Let's start the meeting.	[蘇亞德]\n好啊。那樣也不錯。\n聽夠了就告訴我。我們就開始會議。
+say	[Suad]\nOnce you've heard enough, tell me. I'll start the meeting.	[蘇亞德]\n聽夠了就告訴我。我會開始會議。
+say	[Suad]\nDid everyone listen to it? We are also ready on this end.\nLet's start the meeting in a moment.	[蘇亞德]\n大家的意見都聽過了嗎？我們這邊也準備好了。\n等一下就開始會議吧。
+say	[Suad]\nEveryone has gathered in their seats.\nNow, let's begin the meeting.	[蘇亞德]\n大家都已經就座了。\n現在，會議開始。
+say	[Suad]\nToday, we are going to discuss future response measures.\nThe current situation of Gray Wolf Village is not very favorable.	[蘇亞德]\n今天我們要討論今後的應對方針。\n灰狼村目前的狀況不太樂觀。
+say	[Suad]\nToday, countless people are crossing the canyon of Oz and coming to the village.\nIn contrast, the supply of food and necessities is critically insufficient.	[蘇亞德]\n現在有無數的人穿越歐茲峽谷來到村子。\n相反地，食物和生活必需品的供給嚴重不足。
+say	[Suad]\nWe now need to decide on the direction to move forward.\nThose who have something to say, please feel free to speak.	[蘇亞德]\n我們現在必須決定前進的方向。\n有話想說的人，請儘管發言。
+say	[Radical Man]\nLet's show the spicy taste to Rachel's immigrants.\nWe must destroy their temple!	[激進的男子]\n讓拉赫的移民們嚐嚐厲害吧。\n我們必須摧毀他們的神殿！
+say	[Mini Elly]\nI felt it while listening to the story earlier, but those people are particularly rough.\nIt is difficult to determine from the information given so far whether their expressions are rough or whether they are inherently rough.	[迷你愛麗]\n剛才聽大家說話時我就感覺到了，那些人特別粗暴。\n以目前得到的資訊，很難判斷他們只是說話粗魯，還是本性就粗暴。
+say	[Native old man]\nBut haven't we been living peacefully until now?\nSuddenly destroying the temple, what kind of nonsense is that, making such a racket out of the blue!	[土生土長的老人]\n可是我們到現在不是一直都過得很平靜嗎？\n突然說要摧毀神殿，這是什麼胡話，沒頭沒腦地鬧成這樣！
+say	[Radical Man]\nHow long must I hide in this palm-sized piece of land?\nDidn't Mr. Suad also mention a shortage of both resources and land compared to humans?	[激進的男子]\n我到底要躲在這塊巴掌大的地方到什麼時候？\n蘇亞德先生不是也說過，跟人口比起來，資源和土地都不夠嗎？
+say	[Radical Man]\nOriginally, Rachel's land belonged to our indigenous people.\nNow is the time to take it back!	[激進的男子]\n拉赫的土地原本屬於我們原住民。\n現在正是奪回來的時候！
+say	[Native old man]\nIt's easier said than done. What are you going to do without any preparation?\nAnd do you not know that once blood is shed, it cannot be undone?	[土生土長的老人]\n說得容易。什麼準備都沒有，你打算怎麼做？\n而且你不知道一旦流了血，就再也無法挽回嗎？
+say	[Radical Man]\nHave we not shed blood until now?\nThey might not have shed any either.	[激進的男子]\n難道我們到現在都沒有流過血嗎？\n他們或許一滴都沒流過。
+say	[Radical Man]\nBut the marginalized indigenous people, exposed to violence and enduring countless years without even receiving proper wages.\nIf what they shed isn't blood and tears, what else can you call it?	[激進的男子]\n但被邊緣化的原住民，承受暴力，熬過無數年頭，連應得的工錢都拿不到。\n他們流的如果不是血和淚，那還能叫什麼？
+say	[Maram]\nUh, it seems to be getting a bit overheated.\nSuad, don't you think you need to calm down a bit?	[馬藍]\n呃，氣氛好像有點太激動了。\n蘇亞德，你不覺得該讓大家冷靜一下嗎？
+say	[Suad]\nLet's watch a little more.	[蘇亞德]\n再看一下吧。
+say	[Mini Elly]\nIt's a bit strange.\nThe rhetoric that even drives those who disagree into a corner seems like an enemy tactic.	[迷你愛麗]\n有點奇怪。\n連不同意見的人都逼到角落的說話方式，感覺像是敵人的手法。
+say	[Radical Man]\nwe have endured enough!\nLet's show our anger to those who are captivated only by the goddess!	[激進的男子]\n我們已經忍夠了！\n讓那些只迷戀女神的人看看我們的憤怒！
+say	[Elderly Man]\nThey seem like fearless young ones, don't they?\nOne wrong move, and they could all die! Why must they take such risks?	[年長的男子]\n他們看起來是天不怕地不怕的年輕人吧？\n一步走錯，他們可能全都會死！為什麼非要冒這種險不可？
+say	[Radical Man]\nHmph, those who have hidden here, with the sole reason of preserving their insignificant lives, wouldn't understand.\nWe have already staked our lives and are prepared to wash away blood with blood!	[激進的男子]\n哼，只為了保住自己微不足道的性命而躲在這裡的人，是不會懂的。\n我們早已賭上性命，做好以血洗血的覺悟了！
+say	[Maram]\nDid you do it? I haven't done it yet... They say you should wash blood off with cold water for it to come off well.	[馬藍]\n你洗過嗎？我還沒洗過……聽說血要用冷水洗才洗得掉喔。
+say	[Miriam]\nIt's not the time for jokes, Maram.\nAnd Suad, if you don't organize things properly, the opinions of the forest residents will completely diverge like this.	[米麗安]\n現在不是開玩笑的時候，馬藍。\n還有蘇亞德，如果你不好好整理，森林居民的意見就會像這樣完全分裂。
+say	[Miriam]\nEven if I don't feel like it, it seems like it's time to organize now.	[米麗安]\n雖然我不太情願，但看來現在是該整理的時候了。
+say	[Suad]\nEnough, this is not a place for us to blush among ourselves. It's a space to gather opinions and move forward.\nLet's stop, this is not a place we created to make our faces red among ourselves.	[蘇亞德]\n夠了，這裡不是讓我們自己人臉紅脖子粗的地方，而是匯集意見、向前邁進的場合。\n停下來吧，我們創造這個場合，不是為了讓自己人吵得面紅耳赤。
+say	[Radical Man]\nSo, from now on, are we going to break everything in our path?\nSurely, Mr. Suad, you're not aligning yourself with those defeatists, are you?	[激進的男子]\n那麼，從現在起，我們是要把擋路的東西全部打爛嗎？\n蘇亞德先生，您該不會是要站在那些失敗主義者那邊吧？
+say	[Elderly Man]\nLook here. It's not like I'll be swayed by those ignorant, noisy kids blabbering about anything in that bright blue color, right?	[年長的男子]\n你看看。我總不會被那些什麼都不懂、只會嚷嚷、乳臭未乾的小鬼牽著鼻子走吧？
+say	[Suad]\nDo you want to leave me?\nIf you believed someone would listen to your side, it seems I've misunderstood you all this time.	[蘇亞德]\n你們想離開我嗎？\n如果你們以為我會只聽某一邊的話，看來我一直都誤會你們了。
+say	[Suad]\nI will listen to the perspectives and reasons from both sides.\n There is an opinion that staying here indefinitely is not possible, and another opinion that rushing without preparation will lead to disgrace. Both are not wrong.	[蘇亞德]\n我會聽取雙方的觀點和理由。\n有人認為不能一直待在這裡，也有人認為沒有準備就貿然行動只會自取其辱。兩邊都沒有錯。
+say	[Suad]\nSo let's not think about taking sides among ourselves, but try to persuade each other.\nIt means to explain how and why you should realize your opinions.	[蘇亞德]\n所以我們不要想著在自己人之間選邊站，而是試著說服彼此。\n也就是說明你們該如何、以及為什麼要實現自己的意見。
+say	[Radical Man]\nWe already have the ability to arm ourselves.\nThe argument that we are not prepared is meaningless.	[激進的男子]\n我們已經有武裝自己的能力了。\n說我們沒準備好，這種論點毫無意義。
+say	[Maram]\nHuh? Are you saying there's a weapons purchasing route that I don't know about?\nThat's the first time I've heard of such a thing....	[馬藍]\n咦？你是說有我不知道的武器購買管道？\n我還是第一次聽說這種事……
+say	[Radical Man]\nUntil when do you plan to prepare!\nUntil we grow old and die? Until our next generation learns to give up completely?	[激進的男子]\n你們打算準備到什麼時候！\n準備到我們老死嗎？準備到我們的下一代學會徹底放棄嗎？
+say	[Native old man]\nBut armed conflict is dangerous. If we fail, it will be irreparable.\nRebellion is not an option. The furthest we can support is through protests.	[土生土長的老人]\n但武裝衝突很危險。萬一失敗，就無法挽回了。\n叛亂絕對不行。我們最多只能支持抗議。
+say	[Timid Old-man]\nSure. We don't want to be completely driven as reactionary elements!\nIf such a stigma is stamped, it will also become difficult to live here.	[膽小的老人]\n就是說啊。我們可不想被當成徹底的反動分子！\n要是被貼上那種標籤，在這裡也會很難生活。
+say	[Timid Old-man]\nI just want to show that we have this much dissatisfaction.\nI'm against things like smashing everything.	[膽小的老人]\n我只是想讓他們知道我們有這麼多不滿。\n我反對把所有東西都砸爛之類的事。
+say	[Timid Man]\nIf everyone can come together with strength, we also support the protest.\nLet's show our opinions.	[膽小的男子]\n如果大家能齊心協力，我們也支持抗議。\n讓他們看看我們的意見吧。
+say	[Radical Man]\nEven if you protest, nonviolent protests that are only done through words have no effect at all!\nAt the very least, you need to occupy the temple and make your protest.	[激進的男子]\n就算抗議，只靠嘴巴說的非暴力抗議根本一點效果都沒有！\n至少也得佔領神殿來抗議才行。
+say	[Passionate Man]\nThat's right. Just pretend you heard about it and speak loudly, okay?\nIf we take away what matters most to them, they'll start paying attention to us.	[熱血的男子]\n沒錯。就裝作聽說了，大聲說出來，好嗎？\n只要奪走他們最重視的東西，他們就會開始注意我們了。
+say	[Mini Elly]\nThe peaceful gathering of opinions seemed to be taking place, but it has turned back into a violent direction again...	[迷你愛麗]\n本來好像在和平地匯集意見，結果又轉回暴力的方向了……
+say	[Suad]\nStop, have we gathered enough opinions?\nAre we in favor of carrying out the protest, occupying the temple, and making our intentions known?	[蘇亞德]\n停，意見都收集夠了嗎？\n我們是否贊成進行抗議、佔領神殿，表明我們的意願？
+say	[Radical Man]\nIt's not entirely to my liking, but... that seems to be the point of agreement.	[激進的男子]\n雖然不完全合我的意……但看來這就是大家的共識了。
+say	[Native old man]\nIt still looks dangerous, but we need to make our intentions known nonetheless.	[土生土長的老人]\n看起來還是很危險，但我們終究得表明我們的意願。
+say	[Suad]\nThen, to discuss the details further, we will proceed with an additional meeting.\nYou understand that this meeting must be confidential, right?	[蘇亞德]\n那麼，為了進一步討論細節，我們會再召開一次會議。\n你們明白這場會議必須保密吧？
+say	[Suad]\nAdventurer, Marum, and Miriam. With a few exceptions, let's disband for now.\nWe'll inform you of the detailed plan after the operation is finalized.	[蘇亞德]\n冒險家、馬藍和米麗安。除了少數幾個人，大家先解散吧。\n作戰計畫確定後，我們會再通知你們詳細內容。
+say	[Radical Man]\nLet's show something through a nonviolent protest!\nAja, aja!	[激進的男子]\n讓我們透過非暴力抗議展現一點東西吧！\n加油，加油！
+say	[Elderly Man]\nid we make the right judgment?\nI don't think we should be swayed by what Adel suggests.	[年長的男子]\n我們的判斷正確嗎？\n我覺得不該被阿德爾的提議牽著鼻子走。
+say	[Neutral Youth]\nCan we really do this?\nNevertheless, since it's decided at the competition, we should cooperate as much as possible.	[中立的青年]\n我們真的辦得到嗎？\n不過既然是大會決定的，我們就該盡量配合。
+say	[Miriam]\nWell, adventurer. I have a brief matter to discuss, could you come over here for a moment?\nSuad, Maram. I request that you also take a moment before the meeting.	[米麗安]\n那個，冒險家。我有點事想跟您簡單談談，可以過來這邊一下嗎？\n蘇亞德、馬藍。也請你們在會議前撥點時間。
+say	[Suad]\nWhat's going on? If it's a sudden decision, it might be quite hard to implement it in reality from now on.	[蘇亞德]\n怎麼了？如果是突然的決定，從現在起要實際執行可能會相當困難。
+say	[Miriam]\nImportant talk. Please give me a moment.	[米麗安]\n是重要的事。請給我一點時間。
+say	[Suad]\nWell then, I'll count on you.\nI'll be doing what I can here as well.	[蘇亞德]\n那就拜託你了。\n我這邊也會盡力而為。
+say	[Suad]\nMinimizing conflicts as much as possible and ensuring the protest concludes safely... that's what I mean.	[蘇亞德]\n盡可能減少衝突，讓抗議平安落幕……我的意思就是這樣。
+say	[Radical Man]\nAll temples like the Temple of Freya must be destroyed!\nLet's show who the true owner of this land is!	[激進的男子]\n菲依雅神殿之類的神殿全都必須摧毀！\n讓他們看看誰才是這片土地真正的主人！
+say	[Radical Man]\nHoou! Hoou! Hoou! Hoou!\nWe need to become stronger! We need to arm ourselves!	[激進的男子]\n喝！喝！喝！喝！\n我們要變得更強！我們要武裝自己！
+say	[Passionate Man]\nWhoo! Whoo! Let's win! Let's fight!	[熱血的男子]\n喔！喔！我們要贏！我們要戰鬥！
+say	[Radical Man]\nIt is to protect ourselves and find a place to settle!\nIt is what we need to do right now!	[激進的男子]\n這是為了保護我們自己，找到安身之處！\n這是我們現在必須做的事！
+say	[Radical Man]\nLet's show who the owner of this land is!	[激進的男子]\n讓他們看看誰才是這片土地的主人！
+say	[Native old man]\nI have never left this village since I was born.\nI was born, raised, and grew old in this town.	[土生土長的老人]\n我從出生到現在從沒離開過這個村子。\n我在這個村子出生、長大、變老。
+say	[Native old man]\nEven though I've lived like this until now, it doesn't mean there haven't been any problems.......\nBut now, do I really have to resort to drastic measures?	[土生土長的老人]\n雖然我到現在都這樣過日子，但也不代表沒有任何問題……\n可是現在，真的非得採取這麼激烈的手段嗎？
+say	[Native old man]\nCould it be that young people are doing senseless things due to blood rushing to their heads?\nWhat if they face consequences for making a big mistake?	[土生土長的老人]\n該不會是年輕人一時熱血衝腦，在做些沒頭沒腦的事吧？\n要是他們犯下大錯，遭到報應怎麼辦？
+say	[Native old man]\nNo, I'm not completely opposed to the thoughts of the young people.\nBut let's just not do anything too extreme.	[土生土長的老人]\n不，我並不是完全反對年輕人的想法。\n只是別做得太過火就好。
+say	[Passionate Man]\nOh, my! Aren't you the adventurer!\nYou must be nervous before the competition, right? Have a drink here to relax.	[熱血的男子]\n喔，天啊！這不是冒險家嗎！\n大會前很緊張吧？在這裡喝一杯放鬆一下。
+menu	I'll have what you're having.	我跟你喝一樣的。
+menu	Where then, bottoms up!	那就乾杯吧！
+say	[Passionate Man]\nHey, that Suad's person is quite particular. Quite meticulous.\nIs there really a need to be so rigid like that?	[熱血的男子]\n喂，那個叫蘇亞德的傢伙挺講究的。相當一絲不苟。\n真的有必要那麼死板嗎？
+say	[Passionate Man]\nDon't be too tense just because it's a formal setting. Just speak comfortably.\nIf possible, it would be even better if the adventurer supports our opinions!	[熱血的男子]\n別因為是正式場合就太緊張。輕鬆說就好。\n可以的話，冒險家能支持我們的意見就更好了！
+say	[Passionate Man]\nWhat do you think our opinion is? Of course, it's war.\nLook at these weapons. We're already fully armed and prepared!	[熱血的男子]\n你覺得我們的意見是什麼？當然是戰爭啦。\n看看這些武器。我們已經全副武裝、準備好了！
+say	[Passionate Man]\nJust go to Rachel and sweep away everything, whether it's a goddess or whatever.\nIt shows how much we've endured and lived up to now!	[熱血的男子]\n只要殺進拉赫，把一切掃光就行了，管它是女神還是什麼。\n這代表我們到現在忍了多少、熬了多久！
+say	[Passionate Man]\nIt's a competition, a competition. A big event!\nSo, let's have a drink! Cheers, cheers!	[熱血的男子]\n大會啊，大會。是盛大的活動！\n所以，喝一杯吧！乾杯，乾杯！
+say	[Timid Man]\nOh, our opinions?\nWe're still young, is it okay to say such things?	[膽小的男子]\n啊，我們的意見？\n我們還年輕，說這種話沒關係嗎？
+say	[Timid Man]\nWell, those guys over there who scream so loudly are young, after all.\nI don't know what they believe in and why they're causing such a commotion to fight....	[膽小的男子]\n這個嘛，那邊那些大吼大叫的傢伙畢竟也很年輕。\n我不知道他們相信什麼，又為什麼要鬧成這樣去打仗……
+say	[Timid Man]\nI don't think we really believe we can just beat and break all the Rachel immigrants.\nThe difference in numbers alone is this significant.	[膽小的男子]\n我不認為我們真的相信可以把拉赫的移民全部打垮。\n光是人數的差距就這麼大了。
+say	[Timid Man]\nWe didn't even undergo special forces training, did we?\nBut still, I don't know who started it, suddenly those guys increased like that, and it just makes me uneasy.	[膽小的男子]\n我們連特殊部隊的訓練都沒受過，不是嗎？\n可是不知道是誰開的頭，那些傢伙突然變得那麼多，就是讓我很不安。
+say	[Timid Man]\nWe're still young, is it okay to express our opinions in such a loud manner?\nEven though it's a competition, I doubt the adults will have loud voices, right?	[膽小的男子]\n我們還年輕，用那麼大的聲音表達意見沒關係嗎？\n就算是大會，大人們應該也不會那麼大聲吧？
+say	[Maram]\nHoo hoo hoo, you've finally made it to this place.\nYou trusted my judgment, but you're even more impressive than I thought, adventurer.	[馬藍]\n呵呵呵，您終於來到這裡了。\n您相信了我的判斷，不過冒險家比我想的還要厲害呢。
+say	[Maram]\nI hope you'll actively participate in the meeting as well.\nSuad can be a bit stubborn, you know. We need someone to soften that a bit~	[馬藍]\n希望您在會議上也能積極參與。\n蘇亞德有時候有點固執，對吧。我們需要有人幫忙緩和一下～
+say	[Maram]\nI am counting on the adventurer. I still trust my instincts, you know.\nI believe in my vision and words.	[馬藍]\n我就靠冒險家了。我還是相信自己的直覺喔。\n我相信自己的眼光和說的話。
+say	[Maram]\nShh! The competition is about to start soon.\nIf I make noise, I'll get scolded by Miriam and Suad, you know?	[馬藍]\n噓！大會馬上就要開始了。\n要是我吵鬧，會被米麗安和蘇亞德罵的，知道嗎？
+say	[Maram]\nShh! The competition is about to start soon.\nIf I make noise, will I get scolded by Miriam and Suad beforehand?	[馬藍]\n噓！大會馬上就要開始了。\n要是我吵鬧，會不會先被米麗安和蘇亞德罵啊？
+say	[Maram]\nSo, adventurer, please listen to the story of Suad with us.\nOf course, also the stories of other people.	[馬藍]\n所以，冒險家，請跟我們一起聽蘇亞德說話。\n當然，也要聽聽其他人說的。
+say	[Miriam]\nAh, I knew you would come to the competition after all.\nThere was no one opposed to the adventurer coming.	[米麗安]\n啊，我就知道您終究會來參加大會。\n沒有人反對冒險家來。
+say	[Miriam]\nYou must have worked hard here, right?\nYou're truly impressive.	[米麗安]\n您在這裡一定很辛苦吧？\n您真的很了不起。
+say	[Miriam]\nWell, have you heard everyone's opinions?\nHow was it? Have you made up your mind, adventurer?	[米麗安]\n那麼，大家的意見您都聽過了嗎？\n覺得怎麼樣？冒險家，您決定好了嗎？
+say	[Miriam]\nWell, have you listened to people's opinions?\nWhat did you think? Have you made up your mind, adventurer?	[米麗安]\n那麼，大家的意見您都聽過了嗎？\n您怎麼想？冒險家，您決定好了嗎？
+say	[Miriam]\nIf that's the case, let's wait for the meeting to start.\nSuad will make the opening declaration.	[米麗安]\n既然這樣，我們就等會議開始吧。\n蘇亞德會發表開場宣言。
+say	[Maram]\nWhat's going on? It seems like a real headache to prepare for the protest.\nAh, seriously, because I'm a man who works for a living.	[馬藍]\n怎麼了？準備抗議好像真的很令人頭痛。\n啊，真是的，因為我是要工作謀生的人嘛。
+say	[Miriam]\nNo joke. Look at those people. Isn't it strange? The ones who were shouting about being armed earlier.\nTake a good look at their armed state. It's not for hunting.	[米麗安]\n不是開玩笑的。看看那些人。不覺得奇怪嗎？就是剛才嚷著要武裝的那些人。\n仔細看看他們的武裝。那不是用來打獵的。
+say	[Mini Elly]\nI've analyzed it too. Those weapons are classified as anti-personnel, meaning they're for warfare.\nEven if you try to hunt with those, the prey will be torn apart, rendering them useless for that purpose.	[迷你愛麗]\n我也分析過了。那些武器屬於對人用，也就是說是戰爭用的。\n就算想用那些打獵，獵物也會被撕得粉碎，根本派不上用場。
+say	[Suad]\nWhat happened?\nIt can't be easy to acquire such weaponry.	[蘇亞德]\n發生什麼事了？\n要取得那樣的武器應該不容易。
+say	[Maram]\nOh... I can confidently say that such things are not readily available in the market.\nI wonder where they came from.	[馬藍]\n喔……我敢說那種東西在市面上可不容易買到。\n不知道是從哪裡來的。
+say	[Miriam]\nThere's a guess, but it's not certain.\nSo, what if we try to identify those people and find out where they're from?	[米麗安]\n我心裡有個猜測，但還不確定。\n那麼，我們要不要查查那些人的底細，弄清楚他們是從哪來的？
+say	[Suad]\nI see. Anyway, some level of armament is necessary for the protest.\nWhat if we offer some bait in exchange for information?	[蘇亞德]\n原來如此。總之，抗議需要一定程度的武裝。\n要不要拿點誘餌來換情報？
+say	[Suad]\nAnd I don't necessarily oppose arming ourselves through actual transactions.\nThe reason we've been oppressed so far is because we lacked strength.	[蘇亞德]\n而且我也不一定反對透過實際交易來武裝自己。\n我們至今一直受壓迫，就是因為缺乏力量。
+say	[Maram]\nHey, leader. At best, we've reduced the matter from a struggle to a protest, but What should we do if we are tempted by weapons in the midst of war?\nLet's just find the source, just the source.	[馬藍]\n喂，首領。我們好不容易才把事情從鬥爭降成抗議，要是在打仗的節骨眼上被武器誘惑了怎麼辦？\n我們就找出來源就好，只找來源。
+say	[Maram]\nIt doesn't look good for Suad to take the lead here.\nHow about the adventurer and Miriam take the lead in the investigation?	[馬藍]\n由蘇亞德出面看起來不太好。\n讓冒險家和米麗安帶頭調查怎麼樣？
+say	[Miriam]\nI have something I want to investigate on the other side, rather than confronting those people directly.\nSo, I'll leave the direct contact to you and the adventurer, Mara.	[米麗安]\n比起直接跟那些人對質，我有別的事想去另一邊調查。\n所以，直接接觸就交給你和冒險家了，瑪拉。
+say	[Maram]\nAlright. Shall we go to work, adventurer?\nApproach while pretending to be interested in a deal, just to be safe.\nWith this map, it shouldn't be too difficult.	[馬藍]\n好吧。冒險家，我們開工吧？\n保險起見，就假裝對交易有興趣去接近他們。\n有了這張地圖，應該不會太難。
+say	[Maram]\nHello.\nI have something I'd like to ask for a moment. Is it okay?	[馬藍]\n您好。\n我有點事想請教一下，方便嗎？
+say	[Radical Man]\nWhat's going on? I don't really have anything to say.	[激進的男子]\n什麼事？我沒什麼好說的。
+say	[Maram]\nNo, the weaponry is incredibly cool.\nIt seems like it would be hard to find anywhere else, where did you get it?	[馬藍]\n沒有啦，這套武裝真是酷斃了。\n看起來在別的地方很難找到，你是在哪裡弄到的？
+say	[Radical Man]\nThis? I bought it because someone was selling it really cheap!\nTo protect myself and to show off to others... Who would dare to mess with me when I'm dressed like this?	[激進的男子]\n這個？因為有人賣得超便宜，我就買了！\n為了保護自己，也為了在別人面前炫耀……我穿成這樣，誰還敢惹我？
+say	[Energetic Man]\nThat's right, that's right! We need this level of protection to be safe even during protests!\nDo you think they'll cower in fear and bow their heads at the temple on their own?	[精力充沛的男子]\n沒錯，沒錯！就算是抗議，也得有這種程度的防護才安全！\n你以為他們會自己嚇得在神殿低頭嗎？
+say	[Maram]\nCan you provide some information on who sold it over here?	[馬藍]\n可以透露一下是誰在這邊賣的嗎？
+say	[Radical Man]\nUh... We can't just wear it bare. We did put some effort into acquiring it, after all.	[激進的男子]\n呃……我們總不能光著身子上吧。我們為了弄到手也是費了一番工夫的。
+say	[Maram]\nBut they said they sold it very cheap over there, didn't they?\nIt seems like they are trying to clear their inventory. In that case, should we go with what we know, or what the temple knows~	[馬藍]\n可是你們說那邊賣得很便宜，不是嗎？\n看起來他們是想出清庫存。這樣的話，是要照我們知道的來，還是照神殿知道的來呢～
+say	[Energetic Man]\nHa, well. It wouldn't be good if weapons sold so cheaply end up in the hands of those possessed by the Goddess, right?\nJust say it. Anyway, if we're going to the protest, we have to be armed.	[精力充沛的男子]\n哈，好吧。這麼便宜的武器要是落到那些被女神迷住的人手上就不好了，對吧？\n就告訴他吧。反正要去抗議的話，就得武裝起來。
+say	[Maram]\nYou thought well. As expected, are you wise?	[馬藍]\n想得真周到。果然是聰明人嗎？
+say	[Radical Man]\nI understand... but we can't just meet casually.\nFirst, go to Rachel and meet Bearded Jack.	[激進的男子]\n我明白了……但不能就這樣隨便見面。\n先去拉赫找大鬍子傑克。
+say	[Radical Man]\nIf you say you came to buy a fragrant dandelion, They'll guide you from there.\nI'm not one to disregard what's called security. I'm not a fool either.	[激進的男子]\n只要說你是來買臭蒲公英的，他們就會從那裡帶你過去。\n我可不是會無視所謂保密的人。我也不是笨蛋。
+say	[Maram]\nWho's the fool? All I've said so far is that I'm wise.\nThanks for the great information!	[馬藍]\n誰是笨蛋了？我到現在只說過你很聰明而已。\n謝謝你的寶貴情報！
+say	[Mini Elly]\nYou're going back to Rachel. Let's reset the target coordinates.	[迷你愛麗]\n要回拉赫了。我們重新設定目標座標吧。
+say	[Maram]\nWell then, adventurer. It seems like we'll have to take a bit of a detour to find the core, as expected.\nLet's go together to <NAVI>[Rachel]<INFO>rachel,75,44,0,101,0</INFO></NAVI>!	[馬藍]\n那麼，冒險家。果然得繞點遠路才能找到核心呢。\n我們一起去<NAVI>[拉赫]<INFO>rachel,75,44,0,101,0</INFO></NAVI>吧！
+say	[Radical Man]\nWouldn't it be safe to be armed like this?\nEven those guys with goddess syndrome like Rachels will cower and bow their heads on their own!	[激進的男子]\n像這樣武裝起來不就安全了嗎？\n就連拉赫那些得了女神病的傢伙，也會自己嚇得低頭！
+say	[Mini Elly]\nYou have arrived. The business of 'Bearded Jack' is a hardware store.	[迷你愛麗]\n抵達了。「大鬍子傑克」的生意是五金行。
+say	[Bearded Jack]\nWelcome. How can I help you?	[大鬍子傑克]\n歡迎光臨。需要什麼嗎？
+say	[Bearded Jack]\nWhen it comes to kitchen knives and pots, there's no place like our shop in Rachel.\nTake your time looking around.	[大鬍子傑克]\n說到菜刀和鍋子，拉赫沒有一家比得上我們店。\n請慢慢看。
+say	[Maram]\nUh, we came looking for something a little different.\nWhat was that, Adventurer?	[馬藍]\n呃，我們是來找點不太一樣的東西。\n冒險家，那個叫什麼來著？
+menu	Smelly Sock	臭襪子
+menu	Smelly Dandelion	臭蒲公英
+menu	Scented Sock	香襪子
+menu	Scented Dandelion	香蒲公英
+say	[Mini Elly]\nHmm, I don't think that was it.	[迷你愛麗]\n嗯，好像不是那個。
+say	[Bearded Jack]\nWhy would you find such dirty things in our store?	[大鬍子傑克]\n為什麼要在我們店裡找那種髒東西？
+say	[Bearded Jack]\nWell, look who's finally arrived.\nDid you come to check out the place where the fragrant dandelions bloom?	[大鬍子傑克]\n哎呀，看看是誰終於來了。\n是來看看臭蒲公英盛開的地方嗎？
+say	[Bearded Jack]\nGo to Veins. You'll find me there.\nIn a corner of Veins Village, there's a weapon merchant that not many people know about.	[大鬍子傑克]\n去菲音斯吧。在那裡就能找到。\n菲音斯村子的角落，有個沒什麼人知道的武器商人。
+say	[Bearded Jack]\nIf anyone asks who recommended you, just say it's Jack's recommendation, of course.\nThey're probably just doing business for a short time so they can hit and run quickly. so if you're too late, they won't deal with you	[大鬍子傑克]\n要是有人問是誰介紹的，當然就說是傑克介紹的。\n他們大概只是短期做生意，好打完就跑，所以你去得太晚的話，他們就不會跟你交易了。
+say	[Bearded Jack]\nWell, after connecting to <NAVI>[Weapon Shop]<INFO>veins,293,282,0,101,0</INFO></NAVI> it's not under my jurisdiction anymore.\nWell then, give it your best shot.	[大鬍子傑克]\n嗯，幫你牽上<NAVI>[武器店]<INFO>veins,293,282,0,101,0</INFO></NAVI>之後，就不歸我管了。\n那麼，祝你好運。
+say	[Mini Elly]\nUm, I don't think it was.	[迷你愛麗]\n嗯，好像不是那個。
+say	[Bearded Jack]\nNo, our store is a hardware store, not a laundry.	[大鬍子傑克]\n不，我們店是五金行，不是洗衣店。
+say	[Bearded Jack]\nWell, <NAVI>[Weapon Merchant]<INFO>veins,293,282,0,101,0</INFO></NAVI> is not under my jurisdiction since you linked it.\nThen do your best.	[大鬍子傑克]\n嗯，<NAVI>[武器商人]<INFO>veins,293,282,0,101,0</INFO></NAVI>我已經幫你牽線了，接下來就不歸我管了。\n那就加油吧。
+say	[Bearded Jack]\nWelcome. This is 'Bearded Jack' hardware store.\nWe sell very well-made kitchen knives and pots.	[大鬍子傑克]\n歡迎光臨。這裡是「大鬍子傑克」五金行。\n我們賣做工非常精良的菜刀和鍋子。
+say	[Bearded Jack]\nMy name? Of course, it's Bearded Jack.\nThis store is all mine!	[大鬍子傑克]\n我的名字？當然是大鬍子傑克啦。\n這家店全是我的！
+say	[Maram]\nHello~\nAre you in business?	[馬藍]\n您好～\n有在營業嗎？
+say	[Dandelion]\nWe're closed.	[丹達倫]\n打烊了。
+say	[Maram]\nDon't be like that. I came here because Jack introduced me, saying there are smelly dandelions here.	[馬藍]\n別這樣嘛。是傑克介紹我來的，說這裡有臭蒲公英。
+say	[Dandelion]\nWho is it, Dandelion, who is it!\nhich jerk came up with such a strange password!	[丹達倫]\n是誰，丹達倫，到底是誰！\n是哪個混蛋想出這麼奇怪的暗號！
+say	[Maram]\nAh, your name is... So, it was Dandelion.\nFor something related to security, it's quite simple, isn't it.	[馬藍]\n啊，原來你的名字是……丹達倫啊。\n以保密的事來說，還真是簡單呢。
+say	[Dandelion]\nAnyway, what's going on!\nIf you came to buy weapons, just take what you need without hesitation.	[丹達倫]\n總之，有什麼事！\n如果是來買武器的，需要什麼就儘管拿。
+menu	I came here to buy some weapons...	我是來買武器的……
+say	[Maram]\nRight? What the adventurer is saying is correct.\nRather than coming to buy one or two weapons, it's more like a bulk purchase, shall we say?	[馬藍]\n對吧？冒險家說得沒錯。\n與其說是來買一兩件武器，不如說是大量採購吧？
+say	[Dandelion]\nBulk purchase? How much are you planning to buy?	[丹達倫]\n大量採購？你們打算買多少？
+say	[Maram]\nWell, roughly this much?\nIs this amount acceptable at this store?	[馬藍]\n這個嘛，大概這麼多？\n這間店可以接這個數量嗎？
+say	[Dandelion]\nGulp, th-that much? Are you suggesting war?\nW-well, if you give me a little time, it seems possible.	[丹達倫]\n咕嘟，這、這麼多？你們是要打仗嗎？\n好、好吧，如果給我一點時間，好像辦得到。
+say	[Maram]\nWhat should we do? We don't have much time.\nI hope we can find it as soon as possible.	[馬藍]\n怎麼辦？我們沒什麼時間。\n希望能盡快找到貨。
+say	[Dandelion]\nCall your schedule. I'll try to accommodate as soon as possible.	[丹達倫]\n說說你們的時程吧。我會盡快配合。
+say	[Maram]\nThat's good too, but how about connecting us directly with the supplier?\nWe'll take care of the intermediary fees without any inconvenience.	[馬藍]\n那樣也不錯，不過直接幫我們跟供應商牽線怎麼樣？\n仲介費我們會照付，不會讓你吃虧。
+say	[Dandelion]\nHey! Who's revealing the background while doing business!\nEnough, go back, go back!	[丹達倫]\n喂！哪有人做生意還把底細抖出來的！\n夠了，回去，回去！
+say	[Maram]\nHey, who are you kidding? I already know everything. Selling this at such a special price is just a flashy business strategy, right?\nAnyway, we're not going to have a long-term business relationship, are we? 	[馬藍]\n喂，你騙誰啊？我早就全都知道了。用這麼特別的價格賣，只是個花俏的生意手法吧？\n反正我們也不會長期做生意，不是嗎？
+say	[Maram]\nSo, I'm just asking for a bit of information from your end.\nWhether it's our urgent situation or the guy taking off the intermediary fee, either works. Isn't it a win-win?	[馬藍]\n所以，我只是想從你這邊要一點情報。\n不管是我們情況緊急，還是那傢伙抽走仲介費，哪一種都行。這不是雙贏嗎？
+say	[Dandelion]\nMmm... Alright. But absolutely do not leak it.	[丹達倫]\n嗯……好吧。但絕對不能洩漏出去。
+say	[Maram]\nSuch obvious words.	[馬藍]\n這種話還用說。
+say	[Dandelion]\nIt's the Thor Volcano. Deep inside, there's a secret base, and the weapons come from there.\nI'm letting you know because once their stock there runs out, the deal is going to be cut off anyway.	[丹達倫]\n是托爾火山。深處有一座秘密基地，武器就是從那裡來的。\n我會告訴你，是因為等他們那邊的存貨賣完，交易反正也會斷掉。
+say	[Maram]\nFrom the way you're talking, it seems like you'll cut ties soon, huh?	[馬藍]\n聽你的口氣，好像很快就要跟他們斷絕關係了？
+say	[Dandelion]\nKid, don't try to float around more. Find out the rest yourself.\nIf you've got what you wanted, pay the commission and leave.	[丹達倫]\n小子，別再想多打聽了。剩下的自己去查。\n拿到想要的東西就付佣金走人。
+say	[Maram]\nThor Volcano's secret base... this smells very suspicious.\nI have a feeling this might be our final destination, don't you think?	[馬藍]\n托爾火山的秘密基地……這聞起來非常可疑。\n我有預感，這裡可能就是我們的最終目的地了，您不覺得嗎？
+say	[Maram]\nI'll see you at <NAVI>[Thor Volcano]<INFO>thor_v01,169,169,0,101,0</INFO></NAVI> Make sure to come prepared!\nDon't enter the military base directly; instead, come in the direction of 3 o'clock from there, and I'll be waiting for you.	[馬藍]\n我們在<NAVI>[托爾火山]<INFO>thor_v01,169,169,0,101,0</INFO></NAVI>見。一定要做好準備再來！\n別直接進軍事基地，從那裡往3點鐘方向過來，我會在那裡等您。
+say	[Maram]\nI'll see you at<NAVI>[Thor Volcano]<INFO>thor_v01,169,169,0,101,0</INFO></NAVI> Make sure to come prepared!\nDon't enter the military base directly; instead, come in the direction of 3 o'clock from there, and I'll be waiting for you.	[馬藍]\n我們在<NAVI>[托爾火山]<INFO>thor_v01,169,169,0,101,0</INFO></NAVI>見。一定要做好準備再來！\n別直接進軍事基地，從那裡往3點鐘方向過來，我會在那裡等您。
+say	[Maram]\nOver here! Follow me!\nHere's a <NAVI>[shortcut]<INFO>que_thr,133,53,0,101,0</INFO></NAVI> that will take you around a bit, but it'll keep you out of sight.	[馬藍]\n這邊！跟我來！\n這裡有一條<NAVI>[捷徑]<INFO>que_thr,133,53,0,101,0</INFO></NAVI>，雖然要繞一點路，但可以避開別人的視線。
+say	[Suad]\nAdventurer? Why have you returned already? Didn't you go to investigate the origin of the weapon with Miriam?	[蘇亞德]\n冒險家？你怎麼已經回來了？不是跟米麗安去調查武器的來源了嗎？
+menu	I found out, but the origin is...	我查到了，但來源是……
+say	[Mini Elly]\nThat's not all. The bigger issue is that the weapons and ammunition that should have been disposed of have been flowing in without any guarantee of stability.\nThe analysis results indicate that the risk of the stored gunpowder and unmanaged weapons is approximately 9.72%.	[迷你愛麗]\n不只是這樣。更大的問題是，原本應該銷毀的武器和彈藥，在完全無法保證穩定性的情況下流進來了。\n分析結果顯示，存放的火藥和未經管理的武器的危險性約為9.72%。
+say	[Suad]\nI anticipated it, but it's worse than I thought. I was only concerned about the origin. I can't guarantee the stability of the weapons either. They're old weapons...	[蘇亞德]\n我是有預料到，但比我想的還糟。我原本只擔心來源的問題。那些武器的穩定性我也無法保證。都是些老舊的武器……
+say	[Suad]\nWhile we do need armament, we can't use items with questionable origins. If we start tracing the weapons leaked from the other side and make it an issue, things could escalate into a bad situation.	[蘇亞德]\n雖然我們確實需要武裝，但不能用來路不明的東西。要是開始追查從對方那邊流出的武器並鬧成問題，事情可能會惡化成很糟的局面。
+say	[Suad]\nHowever, finding a reliable supplier and negotiating deals will also take time, so we need to make careful decisions.	[蘇亞德]\n不過，找到可靠的供應商並談好交易也需要時間，所以我們必須謹慎決定。
+say	[Suad]\nFor now, let's retrieve all the weapons and discuss the future plan with Maram and Miriam when they return.\nDidn't Miriam and Maram return together?	[蘇亞德]\n目前先把武器全部回收，等馬藍和米麗安回來再討論今後的計畫。\n米麗安和馬藍不是一起回來的嗎？
+menu	To expose the weapons smuggling...	為了揭發武器走私……
+say	[Suad]\nYeah, it seems like waiting is all we can do for now.	[蘇亞德]\n嗯，看來現在只能等了。
+say	[Maram]\nSuad!!! Suad, Suad!!! Something big happened! Big trouble, big trouble!!! Suad! Listen, listen to me, Suad!!!	[馬藍]\n蘇亞德！！！蘇亞德，蘇亞德！！！出大事了！大事不妙，大事不妙！！！蘇亞德！聽我說，聽我說，蘇亞德！！！
+say	[Suad]\nMaram, Miriam. What's going on?	[蘇亞德]\n馬藍、米麗安。怎麼了？
+say	[Maram]\nWe're all~~ going to die like this!!	[馬藍]\n我們大家～～都會這樣死掉的！！
+say	[Suad]\n...What? Can you please explain in more detail? Why?	[蘇亞德]\n……什麼？可以說得詳細一點嗎？為什麼？
+say	[Miriam]\nI'll explain. Maram, why don't you sit down over there and calm down a bit.	[米麗安]\n我來說明。馬藍，你先去那邊坐下，冷靜一點。
+say	[Maram]\nReally? I'm a little startled... My heart is pounding.	[馬藍]\n真的嗎？我有點被嚇到了……心臟一直狂跳。
+say	[Miriam]\nDo you remember the people we armed before?	[米麗安]\n你還記得之前我們看到的那些武裝起來的人嗎？
+say	[Suad]\nThey were weapons from the Thor Volcano, right? I heard that from the adventurer. Did we eventually find out about it from Rachel's side?	[蘇亞德]\n他們的武器是從托爾火山來的，對吧？我從冒險家那裡聽說了。最後是從拉赫那邊查出來的嗎？
+say	[Miriam]\nActually, I heard that the group raided the headquarters of the migrants. They took everything the headquarters had.	[米麗安]\n其實，我聽說那群人襲擊了移民的總部。把總部的東西全部搶走了。
+say	[Suad]\nWhat? When did that happen?	[蘇亞德]\n什麼？那是什麼時候的事？
+say	[Miriam]\nIt hasn't been long, but Rachel's side already knows about it.	[米麗安]\n才沒多久，但拉赫那邊已經知道了。
+say	[Suad]\nOh no... Why on earth...?	[蘇亞德]\n糟了……到底為什麼……？
+say	[Miriam]\nIt's not over yet. They're claiming over there that since we armed ourselves and carried out the attack, we're rebels. It seems like the voices advocating for a tough response are gaining strength.	[米麗安]\n還沒完。那邊的人說，既然我們武裝起來發動襲擊，那我們就是叛亂分子。主張強硬應對的聲音似乎越來越大了。
+say	[Suad]\nThis is the worst. If they launch an attack first... No, that's not it. We should meet with them first.	[蘇亞德]\n這是最糟的情況。要是他們先發動攻擊……不，不是這樣。我們應該先去見那些人。
+say	[Miriam]\nHow do you plan to do that?	[米麗安]\n你打算怎麼做？
+say	[Suad]\nWe need to hold them accountable for their sudden actions that put our position at a disadvantage. We need to assess the scale and prepare a response strategy.	[蘇亞德]\n他們突然採取行動，讓我們的立場變得不利，必須追究他們的責任。我們得先掌握事情的規模，準備好應對的對策。
+say	[Maram]\nLet's go together. I know where it is! <NAVI>[���]<INFO>wolfvill,131,257,0,101,0</INFO></NAVI>Adventure, come with us. I have a feeling that we might need a third-party witness!	[馬藍]\n一起去吧。我知道在哪裡！<NAVI>[那裡]<INFO>wolfvill,131,257,0,101,0</INFO></NAVI>\n冒險家，跟我們一起來。我有預感，我們可能需要第三方證人！
+say	[Lamacus]\nOh? Suad! Miriam and Maram are here too.	[拉瑪庫斯]\n喔？蘇亞德！米麗安和馬藍也來了。
+say	[Kun]\nWhat's going on, everyone? If it's about the weapons, I've already said everything before.	[昆恩]\n大家怎麼了？如果是武器的事，我之前已經全說過了。
+say	[Miriam]\nIs there something else that needs to be said besides that?	[米麗安]\n除了那件事，還有別的事要說吧？
+say	[Yopi]\nHey~ that's scary~ Why all of a sudden? Bringing in strangers too. Is there something to be afraid of?	[約丕]\n哎呀～好可怕喔～怎麼突然這樣？還帶了陌生人來。有什麼好怕的嗎？
+say	[Maram]\nWhat nonsense is this? I'm more afraid of you guys! How can you attack the upper ranks?	[馬藍]\n這是什麼胡話？我才怕你們咧！你們怎麼能襲擊上層的人？
+say	[Lamacus]\nOh, that? You don't have to praise me.	[拉瑪庫斯]\n喔，那件事？不用誇我啦。
+say	[Maram]\nReally~Ah?	[馬藍]\n真是的～啊？
+say	[Suad]\nWe came to hear the reason why you attacked the innocent upper ranks.	[蘇亞德]\n我們是來聽聽你們為什麼襲擊無辜的上層人士。
+say	[Kun]\nWhat's this about? You've all gathered here over something trivial?	[昆恩]\n這是在說什麼？你們為了這點小事全都聚過來了？
+say	[Suad]\nSomething trivial? Because of what you've done, we're being branded as rebels. You've given them an excuse to attack us!	[蘇亞德]\n小事？因為你們做的事，我們被扣上了叛亂分子的帽子。你們給了他們攻擊我們的藉口！
+say	[Yopi]\nIf they attack us, we'll just counterattack. What's there to worry about? We have weapons now too, you know?	[約丕]\n如果他們攻擊我們，我們反擊就是了。有什麼好擔心的？我們現在也有武器了，不是嗎？
+say	[Yopi]\nDo you know who we robbed? If you knew, you'd thank us. It wasn't an innocent upper rank, you know?	[約丕]\n你們知道我們搶的是誰嗎？要是知道，你們還會感謝我們呢。那可不是什麼無辜的上層人士喔？
+say	[Miriam]\nDo you know what it's called when you attack and rob the upper ranks regardless of innocence? It's called robbery.	[米麗安]\n不管對方無不無辜，襲擊並搶劫上層的人，你們知道這叫什麼嗎？這叫搶劫。
+say	[Kun]\nNo, this is too much. Robbery? We targeted Ahmad's upper ranks.	[昆恩]\n不，這太過分了吧。搶劫？我們針對的是阿瑪德家的上層人士。
+say	[Miriam]\nIf it's Ahmad...	[米麗安]\n如果是阿瑪德……
+say	[Maram]\nIsn't it Suad's?	[馬藍]\n那不就是蘇亞德家嗎？
+say	[Kun]\nYeah! They treated us like trash and even ignored their own sons!	[昆恩]\n對啊！他們把我們當垃圾，連自己的兒子都不理！
+say	[Lamacus]\nThey were sucking people like us dry!	[拉瑪庫斯]\n他們一直在壓榨我們這種人！
+say	[Yopi]\nIsn't it a good thing that we sought revenge on Suad and secured the necessary supplies?	[約丕]\n我們替蘇亞德報了仇，還弄到了需要的物資，這不是好事嗎？
+say	[Kun]\nExactly!! You suffered a lot because of your father. You came here because of him.	[昆恩]\n就是說啊！！你因為你父親吃了很多苦。你就是因為他才來到這裡的。
+say	[Kun]\nSimply because you're indigenous, he not only refused to acknowledge you as a capable son but also subjected you to abuse. In fact, he probably never even acknowledged you as his son.	[昆恩]\n只因為你是原住民，他不但不承認你是個有能力的兒子，還虐待你。事實上，他大概從來就沒承認過你是他兒子。
+say	[Yopi]\nIs there anyone here who doesn't know Suad's story??	[約丕]\n這裡有誰不知道蘇亞德的故事嗎？？
+say	[Lamacus]\nYou always imagined it in your heart, right? You didn't deserve such treatment. You wanted revenge against your stepfather.	[拉瑪庫斯]\n你心裡一直都這樣想像過吧？你不該受到那種對待。你想向你的繼父報仇。
+say	[Maram]\nSay something, Suad.	[馬藍]\n說點什麼啊，蘇亞德。
+say	[Suad]\n...Sigh... Alright, I understand... Just... Let's be careful next time. I understand why you did what you did, but we could end up in even bigger trouble...	[蘇亞德]\n……唉……好吧，我明白了……只是……下次小心點。我理解你們為什麼這麼做，但我們可能會陷入更大的麻煩……
+say	[Miriam]\nSuad? Is that the end of it?	[米麗安]\n蘇亞德？就這樣結束了？
+say	[Maram]\nI may not know much about this kind of thing, but from my limited perspective, won't they continue like this in the future? Shouldn't we arm ourselves just in case?	[馬藍]\n這種事我可能不太懂，但以我淺薄的見解來看，他們以後不是還會繼續這樣嗎？我們是不是該武裝起來以防萬一？
+say	[Suad]\nGiven the shortage of supplies in the village, that's true. It's becoming increasingly difficult for trade.	[蘇亞德]\n考慮到村子物資短缺，確實是這樣。交易越來越困難了。
+say	[Suad]\nAnd as I mentioned before, being armed is necessary. We'll need to find new sources while keeping what we've already acquired. That's why I wanted to discuss it with you all	[蘇亞德]\n而且就像我之前說的，武裝是必要的。我們得在保留已經到手的東西的同時，找新的來源。所以我才想跟你們大家商量。
+say	[Miriam]\nSuad? Tell us. Are you completely unaware of this decision? Can you honestly say you have no involvement in this matter?	[米麗安]\n蘇亞德？告訴我們。你對這個決定真的完全不知情嗎？你能老實說你跟這件事完全無關嗎？
+say	[Suad]\nWait, wait. I need some time to gather my thoughts.	[蘇亞德]\n等等，等一下。我需要點時間整理思緒。
+say	[Kun]\nNo! But you know, when I think about it, what did we do wrong? Why are they trying to stop us?	[昆恩]\n不！可是你想想，我們到底做錯了什麼？他們為什麼要阻止我們？
+say	[Lamacus]\nWe're not trying to take everything for ourselves, we just want everyone to live well.	[拉瑪庫斯]\n我們又不是想把所有東西佔為己有，只是希望大家都能過好日子。
+say	[Yopi]\nRight? That's what I think too. Maybe if we work harder and more actively, they'll change their minds?	[約丕]\n對吧？我也是這麼想的。說不定我們更努力、更積極一點，他們就會改變心意了？
+menu	Can we leave it as it is...?	就這樣放著不管好嗎……？
+say	[Maram]\nNo, we can't. Of course not. Acting recklessly without thinking about the future, is that what adults do?	[馬藍]\n不，不行。當然不行。不考慮將來就魯莽行事，這是大人該做的事嗎？
+say	[Miriam]\nSuad, please speak up.	[米麗安]\n蘇亞德，說句話吧。
+say	[Citizen]\nEveryone's here. You mentioned an attack on the upper ranks? What's going on?	[住民]\n大家都在這裡啊。你們說襲擊上層的事？怎麼回事？
+say	[Citizen]\nWell done. Sometimes you just have to stir things up. Are we supposed to be powerless and do nothing? They've been looking down on us, and it's time to stop being ignored.	[住民]\n幹得好。有時候就是得攪和一下。難道我們只能無能為力、什麼都不做嗎？他們一直瞧不起我們，是時候別再被無視了。
+say	[Yopi]\nBut now Suad is saying we shouldn't do it.	[約丕]\n可是現在蘇亞德說我們不該這麼做。
+say	[Citizen]\nWhy? Why is he saying not to do it? 	[住民]\n為什麼？他為什麼說不該做？
+say	[Kun]\nWell, he's saying our actions could put us in more danger, but I'm too confused to understand what he's talking about	[昆恩]\n這個嘛，他說我們的行動可能會讓我們陷入更大的危險，但我太混亂了，聽不懂他在說什麼。
+say	[Lamacus]\nAre they going to chase us out of Rachel just because we raided the upper ranks? They're going to attack us?	[拉瑪庫斯]\n只因為我們襲擊了上層，他們就要把我們趕出拉赫？他們要攻擊我們？
+say	[Suad]\nI see. Our position has become extremely unfavorable. There haven't been any major moves yet, but public opinion is not in our favor.	[蘇亞德]\n原來如此。我們的立場變得極為不利。雖然目前還沒有什麼大動作，但輿論對我們不利。
+say	[Lamacus]\nIsn't this the time when we should raise our voices even more?	[拉瑪庫斯]\n這不正是我們該更大聲疾呼的時候嗎？
+say	[Citizen]\nLet's show them what we're made of!!! Let's raise our voices!!	[住民]\n讓他們看看我們的厲害！！！我們要發聲！！
+say	[Maram]\nJust calm down for a moment.	[馬藍]\n大家先冷靜一下。
+say	[Citizen]\nSuad! How much longer do we have to live like this? I feel so unfairly treated, I can't take it anymore!	[住民]\n蘇亞德！我們還要這樣活多久？我覺得太不公平了，我再也受不了了！
+say	[Kun]\nSuad, you're being too cautious. We'll go and do it ourselves. Just like the ones who raided the upper ranks. Nothing will happen.	[昆恩]\n蘇亞德，你太謹慎了。我們自己去做。就像那些襲擊上層的人一樣。什麼事都不會發生的。
+say	[Citizen]\nFortunately, we have an adventurer here. What do you think? You must have seen a lot traveling around, right?	[住民]\n幸好我們這裡有冒險家。你怎麼看？你四處旅行，一定見過很多事吧？
+menu	I...	我……
+say	[Maram]\nThe atmosphere is getting tense...	[馬藍]\n氣氛越來越緊張了……
+menu	It seems like things are taking a strange turn.	事情好像往奇怪的方向發展了。
+say	[Miriam]\nPeople seem to be breaking free from Suad's control, and if it continues like this...	[米麗安]\n大家好像漸漸不受蘇亞德控制了，再這樣下去……
+say	[Maram]\nBang! Help! Somebody save me!	[馬藍]\n砰！救命！誰來救救我！
+say	[Suad]\nYeah. Let's do it. Protest. We can't wait forever.	[蘇亞德]\n好。就這麼做吧。抗議。我們不能永遠等下去。
+say	[Maram]\nWhat? Like this? Right now? Without any preparation?	[馬藍]\n什麼？就這樣？現在？什麼準備都沒有？
+say	[Suad]\nIt's not like we haven't prepared at all. We've been gradually moving through Rachel, hiding, and when the time is right, we can join from the temple.	[蘇亞德]\n也不是完全沒準備。我們一直逐步在拉赫各處移動、躲藏，時機一到，就能從神殿那邊會合。
+say	[Lamacus]\nTonight after sunset seems like a good time. The guards will be changing shifts, so the security will be lax.	[拉瑪庫斯]\n今晚日落之後好像是個好時機。守衛會換班，警備會比較鬆懈。
+say	[Citizen]\nGreat!!! I'll gather the people!!	[住民]\n太好了！！！我去召集大家！！
+say	[Suad]\nMaran, you stay here and prepare for any potential situations.	[蘇亞德]\n馬藍，你留在這裡，為可能發生的狀況做準備。
+say	[Suad]\nAnd you guys, leave all those weapons behind.	[蘇亞德]\n還有你們，把那些武器全部留下。
+say	[Yopi]\nOh, why!! We need to protect ourselves too!!	[約丕]\n喔，為什麼！！我們也得保護自己啊！！
+say	[Suad]\nWe're not going there to incite armed conflict. If by chance something unfortunate happens while we're carrying weapons, we'll truly be branded as rebels.	[蘇亞德]\n我們去那裡不是為了挑起武裝衝突。萬一帶著武器時發生什麼不幸的事，我們就真的會被當成叛亂分子了。
+say	[Kun]\nAh, alright! Anyway, Suad seems to be worried a lot.	[昆恩]\n啊，好啦！反正蘇亞德好像很擔心的樣子。
+say	[Lamacus]\nWhy worry about something that hasn't even happened yet?	[拉瑪庫斯]\n幹嘛擔心還沒發生的事？
+say	[Suad]\nAlright, now that it's settled, let's hurry. Let's meet at <NAVI>[in front of the temple]<INFO>rachel,169,245,0,101,0</INFO></NAVI>	[蘇亞德]\n好，既然決定了，就趕快吧。我們在<NAVI>[神殿前面]<INFO>rachel,169,245,0,101,0</INFO></NAVI>會合。
+say	[Lamacus]\nWhat are you doing? We agreed to meet at <NAVI>[in front of the temple]<INFO>rachel,169,245,0,101,0</INFO></NAVI>.	[拉瑪庫斯]\n你在幹嘛？我們說好在<NAVI>[神殿前面]<INFO>rachel,169,245,0,101,0</INFO></NAVI>會合的。
+say	[Zed]\nI think I'm going to be very busy from now on.	[傑德]\n看來我接下來會非常忙碌。
+say	[Niren]\nThe damage... is too great.	[尼樂研]\n損害……實在太大了。
+say	[Suad]\nMoreover, with the bloodshed that occurred, rumors of a native uprising will spread in no time. It's already a bad situation with the headquarters attack incident.	[蘇亞德]\n而且既然發生了流血事件，原住民起義的傳聞很快就會傳開。光是總部遇襲事件，情況就已經很糟了。
+say	[Zed]\nDon't worry about public opinion. Let us handle the recovery.	[傑德]\n輿論的事不用擔心。善後就交給我們吧。
+say	[Niren]\nIt turns out that recent events were all part of a scheme.	[尼樂研]\n原來最近發生的事全都是一場陰謀。
+say	[Zed]\nIt was our oversight not to examine the suspicious movements within the temple more closely.	[傑德]\n沒有更仔細地追查神殿內部的可疑動向，是我們的疏失。
+say	[Suad]\nLet's save self-blame for later and focus on resolving the situation on both sides for now.	[蘇亞德]\n自責的事之後再說，現在先專心解決雙方的狀況吧。
+say	[Niren]\nAre we sure about the involvement of the Youth Amal Vice-Chancellor?	[尼樂研]\n尤瑟 阿瑪爾副院長確定有參與嗎？
+say	[Miriam]\nAfter the setback, my deputy, who had been languishing, suddenly regained vigor and became enthusiastic. Since then, tensions between the natives and immigrants of Arunafeltz have gradually escalated.	[米麗安]\n副院長在那次挫折之後一直很消沉，卻突然恢復了精神，變得非常積極。從那時起，阿盧納貝茲的原住民和移民之間的緊張就逐漸升高了。
+say	[Mini Elly]\nThat aligns roughly with the time when the Heart Hunters escaped from the mansion.	[迷你愛麗]\n這跟邪心獵人從宅邸逃走的時間大致吻合。
+say	[Zed]\nIt seems certain that they conspired together after all.	[傑德]\n看來他們果然是串通好的。
+menu	Because I even witnessed it.	因為我親眼看到了。
+say	[Niren]\nOne thing that's troubling is that the Vice-Chancellor of Youth Amal wouldn't be unaware of the value of the Imir's Heart Fragment. Simply causing conflict by infiltrating the organization wouldn't have been enough to easily betray it...	[尼樂研]\n有一點令人在意，尤瑟 阿瑪爾副院長不可能不知道伊美樂心臟碎片的價值。光是潛入組織挑起衝突，應該不足以讓他輕易背叛……
+say	[Suad]\nDid they agree to receive something more and hand it over?	[蘇亞德]\n難道他們答應收下更多東西，才把它交出去的？
+say	[Miriam]\nI'm not sure, but my deputy... No, I need to go and confirm it myself.	[米麗安]\n我也不確定，但副院長他……不，我得親自去確認。
+say	[Suad]\nWhere are you going? Do you have any idea where to start looking?	[蘇亞德]\n妳要去哪裡？妳知道該從哪裡開始找嗎？
+say	[Miriam]\nThere's a summer villa on the outskirts of Rachel. Recently, my deputy has been frequenting that place for medical treatment. If he's colluding with those mad scientists to plan something, that's probably where he'd be.	[米麗安]\n拉赫郊外有一棟避暑別墅。最近副院長常為了治療去那裡。如果他跟那些瘋狂科學家串通在策劃什麼，大概就在那裡。
+say	[Mini Elly]\nWe'll need to do some tracking.	[迷你愛麗]\n我們需要追蹤一下。
+say	[Niren]\nTracking down the person who stole the Heart Fragment should be left to Miriam. I hope the adventurer will accompany her.	[尼樂研]\n追查偷走心臟碎片的人就交給米麗安吧。希望冒險家能陪她一起去。
+menu	Understood.	明白了。
+say	[Zed]\nWe'll stay here to attend to the injured and identify any remaining stragglers who might still be around. We also need to consider public opinion.	[傑德]\n我們會留在這裡照顧傷者，並找出可能還留在附近的殘黨。輿論的事也得考慮。
+say	[Suad]\nWe need to return to the forest and handle the aftermath there as well.\nMiriam, adventurer. Then I entrust you with tracking.	[蘇亞德]\n我們得回森林，處理那邊的善後。\n米麗安、冒險家。追蹤的事就交給你們了。
+say	[Miriam]\nLet's go, adventurer. Before heading to the villa, there's someone who will accompany us. Let's meet at <NAVI>[������ �̷�]<INFO>oz_dun01,223,116,0,101,0</INFO></NAVI>	[米麗安]\n走吧，冒險家。去別墅之前，有個人要跟我們同行。我們在<NAVI>[歐茲迷宮]<INFO>oz_dun01,223,116,0,101,0</INFO></NAVI>會合吧。
+say	[Niren]\nWe agreed to meet Miriam at <NAVI>[Maze of Oz]<INFO>oz_dun01,223,116,0,101,0</INFO></NAVI>	[尼樂研]\n我們跟米麗安約好在<NAVI>[歐茲迷宮]<INFO>oz_dun01,223,116,0,101,0</INFO></NAVI>會合。
+say	[Miriam]\nThe situation here is not so good these days.	[米麗安]\n最近這裡的狀況不太好。
+say	Arrived at the meeting place.\nIt seems like the others haven't arrived yet.\nLet's wait.	抵達了會合地點。\n其他人好像還沒到。\n等一下吧。
+menu	Were you waiting for Miriam?	你在等米麗安嗎？
+say	[Maram]\nI asked for my mother's permission and came out for a moment.\nI'm in the middle of handling the protest so I have to go back soon but...\nWhere is Miriam?	[馬藍]\n我跟母親請示過，出來一下。\n我還在處理抗議的事，得馬上回去，不過……\n米麗安呢？
+say	[Suad]\nThere she comes.	[蘇亞德]\n她來了。
+say	[Miriam]\nSorry for being late. I took some time to find someone.	[米麗安]\n抱歉來晚了。我花了點時間找人。
+say	[Miriam]\nThis is Ira.\nShe's a child who often brings my father's books, but she needs help to enter the villa.	[米麗安]\n這是伊菈。\n她是常幫我父親送書的孩子，要進別墅需要她幫忙。
+say	[Maram]\nWhat, why is Ira here?\nIs she related to this matter?	[馬藍]\n什麼，伊菈怎麼會在這裡？\n她跟這件事有關嗎？
+say	[Ira]\nLong time no see, Maramoppa.\nI came to repay a favor to Miriam unnie while I'm at it.	[伊菈]\n好久不見，馬藍哥哥。\n我順便來報答米麗安姊姊的恩情。
+say	[Ira]\nYou said there's something to see at the villa?\nI've been pushing Sir Amal's wheelchair around, so I've been everywhere.	[伊菈]\n妳說別墅裡有東西要看？\n我一直幫阿瑪爾大人推輪椅，所以每個地方都去過。
+say	[Ira]\nCoincidentally, I have the keys for the servants. I haven't returned them yet because I've been accompanying Sir Amal recently.\nEven recently, I haven't returned them as I've been out with Sir Amal.	[伊菈]\n剛好，我有僕人用的鑰匙。因為最近都陪著阿瑪爾大人，所以還沒還回去。\n就連最近，我也因為跟阿瑪爾大人出門而沒還。
+say	[Ira]\nAnd about that villa.\nSometimes we lend it to the priests.\nThat's what happened this time too.\nBut it's a bit strange.	[伊菈]\n還有那棟別墅。\n有時候我們會借給神官們使用。\n這次也是這樣。\n可是有點奇怪。
+say	[Suad]\nStrange?\nIt would be good if you could be specific.	[蘇亞德]\n奇怪？\n能說得具體一點就好了。
+say	[Ira]\nThey said some priests would be staying for a while, but it feels like a lie...	[伊菈]\n他們說有些神官要住一陣子，但感覺像是騙人的……
+say	[Ira]\nIt seems like Sir Amal is operating another secret group.\nLast time, he said he'd wage war but got pushed out of the temple, didn't he?	[伊菈]\n阿瑪爾大人好像在經營另一個秘密團體。\n上次他說要開戰，結果被趕出神殿了，不是嗎？
+say	[Ira]\nIt seems like he hasn't given up yet.\nThis time, there seem to be more dangerous people staying at the villa than last time.	[伊菈]\n他好像還沒放棄。\n這次住在別墅的人，好像比上次還要危險。
+say	[Ira]\nI don't care who, but I wish someone would stop him.\nThe atmosphere is not good either.\nIf there's a war, we, the indigenous people, will be the ones caught in the crossfire.	[伊菈]\n不管是誰都好，真希望有人能阻止他。\n氣氛也不太好。\n要是打起仗來，被捲進戰火的會是我們原住民。
+say	[Miriam]\nWell... no, it won't be a war.\nYou can relax, it's okay.	[米麗安]\n這個嘛……不，不會打仗的。\n妳可以放心，沒事的。
+say	[Ira]\nSister! How can you be so calm?\nDo you know how scary it was for me to manage the villa?!\nEspecially with that strange woman there...	[伊菈]\n姊姊！妳怎麼能這麼冷靜？\n妳知道我管理那棟別墅有多害怕嗎？！\n尤其是那個奇怪的女人在那裡……
+say	[Maram]\nHahaha....\nAlright, calm down, Ira.\nWe're gathered here to figure that out now.	[馬藍]\n哈哈哈……\n好了，冷靜點，伊菈。\n我們現在聚在這裡就是為了弄清楚這件事。
+say	[Miriam]\nFor that reason, we're planning to enter the villa where aggressive guests are staying.\nSince they seem to be the same people we encountered at the temple.	[米麗安]\n所以，我們打算進入那棟住著好戰客人的別墅。\n因為他們似乎就是我們在神殿遇到的那些人。
+say	[Suad]\nI understand what you mean.\nHonestly, I'd like to go with you.\nBut there are still things I need to take care of.	[蘇亞德]\n我明白妳的意思。\n老實說，我也想跟妳一起去。\n但我還有事情得處理。
+say	[Maram]\nYeah. I hurriedly asked for permission and left for a moment.\nI still need to handle the protest and do some coordination work.	[馬藍]\n嗯。我是匆匆請示過後才出來一下的。\n我還得處理抗議的事，做些協調工作。
+say	[Maram]\nSorry, but Suadand I won't be able to go with you..\nCan you understand?	[馬藍]\n抱歉，我和蘇亞德沒辦法跟你們一起去……\n能體諒我們嗎？
+say	[Miriam]\nOf course.\nIt's better for you to handle matters among yourselves.\nI'll rely on the people of the Wolf Village.	[米麗安]\n當然。\n你們自己的事最好由你們自己處理。\n我就依靠灰狼村的人們了。
+say	[Miriam]\nThen, {*}, will you scout the villa with us?	[米麗安]\n那麼，{*}，您要跟我們一起去偵察別墅嗎？
+say	[Suad]\nThank you for understanding.\nIf you safely enter the villa, we'll bring Ira with us.	[蘇亞德]\n謝謝妳的體諒。\n等妳們平安進入別墅，我們就帶伊菈一起走。
+say	[Miriam]\nThank you.\nThen, Ira. Will you send us to the villa?	[米麗安]\n謝謝。\n那麼，伊菈。可以送我們去別墅嗎？
+say	[Ira]\nOf course.\nJust talk to me when you're ready.\nI'll send you right away.	[伊菈]\n當然。\n準備好了就跟我說。\n我馬上送你們過去。
+say	You can enter the MD Memorial's villa story mode.\nAdventurers who have already completed it can only enter to accompany fellow adventurers.\nWould you like to enter together for your companion?	可以進入MD紀念的別墅劇情模式。\n已經完成的冒險家只能為了陪同其他冒險家而進入。\n要為了同伴一起進入嗎？
+say	Accompanying is not currently possible. Please check if your accompanying party member has applied for MD.	目前無法陪同。請確認陪同的隊員是否已申請MD。
+say	[Suad]\nI'm sorry for burdening you with this annoying task.\nBut the Gray Wolf Village members must be waiting for me.	[蘇亞德]\n抱歉把這麼麻煩的工作推給你。\n但灰狼村的人一定在等我。
+say	[Suad]\nI entrust Miriam to you.	[蘇亞德]\n米麗安就拜託你了。
+say	[Miriam]\nOnly Miriam and the adventurer can enter the villa.\nSuadand Maram will return to handle the protest.	[米麗安]\n只有米麗安和冒險家可以進入別墅。\n蘇亞德和馬藍會回去處理抗議的事。
+say	[Miriam]\nThe villa is said to be located under this gorge.\nIra has a separate entrance key, so when you're ready, talk to Ira.	[米麗安]\n聽說別墅就在這座峽谷底下。\n伊菈有另一把入口鑰匙，準備好了就跟伊菈說話。
+say	[Maram]\nOh, you're here.\nThe situation has been somewhat resolved, so I came to see you.\nMiriam and Priest Yus have gone to the temple.	[馬藍]\n喔，您來了。\n狀況大致解決了，所以我來看看您。\n米麗安和尤瑟神官去神殿了。
+say	[Maram]\nDue to Priest Yus rampage, Suadwas kind of forced to escort him away.\nThey said they'll discuss the details at the temple.	[馬藍]\n因為尤瑟神官大鬧一場，蘇亞德只好半強迫地把他押走了。\n他們說詳細的事會在神殿討論。
+say	[Maram]\nWill you go there right away?	[馬藍]\n您要馬上過去嗎？
+menu	I'll ask for your help.	拜託你幫忙了。
+say	[Maram]\nThen let's go together this way. Haha...	[馬藍]\n那我們一起往這邊走吧。哈哈……
+say	[Maram]\nEven if this event was fabricated by the Heart Hunters and the Illusions, it was going to explode someday.	[馬藍]\n就算這次事件是邪心獵人和幻影捏造出來的，總有一天也還是會爆發。
+say	[Maram]\nI don't know why it's so hard for everyone to live well together.	[馬藍]\n真不知道為什麼大家要好好地一起生活會這麼難。
+say	[Maram]\nThese worries are left up to us.\nAdventures, investigate the villa with Miriam.\nI don't know what Amal is thinking.	[馬藍]\n這些煩惱就交給我們吧。\n冒險家，請跟米麗安一起調查別墅。\n我不知道阿瑪爾在想什麼。
+say	[Temple Knight]\nThe Sanctuary Sethrumnir.\nThe general chapel is not here, so please go back.	[神殿騎士]\n這裡是聖域瑟斯隆尼勒。\n一般禮拜堂不在這裡，請回吧。
+say	You must have the stretched Elly with you.	身上必須帶著無力的愛麗。
+say	[Miriam]\nDuring your arrival, I heard some detailed stories....\nIt seems that the real goal was the arrival of Freyja, through the fragment of Ymir.	[米麗安]\n您抵達的期間，我聽到了一些詳細的經過……\n看來真正的目的，是透過伊美樂的碎片讓菲依雅降臨。
+say	[Miriam]\nSetting fire between the natives and immigrants was also to divert the attention of the temple and the people.\nSigh....\n[Miriam]\nHow many people suffered and struggled because of that incident....	[米麗安]\n在原住民和移民之間點火，也是為了轉移神殿和人們的注意力。\n唉……\n[米麗安]\n有多少人因為那件事受苦、掙扎……
+say	[Miriam]\nThe gods? What are the gods, really?\nWhat did my father wish for, to offer such misguided prayers?	[米麗安]\n神？神到底是什麼？\n我父親到底祈求什麼，才會做出那麼錯誤的祈禱？
+say	[Miriam]\n....\nI'll have to ask more to find out the details.\nBut, I'm really disillusioned with blind faith.	[米麗安]\n……\n我得再多問一些，才能弄清楚細節。\n但我真的對盲目的信仰感到幻滅了。
+say	[Niren]\nYou really have no shame.\nI never imagined Youth would do such a thing.	[尼樂研]\n你真是不知羞恥。\n我從沒想過尤瑟會做出這種事。
+say	[Niren]\nDo you remember he used to be the leader of the hardliners?\nBut he couldn't start a war.\nAfter retreating from the frontline because of that, he's been scheming something like this from behind.	[尼樂研]\n還記得他以前是強硬派的領袖嗎？\n但他沒能發動戰爭。\n因此從第一線退下後，他就一直在背後策劃這種事。
+say	[Niren]\nWe are servants of the gods, serving their will.\nWe are always waiting, hoping that Freyja will speak to us again.	[尼樂研]\n我們是神的僕人，侍奉神的旨意。\n我們一直在等待，盼望菲依雅能再次對我們說話。
+say	[Niren]\nBut even so, we must not dare to summon the gods to the mortal realm.\nThat's not the will of the gods.	[尼樂研]\n但即使如此，我們也絕不能膽敢把神召喚到凡間。\n那不是神的旨意。
+say	[Niren]\nYouth has violated taboo.\nDaring to call oneself a servant of the gods and trying to take the gods as one's own.	[尼樂研]\n尤瑟觸犯了禁忌。\n竟敢自稱神的僕人，還想把神據為己有。
+say	[Niren]\nThat alone is unforgivable, but he also caused pain to the gods and innocent people for that.\nWhat should we do about the lost fragment of Ymir's heart....	[尼樂研]\n光是這樣就不可饒恕了，他還為此讓神和無辜的人們承受痛苦。\n失去的伊美樂心臟碎片該怎麼辦才好……
+say	[Maram]\nMother.\nWe can retrieve the fragment of Ymir's heart.\nDon't worry too much.	[馬藍]\n母親。\n我們可以把伊美樂心臟碎片找回來的。\n請別太擔心。
+say	[Miriam]\nYou're right.\nI will also retrieve the fragment of Ymir's heart.	[米麗安]\n你說得對。\n我也會把伊美樂心臟碎片找回來。
+say	The story is getting longer.\nWhen can we intervene....	話題越拉越長了。\n什麼時候才能插話呢……
+say	[Suad]\n....\nIf you're here, show your presence.	[蘇亞德]\n……\n既然來了，就出個聲吧。
+say	[Niren]\nOh, we were discussing without even realizing that the adventurer had arrived.\nWhat about your investigation?\nIt's about the remnants of that blasphemous thing found in Youth's mansion.	[尼樂研]\n哎呀，我們談得太投入，連冒險家來了都沒發現。\n調查的結果如何？\n就是在尤瑟宅邸發現的那個褻瀆之物的殘骸。
+say	[Miriam]\nThe 'Bagot,' was it?\nWhat we saw at the mansion was a chimera created by the Bagot....	[米麗安]\n是叫「巴格特」吧？\n我們在宅邸看到的，是巴格特製造的凱美拉……
+say	Must carry a droopy Elly in the inventory.	物品欄裡必須帶著無力的愛麗。
+say	[Elly]\nI projected my original form because it seems like a story you all need to hear together.	[愛麗]\n這件事似乎需要大家一起聽，所以我投射出了原本的樣子。
+say	[Maram]\nOh... I sometimes heard a faint moaning sound somewhere, and it was here?	[馬藍]\n喔……我有時候會聽到某處傳來微弱的呻吟聲，原來是在這裡？
+say	[Elly]\nYou look composed. Indeed, I can say you are the adventurer's party.\nLet's get straight to the point. This form has a short duration.	[愛麗]\n你們看起來很鎮定。果然不愧是冒險家的同伴。\n我們直接進入正題吧。這個型態維持不了多久。
+say	[Niren]\nTruly surprising, but please do. I need to understand the true identity of Freya's manifestation.	[尼樂研]\n真令人驚訝，不過請說吧。我需要了解菲依雅顯現的真面目。
+say	[Elly]\nAlright. Let me explain quickly.\nThe remains collected from the mansion were structurally identical to the Embryo, the origin of Homunculus.	[愛麗]\n好的。我簡單說明。\n從宅邸回收的殘骸，結構上跟生命體的起源「艾普理歐」完全相同。
+say	[Maram]\nEmbryo?\nWhat's that? Some kind of alchemy?	[馬藍]\n艾普理歐？\n那是什麼？某種鍊金術嗎？
+say	[Elly]\nDo you know about this field?\nThe Embryo is the fetal form of the artificial life form, the Homunculus.	[愛麗]\n你懂這個領域嗎？\n艾普理歐是人工生命體「生命體」的胎兒型態。
+say	[Elly]\nArtificial life forms are beautiful. Depending on the alchemist who nurtures them, they can take on hundreds of different forms.	[愛麗]\n人工生命體很美。依照培育它的鍊金術師不同，可以變成成百上千種不同的型態。
+say	[Elly]\nBagot based the Chimera on the Embryo, modeled after the Pope, and then modified it into a Chimera.\nWhat you saw in the mansion was that modified Chimera.	[愛麗]\n巴格特以仿照教皇的艾普理歐為基礎，再把它改造成凱美拉。\n你們在宅邸看到的，就是那個改造後的凱美拉。
+menu	Because it's an illusion.	因為那是幻影。
+say	[Suad]\nCan I know more about this illusion?	[蘇亞德]\n能告訴我更多關於這個幻影的事嗎？
+say	I explained briefly about the illusion.	我簡單說明了幻影的事。
+say	[Suad]\nSo, we were fooled by Bagot's trickery to get a piece of Ymir's heart to summon a goddess?	[蘇亞德]\n所以，我們是被巴格特的詭計騙了，讓他拿到伊美樂心臟碎片去召喚女神？
+say	[Elly]\nIn summary, yes.\nYou catch on quickly. You must have an excellent brain.	[愛麗]\n總結來說，是的。\n你理解得真快。頭腦一定很好。
+say	[Suad]\nI understand well that Yuseh got caught up in the illusion's ploy and tried to summon a goddess but ended up self-destructing.\nBut what about the illusion? Where did Bagot and the heart go?	[蘇亞德]\n我很清楚尤瑟中了幻影的計謀，想召喚女神，結果卻自取滅亡。\n但幻影呢？巴格特和心臟到哪裡去了？
+say	[Suad]\nMost of all, I... I can't stand the fact that we suffered because of some personal power play, not just God's will.	[蘇亞德]\n最重要的是，我……我無法忍受我們受的苦，不是因為神的旨意，而是因為某個人的權力遊戲。
+say	[Miriam]\nSuad.\nI feel the same way. We all do.\nAbove all, the fact that I was closest and still didn't notice is the worst...	[米麗安]\n蘇亞德。\n我也有同感。我們大家都是。\n最糟的是，我明明離他最近，卻還是沒有察覺……
+say	[Maram]\nMother. What should we do from now on?	[馬藍]\n母親。我們今後該怎麼做？
+say	[Elly]\nForm a council.\nAs far as I can see, this country lacks communication.\nHow can you know what you want if the natives and immigrants don't talk to each other?	[愛麗]\n成立議會吧。\n依我看來，這個國家缺乏溝通。\n如果原住民和移民不互相交談，又怎麼知道彼此想要什麼？
+say	[Elly]\nGive status and power to the natives. Guarantee them legally.\nIt's difficult but easy. You just have to guarantee it.	[愛麗]\n給予原住民地位和權力。在法律上保障他們。\n說難很難，說簡單也簡單。只要保障就好了。
+say	[Niren]\nI see. Rather than just waiting for God's word and forcing it, we need to listen to people's stories.\nSuch fundamental...	[尼樂研]\n原來如此。與其只是等待神的話語並強加於人，我們更需要傾聽人們的心聲。\n這麼根本的事……
+say	[Maram]\nBut the ruling class won't stay quiet.\nIf anything, there might be more resistance and turmoil than now.	[馬藍]\n可是統治階層不會乖乖不吭聲的。\n說不定反而會出現比現在更多的反彈和動盪。
+say	[Suad]\nHa, but we can't just stay like this, can we?	[蘇亞德]\n哈，但我們也不能一直這樣下去，不是嗎？
+say	[Miriam]\nRight. Reform is necessary.\nWe can't just shout at walls and hide in the forest forever.	[米麗安]\n沒錯。改革是必要的。\n我們不能永遠對著牆壁大喊、躲在森林裡。
+say	[Elly]\nHumans. Don't worry.\nTime is always on our side.\nYour role is to strengthen the opposite side to match the power of authority. That's all.	[愛麗]\n人類啊。別擔心。\n時間永遠站在我們這邊。\n你們的任務，就是強化另一方，讓它能與掌權者的力量抗衡。就這樣而已。
+say	[Elly]\nThe rest will be resolved by time and human adaptability.	[愛麗]\n剩下的，時間和人類的適應力自然會解決。
+say	[Niren]\nThis is a great lesson from an outsider.\nUnderstood. Let's formally raise this issue for discussion.	[尼樂研]\n這是來自局外人的寶貴教誨。\n明白了。我們就正式提出這個議題來討論吧。
+say	[Niren]\nIf it's Zedd Mansion, it might be of great help.\nYou guys decide on a representative for the natives.	[尼樂研]\n如果是傑德大神官，應該能幫上很大的忙。\n你們決定一位原住民的代表吧。
+say	[Miriam]\nSuad is here. Father.\nAnd there's me and Maram. Aren't we here for this day?	[米麗安]\n這裡有蘇亞德。父親。\n還有我和馬藍。我們不就是為了這一天而存在的嗎？
+say	[Maram]\nIt's time for the children of gray to do their job.\nThe reason Mother adopted us, was it for this day?	[馬藍]\n是灰色之子該盡本分的時候了。\n母親收養我們，就是為了這一天吧？
+say	[Suad]\nDon't worry about this side. Just make sure to prepare a proper board.	[蘇亞德]\n這邊不用擔心。只要確實準備好一個像樣的議事會就好。
+say	[Niren]\nThank you. You've grown well...	[尼樂研]\n謝謝你們。你們都長大了……
+say	[Elly]\nAlright. The situation in this country is actually beyond my knowledge, but it seems to have been resolved well.\nNow let's go back to the story of the illusion.	[愛麗]\n好的。這個國家的狀況其實超出我所知的範圍，不過看來已經圓滿解決了。\n現在我們回到幻影的話題吧。
+say	[Maram]\nRight. Bagot took Ymir's heart and went somewhere, right?\nAnd the adventurer will leave to find the heart.	[馬藍]\n對了。巴格特帶著伊美樂心臟去了某個地方，對吧？\n然後冒險家會出發去找心臟。
+menu	We need to know Bagot's whereabouts.	我們得知道巴格特的下落。
+say	[Miriam]\nBagot seems to have headed to the northern continent.\nI remember having a conversation with my father about Jormungand.	[米麗安]\n巴格特好像往北方大陸去了。\n我記得我父親跟他談過耶夢加得的事。
+say	[Elly]\nThe north?\nAre you talking about Jormungand, the sealed area beyond the barrier?	[愛麗]\n北方？\n你是說結界另一頭被封印的地方，耶夢加得嗎？
+say	[Miriam]\nIs it true? That Jormungand is sealed. Bagot seems interested.\nBagot was interested in resurrecting a god.	[米麗安]\n是真的嗎？耶夢加得被封印了。巴格特好像很有興趣。\n巴格特對讓神復活很感興趣。
+say	[Miriam]\nAt first, it seemed like a false promise of a divine advent just to steal Ymir's heart, but....\nNo one knows what he will do with Ymir's heart he obtained.	[米麗安]\n一開始，那好像只是為了偷走伊美樂心臟而做出的神明降臨的假承諾，但是……\n沒有人知道他會拿到手的伊美樂心臟做什麼。
+say	[Miriam]\nHowever, it seems that one of Bagot's companions has already moved to the northern continent.	[米麗安]\n不過，巴格特的同伴之一似乎已經前往北方大陸了。
+say	[Maram]\nJormungand exists?	[馬藍]\n耶夢加得真的存在嗎？
+say	[Niren]\nThe Jormungand sect did exist.\nThe heroes who won in the fight against the sect became the founders of the Rune-Midgarts Kingdom.	[尼樂研]\n耶夢加得教團確實存在過。\n在與教團的戰鬥中獲勝的英雄們，成為了盧恩-米德加茲王國的開國者。
+say	[Niren]\nAt that time, they fought in the name of Odin, not Freya, as we did.\nClearly, it was Freya who unfolded the meaning for humans.	[尼樂研]\n當時，他們是以奧丁之名而戰，而不是像我們一樣以菲依雅之名。\n很明顯，向人類揭示意義的是菲依雅。
+say	[Niren]\nHowever, the family of heroes who won the fight against the Church founded a country in the name of Odin.\nThere is also a story that Jormungand placed a curse on the victorious hero and first king because of this.	[尼樂研]\n然而，在與教團的戰鬥中獲勝的英雄家族，以奧丁之名建立了國家。\n也有傳說，耶夢加得因此對獲勝的英雄、也就是第一代國王下了詛咒。
+say	[Maram]\nI've never heard of this before?\nCurse...?	[馬藍]\n我以前從來沒聽說過這件事？\n詛咒……？
+menu	The curse is not important.	詛咒不重要。
+say	[Niren]\nYes. The story of the current royal curse isn't important.\nWhat's important is that the Jormungand sect did exist.	[尼樂研]\n是的。現在王室詛咒的故事並不重要。\n重要的是，耶夢加得教團確實存在過。
+say	[Niren]\nThe story of Jormungand being sealed in the place called the northern continent is also told.	[尼樂研]\n也有傳說耶夢加得被封印在名為北方大陸的地方。
+say	[Miriam]\nIf Bagot really wants to resurrect a god, he will aim for Jormungand next.	[米麗安]\n如果巴格特真的想讓神復活，他下一個目標就會是耶夢加得。
+say	[Niren]\nThat must be prevented.\nThe darkness of the continent is greater than the divine war that lasted a thousand years.\nWe must track down and stop Bagot.	[尼樂研]\n必須阻止他。\n這片大陸的黑暗，比持續了一千年的諸神之戰還要深沉。\n我們必須追查巴格特並阻止他。
+say	[Elly]\nThe north is a sealed land. It's not easy to cross the barrier.	[愛麗]\n北方是被封印的土地。要越過結界並不容易。

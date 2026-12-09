@@ -1,0 +1,710 @@
+# source: rathena/npc/re/instances/HeartHunterWarBase.txt
+# source: rathena/npc/re/instances/HiddenGarden.txt
+# source: rathena/npc/re/instances/HorrorToyFactory.txt
+# source: rathena/npc/re/instances/InfiniteSpace.txt
+# source: rathena/npc/re/instances/IsleOfBios.txt
+# source: rathena/npc/re/instances/LastRoom.txt
+# source: rathena/npc/re/instances/LostFarm.txt
+# source: rathena/npc/re/instances/MalangdoCulvert.txt
+# source: rathena/npc/re/instances/MazeofOz.txt
+# source: rathena/npc/re/instances/MorseCave.txt
+say	[Striker Unit Commander]\nHey, who's there?	[突擊隊指揮官]\n喂，是誰在那裡？
+menu	I am executing my mission with the Rebellion unit.	我正和叛亂者部隊一起執行任務。
+say	[Striker Unit Commander]\nThis place is dangerous and you must leave quickly. We are near the enemy base.	[突擊隊指揮官]\n這裡很危險，請快點離開。我們離敵人的基地很近了。
+say	[Striker Unit Commander]\nWe are arranging the situation inside the base. We cannot let you in yet.	[突擊隊指揮官]\n我們正在整頓基地內部的狀況，還不能讓你進去。
+say	^0000ffSeems like the base has been arranged inside. ^000000	^0000ff看來基地內部已經整頓好了。^000000
+say	[Striker Unit Commander]\nOnce we are ready for the operation, you will get in there with me.	[突擊隊指揮官]\n等作戰準備就緒，你就跟我一起進去。
+say	[Striker Unit Commander]\nBy the way, did you receive a briefing from the general Julian? Come back after receiving the briefing.	[突擊隊指揮官]\n對了，你聽過朱利安將軍的簡報了嗎？聽完簡報再回來吧。
+say	^0000ffSeems like an adventurer without his/her unit (party) cannot enter.^000000	^0000ff沒有所屬部隊（隊伍）的冒險家似乎無法進入。^000000
+say	[Striker Unit Commander]\nThe field of operation is {*} Check whether the operation was applied properly.	[突擊隊指揮官]\n作戰區域是{*}請確認作戰是否正確套用。
+say	^ff0000Goint to the outer boundary of Heart Hunter War Base without clearing the Heart Hunter War Base is prohibited. Also, you cannot enter the Heart Hunter War Base that has already been cleared. Please check your operation point^000000	^ff0000尚未攻略邪心獵人戰爭基地，禁止前往邪心獵人戰爭基地外圍。另外，已攻略完畢的邪心獵人戰爭基地也無法進入。請確認你的作戰地點。^000000
+say	^ff0000This is when your progress is different from your party leader of the party member. In this case, find another party member who can go to the same place with you.^000000	^ff0000這是你的進度與隊長或隊員不同的情況。這時請找能和你前往同一地點的其他隊員。^000000
+say	^ff0000The entry is also impossible if the Memorial Dungeon has not been created as an operation field.^000000	^ff0000若副本尚未建立為作戰區域，也無法進入。^000000
+say	^ff0000If you deal with monsters arbitrarily inside a dungeon, such as Monster taming, it will not be regarded as a normal progress. Please be aware of it.^000000	^ff0000在副本內以馴服等方式任意處置魔物，不會被視為正常進度，請留意。^000000
+say	[Julian]\nStop, which unit are you from? According to your answer, we may have to suppress you using an armed force.	[朱利安]\n站住，你是哪個部隊的？看你怎麼回答，我們可能得動用武力壓制你。
+say	[Julian]\nHmm, you are our troop? Since the scouting is not over yet, don't wander around here carelessly.	[朱利安]\n嗯，你是我們的人？偵察還沒結束，別在這附近隨便亂晃。
+say	[Julian]\nAre you a deserter wandering around without a position?	[朱利安]\n你是沒有崗位、到處閒晃的逃兵嗎？
+say	^ff0000Only the party leader can talk to Julian in detail.^000000	^ff0000只有隊長能和朱利安詳談。^000000
+say	[Julian]\nWe are arranging the situation inside the base. You cannot enter yet.	[朱利安]\n我們正在整頓基地內部的狀況，你還不能進去。
+say	[Julian]\nAre you the augmentation force in striking Heart Hunter base? I think we met before.	[朱利安]\n你是來支援突襲邪心獵人基地的增援部隊嗎？我們好像見過。
+menu	Just a thought.	只是個想法。
+say	[Julian]\nWell, it doesn't matter. You should have a rough idea of what's going on here. Just remember that it's not going to be an easy task.	[朱利安]\n算了，這不重要。這裡的狀況你應該大致清楚。只要記住，這不是件輕鬆的任務。
+menu	Explain the situation to me.	跟我說明一下狀況。
+menu	No time, let's proceed now.	沒時間了，現在就開始吧。
+say	[Julian]\nSounds cool. You are like a foreign legion, so stay beside me during the operation.	[朱利安]\n很好。你就像外籍兵團，作戰時待在我身邊。
+say	[Julian]\nHmm, you haven't received a briefing yet? Since we don't have enough time, let me explain briefly.	[朱利安]\n嗯，你還沒聽簡報？時間不多，我簡單說明一下。
+say	[Julian]\nWe don't have enough forces to strike the base.	[朱利安]\n我們的兵力不足以強攻基地。
+say	[Julian]\nFor the sake of mobility, we abandoned heavy firearms. Since our top priority mission is to occupy the base without destroying it much, most of explosive weapons have been excluded as well.	[朱利安]\n為了機動性，我們捨棄了重火器。最優先的任務是盡量不破壞基地並佔領它，所以大部分爆裂武器也沒帶。
+say	[Julian]\nIf necessary, we can reinforce our firearms using the terrain features in the field... But it must be minimized.	[朱利安]\n必要時可以利用現場地形來補強火力……但必須降到最低。
+say	[Julian]\nIn any case, most of the operation must be anti-personnel damage and the base facilities have to be maintained whenever possible.	[朱利安]\n總之，作戰大多要以殺傷人員為主，基地設施能保留就盡量保留。
+say	[Julian]\nOur advance party has secured the boundary surface in the southern base. We will take that route to move to the central part. And each striker unit will move in an individual route.	[朱利安]\n先遣隊已經確保了基地南側的外圍。我們會走那條路線前往中央，各突擊隊則各自走不同路線移動。
+say	[Julian]\nYou are like a foreign legion, so stay beside me during the operation. Any more question? Of course, I won't take any, even though you have one.	[朱利安]\n你就像外籍兵團，作戰時待在我身邊。還有問題嗎？當然，就算你有，我也不接受。
+say	[Julian]\nAfter that, follow the instruction of the chief of your unit. Once the gate to the base is opened, talk to the Striker Unit Commander over there and start.	[朱利安]\n之後聽從你們部隊長的指示。基地大門一打開，就去跟那邊的突擊隊指揮官說話並出發。
+say	[Julian]\nIf you are ready, I will let you know the attack time.	[朱利安]\n準備好了就說，我會告訴你攻擊時間。
+menu	I need some more time.	我還需要一點時間。
+say	[Julian]\nI see. Since we are in a hurry, complete your preparation quickly and let me know.	[朱利安]\n知道了。我們很趕，快點準備好再告訴我。
+say	[Julian]\nHave you been to the toilet? I was looking for you.	[朱利安]\n去過廁所了嗎？我剛在找你。
+say	[Julian]\nThere is a broad vacant land on the outer boundary of the base we have occupied. We built a training ground there, but the facilities are imperfect. I need elite personnel who can examine it.	[朱利安]\n我們佔領的基地外圍有一大片空地。我們在那裡蓋了訓練場，但設施還不完善，需要能檢查設施的精銳人員。
+say	[Julian]\nOh, isn't this the first time I tell you this? I would be glad if you can examine the facilities. What do you think?	[朱利安]\n喔，我是第一次跟你提這件事嗎？如果你能幫忙檢查設施，我會很高興。你覺得呢？
+menu	Let me do it.	交給我吧。
+say	[Julian]\nI got it. I asked a little too much.	[朱利安]\n我明白了，是我要求太多了。
+say	[Julian]\nIt will open soon. Once the gate to the base is opened, talk to the Striker Unit Commander over there and start.	[朱利安]\n馬上就會開了。基地大門一打開，就去跟那邊的突擊隊指揮官說話並出發。
+say	[Julian]\nWe don't have time to joke	[朱利安]\n我們沒時間開玩笑
+say	[Julian]\nWe can just sneak in like this. But we'd better secure a path for the cleanup party. How can we do that?	[朱利安]\n我們大可就這樣潛進去，但最好替清掃部隊確保一條路。該怎麼做呢？
+say	[Julian]\nWhy are they all coming out all of a sudden. Just hand me the gunpowder	[朱利安]\n怎麼突然全都冒出來了。快把火藥給我
+menu	Give him the gunpowder	把火藥交給他
+say	[Julian]\nIt takes some time in assembling the explosive. You go up and check if there is any threat.	[朱利安]\n組裝炸藥需要一點時間。你先上去看看有沒有威脅。
+say	[Julian]\nIf you find an enemy, don't forget to kill it without reporting me.	[朱利安]\n要是發現敵人，不用跟我報告，直接解決掉。
+say	There is a warning written in red color.\n-----------------------\n[^ff0000Do not push^000000]	上面用紅字寫著警告。\n-----------------------\n[^ff0000請勿按壓^000000]
+menu	Stop it.	住手。
+menu	Push the button	按下按鈕
+say	I never push a suspicious button.	我絕不按來路不明的按鈕。
+say	[Julian]\nIs the gunpowder ready?	[朱利安]\n火藥準備好了嗎？
+say	[Ebel]\nYou... Enemy? Our troop? Which side are you on?	[艾貝爾]\n你……是敵人？是我們的人？你是哪一邊的？
+say	[Julian]\nHmm. The engineers need to repair the occupied base. It's time for battle force step outside.	[朱利安]\n嗯。工兵得修復佔領的基地，戰鬥部隊該到外面去了。
+say	[Julian]\nI'm talking to your leader now {*}.	[朱利安]\n我正在跟你們的隊長說話{*}。
+say	[Julian]\n{*}, is this your first visit here?	[朱利安]\n{*}，你是第一次來這裡嗎？
+menu	No, I've been here before.	不，我以前來過。
+say	[Julian]\nYou safely passed Section 1. Now help us with the defense training for Section 2.	[朱利安]\n你順利通過了第1區。現在來幫我們進行第2區的防禦訓練吧。
+say	[Julian]\nThis security system here controls plenty of system devices over there.	[朱利安]\n這裡的保全系統控制著那邊的許多系統裝置。
+say	[Julian]\nIf you activate the device, they will open a narrow passage you can barely go through.	[朱利安]\n啟動裝置後，會打開一條勉強能通過的窄路。
+say	[Julian]\nUnless you activate the device, the defensive training does not start. Activate it when you are ready.	[朱利安]\n不啟動裝置，防禦訓練就不會開始。準備好了再啟動吧。
+say	You can see an unusually attractive\nred button.\n---------------------\n^ff0000[Do not push]^000000	你看到一顆格外誘人的\n紅色按鈕。\n---------------------\n^ff0000[請勿按壓]^000000
+menu	Push it	按下去
+say	You ignored the button and stepped back. Nothing happened.	你無視按鈕，往後退了一步。什麼事也沒發生。
+say	[Julian]\nWe have something as the last resort, in case we fail to defend the base. It's time to test it now.	[朱利安]\n萬一守不住基地，我們還有最後的手段。現在該來測試了。
+say	[Julian]\nEnter the door in front of you.	[朱利安]\n進入你前面的門。
+say	[Ebel]\nAre you my companion? Or an enemy? Which side are you on?	[艾貝爾]\n你是我的同伴？還是敵人？你是哪一邊的？
+say	[Julian]\nWait for a while {*} we will proceed once your unit leader comes.	[朱利安]\n稍等一下{*}等你們的隊長來了我們就開始。
+say	[Julian]\nIt took me more than a week until I was able to talk to her. Now she speaks well.	[朱利安]\n我花了一個多禮拜才能跟她說上話。現在她已經很會說話了。
+menu	Are you close enough to call her by the first name?	你們熟到可以直接叫她名字了？
+menu	I know. Let's start right now.	我知道。現在就開始吧。
+say	[Julian]\nNo, don't look at me like that. This girl would never talk to other guys. So I became in charge of her.	[朱利安]\n不，別那樣看我。這女孩絕對不跟其他男人說話，所以才由我負責她。
+say	[Julian]\n... It's real.	[朱利安]\n……是真的。
+say	[Julian]\nHmm. Great. Let's start right away.	[朱利安]\n嗯，很好。馬上開始吧。
+say	[Ebel]\nWhere did you learn the technique you have used a moment ago?	[艾貝爾]\n你剛才用的那招是在哪裡學的？
+say	[Ebel]\n...	[艾貝爾]\n……
+say	[Ebel]\nYou... You're stronger than me. I have never experienced this before...	[艾貝爾]\n你……你比我強。我從來沒遇過這種事……
+say	[Julian]\nHmm. Good job. Let us leave the training ground. The gateway is upstairs. Go up the stairs behind me.	[朱利安]\n嗯，做得好。我們離開訓練場吧。出口在樓上，從我後面的樓梯上去。
+say	[Flower Garden Manager]\nAn unregistered guest has been detected.	[花園管理者]\n偵測到未登錄的訪客。
+say	[Flower Garden Manager]\nYou cannot proceed to the next step, if you do not have the authority of the party leader.	[花園管理者]\n若沒有隊長權限，無法進行下一步。
+say	[Flower Garden Manager]\nIf you're an administrator who lost authority, you can get the authority reissued through an authentication procedure.	[花園管理者]\n若您是失去權限的管理者，可以透過認證程序重新發放權限。
+menu	Quit and Stand Back.	放棄並退後。
+menu	Authenticate Identity	認證身分
+say	[Flower Garden Manager]\nA wise choice.	[花園管理者]\n明智的選擇。
+say	[Flower Garden Manager]\nYou can only move to the place when the party manager has completed all permits. Please re-check your issued access area.	[花園管理者]\n必須等隊伍管理者完成所有許可，才能移動到該處。請重新確認您獲發的出入區域。
+say	[Flower Garden Manager]\nYou just entered the security area.\nPlease rest your body for a day as Sigma ordered.	[花園管理者]\n您剛進入保安區。\n請依西格瑪的指示，休養身體一天。
+say	[Flower Garden Manager]\nYour identity been identified. You may enter the security area. How may I help you?	[花園管理者]\n身分已確認，您可以進入保安區。有什麼需要幫忙的嗎？
+menu	Stand back.	退後。
+menu	Identity Authentication	身分認證
+menu	Enter Zone	進入區域
+say	[Flower Garden Manager]\nAlright.	[花園管理者]\n好的。
+say	[Flower Garden Manager]\nOnly the party leader can start the identity verification. Let's leave it up to person in charge.	[花園管理者]\n只有隊長能開始身分認證。交給負責人處理吧。
+say	It appears to be a hologram of an automatic doll. You can see a strange glass on the middle panel with the word ^0000FF[Enter the pattern on the touch screen]^000000 and other several buttons.	看起來像是自動人偶的全像投影。中間的面板上有一塊奇怪的玻璃，寫著^0000FF[請在觸控螢幕上輸入圖形]^000000，旁邊還有幾個按鈕。
+menu	Touch the screen	觸碰螢幕
+say	The hologram faded.	全像投影消失了。
+say	^FF0000ERROR^000000\n^FF0000Pattern does not match.^000000	^FF0000ERROR^000000\n^FF0000圖形不符。^000000
+say	^0000FFPattern recognized.^000000\nRunning the sleep mode release protocol. Pattern input by ^0000CD{*}^000000 has been recognized.	^0000FF圖形已辨識。^000000\n執行解除休眠模式協定。已辨識由^0000CD{*}^000000輸入的圖形。
+menu	An adventurer who stumbled upon this place	一個偶然闖進這裡的冒險家
+menu	I had the opportunity to meet Varmundt before.	我以前有機會見過霸肋門德。
+menu	I don't know why.	我也不知道為什麼。
+menu	I'm a temporary administrator? Why should I?	我是臨時管理者？為什麼要我做？
+menu	Refuse!	拒絕！
+menu	Lisa	麗莎
+menu	Barbara	芭芭拉
+menu	Jennifer	珍妮佛
+menu	Dorothy	桃樂絲
+menu	Jun	順
+menu	Yeongchun	英春
+menu	Susan	蘇珊
+menu	Hannah	漢娜
+menu	Helen	海倫
+menu	Chunja	春子
+menu	Karen	凱倫
+menu	How do I stop this?	要怎麼讓它停下來？
+say	[{*}]\nPlease evaluate the landscape, water quality, and other overall layout of the garden.	[{*}]\n請評估花園的景觀、水質與其他整體配置。
+menu	Hold on.	等一下。
+menu	It's a beautiful place.	這裡很美。
+menu	I wish there were more trees.	要是樹再多一點就好了。
+menu	Why is it surrounded by water?	為什麼四周都是水？
+menu	Report your work details.	報告你的工作內容。
+say	^0000AAEvaluate CAROTA-88's work to date.^000000	^0000AA評估CAROTA-88至今的工作。^000000
+menu	The product is full and good shape.	作物豐碩，狀態良好。
+menu	Improve breeding.	改善培育方式。
+menu	It's just farming, so everything is good.	不過是種田，一切都很好。
+menu	How long have you been in care of this place?	你照顧這裡多久了？
+menu	Are they all farming here?	他們都在這裡種田嗎？
+menu	How is your research on Pumpkin farming?	南瓜栽培的研究進行得如何？
+menu	Is it made of food?	那是做成食物的嗎？
+menu	Did you decide all those methods?	那些方法都是你決定的嗎？
+menu	Is there someone who decided for your research?	有人替你決定研究方向嗎？
+menu	Have you found it?	你找到了嗎？
+menu	I'm surprised you decided that far on your own.	真沒想到你自己決定到那種程度。
+say	[{*}]\nThis section is managed by three automatic dolls. Shall we continue with the guide?	[{*}]\n這一區由三具自動人偶管理。要繼續導覽嗎？
+menu	Let's continue.	繼續吧。
+say	[{*}]\nI'll wait until further instructions are given.	[{*}]\n我會待命，直到收到進一步指示。
+say	[{*}]\nCan I help you with anything?	[{*}]\n有什麼需要幫忙的嗎？
+menu	What are those automatic dolls?	那些自動人偶是什麼？
+say	[{*}]\nEntering standby mode.	[{*}]\n進入待命模式。
+say	[{*}]\nAutomatic dolls are classified according to their usage.	[{*}]\n自動人偶依用途分類。
+say	[{*}]\nThe unit that attacked [{*}] is the initial version of Class 4 combat-type automatic dolls. It's combat strength is equivalent to 20 adult humans.	[{*}]\n攻擊[{*}]的機體是第4類戰鬥型自動人偶的初期版本，戰力相當於20名成年人。
+say	[{*}]\nI've delivered the information to the Manager ^0000CDSigma^000000, because the results were unexpected. The temporary administrator's combat capability is not of an average human.	[{*}]\n由於結果出乎預料，我已把資訊傳給管理者^0000CD西格瑪^000000。臨時管理者的戰鬥能力不是一般人類的水準。
+menu	Who's that??	那是誰？？
+say	[{*}]\nIt's one of the three most privileged control systems in this mansion.	[{*}]\n是這座宅邸裡權限最高的三個控制系統之一。
+menu	Is the garden a security area?	花園是保安區嗎？
+menu	What's the real purpose of the garden	花園真正的用途是什麼
+menu	Varmundt? Why are you here?	霸肋門德？你怎麼會在這裡？
+menu	Then, who are you?	那你又是誰？
+menu	I don't really remember.	我不太記得了。
+menu	We've met at Glastheim.	我們在克雷斯特漢姆見過。
+menu	I met him trying to save the world.	我是在拯救世界的時候遇見他的。
+menu	What difference would it make?	那又有什麼差別？
+menu	What's the difference between your tasks?	你們的工作有什麼不同？
+menu	Did you make the automatons outside?	外面那些自動人偶是你做的嗎？
+menu	Have requested an evaluation.	已經要求評估了。
+menu	Why does the flower garden exist?	為什麼會有這座花園？
+say	^008800Wait a sec!!\nYou cannot receive any more items because you're carrying too many items. Please try again after you lighten up.^000000	^008800等一下！！\n你身上的物品太多，無法再拿更多物品。請減輕負擔後再試一次。^000000
+menu	Who was that?	那是誰？
+say	[Sigma]\nLambda. She developed intellectually and began to perceive herself as a woman.	[西格瑪]\n蘭達。她的智能有所發展，開始把自己認知為女性。
+say	[Sigma]\nIt's a big problem, she's about to make a leap here.	[西格瑪]\n這是個大問題，她就要在這裡躍進了。
+say	[Sigma]\nTake this. A recognition code that could lead to other areas of this secret garden.	[西格瑪]\n拿著。這是能通往這座秘密花園其他區域的識別碼。
+say	[Sigma]\nThere's an approximately 82% chance you'll lose your life in her radical suppression before we let her know that Master Varmundt is alive.	[西格瑪]\n在我們讓她知道霸肋門德主人還活著之前，你大約有82%的機率會在她的激進鎮壓中喪命。
+say	[Sigma]\nLet's avoid this place today and make a promise next time to come again. Next time you'll be free to go to another area.	[西格瑪]\n今天先避開這裡，約好下次再來吧。下次你就能自由前往其他區域了。
+say	[Sigma]\nHold me tight. I'll warp you out.	[西格瑪]\n抓緊我，我把你傳送出去。
+say	[Sigma]\nYou did great making them surrender, but I don't think you were granted any administrator rights.	[西格瑪]\n你讓它們投降做得很好，但我想你並沒有被授予任何管理者權限。
+say	[Sigma]\nSince they will recover after some time, I think you will need to continue fighting them until Master Varmundt returns.	[西格瑪]\n它們過一段時間就會恢復，所以在霸肋門德主人回來之前，你恐怕得繼續和它們戰鬥。
+say	[Sigma]\nOh.\nI brought some old items from the past. It might help you, so take it.	[西格瑪]\n喔。\n我帶了些以前的舊物品來，也許對你有幫助，收下吧。
+say	[Sigma]\nI'll show you the way out. What will you do?	[西格瑪]\n我帶你出去。你要怎麼做？
+menu	I'll look around more.	我再多看看。
+menu	I'll leave.	我要離開。
+say	[Catherine Jet Johnson]\nAaa.. Are you going to go into there?	[凱瑟琳．澤塔-瓊斯]\n啊……你要進去那裡嗎？
+say	[Catherine Jet Johnson]\nYou'd better release your transformation if you'd like to enter. It could be dangerous in some ways.	[凱瑟琳．澤塔-瓊斯]\n如果要進去，最好先解除變身。某些方面來說可能會有危險。
+say	[Catherine Jet Johnson]\nAh, wait! Please wait. This is not a good place for a promising young {*} like you!	[凱瑟琳．澤塔-瓊斯]\n啊，等等！請等一下。這裡不適合像你這樣前途無量的年輕{*}！
+say	[Catherine Jet Johnson]\nIf you must, come back later after you become far stronger. Hmmm.. I would say.. Lv.140?	[凱瑟琳．澤塔-瓊斯]\n如果非去不可，等你變得更強再來吧。嗯……我想想……Lv.140？
+say	^ff0000Be cautious taming or other ways than hunting monsters are not considered as normal killing counts.^000000	^ff0000請注意，以馴服等非狩獵方式處理魔物，不會算入正常的擊殺數。^000000
+say	[Catherine Jet Johnson]	[凱瑟琳．澤塔-瓊斯]
+say	Do.. Don't be afraid of me. Now I look ugly, but I wasn't like this before.	別……別怕我。我現在看起來很醜，但我以前不是這樣的。
+say	^0000ffThe skull-faced girl in front of you is speaking in a tearful voice. Void holes where there should be eyes are staring at you.^000000	^0000ff眼前骷髏臉的女孩用帶著哭腔的聲音說話。本該是眼睛的地方只剩空洞，正盯著你看。^000000
+menu	What's wrong with your face?	你的臉怎麼了？
+say	[Catherine Jet Johnson]\nThis is a long story.. Would you mind if I talk to you? If you waste your time on someone like me?	[凱瑟琳．澤塔-瓊斯]\n說來話長……你介意聽我說嗎？把時間浪費在我這種人身上？
+menu	Please keep talking.	請繼續說。
+say	[Catherine Jet Johnson]\nOkay, take care of yourself. And don't ever come near that odd entrance.	[凱瑟琳．澤塔-瓊斯]\n好吧，請保重。還有，千萬別靠近那個奇怪的入口。
+say	[Catherine Jet Johnson]\nMmm.. Where should I start.. The story of this town first?...	[凱瑟琳．澤塔-瓊斯]\n嗯……該從哪裡說起呢……先說這個鎮的故事吧？……
+say	^0000ffWith a sigh, the girl begins to speak in a subdued tone like a bard who tells an old story.^000000	^0000ff女孩嘆了口氣，像吟遊詩人講述古老故事般，用低沉的語氣開始說話。^000000
+say	[Catherine Jet Johnson]\nThere was a toy factory in this town. All of the people in this town work there and I was one of the employees.	[凱瑟琳．澤塔-瓊斯]\n這個鎮上曾經有一座玩具工廠。鎮上的人都在那裡工作，我也是員工之一。
+say	[Catherine Jet Johnson]\nWe all were happy in the beginning. We used to gather around together and have a friendly chat having gingerbread and hot tea after work.	[凱瑟琳．澤塔-瓊斯]\n一開始大家都很快樂。下班後我們常聚在一起，吃著薑餅、喝著熱茶，愉快地聊天。
+menu	I couldn't even imagine, seeing this mood...	看現在這氣氛，真難想像……
+say	[Catherine Jet Johnson]\nYes, because we couldn't earn a living by packaging toys forever. The situations got tough after the villagers left in ones and twos.	[凱瑟琳．澤塔-瓊斯]\n是啊，因為我們不可能一輩子靠包裝玩具過活。村民一個兩個離開之後，情況就變得艱難了。
+say	[Catherine Jet Johnson]\nI was the one who worked as an assistant beside the doll craftsman who made dolls to the end.	[凱瑟琳．澤塔-瓊斯]\n我是在做娃娃的人偶師傅身邊當助手，一直到最後的人。
+say	^0000ffI could feel her slender jawbone is trembling due to the subtle change of her emotion.^000000	^0000ff你能感覺到她纖細的下顎骨因情緒的微妙變化而顫抖。^000000
+menu	Ask her to continue.	請她繼續說下去。
+say	[Catherine Jet Johnson]\nOn the day when the factory is decided to be closed, the doll maker dressed the last doll he made and shed tears.	[凱瑟琳．澤塔-瓊斯]\n決定關閉工廠的那天，人偶師傅替他做的最後一個娃娃穿好衣服，流下了眼淚。
+say	[Catherine Jet Johnson]\nPerhaps he thought he wouldn't make dolls anymore.	[凱瑟琳．澤塔-瓊斯]\n也許他覺得自己再也不會做娃娃了吧。
+say	[Catherine Jet Johnson]\nHe named the last doll ^0000ffCeline Kimi^000000 and stopped all the lines in the factory.	[凱瑟琳．澤塔-瓊斯]\n他替最後一個娃娃取名為^0000ff席琳基米^000000，然後停下了工廠所有的生產線。
+menu	Did he give a doll a name?	他還幫娃娃取了名字？
+say	[Catherine Jet Johnson]\nSometimes so much work goes into a doll as if it were their child to doll makers. Kimi was the one for him.	[凱瑟琳．澤塔-瓊斯]\n對人偶師傅來說，有時會像對自己的孩子一樣，在娃娃身上傾注大量心血。基米對他來說就是這樣的存在。
+say	[Catherine Jet Johnson]\nI guess his earnestness breathed life to Kimi.	[凱瑟琳．澤塔-瓊斯]\n我想，是他的真心讓基米有了生命。
+menu	Do you mean the doll is alive?	你是說那個娃娃是活的？
+say	[Catherine Jet Johnson]\nYes, ^0000ffShe^000000 became a living creature. I don't know how, but she is striding in the toy factory with heavy sorrow and rage.	[凱瑟琳．澤塔-瓊斯]\n是的，^0000ff她^000000成了有生命的存在。我不知道是怎麼回事，但她帶著深沉的悲傷與憤怒，在玩具工廠裡徘徊。
+say	[Catherine Jet Johnson]\nWhen I first saw her, she was standing beside the doll maker who died and collapsed. She stood there with a bare expression.	[凱瑟琳．澤塔-瓊斯]\n我第一次看到她時，她就站在倒地死去的人偶師傅身旁，面無表情地站著。
+say	[Catherine Jet Johnson]\nThat's the end. I was outside when I woke up again after I had blacked out. My face has become like this.	[凱瑟琳．澤塔-瓊斯]\n就這樣結束了。我昏過去再醒來時，人已經在外面，臉也變成了這樣。
+menu	Did Kimi do that?	是基米做的嗎？
+say	[Catherine Jet Johnson]\nI don't know.. She would do it, or it could be a different problem. I have no memory of it.	[凱瑟琳．澤塔-瓊斯]\n我不知道……可能是她做的，也可能是別的問題。我完全沒有記憶。
+menu	Do you blame her?	你怪她嗎？
+say	[Catherine Jet Johnson]\nAh, no. I don't blame her! I just want to know what happened to the doll craftsman on that day.	[凱瑟琳．澤塔-瓊斯]\n啊，不。我不怪她！我只是想知道那天人偶師傅到底發生了什麼事。
+say	[Catherine Jet Johnson]\nI don't think the scene I saw was everything. However, getting into the factory again is.. Re-entering there is...	[凱瑟琳．澤塔-瓊斯]\n我不認為我看到的場面就是全部。可是，要再進去工廠……要再次走進那裡……
+say	[Catherine Jet Johnson]\nYes, I am scared and reluctant to do it. If there's someone who can help me..	[凱瑟琳．澤塔-瓊斯]\n是的，我很害怕，也不想去。如果有人能幫我……
+menu	I am not very helpful to you.	我幫不上你什麼忙。
+menu	Maybe I can help you with it.	也許我能幫你。
+say	[Catherine Jet Johnson]\nThank you for.. for listening to me. Hope you will enjoy your trip..	[凱瑟琳．澤塔-瓊斯]\n謝謝你……願意聽我說話。祝你旅途愉快……
+say	[Catherine Jet Johnson]\nHeh? You would do me a favor?	[凱瑟琳．澤塔-瓊斯]\n咦？你願意幫我？
+menu	Let's get into the factory.	我們進工廠吧。
+say	[Catherine Jet Johnson]\nWe.. Well, I cannot help you at all except for providing you with directions. Besides, this can be very dangerous to you.	[凱瑟琳．澤塔-瓊斯]\n我……我除了幫你指路之外，什麼忙也幫不上。而且這對你來說可能非常危險。
+menu	You can reunite with Kimi, can't you?	你可以和基米重逢，不是嗎？
+say	[Catherine Jet Johnson]\nKimi, you mean Kimi..	[凱瑟琳．澤塔-瓊斯]\n基米，你是說基米……
+say	^0000ffShe is thinking about something intently with gaping eyes.^000000	^0000ff她睜大空洞的眼睛，專注地思考著什麼。^000000
+say	[Catherine Jet Johnson]\nI.. I've decided. It won't be a great help to you, but I can simply let you know the directions.	[凱瑟琳．澤塔-瓊斯]\n我……我決定了。雖然幫不上什麼大忙，但我可以告訴你路怎麼走。
+say	[Catherine Jet Johnson]\nWait, please wait until I am prepared. I can guide you when I am ready.	[凱瑟琳．澤塔-瓊斯]\n等等，請等我準備好。準備好之後我就能帶路了。
+say	Done. Let me try to open the closed door.	好了。我來試著打開那扇關著的門。
+say	Kimi's soul is still staying in this ground. When I can let her rest in peace...	基米的靈魂還留在這片土地上。等我能讓她安息的時候……
+say	^0000ffYou need to organize a party having more than one member to get into Horror Toy Factory.^000000	^0000ff要進入恐怖玩具工廠，需要組成一個成員超過一人的隊伍。^000000
+say	[Catherine Jet Johnson]\nEh.. Give me a second. I am talking to the person in charge. Please wait a little bit.	[凱瑟琳．澤塔-瓊斯]\n呃……給我一點時間。我正在和負責人說話，請稍等一下。
+menu	Unlock Horror Toy Factory	開啟恐怖玩具工廠
+say	Door will be.. opened soon.. Would you wait for a moment?	門很快就……會打開了……能請你稍等一下嗎？
+say	[Catherine Jet Johnson]\nThe smell of preservative from the factory has not gone away. You cannot enter under this state.	[凱瑟琳．澤塔-瓊斯]\n工廠的防腐劑氣味還沒散去。這種狀態下你不能進去。
+say	[Catherine Jet Johnson]\nI will keep you from entering until the scent of preservative is completely gone.	[凱瑟琳．澤塔-瓊斯]\n在防腐劑的氣味完全散去之前，我不會讓你進去。
+say	^0000ffThe smell of preservative has gone away. You can talk to Catherine Jet Johnson.^000000	^0000ff防腐劑的氣味已經散去了。你可以和凱瑟琳．澤塔-瓊斯對話。^000000
+say	[Factory Dimension Teleporter]\nThere are some work study programs as monster workers during the Horror Toy Factory tour. Therefore, ^ff0000you are unable to enter when you are transformed.^000000	[工廠次元傳送員]\n參觀恐怖玩具工廠的期間，有以魔物工人身分參加的工讀課程。因此，^ff0000變身狀態下無法進入。^000000
+say	[Factory Dimension Teleporter]\nYou are not eligible for dimensional shifting. You should be at least Lv.140.	[工廠次元傳送員]\n你沒有次元移動的資格。至少要Lv.140才行。
+say	[Factory Dimension Teleporter]\nYou don't have any support? Please organize a party and come again if you go in alone.	[工廠次元傳送員]\n你沒有任何支援嗎？如果要單獨進去，請先組成隊伍再來。
+say	The gateway for dimensional shifting has not been activated.	次元移動的通道尚未啟動。
+say	You already have a trail of dimensional shifting. Your access has been denied.	你身上已有次元移動的痕跡，拒絕進入。
+say	^0000ffThe trail of dimensional shifting disappeared. You are allowed to use Factory Dimension Teleporter.^000000	^0000ff次元移動的痕跡消失了。你可以使用工廠次元傳送員了。^000000
+say	[Catherine Jet Johnson]\nYou cannot come here if you are under the effect of a monster transformation.	[凱瑟琳．澤塔-瓊斯]\n受到魔物變身效果影響時不能來這裡。
+say	[Catherine Jet Johnson]\nPlease wait until the transformation is finished. You cannot move to another area until you become normal.	[凱瑟琳．澤塔-瓊斯]\n請等變身結束。恢復正常之前，你無法移動到其他區域。
+say	[Catherine Jet Johnson]\nEh.. Give me a second. I am talking to the person in charge. Please wait.	[凱瑟琳．澤塔-瓊斯]\n呃……給我一點時間。我正在和負責人說話，請稍等。
+say	[Catherine Jet Johnson]\nEveryone is in their mortal corruptible state right?	[凱瑟琳．澤塔-瓊斯]\n大家都還是會腐朽的凡人之軀吧？
+menu	Quit the story	不聽了
+menu	Listen to her story.	聽她說故事。
+menu	I know your situation. Let's start quickly!	我知道你的處境。快點開始吧！
+say	[Catherine Jet Johnson]\nOh, dear. Let me know when you are ready.	[凱瑟琳．澤塔-瓊斯]\n哎呀。準備好了再告訴我。
+say	^0000ffYou put on a factory uniform. There still seems to be a few uniforms left in the box.^000000	^0000ff你換上了工廠制服。箱子裡似乎還剩幾套制服。^000000
+say	^ff0000You are in transformation.\nYou cannot use the uniform box when already transformed.^000000	^ff0000你正處於變身狀態。\n已經變身時無法使用制服箱。^000000
+say	[Coordinator]	[管理員]
+say	I can't find the other workers. We don't have time for dawdling. Children are waiting for presents.	我找不到其他工人。沒時間拖拖拉拉了，孩子們還在等禮物呢。
+say	[Coordinator]\nHurry up! Carry ^ff0000the gift box over there^000000 and move to the east.	[管理員]\n快點！把^ff0000那邊的禮物盒^000000搬起來往東邊走。
+say	Why are you hanging around! Carry ^ff0000the gift box over here^000000 and move to the east.	你在那裡晃什麼！把^ff0000這邊的禮物盒^000000搬起來往東邊走。
+say	What!? Humans!!!	什麼！？是人類！！！
+say	^0000ffYou are carrying the packaged present.^000000	^0000ff你正搬著包裝好的禮物。^000000
+say	^009900The box is in your hands. You cannot carry more than one box.^000000	^009900箱子在你手上了。一次只能搬一個箱子。^000000
+say	^ff0000You are not in uniform. The Coordinator won't let you pick it up.^000000	^ff0000你沒有穿制服，管理員不會讓你搬。^000000
+say	[Catherine Jet Johnson]\nLucky you got here safely.	[凱瑟琳．澤塔-瓊斯]\n幸好你平安到了這裡。
+menu	Listen to her tactics.	聽她說明作戰方式。
+menu	I know what to do. Proceed quickly!	我知道該怎麼做。快點進行吧！
+say	[Catherine Jet Johnson]\nHold on~ I am talking to your manager, so please wait.	[凱瑟琳．澤塔-瓊斯]\n等一下～我正在和你們的負責人說話，請稍等。
+say	^0000ff>You changed into uniform.^000000	^0000ff>你換上了制服。^000000
+say	^ff0000You transformed into a different form.\nYou can't seem to put on the uniform over your fangs.^000000	^ff0000你變成了其他型態。\n制服似乎穿不過你的獠牙。^000000
+say	[Worker]\nHuh? What happened?	[工人]\n嗯？怎麼了？
+menu	No, nothing special	不，沒什麼特別的
+menu	Do you know about the doll maker?	你知道人偶師傅的事嗎？
+say	[Worker]	[工人]
+say	I'm working now! I'm very busy!	我正在工作！我很忙！
+say	I'm very busy with working, so could you stop chatting?	我工作很忙，可以別再聊天了嗎？
+say	[Worker]\nWhat!? You are not one of us!!	[工人]\n什麼！？你不是我們的人！！
+say	[Captured Santa]\nEven if no one owns it, its not right to steal it from everyone.	[被抓的聖誕老人]\n就算不屬於任何人，從大家手中偷走也是不對的。
+say	[Antonio]\nHey, Santa. Stop being stuffy, you old man. Fair is fair after all, kekeke.	[安東尼奧]\n喂，聖誕老人。別那麼古板了，老頭子。公平就是公平嘛，嘻嘻嘻。
+say	[Celine Kimi]\nDid you come here as well? Why are all of the humans so anxious to destroy what we built?	[席琳基米]\n你也來了嗎？為什麼人類都這麼急著破壞我們建立的東西？
+say	[Catherine Jet Johnson]\nWa.. Watch out! Kimi isn't under the normal status.	[凱瑟琳．澤塔-瓊斯]\n小……小心！基米的狀態不正常。
+menu	You and I are the one! I will recover you!	你和我是一體的！我會讓你恢復！
+menu	Celine Kimi recovers herself and her phantom	席琳基米讓自己與她的幻影復原
+menu	I will restore you!!	我會讓你復原！！
+menu	Celine Kimi's phantom recovers herself and her master	席琳基米的幻影讓自己與主人復原
+say	[Celine Kimi]\nYou also... came here to kill me?	[席琳基米]\n你也是……來殺我的嗎？
+say	Will you exit?	要離開嗎？
+menu	Take a look around	四處看看
+menu	Go outside	到外面去
+say	Stop the machine.	停止機器。
+menu	Factory No.1 Complete	第1工廠完成
+menu	Factory No.2 Complete	第2工廠完成
+menu	Factory No.3 Complete	第3工廠完成
+menu	Boss Complete	首領完成
+say	^FF0000Please note that, any abnormal monster handling inside the instance such as taming is not considered normal and may hinder the instance progress.^000000	^FF0000請注意，在副本內以馴服等異常方式處理魔物，不會被視為正常進行，可能會妨礙副本的進度。^000000
+say	[ Reckless Explorer ]\nWill you come back to me after getting a little bit stronger? How about getting to level 100 first?	[ 魯莽的冒險家 ]\n等你再變強一點再來找我好嗎？先練到100級怎麼樣？
+say	[ Reckless Explorer ]\nAh, no, I didn't meant to go inside. I didn't meant to violate any laws.	[ 魯莽的冒險家 ]\n啊，不是，我沒打算進去。我可沒打算違反任何法律。
+say	[ Reckless Explorer ]\nHa?	[ 魯莽的冒險家 ]\n蛤？
+say	[ Reckless Explorer ]\nHmm, are you one of the Royal Palace's suppression squad?	[ 魯莽的冒險家 ]\n嗯，你是王宮鎮壓部隊的人嗎？
+menu	I'm an ordinary adventurer.	我只是個普通的冒險家。
+say	[ Reckless Explorer ]\nPhew~ That's a relief.\nI've never soon you before, so I thought you are one of the suppression squad of the palace.	[ 魯莽的冒險家 ]\n呼～那就放心了。\n我從沒見過你，還以為你是王宮鎮壓部隊的人。
+menu	What if I am one of the suppression squad?	如果我是鎮壓部隊的人呢？
+menu	What's the matter?	怎麼了？
+say	[ Reckless Explorer ]\nI'm just an ordinary woman who's out for a walk. And this is the end of my walk, and I'm going to...	[ 魯莽的冒險家 ]\n我只是出來散步的普通女人。而且我的散步到這裡就結束了，我正要……
+say	[ Reckless Explorer ]\nHave you heard about the Paros Lighthouse collapse?	[ 魯莽的冒險家 ]\n你聽說發樂斯燈塔倒塌的事了嗎？
+say	[ Reckless Explorer ]\n^777700(She moved close to me)^000000\nThe Paros Lighthouse here collapsed for some unknown reason some time ago, and there's a lot of stuff underneath it.	[ 魯莽的冒險家 ]\n^777700（她湊近了我）^000000\n這裡的發樂斯燈塔前陣子不知為何倒塌了，底下還有很多東西。
+say	[ Reckless Explorer ]\nSome of the restoration workers and guards that were sent to the palace went missing. Rumors has it that monsters are crawling down there.	[ 魯莽的冒險家 ]\n王宮派去的修復工人和警衛有些人失蹤了。傳聞說那底下有魔物在爬來爬去。
+say	[ Reckless Explorer ]\nBecause its depth is seemingly endless, the people here became afraid of this place and started calling it Infinite Space.	[ 魯莽的冒險家 ]\n因為深得好像沒有盡頭，這裡的人開始害怕這個地方，把它叫做無限空間。
+say	[ Reckless Explorer ]\nI know some people who sneaked in and made a fortune. That's why I'm going to give it a try, are you interested?	[ 魯莽的冒險家 ]\n我認識一些偷偷溜進去、發了大財的人。所以我打算試試看，你有興趣嗎？
+say	[ Reckless Explorer ]\nThat's unfortunate. Come back whenever you change your mind. I'll welcome you anytime.	[ 魯莽的冒險家 ]\n真可惜。改變主意了隨時回來，我隨時歡迎你。
+say	[ Reckless Explorer ]\nAll right, Just one thing, I'm inexperienced and a novice adventurer. So I'll help you explore down there by guiding you from somewhere safe.	[ 魯莽的冒險家 ]\n好，只有一件事，我是個沒經驗的新手冒險家。所以我會在安全的地方替你帶路，協助你探索底下。
+say	[ Reckless Explorer ]\nI'm an adventure tour, and you can explore it yourself. Aren't we compatible with each other? Then, let's get started when you're ready.	[ 魯莽的冒險家 ]\n我負責導覽，你負責親自探索。我們很合得來不是嗎？那麼，準備好就出發吧。
+say	[ Reckless Explorer ]\nAre you going in there again this time?	[ 魯莽的冒險家 ]\n這次又要進去了嗎？
+say	[ Reckless Explorer ]\nOh, your whole body is shouting that it's tired. You can't go down there like this.	[ 魯莽的冒險家 ]\n哎呀，你全身都在喊累了。這樣子不能下去。
+say	[ Reckless Explorer ]\nIt's impossible alone. Would you like to organize a party at least one person or join another party and come back?	[ 魯莽的冒險家 ]\n一個人是不可能的。要不要至少和一個人組隊，或加入其他隊伍再回來？
+menu	Prepare to enter Infinite Space	準備進入無限空間
+say	[ Reckless Explorer ]\nOnce the passage opens, take a breath for a while and talk to me again.	[ 魯莽的冒險家 ]\n通道打開後，先喘口氣再來跟我說話。
+say	The passage is not yet activated.	通道尚未啟動。
+say	[ Reckless Explorer ]\nI have went in and out of this place many times and figured out a way to provoke the monsters in here. You can get more rewards if you're going to deal with heated ones.	[ 魯莽的冒險家 ]\n我在這裡進出過很多次，找到了激怒這裡魔物的方法。如果你願意對付被激怒的魔物，可以拿到更多獎勵。
+say	[ Reckless Explorer ]\nWhat do you think? Would you like to try something challenging?	[ 魯莽的冒險家 ]\n你覺得怎麼樣？要不要挑戰看看？
+menu	I want to proceed normally	我想正常進行
+menu	I want to proceed with something difficult	我想挑戰高難度
+say	[ Reckless Explorer ]\nGood. Shall we go now?	[ 魯莽的冒險家 ]\n很好。現在出發吧？
+say	[ Reckless Explorer ]\nI'll keep a separate record of this expedition. If you've been lucky, you might have gotten a decent reward from your expedition.	[ 魯莽的冒險家 ]\n這次探險我會另外記錄。運氣好的話，你也許能從探險中拿到不錯的獎勵。
+say	[ Reckless Explorer ]\nSo, shall we get out of here?	[ 魯莽的冒險家 ]\n那麼，我們離開這裡吧？
+say	^ff0000Characters below Level 160 cannot enter this dungeon.^000000	^ff0000等級未滿160的角色無法進入此副本。^000000
+say	^ff0000You first must meet Wandering Old Man to gain access to this dungeon.^000000	^ff0000你必須先見過徬徨老人，才能進入此副本。^000000
+say	^ff0000This Memorial Dungeon cannot be accessed for 23 hours after your last visit.^000000	^ff0000此副本在上次進入後23小時內無法再次進入。^000000
+say	^0000ffThis Memorial Dungeon cannot be accessed for 23 hours after your last visit.^000000	^0000ff此副本在上次進入後23小時內無法再次進入。^000000
+menu	Enter Isle of Bios.	進入拜歐斯島。
+say	^ff0000Created the Memorial dungeon.^000000\n^ff0000Please click and press Enter again.^000000	^ff0000副本已建立。^000000\n^ff0000請再點一次並按下Enter。^000000
+say	^ff0000Please note that This Memorial Dungeon cannot be accessed for 23 hours after your last visit.^000000	^ff0000請注意，此副本在上次進入後23小時內無法再次進入。^000000
+say	^ff0000Your party leader has not yet created a Crack of Time.^000000	^ff0000你的隊長尚未建立時間的裂縫。^000000
+say	[Wandering Old Man]\n...\nI'm afraid you're not up for this yet.\nYou have to be at least Level 160.	[徬徨老人]\n……\n你恐怕還沒有能力應付。\n至少要等級160才行。
+say	[Wandering Old Man]\n...Where am I?	[徬徨老人]\n……我在哪裡？
+say	[Wandering Old Man]\nI don't know when it began...\nThe same nightmare has been plaguing me for a long time.	[徬徨老人]\n不知道從什麼時候開始……\n同一個惡夢已經糾纏我很久了。
+say	[Wandering Old Man]\nIn my nightmare, Demon King Morocc awakens from his century-long slumber and fills the world with darkness and horror.	[徬徨老人]\n在惡夢裡，魔王夢羅克從長達百年的沉睡中甦醒，讓世界充滿黑暗與恐懼。
+say	[Wandering Old Man]\nI couldn't shake off the vivid images I saw in that nightmare. I've wandered off and around like a madman and finally arrived here.	[徬徨老人]\n我怎樣也甩不掉在惡夢裡看見的鮮明景象。我像個瘋子般四處流浪，最後來到了這裡。
+say	[Wandering Old Man]\nI saw this place in my dream. It's where Demon God Morocc awakens from his slumber. My dream was showing me a possible future.	[徬徨老人]\n我在夢裡看過這個地方。這裡就是魔王夢羅克從沉睡中甦醒的地方。我的夢讓我看見了可能的未來。
+say	[Wandering Old Man]\nIf my dream really is a premonition, the forces of Demon God Morocc's are within that yellow seed.	[徬徨老人]\n如果我的夢真的是預兆，那魔王夢羅克的力量就在那顆黃色的種子裡。
+say	[Wandering Old Man]\nI tried to enter the seed, but to no avail: I'm just too old and weak. But perhaps you can.	[徬徨老人]\n我試過進入種子，卻徒勞無功：我實在太老、太虛弱了。但也許你辦得到。
+say	[Wandering Old Man]\nPlease investigate that yellow seed.\nIt's too dangerous for you to go alone. You should take at least one comrade with you.	[徬徨老人]\n請去調查那顆黃色的種子。\n一個人去太危險了，至少帶一名同伴一起去。
+say	[Vrid]\nI came by\nthis Hero Token by accident.\nI want to give it to you. You deserve it.	[布里德]\n我偶然得到了\n這個勇士之證。\n我想把它送給你，這是你應得的。
+say	[Vrid]\nLet's get out of this creepy place!	[布里德]\n我們快離開這個陰森的地方吧！
+say	[Mark]	[馬克]
+say	It's dangerous here.\nIt would be better to come back next time when we are stronger.	這裡很危險。\n等我們變強了，下次再來比較好。
+say	Unlike the other doors we saw this door has traces of it being blocked from this side.	和我們看過的其他門不同，這扇門上有從這一側被堵住的痕跡。
+say	[Mark]\nIs there something inside?	[馬克]\n裡面有什麼東西嗎？
+say	...It doesn't feel right here.\nIt may be dangerous alone so it might be better to form a party.	……這裡感覺不太對勁。\n一個人可能很危險，最好組隊。
+say	Party: {*}\nLeader: {*}\n^0000ffLast room ^000000- Creation failed	隊伍：{*}\n隊長：{*}\n^0000ff最後的房間^000000 - 建立失敗
+say	[Mark]\nI'm opening the door.\nGo in when the door is completely open.	[馬克]\n我要開門了。\n等門完全打開再進去。
+say	[Mark]\n...feel very suspicious!\nIt's a little dangerous to be alone. It is recommended to team up!	[馬克]\n……感覺非常可疑！\n一個人有點危險，建議組隊！
+say	[Mark]\nThe door does not seem to be fully open.	[馬克]\n門好像還沒完全打開。
+say	[Mark]\nHey... what is going on?	[馬克]\n喂……發生什麼事了？
+say	...You look tired.\nSince you went there you should take a day to rest.	……你看起來很累。\n既然去過那裡了，就休息一天吧。
+say	I can't believe you want to enter a place like this again...	真不敢相信你還想再進這種地方……
+say	[Tamarin]\nVerity, are you alright?\nYou do not look good...	[塔莫琳]\n貝莉蒂，你還好嗎？\n你的臉色不太好……
+say	[Du]\nI have a bad feeling about this...	[杜爾]\n我有不好的預感……
+say	[Verity]\nUmph...I suddenly have a feeling that's not good.	[貝莉蒂]\n嗯……我突然有種不好的感覺。
+say	I wish to talk with the leader.	我想和隊長談談。
+say	[Verity]\nSomething is splitting my head....Ugh....	[貝莉蒂]\n頭好像要裂開了……呃……
+say	[Verity]\n....Ugh....	[貝莉蒂]\n……呃……
+say	[Du]\nSister! Are you alright?!	[杜爾]\n姊姊！你還好嗎？！
+say	[Verity]\n....Have to go back....	[貝莉蒂]\n……得回去……
+say	[Tamarin]\nVerity, are you alright?\nCan you walk?	[塔莫琳]\n貝莉蒂，你還好嗎？\n走得動嗎？
+say	[Verity]\nUgh...	[貝莉蒂]\n呃……
+say	[Du]\n{*}! I think it is better that you go back.	[杜爾]\n{*}！我覺得你還是回去比較好。
+say	[Verity]\nN...no. I will catch up soon so go on ahead.	[貝莉蒂]\n不……不用。我很快就會跟上，你們先走吧。
+say	[Tamarin]\nThen I will stay with Verity until she recovers so you can go on ahead.	[塔莫琳]\n那我陪貝莉蒂到她恢復為止，你先走吧。
+say	[Tamarin]\nHuff huff... Verity suddenly huff huff couldn't even stand straight before huff huff...	[塔莫琳]\n呼、呼……貝莉蒂剛才突然 呼、呼 連站都站不穩 呼、呼……
+say	[Tamarin]\nI don't think this is a problem we can solve by talking amongst ourselves.\nLet's ask the leader's opinion first.	[塔莫琳]\n我想這不是我們自己商量就能解決的問題。\n先問問隊長的意見吧。
+say	[Tamarin]\nRan off so fast huff...huff... to even catch up. Huff huff	[塔莫琳]\n跑得那麼快 呼……呼……根本追不上。呼、呼
+say	[Tamarin]\nUh... Could Verity have gone that far?	[塔莫琳]\n呃……貝莉蒂會跑到那麼遠嗎？
+say	[Tamarin]\nWe need to find Verity quickly	[塔莫琳]\n我們得快點找到貝莉蒂
+say	[Tamarin]\nThere is only the route going up so go ahead.	[塔莫琳]\n只有往上的路，你先走吧。
+say	[Verity]\nAh...Where am I..\nWhat happened?	[貝莉蒂]\n啊……我在哪裡……\n發生什麼事了？
+say	[Verity]\nMy head...is splitting.\nA sound coming from this...door...	[貝莉蒂]\n我的頭……要裂開了。\n有聲音從這扇……門……傳來……
+say	[Verity]\nGo back...we have to go back...	[貝莉蒂]\n回去……我們得回去……
+say	[Verity]\nQuickly...we have to go back...	[貝莉蒂]\n快……我們得回去……
+say	[Verity]\nFinally.. We came back...\nFinally.....	[貝莉蒂]\n終於……我們回來了……\n終於……
+say	[Verity]\nWho am I?\nWho am I...	[貝莉蒂]\n我是誰？\n我是誰……
+say	- You cannot proceed with the quest because you have too many items. -	- 你身上的物品太多，無法進行任務。 -
+say	[Cotton]\nWell, you look to weak to work. I don't think you can do it right now.	[柯頓]\n嗯，你看起來太虛弱了，沒辦法工作。我想你現在還做不來。
+say	- This quest is for level 150 or higher -	- 此任務限等級150以上 -
+say	- I've met eyes with the automatic doll in front of the farming facility. -	- 我和栽培設施前的自動人偶對上了眼。 -
+say	- The doll looked at me up and down, and turn its head. -	- 人偶上下打量我一番，轉過頭去。 -
+say	[Automatic Doll]\nHeart rate, blood pressure, and body temperature is all normal.\nBreathing is normal. Eyes stability normal.\nChecking registration information...	[自動人偶]\n心跳、血壓、體溫皆正常。\n呼吸正常，眼球穩定度正常。\n確認登錄資訊中……
+say	- The doll looked at me up and down, and as if she look satisfied. -	- 人偶上下打量我一番，看起來似乎很滿意。 -
+say	[Automatic Doll]\nHello, {*}?\nDid you come to see farming facility?	[自動人偶]\n您好，{*}？\n您是來參觀栽培設施的嗎？
+say	[Automatic Doll]\nThis is the farming facility, where Kitty and the others live.\nJust talk to me, if you're interested.\nI will explain everything to you.	[自動人偶]\n這裡是栽培設施，喵星人和其他孩子都住在這裡。\n如果有興趣，跟我說一聲就好。\n我會為您說明一切。
+say	[Automatic Doll]\nKitty, hold still for a minute. Good boy~\nI am in charge of the farm facility here.\nI fix the plants, give it fertilizer and feed kitty here and his friends.	[自動人偶]\n喵星人，乖乖別動一下。好孩子～\n我負責管理這裡的栽培設施。\n我會照顧植物、施肥，還有餵這裡的喵星人和牠的朋友們。
+say	[Automatic Doll]\nThe ingredients for the dessert that comes out from the cafeteria is harvested here.\nEhem.	[自動人偶]\n餐廳端出來的甜點食材，就是在這裡採收的。\n咳咳。
+say	[Automatic Doll]\nThere have been a lot of guests lately, so we've been given more orders to harvest.\nMy colleague from an another job has just been assigned to this place, but she's a little clumsy.\nIt's easy to get a good harvest when everyone listens.	[自動人偶]\n最近客人很多，所以接到更多採收的訂單。\n有位從別的部門來的同事剛被分派到這裡，但她有點笨手笨腳。\n只要大家都聽話，要豐收就很容易。
+menu	You're talkative.	你真愛說話。
+say	[Luina]\nOh, I forgot that I should introduce myself first, if I wanted to talk to a guest for a long time.\nMy name is Luina.	[路易南]\n啊，我忘了如果想和客人聊久一點，應該先自我介紹。\n我叫路易南。
+say	[Luina]\nKitty here is a plant called a Pitaya. It's an improved ancient species that lived somewhere on this island.\nI don't know if it's weird, but I'm not a Pitaya, but I'm good at listening.	[路易南]\n這裡的喵星人是一種叫食人火龍果的植物，是改良過的古代品種，以前就生長在這座島的某處。\n不知道奇不奇怪，我不是食人火龍果，但我很會聆聽。
+say	- Luina stroked the Pitaya. -	- 路易南摸了摸食人火龍果。 -
+say	[Luina]\nMy master told me, I should name cute little things.\nKitty, Butterfly, Happy, and so on.\nPitaya is a small and cute creature, so I gave them a name.	[路易南]\n我的主人告訴我，可愛的小東西要幫牠們取名字。\n像是喵星人、蝴蝶、開心之類的。\n食人火龍果又小又可愛，所以我幫牠們取了名字。
+say	[Luina]\nKitty is the cutest, the pitaya over here is Kitty.	[路易南]\n喵星人最可愛了，這邊這隻食人火龍果就是喵星人。
+say	[Luina]\nSo...\nAre you here to cut off some tails?	[路易南]\n那麼……\n您是來割尾巴的嗎？
+menu	Tail?	尾巴？
+menu	I don't have a tail.	我沒有尾巴。
+say	[Luina]\nYou're here to cut off some tails, aren't you?\nOh, I've made a mistake.\nHold on for a while. I'll process the explanation.	[路易南]\n您是來割尾巴的，對吧？\n啊，我搞錯了。\n請稍等，我來處理說明。
+say	[Luina]\nIf you look at Kitty right now, He doesn't have roots, right?\nIt absorbs moisture from the air and photosyntheses it even without the roots.\nJust some fertilizer... and some foods.	[路易南]\n您現在看喵星人，牠沒有根，對吧？\n牠就算沒有根，也能吸收空氣中的水分進行光合作用。\n只要一點肥料……和一點食物就好。
+say	[Luina]\nWhen you plant the seeds, they grow out of the ground, but I've never seen a multiple sprout before.	[路易南]\n種子種下去後會從土裡長出來，但我從沒見過一次冒出好幾株芽的。
+say	[Luina]\nFor the tail, You just grab the Pitaya, stroke it like this, and let them go.	[路易南]\n至於尾巴，只要抓住食人火龍果，像這樣摸一摸，再放開牠們就好。
+say	- Luina held the Pitaya, demo to on how to pull the tail and put it down. -	- 路易南抱起食人火龍果，示範怎麼拉尾巴，然後把牠放下。 -
+say	[Luina]\nNo, no. I didn't pull it.\nThe harvested tail is not necessarily enough to eat.\nYou have to take the loss into account.	[路易南]\n不，不是的。我沒有拉。\n採收到的尾巴不一定夠吃。\n必須把損耗也算進去。
+say	[Luina]\nYou need to remove the seeds and the skin, but it's not difficult.\nAfter processing it, the harvested Pitaya tail goes up to the table.	[路易南]\n要去掉種子和外皮，不過並不難。\n處理完之後，採收的食人火龍果尾巴就會端上餐桌。
+say	[Luina]\nHarvesting is actually a bit difficult, so my colleague, 'Silk', will guide you.\nYou can enter even without a harvest. I'll just let you in here without a guide.	[路易南]\n採收其實有點難，所以會由我的同事「西爾克」為您引導。\n不採收也可以進去，那我就不派嚮導直接讓您進去。
+say	[Luina]\nIf you're free, talk to 'Cotton' here, she's the play manager, and she'll let you know what to do.\nI know it's a little hard for you, but... if you lend us a hand, we will properly compensate you.	[路易南]\n如果您有空，就跟這邊的「柯頓」說話，她是遊戲管理員，會告訴您該做什麼。\n我知道這對您來說有點辛苦……但如果您願意幫忙，我們會給予適當的報酬。
+say	[Luina]\nNow that you've heard the instructions, you can enter now.\nYou can just go in if you want to look around.	[路易南]\n既然聽完說明了，您現在就可以進去。\n只是想參觀的話，直接進去就行。
+say	[Luina]\nWe talked about Cotton's job first, but it's actually the harvest that's more urgent.\nIf you're confident in your combat skills, I'd like you to help with the harvest.\nI wish you can help me with the harvest...\nWe have to feed Boss Kitty also.	[路易南]\n雖然先說了柯頓的工作，但其實採收比較緊急。\n如果您對戰鬥能力有自信，希望您能幫忙採收。\n真希望您能幫我採收……\n我們還得餵喵星人老大呢。
+menu	Boss Kitty?	喵星人老大？
+say	[Luina]\nI just call him that, He is a little different from the other, it's hiding in a place that's hard to see.\nIf you want to see him around, you'll have to sprink the food and make it a little noisy around the farm.	[路易南]\n只是我這樣叫牠而已，牠和其他的有點不同，躲在很難看見的地方。\n如果想看到牠，就得撒些食物，讓農場周圍熱鬧一點。
+say	[Luina]\nI'm the one in charge of the harvest, so please talk to me anytime you want!	[路易南]\n我是負責採收的人，隨時都可以來找我說話！
+say	[Luina]\nLet's talk about the details when you want to help.	[路易南]\n等您想幫忙時，我們再談細節吧。
+say	[Luina]\nDid the younglings came to play with you?\nThat's strange... I heard you very well.\n... what? Even Silk?\nWhat happened?	[路易南]\n小傢伙們跑來跟您玩了嗎？\n好奇怪……我明明聽得很清楚。\n……什麼？連西爾克也是？\n發生什麼事了？
+menu	She is pretending to be a cat.	她在假裝成貓。
+say	[Kitty]\nCluck.	[喵星人]\n咕咕。
+say	-- The cat hid behind Luina before she reached it. --	-- 貓在她伸手碰到之前就躲到路易南身後了。 --
+say	[Luina]\nWhat...	[路易南]\n什麼……
+say	[Luina]\nMaybe... just maybe?\nIt's listening to me?	[路易南]\n難道……該不會？\n牠在聽我說話？
+say	[Luina]\nKitty.	[路易南]\n喵星人。
+say	[Luina]\n...\nIs this what the guests would say as 'embarassed'?	[路易南]\n……\n這就是客人們說的「難為情」嗎？
+say	- When Luina reached out her hand to the cat, it put it's heads up to her hand. -	- 路易南朝貓伸出手，牠把頭湊上了她的手。 -
+say	- Luina's face became complex with a satisfied expression while petting the cat. -	- 路易南一邊摸著貓，臉上露出既滿足又複雜的表情。 -
+say	[Luina]\nHmm...\nWon't the guest will be able to befriend meow someday?	[路易南]\n嗯……\n客人總有一天也能和喵喵當朋友吧？
+say	[Luina]\nWouldn't it be great if we continued playing with them like this?	[路易南]\n如果能像這樣一直和牠們玩下去，不是很好嗎？
+say	[Luina]\nYes! Please help Silk again tomorrow as well.\nThen, one day... You'll be able to befriend all of the Pitayas!\nHere... it's a token of promise.	[路易南]\n對！明天也請再幫西爾克的忙。\n這樣總有一天……您就能和所有的食人火龍果當朋友了！\n來……這是約定的信物。
+say	[Luina]\nProbably.	[路易南]\n大概吧。
+say	- The cat cried with a high pitch sound as if it's excited. -	- 貓興奮似地發出高亢的叫聲。 -
+say	[Luina]\nWe have completed the necessary harvest for today.\nWe will resume our harvest again by dawn. Come back by then.	[路易南]\n今天需要的採收已經完成了。\n我們會在黎明時再開始採收，到時候再來吧。
+say	[Luina]\n^0000FFOur struggle with the Pitaya seems like a long time ago.^000000\n^0000FFI now have the courage again to go back into the farming facility again.^000000	[路易南]\n^0000FF和食人火龍果奮戰的日子，彷彿已經是很久以前的事了。^000000\n^0000FF我現在又有勇氣再次走進栽培設施了。^000000
+say	^FF0000You must organize for atleast one person or join a party to enter.^000000	^FF0000必須至少和一人組隊或加入隊伍才能進入。^000000
+say	[Luina]\n!? What happened? You have a broken tail.\nI'll take care of that, please.\nThank you.... After the next harvest experience, be sure to deliver it to Silk and come out.	[路易南]\n！？發生什麼事了？您拿著斷掉的尾巴。\n那個就交給我處理吧。\n謝謝您……下次體驗採收後，記得交給西爾克再出來。
+say	[Luina]\nHello, {*}.\nAre you going to enter the farming facility today?	[路易南]\n您好，{*}。\n今天要進入栽培設施嗎？
+menu	Enter the dungeon.	進入副本。
+say	[Luina]\nPlease wait for a moment~\nI'll prepare the food for today.	[路易南]\n請稍等一下～\n我來準備今天的食物。
+say	^FF0000The memorial dungeon hasn't been created yet.^000000	^FF0000副本尚未建立。^000000
+say	[Silk]\nI'll talk to the leader of the guests!\nPlease bring the leader here!	[西爾克]\n我要和客人們的隊長說話！\n請把隊長帶過來！
+say	[Silk]\nWelcome to the breeding ground! I'm silk the one in charge of collecting!	[西爾克]\n歡迎來到培育場！我是負責收集的西爾克！
+say	[Silk]\nEeek... Save me!	[西爾克]\n咿呀……救命啊！
+say	[Silk]\nThank you for saving my life! According to Luina, the Pitaya are a gentle creature!	[西爾克]\n謝謝你救了我一命！路易南說食人火龍果是很溫馴的生物！
+say	[Silk]\nYou've seen it too! I'm scared!	[西爾克]\n你也看到了吧！好可怕！
+say	[Silk]\nFeed and hug for five minutes each? How do I pet them, when they keep showing their teeth?	[西爾克]\n餵食和擁抱各五分鐘？牠們一直露出牙齒，我要怎麼摸啊？
+say	[Silk]\nWhat else should be done in 5 minutes!	[西爾克]\n5分鐘內還得做什麼啦！
+say	[Silk]\n...	[西爾克]\n……
+say	[Silk]\nDear guest...	[西爾克]\n親愛的客人……
+say	[Silk]\nI understand why Luina asked for more worker because she couldn't harvest quickly herself.	[西爾克]\n我明白路易南為什麼要多找人手了，因為她自己沒辦法很快採收。
+say	[Silk]\nBut it would be faster to hold it and play with it just like you did, rather than petting it for 5 minutes.	[西爾克]\n不過與其摸牠們5分鐘，還不如像你那樣抓住牠們跟牠們玩比較快。
+say	[Silk]\n... though I can't hold onto it.	[西爾克]\n……雖然我抓不住就是了。
+say	[Silk]\nLet's move on to the next habitat, it's around here. Ready? Here we go!	[西爾克]\n我們去下一個棲息地吧，就在這附近。準備好了嗎？出發！
+say	[Silk]\nThis facility... As you can see, this is a convenient breeding ground for our scaled friends.	[西爾克]\n這座設施……如你所見，對我們有鱗片的朋友們來說，是個方便的培育場。
+say	[Silk]\nWhether it's plants or animals. The temperature and humidity are always constant.	[西爾克]\n不管是植物還是動物，這裡的溫度和濕度永遠保持恆定。
+say	[Silk]\nI heard it's not pleasant for people, how about breathing?	[西爾克]\n聽說對人類來說不太舒服，呼吸還好嗎？
+say	[Silk]\nNow I'm going to sprinkle some food here, too. Let's get this over with. I'll go hide...	[西爾克]\n現在我也要在這裡撒些食物。趕快把它做完吧。我去躲起來……
+say	[Silk]\nHey... Guys, it's time for bars and rice~	[西爾克]\n嘿……大家，吃飯囉～
+say	[Silk]\nHaa, haa... I was so scared...	[西爾克]\n哈、哈……嚇死我了……
+say	[{*}]\nAre you sure that you're not playing right now?	[{*}]\n你確定你現在不是在玩嗎？
+say	[Silk]\nI think it's right for them. I told you before, they'll only produce tails if they're in a good mood.	[西爾克]\n我想這對牠們來說是對的。我之前說過，牠們心情好才會長出尾巴。
+say	[Silk]\nBy the way, shall we move on to the next location...? We're not done yet, so...	[西爾克]\n對了，我們去下一個地點吧……？還沒結束呢，所以……
+say	[Silk]\nThe next one is a playground with rocks and sand. When I harvest, I'll have to shake off the sand first...	[西爾克]\n下一個是有石頭和沙子的遊樂場。採收時，我得先把沙子抖掉……
+say	[Silk]\nDon't mind my location...	[西爾克]\n別在意我在哪裡……
+say	[Silk]\nEven if it's right to come over to play, at least not with me.	[西爾克]\n就算跑過來玩是對的，至少別找我啊。
+say	[Silk]\nBut I think they should be playing with you! That's right!	[西爾克]\n不過我覺得牠們應該跟你玩！沒錯！
+say	[Silk]\nAnyway, help me with the next harvest! Hey, guys~ It's time to eat~~	[西爾克]\n總之，幫我進行下一次採收吧！嘿，大家～吃飯囉～～
+say	[Silk]\nWoo...	[西爾克]\n嗚……
+say	[Silk]\nYou and I... are covered in sand...	[西爾克]\n你和我……都沾滿了沙子……
+say	[Silk]\nOh, I'm waterproof and dustproof, my core is fine.	[西爾克]\n啊，我有防水防塵，核心沒問題。
+say	[Silk]\nAm I angry? to the guest? no...	[西爾克]\n我在生氣嗎？對客人？不……
+say	[Silk]\nThe automatic doll... can I be angry? ...Hmmm...	[西爾克]\n自動人偶……也能生氣嗎？……嗯……
+say	[Silk]\n...not now, but I feel like I can... hmmm.	[西爾克]\n……現在還不行，但我覺得好像可以……嗯。
+say	[Silk]\nNext is the playground with an oasis-like pool. Let us go...	[西爾克]\n下一個是有綠洲般水池的遊樂場。我們走吧……
+say	[Silk]\nAgain, don't worry about my location...	[西爾克]\n再說一次，別在意我在哪裡……
+say	[Silk]\nWhat do you think? I think you're doing good for a first timer.	[西爾克]\n你覺得怎麼樣？以第一次來說，我覺得你做得很好。
+say	[Silk]\nAs expected, you have a talent for this! I was right!	[西爾克]\n果然，你很有這方面的天分！我就說吧！
+say	[Silk]\nDo you think an automatic doll can flatter people? I only told the truth.	[西爾克]\n你覺得自動人偶會奉承人嗎？我只是說實話而已。
+say	[Silk]\nLet's look at your talent and spread the food! Guys~~ It's time to eat~~~	[西爾克]\n讓我們見識你的天分，撒食物吧！大家～～吃飯囉～～～
+say	[Silk]\nI think it's a little different from geting used to a guest and getting used to this kind of work.	[西爾克]\n我覺得習慣客人和習慣這種工作，好像有點不一樣。
+say	[Silk]\nLet's move on to the next location!	[西爾克]\n我們去下一個地點吧！
+say	[{*}]\nIs there another one?	[{*}]\n還有嗎？
+say	[Silk]\nIt may have been a small greenhouse from the outside, but it's an illusion. Look at the ceiling... It's really high, right?	[西爾克]\n從外面看也許只是個小溫室，但那是錯覺。你看天花板……真的很高，對吧？
+say	[Silk]\nThere is a reason why I always guide guests.	[西爾克]\n我一直替客人帶路是有原因的。
+say	[Silk]\nNext up is near the entrance, but according to Luina's information, it's a sleepy area. You think it's about to wake up?	[西爾克]\n下一個就在入口附近，不過根據路易南的資訊，那是愛睏的區域。你覺得牠們快醒了嗎？
+say	[Silk]\nDeep breaths... Deep Breaths...	[西爾克]\n深呼吸……深呼吸……
+say	[Silk]\nWhat? Does an automatic doll breathe deeply? Wouldn't you want to catch a breath if you can't control your mind?	[西爾克]\n什麼？自動人偶會深呼吸嗎？控制不了心情的時候，你不也會想喘口氣嗎？
+say	[Silk]\nNot with lungs, but... Come to think of it, how does Pitaya make a sounds?	[西爾克]\n雖然不是用肺……說起來，食人火龍果是怎麼發出聲音的？
+say	[Silk]\n...I don't want to be afraid.	[西爾克]\n……我不想害怕。
+say	[Silk]\nSo let's move on... The Pitayas here are sleepyheads, so the responses may be a little different. Now, guys...Come here...	[西爾克]\n那我們繼續吧……這裡的食人火龍果都是愛睏蟲，反應可能有點不一樣。好了，大家……過來……
+say	[Silk]\nPhew...	[西爾克]\n呼……
+say	[Silk]\nDo 'Cats' bite you?	[西爾克]\n「貓咪」會咬你嗎？
+say	[{*}]\nI think so.	[{*}]\n我想會吧。
+say	[Silk]\nIs there a condition that requires you to bite people to be cute?	[西爾克]\n要可愛，就得具備咬人的條件嗎？
+say	[Silk]\nAs expected... Joy comes with a price.	[西爾克]\n果然……快樂是有代價的。
+say	[Silk]\nTo enjoy it's cuteness, I'm ready to give my arms and legs...!	[西爾克]\n為了享受牠的可愛，我願意獻出我的手和腳……！
+say	[Silk]\nI saw the guests again. I respect you. Oh, of course, it was admirable from the beginning.	[西爾克]\n我又重新認識客人了。我很尊敬你。啊，當然，從一開始就很令人佩服。
+say	[Silk]\nDoes an automatic doll make jokes? Oh, you're pretty good at joking. I always mean it.	[西爾克]\n自動人偶會開玩笑嗎？喔，你很會開玩笑呢。我說的一向是真心話。
+say	[Silk]\nDo we still have something to harvest? I'm sorry about that, too. Let's move to the next section.	[西爾克]\n還有要採收的嗎？這點我也很抱歉。我們移動到下一區吧。
+say	[Silk]\nI'm worried...	[西爾克]\n我好擔心……
+say	[Silk]\nThere's no distinction between us, but how canthey tell us apart?	[西爾克]\n我們明明沒什麼區別，牠們是怎麼分辨我們的？
+say	[Silk]\nDo I smell...? Sniff, sniff.	[西爾克]\n是我身上有味道嗎……？嗅、嗅。
+say	[Silk]\nBy the way... Today's quota is finally over half.	[西爾克]\n對了……今天的配額終於超過一半了。
+say	[Silk]\nThis is all thanks to your help... Thank you so much.	[西爾克]\n這全都多虧了你的幫忙……真的很謝謝你。
+say	[Silk]\nSo let me call the Pitayas around here...	[西爾克]\n那我來把這附近的食人火龍果叫過來……
+say	[Silk]\nSigh...	[西爾克]\n唉……
+say	[Silk]\nAccording to Luina's instructions, what's left now is...	[西爾克]\n根據路易南的指示，現在剩下的是……
+say	[Silk]\nOnly Boss Meow...	[西爾克]\n只剩大王喵喵了……
+say	[{*}]\nBoss Meow?	[{*}]\n大王喵喵？
+say	[Silk]\nIf the condition of being cute is biting, then boss meow would be cutest and better at biting as much as the others...	[西爾克]\n如果可愛的條件是咬人，那大王喵喵應該是最可愛的，也跟其他的一樣很會咬……
+say	[Silk]\n...will bite well...?	[西爾克]\n……會很會咬嗎……？
+say	[Silk]\nTo enjoy it's cuteness, I'm ready to give it not only arms and legs but also my colleagues...!	[西爾克]\n為了享受牠的可愛，我不只願意獻出手腳，連同事都願意獻出去……！
+say	[Silk]\nHow about it... Dear guest?	[西爾克]\n怎麼樣……親愛的客人？
+say	[Silk]\nShall we go?	[西爾克]\n我們走吧？
+say	[Silk]\nYou can choose one of the locations on the map and go.	[西爾克]\n你可以從地圖上選一個地點前往。
+say	[Big Meow]\nPurr.	[大喵喵]\n呼嚕。
+say	-- Big meow is taking a nap. --	-- 大喵喵正在睡午覺。 --
+say	[Silk]\n.... come this way.	[西爾克]\n……往這邊來。
+say	[Silk]\nBoss Meow...!	[西爾克]\n大王喵喵……！
+say	[Silk]\nGuest... Huh...	[西爾克]\n客人……呃……
+say	[Silk]\nThis is... it's not fear, it's more like resentment...	[西爾克]\n這個……不是害怕，比較像是怨恨……
+say	[Silk]\nWe are all the same, but I can't do the same job as Luina...	[西爾克]\n我們明明都一樣，我卻沒辦法做和路易南一樣的工作……
+say	[{*}]\nCome out for now.	[{*}]\n先出來再說。
+say	[Silk]\nThe parts that make up each one are different, so what can we use this for...?	[西爾克]\n每一個的組成零件都不同，那這個能拿來做什麼呢……？
+say	[Silk]\nSo this is the only way to harvest in the future...?	[西爾克]\n所以以後只能用這種方法採收了……？
+say	[Silk]\nWell, I can't help it! Did the guests have fun?	[西爾克]\n算了，也沒辦法！客人們玩得開心嗎？
+say	[{*}]\nDid you have fun?	[{*}]\n你玩得開心嗎？
+say	[Silk]\nYes! It's over! Isn't work supposed to be fun when it's over?	[西爾克]\n開心！結束了！工作不就是結束的時候最開心嗎？
+say	[Silk]\nIf you give me the Pitaya tail you have collected, today's farm experience is over! Come on, let's go outside!	[西爾克]\n把你收集到的食人火龍果尾巴交給我，今天的農場體驗就結束了！來，我們到外面去吧！
+say	[Silk]\nLet's see... How many did you collect?	[西爾克]\n我看看……你收集了多少？
+say	[Silk]\nThe total is {*}.\nThank you for your hard work!	[西爾克]\n總共是{*}。\n辛苦你了！
+say	[Silk]\nSo... do you want to go out?	[西爾克]\n那麼……你要出去了嗎？
+menu	Go out.	出去。
+menu	Don't go out.	不出去。
+say	[Silk]\nAre you waiting for your colleagues?\nI'll wait for you, so please tell me when you want to go out~	[西爾克]\n你在等同伴嗎？\n我會等你，想出去的時候再告訴我～
+say	[Silk]\nLuina... I finished the extension report, please say something to the guest after this!\nI did a great job... *sob*	[西爾克]\n路易南……我完成延長報告了，之後請對客人說點什麼吧！\n我做得很好……嗚嗚
+say	See you next time!	下次見！
+say	You have too many kinds of objects. Try to continue after reducing those objects.	你身上的物品種類太多。請減少物品後再繼續。
+say	You have too many heavy objects. Try to continue after reducing your weight.	你身上的重物太多。請減輕重量後再繼續。
+say	[Albo]\nWho are you?\nWe don't need a weaking!!	[愛寶]\n你是誰？\n我們不需要弱雞！！
+menu	General Culvert Daily Service	一般地下水道每日任務
+menu	^990000Hard Culvert Daily Service^000000	^990000困難地下水道每日任務^000000
+menu	General Culvert Weekly Service	一般地下水道每週任務
+menu	^990000Hard Culvert Weekly Service^000000	^990000困難地下水道每週任務^000000
+say	[Albo]\nWe crossed the sea!\nWe are great heroes of Culvert! We do not forgive the seafood that aims at Culvert!	[愛寶]\n我們是渡海而來的！\n我們是地下水道的偉大英雄！絕不饒恕覬覦地下水道的海鮮！
+say	[Albo]\nWe used to be the henchmen of Mr. Missing! We almost became guards of such a historic site.	[愛寶]\n我們以前是小草先生的手下！差點就成了那處歷史遺跡的守衛。
+say	[Albo]\nHowever, when sea water flooded all precious the resources, my dream... all my dreams melted away...	[愛寶]\n可是，海水淹沒了所有珍貴的資源，我的夢想……我所有的夢想都融化了……
+say	[Albo]\nWe do not forgive the seafood that invaded our territory. I'll eat them with spicy paste!!!	[愛寶]\n絕不饒恕入侵我們地盤的海鮮。我要沾辣醬把牠們吃掉！！！
+say	^0000ffAlbo's voice shakes with anger. He smacked his lips when he mentioned spicy paste.^000000	^0000ff愛寶氣得聲音發抖。提到辣醬時，他還咂了咂嘴。^000000
+say	[Albo]\nThat task is really hard for you, so I can't tell you about it. Why don't you find another one?	[愛寶]\n那個任務對你來說真的太難了，所以我不能告訴你。要不要找別的任務？
+say	[Albo]\nI'm sorry. There is no new task yet! If I find any work, I'll tell you so!	[愛寶]\n抱歉，還沒有新的任務！找到工作的話我會告訴你！
+say	[Albo]\nUh!? Where is the task? Let me find that quickly. You must speak with Madeca!	[愛寶]\n呃！？任務在哪裡？我快點找找。你一定要去跟馬黛卡說話！
+say	[Albo]\nToday, the heroes of Culvert!\nWe raise our voices and set a date for the extermination of ^0000ff{*}^000000!	[愛寶]\n今天，地下水道的英雄們！\n我們齊聲吶喊，訂下討伐^0000ff{*}^000000的日子！
+say	[Albo]	[愛寶]
+say	Come on, heroes! Don't be afraid of them! Just go on, since it's a one-day mission!	來吧，英雄們！別怕牠們！這是一天的任務，衝就對了！
+say	I'll give you one week to finish this job! Terminate all of them in Culvert Dungeon, Normal Mode!	給你一週完成這份工作！把一般模式地下水道裡的牠們全部消滅！
+say	I'll give you one week to finish this job! Terminate all of them in Culvert Dungeon, Hard Mode!	給你一週完成這份工作！把困難模式地下水道裡的牠們全部消滅！
+say	You received a request for the Extermination of ^005500{*}^000000. If you need more details, please check the quest window.	你接下了討伐^005500{*}^000000的委託。需要更多細節的話，請查看任務視窗。
+say	[Madeca]\nKarrrrrrr!!\nLet's have some bad seafood that can be boiled or grilled!	[馬黛卡]\n喀啊啊啊啊啊！！\n來點可以水煮或燒烤的壞海鮮吧！
+say	[Madeca]\nWho are you? You are such a totterer. Even seaweed could kill you!	[馬黛卡]\n你是誰？你這麼弱不禁風，連海草都能殺了你！
+say	[Madeca]\nOh?\nYou're the one who took care of my big brother Albo's request. It was a hard job!	[馬黛卡]\n喔？\n你就是處理我大哥愛寶委託的人啊。那可是份苦差事！
+menu	General Culvert Daily Service Compensation	一般地下水道每日任務報酬
+menu	Hard Culvert Daily Service Compensation	困難地下水道每日任務報酬
+menu	General Culvert Weekly Service Compensation	一般地下水道每週任務報酬
+menu	Hard Culvert Weekly Service Compensation	困難地下水道每週任務報酬
+say	[Madeca]\nI'm here to help my big brother Albo!	[馬黛卡]\n我是來幫我大哥愛寶的！
+say	[Madeca]\nWe provide precious materials to humans who make sludge out of the bad seafood in the Culverts!	[馬黛卡]\n我們會提供珍貴的材料，給把地下水道裡的壞海鮮打成爛泥的人類！
+say	[Madeca]\nWe provide A~B Grade Coins as compensation for daily service, and the precious Sea God's Wrath as compensation for weekly service.	[馬黛卡]\n每日任務的報酬是A～B級代幣，每週任務的報酬則是珍貴的海神之憤怒。
+say	[Madeca]\nIf you take care of big brother Albo's request, I will see you very often. So, let's stay close!	[馬黛卡]\n如果你常處理愛寶大哥的委託，我們就會常常見面。所以，好好相處吧！
+say	[Madeca]\nI can't give you compensation for an expired request, so let me check if any of yours have expired.	[馬黛卡]\n過期的委託我不能給你報酬，讓我確認一下你的委託有沒有過期。
+say	[Madeca]\nSomething is wrong. Please check this again!	[馬黛卡]\n有點不對勁。請再確認一次！
+say	[Madeca]\nI don't see any completed mission!	[馬黛卡]\n我沒看到任何已完成的任務！
+say	[Madeca]\nUm, I'm sorry. You exceeded the time limit, so I can't give you any payment.	[馬黛卡]\n呃，抱歉。你超過時限了，所以我不能給你任何報酬。
+say	[Madeca]\nYou've punished ^0000ff{*}^000000!\nHere's your pay!	[馬黛卡]\n你已經懲罰了^0000ff{*}^000000！\n這是你的報酬！
+say	[Missing, the Cleaner]\nAre you talking to me?!	[清潔員 小草]\n你在跟我說話嗎？！
+say	[Missing, the Cleaner]\nI'm not sure what made you come here but you can't enter!\nTomas' orders...	[清潔員 小草]\n不知道你為什麼來這裡，但你不能進去！\n這是湯瑪斯的命令……
+say	^770099You must be Base level 90 to enter.^000000	^770099基本等級要90才能進入。^000000
+say	[Missing, the Cleaner]\n(trembling)	[清潔員 小草]\n（發抖）
+say	^660066This cat looks like it's in bad shape. It is slightly trembling.^000000	^660066這隻貓看起來狀況很糟，身體微微發抖著。^000000
+menu	Pet the cat	摸摸貓
+menu	Are you ok?	你還好嗎？
+say	^660066A trembling cat is looking up at you.^000000	^660066發抖的貓抬頭看著你。^000000
+say	[Missing, the Cleaner]\nAchoo!	[清潔員 小草]\n哈啾！
+say	[Missing, the Cleaner]\nWe have had many issues during the\ncleaning of the culverts. But a\ncat's gotta do it...	[清潔員 小草]\n清理地下水道的時候\n出了很多問題。不過\n貓總得做該做的事……
+menu	What culvert are you cleaning?	你在清理哪個地下水道？
+say	[Missing, the Cleaner]\nIt might look unfamiliar for an\noutsider, but actually this place\nis made to keep souvenirs and\nluxurious things.	[清潔員 小草]\n外人看了可能會覺得陌生，\n但其實這裡是用來存放\n紀念品和奢侈品的地方。
+say	[Missing, the Cleaner]\nAfter there was a big trembling on\nthis island, things started leaking\naround here. So that's why I became\na cleaner here, though I used\nto be a manager.	[清潔員 小草]\n這座島發生大地震之後，\n這附近的東西就開始外漏。\n所以我雖然以前是管理員，\n現在卻成了這裡的清潔員。
+say	^660066The cat looks like it's been crying...^000000	^660066這隻貓看起來好像哭過……^000000
+say	[Missing, the Cleaner]\nThere is a culvert along this way\nto the basement. There are many bad\nguys who hurt me. I am tired of\nfighting with them so many times a\nday!	[清潔員 小草]\n沿著這條路往地下室走，\n有一條地下水道。那裡有很多\n欺負我的壞傢伙。一天要跟牠們\n打好幾次，我已經累了！
+say	[Missing, the Cleaner]\nOhh! You touched my fur!\nMy fur is falling out... it's all\nthose guys' fault~	[清潔員 小草]\n喔喔！你碰到我的毛了！\n我的毛一直掉……全都是\n那些傢伙害的～
+say	^660066You just now notice that the cat's fur is missing in some places.^000000	^660066你這才注意到這隻貓身上有幾處掉了毛。^000000
+menu	Why don't you just quit!	乾脆辭職算了！
+say	[Missing, the Cleaner]\nI still have to make a living, don't I?	[清潔員 小草]\n我還是得過活啊，不是嗎？
+say	[Missing, the Cleaner]\nSometimes I can get a lucky box,\nor even better, I can get cans...	[清潔員 小草]\n有時候能拿到幸運箱，\n運氣更好的話，還能拿到罐頭……
+menu	Okay, cheers!	好吧，加油！
+menu	I will help if possible...	可以的話我會幫忙……
+say	[Missing, the Cleaner]\nThank you. I am going back to pour the water!	[清潔員 小草]\n謝謝你。我要回去倒水了！
+say	[Missing, the Cleaner]\n(turns down his voice)\nIf you really want to help, come closer!	[清潔員 小草]\n（壓低聲音）\n如果你真的想幫忙，就靠過來一點！
+menu	(get in closer)	（靠過去）
+say	[Missing, the Cleaner]\nNot everyone can be an assistant\nhere. But I can't help choosing\nanyone at the moment...	[清潔員 小草]\n不是每個人都能在這裡\n當助手。不過現在我也\n只能隨便找人了……
+say	[Missing, the Cleaner]\nIf you want to go down here, let me get this code.	[清潔員 小草]\n如果你想下去這裡，我先給你這個暗號。
+say	^660066The cat scribbles a memo for code to you.^000000	^660066貓在紙條上潦草地寫下暗號交給你。^000000
+menu	Open the memo.	打開紙條。
+say	^660000Aragam insulted me.^000000	^660000阿拉剛侮辱了我。^000000
+say	[Missing, the Cleaner]\nYou must be here with friends\nbecause you can't go in alone! And\nthe password code will be from the\nparty leader!	[清潔員 小草]\n你一個人進不去，\n一定要和朋友一起來！\n而且暗號要由隊長來說！
+say	[Missing, the Cleaner]\nWhat is also important is you must\nhave a Seagod Protection with you.	[清潔員 小草]\n還有一件重要的事，你身上\n一定要帶著海神護身符。
+say	[Missing, the Cleaner]\nDon't forget! I will not open the\ndoor if you do not have Seagod Protection!	[清潔員 小草]\n別忘了！沒有海神護身符\n我是不會開門的！
+say	[Missing, the Cleaner]\nYou don't look like you have Seagod Protection. I can't open door at the moment!	[清潔員 小草]\n你看起來沒有海神護身符。我現在不能開門！
+say	^0000ffYou have to organize a party of\nmore than 1 member or be a member\nof the party and come back.^000000	^0000ff你必須組成成員超過1人的\n隊伍，或加入隊伍成為\n隊員之後再回來。^000000
+say	[Missing, the Cleaner]\nUmmm? What's up? Tell me the password if you're the leader!	[清潔員 小草]\n嗯？怎麼了？如果你是隊長，就說出暗號吧！
+menu	No... nothing.	不……沒什麼。
+menu	Aragam insulted me.	阿拉剛侮辱了我。
+menu	Enter the Culvert.	進入地下水道。
+say	[Missing, the Cleaner]\nWhat a rookie.	[清潔員 小草]\n真是個菜鳥。
+say	Party name: {*}\nParty leader: {*}\n^0000ff{*}^000000 - Reservation Failed!	隊伍名稱：{*}\n隊長：{*}\n^0000ff{*}^000000 - 預約失敗！
+say	^3333FF{*}^000000 - Reserving\nAfter making the reservation, you\nhave to select Enter the Culvert.	^3333FF{*}^000000 - 預約中\n預約完成後，\n請選擇進入地下水道。
+menu	Enter Culvert	進入地下水道
+say	You can enter the Culvert if the gate is open.	大門打開後就能進入地下水道。
+say	^0000ffThe gate to the Culvert is open again.^000000	^0000ff通往地下水道的大門又打開了。^000000
+say	The gate to the Culvert is still closed.\nYou must wait until you are able to enter or find a party leader who can create the instance.	通往地下水道的大門還關著。\n你必須等到可以進入，或找能建立副本的隊長。
+say	Only party members can participate.	只有隊員能參加。
+say	[Missing, the Cleaner]\nI am trying to have a conversation with your leader now. Please don't disturb and wait!	[清潔員 小草]\n我現在正在和你們的隊長說話。請別打擾，等一下！
+say	[Missing, the Cleaner]\nThis is the underground culvert where you will clean with your friends!	[清潔員 小草]\n這裡就是你要和朋友們一起打掃的地下水道！
+say	[Missing, the Cleaner]\nI'll open the door first. By the way, do you know how to fight?	[清潔員 小草]\n我先開門。對了，你會戰鬥嗎？
+menu	I'm pretty good at delivering bread.	我很會送麵包。
+menu	I know how to fight.	我會戰鬥。
+menu	^ffffffGive me the diamond.^000000	^ffffff把鑽石給我。^000000
+say	[Missing, the Cleaner]\nOk then, I'll let you clean the culverts here as usual! I will prepare at the right-hand corner, please follow me!	[清潔員 小草]\n好，那就跟平常一樣讓你打掃這裡的地下水道！我會在右邊的角落準備，請跟我來！
+menu	Wait! I changed my mind!	等等！我改變主意了！
+menu	As you wish~	如你所願～
+say	[Missing, the Cleaner]\nHuh? Not ready yet? Talk to me again when you're ready.	[清潔員 小草]\n咦？還沒準備好？準備好了再跟我說。
+say	[Missing, the Cleaner]\nHmmm... Missing thinks you're weak! Tell me the truth!!	[清潔員 小草]\n嗯……小草覺得你很弱！給我說實話！！
+say	[Missing, the Cleaner]\nHuh? You have some fighting skills? Well, then, there is one place I wasn't able to clean... why don't you go there?!	[清潔員 小草]\n咦？你有點戰鬥能力？那麼，有個地方我一直沒辦法打掃……你要不要去那裡看看？！
+say	[Missing, the Cleaner]\nI must tell you that it's been such a long~~ time since we've cleaned that place, so anyone under level 140 cannot even enter! Are you sure you still want to go?	[清潔員 小草]\n我得先告訴你，那裡已經很～～久沒打掃了，所以等級未滿140的人連進都進不去！你確定還要去嗎？
+menu	Sure, I'm prepared already~	當然，我早就準備好了～
+say	[Missing, the Cleaner]\nHmm? Talk to me again when you're ready.	[清潔員 小草]\n嗯？準備好了再跟我說。
+say	[Missing, the Cleaner]\nI told you not to play with me~!	[清潔員 小草]\n我說過別耍我了～！
+say	[Missing, the Cleaner]\nI will tell you how to clean shortly. Can you see the culverts around you?	[清潔員 小草]\n我馬上告訴你怎麼打掃。你看得到周圍的水道嗎？
+menu	What culverts??	什麼水道？？
+menu	Yes, I see them.	有，我看到了。
+say	[Missing, the Cleaner]\nHuh? Is this your first time seeing culverts? You'll see many buried machines in the ground. You may look around and come back!	[清潔員 小草]\n咦？你第一次看到水道嗎？你會看到很多埋在地上的機器。可以四處看看再回來！
+say	[Missing, the Cleaner]\nThat's right! Those culverts are very important! We must clean the culverts to prevent seaweed from blocking them. This is what we, cleaners, do!	[清潔員 小草]\n沒錯！那些水道非常重要！我們必須清理水道，免得被海草堵住。這就是我們清潔員的工作！
+say	[Missing, the Cleaner]\nWatch out! Some monsters will be after you while you're cleaning the culverts! But do not yield to them!	[清潔員 小草]\n小心！你在清理水道的時候，會有魔物來找你麻煩！但千萬別向牠們屈服！
+say	[Missing, the Cleaner]\nAnd... NEVER let 6 seaweeds stack! Up to 5 is acceptable! If there are 6, I'll drag you out of here!!	[清潔員 小草]\n還有……絕對不能讓海草堆到6株！最多5株還可以接受！要是有6株，我就把你們拖出去！！
+say	[Missing, the Cleaner]\nI don't care if you get help from your friends or not. I want you to clean up all culverts! Don't forget! I will watch you and give you instructions. Just do what I said!!	[清潔員 小草]\n我不管你們有沒有找朋友幫忙，我要你們把所有水道都清乾淨！別忘了！我會盯著你們並下指示，照我說的做就對了！！
+say	[Missing, the Cleaner]\nOnce your leader finishes preparing, it will begin, so get your hearts ready for it!!	[清潔員 小草]\n等你們的隊長準備好就會開始，做好心理準備吧！！
+say	[Missing, the Cleaner]\nSo, are you ready to clean now?	[清潔員 小草]\n那麼，準備好打掃了嗎？
+menu	Wait! Not yet!	等等！還沒！
+menu	Let's start!	開始吧！
+say	[Missing, the Cleaner]\nHuh? Not ready yet? Then talk to me when you're ready.	[清潔員 小草]\n咦？還沒準備好？那準備好了再跟我說。
+say	[Missing, the Cleaner]\nOK! Now it begins!	[清潔員 小草]\n好！現在開始！
+say	[Missing, the Cleaner]\nI have the cleaning job for 40 years and I've never seen such a terrible team!!	[清潔員 小草]\n我做清潔工作40年了，從沒看過這麼糟的團隊！！
+say	[Missing, the Cleaner]\nI see seaweed everywhere because you're wiggling! All the culverts will be blocked with seaweed!	[清潔員 小草]\n你們在那邊扭來扭去，害我到處都看到海草！所有水道都要被海草堵住了！
+say	[Missing, the Cleaner]\nOnce your leader finishes preparing, settlement will be decided so get your hearts ready for it!!	[清潔員 小草]\n等你們的隊長準備好就會決定結算，做好心理準備吧！！
+say	[Missing, the Cleaner]\nIf you got some guts to challenge again, I'll give you another chance! What's your choice going to be!?	[清潔員 小草]\n如果你們還有膽子再挑戰，我就再給你們一次機會！你們要怎麼選！？
+menu	Okay, let's start again!	好，再來一次吧！
+say	[Missing, the Cleaner]\nYou're still slow! Talk to me again whenever your're ready.	[清潔員 小草]\n你們還是太慢了！準備好了隨時再跟我說。
+say	[Missing, the Cleaner]\nOk! Let's start now!	[清潔員 小草]\n好！現在開始吧！
+say	[Missing, the Cleaner]\nI was very surprised!!	[清潔員 小草]\n嚇了我一大跳！！
+say	[Missing, the Cleaner]\nThat funny-looking fish seems to be one of Coelacanths living around here. This is my first time seeing one coming here alone!	[清潔員 小草]\n那條長相奇怪的魚好像是住在這附近的腔棘魚。我還是第一次看到有一條自己跑來這裡！
+say	[Missing, the Cleaner]\nI'll clean up the remains. Go pack and leave! Enterance is located on the other side, look for it!	[清潔員 小草]\n殘骸我來清理。你們收拾好就離開吧！入口在另一邊，自己找找看！
+say	[Missing, the Cleaner]\nYou've destroyed an immense monster!	[清潔員 小草]\n你們打倒了一隻巨大的魔物！
+say	[Missing, the Cleaner]\nThe one you destroyed was among the variety of Coelacanths. Others have tried to destroy them but failed.	[清潔員 小草]\n你們打倒的是腔棘魚的一種。其他人也試過要打倒牠們，但都失敗了。
+say	[Missing, the Cleaner]\nI'll clean up the remains. You go ahead to get trophies and leave!	[清潔員 小草]\n殘骸我來清理。你們去拿戰利品然後離開吧！
+say	[Missing, the Cleaner]\nOne more thing! DO NOT TALK to ANYONE about what you've seen here today!!	[清潔員 小草]\n還有一件事！今天在這裡看到的事，絕對不准跟任何人說！！
+say	[Missing, the Cleaner]\nIf Tomas closes this down, we will lose our jobs!	[清潔員 小草]\n要是湯瑪斯把這裡關掉，我們就要失業了！
+say	[Disguised Miriam]\nWe are now entering the <FONT SIZE = 14><B>^e5555eMaze of Oz^000000</FONT></B>.\n^e5555ePlease finish your preparations^000000 and come back to me.	[變裝的米麗安]\n我們現在要進入<FONT SIZE = 14><B>^e5555e歐茲迷宮^000000</FONT></B>。\n^e5555e請做好準備^000000再回來找我。
+say	[Disguised Miriam]\nThen let's head to ^e5555e{*}^000000	[變裝的米麗安]\n那麼，我們前往^e5555e{*}^000000吧
+say	[Disguised Miriam]\nI think it would be a good idea to form a ^ff0000party before enter^000000..	[變裝的米麗安]\n我想進去之前最好先^ff0000組成隊伍^000000……
+menu	Open the door.	打開門。
+say	[Disguised Miriam]\nIt's better to wait a bit before entering.	[變裝的米麗安]\n最好等一下再進去。
+say	[Disguised Miriam]\n^ff0000An unknown error occurred.^000000	[變裝的米麗安]\n^ff0000發生不明錯誤。^000000
+say	[Disguised Miriam]\nLet's wait a bit and try again.	[變裝的米麗安]\n我們等一下再試一次吧。
+say	[Disguised Miriam]\n^ff0000Only a member of the party can enter the Memorial Dungeon.^000000	[變裝的米麗安]\n^ff0000只有隊員才能進入副本。^000000
+say	[Merchant]\nIt seems like someone was nearby but disappeared quickly.\nWhere did they go?	[商人]\n好像有人剛才在附近，但很快就不見了。\n他們跑去哪裡了？
+say	I think we can use the rope to climb up.	我想可以用繩子爬上去。
+menu	Use the rope to climb up.	用繩子爬上去。
+menu	Do not use.	不使用。
+say	It can't be used yet. Let's talk to Maram first.	現在還不能用。先去跟馬藍談談吧。
+say	I think I can climb up using the rope.	我想我可以用繩子爬上去。
+say	[Senior Tracker]\nThis is our advance base\nto stop Morocc.\nI'm a tracker\ncharged with leading my army\nto Morocc's lair.	[資深追蹤隊員]\n這裡是我們為了阻止夢羅克\n而設立的前進基地。\n我是負責帶領部隊\n前往夢羅克巢穴的追蹤隊員。
+say	Your backpack is too full\nI can't talk to you!	你的背包太滿了，\n我沒辦法跟你說話！
+say	You need to reach level 160 first\nto enter the Red Flower!	你要先達到160級，\n才能進入紅花！
+say	[Senior Tracker]\nWe're nowhere near close\nto stopping Morocc's resurrection.\nI can't sleep at night,\nknowing Morocc is doing everything he can\nto recover his strength.\nCould you come back tomorrow?	[資深追蹤隊員]\n我們離阻止夢羅克復活還差得遠。\n一想到夢羅克正在想盡辦法\n恢復力量，我晚上就睡不著。\n你能明天再來嗎？
+say	[Senior Tracker]\nI knew you'd return.\nYou look well-rested.	[資深追蹤隊員]\n我就知道你會回來。\n你看起來休息得很好。
+say	[Senior Tracker]\nAccording to my intel,\nMorocc is hiding out in this place,\nrecovering his strength.	[資深追蹤隊員]\n根據我的情報，\n夢羅克正躲在這個地方\n恢復力量。
+say	[Senior Tracker]\nFighting Morocc\ntakes more than a few warriors, no matter how strong they are.\nI recommend you join forces with\nas many comrades as you can find.\nAre you ready to enter the Red Flower\nwhere Morocc is believed to be hiding?	[資深追蹤隊員]\n要對付夢羅克，不管戰士有多強，\n光靠幾個人是不夠的。\n我建議你盡量找更多同伴\n一起聯手。\n你準備好進入據說\n夢羅克藏身的紅花了嗎？
+say	[Senior Tracker]\nCome back\nif you change your mind.	[資深追蹤隊員]\n如果你改變主意\n就再回來吧。
+say	[Senior Tracker]\nThe entrance to the Red Flower\nis not open yet.\nPlease come back later\nand try again.	[資深追蹤隊員]\n紅花的入口\n還沒打開。\n請晚點再來\n試一次。
+say	[Senior Tracker]\nThe entrance to the Red Flower\nhas opened.\nIt will only stay open for a while.\nYou'd better use it\nwhile you can.	[資深追蹤隊員]\n紅花的入口\n已經打開了。\n它只會開一段時間，\n趁還能用的時候\n快點進去吧。
+say	[Senior Tracker]\nAfter a painstaking search,\nI've located\nthe place with the highest chance of\nhiding Morocc inside.	[資深追蹤隊員]\n經過一番辛苦搜索，\n我找到了夢羅克\n最有可能藏身的地方。
+say	[Senior Tracker]\nAccording to my intel,\nMorocc is hiding out in this place,\ntrying to recover\nhis full strength.	[資深追蹤隊員]\n根據我的情報，\n夢羅克正躲在這個地方，\n試圖恢復\n全部的力量。
+say	[Senior Tracker]\nEven though I've located this place myself,\nI have to admit\nthat I'm not equipped to\nexplore it by myself.\nI'm a tracker after all, not a fighter.	[資深追蹤隊員]\n雖然這個地方是我自己找到的，\n但我得承認，\n我沒有能力\n獨自去探索。\n畢竟我只是追蹤隊員，不是戰士。
+say	[Senior Tracker]\nYou look like\na warrior spoiling for\na good fight with Morocc,\nand I think\nyou have a chance at winning it.	[資深追蹤隊員]\n你看起來像是\n急著想和夢羅克\n好好打一場的戰士，\n而且我想\n你有機會贏。
+say	[Senior Tracker]\nHow'd you like to\nenter Morocc's lair,\ndefeat him,\nand become the hero\nwho saved the world from evil?	[資深追蹤隊員]\n你願不願意\n進入夢羅克的巢穴，\n打倒他，\n成為從邪惡手中\n拯救世界的英雄？
+say	[Senior Tracker]\nIf you're interested in my proposition,\nlet me talk to your party leader.\nWe'll discuss more details together.	[資深追蹤隊員]\n如果你對我的提議有興趣，\n讓我和你們的隊長談談。\n我們一起討論細節。
+say	[Senior Tracker]\nMorocc may not have recovered his full strength, but fighting him still\ntakes more than a few warriors, no matter how strong they are.\nI recommend you join forces with\nas many comrades as you can find.\nAre you ready to enter the Red Flower\nwhere Morocc is believed to be hiding?	[資深追蹤隊員]\n夢羅克也許還沒恢復全部的力量，但不管戰士有多強，\n光靠幾個人還是打不過他。\n我建議你盡量找更多同伴\n一起聯手。\n你準備好進入據說\n夢羅克藏身的紅花了嗎？
+say	[Senior Tracker]\nFinally you're back!\nWhat happened in there?	[資深追蹤隊員]\n你終於回來了！\n裡面發生了什麼事？
+say	- You relay\nyour experience in the Red Flower. -	- 你把在紅花裡的\n經歷告訴了他。 -
+say	[Senior Tracker]\nSo Morocc got away.\nThat's a shame.	[資深追蹤隊員]\n所以夢羅克逃走了。\n真可惜。
+say	[Senior Tracker]\nAt least\nyou wiped out\nhis army.\nThat's an accomplishment in itself.	[資深追蹤隊員]\n至少\n你們消滅了\n他的軍隊。\n這本身就是一項成就。
+say	[Senior Tracker]\nAt least we know\nwhere he is.\nCould you come back tomorrow\nand help me track\nhim down again?\nI'll be waiting here.	[資深追蹤隊員]\n至少我們知道\n他在哪裡了。\n你能明天再來，\n幫我再次追蹤\n他的下落嗎？\n我會在這裡等你。
+say	- The Red Flower is closed.\nYou cannot enter it yet. -	- 紅花已經關閉。\n你現在還不能進入。 -
+menu	Do not enter the Red Flower.	不進入紅花。
+menu	Enter the Red Flower.	進入紅花。
+say	- You can sense some sinister energy. -	- 你感覺到一股邪惡的氣息。 -
+say	The Memorial dungeon Morse's Cave does not exist.\nYour party leader has not yet created the Memorial dungeon.	副本「摩洛斯洞穴」不存在。\n你的隊長尚未建立副本。
+say	Do you want to exit through the portal?	要從傳送門離開嗎？
+say	- Teleporting... -	- 傳送中…… -
+menu	Death Cave Reset	死亡洞穴重置
+menu	Set Vars	設定變數
+say	[Death Cave]\nYes. Reset.	[死亡洞穴]\n是的，重置。
+say	[Death Cave]\nDone!	[死亡洞穴]\n完成！
+say	[Death Cave]\nThank You!	[死亡洞穴]\n謝謝！

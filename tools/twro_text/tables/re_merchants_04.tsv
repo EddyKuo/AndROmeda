@@ -1,0 +1,734 @@
+# source: rathena/npc/re/merchants/hd_refiner.txt
+# source: rathena/npc/re/merchants/malangdo_costume.txt
+# source: rathena/npc/re/merchants/moro_cav_exchange.txt
+# source: rathena/npc/re/merchants/mysterious_cookie_shop.txt
+# source: rathena/npc/re/merchants/new_insurance.txt
+# source: rathena/npc/re/merchants/nightmare_biolab.txt
+# source: rathena/npc/re/merchants/novice_vending_machine.txt
+# source: rathena/npc/re/merchants/pet_groomer.txt
+# source: rathena/npc/re/merchants/pet_trader.txt
+# source: rathena/npc/re/merchants/quests_exp_175.txt
+# source: rathena/npc/re/merchants/quivers.txt
+# source: rathena/npc/re/merchants/refine.txt
+# source: rathena/npc/re/merchants/renters.txt
+# source: rathena/npc/re/merchants/rgsr_in.txt
+# source: rathena/npc/re/merchants/shadow_refiner.txt
+# source: rathena/npc/re/merchants/te_merchant.txt
+say	[Blacksmith Mighty Hammer]\nUnlike others, I am a blacksmith who refines a very limited number of items.\nI refine only items that are ^CC0000+7 to +9^000000.	[鐵匠 大力錘]\n我跟別人不一樣，是只精煉極少數物品的鐵匠。\n我只精煉 ^CC0000+7 到 +9^000000 的物品。
+say	[Blacksmith Mighty Hammer]\nMy specialty is that even if my refining fails, the refine level decreases by 1 without losing the gear. Isn't it great?	[鐵匠 大力錘]\n我的特色是，就算精煉失敗，裝備也不會消失，只會讓精煉值降 1。很棒吧？
+say	[Blacksmith Mighty Hammer]\nSo lets kick this into overdrive, what d' ya say? What item do you want to refine?	[鐵匠 大力錘]\n那就火力全開吧，你說怎麼樣？想精煉哪件物品？
+say	[Blacksmith Mighty Hammer]	[鐵匠 大力錘]
+say	I'm a blacksmith, not a hairstylist.	我是鐵匠，不是美髮師。
+say	With my hammer, I will make you a star of the sky.	我會用我的鐵鎚，把你打成天上的星星。
+say	Making artificial hands is not my specialty.	做義手不是我的專長。
+say	Bring out the item so I can refine it!	把物品拿出來，我才能幫你精煉！
+say	Where is this foot odor coming from?	這股腳臭味是從哪裡來的？
+say	Where is the accessory?	飾品在哪裡？
+say	What do you want me to refine?	你要我精煉什麼？
+say	Huh? What do you want me to do?	嗯？你要我做什麼？
+say	[Blacksmith Mighty Hammer]\nThis item can't be refined.	[鐵匠 大力錘]\n這件物品不能精煉。
+say	[Blacksmith Mighty Hammer]\nI only handle items with refine levels from +7 to +9.	[鐵匠 大力錘]\n我只處理精煉值 +7 到 +9 的物品。
+say	[Blacksmith Mighty Hammer]\nIn order to refine the gear you selected you need ^ff9999{*}^000000 and 20,000 zeny as a fee.\nDo you have them ready?	[鐵匠 大力錘]\n要精煉你選的裝備，需要 ^ff9999{*}^000000 以及 20,000 Zeny 的手續費。\n都準備好了嗎？
+say	[Blacksmith Mighty Hammer]\nI will wait until you are ready.	[鐵匠 大力錘]\n我等你準備好。
+say	[Blacksmith Mighty Hammer]\nIt looks like this item will likely fail to be refined.\nWell, even if it fails, it only decreases by 1 refine level.\nWould you like to continue refining?	[鐵匠 大力錘]\n這件物品看起來很可能會精煉失敗。\n不過就算失敗，也只會降 1 級精煉值。\n要繼續精煉嗎？
+say	[Blacksmith Mighty Hammer]\nAh! Is it the ^0000ffBlacksmith Blessing^000000?\nWith the Blacksmith Blessing, the equipment won't vanish if the refine fails!	[鐵匠 大力錘]\n啊！這是 ^0000ff鐵匠的祝福^000000 嗎？\n有鐵匠的祝福，精煉失敗時裝備就不會消失！
+say	For +{*} equipment, refine with^316AC5 {*} unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. Do you want use it to refine?	+{*} 的裝備，使用^316AC5 {*} 個鐵匠的祝福^000000 精煉，可以防止裝備消失。要使用它來精煉嗎？
+say	For +{*} weapon, refine with^316AC5 {*} unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. Do you want use it to refine?	+{*} 的武器，使用^316AC5 {*} 個鐵匠的祝福^000000 精煉，可以防止裝備消失。要使用它來精煉嗎？
+menu	Use it to refine	使用它來精煉
+menu	Refine directly without it	不用，直接精煉
+menu	Don't refine yet	先不精煉
+say	[Blacksmith Mighty Hammer]\nOnly those who overcome fear of failure will obtain a masterpiece.	[鐵匠 大力錘]\n只有克服失敗恐懼的人，才能得到傑作。
+say	[Blacksmith Mighty Hammer]\nDidn't you just say you had everything ready?	[鐵匠 大力錘]\n你剛剛不是說都準備好了嗎？
+say	[Blacksmith Mighty Hammer]\nTac! Tac! Tac!	[鐵匠 大力錘]\n鏘！鏘！鏘！
+say	[Blacksmith Mighty Hammer]\nThe sound refreshes my mind every time I hear it.\nHere, have it. Refine succeeded flawlessly!	[鐵匠 大力錘]\n每次聽到這聲音，腦袋都清爽起來。\n拿去吧，精煉完美成功！
+say	[Blacksmith Mighty Hammer]\nWhat?!!	[鐵匠 大力錘]\n什麼？！！
+say	[Blacksmith Mighty Hammer]\nAiya! I am faceless now. HmHm.	[鐵匠 大力錘]\n哎呀！我真是沒臉見人了。嗯嗯。
+say	[Blacksmith Mighty Hammer]\nOops!!	[鐵匠 大力錘]\n糟糕！！
+say	[Blacksmith Mighty Hammer]\nI am sure a person like you would never blame me for a decrease in refine level by 1. Hmm.	[鐵匠 大力錘]\n像你這樣的人，一定不會因為精煉值只降 1 就怪我吧。嗯。
+say	[Basta]\nI'm the best Blacksmith in the whole world, Basta.\nBut I don't provide a normal refine service.\nI only refine equipment ^CC0000over +10^000000.	[巴斯塔]\n我是全世界最棒的鐵匠，巴斯塔。\n不過我不提供一般的精煉服務。\n我只精煉 ^CC0000+10 以上^000000 的裝備。
+say	[Basta]\nWhich equipment do you want to refine?	[巴斯塔]\n你想精煉哪件裝備？
+say	[Basta]	[巴斯塔]
+say	Is your head an equipment?	你的頭是裝備嗎？
+say	What do you want me to do?	你要我做什麼？
+say	Do you even know what a robe is?	你知道什麼是披肩嗎？
+say	If you want to refine your feet, don't come to me, try running a marathon.	想精煉你的腳的話，別來找我，去跑馬拉松吧。
+say	Well... I don't see any equipment worth refining.	嗯……我看不到值得精煉的裝備。
+say	I can't make you smart. Go see a school teacher for that.	我沒辦法讓你變聰明。這種事去找學校老師吧。
+say	[Basta]\nEven I cannot refine this item. There's no way.	[巴斯塔]\n連我也沒辦法精煉這件物品。不可能的。
+say	[Basta]\nHaven't I told you? I only refine equipment that are +10 and above.	[巴斯塔]\n我不是說過了嗎？我只精煉 +10 以上的裝備。
+say	[Basta]\nThis weapon is perfect, no need to refine it anymore~	[巴斯塔]\n這把武器已經很完美了，不需要再精煉了～
+say	[Basta]\nHmm... is this the one you want to refine?\nTo refine this equipment, I need 1 ^ff9999{*}^000000 and {*} zeny as a fee.\nDo you really want to refine this?	[巴斯塔]\n嗯……你要精煉的是這件嗎？\n要精煉這件裝備，需要 1 個 ^ff9999{*}^000000 和 {*} Zeny 手續費。\n真的要精煉嗎？
+say	[Basta]\nOkay. If that's what you want...	[巴斯塔]\n好吧。既然你這麼想的話……
+say	[Basta]\nThis {*} has already been refined pretty high.\nIf you try to refine it more, the refine level could decrease.	[巴斯塔]\n這件 {*} 已經精煉得相當高了。\n再精煉下去，精煉值可能會下降。
+say	[Basta]\nI am different from the blacksmiths in others places.\nIt is impossible that the refine level will drop by, say, 3 or 4... that sounds scary.\nHere it can only decrease by 1 level.	[巴斯塔]\n我跟其他地方的鐵匠不一樣。\n精煉值一口氣掉 3、4 級……聽起來就很可怕吧。\n在我這裡最多只會降 1 級。
+say	[Basta]\nCompared to other blacksmiths, the risk is smaller.\nI've given all precautions. Do you want to try it?	[巴斯塔]\n跟其他鐵匠比起來，風險比較小。\n該提醒的我都說了。要試試看嗎？
+say	[Basta]\nWoah~ Is it the ^316AC5Blacksmith Blessing^000000? It is difficult to get~ But, you have it!	[巴斯塔]\n哇～這是 ^316AC5鐵匠的祝福^000000 嗎？那很難拿到耶～沒想到你有！
+say	[Basta]\nFor +{*} {*} need ^316AC5{*} unit(s) Blacksmith Blessing^000000 can prevent the equipment from vanishing. Do you want to refine with Blacksmith Blessing?	[巴斯塔]\n+{*} 的 {*} 需要 ^316AC5{*} 個鐵匠的祝福^000000，可以防止裝備消失。要使用鐵匠的祝福來精煉嗎？
+menu	Refine with Blacksmith Blessing	使用鐵匠的祝福精煉
+menu	Refine without Blacksmith Blessing	不使用鐵匠的祝福精煉
+say	[Basta]\nWell~\nNot challenging at all could also be a kind of wisdom in life.	[巴斯塔]\n嗯～\n完全不去挑戰，也算是一種人生智慧吧。
+say	[Basta]\nHmm... You didn't bring all the materials needed.\nCome back when you have them all.	[巴斯塔]\n嗯……你沒把需要的材料帶齊。\n都帶齊了再來吧。
+say	Pow! Pow! Pow! Pow!	砰！砰！砰！砰！
+say	[Basta]\nGreat! Nicely done!!\nI really am the best blacksmith in the whole wide world!	[巴斯塔]\n太棒了！做得好！！\n我果然是全世界最棒的鐵匠！
+say	[Basta]\nAaaaaaaaaaak!!!	[巴斯塔]\n啊啊啊啊啊啊啊！！！
+say	[Basta]\nRefining has failed!\nThe best blacksmith in the world like me...\ndoesn't guarantee 100% success~	[巴斯塔]\n精煉失敗了！\n就算是像我這樣世界第一的鐵匠……\n也不能保證 100% 成功～
+say	[Basta]\nDamn it!\nRefining has failed and refine level has decreased!\nEven the best blacksmith in the world doesn't guarantee 100% success!	[巴斯塔]\n可惡！\n精煉失敗，精煉值下降了！\n就算是世界第一的鐵匠也不能保證 100% 成功！
+say	Too bad.	真可惜。
+say	[Basta]\nI'll do better next time! Don't worry!	[巴斯塔]\n下次我會做得更好！別擔心！
+say	- Please stop here!! -\n- You have carried too much items, -\n- Therefore unable receive any item again, -\n- Please reduce your weight, -\n- And come back again later! -	－請在這裡停下！！－\n－你身上帶了太多物品，－\n－因此無法再領取任何物品，－\n－請減輕負重，－\n－之後再回來！－
+say	[Designer Heidam]\nI am Designer Heidam, who has all kinds of cool costumes in the World.\nIf you have any Kitcoins with you, come look for Designer Heidam!	[設計師 海丹]\n我是設計師海丹，擁有世上各式各樣帥氣的服裝。\n如果你身上有喵陽桃，就來找設計師海丹吧！
+menu	Exchange costume for random enchant box	用服裝交換隨機附魔箱
+menu	Continue conversation	繼續對話
+say	[Designer Heidam]\nThough I look out of shape right now, I used to be a well known fashion model and designer!	[設計師 海丹]\n雖然我現在看起來身材走樣，以前可是有名的時裝模特兒兼設計師！
+say	[Designer Heidam]\nDon't pity me! I am well aware of my looks, but I like who I am inside.	[設計師 海丹]\n別同情我！我很清楚自己的外表，但我喜歡我的內在。
+say	[{*}]\nThis item is useless to me! Do you have anything else?	[{*}]\n這個物品對我沒用！你還有別的嗎？
+say	[Designer Heidam]\nOh, then I can exchange it for a box of costume enchantment items.	[設計師 海丹]\n喔，那我可以幫你換成一箱服裝附魔物品。
+say	- Rummaging -	－翻找中－
+say	[Designer Heidam]\nI see that you have a ^3131FF{*}^000000. Do you want to exchange this for a costume enchantment box?	[設計師 海丹]\n我看到你有 ^3131FF{*}^000000。要把它換成服裝附魔箱嗎？
+menu	Look for something else	找找別的
+menu	Stop Exchanging	停止交換
+say	[Designer Heidam]	[設計師 海丹]
+say	Oh~ Something suddenly disappeared...	喔～有東西突然消失了……
+say	Exchange Completed.	交換完成。
+say	Let me check you for another item to exchange...	我幫你看看還有沒有其他可以交換的物品……
+say	[Designer Heidam]\nMeow? Where are you going?	[設計師 海丹]\n喵？你要去哪裡？
+say	[Designer Heidam]\nGuess that is all.	[設計師 海丹]\n看來就這些了。
+menu	Look more	再找找
+say	[Designer Heidam]\nBye~	[設計師 海丹]\n掰掰～
+say	[Aver De Dosh]\nWelcome to Fashion Stone!!	[阿維爾 道旭]\n歡迎光臨時尚魔石！！
+say	[Aver De Dosh]\nWe take various costume items.	[阿維爾 道旭]\n我們處理各式各樣的服飾道具。
+say	[Aver De Dosh]\nIf you want cool styling for your costume, please come to me 'Aver De Dosh'!\nDon't forget to bring ^ff0000your own costume and costume stones^000000~	[阿維爾 道旭]\n想讓你的服飾造型更酷，就來找我「阿維爾 道旭」吧！\n別忘了帶上^ff0000你自己的服飾和服飾強化石^000000～
+menu	Apply enchant.	進行強化。
+say	[Aver De Dosh]\nPlease check our other upgrading services~	[阿維爾 道旭]\n也請看看我們其他的升級服務～
+say	[Aver De Dosh]\nKiaaaaach!!!\nI hate bulging bags!\nNo matter how cool your costume looks, that fat bag of yours is a fashion terror you know!	[阿維爾 道旭]\n嘰呀啊啊！！！\n我最討厭鼓鼓的包包了！\n服飾再怎麼酷，你那個肥包包可是時尚災難耶！
+say	[Aver De Dosh]\nIt seems you have too many items on you.\nCome back after clearing some inventory space.	[阿維爾 道旭]\n你身上的物品好像太多了。\n先清出一些物品欄空間再來吧。
+say	[Aver De Dosh]\nYou must wear the costume you want to enchant.\nThen, I will be able to help you out.	[阿維爾 道旭]\n你必須穿上想強化的服飾。\n這樣我才能幫你。
+say	[Aver De Dosh]\nWell...\nThis costume is currently not available for an upgrade.	[阿維爾 道旭]\n這個嘛……\n這件服飾目前無法升級。
+say	[Aver De Dosh]\nWow~ This ^0000FF{*}^000000!!! looks great on you!!\nWhat kind of stone do you want to use for the upgrade?	[阿維爾 道旭]\n哇～這件 ^0000FF{*}^000000！！！穿在你身上真好看！！\n你想用哪種石頭來升級？
+menu	Upper	上段
+menu	Lower	中段
+say	[Aver De Dosh]\nThe costume can't be enhanced at this location.	[阿維爾 道旭]\n這件服飾不能在這個部位強化。
+say	[Aver De Dosh]\nHmm? You are lacking components.\nYou must have both, the costume and an enchant stone for this upgrade.	[阿維爾 道旭]\n嗯？你的材料不夠喔。\n這次升級需要服飾和強化石兩樣都有。
+say	^FF0000   !!! Caution !!!^000000\n^ff0000This upgrade can fail.^000000\n^ff0000If the item already has an enchant, it will be reset and only the costume will be returned.^000000\n^FF0000Are you sure about upgrading this item?^000000	^FF0000   ！！！注意！！！^000000\n^ff0000這次升級可能會失敗。^000000\n^ff0000如果物品已經有強化，會被重置，只歸還服飾本身。^000000\n^FF0000確定要升級這件物品嗎？^000000
+say	[Aver De Dosh]\nWow... Elegance!!\nThis is perfect... Wow!	[阿維爾 道旭]\n哇……優雅！！\n太完美了……哇！
+say	[Aver De Dosh]\nHistory is known for failure...\nJust like the history of fashion...\nSorry...to disappoint you..~ LoL.	[阿維爾 道旭]\n歷史就是由失敗寫成的……\n就像時尚的歷史一樣……\n抱歉……讓你失望了……～哈哈。
+say	[Lace La Zard]\nWelcome to Fashion Stone!!\nMy name is Lace La Zard who will make your 'Power Shoulder' dream come true.	[雷斯查德]\n歡迎光臨時尚魔石！！\n我是雷斯查德，會幫你實現「墊肩」夢想的人。
+say	[Lace La Zard]\nBring your ^ff0000Costume Garment^000000 and ^ff0000Garment Stone^000000, I will complete the perfect upgrade for you.!\nI found this formula while working on my own humble body upgrading!	[雷斯查德]\n帶上你的^ff0000服飾披肩^000000和^ff0000披肩強化石^000000，我會幫你完成完美的升級！\n這個配方是我在升級自己這副不起眼的身體時發現的！
+say	[Lace La Zard]\nYes? Do you want to keep looking?	[雷斯查德]\n嗯？還要繼續看嗎？
+say	[Lace La Zard]\nWell... Your heavy shoulder doesn't seem capable for an upgrade...!\nDon't be so cruel to your shoulder!	[雷斯查德]\n這個嘛……你沉重的肩膀看起來沒辦法升級……！\n別對你的肩膀那麼殘忍啦！
+say	It seems you have too many items on you.\nCome back after clearing some inventory space.	你身上的物品好像太多了。\n先清出一些物品欄空間再來吧。
+say	[Lace La Zard]\nPut the garment on your shoulder.\nI need to have a look at it before I can tell if it's worth to be upgraded..	[雷斯查德]\n把披肩披到你肩上。\n我要先看看，才知道值不值得升級……
+say	[Lace La Zard]\nI need to have a look at it to check for upgrading posibility..	[雷斯查德]\n我要先看一下，確認能不能升級……
+say	[Lace La Zard]\nWow a ^0000FF{*}^000000!!! You got some taste right there, don't you?\nGreat!! I'm fully ready for this upgrade!!	[雷斯查德]\n哇，是 ^0000FF{*}^000000！！！你很有品味嘛？\n太棒了！！我已經準備好升級了！！
+menu	ASPD +1	{keep}
+menu	1% chance to absorb 1% physical damage into HP.	物理攻擊時，有 1% 機率將傷害的 1% 轉為 HP。
+menu	1% chance to absorb 1% physical damage into SP.	物理攻擊時，有 1% 機率將傷害的 1% 轉為 SP。
+menu	Decreases Fixed Casting Time of all skills by 0.5 seconds.	所有技能固定詠唱時間減少 0.5 秒。
+menu	Decreases Fixed Casting Time of all skills by 0.3 seconds.	所有技能固定詠唱時間減少 0.3 秒。
+menu	Enables the use of Level 3 Double Attack.	可使用 3 級二刀連擊。
+menu	Increases Critical Damage by 20%.	爆擊傷害增加 20%。
+menu	Decreases Variable Casting Time by 10%.	變動詠唱時間減少 10%。
+menu	Increases damage of Rampage Blaster by 15%.	爆氣散彈傷害增加 15%。
+menu	Increases damage of Arrow Storm by 10%.	箭雨風暴傷害增加 10%。
+menu	Increases damage of Psychic Wave by 10%.	超自然波傷害增加 10%。
+menu	Increases damage of Dragon Breath - Water by 10%.	龍之氣息-水傷害增加 10%。
+menu	Increases damage of Cart Cannon by 10%.	手推車加農砲傷害增加 10%。
+menu	Increases damage of Crimson Rock by 10%.	碧血隕石傷害增加 10%。
+menu	Increases damage of Triangle Shot by 15%.	三角射擊傷害增加 15%。
+menu	Increases damage of Axe Tornado by 15%.	戰斧颶風傷害增加 15%。
+menu	Increases damage of Severe Rainstorm by 15%.	大暴雨傷害增加 15%。
+menu	Increases damage of Adoramus by 15%.	謳歌傷害增加 15%。
+menu	Increases damage of Banishing Point by 15%.	放逐攻擊傷害增加 15%。
+menu	Increases damage of Rolling Cutter by 15%.	迴旋刀刃傷害增加 15%。
+menu	Increases damage of Knuckle Arrow by 15%.	修羅身彈傷害增加 15%。
+menu	Increases damage of Diamond Dust by 15%.	鑽石星塵傷害增加 15%。
+menu	Increases damage of Fatal Menace by 15%.	致命威脅傷害增加 15%。
+menu	Increases damage of Eswhoo by 20%.	艾斯核傷害增加 20%。
+menu	Increases damage of Falling Star, Solar Burst and Full Moon Kick by 20%.	流星殞落、太陽爆炸、滿月腳傷害增加 20%。
+menu	Increases damage of Swirling Petal by 25%.	風魔飛鏢之飛舞傷害增加 25%。
+menu	Increases damage of Flaming Petals by 20%.	火炎花傷害增加 20%。
+menu	Increases damage of Hammer of God and Round Trip by 20%.	天神憤怒與圓桌舞蹈傷害增加 20%。
+menu	Increases damage of Picky Peck and Catnip Meteor by 20%.	小雞啄擊與貓薄荷隕石傷害增加 20%。
+menu	Increases damage of Aimed Bolt by 15%.	瞄準標靶傷害增加 15%。
+menu	Increases damage of Arms Cannon by 15%.	加農砲傷害增加 15%。
+menu	Increases damage of Judex by 15%.	審判傷害增加 15%。
+menu	Increases damage of Comet by 15%.	毀滅慧星傷害增加 15%。
+menu	Increases damage of Ray of Genesis by 15%.	創世之光傷害增加 15%。
+menu	Increases Critical Damage by 15%. Enables Double Attack Level 3 if you have learned Katar Mastery Level 10	爆擊傷害增加 15%。若已學會 10 級拳刃修練，可使用 3 級二刀連擊。
+menu	Increases damage of Ignition Break by 15%.	致命爆裂傷害增加 15%。
+menu	Increases damage of Crazy Weed by 20%.	瘋狂野草傷害增加 20%。
+menu	Increases damage of Reverberation by 15%.	殘響傷害增加 15%。
+say	[Lace La Zard]\nYou must have both, the costume and an enchant stone for this upgrade.	[雷斯查德]\n這次升級需要服飾和強化石兩樣都有。
+say	^FF0000   !!! Caution !!!^000000\n^ff0000This upgrade can fail.^000000\n^ff0000If the item already has an enchant, it will be reset and only the {*} will be returned.^000000\n^ff0000Are you sure about upgrading this item?^000000	^FF0000   ！！！注意！！！^000000\n^ff0000這次升級可能會失敗。^000000\n^ff0000如果物品已經有強化，會被重置，只歸還 {*}。^000000\n^ff0000確定要升級這件物品嗎？^000000
+say	[Lace La Zard]\nBeautiful!!\nDid I really made this myself?!!!	[雷斯查德]\n好美！！\n這真的是我親手做的嗎？！！！
+say	[Lace La Zard]\nOh no!\nCrash!!!!! I cannot show this failure to the world!!!	[雷斯查德]\n糟了！\n碎了！！！！！這種失敗不能讓世人看到！！！
+say	[Hero Token Exchanger]\nIf you fought Morocc\nand collected\nHero Tokens,\nI can exchange them with a special ring for you.\nDo you want to take a look at my ring?	[勇士之證兌換員]\n如果你跟夢羅克戰鬥過，\n收集到了勇士之證，\n我可以幫你換成特別的戒指。\n要看看我的戒指嗎？
+say	[Hero Token Exchanger]\nYour pack has a lot of items,\nPlease come again after arrange it!	[勇士之證兌換員]\n你的背包裡東西太多了，\n整理好再來吧！
+menu	Ring description	戒指說明
+menu	Exchange with the ring.	換成戒指。
+say	[Hero Token Exchanger]\nThis Hero Ring\nmay not\nlook\nimpressive,	[勇士之證兌換員]\n這枚勇士戒指\n外表看起來\n也許不怎麼起眼，
+say	[Hero Token Exchanger]\nbut take it to\nExpert Enchanter Byrnes,\nand he can Enchant\nall 4 sockets in it\nand bring out\nits latent abilities.	[勇士之證兌換員]\n但只要拿去給\n強化專家 柏恩斯，\n他就能替戒指的\n4 個插槽全部附魔，\n引出它潛藏的能力。
+say	[Hero Token Exchanger]\nHero Ring\ncan aid you\nin subjugating\nMorocc.\nAny more questions?	[勇士之證兌換員]\n勇士戒指\n能幫助你\n討伐夢羅克。\n還有其他問題嗎？
+say	- Hero Ring -\n^006400A ring made for warriors^000000\n^006400on the quest to defeat Morocc..^000000\n^006400When Enchanted,^000000\n^006400it lends its owner^000000\n^006400the power to confront Morocc.^000000\n^006400Clas: Accessory/DEF: 0^000000\n^006400Weight: 20/Required Level: 160^000000\n^006400Slot: 0/Equip To: All Jobs^000000	－勇士戒指－\n^006400為了討伐夢羅克的戰士^000000\n^006400所打造的戒指。^000000\n^006400經過附魔後，^000000\n^006400能賦予持有者^000000\n^006400對抗夢羅克的力量。^000000\n^006400類型：飾品／防禦：0^000000\n^006400重量：20／要求等級：160^000000\n^006400插槽：0／可裝備職業：全職業^000000
+say	[Hero Token Exchanger]\nHero Ring requires\n30 Hero Tokens\nfor the exchange.\nDo you want to exchange?	[勇士之證兌換員]\n勇士戒指需要\n30 個勇士之證\n來交換。\n要交換嗎？
+menu	Previous menu.	上一個選單。
+menu	Exchange 30 Hero Tokens.	交換 30 個勇士之證。
+say	[Hero Token Exchanger]\nThink\nagain.	[勇士之證兌換員]\n再想想吧。
+say	[Hero Token Exchanger]\n^006400Hero Token^000000\nis given to\nthose who bravely fought Morocc.\nYou don't have\n30 ^006400Hero Tokens^000000,\nand therefore I can't assist you.	[勇士之證兌換員]\n^006400勇士之證^000000\n是頒給勇敢對抗夢羅克的人。\n你身上沒有\n30 個^006400勇士之證^000000，\n所以我沒辦法幫你。
+say	[Hero Token Exchanger]\nI'll exchange\n30 ^006400Hero Tokens^000000\nwith 1 ^006400Hero Ring^000000.\nAnything else?	[勇士之證兌換員]\n我會用\n30 個^006400勇士之證^000000\n換給你 1 個^006400勇士戒指^000000。\n還有其他事嗎？
+say	[Hero Token Exchanger]\nOne day\nyou'll find yourself\nin need of Hero Ring.	[勇士之證兌換員]\n總有一天，\n你會需要勇士戒指的。
+say	[Byrnes]\nHave you heard of Hero Ring? Only true heroes deserve to possess that magnificent ring, and I've been waiting for one.\nWhat can I do for you?	[強化專家 柏恩斯]\n你聽過勇士戒指嗎？只有真正的英雄才配擁有那枚了不起的戒指，我一直在等這樣的人出現。\n有什麼需要我幫忙的嗎？
+menu	Enchant Hero Ring.	替勇士戒指附魔。
+menu	Reset Enchantments on Hero Ring.	重置勇士戒指的附魔。
+say	[Byrnes]\nI can Enchant only equipped rings. Which one of the equipped rings do you want to Enchant?	[強化專家 柏恩斯]\n我只能替已裝備的戒指附魔。你要附魔裝備中的哪一枚戒指？
+say	[Byrnes]\nPlease equip the Hero Ring that you want to enchant.	[強化專家 柏恩斯]\n請裝備你想附魔的勇士戒指。
+say	[Byrnes]\nPlease equip your Hero Ring. I can't Enchant anything else.	[強化專家 柏恩斯]\n請裝備你的勇士戒指。其他東西我沒辦法附魔。
+say	[Byrnes]\nA fully enchanted Hero Ring cannot be enchanted any further.	[強化專家 柏恩斯]\n已經完全附魔的勇士戒指，無法再附魔了。
+menu	DEF	{keep}
+menu	MDEF	{keep}
+menu	Max HP	最大 HP
+menu	Max SP	最大 SP
+menu	Atk	{keep}
+menu	MAtk	{keep}
+say	[Byrnes]\nWhich ability do you want as an enchantment on slot {*}?	[強化專家 柏恩斯]\n第 {*} 個插槽要附魔哪種能力？
+say	[Byrnes]\nEnchantment completed!	[強化專家 柏恩斯]\n附魔完成！
+say	[Byrnes]\nTo reset Enchantments on your Hero Ring, I need 3 Hero Tokens.	[強化專家 柏恩斯]\n要重置勇士戒指的附魔，需要 3 個勇士之證。
+say	[Byrnes]\nYou don't have enough Hero Tokens. I can't reset your Hero Ring.	[強化專家 柏恩斯]\n你的勇士之證不夠。我沒辦法重置你的勇士戒指。
+say	[Byrnes]\nI can reset only equipped rings. Which one of the equipped rings do you want to reset?	[強化專家 柏恩斯]\n我只能重置已裝備的戒指。你要重置裝備中的哪一枚戒指？
+say	[Byrnes]\nYou first have to equip the item to reset its Enchantment status.	[強化專家 柏恩斯]\n要重置附魔狀態，你得先裝備那件物品。
+say	[Byrnes]\nPlease equip your Hero Ring. I can't reset anything else.	[強化專家 柏恩斯]\n請裝備你的勇士戒指。其他東西我沒辦法重置。
+say	[Byrnes]\nYour Hero Ring is currently in a state without enchantment.	[強化專家 柏恩斯]\n你的勇士戒指目前沒有任何附魔。
+say	[Byrnes]\nInitialization completed.	[強化專家 柏恩斯]\n初始化完成。
+say	[Mysterious Cookie Shop]\n{*} can be exchanged for anything you crave.	[強化石商人喵王]\n{*} 可以換成任何你想要的東西。
+menu	^4d4dffTop^000000 Stones	^4d4dff上段^000000強化石
+menu	^1C8008Middle^000000 Stones	^1C8008中段^000000強化石
+menu	^ff0000Lower^000000 Stones	^ff0000下段^000000強化石
+menu	^9905d8Garment^000000 Stones	^9905d8披肩^000000強化石
+menu	^8B4513Dual and effect^000000 Stones	^8B4513雙重與特效^000000強化石
+menu	^9905d8Costumes^000000 on the ��clo��the��sline��	^9905d8晾衣繩上的服飾^000000
+say	[Mysterious Cookie Shop]\nLet's see what stones you can turn into with your mileage!	[強化石商人喵王]\n來看看你的里程數能換到哪些強化石吧！
+say	[Mysterious Cookie Shop]\nUse the mileage you have to shake off the clothesline where all kinds of clothes are hanging!	[強化石商人喵王]\n用你的里程數，把掛滿各種衣服的晾衣繩抖一抖吧！
+menu	First clothesline	第一條晾衣繩
+menu	Second clothesline	第二條晾衣繩
+say	[Heart Merchant]\nHello! I see you are an adventurer who gives your heart to traveling, uses a boat to sail across the continent, and enjoys the thrill of danger!	[心臟商人]\n你好！看得出來，你是個把心交給旅行、搭船橫渡大陸、享受危險刺激的冒險家！
+say	[Heart Merchant]\nDo you have any {*} in your storage?	[心臟商人]\n你的倉庫裡有 {*} 嗎？
+say	[Heart Merchant]\nIf you bring me a {*}, I'll exchange it to {*}. What do you think? Do you have any idea what this item is?	[心臟商人]\n只要帶 {*} 來，我就幫你換成 {*}。你覺得怎麼樣？你知道這是什麼物品嗎？
+say	[Heart Merchant]\nHave you ever thought about replacing your {*} to something better? For example... {*}. What do you think?	[心臟商人]\n你有沒有想過把你的 {*} 換成更好的東西？比如說……{*}。你覺得呢？
+menu	Exchange it please!	請幫我交換！
+menu	I'm not interested	我沒興趣
+say	[Heart Merchant]\n{*} is an item that prevents you from losing experience on death once within the 30 minutes duration after use.	[心臟商人]\n{*} 是一種物品，使用後 30 分鐘內，可以讓你死亡時免掉一次經驗值。
+say	[Heart Merchant]\nBut a lot of people are sad about the time limit, right? So I looked into it and prepared the {*}.	[心臟商人]\n不過很多人都對時間限制很不滿，對吧？所以我研究了一下，準備了 {*}。
+say	[Heart Merchant]\n{*} is an item that will prevent the loss of experience on death once by just having it ^EE0000regardless of the duration^000000. Of course, after death, the {*} is consumed.	[心臟商人]\n{*} 這種物品，只要帶在身上，^EE0000不論時間多久^000000，死亡時都能免掉一次經驗值損失。當然，死亡後 {*} 就會被消耗掉。
+menu	Why are you exchanging it?	你為什麼要幫人交換？
+say	[Heart Merchant]\nAre you curious about that? I'm a merchant. Buying and selling things is my fate, whether it's related to one's life or death. Do you think I'm going to miss this opportunity to make money? I make money, and the living get a leeway from the pain of death. Isn't that a good deal?	[心臟商人]\n你好奇這個啊？我是商人。買賣東西就是我的宿命，就算跟人的生死有關也一樣。你覺得我會放過賺錢的機會嗎？我賺到錢，活著的人也能稍微擺脫死亡的痛苦。這不是很划算的交易嗎？
+say	[Heart Merchant]\nThe exchange rate is 5 {*} for 1 {*}. Do you have any questions?	[心臟商人]\n交換比例是 5 個 {*} 換 1 個 {*}。有什麼問題嗎？
+say	[Heart Merchant]\nHm~ What do you think? Isn't it a fair trade? Do you want to always worry about time? It's a must-have for adventurers who enjoy breathtaking adventures.	[心臟商人]\n嗯～你覺得呢？很公道吧？你想一直擔心時間嗎？對喜歡驚險冒險的冒險家來說，這可是必備的。
+say	[Heart Merchant]\nYeah, yeah. Good decision. It's better to exchange it for a better one, isn't it?	[心臟商人]\n對對對，好決定。換成更好的東西比較好，對吧？
+say	[Heart Merchant]\nI can exchange your ^0000cd5 {*} to 1 {*}.	[心臟商人]\n我可以把你的 ^0000cd5 個 {*} 換成 1 個 {*}。
+say	[Heart Merchant]\nHowever, ^EE0000[Not for sale] {*} is not eligible for exchange^000000, so it is useless to bring it here and ask for it to be exchanged.	[心臟商人]\n不過，^EE0000[不可販賣] {*} 不能交換^000000，所以就算拿來找我換也沒用。
+say	[Heart Merchant]\nShall we exchange it now?	[心臟商人]\n那我們現在就換吧？
+menu	I don't want to exchange it.	我不想交換。
+say	[Heart Merchant]\nHow many do you want to exchange? ^0000cdYou can exchange up to 10 {*} at a time^000000.	[心臟商人]\n你要換幾個？^0000cd一次最多可以換 10 個 {*}^000000。
+say	[Heart Merchant]\nHm? Are you not interested? This is a great product, and it's really good for someone like you. But if you don't want to protect your live, I won't force you either.	[心臟商人]\n嗯？你沒興趣嗎？這是很棒的商品，很適合像你這樣的人。不過你不想保護自己的性命的話，我也不勉強。
+say	[Heart Merchant]\nLike I said, ^0000cdyou can only exchange up to 10^000000 at a time. Check the quantity again.	[心臟商人]\n就像我說的，^0000cd一次最多只能換 10 個^000000。請再確認一下數量。
+say	[Heart Merchant]\nUm, excuse me but... you don't have enough {*}, no? It's 5 {*} for 1 {*}. Please check the quantity.	[心臟商人]\n呃，不好意思……你的 {*} 不夠吧？是 5 個 {*} 換 1 個 {*}。請確認數量。
+say	[Heart Merchant]\nNow, with this, I've exchanged your ^0000cd{*}^000000 for the ^EE0000{*}^000000!! That was a good deal, wasn't it? The next time you get your hands on a {*}, come see me again!	[心臟商人]\n好了，這樣我就把你的 ^0000cd{*}^000000 換成 ^EE0000{*}^000000 了！！很划算吧？下次再拿到 {*}，記得再來找我！
+say	[Heart Merchant]\nThis is a great deal! Adventurer, it's a must-have item for people like you who ventures in dangerous places!	[心臟商人]\n這交易超划算的！冒險家，對你這種常去危險地方的人來說，這是必備物品啊！
+say	[Heart Merchant]\nIf you become interested in it, be sure to come back for the exchange. Okay?	[心臟商人]\n如果之後有興趣，一定要回來找我換喔。好嗎？
+say	[Ohno Tohiro]	[奧諾多西爾]
+say	I was asked to collect some kind of research charts...	有人請我收集某種研究員紀錄表……
+say	- I hear somebody talking - - remote communication -	－聽到有人在說話－ －遠距離通訊－
+say	[Ohno Tohiro]\nYes... everything is proceeding smoothly.\nThe status of the report collection is okay.\nYes, sir.	[奧諾多西爾]\n是……一切都進行得很順利。\n報告收集的狀況也沒問題。\n是，長官。
+say	[Ohno Tohiro]\nI'll immediately report the information related to the laboratory as a top priority.\nYes, sir...  I'll do so.	[奧諾多西爾]\n研究所相關的情報，我會列為最優先，立刻回報。\n是，長官……我會照辦。
+say	[Ohno Tohiro]\nOh somebody has come! I'll call you again later.	[奧諾多西爾]\n喔，有人來了！我晚點再打給您。
+say	[Ohno Tohiro]\nMy shoulders are heavy.\nOur long-cherished wish..\nOne by one, slowly..	[奧諾多西爾]\n肩上的擔子好重。\n我們長久以來的心願……\n一個一個，慢慢來……
+say	[Ohno Tohiro]\nUh...? I didn't realize someone is here already...\nhmm... hmm...\nIs there something you want from me?	[奧諾多西爾]\n呃……？我沒注意到已經有人來了……\n嗯……嗯……\n你找我有什麼事嗎？
+menu	Ask him about the tomb of honor.	問他榮譽之墓的事。
+menu	Return to the tomb of honor.	回到榮譽之墓。
+menu	Say that Zeny is not enough.	說 Zeny 不夠。
+say	[Ohno Tohiro]\nThere are many adventurers looking for this crevice, except for you!\nIf you change your mind, come back to me again!	[奧諾多西爾]\n除了你以外，還有很多冒險家在找這道裂縫！\n改變心意的話，再回來找我吧！
+say	[Ohno Tohiro]\nYou also heard about the crevice that leads to that place, right?\nThere are many adventurers like you these days!	[奧諾多西爾]\n你也聽說了通往那個地方的裂縫吧？\n最近像你這樣的冒險家很多啊！
+say	[Ohno Tohiro]\nI entered this crevice for the first time and guess what? It led to a place where there are so many monsters swarming around.	[奧諾多西爾]\n我第一次進到這道裂縫裡，你猜怎麼著？它通往一個魔物成群亂竄的地方。
+say	[Ohno Tohiro]\nI gave a heads up to one adventurer I know. Then, he showed a high interest in it!\nHe kept muttering to himself about biomedical research, labs something like that.	[奧諾多西爾]\n我跟一個認識的冒險家透露了一下，結果他超有興趣的！\n他一直自言自語，說什麼生化研究、研究所之類的。
+say	[Ohno Tohiro]\nHe kept asking me to show him how to get there. I felt reluctant to let him know about this crevice because I didn't want others to know about it. But I traded this info for 100,000 Zeny.	[奧諾多西爾]\n他一直要我告訴他怎麼去。我不想讓別人知道這道裂縫，所以很不情願。不過最後我用 100,000 Zeny 把這個情報賣給他了。
+say	[Ohno Tohiro]\nNot much later, he came back with his body thoroughly injured. It was a miracle that he came back alive... It was horrible...\nHowever, he was holding several items. At first glance, they looked so powerful that even I felt scared.	[奧諾多西爾]\n沒過多久，他就渾身是傷地回來了。能活著回來簡直是奇蹟……太可怕了……\n不過他手上拿著幾件物品，一看就知道強得連我都怕。
+say	[Ohno Tohiro]\nAfter that, many adventurers entered this dangerous place through this crevice after hearing the rumor. I hardly found any adventurers coming out of this crevice again. Since then, this place has been called the tomb of honor.\nI earned some money thanks to them, though.	[奧諾多西爾]\n之後，許多冒險家聽到傳聞，都從這道裂縫進入那個危險的地方。我幾乎沒看過有冒險家再從裂縫出來。從那時起，這裡就被叫做榮譽之墓。\n不過託他們的福，我也賺了點錢。
+say	[Ohno Tohiro]\nYou want to know why I earned money?\nI found this place for the first time, so its ownership belongs to me as well! You got a problem with that?	[奧諾多西爾]\n你想知道我為什麼能賺錢？\n這地方是我最先發現的，所以所有權當然也是我的！有意見嗎？
+say	[Ohno Tohiro]\nHmm hmm... Anyway, give me 100,000 Zeny. Then, I'll open the door which leads to the crevice for adventurers like you...	[奧諾多西爾]\n咳咳……總之，給我 100,000 Zeny。這樣我就幫你這種冒險家打開通往裂縫的門……
+say	[Ohno Tohiro]\nYou don't have enough money!\nThere is nothing free in this world!	[奧諾多西爾]\n你的錢不夠！\n這世上沒有白吃的午餐！
+say	[Ohno Tohiro]\nLet me see... one... two... three\nAlright. Now that I received the Zeny, I'll open the crevice.\nI hope you can come back alive!...	[奧諾多西爾]\n我看看……一……二……三\n好。收到 Zeny 了，我來打開裂縫。\n希望你能活著回來！……
+say	[Ohno Tohiro]\nWhat? You don't have enough Zeny, but you want to enter?\nHmm... Then... by any chance, you have a research chart?	[奧諾多西爾]\n什麼？你 Zeny 不夠，還想進去？\n嗯……那……你該不會剛好有研究員紀錄表吧？
+say	[Ohno Tohiro]\nHush, speak quietly. People around here may hear us. Do you have it or not?	[奧諾多西爾]\n噓，小聲點。附近的人可能會聽到。你到底有沒有？
+say	[Ohno Tohiro]\nDon't ask me why I need it. Just bring me 10 research charts. Then, I'll send you to the tomb of honor for nothing. What you do think?	[奧諾多西爾]\n別問我為什麼需要。帶 10 張研究員紀錄表來給我，我就免費送你去榮譽之墓。你覺得怎樣？
+menu	Go back to the previous menu.	回到上一個選單。
+menu	Hand over 10 research charts.	交出 10 張研究員紀錄表。
+say	[Ohno Tohiro]\nYou got any other business with me?	[奧諾多西爾]\n你還有其他事找我嗎？
+say	[Ohno Tohiro]\nIt seems 10 research charts are missing now.\nMaybe you didn't pick them up from the warehouse.	[奧諾多西爾]\n好像少了 10 張研究員紀錄表。\n也許你還沒從倉庫拿出來。
+say	[Ohno Tohiro]\nIs there something else you want from me?	[奧諾多西爾]\n還有其他事要找我嗎？
+say	[Ohno Tohiro]\nOh... yes, this is it... This is what I need... hoo hoo...	[奧諾多西爾]\n喔……對，就是這個……這就是我要的……呼呼……
+say	[Ohno Tohiro]\nI'll send you to the crevice as promised.\nI want you alive. See you again!	[奧諾多西爾]\n照約定送你去裂縫。\n一定要活著回來。再見！
+say	[Lunar]\nWhat are you looking for? Are you looking for the place where all the dead men roam?	[露娜]\n你在找什麼？是在找亡者遊蕩的地方嗎？
+say	[Lunar]\nI can take you there if you want. You will need ^0000cd20 Sentimental Fragment and 150K Zeny^000000.	[露娜]\n你想去的話，我可以帶你去。需要 ^0000cd20 個邪念碎片和 15 萬 Zeny^000000。
+say	[Lunar]\nOr you can just see sentiment safely without the interruption of the dead. That will cost you ^0000cd30 Sentimental Fragment and 2M Zeny^000000.	[露娜]\n或者你也可以不受亡者打擾，安全地只看邪念。那要 ^0000cd30 個邪念碎片和 200 萬 Zeny^000000。
+say	[Lunar]\nWhere do you want to go?	[露娜]\n你想去哪裡？
+menu	Where all the dead men roam.	亡者遊蕩之處。
+menu	Only thoughts can be met.	只能遇見邪念之處。
+menu	What kind of place is it?	那是什麼樣的地方？
+say	[Lunar]\nYou have everything right?	[露娜]\n東西都帶齊了吧？
+say	[Lunar]\nLet me see.	[露娜]\n我看看。
+say	[Lunar]\nIt's not enough. You need ^0000cd20 Sentimental Fragment and 150K Zeny^000000. I can't take you there for free.	[露娜]\n不夠喔。需要 ^0000cd20 個邪念碎片和 15 萬 Zeny^000000。我不能免費帶你去。
+say	[Lunar]\nGood. You have everything. I'll take you there.	[露娜]\n很好，東西都齊了。我帶你過去。
+say	[Lunar]\nBut... I'm taking you there for money... you should be careful.	[露娜]\n不過……我是收錢帶你去的……你自己要小心。
+say	[Lunar]\nSo.. if you go inside, you'll see a ^0000cdStrange Machine that looks like a crystal^000000.	[露娜]\n那個……進去之後，你會看到一台^0000cd看起來像水晶的奇怪機器^000000。
+say	[Lunar]\nThis machine will recover your HP if you use it. It helped me survive. I have no idea why it's in that kind of place though...	[露娜]\n使用那台機器可以恢復 HP。我就是靠它才活下來的。只是我也不知道為什麼那種地方會有這東西……
+say	[Lunar]\nI turned off the machine so no one can use it, but I'll let you use it as my special treat.	[露娜]\n我把機器關掉了，免得別人用，不過我特別讓你用。
+say	[Lunar]\nPlease be careful and use the machine if you need to!!	[露娜]\n請小心，需要的時候就用那台機器吧！！
+say	[Lunar]\nYou've got all the items and money??	[露娜]\n物品和錢都帶齊了嗎？？
+say	[Lunar]\nIt's not enough. ^0000cd30 Sentimental Fragment and 2M Zeny^000000 are needed. I can't take you for free.	[露娜]\n不夠喔。需要 ^0000cd30 個邪念碎片和 200 萬 Zeny^000000。我不能免費帶你去。
+say	[Lunar]\nThe exit is outside of the wall.	[露娜]\n出口在牆外面。
+say	[Lunar]\n^EE0000Well, I also have a warning. Your location can't be saved in there, so if you log off or get disconnected, you'll be moved to your save point.	[露娜]\n^EE0000對了，還有一點要提醒你。在裡面無法儲存位置，如果登出或斷線，你會被送回儲存點。
+say	[Lunar]\nI dug in the ground to find something to eat and I found something even better.	[露娜]\n我在地上挖東西想找吃的，結果找到了更好的東西。
+say	[Lunar]\nThe living can't survive there. Only the dead roam around.	[露娜]\n活人在那裡活不下去。只有亡者在四處遊蕩。
+say	[Lunar]\nThere's a rumor.. that people who went there never came back...	[露娜]\n有傳聞說……去過那裡的人都沒回來過……
+say	[Lunar]\nI was so scared but.. it became clear that it's a popular place for adventurers to visit.	[露娜]\n我本來很害怕……不過後來發現，那裡是冒險家很愛去的地方。
+say	[Lunar]\nThe place I arrived at was ^0000cdnear Strange Sentiment^000000.	[露娜]\n我到的地方是在^0000cd怪異的邪念附近^000000。
+say	[Lunar]\nI ran away since so many dead men tried to kill me.	[露娜]\n好多亡者想殺我，所以我就逃走了。
+say	[Lunar]\nBut then I got lost and fell down to a weird place.	[露娜]\n結果我迷了路，掉進一個奇怪的地方。
+say	[Lunar]\nThe place was the same as where the dead men roam ^0000cdbut there are only sentiments^000000. I was so scared, so I got out right away.	[露娜]\n那裡跟亡者遊蕩的地方一模一樣，^0000cd但只有邪念^000000。我好害怕，馬上就逃出來了。
+say	[Lunar]\nI will take you there if you give me the money and items.	[露娜]\n只要給我錢和物品，我就帶你去。
+say	[Lunar]\nYou might go easier without his help.	[露娜]\n沒有他的幫忙，說不定你會比較輕鬆。
+say	[Lunar]\nPlease visit me any time. We have nothing to lose anyway.	[露娜]\n隨時歡迎來找我。反正我們也沒什麼好損失的。
+menu	Don't exit the dungeon.	不離開地城。
+menu	Exit the dungeon.	離開地城。
+say	- You still have business to deal with here -	－你在這裡還有事情要處理－
+say	[Veteran Adventurer]\nOh! You want to exchange mind or grudge pieces?	[資深冒險家]\n喔！你想交換邪念或怨念的碎片嗎？
+menu	1 Will of Warrior (200 Energy pieces)	1 個勇士的意志（200 個能量碎片）
+menu	1 Blood Thirst (200 energy pieces)	1 個血的飢渴（200 個能量碎片）
+menu	1 Ghost Chill (300 energy pieces)^000000	1 個亡者的寒氣（300 個能量碎片）^000000
+say	[Veteran Adventurer]\nYou look like you have free time, don't you? Well, my business is slow these days too...	[資深冒險家]\n你看起來很閒嘛？唉，我最近生意也很冷清……
+say	[Veteran Adventurer]\nOne day, the guild master entered in my guild all of a sudden...	[資深冒險家]\n有一天，公會會長突然走進我們公會……
+say	[Veteran Adventurer]\n'^1F294DI'll make all members in all guilds wear the Cloak of the Fallen Soldier!!^000000'.	[資深冒險家]\n「^1F294D我要讓所有公會的成員都穿上戰死者斗篷！！^000000」
+say	[Veteran Adventurer]\nAs you know, this equipment requires a large amount of material, so all guild members had no choice but to be stuck in the dungeon and forced to work.	[資深冒險家]\n你也知道，這件裝備需要大量材料，所以公會成員全都只能被困在地城裡做苦工。
+say	[Veteran Adventurer]\nYou never know what luck you eventually may have. I flung myself into this digging work with determination and found so many rare pieces.	[資深冒險家]\n運氣這種東西真是說不準。我下定決心埋頭挖掘，結果挖到了好多稀有的碎片。
+say	[Veteran Adventurer]\nMs. Sub-guild master sent me to exchange things with others as a pile kept forming.	[資深冒險家]\n碎片越堆越多，副會長小姐就派我來跟別人交換。
+say	[Veteran Adventurer]\nOf course, the amount of exchange was decided by the guild master emphasizing\n'^1F294DI'll never accept it if it's below this amount!!^000000'...	[資深冒險家]\n當然，交換的數量是會長決定的，他還特別強調：\n「^1F294D低於這個數量我絕對不接受！！^000000」……
+say	[Veteran Adventurer]\nMs. Sub-guild master tried to throw dirt into the guild master's eyes. We really had a hard time stopping her.	[資深冒險家]\n副會長小姐想往會長眼睛裡丟沙子。我們費了好大功夫才攔住她。
+say	[Veteran Adventurer]\nI guess we can take care of it quickly if he adjusts it to a low amount. (sigh)... That's what happened.	[資深冒險家]\n要是他把數量調低一點，應該很快就能處理完吧。（嘆氣）……事情就是這樣。
+say	[Veteran Adventurer]\n^3300661 {*}^000000 is exchanged with ^CC3333{*} Energy Pieces^000000.	[資深冒險家]\n^3300661 個 {*}^000000 可以用 ^CC3333{*} 個能量碎片^000000 交換。
+say	[Veteran Adventurer]\nWhat?... I thought you were going to exchange it.	[資深冒險家]\n什麼？……我還以為你要交換呢。
+say	[Veteran Adventurer]\nSorry. I don't have a choice because the guild master ordered it. You need {*} items, if he says no, I'm not at liberty to exchange it.	[資深冒險家]\n抱歉。這是會長的命令，我也沒辦法。你需要 {*} 個物品，他說不行的話，我也不能隨便跟你換。
+say	[Veteran Adventurer]\nWould you like to continue to exchange it?	[資深冒險家]\n要繼續交換嗎？
+menu	Continue with the exchange.	繼續交換。
+menu	Stop the exchange.	停止交換。
+say	[Veteran Adventurer]\nThank you... I guess I won't be punished by the guild master, thanks to you.	[資深冒險家]\n謝謝你……託你的福，我應該不會被會長處罰了。
+say	[Bully]\nHey, buddy. Do you have some remaining Energy pieces? I'll exchange them with something appropriate if you want.	[小流氓]\n嘿，兄弟。你還有剩下的能量碎片嗎？想要的話，我可以幫你換成合適的東西。
+menu	1 Energy Fragment (2000 Silent E Particles)	1 個能量碎片（2000 個寂靜能量粒子）
+menu	1 Energy Fragment (1000 Weak E Particles)	1 個能量碎片（1000 個微弱能量粒子）
+menu	1 Energy Fragment (500 Unstable E Particles)	1 個能量碎片（500 個不穩定能量粒子）
+menu	1 Energy Fragment (500 Sinister E Particles)	1 個能量碎片（500 個邪惡能量粒子）
+menu	1 Energy Fragment (50 Fallen E Particles)	1 個能量碎片（50 個墮落能量粒子）
+menu	1 Sentimental Fragment (50 Energy Fragments)	1 個邪念碎片（50 個能量碎片）
+menu	1 Cursed Fragment (666 Energy Fragments)	1 個詛咒的碎片（666 個能量碎片）
+say	[Bully]\n. . . . . . .	[小流氓]\n．．．．．．．
+say	[Bully]\nHmm... this is quite unexpected.\nNormally he ignores me and goes on to do his work.	[小流氓]\n嗯……真是出乎意料。\n平常他都不理我，直接去做自己的事。
+say	[Bully]\nI'm sorry, but I've got nothing to say. I'm just doing this because I can earn lots of money.	[小流氓]\n抱歉，我沒什麼好說的。我只是因為能賺很多錢才做這個。
+say	[Bully]\nAre you sure you want to exchange ^330066{*} {*}^000000 with ^CC33331 {*}^000000?	[小流氓]\n確定要用 ^330066{*} 個 {*}^000000 交換 ^CC33331 個 {*}^000000 嗎？
+say	[Bully]\nWell... if you don't like it, never mind.	[小流氓]\n嗯……不喜歡的話就算了。
+say	[Bully]\nNo... No... you shouldn't do this.\nYou told me you would exchange it with {*} (item)s.	[小流氓]\n不……不……你不能這樣。\n你跟我說過要換成 {*} 個物品的。
+say	[Bully]\nOh thank you. Is there something else you want to exchange?	[小流氓]\n喔，謝謝。還有其他想交換的嗎？
+say	[Bully]\nWhen you have some energy piece left, come to me again.	[小流氓]\n有剩下的能量碎片，再來找我吧。
+say	[Silent Mind]\n. . . . . .!\n...\n^FF0000*You can obtain the Death's Chest when you give 3 of the same types of souls to the mind.*^000000	[沉默的邪念]\n．．．．．．！\n……\n^FF0000*把 3 個同種類的靈魂交給邪念，就能得到亡魂之匭。*^000000
+say	[Silent Mind]\n!. . . . . .\n^FF0000*You need 3 of the same types of souls to trade with the Death's Chest.*^000000	[沉默的邪念]\n！．．．．．．\n^FF0000*需要 3 個同種類的靈魂，才能交換亡魂之匭。*^000000
+say	[Silent Mind]\n. . . . . .\n...\n^FF0000*You've obtained the Death's Chest. Would you like to continue the trade?*^000000	[沉默的邪念]\n．．．．．．\n……\n^FF0000*你得到了亡魂之匭。要繼續交換嗎？*^000000
+say	[Silent Mind]\n. . . . . .	[沉默的邪念]\n．．．．．．
+say	[Wandering Mind]\nKkk... I can... sense...the grudges...of countless...subjects...	[徘徊的邪念]\n咯咯……我……感覺到……無數……生靈的……怨念……
+say	[Wandering Mind]\nWhere is... here?... here?... Aaargh... Who... am... I?... I cannot... remember...	[徘徊的邪念]\n這裡是……哪裡？……哪裡？……啊啊啊……我……是……誰？……我……想不起來……
+say	[Wandering Mind]\nI need... grudge's... grudge's... strong... power... It will help... both me... and you... all... Kkk...	[徘徊的邪念]\n我需要……怨念的……怨念的……強大……力量……那會幫助……我……和你……所有人……咯咯……
+menu	Old Helmet enchant	古老頭盔附魔
+menu	Old Helmet reset	古老頭盔重置
+menu	Old Helmet enchant description	古老頭盔附魔說明
+say	[Wandering Mind]\nKrrr... hehe... hand over... grudge's... grudge's... strong power... I'll enchant... a special power... into the helmet...\n^FF0000*If you bring Cursed Fragment, you can enchant it into the Old Helmet.*^000000	[徘徊的邪念]\n咯咯……嘿嘿……交出……怨念的……怨念的……強大力量……我會把……特殊的力量……附魔到……頭盔裡……\n^FF0000*帶來詛咒的碎片，就能為古老頭盔附魔。*^000000
+say	[Wandering Mind]\nThis is... interesting... In that helmet... there is no fragrance... filled with a special power... Do you want... destruction...? kkk...\n^FF0000*Enchantment using Cursed Fragment is only possible in the Old Helmet.*^000000	[徘徊的邪念]\n真是……有趣……那頂頭盔裡……沒有……充滿特殊力量的……氣息……你想要……毀滅嗎……？咯咯……\n^FF0000*使用詛咒的碎片附魔，只限古老頭盔。*^000000
+say	[Wandering Mind]	[徘徊的邪念]
+say	How about... we begin... lightly?... Test... your luck... Kr..hehe...\n^FF0000*Attempts enchantment to 4th slot. One of 6 statuses is randomly enchanted.*^000000	我們先……輕鬆地……開始吧？……試試……你的運氣……咯……嘿嘿……\n^FF0000*嘗試為第 4 插槽附魔。從 6 種能力中隨機附魔 1 種。*^000000
+say	Kr... hehe... Do... you like... your... first... enchantment?...\n^FF0000*Attempts enchantment to 3rd slot. One of 6 statuses is randomly enchanted.*^000000	咯……嘿嘿……你……喜歡……你的……第一次……附魔嗎？……\n^FF0000*嘗試為第 3 插槽附魔。從 6 種能力中隨機附魔 1 種。*^000000
+say	Kr... hehe... Whether there will be... a door... to acquire... a much stronger power... will be... decided... now...\n^FF0000*Attempts enchantment to 2nd slot.\nOnce you succeed in Mettle, Magic Essence, Acute, Master Archer, Adamantine, Affection enchantments, it can be reinforced.*^000000	咯……嘿嘿……能不能……打開……獲得……更強大力量的……門……就看……現在了……\n^FF0000*嘗試為第 2 插槽附魔。\n鬥志、魔力精髓、敏銳、弓術大師、金剛、慈愛附魔成功後，就能再強化。*^000000
+say	Kr... he... he... You are... lucky... I wish... you all the success!... Only then... will you come and visit me... with more grudges... I suppose...	咯……嘿……嘿……你……運氣……真好……祝你……一切順利！……這樣……你才會……帶著更多怨念……再來……找我吧……
+say	3rd... level... reinforcement?... If you succeed... you will... gain... much stronger powers... but if you fail... you'll lose the powers... that you've gathered... so far...	第 3……階段……強化？……成功的話……你會……得到……更強的力量……但失敗的話……你至今……累積的力量……都會……失去……
+say	4th... level... reinforcement?... If you succeed... you will... gain... much stronger powers... but if you fail... you'll lose the powers... that you've gathered... so far...	第 4……階段……強化？……成功的話……你會……得到……更強的力量……但失敗的話……你至今……累積的力量……都會……失去……
+say	5th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...	第 5……階段……強化？……你……準備好……駕馭……如此巨大的……力量了嗎？……不過失敗的話……結果會……很值得……一看……
+say	6th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...	第 6……階段……強化？……你……準備好……駕馭……如此巨大的……力量了嗎？……不過失敗的話……結果會……很值得……一看……
+say	7th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...	第 7……階段……強化？……你……準備好……駕馭……如此巨大的……力量了嗎？……不過失敗的話……結果會……很值得……一看……
+say	8th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...	第 8……階段……強化？……你……準備好……駕馭……如此巨大的……力量了嗎？……不過失敗的話……結果會……很值得……一看……
+say	9th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...	第 9……階段……強化？……你……準備好……駕馭……如此巨大的……力量了嗎？……不過失敗的話……結果會……很值得……一看……
+say	10th... level... reinforcement?... Are you... ready... to control... such huge... powers?... but if you fail... the result will be... worth... seeing...	第 10……階段……強化？……你……準備好……駕馭……如此巨大的……力量了嗎？……不過失敗的話……結果會……很值得……一看……
+say	Krr hehe... It's impossible... to reinforce... this power... The only way left is... to reset...\n^FF0000*Mettle, Magic Spirit, Vigor, Bull's Eye, Adamantine, Benevolence\nYou can reinforce the enchantment level only when the equipment is enchanted.*^000000	咯咯嘿嘿……這股力量……已經……無法再強化了……剩下的辦法……只有重置……\n^FF0000*鬥志、魔力精神、活力、靶心、金剛、慈悲\n只有在裝備附有這些附魔時，才能強化附魔等級。*^000000
+say	[Wandering Mind]\nHowever...before that happens... I need to check... whether or not you have... sufficient Cursed Fragments... 	[徘徊的邪念]\n不過……在那之前……我得先確認……你有沒有……足夠的詛咒的碎片……
+say	[Wandering Mind]\nCursed... Fragments...{*} are... needed... I wonder... whether... you can afford... them?... kk... kk...\n^FF0000*In enchantment, {*} Cursed Fragment(s) is(are) required.*^000000	[徘徊的邪念]\n需要……{*} 個……詛咒的碎片……不知道……你付不付得起……？咯咯……咯咯……\n^FF0000*附魔需要 {*} 個詛咒的碎片。*^000000
+menu	Pay fee.	支付費用。
+menu	Do not pay fee.	不支付費用。
+say	[Wandering Mind]\nK...kk... It seems... you're not... ready to accept... such a huge power... yet...	[徘徊的邪念]\n咯……咯咯……看來……你還沒……準備好……接受如此巨大的力量……
+say	[Wandering Mind]\nK...kk... are you... kidding... me?... How come... you... crave for... the power... with such a trivial grudge?...\n^FF0000*In enchantment, Cursed Fragment(s) 10 item(s) is(are) required.\nCheck the amount of Cursed Fragments you possess.*^000000	[徘徊的邪念]\n咯……咯咯……你在……開我……玩笑嗎？……憑這點……微不足道的怨念……你怎麼……還敢渴望……力量？……\n^FF0000*附魔需要 10 個詛咒的碎片。\n請確認你持有的詛咒的碎片數量。*^000000
+say	[Wandering Mind]\nKrr.. hehe... It's... the power of the grudge... I think... this power... is strong... enough to...\n^FF0000*Equipment smelting level, card, equipment loss doesn't occur. However, the enchantment level may be downgraded, depending on the success or failure.*^000000	[徘徊的邪念]\n咯咯……嘿嘿……這是……怨念的力量……我想……這股力量……應該夠強……\n^FF0000*裝備的精煉值、卡片不會消失，裝備也不會損毀。不過依成功或失敗，附魔等級可能會下降。*^000000
+menu	Perform the enchantment.	進行附魔。
+menu	Do not perform the enchantment.	不進行附魔。
+say	[Wandering Mind]\nSomething bad happened.	[徘徊的邪念]\n出了點差錯。
+say	[Wandering Mind]\nK..aargh...!! The power of the grudge... was driven... into a frenzy... However... fortunately it didn't explode because the power... was.... weak.	[徘徊的邪念]\n咯……啊啊……！！怨念的力量……陷入了……狂亂……不過……幸好力量……還……很弱，所以沒有爆開。
+say	[Wandering Mind]\nK..aargh...!! The power of the grudge... was driven... to a frenzy... The power... which used to be... stable... also fell... one level down...\n^FF0000*Due to enchantment failure, it has been downgraded one level down.*^000000	[徘徊的邪念]\n咯……啊啊……！！怨念的力量……陷入了……狂亂……原本……穩定的……力量……也降了……一級……\n^FF0000*因附魔失敗，等級下降了一級。*^000000
+say	[Wandering Mind]\nIt... is a success. I can sense that the power of the grudge has become stronger.\n^FF0000*Congratulation. You've succeeded in enchantment.*^000000	[徘徊的邪念]\n成……功了。我感覺得到，怨念的力量變得更強了。\n^FF0000*恭喜，附魔成功。*^000000
+say	[Wandering Mind]\nThis is... interesting... In that helmet... there is no fragrance... filled with a special power... Do you want... destruction...? kkk...\n^FF0000*Enchantment using Cursed Fragments is only possible in the Old Helmet.*^000000	[徘徊的邪念]\n真是……有趣……那頂頭盔裡……沒有……充滿特殊力量的……氣息……你想要……毀滅嗎……？咯咯……\n^FF0000*使用詛咒的碎片附魔，只限古老頭盔。*^000000
+say	[Wandering Mind]\nkkk... You look pretty calm... There is no power... contained... in the thing... I gave... to you...\n^FF0000*This helmet is not enchanted, so it cannot be reset.*^000000	[徘徊的邪念]\n咯咯……你看起來挺冷靜的……我給你的……東西裡……並沒有……蘊藏……任何力量……\n^FF0000*這頂頭盔沒有附魔，所以無法重置。*^000000
+say	[Wandering Mind]\nKkk... You don't... like this power?... Bring me 10 mind powers... Then, I'll make this power... disappear...\n^FF0000*You need 10 Sentimental Fragments to reset it.\nAll enchantments applied to the helmet, except for the smelting level of equipment and 1 slot card, will be reset.*^000000	[徘徊的邪念]\n咯咯……你不……喜歡這股力量？……帶 10 份邪念的力量來……我就讓……這股力量……消失……\n^FF0000*重置需要 10 個邪念碎片。\n除了裝備的精煉值和 1 個插槽的卡片，頭盔上的附魔都會被重置。*^000000
+say	[Wandering Mind]\nI'll... wait for... you... If you need me to... I'll wait for you... forever... kkk...	[徘徊的邪念]\n我會……等……你……如果你需要我……我會……永遠……等你……咯咯咯……
+say	Kk..k... If you... don't bring...\n10 mind powers... I will be... in trouble...\n^FF0000*You need 10 Sentimental Fragments to reset it.\nCheck the amount of Sentimental Fragments that you possess.*^000000	咯……咯咯……如果你……不帶來……\n10 份邪念的力量……我會……很困擾……\n^FF0000*重置需要 10 個邪念碎片。\n請確認你持有的邪念碎片數量。*^000000
+say	[Wandering Mind]\nFine!... I'll... reset... the enchantment... of the old helmet... I think... we may be able to absorb... a strong mind...	[徘徊的邪念]\n好吧！……我來……重置……古老頭盔的……附魔……我想……我們也許能吸收……強大的邪念……
+say	[Wandering Mind]\nK..kk... The power... of a strong grudge... has been... absorbed... Things I've lost... K.. aargh...	[徘徊的邪念]\n咯……咯咯……強大怨念的……力量……已經……被吸收了……我失去的東西……咯……啊啊……
+say	[Wandering Mind]\nDo you want... power?... If so, you... need to have... the old Helmet..\n^FF0000*You can enchant it into the {*}\n{*}\n{*}.*^000000	[徘徊的邪念]\n你想要……力量嗎？……那你……得有……古老頭盔……\n^FF0000*可以附魔到 {*}\n{*}\n{*}。*^000000
+say	[Wandering Mind]\nIf you... bring grudge's... power... I'll... give you... great power...\n^FF0000*You need Cursed Fragments in order to enchant it.*^000000	[徘徊的邪念]\n如果你……帶來怨念的……力量……我就……給你……強大的力量……\n^FF0000*附魔需要詛咒的碎片。*^000000
+say	[Wandering Mind]\nKkk... Of course... in order to obtain... great power... you may need... a countless amount of... grudge's... power...\n^FF0000*Enchantment is proceeded in the order of 4, 3, 2 slots. You need 10 Cursed Fragments when you enchant each slot for the first time.*^000000	[徘徊的邪念]\n咯咯……當然……想得到……強大的力量……你也許……需要……數不清的……怨念……力量……\n^FF0000*附魔依第 4、3、2 插槽的順序進行。每個插槽第一次附魔時需要 10 個詛咒的碎片。*^000000
+say	[Wandering Mind]\nIf you have... the opportunity... you might be... able to upgrade... the enchantment level... \n^FF0000*When reinforcing the enchant level, 50, 70, 100, 150, 250, 500, 1000 Cursed Fragments are consumed, depending on the enchant level\nincrease after 20 Cursed Fragments in the 2nd step, and 40 Cursed Fragments in the 3rd step.*^000000	[徘徊的邪念]\n如果有……機會……你也許……能提升……附魔等級……\n^FF0000*強化附魔等級時，依附魔等級分別消耗 50、70、100、150、250、500、1000 個詛咒的碎片；\n第 2 階段之後為 20 個詛咒的碎片，第 3 階段之後為 40 個詛咒的碎片。*^000000
+say	[Victimized Soul's Mind]\nCountless... subjects'... minds...\nPast...present...and revenge...\nWho are you...\nCan...you console... us who... are tormented in sadness?...	[冤魂的思念]\n無數……生靈的……思念……\n過去……現在……以及復仇……\n你是誰……\n你能……安慰……沉浸在悲傷中……受盡折磨的……我們嗎？……
+say	[Victimized Soul's Mind]\nIf you... can... do it... maybe... I can... give... you guys help...	[冤魂的思念]\n如果你……做得……到……也許……我能……幫……你們……
+say	[Victimized Soul's Mind]\nWeapon which appears... to be filled with... strong minds... our sadness... and resentment...\nIf you... bring... one... I'll restore... it... to energy... pieces...	[冤魂的思念]\n看起來……充滿……強烈思念的武器……我們的悲傷……和怨恨……\n只要你……帶……一把……來……我就……把它……還原成……能量……碎片……
+say	[Victimized Soul's Mind]\nYour backpack..\nis filled...	[冤魂的思念]\n你的背包……\n已經滿了……
+menu	Hand over the weapon.	交出武器。
+say	[Victimized Soul's Mind]\n...You... will... find me... again...	[冤魂的思念]\n……你……還會……再來找我的……
+say	[Victimized Soul's Mind]\nWhat kind... of mind... is contained... in this... weapon?...	[冤魂的思念]\n這把……武器裡……蘊藏著……什麼樣的……思念呢？……
+menu	Go back to previous menu.	回到上一個選單。
+menu	Axe, Mace, Book	斧、鈍器、書
+menu	Sword, Dagger	劍、短劍
+menu	Spear, Two-handed sword	矛、雙手劍
+menu	Musical instrument, Whip, Knuckle	樂器、鞭、拳套
+say	[Victimized Soul's Mind]\nYou...have chosen... the weapon... which appears to be... filled with... strong minds... I'm... trying to restore it... into Energy Fragments... Do you... agree with it?	[冤魂的思念]\n你……選了……看起來……充滿……強烈思念的……武器……我……要把它……還原成……能量碎片……你……同意嗎？
+menu	Disagree with it.	不同意。
+menu	Acquire Energy Fragments.	取得能量碎片。
+say	[Victimized Soul's Mind]\nYou don't... have... ^006400{*}^000000...\nDo you have... any other business... with me?...	[冤魂的思念]\n你沒有……^006400{*}^000000……\n還有……其他事……找我嗎？……
+say	[Victimized Soul's Mind]\nI have made... Energy... Fragment... by restoring ^006400{*}^000000...	[冤魂的思念]\n我把 ^006400{*}^000000 還原……做成了……能量……碎片……
+say	- I got critical damage - - by mind's powerful wavelength - - which seeped into my body. -	－思念強烈的波長－ －滲入了我的身體－ －受到了致命的傷害。－
+say	[Victimized Soul's Mind]\nDo you have... any other business... with me?...	[冤魂的思念]\n還有……其他事……找我嗎？……
+say	[Sorrowful Soul's Mind]\nCountless... subjects'... minds...\nPast...present...and revenge...	[淒惘靈魄的邪念]\n無數……生靈的……思念……\n過去……現在……以及復仇……
+say	[Sorrowful Soul's Mind]\nWho are you?...\nCan...you take back our souls again... tormented... in sadness?...	[淒惘靈魄的邪念]\n你是誰？……\n你能……再次……取回……沉浸在悲傷中……受盡折磨的……我們的靈魂嗎？……
+say	[Sorrowful Soul's Mind]\nIf you... can... do it... maybe... I can... give... you guys... what... you need...	[淒惘靈魄的邪念]\n如果你……做得……到……也許……我能……給……你們……需要的……東西……
+say	[Sorrowful Soul's Mind]\nYour backpack..\nis filled...	[淒惘靈魄的邪念]\n你的背包……\n已經滿了……
+menu	Hand over the soul.	交出靈魂。
+say	[Sorrowful Soul's Mind]\n...I wish... you... can come back... to me again...	[淒惘靈魄的邪念]\n……希望……你……能再……回來……找我……
+say	[Sorrowful Soul's Mind]\nIf you hand over... our soul...I'll make something... filled with... special powers.. using a combination...\nWhat... do you... want?...	[淒惘靈魄的邪念]\n只要你交出……我們的靈魂……我就能……組合出……充滿……特殊力量的……東西……\n你……想要……什麼？……
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1, MDEF+ 5^000000\n^006400ATK + 4 per 1 refinement level increase^000000\n^006400ASPD + 1 per 5 refinement level increase^000000\n^006400Increases MHP, MSP by 1% 2 each refinement level increase^000000\n^006400Increases Ignition Break damage by 20%^000000\n^006400per 2 refinement level increase^000000\n^006400Increases Hundred Spear damage by 15%^000000\n^006400per 2 refinement level increase^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Rune Knight^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1，MDEF +5^000000\n^006400每精煉 1 級，ATK +4^000000\n^006400每精煉 5 級，ASPD +1^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，^000000\n^006400致命爆裂傷害增加 20%^000000\n^006400每精煉 2 級，^000000\n^006400百矛穿刺傷害增加 15%^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：盧恩騎士^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1, MDEF+ 5^000000\n^006400MATK + 2, ATK + 4, Heal Amount + 2% per 1 refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Judex damage by 20% per 2 refinement level increase.^000000\n^006400Increases Magnus Exorcismus damage by 10% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Archbishop^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1，MDEF +5^000000\n^006400每精煉 1 級，MATK +2、ATK +4、治癒量 +2%。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，審判傷害增加 20%。^000000\n^006400每精煉 2 級，十字驅魔攻擊傷害增加 10%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：大主教^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400ATK + 4 per 1 refinement level increase^000000\n^006400ASPD + 1 per 5 refinement level increase^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Power Swing damage by 20% per 2 refinement level increase.^000000\n^006400Increases Axe Tornado damage by 20% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Mechanic^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，ATK +4^000000\n^006400每精煉 5 級，ASPD +1^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，揮斧重擊傷害增加 20%。^000000\n^006400每精煉 2 級，戰斧颶風傷害增加 20%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：機械工匠^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400ATK + 4 per 1 refinement level increase^000000\n^006400ASPD + 1 per 5 refinement level increase^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Arm Cannon damage by 5% per 2 refinement level increase.^000000\n^006400Reduces Suicidal Destruction cooldown by 10 seconds per 4 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Mechanic^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，ATK +4^000000\n^006400每精煉 5 級，ASPD +1^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，加農砲傷害增加 5%。^000000\n^006400每精煉 4 級，自我摧毀冷卻時間減少 10 秒。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：機械工匠^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400ATK + 4, MATK + 4 per each refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Triangle Shot damage by 25% per 2 refinement level increase.^000000\n^006400Reduces Masquerade-unlock key, Enervation cooldown by 1 second when your character's refinement level reaches 6.^000000\n^006400Reduces Masquerade-Laziness, Weakness cooldown by 1 second when your character's refinement level reaches 8.^000000\n^006400Reduces Masquerade-Ignorance, Gloomy cooldown by 1 second when your character's refinement level reaches 10.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Shadow_Chaser^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，ATK +4、MATK +4。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，三角射擊傷害增加 25%。^000000\n^006400精煉值達 6 時，面具-不幸、面具:無力冷卻時間減少 1 秒。^000000\n^006400精煉值達 8 時，面具:懶散、面具-衰弱冷卻時間減少 1 秒。^000000\n^006400精煉值達 10 時，面具-無知、面具-憂鬱冷卻時間減少 1 秒。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：魅影追蹤者^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400Increases ranged physical damage by 1% per each refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Arrow Vulcan damage by 20% per 2 refinement level increase.^000000\n^006400Increases Severe Rainstorm damage by 5% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Minstrel^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，遠距離物理傷害增加 1%。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，奧義箭亂舞傷害增加 20%。^000000\n^006400每精煉 2 級，大暴雨傷害增加 5%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：宮廷樂師^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400ATK + 4 per 1 refinement level increase^000000\n^006400Increases ranged physical damage by 1% per 2 refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Cart Cannon damage by 15% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Generic^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，ATK +4^000000\n^006400每精煉 2 級，遠距離物理傷害增加 1%。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，手推車加農砲傷害增加 15%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：基因學者^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1 MDEF+ 5^000000\n^006400Increases SP regen by 20%.^000000\n^006400MATK + 1% per each refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Soul Expansion damage by 5% per 2 refinement level increase.^000000\n^006400Reduces Crimson Rock cooldown by 1 second.^000000\n^006400Reduces Crimson Rock cooldown by 0.1 depending on refinement level.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Warlock^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1，MDEF +5^000000\n^006400SP 恢復量增加 20%。^000000\n^006400每精煉 1 級，MATK +1%。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，靈魂爆炸傷害增加 5%。^000000\n^006400碧血隕石冷卻時間減少 1 秒。^000000\n^006400依精煉值，碧血隕石冷卻時間再減少 0.1 秒。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：咒術士^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400ATK + 4, CRI + 2 per each refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Rampage Blaster damage by 15% per 2 refinement level increase.^000000\n^006400Increases Lightning Shot damage by 20% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Sura^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，ATK +4、CRI +2。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，爆氣散彈傷害增加 15%。^000000\n^006400每精煉 2 級，雷光彈傷害增加 20%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：修羅^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1 MDEF+ 5.^000000\n^006400MATK + 1%, ATK + 4 per each refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Poison Burst damage by 15% per 2 refinement level increase.^000000\n^006400Increases Varetyr Spear damage by 20% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Sorcerer^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1，MDEF +5。^000000\n^006400每精煉 1 級，MATK +1%、ATK +4。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，劇毒猛擊傷害增加 15%。^000000\n^006400每精煉 2 級，聖槍刺擊傷害增加 20%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：妖術師^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400Increases ranged physical damage by 1% per each refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Arrow Vulcan damage by 20% per 2 refinement level increase.^000000\n^006400Increases Severe Rainstorm damage by 5% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Wanderer^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，遠距離物理傷害增加 1%。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，奧義箭亂舞傷害增加 20%。^000000\n^006400每精煉 2 級，大暴雨傷害增加 5%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：浪跡舞者^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400Increases ranged physical damage by 1% per each refinement level increase.^000000\n^006400Complete evasion +1 per 3 refinement level increase.^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Cluster Bomb damage by 15% per 2 refinement level increase.^000000\n^006400Increases Warg Strike damage by 10% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Ranger^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，遠距離物理傷害增加 1%。^000000\n^006400每精煉 3 級，完全迴避 +1。^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，榴霰彈傷害增加 15%。^000000\n^006400每精煉 2 級，狼突擊傷害增加 10%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：遊俠^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1^000000\n^006400Increases critical damage by 1% and attack speed per each refinement level increase (Reduces attack delay 1%)^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Cross Impact damage by 10% per 2 refinement level increase.^000000\n^006400Increases Cross Reaper Slash damage by 20% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Guillotine_Cross^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1^000000\n^006400每精煉 1 級，爆擊傷害增加 1%，攻擊速度提升（攻擊後延遲減少 1%）^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，十字斬傷害增加 10%。^000000\n^006400每精煉 2 級，迴旋十字斬傷害增加 20%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：十字斬首者^000000
+say	- {*} -\n^006400This item cannot be traded with other accounts.^000000\n^006400All State + 1 MDEF+ 5.^000000\n^006400ATK + 4 per 1 refinement level increase^000000\n^006400ASPD + 1 per 5 refinement level increase^000000\n^006400Increases MHP, MSP by 1% per 2 refinement level increase^000000\n^006400Increases Cannon Spear damage by 20% per 2 refinement level increase.^000000\n^006400Increases Over Brand damage by 5% per 2 refinement level increase.^000000\n^006400Type: Helmet Defense: 10^000000\n^006400Location: Top Weight: 10^000000\n^006400SLOT: 1^000000\n^006400Required Level: 170 Job: Royal Guard^000000	－{*}－\n^006400此物品無法與其他帳號交易。^000000\n^006400全能力值 +1，MDEF +5。^000000\n^006400每精煉 1 級，ATK +4^000000\n^006400每精煉 5 級，ASPD +1^000000\n^006400每精煉 2 級，MHP、MSP +1%^000000\n^006400每精煉 2 級，加農砲攻擊傷害增加 20%。^000000\n^006400每精煉 2 級，支配烙印傷害增加 5%。^000000\n^006400類型：頭盔　防禦：10^000000\n^006400位置：上段　重量：10^000000\n^006400插槽：1^000000\n^006400要求等級：170　職業：皇家禁衛隊^000000
+say	- {*}[1] -\n^006400Legendary clock known to have been worn by those^000000 ^006400who fought bravely and were killed in the battle.\nIncreases MHP, MSP by 1% per 2 refinement level increase\nATK + 10 when your character's pure STR reaches 90.\n(Additional ATK + 2 per each refinement level increase)\nMATK + 20 when your character's pure INT reaches 90.\n(Additional MATK + 3 per each refinement level increase)\nwhen your character's pure VIT reaches 90\n3% resistance against normal attack\n(Additional 3% when refinement level reaches 8,\nAdditional 4% when refinement level reaches 10)\nwhen your character's pure AGI reaches 90\nIncreased attack speed (3% attack delay reduction)\n(Attack delay additionally decreased by 1% per 2 refinement level increase)\n(Additional ASPD + 1 when your character's refinement level reaches 10.)\nWhen your character's pure DEX reaches 90\nIncreases ranged attack power by 3%\n(Additional 1% per 2 refinement level increase)\nWhen your character's LUK reaches 90\nIncreases critical damage by 5%.\n(Additional 1% per each refinement level increase)\nType: Robe Defense: 30\nWeight: 60\nSLOT: 1\nRequired Level: 170 Job: All^000000	－{*}[1]－\n^006400傳說中，在戰鬥中英勇奮戰而戰死的人^000000 ^006400曾穿過這件斗篷。\n每精煉 2 級，MHP、MSP +1%\n純 STR 達 90 時，ATK +10。\n（每精煉 1 級，ATK 再 +2）\n純 INT 達 90 時，MATK +20。\n（每精煉 1 級，MATK 再 +3）\n純 VIT 達 90 時，\n普通攻擊抗性 +3%\n（精煉值達 8 時再 +3%，\n精煉值達 10 時再 +4%）\n純 AGI 達 90 時，\n攻擊速度提升（攻擊後延遲減少 3%）\n（每精煉 2 級，攻擊後延遲再減少 1%）\n（精煉值達 10 時，ASPD 再 +1）\n純 DEX 達 90 時，\n遠距離攻擊力增加 3%\n（每精煉 2 級再 +1%）\nLUK 達 90 時，\n爆擊傷害增加 5%。\n（每精煉 1 級再 +1%）\n類型：披肩　防禦：30\n重量：60\n插槽：1\n要求等級：170　職業：全職業^000000
+menu	chill	寒氣
+menu	cloak	斗篷
+menu	soul	靈魂
+menu	hat	帽子
+say	[Sorrowful Soul's Mind]\nIn order to make... ^006400{*}^000000...\nBring their... wandering {*}, {*}... the vessel to hold the soul and... the dark energy... filling up this place...	[淒惘靈魄的邪念]\n要做出……^006400{*}^000000……\n就帶來它們……遊蕩的 {*}、{*}……容納靈魂的容器……以及……充滿這裡的……黑暗能量……
+say	[Sorrowful Soul's Mind]\nI need 1 {*}, {*} {*}... {*} {*}..\nIf 5 times of {*} and {*}s are collected... you... will never fail...\nHow... would... you do it?	[淒惘靈魄的邪念]\n我需要 1 個 {*}、{*} 個 {*}……{*} 個 {*}……\n如果收集 5 倍的 {*} 和 {*}……你……就絕對不會失敗……\n你……要……怎麼做？……
+menu	Use	使用
+menu	energies,	個能量，
+menu	s	份
+say	[Sorrowful Soul's Mind]\nI hoped that... you could... see... other things... as well...	[淒惘靈魄的邪念]\n我本來希望……你……也能……看看……別的東西……
+say	[Sorrowful Soul's Mind]\nYou don't... have... enough material... to make... ^006400{*}^000000...	[淒惘靈魄的邪念]\n你沒有……足夠的材料……做出……^006400{*}^000000……
+say	[Sorrowful Soul's Mind]\nHere is... ^006400{*}^000000...	[淒惘靈魄的邪念]\n這是……^006400{*}^000000……
+say	[Sorrowful Soul's Mind]\n^006400{*}^000000... failed...	[淒惘靈魄的邪念]\n^006400{*}^000000……失敗了……
+say	- I got critical damage - - by the mind's powerful wavelength - - which seeped into my body. -	－思念強烈的波長－ －滲入了我的身體－ －受到了致命的傷害。－
+say	[Sorrowful Soul's Mind]\nIs there... anything... I can... help you with?...	[淒惘靈魄的邪念]\n還有……什麼……我能……幫你的嗎？……
+say	[Bastets]\nYou can see the exit.	[巴斯特斯]\n你可以看到出口。
+menu	Go back to Lighthalzen.	回到里希塔樂鎮。
+menu	Don't go back.	不回去。
+say	[System Message]\nEmergency Protocol activated. The user will be able to run RT-223.	[系統訊息]\n緊急協定已啟動。使用者可以執行 RT-223。
+menu	Do not run.	不執行。
+menu	Run.	執行。
+say	[System Message]\nAll personnel should act in accordance with the emergency rules.	[系統訊息]\n所有人員請依照緊急規則行動。
+say	[System Message]\nRunning RT-223 to the user. Standby mode will be activated after this process.	[系統訊息]\n正在對使用者執行 RT-223。此程序結束後將進入待機模式。
+say	Vending Machine for Novices.\nThere are many buttons.	初學者專用自動販賣機。\n上面有很多按鈕。
+menu	Manual	說明
+menu	Trade	交換
+menu	Trade Novice equipments	交換初學者裝備
+say	[Exchange {*}]\n4 {*} can be exchanged into 1 Free Ticket for Warp, Airship or the Cart Service, or 1 Free Ticket for Peco Ride, 15 Novice Fly Wing, 5 Novice Butterfly Wing, 30 Novice Potion.	[交換 {*}]\n4 個 {*} 可以換成 1 張傳送、飛空艇或手推車免費利用券，或 1 張大嘴鳥免費使用券、15 個新手專用蒼蠅翅膀、5 個新手專用蝴蝶翅膀、30 個初學者專用藥水。
+say	[Trade Novice Gears]\nArmor, Hood, Sandals, Main Gauche and Guard for Novice from Criatura Academy can be exchanged into 4 {*}.	[交換初學者裝備]\n克里圖拉學院發的初學者用鎧甲、兜帽、涼鞋、短劍和護盾，可以換成 4 個 {*}。
+say	[Trade Novice Gears]\nNovice Eggshell can be exchanged into Criatura Hair Coupon for changing your hairstyle.	[交換初學者裝備]\n初學者蛋殼帽可以換成克里圖拉美髮券，用來改變髮型。
+say	The number of {*} is insufficient to proceed with the exchange.	{*} 的數量不夠，無法交換。
+say	Exchanged 4 {*} to {*}	已將 4 個 {*} 換成 {*}
+say	Exchange all Novice equipments into coupons.\nSelect continue to proceed.	將所有初學者裝備換成兌換券。\n請選擇繼續以進行。
+say	The trade was interrupted.	交換已中斷。
+say	Exchanging all equipment into coupons.	正在將所有裝備換成兌換券。
+say	[Pet Groomer]\nHello! Do you need some Q-Pet food?\nOr maybe some accessories to decorate your Q-Pet?\nThere is also a Q-Pet taming item!	[寵物商人]\n你好！需要寵物飼料嗎？\n還是想要裝飾寵物的飾品？\n這裡也有捕捉寵物用的道具喔！
+menu	Buy Pet Food.	購買寵物飼料。
+menu	Exchange Q-Pet Related Supplies.	交換寵物相關用品。
+menu	I'll come next time	下次再來
+say	[Pet Groomer]\nOkay, please buy it yourself.	[寵物商人]\n好的，請自己挑選購買。
+say	[Pet Groomer]\nOkay, let's barter.	[寵物商人]\n好的，我們來以物易物吧。
+say	[Pet Groomer]\nOkay, come back whenever you want.	[寵物商人]\n好的，想來隨時歡迎。
+say	[Pet Trader]\nMaking a living through business ain't easy.\nI get real bad motion sickness, yet today I got caught up in a storm on my way here.	[異國的寵物商人]\n做生意討生活可真不容易。\n我超會暈船的，今天來這裡的路上偏偏又遇上暴風雨。
+say	[Pet Trader]\nIt was such a horrible experience. Thanks to that, I don't feel so good. Ughh...	[異國的寵物商人]\n真是太可怕了。託它的福，我現在很不舒服。嘔……
+say	[Pet Trader]\nAnyway, did you come here looking for a Cute Pet?\nYou've brought a ticket with you, right?	[異國的寵物商人]\n總之，你是來找可愛寵物的吧？\n你有帶券來吧？
+menu	Examine your tickets	查看你的券
+say	[Pet Trader]\nI don't think you've got the stuff I want.	[異國的寵物商人]\n你身上好像沒有我要的東西。
+say	[Pet Trader]\nWhich ticket do you want to exchange?	[異國的寵物商人]\n你要交換哪張券？
+say	[Pet Trader]\nGreat!\n^0000FF{*}^000000\nAre you sure you want this pet?	[異國的寵物商人]\n太好了！\n^0000FF{*}^000000\n確定要這隻寵物嗎？
+say	You're carrying too much stuff!\nCome back when you've made some space.	你身上的東西太多了！\n空出一些空間再來吧。
+say	[Pet Trader]\nHere's your pet~	[異國的寵物商人]\n這是你的寵物～
+say	[Pet Trader]\nSo you want hear about the land across the sea, but I ain't feeling so well today.	[異國的寵物商人]\n你想聽海的另一邊的事啊，不過我今天身體不太舒服。
+say	- You cannot proceed because you have too many items. -	－你身上的物品太多，無法繼續。－
+say	[Elmen]\nHello. Adventurer.\nIf you're here to purchase Dynite mining equipment or refine ore into Dynite, you've come to the right place.	[現場管理員艾曼]\n你好，冒險家。\n想買超神力礦石採礦裝備，或是把礦石精煉成超神力礦石的話，找我就對了。
+menu	Dynite Refinement	超神力礦石精煉
+menu	Dynite Shop	超神力礦石商店
+menu	Dynite Equipment Exchange	超神力礦石裝備交換
+say	[Elmen]\n{*} Refined Ore.\n{*} ^777777(currently {*})^000000\n{*} ^777777(currently {*})^000000\n{*} ^777777(currently {*})^000000\n{*} ^777777(currently {*})^000000\n{*} ^777777(currently {*})^000000\nYou need one each of the five types of ore.	[現場管理員艾曼]\n{*} 精煉礦石。\n{*} ^777777（目前 {*}）^000000\n{*} ^777777（目前 {*}）^000000\n{*} ^777777（目前 {*}）^000000\n{*} ^777777（目前 {*}）^000000\n{*} ^777777（目前 {*}）^000000\n五種礦石各需要 1 個。
+say	[Elmen]\nI'm sorry. Adventurer.\nDynite Refinement can only be refined up to 100 at a time? The machine is small, so there is no help. Please understand.	[現場管理員艾曼]\n抱歉，冒險家。\n超神力礦石一次最多只能精煉 100 個。機器很小，沒辦法。請見諒。
+say	[Elmen]\nCancel?\nIf you need refinement of the Dynite, please find it anytime. There is no one who can do it without me.	[現場管理員艾曼]\n取消嗎？\n需要精煉超神力礦石的話，隨時來找我。除了我以外，沒人做得到。
+say	[Elmen]\nHey! This makes it difficult for each other, don't you run out of materials needed for refining? The materials!	[現場管理員艾曼]\n喂！這樣大家都很麻煩耶，你精煉需要的材料不是不夠嗎？材料啊！
+say	[Elmen]\n{*} Dynite have been refined. It's perfect today!	[現場管理員艾曼]\n精煉出了 {*} 個超神力礦石。今天也很完美！
+say	[Elmen]\nThere are various accessories and modification permits. Look carefully at what you want before buying.	[現場管理員艾曼]\n這裡有各種飾品和改造許可證。買之前仔細看清楚你要的東西。
+say	[Elmen]\nI can exchange the equipment with the Dynite, but it's already in a tightly sealed box.\nGive me 50 ^4d4dffDynites^000000 and I will open a ^4d4dffweapon box^000000 for you.	[現場管理員艾曼]\n我可以用超神力礦石跟你換裝備，不過裝備已經封在密封的箱子裡了。\n給我 50 個^4d4dff超神力礦石^000000，我就幫你打開一個^4d4dff武器箱^000000。
+say	[Elmen]\nI don't know what will come out, but the quality is good. Would you like to open it?	[現場管理員艾曼]\n我也不知道會開出什麼，不過品質很好。要打開嗎？
+menu	Close your eyes and exchange.	閉上眼睛交換。
+say	[Elmen]\nKee, this is a waste, it was a good deal.	[現場管理員艾曼]\n嘖，真浪費，明明是筆好交易。
+say	[Elmen]\nYou don't have enough Dynite friends.\nI don't know what's going to come out, so it's hard to go anywhere and get this kind of equipment at this price.	[現場管理員艾曼]\n朋友，你的超神力礦石不夠。\n雖然不知道會開出什麼，但用這種價格可是到哪裡都很難拿到這種裝備的。
+say	[Quiver Maker]\nYou have too many things with you.\nMake some space in your inventory and come back. I'll tell you something interesting.	[箭矢筒匠人]\n你身上的東西太多了。\n先在物品欄空出一些空間再來，我告訴你一件有趣的事。
+say	[Quiver Maker]\nYou seem worn out with all that stuff.\nMake some space in your inventory and come back. I'll tell you something interesting.	[箭矢筒匠人]\n你帶著那一堆東西，看起來累壞了。\n先在物品欄空出一些空間再來，我告訴你一件有趣的事。
+say	[Quiver Maker]\nMora villagers ask what good quivers are. They just don't know how the world works.\nNo wonder they don't know a thing about quivers - spreading jam over leaves all day long.	[箭矢筒匠人]\n穆拉村的村民都在問箭矢筒有什麼好。他們就是不懂這世界怎麼運作的。\n整天只會在葉子上塗果醬，難怪對箭矢筒一無所知。
+menu	Please make me a quiver.	請幫我做一個箭矢筒。
+menu	What's a quiver?	箭矢筒是什麼？
+say	[Quiver Maker]\nFinally, someone has appeared who knows the true value of a quiver. I will do it for those who know its worth.	[箭矢筒匠人]\n終於出現懂得箭矢筒真正價值的人了。懂得它價值的人，我就幫他做。
+say	[Quiver Maker]\nAt last someone appreciates a quiver!\nI can make Elven Quivers and Hunting Quivers.\nWhich do you need?	[箭矢筒匠人]\n終於有人懂得欣賞箭矢筒了！\n我會做精靈箭矢筒和狩獵箭矢筒。\n你要哪一種？
+menu	An Elven Quiver	精靈箭矢筒
+menu	A Hunting Quiver	狩獵箭矢筒
+menu	I don't need a quiver.	我不需要箭矢筒。
+say	[Quiver Maker]\nYou can buy arrows off the tool merchant next to me.	[箭矢筒匠人]\n箭矢可以跟我旁邊的道具商人買。
+say	[Quiver Maker]\nI don't sell ordinary arrows. These are artisan arrows that can only be purchased here. Would you really recognize its worth, right?	[箭矢筒匠人]\n我不賣普通的箭矢。這些是只有在這裡才買得到的工匠箭矢。你真的看得出它的價值吧？
+say	[Quiver Maker]\nAn arrow may be thin and light, but carrying hundreds and thousands of arrows is like carrying a whole log.	[箭矢筒匠人]\n箭矢雖然又細又輕，但帶著成百上千支箭，就跟扛著一整根木頭一樣。
+say	[Quiver Maker]\nBut when you have quivers, you can put arrows in them and save weight and space.\nIf you're interested in one, I'll stitch one up for you.	[箭矢筒匠人]\n不過有了箭矢筒，就能把箭放進去，省下重量和空間。\n有興趣的話，我幫你縫一個。
+say	[Quiver Maker]\nBring more than {*} {*} and I'll make you a quiver.	[箭矢筒匠人]\n帶 {*} 個以上的 {*} 來，我就幫你做箭矢筒。
+say	[Quiver Maker]\nOh, I see you have {*} in your hand!\nAre you interested in using a quiver? It's really convenient!\nIf you're interested, I can trade {*} of those arrows for one of these quivers for ^FF3131{*} zeny^000000.	[箭矢筒匠人]\n喔，我看你手上有 {*}！\n有興趣用箭矢筒嗎？真的很方便喔！\n有興趣的話，我可以用 ^FF3131{*} Zeny^000000 把 {*} 支箭換成一個箭矢筒。
+menu	Trade all the arrows you have	交換身上所有的箭矢
+menu	Get only one quiver	只換一個箭矢筒
+menu	Don't trade	不交換
+say	The number of arrows you have : ^3131FF{*}^000000\nThe number of quivers available : ^3131FF{*}^000000\nZeny needed for trade : ^3131FF{*} zeny^000000	你身上的箭矢數量：^3131FF{*}^000000\n可換得的箭矢筒數量：^3131FF{*}^000000\n交換需要的 Zeny：^3131FF{*} Zeny^000000
+say	Trade?	要交換嗎？
+say	[Quiver Maker]\nHey, you don't doubt my skills, do you?	[箭矢筒匠人]\n喂，你該不會懷疑我的手藝吧？
+say	[Quiver Maker]	[箭矢筒匠人]
+say	I said I'd accept human coins just for you, and you still don't want to spend the money?	我說了為了你特別收人類的錢幣，你還不想花錢嗎？
+say	You really don't expect to get your hands on a masterpiece for nothing, do you?	你該不會真以為能白白拿到傑作吧？
+say	[Quiver Maker]\nHey, here you are.\nThere is ^3131FFsomething you need to know^000000 - try to remember it.\n^FF0000You can't use quivers when your encumbrance is over 70%.^000000\nYou'd better keep that in mind, or you might be in trouble later.	[箭矢筒匠人]\n來，給你。\n有件^3131FF你必須知道的事^000000，要記住喔。\n^FF0000負重超過 70% 時，無法使用箭矢筒。^000000\n你最好記清楚，不然之後可能會有麻煩。
+say	[Vestri]\nI'm the most skillful blacksmith!	[威斯特里]\n我是手藝最好的鐵匠！
+say	[{*}]\nI am the best Armsmith ever!\nI don't refine normal, boring items.\nI only refine items that are Level 10 or higher.	[{*}]\n我是有史以來最棒的武器匠！\n我不精煉普通又無聊的物品。\n我只精煉 10 級以上的物品。
+say	[{*}]\nAnyway, you may use my services if your item is Level 10 or higher.\nWhat do you want me to refine?	[{*}]\n總之，物品在 10 級以上的話，就可以用我的服務。\n你要我精煉什麼？
+say	[{*}]\nI said I don't work with items that are lower than Level 10.	[{*}]\n我說過了，我不處理低於 10 級的物品。
+say	[{*}]\nHmm {*} {*}, is that ok?\nIf you want to refine this {*},\nI will need 1 ^003366{*}^000000 and {*} zeny.\nAre you sure you want to continue?	[{*}]\n嗯，{*} {*}，這樣可以嗎？\n要精煉這件 {*}，\n我需要 1 個 ^003366{*}^000000 和 {*} Zeny。\n確定要繼續嗎？
+say	[{*}]\nHm... if you mind... never mind...	[{*}]\n嗯……如果你在意的話……那就算了……
+say	[{*}]\nThis {*} already has been refined several times.\nIt could be destroyed if I try again.\nIt won't break for sure, but there is has a small chance.	[{*}]\n這件 {*} 已經精煉過好幾次了。\n再試一次的話，可能會壞掉。\n不一定會壞，但有一點點機率。
+say	[{*}]\nYou could be ^FF0000lowering the upgrade level^000000 of the {*},\nor if it breaks, you will lose ^FF0000any cards^000000 or special properties added to it.	[{*}]\n這件 {*} 可能會^FF0000降低精煉值^000000，\n或者萬一壞掉，你會失去上面的^FF0000所有卡片^000000和特殊屬性。
+say	[{*}]\nDo you still want me to refine it?\nI think I have given you enough warning.	[{*}]\n你還是要我精煉嗎？\n我想我已經警告得夠清楚了。
+say	[{*}]\nWell, no challenge is one way to go...\nNo risk... that could be wise.	[{*}]\n嗯，不挑戰也是一種選擇……\n不冒險……也許是明智的。
+say	[{*}]\nHm. You don't seem to have enough money or {*}.\nPlease come back when you have them.	[{*}]\n嗯。你的錢或 {*} 好像不夠。\n都準備好了再來吧。
+say	[{*}]\nGood! Succes!!!\nI am the best Armsmith.	[{*}]\n好！成功！！！\n我是最棒的武器匠。
+say	[{*}]\nClang! Clang! Clang! Clang!	[{*}]\n鏘！鏘！鏘！鏘！
+say	[{*}]\nAhhh!!!	[{*}]\n啊啊啊！！！
+say	[{*}]\nOh my god!\nThe upgrade level has dropped...	[{*}]\n我的天啊！\n精煉值掉下來了……
+say	[{*}]\nClang! Clang! Clang!	[{*}]\n鏘！鏘！鏘！
+say	[{*}]\nHmmm!	[{*}]\n嗯嗯！
+say	[{*}]\nOh my! I've failed to refine stuff...\nI didn't mean it!	[{*}]\n哎呀！我精煉失敗了……\n我不是故意的！
+say	I could have made a mistake even though I am the best Armsmith ever.\nIt just wasn't meant to be.	就算我是有史以來最棒的武器匠，也會失手的。\n只能說是命中注定吧。
+say	[{*}]\nI will do a better job next time! Don't worry!	[{*}]\n下次我會做得更好！別擔心！
+say	[{*}]\nGood! Succes!!!\nI am the best Blacksmith.	[{*}]\n好！成功！！！\n我是最棒的鐵匠。
+say	[Austri]\nIf you bring me 3\nOridecon or Elunium\nI can exchange them for\nBradium or Carnium.\nJust give me 50,000z.	[奧古斯特力]\n只要帶 3 個\n神之金屬或鋁給我，\n我就能幫你換成\n鈽鐳礦石或鈣礦石。\n只要給我 50,000 Zeny。
+menu	Oridecon to Bradium.	神之金屬換鈽鐳礦石。
+menu	Elunium to Carnium.	鋁換鈣礦石。
+menu	Purified Bradium to Carnium.	精製鈽鐳換鈣礦石。
+say	[Austri]\nHmm...	[奧古斯特力]\n嗯……
+say	[Austri]	[奧古斯特力]
+say	Refining with Refined Bradium\ncan be a little expensive.\nI can exchange it for some Carnium.	用精製鈽鐳精煉\n可能會有點貴。\n我可以幫你換成鈣礦石。
+say	Ok! Here's your {*}.\nTake it and use it well.	好！這是你的 {*}。\n拿去好好使用吧。
+say	[Austri]\nYou better not be trying\nto cheat me because you\ndon't have enough money\nor {*}.	[奧古斯特力]\n你錢或 {*} 不夠，\n最好別想\n騙我。
+say	[Clink]\nMy cool dad Holink said I have the world's greatest refine hammer!!\nMeow Meow~\nWho do you think I am?\nYes!!! You!! You want to refine?	[貓噹噹]\n我帥氣的爸爸霍林克說，我有世界上最棒的精煉鎚！！\n喵喵～\n你以為我是誰？\n對！！！你！！你想精煉嗎？
+say	[Clink]	[貓噹噹]
+say	Dad said. There's no cure for stupidity...	爸爸說過。笨蛋是沒藥醫的……
+say	There's nothing to see here!!	這裡沒什麼好看的！！
+say	What an arrogant left hand this is!	好囂張的左手啊！
+say	What an arrogant right hand this is!	好囂張的右手啊！
+say	Get that dirty thing off my face!!	把那髒東西從我臉上拿開！！
+say	Kyaong~! Do not provoke me.	喵嗷～！別惹我。
+say	Are you talking about the other head part?	你是說頭上的其他部位嗎？
+say	[Clink]\nThis can't be refined!!	[貓噹噹]\n這個不能精煉！！
+say	[Clink]\nPerfect refining. Did I do this for you?	[貓噹噹]\n完美的精煉。是我幫你做的嗎？
+say	Hmm, an armor refine? Someone like you?	嗯，精煉防具？像你這樣的人？
+say	A level 1 weapon?\nUrr... Annoying... Okay, let's try...	1 級武器？\n嗚……好煩……好吧，試試看……
+say	A level 2 weapon?	2 級武器？
+say	Woot!! A level 3 weapon? Impressive~	哇！！3 級武器？了不起～
+say	Wow!... A level 4 weapon~!!	哇！……4 級武器～！！
+say	You need ^ff9999{*}^000000 and ^ff9999{*}^000000 Zeny. Do you have them?	你需要 ^ff9999{*}^000000 和 ^ff9999{*}^000000 Zeny。你有嗎？
+say	[Clink]\nI knew it!!\nI knew you were not worth trying my magical refining hammer for.	[貓噹噹]\n我就知道！！\n我就知道你不值得我用魔法精煉鎚。
+say	[Clink]\nWow!!\nThis {*} has been refined quite a bit, huh?\nYou do know that this might break, right?	[貓噹噹]\n哇！！\n這件 {*} 已經精煉得滿高了嘛？\n你知道這可能會壞掉吧？
+say	[Clink]\nIf you break the {*}, you can never use it again.\nCards and enchant effects...\nthe ^ff0000whole thing will disappear^000000.\nYou still up for this~?	[貓噹噹]\n要是 {*} 壞掉，就再也不能用了。\n卡片和附魔效果……\n^ff0000全部都會消失^000000。\n你還要精煉嗎～？
+menu	Yes, I am!!	對，我要！！
+say	[Clink]\nI knew it!!\nYou can't even take this big step. Don't think about refining...	[貓噹噹]\n我就知道！！\n你連這一大步都不敢跨。別想精煉了……
+say	[Clink]\nHey you!! Didn't I tell you\nthat you need ^ff9999{*}^000000 and ^ff9999{*}^000000 Zeny??!!	[貓噹噹]\n喂你！！我不是說過\n需要 ^ff9999{*}^000000 和 ^ff9999{*}^000000 Zeny 嗎？？！！
+say	[Clink]\nCry Hammer!! Cry!!!	[貓噹噹]\n鐵鎚，哭吧！！哭吧！！！
+say	[Clink]\nHuh?! I failed?!	[貓噹噹]\n咦？！我失敗了？！
+say	[Clink]\nArrgg~ It's all~ Broken...? What a pity~	[貓噹噹]\n啊啊～全部～都壞了……？好可惜～
+say	[Clink]\nHey...!! Get me another one.\nThis is not possible.\nHow can my hammer fail from refining?	[貓噹噹]\n喂……！！再拿一個來。\n這不可能。\n我的鐵鎚怎麼可能精煉失敗？
+say	[Clink]\nOk!! Perfect!!\nThere's nothing I can't refine\nwith this special hammer.\nYou can praise me!!\nWhat a day!!	[貓噹噹]\n好！！完美！！\n有這把特別的鐵鎚，\n沒有我精煉不了的東西。\n你可以稱讚我喔！！\n真是美好的一天！！
+say	[{*}]\nWe sell and exchange various ores used in smelting.	[{*}]\n我們販售和交換各種精煉用的礦石。
+menu	View basic smelting ores	查看基本精煉礦石
+menu	View advanced smelting ores	查看高級精煉礦石
+menu	View Ether smelting ores	查看艾特爾精煉礦石
+say	[{*}]\nPhracon and Emveretarcon are available for use in smelting low-level weapons.	[{*}]\n強化武器金屬-級數一和強化武器金屬-級數二，可以用來精煉低等級的武器。
+say	[{*}]\nWe are purifying Elunium Stone or Oridecon Stone, or exchanging them with Bradium or Carnium.	[{*}]\n我們提供鋁原石或神之金屬原石的純化，也可以換成鈽鐳礦石或鈣礦石。
+say	[{*}]\nWe add Etel Dust to existing smelting ores and replace them with Ether-bearing smelting ores.	[{*}]\n我們會在現有的精煉礦石裡加入艾特爾粉塵，換成含有艾特爾的精煉礦石。
+say	[{*}]\nIf you lack the materials used for smelting, come anytime.	[{*}]\n精煉用的材料不夠的話，隨時歡迎過來。
+say	[{*}]\nDo you have {*} or {*}?\nWe will exchange them for refined products for use as smelting goods.	[{*}]\n你有 {*} 或 {*} 嗎？\n我們會幫你換成可用於精煉的精製品。
+say	[Dragon Breeder]	[飛龍飼育員]
+say	[Dragon Breeder]\nPlease learn how to ride a Dragon first.	[飛龍飼育員]\n請先學會怎麼騎乘飛龍。
+say	[Dragon Breeder]\nYou already have a Dragon.	[飛龍飼育員]\n你已經有飛龍了。
+say	[Dragon Breeder]\nPlease remove your cash mount.	[飛龍飼育員]\n請先解除你的商城坐騎。
+say	[Dragon Breeder]\nI see. Then have a great day.	[飛龍飼育員]\n這樣啊。那祝你有美好的一天。
+say	What are you doing here?\nOnly Rune Knights can rent a Dragon.	你在這裡做什麼？\n只有盧恩騎士可以租飛龍。
+say	[Riding Creature Master]	[巨獸管理兵]
+say	[Riding Creature Master]\nPlease learn how to ride a Dragon first.	[巨獸管理兵]\n請先學會怎麼騎乘飛龍。
+say	[Riding Creature Master]\nYou already have a Dragon.	[巨獸管理兵]\n你已經有飛龍了。
+say	[Riding Creature Master]\nPlease remove your cash mount.	[巨獸管理兵]\n請先解除你的商城坐騎。
+say	[Riding Creature Master]\nI see. Then have a great day.	[巨獸管理兵]\n這樣啊。那祝你有美好的一天。
+say	[Riding Creature Master]\nPlease learn how to ride a Gryphon first.	[巨獸管理兵]\n請先學會怎麼騎乘獅鷲獸。
+say	[Riding Creature Master]\nYou already have a Gryphon.	[巨獸管理兵]\n你已經有獅鷲獸了。
+say	[Soldier]\nIf you're unable to dismount from a Peco Peco\nfor some unknown reason,\nplease feel free to use my services.	[士兵]\n如果你因為不明原因，\n沒辦法從大嘴鳥上下來，\n歡迎使用我的服務。
+say	[Soldier]\nYou're riding a Peco Peco.\nWould you like to dismount?	[士兵]\n你正騎著大嘴鳥。\n要下來嗎？
+say	[Soldier]\nSay, how does it feel to\nstep on the ground on your own\nfeet again?	[士兵]\n怎麼樣，再次用自己的腳\n踩在地上的感覺如何？
+say	[Soldier]\nI see. Please feel free to ask me\nif you change your mind.	[士兵]\n這樣啊。改變心意的話，\n隨時來找我。
+say	[Mado Gear Armorer]	[魔導戰甲管理員]
+say	Welcome, Mechanic.\nWould you like to rent a Pushcart or\nride a Mado Gear?	歡迎，機械工匠。\n要租手推車，還是騎乘魔導戰甲？
+menu	Ride a Mado Gear	騎乘魔導戰甲
+menu	Buy Emergency Mado Gear	購買緊急魔導戰甲
+menu	Upgrade Cooling Device	升級冷卻器
+say	[Mado Gear Armorer]\nI'm sorry, but you already\nhave a Pushcart.	[魔導戰甲管理員]\n抱歉，你已經有手推車了。
+say	[Mado Gear Armorer]\nThere you go!	[魔導戰甲管理員]\n好了！
+say	[Mado Gear Armorer]\nI'm sorry, but you're already\nriding a Mado Gear.	[魔導戰甲管理員]\n抱歉，你已經騎著魔導戰甲了。
+say	[Mado Gear Armorer]\nPlease learn the skill to get the Mado Gear License first.	[魔導戰甲管理員]\n請先學會魔導戰甲執照技能。
+say	[Mado Gear Armorer]\nPlease remove your cash mount.	[魔導戰甲管理員]\n請先解除你的商城坐騎。
+say	[Mado Gear Armorer]\nHave fun, and please come again!	[魔導戰甲管理員]\n玩得開心，歡迎再來！
+say	[Mado Gear Armorer]\nEmergency Mado Gear is really useful for emergency situations and it is sold at 1,000,000 Zeny.	[魔導戰甲管理員]\n緊急魔導戰甲在緊急狀況時非常好用，售價 1,000,000 Zeny。
+say	[Mado Gear Armorer]\nI see. Please feel free to ask me\nif you change your mind.	[魔導戰甲管理員]\n這樣啊。改變心意的話，\n隨時來找我。
+say	[Mado Gear Armorer]\nI'm sorry, but you already have an Emergency Mado Gear.	[魔導戰甲管理員]\n抱歉，你已經有緊急魔導戰甲了。
+say	[Mado Gear Armorer]\nI'm sorry, but you don't have enough Zeny to purchase the Emergency Mado Gear.	[魔導戰甲管理員]\n抱歉，你的 Zeny 不夠購買緊急魔導戰甲。
+say	[Mado Gear Armorer]\nWhich device do you want to upgrade?	[魔導戰甲管理員]\n你要升級哪個裝置？
+menu	Cooling Device	冷卻器
+menu	High Quality Cooler	高級冷卻器
+say	[Mado Gear Armorer]\nUpgrading Cooling Device to High Quality Cooler needs 1 Cooling Device and 2,000,000 Zeny.	[魔導戰甲管理員]\n把冷卻器升級成高級冷卻器，需要 1 個冷卻器和 2,000,000 Zeny。
+say	[Mado Gear Armorer]\nUpgrading High Quality Cooler to Special Cooler needs 1 High Quality Cooler and 4,000,000 Zeny.	[魔導戰甲管理員]\n把高級冷卻器升級成特殊冷卻器，需要 1 個高級冷卻器和 4,000,000 Zeny。
+say	[Mado Gear Armorer]\nI'm sorry, but you don't have the {*}.	[魔導戰甲管理員]\n抱歉，你沒有 {*}。
+say	[Mado Gear Armorer]\nI'm sorry, but you don't have enough Zeny to upgrade the device.	[魔導戰甲管理員]\n抱歉，你的 Zeny 不夠升級裝置。
+say	[Mado Gear Armorer]\nHere you are! Your very own {*}.	[魔導戰甲管理員]\n給你！這是專屬於你的 {*}。
+say	How may I help you?\nMado Gears are only available for Mechanics.	有什麼需要幫忙的嗎？\n魔導戰甲只有機械工匠可以使用。
+say	[Equipment Reform PR Agent]\nHello, adventurer!\nAre you unhappy with your equipment now?\nDon't you want to try a new modification than just any other normal method?\nJoin the Regenschirm Institute!	[裝備改造廣宣人員]\n你好，冒險家！\n你對現在的裝備不滿意嗎？\n不想試試跟一般方法不一樣的新改造嗎？\n快加入雷根貝勒研究所吧！
+menu	Listen to the explanation.	聽說明。
+say	[Equipment Reform PR Agent]\nGood! Other facilities in the institute are confidential and are not accessible, so we will guide you on a special path where you outsiders can enter!	[裝備改造廣宣人員]\n很好！研究所的其他設施都是機密，無法進入，所以我們會帶你走外人也能進的特別通道！
+say	[Equipment Reform PR Agent]\nAll around the world research is being conducted at the Regenschirm Institute to modify weapons, armor, accessories and other equipment items...\nWe're still collecting data and researching modifications, so we need a lot of adventurer's equipment to increase our modification research.	[裝備改造廣宣人員]\n雷根貝勒研究所正在進行改造武器、防具、飾品等各種裝備的研究……\n我們還在收集資料、研究改造方式，所以需要大量冒險家的裝備，來擴大改造研究。
+say	[Equipment Reform PR Agent]\nResearch is ongoing, so please look forward to the addition of multiple new equipment as soon as it is completed!	[裝備改造廣宣人員]\n研究正在進行中，等完成後，敬請期待更多新裝備加入！
+say	[Equipment Reform PR Agent]\nIf you're interested later, come back!	[裝備改造廣宣人員]\n之後有興趣的話，再回來吧！
+say	[Torus]\nHuh? Do you have anyone else to see on our team other than the team leader?\nThen that's me~\nI am in charge of Enchants.\nLet's see what you got?	[托魯斯]\n嗯？除了組長以外，你還有要找我們團隊的其他人嗎？\n那就是我啦～\n我負責附魔。\n讓我看看你帶了什麼？
+menu	Modified OS Weapon Enchant	改造 OS 武器附魔
+say	[Torus]\nCome back whenever you need it.\nAnd we need the research.	[托魯斯]\n需要的時候隨時回來。\n我們也需要研究資料。
+say	[Torus]\nWhere...	[托魯斯]\n在哪……
+say	[Frasa]\nLet's see... You're a guest.\nI like people who are sure what they want.\nModifiable items can also be read as <TIPBOX>[List]<INFO>9163</INFO></TIPBOX>.\nI will try to answer any questions you have.	[芙拉莎]\n我看看……你是客人啊。\n我喜歡清楚知道自己要什麼的人。\n可改造的物品也可以在 <TIPBOX>[清單]<INFO>9163</INFO></TIPBOX> 查看。\n你有任何問題，我都會盡量回答。
+menu	Thanos Weapons	塔諾斯武器
+menu	OS Weapons	OS 武器
+say	[Frasa]\n^0000FFThanos weapon^000000 mods have lower and intermediate levels in the modification method.	[芙拉莎]\n^0000FF塔諾斯武器^000000的改造方式分為初級和中級。
+menu	Lower mods	初級改造
+menu	Intermediate mods	中級改造
+say	[Frasa]\nThanos weapon lower modification.\n^FF0000Refine level is reduced by 5^000000, but consumes less materials.\nAnd for mods, the weapon needs to be refine level +9 or higher.	[芙拉莎]\n塔諾斯武器初級改造。\n^FF0000精煉值會減少 5^000000，但消耗的材料比較少。\n另外，要改造的武器精煉值必須在 +9 以上。
+say	[Frasa]\nThanos Weapon intermediate modification.\n^FF0000Refine level is reduced by 1^000000, but consumes more material.\nAnd for mods, the weapon needs to be refine level +9 or higher.	[芙拉莎]\n塔諾斯武器中級改造。\n^FF0000精煉值會減少 1^000000，但消耗的材料比較多。\n另外，要改造的武器精煉值必須在 +9 以上。
+say	[Frasa]\nIf you need mods, come back.\nYou are welcome any time you help us with our research.	[芙拉莎]\n需要改造的話再回來吧。\n只要你肯協助我們的研究，隨時歡迎。
+say	[Frasa]\n^0000FFOS Weapons^000000...\nFor modification, the refine level must be +7 or higher.\nRefine level does not decrease.\nDid you bring the stuff?	[芙拉莎]\n^0000FFOS 武器^000000……\n改造時，精煉值必須在 +7 以上。\n精煉值不會下降。\n東西帶來了嗎？
+menu	Convert	轉換
+say	[Frasa]\nLet's see what you brought.	[芙拉莎]\n讓我看看你帶了什麼。
+say	[Algebra]\nAh, we've come this far, but our team's research is still lacking in experiments.\nI'll improve it a bit next time and get the captain's permission, then let's proceed.\nOkay?	[阿爾吉布拉]\n啊，雖然已經走到這一步，但我們團隊的研究實驗還不夠。\n下次我會再改良一點，拿到組長的許可後再進行吧。\n好嗎？
+say	[Grid]\nCome on.\nIt's a low-budget lab, so it's always like this.\nMy assistants and I refine the gemstones used in this lab. For a fee.	[格里德]\n請進。\n這是個低預算的研究室，所以一直都是這副樣子。\n我和助手們負責精煉這間研究室用的寶石。當然要收費。
+menu	View the exchange list	查看交換清單
+menu	What are you exchanging?	你們在交換什麼？
+say	[Grid]\nLet's see...\nNow there are these things.	[格里德]\n我看看……\n現在有這些東西。
+menu	Gemstone refining	寶石精煉
+menu	Top ore exchange	頂級礦石交換
+menu	Buy additional ore	購買額外礦石
+say	[Grid]\nGemstone refining.	[格里德]\n寶石精煉。
+say	[Grid]\nTop ore exchange.	[格里德]\n頂級礦石交換。
+say	[Grid]\nDon't have enough ore? Then there's something I'm specifically collecting...\nDo you have a shadow decon?	[格里德]\n礦石不夠嗎？那我有樣東西正在特別收集……\n你有影之金屬嗎？
+say	[Grid]\nIf you need anything, come again.	[格里德]\n有什麼需要的話，再來吧。
+say	[Grid]\nAs we see in our research, the materials are very rare. There are adventurers hired by our team, but the material is not comparable to the amount we need.\nSo when the adventurers came with the materials, they decided to provide the corresponding research value.	[格里德]\n從研究就看得出來，這些材料非常稀有。雖然我們團隊有雇用冒險家，但材料還是遠遠不夠我們需要的量。\n所以我們決定，冒險家帶材料來時，就提供相對應的研究成果。
+say	[Grid]\nLuckily, we do the research and adventurers who come to us provide materials to use our technology.\nIf you want to modify something you only need to bring the presented materials.	[格里德]\n幸好我們負責研究，來找我們的冒險家則提供材料來使用我們的技術。\n想改造什麼的話，只要帶來指定的材料就行了。
+say	[Grid]\nYou're an adventurer, so you know what that means?	[格里德]\n你是冒險家，應該懂這是什麼意思吧？
+say	[Champ]\nFinally, I talked to an adventurer and asked him to confirm my research, was that you?\nUnfortunately, our team hasn't done enough to get out there yet.	[尚普]\n我終於跟冒險家說上話，請他確認我的研究，那個人就是你嗎？\n可惜我們團隊做得還不夠，還沒辦法對外推出。
+say	[Champ]\nIt's still incomplete.\nI'll see you next time I get permission from the captain.	[尚普]\n還沒完成。\n等我拿到組長的許可，下次再見吧。
+say	[Stack]\nSee Team Licht's performance?\nWe're proud of this lab.\nWhich one do you want to modify?\nModifiable items are located in <TIPBOX>[List]<INFO>9166</INFO></TIPBOX>.	[史塔克]\n看到里希特小組的成果了嗎？\n我們以這間研究室為傲。\n你想改造哪一件？\n可改造的物品在 <TIPBOX>[清單]<INFO>9166</INFO></TIPBOX>。
+menu	Non-standard armor	非制式防具
+menu	Non-standard weapon	非制式武器
+say	[Stack]\n^0000FFNon-standard armor^000000, there are Lower, Intermediate, and Upper levels of the modification method.\nNon-refineable armor is only capable of Upper modification.	[史塔克]\n^0000FF非制式防具^000000的改造方式分為初級、中級和高級。\n無法精煉的防具只能進行高級改造。
+menu	Upper mods	高級改造
+say	[Stack]\nArmor Lower Mods? Okay.\n^FF0000Refine level is reduced by 5^000000, but consumes less material.\nAnd for modification, the equipment must have a refine level of +9 or higher.	[史塔克]\n防具初級改造嗎？好。\n^FF0000精煉值會減少 5^000000，但消耗的材料比較少。\n另外，要改造的裝備精煉值必須在 +9 以上。
+say	[Stack]\nArmor Intermediate Mods? Okay.\n^FF0000Refine level is reduced by 1^000000, but consumes more material.\nAnd for modification, the equipment must have a refine level of +9 or higher.	[史塔克]\n防具中級改造嗎？好。\n^FF0000精煉值會減少 1^000000，但消耗的材料比較多。\n另外，要改造的裝備精煉值必須在 +9 以上。
+say	[Stack]\nArmor Upper Mods? Okay.\n^FF0000Refine level increases by 1^000000, but consumes more material.\nAnd for modification, the equipment must have a refine level of +9 or higher.\n^FF0000Non-refineable equipment^000000 can also be granted with advanced modifications, but the refine level does not increase.	[史塔克]\n防具高級改造嗎？好。\n^FF0000精煉值會增加 1^000000，但消耗的材料比較多。\n另外，要改造的裝備精煉值必須在 +9 以上。\n^FF0000無法精煉的裝備^000000也可以進行高級改造，但精煉值不會增加。
+say	[Stack]\nAlready going?\nYou need to see more of our outstanding performance!	[史塔克]\n這就要走了？\n你應該多看看我們傑出的成果啊！
+say	[Stack]\n^0000FFNon-standard weapon^000000, there are Lower, Intermediate, and Upper levels of the modification method.	[史塔克]\n^0000FF非制式武器^000000的改造方式分為初級、中級和高級。
+say	[Stack]\nWeapon Lower Mods? Okay.\n^FF0000Refine level is reduced by 5^000000, but consumes less material.\nAnd for modification, the equipment must have a refine level of +9 or higher.	[史塔克]\n武器初級改造嗎？好。\n^FF0000精煉值會減少 5^000000，但消耗的材料比較少。\n另外，要改造的裝備精煉值必須在 +9 以上。
+say	[Stack]\nWeapon Intermediate Mods? Okay.\n^FF0000Refine level is reduced by 1^000000, but consumes more material.\nAnd for modification, the equipment must have a refine level of +9 or higher.	[史塔克]\n武器中級改造嗎？好。\n^FF0000精煉值會減少 1^000000，但消耗的材料比較多。\n另外，要改造的裝備精煉值必須在 +9 以上。
+say	[Stack]\nWeapon Advanced Mods? Okay.\n^FF0000Refine level increases by 1^000000, but consumes more material.\nAnd for modification, the equipment must have a refine level of +9 or higher.	[史塔克]\n武器高級改造嗎？好。\n^FF0000精煉值會增加 1^000000，但消耗的材料比較多。\n另外，要改造的裝備精煉值必須在 +9 以上。
+say	[Director]\n...Come on.\nYou may have heard the explanation when you came, but to briefly introduce you to this place, there is still a long way to go. We are working on converting many weapons, armor, accessories, etc. into something different.	[研究所長]\n……請進。\n你來的時候應該聽過說明了，簡單介紹一下這裡：我們還有很長的路要走。我們正在把許多武器、防具、飾品等裝備，轉換成不一樣的東西。
+say	[Director]\nIt is essential to cut the refine of the equipment to be converted, but it is a labor for greater power.	[研究所長]\n要轉換的裝備必須削減精煉值，但這是為了獲得更強大的力量所付出的代價。
+say	[Director]\nResearch is ongoing, so it is not known when and where something will suddenly be completed and offered to adventurers.\nIt is... As soon as the data is collected, it will be somehow.	[研究所長]\n研究還在進行中，所以不知道什麼時候、哪項研究會突然完成，開放給冒險家。\n總之……等資料收集齊了，自然會有結果。
+say	[Director]\nAnd this time, Team Licht achieved it.\nIf you're interested, check out what research was done.	[研究所長]\n而這一次，是里希特小組完成的。\n有興趣的話，去看看他們做了什麼研究吧。
+say	[Director]\nEveryone likes it quiet, so don't talk too loud.	[研究所長]\n大家都喜歡安靜，所以別太大聲說話。
+say	[Exit guard]\nAre you done?\n^FF0000Return to Lighthalzen^000000?	[出口警衛]\n事情辦完了嗎？\n要^FF0000回到里希塔樂鎮^000000嗎？
+menu	Work remaining.	還有事情沒辦完。
+say	[Exit guard]\nPlease tell us at any time when you are finished.	[出口警衛]\n辦完了請隨時告訴我們。
+say	[Exit guard]\nLet me guide you on the way back.	[出口警衛]\n我帶你回去吧。
+say	[Exit guard]\nAre you done?\n^FF0000Return to Item Mall^000000?	[出口警衛]\n事情辦完了嗎？\n要^FF0000回到商城^000000嗎？
+say	[Shadow Blacksmith]\nTroubled by having too many of the same Shadow equipment?\nIf you bring me a fee and the required materials, I can convert it into a different part. Of course,\nI'm still learning the technique, so I can't do this for every Shadow item yet.	[影子鐵匠]\n為了同樣的影子裝備太多而煩惱嗎？\n只要帶手續費和需要的材料來，我就能幫你轉換成其他部位。不過，\n我還在學這門技術，所以還不能處理所有影子物品。
+menu	Convert Shadow to another part..	將影子裝備轉換成其他部位……
+menu	Do you not refine anymore?	你不再精煉了嗎？
+say	[Shadow Blacksmith]\nDon't be too disappointed if you can't convert the Shadow you have into another part, it's just because my skills are still lacking.	[影子鐵匠]\n如果你的影子裝備沒辦法轉換成其他部位，別太失望，那只是因為我的技術還不夠。
+say	[Shadow Blacksmith]\nBasta is now in charge of refining Shadow items. Please go find him if you need refining.	[影子鐵匠]\n現在影子物品的精煉由巴斯塔負責。需要精煉的話請去找他。
+say	[Shadow Blacksmith]\nDo you want to refine a shadow item? Pick yer poison!	[影子鐵匠]\n你想精煉影子物品嗎？挑一個吧！
+say	[Shadow Blacksmith]\nWhen a shadow item is refined, it gains extra bonuses very much like normal items.	[影子鐵匠]\n影子物品精煉後，也會像一般物品一樣得到額外加成。
+say	[Shadow Blacksmith]\nWeapon: ATK, MATK + 1 increase for each +1 refine success.\nEtc: HP + 10 increase for each +1 refine success.	[影子鐵匠]\n武器：每成功精煉 +1，ATK、MATK +1。\n其他：每成功精煉 +1，HP +10。
+say	[Shadow Blacksmith]\nAll types of Oridecon and Elunium can be used to refine shadow items. Each attempt will also cost 20,000 zeny.	[影子鐵匠]\n所有種類的神之金屬和鋁都能用來精煉影子物品。每次嘗試還要花 20,000 Zeny。
+say	[Shadow Blacksmith]\nHD ores can be used for gear that is at least refine level +7 and will prevent breaking as long as you stay talking to me.	[影子鐵匠]\n高密度礦石可以用在精煉值 +7 以上的裝備，只要你一直在跟我對話，就能防止裝備損壞。
+say	[Shadow Blacksmith]\nThere's nothing here!	[影子鐵匠]\n這裡什麼都沒有！
+say	[Shadow Blacksmith]\nI require {*} zeny as a fee for EACH refine attempt.\nChoose your Ore and start refining.	[影子鐵匠]\n每次精煉都要收 {*} Zeny 手續費。\n選好礦石就開始精煉吧。
+say	[Shadow Blacksmith]\nHD Ore can only used for +7 or higher refine level items.	[影子鐵匠]\n高密度礦石只能用在精煉值 +7 以上的物品。
+say	[Shadow Blacksmith]\nYou've cancelled refining.	[影子鐵匠]\n你取消了精煉。
+say	[Shadow Blacksmith]\nYou do not have enough {*}.	[影子鐵匠]\n你的 {*} 不夠。
+say	[Shadow Blacksmith]\nYou do not have enough zeny.	[影子鐵匠]\n你的 Zeny 不夠。
+say	[Shadow Blacksmith]\nShadow Equipment can be refined to the maximum of 10...	[影子鐵匠]\n影子裝備最多只能精煉到 10……
+say	[Shadow Blacksmith]\nThis item cannot be refined.	[影子鐵匠]\n這件物品不能精煉。
+say	[Shadow Blacksmith]\nThe safety refine level for Shadow Equipment is +4.	[影子鐵匠]\n影子裝備的安定精煉值是 +4。
+say	Shadow equipment may be destroyed in subsequent refinements. Want to get started?	接下來的精煉可能會讓影子裝備損毀。要開始嗎？
+say	The next refinement, if it fails, will degrade the refinement. Do you want to refine?	下一次精煉如果失敗，精煉值會下降。要精煉嗎？
+say	[Shadow Blacksmith]\nHeh, I knew it!	[影子鐵匠]\n嘿，我就知道！
+say	[Shadow Blacksmith]\nWell then.. here goes nothing!	[影子鐵匠]\n那麼……拚了！
+say	[Shadow Blacksmith]\nIt worked! It worked!	[影子鐵匠]\n成功了！成功了！
+say	[Shadow Blacksmith]\nOh Odin No!	[影子鐵匠]\n喔，奧丁啊，不！
+say	[Rental Items Manager]	[租借物品管理員]
+say	^4d4dffWe offer various battlegears that you can use in the regions of Gloria and Kafragarten based on the rules of Siege Battle TE.^000000	^4d4dff我們依照攻城戰 TE 的規則，提供可在葛洛麗雅和卡普拉賈登地區使用的各種戰鬥裝備。^000000
+say	[Rental Items Manager]\n^4d4dffWe provide 1-day rental periods for free.^000000\nHowever, the provided rental items ^4d4dffwill not be effective outside the Siege Battle TE area.^000000	[租借物品管理員]\n^4d4dff我們免費提供 1 天的租借期限。^000000\n不過，租借的物品^4d4dff在攻城戰 TE 區域以外不會發揮效果。^000000
+say	[Rental Items Manager]\n^4d4dffYou have to be Lv 40 or higher in order to rent an item.^000000\nSelect the desired equipment.	[租借物品管理員]\n^4d4dff必須達到 40 級以上才能租借物品。^000000\n請選擇想要的裝備。
+menu	View rental equipments	查看租借裝備
+say	[Rental Items Manager]\nHere is a list of rental items and descriptions.	[租借物品管理員]\n這是租借物品的清單和說明。
+say	[Rental Items Manager]\nCome back anytime then.	[租借物品管理員]\n那隨時歡迎再來。
+say	We offer various battlegears that you can use in the regions of Gloria and Kafragarten based on the rules of Siege Battle TE.	我們依照攻城戰 TE 的規則，提供可在葛洛麗雅和卡普拉賈登地區使用的各種戰鬥裝備。
+say	[Rental Items Manager]\nI'm sorry but your job class is not allowed to participate in Siege Battles TE.\nI'm afraid I can't offer any items to you.	[租借物品管理員]\n抱歉，你的職業不能參加攻城戰 TE。\n恐怕我沒辦法提供任何物品給你。
+say	You already have too many items to receive a new rental equipment.\nPlease organize your items and try again.	你身上的物品已經太多，無法再領取新的租借裝備。\n請整理物品後再試一次。
+say	We have {*} ready for you.\nSelect the desired item.	我們為你準備了 {*}。\n請選擇想要的物品。
+menu	View other items	查看其他物品
+say	You already have {*}.	你已經有 {*} 了。
+say	Here is {*}.\n^4d4dffThis item is effective for the next 24 hours^000000 and after that it expires.	這是 {*}。\n^4d4dff這件物品在接下來 24 小時內有效^000000，之後就會失效。
+say	Do you need anything else?	還需要什麼嗎？

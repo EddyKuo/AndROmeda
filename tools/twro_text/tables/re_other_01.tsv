@@ -1,0 +1,747 @@
+# source: rathena/npc/re/other/CashShop_Functions.txt
+# source: rathena/npc/re/other/TrainingZone123.txt
+# source: rathena/npc/re/other/adven_boards.txt
+# source: rathena/npc/re/other/clans.txt
+# source: rathena/npc/re/other/dimensional_gap.txt
+# source: rathena/npc/re/other/item_merge.txt
+# source: rathena/npc/re/other/kachua_key.txt
+# source: rathena/npc/re/other/pvp.txt
+# source: rathena/npc/re/other/resetskill.txt
+# source: rathena/npc/re/other/stone_change.txt
+say	[Voice from nowhere]\nAccess to Premium content is only available to those who possess a certain amount of Reset Stones.	[不知從哪傳來的聲音]\n只有持有一定數量輪迴之石碎片的人，才能使用付費內容。
+say	[Voice from nowhere]\nIn order to change to third class, you must bring 1 ^0000CCReset Stone^000000 or have a Premium account.	[不知從哪傳來的聲音]\n要轉職為三轉職業，必須帶來1個^0000CC輪迴之石碎片^000000，或擁有付費帳號。
+say	[Voice from nowhere]\nWould you like to participate in this quest for 1 ^0000CCReset Stone^000000?	[不知從哪傳來的聲音]\n要支付1個^0000CC輪迴之石碎片^000000參加這個任務嗎？
+say	[Voice from nowhere]\nGood luck, adventurer.	[不知從哪傳來的聲音]\n祝你好運，冒險家。
+say	[Voice from nowhere]\nVery well.	[不知從哪傳來的聲音]\n好吧。
+say	[Training Ground Warehouse Soldier]\nWould you like to use the Storage? 1000 Zeny is required to use the training ground Storage. Please select the Storage you wish to use.	[訓練場倉庫士兵]\n要使用倉庫嗎？使用訓練場倉庫需要1000 Zeny。\n請選擇要使用的倉庫。
+menu	�� Storage 1	倉庫 1
+menu	�� Guild Storage	公會倉庫
+menu	�� Cancel	取消
+say	[Training Ground Warehouse Soldier]\nThe guild storage is only available for guild members.	[訓練場倉庫士兵]\n公會倉庫只有公會成員才能使用。
+say	[Training Ground Warehouse Soldier]\nIt seems that it is not yet possible for your guild to use the guild warehouse or you do not have access permissions for the warehouse.\nPlease come back after checking the guild skill and the permission to access the warehouse.	[訓練場倉庫士兵]\n你的公會似乎還不能使用公會倉庫，或是你沒有倉庫的使用權限。\n請確認公會技能和倉庫使用權限後再來。
+say	[Training Ground Warehouse Soldier]\nI am afraid you do not have enough money to settle the fee.\nThe fee is 1000 Zeny.	[訓練場倉庫士兵]\n很抱歉，你的錢不夠付手續費。\n手續費是1000 Zeny。
+say	[Training Ground Warehouse Soldier]\nI will open the guild storage for you then. Have a memorable time!	[訓練場倉庫士兵]\n那我幫你打開公會倉庫。祝你度過難忘的時光！
+say	[Training Ground Warehouse Soldier]\nI am afraid someone else is using the warehouse right now.\nPlease try again after a while.	[訓練場倉庫士兵]\n很抱歉，現在有其他人正在使用倉庫。\n請稍後再試。
+say	[Training Ground Warehouse Soldier]\nI'm sorry, but you\nneed the Novice's\nBasic Skill Level 6 to\nuse the Storage Service.	[訓練場倉庫士兵]\n很抱歉，初學者的基本技能必須達到6級，才能使用倉庫服務。
+say	[Training Ground Warehouse Soldier]\n^4d4dff1000 Zeny is required to use the training grounds Storage.^000000	[訓練場倉庫士兵]\n^4d4dff使用訓練場倉庫需要1000 Zeny。^000000
+say	[Neighborhood Grandmother]\nHohoho- Seeing the young people sweating and working hard makes me feel a bit energized.	[鄰居奶奶]\n呵呵呵～看著年輕人揮汗努力的樣子，我也覺得有精神多了。
+say	[Neighborhood Grandmother]\nOh, by the way. Did you know that?	[鄰居奶奶]\n喔，對了。你知道嗎？
+say	[Neighborhood Grandmother]\nDummies in the training grounds that are strong against physical attacks have a sword icon above their heads, and dummies that are strong against magic attacks have a staff icon above their heads.	[鄰居奶奶]\n訓練場裡的木樁人偶，頭上有劍圖示的是抗物理攻擊，頭上有法杖圖示的是抗魔法攻擊。
+say	[Neighborhood Grandmother]\nIf you know this, you'll be able to hit them harder, right?	[鄰居奶奶]\n知道這點的話，就能打得更痛了吧？
+say	[Fress]\nIf you want to go to Prontera, you can exit through the guards located throughout the area or through the warp portals at 3 and 9 o'clock. Seriously.	[弗雷斯]\n想去普隆德拉的話，可以找附近各處的衛兵出去，或是走3點鐘和9點鐘方向的傳送點。真的。
+say	[Nine Oranges]\nRemember! Once you've chosen a name, it's hard to change, so choose wisely.	[九顆橘子]\n記住！名字一旦決定就很難更改，要好好選喔。
+say	[Nine Oranges]\nBy the way, where's the Undead Dummy?	[九顆橘子]\n話說回來，不死屬性的木樁人偶在哪裡？
+say	[Nine Oranges]\nMy friend said it has a bone icon above its head...? You have to see it first.	[九顆橘子]\n朋友說它頭上有骨頭圖示……？總之要先親眼看看才知道。
+say	[Village ]\nHi! The weather is really nice, isn't it? I came to check out the new training grounds.	[村民]\n嗨！天氣真好，對吧？我是來參觀新訓練場的。
+say	[Village ]\nThe old training grounds weren't bad, but they were actually renting space that beginners had been using for a long time, so there were some inconveniences.	[村民]\n舊的訓練場也不差，只是那裡其實是租用新手們長年使用的場地，所以有些不方便。
+say	[Village ]\nBut they're building such a spacious and nice new training ground. It seems like they're quite financially sound these days!	[村民]\n沒想到他們蓋了這麼寬敞漂亮的新訓練場。看來最近財務狀況挺不錯的嘛！
+say	[Jar Cat]\nIs this your first time at the training grounds? I'll explain myself, as a veteran.	[罈子貓]\n第一次來訓練場嗎？就讓我這個老手來介紹一下吧。
+say	[Jar Cat]\nThere are three training grounds: the basic training ground, the 1/10 training ground, and the 1/100 training ground. I'll leave the differences between each training ground for you to discover for yourself.	[罈子貓]\n訓練場共有三個：基礎訓練場、1/10訓練場和1/100訓練場。\n各訓練場有什麼不同，就留給你自己去發現吧。
+say	[Jar Cat]\nOh, right! To move to another training ground, you can use the warp portals at 3 o'clock and 9 o'clock. Remember!	[罈子貓]\n喔，對了！要移動到其他訓練場，可以使用3點鐘和9點鐘方向的傳送點。要記住喔！
+say	[Little One]\nDad told me! The Dummys with staff icons above their heads are strong against magic!	[小不點]\n爸爸跟我說的！頭上有法杖圖示的木樁人偶很耐魔法！
+say	[Little One]\nSo... if you can defeat those Dummys with magic, you're truly strong, right?!	[小不點]\n所以……能用魔法打倒那些木樁人偶的人，才是真正的強者，對吧？！
+say	[Kekekekereurur]\nThey say training with the Dummys with cat icons above them will help you fight Doram in PvP.	[咯咯咯咯嚕嚕]\n聽說跟頭上有貓咪圖示的木樁人偶練習，PvP時就能對付喵族。
+say	[Kekekekereurur]\nI'm definitely not practicing here after getting beat up by a passing Doram. Remember!	[咯咯咯咯嚕嚕]\n我絕對不是因為被路過的喵族打了一頓，才跑來這裡練習的。記住了！
+say	[Lumberjack]\nWhoosh- Cha-Whoosh- Cha-	[樵夫]\n咻－喀嚓－咻－喀嚓－
+say	[Dong]\nAaaah- Stop! Stop! I'm not a monster. Don't attack me.	[咚]\n啊啊啊－住手！住手！我不是魔物，別打我。
+say	[Dong]\nWhew- Thank you. Some people often mistake me for the monster Mukka, but I'm a cactus from a place called RockRidge.	[咚]\n呼－謝謝你。常有人把我誤認成魔物摩卡，但我是來自洛克理奇的仙人掌。
+say	[Dong]\nIf you visit RockRidge, you can meet our living, breathing Cacti, the Cactus. Come visit. Hahaha.	[咚]\n去洛克理奇的話，就能見到我們這些活生生的仙人掌──凱特族喔。歡迎來玩。哈哈哈。
+say	[Coco]\n?	[可可]\n？
+menu	Look up monsters by floor	依樓層查詢魔物
+menu	Monster Information Retrieval System	魔物情報檢索系統
+menu	Request	委託
+say	[Monster Information Retrieval System]\nThis is Monster Information Retrieval System. Information of the monsters that appear in this dungeon can be searched. Enter Monster Name, including spaces, when searching.	[魔物情報檢索系統]\n這裡是魔物情報檢索系統，可以查詢這個地城出現的魔物情報。\n搜尋時請輸入魔物名稱，包含空格。
+menu	Shadow	暗
+menu	Ghost	念
+menu	Medium	中型
+menu	Small	小型
+menu	Big	大型
+menu	Formless	無形
+menu	Animal	動物
+menu	Plant	植物
+menu	Insect	昆蟲
+menu	Fish	魚貝
+menu	Demon	惡魔
+menu	Demihuman	人形
+menu	Dragon	龍族
+say	[Monster Information Retrieval System]\nNow searching	[魔物情報檢索系統]\n搜尋中
+say	[Monster Information Retrieval System]\nSearch has been completed.\nNow showing the search results.	[魔物情報檢索系統]\n搜尋完成。\n現在顯示搜尋結果。
+say	[Monster Information Retrieval System]	[魔物情報檢索系統]
+say	There is no information available for that monster.\nPlease check your monster name.	沒有這隻魔物的情報。\n請確認魔物名稱。
+say	- Name : {*}\n- Element : {*}\n- Size : {*}\n- Race : {*}\n--------------------------------^FD8D02	- 名稱：{*}\n- 屬性：{*}\n- 體型：{*}\n- 種族：{*}\n--------------------------------^FD8D02
+say	[Monster Information Retrieval System]\nWould you like to search for other monster information?	[魔物情報檢索系統]\n要搜尋其他魔物的情報嗎？
+say	[Monster Information Retrieval System]\nMonster search system will now shut down.	[魔物情報檢索系統]\n魔物搜尋系統即將關閉。
+say	Requested information will appear - There's no problem if it appears	將顯示委託的情報──有顯示出來就沒問題
+say	Operation Error.	運作錯誤。
+say	[Adventurer Group]\nFor more Information on the monsters\nMonster Information Retrieval System\nMust be used.	[冒險家協會]\n想知道更多魔物情報，\n請使用魔物情報檢索系統。
+say	[Ant Hell]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[螞蟻地獄]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Ant Hell]\nAnt Hell dungeon is infested with gigantic insects, when one is attacked others may join the fight.	[螞蟻地獄]\n螞蟻地獄裡滿是巨大的昆蟲，攻擊其中一隻，其他的可能也會加入戰鬥。
+menu	Ant Hell B1	螞蟻地獄 1樓
+menu	Ant Hell B2	螞蟻地獄 2樓
+say	[Ant Hell B1]\n------------ Monster ------------\nFamiliar(24)\nAnt Egg(28)\nDeniro(31)\nPiere(32)\nAndre(33)\nVitata(35)\nGiearth(42)\nMaya Purple(81)\n--------------------------------	[螞蟻地獄 1樓]\n-------------- 魔物 --------------\n吸血蝙蝠(24)\n白蟻幼蟲(28)\n兵蟻(31)\n工蟻(32)\n白蟻(33)\n黑蟻(35)\n基爾瑟(42)\n紫色蟻后(81)\n--------------------------------
+say	<Maya Purple? What the hell difference with Maya! Hand who knows--I wonder Grape killing explorer.>	<紫色蟻后？跟蟻后到底差在哪！誰知道啊──真想宰了牠。探險家葡萄>
+say	[Ant Hell B2]\n------------ Monster ------------\nFamiliar(24)\nAnt Egg(28)\nDeniro(31)\nPiere(32)\nAndre(33)\nVitata(35)\nGiearth(42)\n--------------------------------	[螞蟻地獄 2樓]\n-------------- 魔物 --------------\n吸血蝙蝠(24)\n白蟻幼蟲(28)\n兵蟻(31)\n工蟻(32)\n白蟻(33)\n黑蟻(35)\n基爾瑟(42)\n--------------------------------
+say	<The Queen of ants! Boss Monster Maya! I view it's disgusting - huh? Maya did not get two? Okay I got it. Drop the rock! - Maya love grape explorer>	<螞蟻女王！頭目魔物蟻后！看起來真噁心──咦？蟻后沒有兩隻？好啦我知道了。丟石頭！──愛著蟻后的探險家葡萄>
+say	[Geffen Dungeon]\nCaution! Geffen Dungeon consists of 3 levels that are too dangerous for new adventurers. Please provide information tips to the adventurer group to revise the information.\nRecommended for players around level 60~70.	[吉芬地下密穴]\n注意！吉芬地下密穴共有3層，對新手冒險家來說太危險了。\n若要修正情報，請向冒險家協會提供情報。\n建議等級約60～70的玩家前往。
+say	[Geffen Dungeon]\nWhich part of the dungeon would you like to read about?	[吉芬地下密穴]\n想查看地城的哪個部分？
+menu	Geffen Dungeon B1	吉芬地下密穴 1樓
+menu	Geffen Dungeon B2	吉芬地下密穴 2樓
+menu	Geffen Dungeon B3	吉芬地下密穴 3樓
+say	[Geffen Dungeon B1]\n------------ Monster ------------\nPoison Spore(26)\nPoPoring(30),\nHunter Fly(63)\n--------------------------------	[吉芬地下密穴 1樓]\n-------------- 魔物 --------------\n毒魔菇(26)\n波波利(30),\n赤蒼蠅(63)\n--------------------------------
+say	[Geffen Dungeon B2]\n------------ Monster ------------\nZombie(17)\nDrainliar(47)\nGhoul(61)\nJakk(63)\nNightmare(69)\nOgretooth(114)\n--------------------------------	[吉芬地下密穴 2樓]\n-------------- 魔物 --------------\n腐屍(17)\n紅蝙蝠(47)\n綠腐屍(61)\n南瓜先生(63)\n夢魘(69)\n獸牙怪(114)\n--------------------------------
+say	<This dungeon is home to the rare spawn sword monster Ogretooth.>	<這座地城住著稀有的劍型魔物獸牙怪。>
+say	[Geffen Dungeon B3]\n------------ Monster ------------\nWhisper(34)\nGhoul(61)\nHunter Fly(63)\nNightmare(69)\nDeviruchi(93)\nMarionette(90)\n--------------------------------	[吉芬地下密穴 3樓]\n-------------- 魔物 --------------\n白幽靈(34)\n綠腐屍(61)\n赤蒼蠅(63)\n夢魘(69)\n小惡魔(93)\n傀儡娃娃(90)\n--------------------------------
+say	<The home of demonic ponies, cute demons and puppet demons. If you like demons, you should get in here.>	<這裡是惡魔小馬、可愛小惡魔和人偶惡魔的家。喜歡惡魔的話，一定要進來看看。>
+say	[Glastheim]\nGlast Heim is an enormous dungeon with countless levels. Recommended for adventurers levels 70~130.\n-- Adventurer Group --	[克雷斯特漢姆古城]\n克雷斯特漢姆古城是一座有無數樓層的巨大地城。\n建議等級70～130的冒險家前往。\n-- 冒險家協會 --
+say	[Glastheim]\nThe dungeons consist of several underground levels connected by ancient tunnels. Be prepared for attacks from Undead or demonic monsters within.	[克雷斯特漢姆古城]\n這座地城由多層地下樓層組成，以古老的通道相連。\n請小心裡面不死族和惡魔族魔物的攻擊。
+menu	Glastheim Indoor	克雷斯特漢姆古城 室內
+menu	Glastheim Level B1	古城 1樓
+menu	Glastheim Level B2	古城 2樓
+menu	Glastheim Chivalry B1	古城 騎士團 1樓
+menu	Glastheim Chivalry B2	古城 騎士團 2樓
+menu	Glastheim St. Abbey	古城 修道院
+menu	Glastheim Churchyard	古城 地下公墓
+menu	Glastheim Cave B1	古城 地下洞穴 1樓
+menu	Glastheim Cave B2	古城 地下洞穴 2樓
+menu	Glast Heim Underprison B1	古城 地下監獄 1樓
+menu	Glast Heim Underprison B2	古城 地下監獄 2樓
+menu	Glastheim Culvert B1	古城 地下水道 1樓
+menu	Glastheim Culvert B2	古城 地下水道 2樓
+menu	Glastheim Culvert B3	古城 地下水道 3樓
+menu	Glastheim Culvert B4	古城 地下水道 4樓
+menu	Glastheim Staircase	古城 樓梯密穴
+say	[Glastheim Indoor]\n------------ Monster ------------\nSageworm(70)\nRideword(74)\nDark Frame(76)\nMarionette(90)\nAlice(100)\nWanderer(120)\n--------------------------------	[克雷斯特漢姆古城 室內]\n-------------- 魔物 --------------\n賢者蟲(70)\n飛行魔書(74)\n鏡妖(76)\n傀儡娃娃(90)\n愛麗絲女僕(100)\n邪骸浪人(120)\n--------------------------------
+say	[Glastheim Level B1]\n------------ Monster ------------\nWhisper(34)\nSageworm(70)\nRideword(74)\nDark Frame(76)\nOwl Duke(92)\nAlice(100)\nCarat(103)\nOwl Baron(120)\n--------------------------------\nMiddle 6 o'clock - Level B2\nMiddle 9 o'clock, 3 o'clock, Big 1 o'clock - Under Prison B1	[古城 1樓]\n-------------- 魔物 --------------\n白幽靈(34)\n賢者蟲(70)\n飛行魔書(74)\n鏡妖(76)\n鴞裊首領(92)\n愛麗絲女僕(100)\n卡拉特小丑(103)\n鴞裊男爵(120)\n--------------------------------\n中6點鐘 - 古城 2樓\n中9點鐘、3點鐘、大1點鐘 - 地下監獄 1樓
+say	[Glastheim Level B2]\n------------ Monster ------------\nMimic(59)\nChimera(70)\nRideword(74)\nEvil Druid(80)\nRaydric Archer(82)\nAlice(100)\nOgretooth(114)\nRaydric(115)\nKhalitzburg(118)\nWanderer(120)\nAbysmal Knight(122)\nMysteltainn(130)\n--------------------------------\nBig 6 o'clock - Level B1	[古城 2樓]\n-------------- 魔物 --------------\n邪惡箱(59)\n凱美拉(70)\n飛行魔書(74)\n闇神官(80)\n幽靈弓箭手(82)\n愛麗絲女僕(100)\n獸牙怪(114)\n幽靈劍士(115)\n卡利斯格(118)\n邪骸浪人(120)\n深淵騎士(122)\n弒神者(130)\n--------------------------------\n大6點鐘 - 古城 1樓
+say	[Glastheim Chivalry B1]\n------------ Monster ------------\nGiantWhisper(66)\nRideword(74)\nRaydric Archer(82)\nAlice(100)\nRaydric(115)\nKhalitzburg(118)\nAbysmal Knight(122)\n--------------------------------\nBig 9 o'clock, 12 o'clock, 3 o'clock - Chivalry B2\nMiddle 2 o'clock - Culvert B2	[古城 騎士團 1樓]\n-------------- 魔物 --------------\n巨大白幽靈(66)\n飛行魔書(74)\n幽靈弓箭手(82)\n愛麗絲女僕(100)\n幽靈劍士(115)\n卡利斯格(118)\n深淵騎士(122)\n--------------------------------\n大9點鐘、12點鐘、3點鐘 - 騎士團 2樓\n中2點鐘 - 地下水道 2樓
+say	[Glastheim Chivalry B2]\n------------ Monster ------------\nRaydric Archer(82)\nAlice(100)\nRaydric(115)\nBloody Knight(116)\nKhalitzburg(118)\nAbysmal Knight(122)\nMysteltainn(130)\n--------------------------------\nBig 9 o'clock, 12 o'clock, 3 o'clock - Chivalry B1	[古城 騎士團 2樓]\n-------------- 魔物 --------------\n幽靈弓箭手(82)\n愛麗絲女僕(100)\n幽靈劍士(115)\n血腥騎士(116)\n卡利斯格(118)\n深淵騎士(122)\n弒神者(130)\n--------------------------------\n大9點鐘、12點鐘、3點鐘 - 騎士團 1樓
+say	[Glastheim St. Abbey]\n------------ Monster ------------\nMimic(56)\nGhoul(61)\nWraith(77)\nEvil Druid(80)\nDark Illusion(96)\nDark Priest(98)\n--------------------------------\nBig 11 o'clock, 5 o'clock - Churchyard	[古城 修道院]\n-------------- 魔物 --------------\n邪惡箱(56)\n綠腐屍(61)\n惡靈(77)\n闇神官(80)\n迷幻之王(96)\n暗黑祭司(98)\n--------------------------------\n大11點鐘、5點鐘 - 地下公墓
+say	[Glastheim Churchyard]\n------------ Monster ------------\nZombie(17)\nMimic(56)\nGhoul(61)\nHunter Fly(63)\nWraith(77)\nEvil Druid(80)\nDark Lord(96)MVP\n--------------------------------\nBig 12 o'clock, 6 o'clock - St. Abbey\nBig 9 o'clock - Culvert B2	[古城 地下公墓]\n-------------- 魔物 --------------\n腐屍(17)\n邪惡箱(56)\n綠腐屍(61)\n赤蒼蠅(63)\n惡靈(77)\n闇神官(80)\n黑暗之王(96)MVP\n--------------------------------\n大12點鐘、6點鐘 - 修道院\n大9點鐘 - 地下水道 2樓
+say	<Dark Lord is quite tall. Dark Illusion is also tall. ... Damn.. - Short Explorer Grape>	<黑暗之王好高，迷幻之王也好高……可惡……──矮個子探險家葡萄>
+say	[Glastheim Cave B1]\n------------ Monster ------------\nSting(104)\nArclouze(107)\n--------------------------------\nBig 11 o'clock - Culvert B4\nBig 5 o'clock - Cave B2	[古城 地下洞穴 1樓]\n-------------- 魔物 --------------\n史汀(104)\n捲甲蟲(107)\n--------------------------------\n大11點鐘 - 地下水道 4樓\n大5點鐘 - 地下洞穴 2樓
+say	[Glastheim Cave B2]\n------------ Monster ------------\nGargoyle(100)\nMajoruros(107)\n--------------------------------\nBig 2 o'clock - Cave B1	[古城 地下洞穴 2樓]\n-------------- 魔物 --------------\n蝙蝠弓箭手(100)\n狂暴米諾斯(107)\n--------------------------------\n大2點鐘 - 地下洞穴 1樓
+say	[Glast Heim Underprison B1]\n------------ Monster ------------\nHunter Fly(63)\nZombie Prisoner(89)\nInjustice(95)\nRybio(98)\n--------------------------------\nBig 1 o'clock - Under Prison B2\nBig 8 o'clock - Level B1	[古城 地下監獄 1樓]\n-------------- 魔物 --------------\n赤蒼蠅(63)\n腐屍戰俘(89)\n邪惡使者(95)\n瑞比歐(98)\n--------------------------------\n大1點鐘 - 地下監獄 2樓\n大8點鐘 - 古城 1樓
+say	[Glast Heim Underprison B2]\n------------ Monster ------------\nHunter Fly(63)\nCramp(82)\nSkel Prisoner(91)\nInjustice(95)\nRybio(98)\nPhendark(102)\nZealotus(105)\n--------------------------------\nBig 11 o'clock - Culvert B1\nBig 5 o'clock - Under Prison B1	[古城 地下監獄 2樓]\n-------------- 魔物 --------------\n赤蒼蠅(63)\n藍鼠(82)\n邪骸戰俘(91)\n邪惡使者(95)\n瑞比歐(98)\n阿修羅狂戰士(102)\n艾斯恩魔女(105)\n--------------------------------\n大11點鐘 - 地下水道 1樓\n大5點鐘 - 地下監獄 1樓
+say	[Glastheim Culvert B1]\n------------ Monster ------------\nWhisper(34)\nGargoyle(100)\nArclouze(107)\n--------------------------------\nBig 1 o'clock - Under Prison B2\nBig 8 o'clock - Culvert B2	[古城 地下水道 1樓]\n-------------- 魔物 --------------\n白幽靈(34)\n蝙蝠弓箭手(100)\n捲甲蟲(107)\n--------------------------------\n大1點鐘 - 地下監獄 2樓\n大8點鐘 - 地下水道 2樓
+say	[Glastheim Culvert B2]\n------------ Monster ------------\nCramp(82)\nGargoyle(100)\n--------------------------------\nBig 11 o'clock - Culvert B1\nBig 1 o'clock - Culvert B3\nBig 3 o'clock - Staircase Dungeon\nBig 5 o'clock - Chivalry B1\nBig 7 o'clock - Under Prison B2\nBig 10 o'clock - Churchyard	[古城 地下水道 2樓]\n-------------- 魔物 --------------\n藍鼠(82)\n蝙蝠弓箭手(100)\n--------------------------------\n大11點鐘 - 地下水道 1樓\n大1點鐘 - 地下水道 3樓\n大3點鐘 - 樓梯密穴\n大5點鐘 - 騎士團 1樓\n大7點鐘 - 地下監獄 2樓\n大10點鐘 - 地下公墓
+say	[Glastheim Culvert B3]\n------------ Monster ------------\nGargoyle(100)\nSting(104)\n--------------------------------\nBig 12 o'clock - Culvert B2\nBig 7 o'clock - Culvert B4	[古城 地下水道 3樓]\n-------------- 魔物 --------------\n蝙蝠弓箭手(100)\n史汀(104)\n--------------------------------\n大12點鐘 - 地下水道 2樓\n大7點鐘 - 地下水道 4樓
+say	[Glastheim Culvert B4]\n------------ Monster ------------\nDrainliar(47)\nGargoyle(100)\nAnolian(109)\n--------------------------------\nBig 11 o'clock - Culvert B3\nMiddle 7 o'clock - Cave B1	[古城 地下水道 4樓]\n-------------- 魔物 --------------\n紅蝙蝠(47)\n蝙蝠弓箭手(100)\n虎蜥人(109)\n--------------------------------\n大11點鐘 - 地下水道 3樓\n中7點鐘 - 地下洞穴 1樓
+say	[Glastheim Staircase]\n------------ Monster ------------\nMimic(56)\nWind Ghost(80)\nRaydric Archer(82)\n--------------------------------\nMiddle - Culvert B2\nBig 7 o'clock - Glastheim Field	[古城 樓梯密穴]\n-------------- 魔物 --------------\n邪惡箱(56)\n風魔巫師(80)\n幽靈弓箭手(82)\n--------------------------------\n中央 - 地下水道 2樓\n大7點鐘 - 古城原野
+say	[Magma Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[諾可羅德]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Magma Dungeon]\nNogg road is a B2 dungeon that houses fierce monsters. Inexperienced adventurer should not enter this place. Furthermore roads within the dungeon are very narrow, so be careful to not cause inconvenience to other players.	[諾可羅德]\n諾可羅德是有兇猛魔物棲息的地下2層地城，經驗不足的冒險家不要進入。\n另外，地城裡的路非常狹窄，請小心不要妨礙到其他玩家。
+menu	Magma Dungeon B1	諾可羅德 1樓
+menu	Magma Dungeon B2	諾可羅德 2樓
+say	[Magma Dungeon B1]\n------------ Monster ------------\nGrizzly(66)\nKaho(98)\nExplosion(100)\nBlazer(101)\nLava Golem(103)\n--------------------------------	[諾可羅德 1樓]\n-------------- 魔物 --------------\n暴燄野熊(66)\n卡浩(98)\n爆炎蝙蝠(100)\n火焰妖(101)\n熔岩巨石(103)\n--------------------------------
+say	[Magma Dungeon B2]\n------------ Monster ------------\nGig(100)\nBlazer(101)\nDiabolic(104)\nDeleter (Sky)(105)\nDeleter (Ground)(105)\nNightmare terror(107)\n--------------------------------	[諾可羅德 2樓]\n-------------- 魔物 --------------\n沙漠毒蠍(100)\n火焰妖(101)\n赤焰小惡魔(104)\n七彩飛龍(105)\n七彩地龍(105)\n七彩夢魘(107)\n--------------------------------
+say	<B1 is too hot.. B2 is also hot, but not hot as B1~ - Melted Explorer Grape>	<1樓太熱了……2樓也很熱，但沒有1樓那麼熱～──融化的探險家葡萄>
+say	[Mjolnir Dead Pit]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[妙勒尼廢礦]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Mjolnir Dead Pit]\nMjolnir Dead Pit is a dungeon comprised of B3 levels. This place is designed for beginner to intermediate adventurers. Adventurers may want to visit this dungeon to obtain Various ores can be found in this dungeon.	[妙勒尼廢礦]\n妙勒尼廢礦是地下3層的地城，適合新手到中階的冒險家。\n這座地城可以找到各種礦石，想取得礦石的冒險家可以來看看。
+menu	Mjolnir Dead Pit B1	妙勒尼廢礦 1樓
+menu	Mjolnir Dead Pit B2	妙勒尼廢礦 2樓
+menu	Mjolnir Dead Pit B3	妙勒尼廢礦 3樓
+say	[Mjolnir Dead Pit B1]\n------------ Monster ------------\nTarou(22)\nFamiliar(24)\nMartin(39)\n--------------------------------	[妙勒尼廢礦 1樓]\n-------------- 魔物 --------------\n白鼠(22)\n吸血蝙蝠(24)\n土撥鼠(39)\n--------------------------------
+say	[Mjolnir Dead Pit B2]\n------------ Monster ------------\nMartin(39)\nGiearth(42)\nSkel Worker(44)\nDrainliar(47)\n--------------------------------	[妙勒尼廢礦 2樓]\n-------------- 魔物 --------------\n土撥鼠(39)\n基爾瑟(42)\n邪骸礦工(44)\n紅蝙蝠(47)\n--------------------------------
+say	<B2 of the dungeon is practically a labyrinth of tunnels created by Skel Workers. Be careful to not to get lost in the labyrinth. I didn't have any problem, but you might have some. - Expert Navigator Explorer Grape>	<地城2樓幾乎是邪骸礦工挖出來的隧道迷宮。小心別在迷宮裡迷路了。我是沒什麼問題啦，但你可能就難說了。──導航專家探險家葡萄>
+say	[Mjolnir Dead Pit B3]\n------------ Monster ------------\nMartin(39)\nGiearth(42)\nSkel Worker(44)\nMyst(49)\nCramp(82)\n--------------------------------	[妙勒尼廢礦 3樓]\n-------------- 魔物 --------------\n土撥鼠(39)\n基爾瑟(42)\n邪骸礦工(44)\n麥斯特(49)\n藍鼠(82)\n--------------------------------
+say	<Monsters regularly surround you in mass numbers. It happens all the time !! I'm glad I brought flywings. Phew ~ - Ragged Explorer Grape>	<魔物常常成群包圍過來，一直都是這樣！！還好我有帶蒼蠅翅膀。呼～──衣衫襤褸的探險家葡萄>
+say	[Forest of Labyrinth]\nA twisty, turny maze with varying levels of monsters within.\n-- Adventurer Group --	[迷宮森林]\n彎彎曲曲的迷宮，裡面有各種等級的魔物。\n-- 冒險家協會 --
+say	[Forest of Labyrinth]\nForest of Labyrinth is comprised of B3 floors, where various monsters reside in 1, 2, B3. Be well prepared before venturing to this dungeon.	[迷宮森林]\n迷宮森林共有3層，1、2、3樓都有各式各樣的魔物棲息。\n前往這座地城前請做好萬全準備。
+menu	Forest of Labyrinth B1	迷宮森林 1樓
+menu	Forest of Labyrinth B2	迷宮森林 2樓
+menu	Forest of Labyrinth B3	迷宮森林 3樓
+say	[Forest of Labyrinth B1]\n------------ Monster ------------\nPoring(1)\nLunatic(3)\nPupa(4)\nChonchon(5)\nFabre(6)\nRocker(15)\nBoa(18)\nStainer(21)\nCreamy(23)\nCaramel(25)\nBigfoot(29)\nSmokie(29)\nPoPoring(30)\nHorn(32)\nCoco(38)\nYoyo(38)\nMartin(39)\nWolf(45)\nArgos(47)\nSteel Chonchon(48)\nChoco(48)\nSavage(59)\nDustiness(62)\nHunter Fly(63)\nMantis(65)\nSide Winder(70)\nArgiope(75)\nVagabond Wolf(93)\n--------------------------------	[迷宮森林 1樓]\n-------------- 魔物 --------------\n波利(1)\n瘋兔(3)\n蟲蛹(4)\n蒼蠅(5)\n綠棉蟲(6)\n蝗蟲(15)\n青蛇(18)\n瓢蟲(21)\n克瑞米(23)\n刺蝟蟲(25)\n大腳熊(29)\n狸貓(29)\n波波利(30)\n鍬形蟲(32)\n松鼠(38)\n溜溜猴(38)\n土撥鼠(39)\n狼(45)\n艾斯蜘蛛(47)\n綠蒼蠅(48)\n巧克猴(48)\n野豬(59)\n獵蠅(62)\n赤蒼蠅(63)\n螳螂(65)\n黑蛇(70)\n艾吉歐蜈蚣(75)\n流浪之狼(93)\n--------------------------------
+say	[Forest of Labyrinth B2]\n------------ Monster ------------\nBigfoot(29)\nPoPoring(30)\nSasquatch(72)\nLeib Olmai(87)\n--------------------------------	[迷宮森林 2樓]\n-------------- 魔物 --------------\n大腳熊(29)\n波波利(30)\n雪熊(72)\n狂暴大腳熊(87)\n--------------------------------
+say	[Forest of Labyrinth B3]\n------------ Monster ------------\nVocal(18)\nPoPoring(30)\nEclipse(31)\nMastering(42)\nBaphomet Jr.(57)\nHunter Fly(63)\nMantis(65)\nSide Winder(70)\nStem Worm(84)\nGhostring(90)\nKiller Mantis(91)\nVagabond Wolf(93)\n--------------------------------	[迷宮森林 3樓]\n-------------- 魔物 --------------\n搖滾蝗蟲(18)\n波波利(30)\n藍瘋兔(31)\n波利之王(42)\n小巴風特(57)\n赤蒼蠅(63)\n螳螂(65)\n黑蛇(70)\n灰森靈(84)\n幽靈波利(90)\n狂暴螳螂(91)\n流浪之狼(93)\n--------------------------------
+say	<Looking at all those Baphomet Jr., Don't you think Baphomet is vigorous? No? - Jealous Explorer Grape>	<看到那麼多小巴風特，你不覺得巴風特精力很旺盛嗎？不覺得？──嫉妒的探險家葡萄>
+say	[Forest of Labyrinth]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[迷宮森林]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Forest of Labyrinth B2]\n------------ Monster ------------\nSmokie(29)\nPoPoring(30)\nSasquatch(72)\nLeib Olmai(87)\n--------------------------------	[迷宮森林 2樓]\n-------------- 魔物 --------------\n狸貓(29)\n波波利(30)\n雪熊(72)\n狂暴大腳熊(87)\n--------------------------------
+say	[Sphinx]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[人面獅身像]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Sphinx]\nSphinx is comprised of 5 underground floors. This dungeon's difficulty is appropriate for intermediate to expert adventurers. All monsters in this dungeon are aggressive, so adventurers are advised to have a method to escape in emergencies.	[人面獅身像]\n人面獅身像共有地下5層，難度適合中階到高階的冒險家。\n這座地城的魔物都是主動攻擊型，建議冒險家準備好緊急脫逃的手段。
+menu	Sphinx B1	人面獅身像 地下1樓
+menu	Sphinx B2	人面獅身像 地下2樓
+menu	Sphinx B3	人面獅身像 地下3樓
+menu	Sphinx B4	人面獅身像 地下4樓
+menu	Sphinx B5	人面獅身像 地下5樓
+say	[Sphinx B1]\n------------ Monster ------------\nDrainliar(47)\nMatyr(58)\nZerom(70)\nRequiem(71)\n--------------------------------	[人面獅身像 地下1樓]\n-------------- 魔物 --------------\n紅蝙蝠(47)\n黑狐(58)\n傑洛米(70)\n諾可伊(71)\n--------------------------------
+say	[Sphinx B2]\n------------ Monster ------------\nDrainliar(47)\nMatyr(58)\nZerom(70)\nRequiem(71)\n--------------------------------	[人面獅身像 地下2樓]\n-------------- 魔物 --------------\n紅蝙蝠(47)\n黑狐(58)\n傑洛米(70)\n諾可伊(71)\n--------------------------------
+say	[Sphinx B3]\n------------ Monster ------------\nMimic(56)\nMatyr(58)\nMarduk(73)\nPasana(79)\n--------------------------------	[人面獅身像 地下3樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n黑狐(58)\n馬爾杜克(73)\n帕莎納(79)\n--------------------------------
+say	[Sphinx B4]\n------------ Monster ------------\nMimic(56)\nMinorous(58)\nPasana(79)\nAnubis(105)\n--------------------------------	[人面獅身像 地下4樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n米洛斯(58)\n帕莎納(79)\n胡狼頭神(105)\n--------------------------------
+say	[Sphinx B5]\n------------ Monster ------------\nMimic(56)\nMatyr(58)\nSide Winder(70)\nPasana(79)\nPharaoh(85)\nAnubis(105)\n--------------------------------	[人面獅身像 地下5樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n黑狐(58)\n黑蛇(70)\n帕莎納(79)\n法老王(85)\n胡狼頭神(105)\n--------------------------------
+say	<Selling Pharaoh Mask~ Oops.. Sorry, when I saw Pharaoh, I remembered a bard's farfetched story. - Frozen Explorer Grape>	<法老王面具大拍賣～啊……抱歉，看到法老王就想起某個吟遊詩人的胡說八道。──凍僵的探險家葡萄>
+say	[Clock Tower Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[鐘塔]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Clock Tower Dungeon]\nClock Tower Dungeon is comprised of B4 ground floors and B4 underground floors. Warp points inside the dungeon are complex, sending adventurers to random locations. Exercise caution to not get lost inside the dungeon.	[鐘塔]\n鐘塔共有地上4層和地下4層。地城內的傳送點很複雜，會把冒險家送到隨機的位置。\n請小心別在地城裡迷路。
+menu	Ground Floor B1	地上1樓
+menu	Ground Floor B2	地上2樓
+menu	Ground Floor B3	地上3樓
+menu	Ground Floor B4	地上4樓
+menu	Underground Floor B1	地下1樓
+menu	Underground Floor B2	地下2樓
+menu	Underground Floor B3	地下3樓
+menu	Underground Floor B4	地下4樓
+say	[Clock Tower Dungeon Ground Floor B1]\n------------ Monster ------------\nRideword(74)\nPunk(82)\nBathory(86)\nTower Keeper(90)\n--------------------------------	[鐘塔 地上1樓]\n-------------- 魔物 --------------\n飛行魔書(74)\n朽魔(82)\n巫婆(86)\n鐘塔守護者(90)\n--------------------------------
+say	[Clock Tower Dungeon Ground Floor B2]\n------------ Monster ------------\nMimic(56)\nRideword(74)\nClock(81)\nPunk(82)\nTower Keeper(90)\nElder(92)\n--------------------------------	[鐘塔 地上2樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n飛行魔書(74)\n古鐘魔(81)\n朽魔(82)\n鐘塔守護者(90)\n邪靈魔導士(92)\n--------------------------------
+say	[Clock Tower Dungeon Ground Floor B3]\n------------ Monster ------------\nMimic(56)\nRideword(74)\nAlarm(88)\nTower Keeper(90)\n--------------------------------	[鐘塔 地上3樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n飛行魔書(74)\n鐘怪(88)\n鐘塔守護者(90)\n--------------------------------
+say	[Clock Tower Dungeon Ground Floor B4]\n------------ Monster ------------\nWhisper(34)\nMimic(56)\nRideword(74)\nClock(81)\nAlarm(88)\nTower Keeper(90)\nOwl Duke(92)\nElder(92)\n--------------------------------	[鐘塔 地上4樓]\n-------------- 魔物 --------------\n白幽靈(34)\n邪惡箱(56)\n飛行魔書(74)\n古鐘魔(81)\n鐘怪(88)\n鐘塔守護者(90)\n鴞裊首領(92)\n邪靈魔導士(92)\n--------------------------------
+say	<Owl Duke's lightning bolt hurts! - Bankrupt Explorer Grape>	<鴞裊首領的雷擊好痛！──破產的探險家葡萄>
+say	[Clock Tower Dungeon Underground Floor B1]\n------------ Monster ------------\nDrainliar(47)\nArclouze(107)\n--------------------------------	[鐘塔 地下1樓]\n-------------- 魔物 --------------\n紅蝙蝠(47)\n捲甲蟲(107)\n--------------------------------
+say	[Clock Tower Dungeon Underground Floor B2]\n------------ Monster ------------\nBrilight(71)\nOrc Archer(78)\nHigh Orc(81)\nArclouze(107)\n--------------------------------	[鐘塔 地下2樓]\n-------------- 魔物 --------------\n伊特瓢蟲(71)\n獸人弓箭手(78)\n獸人戰士長(81)\n捲甲蟲(107)\n--------------------------------
+say	[Clock Tower Dungeon Underground Floor B3]\n------------ Monster ------------\nDrainliar(47)\nCramp(82)\nPenomena(85)\n--------------------------------	[鐘塔 地下3樓]\n-------------- 魔物 --------------\n紅蝙蝠(47)\n藍鼠(82)\n梅納海葵(85)\n--------------------------------
+say	[Clock Tower Dungeon Underground Floor B4]\n------------ Monster ------------\nWhisper(34)\nBathory(86)\nJoker(90)\n--------------------------------	[鐘塔 地下4樓]\n-------------- 魔物 --------------\n白幽靈(34)\n巫婆(86)\n裘卡(90)\n--------------------------------
+say	<Bathory.. is it a grandma? girl? it'd be better if it was a girl? Don't you agree? - Starsand hunting Explorer Grape>	<巫婆……是老奶奶？還是少女？是少女比較好吧？你不覺得嗎？──獵星星沙的探險家葡萄>
+say	[Orc Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[獸人地下洞穴]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Orc Dungeon]\nOrc Dungeon is comprised of 2 floors. Monsters that appear in this dungeon are not strong individually, but adventurers may be overwhelmed by the number. Holy element weapons will make adventurer's life easier in this dungeon. You can also utilize Priest skill, Aspersio.	[獸人地下洞穴]\n獸人地下洞穴共有2層。這裡的魔物單隻不強，但冒險家可能會被數量壓垮。\n帶聖屬性武器會輕鬆很多，也可以利用祭司的技能「撒水祈福」。
+menu	Orc Dungeon B1	獸人地下洞穴 1樓
+menu	Orc Dungeon B2	獸人地下洞穴 2樓
+say	[Orc Dungeon B1]\n------------ Monster ------------\nFamiliar(24)\nDrainliar(47)\nSteel Chonchon(48)\nOrc Zombie(51)\nOrc Skeleton(53)\n--------------------------------	[獸人地下洞穴 1樓]\n-------------- 魔物 --------------\n吸血蝙蝠(24)\n紅蝙蝠(47)\n綠蒼蠅(48)\n獸人腐屍(51)\n邪骸獸人(53)\n--------------------------------
+say	[Orc Dungeon B2]\n------------ Monster ------------\nDrainliar(47)\nSteel Chonchon(48)\nOrc Skeleton(53)\nZenorc(54)\nOrc Archer(78)\n--------------------------------	[獸人地下洞穴 2樓]\n-------------- 魔物 --------------\n紅蝙蝠(47)\n綠蒼蠅(48)\n邪骸獸人(53)\n茲諾克(54)\n獸人弓箭手(78)\n--------------------------------
+say	<Why are there so many monsters?? There are way too many... - Irritated Explorer Grape>	<為什麼魔物這麼多？？也太多了吧……──煩躁的探險家葡萄>
+say	[Juperos Ruins]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[優配擂斯廢墟]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Juperos Ruins]\nJuperos Ruins is comprised to 2 floors that can be accessed normally, and 1 center floor that can only be accessed by completing specific challenges.	[優配擂斯廢墟]\n優配擂斯廢墟有2層可以正常進入，另外還有1層中心部，必須完成特定挑戰才能進入。
+menu	Juperos Ruins B1	優配擂斯廢墟 1樓
+menu	Juperos Ruins B2	優配擂斯廢墟 2樓
+menu	Juperos Ruins Center	優配擂斯中心部
+say	[Juperos Ruins B1]\n------------ Monster ------------\nVenatu (Green)(113)\nVenatu (Purple)(113)\nVenatu (Orange)(113)\nVenatu (Blue)(113)\nDimik (Green)(116)\nDimik (Blue)(116)\nDimik (Orange)(116)\nDimik (Red)(116)\n--------------------------------	[優配擂斯廢墟 1樓]\n-------------- 魔物 --------------\n綠凡娜圖(113)\n褐凡娜圖(113)\n橘凡娜圖(113)\n藍凡娜圖(113)\n暴風迪靡克(116)\n冰凍迪靡克(116)\n崩裂迪靡克(116)\n火燄迪靡克(116)\n--------------------------------
+say	[Juperos Ruins B2]\n------------ Monster ------------\nVenatu (Green)(113)\nVenatu (Purple)(113)\nVenatu (Orange)(113)\nVenatu (Blue)(113)\nApocalipse(121)\n--------------------------------	[優配擂斯廢墟 2樓]\n-------------- 魔物 --------------\n綠凡娜圖(113)\n褐凡娜圖(113)\n橘凡娜圖(113)\n藍凡娜圖(113)\n阿修羅機械戰士(121)\n--------------------------------
+say	[Juperos Ruins Center]\n------------ Monster ------------\nVenatu (Green)(113)\nVenatu (Purple)(113)\nVenatu (Orange)(113)\nDimik (Green)(116)\nDimik (Blue)(116)\nDimik (Orange)(116)\nDimik (Red)(116)\nArchdam(119)\n--------------------------------	[優配擂斯中心部]\n-------------- 魔物 --------------\n綠凡娜圖(113)\n褐凡娜圖(113)\n橘凡娜圖(113)\n暴風迪靡克(116)\n冰凍迪靡克(116)\n崩裂迪靡克(116)\n火燄迪靡克(116)\n阿克坦(119)\n--------------------------------
+say	<Whoever that's reading this! Have you seen MVP monster, Vesper?? I can't understand! How is that a brute? Just how could it be... - Conspiracy suspecting Explorer Grape>	<正在看這段文字的人！你看過MVP魔物貝思波嗎？？我真搞不懂！那怎麼會是動物型？到底怎麼可能……──懷疑有陰謀的探險家葡萄>
+say	[Izlude Undersea Tunnel]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[海底洞穴]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Izlude Undersea Tunnel]\nByalan Island's Undersea Tunnel is comprised of 6 floors. This dungeon is appropriate for beginners to expert adventurers. Most monsters in this dungeon are water element, therefore having wind element weapons will prove to be helpful.	[海底洞穴]\n拜亞蘭島的海底洞穴共有6層，適合新手到高階的冒險家。\n這座地城的魔物大多是水屬性，帶風屬性武器會很有幫助。
+menu	Izlude Undersea Tunnel B1	海底洞穴 1樓
+menu	Izlude Undersea Tunnel B2	海底洞穴 2樓
+menu	Izlude Undersea Tunnel B3	海底洞穴 3樓
+menu	Izlude Undersea Tunnel B4	海底洞穴 4樓
+menu	Izlude Undersea Tunnel B5	海底洞穴 5樓
+menu	Izlude Undersea Tunnel B6	海底洞穴 6樓
+say	[Izlude Undersea Tunnel B1]\n------------ Monster ------------\nHydra(34)\nPlankton(40)\nKukre(42)\nMarina(42)\nVadon(45)\n--------------------------------	[海底洞穴 1樓]\n-------------- 魔物 --------------\n海葵(34)\n漂浮蟲(40)\n庫克雷(42)\n水母(42)\n螃蟹(45)\n--------------------------------
+say	[Izlude Undersea Tunnel B2]\n------------ Monster ------------\nHydra(34)\nPlankton(40)\nKukre(42)\nMarina(42)\nVadon(45)\nCornutus(48)\n--------------------------------	[海底洞穴 2樓]\n-------------- 魔物 --------------\n海葵(34)\n漂浮蟲(40)\n庫克雷(42)\n水母(42)\n螃蟹(45)\n卡那多斯(48)\n--------------------------------
+say	[Izlude Undersea Tunnel B3]\n------------ Monster ------------\nHydra(34)\nMarse(47)\nCornutus(48)\nObeaune(53)\nMerman(60)\n--------------------------------	[海底洞穴 3樓]\n-------------- 魔物 --------------\n海葵(34)\n烏賊(47)\n卡那多斯(48)\n人魚(53)\n人魚士兵(60)\n--------------------------------
+say	[Izlude Undersea Tunnel B4]\n------------ Monster ------------\nHydra(34)\nMarine Sphere(51)\nPhen(52)\nMarc(56)\nSwordfish(57)\nMerman(60)\n--------------------------------	[海底洞穴 4樓]\n-------------- 魔物 --------------\n海葵(34)\n氣泡蟲(51)\n劍魚(52)\n馬克(56)\n異變魚(57)\n人魚士兵(60)\n--------------------------------
+say	[Izlude Undersea Tunnel B5]\n------------ Monster ------------\nHydra(34)\nMarine Sphere(51)\nSwordfish(57)\nDeviace(60)\nMerman(60)\nStrouf(61)\n--------------------------------	[海底洞穴 5樓]\n-------------- 魔物 --------------\n海葵(34)\n氣泡蟲(51)\n異變魚(57)\n狄奧斯(60)\n人魚士兵(60)\n海神(61)\n--------------------------------
+say	<Where is this? You don't know? Are you scared? This is definitely underwater, but I can breathe. Did I just grow gills out of nowhere? - Silly Explorer Grape>	<這是哪裡？你不知道？會怕嗎？這裡明明是水底，我卻能呼吸。難道我突然長出鰓了？──傻乎乎的探險家葡萄>
+say	[Izlude Undersea Tunnel B6]\n------------ Monster ------------\nLamp Rey(110)\nSquidgitte(113)\nOcto Pot(115)\nKing Kray(117)\n--------------------------------	[海底洞穴 6樓]\n-------------- 魔物 --------------\n賽杜拉(110)\n深海電鰻(113)\n醬缸章魚(115)\n大腳龍蝦(117)\n--------------------------------
+say	<Kraken is a squid? But why does it have octopus legs?! A.. Amazing..? - Visiting Explorer Grape>	<魔鬼大烏賊是烏賊？那為什麼會有章魚腳？！好……好神奇……？──來參觀的探險家葡萄>
+say	[Toy Factory]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[玩具工廠]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Toy Factory]\nToy Factory is comprised of 2 floors. Strong monsters sometimes appear within the dungeon. This dungeon is appropriate for leisure adventure experience, however some caution should be exercised.	[玩具工廠]\n玩具工廠共有2層，地城裡有時會出現強大的魔物。\n這座地城適合輕鬆體驗冒險，不過還是要小心一點。
+menu	Toy Factory B1	玩具工廠 1樓
+menu	Toy Factory B2	玩具工廠 2樓
+say	[Toy Factory B1]\n------------ Monster ------------\nPoring(1)\nDrops(2)\nPoPoring(30)\nCookie (Green)(35)\nMarin(37)\nCookie (Red)(37)\nMyst Case(39)\nMastering(42)\nChepet(42)\nAngeling(77)\n--------------------------------	[玩具工廠 1樓]\n-------------- 魔物 --------------\n波利(1)\n土波利(2)\n波波利(30)\n綠餅人(35)\n冰波利(37)\n甜餅人(37)\n邪惡禮盒(39)\n波利之王(42)\n魔靈娃娃(42)\n天使波利(77)\n--------------------------------
+say	<Do you think Porings are cute? Would you change your mind if you met Angeling? It loves harassing people. Be wary of Angeling beginners! Be wary! That's all~ - Orc masked explorer grape>	<你覺得波利很可愛嗎？遇到天使波利之後還會這麼想嗎？牠最愛欺負人了。新手要小心天使波利！要小心！就這樣～──戴獸人面具的探險家葡萄>
+say	[Toy Factory B2]\n------------ Monster ------------\nCookie (Green)(35)\nCookie (Red)(37)\nMyst Case(39)\nCruiser(41)\n--------------------------------	[玩具工廠 2樓]\n-------------- 魔物 --------------\n綠餅人(35)\n甜餅人(37)\n邪惡禮盒(39)\n玩具士兵(41)\n--------------------------------
+say	<I approached a new monster out of sheer curiosity. I actually witnessed it. Stormy Knight with red nose with christmas stockings on its feet, commandeering cookie monsters!! I might just become its fan. - Thick glove-wearing explorer Grape>	<我出於好奇靠近了一隻新魔物，結果親眼看到了──紅鼻子、腳上套著聖誕襪的冰暴騎士，正在指揮餅人魔物們！！我說不定要變成牠的粉絲了。──戴厚手套的探險家葡萄>
+say	[Sunken Ship]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[沈船]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Sunken Ship]\nSunken Ship is not completely submerged in water, allowing access to a total of 2 floors. Despite the size of the map, many monsters appear in this dungeon. Exercise caution inside the dungeon.	[沈船]\n沈船並沒有完全沉入水中，總共可以進入2層。\n地圖雖小，卻有很多魔物出沒，在地城裡請多加小心。
+menu	Sunken Ship B1	沈船 1樓
+menu	Sunken Ship B2	沈船 2樓
+say	[Sunken Ship B1]\n------------ Monster ------------\nPoison Spore(26)\nHydra(34)\nWhisper(34)\nKukre(42)\nPirate Skeleton(48)\n--------------------------------	[沈船 1樓]\n-------------- 魔物 --------------\n毒魔菇(26)\n海葵(34)\n白幽靈(34)\n庫克雷(42)\n邪骸海盜(48)\n--------------------------------
+say	[Sunken Ship B2]\n------------ Monster ------------\nHydra(34)\nWhisper(34)\nKukre(42)\nPirate Skeleton(48)\nMimic(56)\nPenomena(85)\nGhostring(90)\nMarionette(90)\nWanderer(120)\n--------------------------------	[沈船 2樓]\n-------------- 魔物 --------------\n海葵(34)\n白幽靈(34)\n庫克雷(42)\n邪骸海盜(48)\n邪惡箱(56)\n梅納海葵(85)\n幽靈波利(90)\n傀儡娃娃(90)\n邪骸浪人(120)\n--------------------------------
+say	<Ghostring runs away when it sees me.. It must be shy. Former captain of this sunken ship is also very rude. Pfft~! - Jealous of Captain's hat, Explorer Grape>	<幽靈波利一看到我就跑走……一定是害羞了。這艘沈船的前任船長也很沒禮貌。哼～！──羨慕船長帽的探險家葡萄>
+say	[Comodo East Cave, Mao]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[克魔島東邊洞穴馬吾]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Comodo East Cave, Mao]\nEast Cave, Mao is a tunnel that leads to Papuchicha Forest. This place is popular for highly sought after cards, Thara Frog and Hydra. Visit this place if you are in dire need of zeny.	[克魔島東邊洞穴馬吾]\n東邊洞穴馬吾是通往帕普奇卡森林的隧道。\n這裡以搶手的達拉蛙卡片和海葵卡片出名，急需Zeny的話就來這裡吧。
+say	[Comodo East Cave, Mao]\n------------ Monster ------------\nHydra(34)\nThara Frog(40)\nMegalodon(46)\nNereid(98)\n--------------------------------	[克魔島東邊洞穴馬吾]\n-------------- 魔物 --------------\n海葵(34)\n達拉蛙(40)\n邪骸食人魚(46)\n奈利蟲(98)\n--------------------------------
+say	<Thara Frog.. It's just a frog right? Ew.. It looks hideous.. - Frog loving Explorer Grape>	<達拉蛙……不就是青蛙嗎？噁……長得好醜……──愛青蛙的探險家葡萄>
+say	[Comodo West Cave, Karu]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[克魔島西邊洞穴加露]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Comodo West Cave, Karu]\nThis dungeon introduces Medusa monster that will surely cause you to turn to stone if you look at it in the eyes. There are no other exits in this cave.	[克魔島西邊洞穴加露]\n這座地城有魔物米杜沙，只要和牠對上眼，一定會被石化。\n這個洞窟沒有其他出口。
+say	[Comodo West Cave, Karu]\n------------ Monster ------------\nMerman(60)\nPest(89)\nNereid(98)\nMedusa(102)\n--------------------------------	[克魔島西邊洞穴加露]\n-------------- 魔物 --------------\n人魚士兵(60)\n單眼蟲(89)\n奈利蟲(98)\n米杜沙(102)\n--------------------------------
+say	<Tao Gunka? That monster with huge face? How strong is it? It's weak.. very weak.. Oh!! It might be strong for you.. - Trolling Explorer Grape>	<塔奧群卡？那隻臉超大的魔物？有多強？很弱……超弱的……喔！！對你來說可能很強吧……──愛嘴人的探險家葡萄>
+say	[Comodo North Cave, Ruande]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[克魔島北邊洞穴盧安達]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Comodo North Cave, Ruande]\nAdventurers can reach Umbala by going through Ruande cave. Stalactic Golem monster can only be seen in this cave.	[克魔島北邊洞穴盧安達]\n冒險家可以穿過盧安達洞穴抵達汶巴拉。\n魔物鐘乳巨石怪只有在這個洞窟才看得到。
+say	[Comodo North Cave, Ruande]\n------------ Monster ------------\nHydra(34)\nMegalith(65)\nTri Joint(66)\nStalactic Golem(68)\nNereid(98)\n--------------------------------	[克魔島北邊洞穴盧安達]\n-------------- 魔物 --------------\n海葵(34)\n邪惡摩艾(65)\n三葉蟲(66)\n鐘乳巨石怪(68)\n奈利蟲(98)\n--------------------------------
+say	<Stalactic Golem? Phew~ Why did I come here? Ah! That's right I came here to go to Umbala..!! - Passing explorer Grape>	<鐘乳巨石怪？呼～我來這裡幹嘛？啊！對了，我是要去汶巴拉的……！！──路過的探險家葡萄>
+say	[Payon Cave]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[斐揚洞穴]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Payon Cave]\nPayon Cave is comprised of 5 floors. Most monsters are Undead or Demon. Holy property weapons will prove to be useful in this dungeon.	[斐揚洞穴]\n斐揚洞穴共有5層，魔物大多是不死族或惡魔族。\n在這座地城裡，聖屬性武器會很有用。
+menu	Payon Cave B1	斐揚洞穴 1樓
+menu	Payon Cave B2	斐揚洞穴 2樓
+menu	Payon Cave B3	斐揚洞穴 3樓
+menu	Payon Cave B4	斐揚洞穴 4樓
+menu	Payon Cave B5	斐揚洞穴 5樓
+say	[Payon Cave B1]\n------------ Monster ------------\nZombie(17)\nFamiliar(24)\nSkeleton(27)\nPoPoring(30)\n--------------------------------	[斐揚洞穴 1樓]\n-------------- 魔物 --------------\n腐屍(17)\n吸血蝙蝠(24)\n邪骸戰士(27)\n波波利(30)\n--------------------------------
+say	[Payon Cave B2]\n------------ Monster ------------\nSoldier Skeleton(34)\nDrainliar(47)\nArcher Skeleton(50)\nEggyra(53)\n--------------------------------	[斐揚洞穴 2樓]\n-------------- 魔物 --------------\n邪骸士兵(34)\n紅蝙蝠(47)\n邪骸弓箭手(50)\n轉轉蛋(53)\n--------------------------------
+say	[Payon Cave B3]\n------------ Monster ------------\nMandragora(13)\nPoPoring(30)\nSoldier Skeleton(34)\nHydra(34)\nArcher Skeleton(50)\nMunak(58)\nBongun(59)\nNine Tail(72)\n--------------------------------	[斐揚洞穴 3樓]\n-------------- 魔物 --------------\n曼陀羅魔花(13)\n波波利(30)\n邪骸士兵(34)\n海葵(34)\n邪骸弓箭手(50)\n僵屍(58)\n妖道(59)\n九尾狐(72)\n--------------------------------
+say	[Payon Cave B4]\n------------ Monster ------------\nMandragora(13)\nHydra(34)\nGreatest General(55)\nMunak(58)\nBongun(59)\nSohee(64)\nGiantWhisper(66)\nNine Tail(72)\n--------------------------------	[斐揚洞穴 4樓]\n-------------- 魔物 --------------\n曼陀羅魔花(13)\n海葵(34)\n將軍魔碑(55)\n僵屍(58)\n妖道(59)\n鬼女(64)\n巨大白幽靈(66)\n九尾狐(72)\n--------------------------------
+say	[Payon Cave B5]\n------------ Monster ------------\nArcher Skeleton(50)\nGreatest General(55)\nHorong(66)\nDokebi(68)\nNine Tail(72)\nAm Mut(76)\nSkeleton General(88)\n--------------------------------	[斐揚洞穴 5樓]\n-------------- 魔物 --------------\n邪骸弓箭手(50)\n將軍魔碑(55)\n鬼火(66)\n土人(68)\n九尾狐(72)\n狂暴小土人(76)\n邪骸戰士長(88)\n--------------------------------
+say	<Cat O'Nine Tails wears an underwear, but I'm not wearing one. Hey you over there, don't just watch!! - Extremely embarrassed Explorer Grape>	<狂暴月夜貓有穿內褲，我卻沒穿。喂，那邊的，不要光站著看啦！！──超級害羞的探險家葡萄>
+say	[Pyramid]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[金字塔]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Pyramid]\nPyramid is comprised of B4 ground floors and B3 underground floors. This dungeon is appropriate for beginner to expert adventurers. Thief Guild is located in underground B1 floor.	[金字塔]\n金字塔共有地上4層和地下2層，適合新手到高階的冒險家。\n盜賊公會就在地下1樓。
+menu	Pyramid Ground Floor B1	金字塔 1樓
+menu	Pyramid Ground Floor B2	金字塔 2樓
+menu	Pyramid Ground Floor B3	金字塔 3樓
+menu	Pyramid Ground Floor B4	金字塔 4樓
+menu	Pyramid Underground Floor B2	金字塔 地下1樓
+menu	Pyramid Underground Floor B3	金字塔 地下2樓
+say	[Pyramid Ground Floor B1]\n------------ Monster ------------\nFamiliar(24)\nPoPoring(30)\n--------------------------------	[金字塔 1樓]\n-------------- 魔物 --------------\n吸血蝙蝠(24)\n波波利(30)\n--------------------------------
+say	[Pyramid Ground Floor B2]\n------------ Monster ------------\nPoPoring(30)\nSoldier Skeleton(34)\nDrainliar(47)\nArcher Skeleton(50)\nMummy(55)\nIsis(59)\n--------------------------------	[金字塔 2樓]\n-------------- 魔物 --------------\n波波利(30)\n邪骸士兵(34)\n紅蝙蝠(47)\n邪骸弓箭手(50)\n木乃伊(55)\n蛇女伊絲(59)\n--------------------------------
+say	[Pyramid Ground Floor B3]\n------------ Monster ------------\nDrainliar(47)\nVerit(52)\nMummy(55)\nMimic(56)\nMatyr(58)\n--------------------------------	[金字塔 3樓]\n-------------- 魔物 --------------\n紅蝙蝠(47)\n畢萊特(52)\n木乃伊(55)\n邪惡箱(56)\n黑狐(58)\n--------------------------------
+say	[Pyramid Ground Floor B4]\n------------ Monster ------------\nMummy(55)\nMimic(56)\nMatyr(58)\nIsis(59)\nAncient Mummy(114)\n--------------------------------	[金字塔 4樓]\n-------------- 魔物 --------------\n木乃伊(55)\n邪惡箱(56)\n黑狐(58)\n蛇女伊絲(59)\n狂暴木乃伊(114)\n--------------------------------
+say	<King of the pyramid! I should change his bandages. His bandages have turned purple over the ages. He's dangerous? It's ok~ It's ok~ - Bandage carrying Explorer Grape>	<金字塔之王！真想幫他換繃帶，他的繃帶經年累月都變成紫色了。很危險？沒事～沒事～──帶著繃帶的探險家葡萄>
+say	[Pyramid Underground Floor B2]\n------------ Monster ------------\nVerit(52)\nMummy(55)\nMinorous(58)\n--------------------------------	[金字塔 地下1樓]\n-------------- 魔物 --------------\n畢萊特(52)\n木乃伊(55)\n米洛斯(58)\n--------------------------------
+say	[Pyramid Underground Floor B3]\n------------ Monster ------------\nVerit(52)\nMimic(56)\nArclouze(107)\nAncient Mummy(114)\n--------------------------------	[金字塔 地下2樓]\n-------------- 魔物 --------------\n畢萊特(52)\n邪惡箱(56)\n捲甲蟲(107)\n狂暴木乃伊(114)\n--------------------------------
+say	<There's an MVP monster that attacks while sitting on its chair. He must have been very lazy. It didn't even move from the spot. That happens to be sometimes. - Lazy Explorer Grape>	<有隻MVP魔物坐在椅子上攻擊，一定是懶得要命，連動都不動一下。偶爾也會有這種事啦。──懶惰的探險家葡萄>
+say	[Abyss Lake Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[深淵湖水 地下洞穴]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Abyss Lake Dungeon]\nAbyss Lake Dungeon is comprised of B3 floors, and monsters in this dungeon are mostly Dragon race. Prepare yourself before venturing into this dungeon.	[深淵湖水 地下洞穴]\n深淵湖水地下洞穴共有3層，魔物大多是龍族。\n前往這座地城前請做好準備。
+menu	Abyss Lake Dungeon B1	深淵湖水 地下洞穴 1樓
+menu	Abyss Lake Dungeon B2	深淵湖水 地下洞穴 2樓
+menu	Abyss Lake Dungeon B3	深淵湖水 地下洞穴 3樓
+say	[Abyss Lake Dungeon B1]\n------------ Monster ------------\nMimic(56)\nNovus (Red)(84)\nPenomena(85)\nNovus (Yellow)(90)\nAncient Mimic(112)\nDragon Egg(119)\nFerus (Red)(126)\nFerus (Green)(126)\n--------------------------------	[深淵湖水 地下洞穴 1樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n諾博斯(84)\n梅納海葵(85)\n黃諾博斯(90)\n狂暴邪惡箱(112)\n龍蛋(119)\n紅貝勒斯(126)\n綠貝勒斯(126)\n--------------------------------
+say	[Abyss Lake Dungeon B2]\n------------ Monster ------------\nMimic(56)\nNovus (Red)(84)\nNovus (Yellow)(90)\nAncient Mimic(112)\nDragon Egg(119)\nFerus (Red)(126)\nAcidus (Gold)(130)\nAcidus (Blue)(130)\n--------------------------------	[深淵湖水 地下洞穴 2樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n諾博斯(84)\n黃諾博斯(90)\n狂暴邪惡箱(112)\n龍蛋(119)\n紅貝勒斯(126)\n俄希托斯(130)\n灰俄希托斯(130)\n--------------------------------
+say	[Abyss Lake Dungeon B3]\n------------ Monster ------------\nMimic(56)\nAncient Mimic(112)\nDragon Egg(119)\nHydrolancer(121)\nFerus (Red)(126)\nFerus (Green)(126)\nAcidus (Gold)(130)\nAcidus (Blue)(130)\n--------------------------------	[深淵湖水 地下洞穴 3樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n狂暴邪惡箱(112)\n龍蛋(119)\n三頭龍(121)\n紅貝勒斯(126)\n綠貝勒斯(126)\n俄希托斯(130)\n灰俄希托斯(130)\n--------------------------------
+say	<Detardeurus is so big!! Doesn't it look strong? If you are not interested, nevermind. - Eager to ride the dragon, Explorer Grape>	<迪塔勒泰晤勒斯好大隻！！看起來很強吧？沒興趣的話就算了。──想騎龍的探險家葡萄>
+say	[Einbech Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[艾音貝赫礦山]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Einbech Dungeon]\nEinbech Dungeon is comprised of 2 floors, and most of the monsters that appear in this dungeon are Formless. Prepare before venturing into this dungeon.	[艾音貝赫礦山]\n艾音貝赫礦山共有2層，出現的魔物大多是無形。\n前往這座地城前請做好準備。
+menu	Einbech Dungeon 1f	艾音貝赫礦山 1樓
+menu	Einbech Dungeon 2f	艾音貝赫礦山 2樓
+say	[Einbech Dungeon 1f]\n------------ Monster ------------\nPorcellio(85)\nNoxious(87)\nVenomous(87)\nPitman(90)\nWaste Stove(92)\nUngoliant(94)\n--------------------------------	[艾音貝赫礦山 1樓]\n-------------- 魔物 --------------\n三葉鐵甲蟲(85)\n廢氣魔(87)\n毒液魔(87)\n礦工魔(90)\n廢鐵暖爐(92)\n溫古力安特(94)\n--------------------------------
+say	[Einbech Dungeon 2f]\n------------ Monster ------------\nTeddy Bear(91)\nWaste Stove(92)\nMineral(96)\nObsidian(97)\n--------------------------------	[艾音貝赫礦山 2樓]\n-------------- 魔物 --------------\n玩偶熊(91)\n廢鐵暖爐(92)\n礦石魔(96)\n黑曜石(97)\n--------------------------------
+say	<RSX-0806 ... That name is complex. - Intelligent Explorer Grape>	<RSX-0806……這名字好複雜。──聰明的探險家葡萄>
+say	[Ice Cave]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[冰洞穴]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Ice Cave]\nIce Cave is comprised of B3 floors, and most monsters within the dungeon are Water element. Prepare before venturing into this dungeon.	[冰洞穴]\n冰洞穴共有3層，地城裡的魔物大多是水屬性。\n前往這座地城前請做好準備。
+menu	Ice Cave B1	冰洞穴 1樓
+menu	Ice Cave B2	冰洞穴 2樓
+menu	Ice Cave B3	冰洞穴 3樓
+say	[Ice Cave B1]\n------------ Monster ------------\nRoween(95)\nSiroma(98)\nMuscipular(105)\nGazeti(106)\n--------------------------------	[冰洞穴 1樓]\n-------------- 魔物 --------------\n土狼(95)\n小雪獸(98)\n吃人草(105)\n蓋俄斯提(106)\n--------------------------------
+say	[Ice Cave B2]\n------------ Monster ------------\nSiroma(98)\nIceicle(100)\nSnowier(103)\nGazeti(106)\nIce Titan(110)\n--------------------------------	[冰洞穴 2樓]\n-------------- 魔物 --------------\n小雪獸(98)\n冰柱(100)\n雪獸(103)\n蓋俄斯提(106)\n冰巨人(110)\n--------------------------------
+say	[Ice Cave B3]\n------------ Monster ------------\nIceicle(100)\nSnowier(103)\nGazeti(106)\nIce Titan(110)\n--------------------------------	[冰洞穴 3樓]\n-------------- 魔物 --------------\n冰柱(100)\n雪獸(103)\n蓋俄斯提(106)\n冰巨人(110)\n--------------------------------
+say	<Rare monster Ktullanux.. Sigh.. Even it's name is complex.. How would Ktullanux ice shave taste like? - Ice shave hungering Explorer Grape>	<稀有魔物水晶龍……唉……連名字都這麼複雜……水晶龍做成的剉冰會是什麼味道呢？──想吃剉冰的探險家葡萄>
+say	[Thor Volcano Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[托爾火山洞穴]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Thor Volcano Dungeon]\nThor Volcano Dungeon is comprised of B3 floors, and the monsters that appear in this dungeon are mostly Fire element. Prepare before venturing into this dungeon.	[托爾火山洞穴]\n托爾火山洞穴共有3層，出現的魔物大多是火屬性。\n前往這座地城前請做好準備。
+menu	Thor Volcano Dungeon B1	托爾火山洞穴 1樓
+menu	Thor Volcano Dungeon B2	托爾火山洞穴 2樓
+menu	Thor Volcano Dungeon B3	托爾火山洞穴 3樓
+say	[Thor Volcano Dungeon B1]\n------------ Monster ------------\nMagmaring(110)\nImp(129)\nBow Guardian(132)\nSword Guardian(133)\nKasa(135)\nByorgue(135)\nSalamander(138)\n--------------------------------	[托爾火山洞穴 1樓]\n-------------- 魔物 --------------\n岩漿波利(110)\n炙燄魔(129)\n弓箭手監護人魔物(132)\n劍士監護人魔物(133)\n火鳥(135)\n漂流浪人(135)\n火蜥蝪(138)\n--------------------------------
+say	[Thor Volcano Dungeon B2]\n------------ Monster ------------\nKaho(98)\nMagmaring(110)\nKnocker(126)\nImp(129)\nBow Guardian(132)\nSword Guardian(133)\nSalamander(138)\n--------------------------------	[托爾火山洞穴 2樓]\n-------------- 魔物 --------------\n卡浩(98)\n岩漿波利(110)\n礦坑小精靈(126)\n炙燄魔(129)\n弓箭手監護人魔物(132)\n劍士監護人魔物(133)\n火蜥蝪(138)\n--------------------------------
+say	[Thor Volcano Dungeon B3]\n------------ Monster ------------\nBow Guardian(132)\nSword Guardian(133)\nKasa(135)\nByorgue(135)\nSalamander(138)\n--------------------------------	[托爾火山洞穴 3樓]\n-------------- 魔物 --------------\n弓箭手監護人魔物(132)\n劍士監護人魔物(133)\n火鳥(135)\n漂流浪人(135)\n火蜥蝪(138)\n--------------------------------
+say	<Young explorer~ Why are you here in Thor Volcano Dungeon~ Why are you crying~ Wah~ Wah~ Ifrit is scalding hot~ - Thor Sauna representative explorer Grape>	<年輕的探險家～你為什麼在托爾火山洞穴～為什麼在哭～哇～哇～伊夫利特燙死人～──托爾三溫暖代表探險家葡萄>
+say	[Odin Temple]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[奧丁神殿]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Odin Temple]\nOdin Temple is comprised of 3 areas , and most monsters that appear here have fast movement speed. Be prepared to get ambushed by multiple monsters.	[奧丁神殿]\n奧丁神殿共有3個區域，這裡的魔物大多移動速度很快。\n請做好被多隻魔物突襲的準備。
+menu	Odin Temple West	奧丁神殿西區
+menu	Odin Temple South	奧丁神殿南區
+menu	Odin Temple North	奧丁神殿北區
+say	[Odin Temple West]\n------------ Monster ------------\nBreeze(92)\nPlasma (Blue)(115)\nPlasma (Green)(116)\nPlasma (Purple)(117)\nPlasma (Red)(118)\nPlasma (Yellow)(119)\nSkogul(126)\nFrus(128)\n--------------------------------	[奧丁神殿西區]\n-------------- 魔物 --------------\n微風(92)\n藍色等離子體(115)\n綠色等離子體(116)\n紫色等離子體(117)\n紅色等離子體(118)\n黃色等離子體(119)\n皮影魔(126)\n彩色皮影魔(128)\n--------------------------------
+say	[Odin Temple South]\n------------ Monster ------------\nPlasma (Yellow)(119)\nSkogul(126)\nFrus(128)\nSkeggiold (Black)(131)\nSkeggiold (Blue)(131)\nValkyrie(141)\n--------------------------------	[奧丁神殿南區]\n-------------- 魔物 --------------\n黃色等離子體(119)\n皮影魔(126)\n彩色皮影魔(128)\n黑方體惡魔(131)\n褐方體惡魔(131)\n巴基力 蘭特克力斯(141)\n--------------------------------
+say	[Odin Temple North]\n------------ Monster ------------\nPlasma (Yellow)(119)\nSkogul(126)\nFrus(128)\nSkeggiold (Black)(131)\nSkeggiold (Blue)(131)\nValkyrie(141)\n--------------------------------	[奧丁神殿北區]\n-------------- 魔物 --------------\n黃色等離子體(119)\n皮影魔(126)\n彩色皮影魔(128)\n黑方體惡魔(131)\n褐方體惡魔(131)\n巴基力 蘭特克力斯(141)\n--------------------------------
+say	<Valkyrie Randgris, how I wish to be wrapped around your soft wings - Dreamy explorer Grape>	<女武神蘭特克力斯，真想被妳柔軟的翅膀包覆──作夢中的探險家葡萄>
+say	[Starlight Reef]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[星光珊瑚礁]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Starlight Reef]\nStarlight Reef introduces rather weak monsters. Be careful around Red Eruma monsters as it will assist other monsters in its vicinity. Prepare before venturing into this dungeon.	[星光珊瑚礁]\n星光珊瑚礁的魔物都比較弱，但要小心紅海星，牠會支援附近的其他魔物。\n前往這座地城前請做好準備。
+menu	Starlight Reef	星光珊瑚礁
+say	[Starlight Reef]\n------------ Monster ------------\nCrab(43)\nShellfish(50)\nAster(50)\nSiorava(87)\nRed Eruma(91)\nWild Rider(95)\n--------------------------------	[星光珊瑚礁]\n-------------- 魔物 --------------\n卡拉蟹(43)\n貝殼魔靈(50)\n海星(50)\n胖胖波利(87)\n紅海星(91)\n野貓騎士(95)\n--------------------------------
+say	<Wild Rider..? Huh? Is it a cat? Why is a cat riding on a swordfish? - Mounted on picky, explorer Grape>	<野貓騎士……？咦？是貓嗎？為什麼貓會騎在旗魚上？──騎著大嘴鳥的探險家葡萄>
+say	[Geffenia]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[葛帔尼亞]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Geffenia Section {*}]\nAncient Elf's lost city, Geffenia is comprised of 4 sections. Most monsters that appear in this dungeon are strong, so be prepared before you venture into this dungeon.	[葛帔尼亞 第{*}區]\n古代精靈失落的城市葛帔尼亞共有4個區域。\n這座地城的魔物大多很強，前往前請做好準備。
+menu	Geffenia Section 1	葛帔尼亞 第1區
+menu	Geffenia Section 2	葛帔尼亞 第2區
+menu	Geffenia Section 3	葛帔尼亞 第3區
+menu	Geffenia Section 4	葛帔尼亞 第4區
+say	[Geffenia Section 1]\n------------ Monster ------------\nExecutioner(101)\nFalse Angel(105)\nOgretooth(114)\nBloody Knight(116)\nMini Demon(117)\nVioly(118)\nSuccubus(118)\nIncubus(120)\nAbysmal Knight(122)\nMysteltainn(130)\n--------------------------------	[葛帔尼亞 第1區]\n-------------- 魔物 --------------\n行刑者(101)\n偽天使(105)\n獸牙怪(114)\n血腥騎士(116)\n狂暴小惡魔(117)\n薇歐莉(118)\n惡魔女僕(118)\n惡魔侍者(120)\n深淵騎士(122)\n弒神者(130)\n--------------------------------
+say	[Geffenia Section 2]\n------------ Monster ------------\nExecutioner(101)\nFalse Angel(105)\nOgretooth(114)\nBloody Knight(116)\nMini Demon(117)\nVioly(118)\nSuccubus(118)\nIncubus(120)\nAbysmal Knight(122)\nMysteltainn(130)\n--------------------------------	[葛帔尼亞 第2區]\n-------------- 魔物 --------------\n行刑者(101)\n偽天使(105)\n獸牙怪(114)\n血腥騎士(116)\n狂暴小惡魔(117)\n薇歐莉(118)\n惡魔女僕(118)\n惡魔侍者(120)\n深淵騎士(122)\n弒神者(130)\n--------------------------------
+say	[Geffenia Section 3]\n------------ Monster ------------\nExecutioner(101)\nFalse Angel(105)\nOgretooth(114)\nBloody Knight(116)\nMini Demon(117)\nVioly(118)\nSuccubus(118)\nIncubus(120)\nAbysmal Knight(122)\nMysteltainn(130)\n--------------------------------	[葛帔尼亞 第3區]\n-------------- 魔物 --------------\n行刑者(101)\n偽天使(105)\n獸牙怪(114)\n血腥騎士(116)\n狂暴小惡魔(117)\n薇歐莉(118)\n惡魔女僕(118)\n惡魔侍者(120)\n深淵騎士(122)\n弒神者(130)\n--------------------------------
+say	[Geffenia Section 4]\n------------ Monster ------------\nExecutioner(101)\nFalse Angel(105)\nOgretooth(114)\nBloody Knight(116)\nMini Demon(117)\nVioly(118)\nSuccubus(118)\nIncubus(120)\nAbysmal Knight(122)\nMysteltainn(130)\n--------------------------------	[葛帔尼亞 第4區]\n-------------- 魔物 --------------\n行刑者(101)\n偽天使(105)\n獸牙怪(114)\n血腥騎士(116)\n狂暴小惡魔(117)\n薇歐莉(118)\n惡魔女僕(118)\n惡魔侍者(120)\n深淵騎士(122)\n弒神者(130)\n--------------------------------
+say	<Hey Incubus~ Look at... Ugh... - Embarrassed Explorer Grape>	<嘿，惡魔侍者～看這邊……呃……──尷尬的探險家葡萄>
+say	[Nameless Island St. Abbey]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[無名島修道院]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Nameless Island St. Abbey]\nNameless Island St. Abbey is comprised of 3 floors, and most monsters that appear in this dungeon are Undead or demon. Prepare before venturing into this dungeon.	[無名島修道院]\n無名島修道院共有3層，魔物大多是不死族或惡魔族。\n前往這座地城前請做好準備。
+menu	Nameless Island St. Abbey 1F	無名島修道院 1樓
+menu	Nameless Island St. Abbey 2F	無名島修道院 地下1樓
+menu	Nameless Island St. Abbey 3F	無名島修道院 地下2樓
+say	[Nameless Island St. Abbey 1F]\n------------ Monster ------------\nGhoul(61)\nHell Poodle(115)\nFlame Skull(121)\nRagged Zombie(123)\nZombie Slaughter(124)\nBanshee(130)\n--------------------------------	[無名島修道院 1樓]\n-------------- 魔物 --------------\n綠腐屍(61)\n地獄貴賓狗(115)\n火焰骷髏頭(121)\n襤褸腐屍(123)\n屠殺腐屍(124)\n惡耗女妖(130)\n--------------------------------
+say	[Nameless Island St. Abbey 2F]\n------------ Monster ------------\nFlame Skull(121)\nRagged Zombie(123)\nZombie Slaughter(124)\nNecromancer(133)\n--------------------------------	[無名島修道院 地下1樓]\n-------------- 魔物 --------------\n火焰骷髏頭(121)\n襤褸腐屍(123)\n屠殺腐屍(124)\n行妖術者(133)\n--------------------------------
+say	<Do you know how scary a Bishop can be when it becomes fallen..? Hibram.. I saw it.. - All knowing Explorer Grape>	<你知道墮落的大神官有多可怕嗎……？悉潘……我看到了……──無所不知的探險家葡萄>
+say	[Nameless Island St. Abbey 3F]\n------------ Monster ------------\nFlame Skull(121)\nBanshee(130)\nNecromancer(133)\n--------------------------------	[無名島修道院 地下2樓]\n-------------- 魔物 --------------\n火焰骷髏頭(121)\n惡耗女妖(130)\n行妖術者(133)\n--------------------------------
+say	<Beelzebub is not a Steel Chonchon, because Chonchons are weak. ... ... ... Run away! - Fleeing Explorer Grape>	<詛咒蠅可不是綠蒼蠅，綠蒼蠅很弱的。…………快逃！──逃跑中的探險家葡萄>
+say	[Somatology Laboratory]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[活體實驗研究所]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Somatology Laboratory]\nSomatology Laboratory is comprised of 3 floors, and monsters that appear are mostly Demi-human. These monsters are very powerful so be sure to explore with another adventurer.	[活體實驗研究所]\n活體實驗研究所共有3層，出現的魔物大多是人形。\n這些魔物非常強大，請務必和其他冒險家一起探索。
+menu	Somatology Laboratory 1F	活體實驗研究所 地下1樓
+menu	Somatology Laboratory 2F	活體實驗研究所 地下2樓
+menu	Somatology Laboratory 3F	活體實驗研究所 地下3樓
+say	[Somatology Laboratory 1F]\n------------ Monster ------------\nMetaling(81)\nAnopheles(95)\nRemover(121)\nWickebine Tres(132)\nErrende Ebecee(133)\nLaurell Weinder(133)\nArmeyer Dinze(134)\nKavach Icarus(135)\nGemini-S58(135)\nEgnigem Cenia(136)\n--------------------------------	[活體實驗研究所 地下1樓]\n-------------- 魔物 --------------\n金屬波利(81)\n瘧蚊(95)\n消防魔(121)\n闇●盜賊(132)\n闇●服事(133)\n闇●魔法師(133)\n闇●商人(134)\n闇●弓箭手(135)\n雙子星-S58(135)\n闇●劍士(136)\n--------------------------------
+say	[Somatology Laboratory 2F]\n------------ Monster ------------\nRemover(121)\nWickebine Tres(132)\nErrende Ebecee(133)\nLaurell Weinder(133)\nArmeyer Dinze(134)\nKavach Icarus(135)\nGemini-S58(135)\nEgnigem Cenia(136)\nEremes Guile(140)\n--------------------------------	[活體實驗研究所 地下2樓]\n-------------- 魔物 --------------\n消防魔(121)\n闇●盜賊(132)\n闇●服事(133)\n闇●魔法師(133)\n闇●商人(134)\n闇●弓箭手(135)\n雙子星-S58(135)\n闇●劍士(136)\n闇●十字刺客(140)\n--------------------------------
+say	<There are even places like these.. Conducting experiments on human specimen.. MVP Egnigem Cenia... She's.. - Tearful Explorer Grape>	<居然有這種地方……拿人類當實驗體……MVP闇●劍士 賽尼亞……她……──含淚的探險家葡萄>
+say	[Somatology Laboratory 3F]\n------------ Monster ------------\nEremes Guile(140)\nMargaretha Sorin(140)\nCecil Damon(141)\nKathryne Keyron(141)\nSeyren Windsor(142)\nHoward Alt-Eisen(142)\n--------------------------------	[活體實驗研究所 地下3樓]\n-------------- 魔物 --------------\n闇●十字刺客(140)\n闇●神官(140)\n闇●神射手(141)\n闇●超魔導師(141)\n闇●騎士領主(142)\n闇●神工匠(142)\n--------------------------------
+say	<I've finally reached here.. Who's conducting these experiments.. What did they do to these people? Eremes.. Margaretha.. Cecil.. Kathryne.. Seyren.. Howard.. ... - Extremely tearful explorer Grape>	<我終於來到這裡了……是誰在做這些實驗……他們對這些人做了什麼？艾勒梅斯……瑪嘉雷特……賽西爾……凱特莉娜……賽依連……哈沃德……──淚流滿面的探險家葡萄>
+say	Holy Ground\n- High Priest Zhed -	聖域\n- 傑德 大神官 -
+say	[Holy Ground]\nOnly those that have requested permission from High Priest Zhed may enter this dungeon. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[聖域]\n只有向傑德大神官申請許可的人，才能進入這座地城。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Holy Ground]\nHoly Ground is comprised of 5 floors, and monsters that appear in this dungeon use magic skills. Prepare before venturing into this dungeon.	[聖域]\n聖域共有5層，這座地城的魔物會使用魔法技能。\n前往這座地城前請做好準備。
+menu	Holy Ground 1F	拉赫神殿聖域 1區
+menu	Holy Ground 2F	拉赫神殿聖域 2區
+menu	Holy Ground 3F	拉赫神殿聖域 3區
+menu	Holy Ground 4F	拉赫神殿聖域 4區
+menu	Holy Ground 5F	拉赫神殿聖域 5區
+say	[Holy Ground 1F]\n------------ Monster ------------\nGremlin(118)\nBeholder(120)\nHodremlin(122)\nVanberk(123)\nIsilla(124)\n--------------------------------	[拉赫神殿聖域 1區]\n-------------- 魔物 --------------\n小妖精(118)\n惡魔之眼(120)\n異型(122)\n潘貝勒克(123)\n伊西拉(124)\n--------------------------------
+say	[Holy Ground 2F]\n------------ Monster ------------\nGremlin(118)\nBeholder(120)\nHodremlin(122)\nVanberk(123)\nIsilla(124)\nSeeker(124)\n--------------------------------	[拉赫神殿聖域 2區]\n-------------- 魔物 --------------\n小妖精(118)\n惡魔之眼(120)\n異型(122)\n潘貝勒克(123)\n伊西拉(124)\n紅惡魔之眼(124)\n--------------------------------
+say	[Holy Ground 3F]\n------------ Monster ------------\nGremlin(118)\nBeholder(120)\nHodremlin(122)\nSeeker(124)\n--------------------------------	[拉赫神殿聖域 3區]\n-------------- 魔物 --------------\n小妖精(118)\n惡魔之眼(120)\n異型(122)\n紅惡魔之眼(124)\n--------------------------------
+say	[Holy Ground 4F]\n------------ Monster ------------\nHodremlin(122)\nSeeker(124)\nEchio(126)\nAgav(128)\n--------------------------------	[拉赫神殿聖域 4區]\n-------------- 魔物 --------------\n異型(122)\n紅惡魔之眼(124)\n埃奇歐(126)\n阿卡布(128)\n--------------------------------
+say	[Holy Ground 5F]\n------------ Monster ------------\nHodremlin(122)\nIsilla(124)\nSeeker(124)\nEchio(126)\nAgav(128)\n--------------------------------	[拉赫神殿聖域 5區]\n-------------- 魔物 --------------\n異型(122)\n伊西拉(124)\n紅惡魔之眼(124)\n埃奇歐(126)\n阿卡布(128)\n--------------------------------
+say	<Gloom Under Night's eyes are so round and cute. I want to make it my pet.. But what's its taming item? I probably can't tame it then.. - Hopeful Explorer Grape>	<幽暗夢魘的眼睛圓滾滾的好可愛，好想把牠當寵物……可是馴服道具是什麼呢？那大概沒辦法馴服了吧……──滿懷希望的探險家葡萄>
+say	- Your ^0000FFLuxurious Keycard^000000resonates with Signpost and uncovers new information. -	- 你的^0000FF華麗的鑰匙卡^000000與告示牌產生共鳴，顯示出新的情報。 -
+say	Kiel Hyre Academy students cannot enter here.	啟 海伊洛學院的學生不得進入此處。
+say	[Robot Factory]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[機械娃娃工廠]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Robot Factory]\nRobot Factory is comprised of 2 floors, and monsters that appear here are mostly formless. Constant monster self destructs to repel any invaders, so be cautious.	[機械娃娃工廠]\n機械娃娃工廠共有2層，出現的魔物大多是無形。\n恆量魔會自爆來擊退入侵者，請小心。
+menu	Robot Factory 1F	機械娃娃工廠 1樓
+menu	Robot Factory 2F	機械娃娃工廠 2樓
+say	[Robot Factory 1F]\n------------ Monster ------------\nAlice(100)\nConstant(108)\nAliot(112)\nAliza(112)\nAlicel(115)\n--------------------------------	[機械娃娃工廠 1樓]\n-------------- 魔物 --------------\n愛麗絲女僕(100)\n恆量魔(108)\n愛麗俄(112)\n愛麗莎(112)\n愛麗瑟(115)\n--------------------------------
+say	[Robot Factory 2F]\n------------ Monster ------------\nKiel(90)\nConstant(108)\nAliot(112)\nAliza(112)\nAlicel(115)\n--------------------------------	[機械娃娃工廠 2樓]\n-------------- 魔物 --------------\n齊爾(90)\n恆量魔(108)\n愛麗俄(112)\n愛麗莎(112)\n愛麗瑟(115)\n--------------------------------
+say	<I don't know why but there are 2 types of Kiel. Kiel and Kiel-D-01... Kiel-D-01 is the newer version of the two.. Should I request Kiel to make me a robot too? - Greedy Explorer Grape>	<不知道為什麼齊爾有2種，齊爾和齊爾-D-01……齊爾-D-01是比較新的版本……要不要也請齊爾幫我做個機器人呢？──貪心的探險家葡萄>
+say	[Thanatos Tower Guide]	[死亡之塔導覽]
+say	Thanatos Tower is comprised of 12 floors, but only 3 floors are open to the public. If you wish to progress, you must have signed a contract with '^0000FFRenkenber^000000'.	死亡之塔共有12層，但只開放3層給一般人。\n想繼續前進的話，必須先和「^0000FF雷根貝勒^000000」簽訂契約。
+say	[Thanatos Tower Guide]\nAccording to the information there are a total of 12 floors. Prepare for all kinds of situation before venturing in this dungeon....	[死亡之塔導覽]\n根據情報，這裡總共有12層。\n前往這座地城前，請做好應付各種狀況的準備……
+say	[Public Announcement]\nPlease don't touch it. Only those that have a contract with '^0000FFRenkenber^000000' can progress.	[公告]\n請勿觸摸。只有和「^0000FF雷根貝勒^000000」簽訂契約的人才能前進。
+say	Thanatos Tower is comprised of 12 floors, but only 3 floors are open to the public. If you wish to progress, you must have signed a contract with'^0000FFRenkenber^000000'.	死亡之塔共有12層，但只開放3層給一般人。\n想繼續前進的話，必須先和「^0000FF雷根貝勒^000000」簽訂契約。
+say	[Thanatos Tower Guide]\nAccording to the information there are a total of 12 floors. Prepare for all kinds of situation before venturing in this dungeon.	[死亡之塔導覽]\n根據情報，這裡總共有12層。\n前往這座地城前，請做好應付各種狀況的準備。
+say	[Thanatos Tower Guide]\nYou have signed the contract with '^0000FFRenkenber^000000', the following information are now available. To revise the information, contact Adventurer Group or '^0000FFRenkenber^000000'with information tip.\n-- Adventurer Group --	[死亡之塔導覽]\n你已和「^0000FF雷根貝勒^000000」簽訂契約，現在可以查看以下情報。\n若要修正情報，請帶著情報向冒險家協會或「^0000FF雷根貝勒^000000」聯絡。\n-- 冒險家協會 --
+say	[Thanatos Tower Guide]\nPlease choose an appropriate floor for monster information.	[死亡之塔導覽]\n請選擇要查看魔物情報的樓層。
+menu	Thanatos Tower 1F	死亡之塔 1樓
+menu	Thanatos Tower 2F	死亡之塔 2樓
+menu	Thanatos Tower 3F	死亡之塔 3樓
+menu	Thanatos Tower 4F	死亡之塔 4樓
+menu	Thanatos Tower 5F	死亡之塔 5樓
+menu	Thanatos Tower 6F	死亡之塔 6樓
+menu	Thanatos Tower 7F	死亡之塔 7樓
+menu	Thanatos Tower 8F	死亡之塔 8樓
+menu	Thanatos Tower 9F	死亡之塔 9樓
+menu	Thanatos Tower 10F	死亡之塔 10樓
+menu	Thanatos Tower 11F	死亡之塔 11樓
+menu	Thanatos Tower 12F	死亡之塔 12樓
+menu	Thanatos Tower Top Floor	死亡之塔 頂樓
+say	[Thanatos Tower 1F]\n------------ Monster ------------\nMimic(56)\nRideword(74)\nAlice(100)\nPlasma (Green)(116)\nLady Solace(123)\n--------------------------------	[死亡之塔 1樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n飛行魔書(74)\n愛麗絲女僕(100)\n綠色等離子體(116)\n慰勞者(123)\n--------------------------------
+say	[Thanatos Tower 2F]\n------------ Monster ------------\nMimic(56)\nRideword(74)\nElder(92)\nAlice(100)\nAncient Mimic(112)\nDeath Word(114)\nPlasma (Blue)(116)\nBaroness of Retribution(121)\n--------------------------------	[死亡之塔 2樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n飛行魔書(74)\n邪靈魔導士(92)\n愛麗絲女僕(100)\n狂暴邪惡箱(112)\n死亡魔書(114)\n藍色等離子體(116)\n代行刑者(121)\n--------------------------------
+say	[Thanatos Tower 3F]\n------------ Monster ------------\nMimic(56)\nRideword(74)\nElder(92)\nAncient Mimic(112)\nDeath Word(114)\nPlasma (Purple)(117)\nMistress of Shelter(125)\n--------------------------------	[死亡之塔 3樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n飛行魔書(74)\n邪靈魔導士(92)\n狂暴邪惡箱(112)\n死亡魔書(114)\n紫色等離子體(117)\n安息者(125)\n--------------------------------
+say	[Thanatos Tower 4F]\n------------ Monster ------------\nMimic(56)\nRideword(74)\nOwl Duke(92)\nElder(92)\nAncient Mimic(112)\nDeath Word(114)\nPlasma (Red)(118)\nOwl Baron(120)\nDame of Sentinel(127)\n--------------------------------	[死亡之塔 4樓]\n-------------- 魔物 --------------\n邪惡箱(56)\n飛行魔書(74)\n鴞裊首領(92)\n邪靈魔導士(92)\n狂暴邪惡箱(112)\n死亡魔書(114)\n紅色等離子體(118)\n鴞裊男爵(120)\n監視者(127)\n--------------------------------
+say	[Thanatos Tower 5F]\n------------ Monster ------------\nOwl Duke(92)\nElder(92)\nAncient Mimic(112)\nDeath Word(114)\nPlasma (Blue)(115)\nPlasma (Green)(116)\nPlasma (Purple)(117)\nPlasma (Red)(118)\nOwl Baron(120)\nDolor of Thanatos(129)\n--------------------------------	[死亡之塔 5樓]\n-------------- 魔物 --------------\n鴞裊首領(92)\n邪靈魔導士(92)\n狂暴邪惡箱(112)\n死亡魔書(114)\n藍色等離子體(115)\n綠色等離子體(116)\n紫色等離子體(117)\n紅色等離子體(118)\n鴞裊男爵(120)\n達納托斯的苦惱(129)\n--------------------------------
+say	[Thanatos Tower 6F]\n------------ Monster ------------\nOwl Duke(92)\nElder(92)\nAncient Mimic(112)\nDeath Word(114)\nPlasma (Blue)(115)\nPlasma (Green)(116)\nPlasma (Purple)(117)\nPlasma (Red)(118)\nOwl Baron(120)\nMaero of Thanatos(129)\n--------------------------------	[死亡之塔 6樓]\n-------------- 魔物 --------------\n鴞裊首領(92)\n邪靈魔導士(92)\n狂暴邪惡箱(112)\n死亡魔書(114)\n藍色等離子體(115)\n綠色等離子體(116)\n紫色等離子體(117)\n紅色等離子體(118)\n鴞裊男爵(120)\n達納托斯的悲哀(129)\n--------------------------------
+say	[Thanatos Tower 7F]\n------------ Monster ------------\nAncient Mimic(112)\nDeath Word(114)\nBaroness of Retribution(121)\nLady Solace(123)\nMistress of Shelter(125)\nDame of Sentinel(127)\nDespero of Thanatos(129)\n--------------------------------	[死亡之塔 7樓]\n-------------- 魔物 --------------\n狂暴邪惡箱(112)\n死亡魔書(114)\n代行刑者(121)\n慰勞者(123)\n安息者(125)\n監視者(127)\n達納托斯的絕望(129)\n--------------------------------
+say	[Thanatos Tower 8F]\n------------ Monster ------------\nAncient Mimic(112)\nDeath Word(114)\nBaroness of Retribution(121)\nLady Solace(123)\nMistress of Shelter(125)\nDame of Sentinel(127)\nOdium of Thanatos(129)\n--------------------------------	[死亡之塔 8樓]\n-------------- 魔物 --------------\n狂暴邪惡箱(112)\n死亡魔書(114)\n代行刑者(121)\n慰勞者(123)\n安息者(125)\n監視者(127)\n達納托斯的憎恨(129)\n--------------------------------
+say	[Thanatos Tower 9F]\n------------ Monster ------------\nPlasma (Red)(118)\nBaroness of Retribution(121)\nLady Solace(123)\nMistress of Shelter(125)\nDame of Sentinel(127)\nOdium of Thanatos(129)\n--------------------------------	[死亡之塔 9樓]\n-------------- 魔物 --------------\n紅色等離子體(118)\n代行刑者(121)\n慰勞者(123)\n安息者(125)\n監視者(127)\n達納托斯的憎恨(129)\n--------------------------------
+say	[Thanatos Tower 10F]\n------------ Monster ------------\nPlasma (Blue)(115)\nBaroness of Retribution(121)\nLady Solace(123)\nMistress of Shelter(125)\nDame of Sentinel(127)\nMaero of Thanatos(129)\n--------------------------------	[死亡之塔 10樓]\n-------------- 魔物 --------------\n藍色等離子體(115)\n代行刑者(121)\n慰勞者(123)\n安息者(125)\n監視者(127)\n達納托斯的悲哀(129)\n--------------------------------
+say	[Thanatos Tower 11F]\n------------ Monster ------------\nPlasma (Green)(116)\nBaroness of Retribution(121)\nLady Solace(123)\nMistress of Shelter(125)\nDame of Sentinel(127)\nDespero of Thanatos(129)\n--------------------------------	[死亡之塔 11樓]\n-------------- 魔物 --------------\n綠色等離子體(116)\n代行刑者(121)\n慰勞者(123)\n安息者(125)\n監視者(127)\n達納托斯的絕望(129)\n--------------------------------
+say	[Thanatos Tower 12F]\n------------ Monster ------------\nPlasma (Yellow)(119)\nBaroness of Retribution(121)\nLady Solace(123)\nMistress of Shelter(125)\nDame of Sentinel(127)\n--------------------------------	[死亡之塔 12樓]\n-------------- 魔物 --------------\n黃色等離子體(119)\n代行刑者(121)\n慰勞者(123)\n安息者(125)\n監視者(127)\n--------------------------------
+say	[Thanatos Tower Top Floor]\n------------ Monster ------------\n- Adventurer's tips are needed -\n--------------------------------	[死亡之塔 頂樓]\n-------------- 魔物 --------------\n- 需要冒險家提供情報 -\n--------------------------------
+say	<It's so empty.. I came all the way up here but there's nothing here.. - Angry Explorer Grape>	<好空喔……我千辛萬苦爬到這裡，結果什麼都沒有……──生氣的探險家葡萄>
+say	[Prontera Culvert]\nProntera Culvert can only be accessed by adventurers who have the permission from Rune-Midgarts Kingdom.\n-- Adventurer Group --	[普隆德拉地下水道]\n只有取得盧恩-米德加茲王國許可的冒險家，才能進入普隆德拉地下水道。\n-- 冒險家協會 --
+say	[Prontera Culvert]\nProntera Culvert can only be accessed by adventurers who have signed a volunteer form at Prontera Chivalry. Would you like to go sign the volunteer form?	[普隆德拉地下水道]\n只有在普隆德拉騎士團簽過志願書的冒險家，才能進入普隆德拉地下水道。\n要去簽志願書嗎？
+menu	Do not volunteer	不志願參加
+say	[Prontera Culvert]\nYou will be warped to Prontera Chivalry.	[普隆德拉地下水道]\n將把你傳送到普隆德拉騎士團。
+say	[Prontera Culvert]\nProntera Chivalry is looking to enlist brave adventurers.	[普隆德拉地下水道]\n普隆德拉騎士團正在招募勇敢的冒險家。
+say	[Prontera Culvert]\nProntera Culvert is comprised of B4 floors. This dungeon is appropriate for beginner adventurers and most monsters that appear here will assist others monsters with the same name.	[普隆德拉地下水道]\n普隆德拉地下水道共有4層，適合新手冒險家。\n這裡的魔物大多會支援同名的魔物。
+menu	Prontera Culvert 1F	普隆德拉地下水道 1樓
+menu	Prontera Culvert 2F	普隆德拉地下水道 2樓
+menu	Prontera Culvert 3F	普隆德拉地下水道 3樓
+menu	Prontera Culvert 4F	普隆德拉地下水道 4樓
+say	[Prontera Culvert 1F]\n------------ Monster ------------\nThief Bug Egg(20)\nThief Bug(21)\nTarou(22)\nFamiliar(24)\n--------------------------------	[普隆德拉地下水道 1樓]\n-------------- 魔物 --------------\n盜蟲卵(20)\n盜蟲(21)\n白鼠(22)\n吸血蝙蝠(24)\n--------------------------------
+say	[Prontera Culvert 2F]\n------------ Monster ------------\nSpore(18)\nThief Bug Egg(20)\nThief Bug(21)\nTarou(22)\nFamiliar(24)\nFemale Thief Bug(28)\nPlankton(40)\n--------------------------------	[普隆德拉地下水道 2樓]\n-------------- 魔物 --------------\n魔菇(18)\n盜蟲卵(20)\n盜蟲(21)\n白鼠(22)\n吸血蝙蝠(24)\n浮勒盜蟲(28)\n漂浮蟲(40)\n--------------------------------
+say	[Prontera Culvert 3F]\n------------ Monster ------------\nThief Bug Egg(20)\nThief Bug(21)\nTarou(22)\nFamiliar(24)\nPoison Spore(26)\nFemale Thief Bug(28)\nMale Thief Bug(30)\n--------------------------------	[普隆德拉地下水道 3樓]\n-------------- 魔物 --------------\n盜蟲卵(20)\n盜蟲(21)\n白鼠(22)\n吸血蝙蝠(24)\n毒魔菇(26)\n浮勒盜蟲(28)\n瑪勒盜蟲(30)\n--------------------------------
+say	[Prontera Culvert 4F]\n------------ Monster ------------\nThief Bug Egg(20)\nThief Bug(21)\nFemale Thief Bug(28)\nMale Thief Bug(30)\nDrainliar(47)\nGolden Thief Bug(65)\nCramp(82)\n--------------------------------	[普隆德拉地下水道 4樓]\n-------------- 魔物 --------------\n盜蟲卵(20)\n盜蟲(21)\n浮勒盜蟲(28)\n瑪勒盜蟲(30)\n紅蝙蝠(47)\n黃金蟲(65)\n藍鼠(82)\n--------------------------------
+say	<There is a shiny bug living in Prontera Culvert 4F. It's called Golden Thief Bug. Prontera Sewage system regularly blocked by this monster. Ew~ It's nasty. - Irritated Explorer Grape>	<普隆德拉地下水道4樓住著一隻閃閃發亮的蟲，叫做黃金蟲。普隆德拉的下水道常常被這隻魔物堵住。噁～好噁心。──煩躁的探險家葡萄>
+say	[Turtle Island]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[烏龜島]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Turtle Island]\nTurtle Island is comprised of 3 floors, and the monsters that appear here are mostly brute. Prepare before venturing into this dungeon.	[烏龜島]\n烏龜島共有3層，出現的魔物大多是動物型。\n前往這座地城前請做好準備。
+menu	Turtle Island	烏龜島
+menu	Turtles Village	良龜村
+menu	Turtle Palace	舊良宮
+say	[Turtle Island]\n------------ Monster ------------\nPest(89)\nPermeter(90)\nSolider(92)\nFreezer(94)\n--------------------------------	[烏龜島]\n-------------- 魔物 --------------\n單眼蟲(89)\n果樹龜(90)\n岩石龜(92)\n水靈龜(94)\n--------------------------------
+say	[Turtle Island - Turtle Village]\n------------ Monster ------------\nPermeter(90)\nFreezer(94)\nHeater(98)\nAssaulter(100)\n--------------------------------	[烏龜島 - 良龜村]\n-------------- 魔物 --------------\n果樹龜(90)\n水靈龜(94)\n火焰龜(98)\n風靈龜(100)\n--------------------------------
+say	[Turtle Island - Turtle Palace]\n------------ Monster ------------\nPermeter(90)\nFreezer(94)\nHeater(98)\nAssaulter(100)\n--------------------------------	[烏龜島 - 舊良宮]\n-------------- 魔物 --------------\n果樹龜(90)\n水靈龜(94)\n火焰龜(98)\n風靈龜(100)\n--------------------------------
+say	<Turtles are known for their longevity right? How old is Turtle General? - Young explorer Grape>	<烏龜不是以長壽出名嗎？那烏龜將軍幾歲了？──年輕的探險家葡萄>
+say	[Amatsu Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[天津町地下城]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Amatsu Dungeon]\nAmatsu Dungeon is comprised of 3 floors. This dungeon's maze is very complex and fly wings cannot be used. Prepare before venturing into this dungeon.	[天津町地下城]\n天津町地下城共有3層。這座地城的迷宮非常複雜，而且不能使用蒼蠅翅膀。\n前往這座地城前請做好準備。
+menu	Amatsu Dungeon - Tatami Maze	天津町 榻榻米迷宮
+menu	Amatsu Dungeon - Battle Field in the Underground Forest	天津町 地下森林戰場
+menu	Amatsu Dungeon - Amatsu Underground Shrine	天津町 地下神舍
+say	[Amatsu Dungeon - Tatami Maze]\n------------ Monster ------------\nMiyabi Doll(85)\nFirelock Soldier(88)\nShinobi(95)\n--------------------------------	[天津町 榻榻米迷宮]\n-------------- 魔物 --------------\n米雅畢(85)\n武士火槍兵(88)\n火忍西怒畢(95)\n--------------------------------
+say	[Amatsu Dungeon - Battle Field in the Underground Forest]\n------------ Monster ------------\nHorong(66)\nMiyabi Doll(85)\nPoisonous Toad(87)\nFirelock Soldier(88)\nShinobi(95)\nThe Paper(97)\n--------------------------------	[天津町 地下森林戰場]\n-------------- 魔物 --------------\n鬼火(66)\n米雅畢(85)\n牛蛙(87)\n武士火槍兵(88)\n火忍西怒畢(95)\n紙妖(97)\n--------------------------------
+say	[Amatsu Dungeon - Amatsu Underground Shrine]\n------------ Monster ------------\nMimic(56)\nMiyabi Doll(85)\nFirelock Soldier(88)\nShinobi(95)\nThe Paper(97)\nTengu(98)\n--------------------------------	[天津町 地下神舍]\n-------------- 魔物 --------------\n邪惡箱(56)\n米雅畢(85)\n武士火槍兵(88)\n火忍西怒畢(95)\n紙妖(97)\n天狗(98)\n--------------------------------
+say	<Samurai Specter is very rude. I wanted to introduce myself to him by giving him my name card, but he wasn't happy about it.. Pfft - Dejected Explorer Grape>	<元靈武士好沒禮貌。我想遞名片給他自我介紹，他卻一點也不高興……哼──沮喪的探險家葡萄>
+say	[Kunlun Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[崑崙迷宮]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Kunlun Dungeon]\nKunlun Dungeon is comprised of 3 floors. Royal Jelly and Dead Branch items can be obtained from monsters in this dungeon.	[崑崙迷宮]\n崑崙迷宮共有3層。\n可以從這座地城的魔物身上取得蜂膠和枯樹枝。
+menu	Kunlun Dungeon - Shrine of Kunlun Queen	崑崙西王母神殿
+menu	Kunlun Dungeon - Hermit's Checkers	崑崙神仙的圍棋臺
+menu	Kunlun Dungeon - Arcadia	崑崙武陵道院
+say	[Kunlun Dungeon - Shrine of Kunlun Queen]\n------------ Monster ------------\nZipper Bear(90)\nEnchanted Peach Tree(92)\nBloody Butterfly(94)\n--------------------------------	[崑崙西王母神殿]\n-------------- 魔物 --------------\n拉鏈熊(90)\n猴桃木(92)\n血蝴蝶(94)\n--------------------------------
+say	[Kunlun Dungeon - Hermit's Checkers]\n------------ Monster ------------\nBaby Leopard(68)\nEnchanted Peach Tree(92)\nBloody Butterfly(94)\nTaoist Hermit(96)\n--------------------------------	[崑崙神仙的圍棋臺]\n-------------- 魔物 --------------\n小花豹(68)\n猴桃木(92)\n血蝴蝶(94)\n惡雲仙人(96)\n--------------------------------
+say	[Kunlun Dungeon - Arcadia]\n------------ Monster ------------\nHermit Plant(90)\nTaoist Hermit(96)\nEvil Nymph(97)\n--------------------------------	[崑崙武陵道院]\n-------------- 魔物 --------------\n人蔘精(90)\n惡雲仙人(96)\n妖仙女(97)\n--------------------------------
+say	<Is it true that Evil Snake Lord's caligraphy is phenomenal? I went there to take a look at it.. But I couldn't see its caligraphy.. - Forgetful Explorer Grape>	<聽說墨蛇君的書法很厲害，是真的嗎？我特地跑去看……結果沒看到牠的書法……──健忘的探險家葡萄>
+say	[Luoyang Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[龍之城地下城]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Luoyang Dungeon]\nLuoyang Dungeon is comprised of 3 floors and the monsters that appear here tend to overpower adventurers in mass numbers. Prepare before venturing into this dungeon.	[龍之城地下城]\n龍之城地下城共有3層，這裡的魔物常會成群壓制冒險家。\n前往這座地城前請做好準備。
+menu	Luoyang Dungeon - Suei Long Gon	龍之城審良宮
+menu	Luoyang Dungeon - The Royal Tomb	龍之城王陵
+menu	Luoyang Dungeon - Inside the Royal Tomb	龍之城王陵內部
+say	[Luoyang Dungeon - Suei Long Gon]\n------------ Monster ------------\nHorong(66)\nGrizzly(66)\nSide Winder(70)\nJing Guai(80)\nMi Gao(83)\nLeib Olmai(87)\n--------------------------------	[龍之城審良宮]\n-------------- 魔物 --------------\n鬼火(66)\n暴燄野熊(66)\n黑蛇(70)\n豹皮怪(80)\n米糕(83)\n狂暴大腳熊(87)\n--------------------------------
+say	[Luoyang Dungeon - The Royal Tomb]\n------------ Monster ------------\nMimic(56)\nMunak(58)\nZhu Po Long(82)\nYao Jun(87)\n--------------------------------	[龍之城王陵]\n-------------- 魔物 --------------\n邪惡箱(56)\n僵屍(58)\n舞獅(82)\n妖君(87)\n--------------------------------
+say	[Luoyang Dungeon - Inside the Royal Tomb]\n------------ Monster ------------\nZhu Po Long(82)\nGreen Maiden(82)\nYao Jun(87)\nMao Guai(89)\n--------------------------------	[龍之城王陵內部]\n-------------- 魔物 --------------\n舞獅(82)\n小青(82)\n妖君(87)\n狐仙(89)\n--------------------------------
+say	<White Lady.. She's.. Beautiful.. She's Kind.. If it wasn't for Green Maidens.. Pfft - Dejected Explorer Grape>	<白素貞……她……好美……好溫柔……要不是有小青……哼──沮喪的探險家葡萄>
+say	[Ayothaya Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[哎喲泰雅地下城]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Ayothaya Dungeon]\nAyothaya Dungeon is comprised of 2 floors. Monsters in this dungeon can be found hiding in the labyrinth.	[哎喲泰雅地下城]\n哎喲泰雅地下城共有2層。\n這座地城的魔物會躲在迷宮裡。
+menu	Ayothaya Dungeon - Ancient Shrine Maze	哎喲泰雅 古神殿迷宮
+menu	Ayothaya Dungeon - Inside Ancient Shrine	哎喲泰雅 古神殿內部
+say	[Ayothaya Dungeon - Ancient Shrine Maze]\n------------ Monster ------------\nWhisper(34)\nGhoul(61)\nLeaf Cat(64)\nKraben(70)\n--------------------------------	[哎喲泰雅 古神殿迷宮]\n-------------- 魔物 --------------\n白幽靈(34)\n綠腐屍(61)\n群葉貓(64)\n克萊本(70)\n--------------------------------
+say	[Ayothaya Dungeon - Inside Ancient Shrine]\n------------ Monster ------------\nWhisper(34)\nKraben(70)\nTamruan(73)\n--------------------------------	[哎喲泰雅 古神殿內部]\n-------------- 魔物 --------------\n白幽靈(34)\n克萊本(70)\n塔嚕安(73)\n--------------------------------
+say	<Oh Lady Tanee, don't be so shy and run away~ - Catch me ~ Explorer Grape>	<嗒妮小姐，別害羞跑走嘛～──來抓我呀～探險家葡萄>
+say	[Moscovia Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[莫斯科地下城]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Moscovia Dungeon]\nMoscovia Dungeon is comprised of 3 areas, introducing passive and aggressive monsters in each areas. Prepare before venturing into this area.	[莫斯科地下城]\n莫斯科地下城共有3個區域，每個區域都有被動型和主動型的魔物。\n前往這個區域前請做好準備。
+menu	Moscovia Dungeon - Forest	莫斯科森林
+menu	Moscovia Dungeon - Deep within the Forest	莫斯科森林深處
+menu	Moscovia Dungeon - Extremely Deep within the forest	莫斯科森林最深處
+say	[Moscovia Dungeon - Forest]\n------------ Monster ------------\nPoPoring(30)\nMantis(65)\nWood Goblin(81)\nLes(82)\n--------------------------------	[莫斯科森林]\n-------------- 魔物 --------------\n波波利(30)\n螳螂(65)\n樹林哥布靈(81)\n雷斯(82)\n--------------------------------
+say	[Moscovia Dungeon - Deep within the Forest]\n------------ Monster ------------\nWood Goblin(81)\nLes(82)\nUzhas(85)\nBaba Yaga(87)\n--------------------------------	[莫斯科森林深處]\n-------------- 魔物 --------------\n樹林哥布靈(81)\n雷斯(82)\n樹林女巫(85)\n芭芭亞卡(87)\n--------------------------------
+say	[Moscovia Dungeon - Extremely Deep within the Forest]\n------------ Monster ------------\nMavka(84)\nUzhas(85)\nBaba Yaga(87)\n--------------------------------	[莫斯科森林最深處]\n-------------- 魔物 --------------\n森林妖精(84)\n樹林女巫(85)\n芭芭亞卡(87)\n--------------------------------
+say	<Gopinch is 3 headed yah? Yes, well just telling you that it has 3 heads. - One headed Explorer Grape>	<青冠龍是3顆頭對吧？對，我只是想告訴你牠有3顆頭。──只有1顆頭的探險家葡萄>
+say	[Brasilis Dungeon]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[瀑布內的洞窟]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Brasilis Dungeon]\nBrasilis Dungeon is comprised of 2 floors, and the monsters that appear in this dungeon are mostly water element. Wind element weapon will prove to be exceptional useful in this dungeon.	[瀑布內的洞窟]\n瀑布內的洞窟共有2層，出現的魔物大多是水屬性。\n在這座地城裡，風屬性武器會特別好用。
+menu	Brasilis Dungeon Entrance	瀑布內的洞窟 入口
+menu	Brasilis Dungeon Interior	瀑布內的洞窟 內部
+say	[Brasilis Dungeon Entrance]\n------------ Monster ------------\nHydra(34)\nKukre(42)\nMarina(42)\nPiranha(75)\nIara(79)\n--------------------------------	[瀑布內的洞窟 入口]\n-------------- 魔物 --------------\n海葵(34)\n庫克雷(42)\n水母(42)\n食人魚(75)\n亞拉(79)\n--------------------------------
+say	[Brasilis Dungeon Interior]\n------------ Monster ------------\nHydra(34)\nKukre(42)\nMarina(42)\nPiranha(75)\nIara(79)\n--------------------------------	[瀑布內的洞窟 內部]\n-------------- 魔物 --------------\n海葵(34)\n庫克雷(42)\n水母(42)\n食人魚(75)\n亞拉(79)\n--------------------------------
+say	<There is a monster named Boitata making a bell sound. Why is it making such noise? - Misperceiving it as a pet dog - Explorer Grape>	<有隻叫波伊塔塔的魔物會發出鈴鐺聲。牠為什麼要發出那種聲音？──把牠誤認成寵物狗的探險家葡萄>
+say	[Krakatau Volcano]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[喀拉喀托火山]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Krakatau Volcano]\nDewata Volcano can only be accessed by adventurers who have received permission from the Jati tribe. All of the monsters that appear in this place are aggressive. Only experienced adventurers should venture here.	[喀拉喀托火山]\n只有取得賈提族許可的冒險家，才能進入德瓦他火山。\n這裡的魔物全都是主動攻擊型，只有經驗豐富的冒險家才該前往。
+say	[Krakatau Volcano]\n------------ Monster ------------\nComodo(81)\nAncient Worm(83)\nGullinbursti(89)\n--------------------------------	[喀拉喀托火山]\n-------------- 魔物 --------------\n科摩多龍(81)\n狂暴蜈蚣(83)\n狂暴野豬(89)\n--------------------------------
+say	<Scary MVP Leak lives in Krakatau Volcano.. What's so scary about it though? - It's more cute than scary(?) Explorer Grape>	<可怕的MVP讓特住在喀拉喀托火山……可是牠到底哪裡可怕？──比起可怕更像可愛(?)的探險家葡萄>
+say	[Istana Cave]\nIn order for Adventurers to travel all over the world for a relaxing adventure, Information gathered from various adventurers are made public. Please provide information tips to the adventurer group to revise the information.\n-- Adventurer Group --	[伊斯坦納洞穴]\n為了讓冒險家們能輕鬆地環遊世界冒險，我們公開了從各地冒險家蒐集來的情報。\n若要修正情報，請向冒險家協會提供情報。\n-- 冒險家協會 --
+say	[Istana Cave]\nMonsters that appear in Istana Cave are all aggressive. Only experienced adventurers should venture here.	[伊斯坦納洞穴]\n伊斯坦納洞穴的魔物全都是主動攻擊型。\n只有經驗豐富的冒險家才該前往。
+say	[Istana Cave]\n------------ Monster ------------\nAm Mut(76)\nGajomart(81)\nBanaspaty(85)\nButoijo(88)\n--------------------------------	[伊斯坦納洞穴]\n-------------- 魔物 --------------\n狂暴小土人(76)\n狂暴鬼火(81)\n巴拿斯帕堤(85)\n布托異竺(88)\n--------------------------------
+say	Dewata's Jaty tribe holds their trial of strength here. - Brave Explorer Grape>	德瓦他的賈提族在這裡舉行力量的試煉。──勇敢的探險家葡萄>
+say	[Kamidal Tunnel]\nAdventurers who travel all over the world, combining the information gathered from the public.\n-- Adventurer Tip --	[卡米達隧道]\n這是環遊世界的冒險家們，綜合眾人蒐集的情報所整理的資料。\n-- 冒險家小提示 --
+say	[Kamidal Tunnel]\nThis tunnel consists of two floors, and most monsters that appear here are insect-type.	[卡米達隧道]\n這條隧道共有2層，出現的魔物大多是昆蟲型。
+menu	Kamidal Tunnel	卡米達隧道
+menu	Scaraba Hall	斯卡勒伯熔岩
+say	[Kamidal Tunnel]\n------------ Monster ------------\nUni-horn Scaraba Egg(125)\nHorn Scaraba Egg(126)\nUni-horn Scaraba(130)\nHorn Scaraba(134)\n--------------------------------	[卡米達隧道]\n-------------- 魔物 --------------\n獨角甲蟲卵(125)\n雙角甲蟲卵(126)\n獨角甲蟲(130)\n雙角甲蟲(134)\n--------------------------------
+say	[Scaraba Hall]\n------------ Monster ------------\nAntler Scaraba Egg(127)\nRake Scaraba Egg(128)\nAntler Scaraba(136)\nRake Scaraba(139)\n--------------------------------	[斯卡勒伯熔岩]\n-------------- 魔物 --------------\n鹿角甲蟲卵(127)\n尖角甲蟲卵(128)\n鹿角甲蟲(136)\n尖角甲蟲(139)\n--------------------------------
+say	<MVP Queen Scaraba... You'll have to explore to find it.>	<MVP女王甲蟲……得自己去探索才找得到喔。>
+say	[Clan Helper]\nDo you want to build connections without being in a guild?	[代理公會助手]\n想不加入公會，也能建立人脈嗎？
+say	[Clan Helper]\nCan't find the perfect guild for yourself?	[代理公會助手]\n找不到適合自己的公會嗎？
+say	[Clan Helper]\nYou can join or leave clans freely! Just join!	[代理公會助手]\n代理公會可以自由加入或退出！快來加入吧！
+say	[Clan Helper]\nNow, come on in and meet the masters of the Kingdom's best clans!	[代理公會助手]\n來吧，進來見見王國最棒的代理公會會長們！
+say	[Raffam Oranpere]\nHi! I'm Raffam, master of the ^3131FFSword Clan^000000 in the Rune-Midgarts Kingdom.	[里潘 奧拉比爾]\n嗨！我是里潘，盧恩-米德加茲王國^3131FF劍之代理公會^000000的會長。
+menu	Clan Information	代理公會說明
+menu	Join.	加入。
+menu	What are Clans?	什麼是代理公會？
+menu	About the Sword Clan	關於劍之代理公會
+say	[Raffam Oranpere]\nThe ^3131FFClans^000000 are a type of guild ran by the Kingdom.\nThey don't participate in the Siege, so members are free to join/leave anytime.	[里潘 奧拉比爾]\n^3131FF代理公會^000000是由王國經營的一種公會。\n代理公會不參加攻城戰，所以成員隨時都能自由加入或退出。
+say	[Raffam Oranpere]\nI wish we could join the Siege. I'd love flying over on my dragon and burning everyone in my way!\nOops, too thrilled!	[里潘 奧拉比爾]\n真希望我們也能參加攻城戰。我好想騎著我的龍飛過去，把擋路的人全部燒光！\n哎呀，太興奮了！
+say	[Raffam Oranpere]\nJoin us, if no Clan suits your taste.\nNew members are given ^3131FFfree stat bonuses^000000.	[里潘 奧拉比爾]\n如果沒有喜歡的代理公會，就加入我們吧。\n新成員可以獲得^3131FF免費的能力值加成^000000。
+say	[Raffam Oranpere]\nMelee stats are offered as the name ^3131FFSword Clan^000000 suggests, but not all members are Melee classes.\nDon't feel pressured, just count on me!	[里潘 奧拉比爾]\n就像^3131FF劍之代理公會^000000這個名字一樣，我們提供近戰用的能力值，不過成員不全是近戰職業。\n不用有壓力，交給我就對了！
+say	[Raffam Oranpere]\nDifferences in variety creates the fun.\nThese odd bunches never bore me in the party.	[里潘 奧拉比爾]\n各式各樣的人在一起才好玩。\n跟這群怪咖組隊從來不會無聊。
+say	[Raffam Oranpere]\nAnd who knows you might meet your soul mate in the Clan? Hahah!	[里潘 奧拉比爾]\n而且說不定你會在代理公會裡遇到命中注定的另一半喔？哈哈！
+say	[Raffam Oranpere]\nThe ^3131FFSword Clan^000000 mainly supports Melee adventurers.\nJoin for free ^FF0000<STR+1, VIT+1, MHP+30, MSP+10>^000000!	[里潘 奧拉比爾]\n^3131FF劍之代理公會^000000主要支援近戰冒險家。\n加入即可免費獲得^FF0000<STR+1, VIT+1, MHP+30, MSP+10>^000000！
+say	[Raffam Oranpere]\nRemember, no Siege participation.\nYou should contact other guilds for Siege.	[里潘 奧拉比爾]\n記住，不能參加攻城戰。\n想打攻城戰的話，要去找其他公會。
+say	[Raffam Oranpere]\nA question?\nExcited to join me? Hahah!	[里潘 奧拉比爾]\n有問題嗎？\n迫不及待想加入我了嗎？哈哈！
+say	[Raffam Oranpere]\nOh, you'll join? Good choice!\nLet's check the Clan policy then to begin admission procedures.	[里潘 奧拉比爾]\n喔，你要加入？好選擇！\n那先確認代理公會的規定，再開始辦理入會手續吧。
+say	[Raffam Oranpere]\n^3131FFClansmen^000000 cannot participate in the Siege.\nNew members are given these stat bonuses: ^FF0000<STR+1, VIT+1, MHP+30, MSP+10>^000000.\nYou with me so far?	[里潘 奧拉比爾]\n^3131FF代理公會成員^000000不能參加攻城戰。\n新成員可以獲得以下能力值加成：^FF0000<STR+1, VIT+1, MHP+30, MSP+10>^000000。\n到這裡都沒問題吧？
+say	[Raffam Oranpere]\nYou can join and leave a Clan anytime, but if you don't login for ^FF0000more than 2 weeks^000000, you'll be ^FF0000expelled^000000.\nClan masters exist for reason, like I.\nUnderstood?	[里潘 奧拉比爾]\n代理公會隨時都能加入或退出，但如果^FF0000超過2週^000000沒有登入，就會被^FF0000開除^000000。\n代理公會會長可不是當假的，像我就是。\n了解了嗎？
+say	[Raffam Oranpere]\nGreat, sign your name here to register.	[里潘 奧拉比爾]\n很好，在這裡簽名登記吧。
+say	[Raffam Oranpere]\nSo, you're ^3131FF{*}^000000! Nice name!\nLet me register you.	[里潘 奧拉比爾]\n原來你叫^3131FF{*}^000000！好名字！\n我來幫你登記。
+say	[Raffam Oranpere]\nCome back to join after you leave your current guild.	[里潘 奧拉比爾]\n先退出現在的公會，再來加入吧。
+say	[Raffam Oranpere]\nEh? Oh, you're in a Clan.\nDon't mess with me, it's not cool!	[里潘 奧拉比爾]\n咦？喔，你已經在代理公會裡了。\n別耍我，這樣一點都不酷！
+say	[Raffam Oranpere]\nWelcome to the ^3131FFSword Clan^000000!\nYou can review Clan info with ^3131FFCtrl+G^000000.\nAt your service!	[里潘 奧拉比爾]\n歡迎加入^3131FF劍之代理公會^000000！\n可以用^3131FFCtrl+G^000000查看代理公會資訊。\n有事儘管找我！
+say	An error has occurred.	發生錯誤。
+say	[Raffam Oranpere]\nUh, oh. Let's go back to the beginning.	[里潘 奧拉比爾]\n呃，喔。我們從頭再來一次吧。
+say	[Raffam Oranpere]\nYou want to leave?\nNo problem. I hope you'll find a more suitable Clan.\nReady for withdrawal?	[里潘 奧拉比爾]\n你想退出？\n沒問題。希望你能找到更適合的代理公會。\n準備好退出了嗎？
+say	[Raffam Oranpere]\nWait, you're not with us! Grr, don't make me breathe fire at you!	[里潘 奧拉比爾]\n等等，你根本不是我們的人！哼，別逼我對你噴火！
+say	[Raffam Oranpere]\nHey, talk to your guild master if you want to leave.	[里潘 奧拉比爾]\n喂，想退出的話去找你的公會會長。
+say	[Raffam Oranpere]\nOkay, it's done. But let's not be strangers, okay?\nIt was nice having you!	[里潘 奧拉比爾]\n好，辦好了。不過以後見面別裝不認識喔？\n很高興有你在！
+say	[Devon Aire]\nI'm Devon, master of the ^3131FFArc Wand Clan^000000.	[德蒙 艾爾]\n我是德蒙，^3131FF言靈魔杖代理公會^000000的會長。
+menu	About the Arc Wand Clan	關於言靈魔杖代理公會
+say	[Devon Aire]\nThe ^3131FFClans^000000 are ran by the Kingdom, not privately like others.\nAnd I manage one of them.	[德蒙 艾爾]\n^3131FF代理公會^000000由王國經營，不像其他公會是私人的。\n我負責管理其中一個。
+say	[Devon Aire]\n...\nWhat's with that look? You got a problem?	[德蒙 艾爾]\n……\n那是什麼眼神？有意見嗎？
+say	[Berman Aire]\nBrother, you're scaring a potential member, be nice.	[彭滿 艾爾]\n弟弟，你會嚇跑想入會的人的，客氣一點。
+say	[Devon Aire]\n...	[德蒙 艾爾]\n……
+say	[Devon Aire]\nJoin if you are seeking a place to fit in. We give ^3131FFfree bonus stats^000000. But no Siege participation.	[德蒙 艾爾]\n想找個容身之處就加入吧。我們提供^3131FF免費的能力值加成^000000，但不能參加攻城戰。
+say	[Devon Aire]\nMost members are offensive Mage classes as the name ^3131FFArc Wand Clan^000000 suggests, but that's no requirement.	[德蒙 艾爾]\n就像^3131FF言靈魔杖代理公會^000000這個名字一樣，成員大多是攻擊型的魔法師系職業，不過這不是必要條件。
+say	[Devon Aire]\n...Hey, Shaam Rumi.\nStop hitting on my brother and get to work.	[德蒙 艾爾]\n……喂，尚路米。\n別再對我哥拋媚眼了，快去工作。
+say	[Shaam Rumi]\nWhatever!	[尚路米]\n要你管！
+say	[Devon Aire]\n...Hmpf!\nListen, Crossbow Clan's master is evil.	[德蒙 艾爾]\n……哼！\n聽好，十字弓代理公會的會長是個壞人。
+say	[Shaam Rumi]\nGet over me, Devon! Don't spread rumors!	[尚路米]\n少來了，德蒙！不要亂造謠！
+say	[Berman Aire]\nHaha. Stop it. You two are making a scene.\nCome on, back to work guys.	[彭滿 艾爾]\n哈哈，好了好了，你們兩個太引人注目了。\n來吧，大家回去工作。
+say	[Devon Aire]\nThe ^3131FFArc Wand Clan^000000 mainly supports offensive Mage classes.\nWe offer ^FF0000<INT+1, DEX+1, MHP+30, MSP+10>^000000 to new members. Don't ask for more; it's the Kingdom's rule.	[德蒙 艾爾]\n^3131FF言靈魔杖代理公會^000000主要支援攻擊型的魔法師系職業。\n新成員可以獲得^FF0000<INT+1, DEX+1, MHP+30, MSP+10>^000000。別要求更多，這是王國的規定。
+say	[Devon Aire]\n^3131FFClansmen^000000 can't participate in the Siege.\nIf you like the Siege, then go join a regular guild.	[德蒙 艾爾]\n^3131FF代理公會成員^000000不能參加攻城戰。\n喜歡攻城戰的話，就去加入一般公會。
+say	[Devon Aire]\nThat is all. No questions.	[德蒙 艾爾]\n就這樣。不接受提問。
+say	[Devon Aire]\n...\nLet's check the Clan policy then to begin admission procedures.	[德蒙 艾爾]\n……\n那先確認代理公會的規定，再開始辦理入會手續吧。
+say	[Devon Aire]\n^3131FFClansmen^000000 cannot participate in the Siege.\nNew members are given these stat bonuses: ^FF0000<INT+1, DEX+1, MHP+30, MSP+10>^000000.\nYou with me so far?	[德蒙 艾爾]\n^3131FF代理公會成員^000000不能參加攻城戰。\n新成員可以獲得以下能力值加成：^FF0000<INT+1, DEX+1, MHP+30, MSP+10>^000000。\n到這裡都聽懂了吧？
+say	[Devon Aire]\nYou can join and leave a Clan anytime, but if you don't login for ^FF0000more than 2 weeks^000000, you'll be ^FF0000expelled^000000.\nDo you agree?	[德蒙 艾爾]\n代理公會隨時都能加入或退出，但如果^FF0000超過2週^000000沒有登入，就會被^FF0000開除^000000。\n同意嗎？
+say	[Devon Aire]\nSign your name here.	[德蒙 艾爾]\n在這裡簽名。
+say	[Devon Aire]\n^3131FF{*}^000000.....\nGood, let me invite you in.	[德蒙 艾爾]\n^3131FF{*}^000000……\n很好，我讓你加入。
+say	[Devon Aire]\nLeave your guild first to join my Clan, duh.	[德蒙 艾爾]\n要加入我的代理公會，先退出你的公會啦，真是的。
+say	[Devon Aire]\nYou're already in a Clan. You joking?!\nOh, I can be funny, too--FIRE PILLAR!	[德蒙 艾爾]\n你已經在代理公會裡了。開玩笑嗎？！\n喔，我也會開玩笑啊──火柱攻擊！
+say	[Devon Aire]\nYou have joined the ^3131FFArc Wand Clan^000000.	[德蒙 艾爾]\n你已加入^3131FF言靈魔杖代理公會^000000。
+say	[Devon Aire]\nYou can review Clan info with ^3131FFCtrl+G^000000.\nSo don't bother me later.	[德蒙 艾爾]\n可以用^3131FFCtrl+G^000000查看代理公會資訊。\n所以之後別來煩我。
+say	[Devon Aire]\nThat's all. Visit often or be expelled. Dismissed.	[德蒙 艾爾]\n就這樣。常常來露臉，不然就開除你。解散。
+say	[Devon Aire]\nThen I don't want you.	[德蒙 艾爾]\n那我也不要你。
+say	[Devon Aire]\nGosh, listen to the policy again.	[德蒙 艾爾]\n真是的，再聽一次規定。
+say	[Devon Aire]\nWant to leave, huh?\nI understand, it's about Sieges. If not, why are..Never mind..\nI'll process your withdrawal.	[德蒙 艾爾]\n想退出啊？\n我懂，是為了攻城戰吧。不然的話，為什麼……算了……\n我幫你辦退出手續。
+say	[Devon Aire]\nNaughty children deserve a good Jupitel Thunder.	[德蒙 艾爾]\n不乖的小孩就該吃一記雷鳴術。
+say	[Devon Aire]\nYou're barking up the wrong tree. Go to your Clan master.	[德蒙 艾爾]\n你找錯人了。去找你的代理公會會長。
+say	[Devon Aire]\nYou are withdrawn from the Clan.\nNow leave. I don't feel like talking anymore.	[德蒙 艾爾]\n你已退出代理公會。\n快走吧，我不想再說話了。
+say	[Berman Aire]\nNice to meet you. I'm Berman Aire, master of the ^3131FFGolden Mace Clan^000000.\nI'm also the older brother of Devon Aire. Devon looks tough, but he's kind hearted.	[彭滿 艾爾]\n很高興認識你。我是彭滿 艾爾，^3131FF黃金之錘代理公會^000000的會長。\n我也是德蒙 艾爾的哥哥。德蒙看起來很兇，其實心地很善良。
+menu	About the Golden Mace Clan	關於黃金之錘代理公會
+say	[Berman Aire]\nThe ^3131FFClans^000000 are established by the Kingdom to help adventurers connect and share information.	[彭滿 艾爾]\n^3131FF代理公會^000000是王國為了幫助冒險家彼此交流、分享情報而成立的。
+say	[Berman Aire]\nBecause the Kingdom runs the Clan, there is no Siege participation, but at least the members are given ^3131FFstat bonuses^000000.\nThe stat bonuses are small, but can be very useful for beginning adventurers.	[彭滿 艾爾]\n因為代理公會由王國經營，所以不能參加攻城戰，但至少成員能獲得^3131FF能力值加成^000000。\n加成雖然不多，對剛起步的冒險家卻很有幫助。
+say	[Berman Aire]\nWe're named the ^3131FFGolden Mace Clan^000000, but we don't discriminate against applicants based on their classes.\nThe name is just to help you easily choose your Clan.	[彭滿 艾爾]\n我們雖然叫^3131FF黃金之錘代理公會^000000，但不會因為職業而拒絕申請者。\n名字只是為了方便你挑選代理公會而已。
+say	[Shaam Rumi]\nBerman, enough with the explanation. Let's go hang out in Glast Heim.	[尚路米]\n彭滿，說明夠了啦。我們去克雷斯特漢姆古城玩吧。
+say	[Devon Aire]\n... Hey.	[德蒙 艾爾]\n……喂。
+say	[Shaam Rumi]\nOoh, you're scaring me.\nBerman, call me when you can!~	[尚路米]\n喔～好可怕喔。\n彭滿，有空再叫我喔！～
+say	[Berman Aire]\nHah hah, I apologize for their bickering.	[彭滿 艾爾]\n哈哈，抱歉讓你看到他們拌嘴。
+say	[Berman Aire]\nDo you have a question?\nIf you're tired of traveling alone, join us! You can join and leave the Clan anytime you want.	[彭滿 艾爾]\n有什麼問題嗎？\n如果你厭倦了獨自旅行，就加入我們吧！代理公會隨時都能加入或退出。
+say	[Berman Aire]\nThe ^3131FFGolden Mace Clan^000000 mainly helps supportive classes.\nWe offer ^FF0000<INT+1, LUK+1, MHP+30, MSP+10>^000000 to new members.	[彭滿 艾爾]\n^3131FF黃金之錘代理公會^000000主要幫助輔助型職業。\n新成員可以獲得^FF0000<INT+1, LUK+1, MHP+30, MSP+10>^000000。
+say	[Berman Aire]\nAs I told you earlier, Clans cannot join the Siege because they already belong to the Kingdom.\nIf you want to be in the Siege, then I recommend you join a regular guild.	[彭滿 艾爾]\n就像我剛才說的，代理公會已經隸屬於王國，所以不能參加攻城戰。\n想參加攻城戰的話，建議你加入一般公會。
+say	[Berman Aire]\nDo you understand what the Clans are about now?	[彭滿 艾爾]\n現在了解代理公會是什麼了嗎？
+say	[Berman Aire]\nGreat!\nLet's check the Clan policy then to begin admission procedures.	[彭滿 艾爾]\n太好了！\n那先確認代理公會的規定，再開始辦理入會手續吧。
+say	[Berman Aire]\n^3131FFClansmen^000000 cannot participate in the Siege.\nAs our new member, you'll receive the following stat bonuses: ^FF0000<INT+1, LUK+1, MHP+30, MSP+10>^000000.\nDo you agree?	[彭滿 艾爾]\n^3131FF代理公會成員^000000不能參加攻城戰。\n成為新成員後，你會獲得以下能力值加成：^FF0000<INT+1, LUK+1, MHP+30, MSP+10>^000000。\n同意嗎？
+say	[Berman Aire]\nYou can join and leave a Clan anytime, but if you don't login for ^FF0000more than 2 weeks^000000, you'll be ^FF0000expelled^000000.\nDo you agree to maintain good standing in the Clan?	[彭滿 艾爾]\n代理公會隨時都能加入或退出，但如果^FF0000超過2週^000000沒有登入，就會被^FF0000開除^000000。\n你同意在代理公會裡好好表現嗎？
+say	[Berman Aire]\nNow, please write your name here.	[彭滿 艾爾]\n那麼，請在這裡寫下你的名字。
+say	[Berman Aire]\n^3131FF{*}^000000! What a good name!\nOkay, then...	[彭滿 艾爾]\n^3131FF{*}^000000！真是好名字！\n好，那麼……
+say	[Berman Aire]\nOh, no.\nIn order to join, you first have to leave your current guild.	[彭滿 艾爾]\n哎呀。\n要加入的話，必須先退出現在的公會。
+say	[Berman Aire]\nYou're already in a Clan.\nYou're just confused, right?	[彭滿 艾爾]\n你已經在代理公會裡了。\n只是搞混了，對吧？
+say	[Berman Aire]\nWelcome to the ^3131FFGolden Mace Clan^000000!	[彭滿 艾爾]\n歡迎加入^3131FF黃金之錘代理公會^000000！
+say	[Berman Aire]\nYou can review Clan info with ^3131FFCtrl+G^000000.	[彭滿 艾爾]\n可以用^3131FFCtrl+G^000000查看代理公會資訊。
+say	[Berman Aire]\nPlease remember the few precautions I gave you, and enjoy your Clan activities!	[彭滿 艾爾]\n請記住我剛才提醒的幾件事，好好享受代理公會的活動吧！
+say	[Berman Aire]\nWith meeting, there is parting.\nI hope you enjoyed your time in the ^3131FFGolden Mace Clan^000000.\nNow, should I process your withdrawal?	[彭滿 艾爾]\n有相遇就有離別。\n希望你在^3131FF黃金之錘代理公會^000000過得愉快。\n那麼，要幫你辦退出手續嗎？
+say	[Berman Aire]\nYou can't leave the Clan without joining it first.	[彭滿 艾爾]\n還沒加入代理公會，是沒辦法退出的。
+say	[Berman Aire]\nI'm sorry, but I can't remove you from another Clan...	[彭滿 艾爾]\n很抱歉，我沒辦法讓你退出其他代理公會……
+say	[Berman Aire]\nIt's processed.\nCome back anytime to the ^3131FFGolden Mace Clan^000000. I'll be here.	[彭滿 艾爾]\n辦好了。\n隨時歡迎回到^3131FF黃金之錘代理公會^000000，我會在這裡等你。
+say	[Shaam Rumi]\nHi, there! I'm Shaam, master of the ^3131FFCrossbow Clan^000000\nWhat can I do for you?	[尚路米]\n嗨！我是尚，^3131FF十字弓代理公會^000000的會長。\n有什麼需要幫忙的嗎？
+menu	About the Crossbow Clan	關於十字弓代理公會
+say	[Shaam Rumi]\nThe Clans were established by the Rune-Midgarts Kingdom to...\nRaffam, why were our ^3131FFclans^000000 made?	[尚路米]\n代理公會是盧恩-米德加茲王國為了……\n里潘，我們的^3131FF代理公會^000000是為什麼成立的啊？
+say	[Raffam Oranpere]\nDid you sleep in class? Gosh.\nThe Clans help lone adventurers connect with each other and share information.	[里潘 奧拉比爾]\n你上課在睡覺喔？真是的。\n代理公會是為了幫助獨行的冒險家互相交流、分享情報。
+say	[Shaam Rumi]\nA-ha, got it! Thank you, Captain!\nYou heard that too, right?	[尚路米]\n啊哈，懂了！謝謝隊長！\n你也聽到了吧？
+say	[Shaam Rumi]\nRun by the Kingdom itself, the Clans are not allowed to participate in the Siege, but the good news is that the members are given some ^3131FFstat bonuses^000000.	[尚路米]\n代理公會由王國直接經營，所以不能參加攻城戰，不過好消息是成員可以獲得一些^3131FF能力值加成^000000。
+say	[Shaam Rumi]\nIn case you wonder if the ^3131FFCrossbow Clan^000000 only recruits Archers, no, it doesn't.\nAll the Clans accept all classes. You can choose the one that suits your needs best.	[尚路米]\n如果你在想^3131FF十字弓代理公會^000000是不是只收弓箭手，不是喔。\n所有代理公會都接受所有職業，選最適合你的就好。
+say	[Shaam Rumi]\nThat should cover everything there is to know.\nBerman, let's go hang out in Glast Heim.	[尚路米]\n該知道的應該都說完了。\n彭滿，我們去克雷斯特漢姆古城玩吧。
+say	[Devon Aire]\nYou...	[德蒙 艾爾]\n你……
+say	[Shaam Rumi]\nOoh, scary! You're so protective of your brother.	[尚路米]\n喔～好可怕！你真的很護著你哥耶。
+say	[Shaam Rumi]\nThe ^3131FFCrossbow Clan^000000 is ideal for ranged classes.	[尚路米]\n^3131FF十字弓代理公會^000000最適合遠距離職業。
+say	[Shaam Rumi]\nEh, let me check the Clan manual. Ah, and we offer stat bonuses to new members: ^FF0000<DEX+1, AGI+1, MHP+30, MSP+10>^000000.	[尚路米]\n欸，我查一下代理公會手冊。啊，新成員可以獲得能力值加成：^FF0000<DEX+1, AGI+1, MHP+30, MSP+10>^000000。
+say	[Shaam Rumi]\nThe Clans are not allowed to participate in the Siege; you should join a private guild instead for Siege.\nThe Clans are for adventurers that hate being tied down.	[尚路米]\n代理公會不能參加攻城戰，想打攻城戰的話，應該去加入私人公會。\n代理公會是給討厭被束縛的冒險家的。
+say	[Shaam Rumi]\nDo you have a question?	[尚路米]\n有什麼問題嗎？
+say	[Shaam Rumi]\nOh, yeah? Good choice!\nLet's check the Clan policy then to begin admission procedures.	[尚路米]\n喔，是嗎？好選擇！\n那先確認代理公會的規定，再開始辦理入會手續吧。
+say	[Shaam Rumi]\n^3131FFClansmen^000000 cannot participate in the Siege.\nAs our new member, you'll receive the following stat bonuses: ^FF0000<DEX+1, AGI+1, MHP+30, MSP+10>^000000.\nDo you agree?	[尚路米]\n^3131FF代理公會成員^000000不能參加攻城戰。\n成為新成員後，你會獲得以下能力值加成：^FF0000<DEX+1, AGI+1, MHP+30, MSP+10>^000000。\n同意嗎？
+say	[Shaam Rumi]\nYou can join and leave a Clan anytime, but if you don't login for ^FF0000more than 2 weeks^000000, you'll be ^FF0000expelled^000000.\nDo you promise you'll maintain good standing?	[尚路米]\n代理公會隨時都能加入或退出，但如果^FF0000超過2週^000000沒有登入，就會被^FF0000開除^000000。\n你保證會好好表現嗎？
+say	[Shaam Rumi]\nGood, write your name here.	[尚路米]\n很好，在這裡寫下你的名字。
+say	[Shaam Rumi]\n^3131FF{*}^000000..!\nUgh, your penmanship needs work. Let me process your application.	[尚路米]\n^3131FF{*}^000000……！\n呃，你的字得多練練。我來處理你的申請。
+say	[Shaam Rumi]\nDid you finish things up with your guild?	[尚路米]\n你和公會那邊處理好了嗎？
+say	[Shaam Rumi]\nEh, you're already in a Clan. Hey, this isn't funny.	[尚路米]\n欸，你已經在代理公會裡了。喂，這一點都不好笑。
+say	[Shaam Rumi]\nWelcome to the ^3131FFCrossbow Clan^000000!	[尚路米]\n歡迎加入^3131FF十字弓代理公會^000000！
+say	[Shaam Rumi]\nYou can review Clan info with ^3131FFCtrl+G^000000.	[尚路米]\n可以用^3131FFCtrl+G^000000查看代理公會資訊。
+say	[Shaam Rumi]\nDon't pick fights with other clansmen. Be social.\nIf you need help, you can always whisper me, okay? See you around!	[尚路米]\n不要跟其他代理公會成員吵架，要好好相處。\n需要幫忙的話，隨時都可以密我，好嗎？再見囉！
+say	[Shaam Rumi]\nAll right then. I'm just going to go have some fun.	[尚路米]\n好吧，那我要去玩囉。
+say	[Shaam Rumi]\nAh, do you need time to think about this? No problem.	[尚路米]\n啊，需要時間考慮嗎？沒問題。
+say	[Shaam Rumi]\nWhy, did you find a better Clan?\nI'm disappointed, but it's your call. Let me process your withdrawal.	[尚路米]\n怎麼了，找到更好的代理公會了嗎？\n雖然很失望，但這是你的決定。我來幫你辦退出手續。
+say	[Shaam Rumi]\nI can't let you leave--you're not even in my Clan!	[尚路米]\n我不能讓你退出──你根本不是我們代理公會的人！
+say	[Shaam Rumi]\nSorry, but I don't meddle with other Clans' business.	[尚路米]\n抱歉，其他代理公會的事我不插手。
+say	[Shaam Rumi]\nIt's done.\nIf you ever miss us, don't hesitate to come back, alright?	[尚路米]\n辦好了。\n如果想念我們，隨時都可以回來喔，好嗎？
+say	[Expedition Guide]\nAre you going to enter the ^0000FFDimensional Gap^000000?  Please use this Transport Device you see here.	[次元裂縫導覽員]\n你要進入^0000FF次元縫隙^000000嗎？\n請使用這邊的次元移動機。
+menu	What is the Dimensional Gap?	什麼是次元縫隙？
+say	[Expedition Guide]\nAs you know we've already entered through the Dimensional Rift to get to Ash Vacuum right?  The Dimensional Gap is an expansion of that initial discovery.	[次元裂縫導覽員]\n你也知道，我們已經穿過次元裂縫抵達灰燼真空了，對吧？\n次元縫隙就是從那最初的發現延伸出來的。
+say	[Expedition Guide]\nA member of the Expedition team found these backdoor passages to get through the Dimensional Rifts.	[次元裂縫導覽員]\n遠征隊的一名隊員發現了這些能穿越次元裂縫的祕密通道。
+say	[Expedition Guide]\nThis is like a Midgard Alliance version of the Bifrost bridge so it can connect us to different parts of the New World.	[次元裂縫導覽員]\n這就像是米德加爾特聯盟版的彩虹橋，可以把我們連接到新世界的各個地方。
+say	[Expedition Guide]\nTime and space is distorted in the Dimensional Gap.  Not all passageways have been discovered so please be sure to use caution when entering an unverified area.	[次元裂縫導覽員]\n次元縫隙裡的時間和空間都是扭曲的。\n還有很多通道尚未被發現，進入未經確認的區域時請務必小心。
+say	[Expedition Guide]\nAnyone who has become lost here has yet to return.	[次元裂縫導覽員]\n在這裡迷路的人，至今都還沒有回來。
+say	[Expedition Guide]\nTake care.	[次元裂縫導覽員]\n請多保重。
+say	[Expedition Guide]\nPlease use a ^0000FFTransport Device^000000 if you wish to travel through the dimensional rift.  The insides have not been fully explored yet so please be careful in there.	[次元裂縫導覽員]\n想穿越次元裂縫的話，請使用^0000FF次元移動機^000000。\n裡面還沒有完全探索過，請多加小心。
+say	[Allied Forces Soldier]\nThis dimensional rift is connected to the Allied Forces ^0000FFExpedition Camp^000000 in Jotunheim.	[聯盟營區特派員]\n這個次元裂縫連接到約頓海姆的聯盟軍^0000FF遠征隊營區^000000。
+say	[Allied Forces Soldier]\nDo not worry, it has been set up after testing hundreds of experiments for safe teleportation.	[聯盟營區特派員]\n別擔心，這是經過數百次安全傳送實驗後才設置的。
+say	[Morocc Soldier]\nThis dimensional rift is connected to ^0000FFMorocc^000000 back in Midgard.	[夢羅克士兵]\n這個次元裂縫連接到米德加爾特的^0000FF夢羅克^000000。
+say	[Morocc Soldier]\nThis is the fastest gateway back to our world.  The area is still destroyed but restoration efforts will soon be on the way.	[夢羅克士兵]\n這是回到我們世界最快的通道。\n那一帶目前還是一片廢墟，不過重建工作很快就會開始。
+say	[Spledide Soldier]\nThis dimensional rift is connected to the south of ^0000FFBifrost^000000.  It enables quick travel to the Splendide frontline.	[史波浪壯麗士兵]\n這個次元裂縫連接到^0000FF彩虹橋^000000南部，\n可以快速前往史波浪壯麗的前線。
+say	[Spledide Soldier]\nIf we use it properly, it enables us to advance more easily to the capital of the Sapha.	[史波浪壯麗士兵]\n好好利用的話，就能更輕鬆地進軍邪派的首都。
+say	[Spledide Soldier]\nThe Mayor has asked us to cooperate as best we can instead of fighting, so I'm under orders not to do anything.  Since we have a common enemy we won't fight the Sapha... for now...	[史波浪壯麗士兵]\n鎮長要求我們盡量合作而不是開戰，所以我奉命什麼都不能做。\n既然有共同的敵人，我們就不會和邪派開戰……至少現在不會……
+say	[Dispatched Sapha]\nThis dimensional rift is connected to the southern area of the ^0000FFKamidal Mountains^000000 in El Dicastes.  I just dropped by for my research, but it is incredible.	[邪派特派員]\n這個次元裂縫連接到艾爾迪卡斯特的^0000FF卡米達爾山^000000南部。\n我只是為了研究順道過來，但這真是太驚人了。
+say	[Dispatched Sapha]\nMoreover it is next to the Laphine capital..... Hmm... Do not worry, I do not want to fight in such a place.	[邪派特派員]\n而且它就在守護精靈的首都旁邊……嗯……別擔心，我可不想在這種地方打仗。
+say	[Logistics Manager]\nWelcome.  I am in charge of logistics to take care of your items in this weird place.  Do you need to access your storage?	[物流負責人]\n歡迎。我負責物流，在這個奇怪的地方幫你保管物品。\n需要使用倉庫嗎？
+menu	Open Storage 200 Zeny.	開啟倉庫 200 Zeny。
+menu	No Thanks.	不用了。
+say	[Logistics Manager]\nYou are not yet qualified to use the Storage.	[物流負責人]\n你還沒有使用倉庫的資格。
+say	[Logistics Manager]\nYou need at least 200 zeny to use the Storage.	[物流負責人]\n使用倉庫至少需要200 Zeny。
+say	[Logistics Manager]\nLet me know if you change your mind.	[物流負責人]\n改變主意的話再跟我說。
+say	[Prince Canet]\nWho're you?	[卡奈王子]\n你誰啊？
+say	[Prince Canet]\nWhat do you want?\nYou looking something in\nparticular?	[卡奈王子]\n要幹嘛？\n在找什麼特別的東西嗎？
+say	[Prince Canet]\nSo some enforcers have been\ncracking down on merchants lately.\nI can not sell anything.	[卡奈王子]\n最近有些糾察隊在取締商人，\n害我什麼都賣不了。
+say	[Prince Canet]\nCome here...	[卡奈王子]\n過來……
+say	[Jumpy Knight]\nI knew you would be here!!\nNo illegal trading is allowed\nhere!\nDon't you know?	[糾察隊員]\n我就知道你會在這裡！！\n這裡禁止非法交易！\n你不知道嗎？
+say	[Prince Canet]\nSays who?	[卡奈王子]\n誰說的？
+say	[Jumpy Knight]\nOk, then show me your permit.	[糾察隊員]\n好，那就把你的許可證拿出來。
+say	[Prince Canet]\nPermit?\nNo one's in charge here!	[卡奈王子]\n許可證？\n這裡又沒人管！
+say	[Prince Canet]\nYou! If you need anything come to\nme ok?	[卡奈王子]\n你！有需要什麼就來找我，好嗎？
+say	[Jumpy Knight]\nI will catch you!	[糾察隊員]\n我一定會抓到你！
+say	[Prince Canet]\nCold juice!\nApple, grape, orange~\nAnything you want!	[卡奈王子]\n冰涼的果汁！\n蘋果、葡萄、柳橙～\n要什麼有什麼！
+say	[Prince Canet]\nSweet potato, dumpling~\nHere we have delicious desserts~	[卡奈王子]\n地瓜、餃子～\n這裡有好吃的點心喔～
+say	[Prince Canet]\nYou need to pay a toll to get past here.	[卡奈王子]\n要從這裡過去得付過路費。
+menu	What toll?	什麼過路費？
+say	[Prince Canet]\nYou did not know?\n500 zeny	[卡奈王子]\n你不知道嗎？\n500 Zeny
+say	[Jumpy Knight]\nYou there!\nStop right there!	[糾察隊員]\n你！\n站住！
+say	[Prince Canet]\nUgh! How are you always following me?\nGot some kind of crush on me or something? I don't think you and I make a good match...	[卡奈王子]\n呃！你怎麼老是跟著我？\n該不會是喜歡上我了吧？我覺得我們不太配耶……
+say	[Jumpy Knight]\nWhy don't we find out then?	[糾察隊員]\n那要不要試試看啊？
+say	[Prince Canet]\nThat's it no more talking.\nI'm outta here~	[卡奈王子]\n夠了，不說了。\n我閃人啦～
+say	[Jumpy Knight]\nKeep running you sneaky coward!	[糾察隊員]\n繼續逃啊，你這個卑鄙的膽小鬼！
+say	[Prince Canet]\n500 zeny	[卡奈王子]\n500 Zeny
+say	[Prince Canet]\nYou are lucky that you have met up\nwith me.\nWho am I?\nI'm here to become a merchant\nKing.	[卡奈王子]\n能遇到我算你走運。\n我是誰？\n我是要成為商人之王的男人。
+say	[Prince Canet]\nI might be working a street stall\nnow but I'll have an actual shop\nsome day.	[卡奈王子]\n我現在雖然只是擺路邊攤，\n總有一天會擁有自己的店面。
+say	[Prince Canet]\nIt's my first day so I'm having a\nmajor sale.	[卡奈王子]\n今天是第一天開張，所以大拍賣。
+say	[Prince Canet]\nLet's see I've got a...\nRing of something!\nSword of stuff!\nA backpack of some sort!	[卡奈王子]\n我看看，我有……\n某某戒指！\n某某劍！\n某種背包！
+say	[Prince Canet]\nTell me if you need anything,	[卡奈王子]\n需要什麼就跟我說，
+say	[Prince Canet]\nWhat are you doing here?\nThis is my spot for a shop\nGet outta my turf!	[卡奈王子]\n你在這裡幹嘛？\n這是我擺攤的位置，\n滾出我的地盤！
+say	[Jumpy Knight]\nBah!!\nYou're gonna regret those words!	[糾察隊員]\n哼！！\n你會後悔說出這種話的！
+say	[Prince Canet]\nI'm shaking...	[卡奈王子]\n我好怕喔……
+say	[Curious Knight]\nThe Royal Guard in here\nwas desperate for help.\nWe entered through a secret place\nin the palace.	[好奇寶寶騎士]\n這裡的皇家禁衛隊急需支援。\n我們是從王宮裡的一個祕密地點進來的。
+say	[Curious Knight]\nWe were whisked away here...\nNo idea where I am but I have to\nestablish a base here for the\nKnighthood.	[好奇寶寶騎士]\n我們一下子就被捲到這裡……\n雖然不知道這是哪裡，但我必須在這裡為騎士團建立據點。
+say	[Confused Thief]\nOne minute I'm in a bar...\nThe next minute I'm here...\nWhat is this place?	[腦袋混亂的小偷]\n前一刻我還在酒吧……\n下一刻就到了這裡……\n這是什麼地方？
+say	[Confused Thief]\nThere's no night or day in here.\nHmm, something has to be valuable\nin this place...	[腦袋混亂的小偷]\n這裡沒有白天也沒有黑夜。\n嗯，這種地方一定有什麼值錢的東西……
+say	[Adventurous Rafflesia]\nNo no this has to be Thanatos\nTower...\nI sense dark magic here.	[體驗冒險的草精]\n不不不，這裡一定是死亡之塔……\n我感覺到黑暗魔法的氣息。
+say	[Guide]\nOh, we're back here again.\nI cannot find a way out!\nWe are trapped in this maze!	[解說員]\n喔，我們又回到這裡了。\n我找不到出口！\n我們被困在這座迷宮裡了！
+say	[Tourist]\nIs this place the famous Prontera?\nIt is dark just like a big city!	[觀光客]\n這裡就是有名的普隆德拉嗎？\n暗得就像大城市一樣！
+say	[Traveller]\nI hear a ticking clock.\nThis place must be Geffen!	[旅行中的草精]\n我聽到時鐘滴答聲。\n這裡一定是吉芬！
+say	- Wait a second !! -\n- You are carrying too many items -\n- or too much weight to proceed. -\n- Come back after -\n- arranging your inventory. -	- 等一下！！ -\n- 你身上的物品數量或重量太多， -\n- 無法繼續前進。 -\n- 請整理好物品欄後再來。 -
+say	[Mergician]\nDo you believe in the miracle of Merge god?? If so, repeat my spell loudly as I pronounce it!!!\nMerge Merge, Merrrrge!!!	[合併大法師]\n你相信合併之神的奇蹟嗎？？相信的話，就跟著我大聲唸出咒語！！！\n合併合併，合～～併！！！
+menu	Merrrrge!!!!	合～～併！！！！
+menu	What is the miracle of Merge?	合併的奇蹟是什麼？
+menu	Abandon...	放棄……
+say	[Mergician]\nThere is an order which rules the world and keeps the world to go well.	[合併大法師]\n世界上有一種秩序在支配著世界，讓世界順利運轉。
+say	[Mergician]\nBut there has been a bad factor which totally jeopardised this rule!!	[合併大法師]\n但是有個壞因素徹底破壞了這個秩序！！
+say	[Mergician]\nThose things which are separated even if they are composed by the same material!!	[合併大法師]\n那就是明明是相同的材料，卻被分開來放的東西！！
+say	[Mergician]\nHave you never experienced this bad incident??\nThe fact that I had ^3131FFthe same potion, but appearing more than twice in your inventory!!^000000 So unpleasant!!!	[合併大法師]\n你從沒遇過這種倒楣事嗎？？\n明明是^3131FF同一種藥水，卻在物品欄裡出現兩次以上！！^000000真是太討厭了！！！
+say	[Mergician]\nBelieve in Mergism. That is the truth.\nThen I can help you be happy and content.	[合併大法師]\n相信合併教吧，那才是真理。\n這樣我就能幫你變得幸福又滿足。
+say	[Mergician]\nThis is the total holy ritual to pray to the Great God, Merge! and I am borrowing the power for a while!!	[合併大法師]\n這是向偉大的合併之神祈禱的神聖儀式！我要暫時借用祂的力量！！
+say	[Mergician]\nAnd if you eagerly want to be blessed by Merge, be humble and shout out loud! Merge Merge, Merrrrge!!!	[合併大法師]\n如果你渴望獲得合併之神的祝福，就謙卑地大聲喊出來！合併合併，合～～併！！！
+menu	Merrrrge!	合～～併！
+menu	Don't follow what he says.	別照他說的做。
+say	[Mergician]\nMerge just heard your wish and let it be realised!\nOpen your inventory to check the miracle!	[合併大法師]\n合併之神聽到你的願望，替你實現了！\n打開物品欄看看奇蹟吧！
+say	[Mergician]\nYou jerk!!! You just broke the whole rhythm! Why can't you get my flow and follow me?! Idiot!	[合併大法師]\n你這傢伙！！！整個節奏都被你打亂了！為什麼就是跟不上我的節奏？！笨蛋！
+say	A Secret Box where no one knows what's inside.\n^4d4dffYou can open this box by consuming {*}.^000000	一個沒人知道裡面裝了什麼的祕密箱子。\n^4d4dff消耗{*}就能打開這個箱子。^000000
+menu	^4d4dffOpen the box 1 time (1	^4d4dff開啟箱子1次 (1個
+menu	^4d4dffOpen the box 10 times (10	^4d4dff開啟箱子10次 (10個
+menu	s)^000000	)^000000
+say	^FF0000[Notice]^000000\n^FF0000Exchange one random item with one {*}.^000000\n^FF0000The item exchanged above cannot be withdrawn, nor can it be exchanged to {*}.^000000	^FF0000[注意]^000000\n^FF0000用1個{*}交換1個隨機物品。^000000\n^FF0000上述交換的物品無法退回，也無法換回{*}。^000000
+menu	Stop conversation.	結束對話。
+say	You have decided not to open the Box.	你決定不打開箱子。
+say	Not enough {*}.	{*}不夠。
+say	^4d4dffPlease make sure you have enough space in your inventory.^000000	^4d4dff請確認物品欄有足夠的空間。^000000
+say	{*} was opened!\nWere you lucky?	{*}打開了！\n運氣好嗎？
+say	^FF0000[Notice]^000000\n^FF0000Exchange 10 random items with 10 {*}s.^000000\n^FF0000The items exchanged above cannot be withdrawn, nor can it be exchanged to {*}.^000000	^FF0000[注意]^000000\n^FF0000用10個{*}交換10個隨機物品。^000000\n^FF0000上述交換的物品無法退回，也無法換回{*}。^000000
+say	You do not have enough {*}.	你的{*}不夠。
+say	{*} was opened 10 times!\nWere you lucky?	{*}打開了10次！\n運氣好嗎？
+say	[PVP Fight Square Reception Staff]\nYou have been transcended.\nYou are not allowed to enter.	[PVP戰鬥廣場接待員]\n你已經轉生了，\n無法進入。
+say	[PVP Fight Square Reception Staff]\nYou have not transcended.\nYou are not allowed to enter.	[PVP戰鬥廣場接待員]\n你還沒有轉生，\n無法進入。
+say	[Hypnotist]\nGreetings, adventurer.\nI'm a member of the Hypnotist\nAcademy sent here to Izlude\nto provide Skill Reset services\nto certain First Class characters for a really good price: free!	[催眠師]\n你好，冒險家。\n我是催眠師學院的成員，被派到依斯魯得島，\n以非常划算的價格──免費！\n為部分一轉職業的角色提供技能重置服務。
+say	[Hypnotist]\nAlthough I offer unlimited\nstat/skill resets for now, I have\ntwo conditions that must be\nfulfilled. First, you must be\nlower than ^FF0000Base Level 50^000000.	[催眠師]\n雖然我目前提供無限次的能力值／技能重置，\n但必須符合兩個條件。\n第一，^FF0000基本等級必須低於50^000000。
+say	[Hypnotist]\nSecond, you must be a\n^FF0000Swordman, Acolyte, Mage,\nThief, Archer, Merchant,\nTaekwon Boy, or Taekwon Girl,\nGunslinger and Ninja^000000\nJob character to qualify.\nNow, do you have any questions?	[催眠師]\n第二，必須是^FF0000劍士、服事、魔法師、盜賊、弓箭手、商人、跆拳少年、跆拳少女、神槍手或忍者^000000職業的角色才符合資格。\n那麼，有什麼問題嗎？
+menu	^FF0000Stat/Skill Reset?	^FF0000能力值／技能重置？
+menu	Reset stats	重置能力值
+menu	Reset skills^000000	重置技能^000000
+say	[Hypnotist]\nStat/Skill Resets allow adventuers\nto redistribute their Skill\nPoints if they are unhappy\nwith their current skills.	[催眠師]\n能力值／技能重置可以讓不滿意目前技能的冒險家，重新分配技能點數。
+say	[Hypnotist]\nBefore proceeding with\na Stat/Skill Reset, you must\nreduce all of the weight\nof all carried items on your\ncharacter to 0. You can put\nextra items in Kafra Storage.	[催眠師]\n進行能力值／技能重置之前，必須把身上所有物品的重量減到0。\n多出來的物品可以放進卡普拉倉庫。
+say	[Hypnotist]\nAh, it's also important\nto remove your ^FF0000Pushcart^000000\nif you have one equipped.\nOtherwise, hypnosis won't\nwork, or will backfire...	[催眠師]\n啊，還有一點很重要，如果有裝備^FF0000手推車^000000，請先卸下。\n不然催眠會失效，或是會產生反效果……
+say	[Hypnotist]\nAre you sure that you\nwant to proceed with\nmy ^FF0000{*} Reset^000000 service?	[催眠師]\n確定要使用我的^FF0000{*}重置^000000服務嗎？
+say	[Hypnotist]\nThank you, and good\nluck on your adventures.\nPlease travel in safety~	[催眠師]\n謝謝你，祝你冒險順利。\n路上請小心～
+say	[Hypnotist]\nOh! Please remove your\nPushcart before proceeding\nwith the {*} Reset service.\nThanks for cooperating~	[催眠師]\n喔！使用{*}重置服務前，\n請先卸下手推車。\n謝謝你的配合～
+say	[Hypnotist]\nIf you're here for my {*}\nReset service, please\nremember that you can't\nreset your {*}s until the\n^FF0000weight of your carried items in\nyour Inventory is reduced to 0^000000.	[催眠師]\n如果你是來使用{*}重置服務的，\n請記住在^FF0000物品欄內物品的重量減到0^000000之前，\n是無法重置{*}的。
+say	[Hypnotist]\nWhy don't you place your\nthings into the Kafra Storage\nfor now? That way, you can\nsafely keep all of your goods.	[催眠師]\n要不要先把東西放進卡普拉倉庫呢？\n這樣就能安全保管所有物品了。
+say	[Hypnotist]\nI'm sorry, but characters\nwith Base Levels higher\nthan 50 are ineligible for the\n{*} Reset service I provide.	[催眠師]\n很抱歉，基本等級超過50的角色無法使用我提供的{*}重置服務。
+say	[Hypnotist]\nThank you for using\nmy {*} Redistribution\nservices. Oh, and best\nof luck to you on your\ntravels, adventurer.	[催眠師]\n謝謝你使用我的{*}重新分配服務。\n喔，祝你旅途順利，冒險家。
+say	[Hypnotist]\nI'm sorry, but your\nJob Class doesn't qualify\nfor the {*} Reset service\nthat I provide. I can only\noffer {*} Resets to the\nfollowing Jobs...	[催眠師]\n很抱歉，你的職業不符合我提供的{*}重置服務資格。\n我只能為以下職業提供{*}重置……
+say	[Hypnotist]\n^FF0000Swordman, Acolyte,\nMage, Thief, Archer,\nMerchant, Taekwon\nBoy, Taekwon Girl,\nGunslinder and Ninja^000000.	[催眠師]\n^FF0000劍士、服事、魔法師、盜賊、弓箭手、商人、跆拳少年、跆拳少女、神槍手和忍者^000000。
+say	[Ore Tester Sorty]\nDo you have ^3131FFany same type of ores in your inventories^000000 which take many spaces?\nI can distinguish your ores and organize them right away~!	[礦石鑑定師 索蒂]\n你的^3131FF物品欄裡有同種類的礦石^000000佔了很多格嗎？\n我可以馬上幫你分辨礦石並整理好喔～！
+menu	Refine my Ore.	幫我整理礦石。
+say	[Ore Tester Sorty]\nAt the moment I can only distinguish ^FF0000Steel^000000, ^FF0000Iron^000000, ^FF0000Iron Ore^000000, and ^FF0000Rough Oridecon^000000 and organize them.\nPlease note that ^3131FFother items are unable^000000!	[礦石鑑定師 索蒂]\n目前我只能分辨並整理^FF0000鋼鐵^000000、^FF0000鐵^000000、^FF0000鐵礦石^000000和^FF0000神之金屬原石^000000。\n請注意，^3131FF其他物品沒辦法^000000！
+say	[Ore Tester Sorty]\nSo, would you like me to organize your ores?	[礦石鑑定師 索蒂]\n那麼，要幫你整理礦石嗎？
+menu	Steel, please.	鋼鐵，麻煩了。
+menu	Iron, please.	鐵，麻煩了。
+menu	Iron Ore, please.	鐵礦石，麻煩了。
+menu	Rough Oridecon, please.	神之金屬原石，麻煩了。
+say	[Ore Tester Sorty]\nHuh, I really hate messy people!	[礦石鑑定師 索蒂]\n哼，我最討厭邋遢的人了！
+say	[Ore Tester Sorty]\nYou don't have any {*}...	[礦石鑑定師 索蒂]\n你身上沒有{*}……
+say	[Ore Tester Sorty]\nIt's done. Looks great! Don't you think so?	[礦石鑑定師 索蒂]\n整理好了。看起來很棒吧！你不覺得嗎？
+say	[Ore Tester Sorty]\nIt seems that your bag is clean? Huhu! You might be the master of cleaning!	[礦石鑑定師 索蒂]\n你的包包好像很整齊嘛？呼呼！你說不定是整理大師喔！

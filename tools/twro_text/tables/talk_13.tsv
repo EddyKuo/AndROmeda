@@ -1,0 +1,712 @@
+# twro-text-all: npctalk / unittalk / mapannounce / announce / areaannounce / dispbottom / message / showscript / waitingroom text (tools/twro_text_prepare.py)
+# source: upstream/rathena/npc/re/custom/lasagna/lasagna_npcs.txt
+# source: upstream/rathena/npc/re/guild/invest_main.txt
+# source: upstream/rathena/npc/re/guild3/agit_main_te.txt
+# source: upstream/rathena/npc/re/jobs/1-1/acolyte.txt
+# source: upstream/rathena/npc/re/jobs/2e/kagerou_oboro.txt
+# source: upstream/rathena/npc/re/jobs/2e/rebellion.txt
+# source: upstream/rathena/npc/re/jobs/3-1/archbishop.txt
+# source: upstream/rathena/npc/re/jobs/3-1/ranger.txt
+# source: upstream/rathena/npc/re/quests/quests_rockridge.txt
+# source: upstream/rathena/npc/re/quests/woe_te/te_goditem_alde1.txt
+# source: upstream/rathena/npc/re/quests/woe_te/te_goditem_prt01.txt
+talk	*Gasp* Adventurer, be careful! This place isn't safe since the Buffalo Bandits have occupied the nearby mine.	*喘氣* 冒險者，小心點！自從草寇占了附近的礦坑，這一帶就不安全了。
+talk	{*} : Take it easy. It's me.	{*}：放輕鬆，是我啦。
+talk	{*} : Shawn said just one box.	{*}：沙恩說只要一箱。
+talk	{*} : I have no more business here. I'd better go back to Shawn.	{*}：這裡沒我的事了，我還是回去找沙恩吧。
+talk	Boss? Is that you, Boss?	老大？是你嗎，老大？
+talk	Who are you?!	你是誰？！
+talk	Those jerks of Rock Ridge have underestimated us. *Gritting his teeth*	洛克理奇那些混蛋居然看不起我們。*咬牙切齒*
+talk	What about the Boss?	老大怎麼樣了？
+talk	{*} : You mean Johnny James?	{*}：你是指喬尼 詹姆斯？
+talk	{*} : Why do you think I'm lying?	{*}：你為什麼覺得我在說謊？
+talk	{*} : Ah, that.	{*}：啊，那件事啊。
+talk	What do you mean, the Boss is about to betray us?	你說老大要背叛我們，是什麼意思？
+talk	I ran	我是跑去……
+talk	{*} : How many times do I have to tell you?	{*}：我到底要說幾次你才聽得懂？
+talk	No... This means we've been staying here for nothing.	不……這麼說來，我們一直待在這裡根本是白費工夫。
+talk	I need to talk to the others...	我得去跟其他人談談……
+talk	{*} : We don't have time. Johnny will buy his way out of jail.	{*}：我們沒時間了。喬尼會花錢買通關係逃出牢房。
+talk	{*} : Sheriff Warp wants it as proof of our negotiation.	{*}：沃普警長要把它當作我們談判的證據。
+talk	{*} : I was just passing by. I'll come back later.	{*}：我只是剛好路過，晚點再來。
+talk	...Wait.	……等等。
+talk	All this time you've been playing with us!	你們這段時間一直在耍我們！
+talk	{*} : Are you sure about that?	{*}：你確定嗎？
+talk	What are you doing? What the hell is this?!	你在幹什麼？這到底是什麼鬼東西？！
+talk	{*} : You guys have become pretty famous among adventurers.	{*}：你們這幫人在冒險者之間可是小有名氣了呢。
+talk	You slimy bastards! I won't forgive you!	你們這些陰險的混蛋！我絕不會原諒你們！
+talk	I'll kill you! All of you!	我要殺了你們！一個都不放過！
+talk	Hungry Laborer: Wait, did you just say you have no ingredients? You ran out of food?	飢餓勞動者：等一下，你剛剛是說沒有食材了？食物用完了嗎？
+talk	Food Distributer: No, I didn't say that! It's just taking a little longer to cook today. Stop panicking!	餐飲服務員：不，我沒這麼說！只是今天煮得比較久一點，別慌張！
+talk	Enthusiastic Job Seeker: I'm ready to work right away. Why don't you hire me?	自信滿滿的求職者：我隨時都可以開工，何不雇用我呢？
+talk	Enthusiastic Job Seeker: I didn't come here, just so I could nap. Give me work!	自信滿滿的求職者：我來這裡可不是為了睡午覺，給我工作做！
+talk	Hey, you're in my space. Move away, will you?	喂，你擋到我的位置了，可以讓開嗎？
+talk	Enthusiastic Job Seeker: Did you just get here, fresh off the boat? Stop pacing around?you're getting on my nerves.	自信滿滿的求職者：你是剛下船的吧？別再走來走去了，看得我心煩。
+talk	Enthusiastic Job Seeker: Why wouldn't you accept me? I'm strong enough to hunt coyotes out there!	自信滿滿的求職者：為什麼不收我？我的實力可是強到能去外面獵郊狼！
+talk	Enthusiastic Job Seeker: Join a Buffalo Bandit/Coyote subjugation party. Those who can finish them in 5 minutes are welcome.	自信滿滿的求職者：加入草寇／郊狼討伐隊吧。5 分鐘內能解決的人，歡迎加入。
+talk	Enthusiastic Job Seeker: Hey, what about us?!	自信滿滿的求職者：喂，那我們呢？！
+talk	Enthusiastic Job Seeker: I want to work, too!	自信滿滿的求職者：我也想工作！
+talk	Enthusiastic Job Seeker: You can't show favoritism!	自信滿滿的求職者：你不能偏心！
+talk	Enthusiastic Job Seeker: This is unfair!	自信滿滿的求職者：這不公平！
+talk	Enthusiastic Job Seeker: Hunting rifle buffaloes? Please let me join you.	自信滿滿的求職者：要去獵拿步槍的草寇？請讓我加入。
+talk	Enthusiastic Job Seeker: Hunting masked buffaloes? Please let me join you.	自信滿滿的求職者：要去獵蒙面的草寇？請讓我加入。
+talk	Enthusiastic Job Seeker: Hunting eye patch buffaloes? Please let me join you.	自信滿滿的求職者：要去獵戴眼罩的草寇？請讓我加入。
+talk	Enthusiastic Job Seeker: Hunting Gasters? Please let me join you.	自信滿滿的求職者：要去獵瓦斯特？請讓我加入。
+talk	Scared Artificer: The place down here isn't safe to be.	飽受驚嚇的工匠：這下面不是人待的地方。
+talk	Scared Artificer: Unless they promise me worker's compensation, I'm out!	飽受驚嚇的工匠：除非保證給我職災補償，不然我不幹了！
+talk	Scared Artificer: I've never seen bugs so big before. I can't work here anymore.	飽受驚嚇的工匠：我從沒看過這麼大的蟲子，我沒辦法在這裡工作了。
+talk	Scared Artificer: A swarm of bugs crawled up and over my colleagues on the ground to get at me, and I was too scared to do anything. Why didn't anyone tell me about them?	飽受驚嚇的工匠：一大群蟲子爬過地上的同事，朝我撲過來，我嚇得動彈不得。為什麼沒人先告訴我有這種東西？
+talk	Scared Artificer: If you want us to work for you, then make the workplace safe first!	飽受驚嚇的工匠：想要我們替你工作，就先把工作環境弄安全！
+talk	Scared Artificer: You haven't been down there, have you? You're lucky.	飽受驚嚇的工匠：你還沒下去過吧？你真幸運。
+talk	Scared Artificer: The place down there is beyond saving! It's not too late to stop now!	飽受驚嚇的工匠：下面那個地方已經沒救了！現在收手還來得及！
+talk	Scared Artificer: You're too young to die.	飽受驚嚇的工匠：你還年輕，別去送死。
+talk	Scared Artificer: You'd better think this over. It's dangerous down there.	飽受驚嚇的工匠：你最好再想一想，下面很危險。
+talk	Scared Artificer: Hey, your life is more important than money.	飽受驚嚇的工匠：喂，命比錢重要。
+talk	Job Agency Owner: Hey, Jamie! How many more workers did you say we need in the culvert?	職業介紹所老闆：喂，潔美！你說地下水道還缺多少工人？
+talk	Jamie: Since two more disappeared yesterday, 15. No one wants to go down there.	潔美：昨天又失蹤了兩個，所以是 15 個。沒人想下去那裡。
+talk	Jamie: Mr. Chairman, I've just got a call from the basement. Five more workers have been attacked by monsters.	潔美：老闆，我剛接到地下室打來的電話。又有五名工人被魔物攻擊了。
+talk	You said old bombs are bad bombs.	你說過舊炸彈就是爛炸彈。
+talk	That was just a figure of speech.	那只是比喻啦。
+talk	What? I thought you guys would be able to tell each other apart.	什麼？我以為你們可以分辨彼此耶。
+talk	Tsk, tsk. You're big and shy. How cute!	嘖嘖，你又高大又害羞，好可愛喔！
+talk	Hey, that's not nice. I didn't save you, just so you could call me a jerk.	喂，這樣不好吧。我救你可不是為了讓你罵我混蛋。
+talk	I'm sorry. I'm sorry. Happy now?	對不起，對不起。這樣可以了吧？
+talk	You'd better be nicer than that. I'm a sensitive guy.	你最好對我好一點，我可是很敏感的。
+talk	Be nicer, got it.	對我好一點，知道了。
+talk	He reminds me of myself when I was five. I think we could trust him.	他讓我想起五歲時的自己，我想我們可以信任他。
+talk	It's not great, but a plan, all right.	雖然不怎麼樣，但總算是個計畫。
+talk	Why are you doing this to me?	你為什麼要這樣對我？
+talk	I can't believe you're so heartless.	真不敢相信你這麼無情。
+talk	You're going to go back that far? It's going to take all night.	你要回溯到那麼久以前？那要花上一整晚耶。
+talk	You could always go back, you know.	你隨時都可以回去啊。
+talk	I do. You could come with me.	我會啊。你可以跟我一起來。
+talk	{*} : Sure.	{*}：當然。
+talk	He's cute.	他好可愛。
+talk	{*} : I can't.	{*}：我不行。
+talk	{*} : Holy crap.	{*}：天啊。
+talk	Holy crap, yeah.	天啊，對啊。
+talk	That's how much he likes me.	他就是這麼喜歡我。
+talk	That was totally like you.	這真的很像你會做的事。
+talk	Yeah, yeah. I love you, too.	對對對，我也愛你。
+talk	One day, I'm just going to pull out all of your teeth.	總有一天，我要把你的牙齒全部拔光。
+talk	Hear that? That's his way of saying he loves me.	聽到了嗎？那是他表達愛我的方式。
+talk	My what?	我的什麼？
+talk	You really like beans, don't you?	你真的很愛吃豆子，對吧？
+talk	We have to try this to know if it works. We can worry about everything else later. Plus, we're not ready to do anything.	我們得先試了才知道行不行，其他的之後再煩惱。而且我們現在什麼都還沒準備好。
+talk	This is why things need to be named carefully.	所以東西才需要好好取名字。
+talk	What should I do? I think I'm in love with this kid.	我該怎麼辦？我好像愛上這孩子了。
+talk	Midnight, you'd better catch some z's while I work.	米德納，我工作的時候你最好先去睡一下。
+talk	Let me help. It'll be quicker.	讓我幫忙吧，這樣會比較快。
+talk	...Wow. You really like me, don't you?	……哇，你真的很喜歡我，對吧？
+talk	*Gasp* Taneska, I told you not to beat it!	*喘氣* 塔納斯卡，我不是說過不准敲它嗎！
+talk	I'm too old now.	我現在太老了。
+talk	I'm Captain Adventurer! I'm going to hunt a hundred coyotes!	我是冒險家隊長！我要獵一百隻郊狼！
+talk	Then I'm going to hunt a hundred-hundred-hundred coyotes!	那我要獵一百一百一百隻郊狼！
+talk	I'm a coyote-hunting adventurer!	我是獵郊狼的冒險家！
+talk	You rascals, I told you not to play adventurer!	你們這些小搗蛋，我不是說過不准玩冒險家遊戲嗎！
+talk	Central Road	中央大道
+talk	Rock Ridge Plaza	洛克理奇廣場
+talk	Sheriff's Office	警長辦公室
+talk	West: The Inn, East: The Sheriff's Office	西邊：旅館，東邊：警長辦公室
+talk	East: The Inn	東邊：旅館
+talk	Tool Shop, Weapon/Armor Shop	道具店、武器防具店
+talk	Welcome to Rock Ridge!	歡迎來到洛克理奇！
+talk	Geez, they're drinking again.	唉，他們又在喝酒了。
+talk	{*} : They're drunk.	{*}：他們喝醉了。
+talk	For Rock Ridge!	為了洛克理奇！
+talk	Cheers!	乾杯！
+talk	Cheers, nya!	乾杯，喵！
+talk	Mwah hah hah! Beer is the best!	哇哈哈哈，啤酒最棒了！
+talk	I especially like drinking it in the daytime!	我尤其喜歡在大白天喝！
+talk	Chicken! *Hiccups* You got to eat chicken with it!	雞肉！*打嗝* 喝酒就是要配雞肉！
+talk	Who are we?	我們是誰？
+talk	We're the pioneers of Rock Ridge!	我們是洛克理奇的開拓者！
+talk	We're brave! We're gallant!	我們勇敢！我們英勇！
+talk	Nya, nya, nya! Teehee, nya!	喵，喵，喵！嘻嘻，喵！
+talk	He's so loud.	他好吵。
+talk	They're so cheap, you're getting them almost for free. I'm actually losing money doing this!	這麼便宜，幾乎等於白送了。我這樣做生意其實是賠錢的！
+talk	Souvenirs! I've got souvenirs!	紀念品！我有賣紀念品！
+talk	Mwa hah hah, I'm going to mine everything!	哇哈哈，我要把所有東西都挖出來！
+talk	Hey, stop swinging that pickax!	喂，別再揮那把鶴嘴鋤了！
+talk	I wish I could have a glass of cool lemonade somewhere under a nice shade.	真希望能在舒服的樹蔭下，喝一杯冰涼的檸檬汁。
+talk	We believe in him!	我們相信他！
+talk	Odin	奧丁
+talk	Is	與你
+talk	With you.	同在。
+talk	I'd be motivated to work harder if you raise my salary.	如果你幫我加薪，我會更有動力工作。
+talk	Hah, hah, hah! Father's power!	哈哈哈！父親的力量！
+talk	How did I end up here?	我怎麼會跑到這裡來？
+talk	I'm tired, and it's not just physical fatigue. *Mumble Mumble*	我好累，不只是身體的疲勞。*喃喃自語*
+talk	Edith! Daddy is working hard for you!	伊迪絲！爸爸為了你努力工作喔！
+talk	I hope they'd leave some food for me.	希望他們能留點食物給我。
+talk	I'd love to have a piece of that meat.	真想吃一塊那個肉。
+talk	Exotic Merchant: Hudin's treasure chest! Don't touch it. Thank you!	異國商人：胡定的寶箱！請勿觸碰。謝謝！
+talk	*Shriek*	*尖叫*
+talk	Exotic Merchant: What's wrong, Charlotte?	異國商人：怎麼了，夏洛特？
+talk	Are you anguished or sad? Let me help you.	你很苦惱或難過嗎？讓我來幫你。
+talk	Every one of us is born to be loved.	我們每個人生來都是被愛的。
+talk	I understand. Aww, my legs!	我懂了。啊，我的腿！
+talk	This is why it's important to be in the right place at the right time.	所以在對的時間待在對的地方才這麼重要。
+talk	Wanderer Doram: Which way is east for the gods' sake?!	漂泊的喵族：看在眾神的份上，東邊到底是哪一邊啊？！
+talk	Grandma... Grandma... Boohoo!	奶奶……奶奶……嗚嗚！
+talk	Hey, did you guys fight?	喂，你們吵架了嗎？
+talk	It's pretty windy today. I'd better keep all the doors and windows closed.	今天風好大，我還是把門窗都關緊吧。
+talk	Some people, after selling guns for a while, started to think that they were also good at using one. I'm not one of them. I've always been good at it.	有些人賣了一陣子槍之後，就以為自己也很會用槍。我可不是那種人，我本來就很會用。
+talk	You can get to the tool shop by following this road east.	沿著這條路往東走，就能到道具店。
+talk	Akuha! Nahari! Oh gosh, where are they?	阿庫哈！娜哈里！天啊，他們跑哪去了？
+talk	Boo!	哇！
+talk	Carola, you do things that scare most men, and yet you're scared of something that doesn't even exist.	凱蘿，你敢做連大部分男人都會怕的事，卻怕一個根本不存在的東西。
+talk	That's why I'm scared: I don't want to be haunted by the spirit of everyone I've wronged.	就是因為這樣我才怕：我不想被所有我對不起的人的亡靈纏上。
+talk	Whatever. I'm still not going in there!	隨便啦。我還是不要進去那裡！
+talk	*Chuckle* Who knew Carola of all people would be so scared of ghosts?	*輕笑* 誰想得到凱蘿居然會怕鬼呢？
+talk	Welcome!	歡迎光臨！
+talk	I've baked this bread just this morning.	這是我今天早上剛烤好的麵包。
+talk	Bread! Buy bread freshly out of the oven!	麵包！來買剛出爐的麵包喔！
+talk	I've got bread that's so delicious, it's to die for.	我的麵包好吃得不得了，保證讓你吃了還想再吃。
+talk	I've got the best bread under the sky! Buy my bread!	我賣的是天底下最棒的麵包！快來買我的麵包！
+talk	Bread! Bread, bread! BREAD!	麵包！麵包，麵包！麵包！
+talk	Hey, how'd you like to buy some bread?	喂，要不要買點麵包？
+talk	I sell bread, and nothing else.	我只賣麵包，其他什麼都不賣。
+talk	Woof, woof! Woof, woof!	汪，汪！汪，汪！
+talk	Hungry Laborer: Aww, I'm starving. Why isn't the line getting any shorter?	飢餓勞動者：唉，我快餓死了。隊伍怎麼都沒有變短？
+talk	Curious Person: What's this line for? Are you waiting to get event prizes?	好奇的路人：這是在排什麼隊？是在等活動獎品嗎？
+talk	Hungry Laborer: This is ridiculous. I've been waiting in line for 3 hours to eat.	飢餓勞動者：太荒謬了。我排了 3 個小時的隊就為了吃一頓飯。
+talk	Hungry Laborer: Soon it'll be my turn!	飢餓勞動者：快輪到我了！
+talk	Hungry Laborer: Hey, don't you see the line here? Get to the end of the line!	飢餓勞動者：喂，沒看到這裡在排隊嗎？到隊伍最後面去！
+talk	Oh, wait.	喔，等等。
+talk	Yay! I'm going to go tell my friends!	耶！我要去告訴朋友們！
+talk	A girl's voice: Hey, were you talking about us? It's {*}, right? I can't believe you ran away to a place like this.	少女的聲音：喂，你們剛剛是在說我們嗎？是{*}對吧？真不敢相信你竟然逃到這種地方來。
+talk	Velund's gift [ Hervor ] is introduced to this world by [{*}] of [{*}] Guild.	[{*}]（[{*}]公會）將貝恩德的遺物[海爾伯樂神盾]引進了這個世界。
+talk	Girls' voices: Kai~ We already know where you are. It's over!	少女們的聲音：凱～我們已經知道你在哪裡了。你完蛋了！
+talk	Girls' Voices: We'll wait just 10 minutes. If you don't show up in the meantime, we'll storm the fortress!	少女們的聲音：我們只等 10 分鐘。這段時間內你要是不出現，我們就攻進要塞！
+talk	A girl's voice: Kai! How dare you ignore our warning! So, you have company there, huh? But how long do you think they'll stay with you?!	少女的聲音：凱！你竟敢無視我們的警告！原來你那裡有同伴啊？可是你覺得他們能陪你多久？！
+talk	You are forced out of the fortress by unknown power.	你被不明的力量逐出了要塞。
+talk	Gaebolg in Gloria region is being attacked by a group of unidentified beings.	葛洛麗雅地區的凱渥寶樂格正遭到一群身分不明的存在攻擊。
+talk	Girls: ... how long do we have to wait?	少女們：……還要等多久？
+talk	Girls: Hervor should be made for us!	少女們：海爾伯樂神盾應該要做給我們才對！
+talk	Girls: Come on, cut if off! You guys are so persistent!!	少女們：夠了啦，別再鬧了！你們真的很難纏耶！！
+talk	Aira: Ah! I can't take it anymore! Girls, come here!	艾菈：啊！我受不了了！姊妹們，過來！
+talk	Kai: Oh... no! What are you going to do to me?!	凱：喔……不要！你們想對我做什麼？！
+talk	Aira: Mm? Hey Kai. You're going home.	艾菈：嗯？喂，凱。你要回家了。
+talk	Kuluna: Yup~ You have to fix my broken wand and make powerful weapons for me once you get back!	庫露娜：對啊～等你回去之後，你得幫我修好壞掉的法杖，還要幫我做強力的武器！
+talk	Ezella: Try to run away again. You'll be sorry, understand?	艾潔拉：你再逃跑看看，你會後悔的，懂嗎？
+talk	Nasarin: ... Just take him. Why are you guys talking to him so much?	娜莎琳：……直接帶走他就好。你們幹嘛跟他說這麼多？
+talk	Aira: You're right! Alright then!	艾菈：你說得對！那就這麼辦吧！
+talk	Kai: Oh... No... Noooo!!!!!	凱：喔……不……不要啊啊啊！！！！
+talk	You've failed to recapture the fortress. Kai is now gone.	你沒能奪回要塞。凱已經不見了。
+talk	Aira: My summon water balls! I'll get you! With my own hands!!	艾菈：我的召喚水球！我要親手抓到你！！
+talk	Kuluna: Hmm? So you're going to be that way? You'd better be ready!	庫露娜：嗯？你要這樣是吧？你最好做好心理準備！
+talk	Mallina: Stop it!! Stop bothering me!!	瑪莉娜：住手！！不要再煩我了！！
+talk	Ezella: Ahh... This only makes both of us more tired...	艾潔拉：啊……這樣只會讓我們兩個更累……
+talk	Lune: ..you want to be drowned in the deep sea? Huh?	露妮：……你想被丟進深海裡淹死嗎？嗯？
+talk	Morin: ... . ...	莫琳：……。……
+talk	Nasarin: ..Ahh.. It's so hard to become a Valkyrie!	娜莎琳：……啊……要成為巴基力真的好難！
+talk	Kai: aaahh!! The girls broke the shields and made their way into where Emperium is!!!!	凱：啊啊啊！！那些女孩打破了防護盾，闖進華麗金屬所在的地方了！！！！
+talk	Aira: You think I lost? You're wrong! We force our way to where Kai is!!	艾菈：你以為我輸了嗎？你錯了！我們要強行突破到凱的所在之處！！
+talk	Kuluna: ... This is called a strategic retreat.	庫露娜：……這叫做戰略性撤退。
+talk	Mallina: ... Why are you disturbing us so much? But victory will be ours in the end!!	瑪莉娜：……你們為什麼要這樣一直打擾我們？不過最後勝利會是我們的！！
+talk	Ezella: Oh you, a weakling that would just disappear like the wind... !!!	艾潔拉：喔，你這個像風一樣說消失就消失的弱者……！！！
+talk	Lune: ..Alright. Let the battle begin!	露妮：……好吧。開戰吧！
+talk	Morin: It's not... interesting anymore.	莫琳：已經……沒意思了。
+talk	Nasarin: .. I wasted my time. Kai is in the center of this fortress?	娜莎琳：……我白白浪費時間了。凱就在這座要塞的中心嗎？
+talk	You have defeated the girls and recaptured the fortress successfully.	你擊敗了少女們，成功奪回了要塞。
+talk	Twilight of trail [ Jormungand ] is introduced to this world by [{*}] of [{*}] Guild.	[{*}]（[{*}]公會）將黃昏的痕跡[耶夢加得法杖]引進了這個世界。
+talk	Girls' voices: Cano~ We already know where you are. It's over!	少女們的聲音：卡諾～我們已經知道你在哪裡了。你完蛋了！
+talk	A girl's voice: Cano! How dare you ignore our warning! So, you have company there, huh? But how long do you think they'll stay with you?!	少女的聲音：卡諾！你竟敢無視我們的警告！原來你那裡有同伴啊？可是你覺得他們能陪你多久？！
+talk	Glaris in Kafragarten region is being attacked by a group of unidentified beings.	卡普拉賈登地區的克拉麗絲正遭到一群身分不明的存在攻擊。
+talk	Girls: Jormungand should be made for us!	少女們：耶夢加得法杖應該要做給我們才對！
+talk	Cano: Oh... no! What are you going to do to me?!	卡諾：喔……不要！你們想對我做什麼？！
+talk	Aira: Mm? Hey Cano. You're going home.	艾菈：嗯？喂，卡諾。你要回家了。
+talk	Cano: Oh... No... Noooo!!!!!	卡諾：喔……不……不要啊啊啊！！！！
+talk	You've failed to recapture the fortress. Cano is now gone.	你沒能奪回要塞。卡諾已經不見了。
+talk	Cano: aaahh!! The girls broke the shields and made their way into where Emperium is!!!!	卡諾：啊啊啊！！那些女孩打破了防護盾，闖進華麗金屬所在的地方了！！！！
+talk	Aira: You think I lost? You're wrong! We force our way to where Cano is!!	艾菈：你以為我輸了嗎？你錯了！我們要強行突破到卡諾的所在之處！！
+talk	Nasarin: .. I wasted my time. Cano is in the center of this fortress?	娜莎琳：……我白白浪費時間了。卡諾就在這座要塞的中心嗎？
+talk	Hey, newbie! Get over here!	喂，新手！過來這邊！
+talk	Come on over here! Click me, quick!	快過來這邊！趕快點我！
+talk	You can ask me if there is something you'd like to know.	有什麼想知道的可以問我。
+talk	You, dimwit! Nothing beats damage! You should boost your STR first!	你這個笨蛋！傷害才是王道！你應該先加力量！
+talk	You have no idea! DEX comes first if you want your attack to be successful!!	你什麼都不懂！想讓攻擊命中，靈巧才是第一優先！！
+talk	Do you happen to know why they are making so much noise?	你知道他們為什麼吵得這麼大聲嗎？
+talk	....Aglioooooo!!	……雅里歐啊啊啊！！
+talk	Oh, my days! You startled me!	天啊！你嚇到我了！
+talk	You know that I love you, don't you?	你知道我愛你的，對吧？
+talk	Just go, already!	快走啦！
+talk	~Growling~	～低吼～
+talk	Hey, there! Get over here for a minute!	喂，那邊的！過來一下！
+talk	You! You're picking a fight with another innocent passerby?	你！你又在找無辜的路人麻煩了？
+talk	Picking a fight? This is what we call training!	找麻煩？這叫做訓練！
+talk	Shut your mouth! You're joining the Vigilante Corp the moment you return to the village, got it?	閉嘴！你一回到村子就給我加入巡守隊，聽到沒有？
+talk	Well, uh...I'm...uh...I'm free-spirited! That's all!	呃，那個……我……呃……我是自由的靈魂！就這樣！
+talk	Enough. {*} the next destination is the tool shop in the village. I'll let you know where it is, again.	夠了。{*}，下一個目的地是村子裡的道具店。我再告訴你一次它在哪裡。
+talk	I'll see you again in the village!	我們村子裡再見！
+talk	You're just full of it.	你就只會說大話。
+talk	Meeow?? Is this another out-of-towner Doram that I haven't met before?	喵嗚？？這又是一位我沒見過的外地喵族嗎？
+talk	...Wow, that was fast.	……哇，好快。
+talk	You're too young! Just join the Vigilante Corp.	你還太小了！去加入巡守隊吧。
+talk	Hey, there. Newbie Doram. Talk to me.	嘿，新來的喵族，來跟我聊聊吧。
+talk	Here are the shrimps, carrots and catnip!	這是蝦子、紅蘿蔔和貓薄荷！
+talk	Come back again soon!	歡迎再來！
+talk	Huh? Are you just passing by?	咦？你只是路過嗎？
+talk	Earth element defeats Wind element.	地屬性克風屬性。
+talk	Water element is superior to Fire element.	水屬性比火屬性強。
+talk	Wind element outperforms Water element.	風屬性勝過水屬性。
+talk	Fire element beats Earth element.	火屬性勝過地屬性。
+talk	Holy element and Dark element are in stark contrast to each other.	聖屬性和暗屬性是截然相反的。
+talk	Meow! Hey, a new friend! I've got a story to tell you. You don't want to miss this!	喵！嘿，新朋友！我有個故事要告訴你，你可別錯過！
+talk	S-someone help me... Dorams, they're so cute I'm going to die...	有、有人救救我……喵族實在太可愛了，我快要受不了了……
+talk	I heard that there are illegal anchovy boats tricking people to get on board these days. It's a scary world. The vigilantes have their eyes wide open to catch them.	聽說最近有非法的鯷魚船在騙人上船。這世道真可怕。巡守隊正睜大眼睛要抓他們。
+talk	Please don't miss the announcement about the details of Con-Chliina!	請別錯過關於康-奇麗娜號詳細內容的公告！
+talk	Moo -	哞—
+talk	Moo - Moo -	哞— 哞—
+talk	Bba -	啵—
+talk	F12! F12!	F12！F12！
+talk	Red yarn will take you to the place you want to go, and the yellow road will take you home. don't forget. If you get lost, follow the red yarn.	紅色毛線會帶你去想去的地方，黃色道路會帶你回家。別忘了。如果迷路了，就跟著紅色毛線走。
+talk	Follow this yellow cheese road and you'll reach my hometown. I want to go back there one day.	沿著這條黃色起司路走，就能到我的故鄉。我總有一天想回去。
+talk	I'm the boss of this playground-	我是這座遊樂場的老大—
+talk	Whew, you little kids... You guys are too young for me.	呼，你們這些小鬼……你們對我來說太年輕了。
+talk	There are one ten two ten three ten yarn balls... So many!	有一顆十，兩顆十，三顆十的毛線球……好多啊！
+talk	Anyone who wants to ride the seesaw- come here-	想坐蹺蹺板的人—過來這裡—
+talk	Why Isn't this rolling- Make it roll-	為什麼不會滾—快滾起來—
+talk	Is this the famous Pub-Oven?	這就是赫赫有名的爐邊酒館嗎？
+talk	Stop looking around like a hillbilly!	別像個鄉巴佬一樣東張西望！
+talk	Wow! Look at this! Would this be the place where all three of them sat down?	哇！你看這個！他們三個就是坐在這裡的嗎？
+talk	Geesh! You're just screaming that you're a hillbilly!	天啊！你這樣根本就是在大喊「我是鄉巴佬」！
+talk	Since we're here, Let's make an oven resolution!	既然來了，我們也來個爐邊結義吧！
+talk	That's why we went through the trouble to come here! Just like Peperoncino, Thomas, and Gamberry, we'll unite and become successful!	我們就是為了這個才大老遠跑來的！就像佩佩羅奇諾、湯瑪斯和甘貝瑞一樣，我們要團結一心，成就一番事業！
+talk	Boss! Three glasses of kaluna milk shaken hard, please! And egg yolk on top!	老闆！來三杯用力搖過的卡魯納牛奶！上面加蛋黃！
+talk	Oh, this is embarrassing! How many times do I have to tell you that everyone here has it stirred?!	喔，真丟臉！我要跟你說幾次，這裡的人都是用攪的啦！？
+talk	Stirred or shaken, who cares as long as It's tasty?	用攪的還是用搖的，只要好喝有什麼關係？
+talk	don't let people notice that you're from out of town!	別讓人看出你是外地來的！
+talk	Who cares if it shows?! Apparently, there Aren't too many Lasagna natives here.	被看出來又怎樣？！看來這裡的羅札納本地人也不多嘛。
+talk	Yeah, Let's just enjoy ourselves since we're here. I'll try not to let it show too much.	對啊，既然來了就好好享受吧。我會盡量不要太明顯。
+talk	Yeah, yeah. I won't show it.	好啦好啦，我不會讓人看出來的。
+talk	Three glasses of kaluna milk. Here you go.	三杯卡魯納牛奶，請慢用。
+talk	Finally!	終於來了！
+talk	Let's all make a toast. Hold the glasses high!	大家一起乾杯吧。把杯子高高舉起！
+talk	We weren't born on the same day, but Let's all die on the same day!	我們不求同年同月同日生，但求同年同月同日死！
+talk	Why mention death?	幹嘛提到死？
+talk	Then one for all! All for one!	那就一人為大家，大家為一人！
+talk	Cheesy...	好老套……
+talk	Since I've come all the way here, I should try the kaluna milk!	我都特地來到這裡了，一定要試試卡魯納牛奶！
+talk	Don't be so loud! Everyone is looking!	別這麼大聲！大家都在看了！
+talk	You know, you're the one who's louder.	你才是比較大聲的那個吧。
+talk	Right, right.	對對對。
+talk	Befitting to its fame, this place is packed with people.	果然名不虛傳，這個地方擠滿了人。
+talk	Always right-click when it comes to information! Right-click a human, item and cat to know more about them!	想知道資訊就一定要按右鍵！對人、道具和貓按右鍵，就能知道更多資訊！
+talk	Ha- ppi- ness-	幸—福—
+talk	We're full, so there's only one thing to do. Sleep.	我們吃飽了，所以只剩一件事可做。睡覺。
+talk	Have you ever seen the crazy seagull nearby the south bridge over there? It was hopping like crazy. What's going on?	你有沒有看到南橋附近那隻瘋狂的海鷗？牠一直瘋狂地跳來跳去，到底怎麼回事？
+talk	Humans say their weapons become stronger through refinement. What's refinement anyway?	人類說他們的武器經過精煉會變強。精煉到底是什麼？
+talk	DEX (Dexterity) is about accuracy and casting speed.	DEX（靈巧）和命中率與詠唱速度有關。
+talk	Double-click a consumable item to use.	連點兩下消耗道具就能使用。
+talk	You can't recover naturally if the items you carry exceed 50% of your max weight amount.	如果你攜帶的物品超過最大負重的 50%，就無法自然恢復。
+talk	Kaluna milk should be stirred. With many wanders flocking around here lately, there's been an increase in those who shake it. But That's how kids drink it, Isn't?	卡魯納牛奶要用攪的。最近有很多外地人湧進來，用搖的人變多了。不過那是小孩子的喝法，不是嗎？
+talk	Kaluna milk should be shaken. You have to shake it to taste the delicate flavor produced when adequately fermented kaluna is mixed with milk.	卡魯納牛奶要用搖的。你得搖一搖，才能嚐到充分發酵的卡魯納與牛奶混合後所產生的細緻風味。
+talk	Aglio and Oligo!	雅里歐和寡糖歐！
+talk	They're Aglio and Olio.	是雅里歐和爾利歐啦。
+talk	It's dangerous to put yourself out into the world.	隻身闖蕩世界是很危險的。
+talk	Everyone keep away! I'm dangerous.	大家都離遠一點！我很危險。
+talk	We're thoroughly prepared all right!	我們絕對準備得萬無一失！
+talk	Meow meow	喵喵
+talk	Meow meow meow meow meow meow!!!	喵喵喵喵喵喵！！
+talk	Meow meow.	喵喵。
+talk	Vigilante Guide: Welcome to the port town Lasagna.	巡守隊解說員：歡迎來到港口小鎮羅札納。
+talk	Vigilante Guide: If you're ever in need of help, please visit the Vigilante Corp at any time.	巡守隊解說員：如果需要幫助，隨時歡迎到巡守隊來找我們。
+talk	Now we are talking.	這才像話。
+talk	However, we cannot sail off right at this moment.	不過，我們現在還沒辦法出航。
+talk	There. Over there.	在那裡。就在那邊。
+talk	There is this thick fog. I wonder if we would be able to set off no	霧很濃。不知道我們能不能出航。
+talk	The Captain's Cabin is the chamber up there in front of us.	船長室就在我們前面那間房間。
+talk	Tell me your name.	告訴我你的名字。
+talk	I have a feeling that I'll see you around often.	我有預感以後會常常見到你。
+talk	A Doram from the same town can be your best friend.	同鎮的喵族可以成為你最好的朋友。
+talk	The Captain's Cabin is right up the stairs.	船長室就在樓梯上去的地方。
+talk	They are all good people.	他們都是好人。
+talk	They will come back when it is the time to set off anyway.	出航時間到了他們自然會回來。
+talk	Go ahead and deliver it to the Head Chef!	去，把這個交給大廚吧！
+talk	Nya nya nya... A problem.	喵喵喵……有問題了。
+talk	It is crucial to test your strength before setting off on an adventure.	出發冒險之前，測試自己的實力是很重要的。
+talk	You don't need to say the things you don't need to say.	不需要說的話就不要說。
+talk	Only the Chief Officer can tell whether we can go to the new continent or now.	只有大副才知道我們能不能前往新大陸。
+talk	The Chief Officer is in the Captain's Cabin over there.	大副就在那邊的船長室裡。
+talk	- Knock knock -	－咚咚－
+talk	The fog!	霧！
+talk	Right.	沒錯。
+talk	This is annoying.	真煩人。
+talk	There is no other way.	沒有別的辦法了。
+talk	He will just make things worse.	他只會讓事情更糟。
+talk	I should get going. Oh, my dear.	我該走了。喔，親愛的。
+talk	Stello?	史特羅？
+talk	Yes, there is.	是的，有。
+talk	Is an ass that different from a butt?	屁股和臀部有那麼不一樣嗎？
+talk	I guess you have read quite a lot of adventure novels, dear adventurer.	親愛的冒險者，我想你一定讀過不少冒險小說吧。
+talk	He sometimes says such sanguinary words with a straight face.	他有時候會一臉正經地說出這麼血腥的話。
+talk	A gentleman is supposed to have a sense of humor.	紳士就該有幽默感。
+talk	You startled me at least.	你至少嚇到我了。
+talk	Whoa. Clap, clap, clap.	哇。拍手，拍手，拍手。
+talk	Stello? You need to really mean it.	史特羅？你要說得有誠意才行。
+talk	Oh, that! I must have put it near here...	喔，那個啊！我記得放在這附近……
+talk	Does he always have to hear the answer?	他每次都非得聽到答案嗎？
+talk	The fog...	霧……
+talk	Never.	絕不。
+talk	They are professionals. They will take care of it in no time!	他們是專業人士。馬上就能搞定！
+talk	It is such a trouble to find the way.	找路真麻煩。
+talk	I guess so. This adventurer sure seems quite tough.	我想也是。這位冒險者看起來相當強悍。
+talk	How do you think, Stello?	你覺得呢，史特羅？
+talk	Take care of yourself.	保重。
+talk	Knock... Yes, it is very important to knock.	咚咚……沒錯，敲門非常重要。
+talk	I am Captain Gamberi in charge of this ship.	我是負責這艘船的甘貝瑞船長。
+talk	Huh! I am sorry.	哇！抱歉。
+talk	The Chief Officer.	大副。
+talk	It's been a long time since I had a visitor like you.	好久沒有像你這樣的訪客了。
+talk	There was no one in the village who didn't know me.	村子裡沒有人不認識我。
+talk	My house was the invisible prison trapping me inside and I was a bird longing for freedom...	我的家就像困住我的無形牢籠，而我是一隻渴望自由的鳥……
+talk	Who is lying?	誰在說謊？
+talk	No, never mind.	不，沒事。
+talk	Really was?	真的是那樣嗎？
+talk	No, never mind me...	不，別理我……
+talk	....... Huh...	……唉……
+talk	What are you talking about to the guest?	你在跟客人說什麼？
+talk	When I formed the vigilante corps, many people were drawn to my personality and joined me.	當我組成巡守隊的時候，許多人被我的個人魅力吸引而加入。
+talk	Really? Did you join by force?	真的嗎？你是被迫加入的吧？
+talk	No! I really wanted to join!	不是！我真的很想加入！
+talk	It was because of Pepperoncino.	是因為佩佩羅奇諾。
+talk	Well, he may have had some influence...	嗯，他或許有一點影響……
+talk	Ahem, please tell that part in detail!	咳咳，請把那部分講詳細一點！
+talk	I'd like to hear it too.	我也想聽。
+talk	Oh, I see.	喔，原來如此。
+talk	And you are here in Lasagna...	所以你來到了羅札納……
+talk	The people from the new continent are so tall.	新大陸的人好高。
+talk	It is also an occupational sickness.	這也算是一種職業病。
+talk	I cannot trust anyone.	我誰都不能相信。
+talk	Aren't they just beautiful?	他們不是很漂亮嗎？
+talk	You must be a mystery fan, I guess.	你應該是推理迷吧。
+talk	It was a relief that not all of it had been gone...	還好沒有全部消失……
+talk	It was the longest which had taken a long time and effort.	那是最長的一個，花了很多時間和心力。
+talk	There is a time for everything.	凡事都有時機。
+talk	Everything depends on you.	一切都取決於你。
+talk	Please, tell me the story!	拜託，告訴我那個故事！
+talk	It wasn't supposed to be lengthy like this.	本來不該拖這麼長的。
+talk	I should have done this earlier.	我早該這麼做的。
+talk	He could be at table.	他可能正在吃飯。
+talk	You can follow this Red Yarn. The Red Yarn always leads you to the right way.	你可以跟著這條紅色毛線走。紅色毛線總會帶你走上正確的路。
+talk	I cannot believe how pretentious our captain and the leader really are!	我真不敢相信我們的船長和首領居然這麼愛裝模作樣！
+talk	Captain Thomas?	湯瑪斯船長？
+talk	The living history of Lasagna.	羅札納活生生的歷史。
+talk	Hum! Hum! I thought there was no one around here.	哼！哼！我還以為這附近沒人。
+talk	Did you really think that I wouldn't find out? You have left a long trail od evidence after you.	你真以為我查不出來嗎？你留下了一大堆證據。
+talk	I don't know what you are talking about.	我不知道你在說什麼。
+talk	I should stop by so many places.	我還得去好多地方看看呢。
+talk	It is not something to be embarrassed by in Lasagna.	在羅札納，這一點都不丟臉。
+talk	I'd better make multiple copies and hide them everywhere.	我最好多印幾份，藏在各個地方。
+talk	You are cold.	你好冷淡。
+talk	He probably didn't hear it.	他大概沒聽到。
+talk	It doesn't mean that he doesn't like you.	這不代表他不喜歡你。
+talk	Oh, not again.	喔，又來了。
+talk	Oh! You adventurer! You don't want to deal with him so seriously...!	喔！冒險者！你別把他的話看得太嚴重……！
+talk	And here is a stranger from a new place in front of me.	這時候有個來自新地方的陌生人出現在我面前。
+talk	It was the most cherished moment of my lift.	那是我一生中最珍貴的時刻。
+talk	I should have left it there and walked away.	我當初就該把它留在那裡，直接走開。
+talk	Curiosity kills the Doram, they say...	俗話說，好奇心會害死喵族……
+talk	People can only see as much as they know.	人只能看見自己所知道的範圍。
+talk	Superstitions? No, they are based on pure science.	迷信？不，這些都是有科學根據的。
+talk	I will never betray Gamberi.	我絕對不會背叛甘貝瑞。
+talk	Hey, you! Keep quiet! don't laugh!	喂，你！安靜點！不准笑！
+talk	Yes! You are the ghosts!	沒錯！你們就是鬼！
+talk	That is not good... I won't last?	這不太妙……我撐不下去了？
+talk	Should I just jump off the deck...?	我該不會要從甲板上跳下去吧……？
+talk	And you are going to help me.	而你要來幫我。
+talk	I can't believe I should keep it with me all day...	真不敢相信我得整天把它帶在身上……
+talk	Hey, you seem suspicious.	喂，你看起來很可疑。
+talk	No, never mind!	不，沒事！
+talk	What is unfair?	有什麼不公平的？
+talk	Nothing! don't you have other things to do?	沒有！你沒別的事要做嗎？
+talk	You haven't really solved the problem for good.	你並沒有真正把問題徹底解決。
+talk	The Boatswain is kind of sleazy.	水手長有點猥瑣。
+talk	My hunch is never wrong.	我的直覺從來不會錯。
+talk	You didn't feel comfortable not coming, right?	你不來會覺得不舒服，對吧？
+talk	Right?	對吧？
+talk	Moo- Moo -	哞— 哞—
+talk	Who would've imagined that we can have kaluna milk on a ship every day?	誰想得到我們每天都能在船上喝到卡魯納牛奶呢？
+talk	Moo --------	哞——————
+talk	No, no - that person won't hurt you-	不，不—那個人不會傷害你的—
+talk	*Snore*	*打呼*
+talk	Did you hear what I heard?	你有聽到我聽到的嗎？
+talk	Yes, I did. The kids these days...They sure are reckless...	有，我聽到了。現在的孩子……真是魯莽……
+talk	There is a puppet master for this!	這背後一定有幕後黑手！
+talk	How did the Sous Chef figure it out?	二廚是怎麼發現的？
+talk	Wait, that guy is holding...	等等，那傢伙手上拿著……
+talk	You need to apologize quickly and neatly.	你得快點、乾脆地道歉。
+talk	That's what a gentleman does.	這才是紳士該做的。
+talk	Eggling may rest in peace.	艾格葛凌安息吧。
+talk	Teaching how to cook? What on earth!	教人做菜？這是什麼鬼話！
+talk	The new continent! The new continent!	新大陸！新大陸！
+talk	It is not polite to discuss the looks in front of the person!	當著本人的面討論外表是不禮貌的！
+talk	Bad manners!	沒禮貌！
+talk	Oh, you shouldn't have said that!	喔，你不該說那種話的！
+talk	It starts again. The long story.	又開始了。那個冗長的故事。
+talk	Taste, it is very important.	味道非常重要。
+talk	I didn't mind the stuff cooked by the Head Chef.	大廚煮的東西我倒是不介意。
+talk	There is something wrong with your tongue.	你的舌頭一定有問題。
+talk	If you want to go, you should take me with you.	如果你要去，就該帶我一起去。
+talk	I am excited too. New food.	我也很興奮。新的食物。
+talk	don't you just need food to fill your stomach?	難道你只要有東西填飽肚子就好嗎？
+talk	Exploitation alert!	剝削警報！
+talk	He is so smooth at asking for more favors!	他要求更多好處的手腕真是高明！
+talk	Give me one. Even one of them would be enough to keep me full all day.	給我一個。只要一個就夠我飽一整天了。
+talk	I can feed them to my grandchildren.	我可以拿來餵我的孫子們。
+talk	If you get to have any.	如果你有孫子的話。
+talk	Cold Kahlugna Milk is the best.	冰涼的卡魯納牛奶最棒了。
+talk	Fresh milk anytime!	隨時都有新鮮牛奶！
+talk	What is the reason to be so impetuous when you are so young.	明明還這麼年輕，為什麼要這麼急躁。
+talk	Impetuous because of youth.	年輕才會急躁。
+talk	All the rush doesn't help when it comes to cooking.	做菜光靠急是沒用的。
+talk	The Bun sounds super delicious.	那個麵包聽起來超好吃。
+talk	Is there anything that doesn't sound delicious to you?	有什麼東西是你聽起來不好吃的嗎？
+talk	It sounds cute, but it doesn't sound quite delicious.	聽起來很可愛，但不太好吃。
+talk	But you'll still eat them, right?	可是你還是會吃，對吧？
+talk	Yes.	對。
+talk	What on earth! Why doesn't it melt?	這到底是怎麼回事！為什麼不會融化？
+talk	Beats me. The world is full of mysteries.	我也不知道。世界上充滿了謎團。
+talk	It just has never happened before.	這種事以前從來沒發生過。
+talk	Are you going to go there yourself? What if anything happens? wouldn't it cause any diplomatic problem...? Oh... The end of Lasagna... No way!	你要自己去那裡嗎？萬一出事怎麼辦？會不會引起外交問題……？喔……羅札納要完蛋了……不會吧！
+talk	If anything has happened, he would need help.	如果真的出了什麼事，他會需要幫忙。
+talk	I don't see it near here. We should go deeper!	這附近沒看到。我們應該再往深處走！
+talk	It's gone. What a relief!	不見了。真是鬆了一口氣！
+talk	I could have been dead if it wasn't for my acting skill.	要不是我的演技，我早就死了。
+talk	You are the best when it comes to petty tricks.	說到耍小手段，你是最厲害的。
+talk	Do we accept the people from the new continent now?	我們現在要接納新大陸來的人了嗎？
+talk	He is just a baby.	他只是個嬰兒。
+talk	You are mean.	你好壞。
+talk	Was it that guy over there?	是那邊那個人嗎？
+talk	Yeah, right! I told you!	對啊，沒錯！我就說吧！
+talk	What ! It is true!	什麼！這是真的！
+talk	Please.	拜託。
+talk	Mom, dad... I miss you.	媽媽，爸爸……我好想你們。
+talk	Want some tiger strike or something?	想被老虎揍一頓還是怎樣？
+talk	My mom and dad told me over and over again.	我爸媽一次又一次地告訴我。
+talk	They seem to have no learning skills since they do that every single day.	他們每天都這樣，看來完全沒學到教訓。
+talk	I'm really curious.	我真的很好奇。
+talk	No snake roast!	不要烤蛇肉！
+talk	You must be strong if you caught them.	你們能抓到牠們，一定很強吧。
+talk	I want no more.	我不要了。
+talk	If It's something important, I can't give it to you.	如果是重要的東西，我不能給你。
+talk	I heard I have to sleep a lot to grow a lot.	聽說要多睡才會長高。
+talk	Young person like you are rare these days.	現在像你這樣的年輕人很少見了。
+talk	The day I left, the entire Fusilli was in tears.	我離開的那天，整個富吉利都哭了。
+talk	You said you'll slap their faces with a wad of bills one day.	你說過總有一天要用一疊鈔票打他們的臉。
+talk	Are you not busy?	你不忙嗎？
+talk	That's right, Gamberry...	沒錯，甘貝瑞……
+talk	Almost to the point of totally destroying a store.	差點把整間店都毀了。
+talk	Do you cook with your mouth?	你是用嘴巴在做菜嗎？
+talk	It's different from the version I heard.	跟我聽到的版本不一樣。
+talk	I'll never hear the end of that darn Fusilli.	我永遠聽不完那個該死的富吉利的事。
+talk	Don't insult Fusilli!	不准侮辱富吉利！
+talk	My hometown wasn't like that.	我的故鄉不是那樣的。
+talk	You threatened them to join or leave.	你威脅他們，要麼加入，要麼離開。
+talk	I'm thinking about inviting all the crewmen of Con-Chliina tomorrow and throwing a banquet.	我打算明天邀請康-奇麗娜號的全體船員，辦一場宴會。
+talk	No, It's okay. I'll keep my mouth shut now.	不，沒關係。我現在閉嘴就是了。
+talk	Banquet?	宴會？
+talk	But I broke all the dishes so I have none.	可是我把盤子都打破了，所以一個都沒有。
+talk	That was long ago, when there was a shell on an eggring.	那是好久以前的事了，那時他還是個頂著蛋殼的小毛頭。
+talk	I think they are used to make fertilizers.	我想那些是用來做肥料的。
+talk	Funny how the two hoodlums were straightening out other hoodlums.	有趣的是，兩個流氓竟然在教訓其他流氓。
+talk	Kaluna milk! Shaken!	卡魯納牛奶！用搖的！
+talk	Kaluna milk, shaken! One glass!	卡魯納牛奶，用搖的！一杯！
+talk	If you have freshly squeezed milk, then you can taste the supreme version of kaluna milk.	如果有現擠的牛奶，就能嚐到卡魯納牛奶的極致風味。
+talk	What do you mean you don't know?!	你說不知道是什麼意思？！
+talk	Kaluna milk! A glass for the gentleman over there!	卡魯納牛奶！給那邊那位先生一杯！
+talk	Kaluna milk, stirred! A glass for the gentleman over there!	卡魯納牛奶，用攪的！給那邊那位先生一杯！
+talk	Ohh!	喔喔！
+talk	Then I'll just leave Lasagna without hesitation.	那我就毫不猶豫地離開羅札納了。
+talk	Kaluna milk!	卡魯納牛奶！
+talk	Kaluna milk, stirred! One glass!	卡魯納牛奶，用攪的！一杯！
+talk	You've had enough!	你喝夠了！
+talk	Just flip through any articles about me.	隨便翻翻關於我的報導就知道了。
+talk	Kaluna milk, stirred!	卡魯納牛奶，用攪的！
+talk	Why, this is practically a golden bell!	哎呀，這簡直是要請全場喝一輪了嘛！
+talk	Kaluna milk, stirred! One glass! Oh, what the heck! Two glasses!	卡魯納牛奶，用攪的！一杯！喔，管他的！兩杯！
+talk	Yeah!!!	耶！！！
+talk	How come we don't get any service?!	為什麼我們都沒有招待？！
+talk	Are you discriminating us?!	你們在歧視我們嗎？！
+talk	We can drink together!	我們可以一起喝！
+talk	I'm getting into the mood, so just wait a bit! If everything goes well, not just one, but two glasses on me!	我開始有感覺了，所以再等一下！如果一切順利，我請的不只一杯，是兩杯！
+talk	Awesome!	太棒了！
+talk	Oh yeah!	喔耶！
+talk	I'll wait! I'll wait!	我等！我等！
+talk	Even my mustache is thinning... Help me...	連我的鬍子都變稀疏了……救救我……
+talk	I seriously hope he did. Otherwise, I'm dead!	我真心希望他有做。不然我就死定了！
+talk	Well, It's really not because we're shorthanded...	嗯，真的不是因為我們人手不足……
+talk	Fair is fair, right?	公平就是公平，對吧？
+talk	A team must move as one.	團隊必須同心協力。
+talk	We're a team.	我們是一個團隊。
+talk	I'm exhausted.	我累壞了。
+talk	I'm beat.	我累癱了。
+talk	I'm hungry.	我餓了。
+talk	I don't want even a piece of it now.	我現在連一口都不想吃。
+talk	Right. Timing is off.	沒錯。時機不對。
+talk	Timing is off!	時機不對！
+talk	Yes, we've been waiting.	對，我們一直在等。
+talk	Waited for a long time. Almost died waiting.	等了好久。差點等死了。
+talk	I don't know where my conscience is.	我不知道我的良心在哪裡。
+talk	What do I do with it?	我該拿它怎麼辦？
+talk	I'm bored.	我好無聊。
+talk	What is he saying?	他在說什麼？
+talk	What's gotten into you?	你是怎麼了？
+talk	That you rat on us.	就是你出賣我們。
+talk	Eating again?	又在吃了？
+talk	Me, too.	我也是。
+talk	I'm going finish this myself.	我要自己把它吃完。
+talk	Go where?	去哪裡？
+talk	I won't go until I finish eating these.	我吃完這些之前不會走。
+talk	What is it? Did you bring something to eat?	怎麼了？你帶了什麼吃的嗎？
+talk	Are you going to play with us?	你要跟我們一起玩嗎？
+talk	I don't know who he is.	我不知道他是誰。
+talk	I just need my belly to be full.	我只要肚子飽就好。
+talk	No! No more!	不！不要了！
+talk	We need to do something as well.	我們也得做點什麼。
+talk	Doram trash? What the? How can you say such a thing?!	喵族垃圾？什麼？你怎麼能說這種話？！
+talk	What does that mean?	那是什麼意思？
+talk	It's better that you don't know.	你還是別知道比較好。
+talk	Easy.	輕鬆。
+talk	Arrived.	到了。
+talk	Tired.	好累。
+talk	Waa - aah - meow	哇—啊—喵
+talk	Sitting now.	現在坐著。
+talk	Sitting.	坐著。
+talk	Patiently -	耐心地—
+talk	I'm doing my best.	我正在盡力。
+talk	We're communing.	我們正在溝通。
+talk	I don't want to do this anymore.	我不想再做這個了。
+talk	I want to go back.	我想回去。
+talk	Anchovy sounds great!	鯷魚聽起來很棒！
+talk	Piece of cake, right?	小事一樁，對吧？
+talk	Are you snubbing us?	你們是在冷落我們嗎？
+talk	I was grew up sheltered.	我是在溫室裡長大的。
+talk	I can't believe I've been eating them all along.	真不敢相信我一直以來都在吃這些。
+talk	I think that'll suit my personality.	我覺得那很適合我的個性。
+talk	Feels like we're being sold.	感覺好像我們被賣掉了。
+talk	Probably just an imagination.	大概只是想像吧。
+talk	So many heartbreaking stories.	好多令人心碎的故事。
+talk	Stop lying!	別說謊了！
+talk	Even I have the common sense to know that heavy things sink in water!	連我都知道重的東西會沉到水裡！
+talk	What do you mean by that?	你這話是什麼意思？
+talk	Give me a bite...	讓我咬一口……
+talk	How can you even think about taking his food? Hang on just a bit longer.	你怎麼能想搶他的食物？再忍耐一下。
+talk	Thank you for boarding on Con-Chliina. Please enjoy a safe and comfortable trip to your destination!	感謝您搭乘康-奇麗娜號。祝您旅途平安舒適，順利抵達目的地！
+talk	Are you an adventurer heading to the new world? Welcome. Have you heard about how our ship moves?	你是要前往新世界的冒險者嗎？歡迎。你聽說過我們這艘船是怎麼前進的嗎？
+talk	{*} : No, I have not.	{*}：不，我沒聽說過。
+talk	Our ship has a different power system compared to other ships. And only few people know this.	我們這艘船的動力系統和其他船不一樣，而且只有少數人知道。
+talk	Hundreds of hamsters are running on treadmills on the bottom of this ship. The ship moves forward because this area is connected to the main part of the engine.	船底有好幾百隻倉鼠在跑步機上奔跑。這個區域和引擎的主要部分相連，所以船才會前進。
+talk	{*} : Pardon???	{*}：什麼？？？
+talk	Oh, wait. You're not taking me seriously, are you? It's a joke, a joke!	喔，等等。你該不會當真了吧？開玩笑的，開玩笑的！
+talk	Heading to Midgard? It's my first time in Lasagna and It's great, really! So I'm just going to stay here for good. I found a place to live and signed the papers, too!	要去米德加德嗎？我是第一次來羅札納，這裡真的很棒！所以我打算就在這裡住下來。我已經找好住的地方，也簽好約了！
+talk	I'm on my way to pack up my stuff in Midgard. It's great, really.	我正要回米德加德收拾行李。這裡真的很棒。
+talk	You can tell from this bundle, right? I'm not a rookie adventurer. I'm a merchant who travels to different places and sells stuff.	看這個包袱就知道了吧？我不是新手冒險者。我是四處旅行販賣貨物的商人。
+talk	I heard that Igdrasil is rare in the new world since there are none. So I'm going to try selling it over there.	聽說新世界沒有天地樹，天地樹的東西在那裡很稀有，所以我打算帶去那邊賣賣看。
+talk	If there is anything else that might sell, I'm going to buy some and sell them there. I'm going be a millionaire.	如果還有其他可能賣得出去的東西，我也會買去那邊賣。我要成為百萬富翁。
+talk	What does a new world person want with me?	新世界的人找我做什麼？
+talk	Is this your first time on Con-Chliina? I was on this ship before to get to the new world once my training was over. Back then, the food was really good, so...	這是你第一次搭康-奇麗娜號嗎？我以前訓練結束後，也是搭這艘船去新世界的。那時候的伙食真的很好吃，所以……
+talk	The minute I landed on the new world, I went right back to the boat. Just loved the food...	我一踏上新世界，就馬上回到船上了。我就是愛這裡的食物……
+talk	It's my first time in the new world and I'm really excited. Did you decide what you'll do first when you get there? I want to go to the Mjolnir Mountains first!	這是我第一次來新世界，真的很興奮。你決定好到了那裡要先做什麼了嗎？我想先去妙勒尼山脈！
+talk	The minute I saw it on [A Guide for New Adventurers to the New World], I promised myself that I would go! I heard It's got wonderful landscapes!	我在[新手冒險者的新世界指南]上看到之後，就對自己發誓一定要去！聽說那裡的風景很美！
+talk	Midgard has been discovered, so I wonder if there's any other place out there. Place where we've never been to and not on the map.	米德加德已經被發現了，不知道還有沒有其他地方。一個我們從沒去過、地圖上也沒有的地方。
+talk	You think there's such a place?	你覺得有這種地方嗎？
+talk	Before it was discovered, we had no idea Midgard even existed. I'm sure there's a place out there and we just don't know it.	在被發現之前，我們根本不知道米德加德存在。我相信外面一定有我們還不知道的地方。
+talk	Do you think It's looking for us too?	你覺得它也在找我們嗎？
+talk	Oh, my heart is beating just from the thought of it.	喔，光是想到就讓我心跳加速。
+talk	You know, I think First Officer Stello may be able to find another sea route to the new world That's not on the map.	你知道嗎，我覺得大副史特羅或許能找到另一條地圖上沒有的前往新世界的航線。
+talk	Indeed, if it does exist then we can find it and sail on it someday!	的確，如果真的存在，總有一天我們就能找到並航行過去！
+talk	I should stay on Con-Chliina for a long time and witness the moment when we make a discovery.	我應該長期待在康-奇麗娜號上，見證我們有所發現的那一刻。
+talk	From now on, we are going to start the investments to connect the 'Abyss Gate' in the WOE areas: Valkyrie Realm, Greenwood Lake, Luina, Britoniah.	即日起，我們將開始投資，以連接攻城戰區域的「深淵之門」：巴基力雷恩、青林湖、露依納、怖立特離亞。
+talk	We've finished the investments to connect the 'Abyss Gate'.	我們已完成連接「深淵之門」的投資。
+talk	We've got the results of the investments for the 'Abyss Gate'. You can check through the Investment Status Board in each WOE area.	我們已取得「深淵之門」的投資結果。您可以在各攻城戰區域的投資現況公告欄查看。
+talk	No. {*} Interim statement is now available. You can check through the Investment Status Board in each WOE area.	第 {*} 期中期報告現已公布。您可以在各攻城戰區域的投資現況公告欄查看。
+talk	Cat Paw Merchant Guild: Now we are going to close the additional vote. We will announce the results soon.	貓咪手商隊：現在我們將結束追加投票。結果即將公布。
+talk	Cat Paw Merchant Guild: As no WOE area has reached the maximum investment level to connect the 'Abyss Gate'...	貓咪手商隊：由於沒有任何攻城戰區域達到連接「深淵之門」的最高投資等級……
+talk	Cat Paw Merchant Guild: We were about to connect the 'Abyss Gate' to the WOE area which invested most.	貓咪手商隊：我們原本打算將「深淵之門」連接到投資最多的攻城戰區域。
+talk	Cat Paw Merchant Guild: However, there were areas which invested the same amount. So we will put them to a vote.	貓咪手商隊：然而，有數個區域的投資額相同。因此我們將交由投票決定。
+talk	Cat Paw Merchant Guild: Additional votes will be available for 30 minutes. You can vote in Valkyrie Realm.	貓咪手商隊：追加投票開放 30 分鐘。您可以在巴基力雷恩進行投票。
+talk	Cat Paw Merchant Guild: The candidates for the additional vote are... {*}.	貓咪手商隊：追加投票的候選區域是……{*}。
+talk	Emperium has been destroyed.	華麗金屬已被摧毀。
+talk	The [{*}] castle is occupied by the [{*}] guild.	[{*}]城堡由[{*}]公會占領。
+talk	The [{*}] castle is currently unoccupied.	[{*}]城堡目前無人占領。
+talk	 + strcharinfo(0) + 	{keep}
+talk	[Gion] Interrupting the Test of Battle.	[祇園] 戰鬥考驗暫時中斷。
+talk	[Gion] My Friend {*} made it to {*} Path. Congratulations!!	[祇園] 我的朋友{*}踏上了{*}之道。恭喜！！
+talk	Furnace Controller: Dredging a mold up from the furnace... Workers, stand by at the production line.	熔爐管理員：正在從熔爐中取出模具……工人們，請在生產線待命。
+talk	Furnace Controller: Finishing the operation... Entering Standby mode in 15 seconds.	熔爐管理員：作業即將完成……15 秒後進入待機模式。
+talk	Valkyrie: I think someone fell down in the shrine. I can hear the devil's unpleasant laugh.	巴基力：我覺得神殿裡有人倒下了。我聽得到惡魔那令人不快的笑聲。
+talk	Whispering of an impersonation: I feel heavy! Set me free!	冒牌貨的低語：我覺得好沉重！放我自由！
+talk	Whispering of an impersonation: I can feel the devil's spirits! Be careful!	冒牌貨的低語：我感覺到惡魔的靈氣了！小心！
+talk	Whispering of an impersonation: They are coming!	冒牌貨的低語：他們來了！
+talk	Whispering of an impersonation: You can't do anything by yourself! Let's go back!	冒牌貨的低語：你一個人什麼也做不到！我們回去吧！
+talk	Valkyrie's Nightmare: An incompetent illusion of Valkyrie came here with the assistance of humans. You wanna have that nightmare?	巴基力的夢魘：一個無能的巴基力幻影在人類的協助下來到了這裡。你想嘗嘗那場惡夢嗎？
+talk	Valkyrie's Nightmare: Your win is only a false image! hahahaha!	巴基力的夢魘：你們的勝利只是虛假的幻象！哈哈哈哈！
+talk	Valkyrie's Nightmare: You are so childish. I invite you to a devil's party. I'll make sure you have a fun!	巴基力的夢魘：你們太幼稚了。我邀請你們參加惡魔的派對。我會讓你們玩得盡興！
+talk	Whispering of Valkyrie: I see a new ancient scroll!	巴基力的低語：我看到新的古代卷軸了！
+talk	Whispering of an impersonation: I can feel the devil's spirits. Can you hear? The sound of gathering in crowds.	冒牌貨的低語：我感覺到惡魔的靈氣了。你聽到了嗎？那成群結隊聚集的聲音。
+talk	Whispering of an impersonation: Combat readiness!	冒牌貨的低語：戰鬥準備！
+talk	Whispering of an impersonation: I can't leave you. Die!	冒牌貨的低語：我不能放過你。去死吧！
+talk	A shout of devil: You are so childish. I invite you a party of devil. I'll make you have a fun!	惡魔的吶喊：你們太幼稚了。我邀請你們參加惡魔的派對。我會讓你們玩得盡興！
+talk	Frus: Do you want to see God? Okay, I'll send you to the land of the dead by myself!	彩色皮影魔：你想見神嗎？好，我親自送你去亡者之地！
+talk	Skogul: You are my guest!	皮影魔：你是我的客人！
+talk	Frus: I like your face... Can I steal it?	彩色皮影魔：我喜歡你的臉……可以偷走它嗎？
+talk	Valkyrie's Nightmare: I can't stand anymore!	巴基力的夢魘：我受不了了！
+talk	Whispering of Valkyrie: No way! I can't let you guys do that. Go back!	巴基力的低語：不可能！我不能讓你們那樣做。回去！
+talk	Practical Test Waiting Room	實戰測驗等候室
+talk	Test Supervisor, Notice : Welcome to the Ranger Job Change Test. I am Test Supervisor, Notice.	考核官諾蒂斯：歡迎來到遊俠轉職測驗。我是考核官諾蒂斯。
+talk	Test Supervisor, Notice : The 1st test is to test your eyesight and accuracy.	考核官諾蒂斯：第 1 項測驗是測試你的視力與準確度。
+talk	Test Supervisor, Notice : The test method is, to kill monsters named 'Poring' amongst the random spawned monsters on 8 locations.	考核官諾蒂斯：測驗方法是，在 8 個地點隨機出現的魔物當中，擊殺名為「波利」的魔物。
+talk	Test Supervisor, Notice : Whatever it may look like, you need to kill the monster named 'Poring' to get a point, and if you kill others you will lose points, so be careful.	考核官諾蒂斯：不管外表看起來如何，只有擊殺名為「波利」的魔物才能得分，擊殺其他魔物會被扣分，所以要小心。
+talk	Test Supervisor, Notice : The test progression time would be around 3 minutes. You need to get 15 points or more to qualify for the next test.	考核官諾蒂斯：測驗時間大約 3 分鐘。你需要獲得 15 分以上，才有資格進入下一項測驗。
+talk	Test Supervisor, Notice : Then let's begin the test. Good luck.	考核官諾蒂斯：那麼，開始測驗吧。祝你好運。
+talk	Test Supervisor, Notice : {*} Wave! Kill the Poring!	考核官諾蒂斯：第 {*} 波！擊殺波利！
+talk	Test Supervisor, Notice : Well done! Now for your test result!	考核官諾蒂斯：做得好！接下來公布你的測驗結果！
+talk	Test Supervisor, Notice : I'll announce the test result. The number of Porings you killed out of 20 is ...{*}!	考核官諾蒂斯：我來公布測驗結果。你在 20 隻波利中擊殺的數量是……{*}隻！
+talk	Test Supervisor, Notice : Congratulations! You've killed {*} out of 20 Porings total, so you've passed the 1st test. I will send you to the 2nd test field.	考核官諾蒂斯：恭喜！你在 20 隻波利中擊殺了 {*} 隻，通過了第 1 項測驗。我會把你傳送到第 2 項測驗場地。
+talk	Test Supervisor, Notice : You couldn't kill 15 Porings or more on a total of 20 total, so you've failed the 1st test... I am sorry but please try again.	考核官諾蒂斯：你在 20 隻波利中沒能擊殺 15 隻以上，所以第 1 項測驗不合格……很遺憾，請再試一次。
+talk	Test Supervisor, Notice : The adventurer's 1st test ends now. Please make yourself more capable. Goodbye.	考核官諾蒂斯：冒險者的第 1 項測驗到此結束。請讓自己變得更有能力。再見。
+talk	Test Supervisor, Notice : Correct Target! You have very good eyesight!	考核官諾蒂斯：目標正確！你的視力真好！
+talk	Test Supervisor, Notice : Wrong Target! Pull yourself together!	考核官諾蒂斯：目標錯誤！打起精神來！
+talk	Test Supervisor, Caution : Yeah. Congrats on you passing the 1st practical test. I am the 2nd practical test supervisor Caution.	監考官柯吳先：嗯。恭喜你通過第 1 項實戰測驗。我是第 2 項實戰測驗的監考官柯吳先。
+talk	Test Supervisor, Caution : The Second Test is about test performance ability and the effective usage of traps.	監考官柯吳先：第二項測驗是測試應變能力與陷阱的有效運用。
+talk	Test Supervisor, Caution : When the test begins, you'll recive 'Bombring Caspule's' from a staff member near you, and kill the monsters in your way.	監考官柯吳先：測驗開始後，你會從身邊的工作人員那裡拿到「爆炸波利膠囊」，請擊殺擋在路上的魔物。
+talk	Test Supervisor, Caution : When you use a 'Bombring Capsule' a Bombring is summoned near you, and after 3 seconds it will explode.	監考官柯吳先：使用「爆炸波利膠囊」時，會在你身邊召喚出爆炸波利，3 秒後就會爆炸。
+talk	Test Supervisor, Caution : The explosive range of the Bombring is a 5x5 cell around the Bombring, so be careful not to be caught in the explosion.	監考官柯吳先：爆炸波利的爆炸範圍是以它為中心的 5x5 格，所以小心別被捲入爆炸。
+talk	Test Supervisor, Caution : Whilst progressing, if you complete the mission given by an staff member come and see me, then you will pass the 2nd practical test!	監考官柯吳先：進行過程中，完成工作人員交付的任務後來找我，就能通過第 2 項實戰測驗！
+talk	Test Supervisor, Caution : Oh! When you come and see me, all 'Bombring Capsules' have to been used up.	監考官柯吳先：喔！你來找我的時候，所有「爆炸波利膠囊」都必須已經用完。
+talk	Test Supervisor, Caution : The test period will take 3 minutes in total! Copmplete the mission in 3 minutes and stay alive! Then come to see me!	監考官柯吳先：測驗時間總共 3 分鐘！在 3 分鐘內完成任務並且活著來找我！
+talk	Test Supervisor, Caution : Well the test begins now!! Start going!!!!!!	監考官柯吳先：那麼測驗現在開始！！出發！！！！！！
+talk	Test Supervisor, Caution : 1 Minute has passed. You are coming to see me, right?	監考官柯吳先：已經過了 1 分鐘。你有要來找我吧？
+talk	Test Supervisor, Caution : Don't be too brave to rush and get yourself killed, be slow and careful.	監考官柯吳先：別逞強衝過頭送命，慢慢來，小心一點。
+talk	Test Supervisor, Caution : 2 Minutes have passed. Getting here on time should be your top priority.?	監考官柯吳先：已經過了 2 分鐘。準時抵達應該是你的第一優先。
+talk	Test Supervisor, Caution : However, you need to be alive in order to make the time limit, right? Please watch out.	監考官柯吳先：不過，你得活著才能趕上時限，對吧？請小心。
+talk	Test Supervisor, Caution : 2 Minutes and 30 Seconds have passed. There's not much time left!	監考官柯吳先：已經過了 2 分 30 秒。剩下的時間不多了！
+talk	Test Supervisor, Caution : Hurry up! Hurry up! Come on.	監考官柯吳先：快點！快點！快啊。
+talk	Test Supervisor, Caution : 3 Minutes have passed! 3 Minutes!!!! I'll be a little easy on you, so hurry up!!!!!!	監考官柯吳先：已經過了 3 分鐘！3 分鐘！！！！我稍微放你一馬，所以快點！！！！！！
+talk	Test Supervisor, Caution : 5 Seconds remaining!!	監考官柯吳先：剩下 5 秒！！
+talk	Test Supervisor, Caution : 4 Seconds remaining!!	監考官柯吳先：剩下 4 秒！！
+talk	Test Supervisor, Caution : 3 Seconds remaining!!	監考官柯吳先：剩下 3 秒！！
+talk	Test Supervisor, Caution : 2 Seconds remaining!!	監考官柯吳先：剩下 2 秒！！
+talk	Test Supervisor, Caution : 1 Second remaining!!	監考官柯吳先：剩下 1 秒！！
+talk	Test Supervisor, Caution : Ugh... What are you doing? Your time is up!	監考官柯吳先：唔……你在幹什麼？時間到了！
+talk	Test Supervisor, Caution : You couldn't get here on time, therefore the 2nd practical test ends here!	監考官柯吳先：你沒能準時抵達，所以第 2 項實戰測驗到此結束！
+talk	Test Supervisor, Caution : If you want to blame something, blame your own stupidness! Start over from the beginning! You fool!	監考官柯吳先：要怪就怪你自己太蠢！從頭開始重來！你這個笨蛋！
+talk	Test Supervisor, Caution : You are doing well! If you come closer a little more, you should be able to see me.	監考官柯吳先：你做得很好！再靠近一點，應該就能看到我了。
+talk	Test Supervisor, Caution : Come here, you don't have to rush your test, but why are you delaying the test?	監考官柯吳先：過來這裡，測驗不需要急，但你為什麼一直拖延？
+talk	Test Supervisor, Caution : I hate people that make me wait! if you don't talk to me in 30 seconds to continue the test, I will end your test progress!	監考官柯吳先：我最討厭讓我等的人！如果 30 秒內你沒來找我說話繼續測驗，我就結束你的測驗進度！
+talk	Test Supervisor, Caution : If you want to blame something, blame your own stupidity! Start over from the beginning! You fool!	監考官柯吳先：要怪就怪你自己太蠢！從頭開始重來！你這個笨蛋！
+talk	Test Supervisor, Freeze : Well, then let's start the 3rd practical test! Are you ready?	考核官弗利茲：那麼，我們開始第 3 項實戰測驗吧！你準備好了嗎？
+talk	Test Supervisor, Freeze : From now on, every 3 seconds an 'Egg Bomb' will appear! Look at it carefully, and have your wolf attack the egg bomb to dismantle it!	考核官弗利茲：從現在開始，每 3 秒會出現一顆「蛋炸彈」！仔細看清楚，讓你的狼去攻擊蛋炸彈，把它拆除！
+talk	Test Supervisor, Freeze : You can control the wolf by pressing the alt key and left click the surface, the wolf then moves to that point! Then you target the bomb and click on more time, it will then attack it!	考核官弗利茲：按住 Alt 鍵並左鍵點擊地面，狼就會移動到那個地點！然後鎖定炸彈再點擊一次，它就會去攻擊！
+talk	Test Supervisor, Freeze : The 'Egg Bombs' will spawn 20 times! Each time you successfully dismantle one, you get 1 point! If you get 10 or more points, you pass the practical test, so go for it! Then I'll start!!!!!	考核官弗利茲：「蛋炸彈」會出現 20 次！每成功拆除一顆就得 1 分！獲得 10 分以上就通過實戰測驗，加油吧！那我要開始了！！！！！
+talk	Test Supervisor, Freeze : The test is ooooooooooooooveeeeerrr!!!!!!!!!!!!!!!!!!!!!!!!!!	考核官弗利茲：測驗結——束——啦——！！！！！！！！！！！！！！！！！！！！！！！！！！
+talk	Test Supervisor, Freeze : Well let's see the result?!	考核官弗利茲：那麼來看看結果吧？！
+talk	Test Supervisor, Freeze : Your score is ...{*} out of 20!	考核官弗利茲：你的成績是 20 顆中的……{*}顆！
+talk	Test Supervisor, Freeze : You have been successful so far! You've passed all practical tests! Let's move to the waitingroom!!!!!	考核官弗利茲：你到目前為止都很成功！你已經通過所有實戰測驗了！我們前往等候室吧！！！！！
+talk	Test Supervisor, Freeze : It's too bad but you couldn't pass the 10 points, so you failed!!!!	考核官弗利茲：真可惜，你沒能達到 10 分，所以不合格！！！！
+talk	Test Supervisor, Freeze : It's too bad, but you'll need to retake the test from the beginning! Please go back!	考核官弗利茲：真可惜，你得從頭重新測驗！請回去吧！
+talk	Test Supervisor, Freeze : Welcome to the 3rd practical test field! I am the 3rd practical Test Supervisor Freeze!	考核官弗利茲：歡迎來到第 3 項實戰測驗場地！我是第 3 項實戰測驗的考核官弗利茲！
+talk	Test Supervisor, Freeze : For the smooth testing progress for the other testers, if you don't talk to me again in 2 minutes to start the 3rd test, the test will end!	考核官弗利茲：為了讓其他應考者順利進行測驗，如果你 2 分鐘內沒有再來跟我說話開始第 3 項測驗，測驗就會結束！

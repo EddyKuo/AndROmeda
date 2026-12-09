@@ -1,0 +1,798 @@
+# source: rathena/npc/quests/kiel_hyre_quest.txt
+say	[Vandt]\nJust a second! You're\ncarrying too many items\nright now. You'd better\nput your stuff in Kafra\nStorage or you won't be\nable to pick up anything new...	[班特]\n等一下！你現在身上的東西太多了。\n最好先把東西存到卡普拉倉庫，\n不然新的東西會拿不了喔……
+say	[Vandt]\nHi there, welcome\nto my pub. So what\nwould you like to have?	[班特]\n嗨，歡迎光臨本酒館。\n想喝點什麼呢？
+menu	Beer, please.	請給我啤酒。
+menu	A cocktail, please.	請給我雞尾酒。
+menu	Soju, please.	請給我燒酒。
+say	[Vandt]\nAlright, let me get\nyou a glass of beer on\ntap. There you are, this\nis out special Schwaltz Beer.	[班特]\n好的，幫你倒一杯生啤酒。\n來，這是本店特製的秀發茲啤酒。
+say	^3355FF*Gulp gulp gulp*^000000	^3355FF*咕嚕咕嚕咕嚕*^000000
+say	[{*}]\nAhhh, it's really\ngood! That really\nhits the spot!	[{*}]\n啊～真好喝！\n整個人都暢快起來了！
+say	[Vandt]\nI'm sorry, but I have to\ndeliver all of our cocktail\ningredients to other customers.\nMaybe I'll have enough to make\nyou something next time, okay?	[班特]\n抱歉，雞尾酒的材料\n全都要送去給其他客人了。\n下次材料夠的話再幫你調一杯，好嗎？
+say	[Vandt]\nS-soju? I'm sorry,\nbut we don't serve that\nhere. It's too much of\na tough guy drink for me...	[班特]\n燒、燒酒？抱歉，\n我們這裡不賣那個。\n那種硬漢喝的酒，我可招架不住……
+say	[Vandt]\nSure, just take\nyour time, relax,\nand order something\nwhen you're ready.	[班特]\n好啊，慢慢來，放輕鬆，\n想好了再點就行。
+menu	Beer, please	請給我啤酒
+menu	A cocktail, please	請給我雞尾酒
+menu	You look worried, what's up?	你看起來很煩惱，怎麼了？
+say	[Vandt]\nOh, did you overhear?\nI'm sorry, it's just that one\nof my employees had an\naccident and was pretty hurt,\nso I have nodoby that can\ndeliver this merchandise.	[班特]\n喔，被你聽到了？\n不好意思，其實是我有個員工出了意外，\n傷得不輕，現在沒人能幫我送貨了。
+say	[Vandt]\nI have an urgent order\nthat I need to send to\nthe Kiel Hyre Academy,\nbut I can't find anyone\nthat's available for this\nkind of temporary job.	[班特]\n我有一筆急件要送到啟 海伊洛學院，\n可是找不到人來做這種臨時工作。
+menu	I'm sorry to hear that	真是遺憾
+menu	Do you want me to help you?	要我幫忙嗎？
+say	[Vandt]\nWell, I'm sure that I'll\nfigure something out.\nDo you know anyone\nthat'd be interested in\nsome part time work?	[班特]\n唉，我會再想辦法的。\n你認識有誰想打點零工嗎？
+say	[Vandt]\nReally? That's great!\nBut first, I think it's fair to\ntell you that this job may not\nbe as simple as you'd think.\nI expect you to complete the\ndelivery, no matter what.	[班特]\n真的嗎？太好了！\n不過我得先跟你說清楚，\n這份工作可能沒你想得那麼簡單。\n不管發生什麼事，都要把貨送到喔。
+menu	Sure I'll do it	好，我來做
+menu	Wait, let me think about it...	等等，讓我考慮一下……
+say	[Vandt]\nI'm glad to hear that.\nWell then, please take this\nbottle of Culinary Wine to\nMrs. ^ff0000Lecollane^000000 in the Kiel\nHyre Academy. I'll pay you\nonce you finish the job, okay?	[班特]\n很高興你願意幫忙。\n那麼，請把這瓶酒店的酒（Culinary Wine）\n送到啟 海伊洛學院的^ff0000雷可蘭（Lecollane）^000000夫人那裡。\n送到之後我再付你報酬，好嗎？
+say	[Vandt]\nSure thing. I really need\nto get this done, so if you\ncan't do it, but know any\ncapable, responsible\npeople that can, then please\ntell them about my situation.	[班特]\n沒關係。這件事真的很急，\n如果你沒辦法，但認識可靠又負責的人，\n請把我的狀況告訴他們。
+say	[Vandt]\nPlease deliver that bottle\nof Wine I gave you to Mrs.\nMrs. ^ff0000Lecollane^000000, who should be\ninside the Kiel Hyre Academy.\nHurry and get it to her before she\ncan complain about the delivery.	[班特]\n請把我給你的那瓶酒\n送到啟 海伊洛學院裡的^ff0000雷可蘭^000000夫人那裡。\n動作快點，免得她抱怨送貨太慢。
+say	[Vandt]\nOh, you're back.\nThanks for making that\ndelivery. Just give me\na moment, and then I can\npay you in zeny, okay?	[班特]\n喔，你回來啦。\n謝謝你幫我送貨。\n稍等我一下，我馬上付你 Zeny，好嗎？
+menu	I need more wine...	我還需要一瓶酒……
+say	[Vandt]\nOh, you need to deliver\nanother bottle? Alright,\nlet me look around, and\nI'll give you the wine\nand your payment.	[班特]\n喔，還要再送一瓶？\n好，我找找看，\n酒和報酬馬上給你。
+say	^3355FFRummage Rummage^000000\n^3355FFRummage Rummage^000000	^3355FF翻找翻找^000000\n^3355FF翻找翻找^000000
+say	[Vandt]\nThere you go!\nThank you so much\nfor helping me out~	[班特]\n來，拿去吧！\n真是太感謝你幫忙了～
+say	[Vandt]\nHey, thanks a lot\nfor helping me out that\nlast time. I knew I asked\nyou out of the blue, but\nyou ended up being a life\nsaver! I really appreciate it!	[班特]\n嘿，上次真是多謝你幫忙。\n我知道那時候拜託得很突然，\n結果你真的救了我一命！\n真的很感謝你！
+say	[Vandt]\nYou're a really good\nworker, you know that?\nDependable, responsible,\nwilling to help others, and\nproactive too! I think you'll\ngo far in life, kid, I really do~	[班特]\n你真是個好幫手，你知道嗎？\n可靠、負責、樂於助人，又很積極！\n小子，我覺得你將來一定會很有出息～
+say	[Vandt]\nArrrggghhh...\nThis can't be good...\nThis isn't good at all!\nWhat am I suposed to do?	[班特]\n啊啊啊……\n這下不妙……\n真的太不妙了！\n我到底該怎麼辦啊？
+say	[Cezu]	[賽祖]
+say	Fresh, crunchy toast!\nIf you want some, come\nand get some tooooast~	新鮮酥脆的吐司！\n想吃的快來買\n吐～司～喔～
+say	Fresh, crunchy toast!\nIf you want some, come\nand get some tooooast~\nOh! Hi hi~ Did you want\nto buy some yummy toast?	新鮮酥脆的吐司！\n想吃的快來買\n吐～司～喔～\n喔！嗨嗨～要買好吃的吐司嗎？
+menu	I'm here for Elly	我是為了愛麗來的
+say	[Cezu]\nOh, I see. Elly must have\nwasted another batch of\ningredients again. Well,\nshe's a regular customer,\nso I really want to help, but\nI can't really do anything.	[賽祖]\n喔，我懂了。\n愛麗一定又把一批材料弄壞了吧。\n她是我的常客，我很想幫她，\n可是我實在沒辦法。
+say	[Cezu]\nYou see, I just ran\nout of ingredients too!\nBut I can't really leave\nto get some more. What if\npeople need to buy toast?\nListen, can you help me out?	[賽祖]\n因為我的材料也剛好用完了！\n可是我又不能離開去補貨，\n萬一有人要買吐司怎麼辦？\n欸，你可以幫我一個忙嗎？
+say	[Cezu]\nWould you please go get\nsome flour and eggs for me\nfrom the ^3355FFLighthalzen Windmill^000000\nThen, when you come back, I can\ndivide the ingredients, and you\ncan deliver some to Elly.	[賽祖]\n可以請你去^3355FF里希塔樂鎮風車^000000\n幫我拿些麵粉和蛋嗎？\n等你回來，我再把材料分一分，\n你就能送一些給愛麗了。
+say	[Cezu]\nI know that I'm basically\nmaking you do everything\non your own, but please try\nto understand that my hands\nare tied. D-don't ask me\nwhy, they just are!	[賽祖]\n我知道這樣等於全部丟給你做，\n但請體諒我實在是分身乏術。\n不、不要問我為什麼，就是這樣啦！
+say	[Cezu]\nOkay okay~\nPlease come again!	[賽祖]\n好啦好啦～\n歡迎再來喔！
+say	Would you please go to\nthe Lighthalzen Windmill\nand tell them that Cezu needs\nlots of flour and lots of eggs!\nThen, bring all the stuff over\nto me as soon as you can~	可以請你去里希塔樂鎮風車，\n跟他們說賽祖需要很多麵粉和很多蛋嗎？\n然後盡快把東西全部帶來給我喔～
+say	Hey, you're back with the\ningredients! Thank you so\nmuch, I really needed these!\nNow please give this flour\nand these eggs to Elly, and\nsend her my regards. See you~	嘿，你把材料帶回來了！\n太謝謝你了，我正需要這些！\n那就請把這些麵粉和蛋交給愛麗，\n順便幫我問候她。下次見～
+say	Hot, fresh and\ncruuuunchy toast!\nCome and get some!	熱騰騰、新鮮又\n酥～脆～的吐司！\n快來買喔！
+say	[Mills]\nHey, you've got too much\nstuff on you right now. \nPut your junk in Kafra Storage\nif you expect me to give you\nanything. That's why you came\nhere to the miss, didn't you?	[米爾斯]\n喂，你身上的東西太多了。\n想讓我給你東西，\n就先把雜物存進卡普拉倉庫吧。\n你不就是為這個才來風車的嗎？
+say	[Mills]\nHey, whaddya want?\nI'm pretty busy right\nnow, so you mind coming\nback later? Then we'll talk.	[米爾斯]\n喂，有什麼事？\n我現在很忙，\n你可以晚點再來嗎？到時候再說。
+say	[Mills]\nHey, whaddya want?\nYou just happened to\ncatch me at a good time,\nbut if you need anything,\nyou'd better spit it out quick\nbefore things get hectic again.	[米爾斯]\n喂，有什麼事？\n你剛好挑對時間了，\n不過有事就快點講，\n等一下又要忙起來了。
+menu	I'm here for Cezu	我是為了賽祖來的
+say	[Mills]\nOh, Cezu from the\ntoast stand? Okay,\nI've got everything\nthat kid needs right\nhere. There's eggs inside,\nso be really careful with it.\nIt's ready for you...	[米爾斯]\n喔，吐司攤的賽祖？\n好，那孩子要的東西我這裡都有。\n裡面有蛋，搬的時候要特別小心。\n東西已經幫你準備好了……
+say	[Mills]\nKid's one of my regular\ncustomers, so you don't\nhave to pay me, or run any\nextra errands on my end. Yeah,\nI know how other people treat\nyou adventurers. Well, see ya.	[米爾斯]\n那孩子是我的老主顧，\n你不用付錢，也不用幫我跑別的腿。\n是啦，我知道其他人都怎麼使喚你們冒險家的。\n好啦，再見。
+say	[Mills]\n......\nUm, okay, well, if\nyou need something,\njust hollar, I guess.\nCuts, Cutz where are you?\nYou'd better not be goofing off!	[米爾斯]\n……\n呃，好吧，有什麼需要的話，\n就喊一聲吧。\n卡茲，卡茲你跑哪去了？\n你最好不是在偷懶！
+say	[Mills]\nThat Cutz is such\na lazy rascal. The guy\nthinks he can fool around\nwhen he's on the clock...!\nAh well, he knows I can't find\na better assistant. He'll learn...	[米爾斯]\n卡茲那個懶鬼。\n上班時間還以為可以混水摸魚……！\n唉，算了，他也知道\n我找不到更好的助手。他會學乖的……
+say	[Cutz]\nMan, why are we\nalways so busy?\nWhy does Mills have\nto work me to the bone?\nEh, it's a living, I suppose...	[卡茲]\n唉，我們怎麼老是這麼忙？\n米爾斯幹嘛把我操得這麼慘？\n嗯，混口飯吃嘛，我想……
+say	[Cutz]\nWh-what makes you\nthink I'm goofing off,\nMills? L-look, look,\nmy hands are moving,\nI'm busy, I'm working!	[卡茲]\n你、你怎麼會覺得我在偷懶，米爾斯？\n你、你看，你看，我的手在動，\n我很忙，我在工作啦！
+say	[Cutz]\nHey, you're from\nCezu's toast stand,\nright? How is cute\nlittle Cezu doing?	[卡茲]\n嘿，你是從賽祖的吐司攤來的吧？\n可愛的小賽祖過得好嗎？
+say	[Hanie]\nOh, I wish I could study\nat the Kiel Hyre Academy...\nAll of the graduates get\nreally nice jobs! I'm almost\njealous of the students!	[少女]\n唉，真希望我也能在啟 海伊洛學院念書……\n那裡的畢業生都找到很好的工作！\n我都有點羨慕那些學生了！
+menu	Kiel Hyre Academy?	啟 海伊洛學院？
+say	[Hanie]\nOh, the Kiel Hyre Academy\nis a school founded by Kiel\nHyre, an inventor that became\nrich from his strange machines.\nHe decided to give back to society\nby building this private academy.	[少女]\n喔，啟 海伊洛學院是\n發明家啟 海伊洛創辦的學校。\n他靠著那些奇特的機器發了財，\n決定蓋這所私立學院回饋社會。
+say	[Hanie]\nHowever, the school will\nonly accept orphans that are\ntoo poor to enroll in any other\nschools. Sometimes, it makes\nme wish that I was an orphan too!\nWell, not really, but you know...	[少女]\n不過，這所學校只收\n窮到沒辦法進其他學校的孤兒。\n有時候我還真希望自己也是孤兒呢！\n好啦，不是真的這麼想，你懂的……
+say	[Security Guard]\nI'm sorry, but if you aren't\nassociated with this institution,\nthen you're not authorized to\nenter the ^FF0000Kiel Hyre Academy^000000.\nPlease leave if you don't have\nan appointment with the staff.	[警衛]\n很抱歉，如果你跟本機構沒有關係，\n就不能進入^FF0000啟 海伊洛學院^000000。\n沒有跟職員約好的話，請離開。
+menu	I'm here for a delivery.	我是來送貨的。
+say	[Security Guard]\nYou're here to deliver\nsomething? Okay, just give\nme the recipient's ^FF0000name^000000,\nfollowed by the ^FF0000item^000000 being\ndelivered, and I'll verify it\nbefore letting you inside.	[警衛]\n你是來送東西的？好，\n先告訴我收件人的^FF0000名字^000000，\n再告訴我要送的^FF0000物品^000000，\n我確認後就讓你進去。\n（請用英文輸入）
+say	[Security Guard]\nYou're here to deliver some\nWine to...to who? What was\nthe name? I...I don't think\nwe have anybody in the\nacademy named {*}	[警衛]\n你是來送酒給……給誰？\n那個名字是？我……\n我們學院裡好像沒有叫{*}的人。
+say	[Security Guard]\nSo you're here to make\na delivery to Mrs. Lecollane?\nWhat is it you've brought for\nher? Some ^3355FF{*}^000000?	[警衛]\n所以你是來送東西給雷可蘭夫人的？\n你帶來給她的是什麼？\n^3355FF{*}^000000嗎？
+say	[Security Guard]\nLet me buzz her first,\nand check to make sure\nthat she's been expecting\nyou. Let's see now...	[警衛]\n我先打給她，\n確認她是不是在等你。\n我看看……
+say	......\n.........\n............	……\n………\n…………
+say	[Security Guard]\nHuh. Mrs Lecollane\nis expecting a delivery,\nbut not the item that you\nsay that you've brought for\nher. You might want to check\nto see if there's been a mixup...	[警衛]\n嗯。雷可蘭夫人是在等一件貨，\n但不是你說的那樣東西。\n你最好確認一下是不是搞錯了……
+say	[Security Guard]\nAlright....\nSo you're here to\ndeliver a bottle of\nWine to Mrs. Lecollane?\nLet me buzz her, and get\nthis confirmed real quickly.	[警衛]\n好……\n所以你是來送一瓶酒給雷可蘭夫人的？\n我打給她，馬上確認一下。
+say	[Security Guard]\nOkay, everything looks\ngood. Mrs. Lecollane\nhas been expecting you.\nI guess you can enter.	[警衛]\n好，一切沒問題。\n雷可蘭夫人一直在等你。\n你可以進去了。
+say	[Security Guard]\nIf you don't have\nan appoointment, then\ndon't loiter around in\nfront of the academy!	[警衛]\n沒有預約的話，\n就不要在學院門口閒晃！
+say	[Security Guard]\nOh, did you have\nother business inside\nthe academy? I remember\nyou from before, so there\nshouldn't be any problems\nletting you back inside...	[警衛]\n喔，你在學院裡還有別的事嗎？\n我記得你之前來過，\n讓你再進去應該沒什麼問題……
+say	[Laci]\nOh, wow! We usually\ndon't get visitors on\ncampus! Um, you're not\na new faculty member, are you?	[拉希]\n哇！校園裡很少有訪客耶！\n呃，你該不會是新來的老師吧？
+say	[Laci]\nHey, Nesha...!\nhave you heard why\nAaci hasn't been coming\nto class for awhile?	[拉希]\n嘿，妮莎……！\n你有聽說阿希為什麼\n好一陣子沒來上課了嗎？
+say	[Gui Nesha]\nThat's right, I haven't\nseen Aaci in awhile.\nDid something happen?	[桂 妮莎]\n對耶，我好久沒看到阿希了。\n發生什麼事了嗎？
+say	[Laci]\nIt's because....\nAaci saw a freakin' ghost!\nIt's one hundred percent\ntrue! I heard about it from,\nwell, you know, my sources.	[拉希]\n因為……\n阿希看到鬼了！\n百分之百是真的！\n我是聽……嗯，你知道的，我的消息來源說的。
+say	[Gui Nesha]\n...Wha...?\nOh, come on,\nget outta town.	[桂 妮莎]\n……啥……？\n喔，拜託，少來了。
+say	[Gui Nesha]\nAren't we a little\nold to be talking about\nthis kind of stuff? You\nknow, rumors and ghost\nstories that make no sense?\nC'mon, Laci, knock it off!	[桂 妮莎]\n我們都幾歲了還在講這種東西？\n就是那些莫名其妙的謠言和鬼故事？\n拜託，拉希，別鬧了！
+say	[Mrs. Lecollane]\nIs there a problem?\nOutsiders are not allowed to come\nin here, please leave.	[雷可蘭夫人]\n有什麼問題嗎？\n外人不准進來這裡，請離開。
+say	[Mrs. Lecollane]\nOh, hello. Ah!\nhave you come to\ndeliver my wine? The\nsecurity guard called and\nmentioned you were coming.	[雷可蘭夫人]\n喔，你好。啊！\n你是來送我的酒的嗎？\n警衛有打電話來說你要來。
+menu	Yes, that's right!	對，沒錯！
+menu	Er, s-sorry!	呃，對、對不起！
+say	[Mrs. Lecollane]\nWell, you've come a little\nlater than I thought, but\nI suppose it can't be helped.\nI guess the waiting has just\nheightened my anticipation\nfor this bottle of wi--	[雷可蘭夫人]\n嗯，你比我預期的晚了一點，\n不過我想也是沒辦法的事。\n大概是等待讓我更期待\n這瓶酒——
+say	^3355FF*Cling! Crrrack!*^000000	^3355FF*鏘！喀啦！*^000000
+say	[Mrs. Lecollane]\nElly? Elly did you\nbreak something again?!\nYou've got to be more careful!\nIf you don't finish baking those\ncookies by the end of today, your\nsemester grades will suffer!	[雷可蘭夫人]\n愛麗？愛麗你又打破東西了嗎？！\n你要更小心一點！\n要是今天之內沒把餅乾烤好，\n你這學期的成績就慘了！
+say	[Elly]\nB-but I just...	[愛麗]\n可、可是我只是……
+say	[Mrs. Lecollane]\n^FF0000Elly^000000!!	[雷可蘭夫人]\n^FF0000愛麗^000000！！
+say	[Elly]\n......\nYes, Mrs. Lecollane.	[愛麗]\n……\n是，雷可蘭夫人。
+say	[Mrs. Lecollane]\n*Ahem* Excuse me.\nWould you please leave\nthe wine over there? You\nmay go now, and please\ndon't wander needlessly\naround the academy.	[雷可蘭夫人]\n*咳咳* 失禮了。\n請把酒放在那邊就好。\n你可以走了，\n請不要在學院裡隨便亂逛。
+say	[Mrs. Lecollane]\nHm...?\nI guess I must\nbe mistaken. I'm\nsorry, I thought you\nwere somebody else.	[雷可蘭夫人]\n嗯……？\n看來是我搞錯了。\n不好意思，我把你當成別人了。
+say	[Mrs Lecollane]\nWell, our business is\ncompleted, so would you\nplease leave the campus\nas soon as you can? *Sigh*\nI can't believe our future\nis in these girls' hands...	[雷可蘭夫人]\n好了，我們的事已經辦完了，\n可以請你盡快離開校園嗎？*唉*\n真不敢相信我們的未來\n竟然掌握在這些女孩手上……
+say	[Elly]\nI'm sorry, but would you\nput some of your things in\nyour Kafra Storage first or\nsomething? I can't really\nhelp you when you're \ncarrying so much stuff.	[愛麗]\n不好意思，可以請你先把一些東西\n存到卡普拉倉庫嗎？\n你身上帶這麼多東西，\n我實在幫不上忙。
+say	[Elly]\nW-wah! Oh...!\n^333333*Phew*^000000 That was close,\nI almost dropped them \nagain! Why do I have so much\ntrouble handling ingredients?	[愛麗]\n哇、哇啊！喔……！\n^333333*呼*^000000好險，差點又把它們弄掉了！\n為什麼我處理材料老是這麼笨手笨腳？
+say	[Elly]\nOh no, what should\nI do? ^333333*Sob*^000000 Wh-what\nam I going to do? ^333333*Sniff*^000000	[愛麗]\n喔不，我該怎麼辦？\n^333333*嗚嗚*^000000我、我該怎麼辦才好？^333333*抽噎*^000000
+say	[Elly]\nI... I have to finish baking\nthis batch of cookies by the\nend of today, but then I spilled\nall of the ingredients on the\nfloor. I don't know how I can\nbake those cookies now...	[愛麗]\n我……我今天之內一定要把這批餅乾烤好，\n可是我把材料全灑在地上了。\n這樣我根本沒辦法烤餅乾……
+menu	What can I do to help you?	我能幫你什麼嗎？
+menu	Oh, I'm so sorry.	喔，真是遺憾。
+say	[Elly]\nWhat was that...?\nYou'll really help\nme? That's wonderful!\nThank you! Thanks so much!	[愛麗]\n你說什麼……？\n你真的願意幫我？太好了！\n謝謝你！真的太謝謝你了！
+say	[Elly]\nWait, you don't go\nto this school, don't\nyou? Y-you're one of\nthose adventurers, right?	[愛麗]\n等等，你不是這間學校的學生吧？\n你、你是那種冒險家，對吧？
+menu	Yeah, that's right.	對，沒錯。
+say	Listen, I know you\nprobably have your own\nplans, but do  you think\nyou can help me with this\nhuge problem that I have?	聽我說，我知道你應該也有自己的事，\n不過你能不能幫我解決\n這個大麻煩？
+say	How Wonderful!\nThank you! Thank you\nso much! I'm supposed to\nfinish baking this batch of\ncookies soon, but I spilled\nall of the ingredients...	太好了！\n謝謝你！真的太謝謝你了！\n我得趕快把這批餅乾烤好，\n可是材料全被我灑了……
+say	[{*}]\nI'm outta here.	[{*}]\n我閃人了。
+say	[Elly]\nW-wait...!\nCome back, you\nd-don't...! I really\nneed some help!	[愛麗]\n等、等一下……！\n回來啦，你、你不要……！\n我真的很需要幫忙！
+say	[Elly]\nWell, I guess the only way\nI can bake these cookies is\nto get some new ingredients.\nI'm sorry to be such a burden,\nbut if you didn't offer to help\nme, then I'd have no one to ask!	[愛麗]\n嗯，看來要烤出這些餅乾，\n只能重新準備材料了。\n很抱歉給你添麻煩，\n可是如果你沒說要幫我，\n我就真的找不到人可以拜託了！
+say	[Elly]\nYou don't understand how\nimportant it is that I bake\nthese cookies... If I don't\nfinish this assignment, then\nMrs. Crank will fail me for\nthe entire semester!	[愛麗]\n你不知道烤好這些餅乾有多重要……\n要是沒完成這份作業，\n克蘭克夫人會讓我整個學期都不及格！
+say	[Elly]	[愛麗]
+say	Okay, I need to calm\ndown. I think I can do\nthis with your help.\nWould you please do me\nthis huge favor and bring\nall of these ingredients?	好，我要冷靜下來。\n有你幫忙，我想我做得到。\n可以請你幫我一個大忙，\n把這些材料都帶來嗎？
+say	[Elly]\n^3355FF1 Wine^000000,\n^3355FF7 Milks^000000,\n^3355FF5 Cacaos^000000,\n^3355FF2 Cheeses^000000,\n^3355FF1 Egg^000000, and\n^3355FF1 Bag of Flour^000000.	[愛麗]\n^3355FF1瓶酒^000000、\n^3355FF7瓶牛奶^000000、\n^3355FF5個可可^000000、\n^3355FF2個起士^000000、\n^3355FF1顆蛋^000000，還有\n^3355FF1袋麵粉^000000。
+say	[Elly]\nLet's see... You can\nget Wine from a pub in\nJuno, Cacaos from hunting\nYoyos, and you can get flour\nand Eggs from the girl that\nruns the Toast Stand in Juno.	[愛麗]\n我想想……\n酒可以在朱諾的酒館買到，\n可可要打溜溜猴取得，\n麵粉和蛋可以跟朱諾吐司攤的女孩拿。
+say	[Elly]\nGood luck, getting\neverything, and I hope\nyou hurry back here with\nthose cookie ingredients\nas quickly as you can, okay?	[愛麗]\n祝你順利把東西找齊，\n希望你能盡快把餅乾材料帶回來，好嗎？
+say	[Elly]\n*Sob*...	[愛麗]\n*嗚嗚*……
+say	[Elly]\nLet's see, would you\nlike me to remind you\nwhich ingredients I need?\nPlease bring these things as\nsoon as you can so that I can\nquickly bake some cookies~	[愛麗]\n我想想，要我再提醒你一次\n需要哪些材料嗎？\n請盡快把這些東西帶來，\n我才能快點把餅乾烤好～
+say	[Elly]\nHooray! Finally, I have\neverything I need! This is\ngreat! Oh, would you please\ngive me a moment while I bake\nthese cookies?  It shouldn't take\nlong, so hold on just a bit.	[愛麗]\n太棒了！終於全部到齊了！\n太好了！喔，可以等我一下嗎？\n我來烤餅乾，很快就好，\n稍等一下喔。
+say	[Elly]\nTadah! I did it!\nThey're finally done!\nElly's special cookies.\nI'd like you to have some\nas thanks for helping me out.	[愛麗]\n噹噹！我做到了！\n終於烤好了！愛麗特製餅乾。\n送你一些，謝謝你幫我的忙。
+say	[Elly]\nI'm sorry, but I was so\npreoccupied with baking\nthese cookies that I didn't\neven ask for your name. I'm\n^FF0000Ellyja^000000, but everybody calls me,\n''Elly.'' What's your name?	[愛麗]\n不好意思，我剛才忙著烤餅乾，\n連你的名字都沒問。\n我叫^FF0000愛麗雅^000000，不過大家都叫我「愛麗」。\n你叫什麼名字呢？
+say	[{*}]\n^3355FF{*}^000000.\nIt's ^3355FF{*}^000000.	[{*}]\n^3355FF{*}^000000。\n我叫^3355FF{*}^000000。
+say	[Elly]\n{*}?\n...that name! It's wonderful!	[愛麗]\n{*}？\n……這個名字！好棒喔！
+say	[Elly]\nI'm sorry, but I have\nanother favor to ask you\nif you don't mind helping\nme out again. Don't worry,\nyou won't have to hurry as\nquickly as you did last time.	[愛麗]\n不好意思，如果你不介意的話，\n我還有一件事想拜託你。\n別擔心，這次不用像上次那麼趕。
+menu	What do you need?	你需要什麼？
+menu	Sorry, but I'm pretty busy...	抱歉，我滿忙的……
+say	[Elly]\nYou know how you helped\nme bake those cookies?\nIt's the first time I was able\nto do it without burning them!\nI just know Grandfather'd\nbe so proud of me!	[愛麗]\n你記得你幫我烤的那些餅乾嗎？\n那是我第一次沒有把餅乾烤焦！\n爺爺一定會以我為榮的！
+say	[Elly]\nI really want Grandfather\nto taste the cookies I baked,\nbut the cookies will be stale\nby the time I'm able to leave\ncampus. Would you deliver these\ncookies to my grandfather for me?	[愛麗]\n我真的很想讓爺爺嚐嚐我烤的餅乾，\n可是等我能離開校園時，餅乾早就不新鮮了。\n你可以幫我把這些餅乾送去給爺爺嗎？
+menu	I'm busy.	我很忙。
+say	[Elly]\nOh, {*}!\nThank you so much, I knew\nyou'd understand! Would you\nplease bring the cookies to\nhim at ^FF0000Kiel Hyre's cottage^000000?	[愛麗]\n喔，{*}！\n太謝謝你了，我就知道你會體諒我！\n請把餅乾送到^FF0000啟 海伊洛別墅^000000給他好嗎？
+say	[Elly]\nOh, right! They're really\ncareful about visitors and\nkeeping strangers off the\nproperty, but if you mention\nmy name, they'll let you in.\nAlright then, see you~	[愛麗]\n喔，對了！他們對訪客很謹慎，\n不讓陌生人進到宅邸裡，\n不過只要提到我的名字，\n他們就會讓你進去。好了，再見～
+say	[Elly]\nOh, um...\nOkay, I'm sorry to\nhave bothered you...	[愛麗]\n喔，嗯……\n好吧，不好意思打擾你了……
+say	[Elly]\nOh, you don't know where\nto find Kiel Hyre's cottage?\nIt's just north from this\nacademy. Please deliver my\ncookies to Grandfather, and\nlet him know I really miss him.	[愛麗]\n喔，你不知道啟 海伊洛別墅在哪裡嗎？\n就在這所學院的北邊。\n請把我的餅乾送去給爺爺，\n告訴他我真的很想他。
+say	[Elly]\nHm? Grandfather's not\nhome? That's strange, he\ndidn't mention anything about\nany business trips. I thought\nhe'd be at home all day...	[愛麗]\n嗯？爺爺不在家？好奇怪，\n他沒說要出差啊。\n我還以為他今天整天都會在家……
+say	[Elly]\nWould you go back to his\ncottage one more time? Here,\nyou can use this Cottage Key.\nThat way, you can just go\ninside and talk to him~	[愛麗]\n可以請你再去別墅一趟嗎？\n來，你可以用這把別墅補助鑰匙。\n這樣你就能直接進去跟他說話了～
+say	[Elly]\nThat's so weird...\nI thought Grandfather\nsaid that he'd be at\nhome all day today...	[愛麗]\n好奇怪……\n我記得爺爺說他今天整天都會在家啊……
+say	[Elly]\nHmm...?\nWhat's this,\na letter for me?	[愛麗]\n嗯……？\n這是什麼，給我的信？
+say	^3355FFElly opened the envelope\nand started reading the letter.^000000	^3355FF愛麗打開信封，開始讀信。^000000
+say	^333333Dearest Elly,\n \nI have something to discuss\nwith my son Kiehl, so I am\nleaving to meet with him.\nIf you don't hear from me\nafter 7 days after I've written\nthis letter, then you must\nescape the academy as soon\nas possible, and retrieve\nsomething inside our \ncottage's study.\n \nIf you have a friend you\ncan trust, please ask him\nto follow my traces in the\ncottage. I might be in danger,\nand in dire need of rescue.\n \nElly, don't trust anyone\nin the academy, even your\nclassmates, since they may\nbe influenced by Kiehl.\n \nBe careful, and I love you.\n \n--Grandpa^000000	^333333親愛的愛麗：\n \n我有事要跟我兒子齊爾談，\n所以要出門去見他。\n如果寫完這封信後7天\n你都沒有我的消息，\n就要盡快逃出學院，\n去別墅的書房裡拿一樣東西。\n \n如果你有能信任的朋友，\n請他到別墅追查我的蹤跡。\n我可能身陷危險，急需救援。\n \n愛麗，學院裡的人都不要相信，\n連你的同學也一樣，\n因為他們可能受到齊爾的影響。\n \n要小心，我愛你。\n \n——爺爺^000000
+say	[Elly]\nWhat? Oh no, it's been\nten days since he wrote\nthis letter! Ah, does this\nmean that he's in danger?!\nOh no, what should I do?	[愛麗]\n什麼？喔不，\n他寫這封信已經是十天前的事了！\n啊，這是說他有危險了嗎？！\n喔不，我該怎麼辦？
+say	[Elly]\n......\n.........\n............	[愛麗]\n……\n………\n…………
+menu	About your grandpa	關於你爺爺
+menu	Tell me about Kiehl	說說齊爾的事
+menu	What's with this academy?	這所學院是怎麼回事？
+say	[Elly]\nOh! My grandfather is\nKiel Hyre, founder and\nCEO of the Kiel Hyre\nfoundation. He looks\nstrict and cold hearted,\nbut he's actually very nice!	[愛麗]\n喔！我爺爺就是啟 海伊洛，\n啟 海伊洛基金會的創辦人兼執行長。\n他看起來很嚴肅冷漠，\n其實人非常好喔！
+say	[Elly]\nWe're not related by\nblood, but he's taken\ncare of me ever since\nI lost my parents. Oh,\nGrandapa, where are you?\nI'm getting so worried!	[愛麗]\n我們沒有血緣關係，\n可是自從我失去父母後，\n他就一直照顧我。\n喔，爺爺，你在哪裡？\n我好擔心喔！
+say	[Elly]\nKiehl? That's my\ngrandfather's son...\nI don't know him that\nwell, and only saw him\nonce at an academy event.	[愛麗]\n齊爾？他是我爺爺的兒子……\n我跟他不太熟，\n只在學院的活動上見過他一次。
+say	[Elly]\nMmm, he's a good looking\nguy with pale skin, silver\nhair, and this cold, fierce\nstare. A lot of my classmates\nworship Kiehl because he's\nalso a business genius~	[愛麗]\n嗯，他長得很帥，\n皮膚白皙、一頭銀髮，\n眼神又冷又銳利。\n我很多同學都很崇拜齊爾，\n因為他還是個商業天才～
+say	[Elly]\nIt's weird though...\nI have no idea why my\ngrandpa and Kiehl don't\nget along. They're both\nreally good at what they do...	[愛麗]\n不過很奇怪……\n我完全不知道爺爺和齊爾\n為什麼處不來。\n他們兩個都很厲害啊……
+say	[Elly]\nWell, I know the security\nhere is really tight, but\nthat's because everything\nhere is so luxurious and\nexpensive, you know~	[愛麗]\n嗯，我知道這裡的警備很森嚴，\n不過那是因為這裡的東西\n都很豪華又很貴嘛～
+say	[Elly]\nWe also have a very\nspecial curriculum where\nyou learn more of what you\nwant. Personally, I want to\nbecome a great career woman\nlike ^0000FFMs. Allysia^000000. Heh heh~	[愛麗]\n我們還有很特別的課程，\n可以多學自己想學的東西。\n我自己是想成為像^0000FF愛麗希雅小姐^000000\n那樣厲害的職業女性。嘿嘿～
+say	[Elly]\nThis place certainly\nisn't like other schools.\nYeah, everything is made to\nfit each of the student's needs.	[愛麗]\n這裡跟其他學校真的很不一樣。\n對呀，一切都是配合每個學生的需求來安排。
+say	[Elly]\nRecently, though?\nSome really weird stuff\nhas been happening. All of\nmy classmates are afraid of\ngoing out alone by themselves.	[愛麗]\n不過最近啊？\n發生了一些很怪的事。\n我的同學都不敢一個人出門。
+say	[Elly]\nBut I'll be okay!\nYou'll be there to\nrescue me from danger,\nright, {*}?	[愛麗]\n不過我不會有事的！\n你會來救我脫離危險的，\n對吧，{*}？
+menu	Who is Ms. Allysia?	愛麗希雅小姐是誰？
+menu	Strange incidents?	奇怪的事？
+say	[Elly]\nOh, Ms. Allysia is\nGrandfather's secretary~\nShe's so beautiful, and\nmy grandfather really\ntrusts her with everything!	[愛麗]\n喔，愛麗希雅小姐是爺爺的秘書～\n她好漂亮，\n爺爺什麼事都放心交給她！
+say	[Elly]\nWell, {*}...\nI'm not supposed to tell\nanyone outside of the school,\nbut I can trust you! You see...\nWe're haunted by a ghost!	[愛麗]\n嗯，{*}……\n這件事本來不能跟校外的人說，\n可是我相信你！是這樣的……\n我們學校鬧鬼了！
+say	[Elly]\nI know it sounds crazy,\nbut this ghost wanders the\ncampus, and curses its victims,\nmaking them so cold and lifeless.\nIt happened to my roommate,\nMayo. It's like she's a statue...	[愛麗]\n我知道聽起來很扯，\n可是有個鬼在校園裡遊蕩，\n被它詛咒的人會變得冰冷又毫無生氣。\n我的室友美優就是這樣，\n她就像一尊雕像……
+say	[Elly]\nI snuck into the medical\noffice to see her, and she...\nShe couldn't do anything!\nWhat would happen if the\nghost decided to curse me?!	[愛麗]\n我偷偷溜進醫務室去看她，結果她……\n她什麼都沒辦法做！\n要是那個鬼決定詛咒我怎麼辦？！
+say	[Elly]\nYou know what...?\nIf I ever got cursed\nby that ghost, just yell\n''^FF0000Wake up, Elly!^000000''\nThat'll wake me up for sure!	[愛麗]\n你知道嗎……？\n如果我被那個鬼詛咒了，\n你就大喊「^FF0000Wake up, Elly!^000000」\n（快醒來，愛麗！請用英文輸入）\n這樣我一定會醒過來！
+say	[Elly]\nArgh, I'm in a fix!\nI have to finish my\nhomework before it's due!\nYeah, I've got to go see\nMrs. Lecollane now.	[愛麗]\n啊，糟糕！\n作業快到期了，我得趕快寫完！\n對了，我現在得去找雷可蘭夫人。
+say	[Elly]\nSay, {*},\nif it's okay, would you\nplease go find what my\ngrandpa left for me in\nthe ^FF0000cottage study^000000? You're\nthe only one I can trust!	[愛麗]\n對了，{*}，\n可以的話，請你去^FF0000別墅書房^000000\n找爺爺留給我的東西好嗎？\n我能相信的只有你了！
+say	[Elly]\nAnyway, I'll see you later\nin the evening! Please come\nby my ^FF0000dorm room^000000. Um, the\ndorms are in the church just\nbehind the academy, okay?	[愛麗]\n總之，晚上見囉！\n請到我的^FF0000宿舍房間^000000來。\n嗯，宿舍在學院後面的教堂裡，好嗎？
+say	[Elly]\nMy room is in the back,\nand it's on the ^FF0000second floor^000000\n^FF0000on the left side^000000. Please use\na ladder to come up, okay?\nI'll leave my window open\nfor you, so just come, okay?	[愛麗]\n我的房間在後面，\n在^FF00002樓^000000^FF0000左側^000000。\n請用梯子爬上來，好嗎？\n我會把窗戶開著，你直接來就好，好嗎？
+say	[Elly]\nHurry, hurry, the\nteacher's coming!	[愛麗]\n快點快點，老師來了！
+say	^3355FFYou can see a curtain\ndecorated with a cute\ndesign through the\nwindow of this room,\nwhich is probably\nused by a young girl.^000000	^3355FF從這個房間的窗戶，\n可以看到一面印著可愛圖案的窗簾，\n大概是年輕女孩的房間。^000000
+say	^3355FFThis must be Elly's room.\nIt doesn't sound like anyone\nis inside, so she probably\nisn't back yet. For now, you\nshould try to find what her\ngrandfather left for her\nin their cottage's Study.^000000	^3355FF這一定是愛麗的房間。\n裡面好像沒有人，她大概還沒回來。\n現在應該先去別墅的書房，\n找她爺爺留給她的東西。^000000
+say	^3355FFThis slightly open window\nmust lead into Elly's room.\nAlthough she asked you to\nfind a ladder to enter her\nwindow, you probably won't\nfind one. You might be able\nto climb up that water pipe...^000000	^3355FF這扇微微打開的窗戶\n應該就是通往愛麗的房間。\n雖然她要你找梯子從窗戶進去，\n但你大概找不到梯子。\n或許可以爬上那根水管……^000000
+menu	Climb Water Pipe	爬上水管
+menu	Find Another Way	找其他方法
+say	^3355FFYou climbed up the\nwater pipe, and sneaked\ninto Elly's room successfully.^000000	^3355FF你爬上水管，\n成功溜進了愛麗的房間。^000000
+say	^3355FFYou tried to climb\nthe water pipe, but\nyou ended up falling\nand bumping your head.^000000	^3355FF你試著爬上水管，\n結果摔下來撞到了頭。^000000
+say	^3355FFThere must be some\nother way to get into\nElly's room, aside from\nclimbing up this water pipe...^000000	^3355FF除了爬這根水管，\n一定還有別的方法\n可以進入愛麗的房間……^000000
+say	^3355FFYou can't go up into\nthat open window.^000000	^3355FF你沒辦法爬進那扇開著的窗戶。^000000
+say	^3355FFJust a second...\nYou're carrying too\nmany items with you\nright now, so you'll\nneed to free up more\nInventory space first...^000000	^3355FF等一下……\n你現在身上的東西太多了，\n得先空出一些物品欄的空間……^000000
+say	[Elly]\nWho the heck are you?\nY-you're not supposed\nto be able to get inside!\nGet out of here right now!	[愛麗]\n你到底是誰？\n你、你應該進不來才對！\n馬上給我出去！
+say	^3355FFElly seems to have\nbeen cursed, and is\ncompletely still and\nlifeless. You've got to\ntry something, but what?^000000	^3355FF愛麗似乎被詛咒了，\n全身一動也不動，毫無生氣。\n你得想點辦法，可是該怎麼做？^000000
+menu	Wake her up by shaking.	搖晃她把她叫醒。
+menu	Wake her up by yelling.	大喊把她叫醒。
+say	^3355FFYou grab Elly by the\nshoulders, and try to get\nher to respond by violently\nshaking her entire body.^000000	^3355FF你抓住愛麗的肩膀，\n用力搖晃她全身，想讓她有反應。^000000
+say	[{*}]\nElly? Elly! No!\nCome back to us!	[{*}]\n愛麗？愛麗！不要！\n快回來啊！
+say	^3355FFElly's not responding...^000000	^3355FF愛麗沒有反應……^000000
+say	[Elly]\n.............	[愛麗]\n…………
+say	^3355FFAs soon as you said those\nwords, a ^000000Small Golden Key^3355FF\nand a ^000000Button^3355FF drop from Elly's\nhands. It looks like she woke\nup, but only for an instant.^000000	^3355FF你一喊出那句話，\n愛麗手上就掉下一把^000000金色小鑰匙^3355FF\n和一顆^000000鈕釦^3355FF。\n她好像醒了過來，但只有一瞬間。^000000
+say	^3355FFAlright...\nBut sooner or later,\nyou should try to break\nthe curse placed on Elly.^000000	^3355FF好吧……\n不過遲早得想辦法\n解除愛麗身上的詛咒。^000000
+say	^3355FFMaybe the golden key^000000\nunlocks something in the^000000\nCottage. Let's take another look.^000000	^3355FF這把金色鑰匙或許^000000\n能打開別墅裡的某樣東西。^000000\n再去看一次吧。^000000
+say	^3355FFIt looks like Elly's\nGolden Key might fit\ninto the keyhole on the\nGrey Box you found inside\nKiel Hyre's Cottage.^000000	^3355FF愛麗的金色鑰匙\n似乎能插進你在啟 海伊洛別墅裡\n找到的灰色盒子的鑰匙孔。^000000
+say	^3355FFYou successfully open the\nGrey Box with the Golden Key,\nand find a Blue Keycard, along\nwith a folded note, inside the\nGrey Box. You quickly read\nthe note's contents...^000000	^3355FF你用金色鑰匙打開了灰色盒子，\n在裡面找到一張藍色鑰匙卡\n和一張摺起來的紙條。\n你趕緊讀了紙條上的內容……^000000
+say	Dearest Elly,\nKiehl finally broke the taboo,\nand tried to transform you guys\ninto something horrible.\n^FFFFFF_^000000\nBy the time you read this,\nmy life is probably in danger.\nWhether I live depends on you.\n^FFFFFF_^000000\nYou'll already learn if you\nmeet Puppet, but I want to tell\nyou myself: you're not human.\nYou'll learn the details if you\nenter the factory by using the\nentrance near the grave next\nto the church. Then, I want\nyou to find Allysia inside\nthe factory's secret room.\nI've registered your name in\nher security system, so don't\nworry. Hopefully, Allysia will\nthen come to save me...\n^FFFFFF_^000000\nSorry about that,\nGrandpa	親愛的愛麗：\n齊爾終於打破了禁忌，\n想把你們變成可怕的東西。\n^FFFFFF_^000000\n等你讀到這封信時，\n我的性命大概已經有危險了。\n我能不能活下來就看你了。\n^FFFFFF_^000000\n如果你見到傀儡，就會知道這件事，\n但我想親口告訴你：你不是人類。\n只要從教堂旁墳墓附近的入口進入工廠，\n你就會知道詳情。\n然後，我要你到工廠的密室裡找愛麗希雅。\n我已經把你的名字登錄在她的保全系統裡，\n不用擔心。希望愛麗希雅能來救我……\n^FFFFFF_^000000\n對不起，\n爺爺
+say	^3355FFThis is where you\ndiscovered the note\nlocked inside the Grey Box.\nThe following message was\nwritten in the note by Elly's\ngrandfather, Kiel Hyre.^000000	^3355FF這就是你發現鎖在灰色盒子裡的紙條的地方。\n紙條上是愛麗的爺爺，\n啟 海伊洛寫下的訊息。^000000
+say	^3355FFIt's a cookie\nbasket filled with\ndelicious cookies.^000000	^3355FF這是一個裝滿美味餅乾的餅乾籃。^000000
+say	^3355FFThis must be\nElly's cookie basket.\nThere appears to be\na folded note wedged\nbetween the cookies.^000000	^3355FF這一定是愛麗的餅乾籃。\n餅乾之間好像夾著一張摺起來的紙條。^000000
+menu	Read Note	讀紙條
+say	{*}, help!\nThere's this guy dressed in\nblack who's walking around,\nand casting this weird spell!\nHe's the one that's been making\npeople cold and lifeless as\npuppets! I'm getting scared!\n^FFFFFF_^000000\nI hope you get this note...\nHe ran after me, but I locked\nmyself in my room. I'm going\nto leave my window open so that\nyou can still find me. I hope he\ndoesn't cast his curse on me!	{*}，救命！\n有個穿黑衣服的人在附近走來走去，\n還施展奇怪的咒語！\n就是他把大家變得像傀儡一樣\n冰冷又毫無生氣！我好害怕！\n^FFFFFF_^000000\n希望你能看到這張紙條……\n他一路追著我，可是我把自己鎖在房間裡了。\n我會讓窗戶開著，這樣你還是找得到我。\n希望他不會對我下詛咒！
+say	^3355FFThat note probably\nwasn't written just\nfor you, anyway.^000000	^3355FF那張紙條大概\n也不是只寫給你看的。^000000
+say	^3355FFThese cookies aren't\nstale yet, but they're no\nlonger warm. If they're\nnot at room temperature,\nthen they're a little cold.^000000	^3355FF這些餅乾還沒變得不新鮮，\n但已經不溫熱了。\n說不上是放涼了，\n只是有點冷冷的。^000000
+say	^3355FFAs you stare at the\ncookie basket, the wind\nfrom the window jostles\nit, revealing a letter that\nwas placed underneath.\nIt was probably written\nby Elly for you to read.^000000	^3355FF你盯著餅乾籃看時，\n窗外吹來的風把它吹動，\n露出壓在下面的一封信。\n大概是愛麗寫給你的。^000000
+say	^333333Dearest {*},\n \nMy teachers usually yell at me\nsince I make so many mistakes,\nbut today Mrs. Lecollane gave me\npraise for my yummy cookies!\nIt's all thanks to you, my friend.\nI'm very happy we've met:\nyou've taught me that there\nare good people in the world.\nAnd I know Grandpa will like\nyou, though, I don't know\nwhere he could be...\n \nSomeday, I hope to become\nas nice a person as you are.\nLet's keep in touch and be\nreally good friends, okay?\n \nYours, Elly^000000	^333333親愛的{*}：\n \n我老是犯錯，老師們常常罵我，\n可是今天雷可蘭夫人稱讚我的餅乾好吃！\n這都要謝謝你，我的朋友。\n我很高興認識你：\n是你讓我知道這世上還有好人。\n我知道爺爺也會喜歡你，\n只是不曉得他現在在哪裡……\n \n希望有一天，\n我也能成為像你一樣好的人。\n我們要保持聯絡，當好朋友喔，好嗎？\n \n愛麗 敬上^000000
+say	^3355FFIt feels like you can\nstill sense Elly's warmth\nand kindness from her\ncookie basket. You picked\nout a cookie, and put it\nin your mouth. It was\ndeliciously bittersweet.	^3355FF你彷彿還能從餅乾籃感受到\n愛麗的溫暖與善良。\n你拿起一塊餅乾放進嘴裡，\n嚐起來甜中帶苦。
+say	[{*}]\n{*}\nIt's time to go back. I can't\nstay here much longer.	[{*}]\n{*}\n該回去了。我不能在這裡待太久。
+say	^3355FFAll the cookies\nin this basket are\nstale! Well, it shouldn't\ncome as a surprise.\nIt's been a long time\nsince they were baked.^000000	^3355FF這個籃子裡的餅乾全都不新鮮了！\n嗯，這也不意外，\n畢竟已經烤好很久了。^000000
+say	^3355FFIt's just a grave.\nIt might be important\nto you later, but now\nit's not really all that\nhelpful to you.^000000	^3355FF這只是一座墳墓。\n之後可能會很重要，\n但現在沒什麼用。^000000
+say	^3355FFThere's a secret door\nnear this grave. It looks\nlike there's some kind of\nslot and a number pad\ninstalled on the door.^000000	^3355FF這座墳墓附近有一扇密門。\n門上好像裝了某種插槽\n和數字鍵盤。^000000
+say	^3355FFWhat should you\ninsert into the slot?^000000	^3355FF要把什麼插進插槽裡呢？\n（請用英文輸入物品名稱）^000000
+say	^3355FFAn electronic confirmation\nchime sounds once you insert\nthe Yellow Keycard, followed by\nan automated voice that asks:^000000	^3355FF你插入黃色鑰匙卡（Yellow Keycard）後，\n響起了確認的電子提示音，\n接著有個自動語音問道：^000000
+say	[Security System]\nPlease enter the password.	[保全系統]\n請輸入密碼。
+say	[Security System]\nPassword confirmed.\nWelcome, Kiel Hyre.	[保全系統]\n密碼確認。\n歡迎回來，啟 海伊洛。
+say	^3355FFYou hear another \npleasant beep, and\na secret path opens.^000000	^3355FF你又聽到一聲悅耳的嗶聲，\n一條秘密通道打開了。^000000
+say	[Security System]\nIncorrect password.\nPlease try again.	[保全系統]\n密碼錯誤。\n請再試一次。
+say	^3355FFWhatever you're trying\nto insert into the slot\nisn't working at all...^000000	^3355FF不管你想往插槽裡塞什麼，\n都完全沒有反應……^000000
+say	^3355FFThe door to the\nfactory is wide open.^000000	^3355FF通往工廠的門大大敞開著。^000000
+say	^3355FFThe secret entrance\nhas now been sealed.^000000	^3355FF秘密入口已經被封住了。^000000
+say	As you aproach the\ngrave, it begins to\nemit flashes of light.^000000	你一靠近墳墓，\n它就開始閃閃發光。^000000
+menu	Use the ^0000FFLuxurious Keycard^000000	使用^0000FF豪華鑰匙卡^000000
+say	Once you use the\nLuxurious Keycard,\na secret path opens^000000	你一使用豪華鑰匙卡，\n秘密通道就打開了。^000000
+menu	cancel	取消
+say	[Cottage Keeper]\nThis is private property,\nso please do not enter this\narea unless you're authorized.	[別墅管家]\n這裡是私人土地，\n沒有獲得許可的話，請不要進入。
+menu	I have an appointment with Kiel Hyre.	我跟啟 海伊洛有約。
+say	[Cottage Keeper]\nYou have an\nappointment with\nMaster Kiel Hyre?\nUm, are you sure?	[別墅管家]\n你跟啟 海伊洛老爺有約？\n呃，你確定嗎？
+say	[Cottage Keeper]\nThere must be some sort\nof mistake. Mister Hyre\nwouldn't have left if he\nwas supposed to keep\nan appointment...	[別墅管家]\n一定是哪裡搞錯了。\n如果海伊洛先生有約，\n他是不會出門的……
+say	[Cottage Keeper]\nWell unless you have\nan appointment, I don't\nthink you'll be able to\nmeet with Mister Hyre.	[別墅管家]\n嗯，除非你有預約，\n不然恐怕見不到海伊洛先生。
+say	[Cottage Keeper]\nGoodbye.	[別墅管家]\n再見。
+say	^3355FFThis door is locked.\nIf someone inside won't\nopen it for you, then you'll\nneed the right key to unlock it.	^3355FF這扇門鎖著。\n如果裡面沒人幫你開門，\n就得用對的鑰匙才能打開。
+menu	Unlock	開鎖
+say	^3355FFYou unlock the door with the\nkey that Elly gave you, and\nas you push it open, a folded\nnote dropped from top of the\ndoor. The following words\nare written on this crude note.	^3355FF你用愛麗給你的鑰匙打開門，\n推開門時，門上方掉下了一張摺起來的紙條。\n這張潦草的紙條上寫著：
+say	6 Forward,\n3 Left,\n3 Forward,\n4 Left	前進6步，\n左轉3步，\n前進3步，\n左轉4步
+say	^3355FFThe door is open.^000000	^3355FF門開著。^000000
+menu	Open	打開
+say	^3355FFYou don't have\nthe key that can\nunlock this door.^000000	^3355FF你沒有能打開這扇門的鑰匙。^000000
+say	^3355FFIt's just a wall.\nIt's not particularly\nstanding in your way.^000000	^3355FF只是一面牆，\n並沒有特別擋住你的路。^000000
+say	^3355FFThe wall is now\nopen, revealing\na secret path.^000000	^3355FF牆壁打開了，\n露出一條秘密通道。^000000
+say	^3355FFThis bookshelf is^000000\n^3355FFcrammed with many^000000\n^3355FFlarge, hardcover books^000000	^3355FF書架上^000000\n^3355FF塞滿了許多^000000\n^3355FF厚重的精裝書^000000
+say	^3355FFWithout thinking, you\nreach for a book from\nthe bookshelf. As you\npull it towards you, the\nwall slides opens open\nto reveal a secret path.^000000	^3355FF你不假思索地伸手\n從書架上拿了一本書。\n書被拉出來的瞬間，\n牆壁滑開，露出一條秘密通道。^000000
+say	^3355FFThis bookshelf is\ncrammed with many\nlarge, hardcover books.^000000	^3355FF書架上塞滿了許多厚重的精裝書。^000000
+say	^3355FFJust a minute...!\nThere's something on\nthe floor here, but you\ncan't pick it up since\nyou're carrying too\nmany items now.^000000	^3355FF等一下……！\n地上有個東西，\n可是你身上的東西太多，撿不起來。^000000
+say	^3355FFYou've found a letter\non the floor. Naturally,\nyou pick it up, despite\nthe fact that it's not\naddressed to you.^000000	^3355FF你在地上發現一封信。\n雖然收件人不是你，\n你還是很自然地撿了起來。^000000
+say	^3355FFYou entered the room.^000000	^3355FF你進入了房間。^000000
+say	^FFFFFF##^000000*Tasty-Nutricious-Delicious*\n*Cute Pet Doof Vending Machine*\nThe best food for your Cute Pets\nthat is superior to the Pet Food\nyou can buy in the market!\n^FFFFFF_^000000\nPrice: 1,100 zeny (cheap!)	^FFFFFF##^000000*營養美味好好吃*\n*可愛寵物飼料自動販賣機*\n比市面上賣的寵物飼料更優質，\n給你家可愛寵物最好的食物！\n^FFFFFF_^000000\n價格：1,100 Zeny（超便宜！）
+menu	Buy!	買！
+say	^3355FFUnfortunately, you\ndon't have enough\nzeny to insert into\nthe vending machine.^000000	^3355FF可惜你身上的 Zeny\n不夠投進販賣機。^000000
+say	^3355FFOh no...!^000000\n^3355FF1,100 zeny seems kind\nof expensive for Pet Food,\nbut if it's better than the\nnormal stuff, it might\nbe worth a shot.^000000	^3355FF喔不……！^000000\n^3355FF1,100 Zeny 買寵物飼料好像有點貴，\n不過如果比一般的好，\n或許值得試試看。^000000
+say	^3355FFOh no...!\nThere's nothing\nspecial about it\nat all! It's just\nnormal Pet Food!	^3355FF喔不……！\n一點都不特別嘛！\n根本就是普通的寵物飼料！
+say	^3355FFThis vending machine\nseems really shady and\nsuspicious for some reason.^000000	^3355FF不知道為什麼，\n這台販賣機看起來非常可疑。^000000
+say	^3355FFYou find a box filled with\nripe, delicious apples.^000000	^3355FF你發現一個箱子，\n裡面裝滿了成熟美味的蘋果。^000000
+menu	Take the box	拿走箱子
+menu	Leave it	不要動它
+say	^3355FFNo...! Wait!\nSomething's wrong!\nWhatever you do,\ndon't take this box!^000000	^3355FF不……！等等！\n有點不對勁！\n無論如何，\n都不要拿這個箱子！^000000
+say	^3355FFAnd so, your inner\nvoice, your Jungian\nshadow if you will,\nprevented you from\ntaking the box.^000000	^3355FF就這樣，你內心的聲音——\n套句榮格的說法，就是你的「陰影」——\n阻止了你拿走箱子。^000000
+say	^3355FFSomething is wrong\nwith this box of apples.^000000	^3355FF這箱蘋果有點不對勁。^000000
+say	^3355FFA magnificent world map,\ndetailing the Rune-Midgarts\nKingdom, Schwarzwald Republic,\nas well as another country to the\nwest whose name is unfamiliar\nto you, is pasted to this wall.^000000	^3355FF牆上貼著一張壯觀的世界地圖，\n詳細畫出了盧恩-米德加茲王國、\n秀發茲發德共和國，\n還有西方一個你沒聽過名字的國家。^000000
+say	^3355FFAs you examine the\nworld map more closely,\nyou find that something has\nbeen hidden underneath it.^000000	^3355FF你仔細端詳世界地圖時，\n發現下面好像藏著什麼東西。^000000
+menu	Examine	調查
+say	^3355FFWhatever might be\nhidden beneath this\nmap probably isn't\nimportant enough for\nyou to investigate.^000000	^3355FF地圖底下藏的東西，\n大概沒有重要到值得你調查。^000000
+say	^3355FFUnfortunately, you can't\nsee what's under the map\nsince it's pasted to the wall.\nYou'll need to find some\nway to loosen the glue\nwithout damaging the map...^000000	^3355FF可惜地圖貼在牆上，\n你看不到底下有什麼。\n得想辦法在不弄壞地圖的情況下\n讓膠水鬆開……^000000
+say	^3355FFYou bring the pot of\nsteaming hot liquid\nclose to the world map.\nAs the paste on the wall\nmoistens, the map slowly\nbegins to peel back.^000000	^3355FF你把裝著滾燙液體的鍋子\n靠近世界地圖。\n牆上的漿糊受潮後，\n地圖慢慢開始剝落。^000000
+say	^3355FFThe peeling map reveals\na folded piece of paper\nhidden beneath it. You\ntake the paper, and smooth\nthe map out to adhere it to the\nwall once again. A message is\nwritten on the piece of paper.^000000	^3355FF地圖剝開後，\n露出底下藏著的一張摺好的紙。\n你拿起紙，再把地圖撫平貼回牆上。\n紙上寫著一段訊息。^000000
+say	^0000FFShe will be in a place\nas cold as the poles.\nWhen the well is dried\nand the earth is cracked,\nthe path to her heart, a\nheart as transparent as\ncrystal, will be open.^000000	^0000FF她會在如兩極般寒冷之處。\n當井水乾涸、大地龜裂之時，\n通往她那顆如水晶般透明的心的道路\n將會開啟。^000000
+say	^3355FFI'll have to fight four\nsnakes with four swords\nto find her. The first sword\nis love. The second sword\nis despair. The third sword\nis rage. The fourth sword is\nhope. To find her, to rescue her.^000000	^3355FF我得用四把劍對抗四條蛇才能找到她。\n第一把劍是愛，\n第二把劍是絕望，\n第三把劍是憤怒，\n第四把劍是希望。\n為了找到她、救出她。^000000
+say	^3355FF...............................\nThe deeper meaning\nof this poem, if it even\nexists, eludes you.^000000	^3355FF………………………………\n這首詩的深意——如果真的有的話——\n你完全參不透。^000000
+say	^3355FFThis is were you found\nthe paper on which the\npoem was written. Perhaps\nit would be a good idea to\nrefresh your memory and\nread that poem again.^000000	^3355FF這是你找到寫著那首詩的紙的地方。\n或許該再讀一次那首詩，\n喚醒一下記憶。^000000
+menu	Read	閱讀
+say	^3355FFThere's no need for\nyou to reread this poem.\nYou're a freakin' genius!^000000	^3355FF你不需要再讀這首詩了。\n你根本是個天才！^000000
+say	^3355FFYou've found a pot\nfilled with boiling,\nsteaming liquid.^000000	^3355FF你發現一個裝滿\n滾燙冒煙液體的鍋子。^000000
+say	^3355FFYou've found a pot\nfilled with boiling,\nsteaming liquid.\nSteam... That you could\nuse to loosen the glue on\nthe map... You're a genius!^000000	^3355FF你發現一個裝滿\n滾燙冒煙液體的鍋子。\n蒸氣……可以用來讓地圖上的膠水鬆開……\n你真是天才！^000000
+menu	Try it.	試試看。
+menu	That? That won't work!	那個？那沒用啦！
+say	^3355FFYou picked up the\nboiling pot, but\nslightly burned your\nhands by accident.	^3355FF你拿起滾燙的鍋子，\n不小心把手燙到了一點。
+say	^3355FFNo, no...\nWe'd better try\nsomething else.^000000	^3355FF不行不行……\n還是試試別的方法吧。^000000
+say	^3355FFThis is where you\npicked up the pot filled\nwith steaming hot liquid.^000000	^3355FF這是你拿起\n裝著滾燙液體的鍋子的地方。^000000
+say	^3355FFThat's a nice looking\ncalabash. You might even\nget something from it...\nBut first you better get\nrid of all your extra weight.\nAnd by weight, I mean items.^000000	^3355FF好漂亮的葫蘆。\n說不定可以從裡面拿到什麼……\n不過你最好先把多餘的重量清掉。\n我說的重量，是指物品。^000000
+say	^3355FFIt's an expensive\nlooking calabash--\nor in less fancy\nwords, a ''gourd.''\nWould do you do?^000000	^3355FF這是一個看起來很貴的葫蘆——\n講白一點，就是個「瓢」。\n你要怎麼做？^000000
+menu	Break Open Calabash	打破葫蘆
+menu	Look Inside Calabash	看看葫蘆裡面
+say	^3355FFYou can't break\nopen that calabash...\nYou're a hero, not a vandal.\nNow, if this act of vandalism\ncan be considered an act of\nheroism, then it'd be okay.^000000	^3355FF你不能打破那個葫蘆……\n你是英雄，不是破壞狂。\n除非這種破壞行為能算是英雄之舉，\n那就另當別論了。^000000
+say	^3355FFYou tenderly place\nyour hand into the\ncalabash, and gently\nfeel around with your\nfingers until you retrieve\nan Old Bronze Key.^000000	^3355FF你輕輕把手伸進葫蘆，\n用手指小心地摸索，\n最後拿出了一把破舊銅鑄鑰匙。^000000
+say	^3355FFThere's probably\nnothing inside anyway.^000000	^3355FF反正裡面大概什麼都沒有。^000000
+say	^3355FFThis is the expensive\nlooking calabash from\nwhich you've obtained\nthe Old Bronze Key.\nIt's useless to you now.^000000	^3355FF這就是你拿到破舊銅鑄鑰匙的\n那個看起來很貴的葫蘆。\n現在對你已經沒用了。^000000
+say	^3355FFYou find a fancy pool\nfilled with fresh water.^000000	^3355FF你發現一座裝滿清水的華麗水池。^000000
+say	^3355FFYou find a fancy pool\nfilled with fresh water,\nalong with a conscpicuous\nlion statue with two handles.^000000	^3355FF你發現一座裝滿清水的華麗水池，\n旁邊還有一座顯眼的獅子雕像，\n上面有兩個把手。^000000
+menu	Pull Handles	拉把手
+say	Which handle would\nyou like to pull first?	要先拉哪一個把手呢？
+menu	Right Handle	右邊的把手
+menu	Left Handle	左邊的把手
+say	^3355FFYou pull the right\nhandle, causing water\nto gush out of the lion's\nmouth. It looks pretty cool~^000000	^3355FF你拉下右邊的把手，\n水從獅子嘴裡噴了出來。\n看起來還滿酷的～^000000
+say	^3355FFAs soon as you pull the\nleft handle, the water in\nthe pool drains away. The\npool empties, and you can\nsee a layer of green moss\ncovering the pool's bottom.^000000	^3355FF你一拉下左邊的把手，\n池裡的水就流光了。\n水池乾了之後，\n可以看到池底覆蓋著一層綠色青苔。^000000
+menu	Investigate	調查
+say	^3355FFYou decide that\na pool is little more\nthan a hole without\nany water to fill it.^000000	^3355FF你認為沒有水的水池，\n不過就是個坑罷了。^000000
+say	^3355FFAs you look through\nthe wet moss at the\nbottom of the pool,\nyou stumble upon a\nsmall, peculiar button.^000000	^3355FF你在池底濕漉漉的青苔裡翻找，\n意外發現一顆奇特的小按鈕。^000000
+menu	Press button	按下按鈕
+menu	Don't Press Button	不按按鈕
+say	^3355FFYou press the button,\nwhich seems to trigger\na strange sound coming\nfrom the stairs at the hallway.^000000	^3355FF你按下按鈕，\n走廊的樓梯那邊\n好像傳來了奇怪的聲音。^000000
+say	^3355FFYou'd better not push\nthis button. Your enemies\nmust have hidden it carefully\nfor you to find: it must be\nsome sort of nefarious trap.^000000	^3355FF你最好別按這顆按鈕。\n一定是敵人刻意藏起來讓你找到的：\n肯定是某種邪惡的陷阱。^000000
+say	^3355FFYou decided not\nto pull any handles.^000000	^3355FF你決定不拉任何把手。^000000
+say	^3355FFThis is where you pressed\nthe small button that caused\nsome strange sound to come\nfrom the stairs near the hallway.	^3355FF這是你按下小按鈕的地方，\n按下後走廊附近的樓梯\n傳來了奇怪的聲音。
+say	*Grrr~*	*吼嚕嚕～*
+say	^3355FFAn extremely vicious\nlooking dog is glaring\nat you. Can you really\npass by this creature\nwithout getting hurt?^000000	^3355FF一隻看起來非常兇猛的狗\n正狠狠瞪著你。\n你真的能毫髮無傷地\n從牠身旁通過嗎？^000000
+menu	March forward	向前邁進
+menu	Run away	逃跑
+say	^3355FFWait! Perhaps you can\nuse food to soothe the\nsavage beast. Why don't\nyou feed it some of your Pet\nFood and see what happens?^000000	^3355FF等等！或許可以用食物\n安撫這頭猛獸。\n何不餵牠一些寵物飼料，\n看看會怎樣？^000000
+menu	Give Pet Food	給牠寵物飼料
+menu	It won't work!	那沒用啦！
+say	^3355FFYou gingerly throw the\nPet Food towards the dog.\nIts tail shakes violently as\nit devours the food. You'd\nbetter pass this dog now\nwhile you have the chance!^000000	^3355FF你小心翼翼地把寵物飼料丟向狗。\n牠一邊狼吞虎嚥，一邊猛搖尾巴。\n趁現在快從牠旁邊通過吧！^000000
+say	^3355FFYou slowly approach\nthe dog, but it won't\nstop snarling at you.\nYou try to run past the\ndog, but it blocks all of\nyour moves. What to do?^000000	^3355FF你慢慢靠近那隻狗，\n可是牠一直對你低吼。\n你想從牠旁邊跑過去，\n但牠擋住了你所有的去路。\n該怎麼辦？^000000
+say	[Vicious Dog]\nBOW WOW!\nBOW WOW!\nBOW WOW WOW!	[看起來 很兇的狗]\n汪汪！\n汪汪！\n汪汪汪！
+say	^3355FFThe dog chased you\ndownstairs like the\nsuckah chump you are.^000000	^3355FF那隻狗把你當成大笨蛋一樣，\n一路追著你趕下樓去了。^000000
+say	^3355FFLet's get out of here!^000000	^3355FF快逃吧！^000000
+say	^3355FFThere's something inside\nthis drawer, but you can't\ntake it since you're carrying\nto many items with you. Maybe\nyou should pay a visit to your\ntrusty Kafra Storage first.^000000	^3355FF抽屜裡有東西，\n可是你身上的東西太多，拿不了。\n或許該先去一趟可靠的卡普拉倉庫。^000000
+say	^3355FFYou find an old drawer\n^that has been closed.\n^If you open it, then you\n^might find something\n^inside. Or could it be\n^empty. Who knows?^000000	^3355FF你發現一個關著的舊抽屜。\n打開的話，說不定能找到什麼。\n也可能是空的，誰知道呢？^000000
+menu	Open Drawer	打開抽屜
+say	^3355FFYou obtain a Yellow\nKeycard from inside the\ndrawer. Opening that drawer\nturned out to be worthwhile.^000000	^3355FF你從抽屜裡拿到一張黃色鑰匙卡。\n打開抽屜果然是值得的。^000000
+say	^3355FFForget opening that\ndrawer. I mean, come on,\nwhat would be the point?^000000	^3355FF別開那個抽屜了啦。\n拜託，開了又有什麼用？^000000
+say	^3355FFThis is where you\nfound the Yellow Keycard.\nThis drawer is now empty.^000000	^3355FF這是你找到黃色鑰匙卡的地方。\n抽屜現在是空的。^000000
+say	^3355FFA solid box is laid\non the floor in which\na smaller, locked box\nhas been placed inside.^000000	^3355FF地上放著一個堅固的箱子，\n裡面還裝著一個上了鎖的小盒子。^000000
+say	^3355FFA solid box is laid\non the floor in which\na smaller, locked box\nhas been placed inside.\nPerhaps you can use your\nOld Bronze Key to unlock it.^000000	^3355FF地上放著一個堅固的箱子，\n裡面還裝著一個上了鎖的小盒子。\n或許可以用破舊銅鑄鑰匙打開。^000000
+menu	Use Old Bronze Key	使用破舊銅鑄鑰匙
+menu	No, it'll never work.	不，那絕對沒用。
+say	^3355FFYour hunch paid off!\nThe Old Bronze Key really\ndid unlock that box! You\nopen the inner box and\nobtain the Green Keycard\nthat was locked inside.	^3355FF你的直覺果然沒錯！\n破舊銅鑄鑰匙真的打開了箱子！\n你打開裡面的小盒子，\n拿到鎖在裡面的綠色鑰匙卡。
+say	^3355FFWhat...?\nWhat? Using a key\nto unlock a lock?\nCome on, that's\nfreakin' crazy talk!^000000	^3355FF什麼……？\n什麼？用鑰匙開鎖？\n拜託，這種話也太瘋狂了吧！^000000
+say	^3355FFThis is the box from\nwhich you've obtained\nthe Green Keycard.^000000	^3355FF這是你拿到綠色鑰匙卡的箱子。^000000
+say	^3355FFOne of the books on\nthis crammed bookshelf\nis labeled with the note,\n''To Elly.'' It must have been\nleft behind by her grandfather.^000000	^3355FF這個塞滿書的書架上，\n有一本書貼著寫有「給愛麗」的紙條。\n一定是她爺爺留下來的。^000000
+menu	Examine Book	查看書本
+say	^3355FFYou skim through the\nbook's pages, and don't\nfind anything particularly\ninteresting. However, you\nnotice a steel surface behind the\nshelf as you place the book back.^000000	^3355FF你翻了翻書頁，\n沒發現什麼特別有趣的東西。\n不過把書放回去時，\n你注意到書架後面有一片鋼板。^000000
+menu	Examine the steel surface	查看鋼板
+say	^3355FFYou remove more of the\nshelf's books to reveal\nthat the steel surface is\npart of a safe hidden behind\nthe bookshelf. There are two\nkeyholes on the steel safe.^000000	^3355FF你把書架上更多的書搬開，\n發現那片鋼板是藏在書架後面的保險箱。\n鋼製保險箱上有兩個鑰匙孔。^000000
+menu	Try all your keys	把所有鑰匙都試一遍
+say	^3355FFWhich key will\nyou insert into\nthe first keyhole?^000000	^3355FF要把哪一把鑰匙\n插進第一個鑰匙孔？^000000
+menu	Old Bronze Key	破舊銅鑄鑰匙
+menu	Cottage Key	別墅補助鑰匙
+say	^3355FFWhich key will\nyou insert into\nthe second keyhole?^000000	^3355FF要把哪一把鑰匙\n插進第二個鑰匙孔？^000000
+menu	Green Keycard	綠色鑰匙卡
+say	^3355FFThe safe opens with\na click, and you see\na Grey Box inside.\nYou take the Grey Box\nwith you, hoping that it\nwill come in handy later.^000000	^3355FF保險箱喀嚓一聲打開了，\n裡面有一個灰色盒子。\n你帶走灰色盒子，\n希望之後能派上用場。^000000
+say	^3355FFThe safe won't open.^000000	^3355FF保險箱打不開。^000000
+say	^3355FFIt's probably a better\nidea to investigate the\ncottage for the keys that\nwill open up this safe...^000000	^3355FF最好還是先在別墅裡\n找找能打開這個保險箱的鑰匙……^000000
+say	^3355FFYou place the books\nback on the bookshelf.^000000	^3355FF你把書放回書架上。^000000
+say	^3355FFYou can probably\nfind better clues\nsomewhere else\naround here.^000000	^3355FF這附近的其他地方\n應該能找到更好的線索。^000000
+say	^3355FFYou've found a\nbookshelf that's\ncrammed with books.^000000	^3355FF你發現一個塞滿書的書架。^000000
+say	^3355FFThere are piles of papers\nand books stacked on top\nof the desk covering topics\nlike artificial power, Sage\nVarmundt's research, factory\nrobotization, and magic scrolls...^000000	^3355FF桌上堆滿了文件和書，\n主題包括人工動力、賢者霸肋門德的研究、\n工廠機械化、魔法卷軸……^000000
+say	^3355FFWhile rummaging through\nthe books and papers, you\nfind a piece of paper with\nthe Kiel Hyre Foundation's\nofficial seal. You decide that\nit might come in handy someday.^000000	^3355FF你在書和文件堆裡翻找時，\n發現一張蓋有啟 海伊洛基金會\n正式印章的紙。\n你覺得說不定哪天會用得上。^000000
+say	^3355FFYou've obtained\na blank piece of\npaper with the Kiel\nHyre Foundation seal.^000000	^3355FF你得到了一張\n蓋有啟 海伊洛基金會印章的白紙。^000000
+say	^3355FFThere are piles of papers\nand books, covering various\nscientific and magic topics,\nstacked on top of this desk.^000000	^3355FF桌上堆滿了各種\n科學和魔法主題的文件和書。^000000
+say	^3355FFThis medicine cabinet\nis filled with bottles of\nvarious colors. What kind\nof medicine can be found here?^000000	^3355FF這個藥櫃裡擺滿了各種顏色的瓶子。\n這裡會有什麼樣的藥呢？^000000
+say	^3355FFWait, you have a blank piece\nof paper with the Kiel Hyre\nFoundation seal! It's strange\nthat the seal was put on a blank\npiece of paper. Maybe something\nis written on it with special ink?^000000	^3355FF等等，你手上有一張\n蓋有啟 海伊洛基金會印章的白紙！\n在白紙上蓋印章實在很奇怪。\n說不定上面用特殊墨水寫了什麼？^000000
+say	^3355FFIt's a crazy hunch, but\nmaybe, just maybe, you can\nuse something inside this\nmedicine cabinet that will\nreveal any invisible ink\nwritten on this document!^000000	^3355FF雖然是個瘋狂的直覺，\n但說不定，只是說不定，\n藥櫃裡有什麼東西\n能讓這份文件上的隱形墨水現形！^000000
+menu	What? That's crazy!	什麼？太扯了吧！
+menu	Of course! Let's try it!	當然！來試試看吧！
+say	^3355FFSorry.\nI thought it\nwas a good idea...^000000	^3355FF抱歉。\n我還以為是個好主意……^000000
+menu	Try Red Liquid	試試紅色液體
+menu	Try Blue Liquid	試試藍色液體
+menu	Try Yellow Liquid	試試黃色液體
+menu	Try Green Liquid	試試綠色液體
+say	^3355FFIt works!\nThe blue liquid is\nrevealing small text\nwritten on the paper.\nIt looks like some\nkind of long poem...^000000	^3355FF成功了！\n藍色液體讓紙上浮現出細小的文字。\n看起來像是某種長詩……^000000
+say	[Poem]\nThe first snake is made of\nsteel, but I used my rage\nto destroy it. The second\nsnake is made of magic,\nbut my love pierced its heart.	[詩]\n第一條蛇由鋼鐵鑄成，\n而我以憤怒將之摧毀。\n第二條蛇由魔法化成，\n而我的愛刺穿了牠的心。
+say	[Poem]\nThe third snake is flesh\nand blood, but my hope\ndefeated it in the end.\nHowever, the fourth and\nfinal snake is formless, and\nno one knows its appearance.	[詩]\n第三條蛇是血肉之軀，\n而我的希望終究將之擊敗。\n然而，第四條也是最後一條蛇無形無影，\n無人知曉牠的模樣。
+say	[Poem]\nI cast my despair to the air,\nbut nobody knows if it killed\nthe snake. I am merely ^0000FFa little\nlost devil^000000 with four swords and\nfour snakes, searching for that\ngirl in the darkness.	[詩]\n我將絕望拋向空中，\n卻無人知曉它是否殺死了那條蛇。\n我不過是^0000FF小小的迷途惡魔（little lost devil）^000000，\n帶著四把劍與四條蛇，\n在黑暗中尋找那個女孩。
+say	^3355FFThis is a very\nstrange poem. What\ncould it possibly mean?^000000	^3355FF這是一首非常奇怪的詩。\n到底是什麼意思呢？^000000
+say	^3355FFNever mind.\nThis idea sounds\ntoo crazy to work...\nlike puttting a man\non the moon. Can you\nbelieve that hogwash?^000000	^3355FF算了。\n這主意太瘋狂了，不可能成功……\n就像要把人送上月球一樣。\n誰會相信那種鬼話啊？^000000
+say	^3355FFYou tried sprinkling\nthe {*} liquid from the\nmedicine cabinet onto\nthe blank paper with the\nKiel Hyre Foundation seal.\nHowever, nothing happened...^000000	^3355FF你試著把藥櫃裡的液體（{*}）\n灑在蓋有啟 海伊洛基金會印章的白紙上。\n可是什麼事也沒發生……^000000
+say	^3355FFThis is where you poured\nsome blue liquid to read\na poem written in invisible\nink on the blank piece of paper\nwith the Kiel Hyre Foundation\nseal. Would you like read it?^000000	^3355FF這是你倒了藍色液體，\n讀到蓋有啟 海伊洛基金會印章的白紙上\n用隱形墨水寫的詩的地方。\n要再讀一次嗎？^000000
+menu	No time!	沒時間了！
+say	^3355FFYou're running out of\ntime! For now, it would\nbe best for you to search\nevery inch of this cottage.^000000	^3355FF時間不多了！\n現在最好把這間別墅\n每個角落都搜一遍。^000000
+say	[Poem]\nThe third snake is flesh\nand blood, but my hope\ndefeated it in the end.\nHowever, the fourth and\nfinal snake is formless, and\nno one knows it's appearance.	[詩]\n第三條蛇是血肉之軀，\n而我的希望終究將之擊敗。\n然而，第四條也是最後一條蛇無形無影，\n無人知曉牠的模樣。
+say	[Poem]\nI cast my despair to the air,\nbut nobody knows if it killed\nthe snake. I am merely a ^3355FFlittle^000000\n^3355FFlost devil^000000 with four swords and\nfour snakes, searching for that\ngirl in the darkness.	[詩]\n我將絕望拋向空中，\n卻無人知曉它是否殺死了那條蛇。\n我不過是^3355FF小小的^000000\n^3355FF迷途惡魔（little lost devil）^000000，\n帶著四把劍與四條蛇，\n在黑暗中尋找那個女孩。
+say	^3355FFThere are four elaborately\ndesigned swords positioned\nnext to four creepy looking\nsnake sculptures.^000000	^3355FF四把設計精巧的劍，\n擺在四座看起來很詭異的蛇雕像旁邊。^000000
+say	^3355FFThere are four elaborately\ndesigned swords positioned\nnext to four creepy looking\nsnake sculptures. Wait!\nPerhaps they're related to\nthat poem you read earlier...	^3355FF四把設計精巧的劍，\n擺在四座看起來很詭異的蛇雕像旁邊。\n等等！或許跟你剛才讀的那首詩有關……
+say	^3355FFImpossible...\nIt must be some\nkind of coincidence...^000000	^3355FF不可能……\n一定只是巧合……^000000
+say	^3355FFOf course! And look!\nThere's a hole on top\nof the head of each snake\nsculpture. These holes seem\nbig enough to insert each of\nthe ornamental swords nearby...^000000	^3355FF沒錯！你看！\n每座蛇雕像的頭頂都有一個洞。\n這些洞的大小，\n好像剛好可以插進旁邊的裝飾劍……^000000
+menu	Insert Ornamental Swords	插入裝飾劍
+say	^3355FFImposible...^000000\n^3355FFIt must be some^000000\n^3355FFkind of coincidence...^000000	^3355FF不可能……^000000\n^3355FF一定只是^000000\n^3355FF巧合……^000000
+say	^3355FFCan't... Pull out...\nSword! It must be\nlocked into place\nsomehow, or sealed\nby some strange force!^000000	^3355FF拔……不……出來……\n劍！一定是被某種機關卡住，\n或是被奇怪的力量封住了！^000000
+say	^3355FFYou should probably\ntry to insert each sword\ninto the correct snake.\nFirst, please select the\nsnake in which you will\ninsert the first sword.^000000	^3355FF你應該要把每把劍\n插進正確的蛇裡。\n首先，請選擇\n要插入第一把劍的蛇。^000000
+menu	First Snake	第一條蛇
+menu	Second Snake	第二條蛇
+menu	Third Snake	第三條蛇
+menu	Fourth Snake	第四條蛇
+say	^3355FFNow, please choose\nthe snake in which you\nwill insert the second sword.^000000	^3355FF接著，請選擇\n要插入第二把劍的蛇。^000000
+say	^3355FFNext, please select\nthe snake in which you\nwill insert the third sword.^000000	^3355FF然後，請選擇\n要插入第三把劍的蛇。^000000
+say	^3355FFLastly, please select\nthe snake in which you\nwill insert the fourth sword.^000000	^3355FF最後，請選擇\n要插入第四把劍的蛇。^000000
+say	^3355FFYour ears are suddenly\nfilled with a low buzzing\nnoise, and your mind\nand body feel as if they\nare being swept away...^000000	^3355FF你的耳邊突然充滿低沉的嗡嗡聲，\n身心彷彿都要被捲走似的……^000000
+say	^3355FFNothing happened...\nYou probably didn't\ninsert the swords into\nthe correct snakes. For now,\nyou should return the swords,\nand then try this again later.^000000	^3355FF什麼事也沒發生……\n你大概沒有把劍插進正確的蛇裡。\n現在先把劍放回去，\n之後再試一次吧。^000000
+say	^3355FFHere is a hidden\npath that leads to\nthe secret laboratory.^000000	^3355FF這裡有一條\n通往秘密實驗室的隱藏通道。^000000
+say	^3355FFThis test tube contains\na young man dressed in\na Kiel Hyre Academy\nuniform. Somehow, you\nget the feeling that you've\nseen him somewhere before.^000000	^3355FF這根試管裡裝著一個\n穿著啟 海伊洛學院制服的年輕男子。\n不知為何，你覺得好像在哪裡見過他。^000000
+say	^3355FFA strange looking,\nwizened old man is\nheld within this test tube.^000000	^3355FF這根試管裡\n裝著一個模樣怪異、滿臉皺紋的老人。^000000
+say	^3355FFA strange looking,\nwizened old man is\nheld within this test tube.\nThere is a small red button\nright underneath the test tube.^000000	^3355FF這根試管裡\n裝著一個模樣怪異、滿臉皺紋的老人。\n試管正下方有一顆紅色小按鈕。^000000
+menu	Press Button	按下按鈕
+menu	Investigate Further	再仔細調查
+say	[???]\nH-hello...? C-can you\nhear me? I don't recognize\nyou... But... Maybe I forgot?\nWait, wait. If you're my friend,\nthen you know what to call me,\nright? Do you know what I am?	[？？？]\n哈、哈囉……？你、你聽得到我嗎？\n我不認得你……可是……也許是我忘了？\n等等，等等。如果你是我的朋友，\n那你應該知道要怎麼叫我，對吧？\n你知道我是什麼嗎？\n（請用英文輸入）
+say	[???]\nHeh... Heh heh...\nHe knows... Hey, you\nhave to remember these\nnumbers, okay? D-don't\nforget, they'll be important...\n^FF00004^000000, ^FF00007^000000, ^FF00007^000000, ^FF00002^000000, ^FF00009^000000, ^FF00006^000000, ^FF00001^000000. That's all...	[？？？]\n嘿……嘿嘿……\n他知道……喂，你一定要記住\n這些數字，好嗎？不、不要忘記，\n它們很重要……\n^FF00004^000000、^FF00007^000000、^FF00007^000000、^FF00002^000000、^FF00009^000000、^FF00006^000000、^FF00001^000000。就這樣……
+say	^3355FF4772961^000000\n^3355FFWhat could^000000\n^3355FFthose numbers^000000\n^3355FFpossibly mean?^000000	^3355FF4772961^000000\n^3355FF這些數字^000000\n^3355FF到底代表^000000\n^3355FF什麼意思呢？^000000
+say	[???]\nNo... No...\nThat's not right.\nI don't think we\nwere friends. No...	[？？？]\n不……不……\n不對。\n我想我們不是朋友。不……
+say	^3355FFLet's investigate\nthis area a little\nmore first.^000000	^3355FF先把這一帶再調查一下吧。^000000
+say	^3355FFWhat could the\nnumber 4772961\nmean? For now, you've\nfound everything that\nyou need from this place,\nso you should return to Elly.^000000	^3355FF4772961這個數字\n到底代表什麼呢？\n這裡需要的東西你都已經找到了，\n先回去找愛麗吧。^000000
+say	^3355FFWhat could the\nnumber 4772961\nmean? For now, you'd\nbetter search this cottage\nfor any clues you can find...^000000	^3355FF4772961這個數字\n到底代表什麼呢？\n現在最好先在這間別墅裡\n找找看有沒有任何線索……^000000
+say	^3355FFThere is a large, heavy\ndoor infront of you.^000000	^3355FF你面前有一扇又大又重的門。^000000
+menu	Open Door	開門
+say	^3355FFYou try to push the\ndoor open with all\nyour might, but fail\nto make it budge.^000000	^3355FF你使盡全力想推開門，\n可是門動也不動。^000000
+say	^3355FFyou decided to leave\nthis door alone until\nyou can figure out\nhow to open it^000000	^3355FF你決定先別管這扇門，\n等想出開門的方法再說^000000
+say	^3355FFThere is a large, heavy\ndoor in front of you.^000000	^3355FF你面前有一扇又大又重的門。^000000
+say	^3355FFYou've successfully\nopened the door.	^3355FF你成功打開了門。
+say	^3355FFYou decided to leave\nthis door alone until\nyou can figure out\nhow you can open it.^000000	^3355FF你決定先別管這扇門，\n等想出開門的方法再說。^000000
+say	^3355FFThis is an incredibly\nheavy door that is tightly\nclosed. You won't be able to\nopen it through brute force.^000000	^3355FF這是一扇緊閉的超重大門。\n光靠蠻力是打不開的。^000000
+say	^3355FFThere is a large, heavy\ndoor infront of you^000000	^3355FF你面前有一扇又大又重的門^000000
+say	[Allysia]\nHm? I don't think\nI know you. Kiel Hyre\nhas only authorized Elly,\nand a trusted friend that\nmay be helping her, to\nbe admitted to this area.	[愛麗希雅]\n嗯？我應該不認識你。\n啟 海伊洛只授權愛麗，\n以及可能在幫助她的可靠朋友\n進入這個區域。
+say	[Allysia]\nI cannot see ^FF0000Elly^000000.\nHas she been attacked as well?\nAre you ^FF0000Elly's friend^000000?	[愛麗希雅]\n我看不到^FF0000愛麗^000000。\n她也遭到襲擊了嗎？\n你是^FF0000愛麗的朋友^000000嗎？
+say	[Allysia]\nI don't see Elly anywhere\naround here. I can only let\nyou enter if you can identify\nyourself as Elly's friend.\nIs there anything that you\ncan present to me as proof?	[愛麗希雅]\n這附近都沒看到愛麗。\n你必須證明自己是愛麗的朋友，\n我才能讓你進來。\n你有什麼東西可以拿給我當證明嗎？
+menu	Yellow Keycard	黃色鑰匙卡
+menu	Blue Keycard	藍色鑰匙卡
+menu	Golden Key	金色鑰匙
+menu	Carved Button	雕花鈕釦
+say	[Allysia]\nAh, isn't this the\nkey that Kiel Hyre gave\nto Elly? Yes, I'm convinced\nthat you've been helping her.\nI've been waiting for you, so\nlet me guide you to my room.	[愛麗希雅]\n啊，這不是啟 海伊洛給愛麗的鑰匙嗎？\n是的，我相信你一直在幫助她。\n我一直在等你，\n讓我帶你到我的房間吧。
+say	[Allysia]\nTh-that's Kiehl's\nseal! Did he send you\nhere to get me?! I'm\nnot taking any chances!	[愛麗希雅]\n那、那是齊爾的印記！\n是他派你來抓我的嗎？！\n我可不會冒這個險！
+say	[Allysia]\n......\n........\n...........	[愛麗希雅]\n……\n………\n…………
+say	[Allysia]\nHm? This doesn't prove\nthat Elly really trusts you...	[愛麗希雅]\n嗯？這不能證明\n愛麗真的信任你……
+say	[Allysia]\nPlease follow me.	[愛麗希雅]\n請跟我來。
+say	[??????]\nThis is private property.\nPlease leave immediately!	[？？？？？？]\n這裡是私人土地。\n請立刻離開！
+say	[Allysia]\nFriend of prototype Elly,\nI welcome you. As you may\nhave figured out, I need your\nhelp. Kiel Hyre is being held\nsomewhere inside this factory.	[愛麗希雅]\n原型機愛麗的朋友，歡迎你。\n你或許已經察覺了，我需要你的幫助。\n啟 海伊洛被關在這座工廠裡的某個地方。
+say	[Allysia]\nIt is imperative that\nyou search for Kiel Hyre\nand rescue him as soon\nas you possibly can!	[愛麗希雅]\n你務必盡快找到啟 海伊洛，\n把他救出來！
+menu	What is this factory?	這座工廠是什麼？
+menu	What happened to ^FF0000Kiel Hyre^000000?	^FF0000啟 海伊洛^000000發生了什麼事？
+say	[Allysia]\nThis factory is part of\nthe Kiel Hyre Foundation's\nsecret business where humanoid\nrobots are manufactured. Myself,\nand all of the academy's students\nare actually robots, not humans.	[愛麗希雅]\n這座工廠是啟 海伊洛基金會的秘密事業，\n負責製造人形機器人。\n我和學院裡所有的學生\n其實都是機器人，不是人類。
+say	[Allysia]\nThe Kiel Hyre Foundation's\nultimate goal is to develop\nsuperior robots that will help\nhuman society. As robots, we\ncan handle tasks that are too\ndangerous or difficult for humans.	[愛麗希雅]\n啟 海伊洛基金會的最終目標，\n是開發出能幫助人類社會的優秀機器人。\n身為機器人，我們能處理\n對人類來說太危險或太困難的工作。
+say	[Allysia]\n^3355FFKiehl^000000 has proceeded to\nperform abnormal modifications\nto the humanoid robots. This\nhas been reported to Kiel Hyre,\nwho has left to stop Kiehl.\nHowever, Hyre hasn't returned.	[愛麗希雅]\n^3355FF齊爾^000000開始對人形機器人\n進行異常的改造。\n啟 海伊洛得知此事後，\n便出發去阻止齊爾。\n然而，海伊洛一直沒有回來。
+say	[Allysia]\nFearing that Kiehl would\nbreak me, Kiel Hyre brought\na copy of me instead. I can still\ndetect Kiel Hyre's heartbeat,\nso he should be alright, but his\nown son might harm him soon.	[愛麗希雅]\n啟 海伊洛擔心齊爾會破壞我，\n所以帶了我的複製體過去。\n我還偵測得到啟 海伊洛的心跳，\n他應該沒事，\n但他的親生兒子可能很快就會傷害他。
+say	[Allysia]\nTake this Keycard\nwhich will enable you\nto enter the secret areas\ninside this factory. If you\nlocate Kiel Hyre, please\nlet me know right away.	[愛麗希雅]\n收下這張鑰匙卡，\n你就能進入這座工廠裡的秘密區域。\n找到啟 海伊洛的話，\n請馬上通知我。
+say	[Allysia]\nI can still detect\nKiel Hyre's heartbeat,\nbut his sone Kiehl might\ndo something desperate to\nhim soon. Please locate Kiel\nHyre before that can happen!	[愛麗希雅]\n我還偵測得到啟 海伊洛的心跳，\n但他的兒子齊爾可能很快就會\n對他做出極端的事。\n請在那之前找到啟 海伊洛！
+say	[Allysia]\nHave you already\nlocated Kiel Hyre?	[愛麗希雅]\n你找到啟 海伊洛了嗎？
+say	^3355FFYou tell Allysia where^000000\n^3355FFKiel Hyre has been locked^000000\n^3355FFup, and give her the metal^000000\n^3355FFfragment that Kiel Hyre handed^000000\n^3355FFto you. She took fragment^000000\n^3355FFand wore it around her wrist.^000000	^3355FF你告訴愛麗希雅^000000\n^3355FF啟 海伊洛被關在哪裡，^000000\n^3355FF並把啟 海伊洛交給你的^000000\n^3355FF金屬碎片交給她。^000000\n^3355FF她接過碎片，^000000\n^3355FF戴在了手腕上。^000000
+say	[Allysia]\n...Kiel Hyre's secret code\nconfirmed. B_2_3 area.\nVital signs are normal.\nEnvelope received. Sending\nmodified Puppet Designs...	[愛麗希雅]\n……確認啟 海伊洛的密碼。B_2_3區域。\n生命徵象正常。已收到信封。\n正在傳送改造後的傀儡設計圖……
+say	[Allysia]\nAlright, I've received\nKiel Hyre's orders, and\nmust carry them out...	[愛麗希雅]\n好，我已經收到啟 海伊洛的命令，\n必須去執行……
+say	[Allysia]\nAlright, I have a mission\nto carry out for Kiel Hyre,\nand I don't have much time.\nLet me give you some specific\ninstructions very quickly.	[愛麗希雅]\n好，我有啟 海伊洛交代的任務要執行，\n時間不多了。\n我很快地給你一些具體的指示。
+say	[Allysia]\nFirstly, I need to take your\nkeycards for security reasons.\nSecondly, meet me at the Kiel\nHyre Mansion in Lighthalzen.\nPresent the Golden Key to\nbe admitted to the premises.	[愛麗希雅]\n第一，基於保全理由，\n我要收回你的鑰匙卡。\n第二，到里希塔樂鎮的啟 海伊洛公館跟我會合。\n出示金色鑰匙就能進入宅邸。
+say	[Allysia]\nI understand that this\nis sudden, and I'm not\ngiving you a thorough\nexplanation, but something\nhorrible will happen if I don't\nhurry as quickly as possible.	[愛麗希雅]\n我知道這很突然，\n也沒辦法跟你詳細解釋，\n但如果我不盡快行動，\n就會發生可怕的事。
+say	[Allysia]\nI understand that this\nis sudden, and I'm not\ngiving you a thorough\nexplanation, but something\nhorrible will happen if i don't\nhurry as quickly as possible.	[愛麗希雅]\n我知道這很突然，\n也沒辦法跟你詳細解釋，\n但如果我不盡快行動，\n就會發生可怕的事。
+say	[Notice]\nCute Pets are prohibited\nin this area. (Cute Pets that\nprovide special assistance\nto the visually impaired are\nexempt from this rule.)	[告示]\n此區域禁止攜帶可愛寵物。\n（為視障者提供特殊協助的\n可愛寵物不在此限。）
+say	^3355FFYou encounter\na mechanical device.\nIt looks like it can be\noperated by inserting the\ncorrect keycard into the slot.^000000	^3355FF你遇到一台機械裝置。\n看起來只要把正確的鑰匙卡插進插槽\n就能啟動。\n（請用英文輸入物品名稱）^000000
+say	^3355FFThe door opens once\nyou insert the Red Keycard.^000000	^3355FF你一插入紅色鑰匙卡（Red Keycard），\n門就打開了。^000000
+say	^3355FFNothing happened.^000000	^3355FF什麼事也沒發生。^000000
+say	^3355FFYou can faintly hear\na voice from the other\nside of this door.^000000	^3355FF門的另一邊\n隱約傳來說話聲。^000000
+say	[????]\n^333333...Kiehl...\n...How dare you...!^000000	[？？？？]\n^333333……齊爾……\n……你竟敢……！^000000
+say	[{*}]\nMister Kiel Hyre?\nIs that you in there?	[{*}]\n啟 海伊洛先生？\n你在裡面嗎？
+say	[Kiel Hyre]\nWh-who's there?\nIdentify yourself!	[啟 海伊洛]\n是、是誰？\n報上名來！
+say	[{*}]\nI'm... I'm...	[{*}]\n我……我是……
+say	^3355FFYou explain your story\nto the voice behind the\ndoor, and tell him what\nhappened to Elly and Allysia.^000000	^3355FF你向門後的聲音說明了來龍去脈，\n並告訴他愛麗和愛麗希雅發生了什麼事。^000000
+say	[Kiel Hyre]\n^333333...Yes... It's me.\nI'm Kiel Hyre, trapped\nin here. He went so far\nas to modify Elly, eh?\n...............................^000000	[啟 海伊洛]\n^333333……是的……是我。\n我是啟 海伊洛，被關在這裡。\n他竟然連愛麗都改造了，是嗎？\n………………………………^000000
+say	[Kiel Hyre]\n^333333Hurry, take this\nmodule to Allysia!\nShe'll know what to do\nwith it. If you're really\nhelping us, then she'll have\nsome instructions for you too.^000000 	[啟 海伊洛]\n^333333快，把這個模組拿給愛麗希雅！\n她知道該怎麼處理。\n如果你真的在幫我們，\n她也會給你一些指示。^000000 
+say	^3355FFKiel Hyre slid\na strange metal\nfragment through\nthe gap between the\ndoor and the floor.^000000	^3355FF啟 海伊洛從門和地板之間的縫隙\n塞出了一塊奇怪的金屬碎片。^000000
+say	[Kiel Hyre]\n......	[啟 海伊洛]\n……
+say	^3355FFAs you insert the\nLuxurious Keycard\ninto the keycard slot,\nthe door swings open\nto reveal a long flight\nof descending stairs.^000000	^3355FF你把豪華鑰匙卡（Luxurious Keycard）\n插進鑰匙卡插槽，\n門一下子打開了，\n眼前是一道長長的向下樓梯。^000000
+menu	Descend Stairs	走下樓梯
+say	^3355FFIt looks like this door\nhas automatically closed\nafter the preprogrammed\ntime limit has elapsed.^000000	^3355FF看來這扇門在預設的時間到了之後\n就自動關上了。^000000
+say	[Steward]\nThis is a private residence,\nplease leave.	[管家]\n這裡是私人住宅，\n請離開。
+say	[Steward]\nGreetings.\nHave you been invited\nby the master of\nthis mansion?	[管家]\n您好。\n請問您是受本宅主人邀請而來的嗎？
+menu	Present Golden Key	出示金色鑰匙
+say	[Steward]\nAh, Master {*}.\nI've been expecting your\narrival. Please, this way.	[管家]\n啊，{*}閣下。\n恭候您大駕光臨。\n請往這邊走。
+say	[Steward]\nIf you have not been\ninvited by the master of\nthis mansion, then I'm\nafraid that I must insist on\nyour immediate departure!	[管家]\n如果您沒有受到本宅主人邀請，\n那我必須請您立刻離開！
+say	[Steward]\nAh, Master {*}.\nIt is a pleasure to\nreceive your company\nonce again. Would you\nlike to see my master?	[管家]\n啊，{*}閣下。\n很榮幸再次見到您。\n您要見我家主人嗎？
+say	[Steward]\nVery well.\nRight this way~	[管家]\n好的。\n請往這邊走～
+say	[Steward]\nVery well.\nPlease make\nyourself at home.	[管家]\n好的。\n請把這裡當成自己家。
+say	[Steward]\nAh, Master {*}.\nIt is a pleasure to\nreceive your company\nonce again. Would you\nlike to see my master, or...?	[管家]\n啊，{*}閣下。\n很榮幸再次見到您。\n您要見我家主人，還是……？
+menu	^FF0000Kiel Hyre^000000	^FF0000啟 海伊洛^000000
+menu	^3355FFMitchell^000000	^3355FF米切爾^000000
+say	[Steward]\nOh...? You must.\nbe here to deliver\ngood news. Excuse me...	[管家]\n喔……？\n您一定是來報告好消息的。\n失陪一下……
+say	^3355FFThe Steward furtively^000000\n^3355FFlooked around to check^000000\n^3355FFif anyone is watching him.^000000	^3355FF管家偷偷摸摸地^000000\n^3355FF四處張望，^000000\n^3355FF看看有沒有人在注意他。^000000
+say	[Steward]\nI believe it should\nbe safe enough to let\nyou go see him now...\nPlease, hurry this way.	[管家]\n我想現在讓您去見他\n應該夠安全了……\n請快往這邊走。
+say	^3355FFJust a second...\nYou're carrying too\nmany items with you\nright now, so you'll\nneed to free up more\ninventory space first...^000000	^3355FF等一下……\n你現在身上的東西太多了，\n得先空出一些物品欄的空間……^000000
+say	[Kiel Hyre]\n.........\n.........\n............	[啟 海伊洛]\n………\n………\n…………
+say	[Kiel Hyre]\nAh, you must be {*}.\nI'd like to thank you for saving\nmy life. You must have many\nquestions to ask me, so I'll\ndo my best to give you answers.	[啟 海伊洛]\n啊，你一定就是{*}吧。\n謝謝你救了我一命。\n你一定有很多問題想問我，\n我會盡量回答你。
+menu	Robots?	機器人？
+menu	^3355FFKiehl^000000?	^3355FF齊爾^000000？
+menu	^FF0000Elly^000000's button?	^FF0000愛麗^000000的鈕釦？
+say	[Kiel Hyre]\nI've been researching\nrobotics for thirty-two\nyears now. I'm proud to\nsay that I've succeeded\nwhere the great Sage\nVarmundt did not.	[啟 海伊洛]\n我研究機器人學已經32年了。\n我很自豪地說，\n我成功做到了偉大的賢者霸肋門德\n沒能做到的事。
+say	[Kiel Hyre]\nIt's been my dream to\ndevelop humanoid robots\nfrom humans. Those Guardians\nmight be robots too, but they\ndon't operate using free will.	[啟 海伊洛]\n我的夢想是以人類為藍本\n開發人形機器人。\n那些守護者或許也是機器人，\n但它們並不是靠自由意志行動的。
+say	[Kiel Hyre]\nIf you'd like to know more\nof the specifics concerning\nrobotics, why don't you speak\nwith ^3355FFAllysia^000000? She can explain\neverything much more succinctly\nthan I can. I tend to ramble...	[啟 海伊洛]\n如果你想知道更多機器人學的細節，\n何不去問問^3355FF愛麗希雅^000000？\n她能解釋得比我簡潔得多。\n我講話老是東拉西扯……
+say	[Kiel Hyre]\n^3355FFKiehl^000000 is my only son,\nbut the love of my life\ndied after giving birth to\nhim. I'll admit that he's\na genius in mechanical\ndesign and development.	[啟 海伊洛]\n^3355FF齊爾^000000是我唯一的兒子，\n但我一生的摯愛在生下他之後就過世了。\n我承認，他在機械設計與開發上\n是個天才。
+say	[Kiel Hyre]\nHe's largely responsible\nfor the creation of Third\nGeneration robots like Elly.\nUnfortunately, he's trying to\nmodify his creations for\nsome sinister purpose.	[啟 海伊洛]\n像愛麗這樣的第三代機器人，\n大部分都是他做出來的。\n可惜的是，他正想為了某種\n邪惡的目的改造自己的作品。
+say	[Kiel Hyre]\nI tried to stop him,\nbut I ended up getting\nlocked inside the factory.\nI don't know why he wants\nto do this. I still have\nabsolutely no clue...	[啟 海伊洛]\n我想阻止他，\n結果卻被關在工廠裡。\n我不知道他為什麼要這麼做。\n到現在還是完全摸不著頭緒……
+say	[Kiel Hyre]\nThat button Elly was\nholding has ^3355FFKiehl's emblem^000000\nengraved on it. Ah, and that\nman in black menacing the\nstudents? That was probably\n^3355FFKaiser^000000, Kiehl's bodyguard.	[啟 海伊洛]\n愛麗握著的那顆鈕釦上\n刻著^3355FF齊爾的紋章^000000。\n啊，還有那個威脅學生的黑衣人？\n大概是齊爾的保鑣^3355FF凱撒^000000。
+say	[Kiel Hyre]\nKaiser...\nI don't know\nanything about him.\nI've never even seen\nhis face! Kiehl just hired\nhim without letting me know...	[啟 海伊洛]\n凱撒……\n我對他一無所知。\n連他的臉都沒見過！\n齊爾雇用他時根本沒讓我知道……
+say	[Kiel Hyre]\nIf you don't have\nanymore questions for me,\nthen would you please\nlet me rest?? I'm still not\nfeeling well from the time\nI was locked up in the factory.	[啟 海伊洛]\n如果你沒有其他問題了，\n可以讓我休息一下嗎？\n被關在工廠裡的那段時間\n讓我到現在身體還不太舒服。
+say	[Kiel Hyre]\nAh, I almost forgot.\nPlease, take this as\na little reward for\nsaving my life.	[啟 海伊洛]\n啊，差點忘了。\n請收下這個，\n算是你救了我一命的小小謝禮。
+say	[Kiel Hyre]\nHm? Did you\nhave something\nthat you wanted\nto ask me?	[啟 海伊洛]\n嗯？你有什麼事想問我嗎？
+say	[{*}]\nI don't have enough\nconcrete evidence yet,\nbut I might have some\nquestions soon enough.	[{*}]\n我還沒有足夠的具體證據，\n不過很快可能就會有問題要問了。
+say	[Kiel Hyre]\nAh, {*}.\nIt's you. So how can\nI help you today?	[啟 海伊洛]\n啊，{*}。\n是你啊。今天有什麼需要我幫忙的嗎？
+menu	About ^3355FFAllysia^000000...	關於^3355FF愛麗希雅^000000……
+say	[{*}]\nYou know, I was looking\nthrough this deserted house\nin Juno, and discovered\nan old portrait of a woman\nthat looks just like Allysia.	[{*}]\n是這樣的，我在朱諾調查一間廢棄的房子，\n發現了一幅舊肖像畫，\n畫裡的女人跟愛麗希雅長得一模一樣。
+say	[Kiel Hyre]\nOh...\nIs that all?\nI thought you had\na robotics question.	[啟 海伊洛]\n喔……\n就這樣？\n我還以為你要問機器人學的問題。
+say	[Kiel Hyre]\nAnyway, that's a\nstrange coincidence.\nWell, I suppose it's\nnot so strange to find\nlook-a-likes for other people...	[啟 海伊洛]\n總之，那還真是奇妙的巧合。\n不過嘛，跟別人長得像\n其實也沒那麼奇怪……
+say	[{*}]\nI don't think it's just\na coincidence. The woman\nin that thirty year old portrait\nwas also named Allysia, and she\nworked at Orsimier street\nin Juno. Does that ring a bell?	[{*}]\n我不認為那只是巧合。\n那幅30年前的肖像畫裡的女人\n也叫愛麗希雅，\n她在朱諾的歐希米爾街工作過。\n你有印象嗎？
+say	[Kiel Hyre]\n......\n.........\n............	[啟 海伊洛]\n……\n………\n…………
+say	[{*}]\nThen I thought that this\nAllysia must have been the\nwoman that you loved, and\nthat you based your robot's\napperance on her.	[{*}]\n所以我想，這位愛麗希雅\n一定是你愛過的女人，\n而你就是照著她的樣子\n打造你的機器人。
+say	[Kiel Hyre]\n............	[啟 海伊洛]\n…………
+say	[{*}]\nI think this is what happened:\nwhen you were a young, poor\nman, you fell in love with\nAllysia. However, she was\nin love with Rosimier, who\nwas rich and powerful.	[{*}]\n我想事情是這樣的：\n你年輕又窮的時候愛上了愛麗希雅。\n可是她愛的是有錢有勢的羅希米愛樂。
+say	[{*}]\nHowever, Rosimier was\nbetrothed to some other\nwoman, and he ended up\nmarrying his fiancee, thus\nbreaking Allysia's heart.	[{*}]\n然而，羅希米愛樂已經跟別的女人訂了婚，\n最後他娶了未婚妻，\n讓愛麗希雅心碎了。
+say	[{*}]\nFeeling betrayed, her\nheart broken, Allysia jumped\ninto a river. Then, you decided\nto get revenge on Rosimier, so\nyou ended up joining\nRekenber Corporation!	[{*}]\n愛麗希雅覺得遭到背叛、心碎不已，\n就投河自盡了。\n於是你決定向羅希米愛樂報仇，\n最後加入了雷根貝勒公司！
+say	[Kiel Hyre]\nHahahahahahaha!\nOh, what an imagination~\nThat's very ridiculous...\nThough, I admit, maybe\nI did design Allysia after\nseeing that woman long ago.	[啟 海伊洛]\n哈哈哈哈哈哈哈！\n喔，你還真有想像力～\n實在太荒謬了……\n不過我承認，我可能是在很久以前\n見過那個女人之後才設計出愛麗希雅的。
+say	[Kiel Hyre]\nI'd almost forgotten\nabout her! I think we\nwere friends... Though,\nwhere did you get the idea\nthat I might have\nbeen in love with her?	[啟 海伊洛]\n我都快忘了她了！\n我想我們應該是朋友吧……\n不過，你怎麼會覺得\n我可能愛過她呢？
+menu	Reveal Kiel's Portrait from Hut	拿出在小屋找到的啟的肖像畫
+say	[Kiel Hyre]\nWh-what...\nHow did...\nWhere did you...?	[啟 海伊洛]\n什、什麼……\n怎麼會……\n你是在哪裡……？
+say	[{*}]\nKiel Hyre, I found this\nportrait of you as a young\nman from the house of the\nman that bought Allysia's ring.\nI even spoke to the fisherman\nthat discovered Allysia's body.	[{*}]\n啟 海伊洛，這幅你年輕時的肖像畫，\n是我在買下愛麗希雅戒指的那個人家裡找到的。\n我甚至跟發現愛麗希雅遺體的漁夫談過了。
+say	[{*}]\nYou paid an awful lot\nof money to buy Allysia's\nring. How can you not tell\nme that you didn't love her?	[{*}]\n你花了大把錢買下愛麗希雅的戒指。\n你怎麼能說你不愛她？
+say	[Kiel Hyre]\n*Sigh...*\nYou got me, you got me.\nI didn't want you to learn\nthe truth. You are correct.\nI loved Allysia, and designed\nmy robot to look just like her.	[啟 海伊洛]\n*唉……*\n被你看穿了，被你看穿了。\n我本來不想讓你知道真相的。\n你說得沒錯。\n我愛過愛麗希雅，\n也把我的機器人設計成跟她一模一樣。
+say	[Kiel Hyre]\nI could never forget her.\nEver. But I would never\ndo anything to harm the\nRosimiers! I'm a scientist!\nI hated him when I was young,\nbut things are different now!	[啟 海伊洛]\n我永遠忘不了她。永遠。\n但我絕對不會做出傷害羅希米愛樂家的事！\n我是科學家！\n年輕時我是恨過他，\n但現在已經不一樣了！
+say	[Kiel Hyre]\nI shed no tears when the\nRosimiers fell, but I wasn't\nresponsible. Besides, I didn't\nhave the resources or the\ncapability to cause it...	[啟 海伊洛]\n羅希米愛樂家沒落時，\n我沒有掉一滴眼淚，\n但那不是我造成的。\n何況，我當時也沒有那個資源\n或能力去做那種事……
+say	[{*}]\nI'm afraid that the\nevidence shows otherwise.	[{*}]\n恐怕證據顯示的並非如此。
+menu	Reveal Portrait of Rosimiers	拿出羅希米愛樂家的肖像畫
+say	[{*}]\nTake a good look\nat this portrait that\nI found at the Rosimiers'\nold house. Do you see\nanything... incriminating?	[{*}]\n好好看看這幅我在羅希米愛樂家舊宅\n找到的肖像畫。\n你有沒有看到什麼……\n可以定罪的東西？
+say	[Kiel Hyre]\nAside from that\nJames Rosimier, you\nmean? No! I don't see\nanything wrong with\nthis picture at all.	[啟 海伊洛]\n你是說除了那個詹姆斯 羅希米愛樂以外？\n沒有！我完全看不出\n這幅畫有什麼問題。
+say	[{*}]\nTake a good look\nat the pocketwatch\nin the portrait. That's\nthe pocketwatch you\nwear today, isn't it?	[{*}]\n好好看看畫裡的懷錶。\n那就是你現在戴的懷錶，不是嗎？
+say	[Kiel Hyre]\n...!!!	[啟 海伊洛]\n……！！！
+say	[{*}]\nYou might not have caused\nthe downfall of the Rosimiers\nyourself, but with the aid of\nthe Rekenber Corporation, I'd\nsay it was entirely possible!	[{*}]\n羅希米愛樂家的沒落\n或許不是你親手造成的，\n但有雷根貝勒公司的協助，\n我認為這是完全有可能的！
+say	[Kiel Hyre]\nWell played, adventurer.\nWell played. I don't regret\nwhat I did: they killed my\nAllysia! If James didn't betray\nher, if only he didn't drive\nher to commit suicide...	[啟 海伊洛]\n厲害，冒險家。\n真有你的。我不後悔我做的事：\n他們害死了我的愛麗希雅！\n要不是詹姆斯背叛她，\n要不是他逼得她走上絕路……
+say	[{*}]\nThat's where you're wrong!\nAllysia was killed, she didn't\ncommit suicide. Take a good\nlook at this note right here!	[{*}]\n你錯了！\n愛麗希雅是被害死的，\n她不是自殺。\n好好看看這張紙條！
+say	[Kiel Hyre]\nWhat?!	[啟 海伊洛]\n什麼？！
+menu	Show James's Note	出示詹姆斯的便條紙
+say	[Kiel Hyre]\nWhat does this prove?\nThis doesn't show that\nJames didn't betray Allysia.\nHow does this change anything?\nShe's dead, nothing I can do\nwill bring her back to me!	[啟 海伊洛]\n這能證明什麼？\n這又不能證明詹姆斯沒有背叛愛麗希雅。\n這能改變什麼？\n她已經死了，我做什麼都換不回她了！
+say	[{*}]\nI never said James didn't\nbetray her. Look at the date\non the note. James made plans\nto run away with her on August\n20th. However, her body was\nfound on the same day.	[{*}]\n我從沒說詹姆斯沒有背叛她。\n你看看紙條上的日期。\n詹姆斯計畫在8月20日跟她私奔。\n可是她的遺體也是在同一天被發現的。
+say	[{*}]\nErgo, Allysia must have\ndied on August 19th. If she\nwas planning to run away with\nher love on the next day, then\nshe had no reason to kill herself!	[{*}]\n所以，愛麗希雅一定是在8月19日死的。\n如果她打算隔天就跟心愛的人私奔，\n那她根本沒有理由自殺！
+say	[Kiel Hyre]\nNo, that's not right!\nShe probably couldn't\ntrust me! She must have\nrealized she was nothing\nbut another toy to him!	[啟 海伊洛]\n不，不是這樣的！\n她大概是不信任我！\n她一定是發現自己\n不過是他的另一個玩物而已！
+say	[{*}]\nOh yeah? I say she jumped\ninto the river because you\nmet her on that day. Now,\ntake a good look at this!	[{*}]\n是嗎？我認為她會落河，\n是因為你那天跟她見了面。\n好，好好看看這個！
+menu	Show K.H.'s note	出示 K.H. 的紙條
+say	[{*}]\nThis note was  written by\na man with your initials,\nK.H. These initials were also\nsigned on her portrait. You\nmust have written this note:\nthere's too many coincidences!	[{*}]\n這張紙條是一個名字縮寫\n跟你一樣是 K.H. 的人寫的。\n她的肖像畫上也有這個簽名縮寫。\n這張紙條一定是你寫的：\n巧合實在太多了！
+say	[{*}]\nAccording to this note,\nyou told Allysia that you\nwanted to see her again\nat the place you first met.\nI think you did see her again...\non August 19th, the day she died!	[{*}]\n根據這張紙條，\n你跟愛麗希雅說\n想在你們初次見面的地方再見她一面。\n我想你確實又見到她了……\n就在8月19日，她死的那天！
+say	[{*}]\nI'm assuming the place you\ntwo first met was near the\nriver. No more of your lies:\nTell me what really happened!	[{*}]\n我猜你們初次見面的地方就在河邊。\n別再說謊了：\n告訴我到底發生了什麼事！
+say	[Kiel Hyre]\n............\n.........\n......	[啟 海伊洛]\n…………\n………\n……
+say	[Kiel Hyre]\nHah... Ha ha ha...\nYes... That's right...\nThat horrible night.\nI remember it well...\n.....................	[啟 海伊洛]\n哈……哈哈哈……\n是啊……沒錯……\n那個可怕的夜晚。\n我記得很清楚……\n…………………
+say	[Kiel Hyre]\nThat night, when she came\nto the river to meet me as\nI had asked, I begged her to\nrun away with me, instead\nof waiting for that James.	[啟 海伊洛]\n那天晚上，她照我說的到河邊來見我，\n我求她跟我一起走，\n不要再等那個詹姆斯了。
+say	[Kiel Hyre]\nShe insisted that James\nnever betrayed her, and he\npromised to take her away\nwith him the next day. Can\nyou imagine how that made\nme feel? I was nothing to her.	[啟 海伊洛]\n她堅持說詹姆斯從沒背叛她，\n還說他答應隔天就帶她走。\n你能想像我當時是什麼感受嗎？\n我對她來說什麼都不是。
+say	[Kiel Hyre]\nMy feelings didn't matter to\nher at all! She kept fidgeting\nwith that ring...I lost control\nand tried to take that damned\nthing away from her, and\nthrow it into the river...	[啟 海伊洛]\n她根本不在乎我的感受！\n她一直撥弄著那枚戒指……\n我失去理智，想把那個該死的東西\n從她手上搶走，丟進河裡……
+say	[Kiel Hyre]\nBut you know what?\nShe struggled, she actually\nfought me! It was just a small\nfight, but then, before I knew\nit, the ground underneath us\ncollapsed and... the rains...	[啟 海伊洛]\n可是你知道嗎？\n她掙扎了，她竟然跟我拉扯！\n只是小小的拉扯而已，\n可是我還來不及反應，\n我們腳下的地面就崩塌了……那場雨……
+say	[Kiel Hyre]\nI'm not sure what it\nwas. The rain weakened\nthe ground, something went\nwrong... and she just... just...\nThe river swallowed her...\nI felt empty. She was gone. 	[啟 海伊洛]\n我也說不清楚是怎麼回事。\n雨水讓地面鬆軟，出了差錯……\n然後她就……就……\n被河水吞沒了……\n我的心一片空虛。她走了。 
+say	[Kiel Hyre]\nYou already know that\nshe was found dead the\nnext day. But what really\nbroke my heart was that\nshe held that ring so tightly\nin her hand, even in death...	[啟 海伊洛]\n你已經知道她隔天被發現時\n已經死了。\n但真正讓我心碎的是，\n她就算死了，\n手裡還是緊緊握著那枚戒指……
+say	[Kiel Hyre]\nHis family had everything\nwhile I had nothing. And\nhe had the audacity to take\nAllysia away from me?!\nHow could that be right?	[啟 海伊洛]\n他們家什麼都有，我卻一無所有。\n而他竟然還有臉\n把愛麗希雅從我身邊搶走？！\n這怎麼會是對的？
+say	[Kiel Hyre]\nEven though she had passed\naway, I still wanted to prove\nto Allysia what kind of ugly\nperson James really was.\nThat was when I joined the\nRekenber Corporation.	[啟 海伊洛]\n雖然她已經過世了，\n我還是想向愛麗希雅證明，\n詹姆斯是個多麼醜陋的人。\n就在那時，我加入了雷根貝勒公司。
+say	[Kiel Hyre]\nI designed the very first\nFirst Generation Robot, which\nI named Allysia, and sold the\ndesigns to Rekenber. I gave them\nrobots, and they gave me money,\npower, obedient subordinates.	[啟 海伊洛]\n我設計出最早的第一代機器人，\n把它取名為愛麗希雅，\n再把設計圖賣給雷根貝勒。\n我給他們機器人，\n他們給我錢、權力，還有聽話的部下。
+say	[Kiel Hyre]\nOf course I knew they'd use\nmy robots for spying and killing!\nBut you know what? It didn't\nmatter so long as they gave me\nthe means to my revenge. It was\nthe perfect partnership, really.	[啟 海伊洛]\n我當然知道他們會拿我的機器人\n去當間諜、去殺人！\n可是你知道嗎？只要他們給我\n報仇的手段，那些都無所謂。\n說真的，那是完美的合作關係。
+say	[Kiel Hyre]\nYou've got me right\nwhere you want me.\nWho are you working\nfor, and what exactly\ndo you want? My designs?\nMy death? Everything...?	[啟 海伊洛]\n你已經把我逼到絕境了。\n你在替誰做事？\n你到底想要什麼？我的設計圖？\n我的命？還是全部……？
+say	[{*}]\nActually, I just want\nto ask about the nature\nof your professional\nrelationship with the\nRekenber Corporation.\nAnd about Kiehl.	[{*}]\n其實，我只是想問問\n你跟雷根貝勒公司之間的業務關係。\n還有齊爾的事。
+say	[Kiel Hyre]\nKiehl, eh? After hearing\nmy crazy story, I'm guessing\nthat you already suspect the\ntruth about him... He's also\na robot, specifically the first\nof the Second Generation models.	[啟 海伊洛]\n齊爾嗎？聽完我這段瘋狂的故事，\n我猜你已經懷疑他的真面目了……\n他也是機器人，\n具體來說，是第二代機型的第一號。
+say	[Kiel Hyre]\nHis mind was developed using.\nan experimental, and unstable,\nform of the Condensed Magic\nSpell Scrolls. He was the only\nSecond Generation robot that\nI was allowed to keep.	[啟 海伊洛]\n他的心智是用一種實驗性、\n而且不穩定的濃縮魔法卷軸開發的。\n他是唯一一台\n我獲准留在身邊的第二代機器人。
+say	[Kiel Hyre]\nI've become very attached\nto Kiehl. It's not surprising,\nseeing that robotics have\nbecome my life. I even raised\nhim as my own son, and taught\nhim everything about robotics	[啟 海伊洛]\n我對齊爾感情非常深。\n這也不奇怪，\n畢竟機器人學已經成了我的人生。\n我甚至把他當成親生兒子撫養，\n把機器人學的一切都教給他
+say	[Kiel Hyre]\nKiehl is now a genius,\nand has even developed the\nThird Generation of robots.\nUnfortunately, I failed to\nproperly raise him with\nhuman morals and ethics.	[啟 海伊洛]\n齊爾現在是個天才，\n甚至開發出了第三代機器人。\n可惜的是，我沒能好好教他\n人類的道德與倫理。
+say	[Kiel Hyre]\nHe's been transforming\nthe Third Generation robots\ninto killing machines. That's\nwhy I tried to put them all\ninto the academy, so they\ncould learn human behavior.	[啟 海伊洛]\n他一直把第三代機器人改造成殺人機器。\n所以我才想把它們全部送進學院，\n讓它們學習人類的行為。
+say	[Kiel Hyre]\nAlthough the academy\nhas delayed Kiehl's plans,\nhe has succeeded into\nconverting all of the robots\ninto uncontrollable engines\nof mass destruction.	[啟 海伊洛]\n雖然學院拖延了齊爾的計畫，\n他還是成功把所有機器人\n改造成無法控制的大規模毀滅兵器。
+say	[Kiel Hyre]\nYes, he's been working\nclosely with Rekenber.\nTheir true objective is to\ncreate killing machines\nfor Rekenber's use.	[啟 海伊洛]\n沒錯，他一直跟雷根貝勒密切合作。\n他們真正的目的，\n是製造供雷根貝勒使用的殺人機器。
+say	[Kiel Hyre]\nYou know all the secrets\nof my past now. I'm not\nupset with you or anything,\nbut I do have something\nthat I want to ask of you.	[啟 海伊洛]\n現在你知道我過去所有的秘密了。\n我並沒有因此生你的氣，\n只是有件事想拜託你。
+say	[Kiel Hyre]\nPlease! Stop Kiehl!\nI don't want his madness\nto destroy any more robots!\nI see each and every one\nof them as one of my children!	[啟 海伊洛]\n拜託你！阻止齊爾！\n我不想讓他的瘋狂再毀掉任何機器人！\n它們每一個都是我的孩子！
+say	[Kiel Hyre]\nI know that I must take\nfull responsibility for all\nthat has happened. I promise\nto take any punishment for\nmy actions once everything\nhas been resolved.	[啟 海伊洛]\n我知道我必須為發生的一切負起全責。\n我保證等一切解決之後，\n我願意為自己的所作所為接受任何懲罰。
+menu	Okay	好
+menu	Nod	點頭
+say	[Kiel Hyre]\nThank you so much!\nYou can find Kiehl\nin the underground\nlevel in this mansion.	[啟 海伊洛]\n太謝謝你了！\n齊爾就在這座公館的地下樓層。
+say	[Kiel Hyre]\nHe stays in the old room\nwhere he was created, but\nhe reconstructed it as some\nkind of cave to keep everyone\nout, including me. Yes, he\ndoesn't trust anyone anymore...	[啟 海伊洛]\n他待在他被製造出來的那個舊房間裡，\n但他把那裡改建成某種洞窟，\n不讓任何人進去，連我也一樣。\n是啊，他已經不再相信任何人了……
+say	[Kiel Hyre]\nWhen you find him, I want\nyou to take Allysia's ring\nout of his heart. If you\nremove it, that should stop\nhim from going berserk.	[啟 海伊洛]\n找到他之後，\n我要你把愛麗希雅的戒指\n從他心臟裡取出來。\n只要取出戒指，\n應該就能阻止他失控。
+menu	Allysia's Ring?	愛麗希雅的戒指？
+say	[Kiel Hyre]\nYes... Her ring is the\nbeginning of everything\nI put that in his heart so\nthat I'd never forget what\nthe Rosimiers did to me.	[啟 海伊洛]\n是的……她的戒指就是一切的開端。\n我把它放進他的心臟裡，\n好讓我永遠不會忘記\n羅希米愛樂家對我做過的事。
+say	[Kiel Hyre]\nI think Kiehl's grown\nso powerful that normal\nweapons might not work\non him anymore. Use this\ndevice that will cause his\npower supply to fluctuate.	[啟 海伊洛]\n我想齊爾已經強大到\n一般武器可能都對他無效了。\n用這個裝置，\n可以讓他的動力供應變得不穩定。
+say	[Kiel Hyre]\nIf you successfully attach\nthis to Kiehl's body, then\nhe won't be able to use his\nbody's full power. While he's\nweakened, open up his chest\nand get the ring from his heart.	[啟 海伊洛]\n只要成功把這個裝在齊爾身上，\n他就無法發揮全身的力量。\n趁他變弱時，打開他的胸口，\n把戒指從他的心臟裡取出來。
+say	[Kiel Hyre]\nLet me know once\nyou're ready. Then, I'll\nguide you Kiehl's room.	[啟 海伊洛]\n準備好了就告訴我。\n我會帶你到齊爾的房間。
+say	[Kiel Hyre]\nAre you ready\nto confront\nKiehl now?	[啟 海伊洛]\n你準備好\n去面對齊爾了嗎？
+say	[Kiel Hyre]\nThere... the secret\npassage is open now.\nJust go to the right of\nme, but be careful. Kiehl\nis extremely dangerous.	[啟 海伊洛]\n好了……秘密通道已經打開了。\n往我的右邊走就行，\n但要小心。齊爾非常危險。
+say	[Kiel Hyre]\nPlease take your\ntime. I imagine that\nit won't be easy.	[啟 海伊洛]\n請慢慢來。\n我想這絕對不容易。
+say	[Kiel Hyre]\nYou're back...!\nSo were you able\nto retrieve Allysia's\nRing from Kiehl's heart?	[啟 海伊洛]\n你回來了……！\n你有從齊爾的心臟裡\n取出愛麗希雅的戒指嗎？
+say	[Kiel Hyre]\nYou mean... You don't have it?\nPlease, retrieve Allysia's Ring\nfrom Kiehl's heart!	[啟 海伊洛]\n你是說……你沒拿到？\n拜託，請從齊爾的心臟裡\n取出愛麗希雅的戒指！
+say	[Kiel Hyre]\nWh-what happened...?\nKiehl developed a new\nbody for himself? Th-that\nwould make him a Fourth\nGeneration robot. I had\nno idea he was this smart.	[啟 海伊洛]\n發、發生什麼事了……？\n齊爾替自己開發了新的身體？\n那、那他就成了第四代機器人了。\n我完全不知道他這麼聰明。
+say	[Kiel Hyre]\nWait, now that I think about\nit, I did see robot bodies that\nlooked like Kiehl when I was\nlocked in the factory. So he\nwas using those copies to\ndevelop personal upgrades.	[啟 海伊洛]\n等等，現在想想，\n我被關在工廠裡的時候，\n確實看到一些長得像齊爾的機器人身體。\n原來他是用那些複製體\n來開發自己的升級版。
+say	[Kiel Hyre]\nHere, please take this\nKeycard which will let you\nenter and investigate the\ndeepest levels of the factory.\nI'll investigate Kiehl's room.	[啟 海伊洛]\n來，請收下這張鑰匙卡，\n你就能進入工廠最深處調查了。\n我會去調查齊爾的房間。
+say	[Kiel Hyre]\nKiehl is my responsibility...\nNo matter what the cost may\nbe, I've got to stop him! Oh,\nand here, please take this\nwith my thanks for all of\nyour help, {*} {*}.	[啟 海伊洛]\n齊爾是我的責任……\n不管要付出什麼代價，我都得阻止他！\n喔，還有這個，請收下，\n謝謝你一路以來的幫忙，{*} {*}。
+say	[Allysia]\nWho are you?\nHow did you get here?\nGo away	[愛麗希雅]\n你是誰？\n你是怎麼進來的？\n出去
+say	[Allysia]\nYou must be surprised\nby everything that's been\nhappening. Maybe everything\nwould be easier to understand\nif I explained about robots?	[愛麗希雅]\n發生了這麼多事，你一定很驚訝吧。\n或許我說明一下機器人的事，\n你會比較容易理解？
+say	[Allysia]\nThe robots you've been\nencountering are automated\nmechanical puppets that can\nindependantly think and operate.\nMany sages have tried to develop\ntheir own robots, but have failed.	[愛麗希雅]\n你遇到的那些機器人，\n是能夠獨立思考與行動的自動機械傀儡。\n許多賢者都嘗試開發自己的機器人，\n但都失敗了。
+say	[Allysia]\nMy master, Kiel Hyre, has\nbeen studying robotics since\nhe was twenty years old, and\nhas developed three different\ngenerations of robots, the first,\nsecond, and third generations.	[愛麗希雅]\n我的主人啟 海伊洛\n從20歲就開始研究機器人學，\n總共開發了三個世代的機器人，\n分別是第一代、第二代和第三代。
+menu	First Generation	第一代
+menu	Second Generation	第二代
+menu	Third Generation	第三代
+say	[Allysia]\nI am a good example of one\nof Kiel Hyre's First Generation\nrobots. I was constructed using\na heavy mechanical framework,\na robotic heart, and chemically\nsynthesized skin covering.	[愛麗希雅]\n我就是啟 海伊洛第一代機器人的代表。\n我是用沉重的機械骨架、\n機械心臟，\n以及化學合成的皮膚外層打造而成的。
+say	[Allysia]\nMy central processing unit,\nequivalent to your brain, is\nessentially a Memory Scroll\nbased on the design of the\nMagic Spell Scrolls that you\nadventurers use in battle.	[愛麗希雅]\n我的中央處理單元，\n相當於你們的大腦，\n基本上是一種記憶卷軸，\n以你們冒險家戰鬥時使用的\n魔法卷軸為基礎設計而成。
+say	[Allysia]\nI'm the oldest type of\nhumanoid robot, so I weigh\na lot, and my mind can only\nprocess a limited amount of\ndata. Therefore, I can't express\nemotion similarly to a human.	[愛麗希雅]\n我是最舊型的人形機器人，\n所以很重，\n心智也只能處理有限的資料。\n因此，我無法像人類一樣表達情感。
+say	[Allysia]\nThe First Generation robots\nwere developed from mostly\nmechanical parts, but the\nSecond Generation robots\nincorporated Homunculus\nscience and technology.	[愛麗希雅]\n第一代機器人大多是用機械零件開發的，\n但第二代機器人\n則融入了人工生命體的科學與技術。
+say	[Allysia]\nSecond Generation robots\nare more life-like since they\nhave artifically created skin\nand flesh, although they still\nare constructed from a heavy\nmechanical framework.	[愛麗希雅]\n第二代機器人有人工製造的皮膚和血肉，\n所以更像活生生的人，\n不過還是用沉重的機械骨架打造的。
+say	[Allysia]\nSage elemental scroll\ntechnology was also used\nto develop the Condensed\nMemory Scroll, a central\nprocessing unit superior to that\nused in First Generation robots.	[愛麗希雅]\n開發時也運用了賢者的屬性卷軸技術，\n做出了濃縮記憶卷軸，\n這是比第一代機器人更優秀的中央處理單元。
+say	[Allysia]\nAlthough Condensed Memory\nScrolls were 100,000 times\nmore powerful than ordinary\nMemory Scrolls, they were\nproblematic and were prone\nto too many error problems.	[愛麗希雅]\n雖然濃縮記憶卷軸的效能\n是一般記憶卷軸的100,000倍，\n但問題很多，\n很容易出現錯誤。
+say	[Allysia]\nSecond Generation robots\nwere capable of expressing\nhuman-like emotion, but their\nproduction halted after six\nyears because they were\nconsidered faulty.	[愛麗希雅]\n第二代機器人能表達\n和人類一樣的情感，\n但因為被認為有缺陷，\n生產了6年就停止了。
+say	[Allysia]\nThird Generation robots\nwere mostly designed by\nKiel Hyre's son, Kiehl,\nand don't use a mechanical\nframework at all: the entire\nbody is basically a homunculus.	[愛麗希雅]\n第三代機器人大多是\n由啟 海伊洛的兒子齊爾設計的，\n完全不使用機械骨架：\n整個身體基本上就是人工生命體。
+say	[Allysia]\nWith their organic bodies\nand advanced artificial hearts\nmade from imitation Ymir Heart\nPieces, they can experience\nphysiologic phenomena\njust like ordinary humans.	[愛麗希雅]\n它們擁有有機的身體，\n以及用仿製的伊美樂心臟堆積物\n做成的先進人工心臟，\n所以能像一般人類一樣\n經歷各種生理現象。
+say	[Allysia]\nKiehl was able to develop\na more stable form of the\nCondensed Memory Scroll\nwhich does not suffer from\ncritical errors, and can be\ncheaply mass processed.	[愛麗希雅]\n齊爾開發出更穩定的濃縮記憶卷軸，\n不會發生致命錯誤，\n還能便宜地大量生產。
+say	[Allysia]\nElly is actually a Third\nGeneration prototype. Once\nwe optimize the prototypes,\nwe will begin mass production.\nIn fact, the academy is our\nprototype testing ground.	[愛麗希雅]\n其實愛麗是第三代的原型機。\n等原型機最佳化之後，\n我們就會開始量產。\n事實上，學院就是我們的原型機測試場。
+say	[Allysia]\nThe fact that out prototype\nrobots can interact just like\nreal humans is proof of our\nsuccess in robotics.	[愛麗希雅]\n我們的原型機器人\n能像真正的人類一樣與人互動，\n這正證明了我們在機器人學上的成功。
+say	[Allysia]\nPlease let me know if\nyou'd like to learn more\nabout Kiel Hyre's robots.	[愛麗希雅]\n如果你想多了解啟 海伊洛的機器人，\n請告訴我。
+say	[Allysia]\n......\n.........\n............	[愛麗希雅]\n……\n………\n…………
+say	^3355FFAs you walked out of\nthe mansion, something\nsmashed the top of your\nhead, and you instantly\nlose consciousness...	^3355FF你走出公館時，\n有東西猛然砸中你的頭頂，\n你當場失去了意識……
+say	^3355FFYou awaken with your\nhead painfully throbbing,\nand a mysterious woman\nstanding in front of you.^000000	^3355FF你醒來時頭痛欲裂，\n一個神秘的女人站在你面前。^000000
+say	[??????]\nHm? Oh, you're awake\nearlier than I thought.\nYou must feel confused,\nbut listen carefully. If you\ndon't, then I can't guarantee\nyour safety, okay? Alright.	[？？？？？？]\n嗯？喔，你比我想的還早醒。\n你一定很困惑，但仔細聽好。\n不然我可沒辦法保證你的安全，懂嗎？\n很好。
+say	[??????]\nAll you need to know it\nthat I'm a secret agent for\nthe Schwarzwald Republic\ngovernment. We're investigating\nabnormal activity between Kiel\nHyre and the Rekenber Corporation.	[？？？？？？]\n你只要知道\n我是秀發茲發德共和國政府的特務就行了。\n我們正在調查啟 海伊洛\n和雷根貝勒公司之間的異常往來。
+say	[??????]\nWe saw you enter the\nmansion and speak to\nKiel Hyre, so basically\nyou're here for questioning.\nNow tell me the truth. How\ndo you know Kiel Hyre?	[？？？？？？]\n我們看到你進入公館，\n跟啟 海伊洛說話，\n所以說白了，你是來接受訊問的。\n老實告訴我。\n你是怎麼認識啟 海伊洛的？
+menu	I'll tell you everything!	我全部都告訴你！
+menu	I don't know nuthin'!	俺啥都不知道！
+say	[??????]\nDon't...know...nuthin'?\nYou sure about that? Only\na select few can even speak\nwith Kiel Hyre in person. You\nmust have some connection\nto him. I'm right, aren't it?	[？？？？？？]\n啥……都……不知道？\n你確定？只有少數人\n能跟啟 海伊洛當面說話。\n你一定跟他有些關係。\n我說得沒錯吧？
+say	[??????]\nAre you trying to protect\nhim? I think that you might\nnot understand what kind of\nperson you're really dealing\nwith here. I'll tell you what\nI've learned about him...	[？？？？？？]\n你是想保護他嗎？\n我想你可能還不明白\n自己面對的是什麼樣的人。\n我把我查到的他的事告訴你吧……
+say	[??????]\nKiel Hyre. CEO of the\nKiel Hyre Foundation,\nmanufacturer of various\nmachinery. His company started\nas a small Einbroch store whose\ntechnology slowly grew famous.	[？？？？？？]\n啟 海伊洛。啟 海伊洛基金會執行長，\n生產各式各樣的機械。\n他的公司起初只是艾音布羅克的一家小店，\n後來技術漸漸出名。
+say	[??????]\nRekenber Corperation offered\na merger with the Kiel Hyre\nFoundation. We're still not\nsure why they wanted Kiel\nHyre in particular to repair\nand develop their Guardians...	[？？？？？？]\n雷根貝勒公司提議\n與啟 海伊洛基金會合併。\n我們還不確定他們為什麼特別要\n啟 海伊洛來修理和開發他們的守護者……
+say	[??????]\nWe're also not sure why\nthey wanted to suddenly\nfocus more on Guardian\ndevelopment. Then, all\nof a sudden, Kiel Hyre's son\nappears from out of nowehre.	[？？？？？？]\n我們也不確定他們為什麼突然\n更加專注於守護者的開發。\n接著，啟 海伊洛的兒子\n突然不知道從哪裡冒了出來。
+say	[??????]\nIt's very suspicious.\nThere's no records of his\nbirth or anything. Still, maybe\nKiel Hyre really did have him\nwith his secretary, Allysia.\nWell, no one is really sure.	[？？？？？？]\n這非常可疑。\n他沒有任何出生紀錄。\n不過，也許啟 海伊洛真的\n跟他的秘書愛麗希雅生了他。\n嗯，沒人能確定。
+say	[??????]\nIn any case, Kiel Hyre's\nson and heir, Kiehl, helped\nhis father establish this\nspecial academy as their\nway of giving back to society.	[？？？？？？]\n總之，啟 海伊洛的兒子兼繼承人齊爾，\n幫助父親創辦了這所特別的學院，\n作為他們回饋社會的方式。
+say	[??????]\nAlmost every corporation and\norganization tried to get their\nspies to enter this academy,\nbut all of them were rejected.\nit's strange. At least one of\nthem should have made it in.	[？？？？？？]\n幾乎每家企業和組織\n都試過派間諜進這所學院，\n但全都被拒絕了。\n很奇怪。至少應該有一個能混進去才對。
+say	[??????]\nAnd recently, Kiehl Hyre\nhas held a secret meeting with\nRekenber executives to announce\nhis new project. He intends to\ncreate advanced humanoid robots\nthat will replace guardians!	[？？？？？？]\n而最近，齊爾 海伊洛\n跟雷根貝勒的高層開了秘密會議，\n發表他的新計畫。\n他打算製造先進的人形機器人\n來取代守護者！
+say	[??????]\nOur spies reported that\nKiel Hyre was nowhere to\nbe seen at that meeting,\nas well as his trusted\nsecretary, Allysia. He...\nHe just disappeared!	[？？？？？？]\n根據我們間諜的回報，\n那場會議上完全不見啟 海伊洛的身影，\n他信任的秘書愛麗希雅也不在。\n他……他就這樣消失了！
+say	[??????]\nThen, Kiel Hyre pops back\nin his mansion after all\nthis time as if nothing\nhappened! At the same time,\nKiehl disappears, under the\nexcuse of conducting research.	[？？？？？？]\n然後，隔了這麼久，\n啟 海伊洛又突然回到公館，\n好像什麼事都沒發生過！\n同一時間，齊爾卻以做研究為藉口\n消失了。
+say	[??????]\nRekenber is sponsoring\nboth Kiehl and Kiel, but\nthere's some kind of conflict\ngoing on between father and\nson, I just know it! Now tell\nme, what's going on?	[？？？？？？]\n雷根貝勒同時贊助齊爾和啟，\n但這對父子之間一定有某種衝突，\n我就是知道！\n好了，告訴我，到底是怎麼回事？
+say	[??????]\nI'm not sure how well you\nknow this country, but the\nfact that Rekenber is invoved\nmust tell you that these aren't\ngood people. Tell me what\nyou know about them!	[？？？？？？]\n我不確定你對這個國家了解多少，\n不過既然雷根貝勒牽扯其中，\n你也該知道這些人不是什麼好東西。\n把你知道的事告訴我！
+say	^3355FFYou tell the woman^000000\n^3355FFeverything you know^000000\n^3355FFabout Kiel Hyre. Your^000000\n^3355FFvoice quivers with sadness^000000\n^3355FFwhenever you mention Elly.^000000	^3355FF你把關於啟 海伊洛的一切^000000\n^3355FF都告訴了那個女人。^000000\n^3355FF每次提到愛麗，^000000\n^3355FF你的聲音都因悲傷^000000\n^3355FF而微微顫抖。^000000
+say	[??????]\nI see, I see...\nThat poor girl... So...\nYour involvement in this\nis a coincidence? In that\ncase, I want your help\nin our investigation.	[？？？？？？]\n原來如此，原來如此……\n那個可憐的女孩……所以……\n你會捲進這件事只是巧合？\n這樣的話，我要你協助我們調查。
+say	[??????]\nIf you don't cooperate,\nthen I can't guarantee\nyour safety, adventurer	[？？？？？？]\n如果你不配合，\n我就沒辦法保證你的安全了，冒險家
+say	[{*}]\nHuh? What...?\nWhat does that mean?\nAre you threatening me?	[{*}]\n咦？什麼……？\n那是什麼意思？\n你在威脅我嗎？
+menu	Just do what she says.	乖乖照她說的做。
+say	[??????]\nGreat.\nI'm Agent Mitchell Layla.\nFrom here on, you're working\nfor the Schwarzwald Republic!	[？？？？？？]\n很好。\n我是特務米切爾 蕾拉。\n從現在起，你就為秀發茲發德共和國效力了！
+say	[Mitchell]\nI've got some new\ninformation for you.\nThere's an old lady in\nJuno that knew a woman\nnamed Allysia 30 years ago.	[米切爾]\n我有新的情報要給你。\n朱諾有位老太太，\n30年前認識一個叫愛麗希雅的女人。
+say	[Mitchell]\nThe clincher is that this\nAllysia from 30 years ago\ncommited suicide, and is\nidentical to Kiel Hyre's\nsecretary, who is also\nnamed Allysia.	[米切爾]\n關鍵在於，30年前的這位愛麗希雅\n是自殺身亡的，\n而且跟啟 海伊洛那位\n也叫愛麗希雅的秘書長得一模一樣。
+say	[Mitchell]\nThis is too much of a\ncoincidence. I want you to\ngo to Juno and investigate.\nWhen you're done, talk to\nKiel Hyre's steward, and\nhe'll send you over to me.	[米切爾]\n這也太巧了。\n我要你去朱諾調查。\n調查完之後，去找啟 海伊洛的管家，\n他會把你送來我這裡。
+say	[Mitchell]\nYeah, I know.\nThat guy actually\nworks for me. Anyway,\nwhen you're ready to go\nto Juno, let me know, and you\ncan board the federal airship.	[米切爾]\n對，我知道。\n那傢伙其實是替我做事的。\n總之，你準備好去朱諾的話就告訴我，\n你可以搭聯邦飛空艇過去。
+say	[Mitchell]\nAre you ready?\nI'll let you board\nthe federal Airship so\nyou can get to Juno, and\nfinish your mission quickly.	[米切爾]\n準備好了嗎？\n我會讓你搭上聯邦飛空艇前往朱諾，\n好讓你盡快完成任務。
+say	[Mitchell]\nGood luck. Once you\ncomplete your mission,\nmake sure that you report\nto Kiel Hyre's steward so\nthat he can send you to me.	[米切爾]\n祝你好運。\n完成任務後，一定要向啟 海伊洛的管家報告，\n他會把你送來我這裡。
+say	[Mitchell]\nTake your time...\nBut keep in mind that\nI'm not a patient woman!	[米切爾]\n慢慢來……\n不過別忘了，\n我可不是什麼有耐心的女人！
+say	[Mitchell]\nAh, you're back.\nWhat do you have\nto report from your\ninvestigation?	[米切爾]\n啊，你回來了。\n調查有什麼要報告的？
+say	[Mitchell]\n.....................\nAh, I see. Good work.\nWhy don't you go speak to Kiel\nHyre and confront him with\nwhat you've learned about\nhis past? Yeah, grill him.	[米切爾]\n…………………\n啊，我懂了。做得好。\n何不去找啟 海伊洛，\n拿你查到的他的過去當面質問他？\n對，好好逼問他。
+say	[Mitchell]\nWear this hidden mic,\nso we can send help if\nyou're endangered. I want\nyou to find out who Kiel\nreally is, and what's his\nrelationship to Rekenber.	[米切爾]\n戴上這個隱藏式麥克風，\n你遇到危險時我們才能派人支援。\n我要你查出啟到底是什麼人，\n還有他跟雷根貝勒是什麼關係。
+say	[Mitchell]\nShouldn't you be\nleaving about now?	[米切爾]\n你現在不是該出發了嗎？
+say	[Grandma]\nWhere did you go,\nmy darling? Where\nare you, my little dear?	[奶奶]\n你跑到哪裡去了，我的寶貝？\n你在哪裡呀，我的小乖乖？
+say	[Grandma]\nLullabye...\nSay goodnight...\nHush little baby...\nGo to sleeeeep~	[奶奶]\n搖籃曲……\n說晚安……\n乖寶寶不要哭……\n快快睡～～～
+menu	Um, I don't see a baby...	呃，我沒看到寶寶啊……
+say	[Grandma]\nOh? My baby won't stop\ncrying and can't seem\nto sleep. She needs to\nrest, so I can go to work.\nThe house is so messy,\nand the boss is unhappy...	[奶奶]\n喔？我的寶寶一直哭，\n好像怎麼樣都睡不著。\n她得好好休息，我才能去上工。\n家裡亂七八糟的，\n老闆也不高興……
+say	[Grandma]\nWhat, she's right--\nWell. Darling, what\nare you doing? Don't\nmisbehave in front of\nour friend! Shhh, be\ngood, my little girl.	[奶奶]\n什麼，她就在——\n哎呀。寶貝，你在做什麼？\n不要在客人面前調皮！\n噓，乖乖的，我的小女孩。
+say	[Grandma]\nWhat are you...?\nOh, look at that.\nYou made my little\ndarling cry! Shhh,\nhush, little ^0000FFAllysia^000000.\nGo to sleeeeeeep~	[奶奶]\n你在……？\n喔，你看看。\n你把我的小寶貝弄哭了！\n噓，乖，小^0000FF愛麗希雅^000000。\n快快睡～～～
+say	[Grandma]\nAllysia...?!\nAllysia, where did\nyou go? You were\nsupposed to come\nhome a while ago!	[奶奶]\n愛麗希雅……？！\n愛麗希雅，你跑到哪裡去了？\n你早就該回家了啊！
+menu	Allysia? Isn't she...	愛麗希雅？她不是……
+say	^3355FFYou show Allysia's\nportrait to the old woman.^000000	^3355FF你把愛麗希雅的肖像畫\n拿給老太太看。^000000
+say	[Grandma]\nOh, do you know\nAllysia? She's been\nmissing! She left home\nyesterday and hasn't\ncome back! C-can you\ntell me where she is?!	[奶奶]\n喔，你認識愛麗希雅嗎？\n她不見了！\n她昨天出門後就一直沒回來！\n你、你能告訴我她在哪裡嗎？！
+say	[Grandma]\nDon't worry, Allysia...\nMommy will always be\nhere for you. There's no\nneed to be sad...	[奶奶]\n別擔心，愛麗希雅……\n媽媽會一直陪著你。\n不要難過……
+say	[Old Lady]\nOooh, my legs and back\nare so sore. These old\nbones ache all over...	[阿姨]\n哎唷，我的腿和腰好痠喔。\n這把老骨頭全身都在痛……
+say	[Old Lady]\nGoodness, I hate this\nweather! Reminds me\nof how old I've gotten!\nIt chills my bones, it does!	[阿姨]\n天啊，我最討厭這種天氣了！\n讓我想起自己有多老！\n冷到骨子裡去了，真的！
+menu	Do you know that grandma?	你認識那位老奶奶嗎？
+say	[Old Lady]\nDamn it! If only I didn't\nhave all those adventures\nin my youth! Then maybe\nI wouldn't suffer so in\nmy advanced age!	[阿姨]\n可惡！要是我年輕時\n沒去冒那麼多險就好了！\n說不定老了就不會這麼受罪！
+say	[Old Lady]\nOh... Yes. She was\nthe mother of my best\nfriend, ^3355FFAllysia^000000. Ever since\nshe commited suicide, things\nhaven't been the same. Her\nmother lost her sanity...	[阿姨]\n喔……是啊。\n她是我最好的朋友^3355FF愛麗希雅^000000的母親。\n自從愛麗希雅自殺後，\n一切都變了。她母親就瘋了……
+menu	Was ^3355FFAllysia^000000...?	^3355FF愛麗希雅^000000是……？
+say	[Old Lady]\nOh, Allysia was such\na beautiful girl. So many\nmen wanted her, especially\nthat dashing James Rosimier.\nI remember hearing that they\nwere going to get married...	[阿姨]\n喔，愛麗希雅是個非常漂亮的女孩。\n好多男人都想追她，\n尤其是那個風度翩翩的詹姆斯 羅希米愛樂。\n我記得聽說他們要結婚了……
+say	[Old Lady]\nI was so happy for her!\nBut then, all of a sudden,\nshe killed herself. Well,\nthat's what they all say.\nEven today, I'm still not\nsure what happened.	[阿姨]\n我真替她高興！\n可是後來，她突然就自殺了。\n嗯，大家都是這麼說的。\n到現在，我還是不確定\n到底發生了什麼事。
+menu	Wait, who's James Rosimier?	等等，詹姆斯 羅希米愛樂是誰？
+say	[Old Lady]\nOh, James belonged to\none of the oldest and richest\nfamilies in Juno. Everything\nwas going great for them, but\nsome time after Allysia died,\nthe family went bankrupt.	[阿姨]\n喔，詹姆斯出身於朱諾\n歷史最悠久、最富有的家族之一。\n他們家原本一切順利，\n可是在愛麗希雅死後沒多久，\n整個家族就破產了。
+say	[Old Lady]\nThe city manages their\nold residence now. For\nsome reason, they decided\nto entrust me with the master\nkey to the Rosimier Mansion.	[阿姨]\n他們的舊宅現在由市政府管理。\n不知道為什麼，\n他們決定把羅希米愛樂公館的萬能鑰匙\n交給我保管。
+menu	May I borrow the Master Key?	可以借我萬能鑰匙嗎？
+say	[Old Lady]\nWell, I'm really not\nsupposed to give it to just\nanyone, but I can tell that\nyou're working with Allysia's\nbest interests at heart.	[阿姨]\n嗯，我是不該隨便把鑰匙交給別人，\n不過我看得出來，\n你是真心為了愛麗希雅好。
+say	[Old Lady]\nHowever, you've got to\nmake sure that you return\nit to me before the people\nfrom City Hall ask me for it.\nAlright then, I hope you find\nwhat you're looking for.	[阿姨]\n不過，你一定要在市政府的人\n跟我要鑰匙之前還給我。\n好了，希望你能找到你要找的東西。
+say	[Old Lady]\nPlease hurry and find\nwhatever you're searching\nfor in the Rosimier Mansion.\nI might get in trouble if\nthe people from City Hall\ncome and ask me for the key...	[阿姨]\n請快點在羅希米愛樂公館\n找到你要找的東西。\n要是市政府的人來跟我要鑰匙，\n我可能會惹上麻煩……
+say	[Old Lady]\nOh, you're finished\nsearching the mansion?\nDepressing, isn't it?\nThe creditors basically\nransacked everything\na very long time ago.	[阿姨]\n喔，你搜完公館了？\n很淒涼吧？\n那些債主很久以前\n就把東西都搜刮光了。
+menu	Why did ^3355FFAllysia^000000...?	^3355FF愛麗希雅^000000為什麼……？
+say	[Old Lady]\nWell, I know that James\nand Allysia were in love,\nand he promised to marry\nher. Now, supposedly his\nfamily already betrothed\nhim to another woman.	[阿姨]\n嗯，我知道詹姆斯和愛麗希雅相愛，\n他也答應要娶她。\n可是聽說他的家人\n早就幫他跟別的女人訂了婚。
+say	[Old Lady]\nTime went by, and he\nwas forced to marry his\nfiancee. Allysia was pretty\ndevastated. I think maybe\nthat's what she... you know...	[阿姨]\n日子一天天過去，\n他被迫娶了那位未婚妻。\n愛麗希雅非常傷心。\n我想她大概就是因為這樣才……你懂的……
+say	[Old Lady]\nListen, if you want to learn\nmore about what happened,\nthen I think you should talk\nto the ^3355FFfisherman that lives^000000\n^3355FFsouth of the Kiel Hyre Academy.^000000	[阿姨]\n聽著，如果你想多知道當時的事，\n我想你應該去找^3355FF住在^000000\n^3355FF啟 海伊洛學院南邊的漁夫^000000。
+say	[Old Lady]\nHe's the one that found\nAllysia's body in the river,\nso he might have a better\nidea of what had happened.	[阿姨]\n就是他在河裡發現愛麗希雅的遺體，\n所以他可能比較清楚當時發生了什麼事。
+say	[Old Lady]\nYep, Rain's coming.\nCan feel it in my bones.	[阿姨]\n是啊，要下雨了。\n我的骨頭感覺得出來。
+say	That mansion seems to have\nbeen destroyed by the time.\nHowever, the door looks like\nit'd be still operational if\nyou had the right key.	那座公館似乎早已被歲月摧殘。\n不過，如果有對的鑰匙，\n那扇門看起來應該還能打開。
+say	^3355FFThere's nothing here\nof importance to you.^000000	^3355FF這裡沒有對你重要的東西。^000000
+say	^3355FFYou examine the table,\nand find a framed portrait\ninside the open drawer.^000000	^3355FF你查看桌子，\n在打開的抽屜裡發現一幅裱框的肖像畫。^000000
+say	^3355FFThe open drawer of\nthis desk is now empty.^000000	^3355FF這張桌子打開的抽屜\n現在是空的。^000000
+say	^3355FFThis was the desk in\nwhich you obtained the\nRosimier family portrait.\nIts drawers are empty now.^000000	^3355FF這就是你拿到羅希米愛樂家族肖像畫的桌子。\n抽屜現在都空了。^000000
+say	^3355FFThere are locked\nboxes on these bookshelves.\nPerhaps if you used this\nmansions's Master Key, you\nmight be able to open them.^000000	^3355FF這些書架上有幾個上鎖的盒子。\n或許用這座公館的萬能鑰匙\n就能打開。^000000
+menu	Use Key	使用鑰匙
+menu	Pass	略過
+say	^3355FFWhich box do you\nwant to try to open?^000000	^3355FF要打開哪個盒子呢？^000000
+menu	First Box	第一個盒子
+menu	Second Box	第二個盒子
+say	^3355FFYou use the Master Key to\nunlock the box, and obtain\na portait of a woman that\nlooks just like Kiel Hyre's\nassistant, Allysia.^000000	^3355FF你用萬能鑰匙打開盒子，\n拿到一幅女人的肖像畫，\n她長得跟啟 海伊洛的助理愛麗希雅一模一樣。^000000
+say	^3355FFThe message, ''To my love,\nAllysia. From James.'' is\nwritten on the back.^000000	^3355FF背面寫著：\n「致我的愛，愛麗希雅。詹姆斯。」^000000
+say	^3355FFThis box is empty.^000000	^3355FF這個盒子是空的。^000000
+say	^3355FFYou've found a woman's\nportrait in one of the\nboxes on this shelf.^000000	^3355FF你在這個書架上的其中一個盒子裡\n找到了一幅女人的肖像畫。^000000
+say	^3355FFYou've found a woman's\nportrait in one of the\nboxes on this shelf.\nThis box is now empty.^000000	^3355FF你在這個書架上的其中一個盒子裡\n找到了一幅女人的肖像畫。\n這個盒子現在是空的。^000000
+say	^3355FFIt's just a desk.^000000	^3355FF只是一張桌子。^000000
+say	^3355FFThe desk has\nthree drawers.^000000	^3355FF這張桌子有三個抽屜。^000000
+menu	First Drawer	第一個抽屜
+menu	Second Drawer	第二個抽屜
+menu	Third Drawer	第三個抽屜
+say	^3355FFThe first drawer is locked.^000000	^3355FF第一個抽屜鎖住了。^000000
+say	^3355FFThere is a letter inside\nthis second drawer. It\nwas sent by a person\nwith the initials, K.H.,\nand addressed to Allysia.^000000	^3355FF第二個抽屜裡有一封信。\n寄件人的名字縮寫是 K.H.，\n收件人是愛麗希雅。^000000
+say	^3355FFThis drawer is now empty.^000000	^3355FF這個抽屜現在是空的。^000000
+say	^3355FFThere is a small note\ninside this third drawer.\nIt's written by James, and\nmentions that he wants to\nmarry Allysia, and that she\nreceived an engagement ring.^000000	^3355FF第三個抽屜裡有一張小紙條。\n是詹姆斯寫的，\n上面提到他想娶愛麗希雅，\n而她收到了一枚訂婚戒指。^000000
+say	^3355FFThis is the desk where\nyou found a letter written\nby K.H., and a note scribbled\nby James Rosimier. Both of\nthese are addressed to\nthe same woman, Allysia.^000000	^3355FF這就是你找到 K.H. 寫的信，\n和詹姆斯 羅希米愛樂潦草寫下的紙條的桌子。\n兩封都是寫給同一個女人，愛麗希雅。^000000
+say	^3355FFYou encounter a dusty\nbookshelf filled with\nnumerous books.^000000	^3355FF你發現一個佈滿灰塵、\n擺滿許多書的書架。^000000
+say	^3355FFYou encounter a dusty\nbookshelf filled with\nnumerous books. You\nfind a folded note between\nthe books as you examine them.^000000	^3355FF你發現一個佈滿灰塵、\n擺滿許多書的書架。\n你翻看時，在書本之間\n發現一張摺起來的紙條。^000000
+say	^3355FFYou found a well made\nbed that has collected\na thick layer of dust\nafter years of disuse.^000000	^3355FF你發現一張做工精良的床，\n多年沒人使用，積了厚厚一層灰。^000000
+menu	Check Bedsheets	檢查床單
+menu	Check Under Bed	檢查床底下
+say	^3355FFYou brush the bed's\nsurface with your hand,\ncausing a cloud of nasty\ndust to irritate your nose\nand throat. Eww, yucky!^000000	^3355FF你用手拍了拍床面，\n揚起一大片噁心的灰塵，\n嗆得你鼻子和喉嚨好難受。\n噁，好髒！^000000
+say	^3355FFYou search underneath\nthe bed, and find an empty\nengagement ring box.^000000	^3355FF你在床底下搜索，\n找到一個空的訂婚戒指盒。^000000
+say	^3355FFThis is a dirty bed.^000000	^3355FF這是一張髒床。^000000
+say	[Fisherman]\nThese days, it's much\nharder to catch and fish.\nEver since they built\nthis factory, the fish\nhave started to change,\nand they look different too...	[釣魚客]\n最近魚越來越難釣了。\n自從他們蓋了這座工廠，\n魚就開始變了，\n連長相都不一樣了……
+say	[Fisherman]\nEh? You want something?\nHeh, youngsters! I know\nhow much you love handouts,\nbut you're not getting any.\nNow, if you bring me some\nRaw Fish, I'd be more friendly~	[釣魚客]\n嗯？你想要什麼？\n嘿，年輕人！我知道你們最愛白拿東西，\n不過我可不會給你。\n不過嘛，你要是帶點生魚片來，\n我就會親切一點～
+say	[Fisherman]\nOh, is all this fish\nfor me? Heh, how very\ngenerous of you. If you're\ngoing to be so kind, then\nI suppose I have to repay\nthe favor. Ask me anything~	[釣魚客]\n喔，這些魚都是要給我的嗎？\n嘿，你還真大方。\n你都這麼客氣了，\n我也得還你這份人情。\n想問什麼儘管問吧～
+menu	30 years ago, a woman killed herself...	30年前，有個女人自殺了……
+say	[Fisherman]\nOh? Ohh. Oh yeah.\nI remember that. Yeah.\nit was August 20th, my\nwife's birthday. That day,\ninstead of catching fish,\nI caught a dead woman.	[釣魚客]\n喔？喔～喔對。\n我記得那件事。對。\n那天是8月20日，我老婆的生日。\n那天我沒釣到魚，\n倒是撈到一具女屍。
+say	[Fisherman]\nOf course, I reported it\nto the Juno Police!  They told\nme she killed herself since\nshe was betrayed by her lover,\nwho also happened to be her\nemployer. Really tragic stuff.	[釣魚客]\n我當然有報告朱諾警察！\n他們說她是被情人背叛才自殺的，\n那個情人剛好也是她的雇主。\n真是悲劇啊。
+say	[Fisherman]\nAnyway, when they were\nmoving her body out of the\nriver, her hand dropped\nsome ring. I picked it up,\nhoping to sell it later for\nsome zeny. I know, I know...	[釣魚客]\n總之，他們把她的遺體從河裡搬出來時，\n她手上掉下了一枚戒指。\n我把它撿起來，\n想說之後可以賣點 Zeny。\n我知道，我知道啦……
+say	[Fisherman]\nI was pretty lucky the\npolice didn't see me take\nit. Later that day, some guy\ncame up to me and offered\nme a lot of money for it.\nI guess it was my lucky day!	[釣魚客]\n我運氣很好，警察沒看到我拿走它。\n那天晚一點，有個傢伙來找我，\n出了一大筆錢要買那枚戒指。\n我想那天真是我的幸運日！
+say	[Fisherman]\nI found out later that he was\nsome mechanical repairman--\nsomething. He sold everything\nto buy that ring, so I guess\nhe wanted it desperately.\nThen he just dissapeared.	[釣魚客]\n我後來才知道，\n他是什麼機械修理工之類的。\n他把所有家當都賣了來買那枚戒指，\n所以我猜他非常想要它。\n然後他就消失了。
+menu	Do you remember his name?	你記得他的名字嗎？
+say	[Fisherman]\nHis name...?\nIt was something like...\nHeil? Hyre? Anyway, it\nwas a long time ago. Oh,\nhis old house is still around.	[釣魚客]\n他的名字……？\n好像是……\n海爾？海伊洛？總之，\n那是很久以前的事了。\n喔，他的舊房子還在。
+say	[Fisherman]\nIf you're going to be\nthat curious, you might\nas well check it out.\nLet's see, he lived in\na hut near the northeast\nforest guard camp.	[釣魚客]\n你要是那麼好奇，\n不如自己去看看。\n我想想，他住在\n東北邊森林守衛營地附近的小屋。
+say	[Fisherman]\nDon't you remember\nwhat I told you? That\nguy lived in a hut near\nthe northeast forest\nguard camp! Why don't\nyou check that place out?	[釣魚客]\n你不記得我跟你說的話了嗎？\n那傢伙住在東北邊\n森林守衛營地附近的小屋！\n何不去那裡看看？
+say	^3355FFIt's a useless\nwooden board\nin the bushes.^000000	^3355FF只是草叢裡一塊沒用的木板。^000000
+say	^3355FFYou found a long\nwooden board carved\nwith the initials, ''K.H.''^000000	^3355FF你發現一塊長木板，\n上面刻著縮寫「K.H.」。^000000
+say	^3355FFYou find a portrait of\na young man, that looks\nlike a younger version\nof Kiel Hyre, in a broken\npicture frame underneath\nthe old wooden board.^000000	^3355FF你在舊木板底下\n一個破掉的相框裡，\n發現一幅年輕男子的肖像畫，\n看起來就像年輕時的啟 海伊洛。^000000
+say	^3355FFYou have enough\ninformation by now,\nso you should report\nback to Mitchell.^000000	^3355FF你已經掌握足夠的情報了，\n該回去向米切爾報告。^000000
+say	^333333*BBBZZZ*^000000	^333333*嗶嗶滋滋*^000000
+say	[????]\n^333333*Bzzzz...*\nI've never seen you\nbefore. Did Father send\nyou to kill me? We'll just\nsee about that! Go ahead,\ntry to find me, adventurer.^000000.	[？？？？]\n^333333*滋滋……*\n我沒見過你。\n是父親派你來殺我的嗎？\n那就走著瞧吧！\n來啊，試著找到我吧，冒險家。^000000。
+say	^3355FFYou found\na flower vase.^000000	^3355FF你發現了一個花瓶。^000000
+menu	Pick Up Vase	拿起花瓶
+menu	Break Vase	打破花瓶
+menu	Turn Vase Upside-down	把花瓶倒過來
+say	^3355FFThe vase is empty.^000000	^3355FF花瓶是空的。^000000
+say	^3355FFYou can't destroy\nthis vase, even by\nstriking it with all your\nmight. It must have been\nspecially manufactured by\nthe Rekenber Corporation.^000000	^3355FF就算使盡全力敲，\n也打不破這個花瓶。\n一定是雷根貝勒公司特製的。^000000
+say	^3355FFThe following words\nare written at the\nbottom of the vase.^000000	^3355FF花瓶底部寫著以下的字。^000000
+say	[Vase Message]\n''The rabbit often\nobserves the door\nThe night eats the\npickled orange.''	[花瓶上的訊息]\n「The rabbit often\nobserves the door\nThe night eats the\npickled orange.」\n（兔子常常注視著門，\n夜晚吃掉了醃橘子。）
+say	[Vase Message]\n''The rabbit often\nobserves the door.\nThe night eats the\npickled orange.''	[花瓶上的訊息]\n「The rabbit often\nobserves the door.\nThe night eats the\npickled orange.」\n（兔子常常注視著門。\n夜晚吃掉了醃橘子。）
+say	^3355FFYou found a box with\na button for each letter\nof the alphabet on top of it.^000000	^3355FF你發現一個盒子，\n上面有每個英文字母的按鈕。\n（請用英文輸入）^000000
+say	^3355FFAs soon as you enter the\npassword, the nearby door\nemits a pleasant chiming\nsound, and the box pops\nopen to reveal a small key.^000000	^3355FF你一輸入密碼，\n旁邊的門就發出悅耳的鈴聲，\n盒子彈開，露出一把小鑰匙。^000000
+say	^3355FFThis is where you\nfound the Toy key^000000	^3355FF這是你找到玩具鑰匙（Toy Key）的地方^000000
+say	^3355FFThe box is wide\nopen, and there\nis nothing in it.^000000	^3355FF盒子大大敞開著，\n裡面什麼都沒有。^000000
+say	^3355FFThe door is locked,\nbut there is a narrow\nslot next to the doorknob.^000000	^3355FF門鎖著，\n但門把旁邊有一個細長的插槽。\n（請用英文輸入物品名稱）^000000
+say	^3355FFYou insert the\nBlack Keycard into the\nslot, and successfully\nunlock and open the door.^000000	^3355FF你把黑色鑰匙卡（Black Keycard）插進插槽，\n成功打開了門。^000000
+say	^3355FFThe door is locked,\nbut there is a small\nkeyhole next to the knob.^000000	^3355FF門鎖著，\n但門把旁邊有一個小鑰匙孔。\n（請用英文輸入物品名稱）^000000
+say	^3355FFYou insert the key into\nthe keyhole, and the door\nunlocks with a click as\nyou turn the key.^000000	^3355FF你把鑰匙插進鑰匙孔，\n一轉，門就喀嚓一聲開了。^000000
+say	^3355FFAs soon as you\ntouch the test tube,\na bunch of robots\nsuddenly appeared.^000000.	^3355FF你一碰到試管，\n就突然出現了一群機器人。^000000。
+say	^3355FFThis large door..\nis closed shut.\nIf you listen carefully,\nyou can hear the door\nhinges slightly squeak.^000000	^3355FF這扇大門……緊緊關著。\n仔細聽的話，\n可以聽到門的鉸鏈微微發出吱嘎聲。^000000
+menu	Push Door	推門
+menu	Kick Door	踢門
+menu	Shake Door	搖門
+menu	Pull Door	拉門
+menu	Lift Door	抬門
+say	^3355FFA group of monsters\nsuddenly appeared as\nsoon as you applied\npressure to the door.\nThis must be some\nkind of security device.^000000	^3355FF你一對門施力，\n就突然出現一群魔物。\n這一定是某種保全裝置。^000000
+say	^3355FFYou apply some\npressure to the door,\nand find that you can\nbudge it slightly, but\nyou can't fully open it.^000000	^3355FF你對門施力，\n發現門能稍微動一下，\n但沒辦法完全打開。^000000
+say	^3355FFIf you wedged something\ninto the gap between the\ndoor and its frame, and\nfully leveraged it, then you\nshould be able to open it.^000000	^3355FF如果把東西塞進門和門框之間的縫隙，\n再用力撬開，\n應該就能打開門。^000000
+menu	Rusty Iron Piece	鏽鐵碎片
+menu	Solid Iron Piece	堅硬鐵碎片
+menu	Iron Piece	鐵碎片
+menu	Screw	螺絲
+say	^3355FFYou insert one end of\na Solid Iron Piece into the\ndoor's gap in a strenuous\neffort to pry the door open\nThe gap widens a little bit,\nbut you break one of your\nSolid Iron Pieces.^000000	^3355FF你把堅硬鐵碎片的一端塞進門縫，\n使勁想撬開門。\n門縫稍微變寬了一些，\n但你的一個堅硬鐵碎片斷掉了。^000000
+say	^3355FFWith a mighty heave,\nyou pry a Solid Iron\nPiece into the door jamb,\nand fling the door wide open\nUnable the withstand the\nawesome force, this Solid\nIron Piece shatters into dust.^000000	^3355FF你使出全力一撬，\n把堅硬鐵碎片卡進門框，\n將門猛地撬開！\n承受不住這股驚人的力量，\n這塊堅硬鐵碎片也碎成了粉末。^000000
+say	^3355FFIf only you had a Solid\nIron Piece you could use to\npry open this door.^000000	^3355FF要是有堅硬鐵碎片\n可以用來撬開這扇門就好了。^000000
+say	^3355FFLet's look for something\nheavy we can use to pry\nopen this door.^000000	^3355FF找找有沒有什麼夠硬的東西\n可以用來撬開這扇門吧。^000000
+say	^3355FFThis {*} is far\nto weak for what you're using it for\nand breaks.^000000	^3355FF這個{*}太脆弱了，\n根本撐不住這種用法，\n一下就斷了。^000000
+say	^3355FFThe large door\nis wide open, and.\nyou may now enter.^000000	^3355FF大門大大敞開，\n現在可以進去了。^000000
+say	^3355FFWho knows what is on the\nother side of this door. Let's\nthink about it before barging in..^000000	^3355FF誰知道這扇門後面有什麼。\n闖進去之前先想一想吧……^000000
+say	[Kiehl]\n......\n.........\n............	[齊爾]\n……\n………\n…………
+say	[Kiehl]\nI'm surprised you made\nit this far, adventurer~\nI bid you welcome to my\nhumble room. I assume that\nyou've come for the Condensed\nMemory Scroll... my mind.	[齊爾]\n真意外你能走到這裡，冒險家～\n歡迎來到我簡陋的房間。\n我想你是為了濃縮記憶卷軸而來的吧……\n也就是我的心智。
+say	[Kiehl]\nYou can understand\nwhy I can't let you have it,\nso if you really want the\nCondensed Memory Scroll,\nthen show me what you've got!	[齊爾]\n你應該明白我為什麼不能交給你，\n所以如果你真的想要濃縮記憶卷軸，\n就拿出你的本事來吧！
+say	[Kiehl]\nHmpf! You're pretty good.\nFather must have spent\na lot of money to hire\nyou. So has he sent\nyou to kill me?	[齊爾]\n哼！你挺厲害的嘛。\n父親一定花了很多錢雇你。\n所以他是派你來殺我的嗎？
+say	[{*}]\nKiel Hyre sent me to ask\nyou to stop turning all of\nthe Third Generation robots\ninto killing machines! How\ncan do something like that\nto other robots like you?	[{*}]\n啟 海伊洛派我來請你\n不要再把第三代機器人\n改造成殺人機器了！\n你怎麼能對跟你一樣的機器人\n做出這種事？
+say	[Kiehl]\nWhy not? It's said that man\nwas made in the image of God.\nWell, robots were made in the\nimage of man. You humans kill\neach other as much as you\nlike, as far as I can tell.	[齊爾]\n為什麼不行？\n據說人是照著神的形象造的。\n那麼，機器人就是照著人的形象造的。\n就我所知，你們人類\n還不是想殺多少就殺多少。
+say	[Kiehl]\nIt might not be ethical\nfor me to provide weapons\nto humans that need them...\nBut that's what they are.\nWeapons. It's more humane\nfor robots to fight than humans.	[齊爾]\n把武器提供給需要的人類，\n或許不太道德……\n但它們本來就是武器。\n讓機器人去打仗，\n總比讓人類去打仗人道多了。
+say	[Kiehl]\nRobots don't naturally\nfeel pain or emotions...\nNot unless they're specially\nprogrammed. Sorry, but I don't\nplans to stop what I'm doing.	[齊爾]\n機器人天生不會感到痛苦或情緒……\n除非經過特別的程式設計。\n抱歉，我沒打算停手。
+say	[Kiehl]\nI am sorry, but I don't have a plan to stop what I am doing.\nAside from that, my father showed me a great example of\nhow far a human could go for his own selfinishness by destroying a family.\nAnd therefore I don't think that he could create better robots than mine.	[齊爾]\n抱歉，我沒打算停手。\n況且，我父親親身示範了\n人類為了一己之私能做到什麼地步，\n甚至不惜毀掉一個家庭。\n所以我不認為他能造出比我更好的機器人。
+say	[{*}]\nHumankind may not be\nperfect, but think about\nwho you're working with!\nRekenber is the epitome of\nhuman evil! How can you\nsupport them like this?	[{*}]\n人類或許並不完美，\n但想想你在跟誰合作！\n雷根貝勒就是人性之惡的縮影！\n你怎麼能這樣支持他們？
+say	[Kiehl]\nI've had a long relationship\nwith Rekenber. I'm fully aware\nof their capabilities. Do you\nremember the first room you\npassed on your way here, the\none with all the toys?	[齊爾]\n我跟雷根貝勒往來很久了。\n我很清楚他們的能耐。\n你還記得來這裡的路上\n經過的第一個房間嗎？\n擺滿玩具的那間？
+say	[Kiehl]\nI bet you didn't know that there\nwere 5 Second Generation\nrobots. Me, and my four other\nbrothers and sisters. Father\nbuilt that room so that all\nfive of us could live together.	[齊爾]\n你一定不知道第二代機器人有5台吧。\n我，還有我的四個兄弟姊妹。\n父親蓋了那個房間，\n讓我們五個可以住在一起。
+say	[Kiehl]\nI was the only one to\nsurvive. I returned to\nFather and even got a\nname. But yes, I know\nhow bad Rekenber really is...	[齊爾]\n只有我活了下來。\n我回到父親身邊，\n甚至還有了名字。\n不過沒錯，我很清楚雷根貝勒有多壞……
+say	[Kiehl]\nI don't... I don't want\nto talk about this any more.\nYou've made me... Just leave.\nI think I will let you live.	[齊爾]\n我不……我不想再談這件事了。\n你讓我……走吧。\n我想我就放你一條生路。
+say	[Mitchell]\nFreeze!\nKiehl Hyre, you're\nunder arrest for creating\nand trading illegal weapons!	[米切爾]\n不許動！\n齊爾 海伊洛，\n你因製造及交易非法武器被捕了！
+say	[Kiehl]\nAh, Schwarzwald Republic\nagents. Heh. I haven't had\nthis many guests before.\nWell, I guess this means\nwe'll have to fight after\nall, you and I. *Sigh* Pity.	[齊爾]\n啊，秀發茲發德共和國的特務。\n呵。我從沒來過這麼多客人。\n嗯，看來我們終究還是得打一場了，\n你和我。*唉*真可惜。
+say	[Kiehl]\nFirst, in all fairness,\nlet me take care of these\nnuisances. They're just\nmindlessly doing their\njobs--sort of like robots-- but\ndon't worry, they won't be hurt.	[齊爾]\n首先，為了公平起見，\n讓我先處理掉這些礙事的傢伙。\n他們只是無腦地執行任務——\n有點像機器人——\n不過別擔心，他們不會受傷的。
+say	[Mitchell]\nNooooo!	[米切爾]\n不～～～！
+say	[Kiehl]\nAnd now, you and I can\nhave a proper duel, human.\nI'm interested in seeing just\nhow strong you really are~	[齊爾]\n現在，你和我可以\n好好來場決鬥了，人類。\n我很想看看你到底有多強～
+say	[Kiehl]\nD-damn...!\nWell played, adventurer.\nWell played. I should have\nknown that Father would send\nthe very best after me. Still,\nyou've failed to truly defeat me.	[齊爾]\n可、可惡……！\n厲害，冒險家。真有你的。\n我早該知道父親會派最強的人來對付我。\n不過，你還是沒能真正打倒我。
+say	[Kiehl]\nI still have a few\ntrump cards left\nI think... I'll take you\nto hell with me... Well,\nif robots can go there~	[齊爾]\n我想我還有幾張王牌……\n我要拉你一起下地獄……\n嗯，如果機器人也能下地獄的話～
+say	[Mitchell]\nNo...! We're locked\nin the room! We're...\nWe're trapped in here!	[米切爾]\n不……！我們被鎖在房間裡了！\n我們……我們被困住了！
+say	[Kiehl]\nYay~ Let's burn\neverything down~	[齊爾]\n耶～\n把一切都燒光吧～
+say	[Mitchell]\nQuick, {*},\nuse Kiel Hyre's power\ndevice, the one that's\nsupposed to mess with\nKiehl's power supply!\nHurry, use it right now!	[米切爾]\n快，{*}，\n用啟 海伊洛的那個動力裝置，\n就是能干擾齊爾動力供應的那個！\n快，現在就用！
+say	[Kiehl]\nWh-what? I c-can't\nmove! This day is just\nfull of surprises. Oh, well.\nI guess it's time for me to\nuse my other trump card.	[齊爾]\n什、什麼？我、我動不了！\n今天還真是驚喜連連。\n算了，看來該用我的另一張王牌了。
+say	[Mitchell]\nWhat...?\nHow many trump\ncards do you have?	[米切爾]\n什麼……？\n你到底有幾張王牌啊？
+say	[????]\nI'm so disappointed...\nI can't believe none\nof you thought of this.	[？？？？]\n真令人失望……\n真不敢相信你們沒有一個人想到這點。
+say	[Mitchell]\nWho are you...?\nShow yourself!	[米切爾]\n你是誰……？\n給我出來！
+say	[????]\nPlease.\nDon't insult me.\nYou know this voice.\nIt's been talking to\nyou this entire time~	[？？？？]\n拜託。\n別侮辱我了。\n你們認得這個聲音。\n它從頭到尾都在跟你們說話啊～
+say	[Mitchell]\nImpossible...\nHow can there\nbe two of you...?!	[米切爾]\n不可能……\n怎麼會有兩個你……？！
+say	[Kiehl]\nHahahahaha!\nI'm a robot!\nI can make extra\nbodies, switch brains\nwith them. It's awfully\nconvenient, let me tell you.	[齊爾]\n哈哈哈哈哈！\n我是機器人！\n我可以做出多餘的身體，\n再把大腦換過去。\n我跟你說，這可方便極了。
+say	[Kiehl]\nAnyway, I don't mean to show\noff, but I suppose I better\nreveal to you my final trump\ncard. First of all, I know all\nabout you, Ms. Mitchell Layla~	[齊爾]\n總之，我不是想炫耀，\n不過我想還是讓你們看看\n我最後的王牌吧。\n首先，我對你瞭若指掌，\n米切爾 蕾拉小姐～
+say	[Mitchell]\nWhat? How do you\nknow my name?	[米切爾]\n什麼？\n你怎麼知道我的名字？
+say	[Kiehl]\nWell, I have a few\nspies of my own...\nI'll allow him to explain...	[齊爾]\n嗯，我也有自己的間諜……\n就讓他來解釋吧……
+say	[Masked Man]\nMitchell...\nI'm sorry that\nyou had to get\ninvolved in all this...	[戴面具的人]\n米切爾……\n很抱歉讓你捲進這一切……
+say	[Mitchell]\nWolkeus? Wolkeus Kaiser?!\nYou're the spy?! But you risked\nyour life to save our president!\nNo! Oh, God! How can this be\nhappening?! Everything's just...\nThis is all crazy! All of it!	[米切爾]\n沃克斯？沃克斯 凱撒？！\n你就是間諜？！\n可是你曾經冒著生命危險救了我們的總統！\n不！天啊！怎麼會這樣？！\n一切都……\n這一切都太瘋狂了！全部都是！
+say	[Wolkeus]\nThis is just the result\nof elaborate plans that\nwere made years ago. I didn't\nexpect you to be this surprised,\nMitchell. It's the way the game\nis played. You know that.	[沃克斯]\n這只是多年前就擬定好的\n周密計畫的結果。\n我沒想到你會這麼驚訝，米切爾。\n這就是遊戲規則。你知道的。
+say	[Mitchell]\nMister President...\nI failed you... I'm sorry...	[米切爾]\n總統先生……\n我辜負了您……對不起……
+say	[Kiehl]\nWell, Kaiser, she took\nit pretty badly, but at least\nyou're being gentlemanly\nabout it. Well, I'd like for\nall of us to get better\nacquainted, but...	[齊爾]\n哎呀，凱撒，她受的打擊可不小，\n不過至少你還挺有紳士風度的。\n嗯，我是很想讓大家\n彼此多認識一下，不過……
+say	[Kiehl]\nWe'd better say our\nfarewells here. This\nplace will be gone in\nfive minutes. Ah, and\nMs. Layla, you're coming\nwith us. We have questions~	[齊爾]\n我們還是在這裡道別吧。\n這個地方5分鐘後就會消失。\n啊，還有蕾拉小姐，\n你得跟我們走。我們有些問題要問～
+say	[Kiehl]\nI'm curious as to what\nthe president's plans are.\nMister Kaiser, if you'll\nescort Ms. Layla, please...	[齊爾]\n我很好奇總統有什麼打算。\n凱撒先生，\n麻煩你護送蕾拉小姐……
+say	[Wolkeus Kaiser]\n...............................\nSorry, Mitchell.\nI gotta do it.	[沃克斯 凱撒]\n………………………………\n抱歉了，米切爾。\n我不得不這麼做。
+say	[Mitchell]\nNo, get away! Let me go!\nLet go of me, Wolkeus!	[米切爾]\n不，走開！放開我！\n放開我，沃克斯！
+say	[Kiehl]\nGreat, we're done with\nthat ugly business. Now,\nwhere was I? Ah, right.\nYes. I'm sorry. We don't\nhave any more time to play.	[齊爾]\n很好，那件難看的事處理完了。\n好，我剛才說到哪裡？\n啊，對了。是的。很抱歉。\n我們沒時間再玩下去了。
+say	[Kiehl]\nHere, adventurer.\nI'm aware that my father\nsent you here to get this.\nConsider it my final gift\nto him. I'm surprised he left\nthis ring inside me, though...	[齊爾]\n來，冒險家。\n我知道父親派你來就是為了拿這個。\n就當作是我送給他的最後一份禮物吧。\n不過我很意外\n他竟然把這枚戒指放在我體內……
+say	[Kiehl]\nI imagine that it must\nbe precious to him. But\nI wonder why he placed\nit inside me? Well, anyway,\nI have a message I'd like\nfor you to deliver to him.	[齊爾]\n我想這對他來說一定很珍貴。\n可是他為什麼要放在我體內呢？\n嗯，算了，\n我有一段話想請你轉告他。
+say	[Kiehl]\nFirst... I guess we\nshould get rid of this\nold thing. It was a good\nbody, and it's served me\nwell for 23 years. I'll miss\nit. Rest well, old Kiehl.	[齊爾]\n首先……我想該處理掉這個舊東西了。\n這是個好身體，\n陪了我23年。我會想念它的。\n安息吧，舊的齊爾。
+say	[Kiehl]\nNow, this was the body\nthat my father made.\nPlease tell him that\nthis means that we're\nno longer related to\neach other at all.	[齊爾]\n這具身體是我父親造的。\n請告訴他，\n這代表我們從此\n再也沒有任何關係了。
+say	[Kiehl]\nThe body I'm using right now?\nI made it myself with the most\nadvanced technology. Consider\nit... a Fourth Generation robot\nbody if you will. Father will\nunderstand what I mean.	[齊爾]\n我現在用的身體？\n是我用最先進的技術親手打造的。\n就當它是……第四代機器人的身體吧。\n父親會明白我的意思。
+say	[Kiehl]\nAnyway, please tell him\nthat, and get his old ring\nout of my old robot body,\nand then give it to him. For\nnow, let's get out of here: we\njust have 3 minutes to evacuate.	[齊爾]\n總之，請把這些話轉告他，\n再從我舊的機器人身體裡取出他的舊戒指，\n交給他。\n現在，我們離開這裡吧：\n只剩3分鐘可以撤離了。
+say	[Kiehl]\nYou're a worthy opponent,\nand a human I respect.\nI don't know if we'll meet\nagain, but who knows?\nAnyway, I'll open up the\nexit for you. Farewell~	[齊爾]\n你是個值得一戰的對手，\n也是我尊敬的人類。\n不知道我們還會不會再見，\n不過誰知道呢？\n總之，我幫你打開出口。再會了～
+say	^3355FFYou retrieve the\nring from the heart of\nKiehl's old robotic body.^000000	^3355FF你從齊爾舊的機器人身體的心臟裡\n取出了戒指。^000000
+say	^3355FFKiehl's old\nrobotic body\nstands alone,\nlifeless and silent.^000000	^3355FF齊爾舊的機器人身體\n孤零零地站在那裡，\n毫無生氣，一片寂靜。^000000

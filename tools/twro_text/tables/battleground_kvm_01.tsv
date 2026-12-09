@@ -1,0 +1,143 @@
+# source: rathena/npc/battleground/kvm/kvm01.txt
+# source: rathena/npc/battleground/kvm/kvm02.txt
+# source: rathena/npc/battleground/kvm/kvm03.txt
+# source: rathena/npc/battleground/kvm/kvm_enter.txt
+# source: rathena/npc/battleground/kvm/kvm_item_pay.txt
+say	[KVM Officer]	[KVM 軍官]
+say	Good Game.\nMay the glory of KVM be with you.\nYou aquire the winning points: 5	打得好。\n願 KVM 的榮耀與你同在。\n你獲得的勝利點數：5
+say	I am so sorry.\nI wish you better luck next time.\nYou aquire the losing points: 1	真是遺憾。\n祝你下次好運。\n你獲得的敗北點數：1
+say	Good Game.\nMay the glory of KVM be with you.\nYou aquire the winning points: 1	打得好。\n願 KVM 的榮耀與你同在。\n你獲得的勝利點數：1
+say	I am so sorry.\nI wish you better luck next time.\nYou aquire the losing points: 0	真是遺憾。\n祝你下次好運。\n你獲得的敗北點數：0
+say	Good Game.\nMay the glory of KVM be with you.\nYou aquire the winning points: 2	打得好。\n願 KVM 的榮耀與你同在。\n你獲得的勝利點數：2
+say	[Guillaume Mercenary Officer]\nIt seems you have recently participated in a KVM battle. You must wait 5 minutes before signing up again.	[吉約姆傭兵軍官]\n看來你最近才參加過 KVM 戰鬥。\n必須等待 5 分鐘才能再次報名。
+say	[Guillaume Mercenary Officer]\nLet them know the real might of Guillaume!	[吉約姆傭兵軍官]\n讓他們見識吉約姆真正的力量！
+menu	I will fight with you.	我要和你們並肩作戰。
+say	[Guillaume Mercenary Officer]\nShow them how strong we are.\nToday, everyone will hear the shout of triumph from Guillaume!	[吉約姆傭兵軍官]\n讓他們看看我們有多強。\n今天，所有人都會聽見吉約姆的勝利吶喊！
+say	[Guillaume Mercenary Officer]\nWe will win!	[吉約姆傭兵軍官]\n我們必勝！
+say	[Guillaume Knight]\nHello.\nWhat do you want to know?	[吉約姆騎士]\n你好。\n你想知道什麼？
+menu	Apply for KVM.	申請 KVM。
+menu	What is KVM?	什麼是 KVM？
+menu	How do I participate in KVM?	要怎麼參加 KVM？
+menu	I want to know my Kreiger Points.	我想查詢克里格點數。
+say	If you are ready for battle, click the ^0000FFbattle button from the interface^000000 to apply for KVM battle!	準備好戰鬥的話，請點選介面上的^0000FF戰場按鈕^000000申請 KVM 戰鬥！
+say	Applications are not available yet.\nTo apply, you need to go to a KVM Mercenary Officer.	目前還不能申請。\n要申請的話，請去找 KVM 傭兵軍官。
+say	[Guillaume Knight]\nKVM is the abbreviation of Kreiger Von Midgard.\nAdventurer, are you aware that the way to the new world has been opened?	[吉約姆騎士]\nKVM 是 Kreiger Von Midgard 的縮寫。\n冒險者，你知道通往新世界的道路已經開啟了嗎？
+say	[Guillaume Knight]\nWe, the Guillaume Administration, have several plans to advance to the new world.\nAnd KVM is one of them.	[吉約姆騎士]\n我們吉約姆政府為了進軍新世界擬定了好幾項計畫，\nKVM 就是其中之一。
+say	[Guillaume Knight]\nIt means that we, one of many countries in the Midgard continent,\nhave decided to employ many adventurers for the immediate advance to the new world.	[吉約姆騎士]\n也就是說，身為米德加茲大陸眾多國家之一的我們，\n決定招募大批冒險者，好立刻進軍新世界。
+say	[Guillaume Knight]\nTherefore, to select the best adventurers, we are holding the KVM.\nWe exspect responses from many adventurers.	[吉約姆騎士]\n因此，為了選出最優秀的冒險者，我們舉辦了 KVM。\n期待眾多冒險者踴躍參加。
+say	[Guillaume Knight]\nAnd we will give them rewards for their participation!\nAs for the rewards, please contact a KVM Logistic Officer.	[吉約姆騎士]\n參加者都能獲得獎勵！\n獎勵的事，請洽 KVM 後勤軍官。
+say	Basically, KVM is a 3 on 3 battle.\nApply by clicking on the ^0000FFbattle button from the interface^000000, as a group or individually.	基本上，KVM 是 3 對 3 的戰鬥。\n可以組隊或個人身分，點選介面上的^0000FF戰場按鈕^000000申請。
+say	Basically, KVM is a 5 on 5 battle.\nFirst, you apply with a KVM receptionist, in a group or individually.	基本上，KVM 是 5 對 5 的戰鬥。\n首先，以組隊或個人身分向 KVM 接待員申請。
+say	Group applications are for when you intend to enter the KVM with your party or guild members,	團體申請是給打算和隊伍或公會成員一起進入 KVM 的人，
+say	Group applications are for when you intend to enter the KVM with your party members,\nand a personal application is for when you intend to enter the KVM individually.	團體申請是給打算和隊伍成員一起進入 KVM 的人，\n個人申請則是給打算單獨進入 KVM 的人。
+say	Please be noted, once you cancel you ^0000FFcannot apply again for 1 minute^000000.	請注意，取消申請後^0000FF1 分鐘內無法再次申請^000000。
+say	Please apply with a KVM officer, and he will contact you later when you are in Prontera.	請向 KVM 軍官申請，之後你在普隆德拉時他會再聯絡你。
+say	[Guillaume Knight]\nThen you enter and follow the instructions in the battlefield.	[吉約姆騎士]\n接著進入戰場，依照戰場上的指示行動。
+say	[Guillaume Knight]\nHowever, please be advised that unless you are in the KVM office, he cannot contact you.	[吉約姆騎士]\n不過請注意，除非你人在 KVM 辦公室，否則他無法聯絡你。
+say	[Guillaume Knight]\nYour Kreiger Points are:\n{*}.	[吉約姆騎士]\n你的克里格點數是：\n{*}。
+say	[Croix Mercenary Officer]\nIt seems you have recently participated in a KVM battle. You must wait 5 minutes before signing up again.	[克洛伊傭兵軍官]\n看來你最近才參加過 KVM 戰鬥。\n必須等待 5 分鐘才能再次報名。
+say	[Croix Mercenary Officer]\nLet them know the real might of Croix!	[克洛伊傭兵軍官]\n讓他們見識克洛伊真正的力量！
+say	[Croix Mercenary Officer]\nShow them how strong we are.\nToday, everyone will hear the shout of triumph from Croix!	[克洛伊傭兵軍官]\n讓他們看看我們有多強。\n今天，所有人都會聽見克洛伊的勝利吶喊！
+say	[Croix Mercenary Officer]\nWe will win!	[克洛伊傭兵軍官]\n我們必勝！
+say	[Croix Knight]\nHello.\nWhat do you want to know?	[克洛伊騎士]\n你好。\n你想知道什麼？
+say	[Croix Knight]\nKVM is the abbreviation of Kreiger Von Midgard.\nAdventurer, are you aware that the way to the new world has been opened?	[克洛伊騎士]\nKVM 是 Kreiger Von Midgard 的縮寫。\n冒險者，你知道通往新世界的道路已經開啟了嗎？
+say	[Croix Knight]\nWe, the Croix Administration, have several plans to advance to the new world.\nAnd KVM is one of them.	[克洛伊騎士]\n我們克洛伊政府為了進軍新世界擬定了好幾項計畫，\nKVM 就是其中之一。
+say	[Croix Knight]\nIt means that we, one of many countries in the Midgard continent,\nhave decided to employ many adventurers for the immediate advance to the new world.	[克洛伊騎士]\n也就是說，身為米德加茲大陸眾多國家之一的我們，\n決定招募大批冒險者，好立刻進軍新世界。
+say	[Croix Knight]\nTherefore, to select the best adventurers, we are holding the KVM.\nWe exspect responses from many adventurers.	[克洛伊騎士]\n因此，為了選出最優秀的冒險者，我們舉辦了 KVM。\n期待眾多冒險者踴躍參加。
+say	[Croix Knight]\nAnd we will give them rewards for their participation!\nAs for the rewards, please contact a KVM Logistic Officer.	[克洛伊騎士]\n參加者都能獲得獎勵！\n獎勵的事，請洽 KVM 後勤軍官。
+say	[Croix Knight]\nThen you enter and follow the instructions in the battlefield.	[克洛伊騎士]\n接著進入戰場，依照戰場上的指示行動。
+say	[Croix Knight]\nHowever, please be advised that unless you are in the KVM office, he cannot contact you.	[克洛伊騎士]\n不過請注意，除非你人在 KVM 辦公室，否則他無法聯絡你。
+say	[Croix Knight]\nYour Kreiger Points are:\n{*}.	[克洛伊騎士]\n你的克里格點數是：\n{*}。
+say	[Logistics]\nAre those {*}s I see?\nWe no longer accept that currency,\nbut I can exchange those for you,\nSo you have {*} {*}s?\nAlright, all set, you now have ^580080{*}^000000 KVM Points.	[後勤官]\n這些是{*}嗎？\n我們已經不收這種貨幣了，\n不過可以幫你兌換。\n所以你有{*}個{*}？\n好，換好了，你現在有^580080{*}^000000 KVM 點數。
+say	[Logistics]\nHello?\nI am in charge of distributing\nreward items for KVM points. Any\nwrong selection of items will not\nbe reversed. Please be carefull.\nSelect the next step please.	[後勤官]\n你好。\n我負責發放 KVM 點數兌換的獎勵道具。\n選錯道具是無法退換的，請小心選擇。\n請選擇下一步。
+menu	Read the KVM Catalogue.	閱讀 KVM 目錄。
+menu	Purchase KVM Items.	購買 KVM 道具。
+menu	Confirm KVM Points.	確認 KVM 點數。
+menu	Explanation of KVM Rewards.	KVM 獎勵說明。
+menu	Explanation of KVM Points.	KVM 點數說明。
+say	[Logistics]\nHere is the catalogue of KVM items.\nEach weapon requires 2,000 points\nand each armor from 10 to 1,200\npoints. So, be carefull when\nselecting a reward.	[後勤官]\n這是 KVM 道具目錄。\n每件武器需要 2,000 點，\n每件防具需要 10 到 1,200 點，\n選擇獎勵時請小心。
+say	[Logistics]\nWich items do you want to see? As\nfor the detailed specification of\nthe items, please refer to the\n^3131FFCatalogue^000000.	[後勤官]\n你想看哪一類道具？\n道具的詳細規格請參考^3131FF目錄^000000。
+menu	Armor/Accessory	防具／飾品
+menu	Mass-Production Armor/Accessory	量產型防具／飾品
+menu	Popularized Armor/Accessory	普及型防具／飾品
+say	[Logistics]\nYou have selected the Weapon Category.\nPlease select a sub-category.	[後勤官]\n你選擇了武器類。\n請選擇子類別。
+menu	Dagger/Sword/Spear	短劍／劍／長矛
+menu	Staff/Mace/Axe/Shuriken	杖／鈍器／斧／風魔飛鏢
+menu	Bow/Katar/Instrument/Whip	弓／拳刃／樂器／鞭子
+menu	Revolver/Rifle/Gun/Grenade Launcher	左輪手槍／來福槍／機關槍／榴彈槍
+say	[Logistics]\nYou have selected the Dagger/Sword/Spear category.\nPlease select a sub-category.	[後勤官]\n你選擇了短劍／劍／長矛類。\n請選擇子類別。
+menu	One-handed Sword	單手劍
+menu	One-handed Spear	單手矛
+menu	Two-handed Spear	雙手矛
+say	[Logistics]\nYou have selected the 'One-handed Sword' category.\nThere are 3 One-handed Swords: Glorious Flamberge, Glorious Rapier and Glorious Holy Avenger.\nIf you want their details, please refer to the KVM Catalogue.\nPlease select one of them.	[後勤官]\n你選擇了「單手劍」類。\n單手劍共有 3 種：勇士水紋之劍、勇士擊刺長劍、勇士神聖復仇者之劍。\n詳細內容請參考 KVM 目錄。\n請選擇其中一種。
+menu	Glorious Flamberge	勇士水紋之劍
+menu	Glorious Rapier	勇士擊刺長劍
+menu	Glorious Holy Avenger	勇士神聖復仇者之劍
+say	[Logistics]\nYou have selected the 'Staff/Mace/Axe/Shuriken' category.\nPlease select a sub-category.	[後勤官]\n你選擇了「杖／鈍器／斧／風魔飛鏢」類。\n請選擇子類別。
+menu	Staff	杖
+menu	Mace	鈍器
+menu	One-handed Axe	單手斧
+menu	Two-handed Axe	雙手斧
+menu	Shuriken	風魔飛鏢
+say	[Logistics]\nYou have selected the 'Staff' category.\nThere are 3 Staffs: a Two-handed Weapon Glorious Destruction Staff, a One-handed Glorious Arc Wand and a Glorious Healing Staff.\nIf you want their details, please refer to the KVM Catalogue.\nPlease select one of them.	[後勤官]\n你選擇了「杖」類。\n杖共有 3 種：雙手武器勇士毀滅魔杖、單手的勇士言靈魔杖，以及勇士治癒之杖。\n詳細內容請參考 KVM 目錄。\n請選擇其中一種。
+menu	Glorious Destruction Staff	勇士毀滅魔杖
+menu	Glorious Arc Wand	勇士言靈魔杖
+menu	Glorious Healing Staff	勇士治癒之杖
+say	[Logistics]\nYou have selected the Bow/Katar/Instrument/Whip category.\nPlease select a sub-category.	[後勤官]\n你選擇了弓／拳刃／樂器／鞭子類。\n請選擇子類別。
+menu	Bow	弓
+menu	Instrument	樂器
+menu	Whip	鞭子
+say	[Logistics]\nYou have selected the 'Katar' category.\nThere are 2 Katars: Glorious Bloody Roar and Glorious Jamadhar.\nIf you want their details, please refer to the KVM Catalogue.\nPlease select one of them.	[後勤官]\n你選擇了「拳刃」類。\n拳刃共有 2 種：勇士血拳刃、勇士秘刃 闇嘯。\n詳細內容請參考 KVM 目錄。\n請選擇其中一種。
+menu	Glorious Bloody Roar	勇士血拳刃
+menu	Glorious Jamadhar	勇士秘刃 闇嘯
+say	[Logistics]\nYou have selected the Book/Knuckle category.\nPlease select a sub-category.	[後勤官]\n你選擇了書／拳套類。\n請選擇子類別。
+menu	Book	書
+menu	Knuckle	拳套
+say	[Logistics]\nYou have selected 'Book'.\nThere are 2 Books: Glorious Tablet and Glorious Apocalypse.\nIf you want their details, please refer to the KVM Catalogue.\nPlease select one of them.	[後勤官]\n你選擇了「書」。\n書共有 2 種：勇士智慧石碑、勇士啟示錄。\n詳細內容請參考 KVM 目錄。\n請選擇其中一種。
+menu	Glorious Tablet	勇士智慧石碑
+menu	Glorious Apocalypse	勇士啟示錄
+say	[Logistics]\nYou have selected the 'Knuckle' category.\nThere are 2 Knuckles: Glorious Claw and Glorious Fist.\nIf you want their details, please refer to the KVM Catalogue.\nPlease select one of them.	[後勤官]\n你選擇了「拳套」類。\n拳套共有 2 種：勇士龍爪拳套、勇士昇龍拳套。\n詳細內容請參考 KVM 目錄。\n請選擇其中一種。
+menu	Glorious Claw	勇士龍爪拳套
+menu	Glorious Fist	勇士昇龍拳套
+say	[Logistics]\nYou have selected the 'Revolver/Rifle/Gun/Grenade Launcher' category.\nPlease select a sub-category.	[後勤官]\n你選擇了「左輪手槍／來福槍／機關槍／榴彈槍」類。\n請選擇子類別。
+menu	Revolver	左輪手槍
+menu	Rifle	來福槍
+menu	Gatling Gun	機關槍
+menu	Shotgun	霰彈槍
+menu	Grenade Launcher	榴彈槍
+say	[Logistics]\nYou have selected the 'Armor/Accessory' category.\nPlease select a sub-category.	[後勤官]\n你選擇了「防具／飾品」類。\n請選擇子類別。
+menu	Cloak	披肩
+menu	Shoes	鞋子
+say	[Logistics]\nYou have selected the 'Mass-Production Armor/Accessory' category.\nPlease select a sub-category.	[後勤官]\n你選擇了「量產型防具／飾品」類。\n請選擇子類別。
+menu	Mass-Production Armor	量產型鎧甲
+menu	Mass-Production Shoes	量產型鞋子
+menu	Mass-Production Accessory	量產型飾品
+say	[Logistics]\nYou have selected the 'Popularized Armor/Accessory' category.\nPlease select a sub-category.	[後勤官]\n你選擇了「普及型防具／飾品」類。\n請選擇子類別。
+menu	Popularized Armor	普及型鎧甲
+menu	Popularized Shoes	普及型鞋子
+menu	Popularized Accessory	普及型飾品
+say	[Logistics]\n{*}, your current points are ^580080{*}^000000 KVM Points.	[後勤官]\n{*}，你目前有^580080{*}^000000 KVM 點數。
+say	[Logistics]\nThere are 3 categories in KVM Rewards: Weapon/Armor.Accessory.	[後勤官]\nKVM 獎勵分為 3 類：武器／防具／飾品。
+say	[Logistics]\nWeapon rewards require 2,000 KVM points for each.\nThere are 3 types of Armor rewards and they require 840/630/580 KVM points fo each.\nAccessory rewards require 1,200 KVM points for each.	[後勤官]\n武器獎勵每件需要 2,000 KVM 點數。\n防具獎勵有 3 種，分別需要 840／630／580 KVM 點數。\n飾品獎勵每件需要 1,200 KVM 點數。
+say	[Logistics]\nKreiger Weapons are LV 4 Weapons, they can be upgraded and will have special effects: Slaughter, Destruction and Blessing.	[後勤官]\n克里格武器是 4 級武器，可以精煉，並具有殺戮、毀滅、祝福等特殊效果。
+say	[Logistics]\nWhen you can wear all 3 armors, you can have a special set of options.\nAlso, when Kreiger Accessory rewards are worn with medalsm it will bring you special set rewards.	[後勤官]\n3 件防具全部穿上時，會有特殊的套裝效果。\n另外，克里格飾品獎勵與勳章一起裝備時，也會有特殊的套裝效果。
+say	[Logistics]\nFinally, there are Mass-Production Armor and Accessory rewards.\nPlayers whose Lvl is higher than 60 can equip Mass-Production Armors and there is a Lvl limit for Popularized Armor as well.	[後勤官]\n最後還有量產型防具與飾品獎勵。\n基本等級高於 60 的玩家可以裝備量產型防具，普及型防具也有等級限制。
+say	[Logistics]\nKVM Points are rewarded when you win, lose or draw in Kreiger Von Midgard (KVM).\nYou can have special Rewards by using these points.	[後勤官]\n在 Kreiger Von Midgard（KVM）中，不論勝、敗或平手都能獲得 KVM 點數。\n使用這些點數可以換取特殊獎勵。
+say	[Logistics]	[後勤官]
+say	You have selected ^ff0000{*}^000000.	你選擇了^ff0000{*}^000000。
+say	There is only one {*}: {*}.	{*}只有一種：{*}。
+say	You have selected '{*}'.\nThe armor for one whose Lvl is more than 80 is: ^ff0000{*}^000000.	你選擇了「{*}」。\n基本等級 80 以上者可用的防具是：^ff0000{*}^000000。
+say	You have selected 'Mass-Production {*}'.\nThere is only one Mass-Production {*}: ^ff0000{*}^000000.	你選擇了「量產型{*}」。\n量產型{*}只有一種：^ff0000{*}^000000。
+say	You have selected 'Popularized {*}'.\nThere is only one Popularized {*}: ^ff0000{*}^000000.	你選擇了「普及型{*}」。\n普及型{*}只有一種：^ff0000{*}^000000。
+say	It requires ^0000ff2,000^000000 KVM Points, and {*}, your points are: ^580080{*}^000000.	需要^0000ff2,000^000000 KVM 點數，{*}，你目前的點數是：^580080{*}^000000。
+say	It requires ^0000ff1,200^000000 KVM Points, and {*}, your points are: ^580080{*}^000000.	需要^0000ff1,200^000000 KVM 點數，{*}，你目前的點數是：^580080{*}^000000。
+say	It requires ^0000ff{*}^000000 KVM Points, and {*}, your points are: ^580080{*}^000000.\nAre you sure you want this item?	需要^0000ff{*}^000000 KVM 點數，{*}，你目前的點數是：^580080{*}^000000。\n確定要這件道具嗎？
+menu	No, I won't purchase it.	不，我不買了。
+menu	Yes, I will purchase it.	是，我要買。
+say	[Logistics]\nYou have selected 'I won't purchase it'.\nWhen purchasing an item, please be careful there are no refunds.	[後勤官]\n你選擇了「不買」。\n購買道具時請小心，恕不退費。
+say	[Logistics]\nYou have purchased a {*}.	[後勤官]\n你購買了{*}。
+say	Your KVM Points are reduced by ^0000ff{*}^000000 points, your KVM Points are now ^580080{*}^000000.	你的 KVM 點數減少了^0000ff{*}^000000點，目前 KVM 點數為^580080{*}^000000。
+say	Your KVM Points are reduced by ^0000ff1,200^000000 points, your KVM Points are now ^580080{*}^000000.	你的 KVM 點數減少了^0000ff1,200^000000點，目前 KVM 點數為^580080{*}^000000。
+say	You need ^0000ff2,000^000000 KVM Points to purchase this item.	購買這件道具需要^0000ff2,000^000000 KVM 點數。
+say	You need ^0000ff1,200^000000 KVM Points to purchase this item.	購買這件道具需要^0000ff1,200^000000 KVM 點數。
+say	You need ^0000ff{*}^000000 KVM Points to purchase this item.\nHowever, your KVM Points are now ^580080{*}^000000.\nWhich are not enough to buy it.\nWhen you get enough points, please come back again.	購買這件道具需要^0000ff{*}^000000 KVM 點數。\n不過你目前的 KVM 點數是^580080{*}^000000，\n不夠購買。\n等點數足夠了再來吧。

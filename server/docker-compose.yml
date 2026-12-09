@@ -1,0 +1,40 @@
+# Local rathena test server for ro_client (docs/guides/12-tools-usage.md §11).
+# Ports are bound to 127.0.0.1 only.
+name: ro-research-server
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: ragnarok-root
+      MARIADB_DATABASE: ragnarok
+      MARIADB_USER: ragnarok
+      MARIADB_PASSWORD: ragnarok
+    volumes:
+      - ../upstream/rathena/sql-files/main.sql:/docker-entrypoint-initdb.d/01-main.sql:ro
+      - ../upstream/rathena/sql-files/logs.sql:/docker-entrypoint-initdb.d/02-logs.sql:ro
+      - ./sql/03-test-account.sql:/docker-entrypoint-initdb.d/03-test-account.sql:ro
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  rathena:
+    build:
+      context: ../upstream/rathena
+      dockerfile: ../../server/rathena.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./start.sh:/start.sh:ro
+      - ./conf/inter_conf.txt:/rathena/conf/import/inter_conf.txt:ro
+      - ./conf/char_conf.txt:/rathena/conf/import/char_conf.txt:ro
+      - ./conf/map_conf.txt:/rathena/conf/import/map_conf.txt:ro
+      - ./npc/ro_client_test.txt:/rathena/npc/custom/ro_client_test.txt:ro
+    ports:
+      - "127.0.0.1:6900:6900"
+      - "127.0.0.1:6121:6121"
+      - "127.0.0.1:5121:5121"
+volumes:
+  db-data:

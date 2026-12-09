@@ -1,0 +1,583 @@
+# source: rathena/npc/re/guides/guides_amatsu.txt
+# source: rathena/npc/re/guides/guides_ayothaya.txt
+# source: rathena/npc/re/guides/guides_brasilis.txt
+# source: rathena/npc/re/guides/guides_comodo.txt
+# source: rathena/npc/re/guides/guides_dewata.txt
+# source: rathena/npc/re/guides/guides_dicastes.txt
+# source: rathena/npc/re/guides/guides_eclage.txt
+# source: rathena/npc/re/guides/guides_einbroch.txt
+# source: rathena/npc/re/guides/guides_gonryun.txt
+# source: rathena/npc/re/guides/guides_hugel.txt
+# source: rathena/npc/re/guides/guides_juno.txt
+# source: rathena/npc/re/guides/guides_lighthalzen.txt
+# source: rathena/npc/re/guides/guides_louyang.txt
+# source: rathena/npc/re/guides/guides_lutie.txt
+# source: rathena/npc/re/guides/guides_malangdo.txt
+# source: rathena/npc/re/guides/guides_malaya.txt
+# source: rathena/npc/re/guides/guides_mora.txt
+# source: rathena/npc/re/guides/guides_moscovia.txt
+# source: rathena/npc/re/guides/guides_niflheim.txt
+# source: rathena/npc/re/guides/guides_rachel.txt
+# source: rathena/npc/re/guides/guides_rockridge.txt
+# source: rathena/npc/re/guides/guides_umbala.txt
+# source: rathena/npc/re/guides/guides_veins.txt
+# source: rathena/npc/re/guides/guides_woe_te.txt
+say	[Amachang]\nWelcome to ^8B4513Amatsu^000000,\nthe town of kind towners\nand beautiful cherry blossoms.	[阿瑪醬]\n歡迎來到^8B4513天津町^000000，\n這裡有親切的居民和美麗的櫻花。
+say	[Amachang]\nI'm Amachang,\nthe 13th Miss Amatsu.\nI will guide you about town\nas Miss Amatsu.\nPlease tell me\nif you want to know something.	[阿瑪醬]\n我是阿瑪醬，第13屆天津町小姐。\n我會以天津町小姐的身分為你介紹這個城鎮。\n有什麼想知道的，請儘管問我。
+menu	[ Kafra Employee ]	[ 卡普拉職員 ]
+menu	[ Bar ]	[ 酒館 ]
+menu	[ Weapon Dealer ]	[ 武器商人 ]
+menu	[ Tool Dealer ]	[ 道具商人 ]
+menu	[ Amatsu Palace ]	[ 天津町皇宮 ]
+menu	[ Chef Assistant ]	[ 廚房助理 ]
+menu	[ Ninja Guild Building ]	[ 忍者公會 ]
+menu	[ Sea Captain ]	[ 貿易船船長 ]
+menu	Remove Marks from Mini-Map	清除小地圖上的標記
+menu	Cancel	取消
+say	[Amachang]\nI'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[阿瑪醬]\n小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Amachang]\nEnjoy your trip~!!	[阿瑪醬]\n祝你旅途愉快～！！
+say	[Amachang]\nThe {*} is\nmarked on your mini-map.\nIs there anything else I can do for you?	[阿瑪醬]\n{*}的位置已經標在小地圖上了。\n還有什麼需要幫忙的嗎？
+term	Bar	酒館
+term	Weapon Dealer	武器商人
+term	Tool Dealer	道具商人
+term	Amatsu Palace	天津町皇宮
+term	Chef Assistant	廚房助理
+term	Ninja Guild Building	忍者公會
+term	Sea Captain	貿易船船長
+say	Hello~\nWelcome to ^8B4513Ayothaya^000000.\nThis town is linked to a river through the wild forest.\nIt's a really calm country.\nTake your time to look around.	你好～\n歡迎來到^8B4513哎喲泰雅^000000。\n這個城鎮穿過野生森林與河流相連，\n是個非常寧靜的國家。\n慢慢逛逛吧。
+menu	[ Weapon Shop ]	[ 武器店 ]
+menu	[ Tool Shop ]	[ 道具店 ]
+menu	[ Tavern ]	[ 酒館 ]
+menu	[ Shrine ]	[ 神殿 ]
+menu	[ Fishing Spot ]	[ 釣魚區 ]
+menu	[ Aibakthing ]	[ 哎伊拜婷 ]
+say	The {*}\nin Ayothaya has special weapons.\nYou can find great weapons there.\nIs there anything else I can do for you?	哎喲泰雅的{*}有特別的武器，\n在那裡可以找到很棒的武器。\n還有什麼需要幫忙的嗎？
+say	Our citizens purchase many products in the {*}.\nMake sure you get all you need there.\nDo you need anything else?	我們的居民都在{*}買很多東西。\n需要的東西記得在那裡買齊喔。\n還需要什麼嗎？
+say	Part of adventuring is collecting information.\nThe {*} is crowded with lots of travelers where you can get useful information.\nIs there anything else I can do for you?	蒐集情報也是冒險的一部分。\n{*}擠滿了旅人，可以打聽到很多有用的消息。\n還有什麼需要幫忙的嗎？
+say	To calm your heart, go to the {*} and say a prayer.\nIs there anything else I can do for you?	想讓心情平靜下來，就到{*}祈禱吧。\n還有什麼需要幫忙的嗎？
+say	Ayothaya is close to the beach, so most people enjoy fishing.\nThey really love to fish.\nGo {*} and try to grab a big fish.\nIs there anything else I can do for you?	哎喲泰雅靠近海邊，大部分的人都喜歡釣魚。\n他們真的很愛釣魚。\n去{*}，試著釣條大魚吧。\n還有什麼需要幫忙的嗎？
+say	If you want to return home\nfind {*}\nand ask him to send you back.\nIs there anything else I can do for you?	想回家的話，\n去找{*}，請她送你回去。\n還有什麼需要幫忙的嗎？
+say	I'll remove all marks from your mini-map.\nDo you need anything else??	小地圖上的標記都幫你清掉了。\n還需要什麼嗎？
+say	Enjoy your trip~!	祝你旅途愉快～！
+term	Weapon Shop	武器店
+term	Tool Shop	道具店
+term	Tavern	酒館
+term	Shrine	神殿
+term	fishing	釣魚
+term	Aibakthing	哎伊拜婷
+say	[Brasilis Guide]\nWelcome to ^8B4513Brasilis^000000, a country as passionate as the sun.\nIf you have any questions, please ask me.	[巴西導遊]\n歡迎來到像太陽一樣熱情的國度^8B4513巴西^000000。\n有任何問題都可以問我。
+menu	Ask about locations	詢問地點
+say	[Brasilis Guide]\nWhere can I guide you?	[巴西導遊]\n想去哪裡呢？
+menu	[ Hotel ]	[ 飯店 ]
+menu	[ Jungle Cable ]	[ 叢林纜車 ]
+menu	[ Art Museum ]	[ 美術館 ]
+menu	[ Market ]	[ 市場 ]
+menu	[ Verass Monument ]	[ 維拉斯紀念碑 ]
+say	[Brasilis Guide]\nThe {*} is located just above, ^FF3355+^000000.\nIs there anything else I can do for you?	[巴西導遊]\n{*}就在正上方的^FF3355+^000000。\n還有什麼需要幫忙的嗎？
+say	[Brasilis Guide]\nDo you want to go through the rough jungle? You can take a \n{*} here ^CE6300+^000000.\nIs there anything else I can do for you?	[巴西導遊]\n想穿越險峻的叢林嗎？可以在^CE6300+^000000這裡搭\n{*}。\n還有什麼需要幫忙的嗎？
+say	[Brasilis Guide]\nThe pride of Brasilis, the world scale {*} is at ^A5BAAD+^000000.\nIs there anything else I can do for you?	[巴西導遊]\n巴西的驕傲──世界級的{*}在^A5BAAD+^000000。\n還有什麼需要幫忙的嗎？
+say	[Brasilis Guide]\nYou can buy items for hunting at the {*} here ^55FF33+^000000.\nIs there anything else I can do for you?	[巴西導遊]\n狩獵用的道具可以在^55FF33+^000000這裡的{*}買到。\n還有什麼需要幫忙的嗎？
+say	[Brasilis Guide]\nThe iconic monument of Brasilis, the {*} stands at ^3355FF+^000000.\nIs there anything else I can do for you?	[巴西導遊]\n巴西的地標──{*}就立在^3355FF+^000000。\n還有什麼需要幫忙的嗎？
+say	[Brasilis Guide]\nI'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[巴西導遊]\n小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Brasilis Guide]\nWandering on your own is always the best way to explore. Anyway, take care.	[巴西導遊]\n自己隨意逛逛，永遠是探索的最好方法。\n總之，路上小心。
+term	Brasilis Hotel	巴西飯店
+term	Jungle Cable	叢林纜車
+term	Art Museum	美術館
+term	Market	市場
+term	Verass Monument	維拉斯紀念碑
+say	[Comodo Guide]\nWelcome to ^8B4513Comodo^000000,\nthe Beach Town of the Rune-Midgarts Kingdom.\nDo you need help navigating the town?	[克魔島 解說員]\n歡迎來到盧恩-米德加茲王國的海邊城鎮^8B4513克魔島^000000。\n需要我幫你介紹鎮上的設施嗎？
+menu	[ Main Facilities ]	[ 主要設施 ]
+menu	[ Merchants & Helpers ]	[ 商人與服務人員 ]
+menu	About ^8B4513Comodo^000000	關於^8B4513克魔島^000000
+menu	[ Casino ]	[ 賭場 ]
+menu	[ Weapon & Armor Shop ]	[ 武器防具店 ]
+menu	[ Campsite ]	[ 露營區 ]
+menu	[ Souvenir Vendor ]	[ 紀念品商人 ]
+menu	[ East Cave Mao ]	[ 東邊洞穴馬吾 ]
+menu	[ West Cave Karu ]	[ 西邊洞穴加露 ]
+menu	[ North Cave Ruanda ]	[ 北邊洞穴盧安達 ]
+menu	[ Hula Dance Stage ]	[ 草裙舞舞台 ]
+menu	[ Kafra Co. Western Branch ]	[ 卡普拉西部分社 ]
+menu	Previous Menu	回上一頁
+say	[Comodo Guide]\nLet me mark the location of the\non your mini-map.\nWould you like to check any other locations?	[克魔島 解說員]\n我幫你在小地圖上標出\n的位置。\n還想查詢其他地點嗎？
+menu	[ Chief's House ]	[ 村長家 ]
+menu	[ Bor Robin ]	[ 柏勒羅本 ]
+menu	[ Roaming Bard ]	[ 流浪詩人 ]
+say	[Comodo Guide]\nhelps adventurers to become ^228B22Dancers^000000.\nWould you like to check any other locations?	[克魔島 解說員]\n會幫助冒險者成為^228B22舞孃^000000。\n還想查詢其他地點嗎？
+say	[Comodo Guide]\nThe {*}\nhelps adventurers to become ^DB7093Bards^000000.\nWould you like to check any other locations?	[克魔島 解說員]\n{*}\n會幫助冒險者成為^DB7093詩人^000000。\n還想查詢其他地點嗎？
+say	[Comodo Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[克魔島 解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Comodo Guide]\nEnjoy your stay.	[克魔島 解說員]\n祝你在這裡玩得愉快。
+say	[Comodo Guide]\n^8B4513Comodo^000000 is\nlocated inside a cave\nand can never be reached by natural sunlight.	[克魔島 解說員]\n^8B4513克魔島^000000位在洞窟裡，\n永遠照不到自然的陽光。
+say	[Comodo Guide]\nThe villagers of ^8B4513Comodo^000000\nhave overcome their poor natural surroundings\nto create a popular tourist site.\nIs there anything else I can do for you?	[克魔島 解說員]\n^8B4513克魔島^000000的村民克服了惡劣的自然環境，\n把這裡打造成熱門的觀光勝地。\n還有什麼需要幫忙的嗎？
+say	[Comodo Guide]\nLet me mark the location of\nthe {*}\non your mini-map.\nWould you like to check any other locations?	[克魔島 解說員]\n我幫你在小地圖上標出\n{*}\n的位置。\n還想查詢其他地點嗎？
+term	Casino	賭場
+term	Weapon & Armor Shop	武器防具店
+term	Campsite	露營區
+term	Souvenir Vendor	紀念品商人
+term	East Cave Mao	東邊洞穴馬吾
+term	West Cave Karu	西邊洞穴加露
+term	North Cave Ruanda	北邊洞穴盧安達
+term	Hula Dance Stage	草裙舞舞台
+term	Kafra Corporation Western Branch	卡普拉西部分社
+term	Chief's House	村長家
+term	Bor Robin	柏勒羅本
+term	Roaming Bard	流浪詩人
+say	[Dewata Guide]\nWelcome to ^8B4513Dewata Island^000000,\na place with dazzling waves and charming views it's a great place to relax.\nIf you have any questions, please ask me.	[德瓦他導遊]\n歡迎來到^8B4513德瓦他島^000000，\n這裡有閃耀的海浪和迷人的風景，是放鬆的好地方。\n有任何問題都可以問我。
+say	[Dewata Guide]\nWhere can I guide you?	[德瓦他導遊]\n想去哪裡呢？
+menu	[ Armor Dealer ]	[ 防具商人 ]
+menu	[ Restauranteur ]	[ 餐館老闆 ]
+menu	[ Krakatau Gatekeeper ]	[ 喀拉喀托守門人 ]
+menu	[ Alberta Sailor ]	[ 艾爾貝塔方向船員 ]
+menu	Remove marks from Mini-Map	清除小地圖上的標記
+say	[Dewata Guide]\nI'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[德瓦他導遊]\n小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Dewata Guide]\nEnjoy your trip!!	[德瓦他導遊]\n祝你旅途愉快！！
+say	[Dewata Guide]\nThe {*} is\nmarked on your mini-map.\nCheck your mini-map.\nIs there anything else I can do for you?	[德瓦他導遊]\n{*}的位置已經標在小地圖上了。\n請看一下小地圖。\n還有什麼需要幫忙的嗎？
+term	Armor Dealer	防具商人
+term	Restauranteur	餐館老闆
+term	Krakau Gatekeeper	喀拉喀托守門人
+term	Alberta Sailor	艾爾貝塔方向船員
+say	[Traveler Ichack]\nOh!! You are a stranger!\nI'm Ichack, the first adventurer that arrived here in El Dicastes!	[冒險家 阿蘇]\n喔！！你是外地人吧！\n我是阿蘇，第一個抵達艾爾迪卡斯特的冒險家！
+say	[Traveler Ichack]\nThere was someone in the expedition team claiming that he was the first, but it WAS me. That's right.	[冒險家 阿蘇]\n遠征隊裡有人說他才是第一個，不過真的是我啦。沒錯。
+say	[Traveler Ichack]\nThat's why I will provide a service to guide adventurers from Midgard.\nWhat would you like to know?	[冒險家 阿蘇]\n所以我決定提供服務，幫從米德加爾特來的冒險家帶路。\n你想知道什麼？
+menu	Dicastes Diel	迪卡斯特狄奧
+menu	Residential Area	住宅區
+menu	Training Room	訓練所
+menu	Factory	工廠
+menu	Pub	酒館
+menu	Cat Paw Caravan	貓咪手商隊
+say	[Traveler Ichack]\nAh~ That's a beautiful building.\nIt's said they discuss important things...	[冒險家 阿蘇]\n啊～那是一棟很漂亮的建築。\n聽說他們會在那裡討論重要的事情……
+say	[Traveler Ichack]\nPlease make sure you signed in at the {*}, otherwise you'll get in trouble.\nGo directly north from here and you can't miss it.	[冒險家 阿蘇]\n記得一定要去{*}登記，不然你會惹上麻煩。\n從這裡往北直走就看得到了。
+say	[Traveler Ichack]\nThe Sapha tribe is so weird. How can they sleep in there?	[冒險家 阿蘇]\n邪派真奇怪，他們怎麼有辦法睡在那種地方？
+say	[Traveler Ichack]\nYou don't understand?\nYou won't believe me until you see it! Go see it for yourself!	[冒險家 阿蘇]\n你聽不懂？\n不親眼看到你是不會相信的！自己去看看吧！
+say	[Traveler Ichack]\nThe residential area is divided into 2 areas.\nThe {*} is around 7 o'clock, and the \n{*} is around 1 o'clock.	[冒險家 阿蘇]\n住宅區分成兩區。\n{*}在7點鐘方向，\n{*}在1點鐘方向。
+say	[Traveler Ichack]\nBecause of the dangers here, we need better security...\nHave you ever been to the \n{*}? The training guards seem to never sleep!	[冒險家 阿蘇]\n這裡很危險，所以需要更好的保全……\n你去過{*}嗎？\n那些受訓的守衛好像都不用睡覺！
+say	[Traveler Ichack]\nThis is one of the most important reasons why they live here.\nIf you go to the {*}, you can see the recently refined Bradium.	[冒險家 阿蘇]\n這是他們住在這裡最重要的原因之一。\n到{*}去，就能看到剛提煉好的鈽鐳。
+say	[Traveler Ichack]\nAlthough I arrived here as the first adventurer, the owner of the pub was the first person here.\n{*} is located underground in the lower residential area.\nHe might have some valuable information for you.	[冒險家 阿蘇]\n雖然我是第一個抵達這裡的冒險家，不過酒館老闆才是第一個來到這裡的人。\n{*}在下層住宅區的地下。\n他說不定有對你很有用的情報。
+say	[Traveler Ichack]\nThe {*} don't seem to have a good relationship with the Sapha like we do.\nPerhaps it's because trading is involved.\nPoor cats. They must be shivering from the cold out there.	[冒險家 阿蘇]\n{*}跟邪派的關係好像不像我們這麼好。\n大概是因為牽扯到交易吧。\n可憐的貓咪，在外面一定冷得發抖。
+say	[Traveler Ichack]\nYou can find their caravan just outside the gates.	[冒險家 阿蘇]\n他們的商隊就在城門外面。
+term	Diel	狄奧
+term	lower residential area	下層住宅區
+term	upper area	上層區
+term	training room	訓練所
+term	factory	工廠
+term	Bumen Florine's pub	布門．弗洛林的酒館
+term	cats	貓咪們
+say	[Eclage Guard]\nWelcome, Adventurer. This is the plaza of Eclage, a great and sacred tree. How can I help you?	[埃克拉珠護衛]\n歡迎，冒險家。這裡是偉大的聖樹埃克拉珠的廣場。\n有什麼需要幫忙的嗎？
+menu	Palace	王宮
+menu	Orb	寶珠
+menu	Store	商店
+menu	Prison	監獄
+menu	Clinic	診所
+menu	Finish the conversation	結束對話
+say	[Eclage Guard]\nOur great king, courageous generals, and scholars are all staying at the palace.\nThe palace is located at the top of Eclage. We usually fly there, but I see you don't have wings. Follow the path on your right then. It will lead you to the palace.	[埃克拉珠護衛]\n我們偉大的國王、英勇的將軍和學者們都住在王宮裡。\n王宮在埃克拉珠的最頂端。我們平常都是飛上去的，不過我看你沒有翅膀，那就沿著右邊的路走吧，會通到王宮。
+say	[Eclage Guard]\nThe Orb behind me is like a symbol of us Laphines.\nIt's filled with great and mysterious power. We always keep an eye on it and guard it carefully.	[埃克拉珠護衛]\n我身後的寶珠，就像是我們守護精靈的象徵。\n裡面充滿了偉大而神祕的力量。我們隨時都盯著它，小心守護著。
+say	[Eclage Guard]\nThis is the plaza of Eclage. You'll find everything you need around here.	[埃克拉珠護衛]\n這裡是埃克拉珠的廣場。你需要的東西在這附近都找得到。
+say	[Eclage Guard]\nPrison is a place for criminals. Why would an adventurer like you go there?\nWell, it's a little suspicious...but I'll tell you the location. Follow the path on your left. They don't let anyone in though.	[埃克拉珠護衛]\n監獄是關犯人的地方，像你這樣的冒險家去那裡做什麼？\n嗯，是有點可疑……不過我還是告訴你位置吧。沿著左邊的路走。不過他們不會讓任何人進去的。
+say	[Eclage Guard]\nAll your pain and weariness melt away in the arms of nature. Restore your mind and body at Eclage Clinic.\nFollow the path on your left.	[埃克拉珠護衛]\n在大自然的懷抱中，所有的痛苦和疲憊都會消失。\n到埃克拉珠診所恢復你的身心吧。\n沿著左邊的路走就到了。
+say	[Eclage Guard]\nHaven't you seen our decorations for Yai? Take a trip outside. You'll see our residential area.	[埃克拉珠護衛]\n你還沒看過我們為亞伊節準備的裝飾嗎？到外面走走吧，就能看到我們的住宅區。
+say	[Einbroch Guide]\nWelcome\nto ^8B4513Einbroch^000000,\nthe City of Steel.\nPlease ask me if you\nhave any questions.	[艾音布羅克 解說員]\n歡迎來到鋼鐵之都^8B4513艾音布羅克^000000。\n有任何問題都可以問我。
+menu	[ Airport ]	[ 機場 ]
+menu	[ Factory ]	[ 工廠 ]
+menu	[ Plaza ]	[ 廣場 ]
+menu	[ Train Station ]	[ 火車站 ]
+menu	[ Laboratory ]	[ 研究所 ]
+menu	[ Monument ]	[ 紀念碑 ]
+menu	[ Blacksmith Guild ]	[ 鐵匠公會 ]
+menu	[ Gunslinger Guild ]	[ 神槍手公會 ]
+say	[Einbroch Guide]\nThe {*} is located\nin the northwestern part\nof the city. There you can\nsee our city's pride and joy, the Airship. Remember that you must pay admission to board the Airship.	[艾音布羅克 解說員]\n{*}位在城市的西北邊。\n在那裡可以看到我們城市的驕傲──飛空艇。\n記得搭飛空艇要先付費喔。
+say	[Einbroch Guide]\nThe {*}, perhaps the\nmost important facility in\nEinbroch, is located in the\nsouthern part of the city.	[艾音布羅克 解說員]\n{*}大概是艾音布羅克最重要的設施，\n位在城市的南邊。
+say	[Einbroch Guide]\nThe {*}, our biggest\nshopping district, can be\nfound just east from the\ncenter of Einbroch.	[艾音布羅克 解說員]\n我們最大的購物區{*}，\n就在艾音布羅克市中心的東邊。
+say	[Einbroch Guide]\nThe {*} is east of\nthe Plaza and offers top\ncaliber accomodations.\nThere, you can enjoy your\nstay in Einbroch in comfort~	[艾音布羅克 解說員]\n{*}在廣場的東邊，\n提供頂級的住宿。\n在那裡可以舒舒服服地享受艾音布羅克之旅～
+say	[Einbroch Guide]\nThe {*} is\nlocated in the northeast\npart of Einbroch. Trains\nrunning between here\nand Einbech run all day\nlong, everyday.	[艾音布羅克 解說員]\n{*}位在艾音布羅克的東北邊。\n往返這裡和艾音貝赫的火車每天整天都有班次。
+say	[Einbroch Guide]\nThe {*} is\nlocated north from the\nPlaza. There you can\npurchase weapons for\nyour personal use.	[艾音布羅克 解說員]\n{*}在廣場的北邊。\n在那裡可以買到自己要用的武器。
+say	[Einbroch Guide]\nThe {*} is an\nannex of the Factory and\nis located in the southwest\nsector of Einbroch.	[艾音布羅克 解說員]\n{*}是工廠的附屬設施，\n位在艾音布羅克的西南區。
+say	[Einbroch Guide]\nI will mark the location\nof the {*}\non your mini-map.\nWould you like to check any other locations?	[艾音布羅克 解說員]\n我幫你在小地圖上標出\n{*}\n的位置。\n還想查詢其他地點嗎？
+say	[Einbroch Guide]\nThe {*} is\nlocated in the southeast\npart of Einbroch. You can\nupgrade your equipment\nby using their services.	[艾音布羅克 解說員]\n{*}位在艾音布羅克的東南邊。\n可以利用他們的服務來強化你的裝備。
+menu	[ Armsmith ]	[ 武器鍛造師 ]
+menu	[ Kafra Employees ]	[ 卡普拉職員 ]
+menu	[ Eden Teleport Officer ]	[ 伊甸園傳送師 ]
+say	[Einbroch Guide]\nYou may go to ^FF1493Manthasman^000000,\nthe ^FF1493Armsmith^000000\non the 1st basement floor in the Blacksmith Guild.	[艾音布羅克 解說員]\n你可以去找鐵匠公會地下1樓的^FF1493武器鍛造師^000000──^FF1493曼塔斯曼^000000。
+say	[Einbroch Guide]\nI will mark the locations\nof the ^DA70D6Kafra Employees^000000\non your mini-map.\nWould you like to check any other locations?	[艾音布羅克 解說員]\n我幫你在小地圖上標出\n^DA70D6卡普拉職員^000000\n的位置。\n還想查詢其他地點嗎？
+say	[Einbroch Guide]\nYou can find\nthe ^CD1039Eden Teleport Officer^000000\non the 1st floor of the Gunslinger Guild.	[艾音布羅克 解說員]\n^CD1039伊甸園傳送師^000000在神槍手公會的1樓。
+say	[Einbroch Guide]\nI'll remove the marks from your mini-map.\nDo you need any other help?	[艾音布羅克 解說員]\n小地圖上的標記都幫你清掉了。\n還需要其他幫忙嗎？
+say	[Einbroch Guide]\nHave a safe journey!	[艾音布羅克 解說員]\n祝你一路平安！
+say	[Einbech Guide]\nWelcome to ^8B4513Einbech^000000,\nthe Mining Town. We're\nhere to assist tourists,\nso if you have any questions,\nplease feel free to ask us.	[艾音貝赫 解說員]\n歡迎來到採礦村^8B4513艾音貝赫^000000。\n我們在這裡為觀光客服務，\n有任何問題都歡迎問我們。
+menu	[ Mine ]	[ 礦坑 ]
+say	[Einbech Guide]\nThe {*} is located\nin the southern part of\nEinbech. It's a nice place\nto relax after a long day.	[艾音貝赫 解說員]\n{*}位在艾音貝赫的南邊。\n辛苦了一整天，很適合到那裡休息。
+say	[Einbech Guide]\nYou can find the {*} in the center of\nEinbech. There, you can\npurchase any tools you\nmight need for your travels.	[艾音貝赫 解說員]\n{*}就在艾音貝赫的中央。\n在那裡可以買到旅途上需要的各種道具。
+say	[Einbech Guide]\nThe {*} are\nlocated in the northwest\nand northeast parts of\nEinbech. There, you can\ntake a train to Einbroch.	[艾音貝赫 解說員]\n{*}位在艾音貝赫的西北邊和東北邊。\n在那裡可以搭火車到艾音布羅克。
+say	[Einbech Guide]\nThe {*}, which is\nEinbech's major industry,\nis located in the northern\npart of this town. It's where\nwe get all our ores, although monsters get in the miners' way.	[艾音貝赫 解說員]\n艾音貝赫的主要產業{*}，\n位在村子的北邊。\n我們所有的礦石都是從那裡挖出來的，不過魔物常常妨礙礦工工作。
+say	[Einbech Guide]\nI will mark the location\nof the ^FF1493Kafra Employee^000000\non your mini-map.\nWould you like to check any other locations?	[艾音貝赫 解說員]\n我幫你在小地圖上標出\n^FF1493卡普拉職員^000000\n的位置。\n還想查詢其他地點嗎？
+say	[Einbech Guide]\nI'll remove the marks from your mini-map.\nDo you need any other help?	[艾音貝赫 解說員]\n小地圖上的標記都幫你清掉了。\n還需要其他幫忙嗎？
+say	[Einbech Guide]\nHave a safe journey!	[艾音貝赫 解說員]\n祝你一路平安！
+term	Airport	機場
+term	Factory	工廠
+term	Plaza	廣場
+term	Hotel	飯店
+term	Train Station	火車站
+term	Laboratory	研究所
+term	Monument	紀念碑
+term	Blacksmith Guild	鐵匠公會
+term	Gunslinger Guild	神槍手公會
+term	Armsmith	武器鍛造師
+term	Eden Teleport Officer	伊甸園傳送師
+term	Train Stations	火車站
+term	Mine	礦坑
+say	[He Yuen Zhe]\nNi Hao!\nWelcome to ^8B4513Kunlun^000000~\nTake a walk around and experience\nthe ancient history and tradition\nof our breath taking city.	[賀元哲]\n你好！\n歡迎來到^8B4513崑崙^000000～\n四處走走，體驗這座壯麗城市的悠久歷史和傳統吧。
+say	[He Yuen Zhe]\nI am responsible for helping you\nwith any questions you may have.\nPlease feel free to ask me anything.	[賀元哲]\n我負責回答你的各種問題。\n有什麼想知道的，儘管問我。
+menu	[ Chief's Residence ]	[ 村長家 ]
+menu	[ Wine Maker ]	[ 釀酒師 ]
+menu	[ Kunlun Envoy ]	[ 崑崙宣傳使臣 ]
+say	[He Yuen Zhe]\nI'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[賀元哲]\n小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[He Yuen Zhe]\nBon voyage!	[賀元哲]\n一路順風！
+say	[He Yuen Zhe]\nThe {*} is\nmarked on your mini-map.\nCheck your mini-map.\nIs there anything else I can do for you?	[賀元哲]\n{*}的位置已經標在小地圖上了。\n請看一下小地圖。\n還有什麼需要幫忙的嗎？
+term	Chief's Residence	村長家
+term	Wine Maker	釀酒師
+term	Kunlun Envoy	崑崙宣傳使臣
+say	[Hugel Guide Granny]\nOh, hello~ you are one energetic adventurer.\nWelcome to ^8B4513Hugel^000000. I am honored to guide you in this beautiful village.\nIf this is the first time for you to use the guide services, you should ask a lot of questions.	[毀葛 阿媽解說員]\n哎呀，你好～真是個有精神的冒險家。\n歡迎來到^8B4513毀葛^000000。能為你介紹這個美麗的村子，是我的榮幸。\n如果是第一次使用導覽服務，就多問一點吧。
+menu	[ Church ]	[ 教堂 ]
+menu	[ Inn ]	[ 旅館 ]
+menu	[ Pub ]	[ 酒館 ]
+menu	[ Bingo Game Room ]	[ 賓果遊戲室 ]
+menu	[ ^3131FFHunter Guild^000000 ]	[ ^3131FF獵人公會^000000 ]
+menu	[ Party Supplies Shop ]	[ 派對用品店 ]
+menu	[ ^3131FFShrine Expedition^000000 ]	[ ^3131FF神殿調查隊^000000 ]
+say	[Hugel Guide Granny]\nWell, to me, this {*} is rather like a place for old folks like me, you know...	[毀葛 阿媽解說員]\n唉，對我來說，這個{*}比較像是我們這種老人家去的地方啦……
+say	[Hugel Guide Granny]\nPudding rather than praise.\nYou'd better unpack your stuff at the {*} first before you start looking around this village.	[毀葛 阿媽解說員]\n與其說好聽話，不如給布丁實在。\n在村子裡到處逛之前，最好先到{*}把行李放下來。
+say	[Hugel Guide Granny]\nYes, when you travel, you want to drop by a {*} and make new friends.\nGo east from here, then you will arrive at the pub.	[毀葛 阿媽解說員]\n對啊，出門旅行就是要去{*}坐坐，交些新朋友。\n從這裡往東走，就會到酒館了。
+say	[Hugel Guide Granny]\nA while ago, strangers came to the village and built that strange {*} kind of thing...\nWhat do they call it? Airship?	[毀葛 阿媽解說員]\n前陣子有一群外地人來到村子，蓋了那個奇怪的{*}什麼的……\n叫什麼來著？飛空艇？
+say	[Hugel Guide Granny]\nWell, we have a {*} in the center of the village.\nBut I don't know if there is any weapon that you find useful.	[毀葛 阿媽解說員]\n嗯，村子中央有一間{*}。\n不過不知道有沒有你用得上的武器就是了。
+say	[Hugel Guide Granny]\nYes, I love Hugel brand Red Potions. I haven't tasted Red Potions from any other brands yet...hohoho. \nThe {*} is located in the center of village.	[毀葛 阿媽解說員]\n對啊，我最愛毀葛牌的紅色藥水了。別家的紅色藥水我還沒喝過呢……呵呵呵。\n{*}就在村子中央。
+say	[Hugel Guide Granny]\nI will mark the location\nof the {*}\non your mini-map.	[毀葛 阿媽解說員]\n我幫你在小地圖上標出\n{*}\n的位置。
+say	[Hugel Guide Granny]\nOh, are you an aspiring Hunter?\nThen head northeast following the beach, then you will find the {*}.	[毀葛 阿媽解說員]\n喔，你想當獵人嗎？\n那就沿著海邊往東北走，就會找到{*}了。
+say	[Hugel Guide Granny]\nI heard that the \n{*} is staying in a house at the west.\nThey have put some kind of sign in the middle of village, so I guess that they are hiring people for something...\nI wonder what they are doing in here... hmmm.	[毀葛 阿媽解說員]\n聽說{*}住在西邊的一棟房子裡。\n他們在村子中間立了個告示牌，大概是在招人做什麼事吧……\n不知道他們來這裡做什麼呢……嗯。
+menu	[ Monster Race Arena ]	[ 魔物賽跑場 ]
+menu	[ Cool Event Corp. Staff ]	[ 准它企劃公司職員 ]
+say	[Hugel Guide Granny]\nI also like playing Monster Race games. It is pretty fun, you know?\nOh, you haven't tried it yet? No~ you'd better try. Trust me, you will like it.	[毀葛 阿媽解說員]\n我也很喜歡玩魔物賽跑喔，很好玩的，你知道嗎？\n喔，你還沒玩過？不行不行～一定要試試看。相信我，你會喜歡的。
+say	[Hugel Guide Granny]\nI will mark the location\nof the ^DA70D6Cool Event Corp. Staff^000000\non your mini-map.	[毀葛 阿媽解說員]\n我幫你在小地圖上標出\n^DA70D6准它企劃公司職員^000000\n的位置。
+say	[Hugel Guide Granny]\nI'll remove the marks from your mini-map.\nIs there anything else I can do for you?	[毀葛 阿媽解說員]\n小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Hugel Guide Granny]\nHo ho ho ~!\nGuiding is very interesting.	[毀葛 阿媽解說員]\n呵呵呵～！\n當導覽員真是有趣。
+say	[Rich King]\nWhat business do you have\nin this countryside village?	[解說員阿公]\n你來這種鄉下村子有什麼事？
+say	[Rich King]\nThis is ^8B4513Hugel^000000\nin the Schwarzwald Republic.\nYou are very honored to receive guidance from a great person like me.	[解說員阿公]\n這裡是秀發茲發德共和國的^8B4513毀葛^000000。\n能讓我這麼偉大的人物為你導覽，你應該感到很光榮。
+menu	[ Hunter Guild ]	[ 獵人公會 ]
+menu	[ Shrine Expedition ]	[ 神殿調查隊 ]
+say	[Rich King]\nI'll remove the marks from your mini-map.\nI know you're curious but you need to stop bugging me.	[解說員阿公]\n小地圖上的標記都幫你清掉了。\n我知道你很好奇，不過別再來煩我了。
+say	[Rich King]\nI'm getting a little bit hungry after working so hard...\nI am eager to eat something!	[解說員阿公]\n這麼賣力工作，肚子都有點餓了……\n好想吃點東西啊！
+say	[Rich King]\nI will mark the location\nof the {*}.\nDo you want to know more locations?\nAre you going to keep bugging me and make me get upset?	[解說員阿公]\n我幫你標出\n{*}\n的位置。\n還想知道其他地點嗎？\n你是打算一直煩我，把我惹毛嗎？
+term	Church	教堂
+term	Inn	旅館
+term	Pub	酒館
+term	Bingo Game Room	賓果遊戲室
+term	Hunter Guild	獵人公會
+term	Party Supplies Shop	派對用品店
+term	Shrine Expedition	神殿調查隊
+say	[Juno Guide]\nA place that takes the vision of the future, and gives it form in the present. Welcome to\nthe city of ^8B4513Juno^000000!	[朱諾 解說員]\n把對未來的想像，化為眼前的現實。\n歡迎來到^8B4513朱諾^000000！
+menu	[ Forge ]	[ 鍛造所 ]
+menu	[ Government Building ]	[ 政府大樓 ]
+menu	[ Street of Book Stores ]	[ 書店街 ]
+menu	[ Inn & Pub ]	[ 旅館與酒館 ]
+menu	[ Sage Castle ]	[ 賢者城 ]
+menu	[ Monster Academy ]	[ 魔物學院 ]
+menu	[ Library of the Republic ]	[ 共和國圖書館 ]
+menu	[ Juphero Plaza ]	[ 朱斐洛廣場 ]
+menu	[ Monster Museum ]	[ 魔物博物館 ]
+menu	[ Schweicherbil Magic Academy ]	[ 史威伽伯魔法學院 ]
+say	[Juno Guide]\nI will mark the location of the\non your mini-map.\nWould you like to check any other locations?	[朱諾 解說員]\n我幫你在小地圖上標出\n的位置。\n還想查詢其他地點嗎？
+say	[Juno Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[朱諾 解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Juno Guide]\nHave fun on your adventures!	[朱諾 解說員]\n祝你冒險愉快！
+say	[Juno Guide]\nI will mark the location\nof the {*}\non your mini-map.\nWould you like to check any other locations?	[朱諾 解說員]\n我幫你在小地圖上標出\n{*}\n的位置。\n還想查詢其他地點嗎？
+term	Forge	鍛造所
+term	Government Building	政府大樓
+term	Street of Book Stores	書店街
+term	Inn & Pub	旅館與酒館
+term	Sage Castle	賢者城
+term	Monster Academy	魔物學院
+term	Juno Library	朱諾圖書館
+term	Juphero Plaza	朱斐洛廣場
+term	Monster Museum	魔物博物館
+term	Schweicherbil Magic Academy	史威伽伯魔法學院
+say	[Lighthalzen Guide]\nWelcome to ^8B4513Lighthalzen^000000,\nthe Corporation City-State.\nIf you need any guidance\naround the city, feel free\nto ask me and I'll do my\nvery best to help you.	[里希塔樂鎮 解說員]\n歡迎來到企業之都^8B4513里希塔樂鎮^000000。\n需要城裡的導覽的話，請儘管問我，\n我會盡全力幫你。
+say	[Lighthalzen Guide]\nPlease be aware that I'm\nin charge of providing info\nregarding the West District\nof ^8B4513Lighthalzen^000000. Now, please\nselect the location that you'd\nlike to learn more about.	[里希塔樂鎮 解說員]\n請注意，我負責的是^8B4513里希塔樂鎮^000000西區的導覽。\n請選擇你想了解的地點。
+menu	[ Bank ]	[ 銀行 ]
+menu	[ Department Store ]	[ 百貨公司 ]
+menu	[ Police Station ]	[ 警察局 ]
+menu	[ Jewelry Store ]	[ 珠寶店 ]
+menu	[ Cool Event Corp. ]	[ 准它企劃公司 ]
+menu	[ Somatology Laboratory ]	[ 生體工學研究所 ]
+menu	[ Alchemist Association ]	[ 鍊金術師協會 ]
+menu	[ Seiayablem ]	[ 世亞布連 ]
+menu	[ Pet Groomer ]	[ 寵物商人 ]
+say	[Lighthalzen Guide]\nYou may go to Fulerr,\nthe ^0A9696Armsmith^000000\non the 1st floor of the Weapon Shop.	[里希塔樂鎮 解說員]\n你可以去找武器店1樓的^0A9696武器鍛造師^000000保洛。
+say	[Lighthalzen Guide]\n^4B0082Seiyablem^000000 adds\nsockets on your items\non the 1st floor\nof the Weapon Shop.	[里希塔樂鎮 解說員]\n^4B0082世亞布連^000000在武器店1樓，\n可以幫你的道具打洞。
+say	[Lighthalzen Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[里希塔樂鎮 解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Lighthalzen Guide]\nEnjoy your adventures!	[里希塔樂鎮 解說員]\n祝你冒險愉快！
+say	[Lighthalzen Guide]\nI will mark the location\nof {*}\non your mini-map.\nWould you like to check any other locations?	[里希塔樂鎮 解說員]\n我幫你在小地圖上標出\n{*}\n的位置。\n還想查詢其他地點嗎？
+term	Bank	銀行
+term	Department Store	百貨公司
+term	Police Station	警察局
+term	Jewelry Store	珠寶店
+term	Cool Event Corp.	准它企劃公司
+term	Somatology Laboratory	生體工學研究所
+term	Alchemist Association	鍊金術師協會
+term	Pet Groomer	寵物商人
+term	Cool Event Corp. Staff	准它企劃公司職員
+say	[Representative]\nWelcome to ^8B4513Luoyang^000000,\nan ancient land with\na history full of tales\nof bravery.	[服務人員]\n歡迎來到^8B4513龍之城^000000，\n這片古老的土地上流傳著許多英勇的故事。
+say	[Representative]\nWe now provide an ocean lane to accomodate foreign travelers and intercultural exchange from which all can benefit.	[服務人員]\n我們現在開通了海上航線，方便外國旅客來訪，也促進彼此的文化交流，讓大家都能受惠。
+say	[Representative]\n^8B4513Luoyang^000000 is famous for\nits elaborate history, as well as specialties that are unique to this nation. Please take your time and enjoy your stay.	[服務人員]\n^8B4513龍之城^000000以悠久的歷史和這個國家獨有的特產聞名。\n請慢慢享受在這裡的時光。
+menu	[ Dragon Castle ]	[ 龍城 ]
+menu	[ Doctor's Office ]	[ 醫館 ]
+menu	[ City Hall ]	[ 官府 ]
+menu	[ Observatory ]	[ 觀星台 ]
+menu	[ Return to Alberta ]	[ 回艾爾貝塔 ]
+say	[Representative]\nThe {*} is located at ^0A82FF+^000000. It is where all the nobles reside, including our lord.\nSince you're an outsider, I guess it would be appropriate for you to visit our lord first.	[服務人員]\n{*}位在^0A82FF+^000000。\n包括我們的城主在內，所有的貴族都住在那裡。\n你是外地人，我想你最好先去拜見城主。
+say	[Representative]\nIt's a famous {*}\naccording to rumor it can cure all diseases. But I'm not sure if it's true or not.	[服務人員]\n這是一間有名的{*}，\n傳說能治好所有的疾病。不過是真是假我就不知道了。
+say	[Representative]\nWe have a {*} where the federal government operates.\nIt is located at ^008080+^000000.	[服務人員]\n我們這裡有{*}，是朝廷辦公的地方。\n位在^008080+^000000。
+say	[Representative]\nIf you have any problems,\nyou should talk with the\nemployees there.	[服務人員]\n如果遇到什麼問題，\n可以找那裡的官員談談。
+say	[Representative]\nThe {*} is located at ^55FF33+^000000.	[服務人員]\n{*}位在^55FF33+^000000。
+say	[Representative]\nYou will see\nmarvelous weapons forged\nby the well-experienced\nBlacksmiths of Luoyang.	[服務人員]\n在那裡可以看到經驗豐富的龍之城鐵匠打造的精良武器。
+say	[Representative]\nThe {*} is located at ^3355FF+^000000.	[服務人員]\n{*}位在^3355FF+^000000。
+say	[Representative]\nKnowing your enemy\nis half the battle!\nIt's also safer to prepare yourself than to be sorry later. Why don't you go check their supplies?	[服務人員]\n知己知彼，百戰百勝！\n事前做好準備，總比事後後悔來得安全。\n要不要去看看他們賣的補給品？
+say	[Representative]\nWhen you get tired during your trip, I suggest that you visit the {*}. It's located at ^00FF00+^000000.	[服務人員]\n旅途中累了的話，建議你去{*}休息。\n位在^00FF00+^000000。
+say	[Representative]\nThe Tavern is a good place\nto meet other tourists, as well as to hear of any news that may be helpful to know.	[服務人員]\n酒館是認識其他觀光客的好地方，\n也能打聽到一些有用的消息。
+say	[Representative]\nYou won't get a better view of the world than you can at the {*}.\nIt's a must see here.	[服務人員]\n世界上沒有比{*}更好的景觀了。\n來這裡一定要去看看。
+say	[Representative]\nIf you want to return to Alberta,\nfind the {*} outside town on the docks.	[服務人員]\n想回艾爾貝塔的話，\n到城外碼頭找{*}吧。
+say	[Representative]\nI'll remove all marks from your mini-map.	[服務人員]\n小地圖上的標記都幫你清掉了。
+say	[Representative]\nEnjoy your trip~!	[服務人員]\n祝你旅途愉快～！
+term	Dragon Castle	龍城
+term	Doctor's Office	醫館
+term	City Hall	官府
+term	Observatory	觀星台
+term	Girl	少女
+say	[Lutie Guide]\nWelcome to ^8B4513Lutie^000000,\nthe Snow Village.\nDo you need help navigating the village?	[薑餅城 解說員]\n歡迎來到白雪村落^8B4513薑餅城^000000。\n需要我幫你介紹村裡的設施嗎？
+menu	[ Gift Shop ]	[ 禮品店 ]
+menu	[ Santa's House ]	[ 聖誕老人之家 ]
+menu	[ Toy Factory ]	[ 玩具工廠 ]
+say	[Lutie Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[薑餅城 解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Lutie Guide]\nBe safe on your travels.	[薑餅城 解說員]\n旅途中請多保重。
+say	[Lutie Guide]\nLet me mark the location of {*}\n{*}^000000\non your mini-map.\nWould you like to check any other locations?	[薑餅城 解說員]\n我幫你在小地圖上標出{*}\n{*}^000000\n的位置。\n還想查詢其他地點嗎？
+term	Gift Shop	禮品店
+term	Santa's House	聖誕老人之家
+term	Toy Factory	玩具工廠
+say	[Malangdo Guide]\nNice to meet you, welcome to ^8C4210Malangdo^000000. The island of cat paw!\nNeed some guidance?	[綿綿島 解說員]\n很高興認識你，歡迎來到貓掌之島^8C4210綿綿島^000000！\n需要導覽嗎？
+menu	[ Major Facilities ]	[ 主要設施 ]
+menu	[ Trader & Assistant ]	[ 商人與助手 ]
+menu	Clear Mini-Map	清除小地圖標記
+menu	[ Cat Gamers Director ]	[ 隊長貓咪 ]
+menu	[ Special Vending Machine ]	[ 特產自動販賣機 ]
+menu	[ Coin Exchanger ]	[ 硬幣兌換員 ]
+menu	[ Starry Coral ]	[ 星星珊瑚 ]
+menu	[ Chief Thomas ]	[ 湯瑪士村長 ]
+menu	[ Stinky Merchant ]	[ 勢利眼商人 ]
+menu	[ Wandering Merchant ]	[ 流浪商人 ]
+menu	[ Inn Owner ]	[ 旅館老闆 ]
+menu	[ Storekeeper ]	[ 守倉員 ]
+menu	[ Portali ]	[ 波特力 ]
+menu	[ Clink ]	[ 貓噹噹 ]
+menu	[ Holink ]	[ 霍林克 ]
+menu	[ Roving Merchant ]	[ 浪跡商人 ]
+say	[Malangdo Guide]\nI will remove all marks from your Mini-Map.\nNeed more help?	[綿綿島 解說員]\n小地圖上的標記都幫你清掉了。\n還需要其他幫忙嗎？
+say	[Malangdo Guide]\nI wish you a pleasant trip.	[綿綿島 解說員]\n祝你旅途愉快。
+say	[Malangdo Guide]\nI will show you the location of the {*}\nDo you need other information?	[綿綿島 解說員]\n我幫你標出{*}的位置。\n還需要其他資訊嗎？
+term	Cat Gamers Director	隊長貓咪
+term	Special Vending Machine	特產自動販賣機
+term	Coin Exchanger	硬幣兌換員
+term	Starry Coral	星星珊瑚
+term	Chief Thomas	湯瑪士村長
+term	Stinky Merchant	勢利眼商人
+term	Wandering Merchant	流浪商人
+term	Inn Owner	旅館老闆
+term	Storekeeper	守倉員
+term	Portali	波特力
+term	Clink	貓噹噹
+term	Holink	霍林克
+term	Roving Merchant	浪跡商人
+say	[Port Malaya Guide]\nWelcome to ^8B4513Port Malaya^000000, the Breathing Village.\nWhere cultures and legends come to life!\nDo you need help navigating the village?	[馬來港導覽員]\n歡迎來到會呼吸的村落^8B4513馬來港^000000。\n這裡是文化與傳說活起來的地方！\n需要我幫你介紹村裡的設施嗎？
+menu	[ Inn & Tavern ]	[ 旅館與酒館 ]
+menu	[ Hospital ]	[ 醫院 ]
+menu	[ Park ]	[ 公園 ]
+menu	[ Harbor ]	[ 港口 ]
+say	[Port Malaya Guide]\nI'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[馬來港導覽員]\n小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Port Malaya Guide]\nI hope you enjoy your journey.	[馬來港導覽員]\n希望你旅途愉快。
+say	[Port Malaya Guide]\nThe {*} {*}\nmarked on your mini-map.\nCheck your mini-map.\nIs there anything else I can do for you?	[馬來港導覽員]\n{*}{*}\n已經標在小地圖上了。\n請看一下小地圖。\n還有什麼需要幫忙的嗎？
+term	Inn & Tavern	旅館與酒館
+term	Hospital	醫院
+term	Park	公園
+term	Harbor	港口
+say	[Raffoh]\nLaoh~!\nWelcome to the Village of Mora.\nI can tell you whatever you want to know about the village~!	[拉佛]\n拉喔～！\n歡迎來到穆拉村。\n村子裡的事，你想知道什麼我都可以告訴你～！
+menu	[ Residences ]	[ 住宅區 ]
+menu	[ Stores ]	[ 商店 ]
+menu	[ Warehouse ]	[ 倉庫 ]
+menu	Remove markers from the mini-map	清除小地圖上的標記
+menu	Quit	離開
+say	[Raffoh]\nLaoh~!\nWe have an {*} but we can't make travelers sleep like Raffles...\nGet some rest!	[拉佛]\n拉喔～！\n我們有{*}，可是沒辦法讓旅客像草精族一樣睡覺……\n好好休息吧！
+say	[Raffoh]\nLaoh~!\n{*} is where Raffles' houses are...\nBut keep the noise down because people are asleep~!	[拉佛]\n拉喔～！\n{*}是草精族住的地方……\n不過要小聲一點，大家都在睡覺喔～！
+say	[Raffoh]\nLaoh~!\nIf you are looking for souvenirs, you can buy some in this {*}.	[拉佛]\n拉喔～！\n想找紀念品的話，可以在這個{*}買。
+say	[Raffoh]\nLaoh~!\n{*} is where they keep all kinds of packages and groceries.\nThere are many things that don't belong to the Raffles, so be careful!	[拉佛]\n拉喔～！\n{*}是存放各種包裹和食材的地方。\n那裡有很多東西不是草精族的，要小心喔！
+say	[Raffoh]\nLaoh~! I'm removing them all~!	[拉佛]\n拉喔～！全部幫你清掉囉～！
+say	[Raffoh]\nLaoh~!\nWhat kinds of sports are popular in your homeland?	[拉佛]\n拉喔～！\n你的家鄉流行什麼運動呢？
+say	[Raffuh]\nUh...\nThis, this is the Village of Mora.\nUh... which place do you want to know about?	[拉胡]\n呃……\n這、這裡是穆拉村。\n呃……你想知道哪個地方？
+say	[Raffuh]\nUh...\nAre, are you sleepy?\nYou can sleep {*} uh!! Put your stuff down uh! And-- and---	[拉胡]\n呃……\n你、你想睡覺嗎？\n可以睡{*}喔！！把東西放下來喔！然後──然後───
+say	[Raffuh]\nUh...\nWhy are you trying to find out {*} I live--?\nUh, no... I'd like to live with my friends--	[拉胡]\n呃……\n你為什麼想知道我住在{*}──？\n呃，不是啦……我想跟朋友住在一起──
+say	[Raffuh]\nUh...\nThere are a lot of things in those {*}-- oh, there is a hot spring also uh!	[拉胡]\n呃……\n那些{*}裡有很多東西──喔，還有溫泉喔！
+say	[Raffuh]\nUh...\nYou can't just march into the {*}, or you'll be in trouble--\nMany of the things there are from outside the village-- Raffuh has been in trouble several times--	[拉胡]\n呃……\n你不能隨便闖進{*}，不然會惹上麻煩──\n那裡很多東西都是從村子外面來的──拉胡已經惹過好幾次麻煩了──
+say	[Raffuh]\nAre you sure you want them removed?	[拉胡]\n你確定要清掉嗎？
+say	[Raffuh]\nUh...\nBeing a guide doesn't help much with my social phobia--	[拉胡]\n呃……\n當導覽員對我的社交恐懼症一點幫助都沒有──
+say	[Raffla]\nLala!\nWelcome to the Village of Mora la!\nIf you need to know anything about the village, just ask me la!	[拉芙拉]\n啦啦！\n歡迎來到穆拉村啦！\n村子裡的事想知道什麼，儘管問我啦！
+menu	Quit.	離開。
+say	[Raffla]\nLala!\n{*} is where travelers can rest la!\nThe innkeeper is very kind, so try to talk to him a lot la!	[拉芙拉]\n啦啦！\n{*}是旅客休息的地方啦！\n旅館老闆人很好，多跟他聊聊啦！
+say	[Raffla]\nLala!\n{*} is where Raffles live la!\nHead over there la!	[拉芙拉]\n啦啦！\n{*}是草精族住的地方啦！\n快過去看看啦！
+say	[Raffla]\nLala!\nSo you want to buy something la?\nThere are a lot of {*}, so check them out la!	[拉芙拉]\n啦啦！\n你想買東西啦？\n這裡有很多{*}，去逛逛啦！
+say	[Raffla]\nLala!\nThe {*} is where you keep your valuables la!\nBe careful so you don't get robbed la!	[拉芙拉]\n啦啦！\n{*}是存放貴重物品的地方啦！\n小心不要被偷啦！
+say	[Raffla]\nOkay, I'll remove all the markers from the map la!	[拉芙拉]\n好，我把地圖上的標記全部清掉啦！
+say	[Raffla]\nLala!\nI really don't know how my family ends up doing these things la!	[拉芙拉]\n啦啦！\n我真搞不懂我們家的人怎麼老是在做這種事啦！
+say	[Raffli]\nLali?\nWelcome to the Village of Mora.\nIf you need to know anything about the village, just ask me.	[拉芙莉]\n拉哩？\n歡迎來到穆拉村。\n村子裡的事想知道什麼，儘管問我。
+say	[Raffli]\nLali?\n{*} is where travelers can rest.\nThe innkeeper is very kind, so get to know him.	[拉芙莉]\n拉哩？\n{*}是旅客休息的地方。\n旅館老闆人很好，去認識一下他吧。
+say	[Raffli]\nLali?\n{*} is where Raffles live.\nAre you coming to Raffli's house li? I'm so happy.	[拉芙莉]\n拉哩？\n{*}是草精族住的地方。\n你要來拉芙莉家玩嗎哩？我好開心。
+say	[Raffli]\nLali?\nThere are a lot of things I want to buy.\nYou can find tons of {*} to eat and shop, and tons of things to buy.	[拉芙莉]\n拉哩？\n我好多東西想買喔。\n這裡有一大堆可以吃東西、逛街的{*}，還有一大堆東西可以買。
+say	[Raffli]\nLali?\nThe {*} is where you keep your valuables.\nBut don't get robbed.	[拉芙莉]\n拉哩？\n{*}是存放貴重物品的地方。\n不過不要被偷了喔。
+say	[Raffli]\nI'll remove all the markers.	[拉芙莉]\n我把標記全部清掉了。
+say	[Raffli]\nLali?\nBrother seems to be upset today li. Did I do anything wrong?	[拉芙莉]\n拉哩？\n哥哥今天好像心情不好哩。我是不是做錯什麼了？
+term	This	這裡
+term	district	區域
+term	here	這裡
+term	where	哪裡
+term	stores	商店
+term	warehouse	倉庫
+term	stores and cafes	商店和咖啡廳
+term	Warehouse	倉庫
+term	places	地方
+say	[Moscovia Guide]\nA paradise on the sea,\nbeautiful waves and warm sunshine.\n^8B4513Moscovia^000000 is waiting for you.\nI'm supporting to offer information about here.\nIf you want to ask anything just feel free tell me.	[莫斯科比亞 解說員]\n海上的樂園，美麗的海浪和溫暖的陽光。\n^8B4513莫斯科^000000正在等著你。\n我負責提供這裡的資訊。\n有什麼想問的，儘管告訴我。
+menu	[ Palace ]	[ 皇宮 ]
+menu	[ Chapel ]	[ 禮拜堂 ]
+menu	[ Armor Shop ]	[ 防具店 ]
+say	[Moscovia Guide]\nThe ^0000FFKafra Employee^000000 has\nbeen marked on your mini-map\nCheck your mini-map.\nDo you need anything else?	[莫斯科比亞 解說員]\n^0000FF卡普拉職員^000000的位置已經標在小地圖上了。\n請看一下小地圖。\n還需要什麼嗎？
+say	[Moscovia Guide]\nIn the {*} you will find our Lord the Czar and other servants.	[莫斯科比亞 解說員]\n在{*}裡可以見到我們的沙皇陛下和其他侍從。
+say	[Moscovia Guide]\nThe {*} is located here.	[莫斯科比亞 解說員]\n{*}就在這裡。
+say	[Moscovia Guide]\nYou can buy weapons from the best craftsmen in Moscovia if you go to the {*}.	[莫斯科比亞 解說員]\n到{*}去，就能買到莫斯科最優秀工匠打造的武器。
+say	[Moscovia Guide]\nYou will find only the best gear at the Moscovia {*}.	[莫斯科比亞 解說員]\n在莫斯科的{*}，只買得到最好的裝備。
+say	[Moscovia Guide]\nThe {*} is located just south from the center of town.\nYou can find all sorts of things you need for your travels.	[莫斯科比亞 解說員]\n{*}就在鎮中心的南邊。\n旅途上需要的各種東西都買得到。
+say	[Moscovia Guide]\nThe Inn {*} is just north from the center of town.\nIf you need to rest, there is no better place to stay.	[莫斯科比亞 解說員]\n{*}旅館就在鎮中心的北邊。\n想休息的話，沒有比那裡更好的地方了。
+say	[Moscovia Guide]\nYou can find the\n{*} at the docks if\nyou want to return to Alberta.	[莫斯科比亞 解說員]\n想回艾爾貝塔的話，\n可以到碼頭找{*}。
+say	[Moscovia Guide]\nI'll remove all marks from your mini-map.	[莫斯科比亞 解說員]\n小地圖上的標記都幫你清掉了。
+say	[Moscovia Guide]\nEnjoy your trip~!	[莫斯科比亞 解說員]\n祝你旅途愉快～！
+term	Palace	皇宮
+term	Chapel	禮拜堂
+term	Armor Shop	防具店
+term	Sticky Herb Tree	黏黏草樹
+term	Moscovia P.R. Officer	莫斯科宣傳使節
+say	[Niflheim Guide]\nWelcome to.. ^8B4513Niflheim^000000...\nthe Realm of the Dead...\nDo you need help navigating the realm...?	[尼芙菲姆 解說員]\n歡迎來到……亡者國度……^8B4513尼芙菲姆^000000……\n需要我幫你介紹……這裡的設施嗎……？
+say	[Niflheim Guide]\nWhen you click on the.. ^B9062F[location name]^000000... you'll receive the most advanced ^B9062FNavigation^000000 services...!	[尼芙菲姆 解說員]\n只要點選……^B9062F[地點名稱]^000000……就能使用最先進的……^B9062F導航^000000服務……！
+menu	[ Witch's Castle ]	[ 魔女之城 ]
+say	[Niflheim Guide]\nSure, I'll remove all marks from your mini-map...\nIs there anything else I can do for you...?	[尼芙菲姆 解說員]\n好的……小地圖上的標記都幫你清掉了……\n還有什麼需要幫忙的嗎……？
+say	[Niflheim Guide]\n......Bye~!..	[尼芙菲姆 解說員]\n…………掰掰～！……
+say	[Niflheim Guide]\nLet me mark the location of the\n{*}^000000...\non your mini-map.\nWould you like to check any other locations?	[尼芙菲姆 解說員]\n我幫你在小地圖上標出\n{*}^000000……\n的位置。\n還想查詢其他地點嗎？
+term	Witch's Castle	魔女之城
+say	[Rachel Guide]\nWelcome to the capital of Arunafeltz, ^8B4513Rachel^000000 where the warm breath of the goddess Freya reaches.\nIf this is the first time for you to use the guide services, I suggest you ask many questions.	[拉赫 解說員]\n歡迎來到阿盧納貝茲的首都^8B4513拉赫^000000，女神菲依雅溫暖的氣息籠罩著這裡。\n如果是第一次使用導覽服務，建議你多問一些問題。
+menu	[ Cheshrumnir ]	[ 瑟斯隆尼勒 ]
+menu	[ Priest Zed's Mansion ]	[ 傑德祭司宅邸 ]
+say	[Rachel Guide]\nYou can rest your fatigue of the journey in the {*}. The left building next to me is the Inn of Rachel.\nWould you like to check any other locations?	[拉赫 解說員]\n可以在{*}消除旅途的疲勞。我旁邊左手邊的建築就是拉赫的旅館。\n還想查詢其他地點嗎？
+say	[Rachel Guide]\nDo you want to check out the weapons that are sold in Rachel? The {*} is located near the west gate.\nWould you like to check any other locations?	[拉赫 解說員]\n想看看拉赫賣的武器嗎？{*}就在西門附近。\n還想查詢其他地點嗎？
+say	[Rachel Guide]\nRachel's {*} sells the best quality potions. It's located near the west gate.\nWould you like to check any other locations?	[拉赫 解說員]\n拉赫的{*}賣的是品質最好的藥水，就在西門附近。\n還想查詢其他地點嗎？
+say	[Rachel Guide]\nThe {*} is located outside of the east gate.\nWould you like to check any other locations?	[拉赫 解說員]\n{*}位在東門外面。\n還想查詢其他地點嗎？
+say	[Rachel Guide]\n{*} is a holy ground where pope, the incarnation of goddess Freya stays.\nTake the road to the north to find the building.\nWould you like to check any other locations?	[拉赫 解說員]\n{*}是女神菲依雅的化身──教皇所在的聖地。\n往北走就能找到那棟建築。\n還想查詢其他地點嗎？
+say	[Rachel Guide]\nI will mark the location\nof the {*}\non your mini-map.\nWould you like to check any other locations?	[拉赫 解說員]\n我幫你在小地圖上標出\n{*}\n的位置。\n還想查詢其他地點嗎？
+say	[Rachel Guide]\nI will mark the location\nof the {*}\non your mini map.\nWould you like to check any other locations?	[拉赫 解說員]\n我幫你在小地圖上標出\n{*}\n的位置。\n還想查詢其他地點嗎？
+say	[Rachel Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[拉赫 解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Rachel Guide]\nHave a safe journey!	[拉赫 解說員]\n祝你一路平安！
+term	Cheshrumnir	瑟斯隆尼勒
+term	Priest Zed's Mansion	傑德祭司宅邸
+say	[Sheriff Assistant]\nWelcome to Rock Ridge, the hot, dry desert in the West where adventure is waiting!\nI'm the sheriff's assistant, and I'm here to guide visitors. Is there a place you want to go?	[警長助理]\n歡迎來到洛克理奇──西部炎熱乾燥的沙漠，冒險正在這裡等著你！\n我是警長助理，負責為訪客帶路。有想去的地方嗎？
+say	[Sheriff Assistant]\nTell me where you want to go, and I'll show you where it is.\nAlso, you can use ^B9062FNavigation^000000 mode by ^B9062Fclicking the name of the place^000000 I showed to you.	[警長助理]\n告訴我你想去哪裡，我就告訴你在哪裡。\n另外，^B9062F點選我說的地點名稱^000000，就能使用^B9062F導航^000000模式。
+menu	[Kafra Employee]	[卡普拉職員]
+menu	[Inn]	[旅館]
+menu	[Weapon/Armor Shop]	[武器防具店]
+menu	[Tool Shop]	[道具店]
+menu	[Sheriff's Office]	[警長辦公室]
+menu	Clear mini-map.	清除小地圖標記。
+menu	Cancel.	取消。
+say	[Sheriff Assistant]\nThe ^006400Kafra Employee^000000, got it. Please click the ^0000FFBox icon^000000 on your mini-map.	[警長助理]\n^006400卡普拉職員^000000，沒問題。請點選小地圖上的^0000FF箱子圖示^000000。
+say	[Sheriff Assistant]\nI've marked the location of the <NAVI>Inn<INFO>harboro1,156,215,0,000,0</INFO></NAVI> on your mini-map.\nClick the name to activate Navigation mode.	[警長助理]\n<NAVI>旅館<INFO>harboro1,156,215,0,000,0</INFO></NAVI>的位置已經標在小地圖上了。\n點選名稱就能啟動導航模式。
+say	[Sheriff Assistant]\nI've marked the location of the <NAVI>Weapon/Armor Shop<INFO>harboro1,312,193,0,000,0</INFO></NAVI> on your mini-map.\nClick the name to activate Navigation mode.	[警長助理]\n<NAVI>武器防具店<INFO>harboro1,312,193,0,000,0</INFO></NAVI>的位置已經標在小地圖上了。\n點選名稱就能啟動導航模式。
+say	[Sheriff Assistant]\nI've marked the location of the <NAVI>Tool Shop<INFO>harboro1,312,193,0,000,0</INFO></NAVI> on your mini-map.\nClick the name to activate Navigation mode.	[警長助理]\n<NAVI>道具店<INFO>harboro1,312,193,0,000,0</INFO></NAVI>的位置已經標在小地圖上了。\n點選名稱就能啟動導航模式。
+say	[Sheriff Assistant]\nI've marked the location of the <NAVI>Sheriff's Office<INFO>harboro1,241,218,0,000,0</INFO></NAVI> on your mini-map.\nClick the name to activate Navigation mode.	[警長助理]\n<NAVI>警長辦公室<INFO>harboro1,241,218,0,000,0</INFO></NAVI>的位置已經標在小地圖上了。\n點選名稱就能啟動導航模式。
+say	[Sheriff Assistant]\nLet me remove all the marks on your mini-map.	[警長助理]\n小地圖上的標記都幫你清掉囉。
+say	[Sheriff Assistant]\nEnjoy your stay in Rock Ridge!	[警長助理]\n祝你在洛克理奇玩得愉快！
+say	Did you need anything else?	還需要什麼嗎？
+say	Is there anywhere else you want to check?	還有其他想查的地方嗎？
+say	[Umbala Guide]\nWelcome to ^8B4513Umbala^000000,\nthe Village of the Utan Tribe.	[汶巴拉 解說員]\n歡迎來到雨檀族的村落^8B4513汶巴拉^000000。
+say	[Umbala Guide]\nSince I have been exploring here for several months.\nI am familiar with this area's geography and the points of interest in this village.\nDo you need help navigating the village?	[汶巴拉 解說員]\n我已經在這裡探索了好幾個月，\n對這一帶的地理和村裡值得一看的地方都很熟。\n需要我幫你介紹村裡的設施嗎？
+menu	[ Shaman's House ]	[ 薩滿之家 ]
+menu	[ Bungee Jump Area ]	[ 高空彈跳區 ]
+menu	[ Tree of Yggdrasil ]	[ 天地樹 ]
+say	[Umbala Guide]\nLet me mark the location of the\n^0000FFKafra Employee^000000\non your mini-map.\nWould you like to check any other locations?	[汶巴拉 解說員]\n我幫你在小地圖上標出\n^0000FF卡普拉職員^000000\n的位置。\n還想查詢其他地點嗎？
+say	[Umbala Guide]\nOnly the {*} knows the language of the outside world.\nSo you'd better visit him before anything else.\nWould you like to check any other locations?	[汶巴拉 解說員]\n只有{*}懂得外面世界的語言。\n所以你最好先去拜訪他。\n還想查詢其他地點嗎？
+say	[Umbala Guide]\nThe {*} has some sort of mystic power.\nPeople say she can create rough enchanted stones, and divide a pure enchanted stone into rough ones.\nWould you like to check any other locations?	[汶巴拉 解說員]\n{*}擁有某種神祕的力量。\n聽說她能做出粗糙的魔力礦石，也能把純淨的魔力礦石分解成粗糙的。\n還想查詢其他地點嗎？
+say	[Umbala Guide]\nThe {*} inside Umbala\nsupplies the weapons\nfor defending against their enemies.\nWould you like to check any other locations?	[汶巴拉 解說員]\n汶巴拉的{*}\n提供用來抵禦敵人的武器。\n還想查詢其他地點嗎？
+say	[Umbala Guide]\nThere are many useful things for\ntraveling in the {*} in Umbala.\nWould you like to check any other locations?	[汶巴拉 解說員]\n汶巴拉的{*}裡\n有很多旅行用得上的東西。\n還想查詢其他地點嗎？
+say	[Umbala Guide]\nUmbala has a unique locale called\nthe {*}.\nIf you're interested in testing\nyour courage, why don't you try it.\nWould you like to check any other locations?	[汶巴拉 解說員]\n汶巴拉有個獨特的地方叫做{*}。\n有興趣考驗自己膽量的話，不妨試試看。\n還想查詢其他地點嗎？
+say	[Umbala Guide]\nThere's the {*} in the northern part of town.\nYou should pay it a visit since that's a place I recommend when you visit Umbala.\nWould you like to check any other locations?	[汶巴拉 解說員]\n鎮上北邊有{*}。\n來汶巴拉一定要去看看，那是我推薦的地方。\n還想查詢其他地點嗎？
+say	[Umbala Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[汶巴拉 解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Umbala Guide]\nBe safe on your travels.	[汶巴拉 解說員]\n旅途中請多保重。
+term	Chief	酋長
+term	Shaman	薩滿
+term	Bungee Jump Area	高空彈跳區
+term	Tree of Yggdrasil	天地樹
+say	[Veins Guide]\nThank you for coming through the rough sand storms. Welcome to ^8B4513Veins^000000, the Canyon Village.\nIf this is the first time for you to use the guide services, why don't you check the "Notice" menu first?	[菲音斯 解說員]\n謝謝你穿越猛烈的沙塵暴來到這裡。歡迎來到峽谷村^8B4513菲音斯^000000。\n如果是第一次使用導覽服務，要不要先看看「公告」選單？
+menu	[ Temple ]	[ 神殿 ]
+menu	[ Geological Research Institute ]	[ 地質研究所 ]
+say	[Veins Guide]\nThe {*} is always filled with praying the faithful of the incarnation of goddess Freya.\nIt's located on the North side of Veins.\nWould you like to check any other locations?	[菲音斯 解說員]\n{*}裡總是擠滿了向女神菲依雅的化身祈禱的信徒。\n位在菲音斯的北邊。\n還想查詢其他地點嗎？
+say	[Veins Guide]\nYou can rest your fatigue of the journey in the {*}. The Inn is located on the North-West side of Veins.\nWould you like to check any other locations?	[菲音斯 解說員]\n可以在{*}消除旅途的疲勞。旅館位在菲音斯的西北邊。\n還想查詢其他地點嗎？
+say	[Veins Guide]\nIf you want to talk to the Veins Towners, visit the Veins {*}.\nThe pub is located on the west side of Veins.\nWould you like to check any other locations?	[菲音斯 解說員]\n想跟菲音斯的居民聊聊的話，就去菲音斯的{*}吧。\n酒館位在菲音斯的西邊。\n還想查詢其他地點嗎？
+say	[Veins Guide]\nYou have to be able to protect your own body.\nThe {*} in Veins is selling the good weapons at a reasonable price..\nIt is located on the West side of Veins.\nWould you like to check any other locations?	[菲音斯 解說員]\n要懂得保護自己的身體。\n菲音斯的{*}以合理的價格販賣好武器。\n位在菲音斯的西邊。\n還想查詢其他地點嗎？
+say	[Veins Guide]\nThe essential items! Check out the Veins {*} in the center of town..\nWould you like to check any other locations?	[菲音斯 解說員]\n必備道具！去看看鎮中心的菲音斯{*}吧。\n還想查詢其他地點嗎？
+say	[Veins Guide]\nThe {*} of Veins is currently only used for Cargo.\nWould you like to check any other locations?	[菲音斯 解說員]\n菲音斯的{*}目前只用來運貨。\n還想查詢其他地點嗎？
+say	[Veins Guide]\nAre you interested in Geology?\nIf so, please visit the \n{*} at the second floor of Weapon Shop.\nWould you like to check any other locations?	[菲音斯 解說員]\n你對地質學有興趣嗎？\n有的話，請到武器店2樓的\n{*}看看。\n還想查詢其他地點嗎？
+say	[Veins Guide]\nI will mark the location\nof the {*}\non your mini map.\nWould you like to check any other locations?	[菲音斯 解說員]\n我幫你在小地圖上標出\n{*}\n的位置。\n還想查詢其他地點嗎？
+say	[Veins Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[菲音斯 解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Veins Guide]\nHave a safe journey!	[菲音斯 解說員]\n祝你一路平安！
+term	Temple	神殿
+term	Geological Research Institute	地質研究所
+say	[Guide Soldier]\nMay the endless glory be with the Kingdom of Rune-Midgarts and its seven royal families!\nWelcome to Gloria, the fortress in Siege Battle TE. We provide services in cooperation with Kafra and the major royal families of the kingdom.	[嚮導士兵]\n願無盡的榮耀與盧恩-米德加茲王國及七大王族同在！\n歡迎來到攻城戰TE的要塞葛洛麗雅。我們與卡普拉及王國的各大王族合作提供服務。
+menu	Gloria?	葛洛麗雅？
+menu	About Siege Battle TE	關於攻城戰TE
+menu	About requirements for participation	關於參加資格
+menu	Forget it.	算了。
+say	[Guide Soldier]\nIt has been named in honor of the seven royal families and the kingdom.\nThe whole city closely resembles Valkyrie Realm, and here resides the aspirations of the royal family for everyone.	[嚮導士兵]\n這個名字是為了向七大王族和王國致敬而取的。\n整座城市非常像巴基力神殿，寄託著王族對所有人的期望。
+say	[Guide Soldier]\nIn Kafragarten of Aldebaran, managed by Gloria and Kafra Service, we have special rules that are slightly different from the existing ones.\nWe call it Siege Battle TE.	[嚮導士兵]\n在艾爾帕蘭由葛洛麗雅和卡普拉服務共同管理的卡普拉賈登，有一套和現有規則稍微不同的特別規則。\n我們稱之為攻城戰TE。
+say	[Guide Soldier]\nYou should not have troubles understanding the new rules since it is simply about setting a limit on qualifications for participation.	[嚮導士兵]\n新規則只是限制了參加資格而已，應該不難理解。
+say	[Guide Soldier]\nIt is a new stage prepared by the royal family in order to let more people participate in siege battles.\nDifferent rules are applied, and sufficient supports are provided since its atmosphere is similar to that of a gymnasium.	[嚮導士兵]\n這是王族為了讓更多人參加攻城戰而準備的新舞台。\n這裡套用不同的規則，氣氛就像體育館一樣，也提供充足的支援。
+say	[Guide Soldier]\n^4d4dffTertiary job class and users with expanded levels are not allowed in Gloria and Kafragarten regions, where Siege Battle TE rules are applied.^000000	[嚮導士兵]\n^4d4dff套用攻城戰TE規則的葛洛麗雅和卡普拉賈登地區，三轉職業和擴充等級的角色都不能進入。^000000
+say	[Guide Soldier]\nAlso, we lend a variety of battlegears that you use only in corresponding regions for free.\nThis may be the biggest difference.	[嚮導士兵]\n另外，我們還免費出借各種只能在對應地區使用的戰鬥裝備。\n這大概是最大的不同吧。
+say	[Guide Soldier]\n^4d4dffNovice, primary, and secondary job classes are allowed to participate as well as extra job class.^000000\nOf course, primary and secondary job classes are included as well.	[嚮導士兵]\n^4d4dff初心者、一轉、二轉職業和擴充職業都可以參加。^000000\n當然，一轉和二轉職業也包括在內。
+say	[Guide Soldier]\nIn other words, tertiary job class and jobs with expanded levels such as Kagerou and Oboro are not allowed.\nAlso, their buff effects get eliminated here.	[嚮導士兵]\n換句話說，三轉職業和日影忍者、月影忍者這類擴充等級的職業都不能參加。\n另外，他們身上的輔助效果在這裡也會被消除。
+say	[Guide Soldier]\nOther than that, it is not much different from the existing siege battles.	[嚮導士兵]\n除此之外，和現有的攻城戰沒什麼兩樣。
+say	[Guide Soldier]\nMay the glory of the royal family and Odin's protection be with you!	[嚮導士兵]\n願王族的榮耀與奧丁的庇佑與你同在！
+say	[Guide Soldier]\nThis warp gate here will let you go into Gloria region.\nPlease keep in mind that you are supposed to travel through warps here.	[嚮導士兵]\n這裡的傳送門可以帶你進入葛洛麗雅地區。\n請記住，在這裡要透過傳送點移動。
+say	[Guide Soldier]\nYou are now at the fortress in Gloria.\nIf you wish to return to Valkyrie Realm, you can travel through warp.	[嚮導士兵]\n你現在在葛洛麗雅的要塞。\n想回巴基力神殿的話，可以透過傳送點移動。
+say	[Guide Soldier]\nWelcome to Gloria.\nJob classes that are allowed to participate in siege battles at the fortresses in Kafragarten and Gloria regions are limited to ^4d4dffprimary and secondary job classes as well as those without expanded levels.^000000	[嚮導士兵]\n歡迎來到葛洛麗雅。\n在卡普拉賈登和葛洛麗雅地區的要塞，能參加攻城戰的職業只限^4d4dff一轉、二轉職業和沒有擴充等級的角色。^000000
+say	[Guide Soldier]\nIn Kafragarten and Gloria regions, you get separate missions.\nSome of them are not related to Emperiums, so challenge yourself!	[嚮導士兵]\n在卡普拉賈登和葛洛麗雅地區會有另外的任務。\n有些任務和華麗金屬無關，挑戰看看吧！
+say	[Guide Soldier]\nThe royal family and Kafra Service have prepared a variety of retal items for you.\nAlthough the rental period is relatively short, it's all free. So, don't miss the chance!	[嚮導士兵]\n王族和卡普拉服務準備了各種租借道具給你。\n雖然租借期間比較短，但全部免費。千萬別錯過機會！
+say	[Sorin]\nWelcome to Kafra Service~ We always provide the best to our customers.\nFinally, Kafra Service has established its own fortress!	[繡靈]\n歡迎光臨卡普拉服務～我們永遠為顧客提供最好的服務。\n卡普拉服務終於有自己的要塞了！
+menu	What is Kafragarten?	卡普拉賈登是什麼？
+menu	What is Siege Battle TE?	攻城戰TE是什麼？
+menu	Qualifications for participation	參加資格
+say	[Sorin]\nThis is a fortress provided by Kafra Service in cooperation with the royal family of Rune-Midgarts.\nIt means 'Kafra's garden.'	[繡靈]\n這是卡普拉服務和盧恩-米德加茲王族合作提供的要塞。\n意思是「卡普拉的花園」。
+say	[Sorin]\nAlthough it looks very similar to Luina\nIt should be fine since it's servicing different users.\nIt's like a training stage, so to speak.	[繡靈]\n雖然看起來和露依納很像，\n不過服務的對象不同，所以應該沒關係。\n可以說是一種訓練場吧。
+say	[Sorin]\nKafragarten is built in the region of Luina, and in Valkyrie Realm, the royal family's Gloria is founded.\nKafra Service hopes that you would gain valuable experience in this new fortress.	[繡靈]\n卡普拉賈登建在露依納地區，而王族的葛洛麗雅則建在巴基力神殿。\n卡普拉服務希望你能在這座新要塞累積寶貴的經驗。
+say	[Sorin]\nSiege Battle TE is ^4d4dffsiege battles designed for primary and secondary job classes only, ruling out tertiary job class.^000000	[繡靈]\n攻城戰TE是^4d4dff只開放給一轉和二轉職業、排除三轉職業的攻城戰。^000000
+say	[Sorin]\nIt's been newly established in an effort to allow more users to gain experience through siege battles.	[繡靈]\n這是為了讓更多玩家透過攻城戰累積經驗而新設立的。
+say	[Sorin]\nMoreover, for your convenience, we lend a variety of items that you can use only inside the corresponding fortress. So, take advantage of this opportunity.	[繡靈]\n另外，為了方便大家，我們也出借各種只能在對應要塞內使用的道具。\n請好好把握這個機會。
+say	[Sorin]\nAs they say, 'action speaks louder than words.'\nNow, go and see for yourself~	[繡靈]\n俗話說「坐而言不如起而行」。\n現在就親自去看看吧～
+say	[Sorin]\nPrimary, secondary, and extra job classes without expanded levels as well as primary and secondary job classes are allowed to participate only.	[繡靈]\n只有沒有擴充等級的一轉、二轉和擴充職業，以及一轉和二轉職業才能參加。
+say	[Sorin]\nIn other words, tertiary job class and jobs with expanded levels such as Kagerou and Oboro are not allowed.	[繡靈]\n換句話說，三轉職業和日影忍者、月影忍者這類擴充等級的職業都不能參加。
+say	[Sorin]\nKafra Service will do its utmost to bring joy to your life through Kafragarten.	[繡靈]\n卡普拉服務會透過卡普拉賈登，盡全力為你的生活帶來歡樂。
+say	[Defolty]\nKafragarten is like a mirrored image of Luina, so its structure is exactly the same as that of Luina.	[狄波蘿太]\n卡普拉賈登就像是露依納的鏡像，所以結構和露依納一模一樣。
+say	[Defolty]\nYou can travel by these warps here.\nYou can travel to Kafragarten using warp.	[狄波蘿太]\n可以透過這裡的傳送點移動。\n用傳送點就能到卡普拉賈登。
+say	[W]\nYou can travel to Luina using this warp here.\nMake good use of it	[德帛硫]\n用這裡的傳送點可以到露依納。\n好好利用吧。
+say	[W]\nWho took the castle that was named after me, W?\nHehe doesn't it mean that I'm superior to Tailing?	[德帛硫]\n是誰拿下了用我德帛硫命名的城堡？\n嘿嘿，這不就表示我比泰琳厲害嗎？
+say	[Tailing]\nThis is the region of Kafragarten.\nIn siege battles in the regions of Kafragarten and Gloria, only primary and secondary job classes as well as users without expanded levels are allowed to participate.	[泰琳]\n這裡是卡普拉賈登地區。\n在卡普拉賈登和葛洛麗雅地區的攻城戰，只有一轉、二轉職業和沒有擴充等級的角色可以參加。
+say	[Tailing]\n... .\nIn Kafragarten and Gloria regions, you get separate missions.\nSo you should pay close attention.	[泰琳]\n……。\n在卡普拉賈登和葛洛麗雅地區會有另外的任務。\n所以要特別留意。
+say	[Tailing]\nAlso, we have prepared a variety of battlegears, which are available anytime upon your request.	[泰琳]\n另外，我們準備了各種戰鬥裝備，隨時都可以申請。
+say	[Tailing]\nBut obviously, they're only valid in the regions of Kafragarten and Gloria.	[泰琳]\n不過當然，這些只在卡普拉賈登和葛洛麗雅地區有效。
+say	[Tailing]\n... ..\nAh if you think I'm mad because my name is missing from Kafragarten and if my way of speaking is a little stiff because of that	[泰琳]\n……。\n啊，如果你以為我是因為卡普拉賈登沒有用我的名字而生氣，說話才有點生硬的話
+say	[Tailing]\nOh my.\nIs that really true?\nNo way. W is no better than me..hahaha.	[泰琳]\n哎呀。\n真的是這樣嗎？\n不可能。德帛硫才沒有比我厲害……哈哈哈。

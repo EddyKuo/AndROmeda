@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_eclage.txt
+menu	Entrance to Mora	穆拉入口
+menu	Near Eclage	埃克拉珠附近
+menu	Near Splendide	史波浪壯麗附近
+menu	Midgard Allied Forces Post	米德加爾特聯盟營區
+menu	Manuk Field	魔怒克野外
+menu	Near El Dicastes	艾爾迪卡斯特附近
+say	[Teleport Cat]\nWhat a nice day, isn't it!\nWelcome to Cat Merchant Group. We do anything to please our customers. We would even lie on our back if you want!	[貓咪傳送師]\n今天天氣真好呢！\n歡迎光臨貓咪商團。為了讓客人滿意，我們什麼都肯做。你想要的話，我們連肚子翻過來躺給你看都行喔！
+say	[Teleport Cat]\nWe provide teleport service between various regions based on our accumulated knowledge. We accept Malangdo Canned Specialties or Zeny, so you can pay however you like it~	[貓咪傳送師]\n我們憑著累積下來的知識，提供各地區之間的傳送服務。綿綿島風味罐頭或 Zeny 都收，看你想怎麼付都可以喔～
+say	[Teleport Cat]\nI'll see you later then.	[貓咪傳送師]\n那就下次見囉。
+say	[Teleport Cat]\nI'm afraid it's not enough. Sorry, but it can't be done for free~	[貓咪傳送師]\n恐怕不太夠喔。不好意思，沒辦法免費幫你傳送～
+say	[Security Guard]\nPlease wait a minute.\nAll first-time visitors to Eclage must fill out the necessary forms before entering.	[警衛]\n請稍等一下。\n第一次來埃克拉珠的訪客，入城前都必須先填寫必要的表格。
+say	[Security Guard]	[警衛]
+say	All first-time visitors to Eclage must fill out the necessary forms here before entering.	第一次來埃克拉珠的訪客，入城前都必須先在這裡填寫必要的表格。
+say	[Security Guard]\nPlease understand because of a recent increase in the influx of people from Midgard through Bifrost, we had to create this process.	[警衛]\n最近經由彩虹橋從米德加爾特湧進來的人越來越多，我們才不得不設立這道手續，還請見諒。
+say	[Security Guard]\nOf course, the documents will be secured away after their use in access regulations, so you don't have to worry.	[警衛]\n當然，這些文件用於出入管制之後會妥善保管，請不用擔心。
+menu	Fill out the forms.	填寫表格。
+say	[Security Guard]\nPlease note that you would not be able to enter the city without filling out the forms.	[警衛]\n請注意，不填寫表格的話是無法進城的。
+say	[Security Guard]\nPlease fill out your name, occupation, and level here.	[警衛]\n請在這裡填上你的姓名、職業和等級。
+say	Write your name.	寫下你的名字。
+say	Write your occupation.	寫下你的職業。
+say	Write your level.	寫下你的等級。
+say	[Security Guard]\nIf you completed your forms, please submit them to the administrator over there.\nThere may be some waiting time, so take your time.	[警衛]\n表格填好之後，請交給那邊的管理員。\n可能要等一陣子，請慢慢來。
+say	Please submit your forms to the administrator over there after writing in your name, occupation, and level.\nThere may be some waiting time, so take your time.	寫好姓名、職業和等級之後，請把表格交給那邊的管理員。\n可能要等一陣子，請慢慢來。
+say	Great, you completed the forms.\nWelcome to Eclage, the capital of the Laphines.	很好，表格都填好了。\n歡迎來到守護精靈的首都——埃克拉珠。
+say	[Security Guard]\nSince Eclage is under the influence of Bifrost, there is fluent communication among the races.	[警衛]\n埃克拉珠受到彩虹橋的影響，各種族之間溝通無礙。
+say	[Security Guard]\nThere would be no need for any separate translation, and there are enough bridges for on-foot races, so I hope you have a comfortable visit.	[警衛]\n不需要另外翻譯，給步行種族走的橋也很充足，希望你在這裡待得舒適。
+say	Welcome to Eclage, the capital of the Laphines.	歡迎來到守護精靈的首都——埃克拉珠。
+say	[Immigration Officer]	[入出境管理員]
+say	What do you need?\nAs you can see, I'm really busy here, so unless you need something, please don't bother me.	有什麼事嗎？\n你也看到了，我這邊真的很忙，沒事的話請不要來打擾我。
+say	There's still a lot of people before you. Could you please wait until your turn?\nIt won't be too long.	你前面還有很多人在排隊。可以請你等輪到你再來嗎？\n不會太久的。
+say	Whew! I'm sorry to have kept you waiting.\nThere are just too many visitors.	呼！抱歉讓你久等了。\n訪客實在太多了。
+say	[Immigration Officer]\nSo if you will place your forms here...	[入出境管理員]\n那麼，請把表格放在這裡……
+say	[???]\nHere!! These are my completed forms!!\nThis time it's all good, right?\nLet me through quick!	[？？？]\n這裡！！這是我填好的表格！！\n這次全都沒問題了吧？\n快讓我過去！
+say	[Immigration Officer]\nI'm taking care of visitors in the order they arrived, so please wait for your turn.	[入出境管理員]\n我是按照訪客抵達的順序處理的，請等輪到你。
+say	[???]\nWhat are you talking about!\nI was waaaay before all of these guys!	[？？？]\n你在說什麼啊！\n我比這些傢伙早到超～～～久的耶！
+say	[Immigration Officer]\nWell, your turn was delayed because you had to fill out your forms, so you have to wait until later.	[入出境管理員]\n可是你因為要重填表格，順序才往後延的，所以得再等一下。
+say	[???]\nWhat?! You just said you take care of visitors in the order they arrived!!!	[？？？]\n什麼？！你剛剛才說按照抵達的順序處理的！！！
+say	[Immigration Officer]\nYes, I did say that but...	[入出境管理員]\n是啦，我是這麼說過沒錯，但是……
+say	- SMACK!!! -	－ 啪！！！ －
+say	[???]\nOW!! Why did you hit me?	[？？？]\n好痛！！幹嘛打我？
+say	[???]\nI'm so sorry.\nMy stupid friend here is causing trouble.	[？？？]\n真是對不起。\n我這個笨朋友在這裡添麻煩了。
+say	[???]\nWho are you calling stupid?!	[？？？]\n你說誰笨啊？！
+say	[???]\nIf you hadn't filled out my name incorrectly in the first place, we wouldn't be waiting like this!	[？？？]\n要不是你一開始把我的名字寫錯，我們哪需要在這裡等！
+say	[???]\nMark Esha or Madrid, they're all the same!	[？？？]\n馬克．艾夏還是馬德里，不都一樣嗎！
+say	[Mark Esha]\nThey're not at all the same!\nAnd what's more, how can you not know the name of your friend of 15 years?	[馬克．艾夏]\n根本完全不一樣！\n而且，認識15年的朋友，你怎麼會連名字都不知道？
+say	[???]\nIt's not that I didn't know- I did it on purpose!!\nMadrid is just fine! Madrid!	[？？？]\n我不是不知道——我是故意的！！\n馬德里就很好啦！馬德里！
+say	- SMACK -	－ 啪 －
+say	[Mark Esha]\nHu... I am so sorry that my friend is this stupid.\nPlease don't mind us and do what you need to do.	[馬克．艾夏]\n唉……我朋友這麼笨，真是非常抱歉。\n請別在意我們，你辦你的事就好。
+say	[???]\nAHHHH!!!\nLET ME IN!!!!\nHow long do I have to wait out here!!!	[？？？]\n啊啊啊啊！！！\n讓我進去！！！！\n到底要在外面等多久啦！！！
+say	[Mark Esha]\nWould you stay put just for a second?!!!\nSorry. So sorry.	[馬克．艾夏]\n你就不能安靜待一下嗎？！！！\n抱歉，真的很抱歉。
+say	[Immigration Officer]\nOh wow, this is just so crazy.\n{*} Here, your documents are processed.\nYou may enter the city when you go talk to the security guard.	[入出境管理員]\n哎呀，真是太亂了。\n{*}，這是你的文件，已經處理好了。\n去跟警衛說一聲就可以進城了。
+say	[???]\nShuffle, shuffle	[？？？]\n窸窸窣窣
+say	[Immigration Officer]\nAnd Mr. Deu Lean, please take your group and enter. It's just way too noisy.	[入出境管理員]\n還有杜連先生，請帶著你的同伴進去吧。實在是太吵了。
+say	[Du Lian]\nMwahah!!\nSEE THAT?!\nThanks to me, we got through faster!	[杜利安]\n哇哈哈！！\n看到沒？！\n多虧了我，我們才能這麼快通過！
+say	[Mark Esha]\nYou mean slower...	[馬克．艾夏]\n你是說這麼慢吧……
+say	[Du Lian]\nA real man does not get bogged down by the past!!\nI may have been slow with the documentation but I will be the one to enter Eclage first!\nMwahah!	[杜利安]\n真正的男人是不會被過去綁住的！！\n文件我或許是寫得慢了點，但第一個踏進埃克拉珠的會是我！\n哇哈哈！
+say	[Mark Esha]\n......Whew\nI'm so sorry for everything.	[馬克．艾夏]\n……唉\n真的很抱歉造成大家困擾。
+say	[???]\nWell......\nMr. Mark, Mr. Du is already gone.	[？？？]\n那個……\n馬克先生，杜先生已經走掉了。
+say	[Mark Esha]\nOh.............\nOh......................	[馬克．艾夏]\n喔……………\n喔……………………
+say	[Mark Esha]\nMy goodness......	[馬克．艾夏]\n我的天啊……
+say	Oh wow, this is just so crazy.\n{*} Here, your documents are processed.\nYou may enter the city when you go talk to the security guard.	哎呀，真是太亂了。\n{*}，這是你的文件，已經處理好了。\n去跟警衛說一聲就可以進城了。
+say	Alright, next person in line please!\nNext!\nNext person!	好，下一位請上前！\n下一位！\n下一位！
+say	[Immigration Officer]\nAck...\nI don't think it's all for the best to have so many visitors.	[入出境管理員]\n唉……\n訪客這麼多，我看也不見得全是好事。
+say	[Tourist]\nI can't believe I have to wait this long......\nWhen is it going to be my turn?	[旅客]\n真不敢相信要等這麼久……\n到底什麼時候才輪到我啊？
+say	[Tourist]\nI'm actually done with my documentation, but I'm just sticking around to appreciate all of these flowers.	[旅客]\n其實我的文件已經辦好了，只是留下來欣賞這些花而已。
+say	[Tourist]\nI'm just getting through the night with my sleeping bag!\nIt's alright as long as you can withstand the security guard's annoyance with you.	[旅客]\n我就靠睡袋撐過今晚！\n只要受得了警衛嫌你煩就沒問題。
+say	[Tourist]\nI wonder how beautiful of a city Eclage would be.\nIt just makes my heart beat thinking about it.	[旅客]\n不知道埃克拉珠會是多美的城市呢。\n光是想像，心就怦怦跳。
+say	[Tourist]\nNo, I'm not a visitor. I'm an Eclage citizen!	[旅客]\n不，我不是訪客。我是埃克拉珠的居民！
+say	[Tourist]\nI can't believe I can't even enter because of all these tourists!	[旅客]\n真不敢相信，被這些觀光客擠到我連家都進不去！
+say	[Tourist]\nI hear their acorns are delicious without a hint of bitterness.	[旅客]\n聽說他們的橡實很好吃，一點苦味都沒有。
+say	[Tourist]\nYou could probably make the world's best acorn jello.	[旅客]\n大概能做出全世界最好吃的橡實凍吧。
+say	[Tourist]\nIt's important to keep your belongings light when traveling.	[旅客]\n旅行的時候，行李要輕便才行。
+say	[Tourist]\nIt's going to increase as you go along anyways.	[旅客]\n反正走著走著行李也會越來越多。
+say	[Tourist]\nPerhaps you could consider it as the weight of life?	[旅客]\n或許可以把它當成人生的重量吧？
+say	[Tourist]\nCool cool.	[旅客]\n讚啦讚啦。
+say	[Tourist]\nSnorrrreee....Erhem....	[旅客]\n呼嚕嚕……嗯哼……
+say	[Tourist]\nErr.... No.....\nCurry.... Curry rice.... Snorrreeeee	[旅客]\n嗯……不要……\n咖哩……咖哩飯……呼嚕嚕
+say	[Tourist]\nOh! Are you also from Midgard?	[旅客]\n喔！你也是從米德加爾特來的嗎？
+say	[Tourist]\nIt's encouraging to see so many Midgard people nowadays.	[旅客]\n最近看到這麼多米德加爾特人，真讓人振奮。
+say	[Tourist]\nOw.... My legs...\nYou're saying I have to wait after all this traveling through Bifrost?!	[旅客]\n哎喲……我的腿……\n大老遠穿過彩虹橋來，結果還要在這裡等？！
+say	[Tourist]\nAhh...\nWhy are there so many people...?	[旅客]\n啊……\n怎麼會有這麼多人……？
+say	[Tourist]\nI want to be alone......Sniff!	[旅客]\n我想一個人靜一靜……嗚！
+say	[Fairy Carpenter]\nHey!!!!!!!\nBe careful over there!!	[精靈木工]\n喂！！！！！！！\n那邊小心點！！
+say	- The bridge is broken. There should be some kind of a solution. -	－ 橋斷了。應該有什麼辦法才對。 －
+say	[Fairy Carpenter]	[精靈木工]
+say	Wait!!!!!\nThat's an unregistered visitor!!!!!!!\nSecurity!!! Security!!!	等一下！！！！！\n那是沒登記的訪客！！！！！！！\n警衛！！！警衛！！！
+say	Did you talk to the security guard before coming into the city?	你進城之前有先跟警衛談過嗎？
+say	[Fairy Carpenter]\nThe bridge is kind of broken so please be careful.	[精靈木工]\n橋有點壞了，請小心。
+say	[Fairy Carpenter]\nThis area is kind of broken, so be careful.\nOtherwise, you'll fall aaaaaall the way down.	[精靈木工]\n這一帶有點壞掉了，要小心喔。\n不然你會一路掉～～～～下去的。
+menu	The work being done right now	現在在做的工作
+menu	The reason for the bridge being broken	橋壞掉的原因
+say	As you can see, I'm doing some carpentry work.\nThere are more visitors to Eclage nowadays, so I'm primarily working on building bridges.	你也看到了，我在做木工。\n最近來埃克拉珠的訪客變多了，所以我主要在蓋橋。
+say	[Fairy Carpenter]\nIn fact, Laphines can fly around so bridges are technically not necessary, but we are building them since there are many visitors who have been getting hurt by falling while climbing trees.	[精靈木工]\n其實守護精靈會飛，照理說根本不需要橋，但很多訪客爬樹的時候摔下來受傷，所以我們才開始蓋橋。
+say	Oh, just a minute ago, there was a human being who took a misstep and broke a tree branch while falling.	喔，就在剛才，有個人類一腳踩空，摔下去的時候把樹枝弄斷了。
+say	[Fairy Carpenter]\nBeing close to the entrance and all, this really needs to be fixed soon.\nI'm trying to decide whether I should put up a warning sign, gather the necessary materials for repair, or call a friend to help.	[精靈木工]\n這裡離入口很近，真的得趕快修好才行。\n我正在想要先立個警告牌、去收集修理需要的材料，還是找朋友來幫忙。
+menu	Give help.	幫忙。
+menu	Don't give help.	不幫忙。
+say	[Fairy Carpenter]\nYou can't get past here until it's repaired, so please be careful.	[精靈木工]\n修好之前這裡過不去，請小心。
+say	[Fairy Carpenter]\nWow!!!\nYou are going to help me?!\nSo... so kind...	[精靈木工]\n哇！！！\n你要幫我？！\n真……真是太好心了……
+say	[Fairy Carpenter]\nI can't believe there's still this kind of kindness left in the world... Hmm, sweaty eyes...	[精靈木工]\n真不敢相信這世上還有這麼善良的人……嗯，眼睛在流汗……
+say	[Fairy Carpenter]\nWould you then bring me a new bridge to use for repair?\nSince other people can get hurt, I'll use my magic to maintain this bridge in the meantime.	[精靈木工]\n那可以請你幫我帶一座新的橋來修理嗎？\n為了不讓別人受傷，這段期間我會用魔法維持住這座橋。
+say	You can't get past here until it's repaired, so please be careful.	修好之前這裡過不去，請小心。
+menu	What if you use magic to repair it?	用魔法修不就好了？
+say	[Fairy Carpenter]\nHmm, it's not impossible, but magic that deals with creation of life requires much magic power and shouldn't be used so freely.	[精靈木工]\n嗯，也不是辦不到，但牽涉到創造生命的魔法很耗魔力，不該隨便亂用。
+say	[Fairy Carpenter]\nIf I were to describe how stupid that would be... Well, it's like turning a deliciously baked chocolate cake back into flour.	[精靈木工]\n要形容那有多蠢的話……嗯，就像把烤得香噴噴的巧克力蛋糕變回麵粉一樣。
+say	[Fairy Carpenter]\nSince the broken part is about 19 meters from here...	[精靈木工]\n斷掉的地方離這裡大約19公尺……
+say	[Fairy Carpenter]\nAhh! Now that I remember, before we used to be able to order the exact necessary length, but because they are mass-producing them nowadays, they only provide preset lengths.	[精靈木工]\n啊！我想起來了，以前可以照需要的長度訂做，但現在都是大量生產，只提供固定的長度。
+say	[Fairy Carpenter]\nTo maximize the stability, it's better to avoid connecting multiple bridge pieces together,	[精靈木工]\n為了讓橋盡量穩固，最好避免把好幾段橋接在一起，
+say	[Fairy Carpenter]\nand this broken bridge... from here to there it's about 19 meters and the prepieces come in 3 meters = 5 meters, and 10 meters......	[精靈木工]\n而這座斷掉的橋……從這裡到那裡大約19公尺，現成的橋段有3公尺、5公尺和10公尺……
+say	[Fairy Carpenter]\nHmm.......	[精靈木工]\n嗯……
+say	[Fairy Carpenter]\nHmm......\n......	[精靈木工]\n嗯……\n……
+say	[Fairy Carpenter]\n......Hmm.........	[精靈木工]\n……嗯………
+say	- It's probably just my imagination that smoke is coming out of his head, right? -	－ 他頭上好像在冒煙，應該是我的錯覺吧？ －
+say	[Fairy Carpenter]\nOh ho!\nWhat do you think?	[精靈木工]\n喔喔！\n你覺得呢？
+say	[Fairy Carpenter]\nTo make a bridge of 19 meters in length with the fewest number of pieces possible, how many of each 3, 5, or 10 meter length pieces would I need?	[精靈木工]\n要用最少的段數拼出一座19公尺長的橋，3公尺、5公尺、10公尺的橋段各需要幾段？
+say	[Fairy Carpenter]\nPlease write the number of pieces necessary for each length. If no pieces for that length are necessary, please write 0.	[精靈木工]\n請寫下每種長度各需要幾段。不需要的長度請寫0。
+say	[Fairy Carpenter]\nHmm that's kind of....\nWould there be a better way?	[精靈木工]\n嗯，這樣有點……\n有沒有更好的辦法？
+say	[Fairy Carpenter]\nYeah, that sounds good, right?\nEspecially since there wouldn't be a need to make them so straight.	[精靈木工]\n對，這樣聽起來不錯吧？\n而且也不用弄得那麼筆直。
+say	[Fairy Carpenter]\nOkay, if you talk to [Golie] who works outside the city near the tower, he will give you the new bridge pieces.	[精靈木工]\n好，去找在城外高塔附近工作的[歌利]，他會給你新的橋段。
+say	[Fairy Carpenter]\nIf you talk to [Golie] who works outside the city near the tower, he will give you the new bridge pieces.	[精靈木工]\n去找在城外高塔附近工作的[歌利]，他會給你新的橋段。
+say	[Carpenter Fon]\nOh man, he's still worried about that kind of thing.\nHe's too serious for no reason.	[木工阿峰]\n唉，他還在擔心那種事。\n沒事那麼認真幹嘛。
+say	[Carpenter Fon]\nWhoa! This isn't the time to be doing this. I should repair the bridge quickly and help out all the people who fell through.	[木工阿峰]\n哇！現在不是做這個的時候。得趕快把橋修好，去救那些掉下去的人。
+say	[Du Lian]\nAh!\nThank goodness!	[杜利安]\n啊！\n太好了！
+say	[Du Lian]\nI would have been toast if it weren't for that tree branch.	[杜利安]\n要不是有那根樹枝，我早就完蛋了。
+say	[Mark Esha]\nI told you to be careful!\nExactly how much trouble do you want to cause?	[馬克．艾夏]\n我不是叫你小心點嗎！\n你到底還想惹多少麻煩？
+say	[Carpenter Fon]\n...	[木工阿峰]\n……
+say	[Du Lian]\nNo way!\nThey're those guys from earlier!\nOy!\nI thought I got rid of them, but it looks like they aren't going to be that easy.	[杜利安]\n不會吧！\n是剛才那些傢伙！\n喂！\n我還以為甩掉他們了，看來沒那麼容易。
+say	[Mark Esha]\nI'm sorry.\nWe just have not been our best ever since we met.	[馬克．艾夏]\n對不起。\n我們從碰面以來就一直狀況不太好。
+say	[Carpenter Fon]\nWell, I'm going to let it pass this time around, but if you break the bridge again, I'm going to put you in jail!\nYou should know that I am pretty busy myself.	[木工阿峰]\n好吧，這次就算了，但你們要是再把橋弄斷，我就把你們關進牢裡！\n你們要知道我也很忙的。
+say	[Mark Esha]\nI'm sorry.\nI'll take special caution, so please don't worry.	[馬克．艾夏]\n對不起。\n我會特別小心的，請不用擔心。
+say	[Du Lian]\nBut for a bridge to break so easily after running a bit, isn't it just too weak?\nGiants couldn't even visit Eclage in this wa...	[杜利安]\n可是才跑了幾步橋就斷了，不會太不牢了嗎？\n這樣巨人根本來不了埃克拉珠……
+say	- SNAP -	－ 喀嚓 －
+say	[Carpenter Fon]\n......	[木工阿峰]\n……
+say	[Mark Esha]\nOh dear....	[馬克．艾夏]\n天啊……
+say	[???]\nAh....	[？？？]\n啊……
+say	[Du Lian]\nUh oh...	[杜利安]\n糟了……
+say	[Du Lian]\nWait! No, it's really a mistake this time!\nLook!\nEven this warning sign tells you that you have to grab onto the hand rails since the bridge is so dangerous.	[杜利安]\n等等！不是啦，這次真的是意外！\n你看！\n連這個警告牌都寫說橋很危險，要抓住扶手啊。
+say	[Du Lian]\nAll I did was just place my hand on it!\nI really didn't do anything!	[杜利安]\n我只是把手放上去而已！\n我真的什麼都沒做！
+say	[Carpenter Fon]\nSigh...	[木工阿峰]\n唉……
+say	[Carpenter Fon]\nShoot.................................\n....................................\n............	[木工阿峰]\n可惡………………………………\n………………………………\n…………
+say	[Carpenter Fon]\nGet out of here you troublemaker!!!!	[木工阿峰]\n給我滾出去，你這個麻煩精！！！！
+say	[Mark Esha]\nI am so sorry.\nI will come by to help out later even if it's by tying this guy up to a pole.	[馬克．艾夏]\n真的非常抱歉。\n就算要把這傢伙綁在柱子上，我之後也會過來幫忙的。
+say	[Carpenter Fon]\nDon't come back!\nDon't EVER come back!!!	[木工阿峰]\n不要再來了！\n永遠都不要再來了！！！
+say	[Carpenter Fon]\nOy........\nI thought today I might be able to see my friends after finishing up my work.....\nLooks like a long night again.	[木工阿峰]\n唉……\n本來想說今天做完工作，或許可以去見朋友的……\n看來又是個漫長的夜晚了。
+say	[Carpenter Fon]\nSince it's not a big fix, I'm sure I can take care of this somehow.\nSigh...	[木工阿峰]\n反正不是什麼大修，我應該總有辦法處理的。\n唉……
+say	[Carpenter Fon]\n{*} Well, you should get going to Eclage.\nYou just need to follow this path to the northern part of the city.	[木工阿峰]\n{*}，你該往埃克拉珠去了。\n順著這條路走就能到城市北邊。
+say	[Carpenter Fon]\nYou'll find the main plaza as soon as you enter Eclage, and I'm sure you'll have easy time getting information from all the people there.	[木工阿峰]\n一進埃克拉珠就會看到中央廣場，那裡人很多，要打聽消息應該很容易。
+say	[Carpenter Fon]\nAnd on your way, do you mind letting my friend Glasses that I won't make it today?	[木工阿峰]\n還有，順路的話，能不能幫我跟我朋友哥羅西斯說一聲，我今天去不了了？
+say	[Carpenter Fon]\nBut where are the materials.\nI need to start repairing soon...	[木工阿峰]\n可是材料在哪裡呢。\n我得趕快開始修理了……
+say	[Carpenter Fon]\nI really ask you this favor because I'm supposed to meet with my friends to discuss a birthday coming up, but I can't just keep them waiting.	[木工阿峰]\n我本來要跟朋友見面，討論快到的生日的事，總不能一直讓他們等，所以才拜託你幫這個忙。
+say	[Carpenter Fon]\nI wanna see my friends real soon.	[木工阿峰]\n真想快點見到我的朋友們。
+say	- Stop here !! -\n- There are just too many types that -\n- you cannot receive the item. -\n- Please lighten your load -\n- and try again. -	－ 請停一下！！ －\n－ 你身上的物品種類太多， －\n－ 無法再領取物品。 －\n－ 請減輕負擔 －\n－ 後再試一次。 －
+say	[Golie]	[歌利]
+say	They say that life is nature's greatest invention and death is just a scheme to obtain more life.	有人說，生命是大自然最偉大的發明，而死亡只是為了換取更多生命的手段。
+say	[Golie]\nHowever, how about these sprouts that were born by magic- do they have life or not?\nWould a bridge born by magic be considered dead or not?	[歌利]\n但是，這些由魔法誕生的嫩芽，到底算不算有生命呢？\n由魔法誕生的橋，又算不算是死的呢？
+say	[Golie]\nBecause I spend so much time nurturing a bridge from a seed, it hurts me to see so many getting broken and replaced.	[歌利]\n我花了那麼多時間把一座橋從種子培育起來，看到那麼多橋被弄斷又被換掉，我心裡很難受。
+say	[Golie]\nWould this be how the times are changing...? That must be why I am creating these objects of tragic destinies.	[歌利]\n這就是時代的變遷嗎……？所以我才會創造出這些命運悲慘的東西吧。
+say	[Golie]\nThis seed is named [Goliath] after my name, and it's a plant used as a bridge for its strange ability to grow into two stems and one leaf.	[歌利]\n這顆種子取我的名字叫做[歌利亞]，它能長出兩根莖和一片葉子，因為這種奇特的能力而被拿來當作橋使用。
+say	[Golie]\nThanks to Goliath, the dire need for bridges has been resolved, but I cannot shake the concern that one day, there are going to be fearsome consequences for utilizing magic to ignore the rules of nature.	[歌利]\n多虧了歌利亞，缺橋的燃眉之急是解決了，但我總擺脫不了一種擔憂：利用魔法無視自然法則，總有一天會招來可怕的後果。
+say	[Golie]\nI am recently finding encouragement bit by bit as I work with the great Fili who stands next to me here, but one day, I assure you that all of this will be fixed.	[歌利]\n最近跟身旁這位偉大的比利一起工作，我一點一點找回了勇氣，總有一天，這一切一定會被導正的。
+say	[Golie]\nWhenever you are disheartened and discouraged, try approaching Fili with your concerns. You will probably find new insights. \nAnd... Mm... the bridge was done while we were just jibber-jabbering.	[歌利]\n當你灰心喪志的時候，試著去找比利聊聊你的煩惱吧。也許會得到新的領悟。\n還有……嗯……就在我們閒聊的時候，橋已經做好了。
+say	[Golie]\nAlright, you may now deliver this to Fon. Also, while I know that it is difficult in these busy times, would you also tell him that I said, 'please take more precious care of them?'	[歌利]\n好了，你可以把這個交給馮了。另外，我知道現在大家都很忙，不過可以幫我轉告他「請更加珍惜它們」嗎？
+say	[Golie]\nSurely, I am busy nowadays helping with Fili's work but it also seems that the bridges are breaking too often.	[歌利]\n當然，我最近也忙著幫比利的工作，但橋斷得好像也太頻繁了。
+say	You lost the materials?\nI will give you another since you are busy, but please take care.	材料弄丟了？\n看你這麼忙，我就再給你一份，不過請小心保管。
+say	Alright, you may now deliver this to Fon. Also, while I know that it is difficult in these busy times, would you also tell him that I said, 'please take more precious care of them?'	好了，你可以把這個交給馮了。另外，我知道現在大家都很忙，不過可以幫我轉告他「請更加珍惜它們」嗎？
+say	To grow Elder Willow trees,\nsince Spring, Peco Peco\nmust have cried as such.	為了讓長老樹精長大，\n大嘴鳥從春天起\n想必就這樣啼叫著吧。
+say	[Golie]\nTo grow Elder Willow trees\nthe alarm in the clock tower\nagain must have cried as such.	[歌利]\n為了讓長老樹精長大，\n鐘塔的鬧鐘\n想必又這樣鳴響著吧。
+say	[Golie]\nIt's a song given to me by a bard from Midgard. The lyrical and nature-oriented words really resonated with me.	[歌利]\n這是米德加爾特的一位吟遊詩人送我的歌。那充滿詩意又親近自然的詞句，深深打動了我。
+say	[Golie]\nI would love to hear any songs that you might know also.	[歌利]\n如果你也知道什麼歌，我很想聽聽看。
+say	[Glaces]	[哥羅西斯]
+say	Hm......\nThe guys are late.\nI can only imagine that they would be busy just looking at the number of people visiting Eclage nowadays but...	嗯……\n那幾個傢伙遲到了。\n看看最近來埃克拉珠的人那麼多，我也猜得到他們一定很忙，可是……
+say	[Glaces]\nWhy... why do I have so much time at hand...?\nAm I the only one with so much free time?\nAm I really the only one?	[哥羅西斯]\n為……為什麼我會這麼閒……？\n難道只有我這麼閒嗎？\n真的只有我嗎？
+say	Hmm...\nThe guys are late.	嗯……\n那幾個傢伙遲到了。
+say	[Glaces]\nYes?	[哥羅西斯]\n怎麼了？
+say	[Glaces]\nAh...\nOh...Well...	[哥羅西斯]\n啊……\n喔……那個……
+say	[Glaces]\nUm... This is sort of awkward for me...	[哥羅西斯]\n嗯……這讓我有點尷尬……
+say	[{*}]\nNo, that's not what I mean...	[{*}]\n不是，我不是那個意思……
+say	[Glaces]\nHmm...\nYou see, I have a boyfriend already.\nMan.	[哥羅西斯]\n嗯……\n你知道的，我已經有男朋友了。\n真是的。
+say	[Glaces]\nThis is why I don't like to be kept waiting for long. My popularity just doesn't let me go anywhere without being noticed.	[哥羅西斯]\n所以我才不喜歡讓人等太久。人氣太高，走到哪裡都會被注意到。
+say	[{*}]\nNo, I mean... Mr. Fon told me to let you know that he won't be able to make it because of his work...	[{*}]\n不是啦，我是說……馮先生要我轉告你，他因為工作的關係沒辦法過來了……
+say	[Glaces]\n...	[哥羅西斯]\n……
+say	[Glaces]\nOh, I see.	[哥羅西斯]\n喔，原來如此。
+say	[Glaces]\nYeah, I feel like I should hide somewhere.	[哥羅西斯]\n嗯，我好想找個地方躲起來。
+say	[Glaces]\nAnyways, Fon can't make it?	[哥羅西斯]\n總之，馮來不了是嗎？
+say	[Glaces]\nMoreng's birthday is not long from now, and without being able to meet all this time, it might turn out to be a terrible party.	[哥羅西斯]\n莫靈的生日就快到了，大家一直沒辦法碰面，派對搞不好會辦得很糟。
+say	[Glaces]\nYube even flew here from Splendide for Moreng's birthday...\nSpeaking of which, where did that guy go?!	[哥羅西斯]\n喬普為了莫靈的生日，還特地從史波浪壯麗飛過來……\n說到這個，那傢伙跑去哪了？！
+say	[Glaces]\nHe was the one who suggested that we should meet at his own place.\nThe least he could do is opening the door before disappearing!	[哥羅西斯]\n明明是他自己提議在他家碰面的。\n至少也先把門打開再消失吧！
+say	[Glaces]\nWell, I can't leave this place since others might arrive, so if you see a fairy with a yellow, tangerine-stem-like head, please tell him Glaces is looking for him.	[哥羅西斯]\n嗯，可能還會有人來，所以我不能離開這裡。如果你看到一個頭像黃色橘子蒂的精靈，請跟他說哥羅西斯在找他。
+say	[Glaces]\nAnd also please tell him that if he doesn't get back right away, I will pluck off that stem.	[哥羅西斯]\n還有請告訴他，要是不馬上回來，我就把那根蒂拔掉。
+say	[Du Lian]\nGreat!!!\nThat\nfavor!\nI will take care of it!	[杜利安]\n太好了！！！\n那個\n忙！\n就交給我吧！
+say	[Mark Esha]\nHey! I told you not to interfere in other people's conversations!	[馬克．艾夏]\n喂！我不是叫你別插嘴別人的對話嗎！
+say	[Du Lian]\nWhat are you talking about?\nIt's the job of a warrior to go wherever help is needed!	[杜利安]\n你在說什麼？\n哪裡需要幫忙就往哪裡去，這就是戰士的工作！
+say	[Du Lian]\nAnd you!\nThere must be some kind of destiny here running into you over and over again!	[杜利安]\n還有你！\n一次又一次碰到你，這裡面一定有什麼命運！
+say	[Du Lian]\nOkay!\nI made up my mind!	[杜利安]\n好！\n我決定了！
+say	[Du Lian]\nI don't usually recognize others like this, but I'll let you be my rival!\nAnd as for the competition-!!\nIt is to help this girl fairy Graces!	[杜利安]\n我平常不輕易認同別人，但我就讓你當我的對手吧！\n至於比賽項目——！！\n就是幫助這位精靈小妹哥羅絲！
+say	[Glaces]\nWho are you calling a girl? You got my name wrong too!	[哥羅西斯]\n誰是小妹啊？你連我的名字都叫錯了！
+say	[Du Lian]\nHeh heh, don't you worry, baby girl.\nI'll take care of you!!	[杜利安]\n嘿嘿，別擔心，小妹妹。\n包在我身上！！
+say	[Du Lian]\nWell!\nI'm off to find that tangerine stem!!!	[杜利安]\n好啦！\n我去找那根橘子蒂了！！！
+say	Well, I can't leave this place since others might arrive, so if you see a fairy with a yellow, tangerine-stem-like head, please tell him Glaces is looking for him.	嗯，可能還會有人來，所以我不能離開這裡。如果你看到一個頭像黃色橘子蒂的精靈，請跟他說哥羅西斯在找他。
+say	Oh...\nMoreng's age?	喔……\n莫靈的年紀？
+say	[Glaces]\nHmm... I think we are apart by about 30 years...	[哥羅西斯]\n嗯……我想我們大概差30歲吧……
+menu	Then what's Glaces' age?	那哥羅西斯幾歲？
+say	[Glaces]\nHow dare you ask a lady's age!!!\nWe aren't exactly the same age, but since Murah is also 30 years apart from Moreng, ask Murah.	[哥羅西斯]\n你竟敢問淑女的年紀！！！\n我們不完全同年，不過苗拉跟莫靈也差30歲，去問苗拉吧。
+say	[Glaces]\nMurah is probably at the Eclage plaza.	[哥羅西斯]\n苗拉應該在埃克拉珠廣場。
+say	How dare you ask a lady's age!!!\nWe aren't exactly the same age, but since Murah is also 30 years apart from Moreng, ask Murah.	你竟敢問淑女的年紀！！！\n我們不完全同年，不過苗拉跟莫靈也差30歲，去問苗拉吧。
+say	Shul lives in the eastern part of the city.\nI'm guessing he's near his place?	阿瑟住在城市東邊。\n我猜他在他家附近吧？
+say	Tato is in the western part of the city.	阿土在城市西邊。
+say	A king lives in Eclage.\nHe is super good looking.\nHehe	埃克拉珠住著一位國王。\n他超級帥的。\n嘿嘿
+say	To think of it, I should probably visit Fon and Golie as well...\nI guess I'll visit later.	這麼說來，我應該也去看看馮和歌利……\n之後再去好了。
+say	Mm.. Something's missing... Mm, I couldn't tell you exactly...\nYou should go see Yube.	嗯……好像少了什麼……嗯，我也說不上來……\n你去找喬普看看吧。
+say	Whoa!\nWe would need an enormous cake to fit all these candles...	哇！\n要插得下這麼多蠟燭，得要一個超大的蛋糕才行……
+say	[Glaces]\nHmm... Since everyone seems so busy, I'm going to give up meeting them today and just go to bake a cake big enough to fit the candles.	[哥羅西斯]\n嗯……看來大家都很忙，今天我就放棄跟他們碰面，先去烤一個插得下這些蠟燭的大蛋糕吧。
+say	[Glaces]\nMoreng's house is down this road, so please ask him if he wants anything for his birthday.	[哥羅西斯]\n莫靈家就在這條路下去，請幫我問問他生日想要什麼。
+say	[Du Lian]\nBaby girl!\nI brought the guy named Yube!	[杜利安]\n小妹妹！\n我把那個叫喬普的帶來了！
+say	[Yube]\nWhat, who is this fool?\nLet me go!	[喬普]\n什麼，這個笨蛋是誰啊？\n放開我！
+say	[Glaces]\nDo you mind not treating my friend like a piece of luggage?\nAnd it's too late anyways!	[哥羅西斯]\n可以不要把我朋友當成行李一樣對待嗎？\n而且也已經太遲了！
+say	[Du Lian]\nWhat?!\nBut there are two of them!\nI have the disadvantage!	[杜利安]\n什麼？！\n可是他們有兩個人！\n我處於劣勢啊！
+say	[Mark Esha]\nThere are four of us.	[馬克．艾夏]\n我們有四個人。
+say	[{*}]\nTwo?	[{*}]\n兩個人？
+say	[Du Lian]\nWhat do you mean?\nWe had that kid following us ever since we entered the city.	[杜利安]\n你說什麼？\n從我們進城開始，那個小孩就一直跟著我們啊。
+say	[{*}]\nHuh?!	[{*}]\n咦？！
+say	[Du Lian]\nSure, he's kind of cute too, but we have our cutest Maggi to beat them all!!!	[杜利安]\n當然，他也滿可愛的，但我們有最可愛的瑪姬，誰都比不上！！！
+say	[Maggi Steen]\n...	[瑪姬．史汀]\n……
+say	[???]\nCan you see me?	[？？？]\n你看得到我？
+say	[Du Lian]\nWhat are you saying?\nYour clothes stick out like a sore thumb.\nWhere are you from really?	[杜利安]\n你在說什麼啊？\n你的衣服那麼顯眼。\n你到底是從哪來的？
+say	[???]\nEy~~\nI thought you weren't able to see me but I guess not?	[？？？]\n咦～～\n我還以為你們看不見我，原來不是啊？
+say	[Du Lian]\nHow could I not see you?\nUnless you were cloaking yourself like our Alp here!\nMaybe it's because he is a Guillotine Cross, but he just seems so transparent even without using any skills.	[杜利安]\n怎麼可能看不見？\n除非你像我們家阿爾普一樣隱身！\n也許是因為他是十字斬首者吧，就算不用技能，他看起來也像透明的一樣。
+say	[Glaces]\nMaybe it's because he doesn't have much presence to begin with.	[哥羅西斯]\n大概是因為他本來就沒什麼存在感吧。
+say	[Alp Ocart]\n...	[阿爾普．歐卡特]\n……
+say	[Alp Ocart]\nNow that I think about it, I think I saw you somewhere...\nWhere was it?	[阿爾普．歐卡特]\n這麼說來，我好像在哪裡見過你……\n是在哪裡呢？
+say	[???]\nEh...\nIt's been awhile since I had such a vivid dream...	[？？？]\n咦……\n好久沒做這麼逼真的夢了……
+say	[Du Lian]\nWahahahahah!\nA dream!\nHey Mark, this guy thinks it's a dream!\nHow adorable!\nCan we take him around?	[杜利安]\n哇哈哈哈哈哈！\n夢！\n喂，馬克，這傢伙以為是在做夢耶！\n真可愛！\n可以帶他一起走嗎？
+say	[Mark Esha]\nWhat are you saying?!\nDon't touch whoever you want like that!	[馬克．艾夏]\n你在說什麼啊？！\n不要看到誰就亂碰！
+say	[Oliver]\nEeek~ I don't like this.\nBesides, I'm not a kid or a child!\nI have a great name called Oliver!	[奧利佛]\n咿～我不喜歡這樣。\n而且我才不是小鬼或小孩子！\n我有個很棒的名字，叫做奧利佛！
+say	[Du Lian]\nI have been rejected straight up.\nTo put him next to our Maggi would be just downright adorable.	[杜利安]\n被直接拒絕了。\n把他跟我們家瑪姬放在一起，一定可愛到不行。
+say	[Glaces]\nHmm.\nWait, but don't you have something to give me?\nYou did earlier.\nWhere did it go?	[哥羅西斯]\n嗯。\n等等，你不是有東西要給我嗎？\n剛才還有的。\n跑到哪裡去了？
+say	[Du Lian]\nNow that I am rejected!\nOff to find Moreng!\nI won't lose this time for sure!\nLet us begin!	[杜利安]\n既然被拒絕了！\n那就去找莫靈吧！\n這次我絕對不會輸！\n開始吧！
+say	[Glaces]\nWho are those guys?They even took Yube with them!	[哥羅西斯]\n那些傢伙是誰啊？居然連喬普都帶走了！
+say	[Glaces]\nWell, I'm sure Yube will take care of himself.\nAnyways...\nMoreng's house is down this road, so please ask him if he wants anything for his birthday.	[哥羅西斯]\n算了，喬普會自己看著辦的。\n總之……\n莫靈家就在這條路下去，請幫我問問他生日想要什麼。
+say	Who are those guys? They even took Yube with them?!	那些傢伙是誰啊？居然連喬普都帶走了？！
+say	[Glaces]\nWell... I'm sure Yube will take care of himself.\nAnyways...\nMoreng's house is down this road, so please ask him if he wants anything for his birthday.	[哥羅西斯]\n算了……喬普會自己看著辦的。\n總之……\n莫靈家就在這條路下去，請幫我問問他生日想要什麼。
+say	I wonder what's better, cream or chocolate...	不知道奶油跟巧克力哪個比較好……
+say	- She seems really busy making the cake. Let's not bother her. -	－ 她好像忙著做蛋糕，別打擾她吧。 －
+say	I wonder what's better, cream or chocolate?	不知道奶油跟巧克力哪個比較好？
+say	[Glaces]\nOh you're back.\nDid you ask Moreng what he wants?	[哥羅西斯]\n喔，你回來啦。\n有問到莫靈想要什麼嗎？
+say	[Glaces]\nHuh!!!\nThe legend of the great bird?!\nIt's been close to a hundred years since I've known Moreng, and he's never talked about it before!	[哥羅西斯]\n咦！！！\n巨鳥的傳說？！\n我認識莫靈都快一百年了，他從來沒提過這件事！
+say	[Glaces]\nIf he really seems like he might leave soon, we should grab him before he leaves and at least throw him a farewell party.	[哥羅西斯]\n如果他真的看起來快要離開了，我們得在他走之前把他留住，至少幫他辦個歡送會。
+say	[Glaces]\nSo sudden...\nI'm going to try to talk with Moreng, so would you ask Yube for me?\nHe went inside to look for something, so I'm sure he's still inside.	[哥羅西斯]\n太突然了……\n我去跟莫靈談談，可以幫我去問喬普嗎？\n他進去裡面找東西了，應該還在裡面。
+say	If he really seems like he might leave soon, we should grab him before he leaves and at least throw him a farewell party.	如果他真的看起來快要離開了，我們得在他走之前把他留住，至少幫他辦個歡送會。
+say	It's going to feel really empty if Moreng leaves for Midgard.\nIt felt like this when Yube was dispatched to the Splendide unit before...	莫靈要是去了米德加爾特，這裡一定會變得很冷清。\n之前喬普被派到史波浪壯麗部隊的時候，也是這種感覺……
+say	[Glaces]\nWell, I should first decide on what present to get him!	[哥羅西斯]\n好，我得先決定要送他什麼禮物！
+say	- Shuffle shuffle -\nHe's working on something.\nLet's not bother him.	－ 窸窸窣窣 －\n他正在忙著做什麼。\n別打擾他吧。
+say	- Shuffle shuffle -	－ 窸窸窣窣 －
+say	- It looks like the fairy that Glaces was talking about. -	－ 看起來就是哥羅西斯說的那個精靈。 －
+say	[Yube]\nWhoa!\nWho are you?!	[喬普]\n哇！\n你是誰？！
+say	[Yube]\nWhoa! Who's this? It's\n{*}?\nYou seem more like a Warlock now!	[喬普]\n哇！這是誰？是\n{*}？\n你現在看起來更像咒術士了！
+say	[Yube]\nI'm glad to see you at a place like this.\nWhat's going on anyways?	[喬普]\n真高興在這種地方見到你。\n話說，發生什麼事了？
+menu	Share Glaces' story.	轉述哥羅西斯的話。
+say	[Yube]\nI told her I'll be looking for materials to make candles with, but as expected, she wasn't listening.\nShe always loses her mind looking at herself through a mirror.	[喬普]\n我跟她說過我要去找做蠟燭的材料，結果果然沒在聽。\n她每次照鏡子就看到出神。
+say	[Yube]\nIn any case, how old is Moreng now?\nI think he was younger than me, but I'm not remembering it very well...\nWould you mind asking Glaces about his age for me?	[喬普]\n不管怎樣，莫靈現在幾歲了？\n我記得他比我小，但記不太清楚了……\n可以幫我去問問哥羅西斯他幾歲嗎？
+say	- Stop here !! -\n- You have too many items -\n- in your inventory right now. -\n- Please lighten your load -\n- and try again. -	－ 請停一下！！ －\n－ 你身上的物品 －\n－ 太多了。 －\n－ 請減輕負擔 －\n－ 後再試一次。 －
+say	[Yube]\nOh!\nYou gathered enough already?\nI also made enough wicks just in time!	[喬普]\n喔！\n你已經收集夠了？\n我的燭芯也剛好做好了！
+say	[Yube]\nI mold the dust clumb like this and place the wick like this!\nVoilà!	[喬普]\n把塵埃這樣捏一捏，再把燭芯這樣放進去！\n完成！
+say	[Yube]\nThey're all made!\nPlease take them to Glaces.	[喬普]\n全部做好了！\n請拿去給哥羅西斯。
+say	[Yube]\nAnd also...\nTo return the favor, I'll let you use my house!\nYou can stay over whenever you want as long as you are in Eclage.	[喬普]\n還有……\n為了報答你，我的房子借你用！\n只要你在埃克拉珠，隨時都可以來住。
+say	[Yube]\nI work at Splendide for the most part anyways, so I don't come to Eclage very often.\nAlright, thanks a lot~	[喬普]\n反正我大部分時間都在史波浪壯麗工作，不常回埃克拉珠。\n好啦，非常感謝～
+say	[Yube]\nIf you aren't too busy, could you bring me a clump of dust to make some candles with?\nI have to make as many candles as Moreng's age, so if you could bring me that much clump of dust, that would be good.	[喬普]\n不忙的話，可以幫我帶些塵埃來做蠟燭嗎？\n莫靈幾歲就要做幾根蠟燭，所以如果你能帶那麼多塵埃來就太好了。
+say	[Yube]	[喬普]
+say	In any case, how old is Moreng now?\nI think he was younger than me, but I'm not remembering it very well...\nWould you mind asking Glaces about his age for me?	不管怎樣，莫靈現在幾歲了？\n我記得他比我小，但記不太清楚了……\n可以幫我去問問哥羅西斯他幾歲嗎？
+say	Murah? Murah is at the Eclage plaza.	苗拉？苗拉在埃克拉珠廣場。
+say	Shul? Shul is probably at the eastern part of the city.	阿瑟？阿瑟應該在城市東邊吧。
+say	Tato? Tato is in the western part of the city.	阿土？阿土在城市西邊。
+say	Huh?!\nSo no one knows how old Moreng is?	咦？！\n所以沒有人知道莫靈幾歲？
+say	[Yube]\nHmm, at least to summarize what everyone has said...\nHe's younger than me; 30 years age gap wtih both Glaces and Murah but Glaces and Murah are not the same age,\nShul's age is to add Moreng's age to my age of 100 years before; Shul is 2 years older than Glaces; the average age of me and Shul is Tato and Tato's age is 146, right?	[喬普]\n嗯，至少把大家說的整理一下……\n他比我小；跟哥羅西斯和苗拉都差30歲，但哥羅西斯和苗拉不同年；\n阿瑟的年紀是100年前我的年紀加上莫靈的年紀；阿瑟比哥羅西斯大2歲；我和阿瑟年紀的平均就是阿土的年紀，而阿土是146歲，對吧？
+say	[Yube]\n...\nThen how old is he?	[喬普]\n……\n那他到底幾歲？
+say	Hmm~ I don't think so.\nThink harder.	嗯～我不覺得是這樣。\n再好好想想。
+say	Yes!\nThat's right!\nNow I remember!!!\nI think that's what it was!	對！\n沒錯！\n我想起來了！！！\n應該就是這樣！
+say	[Yube]\nHmm that means I still have to make more than a hundred candles...\nOy......	[喬普]\n嗯，這表示我還得做超過一百根蠟燭……\n唉……
+say	I mold the dust clumb like this and place the wick like this!\nVoilà!	把塵埃這樣捏一捏，再把燭芯這樣放進去！\n完成！
+say	Wha.. You lost the candles?\nI still have some wicks left, so if you bring me the clump of dust again, I'll remake them for ya.	什……你把蠟燭弄丟了？\n我還有一些燭芯，只要你再帶塵埃來，我就幫你重做。
+menu	Make the candles.	做蠟燭。
+menu	Don't make the candles.	不做蠟燭。
+say	[Yube]\nReally?\nIf you need more, just let me know~	[喬普]\n真的嗎？\n還需要的話再跟我說～
+say	- The weight is just too much that -\n- you cannot receive the item. -\n- Please lighten your load -\n- and try again. -	－ 你身上太重了， －\n－ 無法領取物品。 －\n－ 請減輕負擔 －\n－ 後再試一次。 －
+say	[Yube]\nI can make as many as 128. How many do you need?	[喬普]\n我最多可以做128根。你需要幾根？
+say	You aren't going to make them?	你不做了嗎？
+say	Mmm...\nTo make that much, I would probably need more clumps of dust...	嗯……\n要做那麼多的話，我大概需要更多塵埃……
+say	[Yube]\nThey're all made!\nPlease take them to Glaces.\nDon't lose them again~~~	[喬普]\n全部做好了！\n請拿去給哥羅西斯。\n別再弄丟囉～～～
+say	Have you ever been to Jotunheim?\nThere are amazing giants that live there!	你去過約頓海姆嗎？\n那裡住著很厲害的巨人喔！
+say	[Murah]	[苗拉]
+say	Moreng's age?\nI don't know it exactly...\nMaybe Shul might know?	莫靈的年紀？\n我不太清楚耶……\n也許阿瑟會知道？
+say	[Murah]\nMoreng, Yube, and Shul got to know each other a hundred years ago, and I remember that at that time, their age difference was pretty large that adding Moreng's and Yube's age equaled to that of Shul.	[苗拉]\n莫靈、喬普和阿瑟是一百年前認識的，我記得那時候他們的年紀差很多，莫靈跟喬普的年紀加起來剛好等於阿瑟的年紀。
+say	[Murah]\nShul's house is at the east end of the city, so he should be around there.\nIn any case, isn't it crazy how they were friends even before I was born?	[苗拉]\n阿瑟家在城市東邊盡頭，他應該就在那附近。\n話說回來，他們在我出生前就是朋友了，很誇張吧？
+say	Shul's house is at the east end of the city, so he should be around there.\nIn any case, isn't it crazy how they were friends even before I was born?	阿瑟家在城市東邊盡頭，他應該就在那附近。\n話說回來，他們在我出生前就是朋友了，很誇張吧？
+say	Hmm... What amazing present should I give?	嗯……該送什麼厲害的禮物好呢？
+say	[Shul]	[阿瑟]
+say	Moreng's age?\nHmm...\nIt's been awhile since I kept track of everyone's age.\nI just remember that Glaces was two years younger than me.	莫靈的年紀？\n嗯……\n我很久沒記大家幾歲了。\n只記得哥羅西斯比我小兩歲。
+say	[Shul]\nCome to think of it, not too long ago, Tato said that his age was the same as the average between my age and Yube's age.\nMaybe Tato would remember it?	[阿瑟]\n這麼說來，不久前阿土說過，他的年紀剛好是我和喬普年紀的平均。\n也許阿土會記得？
+say	[Shul]\nTato lives in the western part of the town, so try asking him there.	[阿瑟]\n阿土住在城鎮西邊，去那裡問問他吧。
+say	Tato lives in the western part of the town, so try asking him there.	阿土住在城鎮西邊，去那裡問問他吧。
+say	Laphine's put their lives on the line to make Yai beautiful.\nI'm a Laphine myself but that kind of priority is difficult to understand.	守護精靈們拚了命也要把亞伊弄得漂漂亮亮的。\n我自己也是守護精靈，但這種優先順序實在很難理解。
+say	[Tato]\nMoreng's age?\nIt hasn't been very long since I got to know him, so I don't know his age very well.	[阿土]\n莫靈的年紀？\n我認識他沒多久，不太清楚他幾歲。
+say	[Tato]\nBut why is it that they don't know their own age either?!	[阿土]\n可是為什麼連他們自己都不知道自己幾歲啊？！
+menu	What's Tato's age?	阿土幾歲？
+say	[Tato]\nI am 146 years old.	[阿土]\n我146歲。
+say	- Although the exact information regarding Moreng's age is still unknown, let's return to Yube first.	－ 雖然還是不確定莫靈到底幾歲，先回去找喬普吧。
+say	[Tato]\nA friend of mine recently applied to the Splendide unit.\nI heard Jotunheim is really cold. I hope he's doing well.	[阿土]\n我有個朋友最近申請加入史波浪壯麗部隊了。\n聽說約頓海姆很冷，希望他一切都好。
+say	Eclage is a really nice place to live\nThe flowers are always in full bloom and the weather is always comfortable.	埃克拉珠真是個好地方\n花總是開得很燦爛，天氣也一直很舒適。
+say	[Moreng]\nIf there were a beautiful Yai of my own, it would truly be a paradise!	[莫靈]\n要是能有一個屬於自己的美麗亞伊，那就真的是天堂了！
+say	[Moreng]\nYai actually signifies an egg.\nAnd to Laphines, Yai could even signify what is beyond a home...	[莫靈]\n亞伊其實是「蛋」的意思。\n對守護精靈來說，亞伊甚至可以代表比家更重要的東西……
+say	[Oliver]\nOh, so you call those round houses a Yai.	[奧利佛]\n喔，原來那些圓圓的房子叫做亞伊啊。
+say	[Moreng]\nWhile I spent time and effort as much as putting my life into it, my Yai is nothing more than a fake.	[莫靈]\n雖然我花了幾乎賭上性命的時間和心力，但我的亞伊不過是個假貨。
+say	[Moreng]\nIt's called an egg and looks like an egg, but it's really not an egg!\nIt's just something else that just looks like an egg!	[莫靈]\n它叫做蛋，看起來也像蛋，但根本不是蛋！\n只是一個長得像蛋的別的東西！
+say	[Moreng]\nHey, wait a minute!\nAre you possibly from Midgard?!	[莫靈]\n嘿，等一下！\n你該不會是從米德加爾特來的吧？！
+say	[Moreng]\nI see...\nYou sure looked like it, but I guess not.	[莫靈]\n原來如此……\n你看起來真的很像，看來不是啊。
+say	[Moreng]\nAh, great!\nThen would you happen to know anything about the legend that speaks of a great bird which lives in Midgard?	[莫靈]\n啊，太好了！\n那你知不知道米德加爾特流傳的巨鳥傳說？
+say	I heard a little from various travelers.\nAccording to rumors, there is a legend of a great bird in Midgard that lays an egg as big as a house.	我從各地旅人那裡聽過一些。\n傳聞米德加爾特有一則巨鳥的傳說，說牠會生下像房子一樣大的蛋。
+say	[Du Lian]\nWow, if it's an egg as big as a house, how many days would it take to eat it all?	[杜利安]\n哇，像房子那麼大的蛋，要吃幾天才吃得完啊？
+say	[Moreng]\n......	[莫靈]\n……
+say	[Moreng]\nWhen I first heard of that legend, I was so excited that I couldn't sleep for days.	[莫靈]\n我第一次聽到那個傳說的時候，興奮到好幾天都睡不著。
+say	[Moreng]\nBut as time went by, and as I aged more, I gradually forgot about it.\nIsn't that how all childhood dreams are like?	[莫靈]\n但隨著時間過去，年紀越來越大，我也漸漸忘了這件事。\n童年的夢想不都是這樣嗎？
+say	[Moreng]\nBut not too long ago when I went to the plaza, I met my old neighbor who told me about a traveler from Midgard holding an incredibly enormous feather...	[莫靈]\n可是不久前我去廣場的時候，遇到以前的老鄰居，他說有個從米德加爾特來的旅人，拿著一根大得不得了的羽毛……
+say	[Moreng]\nEver since I heard about it, I can't seem to put my mind on anything else.\nCould that legend possibly be true?	[莫靈]\n從那之後，我就什麼事都沒辦法專心了。\n難道那個傳說是真的嗎？
+say	[Moreng]\nTruthfully, when I heard that story, I went searching all over the town but couldn't find anyone with a huge feather.	[莫靈]\n老實說，聽到那件事之後，我找遍了整個城鎮，卻找不到拿著大羽毛的人。
+say	[Moreng]\nDo you think that old man's story is real? Or do you think it's a lie?\nI used to think of it as a forgotten legend, but now I am even afraid to find out whether it is real or fake. 	[莫靈]\n你覺得那位老爺爺說的是真的嗎？還是假的？\n我以前把它當成被遺忘的傳說，現在卻連去確認真假都害怕了。
+say	[Du Lian]\nIf you are a real man, don't be so meek!\nFace it head on! And if you must, you can crash and burn afterwards!	[杜利安]\n是男人的話就別這麼畏畏縮縮的！\n正面迎擊！要粉身碎骨，之後再碎也不遲！
+say	[Moreng]\nDon't crash and burn anything...	[莫靈]\n什麼都別碎好嗎……
+say	[Du Lian]\nFor something like that-!\nI'll be the one to ask the old man and let you know!\nAnd if the legend sounds fake, I won't tell you so don't you worry!	[杜利安]\n這種事——！\n就由我去問那位老爺爺，再告訴你！\n要是傳說聽起來是假的，我就不會跟你說，你就放心吧！
+say	[Mark Esha]\nSometimes you should really remind yourself what it means to say 'ignorance is bliss.'	[馬克．艾夏]\n有時候你真該好好想想「不知道比較幸福」是什麼意思。
+say	[Mark Esha]\nRegardless, I didn't hear anything about that legend either.\nAlthough, for a typical Laphine, something that's insignificant to us could be considered really huge...	[馬克．艾夏]\n總之，我也沒聽說過那個傳說。\n不過，對一般守護精靈來說，我們覺得微不足道的東西，在他們眼裡可能是很大的……
+say	[Alp Ocart]\nBut since the land of Midgard is truly far and wide, there may be legends we haven't heard of...	[阿爾普．歐卡特]\n不過米德加爾特的土地真的很遼闊，或許有我們沒聽過的傳說……
+say	[Du Lian]\nYes, it looks like there are no other ways than to meet the old man!	[杜利安]\n對，看來除了去見那位老爺爺之外，沒有別的辦法了！
+say	Do you think that old man's story is real? Or do you think it's a lie?\nI used to think of it as a forgotten legend, but now I am even afraid to find out whether it is real or fake. 	你覺得那位老爺爺說的是真的嗎？還是假的？\n我以前把它當成被遺忘的傳說，現在卻連去確認真假都害怕了。
+say	[Du Lian]\nYes, it looks like there are no other ways than to meet the old man!\nLet's go to the plaza!	[杜利安]\n對，看來除了去見那位老爺爺之外，沒有別的辦法了！\n我們去廣場吧！
+say	Is that for real?\nI can't believe the legend was true...	真的嗎？\n真不敢相信那個傳說是真的……
+say	[Moreng]\nWhat can I say?\nI feel like I can't just stay here anymore.\nI have to quickly pack my bags and leave for Midgard!	[莫靈]\n該怎麼說呢？\n我覺得我再也不能待在這裡了。\n得趕快收拾行李，出發去米德加爾特！
+say	- Moreng seems like he's really about to leave soon. I should let Glaces know. -	－ 莫靈看起來真的快要出發了。得告訴哥羅西斯才行。 －
+say	I plan to leave for Midgard as soon as my birthday-farewell party with my friends is over.	等跟朋友們的生日兼歡送派對一結束，我就要出發去米德加爾特。
+say	[Moreng]\nI would miss my friends for sure, but I should return that much quicker.	[莫靈]\n我一定會想念朋友們的，但那我就更該早點回來。
+say	Hohoho	呵呵呵
+say	[Old Man]\nLooks like there are a lot of interesting visitors nowadays...\nWhen I was young, you had to put your life on the line to go into the foreign lands.	[老人]\n最近有趣的訪客好像很多啊……\n我年輕的時候，要去外地可是得賭上性命的。
+say	[Old Man]\nNowadays, things are way more convenient with de-regulation and all.\nAnd with the warps and flying to all these places, where's all the romance in adventures anymore?	[老人]\n現在管制放寬了，什麼都方便多了。\n到處都能傳送、能飛，冒險哪還有什麼浪漫可言？
+say	[Old Man]\nYoung people nowadays probably don't even know how frog eggs taste like.	[老人]\n現在的年輕人大概連青蛙蛋是什麼味道都不知道吧。
+say	[Old Man]\nIt seems like yesterday when I saved enough Jellopies to buy a Tsurugi, but even that Tsurugi is deserted somewhere in the storage.	[老人]\n存夠傑勒比結晶去買日本刀，好像還是昨天的事，結果連那把日本刀現在也被丟在倉庫的某個角落了。
+say	[Old Man]\nTime really is merciless... If I had known this then, I would have...	[老人]\n時間真是無情啊……早知道會這樣，我當初就……
+say	[Old Man]\nHey! Have you heard of a Laphine hero named Light Standard?	[老人]\n嘿！你聽說過一位叫萊特．史丹達的守護精靈英雄嗎？
+say	[Old Man]\nHuhuhu...	[老人]\n呼呼呼……
+say	He's a hero from so long ago that this generation wouldn't even know who he is.\nHe is probably long forgotten...	他是很久很久以前的英雄，這一代的人大概都不知道他是誰了。\n應該早就被遺忘了吧……
+say	It's surprising how a young person like you would know of him.\nI thought he would be long forgotten...	沒想到你這麼年輕的人居然知道他。\n我還以為他早就被遺忘了……
+say	[Old Man]\nWith a small physique, he was not even a high-level Laphine, but he fought against and defeated incredible monsters.\nThe word legend seemed to have been made for him.	[老人]\n他個子小，連高等守護精靈都不是，卻和驚人的魔物戰鬥並打倒了牠們。\n「傳說」這個詞簡直就是為他而生的。
+say	[Old Man]\nHis heroic accounts were so famous that kids would sing of them in the streets.\nBut as Ragnarok passed and peace was found, he suddenly retired.	[老人]\n他的英雄事蹟有名到連小孩都在街上傳唱。\n但諸神黃昏過去、和平到來之後，他突然就退隱了。
+say	[Old Man]\nAnd he was quickly forgotten...\nHe had great strength, superb intelligence, and strong, wonderful comrades, but he wasn't perfect....	[老人]\n然後很快就被人遺忘了……\n他有強大的力量、過人的智慧，還有堅強又出色的夥伴，但他並不完美……
+say	[Old Man]\nDo you know what he was missing?	[老人]\n你知道他缺少的是什麼嗎？
+say	[Old Man]\nIt was a 'friend' like me.\nIf only if he had reliable and big-hearted friends...	[老人]\n就是像我這樣的「朋友」。\n要是他有可靠又心胸寬大的朋友就好了……
+say	[Du Lian]\nBut old man, would you happen to know anything about a legend regarding the great bird in Midgard? 	[杜利安]\n可是老爺爺，你知不知道米德加爾特那個巨鳥的傳說？
+say	[Old Man]\nOh!\nYou mean the legend of the great bird of Midgard?	[老人]\n喔！\n你是說米德加爾特的巨鳥傳說？
+say	[Old Man]\nFor that, there's probably no one who knows it better than I in Eclage.	[老人]\n說到那個，整個埃克拉珠大概沒有人比我更清楚了。
+say	[Old Man]\nWell, it wasn't too long after Light Standard arrived in Midgard.	[老人]\n嗯，那是萊特．史丹達到米德加爾特之後沒多久的事。
+say	[Old Man]\nHe said he traveled in many adventures for a long time before coming to Midgard, but it was his first time seeing such a massive bird.	[老人]\n他說來米德加爾特之前，他已經在各地冒險了很長一段時間，但看到那麼巨大的鳥還是第一次。
+say	[Old Man]\nI also honestly did not believe that there would be such a big bird.\nThat is, until I ran into a traveler with an immense feather at the town's entrance during my walk.	[老人]\n老實說，我也不相信會有那麼大的鳥。\n直到我散步的時候，在城鎮入口遇到一個拿著巨大羽毛的旅行者。
+say	[Old Man]\nAs soon as I saw that feather, I began to believe all that Light Standard told me.\nFor example, a clump of dust that was wearing a cone hat in Jotunheim...	[老人]\n一看到那根羽毛，我就開始相信萊特．史丹達跟我說的一切了。\n比如說，約頓海姆有一團戴著圓錐帽的塵埃……
+say	[Du Lian]\nHmm...\nEarlier Moreng said he hasn't seen them in the city yet, so maybe he's still outside?	[杜利安]\n嗯……\n莫靈剛才說他還沒在城裡看到那個人，也許他還在城外？
+say	[Du Lian]\nLet's get to it then!	[杜利安]\n那就出發吧！
+say	[Old Man]\nHuh? But I haven't even begun to talk about a monster he met in Midgard who can break any kind of metal!	[老人]\n咦？可是我還沒開始講他在米德加爾特遇到的、什麼金屬都能咬碎的魔物耶！
+say	[Du Lian]\nWe will hear about it later~	[杜利安]\n我們之後再聽～
+say	Ooo~ So you changed your mind?\nOk then, I will tell you about the story that Light Standard told only me, about which he met a gold monster in the deep Midgard mountains that eats gems!	喔～你改變主意了嗎？\n好吧，那我就告訴你萊特．史丹達只跟我一個人說過的故事：他在米德加爾特的深山裡，遇到一隻會吃寶石的黃金魔物！
+say	[Maggi Steen]\nUm...\nDu already ran off...\nIf we let him be, I wonder what kind of trouble he'll create next.	[瑪姬．史汀]\n那個……\n杜已經跑掉了……\n放著他不管的話，不知道他又會惹出什麼麻煩。
+say	[Maggi Steen]\nTo get to the city's entrance, we have to get through the bridge that Du broke, but I wonder if it has been fixed.	[瑪姬．史汀]\n要到城市入口，得經過被杜弄斷的那座橋，不知道修好了沒有。
+say	Hohoho~!	呵呵呵～！
+say	Old Man#ep14_2\nNowadays, things are much more convenient with de-regulation and all.\nAnd with the warps and flying to all these places, where's all the romance in adventures anymore?	老人\n現在管制放寬了，什麼都方便多了。\n到處都能傳送、能飛，冒險哪還有什麼浪漫可言？
+say	[Old Man]\nIt seems like yesterday when I saved enough Jellopies to buy a Tsurugi, but even that Tsurugi is deserted somewhere in storage.	[老人]\n存夠傑勒比結晶去買日本刀，好像還是昨天的事，結果連那把日本刀現在也被丟在倉庫的某個角落了。
+say	[Traveler]	[旅行者]
+say	Who are you?\nI've never seen you before.	你是誰？\n我沒看過你。
+say	[Traveler]\nOh, you came to ask me about the feather, too?\nIt's just a plain old decoration, but everyone really likes to bother me about it.	[旅行者]\n喔，你也是來問我羽毛的事？\n這不過是個普通的裝飾品，大家卻都很愛為了它來煩我。
+say	[Traveler]\nIf you are thinking about selling it, you should just give up.\nI have no wishes to sell it no matter how much you beg.	[旅行者]\n如果你想跟我買，還是死心吧。\n不管你怎麼求我，我都不打算賣。
+say	[Traveler]\nThis feather.\nIt's not an ordinary feather.	[旅行者]\n這根羽毛啊。\n可不是普通的羽毛。
+say	[Traveler]\nHeh...\nWell, it's actually too recent to even brag about...	[旅行者]\n嘿……\n嗯，其實是最近才發生的事，也沒什麼好炫耀的……
+say	[Traveler]\nIt's just luck that I ran into it not too long after I arrived in Alfheim.	[旅行者]\n只是運氣好，我到愛芙海姆沒多久就碰上了牠。
+say	[Traveler]\nIt was so amazing. When it flapped its colossal wings, I couldn't even gather myself to attack because I was too busy just holding on.	[旅行者]\n真的太驚人了。牠一拍動那對巨大的翅膀，我光是要穩住身子就來不及了，根本沒辦法回神攻擊。
+say	[Traveler]\nBut I am not one to give up so easily.\nIf I think about it, it was a very long fight.	[旅行者]\n不過我可不是會輕易放棄的人。\n仔細想想，那真是一場漫長的戰鬥。
+say	[Du Lian]\nThat's weird. The old man earlier said that he saw it in Midgard.	[杜利安]\n奇怪了。剛才那位老爺爺說是在米德加爾特看到的。
+say	[Traveler]\nEck!\nNo... No way.\nI definitely saw it at Midgard.	[旅行者]\n呃！\n不……不是啦。\n我確實是在米德加爾特看到的。
+say	[Traveler]\nI didn't want to show you this, but this scar is the proof.\nIt was truly a life-threatening battle.	[旅行者]\n我本來不想給你們看的，但這道傷疤就是證據。\n那真的是一場攸關性命的戰鬥。
+say	[Mark Esha]\nHmm...\nFor a fight not too long ago, the scar seems very old.\nFrom how the scar looks, it doesn't even seem like it's been treated by magic...	[馬克．艾夏]\n嗯……\n如果是不久前的戰鬥，這傷疤看起來也太舊了。\n從傷疤的樣子看來，好像也沒有用魔法治療過……
+say	[Traveler]\nEeck!!!!\nIf... If I really think about, it might be awhile back actually.\nI can't remember too well having so many memoirs and souvenirs.	[旅行者]\n呃呃！！！！\n仔……仔細想想，搞不好其實是很久以前的事了。\n我的回憶跟紀念品太多，記不太清楚了。
+say	[Oliver]\nBut how did you travel to other places when you can't even enter Eclage?	[奧利佛]\n可是你連埃克拉珠都進不去，是怎麼跑去其他地方旅行的？
+say	[Maggi Steen]\nIf it came near here somewhere, there's no way others haven't seen it...	[瑪姬．史汀]\n要是牠真的飛到這附近來過，不可能沒有別人看到……
+say	[Traveler]\nKeeeek!!!!\nYes!	[旅行者]\n咯咯咯！！！！\n對啦！
+say	[Traveler]\nActually, this isn't my first time here, but I had the opportunity to go to other places during when deregulation was at its peak awhile back.	[旅行者]\n其實這不是我第一次來這裡，之前管制放寬最熱絡的那段時間，我有機會去了其他地方。
+say	[Alp Ocart]\nHmm... But this feather...\nIf I look at it very closely, the shaft is too thick for its size	[阿爾普．歐卡特]\n嗯……可是這根羽毛……\n仔細一看，以它的大小來說，羽軸也太粗了
+say	[Alp Ocart]\nAnd doesn't the end of it seem really jagged?	[阿爾普．歐卡特]\n而且末端看起來不是很參差不齊嗎？
+say	[Traveler]\nReally?!\nWait! Let me see!!!!\nOh my, that's really true!\nHow dare that cat sell me a fake?!	[旅行者]\n真的嗎？！\n等等！給我看看！！！！\n天啊，還真的是！\n那隻貓竟敢賣假貨給我？！
+say	[Du Lian]\nOh.... You bought it, didn't you?	[杜利安]\n喔……你是買來的吧？
+say	[Oliver]\nYou bought it, right?	[奧利佛]\n你是買來的吧？
+say	[Alp Ocart]\nHmm... Even so, I guess this is a great piece of work. It really seems like the real thing.	[阿爾普．歐卡特]\n嗯……就算是這樣，這也算是件好作品了。看起來真的很像真的。
+say	[Traveler]\nHu....\nYou have no idea how expensive this was!	[旅行者]\n唉……\n你們根本不知道這有多貴！
+say	[Traveler]\nHey you guys, you can get into Eclage, right?\nThere is a cat merchant who's doing business in the plaza.	[旅行者]\n喂，你們可以進埃克拉珠對吧？\n有個貓商人在廣場做生意。
+say	[Traveler]\nThat guy just stole my money and...\nHmm...\nPlease catch the cat before others also lose their money!	[旅行者]\n那傢伙騙走了我的錢，還……\n嗯……\n拜託在其他人也被騙錢之前抓住那隻貓！
+say	[Traveler]\nAt least hold him until I can get into Eclage!\nI ask you!\nPlease!	[旅行者]\n至少在我進得了埃克拉珠之前把牠攔住！\n拜託你們了！\n拜託！
+say	Hey you guys, you can get into Eclage, right?\nThere is a cat sack merchant who's doing business in the plaza.	喂，你們可以進埃克拉珠對吧？\n有個揹包袱的貓商人在廣場做生意。
+say	Oh dear, my money...\nI can't believe it was a fake...\nOy oy....	天啊，我的錢……\n真不敢相信是假貨……\n唉唉……
+say	[Traveler]\nThis feather..	[旅行者]\n這根羽毛……
+say	[Sack Merchant]\nMeow?\nHelloeow~\nI have a treasure from a place very, very fareow~\nTake a lookeow~\nI'll give you a good priceow~	[包袱商人]\n喵？\n你好喵～\n我這裡有從很遠很遠的地方來的寶物喵～\n來看看喵～\n算你便宜喵～
+menu	Talk about the feather.	說起羽毛的事。
+say	[Sack Merchant]\nThat's not trueow~!\nI'm seriouseow~!	[包袱商人]\n才不是那樣喵～！\n我是認真的喵～！
+say	[Sack Merchant]\nThat's definitely a precious item from Midgardeow.	[包袱商人]\n那絕對是從米德加爾特來的珍貴物品喵。
+say	[Alp Ocart]\nThis end of the feather here is not very convincing...	[阿爾普．歐卡特]\n這根羽毛的末端實在不太有說服力……
+say	[Sack Merchant]\nMeoweoweow!!!\nI...I can't believe you noticedeow...Pretty sharpeow...	[包袱商人]\n喵喵喵！！！\n真……真不敢相信你看出來了喵……眼光真利喵……
+say	[Sack Merchant]\nActually...\nThe feather is real for sure, but I modified just a tinyyy~tiny biteow...	[包袱商人]\n其實……\n羽毛絕對是真的，只是我稍微、一點點～改了一下喵……
+say	[Sack Merchant]\nBecause the feather was too big to carry around, I thought that I could cut it up into pieces and sell it to many moreow. But when I cut it, it was a bit weird so I just adjusted it, you seeow.	[包袱商人]\n因為羽毛太大了不好帶著走，我想說切成小塊就能賣給更多人喵。結果切了之後有點怪怪的，所以就稍微修整了一下喵。
+say	[Maggi Steen]\nThis is just a cut piece?\nThen how big was the real thing?	[瑪姬．史汀]\n這只是切下來的一小塊？\n那真正的有多大？
+say	[Sack Merchant]\nHmm..\nIt was from here to thereow.	[包袱商人]\n嗯……\n大概從這裡到那裡喵。
+say	[Sack Merchant]\nI couldn't possibly carry something that bigeow...	[包袱商人]\n那麼大的東西我怎麼可能搬得動喵……
+say	[Du Lian]\nWhoa whoa!\nIf it's that big, you could probably make a fried egg with the size of this plaza!	[杜利安]\n哇哇！\n那麼大的話，搞不好能煎出一個跟這座廣場一樣大的荷包蛋！
+say	[Mark Esha]\nThat's probably too much...\nAnyways, that was important to know, so we better let Moreng know.	[馬克．艾夏]\n那也太誇張了……\n總之，這件事很重要，最好讓莫靈知道。
+say	[Mark Esha]\nAnyways, that was important to know, so we better let Moreng know.	[馬克．艾夏]\n總之，這件事很重要，最好讓莫靈知道。
+say	- Looks like the door is locked. -	－ 門好像鎖住了。 －
+say	- Something seems a bit different. -	－ 好像有什麼地方不太一樣。 －
+say	How did you get in here?\nUninvited guests are not very welcome, you know?	你是怎麼進來的？\n不請自來的客人可不太受歡迎喔？
+say	Hmm, the legend of a great bird?\nI think there was one, but since I don't believe in myths, I didn't pay much attention.	嗯，巨鳥的傳說？\n好像是有這麼一回事，但我不相信神話，所以沒怎麼放在心上。
+say	[Yube]\nYou didn't tell Glaces?	[喬普]\n你沒跟哥羅西斯說嗎？
+say	[Yube]\nI guess if you look at Glaces' Yai...\nWhen I first saw the crack, I was reminded of Glace's Yai.	[喬普]\n我想，看看哥羅西斯的亞伊就知道了……\n我第一次看到那道裂痕時，就想起了哥羅西斯的亞伊。
+say	[Yube]\nIn any case, finding the great bird's egg firsthand is probably better than receiving it as a gift, right?	[喬普]\n不管怎樣，親自找到巨鳥的蛋，應該比收到它當禮物還要好吧？
+say	[Yube]\nOk, I should hurry with the party preparations.\nI'll send whatever is urgent to Splendide first...	[喬普]\n好，我得趕快準備派對了。\n先把急件送去史波浪壯麗……
+say	[Yube]\nIt's always exciting to place seeds in a box...\nOne mistake can lead to immense consequences.	[喬普]\n把種子裝進箱子裡，每次都讓人很緊張……\n一個失誤就可能造成嚴重的後果。
+say	[Yube]\nPlease give me a minute since this is a critical process.	[喬普]\n這是很關鍵的步驟，請等我一下。
+say	Whew...\nDone...\nThe ones I took last time couldn't be used because of a mistake, and I was scolded so much for that...	呼……\n好了……\n上次送去的那批因為失誤不能用，我被罵得好慘……
+say	[Yube]\nOk, if you don't mind, could you take this to a delivery man at the plaza?\nMaster kindly sent me a delivery man specifically for this...	[喬普]\n好，不介意的話，可以幫我把這個交給廣場的宅配人員嗎？\n師父還特地派了宅配人員來處理這件事……
+say	[Yube]\nMaybe it's an underlying statement that I would be eliminated if it's not sent right away...	[喬普]\n搞不好言下之意是，要是沒馬上寄出去，我就會被處理掉……
+say	Now that I'm done with work that Master wanted, I should get going to help out with the party.	師父交代的工作做完了，我該去幫忙準備派對了。
+say	[Yube]\nI will be on my way so I'll catch you later~	[喬普]\n我先走啦，之後見～
+say	[Maggi Steen]\nBe safe now~	[瑪姬．史汀]\n路上小心～
+say	[Du Lian]\nHmm, now what do we do?\nHey Mark, do we have some kind of schedule or whatever?	[杜利安]\n嗯，現在要做什麼？\n喂，馬克，我們有什麼行程之類的嗎？
+say	[Mark Esha]\nAren't you even a bit tired after all that?\nLet's rest up a bit.	[馬克．艾夏]\n折騰了這麼久，你都不累的嗎？\n我們休息一下吧。
+say	[Oliver]\nHmm...\nI'm hungry.	[奧利佛]\n嗯……\n我肚子餓了。
+say	[Oliver]\nAcorns!\nI saw many acorns just outside the city!\nI want them!	[奧利佛]\n橡實！\n我在城外看到好多橡實！\n我想要！
+say	[Du Lian]\nAcorns?!\nAre they any good?	[杜利安]\n橡實？！\n好吃嗎？
+say	[Du Lian]\nAlright then, shall we get some acorns?\nI'll bring a bunch back!	[杜利安]\n好吧，那我們去弄些橡實吧？\n我會帶一大堆回來！
+say	[Oliver]\nHey hey hey!\nI told you not to pull on my cheeks!!	[奧利佛]\n喂喂喂！\n我不是說不要捏我的臉頰嗎！！
+say	[Mark Esha]\nSeriously, you just don't get tired huh...\nOk, I'm going to rest here with the others, so do what you need to do.	[馬克．艾夏]\n說真的，你還真是不會累啊……\n好啦，我跟其他人在這裡休息，你去做你要做的事吧。
+say	[Du Lian]\nGreeeeat!\nLet's go!{*}!	[杜利安]\n太～好～了！\n走吧！{*}！
+say	Make yourself at home.	請不用拘束。
+say	[Oliver]	[奧利佛]
+say	Acorns~~!!!\nI thought you said you'll bring a whole bunch of acorns~~	橡實～～！！！\n你不是說要帶一大堆橡實回來嗎～～
+say	[Du Lian]\nLet's go!{*}!	[杜利安]\n走吧！{*}！
+say	Whoa, what a delicious looking acorn!\nThanks!	哇，這顆橡實看起來好好吃！\n謝謝！
+say	[Oliver]\nIt's so good!!!\nWhat about you Maggi?	[奧利佛]\n好好吃！！！\n瑪姬，妳覺得呢？
+say	[Maggi Steen]\nIt's very good.	[瑪姬．史汀]\n非常好吃。
+say	[Oliver]\nYay!! What a feast!!\nI'm full now.	[奧利佛]\n耶！！真是大餐！！\n我吃飽了。
+say	Ugh...	呃……
+say	[Du Lian]\nOliver, eat more.\nYou have to eat a lot when you're young. That's how you'll grow!	[杜利安]\n奧利佛，多吃一點。\n小時候就是要多吃，才會長大！
+say	[Oliver]\nYawn...\nI'm full...\nI'm sleepy...	[奧利佛]\n呵啊……\n好飽……\n好睏……
+say	[Du Lian]\nHey Oliver, don't suddenly be so lazy now...	[杜利安]\n喂，奧利佛，別突然懶成這樣啊……
+say	[Oliver]\nBut I'm so sleepy.	[奧利佛]\n可是我好睏喔。
+say	[Oliver]\nI thought this was all a dream, but I guess it's not seeing how sleepy I am.	[奧利佛]\n我還以為這一切都是夢，但我這麼睏，看來不是夢呢。
+say	[Oliver]\nAcorns were so good...\nZzzz....	[奧利佛]\n橡實好好吃……\nZzzz……
+say	[Oliver]\n...	[奧利佛]\n……
+say	[Du Lian]\nAHHHHHHHH!!!!!!!!!!	[杜利安]\n啊啊啊啊啊啊啊！！！！！！！！！！
+say	Yawnnn... so sleepy...\nI'm going to take a nap, so wake me up when we're leaving... Don't leave without me now~	呵啊……好睏……\n我要睡個午覺，要出發的時候叫醒我……不准丟下我喔～
+say	[Delivery Man]	[宅配人員]
+say	Is this that item?\nI'll mail it safely, so you won't have to worry about it.	就是這個東西嗎？\n我會安全寄送，請不用擔心。
+say	[Delivery Man]\nThe road from Splendide to Eclage used to be dangerous, but nowadays, it's actually better to come all the way to Eclage.	[宅配人員]\n以前從史波浪壯麗到埃克拉珠的路很危險，但現在反而是直接送到埃克拉珠比較好。
+say	[Delivery Man]\nI don't know why people can't just make small amounts of pickled Poring for themselves instead of mailing them...	[宅配人員]\n真不懂大家為什麼不能自己醃一點點波利就好，偏要用寄的……
+say	Sigh...\nI need to get going in order to make it on time.	唉……\n得趕快出發才來得及。
+say	[Delivery Man]\nWait a minute...\nIs it actually better to deliver it later...\nI remember seeing so many boxes of pickled Poring in the storage waiting to be delivered...	[宅配人員]\n等一下……\n其實晚點送會不會比較好……\n我記得倉庫裡還堆了好多箱等著配送的醃波利……
+say	- Stop here !! -\n- The weight is just too much that -\n- you cannot receive the item. -\n- Please lighten your load -\n- and try again. -	－ 請停一下！！ －\n－ 你身上太重了， －\n－ 無法領取物品。 －\n－ 請減輕負擔 －\n－ 後再試一次。 －
+say	[Du Lian]\nHmm... Where did he go...?\nCould he be... a ghost?!	[杜利安]\n嗯……他跑去哪了……？\n難道他是……幽靈？！
+say	[Maggi Steen]\nI didn't sense any use of magic or other things of the sort...	[瑪姬．史汀]\n我沒有感覺到有人用魔法或類似的東西……
+say	[Maggi Steen]\nWait! Here's the hood that Oliver was wearing...	[瑪姬．史汀]\n等等！這是奧利佛戴的兜帽……
+say	[Maggi Steen]\nAnd... doesn't it feel like this room is different from before?	[瑪姬．史汀]\n而且……你們不覺得這個房間跟剛才不一樣嗎？
+say	[Du Lian]\nHey stop that!!\nIt's scaring me!!!	[杜利安]\n喂，別說了！！\n好可怕！！！
+say	[Maggi Steen]\nArrrrr~~	[瑪姬．史汀]\n啊嗚～～
+say	[Alp Ocart]\nOh!!! I just remembered...\nOliver...	[阿爾普．歐卡特]\n喔！！！我想起來了……\n奧利佛……
+say	[Alp Ocart]\n...\nOliver Hilpert...\n.........is also known as the dreaming novelist...	[阿爾普．歐卡特]\n……\n奧利佛．希爾伯特……\n………也被稱為做夢的小說家……
+say	[Alp Ocart]\nAnd this book...\nWhy didn't I remember this book when Oliver was around?	[阿爾普．歐卡特]\n還有這本書……\n為什麼奧利佛在的時候，我沒想起這本書呢？
+say	[Du Lian]\nHey...\nDid you just take that book out from your bag?	[杜利安]\n喂……\n你剛剛是從包包裡拿出那本書的嗎？
+say	[Alp Ocart]\nYeah, that's because I'm a fan...	[阿爾普．歐卡特]\n對，因為我是他的書迷……
+say	[Du Lian]\nWhy didn't you remember the book when you are such a fan..?\nNot only that, do people usually carry books with them when they're fans?? Especially hardcover books?	[杜利安]\n既然是書迷，怎麼會想不起這本書……？\n不只這樣，書迷平常會隨身帶著書嗎？？而且還是精裝本？
+say	[Alp Ocart]\n......	[阿爾普．歐卡特]\n……
+say	[Du Lian]\nYou are a little bit weir...	[杜利安]\n你這人有點怪……
+say	[Mark Esha]\nMore importantly... The title of this book...\nis [The City of Fairies]?	[馬克．艾夏]\n更重要的是……這本書的書名……\n是《精靈之城》？
+say	[Mark Esha]\nAnd...\nIt's been many years since this book was published...	[馬克．艾夏]\n而且……\n這本書已經出版很多年了……
+say	[Du Lian]\n...This is getting kind of scary...?	[杜利安]\n……這是不是越來越可怕了……？
+say	[Mark Esha]\n......	[馬克．艾夏]\n……
+say	[Maggi Steen]\n......	[瑪姬．史汀]\n……
+menu	Du Lian	杜利安
+menu	Mark Esha	馬克．艾夏
+menu	Maggi Steen	瑪姬．史汀
+menu	Alp Ocart	阿爾普．歐卡特
+say	[Du Lian]\nBut this is Volume 1. Does that mean there's more?	[杜利安]\n可是這是第1集。意思是還有續集嗎？
+say	[Alp Ocart]\nIt has a total of 3 volumes.	[阿爾普．歐卡特]\n總共有3集。
+say	[Du Lian]\nWow, how many are you carrying with you...\nWhy are you bringing all of them around...	[杜利安]\n哇，你身上到底帶了幾本……\n幹嘛全部帶著走……
+say	[Mark Esha]\nEverybody calm down!!!\nThis has to be some kind of a dream!	[馬克．艾夏]\n大家冷靜！！！\n這一定是在做夢！
+say	[Du Lian]\nWhy are you hitting me, calling it a dream and all!\nIt hurts!	[杜利安]\n你幹嘛一邊說是夢一邊打我！\n很痛耶！
+say	[Mark Esha]\nAhhhh maybe it really isn't a dream after all!!!	[馬克．艾夏]\n啊啊啊，看來真的不是夢！！！
+say	[Maggi Steen]\n...A...A...Aaaaahhhhhhhhh!!!!!	[瑪姬．史汀]\n……啊……啊……啊啊啊啊啊啊啊！！！！！
+say	[Du Lian]\nDon't cry, Maggi~	[杜利安]\n別哭啊，瑪姬～
+say	[Alp Ocart]\nI wonder...\nWhy didn't I remember this...?	[阿爾普．歐卡特]\n我在想……\n為什麼我沒想起來……？
+say	[Alp Ocart]\nI... I should have.. I should have gotten his autograph!!!	[阿爾普．歐卡特]\n我……我應該……我應該跟他要簽名的！！！
+say	[Wuhari]	[吳哈里]
+say	Ah... Is there anyone with more experience with this...	啊……有沒有誰比較有經驗的……
+say	I haven't seen your face before... You aren't from around here?	我沒看過你……你不是這裡人吧？
+say	[Wuhari]\nIf you are a person who has enough courage and wisdom to go to a foreign land all alone, I'm sure you have a lot of experience as well.	[吳哈里]\n能有勇氣和智慧獨自前往異鄉的人，一定也很有經驗吧。
+say	[Wuhari]\nI would like to learn the name of a great adventurer like you, so that I can talk about you elsewhere.	[吳哈里]\n我想知道像你這樣偉大的冒險家叫什麼名字，好在別的地方提起你。
+say	[Wuhari]\nWow! The name sure sounds like it has defeated many in the mountains, seas, and skies! It's amazing!	[吳哈里]\n哇！這名字一聽就是打倒過無數山海天空強敵的人！太厲害了！
+say	[{*}]\nIt's not much.\nI am not really all that great.	[{*}]\n沒什麼啦。\n我其實沒有那麼厲害。
+say	[Wuhari]\nUm... {*} I ask because you look so dependable.\nCould I please ask you a favor?	[吳哈里]\n那個……{*}，因為你看起來很可靠，我才想問問。\n可以拜託你幫個忙嗎？
+menu	I'm kind of busy right now...	我現在有點忙……
+say	[Wuhari]\nReally? Oh well...	[吳哈里]\n這樣啊？好吧……
+say	[Wuhari]\nSorry to bother you.	[吳哈里]\n抱歉打擾你了。
+say	Really?\nThank you so much!	真的嗎？\n太感謝你了！
+say	[Wuhari]\nFor me, I have a ^0000cd big brother^000000.	[吳哈里]\n我有一位^0000cd哥哥^000000。
+say	[Wuhari]\nMy brother is... not an extremely well-known scholar.\nAlthough his fame lost a bit of flare these recent years because he was stuck at home getting too fond of housework. 	[吳哈里]\n我哥哥是……一位不怎麼有名的學者。\n不過這幾年他一直窩在家裡，迷上了做家事，名聲也就沒那麼響亮了。
+say	[Wuhari]\nIt's been long since the last time I saw his face because I was all over the place for a while. 	[吳哈里]\n我有一陣子到處奔波，已經很久沒見到他了。
+say	[Wuhari]\nI don't mean to brag, but I am also a distinguished intellectual myself, so I'm sought after by many, haha.	[吳哈里]\n不是我自誇，我自己也是位傑出的知識分子，很多人都搶著找我呢，哈哈。
+say	[Wuhari]\nAnyways, we wrote letters to each other regularly, but with a sudden drop in contact, I hurriedly came to see him to find out that ^0000cdhe was taken to jail^000000.	[吳哈里]\n總之，我們本來固定互相寫信，但突然斷了聯絡，我急忙趕來看他，才發現^0000cd他被關進牢裡了^000000。
+say	[Wuhari]\nThey said something about his research but I don't know the details myself. I would like to find out more, but I am not in a situation to make my way there. 	[吳哈里]\n聽說跟他的研究有關，但詳情我也不清楚。我很想查個明白，但我現在的處境沒辦法過去。
+say	[Wuhari]\n{*} would you mind ^0000cdvisiting my big brother in my place^000000 to find out what's going on and let me know?	[吳哈里]\n{*}，可不可以請你^0000cd代替我去看看我哥哥^000000，弄清楚發生了什麼事再告訴我？
+menu	I would like to help you but...	我很想幫你，但是……
+say	[{*}]\nI would really lke to help you, but...\nYeah, I would like to help, but...	[{*}]\n我真的很想幫你，但是……\n對，我很想幫忙，但是……
+say	[{*}]\nI can't really express my desire to help any other way...\nBut, I'm really sorry. I can't.	[{*}]\n我實在不知道還能怎麼表達我想幫忙的心意……\n不過，真的很抱歉。我沒辦法。
+say	[Wuhari]\nOh, no, no. I am sure you are really busy. I'm sorry to have asked such a favor.	[吳哈里]\n喔，不不不。你一定很忙吧。抱歉跟你提出這種請求。
+say	[{*}]\nSure. It's not a big deal.	[{*}]\n好啊。小事一樁。
+say	[Wuhari]\nReally? Thank you so much.\nIt seems that a person with so much experience like you has a wonderful heart as well.	[吳哈里]\n真的嗎？太感謝你了。\n像你這樣經驗豐富的人，心地也這麼好。
+say	{*} - Hello, what brings you here?\nI thought you were busy...	{*}－ 你好，有什麼事嗎？\n我還以為你很忙……
+menu	I wanted to help you.	我想幫你。
+menu	Just because.	沒什麼，就來看看。
+say	[{*}]\nI was just wondering how things are coming along.	[{*}]\n我只是想知道事情進展得怎麼樣了。
+say	[Wuhari]\nNothing... Nothing really happened yet...\nI can't do anything in my own strength... Nothing at all...	[吳哈里]\n沒有……什麼進展都沒有……\n憑我自己的力量什麼都做不到……完全做不到……
+say	[{*}]\nI just couldn't pass by without doing something about it.	[{*}]\n我實在沒辦法放著不管就這樣走掉。
+say	[Wuhari]\nDoes that mean you would meet up with my brother?\nThank you so much!!!	[吳哈里]\n意思是你願意去見我哥哥嗎？\n太感謝你了！！！
+say	[Wuhari]\nThe prison is inside the palace, but to find it, it might be a bit difficult.	[吳哈里]\n監獄在宮殿裡面，不過要找到可能有點困難。
+say	[Wuhari]\nBy the way, my brother ^0000cddoesn't talk very well to strangers.^000000\nHe's typically very shy and introverted.	[吳哈里]\n對了，我哥哥^0000cd不太會跟陌生人說話。^000000\n他平常很害羞、很內向。
+say	[Wuhari]\nSo you might have to be a bit patient with him. Please give this ^0000cdletter^000000 to him.	[吳哈里]\n所以你可能要對他多一點耐心。請把這封^0000cd信^000000交給他。
+say	[Wuhari]\nWell, you must have a long way to go, so please be on your way.	[吳哈里]\n好了，你還有很長的路要走，請出發吧。
+say	Have you met my brother yet?	你見到我哥哥了嗎？
+menu	I lost the letter.	我把信弄丟了。
+say	Um... {*} It looks like what you have in your coat is my letter...?	那個……{*}，你外套裡的那個好像就是我的信……？
+say	Sure, I'll write you another one {*}. Compared to the trouble you have to go through, this is not a problem at all.	好，我再幫你寫一封，{*}。比起你要費的工夫，這根本不算什麼。
+say	I know I'm the one asking a favor, but could you please hurry?	我知道是我在拜託你，但可以請你快一點嗎？
+say	[Wuhari]\nI am really concerned about him.	[吳哈里]\n我真的很擔心他。
+say	Oh, {*} Have you met my brother yet? How is he doing?	喔，{*}，你見到我哥哥了嗎？他還好嗎？
+say	[{*}]\nYour brother seems to be doing well.	[{*}]\n你哥哥看起來過得還不錯。
+say	[{*}]\nCompared to how he was when I first met him, he surprisingly had... lots to say...	[{*}]\n跟我剛見到他的時候比起來，他後來居然……話很多……
+say	[Wuhari]\nYeah... He's pretty talkative, isn't he?	[吳哈里]\n對啊……他很健談吧？
+say	[Wuhari]\nWhat did he say?	[吳哈里]\n他說了什麼？
+say	- Wuhari is told about Wuhuru -	－ 向吳哈里轉述吳虎路的事 －
+say	[Wuhari]\nWhy did he do such a thing...	[吳哈里]\n他為什麼要做那種事……
+say	[Wuhari]\nWell, I guess he always had a negative self-image of his physical self.\nHe thought that he would be able to do anything if he was big and beautiful.	[吳哈里]\n唉，我想他一直對自己的外表很自卑。\n他以為只要身材高大又好看，就什麼都做得到。
+menu	Do you have any complaints?	你有什麼不滿嗎？
+say	[Wuhari]\nNo, I don't have any complaints at all.	[吳哈里]\n不，我一點不滿都沒有。
+say	[Wuhari]\nHe always told me that since we are disadvantaged physically, we need to at least be smart and taught me very diligently.	[吳哈里]\n他總是跟我說，我們先天體格吃虧，至少要夠聰明，所以很認真地教我。
+say	[Wuhari]\nFor that, I am now able to support myself well, and my relationship with him is really strong.	[吳哈里]\n託他的福，我現在能好好養活自己，跟他的感情也很好。
+say	[Wuhari]\nAnd since my physique is so small, many people adore me even when I age.	[吳哈里]\n而且我個子這麼小，就算年紀大了，還是很多人疼我。
+say	[Wuhari]\nThanks to that, many gave us lots of good things to eat, heh heh.	[吳哈里]\n也因為這樣，很多人送我們好吃的東西，嘿嘿。
+say	[{*}]\nYour brother asked me to figure out a way for him to recover his body.	[{*}]\n你哥哥拜託我想辦法讓他恢復原本的身體。
+say	[Wuhari]\nYes, that's not even a question. We need to not only recover his body but also rescue him from imprisonment.	[吳哈里]\n對，那是一定要的。我們不只要讓他恢復身體，還得把他救出牢裡。
+say	[Wuhari]\nWith regards to that, I actually have another ^0000cdfavor^000000 to ask.	[吳哈里]\n關於這件事，其實我還有另一個^0000cd請求^000000。
+menu	I would like to, but...	我很想幫忙，但是……
+say	[Wuhari]\nYes, of course, you would be very busy. I am grateful for even letting me know about my brother.	[吳哈里]\n是啊，你當然很忙。光是告訴我哥哥的消息，我就很感激了。
+say	[Wuhari]\nThank you so much!	[吳哈里]\n太感謝你了！
+say	Oh man, even the people we found are so apathetic... What could I possibly do now...?	唉，連找到的人都這麼冷漠……我現在還能怎麼辦呢……？
+menu	Well, I can help you.	好吧，我可以幫你。
+say	[Wuhari]\nOh dear~ Is there anyone who can help~~ This world is so ruthless~	[吳哈里]\n天啊～有沒有人能幫幫我～～這世界真是無情～
+say	[Wuhari]\nWill you really?\nAre you doing this because I look so sad?	[吳哈里]\n你真的願意嗎？\n是因為我看起來太可憐了嗎？
+say	[Wuhari]\nWhatever it is, I thank you so much!	[吳哈里]\n不管怎樣，真的太感謝你了！
+say	[Wuhari]\nFirst, if we were to figure out how to recover his body, we have to know exactly what happened at that moment.	[吳哈里]\n首先，要想辦法讓他恢復身體，就得先知道當時到底發生了什麼事。
+say	[Wuhari]\nIt would be helpful to know on what basis he carried out his research. But, I don't really know despite listening to his story.	[吳哈里]\n如果能知道他的研究是根據什麼進行的會很有幫助。但我聽了他的說法還是不太懂。
+say	[Wuhari]\nIt looks like we don't have ways to figure that out right now. To explore it on my own, it just seems too difficult...	[吳哈里]\n看來我們現在沒辦法查清楚。要我自己去調查，好像又太難了……
+say	[Wuhari]\nIt is probably best to ask the ^0000cdpeople who may be familiar with what happened then^000000.	[吳哈里]\n最好還是去問問^0000cd可能了解當時情況的人^000000。
+say	[Wuhari]\nPlease, I ask you. In the meantime, I'll carefully think about what my brother has said.	[吳哈里]\n拜託你了。這段時間我會仔細想想我哥哥說的話。
+say	What happened?	怎麼樣了？
+say	[{*}]\nI'm still looking into things.	[{*}]\n我還在調查。
+say	[Wuhari]\nI see... I ask you, please take care of it.	[吳哈里]\n這樣啊……拜託你了，請多費心。
+say	What happened? Did you find out anything?	怎麼樣了？有查到什麼嗎？
+menu	They told me to give this to you.	他們要我把這個交給你。
+say	[Wuhari]\nHmm...	[吳哈里]\n嗯……
+say	This is... ^0000cda research report^000000. My brother, he must have seen this and...	這是……^0000cd研究報告^000000。我哥哥一定是看了這個，然後……
+say	[Wuhari]\nBut hmm... this is... Were there any other reports?	[吳哈里]\n可是嗯……這個……還有其他報告嗎？
+say	[{*}]\nNo, that was the only one I was given.	[{*}]\n沒有，我只拿到這一份。
+say	[Wuhari]\nOh... That's too bad...\nWell, I'll have to analyze this in more depth. I would need some ^0000cdtime^000000.	[吳哈里]\n喔……真可惜……\n好吧，我得更深入分析這份報告。需要一點^0000cd時間^000000。
+say	Umm... What is it that you brought?	嗯……你帶來的是什麼？
+say	[{*}]\nHuh! What the...!?\nWhere did it go?	[{*}]\n咦！怎麼會……！？\n跑到哪裡去了？
+say	[{*}]\nI must have dropped it on the way here.	[{*}]\n一定是在來這裡的路上掉了。
+say	[{*}]\nI'll bring it to you.	[{*}]\n我去拿來給你。
+say	I'm still in the process of looking through the report. It's very complex, so I'll need more time.	我還在研讀這份報告。內容非常複雜，需要更多時間。
+say	Great, you got here at the right time.	太好了，你來得正是時候。
+say	[Wuhari]\nI looked into this report, but I still don't really understand what it is telling.\nThe ingredients are written here but they were difficult to gather and the application methods are a bit hard to understand...	[吳哈里]\n我研究了這份報告，但還是不太懂它在說什麼。\n上面寫了材料，但很難收集，使用方法也有點難懂……
+say	[Wuhari]\nWhy would they use a piece of a high-level Laphine's wings and hair from a Sapha?	[吳哈里]\n為什麼要用高等守護精靈的翅膀碎片和邪派的頭髮呢？
+say	[Wuhari]\nIt's not only difficult to obtain them, but the ways you would have to obtain them are brutal...	[吳哈里]\n這些東西不但很難取得，取得的方式還很殘忍……
+menu	Your brother's physique was...	你哥哥的體格變成……
+say	[Wuhari]\nWhat do you mean exactly by that?	[吳哈里]\n你這話到底是什麼意思？
+say	[{*}]\nHis body was bigger and glowing blue like a Sapha, and his wings were much bigger than that of a normal Laphine.	[{*}]\n他的身體變大了，還像邪派一樣發出藍光，翅膀也比一般守護精靈大得多。
+say	[Wuhari]\nI wonder if it's ^0000cda method to merge the unique characteristics of both races^000000...	[吳哈里]\n會不會是^0000cd融合兩個種族獨有特徵的方法^000000……
+say	[Wuhari]\nBut even for his own experiments, my brother would have needed someone's wing and someone's hair... Would he really...	[吳哈里]\n可是就算是為了自己的實驗，我哥哥也得要有別人的翅膀和別人的頭髮才行……他真的會……
+say	[{*}]\nAccording to your brother, he received the ingredients from a high-level Laphine.	[{*}]\n據你哥哥說，材料是一位高等守護精靈給他的。
+say	[Wuhari]\nThe more I look at it, the stranger it gets... To think of this in the first place...	[吳哈里]\n越看越奇怪……竟然會想出這種東西……
+say	[Wuhari]\nRegardless, to figure out a way to recover my brother's body, I would have to study this.\nI wish the instructions were more detailed.	[吳哈里]\n不管怎樣，要找出讓哥哥恢復身體的方法，我得研究這份報告。\n要是說明寫得再詳細一點就好了。
+say	[{*}]\nThen should I go and ask your brother again?	[{*}]\n那要不要我再去問問你哥哥？
+say	[Wuhari]\nThat's probably no use. My brother also must have used these instructions to experiment, but he must have become that way because he failed.	[吳哈里]\n大概沒用吧。我哥哥一定也是照這份說明做實驗的，他會變成那樣，就是因為失敗了。
+say	[Wuhari]\nTo understand these instructions accurately, we have to ^0000cdfind the Laphine who provided this report^000000.	[吳哈里]\n要準確理解這份說明，就得^0000cd找到提供這份報告的守護精靈^000000。
+menu	That's seems too uncertain.	這好像太沒把握了。
+menu	Shall I look for that Laphine?	要我去找那位守護精靈嗎？
+say	Yes. I know. That's why {*} I asked you to help.\n{*} You have much experience and have the necessary skills.	對，我知道。所以{*}，我才拜託你幫忙。\n{*}，你經驗豐富，又有必要的本領。
+say	[Wuhari]\nBut I guess it's still too much.\nIt must be too much...	[吳哈里]\n不過看來還是太勉強了。\n一定是太勉強了……
+say	That's exactly my request!\nWow, your veteran sensibilities are truly amazing.	這正是我要拜託你的！\n哇，老手的敏銳度真是太厲害了。
+say	[Wuhari]\nIn any case, thanks so much!\nIt looks like I'll have to depend on you again! Thank you!	[吳哈里]\n總之，真的太感謝了！\n看來又要靠你了！謝謝！
+say	[Wuhari]\nFirst, please go find that Laphine and ask how to return his body back. And also please ask why the report was given to my brother in the first place.	[吳哈里]\n首先，請去找那位守護精靈，問問要怎麼讓他恢復原本的身體。還有，也請問問當初為什麼要把那份報告交給我哥哥。
+say	[Wuhari]\nIt's probably best to ask the ^0000cdpeople in the village first^000000.	[吳哈里]\n最好^0000cd先去問問村子裡的人^000000。
+say	{*} Are you going to help me?	{*}，你要幫我嗎？
+menu	It's important to help others.	幫助別人是很重要的。
+menu	No, I'm just passing by.	不，我只是路過。
+say	Thank you so much!!!\nAwesome! The world hasn't let me down just yet! I know it was too big of a favor..	太感謝你了！！！\n太好了！這世界還沒讓我失望！我知道這個請求太過分了……
+say	[Wuhari]\nPlease go find that Laphine and ask how to return his body back. And also please ask why the report was given to my brother in the first place.	[吳哈里]\n請去找那位守護精靈，問問要怎麼讓他恢復原本的身體。還有，也請問問當初為什麼要把那份報告交給我哥哥。
+say	Really?\nBut I'm a little busy right now.	真的嗎？\n可是我現在有點忙。
+say	Did you find that high-level Laphine?	你找到那位高等守護精靈了嗎？
+say	[{*}]\nWell... That Laphine ^0000cdwas already dead.^000000	[{*}]\n那個……那位守護精靈^0000cd已經死了。^000000
+say	[Wuhari]\nWhat? He was dead?	[吳哈里]\n什麼？他死了？
+say	- It's probably better not to tell him Wuhuru's story -	－ 吳虎路的事最好還是別告訴他 －
+say	[{*}]\nYou see, when I went to the field where he was last seen, he was already dead.\nCould it be that the palace noticed how a risky research was being done and sent a person to take care of things?	[{*}]\n我去了最後有人看到他的那片原野，結果他已經死了。\n會不會是宮殿察覺到有人在進行危險的研究，派人來收拾善後？
+say	[Wuhari]\nPossibly...	[吳哈里]\n有可能……
+say	[Wuhari]\nBut why of all people did they entrust my brother with that research?	[吳哈里]\n可是為什麼偏偏把那個研究交給我哥哥呢？
+say	[{*}]\nIt might be that they took advantage of his inferiority complex toward his physique and his superb intellect.	[{*}]\n也許他們是利用了他對自己體格的自卑感，還有他過人的才智。
+say	[{*}]\nIf he succeeded, they might have involved lower-level Laphines into the matter for less than desirable purposes.	[{*}]\n如果他成功了，他們搞不好會為了不良的目的，把低等守護精靈也牽扯進來。
+say	[Wuhari]\nAhh, how terrible..	[吳哈里]\n啊，太可怕了……
+say	[{*}]\nIt could have been better off for your brother to have failed.\nEven though it's unfortunate for him.	[{*}]\n對你哥哥來說，失敗了說不定反而比較好。\n雖然這對他來說很不幸。
+say	[Wuhari]\nCould it mean that my brother is...	[吳哈里]\n難道說我哥哥他……
+say	[Wuhari]\nNo, I'm sure there is some way.\nI'll recover his body no matter what even if I were to do it by myself.	[吳哈里]\n不，一定有辦法的。\n就算要我一個人來，我也一定要讓他恢復身體。
+say	[{*}]\nIs there anything I can do to help?	[{*}]\n有什麼我能幫忙的嗎？
+say	[Wuhari]\nYou already helped me so much... If so, I'll ask you for even another favor. It's probably going to be the last one.	[吳哈里]\n你已經幫了我這麼多……既然這樣，我就再拜託你一件事。應該是最後一件了。
+say	[Wuhari]\nAll of the ^0000CDingredients^000000 in this research report are very difficult for me to gather myself. {*} I would like to ask for your help.	[吳哈里]\n這份研究報告上的^0000CD材料^000000，我自己一個都很難收集。{*}，想請你幫忙。
+say	[Wuhari]\nIngredients I need are ^0000CDone of each of the following: Laphine's Wing Fragment, Hair of Sapha, Karvodailnirol, Purified Bradium, Rune of Darkness, Rune of Blood^000000.	[吳哈里]\n我需要的材料是^0000CD以下各1個：守護精靈的翅膀碎片、鋼絲頭髮（邪派的頭髮）、卡勒波迪藥水、精製鈽鐳、黑暗的盧恩、血光的盧恩^000000。
+say	[Wuhari]\nAll I can trust is you {*}. Thank you.	[吳哈里]\n我能信任的就只有你了，{*}。謝謝你。
+say	Did you bring all the ingredients?	材料都帶來了嗎？
+menu	I brought them all.	我全部帶來了。
+menu	What were they again?	是哪些東西來著？
+say	[Wuhari]\nIngredients I need are ^0000cdone of each of the following: Laphine's Wing Fragment, Hair of Sapha, Karvodailnirol, Purified Bradium, Rune of Darkness, Rune of Blood ^000000.	[吳哈里]\n我需要的材料是^0000cd以下各1個：守護精靈的翅膀碎片、鋼絲頭髮（邪派的頭髮）、卡勒波迪藥水、精製鈽鐳、黑暗的盧恩、血光的盧恩^000000。
+say	[{*}]\nOf course!	[{*}]\n當然！
+say	Um... Where did you say the items were {*}?\nI couldn't work without them.	那個……{*}，你說東西在哪裡？\n沒有那些我沒辦法進行。
+say	It must have been really difficult! Thank you so much!	一定很辛苦吧！太感謝你了！
+say	[Wuhari]\nI'll try to continue the research with these.	[吳哈里]\n我會用這些繼續研究看看。
+say	[Wuhari]\nThank you for helping me through all of this.	[吳哈里]\n謝謝你一路幫我到現在。
+say	[Wuhari]\nThis is nothing, but it's just a token of my appreciation.	[吳哈里]\n這不算什麼，只是一點小小的謝意。
+say	[Wuhari]\nI wish you best of luck in the coming future {*}.	[吳哈里]\n祝你未來一切順利，{*}。
+say	The research is still ongoing. If I had a thread of hope, I would hang on it, but I can't seem to find it just yet.	研究還在進行中。只要有一線希望我都會抓住，但目前好像還找不到。
+say	[Suspicious man]\n......	[可疑的男子]\n……
+say	[{*}]\nUm... Excuse me.\nI'm looking for someone.	[{*}]\n那個……不好意思。\n我在找一個人。
+say	[{*}]\nCan you hear me?\nEXCUSE ME!	[{*}]\n你聽得到嗎？\n不好意思！
+say	[{*}]\nWho is this guy?	[{*}]\n這傢伙是誰啊？
+say	[{*}]\nExcuse me. You can hear me, right?	[{*}]\n不好意思，你聽得到我說話吧？
+say	[{*}]\nI'm not a bad person. I'm just looking for someone in this prison.	[{*}]\n我不是壞人。我只是在這座監獄裡找人。
+say	[{*}]\nAhhh! How irritating!!!	[{*}]\n啊啊啊！真讓人火大！！！
+say	- The suspicious man doesn't seem to want to talk at all -	－ 可疑的男子似乎完全不想說話 －
+say	[{*}]\nHey, if you are asked something, would you at least respond?!	[{*}]\n喂，人家問你話，至少回一下吧？！
+say	[{*}]\nAll I am trying to do is just deliver this to him!	[{*}]\n我只是想把這個交給他而已！
+say	[{*}]\nThis right here! This thing!\nRight? Can you see this? This thing!!!	[{*}]\n就是這個！這個東西！\n對吧？看得到嗎？這個東西！！！
+say	[Suspicious man]\nWhat did you say you have?	[可疑的男子]\n你說你帶了什麼？
+say	- The letter was nowhere to be found -	－ 信不見了 －
+say	[Suspicious man]\nA... letter...?	[可疑的男子]\n信……？
+say	[{*}]\nYes! A letter! I'm trying to deliver this to him!	[{*}]\n對！信！我要把這個交給他！
+say	[{*}]\nWould you know who Wuhuru is?	[{*}]\n你知道吳虎路是誰嗎？
+say	[Suspicious man]\nWu...huru...? That's...	[可疑的男子]\n吳……虎路……？那是……
+say	[{*}]\nIt looks like ^0000cdyou are Wuhuru^000000. Your little brother wanted me to deliver this ^0000cdletter^000000 to you.\nAlthough I didn't expect the delivery to be this way.	[{*}]\n看來^0000cd你就是吳虎路^000000。你弟弟託我把這封^0000cd信^000000交給你。\n雖然我沒想到會是用這種方式交給你。
+say	[Wuhuru]\nThank...you.	[吳虎路]\n謝……謝你。
+say	- You leave Wuhuru alone to read through the letter -	－ 你讓吳虎路一個人好好讀信 －
+say	[Wuhuru]	[吳虎路]
+say	I, I can't believe I did this to my little bro... Is Wuhari alright?\nAh.. What have I done...?	我、我竟然讓弟弟擔心成這樣……吳哈里還好嗎？\n啊……我到底做了什麼……？
+say	[Wuhuru]\nIf you have met Wuhari, as you can see, I didn't look like this originally. My brother and I had ^0000cdparticular small physiques.^000000 even among the lower-level Laphines.	[吳虎路]\n如果你見過吳哈里就知道，我原本不是長這樣的。我跟弟弟就算在低等守護精靈之中，^0000cd體格也特別瘦小。^000000
+say	[Wuhuru]\nSo among Laphines, who value aesthetics so much, we couldn't help but always feel inferior.	[吳虎路]\n所以在非常重視美的守護精靈之間，我們總是忍不住覺得自卑。
+say	[Wuhuru]\nBeing physically disadvantaged relative to others, we always studied at home. Thanks to that, we were able to become much smarter than others.	[吳虎路]\n因為體格比別人差，我們一直待在家裡讀書。託這個的福，我們變得比別人聰明得多。
+say	[Wuhuru]\nOne day, a high-level Laphine named ^0000cdMwaridica^000000 came to visit me.\nHe said that he is a member of a research facility, and that he wanted my help in a secret research project they were working on.	[吳虎路]\n有一天，一位名叫^0000cd瑪麗迪卡^000000的高等守護精靈來找我。\n他說他是某個研究機構的成員，希望我協助他們正在進行的一項秘密研究。
+say	[Wuhuru]\nAnd that's when he gave me a research report that had some instructions and necessary ingredients.\nIt was a research project to ^0000cdstrengthen one's physique to make the Laphines stronger and more beautiful^000000.	[吳虎路]\n就在那時，他給了我一份寫著做法和必要材料的研究報告。\n那是一項^0000cd強化體格、讓守護精靈變得更強更美^000000的研究。
+say	[Wuhuru]\nI immediately said yes. For me, it was clearly a way of being recognized. There was no reason for hesitation.\nAnd also, if I were to find the means to make myself bigger...	[吳虎路]\n我馬上就答應了。對我來說，這明顯是得到認同的方法，沒有理由猶豫。\n而且，如果我能找到讓自己變大的方法……
+say	[Wuhuru]\nHe requested that I wouldn't share any of this information. So I complied with all of his requests.\nI didn't even share it with my brother who I trust so much.	[吳虎路]\n他要求我不能透露任何消息，所以我照他的要求全都做到了。\n連我最信任的弟弟都沒告訴。
+say	[Wuhuru]\nI don't know if that was good or bad...	[吳虎路]\n我不知道那樣做是對是錯……
+say	[Wuhuru]\nIn any case, through much research, I finally had the results right before me.\nBut we had no experimental subjects at hand.	[吳虎路]\n總之，經過許多研究，成果終於就在眼前了。\n可是我們手邊沒有實驗對象。
+say	[Wuhuru]\nSo I let myself become one.\nAnd as you can see, the consequence was...	[吳虎路]\n所以我就拿自己來當實驗對象。\n結果就像你看到的……
+say	[Wuhuru]\nAs soon as the experiment failed, that Laphine just withdrew himself right away.\nI tried to take care of things on my own, but I ultimately ended up here.	[吳虎路]\n實驗一失敗，那位守護精靈就馬上抽身了。\n我想自己收拾善後，最後還是落到這裡來。
+say	[Wuhuru]\nAfter obtaining this body, I realize that I'd rather have my small body back.\nAs it is now, I am a monster.	[吳虎路]\n得到這副身體之後，我才發現我寧可要回原本那副小小的身體。\n現在的我，就是個怪物。
+say	[Wuhuru]\nI didn't want this for myself... My greed was excessive.	[吳虎路]\n我並不想要變成這樣……是我太貪心了。
+say	[Wuhuru]\nOnly if I had known earlier...	[吳虎路]\n要是我早點知道就好了……
+say	[Wuhuru]\nI'm sorry, I talked too much.\nRegardless, I think it's over for me to get out of here.	[吳虎路]\n抱歉，我說太多了。\n不管怎樣，我想我是出不去了。
+say	[Wuhuru]\nIf you can make it out of here, could you please let my brother know to figure out a way for me to return to my original self.	[吳虎路]\n如果你能離開這裡，可以請你轉告我弟弟，想辦法讓我恢復原本的樣子嗎？
+say	[Wuhuru]\nMy brother, he is smaller than I, but has always been the smarter one.	[吳虎路]\n我弟弟雖然比我小，但一直都比我聰明。
+say	[Wuhuru]\nPlease, I ask you.	[吳虎路]\n拜託你了。
+say	Please, I ask you.	拜託你了。
+say	Have you met Wuhari? What a relief.\nI can finally relax a little bit even in this prison.	你見到吳哈里了嗎？真是太好了。\n就算是在這座監獄裡，我總算也能稍微安心一點了。
+say	[Wuhuru]\nThis jail cell feels particularly warm today.	[吳虎路]\n今天這間牢房感覺特別溫暖。
+say	Any good news?	有什麼好消息嗎？
+menu	I saw a dead corpse of a Laphine in the field.	我在原野上看到一具守護精靈的屍體。
+say	[Wuhuru]\n...A dead Laphine corpse?	[吳虎路]\n……守護精靈的屍體？
+say	[{*}]\n^0000cdIt was a dead corpse of a high-level Laphine.^000000 The way he seemed was suggestive of the Laphine who requested the research from you.	[{*}]\n^0000cd那是一位高等守護精靈的屍體。^000000從他的樣子看來，很像是委託你做研究的那位守護精靈。
+say	[{*}]\nAnd I also met someone who witnessed another bigger Laphine chasing after that Laphine before you were imprisoned here.	[{*}]\n我還遇到一個目擊者，他說在你被關進來之前，看到另一個體型更大的守護精靈在追那位守護精靈。
+say	[{*}]\nAnd then he was murdered.	[{*}]\n然後他就被殺了。
+say	[Wuhuru]\nWhat are you trying to say?\nAre you telling me that I am a murderer?	[吳虎路]\n你想說什麼？\n你是說我是殺人兇手嗎？
+menu	Did you murder him out of anger?	你是一時氣憤殺了他嗎？
+say	[Wuhuru]\nWhat does it matter even if I were to... Reveal that I am a murderer...?	[吳虎路]\n就算我……承認我是殺人兇手……那又怎樣……？
+say	[Wuhuru]\nI am trapped in this body no matter what...	[吳虎路]\n反正我都被困在這副身體裡了……
+say	[Wuhuru]\nHe tricked me, you see!	[吳虎路]\n是他騙了我！
+say	[Wuhuru]\nHe convinced me that the goal of the research was to beautify and strengthen the Laphines and even set me up as the experimental subject!	[吳虎路]\n他讓我相信研究的目的是讓守護精靈變得更美更強，還把我設計成實驗對象！
+say	[Wuhuru]\nAnd as soon as the experiment failed, he ran away!	[吳虎路]\n結果實驗一失敗，他就跑了！
+say	[Wuhuru]\nHe told me the truth only right before his death.	[吳虎路]\n直到死前，他才跟我說了實話。
+say	[Wuhuru]\nHis true goal was to prove to his authorities that ^0000cdhis skills as a researcher was for real^000000.	[吳虎路]\n他真正的目的，是要向上級證明^0000cd他身為研究者的本事是貨真價實的^000000。
+say	[Wuhuru]\nHe said that he didn't even examine the content of the experment or the ingredients themselves.	[吳虎路]\n他說他連實驗內容和材料本身都沒仔細檢查過。
+say	[Wuhuru]\nAnd he also used dirty means to obtain the hair of a Sapha!	[吳虎路]\n而且他還用了卑鄙的手段弄到邪派的頭髮！
+say	[Wuhuru]\nThe palace then discovered the means of this research, chased us down, and captured me for participating in the project.	[吳虎路]\n後來宮殿發現了這項研究的手法，追捕我們，我也因為參與這項計畫被抓了。
+say	[Wuhuru]\nWhat exactly did I do wrong?	[吳虎路]\n我到底做錯了什麼？
+say	[Wuhuru]\nI was only a pawn in his ambitious schemes.	[吳虎路]\n我只不過是他野心計畫裡的一顆棋子。
+say	[{*}]\nIt looks like his goals to engage in the study were similar to your own goals to participate.	[{*}]\n看來他投入這項研究的目的，跟你參與的目的其實很像。
+say	[{*}]\nWhile you are a victim of his schemes, it is hard to justify what you have done... But\nthe way you are imprisoned here seems like you are paying for your actions.	[{*}]\n雖然你是他陰謀的受害者，但你做的事也很難說得過去……不過\n你被關在這裡，看起來也算是在為自己的行為付出代價了。
+say	[Wuhuru]\n......	[吳虎路]\n……
+say	[Wuhuru]\nPlease... don't share this story with Wuhari.\nI implore you.	[吳虎路]\n拜託……這件事別告訴吳哈里。\n我求求你。
+say	[{*}]\nAlright, I will act as though I have never made it here.	[{*}]\n好，我就當作我從來沒來過這裡。
+say	[Wuhuru]\nThank you... I am indebted to you...	[吳虎路]\n謝謝你……我欠你一份情……
+say	[Masione]\nWhoa! Hey!	[馬西奧]\n哇！喂！
+say	Would you please stop appearing out of nowhere?	可以不要突然冒出來嗎？
+say	[Masione]\nI'm a fragile, sensitive being!	[馬西奧]\n我可是很脆弱、很敏感的！
+say	What's going on! You shocked me!\nWhat are you trying to do to me?	怎麼回事啦！嚇死我了！\n你想對我做什麼？
+menu	Um, about Wuhuru...	那個，關於吳虎路……
+say	[Masione]\nOh, I was shocked for no reason.\nAbout Wuhuru... Well, I don't really know the messy details...	[馬西奧]\n喔，害我白嚇一跳。\n關於吳虎路……嗯，那些亂七八糟的細節我也不太清楚……
+say	[Masione]\nI don't know how a guy who lived so peacefully all his life became like that.	[馬西奧]\n真不知道一個一輩子過得平平靜靜的人，怎麼會變成那樣。
+say	[Masione]\nCome to think of it, on the day that it happened, I heard a ^0000cdreally loud scream^000000...\nMany in the village were too scared to go out for awhile after hearing that.	[馬西奧]\n這麼說來，事情發生那天，我聽到一聲^0000cd非常大的慘叫^000000……\n村裡很多人聽到之後，有好一陣子都嚇得不敢出門。
+say	[Masione]\nAnd not too long after, many people from the palace came over and took Wuhuru away.	[馬西奧]\n沒過多久，宮殿就來了一大群人，把吳虎路帶走了。
+say	[Masione]\nFor me, it was the first time I got out of the house in a while so all I saw was Wuhuru being captured.	[馬西奧]\n我那天是隔了好久才出門，所以我只看到吳虎路被抓走的樣子。
+say	[Masione]\nBut Wuhuru's appearance at the time... his appearance...	[馬西奧]\n可是吳虎路那時候的樣子……他的樣子……
+say	[Masione]\nAnyways, ^0000cdGoatie^000000 was also there with me, so ask him too.\nHe's really sharp with these kind of things so he might remember more.	[馬西奧]\n總之，^0000cd高娣^000000當時也跟我在一起，你也去問問她吧。\n她對這種事很敏銳，可能記得更多。
+say	[Goatie]	[高娣]
+say	What do you need?	有什麼事嗎？
+menu	I came after talking with Masione...	我跟馬西奧談過之後過來的……
+say	[Goatie]\nMasione sent you? What's the problem?	[高娣]\n馬西奧叫你來的？有什麼問題嗎？
+menu	I wanted to ask you about Wuhuru.	我想問問吳虎路的事。
+say	[Goatie]\nOh, you came for Wuhuru. But I don't know much either...	[高娣]\n喔，你是為了吳虎路來的。不過我知道的也不多……
+say	[Goatie]\nAh! I just remembered seeing Wuhuru right before that happened!\nHe came by with some ^0000cdstranger^000000...	[高娣]\n啊！我想起來了，出事之前我有看到吳虎路！\n他跟一個^0000cd陌生人^000000一起來的……
+say	[Goatie]\nAt any rate, in all my days knowing Wuhuru, it's the first time I've seen him so happy.	[高娣]\n總之，我認識吳虎路這麼久，還是第一次看他那麼開心。
+say	[Goatie]\nWhen I asked him why he was so happy, he showed me some ^0000cdpieces of paper^000000 and told me that he was going to look great soon...	[高娣]\n我問他為什麼那麼開心，他給我看了幾張^0000cd紙^000000，說他很快就會變得很帥……
+say	[Goatie]\nAnd the guy next to him would hint at him to keep quiet...	[高娣]\n然後他旁邊那個人一直暗示他別說出去……
+say	[Goatie]\nWell, I was a bit concerned, but seeing him so happy, I couldn't say anything.	[高娣]\n嗯，我是有點擔心，但看他那麼開心，我也說不出口。
+say	[Goatie]\nAnd it was after that when the big accident occurred.	[高娣]\n大事故就是在那之後發生的。
+menu	What was the piece of paper?	那張紙是什麼？
+say	[Goatie]\nThat thing? Hmm, I don't know. I was too far to tell...	[高娣]\n那個嗎？嗯，我不知道。我離得太遠，看不清楚……
+say	[Goatie]\nThat's right, why don't you go see my ^0000cdhusband^000000. He was pretty close to Wuhuru so he might know more.	[高娣]\n對了，你何不去問問我^0000cd老公^000000？他跟吳虎路滿要好的，可能知道得比較多。
+say	Did you want to know about something else?	你還想知道別的事嗎？
+menu	I want to hear about the high-level Laphine who Wuhuru was working with.	我想問跟吳虎路合作的那位高等守護精靈的事。
+say	[Goatie]\nOh the high-level Laphine...? Yes~ I remember!	[高娣]\n喔，那位高等守護精靈……？對～我記得！
+say	[Goatie]\nThe stranger who came by with Wuhuru was a high-level Laphine. Are you talking about him?	[高娣]\n跟吳虎路一起來的那個陌生人就是高等守護精靈。你是說他嗎？
+say	[Goatie]\nIf you are talking about him, he quietly left the place after staying with Wuhuru for a bit.	[高娣]\n如果是他的話，他跟吳虎路待了一會兒之後，就悄悄離開了。
+say	[Goatie]\nAfter that, Wuhuru would just spend his days in his Yai.	[高娣]\n在那之後，吳虎路就整天待在他的亞伊裡。
+say	[Goatie]\nBut that Laphine, ^0000cdhe did have impressive, beautiful wings that made him seem very elegant, but his gaze and something about him made him very suspicious^000000.	[高娣]\n不過那位守護精靈，^0000cd雖然有一對讓他看起來很高雅的漂亮翅膀，但他的眼神和某些地方讓人覺得很可疑^000000。
+menu	Do you remember anything else?	你還記得其他事嗎？
+say	[Goatie]\nHmm, come to think of it, ^0000cdPompe told me one day that he saw a terrible thing happening to a high-level Laphine in the land of blooming flowers^000000.	[高娣]\n嗯，這麼說來，^0000cd彭拜有一天跟我說，他在百花盛開的大地上，看到一位高等守護精靈遭遇了可怕的事^000000。
+say	[Goatie]\nHe did say that the Laphine that he saw at the time also had ^0000cdparticularly large and beautiful wings...^000000.	[高娣]\n他還說，他那時看到的那位守護精靈也有一對^0000cd特別大又漂亮的翅膀……^000000。
+say	[Goatie]\nGo see Pompe and check with him.	[高娣]\n去找彭拜問問看吧。
+say	Have you ever been to the palace?\nThey say that it is so much more beautiful than our Yai's could ever be.	你去過宮殿嗎？\n聽說那裡比我們的亞伊要美上好幾倍。
+say	[Goatie]\nI guess people who have nothing can only dream.	[高娣]\n我想，一無所有的人也只能做做夢了。
+say	[Svery]	[史貝利]
+say	Do you need something from me?	找我有事嗎？
+menu	I was wondering about the paper that Wuhuru was holding.	我想問吳虎路拿著的那張紙。
+say	[Svery]\nYeah, that's right. My wife told me that he was holding something like that, but I have no idea what that was.	[史貝利]\n對，沒錯。我老婆說他拿著那樣的東西，但我完全不知道那是什麼。
+say	[Svery]\nBut who would you be to look for such a thing?	[史貝利]\n可是你是什麼人，為什麼要找那種東西？
+menu	Wuhari asked me a favor.	吳哈里拜託我幫忙。
+say	[Svery]\nOh really? Come to think of it, I forgot to tell this to Wuhari.\nBefore Wuhuru was caputured away, Wuhuru's ^0000cdletter^000000 was placed on our window.	[史貝利]\n喔，是嗎？說到這個，我忘了跟吳哈里說這件事。\n吳虎路被抓走之前，有一封吳虎路的^0000cd信^000000被放在我們的窗邊。
+say	[Svery]\nHe must have written it in preparation for his fate.	[史貝利]\n他一定是預料到自己的下場，事先寫好的。
+say	[Svery]\nHe asked me to deliver a sealed ^0000cddocument^000000 to his brother.	[史貝利]\n他拜託我把一份封好的^0000cd文件^000000交給他弟弟。
+say	[Svery]\nHowever!\nWe were so busy that we couldn't meet up with Wuhari even when we heard that he came back around here.	[史貝利]\n可是！\n我們太忙了，就算聽說吳哈里回到這附近，也沒能跟他見上一面。
+say	[Svery]\nHmm, I wonder if that sealed document is the paper that my wife was talking about?\nWhatever is it, give this to Wuhari.	[史貝利]\n嗯，不知道那份封好的文件是不是我老婆說的那張紙？\n不管是什麼，把這個交給吳哈里吧。
+say	[Svery]\nLet me see... Where did I put it...	[史貝利]\n我看看……我放到哪裡去了……
+say	- Shuffle -	－ 窸窣 －
+say	- Shuffle -\n- Shuffle -	－ 窸窣 －\n－ 窸窣 －
+say	- Shuffle -\n- Shuffle -\n- Shuffle -	－ 窸窣 －\n－ 窸窣 －\n－ 窸窣 －
+say	[Svery]\nYes, here it is.	[史貝利]\n有了，在這裡。
+say	[Svery]\nI told myself that I'll keep it really safe, and that's why it's like this.\nIt's a bit wrinkled and stained, but it should be just fine to read.	[史貝利]\n我想說要好好收著，結果就變成這樣了。\n雖然有點皺、有點髒，但應該還看得清楚。
+say	[Svery]\nPlease help those poor kids.	[史貝利]\n請幫幫那兩個可憐的孩子。
+say	[Svery]\nI don't know how nice kids like them became like that...	[史貝利]\n真不知道那麼好的孩子怎麼會變成那樣……
+say	It's my wife's big wish to visit the palace.	我老婆最大的心願就是去宮殿看看。
+say	[Svery]\nI want to grant that wish for her, but how could that ever be possible.\nEspecially given our situation...	[史貝利]\n我很想幫她實現這個願望，但怎麼可能辦得到呢。\n尤其是以我們的處境……
+say	I know why you are here!	我知道你為什麼來！
+say	[Svery]\nYou dropped this, didn't you?	[史貝利]\n這是你掉的吧？
+say	[Svery]\nTsk tsk. How could a young one like you be so forgetful.	[史貝利]\n嘖嘖。年紀輕輕的怎麼這麼健忘。
+say	Do you need something else from me?	還有其他事找我嗎？
+menu	Who's the high-level Laphine?	那位高等守護精靈是誰？
+say	[Svery]\nA high-level laphine? Hmm? I'm not sure who that was.	[史貝利]\n高等守護精靈？嗯？我不確定那是誰。
+say	[Svery]\nI never saw him before. And that was also the last time I saw him.	[史貝利]\n我以前從沒見過他，那也是我最後一次見到他。
+say	[Svery]\nWhy don't you go see my wife? She was with me.	[史貝利]\n你何不去問問我老婆？她那時跟我在一起。
+say	[Svery]\nMy wife is much sharper than me with these kind of things, so she'll probably be more helpful.	[史貝利]\n我老婆對這種事比我敏銳得多，應該比較幫得上忙。
+say	[Pompe]	[彭拜]
+say	I saw it!	我看到了！
+say	[Pompe]\nI really saw it!!	[彭拜]\n我真的看到了！！
+say	Ouch! Whoa! Who is this? Is it a ghost?	哎喲！哇！這是誰？是幽靈嗎？
+menu	I was sent by Goatie...	是高娣叫我來的……
+say	[Pompe]\nGoatie sent you? What's the problem?\nIs it because of what they gave me last time? Tell them they have to wait a bit longer.	[彭拜]\n高娣叫你來的？有什麼問題嗎？\n是因為上次他們給我的東西嗎？跟他們說要再等一下。
+say	[{*}]\nThat's not it. I was just curious about the Laphine you saw in the field.	[{*}]\n不是那樣的。我只是好奇你在原野上看到的那位守護精靈。
+say	[Pompe]\nOy! That Laphine?	[彭拜]\n唉！那位守護精靈？
+say	[Pompe]\nWhoa! Don't even start with me!	[彭拜]\n哇！別跟我提那件事！
+say	[Pompe]\nI was doing my business in the field in the middle of a night, but there suddenly appeared two dark shadows!	[彭拜]\n那天半夜我在原野上辦事，突然冒出兩道黑影！
+say	[Pompe]\nAt first, a ^0000cdhigh-level Laphine^000000 disappeared into distance so fast, and it was such a beautiful sight that I looked on for a while.\n^0000cdThe wings were really big and pretty.^000000	[彭拜]\n一開始，一位^0000cd高等守護精靈^000000飛快地消失在遠方，那景象美得讓我看了好一會兒。\n^0000cd翅膀又大又漂亮。^000000
+say	[Pompe]\nAnd then! Not too long after, suddenly!	[彭拜]\n然後！沒過多久，突然！
+say	[Pompe]\nSo suddenly!!!\n^0000cdA huge Laphine^000000 was chasing after that high-level Laphine!	[彭拜]\n非常突然地！！！\n^0000cd一個巨大的守護精靈^000000在追那位高等守護精靈！
+say	[Pompe]\nI'm not sure if it was because it was so dark at the time, but ^0000cdhis body was so dark^000000 that I couldn't tell who it was.	[彭拜]\n不知道是不是因為那時天太黑，^0000cd他的身體黑漆漆的^000000，我看不出是誰。
+say	[Pompe]\nI didn't think much into it and returned home. But some time later a scream, so loud that could shake the entire field, ripped through the air.\nIt was such a scary scream.	[彭拜]\n我沒想太多就回家了。可是過了一會兒，一聲足以撼動整片原野的慘叫劃破了夜空。\n那叫聲真的好可怕。
+say	[Pompe]\nAnd I was too afraid to go out for a while after that.	[彭拜]\n在那之後，我有好一陣子都不敢出門。
+say	[Pompe]\nAnd a few days ago, when I went out to the field, I saw in the corner ^0000cda big corpse^000000!\nI also saw many ^0000cdsuspicious tree branches^000000 scattered in the area.	[彭拜]\n然後幾天前，我去原野的時候，在角落看到了^0000cd一具很大的屍體^000000！\n那附近還散落著很多^0000cd可疑的樹枝^000000。
+say	[Pompe]\nIt was so disquieting that I didn't get near it...	[彭拜]\n那氣氛讓人很不安，所以我沒有靠近……
+menu	A corpse?	屍體？
+say	[Pompe]\nYeah! I don't know what kind of terrible thing happened, but ^0000cda big wing was ripped, and the more I think about it, it looks like the corpse of the Laphine that I saw^000000.	[彭拜]\n對！我不知道發生了什麼可怕的事，但^0000cd一邊的大翅膀被撕裂了，我越想越覺得那就是我看到的那位守護精靈的屍體^000000。
+say	[Pompe]\nOh dear~~ I don't know why this kind of thing happened so suddenly.\nA high-level Laphine should have great magic powers, but to see him dead so easily, the other huge Laphine must be something else.	[彭拜]\n天啊～～真不知道為什麼會突然發生這種事。\n高等守護精靈應該有強大的魔力，竟然這麼輕易就死了，那個巨大的守護精靈一定不簡單。
+say	[Pompe]\nThat's why I'm afraid to go out to the field.	[彭拜]\n所以我才不敢去原野。
+say	[Pompe]\nWhat if that huge Laphine attacks me when I'm out and about in the field?	[彭拜]\n要是我在原野上走動的時候，那個巨大的守護精靈攻擊我怎麼辦？
+say	[Pompe]\nMy kids are too young, and I need to take care of them! I need to stay safe, you see!	[彭拜]\n我的孩子還那麼小，我得照顧他們！你懂吧，我得保住自己才行！
+say	[Pompe]\nYou should stay away, too, if you can.	[彭拜]\n可以的話，你最好也離遠一點。
+say	[Giranni]	[稚娜妮]
+say	I wonder where he went. It should be around here...	不知道他去哪了。應該就在這附近才對……
+say	Excuse me, if it's not too much trouble, could I talk to you for a second?	不好意思，如果不麻煩的話，可以跟你聊一下嗎？
+say	[Giranni]\nYou really seem like you have an impressive aura.	[稚娜妮]\n你看起來真的散發著不凡的氣場。
+menu	Do you know the way?	你知道「道」嗎？
+say	[Giranni]\nI'm sorry? Do I know the way...?\nNo, no, I'm not someone like that.	[稚娜妮]\n什麼？我知不知道「道」……？\n不不不，我不是那種人。
+say	[Giranni]\nI noticed from earlier that you are looking for something. Am I right?	[稚娜妮]\n我從剛才就注意到你在找什麼東西。我說對了嗎？
+say	[Giranni]\nI'd like to make a ^0000cdsuggestion^000000.\nWould you like to hear it?	[稚娜妮]\n我想提個^0000cd建議^000000。\n你願意聽聽看嗎？
+menu	Sure, I'll hear you out.	好，我聽聽看。
+say	[Giranni]\nIt won't be a waste of your time. To be honest, I'm actually ^0000cdlooking for someone^000000 here too.	[稚娜妮]\n不會浪費你的時間的。老實說，我其實也在這裡^0000cd找人^000000。
+say	[Giranni]\nMy father hasn't returned home for some time now, and when I visited his work, they said that he hasn't shown up there for a while either.	[稚娜妮]\n我父親已經有一段時間沒回家了，我去他工作的地方找，他們說他也很久沒去上班了。
+say	[Giranni]\nHe's not one to vanish like that, so I asked around.	[稚娜妮]\n他不是那種會突然消失的人，所以我到處打聽。
+say	[Giranni]\nI heard that people saw him around here, but I can't find a trace of him anywhere.	[稚娜妮]\n我聽說有人在這附近看過他，但到處都找不到他的蹤跡。
+menu	Did you try asking the authorities?	你有去問過官方嗎？
+say	[Giranni]\nI already did. In fact, they were already searching for him.\nI'm guessing they didn't make much progress.	[稚娜妮]\n已經問過了。其實他們早就在找他了。\n我猜他們沒什麼進展吧。
+say	[Giranni]\nI'm worried something might have happened to him, so I came out searching for him myself.	[稚娜妮]\n我擔心他出了什麼事，所以才自己出來找。
+say	[Giranni]\nSo, my suggestion is why don't we help each other find what each other needs throughout this search?	[稚娜妮]\n所以，我的建議是，我們何不在找人的過程中，互相幫忙找到彼此需要的東西？
+say	[Giranni]\nWhat do you think? I'm sure doing this together would be better than doing it alone.	[稚娜妮]\n你覺得呢？我想一起找一定比一個人找好。
+menu	What's he look like?	他長什麼樣子？
+say	[Giranni]\nOh great, that means you'll take my suggestion, right?	[稚娜妮]\n喔，太好了，這表示你接受我的建議了吧？
+say	[Giranni]\nMy father is similar to me. ^0000cdHe has particularly large wings and has a generally red aura around him.^000000	[稚娜妮]\n我父親跟我很像。^0000cd他有一對特別大的翅膀，全身散發著紅色的氣場。^000000
+say	[Giranni]\nHis name is ^0000cdMwadirica^000000.	[稚娜妮]\n他的名字叫^0000cd瑪麗迪卡^000000。
+menu	I'm looking for him too!	我也在找他！
+say	[Giranni]\nOh, really? Why are you looking for my father?	[稚娜妮]\n喔，真的嗎？你為什麼要找我父親？
+say	[Giranni]\nActually, let's talk about this later and search for my father now.	[稚娜妮]\n其實，這件事我們之後再談，現在先找我父親吧。
+say	[Giranni]\nIf we find something, let's meet back here.	[稚娜妮]\n如果找到什麼，我們就回這裡碰面。
+say	Did you find something?\nOh... I see you haven't yet...	有找到什麼嗎？\n喔……看來還沒有……
+say	Did you find something?	有找到什麼嗎？
+say	[{*}]\nI brought this.	[{*}]\n我帶了這個來。
+say	[Giranni]\nWhat... Did you say you found something?	[稚娜妮]\n什麼……你說你找到了什麼？
+say	[{*}]\nHmm? Where did it go? Did I drop it on the way?	[{*}]\n嗯？跑到哪裡去了？是在路上掉了嗎？
+say	- You describe the corpse that you found in the field and show the piece of wing -	－ 你描述了在原野上發現的屍體，並拿出翅膀碎片 －
+say	[Giranni]\nOh, oh....! This is.... Definitely my father's...\nSob... NOoo!\nHow could this be...?	[稚娜妮]\n啊、啊……！這是……確實是我父親的……\n嗚……不～！\n怎麼會這樣……？
+say	[{*}]\nHe's in the eastern part of the field among the tall grasses. Should I accompany you?	[{*}]\n他在原野東邊的高草叢裡。要我陪你去嗎？
+say	[Giranni]\nNo, no. I'll go alone.	[稚娜妮]\n不，不用。我一個人去。
+say	[Giranni]\nBefore that, I would like to hear about why you were looking for my father.	[稚娜妮]\n在那之前，我想聽聽你為什麼要找我父親。
+say	- You share Wuhuru's research story -	－ 你說出了吳虎路研究的事 －
+say	[Giranni]\nMy father? He was certainly working on something very hard recently...	[稚娜妮]\n我父親？他最近確實在埋頭做一件很辛苦的事……
+say	[Giranni]\nAh, who in the world... did such a thing...\nA kind person like him...	[稚娜妮]\n啊，到底是誰……做出這種事……\n他明明是那麼善良的人……
+say	[Giranni]\nIn any case, thanks a lot. You found my father...\nThis couldn't possibly be enough compensation, but please take it.	[稚娜妮]\n不管怎樣，真的很謝謝你。你找到了我父親……\n這點東西怎麼也不夠當作答謝，但請你收下。
+say	[Giranni]\nAnd please tell Wuhuru about my father.\nThey worked together, so he should hear about my father.	[稚娜妮]\n還有，請把我父親的事告訴吳虎路。\n他們一起工作過，他應該要知道我父親的消息。
+say	Father... Sob sob...	父親……嗚嗚……
+say	Did you need something from me?	找我有事嗎？
+menu	I need a piece of your father's wing.	我需要一片你父親的翅膀碎片。
+say	Isn't that what you already have in your hand right now?	你手上拿著的不就是了嗎？
+say	[{*}]\nWhat! When did it get here?!	[{*}]\n什麼！什麼時候跑到這裡來的？！
+say	Why would you need a piece of my father's wing...?	你為什麼需要我父親的翅膀碎片……？
+say	- You briefly share Wuhuru's story -	－ 你簡單說明了吳虎路的事 －
+say	[Giranni]\nI see... It resulted from their research together...	[稚娜妮]\n原來如此……是他們一起做研究造成的……
+say	[Giranni]\nOk, sure. I will give it to you. I'm sure that's what my father would have liked you to have it.	[稚娜妮]\n好，沒問題。我給你。我相信我父親也會希望你拿去的。
+say	[Giranni]\nPlease tell him I wish him the best.	[稚娜妮]\n請轉告他，我祝他一切順利。
+say	I went to go see my father.	我去看過我父親了。
+say	[Giranni]\nI would like to reminisce a bit more about my father here.	[稚娜妮]\n我想在這裡再多懷念一下我父親。
+say	Where did he go...?	他到底去哪了……？
+say	- An unidentifiable figure that looks like a huge flower bud -	－ 一個看起來像巨大花苞、認不出是什麼的東西 －
+say	This looks like the Laphine corpse that Pompe talked about.	這看起來就是彭拜說的那具守護精靈屍體。
+say	Looking at the shape of the wing, ^0000cdit is Mwaridica's high-level Laphine wing as described by Wuhuru and Giranni^000000.	從翅膀的形狀看來，^0000cd這就是吳虎路和稚娜妮描述的瑪麗迪卡的高等守護精靈翅膀^000000。
+say	Seeing various scars on the body, he seems to have been ^0000cdmurdered^000000 after a fight.	從身上各處的傷痕看來，他似乎是在一場打鬥之後^0000cd被殺害^000000的。
+say	If he were to be overpowered, it must have been ^0000cda creature of large physique^000000 that surpasses a high-level Laphine.	能壓制高等守護精靈的，一定是^0000cd體型龐大的生物^000000。
+say	Let's pick up these scattered wing pieces and go tell Giranni about this.	撿起這些散落的翅膀碎片，去告訴稚娜妮吧。
+say	The scattered wing pieces are collected. 	散落的翅膀碎片都收集好了。
+say	- Around the corpse are some hair strands of a Sapha that look like tree branches -	－ 屍體周圍有幾縷像樹枝一樣的邪派頭髮 －
+say	- Since this is a research ingredient, let's take some -	－ 這是研究的材料，拿一些走吧 －
+say	- A high-level Laphine corpse -	－ 高等守護精靈的屍體 －
+say	[Dandy]\nTake a look at me! How's this? Am I not so fabulous?	[丹迪]\n看看我！怎麼樣？我是不是超有型？
+say	[Dandy]\nA Laphine can freely change in between different clothes, but not any Laphine looks this great!	[丹迪]\n守護精靈可以隨意換穿各種衣服，但可不是每個守護精靈都能這麼好看！
+say	[Lafiki]\nWhat nonsensical nonsense are you saying? No matter who looks at it, this region's best looker is me!	[拉皮奇]\n你在胡說什麼八道？不管誰來看，這一帶最好看的都是我！
+say	[Lafiki]\nMy fashion sense today is excellent as usual. Heh-	[拉皮奇]\n我今天的穿搭品味一如往常地出色。嘿——
+say	[Lafiki]\nHello~ My beautiful body~\nEvery strand of hair is so beautiful!	[拉皮奇]\n哈囉～我美麗的身體～\n每一根頭髮都好美！
+say	[Dandy]\nYes, it's definitely your garbage fashion sense that wreaks of trash as usual.	[丹迪]\n是啊，你那一如往常、散發著垃圾味的垃圾穿搭品味，確實很出色。
+say	[Wutapoa]\nI recently moved out of my parent's place!\nI am so glad I finally have my own Yai!	[烏塔波亞]\n我最近從爸媽家搬出來了！\n終於有自己的亞伊，我好開心！
+say	[Wutapoa]\nI'm going to make it the most decorative, beautiful Yai in Eclage!	[烏塔波亞]\n我要把它打造成埃克拉珠最華麗、最漂亮的亞伊！
+say	[Wutapoa]\nYay, woohoo!!!	[烏塔波亞]\n耶，呼呼！！！
+say	[Mijani]\nYou are not from around here?\nWelcome.	[米茲妮]\n你不是這裡人吧？\n歡迎。
+say	[Mijani]\nOf course, as long as you don't disrupt Eclage.	[米茲妮]\n當然，前提是你不擾亂埃克拉珠。
+say	[Markoza]\nI also want to visit foreign lands.	[馬蔻莎]\n我也想去異國看看。
+say	[Markoza]\nBut would foreigners leave me be when I am this adorable?	[馬蔻莎]\n可是我這麼可愛，外國人會放過我嗎？
+say	[Markoza]\nMan, wherever I go, my cuteness just complicates everything...	[馬蔻莎]\n唉，不管我走到哪，我的可愛都會讓事情變得很複雜……
+say	[Pambo]\nDo you like things that twinkle?	[潘寶]\n你喜歡亮晶晶的東西嗎？
+say	[Pambo]\nI love them so much!	[潘寶]\n我超愛的！
+say	[Pambo]\nTwinkle twinkle~ Twinkle twinkle~	[潘寶]\n亮晶晶～亮晶晶～
+say	[Pambo]\nTwinkle twinkle~ Twinkle twinkle~\nSparkle sparkle~ Sparkle sparkle~	[潘寶]\n亮晶晶～亮晶晶～\n閃亮亮～閃亮亮～
+say	[Pambo]\nTwinkle twinkle~ Twinkle twinkle~\nSparkle sparkle~ Sparkle sparkle~\nMmhahah~ Hahaha~ Hehehe~\nHeh heh heh~ Huhuhe~ Hoho~\nKehehe~ Halala~ Fufu~	[潘寶]\n亮晶晶～亮晶晶～\n閃亮亮～閃亮亮～\n嗯哈哈～哈哈哈～嘿嘿嘿～\n嘿嘿嘿～呼呼嘿～呵呵～\n咯嘿嘿～哈啦啦～呼呼～
+say	[Pambo]\nBut there's nothing twinkling here...	[潘寶]\n可是這裡沒有亮晶晶的東西……
+say	[Warao]\nAh~ I'm so hungry. What should I eat today?	[瓦娜歐]\n啊～肚子好餓。今天要吃什麼好呢？
+say	[Warao]\nCome to think of it, I wonder how this foreigner will taste?	[瓦娜歐]\n這麼說來，不知道這個外地人吃起來是什麼味道？
+say	[Warao]\nHey hey, you know I'm kidding, right?	[瓦娜歐]\n喂喂，你知道我是開玩笑的吧？
+say	[A kneeling boy]\nWhy am I kneeling like this?	[跪著的少年]\n我為什麼要這樣跪著？
+say	[A kneeling boy]\nAt first, it was because it was comfortable. Now it's because I can't stretch my legs out anymore.	[跪著的少年]\n一開始是因為這樣很舒服。現在是因為我的腿已經伸不直了。
+say	[A kneeling boy]\nI try to stretch them out, and my legs are all asleep!!\nDoes that mean I have to fly around with my legs flexed like this?	[跪著的少年]\n我想把腿伸直，結果腿全麻了！！\n這樣是不是表示我得彎著腿到處飛了？
+say	[Catering]\nWahahaha! How do you do!\nIt's perfect weather for a picnic, no?	[凱特琳]\n哇哈哈哈！你好啊！\n這天氣最適合野餐了，對吧？

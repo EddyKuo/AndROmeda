@@ -1,0 +1,79 @@
+#pragma once
+
+#include "render/text.hpp"
+#include "locale/twro_text.hpp"
+#include "ui/npc_markup.hpp"
+#include "ui/ui.hpp"
+
+#include "ro/protocol.hpp"
+#include "ro/texture.hpp"
+
+#include <array>
+#include <cstdint>
+#include <optional>
+#include <string>
+#include <vector>
+
+// The NPC conversation window: the lines an NPC script says (with its
+// ^RRGGBB colours and <b>/<i>/<font>/<NAVI> markup, npc_markup.hpp), then a "next" or "close" button, a menu, or a number /
+// text input. The look is this project's own.
+class NpcWindow {
+public:
+    enum class Wait { none, next, close, menu, number, text };
+    struct Pick {
+        enum class Part { none, frame, title, button, option, cancel, link } part = Part::none;
+        int option = 0; // 1-based menu choice; for a link, its index (link())
+    };
+
+    ui::Placement place{false, 0, 0};
+    bool placed = false; // centred on the screen the first time
+    // twRO Chinese for the English the server says (twro_text.hpp); null:
+    // shown as sent.
+    const TwroText* translate = nullptr;
+
+    [[nodiscard]] std::uint32_t npc() const { return npc_; }
+    [[nodiscard]] Wait wait() const { return wait_; }
+    [[nodiscard]] const std::string& input() const { return input_; }
+    // Applies a server packet.
+    void apply(const ro::protocol::NpcDialog& packet);
+    // The player answered (next, menu choice or input): hide the buttons
+    // until the server says more; after "next" the page is cleared.
+    void answered();
+    void reset();
+    void type(std::string_view utf8);
+    void backspace();
+    // Keyboard menu selection (1-based, skipping empty options).
+    void move_selection(int step);
+    [[nodiscard]] int selected() const { return selected_; }
+
+    [[nodiscard]] int width() const;
+    [[nodiscard]] int height() const;
+    [[nodiscard]] Pick pick(float mx, float my) const;
+    // Screen centre of the main button or a menu option (for tests).
+    [[nodiscard]] std::array<float, 2> button_centre() const;
+    [[nodiscard]] std::array<float, 2> option_centre(int option) const;
+    // npc-links: the clickable link labels as last drawn (image()), in window
+    // coordinates; a Pick of Part::link names one by index.
+    [[nodiscard]] const npc_markup::LinkBox* link(int index) const;
+    [[nodiscard]] const std::vector<npc_markup::LinkBox>& links() const { return links_; }
+    // Screen centre of the first link whose label contains `label` (tests).
+    [[nodiscard]] std::optional<std::array<float, 2>> link_centre(const std::string& label) const;
+    const ro::RasterImage& image(const TextRenderer& text);
+
+private:
+    [[nodiscard]] int text_rows() const;
+    std::uint32_t npc_ = 0;
+    Wait wait_ = Wait::none;
+    // The lines said since the last next, close or menu are translated as
+    // one block when the page waits for the player.
+    void translate_block();
+    std::vector<std::string> lines_, options_;
+    std::size_t block_start_ = 0;
+    std::string input_;
+    int selected_ = 0;
+    bool clear_on_say_ = false;
+    bool dirty_ = true;
+    ro::RasterImage image_;
+    std::vector<npc_markup::LinkBox> links_;
+};
+

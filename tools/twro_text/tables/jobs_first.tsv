@@ -1,0 +1,232 @@
+# source: rathena/npc/re/jobs/1-1/swordman.txt
+# source: rathena/npc/re/jobs/1-1/mage.txt
+# source: rathena/npc/re/jobs/1-1/archer.txt
+# source: rathena/npc/re/jobs/1-1/acolyte.txt
+# source: rathena/npc/re/jobs/1-1/merchant.txt
+# source: rathena/npc/re/jobs/1-1/thief.txt
+say	[Swordman]\nIt...\nCan't be...\nYou've been reborn, haven't you?	[劍士]\n這……\n不會吧……\n你轉生過了，對吧？
+say	[Swordman]\nI see you're retreading the path of the Swordman! Once you've gotten used to brandishing a sword, you can never go back!!	[劍士]\n看來你又要重走劍士之路了！一旦習慣了揮劍的感覺，就再也回不去了！！
+say	[Swordman]\nHmm? Ah, you must first master the Basic Skills before you are ready to become a Swordman.	[劍士]\n嗯？啊，你得先把基本技能練好，才能成為劍士。
+say	[Swordman]\nCome back to me when you have finished learning the Basic Novice Skills.	[劍士]\n等你學完初學者的基本技能，再來找我吧。
+say	[Swordman]\nExcellent! Let me promote you to a Swordman right away!	[劍士]\n很好！我這就讓你轉職成劍士！
+say	[Swordman]\nHmm... You look like a well-experienced Swordman. Still, I'm sure that you must train to improve your skills and gain strength!	[劍士]\n嗯……你看起來是個身經百戰的劍士。不過，還是要繼續修練，磨練技術、增強力量才行！
+say	[Swordman]\nHm...?\nYou're a reborn\nwarrior, aren't you?	[劍士]\n嗯……？\n你是轉生過的戰士吧？
+say	[Swordman]\nHmmm...\nIt seems that being\na Swordman is not part\nof your destiny. I'm sorry,\nbut it seems there is nothing\nI can do for you.	[劍士]\n嗯……\n看來成為劍士並不是你的命運。很抱歉，我幫不上你的忙。
+say	[Swordman Guildsman]\nThis is the Swordman Guild.\nWhy are you here?	[劍士公會服務人員]\n這裡是劍士公會。\n你來這裡有什麼事？
+menu	Tell me about being a Swordman.	請介紹劍士這個職業。
+menu	I want to be a Swordman.	我想成為劍士。
+menu	Nothing.	沒事。
+say	[Swordman Guildsman]\nSo you wish to know more about the mighty Swordman? Okay!	[劍士公會服務人員]\n你想多了解強大的劍士嗎？好！
+say	[Swordman Guildsman]\nThe most distinctive feature of the Swordman is that the Swordman can show us his/her real abilities in close combat.\nThere are three reasons!	[劍士公會服務人員]\n劍士最大的特色，就是能在近身戰中發揮真正的實力。\n理由有三個！
+say	[Swordman Guildsman]\nFirst, Swordman has higher HP than other jobs.\nSecond, except for Bows and Rods, Swordman can use all other weapons so they can fight at their optimal ability.\nAnd third, most of the skills of the Swordman give powerful physical attacks.	[劍士公會服務人員]\n第一，劍士的HP比其他職業高。\n第二，除了弓和手杖以外，劍士能使用其他所有武器，可以發揮最佳的戰鬥能力。\n第三，劍士大部分的技能都是強力的物理攻擊。
+say	[Swordman Guildsman]\nThough I gave you a simple explanation, I believe you understand the core meaning of what it is to be a Swordman.\nIn my opinion, Swordman is the best job ever!	[劍士公會服務人員]\n雖然只是簡單說明，但我相信你已經了解當劍士的核心意義了。\n依我看，劍士是最棒的職業！
+say	[Swordman Guildsman]	[劍士公會服務人員]
+say	You are already an excellent Swordman, aren't you?\nJust devote yourself to be a great Swordman.	你已經是優秀的劍士了，不是嗎？\n專心努力成為偉大的劍士吧。
+say	You already have one of the other jobs, don't you?\nYou've gone too far with that joke.	你已經有其他職業了吧？\n這玩笑開得太過頭了。
+say	I'm sorry to tell you this but to be a Swordman, you must reach at least ^4A4AFFJob Level 10^000000.\nand ^4A4AFFBasic Skill Level 9^000000.	很遺憾，要成為劍士，至少要達到^4A4AFF職業等級10^000000\n以及^4A4AFF基本技能等級9^000000。
+say	[Swordman Guildsman]\nWant to be a Swordman without having the minimum requirement?\nDo you think being a Swordman is that easy?	[劍士公會服務人員]\n連最低條件都沒達到就想當劍士？\n你以為當劍士有那麼簡單嗎？
+say	Hmm, both your Job Level and Basic Skill Level check out.\nGood. Do you want to be a Swordman right away?	嗯，職業等級和基本技能等級都沒問題。\n很好，你要現在就轉職成劍士嗎？
+menu	Yes, I do.	是的，我要。
+menu	I'll consider it again.	我再考慮看看。
+say	[Swordman Guildsman]\nYeah. Prudent decision is needed for choosing a job.\nBut I feel sorry... that you consider it again after overcoming all the hardships....	[劍士公會服務人員]\n也是，選擇職業需要慎重。\n不過真可惜……都克服了那麼多難關，你卻還要再考慮……
+say	[Swordman Guildsman]\nCongratulations! From now on, you are going to live a Swordman's life!\nLet's do it right now!	[劍士公會服務人員]\n恭喜！從現在起，你將過著劍士的生活！\n馬上開始吧！
+say	[Swordman Guildsman]\nCongratulations again for being a Swordman and I hope that you participate in many activities for the revival of our guild.	[劍士公會服務人員]\n再次恭喜你成為劍士，希望你積極參與各種活動，為我們公會的復興出一份力。
+say	[Mage Guildsman]\nWhoa, long time no see! But weren't you supposed to be dead?	[公會服務人員]\n哇，好久不見！不過你不是應該已經死了嗎？
+say	[Mage Guildsman]\nAh, you must have been reborn. Well, I'm glad to have you back.	[公會服務人員]\n啊，你一定是轉生了。很高興你回來了。
+say	[Mage Guildsman]\nI'm sorry, but I don't think you're ready to learn magic yet. Why don't you go finish learning the Basic Skills first?	[公會服務人員]\n抱歉，我看你還沒準備好學魔法。先去把基本技能學完吧？
+say	[Mage Guildsman]\nTake your time. The more you learn, the more ready you'll be to learn magic again.	[公會服務人員]\n慢慢來。學得越多，就越能準備好再次學習魔法。
+say	[Mage Guildsman]\nWell, since you have passed the Mage test once, I will not question your qualification. You want to have your magic skills back immediately, don't you?	[公會服務人員]\n既然你通過過一次魔法師測驗，我就不質疑你的資格了。你想馬上找回你的魔法技能，對吧？
+say	[Mage Guildsman]\nWow, for some reason, you look way better than you did before. Anyway, I believe you will do a better job being a Mage as well.	[公會服務人員]\n哇，不知道為什麼，你看起來比以前好多了。總之，我相信你這次也會是更出色的魔法師。
+say	[Mage Guildsman]\nIs there anything more I can help you with? If not, why don't you go test your skills? The world is waiting for you~!	[公會服務人員]\n還有什麼需要我幫忙的嗎？沒有的話，何不去試試你的身手？世界正等著你喔～！
+say	[Mage Guildsman]\nWhat, are you interested in the Mage guild? I didn't want to tell you this, but you don't belong here.	[公會服務人員]\n什麼，你對魔法師公會有興趣？我本來不想說的，但你不屬於這裡。
+say	[Mage Guildsman]\nI am not sure why you're still standing in front of me, but I can tell that you're not meant to be a Mage.	[公會服務人員]\n我不知道你為什麼還站在我面前，但我看得出來，你並不適合當魔法師。
+say	[Mage Guildsman]	[公會服務人員]
+say	Hey, haven't you realized? You're already a Mage, silly!\nOne of these days you'll realize the power inside of you when you can make Fire with your mind!	喂，你還沒發現嗎？你已經是魔法師了啦，傻瓜！\n總有一天，當你能用意念生出火焰時，就會明白自己體內的力量！
+say	Hey~ C'mon. Quit playing games. You can't be a Mage because you already have another Job.	喂～拜託，別鬧了。你已經有其他職業，不能當魔法師啦。
+say	Hey?	嗯？
+menu	I want to be a Mage	我想成為魔法師
+menu	What are the requirements to be a Mage?	成為魔法師需要什麼條件？
+menu	Nothing, thanks.	沒事，謝謝。
+say	[Mage Guildsman]\nWanna be a Mage? Eh...	[公會服務人員]\n想當魔法師？嗯……
+say	Hey, look at you! You're kinda cute~! Not my type though...	哎呀，你看看你！還滿可愛的嘛～！不過不是我喜歡的型……
+say	Oooh, you're such a hot babe~!\nI like girls like you~	喔～你真是個辣妹～！\n我就喜歡你這樣的女孩～
+say	Right, you said that you wanna be a Mage?	好，你說你想當魔法師對吧？
+menu	I want to be a Mage.	我想成為魔法師。
+say	[Mage Guildsman]\nWhaaaaat~?! Right after you tell me that you wanna become a Mage, you change your mind?! Be a bit more decisive!	[公會服務人員]\n什麼～？！才剛說想當魔法師，馬上就改變主意？！拜託果斷一點好嗎！
+say	Oh, man your Basic Skill Level doesn't reach enough to be a Mage.\nGo back and level up your Basic Skill.	哎呀，你的基本技能等級還不夠當魔法師。\n回去把基本技能練上來吧。
+say	Alright.. sign the application form.... Wow~ you have good handwriting! Ahh, okay. That's enough.\nYou are... {*}.	好……在申請書上簽名……哇～你的字真漂亮！啊，好，這樣就可以了。\n你是……{*}。
+say	[Mage Guildsman]\nHmm I can see that you've tried hard in your own way. Though it seems to be a little clumsy, but well I think it's okay!\nGood! Always sticking to the basics is the best! I will transform you right away.	[公會服務人員]\n嗯，看得出來你用自己的方式努力過了。雖然有點笨拙，不過還算可以！\n很好！永遠把基礎打穩才是最好的。我馬上幫你轉職。
+say	[Mage Guildsman]\nHahh..! You are now a Mage, one of our colleagues!\nWe welcome you to the Mage Guild, our new friend!	[公會服務人員]\n哈啊……！你現在是魔法師，是我們的夥伴了！\n歡迎加入魔法師公會，我們的新朋友！
+say	[Mage Guildsman]\n'Welcome to the Mage Guild~'\nCongratulations on becoming a member of the Mage Guild! Go for it!	[公會服務人員]\n「歡迎來到魔法師公會～」\n恭喜你成為魔法師公會的一員！加油！
+say	[Mage Guildsman]\nWanna be a Mage, eh?\nI'd be happy to explain the requirements for a pretty girl like you!	[公會服務人員]\n想當魔法師啊？\n為了你這樣的美女，我很樂意說明條件！
+say	[Mage Guildsman]\nFirst of all, you have to reach Novice Job Level 10 and learn all of the Basic Skills.	[公會服務人員]\n首先，你必須達到初學者職業等級10，並學會所有基本技能。
+say	[Mage Guildsman]\nIn the past, there was a complicated potion making test. Because of that, we'd lost an aplicant slowly.\nSo, we decided to accept all aplicants who meet the basic requirements.	[公會服務人員]\n以前有個很複雜的藥水調製測驗，因為這樣，申請者一個個流失了。\n所以我們決定，只要符合基本條件的申請者都接受。
+say	[Mage Guildsman]\nDon't hesitate. Just be a magician!	[公會服務人員]\n別猶豫了，當個魔法師吧！
+say	[Mage Guildsman]\nNothing...?	[公會服務人員]\n沒事……？
+say	[Archer Guildsman]\nHey, I know you.\nYou took this test\nbefore, didn't you?	[工會服務人員]\n嘿，我認得你。\n你以前參加過這個測驗，對吧？
+say	[Archer Guildsman]\nAh, you must have been\nto Valhalla and been reborn.\nWow, that's so impressive!	[工會服務人員]\n啊，你一定是去過英靈殿又轉生回來了。\n哇，真了不起！
+say	[Archer Guildsman]\nErr...\nYou'd better learn all the Basic Skills first before you can become an Archer.	[工會服務人員]\n呃……\n你最好先學完所有基本技能，才能成為弓箭手。
+say	[Archer Guildsman]\nAlright, see you later.	[工會服務人員]\n好，待會見。
+say	[Archer Guildsman]\nWell then. I don't\nneed to say anything else.\nI know you'll make a great Archer...	[工會服務人員]\n那麼，我也不用多說什麼了。\n我知道你會成為出色的弓箭手……
+say	[Archer Guildsman]\nAlthough there's no special\nreward for you this time, I hope you understand. Take care of yourself.	[工會服務人員]\n這次雖然沒有特別的獎勵給你，還請見諒。保重喔。
+say	[Archer Guildsman]\nOh...?\nHey, what are\nyou doing here...?	[工會服務人員]\n喔……？\n嘿，你在這裡做什麼……？
+say	[Archer Guildsman]\nI can tell that you're not cut out to be an Archer. It sort of feels like you're meant to do\nsomething else...	[工會服務人員]\n我看得出來你不是當弓箭手的料。感覺你命中注定要做別的事……
+say	[Archer Guildsman]\nNice to meet you. How may I help you?	[工會服務人員]\n很高興認識你。有什麼需要幫忙的嗎？
+menu	I want to be an Archer.	我想成為弓箭手。
+menu	I need the requirements, please.	請告訴我轉職條件。
+say	[Archer Guildsman]	[工會服務人員]
+say	Haha, you are kidding me...	哈哈，你在開玩笑吧……
+say	I feel sorry but only Novices can change their job.\nYou already have your own decent job, don't you?	很抱歉，只有初學者才能轉職。\n你已經有像樣的職業了，不是嗎？
+say	You are... {*}, right?	你是……{*}，對吧？
+say	[Archer Guildsman]\nWell, you're not at the right skill level.\nYour job level must be at least ^4A4AFF10^000000 and your Basic Skill level should reach ^4A4AFFlevel 9	[工會服務人員]\n嗯，你的技能等級還不夠。\n職業等級至少要^4A4AFF10^000000，基本技能也要達到^4A4AFF等級9
+say	[Archer Guildsman]\nBecause an Archer needs extremely high concentration, so we do not accept those who have little patience.	[工會服務人員]\n弓箭手需要極高的專注力，所以我們不收沒耐心的人。
+say	[Archer Guildsman]\nYour Basic Skill is now enough..\n....Hm~~ so you are now ready to be an Archer. I will take the step right away.	[工會服務人員]\n你的基本技能已經足夠了……\n……嗯～～看來你已經準備好成為弓箭手了。我馬上幫你辦理。
+say	[Archer Guildsman]\nCongratulations! You are now an Archer! Also, we hope that you actively participate in many programs for the revival of the Archer Guild.\nAh, items have arrived from the Production Department. Here, take these! These are all yours!	[工會服務人員]\n恭喜！你現在是弓箭手了！也希望你積極參與各項活動，為弓箭手公會的復興出力。\n啊，生產部門把物品送來了。來，收下吧！這些都是你的！
+say	[Archer Guildsman]\nHaving a bow and arrows, now you became a real Archer.\nIf you open the arrow container, there are arrows in it and then you can equip them.\nWell, I expect to hear better news from you. It's time to say goodbye.\nBye.	[工會服務人員]\n有了弓和箭，你現在是真正的弓箭手了。\n打開箭筒就能拿到裡面的箭，然後就可以裝備了。\n好了，期待聽到你的好消息。是時候說再見了。\n再見。
+say	[Archer Guildsman]\nAn Archer has skills using a bow and has various talents.\nThe greatest ability of an Archer is attacking enemies from a long distance.	[工會服務人員]\n弓箭手擅長使用弓的技能，也有各式各樣的才能。\n弓箭手最大的本事，就是從遠距離攻擊敵人。
+say	[Archer Guildsman]\nAlthough an Archer has weaker HP, he or she can shoot enemies at a long range,\nso an Archer is safer in a real battle.	[工會服務人員]\n雖然弓箭手的HP比較低，但能從遠處射擊敵人，\n所以在實戰中比較安全。
+say	[Archer Guildsman]\nAlthough an Archer in Ragnarok has lower HP, he or she has high accuracy and attack rate so that the archer can kill monsters before they get close to an Archer.	[工會服務人員]\n在仙境傳說裡，弓箭手雖然HP較低，但命中率和攻擊速度很高，能在魔物靠近之前就把牠們解決掉。
+say	[Archer Guildsman]\n^8C2121An Archer can change jobs to a Hunter.^000000\n^8C2121Other than Hunter, if you are a man, you can change your job to Bard and if you are a woman, you can change your job to Dancer.^000000	[工會服務人員]\n^8C2121弓箭手可以轉職為獵人。^000000\n^8C2121除了獵人以外，男性可以轉職為吟遊詩人，女性可以轉職為舞孃。^000000
+say	[Archer Guildsman]\nIf you have any questions, feel free to come and ask me.	[工會服務人員]\n有任何問題，隨時都可以來問我。
+say	[Father Mareusis]\nAh, I sense you have endured\na past life experience. You must have learned many things before entering Valhalla.	[馬勒西斯神父]\n啊，我感覺得到你經歷過前世。進入英靈殿之前，你一定學到了很多事吧。
+say	[Father Mareusis]\nUnfortunately, I don't think you're ready to become an Acolyte yet. Please finish learning all of the Basic Skills first.	[馬勒西斯神父]\n很可惜，我想你還沒準備好成為服事。請先學完所有基本技能。
+say	[Father Mareusis]\nIn the meantime,\nI will wait until\nyou are ready.\nMay God be\nwith you.	[馬勒西斯神父]\n在那之前，我會等你準備好。\n願神與你同在。
+say	[Father Mareusis]\nWell, I welcome you\nback from Valhalla and\nwish you luck on your\nnew life's journey.	[馬勒西斯神父]\n歡迎你從英靈殿歸來，祝你新的人生旅途一切順利。
+say	[Father Mareusis]\nNow, venture forth and seek those who need your help. May God light your path.	[馬勒西斯神父]\n去吧，去尋找需要你幫助的人。願神照亮你的道路。
+say	[Father Mareusis]\nNow, venture forth to seek people who need your help. May God enlighten your way.	[馬勒西斯神父]\n去吧，去尋找需要你幫助的人。願神指引你的道路。
+say	[Father Mareusis]\nI sense that you have endured a past life experience. You must have learned many things before entering Valhalla.	[馬勒西斯神父]\n我感覺得到你經歷過前世。進入英靈殿之前，你一定學到了很多事吧。
+say	[Father Mareusis]\nHowever, I can tell that you are not suited to be an Acolyte. Please remember who you were in your past life and find your path.	[馬勒西斯神父]\n不過，我看得出來你並不適合當服事。請想起前世的自己，找到屬於你的道路。
+say	[Father Mareusis]\nWhat is it that you seek?	[馬勒西斯神父]\n你在尋求什麼呢？
+menu	Change your job to acolyte.	轉職成服事。
+menu	Ask the requirements to be an acolyte.	詢問成為服事的條件。
+menu	Quit it.	算了。
+say	[Father Mareusis]	[馬勒西斯神父]
+say	Are you feeling okay today? I can tell by your attire that you are already an Acolyte. You're not joking around, are you?	你今天還好嗎？看你的服裝就知道你已經是服事了。你不是在開玩笑吧？
+say	I'm sorry but it seems you already have your own job, aren't you?	很抱歉，你似乎已經有自己的職業了吧？
+say	Do you truly wish to become a servant of God?\nLet's see whether you are ready for it or not... Hmm...	你真心想成為侍奉神的僕人嗎？\n讓我看看你是否已經準備好了……嗯……
+say	[Father Mareusis]\nOh my?! You haven't accomplished the basic practice yet?! You have a long way to go! Come again after increasing your job level!	[馬勒西斯神父]\n哎呀？！你連基本的修練都還沒完成？！你的路還長著呢！等職業等級提升了再來吧！
+say	[Father Mareusis]\nHmm... your job level is enough...\nGood. Now I will give you the qualification to become an Acolyte.	[馬勒西斯神父]\n嗯……你的職業等級足夠了……\n很好。現在我賜予你成為服事的資格。
+say	[Father Mareusis]\nAlways remember to be thankful to God, who takes care of us all the time. In chaos and times of difficulty, face your hardships with unwavering faith.	[馬勒西斯神父]\n永遠記得感謝時時照顧著我們的神。身處混亂與困境時，要以堅定不移的信仰面對苦難。
+say	[Father Mareusis]\nLastly, I want to sincerely congratulate you on persevering through your trial of penance.	[馬勒西斯神父]\n最後，我要誠心恭喜你堅持完成了苦修的試煉。
+say	[Father Mareusis]\nDo you wish to become an Acolyte?\nThen, you must fulfill the following requirements thinking those are the practices given by God.	[馬勒西斯神父]\n你想成為服事嗎？\n那麼，你必須把以下條件當成神所賜予的修練，並將它完成。
+say	[Father Mareusis]\nFirst, you have to reach at least Novice Job Level 9 and learn all of the Basic Skills.\nThis is the most basic thing to do, so you need to regard it as the way of training yourself.	[馬勒西斯神父]\n首先，你至少要達到初學者職業等級9，並學會所有基本技能。\n這是最基本的事，請把它當作鍛鍊自己的方式。
+say	[Father Mareusis]\nWhen you think you fulfilled this requirement, then come back to me again. Then you will have a holy job in which you can spread God's will.	[馬勒西斯神父]\n當你認為自己已經達成這個條件，就再來找我。到時你將得到一份能傳揚神之旨意的神聖職業。
+say	[Father Rubalkabara]	[魯帕卡法拉神父]
+say	Please take care. They should know that you've met me by the time you arrive at the Prontera Sanctuary.	請保重。等你回到普隆德拉大聖堂時，他們應該已經知道你見過我了。
+say	[Father Rubalkabara]\nI've sent a carrier pigeon with a message. I hope it will arrive there safely...	[魯帕卡法拉神父]\n我已經讓信鴿把消息送出去了，希望它能平安抵達……
+say	Oh...? You must be the one who aspires to become an Acolyte. I've already received news from the Sanctuary that you might be coming.	喔……？你就是想成為服事的那位吧。我已經收到大聖堂的消息，說你可能會來。
+say	[Father Rubalkabara]\nNow, your name was {*}, right? Excellent, thank you for visiting me.	[魯帕卡法拉神父]\n那麼，你的名字是{*}，對吧？很好，謝謝你來看我。
+say	[Father Rubalkabara]\nI believe you've been told much about Acolytes from Friar Mareusis. Plus, there's plenty of helpful people in the Prontera Sanctuary.	[魯帕卡法拉神父]\n我想馬勒西斯神父已經跟你說了很多服事的事。而且普隆德拉大聖堂裡也有很多樂於幫忙的人。
+say	[Father Rubalkabara]\nI guess there's really no need for me to teach you much. Besides, I'm sure your someone from your generation may have trouble listening to an old man like me. Hahaha~	[魯帕卡法拉神父]\n我想我也沒什麼需要教你的了。況且，你們年輕人大概也不太愛聽我這種老頭子說教吧。哈哈哈～
+say	[Father Rubalkabara]\nStill, lessons may come from the places you'd least expect. God loves to teach his children in strange ways. You'll see.	[魯帕卡法拉神父]\n不過，教誨往往來自意想不到的地方。神總喜歡用奇妙的方式教導祂的孩子。你會明白的。
+say	[Father Rubalkabara]\nWell, I'll send the message telling them that you've come to visit me. So, you may now return to the Prontera Sanctuary.	[魯帕卡法拉神父]\n好了，我會送信告訴他們你來看過我了。你現在可以回普隆德拉大聖堂了。
+say	[Father Rubalkabara]\nFarewell.	[魯帕卡法拉神父]\n再會了。
+say	Oh...\nAre you one of the\nAcolyte applicants...?\nLet's see...	喔……\n你是服事的申請者嗎……？\n讓我看看……
+say	[Father Rubalkabara]\nYour name is {*}?\nI don't think your name\nis on my list. Hmmm...	[魯帕卡法拉神父]\n你的名字是{*}？\n我的名單上好像沒有你的名字。嗯……
+say	[Father Rubalkabara]\nWhy don't you go back to the Prontera Sanctuary and check again?	[魯帕卡法拉神父]\n你何不回普隆德拉大聖堂再確認一次呢？
+say	Huh? What brings you here? This is a very dangerous place for a Novice like yourself!	咦？你怎麼會來這裡？對你這樣的初學者來說，這裡非常危險！
+say	Greetings.	你好。
+say	[Father Rubalkabara]\nWelcome to the Deep. Feel free to sit and contemplate God's message with me. This place is beautiful, even if danger accompanies its sense of serenity...	[魯帕卡法拉神父]\n歡迎來到這片深處。請隨意坐下，和我一起沉思神的訊息。這裡很美，即使寧靜之中伴隨著危險……
+say	Oh ho...\nHave you come into the Deep here for training? Or are you just a Wanderer?	喔呵……\n你是來這深處修練的嗎？還是只是個流浪者？
+say	[Father Rubalkabara]\nWhoever you are, please take care of yourself. The monsters in here are shockingly strong, contrary to their cute appearance.	[魯帕卡法拉神父]\n不管你是誰，請多保重。這裡的魔物外表可愛，實力卻強得驚人。
+say	[Mother Mathilda]	[瑪狄妲修女]
+say	I will send a carrier pigeon to the Prontera Sanctuary. When you return, the Priest there should already have received my message.	我會讓信鴿飛往普隆德拉大聖堂。等你回去時，那裡的祭司應該已經收到我的消息了。
+say	[Mother Mathilda]\nI will pray to God, and hope that you become an Acolyte soon.	[瑪狄妲修女]\n我會向神祈禱，希望你早日成為服事。
+say	Ah, you must be one of the Acolyte applicants. I sincerely welcome you.	啊，你一定是服事的申請者吧。我誠心歡迎你。
+say	[Mother Mathilda]\nWhat is your name? {*}? Let's see... Ah, you're on my list.	[瑪狄妲修女]\n你叫什麼名字？{*}？讓我看看……啊，你在我的名單上。
+say	[Mother Mathilda]\nI will send a message to the Sanctuary confirming that you, {*} visited me and completed your penance.	[瑪狄妲修女]\n我會送信到大聖堂，確認{*}你已經來拜訪過我，並完成了苦修。
+say	[Mother Mathilda]\nPlease return to the Prontera Sanctuary and speak to the Priest in charge.	[瑪狄妲修女]\n請回到普隆德拉大聖堂，找負責的祭司說話。
+say	Ah...!\nYou must be one\nof the Acolyte applicants.\nI sincerely welcome you.	啊……！\n你一定是服事的申請者吧。\n我誠心歡迎你。
+say	[Mother Mathilda]\nNow, what is your name?\n{*}? Let's see...	[瑪狄妲修女]\n那麼，你叫什麼名字？\n{*}？讓我看看……
+say	[Mother Mathilda]\nHmm...\nIt seems your name\nis not on my list...	[瑪狄妲修女]\n嗯……\n你的名字似乎不在我的名單上……
+say	[Mother Mathilda]\nPerhaps you should return to the Prontera Sanctuary and check the destination for your penance trial once again.	[瑪狄妲修女]\n也許你該回普隆德拉大聖堂，再確認一次苦修試煉的目的地。
+say	...	……
+say	Hello there~	你好啊～
+say	[Mother Mathilda]\nHow is your practice coming along? I certainly hope you're enjoying living in the grace of God.	[瑪狄妲修女]\n你的修練進行得如何？希望你在神的恩典中過得愉快。
+say	May God\nbe with you...	願神\n與你同在……
+say	[Father Yosuke]	[攸晤斯克神父]
+say	What?	幹嘛？
+say	[Father Yosuke]\nHave you any more business with me?! You don't! Go back to the Sanctuary now!	[攸晤斯克神父]\n你還有事找我嗎？！沒有吧！快回大聖堂去！
+say	Hey.\nWhatever you are,\nyou look like an\nAcolyte applicant.\nRight?	喂。\n不管你是什麼人，\n看起來像是服事的申請者。\n對吧？
+say	[Father Yosuke]\nNot bad, not bad. You withstood the penance trial pretty well.\nSo what's your name?	[攸晤斯克神父]\n不錯，不錯。苦修試煉你撐得還挺好的。\n那你叫什麼名字？
+say	[Father Yosuke]\n{*}, huh?	[攸晤斯克神父]\n{*}，是吧？
+say	[Father Yosuke]\nOkay. I'll send a message to the Sanctuary that you, {*}, came to visit me.	[攸晤斯克神父]\n好。我會送信到大聖堂，說{*}你來拜訪過我了。
+say	[Father Yosuke]\nNow go back to the Santuary and finish becoming an Acolyte, kid.	[攸晤斯克神父]\n現在回大聖堂去，把服事轉職辦完吧，小鬼。
+say	Hey.\nYou look like an Acolyte Applicant. Am I right?	喂。\n你看起來像是服事的申請者。我說得沒錯吧？
+say	[Father Yosuke]\nNot bad at all, you've made it all the way here from Prontera. So what's your name, kid?	[攸晤斯克神父]\n還不賴嘛，你從普隆德拉一路走到這裡了。那你叫什麼名字，小鬼？
+say	[Father Yosuke]\n{*}, huh? Why isn't your name on my list?	[攸晤斯克神父]\n{*}，是吧？那為什麼你的名字不在我的名單上？
+say	[Father Yosuke]\nYou probably made a mistake. Go back to the Santuary, and check with the Bishop.	[攸晤斯克神父]\n你大概搞錯了。回大聖堂去，找主教確認一下。
+say	You...\nNovice.\nThere something\nyou wanna tell me?	你……\n初心者。\n有什麼話想跟我說嗎？
+say	Hey...	喂……
+say	[Father Yosuke]\nIf you like, come sit here with me and meditate the great truths. God's majesty is truly inspiring...	[攸晤斯克神父]\n如果你願意，就過來跟我一起坐下，冥想偉大的真理吧。神的威嚴真是令人感動……
+say	Do you have anything to say? Because unfortunately for you,\nI don't any replies.	你有話要說嗎？可惜啊，\n我可沒什麼好回你的。
+say	[Chief Mahnsoo]\nLong time no see!\nHey, you didn't quit\nyour business, did you?\nWhat happened?	[曼秀會長]\n好久不見！\n喂，你該不會把生意收掉了吧？\n發生什麼事了？
+say	[Chief Mahnsoo]\nWhoa...\nYou've actually been to Valhalla?! Wow, you've come a long way...	[曼秀會長]\n哇……\n你真的去過英靈殿了？！哇，你可真是走了好長一段路……
+say	[Chief Mahnsoo]\nHmmm...\nIt seems that you're not ready to become a Merchant again. Go finish learning the Basic Novice Skills first.	[曼秀會長]\n嗯……\n看來你還沒準備好再次成為商人。先去學完初學者的基本技能吧。
+say	[Chief Mahnsoo]\nDon't worry, we'll always have a Merchant position open for you. Just come back when you're ready, okay?	[曼秀會長]\n別擔心，商人的位子永遠為你保留。準備好了再回來，好嗎？
+say	[Chief Mahnsoo]\nI guess it's destiny that we meet like this once more. Alright. Once again, let me change you into a Merchant!	[曼秀會長]\n我們能像這樣再次相遇，大概是命中注定吧。好！就讓我再一次把你轉職成商人！
+say	[Chief Mahnsoo]\nAh~ How nostalgic. Just like old times! Alright, do your best!	[曼秀會長]\n啊～真懷念。就跟以前一樣！好，好好加油吧！
+say	[Chief Mahnsoo]\n^333333*Sigh*^000000\nI'm so bored...\nWhen will I hear from my lovely Blossom?	[曼秀會長]\n^333333＊嘆氣＊^000000\n好無聊……\n什麼時候才能收到我可愛的小花的消息呢？
+say	[Guildsman Mahnsoo]\nHey, why are you here?	[公會會員 曼秀]\n嘿，你來這裡做什麼？
+menu	I want to be a merchant.	我想成為商人。
+menu	I want to know more about merchants.	我想多了解商人。
+menu	Ask him the requirements to be a merchant.	詢問成為商人的條件。
+say	[Guildsman Mahnsoo]	[公會會員 曼秀]
+say	.....? Sorry? What are you saying?\nYou are already a merchant. Oh my..\nHuh?! ...Do I need to laugh right now?!	……？抱歉？你在說什麼？\n你已經是商人了啊。我的天……\n咦？！……我現在是不是該笑一下？！
+say	Ahh? Are you trying to have both ways?\nHow about just giving yourself over to your original job?	啊？你想兩邊都要嗎？\n乾脆好好專心在你原本的職業上怎麼樣？
+say	[Guildsman Mahnsoo]\nWe have business ethics you know.	[公會會員 曼秀]\n我們可是有商業道德的。
+say	Want to be a merchant? Hmm...	想當商人？嗯……
+say	[Guildsman Mahnsoo]\nBut if you want to be a merchant, your basic skill level must reach Level 9 or you must spend all of your skill points.	[公會會員 曼秀]\n不過想當商人的話，基本技能等級必須達到9級，或是把技能點數全部用完。
+say	[Guildsman Mahnsoo]\nDon't you think we need to learn some basic skills although we just deal with money?	[公會會員 曼秀]\n就算我們只是跟錢打交道，你不覺得也該學點基本技能嗎？
+say	[Guildsman Mahnsoo]\nGood, I think you're fully ready for it seeing that your basic skill level is fulfilled.\nNow I allow you to be a merchant.	[公會會員 曼秀]\n很好，看你的基本技能等級已經達標，我想你已經完全準備好了。\n現在我准許你成為商人。
+say	[Guildsman Mahnsoo]\nCongratulations on becoming a merchant!\nCongratulations again for being a member of the merchant guild and one of our colleagues. I expect your active participation from now on!	[公會會員 曼秀]\n恭喜你成為商人！\n再次恭喜你成為商人公會的一員，也是我們的夥伴了。從現在起，期待你積極參與！
+say	[Guildsman Mahnsoo]\nAbsolutely, we need young people who have passion to achieve our great goal for securing 20% of the worldwide currency volume. You get it? Huh?\nWell, I'm just saying... it means let's make lots of money in the end. You guys know that~	[公會會員 曼秀]\n沒錯，我們需要充滿熱情的年輕人，來實現掌握全世界20%貨幣流通量的偉大目標。懂了嗎？嗯？\n唉，我只是說說……意思就是說，到頭來一起賺大錢啦。你們都懂的～
+say	[Guildsman Mahnsoo]\nMerchant? To put it simply, the person who sells good and makes money is a merchant.\nNot good at fighting and doesn't have special attack/recovery skills... but a merchant can buy things at a low price and then sell them and make money.	[公會會員 曼秀]\n商人？簡單來說，賣東西賺錢的人就是商人。\n不太擅長戰鬥，也沒有特別的攻擊或回復技能……但商人可以低價買進，再賣出賺錢。
+say	[Guildsman Mahnsoo]\nWell, a merchant has an ultimate skill called Mammonite which strikes an enemy with his/her money... We can equip everything except Bows, Rods, and Two-Handed Swords. But we can always sell and buy those.\nYes... we merchants always have money on our minds, got it?	[公會會員 曼秀]\n對了，商人有個終極技能叫「金錢攻擊」，是用錢砸敵人……除了弓、手杖和雙手劍以外，我們什麼都能裝備。不過那些東西我們隨時都可以買賣。\n是的……我們商人腦子裡想的永遠都是錢，懂了吧？
+say	[Guildsman Mahnsoo]\nTo become a merchant, although just selling and receiving money is our job, you must reach at least basic skill level 9.	[公會會員 曼秀]\n要成為商人，雖然我們的工作只是賣東西收錢，但基本技能至少要達到9級。
+say	[Guildsman Mahnsoo]\nWell, we used to receive a start-up fee before. Wasn't it hard to make that money?\nThere were too many people who couldn't gather that money and kept crying.	[公會會員 曼秀]\n以前我們會收一筆創業費。要賺到那筆錢不容易吧？\n有太多人湊不出那筆錢，一直哭個不停。
+say	[Guildsman Mahnsoo]\nSo recently, we decided to allow any Novice who wants to be a merchant become one.\nBecause to be alive or not later is all up to one's ability.	[公會會員 曼秀]\n所以最近我們決定，只要是想當商人的初學者，都可以成為商人。\n因為往後能不能活下去，全看自己的本事。
+say	[Thief Guide]\nHuh? Do I know you? It's creepy that you seem so familiar. You don't have a twin, do you?	[公會服務人員]\n嗯？我認識你嗎？你看起來好眼熟，真讓人發毛。你該不會有個雙胞胎吧？
+say	[Thief Guide]\nWhat, do you want to be a Thief? I'm sorry, but you look like you need more training.	[公會服務人員]\n什麼，你想當盜賊？抱歉，你看起來還需要多加修練。
+say	[Thief Guide]\nTake your time and learn all the Basic Skills, will you? Well then, see you later~!	[公會服務人員]\n慢慢來，先把基本技能學完吧？好啦，待會見～！
+say	[Thief Guide]\nWell, I got this feeling like you've been through a lifetime of fighting, so I'm promoting you to a Thief right this minute. I better give you tough guys what you want...	[公會服務人員]\n嗯，我感覺你好像經歷過一輩子的戰鬥，所以我現在就讓你轉職成盜賊。你們這些狠角色想要什麼，我最好乖乖給……
+say	[Thief Guide]\nSince you've become a Thief, live as a Thief. Now, go for it! Next~	[公會服務人員]\n既然成了盜賊，就要活得像個盜賊。好，去吧！下一位～
+say	[Thief Guide]	[公會服務人員]
+say	Hey, dude.	嘿，老兄。
+say	Hey, baby~	嘿，寶貝～
+say	Hey, baby.\n...Hey! You look too goody-goody to want to be a Thief!! Now scram, I'm busy. Next!	嘿，寶貝。\n……喂！你看起來太乖了，根本不像想當盜賊的人！！快滾，我很忙。下一位！
+say	[Thief Guildsman]\nEhh... Seems like a beloved {*} of a rich family, but why are you here in this dirty place?	[公會服務人員]\n欸……看起來像是有錢人家備受寵愛的{*}，你怎麼會跑到這種骯髒的地方來？
+say	[Thief Guildsman]\nWell, I'm not in charge of making you a Thief. I just accept applications, get it?\nIf you want to become a Thief, ask the sharp-eyed guy next to me.	[公會服務人員]\n欸，我不負責讓你轉職成盜賊，我只負責收申請書，懂嗎？\n想成為盜賊的話，去問我旁邊那個眼神銳利的傢伙。
+say	[Thief Guildsman]	[公會服務人員]
+say	Hey~ if you have any trouble, get it out to me anytime, huh?	嘿～有什麼麻煩，隨時都可以跟我說，嗯？
+say	What the heck...?	搞什麼啊……？
+say	Huh... you are a {*}, blockhead!	哼……你這個{*}，笨蛋！
+say	[Thief Guildsman]\nHey, brother.	[公會服務人員]\n嘿，兄弟。
+say	[Thief Guildsman]\nHey, lady.	[公會服務人員]\n嘿，小姐。
+say	Why are you here? Go back to your place~ go back~~	你來這裡做什麼？回你該待的地方去～回去～～
+say	Ehh... Seems like a beloved {*} of a rich family, but why are you here in this dirty place?	欸……看起來像是有錢人家備受寵愛的{*}，你怎麼會跑到這種骯髒的地方來？
+menu	I want to be a Thief.	我想成為盜賊。
+say	[Thief Guildsman]\nYou know you cannot be a thief without an application...\nWhat's on your mind...?	[公會服務人員]\n你知道沒有申請書是當不了盜賊的吧……\n你在想什麼……？
+say	[Thief Guildsman]\nWell, are you that proud of it?\nYou're telling me so proudly that you want to be a Thief! Why don't you go to all the villages and advertise yourself for being a thief?\n'Ha ha ha! Go put up a banner that says 'I will be a proud thief who steals other people's stuff.'	[公會服務人員]\n哎，你就那麼得意嗎？\n這麼驕傲地跟我說你想當盜賊！乾脆跑遍每個村莊，到處宣傳自己要當盜賊好了？\n「哈哈哈！去掛個布條，寫上『我要當個偷別人東西的驕傲盜賊』吧。」
+say	[Thief Guildsman]\nDo you want to be a thief so badly?	[公會服務人員]\n你就那麼想當盜賊嗎？
+menu	Yes.	是。
+menu	No.	不是。
+menu	How about you?	那你呢？
+say	[Thief Guildsman]\nOh, do you...? Huh.. well... I do live and learn to see strange people like you.	[公會服務人員]\n喔，是嗎……？哈……真是活久見，竟然看到你這種怪人。
+say	[Thief Guildsman]\nThen why are you here? Do you think you can become a thief so easily?	[公會服務人員]\n那你來這裡幹嘛？你以為當盜賊有那麼容易嗎？
+say	[Thief Guildsman]\nEh..? me? me?\nWell... I just fit well to being a thief... characteristically... I don't mind this silly matter.	[公會服務人員]\n欸……？我？我嗎？\n嗯……我只是個性剛好很適合當盜賊……這種蠢問題我不在意啦。
+say	[Thief Guildsman]\nAnyway, in the outside world, never say that you want to be a Thief!!	[公會服務人員]\n總之，在外面千萬別說你想當盜賊！！
+say	[Thief Guildsman]\nSo, do you want to apply for being a Thief?	[公會服務人員]\n那麼，你要申請成為盜賊嗎？
+say	[Thief Guildsman]\nWell... do what you want to do~ Go your way~	[公會服務人員]\n嗯……想做什麼就去做吧～走你自己的路～
+say	[Thief Guildsman]\nAlright, tell me your name. Huh? What?\n{*}. So {*}, right...?	[公會服務人員]\n好，告訴我你的名字。嗯？什麼？\n{*}。所以是{*}，對吧……？
+say	[Thief Guildsman]\nI can see your strong will to become a Thief......\nBut only with your will, you cannot make it in a real fight, can you?\nSo go and reach at least Basic Skill Level 9.	[公會服務人員]\n我看得出你想成為盜賊的堅強意志……\n但光靠意志，在真正的戰鬥中可撐不下去，對吧？\n所以先去把基本技能練到至少9級。
+say	[Thief Guildsman]\nHmm.... I found your interesting criminal records from the data of the detective agency. Well you seem to have what it takes to be a good thief.\n{*}. I now declare that you have passed the job interview!	[公會服務人員]\n嗯……我從偵探社的資料裡找到你很有意思的犯罪紀錄。看來你確實有成為好盜賊的本事。\n{*}，我宣布你通過職業面試了！
+say	[Thief Guildsman]\nWell, I'm not in charge of making you a Thief. I just accept applications, get it?\nIf you want to become a Thief, ask the guy next to me.	[公會服務人員]\n欸，我不負責讓你轉職成盜賊，我只負責收申請書，懂嗎？\n想成為盜賊的話，去問我旁邊那個傢伙。
+say	[Thief Guildsman]\nAlright. You must have passed the job interview, huh?\nGood. I'll accept you.\nLet's begin the job-changing ceremony of our guild!	[公會服務人員]\n好。你一定通過職業面試了吧？\n很好，我接受你。\n開始我們公會的轉職儀式吧！
+say	[Commander of Thief Guild]\n'{*}.'\n'For those who are ready, the moonlight shall open the way. Now you are fully ready, I now officially allow you to become a member of the Thief Guild.'	[盜賊公會首領]\n「{*}。」\n「月光將為準備好的人開啟道路。你已經完全準備好了，我在此正式准許你成為盜賊公會的一員。」
+say	[Commander of Thief Guild]\n'Congratulations on becoming a Thief.'\n'From now on, keep the rules of our guild and be an honorable member.'\n'If you bring us any disgrace by breaking our rules, you better watch your back.'\n'Anyway, I expect you to be a great thief.'	[盜賊公會首領]\n「恭喜你成為盜賊。」\n「從今以後，要遵守本公會的規矩，當個光榮的成員。」\n「要是你破壞規矩、讓我們蒙羞，最好給我小心點。」\n「總之，期待你成為一名偉大的盜賊。」
+say	[Brad]\nHeee~Yaaaa~! Congratulations! My friend.\nMy name is 'Brad'. I'm in charge of human resources here.\nI'm not sure for now but you'll have more chances to see me later on.	[布萊德]\n嘿～呀～！恭喜你！我的朋友。\n我叫「布萊德」，負責這裡的人力資源。\n現在還說不準，不過以後你會有更多機會見到我。
+say	[Brad]\nOkay, I've done what I can do to you, so go on your way. I'm quite a busy man.\nSee you again.	[布萊德]\n好，我能為你做的都做了，你走吧。我可是很忙的。\n下次見。
+say	[Brad]\nI don't have any special events now. So go on your way and come back later.	[布萊德]\n我現在沒有什麼特別的活動，你先走吧，晚點再來。
+say	[Thief Guildsman]\nHey~ Hey~ You're not a novice or a thief!\nWhat are you doing here? You're not welcome to make this place your home~ Hweeeee~ Get outta here~	[公會服務人員]\n嘿～嘿～你既不是初學者也不是盜賊！\n你在這裡做什麼？這裡可不歡迎你當自己家～咻～快出去～
+say	[Thief Guildsman]\nHo? Why is a novice like you visiting here?\nIf you are here to be a Thief, ask the nasty-tempered lady right next to me.	[公會服務人員]\n喔？你這個初學者來這裡做什麼？\n如果是來當盜賊的，去問我旁邊那位脾氣很差的小姐。

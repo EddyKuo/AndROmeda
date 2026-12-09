@@ -1,0 +1,251 @@
+# source: rathena/npc/re/guides/guides_prontera.txt
+# source: rathena/npc/re/guides/guides_izlude.txt
+# source: rathena/npc/re/guides/guides_geffen.txt
+# source: rathena/npc/re/guides/guides_payon.txt
+# source: rathena/npc/re/guides/guides_morroc.txt
+# source: rathena/npc/re/guides/guides_alberta.txt
+# source: rathena/npc/re/guides/guides_aldebaran.txt
+# source: rathena/npc/re/guides/navigation.txt
+say	[Prontera Guide]\nWelcome to ^8B4513Prontera^000000,\nthe beautiful capital of the\nRune-Midgarts Kingdom.\nDo you need help navigating the city?	[普隆德拉解說員]\n歡迎來到盧恩米德加茲王國美麗的首都^8B4513普隆德拉^000000。\n需要我幫你介紹城裡的設施嗎？
+menu	[ Main Facilities ]	[ 主要設施 ]
+menu	[ Merchants & Helpers ]	[ 商人與服務人員 ]
+menu	Remove Marks from Mini-Map	清除小地圖上的標記
+menu	Cancel	取消
+menu	[ Tool Shop ]	[ 道具店 ]
+menu	[ Weapon & Armor Shop ]	[ 武器防具店 ]
+menu	[ Forge ]	[ 鍛造所 ]
+menu	[ Sanctuary ]	[ 大聖堂 ]
+menu	[ Chivalry Office ]	[ 騎士公會 ]
+menu	[ Inn ]	[ 旅館 ]
+menu	[ Tavern ]	[ 酒館 ]
+menu	[ Library ]	[ 圖書館 ]
+menu	[ Prontera Castle ]	[ 普隆德拉城 ]
+menu	[ Job Agency ]	[ 職業介紹所 ]
+menu	[ City Hall ]	[ 市政廳 ]
+menu	Previous Menu	回上一頁
+say	[Prontera Guide]\nThe {*} is\nwhere you can change your job to Acolyte,\nits located in the far northeast of Prontera.\nLet me mark the location on your mini-map.	[普隆德拉解說員]\n{*}是轉職成服事的地方，就在普隆德拉的東北角。\n我幫你在小地圖上標出位置。
+say	[Prontera Guide]\nThe {*} is\nwhere you can change your job to ^7F3300Knight^000000\nor apply for the ^7F3300Culvert^000000 Subjugation Party.	[普隆德拉解說員]\n{*}是轉職成^7F3300騎士^000000的地方，\n也可以在這裡報名參加^7F3300地下水道^000000討伐隊。
+say	Only the {*} tavern\nis open for now.	目前只有{*}的酒館有營業。
+say	[Prontera Guide]\nThe ^0000FFLibrary^000000 is\nwhere you can find useful information, like the Monster Encyclopedia.\nThere are currently two libaries available,\nOne to the {*} and the other to the {*}.	[普隆德拉解說員]\n^0000FF圖書館^000000可以查到很多實用資訊，像是魔物圖鑑。\n目前開放的圖書館有兩座，\n一座在{*}，另一座在{*}。
+say	[Prontera Guide]\nThe {*} is north from here,\nand its rear gate is connected to\nthe northern Prontera Fields.\nLet me mark the castle on your mini-map.	[普隆德拉解說員]\n{*}就在這裡的北邊，後門通往普隆德拉北邊的原野。\n我幫你在小地圖上標出城堡的位置。
+say	[Prontera Guide]\nLet me mark the location of {*}\non your mini-map.\nThere's a hairstylist\nthere that can change your hair color.	[普隆德拉解說員]\n我幫你在小地圖上標出{*}的位置。\n那裡有一位美髮師，可以幫你染頭髮。
+menu	[ Eden Teleport Officer ]	[ 伊甸園傳送師 ]
+menu	[ Peco Peco Breeder ]	[ 大嘴鳥管理兵 ]
+menu	[ Riding Creature Master ]	[ 巨獸管理兵 ]
+menu	[ Magic Gear Master ]	[ 魔導戰甲管理員 ]
+menu	[ Peco Peco Remover ]	[ 七彩大嘴鳥回收兵 ]
+menu	[ Trading Merchants ]	[ 交易商人 ]
+menu	[ Mercenary Guildsman ]	[ 傭兵公會成員 ]
+menu	[ Hypnotist ]	[ 催眠師 ]
+menu	[ Kafra Employee ]	[ 卡普拉職員 ]
+menu	[ Leablem ]	[ 雷亞布連 ]
+menu	[ Apprentice Craftsman ]	[ 實習打洞師 ]
+menu	[ Pet Groomer ]	[ 寵物商人 ]
+say	[Prontera Guide]\nTwo ^0000FFPeco Peco Breeders^000000 are available,\none for ^0000FFKnights^000000 to the {*}\nand the other for ^0000FFCrusaders^000000 to the {*}.	[普隆德拉解說員]\n這裡有兩位^0000FF大嘴鳥管理兵^000000，\n^0000FF騎士^000000專用的在{*}，\n^0000FF十字軍^000000專用的在{*}。
+say	[Prontera Guide]\nThe {*} provides services for\n^FF5400Rune Knights^000000 and ^FF5400Royal Guards^000000.\nLet me mark his location\non your mini-map.	[普隆德拉解說員]\n{*}專門為^FF5400盧恩騎士^000000和^FF5400皇家禁衛軍^000000提供服務。\n我幫你在小地圖上標出他的位置。
+say	[Prontera Guide]\nThe {*}\nprovides services for\n^006400Mechanics^000000.\nLet me mark his location\non your mini-map.	[普隆德拉解說員]\n{*}\n專門為^006400機械工匠^000000提供服務。\n我幫你在小地圖上標出他的位置。
+say	[Prontera Guide]\nIf your beloved Peco Peco refuses\nto leave you,\nplease talk to the {*}\nnear the central fountain.	[普隆德拉解說員]\n如果你心愛的大嘴鳥賴著不肯走，\n請到中央噴水池附近找{*}。
+say	[Prontera Guide]\nThe Rune Merchant, Amatsu Trader, and other\n{*} have been marked\non your mini-map.	[普隆德拉解說員]\n盧恩商人、天津町商人和其他{*}，\n我都幫你在小地圖上標出來了。
+say	[Prontera Guide]\nThe ^FF5400Hypnotist^000000\nhelps beginner adventurers\nto reset their skills.\nHe has moved to Izlude, Prontera's satellite town to the southeast.\nWould you like to check any other locations?	[普隆德拉解說員]\n^FF5400催眠師^000000會幫新手冒險者重置技能。\n他已經搬到普隆德拉東南方的衛星都市依斯魯得島了。\n還想查詢其他地點嗎？
+say	[Prontera Guide]\nis a technician\nwho can create ^0000FFslots^000000 on weapons and armors,\nAs amazing as it sounds,\nnot all equipment can be slotted.	[普隆德拉解說員]\n是一位技師，\n可以在武器和防具上打出^0000FF洞^000000。\n雖然聽起來很厲害，\n但不是每件裝備都能打洞。
+say	[Prontera Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[普隆德拉解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Prontera Guide]\nEnjoy your stay.	[普隆德拉解說員]\n祝你在這裡玩得愉快。
+say	[Prontera Guide]	[普隆德拉解說員]
+say	Let me mark the location of the	我幫你在小地圖上標出
+say	Let me mark the location of the {*}\non your mini-map.	我幫你在小地圖上標出{*}的位置。
+say	[Izlude Guide]\nWelcome to ^8B4513Izlude^000000,\nProntera's satellite town.\nDo you need help navigating the town?	[依斯魯得島解說員]\n歡迎來到普隆德拉的衛星都市^8B4513依斯魯得島^000000。\n需要我幫你介紹城裡的設施嗎？
+menu	[ Cryptura Academy ]	[ 克里圖拉學院 ]
+menu	[ Marina ]	[ 碼頭 ]
+menu	[ International Airship ]	[ 國際飛空艇 ]
+menu	[ Arena ]	[ 競技場 ]
+menu	[ Kit Shop ]	[ 用品店 ]
+menu	[ Swordsman Guild ]	[ 劍士公會 ]
+menu	[ Enchant Association ]	[ 強化協會 ]
+say	[Izlude Guide]\nNovice adventurers should go to {*} to receive more information and training!\nWould you like to check any other locations?	[依斯魯得島解說員]\n剛起步的冒險者請到{*}，那裡能得到更多資訊和訓練！\n還想查詢其他地點嗎？
+say	[Izlude Guide]\nYou can use the {*}\nto go to ^8B4513Alberta^000000 or ^8B4513Byalan Island^000000.\nBeware of ^8B4513Izlude Dungeon^000000\non Byalan Island since it is\nfilled with dreadful monsters.\nWould you like to check any other locations?	[依斯魯得島解說員]\n從{*}可以搭船到^8B4513艾爾貝塔^000000或^8B4513柏伊亞嵐島^000000。\n柏伊亞嵐島上的^8B4513依斯魯得島地下城^000000到處都是可怕的魔物，千萬要小心。\n還想查詢其他地點嗎？
+say	[Izlude Guide]\nThe {*}\ngoes to ^8B4513Juno^000000 and ^8B4513Rachel^000000.\nLet me mark its location\non your mini-map.\nWould you like to check any other locations?	[依斯魯得島解說員]\n{*}\n可以飛往^8B4513朱諾^000000和^8B4513拉赫^000000。\n我幫你在小地圖上標出位置。\n還想查詢其他地點嗎？
+say	[Izlude Guide]\nThe {*}\nis a perfect place to\ntest your combat capabilities.\nLet me mark its location\non your mini-map.\nWould you like to check any other locations?	[依斯魯得島解說員]\n{*}\n是測試自己戰鬥實力的最佳場所。\n我幫你在小地圖上標出位置。\n還想查詢其他地點嗎？
+say	[Izlude Guide]\nThe {*} is where you can ^800080change your job to Swordsman.^000000\nLet me mark its location\non your mini-map.\nWould you like to check any other locations?	[依斯魯得島解說員]\n{*}是可以^800080轉職成劍士^000000的地方。\n我幫你在小地圖上標出位置。\n還想查詢其他地點嗎？
+menu	[ Newlywed Helper ]	[ 新婚服務員 ]
+say	[Izlude Guide]\nThe {*}\nis currently staying inside\nthe Swordsman Guild building.\nLet me mark his location on your mini-map.\nWould you like to check any other locations?	[依斯魯得島解說員]\n{*}\n目前待在劍士公會的建築裡。\n我幫你在小地圖上標出他的位置。\n還想查詢其他地點嗎？
+say	[Izlude Guide]\nIf you'd like to go on a honeymoon to\n^8B4513Jawaii^000000, the paradise of newlyweds,\nplease speak to the \n{*}.\nWould you like to check any other locations?	[依斯魯得島解說員]\n如果想去新婚夫妻的天堂^8B4513爪哇^000000度蜜月，\n請找\n{*}。\n還想查詢其他地點嗎？
+say	[Izlude Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[依斯魯得島解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Izlude Guide]\nEnjoy your stay.\nBye~!	[依斯魯得島解說員]\n祝你在這裡玩得愉快。\n掰掰～！
+say	[Izlude Guide]	[依斯魯得島解說員]
+say	Let me mark the location of the {*}\non your mini-map.\nWould you like to check any other locations?	我幫你在小地圖上標出{*}的位置。\n還想查詢其他地點嗎？
+say	[Geffen Guide]\nWelcome to ^8B4513Geffen^000000,\nthe City of Magic.\nDo you need help navigating the city?	[吉芬解說員]\n歡迎來到魔法之都^8B4513吉芬^000000。\n需要我幫你介紹城裡的設施嗎？
+menu	[ Magic Academy ]	[ 魔法學院 ]
+menu	[ Geffen Tower ]	[ 吉芬魔法塔 ]
+menu	[ Fountain ]	[ 噴水池 ]
+menu	[ Buy & Repair Equipment ]	[ 購買／修理裝備 ]
+menu	[ Christopher's Forge ]	[ 克里斯多福的鍛造所 ]
+say	[Geffen Guide]\nThe {*}\nhandles all magic-related affairs,\nincluding job changes.\nLet me mark its location\non your mini-map.\nWould you like to check any other locations?	[吉芬解說員]\n{*}\n負責所有和魔法有關的事務，包括轉職。\n我幫你在小地圖上標出位置。\n還想查詢其他地點嗎？
+say	[Geffen Guide]\nIf you'd like to \nthen this is the place you'll want to visit.\nLet me mark its location\non your mini-map.\nWould you like to check any other locations?	[吉芬解說員]\n如果你想\n那就來這裡吧。\n我幫你在小地圖上標出位置。\n還想查詢其他地點嗎？
+say	[Geffen Guide]\n{*} is\nwhere you can purchase\nRefining materials.\nIt used to be the old Blacksmith Guild.	[吉芬解說員]\n{*}\n可以買到精煉用的材料。\n那裡以前是鐵匠公會。
+menu	[ Chef Assistant ]	[ 廚房助理 ]
+menu	[ Dimensional Arcanist Guide ]	[ 次元魔導師嚮導 ]
+say	[Geffen Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[吉芬解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Geffen Guide]\nEnjoy your stay.	[吉芬解說員]\n祝你在這裡玩得愉快。
+say	[Geffen Guide]\nLet me mark the location of the\n{*}^000000\non your mini-map.\nWould you like to check any other locations?	[吉芬解說員]\n我幫你在小地圖上標出\n{*}^000000\n的位置。\n還想查詢其他地點嗎？
+say	[Payon Guide]\nWelcome to ^8B4513Payon^000000,\nthe Mountain Village.\nDo you need help navigating the village?	[斐揚解說員]\n歡迎來到山岳之都^8B4513斐揚^000000。\n需要我幫你介紹村裡的設施嗎？
+menu	[ Archer Village ]	[ 弓箭手村 ]
+menu	[ Inn & Tavern ]	[ 旅館與酒館 ]
+menu	[ Central Palace ]	[ 中央宮殿 ]
+menu	[ Palace Court ]	[ 宮殿庭院 ]
+menu	[ Royal Kitchen ]	[ 御膳房 ]
+say	[Payon Guide]\n{*} is where\nthe Archer Association resides.\nPlease use the far north gate to enter the village.\nWould you like to check any other locations?	[斐揚解說員]\n{*}\n是弓箭手協會的所在地。\n請從最北邊的大門進村。\n還想查詢其他地點嗎？
+menu	[ Kafra Shop ]	[ 卡普拉商店 ]
+menu	[ Repair / Armsmith ]	[ 修理／武器鍛造 ]
+menu	[ Trap Specialist ]	[ 陷阱專家 ]
+menu	[ Seiayblem ]	[ 世亞布連 ]
+menu	[ Jade ]	[ 傑依德 ]
+say	[Payon Guide]\nis a technician\nwho can create ^0000FFslots^000000 on weapons and armors,\nbut not all equipment\ncan be slotted. Well, that's what he says.\nWould you like to check any other locations?	[斐揚解說員]\n是一位技師，\n可以在武器和防具上打出^0000FF洞^000000，\n不過不是每件裝備\n都能打洞。他自己是這麼說的啦。\n還想查詢其他地點嗎？
+say	[Payon Guide]\ncan exchange different types of\n^FF5400Gemstones^000000.\nWould you like to check any other locations?	[斐揚解說員]\n可以幫你兌換各種\n^FF5400寶石^000000。\n還想查詢其他地點嗎？
+say	[Payon Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[斐揚解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Payon Guide]\nEnjoy your stay.	[斐揚解說員]\n祝你在這裡玩得愉快。
+say	[Payon Guide]\nLet me mark the location of the\non your mini-map.\nWould you like to check any other locations?	[斐揚解說員]\n我幫你在小地圖上標出\n的位置。\n還想查詢其他地點嗎？
+say	[Payon Guide]\nWelcome to ^8B4513Archer Village^000000,\na subsidiary village of Payon.\nDo you need help navigating the village?	[斐揚解說員]\n歡迎來到斐揚的附屬村落^8B4513弓箭手村^000000。\n需要我幫你介紹村裡的設施嗎？
+menu	[ Payon Dungeon ]	[ 斐揚洞穴 ]
+menu	[ Archer Guild ]	[ 弓箭手公會 ]
+menu	[ Alchemist Guildsman ]	[ 鍊金術師公會成員 ]
+say	[Payon Guide]\nLet me mark the entrance of\nthe {*}\non your mini-map.	[斐揚解說員]\n我幫你在小地圖上標出\n{*}\n的入口。
+say	[Payon Guide]\nThe {*}\nis where you can change\nyour job to Archer.	[斐揚解說員]\n{*}\n是可以轉職成弓箭手的地方。
+say	[Payon Guide]\nLet me mark the location of the\non your mini-map.	[斐揚解說員]\n我幫你在小地圖上標出\n的位置。
+say	[Payon Guide]\nLet me mark the location of the ^006400Kafra Employee^000000\non your mini-map.	[斐揚解說員]\n我幫你在小地圖上標出^006400卡普拉職員^000000的位置。
+say	[Payon Guide]\nThe {*}\nis currently staying inside\nthe Archer Guild building.	[斐揚解說員]\n{*}\n目前待在弓箭手公會的建築裡。
+say	[Payon Guide]\nSure, I'll remove all marks from your mini-map.	[斐揚解說員]\n好的，小地圖上的標記都幫你清掉了。
+say	[Morocc Guide]\nWelcome to ^8B4513Morocc^000000,\nthe Desert Town.\nDo you need help navigating the town?	[夢羅克解說員]\n歡迎來到沙漠之都^8B4513夢羅克^000000。\n需要我幫你介紹城裡的設施嗎？
+menu	[ Thief Guild ]	[ 盜賊公會 ]
+menu	[ Sphinx Dungeon ]	[ 人面獅身像地下城 ]
+menu	[ Oasis Entrance ]	[ 綠洲入口 ]
+say	[Morocc Guide]\nThe {*} is located\ninside the ^B9062FPyramids^000000\nthat is near the ^B9062FOasis^000000.\nWould you like to check any other locations?	[夢羅克解說員]\n{*}位在^B9062F綠洲^000000附近的^B9062F金字塔^000000裡面。\n還想查詢其他地點嗎？
+say	[Morocc Guide]\nThe {*} is\nright outside the western gate.\nWould you like to check any other locations?	[夢羅克解說員]\n{*}\n就在西門外面。\n還想查詢其他地點嗎？
+say	[Morocc Guide]\nLet me mark the entrance to the {*}\non your mini-map.\nWould you like to check any other locations?	[夢羅克解說員]\n我幫你在小地圖上標出{*}的入口。\n還想查詢其他地點嗎？
+say	[Morocc Guide]\nCurrently the {*}\nhas been shut down until further notice,\nbut I'll mark its location\non your mini-map.\nWould you like to check any other locations?	[夢羅克解說員]\n{*}\n目前暫停開放，重新開放時間未定，\n不過我還是幫你在小地圖上標出位置。\n還想查詢其他地點嗎？
+menu	[ Poison Herb Salesman ]	[ 毒草商人 ]
+menu	[ Dye Maker ]	[ 染料商人 ]
+menu	[ Seiyablem ]	[ 世亞布連 ]
+say	[Morocc Guide]\nThe {*} is\ncurrently staying\non the 1st floor of the Inn.\nLet me mark his location\non your mini-map.\nWould you like to check any other locations?	[夢羅克解說員]\n{*}\n目前待在旅館一樓。\n我幫你在小地圖上標出他的位置。\n還想查詢其他地點嗎？
+say	[Morocc Guide]\nis a technician\nwho can create ^0000FFslots^000000 on weapons and armors,\nbut not all equipment\ncan be slotted. Well, that's what he says.\nWould you like to check any other locations?	[夢羅克解說員]\n是一位技師，\n可以在武器和防具上打出^0000FF洞^000000，\n不過不是每件裝備\n都能打洞。他自己是這麼說的啦。\n還想查詢其他地點嗎？
+say	[Morocc Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[夢羅克解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Morocc Guide]\nBe safe on your travels.	[夢羅克解說員]\n旅途中請多保重。
+say	[Morocc Guide]\nLet me mark the location of the\non your mini-map.\nWould you like to check any other locations?	[夢羅克解說員]\n我幫你在小地圖上標出\n的位置。\n還想查詢其他地點嗎？
+menu	[ Morocc Entrance ]	[ 夢羅克入口 ]
+say	[Morocc Guide]\nThe {*} is located\ninside the ^B9062FPyramids^000000.\nLet me mark its location\non your mini-map.\nWould you like to check any other locations?	[夢羅克解說員]\n{*}位在^B9062F金字塔^000000裡面。\n我幫你在小地圖上標出位置。\n還想查詢其他地點嗎？
+say	[Morocc Guide]\nThe {*}\nis outside the south entrance of this Oasis.\nWould you like to check any other locations?	[夢羅克解說員]\n{*}\n就在這座綠洲的南邊出口外面。\n還想查詢其他地點嗎？
+say	[Morocc Guide]\n{*} is\nright outside the southeast entrance of this Oasis.\nLet me mark its location\non your mini-map.\nWould you like to check any other locations?	[夢羅克解說員]\n{*}\n就在這座綠洲的東南邊出口外面。\n我幫你在小地圖上標出位置。\n還想查詢其他地點嗎？
+menu	[ Tool Dealer ]	[ 道具商人 ]
+menu	[ Repairman ]	[ 修理工 ]
+say	[Morocc Guide]\nLet me mark the location of the\nand {*}\non your mini-map.\nWould you like to check any other locations?	[夢羅克解說員]\n我幫你在小地圖上標出\n和{*}\n的位置。\n還想查詢其他地點嗎？
+say	[Alberta Guide]\nWelcome to ^8B4513Alberta^000000,\nthe Port City.\nDo you need help navigating the city?	[艾爾貝塔解說員]\n歡迎來到港都^8B4513艾爾貝塔^000000。\n需要我幫你介紹城裡的設施嗎？
+menu	[ Destination Ports ]	[ 港口航線 ]
+menu	[ Beauty Salon ]	[ 美容院 ]
+menu	[ Merchant Guild ]	[ 商人公會 ]
+say	[Alberta Guide]\nLet me mark the location of the\nthe {*}\non your mini-map.	[艾爾貝塔解說員]\n我幫你在小地圖上標出\n{*}\n的位置。
+say	[Alberta Guide]\nThe {*} is currently\nlocated inside the Merchant Guild building.	[艾爾貝塔解說員]\n{*}目前\n在商人公會的建築裡。
+say	[Alberta Guide]\nThe {*} is where\nyou can change your job to ^800080Merchant^000000.\nLet me mark its location\non your mini-map.	[艾爾貝塔解說員]\n{*}是\n可以轉職成^800080商人^000000的地方。\n我幫你在小地圖上標出位置。
+menu	[ Cool Event Employee ]	[ 准它企劃公司職員 ]
+menu	[ Bullet Merchant ]	[ 子彈商人 ]
+menu	[ Cooking Ingredient Merchant ]	[ 料理食材商人 ]
+say	[Alberta Guide]\n^B9062FEden Teleport Officers^000000 are located in {*}\nand inside the {*} building.\nLet me mark their locations on your mini-map.	[艾爾貝塔解說員]\n^B9062F伊甸園傳送師^000000在{*}\n和{*}的建築裡。\n我幫你在小地圖上標出他們的位置。
+say	[Alberta Guide]\nLet me mark the location of the\n^0000FFKafra Employees^000000\non your mini-map.	[艾爾貝塔解說員]\n我幫你在小地圖上標出\n^0000FF卡普拉職員^000000\n的位置。
+say	[Alberta Guide]\nWhen you win event items,\nyou can claim them through the {*}.	[艾爾貝塔解說員]\n如果抽中活動道具，\n可以到{*}那裡領取。
+say	[Alberta Guide]\nThe ^7F3300Bullet Merchants^000000 for ^7F3300Gunslingers^000000\nare located\nnear the {*}.	[艾爾貝塔解說員]\n^7F3300神槍手^000000用的^7F3300子彈商人^000000\n就在\n{*}附近。
+say	[Alberta Guide]\nThe {*} in Alberta\nhas many regular customers,\nespecially for his ^006400Delicious Fishes^000000.	[艾爾貝塔解說員]\n艾爾貝塔的{*}\n有很多老主顧，\n特別是他的^006400美味魚料理^000000。
+menu	[ Port - Northern Dock ]	[ 港口－北碼頭 ]
+menu	[ Port - Central Dock ]	[ 港口－中央碼頭 ]
+menu	[ Port - Southern Dock ]	[ 港口－南碼頭 ]
+say	[Alberta Guide]\nYou can use the {*}\nto go to ^0000FFPort Malaya^000000 or ^0000FFDewata^000000.	[艾爾貝塔解說員]\n從{*}\n可以搭船到^0000FF馬來港^000000或^0000FF德瓦他^000000。
+say	[Alberta Guide]\nYou can use the {*}\nto go to the ^B9062FSunken Ship^000000 or ^B9062FIzlude Marina^000000.	[艾爾貝塔解說員]\n從{*}\n可以搭船到^B9062F沉船^000000或^B9062F依斯魯得島碼頭^000000。
+say	[Alberta Guide]\nYou can use the {*}\nto go to ^0000FFTurtle Island^000000, ^0000FFBrasilis^000000, ^0000FFAmatsu^000000, ^0000FFKunlun^000000, ^0000FFMoscovia^000000, ^0000FFLuoyang^000000, or ^0000FFAyothaya^000000.	[艾爾貝塔解說員]\n從{*}\n可以搭船到^0000FF烏龜島^000000、^0000FF巴西^000000、^0000FF天津町^000000、^0000FF崑崙^000000、^0000FF莫斯科^000000、^0000FF龍之城^000000或^0000FF哎喲泰雅^000000。
+say	[Alberta Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[艾爾貝塔解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Alberta Guide]\nEnjoy your stay.	[艾爾貝塔解說員]\n祝你在這裡玩得愉快。
+say	[Al De Baran Guide]\nWelcome to ^8B4513Al De Baran^000000,\nthe Border City.\nDo you need help navigating the city?	[艾爾帕蘭解說員]\n歡迎來到邊境都市^8B4513艾爾帕蘭^000000。\n需要我幫你介紹城裡的設施嗎？
+menu	[ Kafra Headquarters ]	[ 卡普拉總部 ]
+menu	[ Alchemist Guild ]	[ 鍊金術師公會 ]
+menu	[ Clock Tower ]	[ 鐘塔 ]
+menu	[ Inn & Tool Shop ]	[ 旅館與道具店 ]
+menu	[ Repair & Buy Equipment ]	[ 修理與購買裝備 ]
+say	[Al De Baran Guide]\nLet me mark the location of the\n{*} building\non your mini-map.	[艾爾帕蘭解說員]\n我幫你在小地圖上標出\n{*}建築\n的位置。
+say	[Al De Baran Guide]\nIf you'd like to \n{*},\nthen this is the place you'll want to visit.	[艾爾帕蘭解說員]\n如果你想\n{*}，\n那就來這裡吧。
+menu	[ Mr. Claus ]	[ 連結耶誕 ]
+say	[Al De Baran Guide]\nMr. Claus can teleport\nyou to {*}.\nLet me mark his location\non your mini-map.	[艾爾帕蘭解說員]\n連結耶誕可以把你\n傳送到{*}。\n我幫你在小地圖上標出他的位置。
+say	[Al De Baran Guide]\nSure, I'll remove all marks from your mini-map.\nIs there anything else I can do for you?	[艾爾帕蘭解說員]\n好的，小地圖上的標記都幫你清掉了。\n還有什麼需要幫忙的嗎？
+say	[Al De Baran Guide]\nAlright then,\nenjoy your stay!	[艾爾帕蘭解說員]\n好的，\n祝你在這裡玩得愉快！
+say	[Al De Baran Guide]\nLet me mark the location of the\non your mini-map.	[艾爾帕蘭解說員]\n我幫你在小地圖上標出\n的位置。
+term	Tool Shop	道具店
+term	Weapon & Armor Shop	武器防具店
+term	Forge	鍛造所
+term	Prontera Sanctuary	普隆德拉大聖堂
+term	Chivalry Office	騎士公會
+term	Inn	旅館
+term	northern	北邊
+term	northeast	東北邊
+term	northwest	西北邊
+term	Prontera Castle	普隆德拉城
+term	Job Agency	職業介紹所
+term	City Hall	市政廳
+term	Eden Teleport Officer	伊甸園傳送師
+term	Riding Creature Master	巨獸管理兵
+term	Magic Gear Master	魔導戰甲管理員
+term	Peco Peco Remover	七彩大嘴鳥回收兵
+term	Trading Merchants	交易商人
+term	Mercenary Guildsman	傭兵公會成員
+term	Leablem	雷亞布連
+term	Apprentice Craftsman	實習打洞師
+term	Pet Groomer	寵物商人
+term	Cryptura Academy	克里圖拉學院
+term	Marina	碼頭
+term	International Airship	國際飛空艇
+term	Arena	競技場
+term	Kit Shop	用品店
+term	Swordsman Guild	劍士公會
+term	Enchant Association	強化協會
+term	Kafra Employee	卡普拉職員
+term	Hypnotist	催眠師
+term	Newlywed Helper	新婚服務員
+term	Magic Academy	魔法學院
+term	Geffen Tower	吉芬魔法塔
+term	Fountain	噴水池
+term	Buy or Repair Equipment	購買／修理裝備
+term	Tavern	酒館
+term	Christopher's Forge	克里斯多福的鍛造所
+term	Eden Teleport Officers	伊甸園傳送師
+term	Chef Assistant	廚房助理
+term	Dimensional Arcanist Guide	次元魔導師嚮導
+term	Archer Village	弓箭手村
+term	Inn & Tavern	旅館與酒館
+term	Central Palace	中央宮殿
+term	Palace Court	宮殿庭院
+term	Royal Kitchen	御膳房
+term	Kafra Shop Girls	卡普拉商店小姐
+term	Repairman & Armsmith	修理工與武器鍛造師
+term	Trap Specialist	陷阱專家
+term	Seiyablem	世亞布連
+term	Jade	傑依德
+term	Payon Dungeon	斐揚洞穴
+term	Archer Guild	弓箭手公會
+term	Alchemist Guildsman	鍊金術師公會成員
+term	Thief Guild	盜賊公會
+term	Sphinx Dungeon	人面獅身像地下城
+term	Oasis	綠洲
+term	Poison Herb Salesman	毒草商人
+term	Dye Maker	染料商人
+term	Morocc	夢羅克
+term	Northern Tool Dealer	北邊的道具商人
+term	Southern Tool Dealer	南邊的道具商人
+term	Repairman	修理工
+term	Beauty Salon	美容院
+term	Merchant Guild	商人公會
+term	south Alberta	艾爾貝塔南邊
+term	Cool Event Employee	准它企劃公司職員
+term	center of the city	市中心
+term	Northern Dock	北碼頭
+term	Central Dock	中央碼頭
+term	Southern Dock	南碼頭
+term	Kafra Headquarters	卡普拉總部
+term	Alchemist Guild	鍊金術師公會
+term	Clock Tower	鐘塔
+term	Inn & Tool Shop	旅館與道具店
+term	Lutie	薑餅城
+say	When you click on the ^B9062F[location name]^000000, you'll receive the most advanced ^B9062FNavigation^000000 services!	點選對話中的^B9062F[地點名稱]^000000，就能使用最先進的^B9062F導航^000000服務！

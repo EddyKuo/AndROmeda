@@ -1,0 +1,230 @@
+# twro-text-all: npctalk / unittalk / mapannounce / announce / areaannounce / dispbottom / message / showscript / waitingroom text (tools/twro_text_prepare.py)
+# source: server/npc/ro_client_test.txt
+# source: upstream/rathena/npc/re/jobs/3-1/guillotine_cross.txt
+# source: upstream/rathena/npc/re/jobs/3-1/ranger.txt
+# source: upstream/rathena/npc/re/jobs/3-1/rune_knight.txt
+# source: upstream/rathena/npc/re/jobs/3-1/warlock.txt
+# source: upstream/rathena/npc/re/jobs/3-2/genetic.txt
+# source: upstream/rathena/npc/re/jobs/3-2/sura.txt
+# source: upstream/rathena/npc/re/jobs/3-2/wanderer.txt
+# source: upstream/rathena/npc/re/jobs/doram/spirit_handler.txt
+# source: upstream/rathena/npc/re/jobs/novice/academy.txt
+# source: upstream/rathena/npc/re/mobs/dungeons/anthell.txt
+# source: upstream/rathena/npc/re/mobs/dungeons/beach_dun.txt
+# source: upstream/rathena/npc/re/mobs/dungeons/for_dun.txt
+# source: upstream/rathena/npc/re/mobs/dungeons/lhz_dun_n.txt
+# source: upstream/rathena/npc/re/mobs/dungeons/pay_dun.txt
+# source: upstream/rathena/npc/re/mobs/dungeons/tur_dun.txt
+# source: upstream/rathena/npc/re/warps/cities/prontera.txt
+# source: upstream/rathena/npc/re/warps/dungeons/ein_dun.txt
+# source: upstream/rathena/npc/re/warps/dungeons/mag_dun.txt
+# source: upstream/rathena/npc/re/warps/dungeons/nif_dun.txt
+# source: upstream/rathena/npc/re/warps/other/ba_2whs.txt
+# source: upstream/rathena/npc/re/warps/other/ba_maison.txt
+# source: upstream/rathena/npc/re/warps/other/ba_pw.txt
+talk	Test Supervisor, Freeze : Don't hesitate and let's begin!	考核官弗利茲：別猶豫，我們開始吧！
+talk	Test Supervisor, Freeze : For the smooth testing progress for the other testers, if you don't talk to me again in 1 minute to start the 3rd test, the test will end!	考核官弗利茲：為了讓其他考生能順利進行測驗，如果你在 1 分鐘內沒有再來找我開始第 3 項測驗，測驗就會結束！
+talk	Test Supervisor, Freeze : Why aren't you starting the test?	考核官弗利茲：你為什麼還不開始測驗？
+talk	Test Supervisor, Freeze : You weren't on time for the test, so I am ending the 3rd practical test!	考核官弗利茲：你沒有在時間內應考，所以第 3 項實技測驗到此結束！
+talk	Test Supervisor, Freeze : It's too bad, but try again!	考核官弗利茲：真可惜，再挑戰一次吧！
+talk	Egg Bomb : {*}	蛋炸彈：{*}
+talk	Egg Bomb : Ughhhhhhhhhhhhhh!!! So what did I say!!	蛋炸彈：嗚嗚嗚嗚嗚嗚嗚嗚！！！我就說吧！！
+talk	I'll start the first test of the Rune Knight Job Change.	我要開始盧恩騎士轉職的第一項測驗。
+talk	The content of the test is to get rid of all the monsters for 5 minutes and survive.	測驗內容是在 5 分鐘內消滅所有魔物並存活下來。
+talk	If you fail to survive or cannot get rid of all the monsters within the time limit, I'll consider it a failure.	如果你沒能存活，或是沒能在時限內消滅所有魔物，就視為失敗。
+talk	Now let's start the test.	那麼，測驗開始。
+talk	You reached the limit time so I'll consider the test as a failure.	你已超過時限，所以視為測驗失敗。
+talk	Congratulations. You've passed the first test.	恭喜你，你通過了第一項測驗。
+talk	Captain Tigris : Gentlemen, let's watch the test for a while.	敢死隊隊長底格里斯：各位，我們先在一旁觀看測驗吧。
+talk	Captain Tigris : Rune Knight Candidates... If you want to borrow our power talk to one of us.	敢死隊隊長底格里斯：盧恩騎士候補們……想借用我們的力量，就來找我們其中一人吧。
+talk	Captain Tigris : It seems you don't need our help... Let's watch the test for a while.	敢死隊隊長底格里斯：看來你不需要我們的幫助……我們先在一旁觀看測驗吧。
+talk	Captain Tigris : May Beljeve bless you!	敢死隊隊長底格里斯：願貝爾傑夫保佑你！
+talk	Captain Tigris : The Spark of life... may flame again.	敢死隊隊長底格里斯：生命的火花……將再次燃起。
+talk	Captain Tigris : Evil demons! I will send you back to your graves!	敢死隊隊長底格里斯：邪惡的惡魔們！我要送你們回墳墓去！
+talk	Captain Tigris : For a Rune Knight, this kind of ordeal is nothing!	敢死隊隊長底格里斯：對盧恩騎士來說，這種考驗根本不算什麼！
+talk	Rune Knight Lunarea : Quickly... find and strike at the enemy's weakness!	盧恩騎士盧納里亞：快……找出敵人的弱點並攻擊！
+talk	Rune Knight Lunarea : It's not over... you need more power...	盧恩騎士盧納里亞：還沒結束……你需要更強的力量……
+talk	Rune Knight Lunarea : Everything starts from the beginning!	盧恩騎士盧納里亞：一切都要從頭開始！
+talk	Rune Knight Lunarea : There can't be growth without a trial.	盧恩騎士盧納里亞：沒有考驗，就沒有成長。
+talk	Rune Knight Renoa : The rune of Wind! May it give you strength!	紅蓮盧恩騎士雷諾亞：風之盧恩！願它賜予你力量！
+talk	Rune Knight Renoa : The rune of Birth! May give you the power of life!	紅蓮盧恩騎士雷諾亞：誕生之盧恩！願它賜予你生命的力量！
+talk	Rune Knight Renoa : I am faster than all of them! Different then the others!	紅蓮盧恩騎士雷諾亞：我比他們任何人都快！和其他人不一樣！
+talk	Rune Knight Renoa : For a Rune Knight, this kind of ordeal is nothing!	紅蓮盧恩騎士雷諾亞：對盧恩騎士來說，這種考驗根本不算什麼！
+talk	Rune Knight Velpino : You are not one who gets to fall down in this kind of place.	漆黑盧恩騎士貝皮諾：你不是會在這種地方倒下的人。
+talk	Rune Knight Velpino : Move on! There are obstacles to overcome.	漆黑盧恩騎士貝皮諾：向前進！還有障礙等著你去克服。
+talk	Rune Knight Velpino : You are not alone. We are by your side.	漆黑盧恩騎士貝皮諾：你並不孤單，我們就在你身旁。
+talk	Rune Knight Velpino : Fight and win! Don't give in to the pain!	漆黑盧恩騎士貝皮諾：戰鬥吧，然後贏下來！別向痛苦屈服！
+talk	Rune Knight Velpino : It's not a big trial for a true Rune Knight!	漆黑盧恩騎士貝皮諾：對真正的盧恩騎士來說，這不是什麼大考驗！
+talk	I'll start the last test of the Rune Knight Job change.	我要開始盧恩騎士轉職的最後一項測驗。
+talk	Get rid of monsters appearing here within 8 minutes by using the provided rune stones.	請在 8 分鐘內，使用提供的盧恩石消滅出現在這裡的魔物。
+talk	If you die or can't get rid of all the monsters within the time limit, I'll consider the try as a failure.	如果你死亡，或是沒能在時限內消滅所有魔物，就視為嘗試失敗。
+talk	Now I'll start the test.	那麼，我要開始測驗了。
+talk	Congratulations. You've passed the test.	恭喜你，你通過了測驗。
+talk	The chamber of magic	魔法之室
+talk	The Monster Invasion has been stopped.	魔物入侵已被阻止。
+talk	A Magical Power fragment has been created in the Magic Chamber Room.	魔法之室中出現了魔力碎片。
+talk	Defend this room from monsters for 5 minutes.	請守住這個房間 5 分鐘，抵擋魔物的攻擊。
+talk	Destroy all the monsters, and the Chamber will stabilize.	消滅所有魔物後，魔法之室就會穩定下來。
+talk	There's 4 min left to stabilize the chamber...	距離魔法之室穩定還剩 4 分鐘……
+talk	There's 3 min left to stabilize the chamber...	距離魔法之室穩定還剩 3 分鐘……
+talk	There's 2 min left to stabilize the chamber...	距離魔法之室穩定還剩 2 分鐘……
+talk	There's 1 min left to stabilize the chamber...	距離魔法之室穩定還剩 1 分鐘……
+talk	There's 30 seconds left to stabilize the chamber...	距離魔法之室穩定還剩 30 秒……
+talk	There's 20 seconds left to stabilize the chamber...	距離魔法之室穩定還剩 20 秒……
+talk	There's 10 seconds left to stabilize the chamber...	距離魔法之室穩定還剩 10 秒……
+talk	The magic stabilization has failed.	魔力穩定失敗了。
+talk	Once it's stabilized, the fragments are toward the center.	穩定之後，碎片會出現在中央。
+talk	Defend this room from monsters for 1 min.	請守住這個房間 1 分鐘，抵擋魔物的攻擊。
+talk	There's 30 seconds left to stabilize the chamber....	距離魔法之室穩定還剩 30 秒……
+talk	There's 20 seconds left to stabilize the chamber....	距離魔法之室穩定還剩 20 秒……
+talk	There's 10 seconds left to stabilize the chamber....	距離魔法之室穩定還剩 10 秒……
+talk	There's 5 seconds left to stabilize the chamber....	距離魔法之室穩定還剩 5 秒……
+talk	The magic stabilization has failed. The fragment has lost its power.	魔力穩定失敗了。碎片已失去力量。
+talk	The Hollow Stone is crystallized with enough magic power.	虛無之石已注入足夠的魔力，結晶化完成。
+talk	The Hollow Stone needs to be crystallized with magic.	虛無之石需要以魔力使其結晶化。
+talk	The Hollow Stone will absorb any magic thrown at it.	虛無之石會吸收所有對它施放的魔法。
+talk	You have 10 minutes to crystallize the Hollow Stone with your magic.	你有 10 分鐘的時間，以你的魔力讓虛無之石結晶化。
+talk	There's 5 min left to crystallize the stone....	距離石頭結晶化還剩 5 分鐘……
+talk	There's 4 min left to crystallize the stone....	距離石頭結晶化還剩 4 分鐘……
+talk	There's 3 min left to crystallize the stone....	距離石頭結晶化還剩 3 分鐘……
+talk	There's 2 min left to crystallize the stone....	距離石頭結晶化還剩 2 分鐘……
+talk	There's 1 min left to crystallize the stone....	距離石頭結晶化還剩 1 分鐘……
+talk	There's 30 seconds left to crystallize the stone....	距離石頭結晶化還剩 30 秒……
+talk	There's 20 seconds left to crystallize the stone....	距離石頭結晶化還剩 20 秒……
+talk	There's 10 seconds left to crystallize the stone....	距離石頭結晶化還剩 10 秒……
+talk	The Hollow Stone Crystalization has failed.	虛無之石結晶化失敗了。
+talk	Congratulations! You've succeeded in creating a magic crystal.	恭喜！你成功製造出魔力結晶了。
+talk	The Magic Chamber is starting to fill with magic power.	魔法之室開始充滿魔力。
+talk	Dandelion: ...Ha, you are strong and sticky!	丹達倫：……哈，你還真強，又難纏！
+talk	The Dandelion ran away.	丹達倫逃走了。
+talk	Renzak : Withdraw!	倫札克：撤退！
+talk	Man's voice : Umm? Is that a shadow in the window?	男人的聲音：嗯？窗戶上那是影子嗎？
+talk	Guards : An invader!!	守衛們：有入侵者！！
+talk	Guards : Keep strict watch!!	守衛們：嚴加戒備！！
+talk	Man's voice : There is something outside!	男人的聲音：外面有東西！
+talk	Man's voice : What is that?	男人的聲音：那是什麼？
+talk	Guards : Take strict precaution outside!	守衛們：外面嚴加戒備！
+talk	Guards : Take strict precaution of the front gate!	守衛們：前門嚴加戒備！
+talk	Guards : Take strict precaution of the back gate!	守衛們：後門嚴加戒備！
+talk	Guards : Take strict precaution of the interior!	守衛們：內部嚴加戒備！
+talk	Guards : Umm? I'm imagining things.	守衛們：嗯？是我多心了吧。
+talk	Guards : Let's go back.	守衛們：回去吧。
+talk	Guards : Who are you?!	守衛們：你是誰？！
+talk	Guards : Enemy?!	守衛們：是敵人？！
+talk	Guards : An invader, remove!	守衛們：有入侵者，快排除！
+talk	Guard : Who are you?!	守衛：你是誰？！
+talk	You have been detected by the guard dog.	你被看門狗發現了。
+talk	Guard : Am I imagining things? I just heard something...	守衛：是我多心了嗎？我好像聽到了什麼聲音……
+talk	Guard : Huh? What's that sound. Hey, what's going on?	守衛：咦？那是什麼聲音？喂，怎麼回事？
+talk	Guard : What's the matter?	守衛：發生什麼事了？
+talk	Guard : Something's wrong, take caution!	守衛：不對勁，小心點！
+talk	Guard : Am I imagining things? I just heard something.	守衛：是我多心了嗎？我好像聽到了什麼。
+talk	Guard : I need support! Take caution!	守衛：我需要支援！大家小心！
+talk	I... I can't die in vain...	我……我不能白白死去……
+talk	Renzak : Hey! Come out!	倫札克：喂！快出來！
+talk	Renzak : Don't lag!	倫札克：別拖拖拉拉的！
+talk	Devries: Whoa? Was there a lost kitty in the spore pen?	德布梨絲：哇？孢子欄裡怎麼跑進來一隻迷路的小貓？
+talk	Drawing Room	客廳
+talk	The master is now in the middle of training, and you need to wait in the living room around 5 minutes.	師父現在正在修練，請在客廳等候大約 5 分鐘。
+talk	Ah! You may have hallucinations in the living room, so please be careful.	啊！在客廳裡可能會看到幻覺，請多加小心。
+talk	This is the policy of the master, so please don't feel unpleasant.	這是師父的規矩，還請別介意。
+talk	If you're bored, may I bring you some magazines?	如果覺得無聊，要我拿些雜誌給你嗎？
+talk	The master has arrived. Soon I'll show you into the master's room.	師父回來了。我馬上帶你到師父的房間。
+talk	Come on here.	來這邊吧。
+talk	I guess you're not ready to meet the master yet...	看來你還沒準備好見師父呢……
+talk	Dancer Kim: Hey, how did you get so fast? I've only got few myself...	金舞孃：嘿，你怎麼這麼快？我自己才打了幾隻而已……
+talk	Dancer Kim: Errrgghh! Hey Novus! I'm gonna get you~	金舞孃：唔唔唔！喂，諾博斯！我一定要打倒你～
+talk	Dancer Kim: Oh, are you tired already? Is this my victory? Ho ho ho.	金舞孃：哦，你這麼快就累了嗎？這是我贏了嗎？呵呵呵。
+talk	Dancer Kim: Introducing the rising Wanderer! {*}!	金舞孃：為您介紹新星浪姬舞者，{*}！
+talk	[Tip] You can move to the desired point by clicking the ground with the left mouse button.	【提示】用滑鼠左鍵點擊地面，就能移動到想去的地點。
+talk	[Tip] While holding down the right mouse button, drag to rotate the screen.	【提示】按住滑鼠右鍵並拖曳，可以旋轉畫面。
+talk	[Tip] You can leave through the bluish warp gate.	【提示】你可以從泛藍光的傳送門離開。
+talk	[Tip] Leave this area to continue.	【提示】離開這個區域才能繼續。
+talk	Oh...	哦……
+talk	Urgh... please... help me...	嗚……拜託……救救我……
+talk	In order to talk with me.. click my body..	想和我說話……就點我的身體……
+talk	Adventurer's Pet : Yawn~ I am so bored!	冒險家的寵物：哈啊～好無聊喔！
+talk	Adventurer's Pet : Red Potion.. Is it delicious? Herb does not look delicious.. I bet that is bitter.	冒險家的寵物：紅色藥水……好喝嗎？草藥看起來不好喝……我敢說一定很苦。
+talk	Adventurer's Pet : Ha. You are lucky to have this Devi.	冒險家的寵物：哈，有我這隻小惡魔陪著你，算你走運。
+talk	Adventurer's Pet : Isn't the floor cold? Well.. For me, Undead is more familiar.	冒險家的寵物：地板不冷嗎？嗯……對我來說，不死族比較親切。
+talk	Welcome~ Customer~!	歡迎光臨～客人～！
+talk	Let's see...	讓我看看……
+talk	This guy, seriously!!!!	這傢伙，真是的！！！！
+talk	Aaaah...	啊啊啊……
+talk	Aaah!!!!!!!	啊啊啊！！！！！！
+talk	That's right!!!!!!!!!	沒錯！！！！！！！！！
+talk	I thought the request was from Lee Daegam~	我還以為是委託人李大人來了～
+talk	They've made a mess of all the tools, what can I do!	工具全被他們弄得亂七八糟，叫我怎麼辦！
+talk	Don't you guys ever get caught! I'm so angry!!	你們這些傢伙可別被我逮到！氣死我了！！
+talk	When I was young, I used to eat tree roots because I didn't have anything to eat!!!	我小時候沒東西吃，只好啃樹根！！！
+talk	What!!! Hem!!!!!!	什麼！！！哼！！！！！！
+talk	Eddga is better.	還不如來的是虎王咧。
+talk	Oops! What's all this on the floor?	哎呀！地上這是什麼東西？
+talk	Hmph!!!	哼！！！
+talk	Salt! I should sprinkle salt!	鹽！快拿鹽來撒！
+talk	I think we need to make it even grander.	我覺得要弄得更盛大一點才行。
+talk	It's my fortune!	我的命怎麼這麼苦啊！
+talk	Oh my...	哎呀呀……
+talk	Oh my gosh!!	我的天啊！！
+talk	I tried it!	我試過了！
+talk	My stomach is still burning!	我的肚子還在燒！
+talk	You're going to get in trouble!	你會惹上麻煩的！
+talk	It's good! It's good!!!!	好吃！好吃！！！！
+talk	What are you looking at?	你在看什麼？
+talk	There are so many footprints.	這裡有好多腳印。
+talk	Ahem!	咳哼！
+talk	It was very coveted!	實在太誘人了！
+talk	It looks delicious!!	看起來好好吃喔！！
+talk	Cute!!!!	好可愛！！！！
+talk	That's nice!!!!!!!	真乖！！！！！！！
+talk	It's noisy.	好吵。
+talk	Sir!!!!!	大人！！！！！
+talk	What should I do with this?	這下該怎麼辦才好？
+talk	You can't mess things up like this!	不可以把東西弄成這樣！
+talk	Don't make a noise and go quietly.	別吵鬧，安靜地離開。
+talk	How did you prepare that food!!!	你是怎麼準備那道菜的！！！
+talk	I'll catch you!!!	我要抓到你！！！
+talk	Haha!	哈哈！
+talk	Hahahahaha!	哈哈哈哈哈！
+talk	Hahahahaha!!!	哈哈哈哈哈！！！
+talk	What a letdown~	真是掃興～
+talk	That was boring~	好無聊～
+talk	It's crazy!!!	太瘋狂了！！！
+talk	If you don't stop me, I'll destroy everything!	再不阻止的話，一切都要毀了！
+talk	It's really scary when Hyunrok is angry!	玄鹿生起氣來真的很可怕！
+talk	{*} of the {*} party is entering the {*}.	{*}（{*}隊）正在進入{*}。
+talk	An inaudible noise approaches...	一陣難以察覺的聲響正在逼近……
+talk	Ancient Tao Gunka: Is it time to show off your megalithic power?	古代塔奧群卡：該是展現巨石之力的時候了嗎？
+talk	Ancient Wootan Defender: I guess I'll have to step in after all these useless guys.	古代伍坦防禦者：這些傢伙真沒用，看來還是得由我出馬了。
+talk	Ancient Tao Gunka: Megaliths, it's time to crouch and hold your breath.	古代塔奧群卡：巨石們，是時候蹲伏並屏住呼吸了。
+talk	Ancient Tao Gunka: We'll grow stronger as we unhook and step out into the world.	古代塔奧群卡：我們脫離束縛、踏入世間後，會變得更強。
+talk	Ancient Tao Gunka: Crouch. When you crouch, you megalith.	古代塔奧群卡：蹲下吧。只要蹲下，你就是巨石。
+talk	Ancient Wootan Defender: Ugh.. Quite a dangerous wound..	古代伍坦防禦者：呃……好危險的傷勢……
+talk	Ancient Wootan Defender: You pushed me, a warrior of the Wootan tribe, this far. It's pretty good. It's a pity, but I'm going to step down now.	古代伍坦防禦者：你竟把身為伍坦族戰士的我逼到這個地步，相當不錯。雖然可惜，但我要退下了。
+talk	Ancient Wootan Defender: Listen to all Wootans! Leave now and commit to the next one.	古代伍坦防禦者：伍坦族人聽令！現在撤退，下次再戰！
+talk	In approximately 1 minute, the dimensional contamination in Area 2 will subside and a large-scale dimensional contamination will occur in Area 1.	約 1 分鐘後，第 2 區的次元污染將會平息，第 1 區將發生大規模次元污染。
+talk	Large-scale dimensional contamination event will occur in this dungeon in approximately 1 minute.	約 1 分鐘後，這座地城將發生大規模次元污染事件。
+talk	The dimensional contamination phenomenon in this dungeon is expected to subside in about 1 minute.	預計約 1 分鐘後，這座地城的次元污染現象將會平息。
+talk	In approximately 1 minute, the dimensional contamination in Area 1 will subside and a large-scale dimensional contamination will occur in Area 2.	約 1 分鐘後，第 1 區的次元污染將會平息，第 2 區將發生大規模次元污染。
+talk	Forgotten Memories : The dimensional contamination phenomenon in Area 2 has calmed down, and a large-scale dimensional contamination phenomenon has occurred in Area 1.	被遺忘的記憶：第 2 區的次元污染現象已經平息，第 1 區發生了大規模次元污染現象。
+talk	Large-scale dimensional contamination is occurring in this dungeon...	這座地城正在發生大規模次元污染……
+talk	All dimensional contamination that occurred in this dungeon has been calmed down.	這座地城發生的所有次元污染皆已平息。
+talk	Forgotten Memories : The dimensional contamination phenomenon in Area 1 has calmed down, and a large-scale dimensional contamination phenomenon has occurred in Area 2.	被遺忘的記憶：第 1 區的次元污染現象已經平息，第 2 區發生了大規模次元污染現象。
+talk	Voice of Reaper: It's been a while.	死神之聲：好久不見。
+talk	Voice of Reaper: See you soon.	死神之聲：很快就會再見面。
+talk	Angry Moonlight Flower: Who dares bully us again? They're in a lot of trouble!	憤怒的月夜貓：誰敢再欺負我們？他們死定了！
+talk	Ominous Turtle General : Who interferes with my authority!!!	不祥烏龜將軍：是誰敢冒犯我的威嚴！！！
+talk	That way is a royal villa for VIPs. Outsiders cannot access the place.	那邊是貴賓專用的王室別墅，外人不得進入。
+talk	If you are invited, a severnt should be there to greet you. Please be guided officially.	如果你受到邀請，應該會有僕人在那裡迎接。請依正式引導前往。
+talk	You shouldn't enter the place like that.	你不該就這樣進去那裡。
+talk	{*} : I think the next area needs a bit more training...	{*}：看來要去下一個區域，還得再多修練一下……
+talk	Republic Guard: Be careful. You cannot enter unless you are an experienced adventurer.	共和國警備兵：小心點。除非是經驗豐富的冒險家，否則不能進入。
+talk	Republic Guard: A dangerous place for adventurers. You must be at least level 175 to enter.	共和國警備兵：這裡對冒險家來說很危險。必須至少達到 175 級才能進入。
+talk	Angry Gatekeeper: How are you adventurer? Go in? Do you want to go in? Kick!	開心的門衛：冒險家你好啊？要進去？你想進去嗎？踢你喔！
+talk	Funny Gatekeeper's Friend: Awesome!	開心的門衛的朋友：太棒了！
+talk	Helpful Gatekeeper: Hey, look at how you look! How can you come all the way here!	得意洋洋的門衛：喂，瞧瞧你這副德性！竟然還敢一路走到這裡來！
+talk	Silent Gatekeeper: ...means lack of training.	話不多的門衛：……意思是你修練不足。
+talk	{*} : There is a sound in this area. The locked door was opened with an emergency key.	{*}：這一帶傳來聲響。上鎖的門已經用緊急鑰匙打開了。
+talk	Luina : Just a moment, If you want to get in there, I need to talk to you first...	路易南：等一下，你想進去那裡的話，我得先跟你談談……
+talk	Rookie : Oh? I haven't opened it yet! Hold on for a while, we're doing our best to open it!	小蟲：咦？我還沒打開呢！請稍等一下，我們正在盡全力開鎖！
+talk	Usage: @scstart SC_ID MS [VAL1]	用法：@scstart SC_ID MS [VAL1]

@@ -1,0 +1,37 @@
+.DS_Store
+/assets/
+/build/
+/dist/
+/CMakeUserPresets.json
+__pycache__/
+
+# Local agent files, not published.
+/sop/
+/.claude/
+/CLAUDE.md
+/AGENTS.md
+/AGENT.md
+
+# Game data and captures stay local (Gravity's files and anything made from
+# them). Pictures for the docs go in docs/images/.
+*.grf
+*.gpf
+*.spr
+*.act
+*.gat
+*.gnd
+*.rsw
+*.rsm
+*.rsm2
+*.gr2
+*.bmp
+*.tga
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp3
+*.wav
+*.lub
+*.pth
+!/docs/images/**

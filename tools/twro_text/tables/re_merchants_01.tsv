@@ -1,0 +1,708 @@
+# source: rathena/npc/re/merchants/3rd_trader.txt
+# source: rathena/npc/re/merchants/Emperium_Seller.txt
+# source: rathena/npc/re/merchants/Extended_Ammunition.txt
+# source: rathena/npc/re/merchants/Extended_Stylist.txt
+# source: rathena/npc/re/merchants/Gemstone_Bagger.txt
+# source: rathena/npc/re/merchants/HorrorToyFactory_merchants.txt
+# source: rathena/npc/re/merchants/InfiniteSpace_merchants.txt
+# source: rathena/npc/re/merchants/OldGlastHeim_merchants.txt
+# source: rathena/npc/re/merchants/Slot_Move_Card_Sales.txt
+# source: rathena/npc/re/merchants/advanced_refiner.txt
+# source: rathena/npc/re/merchants/alchemist.txt
+# source: rathena/npc/re/merchants/ammo_boxes.txt
+# source: rathena/npc/re/merchants/bio4_reward.txt
+# source: rathena/npc/re/merchants/card_separation.txt
+# source: rathena/npc/re/merchants/cashmall.txt
+# source: rathena/npc/re/merchants/catalog.txt
+# source: rathena/npc/re/merchants/clothing_buff_removal.txt
+say	[Rare Poison Herb Collector]\nI wander around the world and collect rare poison herbs. Recently, I started dealing in the herb called Izidor. If you are interested, you can buy them.	[稀有毒草收藏家]\n我四處流浪，收集稀有的毒草。最近開始經手一種叫迷幻藥的毒草。有興趣的話可以跟我買。
+menu	How can I buy them?	要怎麼買？
+menu	Exchange it for Animal Blood	用動物之血交換
+menu	Exchange it for a Bitter Herb	用苦味草交換
+menu	Exchange it for a Deadly Noxious Herb	用青嫩毒草交換
+menu	Exchange it for a Frozen Rose	用冰雕玫瑰交換
+menu	Exchange it for Ment	用曼特花交換
+menu	Exchange it for Hinalle	用西納雷花交換
+say	[Rare Poison Herb Collector]\nYou can buy them for 10,000 zeny and one of these rare items, Animal Blood, Bitter Herb, Deadly Noxious Herb, Frozen Rose, Ment or an Hinalle.	[稀有毒草收藏家]\n只要 10,000 Zeny，再加上以下任一種稀有物品就能買：動物之血、苦味草、青嫩毒草、冰雕玫瑰、曼特花或西納雷花。
+say	[Rare Poison Herb Collector]\nWhy do I ask money? That's just to pay a little respect to a collector like me. Ha ha ha...	[稀有毒草收藏家]\n為什麼要收錢？那只是對我這種收藏家表示一點敬意罷了。哈哈哈……
+say	[Rare Poison Herb Collector]\nHow many do you want?\nYou can only buy a maximum of '2000' ea.\nEnter '0' if you want to cancel.	[稀有毒草收藏家]\n你要幾個？\n最多只能買「2000」個。\n想取消的話請輸入「0」。
+say	[Rare Poison Herb Collector]\nYou've cancelled the trade.	[稀有毒草收藏家]\n你取消了交易。
+say	[Rare Poison Herb Collector]\nThe number must be less than 2,000!	[稀有毒草收藏家]\n數量必須少於 2,000！
+say	[Rare Poison Herb Collector]\nHey, come back when you have all the requirements for the exchange.	[稀有毒草收藏家]\n喂，交換條件都備齊了再來吧。
+say	[Rare Poison Herb Collector]\nGood. I've received the money and the special item.	[稀有毒草收藏家]\n很好，錢和特殊物品我都收下了。
+say	[Rare Poison Herb Collector]\nI wander around the world and collect rare poison herbs. But I don't feel like selling my herbs to a person like you... ha ha ha...	[稀有毒草收藏家]\n我四處流浪，收集稀有的毒草。不過我可不想把毒草賣給你這種人……哈哈哈……
+say	[Guild Clerk]\nThe Emperium to be distributed to the guild office today has arrived. If you want to purchase, please put as many as you want~	[公會職員]\n今天要配發給公會辦事處的華麗金屬到貨了。想購買的話，要多少請儘管放進來～
+say	[Guild Clerk]\nIt seems that many people are looking for Emperium today. It's just a personal feeling.	[公會職員]\n今天好像很多人在找華麗金屬。這只是我個人的感覺啦。
+say	[Guild Clerk]\nOur guild office actively supports the smooth gathering of adventurers.	[公會職員]\n我們公會辦事處積極協助冒險家們順利集結。
+say	[Guild Clerk]\nAs part of that,\nwe are selling a limited quantity of 100 {*} every day\nfrom ^0000ff18:00 to 23:59^000000 from ^0000ffMonday to Saturday^000000.	[公會職員]\n作為其中一環，\n我們在^0000ff週一到週六^000000的^0000ff18:00 到 23:59^000000，\n每天限量販售 100 個{*}。
+say	[Guild Clerk]\nPlease note that our guild office does not sell all the time because we have to run around to supply Emperium outside of the hours.	[公會職員]\n請注意，營業時間以外我們得四處奔走籌措華麗金屬，所以公會辦事處並不是隨時都有販售。
+say	[Arrow Merchant]\nHi!\nDo you want to buy arrows or exchange the quiver?	[箭矢商人]\n你好！\n要買箭矢，還是要兌換箭筒？
+menu	Buy Arrows	購買箭矢
+menu	Quiver Exchange	兌換箭筒
+menu	Sell Items	出售物品
+say	[Arrow Merchant]\nYou can take a look at other things more calmly.	[箭矢商人]\n其他東西也可以慢慢看喔。
+say	[Ammunition Merchant]\nHi!\nWhat did you come to see?	[彈藥商人]\n你好！\n今天來看些什麼呢？
+menu	Buy Weapons	購買武器
+menu	Buy Ammunition	購買彈藥
+menu	Cartridge Exchange	兌換彈藥桶
+say	[Ammunition Merchant]\nI will prepare the weapon.	[彈藥商人]\n我來準備武器。
+say	[Ammunition Merchant]\nI will start preparing the ammunition.	[彈藥商人]\n我開始準備彈藥了。
+say	[Ammunition Merchant]\nI will start preparing ammunition cartridges!	[彈藥商人]\n我開始準備彈藥桶了！
+say	[Ammunition Merchant]\nWhat would you like to sell?	[彈藥商人]\n你想賣什麼？
+say	[Ammunition Merchant]\nYou can take a look at other things more calmly.	[彈藥商人]\n其他東西也可以慢慢看喔。
+say	[Ninja Tool Merchant]\nHi, what can I do to help you?	[忍術道具商人]\n你好，有什麼需要幫忙的嗎？
+menu	Buy Ninjutsu Tool	購買忍術道具
+menu	Parchment Exchange	兌換卷軸
+say	[Mado Gear Merchant]\nHi!\nHere you will find equipment for Madogear, except those that cannot be sold!\nHow can I help you?	[魔導戰甲商人]\n你好！\n這裡有魔導戰甲用的裝備，不能賣的除外！\n需要什麼呢？
+menu	Buy Component	購買零件
+menu	Consumables and Cooling Device	消耗品與冷卻裝置
+menu	Box Exchange	兌換箱子
+say	[Mado Gear Merchant]\nI will start preparing the Madogear pieces.	[魔導戰甲商人]\n我開始準備魔導戰甲零件了。
+say	[Mado Gear Merchant]\nI will start preparing the consumables used by Madogear.	[魔導戰甲商人]\n我開始準備魔導戰甲用的消耗品了。
+say	[Mado Gear Merchant]\nI will arrange for the consumable packs used by MadoGear to be boxed!	[魔導戰甲商人]\n我來把魔導戰甲用的消耗品包裝成箱！
+say	[Mado Gear Merchant]\nDo you have something to sell?	[魔導戰甲商人]\n有東西要賣嗎？
+say	[Mado Gear Merchant]\nYou can take a look at other things more calmly.	[魔導戰甲商人]\n其他東西也可以慢慢看喔。
+say	[Talisman Merchant]\nHello. Did you come to see the spirits?	[符咒商人]\n你好，是來看靈符的嗎？
+menu	Buy Talisman	購買符咒
+menu	Talisman Bundle Exchange	兌換符咒組
+say	[Talisman Merchant]\nYou'll like it.	[符咒商人]\n你會喜歡的。
+say	[Talisman Merchant]\nWe also exchange for bundles.	[符咒商人]\n我們也可以兌換成整組。
+say	[Talisman Merchant]\nThank you. Come again.	[符咒商人]\n謝謝光臨，歡迎再來。
+say	[Sweet Veronica]\nWelcome to Veronica Beauty Salon, reborn as a world-class stylist. Hhhi.	[甜心維諾妮卡]\n歡迎光臨維諾妮卡美容院，我已經重生為世界級造型師了。嘻嘻。
+menu	Change your style	改變造型
+say	[Sweet Veronica]\nEveryone has the right to be beautiful... I hope you find a style that suits you.	[甜心維諾妮卡]\n每個人都有變美的權利……希望你能找到適合自己的造型。
+say	[Jovovich]\nWelcome. I'm Jovovich, a famous stylist from Prontera. How can I help you?	[姚寶比綺]\n歡迎光臨。我是普隆德拉知名造型師姚寶比綺。需要什麼服務呢？
+say	[Jovovich]\nPlease visit us again~	[姚寶比綺]\n歡迎再度光臨～
+say	[Prince Shami]\nI'm back as one of the greatest stylists in the world. I'm Prince Shami and a professional stylist and I have to say I've been blessed by this great talent! <3	[夏米王子]\n我以世界頂尖造型師之一的身分回來了。我是夏米王子，專業造型師，不得不說我真是受到了天賦的眷顧！<3
+say	[Prince Shami]\nAre you saying you don't like this stylish? How is this possible!	[夏米王子]\n你是說你不喜歡這個造型？這怎麼可能！
+say	[Lonza]\nIf you're a Doram who lives and dies for fashion, trust me. To the beat of the music~	[隆薩]\n如果你是為時尚而活的喵族，相信我就對了。跟著音樂的節拍～
+say	[Lonza]\nThere is no such thing as bad weather, right? One day I want you to trust me.\nI'm Lonza and I can give you an amazing change that will make you stylish, so come and visit me anytime.	[隆薩]\n世上沒有不好的天氣，對吧？希望有一天你會信任我。\n我是隆薩，能讓你煥然一新、時尚有型，隨時歡迎來找我。
+say	[Isop]\nHehe, Welcome. I'm Isop, the stylist of the <Shook Shook-Store>.	[伊索普]\n嘿嘿，歡迎光臨。我是＜搖搖商店＞的造型師伊索普。
+say	[Isop]\nAnything you want to cut?	[伊索普]\n有想剪的地方嗎？
+say	[Maxi]\nNice to meet you my guest. Would you like to leave your transformation to Maxi, the best stylist in Schwarzwald?	[麥克西]\n很高興見到你，我的客人。要不要把你的改造交給秀發茲發德最棒的造型師麥克西呢？
+say	[Maxi]\nCome back anytime.	[麥克西]\n隨時歡迎再來。
+say	[Gemstone Bagger]\nWe pack gemstones in bags in an easy to find way.\nWhat would you like to do?	[打包員工]\n我們會把寶石裝進袋子，方便你找。\n你想做什麼呢？
+menu	Exchange Gemstones	兌換寶石
+say	[Gemstone Bagger]\nI will prepare a bag for gemstones.	[打包員工]\n我來準備寶石袋。
+say	[Gemstone Bagger]\nCome back if you need help.	[打包員工]\n需要幫忙的話再來吧。
+say	The kind of items you have is too various. Retry after reducing the sort of items.	你持有的物品種類太多了。請減少物品種類後再試一次。
+say	You are overburdened, so you cannot proceed it anymore. Please try again after reduce the weight.	你的負重過重，無法再繼續。請減輕負重後再試一次。
+say	[Billy The Golden Hands]\nHuhu. Did you bring some coins? I would sell anything but my soul if you have coins.	[黃金手比利]\n呼呼，帶硬幣來了嗎？只要有硬幣，除了靈魂我什麼都賣。
+menu	Closed Mind Box (100 Coins)	心門緊閉箱（100 枚硬幣）
+menu	Lush Rose (500 Coins)	新鮮玫瑰（500 枚硬幣）
+menu	C Lush Rose (1000 Coins)	(服飾)新鮮玫瑰（1000 枚硬幣）
+menu	C Santa Hairband (500 Coins)	(服飾)聖誕玩偶髮箍（500 枚硬幣）
+menu	C Red Bonnet (500 Coins)	(服飾)紅色無邊軟帽（500 枚硬幣）
+menu	Old Parasol (1000 Coins)	老舊陽傘（1000 枚硬幣）
+menu	Hot Tea (7 Coins)	溫暖紅茶（7 枚硬幣）
+menu	Sweet Canape (5 Coins)	甜蜜餅乾（5 枚硬幣）
+menu	Holy Water (1 Coin)	聖水（1 枚硬幣）
+menu	Water Of Darkness (1 Coin)	黑暗之水（1 枚硬幣）
+say	[Billy The Golden Hands]\nKhaha, do you feel any scruples or something? Alright, then. Come again at anytime when you change your mind.	[黃金手比利]\n咯哈哈，良心不安了嗎？好吧，改變主意的話隨時再來。
+say	[Billy The Golden Hands]\nYou need ^0000ff{*}^000000 Bloody Coins to buy ^0000ff{*}^000000. Are you going to buy it?	[黃金手比利]\n需要^0000ff{*}^000000枚沾血硬幣才能買^0000ff{*}^000000。要買嗎？
+say	[Billy The Golden Hands]\nKhaha, what a fickle friend you are. If you really decide to buy it, come again.	[黃金手比利]\n咯哈哈，你這傢伙還真善變。真的決定要買的話再來吧。
+say	[Billy The Golden Hands]\nYou have paid for it. I look forward to seeing you again.!	[黃金手比利]\n已經付清了。期待再見到你！
+say	[Billy The Golden Hands]\nYou need ^0000ff{*}^000000 Bloody Coins to buy ^0000ff{*}^000000. You are short of them.	[黃金手比利]\n需要^0000ff{*}^000000枚沾血硬幣才能買^0000ff{*}^000000。你的硬幣不夠。
+say	[Vagrant Cain]\nOh, I'm sure that you came here because you don't like ordinaries. Just talk to me. I will make anything if you have prepared the reasonable charge and the proper materials.	[流浪兒 凱恩]\n喔，你會來這裡，一定是看不上普通貨吧。儘管說，只要備妥合理的費用和適當的材料，我什麼都做得出來。
+menu	Nothing that I want.	沒有我想要的。
+menu	I want Celine's Ribbon.	我想要席琳的蝴蝶結。
+menu	I'm seeking Noble Cross.	我在找榮耀十架。
+menu	I'd like to get Evilspirit Gloves.	我想要邪靈手套。
+say	[Vagrant Cain]\nYes, yes. Everyone says like you at first. See you later.	[流浪兒 凱恩]\n是啦是啦，大家一開始都這麼說。下次見。
+say	[Vagrant Cain]	[流浪兒 凱恩]
+menu	I don't have them now	我現在沒有
+menu	I will trade it right away	我馬上交換
+say	[Vagrant Cain]\nCome back when you are ready. Let me remind you of the materials.	[流浪兒 凱恩]\n準備好了再來吧。我再提醒你一次需要的材料。
+menu	I will try it next time	下次再試
+menu	Exchange them right away	馬上交換
+say	[Vagrant Cain]\nOkay, you are determined. Hope we can see each other next time, huhu.	[流浪兒 凱恩]\n好，你已經下定決心了。希望下次還能見面，呼呼。
+say	The hat you wear is not Lush Rose. Bring me the right material that I told you, kukuku.	你戴的帽子不是新鮮玫瑰。把我說的正確材料帶來，咕咕咕。
+say	The hat you wear is not refined to +9 or greater. You cannot trade with that.	你戴的帽子沒有精煉到 +9 以上，不能拿來交換。
+say	Well, you are short of Bloody Coins. You need to gather exactly 1000 of them. Less than that.. It can't be helped.	哎呀，你的沾血硬幣不夠。必須剛好收集 1000 枚才行，少於這個數字……就沒辦法了。
+say	The deal has completed. Take a look at it.	交易完成了，你看看吧。
+say	The thing on your right hand is not Grand Cross (slot). Bring me the right thing I told you, kuku.	你右手拿的不是聖錘 十字星（有洞）。把我說的正確東西帶來，咕咕。
+say	Well, you are short of Bloody Coins. You need to gather exactly 2000 of them. Less than that.. It can't be helped.	哎呀，你的沾血硬幣不夠。必須剛好收集 2000 枚才行，少於這個數字……就沒辦法了。
+say	You don't have enough materials.	你的材料不夠。
+say	[Vagrant Cain]\nYou should prepare ^0000ff1000 ^000000Bloody Coins, one ^0000ffHurt Mind, Kind Heart, and Red Lantern ^000000each for ^0000ffEvilspirit Gloves^000000.	[流浪兒 凱恩]\n要做^0000ff邪靈手套^000000，你得準備^0000ff1000 ^000000枚沾血硬幣，以及^0000ff受傷的心、宅心仁厚、紅色手提燈^000000各 1 個。
+say	[Black Beard Joe]\nHuhu, humanbeing's greed is naturally wantless. What do you want me to do?	[黑鬍鬚 喬]\n呼呼，人類的貪婪本來就永無止境。你要我做什麼？
+menu	What can you do for me?	你能幫我做什麼？
+menu	Enchant accessory of Toy Factory	附魔玩具工廠飾品
+menu	Enchant weapon of Toy Factory	附魔玩具工廠武器
+menu	Enchant headgear of Toy Factory	附魔玩具工廠頭飾
+menu	Enchant footwear of Toy Factory	附魔玩具工廠鞋子
+say	[Black Beard Joe]\nWhat do I do? That's really simple. You just bring me Bloody Coins and I will get them and enchant your accessory.	[黑鬍鬚 喬]\n我做什麼？很簡單。你只要帶沾血硬幣來，我收下之後就幫你的飾品附魔。
+say	[Black Beard Joe]\nI will take 15 Bloody Coins for each try. I will enchant one slot amount for every 15 Coins. Of course, 3 is the maximum.	[黑鬍鬚 喬]\n每次嘗試收 15 枚沾血硬幣。每 15 枚硬幣附魔一個欄位，當然最多 3 個。
+say	[Black Beard Joe]\nWell, it is so natural that the destruction rate will get higher as the upgrade level increases. I would recommend you to stop first or second try, tee-hee.	[黑鬍鬚 喬]\n嗯，強化等級越高，損毀機率當然也越高。我建議你在第一或第二次就停手，嘻嘻。
+say	[Black Beard Joe]\nOh, you are equipped with ^0000ffNoble Cross^000000! This thing need to find someone else to enchant it.	[黑鬍鬚 喬]\n喔，你裝備著^0000ff榮耀十架^000000！這個得找別人來附魔。
+say	[Black Beard Joe]\nI've tried several times, but have no luck.	[黑鬍鬚 喬]\n我試過好幾次，都沒成功。
+say	[Black Beard Joe]\nIf you want to enchant this weapon, find ^0000ffMayomayo^000000 in Malangdo island! He should be able to do it.	[黑鬍鬚 喬]\n想幫這把武器附魔的話，去綿綿島找^0000ff貓小友^000000吧！他應該做得到。
+say	[Black Beard Joe]\nYou can choose one of 2 types and the fee for each try is 15 Bloody Coins.. I will get them right before enchanting it.	[黑鬍鬚 喬]\n你可以從 2 種類型中選一種，每次嘗試的費用是 15 枚沾血硬幣……我會在附魔前收取。
+menu	A random stat one among STR/AGI/DEX	STR／AGI／DEX 中隨機一種能力
+menu	A random stat among INT/VIT/DEX	INT／VIT／DEX 中隨機一種能力
+say	[Black Beard Joe]	[黑鬍鬚 喬]
+say	Okay, come again when you are willing to, kuku.	好吧，想做的時候再來，咕咕。
+say	This equipment is not from Toy Factory. I can handle the items from Toy Factory only.	這件裝備不是玩具工廠出產的。我只處理玩具工廠的物品。
+say	Okay, let's try the first enchantment. Usually, they are not broken. About 95% success rate?	好，來試第一次附魔吧。通常不會壞，成功率大約 95%？
+say	Ho~ Second enchantment. Now it became dangerous. The success rate is about 70%. Do you want continue? The whole accessory will be blown if fail.	喔～第二次附魔。現在開始危險了，成功率大約 70%。要繼續嗎？失敗的話整個飾品都會毀掉。
+say	This is the last enchantment. Will you keep going? At this time, ^ff0000the success rate is below 50%^000000. Of course, it would be great if it is successfull... Hmm, I will follow your descision, but keep that in mind.	這是最後一次附魔了，還要繼續嗎？這次^ff0000成功率不到 50%^000000。當然，成功的話就太棒了……嗯，我會尊重你的決定，但你要記住這一點。
+say	Ho~ This has already reached the peak. It is impossible to higher enchant, so be content and use it well.	喔～這已經到頂了。不可能再附魔了，知足點好好用吧。
+say	I enchant weapons only once. There's no failure, so you can just think of it as the bonus effect, tee-hee.	武器我只附魔一次。不會失敗，你就當作是額外效果吧，嘻嘻。
+say	Good. Let's start the first enchantment. I will add one of the special battle effects. Of course, you don't have to be afraid because there's no failure, kuku.	很好，開始第一次附魔。我會加上一種特殊戰鬥效果。當然不會失敗，不用怕，咕咕。
+say	The second enchantment. I will buff one of the previous states. There also is no failure, so don't worry, kukuku	第二次附魔。我會強化之前的其中一種效果。這次也不會失敗，別擔心，咕咕咕
+say	[Black Beard Joe]\nI don't enchant this!	[黑鬍鬚 喬]\n這個我不附魔！
+menu	I will com back later	我等等再來
+menu	Please do it	請幫我附魔
+say	There is a problem, please come back again!	發生問題了，請再來一次！
+say	I don't know what this is, but I think this isn't thing I could handle.	我不知道這是什麼，但我想這不是我能處理的東西。
+say	Ouch! Poor you, the enchantment has failed and your gear is broken, Geez!	哎唷！真可憐，附魔失敗，你的裝備壞掉了，唉！
+say	Hmm.. It was successful. Take a look at it.	嗯……成功了，你看看吧。
+say	Hmm.. By the way, you need to fill up Bloody Coins. You cannot even pay for the fee.	嗯……對了，你得先補足沾血硬幣，你連手續費都付不起。
+say	[Emergency Food Merchant]\nI have a lot of stuff over here, of course, not for free.	[緊急糧食商人]\n我這裡東西很多，當然不是免費的。
+say	[Ruins Black Trader]\nHey, isn't it hard to walk in and out of here every time? For just ^0000ff20,000^000000 Zeny, you can have a scroll that will take you directly to the entrance of the ruins, what do you think?	[無限管理員]\n嘿，每次都要走進走出很辛苦吧？只要^0000ff20,000^000000 Zeny，就能買到直接傳送到遺跡入口的卷軸，怎麼樣？
+menu	Give me one	給我一張
+menu	I don't think so	不用了
+say	You can't proceed with the conversation because you have a large quantity of items.\nPlease organize your items and try again.	你身上的物品數量太多，無法繼續對話。\n請整理物品後再試一次。
+say	[Ruins Black Trader]\nYou don't seem to have any more money. A scroll costs 20,000 Zeny.	[無限管理員]\n你好像沒錢了。一張卷軸要 20,000 Zeny。
+say	[Ruins Black Trader]\nIt was a good deal. Need more?	[無限管理員]\n真是筆好交易。還需要嗎？
+say	[Ruins Black Trader]\nCome back anytime	[無限管理員]\n隨時歡迎再來
+say	[ Artifact Appraiser ]\nChoose the type of equipment that you want to purchase. You can purchase as many as you want, as long as you have {*}.	[文物鑑定師]\n請選擇想購買的裝備類型。只要你有{*}，想買多少都可以。
+menu	Armors	防具
+say	[ Artifact Appraiser ]\nPlease come back whenever you want~	[文物鑑定師]\n想買的時候隨時歡迎再來～
+say	[ Artifact Appraiser ]\nYou need ^0000FF{*}^000000 {*} to purchase the {*}~	[文物鑑定師]\n需要^0000FF{*}^000000個{*}才能購買{*}～
+say	[ Artifact Appraiser ]\nYou don't have enough {*} to purchase this item.	[文物鑑定師]\n你的{*}不夠，無法購買這個物品。
+say	[ Artifact Appraiser ]\nThank you for your trust. Please come back again next time.	[文物鑑定師]\n感謝你的信任，下次歡迎再來。
+say	[ Artifact Enhancer ]\nIf you're looking to strengthen the equipment that you've obtained in the Infinite Space, you have come to the right place.\nDo you have any {*}?	[文物強化師]\n想強化在無限空間取得的裝備，就來對地方了。\n你有{*}嗎？
+menu	How do I enchant my equipment?	要怎麼附魔裝備？
+menu	Enchant equipment.	附魔裝備。
+menu	Initialize equipment's enchant.	初始化裝備的附魔。
+say	[ Artifact Enhancer ]\nYou'll be able to obtain {*}, if you explore the space under the Paros Lighthouse.	[文物強化師]\n去探索發樂斯燈塔底下的空間，就能取得{*}。
+say	[ Artifact Enhancer ]\nFor that material, I can reinforce the equipment that you got from the Infinite Space.	[文物強化師]\n只要有那種材料，我就能強化你從無限空間取得的裝備。
+say	[ Artifact Enhancer ]\nI can only enchant the 3rd and the 4th slot.	[文物強化師]\n我只能附魔第 3 和第 4 個欄位。
+say	[ Artifact Enhancer ]\nThere is no chance of the equipment being destroyed during the enchanting process, but there's a high probability that it will be destroyed when initializing the enchants.	[文物強化師]\n附魔過程中裝備不會損毀，但初始化附魔時，裝備損毀的機率很高。
+say	[ Artifact Enhancer ]\nThen come visit me when you want to enchant the equipment.	[文物強化師]\n那麼，想附魔裝備的時候再來找我吧。
+say	[ Artifact Enhancer ]\nPlease select the equipment that you want to enchant.	[文物強化師]\n請選擇要附魔的裝備。
+say	[ Artifact Enhancer ]\nI can only enchant up to the third slot. Your equipment can't be further enchanted.	[文物強化師]\n我最多只能附魔到第三個欄位。你的裝備無法再附魔了。
+say	[ Artifact Enhancer ]\nYou can choose 3 types of enchant, and the enchant fee is {*} {*}.\nI'll make sure it gets enchanted without a problem.	[文物強化師]\n附魔有 3 種類型可選，附魔費用是 {*} 個{*}。\n我保證附魔順利完成。
+menu	Range	遠距離
+say	[ Artifact Enhancer ]	[文物強化師]
+say	Okay, let's begin the first enchantment.	好，開始第一次附魔吧。
+say	Okay, let's proceed with the second enchantment.	好，進行第二次附魔吧。
+menu	I'll return later.	我待會再來。
+menu	Please proceed.	請開始。
+say	[ Artifact Enhancer ]\nIf you change your mind, just return to me.	[文物強化師]\n改變主意的話再來找我吧。
+say	[ Artifact Enhancer ]\nHm. By the way, I don't think you were listening, you don't have enough {*}.	[文物強化師]\n嗯，對了，你好像沒在聽，你的{*}不夠。
+say	[ Artifact Enhancer ]\nHm. It was well done. Check your equipment at once.	[文物強化師]\n嗯，做得很好。馬上檢查一下你的裝備吧。
+say	[ Artifact Enhancer ]\nYour equipment doesn't have any enchant on it.	[文物強化師]\n你的裝備上沒有任何附魔。
+say	[ Artifact Enhancer ]\nThere is a chance that your infinite space equipment will be destroyed on the initializion process. Are you still willing to proceed?	[文物強化師]\n初始化過程中，你的無限空間裝備有可能損毀。還是要繼續嗎？
+say	[ Artifact Enhancer ]\nWell, I did warn you. You aren't lucky, eh?	[文物強化師]\n唉，我警告過你了。你運氣不太好呢？
+say	[ Artifact Enhancer ]\nDid you take off your equipment?	[文物強化師]\n你把裝備脫下來了嗎？
+say	[ Artifact Enhancer ]\nThis equipment is not suitable for enchanting. Don't forget that only the infinite equipment series can be enchanted.	[文物強化師]\n這件裝備不適合附魔。別忘了只有無限系列裝備才能附魔。
+say	Your bag is too heavy. Reduce some weight and come back.	你的背包太重了。請減輕負重後再來。
+say	[Hugin's Butler]\nBring Temporal Crystal items for various Temporal boots items. Pick something you want.	[福金的管家]\n帶時光結晶來，就能換各種時光戰靴。挑你想要的吧。
+menu	Buy Temporal Boots (Need 1 Temporal Crystal)	購買時光戰靴（需要 1 個時光結晶）
+menu	Upgrade Temporal Boots (Need 5 Temporal Crystals)	升級時光戰靴（需要 5 個時光結晶）
+menu	Upgrade Modified Boots (Need 5 Temporal Crystals)	升級改造戰靴（需要 5 個時光結晶）
+say	[Hugin's Butler]\nCome back whenever you want.	[福金的管家]\n隨時歡迎再來。
+say	[Hugin's Butler]\nTake these Temporal Boots. We can upgrade your Temporal Boots with 5 Temporal Crystals.	[福金的管家]\n這雙時光戰靴給你。用 5 個時光結晶就能升級你的時光戰靴。
+say	[Hugin's Butler]\nYou need more Temporal Crystals. Come back when you get some more Temporal Crystals during your travel through Old Glast Heim.	[福金的管家]\n你需要更多時光結晶。在過去的克雷斯特漢姆古城旅行時多收集一些再來吧。
+say	[Hugin's Butler]\nOnly the item you are wearing can be upgraded.\nWear the ^0000FFTemporal Boots^000000 you want to upgrade, and then talk to me once again.	[福金的管家]\n只有穿在身上的物品才能升級。\n請穿上想升級的^0000FF時光戰靴^000000，再來跟我說話。
+say	[Hugin's Butler]\nYou are not wearing the Temporal Boots. Talk to me once you're wearing them.	[福金的管家]\n你沒有穿著時光戰靴。穿上之後再來跟我說話。
+say	[Hugin's Butler]\nNot enough Temporal Crystals. You need 5 Temporal Crystals to upgrade your item.	[福金的管家]\n時光結晶不夠。升級需要 5 個時光結晶。
+say	[Hugin's Butler]\nYou can trade ^0000FF1 Temporal Boots and 5 Temporal Crystals^000000 for 1 of the following items. ^FF0000Previous refine rate will not be retained with these new ones^000000.	[福金的管家]\n你可以用^0000FF1 雙時光戰靴和 5 個時光結晶^000000交換以下任一物品。^FF0000新物品不會保留原本的精煉值^000000。
+menu	Str Boots	時光力量戰靴
+menu	Int Boots	時光智慧戰靴
+menu	Agi Boots	時光敏捷戰靴
+menu	Vit Boots	時光體力戰靴
+menu	Dex Boots	時光靈巧戰靴
+menu	Luk Boots	時光幸運戰靴
+say	[Hugin's Butler]\nCome back anytime you want.	[福金的管家]\n想來的時候隨時再來。
+menu	Intelligence	智力
+menu	Vitality	體力
+menu	Dexterity	靈巧
+menu	Lucky	幸運
+say	[Hugin's Butler]\nAre you sure about buying Temporal ^FF0000{*}^000000 Boots? There's no refunds.	[福金的管家]\n確定要購買時光^FF0000{*}^000000戰靴嗎？售出不退喔。
+menu	Think again	再想想
+say	[Hugin's Butler]\nOk, come back again when you are sure.	[福金的管家]\n好，確定了再來吧。
+say	[Hugin's Butler]\nThe boots have been upgraded as you want.	[福金的管家]\n戰靴已經照你的意思升級好了。
+say	[Hugin's Magician]\nSo you came to enchant the Temporal Boots. Be aware that Boots with sockets cannot be enchanted, and this upgrade is only possible for the boots you are wearing.	[福金的魔法匠人]\n你是來幫時光戰靴附魔的吧。要注意，有洞的戰靴無法附魔，而且只能升級穿在身上的戰靴。
+menu	How does the enchanting work?	附魔是怎麼運作的？
+menu	Give effect to my Temporal Boots	幫我的時光戰靴加上效果
+say	[Hugin's Magician]\nYou can keep obtain ^0000FFCoagulated Spell^000000 through your travel times.	[福金的魔法匠人]\n在穿越時光的旅途中，你可以持續取得^0000FF凝聚的魔力^000000。
+say	[Hugin's Magician]\nI can enchant your Temporal Boots items depands on the amount of that item. ^0000FFNot normal type boots^000000. Only possible for those 6 expanded version boots.	[福金的魔法匠人]\n我可以依照那個物品的數量，替你的時光戰靴附魔。^0000FF一般型戰靴不行^000000，只限那 6 種進階版戰靴。
+say	[Hugin's Magician]\nBut, once you put a socket into the item, you cannot enchant it. Make sure to remember that.	[福金的魔法匠人]\n不過，物品一旦打了洞，就不能再附魔了。請務必記住。
+say	[Hugin's Magician]\nI don't give out effect randomly. You can pick which effect you want for the item.	[福金的魔法匠人]\n我不會隨機給效果，你可以自己挑想要的效果。
+say	[Hugin's Magician]\nOf course it is for 4th slot only. You can have small effect at the start, and then the effect gets stronger.	[福金的魔法匠人]\n當然只限第 4 個欄位。一開始效果比較小，之後效果會越來越強。
+say	[Hugin's Magician]\nTo get to the final option upgrade, it will require way more Coagulated Spell items. Don't forget that.	[福金的魔法匠人]\n要升到最終階段的效果，需要多得多的凝聚的魔力。別忘了。
+say	[Hugin's Magician]\nOnce the 4th slot completes the best option, you get to have a random bonus effect to the 3rd slot. With.. certain payment~	[福金的魔法匠人]\n第 4 個欄位完成最佳效果之後，第 3 個欄位就能獲得隨機的額外效果。當然……要付點費用～
+say	[Hugin's Magician]\nAlso, you don't lose the item even if the enchant fails, we also guarantee keeping card and refine rate. But we can't initialize enchanting.	[福金的魔法匠人]\n另外，就算附魔失敗也不會失去物品，卡片和精煉值也保證保留。不過我們沒辦法初始化附魔。
+say	[Hugin's Magician]\nPhew...\nAnyways, that's all for basic enchant information. Now you should see for yourself.	[福金的魔法匠人]\n呼……\n總之，基本的附魔說明就到這裡。接下來你自己體驗看看吧。
+say	[Hugin's Magician]\nAre you wearing the item?	[福金的魔法匠人]\n你有穿著那件物品嗎？
+say	[Hugin's Magician]\nThese boots have already passed the enchanting limit. We can't enchant them any more.	[福金的魔法匠人]\n這雙戰靴已經超過附魔上限，無法再附魔了。
+say	[Hugin's Magician]\nWant to enchant ^0000FF{*}^000000?\nFor the 1st enchanting, you need ^0000FF{*}^000000 Coagulated Spell items.	[福金的魔法匠人]\n要替^0000FF{*}^000000附魔嗎？\n第 1 次附魔需要^0000FF{*}^000000個凝聚的魔力。
+menu	Fighting Spirit	鬥志
+menu	Archery	射術
+menu	Spell	咒術
+menu	Attack Speed	攻擊速度
+say	[Hugin's Magician]\nOk, come back when you are ready.	[福金的魔法匠人]\n好，準備好了再來吧。
+say	[Hugin's Magician]\nSomething wrong happened.	[福金的魔法匠人]\n出了點問題。
+say	[Hugin's Magician]	[福金的魔法匠人]
+say	4th slot is already upgraded to the final option. Would you like a random bonus effect for the 3rd slot? You need ^0000ff{*}^000000 Coagulated Spell items.	第 4 個欄位已經升到最終效果了。要替第 3 個欄位加上隨機額外效果嗎？需要^0000ff{*}^000000個凝聚的魔力。
+say	Enchanting ^0000FF{*}^000000's 4th slot as ^0000FF{*}^000000 level effect. Requires ^0000FF{*}^000000 Coagulated Spell items.	將^0000FF{*}^000000的第 4 個欄位附魔為^0000FF{*}^000000階段效果。需要^0000FF{*}^000000個凝聚的魔力。
+menu	Effect Upgrade!	效果升級！
+say	[Hugin's Magician]\nHmm, you are missing {*} Coagulated Spell items. Go get more, and then we can talk about more enchants.	[福金的魔法匠人]\n嗯，你還少{*}個凝聚的魔力。多收集一些，我們再來談附魔的事。
+say	[Hugin's Magician]\nTrying for {*}	[福金的魔法匠人]\n嘗試{*}
+say	[Hugin's Magician]\nThis is not the right item for this enchant.\nRemember, only those 6 types of Temporal Boots are available for enchanting.	[福金的魔法匠人]\n這不是可以附魔的物品。\n記住，只有那 6 種時光戰靴可以附魔。
+say	[Hugin's Craftsman]\nThat Magician always says that enchanting Temporal Boots is the best. But, I think quite different.	[福金的工藝匠人]\n那個魔法匠人老是說，時光戰靴附魔最好。不過我的想法很不一樣。
+say	[Hugin's Craftsman]\nI think putting a slot into the item would be the best. Even with some risk of failing.	[福金的工藝匠人]\n我認為替物品打洞才是最好的，就算有失敗的風險也一樣。
+say	[Hugin's Craftsman]\nBring me ^0000FF5 Temporal Crystals^000000, and I will try to put a slot into your advanced Temporal Boots. But, it's possible to ^FF0000fail and break the item^000000. Is that ok?	[福金的工藝匠人]\n帶^0000FF5 個時光結晶^000000來，我就試著替你的進階時光戰靴打洞。不過有可能^FF0000失敗，物品也會損毀^000000。這樣可以嗎？
+menu	Take the risk and try to add a slot	冒險試著打洞
+say	[Hugin's Craftsman]\nOk, come back anytime you want.	[福金的工藝匠人]\n好，隨時歡迎再來。
+say	[Hugin's Craftsman]\nAre you sure you are wearing the item?	[福金的工藝匠人]\n你確定有穿著那件物品嗎？
+say	[Hugin's Craftsman]\nThis is not it! We need ^0000FFAdvanced Temporal Boots^000000 items! The item ^0000FFwith a stat effect and without a slot^000000!	[福金的工藝匠人]\n不是這個！我需要的是^0000FF進階時光戰靴^000000！是^0000FF有能力值效果、沒有洞^000000的那種！
+say	[Hugin's Craftsman]\nAnd ^FF0000all enchant or refine rates will be lost if you fail this.^000000\nStill want to risk it?	[福金的工藝匠人]\n而且^FF0000失敗的話，所有附魔和精煉值都會消失。^000000\n還是要冒險嗎？
+menu	I am ok with it!	沒關係！
+say	[Hugin's Craftsman]\nOnce again, ^FF0000That Magician won't enchant any item with a slot.^000000\nStill want to proceed?	[福金的工藝匠人]\n再提醒一次，^FF0000那個魔法匠人不會替有洞的物品附魔。^000000\n還是要繼續嗎？
+menu	I understand. Try to slot it.	我了解，請幫我打洞。
+say	[Hugin's Craftsman]\nYou must bring ^0000FF5 Temporal Crystal items^000000. Nothing is free you know...	[福金的工藝匠人]\n你一定要帶^0000FF5 個時光結晶^000000來。天下沒有白吃的午餐……
+say	[Hugin's Craftsman]\nArrggg, we failed. Better luck next time.	[福金的工藝匠人]\n啊啊啊，失敗了。下次運氣會更好的。
+say	[Hugin's Craftsman]\nSuccessful! Here you go.	[福金的工藝匠人]\n成功了！拿去吧。
+say	You seem to be carrying too many items. Put some items in storage and come back again.	你身上的物品好像太多了。請把一些物品放進倉庫再來。
+say	[Dark magic master]\nI deal with the Temporal Boots with socket only.	[黑暗的魔法匠人]\n我只處理有洞的時光戰靴。
+say	[Dark magic master]\nYou should ask Hugin's magic master all the basic things. I want deeper conversation about enchating work.	[黑暗的魔法匠人]\n基本的事情請去問福金的魔法匠人。我想深入談談附魔的工作。
+say	[Dark magic master]\nI need 4 items. ^0000ff{*}, {*}, {*}, Temporal Boots(Socket) Series^000000. If you don't have any of these, I cannot help you.	[黑暗的魔法匠人]\n我需要 4 樣東西：^0000ff{*}、{*}、{*}、時光戰靴（有洞）系列^000000。少了任何一樣，我都幫不了你。
+say	[Dark magic master]\nIt's my small hobby.. To enchant Socketed Temporal Boots using polluted and coagulated spell.	[黑暗的魔法匠人]\n這是我的小嗜好……用被汙染的凝聚魔力替有洞的時光戰靴附魔。
+say	[Dark magic master]\nOf course, you must cope with bigger risk of destruction whenever you'd like to enchant again and again.	[黑暗的魔法匠人]\n當然，每次重複附魔，你都得承受更高的損毀風險。
+say	[Dark magic master]\nThe enchant order is same as Hugin's magic master's enchantment. Please refer to his explanation.	[黑暗的魔法匠人]\n附魔順序和福金的魔法匠人一樣，請參考他的說明。
+say	[Dark magic master]\nAre you wearing the item?	[黑暗的魔法匠人]\n你有穿著那件物品嗎？
+say	[Dark magic master]\nThis is not the right item for this enchant. Remember, only those 6 types of Temporal Boots with socket are available for hidden enchanting..	[黑暗的魔法匠人]\n這不是可以附魔的物品。記住，只有那 6 種有洞的時光戰靴可以進行隱藏附魔……
+say	[Dark magic master]\nThese boots have already passed the enchanting limit. We can't enchant them any more.	[黑暗的魔法匠人]\n這雙戰靴已經超過附魔上限，無法再附魔了。
+say	[Dark magic master]\nWant to enchant ^0000ff{*} (Socket)^000000? For the 1st enchanting, you need ^0000ff{*} {*}, {*} {*}, and {*} zeny^000000.\nIt has some risk of failing..	[黑暗的魔法匠人]\n要替^0000ff{*}（有洞）^000000附魔嗎？第 1 次附魔需要^0000ff{*}個{*}、{*}個{*}，以及 {*} Zeny^000000。\n有一定的失敗風險……
+say	[Dark magic master]\nOk, come back when you are ready.	[黑暗的魔法匠人]\n好，準備好了再來吧。
+say	[Dark magic master]\nSomething wrong happened.	[黑暗的魔法匠人]\n出了點問題。
+say	[Dark magic master]	[黑暗的魔法匠人]
+say	Would you like a random bonus effect for the 3rd slot? You need ^0000ff{*} {*}, {*} {*}, and {*} zeny^000000. But it has high risk of failing..	要替第 3 個欄位加上隨機額外效果嗎？需要^0000ff{*}個{*}、{*}個{*}，以及 {*} Zeny^000000。不過失敗風險很高……
+say	Enchanting ^0000ff{*} (Socket)^000000's 4th slot as ^0000ff{*}^000000 level effect. Requires ^0000ff{*} {*}, {*} {*}, and {*} z^000000. It has some risk of failing..	將^0000ff{*}（有洞）^000000的第 4 個欄位附魔為^0000ff{*}^000000階段效果。需要^0000ff{*}個{*}、{*}個{*}，以及 {*} z^000000。有一定的失敗風險……
+say	[Dark magic master]\nHmm, you are missing {*} {*} items. Go get more, and then we can talk about more enchants.	[黑暗的魔法匠人]\n嗯，你還少{*}個{*}。多收集一些，我們再來談附魔的事。
+say	[Dark magic master]\nYou must bring ^0000ff{*} zeny^000000. Nothing is free you know...	[黑暗的魔法匠人]\n你一定要帶^0000ff{*} Zeny^000000來。天下沒有白吃的午餐……
+say	[Dark magic master]\nArrggg, we failed. Better luck next time.	[黑暗的魔法匠人]\n啊啊啊，失敗了。下次運氣會更好的。
+say	[Portrait collector]\nI have been collecting portraits for an year already. Now it's time to show people my collection.	[肖像收藏家]\n我收集肖像已經一年了。現在是時候讓大家看看我的收藏了。
+say	[Portrait collector]\nHey, do you have a lot of {*} or {*}? If so, why don't you trade a nice portrait that I have?	[肖像收藏家]\n嘿，你有很多{*}或{*}嗎？有的話，要不要換一幅我收藏的好肖像？
+menu	Exchange for	交換
+say	[Portrait collector]\nWell, OK. Come back when you are ready.	[肖像收藏家]\n好吧，準備好了再來。
+say	[Portrait collector]\nWhat would you like in exchange for the {*}?	[肖像收藏家]\n你想用{*}換什麼呢？
+menu	%s%s %s^000000	%s%s %s^000000
+menu	F_InsertComma	{keep}
+say	[Portrait collector]\nHmm, you don't have enough Spell now. Go get more.	[肖像收藏家]\n嗯，你現在的魔力不夠，多收集一些再來吧。
+say	[Portrait collector]\nAre you sure that you won't regret it?	[肖像收藏家]\n你確定不會後悔嗎？
+say	[Portrait collector]\nCool, let's make a deal.	[肖像收藏家]\n太好了，成交。
+say	[Salesman]\nHowdy.\nI'm selling {*}.\nYou can ^4d4dffchange the slot position of a character using the card^000000.	[聖物銷售員]\n你好。\n我在賣{*}。\n用這張卡可以^4d4dff變更角色的欄位位置^000000。
+say	[Salesman]\nI sell it in a limited quantity every week, so if you don't see anything,\nit means all of the items are sold out, so please come back next time.	[聖物銷售員]\n每週限量販售，所以如果什麼都沒看到，\n就表示已經全部賣完了，請下次再來。
+say	[Holink]\nI am the meow~ Blacksmith Holink~\nMaster of refining, Holink~\nI am the special cat Holink who learned from Morocc~\nMy daughter is so proud of me, Holink~\nWhat should Holink~ refine today?	[霍林克]\n我是喵～鐵匠霍林克～\n精煉大師霍林克～\n我是在夢羅克學藝的特別貓咪霍林克～\n我女兒以我為榮，霍林克～\n今天要霍林克～精煉什麼呢？
+say	[Holink]	[霍林克]
+say	My teacher Aragam said meow~\nThere's no cure for stupidity...	我的師父阿拉剛說過喵～\n笨蛋是沒藥醫的……
+say	There's nothing to see here, meow!!	這裡沒什麼好看的，喵！！
+say	Meow? What do you want me to do with this left hand...?	喵？你要我拿這隻左手怎麼辦……？
+say	Meow? What do you want me to do with this right hand...?	喵？你要我拿這隻右手怎麼辦……？
+say	Meow? You don't have anything on.	喵？你什麼都沒穿。
+say	Kyang~! Do not mess with my sensitive olfactory, meow~.	嘎～！別來折磨我敏感的嗅覺，喵～。
+say	Meow? Where is the accessory?	喵？飾品在哪裡？
+say	Meow? You talking about the other head parts, meow?~	喵？你是說其他頭部的部位嗎，喵？～
+say	[Holink]\nEven Aragam can't refine such a thing, meow.	[霍林克]\n這種東西連阿拉剛都沒辦法精煉，喵。
+say	[Holink]\nMeow~ Perfect refining. Did Aragam do this, meow?~	[霍林克]\n喵～完美的精煉。是阿拉剛做的嗎，喵？～
+say	You have chosen an armor, meow~	你選了防具，喵～
+say	A level 1 weapon...?	1 級武器……？
+say	Meow, a level 2 weapon...?	喵，2 級武器……？
+say	Meow Meow~~ A level 3 weapon~~	喵喵～～3 級武器～～
+say	Me-Meow!... A level 4 weapon...!\nI've only seen it twice while\nlearning from Aragam... Me-Meow!!	喵、喵喵！……4 級武器……！\n我跟阿拉剛學藝的時候\n只看過兩次……喵、喵喵！！
+say	You need ^ff9999{*}^000000 and ^ff9999{*}^000000 Zeny for this refine, meow~\nWant to continue, meow?~	這次精煉需要^ff9999{*}^000000和^ff9999{*}^000000 Zeny，喵～\n要繼續嗎，喵？～
+menu	No!!	不要！！
+say	[Holink]\nKyack!!\nYou don't believe in refine master Holink, meow?~	[霍林克]\n嘎啊！！\n你不相信精煉大師霍林克嗎，喵？～
+say	[Holink]\nMeow!!	[霍林克]\n喵！！
+say	This armor was already refined so many times, meow.	這件防具已經精煉過很多次了，喵。
+say	Danger. Danger~\nThis weapon was refined a lot, meow~	危險，危險～\n這把武器已經精煉很多次了，喵～
+say	You might break it if you continue\nto try refining this item further, meow.	再繼續精煉這件物品的話，\n可能會弄壞它喔，喵。
+say	[Holink]\nOnce the {*} is broken, you can\nnever use it again, meow. Not to mention... all current\n^ff0000cards and enchantments will vanish for sure^000000.\nYou still want to try, meow~?	[霍林克]\n{*}一旦損毀，\n就再也不能用了，喵。更別說……目前所有的\n^ff0000卡片和附魔一定都會消失^000000。\n你還是要試嗎，喵～？
+menu	Yes, I do!!	對，我要試！！
+menu	Forget about it!!	算了吧！！
+say	[Holink]\nMeow! Wise choice, meow.\nBut!!\nI am not happy to see you doubting the refine master Holink, meow~	[霍林克]\n喵！明智的選擇，喵。\n不過！！\n看到你懷疑精煉大師霍林克，我可不高興，喵～
+say	[Holink]\nYou don't have the ingredients.\nYou need ^ff9999{*}^000000 and ^ff9999{*}^000000 Zeny, meow~\nGo get it, meow~	[霍林克]\n你沒有材料。\n需要^ff9999{*}^000000和^ff9999{*}^000000 Zeny，喵～\n去準備吧，喵～
+say	[Holink]\nMe~ Me~ Meow! Fun fun refining~	[霍林克]\n喵～喵～喵！開心開心精煉～
+say	[Holink]\nPerfect!! Perfect, meow!!\nI am the disciple of the refining wizard Aragam~\nHolink!!\nAnother day of successful refining, meow!!	[霍林克]\n完美！！完美，喵！！\n我是精煉巫師阿拉剛的徒弟～\n霍林克！！\n今天又精煉成功了，喵！！
+say	[Holink]\nMeo~ Meow~ Kyaaak!!	[霍林克]\n喵～喵～嘎啊啊！！
+say	[Holink]\nMeow!! Aaaaakk~~!!!!\nKyaaak!! I have failed, meow!!	[霍林克]\n喵！！啊啊啊啊～～！！！！\n嘎啊啊！！我失敗了，喵！！
+say	[Holink]\n......\n......\nAll~ Everything~ Broken, meow...	[霍林克]\n……\n……\n全～全部～都壞了，喵……
+say	[Holink]\nMeow.... Master Aragam once said,\nlearn from your failures...\nHuman, this one failure will be the beginning of your success in the future.	[霍林克]\n喵……阿拉剛師父說過，\n要從失敗中學習……\n人類啊，這一次的失敗會是你未來成功的開始。
+say	[Craft Book Merchant]\nWelcome.\nI'm here to sell\n^0000FFspecial craft books^000000 for Geneticists.	[製作書銷售員]\n歡迎光臨。\n我在這裡販售基因學者專用的\n^0000FF特殊製作書^000000。
+say	[Craft Book Merchant]\nGeneticists have some skills\nthat require craft books to activate.	[製作書銷售員]\n基因學者有些技能\n需要製作書才能使用。
+say	[Craft Book Merchant]\nThe more craft books you have,\nthe more skills you can use.	[製作書銷售員]\n擁有的製作書越多，\n能使用的技能就越多。
+say	[Craft Book Merchant]\nPlease understand that\nI specialize in the sale of these special books and\nI ^FF0000don't sell other items^000000.	[製作書銷售員]\n請見諒，\n我專門販售這些特殊書籍，\n^FF0000不賣其他物品^000000。
+say	[Craft Book Merchant]\nWould you like to take a look at my craft books?	[製作書銷售員]\n要看看我的製作書嗎？
+say	[Craft Book Merchant]\nThank you for visiting my shop.\nPlease be safe on your travels.	[製作書銷售員]\n感謝光臨本店。\n旅途中請多保重。
+say	[Craft Book Merchant]\nI'm sorry, but your inventory is almost full.\nPlease empty your inventory first.	[製作書銷售員]\n很抱歉，你的背包快滿了。\n請先清出背包空間。
+say	[Craft Book Merchant]\nPlease empty your inventory first.	[製作書銷售員]\n請先清出背包空間。
+say	[Craft Book Merchant]\nOkay then, here's the list of available craft books.	[製作書銷售員]\n好的，這是目前販售的製作書清單。
+menu	[Apple Bomb Craft Book] 100,000 zeny	[蘋果炸彈製作書] 100,000 Zeny
+menu	[Pineapple Bomb Craft Book] 100,000 zeny	[鳳梨炸彈製作書] 100,000 Zeny
+menu	[Coconut Bomb Craft Book] 100,000 zeny	[椰子炸彈製作書] 100,000 Zeny
+menu	[Melon Bomb Craft Book] 100,000 zeny	[哈密瓜炸彈製作書] 100,000 Zeny
+menu	[Banana Bomb Craft Book] 100,000 zeny	[香蕉炸彈製作書] 100,000 Zeny
+menu	[Plant Gene Cultivation Method] 100,000 zeny	[植物基因栽培法] 100,000 Zeny
+menu	[Superior Potion Craft Manual] 100,000 zeny	[高級藥水製作說明書] 100,000 Zeny
+menu	[Mix Cooking Book] 100,000 zeny	[混合料理書] 100,000 Zeny
+menu	[Health Improvement Research Book] 100,000 zeny	[健康增進研究書] 100,000 Zeny
+menu	[Vigor Drink Recipe] 100,000 zeny	[加油藥水製作書] 100,000 Zeny
+say	[Craft Book Merchant]\nThank you for your patronage.\nPlease come again.	[製作書銷售員]\n感謝惠顧。\n歡迎再來。
+say	[Craft Book Merchant]\n^0000FF[{*}] costs\n100,000 zeny.\nHow many would you like to purchase?	[製作書銷售員]\n^0000FF[{*}]的價格是\n100,000 Zeny。\n你要買幾本？
+say	[Craft Book Merchant]\nWould you like to see some different books?	[製作書銷售員]\n要看看其他的書嗎？
+say	[Craft Book Merchant]\nYou cannot purchase more than 100 at a time.	[製作書銷售員]\n一次不能購買超過 100 本。
+say	[Craft Book Merchant]\nYou've entered {*}x ^0000FF[{*}]^000000 to be purchased.\nWould you like to continue?	[製作書銷售員]\n你輸入要購買{*}本^0000FF[{*}]^000000。\n要繼續嗎？
+say	[Craft Book Merchant]\nI'm sorry, but you don't have enough money.	[製作書銷售員]\n很抱歉，你的錢不夠。
+say	[Craft Book Merchant]\nIt doesn't seem like you can carry everything.\nPlease check the space in your inventory.	[製作書銷售員]\n你好像拿不了這麼多東西。\n請確認一下背包空間。
+say	[Craft Book Merchant]\nThank you for your patronage.	[製作書銷售員]\n感謝惠顧。
+say	[Craft Book Merchant]\nPlease take your time\nbefore you make your decision.	[製作書銷售員]\n請慢慢考慮\n再做決定。
+say	[Kenny]\nBullet bags will help you carry bullets much more easily.\nCome take a look~	[阿鬼]\n有了彈藥桶，帶子彈就輕鬆多了。\n過來看看吧～
+menu	Various Bullet Cases	各種彈藥桶
+menu	Sphere Exchange	兌換子彈
+menu	Old Sphere Exchange	兌換舊子彈
+menu	Slug Exchange	兌換根源破壞彈
+menu	Bullet Case	彈藥桶
+menu	Bloody Bullet Case	紅色彈藥桶
+menu	Silver Bullet Case	銀色彈藥桶
+menu	Ammo AP Bullet Case	鐵甲彈彈藥桶
+menu	Ammo Blazing Bullet Case	烈火彈彈藥桶
+menu	Ammo Freezing Bullet Case	冰封彈彈藥桶
+menu	Ammo Lightning Bullet Case	電擊彈彈藥桶
+menu	Ammo Magic Stone Bullet Case	魔石彈彈藥桶
+menu	Ammo Purifying Bullet Case	淨化彈彈藥桶
+menu	Flare Bullet Case	火焰子彈盒
+menu	Lightning Bullet Case	雷擊子彈盒
+menu	Ice Bullet Case	冰凍子彈盒
+menu	Poison Bullet Case	毒物子彈盒
+menu	Blind Bullet Case	暗盲子彈盒
+menu	Fire Bullet	火焰子彈
+menu	Wind Bullet	雷擊子彈
+menu	Freezing Bullet	冰凍子彈
+menu	Poison Bullet	毒物子彈
+menu	Blind Bullet	暗盲子彈
+menu	Fire Sphere	火焰子彈（舊）
+menu	Wind Sphere	雷擊子彈（舊）
+menu	Freezing Sphere	冰凍子彈（舊）
+menu	Poison Sphere	毒物子彈（舊）
+menu	Blind Sphere	暗盲子彈（舊）
+menu	Slug Ammunition L	根源破壞彈L
+menu	Slug Ammunition M	根源破壞彈M
+menu	Slug Ammunition H	根源破壞彈H
+menu	Slug Ammunition SH	根源破壞彈SH
+menu	Slug Ammunition XH	根源破壞彈XH
+say	[Kenny]\nHey~ You need the exact amount of items to exchange. Go get some more.\nYou must have 500 or more of ^FF0000{*}^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.	[阿鬼]\n嘿～交換需要足夠的物品數量，再去多弄一些來吧。\n你必須有 500 個以上的^FF0000{*}^000000，知道嗎？還有，想交換的話可別^FF0000裝備^000000在身上喔。
+say	[Kenny]\nYou've chosen ^FF0000{*}^000000.\nYou need 500 ^3131FF{*}^000000 to make 1 ^3131FF{*}^000000 item, and it will cost ^3131FF500^000000 zeny.\nHow many do you want to exchange?	[阿鬼]\n你選了^FF0000{*}^000000。\n用 500 個^3131FF{*}^000000可以做成 1 個^3131FF{*}^000000，費用是^3131FF500^000000 Zeny。\n你要換幾個？
+menu	Exchange all	全部交換
+menu	Make only 1	只做 1 個
+say	[Kenny]\nBullet count: ^3131FF{*}\nCombination of bullet bags: ^3131FF{*}\nZeny required: ^3131FF{*}	[阿鬼]\n子彈數量：^3131FF{*}\n可製作的彈藥桶：^3131FF{*}\n需要的 Zeny：^3131FF{*}
+say	Do you want to exchange?	要交換嗎？
+say	[Kenny]\nHey~ You need the exact amount of Zeny to exchange. Go get some more.\nYou must have ^FF0000{*}^000000, ok?	[阿鬼]\n嘿～交換需要足夠的 Zeny，再去多弄一些來吧。\n你必須有^FF0000{*}^000000，知道嗎？
+say	[Kenny]\nAll done.\nThe bag is useless when the weight of inventory gets over 70%. Please be careful.	[阿鬼]\n完成了。\n背包負重超過 70% 時，袋子就派不上用場了，請小心。
+say	[Kenny]\nHey~ You need the exact amount of Zeny to exchange. Go get some more.\nYou must have ^FF0000500^000000, ok?	[阿鬼]\n嘿～交換需要足夠的 Zeny，再去多弄一些來吧。\n你必須有^FF0000500^000000，知道嗎？
+say	[Kenny]\nHey~ You need the exact amount of items to exchange. Go get some more.\nYou must have 10 or more of ^FF0000{*}^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.	[阿鬼]\n嘿～交換需要足夠的物品數量，再去多弄一些來吧。\n你必須有 10 個以上的^FF0000{*}^000000，知道嗎？還有，想交換的話可別^FF0000裝備^000000在身上喔。
+say	[Kenny]\nYou've chosen ^FF0000{*}^000000.\nYou need 10 ^3131FF{*}^000000 to make 1 ^3131FF{*}^000000 item.\nHow many do you want to exchange?	[阿鬼]\n你選了^FF0000{*}^000000。\n用 10 個^3131FF{*}^000000可以做成 1 個^3131FF{*}^000000。\n你要換幾個？
+say	[Kenny]\n{*} count: ^3131FF{*}\n{*} count: ^3131FF{*}	[阿鬼]\n{*}數量：^3131FF{*}\n{*}數量：^3131FF{*}
+say	[Kenny]\nAll done.	[阿鬼]\n完成了。
+say	[Kenny]\nHey~ You need the exact amount of items to exchange. Go get some more.\nYou must have 1 or more of ^FF0000{*}^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.	[阿鬼]\n嘿～交換需要足夠的物品數量，再去多弄一些來吧。\n你必須有 1 個以上的^FF0000{*}^000000，知道嗎？還有，想交換的話可別^FF0000裝備^000000在身上喔。
+say	[Kenny]\nYou've chosen ^FF0000{*}^000000.\nYou need 1 ^3131FF{*}^000000 to make 1 ^3131FF{*}^000000 item.\nHow many do you want to exchange?	[阿鬼]\n你選了^FF0000{*}^000000。\n用 1 個^3131FF{*}^000000可以做成 1 個^3131FF{*}^000000。\n你要換幾個？
+say	[Kenny]\nHey~ You need the exact amount of items to exchange. Go get some more.\nYou must have {*} or more of ^FF0000{*}^000000, ok? Also, make sure not to ^FF0000wear^000000 them if you want to exchange.	[阿鬼]\n嘿～交換需要足夠的物品數量，再去多弄一些來吧。\n你必須有 {*} 個以上的^FF0000{*}^000000，知道嗎？還有，想交換的話可別^FF0000裝備^000000在身上喔。
+say	[Kenny]\nYou've chosen ^FF0000{*}^000000.\nYou need {*} ^3131FF{*}^000000 to make 1 ^3131FF{*}^000000 item.\nHow many do you want to exchange?	[阿鬼]\n你選了^FF0000{*}^000000。\n用 {*} 個^3131FF{*}^000000可以做成 1 個^3131FF{*}^000000。\n你要換幾個？
+say	[Kenny]\nOkay.\nIf you need anything\nplease come back.	[阿鬼]\n好的。\n有任何需要\n請再來找我。
+say	[Weird old man]\nPhew, those young people nowadays, are so rude and have no manners.	[怪老人]\n唉，現在的年輕人啊，真是沒禮貌又不懂規矩。
+menu	Talk with him	跟他說話
+say	[Weird old man]\nYou, very bad young man!	[怪老人]\n你這個壞透了的年輕人！
+say	[{*}]\nSir, are you alright??	[{*}]\n老先生，您還好嗎？？
+say	[Weird old man]\n....?? You are not like other young people. You have good manners! You know what happened to me..?	[怪老人]\n……？？你跟其他年輕人不一樣，很有禮貌嘛！你知道我遇到了什麼事嗎……？
+say	[Weird old man]\nI was on the way to visit my son who lives in Rune-Midgarts. It's really far away, so I took the airplane, and..	[怪老人]\n我要去盧恩-米德加茲王國看我兒子。路途很遠，所以我搭了飛空艇，結果……
+say	[Weird old man]\nthose young people...so noisy.... I was standing but none of them offered me a seat..and they were just talking loudly which bothered everyone.	[怪老人]\n那些年輕人……吵死了……我站著，卻沒有一個人讓座給我……他們還大聲講話，吵得大家都不舒服。
+say	[Weird old man]\nI could lecture them if I were 10 years younger..	[怪老人]\n要是我再年輕個 10 歲，早就好好教訓他們了……
+say	[Weird old man]\nPffff.. Never liked the passing of time....	[怪老人]\n唉……我向來就討厭歲月流逝……
+say	[Weird old man]\nSo, you... what would you do??	[怪老人]\n那麼，你……你會怎麼做？？
+say	[Weird old man]\nIn an open, public place, you are supposed to stay quiet to the destination and offer your seat to the elderly and the infirm.	[怪老人]\n在開放的公共場所，到達目的地之前就該保持安靜，還要讓座給老弱傷病。
+say	[Weird old man]\nIn an open, public place, you are supposed to stay quiet to the destination and offer your seat to the elderly and the infirm. Right?	[怪老人]\n在開放的公共場所，到達目的地之前就該保持安靜，還要讓座給老弱傷病。對吧？
+say	[Weird old man]\nIsn't that right?!	[怪老人]\n難道不是嗎？！
+say	[Weird old man]\nOh, and then you know what...?	[怪老人]\n喔，還有啊，你知道嗎……？
+say	[Weird old man]\nOnce I was walking in the town and some boys were spitting on the street and were bothering girls who were passing by...tut tut!	[怪老人]\n有一次我在鎮上走著，看到幾個小伙子在路上吐口水，還騷擾路過的女孩子……嘖嘖！
+say	[Weird old man]\nThe world is going to the dogs.. How will it be?? It was even day time when they were doing it..tut tut.	[怪老人]\n這世道真是越來越糟了……以後會變成怎樣啊？？而且還是光天化日之下……嘖嘖。
+say	[Weird old man]\nLately young people are not so patient!!!!	[怪老人]\n最近的年輕人真沒耐性！！！！
+say	[Weird old man]\nSo often they say they will quit.. they say they can't do more. How will they live life with that kind of mentality..tut tut.	[怪老人]\n動不動就說要放棄……說自己做不下去了。抱著那種心態要怎麼過日子……嘖嘖。
+say	[Weird old man]\nIt's not easy to find a job. It is very difficult to be hired but then they even cannot stand a week there and leave the work place.	[怪老人]\n工作不好找，好不容易被錄取了，結果連一個禮拜都撐不下去就走人了。
+say	[Weird old man]\nHow impatient and irresponsible!!	[怪老人]\n真是沒耐性又不負責任！！
+say	^E7A43DThe old man talked over and over again.^000000	^E7A43D老人一直反覆說個不停。^000000
+say	[Weird old man]\nHm......You are not like common young people, you seem pretty patient too. I like that!!!	[怪老人]\n嗯……你跟一般年輕人不一樣，看起來還挺有耐性的。我喜歡！！！
+say	[Weird old man]\nNow I am just an weak old man but when I was young I was a famous merchant in the town.	[怪老人]\n我現在只是個虛弱的老頭子，但年輕時可是鎮上有名的商人。
+say	[Weird old man]\nIt's been a while since I stopped the business,\nbut a former client of mine contacted me and asked me	[怪老人]\n我收掉生意已經好一陣子了，\n不過以前的一位客人聯絡我，拜託我
+say	[Weird old man]\nIf I could get him some unknown objects named 'Will of Warrior', 'Thirst for Blood', and 'Chill of the Dead'.	[怪老人]\n幫他弄些叫做「勇士的意志」、「血的飢渴」和「亡者的寒氣」的不明物品。
+say	[Weird old man]\nI like your politeness which most young people don't have, so if you get me those, I will give you some stuff that I consider as my treasure.	[怪老人]\n我欣賞你有大多數年輕人沒有的禮貌，所以如果你幫我弄到那些東西，我就把我視為珍寶的東西給你。
+menu	When I gather them, I will come back	等我收集好了再回來
+menu	Show me the armors	讓我看看防具
+menu	Show me the weapons	讓我看看武器
+say	[Weird old man]\nOK, young man. See you later.	[怪老人]\n好，年輕人，回頭見。
+say	[Weird old man]\nSo, you are interested in armors.	[怪老人]\n原來你對防具有興趣啊。
+say	[Weird old man]\nThese are the armors I have.	[怪老人]\n這些是我手上的防具。
+menu	Show me other items.	讓我看看其他物品。
+menu	Giant Shield^000000	守護巨人鋼盾^000000
+menu	Ancient Book of Geffenia-Water^000000	葛帔尼亞的古書(水)^000000
+menu	Bible of Promise(2nd Vol.)^000000	誓言之書(貳)^000000
+menu	Salvage Cape^000000	救援斗篷^000000
+menu	Assassin's Handcuffs^000000	刺客的手銬^000000
+menu	Green Operating Gown^000000	綠色研究服^000000
+menu	Ancient Gold Decoration^000000	古代的金飾^000000
+say	[Weird old man]\nHave a look.	[怪老人]\n你看看吧。
+say	<<Giant Shield[1]>>\nDecrease 5% of Damage from Large Monsters, if Refine Lv is 9, decrease 5% more of the Damage.\nShield / Def 130 / Weight 280 / Required Lv 100 / Socket 1 / for 3rd Swordman Classes	<<守護巨人鋼盾[1]>>\n受到大型魔物的傷害減少 5%，精煉值達 9 時，傷害再減少 5%。\n盾牌／防禦 130／重量 280／要求等級 100／洞數 1／三轉劍士系職業
+say	<<Ancient Book of Geffenia-Water[1]>>\nINT + 1, MDEF + 2. If Original INT point is 120, MATK + 10, MHP + 800.\nWhen equipping with Lacryma Stick, the casting % from Storm Gust, Frost Misty and Jack frost will discount equivalent to 4 times Refine Lv.\nShield / Def 30 / Weight 100 / Required Lv 100 / Socket 1 / for Warlock	<<葛帔尼亞的古書(水)[1]>>\nINT + 1，MDEF + 2。原始 INT 達 120 時，MATK + 10，MHP + 800。\n與暴風雪法杖一起裝備時，暴風雪、寒冰濃霧、凍僵術的詠唱時間減少「精煉值 × 4」%。\n盾牌／防禦 30／重量 100／要求等級 100／洞數 1／咒術士
+say	<<Bible of Promise(2nd Vol.)[1]>>\nMDEF + 5, Allow to use 'Odin's Power'(Lv 2). Increase 5% more for Heal skill.\nShield / Def 20 / Weight 50 / Required Lv 140 / Socket 1 / for Archbishop	<<誓言之書(貳)[1]>>\nMDEF + 5，可使用「奧丁之神力」（Lv 2）。治癒術效果再增加 5%。\n盾牌／防禦 20／重量 50／要求等級 140／洞數 1／大主教
+say	<<Salvage Cape[0]>>\nAllow to use 'Cicada Skin Shed'(Lv 1). Cool down time for this skill will be 30 seconds. When equipping it, SP consumption for using any skill will be doubled, When taking it off, SP - 1200.\nGarment / Def 1 / Weight 40 / Required Lv 130 / Socket 0 / for Archbishop	<<救援斗篷[0]>>\n可使用「金蟬脫殼」（Lv 1），此技能冷卻時間為 30 秒。裝備時使用任何技能的 SP 消耗加倍，卸下時 SP - 1200。\n披肩／防禦 1／重量 40／要求等級 130／洞數 0／大主教
+say	<<Assassin's Handcuffs[1]>>\nMSP + 20, CRI + 3. When equipping with Krishna, ATK + 50, ATK power from 'Sonic Blow' 50% increased, FLEE - 30. When equipping with Cakram CRI + 4, Critical ATK power 40% increased, MHP - 10%.\nAccessory / Def 3 / Weight 40 / Required Lv 100 / Socket 1 / for Guillotine Cross	<<刺客的手銬[1]>>\nMSP + 20，CRI + 3。與克裡希納拳刃一起裝備時，ATK + 50，「音速投擲」攻擊力增加 50%，FLEE - 30。與恰克蘭拳刃一起裝備時，CRI + 4，暴擊攻擊力增加 40%，MHP - 10%。\n飾品／防禦 3／重量 40／要求等級 100／洞數 1／十字斬首者
+say	<<Green Operating Gown[1]>>\nDEX + 1, MSP + 30. Equipping with Scalpel will let to drop 'Immortal Heart', 'Alcohol' with a certain chance when hunting Human, Animal type monsters. Refine Lv affects the drop rate.\nArmor / Def 66 / Weight 66 / Required Lv 100 / Socket 1 / for Generic	<<綠色研究服[1]>>\nDEX + 1，MSP + 30。與解剖刀一起裝備時，獵殺人形、動物型魔物有一定機率掉落「不死心臟」、「酒精」。掉落率受精煉值影響。\n鎧甲／防禦 66／重量 66／要求等級 100／洞數 1／基因學者
+say	<<Ancient Gold Decoration[1]>>\nIf the base lv is 150, All State + 2. for Swordman, Merchant, Thief Classes ATK + 8%, for Magician, Acolyte classes MATK + 8%, Heal Power + 7%, for Archer classes DEX + 3, Long Distance ATK power + 10%.\nHelm / Def 7 / Location - Upper / Weight 40 / Required Lv 100 / Socket 1 / for 3rd Job Classes	<<古代的金飾[1]>>\n基本等級達 150 時，全能力值 + 2。劍士、商人、盜賊系職業 ATK + 8%；魔法師、服事系職業 MATK + 8%，治癒效果 + 7%；弓箭手系職業 DEX + 3，遠距離攻擊力 + 10%。\n頭盔／防禦 7／位置 - 上段／重量 40／要求等級 100／洞數 1／三轉職業
+say	[Weird old man]\nSo, you are interested in weapons.	[怪老人]\n原來你對武器有興趣啊。
+say	[Weird old man]\nThese are the weapons I've got.	[怪老人]\n這些是我手上的武器。
+menu	Agent Katar^000000	特務拳刃^000000
+menu	Guillotine Katar^000000	斬首拳刃^000000
+menu	Ygnus Stale^000000	火焰戰斧^000000
+menu	End Sektura^000000	急凍戰斧^000000
+menu	Cannon Spear^000000	鈣礦石長矛^000000
+menu	Giant Lance^000000	守護巨人長矛^000000
+menu	Chilly Spell Book^000000	寒氣篇魔法書^000000
+menu	Recovery Light^000000	元氣之光魔杖^000000
+menu	Aztoe Nail^000000	綠光魔短劍^000000
+menu	Scarletto Nail^000000	紅光魔短劍^000000
+menu	Bloody Cross^000000	嗜血十字錘^000000
+menu	Catapult^000000	元戎弩^000000
+menu	Big CrossBow^000000	超異能十字弓^000000
+menu	Creeper Bow^000000	束縛之弓^000000
+say	<<Agent Katar[1]>>\nEvery 2 Original LUK points gets additional 1 HIT point\nKatar / ATK 170 / Weight 120 / Weapon Lv 3 / Required Lv 100 / Socket 1 / for Guillotine Cross	<<特務拳刃[1]>>\n原始 LUK 每 2 點，HIT 額外 + 1。\n拳刃／ATK 170／重量 120／武器等級 3／要求等級 100／洞數 1／十字斬首者
+say	<<Guillotine Katar[1]>>\nDEX + 2. FLEE - 30. 50% more damage to Human monsters. Add 30% more damage for Cross Impact skill.\nKatar / ATK 200 / Weight 150 / Weapon Lv 4 / Required Lv 140 / Socket 1 / for Guillotine Cross	<<斬首拳刃[1]>>\nDEX + 2，FLEE - 30。對人形魔物的傷害增加 50%。十字斬傷害增加 30%。\n拳刃／ATK 200／重量 150／武器等級 4／要求等級 140／洞數 1／十字斬首者
+say	<<Ygnus Stale[1]>>\nWhen doing short distance attack, cast Burn status to the player and to the enemy with a certain chance.\nTwo-Handed Axe / ATK 250 / Weight 190 / Fire Property / Weapon Lv 4 / Required Lv 95 / Socket 1 / for High Swordman/Merchant Classes	<<火焰戰斧[1]>>\n近距離攻擊時，有一定機率使自己與敵人陷入燃燒狀態。\n雙手斧／ATK 250／重量 190／火屬性／武器等級 4／要求等級 95／洞數 1／進階劍士、商人系職業
+say	<<End Sektura[1]>>\nWhen doing short distance attack, cast Freezing to the player and to the enemy with a certain chance.\nTwo-Handed Axe / ATK 250 / Weight 190 / Water Property / Weapon Lv 4 / Required Lv 95 / Socket 1 / for High Swordman/Merchant Classes	<<急凍戰斧[1]>>\n近距離攻擊時，有一定機率使自己與敵人陷入冰凍狀態。\n雙手斧／ATK 250／重量 190／水屬性／武器等級 4／要求等級 95／洞數 1／進階劍士、商人系職業
+say	<<Cannon Spear[1]>>\nMSP - 100, Increases 10% of Damage impacted with Cannon Spear, Additional ATK power of Cannon Spear equivalent to 3 times Refine Lv.\nOne-Handed Spear / ATK 180 / Weight 160 / Weapon Lv 4 / Required Lv 100 / Socket 1 / for Royal Guard	<<鈣礦石長矛[1]>>\nMSP - 100，加農砲攻擊傷害增加 10%，加農砲攻擊的攻擊力額外增加「精煉值 × 3」。\n單手矛／ATK 180／重量 160／武器等級 4／要求等級 100／洞數 1／皇家禁衛隊
+say	<<Giant Lance[0]>>\nASPD - 10, When it's taken off, the character gets SP - 600. 20 more seconds of Delay time exists before using back the Clashing Spiral. If the original STR points are 120, + ATK 300.\nTwo-Handed Lance / ATK 20 / Weight 2000 / Weapon Lv 4 / Required Lv 140 / Socket 0 / for Rune Knight	<<守護巨人長矛[0]>>\nASPD - 10，卸下時 SP - 600。使用螺旋擊刺後需再等 20 秒的延遲時間。原始 STR 達 120 時，ATK + 300。\n雙手長矛／ATK 20／重量 2000／武器等級 4／要求等級 140／洞數 0／盧恩騎士
+say	<<Chilly Spell Book[2]>>\nMATK + 160, DEX + 1. Increases ATK % of Cold Bolt, Diamond Dust equivalent to 3 times Refine Lv, also SP consumption from those skills increased equivalent to 5 times Refine Lv. Undestroyable.\nBook / ATK 100 / Weight 100 / Water Property / Weapon Lv 4 / Required Lv 100 / Socket 2 / for Sorcerer	<<寒氣篇魔法書[2]>>\nMATK + 160，DEX + 1。冰箭術、鑽石星塵攻擊力增加「精煉值 × 3」%，這些技能的 SP 消耗也增加「精煉值 × 5」。不會損毀。\n書／ATK 100／重量 100／水屬性／武器等級 4／要求等級 100／洞數 2／妖術師
+say	<<Recovery Light[1]>>\nMATK + 160. Depending on its Refine Lv, Heal Ability and SP consumption for the skill increased. Indestructible.\nOne-Handed Staff / ATK 30 / Weight 40 / Saint Property / Weapon Lv 4 / Required Lv 110 / Socket 1 / for Archbishop.	<<元氣之光魔杖[1]>>\nMATK + 160。依精煉值提升治癒效果與該技能的 SP 消耗。不會損毀。\n單手杖／ATK 30／重量 40／聖屬性／武器等級 4／要求等級 110／洞數 1／大主教。
+say	<<Aztoe Nail[0]>>\nMATK + 80. For Physical Melee Attack, cast Freezing to the target with a certain chance. The chance is affected by Refine Lv.\nDagger / ATK 160 / Weight 50 / Wind Property / Weapon Lv 4 / Required Lv 110 / Socket 0 / for High Swordman/Merchant/Thief Classes	<<綠光魔短劍[0]>>\nMATK + 80。物理近距離攻擊時，有一定機率使目標冰凍，機率受精煉值影響。\n短劍／ATK 160／重量 50／風屬性／武器等級 4／要求等級 110／洞數 0／進階劍士、商人、盜賊系職業
+say	<<Scarletto Nail[0]>>\nMATK + 80. For Physical Melee Attack, cast Stone curse to the target with a certain chance. The chance is affected by Refine Lv.\nDagger / ATK 160 / Weight 50 / Fire Property / Weapon Lv 4 / Required Lv 110 / Socket 0 / for High Swordman/Merchant/Thief Classes	<<紅光魔短劍[0]>>\nMATK + 80。物理近距離攻擊時，有一定機率使目標石化，機率受精煉值影響。\n短劍／ATK 160／重量 50／火屬性／武器等級 4／要求等級 110／洞數 0／進階劍士、商人、盜賊系職業
+say	<<Bloody Cross[0]>>\nFor Physical Melee Attack, autocast 'Hell Inferno'(Lv 1) with a certain chance. The chance is affected by Refine Lv.\nMace / ATK 170 / Weight 150 / Darkness Property / Weapon Lv 4 / Required Lv 100 / Socket 0 / for High Acolyte Classes	<<嗜血十字錘[0]>>\n物理近距離攻擊時，有一定機率自動施放「地獄火焰」（Lv 1），機率受精煉值影響。\n鈍器／ATK 170／重量 150／暗屬性／武器等級 4／要求等級 100／洞數 0／進階服事系職業
+say	<<Catapult[2]>>\nIncreases ATK % of 'Triangle Shot' equivalent to 2 times Refine Lv, Also SP consumption from the skill increased.\nBow / ATK 150 / Weight 110 / Weapon Lv 4 / Required Lv 100 / Socket 2 / for Shadow Chaser	<<元戎弩[2]>>\n「三角射擊」攻擊力增加「精煉值 × 2」%，該技能的 SP 消耗也會增加。\n弓／ATK 150／重量 110／武器等級 4／要求等級 100／洞數 2／魅影追蹤者
+say	<<Big CrossBow[2]>>\nIncreases ATK % of 'Arrow Storm' equivalent to 5 times Refine Lv. Also SP consumption from the skill increased, If the Original AGI points are 120, ASPD + 1.\nBow / ATK 160 / Weight 90 / Weapon Lv 4 / Required Lv 110 / Socket 2 / for Ranger	<<超異能十字弓[2]>>\n「箭雨風暴」攻擊力增加「精煉值 × 5」%，該技能的 SP 消耗也會增加。原始 AGI 達 120 時，ASPD + 1。\n弓／ATK 160／重量 90／武器等級 4／要求等級 110／洞數 2／遊俠
+say	<<Creeper Bow[2]>>\nDEX + 1, For Physical Attack, auto-cast 'Fiber Lock'(Lv 1) with a certain chance.\nBow / ATK 150 / Weight 150 / Weapon Lv 3 / Required Lv 120 / Socket 2 / for 3rd Archer Classes	<<束縛之弓[2]>>\nDEX + 1，物理攻擊時有一定機率自動施放「易燃之網」（Lv 1）。\n弓／ATK 150／重量 150／武器等級 3／要求等級 120／洞數 2／三轉弓箭手系職業
+say	{*} Will of Warrior, {*} Thirst for Blood, {*} Chill of the Dead are needed for the exchange.	交換需要 {*} 個勇士的意志、{*} 個血的飢渴、{*} 個亡者的寒氣。
+menu	Don't exchange	不交換
+say	[Weird old man]\nOkay..	[怪老人]\n好吧……
+say	[Weird old man]\nThere you go. Visit me sometimes and we could talk.	[怪老人]\n拿去吧。有空常來找我聊聊。
+say	[Pudding]\n... .... ...	[布丁]\n…… …… ……
+menu	Umba umba humbaa	{keep}
+menu	Which are the equipments found so far?	目前發現了哪些裝備？
+menu	Here you are, sir.	請收下，先生。
+say	[Pudding]\nHey, excuse me, but I'm not from Umbala! You are so rude.	[布丁]\n喂，不好意思，我又不是汶巴拉人！真沒禮貌。
+say	[Pudding]\nAs you can see I'm a training Sorcerer, and my name is Pudding.	[布丁]\n你也看到了，我是見習妖術師，名字叫布丁。
+say	[Pudding]\n... What's that face? I'm starting to feel unpleasant..	[布丁]\n……那是什麼表情？我開始不太高興了……
+say	[Pudding]\nA couple of days ago while I was undergoing discipline, I felt a strange, bizarre tinge. So I followed that and it brought me here.	[布丁]\n幾天前我在修行的時候，感覺到一股奇怪又詭異的氣息。我循著它走，結果就來到了這裡。
+say	[Pudding]\nOK, let me continue. I become bothered if you disturb me while I'm talking.	[布丁]\n好，讓我繼續說。我說話的時候被打斷會很煩。
+say	[Pudding]\nAnd I entered to the laboratory here in order to investigate and oh gosh! I found those monsters which were like doppelgangers from 'Geffen Dungeon'. It was full of them.	[布丁]\n我為了調查而進入這裡的研究所，結果天啊！我發現了一堆像是「吉芬地下密穴」那些分身的魔物，到處都是。
+say	[Pudding]\nFrom those monsters, I could find rare items like '^F2766EWill of Warrior^000000', '^952420Thirst for Blood^000000', and '^88C6F7Chill of the Dead^000000' which you cannot find in any other place.	[布丁]\n從那些魔物身上，我找到了「^F2766E勇士的意志^000000」、「^952420血的飢渴^000000」和「^88C6F7亡者的寒氣^000000」這些在其他地方都找不到的稀有物品。
+say	[Pudding]\nAnd after many hours of research on my own, I finally figured out a way to use those items. Do you wanna know?	[布丁]\n然後我自己研究了好幾個小時，終於找出使用那些物品的方法。你想知道嗎？
+menu	Oh....pardon?!	喔……什麼？！
+menu	Of course, I really wanna know.	當然，我非常想知道。
+say	[Pudding]\nOh my! You fell asleep after you asked me something? Well, anyway I feel lazy to explain again so I will just continue.	[布丁]\n天啊！你問完問題就睡著了？算了，我懶得再解釋一次，就直接繼續說吧。
+say	[Pudding]\nGood, I am content that you are listening to my story carefully. Then I will keep explaining.	[布丁]\n很好，你這麼專心聽我說，我很滿意。那我就繼續說明囉。
+say	[Pudding]\nThose '^F2766EWill of Warrior^000000' and '^952420Thirst for Blood^000000'..... are aggressive but warm materials.	[布丁]\n那些「^F2766E勇士的意志^000000」和「^952420血的飢渴^000000」……是具有攻擊性但溫暖的材料。
+say	[Pudding]\nSo '^F2766EWill of Warrior^000000' can dwell a special power to the 4th slot of an equipment,	[布丁]\n所以「^F2766E勇士的意志^000000」能把特殊力量寄宿在裝備的第 4 個欄位，
+say	[Pudding]\nand '^952420Thirst for Blood^000000' can dwell a special power to the 3rd slot.	[布丁]\n而「^952420血的飢渴^000000」能把特殊力量寄宿在第 3 個欄位。
+say	[Pudding]\nWhereas!!!\n'^88C6F7Chill of the Dead^000000' is a cold type material\nwhich allows the return of power from '^F2766EWill of Warrior^000000' or '^952420Thirst for Blood^000000' so makes the equipment no longer enchanted.	[布丁]\n相反地！！！\n「^88C6F7亡者的寒氣^000000」是寒冷系的材料，\n能讓「^F2766E勇士的意志^000000」或「^952420血的飢渴^000000」的力量回歸，使裝備不再有附魔。
+say	[Pudding]\nWhat do you say? Doesn't it sound interesting? But, there's a problem...	[布丁]\n你覺得怎麼樣？聽起來很有趣吧？不過，有個問題……
+say	[Pudding]\nSince those materials can only be found from the monsters in the Lab., the special power also can be dwelt into certain equipments which can be obtained from the Lab.	[布丁]\n因為這些材料只能從研究所的魔物身上找到，特殊力量也只能寄宿在研究所取得的特定裝備上。
+menu	So what's the conclusion?	所以結論是什麼？
+say	[Pudding]\nGee.. I told you not to cut while I talk, didn't I? Well, I will answer that because that's important.	[布丁]\n唉……我不是跟你說過我說話的時候不要插嘴嗎？算了，這很重要，我就回答你吧。
+say	[Pudding]\nIf you bring me 10 '^F2766EWill of Warrior^000000' or 10 '^952420Thirst for Blood^000000', I will dwell some power to certain equipments that you can find in the Lab..	[布丁]\n只要你帶 10 個「^F2766E勇士的意志^000000」或 10 個「^952420血的飢渴^000000」來，我就把力量寄宿在你從研究所找到的特定裝備上。
+say	[Pudding]\nAnd if you are not satisfied with the power you got, bring me 10 '^88C6F7Chill of the Dead^000000', and I will take off that power.	[布丁]\n如果你對得到的力量不滿意，就帶 10 個「^88C6F7亡者的寒氣^000000」來，我會把那股力量移除。
+say	[Pudding]\nWhat do you say? Having both options.....quite nice, huh?	[布丁]\n你覺得呢？兩種選擇都有……很不錯吧？
+say	[Pudding]\nIf you obtain '^F2766EWill of Warrior^000000' or '^952420Thirst for Blood^000000', and obtain also equipment which is capable to accept their power, bring them to me. I will be waiting.	[布丁]\n如果你取得了「^F2766E勇士的意志^000000」或「^952420血的飢渴^000000」，又有能承受那股力量的裝備，就一起帶來給我吧。我會等你。
+say	[Pudding]\nHm.... Equipment which are discovered so far are....	[布丁]\n嗯……目前發現的裝備有……
+say	- checking -\nPudding takes some paper out from a pocket.	- 確認中 -\n布丁從口袋裡拿出一張紙。
+say	[Pudding]\nLet me see.. the equipments discovered until now are....\n7 Armors, 14 Weapons.	[布丁]\n我看看……目前發現的裝備有……\n防具 7 件、武器 14 件。
+menu	Ok, I don't have to know more.	好，我不用知道更多了。
+menu	7 Armors	防具 7 件
+menu	14 Weapons	武器 14 件
+say	< Armor List >\nGiant Shield[1]\nAncient Book of Geffenia-Water[1]\nBible of Promise(2nd Vol.)[1]\nSalvage Cape[0]\nAssassin's Handcuffs[1]\nGreen Operating Gown[1]\nAncient Gold Decoration[1]	< 防具清單 >\n守護巨人鋼盾[1]\n葛帔尼亞的古書(水)[1]\n誓言之書(貳)[1]\n救援斗篷[0]\n刺客的手銬[1]\n綠色研究服[1]\n古代的金飾[1]
+say	[Pudding]\nSo far these are the Armors discovered. Do you wanna see other things?	[布丁]\n目前發現的防具就是這些。要看看其他的嗎？
+say	< Weapon List >\nAgent Katar[1]\nGuillotine Katar[1]\nYgnus Stale[1]\nEnd Sektura[1]\nCannon Spear[1]\nGiant Lance[0]\nChilly Spell Book[2]\nRecovery Light[1]\nAztoe Nail[0]\nScarletto Nail[0]\nBloody Cross[0]\nCatapult[2]\nBig CrossBow[2]\nCreeper Bow[2]	< 武器清單 >\n特務拳刃[1]\n斬首拳刃[1]\n火焰戰斧[1]\n急凍戰斧[1]\n鈣礦石長矛[1]\n守護巨人長矛[0]\n寒氣篇魔法書[2]\n元氣之光魔杖[1]\n綠光魔短劍[0]\n紅光魔短劍[0]\n嗜血十字錘[0]\n元戎弩[2]\n超異能十字弓[2]\n束縛之弓[2]
+say	[Pudding]\nSo far these are the Weapons discovered. Do you wanna see other things?	[布丁]\n目前發現的武器就是這些。要看看其他的嗎？
+say	[Pudding]\nOhhhhh Have you brought them?	[布丁]\n喔喔喔喔，你帶來了嗎？
+say	[Pudding]\nOKAY! In which equipment you want to dwell the power?	[布丁]\n好！你想把力量寄宿在哪件裝備上？
+say	[Pudding]\nWell, I was looking forward to doing it, but I cannot help then.	[布丁]\n唉，我本來很期待的，不過那就沒辦法了。
+say	[Pudding]\nHey..Where is the armor?	[布丁]\n喂……防具在哪裡？
+say	[Pudding]\nWell.. You have nothing equipped on the left hand.	[布丁]\n嗯……你左手什麼都沒裝備。
+say	[Pudding]\nWell.. You have nothing equipped on the right hand.	[布丁]\n嗯……你右手什麼都沒裝備。
+say	[Pudding]\nUm.... Where's your robe?	[布丁]\n呃……你的披肩呢？
+say	[Pudding]\n.....Where's the accessory?	[布丁]\n……飾品在哪裡？
+say	[Pudding]\nHey.. Are you not wearing any helm?	[布丁]\n喂……你沒戴頭盔嗎？
+say	[Pudding]\nFirst! I need to check if this equipment can accept the power.	[布丁]\n首先！我得確認這件裝備能不能承受那股力量。
+say	[Pudding]\nHm.... This equipment cannot accept the power of '^F2766EWill of Warrior^000000' or '^952420Thirst for Blood^000000'.	[布丁]\n嗯……這件裝備無法承受「^F2766E勇士的意志^000000」或「^952420血的飢渴^000000」的力量。
+say	[Pudding]\nOHHH.. This equipment could accept the power of '^F2766EWill of Warrior^000000' or '^952420Thirst for Blood^000000'.	[布丁]\n喔喔喔……這件裝備可以承受「^F2766E勇士的意志^000000」或「^952420血的飢渴^000000」的力量。
+say	[Pudding]\nOK! Which power do you want to dwell into your equipment?	[布丁]\n好！你想把哪種力量寄宿在裝備上？
+menu	I say no! I don't need that!!	不要！我不需要！！
+say	[Pudding]\nOhhh.. I was looking forward to doing it, but it's all up to you......	[布丁]\n喔……我本來很期待的，不過一切都看你……
+say	[Pudding]\nNot enough '^F2766EWill of Warrior^000000'. You need to bring 10 '^F2766EWill of Warrior^000000'	[布丁]\n「^F2766E勇士的意志^000000」不夠。你需要帶 10 個「^F2766E勇士的意志^000000」來。
+say	[Pudding]\nThis equipment already has the power of '^F2766EWill of Warrior^000000'.	[布丁]\n這件裝備已經有「^F2766E勇士的意志^000000」的力量了。
+say	[Pudding]\nNot enough '^952420Thirst for Blood^000000'. You need to bring 10 '^952420Thirst for Blood^000000'	[布丁]\n「^952420血的飢渴^000000」不夠。你需要帶 10 個「^952420血的飢渴^000000」來。
+say	[Pudding]\nThis equipment already has the power of '^952420Thirst for Blood^000000'.	[布丁]\n這件裝備已經有「^952420血的飢渴^000000」的力量了。
+say	[Pudding]\nAlright, which power do you want to remove?	[布丁]\n好，你想移除哪種力量？
+menu	No, I don't wanna remove any.	不，我不想移除任何力量。
+say	[Pudding]\nReally? Ok. I got it..	[布丁]\n真的嗎？好，我知道了……
+say	[Pudding]\nNot enough '^88C6F7Chill of the Dead^000000'. You need to bring 10 '^88C6F7Chill of the Dead^000000'	[布丁]\n「^88C6F7亡者的寒氣^000000」不夠。你需要帶 10 個「^88C6F7亡者的寒氣^000000」來。
+say	[Pudding]\nThis equipment didn't get any special power.	[布丁]\n這件裝備沒有任何特殊力量。
+say	[Pudding]	[布丁]
+say	The power of '^952420Thirst for Blood^000000' has been perfectly removed.	「^952420血的飢渴^000000」的力量已經完全移除了。
+say	The power of '^F2766EWill of Warrior^000000' has been perfectly removed.	「^F2766E勇士的意志^000000」的力量已經完全移除了。
+say	[Pudding]\nBefore I dwell the power, let me caution you.	[布丁]\n寄宿力量之前，我先提醒你。
+say	[Pudding]\nWhile I dwell the power of '^F2766EWill of Warrior^000000' or '^952420Thirst for Blood^000000', the equipment could be not capable of accepting it and will be destroyed as a result..	[布丁]\n在寄宿「^F2766E勇士的意志^000000」或「^952420血的飢渴^000000」的力量時，裝備有可能承受不住而損毀……
+say	[Pudding]\n^9D2628If the equipment is destroyed, you will also lose the cards you inserted in it, and the refine Lv will be removed too.^000000	[布丁]\n^9D2628裝備損毀的話，鑲在上面的卡片也會一起失去，精煉值也會消失。^000000
+say	[Pudding]\nAlright. Do you really wish to dwell the power into the equipment?	[布丁]\n好。你真的要把力量寄宿到裝備上嗎？
+menu	Wait, I will think again.	等等，我再想想。
+menu	Sure, carry on.	好，請繼續。
+say	[Pudding]\nOK. I hope to see you again.	[布丁]\n好的，希望還能再見到你。
+say	[Pudding]\nI hope you made the correct decision...	[布丁]\n希望你做了正確的決定……
+say	[Pudding]\n...Well....the equipment could not accept the power of {*} and it got destroyed.	[布丁]\n……唉……裝備承受不住{*}的力量，損毀了。
+say	[Pudding]\nFortunately, the power of {*} has been dwelt well into your equipment...	[布丁]\n幸好，{*}的力量順利寄宿到你的裝備上了……
+say	You have too many kinds of objects. Let's try to continue after reducing those objects.	你持有的物品種類太多了。請減少物品種類後再繼續。
+say	Can't continue because you have too many heavy objects. Let's try to continue after reducing the weight.	你身上的重物太多，無法繼續。請減輕負重後再繼續。
+menu	Upper Hat	上段頭飾
+say	Long time no see~\nI have learned a new skill that separates cards from Armor, Shoes, Garment and Headgear. Do you want to try it?	好久不見～\n我學會了一種新技術，可以把卡片從鎧甲、鞋子、披肩和頭飾上分離出來。要試試看嗎？
+menu	Left hand	左手
+menu	Right hand	右手
+say	Silly Jeremy does not want to touch weapons and shields because of picking several cards that might be damaged. That is why I prepared a card separaion skill for weapons and shields...	傻瓜傑瑞米怕卡片可能會受損，不想碰武器和盾牌。所以我才準備了武器和盾牌用的卡片分離技術……
+say	Generally the fee is 1,000,000 Zeny. During the card separation, you can use ^990000special items that reduce the rate of destroying equipment or cards^000000. We don't charge additional zeny for this.	一般費用是 1,000,000 Zeny。分離卡片時，可以使用^990000降低裝備或卡片損毀機率的特殊物品^000000，這部分不另外收 Zeny。
+say	There is a possibility of destroying them even using a special item. Also, ^ff0000the refine level might be lost^000000. Do you have any equipment to separate?	就算使用特殊物品，還是有可能損毀。另外，^ff0000精煉值也可能會消失^000000。有要分離的裝備嗎？
+menu	Stop the work	停止作業
+menu	How is it possible?	這怎麼辦得到？
+say	Whenever you need the work, visit me here.	需要作業的時候，隨時來這裡找我。
+say	You wonder what is so special. Well, I hate to give only a guide, so let me tell you the story...	你想知道有什麼特別的嗎？我不喜歡只做說明，就讓我講個故事吧……
+say	^000099Jeremy is stretching his shoulders and hands. He might be waiting for someone to talk with him.^000000	^000099傑瑞米正在伸展肩膀和雙手。他可能在等人來跟他說話。^000000
+say	Do you know that Malangdo's specialty is canned food?	你知道綿綿島的特產是罐頭嗎？
+menu	I knew that well. Is it that limited?	我很清楚。有那麼稀少嗎？
+say	Hehe... Everyone loves it. But there were some problems before.	嘿嘿……大家都很愛。不過以前有些問題。
+menu	Problems? Is there any faulty fish?	問題？是有不良的魚嗎？
+say	No, the fish does not have any problem. The problem is lots of fish oil produced after processing. That is such an industrial waste.	不，魚本身沒有問題。問題是加工後會產生大量魚油，那可是麻煩的工業廢料。
+say	However, after a revitalizing refining process, this fish oil became valuable to use for old equipment care and industrial lubricant.	不過，經過一道再生精煉程序後，這些魚油變得很有價值，可以拿來保養舊裝備，也能當工業潤滑油。
+say	In addition, this oil is so useful to separate relics from equipped weapons that we can't buy Premium Lubricant and Ordinary Lubricant with Zeny.	而且這種油很適合用來從裝備的武器上分離聖物，所以高級潤滑油和普通潤滑油是用 Zeny 買不到的。
+say	Well, don't worry about money. Surely the Premium Lubricant is expensive. If you pay some zeny, I can give you cheaper lubricant.	嗯，錢的事不用擔心。高級潤滑油當然很貴，但只要你付點 Zeny，我可以給你比較便宜的潤滑油。
+say	I'm not sure about the quality of success. Anyway, this is so cheap, right?	成功率我就不敢保證了。不過這很便宜，對吧？
+say	In this part, there is nothing?	這個部位什麼都沒有嗎？
+say	There is nothing on that part?	那個部位什麼都沒有？
+say	The card is not equipped. Do you want to check again?	沒有鑲卡片。要再確認一次嗎？
+say	[Richard]\nWhich number socket do you want to separate the card? From the left socket, they are sorted 1,2,3,4.	[理查]\n要從第幾個洞分離卡片？從左邊的洞開始，依序是 1、2、3、4。
+say	Whenever you need to work, please come to me.	需要作業的時候，請來找我。
+say	This socket is not equipped with any card. Why don't you check again?	這個洞沒有鑲卡片。要不要再確認一次？
+say	Except cards, ^ff0000all enchanted effects will disappear.^000000 If you agree to this, please choose the work type:	除了卡片以外，^ff0000所有附魔效果都會消失。^000000同意的話，請選擇作業方式：
+say	Please choose the working fee.	請選擇作業費用。
+say	You don't have enough zeny. Please come back with enough fees.	你的 Zeny 不夠。請帶足費用再來。
+say	This is pretty old equipment. There is a high rate of destroying the cards or equipment during the work. Are you sure you want to continue?	這是相當老舊的裝備。作業過程中卡片或裝備損毀的機率很高。確定要繼續嗎？
+menu	Next time...	下次吧……
+say	You don't have Premium Lubricant.	你沒有高級潤滑油。
+say	If you use the Premium Lubricant, the rate of destruction will be decreased highly, but I can't give you a 100% guarantee. Are you sure you want to continue?	使用高級潤滑油的話，損毀機率會大幅降低，但我不能保證 100% 成功。確定要繼續嗎？
+say	You don't have Ordinary Lubricant.	你沒有普通潤滑油。
+say	If you use the Ordinary Lubricant, the rate of destruction will be decreased highly, but I can't give you a 100% guarantee. Are you sure you want to continue?	使用普通潤滑油的話，損毀機率會大幅降低，但我不能保證 100% 成功。確定要繼續嗎？
+say	This equipment contains a precious MVP card. This card can't be separated with lubricant. If you bring the super surfactant ^0000ffSillit Pong^000000, I will be able to work.	這件裝備鑲有珍貴的 MVP 卡片，用潤滑油無法分離。如果你帶超強界面活性劑^0000ff王水^000000來，我就能作業。
+menu	I have a Sillit Pong.	我有王水。
+say	You don't have Sillit Pong.	你沒有王水。
+say	May I continue?	可以繼續嗎？
+say	-- Result of Card Separation --	-- 卡片分離結果 --
+say	Crack has not occurred during the card separation process.\n^0000FFEquipment separation is normal.^000000	卡片分離過程中沒有產生裂痕。\n^0000FF裝備分離正常。^000000
+say	Crack has occurred during the card separation process.\nEquipment has been damaged. ^ff0000Unrecoverable.^000000	卡片分離過程中產生了裂痕。\n裝備已受損，^ff0000無法復原。^000000
+say	-------------------	-------------------
+say	Erosion of surface has not occurred during the card separation process.\n^0000ffCard separation has succeeded.^000000	卡片分離過程中表面沒有被侵蝕。\n^0000ff卡片分離成功。^000000
+say	Erosion of surface has occurred during the card separation process.\nCard has been damaged. ^ff0000Unrecoverable.^000000	卡片分離過程中表面被侵蝕了。\n卡片已受損，^ff0000無法復原。^000000
+say	That is all for the results of the card separation. Please come again.	卡片分離的結果就是這樣。歡迎再來。
+say	[Guide]\nHello~\nThis guide wants to be the one to take you to a special place.\nWhat kind of place is that?	[導覽員]\n你好～\n這位導覽員想帶你去一個特別的地方。\n那是什麼樣的地方呢？
+say	[Guide]\nIt's a place full of mysterious items to collect and sell.\nTo buy stuff there you need special money.	[導覽員]\n那裡到處都是可以收集、販賣的神秘物品。\n要在那裡買東西，需要特殊的貨幣。
+say	[Guide]\nSo, are you ready to go there?	[導覽員]\n那麼，準備好出發了嗎？
+say	[Guide]\nOkay~\nBut don't get frustrated.\nThere's always more chances~	[導覽員]\n好的～\n不過別灰心，\n機會永遠還有～
+say	[Guide]\nYeah~ You're really ready.\nWell then, get some good stuff~\nOops, I forgot. When you come out be sure to come back here.\nRember this~	[導覽員]\n好～看來你真的準備好了。\n那就去挑些好東西吧～\n啊，差點忘了。出來的時候一定要回到這裡，\n記住喔～
+say	[Guide]\nHave you had a good time?\nThank you very much for using our item mall.\nWe will continue to bring you valuable items.	[導覽員]\n玩得開心嗎？\n非常感謝你使用我們的道具商城。\n我們會繼續為你帶來有價值的物品。
+say	[Guide]\nWould you like to return from where you came from?	[導覽員]\n要回到你原本的地方嗎？
+say	[Guide]\nThere are still more things to see.\nHave a good time.	[導覽員]\n還有更多東西可以看喔。\n祝你玩得愉快。
+say	[Guide]\nThank you for coming.\nI'll send you back from where you came from.	[導覽員]\n感謝光臨。\n我送你回原本的地方。
+say	[Macaroon]\nWelcome!\nToday doesn't come every day!\nThings to see today~ Voila!\nYou can only exchange with {*}!\nFeel free to choose!	[馬卡龍]\n歡迎光臨！\n今天可不是天天都有！\n今天的好貨～請看！\n只能用{*}兌換喔！\n儘管挑吧！
+menu	3-1st Job Group Skill Shadow	三轉一系技能影子裝備
+menu	3-2nd Job Group Skill Shadow	三轉二系技能影子裝備
+menu	Extended Job Group Skill Shadow	擴充職業技能影子裝備
+menu	General Shadow by Occupation	各職業通用影子裝備
+menu	Shadow Cube	影子方塊
+menu	Smelting, Modification, Useful Items	冶煉、改造、實用物品
+menu	Drop Box	掉落箱
+menu	Spellbook	魔法書
+say	[Macaroon]\n^FF00663-1st Job Group Skill Shadow^000000 you say!\nHere they are!	[馬卡龍]\n你要^FF0066三轉一系技能影子裝備^000000是吧！\n在這裡！
+say	[Macaroon]\n^FF00663-2nd Job Group Skill Shadow^000000 you say!\nHere they are!	[馬卡龍]\n你要^FF0066三轉二系技能影子裝備^000000是吧！\n在這裡！
+say	[Macaroon]\n^FF0066Extended Job Group Skill Shadow^000000 you say!\nHere they are!	[馬卡龍]\n你要^FF0066擴充職業技能影子裝備^000000是吧！\n在這裡！
+say	[Macaroon]\n^FF0066General Shadow by Occupation^000000 you say!\nHere they are!	[馬卡龍]\n你要^FF0066各職業通用影子裝備^000000是吧！\n在這裡！
+say	[Macaroon]\n^FF0066Shadow Cube^000000 you say!\nHere they are!	[馬卡龍]\n你要^FF0066影子方塊^000000是吧！\n在這裡！
+say	[Macaroon]\n^FF0066Smelting, Modification, Useful Items^000000 you say!\nHere they are!	[馬卡龍]\n你要^FF0066冶煉、改造、實用物品^000000是吧！\n在這裡！
+say	[Macaroon]\n^FF0066Drop Box^000000 you say!\nHere they are!	[馬卡龍]\n你要^FF0066掉落箱^000000是吧！\n在這裡！
+say	[Macaroon]\n^FF0066Spellbook^000000 you say!\nHere they are!	[馬卡龍]\n你要^FF0066魔法書^000000是吧！\n在這裡！
+say	[Blacksmith Basta]\nI have taken over the work of Mighty Hammer, Brock and the Shadow Blacksmith. I will be busy from now on.	[鐵匠 巴斯塔]\n我接手了大力錘、布洛克和影子鐵匠的工作。從現在起我會很忙。
+say	[Blacksmith Mighty Hammer]\nIf it is about refining, ask Basta. I am retired.	[鐵匠 大力錘]\n精煉的事請問巴斯塔，我已經退休了。
+say	[Blacksmith Brock]\nI am retired now. If it is about refining, make a request to Basta over there.	[鐵匠 布洛克]\n我已經退休了。精煉的事請去找那邊的巴斯塔。
+say	[Jeremy]\nHello cutie~\nI would like you to call me Head Stylist Jeremy.	[傑瑞米]\n哈囉，小可愛～\n請叫我首席造型師傑瑞米。
+menu	Change style	改變造型
+say	[Jeremy]\nMy shop is always open, so please come back anytime.	[傑瑞米]\n我的店隨時都開著，歡迎隨時再來。
+say	[Stylist]\nHey, I'm Kaniki.\nI'm here to start a new\ntrend by introducing my\nspecial new hairstyles!\nGive me a ^FF0000New Style Coupon^000000,\nand I'll change your hair~	[造型師]\n嘿，我是卡尼基。\n我來這裡是要推出\n我的特製新髮型，\n掀起新潮流！\n給我一張^FF0000美髮禮卷^000000，\n我就幫你換髮型～
+say	[Kaniki]\nI have two special\nhairstyles for men, the\nEmergency Heal Perm\nand the Aura Blade Cut.\nand aura blade cut.	[卡尼基]\n我有兩款男性專屬的\n特製髮型：\n緊急治癒燙\n和靈氣劍剪。
+say	[Kaniki]\nThis is the Emergency\nHeal Perm. It's a brand\nnew style I invented recently.\nWhat do you think? Cool, huh?	[卡尼基]\n這是緊急治癒燙。\n是我最近發明的全新髮型。\n你覺得怎麼樣？很酷吧？
+say	[Kaniki]\nNow this is the Aura\nBlade Cut. You haven't\nseen anything like it\nbefore, haven't you?	[卡尼基]\n再來是靈氣劍剪。\n你以前沒看過這樣的髮型吧？
+say	[Kaniki]\nI have two new hairstyles for\nwomen, the Assumptio Perm\nand the Soul Changer Cut.\nDo you want to see how\nthese styles look?	[卡尼基]\n我有兩款女性專屬的新髮型：\n聖母之祈福燙\n和心神互換剪。\n要不要看看效果如何？
+say	[Kaniki]\nThis is the Assumptio\nPerm. It'd really good\non you, wouldn't it?	[卡尼基]\n這是聖母之祈福燙。\n你留這個一定很好看，對吧？
+say	[Kaniki]\nNext is the Soul\nChanger Cut. What do\nyou think? Isn't it nice?	[卡尼基]\n接下來是心神互換剪。\n你覺得呢？很不錯吧？
+say	[Kaniki]\nHave you decided\nif you'd like me to\nchange your hairstyle?	[卡尼基]\n決定好要不要\n讓我幫你換髮型了嗎？
+menu	Change Hairstyle	換髮型
+menu	Don't Change	不換
+say	[Kaniki]\nReally? Oh, that's too bad.\nWell, if you ever change your\nmind about updating your\nhairstyle, come back\nand let me know, okay?	[卡尼基]\n真的嗎？喔，太可惜了。\n嗯，如果你改變主意，\n想換個新髮型，\n再回來告訴我喔，好嗎？
+say	[Kaniki]\nI'm sorry, but I can\nonly provide my hairstyling\nservice if you bring a New\nStyle Coupon. Please come\nback to me after you manage to\nget one of those coupons, okay?	[卡尼基]\n很抱歉，\n要帶美髮禮卷來，\n我才能幫你做造型。\n拿到禮卷之後\n再來找我，好嗎？
+say	[Kaniki]\nGreat, you brought\na New Style Coupon!\nAlright, which hairstyle\ndid you want to have?	[卡尼基]\n太好了，你帶美髮禮卷來了！\n好，你想要哪種髮型呢？
+menu	Emergency Heal Perm	緊急治癒燙
+menu	Aura Blade Cut	靈氣劍剪
+menu	Assumptio Perm	聖母之祈福燙
+menu	Soul Changer Cut	心神互換剪
+say	[Kaniki]\nThere--! It's done!\nHow do you like your\nnew hair? Well, I hope\nto see you again. Take care!	[卡尼基]\n好了──！完成了！\n喜歡你的新髮型嗎？\n嗯，希望還能再見到你。\n保重喔！
+say	[Tunkarom]\nWelcome!\nIf you have a special coupon, we'll exchange it for the product you want!\nThese are the exchangeable coupons:\n{*} {*} {*} {*} {*} {*}	[頓卡隆]\n歡迎光臨！\n只要有特殊兌換券，就能換成你想要的商品！\n可兌換的兌換券如下：\n{*} {*} {*} {*} {*} {*}
+menu	Exchange Good and Evil Boots	兌換善惡之靴
+menu	Exchange Good and Evil Crown	兌換善惡之冠
+menu	Exchange Good Weapons	兌換善之武器
+menu	Exchange Evil Weapons	兌換惡之武器
+menu	Exchange Wrath Weapons	兌換憤怒武器
+menu	Exchange Wrath Crown	兌換憤怒之冠
+say	[Tunkarom]\nThis is an exchange of Good and Evil Boots. What a good choice~!	[頓卡隆]\n這是善惡之靴的兌換。真是好選擇～！
+say	[Tunkarom]\nThis is an exchange of Good and Evil Crown. What a great choice~!	[頓卡隆]\n這是善惡之冠的兌換。真是好選擇～！
+say	[Tunkarom]\nThis is an exchange of Good Weapons. What a great choice~!	[頓卡隆]\n這是善之武器的兌換。真是好選擇～！
+say	[Tunkarom]\nThis is an exchange of Evil Weapons. What a great choice~!	[頓卡隆]\n這是惡之武器的兌換。真是好選擇～！
+say	[Tunkarom]\nThis is an exchange of Wrath Weapons. What a great choice~!	[頓卡隆]\n這是憤怒武器的兌換。真是好選擇～！
+say	[Tunkarom]\nThis is an exchange of Wrath Crowns. What a great choice~!	[頓卡隆]\n這是憤怒之冠的兌換。真是好選擇～！
+say	[Tunkarom]\nCan't find what you're looking for? Come back next time.	[頓卡隆]\n找不到你要的東西嗎？下次再來吧。
+say	- You have too many items. Please make space. -	- 你的物品太多了。請清出空間。 -
+say	[Catalog Magician]\nLook... the Magic Academy\nin Geffen is now directly\nselling the brand new\n^007777Universal Catalog Silver^000000!	[目錄販賣機]\n你看……吉芬的魔法學院\n現在直接販售全新的\n^007777露天商店檢索卡(銀)^000000！
+say	He is looking at the words\nwritten on his hand.\nHe seems too busy\nto look at you.	他正看著寫在手上的字。\n他好像忙得沒空理你。
+say	[Catalog Magician]\nA brand new catalog\nhas just come out!\nYou can check\nwhat items you can trade\nand what items are on sale\nfrom the vendor.	[目錄販賣機]\n全新的目錄剛剛出爐！\n可以查看露天商人\n能交易哪些物品、\n正在販售哪些物品。
+say	[Catalog Magician]\nThe ^007777Universal Catalog Silver^000000\ncosts only 200z!\nYou can buy up to 50 pieces at once!	[目錄販賣機]\n^007777露天商店檢索卡(銀)^000000\n只要 200z！\n一次最多可以買 50 張！
+menu	Buy a ^007777Universal Catalog Silver^000000	購買^007777露天商店檢索卡(銀)^000000
+menu	I don't need it!	我不需要！
+menu	You don't look like a vendor!	你看起來不像商人啊！
+say	[Catalog Magician]\nYou... want all 50 pieces?\nOr how many do you need?	[目錄販賣機]\n你……要全部 50 張嗎？\n還是你需要幾張？
+say	[Catalog Magician]	[目錄販賣機]
+say	The trade has been stopped!\nI don't know what to do next...\nWhat should I do?	交易中斷了！\n我不知道接下來該怎麼辦……\n我該怎麼做才好？
+say	It should be less than 50 pieces.	必須少於 50 張。
+say	The total number of catalog(s) that you're trying to purchase is {*} pieces.\nIt costs {*} z.	你要購買的目錄總共是 {*} 張。\n價格是 {*} z。
+say	It seems you don't have enough money.\nYou can sell your equipment\nto make more money... if you want.	你的錢好像不夠。\n想要的話……\n可以賣掉裝備多換點錢。
+say	Ok, here you go.	好的，拿去吧。
+say	[Catalog Magician]\nArgh... you really need this\nitem... Do you want me to\nexplain again? I don't know\nwhat to do next...\nWhat should I do?	[目錄販賣機]\n啊……你真的需要這個物品……\n要我再解釋一次嗎？\n我不知道接下來該怎麼辦……\n我該怎麼做才好？
+say	[Catalog Magician]\nMy real job is a magician.\nI was going to ask the merchant\nguild to sell them, but they were\ntrying use them as an appendix\ninto broom sales. That's why\nI'm selling these by myself.	[目錄販賣機]\n我的本業是魔法師。\n本來想請商人公會幫忙賣，\n結果他們想把這個當成掃帚的\n附贈品。所以我才自己來賣。
+say	[Catalog Magician]\nThere are many adventurers\nhere who come and go.\nI'm pretty sure that I can sell to all of them soon.\nDon't you think so?\nSo... let's start!! Buy more of them, please! PLEASE...!	[目錄販賣機]\n這裡有很多冒險家來來去去，\n我很確定很快就能全部賣完。\n你不覺得嗎？\n那就……開始吧！！請多買一些！拜託……！
+say	[Derek Shot]\nAre you unable to participate in battle because of clothing buffs? It has to be annoying.	[德瑞克 修特]\n因為服裝效果而無法參加戰鬥嗎？這一定很煩吧。
+say	[Derek Shot]\nWhile it looks good on you, it can also get really annoying. I can get rid of it with a single hand gesture!! I will arrange it neatly. If you are ready, choose your option!	[德瑞克 修特]\n雖然很適合你，但也真的很礙事。我只要一個手勢就能幫你解除！！我會處理得乾乾淨淨。準備好了就選擇吧！
+menu	Keep it	保留
+menu	Release it immediately	立即解除
+say	[Derek Shot]\nCome back to me, if you change your mind.	[德瑞克 修特]\n改變主意的話再來找我。
+say	[Derek Shot]\nRemoval has been completed. Make sure you can move freely now.	[德瑞克 修特]\n已經解除完畢。現在你應該可以自由行動了。

@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_eclage.txt
+say	^000099As soon as Clever starts singing, the guard looks at me in exhaustion. Of course, it was torture for myself as well.^000000	^000099克利佛一開口唱歌，獄卒就用筋疲力盡的眼神看著我。當然，對我來說也是一種折磨。^000000
+say	[Clever]\nHmm?\nFor what crime? Why do you ask such a boring question?	[克利佛]\n嗯？\n犯了什麼罪？幹嘛問這麼無聊的問題？
+say	[Clever]\nI thought you were kind of interesting, seeing how you come to visit a stranger. How disappointing~ I'm going to sing the rest of this tune.	[克利佛]\n看你會來探望陌生人，還以為你是個有點意思的人呢。真讓人失望～我要把這首曲子唱完了。
+say	^000099I saw real fear and despair in the guard's face. The prisoner known as Clever was getting ready to sing.^000000	^000099我在獄卒臉上看到了真正的恐懼和絕望。那個叫克利佛的囚犯又準備開唱了。^000000
+say	[Prison Guard]\nPlease, I ask you. Please shut Mr. Clever's mouth. I've been listening to him for a year now and it's driving me insane. I can't beat a prisoner either...	[獄卒]\n拜託你了，求求你讓克利佛先生閉嘴吧。我已經聽他唱了一年，快要瘋了。可是我又不能打囚犯……
+say	Don't you look elsewhere~ Don't you talk with other prisoners~ Look at me, only me~~ Be good to me when I'm with you~~	不准你看別的地方～不准你跟別的囚犯說話～看著我，只看著我～～跟我在一起的時候要對我好～～
+say	[Clever]\nThe prisoner is singing a song that seems to come from another dimension.	[克利佛]\n囚犯唱著一首彷彿來自異次元的歌。
+menu	Wait! Wait! Stop your singing for a minute!	等等！等等！先別唱了！
+say	[Clever]\nHmm? Why? Do you have an interesting story?	[克利佛]\n嗯？怎麼了？你有什麼有趣的故事嗎？
+menu	Try entertaining him.	試著逗他開心。
+menu	Tell him about the journey until now.	跟他說至今的旅程。
+menu	Tell him about Midgard.	跟他說米德加茲的事。
+menu	Ask him what he wants to eat.	問他想吃什麼。
+say	[Clever]\nHmm. What do I want to eat? I have lots of things I want to eat. After all, I've been eating stale prison rice all this time. I had one thing in particular.	[克利佛]\n嗯，想吃什麼啊？想吃的東西可多了。畢竟這段時間我一直吃監獄裡的冷飯。不過有一樣特別想吃。
+say	[Clever]\nAt one point, some adventurer shared with me as a present some ^000099Grape Extract Herb Tea^000000 and it was really refreshing.	[克利佛]\n以前有個冒險家送了我一些^000099葡汁藥草茶^000000，喝起來真的很清爽。
+say	[Clever]\nIf you bring me ^0000991 cup of Grape Extract Herb Tea^000000, I'll tell you various gossip stories of Eclage in return. How's that?	[克利佛]\n如果你帶^0000991杯葡汁藥草茶^000000給我，我就跟你說說埃克拉珠的各種八卦當回報。怎麼樣？
+menu	I'll think about it later.	我之後再考慮看看。
+menu	That's no problem.	沒問題。
+say	Alrighty~ It was nice meeting you. I'm going to sing the rest of this tune.	好啦～很高興認識你。我要把這首曲子唱完了。
+say	Ho~ Ok, then shall I wait for you getting some sleep?	呵～那好，我就邊睡覺邊等你吧？
+say	[Clever]\nHmm hmm.. Let me think for a bit...	[克利佛]\n嗯嗯……讓我想一下……
+say	[Clever]\nHmm...	[克利佛]\n嗯……
+say	[Clever]\nSorry~ I'd rather be singing!	[克利佛]\n抱歉～我還是比較想唱歌！
+say	Snore snore...	呼嚕呼嚕……
+say	^000099He looks like he won't wake up until I bring back some Grape Extract Herb Tea.^000000	^000099看樣子在我帶葡汁藥草茶回來之前，他是不會醒了。^000000
+say	Wow, you really brought me some. In any case, did you even request a visit? Hey~ Guard!! Don't you have to see if this guy came here with a formal visitation request? Random people can't be in here!	哇，你真的帶來了。話說，你有申請會面嗎？喂～獄卒！！你不是該確認這傢伙有沒有正式申請探監嗎？閒雜人等不能進來這裡吧！
+say	[Prison Guard]\nNO I DON'T HAVE TO! I DON'T HAVE TO CHECK!	[獄卒]\n不用！我不用確認！
+say	^000099The guard's irritated voice screamed from afar.^000000	^000099遠處傳來獄卒不耐煩的吼聲。^000000
+say	[Clever]\nWell, the guard says it's ok. Thanks for bringing it to me. Since I am a prisoner, I don't have much to give aside from praying for a blessing upon home tree.	[克利佛]\n嗯，獄卒說沒關係。謝謝你帶來給我。我是個囚犯，除了替你向家園樹祈福之外，也沒什麼能給你的。
+say	^000099Upon receiving the blessings to home tree, you gained experience points and job experience points.^000000	^000099得到了家園樹的祝福，獲得了基本經驗值和職業經驗值。^000000
+say	Whew~ How refreshing. You are the only visitor I could appreciate this entire past year of imprisonment.	呼～真清爽。被關的這一整年來，你是唯一讓我感激的訪客。
+menu	Ask about Eclage gossip stories.	問他埃克拉珠的八卦。
+say	[Clever]\nOh?\nYes, that's right~ I did promise you that.	[克利佛]\n喔？\n對對，沒錯～我確實答應過你。
+say	[Clever]\nThere's so many. Why don't you choose one among these topics.	[克利佛]\n八卦可多了。你從這些話題裡挑一個吧。
+menu	A story about the Seneth King's father	賽涅斯王父親的故事
+menu	A story about Seneth King's arsony	賽涅斯王縱火的故事
+menu	The assistant chief of staff's real name	副幕僚長的本名
+menu	A dimensional rift in nearby regions	附近地區的次元裂縫
+say	This is a secret gossip related to the old king. Have you heard about a first-rate criminal named Florence? He was a first-rate criminal, but he was the father of an old king named Seneth.	這是跟前任國王有關的秘密八卦。你聽過一個叫佛羅倫斯的頭號罪犯嗎？他雖然是頭號罪犯，卻是前任國王賽涅斯的父親。
+say	[Clever]\nWhat crime did he commit? Haha, no one knows that. But in Eclage, ^000099it's actually prohibited to mention the name Florence^000000.	[克利佛]\n他犯了什麼罪？哈哈，沒有人知道。不過在埃克拉珠，^000099提到佛羅倫斯這個名字其實是被禁止的^000000。
+say	[Clever]\nIf you mention his name, you might be in the same situation as I am.	[克利佛]\n要是你提到他的名字，可能就會落得跟我一樣的下場。
+say	There's also a secret tale about Florence's son, King Seneth. Because of his low self-esteem related to having a criminal father, he is a king who implemented radical policies.	關於佛羅倫斯的兒子賽涅斯王，也有個秘密傳聞。因為有個罪犯父親而自卑，他成了一個推行激進政策的國王。
+say	[Clever]\nThere are also rumors that he had a mental illness, I don't know to what degree that is true. I heard that he actually chewed through the stem of Yggdrasil.	[克利佛]\n也有傳聞說他有精神疾病，我不知道有幾分真。聽說他還真的把天地樹的樹莖給啃斷了。
+say	[Clever]\nCan you imagine? What it could mean for the Mayor to cause harm to Yggdrasil? It's a terrible thing.	[克利佛]\n你能想像嗎？馬友樂竟然傷害天地樹，這代表什麼？真是太可怕了。
+say	[Clever]\nThere are rumors that after disconnecting himself from Yggdrasil, he grew sicker and sicker, and ultimately set himself on fire.	[克利佛]\n有傳聞說他跟天地樹斷絕連結之後，身體越來越差，最後放火自焚了。
+say	[Clever]\nOf course, it's just a hearsay, so I can't guarantee that it's true, but I'm positive that ^000099he was the first Mayor to break the relationship with Yggdrasil^000000.	[克利佛]\n當然，這只是傳聞，我不敢保證是真的。但我可以肯定，^000099他是第一個跟天地樹斷絕關係的馬友樂^000000。
+say	This is a story that most Laphines don't recognize. The assistant chief of staff Shenime's real name is not Shenime.	這是大部分守護精靈都不知道的故事。副幕僚長許乃任的本名其實不是許乃任。
+say	[Clever]\nBut no one remembers what is real name is. It's the same with me. It's as if a giant eraser stormed through the mind.	[克利佛]\n可是沒有人記得他的本名是什麼，我也一樣。就像有塊巨大的橡皮擦把腦袋裡的記憶擦掉了。
+say	[Clever]\nAll I know for sure is that Shenime is not his real name. So I conjured up an interesting story. Do you happen to know what it means to control the public?	[克利佛]\n我唯一能確定的是，許乃任不是他的本名。所以我編了一個有趣的故事。你知道操控大眾是什麼意思嗎？
+say	[Clever]\nIf you have a strong ability in controlling the public, I could make you believe that not just my name but my face also ^000099are my original ones even if they really weren't^000000.	[克利佛]\n如果你很擅長操控大眾，我就能讓你相信不只是我的名字，連我的臉^000099也都是原本的樣子，就算其實不是^000000。
+say	[Clever]\nShenime formed that kind of identity... Or rather, changed into such an identity. But this is also one of many rumors. Heh.	[克利佛]\n謝尼姆就塑造了那樣的身分……或者說，變成了那樣的身分。不過這也只是眾多傳聞之一啦。嘿嘿。
+say	I don't mean to brag, but I used to be a historian, researching the Alfheim continent along with geography, biology, and archaeology.	不是我要自誇，我以前是個歷史學家，研究愛芙海姆大陸，也研究地理、生物和考古。
+say	[Clever]\nRecently, they discovered a suspicious rift in this vicinity. Because of how I am now, I couldn't check it out myself, but my colleague participated in the research team here and seemed to have brought back something.	[克利佛]\n最近在這附近發現了一道可疑的裂縫。我現在這個樣子沒辦法親自去看，不過我的同事參加了這裡的研究團隊，好像帶了什麼東西回來。
+menu	What do you mean something? Did he bring back something like a rift fragment?	你說什麼東西？他是不是帶回了裂縫碎片之類的東西？
+say	[Clever]\nI think so. I don't know if you understand this, but if you utilize a dimensional rift fragment, you can travel through time or different dimensions.	[克利佛]\n我想是吧。不知道你懂不懂，只要利用次元裂縫碎片，就能穿越時間或前往其他次元。
+menu	Yes, that is why I am here in the first place.	對，我本來就是為了這個才來這裡的。
+say	[Clever]\nOh, that's right. You are a human traveller from Midgard, so you would know more about this than I do.	[克利佛]\n喔，對耶。你是從米德加茲來的人類旅人，這方面你應該比我還清楚。
+say	[Clever]\nIn any case, the discovery of a rift in this vicinity is an absolute secret.	[克利佛]\n總之，這附近發現裂縫的事是絕對機密。
+say	[Clever]\nHow fun would it be to return to the past with the rift fragment~ I would be able to do whatever I want out of this boring prison.	[克利佛]\n要是能帶著裂縫碎片回到過去，那該有多好玩啊～我就能離開這座無聊的監獄，想做什麼就做什麼。
+say	[Clever]\nHmm~ I've said too much. I think I talked to much for a cup of herb tea. I'm going to rest a little bit.	[克利佛]\n嗯～我說太多了。為了一杯藥草茶講了這麼多。我要休息一下了。
+say	[Clever]\nOh right. You showed some interest when I talked about the dimensional rift fragment.	[克利佛]\n啊對了。剛才我說到次元裂縫碎片的時候，你好像很有興趣。
+say	[Clever]\nIf you are wondering about something, you can go find my friend ^000099Hiel^000000. He's as crazy as I am, but he's a good guy, hehehe.	[克利佛]\n如果你想知道什麼，可以去找我的朋友^000099希爾^000000。他跟我一樣瘋，不過是個好人，嘿嘿嘿。
+say	[Clever]\nThanks for being my ears. I don't have the strength to talk any more, so I have to rest up.	[克利佛]\n謝謝你聽我說話。我沒力氣再說了，得好好休息一下。
+say	^000099Clever seems to be in deep sleep.^000000	^000099克利佛好像睡得很沉。^000000
+say	[Clever]\nI have many other gossip stories. What else do you want to hear about?	[克利佛]\n我還有很多其他八卦。你還想聽什麼？
+say	Hey hey, who's this? You're my friend from earlier. Hehehe.	嘿嘿，這是誰啊？是剛才那位朋友嘛。嘿嘿嘿。
+menu	I'm just gonna be on my way.	我只是路過而已。
+menu	I think Hiel's experiment succeeded.	希爾的實驗好像成功了。
+say	[Clever]\nWhat? You don't find any inspiration from hearing my voice? That's sad.	[克利佛]\n什麼？聽了我的歌聲都沒有得到靈感嗎？真令人難過。
+say	[Clever]\nHmm?\nHold on... Keep your voice down. What did you just say?	[克利佛]\n嗯？\n等等……小聲一點。你剛才說什麼？
+menu	The experiment succeeded.	實驗成功了。
+say	[Clever]\nI can't believe it. Did you help him? Wait, that's not the important part. The most important thing is understanding how that was possible.	[克利佛]\n真不敢相信。是你幫他的嗎？等等，那不是重點。最重要的是搞清楚這到底是怎麼辦到的。
+say	[Clever]\nEven a non-engineer like me understands that if the rift fragment reacts to pressure, it releases a force beyond understanding.	[克利佛]\n就連我這種不是工程師的人都知道，裂縫碎片受到壓力時，會釋放出難以理解的力量。
+say	[Clever]\nBut I couldn't experience anything related to the rift from here. That means...	[克利佛]\n可是我在這裡完全沒感覺到任何跟裂縫有關的動靜。也就是說……
+menu	That must mean that it succeeded without any particular side effects...	那一定是代表實驗成功了，而且沒有什麼副作用……
+say	[Clever]\nYes, I see that Hiel must have resolved all technical aspects. Did something happen after the reaction? Could you tell me whatever you saw?	[克利佛]\n沒錯，看來希爾已經解決了所有技術問題。反應之後有發生什麼事嗎？可以告訴我你看到的一切嗎？
+menu	Demonstrate what happened.	把發生的事表演給他看。
+say	[Clever]\nTwo Laphines related to home tree appeared? I have to look for the history records that I organized. Wait here.	[克利佛]\n出現了兩個跟家園樹有關的守護精靈？我得找找我整理過的歷史紀錄。在這裡等一下。
+say	This is the area of interest I used to research prior to imprisonment. The history of the birth of Eclage. And they are parts of history that have not been recorded in the official history documents.	這是我入獄前研究的領域。埃克拉珠誕生的歷史，而且是官方史書裡沒有記載的部分。
+menu	So it's part of the Unofficial history?	所以這是野史的一部分？
+say	[Clever]\nEven if there are great accomplishments, there are times when those can't be recorded in the history.	[克利佛]\n就算有偉大的功績，有時候也沒辦法記進歷史裡。
+say	[Clever]\nIf there were ^000099oppositions among Dona forces^000000 of nobility, or ^000099slaughtering among Dona forces^000000, those acts cannot be recorded as official history.	[克利佛]\n如果貴族裡發生過^000099多納勢力之間的對立^000000，或是^000099多納勢力之間的殺戮^000000，這些事都不能寫進正史。
+menu	Then how do those accounts get recorded?	那這些事要怎麼被記錄下來？
+say	[Clever]\nEven if you don't want to reveal it, history is history. There is unofficial history as handed down among historians like me.	[克利佛]\n就算不想公開，歷史終究是歷史。像我這樣的歷史學家之間，會流傳著野史。
+say	[Clever]\nOf course, there would be thorny pieces of history among the higher-level members of Dona forces. There are a lot of facts distorted for political reasons. My job is to discover those aspects and correct them.	[克利佛]\n當然，多納勢力的高層之間也會有些棘手的歷史。很多事實因為政治因素被扭曲了。我的工作就是找出這些地方，再加以訂正。
+menu	Could your imprisonment be due to...	你會被關，難道是因為……
+say	[Clever]\nNo, I was only imprisoned for defacing properties...	[克利佛]\n不是，我只是因為破壞公物被關而已……
+menu	(I was foolish to expect something like that)	（我真傻，竟然會期待那種事）
+say	[Clever]\nI digressed a bit there. The story of the birth of Eclage is actually an unofficial history record handed down as classified material. But there have been parts of it that were incorrect.	[克利佛]\n有點離題了。埃克拉珠誕生的故事，其實是以機密資料的形式流傳下來的野史。不過其中有一部分是錯的。
+say	[Clever]\nFirst, the figure with the short hair. He must be the Dona named Etran who was recorded in the unofficial academy. He is the one who argued for Bifrost's recovery.	[克利佛]\n首先，那個短髮的人，一定是非官方學會記載的那位叫埃塔朗的多納。主張恢復彩虹橋的就是他。
+say	[Clever]\nAnd the figure with the long hair, I'm sure he's a Dona named Robert. He's the head of the group that promoted the recovery of Bifrost and restored home tree.	[克利佛]\n至於那個長髮的人，我確定是叫羅貝勒的多納。他是推動恢復彩虹橋、讓家園樹復甦的團體領袖。
+say	[Clever]\nThey were excluded from the official history records for their deep antagonism despite their profound contribution to the birth of Eclage. However...	[克利佛]\n他們雖然對埃克拉珠的誕生有莫大貢獻，卻因為彼此深深敵對，被排除在正史紀錄之外。可是……
+say	[Clever]\nHow does it seem from your perspective? Eclage is operating so peacefully. It's way too normal for a city that has been antagonized by high-class Donas.	[克利佛]\n在你看來怎麼樣？埃克拉珠運作得這麼和平。對一座被高階多納們敵對過的城市來說，實在太正常了。
+menu	Doesn't really seem that way to me.	我倒不覺得是那樣。
+menu	It does seem peaceful.	看起來確實很和平。
+say	Really? But at least take a look at this place's home tree. It's doing just so well! And all of the plant life in Bifrost are vividly alive... If there was an antagonist force, it should have been impossible.	真的嗎？至少看看這裡的家園樹吧，長得那麼好！而且彩虹橋的植物也都生氣蓬勃……要是真有敵對勢力，這是不可能的。
+say	Yes, it is just as you say. This place's home tree is alive and well. And the plant life of Bifrost are also vivacious...	是啊，就像你說的。這裡的家園樹好好的，彩虹橋的植物也都生機盎然……
+say	[Clever]\nIf there was really as much antagonism as to be excluded from the history, Eclage and Bifrost could not be the way they are now.	[克利佛]\n如果真的敵對到要被排除在歷史之外，埃克拉珠和彩虹橋不可能是現在這個樣子。
+say	[Clever]\nThe explanations would not be enough with just the documents in this jail cell. Hold on a minute. I will let you know where there are book references that you can use to look it up yourself.	[克利佛]\n光靠這間牢房裡的資料不夠解釋。等一下，我告訴你哪裡有參考書籍，你可以自己去查。
+say	You are here.	你來啦。
+menu	I came back after viewing those references.	我看完那些參考資料回來了。
+say	[Clever]\nLooks like you read quite a bit. How did you like that journal? Others claim that it is a third-rate journal, but the information in that journal is actually more accurate than legitimate journals.	[克利佛]\n看來你讀了不少。那本雜誌怎麼樣？別人都說那是三流雜誌，但裡面的資訊其實比正經的雜誌還準確。
+say	[Clever]\nIt's not that the journal itself is very systematic, but more so that it's not examined by the superiors because it's so negatively criticized for being a third-rate.	[克利佛]\n倒不是那本雜誌有多嚴謹，而是它被批評成三流，上頭根本懶得審查。
+menu	I didn't really discover much.	我沒發現什麼。
+menu	I had a question...	我有個問題……
+say	[Clever]\nReally?\nI thought that you were a savvy adventurer, but I guess I thought wrong.	[克利佛]\n真的嗎？\n我還以為你是個精明的冒險家，看來是我想錯了。
+say	[Clever]\nHoh~ You seem like you discovered something. Great, what did you find there?	[克利佛]\n喔～看來你有發現什麼。很好，你找到什麼了？
+menu	Are Dona and Papang in opposition?	多納和帕龐是對立的嗎？
+menu	Ask about Etran and Robert.	問他埃塔朗和羅貝勒的事。
+menu	Do Laphines like Mayor Jun?	守護精靈喜歡俊 馬友樂嗎？
+say	No, Dona and Papang are just words for distinction, not discrimination. Some without thought use them for fun but no one really thinks that way.	不是，多納和帕龐只是用來區分的詞，不是歧視。有些人會不經大腦拿來開玩笑，但沒有人真的那樣想。
+say	[Clever]\nIf you walk around talking about those things without caution, you'll become like me. Yes, certainly, I'm not in here because of that. Like I said before, I was charged for anonymous defacement of properties...	[克利佛]\n要是你到處隨便講那種事，就會變得跟我一樣。對啦，我當然不是因為那個才被關的。之前說過，我是因為匿名破壞公物被起訴的……
+say	^000099I ended up imagining Clever's daily life of spray painting the walls, remembering the ones I saw in Monthly Eclage. ^000000	^000099想起在《埃克拉珠月刊》上看到的那些塗鴉，我不禁想像起克利佛每天到處噴漆的日常。^000000
+say	[Clever]\nOh, you talking about Mayor Jun? Just call him His Majesty. He is an idol-like existence to us.	[克利佛]\n喔，你說俊 馬友樂？直接稱呼他陛下就好。對我們來說，他就像偶像一樣。
+say	[Clever]\nOf course, pure scholars like Hiel and I don't care much for him. I heard he was very beautiful, but I don't really care about the current world.	[克利佛]\n當然，像希爾和我這種純粹的學者對他沒什麼興趣。聽說他長得很美，不過我對現在的世界沒什麼興趣。
+say	^000099Along with that, Clever rattled on about things that I had no idea about like 'Valkyries are best. Uncle loves so much'.^000000	^000099接著克利佛又滔滔不絕地講了一堆我聽不懂的事，像是「女武神最棒了，大叔超愛的」。^000000
+say	[Clever]\nYou even looked up stories about Etran and Robert. In fact, we know that most Laphines here were established by the elder assemblies that influenced the noble forces at the time.	[克利佛]\n你連埃塔朗和羅貝勒的故事都查了啊。其實我們都知道，這裡大部分的守護精靈，是由當時影響貴族勢力的長老議會所建立的。
+say	[Clever]\nHowever, the real history was built on the sacrifices of the young Laphines. At first, as a historian, I could not accept that truth.	[克利佛]\n可是真正的歷史，是建立在年輕守護精靈的犧牲之上。一開始身為歷史學家，我也無法接受這個事實。
+say	[Clever]\nUnofficial documents that are being constantly discovered always talk about the sacrifies of two young Laphines, so how could they be believed as legitimate?	[克利佛]\n不斷被發現的非官方文件，總是在講兩個年輕守護精靈的犧牲，這樣怎麼能被當成正史來相信？
+say	[Clever]\nSo I tried to present on the topic by writing a related paper but... As expected, the outcome was terrible.	[克利佛]\n所以我寫了一篇相關論文，試著發表這個主題，可是……果然結果慘不忍睹。
+say	[Clever]\nI mean what else could be done? It must have been ridiculous for them since a young scholar was insisting on his ideas just because he didn't like the recorded history.	[克利佛]\n不然還能怎樣？一個年輕學者只因為不喜歡記載的歷史就堅持己見，在他們看來一定很荒唐吧。
+say	[Clever]\nAfter losing my mind due to the presentation's failure, I was imprisoned after spray painting all Yai's of Eclage with 'Eat dirt you Laphine Official Aacademy scumbags'. Well, I could have avoided being caught.	[克利佛]\n發表失敗之後我氣到失去理智，就在埃克拉珠所有的亞伊上噴了「守護精靈官方學會的人渣去吃土吧」，結果就被關了。唉，其實我本來可以不被抓到的。
+say	^000099This guy... He's a pit bull. ^000000\n^000099He's a pit bull to his roots.^000000	^000099這傢伙……是條鬥牛犬。^000000\n^000099骨子裡就是條鬥牛犬。^000000
+say	[Clever]\nHold on, the prison guard is looking this way. Let's see how he's doing and change the subject for a minute.	[克利佛]\n等等，獄卒在看這邊。我們看看他怎麼樣，先換個話題。
+say	Hold on, the prison guard is looking this way. Let's see how he's doing and change the subject for a minute.	等等，獄卒在看這邊。我們看看他怎麼樣，先換個話題。
+say	Hmm? It wasn't anything? I thought he had a problem with our having this conversation...	嗯？沒什麼事嗎？我還以為他對我們在聊天有意見……
+say	^000099(No, that's not it!! It's actually the opposite!)^000000	^000099（不，不是那樣！！剛好相反！）^000000
+say	[Clever]\nWell, let me make one thing clear. What I'm going to tell you from now, I never told anyone else until now.	[克利佛]\n好，有件事我先說清楚。我接下來要說的話，到現在為止從沒跟任何人說過。
+say	[Clever]\nIf you don't like something about it, or don't want to involve yourself, just forget everything I told you. But if my story interests you, or you have an inkling of desire to help me...	[克利佛]\n如果你有什麼不喜歡的，或是不想牽扯進來，就把我說的都忘了吧。但如果你對我的故事有興趣，或是有那麼一點想幫我……
+say	[Clever]\nCould you promise me that you'll keep everything that you hear from me a secret and help me out?	[克利佛]\n你能答應我，把從我這裡聽到的一切保密，並且幫我嗎？
+menu	I can't believe you.	我沒辦法相信你。
+menu	Well I got this far, I'll hear you out.	都到這一步了，我就聽你說吧。
+say	[Clever]\nThat's too bad. You are the only adventurer that I ever told this much. I guess I can't do much about it. Come back to me when you change your mind.	[克利佛]\n真可惜。你是我唯一說了這麼多的冒險家。我也沒辦法了。改變心意的話再來找我吧。
+say	[Clever]\nGreat. That's a deal. First, I thank you for this favor. I hope that home tree will have many blessings.	[克利佛]\n很好，一言為定。首先，謝謝你幫我這個忙。願家園樹賜你滿滿的祝福。
+say	The reason why Hiel was researching rift fragments is because he has the same goal as I do. ^000099He wants to resolve things by directly meeting the Laphines of the past by transcending the space-time continuum.^000000	希爾研究裂縫碎片的原因，跟我的目標一樣。^000099他想超越時空，直接去見過去的守護精靈，把事情解決。^000000
+say	[Clever]\nFor me, it is to find out the truth about history and for Hiel, it is to obtain one of the limited copies of the interior architectural planning of home tree.	[克利佛]\n對我來說，是要找出歷史的真相；對希爾來說，則是要拿到一本限量版的家園樹內部建築設計圖。
+menu	Somehow, it feels like Hiel's goal is different.	不知道為什麼，總覺得希爾的目標不太一樣。
+say	[Clever]\nLet him be. He's an engineer, so he has that passion only engineers have. While he sometimes lacks the sense of conventionality, but his ability as an engineer is considered outstanding.	[克利佛]\n隨他去吧。他是工程師，有工程師才有的熱情。雖然他有時缺乏常識，但他身為工程師的能力可是公認的頂尖。
+say	^000099Well, even a person like you are far from the normal Laphines, aren't you...? The thought just crosses my mind.^000000	^000099唉，就連你也離一般的守護精靈差得很遠吧……？腦中忽然閃過這個念頭。^000000
+say	[Clever]\nWhile we were talking about history this way, I bet the guy figured out dozens of ways to operate through and apply the dimensional rift.	[克利佛]\n我們在這邊聊歷史的時候，那傢伙大概已經想出幾十種操作、應用次元裂縫的方法了。
+say	[Clever]\nHe might be already talking about the engineering manual with the Laphines of the past.\nSince we're talking about this...	[克利佛]\n說不定他已經在跟過去的守護精靈討論工程手冊了。\n既然說到這裡……
+say	[Clever]\nI ask that you would use Hiel's rift tool to meet with the past's Etran and Laphines.	[克利佛]\n我想拜託你，用希爾的裂縫工具去見見過去的埃塔朗和守護精靈們。
+say	[Clever]\nAnd it's fine if they're trivial. I just ask that you would record them all in detail and get back to me.	[克利佛]\n再瑣碎的事也沒關係。只要把一切都詳細記下來，再回來告訴我就好。
+say	I ask that you would use Hiel's rift tool to meet with the past's Etran and Laphines.	我想拜託你，用希爾的裂縫工具去見見過去的埃塔朗和守護精靈們。
+say	You're here.	你來啦。
+say	[Clever]\nYes, did Hiel's research find good outcome?	[克利佛]\n怎樣，希爾的研究有好結果嗎？
+menu	Tell him about the things that happened.	把發生的事告訴他。
+say	[Clever]\nYes, I see.\nAs expected, the sacrifices of Etran and Robert, two young Donas, built this Eclage. Now it's for certain that the official history is recorded incorrectly.	[克利佛]\n嗯，原來如此。\n果然，是埃塔朗和羅貝勒這兩個年輕多納的犧牲，才建立了這座埃克拉珠。這下可以確定正史記載是錯的了。
+say	[Clever]\nThank you so much. {*} if it weren't for you, I wouldn't have been able to achieve my long-cherished wish.	[克利佛]\n真的很謝謝你。{*}，要不是有你，我也沒辦法實現多年來的心願。
+say	[Clever]\nOh, wait... The two friends reunited together again, right?	[克利佛]\n喔，對了……那兩個朋友後來又重逢了吧？
+menu	That I am not sure.	這我就不確定了。
+menu	I'm sure they would sometime soon, right?	我想他們總有一天會重逢的吧？
+say	[Clever]\nYes, I guess we wouldn't know that at this point.	[克利佛]\n是啊，現在我們也沒辦法知道。
+say	[Clever]\nWell, I guess that doesn't matter anymore!\nI feel like I accomplished something truly significant! Shall we sing?!	[克利佛]\n算了，那已經不重要了！\n我覺得自己完成了一件非常有意義的事！來唱首歌吧？！
+say	^000099I can see Etran's face through Clever's smile. This must be from the joy he's feeling.^000000	^000099從克利佛的笑容裡，我彷彿看見了埃塔朗的臉。這一定是他感受到的喜悅吧。^000000
+say	[Clever]\nThank you for hearing me out all this time. Thanks to you, after my release from prison, I have much to record into the history with full confidence. In return, I will pray for home tree's blessings.	[克利佛]\n謝謝你一直聽我說話。多虧了你，出獄之後我就有很多事可以充滿自信地寫進歷史了。我會為你祈求家園樹的祝福當作回報。
+say	^000099Upon receiving the blessings to home tree from Clever, you gained experience points and job experience points.^000000	^000099得到了克利佛為你祈求的家園樹祝福，獲得了基本經驗值和職業經驗值。^000000
+say	^000099Clever is diligently transcribing things on paper.^000000	^000099克利佛正埋頭在紙上抄寫東西。^000000
+say	[Hiel]	[希爾]
+say	It is said that the leaves from home tree have the length X with the average m and standard deviation of 4. If P(m<X<a)=0.3413 ... (Mumble mumble)	據說家園樹葉子的長度X，平均值為m、標準差為4。若P(m<X<a)=0.3413……（喃喃自語）
+say	^0000ffIt doesn't look like I'll understand anything he says. Let's get out of here.^000000	^0000ff看來他說什麼我都聽不懂。還是離開這裡吧。^000000
+say	Hmm? What brings a human traveler to my room? This is not a room that anyone can enter.	嗯？人類旅人來我房間做什麼？這裡可不是誰都能進來的。
+menu	I was referred to meet you here.	有人介紹我來找你。
+say	[Hiel]\nOh~ Someone referred you to me? Who was it? You better make sense, or I'll be sure to kick you out.	[希爾]\n喔～有人介紹你來？是誰？你最好說得通，不然我一定把你踢出去。
+say	[{*}]\n{*} referred me ({*}) to you.	[{*}]\n是{*}介紹我（{*}）來找你的。
+say	[Hiel]\nOh really? Give me a minute. I'm going to wrap up what I am doing and come back.	[希爾]\n喔，真的嗎？等我一下。我把手上的事告一段落就回來。
+say	[Hiel]\nI don't know that person! Aren't you suspicious!	[希爾]\n我不認識那個人！你很可疑喔！
+say	I don't really believe that you could have a normal conversation with the socially inept Clever, but I'll at least give you the benefit of the doubt. So, what did he tell you?	我實在不相信你能跟不擅交際的克利佛好好說上話，不過姑且相信你一次吧。那麼，他跟你說了什麼？
+menu	Forget this conversation.	當我沒說。
+say	How uninteresting. I'm busy so why don't you go on your way.	真無趣。我很忙，你走吧。
+say	I don't have much interest in the rumors about the royalty here.	我對這裡王室的傳聞沒什麼興趣。
+say	I don't even know how this gossip is going to useful for me. Is this all you talked about with Clever?	我也不知道這種八卦對我有什麼用。你跟克利佛就只聊了這些？
+say	The current name of the assistant chief of staff is not real?	現在副幕僚長的名字是假的？
+say	[Hiel]\nI mean, even so, how does that matter to me? I'd rather just continue my research.	[希爾]\n我是說，就算是那樣，跟我有什麼關係？我寧可繼續做我的研究。
+say	Hoh~ You really know how to find an interesting topic. As Clever may have told you, I have in my room a fragment of the dimensional rift.	喔～你還真會找有趣的話題。克利佛可能跟你說過了，我房間裡有一塊次元裂縫的碎片。
+say	^000099Hie, super excited, showed me a weird container filled with rubble and talked on and on for 30 minutes.^000000	^000099希爾興奮得不得了，拿出一個裝滿碎石的怪容器給我看，然後滔滔不絕地講了30分鐘。^000000
+say	^000099This is... irritating on a different level from Clever. I have to somehow stop his nonstop talking...^000000	^000099這傢伙……跟克利佛煩人的程度完全是不同層次。得想辦法讓他停下來才行……^000000
+menu	Ask about using the rift	問他怎麼使用裂縫
+menu	Ask how the fragment was obtained	問他碎片是怎麼拿到的
+menu	So what can you do with this?	那這東西能做什麼？
+say	Well, I am working on figuring that out. The past and the future. I just know for sure that you can trascend the conception of space and overcome the dimensional barriers.	嗯，我正在研究這個。過去和未來。我只確定一件事：可以超越空間的概念，突破次元的屏障。
+say	[Hiel]\nIf you can operate the rift fragment properly, it would not be very hard to meet ^000099historical figures of the past^000000.	[希爾]\n只要能正確操作裂縫碎片，要見到^000099過去的歷史人物^000000應該不是什麼難事。
+say	Not too long ago, there was a huge dimensional rift. Although, lots of Laphine soldiers are regulating the area now.	不久前出現過一道巨大的次元裂縫。不過現在有很多守護精靈士兵在管制那一帶。
+say	[Hiel]\nVery briefly, for research purposes, they allowed access to the area. That's when I slipped one for myself.	[希爾]\n他們為了研究，開放那一帶短暫進入，我就趁機偷偷摸了一塊回來。
+say	[Hiel]\nOf course, if this is discovered, I would immediately be jailed. So please don't let anyone else know.	[希爾]\n當然，要是被發現，我馬上就會被關。所以拜託別告訴任何人。
+say	Oh...\nHmm... (Deflate...)	喔……\n唉……（洩氣……）
+menu	Why are you getting down on yourself?	你怎麼突然垂頭喪氣的？
+say	[Hiel]\nYou see, I tried everything possible. Haha... This rift fragment won't listen to me at all. It is essentially void of any reaction.	[希爾]\n你看，我已經試過所有方法了。哈哈……這塊裂縫碎片完全不聽我的話，根本沒有任何反應。
+say	[Hiel]\nWhat I really desire is to witness with my own eyes the kind of chemical reaction given off by this metaphysical thing.	[希爾]\n我真正想做的，是親眼見證這個形而上的東西會產生什麼樣的化學反應。
+say	[Hiel]\nBut it's not like I have the necessary resources or information... (Mumble mumble)	[希爾]\n可是我既沒有需要的資源，也沒有相關資訊……（喃喃自語）
+say	^000099This guy's mood swings are insane!^000000\n^000099How does someone get so depressed so quickly?! ^000000	^000099這傢伙的情緒起伏也太誇張了！^000000\n^000099怎麼有人能這麼快就消沉下去啊？！^000000
+say	[Hiel]\nI heard that you human beings have succeeded in combining the right materials to create a reaction with the rift fragment. Is that true?	[希爾]\n聽說你們人類成功組合出適當的材料，讓裂縫碎片產生了反應。是真的嗎？
+menu	That's how I got here.	我就是這樣才來到這裡的。
+say	[Hiel]\nI guess those cats were right.	[希爾]\n看來那些貓說的是真的。
+menu	Cats?	貓？
+say	[Hiel]\nGuys who regarded themselves as former cat merchants came by here to sell books containing the knowledge of Midgard humans.	[希爾]\n有幾個自稱以前是貓商人的傢伙來過這裡，要賣記載米德加茲人類知識的書。
+say	[Hiel]\nAt that time, they told me that they knew the contents of humans' rift experiments, so I called them liars and kicked them out.	[希爾]\n那時他們說知道人類裂縫實驗的內容，我就罵他們騙子，把他們趕出去了。
+menu	Cats don't mess around with money.	貓在錢的事情上可不會亂來。
+say	[Hiel]\nOh, is that right? I guess what they said was true. I'm really sorry to ask you this favor, but would you mind retrieving that information from them?	[希爾]\n喔，是這樣嗎？看來他們說的是真的。真不好意思拜託你，可以幫我去向他們拿那份資料嗎？
+say	[Hiel]\nI would like to go myself, but as you can see, I have to continue my research... And... (Fidget fidget)	[希爾]\n我是很想自己去，但你也看到了，我得繼續研究……而且……（扭扭捏捏）
+say	Oh, are you here to help me out? I guess what they said was true. I'm really sorry to ask you this favor, but would you mind retrieving that information from them?	喔，你是來幫我的嗎？看來他們說的是真的。真不好意思拜託你，可以幫我去向他們拿那份資料嗎？
+menu	Hmm, I'd like to, but I'm busy myself...	嗯，我是很想幫忙，但我自己也很忙……
+menu	Sure, I'll go check it out.	好，我去看看。
+say	Oh... I guess it was too much to ask for. That's too bad then.	喔……看來是我要求太多了。那真可惜。
+say	Wow wow! Thank you so much! I'll return the favor by operating it together when the experiments are complete! In the meantime, I'll start preparing for material combination!	哇哇！真是太感謝你了！等實驗完成，我們一起操作當作回報！在那之前，我先開始準備組合材料！
+say	Cat merchants are stationed at various places in El Dicastes which is far east of Mora village. I am not exactly sure which of those really have that information...	貓商人駐守在草精族穆拉村遙遠東方的艾爾迪卡斯特各處。我也不確定到底是哪一隻真的有那份資料……
+say	Did you find something out?	你有查到什麼嗎？
+menu	Tell him about the materials necessary.	把需要的材料告訴他。
+say	[Hiel]\nI see, both Dark Debris and Gem Stone are unfamiliar to me. Could it be that my work was just impossible to begin with...?	[希爾]\n原來如此，黑暗殘骸和魔力礦石我都沒見過。難道我的研究從一開始就是不可能的……？
+menu	It does seem impossible. You should give up.	看起來確實不可能。你放棄吧。
+menu	I already brought them for you.	我已經幫你帶來了。
+menu	I will try obtaining them for you.	我會試著幫你弄到。
+say	I see, I guess changing the very physics is an impossible thing...	原來如此，要改變物理法則本身果然是不可能的……
+say	Would you do that for me?? If so, I have nothing more to ask!	你願意幫我嗎？？那我就沒什麼好要求的了！
+say	Ooo, so this is what is called Dark Debris. I'm so glad that I can continue my experiments.	喔喔，原來這就是所謂的黑暗殘骸。真高興我可以繼續做實驗了。
+menu	I didn't say that I'd just give them to you.	我可沒說要直接給你。
+menu	Give the materials to him.	把材料交給他。
+say	How ruthless... Saying that he won't give them after showing them to me.	好狠……拿給我看了又說不給。
+say	Wow~ This will be a big step forward in the scientific progress among the Laphines. I pray for your home tree's blessings.	哇～這會是守護精靈科學進步的一大步。願家園樹祝福你。
+say	^000099Upon receiving Scientist Hiel's blessings to home tree, you gained experience points and job experience points.^000000	^000099得到了科學家希爾為你祈求的家園樹祝福，獲得了基本經驗值和職業經驗值。^000000
+say	Wait, but where is the material you are talking about? I don't see it.	等等，你說的材料在哪裡？我沒看到啊。
+say	Hmm... But this is very strange. I arranged them exactly the way it says on the documents, but why isn't there any reaction?	嗯……可是這太奇怪了。我完全照文件上寫的排好了，為什麼一點反應都沒有？
+say	[Hiel]\nHmm. Is it this way? No, that's not it. Is it this way? Okay here. We'll put this guy over here. And there.	[希爾]\n嗯，是這樣嗎？不，不對。是這樣嗎？好，這裡。這傢伙放這邊。還有那邊。
+say	[Hiel]\nAhh~ Why isn't this working! You, you have to react when I place you like this!! Ahh nothing is working! Whoa, it slipped from my hand! (CLASH)	[希爾]\n啊～為什麼沒用啊！你、你被我這樣擺就該起反應啊！！啊，什麼都沒用！哇，手滑了！（匡啷）
+say	^000099Hiel, moving wildly for lack of reaction, dropped the Dark Debris to the floor. At this rate, it might shatter...^000000	^000099希爾因為沒反應而手忙腳亂，把黑暗殘骸掉到了地上。再這樣下去可能會摔碎……^000000
+menu	I grabbed it before it dropped to the floor.	在它掉到地上之前接住它。
+say	[{*}]\nHey, how can you handle something like this so carelessly! This is hard to find!	[{*}]\n喂，這種東西怎麼能這麼粗手粗腳！這很難找耶！
+say	^000099As soon as the Dark Debris was placed in the middle of Hiel's arrangement, everything went dark and a strange voice appeared out of nowhere.^000000	^000099黑暗殘骸一被放到希爾排列的正中央，四周頓時一片漆黑，不知從哪裡傳來一個奇怪的聲音。^000000
+say	[????]\nOk, let's say that you restore home tree first. Then what? What are you going to do about all of the energy it's going to suck from the land?	[？？？？]\n好，就算你先讓家園樹復甦好了。然後呢？它會從土地吸走那麼多能量，你打算怎麼辦？
+say	[????]\nYou might be right. To restore home tree, we will probably need a life force that is beyond our imagination. But even so, home tree must be revived.	[？？？？]\n也許你說得對。要讓家園樹復甦，大概需要超乎想像的生命力。但就算是這樣，家園樹也一定要復活。
+say	[????]\nThen what are you going to do about all the other living creatures? The land might grow barren for at least decades, or even centuries. Are things aside from home tree not even considered living?	[？？？？]\n那其他生物怎麼辦？土地可能會荒蕪至少幾十年，甚至好幾百年。除了家園樹以外的東西，難道都不算生命嗎？
+say	[????]\nEven if you sustain other life forms, it won't be for long without home tree. We have to tolerate the immediate losses. Don't you know that, Etran?!	[？？？？]\n就算你讓其他生命延續下去，沒有家園樹也撐不了多久。我們必須忍受眼前的損失。埃塔朗，這你不懂嗎？！
+say	[????]\nSure, it would be easy to restore the land after we revive home tree!	[？？？？]\n當然，等家園樹復活之後，要讓土地恢復是很容易！
+say	[????]\nBut do we even have the right to let all other life forms die while we wait until home tree revives?	[？？？？]\n可是在等家園樹復活的期間，我們有權利讓其他所有生命死去嗎？
+say	[????]\nI don't think anyone has that right! No one!	[？？？？]\n我認為沒有人有那種權利！沒有任何人！
+say	[????]\nYou are dreaming big, Etran. In any case, this isn't something that we can solve by arguing. I'm going to follow the decision of the Elder Assembly.	[？？？？]\n你的夢想太遠大了，埃塔朗。總之，這不是吵架能解決的事。我會遵從長老議會的決定。
+say	Did you see that just now?! The weird sounds. Ahhh~ I'm an engineer who does not believe in spiritual things. Is it because I haven't studied enough? How could there be such an illogical occurrence?!	你剛才看到了嗎？！那個奇怪的聲音。啊啊～我可是不相信靈異現象的工程師。是因為我讀得不夠多嗎？怎麼會發生這麼不合邏輯的事？！
+menu	Tell him what was seen.	把看到的事告訴他。
+say	[Hiel]\nYes, what I heard was the same. I don't know what that was. And I never heard anything about reviving a home tree.	[希爾]\n對，我聽到的也一樣。我不知道那是什麼。而且我從沒聽說過讓家園樹復活這種事。
+say	[Hiel]\nOk, there's no other way. If it's not of our imagination, we have to confirm it again to identify what that sound really was. We have to make sure that it's just just some hallucinations.	[希爾]\n好，沒別的辦法了。如果那不是我們的幻想，就得再確認一次，搞清楚那個聲音到底是什麼。必須確定那不只是幻聽。
+say	^000099Hiel took more time to rethe arrangements = but the rift fragment did not react to any of his movements.^000000	^000099希爾又花了更多時間重新排列，但裂縫碎片對他的任何動作都沒有反應。^000000
+say	[Hiel]\nLooks like whatever I do won't let it react. Do you want to give it a try yourself?	[希爾]\n看來不管我怎麼弄，它都不會有反應。你要不要自己試試看？
+say	Looks like whatever I do won't let it react. Do you want to give it a try yourself?	看來不管我怎麼弄，它都不會有反應。你要不要自己試試看？
+say	I don't think this is anything spiritual, but rather a moment from the past.	我不覺得這是什麼靈異現象，倒比較像是過去的某個瞬間。
+menu	Do you have an idea of whose those voices may be?	你知道那些聲音可能是誰的嗎？
+say	[Hiel]\nNo, no, I have no historical knowledge. But I do have a friend who is truly an expert in that field. He's also the person you met recently.	[希爾]\n不不，我完全沒有歷史知識。不過我有個朋友，是這方面真正的專家。就是你最近見過的那個人。
+menu	Oh... You don't mean Clever..?	喔……你該不會是說克利佛吧……？
+say	[Hiel]\nYeah, that's him. He really has problems with his social skills that left him in prison. In historical knowledge, he is truly unparallel.	[希爾]\n對，就是他。他的社交能力真的有問題，所以才會被關進監獄。但說到歷史知識，他真的無人能比。
+say	[Hiel]\nIf you want to figure out more about the content of that dialogue, it would be better to go and ask him. In the meantime, I'll analyze the arrangement of this.	[希爾]\n如果你想多了解那段對話的內容，最好去問他。這段期間，我來分析這個的排列方式。
+say	If you would like to find out more about the dialogue heard in the reaction, go talk to Clever in prison. He is far better than I am in that field.	如果你想多了解反應時聽到的對話，就去監獄找克利佛吧。這方面他比我強太多了。
+say	While you are gone, I tried constructing a portable rift reactor, but I think there is a slight problem.	你不在的時候，我試著做了一台攜帶式裂縫反應機，不過好像有點小問題。
+menu	A slight problem?	有點小問題？
+say	[????]\nWho in the world are you! How are you looking just like me? Answer me! Are you an imposter established by the Elder Assembly to be used after assassinating me?!	[？？？？]\n你到底是誰！為什麼長得跟我一模一樣？回答我！你是長老議會安排的冒牌貨，打算暗殺我之後頂替我嗎？！
+say	[Hiel]\nExcuse me, please calm down and listen to me. My name is Hiel and the Elder Assembly no longer exists in the world.	[希爾]\n不好意思，請冷靜聽我說。我叫希爾，長老議會在這世上已經不存在了。
+say	[Hiel]\nYou see... This is very complicated to explain... Where do I start...	[希爾]\n那個……這解釋起來非常複雜……該從哪裡說起呢……
+say	^000099A Dona that looks surprisingly similar to Hiel (^990000Although he seems so much more dignified...^000099) is holding Hiel by his collar. Who could that Dona be?^000000	^000099一個長得跟希爾驚人相似的多納（^990000雖然看起來威嚴得多……^000099）正揪著希爾的衣領。那個多納會是誰呢？^000000
+menu	I'm sorry, but who are you?	不好意思，請問你是誰？
+say	[????]\nMy name is ^000099Robert^000000.\nI am a high-level Laphine Life Restorer. How are you related to this look-alike of mine?	[？？？？]\n我叫^000099羅貝勒^000000。\n是高階的守護精靈生命修復者。你跟這個長得像我的傢伙是什麼關係？
+say	^000099Robert?... Is this the Life Restorer whose sillouette I've been seeing all this time?^000000	^000099羅貝勒？……就是我一直看到身影的那位生命修復者嗎？^000000
+menu	Explain the situation until now.	說明到目前為止的狀況。
+say	[Robert]\nHmm, this is very difficult for me to comprehend. So you are saying that you are from thousands of years away? My head is beginning to hurt.	[羅貝勒]\n嗯，這實在讓我很難理解。你是說你們來自好幾千年之後？我頭開始痛了。
+say	[{*}]\nYes, but if I were to let you know another thing...	[{*}]\n是的，不過我還要告訴你一件事……
+say	[{*}]\nThe engineer scientist Hiel and Sir Robert are very similar in appearance, but the way he carries himself is extremely different. So please refrain yourself from stating that the two look alike. It hurts me to listen.	[{*}]\n工程科學家希爾和羅貝勒先生外表雖然很像，但舉止氣質完全不同。所以請別再說你們兩個長得像了，我聽了很難受。
+say	[Robert]\nI thought I was looking into a mirror.	[羅貝勒]\n我還以為自己在照鏡子。
+say	[Hiel]\nTo hear that we are so different in quality, I am quite offended... At any rate, let me explain the current situation.	[希爾]\n聽到我們的品格差這麼多，我還真有點受傷……總之，讓我說明一下目前的狀況。
+say	^000099Hiel added his explanation of his research up to now. Robert seemed to follow most of the story.^000000	^000099希爾補充說明了他到目前為止的研究。羅貝勒似乎大致聽懂了。^000000
+say	[Hiel]\nThat's the basic gist. Anyways, I'm having trouble remaining calm. I can't believe you, Sir Robert, really existed.	[希爾]\n大致就是這樣。話說，我實在沒辦法保持冷靜。真不敢相信羅貝勒先生您真的存在。
+say	[Hiel]\nYou are like a legend to all engineering scientists. It's almost difficult to believe a person like you existed in the past.	[希爾]\n您對所有工程科學家來說就像傳說一樣。實在很難相信過去真有您這樣的人。
+say	[Hiel]\nIt's just so incredible how you were able to construct home tree in its amazing form by amalgamating the life and the setting.	[希爾]\n您能融合生命與環境，打造出那麼驚人的家園樹，實在太不可思議了。
+say	[Robert]\nhome tree... I can't believe it grew back... It was nearly an impossible task. It has restored to its full form in the future of thousands of years later?	[羅貝勒]\n家園樹……真不敢相信它又長回來了……那幾乎是不可能的任務。在好幾千年後的未來，它完全恢復原貌了嗎？
+menu	It's true. I can show it to you if you'd like.	是真的。如果你想看，我可以帶你去看。
+say	[Robert]\nI thought it was impossible. In the end, it actually succeeded in the future. Please take me to home tree immediately! If you lied to me, I won't let you off easy.	[羅貝勒]\n我還以為那是不可能的。結果在未來真的成功了。請馬上帶我去看家園樹！要是你騙我，我可不會輕易放過你。
+say	His personality is like fire. If you would like to lead the way to home tree, please exit this place and go to the center of the plaza.	他的個性真是火爆。如果你要帶他去看家園樹，請離開這裡，到廣場中央去。
+say	Hmm... I think this is the problematic area here. Darn, I should have had studied more.	嗯……我想問題就出在這裡。可惡，早知道就多讀點書了。
+menu	Robert disappeared during the conversation.	羅貝勒在對話途中消失了。
+say	[Hiel]\nOh, that error. Hoh... Oh no! It's a problem that I did not anticipate.	[希爾]\n喔，那個錯誤啊。呵……糟了！這是我沒料到的問題。
+menu	That sounds very risky...	聽起來很危險……
+say	[Hiel]\nAhahhaa, no, it's not like that. I just found out a few minor problems while operating the portable rift reactor.	[希爾]\n啊哈哈哈，不不，不是那樣啦。只是操作攜帶式裂縫反應機時，發現了幾個小問題。
+say	[Hiel]\nThis thing is made portable, so the output is not very strong. In other words, the range of reaction is very limited.	[希爾]\n這台是做成攜帶式的，所以輸出功率不太強。換句話說，反應範圍非常有限。
+say	[Hiel]\nTo find Sir Robert, this machine's chronological frequency is set at the time right when we encountered him. We will be able to meet him many times over.	[希爾]\n為了找到羅貝勒先生，這台機器的時間頻率設定在我們遇到他的那個時間點。我們可以見到他很多次。
+say	[Hiel]\nThe only problem is that... it has to be at a designated location.	[希爾]\n唯一的問題是……必須在指定的地點才行。
+menu	Does that mean it can't be at any other location?	意思是不能在其他地方使用嗎？
+say	[Hiel]\nI think so, according to my estimation. Entities with life cannot communicate beyond the range of this reactor while inanimate objects are not affected the same way.	[希爾]\n依我的推算應該是這樣。有生命的個體無法在反應器範圍外溝通，但無生命的物體就不受同樣的影響。
+say	[Hiel]\n^000099(Holding up a very worn out pen)^000000 The pen that Sir Robert was using is still here as proof even though we lost contact with him.	[希爾]\n^000099（舉起一支非常破舊的筆）^000000就算我們跟羅貝勒先生失去聯繫，他用過的筆還留在這裡，這就是證據。
+say	^000099When did he steal that... ^000000	^000099他什麼時候偷拿的……^000000
+menu	Then could we also meet his contemporary, Etran?	那我們也能見到跟他同時代的埃塔朗嗎？
+say	[Hiel]\nTheorectically, we could. However, we have to go to the location where he may have been. No matter how many times we operate this reactor here, we can only meet Robert.	[希爾]\n理論上可以。不過我們得去他可能待過的地方。不管在這裡啟動這台反應器幾次，都只能見到羅貝勒。
+say	[Hiel]\nWe could expand this machine's output to increase the range, but at this time it's not possible. We can't do much else for now.	[希爾]\n我們可以加大這台機器的輸出來擴大範圍，但目前辦不到。現在也沒有其他辦法了。
+menu	I see, that's too bad.	原來如此，真可惜。
+menu	Would you let me see that reactor for a minute?	可以讓我看一下那台反應器嗎？
+say	[Hiel]\nI don't know how long it will take. It would be difficult to meet Etran and Robert simultaneously for now.	[希爾]\n我不知道要花多久時間。目前很難同時見到埃塔朗和羅貝勒。
+say	[Hiel]\nYou are not thinking of taking this out to Bifrost, are you? I think you are taking things too far. It's probably too dangerous.	[希爾]\n你該不會想把這個帶去彩虹橋吧？我覺得你太過頭了。那大概太危險了。
+menu	I am a person who made it all the way here alive and well.	我可是一路平安無事地走到這裡的人。
+menu	Don't you want to test out your theory?	你不想驗證你的理論嗎？
+say	[Hiel]\nNo, I'm not worried about you. I'm worried that this precious reactor will break.\nWho's worrying about you?	[希爾]\n不，我不是擔心你。我是擔心這台珍貴的反應器會壞掉。\n誰在擔心你啊？
+say	[Hiel]\nHmm...	[希爾]\n嗯……
+say	[Hiel]\nArg...\n(It is so obvious that Hiel is genuinely in a dilemma)	[希爾]\n唔……\n（看得出希爾真的非常左右為難）
+say	Surely, it is dangerous. But what you're saying is right. The engineer's blood that runs through me wants to test this machine out.	確實很危險。不過你說得沒錯。我身上流的工程師之血，也想測試這台機器。
+say	[Hiel]\nArg. Well, it can't be helped! Please be careful with this! While I do have a spare, that's the only one with the correct chronological frequency settings!	[希爾]\n唔，好吧，沒辦法了！請小心使用！雖然我還有備用的，但設定好正確時間頻率的就只有這一台！
+say	^000099Hiel's rift reactor was obtained. The energy from the reactor feels like it's channeling through the body.	^000099取得了希爾的裂縫反應機。感覺反應器的能量在體內流動。
+say	You gained experience points and job experience points.^000000	獲得了基本經驗值和職業經驗值。^000000
+say	Please handle the reactor with care. That's the only one we can use at this time...	請小心處理反應器。目前能用的就只有那一台……
+say	You're back. {*} While you were gone, I added various functionalities onto the spare rift reactor.	你回來啦。{*}你不在的時候，我在備用的裂縫反應機上加了各種功能。
+say	[Hiel]\nNow the rift will react wherever you are at the speed of light. Also infinite data transfer is now made available. Ah, what should I call this?	[希爾]\n現在不管你在哪裡，裂縫都會以光速產生反應。而且還能無限傳輸資料了。啊，該給它取什麼名字好呢？
+menu	Can we obtain a leaf of home tree?	我們能拿到家園樹的葉子嗎？
+say	[Hiel]\nHuh? Even if the reactor were to be very capable, it can't possibly do something like creating a home tree leaf. That just couldn't be. This is merely a communicator.	[希爾]\n咦？就算反應器的功能再強，也不可能做出家園樹的葉子這種東西。那是不可能的。這只是一台通訊器。
+menu	Explain to him the promise made with Etran.	跟他說明和埃塔朗的約定。
+say	[Hiel]\nHmm, even so, that's very difficult. Any action that harms a home tree leaf is illegal in Eclage. The consequence is immediate exile.	[希爾]\n嗯，就算是這樣，那也非常困難。在埃克拉珠，任何傷害家園樹葉子的行為都是違法的。下場是立刻被流放。
+say	[Hiel]\nBesides, dried up home tree leaves don't just drop to the ground, but transform into life energy and spread throughout the land. It's impossible to even pick them up as dried leaves.	[希爾]\n而且家園樹枯掉的葉子不會直接掉到地上，而是會化為生命能量散布到整片土地。連要撿起枯葉都不可能。
+say	[Hiel]\nHmm... I wonder if there's a way.	[希爾]\n嗯……不知道有沒有辦法。
+say	[Hiel]\nHmm...Hmm...	[希爾]\n嗯……嗯……
+say	[Hiel]\nMaybe...\nThis is just a maybe.	[希爾]\n說不定……\n只是說不定喔。
+say	[Hiel]\nIt won't be illegal if the creator of home tree himself hands you its leaf.	[希爾]\n如果是家園樹的創造者親手把葉子交給你，就不算違法了。
+menu	You mean Robert?	你是說羅貝勒？
+say	[Hiel]\nThat's right. I don't know why I didn't think of that earlier. If it's Robert who gives you the home tree leaf, it would be perfectly fine.	[希爾]\n沒錯。我怎麼沒早點想到呢。如果是羅貝勒給你家園樹的葉子，那就完全沒問題了。
+say	[Hiel]\nLet's try channeling our way to Robert. Well... This isn't exactly to test out the machine's new functionality. (Hesitating)	[希爾]\n我們試著連線到羅貝勒那邊吧。那個……我可不是為了測試機器的新功能喔。（支支吾吾）
+menu	I'll look for another way.	我再找找其他辦法。
+menu	Let's try communicating with Robert.	試著跟羅貝勒通訊吧。
+say	[Hiel]\nHmm, that's too bad. If you are thinking of attacking home tree, it's way too dangerous. You'll just be jailed.	[希爾]\n嗯，真可惜。如果你想攻擊家園樹，那實在太危險了。你只會被關進監獄。
+say	[Hiel]\nAlright!! Awesome, awesome!\nNow, shall we start our communication? Place your hand on the reactor here.	[希爾]\n好耶！！太棒了，太棒了！\n那我們開始通訊吧？把手放在這台反應器上。
+say	Focus on the rift reactor.	集中精神在裂縫反應機上。
+say	It always feels like looking into a mirror whenever I meet Sir Robert...	每次見到羅貝勒先生，都覺得像在照鏡子……
+menu	Not in the least bit delightful...	一點都不令人開心……
+say	[Hiel]\nI only met him twice, and I feel really familiar and somewhat nostalgic when I meet him. I don't know how to call it. It's just a very familiar feeling.	[希爾]\n我才見過他兩次，每次見面卻都覺得很熟悉，有點懷念。我不知道該怎麼形容，就是一種很熟悉的感覺。
+say	[Hiel]\nOh, anyways, don't you lose your focus on the reactor. It is currently connecting.	[希爾]\n喔，總之，別讓注意力離開反應器。現在正在連線中。
+say	Hey hey~ Now it's almost complete.	嘿嘿～現在快完成了。
+say	[Hiel]\nThe current range of this reactor surpasses Eclage and reaches Bifrost.	[希爾]\n這台反應器現在的範圍已經超過埃克拉珠，延伸到彩虹橋了。
+say	[Hiel]\nIf I modify it a bit, I am sure I could even freely select the time point of interest.	[希爾]\n只要稍微改造一下，我相信連想去的時間點都能自由選擇。
+menu	Etran wanted me to thank you on his behalf.	埃塔朗要我代他向你道謝。
+say	[Hiel]\nReally? I'm glad... I would like to one day help Sir Etran and Sir Robert to reunite within this reactor.	[希爾]\n真的嗎？太好了……希望有一天，我能幫埃塔朗先生和羅貝勒先生在這台反應器裡重逢。
+say	^000099Instantly, Hiel's smile reminded me of Robert. I must have been in the moment.^000000	^000099那一瞬間，希爾的笑容讓我想起了羅貝勒。一定是我太投入了。^000000
+say	Oh, hello~ I'm busy as usual, ahah.	喔，你好～我還是一樣很忙，啊哈。
+menu	I just came by to say hi.	我只是來打個招呼。
+menu	Ask to modify Etran's necklace.	請他改造埃塔朗的項鍊。
+say	[Hiel]\nWell, there's really nothing else to improve. I'll let you, {*}, especially to use this whenever you want.	[希爾]\n嗯，真的沒什麼可以再改良的了。{*}，我特別讓你隨時都能使用這個。
+say	[Hiel]\nPlease come anytime to use it. I made it to reach a variety of time channels, but I don't exactly know what will come of it myself.	[希爾]\n歡迎隨時來用。我讓它能連上各種時間頻道，不過會連到什麼，我自己也不太清楚。
+say	[Hiel]\nYou mean Sir Etran's keepsake? I could try to utilize a special magic power stone to imbue the desired effects, but it is an expensive material costing 10 Splendide Coins...	[希爾]\n你是說埃塔朗先生的遺物？我可以試著用特殊的魔力石賦予你想要的效果，但那是很貴的材料，要10個史波浪壯麗硬幣……
+menu	I guess I'll come back next time...	我下次再來好了……
+menu	I have the necessary coins.	我有需要的硬幣。
+say	Sure, let me know when you have them ready. I'll imbue the desired effects.	好，準備好了再告訴我。我會幫你賦予想要的效果。
+say	Oh ok, then should we try imbuing the effects? This process isn't my specialty so I'm a bit nervous, but... hahaha...	喔，好，那我們試著賦予效果吧？這不是我的專長，所以有點緊張……哈哈哈……
+menu	I'll do it next time~	下次再說吧～
+menu	Imbue Physical Ability	賦予物理能力
+menu	Imbue Magical Ability	賦予魔法能力
+menu	Imbue Ranged Ability	賦予遠距離能力
+menu	Imbue Recovering Ability	賦予恢復能力
+say	Sure, let me know when you have them ready. I'll restore its effects.	好，準備好了再告訴我。我會恢復它的效果。
+say	It looks like you don't have enough coins. I would like to take care of it for you, but the material is just way too expensive...	你的硬幣好像不夠。我是很想幫你處理，但材料實在太貴了……
+say	You don't seem to carry Etran's keepsake with you right now.	你身上好像沒帶著埃塔朗的遺物。
+say	The effect was imbued successfully.	成功賦予效果了。
+say	Hmm, what else should I fix. I should have had studied more...	嗯，還有什麼要修的呢。早知道就多讀點書了……
+say	It seems like my possessions are too heavy. Let's try again after lightening the load.	身上的東西好像太重了。減輕負重後再試一次吧。
+say	^000099He is busy fighting against Ford. If no one stops this fight, it might be impossible to ever talk to him again.^000000	^000099他正忙著跟福特打架。如果沒人阻止這場架，可能永遠都沒辦法跟他說話了。^000000
+say	[Shelby]\nHuh?\nWhere did you find that canned food?	[薛爾比]\n咦？\n你在哪裡找到那個罐頭的？
+menu	I got it for myself.	我自己要吃的。
+menu	I brought it for you guys.	我是帶來給你們的。
+say	[Shelby]\nYou are a human being and you eat canned food? What are you doing?	[薛爾比]\n你是人類還吃罐頭？你在搞什麼？
+say	[Ford]\nShelby is looking away!! Ford doesn't miss this chance! (Pow pow)	[福特]\n薛爾比在看別的地方！！福特不會錯過這個機會！（砰砰）
+say	[Shelby]\nOw~ This useless cat!!	[薛爾比]\n痛～你這隻沒用的貓！！
+say	^000099The fight continues. If no one stops this fight, it might be impossible to ever talk to him again.^000000	^000099架還在繼續打。如果沒人阻止這場架，可能永遠都沒辦法跟他說話了。^000000
+say	[Shelby]\n should I really receive this from you?......	[薛爾比]\n我真的可以收下你的東西嗎？……
+menu	Forget it if you don't want it.	不要的話就算了。
+menu	Yeah of course~	當然囉～
+say	[Shelby]\nNah, I'm just kidding! Why would I?	[薛爾比]\n沒有啦，開玩笑的！我怎麼會不要？
+say	[Shelby]\nAlright. What is it that you want? Is it what you asked earlier, about dimensional rift fragment?	[薛爾比]\n好吧。你想要什麼？是剛才問的那個，次元裂縫碎片的事嗎？
+menu	Ask about activating the rift fragment.	問他怎麼啟動裂縫碎片。
+say	[Shelby]\nI see, that is what you wanted. It was really difficult to find out since even Midgard scientists try to keep the information away from everyone. Although the information itself was relatively simple compared to the security for it.	[薛爾比]\n原來你要的是這個。就連米德加茲的科學家都想對所有人隱瞞這份資訊，所以真的很難查到。不過比起保密的程度，資訊本身倒是相對簡單。
+say	[Shelby]\nFirst, to activate the dimensional rift fragment, you need ^0000991 Dark Debris ^000000 to serve as a host. Since the fragment reacts with Moroq's body, you need something that at least resembles it.	[薛爾比]\n首先，要啟動次元裂縫碎片，需要^0000991個黑暗殘骸^000000當作宿主。因為碎片會跟魔王夢羅克的身體起反應，所以至少需要類似的東西。
+say	[Shelby]\nIf you have Dark Crystal, you could exert a greater force, but I could not attain that combination method.	[薛爾比]\n如果有黑色水晶，就能發揮更強的力量，但我沒辦法查到那種組合方法。
+say	[Shelby]\nIf I were to arrange all of the ingredients, you need ^0000991Dark Debris ^000000in addition to ^000099Red/Yellow/Blue Gemstones, 2 of each^000000.	[薛爾比]\n要我整理所有材料的話，你需要^0000991個黑暗殘骸^000000，再加上^000099紅色／黃色／藍色魔力礦石各2個^000000。
+menu	Why do you need gemstones?	為什麼需要魔力礦石？
+say	[Shelby]\nWhen you create a reaction with rift fragment with the Dark Debris as the host, the surrounding is placed under much metaphysical force. At that time, if you don't have something to offthat side effect = what would happen?	[薛爾比]\n以黑暗殘骸為宿主讓裂縫碎片起反應時，周圍會受到強大的形而上力量影響。那時候如果沒有東西抵銷副作用，會發生什麼事？
+say	[Shelby]\nYou probably have seen it before. Like the dimensional rift found in Morocc, the area surrounding it deteriorates. The sacrificial fodder to prevent that are the gemstones.	[薛爾比]\n你大概見過吧。就像夢羅克發現的次元裂縫那樣，周圍的地區都會惡化。用來防止這種情況的犧牲品，就是魔力礦石。
+say	[Shelby]\nNow, did I explain that enough? But why are you trying to activate such dangerous items as rift fragments? Are you trying to hold a ritual of summoning from hell or something?	[薛爾比]\n好，我解釋得夠清楚了吧？不過你為什麼要啟動裂縫碎片這麼危險的東西？難道你想舉行什麼從地獄召喚惡魔的儀式嗎？
+menu	First hand him the canned food.	先把罐頭交給他。
+say	[Shelby]\nHmm? What happened to the canned food you had until a minute ago? Why are your hands empty now?	[薛爾比]\n嗯？你剛才還拿著的罐頭呢？怎麼現在兩手空空？
+say	[Shelby]\nOh! Thanks! This is the first time to receive salary from a human being. I bless your future in the name of the Leopard God.	[薛爾比]\n喔！謝啦！這是我第一次從人類那裡拿到薪水。我以豹神之名祝福你的未來。
+say	^000099Shelby's chubby front paw pats your back to bless you. You gained experience points and job experience points.^000000	^000099薛爾比用胖嘟嘟的前爪拍拍你的背祝福你。獲得了基本經驗值和職業經驗值。^000000
+say	[Shelby]	[薛爾比]
+say	Hmm\nIf you want cat merchant service, you should look for the agent, not me.	嗯\n如果你要找貓咪手服務，應該去找代理人，不是找我。
+menu	What an interesting cat.	真是隻有趣的貓。
+say	[Shelby]\nWhy? Is it weird to see me after seeing all the cats that are so polite and overly excited?	[薛爾比]\n怎樣？看過那麼多彬彬有禮又過度興奮的貓之後，看到我覺得很奇怪嗎？
+say	[Shelby]\nMeow~ How are youeow~ I really liked canned fisheow~!!...Is this what you wanted?	[薛爾比]\n喵～你好喵～我最喜歡魚罐頭了喵～！！……你想看的是這樣嗎？
+say	[Shelby]\nJust because we are cats, it doesn't mean we are all the same. I'm also really depressed right now, so it's probably best for you to look for other cats to help you.	[薛爾比]\n就算我們都是貓，也不代表大家都一樣。我現在心情也很差，你最好去找其他貓幫忙。
+menu	Ask about dimensional rift fragments	問他次元裂縫碎片的事
+say	[Shelby]\nHaha, I can't believe you are asking a cat about that. Our science is not something a lot of people pay attention to. We have our biggest interest in commerce and fishery.	[薛爾比]\n哈哈，真不敢相信你會拿這種事來問貓。我們的科學沒什麼人在注意。我們最有興趣的是做生意和捕魚。
+say	[Shelby]\nHere's an advice. Don't waste your time with me. Look for other people to help you out.	[薛爾比]\n給你個建議。別在我身上浪費時間了，去找別人幫你吧。
+say	Here's some advice. Don't waste your time with me. Look for other people to help you out.	給你個建議。別在我身上浪費時間了，去找別人幫你吧。
+say	Let me remind you before you forget, the materials you need to activate the rift fragment are ^000099 1 Dark Debris, 2 of each red/yellow/blue Gemstone^000000.	怕你忘記，我再提醒你一次，啟動裂縫碎片需要的材料是^0000991個黑暗殘骸、紅色／黃色／藍色魔力礦石各2個^000000。
+say	Hey~ Did you do the past experiment well?	嘿～過去的實驗做得還順利嗎？
+say	Hmm? What's wrong?	嗯？怎麼了？
+say	^000099He is busy fighting against Shelby. If no one stops this fight, it might be impossible to ever talk to him again.^000000	^000099他正忙著跟薛爾比打架。如果沒人阻止這場架，可能永遠都沒辦法跟他說話了。^000000
+say	[Ford]	[福特]
+say	^000099Tendery Brand Canned Foods^000000, which are used as salaries, are not being released. Ford is sad. ^000099Shelby^000000 over there also seem depressed~.	拿來當薪水的^000099坦德利牌罐頭^000000一直沒發下來。福特好難過。那邊的^000099薛爾比^000000好像也很沮喪～。
+say	[Shelby]\nShut up Ford!!	[薛爾比]\n閉嘴，福特！！
+menu	Ask about the dimensional rift.	問他次元裂縫的事。
+say	[Ford]\nMeow?\nFord doesn't know a difficult thing like that. Ford knows sardines well! Also mackerels! ^000099Dimension... Stuff Shelby knows better!^000000 But Shelby isn't working because he's a down. I don't either!!	[福特]\n喵？\n那麼難的事福特不知道。福特很懂沙丁魚！還有鯖魚！^000099次元……那種東西薛爾比比較懂！^000000可是薛爾比心情不好，不肯工作。福特也不要！！
+say	^000099You hear the sound of two cats fighting.^000000	^000099傳來兩隻貓打架的聲音。^000000
+say	You gave us salary! You are kind! Shelby likes you too! We don't have to starve anymore!	你給我們發薪水了！你是好人！薛爾比也喜歡你！我們再也不用餓肚子了！
+say	[Shelby]\n...	[薛爾比]\n……
+say	^000099Seeing how Shelby isn't screaming at Ford, he really must be in a good mood now.^000000	^000099薛爾比沒有對福特大吼大叫，看來他現在心情真的很好。^000000
+say	I've never seen you before... Are you a visitor?	我沒見過你……你是訪客嗎？
+say	I see, I don't think I ever saw you on our visitor's list. Who are you visiting?	原來如此，我好像沒在訪客名單上看到你。你要探望誰？
+say	^000099{*}^000000? ... That means...	^000099{*}^000000？……那就是說……
+say	[Clever]\nHuh? I've got a visitor? Yahoo! It's a visit! Yay~	[克利佛]\n咦？有人來看我？呀呼！有人來探監！耶～
+say	[Prison Guard]\nAhh...	[獄卒]\n唉……
+say	^000099The guard's expression grows dim. He looks so terrible upon just mentioning the name Clever...^000000	^000099獄卒的表情黯淡下來。光是提到克利佛這個名字，他就一臉痛苦……^000000
+say	[Prison Guard]\nWell, on the list at least... It doesn't seem like there is a visit scheduled with Clever...	[獄卒]\n那個，至少名單上……好像沒有安排跟克利佛的會面……
+say	[Clever]\nHey~ Guard~ What are you doing? Open this cell quickly, would you! This is a visit, hahaha! If you interfere with my visits, I'm going to sing everytime you work! Aren't you excited?	[克利佛]\n喂～獄卒～你在幹嘛？快把牢門打開啦！是探監耶，哈哈哈！你要是妨礙我會客，你每次值班我都唱歌給你聽！很期待吧？
+say	[Clever]\nActually, why don't I start singing now?	[克利佛]\n其實，我乾脆現在就開始唱吧？
+say	^000099The guard's face grows even dimmer. His expression betrays his great irritation with the curent situation.^000000	^000099獄卒的臉色更難看了。他的表情透露出對眼前狀況極度的不耐煩。^000000
+say	[Prison Guard]\nYou aren't on the list, but, haha, I guess this is an administrative error. Please go ahead. As far as the time for visitation, hm...	[獄卒]\n你雖然不在名單上，不過，哈哈，大概是行政疏失吧。請進。至於會面時間嘛……
+say	[Prison Guard]\nYou can take as much time as you want. Don't worry about it, and take your time.	[獄卒]\n你想待多久都可以。別擔心，慢慢來。
+say	Hmm? You want to visit ^000099{*}^000000? I don't see that visitation on the list. Are you sure you made a formal request?	嗯？你要探望^000099{*}^000000？名單上沒有這個會面。你確定有正式申請嗎？
+say	Please, I ask you. Please shut Mr. Clever's mouth. I've been listening to him for a year now and it's driving me insane. I can't beat a prisoner either...	拜託你了，求求你讓克利佛先生閉嘴吧。我已經聽他唱了一年，快要瘋了。可是我又不能打囚犯……
+say	This is all thanks to you! The fact that Mr. Clever is sleeping, it means that he won't be awake for a few days.	全都是你的功勞！克利佛先生睡著了，表示他好幾天都不會醒來。
+say	[Prison Guard]\nI don't know when's the last time I've had this much peace. I pray for the blessing of your home tree.	[獄卒]\n我都不記得上次這麼清靜是什麼時候了。願家園樹祝福你。
+say	^000099You gained experience points and job experience points, thanks to Clever's sleep and the guard's happiness.^000000	^000099多虧克利佛睡著和獄卒的好心情，獲得了基本經驗值和職業經驗值。^000000
+say	Do you need something else?	還需要什麼嗎？
+menu	Look inside.	看看裡面。
+menu	Get me out of here.	讓我出去。
+say	^000099I see a plain-looking journal. It seems to deal with third-rate gossip stories.^000000	^000099看到一本外表樸素的雜誌。內容好像都是些三流八卦。^000000
+say	^990000---Eclage Monthly---^000000\n^999900(Shocking! Birth of Eclage Special)^000000\n^000099This must be the one that Clever talked about. Extreme articles are faded out. ^000000	^990000---埃克拉珠月刊---^000000\n^999900（震撼！埃克拉珠誕生特輯）^000000\n^000099這一定就是克利佛說的那本。內容偏激的文章都褪色了。^000000
+say	^000099This isn't a history document. It's just a third-rate magazine. Let's look through the table of contents.^000000	^000099這不是史料，只是本三流雜誌。來看看目錄吧。^000000
+menu	Close the book	闔上書
+menu	Settlement of despair-------7p	絕望的定居-------7頁
+menu	Brutality of the Elder Assembly-------48p	長老議會的暴行-------48頁
+menu	Eternal farewell--------132p	永遠的別離--------132頁
+menu	(Faded out areas)	（褪色的部分）
+say	^000099Doesn't seem very interesting.^000000	^000099看起來沒什麼意思。^000000
+say	^000099Chapter 1. Land of Despair^000000\nIs there a problem in Yggdrasil? A smell of death began to fill the peaceful land.	^000099第1章 絕望之地^000000\n天地樹出了什麼問題嗎？和平的大地開始瀰漫死亡的氣息。
+say	Polluted gardens, dried lands, attack of various mutant life forms. A huge change is found in Laphine's place of life.	受污染的庭園、乾涸的土地、各種變異生物的襲擊。守護精靈的生活環境發生了巨大變化。
+say	^000099(I flip through various faded out pages.)^000000	^000099（我翻過好幾頁褪色的頁面。）^000000
+say	Laphine's leaders did not doubt that this is the best place for Yggdrasil's guardian. Because of the Elder Assemblly's pressure to establish at such a barren land, it is now difficult to control Laphine citizens.	守護精靈的領袖們深信這裡是天地樹守護者最好的地方。但因為長老議會施壓，要在這片荒地定居，現在已經很難管理守護精靈的居民了。
+say	Cursed times passed with many families and friends suffering through multiple diseases and attacks by indigenous life forms.	受詛咒的時代過去了，許多家人和朋友飽受各種疾病和原生生物的襲擊之苦。
+say	^000099(The rest of it is faded out significantly, so it is hard to tell.)^000000	^000099（其餘部分褪色得很嚴重，很難辨識。）^000000
+say	^000099Chapter 2. Elder Assembly's Scheme^000000\nElder Assembly continued to blame the Laphine leaders for ongoing failures.	^000099第2章 長老議會的陰謀^000000\n長老議會不斷把接連的失敗歸咎於守護精靈的領袖們。
+say	Upon hearing that the land has been selected incorrectly, they internally decided to move the capital to the southern areas where the area is flourishing with forests.	聽說選錯了土地，他們便在內部決定把首都遷往森林茂密的南方地區。
+say	^000099(I flip a ripped page.)^000000	^000099（我翻過一頁破掉的頁面。）^000000
+say	The scouts sent south found the shocking truth. The forests in the south could not be close to being safe. 90% of the scouts sent were eliminated by an unknown monstrous figure.	派往南方的偵察兵發現了驚人的真相。南方的森林根本稱不上安全。派出的偵察兵有90%被不明的怪物消滅了。
+say	However, the Elder Assembly insisted that the area was our destiny and continued to delegate scouting teams. It was a ridiculous decision.	然而長老議會堅稱那片土地是我們的命運，持續派出偵察隊。這是個荒唐的決定。
+say	As for the leaders, they needed something drastic to oppose Elder Assembly's ridiculous demands. The elders were just too old and ambitious to think practically.	領袖們需要採取激烈的手段，來反抗長老議會荒唐的要求。長老們實在太老、野心太大，沒辦法務實思考。
+say	At this point, two Donas, ^000099Etran and Robert,^000000 suggested large-scale restorative efforts to the leaders. These were individuals of greatest restorative abilities and authority among the Laphines.	就在這時，兩位多納^000099埃塔朗與羅貝勒^000000向領袖們提議進行大規模的復原工作。他們是守護精靈中復原能力與權威最高的人。
+say	The leaders began to listen to the strategies suggested by the experts of nature restoration who lived out the principles of restoration all their lives.	領袖們開始聆聽這兩位一生都實踐復原原則的自然復原專家所提出的策略。
+say	The suggestions made by the two Dona were crystal clear. ^000099It was to create an enormous home tree to directly fellowship with Yggdrasil and to restore the land all at once^000000.	兩位多納的提議非常明確。^000099那就是打造一棵巨大的家園樹，直接與天地樹相連，一口氣讓土地復原^000000。
+say	As expected, Elder Assembly completely undermines their suggestion. ^000099In order to create home tree, it was necessary to drain the life force from the land. ^000000	不出所料，長老議會完全否定了他們的提議。^000099要打造家園樹，必須抽取土地的生命力。^000000
+say	As such, ^000099creating a home tree to restore the land could be an obstacle instead.^000000 The Elder Assembly argued that the process would be impossible.	因此，^000099打造家園樹來復原土地，反而可能成為阻礙。^000000長老議會主張這個過程是不可能的。
+say	And they continued to say that for everyone to live, it would be better to move to the south than to restore the barren land. That was their ploy to begin with.	他們還說，為了讓大家都能活下去，與其復原荒地，不如遷到南方。這從一開始就是他們的計謀。
+say	^000099(Pages were ripped after this.)^000000	^000099（之後的頁面被撕掉了。）^000000
+say	^000099(There are many ink stains that seem to purposely block out the writing here.)^000000	^000099（這裡有許多墨漬，似乎是故意遮住文字。）^000000
+menu	There is a folded page.	有一頁被摺起來了。
+say	^000099If it is unfolded carefully, it may reveal the page.^000000	^000099小心攤開的話，也許能看到那一頁。^000000
+menu	The page is unfolded carefully.	小心攤開那一頁。
+say	^000099There is a page of reflections by Laphine readers. It might be that they were anonymous, but the comments were written aggressively.^000000	^000099這是守護精靈讀者的讀後感專欄。也許因為是匿名，留言都寫得很衝。^000000
+say	^990000RE:^000000Who ruined this part here? This is the only copy left!! I love this story.\n----------\n^990000RE-RE:^000000: I have another copy that I made. If you want it, let me know.	^990000RE:^000000是誰把這裡弄壞的？這是僅存的一本耶！！我超愛這個故事。\n----------\n^990000RE-RE:^000000：我有自己做的另一本。想要的話跟我說。
+say	^990000RE:^000000Hey guys, do you know this? The Elder Assembly at first completely opposed the building of home tree. But it says in the history books that they're the ones that came up with the idea. Isn't that weird? Who's right?	^990000RE:^000000喂，你們知道嗎？長老議會一開始是全力反對建造家園樹的。可是史書上卻寫說是他們想出這個點子的。不覺得很奇怪嗎？誰說的才對？
+say	^990000RE:^000000If you are a Laphine with a wing span greater than 180cm, I'll consider dating you.\n----------\n<- Anais likes this.\n----------\n^990000RE-RE:^000000: How did you come up with that?	^990000RE:^000000如果你是翼展超過180cm的守護精靈，我會考慮跟你交往。\n----------\n<- 安娜絲說讚。\n----------\n^990000RE-RE:^000000：你怎麼會想到這個？
+say	^990000RE:^000000I heard this from my father, but to fight against Elder Assembly's decisions, ^000099Etran and Robert argued one another in front of the elders on purpose.^000000 Is that true?	^990000RE:^000000這是我爸跟我說的，為了對抗長老議會的決定，^000099埃塔朗和羅貝勒故意在長老們面前互相爭吵。^000000是真的嗎？
+say	^990000RE-RE:^000000: I heard that too. ^000099To make sure they seem authentic, they started arguing each other a bit by bit from a few days before the meeting^000000. That's the most controversial topic among historians.	^990000RE-RE:^000000：我也聽說過。^000099為了看起來像真的，他們從會議前幾天就開始一點一點地吵起來^000000。這是歷史學家之間最具爭議的話題。
+say	^990000RE:^000000There are more idiots that believe this stuff. Hey kids, Eclage Monthly is a third-rate gossip magazine. Don't confuse it with history.\n----------\n^990000RE-RE:^000000: Oh I see. Thank you so much for your wisdom. I guess if you leave comments like that on a third-rate magazine, you just look incredibly smart.	^990000RE:^000000竟然還有更多白痴相信這種東西。喂小朋友們，埃克拉珠月刊是三流八卦雜誌，別跟歷史搞混了。\n----------\n^990000RE-RE:^000000：喔，原來如此。真是感謝您的高見。看來在三流雜誌上留這種言，就會顯得超級聰明呢。
+say	^990000RE:^000000I'll be running with the high profile photo of Mayor Jun in undies. I'll give it to the first one to claim it!\n----------\n^990000RE-RE:^000000: I'll take the photo. I'll put you on our editorial staff.	^990000RE:^000000我會刊登俊 馬友樂穿內褲的超稀有照片。先搶先贏！\n----------\n^990000RE-RE:^000000：照片我要了。我讓你進我們的編輯部。
+say	^000099(You've gathered information about the two Donas, Etran and Robert. Take a note of this and ask Clever about it)^000000	^000099（得到了兩位多納埃塔朗與羅貝勒的資訊。記下來去問克利佛吧）^000000
+say	^000099The book must be damaged. I can't really open it.^000000	^000099這本書好像壞掉了，打不太開。^000000
+say	[????]\nHmm? What is this? Am I dreaming? Something feels different.	[？？？？]\n嗯？這是什麼？我在做夢嗎？感覺有點不一樣。
+menu	Can you hear me? Would you be Sir Etran?	你聽得到我說話嗎？請問您是埃塔朗先生嗎？
+say	[Etran]\nYou know my name? Who are you?	[埃塔朗]\n你知道我的名字？你是誰？
+say	[Etran]\nHuhhh?\nAre you telling me to believe that story? You are from the future of thousands of years away? That kind of science is available in the future?	[埃塔朗]\n嗄？\n你要我相信這種事？你們來自好幾千年後的未來？未來有那種科學技術？
+menu	Explain to him about the rift reactor.	跟他說明裂縫反應機的事。
+say	[{*}]\nSir Etran, it's not that we are from the future, but rather, we opened the walls between the past and the future just temporarily. I have so many questions to ask.	[{*}]\n埃塔朗先生，與其說我們來自未來，不如說我們暫時打開了過去與未來之間的牆。我有好多問題想問您。
+say	^000099Etran suprisingly looks similar to Clever. Could it be that Clever and Hiel are reincarnations of Etran and Robert? No, that couldn't be...^000000	^000099埃塔朗長得跟克利佛出奇地像。難道克利佛和希爾是埃塔朗和羅貝勒的轉世？不，不可能吧……^000000
+menu	Ask about the Elder Assembly.	問他長老議會的事。
+menu	Ask about the fight with Robert.	問他跟羅貝勒吵架的事。
+menu	Ask about land restoration project.	問他土地復原計畫的事。
+say	[Etran]	[埃塔朗]
+say	Hmm, the Elder Assembly is really a rotten organization. They're like fossils, still living in the times when Laphines began to exist.	嗯，長老議會真是個腐敗的組織。他們就像化石一樣，還活在守護精靈剛出現的那個年代。
+say	[Etran]\nThey try to interfere with presidency, politics, culture, and everything else. They are even minding the matters that deal with our survival.	[埃塔朗]\n他們什麼都想插手，從領導權、政治到文化。就連攸關我們生存的事，他們都要管。
+say	[Etran]\nThe elders are trying to ignore the practical young leaders of this area who want to establish a capital nearby here. They are only trying to carve out their place in the center of this issue regarding the capital.	[埃塔朗]\n這一帶有些務實的年輕領袖想在附近建立首都，長老們卻想無視他們。他們只想在首都問題上替自己卡個位置。
+say	[Etran]\nThat's why they are pushing for the ridiculous idea of settling in the south.	[埃塔朗]\n所以他們才會強推遷居南方這種荒唐的想法。
+say	[Etran]\nThe young Laphines could never accept that. That's why Robert and I made the outrageous claim that we could restore the area here and blocked off the movement toward the south.	[埃塔朗]\n年輕的守護精靈絕對無法接受。所以羅貝勒和我才誇下海口，說我們能讓這一帶復原，擋下了往南遷移的行動。
+say	[Etran]\nOf course... It would only be significant if we succeed. If we fail, many more young Laphines would be sent off to the south.	[埃塔朗]\n當然……要成功才有意義。要是失敗了，就會有更多年輕守護精靈被送往南方。
+say	[Etran]\nI can no longer let the elders shed the blood of the young Laphines.	[埃塔朗]\n我再也不能讓長老們讓年輕守護精靈流血了。
+say	Oh yeah, you talking about the time we argued in front of the Elder Assembly.	喔對，你是說我們在長老議會面前吵架的那次吧。
+say	[Etran]\nThat happened about a year ago from the dimension that I'm currently in. Because we wanted to draw the elders' attention to our idea, we made them focus on only two issues, home tree's restoration or the land's restoration.	[埃塔朗]\n從我現在所在的次元來看，那是大約一年前的事了。為了讓長老們注意我們的想法，我們讓他們只把焦點放在兩個議題上：家園樹的復原，或是土地的復原。
+say	[Etran]\nWe succeeded ultimately. They didn't even get to discuss the option of settling in the forests of the south. It just had too many Laphine lives at stake.	[埃塔朗]\n最後我們成功了。他們連討論遷往南方森林的選項都沒有。那要賭上太多守護精靈的性命了。
+say	[Etran]\nIf I could meet Robert later, I wish to continue that conversation.	[埃塔朗]\n如果之後能見到羅貝勒，我希望能把那次的話題繼續聊下去。
+say	I honestly don't have much confidence. The Bifrost now is too deteriorated that no matter how much life force is used, there would be no end in sight.	老實說，我沒什麼信心。現在的彩虹橋惡化得太嚴重，不管投入多少生命力都看不到盡頭。
+say	[Etran]\nFurthermore, the energy that the home tree consumes is just too colossal and too rapid.	[埃塔朗]\n而且家園樹消耗的能量實在太龐大、太快了。
+say	[Etran]\nRobert is probably doing everything he can. Once the home tree connected to a piece of land, the entire area will be consumed. To prevent that, he put his life on the line.	[埃塔朗]\n羅伯特大概正在盡他所能吧。家園樹一旦連上一片土地，整個地區都會被吞噬。為了阻止這種事，他賭上了自己的性命。
+say	[Etran]\nYou get the idea right? Our roles are in two parts right now. Me, who focuses on pouring out the energy into the land. Robert, who blocks off the home tree's wild consumption.	[埃塔朗]\n你懂吧？我們現在分成兩個角色。我負責把能量灌注到土地裡，羅貝勒則負責擋住家園樹失控的消耗。
+say	[Etran]\nIf the balance between us two is not maintained, the entire land will be destroyed along with home tree. The problem is, I just don't know if we are doing it all correctly.	[埃塔朗]\n要是我們兩個之間的平衡沒有維持住，整片土地都會跟家園樹一起毀滅。問題是，我實在不知道我們做的對不對。
+menu	Actually, your project succeeded.	其實，您的計畫成功了。
+say	[{*}]\nYou succeeded. Bifrost, full of flowers and grass, is a land of plenty.	[{*}]\n您成功了。彩虹橋開滿了花草，是一片富饒的土地。
+say	[Etran]\nI succeeded...?	[埃塔朗]\n我成功了……？
+menu	Would you like to see for yourself?	您要不要親眼看看？
+say	[Etran]\nSure. Lead the way. I'll follow...	[埃塔朗]\n好。帶路吧，我跟著你……
+say	^000099The additional reaction does not get reduced.^000000	^000099額外的反應沒有減弱。^000000
+say	[Etran]\nOh? Something's familiar. Would you be that traveler from the future?	[埃塔朗]\n喔？感覺好熟悉。你是那位來自未來的旅人嗎？
+say	[Etran]\nYou are here! I was worried that you wouldn't come back!	[埃塔朗]\n你來了！我還擔心你不會回來了！
+say	[Etran]\nAfter your visit, I felt so much lighter. I was also excited to control the life force.	[埃塔朗]\n你來過之後，我覺得輕鬆多了。控制生命力也變得很有幹勁。
+say	[Etran]\nMore importantly, did you give the necklace to Robert? And what about the leaf of the home tree?	[埃塔朗]\n更重要的是，你把項鍊交給羅貝勒了嗎？家園樹的葉子呢？
+menu	Give the necklace and the home tree leaf.	交出項鍊和家園樹的葉子。
+say	[Etran]\nWow, it was true that home tree has grown! What a relief!!	[埃塔朗]\n哇，家園樹真的長大了！太好了！！
+say	[Etran]\nBut even so, it's a bit sad that he didn't keep the necklace...	[埃塔朗]\n不過，他沒有收下項鍊，還是有點難過……
+menu	Tell him what Robert said.	把羅貝勒說的話告訴他。
+say	[Etran]\nI see. Robert, as usual, is strong unlike me. That's Robert's strong point.	[埃塔朗]\n原來如此。羅貝勒還是一樣，跟我不同，他很堅強。這就是羅貝勒的優點。
+say	[{*}]\nAnd, Sir Robert also asked me to tell you this.	[{*}]\n還有，羅貝勒先生也要我轉告您一句話。
+say	[{*}]\nThat as much as you trust in me, ^000099I trust in you^000000...	[{*}]\n就像您信任他一樣，^000099他也信任您^000000……
+say	[Etran]\nRobert really said that? Really?	[埃塔朗]\n羅伯特真的那樣說？真的嗎？
+say	[Etran]\nI think this is the first time he's ever said he trusts me ever since we started working together. Now I can just focus and give all my heart to putting energy into this land.	[埃塔朗]\n從我們開始一起工作到現在，這應該是他第一次說他信任我。現在我可以專心一意，全心全意把能量灌注到這片土地了。
+say	^000099Etran's shoulders seem to be trembling.^000000	^000099埃塔朗的肩膀似乎在顫抖。^000000
+say	[Etran]\nI didn't get to know you very long, but thank you, traveler from the future.	[埃塔朗]\n雖然認識你的時間不長，但謝謝你，來自未來的旅人。
+say	[Etran]\nBy the way, the necklace that Robert refused to keep. I'll give it to you as a token of gratitude. Just keep it for yourself.	[埃塔朗]\n對了，羅貝勒不肯收下的項鍊，就送給你當作謝禮吧。你自己留著就好。
+say	[Etran]\nWell then, I should get going. Also, please send my word of appreciation to the person who built this incredible machine.	[埃塔朗]\n那麼，我該走了。還有，請替我向打造這台不可思議機器的人道謝。
+say	^000099Etran's keepsake was received. It is possible to equip it, but ^ff0000to utilize its full strength,^000099 I would need Hiel's help later.^000000	^000099收到了埃塔朗的遺物。雖然可以裝備，但^ff0000要發揮它全部的力量，^000099之後需要希爾的幫忙。^000000
+say	^000099This is a grave where communication with Etran was established. He must have spent his last days around here.^000000	^000099這是跟埃塔朗建立通訊的墳墓。他最後的日子一定是在這附近度過的。^000000
+say	^000099There is a cemetery unfitting with the tower. It's so worn down that it's difficult to tell whose graves these are.^000000	^000099這裡有一座跟高塔格格不入的墓地。墓碑磨損得太嚴重，很難分辨是誰的墳。^000000
+say	[????]\nThis is tough. The energy consumed by the home tree is greater than I thought. Even if Robert is providing some control, was this impossible to begin with?	[？？？？]\n真難熬。家園樹消耗的能量比我想的還大。就算有羅貝勒控制一部分，這件事難道從一開始就不可能嗎？
+say	^000099I'm here!! Let's take this reactor closer.^000000	^000099我在這裡！！把反應器拿近一點吧。^000000
+say	[Etran]\nWhoa... This is..!!!	[埃塔朗]\n哇……這是……！！！
+say	[Etran]\nIs this real. This isn't a dream, is it... {*}.	[埃塔朗]\n這是真的嗎？這不是夢吧……{*}。
+menu	It's not a dream	這不是夢
+say	[{*}]\nWhat you are seeing now is home for thousands of Laphine descendants, Bifrost the land of life.	[{*}]\n您現在看到的，是數千名守護精靈後代的家園，生命之地彩虹橋。
+say	[Etran]\nI wasn't wrong. I wasn't wrong.	[埃塔朗]\n我沒有錯。我沒有錯。
+say	^000099Etran started to sob and seemed to be free from the burden of his life. He seemed to remember something and asked a question.^000000	^000099埃塔朗開始啜泣，彷彿卸下了一生的重擔。接著他好像想起什麼，問了一個問題。^000000
+say	[Etran]\nBut, what about Robert's home tree? What happened to his home tree?	[埃塔朗]\n可是，羅貝勒的家園樹呢？他的家園樹怎麼樣了？
+menu	His home tree also grew very well.	他的家園樹也長得很好。
+say	[Etran]\nI see. I would like to see the home tree he nurtured... Would you take me there too?	[埃塔朗]\n原來如此。我想看看他培育的家園樹……你也能帶我去那裡嗎？
+menu	Unfortunately, that can't happen...	很遺憾，那辦不到……
+say	[{*}]\nUnfortunately, this reactor's range is too small that while I try to take you there, the connection will drop. I'm afraid it's impossible.	[{*}]\n很遺憾，這台反應器的範圍太小，我要帶您過去的途中就會斷線。恐怕是不可能的。
+say	[Etran]\nDid Robert really succeed too? Are you trying to keep his failures from me by any chance?	[埃塔朗]\n羅貝勒真的也成功了嗎？你該不會是想隱瞞他失敗的事吧？
+menu	Should I bring something to prove it to you?	要我帶什麼東西來證明給您看嗎？
+say	[Etran]\nA proof?	[埃塔朗]\n證明？
+menu	Bring a cat's canned food.	帶貓罐頭來。
+menu	Bring a Laphine coin.	帶守護精靈的硬幣來。
+menu	Bring a home tree leaf.	帶家園樹的葉子來。
+say	A cat's canned food? How does that have anything to do with home tree?	貓罐頭？那跟家園樹有什麼關係？
+say	[{*}]\nOh, I was just talking nonsense for a bit.	[{*}]\n喔，我只是隨口亂說而已。
+say	A Laphine's coin? Is it something new? Does home tree produce coins now?	守護精靈的硬幣？是新東西嗎？現在家園樹會長出硬幣嗎？
+say	[{*}]\nNo, that doesn't happen. I just chose a bad example.	[{*}]\n不，沒那種事。是我舉錯例子了。
+say	Ah, home tree's leaf. Tha's right. If a home tree grows properly, it would bare leaves. It's not something you can see in other plants.	啊，家園樹的葉子。沒錯。家園樹如果好好長大，就會長出葉子。那是其他植物上看不到的。
+say	[{*}]\nHow does a home tree leaf look like? Are there characteristics that make it unique such as color?	[{*}]\n家園樹的葉子長什麼樣子？有沒有顏色之類的獨特特徵？
+say	[Etran]\nI only heard about it. I never saw it myself. I've heard that a home tree with abundant life force demonstrates a gold color.	[埃塔朗]\n我也只是聽說，從沒親眼見過。聽說生命力充沛的家園樹會呈現金黃色。
+say	[Etran]\nI don't know anything besides that. But if it is a real home tree leaf, there's no way I wouldn't be able to tell. The life reaction from a home tree leaf is incredible.	[埃塔朗]\n除此之外我什麼都不知道。不過如果是真正的家園樹葉子，我不可能認不出來。家園樹葉子的生命反應非常驚人。
+say	[Etran]\nIf you bring me a fully grown home tree leaf, I will never give up. You can't fake Robert's success, you see.	[埃塔朗]\n如果你帶來一片完全長成的家園樹葉子，我就絕不放棄。羅貝勒的成功是假裝不來的。
+say	[Etran]\nAlso, I have another favor.	[埃塔朗]\n還有，我想再拜託你一件事。
+say	[Etran]\nThis necklace... Please give it to Robert. Tell him that I never gave up and that we must give our all...	[埃塔朗]\n這條項鍊……請交給羅貝勒。告訴他我從沒放棄，我們一定要全力以赴……
+say	^000099Etran's figure begins to fade out. The reactor's force must have weakened. ^000000	^000099埃塔朗的身影開始變淡。反應器的力量一定是減弱了。^000000
+say	^000099His necklace dropped onto the grass as Etran's figure faded away. ^000000	^000099埃塔朗的身影消失時，他的項鍊掉到了草地上。^000000
+say	^000099You obtained a worn out necklace. It feels like an unknown energy of life is entering the body.^000000	^000099得到了一條破舊的項鍊。感覺一股未知的生命能量流進了體內。^000000
+say	^000099You gained experience points and job experience points.^000000	^000099獲得了基本經驗值和職業經驗值。^000000
+say	[Robert]\nTh... This.	[羅貝勒]\n這……這是。
+menu	This is the home tree that you nurtured.	這就是您培育的家園樹。
+say	[Robert]\nIt grew up so well. I thought it was impossible... I thought I would never see it.	[羅貝勒]\n長得真好。我還以為不可能……以為自己永遠看不到了。
+say	^000099Robert teared up, full of emotion. Right then, Robert's figure started fading away.^000000	^000099羅貝勒感動得熱淚盈眶。就在這時，羅貝勒的身影開始變淡。^000000
+say	[Robert]\nHmm? I feel weird. What's happening to my body? Am I dreaming?	[羅貝勒]\n嗯？感覺好奇怪。我的身體怎麼了？我在做夢嗎？
+say	[Robert]\nHey, are you there? I can't hear my own voice. Hey!! {*} Can you hear me?	[羅貝勒]\n喂，你在嗎？我聽不到自己的聲音。喂！！{*}你聽得到嗎？
+say	^000099It hasn't even been more than a few minutes, but Robert's figure disappeared. Let's go back to Hiel first and figure out what may be going on.^000000	^000099才過了幾分鐘，羅貝勒的身影就消失了。先回去找希爾，弄清楚發生了什麼事吧。^000000
+say	[????]	[？？？？]
+say	Whoaaa~ It's a green monster! Run awayyy! (Static static)	哇啊啊～是綠色怪物！快逃啊啊！（滋滋滋）
+say	^000099The reactor was activated, but the dimension does not seem to be related to Etran.^000000	^000099反應器啟動了，但這個次元似乎跟埃塔朗無關。^000000
+say	Is the meat ready yet? I can't wait any longer... (Static static)	肉烤好了沒？我等不下去了……（滋滋滋）
+say	Ayyyy!!! What did I tell you!!!	哎唷唷！！！我跟你說過什麼！！！
+say	^000099The reactor was activated, but the dimension does not seem to be related to Etran. It's actually a dimension that makes me feel bad.^000000	^000099反應器啟動了，但這個次元似乎跟埃塔朗無關。反而是個讓人心情很差的次元。^000000
+say	My father did not steal the refined items!!	我爸爸沒有偷精煉過的裝備！！
+say	[????]\nQuiet kid. No matter what anyone says, your father is a cheap shot who stole refined items. If you are upabout that = try coming back. I'll face up to your revenge any day.	[？？？？]\n閉嘴，小鬼。不管別人怎麼說，你爸就是個偷精煉裝備的卑鄙小人。不爽的話就回來啊。你要報仇我隨時奉陪。
+say	[????]\nI'll refine your helm with your head in it one day.	[？？？？]\n總有一天我要把你的頭盔連你的頭一起拿去精煉。
+say	I... I did it. The restricted area!! Absolute zero ductility!!!!!! And they stole it from me. My gravitational pull of 300 grams.	我……我做到了。禁區！！絕對零度延展性！！！！！！結果被他們偷走了。我那300克的引力。
+say	[????]\nChatting is prohibited in front of the oven, student Orlean.	[？？？？]\n烤爐前禁止聊天，歐羅萊昂同學。
+say	Is this-...(Static static) Is this guy really in the right mind?	這是……（滋滋滋）這傢伙腦袋真的正常嗎？
+say	Son... What is the meaning of this.	兒子……這是什麼意思。
+say	[????]\nI'm putting the equipment to rest, father...	[？？？？]\n我要讓這些裝備長眠了，爸爸……
+say	^000099The reactor was activated, but the dimension does not seem to be related to Etran. It's cold somehow.^000000	^000099反應器啟動了，但這個次元似乎跟埃塔朗無關。不知為何覺得好冷。^000000
+say	Human!! Human Chicken!!!!!!!!	人類！！人類炸雞！！！！！！！！
+say	^000099The reactor was activated, but the dimension does not seem to be related to Etran. It smells delicious somehow.^000000	^000099反應器啟動了，但這個次元似乎跟埃塔朗無關。不知為何聞起來好香。^000000
+say	You don't know why I'm upset, do you?	你不知道我為什麼生氣，對吧？
+say	[???]\nI said I'm sorry. I'm sorry.	[？？？]\n我說對不起了啦。對不起。
+say	[????]\nWhat are you sorry about it.	[？？？？]\n你是在對不起什麼。
+say	^000099The reactor was activated but... For some reason, I'm getting annoyed.^000000	^000099反應器啟動了，但是……不知道為什麼，我越聽越火大。^000000
+say	[???]	[？？？]
+say	Now now, if you sleep, it will be all over... Such a thing as Christmas.	好了好了，睡著的話，一切就都結束了……聖誕節這種東西。
+say	^000099The reactor was activated but... For some reason, I'm getting lonely.^000000	^000099反應器啟動了，但是……不知道為什麼，我越來越寂寞。^000000
+say	3..8..12..33...31..The last number is erased...	3..8..12..33...31..最後一個數字被擦掉了……
+say	^000099How intriguing...^000000	^000099真耐人尋味……^000000
+say	I'm going insane.\nI give my body and soul to this set of headphones.	我快瘋了。\n我要把身心都獻給這副耳機。
+say	[???]\nMusic is the only drug that the nation allows legally...	[？？？]\n音樂是國家唯一合法允許的毒品……
+say	^000099The reactor picked up the desperation of an adventurer who acquired some headphones from some place... ^000000	^000099反應器接收到了一個不知從哪弄到耳機的冒險家的絕望……^000000
+say	[???]\nTurn to the right twice. No, to the left. Yes~ Little bit more to the left. Hold your breath~ Yes, let it out now. Please keep the remaining medication in your mouth.	[？？？]\n往右轉兩次。不對，往左。對～再往左一點。憋氣～好，現在吐氣。剩下的藥請含在嘴裡。
+say	^000099The reactor was activated. Somehow it felt like I had to do whatever they said in it.^000000	^000099反應器啟動了。不知為何，覺得非照裡面說的做不可。^000000
+say	[???]\n3..8..12..33...31..The last number is erased...	[？？？]\n3..8..12..33...31..最後一個數字被擦掉了……
+say	[????]\nBaby, you don't know why I'm upset, do you?	[？？？？]\n寶貝，你不知道我為什麼生氣，對吧？
+say	[????]\nWhat are you sorry about?	[？？？？]\n你是在對不起什麼？
+say	[Notice]\nPan-galactic ultra genius engineer Hiel's strange and creepy workshop.\nNormal Laphines, animals, and Saphas are prohibited.	[告示]\n泛銀河超級天才工程師希爾的奇怪又詭異的工作室。\n一般守護精靈、動物、邪派族禁止進入。
+menu	Continue my way.	繼續趕路。
+menu	Enter this place.	進入這裡。
+say	If you would like to go down, please press the bell~	要下去的話，請按鈴～
+menu	Go down.	下去。
+say	[????]\nBaby, you don't know why I'm upset, do you?\nPresent{*}Dog	[？？？？]\n寶貝，你不知道我為什麼生氣，對吧？\nPresent{*}Dog
+say	^000099It's a workshop with lots of oddities.^000000	^000099這是一間堆滿奇怪東西的工作室。^000000
+say	^000099It looks like Hiel's preliminary rift reactor. It seems like it could be operated upon touching it.^000000	^000099看起來像是希爾的裂縫反應機原型機。似乎碰一下就能操作。^000000
+say	[????]\nAccording to the estimation, the time it takes for home tree's restoration is at least 200 years. During that period, 80% of life forms on this land will be destroyed.	[？？？？]\n根據推算，家園樹復原至少需要200年。在這段期間，這片土地上80%的生物都會滅亡。
+say	[????]\nHowever, if we were to take care of the life forms in the land without restoring home tree, without the basic resources to support the life forms, it will inevitably reach destruction. That period would not even last more than 400 years.	[？？？？]\n但是，如果不讓家園樹復原，只照顧土地上的生物，沒有支撐生物的基本資源，終究還是會走向滅亡。那段時間甚至撐不過400年。
+say	[????]\nWill we enjoy long lasting peace taking into account the 200 years of sacrifice? Or, do we just die out after working to sustain life for 400 years.	[？？？？]\n是要考慮200年的犧牲，換取長久的和平？還是努力維持生命400年之後就此滅亡？
+say	[????]\nWe ask for the wisdom of Elder Assembly.	[？？？？]\n我們懇請長老議會賜予智慧。
+say	[A low voice]\nWe will first consider your report. The assembly's decision is.... (Static... Static)	[低沉的聲音]\n我們會先審議你們的報告。議會的決定是……（滋滋……滋滋）
+say	^000099Noises interfered the voice and the present time returned.^000000	^000099雜訊干擾了聲音，回到了現在的時間。^000000
+say	^000099Hiel seems to continue with the improvement. It does not seem right to touch it.^000000	^000099希爾好像還在繼續改良。似乎不該亂碰。^000000
+say	[Robert]\nHmm?\nCould this be... the guys from last time?	[羅貝勒]\n嗯？\n難道……是上次那些傢伙？
+say	[Robert]\nCome to think of it,{*}, you disappeared after leaving me in front of home tree!	[羅貝勒]\n說起來，{*}，你把我丟在家園樹前面就消失了！
+say	^000099It was good that Robert appeared in such clarity. But he seems really mad about the time when the communication got cut off last time. Let's first calm his hand holding my collar up.^000000	^000099羅貝勒能這麼清楚地出現是很好。但他好像對上次通訊中斷的事非常生氣。先讓他揪著我衣領的手冷靜下來吧。^000000
+menu	You see...	那個……
+menu	It's a misunderstanding!	這是誤會！
+menu	This is difficult.	這很難說明。
+menu	Please give me some time to explain!	請給我一點時間解釋！
+say	[Robert]\nHmm? The necklace in your right hand...	[羅貝勒]\n嗯？你右手上的項鍊……
+menu	I bought it at the market.	在市場買的。
+menu	I stole it.	偷來的。
+menu	I met with Sir Etran.	我見到了埃塔朗先生。
+say	[Robert]\nYou may fool others, but you can't fool me. Tell me straight. Where is that necklace from?	[羅貝勒]\n你騙得了別人，騙不了我。老實說，那條項鍊是從哪來的？
+say	[{*}]\nAs you know, this is Sir Etran's necklace.	[{*}]\n如您所知，這是埃塔朗先生的項鍊。
+say	[{*}]\nSir Etran seemed exhausted. So I showed him how the future of his work looks like.	[{*}]\n埃塔朗先生看起來精疲力盡。所以我讓他看了他的努力在未來的樣子。
+say	[Robert]\n......	[羅貝勒]\n……
+say	[{*}]\nHe didn't know whether his work was a success or a failure, but after seeing Bifrost full of life, he found the strength to continue.	[{*}]\n他不知道自己的努力是成功還是失敗，但看到充滿生機的彩虹橋之後，他找到了繼續下去的力量。
+say	[Robert]\nI see. That's what happened.	[羅貝勒]\n原來如此。是這麼回事啊。
+say	[{*}]\nAnd Sir Etran asked me to deliver this necklace to you. It was to let you know that he won't ever give up the future of Bifrost he's seen.	[{*}]\n然後埃塔朗先生要我把這條項鍊交給您。是想讓您知道，他絕不會放棄他所看到的彩虹橋的未來。
+say	[{*}]\nThe only thing is.. He was worried about how you were doing. Especially since he couldn't see whether your home tree grew successfully.	[{*}]\n只是……他很擔心您過得怎麼樣。尤其是他沒辦法親眼確認您的家園樹是不是順利長大了。
+say	[Robert]\nThat can't be helped. The one who is putting in the life force cannot leave the place.	[羅貝勒]\n這也沒辦法。灌注生命力的人是不能離開那個地方的。
+menu	Is it possible to obtain a home tree leaf?	有辦法拿到家園樹的葉子嗎？
+say	[Robert]\nAh, you are trying to show Etran my home tree's leaf. You ask such an obvious question...	[羅貝勒]\n啊，你是想讓埃塔朗看我家園樹的葉子吧。問這種理所當然的問題……
+say	[Robert]\nIn fact, my home tree just bloomed up its first leaf. It's very big and full of splendor. Give me a minute.	[羅貝勒]\n其實，我的家園樹剛長出第一片葉子。又大又燦爛。等我一下。
+say	^000099Robert's reaction has not emerged yet. He must be still in the process of obtainig a home tree leaf.^000000	^000099羅貝勒那邊還沒有反應。他一定還在取家園樹的葉子。^000000
+say	[Robert]\nI kept you waiting.	[羅貝勒]\n讓你久等了。
+say	[Robert]\nTake this home tree leaf. This is a leaf that I obtained myself, so it won't affect home tree much at all.	[羅貝勒]\n收下這片家園樹的葉子。這是我自己摘的，不太會影響到家園樹。
+say	[Robert]\nAnd the necklace you gave me earlier, I understand very well the will of Etran, so you can just return it back to him.	[羅貝勒]\n還有你剛才給我的項鍊，埃塔朗的心意我已經非常明白了，你直接還給他就好。
+say	[Robert]\nThere's no way I would feel good after receiving a necklace from that kid. I know it might be troublesome, but please give it back to him.	[羅貝勒]\n收下那小子的項鍊，我怎麼可能會開心。我知道可能有點麻煩，但請還給他吧。
+say	[Robert]\nOh, and please tell him I said this. As much as you trust in me, ^000099I trust in you^000000.^000000	[羅貝勒]\n喔，還有，請幫我轉告他這句話。就像他信任我一樣，^000099我也信任他^000000。^000000
+say	[Robert]\nAnd to not cry anywhere he goes... Wait, no I take that one back.	[羅貝勒]\n還有叫他不管到哪都別哭……等等，不，這句收回。
+say	^000099After making that statement, Robert disappeared back into the reactor. In my hand were Robert's home tree leaf and Etran's necklace.^000000	^000099說完這句話，羅貝勒就消失回反應器裡了。我手上留著羅貝勒的家園樹葉子和埃塔朗的項鍊。^000000
+say	^000099With the energy from the golden leaf, my body and mind feel like they are rejuvenated. Gained experience points and job experience points.^000000	^000099金色葉子的能量讓我的身心彷彿都恢復了活力。獲得了基本經驗值和職業經驗值。^000000
+say	^000099The rift reactor is lying here. I guess I don't have use for it right now.^000000	^000099裂縫反應機放在這裡。現在好像用不到。^000000
+say	^000099Now, the rift reactor could be used to look at the past, present, or other dimensions. Let's take a look at it whenever necessary. ^000000	^000099現在可以用裂縫反應機觀看過去、現在或其他次元了。有需要的時候就來看看吧。^000000
+say	[???]\nA person like you who doesn't know the power of love is destitute!!	[？？？]\n像你這種不懂愛的力量的人真是可憐！！
+say	^000099It's been a while since I felt that about myself. Yes, indeed... This machine is getting on my nerves.^000000	^000099好久沒有這樣覺得自己了。沒錯……這台機器真讓人火大。^000000
+say	[???]\nCHTTTTSTATIC~~~~ ANG!?~~ CHTTTTT ~ oh my shoulder!!	[？？？]\n滋滋滋滋雜訊～～～～嗯！？～～滋滋滋滋～喔，我的肩膀！！
+say	^000099Oh, I'm sorry. I'm going to leave this channel.^000000	^000099喔，抱歉。我離開這個頻道。^000000
+say	^000099Etran's sad legend^000000	^000099埃塔朗的悲傷傳說^000000
+say	[Etran]\nHey Robert, do you know? My sad expression... There is a sad legend here.	[埃塔朗]\n喂，羅貝勒，你知道嗎？我這張悲傷的表情……背後有個悲傷的傳說喔。
+say	[Robert]\nI don't believe in myths.	[羅貝勒]\n我不相信神話。
+say	[Etran]\nThe person who drew me. He couldn't get into it when he was drawing the sad expression.	[埃塔朗]\n畫我的那個人啊，在畫這張悲傷表情的時候，怎麼都進入不了狀況。
+say	[Robert]\nWait a minute! What are you trying to say. If you are trying to say something dangerous for the present time, you should let it be!!	[羅貝勒]\n等一下！你想說什麼？如果是對現在這個時代很危險的話，就別說了！！
+say	[Etran]\nNah~ why not? This trascends time and space. Where else would I talk about it?	[埃塔朗]\n不會啦～有什麼關係？這可是超越時空的地方耶。不在這裡說要在哪裡說？
+say	[Robert]\nHm, ok fine. If that's the case, let's just hear the rest of that story. So what happened to that Mr. L?	[羅貝勒]\n嗯，好吧。既然這樣，就聽聽後續吧。那位L先生後來怎麼了？
+say	[Etran]\n(This guy mentioned his initial! Ok, this guy is making it more dangerous than I am!!) He took out equipments from the storage to see if he wants to refine them.	[埃塔朗]\n（這傢伙竟然說出了名字的縮寫！好啊，這傢伙比我還危險！！）他從倉庫拿出裝備，想說要不要精煉看看。
+say	[Robert]\nSo he broke them.	[羅貝勒]\n所以他精煉失敗弄壞了。
+say	[Etran]\nHe did...	[埃塔朗]\n對……
+say	[Robert]\nKekekeke...	[羅貝勒]\n咯咯咯咯……
+say	[Etran]\nHis expression then is this one here. Isn't it sad?	[埃塔朗]\n他那時候的表情就是這張。很悲傷吧？
+say	[Robert]\nSorry I laughed.	[羅貝勒]\n抱歉，我笑了。
+say	^000099What if Etran and Robert were the prisoner and the guard?^000000	^000099如果埃塔朗和羅貝勒是囚犯和獄卒的話？^000000
+say	[Etran]\nHey Guard~ I think the humidity here is too high. My skin is gonna be ruined. Is that ok? Huh?	[埃塔朗]\n喂，獄卒～這裡的濕氣好像太重了。我的皮膚會變差耶。這樣可以嗎？嗯？
+say	[Robert]\nWash your face.	[羅貝勒]\n去洗臉。
+say	[Etran]\nOh...	[埃塔朗]\n喔……
+say	^000099Etran and Robert were put to work as cat merchants.^000000	^000099埃塔朗和羅貝勒被派去當貓商人。^000000
+say	[Etran]\nWelcome welcomeow~! We are cat merchants, always serving guests as our kingeow~! Special sale! One piece of meat for 200 Zeny!!	[埃塔朗]\n歡迎光臨歡迎光臨喵～！我們是貓商人，永遠把客人當國王服務喵～！特價大拍賣！一塊肉只要200 Zeny！！
+say	[Etran]\nIf you buy it now, we will also give you 3 canned foodseow!! Buy lotseow!!!	[埃塔朗]\n現在買的話，還加送3個罐頭喵！！多買一點喵！！！
+say	[Etran]\n(Hey, Robert! Don't just stand there and imitate a cat or something! If you just stand still, we are gonna be kicked out!)	[埃塔朗]\n（喂，羅貝勒！別光站在那裡，學一下貓叫什麼的啊！你要是一直站著不動，我們會被趕出去的！）
+say	[Robert]\nGRRRRRR....	[羅貝勒]\n吼嚕嚕嚕嚕……
+say	[Etran]\n......	[埃塔朗]\n……
+say	[Etran]\nA dog?...	[埃塔朗]\n是狗？……
+say	^000099Etran and Robert were placed in a Flight machine.^000000	^000099埃塔朗和羅貝勒坐上了飛行器。^000000
+say	[Etran]\nHey Robert, don't you love this machine that flies in the air?	[埃塔朗]\n喂，羅貝勒，你不覺得這台會在空中飛的機器很棒嗎？
+say	[Etran]\nHuh? Why are you looking so green? What's wrong?	[埃塔朗]\n咦？你的臉色怎麼這麼綠？怎麼了？
+say	[Robert]\nEtran, I was looking for a restroom here.	[羅貝勒]\n艾特蘭，我在這裡找廁所。
+say	[Etran]\nOk, so what about the restroom.	[埃塔朗]\n嗯，所以廁所怎麼了？
+say	[Robert]\nThey don't have one here. No restrooms here.	[羅貝勒]\n這裡沒有。這裡沒有廁所。
+say	^000099We will be arriving at Izlude Airport in 6 hours. ^000000	^000099我們將在6小時後抵達依斯魯得島機場。^000000
+say	[Etran]\nHahahha, I can't keep myself from laughing after listening to you.	[埃塔朗]\n哈哈哈哈，聽你這樣說我忍不住要笑了。
+say	[Robert]\nUghh....	[羅貝勒]\n嗚嗚……
+say	[Etran]\nLet us go as we are to Izlude!!!	[埃塔朗]\n就這樣直接前往依斯魯得島吧！！！
+say	^000099Iron Chef Robert^000000	^000099鐵人料理長羅貝勒^000000
+say	[Robert]\nI'm going to bake a pie now.	[羅貝勒]\n我現在要來烤派了。
+say	[Etran]\nReally really?\nAre you going to add some blueberries too? I love blueberry pies!	[埃塔朗]\n真的嗎真的嗎？\n你也要加藍莓嗎？我最愛藍莓派了！
+say	[Robert]\nOf course. I'm also going to add some raspberries from morning and add some syrup too.	[羅貝勒]\n當然。我還要加早上摘的覆盆子，再淋點糖漿。
+say	[Etran]\nReally really?\nRaspberries will add that berry citrus flavor!! I love raspberry pies! How many are you baking? Isn't two just too little?	[埃塔朗]\n真的嗎真的嗎？\n加了覆盆子會有那種莓果的酸甜味！！我最愛覆盆子派了！你要烤幾個？兩個會不會太少了？
+say	[Robert]\nI'm going to bake 1. You aren't getting one.	[羅貝勒]\n我要烤1個。沒你的份。
+say	[Etran]\nHuh??....	[埃塔朗]\n咦？？……
+say	^000099Robert actually likes beer.^000000	^000099其實羅貝勒喜歡啤酒。^000000
+say	[Robert]\nOh man~ I'm craving for some chilled beer and yakitori back in the human world~	[羅貝勒]\n啊～好想喝人類世界的冰啤酒配烤雞串～
+say	[Etran]\nRobert! Robert! Did you see the new yakitori place here? They are doing a grand opening sale today! Let's go eat some!	[埃塔朗]\n羅貝勒！羅貝勒！你看到這裡新開的烤雞串店了嗎？他們今天有開幕特價！我們去吃吧！
+say	[Robert]\n(Really, they actually sell that here?)\nHow could you be talking about beer? You should be ashamed of yourself, Etran~	[羅貝勒]\n（真的假的，這裡居然有賣？）\n你怎麼可以把啤酒掛在嘴邊？你該感到羞恥，埃塔朗～
+say	[Etran]\nHuh?... You don't like beer, Robert?	[埃塔朗]\n咦？……羅貝勒，你不喜歡啤酒嗎？
+say	[Robert]\nThat's just something that humans drink. You go ahead. I don't really care for it.	[羅貝勒]\n那只是人類喝的東西。你自己去吧。我沒什麼興趣。
+say	[Etran]\nOk. Oh well then.	[埃塔朗]\n好吧。那算了。
+say	[Robert]\nBut do they have good yakitori there?	[羅貝勒]\n不過，那家的烤雞串好吃嗎？
+say	[Etran]\nYeah!! Totally good! Do you want to go? Huh?	[埃塔朗]\n嗯！！超好吃的！你要去嗎？嗯？
+say	[Robert]\nWell, it's not that I really want yakitori or anything, but....	[羅貝勒]\n嗯，我也不是真的很想吃烤雞串什麼的啦，不過……
+say	[Etran]\nYayyy!!!!	[埃塔朗]\n耶～～！！！！
+say	^000099Robert the cook^000000	^000099廚師羅貝勒^000000
+say	[Robert]\nMmmMmm~ Smells so good.	[羅貝勒]\n嗯嗯～好香啊。
+say	[Robert]\nEtran is going to be back soon. By then, it should be ready.	[羅貝勒]\n艾特蘭應該快回來了。到時候應該就烤好了。
+say	[Robert]\nAh~ very good. Look at this perfect pie. The fragrance is amazing, too. Should I taste it a bit?	[羅貝勒]\n啊～很好。看看這個完美的派，香味也很棒。要不要先嚐一點？
+say	[Robert]\nHmm.. No.\nI'll eat it with him when Etran comes home.	[羅貝勒]\n嗯……不行。\n等埃塔朗回家再跟他一起吃。
+say	^000099Robert who went over to Etran's house with the pie.^000000	^000099帶著派去埃塔朗家的羅貝勒。^000000
+say	[Etran's Notice]\nWelcome to Etran's home! I went to Bifrost to water some plants! It's going to take at least two days because the land is so large. Any gifts can be left at the door.	[埃塔朗的告示]\n歡迎來到埃塔朗的家！我去彩虹橋澆花了！土地很大，至少要兩天才會回來。禮物可以放在門口。
+say	[Etran's Notice]\nOh, I'm sure there won't be anyone with gifts. Especially nothing like Robert bringing a nicely baked pie, hahaha.	[埃塔朗的告示]\n喔，我想應該不會有人送禮物吧。尤其是羅貝勒帶著烤得香噴噴的派來這種事，哈哈哈。
+say	[Robert]\nOk, I didn't! My gosh, I didn't bake the pie!!!	[羅貝勒]\n好，我才沒有！真是的，我才沒烤什麼派！！！
+say	^000099Childhood friends, Etran and Robert^000000	^000099兒時玩伴埃塔朗與羅貝勒^000000
+say	[Robert]\nHey, why are you crying like that?	[羅貝勒]\n喂，你幹嘛哭成那樣？
+say	[Etran]\nSob sob...Dona of the same class are making fun of my size and calling me a Papang...	[埃塔朗]\n嗚嗚……同班的多納笑我個子小，叫我帕龐……
+say	[Robert]\nThat's all it was? Just because they call you a Papang, it doesn't mean you, a Dona, will turn into a Papang! Those guys just wanted to see you cry. Why don't you stop crying?	[羅貝勒]\n就這樣而已？被叫帕龐，又不代表你這個多納會變成帕龐！那些傢伙只是想看你哭而已。別哭了好嗎？
+say	[Etran]\nSob...	[埃塔朗]\n嗚……
+say	[Robert]\nReally now... You cry too often.	[羅貝勒]\n真是的……你也太愛哭了。
+say	[Etran]\nI wish I was as calm and cool as you were, Robert.	[埃塔朗]\n真希望我能像你一樣冷靜又帥氣，羅貝勒。
+say	[Robert]\nPsh, you are 100 years too early to be as cool as I am...	[羅貝勒]\n哼，你想跟我一樣帥還早了100年呢……
+say	^000099 That night ^000000	^000099 那天晚上 ^000000
+say	[Robert]\n^FF0000This is the place where those kids who make fun of Etran hang out often. Shall I see who they are?^000000	[羅貝勒]\n^FF0000這裡是那些嘲笑埃塔朗的小鬼常聚集的地方。來看看是哪些傢伙吧？^000000
+say	^000099Nobody knows why, but it was told that the Laphines who made fun of Etran were hospitalized for 4 weeks.^000000	^000099沒人知道為什麼，但據說嘲笑埃塔朗的那些守護精靈住院了4個星期。^000000
+say	[Etran]\nYou shouldn't be a kid like this~ School violence is an unforgivable crime. Friends should stay away from violence and spend good times together.	[埃塔朗]\n小朋友不可以這樣喔～校園暴力是不可原諒的罪行。朋友之間要遠離暴力，好好相處。
+say	^000099In boiling water~ 3 minutes~ ... Static static^000000	^000099放進滾水裡～3分鐘～……滋滋滋滋^000000
+say	^0000993 minutes in boiling water... What after that. Does it mean it will die 3 minutes in boiling water? Do I pour the boiling water over a monster or something?^000000	^000099放進滾水裡3分鐘……然後呢？意思是放進滾水3分鐘就會死嗎？還是要把滾水淋在怪物身上之類的？^000000
+say	^000099Houston~ Houston~ This is CHTTTCHTTT~ We see a large tower and a tree. It seems like there are life forms here on this planet as well~ STATIC~ ^000000	^000099休士頓～休士頓～這裡是滋滋滋滋～我們看到一座高塔和一棵樹。這顆行星上似乎也有生命體～滋滋～^000000
+say	^000099Some desperate voices are heard. Not sure what the words, planets and life forms, are referring to.^000000	^000099聽到一些絕望的聲音。不知道行星和生命體這些詞指的是什麼。^000000
+say	^000099There's too much static. Try adjusting the frequency. ^000000	^000099雜訊太多了。試著調整一下頻率吧。^000000
+say	^000099The work desk is a huge mess.^000000	^000099工作桌上亂成一團。^000000
+say	[Fili]	[比利]
+say	Looking at this beautiful field, the song sings itself~	看著這片美麗的原野，歌聲就自己唱出來了～
+say	It's always so beautiful with flowers blooming everywhere.	這裡到處都開滿了花，一直都這麼美。
+menu	Start a conversation	開始對話
+menu	Laphine that loves the earth	熱愛大地的守護精靈
+menu	Asking after adventurers	關心冒險家的狀況
+say	What is Eclage like? It's such a nice place.	埃克拉珠怎麼樣？真是個好地方吧。
+say	People wouldn't hate or hold each other at knife point if their hearts are filled with love for flowers and the earth.	只要心裡充滿對花和大地的愛，人們就不會互相憎恨、拿刀相向了。
+say	You should avoid going into the tower. It's dangerous. We can't do much for the ones who have already entered, though.	你最好不要進去那座高塔，很危險。不過已經進去的人，我們也幫不上什麼忙。
+say	I appreciate what you did last time. The earth seemed to be in a good mood, too. I could just feel it. Would you mind helping us again?	謝謝你上次幫忙。大地的心情好像也很好，我感覺得出來。可以再幫我們一次嗎？
+say	It seems like the earth is feeling well right now. A little break would be nice.	大地現在好像狀況不錯。稍微休息一下也好。
+say	There are four in the work group. Don't forget to tell everyone.	工作小組有四個人。別忘了通知每一個喔。
+say	Thanks. Can you hear the earth singing? The sound of flowers and trees dancing in the wind. You'll hear it someday.	謝謝。你聽得到大地在唱歌嗎？花草樹木在風中起舞的聲音。總有一天你也會聽到的。
+say	Glad you're here. We're about to start working again. Would you help us?	你來得正好。我們正要開始工作了。可以幫我們嗎？
+menu	I'm sorry, I can't	抱歉，我沒辦法
+say	Thanks so much! Tell Laphines to start working!	太感謝了！去通知守護精靈們開始工作吧！
+say	Do you hear the voice of the earth fading to a whisper? Looks like it's not feeling well today.	你聽到大地的聲音越來越微弱了嗎？今天它好像不太舒服。
+say	[Fili]\nWe should do something to bring cheer to the earth at a time like this!	[比利]\n這種時候我們應該做點什麼讓大地打起精神！
+say	We should go check if the adventurers are okay.	我們該去看看冒險家們有沒有事。
+say	Should I say it's a relief that they're all alive...? Well...at least it's good that they're still alive.	該說他們都還活著真是謝天謝地嗎……？唉……至少還活著就好。
+say	There are three adventurers in the tower still. I understand they have their own reasons, but I can't help worrying about them.	高塔裡還有三個冒險家。我知道他們有自己的理由，但我還是忍不住擔心他們。
+say	[Fili]\nPlease, make sure you check how the adventurers are doing. Who knows, you'll get some help from them in the future.	[比利]\n請你一定要去看看冒險家們的狀況。說不定以後他們會幫上你的忙。
+say	I'm glad they're all safe and sound. I'll be relieved if they finish their business quickly and go back...Thanks anyway!	他們都平安無事，真是太好了。要是他們能趕快把事情辦完回去，我就放心了……總之謝謝你！
+say	I don't have any responsibility. But the earth will be sad if any of the adventurers gets hurt here.	我沒有什麼責任。可是如果有冒險家在這裡受傷，大地會難過的。
+say	[Fili]\nWill you help checking the safety of the adventurers today?	[比利]\n今天可以幫忙確認冒險家們的安全嗎？
+menu	Sure, I'm an adventurer, too!	當然，我也是冒險家！
+menu	Sorry, I'm kind of tired today.	抱歉，我今天有點累。
+say	Thanks! Make sure all three of the adventurers are doing well!	謝謝！一定要確認三個冒險家都平安喔！
+say	Hmm, it's unfortunate, but I guess it can't be helped. I'm worried though, especially for the one who was singing.	嗯，真可惜，不過也沒辦法。我還是很擔心，尤其是那個在唱歌的。
+say	Are the adventurers doing okay? Don't forget to check all three of them~	冒險家們還好嗎？別忘了三個都要去看喔～
+say	Thank goodness they're all okay. What a relief. But did they tell you when they'll be out?	謝天謝地，他們都沒事。真是鬆了一口氣。不過他們有說什麼時候出來嗎？
+say	[Fili]\nHmm...I can't just ignore them though...	[比利]\n嗯……可是我也不能不管他們……
+menu	The adventurer on the third floor is starving!	3樓的冒險家快餓死了！
+say	[Fili]\nSeriously...I can't believe it's an adventurer. Would you mind giving it some food if you have any?	[比利]\n真是的……真不敢相信那是個冒險家。如果你有吃的，可以分他一點嗎？
+say	[Fili]\nLet's see...this is all I've got. It's not much, but hopefully it'll help him.	[比利]\n我看看……我只有這些了。雖然不多，希望能幫上他。
+say	[Fili]\nI should start checking their safety regularly. Stop by again later, please.	[比利]\n我應該定期去確認他們的安全。之後請再過來一趟。
+say	Do you see the tower here? I don't know when it was built or who built it, but I heard it's been here since forever.	你看到這裡的高塔了嗎？我不知道是什麼時候、誰蓋的，不過聽說從很久很久以前就在這裡了。
+say	[Fili]\nAnd we're trying to stop travelers going into the tower since there are monsters inside.	[比利]\n因為裡面有怪物，我們一直試著阻止旅人進去高塔。
+say	[Fili]\nBut you know, travelers...they want to go even more if it's dangerous.	[比利]\n可是你知道的，旅人啊……越危險他們就越想去。
+say	[Fili]\n^FF0000three adventurers^000000went into the tower recently. I'm not sure if they're still alive...	[比利]\n最近有^FF0000三個冒險家^000000進了高塔。不知道他們還活著沒有……
+say	[Fili]\nI should have tried harder to stop them...Could you go check if they're safe and sound?	[比利]\n早知道我就該更努力阻止他們的……你可以去看看他們是不是平安無事嗎？
+menu	I'll do it! I'm an adventurer, too!	交給我吧！我也是冒險家！
+menu	Sorry, I can't do it right now.	抱歉，我現在沒辦法。
+say	Good. There are three adventurers in the tower right now.	很好。現在高塔裡有三個冒險家。
+say	[Fili]\nThe first adventurer went inside just now. He's pretty young and I gave him a good scolding. You'll find him in just a few minutes.	[比利]\n第一個冒險家剛剛才進去。他還很年輕，我好好罵了他一頓。你幾分鐘內就會找到他。
+say	[Fili]\nThe second adventurer seemed like an uptight lady. I wonder how she's doing.	[比利]\n第二個冒險家好像是個一板一眼的小姐。不知道她怎麼樣了。
+say	[Fili]\nThe third adventurer is the problem here...I don't know what he's doing but he's been inside for about a month now.	[比利]\n第三個冒險家才是問題……不知道他在做什麼，已經在裡面待了快一個月了。
+say	[Fili]\nHe said proudly that he'll be out in a second and took his instrument to make a song inside the tower. But I haven't heard from him since then. Please look for him.	[比利]\n他得意地說馬上就出來，就帶著樂器進高塔去作曲了。可是從那之後就沒有他的消息。請去找找他。
+say	It's nothing urgent, but I'm worried about the adventurers.	不是什麼急事，不過我很擔心那些冒險家。
+say	Four Laphines are preparing to work today. Make sure you tell every one of them.	今天有四個守護精靈準備要工作。一定要通知到每一個喔。
+say	[Fili]\nThey're all preparing somewhere in the field.	[比利]\n他們都在原野的某個地方準備。
+say	Ahng!? I think they already started the work. The field is breathing again. There are many stories to this field, you know.	昂！？他們好像已經開始工作了。原野又開始呼吸了。這片原野有很多故事喔。
+say	[Fili]\nYou'll be able to hear its story from somewhere if you love flower, trees, and Laphines.	[比利]\n只要你愛花、愛樹、愛守護精靈，總有一天會在某處聽到它的故事。
+say	[Fili]\nI think their work for the field is finished for the day. By the way, ^FF0000there's another work. Ask about it if you're interested.^000000	[比利]\n今天原野的工作好像結束了。對了，^FF0000還有其他工作。有興趣的話可以問問看。^000000
+say	Now that I see...you're a traveler, right? Sorry, I can't really notice anything unless I'm interested.	這麼一看……你是旅人吧？抱歉，我對沒興趣的事都不太注意。
+say	[Fili]\nI'll introduce myself first. My name is Fili and I'm a Laphine. I do a variety of work in Eclage. You can tell from these muscles, ahng?	[比利]\n我先自我介紹。我叫比利，是守護精靈。我在埃克拉珠做各種工作。看這身肌肉就知道了吧，昂？
+menu	What's up with that 'ahng' sound you make?	你那個「昂」的聲音是怎麼回事？
+say	[Fili]\nIt's just a habit, don't mind. Anyway, it's time to start the work for the day...you're a traveler, right? Can you help me?	[比利]\n只是口頭禪，別在意。總之，該開始今天的工作了……你是旅人吧？可以幫我嗎？
+menu	See what kind of work it is.	看看是什麼樣的工作。
+menu	Tell him you're busy.	跟他說你很忙。
+say	Ahng? It's simple. Tell Laphines that are scattered all over the field to start today's work.	昂？很簡單。去通知散布在原野各處的守護精靈開始今天的工作。
+say	[Fili]\nLaphines love this field, and in their own ways, they're sharing their energy with trees, grasses, winds, and the earth.	[比利]\n守護精靈們很愛這片原野，用各自的方式把能量分享給樹木、草地、風和大地。
+say	[Fili]\nWe're not sure how much it actually helps. They're mysterious creatures, you know.	[比利]\n我們也不確定到底有多大幫助。你知道的，他們是很神秘的生物。
+say	[Fili]\nBut we want to try anything that might help.	[比利]\n不過只要可能有幫助，我們都想試試看。
+say	[Fili]\nIt's something that I've been doing by myself usually. But now that my shoulder is injured, I can't really leave this place anymore. Help me, please.	[比利]\n這通常是我一個人在做的事。可是現在我肩膀受傷了，沒辦法離開這裡。請幫幫我吧。
+say	Ahng? Well, too bad. But if you have time later, please drop by. I could use a little help here.	昂？嗯，真可惜。不過之後有空的話，請過來一趟。我這裡需要一點幫手。
+say	Look at this beautiful field filled with little blades of grass and twigs breathing!	看看這片美麗的原野，小草和小樹枝都在呼吸！
+say	[Fili]\nBut for some reason, I feel like I can't hear them breathing anymore. So, little Laphines water and sing to cheer them up.	[比利]\n可是不知道為什麼，我覺得再也聽不到它們的呼吸聲了。所以小守護精靈們會澆水、唱歌替它們打氣。
+say	[Fili]\nI think it's time for Laphines to start today's work.	[比利]\n我想差不多該讓守護精靈們開始今天的工作了。
+say	Take a look at this beautiful field. It feels like you can hear each twig and blade of grass singing, right?	看看這片美麗的原野。好像能聽到每根小樹枝、每片小草在唱歌，對吧？
+say	[Singing Laphine]	[唱歌的守護精靈]
+say	Can you...hear the voice of the earth? It sounds very sad right now.	你……聽得到大地的聲音嗎？它現在聽起來好悲傷。
+say	Whew, did I sing too much? I'm so thirsty. A glass of rice wine sounds great, hah~	呼，我是不是唱太多了？好渴喔。來杯米酒應該不錯，哈～
+say	Did the great Fili send you? Man, he's got skills for sure! I shall start singing then!?	是偉大的比利叫你來的嗎？哇，他果然很有一套！那我就開始唱囉！？
+say	I suppose you came to tell me to start working? Don't worry, my voice will touch the earth~	你是來叫我開始工作的吧？別擔心，我的歌聲會觸動大地的～
+say	As soon as the Laphine started singing, it began to warm my heart.	那個守護精靈一開口唱歌，我的心就暖了起來。
+say	I'm singing for flowers and the earth.	我在為花和大地唱歌。
+say	I think it's time to start singing...	我想差不多該開始唱歌了……
+say	It feels great to sing for the earth.	為大地唱歌的感覺真好。
+say	[Watering Laphine]	[澆水的守護精靈]
+say	I think the earth is running dry.	大地好像越來越乾了。
+say	I think this is enough for the day. I have to take a break and draw water, too. Hehe~!	今天這樣應該夠了。我也得休息一下，順便去打水。嘻嘻～！
+say	I'll water these dying flowers and grasses again. This brings them back to life! Hehe~!	我要再幫這些快枯死的花草澆水。這樣它們就會活過來！嘻嘻～！
+say	I'm watering here and there. You look so tired! Should I water you, too?	我這邊澆一澆、那邊澆一澆。你看起來好累喔！要不要也幫你澆個水？
+say	I'm sure Eclage needs a Laphine like me! Hehe~!	埃克拉珠一定需要像我這樣的守護精靈！嘻嘻～！
+say	Oh, they started working? I'll start watering the earth then. I mean, sometimes we Laphines can be practical, too!	喔，開始工作了嗎？那我開始幫大地澆水囉。我是說，我們守護精靈有時也是很務實的！
+say	Do you hear the sound of grasses and flowers coming alive again? It's all because I watered them diligently! Hehe~!	你聽到花草重新活過來的聲音了嗎？全都是因為我很認真地澆水！嘻嘻～！
+say	Hehe~! Now that I'm done watering, I should wait for the great Fili.	嘻嘻～！水澆完了，現在該等偉大的比利了。
+say	It's my job to water the earth.	幫大地澆水是我的工作。
+say	[Dancing Laphine]	[跳舞的守護精靈]
+say	It's important to warm up like this before you start dancing. One, two, three, four....	開始跳舞前像這樣暖身很重要。一、二、三、四……
+say	I would love to see the great Fili next time...	下次好想見見偉大的比利……
+say	Ah, it's you again! You're so insensitive. Anyway, you're here to tell me to start working, right? I see, I see. You can go now.	啊，又是你！你真不識相。總之，你是來叫我開始工作的吧？知道了知道了，你可以走了。
+say	I can't dance well when adventurers like you are watching! Don't worry and just go~ I won't slack off on the job, okay?	有你這種冒險家在旁邊看，我會跳不好啦！別擔心，你走吧～我不會偷懶的，好嗎？
+say	I do Hip Hop dancing moves whenever I feel sad. Huh? Oh, it's a dance style. It's very elegant and it makes your heart ache.	每次難過的時候，我就會跳嘻哈舞步。嗯？喔，那是一種舞蹈風格。非常優雅，會讓人心頭一揪。
+say	You mean the great Fili said to start the work? But why would he ask you to tell us?	你是說偉大的比利叫我們開始工作？可是他為什麼要叫你來通知我們？
+say	[Dancing Laphine]\nI could've showed Fili my new moves!	[跳舞的守護精靈]\n我本來可以讓比利看看我的新舞步的！
+say	[Dancing Laphine]\nOh well, I'll just do the moves I was doing earlier today. You know, Fili should be the first one to see my new moves, so...	[跳舞的守護精靈]\n算了，我就跳今天稍早跳的那些舞步吧。畢竟新舞步應該要讓比利第一個看嘛，所以……
+menu	So, how does dancing help the earth exactly...?	所以，跳舞到底對大地有什麼幫助……？
+say	[Dancing Laphine]\nLook at you, a cold-hearted adventurer! All the Laphines living in this area can feel it. We hear the sounds of the earth and creatures.	[跳舞的守護精靈]\n看看你，真是個冷漠的冒險家！住在這一帶的守護精靈都感覺得到。我們聽得到大地和生物的聲音。
+say	[Dancing Laphine]\nYou'll see as you continue your adventure. Anyway, I'll start working now.	[跳舞的守護精靈]\n繼續冒險下去你就會明白了。總之，我要開始工作了。
+say	I would really love to see the great Fili next time.	下次真的好想見見偉大的比利。
+say	When the grasses sway in the wind, doesn't it look like they're actually dancing?	草在風中搖曳的時候，看起來不就像真的在跳舞嗎？
+say	[Cute Laphine]	[可愛的守護精靈]
+say	Is this the first time that you're seeing a blooming field? It's so beautiful, just like me.	你是第一次看到開滿花的原野嗎？好美喔，就跟我一樣。
+say	It takes a cute person like me to bring joy to the earth...Too bad that you'll never be able to do so!	要讓大地開心，就得靠像我這麼可愛的人……可惜你永遠辦不到！
+say	You're new, right? Tell him I'll start the work.	你是新來的吧？跟他說我要開始工作了。
+say	You might think smiling to the earth always is nothing, but it's not that easy actually. I mean, it's hard to be cute like me in the first place~	你可能覺得一直對大地微笑沒什麼，其實沒那麼簡單。我是說，要像我這麼可愛本來就很難嘛～
+say	I hope someday the flowers, trees, grasses, and little creatures on this earth will smile with joy.	希望有一天，這片大地上的花草樹木和小生物們都能開心地微笑。
+say	What brings you here?	你來這裡做什麼？
+menu	I'm here at Fili's request.	我是受比利之託來的。
+say	[Cute Laphine]\nYou mean you were asked a favor from the great Fili? Are you a new worker then?	[可愛的守護精靈]\n你是說偉大的比利拜託你？那你是新來的員工囉？
+menu	No, I'm an adventurer	不，我是冒險家
+say	[Cute Laphine]\nDon't be shy. I started working just recently, too. But since I was here first, I'm your boss, okay?!	[可愛的守護精靈]\n別害羞嘛。我也是最近才開始工作的。不過我比你早來，所以我是你的上司喔，知道嗎？！
+say	[Cute Laphine]\nSo, what's your specialty?	[可愛的守護精靈]\n那麼，你的專長是什麼？
+say	[Cute Laphine]\nWe all love the earth, but we express it in different ways. Like, thorugh dancing or singing.	[可愛的守護精靈]\n我們都愛大地，但表達的方式各不相同。像是跳舞或唱歌。
+say	[Cute Laphine]\nLooks like...you're not really good at anything!	[可愛的守護精靈]\n看起來……你好像沒什麼擅長的嘛！
+menu	Well, what do you do then?	那你又是做什麼的？
+say	[Cute Laphine]\nOh come on~You're insensitive, too? Look at me, so cute and nice!	[可愛的守護精靈]\n唉唷～你也這麼不識相嗎？看看我，這麼可愛又這麼好！
+say	[Cute Laphine]\nMy job is to share my smile with the earth. If I smile like this, I'm sure the earth will feel so much better!	[可愛的守護精靈]\n我的工作就是把笑容分享給大地。只要我這樣笑，大地一定會舒服很多！
+say	[Cute Laphine]\nAnyway, you should find some work for the earth as well. Tell Fili that I'll start working.	[可愛的守護精靈]\n總之，你也該替大地找點事做。跟比利說我要開始工作了。
+say	As soon as he finished talking, he put on a bright smile.	他一說完，就露出了燦爛的笑容。
+say	Don't you always smile when you remember good memories of the past?	想起過去的美好回憶時，你不也總是會微笑嗎？
+say	[Rosi]	[羅希]
+say	I need to get a scoop. Something that will catch the eyes of adventurers!	我得挖到獨家新聞才行。要能吸引冒險家目光的那種！
+say	Anyway, this isn't an ordinary place. This place, it's filled with newsworthy stories!	總之，這裡可不是普通的地方。這裡充滿了有新聞價值的故事！
+say	It's you again! Oh, is it because I'm a woman? Let me make it clear here. I'm going nowhere until I get a news item.	又是你！喔，是因為我是女人嗎？我先把話說清楚。沒拿到新聞之前，我哪裡都不去。
+say	Oh my gosh! You scared me! What are you doing here?	天啊！嚇死我了！你在這裡做什麼？
+menu	Explain the situation	說明狀況
+say	[Rosi]\nI see...I didn't know they're worried about me. But I can't go back now. I'm a journalist.	[羅希]\n原來如此……我不知道他們在擔心我。可是我現在不能回去，我可是記者。
+say	[Rosi]\nI write news articles for adventurers for a magazaine called Monthly Brigan.	[羅希]\n我在一本叫《布里刊月刊》的雜誌幫冒險家寫新聞報導。
+say	[Rosi]\nI had a hard time coming here, and I feel like I'll get an exclusive scoop here any minute! But it's just not happening yet...	[羅希]\n我好不容易才來到這裡，總覺得隨時都會挖到獨家！可是就是還沒發生……
+say	[Rosi]\nAnyway, I'm doing well. Tell him not to worry about me.	[羅希]\n總之，我過得很好。跟他說不用擔心我。
+say	This tower is very quiet yet mysterious. It's definitely something that adventurers would love, right?	這座高塔非常安靜，卻又很神秘。冒險家一定會很喜歡吧？
+say	Gosh, you're just bugging me. Don't worry, I can take care of myself just fine!	天啊，你真的很煩耶。別擔心，我自己照顧得來！
+say	Don't worry, I'll get the biggest scoop of the year!	別擔心，我一定會挖到年度最大的獨家！
+say	[Euncheong]	[銀青]
+say	I'm exploring every inch of the tower. I'll write about it in my memoirs later.	我正在探索高塔的每個角落。之後要寫進我的回憶錄裡。
+say	Don't take me lightly just because I'm young. I've already been to every part of Midgard continent. I'm a real adventurer, you know.	別因為我年紀小就小看我。米德加茲大陸我已經全都去過了。我可是真正的冒險家。
+say	You really shouldn't worry about me. I'll go out when I'm done exploring...Tell him I'm doing okay.	你真的不用擔心我。探索完我就會出去……跟他說我很好。
+say	[Euncheong]\nI shall leave to explore different parts now.	[銀青]\n那我要去探索其他地方了。
+say	Are you an adventurer, too? Don't you dare cut in here. I was here first.	你也是冒險家嗎？你可別想插隊。是我先來的。
+menu	What do you mean? I didn't cut in!	什麼意思？我沒有插隊！
+say	[Euncheong]\nWell, I was exploring here first. So you should come back later. I'll be a great adventurer!	[銀青]\n總之是我先來這裡探索的。所以你晚點再來吧。我會成為偉大的冒險家！
+say	[Euncheong]\nHah, that Laphine must be very idle, worrying about an adventurer. He shouldn't worry about a guy who's going to be the king of adventurers!	[銀青]\n哈，那個守護精靈一定很閒，還在擔心冒險家。他不用擔心一個將來要成為冒險王的人啦！
+menu	King of adventurers?	冒險王？
+say	[Euncheong]\nI'll leave my footprints in every part of the world, find all kinds of treasures and hide them somewhere. Every adventurer will try to follow my path then!	[銀青]\n我要在世界每個角落留下足跡，找到各種寶藏再藏到某個地方。到時候每個冒險家都會想追尋我的腳步！
+say	[Euncheong]\nIf you get an autograph from me now, you might be able to feed three generations of your family in the future. How does it sound, you want one?	[銀青]\n如果你現在跟我要簽名，將來說不定能養活你家三代。怎麼樣，要一個嗎？
+menu	Never mind, young boy.	不用了，小朋友。
+say	[Euncheong]\nYou certainly are a poor judge of character! Anyway, tell him not to worry about me. I'll be the king of adventurers! I shall go explore more then.	[銀青]\n你真是不會看人！總之，跟他說不用擔心我。我會成為冒險王的！那我要去探索更多地方了。
+say	You want my autograph? If not, please don't interrupt.	你要我的簽名嗎？不要的話就別打擾我。
+say	Don't worry about me. I'll be a great adventurer!	別擔心我。我會成為偉大的冒險家！
+say	This tower is mysterious. It's an interesting place.	這座高塔很神秘，是個有趣的地方。
+say	[New Oz]	[紐奧茲]
+say	No need to worry about me! ^FF0000I'll definitely go home this time!^000000 Thanks for everything! I'll take you out for a nice meal next time!	不用擔心我！^FF0000這次我一定會回家的！^000000謝謝你做的一切！下次我請你吃頓好的！
+say	Ah...What a relief...I'm so glad you're here. I was about to leave this tower alone! But I think I'm lost.	啊……太好了……真高興你來了。我正打算自己離開這座高塔！可是我好像迷路了。
+say	[New Oz]\nI'm hungry again from walking around so much...I'm so hungry that I can't walk anymore.	[紐奧茲]\n走了這麼久，我又餓了……餓到走不動了。
+say	[New Oz]\nDid I walk too much? I'm covered with dust again. It keeps covering my eyes.	[紐奧茲]\n我是不是走太多路了？又沾得滿身灰塵。一直跑進我眼睛裡。
+say	[New Oz]\nWhew, I guess I was walking around really hard...somehow, I lost all the souvenirs they collected for me...	[紐奧茲]\n呼，看來我真的走得很賣力……不知道為什麼，大家幫我收集的紀念品全都弄丟了……
+say	Good to see you again, my friend!	很高興再見到你，我的朋友！
+menu	I'm here to see if you're still alive.	我來看看你是不是還活著。
+menu	Give him food	給他食物
+menu	Brush off the dust	拍掉灰塵
+menu	Gifts for friend	送朋友的禮物
+say	It's from that muscular Laphine, right? He's a good guy. Tell him not to worry about me.	是那個肌肉發達的守護精靈叫你來的吧？他是個好人。跟他說不用擔心我。
+say	I guess I'll have no problem finding my way out of this tower now. I'm full...and I just need to get a few more souvenirs...	看來現在要走出這座高塔應該沒問題了。我吃飽了……只要再收集幾樣紀念品就好……
+say	I'll be fine if only I could get rid of those in my way, haha...We're almost out, right?	只要能把擋路的傢伙解決掉就沒事了，哈哈……我們快出去了吧？
+say	I'm starving to death though... Could you please help me, my friend?	可是我快餓死了……可以請你幫幫我嗎，我的朋友？
+say	I really liked the meat you brought. Except that it wasn't really well seasoned and the texture was a little crumbly...but...it was still eatable, haha...	你帶來的肉我很喜歡。只是調味不太夠，口感有點鬆散……不過……還是能吃啦，哈哈……
+say	Ah, how long has it been since the last time I saw food! Yummm! Thank goodness it's meat! I think it's a little tough...and not warm enough...but still, it's meat!!	啊，我多久沒看到食物了！好好吃！太好了，是肉耶！雖然有點硬……也不夠熱……但還是肉啊！！
+say	[New Oz]\nThank you so much!! Yum yum. You're such a good friend! Munch munch.	[紐奧茲]\n太感謝你了！！嚼嚼。你真是個好朋友！吧唧吧唧。
+say	[New Oz]\nI should get a hustle on and find a way out now! I feel like I can get out of here this time!	[紐奧茲]\n我得趕快找到出路了！感覺這次可以出去了！
+say	Food...I need food...It seems as if the sky is falling...	食物……我需要食物……感覺天都要塌下來了……
+say	[New Oz]\nCough! Cough! Meat...Cough! Meat...meat...	[紐奧茲]\n咳！咳！肉……咳！肉……肉……
+say	Seeing his eyes and hearing him coughing constantly, I can tell he needs something to eat, like meat.	看他的眼神，聽他一直咳嗽，我知道他需要吃點東西，像是肉之類的。
+say	As you can see...I couldn't find a way out of this tower again. And I'm so hungry that I feel like I might pass out...	如你所見……我又找不到這座高塔的出口了。而且我餓到快昏倒了……
+say	Ah...I'm so glad that I met a good friend like you.	啊……真高興遇到你這樣的好朋友。

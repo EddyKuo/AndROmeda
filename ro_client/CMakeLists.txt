@@ -1,0 +1,650 @@
+# SDL3 is fetched and built from source (docs/10-implementation-prd.md §3);
+# set RO_SDL3_FROM_SYSTEM=ON to use an installed SDL3 package instead.
+option(RO_SDL3_FROM_SYSTEM "Use find_package(SDL3) instead of FetchContent" OFF)
+if(RO_SDL3_FROM_SYSTEM)
+    find_package(SDL3 REQUIRED CONFIG)
+else()
+    include(FetchContent)
+    set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+    set(SDL_STATIC ON CACHE BOOL "" FORCE)
+    set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(SDL3
+        GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+        GIT_TAG release-3.4.22
+        GIT_SHALLOW ON)
+    FetchContent_MakeAvailable(SDL3)
+endif()
+find_package(OpenGL REQUIRED)
+find_package(ZLIB REQUIRED)
+
+# Sources sit in folders under src/ by area (app, net, render, world, effects,
+# weather, audio, skills, sweep, control, login, locale, ui, windows; see
+# docs/development/source-layout.md). Every target here includes them as
+# "folder/file.hpp" from src/.
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+# stb_truetype (public domain / MIT) for name and HP labels; header only.
+include(FetchContent)
+FetchContent_Declare(stb
+    GIT_REPOSITORY https://github.com/nothings/stb.git
+    GIT_TAG 6b5799bae8a1fe3792691ef4b72ae26434c3e799)
+FetchContent_MakeAvailable(stb)
+
+# dr_mp3 (public domain / MIT-0) decodes the BGM/*.mp3 background music; header
+# only. Pinned to the mp3-0.7.4 tag's commit.
+FetchContent_Declare(dr_libs
+    GIT_REPOSITORY https://github.com/mackron/dr_libs.git
+    GIT_TAG aec2dd20667f54acfdb66031217df6d240f56c52)
+FetchContent_MakeAvailable(dr_libs)
+
+add_executable(ro_client src/app/main.cpp src/app/client_options.cpp src/app/client_options.hpp src/world/world.cpp src/world/world.hpp src/world/actor_sprites.hpp src/world/item_sprites.hpp src/net/online.cpp src/net/online.hpp src/app/client_app.hpp src/app/client_app.cpp src/app/client_run.cpp src/app/client_actions.cpp src/app/client_update.cpp src/app/client_events.cpp src/render/render_world.cpp src/render/render_effects.cpp src/render/str_layout.hpp src/sweep/effect_sweep.cpp src/sweep/effect_sweep.hpp src/render/render_overlays.cpp src/render/render_windows.cpp src/render/gl.cpp src/render/gl.hpp src/render/math.hpp src/audio/audio.cpp src/audio/audio.hpp src/audio/bgm.cpp src/audio/bgm.hpp
+               src/render/map_renderer.cpp src/render/map_renderer.hpp src/render/map_model_animation.cpp src/render/map_effect_model.cpp src/render/map_unit_model.cpp src/world/unit_model.cpp src/world/unit_model.hpp src/world/unit_models.hpp src/render/map_water.cpp src/render/map_water.hpp
+               src/render/map_fog.cpp src/render/map_fog.hpp src/render/entity_shadow.cpp src/render/entity_shadow.hpp
+               src/render/map_occluder_fade.cpp src/render/map_occluder_fade.hpp src/render/text.cpp src/render/text.hpp
+               src/windows/inventory_window.cpp src/windows/inventory_window.hpp src/ui/ui.cpp src/ui/ui.hpp src/windows/status_window.cpp src/windows/status_window.hpp src/windows/skill_window.cpp src/windows/skill_window.hpp src/ui/chat_box.cpp src/ui/chat_box.hpp src/ui/hotkeys.cpp src/ui/hotkeys.hpp src/app/client_hotkeys.cpp src/ui/npc_dialog.cpp src/ui/npc_dialog.hpp src/ui/npc_markup.cpp src/ui/npc_markup.hpp src/locale/twro_text.cpp src/locale/twro_text.hpp src/effects/prim_effects.cpp src/effects/prim_effects.hpp src/windows/equip_window.cpp src/windows/equip_window.hpp src/ui/notice_window.cpp src/ui/notice_window.hpp src/ui/hotkey_bar.cpp src/ui/hotkey_bar.hpp src/ui/window_chrome.cpp src/ui/window_chrome.hpp src/app/client_chrome.cpp src/skills/cooldowns.cpp src/skills/cooldowns.hpp src/windows/shop_window.cpp src/windows/shop_window.hpp src/windows/party_window.cpp src/windows/party_window.hpp src/windows/trade_window.cpp src/windows/trade_window.hpp src/ui/minimap.cpp src/ui/minimap.hpp src/windows/friend_window.cpp src/windows/friend_window.hpp src/windows/guild_window.cpp src/windows/guild_window.hpp src/app/reconnect.cpp src/app/reconnect.hpp src/app/session_hud.cpp src/app/session_hud.hpp src/effects/func_effects.cpp src/effects/func_effects.hpp src/effects/track_effects.cpp src/effects/track_effects.hpp src/windows/family_data.cpp src/windows/family_data.hpp
+               src/windows/memorial_data.cpp src/windows/memorial_data.hpp src/windows/memorial_window.cpp src/windows/memorial_window.hpp
+               src/ui/npc_media.cpp src/ui/npc_media.hpp src/login/pincode_pad.cpp src/login/pincode_pad.hpp src/login/login_screen.cpp src/login/login_screen.hpp src/login/login_ui.cpp src/login/login_ui.hpp src/login/login_messages.cpp src/login/login_messages.hpp src/login/char_manage_ui.cpp src/login/char_manage_ui.hpp src/app/preferences.cpp src/app/preferences.hpp src/app/key_bindings.cpp src/app/key_bindings.hpp src/ui/shortcut_window.cpp src/ui/shortcut_window.hpp src/effects/body_effects.cpp src/effects/body_effects.hpp src/effects/level99_bubble.cpp src/effects/level99_bubble.hpp src/effects/rsm_effects.cpp src/effects/rsm_effects.hpp src/effects/map_effects.cpp src/effects/map_effects.hpp src/weather/weather.cpp src/weather/weather.hpp src/weather/ambient.cpp src/weather/ambient.hpp src/weather/ambient_draw.cpp src/effects/screen_effects.cpp src/effects/screen_effects.hpp src/world/quad_horn.cpp src/world/quad_horn.hpp src/world/second_body.cpp src/world/second_body.hpp
+               src/ui/window_data.cpp src/ui/window_data.hpp src/ui/window_context.hpp src/ui/ui_panel.cpp src/ui/ui_panel.hpp src/ui/game_windows.cpp src/ui/game_windows.hpp src/windows/quest_window.cpp src/windows/quest_window.hpp src/windows/pet_window.cpp src/windows/pet_window.hpp src/windows/homun_window.cpp src/windows/homun_window.hpp src/windows/item_pick_window.cpp src/windows/item_pick_window.hpp src/windows/settings_window.cpp src/windows/settings_window.hpp
+               src/windows/mail_refine_data.cpp src/windows/mail_refine_data.hpp src/windows/mail_window.cpp src/windows/mail_window.hpp src/windows/refine_window.cpp src/windows/refine_window.hpp src/windows/mail_refine_windows.cpp src/windows/mail_refine_windows.hpp
+               src/windows/shop_enchant_db.cpp src/windows/shop_enchant_db.hpp src/windows/shop_enchant_data.cpp src/windows/shop_enchant_data.hpp src/windows/shop_ui_common.hpp src/windows/cash_shop_window.cpp src/windows/cash_shop_window.hpp src/windows/enchant_window.cpp src/windows/enchant_window.hpp src/windows/laphine_window.cpp src/windows/laphine_window.hpp src/windows/cart_windows.cpp src/windows/cart_windows.hpp src/windows/shop_enchant_windows.cpp src/windows/shop_enchant_windows.hpp)
+# Trait stats panel and job names (mechanics).
+target_sources(ro_client PRIVATE src/windows/trait_panel.cpp src/windows/trait_panel.hpp src/locale/job_titles.cpp src/locale/job_titles.hpp)
+# Sky, night, the rain's lightning, puddles and sounds, /weather (weather-extra).
+target_sources(ro_client PRIVATE src/weather/sky.cpp src/weather/sky.hpp src/weather/night.cpp src/weather/night.hpp src/weather/rain_lightning.cpp
+               src/weather/rain_lightning.hpp src/weather/rain_puddles.cpp src/weather/rain_puddles.hpp src/weather/weather_sound.cpp src/weather/weather_sound.hpp
+               src/weather/weather_command.cpp src/weather/weather_command.hpp src/weather/weather_extra_hooks.cpp src/weather/weather_extra_hooks.hpp)
+# Soul / drain particle shapes and the arrow's flight time (effects-final).
+target_sources(ro_client PRIVATE src/world/three_d_motion.cpp src/world/three_d_motion.hpp)
+# Map aliases from data/resnametable.txt (pvp_y_1-1 -> prontera).
+target_sources(ro_client PRIVATE src/world/map_alias.cpp src/world/map_alias.hpp)
+# Skill hit / release / before-hit cues and the bow's attack timing (skill-hit-items).
+target_sources(ro_client PRIVATE src/skills/skill_hit_effects.cpp src/skills/skill_hit_effects.hpp)
+# skill-flow: status icon column, skill damage / heal numbers, failure messages.
+target_sources(ro_client PRIVATE src/skills/status_icons.cpp src/skills/status_icons.hpp src/skills/skill_flow.cpp src/skills/skill_flow.hpp)
+# skill-polish: skill hit actions, cast cancel, homunculus AI.
+# skill-motion: action timelines (actor_motion), their Online chains.
+target_sources(ro_client PRIVATE src/world/actor_motion.cpp src/world/actor_motion.hpp src/net/online_motion.cpp)
+target_sources(ro_client PRIVATE src/skills/skill_action.cpp src/skills/skill_action.hpp src/skills/skill_action_table.inc src/skills/cast_cancel.cpp
+               src/skills/cast_cancel.hpp src/skills/homun_ai.cpp src/skills/homun_ai.hpp)
+target_sources(ro_client PRIVATE src/effects/effect_row_fields.cpp src/effects/effect_row_fields.hpp)
+target_sources(ro_client PRIVATE src/app/mouse_walk.cpp src/app/mouse_walk.hpp src/app/grid_selector.cpp src/app/grid_selector.hpp src/app/grid_selector_draw.cpp) # mouse-walk
+target_sources(ro_client PRIVATE src/world/mount_body.cpp src/world/mount_body.hpp src/world/all_riding_bodies.inc src/world/mount_check.cpp
+               src/world/mount_check.hpp) # mounts
+target_sources(ro_client PRIVATE src/world/weapon_look.cpp src/world/weapon_look.hpp src/world/cart_follow.cpp src/world/cart_follow.hpp src/effects/effect_order.cpp src/effects/effect_order.hpp
+                   src/effects/effect_order_draw.cpp)
+# Homunculus / mercenary skills and orders, pet capture, auto-feed, evolution (companions).
+target_sources(ro_client PRIVATE src/windows/companion_data.cpp src/windows/companion_data.hpp src/windows/companion_windows.cpp
+               src/windows/companion_windows.hpp)
+# Escape menu, equipment view / switch / compare / preview, skill description,
+# chat tabs and settings, making lists, books (ui-equip-misc).
+target_sources(ro_client PRIVATE src/windows/equip_misc_data.cpp src/windows/equip_misc_data.hpp src/windows/equip_misc_windows.cpp
+               src/windows/equip_misc_windows.hpp src/windows/misc_windows.cpp src/windows/misc_windows.hpp src/ui/chat_tabs.cpp src/ui/chat_tabs.hpp)
+# World map, navigation, achievements, bank, attendance, clan, reputation, Sense,
+# PvP ranking, Gold PC timer, macro detector, quest helper (ui-world-info).
+target_sources(ro_client PRIVATE src/windows/world_info_db.cpp src/windows/world_info_db.hpp src/windows/world_info_data.cpp
+               src/windows/world_info_data.hpp src/windows/navigation.cpp src/windows/navigation.hpp src/windows/world_info_ui.cpp src/windows/world_info_ui.hpp
+               src/windows/world_map_window.cpp src/windows/world_map_window.hpp src/windows/achievement_window.cpp src/windows/achievement_window.hpp
+               src/windows/info_windows.cpp src/windows/info_windows.hpp src/windows/world_info_windows.cpp src/windows/world_info_windows.hpp
+               src/windows/command_table.cpp src/windows/command_table.hpp src/windows/command_menu.cpp src/windows/command_menu.hpp)
+# GPS: the button column left of the minimap and the route follower (gps.md).
+target_sources(ro_client PRIVATE src/windows/gps.cpp src/windows/gps.hpp src/ui/minimap_column.cpp src/ui/minimap_column.hpp
+               src/app/client_gps.cpp)
+# Announce bar, item obtain, map name, item information, whisper boxes, Private
+# Airship, prompts, forging materials, slot machine (ui-partials).
+target_sources(ro_client PRIVATE src/windows/partials_db.cpp src/windows/partials_db.hpp src/windows/partials_data.cpp src/windows/partials_data.hpp
+               src/windows/partials_hud.cpp src/windows/partials_hud.hpp src/windows/partials_ui.cpp src/windows/partials_ui.hpp
+               src/windows/partials_windows.cpp src/windows/partials_windows.hpp)
+# BasicInfo menu, hotkey rows, drag and drop, window hints, whisper options (ui-polish).
+target_sources(ro_client PRIVATE src/ui/ui_polish.cpp src/ui/ui_polish_ui.cpp src/ui/ui_polish_windows.cpp src/ui/ui_polish.hpp)
+# Chat commands, warp list, progress bar, ping and messages from the coverage inventory (coverage).
+target_sources(ro_client PRIVATE src/windows/coverage_extras.cpp src/windows/coverage_extras.hpp)
+# Market / barter / point shops, inventory expansion and tabs, material list (shops-inv).
+target_sources(ro_client PRIVATE src/windows/shops_inv_data.cpp src/windows/shops_inv_data.hpp src/windows/shops_inv_windows.cpp
+               src/windows/shops_inv_windows.hpp)
+# Party / guild options, context menus, chat room creation, titles, pet acts (social).
+target_sources(ro_client PRIVATE src/windows/social_data.cpp src/windows/social_data.hpp src/windows/social_windows.cpp src/windows/social_windows.hpp)
+# Unit effects, item skills, quest icons, hat effects, ranking names, graphics options (entity-fx).
+# hd2d: HD-2D camera, GPU timing (docs/development/ro-client-features/hd2d.md).
+target_sources(ro_client PRIVATE src/world/camera_rig.cpp src/world/camera_rig.hpp src/app/client_camera.cpp src/render/gpu_timer.cpp src/render/gpu_timer.hpp)
+target_sources(ro_client PRIVATE src/world/line_of_sight.cpp src/world/line_of_sight.hpp)
+target_sources(ro_client PRIVATE src/effects/entity_fx.cpp src/effects/entity_fx.hpp src/effects/rank_names.cpp src/effects/rank_names.hpp src/render/graphics_option.cpp src/render/graphics_option.hpp src/render/graphics_option_window.cpp src/render/graphics_option_tables.hpp src/render/post_process.cpp src/render/post_process.hpp)
+# Pet talk and the server clock (final-polish).
+target_sources(ro_client PRIVATE src/windows/pet_talk.cpp src/windows/pet_talk.hpp src/net/server_clock.cpp src/net/server_clock.hpp)
+# Interface scale for high-DPI screens (dpi-scale).
+target_sources(ro_client PRIVATE src/ui/ui_scale.cpp src/ui/ui_scale.hpp)
+# HD texture packs: assets/hd/*.grf read first for map textures (hd-texture-pack.md).
+target_sources(ro_client PRIVATE src/app/hd_pack.cpp src/app/hd_pack.hpp src/world/renderer_swap.hpp)
+# RSW ambient sounds (ambient-uv).
+target_sources(ro_client PRIVATE src/audio/ambient_sound.cpp src/audio/ambient_sound.hpp)
+# fx-proc: effects drawn in code after rustnarok-client
+set(RO_FX_PRIMS src/effects/fx_proc_types.hpp src/effects/fx_prims/all.cpp src/effects/fx_prims/all.hpp
+    src/effects/fx_prims/group_a.cpp src/effects/fx_prims/group_a.hpp src/effects/fx_prims/group_b.cpp src/effects/fx_prims/group_b.hpp
+    src/effects/fx_prims/group_c.cpp src/effects/fx_prims/group_c.hpp src/effects/fx_prims/group_d.cpp src/effects/fx_prims/group_e.hpp src/effects/fx_prims/group_e.cpp src/effects/fx_prims/group_d.hpp
+    src/effects/fx_prims/group_f.cpp src/effects/fx_prims/group_f.hpp
+    src/effects/fx_prims/group_g.cpp src/effects/fx_prims/group_g.hpp
+    src/effects/fx_prims/group_h.cpp src/effects/fx_prims/group_h.hpp)
+target_sources(ro_client PRIVATE src/effects/fx_procedural.cpp src/effects/fx_procedural.hpp src/effects/body_glow.cpp src/effects/body_glow.hpp
+               src/render/render_effects_procedural.cpp ${RO_FX_PRIMS})
+# --skill-sweep: every job's skills cast one by one, with screenshots (skill-sweep).
+target_sources(ro_client PRIVATE src/sweep/skill_sweep_plan.cpp src/sweep/skill_sweep_plan.hpp src/sweep/skill_sweep.cpp src/sweep/skill_sweep.hpp
+               src/app/client_skill_sweep.cpp src/sweep/skill_sweep_combo.cpp src/sweep/skill_sweep_combo.hpp src/sweep/combo_window.hpp)
+# Packet ID -> handler table and the handler files online_*.cpp (refactor stage B).
+target_sources(ro_client PRIVATE src/net/packet_dispatcher.hpp src/net/online_dispatch.cpp src/net/online_dispatch.hpp src/net/online_session.cpp src/net/online_units.cpp src/net/online_character.cpp src/net/online_items.cpp src/net/online_storage.cpp src/net/online_vending.cpp src/net/online_party.cpp src/net/online_guild.cpp src/net/online_friends.cpp src/net/online_chat.cpp src/net/online_trade.cpp src/net/online_skills.cpp src/net/online_npc.cpp) # refactor stage B: packet dispatch
+target_sources(ro_client PRIVATE src/app/client_module.hpp src/app/client_modules.cpp src/app/module_check.cpp) # refactor stage C: module interface
+target_sources(ro_client PRIVATE src/ui/window_layers.hpp src/ui/window_layers.cpp src/app/client_layers.cpp) # bugfix 2: window layers
+target_sources(ro_client PRIVATE src/ui/scroll_bar.cpp src/ui/scroll_bar.hpp src/app/client_scrollbars.cpp) # scrollbar-drag
+# The animated game cursor (cursor): CursorManager.js.
+target_sources(ro_client PRIVATE src/ui/game_cursor.cpp src/ui/game_cursor.hpp src/ui/game_cursor_ui.cpp)
+# ui-finish: one z-order for all windows, CLICK over the other windows' buttons, the lock-on arrow.
+target_sources(ro_client PRIVATE src/ui/window_stack.hpp src/ui/window_stack.cpp src/app/client_stack.cpp src/ui/game_windows_stack.cpp
+               src/app/lock_on.hpp src/app/lock_on.cpp)
+# control: the test control socket and event record (docs/22 MCP-01..10).
+target_sources(ro_client PRIVATE src/control/control_json.cpp src/control/control_json.hpp src/control/control_events.cpp src/control/control_events.hpp
+               src/control/control_server.cpp src/control/control_server.hpp src/app/client_control.cpp src/net/online_control.cpp)
+if(WIN32)
+    target_link_libraries(ro_client PRIVATE ws2_32)
+endif()
+target_include_directories(ro_client SYSTEM PRIVATE ${stb_SOURCE_DIR} ${dr_libs_SOURCE_DIR})
+target_link_libraries(ro_client PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+target_link_libraries(ro_client PRIVATE ZLIB::ZLIB)
+if(MSVC)
+    target_compile_options(ro_client PRIVATE /utf-8)
+endif()
+ro_install_program(ro_client)
+
+# Manual background music check (ro_client/tests/bgm_probe.cpp); needs a sound
+# device and the installed client's BGM folder, so it is not a CTest test.
+if(BUILD_TESTING)
+    add_executable(ro_bgm_probe tests/bgm_probe.cpp src/audio/bgm.cpp src/audio/bgm.hpp)
+    target_include_directories(ro_bgm_probe SYSTEM PRIVATE ${dr_libs_SOURCE_DIR})
+    target_link_libraries(ro_bgm_probe PRIVATE ro_core SDL3::SDL3)
+
+    # /weather parsing and the lightning bolt raster (no window needed).
+    add_executable(ro_weather_extra_test tests/weather_extra_test.cpp src/weather/weather_command.cpp src/weather/rain_lightning.cpp
+                   src/weather/weather_sound.cpp src/render/gl.cpp)
+    target_link_libraries(ro_weather_extra_test PRIVATE SDL3::SDL3 OpenGL::GL)
+    target_compile_features(ro_weather_extra_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_weather_extra_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_weather_extra_test COMMAND ro_weather_extra_test)
+
+    # The level 99 aura and /aura changes (body_effects.hpp; no window needed).
+    add_executable(ro_body_effects_test tests/body_effects_test.cpp src/effects/body_effects.cpp src/world/second_body.cpp src/render/gl.cpp)
+    target_link_libraries(ro_body_effects_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    target_compile_features(ro_body_effects_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_body_effects_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_body_effects_test COMMAND ro_body_effects_test)
+
+    # Preferences file and custom shortcuts (char-manage; no window needed).
+    add_executable(ro_preferences_test tests/preferences_test.cpp src/app/preferences.cpp src/app/key_bindings.cpp)
+    target_include_directories(ro_preferences_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_preferences_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_preferences_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_preferences_test COMMAND ro_preferences_test)
+    # twRO Chinese names and dialogue (twro_text.tsv lookup).
+    add_executable(ro_twro_text_test tests/twro_text_test.cpp src/locale/twro_text.cpp)
+    target_compile_features(ro_twro_text_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_twro_text_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_twro_text_test COMMAND ro_twro_text_test)
+    # window-alpha: window backgrounds see-through, text and frames opaque (ui.hpp).
+    add_executable(ro_window_alpha_test tests/window_alpha_test.cpp src/ui/ui_scale.cpp src/ui/ui.cpp src/render/text.cpp)
+    target_include_directories(ro_window_alpha_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_window_alpha_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_window_alpha_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_window_alpha_test COMMAND ro_window_alpha_test)
+    # round-corners: window corners cut like twRO's window pieces, neon outline round the cut.
+    add_executable(ro_round_corners_test tests/round_corners_test.cpp src/ui/ui_scale.cpp src/ui/ui.cpp
+                   src/render/text.cpp src/ui/window_chrome.cpp)
+    target_include_directories(ro_round_corners_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_round_corners_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_round_corners_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_round_corners_test COMMAND ro_round_corners_test)
+    # Interface scale: setting, window size, mouse coordinates, sharper copies (dpi-scale).
+    add_executable(ro_dpi_scale_test tests/dpi_scale_test.cpp src/ui/ui_scale.cpp src/ui/ui.cpp src/render/text.cpp
+                   src/app/preferences.cpp src/app/key_bindings.cpp)
+    target_include_directories(ro_dpi_scale_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_dpi_scale_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_dpi_scale_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_dpi_scale_test COMMAND ro_dpi_scale_test)
+    # scrollbar-drag: thumb geometry, drag and page maths (ui/scroll_bar.hpp).
+    add_executable(ro_scroll_bar_test tests/scroll_bar_test.cpp src/ui/scroll_bar.cpp)
+    target_compile_features(ro_scroll_bar_test PRIVATE cxx_std_20)
+    target_include_directories(ro_scroll_bar_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_scroll_bar_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_scroll_bar_test COMMAND ro_scroll_bar_test)
+    # hd2d: HD-2D camera damping, snap, dialog close-up, shake, field of view (camera_rig.hpp).
+    add_executable(ro_camera_rig_test tests/camera_rig_test.cpp src/world/camera_rig.cpp)
+    target_compile_features(ro_camera_rig_test PRIVATE cxx_std_20)
+    target_include_directories(ro_camera_rig_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_camera_rig_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_camera_rig_test COMMAND ro_camera_rig_test)
+    # hd2d phase 2: ambient dust and sunbeams (weather/ambient.hpp).
+    add_executable(ro_ambient_test tests/ambient_test.cpp src/weather/ambient.cpp)
+    target_compile_features(ro_ambient_test PRIVATE cxx_std_20)
+    target_include_directories(ro_ambient_test PRIVATE src)
+    target_link_libraries(ro_ambient_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_ambient_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_ambient_test COMMAND ro_ambient_test)
+    # hd2d phase 2: depth of field numbers (dof_math.hpp).
+    add_executable(ro_dof_math_test tests/dof_math_test.cpp)
+    target_compile_features(ro_dof_math_test PRIVATE cxx_std_20)
+    target_include_directories(ro_dof_math_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_dof_math_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_dof_math_test COMMAND ro_dof_math_test)
+    # hd2d: segment against the placed map models for the dialog close-up (line_of_sight.hpp).
+    add_executable(ro_line_of_sight_test tests/line_of_sight_test.cpp src/world/line_of_sight.cpp)
+    target_compile_features(ro_line_of_sight_test PRIVATE cxx_std_20)
+    target_include_directories(ro_line_of_sight_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_line_of_sight_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_line_of_sight_test COMMAND ro_line_of_sight_test)
+    # Right-button camera tilt: Shift drag, Shift wheel, limits (camera_tilt.hpp).
+    add_executable(ro_camera_tilt_test tests/camera_tilt_test.cpp)
+    target_compile_features(ro_camera_tilt_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_camera_tilt_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_camera_tilt_test COMMAND ro_camera_tilt_test)
+    # Control input mouse steps: buttons, relative motion, held mods (control/mouse_plan.hpp).
+    add_executable(ro_mouse_plan_test tests/mouse_plan_test.cpp)
+    target_compile_features(ro_mouse_plan_test PRIVATE cxx_std_20)
+    target_include_directories(ro_mouse_plan_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_mouse_plan_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_mouse_plan_test COMMAND ro_mouse_plan_test)
+    # Map change: never a null renderer after a failed load (world/renderer_swap.hpp).
+    add_executable(ro_renderer_swap_test tests/renderer_swap_test.cpp)
+    target_compile_features(ro_renderer_swap_test PRIVATE cxx_std_20)
+    target_include_directories(ro_renderer_swap_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_renderer_swap_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_renderer_swap_test COMMAND ro_renderer_swap_test)
+    # Emotion bubble anchor over the feet (emotion_anchor.hpp).
+    add_executable(ro_emotion_anchor_test tests/emotion_anchor_test.cpp)
+    target_compile_features(ro_emotion_anchor_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_emotion_anchor_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_emotion_anchor_test COMMAND ro_emotion_anchor_test)
+    # Map drawing helpers: fog table, map aliases per VFS, bad fonts and text sizes (review fixes).
+    add_executable(ro_render_map_test tests/render_map_test.cpp src/render/map_fog.cpp src/world/map_alias.cpp src/render/text.cpp
+                   src/ui/ui_scale.cpp src/ui/ui.cpp src/app/preferences.cpp src/app/key_bindings.cpp)
+    target_include_directories(ro_render_map_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_render_map_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_render_map_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_render_map_test COMMAND ro_render_map_test)
+    # gr2.md: Granny model axes, facing and texture grouping.
+    add_executable(ro_unit_model_test tests/unit_model_test.cpp src/world/unit_model.cpp)
+    target_link_libraries(ro_unit_model_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_unit_model_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_unit_model_test COMMAND ro_unit_model_test)
+    # hotkeys: chat history, chat height cycle, macros / flags, screenshot names,
+    # shortcut matching (docs/ro-client-features/hotkeys.md).
+    add_executable(ro_hotkeys_test tests/hotkeys_test.cpp src/ui/hotkeys.cpp src/ui/ui_panel.cpp src/ui/ui_scale.cpp src/ui/ui.cpp
+                   src/render/text.cpp src/app/preferences.cpp src/app/key_bindings.cpp src/ui/shortcut_window.cpp)
+    target_include_directories(ro_hotkeys_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_hotkeys_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_hotkeys_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_hotkeys_test COMMAND ro_hotkeys_test)
+    # Hotkey drops, title hints, whisper box choice, refine timing (ui-polish).
+    add_executable(ro_ui_polish_test tests/ui_polish_test.cpp src/ui/ui_polish.cpp src/app/preferences.cpp src/app/key_bindings.cpp)
+    target_include_directories(ro_ui_polish_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_ui_polish_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_ui_polish_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_ui_polish_test COMMAND ro_ui_polish_test)
+    # Soul / drain shapes and arrow flight times (ThreeDEffect.js, ArrowFlight.js).
+    add_executable(ro_three_d_motion_test tests/three_d_motion_test.cpp src/world/three_d_motion.cpp)
+    target_compile_features(ro_three_d_motion_test PRIVATE cxx_std_20)
+    add_test(NAME ro_three_d_motion_test COMMAND ro_three_d_motion_test)
+    # Skill hit cues and bow timing (Entity.js, EffectManager.js, ArrowFlight.js).
+    add_executable(ro_skill_hit_effects_test tests/skill_hit_effects_test.cpp src/skills/skill_hit_effects.cpp)
+    target_link_libraries(ro_skill_hit_effects_test PRIVATE ro_core)
+    target_compile_features(ro_skill_hit_effects_test PRIVATE cxx_std_20)
+    add_test(NAME ro_skill_hit_effects_test COMMAND ro_skill_hit_effects_test)
+    # skill-flow: StatusIcons.js layout / pie, Entity.js skill numbers, Skill.js failure rows.
+    add_executable(ro_skill_flow_test tests/skill_flow_test.cpp src/skills/status_icons.cpp src/skills/skill_flow.cpp)
+    target_link_libraries(ro_skill_flow_test PRIVATE ro_core)
+    target_compile_features(ro_skill_flow_test PRIVATE cxx_std_20)
+    add_test(NAME ro_skill_flow_test COMMAND ro_skill_flow_test)
+    # EffectTable row fields (TwoDEffect.js, Cylinder.js, EntityAttachments.js).
+    add_executable(ro_effect_row_fields_test tests/effect_row_fields_test.cpp src/effects/effect_row_fields.cpp)
+    target_link_libraries(ro_effect_row_fields_test PRIVATE ro_core)
+    target_compile_features(ro_effect_row_fields_test PRIVATE cxx_std_20)
+    add_test(NAME ro_effect_row_fields_test COMMAND ro_effect_row_fields_test)
+    # Weapon looks, the cart's follow step, effect row order fields (render-gaps).
+    add_executable(ro_render_gaps_test tests/render_gaps_test.cpp src/world/weapon_look.cpp src/skills/skill_hit_effects.cpp
+                   src/world/cart_follow.cpp src/effects/effect_order.cpp)
+    target_link_libraries(ro_render_gaps_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_render_gaps_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_render_gaps_test PRIVATE cxx_std_20)
+    add_test(NAME ro_render_gaps_test COMMAND ro_render_gaps_test)
+    # Skill hit actions, cast cancel, homunculus AI (skill-polish).
+    add_executable(ro_skill_polish_test tests/skill_polish_test.cpp src/skills/skill_action.cpp src/world/actor_motion.cpp src/skills/cast_cancel.cpp
+                   src/effects/effect_order.cpp src/skills/homun_ai.cpp)
+    target_link_libraries(ro_skill_polish_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_skill_polish_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_skill_polish_test PRIVATE cxx_std_20)
+    add_test(NAME ro_skill_polish_test COMMAND ro_skill_polish_test)
+    # Action timelines and skill action chains (skill-motion).
+    add_executable(ro_skill_motion_test tests/skill_motion_test.cpp src/skills/skill_action.cpp src/world/actor_motion.cpp)
+    if(MSVC)
+        target_compile_options(ro_skill_motion_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_skill_motion_test PRIVATE cxx_std_20)
+    add_test(NAME ro_skill_motion_test COMMAND ro_skill_motion_test)
+    # Chat commands and packets added by the coverage inventory (coverage).
+    add_executable(ro_coverage_extras_test tests/coverage_extras_test.cpp src/windows/coverage_extras.cpp src/effects/rank_names.cpp)
+    target_link_libraries(ro_coverage_extras_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_coverage_extras_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_coverage_extras_test PRIVATE cxx_std_20)
+    add_test(NAME ro_coverage_extras_test COMMAND ro_coverage_extras_test)
+    # Market / barter / point shop packets, expansion, tabs, materials (shops-inv).
+    add_executable(ro_shops_inv_test tests/shops_inv_test.cpp src/windows/shops_inv_data.cpp)
+    target_link_libraries(ro_shops_inv_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_shops_inv_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_shops_inv_test PRIVATE cxx_std_20)
+    add_test(NAME ro_shops_inv_test COMMAND ro_shops_inv_test)
+    add_executable(ro_social_test tests/social_test.cpp src/windows/social_data.cpp)
+    target_link_libraries(ro_social_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_social_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_social_test PRIVATE cxx_std_20)
+    add_test(NAME ro_social_test COMMAND ro_social_test)
+    # Review fixes in gameplay data modules and windows (docs/issues: client#29 #30 #38 #39, U1 U3).
+    add_executable(ro_gameplay_fix_test tests/gameplay_fix_test.cpp src/skills/homun_ai.cpp src/windows/companion_data.cpp
+                   src/windows/world_info_data.cpp src/windows/world_info_db.cpp src/windows/world_info_ui.cpp src/ui/ui.cpp src/ui/ui_scale.cpp
+                   src/render/text.cpp src/app/preferences.cpp src/app/key_bindings.cpp)
+    target_include_directories(ro_gameplay_fix_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_gameplay_fix_test PRIVATE ro_core SDL3::SDL3 ZLIB::ZLIB)
+    if(MSVC)
+        target_compile_options(ro_gameplay_fix_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_gameplay_fix_test PRIVATE cxx_std_20)
+    add_test(NAME ro_gameplay_fix_test COMMAND ro_gameplay_fix_test)
+    # fx-family: Endure / Soul Strike tracks, Frost Joke tables, marriage and adoption packets.
+    add_executable(ro_fx_family_test tests/fx_family_test.cpp src/effects/track_effects.cpp src/windows/family_data.cpp)
+    target_link_libraries(ro_fx_family_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_fx_family_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_family_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_family_test COMMAND ro_fx_family_test)
+    # memorial: Memorial Dungeon packets, countdowns and the window's Destroy question.
+    add_executable(ro_memorial_test tests/memorial_test.cpp src/windows/memorial_data.cpp src/windows/memorial_window.cpp
+                   src/ui/ui_panel.cpp src/ui/ui.cpp src/ui/ui_scale.cpp src/render/text.cpp)
+    target_include_directories(ro_memorial_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_memorial_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_memorial_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_memorial_test PRIVATE cxx_std_20)
+    add_test(NAME ro_memorial_test COMMAND ro_memorial_test)
+    # fx-proc: effects drawn in code after rustnarok-client (fx_procedural.hpp, body_glow.hpp)
+    add_executable(ro_fx_procedural_test tests/fx_procedural_test.cpp src/effects/fx_procedural.cpp src/effects/body_glow.cpp src/render/gl.cpp ${RO_FX_PRIMS})
+    target_link_libraries(ro_fx_procedural_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    if(MSVC)
+        target_compile_options(ro_fx_procedural_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_procedural_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_procedural_test COMMAND ro_fx_procedural_test)
+    add_executable(ro_fx_prims_group_a_test tests/fx_prims_group_a_test.cpp src/effects/fx_procedural.cpp src/effects/body_glow.cpp src/render/gl.cpp ${RO_FX_PRIMS})
+    target_link_libraries(ro_fx_prims_group_a_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    if(MSVC)
+        target_compile_options(ro_fx_prims_group_a_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_prims_group_a_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_prims_group_a_test COMMAND ro_fx_prims_group_a_test)
+    add_executable(ro_fx_prims_group_b_test tests/fx_prims_group_b_test.cpp src/effects/fx_procedural.cpp src/effects/body_glow.cpp src/render/gl.cpp ${RO_FX_PRIMS})
+    target_link_libraries(ro_fx_prims_group_b_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    if(MSVC)
+        target_compile_options(ro_fx_prims_group_b_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_prims_group_b_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_prims_group_b_test COMMAND ro_fx_prims_group_b_test)
+    add_executable(ro_fx_prims_group_c_test tests/fx_prims_group_c_test.cpp src/effects/fx_procedural.cpp src/effects/body_glow.cpp src/render/gl.cpp ${RO_FX_PRIMS})
+    target_link_libraries(ro_fx_prims_group_c_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    if(MSVC)
+        target_compile_options(ro_fx_prims_group_c_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_prims_group_c_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_prims_group_c_test COMMAND ro_fx_prims_group_c_test)
+    add_executable(ro_fx_prims_group_d_test tests/fx_prims_group_d_test.cpp src/effects/fx_procedural.cpp src/effects/body_glow.cpp src/render/gl.cpp ${RO_FX_PRIMS})
+    target_link_libraries(ro_fx_prims_group_d_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    if(MSVC)
+        target_compile_options(ro_fx_prims_group_d_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_prims_group_d_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_prims_group_d_test COMMAND ro_fx_prims_group_d_test)
+    # status-fx: the status looks of fx_prims/group_f.cpp
+    add_executable(ro_fx_prims_group_f_test tests/fx_prims_group_f_test.cpp src/effects/fx_procedural.cpp src/effects/body_glow.cpp src/world/second_body.cpp src/render/gl.cpp ${RO_FX_PRIMS})
+    target_link_libraries(ro_fx_prims_group_f_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    if(MSVC)
+        target_compile_options(ro_fx_prims_group_f_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_prims_group_f_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_prims_group_f_test COMMAND ro_fx_prims_group_f_test)
+    # fx-proc: Cold Slower's snowflakes, fx_prims/group_g.cpp
+    add_executable(ro_fx_prims_group_g_test tests/fx_prims_group_g_test.cpp src/effects/fx_procedural.cpp src/effects/body_glow.cpp src/world/second_body.cpp src/render/gl.cpp ${RO_FX_PRIMS})
+    target_link_libraries(ro_fx_prims_group_g_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    if(MSVC)
+        target_compile_options(ro_fx_prims_group_g_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_prims_group_g_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_prims_group_g_test COMMAND ro_fx_prims_group_g_test)
+    # fx-proc: Reverberation's rings and notes, fx_prims/group_h.cpp
+    add_executable(ro_fx_prims_group_h_test tests/fx_prims_group_h_test.cpp src/effects/fx_procedural.cpp src/effects/body_glow.cpp src/world/second_body.cpp src/render/gl.cpp ${RO_FX_PRIMS})
+    target_link_libraries(ro_fx_prims_group_h_test PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
+    if(MSVC)
+        target_compile_options(ro_fx_prims_group_h_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_fx_prims_group_h_test PRIVATE cxx_std_20)
+    add_test(NAME ro_fx_prims_group_h_test COMMAND ro_fx_prims_group_h_test)
+    # skill-fx: --effect-sweep (effect_sweep.hpp)
+    add_executable(ro_effect_sweep_test tests/effect_sweep_test.cpp src/sweep/effect_sweep.cpp)
+    target_include_directories(ro_effect_sweep_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_compile_features(ro_effect_sweep_test PRIVATE cxx_std_20)
+    add_test(NAME ro_effect_sweep_test COMMAND ro_effect_sweep_test)
+    # Entity effects, ranking names and graphics options (entity-fx).
+    add_executable(ro_entity_fx_test tests/entity_fx_test.cpp src/effects/entity_fx.cpp src/effects/rank_names.cpp src/render/graphics_option.cpp src/app/preferences.cpp src/app/key_bindings.cpp)
+    target_include_directories(ro_entity_fx_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_entity_fx_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_entity_fx_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_entity_fx_test PRIVATE cxx_std_20)
+    add_test(NAME ro_entity_fx_test COMMAND ro_entity_fx_test)
+    # Pet talk, server clock, character list pages (final-polish).
+    add_executable(ro_final_polish_test tests/final_polish_test.cpp src/windows/pet_talk.cpp src/net/server_clock.cpp src/windows/social_data.cpp)
+    target_link_libraries(ro_final_polish_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_final_polish_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_final_polish_test PRIVATE cxx_std_20)
+    add_test(NAME ro_final_polish_test COMMAND ro_final_polish_test)
+    # Hold to walk, goal cell, camera follow, grid selector quad (mouse-walk).
+    add_executable(ro_mouse_walk_test tests/mouse_walk_test.cpp src/app/mouse_walk.cpp src/app/grid_selector.cpp)
+    target_link_libraries(ro_mouse_walk_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_mouse_walk_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_mouse_walk_test PRIVATE cxx_std_20)
+    add_test(NAME ro_mouse_walk_test COMMAND ro_mouse_walk_test)
+
+    # gps: the GPS step machine and its Kafra menu matching (gps.md).
+    add_executable(ro_gps_test tests/gps_test.cpp src/windows/gps.cpp src/windows/navigation.cpp src/windows/world_info_db.cpp)
+    target_include_directories(ro_gps_test PRIVATE src)
+    target_link_libraries(ro_gps_test PRIVATE ro_core)
+    if(MSVC)
+        target_compile_options(ro_gps_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_gps_test PRIVATE cxx_std_20)
+    add_test(NAME ro_gps_test COMMAND ro_gps_test)
+    # The command menu's table (command_table.hpp).
+    add_executable(ro_command_table_test tests/command_table_test.cpp src/windows/command_table.cpp)
+    target_include_directories(ro_command_table_test PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_command_table_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_command_table_test PRIVATE cxx_std_20)
+    add_test(NAME ro_command_table_test COMMAND ro_command_table_test)
+    # Cursor action table, hot spot, frame timing and the setType calls (cursor).
+    add_executable(ro_game_cursor_test tests/game_cursor_test.cpp src/ui/game_cursor.cpp)
+    target_link_libraries(ro_game_cursor_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_game_cursor_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_game_cursor_test PRIVATE cxx_std_20)
+    add_test(NAME ro_game_cursor_test COMMAND ro_game_cursor_test)
+
+    # control: JSON, event record waits, loopback server token / mode / limits (docs/22).
+    add_executable(ro_control_test tests/control_test.cpp src/control/control_json.cpp src/control/control_events.cpp src/control/control_server.cpp)
+    if(WIN32)
+        target_link_libraries(ro_control_test PRIVATE ws2_32)
+    endif()
+    if(MSVC)
+        target_compile_options(ro_control_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_control_test PRIVATE cxx_std_20)
+    add_test(NAME ro_control_test COMMAND ro_control_test)
+
+    # control: Audio::play_result stages without a device (docs/22 MCP-06).
+    add_executable(ro_audio_result_test tests/audio_result_test.cpp src/audio/audio.cpp)
+    target_link_libraries(ro_audio_result_test PRIVATE SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_audio_result_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_audio_result_test PRIVATE cxx_std_20)
+    add_test(NAME ro_audio_result_test COMMAND ro_audio_result_test)
+
+    # refactor stage B: PacketDispatcher lookup and duplicate IDs.
+    add_executable(ro_packet_dispatcher_test tests/packet_dispatcher_test.cpp src/net/packet_dispatcher.hpp)
+    target_compile_features(ro_packet_dispatcher_test PRIVATE cxx_std_20)
+    add_test(NAME ro_packet_dispatcher_test COMMAND ro_packet_dispatcher_test)
+    # refactor stage B: every packet ID the old Online::handle() switch handled
+    # still has a handler, no ID is registered twice, no unexpected length clash.
+    add_test(NAME ro_packet_dispatch COMMAND ro_client --list-handlers --check
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/packet_handlers_expected.txt)
+    # Every built-in length (ro_core add_known_lengths and the modules'
+    # add_lengths) agrees with the generated table the client loads.
+    add_test(NAME ro_packet_lengths_builtin COMMAND ro_client --list-handlers --check
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/packet_handlers_expected.txt
+             --table ${PROJECT_SOURCE_DIR}/protocol/packet_lengths_20260219.txt)
+    # refactor stage C: the module phase orders are the pre-stage-C call
+    # orders, no module registers an ID Online's handler table takes, every
+    # ID two modules share is listed, a module takes no ID it does not
+    # register, and the ZC_CONFIG finding (refactor.md §11.6) still holds.
+    add_test(NAME ro_module_order COMMAND ro_client --list-modules --check
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/modules_expected.txt)
+    # bugfix 2: ClientApp's windows take clicks top first (the reverse of
+    # render_windows.cpp's drawing order, which the test reads).
+    add_executable(ro_window_layers_test tests/window_layers_test.cpp src/ui/window_layers.cpp)
+    target_compile_features(ro_window_layers_test PRIVATE cxx_std_20)
+    add_test(NAME ro_window_layers_test COMMAND ro_window_layers_test
+             ${CMAKE_CURRENT_SOURCE_DIR}/src/render/render_windows.cpp)
+    # ui-finish: the window stack (raise, hit order, recorded drawing), the
+    # tags in render_windows.cpp, and the lock-on arrow's frames.
+    add_executable(ro_ui_finish_test tests/ui_finish_test.cpp src/ui/window_stack.cpp src/ui/window_layers.cpp src/app/lock_on.cpp)
+    target_link_libraries(ro_ui_finish_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_ui_finish_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_ui_finish_test PRIVATE cxx_std_20)
+    add_test(NAME ro_ui_finish_test COMMAND ro_ui_finish_test ${CMAKE_CURRENT_SOURCE_DIR}/src/render/render_windows.cpp)
+    # Review fixes (session): the login worker's PIN channel after the window
+    # closed, and the command-line checks (--pitch, --distance, --shop-test, --web-server).
+    add_executable(ro_session_test tests/session_test.cpp src/app/client_options.cpp src/app/hd_pack.cpp src/ui/ui_scale.cpp src/ui/ui.cpp
+                   src/render/text.cpp src/app/preferences.cpp src/app/key_bindings.cpp)
+    target_include_directories(ro_session_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_session_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_session_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_session_test PRIVATE cxx_std_20)
+    add_test(NAME ro_session_test COMMAND ro_session_test)
+    # skill-sweep: the plan TSV, the resume file, the State setups and the combo steps.
+    add_executable(ro_skill_sweep_test tests/skill_sweep_test.cpp src/sweep/skill_sweep_plan.cpp src/sweep/skill_sweep_combo.cpp)
+    target_compile_features(ro_skill_sweep_test PRIVATE cxx_std_20)
+    add_test(NAME ro_skill_sweep_test COMMAND ro_skill_sweep_test)
+    # mounts: the body a class mount, an outfit or the all-jobs mount puts a player in.
+    add_executable(ro_mount_body_test tests/mount_body_test.cpp src/world/mount_body.cpp)
+    target_compile_features(ro_mount_body_test PRIVATE cxx_std_20)
+    add_test(NAME ro_mount_body_test COMMAND ro_mount_body_test)
+    # cooldown-fan: skill and item cooldown bookkeeping.
+    add_executable(ro_cooldowns_test tests/cooldowns_test.cpp src/skills/cooldowns.cpp)
+    target_compile_features(ro_cooldowns_test PRIVATE cxx_std_20)
+    add_test(NAME ro_cooldowns_test COMMAND ro_cooldowns_test)
+    # window-chrome: close box place and the neon outline.
+    # npc-markup: <b>, <i>, <font>, link tags in NPC lines; the whole twRO table when built.
+    add_executable(ro_npc_markup_test tests/npc_markup_test.cpp src/ui/npc_markup.cpp)
+    target_compile_features(ro_npc_markup_test PRIVATE cxx_std_20)
+    target_link_libraries(ro_npc_markup_test PRIVATE ro_core)
+    add_test(NAME ro_npc_markup_test COMMAND ro_npc_markup_test ${CMAKE_BINARY_DIR}/twro_text.tsv)
+    add_executable(ro_window_chrome_test tests/window_chrome_test.cpp src/ui/window_chrome.cpp)
+    target_compile_features(ro_window_chrome_test PRIVATE cxx_std_20)
+    add_test(NAME ro_window_chrome_test COMMAND ro_window_chrome_test)
+    # Sight / Ruwach: effects while an option bit is on.
+    add_executable(ro_option_effects_test tests/option_effects_test.cpp)
+    target_compile_features(ro_option_effects_test PRIVATE cxx_std_20)
+    add_test(NAME ro_option_effects_test COMMAND ro_option_effects_test)
+    # skill-targets: where an STR effect's art sits on a unit or a cell.
+    add_executable(ro_str_layout_test tests/str_layout_test.cpp)
+    target_compile_features(ro_str_layout_test PRIVATE cxx_std_20)
+    add_test(NAME ro_str_layout_test COMMAND ro_str_layout_test)
+    # ambient-uv: RSW ambient sounds (range, volume, cycle, map change).
+    add_executable(ro_ambient_sound_test tests/ambient_sound_test.cpp src/audio/ambient_sound.cpp)
+    target_link_libraries(ro_ambient_sound_test PRIVATE ro_core)
+    target_compile_features(ro_ambient_sound_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_ambient_sound_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_ambient_sound_test COMMAND ro_ambient_sound_test)
+    # HD texture packs: mount order, pack discovery, the layer switch.
+    add_executable(ro_hd_pack_test tests/hd_pack_test.cpp src/app/hd_pack.cpp)
+    target_link_libraries(ro_hd_pack_test PRIVATE ro_core)
+    target_compile_features(ro_hd_pack_test PRIVATE cxx_std_20)
+    if(MSVC)
+        target_compile_options(ro_hd_pack_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME ro_hd_pack_test COMMAND ro_hd_pack_test)
+endif()

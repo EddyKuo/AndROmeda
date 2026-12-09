@@ -1,0 +1,402 @@
+# source: rathena/npc/jobs/2-1/wizard.txt
+say	[Catherine]\n? Excuse me, I am wondering if we have met before...?\nHey~ you have changed a lot! So, what happened?	[凱瑟琳]\n？不好意思，我們之前是不是見過……？\n嘿～你變了好多耶！發生什麼事了？
+say	[Catherine]\nI feel you have become so much powerful, eh?\nCongratulations and good luck with your life!	[凱瑟琳]\n我覺得你變得好強喔，對吧？\n恭喜你，祝你一切順利！
+say	[Catherine]\nSince you're already a Wizard, you don't have any more business with me...?\nNow, excuse me.	[凱瑟琳]\n你已經是巫師了，應該沒什麼事要找我了吧……？\n那我先失陪囉。
+say	[Catherine]	[凱瑟琳]
+say	Well, If you intended to ask me on a date... I appreciate it...hohoho.	嗯，如果你是想約我出去的話……我很感謝喔……呵呵呵。
+say	Well, if you fix me up with a cute guy... I'd appreciate it...hohoho!.	嗯，如果你幫我介紹個可愛的男生……我會很感謝喔……呵呵呵！
+say	[Wizard Guildsman]\nOh my goodness, it's a novice~ ain't you the cutest little thing.\nBy the way honey, this place is for Wizards.	[魔法工會 相關人員]\n哎呀天啊，是初學者耶～你也太可愛了吧。\n不過親愛的，這裡是巫師待的地方喔。
+say	[Wizard Guildsman]\nIf you are interested in magic,\nGo visit the ^0000FFMage^000000 guild.	[魔法工會 相關人員]\n如果你對魔法有興趣，\n就去^0000FF魔法師^000000公會看看吧。
+say	[Wizard Guildsman]\nHuh? what brings you to such a high place...?\nIf you don't have any specific business, please leave immediately.\nThis place is for Wizards, you know?	[魔法工會 相關人員]\n嗯？什麼風把你吹到這麼高的地方來……？\n如果沒什麼特別的事，請馬上離開。\n這裡是巫師待的地方，你知道吧？
+say	[Wizard Guildsman]\nOk, then. Farewell.	[魔法工會 相關人員]\n好吧，那就再見了。
+say	[Wizard Guildsman]\nHuh? What are you doing way up here...?\nSo what brings you here?	[魔法工會 相關人員]\n嗯？你跑到這麼高的地方來做什麼……？\n有什麼事嗎？
+menu	I want to become a Wizard.	我想成為巫師。
+menu	...nothing.	……沒事。
+say	[Wizard Guildsman]\nI see... Well, of course you want to become a Wizard, otherwise you wouldn't have walked up all those stairs right?\nAnyways, I would like to welcome you. I will assist you in becoming a Wizard.	[魔法工會 相關人員]\n這樣啊……當然囉，不然你也不會爬那麼多樓梯上來，對吧？\n總之，歡迎你。我會協助你成為巫師。
+say	[Wizard Guildsman]\nMy name is Catherine Medici. Just between me and you, I just became a Wizard too!\nYou can call me Cathy if you want. Hehehehehe~	[魔法工會 相關人員]\n我叫凱瑟琳．梅迪奇。偷偷告訴你，我也是剛成為巫師的喔！\n你想的話可以叫我凱西。嘿嘿嘿嘿嘿～
+say	[Catherine]\nMany people want to become Wizards, but only the patient and strong ones will eventually accomplish their goals.\nIn order to become a Wizard, one must undergo difficult quests.	[凱瑟琳]\n很多人都想成為巫師，\n但只有有耐心又堅強的人才能達成目標。\n想成為巫師，必須通過艱難的考驗。
+say	[Catherine]\nAlso only mages who have reached a job level of 40 or higher are qualified for these quests.\nLower level mages aren't experienced enough with magic to become Wizards...	[凱瑟琳]\n而且只有職業等級40以上的魔法師才有資格接受考驗。\n等級太低的魔法師對魔法的經驗還不夠，沒辦法成為巫師……
+say	[Catherine]\nWell, I will give you more information when you apply for the job.\nSo! Do you want to apply now?	[凱瑟琳]\n好啦，等你報名之後我會再告訴你更多。\n那麼！你現在要報名嗎？
+menu	Yes, I do.	是的，我要報名。
+menu	On second thought, Let me think about it.	我再考慮一下好了。
+say	[Catherine]\nHey hey, weren't you listening to me?\nI told you that you need to be at least job level 40 to sign up for the quest...	[凱瑟琳]\n喂喂，你剛剛沒在聽嗎？\n我說過職業等級至少要40才能報名考驗……
+say	[Catherine]\nNo need to hurry, go experience and ponder more about the world of magic.\nWhen I deem you're qualified, I will accept your application.	[凱瑟琳]\n不用急，多去累積經驗，好好思考魔法的世界吧。\n等我覺得你夠資格了，就會接受你的報名。
+say	[Catherine]\nUmm... You're well qualified, but you have some unused skill points left.\nYou'd better learn more skills before applying again.	[凱瑟琳]\n嗯……你資格是夠了，可是還有沒用完的技能點數。\n先去多學些技能再來報名吧。
+say	[Catherine]\nVery well then, I accept your application.\nYour name is...{*}, isn't it? I am not sure if I pronounced it correctly?	[凱瑟琳]\n很好，我接受你的報名。\n你的名字是……{*}，對吧？\n我不確定有沒有唸對？
+say	[Catherine]\nThe Wizard job change quest is divided into 3 parts.\n1st part, gathering magic items.\n2nd part, a written test.\nThe last part is a practical magic test.	[凱瑟琳]\n巫師的轉職考驗分成3個部分。\n第1部分，收集魔法物品。\n第2部分，筆試。\n最後一部分是魔法實戰測驗。
+say	[Catherine]\nAmong one of these tests, we exempt those who are at job level 50.\nIt is enough to prove to us the effort it will take to become a Wizard if a mage has learned that much already.	[凱瑟琳]\n職業等級50的人可以免考其中一項。\n魔法師如果已經學到這種程度，\n就足以證明他為了成為巫師所付出的努力了。
+say	[Catherine]\nHmm, come to think of it, you're at job level 50!?\nYou must have worked very hard. Your going to become a very powerful Wizard, I can feel it in you.	[凱瑟琳]\n嗯，這麼說來，你的職業等級是50耶！？\n你一定非常努力。\n我感覺得到，你會成為很強的巫師。
+say	[Catherine]\nOk. You already passed the 1st test then.\nDon't get too laid back though, there are still 2 more tests left.	[凱瑟琳]\n好，那你已經通過第1項考驗了。\n不過別太鬆懈喔，還有2項考驗呢。
+say	[Catherine]\nGo talk to the man in the corner and he will give you the remaining exams.\nBe careful. We have lost many Mages due to the difficulty of the exams.	[凱瑟琳]\n去找角落那個男人，他會給你剩下的考驗。\n要小心喔。很多魔法師都因為考驗太難而喪命了。
+say	[Catherine]\nThen, since I have your application and everything else I need, I'll give you some info about the first test.\nYou can memorize this or write it down, doesn't matter. But remember it for sure.	[凱瑟琳]\n那麼，報名資料和需要的東西我都拿到了，\n來告訴你第一項考驗的內容吧。\n要背起來還是寫下來都可以，但一定要記住喔。
+say	[Catherine]\nThe first test is collecting magic items.\nThe important part is that you must gather these items on your own.	[凱瑟琳]\n第一項考驗是收集魔法物品。\n重點是，這些物品必須靠你自己收集。
+say	[Catherine]\nThe items you must collect are...	[凱瑟琳]\n你要收集的物品是……
+say	^3355FFRed Gemstone^000000 10 each,\n^3355FFBlue Gemstone^000000 10 each,\n^3355FFYellow Gemstone^000000 10 each,	^3355FF紅色魔力礦石^000000 10個，\n^3355FF藍色魔力礦石^000000 10個，\n^3355FF黃色魔力礦石^000000 10個，
+say	^3355FFCrystal Blue^000000 5 each,\n^3355FFGreen Live^000000 5 each,\n^3355FFRed Blood^000000 5 each,\n^3355FFWind of Verdure^000000 5 each,	^3355FF水靈礦石^000000 5個，\n^3355FF地靈礦石^000000 5個，\n^3355FF火靈礦石^000000 5個，\n^3355FF風靈礦石^000000 5個，
+say	...is it too hard? No, any would be Wizard should be able to at least get these items.	……太難了嗎？不會吧，想當巫師的人至少要能弄到這些東西才對。
+say	[Catherine]\nWell, good luck.\nI'll be happily waiting. ~Hehe.	[凱瑟琳]\n那麼，祝你好運。\n我會開開心心地等你喔。～嘿嘿。
+say	[Catherine]\nOh, ok then, take your time.\nSince I'll always be here, accepting applications...*sigh*...anyways! ~Hehehehe.	[凱瑟琳]\n喔，好吧，慢慢來。\n反正我會一直在這裡受理報名……唉……\n總之！～嘿嘿嘿嘿。
+say	[Wizard Guildsman]\nGeez, what a lame person.\nYou have no business here, hope you don't mind, now off you go!	[魔法工會 相關人員]\n天啊，真是個無趣的人。\n你在這裡沒事要辦，不介意的話，請離開吧！
+say	[Catherine]\nLet me see, did you get all the items?\nThen let's check...	[凱瑟琳]\n我看看，東西都收集好了嗎？\n那我來檢查一下……
+say	[Catherine]\nPerfect! You got all the items. I like!~\nThese items will be put to great use in our guild. ~Hehehee.	[凱瑟琳]\n太完美了！東西都齊了。我喜歡！～\n這些物品在我們公會會派上很大的用場。～嘿嘿嘿。
+say	[Catherine]\nGood for you! You passed the first test.\nBut there are still two more left, so don't get too relaxed.	[凱瑟琳]\n做得好！你通過第一項考驗了。\n不過還剩兩項，別太放鬆喔。
+say	[Catherine]\nGo talk to the guy in the corner for the rest of the tests.\nIt might be a bit hard, so be careful, I wouldn't want you ending up like most of the Mages that come for these exams...poor souls indeed, may they rest in peace. ~Hehehe.	[凱瑟琳]\n去找角落那個人接受剩下的考驗吧。\n可能會有點難，要小心喔。\n我可不希望你跟大多數來考試的魔法師一樣……\n真是可憐的靈魂，願他們安息。～嘿嘿嘿。
+say	[Catherine]\nHey, what's this? Umm...I don't think you have everything yet!	[凱瑟琳]\n咦，這是什麼？嗯……你好像還沒收集齊喔！
+say	[Catherine]\nIt might've been tough coming all the way up here, what with this altitude and all, but go back and collect the items.\nLife's short enough as it is, so stop wasting your time and gather the items I told you before.	[凱瑟琳]\n這麼高的地方，爬上來應該很辛苦，\n不過還是回去把東西收集好吧。\n人生苦短，別再浪費時間了，\n快去收集我之前說的物品。
+say	[Catherine]\n^3355FFRed Gemstone^000000 10 each,\n^3355FFBlue Gemstone^000000 10 each,\n^3355FFYellow Gemstone^000000 10 each,\nDon't forget this time, and bring all the items, ok?...	[凱瑟琳]\n^3355FF紅色魔力礦石^000000 10個，\n^3355FF藍色魔力礦石^000000 10個，\n^3355FF黃色魔力礦石^000000 10個，\n這次別忘了，全部都要帶來喔？……
+say	[Catherine]\nDid you get all the items?\nLet's see... Do you have the right ones?...	[凱瑟琳]\n東西都收集好了嗎？\n我看看……是不是對的東西呢？……
+say	[Catherine]\nPerfect! Good job...I'm satisfied! ~Hehe\nOur guild greatly appreciates these items and will use them wisely.	[凱瑟琳]\n太完美了！做得好……我很滿意！～嘿嘿\n我們公會非常感謝這些物品，會好好運用的。
+say	[Catherine]\nGood. You've passed the first test now.\nBut you still have two more tests to go, so don't get too laid back, because it only gets harder from here. ~Hehehe	[凱瑟琳]\n很好，你通過第一項考驗了。\n不過還有兩項考驗，別太鬆懈喔，\n接下來只會越來越難。～嘿嘿嘿
+say	[Catherine]\nGo talk to that guy in the corner to take the rest of the tests.\nIt might be a bit hard, so be careful, I wouldn't want you ending up like most of the Mages that come for these exams...poor souls indeed, may they rest in peace. ~Hehehe.	[凱瑟琳]\n去找角落那個人接受剩下的考驗吧。\n可能會有點難，要小心喔。\n我可不希望你跟大多數來考試的魔法師一樣……\n真是可憐的靈魂，願他們安息。～嘿嘿嘿。
+say	[Catherine]\nEh, what's this? I don't think you have everything?	[凱瑟琳]\n咦，這是什麼？你好像還沒收集齊吧？
+say	[Catherine]\nI regret that you had to go through the trouble of coming all the way up here, but go get the right items again.\nStop wasting your time and get the items I initially requested. For goodness sakes...This is the easiest part of the exam.	[凱瑟琳]\n很抱歉讓你大老遠爬上來，不過請再去把正確的東西帶來。\n別浪費時間了，快去收集我一開始要的物品。\n拜託……這可是考驗中最簡單的部分耶。
+say	[Catherine]\n^3355FFCrystsal Blue^000000 5 each,\n^3355FFGreen Live^000000 5 each,\n^3355FFRed Blood^000000 5 each,\n^3355FFWind of Verdure^000000 5 each,\nDon't forget them this time and gather the correct ones, ok? See you soon...	[凱瑟琳]\n^3355FF水靈礦石^000000 5個，\n^3355FF地靈礦石^000000 5個，\n^3355FF火靈礦石^000000 5個，\n^3355FF風靈礦石^000000 5個，\n這次別忘了，要收集正確的東西喔？待會見……
+say	[Catherine]\nWhat is it? You didn't go talk to the guy in the corner?\nYou can't become a Wizard by just brining the items I requested, no no, that just wont do...	[凱瑟琳]\n怎麼了？你還沒去找角落那個人嗎？\n光是把我要的東西帶來，是不能成為巫師的，\n不行不行，那可不行……
+say	[Catherine]\nYou can only prove yourself Wizard material after you take the two remaining tests.\nI'll be waiting, so go now.	[凱瑟琳]\n你要通過剩下的兩項考驗，才能證明你有當巫師的資質。\n我會等你的，快去吧。
+say	[Catherine]\n*sigh*...Poor thing, what a pity.\nHow can you think of trying to become a Wizard when you can't even answer those simple questions?	[凱瑟琳]\n唉……真可憐，好可惜喔。\n連那麼簡單的問題都答不出來，\n怎麼會想當巫師呢？
+say	[Catherine]\nLet's see... Should I give you some hints as your senior?\nBut I'm a bit thirsty, so give me 1 Apple Juice, and we got a deal. ~Hehehe	[凱瑟琳]\n我想想……要不要以前輩的身分給你一點提示呢？\n不過我有點口渴，給我1瓶蘋果汁，我們就成交。～嘿嘿嘿
+menu	Give me some hints, please.	請給我一些提示。
+menu	I want to try again on my own!	我想靠自己再試一次！
+say	[Catherine]\nYummers, Apple Juice is the best...\nGulp gulp gulp... Haaaaaah... ~Hehe	[凱瑟琳]\n好好喝，蘋果汁最棒了……\n咕嚕咕嚕咕嚕……哈～～～～～～～～～～ ～嘿嘿
+say	[Catherine]\nWell then, I'll give you a hint for the second test.	[凱瑟琳]\n那麼，我就給你第二項考驗的提示吧。
+say	[Catherine]\nHe asks three types of questions.\nQuestions about Magic, Monsters...\nand Magicians...also known as Mages.	[凱瑟琳]\n他會問三種問題。\n關於魔法的、關於魔物的……\n還有關於魔法使用者，也就是魔法師的問題。
+say	[Catherine]\nIt's up to him to decide which questions to ask.\n*sigh*...He'd look much better if he cut his hair and shaved...\nHe always looks so grungy because he doesn't take care of himself...*sigh*...pity, he could be a regular lady killer. ~tehehehe	[凱瑟琳]\n要問哪些問題由他決定。\n唉……他要是剪個頭髮、刮個鬍子，一定會好看很多……\n他都不打理自己，所以總是邋裡邋遢的……\n唉……真可惜，他本來可以是個萬人迷的。～嘻嘻嘻嘻
+say	[Catherine]\nAnyways, as for the questions about magic...\nThey're usually about the spells you've learned.	[凱瑟琳]\n總之，關於魔法的問題……\n通常都是問你學過的魔法。
+say	[Catherine]\nIf it's something you haven't learned or haven't experienced, or anything like that...\nI heard there's a nice place you can refer to that's very well organized.	[凱瑟琳]\n如果是你沒學過、沒經歷過之類的東西……\n聽說有個整理得很好的地方可以參考。
+say	[Catherine]\nYou just have to cast the spell, you know...the one that looks like a big bold *e* symbol.\nThe magic words are... iro.ragnarokonline.com ~Or so they say!\nStrange spell, don't you think? I don't know how to make it work myself.	[凱瑟琳]\n你只要施展那個咒語就好……就是看起來像個大大粗粗的「e」符號的那個。\n咒語是……iro.ragnarokonline.com～大家是這麼說的啦！\n很奇怪的咒語吧？我自己也不知道怎麼用。
+say	[Catherine]\nAnd about the monster questions.\nFighting them yourself and learning is the best way to go about that.	[凱瑟琳]\n至於魔物的問題，\n最好的方法就是親自跟牠們戰鬥、從中學習。
+say	[Catherine]\nBut you know in Prontera, there is a big library.\nYou can get information about most of the monsters in that library.\nGoing there and studying a bit more would work too.	[凱瑟琳]\n不過你知道嗎，普隆德拉有一座很大的圖書館。\n在那裡可以查到大部分魔物的資料。\n去那裡多讀點書也是個辦法。
+say	[Catherine]\nLast, but not least, questions about Mages.\nThis is something that most others cannot teach you...\nBecause you are a Mage.	[凱瑟琳]\n最後但同樣重要的，是關於魔法師的問題。\n這是其他人大多教不了你的……\n因為你自己就是魔法師。
+say	[Catherine]\nIt's hard to know about others when you don't even know about yourself, right?\nSo if you get one of these questions, think about it carefully then answer.	[凱瑟琳]\n連自己都不了解，就很難了解別人，對吧？\n所以如果遇到這類問題，仔細想清楚再回答吧。
+say	[Catherine]\nLike I said, I'll think about it if you give me 1 Apple Juice.\nIf not... Well, you can think about it on your own. Hey I don't make the rules here i just follow em! Can't argue with this one though. ~tehehehe	[凱瑟琳]\n就像我說的，你給我1瓶蘋果汁，我就考慮看看。\n不然……你就自己想吧。\n嘿，規矩又不是我定的，我只是照做而已！\n不過這條規矩我也沒得抱怨就是了。～嘻嘻嘻嘻
+say	[Catherine]\nYeah, you get the most satisfaction when you solve things on your own.\nGo finish the rest of the tests with that spirit!	[凱瑟琳]\n是啊，靠自己解決問題的時候最有成就感了。\n就用這股精神去完成剩下的考驗吧！
+say	[Catherine]\nWell then, see you soon! *crosses fingers* dont end up like the others before you! May God rest thier souls...huh? Oh nothing! ~Hehehehe\nHurry, he's waiting for you!	[凱瑟琳]\n那麼，待會見！*雙手合十祈禱*\n可別跟之前那些人一樣喔！願神讓他們的靈魂安息……\n咦？喔，沒事！～嘿嘿嘿嘿\n快去吧，他在等你了！
+say	[Catherine]\nTehehehe~ I was listening all along.\nWell done in answering all those questions. I want to give something, like a present...	[凱瑟琳]\n嘻嘻嘻～我一直都在旁邊聽喔。\n那些問題你全都答對了，真厲害。\n我想送你點東西，當作禮物……
+say	[Catherine]\nYou still have one more test to go, right?\nJust a bit more and you will be qualified to be a Wizard, so I'll give you the present then. ~Hehe	[凱瑟琳]\n你還有一項考驗對吧？\n再一下下你就有資格成為巫師了，到時候再把禮物給你吧。～嘿嘿
+say	[Catherine]\nSee ya, well...hopefully!\nHe's waiting for you!	[凱瑟琳]\n再見囉，嗯……希望還能再見！\n他在等你了！
+say	[Catherine]\nEh, did you leave in the middle of the test?\nYou...*sigh*...I didn't think you would do such a dishonorable thing.	[凱瑟琳]\n咦，你考到一半跑出來了？\n你……唉……我沒想到你會做出這麼不光彩的事。
+say	Granted you're a mage, but how could a guy be so weak?!\nWell, at least your alive still. Go back and try harder this time. ~tehehehe	就算你是魔法師，一個男生怎麼可以這麼弱啊？！\n嗯，至少你還活著。回去再努力一點吧。～嘻嘻嘻
+say	Don't pretend to be weak just because you're a girl. Look at me! I did it, and so can you. You can't ask for sympathy.\nYou came all this way to become a Wizard! Now come on, you can do it!!	別因為自己是女生就裝柔弱。看看我！我做得到，你也做得到。別想博取同情。\n你大老遠跑來就是為了成為巫師！來吧，你一定辦得到！！
+say	[Catherine]\nI agree that it is difficult, but not to the point of giving up.\nYou of all people should find the strength and patience to complete this test!	[凱瑟琳]\n我也同意這很難，但還沒難到要放棄的地步。\n你應該比誰都更能拿出毅力和耐心，完成這項考驗！
+say	[Catherine]\nSo, try harder this time...\nHe's waiting!	[凱瑟琳]\n所以，這次再加把勁吧……\n他在等你喔！
+say	[Catherine]\nHey, what don't you get it?\nI said you must be at least job level 40 to change your job, got it?	[凱瑟琳]\n喂，你哪裡聽不懂啊？\n我說過職業等級至少要40才能轉職，懂了嗎？
+say	[Catherine]\nThere is nothing to be in hurry, so why don't you take your time for studying?\nWhen the time comes, I will welcome you with open arms.	[凱瑟琳]\n沒什麼好急的，何不慢慢花時間好好學習呢？\n時候到了，我會張開雙臂歡迎你的。
+say	[Catherine]\nAre you done with all the tests? Oh drats, it seems like you still have some skill points left.\nLearn some other skills with your remaining points, and then come talk to me again.	[凱瑟琳]\n考驗都完成了嗎？哎呀，你好像還有技能點數沒用完。\n先用剩下的點數學些技能，再來找我吧。
+say	[Catherine]\nWooooooooooooow...you finished all the tests?!\nCongratulations, congrats, congrats! Wooopiiieeeee! ~Hehehehehehe	[凱瑟琳]\n哇～～～～～～～～～～你所有考驗都完成了？！\n恭喜你，恭喜恭喜，恭喜！呀呼～～～！～嘿嘿嘿嘿嘿嘿
+say	[Catherine]\nWell, no need to wait, I congratulate you. I hearby deem you Wizard.	[凱瑟琳]\n好，不用再等了，恭喜你。\n我在此認定你為巫師。
+say	[Catherine]\nSince you're a Wizard now, act like a Wizard, got it?\nUs wizards have to be careful since we possess the ultimate power of magic.	[凱瑟琳]\n你現在是巫師了，就要有巫師的樣子，懂嗎？\n我們巫師擁有魔法的終極力量，所以必須謹言慎行。
+say	[Catherine]\nDon't go about casting spells in town for no reason, or bother others with spells that are in their own battle.\nA Wizard's magic is meant for their own battles with monsters.	[凱瑟琳]\n別在城鎮裡無緣無故施法，\n也別用魔法去打擾別人的戰鬥。\n巫師的魔法是用在自己跟魔物的戰鬥上的。
+say	[Catherine]\nGo join parties with others and keep training.\nAnd...oh, wait, I prepared a present for you, one sec.	[凱瑟琳]\n去跟別人組隊，繼續修練吧。\n還有……喔，等等，我幫你準備了禮物，等我一下。
+say	[Catherine]\nrummage rummage...\nshuffle shuffle...	[凱瑟琳]\n翻找翻找……\n窸窸窣窣……
+say	[Catherine]\nHere you go. I hope you'll make good use of it when you need it. ~tehehe\nI gave them to you as a present, so don't go out and sell it. Use it for yourself, ok?	[凱瑟琳]\n拿去吧。希望你需要的時候能好好利用。～嘻嘻\n這是送你的禮物，可別拿去賣喔。自己用，好嗎？
+say	[Catherine]\nWell, then...*sight*...live a wonderful life as a Wizard, become the strongest out there!	[凱瑟琳]\n那麼……唉……以巫師的身分好好過精采的人生，成為最強的人吧！
+say	[Raulel]\n*Cough* *cough* what do you want?\nIf you are a person that uses magic, then you need to make sure you are well informed about it.	[拉武雷]\n咳咳……你要幹嘛？\n如果你是使用魔法的人，就得確保自己對魔法有充分的了解。
+say	[Raulel]\nDon't live dishonestly, or impolitely, or else one day you'll be caught in a spell you can't control, and BOOM, your dead!	[拉武雷]\n做人別不老實，也別沒禮貌，\n不然總有一天你會被自己控制不了的魔法困住，\n然後砰的一聲，你就死了！
+say	If you don't want that to happen, then learn how to use spells properly!	如果你不想落得那種下場，就好好學會正確使用魔法！
+say	[Raulel]\nYou may live life crippled if you get obsessed with the love of Greater Magic. ~haha	[拉武雷]\n要是你太迷戀強大的魔法，搞不好會落得終身殘廢喔。～哈哈
+say	So learn how to use magic properly, or you would just be better off giving up on using magic.	所以好好學會正確使用魔法，不然你乾脆放棄用魔法算了。
+say	[Raulel]\nIf you don't want that, go hit on a guy or something! ~Hahahaha\nIf you don't pay attention to yourself, you'll be engulfed by magic one day...	[拉武雷]\n不想那樣的話，就去找個男人搭訕之類的吧！～哈哈哈哈\n要是不好好注意自己，總有一天你會被魔法吞噬的……
+say	[Raulel]\nGo away, one who works for the Church!\nMagic repels Holy power, jeez...your messing up my aura.	[拉武雷]\n滾開，替教會做事的傢伙！\n魔法會排斥神聖之力，真是的……你把我的氣場都弄亂了。
+say	[Raulel]\nAnd plus, *cough* *cough* my health isn't all that good right now either...\nDon't come any closer, just leave!	[拉武雷]\n再說，咳咳……我現在身體也不太好……\n別再靠近了，快走吧！
+say	[Raulel]\nWhy did a little one like you come here?!\nGet lost! ~Hahahahaha	[拉武雷]\n你這種小鬼跑來這裡幹嘛？！\n滾開！～哈哈哈哈哈
+say	[Raulel]\n*sneeze* *cough* Oooowww...my entire body is in pain. I feel like I'm trapped in a tub of ice water!	[拉武雷]\n哈啾！咳咳……哎唷……全身都在痛。\n感覺像被困在一缸冰水裡一樣！
+say	[Raulel]\nWhat do you want? Jeez...just get lost, won't you?	[拉武雷]\n你要幹嘛？真是的……快滾吧，好不好？
+say	[Raulel]\n*cough* *cough* *sneeze* I don't know who you are and what you do, but I don't have any business with you.	[拉武雷]\n咳咳……哈啾！\n我不知道你是誰、是做什麼的，\n不過我跟你沒什麼好談的。
+say	[Raulel]\nGo away! Get lost!	[拉武雷]\n走開！快滾！
+say	[Raulel]\nHahahaha~ You're the one that wants to become a Wizard?!	[拉武雷]\n哈哈哈哈～就是你想當巫師？！
+say	[Raulel]\n*sneeze* If you just lived as you were, all you'd have to do was hunt a little and live the easy life...	[拉武雷]\n哈啾！你要是保持現狀，\n只要隨便打打怪，就能過輕鬆的日子了……
+say	[Raulel]\n*Cough* *cough* Let's see how well you live as a Wizard. ~Hahahahhaha	[拉武雷]\n咳咳……我倒要看看你當巫師能過得多好。～哈哈哈哈哈
+say	[Raulel]\n*Cough* *cough*...You must've passed the first test.\nOk, I'm the Wizard in charge of your testing from now on. My name is 'Raulel Asparagus'.	[拉武雷]\n咳咳……你一定通過第一項考驗了吧。\n好，從現在開始由我負責你的考驗。\n我的名字是「拉武雷．阿斯帕拉格斯」。
+say	[Raulel]\n*sneeze* It's not too late yet, wouldn't you rather just go back to town and enjoy the peaceful life?	[拉武雷]\n哈啾！現在還來得及，\n你不如回城鎮去享受平靜的生活吧？
+say	[Raulel]\nHahahaha~ You don't know how dangerous it is...to deal with Greater Magic.	[拉武雷]\n哈哈哈哈～你根本不知道和強大魔法打交道……有多危險。
+menu	I want to live as a normal Mage.	我想當個普通的魔法師就好。
+menu	I would like to continue with the tests.	我想繼續接受考驗。
+say	[Raulel]\nHahaha~ *sneeze* Good choice...*cough* *cough*~\nBest not to even dream about life as a Wizard. Graa...Greaa...*sneeze* Greater Magic wasn't meant for humans to use!	[拉武雷]\n哈哈哈～哈啾！明智的選擇……咳咳～\n最好連作夢都別想當巫師。\n強……強大……哈啾！強大的魔法本來就不是人類該用的！
+say	[Raulel]\nLeave the top of this tower quietly and don't ever look back.\nJust live peacefully with the powers that you have right now.	[拉武雷]\n安安靜靜地離開這座塔頂，永遠別回頭。\n就用你現在擁有的力量，平平靜靜地過日子吧。
+say	[Raulel]\n*sneeze* Hahahaha~ Now there's a foolish one here!\nWell then, let's see how good you are. *cough* I want to see this with my own two eyes!	[拉武雷]\n哈啾！哈哈哈哈～這裡有個傻子！\n好吧，讓我看看你有多少能耐。\n咳咳，我要親眼見識見識！
+say	[Raulel]\n*sneeze* Then let's begin the test!\nIf you don't answer them all correctly, you fail. Hahahahahahahahaha~	[拉武雷]\n哈啾！那就開始考試吧！\n只要沒全部答對就不及格。\n哈哈哈哈哈哈哈哈～
+say	[Raulel]\nI'll give you 10 questions so give me the right answers.\nIf you get something wrong, I won't tell you what it is!	[拉武雷]\n我會出10道題，給我正確答案。\n答錯的話，我可不會告訴你錯在哪裡！
+say	[Raulel]\n*Cough* *cough* Then here go the questions!	[拉武雷]\n咳咳……那就開始出題了！
+say	[Raulel]\nHahahaha~ Are you that desperate? *sneeze* What a pain in the arse...	[拉武雷]\n哈哈哈哈～你就這麼急嗎？哈啾！真是麻煩死了……
+say	[Raulel]\nSince you don't want to settle for a stable and peaceful life, I'll give you another chance...	[拉武雷]\n既然你不想安於穩定平靜的生活，我就再給你一次機會……
+say	[Raulel]\nIf you miss one single question, then just give up. You wouldn't have any talent in being a Wizard! ~Hahahahaha	[拉武雷]\n只要錯一題，你就放棄吧。\n那代表你根本沒有當巫師的天分！～哈哈哈哈哈
+menu	Because of you, I want to live as a normal Mage now.	多虧了你，我現在只想當個普通的魔法師。
+say	[Raulel]\nHahahaha~ Surprising, comming from you, that's a very wise choice...*cough* *cough*\nIf i were you, i would never, ever dream of becoming a Wizard again. Gre...Greaa...*sneeze* Greater Magic wasn't meant for humans to use.	[拉武雷]\n哈哈哈哈～真意外，從你嘴裡說出來，這倒是很明智的選擇……咳咳\n要是我是你，就再也不會作當巫師的夢了。\n強……強大……哈啾！強大的魔法本來就不是人類該用的。
+say	[Raulel]\nJust leave the top of this tower quietly and never look back.\nLive peacefully with the powers that you have right now.	[拉武雷]\n就安安靜靜地離開這座塔頂，永遠別回頭。\n用你現在擁有的力量，平平靜靜地過日子吧。
+say	[Raulel]\nHahahahahahaha~ Now there's a foolish one right here!\nWell then, let's see just how good you can be! *sneeze* I want to see this with my own two eyes.	[拉武雷]\n哈哈哈哈哈哈～這裡就有個傻子！\n好吧，就讓我看看你到底有多少能耐！\n哈啾！我要親眼見識見識。
+say	[Raulel]\nThen let's begin the test!	[拉武雷]\n那就開始考試吧！
+say	[Raulel]\n1. Which of the following is not necessary to learn Fire Wall?	[拉武雷]\n1. 下列哪一項不是學習火焰之壁的必要條件？
+menu	Fire Bolt Lv 4	火箭術 Lv 4
+menu	Fire Ball Lv 5	火球術 Lv 5
+menu	Sight Lv 1	火狩 Lv 1
+menu	Napalm Beat Lv 4	心靈爆破 Lv 4
+say	[Raulel]\n2. Regaurdless of it's previous attribute, What does the monster's attribute change to when you cast Frost Diver on it?	[拉武雷]\n2. 不管魔物原本是什麼屬性，\n對牠使用冰凍術之後，牠的屬性會變成什麼？
+menu	Water	水
+menu	Earth	地
+menu	Fire	火
+menu	Wind	風
+say	[Raulel]\n3. When you completely master Napalm Beat, what is the ratio of the increased MATK using that spell?	[拉武雷]\n3. 心靈爆破練到滿級時，\n這個魔法的MATK會提升到幾倍？
+menu	1.6 times	1.6倍
+menu	1.7 times	1.7倍
+menu	2 times	2倍
+menu	20 times	20倍
+say	[Raulel]\n4. What item do you need when casting Stone Curse?	[拉武雷]\n4. 施展石化術時需要什麼道具？
+menu	Red Blood	火靈礦石
+menu	Blue Gemstone	藍色魔力礦石
+menu	Yellow Gemstone	黃色魔力礦石
+menu	Red Gemstone	紅色魔力礦石
+say	[Raulel]\n5. Which of the following is not required to master Safety Wall?	[拉武雷]\n5. 下列哪一項不是暗之障壁練滿所需的條件？
+menu	Soul Strike Lv 5	聖靈召喚 Lv 5
+menu	Increase SP Recovery Lv 6	禪心 Lv 6
+menu	Safety Wall Lv 7	暗之障壁 Lv 7
+say	[Raulel]\n6. Without the INT bonus, what amount of SP is recovered every 10 seconds when you have learned Increase SP Recovery Lv 7?	[拉武雷]\n6. 不算INT加成的話，\n學會禪心 Lv 7時，每10秒會恢復多少SP？
+say	[Raulel]\n7. Using Energy Coat, when you have 50% of your SP remaining, how much SP is used when hit, and what percentage is damage reduced by?	[拉武雷]\n7. 使用能量外套時，若SP剩下50%，\n被攻擊時會消耗多少SP，傷害又會減少幾%？
+menu	Damage 18% SP1.5%	傷害18% SP1.5%
+menu	Damage 18% SP2%	傷害18% SP2%
+menu	Damage 24% SP1.5%	傷害24% SP1.5%
+menu	Damage 24% SP2%	傷害24% SP2%
+say	[Raulel]\n8. How much SP is consumed and how many times can you avoid attacks when using Safety Wall Lv 6?	[拉武雷]\n8. 使用暗之障壁 Lv 6時，\n會消耗多少SP，又能抵擋幾次攻擊？
+menu	SP 40, 6 times	SP 40，6次
+menu	SP 35, 6 times	SP 35，6次
+menu	SP 40, 7 times	SP 40，7次
+menu	SP 35, 7 times	SP 35，7次
+say	[Raulel]\n9. How much SP is needed when using Lv 10 Thunderstorm?	[拉武雷]\n9. 使用Lv 10的雷爆術需要多少SP？
+say	[Raulel]\n10. Which skill is most useful training in the Byalan Dungeon?	[拉武雷]\n10. 在海盜地洞密穴修練時，哪個技能最有用？
+menu	Lightning Bolt	雷擊術
+menu	Fire Bolt	火箭術
+menu	Cold Bolt	冰箭術
+menu	Sight	火狩
+say	[Raulel]\n1. Which monster can you obtain a slotted Guard from?	[拉武雷]\n1. 打哪一種魔物可以拿到有插槽的鐵盾？
+menu	Thief Bug	盜蟲
+menu	PecoPeco	大嘴鳥
+menu	Pupa	蟲蛹
+menu	Kobold (Hammer)	榔頭犬妖
+say	[Raulel]\n2. Which of the following is the easiest monster for a low level Mage to hunt?	[拉武雷]\n2. 下列哪一種魔物最適合低等級魔法師獵捕？
+menu	Flora	噬人花
+menu	Giearth	基爾瑟
+menu	Golem	巨石怪
+menu	Myst	麥斯特
+say	[Raulel]\n3. Which monster will not be affected by Stone Curse?	[拉武雷]\n3. 哪一種魔物不會受到石化術影響？
+menu	Elder Willow	長老樹精
+menu	Evil Druid	闇神官
+menu	Magnolia	魔鍋蛋
+menu	Marc	馬克
+say	[Raulel]\n4. When attacking a Lv 3 water attribute monster with a wind attribute weapon, what is the damage percentage?	[拉武雷]\n4. 用風屬性武器攻擊水屬性3級的魔物時，\n傷害是百分之多少？
+say	[Raulel]\n5. If a Baby Desert Wolf and a Familiar fought, which one would win?	[拉武雷]\n5. 如果沙漠幼狼和吸血蝙蝠打起來，哪一隻會贏？
+menu	Baby Desert Wolf	沙漠幼狼
+menu	Familiar	吸血蝙蝠
+menu	Neither	都不會贏
+menu	I don't know	不知道
+say	[Raulel]\n6. Which of the following cannot be a Cute Pet?	[拉武雷]\n6. 下列哪一種不能當可愛的寵物？
+menu	Poporing	波波利
+menu	Roda Frog	羅達蛙
+menu	Smokie	狸貓
+menu	Poison Spore	毒魔菇
+say	[Raulel]\n7. Choose the monster that is weak against a fire attribute attack.	[拉武雷]\n7. 選出怕火屬性攻擊的魔物。
+menu	Dagger Goblin	刺刀哥布靈
+menu	Mace Goblin	刺錘哥布靈
+menu	Morningstar Goblin	鏈鎚哥布靈
+menu	Hammer Goblin	榔頭哥布靈
+say	[Raulel]\n8. Which of the following has the highest defense?	[拉武雷]\n8. 下列哪一種魔物的防禦力最高？
+menu	Horn	鍬形蟲
+menu	Chonchon	蒼蠅
+menu	Andre	白蟻
+menu	Caramel	刺蝟蟲
+say	[Raulel]\n9. Choose the monster that's of a different species.	[拉武雷]\n9. 選出種族和其他不同的魔物。
+menu	Poring	波利
+menu	Mastering	波利之王
+menu	Ghostring	幽靈波利
+menu	Spore	魔菇
+say	[Raulel]\n10. Which of the following is not an Undead monster?	[拉武雷]\n10. 下列哪一種不是不死系魔物？
+menu	Drake	海盜之王
+menu	Megalodon	邪骸食人魚
+menu	Deviace	狄奧斯
+menu	Khalitzburg	卡利斯格
+say	[Raulel]\n1. Which stat is the most important for a Mage?	[拉武雷]\n1. 對魔法師來說，哪一項能力值最重要？
+menu	INT	{keep}
+menu	AGI	{keep}
+menu	DEX	{keep}
+menu	VIT	{keep}
+say	[Raulel]\n2. Which attribute does not have a 'Bolt' type attack?	[拉武雷]\n2. 哪一種屬性沒有「Bolt」系列的攻擊魔法？
+say	[Raulel]\n3. Choose the one that does not relate to a Mage.	[拉武雷]\n3. 選出和魔法師無關的一項。
+menu	Weak physical strength.	體力很弱。
+menu	Attacks at a distance.	從遠距離攻擊。
+menu	Good at selling stuff.	很會賣東西。
+menu	Magic Defense is high.	魔法防禦力很高。
+say	[Raulel]\n4. Which town is the home of Mages?	[拉武雷]\n4. 魔法師的故鄉是哪個城鎮？
+menu	Prontera	普隆德拉
+menu	Morocc	夢羅克
+menu	Alberta	艾爾貝塔
+menu	Geffen	吉芬
+say	[Raulel]\n5. Which of the following cards has nothing to do with INT?	[拉武雷]\n5. 下列哪一張卡片和INT完全無關？
+menu	Andre Egg Card	蟻卵卡片
+menu	Soldier Andre Card	戰蟻卡片
+menu	Baby Desert Wolf Card	沙漠幼狼卡片
+menu	Elder Willow Card	長老樹精卡片
+say	[Raulel]\n6. What is the Mage good at compared to other job classes?	[拉武雷]\n6. 和其他職業比起來，魔法師擅長什麼？
+menu	Exceptional Vocal Ability	出色的歌唱能力
+menu	Exceptional Acting Ability	出色的演技
+menu	Exceptional Dance Skills	出色的舞技
+menu	Exceptional Magic Skills	出色的魔法技能
+say	[Raulel]\n7. What is the INT bonus at Job Lv 40 for a Mage?	[拉武雷]\n7. 魔法師在職業等級40時的INT加成是多少？
+say	[Raulel]\n8. Which item can a Mage not equip?	[拉武雷]\n8. 魔法師不能裝備哪一樣東西？
+menu	Knife	短劍
+menu	Boys Cap	男孩帽
+menu	Sandle	輕便鞋
+menu	Eye of Dullahan	永恆戒指
+say	[Raulel]\n9. Which of the following is the catalyst when making the Mage test solution 3?	[拉武雷]\n9. 製作魔法師考試溶液3號時，催化劑是下列哪一個？
+say	[Raulel]\n10. Which card is irrelevant to magic?	[拉武雷]\n10. 哪一張卡片和魔法無關？
+menu	Marduk Card	馬爾杜克卡片
+menu	Magnolia Card	魔鍋蛋卡片
+menu	Willow Card	樹精卡片
+menu	Maya Card	蟻后卡片
+say	[Raulel]	[拉武雷]
+say	Good job, you finished answered all the questions... Go buy yourself some potions or something if you have the Zeny. Haha...	做得好，你把題目都答完了……\n有Zeny的話，去買點藥水什麼的吧。哈哈……
+say	[Raulel]\nYour score is... {*}points.....	[拉武雷]\n你的分數是……{*}分……
+say	Hahahahahahah~ Well done, you passed the second test.\nIt wasn't done in one try like mine was, but I'll let you slide...	哈哈哈哈哈哈～做得好，你通過第二項考驗了。\n雖然不像我那樣一次就過，不過就放你一馬吧……
+say	[Raulel]\n*sneeze* Don't relax just yet, there's still the matter of the third and final test.\nI advise you to rest a bit while the final test is prepared. Your gonna need it. Hahahahaha~	[拉武雷]\n哈啾！還別急著放鬆，還有第三項，也就是最後一項考驗。\n準備最後考驗的時候，建議你先休息一下。\n你會需要的。哈哈哈哈哈～
+say	Hahaha~ Since you only missed one problem, you passed the second test.\nIt wasn't done in one try like mine was, but I'll let you slide...	哈哈哈～你只錯了一題，所以通過第二項考驗了。\n雖然不像我那樣一次就過，不過就放你一馬吧……
+say	Sheez... You didn't do very well, but you passed the second test.\nIt wasn't done in one try like mine was, but I'll let you slide...	唉……你考得不怎麼樣，不過還是通過第二項考驗了。\n雖然不像我那樣一次就過，不過就放你一馬吧……
+say	You failed. Go study some more!	你不及格。回去多讀點書吧！
+say	[Raulel]\n*cough* *cough* Did you really think you could become a Wizard with such a mediocre level like yours?\nGet lost! If you were a Wizard right now, the monsters that I fight, would eat you up in no time!	[拉武雷]\n咳咳……你真以為憑你這種平庸的程度就能當巫師？\n滾吧！你要是現在就當上巫師，\n我對付的那些魔物一下子就會把你吃掉！
+say	Hmmm...Good job, you finished answering all the questions, go buy yourself some potions or something, thats IF you have the Zeny. Hahahahahahahah~	嗯……做得好，你把題目都答完了。\n去買點藥水什麼的吧，前提是你「有」Zeny的話。\n哈哈哈哈哈哈哈哈～
+say	[Raulel]\nYour score is... {*} points!	[拉武雷]\n你的分數是……{*}分！
+say	*cough* *Cough* Well done, you passed the second test.	咳咳……做得好，你通過第二項考驗了。
+say	[Raulel]\nHahahaha~ Don't relax just yet, there's still the third test.\n*sneeze* I advise you to rest a bit while the final test is prepared...Hahahahah~	[拉武雷]\n哈哈哈哈～還別急著放鬆，還有第三項考驗。\n哈啾！準備最後考驗的時候，建議你先休息一下……哈哈哈哈哈～
+say	Hahahaha~ I'll let you slide by since you only missed one problem. You passed the second test.	哈哈哈哈～你只錯了一題，就放你一馬吧。\n你通過第二項考驗了。
+say	You failed. I will let you come back again...after you've learned more relating to the type of questions I've asked you.	你不及格。\n等你多學些我問的那類問題，再回來吧……
+say	[Raulel]\nTisk...not enough, not enough! Did you really think you could become a Wizard with the little bit of knowledge you have?\nGet lost! If you were a Wizard right now, the monsters I deal with would eat you up in no time!	[拉武雷]\n嘖……不夠，還不夠！\n你真以為憑你那一點點知識就能當巫師？\n滾吧！你要是現在就當上巫師，\n我對付的那些魔物一下子就會把你吃掉！
+say	[Raulel]\nOk, hope you got plenty of rest. Hahahahahah~\nThen let's begin the last test.	[拉武雷]\n好，希望你休息夠了。哈哈哈哈哈～\n那就開始最後的考驗吧。
+say	[Raulel]\nShould I explain a little about this final test? It is difficult, I will not hide that from you...	[拉武雷]\n要我稍微說明一下最後的考驗嗎？\n老實說，這項考驗很難……
+menu	No, it's ok, I'm ready.	不用了，我準備好了。
+menu	I would like to listen.	我想聽聽說明。
+say	[Raulel]\nWhat a rash person. Your the type that rushes into battle without thinking, what in the world are you doing here instead of with the Prontera Chivalry? Heck, go for it! *cough* Not my fault if you end up dying.\nJust consider yourself a glass cannon...because the monsters are going to break you into pieces. Hahahahahahahahaha~	[拉武雷]\n真是個魯莽的傢伙。你就是那種不經大腦就衝進戰場的人，\n怎麼不去普隆德拉騎士團，跑來這裡幹嘛？\n管他的，去吧！咳咳，你死了可不關我的事。\n就當自己是玻璃大砲吧……因為魔物會把你打得粉碎。\n哈哈哈哈哈哈哈哈～
+say	[Raulel]\nThen, as you wish. I'll send you there right now.\nOh, if you see a white light at the end of a tunnel, that means your pathetic cause you failed! Hahahahahah~	[拉武雷]\n那就如你所願，我現在就送你過去。\n喔，如果你看到隧道盡頭有白光，\n那就代表你很遜，失敗了！哈哈哈哈哈～
+say	[Raulel]\nWhat a devoted person. Very well, I'll explain.\nNo matter how hard this last test may seem, if you do as I say, you can finish it quickly and easily.	[拉武雷]\n真是個認真的人。好吧，我來說明。\n不管最後的考驗看起來有多難，\n只要照我說的做，就能又快又輕鬆地完成。
+say	[Raulel]\nThe final test has a total of 3 parts.\nThe order is Water Room, Earth Room, Fire Room. In each room, there are monsters of that particular attribute.	[拉武雷]\n最後的考驗總共分成3個部分。\n順序是水之房、地之房、火之房。\n每個房間裡都有該屬性的魔物。
+say	[Raulel]\nYou'll find out what monsters will be there once you go in. If you use attacks with the *sneeze*\nright attribute, it shouldn't be too hard. Hahaha~	[拉武雷]\n進去之後就知道有哪些魔物了。\n只要用哈啾……\n用正確的屬性攻擊，應該不會太難。哈哈哈～
+say	[Raulel]\nOnce you defeat all the monsters within the given time in any one room...\nyou'll be moved to the next room.	[拉武雷]\n只要在時限內打倒房間裡所有的魔物……\n就會被送到下一個房間。
+say	[Raulel]\nAfter these three rooms are clear, the testing is over.\nYou will become a Wizard which is controlled by Greater Magic Powers! Know this...There is no returning to an easy life.	[拉武雷]\n三個房間都清完，考驗就結束了。\n你將成為受強大魔力支配的巫師！\n記住這一點……你再也回不去輕鬆的生活了。
+say	[Raulel]\nHahaha~ You look frightened. You know, it's not too late to turn back and live an easy life.\nIf you want, I can send you back to town right now... What do you want to do?	[拉武雷]\n哈哈哈～你看起來很害怕嘛。\n你知道嗎，現在回頭過輕鬆的日子還來得及。\n你想的話，我現在就能送你回城鎮……你要怎麼做？
+menu	Continue testing.	繼續考驗。
+menu	I want to go back because I have butterflies in my stomach.	我好緊張，想回去了。
+say	[Raulel]\nYou are indeed, very determined. Ok! Hahahahahaha~\n*Cough* *cough* As you wish, we shall begin the final test!	[拉武雷]\n你還真是下定決心了。好！哈哈哈哈哈哈～\n咳咳……如你所願，開始最後的考驗吧！
+say	[Raulel]\nGood thinking. This is a better choice for you. Hahahahah~\nGo back and live a easy life, Greater Magic is a force that should not be wield by types like yourself.	[拉武雷]\n想得好。這對你來說是比較好的選擇。哈哈哈哈哈～\n回去過輕鬆的日子吧，\n強大的魔法可不是你這種人能駕馭的力量。
+say	[Raulel]\nHahahahahaha~ I've never seen anyone so...sooo...*sneeze* tenacious as you.\nSo you want to try again eh? Even though I've ridiculed you for your failures before??	[拉武雷]\n哈哈哈哈哈哈～我從來沒看過像你這麼……這麼……哈啾！\n這麼死纏爛打的人。\n所以你想再試一次啊？\n就算我之前嘲笑過你的失敗？？
+say	[Raulel]\nOk then, here's a proposition. Since you're probably worn out as it is, and I can clearly see the lust for Greater Magic burning in your eyes...\nHahahahaha~ yeah! Go bring me a ^3355FFWorn Out Scroll^000000.	[拉武雷]\n好吧，那我給你個提議。\n反正你應該也累壞了，\n而且我清楚看到你眼中燃燒著對強大魔法的渴望……\n哈哈哈哈哈～沒錯！去拿一張^3355FF老舊卷軸^000000來給我。
+say	[Raulel]\nIf not, you can take the test again...\nWell, I'll send you to take the test for now. Hahahaha~	[拉武雷]\n不然的話，你也可以再考一次……\n嗯，我先送你去考試吧。哈哈哈～
+say	[Raulel]\nOh! So you're back? Hahahahaha~\n*Cough* Cough* Do you want to take the test again? Or did you bring the ^3355FFWorn Out Scroll^000000?	[拉武雷]\n喔！你回來啦？哈哈哈哈哈～\n咳咳……要再考一次嗎？\n還是你把^3355FF老舊卷軸^000000帶來了？
+menu	Continue the test.	繼續考驗。
+menu	Worn Out Scroll...	老舊卷軸……
+say	[Raulel]\nHahaha~ Ok, at least you have some spirit.\nI'll send you in again, try dying once more will yah? Hahahahahahahahaha~	[拉武雷]\n哈哈哈～好吧，至少你還有點骨氣。\n我再送你進去一次，再去死一次吧，好嗎？\n哈哈哈哈哈哈哈哈～
+say	[Raulel]\nHahahahahahahaha~ *Cough* *cough* So you ended up bringing one of these eh? Good job...\nI think I can continue my research with this...	[拉武雷]\n哈哈哈哈哈哈哈～咳咳……\n結果你還真的帶來了啊？做得好……\n有了這個，我應該就能繼續我的研究了……
+say	[Raulel]\nEven though your not Grade A Wizard material, I can tell your serious about wanting the Greater Magic. I'll tell Catherine that you passed. Hahahahahahahahah~\nYou went through a lot of trouble here, and that is the true purpose for us selecting Wizards. Only those who will devote themselves to the art will ever become Wizards. Good luck to you. Become much Stronger. Hahahahahaha~	[拉武雷]\n雖然你不是頂尖的巫師人才，\n但我看得出你是真心想要強大的魔法。\n我會告訴凱瑟琳你合格了。哈哈哈哈哈哈哈～\n你在這裡吃了不少苦，而這正是我們挑選巫師的真正目的。\n只有願意全心投入的人才能成為巫師。\n祝你好運。變得更強吧。哈哈哈哈哈哈～
+say	[Raulel]\n*sneeze* What? You want to take the test again?\nGeez...you already failed the battle test! Hahahahahahahaha~ So you like magic that much, eh?	[拉武雷]\n哈啾！什麼？你還想再考一次？\n真是的……你戰鬥考驗已經失敗了啊！\n哈哈哈哈哈哈哈～你就那麼喜歡魔法嗎？
+say	[Raulel]\nSince your so weak that you can't finish this final test on your own...you need a separate test to help you out.\n*Cough* If you can't pass the battle test, then do a good job with this one. Hahahahahahah~	[拉武雷]\n既然你弱到沒辦法自己完成最後的考驗……\n那就得用另一種考驗來幫你。\n咳咳，戰鬥考驗過不了的話，這個就給我好好考。\n哈哈哈哈哈哈～
+say	[Raulel]\nWell, you better answer these problems if you plan on becoming a Wizard. Hahahahahahaha~	[拉武雷]\n好啦，如果你想當巫師，最好把這些題目答好。\n哈哈哈哈哈哈～
+say	[Raulel]\n1. Choose the monster with a different attribute than the others.	[拉武雷]\n1. 選出屬性和其他不同的魔物。
+menu	Mantis	螳螂
+menu	Cornutus	卡那多斯
+say	[Raulel]\n2. Choose the monster that is not a looting one.	[拉武雷]\n2. 選出不會撿東西的魔物。
+menu	Yoyo	溜溜猴
+menu	Metaller	重金屬蝗蟲
+menu	Zerom	傑洛米
+say	[Raulel]\n3. Which of these monsters does not recognize casting?	[拉武雷]\n3. 下列哪一種魔物不會察覺詠唱？
+menu	Marina	水母
+menu	Vitata	黑蟻
+menu	Scorpion	蠍子
+say	[Raulel]\n4. Choose the spell that would be efficient against a Marine Sphere.	[拉武雷]\n4. 選出對付氣泡蟲最有效的魔法。
+menu	Stone Curse	石化術
+say	[Raulel]\n5. Choose the monster that can move.	[拉武雷]\n5. 選出會移動的魔物。
+menu	Hydra	海葵
+menu	Madragora	曼陀羅魔花
+menu	Greatest General	將軍魔碑
+menu	Frilldora	傘蜥
+say	[Raulel]\n*pfft* Do it right, so I don't have to ask again.	[拉武雷]\n噗……好好答，別讓我再問一次。
+say	[Raulel]\nYou got {*} points.	[拉武雷]\n你得了{*}分。
+say	Hahahahahaha~ *Cough* *cough* If you can answer all these questions correctly, how is it you can't do well in battles??	哈哈哈哈哈哈～咳咳……\n這些問題你全答得出來，怎麼戰鬥就不行呢？？
+say	Eh, soso...\nI'll let you retake the test.	嗯，馬馬虎虎……\n我就讓你再考一次吧。
+say	You failed! Go study some more!	你不及格！回去多讀點書吧！
+say	[Raulel]\nYou lack something...*sneez*...like intelligence. That's why you keep on failing. Hahahahahahahaha~	[拉武雷]\n你就是少了點什麼……哈啾……\n像是腦袋之類的。所以才會一直失敗。\n哈哈哈哈哈哈哈哈～
+menu	Begin the test please.	請開始考試。
+menu	Can I get another explanation?	可以再說明一次嗎？
+say	[Raulel]\nNobody is going to help you become a Wizard. Hahahahahahahaha~\n*Cough* *cough* No point in crying after dying...	[拉武雷]\n沒有人會幫你成為巫師的。哈哈哈哈哈哈哈～\n咳咳……死了以後再哭也沒用……
+say	[Raulel]\nThen, as you wish. I'll send you to fight.\nOh! If you see some tall pearly gates and hear a booming deep voice from behind it, that means that your a failure when it comes to Magic. Hahahahahahahahaha~	[拉武雷]\n那就如你所願，我送你去戰鬥吧。\n喔！如果你看到高大的珍珠門，\n還聽到門後傳來低沉宏亮的聲音，\n那就代表你在魔法這條路上是個失敗者。\n哈哈哈哈哈哈哈哈～
+say	[Raulel]\n*Cough* *cough* Then I shall explain.\nThe test may be hard, but just do as I tell you and it shouldn't be a problem.	[拉武雷]\n咳咳……那我就來說明吧。\n考驗也許很難，但只要照我說的做，應該就沒問題。
+say	[Raulel]\nThere are 3 parts to this final test.\nThe order is...*sneez*...the Water Room, Earth Room, and then the Fire Room. Each room has monsters of that attribute in it.	[拉武雷]\n最後的考驗分成3個部分。\n順序是……哈啾……水之房、地之房，然後是火之房。\n每個房間裡都有該屬性的魔物。
+say	[Raulel]\nYou'll see what monsters they are when you enter.\nIf you use the appropriate spells against them, it shouldn't be that difficult. Hahahahahahaha~	[拉武雷]\n進去之後就會看到是哪些魔物了。\n只要用適合的魔法對付牠們，應該不會那麼難。\n哈哈哈哈哈哈～
+say	[Raulel]\nWithin the given time, if you defeat all the monsters...\nyou will be sent to the next room.	[拉武雷]\n只要在時限內打倒所有魔物……\n你就會被送到下一個房間。
+say	[Raulel]\nAfter that, the test is over.\nYou will then become a Wizard controlled by Greater Magic powers! There is no coming back to the easy life you have known thus far.	[拉武雷]\n之後考驗就結束了。\n你將成為受強大魔力支配的巫師！\n再也回不去你至今所熟悉的輕鬆生活了。
+say	[Raulel]\nHahahahaha~ You look frightened. It's not too late you know.\n*Cough* *cough* You can give up and go back to town! Just forget about the Greater Magic and live a normal life. What do yah say?	[拉武雷]\n哈哈哈哈～你看起來很害怕嘛。現在還來得及喔。\n咳咳……你可以放棄回城鎮去！\n忘掉強大的魔法，過普通的生活吧。你覺得呢？
+menu	Continue with the test.	繼續考驗。
+menu	I'm too scared, I would like to quit.	我好害怕，我想放棄。
+say	[Raulel]\nThis time when you die, don't come back crying. Hahahahahahahahah~ *Cough *cough*\nAs you wish, let's begin the final test!	[拉武雷]\n這次死了可別哭著回來。哈哈哈哈哈哈哈哈～咳咳\n如你所願，開始最後的考驗吧！
+say	[Raulel]\nComming from you, thats some darn good thinking. That's more a fit for you anyways. Hahahahahahahahaha~\nGo back and live a quiet and peaceful life!	[拉武雷]\n從你嘴裡說出來，這想法還真不錯。\n反正那樣比較適合你。哈哈哈哈哈哈哈哈～\n回去過安靜平和的生活吧！
+say	[Raulel]\nYou shouldn't have any more business with me as far as I'm concerned.\nBut, since your so darned persistent, I'll let you take the test again. Hahahahaha~	[拉武雷]\n照我看，你應該跟我沒什麼事了。\n不過既然你這麼死纏爛打，就讓你再考一次吧。\n哈哈哈哈哈～
+say	[Raulel]\nGo! Go and become the Wizard you really want to be.\nAnd be careful! Greater Magic will always be after you...	[拉武雷]\n去吧！去成為你真正想當的巫師吧。\n還有，要小心！強大的魔法永遠會緊跟著你……
+say	[Arena Assistant]\nWelcome to the Wizard Job Change Arena.\nIf you would like to take the final test, then please enter the waiting room.	[競技場助理]\n歡迎來到巫師轉職競技場。\n如果要接受最後的考驗，請進入等候室。
+say	[Arena Assistant]\nIf someone is already taking the test, please wait.\nAll testing status will be broadcasted, and will begin as soon as the previous tester has gone through.	[競技場助理]\n如果已經有人在考試，請稍候。\n所有考試狀況都會廣播，\n前一位考生結束後就會馬上開始。
+say	[Arena Assistant]\nEach person may take approximately 5 to 10 minutes.\nIf you would like to leave the arena, please log off anytime.	[競技場助理]\n每個人大約需要5到10分鐘。\n如果想離開競技場，隨時都可以登出。
+say	[Maria]\nInstead of sticking around here, wouldn't it be better to go out and test how strong you've become?	[瑪莉亞]\n與其一直待在這裡，\n不如出去試試看你變得多強了吧？
+say	[Maria]\nDon't forget that Wizards grow and improve in power each and every day.	[瑪莉亞]\n別忘了，巫師每天都在成長，力量也越來越強。
+say	[Dog]\nWhat? Kiddo!\nIs a Dog talking so amusing to you?	[狗]\n幹嘛？小鬼！\n狗會說話有那麼好笑嗎？
+say	[Dog]\nSheesh...Why would a person that can't even cast a spell a single spell come up here?\n*Pfft* If you're that bored, do the world a favor and climb to the top of this building via the outside, then proceed to do some acrobatics if you get there.	[狗]\n真是的……連一個魔法都不會施的人跑上來幹嘛？\n噗，你要是那麼無聊，就幫世界一個忙，\n從外面爬到這棟建築物的屋頂，\n到了以後再表演個特技吧。
+say	[Dog]\n*Bark* Get lost!\nI don't have time for people like you!	[狗]\n汪！滾開！\n我沒空理你這種人！
+say	[Dog]\nAh...I know what you're about to say. You want to change jobs to a Wizard, right?	[狗]\n啊……我知道你要說什麼。\n你想轉職成巫師，對吧？
+say	[Dog]\nGo talk to Catherine. She'll help you.	[狗]\n去找凱瑟琳吧，她會幫你的。
+say	[Dog]\nAlso, if you would like to know anything about the job change process, I can explain.	[狗]\n還有，如果你想知道轉職流程的事，我可以為你說明。
+menu	A Dog is talking to me...	狗在跟我說話……
+say	[Dog]\n...*bark*...? What is it?? Why are you looking at me like that?!\nIs it your first time seeing a Dog talk?	[狗]\n……汪……？幹嘛？？你幹嘛那樣看著我？！\n你是第一次看到狗說話嗎？
+say	[Dog]\n*Bark* It's not common that you see a Dog talking I suppose. bark~\n...Yes i suppose it is a rare site...*grrr*...Stop Gawking for goodness sakes!	[狗]\n汪！我想狗會說話是不太常見啦。汪～\n……是啦，我想是很少見……吼……\n拜託別再盯著我看了啦！
+say	[Dog]\nMy name is 'Maria Splodofska'. Just call me 'Maria'.\nI'm helping candidates that wish to become Wizards.	[狗]\n我的名字是「瑪莉亞．斯普洛朵夫斯卡」，叫我「瑪莉亞」就好。\n我在協助想成為巫師的考生。
+say	[Maria]\n*Bark* Well, the reason I became a dog is...I was helping my boyfriend in experimenting to prepare for his Final for his Magic Degree. Well, *Grrrr* he accidentally turned me into a dog.\nTheoretically, in a couple months the chemicals should wear off and I should be returned to normal. When exactly, I have no idea?	[瑪莉亞]\n汪！我會變成狗是因為……\n我在幫男朋友做實驗，準備他魔法學位的期末考。\n結果，吼……他不小心把我變成了狗。\n理論上，再過幾個月藥效就會退，我應該就能恢復原狀。\n確切是什麼時候，我也不知道？
+say	[Maria]\nWell...it doesn't concern you anyways.\nNow, where were we.	[瑪莉亞]\n唉……反正跟你也沒關係。\n好，我們剛剛說到哪了？
+say	[Dog]\n*Bark* *bark* *bark* Don't state the obvious! Alright, I know I'm a dog!	[狗]\n汪！汪！汪！別說廢話！好啦，我知道我是狗啦！
+say	[Dog]\nMy name is 'Maria Splodofska'. People call me 'Maria'.\nI'm helping little ones like you that wish to become Wizards.	[狗]\n我的名字是「瑪莉亞．斯普洛朵夫斯卡」，大家都叫我「瑪莉亞」。\n我在幫助像你這樣想成為巫師的小傢伙。
+say	[Dog called 'Maria']\nThe reason I became a dog is...My boyfriend that was experimenting to prepare for the Magic Degree, accidentally turned me into a dog.\nTheoretically, in a couple months, the chemicals should wear off and I should be returned to normal. Exactly when, I have no idea?	[叫做「瑪莉亞」的狗]\n我會變成狗是因為……\n我男朋友為了準備魔法學位做實驗，不小心把我變成了狗。\n理論上，再過幾個月藥效就會退，我應該就能恢復原狀。\n確切是什麼時候，我也不知道？
+say	[Dog called 'Maria']\nI'm not a 'dog' called 'Maria'!! Oi!! Listen to me!!	[叫做「瑪莉亞」的狗]\n我才不是叫做「瑪莉亞」的「狗」！！喂！！聽我說啊！！
+say	[Dog... 'Maria'...]\n..........	[狗……「瑪莉亞」……]\n……………
+say	[Maria]\n...*BARK* *BARK* *BARK*... I'm upset, but whatever!! You seem busy so I'll just drop it.	[瑪莉亞]\n……汪！汪！汪！……\n我很不爽，不過算了！！你好像很忙，我就不計較了。
+say	[Maria]\nLike I said before, to change jobs, talk to Catherine.\nShe's a new Wizard too.	[瑪莉亞]\n就像我剛剛說的，要轉職的話去找凱瑟琳。\n她也是剛成為巫師的。
+say	[Maria]\nI can tell you more about the job change process, but I can't hold back a busy person now can I?\nWhat do you think? Should I explain some about whats in store for Mages that wish to become Wizards?	[瑪莉亞]\n我可以再跟你多說一些轉職流程的事，\n不過我也不能耽誤忙碌的人，對吧？\n你覺得呢？要我說明一下\n魔法師想成為巫師要經歷哪些事嗎？
+menu	Yes, please! I would like that.	好，麻煩你了！我想聽。
+menu	No, it's ok.	不用了，沒關係。
+menu	A talking dog...	會說話的狗……
+say	[Maria]\nOK, I will explain the process for you.	[瑪莉亞]\n好，我來為你說明流程。
+say	[Maria]\nThere are three tests in the job change process.\nThe first test is collecting magic items.	[瑪莉亞]\n轉職流程有三項考驗。\n第一項考驗是收集魔法物品。
+say	[Maria]\nThat one begins when you submit an application to Catherine.\nShe'll either tell you to collect all types of gemstones, or gather stones with attributes.	[瑪莉亞]\n向凱瑟琳提出申請之後就會開始。\n她會叫你收集各種魔力礦石，或是收集屬性礦石。
+say	[Maria]\nSecond test is a magic quiz,\nThe gloomy Laurel in the corner is in charge of that part.	[瑪莉亞]\n第二項考驗是魔法問答，\n由角落那個陰沉的勞勒爾負責。
+say	[Maria]\nThere are questions about magic, monsters, and Mages.\nOut of the 10 questions, if you don't get them all correct, he doesn't let you pass. In other words, you fail...	[瑪莉亞]\n會出關於魔法、魔物和魔法師的問題。\n10題裡面只要沒有全部答對，他就不會讓你過。\n換句話說，就是不及格……
+say	[Maria]\nOddly enough, He is in charge of the 3rd test too.\nThe third test is eliminating monsters.	[瑪莉亞]\n說也奇怪，第3項考驗也是由他負責。\n第三項考驗是消滅魔物。
+say	[Maria]\nIn each room, there are monsters of certain attributes.\nYou must attack them with the appropriate spells.	[瑪莉亞]\n每個房間裡都有特定屬性的魔物。\n你必須用適合的魔法攻擊牠們。
+say	[Maria]\nWell, that's all that I can say. Go apply now.	[瑪莉亞]\n嗯，我能說的就這些了。現在去申請吧。
+say	[Maria]\nIt's better to just try it yourself than to listen to my descriptions.	[瑪莉亞]\n與其聽我描述，不如自己親自試試看。
+say	[Maria]\nReally? Ok, then go apply and do your best.	[瑪莉亞]\n真的嗎？好，那就去申請，好好加油吧。
+say	[Maria]\nI'm not a DOG!! HOOOOWWWWWWLLLLLLL~	[瑪莉亞]\n我才不是狗！！嗷嗚嗚嗚嗚嗚嗚嗚～
+say	[Maria]\nDang it! I hope you FAIL!! Go get lost!!	[瑪莉亞]\n可惡！我希望你考不過！！快滾吧！！
+say	[Maria]\nYou seem lost...\nYou've applied, and now you're looking for the items right?	[瑪莉亞]\n你好像很迷惘……\n你已經申請了，現在正在找物品吧？
+say	[Maria]\nBut since this is only the first test, don't depend on others.\nComplete it yourself. Thats the best way.	[瑪莉亞]\n不過這只是第一項考驗，別依賴別人。\n自己完成它，這是最好的方式。
+say	[Maria]\nFrom what I've heard, you have to gather gemstones...\nI can't help you directly, but I can give you some advice.	[瑪莉亞]\n我聽說你得收集魔力礦石……\n我不能直接幫你，但可以給你一些建議。
+say	[Maria]\nFirst, to get Red Gemstones, go to Culverts in Prontera.\nYou can obtain them from the Thief Bugs and Thief Bug eggs found plentiful there.	[瑪莉亞]\n首先，要拿紅色魔力礦石的話，去普隆德拉地下水道。\n那裡有很多盜蟲和盜蟲卵，打牠們就能拿到。
+say	[Maria]\nYellow Gemstones are easy to find in the desert.\nCondors, Picky's, and sometimes monsters like Golem's drop them.	[瑪莉亞]\n黃色魔力礦石在沙漠很容易找到。\n禿鷹、小雞，有時候巨石怪之類的魔物也會掉。
+say	[Maria]\nAnd...*woof* to get Blue Gemstones. Try going to the Byalan Dungeons.\nCornutus, Vadon, and monsters like Mars can drop those Gems.	[瑪莉亞]\n還有……汪，要拿藍色魔力礦石的話，去海盜地洞密穴試試看。\n卡那多斯、螃蟹，還有烏賊之類的魔物都會掉這種礦石。
+say	[Maria]\nOf course you can get blue Gemstones at the magic shop here in town...\nBut, finding them yourself would be much more rewarding and helpful later in the test.	[瑪莉亞]\n當然，藍色魔力礦石在城裡的魔法商店也買得到……\n不過自己去找會更有收穫，對之後的考驗也更有幫助。
+say	[Maria]\nAnyways, try your best.\nThis is the basics of being a Wizard.	[瑪莉亞]\n總之，好好加油吧。\n這是當巫師的基本功。
+say	[Maria]\nBut since this is only the first test, don't depend on others for help.\nComplete it yourself, thats the best way.	[瑪莉亞]\n不過這只是第一項考驗，別依賴別人幫忙。\n自己完成它，這是最好的方式。
+say	[Maria]\nFrom what I've heard, you have to gather elemental stones...\nI can't help you directly, but I can give you some advice.	[瑪莉亞]\n我聽說你得收集屬性礦石……\n我不能直接幫你，但可以給你一些建議。
+say	[Maria]\nWell, you can find the Crystal Blue in Byalan Dungeon.\nCornutus, Kukre, Marina, Vadon...these monsters drop them frequently.	[瑪莉亞]\n嗯，水靈礦石可以在海盜地洞密穴找到。\n卡那多斯、庫克雷、水母、螃蟹……這些魔物很常掉。
+say	[Maria]\nYou can get Green Live from insect type monsters.\nTry hunting monsters like Horn, Mantis, or Vitata.	[瑪莉亞]\n地靈礦石可以從昆蟲型的魔物身上拿到。\n試著獵捕鍬形蟲、螳螂或黑蟻之類的魔物吧。
+say	[Maria]\nOh and *woof*, Red Blood. I heard you can get a lot of those from...\nElder Willows, Metallers or Scorpions found in the desert would work well too.	[瑪莉亞]\n喔對了，汪，火靈礦石。我聽說可以從……\n長老樹精身上拿到很多，\n沙漠裡的重金屬蝗蟲或蠍子應該也不錯。
+say	[Maria]\nFor Wind of Verdue. Hornet, Stainer, Steel Chonchon.\nIf you try just a bit, you can get them really easily.	[瑪莉亞]\n風靈礦石的話，有蜂兵、瓢蟲、綠蒼蠅。\n只要稍微努力一下，很容易就能拿到。
+say	[Maria]\nBut anyways, always try your best.\nIt's the basics of being a Wizard.	[瑪莉亞]\n不過總之，凡事都要盡力而為。\n這是當巫師的基本功。
+say	[Maria]\nDon't be too relieved just after the first test.\nTry your best, as you still have two more tests to go.	[瑪莉亞]\n別因為通過第一項考驗就太放心了。\n你還有兩項考驗，好好加油吧。
+say	[Maria]\nZzzzZzzzZzzz...	[瑪莉亞]\nZzzzZzzzZzzz……
+say	[Maria]\n*wimper*...Blizadris...you suck...Zzz...	[瑪莉亞]\n嗚嗚……布利札德里斯……你這個大笨蛋……Zzz……
+say	[Maria]\nOh, you're doing well aren't you?	[瑪莉亞]\n喔，你表現得不錯嘛？
+say	[Maria]\nWell, try your best to the very end.\nLaurel is waiting.	[瑪莉亞]\n嗯，堅持到最後吧。\n勞勒爾在等你喔。
+say	[Maria]\n*BARK*...you gave up?\n*Sigh*...How can you become a Wizard with such a weak heart?	[瑪莉亞]\n汪！……你放棄了？\n唉……這麼軟弱的心，怎麼當得了巫師？
+say	[Maria]\nYou know that each room has monsters of the same attribute...\nIf you're a person that deals with magic, you need to know about the different spells.	[瑪莉亞]\n你知道每個房間的魔物都是同一種屬性……\n既然你是使用魔法的人，就得了解各種魔法。
+say	[Maria]\nYou also need to learn how to counter monsters that use skills.\nYour best bet is to kill the monsters that are attacking you first.	[瑪莉亞]\n你也要學會怎麼對付會用技能的魔物。\n最好的辦法就是先解決正在攻擊你的魔物。
+say	[Maria]\n*Grrr* Anyways, continue the test.\nDon't have a weak mind, *woof* and go back! *Bark* *Bark* Right this moment! *BARK*	[瑪莉亞]\n吼……總之，繼續考驗吧。\n別那麼軟弱，汪，給我回去！汪！汪！現在馬上！汪！
+say	[Maria]\nAs I thought, I knew you'd be able to do it, I could smell it in yah! *Woof*\nNow I can call you Wizard.	[瑪莉亞]\n果然，我就知道你辦得到，我早就聞出來了！汪！\n現在我可以叫你巫師了。
+say	[Maria]\nCongratulations. Always give your best at everything, no matter what.	[瑪莉亞]\n恭喜你。不管做什麼，都要永遠全力以赴喔。

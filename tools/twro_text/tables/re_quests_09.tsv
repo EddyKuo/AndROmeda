@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_16_1.txt
+say	- You cannot proceed with the quest since you have too many items. -	- 身上的物品太多，無法進行任務。 -
+say	[Royal Messenger]\nHello!\nNow ^4d4dffthe palace is hosting a banquet for the returning heroes from Vacuum^000000.\nPlease tell me ^4d4dffwhere the heroes who have participated in the expedition are^000000 if you know any.	[王室 侍者]\n您好！\n現在^4d4dff王宮正在為從虛無之地歸來的英雄們舉辦宴會^000000。\n如果您知道^4d4dff參加過遠征隊的英雄們在哪裡^000000，請告訴我。
+say	[Royal Messenger]\nI wonder where they are. They are so scattered that it is difficult to locate each one of them. Hahaha!	[王室 侍者]\n他們到底都在哪裡呢？大家散落各地，要一個一個找出來真難。哈哈哈！
+say	[Royal Messenger]\nOh, wait. You are...\n{*}, right?\nLet's see.	[王室 侍者]\n喔，等等。您是……\n{*}，對吧？\n讓我看看。
+say	[Royal Messenger]\nI am right. You look exactly the same as the montage from the guild. Hahahaha!\nMy eyes are doing what they are supposed to do now, I guess.	[王室 侍者]\n果然沒錯。您跟公會那邊的畫像長得一模一樣。哈哈哈哈！\n看來我的眼睛總算派上用場了。
+say	[Royal Messenger]\nIt is difficult to find the freelance adventurers who don't belong to the military.\nIt was very difficult to find you since you are not bound to anywhere.	[王室 侍者]\n不隸屬軍隊的自由冒險家真的很難找。\n您又不受任何地方約束，要找到您可費了好大的功夫。
+say	[Royal Messenger]\nHelp? Sure thing!\nYou know that there is a banquet taking place in celebration of subjugating Morocc.\nAn invitation has been issued for you. But it was just impossible to meet you.	[王室 侍者]\n幫忙？當然沒問題！\n您知道為了慶祝收復夢羅克，正在舉辦宴會吧。\n您也收到了邀請，只是一直都找不到您。
+say	[Royal Messenger]\nI am sure that all the Royal Messengers of the city must be looking for with the portrait of you.\nHey, since we don't have enough time, please take this invitation for you.	[王室 侍者]\n我相信城裡所有的王室侍者，現在一定都拿著您的畫像在找人。\n總之時間不多了，請收下這張給您的邀請函。
+say	[Royal Messenger]\nYou must attend the banquet. Do you understand? ^4d4dffYou've been invited as a special guest^000000.	[王室 侍者]\n您一定要出席宴會，明白嗎？^4d4dff您是以特別來賓的身分受邀的^000000。
+say	[Royal Messenger]\nThe people in the palace will fill you up with the details.\nI am just a messenger after all.\nAlthough the banquet will be held for quite a while, don't take too much time to get there.	[王室 侍者]\n詳細情形王宮裡的人會告訴您。\n我畢竟只是個傳話的。\n雖然宴會會舉辦好一陣子，但也別拖太久才過去。
+say	[Royal Messenger]\nMake sure to bring the invitation with you. Don't forget!\nWhy don't you go right now? ^4d4dffI can teleport you there now if you want^000000.	[王室 侍者]\n記得把邀請函帶在身上，別忘了！\n要不要現在就出發？^4d4dff您願意的話，我現在就能把您傳送過去^000000。
+menu	I'll go on my own.	我自己去。
+menu	I'll go right away.	我馬上去。
+say	[Royal Messenger]\nYou can visit the Prontera Palace.\nYou may show the invitation to the guard at the gate or\nA servant in charge of the banquet.	[王室 侍者]\n您可以前往普隆德拉王宮。\n把邀請函出示給城門的守衛，\n或負責宴會的僕人看就行了。
+say	[Royal Messenger]\nSince I have delivered the invitation to you, I shall wait for another one.\nI hope you have a good time there, dear hero.	[王室 侍者]\n邀請函已經交給您了，我得繼續等下一位。\n祝您在那裡玩得愉快，親愛的英雄。
+say	[Royal Messenger]\nLet me teleport you there right away.\nWhen you arrive, there will be a servant for reception. You can show the invitation then.	[王室 侍者]\n我這就把您傳送過去。\n到了之後會有負責接待的僕人，到時再出示邀請函就行了。
+say	[Royal Messenger]\nWhy are you still here?\nWhat can I do for you?	[王室 侍者]\n您怎麼還在這裡？\n有什麼需要我幫忙的嗎？
+menu	Send me to the Banquet Hall.	送我去宴會廳。
+menu	I have lost the invitation.	我把邀請函弄丟了。
+say	[Royal Messenger]\nWhat a shame! What happened?\nWell, since the message that you'll be there has already been sent there,\nYou may not really need the invitation anyways.	[王室 侍者]\n真可惜！發生什麼事了？\n不過，您會出席的消息已經傳過去了，\n其實沒有邀請函應該也沒關係。
+say	[Royal Messenger]\nWhen you go to the palace, the servant in charge will recognize you.\nDon't worry, and you may go to the palace now.	[王室 侍者]\n您到王宮的時候，負責的僕人會認出您的。\n別擔心，現在就可以去王宮了。
+say	[Royal Messenger]\nEh? What is that you have in your pocket? It looks like an invitation to me.\nI may have a tiny set of eyes, but I wouldn't miss it.	[王室 侍者]\n咦？您口袋裡那是什麼？看起來像是邀請函耶。\n我的眼睛雖然小，可不會看漏。
+say	[Royal Messenger]\nSince you have found your invitation, let's get going! Hahahaha!	[王室 侍者]\n既然找到邀請函了，那我們出發吧！哈哈哈哈！
+say	[Royal Messenger]\nI have heard that you have attended the banquet safely.\nI need to find the others and send them to the banquet as well.	[王室 侍者]\n聽說您已經平安出席宴會了。\n我得去找其他人，也把他們送去宴會才行。
+say	[Guard]\nHere comes the hero!\nThe Banquet Hall is inside the palace. You may follow the passage to get there.\nLet me send a message for the Chamberlain to find you.	[警備兵]\n英雄來了！\n宴會廳就在王宮裡面，順著走道走就到了。\n我這就派人通知侍從來找您。
+say	[Chamberlain Bell]\nYou must be Sir {*}... Am I right?\nYou are here at last.\nI've been waiting for you.\nI am glad that the invitation have found you in time.	[僕人 貝爾]\n您就是{*}閣下吧……對嗎？\n您終於來了。\n我一直在等您。\n真高興邀請函及時送到了您手上。
+say	[Belle]\nI am Chamberlain Bell Twilight. I will be at your service during your stay at the palace.\nYou can call me Belle.	[貝爾]\n我是侍從貝爾．特懷萊。您在王宮期間，將由我來為您服務。\n叫我貝爾就可以了。
+say	[Belle]\n{*} since you have been invited as a special guest here, a separate guest room is prepared for you.\nYou may go upstairs and walk ^4d4dffstraight to the left corridor^000000.	[貝爾]\n{*}閣下是以特別來賓的身分受邀，所以我們為您準備了一間專用的客房。\n請上樓後^4d4dff沿著左邊的走廊直走^000000。
+say	[Belle]\nLet me go ahead and mall all the preparations.\nCome with me, please.	[貝爾]\n我先過去把一切準備好。\n請跟我來。
+say	[Chamberlain Bell]\nThe special guestroom is prepared this way.\nIt is the ^4d4dfffirst room^000000 you'll see in there.	[僕人 貝爾]\n特別客房在這邊。\n進去後您看到的^4d4dff第一間房^000000就是了。
+say	[Chamberlain Bell]\nLet me tell you the story in detail after moving into the room.\nCome this way.	[僕人 貝爾]\n等進了房間，我再詳細跟您說明。\n請往這邊走。
+say	[Chamberlain Bell]\nLet me tell you about the detailed schedule inside.\nLet's go inside.	[僕人 貝爾]\n詳細的日程我們進去裡面再說。\n請進吧。
+say	[Chamberlain Bell]\nI'll be waiting for you here in this room at all times.\nYou may find me when you need a help.	[僕人 貝爾]\n我會一直在這個房間裡等候。\n需要幫忙時隨時來找我。
+say	[Belle]\nThis is the guest room for the officially invited guest.\nSince this place forbids the access of outsiders, please leave.	[貝爾]\n這裡是正式受邀賓客的客房。\n此處禁止外人進入，請您離開。
+say	[Belle]\nYou must have come a long way here. Thank you.\nSince you are a special guest, you have been assigned with a room in the royal villa.	[貝爾]\n您遠道而來，辛苦了。\n由於您是特別來賓，我們在王室別館為您安排了一間房間。
+say	[Belle]\nI'll tell you about the schedule at all times. You can ask me anytime.	[貝爾]\n我會隨時向您說明日程，有任何問題都可以問我。
+menu	What do you mean by the special guest?	特別來賓是什麼意思？
+say	[Belle]\nThe banquet hosted by the palace is to celebrate the return of the expedition and cherish their hard work...	[貝爾]\n王宮舉辦這場宴會，是為了慶祝遠征隊凱旋歸來，並慰勞大家的辛勞……
+say	[Belle]\nHowever, more importantly, it is to fulfill the Royal Assembly.\nThe candidates for the throne have been evaluated before.\nAnd heir to the throne will be determined.	[貝爾]\n不過更重要的，是為了召開王室會議。\n王位候選人先前已經接受過評選，\n王位繼承人即將決定。
+say	[Belle]\nThere is a secret ritual passed down in the palace, which is held before the official coronation. The heir will be named the king upon passing the ritual.	[貝爾]\n王宮裡流傳著一項秘密儀式，會在正式加冕前舉行。繼承人通過儀式後，就會被立為國王。
+say	[Belle]\nUnless the heavens fall, the ritual will be finished safely, and Rune-Midgarts will meet the new king.	[貝爾]\n只要不發生天塌下來的大事，儀式就會順利完成，盧恩-米德加茲王國也將迎來新的國王。
+menu	What's it got to do with me?	這跟我有什麼關係？
+say	[Belle]\nI have told you just before.\nThere is a ritual to be held after the final decision.\nYou have been invited as an observer to the ritual.	[貝爾]\n我剛才也說過了。\n最終決定之後會舉行一場儀式，\n您是以儀式見證人的身分受邀的。
+say	[Belle]\nIt is the secret ritual of the palace to designate the king for the eternal glory of the seven royal families.\nSo that our new king is acknowledged by all the people of this land.	[貝爾]\n這是王宮為了七大王室家族的永恆榮耀而指定國王的秘密儀式，\n為的是讓新國王得到這片土地上所有人民的認可。
+say	[Belle]\nHowever, since special evaluation is allowed by the Royal Assembly,\nIt has been decided to select a personnel recommended by each guild	[貝爾]\n不過，王室會議允許特別評選，\n因此決定由各公會推薦的人選，
+say	[Belle]\nOr a hero who made a great contribution in the expedition as the observer of this ritual.	[貝爾]\n或是在遠征中立下大功的英雄，擔任這場儀式的見證人。
+say	[Belle]\nConsequently, you have been assigned. I have heard that you were recommended unanimously.	[貝爾]\n結果就選上了您。聽說您是全票通過推薦的呢。
+menu	When will the ritual take place?	儀式什麼時候舉行？
+say	[Belle]\nAs far as I know, it is supposed to be in the final stage.\nSince the late king passed away all of a sudden, the palace has been in a state of disorder.	[貝爾]\n據我所知，應該已經到了最後階段。\n先王突然駕崩，王宮一直處於混亂之中。
+say	[Belle]\nFortunately, Rune-Midgarts is supported by the seven royal families.\nIt is the time to welcome our new king.	[貝爾]\n所幸盧恩-米德加茲王國有七大王室家族支撐，\n現在正是迎接新國王的時候。
+say	[Belle]\nSince you are invited as the observer,\nYou need to visit each facility and exchange greetings before attending the banquet.	[貝爾]\n您既然是以見證人身分受邀，\n出席宴會前就得先到各處拜訪、打聲招呼。
+say	[Belle]\nThis royal villa happens to be the place where the people from each family stays when they come to the capital. All other rooms except this one are occupied by other families.	[貝爾]\n這座王室別館，正好是各家族的人來到首都時落腳的地方。除了這間房以外，其他房間都住著各家族的人。
+say	[Belle]\nThey must have heard the news of your arrival by now.\nHow about ^4d4dffvisiting the Heine family near here^000000?	[貝爾]\n他們現在應該都聽說您到了。\n要不要先^4d4dff去拜訪附近的海涅家族^000000呢？
+say	[Belle]\nIn the west villa, I mean, where we are now,\nThere are the residences for Heine, Nerius and Walther.	[貝爾]\n在西側別館，也就是我們現在所在的地方，\n有海涅、奈裏烏思和發特家族的住所。
+say	[Belle]\nIn the east across the corridor, there are residences for Wigner, Richard, Geoborg and Roegenburg.	[貝爾]\n走廊對面的東側，則是魏格納、理查、凱渥寶樂格和魯賓布勒格家族的住所。
+say	[Belle]\nYou need to exchange greetings with the members of each families so make sure to visit them all.	[貝爾]\n您得和每個家族的成員打聲招呼，所以請務必全部拜訪一遍。
+say	[Belle]\nThe news of your arrival must have reached each family by now.\nThey must be waiting. Pay a visit and exchange greetings.	[貝爾]\n您到達的消息，現在應該已經傳到各家族了。\n他們一定在等您，請去拜訪並打聲招呼吧。
+say	[Belle]\nYou have not visited the\nfamily yet.	[貝爾]\n您還沒拜訪\n家族呢。
+say	[Belle]\nThey are the most blue-blooded people, not used to be kept waiting.	[貝爾]\n他們可是血統最高貴的人，不習慣等人的。
+say	[Belle]\nIn order to keep a smooth relationship with them, you may to there quickly.\nThen, good bye.	[貝爾]\n為了和他們維持良好的關係，最好趕快過去。\n那麼，先告辭了。
+say	[Belle]\nOh, you are back.\nThe assembly seems to take some time.	[貝爾]\n喔，您回來了。\n會議似乎還要花上一些時間。
+say	[Belle]\nSince you have some time to spare, why don't you go enjoy the banquet in the Banquet Hall.	[貝爾]\n既然您還有空，要不要去宴會廳享受一下宴會呢？
+say	[Belle]\nThe ^4d4dffladies of the Nerius family have just asked to see you in the Banquet Hall^000000 .\n{*}, you must have made a good impression.	[貝爾]\n^4d4dff奈裏烏思家族的小姐們剛才說想在宴會廳見您^000000。\n{*}閣下，看來您給人留下了好印象呢。
+say	[Belle]\nWhen the time comes, the Court Mage will come to guide you. You may enjoy the banquet by then.	[貝爾]\n時候到了，宮廷魔法師會來為您帶路。在那之前請盡情享受宴會吧。
+say	[Belle]\nAnd this is some sort of reward which has been sent to you as a token of gratitude...	[貝爾]\n還有，這是送來給您的謝禮……
+say	[Belle]\nYou can collect them and exchange with useful items.\nYou may get more in return for your help around the palace.	[貝爾]\n您可以收集這些，換成有用的物品。\n在王宮裡幫忙的話，還能得到更多。
+say	[Belle]\nThere must be someone ^4d4dffnear the Crusader's Office who would exchange^000000 them.\nIf you have some time, pay a visit.	[貝爾]\n^4d4dff十字軍辦公室附近應該有人可以幫忙兌換^000000。\n有空的話不妨過去看看。
+say	[Belle]\nIf you go to the Banquet Hall, ^4d4dffmake sure to find the people from the Nerius family.^000000	[貝爾]\n去宴會廳的話，^4d4dff請務必找到奈裏烏思家族的人。^000000
+say	[Belle]\nOh, how was the banquet?\nThe banquet is supposed to last long since it is held to welcome all the returning heroes from Ash-Vacuum...	[貝爾]\n喔，宴會怎麼樣？\n這場宴會是為了歡迎所有從虛無之地歸來的英雄，應該會持續很久……
+say	[Belle]\nBy the way, the Court Mage has visited just before.\nThe Court Magician will be back soon after visiting other families.	[貝爾]\n對了，宮廷魔法師剛才來過。\n他去拜訪其他家族後很快就會回來。
+say	[Belle]\nThere... Is the magician.\nThe Court Mage will give you the details.	[貝爾]\n那邊……就是魔法師。\n詳細情形宮廷魔法師會告訴您。
+say	[Belle]\nYou are back.\nThere has been a message for you.\nIt says 'There will be an important meeting. Please wait until then.	[貝爾]\n您回來了。\n有您的留言，\n上面寫著：「即將召開重要會議，在那之前請稍候。
+say	[Belle]\nYou will be notified as soon as everything is settled.\nPlease enjoy the banquet until then.'	[貝爾]\n一切安排妥當後會立刻通知您，\n在那之前請盡情享受宴會。」
+say	[Belle]\nThis is about it.\nApart from it, well, I am not supposed to be curious about this kind of things...	[貝爾]\n大概就是這樣。\n除此之外……嗯，我本來不該好奇這種事的……
+say	[Belle]\nHowever, ^4d4dffI saw the court doctors and priests moving fast to the Heine family^000000.	[貝爾]\n不過，^4d4dff我看到宮廷醫師和祭司們匆匆忙忙地往海涅家族那邊去^000000。
+say	[Belle]\nThey seemed to be in a hurry. Do you know what has happened?	[貝爾]\n他們看起來很急的樣子。您知道發生什麼事了嗎？
+menu	This is a difficult question for me to answer...	這個問題我很難回答……
+say	[Belle]\nI am sorry that I asked.\nWell, there is one more news.	[貝爾]\n是我多問了，抱歉。\n對了，還有一個消息。
+say	[Belle]\nThe lady of the ^4d4dffNerius^000000 family has invited you to have a cup of tea with her.	[貝爾]\n^4d4dff奈裏烏思^000000家族的小姐邀請您一起喝杯茶。
+say	[Belle]\nShe asked me to let her know as soon as you come. Shall I send her a message now?	[貝爾]\n她吩咐過，您一回來就要通知她。要我現在傳話過去嗎？
+menu	I'll visit her now.	我現在就去拜訪她。
+menu	I'll visit her later.	我晚點再去拜訪她。
+say	[Belle]\nLet me know when you are ready.\nI'll send her the message then.	[貝爾]\n準備好了請告訴我，\n到時我再幫您傳話。
+say	[Belle]\nLet me send the message now.\nGood bye.	[貝爾]\n我這就去傳話。\n先告辭了。
+say	[Belle]\nWould you accept the invitation from the Nerius family now?	[貝爾]\n您現在要接受奈裏烏思家族的邀請嗎？
+say	[Belle]\nThe Nerius family stays in the second room from this room.\nThe room next to the room of the Heine family.	[貝爾]\n奈裏烏思家族住在從這裡算起的第二間房，\n就在海涅家族房間的隔壁。
+say	[Belle]\nI have sent the message that you would visit them soon. You may go there anytime.	[貝爾]\n我已經傳話說您很快就會過去拜訪，您隨時都可以過去。
+say	[Belle]\nThere has been a request from the Heine family to meet you.\nThey asked you to visit the Heine family as soon as you come back.	[貝爾]\n海涅家族那邊提出想見您。\n他們請您一回來就去拜訪海涅家族。
+say	[Belle]\nOh, you are back!\nLet me call the Mage.	[貝爾]\n喔，您回來了！\n我去叫魔法師過來。
+menu	What is that about?	這是怎麼回事？
+say	[Belle]\nCourt Mage Nillem opened the door and left right away.\nSaying, 'Where are you?' {*} The magician must be looking for you.	[貝爾]\n宮廷魔法師邁倫一打開門就馬上走了，\n嘴裡還說著「你在哪裡？」{*}閣下，魔法師一定是在找您。
+say	[Chamberlain]\nI am at your service.	[侍從]\n請吩咐。
+menu	Call Nillem	呼叫邁倫
+menu	What is the next thing on the schedule?	接下來的行程是什麼？
+menu	Please prepare some refreshments.	請準備一些點心。
+menu	Call Convenience Service	呼叫便利服務
+say	[Belle]\nShall I call the Court Mage for you?\nWait a second.\nI have just sent a message. The magician will arrive here soon.	[貝爾]\n要幫您叫宮廷魔法師嗎？\n請稍等。\n我剛傳話過去了，魔法師很快就會到。
+say	[Belle]\nThere is no special invitation for today.	[貝爾]\n今天沒有特別的邀約。
+say	[Belle]	[貝爾]
+say	Here are some chamomile tea and ginger cookies. They will help you take a rest and get recovered from fatigue.	這是洋甘菊茶和薑餅，可以讓您好好休息、消除疲勞。
+say	You seemed hungry, so I have prepared some afternoon tea, scones and clotted cream.	您看起來有點餓，所以我準備了下午茶、司康和凝脂奶油。
+say	Here are some chocolate and cinnamon-flavored rooibos tea for refreshment.	這是巧克力和肉桂風味的博士茶，請用來提提神。
+say	Here is some strong mint tea mixed with milk and chocolate chips. A great after-meal treat.	這是加了牛奶和巧克力碎片的濃薄荷茶，很適合當飯後甜點。
+say	Here is some cold milk with citron jelly and cream. It is a sweet and sour drink.\nDo you like it?	這是加了柚子果凍和鮮奶油的冰牛奶，酸酸甜甜的。\n合您的口味嗎？
+say	^4d4dff All HP and SP are recovered!	^4d4dff HP和SP全部恢復了！
+say	[Belle]\nWhich service should I call for you?\nAll calls are available, but additional charge may apply to each service.	[貝爾]\n要幫您叫哪一種服務呢？\n每種服務都可以叫，但各項服務可能會另外收費。
+menu	Kafra	卡普拉
+menu	Giant Beast Manager	巨獸管理兵
+menu	No need.	不用了。
+say	[Belle]\nYou want the Kafra Service.\nLet me make a call right away.	[貝爾]\n您需要卡普拉服務。\n我馬上幫您叫。
+say	[Belle]\nYou need a Giant Beast Manager.\nLet me make a call right away.	[貝爾]\n您需要巨獸管理兵。\n我馬上幫您叫。
+say	[Belle]\nI see.	[貝爾]\n我明白了。
+say	I am managing the Dragons and Griffons for the Rune Knights and Royal Guards.	我負責管理盧恩騎士與皇家禁衛隊的龍和獅鷲獸。
+say	[Giant Beast Manager]	[巨獸管理兵]
+say	Thank you for calling me. Shall I bring a {*} for you?	感謝您的呼叫。要幫您牽一隻{*}過來嗎？
+say	[Giant Beast Manager]\nI see. Then, good bye.	[巨獸管理兵]\n我明白了。那麼，再會。
+say	[Giant Beast Manager]\nYou need to learn how to ride a {*} first.	[巨獸管理兵]\n您得先學會騎乘{*}才行。
+say	[Giant Beast Manager]\nYou are already using a {*}.	[巨獸管理兵]\n您已經在使用{*}了。
+say	[Giant Beast Manager]\nYou are already riding something else.\nYou need to take off the ride to ride a {*}.	[巨獸管理兵]\n您已經騎著別的坐騎了。\n要騎{*}得先下來才行。
+say	[Kafra Employee]\nHello. This is Kafra Service.\nWhat can I do for you?	[卡普拉職員]\n您好，這裡是卡普拉服務。\n有什麼需要幫忙的嗎？
+menu	Use Cargo Service	使用倉庫服務
+menu	Use Cart Service	使用手推車服務
+say	[Kafra Employee]\nI am sorry, dear customer.\nYou need to raise the novice skill level to 6 or higher to use the cargo service.	[卡普拉職員]\n親愛的顧客，非常抱歉。\n初學者基本技能必須達到6級以上，才能使用倉庫服務。
+say	[Kafra Employee]\nYou don't have enough money.\nThe Cargo Service costs 50 Zeny.	[卡普拉職員]\n您的錢不夠。\n倉庫服務的費用是50 Zeny。
+say	[Kafra Employee]\nLet me open the warehouse for you.\nThank you for using Kafra Service.	[卡普拉職員]\n我這就為您打開倉庫。\n感謝您使用卡普拉服務。
+say	[Kafra Employee]\nI am sorry,\nThe Cart Service is available for Merchant classes only.	[卡普拉職員]\n很抱歉，\n手推車服務只限商人系職業使用。
+say	[Kafra Employee]\nYou are already equipped with a cart.	[卡普拉職員]\n您已經裝備手推車了。
+say	[Kafra Employee]\nYou can use the cart after learning the 'Push Cart' skill.	[卡普拉職員]\n學會「手推車使用」技能後才能使用手推車。
+say	[Kafra Employee]\nThe Cart Service costs 800 Zeny.\nWould you use it?	[卡普拉職員]\n手推車服務的費用是800 Zeny。\n您要使用嗎？
+say	[Kafra Employee]\nYou don't have enough money, dear customer.\nThe Cart Service costs 800 Zeny.	[卡普拉職員]\n親愛的顧客，您的錢不夠。\n手推車服務的費用是800 Zeny。
+say	[Kafra Employee]\nThank you for using Kafra Service as always.	[卡普拉職員]\n感謝您一直以來使用卡普拉服務。
+say	[Nillem]\nOh, it's you, darling! I've been waiting for you!	[邁倫]\n喔，是你啊，親愛的！我等你好久了！
+menu	Darling...	親愛的……
+say	[Nillem]\nOh, I am sorry that I was overly excited.\nExploring through the fissure of dimensions to uncover the secret of the palace...!	[邁倫]\n喔，抱歉，我太興奮了。\n穿過次元裂縫去揭開王宮的秘密……！
+say	[Nillem]\nNo mage would say no to that! No wonder I am excited!	[邁倫]\n沒有魔法師會拒絕這種事的！難怪我這麼興奮！
+menu	By the way, why did you choose me?	話說回來，你為什麼選我？
+say	[Nillem]\nWell, because a royalty is picky and useless...	[邁倫]\n這個嘛，因為王族既挑剔又派不上用場……
+say	[Nillem]\nSee, the current head of the family and the heir are not supposed to do anything dangerous.\nSo are the heirs to the throne.	[邁倫]\n你看，現任家主和繼承人都不能做任何危險的事，\n王位繼承人也一樣。
+say	[Nillem]\nDid you see Peter in bed?\n......No harm should be done to him, you know.	[邁倫]\n你看到躺在床上的派特了吧？\n……他可不能有任何閃失啊。
+say	[Nillem]\nNot this, not that... After removing all those things, there aren't many left for the aristocrats other than paper work and socializing.\nWhat can they do?	[邁倫]\n這個不行、那個也不行……把那些全拿掉之後，貴族能做的就只剩下文書工作和社交了。\n他們還能做什麼呢？
+say	[Nillem]\nMoreover, it doesn't suit me to take care of them. Hahahahahaha!	[邁倫]\n再說，要我照顧他們也不是我的風格。哈哈哈哈哈哈！
+menu	And, why are you working as a Court Mage.	那你為什麼要當宮廷魔法師？
+say	[Nillem]\nFor the stability and high income-\nThe palace has paid the tuition during my study in Eclage as well! How generous!	[邁倫]\n為了穩定和高收入啊－\n我在埃克拉珠念書的時候，學費也是王宮出的呢！多大方啊！
+say	[Nillem]\nAhem. Anyways, it has all been prepared.\nSince the distortion appeared in the Past Memories of the Royal Family, I installed the gate there.	[邁倫]\n咳咳。總之，一切都準備好了。\n因為「過去王室的記憶」出現了扭曲，所以我在那裡設了一道門。
+say	[Nillem]\nFrom now on, you can ^4d4dffcome to the Past Memories of the Royal Family right away^000000, or...\nRight. Let me give you the ^4d4dffmillion Nillem call ticket^000000.\nMy treat!	[邁倫]\n從現在起，你可以^4d4dff直接前往過去王室的記憶^000000，或是……\n對了，我送你一張^4d4dff百萬邁倫呼叫券^000000吧。\n我請客！
+menu	The... Million Nillem call ticket?	百……百萬邁倫呼叫券？
+say	[Nillem]\nYes. You can call me anytime via this Chamberlain here if you wan to see me!	[邁倫]\n對。想見我的話，隨時都可以透過這裡的侍從叫我！
+say	[Nillem]\nI'll be here immediately like a flash of lightning-\nWell, then, shall we get going?	[邁倫]\n我會像閃電一樣立刻趕到－\n好啦，那我們出發吧？
+menu	Let's go now!	現在就走吧！
+menu	I need to make some preparations.	我得先準備一下。
+say	[Nillem]\nThen, let me know when you are ready.\nIf I don't show up, come to the ^4d4dffPast Memories of the Royal Family^000000 right away.	[邁倫]\n那準備好了再告訴我。\n如果我沒出現，就直接到^4d4dff過去王室的記憶^000000來。
+say	[Nillem]\nYou know how to get there.	[邁倫]\n你知道怎麼去吧。
+say	[Nillem]\nThen, close your eyes...\nOne!	[邁倫]\n那麼，閉上眼睛……\n一！
+say	[Nillem]\nHaha, then, let's go to the Past Memories of the Royal Family!	[邁倫]\n哈哈，那我們去過去王室的記憶吧！
+menu	Move to the Past Memories of the Royal Family	移動到過去王室的記憶
+say	[Nillem]\nI like how you refuse so flatly\nMay I hang out here for a while since I am already here?	[邁倫]\n我就喜歡你拒絕得這麼乾脆。\n既然都來了，我可以在這裡待一會兒嗎？
+say	I hear voices from somewhere.	好像從哪裡傳來了說話聲。
+say	I happen to eavesdrop on a fishy conversation.	不小心偷聽到一段可疑的對話。
+say	[Spica]\nI get to see you again. {*}.\nChamberlain must have been a great messenger.\nI saw you coming this way right away.	[史皮卡]\n又見面了，{*}。\n侍從果然是個稱職的傳話人，\n我馬上就看到你往這邊來了。
+say	[Spica]\nI was surprised when you were introduced as a special guest. You seem to be more extraordinary than I have thought.\nYou were introduced as...	[史皮卡]\n聽說你是以特別來賓的身分被介紹的，我還嚇了一跳。看來你比我想的還要不簡單。\n你被介紹成……
+say	[Spica]\nBut it is true.\nThis banquet is for the heroes like you.\nYou should be proud.	[史皮卡]\n不過這也是事實。\n這場宴會本來就是為你這樣的英雄辦的，\n你應該感到驕傲。
+say	[Skia]\nThat's right!\nNo one will stop you from hanging out with us. Please visit us often.	[斯基亞]\n沒錯！\n沒有人會阻止你跟我們來往的，請常來找我們玩。
+say	[Skia]\nSince there are only us around here, we can loosen up a little...	[斯基亞]\n反正這附近只有我們，可以稍微放鬆一點……
+say	[Spica]\nHahaha.... I'll make sure the words don't get out.\nDid you hear, Crux?\nMy sister wants to hang out quietly.	[史皮卡]\n哈哈哈……我會注意不讓這些話傳出去的。\n聽到了嗎，克魯斯？\n我妹妹想安安靜靜地玩。
+say	[Crux]\nI mean, my ladies?\nWhat do you mean by...?	[克魯斯]\n呃，小姐們？\n您這話是什麼意思……？
+say	[Crux]\nYou know that I am on your side, my lady, right?	[克魯斯]\n小姐，您知道我是站在您這邊的吧？
+say	[Spica]\nOh, don't make me laugh.\nI know you have come here to spy on us this time.	[史皮卡]\n喔，別逗我笑了。\n我知道你這次來是要監視我們的。
+say	[Crux]\nNo! No, please!\n...Oh? Isn't that Lord Heine?	[克魯斯]\n沒有！不是的，拜託！\n……咦？那不是海涅大人嗎？
+say	[Skia]\nOh, you are right? Nyhill! This way!	[斯基亞]\n喔，真的耶？尼西！這邊！
+say	[Nyhill]\nYou don't have to scream like that, Skia.\n{*} is here too.\nIndeed, you won't be mistaken when you hang out with the people of the Nerius family.\nGood decision.	[尼西]\n不用那麼大聲叫，斯基亞。\n{*}也在啊。\n果然，跟奈裏烏思家族的人在一起就不會錯。\n明智的選擇。
+say	[Spica]\nSkia and Lord of the Heine family.\nSince when did you call each other by the first name?	[史皮卡]\n斯基亞和海涅家族的大人，\n你們什麼時候開始直呼對方名字了？
+say	[Skia]\nHum, we exchanged greetings earlier in the corridor.\nThe Heine residence is next to that of the Nerius family.	[斯基亞]\n嗯，我們剛才在走廊上打過招呼。\n海涅家的住所就在奈裏烏思家族隔壁嘛。
+say	[Nyhill]\nIt was refreshing, and I am grateful to you.\nAnd...	[尼西]\n那次交談讓我很愉快，我很感激你。\n還有……
+say	[Nyhill]\n{*}, I visited your room to give you my apology, but you had already left for the Banquet Hall.	[尼西]\n{*}，我去你房間想向你道歉，但你已經去宴會廳了。
+say	[Nyhill]\nEarlier...\nI was rude to you out of impulse.\nPlease forgive me.	[尼西]\n剛才……\n我一時衝動，對你很失禮。\n請原諒我。
+say	[Drunk Woman]\nHaha... Hahaha... Poor Lord Nyhill, what a pity.\nHe has not been selected as the heir to the throne...	[醉醺醺的女子]\n哈哈……哈哈哈……可憐的尼西大人，真是可惜。\n居然沒被選為王位繼承人……
+say	[Drunk Woman]\nOh, well! Who are these?\nAren't they the Nerius sisters who are from that famous family led by a woman?\nLord, are you even going to ditch your own household for the Nerius family?	[醉醺醺的女子]\n哎呀！這幾位是誰啊？\n這不就是那個由女人當家的有名家族，奈裏烏思家的姊妹嗎？\n大人，您是打算拋下自己的家族，投靠奈裏烏思家族嗎？
+say	[Violeta]\nI am not telling a lie. Am I?\nYou are not welcome in your own family anyway. Why don't you flirt with a lady here to change your life?\nHahahahaha!	[比俄答]\n我又沒說謊，對吧？\n反正您在自己家族裡也不受歡迎，何不在這裡勾搭個小姐，換個人生呢？\n哈哈哈哈哈！
+say	[Violeta]\nOh, my! My lord, I didn't know you could get angry.\nThat's right. You better get angry and show your emotions...	[比俄答]\n哎呀呀！大人，原來您也會生氣啊。\n沒錯，您就該生氣，把情緒表現出來……
+say	[Crux]\n...I don't know which family you are from, but you need to strop.\nIf you keep insulting my lady, I won't let it pass.	[克魯斯]\n……我不知道妳是哪個家族的人，但妳該停止了。\n要是再繼續侮辱我家小姐，我可不會放過妳。
+say	[Spica]\nHold it, Crux.\nYou shouldn't regard me on the same level as the coarse thing who doesn't even know what she is talking about.\nI don't tend to bear a grudge against the Heine family for this.	[史皮卡]\n住手，克魯斯。\n你可別把我跟這種連自己在說什麼都不知道的粗俗東西相提並論。\n我不打算為了這件事記恨海涅家族。
+say	[Spica]\nIsn't it right? Violeta Collette Heine?\nI understand your feelings for the lord, but your behavior will just bring disgrace to your family.	[史皮卡]\n妳說是吧？比俄答．柯蕾特．海涅？\n我能理解妳對大人的心情，但妳的行為只會讓家族蒙羞。
+say	[Spica]\nYou do what you please if you want to damage his reputation.\nHowever, you should keep us, the Nerius family, out of the mess.	[史皮卡]\n妳想破壞他的名聲，那是妳的自由。\n不過，別把我們奈裏烏思家族扯進這攤渾水裡。
+say	[Nyhill]\nThat is true.\nVioleta. I will let it slide this time. You should get back now.\nOr, I'll have to punish you in the name of the family.	[尼西]\n說得沒錯。\n比俄答，這次我就不追究了，妳快回去吧。\n否則我只好以家族之名懲罰妳了。
+say	[Violeta]\nWell, I'll get back.\nSince things have turned out this way, you better go to join the Nerius family, then! He!	[比俄答]\n好啦，我回去就是了。\n既然事情變成這樣，您乾脆去加入奈裏烏思家族算了！哼！
+say	[Skia]\nHow does the story go that way?	[斯基亞]\n話怎麼會扯到那裡去啊？
+say	[Nyhill]\nI am sorry, I apologize for her bad manners.\n.....	[尼西]\n抱歉，我替她的無禮向你們道歉。\n……
+say	[Skia]\nYou keep saying sorry.\nBut you didn't do anything wrong, Nyhill.	[斯基亞]\n你一直在道歉，\n可是你又沒做錯什麼，尼西。
+say	[Spica]\nWell, Skia. You don't understand.\nWhether willing or not, as the head of the family, every fault of the family becomes his burden.	[史皮卡]\n唉，斯基亞，妳不懂。\n不管願不願意，身為家主，家族的每一個過錯都會成為他的負擔。
+say	[Nyhill]\nShe is right. I bear the name of Heine, and I am in the position to take care of every matter which comes with the family.\nWhether willing or not...	[尼西]\n她說得對。我背負著海涅之名，有責任處理家族的每一件事。\n不管願不願意……
+say	[Nyhill]\nSkia, it is the same for you. You sometimes have to become a shadow yourself.	[尼西]\n斯基亞，妳也一樣。有時候妳也得讓自己成為影子。
+say	[Spica]\nHowever, I didn't know you have been treated like that by the members of your own family.	[史皮卡]\n不過，我還真不知道你在自己家族裡受到這種對待。
+say	[Nyhill]\nI must have interrupted the joy of the banquet. I should get going.\nI hope we get to share more stories sometime.	[尼西]\n看來是我打擾了大家享受宴會的興致。我該走了。\n希望有機會能再多聊聊。
+say	[Spica]\nNot at all. Let us give you the official invitation next time.\nPlease don't turn down then.	[史皮卡]\n別這麼說。下次我們會正式邀請你，\n到時可別拒絕喔。
+say	[Nyhill]\nHow can I turn down the invitation from the next head of the Nerius family?\nNow... then.	[尼西]\n奈裏烏思家族下一任家主的邀請，我怎麼可能拒絕呢？\n那麼……失陪了。
+say	[Spica]\n...Hum...\nUmm...\nSkia, can I take a look at the drink you got?	[史皮卡]\n……嗯……\n嗯……\n斯基亞，可以讓我看一下妳拿到的飲料嗎？
+say	[Spica]\nAnd, Crux.\nGo dig out the Chamberlain who has given us the drink.	[史皮卡]\n還有，克魯斯，\n去把給我們飲料的那個侍從找出來。
+say	[Spica]\nNo one can fool my eyes like this.\n{*}, you take a look too.\nDoesn't something seem strange to you?	[史皮卡]\n這種把戲騙不過我的眼睛。\n{*}，你也看看。\n不覺得有哪裡怪怪的嗎？
+menu	Well, you do seem to talk a little casually now...	嗯，妳現在講話好像變得有點隨便……
+say	[Spica]\nI am not used to talk in the formal form.\nI tried to be courteous to you since you are a special guest. But I'd rather bite my own tongue than keep talking that way.	[史皮卡]\n我不習慣用敬語說話。\n因為你是特別來賓，我才努力表現得禮貌一點。但要我一直那樣講話，我寧願咬斷自己的舌頭。
+say	[Skia]\nOh, shaking. He is shaking!\nCrux, did you see? Nyhill's steps shook.	[斯基亞]\n喔，在晃，他在晃！\n克魯斯，你看到了嗎？尼西的腳步在晃。
+say	[Spica]\nThe champagne is supposed to be as light as fruit juice.\nHe must have not been drunk on that.\nI think there must be something wrong.	[史皮卡]\n那種香檳應該跟果汁一樣淡才對，\n他不可能喝那個就醉了。\n我覺得一定有什麼不對勁。
+say	[Spica]\n{*}.\nDon't you think something funny is about to happen now?\nOh, how suspicious.\nSince it seems suspicious, let's get back now.	[史皮卡]\n{*}。\n你不覺得好像有什麼怪事要發生了嗎？\n喔，真可疑。\n既然看起來可疑，我們就先回去吧。
+say	[Skia]\nEh? Are you going off like that?\nWhat if he is sick? What if he passes out on the way?	[斯基亞]\n咦？就這樣走了嗎？\n萬一他生病了怎麼辦？萬一他在路上昏倒了怎麼辦？
+say	[Spica]\nIf you are curious, you may follow him.\nI am well taken care of by Crux.	[史皮卡]\n妳好奇的話就跟過去吧。\n我這邊有克魯斯照顧就好。
+say	[Skia]\nWell, hero?\nWould you follow him first?\nIf I follow him like this, everyone will find me strange.	[斯基亞]\n那個，英雄？\n可以請你先跟上去嗎？\n我這樣跟過去的話，大家會覺得我很奇怪。
+say	[Skia]\nI'll be after you quietly.\nSpica never jokes about something like that.\nThere must be something.	[斯基亞]\n我會悄悄跟在你後面。\n史皮卡從來不拿這種事開玩笑，\n一定有什麼問題。
+say	[Skia]\nNyhill must have left the Banquet Hall.\nHe must have headed to the Royal Villa. Let's go that way.	[斯基亞]\n尼西應該已經離開宴會廳了。\n他一定是往王室別館去了，我們往那邊走吧。
+say	[Skia]\nIwine.\nHow are you enjoying the banquet?\nI am a little nervous since it's my first time to attend a banquet like this...	[斯基亞]\n嗨。\n宴會玩得開心嗎？\n我第一次參加這樣的宴會，有點緊張……
+say	[Skia]\nNot that I have never been to a banquet...\nHow can I explain?	[斯基亞]\n也不是說我從來沒參加過宴會……\n該怎麼解釋呢？
+say	[Spica]\nYou don't have to explain.\nIt is just a family matter.	[史皮卡]\n妳不用解釋。\n那只是家務事。
+say	[Skia]\nRight.\nPlease excuse my babbling.\nI am sorry.	[斯基亞]\n說得也是。\n請原諒我的胡言亂語。\n對不起。
+say	[Skia]\nBad things seem to keep happening.	[斯基亞]\n壞事好像一件接著一件發生。
+say	[Spica]\nYou are here to enjoy the banquet, right?\nHave you visit all other families?	[史皮卡]\n你是來享受宴會的吧？\n其他家族都拜訪過了嗎？
+say	[Spica]\nIt is almost impossible to meet them usually. What a great chance you have to be able to visit them officially.\nThey are even waiting for you...	[史皮卡]\n平常幾乎不可能見到他們。能正式去拜訪，真是難得的好機會。\n他們甚至還在等你呢……
+say	[Spica]\nWhat a successful debut to the society!\nDo not miss the chance when you have it.	[史皮卡]\n多麼成功的社交界初登場啊！\n機會來了可別錯過。
+say	[Spica]\nYou never know what would happen!	[史皮卡]\n誰也不知道會發生什麼事！
+say	[Spica]\nHum? You are still here. I thought you went after the lord from the Heine family.	[史皮卡]\n嗯？你還在這裡啊。我還以為你去追海涅家族的大人了。
+menu	Didn't you go back to your room?	妳不是回房間了嗎？
+say	[Spica]\nI was just giving my sister a push in the back.\nI was curious how Skia would react.\n...Aren't you following him?	[史皮卡]\n我只是推了我妹妹一把而已。\n我很好奇斯基亞會有什麼反應。\n……你不跟上去嗎？
+say	[Spica]\nI have a hunch that something big is about to happen.\nYou better go after the lord to make sure he is OK.\nI have advised you as so, remember.	[史皮卡]\n我有預感，好像有什麼大事要發生了。\n你最好跟上那位大人，確認他沒事。\n記住，我可是這樣勸過你的喔。
+say	[Spica]\nI don't like how things have been going these days.\n...I guess I am about to stop holding it down.	[史皮卡]\n我不喜歡最近事情的發展。\n……看來我也忍不下去了。
+say	[Crux]\nDon't mind me.\nI am just a bodyguard.	[克魯斯]\n別在意我，\n我只是個保鑣。
+say	[Crux]\nI get to see you again.\nThe lady has been waiting for you.	[克魯斯]\n又見面了。\n小姐一直在等你。
+say	[Crux]\nI am thinking about the order given by the lady.\nI need to be apart from her to look into it...	[克魯斯]\n我正在考慮小姐交代的命令。\n要調查那件事，我就得離開她身邊……
+say	[Crux]\nFrankly, it makes me feel uneasy leaving her alone.	[克魯斯]\n老實說，讓她一個人待著我很不放心。
+say	[Spica]\nI am not a child, you know.\nOr do I remind you of your daughter running along the river bank?	[史皮卡]\n我又不是小孩子。\n還是說，我讓你想起在河岸邊亂跑的女兒了？
+say	[Crux]\nDaughter?\nHahaha. That is funny.\nBut you don't look your age to be honest.	[克魯斯]\n女兒？\n哈哈哈，真有趣。\n不過說真的，您看起來不像您的年紀。
+say	[Crux]\nYou can be attacked by the kids again.	[克魯斯]\n您又會被那些小鬼找麻煩的。
+say	[Spica]\nHe! Who can top you?\nYou shouldn't worry about me.	[史皮卡]\n哼！有誰比得過你啊？\n你不用擔心我。
+say	[Crux]\nI guess we won't be able to return to the head house anytime soon.\nWell, this actually could be a good thing.	[克魯斯]\n看來我們暫時回不了本家了。\n嗯，說不定這其實是件好事。
+say	[Nyhill]\n...Who's there?\n{*}...?\nWhat are you doing here?	[尼西]\n……是誰？\n{*}……？\n你在這裡做什麼？
+say	[Nyhill]\n...Am I drunk?\nMy head hurts.\n...I feel dizzy...	[尼西]\n……我喝醉了嗎？\n頭好痛。\n……好暈……
+say	[Skia]\nWhy are you here?	[斯基亞]\n你怎麼會在這裡？
+say	[Nyhill]\n...Oh... I felt tipsy and asked a chamberlain to guide me to somewhere I can take a rest.\n......Umm...	[尼西]\n……喔……我覺得有點醉，就請一位侍從帶我到能休息的地方。\n……嗯……
+say	[Nyhill]\nHe told me it was light champagne...\n.....	[尼西]\n他跟我說那是淡香檳……\n……
+menu	Has anything happened to you?	你發生什麼事了嗎？
+say	[Nyhill]\nI don't remember.\nI believe there was a guest here...\nBy the way, what brought you here?	[尼西]\n我不記得了。\n我記得這裡好像有位客人……\n對了，你怎麼會來這裡？
+say	[Skia]\nWell, it is almost the time, so...	[斯基亞]\n那個，時間差不多了，所以……
+say	[Nyhill]\nI see. I guess all the preparation must have been made by now.\nI will be damned if I waste more time here.	[尼西]\n原來如此。看來準備應該都已經就緒了。\n再在這裡浪費時間就糟了。
+say	[Nyhill]\nI should get back now.\nPhew... Fortunately, my head is clearing up.	[尼西]\n我該回去了。\n呼……幸好頭腦清醒一點了。
+say	[Nyhill]\nWell, then. Please excuse me.	[尼西]\n那麼，先失陪了。
+say	[Skia]\nWhoa! He is fast.\nWell, hero. Shall we get back too?\nI'll see you again soon though.	[斯基亞]\n哇！他走得好快。\n那個，英雄，我們也回去吧？\n不過我們很快就會再見面的。
+say	[Skia]\nThe Court Mage must have arrived by now.\nYou should go back to your room.	[斯基亞]\n宮廷魔法師現在應該已經到了。\n你該回房間了。
+say	[Librarian]\nDo you want to take a look at the material?\nIt is still here since I haven't taken it away.	[圖書管理員]\n您要看看那份資料嗎？\n我還沒收起來，所以還在這裡。
+say	The document is the royal record about the Room of Consciousness.	這份文件是有關意識之間的王室紀錄。
+say	There are several blank pages in-between.	中間有好幾頁是空白的。
+say	[Librarian]\nRead the text written above.\nYes, it's here.	[圖書管理員]\n請看上面寫的字。\n對，就在這裡。
+say	[Librarian]\n^4d4dffOnly the ones who know the truth can read this.^000000\nSee?	[圖書管理員]\n^4d4dff唯有知曉真相之人，方能閱讀此文。^000000\n看到了嗎？
+say	[Librarian]\nConsidering the time which has passed, there must be no one who knows this truth left now.\nIn other words, this part will remain a mystery forever.	[圖書管理員]\n經過了這麼長的時間，現在應該已經沒有人知道這個真相了。\n換句話說，這部分將永遠是個謎。
+say	[Librarian]\nThat's why Archduke Stoltze gave up and left.\nSince you have seen this, let me put this back in place.	[圖書管理員]\n所以斯托爾策大公才放棄離開了。\n既然您已經看過了，我就把它放回原位吧。
+say	[Librarian]\nOh, you are here.\nArchduke Grantz has been waiting for you for a while.	[圖書管理員]\n喔，您來了。\n格蘭茲大公已經等您一陣子了。
+say	[Librarian]\nMy family has been managing the Past Memories of the Royal Family for generations.\nNo wonder since it is the exclusive scriptorium for the royal family.	[圖書管理員]\n我的家族世世代代都在管理「過去王室的記憶」。\n畢竟這裡是王室專用的書庫，也難怪如此。
+say	[Librarian]\nIt has not been long since I took over this position so I am not really that used to this.\nI never expected to be visited by these many archdukes...	[圖書管理員]\n我接下這個職位還沒多久，所以還不太習慣。\n真沒想到會有這麼多大公來訪……
+say	^4d4dffIt is an event which proceeds as a memorial.\nOnly the party leader can proceed with a memorial event. Try again after forming a party.^000000	^4d4dff這是以紀念形式進行的劇情。\n只有隊長才能進行紀念劇情，請組成隊伍後再試一次。^000000
+say	[Nillem]\nPhew, did you see? We are the last ones entering.\nOthers must have entered already.	[邁倫]\n呼，你看到了嗎？我們是最後進去的。\n其他人應該都已經進去了。
+say	[Nillem]\nHaha, it is not good either when it is too late...	[邁倫]\n哈哈，太晚到也不太好呢……
+say	[Nillem]\nHum? I don't know what is going on. We don't seem to be able to enter now.\nIt is a secret area which is made to open upon showing magical power.	[邁倫]\n嗯？不知道怎麼回事，現在好像進不去。\n這是一個要展現魔力才會開啟的秘密區域。
+say	[Nillem]\nLet's wait until it stabilizes.	[邁倫]\n等它穩定下來再說吧。
+say	[Nillem]\nWhoa! The gate to the next area has been activated!\nWell, let's get in there!	[邁倫]\n哇！通往下一個區域的門啟動了！\n好，我們進去吧！
+say	[Nillem]\nHas anything happened in there?\nWhat on earth...	[邁倫]\n裡面發生什麼事了嗎？\n到底是……
+say	[Nillem]\nIt is nothing that I should know and nowhere I should be part of. But still, I am curious about it.	[邁倫]\n這不是我該知道的事，也不是我該插手的地方。但我還是很好奇。
+say	[Nillem]\nThe movement of magical flow seems peculiar.\n...I wonder if it is my imagination that the gate looks unstable.	[邁倫]\n魔力的流動好像有點奇怪。\n……是我的錯覺嗎？總覺得那道門看起來不太穩定。
+say	[Nillem]\nOh, this is troublesome.\nThere seems to be a problem with the gate now.	[邁倫]\n喔，這下麻煩了。\n那道門現在好像出問題了。
+say	[Nillem]\nUse of magic is restricted in this area. All I can do is to activate the gate here...	[邁倫]\n這個區域限制使用魔法，我能做的就只有啟動這裡的門……
+menu	Where you are going with this...	你到底想說什麼……
+say	[Nillem]\nOh, I mean...\nYou should get out here on foot.\nWell, since things have turned out this way.	[邁倫]\n喔，我的意思是……\n你得自己走路出去了。\n唉，事情都變成這樣了嘛。
+say	[Nillem]\n^4d4dffHere is the material what the archduke has seen earlier.^000000\n{*}, why don't you take a look too?	[邁倫]\n^4d4dff這是大公剛才看過的資料。^000000\n{*}，你要不要也看看？
+say	[Nillem]\nWell, not that I am curious about it.	[邁倫]\n嗯，倒也不是說我好奇啦。
+say	[Nillem]\nJust out of curiosity.... No, I mean ardor for study. Haha...\n...Yes? Let's take a look... Make sure to share what is in there with me-	[邁倫]\n只是出於好奇心……不對，我是說求知慾。哈哈……\n……怎樣？我們來看看吧……裡面寫了什麼一定要跟我分享喔－
+say	[Nillem]\nAren't you curious?\nSince you are out here with the archduke, the librarian would show it to you with no doubt, you know.	[邁倫]\n你不好奇嗎？\n你是跟大公一起來的，圖書管理員一定會給你看的啦。
+say	[Nillem]\nI'll try to find a way to reactivate the gate.	[邁倫]\n我來想辦法讓門重新啟動。
+say	[Nillem]\n...Oh well. ^4d4dffOnly open to the ones who know the truth^000000...\nArgh, what a waste.	[邁倫]\n……唉。^4d4dff只對知曉真相之人開放^000000……\n啊，真是可惜。
+say	[Nillem]\nWell, it is no use to stick around here.\nI could cut the air with a knife earlier. Let's get out now.	[邁倫]\n嗯，一直待在這裡也沒用。\n剛才的氣氛緊張得都能用刀切開了。我們出去吧。
+say	[Nillem]\nI took a look at the gate.\nHas there been a big explosion of magic inside before?	[邁倫]\n我看過那道門了。\n裡面之前是不是發生過魔力大爆發？
+say	[Nillem]\nI sense some sort of magical distortion, which is similar to...\nThe ^4d4dffCrack of Dimension^000000!	[邁倫]\n我感覺到某種魔力扭曲，很像是……\n^4d4dff次元裂縫^000000！
+say	[Nillem]\nCan we make a gate of dimension here?\nThat would be fun too.	[邁倫]\n我們能在這裡做一道次元之門嗎？\n那樣應該也很好玩。
+say	[Nillem]\nRight.\nSince the gate has become useless...\nLet's walk out of here.	[邁倫]\n好吧。\n既然門已經沒用了……\n我們走路出去吧。
+say	[Nillem]\nDo you see the crusader there?\nHe manages the entrance.\nHe will guide you.	[邁倫]\n你看到那邊的十字軍了嗎？\n他負責管理入口，\n他會為你帶路。
+say	[Nillem]\nAlthough there are direct gates installed in the palace for convenience,\nThere are passages you can walk directly in.	[邁倫]\n雖然王宮裡為了方便設置了直達的門，\n但也有可以直接走進來的通道。
+say	[Nillem]\nThis is one of the rare chances to use the secret passage.\nHahahaha...	[邁倫]\n這可是難得能使用秘密通道的機會。\n哈哈哈哈……
+say	[Nillem]\nHaha, shall I get ready?\nCome here! ^4d4dffDimension Warper MkII^000000!!	[邁倫]\n哈哈，要我準備一下嗎？\n過來吧！^4d4dff次元移動機MkII^000000！！
+say	[Nillem]\nWell, let's go, dear customer.\nI wonder what we are going to see this time!	[邁倫]\n好啦，出發吧，親愛的客人。\n不知道這次會看到什麼呢！
+say	[Nillem]\nWe haven't solved all the secrets yet!\nWell, we have to go back!	[邁倫]\n我們還沒解開所有的秘密！\n好了，我們得回去才行！
+say	[Nillem]\nLet's finish it off this time!	[邁倫]\n這次就把它解決吧！
+say	[Nillem]\nWhat are you doing?\nGo grill the librarian to dig out the truth!	[邁倫]\n你在幹嘛？\n快去逼問圖書管理員，把真相挖出來啊！
+say	[Nillem]\nWhat did we go through all the trouble for?\nLook, there is Archduke Grantz.	[邁倫]\n我們費了這麼多功夫是為了什麼？\n你看，格蘭茲大公在那裡。
+say	[Nillem]\n^4d4dffThe Heine family will get the approval to enter the 'Past Memories of the Royal Family'^000000, right?\nWe will see each other more often from now on then.\nHaha, this must be what others call the destiny-¡?	[邁倫]\n^4d4dff海涅家族會取得進入「過去王室的記憶」的許可^000000，對吧？\n那以後我們就會更常見面了。\n哈哈，這一定就是大家說的命運吧－！？
+say	[Nillem]\nWhat are you doing?\nLet's go see ^4d4dffDuke Friedrich to check if the approval has been issued!^000000	[邁倫]\n你在幹嘛？\n我們去找^4d4dff弗里德里希公爵，確認許可發下來了沒有！^000000
+say	[Nillem]\nToday, we are going on a secret journey together again!\nHahaha. You'd better get excited!\nI'll let you travel in the first class!	[邁倫]\n今天我們又要一起踏上秘密旅程了！\n哈哈哈，你可要興奮起來啊！\n我讓你坐頭等艙！
+say	[Nillem]\nWell, let's go, dear customer.\nWhat would be waiting for us today?\nI guess this would end up a failure again, though.\nHahaha-	[邁倫]\n好啦，出發吧，親愛的客人。\n今天會有什麼在等著我們呢？\n不過我猜這次大概又會失敗吧。\n哈哈哈－
+say	^4d4dffOnly the party leader can enter MD [Ritual of Blessing].^000000	^4d4dff只有隊長才能進入MD［祝福儀式］。^000000
+say	You can move to where the ritual of blessing is held.	可以移動到舉行祝福儀式的地方。
+say	[Nillem]\nHum... This gate is only activated temporarily so that it doesn't last long.	[邁倫]\n嗯……這道門只是暫時啟動，撐不了多久。
+say	[Nillem]\nOh, well, the movement of magic seems uneasy.\nHum, shall we try again later?	[邁倫]\n喔，唉，魔力的流動好像不太穩定。\n嗯，我們晚點再試試看？
+say	[Nillem]\nThe gate to the place where the ritual is held is not activated officially.\nWait a minute.	[邁倫]\n通往舉行儀式之處的門還沒有正式啟動。\n請稍等一下。
+say	^4d4dffThis is an event proceeding through memorial.\nOnly the party leader can enter.^000000	^4d4dff這是以紀念形式進行的劇情。\n只有隊長才能進入。^000000
+say	[Guardian Knight]\nWould you go out through the passage?\nThere is another overwatcher where I am about to send you.	[守護騎士]\n您要從通道出去嗎？\n我要送您去的地方，還有另一位看守人。
+say	[Guardian Knight]\nDon't be surprised and you may go out with his help.	[守護騎士]\n別嚇到了，請在他的協助下出去吧。
+menu	Go out now.	現在出去。
+menu	Go out later.	晚點再出去。
+say	[Guardian Knight]\nI will send you anytime when you need it.\nJust don't waste too much time here.	[守護騎士]\n需要時我隨時都能送您過去。\n只是別在這裡浪費太多時間。
+say	[Guardian Knight]\nLet's me guide you right away,	[守護騎士]\n我這就為您帶路。
+say	[Kronecker]\nDid you find out anything?	[克羅內克]\n你查到什麼了嗎？
+menu	Tell him what you have seen.	把看到的事告訴他。
+say	[Kronecker]\n...........Did such thing happen?\nThere has been a record of the disaster in Prontera.	[克羅內克]\n……真的發生過這種事？\n普隆德拉確實有過災難的紀錄。
+say	[Kronecker]\nI didn't know that the Imir Heart in the Room of Consciousness was stolen by the Valkyrie!\nWhy wasn't such a thing recorded?	[克羅內克]\n我還不知道意識之間裡的伊美樂心臟被巴基力偷走了！\n為什麼這種事沒有被記錄下來？
+say	[Kronecker]\nCan you read the document now then?\nIf what you have seen is true, the seal would be broken.	[克羅內克]\n那你現在能讀那份文件了嗎？\n如果你看到的是真的，封印應該就會解開。
+say	When you touch the blank page of the book Kronecker has given you,\nThe text shows up with a glow.	當你觸碰克羅內克交給你的書中空白的那一頁時，\n文字隨著光芒浮現出來。
+say	^4d4dff......\nDue to the battle of the Valkyrie, the Imir Heart sealed in the Room of Consciousness disappeared.	^4d4dff……\n由於巴基力之戰，封印在意識之間的伊美樂心臟消失了。
+say	I was terrified that the symbol of legitimacy held by the royal family had been gone.\nI am afraid that we wouldn't be able to see the light of Terra Gloria in the coronation.	王室所持有的正統象徵就此消失，令我惶恐不已。\n我擔心在加冕典禮上，將再也見不到泰拉格洛利亞的光芒。
+say	The problem would occur from the next coronation.\nThe people of the kingdom will be disheartened and worried about their future if the blessing of the earth is not given to the crowning of the king.	問題將從下一次加冕典禮開始浮現。\n若國王加冕時得不到大地的祝福，王國的人民將會灰心喪志，為未來憂慮不安。
+say	I consulted Varmunt the Great Sage about this.\nHe told me he could help and installed something in the Room of Consciousness.	我為此請教了大賢者巴洛門特。\n他說他能幫忙，便在意識之間裡設置了某樣東西。
+say	I was surprised to see what was installed there reacting with Terra Gloria.\nIt delivered enough magical power to Terra Gloria's Star of Blessing,	看到設置在那裡的東西與泰拉格洛利亞產生共鳴，我大吃一驚。\n它將足夠的魔力傳送到了泰拉格洛利亞的祝福之星，
+say	And Terra Gloria could give the blessing of the earth as usual.	泰拉格洛利亞因此能夠一如往常地賜予大地的祝福。
+say	Everything was all right.\nEven if it was by the fake Imir Heart.	一切都沒有問題。\n即使那是靠著假的伊美樂心臟。
+say	Terra Gloria, our beautiful crown.\nIn the blessed crown, there remained a piece of Imir Heart which has been guarding Prontera for generations.	泰拉格洛利亞，我們美麗的王冠。\n這頂受祝福的王冠裡，留有一塊世世代代守護著普隆德拉的伊美樂心臟碎片。
+say	It is enough.\nIt would be enough for our descendants.	這樣就夠了。\n對我們的子孫來說，這樣就夠了。
+say	Therefore, I wish no one else ever read this record,\nAnd seal it with a condition which cannot be met.	因此，我希望再也沒有人讀到這份紀錄，\n並以一個無法達成的條件將它封印起來。
+say	If one of our descendants happen to read this record,\nMake sure to guard Terra Gloria.\nIt is the last piece of Imir Heart left to us.^000000	若我們的子孫碰巧讀到這份紀錄，\n請務必守護泰拉格洛利亞。\n那是留給我們的最後一塊伊美樂心臟。^000000
+menu	That's it...	原來如此……
+say	[Nillem]\nAm I going to be killed now?\nI think I have just found out all the secrets of the royal family.\nAren't you going to execute me?	[邁倫]\n我現在是要被滅口了嗎？\n我好像剛剛得知了王室所有的秘密。\n你們不會要處決我吧？
+say	[Kronecker]\n..............Hum...\nIf you want, I will fulfill your wish.\nBut not now.	[克羅內克]\n……嗯……\n你想要的話，我會成全你。\n但不是現在。
+say	[Librarian]\nThen... How about me?	[圖書管理員]\n那……那我呢？
+say	[Kronecker]\nIf you say another word, I'll hang you with my own hands.	[克羅內克]\n你再多說一個字，我就親手把你吊起來。
+say	[Kronecker]\nI am surprised.\nIt means that we can bring a ^4d4dfffake Imir Heart^000000 or\nThe real piece of Imir Heart to replace what has been destroyed.	[克羅內克]\n真令人驚訝。\n這表示我們可以拿^4d4dff假的伊美樂心臟^000000，\n或是真正的伊美樂心臟碎片，來取代被毀掉的那個。
+say	[Kronecker]\nThe real problem is Terra Gloria...\nIt has been one of a kind to begin with.\nSince it was made by crafting a small piece fallen from the heart...	[克羅內克]\n真正的問題在於泰拉格洛利亞……\n它本來就是獨一無二的，\n是用心臟上掉下來的一小塊碎片打造而成的……
+say	[Kronecker]\nShould we negotiate with the cooperation in Schwarzwald?\nWait a minute.\n.....	[克羅內克]\n是不是該和秀發茲發德的企業交涉呢？\n等一下。\n……
+menu	What should I do now?	我現在該做什麼？
+say	[Kronecker]\nI am sorry to keep you waiting while I collect my thoughts.\nThank you for your work.	[克羅內克]\n抱歉，讓你等我整理思緒。\n辛苦你了。
+say	[Kronecker]\nMay I ask you a favor?\nWould you keep on visiting that place with Nillem?	[克羅內克]\n可以拜託你一件事嗎？\n你能繼續和邁倫一起去那個地方嗎？
+say	[Kronecker]\nAlthough we are going to discuss about it in the official meeting, I don't think the result would be different.	[克羅內克]\n雖然我們會在正式會議上討論這件事，但我想結果不會有什麼不同。
+say	[Kronecker]\nPlease guard Imir Heart there or bring it to us!\nWe don't keep our hope too high, but it would worth the try, wouldn't it?	[克羅內克]\n請你去那裡守護伊美樂心臟，或是把它帶回來給我們！\n我們不敢抱太大的希望，但值得一試，不是嗎？
+say	[Kronecker]\nPlease.\nI'll get the approval for you to visit the Past Memories of the Royal Family everyday.\nPlease get the task from Frietz... I mean Friedrich.	[克羅內克]\n拜託你了。\n我會幫你取得每天進入過去王室的記憶的許可。\n任務就向弗里茲……我是說弗里德里希領取吧。
+say	[Kronecker]\nIt is a shame, but you are the only hope left for us.\nWe are counting on you.	[克羅內克]\n說來慚愧，但你是我們僅存的希望了。\n就靠你了。
+say	^4d4dffFrom now on, you can get daily quests related to the past Room of Consciousness from Friedrich Stoltze.^000000	^4d4dff從現在起，可以向弗里德里希．斯托爾策領取與過去的意識之間有關的每日任務。^000000
+say	[Kronecker G. Heine]\nThen, I'll entrust the matter regarding this place to you and Nillem.\nFor the sake of the royal family's legitimacy...	[克羅內克 G. 海涅]\n那麼，這個地方的事就交給你和邁倫了。\n為了王室的正統性……
+say	[Kronecker G. Heine]\nPlease carry out this mission in secret.	[克羅內克 G. 海涅]\n請秘密執行這項任務。
+say	[Ian Walther]\nWe have been waiting for you because...\nWe wonder ^4d4dffif you have ever told anyone about the ritual^000000.	[李安發特]\n我們之所以一直在等你，是因為……\n我們想知道^4d4dff你是否曾把儀式的事告訴過任何人^000000。
+say	[Ian Walther]\nOnly few people know about the Past Memories of the Royal Family and the Ritual of Blessing...	[李安發特]\n知道過去王室的記憶和祝福儀式的人寥寥無幾……
+say	[Maximilian]\nYou need to make it more clear.\nJust say it.	[馬西米麗安]\n你得說得更清楚一點。\n直說就好。
+menu	Am I a suspect here?	我是嫌疑犯嗎？
+say	[Ian Walther]\nAh, it is....\nThat you are the only outsider who know about it, and there has been no precedent...	[李安發特]\n啊，這個……\n因為你是唯一知道這件事的外人，而且以前從來沒有過先例……
+say	[Nyhill]\nI don't believe so.\nThe hero doesn't even know the existence of the Past Memories of the Royal Family and where it is.	[尼西]\n我不這麼認為。\n這位英雄連過去王室的記憶的存在和位置都不知道。
+say	[Nyhill]\nWe only have told to observe the ritual after the Royal Assembly is completed.\nNever mentioned about where it would be held or how.	[尼西]\n我們只告訴他王室會議結束後要見證儀式，\n從來沒提過儀式會在哪裡、怎麼舉行。
+say	[Nyhill]\nI understand how upset you all are due to this sudden incident.\nBut, please don't suspect an innocent person.	[尼西]\n我能理解這起突發事件讓各位有多麼心煩，\n但請不要懷疑無辜的人。
+say	[Nyhill]\nThat must be...	[尼西]\n那一定是……
+say	[Kronecker]\nHow troublesome.\nHave you seen this document before?	[克羅內克]\n真是麻煩。\n你以前看過這份文件嗎？
+say	[Levuiere]\nWhat is it?\nWe are in the middle of something important.	[羅比艾樂]\n那是什麼？\n我們正在談重要的事。
+say	[Kronecker]\nNo matter is more important than this!\nIt has already happened. We need to prepare for the future.	[克羅內克]\n沒有什麼事比這個更重要！\n事情已經發生了，我們得為將來做好準備。
+say	[Kronecker]\nHowever, ^4d4dffTerra Gloria^000000 is gone...	[克羅內克]\n然而，^4d4dff泰拉格洛利亞^000000不見了……
+say	[Kronecker]\nIt disappeared when we were taking care of fallen Peter.\nI guess those intruders must have taken it during the explosion.	[克羅內克]\n就在我們照顧倒下的派特時，它消失了。\n我猜一定是那些入侵者趁著爆炸時拿走的。
+say	[Kronecker]\nAnd about the Star of Blessing... They said...\nIt was ^4d4dfffake^000000.	[克羅內克]\n還有祝福之星……他們說……\n那是^4d4dff假的^000000。
+say	[Kronecker]\nIt must refer to the piece of Imir Heart.	[克羅內克]\n指的一定是伊美樂心臟的碎片。
+say	[Nyhill]\nI am sorry to interrupt but I have something to tell you.	[尼西]\n抱歉打斷各位，我有件事要說。
+say	[Nyhill]\n...It is important. I was about to tell you about the cause of all these.	[尼西]\n……這件事很重要。我正要告訴各位這一切的起因。
+say	[Ian Walther]\nThe cause of the incident?\nYou mean you know who have told the secret?	[李安發特]\n事件的起因？\n你是說你知道是誰洩漏了秘密？
+say	[Nyhill]\nThe one who told about the ritual...	[尼西]\n洩漏儀式消息的人……
+say	Was me.	就是我。
+say	...So...	……所以……
+say	[Nyhill]\nPlease punish me for my fault.	[尼西]\n請懲罰我的過錯。
+say	[Kronecker]\nWhat are you talking about? Nyhill!\nWhy did you...!	[克羅內克]\n你在說什麼？尼西！\n你為什麼要……！
+say	[Nyhill]\nI believe it was me.\nI have this piece of memory talking to someone while I was drunk.	[尼西]\n我相信是我沒錯。\n我記得自己喝醉的時候，曾經跟某個人說過話。
+say	[Nyhill]\nI believe it is how the story got out.\nI am deeply ashamed.	[尼西]\n我想消息就是這樣洩漏出去的。\n我深感羞愧。
+say	[Ian Walther]\nOh my... Was it the lord of the Heine family...\nAlthough us, the Walther family did not attend the Royal Assembly, we won't sit back and watch this matter!	[李安發特]\n天啊……居然是海涅家族的大人……\n雖然我們發特家族沒有出席王室會議，但這件事我們不會坐視不管！
+say	[Maximilian]\nHa, I have heard what people say about you. You really don't seem to be able to do anything right.\nWhy did you do such a thing?	[馬西米麗安]\n哈，我聽說過大家怎麼說你的。看來你果然什麼事都做不好。\n你為什麼要做這種事？
+say	[Maximilian]\nDid you want to be a king so badly?\nPeter is a member of your own family!	[馬西米麗安]\n你就這麼想當國王嗎？\n派特可是你自己家族的人啊！
+say	[Nyhill]\n........Phew...\nIt is not that...	[尼西]\n……呼……\n不是那樣的……
+say	[Kronecker]\nSpeak for yourself.\nI need to know how useless you are.	[克羅內克]\n你自己說清楚。\n我得知道你到底有多沒用。
+say	[Nyhill]\nI have nothing to say about it.\nHowever...	[尼西]\n我無話可說。\n不過……
+say	[Nyhill]\nI am a Heine, one of the seven royal families of Rune-Midgarts.\nI didn't do such a thing on purpose.	[尼西]\n我是海涅家的人，是盧恩-米德加茲王國七大王室家族之一。\n我不是故意做出這種事的。
+say	[Maximilian]\nAre you sure that you didn't do it to avenge for losing your position as a candidate for the throne?	[馬西米麗安]\n你確定不是因為失去王位候選人的資格，才想報復嗎？
+say	[Nyhill]\nI have told you that it isn't true!\n..........	[尼西]\n我說過不是那樣了！\n……
+menu	Wait, may I interrupt?	等一下，我可以插個話嗎？
+say	[Ian Walther]\nPlease, do so. I am sorry about my bad manners earlier.\n...Do you know anything about this, dear guest?	[李安發特]\n請說。剛才失禮了，很抱歉。\n……親愛的客人，你知道些什麼嗎？
+menu	Tell them about the thing happened in the Banquet Hall.	把宴會廳發生的事告訴他們。
+say	[Levuiere]\n...Did such thing happen?\nA person who looks like a scientist and drug...	[羅比艾樂]\n……真的發生過這種事？\n一個看起來像科學家的人，還有藥物……
+say	[Levuiere]\nIf it is true, Lord Heine must have not done such a thing on purpose.\nSomeone must have taken advantage on him according to a plot...	[羅比艾樂]\n如果是真的，那海涅大人就不是故意的。\n一定是有人按照計畫利用了他……
+say	[Maximilian]\nDo you have a proof?\nYou didn't just come up with the story to help him out, right?	[馬西米麗安]\n你有證據嗎？\n你該不會是為了幫他才編出這種故事的吧？
+menu	Lady Nerius will testify...	奈裏烏思小姐可以作證……
+say	[Ian Walther]\n...Hum... The ladies of the Nerius family have seen it too?\nWe need to call for a meeting.	[李安發特]\n……嗯……奈裏烏思家族的小姐們也看到了？\n我們得召開會議才行。
+say	[Ian Walther]\nHey, Grantz. What are you going to do?	[李安發特]\n喂，格蘭茲。你打算怎麼辦？
+say	[Kronecker]\nEven if it was true, he still has acted so carelessly.\nI cannot let it slide.	[克羅內克]\n就算是真的，他的行為還是太過草率了。\n我不能就這樣算了。
+say	[Kronecker]\nIt is difficult for me to say, but it could have been deemed as a treason.\nWhat a shame. I have nothing to say about it.	[克羅內克]\n我很難開口，但這有可能被視為叛國。\n真是可恥，我無話可說。
+say	[Kronecker]\nThis has brought disgrace to the name of Heine.	[克羅內克]\n這件事讓海涅之名蒙羞了。
+say	[Kronecker]\nNyhill, you sentence you to disciplinary confinement for a while.\nYou shouldn't contact with anyone other than the ones you must see.	[克羅內克]\n尼西，我判你禁足一段時間。\n除了必須見的人以外，不准和任何人接觸。
+say	[Kronecker]\nAnd about disappeared ^4d4dffTerra Gloria^000000\nAnd destroyed Star of Blessing, we need to come up with a solution.	[克羅內克]\n至於消失的^4d4dff泰拉格洛利亞^000000\n和被毀掉的祝福之星，我們得想出解決辦法。
+say	[Ian Walther]\nIt will be a long discussion.\nLet me convene a meeting right away.	[李安發特]\n這會是場漫長的討論。\n我馬上召開會議。
+say	[Ian Walther]\nI'll see you later then.	[李安發特]\n那麼，待會見。
+say	[Ian Walther]\nLet me fill you in with the details after proceeding with a discussion with my family.	[李安發特]\n等我和家族商量過後，再把詳細情形告訴你。
+say	[Nillem]\nWait, it is not ready yet.\nDo not touch that.	[邁倫]\n等等，還沒準備好。\n別碰那個。
+say	[Nillem]\nLet me connect the gap in the dimension by force.\nThe gap might be invisible, but it still is a crack.	[邁倫]\n我來強行把次元的縫隙連接起來。\n縫隙雖然看不見，但終究還是個裂縫。
+say	[Nillem]\nIt will be connected to the time when a big event has taken place.\nAre you ready?	[邁倫]\n它會連接到發生大事的那個時間點。\n準備好了嗎？
+menu	I am not ready!	我還沒準備好！
+say	[Nillem]\nPhew, don't be such a drag.	[邁倫]\n呼，別這麼掃興嘛。
+say	[Nillem]\nThen, sweet dreams!	[邁倫]\n那麼，祝你好夢！
+say	[Nillem]\nOh, we did it.\nI don't know when, but it is the ^4d4dffPast Memories of the Royal Family^000000!	[邁倫]\n喔，成功了。\n雖然不知道是什麼時候，但這裡是^4d4dff過去王室的記憶^000000！
+say	[Nillem]\nHowever, I have to give it a twist to get to the place we want to go.	[邁倫]\n不過，我得稍微扭轉一下，才能到我們想去的地方。
+say	[Nillem]\nCan I?\nHahaha, of course I can!	[邁倫]\n我做得到嗎？\n哈哈哈，當然做得到！
+say	[Nillem]\nIt is the first time for me to do this.\nBut let me twist the dimension like this.	[邁倫]\n這種事我也是第一次做。\n不過，我就這樣把次元扭過來吧。
+say	[Nillem]\nConnect the spaces by force!\nWell, let's see what has happened here.	[邁倫]\n強行連接空間！\n好了，來看看這裡發生了什麼事。
+say	[Nillem]\nAre you ready?\nTalk to me when you are ready-	[邁倫]\n準備好了嗎？\n準備好就跟我說一聲－
+say	[Nillem]\nThen let's go and take a look what has happened in the Room of Consciousness.\nSince I am connecting the twisted time and space once more by force,\nI may have to use my full power to maintain this!	[邁倫]\n那我們去看看意識之間裡發生了什麼事吧。\n因為我要再一次強行連接扭曲的時空，\n可能得用盡全力才能維持住！
+say	[Nillem]\nPlease, come back alive and well-	[邁倫]\n拜託你要平安回來喔－
+menu	Connect now.	現在連接。
+say	[Nillem]\nOh... It doesn't work well.\nWait, phew... Let me collect my strength again...	[邁倫]\n喔……不太順利。\n等等，呼……讓我再集中一下力量……
+say	[Nillem]\n... I'll make it work, wait a minute.	[邁倫]\n……我會讓它成功的，等我一下。
+say	[Nillem]\nYou are here now!\nThis place has been chaotic since you were gone.	[邁倫]\n你來了！\n你不在的這段時間，這裡亂成一團。
+say	[Nillem]\nDo you see the exit over there?\nHaha, that gate leads to Prontera.	[邁倫]\n你看到那邊的出口了嗎？\n哈哈，那道門通往普隆德拉。
+say	[Nillem]\nAnd...	[邁倫]\n然後……
+menu	Then?	然後呢？
+say	[Nillem]\nProntera is being destroyed by the undead army-!\nRight now! It is just a hot mess out there!	[邁倫]\n普隆德拉正在被不死軍團摧毀－！\n就是現在！外面簡直一團糟！
+say	[Nillem]\nI mean, why don't we go to watch the unknown past of Prontera,\nSince we are already here?	[邁倫]\n我是說，既然都來了，\n我們何不去看看普隆德拉不為人知的過去呢？
+say	[Nillem]\nI have been digging around a little, and I guess we can come here anytime when we want...	[邁倫]\n我稍微調查了一下，看來我們想來的時候隨時都能來……
+say	[Nillem]\nWell, this could be one of the parallel worlds, but we have nothing to lose anyway.\nWhy don't we go take a look?	[邁倫]\n嗯，這裡說不定是平行世界之一，但反正我們也沒什麼損失。\n要不要去看看？
+menu	If you insist.	既然你堅持的話。
+say	[Nillem]\nI knew you would! I have been right about you!\nWhat are you waiting for! Let's go out there!	[邁倫]\n我就知道你會答應！我果然沒看錯你！\n還等什麼！我們出去吧！
+say	[Nillem]\nAren't we heading out?\nLet's go!	[邁倫]\n我們不出去嗎？\n走吧！
+say	[Nillem]\nWhoa, shall we organize the thoughts now?	[邁倫]\n哇，我們現在來整理一下思緒吧？
+say	[Nillem]\n^4d4dffWhat was in the Room of Consciousness^000000 must have been...\nWell, this must have something to do with ^4d4dffthe undead army attacking Prontera^000000 now.\nWell, it must have been ^4d4dfftaken away by them^000000, am I right?	[邁倫]\n^4d4dff意識之間裡的東西^000000一定是……\n嗯，這一定跟現在^4d4dff攻擊普隆德拉的不死軍團^000000有關。\n嗯，那東西一定是^4d4dff被他們拿走了^000000，我說得對吧？
+menu	Right.	沒錯。
+say	[Nillem]\nCan we stop this?\nOr, can we take it with us?	[邁倫]\n我們能阻止這件事嗎？\n或者，我們能把它帶走嗎？
+say	[Nillem]\nI believe our superiors will order us to do so.\nTry whatever it takes to make it work.	[邁倫]\n我相信上頭一定會這樣命令我們。\n不管用什麼方法都要辦到。
+say	[Nillem]\nPerhaps, well it is just my imagination though.\nWhatever was in the Room of Consciousness was taken, right?\nHowever, the royal families have been performing the ritual without knowing that somehow.	[邁倫]\n也許……嗯，這只是我的想像啦。\n意識之間裡的東西被拿走了，對吧？\n可是王室家族卻在不知情的情況下，一直照樣舉行儀式。
+say	[Nillem]\nThey must have done something or it must have returned...\nThis could meet the condition to see the sealed part of the ^4d4dffPast Memories of the Royal Family^000000...	[邁倫]\n他們一定做了什麼，不然就是那東西又回來了……\n這或許就符合了閱讀^4d4dff過去王室的記憶^000000中被封印部分的條件……
+menu	You mean, the ones who know the truth?	你是說，知曉真相之人？
+say	[Nillem]\nYes, I mean that. If this is the truth which is the key to open the seal,\nWe are bringing an important piece of information back with us.	[邁倫]\n對，就是那個。如果這就是解開封印的關鍵真相，\n那我們就帶回了一項重要的情報。
+say	[Nillem]\nWe didn't protect or take the thing...\nBut we know the truth now. It will break the seal of the document...	[邁倫]\n雖然我們沒能保護或帶走那東西……\n但我們現在知道真相了，這能解開文件的封印……
+say	[Nillem]\nAs the secret of the royal family is revealed, we will get the missing pieces of the puzzle.\nHahahaha, and you are the one who would be the center of all that, my darling!	[邁倫]\n隨著王室的秘密揭曉，我們就能拿到拼圖缺少的那幾塊。\n哈哈哈哈，而你就是這一切的中心喔，親愛的！
+menu	Don't call me that!	不准那樣叫我！
+say	[Nillem]\nWhat about it?\nWe will see each other everyday from now on, won't we?	[邁倫]\n有什麼關係？\n從現在開始我們每天都會見面，不是嗎？
+say	[Nillem]\nWell, shall we go back then?\nOur mission here is done for now!	[邁倫]\n好啦，那我們回去吧？\n這裡的任務暫時完成了！
+say	[Nillem]\nLet's go back!\nNothing good can be done staying in a place which is not of our time too long	[邁倫]\n回去吧！\n在不屬於我們的時代待太久可沒什麼好處。
+say	[Nillem]\nWell, then get ready!\nThree!	[邁倫]\n好，準備好了！\n三！
+say	Two!	二！
+say	One!	一！
+say	[Nillem]\nHahaha, I like this place now.\nMy darling, what do you want me to do now?	[邁倫]\n哈哈哈，我現在喜歡上這個地方了。\n親愛的，接下來要我做什麼？
+menu	Connect to the Room of Consciousness	連接到意識之間
+say	[Nillem]\nAs you wish!	[邁倫]\n遵命！
+say	[Nillem]\nDid you get the mission from the Heine family?\nIt doesn't seem like it.	[邁倫]\n你從海涅家族那裡接到任務了嗎？\n看起來好像還沒有。
+say	[Nillem]\nHey, this really is hard work!\nLet's go there when we are on a mission, OK?	[邁倫]\n喂，這可是很辛苦的工作耶！\n等接到任務再去那裡吧，好嗎？
+say	[Nillem]\nDo you see the dark circles under my eyes?\nI'll do whatever you like to do, but!	[邁倫]\n你看到我的黑眼圈了嗎？\n你想做什麼我都會配合，但是！
+say	[Nillem]\nThis is too much.\nWe cannot change the past event too much.\nThose people must have learned it by now.	[邁倫]\n這太過分了。\n我們不能過度改變過去的事件。\n那些人現在應該也明白這一點了。
+say	[Nillem]\nWell, I guess it would be no use explaining it...	[邁倫]\n唉，我想解釋也沒用吧……
+say	[Nillem]\nIt would have been better if they didn't know about it at all.\nThis may end up another torture for them, tut tut...	[邁倫]\n他們要是根本不知道這件事就好了。\n這說不定又會變成對他們的另一種折磨，嘖嘖……
+say	[Nillem]\nTherefore, since I am a dedicated public official!\nI open the gate when there is a mission.	[邁倫]\n所以呢，既然我是個盡忠職守的公務員！\n有任務的時候我才會開門。
+say	[Nillem]\nWhy?\nBecause I am tired-	[邁倫]\n為什麼？\n因為我累了啊－
+say	[Nillem]\nHa, since our work here is done, you shall go and report to Archduke Stoltze, right?\nHa, ha, this it for today-	[邁倫]\n哈，既然這裡的工作完成了，你該去向斯托爾策大公報告了吧？\n哈、哈，今天就到此為止－
+say	[Nillem]\nPhew, it was difficult to maintain it. It was very difficult.	[邁倫]\n呼，要維持住真不容易，真的很不容易。
+say	[Nillem]\nHum... I am afraid it would be difficult.\nEven for a genius magician like yours truly, there is a certain limit. I am a human after all.	[邁倫]\n嗯……恐怕有點困難。\n就算是本大天才魔法師也有極限的，我畢竟也是人嘛。
+say	[Nillem]\nConnecting multiple dimensions is not as easy as it sounds.\nPlease cut me some slack!	[邁倫]\n連接多個次元可沒有聽起來那麼簡單。\n請體諒我一下！
+say	[Nillem]\nLet me do this when the raging magical flow is stabilized-????	[邁倫]\n等狂暴的魔力流動穩定下來再說吧－？？？？
+say	[Nillem]\nHum... Shall I clear the surroundings a little?\nWait, I'll get ready.	[邁倫]\n嗯……要不要我稍微清理一下周圍？\n等等，我準備一下。
+say	[Nillem]\nIt won't take long. Please wait.	[邁倫]\n不會很久的，請稍等。
+say	The uneasy flow of magical power can be sensed near the twisted space.\nThe gap connected by force disappeared after serving its duty.	扭曲的空間附近能感受到不穩定的魔力流動。\n強行連接的縫隙完成任務後就消失了。
+say	^4d4dffOnly the party leader can enter MD [Room of Consciousness].^000000	^4d4dff只有隊長才能進入MD［意識之間］。^000000
+say	You can move to the place where the piece of Ymir Heart was in the past.	可以移動到過去存放伊美樂心臟碎片的地方。
+say	[Nillem]\nHum, I have just torn and connected these spaces by force.\nSuch thing is possible since I am a genius!	[邁倫]\n嗯，我剛才強行把這些空間撕開又連接起來了。\n這種事只有我這種天才才辦得到！
+say	[Nillem]\nHum, is it too difficult to connect it by force?\nWait a minute.	[邁倫]\n嗯，強行連接是不是太難了？\n等一下。
+say	More than a half of this document is edited in black.	這份文件有一大半都被塗黑了。
+menu	Keep reading.	繼續讀。
+say	Suspect Interrogation Record\nSuspect: ����(Prisoner No.: 243AD265)\nIn regard to the monster above, ^2EA4FFthe charges include taking of bribery, embezzlement, violence.^000000\nOn day ������, Paladin ���� in the Royal Crusader Office had Crusader ���� participate and informed the suspect that he/she has the right to remain silent to interrogate the suspect. What is set forth below is the statement of the suspect.	嫌疑人訊問紀錄\n嫌疑人：■■■■（囚犯編號：243AD265）\n上述人等^2EA4FF涉嫌收受賄賂、侵占公款、暴力行為。^000000\n■■■■■■日，皇家十字軍辦公室的聖殿十字軍■■■■，在十字軍■■■■陪同下，告知嫌疑人享有緘默權後進行訊問。以下為嫌疑人的陳述。
+say	It's all colored in black except a few modifiers and it's illegible.	除了幾個修飾語之外全被塗黑了，根本無法辨認。
+say	Suspect Interrogation Record\nSuspect: ����(Prisoner No.: 267BD184)\nIn regard to the monster above, ^2EA4FFthe charges include marriage fraud and marriage scam.^000000\nOn day ������, Paladin ���� in the Royal Crusader Office had Crusader ���� participate and informed the suspect that he/she has the right to remain silent to interrogate the suspect. What is set forth below is the statement of the suspect.	嫌疑人訊問紀錄\n嫌疑人：■■■■（囚犯編號：267BD184）\n上述人等^2EA4FF涉嫌婚姻詐欺、騙婚。^000000\n■■■■■■日，皇家十字軍辦公室的聖殿十字軍■■■■，在十字軍■■■■陪同下，告知嫌疑人享有緘默權後進行訊問。以下為嫌疑人的陳述。
+say	Suspect Interrogation Record\nSuspect: ����(Prisoner No.: 265CM154)\nIn regard to the monster above, ^2EA4FFthe charge includes the corruption of public morals.^000000\nOn day ������, Paladin ���� in the Royal Crusader Office had Crusader ���� participate and informed the suspect that he/she has the right to remain silent to interrogate the suspect. What is set forth below is the statement of the suspect.	嫌疑人訊問紀錄\n嫌疑人：■■■■（囚犯編號：265CM154）\n上述人等^2EA4FF涉嫌妨害善良風俗。^000000\n■■■■■■日，皇家十字軍辦公室的聖殿十字軍■■■■，在十字軍■■■■陪同下，告知嫌疑人享有緘默權後進行訊問。以下為嫌疑人的陳述。
+say	Suspect Interrogation Record\nSuspect: ����(Prisoner No.: 243DV17)\nIn regard to the monster above, ^2EA4FFthe charge includes ����.^000000\nOn day ������, Paladin ���� in the Royal Crusader Office had Crusader ���� participate and informed the suspect that he/she has the right to remain silent to interrogate the suspect. What is set forth below is the statement of the suspect.	嫌疑人訊問紀錄\n嫌疑人：■■■■（囚犯編號：243DV17）\n上述人等^2EA4FF涉嫌■■■■。^000000\n■■■■■■日，皇家十字軍辦公室的聖殿十字軍■■■■，在十字軍■■■■陪同下，告知嫌疑人享有緘默權後進行訊問。以下為嫌疑人的陳述。
+say	Suspect Interrogation Record\nSuspect: ����(Prisoner No.: 95EB72)\nIn regard to the monster above, ^2EA4FFthe charges include property damage and town invasion.^000000\nOn day ������, Paladin ���� in the Royal Crusader Office had Crusader ���� participate and informed the suspect that he/she has the right to remain silent to interrogate the suspect. What is set forth below is the statement of the suspect.	嫌疑人訊問紀錄\n嫌疑人：■■■■（囚犯編號：95EB72）\n上述人等^2EA4FF涉嫌毀損財物、入侵城鎮。^000000\n■■■■■■日，皇家十字軍辦公室的聖殿十字軍■■■■，在十字軍■■■■陪同下，告知嫌疑人享有緘默權後進行訊問。以下為嫌疑人的陳述。
+say	Suspect Interrogation Record\nSuspect: ����(Prisoner No.: 117FM188)\nIn regard to the monster above, ^2EA4FFthe charge includes hysteria and emotional blowup^000000\nOn day ������, Paladin ���� in the Royal Crusader Office had Crusader ���� participate and informed the suspect that he/she has the right to remain silent to interrogate the suspect. What is set forth below is the statement of the suspect.	嫌疑人訊問紀錄\n嫌疑人：■■■■（囚犯編號：117FM188）\n上述人等^2EA4FF涉嫌歇斯底里、情緒失控^000000\n■■■■■■日，皇家十字軍辦公室的聖殿十字軍■■■■，在十字軍■■■■陪同下，告知嫌疑人享有緘默權後進行訊問。以下為嫌疑人的陳述。
+say	Suspect Interrogation Record\nSuspect: ����(Prisoner No.: 103GD214)\nIn regard to the monster above, ^2EA4FFthe charges include property damage and town invasion.^000000\nOn day ������, Paladin ���� in the Royal Crusader Office had Crusader ���� participate and informed the suspect that he/she has the right to remain silent to interrogate the suspect. What is set forth below is the statement of the suspect.	嫌疑人訊問紀錄\n嫌疑人：■■■■（囚犯編號：103GD214）\n上述人等^2EA4FF涉嫌毀損財物、入侵城鎮。^000000\n■■■■■■日，皇家十字軍辦公室的聖殿十字軍■■■■，在十字軍■■■■陪同下，告知嫌疑人享有緘默權後進行訊問。以下為嫌疑人的陳述。
+say	Suspect Interrogation Record\nSuspect: ����(Prisoner No.: 55HK115)\nIn regard to the monster above, ^2EA4FFthe charges include fake experience certificates, fraud^000000\nOn day ������, Paladin ���� in the Royal Crusader Office had Crusader ���� participate and informed the suspect that he/she has the right to remain silent to interrogate the suspect. What is set forth below is the statement of the suspect.	嫌疑人訊問紀錄\n嫌疑人：■■■■（囚犯編號：55HK115）\n上述人等^2EA4FF涉嫌偽造經歷證明、詐欺^000000\n■■■■■■日，皇家十字軍辦公室的聖殿十字軍■■■■，在十字軍■■■■陪同下，告知嫌疑人享有緘默權後進行訊問。以下為嫌疑人的陳述。
+say	This is the final chapter.	這是最後一章。
+say	[Royal Chef]\nThe Head Chef has been waiting for you. He is enraged now!\nGo to the kitchen now!	[王室廚師]\n大廚一直在等你，他現在氣炸了！\n快去廚房！
+say	[Royal Chef]\nI am living in a whirl of business!\nI have been seeing too many people these days that I am even confused about the familiar faces now.	[王室廚師]\n我忙得團團轉！\n最近見了太多人，連熟面孔都搞混了。
+say	[Royal Chef]\nI am sorry about the misunderstanding.\nI have been badgered by the Head Chef too much... Haha...	[王室廚師]\n抱歉誤會你了。\n我被大廚催得太緊了……哈哈……
+say	[Royal Chef]\nHey, you! I have been looking for you!\nWhat are you doing here?	[王室廚師]\n喂，你！我一直在找你！\n你在這裡做什麼？
+say	[Head Chef]\nArgh!\nWhen will this special assistant chef arrive here?	[大廚]\n啊啊！\n那個特別助理廚師到底什麼時候才會來？
+say	[Head Chef]\nArgh!\nWhen will this special's assistant chef arrive here?	[大廚]\n啊啊！\n那個特別助理廚師到底什麼時候才會來啊？
+say	[Head Chef]\nOf course!\nThe food for the banquet is perfect!	[大廚]\n當然！\n宴會的料理完美無缺！
+say	[Head Chef]\nMore!\nMore!\nMore!\nMuch more!\nI want to satisfy the guests!	[大廚]\n還要更多！\n更多！\n更多！\n再多更多！\n我要讓客人們心滿意足！
+say	[Head Chef]\nI can't just let go of the banquet of my life this fabulously!\nIt should be more fabulous!\nNo, much more fabulous!	[大廚]\n我人生中的大宴會，怎麼能就這樣普普通通地結束！\n應該要更豪華！\n不，要豪華得多！
+say	[Head Chef]\nHum...\nI won't be satisfied if it was not miraculously luxurious and superlatively fabulous!	[大廚]\n嗯……\n不是奇蹟般奢華、極致豪華的話，我是不會滿意的！
+say	[Royal Chef Apprentice[Royal Chef]\nHead Chef!\nWe have a guest for you, Head Chef...	[王室廚師]\n大廚！\n有位客人要找您，大廚……
+say	[Head Chef]\nYou are late!\nHow can you be so late when we don't even have a second to spare!	[大廚]\n你遲到了！\n我們連一秒都不能浪費，你怎麼還敢這麼晚來！
+say	[Head Chef]\nI would have placed you in the Poring Range for a week!\nBut today is a special day. So I'll punish you later!	[大廚]\n本來應該罰你去顧波利爐灶一個禮拜！\n不過今天是特別的日子，處罰以後再說！
+menu	Ask about the situation.	詢問狀況。
+say	[Head Chef]\nIt is not the most important thing now!\nLet's stop talking and make the banquet more fabulous!	[大廚]\n那不是現在最重要的事！\n少說廢話，讓宴會變得更豪華吧！
+say	[Head Chef]\nGo to the empty spot and get prepared to cook!	[大廚]\n到空的位置去準備料理！
+say	[Head Chef]\nOnce you prepare a piece of Griffon meat... You need to pour the sauce... What?\nThe sauce... Eh?	[大廚]\n準備好一塊獅鷲獸肉之後……要淋上醬汁……什麼？\n醬汁……咦？
+say	[Head Chef]\nWait a minute!\nThe sauce is gone! Unbelievable!\nWe cannot do anything without the sauce!	[大廚]\n等一下！\n醬汁沒了！真不敢相信！\n沒有醬汁什麼都做不成！
+say	[Head Chef]\nYou! The new assistant!\nGo get the sauce from Oriental Oyster the sauce master!	[大廚]\n你！新來的助手！\n去找調味師東方生蠔拿醬汁來！
+say	[Head Chef]\nNow! Quick!\nHurry up!	[大廚]\n現在！快！\n動作快！
+say	[Head Chef]\nIsn't the sauce ready?\nGo get the sauce from Oriental Oyster the sauce master!	[大廚]\n醬汁還沒好嗎？\n去找調味師東方生蠔拿醬汁來！
+say	[Head Chef]\nOh!\nThis exquisite taste made by the master!\nIt is perfect!	[大廚]\n喔！\n這就是大師調出來的絕妙滋味！\n完美！
+say	[Head Chef]\nLet's start cooking now!\nGo to the empty spot and get prepared.	[大廚]\n現在開始料理吧！\n到空的位置去準備。
+say	[Head Chef]\nNow, you can bring this to the kitchen. That is the only thing left to do!	[大廚]\n好，你可以把這個端到廚房了，只剩這件事要做了！
+say	[Head Chef]\nWhat are you waiting for!\nRun to the dining room with this dish!	[大廚]\n還在等什麼！\n快把這道菜送到餐廳去！
+say	[Head Chef]\nA Royal Chef must be able to fill the empty plates as fast as possible!	[大廚]\n王室廚師必須盡快把空盤子填滿才行！
+say	[Head Chef]\nArghhhh!\nThe mind for cooking!\nThe mind of the queen!	[大廚]\n啊啊啊啊！\n料理之心！\n女王之心！
+say	[Head Chef]\nWith the blazing spirit of mine!\nI'll make the best dish!	[大廚]\n用我熊熊燃燒的鬥志！\n做出最棒的料理！
+say	- You have too many items in possession.\nPlease organize your inventory and try again. -	- 身上的物品太多。\n請整理物品欄後再試一次。 -
+say	[Head Chef]\nArghhhhh!\nI am sorry!	[大廚]\n啊啊啊啊啊！\n對不起！
+say	[Head Chef]\nI thought you were the new assistant chef who was supposed to come. I am sorry about all the trouble!	[大廚]\n我還以為你是那個應該要來的新助理廚師。給你添了這麼多麻煩，真是對不起！
+say	[Head Chef]\nI have scolded the one who has brought you, hero. Please forgive us!	[大廚]\n英雄，我已經把帶你來的那傢伙罵了一頓，請原諒我們！
+say	[Head Chef]\nHowever, you really seem to have a true talent in cooking!\nGrilled Griffon!\nIt was delicious!	[大廚]\n不過，你似乎真的很有料理天分！\n烤獅鷲獸！\n真是太美味了！
+say	[Head Chef]\nI hope to be able to cook with you again!	[大廚]\n希望還能再跟你一起做菜！
+say	[Head Chef]\nThis is not the time!\nRush to the dining room before the food goes cold!	[大廚]\n現在不是說這個的時候！\n趁菜還沒涼，快送去餐廳！
+say	[Head Chef]\nHaha, I've been waiting for you!	[大廚]\n哈哈，我等你好久了！
+say	[Head Chef]\nLet's not waste time and start cooking now!\nGo to the empty spot and get prepared.	[大廚]\n別浪費時間了，現在就開始料理吧！\n到空的位置去準備。
+say	[Head Chef]\nArgh!\nTake a rest now!	[大廚]\n啊！\n現在先休息吧！
+say	[Head Chef]\nIf I push you too hard, I would be in trouble!	[大廚]\n要是把你操得太累，我可就麻煩了！
+say	[Head Chef]\nAs each dish has the best moment to tastes it, each person has the best time to engage in cooking!	[大廚]\n就像每道菜都有最好吃的時機，每個人也都有最適合下廚的時候！
+say	[Head Chef]\nYou there!\nYou are getting in the way!	[大廚]\n那邊的！\n你擋到路了！
+say	[Head Chef]\nNow... then!\nToday's main dish is the Grilled Griffon with the special sauce. The crust should be crunchy while the inside is juicy!	[大廚]\n那麼……開始吧！\n今天的主菜是淋上特製醬汁的烤獅鷲獸。外皮要酥脆，裡面要多汁！
+say	[Head Chef]\nSince it is a dish for the banquet!\nEach dish should look and taste exactly the same! Don't forget!	[大廚]\n因為這是宴會的料理！\n每一盤的外觀和味道都必須一模一樣！別忘了！
+say	[Head Chef]\nTake a good look at what I do now, and do exactly the same!	[大廚]\n仔細看好我現在怎麼做，然後照做一遍！
+say	[Head Chef]\nYap!	[大廚]\n嘿呀！
+say	[Head Chef]\nHumph!	[大廚]\n哼！
+say	[Head Chef]\nWhoa!	[大廚]\n喝啊！
+say	[Head Chef]\nBam!	[大廚]\n砰！
+say	[Head Chef]\nHahahaha!\nAn excellent Grilled Griffon DX is made!	[大廚]\n哈哈哈哈！\n極品烤獅鷲獸DX完成了！
+say	[Oriental Oyster]\nHum... How savory!\nThe perfect combinations is just divine...	[東方生蠔]\n嗯……真香！\n這完美的搭配簡直是神來之筆……
+say	[Oriental Oyster]\nWhat?\nThe sauce ran out?	[東方生蠔]\n什麼？\n醬汁用完了？
+say	[Oriental Oyster]\nI am in trouble!\nYou don't know what the Head Chef would do if I am late...	[東方生蠔]\n糟糕了！\n要是我遲到，你不知道大廚會做出什麼事來……
+say	[Oriental Oyster]\nHum... I need to make the sauce fast.\nI am sorry to ask but would you help me with this?	[東方生蠔]\n嗯……我得趕快做醬汁。\n不好意思，可以請你幫我一下嗎？
+say	[Oriental Oyster]\nMy apprentice was sent to the medical office because he slipped on the sauce...	[東方生蠔]\n我的徒弟踩到醬汁滑倒，被送去醫務室了……
+say	[Oriental Oyster]\nI cannot stop stirring the sauce. You can bring me the ingredient as I say the name.	[東方生蠔]\n我不能停下攪拌醬汁的手。我說出材料名稱，你就把材料拿過來。
+say	[Oriental Oyster]	[東方生蠔]
+say	[Oriental Oyster]\nOh my...\nThe ingredient is like the life for a sauce.\nThere shouldn't be a mistake.	[東方生蠔]\n天啊……\n材料就是醬汁的生命，\n絕對不能出錯。
+say	[Oriental Oyster]\nThen, let's start over from the beginning!	[東方生蠔]\n那麼，我們從頭再來一次！
+say	[Oriental Oyster]\nBring me the ingredient!\nThe Head Chef is looking at me with the set of murderous eyes!	[東方生蠔]\n快把材料拿來！\n大廚正用殺氣騰騰的眼神盯著我！
+say	[Oriental Oyster]\nHum, very good!	[東方生蠔]\n嗯，很好！
+say	[Oriental Oyster]\nOh!\nVery good!\nThanks to you, I could make the perfect sauce!\nBring it to the Head Chef now!	[東方生蠔]\n喔！\n太好了！\n多虧有你，我才能做出完美的醬汁！\n現在快拿去給大廚！
+say	[Oriental Oyster]\nYou seem to be talented in sauce making.\nWhy don't you become a master sauce maker?	[東方生蠔]\n你好像很有調醬汁的天分，\n要不要乾脆當個調味大師？
+say	[Oriental Oyster]\nOh!\nVery good!\nThanks to you, I could make the perfect sauce!	[東方生蠔]\n喔！\n太好了！\n多虧有你，我才能做出完美的醬汁！
+say	[Oriental Oyster]\nI knew you would come again!\nThat is the magic of the sauce!	[東方生蠔]\n我就知道你還會再來！\n這就是醬汁的魔力啊！
+say	[Oriental Oyster]\nHow about making a fabulous sauce today?	[東方生蠔]\n今天要不要來做一份極品醬汁呢？
+say	[Oriental Oyster]\nOh my!\nThe palate is very important for a chef.\nWhen you are tired the palate doesn't work properly.	[東方生蠔]\n哎呀！\n味覺對廚師來說非常重要，\n人一累，味覺就不靈光了。
+say	[Oriental Oyster]\nYou seem very tired now.	[東方生蠔]\n你現在看起來很累。
+say	[Oriental Oyster]\nIf you want to make a perfect sauce, take some rest.	[東方生蠔]\n想做出完美的醬汁，就先休息一下吧。
+say	[Oriental Oyster]\nOh! You are here!\nDid you take a rest? How about making the sauce again?	[東方生蠔]\n喔！你來了！\n休息過了嗎？要不要再來做醬汁？
+say	[Oriental Oyster]\nI hope you don't waste your talent.\nWhy don't you become a master sauce maker?	[東方生蠔]\n希望你別浪費了自己的天分。\n要不要乾脆當個調味大師？
+say	First, bring me the ingredient for the refreshing flavor.	首先，把能帶來清爽風味的材料拿給我。
+say	Bring me the ingredient for the chewy texture.	把能帶來Q彈口感的材料拿給我。
+say	Bring me the ingredient that shines brightly.	把閃閃發亮的材料拿給我。
+say	First, bring me the ingredient for the soft taste.	首先，把能帶來柔和滋味的材料拿給我。
+say	[Oriental Oyster]\nYes! That's it!\nBring it to me!	[東方生蠔]\n對！就是那個！\n拿過來給我！
+say	[Oriental Oyster]\nArgh!\nThe sauce is ruined!	[東方生蠔]\n啊啊！\n醬汁毀了！
+say	[Oriental Oyster]\nWe cannot use this sauce now!\nWe should start again from the beginning!	[東方生蠔]\n這醬汁已經不能用了！\n得從頭再來一次！
+say	The juice made of fresh Muka\nIt is refreshing.	用新鮮摩卡做成的果汁，\n非常清爽。
+say	Jelly made of chewy Poring\nIt emphasizes the chewy texture...	用Q彈波利做成的果凍，\n能突顯Q彈的口感……
+say	The powder made of Shining Plant\nIt adds some sparkles to the dish.	用光芒草做成的粉末，\n能讓料理閃閃發亮。
+say	Giantaurus Milk Butter\nIt tastes surprisingly soft.	吉安陶洛斯牛奶奶油，\n吃起來出乎意料地柔和。
+say	[Dishwasher]\nI wash the dishes again... Again... Again...\nAnd it never ends!	[洗碗工]\n洗了又洗……洗了又洗……再洗……\n永遠都洗不完！
+say	[Dishwasher]\nHowever, this is the fate of a Dishwasher!	[洗碗工]\n不過，這就是洗碗工的宿命！
+say	[Dishwasher]\nIt is a fate!\nI have to endure it!	[洗碗工]\n這是宿命！\n我必須忍耐！
+say	[Dishwasher]\nPlease bring me!\nMore dishes to wash!	[洗碗工]\n請拿過來給我！\n更多要洗的盤子！
+say	[Dishwasher]\nI'll get over it!\nMy fate!	[洗碗工]\n我一定會克服的！\n我的宿命！
+say	[Dishwasher]\nHahaha... It is a new plate.\nI'll make it squeaky clean like this!	[洗碗工]\n哈哈哈……是新的盤子。\n我會像這樣把它洗得亮晶晶的！
+say	[Dishwasher]\nOh... The Head Chef has been looking for you.\nIs there any problem?	[洗碗工]\n喔……大廚一直在找你。\n出了什麼問題嗎？
+say	[Dishwasher]\nOh! Are you here to help me again?\nIsn't a clean dish makes you feel clean?	[洗碗工]\n喔！你又來幫我了嗎？\n盤子乾乾淨淨的，心情是不是也跟著清爽起來？
+say	[Dishwasher]\nWell, I guess it is just normal to feel that way!\nWith that spirit! Please bring me 15 more dishes to wash!	[洗碗工]\n嗯，有這種感覺是很正常的！\n就用這股幹勁！請再拿15個要洗的盤子來給我！
+say	[Dishwasher]\nPlease be careful with them, since those are some precious dishes!	[洗碗工]\n那些都是很珍貴的盤子，請小心拿！
+say	[Dishwasher]\nPlease bring me!\nPlease bring me about 15 more dishes to wash!	[洗碗工]\n請拿過來給我！\n請再拿大約15個要洗的盤子來給我！
+say	[Dishwasher]\nDon't push yourself too hard.\nWhy don't you go take a rest and come back tomorrow?	[洗碗工]\n別太勉強自己了。\n要不要先去休息，明天再來？
+say	[Dishwasher]\nThank you for helping me last time!\nIt is very important to take enough rest after work.	[洗碗工]\n謝謝你上次幫我！\n工作完好好休息是很重要的。
+say	[Dishwasher]\nArgh!	[洗碗工]\n啊啊！
+say	[Dishwasher]\nThe housewife's eczema is back in action in my right hand!	[洗碗工]\n我右手的富貴手又發作了！
+say	[Dishwasher]\nHode Cream!\nPlease give me the Hode Cream!\nArghhhhh!	[洗碗工]\n蚯蚓乳霜！\n請給我蚯蚓乳霜！\n啊啊啊啊啊！
+say	[Chef]\nMy cooking was perfect!	[廚師]\n我的料理完美無缺！
+say	[Chef]\nI cannot believe that I am able to cook with the Head Chef!\nIt feels like I am dreaming!	[廚師]\n真不敢相信我能跟大廚一起做菜！\n簡直像在做夢一樣！
+say	[Chef]\nDelicious!	[廚師]\n好吃！
+say	[Chef]\nI prefer to have it with salt than sugar!	[廚師]\n比起加糖，我比較喜歡加鹽！
+say	[Chef]\nThe best way to taste it is to taste it as it is! The best flavor is the flavor of the ingredient itself!	[廚師]\n最好的品嚐方式就是原汁原味！最棒的味道就是食材本身的味道！
+say	[Chef]\nDear Head Chef! Please marry me!	[廚師]\n親愛的大廚！請和我結婚！
+say	[Mark]\nHello.{*}.\nAre you having a good time?\nMay I help you?	[馬克]\n你好，{*}。\n玩得開心嗎？\n有什麼需要幫忙的嗎？
+menu	Tell him about Tamarin.	告訴他塔莫琳的事。
+say	[Mark]\nOh!\nHe...\nHe was making fun of me for working here! How great!	[馬克]\n喔！\n她……\n她之前還笑我在這裡工作呢！真是太好了！
+say	[Mark]\nPlease tell him to work hard!\nHahahahaha!	[馬克]\n請轉告她要好好努力！\n哈哈哈哈哈！
+say	[Alice]\nOh, Tamarin must be the friend who often goes missing, right?	[愛麗絲]\n喔，塔莫琳就是那個常常失蹤的朋友吧？
+say	[Mark]\n{*}, please tell Tamarin that.\nI hope to be able to get away from the preparation duty for the banquet.	[馬克]\n{*}，請幫我轉告塔莫琳。\n真希望我也能擺脫宴會的準備工作。
+say	[Mark]\nHello. {*}.\nAre you having a good time?\nMay I help you?	[馬克]\n你好，{*}。\n玩得開心嗎？\n有什麼需要幫忙的嗎？
+say	[Alice]\nMark! You shouldn't put it there. Put it here...\nSince we are working at the palace, we shouldn't overlook even the tiniest thing!	[愛麗絲]\n馬克！那個不能放那裡，要放這裡……\n我們是在王宮裡工作，再小的事都不能疏忽！
+say	[Alice]\nHum... I know you are busy, but you shouldn't just make people work for no good reason since it is the business of the palace.	[愛麗絲]\n嗯……我知道大家很忙，但這是王宮的工作，不能隨便沒來由地叫人做事。
+say	[Alice]\nI'll tell them about it. Would you let Tamarin know?\nThe preparation for the banquet doesn't end until the banquet is over.	[愛麗絲]\n我會跟他們說的。可以請你轉告塔莫琳嗎？\n宴會的準備工作，要到宴會結束才會結束。
+say	[Alice]\nOh! How did it go?\nWell, anything can happen when everyone is so busy.\nHahaha.	[愛麗絲]\n喔！結果怎麼樣？\n唉，大家都這麼忙，發生什麼事都不奇怪。\n哈哈哈。
+say	[Magi]\nHe... Hello...	[瑪基]\n你……你好……
+say	[Magi]\nAh...\nMark must be...	[瑪基]\n啊……\n馬克他應該……
+say	[Magi]\nI met him on the stairs over there.\nHe... He was busy that I couldn't talk to him much...	[瑪基]\n我在那邊的樓梯遇到他。\n他……他很忙，所以我沒能跟他多聊……
+say	[Magi]\nIt... It was great!\nWhoa...	[瑪基]\n真……真是太棒了！\n哇……
+say	[Magi]\n...I guess it was no accident; it was inevitable...	[瑪基]\n……我想那不是偶然，而是必然……
+say	[Dyu]\nYo! Who's this!\n{*}!\nNice to see you again!	[杜利安]\n唷！這是誰啊！\n{*}！\n又見面了，真高興！
+say	[Dyu]\nWhat a great banquet?\nThe food is delicious as well!\n{*}, have you tried the Grilled Griffon!\nIt was awesome!	[杜利安]\n這宴會真棒吧？\n食物也好好吃！\n{*}，你吃過烤獅鷲獸了嗎？\n超讚的！
+say	[Dyu]\nEh?\nNo wonder he wasn't coming back!\nSince he often goes missing, I didn't give it much thought.	[杜利安]\n咦？\n難怪她一直沒回來！\n她常常失蹤，所以我也沒多想。
+say	[Dyu]\nSince Mark is working here as well. Why don't we ask him?	[杜利安]\n馬克也在這裡工作，我們去問問他吧？
+say	[Dyu]\nOh, I was caught by his brother.\nI was dragged here by force...	[杜利安]\n喔，我被他哥哥抓到了，\n是被硬拖來這裡的……
+say	[Dyu]\nI think I have seen Mark...\nWhere.... Where was it?	[杜利安]\n我好像有看到馬克……\n在哪裡……是在哪裡呢？
+say	[Dyu]\nMagi, where did we see Mark?	[杜利安]\n瑪基，我們是在哪裡看到馬克的？
+say	[Dyu]\nDid you hear?\nMark is on the stairs. Go up there and see him.	[杜利安]\n聽到了嗎？\n馬克在樓梯那邊，上去找他吧。
+say	[Dyu]\nHaha!\nHow unlucky is Mark for working in the banquet held for the heroes!	[杜利安]\n哈哈！\n在為英雄舉辦的宴會上工作，馬克還真倒楣！
+say	[Tamarin]\nHaaaaaaa!\nWhat is going on...	[塔莫琳]\n哈啊啊啊啊啊！\n這到底是怎麼回事……
+say	[Tamarin]\nOh...{*}, is that you?\nI wondered if you would come since the heroes from all over the places were supposed to attend the banquet.	[塔莫琳]\n喔……{*}，是你嗎？\n各地的英雄都會來參加宴會，我還在想你會不會來呢。
+say	[Tamarin]\nAre you enjoying the banquet...\n...Wait! You appear to be...	[塔莫琳]\n宴會玩得開心嗎……\n……等等！你看起來好像……
+say	[Tamarin]\nNo way!\n{*}, did that happen to you too?	[塔莫琳]\n不會吧！\n{*}，你也碰上這種事了？
+say	[Tamarin]\nWhen I was looking around to find more food for Dyu, someone took me to the Head Chef and made me work there!	[塔莫琳]\n我在到處找更多食物要給杜利安的時候，有人把我帶去見大廚，叫我在那裡工作！
+say	[Tamarin]\nThey were so busy preparing for the banquet that I had no time to explain... And I ended up...	[塔莫琳]\n他們忙著準備宴會，我根本沒時間解釋……結果就……
+say	[Tamarin]\nHaha... They were just so busy that I couldn't just quit working...\nHaha... Hahahahaha...	[塔莫琳]\n哈哈……大家都那麼忙，我也不好意思就這樣不做……\n哈哈……哈哈哈哈哈……
+say	[Tamarin]\nI think it is too late for me...\nHahahaha...	[塔莫琳]\n我想我已經太遲了……\n哈哈哈哈……
+say	[Tamarin]\nIf you find Dyu in the Banquet Hall, please tell him that I won't be able to go back with food since I am too busy.\nHahahahaha...	[塔莫琳]\n如果你在宴會廳看到杜利安，請告訴他我太忙了，沒辦法帶食物回去。\n哈哈哈哈哈……
+say	[Tamarin]\n...Phew, that is my sister.\nWell then.{*}, why don't you come with me to enjoy the banquet...	[塔莫琳]\n……呼，不愧是姊姊。\n那麼，{*}，要不要跟我一起去享受宴會……
+say	[Tamarin]\n...I guess we should finish what we have been doing!	[塔莫琳]\n……我看我們還是先把手上的事做完吧！
+say	[Tamarin]\nI should bring the used dishes to the kitchen.\nIt would take less time if we do it together. Let's finish it and go eat something delicious!	[塔莫琳]\n我得把用過的盤子拿回廚房。\n兩個人一起做會快一點。做完我們就去吃好吃的吧！
+say	[Tamarin]\nI guess we should finish what we have been doing!	[塔莫琳]\n我看我們還是先把手上的事做完吧！
+say	[Tamarin]\nHum... What am I supposed to do next...	[塔莫琳]\n嗯……接下來我該做什麼呢……
+say	[Tamarin]\nWhoa...{*}, thank you.\nNow I have some room to breathe...	[塔莫琳]\n哇……{*}，謝謝你。\n現在總算能喘口氣了……
+say	[Tamarin]\nOh... It was just impossible for me to quit...\nWhen I was about to leave after reporting to the Head Chef, I was caught by Mark' brother.	[塔莫琳]\n喔……我根本沒辦法不做……\n我向大廚報告完正要離開，就被馬克的哥哥抓到了。
+say	[Tamarin]\nI guess it would make my life much easier if I just give up.	[塔莫琳]\n我看乾脆放棄，日子還會輕鬆一點。
+say	A tasty-looking Grilled Griffon.	看起來很好吃的烤獅鷲獸。
+say	Place the dish carefully on the surface.	小心地把盤子放在桌上。
+say	[Skia]\nHello.\nYou must be the hero whom everyone talks about.\nI am honored to meet you.	[斯基亞]\n你好。\n你一定就是大家都在談論的那位英雄吧。\n很榮幸見到你。
+say	[Spica]\nAre you invited to the banquet?\nThis place is not the Banquet Hall.	[史皮卡]\n你是受邀來參加宴會的嗎？\n這裡不是宴會廳喔。
+say	[Spica]\nYou must be {*} whom everyone talks about.\nThank you for visiting us.\nI am Spica of the Nerius family.	[史皮卡]\n你一定就是大家都在談論的{*}吧。\n謝謝你來拜訪我們。\n我是奈裏烏思家族的史皮卡。
+say	[Skia]\nI am Skia.\nNice to meet you.	[斯基亞]\n我是斯基亞。\n很高興認識你。
+say	[Spica]\nAnd he is my bodyguard.	[史皮卡]\n他是我的保鑣。
+say	[Crux]\nMy name is Crux Findel.\nI am learning swordsmanship in the Nerius family.	[克魯斯]\n我叫克魯斯．帕茵得，\n在奈裏烏思家族學習劍術。
+say	[Spica]\nOur mother, the current head of the family, is supposed to be here.\nHowever, since many heroes like you,{*}, are said to attend this banquet,	[史皮卡]\n本來應該是我們的母親，也就是現任家主來這裡的。\n不過聽說有很多像{*}你這樣的英雄會參加這場宴會，
+say	[Spica]\nOur mother let us come here to meet and learn from them.	[史皮卡]\n母親就讓我們來這裡和他們見面，向他們學習。
+menu	Where is the candidate for the throne?	王位候選人在哪裡？
+say	[Spica]\nOh, you must be invited as the observer to the ritual...\nI see.	[史皮卡]\n喔，你一定是受邀來見證儀式的吧……\n原來如此。
+say	[Spica]\nErich is in the royal library.\nI guess he could be looking for blueprints of some sort which interest him.	[史皮卡]\n艾瑞希在王室圖書館。\n我猜他大概在找什麼他感興趣的設計圖吧。
+say	[Spica]\nNerius is not interested in the throne.\nErich didn't have to participate in the Royal Assembly.	[史皮卡]\n奈裏烏思家族對王位沒興趣，\n艾瑞希根本不需要參加王室會議。
+say	[Spica]\nSince he is just a candidate merely for effect, he must be doing what he wants to do now.	[史皮卡]\n他只是個做做樣子的候選人，現在一定在做他自己想做的事。
+menu	Why aren't you interested in the throne?	你們為什麼對王位沒興趣？
+say	[Spica]\nIt is one of the characteristics of the Nerius.\nThe family is led by women for generations. Therefore, we turn out more queens than kings.	[史皮卡]\n這是奈裏烏思家族的特色之一。\n我們家族世世代代都由女性當家，所以出的女王比國王還多。
+say	[Spica]\nIf Erich hasn't come forth, one of us, Skia and I would have been elected as a candidate for the queen.	[史皮卡]\n要是艾瑞克沒有站出來，我和斯基亞之中就會有一個人被選為女王候選人。
+say	[Spica]\nOur mother didn't like it.\nThat's why Erich became a candidate for the throne. Poor cousin...	[史皮卡]\n母親不喜歡那樣，\n所以艾瑞克才成了王位候選人。可憐的堂弟……
+say	[Spica]\nWell, I guess that's enough information about our family.\nHave you exchanged greetings with all other families?	[史皮卡]\n好了，我們家族的事就說到這裡吧。\n你和其他家族都打過招呼了嗎？
+say	[Spica]\nSince freedom doesn't come often for us, I tend to enjoy it as much as possible.\nSo...	[史皮卡]\n我們難得有自由，所以我總是盡情享受。\n所以……
+say	[Skia]\nWhy don't you enjoy it with us?\nI believe the lord of the Heine family would make a good friend too.	[斯基亞]\n要不要跟我們一起玩？\n我相信海涅家族的大人也會是個好朋友。
+say	[Spica]\nSkia, my beloved twin.\nYou need to learn to speak more elegantly.	[史皮卡]\n斯基亞，我親愛的雙胞胎妹妹，\n妳得學著說話優雅一點。
+say	[Spica]\nAnyways, what I want to say is that\nthe Nerius family is always open to you,{*}, so please visit us\nanytime you want.	[史皮卡]\n總之，我想說的是，\n奈裏烏思家族隨時歡迎{*}你，\n想來的時候隨時都可以來找我們。
+say	[Spica]\nI guess other families must be ready by now and about to move soon.\nWe may have some time to spare.	[史皮卡]\n其他家族現在應該都準備好，快要動身了。\n我們或許還有點空閒時間。
+say	[Spica]\n{*}, why don't you go back to your room and wait for the message?	[史皮卡]\n{*}，你要不要先回房間等消息？
+say	[Spica]\nWhy don't you go visit other families if you have not visited them all?	[史皮卡]\n如果還沒拜訪完其他家族，要不要先去拜訪看看？
+say	[Spica]\nWe must get prepared for the Banquet now. We need some time to dress up.	[史皮卡]\n我們現在得準備參加宴會了，打扮需要一點時間。
+say	[Spica]\nI'll send you a formal invitation to make up for this.	[史皮卡]\n我會寄一份正式的邀請函給你，當作補償。
+say	[Spica]\nI have heard the story briefly from Skia.\nLord Nyhill must have a constitutional weakness for alcohol.	[史皮卡]\n我從斯基亞那裡大概聽說了。\n尼西大人一定是天生不勝酒力。
+say	[Spica]\nYou are not hiding anything, right?	[史皮卡]\n你沒有隱瞞什麼吧？
+menu	I saw someone suspicious.	我看到一個可疑的人。
+say	[Spica]\nYou are lying.\nI have to let the elders know about this anyway.	[史皮卡]\n你在說謊吧。\n反正我也得把這件事告訴長輩們。
+say	[Spica]\nI wonder if the old folks would hear me out though.	[史皮卡]\n只是不知道那些老人家肯不肯聽我說。
+say	[Spica]\nSkia told me something similar to that.\nCrux didn't find out much.	[史皮卡]\n斯基亞也跟我說了類似的事，\n克魯斯那邊倒是沒查到什麼。
+say	[Spica]\nI guess some shady characters must have mixed in with the bunch of temporary employees hired for the banquet.	[史皮卡]\n我猜，為宴會雇用的那一大群臨時工裡，一定混進了一些來路不明的傢伙。
+say	[Spica]\n...Anyways, I guess we have to warn the elders about this.	[史皮卡]\n……總之，我看得先提醒長輩們這件事。
+say	[Spica]\nSorry about all the trouble.\nHow unlucky of you to be involved in this mess.	[史皮卡]\n給你添了這麼多麻煩，真抱歉。\n被捲進這攤渾水，你也真是倒楣。
+say	[Spica]\nWell, I am not doing well either.\nThe royal family is focusing on finding out who is pulling the strings.	[史皮卡]\n唉，我的處境也不太好。\n王室家族現在一心只想找出幕後黑手。
+say	[Spica]\n...All they can do is to sort out the puppets infiltrated into the palace.\nBut it is better than doing nothing.\nNow... then.	[史皮卡]\n……他們能做的，也只有把混進王宮的傀儡揪出來而已。\n不過總比什麼都不做好。\n那麼……就這樣。
+menu	Where is Skia?	斯基亞在哪裡？
+say	[Spica]\nShe went to hang out with Lord Nyhill!\nI don't know what she sees in the pretty boy with no substance.	[史皮卡]\n她去找尼西大人玩了！\n真不知道她看上那個空有外表的小白臉哪一點。
+say	[Spica]\nCould it be...\nCould it be that?\nIs she enchanted by his looks?\nCrux, you answer me!	[史皮卡]\n難道……\n難道是那樣？\n她被他的長相迷住了嗎？\n克魯斯，你回答我！
+say	[Crux]\nWha... What? Well...\nIt sounds plausible...\nBy the way, Lord Nyhill is under probation so he is not supposed to leave his room.	[克魯斯]\n什……什麼？這個嘛……\n聽起來很有可能……\n話說回來，尼西大人正在禁足中，應該不能離開房間才對。
+say	[Spica]\nWell, I stand corrected. She went to visit Nyhill in his room.\n...Isn't it the same thing?	[史皮卡]\n好吧，我更正。她是去尼西的房間找他了。\n……這不是一樣嗎？
+menu	Crux, cheer up...	克魯斯，打起精神來……
+say	[Crux]\nOh, are you leaving now?\nIt sure is wise of you to leave before the lady's head explodes.	[克魯斯]\n喔，你要走了嗎？\n趁小姐氣到爆炸之前離開，真是明智之舉。
+say	[Crux]\nSee you later.	[克魯斯]\n待會見。
+say	[Crux]\nDon't mind me.	[克魯斯]\n別在意我。
+say	[Nyhill]\nWe'd better move now since the situation doesn't look good.	[尼西]\n情況看起來不太妙，我們最好現在就行動。
+say	[Spica]\nYou are rather slow-footed.\nIt has been a while since I got the message that you came back.	[史皮卡]\n你的腳步還真慢。\n我收到你回來的消息已經有一陣子了。
+say	[Spica]\nI invited you for no special reason.\nSince they keep calling for meetings to discuss what has happened during the ritual.	[史皮卡]\n我邀你來也沒什麼特別的原因，\n只是他們一直開會在討論儀式上發生的事。
+say	[Spica]\nThere comes lord of the Heine family.\nYou seem to move around rather freely considering that you are under confinement.	[史皮卡]\n海涅家族的大人來了。\n以一個禁足中的人來說，你的行動倒是挺自由的嘛。
+say	[Nyhill]\n...?\n{*}, I have something to tell you.\nAnd about the confinement, it is OK as long as I stay in the western wing of the royal villa...	[尼西]\n……？\n{*}，我有事要跟你說。\n至於禁足，只要我待在王室別館的西翼就沒關係……
+say	[Nyhill]\nBy the way, Skia? What are you doing?\n.......	[尼西]\n話說回來，斯基亞？妳在做什麼？\n……
+say	[Spica]\nSkia?\nShe is not here now.	[史皮卡]\n斯基亞？\n她現在不在這裡喔。
+say	[Nyhill]\nOh, this must be it.\nThe shadow duty.\nWhat is going on?	[尼西]\n喔，原來如此。\n是影子的任務吧。\n發生什麼事了？
+say	[Skia]\n...How could you tell at a glance?\nI am busted.\nAm I a bad actress?	[斯基亞]\n……你怎麼一眼就看出來了？\n被拆穿了。\n我演得很差嗎？
+say	[Nyhill]\nEven if you are twins, you don't look exactly the same.\nI just noticed certain differences.	[尼西]\n就算是雙胞胎，也不會長得一模一樣。\n我只是注意到了一些差異。
+say	[Skia]\nReally? I am flattered though.\nI am glad that you have been looking at me, not Spica.	[斯基亞]\n真的嗎？不過我還真有點受寵若驚。\n很高興你看的是我，而不是史皮卡。
+menu	Why are you in that outfit?	妳為什麼穿成那樣？
+say	[Skia]\nHum... It is to protect Spica who will be the head of the Nerius family.\nSometimes, I stand forward instead of Spica.	[斯基亞]\n嗯……這是為了保護將來要當奈裏烏思家主的史皮卡。\n有時候，我會代替史皮卡站到前面。
+say	[Skia]\nWhile my sister learned what the head of the family must know from our mother,\nI learned to hide and fight.	[斯基亞]\n姊姊跟著母親學習家主必須知道的事，\n我則是學習如何隱藏和戰鬥。
+say	[Skia]\nThat is why people call me the shadow princess.\nIt is my first time attending an official event in the light.	[斯基亞]\n所以大家都叫我影子公主。\n這是我第一次在光天化日下參加正式的活動。
+say	[Skia]\nAnyways, I am filling in for Spica who has left to run some errands now.\nI need to show how she is attending the royal banquet with grace.	[斯基亞]\n總之，史皮卡現在出去辦事了，由我代替她。\n我得表現出她優雅出席王室宴會的樣子才行。
+say	[Nyhill]\nThanks to Lady Spica, I get to move around as much as I can now...	[尼西]\n多虧了史皮卡小姐，我現在才能盡量四處走動……
+say	[Nyhill]\nWhen will she come back?\nThe meeting of the representatives has been over...	[尼西]\n她什麼時候回來？\n代表會議已經結束了……
+menu	What brought you here?	你來這裡做什麼？
+say	[Nyhill]\nI have come to deliver you the message that there is a mission for you.	[尼西]\n我是來傳話的，有個任務要交給你。
+say	[Nyhill]\nTo be exact, I volunteered since I heard that you were visiting the Nerius family.	[尼西]\n說得準確一點，我是聽說你去拜訪奈裏烏思家族，才自告奮勇來的。
+say	[Skia]\nIt must be about the incident during the ritual, right?\nWhat does the hero have to do with the royal family's business?	[斯基亞]\n一定是儀式上發生的那件事吧？\n王室的事跟這位英雄有什麼關係？
+say	[Nyhill]\nWell, you can ask Spica later.\nShe was there in the meeting, you know.	[尼西]\n這個嘛，妳晚點可以問史皮卡。\n她也在會議現場。
+say	[Nyhill]\nThis conversation is getting too long.\nPlease go meet my grandfather and father first.	[尼西]\n話說得太久了。\n請先去見我的祖父和父親。
+say	[Nyhill]\nThey must be waiting for you.	[尼西]\n他們一定在等你。
+say	[Skia]\nHum... I see. I shall ask Spica to fill me in with the details when she comes back.	[斯基亞]\n嗯……我知道了。等史皮卡回來，我再請她把詳情告訴我。
+say	[Nyhill]\nThen, let's go.	[尼西]\n那麼，我們走吧。
+say	[Skia]\n{*}, please come to see me again later!	[斯基亞]\n{*}，之後請再來找我喔！
+say	[Skia]\nI have to wait for Spica's return and change clothes.\nI cannot leave now.	[斯基亞]\n我得等史皮卡回來換衣服，\n現在不能離開。
+say	[Skia]\nWhat would happen when I get out like this and encounter Spica on the way?\nWe will be in trouble.	[斯基亞]\n要是我就這樣出去，在路上碰到史皮卡怎麼辦？\n那可就麻煩了。
+say	[Ian]\nWhat are you doing here, you punk?\nGet out of here now before I call someone to drag you out!	[李安]\n你這小子在這裡做什麼？\n趁我還沒叫人把你拖出去之前，馬上給我出去！
+say	[Ian]\nHow did you get in here.\nOnly the people with permission are allowed to be here.	[李安]\n你是怎麼進來的？\n這裡只有經過許可的人才能進入。
+say	[Ian]\nGet out of here now before I call someone to drag you out!	[李安]\n趁我還沒叫人把你拖出去之前，馬上給我出去！
+say	[Ian]\nAre you the hero invited to the banquet? The Royal Assembly to be exact.\nNice to meet you. I am ^0000cdIan Walther^000000.	[李安]\n你就是受邀參加宴會的英雄嗎？說得準確一點，是王室會議。\n很高興認識你，我是^0000cd李安發特^000000。
+say	[Ian]\nAlthough ^0000cdthe Walther family doesn't participate in the Royal Assembly^000000, we are attending the banquet as one of the seven royal families.	[李安]\n雖然^0000cd發特家族沒有參加王室會議^000000，但我們還是以七大王室家族之一的身分出席宴會。
+say	[Ian]\nThis is the ^0000cdheir of the Walther family, Isenhonor^000000. He is my nephew.	[李安]\n這位是^0000cd發特家族的繼承人，阿伊建阿諾^000000，是我的姪子。
+say	[Ian]\nHe will be the head of the family as he attains adulthood this year. As of now, I am in charge of the family business.	[李安]\n他今年成年後就會成為家主。目前家族事務由我負責。
+say	[Isenhonor]\nHow do you do? I am ^0000cdIsenhonor Walther^000000.	[阿伊建阿諾]\n您好，我是^0000cd阿伊建 阿諾發特^000000。
+say	[{*}]\nWhy aren't you participating in the Royal Assembly when there is the heir?	[{*}]\n既然有繼承人，為什麼不參加王室會議呢？
+say	[Ian]\nI wonder of you know this, ^0000cdthe candidate from our family was involved in an unfortunate incident^000000 in the ^0000cdprevious Royal Assembly^000000.	[李安]\n不知道你是否知道，^0000cd我們家族的候選人捲入了一起不幸的事件^000000，就發生在^0000cd上一次王室會議^000000上。
+say	[Ian]\n^0000cdIsenarm^000000 who was the candidate for the throne acted violently all of a sudden. ^0000cdHe ended up being killed by the heir of the Geoborg family^000000.	[李安]\n當時的王位候選人^0000cd阿伊建阿姆^000000突然失控暴走，^0000cd最後被凱渥寶樂格家族的繼承人殺死了^000000。
+say	[Ian]\nAfter discussion, our family decided not to take part in the ^0000cdRoyal Assembly^000000 this time.	[李安]\n經過討論後，我們家族決定這次不參加^0000cd王室會議^000000。
+say	[Isenhonor]\n......	[阿伊建阿諾]\n……
+say	[Ian]\nWell then. I hope you enjoy the banquet. The banquet is held for you after all.	[李安]\n那麼，希望你享受這場宴會。畢竟這場宴會是為你們舉辦的。
+say	[{*}]\nYes. Thank you for sparing me some time.	[{*}]\n好的，謝謝您撥空見我。
+say	[Ian]\nAre you enjoying the banquet?\nI hope you enjoy the banquet since it is held for you.	[李安]\n宴會玩得開心嗎？\n這場宴會是為你們舉辦的，希望你玩得愉快。
+say	[Man from the Richard]\nLong time no see, Ian.	[理查家族的男子]\n好久不見了，李安。
+say	[Ian]\nWhy are you here? I thought we agreed ^0000cdnot to see each other ever again after the previous Royal Assembly^000000.	[李安]\n你怎麼會在這裡？我們不是說好^0000cd上次王室會議之後就再也不見面^000000了嗎？
+say	[Man from the Richard]\nI remember that, but the heir of your family has been busy these days.	[理查家族的男子]\n我記得，但你們家的繼承人最近可忙得很。
+say	[Man from the Richard]\nHe has been digging around so much that the story has reached me.\nNo one seems to pay much attention, but you never know.	[理查家族的男子]\n他到處打探，連我都聽到風聲了。\n雖然好像沒什麼人注意，但誰也說不準。
+say	[Ian]\nI told Isenhonor to ^0000cdstop investigating about his brother's death^000000.	[李安]\n我已經叫阿伊建阿諾^0000cd別再調查他哥哥的死因^000000了。
+say	[Man from the Richard]\nHe should. It would get us both in trouble if the fact that ^0000cdwe were going to kill the imperial candidate of the Geoborg family^000000 leaks out.	[理查家族的男子]\n他最好別再查了。要是^0000cd我們原本打算殺掉凱渥寶樂格家族的王位候選人^000000這件事洩漏出去，我們兩個都會有麻煩。
+say	[Ian]\nNo one knows about it, you know.\nThe ^0000cdplan was ruined ^000000as Isenarm was killed while acting violently.	[李安]\n沒有人知道那件事。\n阿伊建阿倫在暴走中被殺，^0000cd計畫也就落空了^000000。
+say	[Man from the Richard]\nI am sorry about your heir.	[理查家族的男子]\n你們家繼承人的事，我很遺憾。
+say	[Ian]\nI don't care who becomes the heir as long as he leads the family well.\nI don't understand why Isenarm who has behaved so well acted that way though...	[李安]\n只要能把家族帶好，誰當繼承人我都無所謂。\n只是我不明白，一向那麼規矩的阿伊建阿倫為什麼會做出那種事……
+say	[Ian]\nHe must have sensed something to act like than when he was about to be elected as the king... There is no way to find out now...\nGeoborg has been silent as well ever since, I hear.	[李安]\n就在他快要被選為國王的時候做出那種舉動，他一定是察覺到了什麼……如今已經無從得知了……\n聽說凱渥寶樂格家族從那之後也一直保持沉默。
+say	[Man from the Richard]\nYes, the word has it.	[理查家族的男子]\n是啊，大家都這麼說。
+say	[Ian]\nSince Isenarm was killed by Geoborg, ^0000cdthe Walther family has been excluded from the Royal Assembly^000000 this time.\nHe was a great boy. It is a shame since he was the perfect candidate for the throne.	[李安]\n因為阿伊建阿倫是被凱渥寶樂格家族殺死的，這次^0000cd發特家族被排除在王室會議之外^000000。\n他是個好孩子，也是最完美的王位候選人，真是可惜。
+say	[Man from the Richard]\nThe important thing is that as long as we both keep silent, the truth will remain unknown forever.\nThen, I guess we will never see each other again.	[理查家族的男子]\n重要的是，只要我們兩個都保持沉默，真相就會永遠石沉大海。\n那麼，我想我們不會再見面了。
+say	[Man from the Richard]\nMake sure to warn your heir not to dig around the incident, no more.\nIf it gets out, my family can deny it.	[理查家族的男子]\n記得警告你們家的繼承人，別再追查那件事了。\n就算事情傳出去，我們家族也可以否認。
+say	[Man from the Richard]\nHowever, you Ian will be in trouble as the same member of the family since there is no witness or proof left now.	[理查家族的男子]\n不過李安你就不同了。現在已經沒有任何證人或證據，身為同一個家族的人，你會有麻煩的。
+say	[Ian]\nAre you threatening me?	[李安]\n你是在威脅我嗎？
+say	[Man from the Richard]\nShh... You'd better keep your voice down. Your heir may hear you.\nI mean, we should be careful.	[理查家族的男子]\n噓……你最好小聲一點，小心你們家繼承人聽見。\n我是說，我們都該小心點。
+say	[Man from the Richard]\nWell, I cannot be absent for so long anyway. Let me head back now.	[理查家族的男子]\n好了，我也不能離開太久。我先回去了。
+say	[Ian]\nArgh... How dare...!\nI shouldn't have worked with him in the first place. I lost my poor nephew for nothing.	[李安]\n可惡……竟敢……！\n我一開始就不該跟他合作的。我那可憐的姪子就這樣白白犧牲了。
+say	[Isenhonor Walther]\nYou seem to have a lot of luggage. Are you OK?\nIt looks a lot and large.	[阿伊建 阿諾發特]\n你的行李好像很多，沒問題嗎？\n看起來又多又大。
+say	[Isenhonor Walther]\nHow about cutting down some?	[阿伊建 阿諾發特]\n要不要減少一些？
+say	[Isenhonor]\nYou must be an adventurer. Thank you for visiting this gloomy place.	[阿伊建阿諾]\n你一定是冒險家吧。謝謝你來到這個陰沉的地方。
+say	[Isenhonor]\nThe representative of our family is over there. I hope you have a good time then.	[阿伊建阿諾]\n我們家族的代表在那邊。那麼，祝你玩得愉快。
+say	[Isenhonor]\nWhat are you doing here? The Banquet Hall is over there.	[阿伊建阿諾]\n你在這裡做什麼？宴會廳在那邊。
+say	[{*}]\nI was sorry that I didn't get the time to talk to you then.	[{*}]\n那時沒能好好跟你聊聊，真是抱歉。
+say	[Isenhonor]\nWhat story? You mean the story of my brother being killed for his violent behavior? You seemed to hear it so eagerly. I hope you don't believe that bullshit.	[阿伊建阿諾]\n什麼事？你是說我哥哥因為暴走而被殺的事嗎？你那時好像聽得很認真。希望你別相信那些胡說八道。
+say	[{*}]\nOh, well...	[{*}]\n喔，這個嘛……
+say	[Isenhonor]\nI cannot believe that my brother has acted violently. Even if he did, there must have been a ^0000cdreason.^000000	[阿伊建阿諾]\n我不相信哥哥會失控暴走。就算他真的那麼做了，也一定有什麼^0000cd原因。^000000
+say	[Isenhonor]\nMy brother, he must have done it for something. No one knows the truth, but people seem to believe the gossip.	[阿伊建阿諾]\n我哥哥一定是為了某個目的才那麼做的。沒有人知道真相，大家卻好像都相信那些閒話。
+say	[{*}]\nIf you want to clear the name of your brother, you can investigate on your own.	[{*}]\n如果你想替哥哥洗刷污名，可以自己調查看看。
+say	[Isenhonor]\nI am trying. But ^0000cdthe elders of my family don't want me to dig out the dishonorable incident^000000.	[阿伊建阿諾]\n我正在試。但^0000cd家族的長輩們不希望我去翻那件不名譽的事^000000。
+say	[Isenhonor]\nAlso, it is impossible to meet ^0000cdErnst Geoborg^000000.	[阿伊建阿諾]\n而且，我也不可能見到^0000cd恩斯特．凱渥寶樂格^000000。
+say	[{*}]\nWouldn't he meet you?	[{*}]\n他不肯見你嗎？
+say	[Isenhonor]\nNo. any access to him is blocked.	[阿伊建阿諾]\n對，任何人都接近不了他。
+say	[Isenhonor]\nThe ^0000cdGuardian Knight^000000 and ^0000cdErnst Geoborg^000000 are the only people who know what has happened that day. However it is impossible to meet them. I don't know where to begin...	[阿伊建阿諾]\n知道那天發生了什麼事的，只有^0000cd守護騎士^000000和^0000cd恩斯特．凱渥寶樂格^000000。可是我根本見不到他們，真不知道該從哪裡著手……
+say	[{*}]\nA Guardian Knight? Did your brother have a Guardian Knight?	[{*}]\n守護騎士？你哥哥有守護騎士嗎？
+say	[Isenhonor]\nYes. Each member of the Walther family has a Guardian Knight. Our family is in overseas trade so that we often travel by ship.	[阿伊建阿諾]\n對。發特家族的每個成員都有一位守護騎士。我們家族經營海外貿易，常常要搭船出遠門。
+say	[Isenhonor]\nAs you know, the sailors are not a gentle bunch and we tend to carry money with us so that we are often threatened. We all have to bring Guardian Knights with us.	[阿伊建阿諾]\n你也知道，水手們都不是什麼溫和的人，我們又常帶著錢，所以常被威脅。我們出門都得帶著守護騎士。
+say	[{*}]\nWhere is your Guardian Knight then, Isenhonor?	[{*}]\n那阿伊建阿諾，你的守護騎士在哪裡？
+say	[Isenhonor]\nI am sick of Guardian Knights since my brother's Guardian Knight abandoned my brother and ran away. I don't want to call them Guardian Knights.	[阿伊建阿諾]\n哥哥的守護騎士拋下哥哥逃走了，所以我對守護騎士已經厭煩透頂。我根本不想稱他們為守護騎士。
+say	[Isenhonor]\nWhat should I call a Guardian Knight who betrays the master and runs away?	[阿伊建阿諾]\n背叛主人逃跑的守護騎士，我該怎麼稱呼他才好？
+say	[{*}]\nI think it would be a good idea to start from your Guardian Knight. Since they worked together as Guardian Knight, he must know something.	[{*}]\n我覺得可以先從你的守護騎士著手。他們同樣是守護騎士，他一定知道些什麼。
+say	[Isenhonor]\nWell, when I asked, he told me he knew nothing. If he did, he must have told me before I even asked.\nThey were pretty close and often exercised together.	[阿伊建阿諾]\n這個嘛，我問過他，他說他什麼都不知道。如果他知道，應該在我問之前就告訴我了。\n他們兩個交情很好，常常一起練習。
+say	[Isenhonor]\nOh, well, since they were so close, he could have tried to defend his friend.\nWhy didn't I think of that...	[阿伊建阿諾]\n喔，對了，他們交情那麼好，說不定他是想袒護他的朋友。\n我怎麼沒想到呢……
+say	[{*}]\nLet me talk to him now. If I hear anything, it would be a good thing. Even if I don't get to hear anything it would still count as a try.	[{*}]\n我現在就去跟他談談。能問出什麼當然最好，就算什麼都沒問到，也算是試過了。
+say	[Isenhonor]\nWhy would you go through such trouble?	[阿伊建阿諾]\n你為什麼要這麼費心？
+say	[{*}]\nWell, I have a hunch. As an adventurer, my instinct says that there must be something going on.	[{*}]\n嗯，我有種預感。身為冒險家，我的直覺告訴我這裡面一定有什麼隱情。
+say	[Isenhonor]\nDo all the adventurers count on their hunch like that? This could be dangerous. It is no matter to approach with a hunch.	[阿伊建阿諾]\n冒險家都這樣靠直覺行事嗎？這可能很危險，不是光憑直覺就能接近的事。
+say	[{*}]\nThat is why it is called an adventure. Adventurers where the adventures are.	[{*}]\n所以才叫冒險啊。有冒險的地方，就有冒險家。
+say	[Isenhonor]\nI don't understand.	[阿伊建阿諾]\n我不懂。
+say	[{*}]\nYou may call it a needless meddling out of curiosity. However, I cannot neglect anyone in distress.	[{*}]\n你可以說這是出於好奇的多管閒事。不過，我就是沒辦法對有困難的人置之不理。
+say	[Isenhonor]\nI appreciate your help though. I am desperate enough to accept your favor. However, I don't think you wouldn't hear much from the Guardian Knight though.	[阿伊建阿諾]\n不過還是謝謝你的幫忙。我已經走投無路，只好接受你的好意了。只是我覺得，你大概從守護騎士那裡問不出什麼。
+say	[Isenhonor]\nIf you want to meet him anyway, go to ^0000cdour manor in the south of Alberta^000000. He must be there.	[阿伊建阿諾]\n如果你還是想見他，就到^0000cd艾爾貝塔南邊我們家的宅邸^000000去吧，他應該在那裡。
+say	[{*}]\nWell then.	[{*}]\n那我走了。
+say	[Isenhonor]\nAdventurer, how did your meeting with the Guardian Knight in Alberta go? Not that I expect too much...	[阿伊建阿諾]\n冒險家，你去艾爾貝塔見守護騎士的結果如何？我倒也沒抱太大期望……
+say	[Isenhonor]\nHowever, still, I have hoped to hear good news from you...	[阿伊建阿諾]\n不過，我還是希望能從你那裡聽到好消息……
+say	[Isenhonor]\nAdventurer, you are back. How did it go?	[阿伊建阿諾]\n冒險家，你回來了。結果怎麼樣？
+say	[{*}]\nYes, I have something for you...\nOh? Where did it go?	[{*}]\n嗯，我有東西要給你……\n咦？跑到哪裡去了？
+say	[{*}]\nI must have left it back. Let me go bring it for you.	[{*}]\n我一定是忘在哪裡了，我去拿過來給你。
+say	[Isenhonor]\nYou are back. How did it go?	[阿伊建阿諾]\n你回來了。結果怎麼樣？
+say	I told him the story of meeting the Guardian Knight of Isenarm and the conversation with him.	我把見到阿伊建阿倫的守護騎士的經過，以及和他的談話內容告訴了他。
+say	[{*}]\nThis is the ^0000cdletter^000000.	[{*}]\n這是那封^0000cd信^000000。
+say	[Isenhonor]\nWell, this indeed is the seal of our family, and it is my brother's handwriting.	[阿伊建阿諾]\n嗯，這確實是我們家族的封印，也是我哥哥的筆跡。
+say	[Isenhonor]\nAs you said, my brother's Guardian Knight must have not betrayed my brother.	[阿伊建阿諾]\n正如你所說，哥哥的守護騎士並沒有背叛他。
+say	[Isenhonor]\nMy brother indeed must have done such a thing for a reason.	[阿伊建阿諾]\n我哥哥那麼做，果然是有原因的。
+say	[{*}]\nI guess this is all I can do you now.	[{*}]\n我能幫你的，大概就只有這些了。
+say	[Isenhonor]\nI understand. I should take on from here. Thank you for your help.	[阿伊建阿諾]\n我明白。接下來就交給我吧。謝謝你的幫忙。
+say	[Isenhonor]\nPlease come back anytime when you need the help of the Walther family.	[阿伊建阿諾]\n需要發特家族幫忙的時候，隨時都可以回來找我。
+say	[Isenhonor]\nYou are a valuable guest for us, the Walther family, from now on, dear adventurer. I'll help you anytime you want.	[阿伊建阿諾]\n親愛的冒險家，從現在起你就是我們發特家族的貴客。不管什麼時候，我都會幫你。
+say	[Isenhonor]\nBased on the piece of information you have brought me, I am collecting other information too. It is not enough year, but I believe that I can unveil the truth someday.	[阿伊建阿諾]\n我以你帶來的線索為基礎，也在蒐集其他情報。雖然目前還不夠，但我相信總有一天能揭開真相。
+say	[Isenhonor]\nI called Simon from Alberta. I need to gather all the help I can get now.	[阿伊建阿諾]\n我把賽蒙從艾爾貝塔叫來了。現在我需要盡可能集結所有的助力。
+say	[Isenhonor]\nI will see you again when the truth is revealed.	[阿伊建阿諾]\n等真相大白的時候，我們再見吧。
+say	[{*}]\nWell, I am looking for the Guardian Knight of Isenhonor. Where can I find him?	[{*}]\n那個，我在找阿伊建阿諾的守護騎士。請問他在哪裡？
+say	[Simon]\nI am his Guardian Knight. What's the matter? Has anything happened to him?	[賽蒙]\n我就是他的守護騎士。怎麼了？他出了什麼事嗎？
+say	[Simon]\nI shouldn't have stayed behind. Is he all right?	[賽蒙]\n我不該留在這裡的。他沒事吧？
+say	[Simon]\nKidnapping? Injury? Robbery? Fall? What is it? Oh, I should go there now...!	[賽蒙]\n綁架？受傷？搶劫？摔倒？到底是什麼？喔，我得馬上趕過去……！
+say	[{*}]\nCalm down. Isenhonor is all right. Nothing happened. I am here to ask you something.	[{*}]\n冷靜點。阿伊建阿諾沒事，什麼事都沒發生。我是來問你一些事情的。
+say	[Simon]\nPhew, I guess it wasn't my lord who called me. I am still glad that I is OK.	[賽蒙]\n呼，看來不是少爺找我。不過他沒事就好。
+say	[Simon]\nWhat are you going to ask me? Well, who are you by the way?	[賽蒙]\n你要問我什麼？話說回來，你是哪位？
+say	[I told him the conversation with Isenhonor in the palace briefly.]	[我把在王宮和阿伊建阿諾的談話簡單地告訴了他。]
+say	[Simon]\nOh, sorry about that. I am ^0000cdSimon Walther Marshall^000000.	[賽蒙]\n喔，抱歉。我是^0000cd賽蒙．發特．馬歇爾^000000。
+say	[Simon]\nI don't know the whereabouts of ^0000cdKain Walther Walker^000000 who used to be the Guardian Knight of Isenarm, unfortunately.	[賽蒙]\n很遺憾，我不知道阿伊建阿倫的守護騎士^0000cd凱恩．發特．沃克^000000的下落。
+say	[{*}]\nYou both have Walther in your names. Is there a special reason for it?	[{*}]\n你們兩位的名字裡都有「發特」，有什麼特別的原因嗎？
+say	[Simon]\nEvery knight belongs to the Walther who is assigned to a member of the Walther family is given the name, Walther.	[賽蒙]\n每一位被指派給發特家族成員、隸屬於發特家的騎士，都會被賜予「發特」這個名字。
+say	[Simon]\nThe name gives a sense of belonging. Also it gives us the pride to have been recognized as excellent knights.	[賽蒙]\n這個名字給了我們歸屬感，也讓我們以身為受到肯定的優秀騎士為傲。
+say	[{*}]\nRight. By the way, did you say that you know nothing about Kain Walther Walker?	[{*}]\n原來如此。對了，你說你對凱恩．發特．沃克的事一無所知？
+say	[Simon]\nNo, I don't.\nHowever...	[賽蒙]\n對，我不知道。\n不過……
+say	[{*}]\nHowever...?	[{*}]\n不過……？
+say	[Simon]\nI heard a ^0000cdstrange gossip^000000 from some of the knights there when I escorted Isenhonor to the palace.	[賽蒙]\n我護送阿伊建阿諾到王宮的時候，從那裡的幾位騎士口中聽到了一個^0000cd奇怪的傳聞^000000。
+say	[Simon]\nThey heard ^0000cda pickpocket locked in the basement of the palace^000000 babbling about how he had seen a person from the Walther family in a foreign country.	[賽蒙]\n他們說，^0000cd關在王宮地下的一個扒手^000000嘴裡一直念著，說他在國外看到了發特家族的人。
+say	[Simon]\nHowever, no family member left the country due to the royal banquet. It was strange to hear that. I think that person could be ^0000cdKain^000000.	[賽蒙]\n可是因為王室宴會，家族裡沒有任何人出國，聽到這種事很奇怪。我想那個人說不定就是^0000cd凱恩^000000。
+say	[Simon]\nI wanted to investigate myself considering the importance of the matter. But Isenhonor ordered me to go back to Alberta so I had to come back here.	[賽蒙]\n事關重大，我本來想親自調查，但阿伊建阿諾命令我回艾爾貝塔，我只好回來了。
+say	[{*}]\nThe pickpocket in the underground prison?	[{*}]\n地下監獄的扒手？
+say	[Simon]\nYes. I don't know his real name, but he is called ^0000cdBigfoot^000000 in the underworld.	[賽蒙]\n對。我不知道他的本名，不過在黑社會裡大家都叫他^0000cd碧芙^000000。
+say	[Simon]\nMinor offenders like pickpockets are usually locked in this other place. But that guy was caught pickpocketing in Arunafeltz.	[賽蒙]\n扒手這類輕罪犯通常會被關在別的地方，但那傢伙是在阿盧納貝茲行竊被抓的。
+say	[Simon]\nDue to diplomatic issues, we have taken his custody and locked him in the underground prison.	[賽蒙]\n因為牽涉到外交問題，我們接手羈押他，把他關進了地下監獄。
+say	[Simon]\nThat guy seems to have a lot of information from all over the continent. Even when his words about seen the person of the Walther family wasn't true, I felt that I could get useful information from him.	[賽蒙]\n那傢伙好像掌握了很多來自大陸各地的情報。就算他說看到發特家族的人不是真的，我也覺得能從他那裡問到一些有用的情報。
+say	[{*}]\nWhether the information he has is true or not, I would rather go visit him. Thank you for the information.	[{*}]\n不管他的情報是真是假，我還是去找他一趟吧。謝謝你的情報。
+say	[Simon]\nPlease say hello to my master when you get back to the palace. Tell him that I will be guarding this place well.	[賽蒙]\n你回王宮的時候，請代我向主人問好。告訴他我會好好守著這裡。
+say	[Simon]\nAnd, let him know that he can call me anytime. I would gladly go there to guard him.	[賽蒙]\n還有，請告訴他隨時都可以叫我。我很樂意過去護衛他。
+say	[{*}]\nYes, I'll let him know for sure.	[{*}]\n好，我一定會轉告他。
+say	[Simon]\nHave a safe trip then!	[賽蒙]\n那麼，一路順風！
+say	[Simon]\nHow did your visit to the prison go?	[賽蒙]\n去監獄的結果怎麼樣？
+say	[Simon]\nYou can go see the convict called ^0000cdBigfoot^000000 locked in the ^0000cdUnderground prison of the palace^000000.	[賽蒙]\n你可以去見關在^0000cd王宮地下監獄^000000、外號叫^0000cd碧芙^000000的犯人。
+say	[Simon]\nDidn't you hear anything else from Isenhonor? Please extend my greetings to him when you go to Prontera.	[賽蒙]\n阿伊建阿諾沒有再說什麼嗎？你去普隆德拉的時候，請代我向他問好。
+say	[Simon]\nDear adventurer! At last, Master Isenhonor called me! I am happy that I can guard my lord nearby.	[賽蒙]\n親愛的冒險家！阿伊建阿諾少爺終於叫我過去了！能在主人身邊護衛他，我真開心。
+say	[{*}]\nGlad to hear that. Then what are you doing here now?	[{*}]\n真是太好了。那你現在在這裡做什麼？
+say	[Simon]\nI am waiting for the ship to Izlude. I will rush to the ship when it comes here.	[賽蒙]\n我在等開往依斯魯得島的船。船一來我就馬上上船。
+say	[Simon]\nI have a lot of questions for you, but I guess I'd better hear the story from my master. Then dear adventurer, have a safe trip!	[賽蒙]\n我有很多事想問你，不過還是從少爺那裡聽比較好。那麼，親愛的冒險家，一路順風！
+say	[Guardian Knight]\nWhat if anything happens to my master while I am gone...\nShall I leave for Prontera now?	[守護騎士]\n萬一我不在的時候主人出了什麼事……\n我是不是現在就該出發去普隆德拉？
+say	[Guardian Knight]\nNo, he will be mad at me.\nHe will call me someday. Let's wait here.	[守護騎士]\n不行，他會生氣的。\n他總有一天會叫我過去的，就在這裡等吧。
+say	[Guardian Knight]\nJust a little more.	[守護騎士]\n再等一下就好。
+say	[Butler for the Walthers]\nWhat a fine day. However, the house feels to empty and lonely.	[發特家的管家]\n真是好天氣。不過，家裡感覺好空、好冷清。
+say	[{*}]\nHello? Is this the manor of the Walther family?	[{*}]\n你好，請問這裡是發特家族的宅邸嗎？
+say	[Butler for the Walthers]\nYes, it is. What brought you here. Since everyone has left for Prontera, you cannot meet the master now.	[發特家的管家]\n是的。請問有什麼事？大家都去普隆德拉了，您現在見不到主人。
+say	[{*}]\nIsenhonor has sent me here to meet the Guardian Knight.	[{*}]\n是阿伊建阿諾派我來見守護騎士的。
+say	[Butler for the Walthers]\nOh, really? He has been waiting for Isenhonor's call so much! I am happy for him.	[發特家的管家]\n喔，真的嗎？他一直都在等阿伊建阿諾少爺叫他過去呢！真替他高興。
+say	[Butler for the Walthers]\nSimon, the Guardian Knight of Isenhonor is near the ^0000cddock^000000 where the ship leaving for ^0000cdIzlude^000000 is anchored.	[發特家的管家]\n阿伊建阿諾少爺的守護騎士賽蒙，就在停靠著開往^0000cd依斯魯得島^000000船隻的^0000cd碼頭^000000附近。
+say	[Butler for the Walthers]\nHe is waiting there to go to Prontera as soon as possible when Isenhonor calls him.	[發特家的管家]\n他在那裡等著，只要少爺一叫他，就能盡快趕往普隆德拉。
+say	[Butler for the Walthers]\nGo to where the ship to Izlude is anchored.	[發特家的管家]\n請到開往依斯魯得島的船停靠的地方去。
+say	[Butler for the Walthers]\nMahatra Mornen, the butler of the Alkish family, I cannot take his arrogance anymore.	[發特家的管家]\n阿爾克許家的管家瑪哈特拉．莫能，那傲慢的態度我再也受不了了。
+say	[Butler for the Walthers]\nThey only own a manor. And they call themselves as the best family in Alberta? What do they think of the Walther family!	[發特家的管家]\n他們只不過擁有一座宅邸，就自稱是艾爾貝塔最好的家族？他們把發特家族當成什麼了！
+say	[Butler for the Walthers]\nThey cannot even make eye contact when they meet us.	[發特家的管家]\n他們見到我們時，連正眼都不敢看一下。
+say	[Butler for the Walthers]\nOur master is just too gentle to leave them alone. How classless.	[發特家的管家]\n我們主人就是太溫和了，才放任他們不管。真是沒格調。
+say	[Bigfoot]\nFried chicken, baked potato, beer, fresh cheese... Ha.... I crave those ordinary dishes now that I am locked in a place like this.\nI would marry anyone who brings them to me.	[碧芙]\n炸雞、烤馬鈴薯、啤酒、新鮮起司……唉……被關在這種地方，就特別想吃那些平凡的食物。\n誰拿來給我，我就跟誰結婚。
+say	[Bigfoot]\nArgh! Not again! I am terrified!\nBut I would be safe as long as I am locked in here.	[碧芙]\n啊啊！又來了！好可怕！\n不過只要被關在這裡，我就很安全。
+say	[Bigfoot]\nFried chicken, baked potato, beer, fresh cheese... Ha.... I crave those ordinary dishes now that I am locked in a place like this.	[碧芙]\n炸雞、烤馬鈴薯、啤酒、新鮮起司……唉……被關在這種地方，就特別想吃那些平凡的食物。
+say	[Bigfoot]\nI would marry anyone who brings them to me.	[碧芙]\n誰拿來給我，我就跟誰結婚。
+say	[Bigfoot]\nArgh! Not again! I am terrified! But I would be safe as long as I am locked in here.	[碧芙]\n啊啊！又來了！好可怕！不過只要被關在這裡，我就很安全。
+say	[{*}]\nBigfoot?	[{*}]\n碧芙？
+say	[Bigfoot]\nOh no! I won't eat that! I don't want to have another bite of that pigs feed! I may not be a gourmet, but my tongue hasn't been decomposed or anything!	[碧芙]\n喔不！我不吃那個！那種豬食我一口都不想再吃了！我雖然不是什麼美食家，但我的舌頭可還沒爛掉！
+say	[Bigfoot]\nBring me something I can eat! I know that I am locked in the prison, but I deserve to eat something edible!	[碧芙]\n拿點能吃的東西來！我知道我被關在牢裡，但我也有資格吃點能入口的東西吧！
+say	[{*}]\nThere must have been a misunderstanding. I am not the warden here. I came here to meet you.	[{*}]\n你一定是誤會了。我不是這裡的獄卒，我是來找你的。
+say	[Bigfoot]\nYou are now? I am relieved to hear that. The food here just sucks.	[碧芙]\n是嗎？那我就放心了。這裡的伙食爛透了。
+say	[Bigfoot]\nWho are you by the way? You look like an adventurer.	[碧芙]\n話說回來，你是誰？看起來像個冒險家。
+say	[Bigfoot]\nWell, it is not important. You are here to ask me something, right? You know nothing in this world is free.	[碧芙]\n嗯，這不重要。你是來問我事情的吧？你也知道，這世上沒有白吃的午餐。
+say	[{*}]\n...What do you want?	[{*}]\n……你想要什麼？
+say	[Bigfoot]\nGet me out of here.	[碧芙]\n把我弄出去。
+say	[{*}]\nIt would be beyond my ability.	[{*}]\n那我辦不到。
+say	[Bigfoot]\nDon't be such a perfectionist. You must be of a high rank to come down here, aren't you?	[碧芙]\n別那麼死板嘛。能來到這種地方，你的身分一定不低吧？
+say	[Bigfoot]\nWell, I understand. I knew it was a difficult favor to ask anyway.	[碧芙]\n好啦，我懂。反正我也知道這個要求很難辦到。
+say	[Bigfoot]\nI didn't think you would let me out. I just got it out loud.	[碧芙]\n我也沒指望你會放我出去，只是說說而已。
+say	[Bigfoot]\nHowever, you turned it down so firmly. You could at least pretend to consider or think about it.	[碧芙]\n不過你拒絕得也太乾脆了。至少也假裝考慮一下嘛。
+say	[{*}]\nWhat do you really want then?	[{*}]\n那你真正想要的是什麼？
+say	[Bigfoot]\nMoney of course. The price depends on the information you want.	[碧芙]\n當然是錢啊。價錢要看你想知道什麼情報而定。
+say	[Bigfoot]\nI don't offer a monthly installment plan. I only take cash. I only accept currencies older than 2 years. I'll spend it meaningfully when I get out here in the future.	[碧芙]\n我不接受分期付款，只收現金。而且只收發行超過2年的貨幣。等我以後出去了，會好好把它花在有意義的地方。
+say	[{*}]\nI don't have much money, but I know where to spend it. I guess I should turn down the deal. Goodbye then.	[{*}]\n我錢不多，但我知道該把錢花在哪裡。看來這筆交易我得拒絕了。那麼再見。
+say	[Bigfoot]\nHey! Don't take the joke too seriously. Don't your friends call you stubborn?	[碧芙]\n喂！開個玩笑而已，別那麼認真嘛。你朋友沒說過你很固執嗎？
+say	[Bigfoot]\nI knew it. You give up too easily. You are still young, you know.	[碧芙]\n我就知道。你太容易放棄了。你還年輕耶。
+say	[{*}]\nPlease get to the point.	[{*}]\n請說重點。
+say	[Bigfoot]\nWell, you remind me of something...	[碧芙]\n嗯，你讓我想起了一件事……
+say	[Bigfoot]\nYes! Bring me fried spicy dumplings and green salad! That's right! Bring me that.	[碧芙]\n對了！拿烤煎包和綠色沙拉來給我！沒錯！就拿那個來。
+say	[Bigfoot]\nI cannot eat the horrible food here much so I keep thinking about the food out there.	[碧芙]\n這裡的伙食難吃得要命，我吃不下多少，所以一直想著外面的食物。
+say	[Bigfoot]\nWhat I crave the most is that. Would you do this for me at least? ^0000cdThree fried spicy dumplings and one green salad!^000000	[碧芙]\n我最想吃的就是那個。至少這件事你能幫我辦到吧？^0000cd3個烤煎包和1份綠色沙拉！^000000
+say	[{*}]\nI can do that. Wait for me.	[{*}]\n這我辦得到。等我一下。
+say	[Bigfoot]\nYou don't have to tell me to wait. I cannot go anywhere.	[碧芙]\n不用叫我等，反正我哪裡也去不了。
+say	[Bigfoot]\nWait, you stop there for a moment.\nI don't smell the greasy dumplings and fresh salad at all.	[碧芙]\n等等，你先停一下。\n我完全沒聞到油滋滋的煎包和新鮮沙拉的味道啊。
+say	[Bigfoot]\nDid you bring the food? ^0000cdThree fried spicy dumplings and one green salad!^000000	[碧芙]\n你把吃的帶來了嗎？^0000cd3個烤煎包和1份綠色沙拉！^000000
+say	[Bigfoot]\nI won't talk before you bring them to me! Check again and bring them!	[碧芙]\n你沒拿來之前我什麼都不說！再確認一次再拿來！
+say	[Bigfoot]\nI smell it! This smell! Take out what you have brought.	[碧芙]\n我聞到了！就是這個味道！把你帶來的東西拿出來吧。
+say	[{*}]\nHere you are.	[{*}]\n給你。
+say	[Bigfoot]\nOh, my love. I'll enjoy every bite of it. Well, ask me the question now.	[碧芙]\n喔，我的最愛。我會好好品嚐每一口的。好了，現在你可以問了。
+say	[{*}]\nI heard that you saw a person of the Walther family in a foreign country. Where did you see him? How did you know that he was from the Walther family?	[{*}]\n聽說你在國外看到了發特家族的人。你在哪裡看到他的？你又怎麼知道他是發特家族的人？
+say	[Bigfoot]\nOh, you wanted to know that. As you know, it is rare to see seafarer Walthers in other places of Rune-Midgarts, except Alberta and Prontera.\nThey are good at hiding their identities other than those who are well known.	[碧芙]\n喔，原來你想知道這個。你也知道，靠海維生的發特家族，除了艾爾貝塔和普隆德拉之外，在盧恩-米德加茲王國的其他地方很少見。\n除了那些有名的人以外，他們都很擅長隱藏身分。
+say	[Bigfoot]\nHowever, I saw the distinctive symbol of the family in ^0000cdVeins^000000.	[碧芙]\n不過，我在^0000cd菲音斯^000000看到了那個家族的特殊標誌。
+say	[{*}]\nVeins? Who did you see there? And how?	[{*}]\n菲音斯？你在那裡看到了誰？又是怎麼看到的？
+say	[Bigfoot]\nI don't know who he is. I was working as always. You know you have to work to make ends meet.	[碧芙]\n我不知道他是誰。我那時就跟平常一樣在工作。你也知道，人總得工作才能餬口嘛。
+say	[{*}]\nYou mean pickpocketing?	[{*}]\n你是說扒竊？
+say	[Bigfoot]\nYou don't have to be so specific about it. Don't you want to hear the story? Well, don't worry. I do have a sense of honor. I'll keep my promise to you who has brought me the dumplings.	[碧芙]\n不用講得那麼明白吧。你不想聽下去了嗎？好啦，別擔心。我也是有榮譽感的，你帶了煎包來，我會遵守承諾的。
+say	[Bigfoot]\nAnyways, I found a shabby man who seemed so defenseless in the market there. His wallet was fat. So I took it and went off.	[碧芙]\n總之，我在那裡的市場發現了一個看起來毫無防備的寒酸男子。他的錢包鼓鼓的，所以我就摸走了。
+say	[Bigfoot]\nI opened the wallet in a secluded corner of the market. He turned out to be quite loaded. And I found an ^0000cdold letter^000000 in there. The one stamped with the ^0000cdseal^000000, you know.	[碧芙]\n我在市場一個偏僻的角落打開錢包，發現他還挺有錢的。而且裡面還有一封^0000cd舊信^000000，上面蓋著^0000cd封印^000000。
+say	[{*}]\nThe fact that he had the letter doesn't prove that he was a person from the Walther family.	[{*}]\n他身上有那封信，並不能證明他就是發特家族的人。
+say	[Bigfoot]\nHey, I am getting there. After checking what was in the wallet, I was going to call it a day. I had earned enough.	[碧芙]\n喂，我正要說到那裡啊。確認完錢包裡的東西之後，我本來打算收工了，畢竟已經賺夠了。
+say	[Bigfoot]\nThen, that shabby man appeared.	[碧芙]\n結果，那個寒酸的男人出現了。
+say	[Bigfoot]\nI don't have to tell you the rest of the story, right? Whoa... I thought I was fighting three men at the same time. His fist was like...! Phew... When he was punching me, I saw it.	[碧芙]\n後面的事不用我說了吧？哇……我還以為我同時在跟三個男人打架。他的拳頭簡直就像……！呼……就在他揍我的時候，我看到了。
+say	[Bigfoot]\nThere was a hidden ^0000cdsword^000000 under his cloak. The ^0000cdhandle was engraved with the symbol^000000. You see, well. Do you believe my story now?	[碧芙]\n他的斗篷底下藏著一把^0000cd劍^000000，^0000cd劍柄上刻著那個標誌^000000。你看，怎麼樣？現在相信我說的話了吧？
+say	[{*}]\nHow did you manage to see that when you were beaten up so bad?	[{*}]\n你都被打成那樣了，怎麼還看得到那個？
+say	[Bigfoot]\nOh, have some faith. Don't you know what I do for living?	[碧芙]\n喔，多相信我一點嘛。你不知道我是靠什麼吃飯的嗎？
+say	[Bigfoot]\nHey, don't be so specific, please!	[碧芙]\n喂，拜託別講得那麼明白！
+say	[Bigfoot]\nAnyways, my profession required a sharp eye to catch whatever is significant at a glance. That's how I thrive in this field.	[碧芙]\n總之，我這一行需要一雙利眼，一眼就要抓到重點。我就是這樣在這行混下去的。
+say	[Bigfoot]\nWhen I see a person, I need to identify the position of the wallet, any weapon in possession, the target's wits and how fast the target can run in a moment. This job required such a special quality.	[碧芙]\n看到一個人，我得在一瞬間判斷出錢包的位置、身上有沒有武器、對方機不機靈，還有能跑多快。這份工作就是需要這種特殊的本事。
+say	[Bigfoot]\nYou don't have to believe me, but you can trust my professional skill.\nWell, you must have hidden your money inside the belt and your shoes. Nice work. Those are tough spots to steal from.	[碧芙]\n你可以不相信我，但我的專業技術是值得信賴的。\n嗯，你一定把錢藏在腰帶裡和鞋子裡吧。做得好，那些地方很難下手。
+say	[{*}]\nOK, I guess I can trust your skill.	[{*}]\n好吧，看來你的技術是可以相信的。
+say	[{*}]\nAnyways, it sure seems suspicious. Thank you for your information.	[{*}]\n總之，這件事確實很可疑。謝謝你的情報。
+say	[Bigfoot]\nDon't you need anything else? I want to have some dessert now.	[碧芙]\n你不需要其他東西了嗎？我現在想來點甜點。
+say	[{*}]\nNo. This is enough.	[{*}]\n不用了，這樣就夠了。
+say	[Bigfoot]\nOh, no! Dessert! My dessert!	[碧芙]\n喔不！甜點！我的甜點！
+say	[Bigfoot]\nWhat is it? Did you change your mind?\nDo you want more information? I'd really like to have some Mastela Fruit Wine.	[碧芙]\n怎麼了？你改變主意了嗎？\n想要更多情報嗎？我真的很想喝點瑪絲黛拉酒。
+say	[Bigfoot]\nDid you forget where to go?\nYou should go to ^0000cdVeins^000000.	[碧芙]\n你忘了要去哪裡了嗎？\n你該去^0000cd菲音斯^000000。

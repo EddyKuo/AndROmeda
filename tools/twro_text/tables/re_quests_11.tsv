@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_16_1.txt
+say	A song of a warrior was very popular in the pub in Prontera. I am sad that I cannot hear it these days.	以前普隆德拉的酒館很流行一首戰士之歌，最近都聽不到了，真可惜。
+say	Do you like gambling by any chance? Doesn't the tension make you feel like a warrior in battle?	你該不會喜歡賭博吧？那種緊張感，不覺得很像在戰場上作戰的戰士嗎？
+say	[Helper for the Royal Richard]\nSelect the service to use.	[理查王室小幫手]\n請選擇要使用的服務。
+menu	Quest Start Setting	設定任務開始
+menu	Reset cooldown.	重置冷卻時間
+menu	Reset Quest	重置任務
+menu	Check current status	查看目前狀態
+say	[Helper for the Royal Richard]\nSet to proceed with the Richard family quest.	[理查王室小幫手]\n已設定為可以進行理查家族任務。
+menu	Setting	設定
+say	[Helper for the Royal Richard]\nComplete	[理查王室小幫手]\n完成
+say	[Helper for the Royal Richard]\nReset the cooldown time of the Richard family battle training.	[理查王室小幫手]\n已重置理查家族戰鬥訓練的冷卻時間。
+say	[Helper for the Royal Richard]\nReset all Richard-related quests.	[理查王室小幫手]\n已重置所有理查家族相關任務。
+say	[Helper for the Royal Richard]	[理查王室小幫手]
+say	{*} Delete	{*} 刪除
+say	[Helper for the Royal Richard]\n7681({*})/7682({*})\n5402({*})/5403({*})\n5404({*})/5405({*})/5406({*})/5407({*})\n5408({*})/5409({*})/5410({*})/5411({*})\n5412({*})/5413({*})/5414({*})	[理查王室小幫手]\n7681({*})/7682({*})\n5402({*})/5403({*})\n5404({*})/5405({*})/5406({*})/5407({*})\n5408({*})/5409({*})/5410({*})/5411({*})\n5412({*})/5413({*})/5414({*})
+say	[Bodyguard Martin]\nThere! Stop there!\nPlease go through the inspection for a security check.	[保鑣 馬汀]\n那邊的！站住！\n請接受安全檢查。
+say	[Bodyguard Martin]\nPlease place your identification and personal belongings on this table and stand facing the wall...	[保鑣 馬汀]\n請把身分證明和隨身物品放到這張桌上，然後面向牆壁站好……
+say	[Bodyguard Jerad]\nMartin! What are you doing?\nDon't be rude to the guest to the room! I told you.	[保鏢杰拉德]\n馬汀！你在做什麼？\n我不是說過不可以對來訪的客人無禮嗎！
+say	[Bodyguard Martin]\nIt is for the safety of the queen.	[保鑣 馬汀]\n這是為了王妃的安全。
+say	[Bodyguard Jerad]\nYou are near the queen for security, not to chase away the guests discourteously.	[保鏢杰拉德]\n你待在王妃身邊是為了護衛，不是為了沒禮貌地把客人趕走。
+say	[Bodyguard Martin]\nThe palace is so hectic like this. How can we guard the queen with such an easygoing way of thinking!	[保鑣 馬汀]\n王宮都亂成這樣了，用這麼鬆散的心態，要怎麼保護王妃！
+say	[Bodyguard Jerad]\nWe cannot help it during the Imperial Ordinance!	[保鏢杰拉德]\n敕令期間，這也是沒辦法的事！
+say	[Bodyguard Martin]\nNow the Imperial Ordinance would just be...	[保鑣 馬汀]\n現在這個敕令根本就是……
+say	[Queen]\nIt is noisy out here.	[王妃]\n外面真吵。
+say	[Bodyguard Jerad]\nHuh! Your majesty!\nI am sorry.\nWe have a guest here.	[保鏢杰拉德]\n啊！陛下！\n非常抱歉。\n這裡有位客人。
+say	[Bodyguard Jerad]\nExtend the queen every courtesy.	[保鏢杰拉德]\n對王妃要以禮相待。
+say	[Bodyguard Martin]\nI have something to you. Please talk to Jerad here.	[保鑣 馬汀]\n有事的話，請跟這邊的傑拉德說。
+say	[Bodyguard Martin]\nI don't know why but Scarlet and Lidion have been on bad terms for a long time.	[保鑣 馬汀]\n不知道為什麼，史嘉莉和黎蒂安一直以來關係都很差。
+say	[Bodyguard Martin]\nThey are similar in age so that it would have been nice if they are friends...\nHowever, they both have such strong personalities.	[保鑣 馬汀]\n兩人年紀相仿，要是能當朋友就好了……\n可惜兩個人個性都太強了。
+say	[Bodyguard Martin]\nOf course, Scarlet looks several times younger.\nIt is supposed to be the characteristic of the Jahas.	[保鑣 馬汀]\n當然，史嘉莉看起來年輕好幾倍。\n聽說那就是素貞家族的特徵。
+say	[Bodyguard Martin]\nErnst told me that he would go to the Banquet Hall.\nI wonder if he is still there.	[保鑣 馬汀]\n恩斯特說過他要去宴會廳。\n不知道他還在不在那裡。
+say	[Bodyguard Martin]\nHa...	[保鑣 馬汀]\n唉……
+say	[Bodyguard Martin]\nDo you have any business left here?	[保鑣 馬汀]\n你在這裡還有什麼事嗎？
+say	[Bodyguard Martin]\nExtend the queen every courtesy.	[保鑣 馬汀]\n對王妃要以禮相待。
+say	[Bodyguard Jerad]\nPlease excuse me for all the trouble.	[保鏢杰拉德]\n給您添麻煩了，真是抱歉。
+say	[Bodyguard Martin]\nI am sorry.\nThere was nothing suspicious found of your belongings.\nLet me return your bag.	[保鑣 馬汀]\n很抱歉。\n您的物品沒有發現任何可疑之處。\n包包還給您。
+say	[Bodyguard Jerad]\nHave you been going through it?	[保鏢杰拉德]\n你居然翻了人家的東西？
+say	[Bodyguard Martin]\nIt doesn't hurt to be careful when there are a lot of passengers around here.\nI don't want to experience such thing again.	[保鑣 馬汀]\n這附近人來人往，小心一點總沒錯。\n我可不想再碰上那種事了。
+say	[Bodyguard Jerad]\nHa...\nI am sorry.	[保鏢杰拉德]\n唉……\n真是抱歉。
+say	[Bodyguard Jerad]\nIf you don't mind, how about talking to the members of the Geoborg family in the Banquet Hall?	[保鏢杰拉德]\n不介意的話，要不要去宴會廳跟凱渥寶樂格家族的成員聊聊？
+say	[Bodyguard Jerad]\nShe has been taking care of the state affairs alone. Not to mention the Royal Assembly...\nShe hasn't been able to sleep for days.	[保鏢杰拉德]\n王妃一直獨自處理國事，更別提還有王室會議……\n她已經好幾天沒睡了。
+say	[Bodyguard Jerad]\nOh!\nThe queen's sister 'Scarlet Jaha' headed to the Banquet Hall a little while ago. You may be able to meet her there.	[保鏢杰拉德]\n啊！\n王妃的姊姊「史嘉莉 素貞」剛剛往宴會廳去了，你或許能在那裡見到她。
+say	[Bodyguard Jerad]\nShe is not one of the members of the family, but she knows everything about the queen.	[保鏢杰拉德]\n她雖然不是家族的成員，但王妃的事她全都知道。
+say	[Bodyguard Jerad]\nScarlet is much older than the queen, but she doesn't look that old at all.	[保鏢杰拉德]\n史嘉莉年紀比王妃大得多，但看起來一點也不老。
+say	[Bodyguard Jerad]\nOf course, the queen is well along in years now as well...	[保鏢杰拉德]\n當然，王妃現在也上了年紀了……
+say	[Bodyguard Jerad]\nI hope the queen and Ernst can take some rest now.	[保鏢杰拉德]\n希望王妃和恩斯特現在能好好休息。
+say	[Bodyguard Jerad]\nAfter the Royal Assembly is over, the queen may turn over the throne to the new king, and go to the castle of Scarlet.	[保鏢杰拉德]\n王室會議結束後，王妃可能會把王位交給新國王，然後到史嘉莉的城堡去。
+say	[Bodyguard Jerad]\nI am a little worried for that I have been serving under the queen my entire life.	[保鏢杰拉德]\n我這輩子都在王妃身邊服侍，所以有點擔心。
+say	[Queen Catherine D. Geoborg]\nWelcome.\nI am Queen Catherine D. Geoborg.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n歡迎。\n我是凱瑟琳 D. 凱渥寶樂格王妃。
+say	[Queen Catherine D. Geoborg]\nI am sorry if my knights have caused you trouble.\nThey are a little sensitive these days. Please understand.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n如果我的騎士們給你添了麻煩，我很抱歉。\n他們最近有點神經緊繃，請多包涵。
+menu	Ask about the Geoborg family.	詢問凱渥寶樂格家族的事
+menu	Leave the room.	離開房間
+say	[Queen Catherine D. Geoborg]\nI see.\nCome back anytime if you have any other questions.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n這樣啊。\n還有其他問題的話，隨時可以再來。
+say	[Queen Catherine D. Geoborg]\nSince the banquet for you heroes is being held in the Banquet Hall, please enjoy your time here.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n宴會廳正在舉辦款待各位英雄的宴會，請好好享受。
+say	[Queen Catherine D. Geoborg]\nWe, the Geoborg family, are the descendants of Tristan I who founded this world. Our family has produced numerous kings and knights for generations.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n我們凱渥寶樂格家族是開創這個世界的特力斯坦一世的後裔，世世代代出了許多國王與騎士。
+say	[Queen Catherine D. Geoborg]\nIn the first Royal Assembly which was held, the forth prince Ernst was elected as a candidate. However, he has given up his position in the Royal Assembly this time due to several incidents.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n在第一次王室會議中，四王子恩斯特被選為候選人。但因為發生了幾件事，他這次放棄了在會議中的位置。
+menu	What do you mean by several incidents?	你說的幾件事是指什麼？
+say	[Queen Catherine D. Geoborg]\nOh... It slipped my tongue.\nIt is a little difficult to tell you about those incidents.\nI'd rather you pretend I didn't say it.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n啊……我說溜嘴了。\n那些事有點難以啟齒。\n請你就當作沒聽到吧。
+say	[Queen Catherine D. Geoborg]\nYou have come here, but there isn't much that I can tell you.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n你特地過來，但我能告訴你的並不多。
+say	[Queen Catherine D. Geoborg]\nIf you have more questions, you may ask Jerad and Martin here.\nPlease excuse me for not sharing more time with you due to some urgent duties.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n還有問題的話，可以問這裡的傑拉德和馬汀。\n我還有急事要處理，不能多陪你，請見諒。
+say	[Queen Catherine D. Geoborg]\nYou mean Prince Ernst?\nWell?	[凱瑟琳 D. 凱渥寶樂格 王妃]\n你是說恩斯特王子嗎？\n他怎麼了？
+say	[Queen Catherine D. Geoborg]\nHe comes here to say good morning and either helps me the work or does other things.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n他會來這裡請早安，然後幫我處理事務，或是做些別的事。
+say	[Queen Catherine D. Geoborg]\nEver since the banquet started, he has been carrying his work to somewhere else.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n自從宴會開始以後，他就把工作帶到別的地方去做了。
+say	[Queen Catherine D. Geoborg]\nHe could be somewhere in the Banquet Hall.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n他應該在宴會廳的某個地方。
+say	[Queen Catherine D. Geoborg]\nHaven't you met Prince Ernst yet?\nHe just stopped by and went out again...	[凱瑟琳 D. 凱渥寶樂格 王妃]\n你還沒見到恩斯特王子嗎？\n他剛剛才來過又出去了……
+say	[Queen Catherine D. Geoborg]\nI am worried about the representative of our family wandering around like this.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n我們家族的代表這樣到處亂晃，真讓人擔心。
+menu	Tell her about what you have heard.	把聽到的事告訴她
+say	[Queen Catherine D. Geoborg]\nOh...\nDear hero, please don't mind such stories much.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n唉……\n親愛的英雄，那些傳聞請不要太放在心上。
+say	[Queen Catherine D. Geoborg]\nIt is a problem that we, the Geoborg family, should get over ourselves.	[凱瑟琳 D. 凱渥寶樂格 王妃]\n這是我們凱渥寶樂格家族必須自己克服的問題。
+say	[Queen Catherine D. Geoborg]\nThe ink pad of the highest quality to be used in the royal debate room?\nIt is the clerk who writes down everything. Why are they buying luxury item that no one will ever use...	[凱瑟琳 D. 凱渥寶樂格 王妃]\n王室議事廳要用最高級的印泥？\n記錄一切的明明是書記官，為什麼要買沒人會用的奢侈品……
+say	[Queen Catherine D. Geoborg]\nI have enough dresses to last my lifetime. Why do they keep making them...\nA cutback!	[凱瑟琳 D. 凱渥寶樂格 王妃]\n我的禮服多到一輩子都穿不完，為什麼還一直做……\n刪減預算！
+say	[Queen Catherine D. Geoborg]\nHum.. Trade request from Marol Kingdom...\nI should dispatch an envoy to take care of it soon...	[凱瑟琳 D. 凱渥寶樂格 王妃]\n嗯……馬羅爾王國提出的貿易請求……\n得盡快派使節去處理才行……
+say	[Scarlet Jaha]\nOh, what can I help you, dear adventurer?	[史嘉莉 素貞]\n哎呀，親愛的冒險家，有什麼需要幫忙的嗎？
+say	[Scarlet Jaha]\nHeh!\nIs there no one around here who is curious about me?\nEveryone who ever talks to me talk about that!	[史嘉莉 素貞]\n哼！\n這裡難道沒有人對我感興趣嗎？\n每個來找我說話的人都只問那件事！
+say	[Scarlet Jaha]\nOh!\nDon't be startled.\nIt is a joke.\nHahaha.	[史嘉莉 素貞]\n哎呀！\n別嚇到嘛。\n開玩笑的。\n哈哈哈。
+say	[Scarlet Jaha]\nAs you know, the Geoborg family is the descendant of...	[史嘉莉 素貞]\n你也知道，凱渥寶樂格家族是……
+say	[Lidion Geoborg]\nTristan I who have founded the kingdom!\nIs there anyone who doesn't know the story in this kingdom?\nDear Lady Jaha.	[黎蒂安 凱渥寶樂格]\n建立王國的特力斯坦一世的後裔！\n這個王國裡有誰不知道這段故事？\n親愛的素貞女士。
+say	[Scarlet Jaha]\nOh, my!\nLidion Geoborg!\nWhy are you out here in the Banquet Hall? You must not be feeling so well.\nYou should have been taking a rest in your manor!	[史嘉莉 素貞]\n哎呀呀！\n黎蒂安 凱渥寶樂格！\n你怎麼跑到宴會廳來了？身體一定不太舒服吧。\n你應該待在宅邸裡好好休息才對！
+say	[Lidion Geoborg]\nI couldn't risk letting a lady of the Jaha family pretend to know about the Geoborg family. I couldn't just take a rest.	[黎蒂安 凱渥寶樂格]\n我可不能放任素貞家族的小姐對凱渥寶樂格家族的事不懂裝懂。叫我怎麼休息得下去。
+say	[Scarlet Jaha]\nPhew, that old jerk!\nHe is younger than me and always tries to preach!	[史嘉莉 素貞]\n呼，那個老頑固！\n明明年紀比我小，老是愛說教！
+say	[Scarlet Jaha]\nOh!\nWell... For that reason, the Geoborg family will retire to a quiet life for a while as soon as the Royal Assembly is over.	[史嘉莉 素貞]\n哎呀！\n總之……因為這樣，王室會議一結束，凱渥寶樂格家族就會暫時退隱，過一陣子平靜的生活。
+say	[Scarlet Jaha]\nI really hope that Catherine doesn't suffer from sorrow anymore.\nThat's why I fully support such decision!	[史嘉莉 素貞]\n我真心希望凱瑟琳不要再受苦了。\n所以我完全支持這個決定！
+say	[Scarlet Jaha]\nHowever, Prince Ernst is nowhere to be found.\nHis aunt has come a long way to comfort her poor nephew, you know!	[史嘉莉 素貞]\n可是恩斯特王子卻不見人影。\n他阿姨大老遠跑來，就是為了安慰這個可憐的外甥耶！
+say	[Scarlet Jaha]\nMy sister chased me away to the Banquet Hall, saying she was busy. And I cannot find my nephew either.\nEww...	[史嘉莉 素貞]\n妹妹說她很忙，把我趕到宴會廳來，結果我又找不到外甥。\n唉唷……
+say	[Scarlet Jaha]\nIf you run into Ernst in the Banquet Hall, please tell him to come this way.	[史嘉莉 素貞]\n如果你在宴會廳碰到恩斯特，請叫他過來這邊。
+say	[Scarlet Jaha]\nOh!\nHaven't you found him yet?\nShould I ask Catherine?	[史嘉莉 素貞]\n哎呀！\n你還沒找到他嗎？\n要不要我去問問凱瑟琳？
+say	[Scarlet Jaha]\nThat expression on your face... You must have heard what people say.\nThere must have been no good stories in particular...\nPlease don't mind such stories much.	[史嘉莉 素貞]\n看你那表情……你一定聽到大家在說什麼了吧。\n反正一定不是什麼好話……\n那些傳聞別太放在心上。
+say	[Scarlet Jaha]\nErnst must have been hiding from such whispers as well.	[史嘉莉 素貞]\n恩斯特一定也是在躲那些閒言閒語。
+say	[Scarlet Jaha]\nWell, I guess he needs some rest.\nYou hero, cheer up and enjoy the banquet!	[史嘉莉 素貞]\n唉，我想他需要休息一下吧。\n英雄啊，打起精神好好享受宴會吧！
+say	[Scarlet Jaha]\nWhat a waste to let the banquet end like this!	[史嘉莉 素貞]\n宴會就這樣結束未免太可惜了！
+say	[Scarlet Jaha]\nOh, hero!\nAre you having a good time?	[史嘉莉 素貞]\n哎呀，英雄！\n玩得開心嗎？
+say	[Scarlet Jaha]\nIf you have some time to spare, please tell me some fun stories from your adventure.\nI am sick of listening to Lidion's nitpicking.	[史嘉莉 素貞]\n有空的話，跟我說說你冒險時遇到的趣事吧。\n黎蒂安的挑三揀四我已經聽膩了。
+say	[Lidion Geoborg]\nWe, the Geoborg family, is one of the seven royal families, but we are the creme de la creme for producing the highest number of kings in the history.	[黎蒂安 凱渥寶樂格]\n我們凱渥寶樂格家族是七大王族之一，而且是史上出過最多國王的頂尖家族。
+say	[Lidion Geoborg]\nIn fact, we are settled in Prontera, the center of the Rune-Midgarts.	[黎蒂安 凱渥寶樂格]\n事實上，我們就定居在盧恩-米德加茲王國的中心──普隆德拉。
+say	[Lidion Geoborg]\nDespite the series of unfortunate events regarding the princes after the death of King Tristan III,	[黎蒂安 凱渥寶樂格]\n雖然特力斯坦三世駕崩後，王子們接連遭遇不幸，
+say	[Lidion Geoborg]\nPrince Ernst Geoborg was elected as the most regnant candidate in the last Royal Assembly. It shows just influential the Geoborg family is.	[黎蒂安 凱渥寶樂格]\n恩斯特 凱渥寶樂格王子在上次的王室會議中，仍被選為最有希望登基的候選人。這正說明了凱渥寶樂格家族的影響力有多大。
+say	[Scarlet Jaha]\nHe has given up from the position.	[史嘉莉 素貞]\n他已經放棄那個位置了。
+say	[Lidion Geoborg]\nWhat?	[黎蒂安 凱渥寶樂格]\n什麼？
+say	[Scarlet Jaha]\nI said!\nPrince Ernst gave up his position as the candidate to the throne.	[史嘉莉 素貞]\n我說！\n恩斯特王子放棄王位候選人的資格了。
+say	[Lidion Geoborg]\nWhat a nonsense!	[黎蒂安 凱渥寶樂格]\n胡說八道！
+say	[Scarlet Jaha]\nOh!\nYou didn't know!\nYou must have been separated from the outside world for too long!	[史嘉莉 素貞]\n哎呀！\n你不知道啊！\n看來你跟外界隔絕太久了！
+say	[Lidion Geoborg]\nArghhhh!\nI won't let this punk... Ernst....!	[黎蒂安 凱渥寶樂格]\n啊啊啊啊！\n我絕不饒過那小子……恩斯特……！
+say	[Scarlet Jaha]\nPunk?\nEven if you are an elder of the family, he is still a prince. You should extend him every courtesy.	[史嘉莉 素貞]\n小子？\n就算你是家族長輩，他也還是王子，對他應該以禮相待。
+say	[Lidion Geoborg]\nArghhhh!	[黎蒂安 凱渥寶樂格]\n啊啊啊啊！
+say	[Lidion Geoborg]\nTut...\nLetting anybody in like this... The dignity of the palace has fallen down to the ground.	[黎蒂安 凱渥寶樂格]\n嘖……\n隨便什麼人都放進來……王宮的威嚴都掃地了。
+say	[Mumbling Sound]\nDid you hear the story?\nThe skeleton of King Tristan III has been found.	[喃喃低語聲]\n你聽說了嗎？\n特力斯坦三世的遺骨被找到了。
+say	[Mumbling Sound]\nOh my!\nGosh!	[喃喃低語聲]\n天啊！\n我的老天！
+say	[Mumbling Sound]\nIt is a secret. Don't tell anyone.	[喃喃低語聲]\n這是祕密，別告訴別人。
+say	[Mumbling Sound]\n...So the princes must have been poisoned...	[喃喃低語聲]\n……所以王子們一定是被下毒了……
+say	[Mumbling Sound]\nWhat on earth!\nWell, in the last Royal Assembly...	[喃喃低語聲]\n到底怎麼回事！\n話說，上次的王室會議……
+say	[Mumbling Sound]\nHa!\nHe has given up the royal authority like that!	[喃喃低語聲]\n哈！\n他就那樣放棄了王權！
+say	[Mumbling Sound]\nDoesn't he even care for the people of his family?	[喃喃低語聲]\n他難道一點都不顧家族的人嗎？
+say	[Mumbling Sound]\nYour voice is too loud!	[喃喃低語聲]\n你太大聲了！
+say	[Mumbling Sound]\nNo...\nI didn't say anything wrong.\nDid I?	[喃喃低語聲]\n沒有啊……\n我又沒說錯什麼。\n對吧？
+say	[Mumbling Sound]\nHow can he decide such a major issue as he wants?	[喃喃低語聲]\n這麼重大的事，怎麼能讓他想怎樣就怎樣？
+say	[Mumbling Sound]\nI knew it. He has been hanging out with that punk from the third-rate family too long...	[喃喃低語聲]\n我就知道，都是跟那個三流家族的小子混太久了……
+say	[Mumbling Sound]\nSo is the queen who is handling all the matters of the palace now?	[喃喃低語聲]\n所以現在王宮的事全都由王妃處理嗎？
+say	[Mumbling Sound]\nShe hasn't showed her presence to the public so far...	[喃喃低語聲]\n她到現在都還沒在大家面前露過面……
+say	[Mumbling Sound]\nHow foolish it is to give up the regal power like that!	[喃喃低語聲]\n就這樣放棄王權，真是太蠢了！
+say	[Mumbling Sound]\nI won't ever let go of such power!	[喃喃低語聲]\n換作是我，絕對不會放掉那種權力！
+say	[Mumbling Sound]\nHey, you!\nNot anyone can have such power.	[喃喃低語聲]\n喂，你啊！\n那種權力可不是誰都能擁有的。
+say	[Mumbling Sound]\nWhy not?\nI am free to dream!	[喃喃低語聲]\n有什麼不行？\n做夢是我的自由！
+say	[Mumbling Sound]\nIs the Geoborg family cursed?	[喃喃低語聲]\n凱渥寶樂格家族是被詛咒了嗎？
+say	[Mumbling Sound]\nShh!\nYou shouldn't say such a thing so easily!	[喃喃低語聲]\n噓！\n這種話不能隨便亂說！
+say	[Bachelor]\nThe women in the line here are so scary.\nThey curse, push and fight...	[單身漢]\n這裡排隊的女人好可怕。\n又罵又推又打……
+say	[{*}]\nWhy don't you just go back then?	[{*}]\n那你乾脆回去不就好了？
+say	[Bachelor]\nAre you telling me to go back when Jurgen is right inside of the door?\nI won't!	[單身漢]\n尤爾根就在門的另一邊，你居然叫我回去？\n我才不要！
+say	[Bachelor]\nI won't go before seeing the elegant and luminous presence of him!\nI have come here from Payon to meet Jurgen!	[單身漢]\n沒見到他優雅耀眼的身影之前，我絕不走！\n我可是為了見尤爾根，特地從斐揚趕來的！
+say	[Miss]	[小姐]
+say	Jurgen treats us all the same. We should have a sense of fair play.\nWho ever it was, turn yourself in!	尤爾根對我們每個人都一視同仁，我們也該講求公平。\n不管是誰，自己站出來！
+say	Who was it? Who pretended to be close to Katrin and went along with her? Come out here! We have made a pact not to stand out!	是誰？是誰假裝跟凱特琳很熟，跟著她進去的？給我出來！我們明明約好不准出風頭的！
+say	[Womenfolk]	[女子]
+say	Jurgen belongs to all of us! No one should have him to oneself! I won't let anyone to do that!	尤爾根是屬於大家的！誰都不能獨占他！我絕不允許！
+say	I won't let anyone monopolize Jurgen! The heaven may forgive, but I won't!	我絕不讓任何人獨占尤爾根！老天爺原諒，我也不原諒！
+say	[Gyusoo]	[閨秀]
+say	It is no use getting a ticket number... It is just too difficult to wait for my turn.	拿了號碼牌也沒用……要等到我實在太難了。
+say	When will Jurgen come out?\nWhen will be my turn to see him?	尤爾根什麼時候才會出來？\n什麼時候才輪到我見他？
+say	[Bachelorette]	[姑娘]
+say	There! If you are a newbie, don't be so naive and try to fit in here!	那邊的！新來的就別那麼天真，想混進來這裡！
+say	[Bachelorette]\nHey, don't you push me there! Stand in the line. Isn't it your first time here to see Jurgen?	[姑娘]\n喂，別推我！去排隊！你是第一次來看尤爾根吧？
+say	[Strong Guards]\nHey, you lady! Don't push!\nStay in the line!	[強悍的警衛們]\n喂，那位小姐！不要推！\n好好排隊！
+say	[Strong Guards]\nThere was this lady who was carried out with a broken ankle from pushing!\nIt is all for your own good!	[強悍的警衛們]\n之前就有位小姐推擠到扭斷腳踝被抬出去了！\n這都是為了你們好！
+say	[Strong Guards]\nHa, I am already feeling tired as always.\nI didn't know that women were so strong before.	[強悍的警衛們]\n唉，跟平常一樣，我已經累了。\n以前真不知道女人這麼強悍。
+say	[Strong Guards]\nI started yesterday and realized why the people who had worked here before quit.\nDespite being with so many ladies here, I am not happy at all.	[強悍的警衛們]\n我昨天才開始上班，總算明白之前在這裡工作的人為什麼都辭職了。\n雖然身邊有這麼多小姐，我一點都開心不起來。
+say	[Strong Guards]\nAs you see, there are no guards guarding the doord to other family's residences.\nHowever, there are too many infiltrators to the Wigner residence who get in there to see Jurgen. Now the door is guarded at all times.	[強悍的警衛們]\n你也看到了，其他家族的宅邸門口都沒有警衛。\n可是為了見尤爾根而溜進魏格納宅邸的人實在太多，現在門口只好隨時有人看守。
+say	[Strong Guards]\nOh, be quiet there!\nIt is too noisy that Jurgen cannot take his beauty rest!	[強悍的警衛們]\n喂，那邊安靜點！\n吵成這樣，尤爾根都沒辦法睡美容覺了！
+say	[Strong Guards]\nIt is not for my sake, but for Jurgen.\nIt would make you sad if Jurgen is unable to sleep, right? So be quiet!	[強悍的警衛們]\n這不是為了我，是為了尤爾根。\n尤爾根要是睡不著，你們也會難過吧？所以安靜點！
+say	[Strong Guards]\nOh, wait there! Stop there!\nAren't you the one who has infiltrated the room before? You don't have to run hiding your face! Come back here!	[強悍的警衛們]\n喂，等一下！站住！\n你不是之前溜進房間的那個人嗎？不用遮著臉逃跑！給我回來！
+say	[Strong Guards]\nShe went off again. She sure is fast.\nI am glad that my own sister doesn't come to a place like this.	[強悍的警衛們]\n又跑掉了，跑得還真快。\n還好我自己的妹妹不會來這種地方。
+say	[Strong Guards]\nWhen I applied to become a guard, I wanted to keep the palace safe with my own hands...\nNever did I know that I would end up here...	[強悍的警衛們]\n我應徵警衛的時候，是想親手守護王宮的……\n怎麼也沒想到會落到這裡……
+say	[Strong Guards]\nHey, you! There! Stand in the line! Stop there! You shouldn't block the way!\nIf you keep doing that, I'll stop you from coming here!	[強悍的警衛們]\n喂，你！那邊的！去排隊！站住！不要擋路！\n再這樣下去，我就不讓你來這裡了！
+say	[Levuiere]\nDear adventurer, although I respect your hard work going through all the obstacles and hardships, it is still a little too early for you to be here.\nI hope I will see you later.	[羅比艾樂]\n親愛的冒險家，我很佩服你克服重重難關與艱辛來到這裡，但你現在來這裡還太早了。\n希望以後還能再見到你。
+say	[Levuiere]\nWho are you?\nOnly the people with permission can enter this place. Please leave.	[羅比艾樂]\n你是誰？\n只有獲得許可的人才能進入這裡，請離開。
+say	[Levuiere]\nDear adventurer, welcome to the Wigner family. My name is ^0000cdLevuiere Wigner^000000.	[羅比艾樂]\n親愛的冒險家，歡迎來到魏格納家族。我是^0000cd羅比艾樂 魏格納^000000。
+say	[Levuiere]\nI am honored by your visit while you are attending the banquet held for you, dear adventurer.	[羅比艾樂]\n您正在參加為您舉辦的宴會，還特地前來拜訪，真是我們的榮幸。
+say	[Levuiere]\nThis banquet carries more meaning than celebration since the Royal Assembly is conducted at the same time. Did you hear that?	[羅比艾樂]\n這次的宴會同時也在舉行王室會議，所以意義不只是慶祝而已。您聽說了嗎？
+say	[Levuiere]\nThere is a candidate from our family who participates in the Royal Assembly as well. Would you like to meet him?	[羅比艾樂]\n我們家族也有一位候選人參加王室會議。您想見見他嗎？
+say	[Levuiere]\nShe is the lady of the Wigner house, ^0000cdCatherine Wigner^000000.	[羅比艾樂]\n這位是魏格納家的夫人，^0000cd凱瑟琳 魏格納^000000。
+say	[Catherine]\nHow do you do? Please make yourself at home while you are staying with us, the Wigner family. Please let me know if you experience any inconvenience here.	[凱瑟琳]\n您好。在魏格納家族作客期間，請把這裡當作自己家。有任何不便的地方，請儘管告訴我。
+say	[Catherine]\nWe, Wigners, will support as much as possible for your convenience, dear adventurer.	[凱瑟琳]\n親愛的冒險家，我們魏格納家族會盡全力讓您過得舒適。
+say	[Catherine]\nPlease visit our manor too if you have the time, dear adventurer. You are always welcome.\nWhere is ^0000cdJurgen^000000 now?	[凱瑟琳]\n親愛的冒險家，有空的話也請到我們的宅邸坐坐，我們隨時歡迎您。\n^0000cd尤爾根^000000現在在哪裡呢？
+say	[Jurgen]\nAre you looking for me?	[尤爾根]\n在找我嗎？
+say	[Levuiere]\nThere you are! Dear adventurer, this is the ^0000cdheir of the Wigner family^000000, and the ^0000cdcandidate for the throne^000000 participating in the Royal Assembly this time.	[羅比艾樂]\n你來了！親愛的冒險家，這位就是^0000cd魏格納家族的繼承人^000000，也是這次參加王室會議的^0000cd王位候選人^000000。
+say	[Jurgen]\nHello. My name is ^0000cdJurgen Wigner^000000. It is very nice to meet you.	[尤爾根]\n您好，我是^0000cd尤爾根 魏格納^000000。很高興認識您。
+say	[Jurgen]\nDear adventurer, please make yourself home here. If you need anything or find anything inconvenient, please let us know anytime.	[尤爾根]\n親愛的冒險家，請把這裡當作自己家。有任何需要或不便的地方，隨時告訴我們。
+say	[{*}]\nThank you for your hospitality.	[{*}]\n謝謝你們的款待。
+say	[Jurgen]\nThen, please excuse me.	[尤爾根]\n那麼，我先失陪了。
+say	[Levuiere]\nTut, I am worried that he lacks sociability. He would have to meet a lot of people as the heir of the house, you know. Dear adventurer, please excuse my son's discourtesy.	[羅比艾樂]\n唉，真擔心他不擅長交際。身為家族繼承人，他以後得跟很多人打交道。親愛的冒險家，請原諒犬子的失禮。
+say	[Levuiere]\nIf time allows, would you like to meet our children? They have been excited to meet the hero who defeated Morocc in the banquet.	[羅比艾樂]\n時間允許的話，要不要見見我們的孩子？聽說宴會上有打倒夢羅克的英雄，他們都很興奮。
+say	[Levuiere]\nThen please make yourself at home and take a look around, dear adventurer.	[羅比艾樂]\n那麼請別拘束，四處看看吧，親愛的冒險家。
+say	[Levuiere]\nDear adventurer, please make yourself home and take your time looking around here.	[羅比艾樂]\n親愛的冒險家，請別拘束，慢慢參觀。
+say	[Levuiere]\nIf time allows, would you please tell our children the stories of your adventures? It would be an invaluable experience for them.	[羅比艾樂]\n時間允許的話，能不能跟我們的孩子說說您的冒險故事？對他們來說會是很寶貴的經驗。
+say	[Levuiere]\nThen, have a restful time.	[羅比艾樂]\n那麼，祝您過得愉快。
+say	[Levuiere]\nDear adventurer, did you meet the children? I would love to have some tea with you and listen to your stories if you are available.	[羅比艾樂]\n親愛的冒險家，見過孩子們了嗎？您方便的話，我很想跟您一起喝杯茶，聽聽您的故事。
+say	[Levuiere]\nWe like to hear the stories of adventurers very much.\nThose adventures are valuable experiences that money cannot buy.	[羅比艾樂]\n我們非常喜歡聽冒險家的故事。\n那些冒險是用錢也買不到的寶貴經驗。
+say	[Catherine]\nI wonder if our children have observed their manners though. We must have spoiled them for that they sometimes act so imprudently.	[凱瑟琳]\n不知道孩子們有沒有守規矩。一定是我們太寵他們了，他們有時候才會那麼莽撞。
+say	[Catherine]\nI am trying to warn them a little these days, Please excuse their behaviors if they have done anything rude to you.	[凱瑟琳]\n最近我有在稍微提醒他們，如果他們對您有什麼失禮的地方，請多包涵。
+say	[{*}]\nNot at all. Jurgen seemed to have grown since my last visit.\nKatrin and Isaac impressed me as well.	[{*}]\n哪裡的話。尤爾根跟我上次來的時候比起來，好像成長了不少。\n凱特琳和愛子也讓我印象深刻。
+say	[Catherine]\nWe have been too easy on them.\nWe are ashamed that we were not prepared properly for the Royal Assembly last time.	[凱瑟琳]\n我們對他們太寬鬆了。\n上次王室會議沒有好好準備，真是慚愧。
+say	[Levuiere]\nIt is not important whether he becomes the king or not.\nIf he is a king material, he will be. If not, he doesn't have to be the king. I don't want to stress him out for that.	[羅比艾樂]\n他能不能當上國王並不重要。\n是當國王的料自然會當上，不是的話也不必當。我不想為了這件事給他壓力。
+say	[Catherine]\nDon't you have any ambitions? What a glory would it be if we turn out a king from our family of our generation!\nSince our ancestors founded this kingdom, we deserve to produce a king.	[凱瑟琳]\n你難道一點野心都沒有嗎？要是我們這一代的家族能出一位國王，那是何等的光榮！\n我們的祖先創建了這個王國，我們家族本來就該出國王。
+say	[Levuiere]\nThe king is a hollow position. It only comes with responsibilities?\nHaven't I told you before? Did you forget?	[羅比艾樂]\n國王只是個空虛的位子，伴隨而來的只有責任而已？\n我之前不是說過了嗎？你忘了嗎？
+say	[Levuiere]\nIf our family turns out a king, much of our fortune will be spent. Once, our family has really suffered from it.\nNear the king, there are always a swarm of pesky flies.	[羅比艾樂]\n我們家族要是出了國王，家產就會花掉一大半。我們家族以前就曾為此吃盡苦頭。\n國王身邊總是圍著一群煩人的蒼蠅。
+say	[Catherine]\nYou know, it could be the exact opposite.\nIt may reinforce our family.	[凱瑟琳]\n可是也有可能完全相反啊。\n說不定能讓家族更加壯大。
+say	[Catherine]\nNow there are Katrin and Isaac who can back up Jurgen.	[凱瑟琳]\n現在還有凱特琳和愛子可以輔佐尤爾根。
+say	[Levuiere]\nHum... Isaac.\nThinking of him makes me confident.	[羅比艾樂]\n嗯……愛子啊。\n一想到他，我就很有信心。
+say	[{*}]\nYou must trust Isaac quite a lot.	[{*}]\n您似乎很信任愛子呢。
+say	[Levuiere]\nOh, we must have left you out of the conversation, dear adventurer.\nI am sorry.	[羅比艾樂]\n啊，我們好像把您晾在一旁了，親愛的冒險家。\n真是抱歉。
+say	[{*}]\nNot at all. I have been enjoying the conversation.	[{*}]\n哪裡，我聽得很開心。
+say	[Levuiere]\nNow that you mention it, how do you find our third child, Isaac?\nHe is the most Wigner-like one among the children.	[羅比艾樂]\n說到這個，您覺得我們的老三愛子怎麼樣？\n孩子當中，他是最像魏格納家族的人。
+say	[Levuiere]\nWhile Jurgen is interested in the looks, he doesn't really care for money or the throne...\nIf Katrin was a son, I would have gladly leave everything to her.	[羅比艾樂]\n尤爾根只在意外表，對錢和王位都不太在乎……\n凱特琳如果是兒子，我會很樂意把一切交給她。
+say	[Levuiere]\nFortunately, the third child who used to be a mischievous boy has grown up to be suitable for the name of Wigner.\nNot that the other two are inadequate.	[羅比艾樂]\n幸好以前調皮搗蛋的老三，長大後配得上魏格納這個姓氏了。\n倒不是說另外兩個不夠格。
+say	[{*}]\nI know what you mean.	[{*}]\n我懂您的意思。
+say	[Catherine]\nNevertheless, don't talk like that in front of the children. It is not good to favor a child.	[凱瑟琳]\n就算這樣，也別在孩子們面前說這種話。偏心可不好。
+say	[Levuiere]\nAs a member of the Wigner family, one must be able to cope with criticism.\nThey should be able to determine what's right upon listening to the words of other people. Also, they need to be able to deal with the hard truths.	[羅比艾樂]\n身為魏格納家族的一員，必須承受得了批評。\n聽了別人的話，要能判斷什麼才是對的，也要能面對殘酷的事實。
+say	[Catherine]\nPlease don't talk like that in front of the children.	[凱瑟琳]\n拜託別在孩子們面前說這種話。
+say	[Levuiere]\nI never talk to them like this you know.	[羅比艾樂]\n我從來不會對他們這樣說話啦。
+say	[Catherine]\nAnyways, Isaac seems busy doing something these days. Do you know what he is doing?	[凱瑟琳]\n話說回來，愛子最近好像在忙些什麼。你知道他在做什麼嗎？
+say	[Levuiere]\nI heard that he is doing something with the third son of the Roegenburg family. You don't need to worry about Isaac. He knows how to take care of himself.	[羅比艾樂]\n聽說他在跟魯賓布勒格家族的三兒子一起做些什麼。愛子的事妳不用擔心，他懂得照顧自己。
+say	[Katrin]\nArghhhhhhhhh!	[凱特琳]\n啊啊啊啊啊啊啊！
+say	[Levuiere]\n^0000cdKatrin?^000000	[羅比艾樂]\n^0000cd凱特琳？^000000
+say	[Catherine]\n^0000cdKatrin?^000000 Has something happened to my baby? I should get going...	[凱瑟琳]\n^0000cd凱特琳？^000000我的寶貝出了什麼事嗎？我得過去看看……
+say	[{*}]\nYou two stay here. It might be dangerous. Let me go take a look first.	[{*}]\n兩位請留在這裡，可能會有危險。我先過去看看。
+say	[Levuiere]\nHas something happened to our child, I mean, Katrin?\nShouldn't I go down there myself?	[羅比艾樂]\n我們的孩子，我是說凱特琳，出了什麼事嗎？\n我不是應該親自下去看看嗎？
+say	[{*}]\nIt could be dangerous. Please wait here for a minute.\nI'll go.	[{*}]\n可能會有危險，請在這裡稍等一下。\n我去就好。
+say	[Levuiere]\nDear adventurer, welcome.\nI asked what had happened to the children, but they didn't tell me.	[羅比艾樂]\n親愛的冒險家，歡迎。\n我問了孩子們發生什麼事，但他們不肯告訴我。
+say	[Catherine]\nAre they hiding something bad from me...?	[凱瑟琳]\n他們是不是有什麼壞事瞞著我……？
+say	[{*}]\nNo, they are not. You don't have to worry about it.	[{*}]\n不，沒有那回事，您不必擔心。
+say	[Catherine]\nThen please tell me what it is about.	[凱瑟琳]\n那請告訴我是怎麼回事。
+say	[{*}]\nIf they have decided not to tell you, it is not my story to tell.\nSince I have to run some errands, I should get going now.	[{*}]\n既然他們決定不告訴您，就輪不到我來說。\n我還有事要辦，先告辭了。
+say	[Levuiere]\nDear adventurer, you seem busy.\nIs it about what our children have asked you?	[羅比艾樂]\n親愛的冒險家，您好像很忙。\n是我們孩子拜託您的事嗎？
+say	[Catherine]\nWe have decided not to question it any more.\nThey have grown up, but we still tend to baby them too much...	[凱瑟琳]\n我們決定不再追問了。\n孩子們都長大了，我們卻還是老把他們當小孩……
+say	[Levuiere]\nAnyways, if you need help, please let me know anytime.\nAnd thank you for helping our children.	[羅比艾樂]\n總之，需要幫忙的話隨時告訴我。\n也謝謝您幫助我們的孩子。
+say	[Levuiere]\nDear adventurer, I have heard the story from the children.\nThey didn't go into all the details, but I heard that they owed you a huge favor.	[羅比艾樂]\n親愛的冒險家，我聽孩子們說了。\n他們沒有說得很詳細，但聽說他們欠了您一個大人情。
+say	[Catherine]\nThe children are getting along so much better these days.\nNot that they were on bad terms, but now they seen to care for one another more. I am so glad.	[凱瑟琳]\n孩子們最近感情好多了。\n倒不是說他們之前感情不好，只是現在似乎更會互相關心了。我真高興。
+say	[Levuiere]\nYou seem to be the messenger of luck to our family.\nIt is our family tradition to keep a person like you close and treat well.	[羅比艾樂]\n您似乎是我們家族的幸運使者。\n把像您這樣的人留在身邊好好款待，是我們家族的傳統。
+say	[Catherine]\nPlease visit our manor after the banquet is over.\nWe would be honored to have you as a guest to our home.	[凱瑟琳]\n宴會結束後，請到我們的宅邸來。\n能請您到家裡作客，是我們的榮幸。
+say	[Catherine]\nHello, dear adventurer. Welcome!\nWe are honored by your visit to the Wigner family.	[凱瑟琳]\n您好，親愛的冒險家。歡迎！\n您來拜訪魏格納家族，是我們的榮幸。
+say	[Catherine]\nPlease let me know if you experience any inconvenience here.\nAs the lady of the house I would make your stay as pleasant as possible.	[凱瑟琳]\n有任何不便的地方請告訴我。\n身為女主人，我會盡量讓您住得舒適愉快。
+say	[Catherine]\nYou may talk to the head of the family standing next to me. His name is Levuiere Wigner.	[凱瑟琳]\n您可以和站在我旁邊的家主聊聊，他叫羅比艾樂 魏格納。
+say	[Catherine]\nHave you met our children? Having a conversation with you would be an invaluable experience for our children, dear adventurer.\nThey haven't been through any trouble growing up so we feel that they lack in various life experiences.	[凱瑟琳]\n見過我們的孩子了嗎？親愛的冒險家，和您聊天對孩子們來說會是很寶貴的經驗。\n他們從小沒吃過什麼苦，我們總覺得他們缺乏各種人生歷練。
+say	[Catherine]\nSince I am married to a man from the family which has founded this country, I want to raise my children worthy of the name. However, my husband is not interested in fame and power.	[凱瑟琳]\n既然我嫁進了創建這個國家的家族，就想把孩子培養得配得上這個姓氏。可是我丈夫對名聲和權力都沒興趣。
+say	[Catherine]\nI feel very sorry about it.	[凱瑟琳]\n這點讓我很遺憾。
+say	[Catherine]\nHowever, I tend to let our children to whatever they want to do, which makes me wonder if I have spoiled them...	[凱瑟琳]\n不過，我總是讓孩子們想做什麼就做什麼，所以也常懷疑自己是不是把他們寵壞了……
+say	[Catherine]\nI'd like to hear your stories for that.\nIt is always a great joy to listen to the stories of the people who have gone through a lot of experiences.	[凱瑟琳]\n所以我想聽聽您的故事。\n聽經歷豐富的人說故事，總是一大樂事。
+say	[Catherine]\nWhat if anything has happened to my baby, Katrin?\nI'd better I go down there myself.	[凱瑟琳]\n要是我的寶貝凱特琳出了什麼事該怎麼辦？\n我還是親自下去看看好了。
+say	[{*}]\nIt could be dangerous, please wait here for a minute.\nLet me go down there and see what has happened.	[{*}]\n可能會有危險，請在這裡稍等一下。\n我下去看看發生了什麼事。
+say	[Catherine]\nI hope everything is OK.	[凱瑟琳]\n希望一切平安。
+say	[Catherine]\nI wonder if our children haven't bothered you much. Although we are very curious, we have decided not to question it any more.\nThey have grown up, but we still tend to baby them too much...	[凱瑟琳]\n不知道孩子們有沒有給您添太多麻煩。雖然我們很好奇，但決定不再追問了。\n孩子們都長大了，我們卻還是老把他們當小孩……
+say	[Catherine]\nFor some reason, our children have become very close to one another.\nI think it is all thanks to you.	[凱瑟琳]\n不知道為什麼，孩子們變得非常親近。\n我想這全都是您的功勞。
+say	[Catherine]\nPlease visit our manor after the banquet is over.\nPlease give us the opportunity to treat you, dear adventurer.	[凱瑟琳]\n宴會結束後，請到我們的宅邸來。\n親愛的冒險家，請給我們一個款待您的機會。
+say	[Jurgen]\nYou seem to have a lot of luggage. Are you OK?\nIt looks a lot and large.	[尤爾根]\n你的行李好像很多，還好嗎？\n看起來又多又大。
+say	[Jurgen]\nHow about cutting down some?	[尤爾根]\n要不要減少一點？
+say	[Jurgen]\nAre you a fan of mine? Did you make an appointment? If you are a guest of mine, why don't you go see my father over there?	[尤爾根]\n你是我的粉絲嗎？有預約嗎？如果是我的客人，何不先去見那邊的家父？
+say	[Jurgen]\nDear adventurer, I am glad that you are still here. Sorry about my bad manners earlier. I wanted to have more conversation with you. However, if I make any mistakes while I talk in front of my mother, I get scolded.	[尤爾根]\n親愛的冒險家，真高興你還在這裡。剛才失禮了，抱歉。其實我很想多跟你聊聊，可是在母親面前說話要是出了錯，就會挨罵。
+say	[Jurgen]\nNot that she would be harsh on my, but it still kind of bothers me so I had to leave. I am sorry.	[尤爾根]\n倒也不是說她對我很嚴厲，只是總覺得渾身不自在，所以才先離開了。抱歉。
+say	[Jurgen]\nDear adventurer, since you are already here, may I introduce my family to you? This elegant lady here is my sister, ^0000cdKatrin Wigner^000000.	[尤爾根]\n親愛的冒險家，既然你來了，我來介紹一下我的家人吧？這位優雅的女士是我姊姊，^0000cd凱特琳 魏格納^000000。
+say	[Katrin]\nYou shouldn't call me your sister, but the first daughter of the Wigner family in this occasion.	[凱特琳]\n這種場合不應該叫我姊姊，要說是魏格納家族的長女。
+say	[Katrin]\nDear adventurer, I am honored to meet you. I hope you have a restful stay with the Wigners.	[凱特琳]\n親愛的冒險家，很榮幸認識您。希望您在魏格納家過得愉快。
+say	[Jurgen]\nThis is my brother, ^0000cdIsaac Wigner^000000.	[尤爾根]\n這是我弟弟，^0000cd愛子 魏格納^000000。
+say	[Jurgen]\nHe is the youngest child of the Wigner family. Unlike my sister and I who are not interested in the family business, he is a prodigy who will shine the name of the Wigner family.	[尤爾根]\n他是魏格納家族年紀最小的孩子。不像我和姊姊對家業沒興趣，他是個能讓魏格納家族發光發熱的天才。
+say	[Isaac]\nHello? I am Isaac Wigner. What a trouble you are going through to visit a boring family like this. I hope you have fun here if you can...	[愛子]\n你好？我是愛子 魏格納。真辛苦你，特地來拜訪這麼無聊的家族。希望你在這裡還玩得開心啦……
+say	[Katrin]\nIsaac, I have warned you about such manner of speaking before.\nYou are also being disrespectful to Jurgen who has just introduced you. Are you going to put us all to shame?	[凱特琳]\n愛子，我之前就警告過你別這樣說話了。\n這對剛剛介紹你的尤爾根也很失禮。你是想讓我們全家都丟臉嗎？
+say	[Isaac]\nIt is a joke, just a joke! Sister, you are so inflexible.\nIn a dreary atmosphere like this, this adventurer deserves to laugh a little, right?	[愛子]\n開玩笑的，只是開玩笑嘛！姊姊妳也太死板了。\n氣氛這麼沉悶，總得讓這位冒險家笑一下吧？
+say	[Katrin]\nYou are not being funny but disrespectful to the guest. Dear adventurer, please excuse the bad manners. I am sorry.	[凱特琳]\n你那不是好笑，是對客人失禮。親愛的冒險家，真抱歉，請原諒他的無禮。
+say	[Jurgen]\nBy the way, I want to go home as soon as possible. This place is too narrow and gloomy.\nI would like to be in the Banquet Hall at least.	[尤爾根]\n話說，我想早點回家。這裡又窄又陰暗。\n至少也讓我去宴會廳嘛。
+say	[Jurgen]\nThere must be a lot of people who want to see me. I am obliged to show my face.	[尤爾根]\n一定有很多人想見我，我有義務去露個臉。
+say	[Jurgen]\nMy presence will light up the dark palace, you know. I should entertain the bored people there.	[尤爾根]\n我一出現，陰暗的王宮就會亮起來喔。我該去娛樂一下那些無聊的人。
+say	[Katrin]\nYou are insulting the Royal Assembly. You need to do your best. Royal Assembly is more sacred that you think.	[凱特琳]\n你這是在侮辱王室會議。你應該盡全力才對。王室會議比你想的還要神聖。
+say	[Katrin]\nYou shouldn't forget that you are one of the candidates for the throne who will lead the kingdom with the seven royal families.	[凱特琳]\n別忘了，你是將與七大王族一起領導王國的王位候選人之一。
+say	[Katrin]\nIt means that you shouldn't act like a child. I have told you not to take the weight of your responsibility and duty so lightly.	[凱特琳]\n意思就是你不能像小孩一樣。我說過了，別把自己肩上的責任和義務看得那麼輕。
+say	[Jurgen]\nOf course, I know that well. That's why I have tidied up my looks and fixed my hair perfectly.\nI tried not to loosen up, you know.	[尤爾根]\n當然，這我很清楚。所以我才把儀容打理好，頭髮也整理得完美無缺。\n我可是很努力不鬆懈的。
+say	[Jurgen]\nYou need to be able to groom yourself up well to take care of greater matters.\nOf course, I am well-prepared.	[尤爾根]\n要處理大事，就得先把自己打理好。\n當然，我已經準備萬全了。
+say	[Jurgen]\nWould you like to see my new cape?\nIt goes with the color of my eyes. It would definitely brighten up the palace.	[尤爾根]\n要不要看看我的新披風？\n跟我眼睛的顏色很搭，絕對能讓王宮亮起來。
+say	[Isaac]	[愛子]
+say	Oh, not again. Dear adventurer, you should be used to this to have a conversation with my brother at our home.	唉，又來了。親愛的冒險家，要在我們家跟我哥聊天，你得先習慣這種場面才行。
+say	Oh, there he goes again. I should get going now. Dear adventurer, I would like to see you later.	唉，他又來了。我先走了。親愛的冒險家，下次見。
+say	[Katrin]\nDear adventurer, I guess that is it for today. If you are not busy, ^0000cdwhy don't you go have a cup of tea with our parents^000000?	[凱特琳]\n親愛的冒險家，我想今天就到這裡吧。不忙的話，^0000cd要不要去和我父母喝杯茶^000000？
+say	[Katrin]\nMy parents love to hear the stories of adventurers.	[凱特琳]\n我父母很喜歡聽冒險家的故事。
+say	[{*}]\nIt is a good idea. Please excuse me then.	[{*}]\n好主意。那我先告辭了。
+say	[Jurgen]\nOur ^0000cdparents^000000 are over there. They'd like to talk to you.\nBy the way, are there many people waiting outside the door?	[尤爾根]\n我們的^0000cd父母^000000在那邊，他們想跟你聊聊。\n對了，門外是不是有很多人在等？
+say	[Jurgen]\nThey are waiting for me. However, it is a little tiring to meet them all one by one.\nIt is very demanding to guard the world's peace with my beauty.	[尤爾根]\n他們是在等我。不過一個一個見實在有點累。\n用我的美貌守護世界和平，可是很辛苦的。
+say	[Jurgen]\nIt seems that my sister has lost something. I couldn't understand her words since she was in such a hurry.\nWould you please ask her what it is about?	[尤爾根]\n姊姊好像弄丟了什麼東西。她太慌張了，我聽不懂她在說什麼。\n能不能請你去問問她是怎麼回事？
+say	[Jurgen]\nWhatever she has lost, it must be very valuable to her. I feel that she'd better get someone to help her to find it.\nWell, then she would be scolded by our father though...	[尤爾根]\n不管她弄丟了什麼，對她來說一定很重要。我覺得她最好找人幫忙找。\n唉，不過這樣她就會被父親罵了……
+say	[Jurgen]\nI wonder if you can look into it as fast and quietly as possible.\nMy sister's fate depends on your hands.	[尤爾根]\n不知道你能不能盡快、悄悄地調查一下。\n姊姊的命運就交到你手上了。
+say	[Jurgen]\nIt seems that she may drop dead if she doesn't find whatever she has lost.	[尤爾根]\n要是找不到弄丟的東西，她好像會當場昏倒。
+say	[Jurgen]\nDear adventurer, you are here. How did it go?	[尤爾根]\n親愛的冒險家，你來了。怎麼樣了？
+say	[{*}]\nNo. Everyone has seen it there, but no one has seen it taken.	[{*}]\n不行。大家都看到東西放在那裡，可是沒人看到是誰拿走的。
+say	[Jurgen]\nHow about the one who has taken it? Oh, right, the one who has taken it wouldn't say so.	[尤爾根]\n那拿走的人呢？啊，對喔，拿走的人才不會自己承認。
+say	[{*}]\nBy the way, people seem to have a strange prejudice about Katrin. I know the words they say are not true, but you'd better to something about it.	[{*}]\n對了，大家對凱特琳好像有種奇怪的偏見。我知道他們說的不是真的，但你最好想想辦法。
+say	[Jurgen]\nWhat do you meant?	[尤爾根]\n什麼意思？
+say	[{*}]\nWell, please don't take it wrong. Some people have said that Katrin may have done it to draw attention or they cannot trust Katrin.	[{*}]\n呃，別誤會。有人說凱特琳可能是為了引人注意才這麼做的，也有人說不能信任凱特琳。
+say	[Jurgen]\nWhat a nonsense! Phew... This is exactly why I have told her to open her heart to others and talk more...	[尤爾根]\n胡說八道！唉……所以我才一直叫她敞開心胸，多跟別人說話……
+say	[Katrin]\nWhy should I do that? I don't care about the people who don't know me well anyway.	[凱特琳]\n我為什麼要那樣做？反正我也不在乎那些不了解我的人。
+say	[Jurgen]\nSister, when did you come back?	[尤爾根]\n姊姊，妳什麼時候回來的？
+say	[Katrin]\nI came here just a minute ago. However, I heard what you said. So, do you think it's my fault to hear such things?	[凱特琳]\n剛剛才到。不過你說的話我都聽到了。所以你是覺得，被人家這樣說是我的錯囉？
+say	[Jurgen]\nYou are to blame to a certain level. Look at me. I always to treat others with all my hearts. They all love me for that.	[尤爾根]\n妳多少也有責任啊。看看我，我總是真心對待別人，所以大家都喜歡我。
+say	[Katrin]\nDo you think people like you for your attitude?\nDon't you remember the trouble that all the family members have been through because of your attitude issue during the Royal Assembly?	[凱特琳]\n你以為大家喜歡你是因為你的態度？\n你忘了上次王室會議時，因為你的態度問題，全家吃了多少苦頭嗎？
+say	[Jurgen]\nIf it is not my attitude, then for what?	[尤爾根]\n如果不是因為態度，那是因為什麼？
+say	[Katrin]\nWhat do you think?	[凱特琳]\n你說呢？
+say	[Jurgen]\nDo you mean that it is for my looks?	[尤爾根]\n妳是說，因為我的外表？
+say	[Katrin]\nCan you deny it? Since you were young, when you are doing nothing, no, even when you are rude, people have been nice to you.	[凱特琳]\n你能否認嗎？從你小時候開始，就算你什麼都不做，不，就算你很無禮，大家還是對你很好。
+say	[Katrin]\nThey all smiled at you to please the pretty-looking heir of the Wigner family, the candidate to the throne.	[凱特琳]\n他們全都對你笑臉相迎，只為了討好魏格納家族那位長得漂亮的繼承人、王位候選人。
+say	[Jurgen]\nYou say that is for my looks?	[尤爾根]\n妳是說，那都是因為我的外表？
+say	[Katrin]\nLooks have played an important role. You cannot deny it. Looks are part of your talent, right?\nEspecially, in our family. You should know it by now.	[凱特琳]\n外表確實很重要，你無法否認。外表也是才能的一部分，不是嗎？\n尤其在我們家族。你現在也該明白了。
+say	[Jurgen]\nEven if it's all for my looks, have I ever wanted it to be that way?	[尤爾根]\n就算全是因為外表，我有要求過事情變成這樣嗎？
+say	[Katrin]\nEven when I am not doing anything wrong, I am always compared to my handsome brother, and bad rumors follow me. Do you think I have ever wanted it to be that way?	[凱特琳]\n就算我什麼錯都沒犯，也總是被拿來跟英俊的弟弟比較，壞話還一直跟著我。你以為我有要求過事情變成這樣嗎？
+say	[Jurgen]\nThat's why you need to open up to others and act nice...	[尤爾根]\n所以妳才更需要對別人敞開心胸、表現得友善一點……
+say	[Katrin]\nThe best way not to cause misunderstanding is to be silent. When I don't talk, I don't make a mistake.	[凱特琳]\n不引起誤會最好的方法就是沉默。不說話，就不會犯錯。
+say	[Jurgen]\nThat doesn't always work. About what happened today, you know. Even when you were silent...	[尤爾根]\n那也不是每次都有用啊。今天的事就是這樣，就算妳一句話也沒說……
+say	[Katrin]\nI am already doing my best! You know what? The darkest shadow is always right next to the brightest light! It is just like me next to you! I have been trying!	[凱特琳]\n我已經盡力了！你知道嗎？最亮的光旁邊，永遠是最深的影子！就像在你身邊的我一樣！我一直很努力啊！
+say	[Katrin]\nHowever, people don't see who I really am! What else should I do now?	[凱特琳]\n可是大家都看不到真正的我！我還能怎麼辦？
+say	[{*}]\nBoth of you should calm down.	[{*}]\n兩位都冷靜一點。
+say	[Isaac]\nYes. Whatever it is, you'd better calm down. I could hear you yelling at each other from the other end of the hallway.	[愛子]\n對啊，不管發生什麼事，你們最好冷靜一下。我在走廊另一頭都聽得到你們在吵架。
+say	[Isaac]\nOur family is supposed to have a reputation to keep, isn't it?	[愛子]\n我們家族還有名聲要顧，不是嗎？
+say	[Isaac]\nWhat you have ruined last time is about to be recovered now, brother.	[愛子]\n哥，你上次搞砸的名聲，現在好不容易才要挽回了。
+say	[Katrin]\n......	[凱特琳]\n……
+say	[Isaac]\nBy the way, ^0000cdisn't it your box^000000, sister? It was on the table while there are a bunch of people hanging out. I kept it not to get it lost.	[愛子]\n對了，姊姊，^0000cd這不是妳的盒子嗎^000000？剛剛放在桌上，旁邊又有一堆人在晃，我怕弄丟就先收起來了。
+say	[Jurgen]\nThis... ^0000cdWas it you who had taken it^000000?	[尤爾根]\n這……^0000cd原來是你拿走的^000000？
+say	[Katrin]\nYou should have let me know when you were taking it. Do you know how much trouble I have been through for this?	[凱特琳]\n你拿走的時候應該跟我說一聲啊。你知道我為了這個吃了多少苦頭嗎？
+say	[Isaac]\nWait, this is unfair! No? I have taken it with me for your sake, sister.	[愛子]\n等等，這太不公平了吧！我可是為了妳才拿走的耶，姊姊。
+say	[Isaac]\nYou know how our father gets furious if anything goes missing in our house!	[愛子]\n妳也知道，只要家裡有東西不見，父親就會大發雷霆！
+say	[Isaac]\nHe would go on and on about how we don't need a person who cannot manage even a small thing in the Wigner family and how management skill is the greatest virtue of our family... Just think about it scares me.	[愛子]\n他一定又會嘮叨個沒完，說魏格納家族不需要連小東西都管不好的人，還有管理能力是我們家族最大的美德……光想就讓人害怕。
+say	[Jurgen]\nWhat is in there? Why did you fuss about it so much?	[尤爾根]\n裡面裝了什麼？妳為什麼那麼緊張？
+say	[Katrin]\nThere is nothing which is considered valuable by others in it. However, it is the most precious thing to me. Look.	[凱特琳]\n裡面沒有別人眼中值錢的東西。但對我來說，那是最珍貴的東西。你看。
+say	[Jurgen]\nA note?	[尤爾根]\n筆記？
+say	[Isaac]\nA diary?	[愛子]\n日記？
+say	[Katrin]\nIt is better to avoid a futile conversation. If you don't talk, you don't make mistakes. However, there are moments that you want to be honest with yourself.	[凱特琳]\n最好避免無謂的對話。不說話，就不會犯錯。可是，總有想對自己坦白的時刻。
+say	[Katrin]\nThis diary has been capturing the moments that I want be true to myself.	[凱特琳]\n這本日記記錄著那些我想忠於自己的時刻。
+say	[Katrin]\nNevertheless, I still am mistaken by others even I stay quiet. I guess silence has not been the best policy after all. Since I have my diary back, I should get going.\nDear adventurer, please excuse me for all the trouble.	[凱特琳]\n可是就算我保持沉默，還是會被別人誤會。看來沉默終究不是最好的辦法。既然日記拿回來了，我先走了。\n親愛的冒險家，給你添了這麼多麻煩，真是抱歉。
+say	[Jurgen]\nSister, I...	[尤爾根]\n姊姊，我……
+say	[Katrin]\nThat's all right now. I'll forget it all. You don't have to care about it either.	[凱特琳]\n已經沒關係了。我會全部忘掉，你也不用放在心上。
+say	[Isaac]\nShe walks so fast. What was it all about?	[愛子]\n她走得好快。到底是怎麼回事？
+say	[Jurgen]\nIt's all because you have taken the box without a word... Phew... Well, long story short, our sister is upset.	[尤爾根]\n都是因為你一聲不響地把盒子拿走……唉……總之長話短說，姊姊生氣了。
+say	[Isaac]\nArgh! Why is she upset?	[愛子]\n啊！她為什麼生氣？
+say	[Jurgen]\nIt is complicated. I guess there are some bad rumors about her out there.	[尤爾根]\n說來話長。外面好像有些關於她的壞話。
+say	[Isaac]\nOh, I have heard about it before. However, I thought you would take care of it since it is mainly your fault.	[愛子]\n啊，那件事我之前就聽說了。不過我以為你會處理，畢竟主要是你的錯。
+say	[Jurgen]\nYou knew about that? Why didn't you tell me about it?	[尤爾根]\n你早就知道了？為什麼不告訴我？
+say	[Isaac]\nEven if I did, you wouldn't have taken it seriously. It is true that you were born with that blessed looks.	[愛子]\n就算我說了，你也不會當一回事。你天生就有那副得天獨厚的長相，這是事實。
+say	[Isaac]\nThat's why the people around you have looked up to you. Not that our parents have been hard on us. No wonder you have grown up to be so carefree.	[愛子]\n所以你身邊的人都很捧你。爸媽也沒對我們多嚴厲，難怪你長成這副無憂無慮的樣子。
+say	[Jurgen]\nAre you picking up a fight with me?	[尤爾根]\n你是想跟我吵架嗎？
+say	[Isaac]\nNo, listen to me. I am telling the truth here. No hard feelings.	[愛子]\n不是啦，聽我說。我說的是實話，別生氣。
+say	[Isaac]\nDue to your superlative looks, we have been quite disadvantaged, growing up.	[愛子]\n因為你的外表太出眾，我們從小就很吃虧。
+say	[Isaac]\nDo you remember what our sister has said? How the darkest shadow is always right next to the brightest light? It is true.	[愛子]\n還記得姊姊剛剛說的嗎？最亮的光旁邊永遠是最深的影子。那是真的。
+say	[Jurgen]\nI don't get it. Beauty is a good thing. Everyone likes it.	[尤爾根]\n我不懂。美是好事啊，大家都喜歡。
+say	[Isaac]\nThe people who see it may appreciate it. However, the people right next to it are being compared to it.\nAmong the three of us, it must have been the hardest for our sister.	[愛子]\n旁觀的人或許會欣賞。可是待在旁邊的人就會被拿來比較。\n我們三個裡面，姊姊一定是最辛苦的。
+say	[Isaac]\nImagine a plain person standing next to an angelic beauty. Despite looking completely normal, she or he would look unattractive and somber. We have been compared to you like that, all our lives.	[愛子]\n想像一個普通人站在天使般的美人旁邊。明明長得很正常，看起來卻會又醜又陰沉。我們一輩子都被拿來跟你這樣比較。
+say	[Isaac]\nOur sister must have suffered from the stress even more. She has managed to endure it with her extraordinary patience and generosity. In fact, I think she could be an angel.	[愛子]\n姊姊承受的壓力一定更大。她靠著過人的耐心和寬容才撐了下來。說真的，我覺得她搞不好是天使。
+say	[Jurgen]\nI didn't know that... At all..	[尤爾根]\n我完全……不知道……
+say	[Jurgen]\nWhat should I do now?	[尤爾根]\n我現在該怎麼辦？
+say	[Isaac]\nI don't think it is entirely your fault. It was our parents who have created you like that.\nOh, well, you are to blame for your carefreeness though.	[愛子]\n我不覺得全是你的錯，是爸媽把你生成那樣的。\n嗯，不過你太無憂無慮這點，倒是你自己的問題。
+say	[Isaac]\nAnyway, who we need to worry about is our sister. Has she ever been mad at us? What should we do when she is upset?	[愛子]\n總之，我們該擔心的是姊姊。她有對我們生過氣嗎？她生氣的時候該怎麼辦？
+say	[Jurgen]\nWell, she has been mad at me once when I was young.\nI guess it was somewhat similar to what has just happened. She said something about comparison then...	[尤爾根]\n嗯，我小時候她對我生過一次氣。\n好像跟剛才的情況有點像。她那時候也說了比較什麼的……
+say	[Isaac]\nI was too young to remember it. However, I do remember how our sister became very quiet after arguing with you.\nYou have been the main culprit of it after all.	[愛子]\n那時候我太小了，不記得。不過我記得姊姊跟你吵完架之後，就變得很安靜。\n說到底，罪魁禍首就是你。
+say	[Jurgen]\nIt is not the time to waste time to distinguish between right and wrong. What should we do, dear adventurer.	[尤爾根]\n現在不是浪費時間分對錯的時候。親愛的冒險家，我們該怎麼辦？
+say	[{*}]\nI don't know. Have you ever tried to countervail someone's anger?	[{*}]\n我也不知道。你們有試過平息別人的怒氣嗎？
+say	[Jurgen]\nNo. No one's ever been mad at me, except our sister.	[尤爾根]\n沒有。除了姊姊，從來沒有人對我生過氣。
+say	[Jurgen]\nDear adventurer, please help us out here.	[尤爾根]\n親愛的冒險家，請幫幫我們。
+say	[Isaac]\nLeave me out of it. I wasn't the one who got her mad.	[愛子]\n別把我扯進去，惹她生氣的又不是我。
+say	[Jurgen]\nYou were the cause of the problem.	[尤爾根]\n問題明明是你引起的。
+say	[Isaac]\nI was trying to keep it safe... Please, dear adventurer, help us!	[愛子]\n我只是想幫她保管好……拜託，親愛的冒險家，幫幫我們！
+say	[{*}]\nWhat can you do? You'd better wait until your sister lets off steam... Or, you could try giving her something she likes...	[{*}]\n還能怎麼辦？最好等你們姊姊氣消……或者，也可以試著送她喜歡的東西……
+say	[Jurgen]\nWhat doesn't she like? Do you know?	[尤爾根]\n她不喜歡什麼……不對，她喜歡什麼？你知道嗎？
+say	[Isaac]\nI know as much as you do.	[愛子]\n我知道的跟你一樣多。
+say	[Jurgen]\nWhich means you know nothing, great!	[尤爾根]\n也就是什麼都不知道，太好了！
+say	[{*}]\nShe seems to value experiences and memories. Don't you have any good memories with her? Trace back your memory back a little.	[{*}]\n她似乎很重視經歷和回憶。你們沒有跟她一起的美好回憶嗎？稍微回想一下吧。
+say	[Jurgen]\nHum... Hum... There's no such... Wait! Yes, I remember one!	[尤爾根]\n嗯……嗯……好像沒有……等等！有了，我想起一個！
+say	[Isaac]\nWhat? Is there any?	[愛子]\n什麼？真的有？
+say	[Jurgen]\nDo you remember how we walked around the Comodo beach together during the summer vacation? We picked up some pretty stones on the shore and in the cave.	[尤爾根]\n還記得暑假時我們一起在克魔島海邊散步嗎？我們在海灘和洞窟裡撿了一些漂亮的石頭。
+say	[Jurgen]\nOur sister really liked...This clear stone containing some sea water and a piece of coral inside.	[尤爾根]\n姊姊特別喜歡……那種透明、裡面有海水和一小塊珊瑚的石頭。
+say	[Isaac]\nThe Sea Stone?	[愛子]\n海之石？
+say	[Jurgen]\nYes, that's it! She lined up those stones near the window and enjoyed looking at them glittering in the sun.	[尤爾根]\n對，就是那個！她把那些石頭排在窗邊，很喜歡看它們在陽光下閃閃發亮。
+say	[Isaac]\nOh, I remember now. I remember seeing them glittering in her room.	[愛子]\n啊，我想起來了。我記得看過它們在她房間裡閃閃發亮。
+say	[{*}]\nThe ^0000cdSea Stone^000000? What is it?	[{*}]\n^0000cd海之石^000000？那是什麼？
+say	[Jurgen]\nIt is a pretty stone which can only be found in Comodo. It is called the Sea Stone because it looks as if there is the sea captured inside of it, with the sea water and corals.	[尤爾根]\n那是只有在克魔島才找得到的漂亮石頭。裡面有海水和珊瑚，看起來就像把大海封在裡面一樣，所以叫海之石。
+say	[Isaac]\nSome romantics call it, the gift from a mermaid.	[愛子]\n有些浪漫的人稱它為人魚的禮物。
+say	[Jurgen]\nYou may find them upon digging the ground on the Comodo beach once in a while. Our sister, Isaac and I used to dig them out whenever we are on summer vacation.	[尤爾根]\n以前在克魔島的海灘上挖一挖，偶爾就能找到。姊姊、愛子和我每次放暑假都會去挖。
+say	[Isaac]\nI have heard that it is not found on the beach these days. Instead, you can get it by killing the ^0000cdMedusa inside the cave in the west of Comodo^000000.	[愛子]\n聽說現在海灘上已經找不到了。要打倒^0000cd克魔島西邊洞窟裡的米杜沙^000000才拿得到。
+say	[Jurgen]\nWhat? Did the Medusa take them all?	[尤爾根]\n什麼？全被米杜沙拿走了嗎？
+say	[Isaac]\nWho knows? It is supposed to be the gift from a mermaid. Some say, the Mermen have given them to the Medusa. Well, this also sounds like a fairytale.	[愛子]\n誰知道？那本來就是人魚的禮物嘛。有人說是人魚士兵把它們送給了米杜沙。嗯，這聽起來也像童話故事。
+say	[Jurgen]\nHow do you know it so well?	[尤爾根]\n你怎麼知道得這麼清楚？
+say	[Isaac]\nI have once tried to distribute them all over the continent. You used to be able to get them by just digging the ground. Tourists used to pick them up as souvenirs or gamblers used to use them as talismans for their prayers to the sea-god.	[愛子]\n我曾經想把它們賣到整個大陸。以前只要挖挖地就能拿到。觀光客會撿來當紀念品，賭徒會拿來當護身符，向海神祈禱。
+say	[Isaac]\nSince it became hard to get them, I have given up the plan. The game is not worth the candle, having to kill the Medusa on the way.	[愛子]\n後來變得很難取得，我就放棄這個計畫了。還得一路打倒米杜沙，根本得不償失。
+say	[Jurgen]\nI didn't know that. Anyway, I remember there was something else next to the stone.	[尤爾根]\n原來如此。總之，我記得石頭旁邊好像還有別的東西。
+say	[Isaac]\nThere were some flowers, a bunch of them. What flower was that? I lasted so long that it never seemed to wither at all.	[愛子]\n有一些花，一整束。那是什麼花啊？放了好久好久，好像一直都沒凋謝。
+say	[Jurgen]\nDear adventurer, do you have any idea what flower that would have been?	[尤爾根]\n親愛的冒險家，你知道那可能是什麼花嗎？
+say	[{*}]\nIf it didn't whither for so long, it could have been a Witherless Rose.	[{*}]\n放那麼久都不凋謝的話，可能是永恆玫瑰吧。
+say	[Isaac]\nIs there such a thing? Why do you need a Witherless Rose when you can just buy another flower before the older one withers?	[愛子]\n還有那種東西？花凋謝之前再買新的不就好了，幹嘛需要永恆玫瑰？
+say	[{*}]\nYou want what you like to last long. If you replace it with another flower, it is not the same flower you liked anymore.	[{*}]\n喜歡的東西，總希望它能長長久久。換成別的花，就不再是你喜歡的那朵了。
+say	[Jurgen]\nHum... Well, I guess I can imagine myself being replaced with another person. I understand it now.	[尤爾根]\n嗯……也是，想像一下自己被別人取代的感覺。我懂了。
+say	[Isaac]\nSo, when are you going to get them for us?	[愛子]\n那麼，你什麼時候要幫我們拿來？
+say	[Isaac]\nYou didn't think that we would go there to get them ourselves, did you?	[愛子]\n你該不會以為我們要自己去拿吧？
+say	[Isaac]\nI am busy with my business, and Jurgen attracts too many people around him.	[愛子]\n我忙著做生意，尤爾根身邊又老是圍著一大堆人。
+say	[Isaac]\nWe need someone else we can trust, who happens to be right in front of us.	[愛子]\n我們需要一個值得信任的人，而這個人剛好就在我們面前。
+say	[Jurgen]\nI was worried about it as well. Please, dear adventurer, help us. The loving relationship among us depends on you.	[尤爾根]\n我也正擔心這件事。拜託，親愛的冒險家，幫幫我們。我們姊弟的感情就靠你了。
+say	[{*}]\nIf you say so... How many of them do you need? Where can I get the Sea Stone?	[{*}]\n既然你們這麼說……需要多少？海之石要去哪裡拿？
+say	[Jurgen]\nHum... I guess we need ^0000cd1 Witherless Rose^000000 and ^0000cd10 Sea Stones^000000 since we want to decorate the window with them.	[尤爾根]\n嗯……我們想拿來裝飾窗邊，所以應該需要^0000cd永恆玫瑰 1朵^000000和^0000cd海之石 10個^000000。
+say	[Isaac]\nWe are depending on you.	[愛子]\n就靠你了。
+say	[Jurgen]\nDear adventurer, you came! Did you bring what we asked you for? Please tell us that you did.	[尤爾根]\n親愛的冒險家，你來了！我們拜託的東西帶來了嗎？請告訴我你帶來了。
+say	[{*}]\nI wasn't able to bring them all.	[{*}]\n我沒能全部帶來。
+say	[Jurgen]\nWhy? Did you forget what to bring by any chance? Let me tell you once more.	[尤爾根]\n為什麼？該不會忘了要帶什麼吧？我再說一次。
+say	[Jurgen]\n^0000cd10 Sea Stones^000000. You can get them while hunting Medusa in Comodo. They are valuable because it is difficult to kill Medusa.	[尤爾根]\n^0000cd海之石 10個^000000。在克魔島狩獵米杜沙就能取得。米杜沙很難打倒，所以很珍貴。
+say	[Jurgen]\nAnd ^0000cd1 Witherless Rose^000000.	[尤爾根]\n還有^0000cd永恆玫瑰 1朵^000000。
+say	[Jurgen]\nI know that's a lot of things to bring, but I believe we need them all to make our sister feel better.	[尤爾根]\n我知道要帶的東西很多，但我相信要讓姊姊消氣，這些全都少不了。
+say	[Jurgen]\nDear adventurer, did you bring what we asked you for? Please tell us that you did.	[尤爾根]\n親愛的冒險家，我們拜託的東西帶來了嗎？請告訴我你帶來了。
+say	[Isaac]\nYes, please tell us that you did. We tried our best to balance out her anger. However, she's been giving the cold shoulder to us.	[愛子]\n對啊，拜託說你帶來了。我們想盡辦法要平息她的怒氣，可是她一直對我們很冷淡。
+say	[{*}]\nI brought them. You'd better not to press an angry person so impatiently like that, you know.	[{*}]\n我帶來了。對生氣的人，最好不要那麼急著逼她啦。
+say	[Jurgen]\nWhoa, they are all here! You saved our lives. We should call our sister now. What if she is still mad at us...	[尤爾根]\n哇，全都在這裡！你救了我們一命。現在該叫姊姊過來了。萬一她還在生我們的氣……
+say	[Isaac]\nI have already called her.	[愛子]\n我已經叫她了。
+say	[Katrin]\nWhy do you keep calling me? Please leave me alone for that I am not mad at you any more.	[凱特琳]\n你們幹嘛一直叫我？我已經沒在生你們的氣了，讓我一個人靜一靜。
+say	[Jurgen]\nSister, forgive us. Please stop being mad at us.	[尤爾根]\n姊姊，原諒我們吧。拜託別再生我們的氣了。
+say	[Katrin]\n...Do you know what you have done wrong?	[凱特琳]\n……你們知道自己做錯什麼了嗎？
+say	[Isaac]\nI don't think I am to blame, but I am sorry that I have taken your stuff without telling you.	[愛子]\n我不覺得是我的錯，不過沒告訴妳就拿走妳的東西，是我不對。
+say	[Jurgen]\nWell, I am sorry about it all. I haven't been considerate of your feelings. However, it wouldn't have hurt you to open up to me a little, since we are family.	[尤爾根]\n嗯，這一切都是我不好，我沒有體諒妳的感受。不過，我們是一家人，妳稍微對我敞開心胸也不會怎樣吧。
+say	[Jurgen]\nIf we don't be honest to each other, we will just grow away. We will get our wires crossed again.	[尤爾根]\n如果我們彼此不坦誠，只會越來越疏遠，又會再產生誤會。
+say	[Katrin]\nYou are right. I have given it a thought as well. I think some part of it is my fault. I should have been honest with you, at least.	[凱特琳]\n你說得對。我也想過了，我想有一部分是我的錯。至少我應該對你們坦白才對。
+say	[Jurgen]\nWhen we were young, we used to talk a lot, and have some good times. Look at these. We used to run around looking for things like these. Do you remember this stone? You liked to watch them glitter in the sun.	[尤爾根]\n我們小時候常常聊天，一起度過很多快樂的時光。妳看這些，我們以前常跑來跑去找這種東西。還記得這顆石頭嗎？妳很喜歡看它們在陽光下閃閃發亮。
+say	[Katrin]\nThey are.. When did you get them...?	[凱特琳]\n這些是……你們什麼時候拿到的……？
+say	[Jurgen]\nThe adventurer helped us. I guess those were the times when we were the closest to one another. Look at this.\nThis stone is so clear that you can see the seawater and coral reef inside right through it.	[尤爾根]\n是冒險家幫了我們。我想那段時光是我們最親近的時候。妳看。\n這顆石頭清澈到可以直接看見裡面的海水和珊瑚礁。
+say	[Jurgen]\nI think people are just the same. We don't need to show everything, but we do need to show some to let others know how pretty we are inside.	[尤爾根]\n我想人也一樣。不需要把一切都展現出來，但總要露出一點，讓別人知道我們的內在有多美。
+say	[Katrin]\nYes, you are right. I think you have got the point. I'll try. I'll do it to avoid any more misunderstanding.	[凱特琳]\n嗯，你說得對。我想你說到重點了。我會試試看，為了不再產生誤會。
+say	[Katrin]\nBy the way, when did you learn to talk like that? I think I am finally able to talk with you guys now.	[凱特琳]\n話說，你什麼時候學會這樣說話的？我覺得我終於能跟你們好好說話了。
+say	[Jurgen]\nYou mean, you haven't been able to talk with us?	[尤爾根]\n意思是之前都沒辦法跟我們說話嗎？
+say	[Isaac]\nWell, thanks to my effort, we brothers and sister have become close to one another again.\nThank you for your work, dear adventurer. This is not much, but I hope you take it. Sorry about all the trouble you have been through for us.	[愛子]\n總之，多虧了我的努力，我們姊弟又和好了。\n親愛的冒險家，謝謝你的幫忙。這不算什麼，希望你收下。讓你為我們吃了這麼多苦，真不好意思。
+say	[Isaac]\nMaterial reward has never seems to small before.\nI guess what you have done for us is just that priceless.	[愛子]\n我從沒覺得物質上的報酬這麼微不足道過。\n看來你為我們做的事就是這麼無價。
+say	[Katrin]\nI am sorry to cause such an embarrassing scene in front of you. If you have time, please come by again. We will make sure to receive you properly next time.	[凱特琳]\n讓你看到這麼難堪的場面，真抱歉。有空的話請再來，下次我們一定會好好招待你。
+say	[Jurgen]\nDear adventurer, I have learned new lessons and earned many things, thanks to you. If you need our help, we will try to help you as much as we can. I wish you luck!	[尤爾根]\n親愛的冒險家，多虧了你，我學到了新的東西，也得到了很多。需要我們幫忙的話，我們一定會盡力。祝你好運！
+say	[{*}]\nJurgen, Hello?	[{*}]\n尤爾根，你好？
+say	[Jurgen]\nOh, dear adventurer, welcome.\nAre you enjoying the banquet? Do you need any help by any chance?	[尤爾根]\n啊，親愛的冒險家，歡迎。\n宴會玩得開心嗎？有需要幫忙的地方嗎？
+say	[{*}]\nNo. I just wanted to talk to you for a second.\nI wonder how your sister is doing these days as well.	[{*}]\n沒有，只是想跟你聊一下。\n也想知道你姊姊最近過得怎麼樣。
+say	[Jurgen]\nThanks to your help, we have never been better than this.\nI've been talking to my sister much more, and..	[尤爾根]\n多虧了你的幫忙，我們現在感情好得不得了。\n我跟姊姊聊天的次數多了很多，而且……
+say	[Maid]\nExcuse me.	[侍女]\n打擾了。
+say	[Maid]\nI am sorry. I thought no one was here. I just wanted to clean the room, I am really sorry. I'll come back later.	[侍女]\n對不起，我以為這裡沒人。我只是想來打掃房間，真的很抱歉。我待會兒再來。
+say	[Jurgen]\nNot at all. Please come in. It is a nonsense that you cannot clean the room because of the people inside.	[尤爾根]\n沒關係，請進。因為房間裡有人就不能打掃，太說不過去了。
+say	[{*}]\nHello, long time no see. Sorry about the trouble you went through last time. Fortunately, the box thing has been resolved well.	[{*}]\n妳好，好久不見。上次給妳添麻煩了，抱歉。幸好盒子的事已經順利解決了。
+say	[Maid]\nOh... Yes... I see...\nHello...	[侍女]\n啊……是……這樣啊……\n您好……
+say	[Jurgen]\nIs this the person from the last time? Whom you asked about the box...?	[尤爾根]\n她就是上次那位嗎？你問過盒子的事的那位……？
+say	[{*}]\nYes, she is.	[{*}]\n對，就是她。
+say	[Jurgen]\nI am sorry about that. We were desperate and in a hurry. I apologize if you were upset by it.	[尤爾根]\n那次真是抱歉。我們當時又急又慌，如果讓妳不舒服了，我向妳道歉。
+say	[Maid]\nThank you for telling me that. Since I am a maid, there are people who suspect me or treat me like a thief.	[侍女]\n謝謝您這麼說。因為我是侍女，有些人會懷疑我，或把我當小偷看待。
+say	[Maid]\nHowever, you seem different, dear prince. I am a little surprised. I thought people who belong to the high society didn't know how to apologize.	[侍女]\n可是王子殿下您好像不一樣。我有點驚訝，我還以為上流社會的人都不懂得道歉。
+say	[Maid]\nOh, it was very presumptuous of me.\nI am sorry.	[侍女]\n啊，我太冒昧了。\n對不起。
+say	[Jurgen]\nNo, that's OK.	[尤爾根]\n不，沒關係。
+say	[Maid]\nThen, I should get going.\nI am supposed to clean the room when there is no one inside anyway. Please excuse me.	[侍女]\n那我先告退了。\n反正我本來就該在房間沒人的時候打掃。請容我告退。
+say	[Jurgen]\nYou shouldn't have to... Well, she's gone...	[尤爾根]\n妳不必這樣……唉，她走了……
+say	[Jurgen]\nWell, dear adventurer?	[尤爾根]\n那個，親愛的冒險家？
+say	[Jurgen]\nWell, I think ^0000cdI have fallen in love^000000 .	[尤爾根]\n我好像……^0000cd墜入情網了^000000。
+say	[{*}]\nOh, you have.	[{*}]\n喔，這樣啊。
+say	[Jurgen]\nI have never met anyone who looks directly into my eyes like that.	[尤爾根]\n我從沒遇過有人那樣直視我的眼睛。
+say	[Jurgen]\nI fell in love with her. I love her dignified and calm voice. Unaffected behaviors That tone of voice reflecting strong will...	[尤爾根]\n我愛上她了。我愛她那端莊沉穩的聲音、毫不做作的舉止，還有那帶著堅強意志的語氣……
+say	[Jurgen]\nAll the women I have seen so far are like flowers in the greenhouse. However, she resembles a wild flower in the field.	[尤爾根]\n我到目前為止見過的女人都像溫室裡的花朵，她卻像原野上的野花。
+say	[Jurgen]\nShe is totally different from the ladies I have met before.	[尤爾根]\n她跟我以前遇過的小姐們完全不同。
+say	[Jurgen]\nDear adventurer! How can I tell someone I have fallen in love at first sight how I feel? Should I go take her hands and say I love her?	[尤爾根]\n親愛的冒險家！要怎麼向一見鍾情的人表達心意？我該去牽起她的手，說我愛她嗎？
+say	[{*}]\nWhat? You don't know anything about it?	[{*}]\n什麼？你對這種事一竅不通？
+say	[Jurgen]\nShe is my ^0000cdfirst love^000000. My life will never be the same since I have met her.	[尤爾根]\n她是我的^0000cd初戀^000000。遇見她之後，我的人生再也不一樣了。
+say	[{*}]\nHum... Try to remember what all the people outside the door have done to you.	[{*}]\n嗯……回想一下門外那些人都對你做過什麼吧。
+say	[Jurgen]\nWell... Nothing that I can recall... Hum... There have been some impressive people though. There was this person who penetrated defense and hid behind the curtain in my room...	[尤爾根]\n嗯……想不太起來……嗯……不過也有幾個讓人印象深刻的人。有個人突破了警衛，躲在我房間的窗簾後面……
+say	[{*}]\nHum... That's impressive. However, it is a crime. You should forget it.	[{*}]\n嗯……的確讓人印象深刻。不過那是犯罪，忘了吧。
+say	[Jurgen]\nThere was this person who sent me a life-size golden statue. I sent it back since I didn't need it and it didn't look as good as real me.	[尤爾根]\n還有人送了我一座跟真人一樣大的金像。我用不到，而且也沒有本人好看，所以就退回去了。
+say	[Jurgen]\nHow about sending her a gold statue looking exactly like me?	[尤爾根]\n送她一座跟我一模一樣的金像怎麼樣？
+say	[{*}]\nShe will be repelled if you try too hard like that from the very beginning. How about sending her a ^0000cdletter^000000 with a small gift?	[{*}]\n一開始就那麼用力，她會被嚇跑的。要不要送她一封^0000cd信^000000，再附上一份小禮物？
+say	[Jurgen]\nIt is a good idea! Please wait a moment!	[尤爾根]\n好主意！請稍等一下！
+say	[{*}]\nWhat? Wait for what?	[{*}]\n什麼？等什麼？
+say	[Jurgen]\nDid you forget? If I take a step out of that door, I'll draw attention.	[尤爾根]\n你忘了嗎？我只要踏出那扇門一步，就會引人注目。
+say	[Jurgen]\nIt would cause her trouble, wouldn't it. By the way, I didn't even get the chance to ask her what her name was.	[尤爾根]\n那樣會給她添麻煩吧。話說，我連問她名字的機會都沒有。
+say	[Jurgen]\nPlease send this letter to her with this box containing jewelry.	[尤爾根]\n請把這封信和這個裝著珠寶的盒子交給她。
+menu	OK.	好。
+say	[{*}]\nIt will be difficult. I have other things to do.	[{*}]\n有點困難，我還有別的事要做。
+say	[Jurgen]\nSorry about the difficult request. I guess I should go there myself. You may be able to see the news that the heir of the Wigner family has been crushed to death by his followers on Daily Rune-Midgarts tomorrow morning.	[尤爾根]\n抱歉，提出這麼困難的請求。看來我只好親自去了。明天早上的《盧恩-米德加茲日報》說不定會登出魏格納家族的繼承人被粉絲們擠死的新聞。
+say	[Jurgen]\nOr, the poor maid could be hospitalized by tomorrow. Anyway, I understand.	[尤爾根]\n不然就是那位可憐的侍女明天會被送進醫院。總之，我明白了。
+say	[{*}]\nOK. I should get going then.	[{*}]\n好，那我出發了。
+say	[Jurgen]\nDear adventurer! I've been waiting for you. How did it go? Has she said she loves me too?	[尤爾根]\n親愛的冒險家！我一直在等你。怎麼樣了？她也說她愛我嗎？
+say	[{*}]\nNo, I haven't been able to meet her yet. Let me go see her again.	[{*}]\n沒有，我還沒見到她。我再去找她一次。
+say	[Jurgen]\nDear adventurer! I've been waiting for you.\nHow did it go? Has she said she loves me too?	[尤爾根]\n親愛的冒險家！我一直在等你。\n怎麼樣了？她也說她愛我嗎？
+say	[{*}]\nNo, actually... She ^0000cdturned it down^000000. She returned what you had sent her as well.	[{*}]\n不，其實……她^0000cd拒絕了^000000。你送的東西她也退回來了。
+say	[Jurgen]\nShe turned me down?\nWhy? Did she say that she didn't like my looks? Or wasn't what I had sent her enough for her?	[尤爾根]\n她拒絕我了？\n為什麼？她說不喜歡我的長相嗎？還是我送的東西不夠好？
+say	[{*}]\nNo, not that... She has said she is currently not in the situation to go out with someone. She seems to have a reason.	[{*}]\n不，不是那樣……她說她現在的處境沒辦法跟人交往。她似乎有她的理由。
+say	[Jurgen]\nDoes she already have a boyfriend? I am not surprised. She is so attractive after all. No wonder I have fallen for her.	[尤爾根]\n她已經有男朋友了嗎？我一點也不意外，她那麼有魅力，難怪我會愛上她。
+say	[{*}]\nNo, not that either... She just has said she is currently not in the situation to date someone.	[{*}]\n不，也不是那樣……她只是說她現在的處境沒辦法跟人約會。
+say	[Jurgen]\nWhoa... ^0000cdIt is my first time to want something so badly in this life^000000. Never did I know that it would be so difficult to get.\nIs living such a difficult thing?	[尤爾根]\n哇……^0000cd這是我這輩子第一次這麼想要一樣東西^000000。沒想到竟然這麼難得到。\n活著原來是這麼困難的事嗎？
+say	[Jurgen]\nHowever, my father has told me that I should always try at least three times.	[尤爾根]\n不過父親告訴過我，凡事至少要試三次。
+say	[Jurgen]\nFirst try to begin, second try to confirm and the third try to give up since it is not meant to be.	[尤爾根]\n第一次是開始，第二次是確認，第三次則是在沒有緣分時放棄。
+say	[Jurgen]\nSo, dear adventurer. Please do this one more time for me.	[尤爾根]\n所以，親愛的冒險家，請再幫我一次。
+say	[{*}]\nWell, I think you should write the letter again...	[{*}]\n嗯，我想你應該再寫一次信……
+say	[Jurgen]\nI need something special. Something pretty and shiny which reflects my feelings...	[尤爾根]\n我需要一些特別的東西。漂亮、閃亮，又能表達我心意的東西……
+say	[Jurgen]\nThe Sea Stone! And flower!	[尤爾根]\n海之石！還有花！
+say	[Jurgen]\nI want to send her ^0000cdthe heart that is as wide and beautiful as the sea^000000 and ^0000cdthe amaranthine heart for her^000000.	[尤爾根]\n我想送給她^0000cd像大海一樣寬廣美麗的心^000000，以及^0000cd為她永不凋零的心^000000。
+say	[{*}]\nShould I go get them all myself as well?	[{*}]\n這些也要我自己去拿嗎？
+say	[Jurgen]\nPlease, dear adventurer, be the messenger of love for me. Please send her my heart wider than the sea which never withers.	[尤爾根]\n拜託，親愛的冒險家，當我的愛情使者吧。請把我那比大海還寬廣、永不凋零的心送給她。
+say	[{*}]\nIf you say so, I'll do it.	[{*}]\n既然你這麼說，我就去吧。
+say	[Jurgen]\nPlease send her my letter with ^0000cd15 Sea Stones and 1 Witherless Rose^000000.	[尤爾根]\n請把我的信，連同^0000cd海之石 15個和永恆玫瑰 1朵^000000一起交給她。
+say	[Jurgen]\nAs I told you before, you can get the Sea Stone from killing Medusa.	[尤爾根]\n我之前說過，打倒米杜沙就能拿到海之石。
+say	[Jurgen]\nDear adventurer, I will never forget this and make it up to you. We, Wigners, never forget any debt.	[尤爾根]\n親愛的冒險家，我絕不會忘記這份恩情，一定會報答你。我們魏格納家族從不忘記任何恩惠。
+say	[{*}]\nNot that I am doing it expecting something in return, but I will deliver them to her since you look so desperate.	[{*}]\n我也不是為了回報才幫忙的，只是看你這麼拚命，我就幫你送去吧。
+say	[Jurgen]\nThank you! Oh, do you happen to get her name by any chance?	[尤爾根]\n謝謝你！啊，你有沒有問到她的名字？
+say	[{*}]\nMary, her name is Mary.	[{*}]\n瑪莉，她叫瑪莉。
+say	[Jurgen]\n^0000cdMary^000000. It is a common but pretty name. What is common means that it is well loved by many people. I'll get all my things embroidered with this name from now on.	[尤爾根]\n^0000cd瑪莉^000000。很常見卻很美的名字。常見就代表受到很多人喜愛。從今天起，我要把所有東西都繡上這個名字。
+say	[Jurgen]\nDear adventurer, you may set off now. Please deliver my feelings to her safely.	[尤爾根]\n親愛的冒險家，你可以出發了。請把我的心意平安送到她手上。
+say	[Jurgen]\nDid you deliver my heart to Mary safely? You have come back so early.	[尤爾根]\n我的心意平安送到瑪莉手上了嗎？你回來得好快。
+say	[Jurgen]\nHave you forgotten what you have to bring with you?	[尤爾根]\n你忘了要帶什麼東西了嗎？
+say	[Jurgen]\nYou need to bring ^0000cd15 Sea Stones which you can get from killing Medusa and 1 Witherless Rose^000000.	[尤爾根]\n你得帶上^0000cd打倒米杜沙取得的海之石 15個，以及永恆玫瑰 1朵^000000。
+say	[Jurgen]\nMary wouldn't feel uncomfortable if I express my feelings with ordinary things like these, right? Please send her my heart wider than the sea which never withers.	[尤爾根]\n用這麼普通的東西表達心意，瑪莉應該不會覺得有負擔吧？請把我那比大海還寬廣、永不凋零的心送給她。
+say	[Jurgen]\nDear adventurer! You are back!\nI couldn't stop thinking about her even while you were gone.	[尤爾根]\n親愛的冒險家！你回來了！\n你不在的時候，我滿腦子都是她。
+say	[Jurgen]\nEven when I eat, drink a tea, look into the mirror and talking to other people! I though about her all day. It was painful but I was in a flutter.	[尤爾根]\n不管是吃飯、喝茶、照鏡子還是跟別人說話！我一整天都在想她。雖然很痛苦，心裡卻小鹿亂撞。
+say	[{*}]\nThat's what falling in love is like.	[{*}]\n戀愛就是這樣啊。
+say	[Jurgen]\nOh, then I must have been doing bad things to numerous people. There is nothing I can do for them.	[尤爾根]\n啊，那我一定對很多人做了很過分的事。可是我也無能為力。
+say	[Jurgen]\nBy the way, since your hands are empty, I guess she has accepted my heart at last!	[尤爾根]\n話說，你兩手空空，看來她終於接受我的心意了！
+say	[{*}]\nWell, hum... She didn't react negatively, but you'd better be careful since you don't know each other yet.\nWhy don't you spare her some time?	[{*}]\n嗯，這個嘛……她的反應不算排斥，不過你們還不熟，最好小心一點。\n給她一點時間吧？
+say	[Jurgen]\nShe must have not accepted my heart completely then. I am all right though! She hasn't turned me down yet!	[尤爾根]\n那她一定還沒完全接受我的心意。不過我沒關係！她還沒拒絕我嘛！
+say	[Jurgen]\nI didn't know how painful it was to love someone. I did know how I would be fidgety about a word or gesture of her.	[尤爾根]\n我不知道愛一個人原來這麼痛苦。沒想到我會為了她的一句話、一個動作坐立難安。
+say	[{*}]\nIt is true. Winning someone's heart is the hardest thing.	[{*}]\n沒錯，贏得一個人的心是最難的事。
+say	[Jurgen]\nI guess I should be nicer to the people who like me.	[尤爾根]\n看來我應該對喜歡我的人好一點。
+say	[{*}]\nI don't think that is a good idea...	[{*}]\n我不覺得那是個好主意……
+say	[Jurgen]\nDear adventurer, thank you again. Would you come by again tomorrow?	[尤爾根]\n親愛的冒險家，再次謝謝你。明天能再來一趟嗎？
+say	[Jurgen]\nIt seems like a good sign. Paddle as the wave approaches. That's one of the many mottos of our family.	[尤爾根]\n這看起來是個好兆頭。浪來了就要划槳，這是我們家族眾多家訓之一。
+say	[Jurgen]\nI want to let her know of my blazing heart every day.	[尤爾根]\n我想每天都讓她知道我熾熱的心。
+say	[Jurgen]\nI have a feeling that everything will turn out great if you send it for me.	[尤爾根]\n我有預感，只要你幫我送去，一切都會很順利。
+say	[{*}]\nHow about allowing her some time?	[{*}]\n給她一點時間怎麼樣？
+say	[Jurgen]\nWhat if she forgets about me? Then, please send her my message once a day. You wouldn't say no, right?	[尤爾根]\n萬一她忘了我怎麼辦？那就請你一天幫我送一次心意。你不會拒絕吧？
+say	[Jurgen]\nOh, I almost forgot. It is not much, but please accept this as my token of gratitude for the messenger of my love.	[尤爾根]\n啊，差點忘了。這不算什麼，請收下，當作我給愛情使者的謝禮。
+say	[Jurgen]\nI'll see you tomorrow then!	[尤爾根]\n那明天見了！
+say	[Jurgen]\nMary wouldn't feel uncomfortable if I express my feelings with ordinary things like these, right?	[尤爾根]\n用這麼普通的東西表達心意，瑪莉應該不會覺得有負擔吧？
+say	[Jurgen]\nPlease send her my heart wider than the sea which never withers.	[尤爾根]\n請把我那比大海還寬廣、永不凋零的心送給她。
+say	[Jurgen]\nDear adventurer, I'd like to call you who has delivered my message of love to her, the ^0000cdMessenger of Love^000000.	[尤爾根]\n親愛的冒險家，你幫我把愛的訊息傳給她，我想稱你為^0000cd愛情使者^000000。
+say	[{*}]\nPlease don't...	[{*}]\n拜託不要……
+say	[Jurgen]\n^0000cdCupid of Love^000000...	[尤爾根]\n^0000cd愛的邱比特^000000……
+say	[{*}]\nPlease stop it.	[{*}]\n拜託別說了。
+say	[Jurgen]\nOn the day Mary accepts my feelings, I would like to give you a huge pure gold statue.	[尤爾根]\n等到瑪莉接受我心意的那天，我想送你一座巨大的純金雕像。
+say	[{*}]\nYou really don't have to do that.	[{*}]\n真的不用這樣。
+say	[Jurgen]\nHowever, this is the only thing I can offer you for now. Please visit our manor later. There are some real valuable things.	[尤爾根]\n不過我現在只能給你這個。之後請到我們的宅邸來，那裡有些真正值錢的東西。
+say	[Jurgen]\nThen dear adventurer, I'll see you again tomorrow.	[尤爾根]\n那麼，親愛的冒險家，明天再見。
+say	[Jurgen]\nDear adventurer, what brought you here around this time? May I help you?	[尤爾根]\n親愛的冒險家，這個時間怎麼會來這裡？有什麼事嗎？
+say	[Jurgen]\nAre you here to deliver my message of love to Mary?	[尤爾根]\n你是來幫我把愛的訊息送給瑪莉的嗎？
+say	[Jurgen]\nOh, well, it was you who had said that she would be repelled by my impatience.	[尤爾根]\n啊，對了，是你說過我太心急的話，她會被嚇跑的。
+say	[Jurgen]\nI am trying hard not to send her my love letter every minute and second. Please comeback when the time comes.	[尤爾根]\n我正努力忍住不要每分每秒都寄情書給她。時間到了再來吧。
+say	[Jurgen]\nDear adventurer, you came! It seems that something good may happen today.	[尤爾根]\n親愛的冒險家，你來了！今天好像會有好事發生。
+say	[Jurgen]\nPlease deliver her the message of my love with deliver my message of love with ^0000cd15 Sea Stones and 1 Witherless Rose^000000.	[尤爾根]\n請把我愛的訊息，連同^0000cd海之石 15個和永恆玫瑰 1朵^000000一起交給她。
+say	[Jurgen]\nDo you remember? You can get the Sea Stone by killing Medusa.	[尤爾根]\n還記得嗎？打倒米杜沙就能拿到海之石。
+say	[Jurgen]\nPlease send them to her and tell me how Mary is doing today. I am sad that she doesn't come here to clean the room anymore.	[尤爾根]\n請幫我送去，再告訴我瑪莉今天過得怎麼樣。她不再來打掃房間了，我好難過。
+say	[Jurgen]\nI want to go see her myself. However, I guess she will feel uncomfortable.	[尤爾根]\n我很想親自去見她，可是她大概會覺得不自在吧。
+say	[Jurgen]\nDear adventurer, I am depending on you!	[尤爾根]\n親愛的冒險家，就靠你了！
+say	[Katrin]\nDear adventurer, we are honored to have you with us. Have you met our father who is the head of the Wigner family?	[凱特琳]\n親愛的冒險家，很榮幸您能來。見過我們的父親，也就是魏格納家族的家主了嗎？
+say	[Katrin]\nHow about meeting Jurgen, the hair of the Wigner family who is participating in the Royal Assembly?	[凱特琳]\n要不要見見參加王室會議的魏格納家族繼承人尤爾根？
+say	[Katrin]\nThen, have a comfortable time in the Wigner family.	[凱特琳]\n那麼，祝您在魏格納家過得舒適。
+say	[Katrin]\nI am over!	[凱特琳]\n我完了！
+say	[Jurgen]\nSister, please calm down. Where did you put it? Are you sure you have left it here?	[尤爾根]\n姊姊，冷靜一點。妳放在哪裡了？確定是放在這裡嗎？
+say	[Katrin]\nHere, I have left it right here! After talking to the adventurer, I put it here and... It was gone... Where did it go?	[凱特琳]\n這裡，我就放在這裡！跟冒險家說完話之後，我把它放在這裡，然後……就不見了……到底跑去哪裡了？
+say	[{*}]\nWhat did you lose?	[{*}]\n妳弄丟了什麼？
+say	[Katrin]\nMy jewelry box... Well, it is technically not a jewelry box since it doesn't hold any jewelry in it, but anyways, ^0000cda small box containing something very important is missing.^000000	[凱特琳]\n我的珠寶盒……嗯，裡面沒有裝珠寶，嚴格來說不算珠寶盒，總之，^0000cd一個裝著非常重要東西的小盒子不見了。^000000
+say	[Katrin]\nI took it out of my bag and out it here. Then it was gone. What should I do? I don't know what I should do without it... I cannot afford to let anyone see it...	[凱特琳]\n我從包包裡拿出來放在這裡，然後就不見了。怎麼辦？沒有它我不知道該怎麼辦……絕對不能讓任何人看到……
+say	[Jurgen]\nIt could be the ^0000cdmaid^000000 who came here earlier to clean the room. She may have taken it.	[尤爾根]\n可能是剛才來打掃房間的^0000cd侍女^000000，說不定是她拿走的。
+say	[Katrin]\nYou haven't seen her taking it. You shouldn't doubt other people without proof.	[凱特琳]\n你又沒看到她拿走。沒有證據，不該隨便懷疑別人。
+say	[{*}]\nNot that I am suspicious of her, but it may help to ask her. If she saw it or when was the last time she saw it...	[{*}]\n我不是在懷疑她，不過問問她或許有幫助。看她有沒有看到，或是最後一次看到是什麼時候……
+say	[Katrin]\nPlease don't. She would be upset if she feels that she is being suspected.	[凱特琳]\n請不要。她要是覺得被懷疑，會難過的。
+say	[Jurgen]\nBut you are being so nervous. Isn't it an important thing to you?	[尤爾根]\n可是妳這麼緊張，那對妳來說不是很重要的東西嗎？
+say	[Katrin]\nIt is, but...	[凱特琳]\n是很重要，可是……
+say	[Jurgen]\nYou really need to get it back, right?	[尤爾根]\n妳真的需要把它找回來，對吧？
+say	[Katrin]\nYou are right, but...	[凱特琳]\n你說得沒錯，可是……
+say	[{*}]\nI'll make sure to ask her about it as politely as possible. Please relax and wait here.	[{*}]\n我一定會盡量客氣地問她。請放輕鬆，在這裡等著。
+say	[Katrin]\nI don't know if is the best idea. I don't want her to feel that we are suspecting her.	[凱特琳]\n我不知道這樣好不好。我不想讓她覺得我們在懷疑她。
+say	[Jurgen]\nJust wait until the adventurer comes back. The adventurer is really experienced in this kind of stuff.	[尤爾根]\n等冒險家回來就好。冒險家對這種事真的很有經驗。
+say	[Katrin]\nShould I...\nThen, please help me, dear adventurer. I'll go search other pleases then.	[凱特琳]\n那就……\n親愛的冒險家，請幫幫我。那我去別的地方找找。
+say	[Jurgen]\nPlease, help her. I have heard that ^0000cdthe maids are in the kitchen^000000.	[尤爾根]\n請幫幫她。聽說^0000cd侍女們在廚房^000000。
+say	[Katrin]\nOh, what should I do?\nI should have taken better care of it...	[凱特琳]\n唉，怎麼辦才好？\n我應該更小心保管的……
+say	[Katrin]\nPlease make sure not to hurt other people's feelings.\nI would like to go find it myself, but I am not in the situation to do that...	[凱特琳]\n請千萬不要傷了別人的心。\n我很想自己去找，可是我現在的處境不方便……
+say	[Katrin]\nI don't even want to imagine anyone else sees it though...\nI would be embarrassed to death.	[凱特琳]\n我連想都不敢想被別人看到的樣子……\n我會丟臉死的。
+say	[Katrin]\nPlease leave me alone now!\nAh, it was you, dear adventurer. Please excuse me.	[凱特琳]\n現在請讓我一個人靜一靜！\n啊，原來是您，親愛的冒險家。失禮了。
+say	[{*}]\nYour feeling must have been hurt by your brothers.	[{*}]\n妳一定被弟弟們傷到了吧。
+say	[Katrin]\nIt is not that.\nI am... I am just angry at myself.	[凱特琳]\n不是那樣的。\n我……我只是在氣自己。
+say	[Katrin]\nSomething like this never would have happened if was more careful...\nMoreover, I shouldn't have said such things to my brothers either.	[凱特琳]\n要是我更小心一點，就不會發生這種事了……\n而且，我也不該對弟弟們說那種話。
+say	[Katrin]\nHowever, I couldn't take it anymore when I heard the rumors and Jurgen's attitude...\nI thought I was used to those things... I guess I am not.	[凱特琳]\n可是聽到那些傳聞，又看到尤爾根的態度，我就忍不住了……\n我以為我已經習慣了……看來並沒有。
+say	[Katrin]\nI should have given it up by now...\nOh, I am sorry. I believe you haven't come here to listen to a story like this.	[凱特琳]\n我早就該放下了……\n啊，抱歉。您應該不是來聽這種事的吧。
+say	[Katrin]\nI am sorry, but I want to be alone for now.\nPlease.	[凱特琳]\n對不起，我現在想一個人靜一靜。\n拜託了。
+say	[Katrin]\nThanks to you, we have become closer to one another now.\nNow I can open up to my brothers more.	[凱特琳]\n多虧了您，我們現在更親近了。\n現在我能對弟弟們更敞開心胸了。
+say	[Katrin]\nI have tried to hide my feelings and save my words. However, I have realized that It is not the best policy.\nFrom now own, I am going to tell them how I feel to avoid any misunderstanding.	[凱特琳]\n我一直試著隱藏自己的感受、少說話，但我發現那並不是最好的辦法。\n從今以後，我要把自己的感受告訴他們，避免任何誤會。
+say	[Katrin]\nDear adventurer, thank you.	[凱特琳]\n親愛的冒險家，謝謝您。
+say	[Katrin]\nI believe I haven't met you before. Are you here to see my father?	[凱特琳]\n我們應該沒見過面吧。您是來見我父親的嗎？
+say	[Katrin]\nMy father is over there.	[凱特琳]\n我父親在那邊。
+say	[Isaac Wigner]\nDear adventurer, do you know the old saying that the emptier it is, the more you can fill it?\nIt is one of the many aphorisms passing down in our family.	[愛子 魏格納]\n親愛的冒險家，你知道「越是空，越能裝」這句老話嗎？\n這是我們家族流傳下來的眾多格言之一。
+say	[{*}]\nHello, Isaac Wigner.	[{*}]\n你好，愛子 魏格納。
+say	[Isaac]\nOh, welcome, dear adventurer, my brother is over there...	[愛子]\n啊，歡迎，親愛的冒險家，我哥在那邊……
+say	[{*}]\nNo. I am here to see you, Isaac.	[{*}]\n不，我是來找你的，愛子。
+say	[Isaac]\nIs it about Wolf?	[愛子]\n是包孚的事嗎？
+say	[{*}]\nYes. How did you know it...?	[{*}]\n對。你怎麼知道……？
+say	[Isaac]\nWolf is not here even after the time he has promised. He is the man of his word. Something must have happened to him.	[愛子]\n約好的時間過了，包孚還沒來。他是個守信用的人，一定是發生什麼事了。
+say	[Isaac]\nI never expected you would come here instead though. So is he cancelling the appointment today then?	[愛子]\n不過我沒想到會是你代替他來。所以他今天要取消約定嗎？
+say	[{*}]\nYes, he is. And he asked me to get ^0000cda certain thing^000000 from you, Isaac.	[{*}]\n對。他還請我向你拿^0000cd某樣東西^000000，愛子。
+say	[Isaac]\nThat thing...? Wolf must trust you, dear adventurer. Or it could be...	[愛子]\n那個東西……？包孚一定很信任你，親愛的冒險家。不然就是……
+say	[{*}]\nSome kind of a test.	[{*}]\n某種測試吧。
+say	[Isaac]\nDon't take it the wrong way. I am just be careful. In order to do what I do, I need to know who I can trust first.	[愛子]\n別誤會，我只是比較謹慎。要做我這行，得先知道誰值得信任。
+say	[Isaac]\nYou can bring it to Wolf. Please be careful with it.	[愛子]\n你可以把這個拿給包孚。請小心保管。
+say	[{*}]\nOK.	[{*}]\n好。
+say	[Isaac]\nMay I ask you for one more thing? I have heard that there is ^0000cda strange rumor^000000 circulating in Prontera.	[愛子]\n能再拜託你一件事嗎？聽說普隆德拉最近流傳著^0000cd奇怪的傳聞^000000。
+say	[Isaac]\nIt is supposed to be about ^0000cdHelmut Roegenburg^000000. Would you investigate about the rumor and let me know the truth?	[愛子]\n好像跟^0000cd海茉特 魯賓布勒格^000000有關。能不能請你調查一下那個傳聞，再告訴我真相？
+say	[Isaac]\nSince I have a reputation to keep. I cannot afford to have a scandal. Please help me.	[愛子]\n我有名聲要顧，可承受不起醜聞。請幫幫我。
+say	[Isaac]\nPlease excuse me then.	[愛子]\n那我先失陪了。
+say	[Isaac]\nHave you deliver the thing to Wolf safely? You should be careful with it since it can be dangerous.	[愛子]\n東西平安交給包孚了嗎？那東西可能很危險，要小心。
+say	[Isaac]\nAnd, don't forget to ask about the rumor as well.	[愛子]\n還有，別忘了問傳聞的事。
+say	[Isaac]\nDear adventurer, you are back. Did you deliver the thing safely? What did he say about the rumor?	[愛子]\n親愛的冒險家，你回來了。東西平安送到了嗎？關於傳聞，他怎麼說？
+say	[{*}]\nHere is the document about that. Here... It was. Wait, I must have forget to bring it with me. I am sorry. I'll be back with it soon.	[{*}]\n這是相關的文件。在這……咦？等等，我一定是忘記帶來了。抱歉，我馬上拿過來。
+say	[Isaac]\nSuch things happen. Take your time. I'll be waiting for you.	[愛子]\n難免會有這種事。慢慢來，我等你。
+say	[{*}]\nHere is the ^0000cddocument^000000 about it. It is written by Wolf Roegenburg himself.	[{*}]\n這是相關的^0000cd文件^000000，是包孚 魯賓布勒格親筆寫的。
+say	[Isaac]\nLet's see... Hum... So the new business will be delayed indefinitely. The direction of the business will be changed.	[愛子]\n我看看……嗯……新事業將無限期延後，事業的方向也會改變。
+say	[Isaac]\nI'll see you again after taking care of the matters. - W. R.	[愛子]\n等事情處理完，我再去找你。─ W. R.
+say	[Isaac]\nIt means that he would stop the deal about the war, right? The rumor must have been quite threatening.	[愛子]\n意思是他要停止跟戰爭有關的交易，對吧？那個傳聞一定很有威脅性。
+say	[Isaac]\nI feel sorry. It would have been a great chance for me to impress my family.	[愛子]\n真可惜，這本來是我在家人面前表現的好機會。
+say	[Isaac]\nWell, I believe Wolf would find a better direction to the business. Please tell Wolf that I support his decision. And that I am excited about his new business.	[愛子]\n算了，我相信包孚會為事業找到更好的方向。請告訴包孚，我支持他的決定，也很期待他的新事業。
+say	[Isaac]\nIt is a shame.\nIt was a great opportunity for me and Wolf.	[愛子]\n真可惜。\n這本來是我和包孚的大好機會。
+say	[Isaac]\nHowever, since my partner wants to quit, I shouldn't force him to carry on with it.\nI believe that Wolf must already have the plan about the next business item in his mind.	[愛子]\n不過既然我的夥伴想放手，我也不該逼他繼續下去。\n我相信包孚心裡一定已經有下一個事業的計畫了。
+say	[Isaac]\nThat's why I accepted his suggestion to be partners in business.	[愛子]\n所以我才接受他的提議，成為事業夥伴。
+say	[Isaac]\nDear adventurer, since you are here to the Wigner family, why don't you go meet some other members of the family?\nLike my parents, my brother who is the candidate to the throne or my sister who is the eldest child.	[愛子]\n親愛的冒險家，既然你來到魏格納家，何不去見見家族的其他成員？\n像是我爸媽、身為王位候選人的哥哥，或是身為長女的姊姊。
+say	[Isaac]\nI believe that you would have more productive time with them.	[愛子]\n我相信跟他們聊會更有收穫。
+say	[Isaac]\nDear adventurer, did you bring what I had asked you?	[愛子]\n親愛的冒險家，我拜託你的東西帶來了嗎？
+say	[Isaac]\nI'd like to go get them myself or ask other people to do it. But, I feel a little uncomfortable since it is a family matter.	[愛子]\n我也想自己去拿，或是拜託別人。可是這是家務事，總覺得有點不方便。
+say	[Isaac]\nI know how it is troubling you, but please help us. You have not forgotten what to bring, have you?	[愛子]\n我知道這很麻煩你，但請幫幫我們。你沒忘記要帶什麼吧？
+say	[Isaac]\nYou need to bring ^0000cd10 Sea Stones and 1 Witherless Rose^000000.	[愛子]\n你得帶來^0000cd海之石 10個和永恆玫瑰 1朵^000000。
+say	[Isaac]\nOur fate depends on you! We may be able to get along again or we may become distant.	[愛子]\n我們的命運就靠你了！看是能和好，還是會越來越疏遠。
+say	[Isaac]\nPlease bring them to us as soon as possible!	[愛子]\n請盡快帶來給我們！
+say	[Isaac]\nThanks to you, my brother and sister have become close to each other again.\nWhat would they do without me?	[愛子]\n多虧了你，哥哥和姊姊又和好了。\n沒有我，他們該怎麼辦？
+say	[Isaac]\nDear adventurer, I'll see you around then.	[愛子]\n親愛的冒險家，那就再見了。
+say	[Isaac]\nIs it your first time to visit the Wigner family?\nThen, ^0000cdyou should meet our parents^000000 over there first.	[愛子]\n你是第一次來魏格納家嗎？\n那你應該先去^0000cd見見那邊的我爸媽^000000。
+say	[Womenfolk]\nJurgen, you are mine!	[女子]\n尤爾根，你是我的！
+say	[Bachelor]\nI couldn't shake hands with Jurgen! Oh, it's too hot!	[單身漢]\n我沒能跟尤爾根握到手！唉，太熱了！
+say	[Maid]\nOh, you shouldn't bring too much stuff in here.\nAs you see there are a lot of fragile things.	[侍女]\n哎呀，不可以帶太多東西進來這裡。\n你也看到了，這裡有很多易碎物品。
+say	[Maid]\nYou need to leave some out. It would be a big problem if the bundle touches the dishes and breaks them.	[侍女]\n請把一些東西留在外面。要是包袱碰到碗盤打破了，那可就麻煩了。
+say	[Maid]\nI am cleaning the kitchen now, which is the hardest place to clean. It is really difficult to get rid of all the dirt in here.\nMy arms are way too weak to handle it.	[侍女]\n我現在在打掃廚房，這是最難打掃的地方。要把這裡的髒污全部清乾淨真的很難。\n我的手臂太沒力了，實在應付不來。
+say	[Maid]\nI happen to see someone with a strong set of arms... Those arms... What brought you here?	[侍女]\n剛好看到一個手臂很有力的人……那雙手臂……你來這裡有什麼事？
+say	[{*}]\nHello, I am the adventurer invited to the royal banquet. Are you the maid who have cleaned the Wigner residence this afternoon?	[{*}]\n妳好，我是受邀參加王室宴會的冒險家。妳就是今天下午打掃魏格納宅邸的侍女嗎？
+say	[Maid]\nYes, I am. What can I do for you?	[侍女]\n是的，就是我。有什麼事嗎？
+say	[{*}]\nDid you happen to see ^0000cda small box^000000 in the Wigner residence? It was supposed to be on the table next to the bed. The box belongs to Princess Katrin. Have you seen it?	[{*}]\n妳在魏格納宅邸有沒有看到^0000cd一個小盒子^000000？應該是放在床邊的桌上。那個盒子是凱特琳公主的。妳看到了嗎？
+say	[Maid]\nYes, I have. It was the box which looked simple but classy. I held it up for a second to clean the table and put it down. I remember it.	[侍女]\n有，我看到了。那是個樸素但很有質感的盒子。我為了擦桌子，把它拿起來一下又放回去。我記得。
+say	[{*}]\nDid you see it there when you leave the room? Wasn't there anyone else in the room?	[{*}]\n妳離開房間時它還在嗎？房間裡沒有其他人嗎？
+say	[Maid]\nWait a moment. I know where you are getting with this. We, maids, often get into a situation like this.	[侍女]\n請等一下。我知道你想說什麼。我們這些侍女常常碰到這種情況。
+say	[Maid]\nIsn't the box missing and are you ^0000cdsuspecting the maid who has cleaned the room^000000? Am I right?	[侍女]\n是不是盒子不見了，所以你^0000cd在懷疑打掃房間的侍女^000000？我說對了吧？
+say	[{*}]\nI am not suspecting you. I am just ^0000cdasking you about the situation^000000 to track the box.	[{*}]\n我沒有懷疑妳。我只是為了找盒子，^0000cd問一下當時的情況^000000。
+say	[Maid]\nWith an element of suspicion in your mind, right?	[侍女]\n心裡還是有點懷疑，對吧？
+say	[{*}]\nNo, I am not suspecting you. Please don't get me wrong. I am just asking you when you have seen it and if there haven't been anyone else there.	[{*}]\n不，我沒有懷疑妳，請別誤會。我只是想問妳什麼時候看到的，還有當時有沒有其他人在。
+say	[Maid]\nHa, you are not being honest with me. If I say that there was no one around, I would be suspected, right?	[侍女]\n哈，你不老實。要是我說當時沒有別人，那我不就會被懷疑了嗎？
+say	[Maid]\nI can tell you this one though. I didn't take it. If you ask me if there was anyone in the room, well...	[侍女]\n不過我可以告訴你一件事：我沒有拿。至於房間裡有沒有別人嘛……
+say	[{*}]\nThere was someone in the room, right?	[{*}]\n房間裡有別人，對吧？
+say	[Maid]\nWas there? This kitchen is too messy that I cannot think straight. ^0000cdI may be able to recall if it is cleaned up^000000.	[侍女]\n有嗎？這廚房亂到我沒辦法好好思考。^0000cd要是打掃乾淨，說不定就想得起來^000000。
+say	[Maid]\nOh, the kitchen is messy and so are the thoughts inside my head. Oh, how dirty and messy!	[侍女]\n唉，廚房亂七八糟，我腦袋裡也亂七八糟。唉，真是又髒又亂！
+say	[{*}]\nMay I help you clean up?	[{*}]\n要我幫妳打掃嗎？
+say	[Maid]\nOh, would you do that for me? I would be so grateful. Here is a ^0000cdPoring Scrub Sponge^000000, please scrub every inch of this place clean.	[侍女]\n哎呀，你願意幫我嗎？真是太感謝了。這是^0000cd波利菜瓜布^000000，請把這裡每個角落都刷乾淨。
+say	[Maid]\nSince it is a specially-maid Scrub Sponge, it serves multiple purposes. It coaches you on how to clean so make good use of it.	[侍女]\n這是特製的菜瓜布，用途很多，還會指導你怎麼打掃，好好利用吧。
+say	[Maid]\nYou may be surprised by it, but it is a safe Scrub Sponge which doesn't hurt others. Don't worry.\nIt is a Scrub Sponge developed by a legendary figure.	[侍女]\n你可能會嚇一跳，不過這是不會傷人的安全菜瓜布，別擔心。\n這可是傳說人物開發的菜瓜布。
+say	[Maid]\nOh, wait! You know, there is a certain protocol when it comes to cleaning. You first need to wipe off the mold on the wall. Then you have to clean up the grease. The last thing for you to do is cleaning the floor.	[侍女]\n啊，等等！打掃可是有一定順序的。首先要擦掉牆上的霉，接著清理油垢，最後才是擦地板。
+say	[{*}]\nI... I see.	[{*}]\n我……我知道了。
+say	[Maid]\nHave you finished it already?\nIt doesn't seem so. The thoughts in my head haven't cleared up yet.	[侍女]\n已經打掃完了嗎？\n看起來不像，我腦袋裡的思緒還沒理清呢。
+say	[Maid]\nI think I would be able to recall when you come back after cleaning the kitchen with the Scrub Sponge I have given you.	[侍女]\n等你用我給你的菜瓜布把廚房打掃乾淨再回來，我應該就想得起來了。
+say	[Maid]\nWow... The kitchen has become so clean! You really need to clean the grease with a strong set of arms!	[侍女]\n哇……廚房變得好乾淨！清油垢果然需要一雙有力的手臂！
+say	[{*}]\nArgh... My arms... Was there anyone else in the room?	[{*}]\n啊……我的手臂……那房間裡還有別人嗎？
+say	[Maid]\nYou must know what kind of family that is. It is the wealthiest family in Rune-Midgarts. Despite being a temporary residence, the room was decorated with so much care.	[侍女]\n你應該知道那是什麼樣的家族吧。那可是盧恩-米德加茲王國最富有的家族。雖然只是臨時住所，房間還是布置得非常用心。
+say	[Maid]\nAll the gorgeous pieces of furniture and carpets... I have never seen tiger skin as white and huge as that one in there.	[侍女]\n那些華麗的家具和地毯……我從沒看過那麼白、那麼大的虎皮。
+say	[{*}]\nWhy are you talking about the furniture all of a sudden?	[{*}]\n妳怎麼突然說起家具來了？
+say	[Maid]\nOh, my, how are you going to deal with the members of the royal families with such slow wit?\nThink. Why would I ^0000cdtalk about the furniture^000000 ?	[侍女]\n唉唷，腦筋這麼遲鈍，要怎麼應付王族的人啊？\n想想看，我為什麼要^0000cd提起家具^000000？
+say	[{*}]\n...You ^0000cdcan ask the person who was delivering the furniture^000000 .	[{*}]\n……妳是說，^0000cd可以去問搬運家具的人^000000。
+say	[Maid]\nI cannot point it out, but I think I have given you enough clues.\nBy the way, is the box really missing in the first place?	[侍女]\n我不能明說，不過我想線索已經給得夠多了。\n話說，那個盒子一開始真的有不見嗎？
+say	[{*}]\nWhat do you mean?	[{*}]\n什麼意思？
+say	[Maid]\nIt is not my opinion, but there are these words people say. You know, the rumors.\nSince the prince of the Wigner family looks so handsome...	[侍女]\n這不是我的意見，只是大家都這麼說，你知道的，就是傳聞。\n因為魏格納家族的王子長得那麼帥……
+say	[Maid]\nHe has been the center of the attention since he was young. People say that the lady is stressed about it and does things to draw attention.	[侍女]\n他從小就是眾人注目的焦點。大家都說那位小姐為此很有壓力，所以會做些事來引人注意。
+say	[Maid]\nThis could be one of her tricks, they say.	[侍女]\n大家說，這可能也是她的把戲之一。
+say	[Maid]\nThe words haven not been spread yet, but I am sure that everyone will be talking about it even before the teatime is over.	[侍女]\n這些話還沒傳開，但我敢說，不用等下午茶結束，大家就會議論紛紛了。
+say	[{*}]\nI don't think that is true. She is not that kind of person.	[{*}]\n我不覺得那是真的。她不是那種人。
+say	[Maid]\nThat's what people say. You don't have to reason with me. Anyways, I should get back to my cleaning duty. If you are not going to help me, please leave me alone now.	[侍女]\n是大家這麼說的，你不用跟我爭。總之，我得回去打掃了。你不幫忙的話，請讓我一個人做事。
+say	[{*}]\nDo you know where the man who have delivered the furniture is?	[{*}]\n妳知道搬家具的那個人在哪裡嗎？
+say	[Maid]\nHe must be somewhere in Prontera. Why don't you try visiting the area ^0000cdnear the district office^000000. Most stores are located there.	[侍女]\n他應該在普隆德拉的某個地方。去^0000cd區公所附近^000000看看吧，大部分的商店都在那裡。
+say	[Maid]\nOh, by the way, you didn't hear it from me. Not that I said anything to you.	[侍女]\n啊，對了，這可不是我告訴你的。我什麼都沒跟你說喔。
+say	[{*}]\nOf course. Thank you for your cooperation.	[{*}]\n當然。謝謝妳的配合。
+say	[Maid]\nDear adventurer, didn't you say that you were going to visit the delivery man?\nHe must be somewhere ^0000cdnear the district office^000000.	[侍女]\n親愛的冒險家，你不是說要去找搬運工嗎？\n他應該在^0000cd區公所附近^000000。
+say	[Maid]\nSince I need to clean up. please leave now.\nYou are getting in the way.	[侍女]\n我得打掃了，請你離開。\n你在這裡很礙事。
+say	[Maid]\nOh, I am sick of cleaning! I have enough things to clean at home. I don't need to do more out here.\nI should just give it all up and run away.	[侍女]\n唉，我受夠打掃了！家裡要打掃的東西已經夠多了，不想在外面還要做這麼多。\n乾脆全部丟下逃走算了。
+say	[Maid]\nOh, why can't I get it off easily? I guess I won't be able to go home early.\nWhy should I do this?	[侍女]\n唉，怎麼就是擦不掉？看來沒辦法早點回家了。\n我為什麼要做這種事啊？
+say	[{*}]\nHello. Do you have a moment?	[{*}]\n妳好，現在方便嗎？
+say	[Maid]\nYes... Well... Hum.. You are...\nAren't you the adventurer who was at the Wigner residence?	[侍女]\n是……那個……嗯……您是……\n您不是在魏格納宅邸的那位冒險家嗎？
+say	[{*}]\nYes. And I have come here before, and I have helped you with cleaning.\n^0000cdDon't you remember...?^000000	[{*}]\n對。我之前也來過這裡，還幫妳打掃過。\n^0000cd妳不記得了嗎……？^000000
+say	[Maid]\nOh, I am really sorry. ^0000cdI am not good at remembering faces.^000000\nWhat brought you here?	[侍女]\n啊，真的很抱歉。^0000cd我不太會記人的長相。^000000\n您來這裡有什麼事？
+say	[{*}]\nJurgen of the Wigner family has asked me to give it to you.	[{*}]\n魏格納家族的尤爾根請我把這個交給妳。
+say	[Maid]\nWhat is it? Why did he give it to me? Is it an invoice? Have I done anything wrong?	[侍女]\n這是什麼？他為什麼要給我這個？是帳單嗎？我做錯了什麼嗎？
+say	[{*}]\nNo, it is not. Please just read it first.	[{*}]\n不，不是。請先看看吧。
+say	[Maid]\nHum... I have fallen in love with you at first sight.\nWell... Hum... Please accept my love for... Eh... Umm...	[侍女]\n嗯……我對妳一見鍾情。\n呃……嗯……請接受我的愛……呃……那個……
+say	[{*}]\nHe has used some really direct languages here. How very Wigner of him for that he values efficiency... Hahaha...	[{*}]\n他寫得還真直接。注重效率，真有魏格納家族的風格……哈哈哈……
+say	[Maid]\nHum... It is... It is... Well, is it what I think it is?	[侍女]\n嗯……這……這是……呃，這是我想的那個東西嗎？
+say	[{*}]\nYes, it is a love letter.	[{*}]\n對，是情書。
+say	[Maid]\nPhew... I am sorry, but you should take it back.\nWell... I appreciate his feelings for me... I really do... But please just take it back.	[侍女]\n呼……很抱歉，請你拿回去。\n呃……我很感謝他的心意……真的……但請你拿回去吧。
+say	[{*}]\nReally? He has just tried to express his feelings... You may as well just keep it...	[{*}]\n真的嗎？他只是想表達自己的心意……妳收下也無妨啊……
+say	[{*}]\nOh, are you in a relationship or engaged? Or are you married?	[{*}]\n啊，妳已經有交往對象或訂婚了嗎？還是已經結婚了？
+say	[Maid]\nNo, no, I am not. Just take it back with you.\nI feel rather overwhelmed... And there is the social class issue as well...	[侍女]\n不，不，都不是。請你拿回去就好。\n我覺得壓力很大……而且還有身分階級的問題……
+say	[Maid]\nMost of all, I am not in the situation to date anyone. ^0000cdIt is for a personal reason.^000000	[侍女]\n最重要的是，我現在的處境沒辦法跟任何人交往。^0000cd是因為個人的理由。^000000
+say	[{*}]\nIf you say so, I cannot force it. I'll deliver your words to him.	[{*}]\n既然妳這麼說，我也不能勉強。我會把妳的話轉告給他。
+say	[Maid]\nYes. I am really sorry.	[侍女]\n好的，真的很抱歉。
+say	[{*}]\nMay I get your name at least?	[{*}]\n至少能告訴我妳的名字嗎？
+say	[Maid]\nMad... No, ^0000cdMary^000000. My name is Mary.	[侍女]\n馬……不，^0000cd瑪莉^000000。我叫瑪莉。
+say	[{*}]\nI see. Then let me deliver your words to Jurgen.	[{*}]\n我知道了。那我把妳的話轉告給尤爾根。
+say	[Maid]\nWell, have you told the prince about it? Please make sure not to hurt his feelings much.	[侍女]\n那個，你跟王子說了嗎？請盡量別讓他太難過。
+say	[Maid]\nPlease.	[侍女]\n拜託了。
+say	[Mary]\nOh, when will it end.\nI won't let go of this, really!	[瑪莉]\n唉，到底什麼時候才會結束。\n我絕對不會放過這東西，真的！
+say	[{*}]\nOh, I don't think it is the right time. May I come back later?	[{*}]\n啊，現在好像不是時候。我晚點再來好嗎？
+say	[Mary]\nNo, not at all.\nDear adventurer, you have a hole in your pocket. Have you lost anything?	[瑪莉]\n不，沒關係。\n親愛的冒險家，你的口袋破了一個洞。有沒有掉了什麼東西？
+say	[{*}]\nOh! When did I get a hole in there? Where are the ^0000cd15 Sea Stones and 1 Witherless Rose...?^000000\nThey are gone! Let me come back later! I have forgotten to bring something!	[{*}]\n啊！什麼時候破了個洞？我的^0000cd海之石 15個和永恆玫瑰 1朵……？^000000\n不見了！我晚點再來！我忘了帶東西！
+say	[{*}]\nOh, hello.\nIs it a bad time? Should I just go?	[{*}]\n啊，妳好。\n現在不方便嗎？我是不是該走了？
+say	[Mary]\nOh, no.\nBy the way, you are back. Is it about the prince of the Wigner family again?	[瑪莉]\n啊，沒關係。\n話說，你又來了。又是魏格納家族王子的事嗎？
+say	[{*}]\nYes. Jurgen seems to be really serious about it.\nHe wants you to have these.	[{*}]\n對。尤爾根好像是認真的。\n他希望妳收下這些。
+say	[Mary]\nI turned it down.\nOh, this really is... So pretty. There is water inside this glass-like thing...	[瑪莉]\n我已經拒絕了。\n哎呀，這真的是……好漂亮。這個像玻璃一樣的東西裡面有水……
+say	[{*}]\nYes. Jurgen wants me to let you know about his heart as wide and beautiful as the sea.	[{*}]\n對。尤爾根希望我讓妳知道，他的心像大海一樣寬廣美麗。
+say	[Mary]\nOh, I really cannot go out with him. Well, there really is a reason that I cannot accept this feelings. I wonder if I should tell you this.	[瑪莉]\n唉，我真的不能跟他交往。其實，我不能接受這份心意是有理由的。不知道該不該告訴你。
+say	[{*}]\nPlease tell me. If you have a good enough reason which Jurgen can understand, he would not bother you again, Mary.	[{*}]\n請告訴我吧。只要理由夠充分、能讓尤爾根理解，他就不會再來打擾妳了，瑪莉。
+say	[Mary]\nI don't think it would be a good idea. You shouldn't tell this to anyone. Please keep the secret.	[瑪莉]\n我覺得這不是個好主意。你不能告訴任何人，請幫我保密。
+say	[Mary]\nIn fact, I am ^0000cdthe younger sibling of the maid who used to work here^000000. The maid you have met before.	[瑪莉]\n其實，我是^0000cd以前在這裡工作的那位侍女的弟弟妹妹^000000。就是你之前見過的那位侍女。
+say	[{*}]\nOh, no wonder you couldn't remember my face. I found it a little strange. By the way, you two sisters must have worked here together.	[{*}]\n啊，難怪妳不記得我的長相。我之前就覺得有點奇怪。話說，妳們姊妹倆一定是一起在這裡工作的吧。
+say	[{*}]\nHowever, what would it matter since it is you whom he has fallen for?	[{*}]\n可是，他愛上的是妳，那又有什麼關係呢？
+say	[Mary]\nIt matters. ^0000cdBecause, I am her brother^000000.	[瑪莉]\n有關係。^0000cd因為我是她的弟弟^000000。
+say	[{*}]\nOh, you are...	[{*}]\n啊，原來妳是……
+say	[{*}]\nWha... What? A brother?	[{*}]\n什……什麼？弟弟？
+say	[Mary]\nI am ashamed to work in this outfit since I am a man. However, there is a reason for me to stay here like this.	[瑪莉]\n我是男的，穿這身衣服工作很丟臉。但我會這樣待在這裡，是有原因的。
+say	[Mary]\nMy sister was very disheartened by what had happened to her and ran off with her lover saying that she couldn't work here anymore.	[瑪莉]\n我姊姊因為之前發生的事非常沮喪，說她再也沒辦法在這裡工作，就跟情人私奔了。
+say	[Mary]\nWhen I told the person who is in charge of managing the maids at the palace, he said, he didn't care about my sister running off against the contract ^0000cdas long as I would bring someone to fill her position^000000.	[瑪莉]\n我去跟王宮負責管理侍女的人說，他說他不在乎我姊姊違約逃走，^0000cd只要我找人來補她的位子^000000就行。
+say	[Mary]\nHe added how ^0000cdan enormous indemnity would be imposed on us^000000 if we fail to do so.	[瑪莉]\n他還說，要是做不到，^0000cd就會向我們索取一大筆賠償金^000000。
+say	[Mary]\nWhen I told him that I would fill her spot, he said there were enough male chamberlains and ^0000cdhe needed a maid^000000 who would work in the kitchen and run cleaning duties.	[瑪莉]\n我跟他說我來補她的位子，他卻說男侍從已經夠多了，^0000cd他需要的是侍女^000000，要在廚房工作和負責打掃。
+say	[Mary]\nI tried to find a replacement for her, but I couldn't. Everyone was already busy working at the palace or supplying the things for the banquet.	[瑪莉]\n我試著找人代替她，但找不到。大家不是已經在王宮工作，就是忙著供應宴會要用的東西。
+say	[Mary]\nAfter consulting my mother, I decided to work here pretending as if I was my sister. Since everyone was so busy, no one paid attention to me who was working quietly in this corner.	[瑪莉]\n跟我媽商量之後，我決定假扮成姊姊在這裡工作。大家都很忙，沒人注意在角落默默工作的我。
+say	[{*}]\nYou have managed not to be busted so far.	[{*}]\n到目前為止，妳都沒被拆穿呢。
+say	[Mary]\nSince ^0000cdI look just like my sister^000000, no one seems to notice.	[瑪莉]\n因為^0000cd我跟姊姊長得一模一樣^000000，好像沒人發現。
+say	[{*}]\nWhat should we do then? Jurgen really wants you to accept his love.	[{*}]\n那該怎麼辦？尤爾根真的很希望妳接受他的愛。
+say	[{*}]\nHe is in sorrow saying how difficult it is to get the first thing he has ever wanted in this entire life.	[{*}]\n他很傷心，說這輩子第一次想要的東西竟然這麼難得到。
+say	[Mary]\nI feel sorry for that ^0000cdthe first thing he has ever wanted to get happens to be fake^000000.	[瑪莉]\n很遺憾，^0000cd他第一次想要的東西剛好是假的^000000。
+say	[Mary]\nI assumed that the people who have all the money in the world and have seen all the good things in the world must have a keen eye. I stand corrected.	[瑪莉]\n我還以為擁有全世界的財富、看遍世上所有好東西的人，眼光一定很好。看來是我錯了。
+say	[{*}]\nYou get blinded when you are in love.	[{*}]\n戀愛會讓人盲目嘛。
+say	[{*}]\nAnd, you really are doing so remarkably at what you are doing now.	[{*}]\n而且，妳現在做的事真的做得很出色。
+say	[{*}]\nI guess I should go back and tell him the truth.	[{*}]\n我看我還是回去跟他說實話好了。
+say	[Mary]\nOh! No, you shouldn't. I told you. You are the only one who knows about it.\n^0000cdIf I get busted, I would be in trouble^000000. We don't have the money to pay the compensation.	[瑪莉]\n啊！不，不可以。我說過了，只有你知道這件事。\n^0000cd要是被拆穿，我就慘了^000000。我們可沒錢付賠償金。
+say	[Mary]\nI am keep sending the message to my sister to comeback, but it seems difficult to reach her. Would you please keep it secret until the banquet is over?	[瑪莉]\n我一直傳話叫姊姊回來，但好像很難聯絡上她。能不能請你保密到宴會結束？
+say	[{*}]\nJurgen would keep sending me to earn your love, and this means that we are deceiving him.	[{*}]\n尤爾根會一直派我來贏得妳的心，這等於我們在騙他。
+say	[Mary]\nI am sorry for him, but my life depends on this.	[瑪莉]\n我也覺得對不起他，但我的人生就靠這個了。
+say	[{*}]\nHum, I don't feel comfortable doing this...	[{*}]\n嗯，這樣做我心裡不太舒坦……
+say	[Mary]\nIt is not my fault to be here in this clothing... Please feel for me.	[瑪莉]\n穿著這身衣服待在這裡，又不是我的錯……請體諒我。
+say	[{*}]\nOh, OK. Calm down. I'll tell Jurgen that you have held off the answer.	[{*}]\n好啦，好啦，冷靜點。我會告訴尤爾根，妳暫時保留答覆。
+say	[{*}]\nPlease take good care of the stuff. If you return them, he will send me down here again.	[{*}]\n東西請妳好好保管。妳要是退回去，他又會派我來這裡。
+say	[Mary]\nReally? Then let me return them at once on the last day of the banquet. Please explain him well so that it doesn't hurt his feelings.	[瑪莉]\n真的嗎？那我就在宴會最後一天一次全部還給他。請你好好跟他解釋，別傷了他的心。
+say	[Mary]\nOh, I guess I should change my cleaning area so that I don't bump into him.	[瑪莉]\n啊，我看我得換個打掃的區域，免得撞見他。
+say	[{*}]\nYes, I guess it would work.\nThen, let me go tell him that.	[{*}]\n嗯，這樣應該可行。\n那我去跟他說。
+say	[Mary]\nThank you.	[瑪莉]\n謝謝你。
+say	[Mary]\nDid you tell the prince about it?\nI am worried about the consequences if anything goes wrong.	[瑪莉]\n你跟王子說了嗎？\n萬一出了什麼差錯，後果我真不敢想。
+say	[Mary]\nI may have to run off like my sister.	[瑪莉]\n說不定我也得跟姊姊一樣逃走了。
+say	[Mary]\nDid you tell the prince about it? I hope he gives up from tomorrow without sending you down here again.	[瑪莉]\n你跟王子說了嗎？希望他從明天起就放棄，別再派你來了。
+say	[Maid]\nAdventurer? What brought you here?	[侍女]\n冒險家？你怎麼來了？
+say	[{*}]\nJurgen sent me here to deliver his love to you again.	[{*}]\n尤爾根又派我來向妳傳達他的愛了。
+say	[Maid]\nAgain... I really hoped he would have given up by today... I guess it must have been a vain hope.	[侍女]\n又來了……真希望他今天就放棄……看來是我想得太美了。
+say	[Maid]\nPlease tell him I appreciate it.	[侍女]\n請告訴他，我很感謝他。
+say	[Maid]\nI really want the banquet to be over soon. Or my sister could just come back.	[侍女]\n真希望宴會快點結束，或是姊姊趕快回來。
+say	[Maid]\nAnyway, I am sorry to put you in the difficult situation again today.	[侍女]\n總之，今天又讓你為難了，真抱歉。
+say	[{*}]\nWell then, since I have delivered you what I have to deliver you, I should get going.	[{*}]\n那麼，東西已經送到了，我先走了。
+say	[Maid]\nYes, please go back safely. I hope he gives up by tomorrow.	[侍女]\n好的，路上小心。希望他明天就會放棄。
+say	[Scrub Sponge]\nDear human, are you the one who have waken me up?\nAfter a long sleep, I am waken up before such a mess.	[菜瓜布]\n人類啊，是你喚醒我的嗎？\n沉睡了這麼久，一醒來竟面對如此髒亂。
+say	[Scrub Sponge]\nI am the god of cleaning sealed in the Scrub Sponge.\nYou shall pay for your sin of interrupting my rest with cleaning.	[菜瓜布]\n吾乃封印於菜瓜布中的清潔之神。\n汝打擾吾之安眠，就用打掃來贖罪吧。
+say	[Scrub Sponge]\nLet's see. This must be ^0000cda cluster of mold^000000!\nYou cannot get this mold without borrowing strength from its own race and the god.	[菜瓜布]\n讓吾看看。這一定是^0000cd一團霉斑^000000！\n不借助其同族與神的力量，是除不掉這種霉的。
+say	[Scrub Sponge]\nBring ^0000cd1 Mold Powder and 1 Holy Water^000000!	[菜瓜布]\n帶來^0000cd黴菌粉末 1個和聖水 1瓶^000000！
+say	[Scrub Sponge]\nHuman, what are you doing now?\nI told you! You need ^0000cd1 Mold Powder and 1 Holy Water^000000 to clean up the mold!	[菜瓜布]\n人類，你在做什麼？\n吾說過了！要清除霉斑，需要^0000cd黴菌粉末 1個和聖水 1瓶^000000！
+say	[Scrub Sponge]\nHow can you clean up without them?\nGo get them first.	[菜瓜布]\n沒有那些東西，要怎麼打掃？\n先去拿來。
+say	[Scrub Sponge]\nSince you have the Mold Powder and alcohol with you, try getting rid of the mold now.	[菜瓜布]\n既然你帶來了黴菌粉末和聖水，現在試著除掉霉斑吧。
+say	[Scrub Sponge]\nThis is not the proper way of wiping off the mold, but this is the only way to get rid of such severe mold.	[菜瓜布]\n這不是擦掉霉斑的正規方法，但要除掉這麼嚴重的霉，只有這個辦法。
+say	[Scrub Sponge]\nWipe the Mold Power over the mold which resembles demon's skin and sprinkle it with Holy Water.	[菜瓜布]\n把黴菌粉末抹在那片像惡魔皮膚的霉斑上，再灑上聖水。
+say	[Scrub Sponge]\nAnd wipe it as I tell you. I am not going to tell you again so pay attention.	[菜瓜布]\n然後照吾說的擦。吾不會再說第二次，仔細聽好。
+say	[Scrub Sponge]\nTap it once gently and tap it three times more. You really need to soak the wall with the Holy Water and Mold Powder to wipe it off. This is very important.	[菜瓜布]\n先輕拍一下，再拍三下。一定要讓聖水和黴菌粉末充分滲進牆壁才擦得掉。這非常重要。
+say	[Scrub Sponge]\nThen, you need to scrub hard about ten times and wipe it off in circles about five times. Why don't you try now?	[菜瓜布]\n接著用力刷大約十下，再畫圓擦大約五圈。現在試試看吧？
+say	[Scrub Sponge]\nThat's not it! You really need to be determined to get rid of the flower of devil.\nCompose yourself and listen again carefully.	[菜瓜布]\n不對！要除掉惡魔之花，一定要下定決心。\n定下心來，再仔細聽一次。
+say	Well done. You have cleaned it so well.\nAs a Scrub Sponge, I am very contented.	做得好，擦得真乾淨。\n身為菜瓜布，吾非常滿足。
+say	[Scrub Sponge]\nSince I have fulfilled my duty, I shall go now!\nThank you, human... Thank you for being with me for this life...	[菜瓜布]\n吾已盡了職責，該走了！\n謝謝你，人類……謝謝你陪吾度過這一生……
+say	[Scrub Sponge]\nThat's not it! Relax your arms a little!\nCleaning is not just about physical strength. You are still too far behind to reach the enlightenment. Ease your mind and body to try again.	[菜瓜布]\n不對！手臂放鬆一點！\n打掃不只是靠力氣。你離開悟還差得遠呢。放鬆身心，再試一次。
+say	[Wall Which Used to Be Moldy]\nThe clean wall reminds me of the Scrub Sponge which has been through the cleaning duty with me.	[曾經發霉的牆]\n看著乾淨的牆壁，就想起和我一起完成打掃任務的菜瓜布。
+say	[Scrub Sponge]\nIs it you...? Are you the one who has guided me to ^0000cdthe ingrained grease^000000?\nNice to meet you. I have been a sleep in this waiting for someone who would clean up something with me.	[菜瓜布]\n是你嗎……？是你帶我來到^0000cd這片頑固油垢^000000的嗎？\n很高興認識你。我一直在這裡沉睡，等待能跟我一起打掃的人。
+say	[Scrub Sponge]\nI am the fairy of cleaning sealed in the Scrub Sponge.\nI wake up when I am near somewhere dirty.	[菜瓜布]\n我是封印在菜瓜布裡的清潔妖精。\n只要靠近髒的地方，我就會醒來。
+say	[Scrub Sponge]\nThank you for choosing me to clean the grease.\nI always wanted to clean grease in style.	[菜瓜布]\n謝謝你選我來清理油垢。\n我一直很想帥氣地清理油垢。
+say	[Scrub Sponge]\nHum... For the ingrained grease, ^0000cdthe mixture of orange and alcohol^000000 works the best.\nWould you bring ^0000cd1 orange and 1 alcohol^000000? Let's clean up with them!	[菜瓜布]\n嗯……對付頑固油垢，^0000cd柳橙加酒精的混合液^000000最有效。\n能幫我帶^0000cd柳橙 1個和酒精 1個^000000來嗎？我們一起用它來打掃吧！
+say	[Scrub Sponge]\nOh, wait a moment!\nYou need ^0000cd1 orange and 1 alcohol^000000 to clean up the ingrained grease.	[菜瓜布]\n啊，等一下！\n要清理頑固油垢，需要^0000cd柳橙 1個和酒精 1個^000000。
+say	[Scrub Sponge]\nI would like to prepare it myself but I am just a Scrub Sponge.\nPlease bring them with you.	[菜瓜布]\n我很想自己準備，可是我只是一塊菜瓜布。\n請你帶過來。
+say	[Scrub Sponge]\nSince we have the orange and alcohol, let's clean up together now!	[菜瓜布]\n柳橙和酒精都有了，現在一起來打掃吧！
+say	[Scrub Sponge]\nPeel the orange and put the orange peels in the alcohol. Then wait a moment. You may eat the flesh of orange if you want. Yum!	[菜瓜布]\n把柳橙剝皮，把柳橙皮泡進酒精裡，然後稍等一下。想吃的話，柳橙果肉可以吃掉喔。好吃！
+say	[Scrub Sponge]\nWell, the essence of the orange peels must have been infused in the alcohol by now. Spray it over the grease and wipe with me.	[菜瓜布]\n嗯，柳橙皮的精華現在應該已經融進酒精裡了。噴在油垢上，跟我一起擦吧。
+say	[Scrub Sponge]\nIt takes some skills to wipe it off.	[菜瓜布]\n擦掉油垢需要一點技巧。
+say	[Scrub Sponge]\nFirst you need to scrub gently, gently once more and hard! Then scrub with medium strength and scrub harder.\nYou should then spray the mixture once more and keep wiping with medium strength.	[菜瓜布]\n首先要輕輕刷，再輕輕刷一次，然後用力刷！接著用中等力道刷，再更用力刷。\n然後再噴一次混合液，繼續用中等力道擦。
+say	[Scrub Sponge]\nI think you are scrubbing too gently. You should allow sometime for the grease to dissolve in the mixture.	[菜瓜布]\n我覺得你刷得太輕了。要給油垢一點時間溶進混合液裡。
+say	[Scrub Sponge]\nFirst, you need to penetrate the grease with the mixture. Then you need to wipe off the grease. Well, let's try again.	[菜瓜布]\n首先要讓混合液滲進油垢，然後再把油垢擦掉。好，再試一次吧。
+say	[Scrub Sponge]\nWhoa, good job! The grease is gone now!\nEven better, the fresh scent remains after cleaning, making the passengers happy.	[菜瓜布]\n哇，做得好！油垢不見了！\n更棒的是，打掃完還留下清新的香味，路過的人也會很開心。
+say	[Scrub Sponge]\nHowever, I will disappear soon.\nIt is the fate of dirty Scrub Sponge.	[菜瓜布]\n不過，我很快就要消失了。\n這是變髒的菜瓜布的宿命。
+say	[Scrub Sponge]\nHowever, I was happy to spend the short life of a Scrub Sponge with you.\nI want to be born as a human in my next life to be a close... Friend of yours...	[菜瓜布]\n不過，能跟你一起度過菜瓜布短暫的一生，我很幸福。\n下輩子我想投胎當人，成為你親近的……朋友……
+say	[Scrub Sponge]\nYou shouldn't just wipe it too hard. You need to let the mixture melt into the grease to get it off.\nScrub gently and wipe it off at once. Well, listen up again.	[菜瓜布]\n不能只是用力擦。要讓混合液溶進油垢裡才擦得掉。\n輕輕刷，然後一口氣擦掉。好，再聽一次。
+say	[Scrapped-off Wall]\nThe clean wall reminds me of the Scrub Sponge has been really kind to me.	[被刮乾淨的牆]\n看著乾淨的牆壁，就想起對我非常溫柔的菜瓜布。
+say	[Scrub Sponge]\nIs it you? Are you the one in charge of the cleaning mission today?\nNice to meet you! I am the cleaning instructor sealed in the Scrub Sponge!	[菜瓜布]\n是你嗎？今天負責打掃任務的就是你嗎？\n幸會！我是封印在菜瓜布裡的清潔教官！
+say	[Scrub Sponge]\nIf you follow my lead, you can get through the most difficult cleaning mission in this world!\nDo you understand?	[菜瓜布]\n只要跟著我的指揮，世上最困難的打掃任務你也能完成！\n聽懂了嗎？
+say	[Scrub Sponge]\nLet's check today's target! It is ^0000cdthe black dirt of devil^000000 stuck in the gaps in the floor!\nWe have a Thor 3 situation here!	[菜瓜布]\n確認今天的目標！是卡在地板縫隙裡的^0000cd惡魔黑垢^000000！\n現在是三級警戒狀態！
+say	[Scrub Sponge]\nIn other words, we can resolve it as long as we have all the materials ready!\nYou need ^0000cd1 Powdery Fine Sand and 1 Lemon^000000 to get rid of the target!	[菜瓜布]\n換句話說，只要材料備齊就能解決！\n要除掉目標，需要^0000cd黃晶沙 1個和檸檬 1個^000000！
+say	[Scrub Sponge]\nGo get them now!\nGo!	[菜瓜布]\n現在就去拿！\n出發！
+say	[Scrub Sponge]\nWhat are you doing now?\nYou cannot get rid of the black dirt stuck in the gaps of tiles without the lemon and powdery find sand!	[菜瓜布]\n你在幹什麼？\n沒有檸檬和黃晶沙，是除不掉卡在磁磚縫裡的黑垢的！
+say	[Scrub Sponge]\nPrepare 1 Powdery Fine Sand and 1 Lemon now!\nGo!	[菜瓜布]\n馬上準備黃晶沙 1個和檸檬 1個！\n出發！
+say	[Scrub Sponge]\nGood! It has all been prepared!\nLet's start cleaning now!	[菜瓜布]\n很好！全都準備好了！\n現在開始打掃！
+say	[Scrub Sponge]\nSqueeze the lemon and sprinkle the juice over the floor. Then sprinkle the powdery fine sand over it!\nThis will whiten and polish the floor! Not to mention the fresh scent of lemon adding something extra!	[菜瓜布]\n把檸檬擠汁灑在地板上，再撒上黃晶沙！\n這樣能讓地板變白又變亮！還有檸檬的清香加分！
+say	[Scrub Sponge]\nThen you scrub briskly with me!\nThe method of scrubbing is as follows! It is not difficult if you follow me! Listen up!	[菜瓜布]\n然後跟我一起俐落地刷！\n刷法如下！跟著我做就不難！聽好！
+say	[Scrub Sponge]\nThree times to the left! Once to the right! Once to the left again! Twice to the front!\nThen twice to the left to wrap up! Start now!	[菜瓜布]\n往左三下！往右一下！再往左一下！往前兩下！\n最後往左兩下收尾！開始！
+say	[Scrub Sponge]\nWrong!\nTry to keep it together! Repeat once again!	[菜瓜布]\n錯了！\n振作一點！再來一次！
+say	[Scrub Sponge]\nWell done!\nYou have completed the cleaning mission beautifully!	[菜瓜布]\n做得好！\n你漂亮地完成了打掃任務！
+say	[Scrub Sponge]\nI believe that you can handle cleaning perfectly even without me!\nOld soldiers never die! They just fade away! So save the tears!	[菜瓜布]\n我相信就算沒有我，你也能把打掃做得完美無缺！\n老兵不死，只是凋零！所以別掉眼淚！
+say	[Scrub Sponge]\nYou may think of me whenever you see and clean the black dirt stuck in the gaps of tiles!\nNow disperse! Go!	[菜瓜布]\n以後看到卡在磁磚縫裡的黑垢、清理它的時候，就想起我吧！\n解散！出發！
+say	[Scrub Sponge]\nWhen did I teach you like that? Don't you dare say that you have learned it from me!	[菜瓜布]\n我什麼時候那樣教過你？別說你是跟我學的！
+say	[Scrub Sponge]\nTry to keep it together! Listen up once more!	[菜瓜布]\n振作一點！再聽一次！
+say	[Shining Floor]\nThe clean floor reminds me of the Scrub Sponge who has been tough but soft inside.\nLet's go back to the maid and report that the cleaning is completed.	[閃亮的地板]\n看著乾淨的地板，就想起外表嚴厲、內心溫柔的菜瓜布。\n回去向侍女報告打掃完成吧。
+say	[Shining Floor]\nThe clean floor reminds me of the Scrub Sponge who has been tough but soft inside.	[閃亮的地板]\n看著乾淨的地板，就想起外表嚴厲、內心溫柔的菜瓜布。
+say	[Furniture Deliveryman]\nOh, my arms, legs, back and my entire body hurts. Well, I am just glad that today's work is done. I can take some rest now. I should go have some hot soup. Is it supposed to be the meat soup for today?	[家具配送員]\n唉唷，我的手臂、腿、腰，全身都在痛。嗯，還好今天的工作做完了，終於可以休息一下了。去喝碗熱湯吧。今天應該是肉湯吧？
+say	[{*}]\nMay I ask you something?	[{*}]\n可以請教你一件事嗎？
+say	[Furniture Deliveryman]\nWhat is it? Is it about furniture delivery? I am off my duty today. Unless it is really urgent, would you please come back tomorrow?	[家具配送員]\n什麼事？要配送家具嗎？我今天已經下班了。不是很急的話，可以明天再來嗎？
+say	[Furniture Deliveryman]\nI am exhausted from today's work. I almost cannot stand with my back straight now.	[家具配送員]\n今天的工作把我累壞了，現在腰都快挺不直了。
+say	[{*}]\nNo, it is not about that. You are the one who has delivered the furniture to the Wigner family, right?	[{*}]\n不，不是那件事。把家具送到魏格納家族的人是你，對吧？
+say	[Furniture Deliveryman]\nYes, I have... Is there any problem with the furniture? What should I do? I would never be able to afford the furniture!	[家具配送員]\n是我沒錯……家具有什麼問題嗎？怎麼辦？那些家具我一輩子都賠不起啊！
+say	[Furniture Deliveryman]\nWhat if there is a dent? Should I call James to fix it? Damage? Wrong delivery? What should I do? What is it about?	[家具配送員]\n萬一有凹痕怎麼辦？要叫詹姆士來修嗎？損壞？送錯了？我該怎麼辦？到底是什麼事？
+say	[{*}]\nNo, nothing like that. Please relax.	[{*}]\n不，不是那樣的，請放輕鬆。
+say	[Furniture Deliveryman]\nWhat is it? Additional delivery? I really want to take some rest now... However, I guess I have no choice since it is the Wigners that I am dealing with. Oh, I really hate it... It is just too difficult to make ends meet.	[家具配送員]\n什麼事？要追加配送嗎？我真的很想休息了……不過對方是魏格納家族，看來我也沒得選。唉，真討厭……日子真難過。
+say	[{*}]\nNo, I just have a question for you. Have you seen a small box on the table in the room?	[{*}]\n不，我只是想問你一件事。你有沒有看到房間桌上有個小盒子？
+say	[Furniture Deliveryman]\nWhat box? I was busy delivering the furniture... Wait, I remember it.	[家具配送員]\n什麼盒子？我忙著搬家具……等等，我想起來了。
+say	[Furniture Deliveryman]\nYou mean the ^0000cdsmall box^000000 on the table next to the bed, right? The locked box with no particular decoration.	[家具配送員]\n你是說床邊桌上那個^0000cd小盒子^000000吧？那個上了鎖、沒什麼裝飾的盒子。
+say	[{*}]\nI believe so.	[{*}]\n應該是那個。
+say	[Furniture Deliveryman]\nYes, I remember it. It was a simple box without any decoration, but it looked very classy.\nThe wood was of the finest quality and the locking device was exquisite. I could tell that it must have been made by a master artisan at a glance.	[家具配送員]\n對，我記得。那是個沒有任何裝飾的簡單盒子，但看起來很有質感。\n木頭是最上等的，鎖的機關也很精緻。一眼就看得出是名匠做的。
+say	[Furniture Deliveryman]\nSince I work with furniture, a piece like that really catches my eyes. It really was a work of art.	[家具配送員]\n我是做家具這行的，那種東西特別吸引我的目光。那真是一件藝術品。
+say	[{*}]\nWas the box still there after you delivered the furniture?	[{*}]\n你搬完家具之後，盒子還在那裡嗎？
+say	[Furniture Deliveryman]\nYes, it was. The box cannot move itself, can it?	[家具配送員]\n還在啊。盒子又不會自己跑掉，對吧？
+say	[Furniture Deliveryman]\nOh, wait? Are you telling me that it is missing? Are you implying that it has been carried out in my carriage?	[家具配送員]\n咦，等等？你是說它不見了？你是在暗示它被我的馬車載走了？
+say	[{*}]\nNo. Please calm down. I am not suspecting you. I just want to listen to your story. I am just tracking the whereabouts of the box based on the words of the people who have seen the box.	[{*}]\n不，請冷靜。我沒有懷疑你，只是想聽你說說。我只是根據看過盒子的人說的話，在追查盒子的下落。
+say	[Furniture Deliveryman]\nIf anything goes missing, it is always us, the ordinary people, who are suspected. Do you know that it is just a prejudice?\nThe people who have less must be hungry for money. And they are unvirtuous...	[家具配送員]\n一有東西不見，被懷疑的總是我們這些平民。你知道那只是偏見嗎？\n說什麼窮人一定很缺錢，品行又不好……
+say	[{*}]\nIt is just a misunderstanding. Trust me, I am not suspecting you.... You know, you look for any witnesses when a person goes missing.	[{*}]\n那只是誤會。相信我，我沒有懷疑你……你也知道，有人失蹤的時候，總要找找目擊者吧。
+say	[Furniture Deliveryman]\nI don't want to hear it! Why are you scaring an innocent furniture delivery man for some missing box?	[家具配送員]\n我不想聽！為了一個不見的盒子，幹嘛嚇唬一個無辜的家具配送員？
+say	[{*}]\nI am sorry to make you uncomfortable. I am just asking everyone who has been in that room. I am not suspecting you.	[{*}]\n讓你不舒服，真抱歉。我只是在問每個進過那個房間的人，並不是在懷疑你。
+say	[Furniture Deliveryman]\nHeh, not that it makes me feel any better. I think I may be feeling even worse since I am hungry. Oh, my stomach is growling... I don't feel well...	[家具配送員]\n哼，就算你這麼說，我心情也沒有比較好。肚子餓了，心情好像更差了。唉，肚子咕嚕咕嚕叫……真不舒服……
+say	[{*}]\nDo you need something to eat?	[{*}]\n要吃點東西嗎？
+say	[Furniture Deliveryman]\nIt doesn't change anything even if you say that...Well, I may be able to let it go if I have some Ox Head Slices... I cannot forget the taste from 10 years ago...	[家具配送員]\n你這麼說也改變不了什麼……嗯，如果有牛頭肉的話，我或許可以不計較……我忘不了10年前吃過的味道……
+say	[{*}]\nWould it make you feel better?	[{*}]\n這樣你心情會好一點嗎？
+say	[Furniture Deliveryman]\nWell, not that it will... OK, good! I'll let it go for ^0000cd3 Ox Head Slices^000000! Fair is fair after all.	[家具配送員]\n嗯，那倒也不是……好，就這麼說定了！給我^0000cd牛頭肉 3個^000000，我就不計較！公平就是公平。
+say	[{*}]\nWould it be enough? OK, please wait for me then.	[{*}]\n這樣就夠了嗎？好，那請等我一下。
+say	[Furniture Deliveryman]\nYou are here. If you came here any late, I would have been really upset as I get parched with thirst.	[家具配送員]\n你來了。再晚一點，我就要渴得發火了。
+say	[Furniture Deliveryman]\nYour hands seem empty.\nDid you forget? I said I would let it go with ^0000cd3 {*}^000000.	[家具配送員]\n你好像兩手空空。\n你忘了嗎？我說過給我^0000cd{*} 3個^000000，我就不計較。
+say	[Furniture Deliveryman]\nI wouldn't let it go without them! I won't! I'll tell people that there is an adventurer who frames an innocent person! He!	[家具配送員]\n沒有那些東西，我才不罷休！絕不！我要跟大家說，有個冒險家誣賴無辜的人！哼！
+say	[Furniture Deliveryman]\nYou are here. If you came here any late, I would have been really upset due to my raging stomach.	[家具配送員]\n你來了。再晚一點，我的肚子就要造反了。
+say	[{*}]\nWell, it was very difficult to get them. Here you are.	[{*}]\n呼，真的很難弄到。拿去吧。
+say	[Furniture Deliveryman]\nLet's see! Oh, this is it! Have you had good wine with some Ox Head Slices? You will never get over this heavenly combination!	[家具配送員]\n我看看！喔，就是這個！你有沒有配著好酒吃過牛頭肉？吃過一次就忘不了這種天堂般的組合！
+say	[Furniture Deliveryman]\nThis tastes the same as it did 10 years ago! Now I feel fully recovered from the fatigue! I don't feel tired any more! All the stress is gone!	[家具配送員]\n跟10年前的味道一模一樣！疲勞全消了！一點都不累了！壓力全都不見了！
+say	[{*}]\nOh, it sure looks delicious. I should try some later. Anyways, do you know anything else about the box?	[{*}]\n喔，看起來真好吃，我改天也來吃吃看。總之，關於那個盒子，你還知道些什麼嗎？
+say	[Furniture Deliveryman]\nAre we still talking about it? Let's not talk about such thing while I am enjoying some wine and meat. My carriage is heavy when I get in, but it is as light as a feather when I get out.	[家具配送員]\n還在說那件事啊？我正在享受酒和肉，別說那種事了。我的馬車進去時很重，出來時輕得跟羽毛一樣。
+say	[Furniture Deliveryman]\nIf you feel suspicious, ask the Gate Guard. He inspected my carriage.	[家具配送員]\n覺得可疑的話，去問門口的警衛吧。他檢查過我的馬車。
+say	[{*}]\nHum...	[{*}]\n嗯……
+say	[Furniture Deliveryman]\nOh, well. By the way...	[家具配送員]\n啊，對了，話說……
+say	[{*}]\nBy the way?	[{*}]\n話說？
+say	[Furniture Deliveryman]\nHave you seen the princess of the family? You must have. Doesn't she appear suspicious to you? I can tell people's character by their faces. She seems to be hiding something. She may stab you in the back.	[家具配送員]\n你見過那家的公主吧？一定見過。你不覺得她很可疑嗎？我看人的長相就知道個性。她好像在隱瞞什麼，說不定會在背後捅你一刀。
+say	[{*}]\nIsn't it called a prejudice to judge some based on the appearance?	[{*}]\n只看外表就評斷一個人，不就叫做偏見嗎？
+say	[Furniture Deliveryman]\nYou are right. I feel sorry, However, there are people talking about it. There's no smoke without fire.\nNo? Well. Perhaps, there could be smoke without fire.	[家具配送員]\n你說得對，是我不好。不過大家都在議論這件事。無風不起浪嘛。\n不是嗎？嗯，說不定沒風也會起浪。
+say	[{*}]\nKatrin was not that kind of person as far as I observed.	[{*}]\n就我觀察，凱特琳不是那種人。
+say	[Furniture Deliveryman]\nWell, if not, that's fine. Anyways, the box was there in its place when I left the room. You may go if you don't have any business left here.	[家具配送員]\n嗯，不是的話也好。總之，我離開房間時，盒子還好好地放在原位。沒別的事的話，你可以走了。
+say	[Furniture Deliveryman]\nDear adventurer, why are you here again? Didn't you say you were heading back to the palace?	[家具配送員]\n親愛的冒險家，你怎麼又來了？你不是說要回王宮嗎？
+say	[Furniture Deliveryman]\nDo you have more things to as me? Or are you going to drink with me?	[家具配送員]\n還有事要問我嗎？還是要陪我喝一杯？
+say	[Furniture Deliveryman]\nI wouldn't mind.	[家具配送員]\n我是不介意啦。
+say	[Furniture Deliveryman]\nI should earn enough money to open a store of my own. The owner only lets me deliver the furniture and never teaches me how to make one.	[家具配送員]\n我得存夠錢開一家自己的店。老闆只讓我送家具，從來不教我怎麼做家具。
+say	[Furniture Deliveryman]\nAll the cutting and delivery work will break my back.\nOh, my back hurts.	[家具配送員]\n又是裁切又是送貨，我的腰都快斷了。\n唉唷，腰好痛。
+say	[Ryosun]\nI finally have the strawberry cake no one has ever touched.\nThe things I have been through to keep the cake in the expedition camp... I am about to burst into tears... Aww...	[廖森]\n終於拿到沒人碰過的草莓蛋糕了。\n為了在遠征隊營地保住這塊蛋糕，我吃了多少苦……我都快哭了……嗚嗚……
+say	[Ryosun]\nStrawberry! Strawberry! This strawberry cake belongs to Ryosun! I won't give it to anyone.	[廖森]\n草莓！草莓！這塊草莓蛋糕是廖森的！我誰都不給。
+say	[Chamberlain]\nAre you having a good time?\nWe have put a lot of efforts since it's a big event in the palace in a long while.\nI hope you like it.	[侍從]\n玩得開心嗎？\n這是王宮睽違已久的盛大活動，我們費了很多心思。\n希望您會喜歡。
+say	[Banquet Hall Guest]\nIt is always my pleasure to attend a banquet. Traveling and learning about different cultures are always interesting. It just makes it better to have good music and delicious food.	[宴會廳客人]\n參加宴會總是讓我很開心。旅行和認識不同的文化總是很有趣，再加上好聽的音樂和美食就更棒了。
+say	[Banquet Hall Guest]\nIt is always tiring to attend a banquet. I am still tired from the trip, it is just too painful to mingle with people... Phew...	[宴會廳客人]\n參加宴會總是很累。旅途的疲勞還沒消，還要跟人應酬，真是太痛苦了……唉……
+say	[Banquet Hall Guest]\nThe Palace of Rune Midgarts is so big and glamourous. It somewhat feels exotic too. It's been a long way, but I am glad to be here.	[宴會廳客人]\n盧恩-米德加茲王宮又大又華麗，還帶點異國風情。雖然路途遙遠，但能來這裡真好。
+say	[Banquet Hall Guest]\nOh, aren't you the adventurer who has saved the world? Please visit Portmalaya someday. Everyone will welcome you there! Your story is known even to a far away place from here!	[宴會廳客人]\n喔，你不就是拯救世界的冒險家嗎？有空請來馬來港玩，大家都會歡迎你的！你的故事連遠方的地方都知道喔！
+say	[Banquet Hall Guest]\nThe music played by the music makes me so emotional. It is worthwhile to come here for this music alone.	[宴會廳客人]\n樂團演奏的音樂好動人。光是為了這音樂，來這一趟就值得了。
+say	[Banquet Hall Guest]\nWait, I have been looking at the flowers here. Are they blinking? How wonderful!	[宴會廳客人]\n等等，我一直在看這裡的花。它們在閃爍嗎？太美了！
+say	[Banquet Hall Guest]\nI visited the Palace of Rune Midgarts long time ago. It has changed a lot ever since. It has become much more glamourous and magnificent that I really enjoy being guided around this place.	[宴會廳客人]\n我很久以前來過盧恩-米德加茲王宮，之後變了好多。變得更加華麗壯觀，被帶著四處參觀真的很享受。
+say	[Banquet Hall Guest]\nThere are a long of people here. I almost feel dizzy. However, still, I like the lively atmosphere.	[宴會廳客人]\n這裡人好多，我都快頭暈了。不過我還是喜歡這種熱鬧的氣氛。
+say	[Banquet Hall Guest]\nI have come to Prontera to attend the banquet from Amatsu. It sure feels totally different from Amatsu. Hahaha.	[宴會廳客人]\n我從天津來普隆德拉參加宴會。這裡跟天津果然完全不一樣，哈哈哈。
+say	[Banquet Hall Guest]\nGrandfather, don't overtax your strength.	[宴會廳客人]\n爺爺，別太勉強自己。
+say	[Banquet Hall Guest]\nAll the nobility who are in charge of the market in Rune Midgarts are here. We, the Cat Hand Services, shouldn't miss this chance.	[宴會廳客人]\n盧恩-米德加茲掌管市場的貴族全都在這裡。我們貓咪手服務可不能錯過這個機會。
+say	[Banquet Hall Guest]\nI'll score contracts as tall as my height.	[宴會廳客人]\n我要拿到疊起來跟我一樣高的合約。
+say	[Banquet Hall Guest]\nI am an old fan of Orint of the band.\nI have spent a lot of money and time not to miss any of his performance.	[宴會廳客人]\n我是樂團歐林特的老粉絲了。\n為了不錯過他的任何一場演出，我花了很多錢和時間。
+say	[Banquet Hall Guest]\nIt was very difficult to get my hands on the invitation to this banquet.\nIt was so exclusive that I almost joined the expedition!	[宴會廳客人]\n這場宴會的邀請函真的很難拿到。\n難到我差點就要去參加遠征隊了！
+say	[Banquet Hall Guest]\nThe twin sisters of the band are of completely different characters. However, they are good at imitate each other.\nWhen they pretend to be one person, they really looks like Doppelgangers.	[宴會廳客人]\n樂團的雙胞胎姊妹個性完全不同，卻很會模仿對方。\n她們假扮成同一個人時，看起來簡直就像分身一樣。
+say	[Ekinasia]\nYou have been invited to the banquet as well.\nWell, no wonder... If you think about it.	[愛琪娜希雅]\n你也受邀來參加宴會了啊。\n嗯，想想也是理所當然的。
+say	[Lin]\nOh, you are still alive!\nI am glad to see you here. Life must be treating you well!	[霖]\n喔，你還活著啊！\n真高興在這裡見到你。看來你過得不錯嘛！
+say	[Ekinasia]\nCome to think of it, Kid is here too.\nHe met the people from the guild and went to see them...	[愛琪娜希雅]\n說起來，基德也來了。\n他碰到公會的人，就去找他們了……
+say	[Lin]\nHum... Then he was taken by a strange guy among the bunch to the dining hall.\nYou may go say hi.	[霖]\n嗯……然後他就被那群人裡一個怪傢伙帶去餐廳了。\n你可以去打個招呼。
+say	[Ekinasia]\nIt is a banquet in a long time. We may as well enjoy it.	[愛琪娜希雅]\n難得有宴會，我們就好好享受吧。
+say	[Lin]\nWell, this is how the aristocrats spend their time!\nHaha, let's see which lady is wearing the most beautiful dress.	[霖]\n喔，原來貴族都是這樣打發時間的！\n哈哈，來看看哪位小姐穿的禮服最漂亮。
+say	[Mayssel]\nWho are you...?	[梅雪]\n你是……？
+say	[Mayssel]\n...Oh... You have visited us to change your class, I remember.\nWe have recommended you as a representative of the guild.	[梅雪]\n……啊……我記得你是來我們這裡轉職的。\n我們推薦你作為公會代表。
+say	[Mayssel]\nI am glad to see you all grown up.\nNever forget the weight of the blood to be covered on your hands at all times.	[梅雪]\n很高興看到你長大成人了。\n永遠別忘了，你手上隨時沾著鮮血的重量。
+say	[Mayssel]\nYou must have been invited to the banquet.\nSo are we.	[梅雪]\n你一定也受邀參加宴會了吧。\n我們也是。
+say	[Mayssel]\nIt is rare to see the palace open to public like this. Enjoy as much as you can.	[梅雪]\n王宮像這樣對外開放可是很少見的，盡情享受吧。
+say	[Verkhasel]\n...I don't like a crowded place like this, but I cannot help it when I am on a mission.	[貝爾卡塞]\n……我不喜歡這種人多的地方，但有任務在身也沒辦法。
+say	[Verkhasel]\nYou are here too.\nWell, I guess you are supposed to be here.	[貝爾卡塞]\n你也來了。\n嗯，你本來就該在這裡。
+say	[Verkhasel]\n...What a trouble.	[貝爾卡塞]\n……真麻煩。
+say	[Vicente]\nOh, is it the first time since our last encounter for your class change?\nThanks to your contribution, the position of the guild has been strengthened.	[維森特]\n喔，這是你上次來轉職之後，我們第一次見面吧？\n多虧了你的貢獻，公會的地位更穩固了。
+say	[Vicente]\nI guess you will be the hero of the palace.\nI am glad to see you well.	[維森特]\n看來你會成為王宮的英雄了。\n很高興看到你過得好。
+say	[Vicente]\nHum... Did we meet at Criatura?	[維森特]\n嗯……我們是在克里圖拉見過面嗎？
+say	[Vicente]\nI have dealt with too many people...\nYour face seemed familiar...	[維森特]\n我打交道的人太多了……\n你看起來有點面熟……
+say	[Vicente]\nWell whatever.\nAre you enjoying the banquet?	[維森特]\n嗯，算了。\n宴會玩得開心嗎？
+say	[Banquet Hall Aristocrat]\nI really like banquets.\nThe drowsy music, the whispering people and the chamberlains carrying the refreshments. I think I am nobly born to see it.	[宴會廳 貴族]\n我真的很喜歡宴會。\n慵懶的音樂、竊竊私語的人們，還有端著點心的侍從。我想我生來就是貴族命。
+say	[Banquet Hall Aristocrat]\nI know this banquet is held for someone else. However, it still is a great opportunity for me to meet someone I can spend my life with.	[宴會廳 貴族]\n我知道這場宴會是為別人舉辦的，不過對我來說，這仍是遇見終身伴侶的好機會。
+say	[Banquet Hall Aristocrat]\nEveryone else seems to love the banquet, but I don't. I am forced by my parents to come here. I really want to go home and take a rest now.	[宴會廳 貴族]\n其他人似乎都很喜歡宴會，我可不。我是被爸媽逼來的，真想現在就回家休息。
+say	[Banquet Hall Aristocrat]\nThis band is pretty good.\nI'd like to invite them to the royal villa for my party.	[宴會廳 貴族]\n這個樂團還不錯。\n我想邀請他們到王室別墅來參加我的派對。
+say	[Court Musician Ellie]\nDwit! Look at the nobility over there. Aren't they beautiful?	[宮廷樂師 艾莉]\n德威特！你看那邊的貴族，是不是很漂亮？
+say	[Court Musician Dwit]\nHum, yes they are. I think you would fit in there perfectly though.\nOne day, I'll play the guitar next to you dancing and singing in a blue dress.	[宮廷樂師 德威特]\n嗯，是啊。不過我覺得妳在那裡也會很相稱。\n總有一天，我要在穿著藍色禮服又唱又跳的妳身邊彈吉他。
+say	[Court Musician Occi]\nHaha, that woman in the blue dress, it could be me!	[宮廷樂師 歐琪]\n哈哈，那個穿藍色禮服的女人，說不定是我喔！
+say	[Court Musician Dwit]\nYou are mistaken if you think I cannot distinguish you twin sisters, Occi. I can tell your differences from the steps you take and the sound of your breath.	[宮廷樂師 德威特]\n歐琪，如果妳以為我分不出妳們雙胞胎姊妹，那就錯了。從腳步聲和呼吸聲，我就能分辨出妳們。
+say	[Court Musician Dwit]\nWhen I first met Orint, I thought he was stoic and unconcerned. However, he turned out to be a man of extraordinary concentration and possessiveness.	[宮廷樂師 德威特]\n第一次見到歐林特時，我以為他冷漠又事不關己。結果他是個專注力和占有欲都異於常人的人。
+say	[Court Musician Dwit]\nHe always tries to be the best. That's why he can play the tune like that.	[宮廷樂師 德威特]\n他總是力求最好，所以才能演奏出那樣的曲子。
+say	[Court Musician Dwit]\nHowever, he doesn't know when to concentrate. His behavior is often misread.	[宮廷樂師 德威特]\n不過他不懂得拿捏專注的時機，所以常常被人誤解。
+say	[Court Musician Dwit]\nAnyways, we are invited to an honorable place like this thanks to Orint.\nIf you want to hear any song, ask him to play it for you.	[宮廷樂師 德威特]\n總之，多虧了歐林特，我們才能受邀來到這麼光榮的地方。\n想聽什麼曲子，就請他演奏吧。
+say	[Court Musician Occi]\nIt has been our dream to ensemble in a place like this. Am I right, Orint?	[宮廷樂師 歐琪]\n在這種地方合奏一直是我們的夢想。對吧，歐林特？
+say	[Court Musician Orint]\nChatting is forbidden while working.	[宮廷樂師 歐林特]\n工作時禁止聊天。
+say	[Court Musician Occi]\nYes, I see. You are so boring. But it is part of your charm, haha.	[宮廷樂師 歐琪]\n好，我知道了。你真無趣。不過這也是你的魅力啦，哈哈。
+say	- That lazy-looking cat is sitting near the feet of the musician. It shows no interest in you. -	─ 那隻看起來懶洋洋的貓坐在樂師腳邊，對你毫無興趣。─
+say	[Hiba Ajif]\nSince Ashbacuum has been taken care of, I want to go home and take a nap. However, they are holding me here.	[希巴 阿吉普]\n灰燼真空的事已經解決了，我想回家睡個午覺，他們卻把我留在這裡。
+say	[Avidal the Advisor]\nIt is the event to praise our contributions. Try to smile a little.	[遠征隊參謀 阿比達]\n這是表揚我們功勞的活動，稍微笑一下吧。
+say	[Instructor Igrid]\nBrother, these shoes hurt my feet. May I go back to the guest room and sleep?	[教官 伊格里德]\n哥哥，這雙鞋好磨腳。我可以回客房睡覺嗎？
+say	[Hiba Ajif]\n]If you can't avoid it, enjoy it...\nI shall get drunk fast.	[希巴 阿吉普]\n]既然躲不掉，就好好享受吧……\n我得趕快把自己灌醉。
+say	[Avidal the Advisor]\nI have spent too much time in the tension between the two races. It just feels like I am dreaming to be in a happy and relaxing place like this. This must be what they call peace, right?	[遠征隊參謀 阿比達]\n我在兩個種族之間的緊張局勢裡待太久了。能在這麼歡樂又放鬆的地方，感覺就像在做夢。這就是所謂的和平吧？
+say	[Instructor Igrid]\nIf they really want to do something for us, they really let us take a rest.\nOnly the ones who don't work in the field like an event like this. It is true.	[教官 伊格里德]\n如果真想為我們做點什麼，就該讓我們好好休息。\n只有不用在第一線工作的人才會喜歡這種活動。這是真的。
+say	[Bruno]\nArgh... I have never been to a place like this...\nI am so nervous... I shouldn't have come...	[布魯諾]\n啊……我從來沒來過這種地方……\n好緊張……早知道就不來了……
+say	[Bruno]\nEveryone dresses so fancy...	[布魯諾]\n大家都穿得好華麗……

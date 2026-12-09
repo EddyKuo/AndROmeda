@@ -1,0 +1,796 @@
+# source: rathena/npc/re/jobs/3-1/guillotine_cross.txt
+# source: rathena/npc/re/jobs/3-1/mechanic.txt
+say	[Ahcart]\nFinally, it's time...\nHey, what's your name?	[阿卡特]\n終於到時候了……\n喂，你叫什麼名字？
+say	[Ahcart]\n{*}?\nGot it. I'll remember your name.\nA master told me that you are a person with ability.	[阿卡特]\n{*}？\n知道了，我會記住你的名字。\n有位大師說你是個有能力的人。
+say	[Ahcart]\nWhat? You are a distrustful person.\nHmm, whatever.\nI heard that you are a person with ability.	[阿卡特]\n什麼？你還真是疑心病重。\n嗯，算了。\n我聽說你是個有能力的人。
+say	[Ahcart]\nMy duty is delivering a guild message to a capable assassin.\nI think that you are suitable to perform the guild's duty.	[阿卡特]\n我的任務是把公會的消息轉達給有能力的刺客。\n我想你很適合執行公會的任務。
+say	[Ahcart]\nSo, would you perform this duty for us?\nOf course, I'm going to offer a reward for completing your task.	[阿卡特]\n那麼，你願意替我們執行這項任務嗎？\n當然，完成任務後會有報酬。
+menu	What is the request?	是什麼樣的委託？
+say	[Ahcart]\nIt's unclear.\nI told you. It's a special task.\nThe only thing I know is the condition to bring a person with the master's ability.	[阿卡特]\n不清楚。\n我說過了，這是特殊任務。\n我只知道條件是要帶一個有大師級能力的人過去。
+say	[Ahcart]\nFirst, one who has patience.\nSecond, one who is quiet.\nThird, one who is focused.	[阿卡特]\n第一，要有耐心。\n第二，要沉默寡言。\n第三，要專注。
+say	[Ahcart]\nWhat do you think about what I told you?\nThis task means that it needs a person who can perform a task irrespective of their own will.	[阿卡特]\n你覺得我說的這些怎麼樣？\n這代表這項任務需要一個能拋開自身意志、照樣完成任務的人。
+say	[Ahcart]\nIt's necessary to keep this request secret.\nBut it's also your duty not to tell anyone.	[阿卡特]\n這項委託必須保密。\n不對任何人透露，也是你的義務。
+say	[Ahcart]\nThis is all your choice.\nWill you help us with this request?	[阿卡特]\n一切由你決定。\n你願意協助我們完成這項委託嗎？
+menu	Give me time to think.	讓我考慮一下。
+say	[Ahcart]\nOk, to Veins.\nI'll contact them.\nIt's your first duty to go to Veins.	[阿卡特]\n好，去菲音斯吧。\n我會跟他們聯絡。\n你的第一項任務就是前往菲音斯。
+say	[Ahcart]\nYou should be able to find it easily.\nGo now.	[阿卡特]\n你應該很容易就能找到。\n現在就出發吧。
+say	[Ahcart]\nGot it.\nBut don't think about it for too long.	[阿卡特]\n知道了。\n不過別考慮太久。
+say	[Ahcart]\nHmm, you are my peer.\nI'm Ahcart. I'm from Veins.\nHmm...	[阿卡特]\n嗯，你是我的同行啊。\n我是阿卡特，來自菲音斯。\n嗯……
+say	[Ahcart]\nOf course, a chapter of the assassin guild is not only in Morocc. If you have a chance to go there, visit there.\nI think you might go there.	[阿卡特]\n當然，刺客公會的分部不只在夢羅克。有機會去那裡的話，就去看看吧。\n我想你應該會去的。
+say	[A man of a sharp impression]\n....\nWhat the...?\nYou are not an assassin.	[眼神銳利的男子]\n…………\n搞什麼……？\n你又不是刺客。
+say	[Ahcart]\nIf you become stronger and more skillful, then the assassin's guild will give you a special task.\nGo for it.	[阿卡特]\n等你變得更強、技術更純熟，刺客公會就會交給你特殊任務。\n加油吧。
+say	[Ahcart]\nHave you thought about it more?	[阿卡特]\n你考慮得怎麼樣了？
+say	[Ahcart]\nYou are too cautious.\nI get the sense that you don't want to work for us.	[阿卡特]\n你太謹慎了。\n我感覺你不太想替我們做事。
+say	[Ahcart]\nGo to Veins and find a chapter.\nYou can hear more details from there.	[阿卡特]\n去菲音斯找到分部。\n詳細情形到那裡就能聽到。
+say	[Ahcart]\nGood luck to you.	[阿卡特]\n祝你好運。
+say	Let me collect all the information...	來整理一下所有的情報……
+say	Madelle saw a person who looked like a priest from Rachel late at night.	馬特莉說她深夜時看到一個像是拉赫祭司的人。
+say	Crave said that there was a girl who bought lots of things day and night.	格雷布說有個女孩不分晝夜地買了很多東西。
+say	Trovan said that there was a guy who could be seen often but is not a hotel guest, so he is suspicious.	托羅班說有個傢伙經常出現，卻不是旅館的房客，所以很可疑。
+say	A peddler wears shabby clothes, but she buys fresh and expensive things every single day.	有個包袱商穿著破舊的衣服，卻每天都買新鮮又昂貴的東西。
+say	The old man in village said that there was a girl who showed up in same place at the same time, so maybe moved here.	村裡的老人說，有個女孩每天都在同一時間出現在同一個地方，可能是最近搬來的。
+say	One day, Madelle saw a person who looked like a priest of Rachel,\nand Trovan is suspicious of why that person is here.	某天，馬特莉看到一個像是拉赫祭司的人，\n而托羅班懷疑那個人為什麼會在這裡。
+say	But the reason that Trovan suspects them is...	可是托羅班懷疑他們的理由是……
+menu	They are unfamiliar	是生面孔
+menu	The residence is unclear	住處不明
+say	No, that's not the reason. The guard sees new adventurers every day.\nBesides, Madelle told me that it was a guy and Crave said it was a girl.\nI'm confused.	不，不是這個原因。守衛每天都會看到新來的冒險家。\n而且馬特莉說是個男的，格雷布卻說是個女孩。\n我搞糊塗了。
+say	Let me rethink this.	再重新想一想吧。
+say	Yeah, adventurers often visit so it can't be a proper reason.	對，冒險家經常來訪，這不能當作理由。
+say	The thing Trovan suspected is that his residence is unclear. But he shows up often and buys supplies regularly.	托羅班懷疑的是他的住處不明。可是他經常出現，還定期購買物資。
+say	But Crave said it was a girl.\nMadelle said that she witnessed a guy.	可是格雷布說是個女孩。\n瑪德兒說她看到的是個男的。
+menu	Madelle witnessed 2...	馬特莉看到的是 2……
+menu	There are more than 2...	不只 2 個人……
+say	Madelle said that she saw one more person in the darkness.\nThen is it a girl who brought the supplies?	馬特莉說她在黑暗中還看到另一個人。\n那麼，買物資的是女孩嗎？
+menu	It could be a helper.	可能是幫手。
+say	Yeah. There could be one more helper.\nShe sent a person to buy the stuff instead of herself.\nOr it could be a peer Madelle can't see.	對，可能還有一個幫手。\n她派人代替自己去買東西。\n也可能是馬特莉沒看到的同夥。
+say	Crave said that she comes here day and night to buy stuff regularly.\nThen I know what I have to do.	格雷布說她不分晝夜定期來這裡買東西。\n那我知道該怎麼做了。
+say	Umm...\nDo I need more information? I think something more is needed.	嗯……\n我需要更多情報嗎？總覺得還少了點什麼。
+say	[Daora]	[妲吾拉]
+say	Oh~ you're good-looking!\nSo, what do you want?	喔～你長得真好看！\n那麼，要點什麼？
+say	Hmm, you're a girl.\nOk pick up whatever you want.	嗯，是個女孩啊。\n好，想要什麼就挑吧。
+say	[Daora]\nI'm not sure that you already know or not, but we are selling special Morocc liquor.\nWhich one do you want?	[妲吾拉]\n不曉得你知不知道，我們這裡有賣夢羅克特製的酒。\n你要哪一種？
+menu	No thanks!	不用了，謝謝！
+say	Here you are, take it.	來，給你。
+say	It's 800 zeny per glass of Tropical Sograt.	熱帶蘇格拉特飲料一杯 800 Zeny。
+say	It's 800 zeny per glass of Vermilion on the Beach.	朱紅色海灘飲料一杯 800 Zeny。
+say	[Daora]\nDon't show me your nervousness!	[妲吾拉]\n別在我面前緊張兮兮的！
+say	[Daora]\nWhat? Why are you looking at me like that?\nOh? You are a person of this world.\nYour name is...	[妲吾拉]\n什麼？幹嘛那樣看著我？\n喔？你是這一行的人啊。\n你的名字是……
+say	Ah~ I've heard your name before.\nUmm... right!\nYou were recommended by Ahcart.	啊～我聽過你的名字。\n嗯……對了！\n你是阿卡特推薦的人。
+say	[Daora]\nYeah, can you find an entrance to an alley in the corner?\nGo in there, then you can hear a more detailed story.\nTake on this special task~!	[妲吾拉]\n對，你看得到角落那條小巷的入口嗎？\n進去那裡就能聽到更詳細的事情。\n去接下這項特殊任務吧～！
+say	What, I don't know that name.\nHey, I have to be in business, so can you move over?	什麼，我不知道這個名字。\n喂，我還要做生意，可以讓開一點嗎？
+say	The room in the corner. Feel free to enter it because no one enters that room anyway.\nOr do you need something?	角落的那個房間。反正沒人會進去，你就儘管進去吧。\n還是你有什麼需要？
+say	[Daora]\nAh, I'm not selling liquir to someone who's started the special task.	[妲吾拉]\n啊，我不賣酒給已經開始執行特殊任務的人。
+menu	Not selling liquor...	不賣酒……
+menu	I need information.	我需要情報。
+menu	Fine then punk!	那就算了，臭小子！
+say	[Daora]\nHey, you are performing a task now.\nAnd you want me to sell you booze?!\nIs every assasin like you? Lazy boozers?	[妲吾拉]\n喂，你現在正在執行任務耶。\n還想要我賣酒給你？！\n刺客都像你這樣嗎？懶惰的酒鬼？
+say	[Daora]\nYou dare to demand information after taking a task.\nYou didn't meet a master yet?\nAs if I would just tell you because you ask!\nYou are childish.	[妲吾拉]\n接了任務還敢來跟我要情報。\n你還沒見過大師嗎？\n你以為開口問我就會告訴你嗎！\n真幼稚。
+say	[Daora]\nDon't talk to me like I'm one of your friends!\nYou have no right to be that way!	[妲吾拉]\n別把我當成你的朋友一樣說話！\n你沒資格這樣！
+say	Oh~! good for me.\nWho is she?\nYou told her that we'll protect her?	喔～！真是太好了。\n她是誰？\n你跟她說我們會保護她了嗎？
+menu	Yes,I did.	對，我說了。
+say	[Daora]\nHmm, I see...\nYour opinion will be important.\nI got it.	[妲吾拉]\n嗯，原來如此……\n你的意見很重要。\n我知道了。
+say	[Daora]\nShe was so scared,\nso I gave her a hot drink\nand took her to a her room.	[妲吾拉]\n她嚇壞了，\n所以我給她一杯熱飲，\n然後帶她回房間。
+say	[Daora]\nWell... there is better place to keep an eye on her than this room.	[妲吾拉]\n嗯……要盯著她的話，有比這個房間更好的地方。
+menu	No, I just protect...	不，我只是保護……
+say	[Daora]\nAh~ whatever anyway you make me work.\nTo protect that young girl.	[妲吾拉]\n啊～算了，反正就是要我幫忙做事嘛。\n保護那個年輕女孩。
+say	[Daora]\nMayshell told me that I have to support you, so I'm not going to complain.	[妲吾拉]\n梅雪交代我要支援你，所以我不會抱怨的。
+say	[Daora]\nSo, don't worry.\nAre you supposed to be here for her?\nGo ahead.	[妲吾拉]\n所以別擔心。\n你是來找她的嗎？\n去吧。
+say	She is in a room.\nThe one in front of master's room.\nCan you find it?	她在房間裡。\n就是大師房間對面那間。\n找得到嗎？
+say	That girl...\nwill be sent to her home?\nDon't worry about that.	那個女孩……\n會被送回家嗎？\n這點不用擔心。
+say	[Daora]\nMayshell and the other guys will handle it.	[妲吾拉]\n梅雪和其他人會處理的。
+say	Oh, it's perfect timing.\nMayshell will call you.\nGo to the master's room.	喔，來得正是時候。\n梅雪會找你過去。\n到大師的房間去吧。
+say	What do you need?\nWe don't sell to anyone who has started the special task.	要什麼？\n我們不賣給已經開始執行特殊任務的人。
+menu	Give me 1 glass.	給我 1 杯。
+menu	Then, can you give milk?	那可以給我牛奶嗎？
+say	[Daora]\nWhy? Are you disappointed?\nUm~\nI can't let anyone on duty drink.	[妲吾拉]\n怎樣？失望了嗎？\n嗯～\n我不能讓執勤中的人喝酒。
+say	I told you that I won't sell you any.\nAn empty glass is fine without liquor.\nI already told you...	我說過不會賣給你了。\n沒裝酒的空杯子也可以吧。\n我早就說過了……
+say	[Daora]\nI'll let you know all the information that I know.	[妲吾拉]\n我知道的情報都會告訴你。
+say	[Daora]\nIf you need to, visit me anytime and I'll serve you a drink after your task is done.	[妲吾拉]\n有需要就隨時來找我，等你任務完成，我再請你喝一杯。
+say	You hope that there will be something in the glass?\nInformation can't come out of empty glasses.	你希望杯子裡有東西嗎？\n空杯子裡可倒不出情報來。
+say	You need a glass?\nMayshell's order distracted you, so you can't understand anything.	你要杯子？\n被梅雪的命令搞得心神不寧，所以什麼都搞不懂了吧。
+say	[Daora]\nOk, what do you want to know?\nYou hope that there will be something in the glass?	[妲吾拉]\n好，你想知道什麼？\n你希望杯子裡有東西嗎？
+menu	Ask for help.	請她幫忙。
+menu	Handle it by yourself.	自己解決。
+say	[Daora]\nSo, it means just killing a strange guy in the village?\nWhy were you in agony because of that?\nHmm... Let me see...	[妲吾拉]\n所以，就是要把村子裡一個奇怪的傢伙解決掉？\n你就為了這個在煩惱？\n嗯……我想想……
+say	[Daora]\nThen it will need legwork?\nWhere is the most crowded place in this village?\nThe pub and motel.	[妲吾拉]\n那就得到處跑腿打聽了吧？\n這個村子裡人最多的地方是哪裡？\n就是酒館和旅館。
+say	[Daora]\nAnd the guard of the village always keeps an eye on strange people.\nOr the old merchant is quick in visual learning.	[妲吾拉]\n還有，村子的守衛一向會留意可疑的人。\n或者是眼尖的老商人。
+say	[Daora]\nI can say that especially...\nTrovan, Crave who is a trader, and Madelle in the pub are quick in visual learning.	[妲吾拉]\n特別要說的話……\n特羅凡、做買賣的格雷布，還有酒館的馬特莉都很眼尖。
+say	[Daora]\nIt's good information, isn't it?	[妲吾拉]\n這情報不錯吧？
+say	- The advice of Daora is attached to the board with quest information. -	－妲吾拉的建議已記在任務情報欄上。－
+say	[Daora]\nOk. It's great.\nEach word and behavior will be an important key of the events.\nSo, look around carefully and figure it out.	[妲吾拉]\n好，很好。\n每一句話、每一個舉動都會是這件事的重要關鍵。\n所以仔細觀察，好好推敲吧。
+say	[Daora]\nSomething good will happen.	[妲吾拉]\n會有好事發生的。
+say	You seem to be worried.\nHere, It's cold water.\nYou think over with cold water.	你好像很煩惱。\n來，這是冰水。\n喝點冰水好好想一想吧。
+menu	Figure out based on information.	根據情報推理。
+menu	Stop the stage.	中止這個階段。
+say	You stop the confirmation of information.	你停止了確認情報。
+say	Wait in an alley where she usually shows up to find her, and you will be able to pursue the question.	在她平常出沒的小巷裡等著找到她，就能追查這個疑點了。
+say	[Daora]\nTrying wouldn't hurt.\nIf you want to find a root, you have to find a leaf first.\nWork hard.	[妲吾拉]\n試試看也無妨。\n想找到根，就得先找到葉子。\n加油吧。
+say	Did you solve it?\nWhat will you do?	解開了嗎？\n你打算怎麼做？
+menu	Get advice.	聽取建議。
+menu	It's a secret.	這是秘密。
+say	[Daora]\nCan you let me know about an information you collected?	[妲吾拉]\n可以把你收集到的情報告訴我嗎？
+menu	You have a heart-to-heart talk with him.	跟她推心置腹地談談。
+menu	That's impossible.	那不可能。
+say	[Daora]\nWhat, I can't support you properly?\nYou solve it by yourself.	[妲吾拉]\n什麼，嫌我幫不上忙？\n那你就自己解決吧。
+say	[Daora]\nHum. Got it.	[妲吾拉]\n哼，知道了。
+say	[Daora]\nThere is a guy who looks like a priest and Trovan and Madelle saw him.\nA merchant saw a girl who buys things regularly.	[妲吾拉]\n有個像是祭司的男人，托羅班和馬特莉都看過他。\n還有個商人看到一個定期來買東西的女孩。
+say	[Daora]\nThe main target is a guy,\nbut the helper is a girl.\nMaybe.	[妲吾拉]\n主要目標是個男的，\n幫手則是個女孩。\n大概吧。
+say	[Daora]\nAbove all,\nit's really getting to you.	[妲吾拉]\n最重要的是，\n這件事真的讓你很傷腦筋吧。
+say	[Daora]\nThen it's simple.\nWhy don't you meet her in the place where she visits often?	[妲吾拉]\n那就簡單了。\n何不在她常去的地方跟她見面？
+say	[Daora]\nIt's the transience of duty.\nYou don't know the meaning with a piece of the puzzle.	[妲吾拉]\n這就是任務的無常啊。\n只憑一片拼圖，是看不出全貌的。
+say	[Daora]\nThey can be related people or not.\nOk, I'll be very attentive to my want.	[妲吾拉]\n他們可能有關係，也可能沒關係。\n好吧，我會多留意的。
+say	[Daora]\nRight~?\nGo on a place where can look down a village well and find Melissa.\nThat will be helpful.	[妲吾拉]\n對吧～？\n去一個能好好俯瞰村子的地方找玫麗莎吧。\n那會有幫助的。
+say	- Daora's advice is attached on the board of quest. -	－妲吾拉的建議已記在任務欄上。－
+say	[Daora]\nUmm~.\nRight. There is a secret\nyou can't tell anyone while perfoming a task.	[妲吾拉]\n嗯～\n對，執行任務的時候，\n有些秘密是不能告訴任何人的。
+say	[Daora]\nIn those regards, you surpass the standards.	[妲吾拉]\n就這一點來說，你超出標準了。
+say	So, go to the east of village, you can see a narrow alley directed to the north.	那就去村子東邊，可以看到一條往北的窄巷。
+say	[Daora]\nThe blind alley that Melissa told means this street.\nYou are thinking like a child.	[妲吾拉]\n玫麗莎說的死巷就是指這條路。\n你的想法還真像小孩子。
+say	Haha... how's it going?	哈哈……進行得怎麼樣？
+menu	Where is the blind alley?	死巷在哪裡？
+menu	It's okay.	沒問題。
+say	[Daora]\nThe blind alley?\nHmm... well.\nIs there a blind alley like our pub...	[妲吾拉]\n死巷？\n嗯……這個嘛。\n像我們酒館這樣的死巷……
+say	[Daora]\nAh, in the northeast alley\ndirected upside in the village,\nthere is no street because\nthe houses stand close together in that area.	[妲吾拉]\n啊，村子往上走的東北邊小巷，\n那一帶房子擠在一起，\n所以沒有路可以走。
+say	[Daora]\nAround Melissa's house,\nthat is the blind alley\nfor the boy, maybe.	[妲吾拉]\n玫麗莎家附近，\n對那個男孩來說，\n大概就是死巷吧。
+say	[Daora]\nIt's very easy to find walking around the village.	[妲吾拉]\n在村子裡走一走就很容易找到了。
+say	[Daora]\nOk. It's going well.\nCan I expect a good result?	[妲吾拉]\n好，進行得很順利。\n我可以期待好結果吧？
+say	I sent a girl named Estillda to her home.\nWhy do we handle worthless things like it?	我把一個叫艾絲緹妲的女孩送回她家了。\n我們幹嘛要處理這種沒價值的事？
+say	[Daora]\nI'm not sure if he still lives...\nAnyway, he is a key artisan in Rachel,\nand can recognize all kinds of keys.	[妲吾拉]\n我不確定他是不是還活著……\n總之，他是拉赫的鑰匙工匠，\n各種鑰匙他都認得出來。
+say	[Daora]\nWhat? Residence?\nI told you, it's Rachel.\nHe maybe lives in comfort for the rest of his days in Rachel.	[妲吾拉]\n什麼？住在哪裡？\n我說過了，在拉赫。\n他大概在拉赫舒舒服服地安享晚年吧。
+say	[Daora]\nGo ask inside a pub of Rachel...	[妲吾拉]\n去拉赫的酒館裡問問看……
+say	[Daora]\nYeah, how's it going?	[妲吾拉]\n嗯，進行得怎麼樣？
+menu	It progress satisfactorily.	進行得很順利。
+menu	Show the key.	出示鑰匙。
+say	[Daora]\nMy glass, you don't need it?	[妲吾拉]\n我的杯子，你不需要嗎？
+say	[{*}]\nYes. I already have enough information.\nIf that is a stuff has a long story behind it,\nwe have only one way.	[{*}]\n對，我已經有足夠的情報了。\n如果那東西背後有一段來歷，\n我們就只有一條路可走。
+say	[Daora]\nRight.\nIf you think carefully,\nyou can find a way.	[妲吾拉]\n沒錯。\n只要仔細想想，\n就能找到辦法。
+say	[Daora]\nGood luck~	[妲吾拉]\n祝你好運～
+say	[Daora]\nWhat is th--\nI see, that guy had this key...?	[妲吾拉]\n這是什──\n原來如此，那傢伙身上帶著這把鑰匙……？
+say	[Daora]\nIt's a symbol of shrines\nand has a showy pattern.\nHmm...	[妲吾拉]\n這是神殿的象徵，\n上面有華麗的花紋。\n嗯……
+say	[Daora]\nSo, you want to know this key's use?\nIf you do, go to Rachel.\nThere is a key artisan there.	[妲吾拉]\n所以，你想知道這把鑰匙的用途？\n想知道的話，就去拉赫吧。\n那裡有個鑰匙工匠。
+say	[Daora]\nNow, he is retired, but he\nspends his declining years in peace.\nYou can ask him yourself.	[妲吾拉]\n他現在已經退休了，\n平靜地度過晚年。\n你可以自己去問他。
+say	[Daora]\nAsk what this key's use is.	[妲吾拉]\n問他這把鑰匙是做什麼用的。
+say	- Daora's advice is attached on the quest board. -	－妲吾拉的建議已記在任務欄上。－
+say	The field northwest of Veins.\nYou can find that easily with a map.\nThere are lots of wolves, so be careful.	菲音斯西北邊的原野。\n看地圖就很容易找到。\n那裡有很多狼，要小心。
+say	Hey, how's Mayshell?\nCan you fix an uncomfortable way of talking?	喂，梅雪還好嗎？\n你那彆扭的說話方式能不能改一改？
+say	[Daora]\nDon't pretend to be a noblewoman.	[妲吾拉]\n別裝成貴婦人的樣子。
+menu	I'm going to go.	我要出發了。
+menu	Do you know a mansion around Veins?	你知道菲音斯附近的宅邸嗎？
+say	[Daora]\nOk.\nDon't be carried away by ill-advised bravery.\nWell... it's also hard to be killed.	[妲吾拉]\n好。\n別逞一時之勇。\n嗯……不過要死也沒那麼容易。
+say	[Daora]\nYes, sure.\nThere is a mansion between ravines.\nIt's very gloomy.\nI don't understand his taste.	[妲吾拉]\n當然知道。\n峽谷之間有一棟宅邸，\n陰森得很。\n真搞不懂他的品味。
+say	[Daora]\nAnd that mansion is built in back of a ravine...\nIt's always dark like the night.	[妲吾拉]\n而且那棟宅邸蓋在峽谷後面……\n總是像晚上一樣暗。
+say	[Daora]\nThe location?\nWell...\nIt's in the northwest field of Veins.\nYou can go through a narrow road to northeast.	[妲吾拉]\n位置？\n這個嘛……\n在菲音斯西北邊的原野。\n往東北走一條窄路就能到。
+say	[Daora]\nThere are lots of scary wolves in that area, be careful.	[妲吾拉]\n那一帶有很多可怕的狼，要小心。
+say	No. It's not funny anymore.	不行，這已經不好笑了。
+say	[Daora]\nOur milk is expensive!\nGive me 500 zeny for a cup.	[妲吾拉]\n我們的牛奶很貴喔！\n一杯 500 Zeny。
+menu	It's ok. Give me a cup of milk.	沒關係，給我一杯牛奶。
+menu	You are a barefaced robber!	你根本是光明正大搶劫！
+say	Here you are. Milk.\nThen take a rest.	來，牛奶。\n好好休息吧。
+say	I told you, it's 500 zeny.\nA poor man. You have only a fine figure!	我說過了，要 500 Zeny。\n真是個窮鬼，只有外表體面！
+say	[Daora]\nAn impertinent fellow!	[妲吾拉]\n沒禮貌的傢伙！
+say	You've completed the task perfectly.\nWhat do you need now?\nDo you need something else?	你完美地完成任務了。\n現在需要什麼？\n還需要別的東西嗎？
+say	[Daora]\nIf you decide on a way to walk, it's time to start newly.\nEveryone is waiting for you.	[妲吾拉]\n既然決定了要走的路，就是重新出發的時候了。\n大家都在等你。
+say	Oh~ you're good-looking~!\nIt's worthwhile to open a pub~\nI can feel fruitful labors whenever I see a guy like you~	喔～你長得真帥～！\n開酒館真是值得～\n每次看到像你這樣的男人，就覺得辛苦有了回報～
+say	Hmm... You look as good as I did in my youth.\nWhat do you want?	嗯……你跟我年輕的時候一樣好看。\n要點什麼？
+menu	Milk	牛奶
+say	It's 800 zeny per 1 glass of Tropical Sograt.	熱帶蘇格拉特飲料一杯 800 Zeny。
+say	[Daora]\nIt's 800 zeny per 1 glass of Vermilion on the Beach.	[妲吾拉]\n朱紅色海灘飲料一杯 800 Zeny。
+say	Uh... Umm...\nIt's complicated order. but I don't have any choice since you want it.	呃……嗯……\n這點單還真麻煩，不過既然你想要，我也沒辦法。
+say	I feel sorry to take 500 zeny per bottle, but I have to.\nIt's very hard to get milk in Veins.	一瓶收你 500 Zeny 我也很過意不去，可是沒辦法。\n在菲音斯，牛奶非常難弄到。
+say	Umm... I think I can't help you.\nThere is no milk in Veins.	嗯……我想我幫不了你。\n菲音斯沒有牛奶。
+say	Ah, milk.\nHuu! Milk!	啊，牛奶。\n呼！牛奶！
+say	[Daora]\nI don't have anything like that.	[妲吾拉]\n我這裡沒有那種東西。
+say	Hum...you're a girl.\nOk pick up whatever you want.	嗯……是個女孩啊。\n好，想要什麼就挑吧。
+say	[Daora]\nI'm not sure that you already know or not, but we are selling special liquor of Morocc.\nWhich one do you want?	[妲吾拉]\n不曉得你知不知道，我們這裡有賣夢羅克特製的酒。\n你要哪一種？
+menu	Vermilion the beach	朱紅色海灘飲料
+say	It's 1000 zeny per glass of Tropical Sograt.	熱帶蘇格拉特飲料一杯 1000 Zeny。
+say	It's 1000 zeny per glass of Vermilion on the Beach.	朱紅色海灘飲料一杯 1000 Zeny。
+say	- You can't continue this quest because you have too many items. -	－你身上的物品太多，無法繼續這個任務。－
+say	[Mayshell]	[梅雪]
+say	You were sent here by Ahcart?\nI'll give you a task without asking anymore questions.\nOk, listen carefully.	你是阿卡特派來的？\n那我就不多問，直接交代任務。\n好，仔細聽著。
+say	[Mayshell]\nWe are chasing a person trying to dissolve an organization.\nWe got information about a guy who looks like a town leader.	[梅雪]\n我們正在追查一個企圖瓦解組織的人。\n我們得到情報，有個看起來像是城鎮領袖的傢伙。
+say	[Mayshell]\nYour task is to punish him under the cover of shadow.	[梅雪]\n你的任務是在暗影的掩護下制裁他。
+say	[Mayshell]\nOur objective shouldn't be released to anybody.\nYour memories should disappear in shadow.\nBe cautious and avoid observation.	[梅雪]\n我們的目的絕不能讓任何人知道。\n你的記憶也該消失在暗影之中。\n要謹慎，避開他人的耳目。
+menu	Ok...	好……
+menu	So the task is...?	所以任務是……？
+say	[Mayshell]\nWhat does he look like?\nHow do you recognize him?\nI can't tell you.\nThat's for you to find out.	[梅雪]\n他長什麼樣子？\n要怎麼認出他？\n這我不能告訴你。\n那得由你自己查出來。
+say	[Mayshell]\nYou will need a compass.\nYou need a lamp and a light to see in the darkness.	[梅雪]\n你會需要指南針。\n要在黑暗中看清楚，還需要燈和光源。
+say	[Mayshell]\nAt that point, you will be able to have a drink and rest.	[梅雪]\n到那時候，你就能喝一杯休息一下了。
+say	[Mayshell]\nOvercome the adversity.\nIt is up to you to judge.\nWe can't help you, so you must figure it out for yourself.	[梅雪]\n克服逆境吧。\n判斷全看你自己。\n我們幫不了你，所以你必須自己想辦法。
+say	[Mayshell]\nWe saw a stranger in this village, we are quite sure that he is the person who we are looking for your task.	[梅雪]\n我們在這個村子裡看到一個陌生人，相當確定他就是這次任務要找的人。
+say	[Mayshell]\n{*}.\nTime is not waiting for you.\nGo ahead. Spill blood with the blade of a knife that stands for a stoic life.	[梅雪]\n{*}。\n時間不等人。\n去吧，用象徵禁慾人生的刀刃讓鮮血流淌吧。
+say	You already have your orders.\nEven though you don't have any evidence, I trust you to do a good job.	你已經接到命令了。\n就算沒有任何證據，我也相信你會做得很好。
+say	[Mayshell]\nIt's a test to watch you.\nLet me see, {*}...\nGo out and think about what you have to do first.	[梅雪]\n這是觀察你的測試。\n我看看，{*}……\n先出去想想你首先該做什麼。
+say	[Mayshell]\nYour task is finding a stranger.	[梅雪]\n你的任務是找出那個陌生人。
+say	[Mayshell]\nGo out search diligently.\nI'll allow you to have some water.	[梅雪]\n出去認真搜查吧。\n我准你喝點水。
+say	[Mayshell]\nMeet Daora before you start.\nShe may be helpful to you.	[梅雪]\n出發前先去見妲吾拉。\n她也許能幫上你。
+say	Welcome.\nHow was your day?\nI heard about your activity.	歡迎。\n今天過得如何？\n我聽說你的行動了。
+say	[Mayshell]\nYou found a key, right?\nHuhu. I have my ways of finding out.	[梅雪]\n你找到鑰匙了，對吧？\n呵呵，我自有辦法知道。
+say	[Mayshell]\nCan you show me the key?\nI'm going to check if\nyou were capable or not...	[梅雪]\n可以讓我看看鑰匙嗎？\n我要確認一下\n你到底有沒有本事……
+menu	Give a key to him.	把鑰匙交給他。
+say	You didn't bring a key?\nI'll be in lots of trouble.	你沒帶鑰匙來？\n這樣我會很麻煩的。
+say	I didn't expect your success without a clear target...\nYou are a man of greater ability than I thought.	沒有明確的目標，我原本沒料到你能成功……\n你比我想像的還要有能力。
+say	[Mayshell]\nI think you find a target what we look for.\nThen you handle it after finding a key's host.	[梅雪]\n看來你找到我們要找的目標了。\n那就找出鑰匙的主人，然後處理掉他。
+say	[Mayshell]\nThen it'll be over.\nBut you have to find the key's host by yourself.	[梅雪]\n這樣一切就結束了。\n不過鑰匙的主人你得自己去找。
+say	[Mayshell]\nWhen you find the mansion, there will be a person waiting for you.	[梅雪]\n找到宅邸之後，會有人在那裡等你。
+say	[Mayshell]\nThis is the last step.\nDon't make any mistakes.	[梅雪]\n這是最後一步了。\n別犯任何錯誤。
+say	Ok, you have something to do?\nIf you are late, Renzak might get upset.	好，你還有事要辦吧？\n要是遲到了，倫札克可能會不高興。
+say	I already got a report from Renzak.	我已經收到倫札克的報告了。
+say	You completed the task quickly.\nThat's great.	你很快就完成任務了。\n太好了。
+say	I'm so happy to see you.\nBut quickness is very important to us.	很高興見到你。\n不過速度對我們來說非常重要。
+say	[Mayshell]\nYou were not punctual...\nAt least you came back alive.	[梅雪]\n你沒有準時……\n至少你活著回來了。
+say	You did the job by yourself\neven though there wasn't any\ninformation about it, and you\ncollected it.	就算沒有任何相關情報，\n你也靠自己收集情報，\n完成了任務。
+say	[Mayshell]\nYou corresponded with all conditions\npromptly and with patience.	[梅雪]\n你迅速又有耐心地\n符合了所有條件。
+say	The evaluation of your task is... [S].\n[S] is for 'special'.	你的任務評價是……[S]。\n[S] 代表「特別」。
+say	The evaluation of your task is... [A].\nIf you were punctual, you would have received higher.	你的任務評價是……[A]。\n如果有準時，你會得到更高的評價。
+say	You made full use of Daora's advice.\nBut, didn't I mention it?	你充分利用了妲吾拉的建議。\n不過，我不是提醒過了嗎？
+say	[Mayshell]\nI told you to keep it a secret...\nOf course, I don't want to blame you.	[梅雪]\n我說過要保密……\n當然，我也不想怪你。
+say	[Mayshell]\nIt's important not only to solve this by yourself,\nbut also to make an effort getting information.	[梅雪]\n重要的不只是靠自己解決，\n也要努力去取得情報。
+say	The evaluation of your task is... [B].	你的任務評價是……[B]。
+say	The evaluation of your task is... [C].\nYou need to act by yourself.	你的任務評價是……[C]。\n你必須靠自己行動。
+say	You adjusted an affair with flexible points of view.\nYou were not dependent on the others and you used the surroundings properly.	你用靈活的觀點處理了這件事。\n沒有依賴他人，也善用了周遭的一切。
+say	[Mayshell]\nI like that.	[梅雪]\n我欣賞這一點。
+say	The evaluation of your task is... [A].	你的任務評價是……[A]。
+say	[Mayshell]\nYou got a new qualification for completing this task.\nIt's a shadow of our assasin as a shadow of the world...	[梅雪]\n完成這項任務，你獲得了新的資格。\n身為世界之影的我們刺客之影……
+say	[Mayshell]\nI'm going to give you the qualification to be a ^4d4dffGuillotine Cross^000000.\nI'm not pushing you, so you can come whenever you want to visit.	[梅雪]\n我要授予你成為^4d4dff十字斬首者^000000的資格。\n我不勉強你，想來的時候隨時都可以來。
+say	[Mayshell]\nI reward you for your labor, and I'm going to give you a present.\nI got this one from guild, I hope it's helpful to you.	[梅雪]\n為了犒賞你的辛勞，我要送你一份禮物。\n這是從公會拿到的，希望對你有幫助。
+say	[Mayshell]\nI want to tell you something.\nI order you that ^4d4dffyou should not leave a document at all^000000, whatever it is.	[梅雪]\n有件事要告訴你。\n我命令你，無論是什麼，^4d4dff絕對不准留下任何文件^000000。
+say	[Mayshell]\nThere are two types of information:\nThings that can be shared and those that cannot.	[梅雪]\n情報有兩種：\n可以分享的，以及不能分享的。
+say	[Mayshell]\nAnd never leave records or tell anybody about a task you completed...\nfor your junior who will follow your steps.	[梅雪]\n也絕對不准留下紀錄，或把你完成的任務告訴任何人……\n包括將來追隨你腳步的後輩。
+say	[Mayshell]\nDon't forget.\nAnd the task you did is related to Rachel, Rune-Midgarts, and our assassin guild.\nSo the others should not be known. Of course, you are included, so please forget everything.	[梅雪]\n別忘了。\n你執行的任務和拉赫、盧恩-米德加茲王國，還有我們刺客公會都有關係。\n所以絕不能讓外人知道。當然你也一樣，請忘掉一切吧。
+say	You are acknowledged by the guild.\nFeel free to come whenever you want to become a Guillotine Cross.	你已經得到公會的認可了。\n想成為十字斬首者的時候，隨時都可以來。
+say	[Mayshell]\nThat choice means that you will have to walk a street of blood again.	[梅雪]\n做出這個選擇，就代表你得再次走上一條血路。
+say	[Mayshell]\nBercasell is waiting in the room on the opposite side.\nMeet him.	[梅雪]\n貝爾卡塞在對面的房間等你。\n去見他吧。
+say	Even though I gave you a qualification,\nI don't want to celebrate that qualification.	雖然我授予了你資格，\n但我並不想慶祝這份資格。
+say	[Mayshell]\nIt's a way to abandon one's mind and the way of pain, of adversity.\nI pushed you that way.	[梅雪]\n這是一條捨棄心志、充滿痛苦與逆境的路。\n是我把你推上這條路的。
+say	[Mayshell]\nIt's funny.\nWe live for checking our comrades...\nBut it's a rule of the assasin.	[梅雪]\n真可笑。\n我們活著就是為了監視自己的同伴……\n但這就是刺客的規矩。
+say	[Mayshell]\nIn a dark night, it's the fate of a person who is going on the shadow of the moon.\nI wish you to store one's mind, please...	[梅雪]\n在漆黑的夜裡，走在月影之下，就是這種人的宿命。\n請你務必守住自己的心……
+say	You are not allowed in here.	你不能進來這裡。
+say	Welcome~\nVisit and take a rest~	歡迎～\n進來休息一下吧～
+say	That's all the information that I know.\nAfter that, I can't remember anything else.	我知道的情報就只有這些。\n之後的事我什麼都不記得了。
+say	Then can we figure it out with the information you collected?-	那麼，用你收集到的情報能推理出來嗎？－
+say	Welcome.\nAre you ready to order?	歡迎光臨。\n要點餐了嗎？
+menu	Your name is..?	你的名字是……？
+menu	Water, please.	請給我水。
+say	[Waitress]\nWhat's the matter?\nAre you ready to order?	[外場服務生]\n怎麼了？\n要點餐了嗎？
+menu	I'm looking for Madelle...	我在找馬特莉……
+say	[Madelle]\nAh? Madelle? Do you know about Daora?\nI'm Madelle.\nI think you have business because you came from Daora.	[馬特莉]\n啊？馬特莉？你認識妲吾拉嗎？\n我就是馬特莉。\n既然是妲吾拉介紹來的，你應該是有事吧。
+menu	Was there a suspicious guest?	有沒有可疑的客人？
+say	[Madelle]\nA suspicious guest?\nWhat kind of...?\nAh, well... we have had a few strangers.	[馬特莉]\n可疑的客人？\n什麼樣的……？\n啊，這個嘛……是有幾個陌生人。
+say	[Madelle]\nWe don't have lots of floating population because of the rough terrain in the village.\nAlmost all people have been here since they were born or adventurers who are regulars.	[馬特莉]\n村子地形險峻，所以流動人口不多。\n幾乎都是土生土長的人，或是常客的冒險家。
+say	[Madelle]\nBut if they are not that kind of people...\nYes, there were strangers.	[馬特莉]\n不過如果不是那類人的話……\n對，是有陌生人。
+menu	Can you tell me about them?	可以跟我說說他們的事嗎？
+say	[Madelle]\nUm... One looked like a priest from Rachel.\nA priest in this village...\nMaybe he is a soldier, I understand.	[馬特莉]\n嗯……有一個看起來像是拉赫的祭司。\n祭司出現在這個村子……\n也許是軍人吧，我是這麼想的。
+say	[Madelle]\nOne day, there was a guy who seemed to be exhausted and bought food.\nI remember him because he visited after closing a store.	[馬特莉]\n有一天，有個看起來筋疲力盡的傢伙來買食物。\n因為他是在打烊後才來的，所以我記得他。
+say	[Madelle]\nI'm not sure but there was a person who was wearing a hood.\nHe seemed be exhausted and they wanted to buy a small drink and a snack.	[馬特莉]\n我不太確定，不過有個戴著兜帽的人。\n看起來累壞了，想買一小杯飲料和點心。
+say	[Madelle]\nI haven't seen any of them since.\nSo I don't know anymore.	[馬特莉]\n之後就再也沒看過他們了。\n所以我也不知道更多了。
+say	- The information of Madelle is attached on the guest board.\nThen can we figure out what information you've collected? -	－馬特莉的情報已記在任務欄上。\n那麼，用收集到的情報能推理出來嗎？－
+say	[Waitress]\nWhat? My name?\nAre you hitting on me?\nDon't do that.	[外場服務生]\n什麼？我的名字？\n你在搭訕我嗎？\n別這樣。
+say	You are not my type.	你不是我喜歡的類型。
+say	I don't swing that way.	我對同性沒興趣。
+say	[Waitress]\nDo you want ice with that?	[外場服務生]\n要加冰塊嗎？
+say	That's all the information that I know.\nI haven't seen them since.	我知道的情報就只有這些。\n之後就再也沒看過他們了。
+say	- I wonder if I can figure it out with the information I've collected... -	－不知道用我收集到的情報能不能推理出來……－
+menu	Suspicious people?	可疑的人？
+menu	Which one is the best food?	哪道菜最好吃？
+say	[Waitress]\nA suspicious person?\nYou are a suspicious person.	[外場服務生]\n可疑的人？\n你才是可疑的人吧。
+say	[Waitress]\nUmm? well...\nIf you want to have a simple dish, have a meal from our fixed menu.\nIt's 5000 zeny, Do you want it?	[外場服務生]\n嗯？這個嘛……\n想吃簡單一點的話，就點我們的套餐吧。\n一份 5000 Zeny，要嗎？
+menu	Yes, I'll try it.	好，我吃吃看。
+say	[Waitress]\nHere you are, this is a meal from the fixed menu.\nFeel free to call me when you need.	[外場服務生]\n來，這是套餐。\n有需要隨時叫我。
+menu	How's your business?	生意怎麼樣？
+menu	Do you have lots of guests?	客人多嗎？
+say	[Waitress]\nWell... not bad.\nThis is the only pub here so it's good.	[外場服務生]\n嗯……還不錯。\n這裡只有這一間酒館，所以生意挺好的。
+say	[Waitress]\nNot that much lately.\nIt's so-so.	[外場服務生]\n最近沒那麼多。\n普普通通吧。
+say	[Waitress]\nA business in a village can keep up with customers.\nThesedays, adventurers have been visiting more often.	[外場服務生]\n村子裡的生意都靠熟客撐著。\n最近冒險家來得比較頻繁。
+menu	Any suspicious visitors?	有沒有可疑的客人？
+say	[Waitress]\nSure, I see some everyday.\nI can recognize when I see their outfits.\nI have to memorize their characters because of business.	[外場服務生]\n當然，每天都看得到。\n看打扮我就認得出來。\n做生意嘛，得記住每個客人的特徵。
+menu	It's boring...	很無聊吧……
+say	[Waitress]\nYeah sometimes.\nEveryday I have to talk\nwith same people.\nBut...	[外場服務生]\n對，有時候是。\n每天都得跟\n同一群人說話。\n不過……
+say	[Waitress]\nI'm refreshed when I see guests like you.\nI remember something that happened a few days ago.	[外場服務生]\n看到像你這樣的客人，就覺得很新鮮。\n我想起幾天前發生的一件事。
+say	[Waitress]\nWhen I closed the store,\nhe seemed be exhausted and they wanted to buy a small drink and a snack.	[外場服務生]\n我打烊的時候，\n有個人看起來累壞了，想買一小杯飲料和點心。
+say	[Waitress]\nHe was a stranger but I'm sure that he is from Rachel.\nHe looked like a priest.	[外場服務生]\n他是生面孔，不過我確定他是從拉赫來的。\n看起來像個祭司。
+say	[Waitress]\nI thought that a priest came here, but it's wrong.\nI was starting to get scared.	[外場服務生]\n我以為是祭司來了，結果好像不是。\n我開始覺得害怕。
+say	[Waitress]\nI thought that I may have opened the door to a thief.\nAh, sorry, I must be talking too much.	[外場服務生]\n我還以為自己開門放了小偷進來。\n啊，抱歉，我一定是話太多了。
+say	[Waitress]\nIt was boring to talk with that old man...\nAnyway, don't let me disturb you anymore.\nBon Appetit!	[外場服務生]\n跟那個老頭聊天真的很無聊……\n總之，我不打擾你了。\n請慢用！
+say	[Waitress]\nOh by the way, my name is Madelle.\nI hope you remember my name.	[外場服務生]\n喔，對了，我叫馬特莉。\n希望你記得我的名字。
+say	- Madelle's information is attached to a quest board. What information have I collected? -	－馬特莉的情報已記在任務欄上。我收集到了哪些情報呢？－
+menu	Check information.	確認情報。
+say	[Waitress]\nA meal from our menu is 5000 zeny.\nYou have to pay.\nIt's prepay.	[外場服務生]\n套餐一份 5000 Zeny。\n要先付錢喔。\n是預付制的。
+say	[Waitress]\nYou feel annoyed.\nI see. I won't push you.\nTake a rest there.	[外場服務生]\n你覺得煩了吧。\n我知道了，不勉強你。\n在那邊休息吧。
+say	Hi~!\nWe can see often each other.	嗨～！\n我們常常見面呢。
+say	[Madelle]\nA meal? Liquor?\nHoho, have a good time!	[馬特莉]\n要吃飯？喝酒？\n呵呵，祝你玩得愉快！
+say	[Young Merchant]\nIf you want to buy stuff, go to this person.\nI'm a distributor.	[年輕商人]\n想買東西的話，去找那位吧。\n我是批發商。
+say	[Crave]\nI already gave you all the information I have.\nI'm quick in visual learning.\nI can't find the other girl, only the one who matches your condition.	[格雷布]\n我知道的情報都已經告訴你了。\n我很眼尖的。\n除了符合你條件的那個女孩，我找不到其他人。
+say	Can we figure out with the information you collected?	用你收集到的情報能推理出來嗎？
+say	[Young Merchant]\nHow about increasing potion in next time...\nUm, do you have something to tell me?	[年輕商人]\n下次多進一點藥水怎麼樣……\n嗯，你有話要跟我說嗎？
+menu	Do you know Crave?	你認識格雷布嗎？
+menu	Give me a potion.	給我藥水。
+say	[Crave]\nI'm Crave, who are you...?	[格雷布]\n我就是格雷布，你是……？
+say	[Crave]\nAh, is it about Daora?\nYes, what can I do for you?	[格雷布]\n啊，是妲吾拉的事嗎？\n好，有什麼我能幫忙的？
+menu	Did you see a stranger these past days?	你這幾天有看到陌生人嗎？
+say	[Crave]\nStranger... about Daora's business?\nOk. I understand what you are talking about.	[格雷布]\n陌生人……是妲吾拉那邊的事？\n好，我懂你的意思了。
+say	[Crave]\nI found a new face while\nwatching the stores.\nIt was a girl...	[格雷布]\n我在看店的時候，\n發現了一張新面孔。\n是個女孩……
+say	[Crave]\nShe buys food and the necessities of life regularly in the morning and afternoon.\nI wanted to know more about her, because she was pretty.\nBut there is no person who knows her residence.	[格雷布]\n她早上和下午都會定期來買食物和生活用品。\n因為她長得漂亮，我想多了解她一點。\n可是沒有人知道她住在哪裡。
+say	[Crave]\nIs it a mysterious person?\nI don't know who she is, or where she lives!	[格雷布]\n是個神秘的人嗎？\n我不知道她是誰，也不知道她住哪裡！
+say	[Crave]\nI want to talk to her, but she runs away...\nShe must be hiding something.	[格雷布]\n我想跟她說話，她卻跑掉了……\n她一定在隱瞞什麼。
+say	- The information Crave gave is attached on the quest board.\nThen can we figure out with information you collected? -	－格雷布提供的情報已記在任務欄上。\n那麼，用收集到的情報能推理出來嗎？－
+say	[Young Merchant]\nI carry on a wholesale trade, not a retail trade.\nBuy that from a tool salesperson.	[年輕商人]\n我做的是批發，不是零售。\n去跟道具商人買吧。
+say	[Young Merchant]\nWhat's wrong?\nI'm a merchant, but not a retail merchant.\nIf you want to buy things, go to the others.	[年輕商人]\n怎麼了？\n我是商人沒錯，但不做零售。\n想買東西的話，去找別人吧。
+menu	I heard that you are sharp.	聽說你很敏銳。
+say	[Young Merchant]\nA suspicious person?\nThere are lots of people who are suspicious.	[年輕商人]\n可疑的人？\n可疑的人多得是。
+say	[Young Merchant]\nIt's that lame person that's suspicious, isn't it?	[年輕商人]\n你說的可疑，是那個跛腳的人吧？
+say	[Young Merchant]\nHmm? It's reasonable.\nI have to be quick in visual learning for living as a merchant.	[年輕商人]\n嗯？說得也是。\n當商人過活，就得眼尖才行。
+say	[Young Merchant]\nI have to memorize the faces of people who do business with me so I can make a profit.\nThen I can make steady customers.	[年輕商人]\n我得記住跟我做生意的人的長相，才能賺錢。\n這樣才能留住熟客。
+menu	I'm looking for a cousin...	我在找一個表親……
+say	[Young Merchant]\nIs she a beautiful blonde?	[年輕商人]\n是個金髮美女嗎？
+menu	No, it's a boy.	不，是個男孩。
+menu	Yes, she is.	對，就是她。
+say	[Young Merchant]\nIs he?\nI don't know.\nI know only a mysterious blonde beauty.	[年輕商人]\n是嗎？\n我不知道。\n我只知道一個神秘的金髮美女。
+say	[Crave]\nOh, she is?\nI'm Crave. If you find her later, please contact me.	[格雷布]\n喔，是她啊？\n我是格雷布。如果之後找到她，請跟我聯絡。
+say	[Crave]\nDon't give me a fierce scowl.\nI'm a man of ability.	[格雷布]\n別那樣狠狠地瞪著我。\n我可是很有本事的。
+menu	Where did you see her?	你在哪裡看到她的？
+say	[{*}]\nA few days have passed already.\nI want to find her as soon as possible.\nYou said you saw that child? Where did you see her?	[{*}]\n已經過了好幾天了。\n我想盡快找到她。\n你說你看過那孩子？在哪裡看到的？
+say	[Crave]\nSo... that's why we don't know her residence.\nI can understand buying food and other supplies.	[格雷布]\n所以……難怪我們不知道她住在哪裡。\n她會來買食物和其他物資，我可以理解。
+say	[Crave]\nShe always runs away without saying anything.\nI like her because of her mysterious atmosphere.	[格雷布]\n她總是一句話也不說就跑掉。\n我就是喜歡她那種神秘的氣質。
+say	[Crave]\nI think that she ran away from home.\nShe visits here to buy stuff every day and every night regularly.	[格雷布]\n我想她是離家出走的。\n她每天早晚都會定期來這裡買東西。
+say	[Crave]\nShe may run away when she sees you.\nIt's probably better to hide in the alley to catch her.	[格雷布]\n她看到你可能會跑掉。\n躲在小巷裡等她，應該比較容易抓到她。
+say	- Crave's information is attached to the quest board. What information have I collected? -	－格雷布的情報已記在任務欄上。我收集到了哪些情報呢？－
+say	[Young Merchant]\nWhy do you change your face while I'm talking about a steady customer?\nOh, you are...\nIt's a sword of darkness that can't make a profit unrelated to memorizing people's faces.	[年輕商人]\n我在說熟客的事，你幹嘛變臉？\n喔，你是……\n不靠記住人的長相賺錢，而是黑暗之劍那一行的啊。
+say	[Crave]\nExcuse me?\nDid you find who you were looking for?	[格雷布]\n不好意思？\n你找到要找的人了嗎？
+say	[Vigilante]\nDo you have any inconveniences while you are traveling?\nAt the outskirts of the city, there are many monsters. Be careful.	[守望相助隊員]\n旅途中有什麼不方便的地方嗎？\n城外有很多魔物，要小心。
+say	[Trovan]\nI already gave you all the information I have.\nHe's the only suspicious person that's been seen.\nBut nothing has happened yet, so I'm keeping watch.	[托羅班]\n我知道的情報都已經告訴你了。\n目前看到的可疑人物就只有他一個。\n不過還沒發生什麼事，所以我持續監視中。
+say	- What information have I collected? -	－我收集到了哪些情報呢？－
+say	[Vigilante]\nHello?\nDo you need help?	[守望相助隊員]\n你好？\n需要幫忙嗎？
+menu	Do you know Trovan?	你認識托羅班嗎？
+say	[Vigilante]\nEh? I'm Trovan, a member of the vigilante corps of Veins.\nWhat's the matter?	[守望相助隊員]\n咦？我就是托羅班，菲音斯守望相助隊的隊員。\n有什麼事嗎？
+say	[Trovan]\nAh, you were recommended by Daora.\nI remember all of the faces of people who live in this village.	[托羅班]\n啊，你是妲吾拉介紹來的。\n住在這個村子裡的人，我每一張臉都記得。
+say	[Trovan]\nMaybe he is a stranger.\nWe should exclude normal adventurers.	[托羅班]\n他可能是外地人。\n一般的冒險家應該排除在外。
+say	[Trovan]\nAnd if Daora finds a person, he must not be a normal person.\nSo we should exclude normal guests...	[托羅班]\n而且妲吾拉要找的人，一定不是普通人。\n所以一般客人也該排除……
+say	[Trovan]\nThen we can set limits for guessing who it is.\nA few days ago, a priest visited this village.\nHe covered his face with a hood, so I couldn't see him too well.	[托羅班]\n這樣就能縮小範圍推測是誰了。\n幾天前，有個祭司來過這個村子。\n他用兜帽遮著臉，所以我看不太清楚。
+say	[Trovan]\nI can detect suspicious people pretty well.\nHe might be a criminal if he were hiding his face.	[托羅班]\n我很會察覺可疑人物。\n會遮住臉的，說不定是犯人。
+say	[Trovan]\nWhy is he suspicious?\nHe shows up here regularly, but he has no definite residence.\nAnd I always lose him when I try to follow him.	[托羅班]\n為什麼說他可疑？\n他會定期出現在這裡，卻沒有固定的住處。\n而且每次我想跟蹤他，都會跟丟。
+say	[Trovan]\nI can't offer any more information.\nI always have to guard the entrance of the village, so I can't follow him for too long.	[托羅班]\n我沒辦法提供更多情報了。\n我一直得守著村子的入口，沒辦法跟蹤他太久。
+say	[Trovan]\nAnyway. He is a only person who I suspect.\nHe hasn't been caught doing anything criminal,\nbut he's always covering himself up.	[托羅班]\n總之，他是我唯一懷疑的人。\n雖然沒抓到他做什麼壞事，\n但他總是把自己遮得緊緊的。
+say	- Trovan's information is attached to the quest board. What information have I collected? -	－托羅班的情報已記在任務欄上。我收集到了哪些情報呢？－
+say	[Trovan]\nRecently, I've seen many suspicious people.\nI'm keeping strict watch.	[托羅班]\n最近看到很多可疑的人。\n我正在嚴密監視。
+say	- Should I figure out the information collected? -	－要用收集到的情報來推理嗎？－
+menu	Check the information.	確認情報。
+say	[Trovan]\nI'm Trovan, a guard of Veins.\nWhat's wrong?	[托羅班]\n我是菲音斯的守衛托羅班。\n怎麼了？
+menu	Is there a wanted man?	有沒有通緝犯？
+say	[Trovan]\nA wanted man?\nNo, what's the matter?	[托羅班]\n通緝犯？\n沒有，怎麼了？
+say	[Trovan]\nDid you find any suspicious people entering this village lately?\nUmm...	[托羅班]\n你是說最近有沒有可疑的人進到村子裡？\n嗯……
+say	[Trovan]\nRecently, there's been a man in this village wearing a hood.\nHe is not a traveler. He bought food and slipped out of the village.	[托羅班]\n最近村子裡有個戴兜帽的男人。\n他不是旅人，買了食物就偷偷溜出村子。
+say	[Trovan]\nI'm wondering about his identity.\nI think he is related to a shrine...\nOr maybe he isn't...	[托羅班]\n我很好奇他的身分。\n我覺得他跟神殿有關……\n也可能沒關係……
+say	[Trovan]\nThere is no one else like him among the people living in this village.\nI wonder where he is from.	[托羅班]\n村子裡的居民沒有一個像他那樣的。\n不知道他是從哪裡來的。
+say	[Trovan]\nHe might still be here.\nThere are no new people except for him. I know almost all of the adventurer's faces that visit here.\nSo that's not much news.	[托羅班]\n他可能還在這裡。\n除了他以外沒有新來的人，來這裡的冒險家我幾乎都認得。\n所以也沒什麼新消息。
+say	[Trovan]\nDon't go too far away.	[托羅班]\n別走得太遠。
+say	[Trovan]\nHow's it going?	[托羅班]\n進行得怎麼樣？
+say	[Peddler]	[包袱商]
+say	What a huge sandstorm.\nAre you ok?	好大的沙塵暴啊。\n你還好嗎？
+say	So, did you find that girl?\nIf you do, let her know that she has to come and visit me.	所以，你找到那個女孩了嗎？\n找到的話，跟她說一定要來找我。
+say	- You can't get more information from the peddler. What information have I collected? -	－從包袱商那裡問不到更多情報了。我收集到了哪些情報呢？－
+menu	check information.	確認情報。
+say	Hey. Hey!\nI'm talking to you!	喂，喂！\n我在跟你說話！
+menu	Listen to the story.	聽聽她怎麼說。
+say	[Peddler]\nYou are too cold.	[包袱商]\n你也太冷淡了。
+say	[Peddler]\nA pretty girl just bought food.\nYou know that freshness is important when buying fish...	[包袱商]\n剛才有個漂亮的女孩來買食物。\n你也知道，買魚最重要的就是新鮮……
+say	[Peddler]\nBut I gave the wrong fish to her.\nRecently, she bought food from my store.\nI can't find her, maybe she doesn't live here.	[包袱商]\n可是我給錯魚了。\n她最近都在我的攤子買吃的。\n我找不到她，她可能不住在這裡。
+say	[Peddler]\nShe looks shabby but she always buys expensive food.\nI thought that she was a maid but we don't have a mansion that can hire maids in Veins.	[包袱商]\n她看起來穿得很寒酸，卻總是買昂貴的食物。\n我還以為她是女僕，可是菲音斯沒有雇得起女僕的宅邸。
+say	[Peddler]\nKind of suspicious, isn't it?\nBut, I gave spoiled fish to her...	[包袱商]\n有點可疑吧？\n可是，我給了她壞掉的魚……
+say	[Peddler]\nSo I have to find her and exchange the fish for a refund.	[包袱商]\n所以我得找到她，幫她換魚或退錢。
+say	[Peddler]\nIf you find her, send that message, please?\nI can't miss a guest like her.	[包袱商]\n如果你找到她，可以幫我傳話嗎？\n像她那樣的客人我可不能錯過。
+say	[Peddler]\nOk, let's see...\nShe is blonde girl.\nYou should be able\nto find her easily.	[包袱商]\n好，我想想……\n她是個金髮女孩。\n你應該很容易\n就能找到她。
+say	[Peddler]\nActually, nobody knows where she's from.\nYou're an adventurer, so I'm asking you.	[包袱商]\n其實沒有人知道她是從哪裡來的。\n你是冒險家，所以我才拜託你。
+menu	I'll send her your message.	我會幫你傳話的。
+menu	Hmm...	嗯……
+say	[{*}]\n- Even though I don't have time to spare, the girl mentioned by the peddler is suspicious. -	[{*}]\n－雖然沒有多餘的時間，但包袱商說的那個女孩很可疑。－
+say	[{*}]\n- A girl who has no clear residence and buys expensive food. I have to find out. -	[{*}]\n－沒有明確住處，卻買昂貴食物的女孩。我得查清楚。－
+say	[Peddler]\nThen send my message to her, please.\nIf I can't exchange the fish, it will spoil.	[包袱商]\n那就麻煩你幫我傳話給她。\n魚要是不換掉，就會壞掉的。
+say	- The peddler's information is attached to the quest board. What information have I collected? -	－包袱商的情報已記在任務欄上。我收集到了哪些情報呢？－
+say	Did you send my message properly?\nThen why she hasn't she visited here to exchange the fish?	你有好好幫我傳話嗎？\n那她為什麼還沒來這裡換魚？
+say	[Old Man]	[老人]
+say	Haha... I can remember my past when I see a young adventurer like you...	哈哈……看到像你這樣年輕的冒險家，就讓我想起過去……
+say	Thanks for talking to me.	謝謝你陪我聊天。
+say	- I can't get anymore information from the Old Man. What information have I collected? -	－從老人那裡問不到更多情報了。我收集到了哪些情報呢？－
+say	What? What's the matter?\nYou want to talk with me?	什麼？怎麼了？\n你想跟我聊聊？
+menu	Suspicious person...	可疑的人……
+menu	You look good.	您看起來氣色很好。
+say	[Old Man]\nA suspicious person?\nWell, Trovan may know more about her than me.	[老人]\n可疑的人？\n這個嘛，托羅班可能比我更了解她。
+say	[Old Man]\nThanks anyway.\nI'll just sit down here...	[老人]\n總之謝啦。\n我就在這裡坐一下……
+say	[Old Man]\nI look around at people who pass by here all the time.\nI can find out where they're from easily by watching what they wear.	[老人]\n我一直在觀察從這裡經過的人。\n看他們的穿著，就能輕易看出他們是從哪裡來的。
+say	[Old Man]\nI can't forget her at all because of her funny outfit.\nIt's not difficult to forget a person wearing a formal dress.	[老人]\n她的打扮很奇特，所以我怎麼也忘不了。\n穿正式服裝的人反而一下就忘了。
+menu	Then what's funny?	那什麼東西有趣？
+say	[Old Man]\nUmm, this village is not funny anymore.\nI know everything~ I even found out everyone's job.	[老人]\n嗯，這個村子已經沒什麼好玩的了。\n我什麼都知道～連每個人做什麼工作都摸清楚了。
+say	[Old Man]\nBut...\nRecently, a girl showed up.\nIn the morning, she buys some food from a peddler and then disappears.	[老人]\n不過……\n最近出現了一個女孩。\n早上她會跟包袱商買點食物，然後就不見了。
+say	[Old Man]\nAnd in the afternoon she usually buys the necessities of life.\nA little bit at a time.\nAnd then she goes somewhere after...	[老人]\n下午她通常會買生活用品，\n每次只買一點點。\n然後就不知道去了哪裡……
+say	[Old Man]\nI figure that she must be preparing something.\nIf she buys a lot of stuff, then she can be found easily.	[老人]\n我想她一定是在準備什麼。\n要是一次買很多，很容易就會被發現。
+say	[Old Man]\nI think she stocks up heavily on foods that help during battles.	[老人]\n我想她大量囤積的是戰鬥時派得上用場的食物。
+say	[Old Man]\nShe just recently started this routine.\nIs she a newcomer?	[老人]\n她最近才開始這樣。\n是新搬來的嗎？
+say	[Old Man]\nI'm going to watch you for a while.\nAh, why am I bothering you with this story?	[老人]\n我也來觀察你一陣子吧。\n啊，我幹嘛跟你講這些？
+say	- The information of the Old Man is attached to the quest board. What information have I collected?	－老人的情報已記在任務欄上。我收集到了哪些情報呢？
+say	You want to know something?\nWe have a marvelous girl in our village.	你想打聽什麼嗎？\n我們村子裡有個了不起的女孩。
+say	[Old Man]\nI don't know what kind of gift she has, but she knows how to find people.	[老人]\n我不知道她有什麼天賦，不過她很會找人。
+say	[Old Man]\nIf you want to find her, ask that kid.	[老人]\n想找人的話，就去問那孩子吧。
+say	I still don't know.\nI'm too old...	我還是不知道。\n我太老了……
+say	[Melissa]	[玫麗莎]
+say	Hi?\nWhat?\nHave you lost a friend?	嗨？\n什麼事？\n你走失了朋友嗎？
+menu	Do you know something?	你知道些什麼嗎？
+say	[Melissa]\nI have a special gift that I've had my whole life.\nPeople visit me when they need to find something.	[玫麗莎]\n我天生就有一種特殊能力。\n大家要找東西的時候都會來找我。
+say	[Melissa]\nAre looking for someone?\nCan you tell me about their character?	[玫麗莎]\n你在找人嗎？\n可以告訴我那個人的特徵嗎？
+menu	You are joking.	你在開玩笑吧。
+say	[Melissa]\nHa! But you'll come back to me when you need to find someone.\nI know everything.	[玫麗莎]\n哈！不過等你需要找人的時候，就會回來找我了。\n我什麼都知道。
+say	[Melissa]\nOk, answer my question.\nIs it a boy or a girl?	[玫麗莎]\n好，回答我的問題。\n是男生還是女生？
+menu	A boy	男生
+menu	A girl	女生
+say	[Melissa]\nA boy and...	[玫麗莎]\n男生，然後……
+say	[Melissa]\nA girl and...	[玫麗莎]\n女生，然後……
+say	[Melissa]\nWhat is the hair color?	[玫麗莎]\n頭髮是什麼顏色？
+menu	Dark	深色
+menu	Light yellowish	淺黃色
+say	[Melissa]\nDark hair color... hmm...\nDark brown or black hair...	[玫麗莎]\n深色頭髮……嗯……\n深棕色或黑色的頭髮……
+say	[Melissa]\nLight brown or dark orange... Red hair...	[玫麗莎]\n淺棕色或深橘色……紅色頭髮……
+say	[Melissa]\nLight orange to blonde hair.	[玫麗莎]\n淺橘色到金色的頭髮。
+say	[Melissa]\nGray... white... gold... silver hair...	[玫麗莎]\n灰色……白色……金色……銀色頭髮……
+say	[Melissa]\nYoung or old?	[玫麗莎]\n年輕還是年老？
+menu	Like a child.	像個孩子。
+menu	Young.	年輕。
+menu	Middle-aged.	中年。
+menu	Very old.	非常老。
+say	[Melissa]\nAnd a child.	[玫麗莎]\n而且是個孩子。
+say	[Melissa]\nA young person.\nLike you?	[玫麗莎]\n年輕人。\n像你這樣？
+say	[Melissa]\nSame age as a tool salesman?\nMiddle-aged.	[玫麗莎]\n跟道具商人差不多年紀？\n中年人。
+say	[Melissa]\nYes, very old.	[玫麗莎]\n嗯，非常老。
+say	[Melissa]\nHi, {*}~ Let me collect all of the information you've provided...	[玫麗莎]\n嗨，{*}～讓我把你提供的情報整理一下……
+say	- She begins to murmur and gestures toward the sky. Her hair springs up as she says... -	－她開始喃喃自語，朝天空比劃手勢。她的頭髮突然豎了起來，說道……－
+say	[Melissa]\nGot it!\nI know her.\nHer name is ^4d4dffEstillda^000000.\nRight?	[玫麗莎]\n找到了！\n我知道她。\n她的名字是^4d4dff艾絲緹妲^000000。\n對吧？
+say	[Melissa]\nWhy are you looking for her? Is she your friend?\nShe gave me candy the other day.	[玫麗莎]\n你為什麼要找她？她是你的朋友嗎？\n前幾天她還給了我糖果。
+say	[Melissa]\nUmm... this girl...\nwill pass around\na blind alley in\nabout 1 hour!\nHehehe!	[玫麗莎]\n嗯……這個女孩……\n大概再 1 個小時\n就會經過\n死巷附近喔！\n嘿嘿嘿！
+say	[Melissa]\nShe has to be who you're looking for. I'm never wrong.\nTell me I did a good job!	[玫麗莎]\n她一定就是你要找的人。我從來沒猜錯過。\n快誇我做得很好！
+menu	Pat Melissa on the head.	摸摸玫麗莎的頭。
+menu	Giver her a thumbs up sign.	對她比個讚。
+say	You pat Melissa on the head.\nShe reacts like a puppy would.	你摸了摸玫麗莎的頭。\n她的反應就像小狗一樣。
+say	[Melissa]\nHehehe...\nI'm here to help~!	[玫麗莎]\n嘿嘿嘿……\n我是來幫忙的～！
+say	[Melissa]\nHehehe...\nI did good!	[玫麗莎]\n嘿嘿嘿……\n我做得很好！
+say	[Melissa]\nUmm...\nThat person who has those characteristics is...	[玫麗莎]\n嗯……\n有這些特徵的人是……
+say	[Melissa]\nWha-...? Eww, I've never been wrong.\nI don't know why, but I can't see that person.	[玫麗莎]\n什……？咦，我從來沒猜錯過的。\n不知道為什麼，我看不到那個人。
+say	[Melissa]\nEeeahhh! Wahhh!	[玫麗莎]\n咿啊啊！哇啊啊！
+say	- All I can do is soothe Melissa as she cries. I have to think about the person's characteristics again. -	－你只能安撫哭泣的玫麗莎。得重新想想那個人的特徵了。－
+say	[Melissa]\nIt's strange.\nIn this village people are always looking for someone.	[玫麗莎]\n好奇怪。\n這個村子裡的人老是在找人。
+say	Did you find her?\nSay thanks to her for giving me candy the other day.	你找到她了嗎？\n幫我謝謝她前幾天給我糖果。
+say	When I'm looking for people, an angel wearing black clothes gives me information.	我在找人的時候，會有一個穿黑衣服的天使告訴我情報。
+say	[Melissa]\nI told Daora about this story, then she said to me not to do it again.\nMaybe she isn't a good angel.	[玫麗莎]\n我把這件事告訴妲吾拉，她就叫我不要再這樣做了。\n說不定那不是個好天使。
+say	.....?\nThere's a sign of somebody present.\nYou still have time.	……？\n有人的氣息。\n時間還來得及。
+say	The blind alley that Melissa told me about must be this street.	玫麗莎說的死巷一定就是這條路。
+say	There's a sign of somebody present.\nA blonde girl shows up!	有人的氣息。\n一個金髮女孩出現了！
+menu	Make a surprise attack.	發動奇襲。
+say	You take her by the wrist trying not to let her see you.\nThe food that she is holding falls on the floor.	你趁她不注意，一把抓住她的手腕。\n她抱著的食物掉到了地上。
+say	[Estillda]\nAhhhh!\nWho are you?\nWhat are you doing?	[艾絲緹妲]\n啊啊啊！\n你是誰？\n你要做什麼？
+menu	Who sent you?	是誰派妳來的？
+menu	Who's from Rachel?	拉赫來的人是誰？
+say	[Estillda]\nI don't know! I don't have any idea. I don't know him!	[艾絲緹妲]\n我不知道！我完全不知道。我不認識他！
+say	[Estillda]\nIf I buy stuff for him...\nHe said that he can pay for my labor and production costs.	[艾絲緹妲]\n他說只要我幫他買東西……\n就會付我工錢和材料費。
+say	[Estillda]\nI don't know who he is.\nIt's true.\nIs he bad guy?	[艾絲緹妲]\n我不知道他是誰。\n是真的。\n他是壞人嗎？
+say	[Estillda]\nHelp me, please?\nHelp me.\nI'll do anything you want.	[艾絲緹妲]\n求求你救救我好嗎？\n救救我。\n你要我做什麼都可以。
+say	[Estillda]\nI didn't know anything about him, I don't know if he's a bad guy.\nI just bought some stuff... (sobbing)...	[艾絲緹妲]\n我對他一無所知，不知道他是不是壞人。\n我只是幫忙買東西……（啜泣）……
+say	- Estillda is in shock because she thinks that she's in trouble. -	－艾絲緹妲以為自己惹上了麻煩，嚇壞了。－
+say	[{*}]\nJust relax for a second.\nI totally understand what you're saying.\nYou won't get into any trouble.	[{*}]\n先冷靜一下。\n我完全明白妳的意思。\n妳不會有麻煩的。
+say	[{*}]\nI'm looking for a guy who committed a crime and ran away.\nI have to catch him.	[{*}]\n我在找一個犯了罪逃走的傢伙。\n我必須抓到他。
+say	[{*}]\nSo who made you get those supplies?	[{*}]\n那麼，是誰叫妳去買那些物資的？
+say	[{*}]\nIf you cooperate with me, I'm going to protect you until this is all done.\nThe Assassin Guild will protect you.	[{*}]\n如果妳願意配合，在事情結束之前我都會保護妳。\n刺客公會會保護妳的。
+say	[Estillda]\nYou promise, right?\nHow can I help you?	[艾絲緹妲]\n你保證喔？\n我要怎麼幫你？
+menu	When are you supposed to meet?	你們約什麼時候見面？
+say	[Estillda]\nOh, I already delivered the stuff.\nI'm on my way back.	[艾絲緹妲]\n喔，東西我已經送過去了。\n我正要回去。
+say	[Estillda]\nAh, these are mine.\nI got a lot of zeny.	[艾絲緹妲]\n啊，這些是我的。\n我賺了很多 Zeny。
+say	[{*}]\nThen go straight this way and pretend that nothing happened.	[{*}]\n那就往這邊直走，假裝什麼事都沒發生。
+say	- I demand that she walks as usual and tell her how to get to Daora's pub. -	－我要她像平常一樣走路，並告訴她怎麼去妲吾拉的酒館。－
+say	- The pub in the underground of Veins is the best place to keep her safe. -	－菲音斯地下的酒館是保護她最安全的地方。－
+say	- I tried to take her by the wrist, but she already knew and ran away screaming. -	－我想抓住她的手腕，但她早就察覺了，尖叫著跑掉。－
+say	You couldn't catch Estillda.	你沒能抓到艾絲緹妲。
+say	An error has occurred.\nPlease contact the GM team to fix this situation.	發生錯誤。\n請聯絡 GM 團隊處理。
+say	Estillda is looking around with an anxious expression on her face.	艾絲緹妲一臉不安地四處張望。
+menu	Intimidate her.	威嚇她。
+say	[Estillda]\nYes? Yes...\nI thought assassins were scary.\nBut I don't think so...	[艾絲緹妲]\n是？是……\n我以為刺客都很可怕。\n不過好像不是這樣……
+menu	You don't look like you're from Veins	妳看起來不像菲音斯人
+say	[Estillda]\nYes? Yes...\nI'm from Rachel.\nI'm here to make zeny.\nI had a desolate life in Rachel.	[艾絲緹妲]\n是？是……\n我是從拉赫來的。\n我來這裡賺 Zeny。\n我在拉赫過得很苦。
+menu	You came here with alone?	妳是一個人來的嗎？
+menu	Had a desolate life...	過得很苦……
+say	[Estillda]\nNo.\nI don't think so.\nI came here with a guy.	[艾絲緹妲]\n不是。\n我想不是。\n我是跟一個男人一起來的。
+say	[Estillda]\nI usually come here by myself. Sometimes he checks my destination.\nI thought that he is an important person from some company.	[艾絲緹妲]\n我通常一個人來這裡。有時候他會確認我去了哪裡。\n我以為他是哪個組織的重要人物。
+say	[Estillda]\nBut I don't know who he is.	[艾絲緹妲]\n可是我不知道他是誰。
+say	[Estillda]\nI'm a native,\nI work in his house.\nI think it's not bad.\nI just left my home...	[艾絲緹妲]\n我是本地人，\n在他家工作。\n我覺得還不錯。\n我只是離開了家……
+say	[Estillda]\nHe said that he needed a maid and that he could pay me enough money.	[艾絲緹妲]\n他說他需要一個女僕，可以付我足夠的錢。
+say	[Estillda]\nActually I don't know him well.\n...I'll never do it.\nI want to go home. I miss my mommy.	[艾絲緹妲]\n其實我跟他不熟。\n……我再也不做了。\n我想回家，我好想媽媽。
+menu	What can you tell me?	妳能告訴我什麼？
+menu	Tell me what you know!	把妳知道的說出來！
+say	[Estillda]\nYes. Right?\nI'm going to tell you everything that I know.	[艾絲緹妲]\n好，對吧？\n我會把我知道的全都告訴你。
+say	[Estillda]\nSorry. I'm sorry.\nI'm going to do what you want...	[艾絲緹妲]\n對不起，真的對不起。\n你要我做什麼我都照做……
+say	[{*}]\nYour attitude is a problem.\nLet's take up the main subject.	[{*}]\n妳的態度有問題。\n我們來談正事吧。
+say	[Estillda]\nI usually supply food\nand other life necessities.	[艾絲緹妲]\n我平常負責供應食物\n和其他生活用品。
+say	[Estillda]\nI buy some food to eat for myself.\nAnd I buy expensive food for him everyday.	[艾絲緹妲]\n我會買一些食物給自己吃。\n然後每天幫他買昂貴的食物。
+say	[Estillda]\nI think he is very fussy about food...\nAnd I get money whenever I deliver food..	[艾絲緹妲]\n我覺得他對吃的很挑剔……\n每次送食物過去，我就能拿到錢。
+menu	Where did you sleep?	妳睡在哪裡？
+say	[Estillda]\nYes? Yes, around here.\nThere is a place that soldiers stay.\nHe wants me to stay there...	[艾絲緹妲]\n是？是，就在這附近。\n有個士兵待的地方。\n他要我待在那裡……
+say	[Estillda]\nIn a couple of hours.\nAt a warehouse underground in the south.	[艾絲緹妲]\n再過幾個小時。\n在南邊的地下倉庫。
+say	[{*}]\nThanks for your cooperation.\nYour house is in Rachel?\nEstillda is your real name?\nYes, I'm going to draw his rations in Rachel.	[{*}]\n謝謝妳的配合。\n妳家在拉赫？\n艾絲緹妲是妳的本名？\n好，我會在拉赫斷了他的補給。
+say	[{*}]\nTo go back home without an accident.	[{*}]\n讓妳平安無事地回家。
+say	[Estillda]\nYes?\nPlease...\nDon't kill me.	[艾絲緹妲]\n是？\n拜託……\n不要殺我。
+say	- Estillda looks scared. You need to change the subject. -	－艾絲緹妲看起來很害怕。你得換個話題。－
+say	[Estillda]\nWe usually meet at the same place at the same time.\nIt's in a warehouse underground in the south.\nDon't tell him that I told you.	[艾絲緹妲]\n我們通常在同一個時間、同一個地方見面。\n就在南邊的地下倉庫。\n別跟他說是我告訴你的。
+say	This must be the place Estillda told me about.	這裡一定就是艾絲緹妲說的地方。
+menu	Observe the situation.	觀察情況。
+say	You tried to open the door but it's locked.\nIt doesn't show any signs of life.	你試著開門，但門鎖著。\n裡面沒有任何動靜。
+say	Come back here later.	晚點再回來吧。
+say	I back up to watch the situation unfold.	我退後一步，觀察事態發展。
+say	This must be the place Estillda told me about.\nI have enough time for meeting.	這裡一定就是艾絲緹妲說的地方。\n離碰面還有足夠的時間。
+say	An error has occurred.\nContact the GM team to resolve the situation.	發生錯誤。\n請聯絡 GM 團隊處理。
+say	You don't have to come here now.	你現在不用來這裡。
+say	[A man with black clothes]\nYou just arrived here.\nWhy are you so late?\nPut your stuff down.	[穿黑衣的男子]\n你這才到啊。\n怎麼這麼晚？\n把東西放下。
+say	[A man with black clothes]\nMay the goddess bless you eternally...	[穿黑衣的男子]\n願女神永遠祝福你……
+say	[A man with black clothes]\nWho... who are you?!\nA... Assassin Guild?!\nWhat?!\nWhen did I give you a clue?!	[穿黑衣的男子]\n你……你是誰？！\n刺……刺客公會？！\n什麼？！\n我什麼時候露出馬腳了？！
+menu	You lost your head...	你昏頭了……
+say	[{*}]\nIs this the correct target?\nCan you talk with me for a sec?	[{*}]\n就是這個目標嗎？\n可以跟我談一下嗎？
+say	[A man with black clothes]\nNo way!!!!\nYou... I'll make you close your eyes forever!	[穿黑衣的男子]\n不可能！！！！\n你……我要讓你永遠閉上眼睛！
+say	[Dandelion]\nEyah!\nYou... won't find anything.\nEverything... is guided... by the goddess...\nKeeek!	[丹達倫]\n咿呀！\n你……什麼也找不到的。\n一切……都由……女神……引導……\n咯咯！
+say	- He puts something in his mouth and swallows. -	－他把某樣東西放進嘴裡吞了下去。－
+say	[{*}]\nWhat is that?!\nWhat do you have in your mouth...?\nWhy did you do that?	[{*}]\n那是什麼？！\n你嘴裡含著什麼……？\n為什麼要這麼做？
+say	It's too late to save him.\nHe passed away.\nYou find a key with a fancy decoration around his neck.	已經來不及救他了。\n他斷氣了。\n你在他的脖子上找到一把裝飾華麗的鑰匙。
+say	There is nothing to do.\nLet's get out of here.	已經沒什麼能做的了。\n離開這裡吧。
+say	You are shoved by an unknown force.	你被一股不明的力量推開了。
+say	[Girke]\nOh~ young man.\nI'm Girke Sara.\nJust call me Girke.	[基爾克 撒拉]\n喔～年輕人。\n我是基爾克．撒拉。\n叫我基爾克就好。
+say	- He smells like alcohol. -	－他滿身酒味。－
+say	[Girke]\nYou know what?\nA man who is a legendary key artisan lives in our village.\nHiccup~	[基爾克 撒拉]\n你知道嗎？\n有個傳說中的鑰匙工匠就住在我們村子裡。\n嗝～
+say	[Girke]\nAh~hahahaha\nMy dad likes pieces of work like that.\nOne day, he said to me.	[基爾克 撒拉]\n啊～哈哈哈哈\n我老爸很喜歡那種作品。\n有一天，他跟我說。
+say	[Girke]\n'Girke, my wish is having a key crafted from Oresa.'	[基爾克 撒拉]\n「基爾克，我的心願就是擁有一把俄斯特打造的鑰匙。」
+say	[Girke]\nBut Oresa already disappeared after handing everything over to his apprentice.\nFinally, my dad passed away without seeing such a key...	[基爾克 撒拉]\n可是俄斯特把一切都交給徒弟之後就消失了。\n結果我老爸到死都沒看到那樣的鑰匙……
+say	[Girke]\nYou know.\nThat Oresa! He lives in our town?!\nHiccup~	[基爾克 撒拉]\n你知道嗎。\n那個俄斯特！他就住在我們鎮上？！\n嗝～
+say	[Girke]\nBut he is too old...\nBut the artisan is...	[基爾克 撒拉]\n可是他太老了……\n不過那位工匠……
+say	[Girke]\n...difficult to meet.\nLike my dad... He's a bit of a loner.	[基爾克 撒拉]\n……很難見到。\n就跟我老爸一樣……有點孤僻。
+say	[Girke]\nWhat am I talking to you about.\nAre you drunken? Daddy... (sobbing)\nAh... Daddy...	[基爾克 撒拉]\n我在跟你說些什麼啊。\n你喝醉了嗎？老爸……（啜泣）\n啊……老爸……
+say	- Girke starts to cry. -	－基爾克哭了起來。－
+say	[Oresa Rava]	[俄斯特 拉發]
+say	I don't know why you are visiting me, but I'm not crafting anymore.\nI'm too old to craft.	我不知道你為什麼來找我，不過我已經不再做東西了。\n我太老了，做不動了。
+menu	Do you know this key?	您認得這把鑰匙嗎？
+say	[Oresa Rava]\nHmm? Umm... Give it to me.\nThis pattern...\nWhere did you get this from?	[俄斯特 拉發]\n嗯？嗯……給我看看。\n這個花紋……\n你是從哪裡拿到的？
+menu	I just picked it up.	我只是撿到的。
+menu	I have a story...	說來話長……
+say	[Oresa Rava]\nUmm? Did you just pick it up?\nThat's impossible.\nDid something happen in that house.	[俄斯特 拉發]\n嗯？你只是撿到的？\n這不可能。\n那棟房子出了什麼事嗎？
+say	[Oresa Rava]\nSo what will you do with this key?	[俄斯特 拉發]\n那你打算拿這把鑰匙做什麼？
+menu	I'm going to find the owner.	我要找出它的主人。
+say	[Oresa Rava]\nAh~! That's why you came here to see me.\nI gave that key to a person who was a priest.	[俄斯特 拉發]\n啊～！所以你才來找我。\n我把那把鑰匙給了一個當祭司的人。
+say	[Oresa Rava]\nI couldn't see my home after he became a priest, but I made a key for a celebration.	[俄斯特 拉發]\n他當上祭司之後我就沒再見過他，不過我做了一把鑰匙替他慶祝。
+say	[Oresa Rava]\nIt's a key to his mansion.\nNow I don't know where he lives.\nBut can you visit there and send over the caretaker of the summer cottage?	[俄斯特 拉發]\n那是他宅邸的鑰匙。\n現在我不知道他住在哪裡。\n不過你能不能去那裡一趟，順便把別墅的管理人帶過來？
+say	[Oresa Rava]\nI don't know what's going on.\nI gave that key to a person who was a priest.	[俄斯特 拉發]\n我不知道發生了什麼事。\n我把那把鑰匙給了一個當祭司的人。
+say	[Oresa Rava]\nActually, I can't trust you...\nBut you showed up with a key. It may be an act of providence.	[俄斯特 拉發]\n說實話，我沒辦法相信你……\n不過你帶著鑰匙出現了，說不定是天意。
+say	[Oresa Rava]\nThat mansion was...\nbuilt in a gorge of Veins.\nI don't know the exact location of it though.	[俄斯特 拉發]\n那棟宅邸……\n蓋在菲音斯的峽谷裡。\n不過我不知道確切的位置。
+menu	That should be enough.	這樣就夠了。
+say	[Oresa Rava]\nAre you sure?\nYou are so kind.\nSend over that key.	[俄斯特 拉發]\n你確定嗎？\n你真是好心。\n把那把鑰匙送過去吧。
+say	- Find the owner of that key soon and tell Mayshell. -	－盡快找出那把鑰匙的主人，並告訴梅雪。－
+say	That key is of a mansion built in a gorge of Veins.\nI'm sure of it.	那把鑰匙是蓋在菲音斯峽谷裡的那棟宅邸的。\n我很確定。
+say	It's an old story about that artisan.\nNow... It's best to see my grandchild.	那是關於那位工匠的老故事了。\n現在……最好的就是見見我的孫子。
+say	[Oresa Rava]\nYou are laughing now, but you will understand me soon.	[俄斯特 拉發]\n你現在還笑得出來，不過很快就會懂我的意思了。
+say	[Renzak]	[倫札克]
+say	You are here.\nI'm Renzak.\nYou sent here from Mayshell?	你來了。\n我是倫札克。\n你是梅雪派來的？
+say	[Renzak]\nOur final target is over there.\nThe mansion is surrounded by cliffs.\nYou must remove the target in the mansion.	[倫札克]\n我們的最終目標就在那裡。\n那棟宅邸被懸崖包圍。\n你必須除掉宅邸裡的目標。
+say	[Renzak]\nI'm going to give you 10 min.\nComplete your task and then wait in the backdoor of the mansion.\nI'll wait for you there.	[倫札克]\n我給你 10 分鐘。\n完成任務後，在宅邸的後門等著。\n我會在那裡等你。
+say	You have to attain our goal and come out of the mansion's backdoor within 10 minutes.\nYou can do it.	你必須在 10 分鐘內達成目標，並從宅邸的後門出來。\n你辦得到的。
+say	You failed.\nYou must succeed.	你失敗了。\n你必須成功。
+say	[Renzak]\nYou have to come out of the mansion's backdoor.\nI'll wait for you.	[倫札克]\n你得從宅邸的後門出來。\n我會等你。
+menu	I got it.	我知道了。
+menu	I'll be ready.	我準備好了。
+say	[Renzak]\nWait a second.\nJust wait until it gets dark.	[倫札克]\n等一下。\n等天黑再說。
+say	[Renzak]\nIt'll be easy to infiltrate because it's covered by the cliff's shadow.	[倫札克]\n有懸崖的陰影掩護，要潛入很容易。
+say	[Renzak]\nYou don't have time to spare.\nYou should prepare for action.	[倫札克]\n你沒有多餘的時間了。\n快準備行動吧。
+say	[Renzak]\nYou look good.\nMe? I've always had the same figure.	[倫札克]\n你看起來不錯。\n我？我一直都是這副模樣。
+say	[Renzak]\nI just wait for guys who will do what I ask.	[倫札克]\n我只是在等願意照我吩咐做事的人。
+say	[Shadow-faced girl]\n......\nThis road is blocked.\nGo back.	[臉色陰沉的女孩]\n……\n這條路不通。\n回去吧。
+say	You don't have to come here.	你不用來這裡。
+say	There is space on the bottom of the old fence.	舊柵欄的底部有個空隙。
+menu	Find another way.	找別的路。
+menu	Climb into the space.	鑽進空隙。
+say	You climb into the narrow space.\nThe hole is blocked with the old barbed-wire entanglements.	你鑽進狹窄的空隙。\n洞口被舊鐵絲網堵住了。
+say	It's a good bush to hide yourself.	這是個很適合藏身的樹叢。
+say	[Priest from Rachel]	[拉赫的祭司]
+say	Are you from the Assassin Guild?	你是刺客公會的人？
+say	[Priest from Rachel]\nThe reason that our organization was dissolved was because of you guys.\nYou are a thorough person?	[拉赫的祭司]\n我們的組織會被瓦解，都是因為你們這些傢伙。\n你就是那個做事徹底的人嗎？
+say	[Priest from Rachel]\nBecause of you, you ruined everything!	[拉赫的祭司]\n都是你，你毀了一切！
+say	[Priest from Rachel]\nYou want to destroy us forever!\nI can't put the Goddess to shame on a dirty Odin!	[拉赫的祭司]\n你們想永遠毀掉我們！\n我不能讓女神在骯髒的奧丁面前蒙羞！
+say	[Priest from Rachel]\nI'll never forgive you!!!\nPagan! Justice will be swift!	[拉赫的祭司]\n我絕不原諒你！！！\n異教徒！正義會迅速降臨！
+say	Who are you?\nGet out of here.	你是誰？\n滾出去。
+say	My peers will come here to settle this affair.\nGo to Mayshell for the report.	我的同伴會來處理善後。\n去向梅雪報告吧。
+say	You finished quickly.\nGood job.	你很快就完成了。\n做得好。
+say	I told you that you have to finish within 10 minutes.\nYou might be exhausted.\nFortunately you are ok.	我說過你必須在 10 分鐘內完成。\n你大概累壞了吧。\n幸好你沒事。
+say	Get the target!\nActually, I'm not supposed to be here. Is something wrong with you?	去解決目標！\n其實我不該在這裡的。你是哪裡有問題嗎？
+say	[Bercasell]	[貝爾卡塞]
+say	I'm so tired...\nYou were sent by Mayshell?\nTell me why you came to see me.	我好累……\n你是梅雪派來的？\n說吧，你為什麼來找我。
+menu	What is a Guillotine Cross?	十字斬首者是什麼？
+menu	I want to be a Guillotine Cross.	我想成為十字斬首者。
+say	[Bercasell]\n.....	[貝爾卡塞]\n……
+say	[Bercasell]\nSo you want to know about the Guillotine Cross?\nGet out!	[貝爾卡塞]\n所以你想知道十字斬首者是什麼？\n滾出去！
+menu	Just tell me...	告訴我就好……
+say	[Bercasell]\nIt's funny that I'm talking to you like this.\nI want to stop you from becoming a Guillotine Cross because of your defiance.	[貝爾卡塞]\n我竟然會這樣跟你說話，真可笑。\n就憑你這種反抗的態度，我就想阻止你成為十字斬首者。
+say	[Bercasell]\nYes, you don't ask questions.\nThat's good. You are qualified. What about being a Guillotine Cross?\nDo you want to be a Guillotine Cross?	[貝爾卡塞]\n對，你不多問。\n很好，你有資格。成為十字斬首者如何？\n你想成為十字斬首者嗎？
+menu	Yes, change my job.	好，幫我轉職。
+menu	I need to think about it.	我需要考慮一下。
+say	[Bercasell]\nYou don't regret it?	[貝爾卡塞]\n你不會後悔吧？
+say	[Bercasell]\nYou can become a living offensive weapon.\nDo you really want to become a Guillotine Cross?	[貝爾卡塞]\n你會成為一件活生生的殺人兵器。\n你真的想成為十字斬首者嗎？
+menu	I need to rethink it.	我需要重新考慮。
+say	I cannot perform the job change.\nPlease remove your mount and try again.	無法進行轉職。\n請先解除騎乘狀態再試一次。
+say	You still have unspent skill points.\nPlease use all your skill points and try again.	你還有尚未使用的技能點數。\n請用完所有技能點數後再試一次。
+say	Is your decision final?\nGood.	你決定了嗎？\n很好。
+say	[Bercasell]\nNow, you are an assassin, yet you are not an assassin anymore.\nYou are in the shadows, but it's different from the other shadows.	[貝爾卡塞]\n現在，你是刺客，卻又不再是刺客了。\n你身處暗影之中，但和其他的影子不同。
+say	[Bercasell]\nYour enemy is everything you can see.\nDon't forget yourself.\nA weight of the blood on your weapons.	[貝爾卡塞]\n你眼中所見的一切都是你的敵人。\n別迷失了自己。\n記住你武器上鮮血的重量。
+say	[Bercasell]\nOk, change your clothes to your new uniform.\nYou are now a Guillotine Cross.	[貝爾卡塞]\n好，換上你的新制服吧。\n你現在是十字斬首者了。
+say	[Bercasell]\nA sword of the shadow...	[貝爾卡塞]\n暗影之劍……
+say	[Bercasell]\nAnd... these are presents to celebrate your becoming a Guillotine Cross.	[貝爾卡塞]\n還有……這些是慶祝你成為十字斬首者的禮物。
+say	[Bercasell]\nYou are prudent. That's a good thing.\nI'll wait for the day that you decide to join us as a Guillotine Cross.	[貝爾卡塞]\n你很謹慎，這是好事。\n我會等你決定以十字斬首者的身分加入我們的那一天。
+say	[Bercasell]\nDon't bother me.	[貝爾卡塞]\n別煩我。
+say	......\nWhat can I do for you?	……\n有什麼事？
+menu	I want to be a Guillotine.	我想成為十字斬首者。
+say	[Bercasell]\nDo you?\nWhat for...?\nOf course, you came here with your own will...	[貝爾卡塞]\n是嗎？\n為了什麼……？\n當然，你是憑自己的意志來這裡的……
+say	[Bercasell]\nGuillotine Cross is an enforcer of the Assassin Guild's laws.\nCan you put a dagger in the back of one of your peers?	[貝爾卡塞]\n十字斬首者是刺客公會律法的執行者。\n你能把匕首刺進同伴的背後嗎？
+say	[Bercasell]\nYou are not ready to do it yet...	[貝爾卡塞]\n你還沒準備好……
+say	Don't pursue only strength.\nYou'll get tired.\nIt's no better than living.\nIf you only seek power...	別只追求力量。\n你會累的。\n那樣比活著好不到哪裡去。\n如果你只追求力量的話……
+say	[Bercasell]\nSomeday, it'll come back to you.\nWell, I'm just a weapon, suppose I have no right to talk about life...	[貝爾卡塞]\n總有一天會報應到你身上。\n算了，我不過是一件武器，大概也沒資格談論人生……
+say	What's going on with Daora?\nWhy are you in here?\nDid I say you could come here?	妲吾拉那邊是怎麼回事？\n你為什麼在這裡？\n我有說你可以進來嗎？
+say	[Bercasell]\nOr did Mayshell send you?\nOr what, are you my fan?\nYou found the wrong place!	[貝爾卡塞]\n還是梅雪派你來的？\n還是怎樣，你是我的粉絲？\n你找錯地方了！
+say	[Bercasell]\nGet out of here now!!!	[貝爾卡塞]\n馬上給我出去！！！
+say	What?\nHey, you aren't supposed to be here!\nGet out now!	什麼？\n喂，你不能待在這裡！\n馬上出去！
+say	Guillotine Cross is an enforcer.\nA living offensive weapon...	十字斬首者是執法者。\n活生生的殺人兵器……
+say	[Bercasell]\nWho is an assassin's natural enemy?\nSwordman? Priest?\nWizard?\nThings of evil in great abundance?	[貝爾卡塞]\n刺客的天敵是誰？\n劍士？祭司？\n巫師？\n數不清的邪惡之物？
+say	[Bercasell]\nNo, an assassin's natural enemy is other assassins.\nThe most threatening thing to us is us.	[貝爾卡塞]\n不，刺客的天敵是其他刺客。\n對我們威脅最大的，就是我們自己。
+say	[Bercasell]\nIn the darkness of the guild, in the shadows we are the Guillotine Crosses.\nWe maintain the law and order within the Assassin Guild.	[貝爾卡塞]\n在公會的黑暗中、在暗影裡的，就是我們十字斬首者。\n我們維護刺客公會內部的法紀。
+say	[Bercasell]\nSometimes we set examples for our peers, sometimes we aim swords at our members' necks in the name of the Guild.\nWe are the Guillotine Cross, the sword of the Assassin Guild.	[貝爾卡塞]\n有時我們是同伴的榜樣，有時則以公會之名把劍抵在成員的脖子上。\n我們是十字斬首者，刺客公會之劍。
+say	[Bercasell]\nWe have the skill to find members who are in the darkness, and you are being way too pushy.	[貝爾卡塞]\n我們有找出藏身黑暗之中的成員的本事，而你實在太咄咄逼人了。
+say	[Bercasell]\nWe have highly advanced combat skills.	[貝爾卡塞]\n我們擁有極為高超的戰鬥技巧。
+say	[Daora]\nHey, there!\nNo trespassing!	[妲吾拉]\n喂，那邊的！\n禁止進入！
+say	 [-----------------------------]\n No trespassing without \n permission. \n I'm not a \n generous person. \n - Mayshell \n [-----------------------------]	[-----------------------------]\n 未經允許 \n 禁止進入。 \n 我可不是 \n 寬宏大量的人。 \n －梅雪 \n [-----------------------------]
+say	You don't have anything to do.	你沒有事要做。
+say	What can I do for you?	有什麼事嗎？
+say	I check the recent situation.\nThe battle situation of storage: {*}\n1 : In progress. 0 : Standby status.	確認目前狀況。\n倉庫的戰鬥狀況：{*}\n1：進行中。0：待機狀態。
+menu	Reset a situation of storage	重設倉庫狀況
+say	Do you wish to reset a situation of storage?\nCheck the inside that there is a person or not, please.	要重設倉庫狀況嗎？\n請先確認裡面有沒有人。
+say	I did nothing.	我什麼都沒做。
+say	Reset a situation of storage.	重設倉庫狀況。
+say	Complete a reset.	重設完成。
+say	A management for mansion is in mansion.	宅邸的管理在宅邸裡。
+say	-_-.	-_-。
+say	Check the recent situation.\nThe battle situation of the mansion is: {*}\n1 : In progress. 0 : Standby status.	確認目前狀況。\n宅邸的戰鬥狀況：{*}\n1：進行中。0：待機狀態。
+menu	Reset the mansion	重設宅邸
+say	Do you want to reset the mansion?\nWith completion a rest all players of inside will be expelled.	要重設宅邸嗎？\n重設完成後，裡面的玩家都會被趕出去。
+say	I don't anything.	我什麼都沒做。
+say	Reset the mansion.	重設宅邸。
+say	Complete a reset of NPC inside.\nThe global var is organized.\nWe start to expel by force.\nJust put the enter button now.	內部 NPC 重設完成。\n全域變數已整理。\n開始強制驅逐。\n現在按下 Enter 鍵即可。
+say	The management of storage is in a storage.	倉庫的管理在倉庫裡。
+say	[Chainheart]	[蔡宜辛]
+say	Living as a Mechanic is tough,\nbut I am happy that I can\nalways do what I want.	當機械工匠的日子很辛苦，\n不過能一直做自己想做的事，\n我很快樂。
+say	There's nothing to say specifically about Mechanics or magic machinery.\nYou would know more about it than anyone now.	關於機械工匠或魔導機械，已經沒什麼特別好說的了。\n現在你應該比任何人都清楚。
+say	[Chainheart]\nContinue to grow your knowledge by experiencing what the world has to offer.	[蔡宜辛]\n繼續體驗這個世界，增長你的知識吧。
+say	What is it? Is that you?\nOh wait, you look quite different than the last time I saw you.\nDid something happen?	什麼事？是你嗎？\n咦，等等，你跟上次見面時看起來差好多。\n發生了什麼事嗎？
+say	[Chainheart]\nAhh! You went to Juperos\nlike I said. As Franklson did.	[蔡宜辛]\n啊！你照我說的\n去了優配擂斯。就像法蘭克森一樣。
+say	[Chainheart]\nIt seems there's no need\nfor more questioning.\nI'm certain that you've gained the knowledge to be a true mechanic.	[蔡宜辛]\n看來已經\n不需要再多問了。\n我很確定你已經學到成為真正機械工匠的知識。
+say	[Chainheart]\nThere's nothing I can say more.\nYou are already a great Mechanic.\nDon't lose your nerves with the\ntitle. The most important thing is that you have the knowledge.	[蔡宜辛]\n我已經沒什麼能再說的了。\n你已經是出色的機械工匠了。\n別被頭銜沖昏了頭，\n最重要的是你擁有的知識。
+say	[Chainheart]\nYou don't seem to be the type to be locked up inside a lab or in a library.\nYou are a type who learns\nby actively participating.	[蔡宜辛]\n你看起來不像是會窩在實驗室或圖書館裡的類型。\n你是那種\n靠親身參與來學習的人。
+say	[Chainheart]\nI like who you are and I think we need that kind of a new blood for our Mechanics.	[蔡宜辛]\n我喜歡你這樣的人，我想我們機械工匠就需要這樣的新血。
+say	[Chainheart]\nScience is seeking and studying things that can be proven logically.\nIronically enough, science usually starts from uncertain theories just like magic.	[蔡宜辛]\n科學是追求並研究能用邏輯證明的事物。\n諷刺的是，科學通常也跟魔法一樣，是從不確定的理論開始的。
+say	[Chainheart]\nAs I said before if the passion and the talent are real there would be no problem!\nCongratulations for walking through a new path as a Mechanic!	[蔡宜辛]\n就像我之前說的，只要熱情和天分是真的，就不會有問題！\n恭喜你以機械工匠的身分踏上新的道路！
+say	[Chainheart]\nThis is a gift that I give to you.\nIf you keep this well, one day\nyou'll be thankful to me.	[蔡宜辛]\n這是我送你的禮物。\n好好保管的話，總有一天\n你會感謝我的。
+say	[Chainheart]\nWell, go. This wide world is\nyour laboratory, everything in\nthis world is going to be your\ntextbook, so let there be a silver lining in the future of Mechanics!	[蔡宜辛]\n好了，去吧。這個廣大的世界\n就是你的實驗室，這世上的\n一切都會成為你的教科書，\n願機械工匠的未來一片光明！
+say	It seems something not enough?	好像還有什麼不夠？
+say	By the way, Franklson is missing.\nHe said that he wanted to study\nand then disappeared.\nWhere could he have gone?	對了，法蘭克森失蹤了。\n他說他想做研究，\n然後就不見了。\n他會跑去哪裡呢？
+say	[Chainheart]\nIf you keep walking the way to being a Mechanic you might bump into him.\nFate works in weird ways friend.	[蔡宜辛]\n只要你繼續走在機械工匠的路上，說不定會碰到他。\n朋友，命運就是這麼奇妙。
+say	[Chainheart]\nAnyway, farewell.	[蔡宜辛]\n總之，再會了。
+say	I think I've done all the explanations, is there anything else you want to know?	我想該說明的都說完了，還有什麼想知道的嗎？
+menu	I want to know more.	我想知道更多。
+say	[Chainheart]\nUm..? You want to know more about magic machinery. Is that it?\nHmm... I told you that you are talented it's difficult.	[蔡宜辛]\n嗯……？你想更了解魔導機械，是嗎？\n嗯……我說過你有天分，但這很難。
+say	[Chainheart]\nWell, you seem talented, so it wouldn't be bad for us if you could become a Mechanic.\nBut unfortunately it doesn't\nwork just like that.	[蔡宜辛]\n嗯，你看起來很有天分，要是你能成為機械工匠，對我們來說也不壞。\n可惜事情沒那麼簡單。
+say	[Chainheart]\nThe mechanic scholars won't just acknowledge you that easily and hand you the knowledge without you showing true effort first.	[蔡宜辛]\n要是你沒先拿出真正的努力，機械工匠的學者們不會輕易認可你，把知識交給你的。
+say	[Chainheart]\nOf course, I'm one of those scholars so I guess I can try to consider you.	[蔡宜辛]\n當然，我也是學者之一，所以我想我可以考慮考慮你。
+say	[Chainheart]\nAnyhow, I just think it's unfair to exclude someone who's talented without any test.	[蔡宜辛]\n總之，我只是覺得連測試都不做就把有天分的人排除在外，太不公平了。
+say	[Chainheart]\nHmm...	[蔡宜辛]\n嗯……
+say	[Chainheart]\nActually, if somebody can't teach you, you can learn by yourself.\nIf someone else can do it then anyone can figure it out for themself too right?	[蔡宜辛]\n其實，要是沒人能教你，你也可以自己學。\n別人辦得到的事，任何人也都能自己摸索出來，對吧？
+say	[Chainheart]\nIt won't be easy but if your passion is strong and your talent is real then there shouldn't be any problems.	[蔡宜辛]\n這不會很容易，不過只要你的熱情夠強、天分是真的，應該就不會有問題。
+say	[Chainheart]\nCome to think of it...\nFranklson developed the\nmagic machinery on his own.\nSo why don't you go to\nthe Ruins of Juperos?	[蔡宜辛]\n說起來……\n法蘭克森是靠自己\n開發出魔導機械的。\n那你何不去\n優配擂斯廢墟看看？
+say	[Chainheart]\nAs I told you before, if your passion and talent are real, you will definitely find something.	[蔡宜辛]\n就像我之前說的，只要你的熱情和天分是真的，一定會有所發現。
+say	[Chainheart]\nFind out the knowledge\nfor yourself like we did.\nDon't just wait around for someone to teach it to you. Show the passion that you claim to have.	[蔡宜辛]\n像我們一樣\n自己去找出知識吧。\n別光是等著別人教你，拿出你說的那份熱情來。
+say	[Chainheart]\nAnyway, whatever your choice might be I expect you to do your best.	[蔡宜辛]\n總之，不管你做出什麼選擇，我都希望你全力以赴。
+say	[Chainheart]\nWhat a strange person.\nI thought that you had what it took to be a true Mechanic.	[蔡宜辛]\n真是個奇怪的人。\n我還以為你有成為真正機械工匠的資質。
+say	Ok let me catch my breath.\nYou must be interested in\nmagic machinery and the\nworld of Mechanics.\nOk, so let me explain.	好，讓我喘口氣。\n你一定對魔導機械\n和機械工匠的世界\n很感興趣吧。\n好，我來說明一下。
+say	[Chainheart]\nMagic machinery was born by a fusion between machines and magic.\nThe two haven't really been connected successfully together until now.	[蔡宜辛]\n魔導機械是機械與魔法融合而誕生的。\n直到現在，這兩者都沒有真正成功結合過。
+say	[Chainheart]\nIf you use the magic machinery, you really have to be familiar with the inner workings of machines.	[蔡宜辛]\n使用魔導機械的話，就必須非常熟悉機械的內部運作。
+say	[Chainheart]\nIt can be used effectively,\nand you don't need to rely on something that's uncertain and unstable as magic, so what can be better than this.	[蔡宜辛]\n它能有效地運用，\n也不必依賴魔法那種不確定又不穩定的東西，還有什麼比這更好的呢。
+say	[Chainheart]\nThe person who invented magic machinery is Franklson, a scholar from the Schwarzwald Republic.	[蔡宜辛]\n發明魔導機械的人，是秀發茲發德共和國的學者法蘭克森。
+say	[Chainheart]\nFranklson discovered an ancient machine in the ^FF0000Ruins of Juperos^000000 and fused it with the power of magic, and that was the beginning.	[蔡宜辛]\n法蘭克森在^FF0000優配擂斯廢墟^000000發現了古代機械，將它與魔法的力量融合，這就是一切的開端。
+say	[Chainheart]\nSo naturally, Franklson named the newborn machine Magic Machinery.	[蔡宜辛]\n所以，法蘭克森自然就把這個新誕生的機械命名為魔導機械。
+say	[Chainheart]\nAnyway, since it hasn't been too well known to other places outside of Juno, the study of Magic Machinery has been progressing since.	[蔡宜辛]\n總之，由於它在朱諾以外的地方還不太為人所知，魔導機械的研究就一直持續到現在。
+say	[Chainheart]\nBecause we've researched\nMagic Machinery endlessly\npeople started calling us ^FF0000Mechanics^000000.\nThe name is self-explanatory\nso it just stuck.	[蔡宜辛]\n因為我們不斷地\n研究魔導機械，\n大家就開始叫我們^FF0000機械工匠^000000。\n這名字一聽就懂，\n所以就這麼叫開了。
+say	[Chainheart]\nHmm. Well I guess I'm done explaining Magic Machinery.\nI want to explain more but it's too technical.\nI don't want to bore you more.	[蔡宜辛]\n嗯，魔導機械我大概說明完了。\n我還想多說一點，不過太專業了。\n我不想讓你更無聊。
+say	[Chainheart]\nAnyway if you become one of us you can form your own definition and explanation of Mechanics yourself.	[蔡宜辛]\n總之，如果你成為我們的一員，就能自己為機械工匠下定義、做說明了。
+say	At a glance, you, seem to be a very versatile person on dealing with various things.\nYou look quite skilled.\nYou can be the one.	乍看之下，你似乎是個能靈活處理各種事情的人。\n看起來很有本事。\n你或許就是那個人。
+say	[Chainheart]\nAh, I didn't introduce myself.\nI am the famous Chainheart.\nI'm a Mechanic.\nWell, actually I'm not that famous.	[蔡宜辛]\n啊，我還沒自我介紹。\n我就是鼎鼎大名的蔡宜辛。\n我是機械工匠。\n嗯，其實我也沒那麼有名啦。
+say	[Chainheart]\nI don't think the word Mechanic\nis familiar to you.\nIn fact, when it comes\nto the description,\nit's a new job that can\nbe explained simply.	[蔡宜辛]\n我想你對「機械工匠」這個詞\n應該不太熟悉。\n事實上，說到它的定義，\n這是一個可以簡單說明的\n新職業。
+say	[Chainheart]\nOne who studies and uses Magic Machinery, that is a Mechanic.	[蔡宜辛]\n研究並使用魔導機械的人，就是機械工匠。
+say	[Chainheart]\nSo, what is the Magic Machinery that a Mechanic studies and uses?\nThat isn't as simple to explain but I'll give it a try.	[蔡宜辛]\n那麼，機械工匠研究和使用的魔導機械究竟是什麼？\n這可沒那麼容易解釋，不過我試試看。
+say	[Chainheart]\nSorry, I'm starting\nto talk too much.\nLet me catch my\nbreath for a while.\nIf you are interested,\nplease talk to me again.	[蔡宜辛]\n抱歉，我開始\n話太多了。\n讓我先喘口氣。\n有興趣的話，\n請再來找我聊。
+say	You look like someone who has a great sense on dealing with stuff.	你看起來是個很會擺弄東西的人。
+say	[Chainheart]\nThat power has been used on\njust dealing with simple things.\nThat isn't going to give\nyou true enjoyment.	[蔡宜辛]\n那份能力一直只用在\n處理簡單的事情上。\n那樣是無法讓你\n體會到真正樂趣的。
+say	[Chainheart]\nRight... If you want to enjoy\ntrue feelings of dealing and\na deep profoundness,\nyou need to handle\n^FF0000Magic Machinery^000000!	[蔡宜辛]\n沒錯……如果你想享受\n真正操控的感覺和\n深奧的境界，\n就需要操縱\n^FF0000魔導機械^000000！
+say	[Chainheart]\nMagic Machinery hasn't been\nin the world long, so recognizing it is not common yet.\nIt's very precise and completely different from anything you've experienced in the world.	[蔡宜辛]\n魔導機械問世還不久，\n所以還沒有普遍為人所知。\n它非常精密，跟你在這世上體驗過的任何東西都完全不同。
+say	[Chainheart]\nYeah, and the ones who deal with magic machinery are called ^FF0000Mechanics^000000.\nI am also the one of those honorable mechanics.	[蔡宜辛]\n對，操縱魔導機械的人就叫做^FF0000機械工匠^000000。\n我也是那些光榮的機械工匠之一。
+say	[Chainheart]\nIt seems like you have what it takes to be a good mechanic.\nHere are the basic requirements.	[蔡宜辛]\n看來你具備成為優秀機械工匠的資質。\n以下是基本條件。
+say	[Chainheart]\nIf you come to me after reaching ^FF0000Base level 99^000000 and ^FF0000Job level 50^000000,\nI will guide you to the world of Mechanics.	[蔡宜辛]\n等你達到^FF0000基本等級 99^000000和^FF0000職業等級 50^000000再來找我，\n我就引導你進入機械工匠的世界。
+say	[Chainheart]\nDon't you also want to become a Mechanic and enjoy true happiness?	[蔡宜辛]\n你難道不想也成為機械工匠，享受真正的幸福嗎？
+say	- Your pack is too heavy. -\n- Lighten your body first -\n- and please try again. -	－你的背包太重了。－\n－請先減輕負重－\n－再試一次。－
+say	[Scholar]	[學者]
+say	How was Juperos?\nI am so scared that I still\ncannot go there.	優配擂斯怎麼樣？\n我還是怕得\n不敢去那裡。
+say	^FF0000You won't be able to reach the destination by walking.\n^FF0000Strong enemies are not the problem here, you just won't be able to get to the destination.\nPlease make yourself at home.^000000	^FF0000光靠走路是到不了目的地的。\n^FF0000問題不在於強大的敵人，而是你根本到不了目的地。\n請把這裡當自己家吧。^000000
+say	[Scholar]\nHowever comfortable it may be,\nI have no intention to go.	[學者]\n不管多舒適，\n我都沒打算去。
+say	[Scholar]\nOkay then, Are you ready\nto go to the midway point\nat Juperos?	[學者]\n那麼，你準備好\n前往優配擂斯的\n中繼點了嗎？
+menu	I am ready!	我準備好了！
+say	[Scholar]\nUh... you are acting so firmly that I regret a little that I haven't gone there.\nShould I have gone there? Uh... It's no use crying over spilled milk!	[學者]\n呃……你這麼果斷，讓我有點後悔自己沒去過那裡。\n我是不是該去一趟呢？呃……覆水難收啦！
+say	[Scholar]\nWell, I'll send you.\nI hope you get\nthe knowledge\nyou wanted.	[學者]\n好吧，我送你過去。\n希望你能得到\n你想要的\n知識。
+say	[Scholar]\nUmm... right. Of course, it's no surprise that you are hesitant.	[學者]\n嗯……也對，你會猶豫也是理所當然的。
+say	[Scholar]\nBut, if you don't take the warp that I open for you, you won't be able to get to the destination.\nPlease don't waste your energy.	[學者]\n不過，如果你不使用我為你開啟的傳送門，就到不了目的地。\n請別白費力氣了。
+say	[Scholar]\nOf course, no matter how comfortable you may be I wouldn't go there.	[學者]\n當然，不管多舒適，我都不會去那裡的。
+say	I am a scholar who came here to research the ruins here in Juperos.	我是來這裡研究優配擂斯遺跡的學者。
+say	[Scholar]\nBut... actually when I try to go further\nI get scared. I can hardly go inside.\nWhat can I do?	[學者]\n可是……其實我一想再往前走\n就害怕，幾乎沒辦法進去。\n該怎麼辦才好？
+say	[Scholar]\nI heard a rumor that humans aren't welcome inside there.\nBut it should be very useful to study the marvelous machines in there.	[學者]\n我聽傳聞說，裡面不歡迎人類。\n不過研究裡面那些不可思議的機械，應該非常有用。
+say	[Scholar]\nUmm? Are you also going to Juperos to get something?\nI have no courage to go in there.\nGood luck to you.	[學者]\n嗯？你也要去優配擂斯拿什麼東西嗎？\n我可沒有進去的勇氣。\n祝你好運。
+say	[Scholar]\nI know the way to get to\nthe midway point and I also have\nall the stuff I need. But I'm just too scared.	[學者]\n我知道怎麼到\n中繼點，需要的東西\n也都準備好了。可是我實在太害怕了。
+say	[Scholar]\nSo if you want, I'll send you\nto Juperos. Mr. Elder Scholar\nhas told me how to warp to\nthe midway point to Juperos.	[學者]\n所以如果你願意，我可以送你\n去優配擂斯。老學者先生\n教過我怎麼傳送到\n優配擂斯的中繼點。
+say	[Scholar]\nIt is true that it becomes easy\nbut you can't help the fear\nit's too bad. Anyway if you are\nready to go please tell me.	[學者]\n雖然確實變得輕鬆了，\n但恐懼還是揮之不去，\n真是太糟了。總之，\n準備好出發就告訴我吧。
+say	[?]	[？]
+say	I've lost my body and all that's left is my spirit in this place.\nI will live and die here in Juperos forever...	我失去了肉體，只剩下靈魂留在這個地方。\n我將永遠在優配擂斯這裡生存、死去……
+say	That appearance... Is it so? You also gained the knowledge.\nWhen the future is full of possibilities...\nAn attitude of a pure child\nlike you can do anything...	那副模樣……是嗎？你也得到知識了。\n當未來充滿可能……\n像你這樣純真孩子的心態，\n什麼都辦得到……
+say	[?]\nCome to think of it now the most precious thing right now might be getting confidence rather than knowledge itself...	[？]\n現在想想，此刻最珍貴的，或許不是知識本身，而是得到自信……
+say	[?]\nPlease don't make any\nfaults from now on as I did.\nI hope you get knowledge\nby yourself someday.	[？]\n從今以後，請別再\n犯下我犯過的錯。\n希望有一天你能\n靠自己獲得知識。
+say	[?]\nWell then go back, find a human who knows of magic machinery and show evidence that you've gained the knowledge...	[？]\n那麼回去吧，找一個懂魔導機械的人，證明你已經獲得了知識……
+say	[?]\nI'm the one who lost my body\nand my spirits are disrupted\nI'm restricted to this place, Juperos... I will live and die with Juperos\nForever...	[？]\n我失去了肉體，\n靈魂也支離破碎，\n被困在這個地方，優配擂斯……我將與優配擂斯一同生存、死去\n直到永遠……
+say	[?]\nMy name... name is... Fr...	[？]\n我的名字……名字是……法……
+say	Talented one.\nMake sure there are\nno enemies around.\nIf you focus on me,\nyou might get attacked.	有天分的人啊。\n先確定周圍\n沒有敵人。\n要是專心聽我說話，\n你可能會遭到攻擊。
+menu	Well then, later.	那就下次吧。
+menu	Focus.	專心聽。
+say	[?]\nI was once a human scholar.\nI wanted to know the limitation of science that humankind didn't know of, so I learned a lot of things, studied,\nand searched...	[？]\n我曾經是人類的學者。\n我想知道人類所不知道的科學極限，所以學了很多東西、做研究，\n不斷探索……
+say	[?]\nThat's when I discovered, the uncertain magical power.	[？]\n就在那時，我發現了那不確定的魔法力量。
+say	[?]\nThe thing, with uncertain magic is that it is highly unstable and unpredictable.\nDuring my studies I encountered a pocket of highly volatile magic.	[？]\n不確定的魔法，問題就在於它極不穩定又難以預測。\n在研究途中，我碰上了一團極不穩定的魔法。
+say	[?]\nThe only memories I have are from that day forward.\nI've been trapped here since.	[？]\n我只剩下從那天以後的記憶。\n從那時起我就被困在這裡了。
+say	[?]\nJuperos is all that I know now.\nI'm going to die here.	[？]\n現在我只知道優配擂斯。\n我將會死在這裡。
+say	[?]\nI don't know who you are...\nI won't bother to know if you\nwant to gain some knowledge\nfind someone who cares.	[？]\n我不知道你是誰……\n也懶得知道。如果你想\n獲得知識，\n就去找願意理你的人吧。
+say	[?]\nKnowledge isn't obtained from others. It is found through one's own efforts.\nFind your own knowledge path.	[？]\n知識不是從別人那裡得來的，而是靠自己的努力找到的。\n去找你自己的求知之路吧。
+say	Juperos... I...\nJuperos... What I want\nexists all in here...\nThe power of science...the paradise of machines...	優配擂斯……我……\n優配擂斯……我想要的\n全都在這裡……\n科學的力量……機械的樂園……
+menu	Well then, later	那就下次吧
+menu	Focus	專心聽
+say	[?]\nWhen I had a body\nI wanted to prove the\nexcellence of science\nto the ones who only believe\nsuch occult things...	[？]\n我還有肉體的時候，\n想向那些只相信\n神秘學的人\n證明科學的\n優越……
+say	[?]\nI wanted to use the power of\nmagic as a reasonable form\nwhich is visible. With stronger\nresults, I wanted to control\nthe power of magic by\nusing science....	[？]\n我想讓魔法的力量\n以合理、看得見的\n形式運用。我想用科學\n控制魔法的力量，\n得到更強大的\n成果……
+say	[?]\nI wanted to show that science\nis excellent to control magic\nlike the occult. I studied a lot\nof things and agonized over\nmaking science and magic\nco-exist.	[？]\n我想證明科學\n足以駕馭魔法這種\n神秘學。我研究了許多\n東西，為了讓科學與魔法\n共存而苦思不已。
+say	[?]\nMy research led me here,\nJuperos. In this place there\nare many products of science\nthat could stimulate a scholar's\nbrain...	[？]\n我的研究將我帶到了這裡，\n優配擂斯。這個地方有\n許多能刺激學者頭腦的\n科學產物……
+say	[?]\nI found that it was possible to join the power of magic with science.\nEven if it wasn't perfect, it appealed enough to the other scholars...	[？]\n我發現魔法的力量是可以和科學結合的。\n雖然還不完美，但已經足以吸引其他學者……
+say	[?]\nThe recent events of the world have created a confusion so my research hasn't been shared with the rest of the world.	[？]\n最近世上發生的種種事件造成了混亂，所以我的研究沒能分享給世人。
+say	[?]\nSo... I came back to Juperos to continue my investigation of science and magic.	[？]\n所以……我回到優配擂斯，繼續研究科學與魔法。
+say	I want to know more about the knowledge...\nthe features of humans...\nThe things to be done first and later...\nThe door of truth will later...	我想知道更多知識……\n人類的特質……\n該先做的事和之後的事……\n真理之門之後會……
+say	[?]\nI wasn't satisfied with my success so I came back here time and time again.	[？]\n我不滿足於自己的成就，所以一次又一次回到這裡。
+say	[?]\nWhen I stepped on the foothold of this statue, the energy I had gathered and learned was absorbed.	[？]\n當我踏上這座雕像的踏板時，我累積並學到的能量都被吸走了。
+say	[?]\nBut, with that energy being absorbed, I began to gain knowledge that I never knew previously.	[？]\n可是，隨著能量被吸走，我開始獲得以前從不知道的知識。
+say	[?]\nBut it came at a price. With the knowledge I started losing my humanity.\nI lost my body and the only thing I had was my spirit.	[？]\n但這是有代價的。得到知識的同時，我開始失去人性。\n我失去了肉體，只剩下靈魂。
+say	[?]\nI don't regret gaining the knowledge. All I wish is that I could have my body back.	[？]\n我不後悔得到知識，只希望能取回我的肉體。
+say	[?]\nAfter I had poured my energy into the statue, I figured that I could move my energy to different statues.	[？]\n把能量注入雕像之後，我發現自己可以把能量移到其他雕像上。
+say	-Suddenly I feel power is-\n-escaping my whole body-\n-What is happening?-	－突然覺得力量－\n－從全身流失－\n－發生了什麼事？－
+say	-Find the door of truth-\n-it is the source of the-\n-power drain.-	－去找真理之門－\n－那就是力量流失的－\n－源頭。－
+say	-Suddenly, an unidentified-\n-voice is ringing in my head-\n-What is it?-	－突然有個不明的－\n－聲音在腦中迴響－\n－那是什麼？－
+say	-Handling machines-\n-absorbing magic power-\n-a sacrificial offering-\n-the statue of a human.-	－操縱機械－\n－吸收魔力－\n－獻上祭品－\n－人類的雕像。－
+say	-Most certain of all is that-\n-I started to feel the urge-\n-to go to the door of truth.-	－最確定的是－\n－我開始有股衝動－\n－想去真理之門。－
+say	-Suddenly I feel power is-\n-escaping from my body-\n-What is happening?-	－突然覺得力量－\n－從身體流失－\n－發生了什麼事？－
+say	-I had a feeling that power-\n-has been draining out,-\n-but now, I do not-\n-feel anything.-	－我原本感覺力量－\n－不斷流失，－\n－但現在－\n－什麼也感覺不到了。－
+say	-Go to the south of-\n-the foothold quickly.-	－快去－\n－踏板的南邊。－
+say	-I feel my senses-\n-are returning to me.-	－我感覺自己的知覺－\n－漸漸恢復了。－
+say	-I think that I am becoming-\n-the sacrificial offering.-	－我覺得自己正在－\n－變成祭品。－
+say	-Once again a voice rings out-\n-in my head. This time it is-\n-different than before, it is a-\n-voice of an impressive person.-	－腦中再次響起－\n－一個聲音。這次和－\n－之前不同，是個－\n－令人印象深刻的聲音。－
+say	I know you came this far because you want the knowledge.\nHumans are weak animals\nand any sacrifice is a hard\ndecision for them to make.	我知道你是為了追求知識才來到這裡。\n人類是軟弱的動物，\n任何犧牲對他們來說\n都是艱難的決定。
+say	But you are lacking something to pass through this door of truth.\nThrough this door is knowledge above all human thinking.	但你還缺少通過這扇真理之門的條件。\n這扇門的另一邊，是超越人類一切思考的知識。
+say	It won't harm a human's mind if it doesn't surpass your brain capacity.	只要不超過你頭腦的容量，就不會傷害人類的心智。
+say	Try to put your body onto the foothold of knowledge at the south.	試著把身體站到南邊的知識踏板上。
+say	If the knowledge suits you, you'll be able to obtain it without becoming a sacrificial offering.\nIf you are unqualified, you will lose your body as a sacrifice.	如果知識適合你，你就能在不成為祭品的情況下得到它。\n如果你不夠格，就會失去肉體成為祭品。
+say	When you are qualified, you will be able to pass through the door of truth.\nTill that day, don't lose yourself.	等你有資格時，就能通過真理之門。\n在那一天到來之前，別迷失了自己。
+say	-I can't hear any voices-\n-anymore and I can't feel-\n-anything in this place.-	－再也聽不到－\n－任何聲音，在這個地方－\n－也感覺不到任何東西。－
+say	-As the ringing voice in my-\n-head instructed, let's go to-\n-the southern foothold.-	－照腦中迴響的－\n－聲音所說，前往－\n－南邊的踏板吧。－
+say	-The moment I stepped on-\n-the foothold the voice-\n-didn't come into my brain-\n-rather new knowledge-\n-came in naturally.-	－踏上踏板的瞬間，－\n－聲音並沒有傳進腦中，－\n－取而代之的是新的知識－\n－自然而然地－\n－湧了進來。－
+say	-Almost instantaneously-\n-you gained all of the-\n-knowledge that you need-\n-to know about mechanics-\n-and magic machinery.-	－幾乎在一瞬間，－\n－你就獲得了－\n－關於機械工匠與－\n－魔導機械－\n－所需的一切知識。－
+say	-This amount of knowledge-\n-is enough. Let's get finished-\n-and find a way out.-	－這些知識－\n－已經足夠了。把事情了結，－\n－找條出路吧。－

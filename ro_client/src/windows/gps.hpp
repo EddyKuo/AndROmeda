@@ -1,0 +1,151 @@
+#pragma once
+
+#include "windows/navigation.hpp"
+#include "windows/world_info_db.hpp"
+
+#include "ro/gat.hpp"
+
+#include <cstdint>
+#include <optional>
+#include <set>
+#include <string>
+#include <vector>
+
+// GPS (docs/development/ro-client-features/gps.md): follows a Navigator
+// route by itself. Each step on the hero's map is walked in short pieces;
+// a portal is simply walked into; a Kafra step walks up to the Kafra
+// Employee, talks to her and answers the script's pages and menus
+// (rathena npc/kafras/functions_kafras.txt F_Kafra -> "Use Teleport
+// Service" -> F_KafTele destination menu), so the server warps the hero and
+// takes the fee. The route only uses walking links and the Kafra teleport
+// links of Navi_Link (type 204, "卡普拉" in the label) whose destination
+// the Kafra menu names (kafra_menu_name).
+//
+// No GL, SDL or packets here: the client gives a View each frame and the
+// dialog packets (on_dialog) and carries out the Commands tick() returns
+// (app/client_gps.cpp).
+class Gps {
+public:
+    enum class Phase { off, walking, kafra_walk, talking, warping };
+    struct Npc {
+        std::uint32_t id = 0;
+        std::string name; // the name shown and the server's name, joined
+        int x = 0, y = 0;
+    };
+    // What the client sees this frame.
+    struct View {
+        double now_ms = 0;
+        std::string map;
+        ro::GridPoint cell{};
+        bool ready = true;   // the map is loaded and the server takes requests
+        bool walking = false; // the hero is moving
+        bool dead = false;
+        const ro::GatMap* gat = nullptr;
+        std::vector<Npc> npcs;
+        bool dialog_open = false; // the NPC window
+        std::uint32_t dialog_npc = 0;
+    };
+    // One NPC dialog packet: the server's text (options as sent, ':'
+    // split) and the options as the window shows them (twRO Chinese).
+    struct Dialog {
+        enum class Kind { say, next, close, menu, input, clear } kind = Kind::say;
+        std::uint32_t npc = 0;
+        std::string message;
+        std::vector<std::string> options, shown;
+    };
+    struct Command {
+        enum class Kind {
+            walk,        // CZ_REQUEST_MOVE to cell
+            talk,        // CZ_CONTACTNPC npc
+            next,        // CZ_REQ_NEXT_SCRIPT
+            choose,      // CZ_CHOOSE_MENU choice (1-based)
+            cancel_menu, // CZ_CHOOSE_MENU 0xff
+            close,       // CZ_CLOSE_DIALOG (the answer to ZC_CLOSE_DIALOG)
+            hide_window  // the script ended by warping: only the window goes
+        } kind = Kind::walk;
+        ro::GridPoint cell{};
+        std::uint32_t npc = 0;
+        int choice = 0;
+    };
+
+    // Starts on the Navigator's current target (navi.active()): plans again
+    // from (map, cell) with the GPS links. False (and a message) when there
+    // is no target or no route.
+    bool start(Navigator& navi, const WorldInfoDb& db, const std::string& map, ro::GridPoint cell, double now_ms);
+    // Stops with a chat message (empty: none). The route stays on the
+    // minimap; the GPS link filter is taken off the Navigator.
+    void stop(Navigator& navi, const std::string& message);
+    // The player moved the hero (a ground click, an attack, a pick-up).
+    void player_moved(Navigator& navi);
+    void on_dialog(const Dialog& dialog);
+    std::vector<Command> tick(Navigator& navi, const WorldInfoDb& db, const View& view);
+
+    [[nodiscard]] bool active() const { return phase_ != Phase::off; }
+    [[nodiscard]] Phase phase() const { return phase_; }
+    [[nodiscard]] static const char* phase_name(Phase phase);
+    // The status line ("GPS：走向卡普拉職員"); empty while off.
+    [[nodiscard]] const std::string& status() const { return status_; }
+    [[nodiscard]] const std::string& last_message() const { return last_message_; }
+    [[nodiscard]] std::uint32_t kafra() const { return talk_npc_; }
+    [[nodiscard]] int talk_stage() const { return stage_; }
+    [[nodiscard]] const std::set<std::uint32_t>& skipped_links() const { return banned_; }
+    [[nodiscard]] std::optional<ro::GridPoint> walk_target() const { return sent_; }
+
+    // Chat lines for the client (drained by the caller).
+    std::vector<std::string> messages;
+    unsigned version = 0; // changes with the phase / status (redraw)
+
+    // The Kafra teleport menu name of a map (functions_kafras.txt F_KafTele:
+    // `if (@wrpD$[.@j] == "Izlude") warp "izlude", ...`); empty when no
+    // Kafra menu leads there.
+    [[nodiscard]] static std::string kafra_menu_name(const std::string& map);
+    // The menu entry (0-based) for a destination: "Izlude -> 600 z" as the
+    // server sends it, or the shown option starting with the map's twRO
+    // name (Navi_Map); -1 when none.
+    [[nodiscard]] static int destination_option(const std::vector<std::string>& options,
+                                                const std::vector<std::string>& shown, const std::string& map,
+                                                const std::string& display);
+    // "Use Teleport Service" (F_Kafra menu) or its twRO text 使用傳送服務.
+    [[nodiscard]] static int teleport_option(const std::vector<std::string>& options,
+                                             const std::vector<std::string>& shown);
+    // A Kafra Employee: "Kafra" in the server's name or 卡普拉 in twRO's.
+    [[nodiscard]] static bool is_kafra(const std::string& name);
+    // Whether GPS may use a Navi_Link (walking, or a Kafra teleport it can drive).
+    [[nodiscard]] static bool usable_link(const WorldInfoDb::Link& link);
+
+private:
+    bool replan(Navigator& navi, const WorldInfoDb& db, const std::string& map, ro::GridPoint cell);
+    void set_status(std::string text);
+    static std::optional<ro::GridPoint> side_step(const ro::GatMap& gat, ro::GridPoint hero, ro::GridPoint refused, int n);
+    void say(const std::string& text);
+    std::vector<Command> drive_dialog(Navigator& navi, const View& view);
+
+    Phase phase_ = Phase::off;
+    std::string status_, last_message_, map_;
+    std::set<std::uint32_t> banned_; // Navi_Link ids with no Kafra there
+    // Walking.
+    std::optional<ro::GridPoint> sent_;
+    double sent_ms_ = -1e12, moved_ms_ = 0, near_ms_ = -1, unreachable_ms_ = -1;
+    ro::GridPoint last_cell_{};
+    // A walk the server ignored (its map differs from the client's .gat:
+    // rathena drops a request whose path is over 14 cells without a straight
+    // line, unit_walktoxy OFFICIAL_WALKPATH): where the hero stood when it was
+    // sent, how much shorter the next piece is (0: 14 cells, then 7, 3, 1),
+    // and, once one-cell pieces fail too, which side step to try.
+    ro::GridPoint sent_from_{};
+    int shrink_ = 0, side_ = 0;
+    // Standing at the nearest cell to a portal the client thinks is blocked:
+    // since when, and which cell round the portal to ask for next.
+    double at_portal_ms_ = -1;
+    int portal_try_ = 0, portal_step_ = -1;
+    // Talking: the Kafra, how far the script got (0 asked nothing yet,
+    // 1 chose the teleport service, 2 chose the destination), the packet
+    // waiting for an answer and when it came.
+    std::uint32_t talk_npc_ = 0;
+    int stage_ = 0;
+    std::string destination_, destination_display_;
+    std::optional<Dialog> pending_;
+    std::vector<std::string> said_; // lines of the current page (server text)
+    double talk_ms_ = 0, pending_ms_ = 0, chose_ms_ = 0;
+    bool seen_dialog_ = false;
+};

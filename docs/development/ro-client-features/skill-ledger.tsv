@@ -1,0 +1,1138 @@
+skill_id	aegis	job	cast_on	status	last_class	last_reason	last_run	cast_at	shot	notes
+1	NV_BASIC	Novice	passive	done	passive		full2	2026-12-07T09:00:00		
+142	NV_FIRSTAID	Novice	self	done	effect		full2	2026-12-07T10:10:00	shots/0_142_NV_FIRSTAID.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+143	NV_TRICKDEAD	Novice	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-08T20:01:20	shots/0_143_NV_TRICKDEAD.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [client] EFST 29（TRICKDEAD）開啟時播倒地動作、解除時站起（online_units.cpp；roBrowserLegacy Entity.js 的 TRICKDEAD 處理） / [effect] 截圖 0_143_NV_TRICKDEAD.png：角色倒地；SkillEffect.js 沒列這個技能
+2	SM_SWORD	Swordman	passive	done	passive		full2	2026-12-07T09:00:00		
+3	SM_TWOHAND	Swordman	passive	done	passive		full2	2026-12-07T09:00:00		
+4	SM_RECOVERY	Swordman	passive	done	passive		full2	2026-12-07T09:00:00		
+5	SM_BASH	Swordman	enemy	done	effect		full2	2026-12-07T09:00:00	shots/1_5_SM_BASH.png	
+6	SM_PROVOKE	Swordman	enemy	server	noeffect	沒播 SkillEffect.js 列的 67	full2	2026-12-07T09:00:00	shots/1_6_SM_PROVOKE.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+7	SM_MAGNUM	Swordman	self	done	effect		full2	2026-12-07T09:00:00	shots/1_7_SM_MAGNUM.png	
+8	SM_ENDURE	Swordman	self	done	effect		full2	2026-12-07T09:00:00	shots/1_8_SM_ENDURE.png	
+144	SM_MOVINGRECOVERY	Swordman	passive	done	passive		full2	2026-12-07T09:00:00		
+145	SM_FATALBLOW	Swordman	passive	done	passive		full2	2026-12-07T09:00:00		
+146	SM_AUTOBERSERK	Swordman	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-08T20:01:26	shots/1_146_SM_AUTOBERSERK.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [effect] 截圖 1_146_SM_AUTOBERSERK.png：頭上技能名稱和狀態圖示 132；SkillEffect.js 沒列，rustnarok 也沒有
+9	MG_SRECOVERY	Magician	passive	done	passive		full2	2026-12-07T09:00:00		
+10	MG_SIGHT	Magician	self	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-08T01:26:36	shots/2_10_MG_SIGHT.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效 / [client] 火狩（MG_SIGHT）靠 option 0x1 顯示，同 24 的修法播 EF_SIGHT 22（option_effects.hpp）；2026-12-08 重測播出 22
+11	MG_NAPALMBEAT	Magician	enemy	done	effect		full2	2026-12-07T09:00:00	shots/2_11_MG_NAPALMBEAT.png	
+12	MG_SAFETYWALL	Magician	ground	done	effect		full2	2026-12-07T09:00:00	shots/2_12_MG_SAFETYWALL.png	
+13	MG_SOULSTRIKE	Magician	enemy	done	effect		full2	2026-12-07T09:00:00	shots/2_13_MG_SOULSTRIKE.png	
+14	MG_COLDBOLT	Magician	enemy	done	effect		full2	2026-12-07T09:00:00	shots/2_14_MG_COLDBOLT.png	
+15	MG_FROSTDIVER	Magician	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/2_15_MG_FROSTDIVER.png	
+16	MG_STONECURSE	Magician	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/2_16_MG_STONECURSE.png	
+17	MG_FIREBALL	Magician	enemy	done	effect		full2	2026-12-07T09:00:00	shots/2_17_MG_FIREBALL.png	
+18	MG_FIREWALL	Magician	ground	done	effect		full2	2026-12-07T09:00:00	shots/2_18_MG_FIREWALL.png	
+19	MG_FIREBOLT	Magician	enemy	done	effect		full2	2026-12-07T09:00:00	shots/2_19_MG_FIREBOLT.png	
+20	MG_LIGHTNINGBOLT	Magician	enemy	done	effect		full2	2026-12-07T09:00:00	shots/2_20_MG_LIGHTNINGBOLT.png	
+21	MG_THUNDERSTORM	Magician	ground	done	effect		full2	2026-12-07T09:00:00	shots/2_21_MG_THUNDERSTORM.png	
+157	MG_ENERGYCOAT	Magician	self	done	effect		full2	2026-12-07T10:10:00	shots/2_157_MG_ENERGYCOAT.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+43	AC_OWL	Archer	passive	done	passive		full2	2026-12-07T09:00:00		
+44	AC_VULTURE	Archer	passive	done	passive		full2	2026-12-07T09:00:00		
+45	AC_CONCENTRATION	Archer	self	done	effect		full2	2026-12-07T09:00:00	shots/3_45_AC_CONCENTRATION.png	
+46	AC_DOUBLE	Archer	enemy	done	effect		full2	2026-12-07T09:00:00	shots/3_46_AC_DOUBLE.png	
+47	AC_SHOWER	Archer	ground	done	effect		full2	2026-12-07T09:00:00	shots/3_47_AC_SHOWER.png	
+147	AC_MAKINGARROW	Archer	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-08T20:01:32	shots/3_147_AC_MAKINGARROW.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] 施放前補材料 Jellopy 909×5（skill_sweep_combo.cpp list_materials；rathena db/create_arrow_db.yml） / [effect] 截圖 3_147_AC_MAKINGARROW.png：伺服器送來製作清單（Jellopy）並開出選擇視窗；SkillEffect.js 沒列
+148	AC_CHARGEARROW	Archer	enemy	done	effect		full2	2026-12-07T10:10:00	shots/3_148_AC_CHARGEARROW.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+22	AL_DP	Acolyte	passive	done	passive		full2	2026-12-07T09:00:00		
+23	AL_DEMONBANE	Acolyte	passive	done	passive		full2	2026-12-07T09:00:00		
+24	AL_RUWACH	Acolyte	self	done	noeffect	沒播 SkillEffect.js 列的 1	full2	2026-12-08T01:26:36	shots/4_24_AL_RUWACH.png	[effect] 跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId / [client] 光獵靠 option 0x2000 顯示，不在技能封包；client 改成 option 開啟時播 EF_RUWACH 33、關閉時拿掉（option_effects.hpp，roBrowserLegacy Entity.js onEntityOptionChange）。2026-12-08 重測播出 33，截圖有藍光繞身。分類器期待的 1 是 hitEffectId，roBrowserLegacy 只在傷害封包播（EffectManager.js spamSkillHit），光獵沒有傷害，所以不算缺
+25	AL_PNEUMA	Acolyte	ground	done	effect		full2	2026-12-07T09:00:00	shots/4_25_AL_PNEUMA.png	
+26	AL_TELEPORT	Acolyte	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/4_26_AL_TELEPORT.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+27	AL_WARP	Acolyte	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4_27_AL_WARP.png	
+28	AL_HEAL	Acolyte	both	done	effect		full2	2026-12-07T09:00:00	shots/4_28_AL_HEAL_ally.png	
+29	AL_INCAGI	Acolyte	both	done	effect		full2	2026-12-07T09:00:00	shots/4_29_AL_INCAGI_ally.png	
+30	AL_DECAGI	Acolyte	enemy	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4_30_AL_DECAGI.png	
+31	AL_HOLYWATER	Acolyte	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4_31_AL_HOLYWATER.png	
+32	AL_CRUCIS	Acolyte	self	done	effect		full2	2026-12-07T09:00:00	shots/4_32_AL_CRUCIS.png	
+33	AL_ANGELUS	Acolyte	self	done	effect		full2	2026-12-07T09:00:00	shots/4_33_AL_ANGELUS.png	
+34	AL_BLESSING	Acolyte	both	done	effect		full2	2026-12-07T09:00:00	shots/4_34_AL_BLESSING_ally.png	
+35	AL_CURE	Acolyte	both	done	effect		full2	2026-12-07T09:00:00	shots/4_35_AL_CURE_ally.png	
+156	AL_HOLYLIGHT	Acolyte	enemy	done	effect		full2	2026-12-07T10:10:00	shots/4_156_AL_HOLYLIGHT.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+36	MC_INCCARRY	Merchant	passive	done	passive		full2	2026-12-07T09:00:00		
+37	MC_DISCOUNT	Merchant	passive	done	passive		full2	2026-12-07T09:00:00		
+38	MC_OVERCHARGE	Merchant	passive	done	passive		full2	2026-12-07T09:00:00		
+39	MC_PUSHCART	Merchant	passive	done	passive		full2	2026-12-07T09:00:00		
+40	MC_IDENTIFY	Merchant	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/5_40_MC_IDENTIFY.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+41	MC_VENDING	Merchant	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/5_41_MC_VENDING.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+42	MC_MAMMONITE	Merchant	enemy	done	effect		full2	2026-12-07T09:00:00	shots/5_42_MC_MAMMONITE.png	
+153	MC_CARTREVOLUTION	Merchant	enemy	done	effect		full2	2026-12-07T10:10:00	shots/5_153_MC_CARTREVOLUTION.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+154	MC_CHANGECART	Merchant	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-08T20:01:20	shots/5_154_MC_CHANGECART.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [effect] 截圖 5_154_MC_CHANGECART.png：開出換手推車視窗；SkillEffect.js 沒列
+155	MC_LOUD	Merchant	self	done	effect		full2	2026-12-07T10:10:00	shots/5_155_MC_LOUD.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+2544	MC_CARTDECORATE	Merchant	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-08T20:01:20	shots/5_2544_MC_CARTDECORATE.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [effect] 截圖 5_2544_MC_CARTDECORATE.png：開出手推車裝飾視窗；SkillEffect.js 沒列
+48	TF_DOUBLE	Thief	passive	done	passive		full2	2026-12-07T09:00:00		
+49	TF_MISS	Thief	passive	done	passive		full2	2026-12-07T09:00:00		
+50	TF_STEAL	Thief	enemy	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/6_50_TF_STEAL.png	
+51	TF_HIDING	Thief	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/6_51_TF_HIDING.png	[effect] 隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+52	TF_POISON	Thief	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/6_52_TF_POISON.png	
+53	TF_DETOXIFY	Thief	both	done	effect		full2	2026-12-07T09:00:00	shots/6_53_TF_DETOXIFY_ally.png	
+149	TF_SPRINKLESAND	Thief	enemy	done	effect		full2	2026-12-07T10:10:00	shots/6_149_TF_SPRINKLESAND.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+150	TF_BACKSLIDING	Thief	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-08T20:01:26	shots/6_150_TF_BACKSLIDING.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [effect] 截圖 6_150_TF_BACKSLIDING.png：角色從 (190,173) 退到 (190,168)；SkillEffect.js 沒列
+151	TF_PICKSTONE	Thief	self	done	noeffect	SkillEffect.js 沒列這個技能、有數字	full2	2026-12-08T20:01:26	shots/6_151_TF_PICKSTONE.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [effect] 截圖 6_151_TF_PICKSTONE.png：撿到石頭 7049，有撿東西的動作；SkillEffect.js 沒列
+152	TF_THROWSTONE	Thief	enemy	done	effect		full2	2026-12-07T10:10:00	shots/6_152_TF_THROWSTONE.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+55	KN_SPEARMASTERY	Knight	passive	done	passive		full2	2026-12-07T09:00:00		
+56	KN_PIERCE	Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/7_56_KN_PIERCE.png	
+57	KN_BRANDISHSPEAR	Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/7_57_KN_BRANDISHSPEAR.png	
+58	KN_SPEARSTAB	Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/7_58_KN_SPEARSTAB.png	
+59	KN_SPEARBOOMERANG	Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/7_59_KN_SPEARBOOMERANG.png	
+60	KN_TWOHANDQUICKEN	Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/7_60_KN_TWOHANDQUICKEN.png	
+61	KN_AUTOCOUNTER	Knight	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/7_61_KN_AUTOCOUNTER.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+62	KN_BOWLINGBASH	Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/7_62_KN_BOWLINGBASH.png	
+63	KN_RIDING	Knight	passive	done	passive		full2	2026-12-07T09:00:00		
+64	KN_CAVALIERMASTERY	Knight	passive	done	passive		full2	2026-12-07T09:00:00		
+495	KN_ONEHAND	Knight	self	done	effect		full2	2026-12-07T10:56:30	shots/7_495_KN_ONEHAND.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self / [sweep] SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+1001	KN_CHARGEATK	Knight	enemy	done	effect		full2	2026-12-07T10:56:30	shots/7_1001_KN_CHARGEATK.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+54	ALL_RESURRECTION	Priest	both	server	noresponse		full2	2026-12-07T09:00:00	shots/8_54_ALL_RESURRECTION_ally.png	[server] 需要已死亡的玩家目標（resurrection.cpp:35、valleyofdeath.cpp:17）
+65	PR_MACEMASTERY	Priest	passive	done	passive		full2	2026-12-07T09:00:00		
+66	PR_IMPOSITIO	Priest	self	done	effect		full2	2026-12-07T09:00:00	shots/8_66_PR_IMPOSITIO.png	
+67	PR_SUFFRAGIUM	Priest	self	done	effect		full2	2026-12-07T09:00:00	shots/8_67_PR_SUFFRAGIUM.png	
+68	PR_ASPERSIO	Priest	both	done	effect		full2	2026-12-07T09:00:00	shots/8_68_PR_ASPERSIO_ally.png	
+69	PR_BENEDICTIO	Priest	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/8_69_PR_BENEDICTIO.png	
+70	PR_SANCTUARY	Priest	ground	done	effect		full2	2026-12-07T09:00:00	shots/8_70_PR_SANCTUARY.png	
+71	PR_SLOWPOISON	Priest	both	done	effect		full2	2026-12-07T09:00:00	shots/8_71_PR_SLOWPOISON_ally.png	
+72	PR_STRECOVERY	Priest	both	done	effect		full2	2026-12-07T09:00:00	shots/8_72_PR_STRECOVERY_ally.png	
+73	PR_KYRIE	Priest	both	done	effect		full2	2026-12-07T09:00:00	shots/8_73_PR_KYRIE_ally.png	[sweep] 特效有播，只是被算在詠唱期間；fx-rest 改了分類，重新產生報表即可（skill_sweep.py classify）
+74	PR_MAGNIFICAT	Priest	self	done	effect		full2	2026-12-07T09:00:00	shots/8_74_PR_MAGNIFICAT.png	
+75	PR_GLORIA	Priest	self	done	effect		full2	2026-12-07T09:00:00	shots/8_75_PR_GLORIA.png	
+76	PR_LEXDIVINA	Priest	enemy	done	effect		full2	2026-12-07T09:00:00	shots/8_76_PR_LEXDIVINA.png	
+77	PR_TURNUNDEAD	Priest	enemy	server	noeffect	沒播 SkillEffect.js 列的 152、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/8_77_PR_TURNUNDEAD.png	[server] 需要不死屬性目標（turnundead.cpp:14）
+78	PR_LEXAETERNA	Priest	enemy	done	effect		full2	2026-12-07T09:00:00	shots/8_78_PR_LEXAETERNA.png	
+79	PR_MAGNUS	Priest	ground	done	effect		full2	2026-12-07T09:00:00	shots/8_79_PR_MAGNUS.png	
+1014	PR_REDEMPTIO	Priest	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T10:10:00	shots/8_1014_PR_REDEMPTIO.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+80	WZ_FIREPILLAR	Wizard	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/9_80_WZ_FIREPILLAR.png	
+81	WZ_SIGHTRASHER	Wizard	self	done	effect		full2	2026-12-07T09:00:00	shots/9_81_WZ_SIGHTRASHER.png	
+83	WZ_METEOR	Wizard	ground	done	effect		full2	2026-12-07T09:00:00	shots/9_83_WZ_METEOR.png	
+84	WZ_JUPITEL	Wizard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/9_84_WZ_JUPITEL.png	
+85	WZ_VERMILION	Wizard	ground	done	effect		full2	2026-12-07T09:00:00	shots/9_85_WZ_VERMILION.png	
+86	WZ_WATERBALL	Wizard	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/9_86_WZ_WATERBALL.png	
+87	WZ_ICEWALL	Wizard	ground	done	effect		full2	2026-12-07T09:00:00	shots/9_87_WZ_ICEWALL.png	
+88	WZ_FROSTNOVA	Wizard	self	done	effect		full2	2026-12-07T09:00:00	shots/9_88_WZ_FROSTNOVA.png	
+89	WZ_STORMGUST	Wizard	ground	done	effect		full2	2026-12-07T09:00:00	shots/9_89_WZ_STORMGUST.png	
+90	WZ_EARTHSPIKE	Wizard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/9_90_WZ_EARTHSPIKE.png	
+91	WZ_HEAVENDRIVE	Wizard	ground	done	effect		full2	2026-12-07T09:00:00	shots/9_91_WZ_HEAVENDRIVE.png	
+92	WZ_QUAGMIRE	Wizard	ground	done	effect		full2	2026-12-07T09:00:00	shots/9_92_WZ_QUAGMIRE.png	
+93	WZ_ESTIMATION	Wizard	enemy	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T09:00:00	shots/9_93_WZ_ESTIMATION.png	
+1006	WZ_SIGHTBLASTER	Wizard	self	done	effect		full2	2026-12-07T10:10:00	shots/9_1006_WZ_SIGHTBLASTER.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+94	BS_IRON	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+95	BS_STEEL	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+96	BS_ENCHANTEDSTONE	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+97	BS_ORIDEOCON	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+98	BS_DAGGER	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+99	BS_SWORD	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+100	BS_TWOHANDSWORD	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+101	BS_AXE	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+102	BS_MACE	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+103	BS_KNUCKLE	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+104	BS_SPEAR	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+105	BS_HILTBINDING	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+106	BS_FINDINGORE	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+107	BS_WEAPONRESEARCH	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+108	BS_REPAIRWEAPON	Blacksmith	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/10_108_BS_REPAIRWEAPON_ally.png	[server] 目標要有損壞的武器才會送效果封包（clif.cpp:7193、skill.cpp:10550）
+109	BS_SKINTEMPER	Blacksmith	passive	done	passive		full2	2026-12-07T09:00:00		
+110	BS_HAMMERFALL	Blacksmith	ground	done	effect		full2	2026-12-07T09:00:00	shots/10_110_BS_HAMMERFALL.png	
+111	BS_ADRENALINE	Blacksmith	self	done	effect		full2	2026-12-07T09:00:00	shots/10_111_BS_ADRENALINE.png	
+112	BS_WEAPONPERFECT	Blacksmith	self	done	effect		full2	2026-12-07T09:00:00	shots/10_112_BS_WEAPONPERFECT.png	
+113	BS_OVERTHRUST	Blacksmith	self	done	effect		full2	2026-12-07T09:00:00	shots/10_113_BS_OVERTHRUST.png	
+114	BS_MAXIMIZE	Blacksmith	self	done	effect		full2	2026-12-07T09:00:00	shots/10_114_BS_MAXIMIZE.png	
+459	BS_ADRENALINE2	Blacksmith	self	done	effect		full2	2026-12-07T10:56:30	shots/10_459_BS_ADRENALINE2.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self / [sweep] SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+1012	BS_UNFAIRLYTRICK	Blacksmith	passive	done	passive		full2	2026-12-07T10:56:30		
+1013	BS_GREED	Blacksmith	self	done	effect		full2	2026-12-07T10:56:30	shots/10_1013_BS_GREED.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+115	HT_SKIDTRAP	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_115_HT_SKIDTRAP.png	
+116	HT_LANDMINE	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_116_HT_LANDMINE.png	
+117	HT_ANKLESNARE	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_117_HT_ANKLESNARE.png	
+118	HT_SHOCKWAVE	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_118_HT_SHOCKWAVE.png	
+119	HT_SANDMAN	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_119_HT_SANDMAN.png	
+120	HT_FLASHER	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_120_HT_FLASHER.png	
+121	HT_FREEZINGTRAP	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_121_HT_FREEZINGTRAP.png	
+122	HT_BLASTMINE	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_122_HT_BLASTMINE.png	
+123	HT_CLAYMORETRAP	Hunter	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/11_123_HT_CLAYMORETRAP.png	
+124	HT_REMOVETRAP	Hunter	trap	done	effect		full2	2026-12-08T20:01:32	shots/11_124_HT_REMOVETRAP.png	[sweep] 目標類型是陷阱單位：要先放自己的陷阱，再對陷阱 unit id 施放；sweep 還不支援 / [sweep] 改成先放 HT_TALKIEBOX 再對陷阱單位施放（skill_sweep_combo.cpp）；伺服器有回應，但目標是技能單位，client 不播效果（roBrowserLegacy 也不把陷阱當 entity） / [client] 對陷阱施放時目標不是 body，改在陷阱格子播 effectId／successEffectId（online_skills.cpp on_zc_use_skill；rustnarok effects.txt 389、391 行）
+125	HT_TALKIEBOX	Hunter	trap	done	effect		full2	2026-12-07T09:00:00	shots/11_125_HT_TALKIEBOX.png	
+126	HT_BEASTBANE	Hunter	passive	done	passive		full2	2026-12-07T09:00:00		
+127	HT_FALCON	Hunter	passive	done	passive		full2	2026-12-07T09:00:00		
+128	HT_STEELCROW	Hunter	passive	done	passive		full2	2026-12-07T09:00:00		
+129	HT_BLITZBEAT	Hunter	enemy	done	effect		full2	2026-12-07T09:00:00	shots/11_129_HT_BLITZBEAT.png	
+130	HT_DETECTING	Hunter	ground	done	effect		full2	2026-12-07T09:00:00	shots/11_130_HT_DETECTING.png	
+131	HT_SPRINGTRAP	Hunter	trap	done	effect		full2	2026-12-08T20:01:32	shots/11_131_HT_SPRINGTRAP.png	[sweep] 目標類型是陷阱單位：要先放自己的陷阱，再對陷阱 unit id 施放；sweep 還不支援 / [sweep] 改成先放 HT_TALKIEBOX 再對陷阱單位施放（skill_sweep_combo.cpp）；伺服器有回應，但目標是技能單位，client 不播效果（roBrowserLegacy 也不把陷阱當 entity） / [client] 對陷阱施放時目標不是 body，改在陷阱格子播 effectId／successEffectId（online_skills.cpp on_zc_use_skill；rustnarok effects.txt 389、391 行）
+499	HT_POWER	Hunter	enemy	done	noeffect	SkillEffect.js 沒列這個技能、有數字	full2	2026-12-08T20:17:00	shots/11_499_HT_POWER.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self / [sweep] SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結 / [sweep] 目標改叫昆蟲型 NIHILITY_ZEM 2035：HT_POWER 只打動物、獸人、昆蟲（rathena skills/archer/beaststrafing.cpp castendDamageId） / [effect] 截圖 11_499_HT_POWER.png：打出 8887×2、合計 17774；rustnarok 只有 caster 16，SkillEffect.js 沒列
+1009	HT_PHANTASMIC	Hunter	enemy	done	effect		full2	2026-12-07T11:18:09	shots/11_1009_HT_PHANTASMIC.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+132	AS_RIGHT	Assassin	passive	done	passive		full2	2026-12-07T09:00:00		
+133	AS_LEFT	Assassin	passive	done	passive		full2	2026-12-07T09:00:00		
+134	AS_KATAR	Assassin	passive	done	passive		full2	2026-12-07T09:00:00		
+135	AS_CLOAKING	Assassin	self	done	effect		full2	2026-12-07T09:00:00	shots/12_135_AS_CLOAKING.png	
+136	AS_SONICBLOW	Assassin	enemy	done	effect		full2	2026-12-07T09:00:00	shots/12_136_AS_SONICBLOW.png	
+137	AS_GRIMTOOTH	Assassin	enemy	done	effect		full2	2026-12-07T09:00:00	shots/12_137_AS_GRIMTOOTH.png	
+138	AS_ENCHANTPOISON	Assassin	ally	done	effect		full2	2026-12-07T09:00:00	shots/12_138_AS_ENCHANTPOISON.png	
+139	AS_POISONREACT	Assassin	self	done	effect		full2	2026-12-07T09:00:00	shots/12_139_AS_POISONREACT.png	
+140	AS_VENOMDUST	Assassin	ground	done	effect		full2	2026-12-07T09:00:00	shots/12_140_AS_VENOMDUST.png	
+141	AS_SPLASHER	Assassin	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/12_141_AS_SPLASHER.png	
+1003	AS_SONICACCEL	Assassin	passive	done	passive		full2	2026-12-07T09:00:00		
+1004	AS_VENOMKNIFE	Assassin	enemy	done	effect		full2	2026-12-07T10:10:00	shots/12_1004_AS_VENOMKNIFE.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+248	CR_TRUST	Crusader	passive	done	passive		full2	2026-12-07T09:00:00		
+249	CR_AUTOGUARD	Crusader	self	done	effect		full2	2026-12-07T09:00:00	shots/14_249_CR_AUTOGUARD.png	
+250	CR_SHIELDCHARGE	Crusader	enemy	done	effect		full2	2026-12-07T09:00:00	shots/14_250_CR_SHIELDCHARGE.png	
+251	CR_SHIELDBOOMERANG	Crusader	enemy	done	effect		full2	2026-12-07T09:00:00	shots/14_251_CR_SHIELDBOOMERANG.png	
+252	CR_REFLECTSHIELD	Crusader	self	done	effect		full2	2026-12-07T09:00:00	shots/14_252_CR_REFLECTSHIELD.png	
+253	CR_HOLYCROSS	Crusader	enemy	done	effect		full2	2026-12-07T09:00:00	shots/14_253_CR_HOLYCROSS.png	
+254	CR_GRANDCROSS	Crusader	self	done	effect		full2	2026-12-07T09:00:00	shots/14_254_CR_GRANDCROSS.png	
+255	CR_DEVOTION	Crusader	ally	done	effect		full2	2026-12-07T09:00:00	shots/14_255_CR_DEVOTION.png	
+256	CR_PROVIDENCE	Crusader	both	done	effect		full2	2026-12-07T09:00:00	shots/14_256_CR_PROVIDENCE_ally.png	
+257	CR_DEFENDER	Crusader	self	done	effect		full2	2026-12-07T09:00:00	shots/14_257_CR_DEFENDER.png	
+258	CR_SPEARQUICKEN	Crusader	self	done	effect		full2	2026-12-07T09:00:00	shots/14_258_CR_SPEARQUICKEN.png	
+1002	CR_SHRINK	Crusader	self	done	effect		full2	2026-12-07T10:10:00	shots/14_1002_CR_SHRINK.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+259	MO_IRONHAND	Monk	passive	done	passive		full2	2026-12-07T09:00:00		
+260	MO_SPIRITSRECOVERY	Monk	passive	done	passive		full2	2026-12-07T09:00:00		
+261	MO_CALLSPIRITS	Monk	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/15_261_MO_CALLSPIRITS.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+262	MO_ABSORBSPIRITS	Monk	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/15_262_MO_ABSORBSPIRITS_ally.png	
+263	MO_TRIPLEATTACK	Monk	passive	done	passive		full2	2026-12-07T09:00:00		
+264	MO_BODYRELOCATION	Monk	ground	done	effect		full2	2026-12-08T20:17:06	shots/15_264_MO_BODYRELOCATION.png	[sweep] 前面的 MO_STEELBODY（NoCast）擋住；改成最後才施放 / [client] Snap 只送 0x08d2（skills/acolyte/snap.cpp → clif_snap），玩家移動後加 EF_MAKEBLUR 166 殘影 1600 ms（online.cpp；rustnarok events.rs 1488 行 actor.snap）
+265	MO_DODGE	Monk	passive	done	passive		full2	2026-12-07T09:00:00		
+266	MO_INVESTIGATE	Monk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/15_266_MO_INVESTIGATE.png	
+267	MO_FINGEROFFENSIVE	Monk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/15_267_MO_FINGEROFFENSIVE.png	
+268	MO_STEELBODY	Monk	self	done	effect		full2	2026-12-07T09:00:00	shots/15_268_MO_STEELBODY.png	
+269	MO_BLADESTOP	Monk	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/15_269_MO_BLADESTOP.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+270	MO_EXPLOSIONSPIRITS	Monk	self	done	effect		full2	2026-12-07T09:00:00	shots/15_270_MO_EXPLOSIONSPIRITS.png	
+271	MO_EXTREMITYFIST	Monk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/15_271_MO_EXTREMITYFIST.png	
+272	MO_CHAINCOMBO	Monk	enemy	done	effect		full2	2026-12-07T11:18:15	shots/15_272_MO_CHAINCOMBO.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+273	MO_COMBOFINISH	Monk	enemy	done	effect		full2	2026-12-07T11:18:15	shots/15_273_MO_COMBOFINISH.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+1015	MO_KITRANSLATION	Monk	ally	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:18:15	shots/15_1015_MO_KITRANSLATION.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+1016	MO_BALKYOUNG	Monk	enemy	done	effect		full2	2026-12-07T11:18:15	shots/15_1016_MO_BALKYOUNG.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+274	SA_ADVANCEDBOOK	Sage	passive	done	passive		full2	2026-12-07T09:00:00		
+275	SA_CASTCANCEL	Sage	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/16_275_SA_CASTCANCEL.png	
+276	SA_MAGICROD	Sage	self	done	effect		full2	2026-12-07T09:00:00	shots/16_276_SA_MAGICROD.png	
+277	SA_SPELLBREAKER	Sage	enemy	server	noeffect	沒播 SkillEffect.js 列的 234、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/16_277_SA_SPELLBREAKER.png	[server] 需要目標正在詠唱（spellbreaker.cpp:29）
+278	SA_FREECAST	Sage	passive	done	passive		full2	2026-12-07T09:00:00		
+279	SA_AUTOSPELL	Sage	self	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/16_279_SA_AUTOSPELL.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+280	SA_FLAMELAUNCHER	Sage	ally	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/16_280_SA_FLAMELAUNCHER.png	
+281	SA_FROSTWEAPON	Sage	ally	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/16_281_SA_FROSTWEAPON.png	
+282	SA_LIGHTNINGLOADER	Sage	ally	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/16_282_SA_LIGHTNINGLOADER.png	
+283	SA_SEISMICWEAPON	Sage	ally	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/16_283_SA_SEISMICWEAPON.png	
+284	SA_DRAGONOLOGY	Sage	passive	done	passive		full2	2026-12-07T09:00:00		
+285	SA_VOLCANO	Sage	ground	done	effect		full2	2026-12-07T09:00:00	shots/16_285_SA_VOLCANO.png	
+286	SA_DELUGE	Sage	ground	done	effect		full2	2026-12-07T09:00:00	shots/16_286_SA_DELUGE.png	
+287	SA_VIOLENTGALE	Sage	ground	done	effect		full2	2026-12-07T09:00:00	shots/16_287_SA_VIOLENTGALE.png	
+288	SA_LANDPROTECTOR	Sage	ground	done	effect		full2	2026-12-07T09:00:00	shots/16_288_SA_LANDPROTECTOR.png	
+289	SA_DISPELL	Sage	both	done	effect		full2	2026-12-07T09:00:00	shots/16_289_SA_DISPELL_ally.png	
+290	SA_ABRACADABRA	Sage	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/16_290_SA_ABRACADABRA.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+1007	SA_CREATECON	Sage	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-08T20:01:14	shots/16_1007_SA_CREATECON.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] 施放前補材料 Blank Scroll 7433、Red Blood 990 各 5 個（skill_sweep_combo.cpp list_materials；db/re/produce_db.txt 392 行） / [effect] 截圖 16_1007_SA_CREATECON.png：開出製作清單（火屬性轉換器）；SkillEffect.js 沒列
+1008	SA_ELEMENTWATER	Sage	enemy	done	effect		full2	2026-12-08T20:01:14	shots/16_1008_SA_ELEMENTWATER.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] 目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob；Boss 狀態免疫：mob.cpp 5543 行，elementalchangewater.cpp）
+1017	SA_ELEMENTGROUND	Sage	enemy	done	effect		full2	2026-12-08T20:01:14	shots/16_1017_SA_ELEMENTGROUND.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] 目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob；Boss 狀態免疫：mob.cpp 5543 行）
+1018	SA_ELEMENTFIRE	Sage	enemy	done	effect		full2	2026-12-08T20:01:14	shots/16_1018_SA_ELEMENTFIRE.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] 目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob；Boss 狀態免疫：mob.cpp 5543 行）
+1019	SA_ELEMENTWIND	Sage	enemy	done	effect		full2	2026-12-08T20:01:14	shots/16_1019_SA_ELEMENTWIND.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] 目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob；Boss 狀態免疫：mob.cpp 5543 行）
+210	RG_SNATCHER	Rogue	passive	done	passive		full2	2026-12-07T09:00:00		
+211	RG_STEALCOIN	Rogue	enemy	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/17_211_RG_STEALCOIN.png	
+212	RG_BACKSTAP	Rogue	enemy	done	effect		full2	2026-12-07T09:00:00	shots/17_212_RG_BACKSTAP.png	
+213	RG_TUNNELDRIVE	Rogue	passive	done	passive		full2	2026-12-07T09:00:00		
+214	RG_RAID	Rogue	self	done	effect		full2	2026-12-07T09:00:00	shots/17_214_RG_RAID.png	
+215	RG_STRIPWEAPON	Rogue	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/17_215_RG_STRIPWEAPON.png	
+216	RG_STRIPSHIELD	Rogue	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/17_216_RG_STRIPSHIELD.png	
+217	RG_STRIPARMOR	Rogue	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/17_217_RG_STRIPARMOR.png	
+218	RG_STRIPHELM	Rogue	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/17_218_RG_STRIPHELM.png	
+219	RG_INTIMIDATE	Rogue	enemy	done	effect		full2	2026-12-07T09:00:00	shots/17_219_RG_INTIMIDATE.png	
+220	RG_GRAFFITI	Rogue	ground	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/17_220_RG_GRAFFITI.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+221	RG_FLAGGRAFFITI	Rogue	ground	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/17_221_RG_FLAGGRAFFITI.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+222	RG_CLEANER	Rogue	ground	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/17_222_RG_CLEANER.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+223	RG_GANGSTER	Rogue	passive	done	passive		full2	2026-12-07T09:00:00		
+224	RG_COMPULSION	Rogue	passive	done	passive		full2	2026-12-07T09:00:00		
+225	RG_PLAGIARISM	Rogue	passive	done	passive		full2	2026-12-07T09:00:00		
+1005	RG_CLOSECONFINE	Rogue	enemy	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T10:10:00	shots/17_1005_RG_CLOSECONFINE.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+226	AM_AXEMASTERY	Alchemist	passive	done	passive		full2	2026-12-07T09:00:00		
+227	AM_LEARNINGPOTION	Alchemist	passive	done	passive		full2	2026-12-07T09:00:00		
+228	AM_PHARMACY	Alchemist	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/18_228_AM_PHARMACY.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+229	AM_DEMONSTRATION	Alchemist	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/18_229_AM_DEMONSTRATION.png	
+230	AM_ACIDTERROR	Alchemist	enemy	done	effect		full2	2026-12-07T09:00:00	shots/18_230_AM_ACIDTERROR.png	
+231	AM_POTIONPITCHER	Alchemist	ally	done	effect		full2	2026-12-07T09:00:00	shots/18_231_AM_POTIONPITCHER.png	
+232	AM_CANNIBALIZE	Alchemist	ground	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/18_232_AM_CANNIBALIZE.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+233	AM_SPHEREMINE	Alchemist	ground	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/18_233_AM_SPHEREMINE.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+234	AM_CP_WEAPON	Alchemist	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/18_234_AM_CP_WEAPON_ally.png	
+235	AM_CP_SHIELD	Alchemist	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/18_235_AM_CP_SHIELD_ally.png	
+236	AM_CP_ARMOR	Alchemist	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/18_236_AM_CP_ARMOR_ally.png	
+237	AM_CP_HELM	Alchemist	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/18_237_AM_CP_HELM_ally.png	
+238	AM_BIOETHICS	Alchemist	passive	done	passive		full2	2026-12-07T10:56:36		
+243	AM_CALLHOMUN	Alchemist	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-08T20:01:20	shots/18_243_AM_CALLHOMUN.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] @questskill 改在 @allskill 之前，AM_BIOETHICS 先學到，AM_REST／CALLHOMUN 才學得到 / [sweep] 多開時篩過的計畫沒有 AM_BIOETHICS，沒送 @questskill；同職業的 IsQuest 技能一併放進計畫 / [effect] 截圖 18_243_AM_CALLHOMUN.png：人工生命體出現在角色旁；SkillEffect.js 沒列
+244	AM_REST	Alchemist	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T10:56:36	shots/18_244_AM_REST.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] @questskill 改在 @allskill 之前，AM_BIOETHICS 先學到，AM_REST／CALLHOMUN 才學得到 / [sweep] 多開時篩過的計畫沒有 AM_BIOETHICS，沒送 @questskill；同職業的 IsQuest 技能一併放進計畫
+247	AM_RESURRECTHOMUN	Alchemist	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T10:56:36	shots/18_247_AM_RESURRECTHOMUN.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] @questskill 改在 @allskill 之前，AM_BIOETHICS 先學到，AM_REST／CALLHOMUN 才學得到 / [sweep] 多開時篩過的計畫沒有 AM_BIOETHICS，沒送 @questskill；同職業的 IsQuest 技能一併放進計畫
+446	AM_BERSERKPITCHER	Alchemist	ally	done	effect		full2	2026-12-07T10:56:30	shots/18_446_AM_BERSERKPITCHER.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self / [sweep] SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+496	AM_TWILIGHT1	Alchemist	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T10:56:30	shots/18_496_AM_TWILIGHT1.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self / [sweep] SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+497	AM_TWILIGHT2	Alchemist	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T10:56:30	shots/18_497_AM_TWILIGHT2.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self / [sweep] SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+498	AM_TWILIGHT3	Alchemist	self	server	rejected	系統訊息：寬廣配藥 failed (cause 0)	full2	2026-12-07T10:56:30	shots/18_498_AM_TWILIGHT3.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill / [sweep] IsSpirit 技能要先有靈魂連結才會出現在技能樹（rathena pc.cpp pc_calc_skilltree）；sweep 先 @useskill <連結技能> 5 self / [sweep] SL_* 是 NoTargetSelf，@useskill self 被擋（unit.cpp）；改由隊友用 #useskill 對主角施放連結
+304	BD_ADAPTATION	Bard	self	done	effect		full2	2026-12-07T09:00:00	shots/19_304_BD_ADAPTATION.png	
+305	BD_ENCORE	Bard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/19_305_BD_ENCORE.png	
+306	BD_LULLABY	Bard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/19_306_BD_LULLABY.png	
+307	BD_RICHMANKIM	Bard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/19_307_BD_RICHMANKIM.png	
+308	BD_ETERNALCHAOS	Bard	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/19_308_BD_ETERNALCHAOS.png	
+309	BD_DRUMBATTLEFIELD	Bard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/19_309_BD_DRUMBATTLEFIELD.png	
+310	BD_RINGNIBELUNGEN	Bard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/19_310_BD_RINGNIBELUNGEN.png	
+311	BD_ROKISWEIL	Bard	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/19_311_BD_ROKISWEIL.png	
+312	BD_INTOABYSS	Bard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/19_312_BD_INTOABYSS.png	
+313	BD_SIEGFRIED	Bard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/19_313_BD_SIEGFRIED.png	
+315	BA_MUSICALLESSON	Bard	passive	done	passive		full2	2026-12-07T09:00:00		
+316	BA_MUSICALSTRIKE	Bard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/19_316_BA_MUSICALSTRIKE.png	
+317	BA_DISSONANCE	Bard	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/19_317_BA_DISSONANCE.png	
+318	BA_FROSTJOKE	Bard	self	done	effect		full2	2026-12-07T09:00:00	shots/19_318_BA_FROSTJOKE.png	
+319	BA_WHISTLE	Bard	self	done	effect		full2	2026-12-07T09:00:00	shots/19_319_BA_WHISTLE.png	
+320	BA_ASSASSINCROSS	Bard	self	done	effect		full2	2026-12-07T09:00:00	shots/19_320_BA_ASSASSINCROSS.png	
+321	BA_POEMBRAGI	Bard	self	done	effect		full2	2026-12-07T09:00:00	shots/19_321_BA_POEMBRAGI.png	
+322	BA_APPLEIDUN	Bard	self	done	effect		full2	2026-12-07T09:00:00	shots/19_322_BA_APPLEIDUN.png	
+1010	BA_PANGVOICE	Bard	enemy	server	rejected	cause 11 USESKILL_FAIL_TOTARGET（目標不符）	full2	2026-12-07T10:10:00	shots/19_1010_BA_PANGVOICE.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+323	DC_DANCINGLESSON	Dancer	passive	done	passive		full2	2026-12-07T09:00:00		
+324	DC_THROWARROW	Dancer	enemy	done	effect		full2	2026-12-07T09:00:00	shots/20_324_DC_THROWARROW.png	
+325	DC_UGLYDANCE	Dancer	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/20_325_DC_UGLYDANCE.png	
+326	DC_SCREAM	Dancer	self	done	effect		full2	2026-12-07T09:00:00	shots/20_326_DC_SCREAM.png	
+327	DC_HUMMING	Dancer	self	done	effect		full2	2026-12-07T09:00:00	shots/20_327_DC_HUMMING.png	
+328	DC_DONTFORGETME	Dancer	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/20_328_DC_DONTFORGETME.png	
+329	DC_FORTUNEKISS	Dancer	self	done	effect		full2	2026-12-07T09:00:00	shots/20_329_DC_FORTUNEKISS.png	
+330	DC_SERVICEFORYOU	Dancer	self	done	effect		full2	2026-12-07T09:00:00	shots/20_330_DC_SERVICEFORYOU.png	
+1011	DC_WINKCHARM	Dancer	enemy	server	rejected	cause 11 USESKILL_FAIL_TOTARGET（目標不符）	full2	2026-12-07T10:47:54	shots/20_1011_DC_WINKCHARM.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+500	GS_GLITTERING	Gunslinger	self	done	effect		full2	2026-12-07T09:00:00	shots/24_500_GS_GLITTERING.png	
+501	GS_FLING	Gunslinger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/24_501_GS_FLING.png	
+502	GS_TRIPLEACTION	Gunslinger	enemy	done	effect		full2	2026-12-07T10:10:00	shots/24_502_GS_TRIPLEACTION.png	[plan] 槍手技能原本給了箭矢；改成子彈加左輪槍（rathena pc.cpp ammo_check_weapon）
+503	GS_BULLSEYE	Gunslinger	enemy	done	effect		full2	2026-12-07T10:10:00	shots/24_503_GS_BULLSEYE.png	[plan] 槍手技能原本給了箭矢；改成子彈加左輪槍（rathena pc.cpp ammo_check_weapon）
+504	GS_MADNESSCANCEL	Gunslinger	self	done	effect		full2	2026-12-07T09:00:00	shots/24_504_GS_MADNESSCANCEL.png	
+505	GS_ADJUSTMENT	Gunslinger	self	done	effect		full2	2026-12-07T09:00:00	shots/24_505_GS_ADJUSTMENT.png	
+506	GS_INCREASING	Gunslinger	self	done	effect		full2	2026-12-07T09:00:00	shots/24_506_GS_INCREASING.png	
+507	GS_MAGICALBULLET	Gunslinger	self	done	effect		full2	2026-12-07T09:00:00	shots/24_507_GS_MAGICALBULLET.png	
+508	GS_CRACKER	Gunslinger	enemy	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-08T20:29:36	shots/24_508_GS_CRACKER.png	[plan] 槍手技能原本給了箭矢；改成子彈加左輪槍（rathena pc.cpp ammo_check_weapon） / [sweep] 目標改叫 NIHILITY_ZEM 2035（Boss 抗暈眩，status.yml Stun BossResist）；sweep 把目標的 opt1 暈眩／睡眠（頭上 status-stun／status-sleep）算進效果
+509	GS_SINGLEACTION	Gunslinger	passive	done	passive		full2	2026-12-07T09:00:00		
+510	GS_SNAKEEYE	Gunslinger	passive	done	passive		full2	2026-12-07T09:00:00		
+511	GS_CHAINACTION	Gunslinger	passive	done	passive		full2	2026-12-07T09:00:00		
+512	GS_TRACKING	Gunslinger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/24_512_GS_TRACKING.png	
+513	GS_DISARM	Gunslinger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/24_513_GS_DISARM.png	
+514	GS_PIERCINGSHOT	Gunslinger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/24_514_GS_PIERCINGSHOT.png	
+515	GS_RAPIDSHOWER	Gunslinger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/24_515_GS_RAPIDSHOWER.png	
+516	GS_DESPERADO	Gunslinger	self	done	effect		full2	2026-12-07T09:00:00	shots/24_516_GS_DESPERADO.png	
+517	GS_GATLINGFEVER	Gunslinger	self	done	effect		full2	2026-12-07T09:00:00	shots/24_517_GS_GATLINGFEVER.png	
+518	GS_DUST	Gunslinger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/24_518_GS_DUST.png	
+519	GS_FULLBUSTER	Gunslinger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/24_519_GS_FULLBUSTER.png	
+520	GS_SPREADATTACK	Gunslinger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/24_520_GS_SPREADATTACK.png	
+521	GS_GROUNDDRIFT	Gunslinger	ground	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/24_521_GS_GROUNDDRIFT.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+522	NJ_TOBIDOUGU	Ninja	passive	done	passive		full2	2026-12-07T09:00:00		
+523	NJ_SYURIKEN	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_523_NJ_SYURIKEN.png	
+524	NJ_KUNAI	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_524_NJ_KUNAI.png	
+525	NJ_HUUMA	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_525_NJ_HUUMA.png	
+526	NJ_ZENYNAGE	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_526_NJ_ZENYNAGE.png	
+527	NJ_TATAMIGAESHI	Ninja	self	done	effect		full2	2026-12-07T09:00:00	shots/25_527_NJ_TATAMIGAESHI.png	
+528	NJ_KASUMIKIRI	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_528_NJ_KASUMIKIRI.png	
+529	NJ_SHADOWJUMP	Ninja	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/25_529_NJ_SHADOWJUMP.png	
+530	NJ_KIRIKAGE	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_530_NJ_KIRIKAGE.png	
+531	NJ_UTSUSEMI	Ninja	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/25_531_NJ_UTSUSEMI.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+532	NJ_BUNSINJYUTSU	Ninja	self	done	effect		full2	2026-12-07T09:00:00	shots/25_532_NJ_BUNSINJYUTSU.png	
+533	NJ_NINPOU	Ninja	passive	done	passive		full2	2026-12-07T09:00:00		
+534	NJ_KOUENKA	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_534_NJ_KOUENKA.png	
+535	NJ_KAENSIN	Ninja	self	done	effect		full2	2026-12-07T09:00:00	shots/25_535_NJ_KAENSIN.png	
+536	NJ_BAKUENRYU	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_536_NJ_BAKUENRYU.png	
+537	NJ_HYOUSENSOU	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_537_NJ_HYOUSENSOU.png	
+538	NJ_SUITON	Ninja	ground	done	effect		full2	2026-12-07T09:00:00	shots/25_538_NJ_SUITON.png	
+539	NJ_HYOUSYOURAKU	Ninja	self	done	effect		full2	2026-12-07T09:00:00	shots/25_539_NJ_HYOUSYOURAKU.png	
+540	NJ_HUUJIN	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_540_NJ_HUUJIN.png	
+541	NJ_RAIGEKISAI	Ninja	ground	done	effect		full2	2026-12-07T09:00:00	shots/25_541_NJ_RAIGEKISAI.png	
+542	NJ_KAMAITACHI	Ninja	enemy	done	effect		full2	2026-12-07T09:00:00	shots/25_542_NJ_KAMAITACHI.png	
+543	NJ_NEN	Ninja	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/25_543_NJ_NEN.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+544	NJ_ISSEN	Ninja	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/25_544_NJ_ISSEN.png	
+355	LK_AURABLADE	Lord Knight	self	done	effect		full2	2026-12-07T10:10:00	shots/4008_355_LK_AURABLADE.png	[sweep] 5 秒內武器沒裝上；再測一次確認是不是時間不夠
+356	LK_PARRYING	Lord Knight	self	done	effect		full2	2026-12-07T10:10:00	shots/4008_356_LK_PARRYING.png	[sweep] 5 秒內武器沒裝上；再測一次確認是不是時間不夠
+357	LK_CONCENTRATION	Lord Knight	self	done	effect		full2	2026-12-07T10:52:37	shots/4008_357_LK_CONCENTRATION.png	[sweep] 前面的 LK_BERSERK（NoCast）擋住；改成最後才施放
+358	LK_TENSIONRELAX	Lord Knight	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-08T20:01:32	shots/4008_358_LK_TENSIONRELAX.png	[sweep] 前面的 LK_BERSERK（NoCast）擋住；改成最後才施放 / [effect] 截圖 4008_358_LK_TENSIONRELAX.png：角色坐下、有狀態圖示；SkillEffect.js 沒列
+359	LK_BERSERK	Lord Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4008_359_LK_BERSERK.png	
+397	LK_SPIRALPIERCE	Lord Knight	enemy	done	effect		full2	2026-12-07T10:10:00	shots/4008_397_LK_SPIRALPIERCE.png	[sweep] 5 秒內武器沒裝上；再測一次確認是不是時間不夠
+398	LK_HEADCRUSH	Lord Knight	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T10:52:37	shots/4008_398_LK_HEADCRUSH.png	[sweep] 前面的 LK_BERSERK（NoCast）擋住；改成最後才施放
+399	LK_JOINTBEAT	Lord Knight	enemy	done	effect		full2	2026-12-07T10:10:00	shots/4008_399_LK_JOINTBEAT.png	[sweep] 5 秒內武器沒裝上；再測一次確認是不是時間不夠
+361	HP_ASSUMPTIO	High Priest	both	done	effect		full2	2026-12-07T09:00:00	shots/4009_361_HP_ASSUMPTIO_ally.png	
+362	HP_BASILICA	High Priest	self	server	noeffect	SkillEffect.js 沒列這個技能、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4009_362_HP_BASILICA.png	[plan] groundEffectId 沒有任何 client 播（roBrowserLegacy 也不播），fx-rest 已從測試計畫拿掉
+363	HP_MEDITATIO	High Priest	passive	done	passive		full2	2026-12-07T09:00:00		
+481	HP_MANARECHARGE	High Priest	passive	done	passive		full2	2026-12-07T09:00:00		
+364	HW_SOULDRAIN	High Wizard	passive	done	passive		full2	2026-12-07T09:00:00		
+365	HW_MAGICCRASHER	High Wizard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4010_365_HW_MAGICCRASHER.png	
+366	HW_MAGICPOWER	High Wizard	self	done	effect		full2	2026-12-07T09:00:00	shots/4010_366_HW_MAGICPOWER.png	
+400	HW_NAPALMVULCAN	High Wizard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4010_400_HW_NAPALMVULCAN.png	
+483	HW_GANBANTEIN	High Wizard	ground	done	effect		full2	2026-12-07T09:00:00	shots/4010_483_HW_GANBANTEIN.png	
+484	HW_GRAVITATION	High Wizard	ground	done	effect		full2	2026-12-07T09:00:00	shots/4010_484_HW_GRAVITATION.png	
+384	WS_MELTDOWN	White Smith	self	done	effect		full2	2026-12-07T09:00:00	shots/4011_384_WS_MELTDOWN.png	
+387	WS_CARTBOOST	White Smith	self	done	effect		full2	2026-12-07T10:10:00	shots/4011_387_WS_CARTBOOST.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+477	WS_WEAPONREFINE	White Smith	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/4011_477_WS_WEAPONREFINE.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+485	WS_CARTTERMINATION	White Smith	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T10:10:00	shots/4011_485_WS_CARTTERMINATION.png	[sweep] 任務技能：@allskill 不給 IsQuest 技能（rathena pc.cpp:9214、player.conf quest_skill_learn: no），測試改成逐一 @questskill
+486	WS_OVERTHRUSTMAX	White Smith	self	done	effect		full2	2026-12-07T09:00:00	shots/4011_486_WS_OVERTHRUSTMAX.png	
+380	SN_SIGHT	Sniper	self	done	effect		full2	2026-12-07T09:00:00	shots/4012_380_SN_SIGHT.png	
+381	SN_FALCONASSAULT	Sniper	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4012_381_SN_FALCONASSAULT.png	
+382	SN_SHARPSHOOTING	Sniper	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4012_382_SN_SHARPSHOOTING.png	
+383	SN_WINDWALK	Sniper	self	done	effect		full2	2026-12-07T09:00:00	shots/4012_383_SN_WINDWALK.png	
+376	ASC_KATAR	Assassin Cross	passive	done	passive		full2	2026-12-07T09:00:00		
+378	ASC_EDP	Assassin Cross	self	server	rejected	USESKILL_FAIL_THIS_WEAPON（武器不符）	full2	2026-12-07T09:00:00	shots/4013_378_ASC_EDP.png	
+379	ASC_BREAKER	Assassin Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4013_379_ASC_BREAKER.png	
+406	ASC_METEORASSAULT	Assassin Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4013_406_ASC_METEORASSAULT.png	
+407	ASC_CDP	Assassin Cross	self	server	rejected	系統訊息：材料不足. 	full2	2026-12-07T09:00:00	shots/4013_407_ASC_CDP.png	
+367	PA_PRESSURE	Paladin	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4015_367_PA_PRESSURE.png	
+368	PA_SACRIFICE	Paladin	self	done	effect		full2	2026-12-07T10:52:49	shots/4015_368_PA_SACRIFICE.png	[sweep] 前面對自己的 PA_GOSPEL 擋住（status.cpp）；改成最後才施放
+369	PA_GOSPEL	Paladin	self	done	effect		full2	2026-12-07T09:00:00	shots/4015_369_PA_GOSPEL.png	
+480	PA_SHIELDCHAIN	Paladin	enemy	done	effect		full2	2026-12-07T10:52:49	shots/4015_480_PA_SHIELDCHAIN.png	[sweep] 前面對自己的 PA_GOSPEL 擋住（status.cpp）；改成最後才施放
+370	CH_PALMSTRIKE	Champion	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4016_370_CH_PALMSTRIKE.png	
+371	CH_TIGERFIST	Champion	enemy	done	effect		full2	2026-12-07T11:18:21	shots/4016_371_CH_TIGERFIST.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+372	CH_CHAINCRUSH	Champion	enemy	done	effect		full2	2026-12-07T11:18:21	shots/4016_372_CH_CHAINCRUSH.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+401	CH_SOULCOLLECT	Champion	self	done	effect		full2	2026-12-07T09:00:00	shots/4016_401_CH_SOULCOLLECT.png	[sweep] 特效有播，只是被算在詠唱期間；fx-rest 改了分類，重新產生報表即可（skill_sweep.py classify）
+373	PF_HPCONVERSION	Professor	self	done	effect		full2	2026-12-07T10:53:01	shots/4017_373_PF_HPCONVERSION.png	[sweep] SP 全滿時無聲失敗（skill.cpp）；施放前 @heal 0 -100
+374	PF_SOULCHANGE	Professor	both	done	effect		full2	2026-12-07T09:00:00	shots/4017_374_PF_SOULCHANGE_ally.png	
+375	PF_SOULBURN	Professor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4017_375_PF_SOULBURN.png	
+402	PF_MINDBREAKER	Professor	enemy	server	noeffect	沒播 SkillEffect.js 列的 403	full2	2026-12-07T09:00:00	shots/4017_402_PF_MINDBREAKER.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+403	PF_MEMORIZE	Professor	self	done	effect		full2	2026-12-07T09:00:00	shots/4017_403_PF_MEMORIZE.png	
+404	PF_FOGWALL	Professor	ground	done	effect		full2	2026-12-07T09:00:00	shots/4017_404_PF_FOGWALL.png	
+405	PF_SPIDERWEB	Professor	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4017_405_PF_SPIDERWEB.png	
+482	PF_DOUBLECASTING	Professor	self	done	effect		full2	2026-12-07T09:00:00	shots/4017_482_PF_DOUBLECASTING.png	
+389	ST_CHASEWALK	Stalker	self	done	effect		full2	2026-12-07T09:00:00	shots/4018_389_ST_CHASEWALK.png	[sweep] 特效有播，只是被算在詠唱期間；fx-rest 改了分類，重新產生報表即可（skill_sweep.py classify）
+390	ST_REJECTSWORD	Stalker	self	done	effect		full2	2026-12-07T09:00:00	shots/4018_390_ST_REJECTSWORD.png	
+475	ST_PRESERVE	Stalker	self	done	effect		full2	2026-12-07T09:00:00	shots/4018_475_ST_PRESERVE.png	
+476	ST_FULLSTRIP	Stalker	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4018_476_ST_FULLSTRIP.png	
+478	CR_SLIMPITCHER	Creator	ground	done	effect		full2	2026-12-07T09:00:00	shots/4019_478_CR_SLIMPITCHER.png	
+479	CR_FULLPROTECTION	Creator	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4019_479_CR_FULLPROTECTION_ally.png	
+490	CR_ACIDDEMONSTRATION	Creator	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4019_490_CR_ACIDDEMONSTRATION.png	
+394	CG_ARROWVULCAN	Clown	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4020_394_CG_ARROWVULCAN.png	
+395	CG_MOONLIT	Clown	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4020_395_CG_MOONLIT.png	
+396	CG_MARIONETTE	Clown	ally	done	effect		full2	2026-12-07T09:00:00	shots/4020_396_CG_MARIONETTE.png	
+488	CG_HERMODE	Clown	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4020_488_CG_HERMODE.png	
+489	CG_TAROTCARD	Clown	enemy	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4020_489_CG_TAROTCARD.png	
+5068	SKID_CG_SPECIALSINGER	Clown	self	server	noeffect	沒播 SkillEffect.js 列的 848	full2	2026-12-07T09:00:00	shots/4020_5068_SKID_CG_SPECIALSINGER.png	[server] 需要 SC_ENSEMBLEFATIGUE（skilledspecialsinger.cpp:15）；效果 848 在 EffectTable.js:14930 被註解掉
+411	TK_RUN	Taekwon	self	done	effect		full2	2026-12-07T09:00:00	shots/4046_411_TK_RUN.png	
+412	TK_READYSTORM	Taekwon	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4046_412_TK_READYSTORM.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+413	TK_STORMKICK	Taekwon	enemy	done	effect		full2	2026-12-07T11:18:03	shots/4046_413_TK_STORMKICK.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+414	TK_READYDOWN	Taekwon	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4046_414_TK_READYDOWN.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+415	TK_DOWNKICK	Taekwon	enemy	done	effect		full2	2026-12-07T11:18:03	shots/4046_415_TK_DOWNKICK.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+416	TK_READYTURN	Taekwon	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4046_416_TK_READYTURN.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+417	TK_TURNKICK	Taekwon	enemy	done	effect		full2	2026-12-07T11:18:03	shots/4046_417_TK_TURNKICK.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+418	TK_READYCOUNTER	Taekwon	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4046_418_TK_READYCOUNTER.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+419	TK_COUNTER	Taekwon	enemy	done	effect		full2	2026-12-07T11:18:03	shots/4046_419_TK_COUNTER.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+420	TK_DODGE	Taekwon	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4046_420_TK_DODGE.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+421	TK_JUMPKICK	Taekwon	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4046_421_TK_JUMPKICK.png	
+422	TK_HPTIME	Taekwon	passive	done	passive		full2	2026-12-07T09:00:00		
+423	TK_SPTIME	Taekwon	passive	done	passive		full2	2026-12-07T09:00:00		
+424	TK_POWER	Taekwon	passive	done	passive		full2	2026-12-07T09:00:00		
+425	TK_SEVENWIND	Taekwon	self	done	effect		full2	2026-12-07T09:00:00	shots/4046_425_TK_SEVENWIND.png	
+426	TK_HIGHJUMP	Taekwon	self	done	effect		full2	2026-12-07T09:00:00	shots/4046_426_TK_HIGHJUMP.png	
+493	TK_MISSION	Taekwon	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4046_493_TK_MISSION.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+427	SG_FEEL	Kwonsung	self	server	noeffect	沒播 SkillEffect.js 列的 432、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4047_427_SG_FEEL.png	[server] 會跳確認視窗而不是直接施放（feelingthesunmoonandstars.cpp:18）；效果 432 在 EffectTable.js:9533 被註解掉
+428	SG_SUN_WARM	Kwonsung	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4047_428_SG_SUN_WARM.png	
+429	SG_MOON_WARM	Kwonsung	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4047_429_SG_MOON_WARM.png	
+430	SG_STAR_WARM	Kwonsung	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4047_430_SG_STAR_WARM.png	
+431	SG_SUN_COMFORT	Kwonsung	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4047_431_SG_SUN_COMFORT.png	
+432	SG_MOON_COMFORT	Kwonsung	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4047_432_SG_MOON_COMFORT.png	
+433	SG_STAR_COMFORT	Kwonsung	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4047_433_SG_STAR_COMFORT.png	
+434	SG_HATE	Kwonsung	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4047_434_SG_HATE.png	
+435	SG_SUN_ANGER	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+436	SG_MOON_ANGER	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+437	SG_STAR_ANGER	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+438	SG_SUN_BLESS	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+439	SG_MOON_BLESS	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+440	SG_STAR_BLESS	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+441	SG_DEVIL	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+442	SG_FRIEND	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+443	SG_KNOWLEDGE	Kwonsung	passive	done	passive		full2	2026-12-07T09:00:00		
+444	SG_FUSION	Kwonsung	self	server	noresponse		full2	2026-12-07T09:00:00	shots/4047_444_SG_FUSION.png	[server] 要 Soul Linker 對自己施放 SL_STAR（SC_SPIRIT val2=SL_STAR），假人環境做不到
+445	SL_ALCHEMIST	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_445_SL_ALCHEMIST_ally.png	
+447	SL_MONK	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_447_SL_MONK_ally.png	
+448	SL_STAR	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_448_SL_STAR_ally.png	
+449	SL_SAGE	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_449_SL_SAGE_ally.png	
+450	SL_CRUSADER	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_450_SL_CRUSADER_ally.png	
+451	SL_SUPERNOVICE	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_451_SL_SUPERNOVICE_ally.png	
+452	SL_KNIGHT	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_452_SL_KNIGHT_ally.png	
+453	SL_WIZARD	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_453_SL_WIZARD_ally.png	
+454	SL_PRIEST	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_454_SL_PRIEST_ally.png	
+455	SL_BARDDANCER	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_455_SL_BARDDANCER_ally.png	
+456	SL_ROGUE	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_456_SL_ROGUE_ally.png	
+457	SL_ASSASIN	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_457_SL_ASSASIN_ally.png	
+458	SL_BLACKSMITH	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_458_SL_BLACKSMITH_ally.png	
+460	SL_HUNTER	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_460_SL_HUNTER_ally.png	
+461	SL_SOULLINKER	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_461_SL_SOULLINKER_ally.png	
+462	SL_KAIZEL	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_462_SL_KAIZEL_ally.png	
+463	SL_KAAHI	Soullinker	both	server	rejected	系統訊息：凱阿希 failed (cause 0)	full2	2026-12-07T09:00:00	shots/4049_463_SL_KAAHI_ally.png	
+464	SL_KAUPE	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_464_SL_KAUPE_ally.png	
+465	SL_KAITE	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_465_SL_KAITE_ally.png	
+466	SL_KAINA	Soullinker	passive	done	passive		full2	2026-12-07T09:00:00		
+467	SL_STIN	Soullinker	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4049_467_SL_STIN.png	
+468	SL_STUN	Soullinker	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4049_468_SL_STUN.png	
+469	SL_SMA	Soullinker	enemy	done	effect		full2	2026-12-07T11:18:33	shots/4049_469_SL_SMA.png	[sweep] 要先對假人打中 SL_STUN/SL_SKE（SC_SMA 3 秒）或 SP_SPA（5 秒）再立刻施放 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+470	SL_SWOO	Soullinker	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4049_470_SL_SWOO.png	
+471	SL_SKE	Soullinker	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4049_471_SL_SKE.png	
+472	SL_SKA	Soullinker	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4049_472_SL_SKA.png	
+494	SL_HIGH	Soullinker	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4049_494_SL_HIGH_ally.png	
+2001	RK_ENCHANTBLADE	Rune Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4054_2001_RK_ENCHANTBLADE.png	
+2002	RK_SONICWAVE	Rune Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4054_2002_RK_SONICWAVE.png	
+2003	RK_DEATHBOUND	Rune Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4054_2003_RK_DEATHBOUND.png	
+2004	RK_HUNDREDSPEAR	Rune Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4054_2004_RK_HUNDREDSPEAR.png	
+2005	RK_WINDCUTTER	Rune Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4054_2005_RK_WINDCUTTER.png	
+2006	RK_IGNITIONBREAK	Rune Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4054_2006_RK_IGNITIONBREAK.png	
+2007	RK_DRAGONTRAINING	Rune Knight	passive	done	passive		full2	2026-12-07T09:00:00		
+2008	RK_DRAGONBREATH	Rune Knight	ground	done	effect		full2	2026-12-07T09:00:00	shots/4054_2008_RK_DRAGONBREATH.png	
+2009	RK_DRAGONHOWLING	Rune Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4054_2009_RK_DRAGONHOWLING.png	
+2010	RK_RUNEMASTERY	Rune Knight	passive	done	passive		full2	2026-12-07T09:00:00		
+2020	RK_PHANTOMTHRUST	Rune Knight	both	done	effect		full2	2026-12-07T09:00:00	shots/4054_2020_RK_PHANTOMTHRUST_ally.png	
+5004	RK_DRAGONBREATH_WATER	Rune Knight	ground	done	effect		full2	2026-12-07T09:00:00	shots/4054_5004_RK_DRAGONBREATH_WATER.png	
+5014	ALL_FULL_THROTTLE	Rune Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4054_5014_ALL_FULL_THROTTLE.png	
+2201	WL_WHITEIMPRISON	Warlock	both	server	rejected	系統訊息：白色監獄 failed (cause 11)	full2	2026-12-07T09:00:00	shots/4055_2201_WL_WHITEIMPRISON_ally.png	[plan] 前一個技能 WL_STASIS 也作用在施放者，擋住魔法（stasis.cpp、status.cpp:2181）；測試順序要把 WL_STASIS 排最後
+2202	WL_SOULEXPANSION	Warlock	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4055_2202_WL_SOULEXPANSION.png	
+2203	WL_FROSTMISTY	Warlock	ground	done	effect		full2	2026-12-07T09:00:00	shots/4055_2203_WL_FROSTMISTY.png	
+2204	WL_JACKFROST	Warlock	enemy	done	effect		full2	2026-12-07T10:52:55	shots/4055_2204_WL_JACKFROST.png	[sweep] WL_STASIS 也打到自己；改成最後才施放
+2205	WL_MARSHOFABYSS	Warlock	enemy	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4055_2205_WL_MARSHOFABYSS.png	
+2206	WL_RECOGNIZEDSPELL	Warlock	self	done	effect		full2	2026-12-07T09:00:00	shots/4055_2206_WL_RECOGNIZEDSPELL.png	
+2207	WL_SIENNAEXECRATE	Warlock	enemy	server	noeffect	沒播 SkillEffect.js 列的 ef_siennaexecrate、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4055_2207_WL_SIENNAEXECRATE.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2208	WL_RADIUS	Warlock	passive	done	passive		full2	2026-12-07T09:00:00		
+2209	WL_STASIS	Warlock	self	done	effect		full2	2026-12-07T09:00:00	shots/4055_2209_WL_STASIS.png	
+2210	WL_DRAINLIFE	Warlock	enemy	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T09:00:00	shots/4055_2210_WL_DRAINLIFE.png	
+2211	WL_CRIMSONROCK	Warlock	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4055_2211_WL_CRIMSONROCK.png	
+2212	WL_HELLINFERNO	Warlock	enemy	server	noeffect	沒播 SkillEffect.js 列的 ef_wl_hellinferno, ef_wl_hellinferno_cast、有數字	full2	2026-12-07T09:00:00	shots/4055_2212_WL_HELLINFERNO.png	[plan] 前一個技能 WL_STASIS 也作用在施放者，擋住魔法（stasis.cpp、status.cpp:2181）；測試順序要把 WL_STASIS 排最後
+2213	WL_COMET	Warlock	ground	done	effect		full2	2026-12-07T10:52:55	shots/4055_2213_WL_COMET.png	[sweep] WL_STASIS 也打到自己；改成最後才施放
+2214	WL_CHAINLIGHTNING	Warlock	enemy	server	noeffect	沒播 SkillEffect.js 列的 ef_wl_chainlightning_cast、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4055_2214_WL_CHAINLIGHTNING.png	[effect] 跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2216	WL_EARTHSTRAIN	Warlock	ground	server	noeffect	SkillEffect.js 沒列這個技能、有數字	full2	2026-12-07T09:00:00	shots/4055_2216_WL_EARTHSTRAIN.png	[plan] 前一個技能 WL_STASIS 也作用在施放者，擋住魔法（stasis.cpp、status.cpp:2181）；測試順序要把 WL_STASIS 排最後
+2217	WL_TETRAVORTEX	Warlock	enemy	server	effect		full2	2026-12-07T09:00:00	shots/4055_2217_WL_TETRAVORTEX.png	[effect] 跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2222	WL_SUMMONFB	Warlock	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4055_2222_WL_SUMMONFB.png	
+2223	WL_SUMMONBL	Warlock	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4055_2223_WL_SUMMONBL.png	
+2224	WL_SUMMONWB	Warlock	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4055_2224_WL_SUMMONWB.png	
+2229	WL_SUMMONSTONE	Warlock	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4055_2229_WL_SUMMONSTONE.png	
+2230	WL_RELEASE	Warlock	enemy	server	rejected	cause 20 USESKILL_FAIL_SUMMON_NONE	full2	2026-12-07T09:00:00	shots/4055_2230_WL_RELEASE.png	
+2231	WL_READING_SB	Warlock	passive	done	passive		full2	2026-12-07T09:00:00		
+2232	WL_FREEZE_SP	Warlock	passive	done	passive		full2	2026-12-07T09:00:00		
+5012	WL_TELEKINESIS_INTENSE	Warlock	self	done	effect		full2	2026-12-07T09:00:00	shots/4055_5012_WL_TELEKINESIS_INTENSE.png	
+2233	RA_ARROWSTORM	Ranger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4056_2233_RA_ARROWSTORM.png	
+2234	RA_FEARBREEZE	Ranger	self	done	effect		full2	2026-12-07T10:53:01	shots/4056_2234_RA_FEARBREEZE.png	[sweep] 騎狼（RA_WUGRIDER）時沒有 AllowOnWarg 的技能無聲失敗（skill.cpp）；改成最後才施放
+2235	RA_RANGERMAIN	Ranger	passive	done	passive		full2	2026-12-07T09:00:00		
+2236	RA_AIMEDBOLT	Ranger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4056_2236_RA_AIMEDBOLT.png	
+2237	RA_DETONATOR	Ranger	ground	done	effect		full2	2026-12-07T09:00:00	shots/4056_2237_RA_DETONATOR.png	
+2238	RA_ELECTRICSHOCKER	Ranger	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4056_2238_RA_ELECTRICSHOCKER.png	
+2239	RA_CLUSTERBOMB	Ranger	trap	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4056_2239_RA_CLUSTERBOMB.png	
+2240	RA_WUGMASTERY	Ranger	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/4056_2240_RA_WUGMASTERY.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2241	RA_WUGRIDER	Ranger	self	done	effect		full2	2026-12-07T09:00:00	shots/4056_2241_RA_WUGRIDER.png	
+2242	RA_WUGDASH	Ranger	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T11:03:31	shots/4056_2242_RA_WUGDASH.png	[effect] EFST 358 的殘影（rustnarok actor.rs blur_colour／ghost_alpha，每 10 tick），second_body.cpp；752 在 rustnarok 沒畫法
+2243	RA_WUGSTRIKE	Ranger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4056_2243_RA_WUGSTRIKE.png	
+2244	RA_WUGBITE	Ranger	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4056_2244_RA_WUGBITE.png	
+2245	RA_TOOTHOFWUG	Ranger	passive	done	passive		full2	2026-12-07T09:00:00		
+2246	RA_SENSITIVEKEEN	Ranger	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/4056_2246_RA_SENSITIVEKEEN.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2247	RA_CAMOUFLAGE	Ranger	self	done	effect		full2	2026-12-07T09:00:00	shots/4056_2247_RA_CAMOUFLAGE.png	
+2248	RA_RESEARCHTRAP	Ranger	passive	done	passive		full2	2026-12-07T09:00:00		
+2249	RA_MAGENTATRAP	Ranger	trap	done	effect		full2	2026-12-07T09:00:00	shots/4056_2249_RA_MAGENTATRAP.png	
+2250	RA_COBALTTRAP	Ranger	trap	done	effect		full2	2026-12-07T09:00:00	shots/4056_2250_RA_COBALTTRAP.png	
+2251	RA_MAIZETRAP	Ranger	trap	done	effect		full2	2026-12-07T09:00:00	shots/4056_2251_RA_MAIZETRAP.png	
+2252	RA_VERDURETRAP	Ranger	trap	done	effect		full2	2026-12-07T09:00:00	shots/4056_2252_RA_VERDURETRAP.png	
+2253	RA_FIRINGTRAP	Ranger	trap	done	effect		full2	2026-12-07T09:00:00	shots/4056_2253_RA_FIRINGTRAP.png	
+2254	RA_ICEBOUNDTRAP	Ranger	trap	done	effect		full2	2026-12-07T09:00:00	shots/4056_2254_RA_ICEBOUNDTRAP.png	
+5002	RA_UNLIMIT	Ranger	self	done	effect		full2	2026-12-07T10:53:01	shots/4056_5002_RA_UNLIMIT.png	[sweep] 騎狼（RA_WUGRIDER）時沒有 AllowOnWarg 的技能無聲失敗（skill.cpp）；改成最後才施放
+2038	AB_JUDEX	Arch Bishop	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4057_2038_AB_JUDEX.png	
+2039	AB_ANCILLA	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2039_AB_ANCILLA.png	
+2040	AB_ADORAMUS	Arch Bishop	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4057_2040_AB_ADORAMUS.png	
+2041	AB_CLEMENTIA	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2041_AB_CLEMENTIA.png	
+2042	AB_CANTO	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2042_AB_CANTO.png	
+2043	AB_CHEAL	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2043_AB_CHEAL.png	
+2044	AB_EPICLESIS	Arch Bishop	ground	done	effect		full2	2026-12-07T09:00:00	shots/4057_2044_AB_EPICLESIS.png	
+2045	AB_PRAEFATIO	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2045_AB_PRAEFATIO.png	
+2046	AB_ORATIO	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2046_AB_ORATIO.png	
+2047	AB_LAUDAAGNUS	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2047_AB_LAUDAAGNUS.png	
+2048	AB_LAUDARAMUS	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2048_AB_LAUDARAMUS.png	
+2050	AB_RENOVATIO	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2050_AB_RENOVATIO.png	
+2051	AB_HIGHNESSHEAL	Arch Bishop	both	done	effect		full2	2026-12-07T09:00:00	shots/4057_2051_AB_HIGHNESSHEAL_ally.png	
+2052	AB_CLEARANCE	Arch Bishop	both	done	effect		full2	2026-12-07T09:00:00	shots/4057_2052_AB_CLEARANCE_ally.png	
+2053	AB_EXPIATIO	Arch Bishop	both	done	noeffect	SkillEffect.js 沒列這個技能、有數字、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4057_2053_AB_EXPIATIO_ally.png	[effect] 只有詠唱光環，已播；SkillEffect.js:845 為空，rustnarok 也只有詠唱光環
+2054	AB_DUPLELIGHT	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2054_AB_DUPLELIGHT.png	
+2057	AB_SILENTIUM	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_2057_AB_SILENTIUM.png	
+2515	AB_SECRAMENT	Arch Bishop	both	done	effect		full2	2026-12-07T09:00:00	shots/4057_2515_AB_SECRAMENT_ally.png	
+5011	AB_OFFERTORIUM	Arch Bishop	self	done	effect		full2	2026-12-07T09:00:00	shots/4057_5011_AB_OFFERTORIUM.png	
+5072	AB_VITUPERATUM	Arch Bishop	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4057_5072_AB_VITUPERATUM.png	
+5073	AB_CONVENIO	Arch Bishop	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4057_5073_AB_CONVENIO.png	
+2255	NC_MADOLICENCE	Mechanic	passive	done	passive		full2	2026-12-07T09:00:00		
+2256	NC_BOOSTKNUCKLE	Mechanic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4058_2256_NC_BOOSTKNUCKLE.png	
+2257	NC_PILEBUNKER	Mechanic	enemy	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-08T20:17:18	shots/4058_2257_NC_PILEBUNKER.png	[sweep] 魔導機甲組第一列送了兩次 @mount，把機甲又卸下（skill_sweep.cpp prep_skill 的 state_was_on）
+2258	NC_VULCANARM	Mechanic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4058_2258_NC_VULCANARM.png	
+2259	NC_FLAMELAUNCHER	Mechanic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4058_2259_NC_FLAMELAUNCHER.png	
+2260	NC_COLDSLOWER	Mechanic	ground	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-08T20:01:38	shots/4058_2260_NC_COLDSLOWER.png	[client] 補上 rustnarok 的 ground caster 791（冰凍雪片），移植 snow.rs cold_slower 為 fx_prims/group_g（effects.txt 5288 行）
+2261	NC_ARMSCANNON	Mechanic	enemy	server	noeffect	沒播 SkillEffect.js 列的 ef_nc_armscannon_cast、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4058_2261_NC_ARMSCANNON.png	[effect] 跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2262	NC_ACCELERATION	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2262_NC_ACCELERATION.png	
+2263	NC_HOVERING	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2263_NC_HOVERING.png	
+2264	NC_F_SIDESLIDE	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2264_NC_F_SIDESLIDE.png	
+2265	NC_B_SIDESLIDE	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2265_NC_B_SIDESLIDE.png	
+2266	NC_MAINFRAME	Mechanic	passive	done	passive		full2	2026-12-07T09:00:00		
+2267	NC_SELFDESTRUCTION	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2267_NC_SELFDESTRUCTION.png	
+2268	NC_SHAPESHIFT	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2268_NC_SHAPESHIFT.png	
+2269	NC_EMERGENCYCOOL	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2269_NC_EMERGENCYCOOL.png	
+2270	NC_INFRAREDSCAN	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2270_NC_INFRAREDSCAN.png	
+2271	NC_ANALYZE	Mechanic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4058_2271_NC_ANALYZE.png	
+2272	NC_MAGNETICFIELD	Mechanic	self	server	rejected	系統訊息：您的重量超過90%，無法使用技能。	full2	2026-12-07T09:00:00	shots/4058_2272_NC_MAGNETICFIELD.png	
+2273	NC_NEUTRALBARRIER	Mechanic	self	server	rejected	系統訊息：您的重量超過90%，無法使用技能。	full2	2026-12-07T09:00:00	shots/4058_2273_NC_NEUTRALBARRIER.png	
+2274	NC_STEALTHFIELD	Mechanic	self	server	rejected	系統訊息：您的重量超過90%，無法使用技能。	full2	2026-12-07T09:00:00	shots/4058_2274_NC_STEALTHFIELD.png	
+2275	NC_REPAIR	Mechanic	both	server	rejected	cause 11 USESKILL_FAIL_TOTARGET（目標不符）	full2	2026-12-07T09:00:00	shots/4058_2275_NC_REPAIR_ally.png	
+2276	NC_TRAININGAXE	Mechanic	passive	done	passive		full2	2026-12-07T09:00:00		
+2277	NC_RESEARCHFE	Mechanic	passive	done	passive		full2	2026-12-07T09:00:00		
+2278	NC_AXEBOOMERANG	Mechanic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4058_2278_NC_AXEBOOMERANG.png	
+2279	NC_POWERSWING	Mechanic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4058_2279_NC_POWERSWING.png	
+2280	NC_AXETORNADO	Mechanic	self	done	effect		full2	2026-12-07T09:00:00	shots/4058_2280_NC_AXETORNADO.png	
+2281	NC_SILVERSNIPER	Mechanic	ground	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4058_2281_NC_SILVERSNIPER.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2282	NC_MAGICDECOY	Mechanic	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4058_2282_NC_MAGICDECOY.png	
+2283	NC_DISJOINT	Mechanic	enemy	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4058_2283_NC_DISJOINT.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5006	NC_MAGMA_ERUPTION	Mechanic	ground	done	effect		full2	2026-12-07T09:00:00	shots/4058_5006_NC_MAGMA_ERUPTION.png	
+2021	GC_VENOMIMPRESS	Glt. Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4059_2021_GC_VENOMIMPRESS.png	
+2022	GC_CROSSIMPACT	Glt. Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4059_2022_GC_CROSSIMPACT.png	
+2023	GC_DARKILLUSION	Glt. Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4059_2023_GC_DARKILLUSION.png	
+2024	GC_RESEARCHNEWPOISON	Glt. Cross	passive	done	passive		full2	2026-12-07T09:00:00		
+2025	GC_CREATENEWPOISON	Glt. Cross	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/4059_2025_GC_CREATENEWPOISON.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2026	GC_ANTIDOTE	Glt. Cross	both	done	effect		full2	2026-12-07T09:00:00	shots/4059_2026_GC_ANTIDOTE_ally.png	
+2027	GC_POISONINGWEAPON	Glt. Cross	self	done	effect	系統訊息：劇毒武器 failed (cause 43)	full2	2026-12-07T09:00:00	shots/4059_2027_GC_POISONINGWEAPON.png	
+2028	GC_WEAPONBLOCKING	Glt. Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4059_2028_GC_WEAPONBLOCKING.png	
+2029	GC_COUNTERSLASH	Glt. Cross	self	server	rejected	cause 31 USESKILL_FAIL_GC_WEAPONBLOCKING	full2	2026-12-07T09:00:00	shots/4059_2029_GC_COUNTERSLASH.png	
+2030	GC_WEAPONCRUSH	Glt. Cross	enemy	server	noresponse		full2	2026-12-07T09:00:00	shots/4059_2030_GC_WEAPONCRUSH.png	[server] 要先格擋到近戰攻擊才有 SC_WEAPONBLOCK_ON；假人 2410 不會攻擊
+2031	GC_VENOMPRESSURE	Glt. Cross	enemy	server	rejected	cause 32 USESKILL_FAIL_GC_POISONINGWEAPON	full2	2026-12-07T09:00:00	shots/4059_2031_GC_VENOMPRESSURE.png	
+2032	GC_POISONSMOKE	Glt. Cross	ground	server	rejected	cause 32 USESKILL_FAIL_GC_POISONINGWEAPON	full2	2026-12-07T09:00:00	shots/4059_2032_GC_POISONSMOKE.png	
+2033	GC_CLOAKINGEXCEED	Glt. Cross	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4059_2033_GC_CLOAKINGEXCEED.png	[effect] 隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+2034	GC_PHANTOMMENACE	Glt. Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4059_2034_GC_PHANTOMMENACE.png	
+2035	GC_HALLUCINATIONWALK	Glt. Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4059_2035_GC_HALLUCINATIONWALK.png	
+2036	GC_ROLLINGCUTTER	Glt. Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4059_2036_GC_ROLLINGCUTTER.png	
+2037	GC_CROSSRIPPERSLASHER	Glt. Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4059_2037_GC_CROSSRIPPERSLASHER.png	
+5001	GC_DARKCROW	Glt. Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4059_5001_GC_DARKCROW.png	
+2307	LG_CANNONSPEAR	Royal Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4066_2307_LG_CANNONSPEAR.png	
+2308	LG_BANISHINGPOINT	Royal Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4066_2308_LG_BANISHINGPOINT.png	
+2309	LG_TRAMPLE	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2309_LG_TRAMPLE.png	
+2310	LG_SHIELDPRESS	Royal Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4066_2310_LG_SHIELDPRESS.png	
+2311	LG_REFLECTDAMAGE	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2311_LG_REFLECTDAMAGE.png	
+2312	LG_PINPOINTATTACK	Royal Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4066_2312_LG_PINPOINTATTACK.png	
+2313	LG_FORCEOFVANGUARD	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2313_LG_FORCEOFVANGUARD.png	
+2314	LG_RAGEBURST	Royal Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4066_2314_LG_RAGEBURST.png	
+2315	LG_SHIELDSPELL	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2315_LG_SHIELDSPELL.png	
+2316	LG_EXEEDBREAK	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2316_LG_EXEEDBREAK.png	
+2317	LG_OVERBRAND	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2317_LG_OVERBRAND.png	
+2318	LG_PRESTIGE	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2318_LG_PRESTIGE.png	
+2319	LG_BANDING	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2319_LG_BANDING.png	
+2320	LG_MOONSLASHER	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2320_LG_MOONSLASHER.png	
+2321	LG_RAYOFGENESIS	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2321_LG_RAYOFGENESIS.png	
+2322	LG_PIETY	Royal Guard	both	done	effect		full2	2026-12-08T20:01:14	shots/4066_2322_LG_PIETY_ally.png	[sweep] 對敵人版本沒有 Range（射程 0），要貼著假人
+2323	LG_EARTHDRIVE	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2323_LG_EARTHDRIVE.png	
+2324	LG_HESPERUSLIT	Royal Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4066_2324_LG_HESPERUSLIT.png	
+2325	LG_INSPIRATION	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_2325_LG_INSPIRATION.png	
+5013	LG_KINGS_GRACE	Royal Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4066_5013_LG_KINGS_GRACE.png	
+2443	SO_FIREWALK	Sorcerer	self	server	noeffect	SkillEffect.js 沒列這個技能、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4067_2443_SO_FIREWALK.png	[plan] groundEffectId 沒有任何 client 播（roBrowserLegacy 也不播），fx-rest 已從測試計畫拿掉
+2444	SO_ELECTRICWALK	Sorcerer	self	server	noeffect	SkillEffect.js 沒列這個技能、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4067_2444_SO_ELECTRICWALK.png	[plan] groundEffectId 沒有任何 client 播（roBrowserLegacy 也不播），fx-rest 已從測試計畫拿掉
+2445	SO_SPELLFIST	Sorcerer	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4067_2445_SO_SPELLFIST.png	
+2446	SO_EARTHGRAVE	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2446_SO_EARTHGRAVE.png	
+2447	SO_DIAMONDDUST	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2447_SO_DIAMONDDUST.png	
+2448	SO_POISON_BUSTER	Sorcerer	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4067_2448_SO_POISON_BUSTER.png	
+2449	SO_PSYCHIC_WAVE	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2449_SO_PSYCHIC_WAVE.png	
+2450	SO_CLOUD_KILL	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2450_SO_CLOUD_KILL.png	
+2451	SO_STRIKING	Sorcerer	both	done	effect		full2	2026-12-07T09:00:00	shots/4067_2451_SO_STRIKING_ally.png	
+2452	SO_WARMER	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2452_SO_WARMER.png	
+2453	SO_VACUUM_EXTREME	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2453_SO_VACUUM_EXTREME.png	
+2454	SO_VARETYR_SPEAR	Sorcerer	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4067_2454_SO_VARETYR_SPEAR.png	
+2455	SO_ARRULLO	Sorcerer	ground	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4067_2455_SO_ARRULLO.png	
+2456	SO_EL_CONTROL	Sorcerer	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4067_2456_SO_EL_CONTROL.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2457	SO_SUMMON_AGNI	Sorcerer	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4067_2457_SO_SUMMON_AGNI.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2458	SO_SUMMON_AQUA	Sorcerer	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4067_2458_SO_SUMMON_AQUA.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2459	SO_SUMMON_VENTUS	Sorcerer	self	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4067_2459_SO_SUMMON_VENTUS.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2460	SO_SUMMON_TERA	Sorcerer	self	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4067_2460_SO_SUMMON_TERA.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2461	SO_EL_ACTION	Sorcerer	enemy	server	rejected	cause 79 USESKILL_FAIL_EL_SUMMON	full2	2026-12-07T09:00:00	shots/4067_2461_SO_EL_ACTION.png	
+2462	SO_EL_ANALYSIS	Sorcerer	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4067_2462_SO_EL_ANALYSIS.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2463	SO_EL_SYMPATHY	Sorcerer	passive	done	passive		full2	2026-12-07T09:00:00		
+2464	SO_EL_CURE	Sorcerer	self	server	rejected	cause 79 USESKILL_FAIL_EL_SUMMON	full2	2026-12-07T09:00:00	shots/4067_2464_SO_EL_CURE.png	
+2465	SO_FIRE_INSIGNIA	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2465_SO_FIRE_INSIGNIA.png	
+2466	SO_WATER_INSIGNIA	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2466_SO_WATER_INSIGNIA.png	
+2467	SO_WIND_INSIGNIA	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2467_SO_WIND_INSIGNIA.png	
+2468	SO_EARTH_INSIGNIA	Sorcerer	ground	done	effect		full2	2026-12-07T09:00:00	shots/4067_2468_SO_EARTH_INSIGNIA.png	
+5008	SO_ELEMENTAL_SHIELD	Sorcerer	self	server	rejected	cause 79 USESKILL_FAIL_EL_SUMMON	full2	2026-12-07T09:00:00	shots/4067_5008_SO_ELEMENTAL_SHIELD.png	
+2381	MI_RUSH_WINDMILL	Minstrel	self	done	effect		full2	2026-12-07T09:00:00	shots/4068_2381_MI_RUSH_WINDMILL.png	
+2382	MI_ECHOSONG	Minstrel	self	done	effect		full2	2026-12-07T09:00:00	shots/4068_2382_MI_ECHOSONG.png	
+2383	MI_HARMONIZE	Minstrel	both	done	effect		full2	2026-12-07T09:00:00	shots/4068_2383_MI_HARMONIZE_ally.png	
+2412	WM_LESSON	Minstrel	passive	done	passive		full2	2026-12-07T09:00:00		
+2413	WM_METALICSOUND	Minstrel	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4068_2413_WM_METALICSOUND.png	
+2414	WM_REVERBERATION	Minstrel	enemy	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-08T20:43:58	shots/4068_2414_WM_REVERBERATION.png	[sweep] rathena 是 TargetType Attack + IsTrap，之前被當地面施放而被丟掉；改成對敵人施放 / [plan] 清單補上 Bow 1728：箭矢類彈藥沒給武器時，選職業能裝的弓／樂器／鞭（skill_sweep_list.py；rathena pc.cpp pc_isequip AMMO_ARROW） / [effect] 截圖 4068_2414_WM_REVERBERATION.png：打出 835 多段傷害；rustnarok 的程式畫效果 1569、1594 還沒移植（fx-procedural.md §6） / [effect] 移植 rustnarok 程式畫的效果 1569（白色音符和紫色環帶）、1594（漂出的小音符），在 fx_prims/group_h.cpp；外觀表 2414 補上 damageEffectIdOnTarget 1569、1594
+2418	WM_SEVERE_RAINSTORM	Minstrel	ground	done	effect		full2	2026-12-07T09:00:00	shots/4068_2418_WM_SEVERE_RAINSTORM.png	
+2419	WM_POEMOFNETHERWORLD	Minstrel	trap	done	effect		full2	2026-12-07T09:00:00	shots/4068_2419_WM_POEMOFNETHERWORLD.png	
+2420	WM_VOICEOFSIREN	Minstrel	self	server	noeffect	SkillEffect.js 沒列這個技能、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4068_2420_WM_VOICEOFSIREN.png	[plan] groundEffectId 沒有任何 client 播（roBrowserLegacy 也不播），fx-rest 已從測試計畫拿掉
+2421	WM_DEADHILLHERE	Minstrel	both	server	noresponse		full2	2026-12-07T09:00:00	shots/4068_2421_WM_DEADHILLHERE_ally.png	[server] 需要已死亡的玩家目標（resurrection.cpp:35、valleyofdeath.cpp:17）
+2422	WM_LULLABY_DEEPSLEEP	Minstrel	enemy	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4068_2422_WM_LULLABY_DEEPSLEEP.png	
+2423	WM_SIRCLEOFNATURE	Minstrel	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4068_2423_WM_SIRCLEOFNATURE.png	
+2424	WM_RANDOMIZESPELL	Minstrel	enemy	server	noeffect	沒播 SkillEffect.js 列的 862、有數字	full2	2026-12-07T09:00:00	shots/4068_2424_WM_RANDOMIZESPELL.png	[server] 推論：20% 機率沒成功（improvisedsong.cpp:15）
+2425	WM_GLOOMYDAY	Minstrel	both	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4068_2425_WM_GLOOMYDAY_ally.png	
+2426	WM_GREAT_ECHO	Minstrel	ground	done	effect		full2	2026-12-07T09:00:00	shots/4068_2426_WM_GREAT_ECHO.png	
+2427	WM_SONG_OF_MANA	Minstrel	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4068_2427_WM_SONG_OF_MANA.png	
+2428	WM_DANCE_WITH_WUG	Minstrel	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4068_2428_WM_DANCE_WITH_WUG.png	
+2429	WM_SOUND_OF_DESTRUCTION	Minstrel	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4068_2429_WM_SOUND_OF_DESTRUCTION.png	
+2430	WM_SATURDAY_NIGHT_FEVER	Minstrel	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4068_2430_WM_SATURDAY_NIGHT_FEVER.png	
+2431	WM_LERADS_DEW	Minstrel	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4068_2431_WM_LERADS_DEW.png	
+2432	WM_MELODYOFSINK	Minstrel	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4068_2432_WM_MELODYOFSINK.png	
+2433	WM_BEYOND_OF_WARCRY	Minstrel	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4068_2433_WM_BEYOND_OF_WARCRY.png	
+2434	WM_UNLIMITED_HUMMING_VOICE	Minstrel	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4068_2434_WM_UNLIMITED_HUMMING_VOICE.png	
+5007	WM_FRIGG_SONG	Minstrel	self	done	effect		full2	2026-12-07T09:00:00	shots/4068_5007_WM_FRIGG_SONG.png	
+2350	WA_SWING_DANCE	Wanderer	self	done	effect		full2	2026-12-07T09:00:00	shots/4069_2350_WA_SWING_DANCE.png	
+2351	WA_SYMPHONY_OF_LOVER	Wanderer	self	done	effect		full2	2026-12-07T09:00:00	shots/4069_2351_WA_SYMPHONY_OF_LOVER.png	
+2352	WA_MOONLIT_SERENADE	Wanderer	self	done	effect		full2	2026-12-07T09:00:00	shots/4069_2352_WA_MOONLIT_SERENADE.png	
+2326	SR_DRAGONCOMBO	Sura	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4070_2326_SR_DRAGONCOMBO.png	
+2327	SR_SKYNETBLOW	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2327_SR_SKYNETBLOW.png	
+2328	SR_EARTHSHAKER	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2328_SR_EARTHSHAKER.png	
+2329	SR_FALLENEMPIRE	Sura	enemy	done	effect		full2	2026-12-07T11:18:39	shots/4070_2329_SR_FALLENEMPIRE.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+2330	SR_TIGERCANNON	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2330_SR_TIGERCANNON.png	
+2332	SR_RAMPAGEBLASTER	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2332_SR_RAMPAGEBLASTER.png	
+2333	SR_CRESCENTELBOW	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2333_SR_CRESCENTELBOW.png	
+2334	SR_CURSEDCIRCLE	Sura	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4070_2334_SR_CURSEDCIRCLE.png	
+2335	SR_LIGHTNINGWALK	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2335_SR_LIGHTNINGWALK.png	
+2336	SR_KNUCKLEARROW	Sura	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4070_2336_SR_KNUCKLEARROW.png	
+2337	SR_WINDMILL	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2337_SR_WINDMILL.png	
+2338	SR_RAISINGDRAGON	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2338_SR_RAISINGDRAGON.png	
+2340	SR_ASSIMILATEPOWER	Sura	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4070_2340_SR_ASSIMILATEPOWER.png	
+2341	SR_POWERVELOCITY	Sura	both	done	effect		full2	2026-12-07T09:00:00	shots/4070_2341_SR_POWERVELOCITY_ally.png	[effect] 對隊友施放有播 ef_powervelocity；對魔物失敗是因為只能對玩家（powervelocity.cpp:16）
+2343	SR_GATEOFHELL	Sura	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4070_2343_SR_GATEOFHELL.png	
+2344	SR_GENTLETOUCH_QUIET	Sura	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4070_2344_SR_GENTLETOUCH_QUIET.png	
+2345	SR_GENTLETOUCH_CURE	Sura	both	done	effect		full2	2026-12-07T09:00:00	shots/4070_2345_SR_GENTLETOUCH_CURE_ally.png	
+2346	SR_GENTLETOUCH_ENERGYGAIN	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2346_SR_GENTLETOUCH_ENERGYGAIN.png	
+2347	SR_GENTLETOUCH_CHANGE	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2347_SR_GENTLETOUCH_CHANGE.png	
+2348	SR_GENTLETOUCH_REVITALIZE	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2348_SR_GENTLETOUCH_REVITALIZE.png	
+2517	SR_HOWLINGOFLION	Sura	self	done	effect		full2	2026-12-07T09:00:00	shots/4070_2517_SR_HOWLINGOFLION.png	
+2518	SR_RIDEINLIGHTNING	Sura	ground	done	effect		full2	2026-12-07T09:00:00	shots/4070_2518_SR_RIDEINLIGHTNING.png	
+5009	SR_FLASHCOMBO	Sura	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4070_5009_SR_FLASHCOMBO.png	
+2474	GN_TRAINING_SWORD	Genetic	passive	done	passive		full2	2026-12-07T09:00:00		
+2475	GN_REMODELING_CART	Genetic	passive	done	passive		full2	2026-12-07T09:00:00		
+2476	GN_CART_TORNADO	Genetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4071_2476_GN_CART_TORNADO.png	
+2477	GN_CARTCANNON	Genetic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4071_2477_GN_CARTCANNON.png	
+2478	GN_CARTBOOST	Genetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4071_2478_GN_CARTBOOST.png	
+2479	GN_THORNS_TRAP	Genetic	trap	done	effect		full2	2026-12-07T09:00:00	shots/4071_2479_GN_THORNS_TRAP.png	
+2480	GN_BLOOD_SUCKER	Genetic	ally	done	effect		full2	2026-12-07T09:00:00	shots/4071_2480_GN_BLOOD_SUCKER.png	
+2481	GN_SPORE_EXPLOSION	Genetic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4071_2481_GN_SPORE_EXPLOSION.png	
+2482	GN_WALLOFTHORN	Genetic	ground	done	effect		full2	2026-12-07T09:00:00	shots/4071_2482_GN_WALLOFTHORN.png	
+2483	GN_CRAZYWEED	Genetic	ground	done	effect		full2	2026-12-07T09:00:00	shots/4071_2483_GN_CRAZYWEED.png	
+2485	GN_DEMONIC_FIRE	Genetic	ground	done	effect		full2	2026-12-07T09:00:00	shots/4071_2485_GN_DEMONIC_FIRE.png	
+2486	GN_FIRE_EXPANSION	Genetic	ground	done	effect		full2	2026-12-07T09:00:00	shots/4071_2486_GN_FIRE_EXPANSION.png	
+2490	GN_HELLS_PLANT	Genetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4071_2490_GN_HELLS_PLANT.png	
+2492	GN_MANDRAGORA	Genetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4071_2492_GN_MANDRAGORA.png	
+2494	GN_CHANGEMATERIAL	Genetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4071_2494_GN_CHANGEMATERIAL.png	
+2495	GN_MIX_COOKING	Genetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4071_2495_GN_MIX_COOKING.png	
+2497	GN_S_PHARMACY	Genetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4071_2497_GN_S_PHARMACY.png	
+5003	GN_ILLUSIONDOPING	Genetic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4071_5003_GN_ILLUSIONDOPING.png	
+2284	SC_FATALMENACE	Shadow Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4072_2284_SC_FATALMENACE.png	
+2285	SC_REPRODUCE	Shadow Chaser	self	done	effect		full2	2026-12-07T09:00:00	shots/4072_2285_SC_REPRODUCE.png	
+2286	SC_AUTOSHADOWSPELL	Shadow Chaser	self	server	rejected	cause 21 USESKILL_FAIL_IMITATION_SKILL_NONE	full2	2026-12-07T09:00:00	shots/4072_2286_SC_AUTOSHADOWSPELL.png	
+2287	SC_SHADOWFORM	Shadow Chaser	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4072_2287_SC_SHADOWFORM.png	
+2288	SC_TRIANGLESHOT	Shadow Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4072_2288_SC_TRIANGLESHOT.png	
+2289	SC_BODYPAINT	Shadow Chaser	self	done	effect		full2	2026-12-07T09:00:00	shots/4072_2289_SC_BODYPAINT.png	
+2290	SC_INVISIBILITY	Shadow Chaser	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4072_2290_SC_INVISIBILITY.png	[effect] 隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+2291	SC_DEADLYINFECT	Shadow Chaser	self	done	effect		full2	2026-12-07T09:00:00	shots/4072_2291_SC_DEADLYINFECT.png	
+2292	SC_ENERVATION	Shadow Chaser	enemy	server	noeffect	沒播 SkillEffect.js 列的 813、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4072_2292_SC_ENERVATION.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2293	SC_GROOMY	Shadow Chaser	enemy	server	noeffect	沒播 SkillEffect.js 列的 814、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4072_2293_SC_GROOMY.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2294	SC_IGNORANCE	Shadow Chaser	enemy	server	noeffect	沒播 SkillEffect.js 列的 815、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4072_2294_SC_IGNORANCE.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2295	SC_LAZINESS	Shadow Chaser	enemy	server	noeffect	沒播 SkillEffect.js 列的 816、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4072_2295_SC_LAZINESS.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2296	SC_UNLUCKY	Shadow Chaser	enemy	server	noeffect	沒播 SkillEffect.js 列的 817、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4072_2296_SC_UNLUCKY.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2297	SC_WEAKNESS	Shadow Chaser	enemy	server	noeffect	沒播 SkillEffect.js 列的 818、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4072_2297_SC_WEAKNESS.png	[server] 目標是 Boss 屬性的 DUMMY，伺服器判免疫（rathena mob_db.yml:57795、mob.cpp:5541）；要換非 Boss 魔物才看得到
+2298	SC_STRIPACCESSARY	Shadow Chaser	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4072_2298_SC_STRIPACCESSARY.png	
+2299	SC_MANHOLE	Shadow Chaser	ground	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4072_2299_SC_MANHOLE.png	
+2300	SC_DIMENSIONDOOR	Shadow Chaser	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4072_2300_SC_DIMENSIONDOOR.png	
+2301	SC_CHAOSPANIC	Shadow Chaser	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4072_2301_SC_CHAOSPANIC.png	
+2302	SC_MAELSTROM	Shadow Chaser	ground	done	effect		full2	2026-12-07T10:52:37	shots/4072_2302_SC_MAELSTROM.png	[sweep] 前面的 SC_INVISIBILITY（NoCast）擋住；改成最後才施放
+2303	SC_BLOODYLUST	Shadow Chaser	ground	done	effect		full2	2026-12-07T09:00:00	shots/4072_2303_SC_BLOODYLUST.png	
+2304	SC_FEINTBOMB	Shadow Chaser	self	server	rejected	ZC_USE_SKILL 結果為失敗	full2	2026-12-07T09:00:00	shots/4072_2304_SC_FEINTBOMB.png	
+5010	SC_ESCAPE	Shadow Chaser	self	done	effect		full2	2026-12-07T09:00:00	shots/4072_5010_SC_ESCAPE.png	
+5075	NV_BREAKTHROUGH	Super Novice	passive	done	passive		full2	2026-12-07T09:00:00		
+5076	NV_HELPANGEL	Super Novice	self	done	effect		full2	2026-12-07T09:00:00	shots/4190_5076_NV_HELPANGEL.png	
+5077	NV_TRANSCENDENCE	Super Novice	passive	done	passive		full2	2026-12-07T09:00:00		
+3001	KO_YAMIKUMO	Kagerou	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4211_3001_KO_YAMIKUMO.png	[effect] 隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+3002	KO_RIGHT	Kagerou	passive	done	passive		full2	2026-12-07T09:00:00		
+3003	KO_LEFT	Kagerou	passive	done	passive		full2	2026-12-07T09:00:00		
+3004	KO_JYUMONJIKIRI	Kagerou	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4211_3004_KO_JYUMONJIKIRI.png	
+3005	KO_SETSUDAN	Kagerou	enemy	done	effect		full2	2026-12-07T10:52:43	shots/4211_3005_KO_SETSUDAN.png	[sweep] KO_ZANZOU 把自己往後擊退 7 格，假人超出射程；改成最後才施放
+3006	KO_BAKURETSU	Kagerou	enemy	server	noeffect	沒播 SkillEffect.js 列的 983, 990、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4211_3006_KO_BAKURETSU.png	[effect] 跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+3007	KO_HAPPOKUNAI	Kagerou	self	done	effect		full2	2026-12-07T09:00:00	shots/4211_3007_KO_HAPPOKUNAI.png	
+3008	KO_MUCHANAGE	Kagerou	ground	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4211_3008_KO_MUCHANAGE.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3009	KO_HUUMARANKA	Kagerou	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4211_3009_KO_HUUMARANKA.png	
+3010	KO_MAKIBISHI	Kagerou	self	done	effect		full2	2026-12-08T01:26:36	shots/4211_3010_KO_MAKIBISHI.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3011	KO_MEIKYOUSISUI	Kagerou	self	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:03:37	shots/4211_3011_KO_MEIKYOUSISUI.png	[effect] EFST 646 → 394 鮭魚色地板，外觀表 status_effects（build_appearance.py --status-effect-extra）
+3012	KO_ZANZOU	Kagerou	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/4211_3012_KO_ZANZOU.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3013	KO_KYOUGAKU	Kagerou	enemy	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4211_3013_KO_KYOUGAKU.png	
+3014	KO_JYUSATSU	Kagerou	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T10:52:43	shots/4211_3014_KO_JYUSATSU.png	[sweep] KO_ZANZOU 把自己往後擊退 7 格，假人超出射程；改成最後才施放
+3015	KO_KAHU_ENTEN	Kagerou	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4211_3015_KO_KAHU_ENTEN.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3016	KO_HYOUHU_HUBUKI	Kagerou	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4211_3016_KO_HYOUHU_HUBUKI.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3017	KO_KAZEHU_SEIRAN	Kagerou	self	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4211_3017_KO_KAZEHU_SEIRAN.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3018	KO_DOHU_KOUKAI	Kagerou	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4211_3018_KO_DOHU_KOUKAI.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+3019	KO_KAIHOU	Kagerou	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4211_3019_KO_KAIHOU.png	
+3020	KO_ZENKAI	Kagerou	ground	server	rejected	cause 20 USESKILL_FAIL_SUMMON_NONE	full2	2026-12-07T09:00:00	shots/4211_3020_KO_ZENKAI.png	
+3021	KO_GENWAKU	Kagerou	both	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4211_3021_KO_GENWAKU_ally.png	[effect] 只能對敵人；效果就是換位置，沒有任何參考列特效（SkillEffect.js:1162 為空）
+3022	KO_IZAYOI	Kagerou	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4211_3022_KO_IZAYOI.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+3023	KG_KAGEHUMI	Kagerou	self	done	effect		full2	2026-12-07T09:00:00	shots/4211_3023_KG_KAGEHUMI.png	
+3024	KG_KYOMU	Kagerou	enemy	server	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-08T20:01:20	shots/4211_3024_KG_KYOMU.png	[sweep] KO_ZANZOU 把自己往後擊退 7 格，假人超出射程；改成最後才施放 / [sweep] 目標改叫非 Boss 的 MM_MAGIC_SEAL 2938（skill_sweep_combo.cpp target_mob） / [server] KG_KYOMU 只能對敵人；狀態 Kyomu 沒有 BlEffect，只對玩家送 EFST（rathena status.cpp 16424 行、status.yml 5572 行、clif.cpp 6557 行），伺服器只送 DMGVAL_IGNORE 傷害封包（skills/ninja/emptyshadow.cpp），畫面不會有變化
+3025	KG_KAGEMUSYA	Kagerou	both	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-08T20:01:14	shots/4211_3025_KG_KAGEMUSYA_ally.png	[effect] 狀態 656 的殘影（rustnarok effects.txt:5532、game.rs:2438）還沒移植 / [effect] EFST 656 → 1004 背後灰色殘影（rustnarok actor.rs shadow_alpha／leave_ghost），second_body.cpp、body_effects.cpp / [sweep] sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果 / [sweep] 影子複本畫在身體上，分類器看不到；原站位在樹下看不到角色，改到 prt_fild01 227,167 再看截圖 / [effect] --no-models 截圖看得到角色，但灰色殘影 0.1 秒就淡掉，靜態截圖看不清；要人工實機看 / [sweep] 目標改叫非 Boss 的 MM_MAGIC_SEAL 2938，sweep 把 EFST 656 的殘影 1004 算進效果（second_body::ghost_effect） / [effect] 對隊友有播 1004 殘影（4211_3025_KG_KAGEMUSYA_ally.png）；對魔物時狀態不會送給 client（status.cpp 16424 行，status.yml 5575 行 Kagemusya 沒有 BlEffect）
+3026	OB_ZANGETSU	Oboro	both	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:06:35	shots/4212_3026_OB_ZANGETSU_ally.png	[effect] EFST 657 → 1003 藍色加法副本（rustnarok actor.rs status_body），fx_prims/group_f.cpp；body_glow.cpp 改 GL_LEQUAL 才看得到 / [sweep] sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+3027	OB_OBOROGENSOU	Oboro	both	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:03:49	shots/4212_3027_OB_OBOROGENSOU_ally.png	[effect] EFST 659 → 1005 霧（rustnarok world_fx/ninja.rs Orbs）與 963 暗灰身體（prims/guard.rs grey），fx_prims/group_f.cpp
+3029	OB_AKAITSUKI	Oboro	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4212_3029_OB_AKAITSUKI.png	
+2552	RL_RICHS_COIN	Rebellion	self	done	noeffect	SkillEffect.js 沒列這個技能	full2	2026-12-07T09:00:00	shots/4215_2552_RL_RICHS_COIN.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2553	RL_MASS_SPIRAL	Rebellion	enemy	server	noeffect	沒播 SkillEffect.js 列的 1063、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4215_2553_RL_MASS_SPIRAL.png	[effect] 跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2554	RL_BANISHING_BUSTER	Rebellion	enemy	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4215_2554_RL_BANISHING_BUSTER.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2555	RL_B_TRAP	Rebellion	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4215_2555_RL_B_TRAP.png	
+2556	RL_FLICKER	Rebellion	self	done	effect		full2	2026-12-07T09:00:00	shots/4215_2556_RL_FLICKER.png	
+2557	RL_S_STORM	Rebellion	enemy	server	noeffect	沒播 SkillEffect.js 列的 ef_s_storm、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4215_2557_RL_S_STORM.png	[effect] 跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+2558	RL_E_CHAIN	Rebellion	self	done	effect		full2	2026-12-07T09:00:00	shots/4215_2558_RL_E_CHAIN.png	
+2559	RL_QD_SHOT	Rebellion	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4215_2559_RL_QD_SHOT.png	
+2560	RL_C_MARKER	Rebellion	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4215_2560_RL_C_MARKER.png	
+2561	RL_FIREDANCE	Rebellion	self	done	effect		full2	2026-12-07T09:00:00	shots/4215_2561_RL_FIREDANCE.png	
+2562	RL_H_MINE	Rebellion	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4215_2562_RL_H_MINE.png	
+2563	RL_P_ALTER	Rebellion	self	done	effect		full2	2026-12-08T20:01:26	shots/4215_2563_RL_P_ALTER.png	[plan] 槍手技能原本給了箭矢；改成子彈加左輪槍（rathena pc.cpp ammo_check_weapon） / [plan] 清單的彈藥裝備改成 Bullet 13201 加 Revolver 13109（skill_sweep_list.py ammo_type）
+2564	RL_FALLEN_ANGEL	Rebellion	ground	done	effect		full2	2026-12-07T09:00:00	shots/4215_2564_RL_FALLEN_ANGEL.png	
+2565	RL_R_TRIP	Rebellion	self	done	effect		full2	2026-12-07T09:00:00	shots/4215_2565_RL_R_TRIP.png	
+2566	RL_D_TAIL	Rebellion	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4215_2566_RL_D_TAIL.png	
+2567	RL_FIRE_RAIN	Rebellion	ground	done	effect		full2	2026-12-07T09:00:00	shots/4215_2567_RL_FIRE_RAIN.png	
+2568	RL_HEAT_BARREL	Rebellion	self	done	effect		full2	2026-12-07T09:00:00	shots/4215_2568_RL_HEAT_BARREL.png	
+2569	RL_AM_BLAST	Rebellion	enemy	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:06:29	shots/4215_2569_RL_AM_BLAST.png	[effect] EFST 760 → 1136 RL_anti_material STR，外觀表 status_effects（build_appearance.py --status-effect-extra） / [sweep] sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2570	RL_SLUGSHOT	Rebellion	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4215_2570_RL_SLUGSHOT.png	
+2571	RL_HAMMER_OF_GOD	Rebellion	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4215_2571_RL_HAMMER_OF_GOD.png	
+5018	SU_BASIC_SKILL	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+5019	SU_BITE	Summoner	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4218_5019_SU_BITE.png	
+5020	SU_HIDE	Summoner	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4218_5020_SU_HIDE.png	[effect] 隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+5021	SU_SCRATCH	Summoner	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4218_5021_SU_SCRATCH.png	
+5022	SU_STOOP	Summoner	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4218_5022_SU_STOOP.png	[effect] 隱身類：畫面效果是角色變透明或消失（狀態選項），參考都沒有另外的特效
+5023	SU_LOPE	Summoner	ground	done	effect		full2	2026-12-07T09:00:00	shots/4218_5023_SU_LOPE.png	
+5024	SU_SPRITEMABLE	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+5025	SU_POWEROFLAND	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+5026	SU_SV_STEMSPEAR	Summoner	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4218_5026_SU_SV_STEMSPEAR.png	
+5027	SU_CN_POWDERING	Summoner	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4218_5027_SU_CN_POWDERING.png	
+5028	SU_CN_METEOR	Summoner	ground	done	effect		full2	2026-12-07T09:00:00	shots/4218_5028_SU_CN_METEOR.png	
+5029	SU_SV_ROOTTWIST	Summoner	enemy	server	rejected	cause 11 USESKILL_FAIL_TOTARGET（目標不符）	full2	2026-12-07T09:00:00	shots/4218_5029_SU_SV_ROOTTWIST.png	
+5031	SU_POWEROFLIFE	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+5032	SU_SCAROFTAROU	Summoner	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4218_5032_SU_SCAROFTAROU.png	
+5033	SU_PICKYPECK	Summoner	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4218_5033_SU_PICKYPECK.png	
+5035	SU_ARCLOUSEDASH	Summoner	both	done	effect		full2	2026-12-07T09:00:00	shots/4218_5035_SU_ARCLOUSEDASH_ally.png	
+5036	SU_LUNATICCARROTBEAT	Summoner	enemy	done	noeffect	SkillEffect.js 沒列這個技能、有數字、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4218_5036_SU_LUNATICCARROTBEAT.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5037	SU_POWEROFSEA	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+5038	SU_TUNABELLY	Summoner	both	done	effect		full2	2026-12-07T09:00:00	shots/4218_5038_SU_TUNABELLY_ally.png	
+5039	SU_TUNAPARTY	Summoner	both	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:06:23	shots/4218_5039_SU_TUNAPARTY_ally.png	[effect] 狀態 919 的鮪魚環繞（rustnarok effects.txt:5570、world_fx/summoner.rs）還沒移植 / [effect] EFST 919 → 1097 鮪魚繞圈（rustnarok world_fx/summoner.rs Orbit::tuna），fx_prims/group_f.cpp / [sweep] sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+5040	SU_BUNCHOFSHRIMP	Summoner	self	done	effect		full2	2026-12-07T09:00:00	shots/4218_5040_SU_BUNCHOFSHRIMP.png	
+5041	SU_FRESHSHRIMP	Summoner	both	done	effect		full2	2026-12-07T09:00:00	shots/4218_5041_SU_FRESHSHRIMP_ally.png	
+5044	SU_SOULATTACK	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+5045	SU_POWEROFFLOCK	Summoner	self	done	effect		full2	2026-12-07T09:00:00	shots/4218_5045_SU_POWEROFFLOCK.png	
+5046	SU_SVG_SPIRIT	Summoner	enemy	done	effect		full2	2026-12-08T20:01:32	shots/4218_5046_SU_SVG_SPIRIT.png	[client] 只看到詠唱，沒有傷害也沒有失敗封包；要開封包追蹤單獨測一次
+5047	SU_HISS	Summoner	self	done	effect		full2	2026-12-07T09:00:00	shots/4218_5047_SU_HISS.png	
+5048	SU_NYANGGRASS	Summoner	ground	done	effect		full2	2026-12-07T09:00:00	shots/4218_5048_SU_NYANGGRASS.png	
+5049	SU_GROOMING	Summoner	self	done	effect		full2	2026-12-07T09:00:00	shots/4218_5049_SU_GROOMING.png	
+5050	SU_PURRING	Summoner	self	done	effect		full2	2026-12-07T09:00:00	shots/4218_5050_SU_PURRING.png	
+5051	SU_SHRIMPARTY	Summoner	self	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T09:00:00	shots/4218_5051_SU_SHRIMPARTY.png	
+5052	SU_SPIRITOFLIFE	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+5053	SU_MEOWMEOW	Summoner	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4218_5053_SU_MEOWMEOW.png	[effect] 只有狀態圖示，rustnarok effects.txt 沒有 status 特效列，SkillEffect.js 也沒列
+5054	SU_SPIRITOFLAND	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+5055	SU_CHATTERING	Summoner	self	done	effect		full2	2026-12-07T09:00:00	shots/4218_5055_SU_CHATTERING.png	
+5056	SU_SPIRITOFSEA	Summoner	passive	done	passive		full2	2026-12-07T09:00:00		
+2574	SJ_LIGHTOFMOON	Star Emperor	self	done	effect		full2	2026-12-07T09:00:00	shots/4239_2574_SJ_LIGHTOFMOON.png	
+2575	SJ_LUNARSTANCE	Star Emperor	self	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:06:23	shots/4239_2575_SJ_LUNARSTANCE.png	[effect] EFST 1038 → 1215 月之架式符文（rustnarok world_fx/star.rs Glyphs），fx_prims/group_f.cpp / [sweep] sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2576	SJ_FULLMOONKICK	Star Emperor	self	done	effect		full2	2026-12-07T09:00:00	shots/4239_2576_SJ_FULLMOONKICK.png	
+2577	SJ_LIGHTOFSTAR	Star Emperor	self	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4239_2577_SJ_LIGHTOFSTAR.png	
+2578	SJ_STARSTANCE	Star Emperor	self	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:06:23	shots/4239_2578_SJ_STARSTANCE.png	[effect] EFST 1043 → 1216 星之架式符文（rustnarok world_fx/star.rs Glyphs），fx_prims/group_f.cpp / [sweep] sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2579	SJ_NEWMOONKICK	Star Emperor	self	done	effect		full2	2026-12-07T09:00:00	shots/4239_2579_SJ_NEWMOONKICK.png	
+2580	SJ_FLASHKICK	Star Emperor	enemy	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4239_2580_SJ_FLASHKICK.png	
+2581	SJ_STAREMPEROR	Star Emperor	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4239_2581_SJ_STAREMPEROR.png	
+2582	SJ_NOVAEXPLOSING	Star Emperor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4239_2582_SJ_NOVAEXPLOSING.png	
+2583	SJ_UNIVERSESTANCE	Star Emperor	self	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:06:23	shots/4239_2583_SJ_UNIVERSESTANCE.png	[effect] EFST 1039 → 1217 宇宙架式日月星符文（rustnarok world_fx/star.rs Glyphs），fx_prims/group_f.cpp / [sweep] sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2584	SJ_FALLINGSTAR	Star Emperor	self	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4239_2584_SJ_FALLINGSTAR.png	
+2585	SJ_GRAVITYCONTROL	Star Emperor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4239_2585_SJ_GRAVITYCONTROL.png	
+2586	SJ_BOOKOFDIMENSION	Star Emperor	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4239_2586_SJ_BOOKOFDIMENSION.png	
+2587	SJ_BOOKOFCREATINGSTAR	Star Emperor	ground	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4239_2587_SJ_BOOKOFCREATINGSTAR.png	
+2588	SJ_DOCUMENT	Star Emperor	self	done	effect		full2	2026-12-07T09:00:00	shots/4239_2588_SJ_DOCUMENT.png	
+2589	SJ_PURIFY	Star Emperor	passive	done	passive		full2	2026-12-07T09:00:00		
+2590	SJ_LIGHTOFSUN	Star Emperor	self	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4239_2590_SJ_LIGHTOFSUN.png	
+2591	SJ_SUNSTANCE	Star Emperor	self	done	effect	SkillEffect.js 沒列這個技能；播的效果見「播放的效果 ID」	full2	2026-12-07T11:06:23	shots/4239_2591_SJ_SUNSTANCE.png	[effect] EFST 1040 → 1214 太陽架式符文（rustnarok world_fx/star.rs Glyphs），fx_prims/group_f.cpp / [sweep] sweep 把程式畫的狀態效果（fx_proc::status_effects）算進播放的效果
+2592	SJ_SOLARBURST	Star Emperor	self	done	effect		full2	2026-12-07T11:18:27	shots/4239_2592_SJ_SOLARBURST.png	[sweep] 連段技能：要前一招打中後在 ZC_COMBODELAY（0x01d2）時間內施放；sweep 還沒有連段流程 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+2593	SJ_PROMINENCEKICK	Star Emperor	enemy	done	effect		full2	2026-12-07T11:18:27	shots/4239_2593_SJ_PROMINENCEKICK.png	[sweep] State Sunstance 先放 SJ_SUNSTANCE（skill_sweep_list.py pre_skill）；上次失敗是 SJ_LUNARSTANCE 換掉了太陽架式
+2596	SP_SOULGOLEM	Soul Reaper	both	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4240_2596_SP_SOULGOLEM_ally.png	
+2597	SP_SOULSHADOW	Soul Reaper	both	done	effect		full2	2026-12-07T09:00:00	shots/4240_2597_SP_SOULSHADOW_ally.png	
+2598	SP_SOULFALCON	Soul Reaper	both	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4240_2598_SP_SOULFALCON_ally.png	
+2599	SP_SOULFAIRY	Soul Reaper	both	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4240_2599_SP_SOULFAIRY_ally.png	
+2600	SP_CURSEEXPLOSION	Soul Reaper	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4240_2600_SP_CURSEEXPLOSION.png	
+2601	SP_SOULCURSE	Soul Reaper	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4240_2601_SP_SOULCURSE.png	
+2602	SP_SPA	Soul Reaper	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4240_2602_SP_SPA.png	
+2603	SP_SHA	Soul Reaper	enemy	done	noeffect	SkillEffect.js 沒列這個技能、有數字、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4240_2603_SP_SHA.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2604	SP_SWHOO	Soul Reaper	enemy	done	effect		full2	2026-12-07T11:18:33	shots/4240_2604_SP_SWHOO.png	[sweep] 要先對假人打中 SL_STUN/SL_SKE（SC_SMA 3 秒）或 SP_SPA（5 秒）再立刻施放 / [sweep] sweep 加了連段前置步驟（ro_client/src/sweep/skill_sweep_combo.cpp），assets/skill-test/combo 實測有效果
+2605	SP_SOULUNITY	Soul Reaper	self	done	effect		full2	2026-12-07T09:00:00	shots/4240_2605_SP_SOULUNITY.png	
+2606	SP_SOULDIVISION	Soul Reaper	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4240_2606_SP_SOULDIVISION.png	
+2607	SP_SOULREAPER	Soul Reaper	self	done	effect		full2	2026-12-07T09:00:00	shots/4240_2607_SP_SOULREAPER.png	
+2608	SP_SOULREVOLVE	Soul Reaper	ally	server	rejected	系統訊息：使用技能失敗	full2	2026-12-07T09:00:00	shots/4240_2608_SP_SOULREVOLVE.png	
+2609	SP_SOULCOLLECT	Soul Reaper	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4240_2609_SP_SOULCOLLECT.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+2610	SP_SOULEXPLOSION	Soul Reaper	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4240_2610_SP_SOULEXPLOSION.png	
+2611	SP_SOULENERGY	Soul Reaper	passive	done	passive		full2	2026-12-07T09:00:00		
+2612	SP_KAUTE	Soul Reaper	both	server	rejected	系統訊息：凱渥特 failed (cause 0)	full2	2026-12-07T09:00:00	shots/4240_2612_SP_KAUTE_ally.png	
+5201	DK_SERVANTWEAPON	Dragon Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4252_5201_DK_SERVANTWEAPON.png	
+5203	DK_SERVANT_W_SIGN	Dragon Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4252_5203_DK_SERVANT_W_SIGN.png	
+5204	DK_SERVANT_W_PHANTOM	Dragon Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4252_5204_DK_SERVANT_W_PHANTOM.png	
+5205	DK_SERVANT_W_DEMOL	Dragon Knight	self	server	noeffect	沒播 SkillEffect.js 列的 ef_dk_servant_w_demol_hit	full2	2026-12-07T09:00:00	shots/4252_5205_DK_SERVANT_W_DEMOL.png	[server] 目標要先有 SC_SERVANT_SIGN（servantweapondemolition.cpp:39）
+5206	DK_CHARGINGPIERCE	Dragon Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4252_5206_DK_CHARGINGPIERCE.png	
+5207	DK_TWOHANDDEF	Dragon Knight	passive	done	passive		full2	2026-12-07T09:00:00		
+5208	DK_HACKANDSLASHER	Dragon Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4252_5208_DK_HACKANDSLASHER.png	
+5210	DK_DRAGONIC_AURA	Dragon Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4252_5210_DK_DRAGONIC_AURA.png	
+5211	DK_MADNESS_CRUSHER	Dragon Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4252_5211_DK_MADNESS_CRUSHER.png	
+5212	DK_VIGOR	Dragon Knight	self	done	effect		full2	2026-12-07T09:00:00	shots/4252_5212_DK_VIGOR.png	
+5213	DK_STORMSLASH	Dragon Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4252_5213_DK_STORMSLASH.png	
+6001	DK_DRAGONIC_BREATH	Dragon Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4252_6001_DK_DRAGONIC_BREATH.png	
+6502	DK_DRAGONIC_PIERCE	Dragon Knight	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4252_6502_DK_DRAGONIC_PIERCE.png	
+5295	MT_AXE_STOMP	Meister	self	done	effect		full2	2026-12-07T09:00:00	shots/4253_5295_MT_AXE_STOMP.png	
+5296	MT_RUSH_QUAKE	Meister	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4253_5296_MT_RUSH_QUAKE.png	
+5297	MT_M_MACHINE	Meister	self	done	effect		full2	2026-12-07T09:00:00	shots/4253_5297_MT_M_MACHINE.png	
+5298	MT_A_MACHINE	Meister	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4253_5298_MT_A_MACHINE.png	
+5299	MT_D_MACHINE	Meister	ally	done	effect		full2	2026-12-07T09:00:00	shots/4253_5299_MT_D_MACHINE.png	
+5300	MT_TWOAXEDEF	Meister	passive	done	passive		full2	2026-12-07T09:00:00		
+5301	MT_ABR_M	Meister	passive	done	passive		full2	2026-12-07T09:00:00		
+5302	MT_SUMMON_ABR_BATTLE_WARIOR	Meister	self	done	effect		full2	2026-12-07T09:00:00	shots/4253_5302_MT_SUMMON_ABR_BATTLE_WARIOR.png	
+5303	MT_SUMMON_ABR_DUAL_CANNON	Meister	self	done	effect		full2	2026-12-07T09:00:00	shots/4253_5303_MT_SUMMON_ABR_DUAL_CANNON.png	
+5304	MT_SUMMON_ABR_MOTHER_NET	Meister	self	done	effect		full2	2026-12-07T09:00:00	shots/4253_5304_MT_SUMMON_ABR_MOTHER_NET.png	
+5305	MT_SUMMON_ABR_INFINITY	Meister	self	done	effect		full2	2026-12-07T09:00:00	shots/4253_5305_MT_SUMMON_ABR_INFINITY.png	
+6002	MT_SPARK_BLASTER	Meister	enemy	server	rejected	cause 33 USESKILL_FAIL_MADOGEAR（需要魔導機甲）	full2	2026-12-07T09:00:00	shots/4253_6002_MT_SPARK_BLASTER.png	
+6003	MT_TRIPLE_LASER	Meister	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4253_6003_MT_TRIPLE_LASER.png	
+6004	MT_MIGHTY_SMASH	Meister	self	done	effect		full2	2026-12-07T09:00:00	shots/4253_6004_MT_MIGHTY_SMASH.png	
+6506	MT_RUSH_STRIKE	Meister	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4253_6506_MT_RUSH_STRIKE.png	
+6507	MT_POWERFUL_SWING	Meister	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4253_6507_MT_POWERFUL_SWING.png	
+6508	MT_ENERGY_CANNONADE	Meister	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4253_6508_MT_ENERGY_CANNONADE.png	
+5285	SHC_SHADOW_EXCEED	Shadow Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4254_5285_SHC_SHADOW_EXCEED.png	
+5286	SHC_DANCING_KNIFE	Shadow Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4254_5286_SHC_DANCING_KNIFE.png	
+5287	SHC_SAVAGE_IMPACT	Shadow Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4254_5287_SHC_SAVAGE_IMPACT.png	
+5288	SHC_SHADOW_SENSE	Shadow Cross	passive	done	passive		full2	2026-12-07T09:00:00		
+5289	SHC_ETERNAL_SLASH	Shadow Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4254_5289_SHC_ETERNAL_SLASH.png	
+5290	SHC_POTENT_VENOM	Shadow Cross	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4254_5290_SHC_POTENT_VENOM.png	
+5291	SHC_SHADOW_STAB	Shadow Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4254_5291_SHC_SHADOW_STAB.png	
+5292	SHC_IMPACT_CRATER	Shadow Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4254_5292_SHC_IMPACT_CRATER.png	
+5293	SHC_ENCHANTING_SHADOW	Shadow Cross	self	done	effect		full2	2026-12-07T09:00:00	shots/4254_5293_SHC_ENCHANTING_SHADOW.png	
+5294	SHC_FATAL_SHADOW_CROW	Shadow Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4254_5294_SHC_FATAL_SHADOW_CROW.png	
+6511	SHC_CROSS_SLASH	Shadow Cross	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4254_6511_SHC_CROSS_SLASH.png	
+5214	AG_DEADLY_PROJECTION	Arch Mage	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4255_5214_AG_DEADLY_PROJECTION.png	
+5215	AG_DESTRUCTIVE_HURRICANE	Arch Mage	self	done	effect		full2	2026-12-07T09:00:00	shots/4255_5215_AG_DESTRUCTIVE_HURRICANE.png	
+5216	AG_RAIN_OF_CRYSTAL	Arch Mage	self	done	effect		full2	2026-12-07T09:00:00	shots/4255_5216_AG_RAIN_OF_CRYSTAL.png	
+5217	AG_MYSTERY_ILLUSION	Arch Mage	ground	done	effect		full2	2026-12-07T09:00:00	shots/4255_5217_AG_MYSTERY_ILLUSION.png	
+5218	AG_VIOLENT_QUAKE	Arch Mage	ground	done	effect		full2	2026-12-07T09:00:00	shots/4255_5218_AG_VIOLENT_QUAKE.png	
+5220	AG_SOUL_VC_STRIKE	Arch Mage	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4255_5220_AG_SOUL_VC_STRIKE.png	
+5221	AG_STRANTUM_TREMOR	Arch Mage	ground	done	effect		full2	2026-12-07T09:00:00	shots/4255_5221_AG_STRANTUM_TREMOR.png	
+5222	AG_ALL_BLOOM	Arch Mage	ground	done	effect		full2	2026-12-07T09:00:00	shots/4255_5222_AG_ALL_BLOOM.png	
+5225	AG_CRYSTAL_IMPACT	Arch Mage	self	done	effect		full2	2026-12-07T09:00:00	shots/4255_5225_AG_CRYSTAL_IMPACT.png	
+5227	AG_TORNADO_STORM	Arch Mage	ground	done	effect		full2	2026-12-07T09:00:00	shots/4255_5227_AG_TORNADO_STORM.png	
+5228	AG_TWOHANDSTAFF	Arch Mage	passive	done	passive		full2	2026-12-07T09:00:00		
+5229	AG_FLORAL_FLARE_ROAD	Arch Mage	ground	done	effect		full2	2026-12-07T09:00:00	shots/4255_5229_AG_FLORAL_FLARE_ROAD.png	
+5230	AG_ASTRAL_STRIKE	Arch Mage	ground	done	effect		full2	2026-12-07T10:10:00	shots/4255_5230_AG_ASTRAL_STRIKE.png	[client] 詠唱條被前一個技能的地面封包清掉；fx-rest 改成只有同技能的封包才結束詠唱（cast_cancel::ends_cast）
+5232	AG_CLIMAX	Arch Mage	self	done	effect		full2	2026-12-07T09:00:00	shots/4255_5232_AG_CLIMAX.png	
+5233	AG_ROCK_DOWN	Arch Mage	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4255_5233_AG_ROCK_DOWN.png	
+5234	AG_STORM_CANNON	Arch Mage	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4255_5234_AG_STORM_CANNON.png	
+5235	AG_CRIMSON_ARROW	Arch Mage	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4255_5235_AG_CRIMSON_ARROW.png	
+5237	AG_FROZEN_SLASH	Arch Mage	self	done	effect		full2	2026-12-07T09:00:00	shots/4255_5237_AG_FROZEN_SLASH.png	
+6516	AG_ENERGY_CONVERSION	Arch Mage	self	done	effect		full2	2026-12-07T09:00:00	shots/4255_6516_AG_ENERGY_CONVERSION.png	
+5268	CD_REPARATIO	Cardinal	both	done	effect		full2	2026-12-07T09:00:00	shots/4256_5268_CD_REPARATIO_ally.png	
+5269	CD_MEDIALE_VOTUM	Cardinal	ally	done	effect		full2	2026-12-07T09:00:00	shots/4256_5269_CD_MEDIALE_VOTUM.png	
+5270	CD_MACE_BOOK_M	Cardinal	passive	done	passive		full2	2026-12-07T09:00:00		
+5271	CD_ARGUTUS_VITA	Cardinal	ally	done	effect		full2	2026-12-07T09:00:00	shots/4256_5271_CD_ARGUTUS_VITA.png	
+5272	CD_ARGUTUS_TELUM	Cardinal	ally	done	effect		full2	2026-12-07T09:00:00	shots/4256_5272_CD_ARGUTUS_TELUM.png	
+5273	CD_ARBITRIUM	Cardinal	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4256_5273_CD_ARBITRIUM.png	
+5275	CD_PRESENS_ACIES	Cardinal	ally	done	effect		full2	2026-12-07T09:00:00	shots/4256_5275_CD_PRESENS_ACIES.png	
+5276	CD_FIDUS_ANIMUS	Cardinal	passive	done	passive		full2	2026-12-07T09:00:00		
+5277	CD_EFFLIGO	Cardinal	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4256_5277_CD_EFFLIGO.png	
+5278	CD_COMPETENTIA	Cardinal	self	done	effect		full2	2026-12-07T09:00:00	shots/4256_5278_CD_COMPETENTIA.png	
+5279	CD_PNEUMATICUS_PROCELLA	Cardinal	ground	done	effect		full2	2026-12-07T09:00:00	shots/4256_5279_CD_PNEUMATICUS_PROCELLA.png	
+5280	CD_DILECTIO_HEAL	Cardinal	ally	done	effect		full2	2026-12-07T09:00:00	shots/4256_5280_CD_DILECTIO_HEAL.png	
+5281	CD_RELIGIO	Cardinal	both	done	effect		full2	2026-12-07T09:00:00	shots/4256_5281_CD_RELIGIO_ally.png	
+5282	CD_BENEDICTUM	Cardinal	both	done	effect		full2	2026-12-07T09:00:00	shots/4256_5282_CD_BENEDICTUM_ally.png	
+5283	CD_PETITIO	Cardinal	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4256_5283_CD_PETITIO.png	
+5284	CD_FRAMEN	Cardinal	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4256_5284_CD_FRAMEN.png	
+6518	CD_DIVINUS_FLOS	Cardinal	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4256_6518_CD_DIVINUS_FLOS.png	
+5323	WH_ADVANCED_TRAP	Windhawk	passive	done	passive		full2	2026-12-07T09:00:00		
+5324	WH_WIND_SIGN	Windhawk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4257_5324_WH_WIND_SIGN.png	
+5325	WH_NATUREFRIENDLY	Windhawk	passive	done	passive		full2	2026-12-07T09:00:00		
+5326	WH_HAWKRUSH	Windhawk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4257_5326_WH_HAWKRUSH.png	
+5327	WH_HAWK_M	Windhawk	self	done	noeffect	SkillEffect.js 沒列這個技能、有狀態變化	full2	2026-12-07T09:00:00	shots/4257_5327_WH_HAWK_M.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5328	WH_CALAMITYGALE	Windhawk	self	done	effect		full2	2026-12-07T09:00:00	shots/4257_5328_WH_CALAMITYGALE.png	
+5329	WH_HAWKBOOMERANG	Windhawk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4257_5329_WH_HAWKBOOMERANG.png	
+5330	WH_GALESTORM	Windhawk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4257_5330_WH_GALESTORM.png	
+5331	WH_DEEPBLINDTRAP	Windhawk	ground	done	effect		full2	2026-12-07T09:00:00	shots/4257_5331_WH_DEEPBLINDTRAP.png	
+5332	WH_SOLIDTRAP	Windhawk	ground	done	effect		full2	2026-12-07T09:00:00	shots/4257_5332_WH_SOLIDTRAP.png	
+5333	WH_SWIFTTRAP	Windhawk	ground	done	effect		full2	2026-12-07T09:00:00	shots/4257_5333_WH_SWIFTTRAP.png	
+5334	WH_CRESCIVE_BOLT	Windhawk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4257_5334_WH_CRESCIVE_BOLT.png	
+5335	WH_FLAMETRAP	Windhawk	ground	done	effect		full2	2026-12-07T09:00:00	shots/4257_5335_WH_FLAMETRAP.png	
+6520	WH_WILD_WALK	Windhawk	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4257_6520_WH_WILD_WALK.png	
+5255	IG_GUARD_STANCE	Imperial Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4258_5255_IG_GUARD_STANCE.png	
+5256	IG_GUARDIAN_SHIELD	Imperial Guard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4258_5256_IG_GUARDIAN_SHIELD.png	
+5257	IG_REBOUND_SHIELD	Imperial Guard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4258_5257_IG_REBOUND_SHIELD.png	
+5258	IG_SHIELD_MASTERY	Imperial Guard	passive	done	passive		full2	2026-12-07T09:00:00		
+5259	IG_SPEAR_SWORD_M	Imperial Guard	passive	done	passive		full2	2026-12-07T09:00:00		
+5260	IG_ATTACK_STANCE	Imperial Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4258_5260_IG_ATTACK_STANCE.png	
+5261	IG_ULTIMATE_SACRIFICE	Imperial Guard	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4258_5261_IG_ULTIMATE_SACRIFICE.png	
+5262	IG_HOLY_SHIELD	Imperial Guard	self	done	effect		full2	2026-12-07T09:00:00	shots/4258_5262_IG_HOLY_SHIELD.png	
+5263	IG_GRAND_JUDGEMENT	Imperial Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4258_5263_IG_GRAND_JUDGEMENT.png	
+5264	IG_JUDGEMENT_CROSS	Imperial Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4258_5264_IG_JUDGEMENT_CROSS.png	
+5265	IG_SHIELD_SHOOTING	Imperial Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4258_5265_IG_SHIELD_SHOOTING.png	
+5266	IG_OVERSLASH	Imperial Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4258_5266_IG_OVERSLASH.png	
+5267	IG_CROSS_RAIN	Imperial Guard	ground	done	effect		full2	2026-12-07T09:00:00	shots/4258_5267_IG_CROSS_RAIN.png	
+6503	IG_RADIANT_SPEAR	Imperial Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4258_6503_IG_RADIANT_SPEAR.png	
+6504	IG_IMPERIAL_CROSS	Imperial Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4258_6504_IG_IMPERIAL_CROSS.png	
+6505	IG_IMPERIAL_PRESSURE	Imperial Guard	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4258_6505_IG_IMPERIAL_PRESSURE.png	
+5336	BO_BIONIC_PHARMACY	Biolo	self	done	effect		full2	2026-12-07T09:00:00	shots/4259_5336_BO_BIONIC_PHARMACY.png	
+5337	BO_BIONICS_M	Biolo	passive	done	passive		full2	2026-12-07T09:00:00		
+5338	BO_THE_WHOLE_PROTECTION	Biolo	self	server	noeffect	沒播 SkillEffect.js 列的 2186、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4259_5338_BO_THE_WHOLE_PROTECTION.png	[plan] 單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+5339	BO_ADVANCE_PROTECTION	Biolo	both	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4259_5339_BO_ADVANCE_PROTECTION_ally.png	
+5340	BO_ACIDIFIED_ZONE_WATER	Biolo	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4259_5340_BO_ACIDIFIED_ZONE_WATER.png	
+5341	BO_ACIDIFIED_ZONE_GROUND	Biolo	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4259_5341_BO_ACIDIFIED_ZONE_GROUND.png	
+5342	BO_ACIDIFIED_ZONE_WIND	Biolo	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4259_5342_BO_ACIDIFIED_ZONE_WIND.png	
+5343	BO_ACIDIFIED_ZONE_FIRE	Biolo	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4259_5343_BO_ACIDIFIED_ZONE_FIRE.png	
+5344	BO_WOODENWARRIOR	Biolo	self	done	effect		full2	2026-12-07T09:00:00	shots/4259_5344_BO_WOODENWARRIOR.png	
+5345	BO_WOODEN_FAIRY	Biolo	self	done	effect		full2	2026-12-07T09:00:00	shots/4259_5345_BO_WOODEN_FAIRY.png	
+5346	BO_CREEPER	Biolo	self	done	noeffect	SkillEffect.js 沒列這個技能、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4259_5346_BO_CREEPER.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5347	BO_RESEARCHREPORT	Biolo	self	done	effect		full2	2026-12-07T09:00:00	shots/4259_5347_BO_RESEARCHREPORT.png	
+5348	BO_HELLTREE	Biolo	self	done	effect		full2	2026-12-07T09:00:00	shots/4259_5348_BO_HELLTREE.png	
+6005	BO_EXPLOSIVE_POWDER	Biolo	self	done	effect		full2	2026-12-07T09:00:00	shots/4259_6005_BO_EXPLOSIVE_POWDER.png	
+6006	BO_MAYHEMIC_THORNS	Biolo	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4259_6006_BO_MAYHEMIC_THORNS.png	
+6509	BO_MYSTERY_POWDER	Biolo	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4259_6509_BO_MYSTERY_POWDER.png	
+6510	BO_DUST_EXPLOSION	Biolo	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4259_6510_BO_DUST_EXPLOSION.png	
+5311	ABC_DAGGER_AND_BOW_M	Abyss Chaser	passive	done	passive		full2	2026-12-07T09:00:00		
+5312	ABC_MAGIC_SWORD_M	Abyss Chaser	passive	done	passive		full2	2026-12-07T09:00:00		
+5313	ABC_STRIP_SHADOW	Abyss Chaser	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4260_5313_ABC_STRIP_SHADOW.png	
+5314	ABC_ABYSS_DAGGER	Abyss Chaser	self	done	effect		full2	2026-12-07T09:00:00	shots/4260_5314_ABC_ABYSS_DAGGER.png	
+5315	ABC_UNLUCKY_RUSH	Abyss Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4260_5315_ABC_UNLUCKY_RUSH.png	
+5316	ABC_CHAIN_REACTION_SHOT	Abyss Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4260_5316_ABC_CHAIN_REACTION_SHOT.png	
+5317	ABC_FROM_THE_ABYSS	Abyss Chaser	self	server	noeffect	沒播 SkillEffect.js 列的 ef_abc_from_the_abyss_hit、有數字、有狀態變化	full2	2026-12-07T09:00:00	shots/4260_5317_ABC_FROM_THE_ABYSS.png	[effect] 跟 roBrowserLegacy 一致：傷害封包用別的技能 ID 或 DMG_SPLASH 不播（skill_hit_effects.cpp:34、Entity.js:1731）；KO_BAKURETSU 的 struck 對應已在 fx-rest 改到 damageEffectId
+5318	ABC_ABYSS_SLAYER	Abyss Chaser	self	done	effect		full2	2026-12-07T09:00:00	shots/4260_5318_ABC_ABYSS_SLAYER.png	
+5319	ABC_ABYSS_STRIKE	Abyss Chaser	ground	done	effect		full2	2026-12-07T09:00:00	shots/4260_5319_ABC_ABYSS_STRIKE.png	
+5320	ABC_DEFT_STAB	Abyss Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4260_5320_ABC_DEFT_STAB.png	
+5321	ABC_ABYSS_SQUARE	Abyss Chaser	ground	done	effect		full2	2026-12-07T09:00:00	shots/4260_5321_ABC_ABYSS_SQUARE.png	
+5322	ABC_FRENZY_SHOT	Abyss Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4260_5322_ABC_FRENZY_SHOT.png	
+6512	ABC_HIT_AND_SLIDING	Abyss Chaser	enemy	done	noeffect	SkillEffect.js 沒列這個技能、有數字、有狀態變化	full2	2026-12-07T09:00:00	shots/4260_6512_ABC_HIT_AND_SLIDING.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+6513	ABC_CHASING_BREAK	Abyss Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4260_6513_ABC_CHASING_BREAK.png	
+6514	ABC_CHASING_SHOT	Abyss Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4260_6514_ABC_CHASING_SHOT.png	
+6515	ABC_ABYSS_FLAME	Abyss Chaser	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4260_6515_ABC_ABYSS_FLAME.png	
+5365	EM_MAGIC_BOOK_M	Elemental Master	passive	done	passive		full2	2026-12-07T09:00:00		
+5366	EM_SPELL_ENCHANTING	Elemental Master	ally	done	effect		full2	2026-12-07T09:00:00	shots/4261_5366_EM_SPELL_ENCHANTING.png	
+5367	EM_ACTIVITY_BURN	Elemental Master	enemy	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4261_5367_EM_ACTIVITY_BURN.png	
+5368	EM_INCREASING_ACTIVITY	Elemental Master	ally	done	effect		full2	2026-12-07T09:00:00	shots/4261_5368_EM_INCREASING_ACTIVITY.png	
+5369	EM_DIAMOND_STORM	Elemental Master	ground	done	effect		full2	2026-12-07T09:00:00	shots/4261_5369_EM_DIAMOND_STORM.png	
+5370	EM_LIGHTNING_LAND	Elemental Master	ground	done	effect		full2	2026-12-07T09:00:00	shots/4261_5370_EM_LIGHTNING_LAND.png	
+5371	EM_VENOM_SWAMP	Elemental Master	ground	done	effect		full2	2026-12-07T09:00:00	shots/4261_5371_EM_VENOM_SWAMP.png	
+5372	EM_CONFLAGRATION	Elemental Master	ground	done	effect		full2	2026-12-07T09:00:00	shots/4261_5372_EM_CONFLAGRATION.png	
+5373	EM_TERRA_DRIVE	Elemental Master	ground	done	effect		full2	2026-12-07T09:00:00	shots/4261_5373_EM_TERRA_DRIVE.png	
+5374	EM_ELEMENTAL_SPIRIT_M	Elemental Master	passive	done	passive		full2	2026-12-07T09:00:00		
+5375	EM_SUMMON_ELEMENTAL_ARDOR	Elemental Master	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4261_5375_EM_SUMMON_ELEMENTAL_ARDOR.png	
+5376	EM_SUMMON_ELEMENTAL_DILUVIO	Elemental Master	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4261_5376_EM_SUMMON_ELEMENTAL_DILUVIO.png	
+5377	EM_SUMMON_ELEMENTAL_PROCELLA	Elemental Master	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4261_5377_EM_SUMMON_ELEMENTAL_PROCELLA.png	
+5378	EM_SUMMON_ELEMENTAL_TERREMOTUS	Elemental Master	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4261_5378_EM_SUMMON_ELEMENTAL_TERREMOTUS.png	
+5379	EM_SUMMON_ELEMENTAL_SERPENS	Elemental Master	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4261_5379_EM_SUMMON_ELEMENTAL_SERPENS.png	
+5380	EM_ELEMENTAL_BUSTER	Elemental Master	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4261_5380_EM_ELEMENTAL_BUSTER.png	
+5381	EM_ELEMENTAL_VEIL	Elemental Master	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4261_5381_EM_ELEMENTAL_VEIL.png	
+6517	EM_PSYCHIC_STREAM	Elemental Master	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4261_6517_EM_PSYCHIC_STREAM.png	
+5238	IQ_POWERFUL_FAITH	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5238_IQ_POWERFUL_FAITH.png	
+5239	IQ_FIRM_FAITH	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5239_IQ_FIRM_FAITH.png	
+5240	IQ_WILL_OF_FAITH	Inquisitor	passive	done	passive		full2	2026-12-07T09:00:00		
+5241	IQ_OLEUM_SANCTUM	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5241_IQ_OLEUM_SANCTUM.png	
+5242	IQ_SINCERE_FAITH	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5242_IQ_SINCERE_FAITH.png	
+5243	IQ_MASSIVE_F_BLASTER	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5243_IQ_MASSIVE_F_BLASTER.png	
+5244	IQ_EXPOSION_BLASTER	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5244_IQ_EXPOSION_BLASTER.png	
+5245	IQ_FIRST_BRAND	Inquisitor	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4262_5245_IQ_FIRST_BRAND.png	
+5246	IQ_FIRST_FAITH_POWER	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5246_IQ_FIRST_FAITH_POWER.png	
+5247	IQ_JUDGE	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5247_IQ_JUDGE.png	
+5248	IQ_SECOND_FLAME	Inquisitor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4262_5248_IQ_SECOND_FLAME.png	
+5249	IQ_SECOND_FAITH	Inquisitor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4262_5249_IQ_SECOND_FAITH.png	
+5250	IQ_SECOND_JUDGEMENT	Inquisitor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4262_5250_IQ_SECOND_JUDGEMENT.png	
+5251	IQ_THIRD_PUNISH	Inquisitor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4262_5251_IQ_THIRD_PUNISH.png	
+5252	IQ_THIRD_FLAME_BOMB	Inquisitor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4262_5252_IQ_THIRD_FLAME_BOMB.png	
+5253	IQ_THIRD_CONSECRATION	Inquisitor	enemy	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4262_5253_IQ_THIRD_CONSECRATION.png	
+5254	IQ_THIRD_EXOR_FLAME	Inquisitor	self	done	effect		full2	2026-12-07T09:00:00	shots/4262_5254_IQ_THIRD_EXOR_FLAME.png	
+6519	IQ_BLAZING_FLAME_BLAST	Inquisitor	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4262_6519_IQ_BLAZING_FLAME_BLAST.png	
+5349	TR_STAGE_MANNER	Troubadour	passive	done	passive		full2	2026-12-07T09:00:00		
+5350	TR_RETROSPECTION	Troubadour	self	server	rejected	cause 0 USESKILL_FAIL_LEVEL（條件不符）	full2	2026-12-07T09:00:00	shots/4263_5350_TR_RETROSPECTION.png	
+5351	TR_MYSTIC_SYMPHONY	Troubadour	self	done	effect		full2	2026-12-07T09:00:00	shots/4263_5351_TR_MYSTIC_SYMPHONY.png	
+5352	TR_KVASIR_SONATA	Troubadour	self	done	effect		full2	2026-12-07T09:00:00	shots/4263_5352_TR_KVASIR_SONATA.png	
+5353	TR_ROSEBLOSSOM	Troubadour	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4263_5353_TR_ROSEBLOSSOM.png	
+5355	TR_RHYTHMSHOOTING	Troubadour	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4263_5355_TR_RHYTHMSHOOTING.png	
+5356	TR_METALIC_FURY	Troubadour	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4263_5356_TR_METALIC_FURY.png	
+5357	TR_SOUNDBLEND	Troubadour	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4263_5357_TR_SOUNDBLEND.png	
+5358	TR_GEF_NOCTURN	Troubadour	self	done	effect		full2	2026-12-07T09:00:00	shots/4263_5358_TR_GEF_NOCTURN.png	
+5359	TR_ROKI_CAPRICCIO	Troubadour	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4263_5359_TR_ROKI_CAPRICCIO.png	
+5360	TR_AIN_RHAPSODY	Troubadour	self	done	effect		full2	2026-12-07T09:00:00	shots/4263_5360_TR_AIN_RHAPSODY.png	
+5361	TR_MUSICAL_INTERLUDE	Troubadour	self	server	noeffect	沒播 SkillEffect.js 列的 ef_tr_musical_interlude, ef_tr_musical_interlude_cast、有數字、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4263_5361_TR_MUSICAL_INTERLUDE.png	[plan] 單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+5362	TR_JAWAII_SERENADE	Troubadour	self	server	noeffect	沒播 SkillEffect.js 列的 ef_tr_jawaii_serenade, ef_tr_jawaii_serenade_cast、有數字、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4263_5362_TR_JAWAII_SERENADE.png	[plan] 單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+5363	TR_NIPELHEIM_REQUIEM	Troubadour	self	server	rejected	系統訊息：該技能無法在此處使用（地圖不允許）	full2	2026-12-07T09:00:00	shots/4263_5363_TR_NIPELHEIM_REQUIEM.png	
+5364	TR_PRON_MARCH	Troubadour	self	server	noeffect	沒播 SkillEffect.js 列的 ef_tr_pron_march, ef_tr_pron_march_cast、有數字、有狀態變化、只有詠唱時的效果	full2	2026-12-07T09:00:00	shots/4263_5364_TR_PRON_MARCH.png	[plan] 單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+6521	TR_RHYTHMICAL_WAVE	Troubadour	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4263_6521_TR_RHYTHMICAL_WAVE.png	
+5463	SKE_SKY_MASTERY	Sky Emperor	passive	done	passive		full2	2026-12-07T09:00:00		
+5464	SKE_WAR_BOOK_MASTERY	Sky Emperor	passive	done	passive		full2	2026-12-07T09:00:00		
+5465	SKE_RISING_SUN	Sky Emperor	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4302_5465_SKE_RISING_SUN.png	
+5466	SKE_NOON_BLAST	Sky Emperor	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4302_5466_SKE_NOON_BLAST.png	
+5467	SKE_SUNSET_BLAST	Sky Emperor	enemy	server	rejected	cause 23 USESKILL_FAIL_CONDITION（條件不符（狀態））	full2	2026-12-07T09:00:00	shots/4302_5467_SKE_SUNSET_BLAST.png	
+5468	SKE_RISING_MOON	Sky Emperor	self	done	noeffect	SkillEffect.js 沒列這個技能、有數字	full2	2026-12-07T09:00:00	shots/4302_5468_SKE_RISING_MOON.png	[effect] rustnarok effects.txt 只有 hit 0 -1／caster -1，roBrowserLegacy SkillEffect.js 沒列，沒有任何參考畫特效
+5469	SKE_MIDNIGHT_KICK	Sky Emperor	self	server	rejected	cause 23 USESKILL_FAIL_CONDITION（條件不符（狀態））	full2	2026-12-07T09:00:00	shots/4302_5469_SKE_MIDNIGHT_KICK.png	
+5470	SKE_DAWN_BREAK	Sky Emperor	self	server	rejected	cause 23 USESKILL_FAIL_CONDITION（條件不符（狀態））	full2	2026-12-07T09:00:00	shots/4302_5470_SKE_DAWN_BREAK.png	
+5471	SKE_TWINKLING_GALAXY	Sky Emperor	self	done	effect		full2	2026-12-07T09:00:00	shots/4302_5471_SKE_TWINKLING_GALAXY.png	
+5472	SKE_STAR_BURST	Sky Emperor	enemy	server	rejected	cause 102 USESKILL_FAIL_NEED_TWINKLING_GALAXY	full2	2026-12-07T09:00:00	shots/4302_5472_SKE_STAR_BURST.png	
+5473	SKE_STAR_CANNON	Sky Emperor	self	server	rejected	cause 102 USESKILL_FAIL_NEED_TWINKLING_GALAXY	full2	2026-12-07T09:00:00	shots/4302_5473_SKE_STAR_CANNON.png	
+5474	SKE_ALL_IN_THE_SKY	Sky Emperor	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4302_5474_SKE_ALL_IN_THE_SKY.png	
+5475	SKE_ENCHANTING_SKY	Sky Emperor	self	done	effect		full2	2026-12-07T09:00:00	shots/4302_5475_SKE_ENCHANTING_SKY.png	
+5502	SKE_SKY_SUN	Sky Emperor	self	done	effect		full2	2026-12-07T09:00:00	shots/4302_5502_SKE_SKY_SUN.png	
+5503	SKE_SKY_MOON	Sky Emperor	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4302_5503_SKE_SKY_MOON.png	
+5504	SKE_STAR_LIGHT_KICK	Sky Emperor	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4302_5504_SKE_STAR_LIGHT_KICK.png	
+5416	SOA_TALISMAN_MASTERY	Soul Ascetic	passive	done	passive		full2	2026-12-07T09:00:00		
+5417	SOA_SOUL_MASTERY	Soul Ascetic	passive	done	passive		full2	2026-12-07T09:00:00		
+5418	SOA_TALISMAN_OF_PROTECTION	Soul Ascetic	ally	done	effect		full2	2026-12-07T09:00:00	shots/4303_5418_SOA_TALISMAN_OF_PROTECTION.png	
+5419	SOA_TALISMAN_OF_WARRIOR	Soul Ascetic	ally	server	rejected	cause 95 USESKILL_FAIL_NEED_WEAPON（需要武器）	full2	2026-12-07T09:00:00	shots/4303_5419_SOA_TALISMAN_OF_WARRIOR.png	
+5420	SOA_TALISMAN_OF_MAGICIAN	Soul Ascetic	ally	server	rejected	cause 95 USESKILL_FAIL_NEED_WEAPON（需要武器）	full2	2026-12-07T09:00:00	shots/4303_5420_SOA_TALISMAN_OF_MAGICIAN.png	
+5421	SOA_SOUL_GATHERING	Soul Ascetic	self	server	rejected	cause 23 USESKILL_FAIL_CONDITION（條件不符（狀態））	full2	2026-12-07T09:00:00	shots/4303_5421_SOA_SOUL_GATHERING.png	
+5422	SOA_TOTEM_OF_TUTELARY	Soul Ascetic	ground	done	effect		full2	2026-12-07T09:00:00	shots/4303_5422_SOA_TOTEM_OF_TUTELARY.png	
+5423	SOA_TALISMAN_OF_FIVE_ELEMENTS	Soul Ascetic	ally	server	rejected	cause 95 USESKILL_FAIL_NEED_WEAPON（需要武器）	full2	2026-12-07T09:00:00	shots/4303_5423_SOA_TALISMAN_OF_FIVE_ELEMENTS.png	
+5424	SOA_TALISMAN_OF_SOUL_STEALING	Soul Ascetic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4303_5424_SOA_TALISMAN_OF_SOUL_STEALING.png	
+5425	SOA_EXORCISM_OF_MALICIOUS_SOUL	Soul Ascetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4303_5425_SOA_EXORCISM_OF_MALICIOUS_SOUL.png	
+5426	SOA_TALISMAN_OF_BLUE_DRAGON	Soul Ascetic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4303_5426_SOA_TALISMAN_OF_BLUE_DRAGON.png	
+5427	SOA_TALISMAN_OF_WHITE_TIGER	Soul Ascetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4303_5427_SOA_TALISMAN_OF_WHITE_TIGER.png	
+5428	SOA_TALISMAN_OF_RED_PHOENIX	Soul Ascetic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4303_5428_SOA_TALISMAN_OF_RED_PHOENIX.png	
+5429	SOA_TALISMAN_OF_BLACK_TORTOISE	Soul Ascetic	ground	done	effect		full2	2026-12-07T09:00:00	shots/4303_5429_SOA_TALISMAN_OF_BLACK_TORTOISE.png	
+5430	SOA_TALISMAN_OF_FOUR_BEARING_GOD	Soul Ascetic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4303_5430_SOA_TALISMAN_OF_FOUR_BEARING_GOD.png	
+5431	SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS	Soul Ascetic	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4303_5431_SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS.png	
+5432	SOA_SOUL_OF_HEAVEN_AND_EARTH	Soul Ascetic	self	done	effect		full2	2026-12-07T09:00:00	shots/4303_5432_SOA_SOUL_OF_HEAVEN_AND_EARTH.png	
+5476	SS_TOKEDASU	Shinkiro	ground	done	effect		full2	2026-12-07T09:00:00	shots/4304_5476_SS_TOKEDASU.png	
+5477	SS_SHIMIRU	Shinkiro	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4304_5477_SS_SHIMIRU.png	
+5478	SS_AKUMUKESU	Shinkiro	self	done	effect		full2	2026-12-07T09:00:00	shots/4304_5478_SS_AKUMUKESU.png	
+5479	SS_SHINKIROU	Shinkiro	ground	done	effect		full2	2026-12-07T09:00:00	shots/4304_5479_SS_SHINKIROU.png	
+5480	SS_KAGEGARI	Shinkiro	ground	done	effect		full2	2026-12-07T09:00:00	shots/4304_5480_SS_KAGEGARI.png	
+5481	SS_KAGENOMAI	Shinkiro	self	done	effect		full2	2026-12-07T09:00:00	shots/4304_5481_SS_KAGENOMAI.png	
+5482	SS_KAGEGISSEN	Shinkiro	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4304_5482_SS_KAGEGISSEN.png	
+5483	SS_FUUMASHOUAKU	Shinkiro	ground	done	effect		full2	2026-12-07T09:00:00	shots/4304_5483_SS_FUUMASHOUAKU.png	
+5484	SS_FUUMAKOUCHIKU	Shinkiro	ground	done	effect		full2	2026-12-07T09:00:00	shots/4304_5484_SS_FUUMAKOUCHIKU.png	
+5485	SS_KUNAIWAIKYOKU	Shinkiro	ground	done	effect		full2	2026-12-07T09:00:00	shots/4304_5485_SS_KUNAIWAIKYOKU.png	
+5486	SS_KUNAIKAITEN	Shinkiro	self	done	effect		full2	2026-12-07T09:00:00	shots/4304_5486_SS_KUNAIKAITEN.png	
+5487	SS_KUNAIKUSSETSU	Shinkiro	self	done	effect		full2	2026-12-07T09:00:00	shots/4304_5487_SS_KUNAIKUSSETSU.png	
+5488	SS_SEKIENHOU	Shinkiro	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4304_5488_SS_SEKIENHOU.png	
+5489	SS_REIKETSUHOU	Shinkiro	ground	done	effect		full2	2026-12-07T09:00:00	shots/4304_5489_SS_REIKETSUHOU.png	
+5490	SS_RAIDENPOU	Shinkiro	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4304_5490_SS_RAIDENPOU.png	
+5491	SS_KINRYUUHOU	Shinkiro	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4304_5491_SS_KINRYUUHOU.png	
+5492	SS_ANTENPOU	Shinkiro	self	done	effect		full2	2026-12-07T09:00:00	shots/4304_5492_SS_ANTENPOU.png	
+5493	SS_KAGEAKUMU	Shinkiro	self	done	effect		full2	2026-12-07T09:00:00	shots/4304_5493_SS_KAGEAKUMU.png	
+5494	SS_HITOUAKUMU	Shinkiro	self	done	effect		full2	2026-12-07T09:00:00	shots/4304_5494_SS_HITOUAKUMU.png	
+5495	SS_ANKOKURYUUAKUMU	Shinkiro	self	done	effect		full2	2026-12-07T09:00:00	shots/4304_5495_SS_ANKOKURYUUAKUMU.png	
+5499	SS_FOUR_CHARM	Shinkiro	self	server	rejected	cause 20 USESKILL_FAIL_SUMMON_NONE	full2	2026-12-07T09:00:00	shots/4304_5499_SS_FOUR_CHARM.png	
+5401	NW_P_F_I	Night Watch	passive	done	passive		full2	2026-12-07T09:00:00		
+5402	NW_GRENADE_MASTERY	Night Watch	passive	done	passive		full2	2026-12-07T09:00:00		
+5403	NW_INTENSIVE_AIM	Night Watch	self	done	effect		full2	2026-12-07T09:00:00	shots/4306_5403_NW_INTENSIVE_AIM.png	
+5404	NW_GRENADE_FRAGMENT	Night Watch	self	done	effect		full2	2026-12-07T09:00:00	shots/4306_5404_NW_GRENADE_FRAGMENT.png	
+5405	NW_THE_VIGILANTE_AT_NIGHT	Night Watch	self	done	effect		full2	2026-12-07T09:00:00	shots/4306_5405_NW_THE_VIGILANTE_AT_NIGHT.png	
+5406	NW_ONLY_ONE_BULLET	Night Watch	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4306_5406_NW_ONLY_ONE_BULLET.png	
+5407	NW_SPIRAL_SHOOTING	Night Watch	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4306_5407_NW_SPIRAL_SHOOTING.png	
+5408	NW_MAGAZINE_FOR_ONE	Night Watch	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4306_5408_NW_MAGAZINE_FOR_ONE.png	
+5409	NW_WILD_FIRE	Night Watch	ground	done	effect		full2	2026-12-07T09:00:00	shots/4306_5409_NW_WILD_FIRE.png	
+5410	NW_BASIC_GRENADE	Night Watch	ground	done	effect		full2	2026-12-07T09:00:00	shots/4306_5410_NW_BASIC_GRENADE.png	
+5411	NW_HASTY_FIRE_IN_THE_HOLE	Night Watch	ground	done	effect		full2	2026-12-07T09:00:00	shots/4306_5411_NW_HASTY_FIRE_IN_THE_HOLE.png	[sweep] 特效有播，只是被算在詠唱期間；fx-rest 改了分類，重新產生報表即可（skill_sweep.py classify）
+5412	NW_GRENADES_DROPPING	Night Watch	ground	done	effect		full2	2026-12-07T09:00:00	shots/4306_5412_NW_GRENADES_DROPPING.png	
+5413	NW_AUTO_FIRING_LAUNCHER	Night Watch	self	done	effect		full2	2026-12-07T09:00:00	shots/4306_5413_NW_AUTO_FIRING_LAUNCHER.png	
+5414	NW_HIDDEN_CARD	Night Watch	self	done	effect		full2	2026-12-07T09:00:00	shots/4306_5414_NW_HIDDEN_CARD.png	
+5415	NW_MISSION_BOMBARD	Night Watch	ground	done	effect		full2	2026-12-07T09:00:00	shots/4306_5415_NW_MISSION_BOMBARD.png	
+5500	NW_WILD_SHOT	Night Watch	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4306_5500_NW_WILD_SHOT.png	
+5501	NW_MIDNIGHT_FALLEN	Night Watch	ground	done	effect		full2	2026-12-07T09:00:00	shots/4306_5501_NW_MIDNIGHT_FALLEN.png	
+5449	HN_SELFSTUDY_TATICS	Hyper Novice	passive	done	passive		full2	2026-12-07T09:00:00		
+5450	HN_SELFSTUDY_SOCERY	Hyper Novice	passive	done	passive		full2	2026-12-07T09:00:00		
+5451	HN_DOUBLEBOWLINGBASH	Hyper Novice	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4307_5451_HN_DOUBLEBOWLINGBASH.png	
+5452	HN_MEGA_SONIC_BLOW	Hyper Novice	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4307_5452_HN_MEGA_SONIC_BLOW.png	
+5453	HN_SHIELD_CHAIN_RUSH	Hyper Novice	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4307_5453_HN_SHIELD_CHAIN_RUSH.png	
+5454	HN_SPIRAL_PIERCE_MAX	Hyper Novice	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4307_5454_HN_SPIRAL_PIERCE_MAX.png	
+5455	HN_METEOR_STORM_BUSTER	Hyper Novice	ground	done	effect		full2	2026-12-07T09:00:00	shots/4307_5455_HN_METEOR_STORM_BUSTER.png	
+5456	HN_JUPITEL_THUNDER_STORM	Hyper Novice	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4307_5456_HN_JUPITEL_THUNDER_STORM.png	
+5457	HN_JACK_FROST_NOVA	Hyper Novice	ground	done	effect		full2	2026-12-07T09:00:00	shots/4307_5457_HN_JACK_FROST_NOVA.png	
+5458	HN_HELLS_DRIVE	Hyper Novice	self	done	effect		full2	2026-12-07T09:00:00	shots/4307_5458_HN_HELLS_DRIVE.png	
+5459	HN_GROUND_GRAVITATION	Hyper Novice	self	done	effect		full2	2026-12-07T09:00:00	shots/4307_5459_HN_GROUND_GRAVITATION.png	
+5460	HN_NAPALM_VULCAN_STRIKE	Hyper Novice	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4307_5460_HN_NAPALM_VULCAN_STRIKE.png	
+5461	HN_BREAKINGLIMIT	Hyper Novice	self	done	effect		full2	2026-12-07T09:00:00	shots/4307_5461_HN_BREAKINGLIMIT.png	
+5462	HN_RULEBREAK	Hyper Novice	self	done	effect		full2	2026-12-07T09:00:00	shots/4307_5462_HN_RULEBREAK.png	
+5505	HN_OVERCOMING_CRISIS	Hyper Novice	self	done	effect		full2	2026-12-07T09:00:00	shots/4307_5505_HN_OVERCOMING_CRISIS.png	
+5433	SH_MYSTICAL_CREATURE_MASTERY	Spirit Handler	passive	done	passive		full2	2026-12-07T09:00:00		
+5434	SH_COMMUNE_WITH_CHUL_HO	Spirit Handler	passive	done	passive		full2	2026-12-07T09:00:00		
+5435	SH_CHUL_HO_SONIC_CLAW	Spirit Handler	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4308_5435_SH_CHUL_HO_SONIC_CLAW.png	
+5436	SH_HOWLING_OF_CHUL_HO	Spirit Handler	self	done	effect		full2	2026-12-07T09:00:00	shots/4308_5436_SH_HOWLING_OF_CHUL_HO.png	
+5437	SH_HOGOGONG_STRIKE	Spirit Handler	self	done	effect		full2	2026-12-07T09:00:00	shots/4308_5437_SH_HOGOGONG_STRIKE.png	
+5438	SH_COMMUNE_WITH_KI_SUL	Spirit Handler	passive	done	passive		full2	2026-12-07T09:00:00		
+5439	SH_KI_SUL_WATER_SPRAYING	Spirit Handler	self	server	effect		full2	2026-12-07T09:00:00	shots/4308_5439_SH_KI_SUL_WATER_SPRAYING.png	[plan] 單人沒有隊伍時 rathena 走不送使用封包的路徑（jawaiiserenade.cpp:17、thewholeprotection.cpp:18、kisulwaterspraying.cpp:18）；要組隊再測
+5440	SH_MARINE_FESTIVAL_OF_KI_SUL	Spirit Handler	self	done	effect		full2	2026-12-07T09:00:00	shots/4308_5440_SH_MARINE_FESTIVAL_OF_KI_SUL.png	
+5441	SH_SANDY_FESTIVAL_OF_KI_SUL	Spirit Handler	self	done	effect		full2	2026-12-07T09:00:00	shots/4308_5441_SH_SANDY_FESTIVAL_OF_KI_SUL.png	
+5442	SH_KI_SUL_RAMPAGE	Spirit Handler	self	done	effect		full2	2026-12-07T09:00:00	shots/4308_5442_SH_KI_SUL_RAMPAGE.png	
+5443	SH_COMMUNE_WITH_HYUN_ROK	Spirit Handler	passive	done	passive		full2	2026-12-07T09:00:00		
+5444	SH_COLORS_OF_HYUN_ROK	Spirit Handler	self	done	effect		full2	2026-12-07T09:00:00	shots/4308_5444_SH_COLORS_OF_HYUN_ROK.png	
+5445	SH_HYUN_ROKS_BREEZE	Spirit Handler	ground	done	effect		full2	2026-12-07T09:00:00	shots/4308_5445_SH_HYUN_ROKS_BREEZE.png	
+5446	SH_HYUN_ROK_CANNON	Spirit Handler	enemy	server	noeffect	沒播 SkillEffect.js 列的 841, ef_sh_hyun_rok_cannon	full2	2026-12-07T09:00:00	shots/4308_5446_SH_HYUN_ROK_CANNON.png	[plan] SC_KI_SUL_RAMPAGE 的 NoCast（status.yml:9592）；測試順序要把 SH_KI_SUL_RAMPAGE 排最後
+5447	SH_TEMPORARY_COMMUNION	Spirit Handler	self	done	effect		full2	2026-12-07T09:00:00	shots/4308_5447_SH_TEMPORARY_COMMUNION.png	
+5448	SH_BLESSING_OF_MYSTICAL_CREATURES	Spirit Handler	both	done	effect		full2	2026-12-07T09:00:00	shots/4308_5448_SH_BLESSING_OF_MYSTICAL_CREATURES_ally.png	
+5506	SH_CHUL_HO_BATTERING	Spirit Handler	enemy	done	effect		full2	2026-12-07T09:00:00	shots/4308_5506_SH_CHUL_HO_BATTERING.png	
+5507	SH_HYUN_ROK_SPIRIT_POWER	Spirit Handler	enemy	server	noeffect	沒播 SkillEffect.js 列的 ef_sh_hyun_rok_spirit_power, ef_sh_hyun_rok_spirit_power_cast, ef_sh_hyun_rok_spirit_power_hit	full2	2026-12-07T09:00:00	shots/4308_5507_SH_HYUN_ROK_SPIRIT_POWER.png	[plan] SC_KI_SUL_RAMPAGE 的 NoCast（status.yml:9592）；測試順序要把 SH_KI_SUL_RAMPAGE 排最後

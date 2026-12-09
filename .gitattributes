@@ -1,0 +1,10 @@
+server/*.sh text eol=lf
+
+# Kept in the private working repo, left out of the public export
+# (git archive): agent working rules, SOP, the release review.
+/sop export-ignore
+/.claude export-ignore
+/CLAUDE.md export-ignore
+/AGENTS.md export-ignore
+/AGENT.md export-ignore
+/docs/project/28-open-source-review.md export-ignore

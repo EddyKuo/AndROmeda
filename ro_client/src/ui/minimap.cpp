@@ -1,0 +1,105 @@
+#include "ui/minimap.hpp"
+
+#include <algorithm>
+#include <cmath>
+
+using namespace ui;
+
+namespace {
+// Box-filtered scale of src into a side x side image.
+ro::TextureImage scale_square(const ro::TextureImage& src, int side) {
+    ro::TextureImage out;
+    out.width = out.height = unsigned(side);
+    out.pixels.resize(std::size_t(side) * std::size_t(side));
+    for (int y = 0; y < side; ++y) {
+        const unsigned y0 = unsigned(y) * src.height / unsigned(side);
+        const unsigned y1 = std::max(y0 + 1, unsigned(y + 1) * src.height / unsigned(side));
+        for (int x = 0; x < side; ++x) {
+            const unsigned x0 = unsigned(x) * src.width / unsigned(side);
+            const unsigned x1 = std::max(x0 + 1, unsigned(x + 1) * src.width / unsigned(side));
+            unsigned r = 0, g = 0, b = 0, a = 0, n = 0;
+            for (unsigned sy = y0; sy < y1 && sy < src.height; ++sy) {
+                for (unsigned sx = x0; sx < x1 && sx < src.width; ++sx) {
+                    const auto& p = src.pixels[std::size_t(sy) * src.width + sx];
+                    r += p[0], g += p[1], b += p[2], a += p[3], ++n;
+                }
+            }
+            if (n) {
+                out.pixels[std::size_t(y) * std::size_t(side) + std::size_t(x)] =
+                    ro::Rgba{std::uint8_t(r / n), std::uint8_t(g / n), std::uint8_t(b / n), std::uint8_t(a / n)};
+            }
+        }
+    }
+    return out;
+}
+} // namespace
+
+void Minimap::set_map(ro::TextureImage picture, std::uint32_t width, std::uint32_t height, std::string name) {
+    map_w_ = std::max<std::uint32_t>(1, width);
+    map_h_ = std::max<std::uint32_t>(1, height);
+    name_ = std::move(name);
+    if (name_.ends_with(".gat") || name_.ends_with(".rsw")) name_.resize(name_.size() - 4);
+    background_ = picture.pixels.empty() ? ro::TextureImage{} : scale_square(picture, side);
+    source_ = std::move(picture); // dpi-scale: for the sharper copy
+}
+
+void Minimap::set_walkable(const std::vector<bool>& walkable) {
+    // A square with the map centred in it, like the shipped pictures.
+    const std::uint32_t edge = std::max(map_w_, map_h_);
+    const std::uint32_t left = (edge - map_w_) / 2, top = (edge - map_h_) / 2;
+    ro::TextureImage cells;
+    cells.width = cells.height = edge;
+    cells.pixels.assign(std::size_t(edge) * edge, ro::Rgba{});
+    for (std::uint32_t y = 0; y < map_h_; ++y) {
+        for (std::uint32_t x = 0; x < map_w_; ++x) {
+            const bool open = walkable[std::size_t(y) * map_w_ + x];
+            // Image rows run from the north.
+            cells.pixels[std::size_t(top + map_h_ - 1 - y) * edge + left + x] =
+                open ? ro::Rgba{150, 160, 150, 255} : ro::Rgba{40, 44, 52, 255};
+        }
+    }
+    background_ = scale_square(cells, side);
+    source_ = std::move(cells); // dpi-scale
+}
+
+const ro::RasterImage& Minimap::image(const TextRenderer& text, const std::vector<Dot>& dots, std::uint32_t hero_x,
+                                      std::uint32_t hero_y) {
+    const int w = width(), h = height();
+    if (image_.image.width != unsigned(w) || image_.image.height != unsigned(h) || ui::stale(image_.image)) {
+        ui::canvas(image_.image, w, h, ro::Rgba{}); // dpi-scale
+    }
+    // The sharper copy of the map picture comes from the full picture.
+    if (ui::stale(background_) && !source_.pixels.empty()) {
+        const float s = detail_scale();
+        background_.detail = {};
+        if (s > 0) {
+            auto sharp = scale_square(source_, int(std::lround(float(side) * s)));
+            background_.detail = {s, sharp.width, sharp.height, std::move(sharp.pixels)};
+        }
+    }
+    auto& out = image_.image;
+    fill(out, 0, 0, w, h, panel);
+    if (!background_.pixels.empty()) blit(out, background_, 1, 1);
+    // The pictures keep the map's shape: the longer side fills the square
+    // and the other is centred (the padding is magenta in the files).
+    const double scale = double(side) / double(std::max(map_w_, map_h_));
+    const double left = (side - map_w_ * scale) / 2, top = (side - map_h_ * scale) / 2;
+    const auto place = [&](std::uint32_t x, std::uint32_t y) {
+        const int px = 1 + int(left + (double(x) + 0.5) * scale);
+        const int py = 1 + int(top + (double(map_h_ - 1 - std::min(y, map_h_ - 1)) + 0.5) * scale);
+        return std::pair{px, py};
+    };
+    for (const auto& dot : dots) {
+        const auto [px, py] = place(dot.x, dot.y);
+        fill(out, px - dot.size / 2 - 1, py - dot.size / 2 - 1, dot.size + 2, dot.size + 2, ro::Rgba{0, 0, 0, 255});
+        fill(out, px - dot.size / 2, py - dot.size / 2, dot.size, dot.size, dot.colour);
+    }
+    const auto [hx, hy] = place(hero_x, hero_y);
+    fill(out, hx - 3, hy - 3, 7, 7, ro::Rgba{0, 0, 0, 255});
+    fill(out, hx - 2, hy - 2, 5, 5, ro::Rgba{255, 255, 255, 255});
+    frame(out, 0, 0, w, side + 2, border);
+    text_left(out, text.render(name_ + "  " + std::to_string(hero_x) + ", " + std::to_string(hero_y), 11, dim), 4,
+              h - 4);
+    frame(out, 0, 0, w, h, border);
+    return image_;
+}

@@ -1,0 +1,861 @@
+# source: rathena/npc/quests/first_class/tu_acolyte.txt
+# source: rathena/npc/quests/first_class/tu_archer.txt
+# source: rathena/npc/quests/first_class/tu_ma_th01.txt
+# source: rathena/npc/quests/first_class/tu_magician01.txt
+say	[Priest Praupin]	[普勞平神父]
+say	Oh...!\nYou're {*} !\nYou've grown so much!\nI'm truly proud of you.	噢……！\n你是{*}！\n你長大了好多！\n我真為你感到驕傲。
+say	May you\nalways be blessed...	願你永遠蒙受祝福……
+say	Welcome, little one.\nFate must have brought\nus together so that we'd\nmeet today. It's nice to meet you.	歡迎你，孩子。\n我們今天會相遇，一定是命運的安排。\n很高興認識你。
+say	[Priest Praupin]\nBut I am concerned that\nyou may not know what to do\nas an Acolyte from here on...	[普勞平神父]\n不過我有點擔心，\n你可能還不知道今後身為服事該做些什麼……
+menu	I'm not worried.	我不擔心。
+say	[Priest Praupin]\nSeeing your eyes filled with such determination assures me. But if you run into any trouble, feel free to ask me for help. Good bye for now, blessed child.	[普勞平神父]\n看到你眼神如此堅定，我就放心了。\n不過要是遇到困難，隨時都可以來找我幫忙。\n那就先再見了，蒙福的孩子。
+say	[Priest Praupin]\nThere is a convent northeast\nof Prontera called the Saint Capitolina Convent. Go there and look for ^3131FF Sister Asthe^000000. She is a sweet and gentle soul who has\nmuch to teach you.	[普勞平神父]\n普隆德拉東北方有一座修道院，叫做聖卡畢利那修道院。\n去那裡找^3131FF雅絲蒂修女^000000吧。\n她是個溫柔善良的人，有很多東西可以教你。
+say	[Priest Praupin]\nI look forward to seeing you\nbecome a better Acolyte after learning from Sister Asthe's instructions. If you like, I can send you to the convent.	[普勞平神父]\n期待看到你接受雅絲蒂修女的指導後，成為更優秀的服事。\n你願意的話，我可以送你到修道院去。
+menu	Go to the convent.	前往修道院。
+say	[Priest Praupin]\nPlease say hello\nto Sister Asthe for me.\nHave a safe trip, little one...	[普勞平神父]\n請替我向雅絲蒂修女問好。\n路上小心，孩子……
+say	[Priest Praupin]\nIf you'd like,\nI can send you to\nthe convent at anytime.\nWhenever you feel like\nyou need help, come to me.	[普勞平神父]\n只要你想去，\n我隨時都能送你到修道院。\n需要幫忙的時候，就來找我吧。
+say	You're looking for someone\nthat handles things with Archers\nat the church? Hmm...	你在找教會裡負責弓箭手事務的人嗎？\n嗯……
+say	[Priest Praupin]\nAh, he's away at the convent right now. If you want to meet Bishop Maugins in the Saint Capitolina Convent, travel ^3131FFnorth^000000, ^3131FFeast^000000, ^3131FFeast^000000 and then ^3131FFeast^000000 from Prontera.	[普勞平神父]\n啊，他現在人在修道院。\n想見聖卡畢利那修道院的莫金斯主教的話，\n就從普隆德拉往^3131FF北^000000、^3131FF東^000000、^3131FF東^000000，再往^3131FF東^000000走。
+say	Oh my, you seem\nto be growing quickly\ninto your role as an Acolyte.\nWas the training difficult?	哎呀，你似乎很快就適應服事的身分了呢。\n修行辛苦嗎？
+say	[Priest Praupin]\nYou have something\nto give me? Oh yes, the\nreceipt! I was wondering\nwhat had happened. Thank\nyou for all of your trouble.	[普勞平神父]\n你有東西要給我？\n喔對了，是收據！\n我正在想那張收據跑哪去了。\n辛苦你了，謝謝。
+say	[Priest Praupin]\nOh my, oh my.\nIt's been a while.\nI wonder if there is\nanything I can give you?	[普勞平神父]\n哎呀哎呀，好久不見了。\n不知道有沒有什麼東西可以給你呢？
+say	[Priest Praupin]\nHow about one of these?\nI know I'm not offering much,\nbut they were quite helpful to me when I was a young Acolyte like yourself.	[普勞平神父]\n這個怎麼樣？\n雖然不是什麼貴重的東西，\n但在我還是跟你一樣的年輕服事時，它幫了我不少忙。
+menu	Flail	流星錘
+say	You are such a good person,\na true child of the light. I hope that many others will benefit from the purity of your heart and mind.	你真是個好人，是光明真正的孩子。\n希望有更多人能因你純潔的心靈而受惠。
+say	You must now find\nyour own path and become\na better Acolyte using\nyour own strength.	接下來你必須找到自己的道路，\n憑自己的力量成為更優秀的服事。
+say	[Priest Praupin]\nI am worried, but I trust in your courage and affection. May you always be protected and may\nyou always be blessed.	[普勞平神父]\n雖然我會擔心，但我相信你的勇氣與愛心。\n願你永遠受到守護，永遠蒙受祝福。
+say	Sister Asthe in the Saint Capitolina Convent is such\na sincere and loving person.	聖卡畢利那修道院的雅絲蒂修女，\n真的是個真誠又充滿愛心的人。
+say	[Priest Praupin]\nWould you like me to send you to the convent so that you can learn from this wonderful teacher?	[普勞平神父]\n要我送你到修道院，向這位好老師學習嗎？
+say	[Asthe]	[雅絲蒂修女]
+say	Oh my...\nHow did such\na young Acolyte\nmanage to reach\nthis remote place?	哎呀……\n這麼年輕的服事，\n是怎麼來到這麼偏遠的地方的？
+menu	I came for fun.	我來玩的。
+menu	Priest Praupin suggested I come here.	普勞平神父建議我來這裡。
+say	[Asthe]\nThis convent is always quiet and peaceful. Sitting on the benches and feeling the almighty presense all around you is such a relaxing, meditative experience.	[雅絲蒂修女]\n這座修道院一向寧靜祥和。\n坐在長椅上，感受神無所不在的存在，\n是很放鬆、很適合冥想的體驗喔。
+say	[Asthe]\nPriest Praupin?\nHe's a very kind man\nwho's always thinking\nabout others. So he's\nsent you to me for training?	[雅絲蒂修女]\n普勞平神父？\n他是個非常親切、總是為別人著想的人。\n所以是他要你來找我修行的？
+say	[Asthe]\nBefore we begin,\nwhy don't you rest\nfor a little bit? You must be tired after traveling all the way here. When you're ready, just come\nsee me, okay?	[雅絲蒂修女]\n開始之前，你何不先休息一下呢？\n大老遠來到這裡，一定很累了吧。\n準備好了再來找我，好嗎？
+say	This castle, Saint Capitolina Convent, is a beautiful and peaceful place that brings\ncalm to any heart.	這座城堡，聖卡畢利那修道院，\n是個能讓每顆心都平靜下來的美麗祥和之地。
+say	[Asthe]\nWell then...\nShall we begin\nthe lessons?	[雅絲蒂修女]\n那麼……\n我們開始上課吧？
+say	[Asthe]\n{*},\nhave you thought about what kind of Acolyte you would like to become? It's very important that you plan for the future that you want.	[雅絲蒂修女]\n{*}，\n你想過自己要成為什麼樣的服事嗎？\n為自己想要的未來做好規劃，是非常重要的。
+menu	One that supports others.	支援他人的服事。
+menu	One that punishes evil.	懲罰邪惡的服事。
+say	[Asthe]\nAh, you have such\na generous heart!\nHealing the pain of others and supporting your comrades in battle. You must have become an Acolyte in order to become a ^3131FFPriest^000000.	[雅絲蒂修女]\n啊，你的心真是寬厚！\n治療他人的傷痛，在戰鬥中支援同伴。\n你一定是為了成為^3131FF祭司^000000才當上服事的吧。
+say	[Asthe]\nPriests have great supportive abilities and the power to battle evil. They use weapons to battle monsters like other fighters, but are ^3131FFforbidden from using blades^000000.	[雅絲蒂修女]\n祭司擁有強大的輔助能力，也有對抗邪惡的力量。\n他們和其他戰士一樣用武器與魔物戰鬥，\n但是^3131FF禁止使用刀刃類武器^000000。
+say	[Asthe]\nWe call those who use their fists as tools of divine punishment Monks. They deliver our message\nof love and peace in a more... colorful manner.	[雅絲蒂修女]\n以拳頭作為神罰之器的人，我們稱為武道家。\n他們用一種……比較激烈的方式，\n傳達我們愛與和平的訊息。
+say	[Asthe]\nBut the path towards becoming\na Monk will require great patience and self-restraint. You'll often see Monks training their minds\nand bodies throughout the land.	[雅絲蒂修女]\n不過成為武道家的道路，需要極大的耐心與自制力。\n你常常會看到武道家在各地鍛鍊身心。
+say	[Asthe]\nWell, you still have a long way to go. The best thing to do would be to take your time planning and consider your future seriously.	[雅絲蒂修女]\n嗯，你的路還很長。\n最好的做法是慢慢規劃，認真思考自己的未來。
+say	[Asthe]\nNow,\n{*}...\nWhat do you think\nis the most necessary\nskill for an Acolyte?	[雅絲蒂修女]\n那麼，{*}……\n你認為服事最需要的技能是什麼？
+say	[Asthe]\nAh, yes.\n^3131FFHeal ^000000 is a basic, yet important skill for people like us. It can recover your own health as\nwell as that of others.	[雅絲蒂修女]\n啊，沒錯。\n^3131FF治癒術^000000是我們這種人最基本、也最重要的技能。\n它能恢復自己的體力，也能恢復別人的體力。
+say	[Asthe]\n^3131FFAqua Benedicta^000000 blesses\nnormal water and turns it into Holy Water. This is an important skill, but not considered one of the essentials that all Acolytes\nshould know.	[雅絲蒂修女]\n^3131FF天使之淚^000000能祝福一般的水，把它變成聖水。\n這是很重要的技能，\n但並不算是每個服事都必須學會的基本技能。
+say	[Asthe]\nIn my opinion,\n^3131FFHeal^000000 is the most important\nskill that an Acolyte can learn. It's a special ability that can save others and defeat the\nmonsters borne of darkness.	[雅絲蒂修女]\n在我看來，^3131FF治癒術^000000是服事能學到最重要的技能。\n這是一種既能拯救他人，\n又能擊敗黑暗所生之魔物的特殊能力。
+say	[Asthe]\n^3131FFTeleport^000000 allows you to instantly move to another place. It is a great skill, but it's difficult to consider it necessary for all Acolytes.	[雅絲蒂修女]\n^3131FF瞬間移動^000000能讓你瞬間移動到別的地方。\n雖然是很棒的技能，\n但很難說是每個服事都必備的。
+say	[Asthe]\nIn my opinion,\n^3131FFHeal^000000 is the most important skill that an Acolyte can learn. It's a special ability that can save others and defeat the\nmonsters borne of darkness.	[雅絲蒂修女]\n在我看來，^3131FF治癒術^000000是服事能學到最重要的技能。\n這是一種既能拯救他人，\n又能擊敗黑暗所生之魔物的特殊能力。
+say	[Asthe]\nYou can use the holy power\nin the Heal skill to attack Undead monsters (^3131FFShift + Heal^000000). The light of truth protects the righteous and destroys the wicked.	[雅絲蒂修女]\n治癒術中的神聖力量可以用來攻擊不死系魔物（^3131FFShift＋治癒術^000000）。\n真理之光會守護正義之人，摧毀邪惡之徒。
+say	[Asthe]\nJust gather the\nstrength within your\nheart into your hands...	[雅絲蒂修女]\n只要把心中的力量\n集中到雙手……
+say	[Asthe]\nHEAL !!	[雅絲蒂修女]\n治癒術！！
+say	I would like to give you an assignment, but what do you\nthink? I believe learning the basics is your most important\ntask for now.	我想給你出個作業，你覺得呢？\n我認為現在學好基礎才是你最重要的課題。
+say	[Asthe]\nWell then, learn\nthe Heal skill up to\n^3131FFLevel 3 ^000000 and then\nreturn to me.	[雅絲蒂修女]\n那麼，把治癒術練到^3131FF3 級^000000，\n再回來找我吧。
+say	[Asthe]\nYour strength is undeveloped,\nso fight weaker monsters for now.\nI will lend you a Mace from the church, so use it well and ^3131FFreturn it^000000 when you're done, alright?	[雅絲蒂修女]\n你的力量還不夠成熟，\n現在先和比較弱的魔物戰鬥吧。\n我會借你一把教會的鐵錘，好好使用，\n用完記得^3131FF還給我^000000喔。
+say	[Asthe]\nFirst ^0033FFstart fighting monsters around each town such as Prontera^000000. It'd be more convenient to fight the monsters here, but they might be too strong for you right now.	[雅絲蒂修女]\n首先^0033FF從普隆德拉等各城鎮周邊的魔物開始打起^000000。\n雖然在這附近打魔物比較方便，\n但現在對你來說可能太強了。
+say	[Asthe]\nI'll change your Save Point so that you will respawn in the convent. Once you've learned Level 3 Heal, you can use a Butterfly Wing to return here.	[雅絲蒂修女]\n我會把你的儲存點改到修道院，讓你在這裡重生。\n學會 3 級治癒術之後，可以用蝴蝶翅膀回到這裡。
+say	[Asthe]\nYou can also speak to ^3131FFPriest Praupin at the Prontera Church^000000\nand he will send you back here.\nHe takes special care in helping young Acolytes.	[雅絲蒂修女]\n你也可以去找^3131FF普隆德拉大聖堂的普勞平神父^000000，\n他會送你回來這裡。\n他特別照顧年輕的服事。
+say	[Asthe]\nWell then,\nI hope you\nhave a safe trip.	[雅絲蒂修女]\n那麼，祝你一路平安。
+say	[Asthe]\nOh my!\nYou've already\nlearned how to\nproperly use the\nHeal skill. Very good!	[雅絲蒂修女]\n哎呀！\n你已經學會正確使用治癒術了。\n非常好！
+say	[Asthe]\nI believe you're\nready for me to discuss\nthe next subject. Now,\nlet's see... Hmm...	[雅絲蒂修女]\n我想你已經準備好聽下一個主題了。\n那麼，我看看……嗯……
+say	Oh my!\nWelcome back~\nI see that you've\ncompleted the assignment\nalready. Good work!	哎呀！\n歡迎回來～\n看來你已經完成作業了呢。\n做得好！
+say	[Asthe]\nNow, I would like to have the Mace back, if you don't mind.\nBy any chance, do you carry ^FF0000any other Mace with an elemental Property^000000?\nIf so, please store the mace somewhere first.\nI am afraid that my sight is too bad to distinguish the difference...Hoho.	[雅絲蒂修女]\n不介意的話，我想請你把鐵錘還給我。\n請問你身上有沒有帶著^FF0000其他附屬性的鐵錘^000000呢？\n有的話，請先把那把鐵錘存放到別處。\n我眼睛不太好，恐怕分辨不出差別……呵呵。
+say	[Asthe]\nWould you like me to take the mace away from your inventory now?	[雅絲蒂修女]\n要我現在把鐵錘從你的物品欄收回嗎？
+menu	Let me check again.	讓我再確認一下。
+say	[Asthe]\nOkay, no problem.\nPlease make sure that you do not carry any ^FF0000Mace with an elemental Property^000000.	[雅絲蒂修女]\n好的，沒問題。\n請確認你身上沒有帶著^FF0000附屬性的鐵錘^000000。
+say	[Asthe]\nThank you so much.\nYou have returned the Mace.	[雅絲蒂修女]\n非常謝謝你。\n你已經歸還鐵錘了。
+say	Oh my!\nWelcome back~\nI see that you've\ncompleted the assignment.	哎呀！\n歡迎回來～\n看來你已經完成作業了呢。
+say	[Asthe]\nBut you must have forgotten the Mace I've lent you. Would you bring it back so that I can return it to the church?	[雅絲蒂修女]\n不過你好像忘了帶我借你的鐵錘。\n可以把它拿回來，讓我歸還給教會嗎？
+say	Are you having\na hard time training\nto learn Level 3 Heal?\nPlease don't be discouraged.	練 3 級治癒術練得很辛苦嗎？\n請不要灰心。
+say	[Asthe]\nThe basics are crucial to gaining mastery of the more advanced skills that you'll learn later. Just keep in mind that all of your efforts and suffering will become glory\nand happiness.	[雅絲蒂修女]\n基礎對於日後掌握更高深的技能非常重要。\n只要記住，你所有的努力與辛苦，\n都會化為榮耀與幸福。
+say	I suppose I can tell you a little more about the Acolyte job. You already know that Novices must train and go to Prontera Church to become an Acolyte, your First Job Class.	我再多跟你說一點服事這個職業的事吧。\n你已經知道，初學者必須經過修行，\n到普隆德拉大聖堂才能轉職成一轉職業服事。
+say	[Asthe]\nAfter you become an Acolyte\nat ^3131FFJob Level 40^000000, you will have the opportunity to change to a more specialized Second Job Class.	[雅絲蒂修女]\n成為服事後，到了^3131FF職業等級 40^000000，\n就有機會轉職成更專精的二轉職業。
+say	[Asthe]\nWhen changing\nto the Second Jobs,\nAcolytes can become ^3131FFPriests^000000,\nthe apostles of mercy, or ^3131FFMonks^000000\nwho carry out God's wrath.	[雅絲蒂修女]\n轉職成二轉職業時，\n服事可以成為慈悲的使徒──^3131FF祭司^000000，\n或是執行神之憤怒的^3131FF武僧^000000。
+say	[Asthe]\nPriests and Monks can\nchange to the Transcendent Class\nby visiting Valkyrie in Valhalla. Priests can become ^3131FFHigh Priests^000000 and Monks can become ^3131FFChampions^000000.	[雅絲蒂修女]\n祭司和武道家可以到英靈殿找女武神，\n轉生成進階職業。\n祭司可以成為^3131FF神官^000000，武道家可以成為^3131FF武術宗師^000000。
+say	[Asthe]\nDid you undertand all that?\nHo ho ho~ No need to try to remember everything right now. You'll get the hang of it.	[雅絲蒂修女]\n這些你都聽懂了嗎？\n呵呵呵～現在不用急著全部記住，\n你慢慢就會懂了。
+say	{*},\nI just received this letter, but it seems to have been a mistake.\nIt's actually addressed\nto Priest Gardron.	{*}，\n我剛收到這封信，不過好像送錯了。\n收件人其實是加德隆神父。
+say	[Asthe]\nHowever, I'm a little busy with\nmy work right now, so would you deliver this to Priest Gardron in the next building for me?	[雅絲蒂修女]\n不過我現在手邊工作有點忙，\n可以請你幫我把信送給隔壁建築裡的加德隆神父嗎？
+say	Would you please\ndeliver this letter\nto Priest Gardron for me?\nYou can find him in the\nbuilding nearby.	可以請你幫我把這封信送給加德隆神父嗎？\n他就在附近的建築裡。
+say	You went to {*} on behalf of the convent for Priest Gardron? That must have been tough...	你代表修道院替加德隆神父跑了一趟{*}？\n那一定很辛苦吧……
+say	[Asthe]\nBlessing!	[雅絲蒂修女]\n天使之賜福！
+say	[Asthe]\nNow I'm going to teach you\nabout ^FF0000Blessing^000000. This is a holy skill that delivers the blessing of God. Blessing will temporarily raise ^3131FFSTR^000000,^3131FFINT^000000,^3131FFDEX^000000 and remove ^3131FFCurse^000000.	[雅絲蒂修女]\n現在我要教你^FF0000天使之賜福^000000。\n這是傳達神之祝福的神聖技能。\n天使之賜福能暫時提升^3131FFSTR^000000、^3131FFINT^000000、^3131FFDEX^000000，並解除^3131FF詛咒^000000。
+say	[Asthe]\nLike Heal,\nBlessing can be used\nagainst Undead monsters.\n(^3131FFSHIFT + Blessing^000000)\nBlessing will actually\nplace a curse on the Undead.	[雅絲蒂修女]\n天使之賜福和治癒術一樣，\n可以對不死系魔物使用。\n（^3131FFSHIFT＋天使之賜福^000000）\n對不死系使用時，反而會讓對方受到詛咒。
+say	[Asthe]\nBlessing can be learned after you learn Level 5 ^3131FFDivine Protection^000000. That's the skill that will increase your resistance to damage from Undead and Demon monsters.	[雅絲蒂修女]\n天使之賜福要在學會 5 級^3131FF天使之護^000000後才能學。\n天使之護能提升你對不死系與惡魔系魔物傷害的抵抗力。
+say	[Asthe]\nBeing able to serve God and\nbless others with his glory is a great honor. Well, that's all for this lesson.	[雅絲蒂修女]\n能夠侍奉神，並以神的榮光祝福他人，\n是莫大的榮幸。\n好了，這堂課就到這裡。
+say	[Asthe]\nOh, yes...!\nIn the cemetary northwest\nof here, I've been taking care of a lost dog. Right now, it's time to feed him.	[雅絲蒂修女]\n啊，對了……！\n我一直在照顧這裡西北方墓地的一隻走失的狗。\n現在剛好是餵牠的時間。
+say	[Asthe]\nSorry for the hassle,\nbut would you go and\nfeed the dog for me?	[雅絲蒂修女]\n不好意思麻煩你，\n可以幫我去餵那隻狗嗎？
+say	^3355FFSister Asthe gives\nyou some dog food.^000000	^3355FF雅絲蒂修女給了你一些狗食。^000000
+say	How to expel\nan evil spirit?\nWhy, it's the same\nway that you would\nremove a curse...	要怎麼驅除惡靈？\n咦，那就跟解除詛咒的方法一樣啊……
+say	[Asthe]\nAh...\nI believe\nthis is a test\ngiven to you by God.	[雅絲蒂修女]\n啊……\n我想這是神給你的考驗。
+say	[Asthe]\nYou already\nknow the answer.\nThink carefully\nand it will come.	[雅絲蒂修女]\n你其實已經知道答案了。\n仔細想想，答案自然會浮現。
+say	You remember that\nyou can learn Divine\nProtection after learning\nBlessing, right?	你記得學會天使之賜福之後，\n就能學天使之護吧？
+say	[Asthe]\nWhen you open the\nSkill Window, you'll see that you can also learn ^3131FFDemon Bane^000000 and ^3131FFAngelus^000000, depending on your level of Divine Protection.	[雅絲蒂修女]\n打開技能視窗就會看到，\n依天使之護的等級，你還可以學^3131FF天使之擊^000000和^3131FF天使之障壁^000000。
+say	[Asthe]\nNow, ^3131FFDemon Bane^000000 increases your Attack Strength against Undead and Demon monsters, so it's useful for those of us who serve God by expelling evil.	[雅絲蒂修女]\n^3131FF天使之擊^000000能提升你對不死系與惡魔系魔物的攻擊力，\n對我們這些以驅除邪惡來侍奉神的人很有用。
+say	[Asthe]\nOnce you have learned Level 3 Demon Bane, you can learn ^3131FFSignum Crucis^000000 which decreases the defense of the targeted Undead or Ghost monster.	[雅絲蒂修女]\n學會 3 級天使之擊後，就能學^3131FF天使之光^000000，\n它能降低目標不死系或念系魔物的防禦力。
+say	[Asthe]\n^3131FFAngelus^000000 increases the defense in your party, including yourself. It is affected by the VIT stat, so the higher your VIT, the better it works.	[雅絲蒂修女]\n^3131FF天使之障壁^000000能提升包含你自己在內，全隊伍的防禦力。\n效果受 VIT 影響，VIT 越高效果越好。
+say	[Asthe]\nThat's about it\nfor Divine Protection.\nLet's take a break before\nwe proceed to the next lesson,\nalright? I'll be right here.	[雅絲蒂修女]\n天使之護大概就是這樣。\n進入下一堂課之前，我們先休息一下吧？\n我就在這裡等你。
+say	Now it's time\nfor your next lesson.\nLet's talk about the\n^3131FFIncrease AGI^000000 skill which is\npart of the Heal skill tree.	接下來是下一堂課。\n我們來談談治癒術技能樹裡的^3131FF加速術^000000吧。
+say	[Asthe]\nYou can learn Increase AGI after you learn Level 3 ^3131FFHeal^000000. True to its name, Increase AGI temporarily increases the ^3131FFagility (AGI)^000000 of its target.	[雅絲蒂修女]\n學會 3 級^3131FF治癒術^000000後就能學加速術。\n就像名字說的，加速術能暫時提升目標的^3131FF敏捷（AGI）^000000。
+say	[Asthe]\nIncrease AGI\nalso increases\n^3131FFDodge Rate^000000,\n^3131FFAttack Speed^000000,\nand ^3131FFMovement Speed^000000.	[雅絲蒂修女]\n加速術也會提升\n^3131FF迴避率^000000、\n^3131FF攻擊速度^000000，\n以及^3131FF移動速度^000000。
+say	[Asthe]\nTry it for\nyourself, okay?	[雅絲蒂修女]\n你自己試試看吧，好嗎？
+say	Once you learn\nLevel 1 Increase AGI,\nyou can begin learning\n^3131FFDecrease AGI^000000.	學會 1 級加速術之後，\n就能開始學^3131FF緩速術^000000。
+say	[Asthe]\nLike you'd expect, Decrease AGI slows down enemies, reducing their agility, Movement Speed, Dodge Rate and Attack Speed. Its effect is the exact reverse of Increase AGI.	[雅絲蒂修女]\n正如你所想，緩速術能拖慢敵人，\n降低對方的敏捷、移動速度、迴避率與攻擊速度。\n效果和加速術正好相反。
+say	[Asthe]\nThe last skill in the Heal skill tree is ^3131FFCure^000000. You can learn Cure after learning Level 2 Heal.	[雅絲蒂修女]\n治癒術技能樹的最後一個技能是^3131FF治療術^000000。\n學會 2 級治癒術後就能學治療術。
+say	[Asthe]\nCure can remove irregular\nstatuses like ^3131FFSilence^000000, ^3131FFCurse^000000,\nand ^3131FFStone Curse^000000. When used on Undead monsters, Cure will\nactually curse them.	[雅絲蒂修女]\n治療術能解除^3131FF沉默^000000、^3131FF詛咒^000000、\n^3131FF石化^000000等異常狀態。\n對不死系魔物使用時，反而會讓對方受到詛咒。
+say	[Asthe]\nFor now, don't forget that the Increase AGI, Decrease AGI and\nCure skills can only be learned\nby learning the Heal skill.	[雅絲蒂修女]\n現在先別忘了，加速術、緩速術和治療術，\n都必須先學治癒術才能學。
+say	You've been learning\nreally quickly. I'm glad\nthat we've gotten to this\npoint already.	你學得真快。\n很高興我們已經進行到這裡了。
+say	[Asthe]\nOnce you become\nan Acolyte, you can\nlearn the ^3131FFRuwach^000000 skill.	[雅絲蒂修女]\n成為服事之後，\n就能學^3131FF光獵^000000這個技能。
+say	[Asthe]\nRuwach is used to detect ^3131FFhidden enemies^000000. Mages have a similar skill called Sight, but only it can only detect enemies. Ruwach will simultaneously detect and\ndamage hidden enemies.	[雅絲蒂修女]\n光獵是用來偵測^3131FF隱藏的敵人^000000。\n魔法師有個類似的技能叫火狩，但只能偵測敵人。\n光獵則能在偵測的同時，對隱藏的敵人造成傷害。
+say	[Asthe]\nAfter you have learned Ruwach,\nyou can learn ^3131FFTeleport^000000. Teleport will instantly send you to a random spot on the map or to your Save Point.	[雅絲蒂修女]\n學會光獵後就能學^3131FF瞬間移動^000000。\n瞬間移動能讓你立刻移動到地圖上的隨機位置，或回到儲存點。
+say	[Asthe]\nAfter learning Level 2 Teleport, you can learn ^3131FFWarp Portal^000000 which will allow you to warp to a Memo Point, or saved destination, by consuming ^FF00001 Blue Gemstone^000000.	[雅絲蒂修女]\n學會 2 級瞬間移動後，就能學^3131FF傳送之陣^000000，\n消耗^FF00001 個藍色魔力礦石^000000，就能傳送到記錄點，也就是儲存好的目的地。
+say	[Asthe]\nOnce you have mastered Warp Portal you can ^3131FFremember three Memo Points^000000. You can't save Memo Points in most fields or dungeons, but you can use the ^FF0000/memo^000000 command in\ntowns and certain fields.	[雅絲蒂修女]\n傳送之陣練到滿級後，可以^3131FF記住 3 個記錄點^000000。\n大部分的野外與地城都無法儲存記錄點，\n不過在城鎮和部分野外可以使用^FF0000/memo^000000指令。
+say	[Asthe]\nWas that confusing?\nJust think that Teleport\nand Warp Portal allow servants\nof God to move swiftly from place\nto place.	[雅絲蒂修女]\n有點複雜嗎？\n只要想成瞬間移動和傳送之陣，\n是讓神的僕人能在各地迅速移動的技能就好。
+say	[Asthe]\nI have my home and the convent saved as Memo Points, so I simply warp back and forth between work and home.	[雅絲蒂修女]\n我把家和修道院都存成記錄點，\n所以上下班都直接傳送來回。
+say	[Asthe]\nNow...\nThe last skill\nof the Ruwach tree\nis called ^3131FFPneuma^000000.	[雅絲蒂修女]\n那麼……\n光獵技能樹的最後一個技能\n叫做^3131FF光之障壁^000000。
+say	[Asthe]\nPneuma shields characters\nwithin a 3*3 block, or a 9 cell area, from ^FF0000long range attacks^000000. If you party with Archers or other Bow users, be careful since you might accidentally block their attacks.	[雅絲蒂修女]\n光之障壁能讓 3*3 範圍，也就是 9 格內的角色\n免受^FF0000遠距離攻擊^000000。\n和弓箭手或其他用弓的人組隊時要小心，\n可能會不小心擋掉他們的攻擊。
+say	[Asthe]\nThere are some Undead monsters\nthat can attack from a distance, so protecting yourself with Pneuma and attacking with Heal would be a good strategy.	[雅絲蒂修女]\n有些不死系魔物能從遠處攻擊，\n所以用光之障壁保護自己，再用治癒術攻擊，\n會是不錯的戰術。
+say	[Asthe]\nNow, we've covered some\npretty complicated material in this lesson. Would you like to hear this again?	[雅絲蒂修女]\n這堂課講了不少複雜的內容。\n要再聽一次嗎？
+menu	Listen again.	再聽一次。
+menu	Move to the next topic.	進入下一個主題。
+say	[Asthe]\nAlright,\ngive me a moment\nto catch my breath~	[雅絲蒂修女]\n好，讓我先喘口氣～
+say	[Asthe]\nHo ho!\nWhat a smart Acolyte~	[雅絲蒂修女]\n呵呵！\n真是個聰明的服事～
+say	Oh dear...!\nAll of these things were delivered to me by accident! And some of these packages were supposed to\nbe sent to the Prontera Sanctuary!	哎呀……！\n這些東西全都送錯到我這裡來了！\n而且有些包裹本來是要寄到普隆德拉聖所的！
+say	[Asthe]\nWould you do another favor for me again? Please distribute the mail here and to Prontera Church since\nI simply don't have the time.	[雅絲蒂修女]\n可以再幫我一個忙嗎？\n我實在抽不出時間，\n請你幫我把這些郵件分送到這裡和普隆德拉大聖堂。
+say	[Asthe]\nIt seems that some of these are more urgent than others, so would you please deliver them in a certain order?	[雅絲蒂修女]\n有些似乎比較緊急，\n所以可以請你照順序送嗎？
+say	[Asthe]\nThe first is a package to a worker in the north. His name is ^3131FFVeiner^000000. The next delivery is for ^3131FFHedrick^000000, who's near the convent entrance.	[雅絲蒂修女]\n第一件是給北邊一位工人的包裹，他叫^3131FF維納^000000。\n下一件要送給修道院入口附近的^3131FF赫德里克^000000。
+say	[Asthe]\nThe third one is from the Blacksmith Guild to the ^3131FFBlacksmith^000000 who makes weapons and armor for Monks. The fourth delivery goes to ^3131FFPriest Karven^000000 in the next building.	[雅絲蒂修女]\n第三件是鐵匠公會寄給為武道家打造武器和防具的^3131FF鐵匠^000000。\n第四件要送給隔壁建築的^3131FF卡爾文神父^000000。
+say	[Asthe]\nOh, and this last delivery is a receipt for ^3131FFPriest Praupin^000000, the priest who told you about me.\nHere you go, the letters and packages...	[雅絲蒂修女]\n喔，最後一件是給^3131FF普勞平神父^000000的收據，\n就是介紹你來找我的那位神父。\n來，這些是信件和包裹……
+say	[Asthe]\nOh...!\nYou don't seem to\nhave enough space\nto carry everything.\nWhy don't you put some of your things in Kafra Storage first?	[雅絲蒂修女]\n哎呀……！\n你身上好像沒有足夠的空間帶這些東西。\n要不要先把一些東西存到卡普拉倉庫？
+say	Okay, don't\nforget the order\nin which you need\nto deliver the letters\nand packages. That's\nvery important.	好，別忘了送信件和包裹的順序。\n這非常重要喔。
+say	[Asthe]\nOh, and this last delivery is a receipt for ^3131FFPriest Praupin^000000, the priest who told you about me. Alright, have a safe trip~	[雅絲蒂修女]\n喔，最後一件是給^3131FF普勞平神父^000000的收據，\n就是介紹你來找我的那位神父。\n好了，路上小心～
+say	Ah, you're finishing\nmaking all of those deliveries? Thank you very much! How was it meeting Priest Praupin after such\na long time?	啊，你把東西都送完了嗎？\n非常謝謝你！\n隔了這麼久再見到普勞平神父，感覺如何？
+say	[Asthe]\nWe make relationships with other people throughout our lives and our memories of them live on in our hearts, you know.	[雅絲蒂修女]\n我們這一生會和許多人結下緣分，\n而對他們的回憶會一直留在心裡。
+say	[Asthe]\nWhen you feel lonely, let those memories shine through your dark gloom. Just thinking about the people you care about can heal your emotional wounds when times are rough.	[雅絲蒂修女]\n寂寞的時候，就讓那些回憶照亮你心中的陰霾吧。\n日子難熬時，光是想著你在乎的人，\n就能治癒心裡的傷。
+say	[Asthe]\nThose who can cherish the present can form lasting relationships. They're the first who will embrace happiness in the future. Remember that.	[雅絲蒂修女]\n懂得珍惜當下的人，才能建立長久的情誼。\n他們也會是最先擁抱未來幸福的人。\n要記住喔。
+say	[Asthe]\nI get the feeling that you have become a good friend to Priest Praupin. I hope that Priest Praupin continues to be a good friend to you as well.	[雅絲蒂修女]\n我感覺你已經成了普勞平神父的好朋友。\n希望普勞平神父也一直是你的好朋友。
+say	[Asthe]\nAlright then,\nthe next time we\nmeet, I will give\nyou my final lesson.	[雅絲蒂修女]\n那麼，\n下次見面時，我會給你上最後一堂課。
+say	The last skill\nI will teach you\nabout is ^3131FFAqua Benedicta^000000.	我要教你的最後一個技能\n是^3131FF天使之淚^000000。
+say	[Asthe]\nWater is so commonplace that\nwe forget that it's at the center of nature. It's very basic, but essential.	[雅絲蒂修女]\n水太常見了，常常讓人忘了它是大自然的中心。\n它非常基本，卻也不可或缺。
+say	[Asthe]\nPlace the water into a cup like so and focus all of your holy energy like this... And then...	[雅絲蒂修女]\n像這樣把水倒進杯子裡，\n然後像這樣集中所有神聖之力……\n接著……
+say	[Asthe]\nAqua\nBenedicta!	[雅絲蒂修女]\n天使之淚！
+say	[Asthe]\nThis is how you create ^3131FFHoly Water^000000. Remember that your ^3131FFfeet must be touching water^000000 in order to use the Aqua Benedicta skill.	[雅絲蒂修女]\n這就是製作^3131FF聖水^000000的方法。\n記住，使用天使之淚時，^3131FF你的腳必須踩在水上^000000。
+say	[Asthe]\nHo ho~\nWell, that's all\nI have to teach you.\nIt may have been rough,\nbut you did a good job.	[雅絲蒂修女]\n呵呵～\n好了，我要教你的就這些了。\n也許很辛苦，但你做得很好。
+say	[Asthe]\nOh! If you go back to the Prontera Sanctuary, I believe you can learn a secret skill. It couldn't hurt to stop by and check.	[雅絲蒂修女]\n啊！如果你回到普隆德拉聖所，\n應該能學到一個秘密技能。\n順道去看看也無妨。
+say	[Asthe]\nWell, please don't forget what I've taught you. I hope you look back with fondness at our time together amongst these beautiful flowers. May God bless you~	[雅絲蒂修女]\n那麼，請別忘了我教你的東西。\n希望你回想起我們在這片美麗花海中度過的時光時，\n心裡是溫暖的。願神祝福你～
+say	If you get into an\nargument with someone,\ntalk it over while sharing\na nice, warm meal.	如果和別人吵架了，\n就一邊吃頓熱騰騰的好飯，一邊好好談談吧。
+say	[Asthe]\nWith such warm delicious food in your body, all angry feelings will melt away like the snow.	[雅絲蒂修女]\n吃下溫暖又美味的食物，\n所有怒氣都會像雪一樣融化。
+say	[Asthe]\nI'm not joking!\nIf you happen to get in a fight with someone close to you, this might help. I'm speaking from life experience, you know.	[雅絲蒂修女]\n我不是開玩笑的！\n要是你剛好和親近的人吵架，這招也許有用。\n這可是我的人生經驗喔。
+say	[Priest Gardron]	[加德隆神父]
+say	Hmm...?\nWhat's that?\nYou have something for me?	嗯……？\n那是什麼？\n你有東西要給我？
+say	[Priest Gardron]\nOh! This is a letter from my mother back home. Thank you for bringing this to me, young Acolyte.	[加德隆神父]\n喔！這是故鄉的母親寄來的信。\n謝謝你幫我送來，年輕的服事。
+say	[Priest Gardron]\nI've worried about\nher, especially since\nshe is getting old now, but I'm relieved to hear that her health\nis good. We are truly blessed...	[加德隆神父]\n她年紀大了，我一直很擔心她，\n不過知道她身體還很健康，我就放心了。\n我們真是蒙受祝福……
+say	Hmm...?\nWhat's that?\nYou have something for\nme? A letter you say?	嗯……？\n那是什麼？\n你有東西要給我？\n你說是信？
+say	[Priest Gardron]\nWell, it seems that\nyou must have forgotten\nit or misplaced it somewhere.	[加德隆神父]\n嗯，看來你一定是忘了帶，\n或是放到哪裡去了。
+say	Oh...!\nYou've returned!\nLet's see... One...\nTwo... Three...	喔……！\n你回來了！\n我看看……一……\n二……三……
+say	[Priest Gardron]\nThank you very much!\nYou've done a great job\non behalf of the convent,\nnot to mention the fact that\nyou've protected the citizens\nof {*} from danger.	[加德隆神父]\n非常謝謝你！\n你代表修道院做得很好，\n更保護了{*}的居民免於危險。
+say	[Priest Gardron]\nMay you always\nbe blessed. Now, you\nshould return to Sister\nAsthe to continue your\nAcolyte training.	[加德隆神父]\n願你永遠蒙受祝福。\n現在，你該回去找雅絲蒂修女，\n繼續你的服事修行了。
+say	A few days ago, a sister in Prontera\nsent me a telegram that citizens had been harmed\nby Hornets in the western field,\nso she asked the abbey to help with them.	幾天前，普隆德拉的一位修女發電報給我，\n說西邊原野上的蜂兵傷害了居民，\n請修道院幫忙處理。
+say	[Priest Gardron]\nBut at this time,\nwe are also short of hands...\nso it's a big problem.	[加德隆神父]\n可是現在我們也人手不足……\n這可是個大問題。
+say	[Priest Gardron]\n....!	[加德隆神父]\n……！
+say	[Priest Gardron]\nMay I entrust you, acolyte {*},\nthis urgent matter?\nPlease dispose of Hornets\nwhich are causing trouble on ^FF0000the western field of Prontera^000000.	[加德隆神父]\n服事{*}，\n這件緊急的事可以交給你嗎？\n請去消滅在^FF0000普隆德拉西邊原野^000000作亂的蜂兵。
+say	[Priest Gardron]\nI know that you are undergoing the discipline,\nSo I will give you something to help you\nif you bring me ^3131FF 5^000000 ^3131FFBee Sting^000000.	[加德隆神父]\n我知道你還在修行，\n所以只要你帶^3131FF 5^000000個^3131FF蜂針^000000回來，\n我就給你一些幫助你的東西。
+say	[Priest Gardron]\nWill you go to Prontera?	[加德隆神父]\n你要去普隆德拉嗎？
+menu	Let's go to Prontera!	去普隆德拉吧！
+menu	I'll be back after doing some preparation.	我準備一下再回來。
+say	[Priest Gardron]\nOkay, I will send you to Prontera.\nPlease dispose of Hornets and bring me 5 Bee Stings for confirmation.\nMy Lord, please protect this acolyte from evil monsters.	[加德隆神父]\n好，我送你去普隆德拉。\n請消滅蜂兵，並帶 5 個蜂針回來給我確認。\n主啊，請保護這位服事免受邪惡魔物的侵害。
+say	A little while ago, the Payon Elder sent me a message. Apparently,\nthe residents of Payon are being attacked by Zombies.	不久前，斐揚的長老傳了消息給我。\n聽說斐揚的居民正遭到腐屍攻擊。
+say	[Priest Gardron]\nHe has requested the convent for help, but we've got a big problem. We're running out of people here that can deal with this situation...	[加德隆神父]\n他向修道院請求協助，但我們有個大問題。\n這裡能處理這件事的人手快不夠了……
+say	[Priest Gardron]\n{*},\nmay I ask\nyou to take care\nof this task? Exterminate the Skeletons and Zombies in the\nFirst Floor of Payon Dungeon.	[加德隆神父]\n{*}，\n這件事可以交給你嗎？\n請去消滅斐揚洞窟 1 樓的邪骸戰士和腐屍。
+say	[Priest Gardron]\nSince you're still in basic training, I will give you some\nhelp if you return with\n^3131FF5 Decayed Nails^000000.	[加德隆神父]\n你還在接受基礎修行，\n所以只要你帶^3131FF 5 個亡者指甲^000000回來，\n我就給你一些幫助。
+say	[Priest Gardron]\nNow then...\nWill you go to Payon?	[加德隆神父]\n那麼……\n你要去斐揚嗎？
+menu	Let's go to Payon!	去斐揚吧！
+menu	Um, let me get ready first.	呃，讓我先準備一下。
+say	[Priest Gardron]\nGood, good.\nI shall send you\nthere to fight the monsters in Payon Dungeon so that you can return with 5 Decayed Nails. May God bless you...	[加德隆神父]\n很好、很好。\n我這就送你去斐揚洞窟和魔物戰鬥，\n帶 5 個亡者指甲回來吧。\n願神祝福你……
+say	May light always\ncome and illuminate\nthe darkness. In times\nof hardship, remind us\nthat there are no miracles\nwithout hope...	願光明永遠到來，照亮黑暗。\n在艱困之時，提醒我們：\n沒有希望，就沒有奇蹟……
+say	[Dog]\n^CDB79EBark bark!\nWoof woof!^000000	[狗]\n^CDB79E汪汪！\n汪汪汪！^000000
+menu	Give a treat.	給點心。
+menu	Pet the dog.	摸摸狗。
+menu	End actions.	結束。
+say	[Dog]\n^CDB79EGrrrrrr...!^000000	[狗]\n^CDB79E嗚嚕嚕嚕……！^000000
+say	^3355FFThe dog grinds\nits teeth and glares\nat you menacingly.^000000	^3355FF那隻狗齜牙咧嘴，\n惡狠狠地瞪著你。^000000
+say	[Dog]\n^CDB79ERoof roof!^000000	[狗]\n^CDB79E汪汪！^000000
+say	[Dog]\n^CDB79ERoof roof~^000000	[狗]\n^CDB79E汪汪～^000000
+say	[{*}]\nSo cute~!	[{*}]\n好可愛～！
+say	[??]\n^333333*Sniff*^000000\nSister...	[？？]\n^333333＊抽泣＊^000000\n姊姊……
+say	[Angelic]	[安潔莉克]
+say	Thanks for helping me.\nI'm sad my older sister is no longer with me, but I oughta\ncheer up, right? I'll try my best!	謝謝你幫我。\n姊姊已經不在我身邊了，我很難過，\n但我應該要振作起來，對吧？\n我會努力的！
+say	Sister, don't go...\n^333333*Sniff* *Cough cough!*^000000\nIt h-hurts so... much...!\nSis...ter...	姊姊，不要走……\n^333333＊抽泣＊＊咳咳！＊^000000\n好……好痛……\n姊……姊……
+say	[Angelic]\n^333333*Sniff...*^000000\nAre you from\nthe convent?	[安潔莉克]\n^333333＊抽泣……＊^000000\n你是修道院來的人嗎？
+say	[Angelic]\n...\n......	[安潔莉克]\n……\n…………
+say	[Angelic]\nSave...\nMy sister...	[安潔莉克]\n救救……\n我姊姊……
+say	[Angelic]\n^333333*Sniff sniff*\n^333333*Cough cough*\nH-hurts...	[安潔莉克]\n^333333＊抽泣抽泣＊\n^333333＊咳咳＊\n好……好痛……
+menu	Are you alright?	你還好嗎？
+say	[Angelic]\nMy sister...\nShe was so beautiful...\nShe was such a nice girl.\nBut then, one day...	[安潔莉克]\n我姊姊……\n她好漂亮……\n是個很善良的女孩。\n可是，有一天……
+say	[Angelic]\nThis disgusting looking\nperson was coated in this icky stuff and attacked her. She was poisoned and her body became\ncolder and... ^333333*Sniff*^000000	[安潔莉克]\n一個看起來很噁心的人，\n全身沾滿黏糊糊的東西，攻擊了她。\n她中了毒，身體變得越來越冷……^333333＊抽泣＊^000000
+say	[Angelic]\nI was with her and I got sick too. I wasn't poisoned as badly, but\nmy whole body feels heavy and I've been having these nightmares...	[安潔莉克]\n當時我也在她身邊，所以我也生病了。\n我中毒沒有她那麼深，\n但全身都好沉重，而且一直做惡夢……
+say	[Angelic]\n^333333*Cough cough!*^000000\nWill I join my\nsister like this?	[安潔莉克]\n^333333＊咳咳！＊^000000\n我也會像這樣去找姊姊嗎？
+say	^3355FFThis girl looks\nreally sick. Maybe you\nshould take a better look\nand see what's wrong.^000000	^3355FF這個女孩看起來病得很重。\n也許你該仔細看看她到底怎麼了。^000000
+say	[{*}]\nAre you alright?\n................	[{*}]\n你還好嗎？\n…………
+say	[{*}]\nThis is....!\nA cursed spirit\nis tormenting this\npoor young girl!	[{*}]\n這是……！\n有個被詛咒的靈魂\n正在折磨這個可憐的小女孩！
+say	[{*}]\nI'll cure you...\nFor sure.	[{*}]\n我會治好你的……\n一定會。
+say	[Angelic]\nIt hurts...!\nI... I can't...!	[安潔莉克]\n好痛……！\n我……我受不了了……！
+say	^3355FFYou go towards\nthe girl, place your hands\non her back and perform\na holy spell...^000000	^3355FF你走向女孩，雙手放在她背上，\n施展神聖的法術……^000000
+menu	Heal!	治癒術！
+menu	Blessing!	天使之賜福！
+menu	Cure!	治療術！
+menu	Recovery!	痊癒術！
+menu	Signum Crucis!	天使之光！
+menu	B.S Sacramenti!	聖之祈福！
+say	[{*}]\nH...\nHeal !!	[{*}]\n治……\n治癒術！！
+say	^3355FFNothing happened.\nIt doesn't look like\nthat skill will work.^000000	^3355FF什麼事都沒發生。\n看來那個技能沒有用。^000000
+say	[{*}]\nB...\nBlessing!	[{*}]\n天……\n天使之賜福！
+say	[{*}]\nI...\nI did it!!	[{*}]\n我……\n我成功了！！
+say	^3355FFWhat a great\nchance for you to\npractice your abilities!\nIt seemed that this good\ndeed has improved your skills.^000000	^3355FF真是練習能力的好機會！\n這件善行似乎讓你的技能更精進了。^000000
+say	[{*}]\nHuh...?\nIt's not working...\nMaybe it's because\nI'm still learning?	[{*}]\n咦……？\n沒有效……\n是因為我還在學習中嗎？
+say	^3355FFYou didn't learn\nthis skill yet, so you're\nnot able to use it for now.^000000	^3355FF你還沒學會這個技能，\n目前無法使用。^000000
+say	[{*}]\nC-Cure...!	[{*}]\n治、治療術……！
+say	^3355FFThis isn't a skill\nthat Acolytes can use...^000000	^3355FF這不是服事能用的技能……^000000
+say	[{*}]\nS-Signum...\nSignum Crucis!	[{*}]\n天、天使……\n天使之光！
+say	[Angelic]\nAh...\nI feel...\nSo relaxed.\nSo much lighter...	[安潔莉克]\n啊……\n我覺得……\n好輕鬆。\n身體輕多了……
+say	[Angelic]\nDid you\ndo this?\nIs this the\npower of God?	[安潔莉克]\n是你做的嗎？\n這就是神的力量嗎？
+say	[Veiner]	[維納]
+say	So very exhausted...\nShould I just go back home?	好累喔……\n乾脆回家算了？
+say	[Veiner]\nWhat's that?\nYou have a delivery\nfor me? Why, what\never could it be?	[維納]\n什麼？\n有我的包裹？\n咦，會是什麼呢？
+say	[Veiner]\nThis is...!\nIt's Handmade Chocolate\nfrom my honey bunny!\nOh Bibi! You're the best!	[維納]\n這是……！\n是我親愛的寶貝做的手工巧克力！\n喔，比比！你最棒了！
+say	[Veiner]\nOh right!\nThank you very much for delivering this to me. Sorry, but I'm always excited to hear from my cutie pie~	[維納]\n喔對了！\n非常謝謝你幫我送來。\n抱歉，每次收到我家小甜心的消息，我都會很興奮～
+say	I can't wait\nto see her again!\nBibi...! I loooove you!	好想快點再見到她！\n比比……！我好～愛～你！
+say	So very\nexhausted...\nWould you help\nme carry my stuff?\nP-please...	好累喔……\n可以幫我搬東西嗎？\n拜、拜託……
+say	[Hedrick]\n^333333*Whew!*^000000\nMan I worked hard today!\nAnd so efficiently too!\nAwesome job as usual,\nHedrick. You're number one!	[赫德里克]\n^333333＊呼！＊^000000\n今天真是工作得太賣力了！\n而且效率超高！\n赫德里克，你一如往常地棒，\n你是第一名！
+say	[Hedrick]\nOh...?\nIs this letter for me?\nI wonder who it's from.\nAh, it's from my mom!	[赫德里克]\n喔……？\n這封信是給我的嗎？\n會是誰寄的呢？\n啊，是我媽寄來的！
+say	[Hedrick]\nWhoa...!\nHoly cow!\nThis letter is\nfull of the energy\nof motherly love!	[赫德里克]\n哇……！\n天啊！\n這封信充滿了母愛的能量！
+say	[Hedrick]\nThanks a lot!\nHere, why don't\nyou have one of the\ncookies she sent me?	[赫德里克]\n太感謝你了！\n來，吃一塊我媽寄來的餅乾吧？
+say	[Weapon Merchant]\nThe stuff I requested from the guild is finally here!\nIt's pretty tough to keep everything in stock since this is such a remote place.	[武器商人]\n我向公會訂的東西終於到了！\n這裡這麼偏僻，要把東西都備齊可真不容易。
+say	[Weapon Merchant]\nHey, thanks so much!\nOh, and come here if\nyou need anything, okay?	[武器商人]\n嘿，真是太謝謝你了！\n喔，有需要什麼的話就來這裡，好嗎？
+say	[Karven]\nMay you rest	[卡爾文神父]\n願你永遠
+say	in peace forever...	安息……
+say	[Karven]\nI'm saying prayers\nfor the recently departed.\nIf it's not urgent, please\ncome again at another time.	[卡爾文神父]\n我正在為最近過世的人祈禱。\n如果不急的話，請改天再來。
+say	[Karven]\nA letter?\nOh. It must be from\nmy younger sister.\nWhat could she want\nthis time?	[卡爾文神父]\n信？\n喔，一定是我妹妹寄的。\n這次她又想要什麼了？
+say	[Karven]\nI hope she realizes\nthe word of God and returns\nto living a good life once\nagain. Thank you very much.	[卡爾文神父]\n希望她能領悟神的話語，\n重新回到正途。\n非常謝謝你。
+say	rest in peace...	安息吧……
+say	[Gloria]	[葛洛莉亞]
+say	Hi, hi~\nI'm Gloria.\nYou wanna know\nsomething neat\nabout my name?	嗨嗨～\n我是葛洛莉亞。\n想知道我名字的\n一件有趣的事嗎？
+say	[Gloria]\nMy father was a Blacksmith in Geffen, and supposedly he finished an incredible weapon on the day\nI was born. He thought it was a sign of good luck, so he named\nthe weapon after me!	[葛洛莉亞]\n我爸爸是吉芬的鐵匠，\n聽說他在我出生那天打造出一把了不起的武器。\n他覺得這是好兆頭，就用我的名字替那把武器命名！
+say	[Gloria]\nIt's a little strange knowing that there's a weapon named after\nyou, but I like my name very much. I mean, it's not like my parents named me after that weapon, right?	[葛洛莉亞]\n知道有把武器跟自己同名，感覺有點奇怪，\n不過我很喜歡我的名字。\n畢竟又不是我爸媽照那把武器幫我取名的，對吧？
+say	I'm still\na young Acolyte\nin training and I'm\nalways making mistakes!	我還是個在修行中的年輕服事，\n老是在犯錯！
+say	[Gloria]\n^333333*Sniff*^000000\nAnd I get scolded\nalmost all the time...\nBut there's one thing\nthat I can do really well!	[葛洛莉亞]\n^333333＊抽泣＊^000000\n幾乎天天都在挨罵……\n不過我有一件事做得非常好喔！
+say	[Gloria]\nWarp portal!\nI know Level 2 Warp Portal!\nOne of my Memo Points is here\nand the other is in Prontera.	[葛洛莉亞]\n傳送之陣！\n我會 2 級傳送之陣！\n我的一個記錄點在這裡，\n另一個在普隆德拉。
+say	[Gloria]\nAnyway, whenever\nyou need to, I can\nsend you to Prontera.\nJust let me know, okay?	[葛洛莉亞]\n總之，你有需要的話，\n我隨時都能送你去普隆德拉。\n跟我說一聲就好，好嗎？
+menu	I'm okay for now.	現在不用了。
+menu	Send me to Prontera.	送我去普隆德拉。
+say	[Gloria]\nIn order to use\nWarp Portal, you need\none ^3131FFBlue Gemstone^000000.\nIs this to help me?\nWow, I'm touched!	[葛洛莉亞]\n要使用傳送之陣，\n需要 1 個^3131FF藍色魔力礦石^000000。\n這是要給我用的嗎？\n哇，我好感動！
+say	[Gloria]\nLeave it to me!\nHere we go~!!\nW-warp Portal!	[葛洛莉亞]\n包在我身上！\n來囉～！！\n傳、傳送之陣！
+say	Wow...\nDid you learn all that from Asthe? That's so great...\nYou must be so much better than me that I can't even brag about warping to\nProntera anymore. ^333333*Sniff*^000000	哇……\n這些全都是跟雅絲蒂修女學的嗎？好厲害喔……\n你一定比我厲害太多了，\n我再也不敢炫耀自己能傳送到普隆德拉了。^333333＊抽泣＊^000000
+say	[Cleope Verce]	[克蕾歐佩 維爾斯]
+say	Oh my.. \nA newbie Acolyte?\nIt doesn't even seem\nlike you've learned\nthat many skills?	哎呀……\n新手服事？\n看起來你好像\n還沒學會幾個技能嘛？
+say	[Cleope Verce]\nHo ho~!\nIn my days\nas an Acolyte,	[克蕾歐佩 維爾斯]\n呵呵～！\n想當年我還是服事的時候，
+say	I trained by attacking\n^3131FFgreen frogs^000000 till my knuckles\nbled from all the punching!	我可是靠著攻擊^3131FF綠色青蛙^000000修行，\n打到指節都流血了呢！
+say	I beat up ^3131FFwooden sticks\nabout to collapse^000000 and these\n^3131FFhuge mushrooms^000000 all the time!	我可是天天痛揍^3131FF快要倒下的木棍^000000\n和那些^3131FF巨大的蘑菇^000000！
+say	I trained by fighting those ^3131FFdisgusting cockroaches^000000.	我可是靠著和那些^3131FF噁心的蟑螂^000000戰鬥來修行的。
+say	[Cleope Verce]\nUgh...\nActually, that's not such a good memory when I think about it.	[克蕾歐佩 維爾斯]\n呃……\n其實仔細想想，那不是什麼好回憶。
+say	I trained by fighting ^3131FFZombies^000000 in the dungeon of that town with all of those trees.	我可是在那個到處都是樹的城鎮的地城裡，\n和^3131FF腐屍^000000戰鬥來修行的。
+say	[Cleope Verce]\nYou'll have to go through a lot until you reach the point where I'm at right now. Ho ho ho! You still have a looong way to go~	[克蕾歐佩 維爾斯]\n要達到我現在的境界，\n你還得經歷很多事呢。\n呵呵呵！你的路還很～長～
+say	[Cleope Verce]\nGood luck...\nRookie.	[克蕾歐佩 維爾斯]\n祝你好運……\n菜鳥。
+say	Oh my.. \nA young Acolyte?\nYou seem to have just\nstarted learning your skills?	哎呀……\n年輕的服事？\n你好像才剛開始學技能吧？
+say	[Cleope Verce]\nHo ho~!\nWhen I was\naround your age,	[克蕾歐佩 維爾斯]\n呵呵～！\n我在你這個年紀的時候，
+say	I'd fight with those ^3131FFwhite\nmice^000000 and ^3131FFbig roaches^000000~	都在和那些^3131FF白老鼠^000000還有^3131FF大蟑螂^000000戰鬥～
+say	I'd walk straight into the\n^3131FFdepths of the ocean^000000 to find monsters to hunt.	會直接走進^3131FF海洋深處^000000找魔物來打。
+say	I used to fight ^3131FFcreepy\nlooking tree monsters^000000.	以前都在和^3131FF長得很恐怖的樹妖^000000戰鬥。
+say	I used to fight hundreds\nof ^3131FFuuuuuug~ly orcs^000000.	以前曾經和數百隻^3131FF醜～到不行的獸人^000000戰鬥。
+say	I would fight the ^3131FFmonkeys\nin front of the convent^000000.	會去打^3131FF修道院前面的猴子^000000。
+say	[Cleope Verce]\nThose were\nbad memories.\nIf someone told me\nto go there again,\nI'd go insane.	[克蕾歐佩 維爾斯]\n那些都是不好的回憶。\n要是有人叫我再去一次，\n我會瘋掉。
+say	[Cleope Verce]\nStill, it seems you\nhave a long way to go\nuntil you become a well\nexperienced Acolyte. Ho ho~	[克蕾歐佩 維爾斯]\n不過，看來你離成為經驗豐富的服事，\n還有很長一段路要走呢。呵呵～
+say	[Cleope Verce]\nGood luck,\nyoung friend.	[克蕾歐佩 維爾斯]\n祝你好運，\n年輕的朋友。
+say	Well, well, well~\nHello, young Acolyte.\nYou're still kind of\ngreen, but I guess you're\nnot exactly a beginner either.	哎呀呀～\n你好，年輕的服事。\n你還有點生嫩，\n不過也不算是新手了吧。
+say	[Cleope Verce]\nI remember that when\nI was your age, I used to	[克蕾歐佩 維爾斯]\n我記得在你這個年紀時，我常常
+say	fight these ^3131FFfearsome evil spirits^000000 all the time in that castle ^3131FFwest of Geffen^000000. I wonder how I survived\nall that?	在^3131FF吉芬西邊^000000那座城堡裡和^3131FF可怕的惡靈^000000戰鬥。\n真不知道我是怎麼活下來的。
+say	play with these ^3131FFcute\nPoporings^000000 all the time!	和那些^3131FF可愛的波波利^000000玩在一起！
+say	[Cleope Verce]\nStill, I had to be careful from their attacks. At that time they were pretty strong!	[克蕾歐佩 維爾斯]\n不過還是得小心牠們的攻擊。\n那時候牠們可是相當強的！
+say	fight with ^3131FFgun shooting ghosts!^000000 Sure, they were scary, but beating them was a piece of cake if you have Pneuma!	和^3131FF會開槍的幽靈^000000戰鬥！\n雖然很可怕，但只要有光之障壁，\n打倒牠們根本是小菜一碟！
+say	beat up those ^3131FFarrow shooting devils^000000 almost everyday in the castle west of Geffen. Boy, was there a lot of them back then.	在吉芬西邊的城堡裡，\n幾乎天天痛揍那些^3131FF會射箭的惡魔^000000。\n天啊，那時候牠們數量可多了。
+say	battle these really ^3131FFfat pigs^000000. They were pretty strong, so they always gave me a hard time.	和那些超^3131FF肥的豬^000000戰鬥。\n牠們相當強，總是讓我吃盡苦頭。
+say	beat up these ^3131FFliving chunks of\nsand in the desert^000000. I swear, they were alive!	痛揍那些^3131FF沙漠裡會動的沙塊^000000。\n我發誓，它們是活的！
+say	[Cleope Verce]\n^333333*Sigh*^000000\nAh, memories~\nOf course, if I had\nthe chance to do it all\nover again, I don't know\nif I would take it...	[克蕾歐佩 維爾斯]\n^333333＊嘆氣＊^000000\n啊，真懷念～\n不過要是有機會重來一次，\n我也不知道會不會再走一遍……
+say	[Cleope Verce]\nAnyway, you have\nplenty of adventures\nwaiting for you. I hope\nyou'll make many fond\nmemories when you're\nstill an Acolyte.	[克蕾歐佩 維爾斯]\n總之，還有很多冒險在等著你。\n希望你在還是服事的時候，\n留下許多美好的回憶。
+say	[Cleope Verce]\nGood luck,\nyoung friend~	[克蕾歐佩 維爾斯]\n祝你好運，\n年輕的朋友～
+say	Hmmm?\nIt looks like you've\nlearned quite a lot as\nan Acolyte! I hate to admit it,\nbut you're too good for me to\ncall you a rookie anymore~	嗯？\n看來你身為服事已經學了不少東西嘛！\n雖然很不想承認，\n但你已經強到我不能再叫你菜鳥了～
+say	Hello hello.\nThe sun is very\nwarm today, don't\nthink? Very pleasant\nweather today...	你好你好。\n今天的太陽好溫暖，\n你不覺得嗎？\n今天天氣真舒服……
+say	[Sound by Window]\n...	[窗邊的聲音]\n……
+say	^3355FFThere's some kind\nof noise coming from\nyonder window...^000000	^3355FF那邊的窗戶傳來某種聲響……^000000
+say	^3355FFThere's nothing here.^000000	^3355FF這裡什麼都沒有。^000000
+say	[Voices from Window]\n^A68064Sir...\nSomething doesn't\nseem right at the palace.^000000	[窗邊傳來的聲音]\n^A68064大人……\n王宮那邊好像有點不對勁。^000000
+say	[Voices from Window]\n^CD6600What's wrong?\nDid something happen?^000000	[窗邊傳來的聲音]\n^CD6600怎麼了？\n發生什麼事了嗎？^000000
+say	[Voices from Window]\n^A68064I'm not sure.\nI can't explain exactly what it is, but the officials seem frightened about something. Maybe there\nwas some sort of accident?^000000	[窗邊傳來的聲音]\n^A68064我也不確定。\n我說不上來是什麼，\n但官員們似乎在害怕些什麼。\n也許發生了什麼意外？^000000
+say	[Voices from Window]\n^CD6600Hmm, I wouldn't know.\nWhy don't we just wait and see\nwhat happens? I'm sure the truth will come out one way or another.^000000	[窗邊傳來的聲音]\n^CD6600嗯，我也不清楚。\n我們何不先靜觀其變？\n我相信真相遲早會水落石出。^000000
+say	[Voices from Window]\n^A68064 Alright, sir.\nStill, I can't help\nbut feel uneasy...^000000	[窗邊傳來的聲音]\n^A68064是，大人。\n不過我還是忍不住覺得不安……^000000
+say	[Voices from Window]\n^A68064I heard from an\nofficial at the palace\nthat they're requesting\nus for an exorcism.^000000	[窗邊傳來的聲音]\n^A68064我聽王宮的一位官員說，\n他們想請我們去驅魔。^000000
+say	[Voices from Window]\n^CD6600Exorcism?\nDid Zombies attack\nthe kingdom or something?^000000	[窗邊傳來的聲音]\n^CD6600驅魔？\n難道是腐屍攻擊王國了嗎？^000000
+say	[Voices from Window]\n^A68064No, I don't think\nthat's the case, but\nthey are requesting\na highly skilled holy person...^000000	[窗邊傳來的聲音]\n^A68064不，應該不是那樣，\n但他們要求一位修為極高的聖職者……^000000
+say	[Voices from Window]\n^CD6600Hmm...\nI wonder what\nexactly is going on...^000000	[窗邊傳來的聲音]\n^CD6600嗯……\n到底發生了什麼事……^000000
+say	[Voices from Window]\n^A68064I will inform you\nas soon as I hear\nsomething.^000000	[窗邊傳來的聲音]\n^A68064一有消息我就會通知您。^000000
+say	[Voices from Window]\n^CD6600Thank you...^000000	[窗邊傳來的聲音]\n^CD6600謝謝你……^000000
+say	[Voices from Window]\n^A68064...Sir, do you know anything about the ^855E42curse of the Gaebolg family^A68064?^000000	[窗邊傳來的聲音]\n^A68064……大人，您知道^855E42凱渥寶樂格家族的詛咒^A68064嗎？^000000
+say	[Voices from Window]\n^CD6600The Gaebolg?\nAre you telling me\nthere's a curse on\nthe royal family?^000000	[窗邊傳來的聲音]\n^CD6600凱渥寶樂格？\n你是說王室\n受到了詛咒？^000000
+say	[Voices from Window]\n^A68064Yes...\nThat may be why his\nhighness, King Tristam III,\nand his courtiers have been\nacting strangely lately...^000000	[窗邊傳來的聲音]\n^A68064是的……\n或許這就是國王特力斯坦三世陛下\n和他的朝臣最近舉止怪異的原因……^000000
+say	[Voices from Window]\n^A68064You see...\nYormungard is\nsaid to have cursed\nthe Gaebolg family when Rune-Midgarts was first established.^000000	[窗邊傳來的聲音]\n^A68064是這樣的……\n據說在盧恩-米德加茲王國剛建立時，\n耶夢加得就對凱渥寶樂格家族下了詛咒。^000000
+say	[Voices from Window]\n^CD6600Yormungard?!\nHow can we hope\nto combat its magic?\nNot even the Asgardians\ncould deal with that\ngiant serpent's power!^000000	[窗邊傳來的聲音]\n^CD6600耶夢加得？！\n我們怎麼可能對抗得了牠的魔力？\n就連阿斯加爾特諸神\n都應付不了那條巨蛇的力量！^000000
+say	[Voices from Window]\n^A68064It's horrible...\nBecause of the curse,\nthe first child of every generation of the Gaebolg family will supposedly die an early death...^000000	[窗邊傳來的聲音]\n^A68064太可怕了……\n據說因為這個詛咒，\n凱渥寶樂格家族每一代的長子長女都會早逝……^000000
+say	[Voices from Window]\n^CD6600Are you saying that all of the first princes and princesses\nhave died to this day? If this is true, it'd cause trouble if word got out...^000000	[窗邊傳來的聲音]\n^CD6600你是說，歷代的第一位王子和公主\n至今全都死了？\n如果這是真的，消息傳出去可就麻煩了……^000000
+say	[Voices from Window]\n^CD6600Is that what happened\nin the palace? Did the eldest prince pass away recently?^000000	[窗邊傳來的聲音]\n^CD6600王宮裡發生的就是這件事嗎？\n大王子最近過世了？^000000
+say	[Voices from Window]\n^A68064 No...\nActually, the second\neldest prince passed\naway, not the first.^000000	[窗邊傳來的聲音]\n^A68064不……\n其實過世的是二王子，\n不是大王子。^000000
+say	[Voices from Window]\n^CD6600What!?^000000	[窗邊傳來的聲音]\n^CD6600什麼！？^000000
+say	[Voices from Window]\n^A68064L-lower your voice!^000000	[窗邊傳來的聲音]\n^A68064小、小聲點！^000000
+say	[Voices from Window]\n^CD6600So...\nHow did it happen?\nWas it an accident?^000000	[窗邊傳來的聲音]\n^CD6600那……\n是怎麼發生的？\n是意外嗎？^000000
+say	[Voices from Window]\n^A68064 They haven't determined\nthe exact reason of the death yet. But the court officials want us to see if we can undo Yormungard's curse once and for all.^000000	[窗邊傳來的聲音]\n^A68064確切的死因還沒查明。\n不過朝中官員希望我們看看，\n能不能一勞永逸地解除耶夢加得的詛咒。^000000
+say	[Voices from Window]\n^CD6600Yormungard's curse?\nIs it possible to remove it after so many years? Such ancient\nmagic may be too powerful for\nany of us in the Church...^000000	[窗邊傳來的聲音]\n^CD6600耶夢加得的詛咒？\n都過了這麼多年，有可能解除嗎？\n這麼古老的魔法，\n對我們教會的任何人來說恐怕都太強大了……^000000
+say	[Voice from Window]\n^A68064This task is monumentally huge!\nAnd if we should fail, we'd lose the faith of our constituents. The Church and the Royal Court truly need a miracle...^000000	[窗邊傳來的聲音]\n^A68064這可是艱鉅無比的任務！\n萬一失敗，我們就會失去信眾的信任。\n教會和王室真的需要一個奇蹟……^000000
+say	[Voice from Window]\n^CD6600Well, what's the Church's response? Are we really going to send someone to lift the curse of a monster that can challenge the Asgardians?^000000	[窗邊傳來的聲音]\n^CD6600那教會怎麼回應？\n我們真的要派人去解除\n一隻能和阿斯加爾特諸神抗衡的怪物所下的詛咒嗎？^000000
+say	[Voice from Window]\n^A68064I'm not quite sure.\nThose that might have\nthe necessary skill are\ntoo old. Still, they're\nnot giving up hope...^000000	[窗邊傳來的聲音]\n^A68064我也不太清楚。\n可能有那種能力的人都年紀太大了。\n不過，他們還沒有放棄希望……^000000
+say	[Voice from Window]\n^A68064This situation is very important to the reputation of the royal family and stability of the kingdom, so everyone's been very careful\nabout keeping quiet.^000000	[窗邊傳來的聲音]\n^A68064這件事攸關王室的名聲與王國的穩定，\n所以大家都非常小心，絕口不提。^000000
+say	[Voice from Window]\n^A68064For now, I'll return to the kingdom and let you know if I hear of any other news. Still, since everyone needs to be so careful, it may be\na while until I learn anything new.^000000	[窗邊傳來的聲音]\n^A68064我先回王國，有其他消息再通知您。\n不過因為大家都得這麼小心，\n可能要過一陣子我才會知道新的消息。^000000
+say	[Voice from Window]\n^CD6600Thank you very much.\nI'll be waiting to hear\nfrom you again.^000000	[窗邊傳來的聲音]\n^CD6600非常謝謝你。\n我等你的消息。^000000
+say	[Voice from Window]\n^CD6600Oh dear God.\nPlease expel the darkness that approaches the Rune-Midgarts Kingdom. Please protect us with your light and compassion.^000000	[窗邊傳來的聲音]\n^CD6600喔，神啊。\n請驅散逼近盧恩-米德加茲王國的黑暗。\n請以祢的光明與慈悲守護我們。^000000
+say	[1st Job Quest]\nWhich would you like to reset?	[一轉任務]\n你想重置哪一個？
+menu	Swordsman	劍士
+menu	Mage	魔法師
+say	[Jet]\nEvery god never grows old\nBecause of beautiful\nGoddess, Idun.\nKeeper of the apples of youth\nGoddess of immortality.	[傑特]\n眾神永遠不會老去，\n全因美麗的女神伊登。\n她是青春蘋果的守護者，\n也是不死的女神。
+say	[Jet]	[傑特]
+say	Ooh, you're an Archer?\nThere was a time when I too\nwas an Archer. But I've changed jobs, so now I entertain the masses with my songs and humor.	喔，你是弓箭手？\n我以前也當過弓箭手。\n不過我轉職了，現在用歌聲和幽默娛樂大眾。
+say	[Jet]\nSpeaking of which...\nLet me tell you a joke!\nTrust me, it's hilarious~\n^333333*Ahem*^000000	[傑特]\n說到這個……\n我來講個笑話給你聽！\n相信我，超好笑的～\n^333333＊咳咳＊^000000
+say	[Jet]\nA termite walks\ninto a bar and says,\n'Is the bar tender here?'\nHahahahaha!\nBwehehehehe!	[傑特]\n一隻白蟻走進酒吧，\n盯著吧台說：\n「哇，這吧台是什麼木頭做的？看起來好好吃！」\n哈哈哈哈哈！\n噗嘿嘿嘿嘿！
+say	[Jet]\nHahaha~!\nGoodness,\nI'm funny!\nNow, you try!\nCome on, make\nup a joke~!	[傑特]\n哈哈哈～！\n天啊，我真是太好笑了！\n換你了！\n來嘛，編個笑話～！
+menu	A joke, eh?	笑話是吧？
+say	[Jet]\nOh...\nMy...\nGod...	[傑特]\n喔……\n我的……\n天啊……
+say	[Jet]\nThat was the greatest\njoke I've ever heard in my\nlife! You really have a natural\ntalent for showmanship! You\njust have to become a Bard!	[傑特]\n這是我這輩子聽過最棒的笑話！\n你真的有表演的天分！\n你一定要成為吟遊詩人！
+menu	Scream!	尖叫！
+say	[Jet]\nW-Wow...\nI don't know why, but that was truly amazing. You must have\nwhat it takes to become a Dancer...	[傑特]\n哇、哇……\n不知道為什麼，但剛剛真的太驚人了。\n你一定有成為舞孃的潛質……
+say	[Jet]\nBut before any of that, you've got to get rid of the Archer look, no?	[傑特]\n不過在那之前，你得先擺脫弓箭手的樣子，不是嗎？
+say	[Jet]\nActually I'm a member of\nthe ^3131FFArcher's Guild^000000 'Icarus' which is to the ^3131FFleft of the job change office^000000. You should be able to\nlearn a lot from there.	[傑特]\n其實我是^3131FF弓箭手公會^000000「伊卡魯斯」的成員，\n公會就在^3131FF轉職所的左邊^000000。\n你在那裡應該能學到很多東西。
+say	[Jet]\nNow now, go learn\neverything and change\njobs so that you can\ncome play with me!	[傑特]\n好啦好啦，快去把東西學會，\n轉職之後再來陪我玩吧！
+say	Ooh...!\nYou're...!	喔……！\n你是……！
+say	[Jet]\nLet's see...\nI've been working\non a new joke here,\nbut I could use some\nfeedback. You ready?	[傑特]\n我想想……\n我最近在想一個新笑話，\n想聽聽別人的意見。\n準備好了嗎？
+say	[Jet]\nWhat did the male\nMerchant say to the\ndancing Isis? Give up?	[傑特]\n男商人對跳舞的蛇女伊絲說了什麼？\n猜不到吧？
+say	[Jet]\n'Mammonite!'\nGet it? 'Cuz he\nthrows money at her\nand the word Mammonite\nsounds-- wait. It's not funny\nif I have to explain it, huh?	[傑特]\n「金錢攻擊！」\n懂嗎？因為他往她身上撒錢，\n然後金錢攻擊聽起來就像……\n等等，笑話要解釋就不好笑了，對吧？
+say	Ooh...!\nHello, hello!\nWouldn't it be\nnice if we could\nperform together\none of these days?	喔……！\n你好你好！\n哪天我們能一起表演，\n不是很棒嗎？
+say	You look bored...\nIs life really that\nmundane and tiresome?\nThen... I shall make\nyou laugh...	你看起來好無聊……\n人生真的那麼平淡又累人嗎？\n那麼……就讓我逗你笑吧……
+say	[Jet]\n^333333*Ahem*^000000\nThese are the\nfamous last words\nof a mafia hit man...	[傑特]\n^333333＊咳咳＊^000000\n以下是一位黑手黨殺手\n著名的遺言……
+say	[Jet]\n'Who put the\nviolin in this\nviolin case?!'\nBwahahahahahahah!\nGet the joke?	[傑特]\n「是誰把小提琴\n放進這個小提琴盒裡的？！」\n噗哈哈哈哈哈哈！\n懂這個笑點嗎？
+say	 \n Archer Job Change Office ---> \n <--- Icarus \n 	 \n 弓箭手轉職所 ---> \n <--- 伊卡魯斯 \n 
+say	[Master Kavaruk]\nHello, young one.\nI am Master Kavaruk\nof the Icarus Archer Guild.\nI bid you welcome.	[卡瓦魯克會長]\n你好，年輕人。\n我是伊卡魯斯弓箭手公會的會長卡瓦魯克。\n歡迎你。
+menu	Ask about 'Icarus.'	詢問「伊卡魯斯」。
+menu	Ask about recent news.	詢問最近的消息。
+menu	Talk about Archers.	談談弓箭手。
+say	[Master Kavaruk]\nHave you ever\nheard the story\nof Icarus before?	[卡瓦魯克會長]\n你聽過伊卡魯斯的故事嗎？
+say	[Master Kavaruk]\nIcarus was a brave young man who flew through the sky using wings held together by beeswax. Out of curiosity, he flew too close to the sun, his wings melted, and he fell to his death.	[卡瓦魯克會長]\n伊卡魯斯是個勇敢的年輕人，\n他用蜂蠟黏成的翅膀在空中飛翔。\n出於好奇，他飛得太靠近太陽，\n翅膀融化，最後墜落身亡。
+say	[Master Kavaruk]\nAlthough his is a tragic story, Icarus had a courageous heart\nthat we should look up to as\nour standard.	[卡瓦魯克會長]\n雖然是個悲劇，\n但伊卡魯斯那顆勇敢的心，\n是我們應該仰望並效法的標竿。
+say	[Master Kavaruk]\nThe members of our guild are those who not only wish to be brave, but to reach out for our dreams like Icarus did. Our members are aspiring Archers, former Archers and current Archers.	[卡瓦魯克會長]\n我們公會的成員不只想成為勇者，\n更想像伊卡魯斯一樣伸手追逐夢想。\n成員有想成為弓箭手的人、以前的弓箭手，以及現任的弓箭手。
+say	[Master Kavaruk]	[卡瓦魯克會長]
+say	If you'd like to become an Archer, why don't you go around and learn\na few things about the profession? I'm sure you'll be able to hear plenty of stories around here.	如果你想成為弓箭手，何不到處走走，\n學一些關於這個職業的事呢？\n我相信在這附近能聽到很多故事。
+say	Since you're an Archer, you might\nbenefit from going around and listening to everyone else's battle experiences. Becoming familiar with different fight scenarios will help you in the future.	既然你是弓箭手，到處聽聽大家的戰鬥經驗應該會有幫助。\n熟悉各種不同的戰鬥情況，對你將來很有用。
+say	[Master Kavaruk]\nArpesto is waiting\noutside. Since he's a\nveteran hunter, he can\nbe of great help to you.	[卡瓦魯克會長]\n亞勒貝斯妥在外面等著。\n他是經驗豐富的獵人，\n能幫上你很大的忙。
+say	In fact, a few of our\nmembers specialize in\ncapturing the fascination\nof those watching with their\ngraceful dances, just like you.	其實我們有幾位成員，\n就和你一樣，擅長用優雅的舞蹈\n擄獲觀眾的心。
+say	[Master Kavaruk]\n...But I don't seem to see\nany of them around here right now. They never seem to remain in one\nplace for very long. Still, I'm sure of them will turn up here\none of these days.	[卡瓦魯克會長]\n……不過她們現在好像都不在這裡。\n她們從來不會在同一個地方待太久。\n不過我相信總有一天會有人回到這裡的。
+say	In fact, a few of our members\nare highly skilled in singing and entertaining their allies, much in the same way you do.	其實我們有幾位成員，\n就和你一樣，非常擅長用歌唱娛樂同伴。
+say	[Master Kavaruk]\n...But I don't seem to see any of them around here right now. They always wander wherever the wind takes them, but I'm sure one of them will wander back here one\nof these days.	[卡瓦魯克會長]\n……不過他們現在好像都不在這裡。\n他們總是隨風四處漂泊，\n不過我相信總有一天會有人晃回這裡的。
+say	They happen to know a lot of information about jobs related to Archers. Why don't you speak to them and learn more about\nthese other jobs?	他們剛好知道很多和弓箭手相關職業的資訊。\n何不去找他們聊聊，多了解這些職業呢？
+say	Oh, it's a good thing\nyou're here, {*}.\nI've just received request for support from the Alchemist\nGuild in Al De Baran.	喔，{*}，你來得正好。\n我剛收到艾爾帕蘭鍊金術師公會的支援請求。
+say	[Master Kavaruk]\nThey've been taking care\nof a Flora field as a way of supplying their funds, but recently some stray cats seem to have been destroying the plants there.	[卡瓦魯克會長]\n他們一直在照顧一片噬人花田作為資金來源，\n但最近好像有些流浪貓在破壞那裡的植物。
+say	[Master Kavaruk]\nAlthough the Alchemists have been using Alchemy to summon the Flora again to keep the field running, it's causing a strain on their resources.	[卡瓦魯克會長]\n雖然鍊金術師一直用鍊金術重新召喚噬人花來維持花田，\n但這讓他們的資源吃緊。
+say	[Master Kavaruk]\nThey are willing to give rewards for bringing materials such as ^3131FFManeater Blossoms^000000 and ^3131FFStems^000000 which will help them restore\ntheir Flora.	[卡瓦魯克會長]\n他們願意為^3131FF噬人樹花^000000和^3131FF植物梗^000000等材料提供報酬，\n這些材料能幫他們讓噬人花復原。
+say	[Master Kavaruk]\nIf you're interested, it would probably be best to speak to the Alchemist Guild member who is waiting to hear from us at the ^3131FFshop next to the road south of Icarus^000000.	[卡瓦魯克會長]\n有興趣的話，最好去找鍊金術師公會的成員談談，\n他就在^3131FF伊卡魯斯南邊道路旁的商店^000000等我們的回音。
+say	Hmmm...\n..........	嗯……\n…………
+menu	Is something the matter?	發生什麼事了嗎？
+say	[Master Kavaruk]\nActually, we have a problem.\nThe position of master seems to have a lot of power, but I always need to remain here. I don't have the luxury of being able to leave my post.	[卡瓦魯克會長]\n其實，我們遇到了一個問題。\n會長這個位子看似很有權力，\n但我必須一直待在這裡，沒辦法離開崗位。
+say	[Master Kavaruk]\nI asked a member of Icarus to\nwander about the Rune-Midgarts Kingdom and gather news and information about what has been going on recently.	[卡瓦魯克會長]\n我請了一位伊卡魯斯的成員\n在盧恩-米德加茲王國各地遊走，\n蒐集最近發生的消息和資訊。
+say	[Master Kavaruk]\nHe has been sending me letters containing detailed information, but all of a sudden, I've lost contact with him. I'm concerned over what may have happened.	[卡瓦魯克會長]\n他一直寄信給我，報告詳細的資訊，\n但突然間就和他失去聯絡了。\n我很擔心他出了什麼事。
+say	[Master Kavaruk]\nWould you please go find\n^3131FFArthail of the Wind^000000 for me? Although he doesn't like people, I've ordered for him to wander within the crowds to gather information.	[卡瓦魯克會長]\n可以請你幫我找到^3131FF風之亞瑟爾^000000嗎？\n雖然他不喜歡人群，\n但我命令他混在人群中蒐集情報。
+say	[Master Kavaruk]\nPlease find out if he is all right and help him with whatever he\nmay need. In the meantime, I will be waiting to hear from you. Thank you very much.	[卡瓦魯克會長]\n請確認他是否平安，\n並在他需要時幫他一把。\n我會在這裡等你的消息。非常謝謝你。
+say	Find Arthail\nof the Wind for me.\nHe must be somewhere\nin Prontera...	幫我找到風之亞瑟爾。\n他一定在普隆德拉的某個地方……
+say	Hmmm, I see. Thank you\nfor bringing me the news. As Arthail has said, I shall wait until he has more news for me.\nYou should also train and prepare for the future as well.	嗯，我明白了。謝謝你帶消息回來。\n就照亞瑟爾說的，我會等他有更多消息。\n你也要好好修行，為將來做準備。
+say	I don't know...\nRecently, I haven't heard any noteworthy news. For now, the warmth of the sun seems to be protecting the peace here.	這個嘛……\n最近沒聽到什麼值得一提的消息。\n目前溫暖的陽光似乎守護著這裡的和平。
+say	[Master Kavaruk]\nBut if I hear of\nany interesting rumors,\nI will let you know.	[卡瓦魯克會長]\n不過要是聽到什麼有趣的傳聞，\n我會告訴你的。
+say	Ah...\nSo are you\ninterested in\nbecoming an Archer?	啊……\n你有興趣成為弓箭手嗎？
+say	Although I can't deny that you're an expert, I suppose it is a good idea to review the basics of archery from time to time. Would you like to try some refresher training?	雖然不能否認你已經是個高手，\n但偶爾複習一下射箭的基礎也是好事。\n要不要試試複習訓練？
+say	As an Archer, I can see that you'd want to make sure that you have a strong grasp on the fundamentals\nof our job. Would you like some specialized instruction?	身為弓箭手，我看得出你想確實掌握這個職業的基本功。\n要不要接受特別指導？
+say	Although you may not be able\nto directly apply archery related knowledge, it's a good idea to understand the capabilities of\nyour Archer allies.	雖然你可能無法直接運用射箭相關的知識，\n但了解弓箭手同伴的能力是件好事。
+say	[Master Kavaruk]\nHow would you like\nsome specialized instruction to learn more about the Archer job?	[卡瓦魯克會長]\n要不要接受特別指導，\n多了解弓箭手這個職業呢？
+say	[Master Kavaruk]\nAh yes. Well then, please\ntake this message over to ^3131FFSeisner^000000 who is in the Training Grounds west of Icarus.	[卡瓦魯克會長]\n啊，好的。那麼，\n請把這封信帶給伊卡魯斯西邊訓練場的^3131FF賽絲娜^000000。
+say	^3355FFYou've received\nKavaruk's message\nfor Seisner.^000000	^3355FF你收到了卡瓦魯克要給賽絲娜的信。^000000
+say	[Master Kavaruk]\nSeisner is very diligent,\ncomposed, intelligent and\nextremely capable. I believe\nthat you can learn much from her.	[卡瓦魯克會長]\n賽絲娜非常勤奮、沉著、聰明，\n而且極為能幹。\n我相信你能從她身上學到很多。
+say	[Master Kavaruk]\nAh, I see. Well,\nIcarus will always welcome\nyou with open arms. If you\never change your mind, feel\nfree to come back.	[卡瓦魯克會長]\n啊，我明白了。\n伊卡魯斯永遠張開雙臂歡迎你。\n如果改變心意，隨時歡迎回來。
+say	Hmm...?\nWhat are you still\ndoing here? Go to the\nhills west of Icarus and\ntalk to ^3131FFSeisner^000000 to begin your special training.	嗯……？\n你怎麼還在這裡？\n快去伊卡魯斯西邊的山丘\n找^3131FF賽絲娜^000000，開始你的特別訓練吧。
+say	So {*},\nDid you have a good experience? Learning theory alone is never too enjoyable, but it is necessary.	那麼{*}，\n這次的經驗還不錯吧？\n光學理論從來都不太有趣，但卻是必要的。
+say	Now it is time to experience the principles you've just learned firsthand. Go speak to ^3131FFReidin Corse^000000, who is just outside of this building, and he'll tell you about the different skills.	現在是時候親身體驗你剛學到的原理了。\n去找就在這棟建築外面的^3131FF雷丁 寇斯^000000，\n他會告訴你各種技能的事。
+say	Still, there's no need for you to do any field training since only Archers can actually participate\nin that.	不過，你不需要參加野外訓練，\n因為只有弓箭手才能真正參加。
+say	Reidin Corse is just outside of this building. Didn't you see him on your way in?	雷丁 寇斯就在這棟建築外面。\n你進來的時候沒看到他嗎？
+say	You're great\njust as you are now.\nStill, if you feel like you need something, speak to any of the guild members and listen to their life experiences.	你現在這樣就很棒了。\n不過，如果覺得需要什麼，\n就去找公會成員聽聽他們的人生經驗吧。
+say	[Reidin Corse]	[雷丁 寇斯]
+say	[Reidin Corse]\nWhy are you carrying\nso much stuff? You better put everything you don't need into Kafra Storage.	[雷丁 寇斯]\n你幹嘛帶這麼多東西？\n不需要的東西最好全都放進卡普拉倉庫。
+say	Hey, you're carrying an\nawful lot of stuff. You ought\nto put some of your things\ninto Kafra Storage...	嘿，你身上的東西也太多了吧。\n應該把一些東西放進卡普拉倉庫……
+say	Ah, what is it?\nCan I help you\nwith something?	啊，什麼事？\n有什麼我能幫忙的嗎？
+menu	Tell me about skills.	跟我說說技能的事。
+menu	Er, not really...	呃，沒什麼……
+say	[Reidin Corse]\nHuh. So Master\nKavaruk told you\nto come to me, eh?\nAlright. Okay.	[雷丁 寇斯]\n哼，所以是卡瓦魯克會長叫你來找我的啊？\n好吧，行。
+say	[Reidin Corse]\nHuh...?\nAlright. You sure\nyou've got nothing\nto ask me? You had\nthat look, you know?	[雷丁 寇斯]\n咦……？\n好吧。你確定沒什麼要問我的？\n你剛剛明明一副有事的樣子耶？
+say	[Reidin Corse]\nFine. I'm an incredibly\nbusy guy, but I'll make time for you. I'll teach you what I know about Archer skills... On one condition!	[雷丁 寇斯]\n好吧。我可是超級忙的人，\n不過我會為你抽出時間。\n我會把弓箭手技能的知識教給你……\n但有一個條件！
+say	[Reidin Corse]\nFrom here on out, you gotta\ncall me ^3131FFChief^000000, got it? Stick with me and you'll become the second best archer in the world! How\nabout it, kid?	[雷丁 寇斯]\n從今以後，你得叫我^3131FF老大^000000，懂嗎？\n跟著我，你就會成為世界第二強的弓箭手！\n怎麼樣，小鬼？
+menu	You got it, Chief!	沒問題，老大！
+menu	Ugh, no thanks~!	呃，不用了，謝謝～！
+say	[Reidin Corse]\nHo ho!\nThat's the way to go!\nGood good~ Call me Chief\nfrom now on, you hear?	[雷丁 寇斯]\n呵呵！\n這就對了！\n很好很好～以後就叫我老大，聽到沒？
+say	[Reidin Corse]\nHuh? What kind of attitude\nis that? Ah, I get it. You're not mature enough to recognize greatness when it's right\nbefore you.	[雷丁 寇斯]\n咦？這是什麼態度？\n啊，我懂了。\n你還不夠成熟，偉大就在眼前也認不出來。
+say	[Reidin Corse]\nDon't worry...\nWhen you come crawlin'\nback, I'll reconsider\nteaching you.	[雷丁 寇斯]\n別擔心……\n等你爬回來求我的時候，\n我會考慮再教你的。
+say	[Reidin Corse]\nLet's see...\nHow much do you know?\nMmmmmmmmmm...	[雷丁 寇斯]\n我看看……\n你懂多少呢？\n嗯嗯嗯嗯嗯……
+say	^3355FFReidin Corse narrows his experienced eyes and sizes you up.^000000	^3355FF雷丁 寇斯瞇起他經驗老到的雙眼，打量著你。^000000
+say	Hey! You're ready to change jobs, aren't you? Don't waste time here and just get a new job already! Eh, or you can ask Master Kavaruk for something to do.	嘿！你已經可以轉職了吧？\n別在這裡浪費時間，快去轉職吧！\n呃，或者你也可以去問卡瓦魯克會長有沒有事做。
+say	Alright! We got a fresh Archer here! You're lucky you came to me, I'm the best teacher you can find! But let me warn you, I teach at a really fast pace, so try to keep\nup. Okay? Good.	好啊！來了個新鮮的弓箭手！\n你能來找我真是走運，我可是你能找到最好的老師！\n不過先警告你，我教得很快，所以要跟上喔。\n懂嗎？很好。
+say	[Reidin Corse]\nOkay, I'm ready to begin the lessons! Come back over here once you've got your bow and arrows and everything else ready, got it?	[雷丁 寇斯]\n好，我準備好開始上課了！\n等你把弓、箭矢和其他東西都準備好，\n再回來這裡找我，懂嗎？
+say	Okay. It looks like you know\nsome stuff. But even if you're\na little experienced, there's still room for you to learn. So try and keep up, got it?	好。看來你懂一些東西嘛。\n不過就算你有點經驗，還是有學習的空間。\n所以要跟上，懂嗎？
+say	[Reidin Corse]\nWell, I'm ready to teach whenever you're ready to learn. Come back once your bow and arrows and everything else is ready, alright?	[雷丁 寇斯]\n好了，只要你準備好學，我隨時都能教。\n等你把弓、箭矢和其他東西都準備好再回來，好嗎？
+say	You ready? I think it's fair to remind you that I won't tolerate any complaining! Just do what\nI say and you'll be the second best Archer in the world! After me, of course~	準備好了嗎？先提醒你，我可不接受任何抱怨！\n只要照我說的做，你就會成為世界第二強的弓箭手！\n第一當然是我囉～
+say	[Reidin Corse]\nIf you don't like it, you can just quit! No reason to stick around\nif you can't keep up with the Chief, anyway.	[雷丁 寇斯]\n不喜歡的話，你可以直接放棄！\n反正跟不上老大的話，留下來也沒意義。
+menu	Please teach me... Chief!	請教我……老大！
+menu	I want to quit.	我想放棄。
+say	[Reidin Corse]\nThat's what I'm talkin' about! Yeah! Just trust me and you'll learn almost everything about Archer skills! Let's get started!	[雷丁 寇斯]\n這就對了！耶！\n相信我，你會學到幾乎所有弓箭手技能的知識！\n我們開始吧！
+menu	Yes, Chief!	是，老大！
+say	[Reidin Corse]\nGreat...!\nI like your style!	[雷丁 寇斯]\n很好……！\n我喜歡你的作風！
+say	[Reidin Corse]\nNow, open your Skill Window (Alt+S). You oughta be able to see two skills: ^FF0000Owl's Eye^000000 and ^FF0000Double Strafe^000000. First, I'll talk about Owl's Eye.	[雷丁 寇斯]\n現在，打開你的技能視窗（Alt+S）。\n你應該會看到兩個技能：^FF0000鶚梟之眼^000000和^FF0000二連矢^000000。\n首先，我來講鶚梟之眼。
+say	[Reidin Corse]\nWe Archers need to be able to preceive the movements of our targets from far away. Now, even during the night, nothing can escape the eyes of an owl.	[雷丁 寇斯]\n我們弓箭手必須能從遠處察覺目標的動作。\n你看，就算是夜晚，也沒有東西逃得過貓頭鷹的眼睛。
+say	[Reidin Corse]\nSo we gotta train our vision so that we see the way owls do. Now\nif you can't aim at your targets, you'd be horrible at archery, right? You gotta have Accuracy!	[雷丁 寇斯]\n所以我們得鍛鍊視力，看得像貓頭鷹一樣清楚。\n要是瞄不準目標，射箭就爛透了，對吧？\n一定要有命中率！
+say	Now, your first assignment\nis to learn ^3131FFLevel 3 Owl's Eye^000000!	好，你的第一個作業\n就是學會^3131FF 3 級鶚梟之眼^000000！
+say	From Morocc, if you travel south, you can fight Condors for your training.	從夢羅克往南走，\n可以打禿鷹來修行。
+say	From Prontera, if you travel south, south and then west, you can fight Condors for your training.	從普隆德拉往南、往南再往西走，\n可以打禿鷹來修行。
+say	[Reidin Corse]\nYou can head somewhere\nelse if you want, but if you don't know any training areas, then\njust follow my great advice.	[雷丁 寇斯]\n你想去別的地方也行，\n但如果不知道有什麼修行地點，\n就照我這個了不起的建議去做吧。
+menu	I'll follow your advice, Chief!	我會照你的建議做，老大！
+menu	I'll hunt somewhere else...	我去別的地方打怪……
+say	I'll send you to\nMorocc for now,\nso don't forget the\ndirections I gave you.\nTravel ^3131FFsouth^000000.	我先送你去夢羅克，\n別忘了我告訴你的方向。\n往^3131FF南^000000走。
+say	I'll send you to\nProntera for now,\nso don't forget the\ndirections I gave you.\nTravel ^3131FFsouth^000000, ^3131FFsouth^000000,\nand then ^3131FFwest^000000.	我先送你去普隆德拉，\n別忘了我告訴你的方向。\n往^3131FF南^000000、^3131FF南^000000，\n再往^3131FF西^000000走。
+menu	Leave right away~	馬上出發～
+menu	W-wait, let me get ready!	等、等一下，讓我準備一下！
+say	[Reidin Corse]\nWhen you struggle\nthrough the hardships\nof training, just think\nabout trying to become as\ngood as the greatest Archer\never: me.	[雷丁 寇斯]\n修行辛苦撐不下去的時候，\n就想著要變得和史上最強的弓箭手一樣厲害：\n也就是我。
+say	[Reidin Corse]\nOkay...!\nOff you go!	[雷丁 寇斯]\n好……！\n出發吧！
+say	To Morocc!	前往夢羅克！
+say	To Prontera!	前往普隆德拉！
+say	[Reidin Corse]\nHm...?\nWhat do you possibly\nneed to prepare? Alright,\ndo whatever it is you\nneed to do...	[雷丁 寇斯]\n嗯……？\n你到底有什麼好準備的？\n好吧，你要做什麼就去做吧……
+say	[Reidin Corse]\nSay what...?\nAlright, then.\nBut the next time\nyou come here, you better\nknow Level 3 Owl's Eye!	[雷丁 寇斯]\n你說什麼……？\n好吧。\n不過下次來這裡的時候，\n你最好已經學會 3 級鶚梟之眼！
+say	Huh. So you already know a little about Owl's Eye already, huh? Well then, I guess I oughta talk about something you don't know about!	哼，所以你已經對鶚梟之眼有點了解了，是吧？\n那我就來講點你不知道的東西吧！
+say	[Reidin Corse]\nHuh. Okay.\nAnd here I was\ngetting ready to\nteach you all my\narchery secrets!	[雷丁 寇斯]\n哼，好吧。\n我本來還準備好\n要把射箭的祕訣全都教給你呢！
+say	Ah, you're\nfinally back.\nYou've kept me\nwaiting for a while!	啊，你終於回來了。\n讓我等了好一陣子！
+say	[Reidin Corse]\nAh, but your eyes look a lot sharper than they used to be.\nHere, this is a small, special reward for you.	[雷丁 寇斯]\n啊，不過你的眼神比以前銳利多了。\n來，這是給你的一點特別獎勵。
+say	[Reidin Corse]\nNot bad, but you really should master Owl's Eye. That means\nyou need to learn it all the way\nup to Level 10!	[雷丁 寇斯]\n還不錯，不過你真的該把鶚梟之眼練到精通。\n也就是說，你得一路練到 10 級！
+say	[Reidin Corse]\nNow, I guess I'll\ntalk about a different\nskill in my next lecture, kay?\nCome back when you're ready\nto learn something new~	[雷丁 寇斯]\n好，下一堂課我就來講別的技能吧，好嗎？\n準備好學新東西再回來～
+say	Hey! I told\nyou to learn\nLevel 3 Owl's Eye!\nTry not to learn something\nelse by accident, okay?	喂！我叫你學\n3 級鶚梟之眼！\n別不小心學成別的東西啊，好嗎？
+say	Alright, open\nyour Skill Window.\nSince you have Level 3\nOwl's Eye, now you oughta be\nable to see the Vulture's Eye\nskill in the list too.	好，打開你的技能視窗。\n既然你已經有 3 級鶚梟之眼，\n現在應該也能在清單裡看到蒼鷹之眼了。
+say	[Reidin Corse]\nNow when you think\nabout vultures, what\nexactly comes to mind?	[雷丁 寇斯]\n說到老鷹，\n你腦中第一個想到的是什麼？
+menu	Sharp, precise eyes.	銳利精準的眼睛。
+menu	You, Chief.	老大你。
+say	[Reidin Corse]\nExactly!	[雷丁 寇斯]\n沒錯！
+say	[Reidin Corse]\nHahahaha!\nWell, I am famous\nfor my incredible\nvision and precision!\n^333333*Ahem*^000000 Anyway...	[雷丁 寇斯]\n哈哈哈哈！\n嗯，我確實是以驚人的視力和精準度出名的！\n^333333＊咳咳＊^000000總之……
+say	[Reidin Corse]\nVultures circle the sky, find a target on the ground, and then very swiftly swoop down and ensnare their prey in their claws.	[雷丁 寇斯]\n老鷹在天空盤旋，找到地面上的目標後，\n就會迅速俯衝而下，用爪子抓住獵物。
+say	[Reidin Corse]\nNo doubt about it.\nVultures are awesome!	[雷丁 寇斯]\n毫無疑問，\n老鷹超帥的！
+say	[Reidin Corse]\nThe ^3131FFVulture's Eye^000000 skill allows\nyou to train your vision to be like a vulture's. You'll increase your Attack Accuracy and can target enemies from further away.	[雷丁 寇斯]\n^3131FF蒼鷹之眼^000000能讓你把視力鍛鍊得像老鷹一樣。\n可以提升命中率，還能從更遠的地方瞄準敵人。
+say	[Reidin Corse]\nI know that you can attack\nfrom a distance now, but don't\nbe satisfied with just your current attack range. Learn Vulture's Eye so you can attack from even further distances.	[雷丁 寇斯]\n我知道你現在已經能從遠處攻擊了，\n但別滿足於現在的攻擊距離。\n學會蒼鷹之眼，就能從更遠的地方攻擊。
+say	[Reidin Corse]\nNow for your\nsecond assignment!\nGo hunt Mandagora!\nMandagora don't move,\nso they're perfect for target\npractice from a distance!	[雷丁 寇斯]\n接下來是\n你的第二個作業！\n去獵曼陀羅魔花！\n曼陀羅魔花不會移動，\n最適合用來練習遠距離射擊！
+say	Alright, Mandagora usually live around Geffen. I can send you to Geffen, so just travel north from there to find	好，曼陀羅魔花通常住在吉芬附近。\n我可以送你去吉芬，從那裡往北走就能找到
+say	Alright, Mandagora usually live around Mt. Mjolnir. I can send you to Prontera, so just travel north, then east from there to find\nsome of them.	好，曼陀羅魔花通常住在妙勒尼山脈附近。\n我可以送你去普隆德拉，從那裡往北再往東走，\n就能找到一些。
+say	[Reidin Corse]\nRemember, the most\nimportant thing is to level the Vulture's Eye skill and test the distance of your attack range.	[雷丁 寇斯]\n記住，最重要的是把蒼鷹之眼練上去，\n並測試你的攻擊距離。
+say	You've got plenty of arrows\nfor that, so go for it!	你的箭矢很充足，去吧！
+say	[Reidin Corse]\nHere's a little something to encourage you. Since Mandagora are Earth property monsters, these Fire Arrows will work really well.	[雷丁 寇斯]\n這是給你的一點鼓勵。\n曼陀羅魔花是地屬性魔物，\n所以用這些火箭矢效果會很好。
+say	[Reidin Corse]\nAlright~\nReady to go?	[雷丁 寇斯]\n好～\n準備出發了嗎？
+menu	W-wait a minute!	等、等一下！
+say	[Reidin Corse]\nAlright...!\nGet a move on!	[雷丁 寇斯]\n好……！\n動作快！
+say	[Reidin Corse]\nYou still need\nto get ready?\nHurry it up!	[雷丁 寇斯]\n你還要準備？\n快一點！
+say	Eh?\nWait a minute...	咦？\n等一下……
+say	[Reidin Corse]\nYou already\nlearned Vulture's Eye!\nWhy did I spend so much time explaining about it? Well, I guess we're ready to move on to the next lesson...	[雷丁 寇斯]\n你已經學會蒼鷹之眼了！\n那我幹嘛花這麼多時間解釋啊？\n好吧，看來我們可以進入下一堂課了……
+say	Mandagora lives in the area north of Geffen. Learn up to Level 3 Vulture's Eye and get acquainted with your attack range.	曼陀羅魔花住在吉芬北邊的地區。\n把蒼鷹之眼練到 3 級，熟悉你的攻擊距離吧。
+say	Mandagora lives in the area north and east of Prontera. Learn up to Level 3 Vulture's Eye and get acquainted with your attack range.	曼陀羅魔花住在普隆德拉北邊和東邊的地區。\n把蒼鷹之眼練到 3 級，熟悉你的攻擊距離吧。
+say	[Reidin Corse]\nOkay...\nAre you\nready to go?	[雷丁 寇斯]\n好……\n準備出發了嗎？
+menu	Go.	出發。
+menu	Wait a moment.	等一下。
+say	Ah, so you've learned\na little something about Vulture's Eye! What do you think about it now? Ah, and here's a little reward for you before I start the next lesson~	啊，看來你對蒼鷹之眼有點心得了！\n現在覺得怎麼樣？\n啊，開始下一堂課之前，先給你一點小獎勵～
+say	Okay...\nUp till now we've\nstudied Passive Skills.\nYou know, Owl's Eye\nand Vulture's Eye.	好……\n到目前為止我們學的都是被動技能，\n就是鶚梟之眼和蒼鷹之眼。
+say	[Reidin Corse]\nEven though you may not be doing anything, Passive Skills are always in effect. Now, it's time for me to teach you about an Active Skill\nfor Archers. Ready?	[雷丁 寇斯]\n就算你什麼都沒做，被動技能也會一直生效。\n現在，該教你弓箭手的主動技能了。\n準備好了嗎？
+say	[Reidin Corse]\nToday I'll tell\nyou all about\n^3131FFDouble Strafe^000000!\nWhaddya think?\nExciting, yes?	[雷丁 寇斯]\n今天我要跟你講\n^3131FF二連矢^000000的一切！\n怎麼樣？\n很興奮吧？
+say	[{*}]\nI...\nI already know\nabout Double Strafe.	[{*}]\n我……\n我已經知道二連矢了。
+say	[Reidin Corse]\n...\n......	[雷丁 寇斯]\n……\n…………
+say	[Reidin Corse]\n^333333*Sigh*^000000\nNext lesson...	[雷丁 寇斯]\n^333333＊嘆氣＊^000000\n下一堂課……
+say	[Reidin Corse]\nJust like its name, Double Strafe allows you to attack enemies with your arrows twice in a row! Booyah~	[雷丁 寇斯]\n就像名字說的，二連矢能讓你用箭矢連續攻擊敵人兩次！\n讚啦～
+say	[Reidin Corse]\nAs Double Strafe's level rises, its attack strength also increases. If you master this skill, you can do a great amount of damage to your enemies!	[雷丁 寇斯]\n二連矢的等級越高，攻擊力也越強。\n只要練到精通，就能對敵人造成大量傷害！
+say	[Reidin Corse]\nHold your bow and arrow\nlike this, concentrate, aim,\nthen fire twice with all your\nmight! Practice Double Strafe\nenough and you'll get used to it!	[雷丁 寇斯]\n像這樣拿好弓和箭，\n集中精神、瞄準，\n然後使出全力連射兩次！\n多練習二連矢，你就會習慣了！
+say	[Reidin Corse]\nNow, there's another skill known as ^FF0000Arrow Shower^000000. Where Double Strafe uses 2 Arrows, Arrow Shower fires a bunch of arrows at once.	[雷丁 寇斯]\n另外還有一個技能叫做^FF0000箭雨^000000。\n二連矢用 2 支箭，箭雨則是一次射出一大堆箭。
+say	[Reidin Corse]\nNot even I can handle\nArrow Shower all that well since it's really hard. Still, maybe if you trained more at it, you'd manage to pull it off?	[雷丁 寇斯]\n箭雨真的很難，連我都沒辦法用得很好。\n不過，也許你多加練習就能學會？
+say	Now, I've taught you a lot of stuff and I wanna make sure you retain all of it. That's why I want you to take this midterm. Your mission: ^FF0000Attack the Rockers^000000!	好，我教了你很多東西，我想確定你全都記住了。\n所以我要你參加期中考。\n你的任務：^FF0000攻擊蝗蟲^000000！
+say	[Reidin Corse]\nRockers live just southwest of Prontera.	[雷丁 寇斯]\n蝗蟲就住在普隆德拉的西南邊。
+say	[Reidin Corse]\nBe aware that Rockers are earth element monsters!! ^3131FFSo they should be weak against fire^000000.	[雷丁 寇斯]\n注意，蝗蟲是地屬性魔物！！\n^3131FF所以牠們應該怕火^000000。
+say	[Reidin Corse]\nNow go and bring ^3131FF10 Grasshopper's Leg^000000 from hunting Rockers.\nBring all of that and you pass~	[雷丁 寇斯]\n現在去獵蝗蟲，帶^3131FF 10 個蝗蟲後腿^000000回來。\n全部帶回來就算你及格～
+say	[Reidin Corse]\nIt's easier to find them if you pass by the southern gate of Prontera and then head west. Alright, off you go, {*}~	[雷丁 寇斯]\n從普隆德拉南門出去再往西走，比較容易找到牠們。\n好，出發吧，{*}～
+say	[Reidin Corse]\nThere's a ship that\nleads to Byalan Island in Izlude, Prontera's satellite city. Ride that ship to Byalan Island.	[雷丁 寇斯]\n普隆德拉的衛星都市依斯魯得島，\n有艘船可以到柏伊亞嵐島。\n搭那艘船去柏伊亞嵐島吧。
+say	[Reidin Corse]\nIn the center of that island is the entrance to a dungeon where a lot of Hydras live. Remember that it's a water dungeon, and that ^3131FFWater resists Fire^000000, ^3131FFbut is weak against Wind^000000.	[雷丁 寇斯]\n島的中央有個地城入口，裡面住了很多海葵。\n記住那是水的地城，\n^3131FF水屬性能抵抗火^000000，^3131FF但怕風^000000。
+say	[Reidin Corse]\nNow go and bring ^3131FF10 Tentacles^000000\nfrom hunting Hydra and ^3131FF1 Crystal Blue^000000, which you can get from hunting the Mushrooms there.\nBring all of that and you pass~	[雷丁 寇斯]\n現在去獵海葵，帶^3131FF 10 個觸鬚^000000回來，\n再加上獵那裡的魔菇能拿到的^3131FF 1 個水靈礦石^000000。\n全部帶回來就算你及格～
+say	[Reidin Corse]\nIt's easier to find Izlude if you pass by Prontera, so head towards the fields near Prontera. Alright, off you go, {*}~	[雷丁 寇斯]\n經過普隆德拉比較容易找到依斯魯得島，\n所以往普隆德拉附近的原野走吧。\n好，出發吧，{*}～
+say	Hey...\nYou gotta bring\n^3131FF10 Grasshopper's Leg^000000 to pass my midterm! Go back to the southwest area of Prontera and get them!	喂……\n你得帶^3131FF 10 個蝗蟲後腿^000000回來才能通過期中考！\n回普隆德拉的西南邊去拿吧！
+say	Hey...\nYou gotta bring\n^3131FF10 Tentacles^000000 and\n^3131FF1 Crystal Blue^000000 to pass my midterm! Go back to the dungeon on Byalan Island and get them!	喂……\n你得帶^3131FF 10 個觸鬚^000000和\n^3131FF 1 個水靈礦石^000000回來才能通過期中考！\n回柏伊亞嵐島的地城去拿吧！
+say	Why are you carrying\nso much stuff? You better put everything you don't need into Kafra Storage.	你幹嘛帶這麼多東西？\n不需要的東西最好全都放進卡普拉倉庫。
+say	Hey, you're back!\nLet's see now...	嘿，你回來啦！\n我看看……
+say	[Reidin Corse]\nGood! You pass.\nDon't forget that you gotta keep training and improve your skills. Before you know it, you'll be an expert almost as good as me!	[雷丁 寇斯]\n很好！你及格了。\n別忘了要持續修行、提升技能。\n不知不覺，你就會成為幾乎跟我一樣厲害的高手！
+say	Alright, now there's only\none more skill you need to know about. Personally, I think this one is crucial for every Archer...	好，現在只剩一個技能你需要了解了。\n我個人認為，這個技能對每個弓箭手都至關重要……
+say	[Reidin Corse]\nOpen your Skill Window.\nMake sure that you learn\n^FF0000Increase Concentration^000000.\nNow, how can I describe\nhow to do it?	[雷丁 寇斯]\n打開你的技能視窗。\n一定要學^FF0000心神凝聚^000000。\n嗯，要怎麼形容才好呢？
+say	[Reidin Corse]\nI guess that first, you gotta quiet your mind and enter a state of complete concentration. Steadily draw your bowstring back. If there's even a millisecond of imbalance, you'll miss.	[雷丁 寇斯]\n首先，你得讓心靜下來，進入完全專注的狀態。\n穩穩地把弓弦往後拉。\n只要有一毫秒的不平衡，就會射偏。
+say	[Reidin Corse]\nWe use Increase Concentration\nto keep ourselves calm and focused to ^3131FFmaximize certain abilities and stats^000000. This skill enhances our performance as Archers immensely!	[雷丁 寇斯]\n我們用心神凝聚讓自己保持冷靜專注，\n^3131FF把某些能力和素質發揮到極限^000000。\n這個技能能大幅提升我們弓箭手的表現！
+say	[Reidin Corse]\nYou might not be able\nto see it now, but as you become more skilled, you'll eventually recognize all the benefits of this skill.	[雷丁 寇斯]\n你現在可能還看不出來，\n但隨著你越來越熟練，\n終究會體會到這個技能的種種好處。
+say	^333333*Sigh*^000000\nIt was a pain in the\nass, but we're finally\ndone with all of your lessons.	^333333＊嘆氣＊^000000\n雖然累死人了，\n不過你的課程總算全部上完了。
+say	[Reidin Corse]\nAh, but it's not time for\nyou to relax yet! Since I've given you a midterm, it's only fitting that I also give you a final!	[雷丁 寇斯]\n啊，不過現在還不是放鬆的時候！\n既然考過期中考，當然也要考期末考！
+say	[Reidin Corse]\nSurprised, huh?\nWell, this test is a little harder, but I'll help you out so there's\nno need for you to fret.	[雷丁 寇斯]\n嚇到了吧？\n嗯，這次的考試有點難，\n不過我會幫你，所以不用擔心。
+say	Now, go into the forest east of Payon and hunt Spores and Wormtails. Your test will be to bring back ^3131FF10 Mushroom Spores^000000 and\n^3131FF10 Pointed Scales^000000.	現在，去斐揚東邊的森林獵魔菇和森靈。\n考試內容是帶回^3131FF 10 個香菇芽孢^000000和\n^3131FF 10 個鱗片梗^000000。
+say	Now, go to Mt. Mjolnir and hunt Floras. Your test will be to bring back ^3131FF5 Maneater Blossoms^000000 and\n^3131FF20 Stems^000000.	現在，去妙勒尼山脈獵噬人花。\n考試內容是帶回^3131FF 5 個噬人樹花^000000和\n^3131FF 20 個植物梗^000000。
+say	[Reidin Corse]\nI know it's a little dangerous,\nbut I've got a pal who'll be there to help you. Of course, she's still in training, but...	[雷丁 寇斯]\n我知道有點危險，\n不過我有個朋友會在那裡幫你。\n當然，她也還在修行中就是了……
+say	[Reidin Corse]\nOh...\nAnd one last thing.\nTake some of these.	[雷丁 寇斯]\n喔……\n還有最後一件事。\n拿些這個去吧。
+say	H-hey!\nWhy are you carrying\nso much stuff? You better put everything you don't need into Kafra Storage.	喂、喂！\n你幹嘛帶這麼多東西？\n不需要的東西最好全都放進卡普拉倉庫。
+say	This stuff is just a little something to encourage you, so don't take it the wrong way! Now hurry up, get what I asked for,\nand come back!	這些只是給你的一點鼓勵，別誤會喔！\n好了，快去把我要的東西拿回來吧！
+say	Remember, you\nneed to head into\nthe forest east of Payon and get me\n^3131FF10 Mushroom Spores^000000\nand ^3131FF10 Pointed Scales^000000.	記住，你要去斐揚東邊的森林，\n幫我拿^3131FF 10 個香菇芽孢^000000\n和^3131FF 10 個鱗片梗^000000回來。
+say	Remember, you\nneed to head over to\nMt. Mjolnir and get me\n^3131FF5 Maneater Blossoms^000000\nand ^3131FF20 Stems^000000.	記住，你要去妙勒尼山脈，\n幫我拿^3131FF 5 個噬人樹花^000000\n和^3131FF 20 個植物梗^000000回來。
+say	[Reidin Corse]\nFrom Prontera, you'd get to Mt. Mjolnir by traveling ^3131FFnorth^000000, ^3131FFnorth^000000 and then ^3131FFeast^000000. But if you want,\nI can just send you there.	[雷丁 寇斯]\n從普隆德拉往^3131FF北^000000、^3131FF北^000000再往^3131FF東^000000走，\n就能到妙勒尼山脈。\n不過你想的話，我可以直接送你過去。
+menu	Go!	出發！
+menu	W-Wait!	等、等一下！
+say	[Reidin Corse]\nAlright!\nOh, and if you get\nthe chance, give a hello to my Acolyte pal over there for me~	[雷丁 寇斯]\n好！\n喔，有機會的話，\n幫我跟那邊的服事朋友打聲招呼～
+say	[Reidin Corse]\nHuh?\nUm, sure. But\nthere's no reason to\nget so nervous, even if\nthis my final exam for you.	[雷丁 寇斯]\n咦？\n呃，好啊。\n不過就算這是我給你的期末考，\n也沒必要那麼緊張吧。
+say	Ha-ha~!\nYou look more like\na veteran than a rookie\nnow! Yeap, I can see it\nin your eyes.	哈哈～！\n你現在看起來比較像老手，不像菜鳥了！\n沒錯，我從你的眼神就看得出來。
+say	[Reidin Corse]\nRight, did you get a chance to meet my Acolyte pal, Mafra? She's pretty shy, but I hope you two got along.	[雷丁 寇斯]\n對了，你有見到我的服事朋友瑪芙菈嗎？\n她很害羞，不過希望你們處得來。
+say	[Reidin Corse]\nI'm happy to tell\nyou that you've passed\nmy final exam! Here, take\nthis little reward!	[雷丁 寇斯]\n很高興告訴你，\n你通過我的期末考了！\n來，收下這點小獎勵！
+say	[Reidin Corse]\nWell, it's like you're a full fledged Archer now. Honestly,\nI've got nothing more to teach you. Well, about archery, anyway.	[雷丁 寇斯]\n嗯，你現在已經算是個獨當一面的弓箭手了。\n老實說，我已經沒什麼可以教你的了。\n至少射箭方面是這樣。
+say	[Reidin Corse]\nWell, if you talk to him, Master Kavaruk might have something for you to do. He happens to have me running around to doing errands\nfor him too. That creep!	[雷丁 寇斯]\n對了，去找卡瓦魯克會長的話，\n他也許有事情給你做。\n他也老是叫我幫他跑腿。\n那個討厭鬼！
+say	[Reidin Corse]\nWell, {*},\nIt'd make me really happy if you get to the point where you develop a true love for the art of archery. I'll see you sometime, okay?	[雷丁 寇斯]\n那麼，{*}，\n如果你能真心愛上射箭這門技藝，\n我會非常開心的。\n改天見囉，好嗎？
+say	I really like this town.\nThere's so much lush greenery\nand the birds are always singing. Payon really is peaceful.	我真的很喜歡這個城鎮。\n到處綠意盎然，鳥兒總是在唱歌。\n斐揚真是個和平的地方。
+say	[Reidin Corse]\nOf course, I've got friends here that I can trust with my life. We always argue, but we all want what's best for each other.	[雷丁 寇斯]\n當然，我在這裡也有能託付性命的朋友。\n我們老是在吵架，但大家都希望對方好。
+say	[Reidin Corse]\nWouldn't you\nagree that it's\nwonderful to have\ngreat friends?	[雷丁 寇斯]\n有好朋友真的很棒，\n你不覺得嗎？
+say	I really like this town.\nEverything is green and birds singing all around.. such a peaceful place Payon is.	我真的很喜歡這個城鎮。\n到處都是綠意，鳥兒四處歌唱……\n斐揚真是個和平的地方。
+say	[Reidin Corse]\nI feel so happy laying in the grass and looking up at the sky.	[雷丁 寇斯]\n躺在草地上仰望天空，\n讓我覺得好幸福。
+say	[Reidin Corse]\nIt might also be because I have my trustable friends here with me. Haha.\nWe always argue, but we care for each other deep down inside.	[雷丁 寇斯]\n也可能是因為有值得信賴的朋友在身邊吧。哈哈。\n我們老是在吵架，但內心深處都很關心彼此。
+say	[Reidin Corse]\n..'friend' is a wonderful word. Don't you agree?	[雷丁 寇斯]\n……「朋友」真是個美好的詞。\n你不覺得嗎？
+say	Allow me to introduce myself. I'm the Archer of all Archers, ^3131FFReidin Corse^000000, Master of the Icarus Guild!	容我自我介紹一下。\n我是弓箭手中的弓箭手，\n伊卡魯斯公會的會長^3131FF雷丁 寇斯^000000！
+say	[Reidin Corse]\nRight now, we're having a special event! The application fee for the Icarus Guild has been slashed by 50%! Join now and there'll be no annual fees!	[雷丁 寇斯]\n現在我們正在舉辦特別活動！\n伊卡魯斯公會的入會費打五折！\n現在加入，免年費！
+say	[Reidin Corse]\nDuring our special event, we'll have no job class restrictions!\nAs an added bonus, all new male members will be introduced to beautiful Dancer girls!	[雷丁 寇斯]\n特別活動期間不限職業！\n另外加碼，所有新加入的男性會員\n都會介紹漂亮的舞孃女孩給你認識！
+say	[Reidin Corse]\nAnd new female members will have the special opportunity to go out on a date with me! Don't miss out!	[雷丁 寇斯]\n新加入的女性會員，\n則有和我約會的特別機會！\n千萬別錯過！
+say	[Reidin Corse]\nJoin right now\nfor a one time fee of only ^3131FF1,000,000, zeny^000000! Hurry and join the Icarus Guild while\nthis offer still lasts!	[雷丁 寇斯]\n現在加入只要一次付清^3131FF 1,000,000 Zeny^000000！\n趁優惠還在，快加入伊卡魯斯公會吧！
+say	[Arpesto]\nReidin...\nStop messing around.\nHey there, kid. The real\nmaster of the Icarus Guild\nis in that building.	[亞勒貝斯妥]\n雷丁……\n別再胡鬧了。\n嘿，小鬼。\n伊卡魯斯公會真正的會長在那棟建築裡。
+say	[Reidin Corse]\nArpesto...!\nWhy'd you...?!	[雷丁 寇斯]\n亞勒貝斯妥……！\n你幹嘛……？！
+say	[Reidin Corse]\n^333333*Sigh*^000000\nYou got me, you got me.\nThere's no application fee.\nBut I'll still date all of\nthose cute girls...	[雷丁 寇斯]\n^333333＊嘆氣＊^000000\n被你抓到了，被你抓到了。\n沒有什麼入會費啦。\n不過那些可愛的女孩我還是要約……
+say	[Seisner]\nAaaah!\nDouble Strafe!	[賽絲娜]\n喝啊！\n二連矢！
+say	[Seisner]\nI did it!\nOnly an Archer\ncould make that shot!	[賽絲娜]\n成功了！\n只有弓箭手才射得出這一箭！
+say	[Seisner]\nNow, there are some\nThief class people who also use arrows, but they're better suited to using Knives. We Archers are\nthe arrow specialists!	[賽絲娜]\n雖然盜賊系也有些人會用箭，\n但他們比較適合用短劍。\n我們弓箭手才是箭的專家！
+say	^3355FFYou show Seisner\nthe letter that Master\nKavaruk has written\nto her for you.^000000	^3355FF你把卡瓦魯克會長寫給賽絲娜的信拿給她看。^000000
+say	[Seisner]\nSo Master Kavaruk\nwants me to teach you\nabout Archers and Archery? Alright, what would you like to know more about?	[賽絲娜]\n所以卡瓦魯克會長要我教你\n弓箭手和射箭的事？\n好，你想多了解什麼呢？
+menu	About Archers.	關於弓箭手。
+menu	Stats for Archers	弓箭手的素質
+say	[Seisner]\nArchers specialize\nin shooting ^3131FFarrows^000000. We usually attack from a distance, but before we increase our Dodge Rate, we're pretty weak when it comes to one on one battles.	[賽絲娜]\n弓箭手專精於射^3131FF箭^000000。\n我們通常從遠處攻擊，\n但在迴避率提升之前，一對一的戰鬥中相當弱。
+say	[Seisner]\nTherefore, Archers tend to attack before the enemy gets too close.\nWe also like to party with other people who can offer close\nrange protection.	[賽絲娜]\n所以弓箭手通常會在敵人靠近前先發動攻擊。\n我們也喜歡和能提供近身保護的人組隊。
+say	[Seisner]\nNow, only Novices can\nbecome Archers after reaching\nJob Level 10 and learning all of the Basic Skills.	[賽絲娜]\n只有初學者在職業等級 10、\n學會所有基本技能後，才能成為弓箭手。
+say	[Seisner]\nWell experienced Archers can move on and change to the Second Job Class, becoming ^3131FFHunters^000000, ^3131FFBards^000000 if they are male, or ^3131FFDancers^000000 if they are female.	[賽絲娜]\n經驗豐富的弓箭手可以轉職為二轉職業，\n成為^3131FF獵人^000000，男性可以成為^3131FF詩人^000000，\n女性則可以成為^3131FF舞孃^000000。
+say	[Seisner]\nIf you reach Level 99\nas a Second Job Class character, you can change to a Transcendent Class with Valkyrie's help.	[賽絲娜]\n以二轉職業角色達到 99 級後，\n就能在女武神的幫助下轉生成進階職業。
+say	[Seisner]\nHunters can ultimately transcend into ^3131FFSnipers^000000, Bards into ^3131FFMinstrels^000000, and Dancers into ^3131FFGypsies^000000. I know that's pretty complex.	[賽絲娜]\n獵人最終可以轉生成^3131FF神射手^000000，\n吟遊詩人成為^3131FF搞笑藝人^000000，舞孃則成為^3131FF冷豔舞姬^000000。\n我知道這有點複雜。
+say	[Seisner]\nSo you want to\nknow more about Stats\nand how they affect Archer abilities? I'll do my best to explain.	[賽絲娜]\n所以你想多了解素質，\n以及素質如何影響弓箭手的能力？\n我會盡量解釋清楚。
+menu	^3131FFAGI^000000	{keep}
+menu	^FF9900INT^000000	{keep}
+menu	^FF3131DEX^000000	{keep}
+menu	LUK	{keep}
+say	[Seisner]\nSTR typically increases the damage of attacks. However, Archer class characters use weapons that rely on ^FF3131DEX^000000 to increase their damage.	[賽絲娜]\nSTR 通常會提升攻擊的傷害。\n不過，弓箭手系角色使用的武器，\n是靠^FF3131DEX^000000來提升傷害的。
+say	[Seisner]\nIn a sense, STR might not be necessary for Archers, although I'm sure there are skills or situations where STR will come in handy.	[賽絲娜]\n某種意義上，弓箭手可能不需要 STR，\n不過我相信總有些技能或情況會用得到 STR。
+say	[Seisner]\nFor instance, if you run out of arrows (which is every Archer's nightmare) and need to equip a Knife, having some STR might\nbe helpful.	[賽絲娜]\n例如箭用光的時候（這是每個弓箭手的惡夢），\n需要改裝備短劍，這時有點 STR 也許會有幫助。
+say	[Seisner]\nIncreasing STR will also\nincrease the amount of weight\nthat any character can carry. So if you have more STR, you can carry around more arrows.	[賽絲娜]\n提升 STR 也會增加角色的負重上限。\n所以 STR 越高，就能帶越多箭矢。
+say	[Seisner]\n^FF3131AGI^000000 as you know, \n^3131Ffincreases Attack Speed\n(ASPD)^000000 and affects ^3131FF Dodge Rate^000000.	[賽絲娜]\n你也知道，^FF3131AGI^000000\n會^3131Ff提升攻擊速度（ASPD）^000000，\n並影響^3131FF迴避率^000000。
+say	[Seisner]\nOne of the drawbacks of being an Archer is having weaker strength and lower Dodge Rate. However, the Dodge Rate disadvantage is lessened by increasing your ^FF3131AGI^000000.	[賽絲娜]\n弓箭手的缺點之一，就是力量較弱、迴避率較低。\n不過，提升^FF3131AGI^000000就能減輕迴避率的劣勢。
+say	[Seisner]\n^3131FFVIT^000000 will increase\nyour Maximum HP and\nresistance to damage.	[賽絲娜]\n^3131FFVIT^000000會提升你的最大 HP\n和對傷害的抵抗力。
+say	[Seisner]\nAlthough Archers don't\nspecialize in having any special kind of defense, having VIT will help alleviate the defensive weakness of the Archer class.	[賽絲娜]\n雖然弓箭手並不擅長任何特殊的防禦，\n但有 VIT 能減輕弓箭手系防禦上的弱點。
+say	[Seisner]\nVIT might be helpful\ndepending on how you use it. Still, I wouldn't recommend focusing too much on increasing your VIT if you're an Archer.	[賽絲娜]\nVIT 依用法不同可能會有幫助。\n不過身為弓箭手，我不建議太專注於提升 VIT。
+say	[Seisner]\n^FF0000INT^000000 is more\nimportant to the\nArcher class than\nyou would think~	[賽絲娜]\n^FF0000INT^000000對弓箭手系來說，\n比你想像的還重要喔～
+say	[Seisner]\nAs you increase ^FF0000INT^000000, you'll raise your Maximum SP, meaning you\ncan use special skills more often.	[賽絲娜]\n提升^FF0000INT^000000就能提高最大 SP，\n也就是說可以更常使用特殊技能。
+say	[Seisner]\nFor Hunters, one of the Second Job Classes for Archers, having higher INT will increase the damage inflicted by ^3131FFFalcons^000000.	[賽絲娜]\n對弓箭手的二轉職業之一──獵人來說，\nINT 越高，^3131FF獵鷹^000000造成的傷害就越高。
+say	[Seisner]\nNow DEX is almost\nwithout a doubt the\nmost important stat\nfor any Archer.	[賽絲娜]\nDEX 幾乎毫無疑問\n是弓箭手最重要的素質。
+say	[Seisner]\n^FF3131DEX^000000 ^3131Ffincreases the damage^000000\nof Archer class weapons that fire arrows. These include ^3131FFBows^000000, ^3131FFInstruments^000000 and ^3131FFWhips^000000.	[賽絲娜]\n^FF3131DEX^000000能^3131Ff提升傷害^000000，\n適用於弓箭手系發射箭矢的武器，\n包括^3131FF弓^000000、^3131FF樂器^000000和^3131FF鞭子^000000。
+say	[Seisner]\nDexterity enhances an Archer's ability to hit weak points and do more damage, which is why weapons that use arrows don't rely on STR like weapons used by other classes.	[賽絲娜]\n敏捷能強化弓箭手擊中弱點、造成更多傷害的能力，\n所以使用箭的武器不像其他職業的武器那樣依賴 STR。
+say	[Seisner]\nJust like any other class, ^FF3131DEX^000000 increases ^3131FFAccuracy (HIT)^000000 and slightly enhances Attack Speed (ASPD).	[賽絲娜]\n和其他職業一樣，^FF3131DEX^000000會提升^3131FF命中率（HIT）^000000，\n並稍微提升攻擊速度（ASPD）。
+say	[Seisner]\n^FF0000LUK^000000 affects your\nPerfect Dodge rate\nand Critical rate.	[賽絲娜]\n^FF0000LUK^000000會影響你的\n完全迴避率和爆擊率。
+say	[Seisner]\nFor Hunters, one of the Second Classes for the Archer, LUK increases the chance of ^3131FFBlitz Beat^000000 occurring automatically. So Hunters who rely on their Falcons might want to invest in LUK.	[賽絲娜]\n對弓箭手的二轉職業之一──獵人來說，\nLUK 會提高^3131FF閃電衝擊^000000自動發動的機率。\n所以依賴獵鷹的獵人可能會想多點 LUK。
+say	[Seisner]\nSo is there\nanything else that\nyou want to ask me?	[賽絲娜]\n那麼，還有什麼想問我的嗎？
+say	[Seisner]\nOnce an Archer shoots an arrow,\nhe can't stop its flight or change his target. That's why Archers need to be level headed and really careful in battle.	[賽絲娜]\n弓箭手一旦射出箭，\n就無法停下箭的飛行，也無法改變目標。\n所以弓箭手在戰鬥中必須冷靜、非常謹慎。
+say	[Seisner]\nSomeday, I'd like to become a great Archer and use my skills for the good of Rune-Midgarts.	[賽絲娜]\n總有一天，我想成為了不起的弓箭手，\n用我的技術為盧恩-米德加茲王國效力。
+say	[Seisner]\nThanks for listening.\nI know I gave you a lot of information, but I think it's important that everyone\nunderstands archery.	[賽絲娜]\n謝謝你聽我說。\n我知道我說了很多，\n但我認為讓每個人都了解射箭是很重要的。
+say	[Seisner]\nIf you feel comfortable enough with the knowledge I've taught you, you should go back to Master Kavaruk. But if you still have questions, you can always come and ask me.	[賽絲娜]\n如果你覺得已經掌握我教的知識了，\n就回去找卡瓦魯克會長吧。\n不過還有疑問的話，隨時都可以來問我。
+say	[Acolyte]	[服事]
+say	H-hello!\nUmm, umm...\nAre you R-Reidin Corse's\nfriend t-too?	你、你好！\n呃、呃……\n你也是雷、雷丁 寇斯的\n朋、朋友嗎？
+say	[Acolyte]\nM-my name is Mafra.\nEver since he saved my life, Reidin has a-always been a good f-friend to me. He's such a great Archer\nand a really nice person!	[服事]\n我、我叫瑪芙菈。\n自從雷丁救了我一命，\n他就一、一直是我的好、好朋友。\n他是很厲害的弓箭手，人也非常好！
+say	[Acolyte]\nUm, and...\nUh... Oh no~\nWhat am I supposed\nt-to tell you...?	[服事]\n呃，還有……\n呃……糟了～\n我、我應該跟你說什麼來著……？
+say	[Acolyte]\nOh, since I'm training to be an Acolyte, I'm supposed to help out the people he's teaching. So...\nLet's h-help each other train!\nUm, is that okay?	[服事]\n喔，因為我正在修行成為服事，\n我應該要幫助他在教的人。所以……\n我們一、一起互相幫忙修行吧！\n呃，可以嗎？
+menu	Reidin Corse is mine!	雷丁 寇斯是我的！
+say	[Acolyte]\nWow!\nThank you, thank you!\nI''ll try my very best!	[服事]\n哇！\n謝謝你，謝謝你！\n我會盡全力的！
+say	[Acolyte]\nOh... Oh.\nI'm so sorry.\nIf you don't need\nmy help, I guess\nthat's alright...	[服事]\n喔……喔。\n真對不起。\n如果你不需要我幫忙，\n那也沒關係……
+say	[Acolyte]\nEh?!\nR-really?\nI guess he doesn't\nneed to tell me if\nhe already has a girlfriend...	[服事]\n咦？！\n真、真的嗎？\n他已經有女朋友的話，\n也沒必要告訴我吧……
+say	W-wait!\nY-you're a man!\nD-d-d-don't tease me\nlike that! I'm serious!	等、等一下！\n你、你是男的！\n不、不、不、不要那樣捉弄我！\n我是認真的！
+say	And he's so brave\nand funny and smart.\nY-you're lucky to have him.\n^333333*Sniff*^000000 I... I...	而且他又勇敢、又風趣、又聰明。\n你、你能擁有他真幸運。\n^333333＊抽泣＊^000000我……我……
+say	[Acolyte]\n^333333*Sniffle*^000000\nI'll d-do my best to help you!\nI wish you both happiness! (Waaaaaah~!)	[服事]\n^333333＊抽噎＊^000000\n我、我會盡全力幫你的！\n祝你們幸福！（哇啊啊啊～！）
+say	^666666Zzzzz...^000000\nWh-wha...?\nWho are you?	^666666呼嚕嚕……^000000\n什、什麼……？\n你是誰？
+say	[Acolyte]\nWait, I know...\nY-you're... ^666666*Yawn*^000000\nSo sleepy. Take this for now...	[服事]\n等等，我知道了……\n你、你是……^666666＊呵欠＊^000000\n好睏喔。先拿著這個吧……
+say	[Acolyte]\nReidin Corse?\nI can't believe\nI feel asleep fo--\n^666666Zzzzzzz...^000000	[服事]\n雷丁 寇斯？\n真不敢相信我竟然睡著了……\n^666666呼嚕嚕嚕……^000000
+say	[Acolyte]\n^666666Zzzz^000000--Oooh!\nJ-just take this before\nI fall asleep again~! ^666666*Yawn*^000000	[服事]\n^666666呼嚕^000000──喔喔！\n趁、趁我還沒再睡著，快拿著這個～！^666666＊呵欠＊^000000
+say	Okay~!\nLet me try\ncasting a spell\nto help you! Yaa~p!	好～！\n讓我試著施法幫你！\n呀～！
+say	...\nW-why does\ntraveling make\nme sooo sleepy...?\n^666666Zzzzzzzz...^000000	……\n為、為什麼一出門\n我就好～睏……？\n^666666呼嚕嚕嚕嚕……^000000
+say	[Alchemist Guildmember]	[鍊金術師公會會員]
+say	Great...!\nI've been waiting\nfor the Icarus Guild\nto send somebody\nto help us! Finally!	太好了……！\n我一直在等伊卡魯斯公會派人來幫我們！\n終於來了！
+say	[Alchemist Guildmember]\nWould you like to sell ^3131FFStems^000000\nand ^3131FFManeater Blossoms^000000 to\nthe Alchemist Guild? We'll buy\neach Stem for ^3131FF30 Zeny^000000 and each\nManeater Blossom for ^3131FF130 Zeny^000000.	[鍊金術師公會會員]\n你願意把^3131FF植物梗^000000和^3131FF噬人樹花^000000\n賣給鍊金術師公會嗎？\n植物梗每個^3131FF 30 Zeny^000000，\n噬人樹花每個^3131FF 130 Zeny^000000。
+menu	Sell all Stems and Maneater Blossoms	賣掉所有植物梗和噬人樹花
+menu	Don't sell anything.	什麼都不賣。
+say	[Alchemist Guildmember]\nThank you very much!\nThis will really help\nus in maintaining our\nFlora field! I really\nappreciate your help~	[鍊金術師公會會員]\n非常謝謝你！\n這對我們維持噬人花田幫助很大！\n真的很感謝你的幫忙～
+say	[Alchemist Guildmember]\nSeriously...\nI'm on the verge of begging!\nThe Alchemist Guild really needs lots of new supplies to keep our Flora field running!	[鍊金術師公會會員]\n說真的……\n我都快要用求的了！\n鍊金術師公會真的需要大量新材料，\n才能維持噬人花田的運作！
+say	I don't know if you've heard\nfrom Kavaruk, but our Flora field is getting ruined by stray cats.	不知道你有沒有聽卡瓦魯克說過，\n我們的噬人花田被流浪貓破壞了。
+say	[Alchemist Guildmember]\nNo matter how much we chase\nthem away, they always manage to come back. We really have no choice but to replace what they destroy.	[鍊金術師公會會員]\n不管我們怎麼趕，\n牠們總是有辦法跑回來。\n我們實在別無選擇，只能補回被牠們破壞的東西。
+say	[Alchemist Guildmember]\nWe'll reward you if you can bring us ^3131FFStems^000000 and ^3131FFManeater Blossoms^000000\nto help us in our field maintenance efforts. These Flora are crucial since they provide funds for our guild. Without them...	[鍊金術師公會會員]\n如果你能帶^3131FF植物梗^000000和^3131FF噬人樹花^000000來，\n幫我們維護花田，我們會給你報酬。\n這些噬人花是公會的資金來源，非常重要。\n要是沒有它們……
+say	^666666*Sigh...*^000000\nIsn't anyone coming\nto help us? We're facing\na really huge crisis here!	^666666＊唉……＊^000000\n沒有人要來幫我們嗎？\n我們真的面臨很大的危機啊！
+say	[Arthail]	[亞瑟爾]
+say	I am the Bard\nwho sings only for\nhimself. The gentle\nbreeze is the only\naudience I have.	我是只為自己歌唱的吟遊詩人。\n輕柔的微風，是我唯一的聽眾。
+say	[Arthail]\nI am Arthail\nof the Wind.\nI sing for no man,\nso you had best be on\nyour way. I'm sorry, but\nI have no songs to share.	[亞瑟爾]\n我是風之亞瑟爾。\n我不為任何人歌唱，\n所以你還是走吧。\n很抱歉，我沒有歌可以分享。
+menu	Master Kavaruk told me to find you!	卡瓦魯克會長要我來找你！
+say	[Arthail]\nReally now?\nI suppose it\ncan't be helped.\nI really should\nhave contacted him.	[亞瑟爾]\n真的嗎？\n看來也沒辦法了。\n我真的應該跟他聯絡的。
+say	[Arthail]\nHowever, I'm very tired from the long trip. I'm exhausted from the crowding of this city and the hundreds of talking people.\nI can't handle it all...	[亞瑟爾]\n不過，長途旅行讓我非常疲憊。\n這座城市的擁擠和成百上千的說話聲，\n讓我累壞了。\n我實在應付不來……
+say	[Arthail]\nWhy can't I be like everyone else? It seems that as I approach people, my heart retreats further away from them. I wonder why that is?	[亞瑟爾]\n為什麼我不能像其他人一樣呢？\n每當我靠近人群，我的心就離他們更遠。\n不知道這是為什麼？
+say	[Arthail]\nI became a Bard to try to fix this social complex of mine, but to\nno avail. Still, I feel much more at ease when I sing. Ah, but I've said too much already.	[亞瑟爾]\n我成為吟遊詩人，是想治好自己這種社交恐懼，\n但卻沒有用。\n不過唱歌時我會自在很多。\n啊，我說太多了。
+say	[Arthail]\nMaster Kavaruk\nasked you to help\nme? Well then, I have\na favor to ask of you.	[亞瑟爾]\n卡瓦魯克會長要你來幫我？\n那麼，我有件事想拜託你。
+say	[Arthail]\nHere in the capital of the\nRune-Midgarts Kingdom, there's supposed to be a fountain in the central plaza. Everyone seems to stop and chat over there.	[亞瑟爾]\n在盧恩-米德加茲王國的首都，\n中央廣場上應該有一座噴水池。\n大家似乎都會在那裡停下來聊天。
+say	[Arthail]\nHowever, I have a fear of other people and I can't bring myself to go near the crowds of people there. It's embarassing for me to admit this as a Bard...	[亞瑟爾]\n不過，我很怕人，\n沒辦法讓自己靠近那裡的人群。\n身為吟遊詩人，承認這件事真丟臉……
+say	[Arthail]\nWould you please go and see if there's any news being spread around in that area for me?	[亞瑟爾]\n可以請你幫我去那裡看看，\n有沒有什麼消息在流傳嗎？
+say	I'm ashamed to ask,\nbut would you go the fountain in Prontera's central plaza and see\nif there's any news?	雖然不好意思開口，\n但可以請你去普隆德拉中央廣場的噴水池，\n看看有沒有什麼消息嗎？
+say	I see...\nNothing much.\nAnother person\nfound an Emperium\nand is starting a\nbrand new guild...	原來如此……\n沒什麼特別的。\n又有人找到華麗金屬，\n要成立新的公會了……
+say	[Arthail]\n^3131FFEmperium^000000...\nThere are a lot of ambitious people in Morocc that want one of those. Even in my hometown of Payon,\nthere are people clamoring to obtain one...	[亞瑟爾]\n^3131FF華麗金屬^000000……\n夢羅克有很多野心勃勃的人想要一個。\n就連我的故鄉斐揚，也有人吵著想弄到一個……
+say	[Arthail]\nSupposedly, having an Emperium\nwill give you the power to change the world. People are bound to be attracted to it.	[亞瑟爾]\n據說擁有華麗金屬，\n就能獲得改變世界的力量。\n人們自然會被它吸引。
+say	[Arthail]\nHmm...?\nI sense something\ndark and ominous...\nI wonder what it could be?	[亞瑟爾]\n嗯……？\n我感覺到某種黑暗不祥的東西……\n會是什麼呢？
+say	[Arthail]\nI'm probably just stressed and exhausted. I'll feel better once\nI get some rest. Would you like to join me and listen to the flowing water?	[亞瑟爾]\n大概只是我壓力太大、太累了吧。\n休息一下就會好了。\n要不要和我一起聽聽流水聲？
+say	[Arthail]\nIt's not the greatest feeling if you stay here for too long, but the sound of this water reminds me of home. Did you see the lake by the Icarus Guild? These waters remind me of that place.	[亞瑟爾]\n在這裡待太久感覺不太好，\n但這水聲讓我想起家鄉。\n你看過伊卡魯斯公會旁邊的湖嗎？\n這片水讓我想起那個地方。
+say	[Arthail]\n^333333*Yawn...*^000000\nI haven't talked\nlike this in so long.\nI'm so tired, I think\nI'll rest just a little...	[亞瑟爾]\n^333333＊呵欠……＊^000000\n我好久沒像這樣跟人說話了。\n好累，我想稍微休息一下……
+say	[Arthail]\n..........	[亞瑟爾]\n…………
+say	^3355FFArthail of the Wind\nhas fallen fast asleep.^000000	^3355FF風之亞瑟爾睡得很沉。^000000
+say	[{*}]\nAh...\nSo peaceful~	[{*}]\n啊……\n好安詳～
+say	^3355FFThe rhythm of the lapping waters gently eases you into a state of perfect relaxation. The cold, crisp water would feel so refreshing if you dipped your feet into it...^000000	^3355FF輕拍的水聲節奏，讓你緩緩進入完全放鬆的狀態。\n把腳泡進冰涼清澈的水裡，一定很舒服……^000000
+say	[???]\n...	[？？？]\n……
+say	[{*}]\nHuh?\nWhat was\nthat noise?	[{*}]\n咦？\n那是什麼聲音？
+say	[????]\nAAAAAAAAAAAAAAAHHHHHHHHHHH!!!!!	[？？？？]\n啊啊啊啊啊啊啊啊啊啊啊啊啊啊！！！！！
+say	[{*}]\nWhat the--?!\nThat sounds like\nscreams coming from\ninside Prontera Castle!	[{*}]\n怎麼回事──？！\n那聽起來像是\n普隆德拉城裡傳來的尖叫聲！
+say	^3355FFYou try to wake Arthail\nbut he's deeply asleep\nand won't budge at all.^000000	^3355FF你試著叫醒亞瑟爾，\n但他睡得太熟，動也不動。^000000
+say	[{*}]\nI can't help it then.\nI'd better go check\nthis out on my own.	[{*}]\n沒辦法了。\n我還是自己去看看吧。
+say	^333333Zzzzz...^000000	^333333呼嚕嚕……^000000
+say	Where did you go?\nI thought you might have been kidnapped since you weren't\nhere when I woke up.	你跑去哪了？\n我醒來時你不在，\n還以為你被綁架了。
+say	[Arthail]\nSo everyone said nothing\nhappened when you asked\nabout the shrieks you heard?\nThat's really peculiar...	[亞瑟爾]\n所以你問大家聽到的尖叫聲，\n大家都說什麼事也沒發生？\n真是奇怪……
+say	[Arthail]\nEven the Emperium you mentioned earlier. I thought it was supposed to be a rare item, but why is it so easy for so many people to get\none? It's very strange...	[亞瑟爾]\n還有你剛才提到的華麗金屬。\n我以為那應該是很稀有的道具，\n為什麼這麼多人都能輕易弄到一個？\n真的很奇怪……
+say	[Arthail]\nHuh. I better investigate this\na little more, so I'll stay here to gather more information. For now, you should head back to Payon and let Master Kavaruk know that I'm doing alright.	[亞瑟爾]\n嗯。我最好再多調查一下，\n所以我會留在這裡蒐集更多情報。\n你先回斐揚，告訴卡瓦魯克會長我一切平安吧。
+say	[Arthail]\nAnd one day...\nI guess I'll finally\nhave a song that\nI can share with you.	[亞瑟爾]\n總有一天……\n我想我終於會有一首\n能和你分享的歌。
+say	[New Guild Master]\nHearken, all\nof you who seek\nfame and glory!	[新公會會長]\n所有追求名聲與榮耀的人，\n聽好了！
+say	[New Guild Master]\nI hold in my hand this ^3131FFEmperium^000000, sign that I am favored by destiny! Brave ones, I bid you, lend me\nyour power!	[新公會會長]\n我手中握著這個^3131FF華麗金屬^000000，\n這是命運眷顧我的證明！\n勇者們，請借給我你們的力量！
+say	[New Guild Master]\nNothing can stop us!\nSo long as this jewel\nis in my possession,\nthose who call themselves\nmy comrades will never\nknow the taste of defeat!	[新公會會長]\n沒有什麼能阻擋我們！\n只要這顆寶石在我手中，\n自稱我同伴的人，\n絕不會嚐到失敗的滋味！
+say	[Mage]\nDid you see that\nnew guild master?\nTalk about getting\non your soapbox!	[魔法師]\n你看到那個新公會會長了嗎？\n真是會高談闊論！
+say	[Mage]\nDoesn't he know that there\nare a lot of famous guilds around nowadays? Why would anyone want\nto join his small no-name guild?	[魔法師]\n他難道不知道現在有很多知名公會嗎？\n誰會想加入他那種沒沒無聞的小公會啊？
+say	[Mage]\nNow, if I become a Wizard,\nI'm going to join the best guild around. Casting spells to help the strongest Knights and the most powerful Priests would make me\nlook really cool!	[魔法師]\n等我成為巫師，\n我要加入最強的公會。\n施法幫助最強的騎士和最厲害的祭司，\n一定會讓我看起來超帥的！
+say	[Mage]\nBwahahah!\nJust thinking\nabout it makes\nme so excited!	[魔法師]\n噗哈哈哈！\n光是想像就讓我好興奮！
+say	[Minister]\nThe royal family\nis extremely busy\nat the moment, handling\nour nation's administration.	[大臣]\n王室目前正忙於處理國政，\n非常忙碌。
+say	[{*}]\nI heard screams\nfrom outside! Did\nsomething happen?	[{*}]\n我在外面聽到尖叫聲！\n發生什麼事了嗎？
+say	[Minister]\n...\n......	[大臣]\n……\n…………
+say	[Minister]\nAh, there are a few stray cats running around, those Wild Roses, so those noises you heard must have been them. Everything is fine here in the palace.	[大臣]\n啊，有幾隻流浪貓──就是那些狂暴野貓──在到處亂跑，\n你聽到的聲音一定是牠們發出的。\n王宮裡一切都好。
+say	^3355FFThe urgency that the Minister expressed earlier has been\nreplaced with a stone cold feeling of sternness. He probably won't tell you much more information,\nno matter how much you ask him.	^3355FF大臣先前流露的焦急，已經被冰冷嚴肅的態度取代。\n不管你怎麼問，他大概都不會再透露更多了。
+say	[{*}]\nUm...\nI hear that\nthe royal family\nmight be in sort of\ntrouble. Is there any\nway I could help?	[{*}]\n呃……\n我聽說王室可能遇到了某種麻煩。\n有什麼我能幫忙的嗎？
+say	[Minister]\nYou must be mistaken.\nThe royal family is fine,\nespecially since our\nkingdom is at peace.	[大臣]\n你一定是搞錯了。\n王國現在一片太平，\n王室當然一切安好。
+say	[Minister]\nPerhaps you've gotten that idea because it's very difficult to meet any member of the royal family. Please understand that they're\nall very busy trying to serve\nthe people.	[大臣]\n也許是因為王室成員很難見到，\n你才會有這種想法。\n請諒解他們都忙著為人民服務。
+say	[Minister]\nAs a holy servant, I'm sure that you'll find plenty of other people who have need of your help and abilities outside of the palace.	[大臣]\n身為神的僕人，\n我相信你在王宮之外，\n也能找到許多需要你幫助與能力的人。
+say	[Minister]\nContact the\nProntera Church.\nHurry, this is urgent!	[大臣]\n快聯絡普隆德拉大聖堂。\n快點，事情緊急！
+say	[Bishop Maugins]	[莫金斯主教]
+say	Greetings.\nI doubt that you're here to change to the Monk job, but may I help you with something? Perhaps you're\nhere for a confession?	你好。\n我想你應該不是來轉職成武道家的，\n有什麼我能幫忙的嗎？\n還是你是來告解的？
+say	[Bishop Maugins]\nHm? Work related to\nthe Palace? Yes, I'm in\ncharge of that area. So\nhow may I help you?	[莫金斯主教]\n嗯？和王宮有關的事？\n是的，那一帶是由我負責的。\n那麼，我能幫你什麼？
+menu	Has something happened to the Kingdom?	王國發生了什麼事嗎？
+say	[Bishop Maugins]\n...!!	[莫金斯主教]\n……！！
+say	[Bishop Maugins]\n...\n......	[莫金斯主教]\n……\n…………
+say	[Bishop Maugins]\nHo ho~\nOf course not!\nThe king and I regularly write to each other, but I haven't heard of anything in particular. Please don't worry yourself.	[莫金斯主教]\n呵呵～\n當然沒有！\n我和國王經常通信，\n但沒聽說有什麼特別的事。\n請不用擔心。
+say	[Bishop Maugins]\nGood luck on\nyour journeys,\nbrave adventurer.	[莫金斯主教]\n勇敢的冒險者，\n祝你旅途順利。
+say	I'm sorry, but I have\nsome pressing matter\nto think about right now.\nWould you come back later?	抱歉，我現在有急事要思考。\n你可以晚點再來嗎？
+say	^3355FFThere are signs that show\nthat some violent scuffle\nmight have occurred here,\nbut you can't tell what had\nhappened exactly...^000000	^3355FF這裡有跡象顯示曾發生激烈的扭打，\n但你看不出到底發生了什麼事……^000000
+say	^3355FFYou find traces of poison\nused in a battle. You sense\nits potency and decide not\nto get too close to it.^000000	^3355FF你發現戰鬥中使用過的毒的痕跡。\n你察覺到它的毒性很強，決定不要太靠近。^000000
+say	^3355FFYou find traces of poison\nused in a battle. A feeling\nof acute dizziness overcomes\nyou after examining the scene.^000000	^3355FF你發現戰鬥中使用過的毒的痕跡。\n檢查現場後，你感到一陣強烈的暈眩。^000000
+say	^3355FFThere are traces of a battle\nthat seem to be leading in\ndifferent directions. From the\npeculiar smell that permeates\nthe area, it seems that some\nkind of lethal poison was used.^000000	^3355FF這裡有戰鬥的痕跡，似乎往不同方向延伸。\n從瀰漫在這一帶的奇特氣味來看，\n似乎有人用了某種致命的毒。^000000
+say	^3355FFStill...\nThe trail of this\nbattle decidedly\nheads southward.^000000	^3355FF不過……\n這場戰鬥的痕跡\n明確地往南延伸。^000000
+say	^3355FFYou find signs of\na heated pursuit\nthat head south.	^3355FF你發現激烈追逐的跡象，\n一路往南。
+say	^3355FFThere are signs\nthat many people\nhave traveled through\nthis particular area.^000000	^3355FF有跡象顯示\n很多人曾經過這一帶。^000000
+say	^3355FFYou've found traces\nof the pursuit which\ncontinue eastward.^000000	^3355FF你發現追逐的痕跡\n繼續往東延伸。^000000
+say	^3355FFThese traces of\nthe pursuit lead\ntowards the east.^000000	^3355FF這些追逐的痕跡\n通往東邊。^000000
+say	^3355FFThese look like\ntraces of some kind\nof pursuit or battle, but\nyou can't really tell for sure.^000000	^3355FF這看起來像是某種追逐或戰鬥的痕跡，\n但你無法確定。^000000
+say	^3355FFYou examine these traces\nand notice that one set of\nfootprints looks almost too\npronounced, as if it had been\nmade for somebody to find.^000000	^3355FF你檢查這些痕跡，\n發現有一組腳印明顯得過頭，\n就像是故意要讓人發現似的。^000000
+say	^3355FFIt's a very\nstrange looking\nset of footprints.^000000	^3355FF這是一組\n看起來非常奇怪的腳印。^000000
+say	^3355FFFrom these traces,\nyou see that another\nset of footprints has\nbeen added. It looks like\nsomeone else got involved.\nThese prints are distinctly\nclearer and much smaller.^000000	^3355FF從這些痕跡來看，\n又多了一組腳印。\n似乎有別人捲了進來。\n這組腳印明顯清楚許多，\n也小得多。^000000
+say	^3355FFFrom these traces,\nyou see that another\nperson has gotten involved\nin this heated scuffle.^000000	^3355FF從這些痕跡來看，\n又有一個人捲入了這場激烈的扭打。^000000
+say	^3355FFThe traces of the battle\nnow split and head towards\nthe north and south. However,^000000	^3355FF戰鬥的痕跡在這裡分成往北和往南兩路。\n不過，^000000
+say	^3355FFthere is a puddle of strong poison that you must neutralize before you can investigate this scene.^000000	^3355FF這裡有一灘劇毒，必須先中和掉，\n才能調查這個現場。^000000
+say	^3355FFFortunately, you can\ntemporarily nullify the\npoison by using one\nof your Green Potions.^000000	^3355FF幸好，你可以用一瓶綠色藥水\n暫時讓毒失效。^000000
+menu	Use Green Potion.	使用綠色藥水。
+menu	Don't use it.	不使用。
+say	^3355FFThe poison weakens\nand some of it evaporates,\nrevealing a piece of cloth that\nwas hidden in that puddle.^000000	^3355FF毒性減弱，部分蒸發了，\n露出藏在那灘毒液裡的一塊布。^000000
+menu	Don't investigate.	不調查。
+menu	Investigate.	調查。
+say	[{*}]\nA piece of cloth\nis nothing to be\nconcerned about.	[{*}]\n一塊布而已，\n沒什麼好在意的。
+say	[{*}]\nHey... There's\nblood on this cloth\nand some writing on\nit that I can't recognize.\nHopefully, this'll provide\nsome sort of clue to all this?	[{*}]\n咦……這塊布上有血跡，\n還寫著一些我看不懂的字。\n希望這能成為整件事的線索？
+say	^3355FFYou take the piece\nof cloth from the puddle\nof poison and keep it with you.^000000	^3355FF你從毒液中拿起那塊布，收在身上。^000000
+say	[{*}]\nHmm...\nIt'll probably be\nfaster if I follow this\ntrail, rather than stop to\ninvestigate this scene.	[{*}]\n嗯……\n比起停下來調查這個現場，\n跟著痕跡走可能比較快。
+say	^3355FFYou can't find\nanything else here,\naside from the traces\nthat split and lead both\nnorthward and southward.^000000	^3355FF除了分成往北和往南兩路的痕跡之外，\n這裡找不到其他東西。^000000
+say	^3355FFThese footprints\nlook like they're\nheading towards the\nnorth from the south.\nBut you can't really\nbe sure just yet.^000000	^3355FF這些腳印看起來\n是從南邊往北邊走的。\n不過現在還無法確定。^000000
+say	^3355FFThe trail here looks pretty\nmuddled, since it looks like\nthey battled here for quite a\nwhile. But the footprints are\ndefinitely heading south.^000000	^3355FF這裡的痕跡相當凌亂，\n似乎在這裡打了好一陣子。\n不過腳印肯定是往南走的。^000000
+say	^3355FFThere are two\ndistinct sets of\nfootprints in this\narea, but they don't\nhold any significance\nright about now.^000000	^3355FF這一帶有兩組明顯的腳印，\n但現在看來沒有什麼特別的意義。^000000
+say	^3355FFAround here, it\nlooks like there are\nonly two sets of footprints.\nWhat happened to the other\nset that you found earlier?^000000	^3355FF這附近似乎只有兩組腳印。\n你之前發現的另一組腳印怎麼了？^000000
+say	^3355FFFrom the evidence\nthat you've found here,\nit looks like the battle\ninvolves only two people\nfrom this point onward.^000000	^3355FF從這裡找到的證據來看，\n從這裡開始，\n戰鬥似乎只剩兩個人。^000000
+say	^3355FFTraces of some\nsort of battle are\nscattered all over\nthis particular area.^000000	^3355FF這一帶到處散落著\n某種戰鬥的痕跡。^000000
+say	^3355FFYou follow the trail\nand although traces from\nthe north and southeast mix\ntogether, it looks like the battle continues towards the east.\nBut you should check this\nspot a little bit more...^000000	^3355FF你沿著痕跡走，\n雖然北邊和東南邊來的痕跡混在一起，\n但戰鬥似乎繼續往東進行。\n不過你應該再仔細檢查一下這個地點……^000000
+say	^3355FFAfter investigating this\narea more thoroughly,\nyou find another piece of\ncloth stained with blood.\nYou decide to keep it with\nyou, hoping that it will\nprovide more clues.^000000	^3355FF更仔細地調查這一帶後，\n你又找到一塊沾血的布。\n你決定把它收好，希望能提供更多線索。^000000
+say	^3355FFYou don't find anything,\nbut you still can't shake\nthe feeling that there is\nsome important clue that\nyou have to find here. It won't hurt to keep investigating here.^000000	^3355FF你什麼都沒找到，\n但還是擺脫不了這裡有重要線索的感覺。\n繼續調查這裡也無妨。^000000
+say	^3355FFYou better continue\nfollowing this trail\nwhich leads westward.^000000	^3355FF你最好繼續跟著\n往西延伸的痕跡走。^000000
+say	^3355FFThere are signs\nshowing that a lot\nof people were in\nthis area earlier.^000000	^3355FF有跡象顯示\n先前有很多人在這一帶。^000000
+say	^3355FFThe lead set of footprints,\nprobably belonging to the one\nwho was being pursued, look\nmore erratic, as if exhaustion\nand desperation were setting in. These traces lead to the west.^000000	^3355FF最前面那組腳印，\n大概是被追的人留下的，\n看起來越來越凌亂，\n像是疲憊和絕望開始襲來。\n這些痕跡通往西邊。^000000
+say	^3355FFThe trail from\nthis point heads\ntowards the west.^000000	^3355FF痕跡從這裡\n往西邊延伸。^000000
+say	^3355FFFollowing the\ntrail, you see signs\nthat blood was spilled\nin this area. It looks like\nsomeone was injured\npretty badly around here.^000000	^3355FF沿著痕跡走，\n你發現這一帶有血跡。\n看來有人在這附近受了重傷。^000000
+say	^3355FFSince someone involved\nin this conflict was bleeding,\nfurther traces of this pursuit\nmight be easier to find now.^000000	^3355FF既然這場衝突中有人在流血，\n接下來追逐的痕跡可能會比較好找。^000000
+say	^3355FFThese traces lead\nnorthward and it looks\nlike whoever is doing\nthe chasing is getting\nmuch closer to his prey.^000000	^3355FF這些痕跡往北延伸，\n追捕的人似乎離獵物越來越近了。^000000
+say	^3355FFThe trail of this\npursuit now leads\ntowards the north.^000000	^3355FF這場追逐的痕跡\n現在往北邊延伸。^000000
+say	A large group of people seem to have gone by.	似乎有一大群人經過這裡。
+say	^3355FFJudging from these\ntraces, it looks like\neven more people have\njoined the battle which\nnow seems to be leading\nin the southwest direction.^000000	^3355FF從這些痕跡判斷，\n似乎有更多人加入了戰鬥，\n現在似乎往西南方延伸。^000000
+say	^3355FFIt looks like\nthe battle heads\ntowards the southwest\nfrom this particular point.^000000	^3355FF從這個地點開始，\n戰鬥似乎往西南方進行。^000000
+say	^3355FFIn this area, it looks\nlike even more people\njoined in this battle and\nthe pursuit clearly heads\ntowards the south.^000000	^3355FF在這一帶，\n似乎有更多人加入了戰鬥，\n追逐明顯往南邊進行。^000000
+say	^3355FFThe trail of\nthis battle heads\ntowards the south.^000000	^3355FF這場戰鬥的痕跡\n往南邊延伸。^000000
+say	^3355FFThis area is clearly\nmarked with signs\nof a violent battle, with\ntraces of poison strewn\nall over the ground.^000000	^3355FF這一帶明顯有激烈戰鬥的跡象，\n地上到處散落著毒的痕跡。^000000
+menu	Continue following the traces.	繼續追蹤痕跡。
+menu	Further investigate the area.	進一步調查這一帶。
+say	^3355FFYou examine the\ntrail, but can't really\ndiscern the direction\nin which the battle\ncontinues...^000000	^3355FF你檢查了痕跡，\n但無法分辨戰鬥是往哪個方向繼續……^000000
+say	^3355FFYou find a bunch of\ntraps that use different\nkinds of poison. The ones\nthat have been set off are\nmixed with the ones which\nhaven't been triggered.^000000	^3355FF你發現一堆使用各種毒的陷阱。\n已經觸發的和還沒觸發的混在一起。^000000
+say	^3355FFOne trap in particular\nstands out to you more\nthan the rest. Perhaps\nyou should pour some\nGreen Potion on it to\nneutralize it first.^000000	^3355FF其中一個陷阱特別引起你的注意。\n也許你應該先倒一些綠色藥水上去，\n把它中和掉。^000000
+menu	Pour Green Potion.	倒綠色藥水。
+menu	Don't use Green Potion.	不使用綠色藥水。
+say	^3355FFUnfortunately, you\ndon't have a Green\nPotion that you can\nuse to pour on this trap...^000000	^3355FF可惜你沒有綠色藥水\n可以倒在這個陷阱上……^000000
+say	^3355FFPouring that\nGreen Potion didn't\nreally make anything\nhappen. Perhaps you\nshould try something else.^000000	^3355FF倒了綠色藥水，\n但什麼事也沒發生。\n也許你該試試別的東西。^000000
+say	[{*}]\nI guess...\nI'll try investigating\nthis area a little more?	[{*}]\n我想……\n再多調查一下這一帶吧？
+say	^3355FFBy sheer accident,\nyou set off one of\nthe traps in the area.^000000	^3355FF你不小心觸發了\n這一帶的一個陷阱。^000000
+say	^3355FFYou try grinding\na Green Herb and\nsprinkling it on the\ntrap and then place\na Red Gemstone on it.\nThe gem glows and\nslowly melts away...^000000	^3355FF你試著把綠色藥草磨碎，\n撒在陷阱上，\n再把紅色魔力礦石放上去。\n礦石發出光芒，慢慢融化了……^000000
+say	^3355FFAlthough you don't\nfully understand the\nscience of using poisons\nor antidotes, you managed\nto successfully dismantle\nthe trap. Now you can safely\ncheck what might be inside.^000000	^3355FF雖然你不太懂用毒或解毒的學問，\n但還是成功拆除了陷阱。\n現在可以安全地檢查裡面有什麼了。^000000
+say	^3355FFYou should try to\ndismantle this trap\nby using other catalysts\nrelated to the curing or\nuse of poison. You do have\na Green Herb on you, so you\ntry sprinkling it on the trap.^000000	^3355FF你應該試著用其他和解毒或用毒有關的催化劑\n來拆除這個陷阱。\n你身上剛好有綠色藥草，\n於是試著撒在陷阱上。^000000
+say	^3355FFHowever, nothing\nhappens. It seems that\nyou need another catalyst\nin addition to the Green Herb\nthat you have in order to\ndismantle this trap.^000000	^3355FF不過，什麼事也沒發生。\n看來除了身上的綠色藥草，\n還需要另一種催化劑才能拆除這個陷阱。^000000
+say	^3355FFYou should try to\ndismantle this trap\nby using other catalysts\nrelated to the curing or use\nof poison. You do have a\nRed Gemstone, so you grind\nit and sprinkle it on the trap.^000000	^3355FF你應該試著用其他和解毒或用毒有關的催化劑\n來拆除這個陷阱。\n你身上剛好有紅色魔力礦石，\n於是把它磨碎撒在陷阱上。^000000
+say	^3355FFHowever, nothing\nhappens. It seems that\nyou need another catalyst to\nuse with the Red Gemstone\nthat you have in order to\ndismantle this trap.^000000	^3355FF不過，什麼事也沒發生。\n看來除了身上的紅色魔力礦石，\n還需要另一種催化劑才能拆除這個陷阱。^000000
+say	^3355FFYou should try to\ndismantle this trap\nby using other catalysts\nrelated to the curing or\nuse of poison. But what\nitems should you bring?^000000	^3355FF你應該試著用其他和解毒或用毒有關的催化劑\n來拆除這個陷阱。\n不過該帶什麼道具來呢？^000000
+say	^3355FFInside the dismantled\ntrap, you find another\npiece of strange cloth\nthat's stained with blood.\nYou take it with you in\nhopes that it provides\nsome kind of evidence.^000000	^3355FF在拆除的陷阱裡，\n你又找到一塊沾血的奇怪布料。\n你把它帶在身上，希望能當作某種證據。^000000
+say	^3355FFYou examine the area\na little further and guess\nthat the battle might head\ntowards the south.^000000	^3355FF你再稍微調查一下這一帶，\n推測戰鬥可能往南邊進行。^000000
+say	^3355FFThere are signs\nthat a large group\nof people have been in\nthis area for some reason.^000000	^3355FF有跡象顯示\n有一大群人因為某種原因來過這一帶。^000000
+say	^3355FFThese traces lead\nto the edge of the cliff.\nmarking the end of the trail.\nApparently, the one who was\nbeing chased met his fate here.^000000	^3355FF這些痕跡通往懸崖邊，\n痕跡到此為止。\n看來被追的人就是在這裡迎來了命運。^000000
+say	^3355FFThere are many footprints\nleading to the edge of the\ncliff and all of them leave\nthis scene, save for the set\nof footprints that distinctly\nbelong to the person who\nwas pursued all this time...^3355FF	^3355FF有很多腳印通往懸崖邊，\n而且全都離開了現場，\n只有那組明顯屬於一路被追的人的腳印除外……^3355FF
+say	^3355FFIt looks like you've\nlearned all that you can\nfrom this investigation. You\nbetter return and report your\nfindings to Yierhan soon.^000000	^3355FF看來這次調查能知道的你都知道了。\n最好盡快回去向伊爾漢報告你的發現。^000000
+say	^3355FFThis is the end\nof the trail. There\naren't any more traces\nof the battle left to find.^000000	^3355FF痕跡到此為止。\n再也找不到任何戰鬥的痕跡了。^000000
+say	- Mage Job Change -	- 魔法師轉職 -
+say	[Mana]	[瑪娜]
+say	You're not ready for\nany of the training I have\nto offer. You'll have to train\nsome more and become\na Mage first. Alright, dear?	你還沒準備好接受我的訓練。\n你得再多修行，先成為魔法師才行。\n好嗎，親愛的？
+say	You know, sometimes\nother jobs might look a\nlittle better in some battle\nsituations, but always have\npride in yourself. Not just\nanyone can do what you do~	你知道嗎，在某些戰鬥情況下，\n其他職業有時候看起來好像比較好，\n但永遠要對自己感到驕傲。\n你做得到的事，可不是誰都辦得到的～
+say	Although I offer magic\ntraining, it's not very helpful\nif you're already experienced\nin the use of magic. I'm sorry,\nbut you'll have to rely on your\nown self to hone your skills.	雖然我提供魔法訓練，\n但如果你已經很會用魔法，那就沒什麼幫助了。\n很抱歉，你得靠自己磨練技能了。
+say	Ah, welcome~\nMy name is Mana,\na trainer in charge\nof new recruits in the\nMage Guild. That means\nI'm responsible for you~	啊，歡迎～\n我叫瑪娜，\n是魔法師公會負責新人的訓練員。\n也就是說，我負責照顧你喔～
+say	[Mana]\nI've only been doing\nthis for just a little while,\nbut I'm here to help you if\nyou want to learn more on\nthe basics of the Mage job.	[瑪娜]\n我才剛開始做這份工作沒多久，\n不過如果你想多學一些魔法師的基礎，\n我會在這裡幫你。
+menu	Will you teach me?	你願意教我嗎？
+menu	Perhaps later...	也許晚點吧……
+say	[Mana]\nOf course!\nAnd don't worry,\neveryone is a beginner\nat one point or another.\nYou can only get better!	[瑪娜]\n當然好！\n別擔心，每個人都曾經是新手。\n你只會越來越好！
+say	[Mana]\nWell, I guess\nit'll all work out.\nBut I look forward\nto meeting you again\nif you decide that you\ndo want some instruction~	[瑪娜]\n嗯，我想總會有辦法的。\n如果你決定想接受指導，\n我很期待再見到你喔～
+say	[Mana]\nAlright, let's begin with\na general description\nof our job, shall we?\nWhat exactly are Mages?	[瑪娜]\n好，我們先從這個職業的整體介紹開始吧？\n魔法師到底是什麼呢？
+say	[Mana]\nInstead of physical strength,\nMages use the power of the\nelements in battle. These are\n^ff0000Fire^000000, ^5C4033Earth^000000, ^93DB70Wind^000000, ^0000FFWater^000000.\nWe also have access to spells\nto spells with the ^CFB53BGhost^000000 property.	[瑪娜]\n魔法師不靠體力，\n而是用元素的力量戰鬥。\n元素有^ff0000火^000000、^5C4033地^000000、^93DB70風^000000、^0000FF水^000000。\n我們也能使用^CFB53B念^000000屬性的魔法。
+say	[Mana]\nNow, when an enemy has\nan elemental property, it will\nbe able to resist that element, but will be susceptible to others.\nThat's why knowing elemental properties is so important to us.	[瑪娜]\n當敵人具有某種屬性時，\n就能抵抗該屬性，但會怕其他屬性。\n所以了解屬性對我們來說非常重要。
+say	[Mana]\nListen carefully to these\nelemental relationships.\n^FF0000Fire^000000 is strong against Earth,\nbut is weak against Water.\n^5C4033Earth^000000 is strong against Wind,\nbut is weak against Fire.	[瑪娜]\n仔細聽好這些屬性關係。\n^FF0000火^000000剋地，但怕水。\n^5C4033地^000000剋風，但怕火。
+say	[Mana]\n^0000FFWater^000000 is strong against\nFire, but weak against Wind.\nFinally, ^93DB70Wind^000000 is strong against\nWater, but weak against Earth.	[瑪娜]\n^0000FF水^000000剋火，但怕風。\n最後，^93DB70風^000000剋水，但怕地。
+say	[Mana]\nI can't remember\nthe last time I've\nspoken so much in one\nsitting! I'm bushed, so it's\ntime for a break. But we'll\ncontinue this later, okay?	[瑪娜]\n我都不記得上次一口氣說這麼多話是什麼時候了！\n我累壞了，該休息一下。\n不過我們晚點再繼續，好嗎？
+say	Are you ready\nto continue our\ndiscussion on the\nelemental properties?	準備好繼續討論屬性了嗎？
+say	[Mana]\nYou should know that\neach monster has an\nelemental property and that\nthere are different levels for\nall of these elements. It's\nimportant to understand this...	[瑪娜]\n你要知道，每隻魔物都有屬性，\n而且每種屬性都有不同的等級。\n了解這一點很重要……
+say	[Mana]\nLet me explain to you\nall of the nuances of\neach element. Just ask\nme which specific element\nyou'd like to learn more about.	[瑪娜]\n讓我跟你解釋每種屬性的細微差異。\n想多了解哪種屬性，問我就行了。
+say	[Mana]\nIn other words, even the same properties\nhave different features that must be considered.\nI will explain the properties now.	[瑪娜]\n換句話說，即使是相同的屬性，\n也有不同的特性需要考慮。\n現在我來解釋各種屬性。
+menu	^ff0000Fire^000000	^ff0000火^000000
+menu	^5C4033Earth^000000	^5C4033地^000000
+menu	^93DB70Wind^000000	^93DB70風^000000
+menu	^0000FFWater^000000	^0000FF水^000000
+menu	^CFB53BGhost^000000	^CFB53B念^000000
+say	[Mana]\nMonsters with the ^ff0000Fire^000000\nproperty tend to have strong\nattacks. Since we Mages are\nphysically weaker, even slight\nhits from these monsters can\nbe extremely damaging to us.	[瑪娜]\n^ff0000火^000000屬性的魔物通常攻擊力很強。\n我們魔法師身體比較虛弱，\n就算被這些魔物輕輕打到，也可能受到重創。
+say	[Mana]\nSo if we have to fight\nmonsters with the ^FF0000Fire^000000\nproperty on our own, we\ncan use Frost Diver to\nfreeze them in their tracks.	[瑪娜]\n所以如果得獨自對付^FF0000火^000000屬性的魔物，\n可以用冰凍術把牠們凍在原地。
+say	[Mana]\nBut if we use Fire\nproperty skills on Fire\nmonsters, we'd do little to no\ndamage and that's not good.	[瑪娜]\n不過如果對火屬性魔物使用火屬性技能，\n幾乎造成不了傷害，那可不好。
+say	[Mana]\nFor reference, our Fire\nproperty skills are Sight,\nFire Bolt, Fire Ball and Fire\nWall. Ooh, let me tell you\na little more about Fire Wall.	[瑪娜]\n順帶一提，我們的火屬性技能有火狩、\n火箭術、火球術和火焰之壁。\n喔，讓我多跟你講講火焰之壁。
+say	[Mana]\nFire Wall is very distinctive\nin that it can be used up to\n3 times on one screen. Any\nmonsters that run into it will\nget damaged, then move away\nin the opposite direction.	[瑪娜]\n火焰之壁很特別，\n同一個畫面最多可以使用 3 次。\n撞上它的魔物都會受到傷害，\n然後往反方向退開。
+say	[Mana]\nBut if an Undead monster\nruns into a Fire Wall, it's \nonly slightly injured and the\nFire Wall won't necessarily\nblock its approach. So beware!	[瑪娜]\n不過，如果是不死系魔物撞上火焰之壁，\n只會受到一點傷，\n火焰之壁也不一定擋得住牠。\n所以要小心！
+say	[Mana]\nAlright, ^5C4033Earth^000000 property\nmonsters usually have\ngood targeting, so even\nif your Dodge Rate is high,\nyou might find it hard to\nevade all of their attacks.	[瑪娜]\n好，^5C4033地^000000屬性的魔物通常命中率很高，\n所以就算你的迴避率很高，\n也可能很難躲開牠們所有的攻擊。
+say	[Mana]\nWhen dealing with these\nmonsters, use Fire property\nspells. Fire Wall is usually\npretty effective, since it'll\nstop the monster and also\ncause some good damage.	[瑪娜]\n對付這些魔物時，要用火屬性魔法。\n火焰之壁通常相當有效，\n因為它能擋住魔物，還能造成不錯的傷害。
+say	[Mana]\nIt's also handy to know\nthat when you use Stone\nCurse on a monster, that\nmonster becomes Earth\nproperty while the spell\nis in effect. Cool, huh?	[瑪娜]\n還有一點很好用：\n對魔物使用石化術時，\n魔物在效果期間會變成地屬性。\n很酷吧？
+say	[Mana]\nSo if you use Stone Curse,\na good strategy would be to\nuse Fire property skills right\nafterwards, like Fire Bolt and\nFire Ball, to take advantage of\nthe monster's Earth property.	[瑪娜]\n所以使用石化術後，\n好的戰術是緊接著用火箭術、火球術等火屬性技能，\n利用魔物變成地屬性的弱點。
+say	[Mana]\nNow, don't be too surprised\nif you keep missing when you\nattack ^93DB70Wind^000000 property monsters.\nMost of them can avoid physical\nattacks really well because of\ntheir high Dodge Rates.	[瑪娜]\n攻擊^93DB70風^000000屬性魔物時老是打不中，\n也別太驚訝。\n牠們大多迴避率很高，很擅長閃避物理攻擊。
+say	[Mana]\nBut since we Mages\nmostly attack with our\nspells, we don't need to\nworry so much about that.\nStill, Wind monsters tend to\nbe pretty quick, so be careful.	[瑪娜]\n不過我們魔法師主要用魔法攻擊，\n所以不用太擔心這點。\n但風屬性魔物通常動作很快，要小心。
+say	[Mana]\nWhen it comes to attacking\nWind monsters, it'd be ideal\nto use Earth property skills.\nBut since only Wizards have\naccess to Earth property attacks,\nwe should settle for Fire skills.	[瑪娜]\n攻擊風屬性魔物時，最理想的是用地屬性技能。\n不過只有巫師能使用地屬性攻擊，\n所以我們只好用火屬性技能。
+say	[Mana]\nFire property skills might\nnot do a whole lot of damage,\nbut they'll have a greater effect than Wind or Water property skills, which would do very little or no damage at all to Wind monsters.	[瑪娜]\n火屬性技能也許造成不了太多傷害，\n但效果還是比風或水屬性技能好，\n那兩種對風屬性魔物幾乎沒有傷害。
+say	[Mana]\nJust so you know,\nthe ^93DB70Wind^000000 property skills\nthat we Mages can use are\nLighning Bolt and Thunder Storm.	[瑪娜]\n順帶一提，\n我們魔法師能用的^93DB70風^000000屬性技能\n是雷擊術和雷爆術。
+say	[Mana]\n^0000FFWater^000000 property monsters\ntend to have a lot of health,\nso they can take more damage\nthan other monsters, making\nbattles with them longer.	[瑪娜]\n^0000FF水^000000屬性的魔物通常體力很多，\n比其他魔物耐打，所以戰鬥會拖得比較久。
+say	[Mana]\nNow, remember how I said\nthat there are differing levels\nfor properties? Water property monsters are actually a bit more\nsensitive to damage from their opposing element at higher levels.	[瑪娜]\n還記得我說過屬性有不同的等級嗎？\n屬性等級越高的水屬性魔物，\n其實對剋制屬性的傷害更敏感。
+say	[Mana]\nIn other words, monsters\nthat are higher in level for\nthe Water property are going\nto take even more damage\nfrom Wind property attacks.	[瑪娜]\n換句話說，水屬性等級越高的魔物，\n受到風屬性攻擊時會受到更多傷害。
+say	[Mana]\nWater property skills\nin the Mage's repertoire\ninclude Cold Bolt and Frost\nDiver. These skills are very\neffective against Fire monsters.	[瑪娜]\n魔法師的水屬性技能有冰箭術和冰凍術。\n這些技能對火屬性魔物非常有效。
+say	[Mana]\nFrost Diver is special in\nthat it has the chance to\nactually freeze monsters.\nWhile monsters are frozen by\nFrost Diver, they're considered Water monsters. Interesting, huh?	[瑪娜]\n冰凍術很特別，有機率真的把魔物冰凍。\n被冰凍術凍住的魔物會被視為水屬性。\n很有趣吧？
+say	[Mana]\nNow, there aren't many\n^CFB53BGhost^000000 property monsters\naround. But if you do run into\nthem, go ahead and use your\nGhost property skills, which\nshould be effective.	[瑪娜]\n^CFB53B念^000000屬性的魔物並不多。\n不過要是遇到了，\n就用你的念屬性技能吧，應該會很有效。
+say	[Mana]\nThe Ghost property attacks\nthat we Mages can use are\nNapalm Beat and Soul Strike.\nThese skills generally tend\nto work pretty well, except on\nhigh Holy property monsters.	[瑪娜]\n我們魔法師能用的念屬性攻擊\n是心靈爆破和聖靈召喚。\n這些技能大致上都很好用，\n除了對高等級聖屬性魔物之外。
+say	[Mana]\nNow, the Safety Wall spell\nis sort of a Ghost property\nskill, but it's hard to classify. Casting Safety Wall creates\na barrier than protects against\nclose range physical attacks.	[瑪娜]\n暗之障壁算是一種念屬性技能，\n但很難歸類。\n施放暗之障壁會產生一道屏障，\n抵擋近距離的物理攻擊。
+say	[Mana]\nHowever, this barrier only\nfits one person and doesn't\nshield against long range\nattacks or strong property\nattacks, so be really careful!	[瑪娜]\n不過這道屏障只能容納一個人，\n也擋不住遠距離攻擊或強力的屬性攻擊，\n所以要非常小心！
+say	[Mana]\nAre you sure that you've\nheard enough about the\nnuances of the elemental\nproperties? Because if you're\nready, we'll cover some new\nmaterial for you to learn.	[瑪娜]\n你確定屬性的細節都聽夠了嗎？\n準備好的話，我們就來學新的內容。
+menu	W-wait, not yet!	等、等一下，還沒！
+menu	I'm ready to go on.	我準備好繼續了。
+say	[Mana]\nAlrighty, we'll\nmove on to the next\nsubject then. Ho ho ho~!	[瑪娜]\n好囉，那我們就進入下一個主題吧。\n呵呵呵～！
+say	I know that the concept\nof properties might be\nconfusing now, but over\ntime you'll get the hang\nof it. Now it's time to talk\nabout magic skills in depth~	我知道屬性的概念現在可能還有點混亂，\n不過久了你就會上手的。\n現在來深入談談魔法技能吧～
+say	[Mana]\nNow, the most basic magic\nattack spells are Fire Bolt,\nCold Bolt, Lightning Bolt and\nNapalm Beat. Learning these\nenables Mages to learn their\nmore advanced skills.	[瑪娜]\n最基本的魔法攻擊是火箭術、冰箭術、\n雷擊術和心靈爆破。\n學會這些，魔法師才能學更高階的技能。
+say	[Mana]\nIncreasing the levels of\nthese skills not only opens\naccess to other spells, but\nthe damage of those basic\nattack skills is also increased.	[瑪娜]\n提升這些技能的等級，\n不只能學到其他魔法，\n這些基本攻擊技能的傷害也會提高。
+say	[Mana]\nOther skills that are\nbasic to the Mage class\nare Sight, Stone Curse and\nIncrease SP Recovery. They're\nnot really attack spells, but are useful in certain situations.	[瑪娜]\n魔法師的其他基本技能還有火狩、石化術和禪心。\n它們不算是攻擊魔法，\n但在某些情況下很有用。
+say	[Mana]\nSight is used to\nreveal enemies that\nare hiding. Keep in\nmind that this skill's\nrange doesn't go too far.	[瑪娜]\n火狩是用來揭露躲起來的敵人。\n要記住，這個技能的範圍不太大。
+say	[Mana]\nStone Curse has the chance\nto curse a target, temporarily\nimmobilizing it and making it\n^5C4033Earth^000000 property. However, each\nattempt to cast Stone Curse\nrequires 1 Red Gemstone.	[瑪娜]\n石化術有機率詛咒目標，\n讓它暫時無法行動，並變成^5C4033地^000000屬性。\n不過每次施放石化術都需要 1 個紅色魔力礦石。
+say	[Mana]\nIncrease SP Recovery is\na passive skill which helps\nyou recover more SP while sitting down to rest. It doesn't directly affect battle, but having more SP is always better.	[瑪娜]\n禪心是被動技能，\n能讓你坐下休息時恢復更多 SP。\n雖然不會直接影響戰鬥，但 SP 越多總是越好。
+say	[Mana]\nWell, I feel like I've\nexplained the basic spells\nenough. Now, before I talk\nabout our advanced skills,\nthere's an assignment I want\nyou to complete for training.	[瑪娜]\n嗯，基本魔法我想已經解釋得差不多了。\n在講高階技能之前，\n我想請你完成一項修行作業。
+say	[Mana]\nIf you head west from\nhere, you'll find a big bridge\nbridge where you can encounter\nthese monsters called Pupa.\nPupa don't move and can't\nattack to save their lives.	[瑪娜]\n從這裡往西走，會看到一座大橋，\n在那裡可以遇到叫做蟲蛹的魔物。\n蟲蛹不會移動，\n而且完全不會攻擊。
+say	[Mana]\nHunt these Pupa\nuntil you've collected\n10 Chrysalis from them.\nThen bring them to me, okay?	[瑪娜]\n去獵這些蟲蛹，\n收集 10 個蛹殼，\n然後拿來給我，好嗎？
+say	Ah, you're back?\nLet's see if you gathered\nall 10 Chrysalis from hunting\nall of those Pupa. Hmmmm...	啊，你回來了？\n讓我看看你有沒有從蟲蛹身上\n收集到 10 個蛹殼。嗯嗯嗯……
+say	So...\nDid you get\n10 Chrysalis\nfrom hunting Pupa\nlike I asked? I hope so...\nBecause I'm going to check~	所以……\n你有照我說的，\n從蟲蛹身上拿到 10 個蛹殼嗎？\n希望有……\n因為我要檢查囉～
+say	Aw, you don't\nhave enough of\nthem yet. Head west\nfrom here and hunt Pupa\nto get more Chrysalis, okay?\nFor now, I'll just heal you up.	哎呀，你的還不夠。\n從這裡往西走，去獵蟲蛹，\n多拿一些蛹殼吧，好嗎？\n現在我先幫你治療一下。
+say	Whoa, you need\nmore than just this.\nI know you can do it...\nPupas are completely\ndefenseless monsters!	哇，光這些可不夠。\n我知道你做得到的……\n蟲蛹可是完全沒有防備的魔物！
+say	...Nine, ten.\nAlright, you pass!\nBy now, you must be more\nused to using your skills, huh?\nAnyway, let me know when you're ready for the next lesson, okay?	……九、十。\n好，你及格了！\n現在你應該更習慣使用技能了吧？\n總之，準備好上下一堂課的時候跟我說，好嗎？
+say	Now I'll tell you\nwhat I know about the\nmore advanced Mage\nskills. Which one would\nyou like me to explain?	現在我來告訴你\n我對魔法師高階技能的了解。\n你想要我解釋哪一個？
+menu	Safety Wall	暗之障壁
+menu	Thunderstorm	雷爆術
+menu	Energy Coat	能量外套
+say	[Mana]\nSoul Strike is a ^CFB53BGhost^000000\nproperty skill that you can\nlearn after increasing the\nNapalm Beat skill up to\na certain level. It attacks\nwith ancient spiritual power~	[瑪娜]\n聖靈召喚是^CFB53B念^000000屬性技能，\n把心靈爆破練到一定等級後就能學。\n它能用古老的靈力攻擊喔～
+say	[Mana]\nAs you train in the use\nof Soul Strike and increase\nthat skill's level, it will grow in strength and you'll be able\nto cast it much more quickly.	[瑪娜]\n隨著你練習使用聖靈召喚、提升技能等級，\n它的威力會越來越強，\n施放速度也會快很多。
+say	[Mana]\nYou can learn Safety Wall\nafter training in the use of\nNapalm Beat and Soul Strike.\nSafety Wall protects against\nmost close range attacks.	[瑪娜]\n練過心靈爆破和聖靈召喚後，\n就能學暗之障壁。\n暗之障壁能抵擋大部分的近距離攻擊。
+say	[Mana]\nHowever, Safety Wall\nhas a time duration and\ncan only protect from a\ncertain number of attacks,\ndepending on the level of the\nSafety Wall skill that you use.	[瑪娜]\n不過暗之障壁有持續時間，\n而且只能抵擋一定次數的攻擊，\n次數依你使用的暗之障壁等級而定。
+say	[Mana]\nFire Ball is a ^FF0000Fire^000000\nproperty skill that you\ncan learn after training\nin the use of Fire Bolt.	[瑪娜]\n火球術是^FF0000火^000000屬性技能，\n練過火箭術後就能學。
+say	[Mana]\nFire Ball can actually\ninflict damage on multiple\nenemies if they are within\nthe range of the skill. Make\ngood use of the destructive\npower of the Fire Ball!	[瑪娜]\n火球術能對技能範圍內的多個敵人造成傷害。\n好好利用火球術的破壞力吧！
+say	[Mana]\nFrost Diver is a ^0000FFWater^000000\nproperty skill that can be\nlearned after increasing\nthe Cold Bolt skill to\na certain level.	[瑪娜]\n冰凍術是^0000FF水^000000屬性技能，\n把冰箭術練到一定等級後就能學。
+say	[Mana]\nFrost Diver will damage\nenemies and has the chance\nto freeze them as well. Once\nfrozen, the monster will be\nconsidered to be a Water\nproperty creature.	[瑪娜]\n冰凍術會對敵人造成傷害，\n還有機率把敵人冰凍。\n魔物一旦被冰凍，就會被視為水屬性生物。
+say	[Mana]\nNow, as you increase\nthe level of the Frost Diver\nskill, its damage and chance\nof freezing monsters will also\nincrease. Pretty dangerous, eh? ^FFFFFFkamenriderblack^000000	[瑪娜]\n隨著冰凍術的等級提升，\n傷害和冰凍魔物的機率也會提高。\n很危險吧？^FFFFFFkamenriderblack^000000
+say	[Mana]\nThunderstorm is a\n^93DB70Wind^000000 property skill\nthat you can learn after\nincreasing the Lightning\nBolt skill to a certain level.	[瑪娜]\n雷爆術是^93DB70風^000000屬性技能，\n把雷擊術練到一定等級後就能學。
+say	[Mana]\nThunderstorm is similar\nto Fire Ball in that it can\nattack multiple enemies\nwithin a certain range.\nIt's an incredibly potent\nground targeting attack.	[瑪娜]\n雷爆術和火球術很像，\n能攻擊一定範圍內的多個敵人。\n是威力強大的地面指定攻擊。
+say	[Mana]\nFire Wall is a ^FF0000Fire^000000\nproperty skill that can\nbe learned after training\nin the use of Fire Ball and\nSight. Unlike other skills,\nFire Wall targets an area.	[瑪娜]\n火焰之壁是^FF0000火^000000屬性技能，\n練過火球術和火狩後就能學。\n和其他技能不同，火焰之壁是以區域為目標。
+say	[Mana]\nSo you can place\na Fire Wall in locations\nwhere you think the enemy\nwill move towards. And it's\nespecially useful when\nmonsters approach you!	[瑪娜]\n所以你可以在你認為敵人會經過的位置\n放置火焰之壁。\n魔物朝你逼近時特別好用！
+say	[Mana]\nSo if you can use\nFire Well strategically\nand effectively, it can\nbe a very powerful skill~	[瑪娜]\n所以只要能有策略、有效地使用火焰之壁，\n它就會是非常強大的技能～
+say	[Mana]\nEnergy Coat is, well,\na unique skill that you\ncan't just learn on your own.\nYou'll have to ask Blizardis\ninside the Mage Guild to\nteach you how to use it.	[瑪娜]\n能量外套嘛，是個獨特的技能，\n沒辦法自己學會。\n你得去魔法師公會裡\n請布利札迪斯教你怎麼用。
+say	[Mana]\nIf you do decide to\nlearn Energy Coat, I'm\nsure Blizardis will tell\nyou all you need to know.	[瑪娜]\n如果你決定要學能量外套，\n我相信布利札迪斯會把你需要知道的都告訴你。
+say	[Mana]\nDid you understand\nall of that? Good, because\nnow I have a mission to give\nyou on behalf of the Mage\nGuild. When you're ready for\nbriefing, talk to me, okay?	[瑪娜]\n這些你都懂了嗎？很好，\n因為現在我要代表魔法師公會交給你一項任務。\n準備好聽簡報的時候再跟我說，好嗎？
+say	[Mana]\nOh, and please take\nthis. It's a present for\nyou to help you in your\ntraining. I hope it comes\nin handy when fighting...	[瑪娜]\n喔，還有請收下這個。\n這是幫助你修行的禮物。\n希望戰鬥時能派上用場……
+say	Oh good, you're back.\nLet me tell you about\nyour mission. Recently,\nsomething has happened in\nMorocc and the Thief Guild\nis requesting our assistance.	太好了，你回來了。\n我來跟你說明任務吧。\n最近夢羅克出了點事，\n盜賊公會向我們請求協助。
+say	[Mana]\nIt's not mandatory\nfor you to do this, but\nyou will be compensated\nfor your efforts and we'll\ngive you some support.\nSo what do you think?	[瑪娜]\n這不是強制的，\n不過你會得到相應的報酬，\n我們也會給你一些支援。\n你覺得怎麼樣？
+menu	I'll do it.	我願意做。
+menu	Sorry, but...	抱歉，不過……
+say	[Mana]\nGreat! Alright,\nI'll send you straight\nto Morocc, then. Once you\nget there, go to the front\nof the Morocc Pyramid and\nspeak to Yierhan. Thanks~	[瑪娜]\n太好了！那麼，\n我直接送你去夢羅克。\n到了之後，去夢羅克金字塔前面\n找伊爾漢談談。謝謝你～
+say	[Mana]\nOh, and when you're\ndone with what Yierhan\nhas you do, come back\nand report to me, okay?	[瑪娜]\n喔，等你完成伊爾漢交代的事，\n記得回來向我報告，好嗎？
+say	[Mana]\nMmm...?\nOh, I see. Well, if\nyou happen to change\nyour mind, come back\nand ask me later, okay?	[瑪娜]\n嗯……？\n喔，我明白了。\n如果你改變心意，\n之後再來問我吧，好嗎？
+say	I don't know\nwhat kind of work\nYierhan has in store\nfor you, but hopefully\nit won't be too difficult.	我不知道伊爾漢\n為你準備了什麼樣的工作，\n希望不會太難。
+say	Yierhan just sent me\na message, saying that\nyou've done a great job in\ncompleting your mission.\nVery nice work, {*}~	伊爾漢剛傳訊息給我，\n說你出色地完成了任務。\n做得非常好，{*}～
+say	[Mana]\nIt seems like there are\ntwo secret organizations\ninvolved in all of this dirty\nbusiness. Why would they\nbe working together?	[瑪娜]\n看來這一連串骯髒的勾當，\n牽涉到兩個秘密組織。\n他們為什麼會合作呢？
+say	[Mana]\nWell, in any case...\nThis is some pretty\nmajor business that\nI guess the higher-ups\nwill handle, so you don't\nneed to worry about it for now.	[瑪娜]\n嗯，不管怎樣……\n這是件相當重大的事，\n我想會由上頭的人處理，\n所以你現在不用擔心。
+say	[Mana]\nPlease take this as\na little reward for helping\nout both of our guilds. Once\nagain, thanks very much~	[瑪娜]\n請收下這份小小的報酬，\n感謝你幫了我們兩個公會。\n再次非常謝謝你～
+say	So...\nIt looks like something is\ngoing on in the Rune-Midgarts\nKingdom for sure. No wonder\nall the guilds are so busy...	所以……\n盧恩-米德加茲王國肯定發生了什麼事。\n難怪所有公會都這麼忙……
+say	[Mana]\nAnyway, please \nkeep up the good\nwork. And, um, is\nYierhan doing well?	[瑪娜]\n總之，請繼續努力。\n還有，呃，伊爾漢還好嗎？
+say	You seem to be well\nexperienced now and there\nisn't anything else that I can\nreally teach you. Now it's up\nto you to find ways to master\nthe ways of magic on your own.	你現在似乎已經很有經驗了，\n我也沒什麼能教你的了。\n接下來就要靠你自己\n找出精通魔法之道的方法了。

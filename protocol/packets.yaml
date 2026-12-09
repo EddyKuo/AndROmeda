@@ -1,0 +1,340 @@
+# Packet table: the one place a packet's layout is written down.
+#
+# tools/datagen/gen_packets.py turns it into ro_core/include/ro/packets_gen.hpp
+# and ro_core/src/packets_gen.cpp (both directions, for the client and a
+# future server; docs/development/ro-server-plan.md §3). Do not edit the
+# generated files: change this table and run
+#   python tools/datagen/gen_packets.py
+# ctest ro_packets_gen_fresh fails when they are out of date.
+#
+# PACKETVER 20260219 Main against rathena 1c3305835. Packet numbers are the
+# final registration after clif_packetdb.hpp + clif_shuffle.hpp (later
+# registrations override earlier ones); the layouts were checked live,
+# docs/research/server-research/m1b-packets-20260219.md.
+#
+# Field types:
+#   u8 u16 u32 i16 i32 i64      little-endian integers
+#   str N                       NUL-padded text of N bytes (at most N-1 written)
+#   ip                          IPv4 in network order (a.b.c.d byte order) as "a.b.c.d"
+#   pos                         3 bytes, rathena WBUFPOS: x, y, dir
+#   pos2                        6 bytes, rathena WBUFPOS2: from x,y, to x,y, sx, sy
+#   bytes N                     raw bytes
+#   text                        the rest of the packet, NUL-terminated (variable packets only)
+#   list STRUCT                 STRUCT repeated to the end of the packet (variable packets only)
+# A packet with length -1 has its total length in a u16 at offset 2; the
+# generator writes it, so it is not listed as a field.
+
+structs:
+  AC_ACCEPT_LOGIN_sub:
+    size: 160
+    source: upstream/rathena/src/common/packets.hpp:188-196
+    fields:
+      - {name: ip, type: ip}
+      - {name: port, type: u16}
+      - {name: name, type: str 20}
+      - {name: users, type: u16}
+      - {name: type, type: u16}
+      - {name: is_new, type: u16}
+      - {name: unknown, type: bytes 128}
+
+  CHARACTER_INFO:
+    size: 175
+    source: upstream/rathena/src/common/packets.hpp:31-117
+    fields:
+      - {name: gid, type: u32}
+      - {name: exp, type: i64}
+      - {name: money, type: i32}
+      - {name: jobexp, type: i64}
+      - {name: joblevel, type: i32}
+      - {name: bodystate, type: i32}
+      - {name: healthstate, type: i32}
+      - {name: effectstate, type: i32}
+      - {name: virtue, type: i32}
+      - {name: honor, type: i32}
+      - {name: jobpoint, type: i16}
+      - {name: hp, type: i64}
+      - {name: maxhp, type: i64}
+      - {name: sp, type: i64}
+      - {name: maxsp, type: i64}
+      - {name: speed, type: i16}
+      - {name: job, type: i16}
+      - {name: head, type: i16}
+      - {name: body, type: i16}
+      - {name: weapon, type: i16}
+      - {name: level, type: i16}
+      - {name: sppoint, type: i16}
+      - {name: accessory, type: i16}
+      - {name: shield, type: i16}
+      - {name: accessory2, type: i16}
+      - {name: accessory3, type: i16}
+      - {name: headpalette, type: i16}
+      - {name: bodypalette, type: i16}
+      - {name: name, type: str 24}
+      - {name: str, type: u8}
+      - {name: agi, type: u8}
+      - {name: vit, type: u8}
+      - {name: int_, type: u8}
+      - {name: dex, type: u8}
+      - {name: luk, type: u8}
+      - {name: char_num, type: u8}
+      - {name: hair_color, type: u8}
+      - {name: is_changed_char_name, type: i16}
+      - {name: map_name, type: str 16}
+      - {name: del_rev_date, type: i32}
+      - {name: robe_palette, type: i32}
+      - {name: chr_slot_change_cnt, type: i32}
+      - {name: chr_name_change_cnt, type: i32}
+      - {name: sex, type: u8}
+
+packets:
+  # ---- login server
+  - name: CA_LOGIN
+    id: 0x0064
+    dir: c2s
+    server: login
+    length: 55
+    source: upstream/rathena/src/common/packets.hpp:119-126
+    fields:
+      - {name: version, type: u32}
+      - {name: username, type: str 24}
+      - {name: password, type: str 24}
+      - {name: clienttype, type: u8}
+
+  - name: AC_ACCEPT_LOGIN
+    id: 0x0ac4
+    dir: s2c
+    server: login
+    length: -1
+    source: upstream/rathena/src/common/packets.hpp:198-209
+    fields:
+      - {name: login_id1, type: u32}
+      - {name: aid, type: u32}
+      - {name: login_id2, type: u32}
+      - {name: last_ip, type: u32}
+      - {name: last_login, type: str 26}
+      - {name: sex, type: u8}
+      - {name: token, type: str 17}
+      - {name: char_servers, type: list AC_ACCEPT_LOGIN_sub}
+
+  - name: AC_REFUSE_LOGIN
+    id: 0x083e
+    dir: s2c
+    server: login
+    length: 26
+    source: upstream/rathena/src/common/packets.hpp:237-241
+    fields:
+      - {name: error, type: u32}
+      - {name: unblock_time, type: str 20}
+
+  # ---- char server
+  - name: CH_ENTER
+    id: 0x0065
+    dir: c2s
+    server: char
+    length: 17
+    source: upstream/rathena/src/char/char_clif.cpp:822-829 (chclif_parse_reqtoconnect reads 2, 6, 10, 16)
+    fields:
+      - {name: aid, type: u32}
+      - {name: login_id1, type: u32}
+      - {name: login_id2, type: u32}
+      - {name: client_type, type: u16}
+      - {name: sex, type: u8}
+
+  - name: HC_ACCEPT_ENTER
+    id: 0x006b
+    dir: s2c
+    server: char
+    length: -1
+    source: upstream/rathena/src/common/packets.hpp:252-262
+    fields:
+      - {name: total, type: u8}
+      - {name: premium_start, type: u8}
+      - {name: premium_end, type: u8}
+      - {name: extension, type: bytes 20}
+      - {name: characters, type: list CHARACTER_INFO}
+
+  - name: HC_SECOND_PASSWD_LOGIN
+    id: 0x08b9
+    dir: s2c
+    server: char
+    length: 12
+    source: upstream/rathena/src/common/packets.hpp:558-563
+    fields:
+      - {name: seed, type: u32}
+      - {name: aid, type: u32}
+      - {name: result, type: u16}
+
+  - name: CH_SELECT_CHAR
+    id: 0x0066
+    dir: c2s
+    server: char
+    length: 3
+    source: upstream/rathena/src/common/packets.hpp:128-131
+    fields:
+      - {name: slot, type: u8}
+
+  - name: PING
+    id: 0x0187
+    dir: c2s
+    server: char
+    length: 6
+    source: upstream/rathena/src/common/packets.hpp:329-333
+    fields:
+      - {name: aid, type: u32}
+
+  - name: HC_NOTIFY_ZONESVR
+    id: 0x0ac5
+    dir: s2c
+    server: char
+    length: 156
+    source: upstream/rathena/src/common/packets.hpp:303-310
+    fields:
+      - {name: cid, type: u32}
+      - {name: mapname, type: str 16}
+      - {name: ip, type: ip}
+      - {name: port, type: u16}
+      - {name: domain, type: str 128}
+
+  # ---- map server: entering
+  - name: CZ_ENTER2
+    id: 0x0436
+    dir: c2s
+    server: map
+    length: 23
+    source: upstream/rathena/src/map/clif_shuffle.hpp:4745 (fields at 2, 6, 10, 14, 22; 18 is not read)
+    fields:
+      - {name: aid, type: u32}
+      - {name: gid, type: u32}
+      - {name: auth_code, type: u32}
+      - {name: client_time, type: u32}
+      - {name: unused, type: u32}
+      - {name: sex, type: u8}
+
+  - name: ZC_AID
+    id: 0x0283
+    dir: s2c
+    server: map
+    length: 6
+    source: upstream/rathena/src/map/clif.cpp:10735-10738
+    fields:
+      - {name: aid, type: u32}
+
+  - name: ZC_ACCEPT_ENTER
+    id: 0x02eb
+    dir: s2c
+    server: map
+    length: 13
+    source: upstream/rathena/src/map/packets.hpp:563-571
+    fields:
+      - {name: start_time, type: u32}
+      - {name: pos_dir, type: pos}
+      - {name: x_size, type: u8}
+      - {name: y_size, type: u8}
+      - {name: font, type: u16}
+
+  - name: ZC_NPCACK_MAPMOVE
+    id: 0x0091
+    dir: s2c
+    server: map
+    length: 22
+    source: upstream/rathena/src/map/packets.hpp:696-701
+    fields:
+      - {name: map_name, type: str 16}
+      - {name: x, type: u16}
+      - {name: y, type: u16}
+
+  - name: CZ_NOTIFY_ACTORINIT
+    id: 0x007d
+    dir: c2s
+    server: map
+    length: 2
+    source: upstream/rathena/src/map/clif_shuffle.hpp:4753 (clif_parse_LoadEndAck)
+    fields: []
+
+  - name: CZ_REQUEST_TIME2
+    id: 0x0360
+    dir: c2s
+    server: map
+    length: 6
+    source: upstream/rathena/src/map/clif_shuffle.hpp:4730 (clif_parse_TickSend, 2)
+    fields:
+      - {name: client_time, type: u32}
+
+  - name: ZC_NOTIFY_TIME
+    id: 0x007f
+    dir: s2c
+    server: map
+    length: 6
+    source: upstream/rathena/src/map/packets.hpp:2007-2010
+    fields:
+      - {name: time, type: u32}
+
+  # ---- map server: moving
+  - name: CZ_REQUEST_MOVE2
+    id: 0x035f
+    dir: c2s
+    server: map
+    length: 5
+    source: upstream/rathena/src/map/clif_shuffle.hpp:4729 (clif_parse_WalkToXY, 2)
+    fields:
+      - {name: dest, type: pos}
+
+  - name: ZC_NOTIFY_PLAYERMOVE
+    id: 0x0087
+    dir: s2c
+    server: map
+    length: 12
+    source: upstream/rathena/src/map/packets.hpp:681-686
+    fields:
+      - {name: move_start_time, type: u32}
+      - {name: move_data, type: pos2}
+
+  - name: ZC_STOPMOVE
+    id: 0x0088
+    dir: s2c
+    server: map
+    length: 10
+    source: upstream/rathena/src/map/packets.hpp:728-733
+    fields:
+      - {name: aid, type: u32}
+      - {name: x, type: u16}
+      - {name: y, type: u16}
+
+  - name: ZC_NOTIFY_VANISH
+    id: 0x0080
+    dir: s2c
+    server: map
+    length: 7
+    source: upstream/rathena/src/map/packets.hpp:604-608
+    fields:
+      - {name: gid, type: u32}
+      - {name: type, type: u8}
+
+  # ---- map server: chat
+  - name: CZ_REQUEST_CHAT
+    id: 0x00f3
+    dir: c2s
+    server: map
+    length: -1
+    source: upstream/rathena/src/map/clif_packetdb.hpp:497 (clif_parse_GlobalMessage, 2, 4)
+    fields:
+      - {name: message, type: text}
+
+  - name: ZC_NOTIFY_CHAT
+    id: 0x008d
+    dir: s2c
+    server: map
+    length: -1
+    source: upstream/rathena/src/map/packets_struct.hpp:2331-2336
+    fields:
+      - {name: gid, type: u32}
+      - {name: message, type: text}
+
+  - name: ZC_NOTIFY_PLAYERCHAT
+    id: 0x008e
+    dir: s2c
+    server: map
+    length: -1
+    source: upstream/rathena/src/map/packets_struct.hpp:2338-2342
+    fields:
+      - {name: message, type: text}

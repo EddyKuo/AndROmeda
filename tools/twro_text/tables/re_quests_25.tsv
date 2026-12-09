@@ -1,0 +1,877 @@
+# source: rathena/npc/re/quests/quests_dicastes.txt
+# source: rathena/npc/re/quests/quests_dungeons_200.txt
+say	[BK]\nRavail is the high minister.\nSomething like a Chief.\nThey also call him elder.\nWe would call him leader?	[皮凱伊]\n拉貝爾是最高大臣。\n算是首長之類的吧。\n大家也叫他長老。\n用我們的話來說就是領袖吧？
+say	[BK]\n.......ah.........\nI should have gotten an exploit certification before answering.	[皮凱伊]\n…………啊…………\n早知道就先拿功績認證書再回答了。
+say	[BK]\nThe infamous\n^4d4dffAhat^000000.\nThe new minister...\n(BK rubs his front paws together)	[皮凱伊]\n那個惡名昭彰的\n^4d4dff阿哈特^000000。\n新上任的大臣……\n（皮凱伊搓著前爪）
+menu	Give a certification.	交出功績認證書。
+say	[BK]\nNo, no, contract violation.\nI have nothing to say if you don't give me a certification.	[皮凱伊]\n不行不行，這違反契約。\n不給我功績認證書，我就沒什麼好說的。
+say	[BK]\nI have nothing to say if you don't give me a certification.	[皮凱伊]\n不給我功績認證書，我就沒什麼好說的。
+say	[BK]\nThe new minister is not from around here.\nThere is a huge crack down there.	[皮凱伊]\n新大臣不是本地人。\n那下面有一道巨大的裂縫。
+say	[BK]\nThe new minister was picked up ^4d4dffnear the crack^000000.\nHe must be an alien!	[皮凱伊]\n新大臣是在^4d4dff裂縫附近^000000被撿回來的。\n他一定是外星人！
+menu	What do you think so?	為什麼這麼覺得？
+say	[BK]\nWhat is it now?\nAnother minister story?	[皮凱伊]\n又怎麼了？\n又要問大臣的事？
+menu	That the minister is an alien?	你說大臣是外星人？
+say	[BK]\nMEOW~\nI thought you brought Shay's food here as a reward.\n(BK shivers at the thought)	[皮凱伊]\n喵～\n我還以為你是帶夏伊的食物來當報酬的。\n（皮凱伊一想到就打了個冷顫）
+say	[BK]\nEeeew...\nI can't even imagine it.\n...........Ha! Don't tell Shay this!	[皮凱伊]\n噁……\n我連想都不敢想。\n…………哈！別跟夏伊說喔！
+say	[BK]\nBecause he isn't Sapha!	[皮凱伊]\n因為他不是邪派！
+menu	He isn't a Sapha?	他不是邪派？
+say	[BK]\nYes.\nBut isn't it strange.\nAll the Saphas here think he is a beautiful Sapha...\nBut I've seen him from a distance and he wasn't.	[皮凱伊]\n對。\n可是很奇怪吧。\n這裡的邪派都覺得他是個美麗的邪派……\n但我遠遠看過他，他根本不是。
+say	[BK]\nTo me, he is a feline.\nHe might even be a lost friend of mine.	[皮凱伊]\n在我看來，他是貓科的。\n說不定還是我走失的朋友呢。
+say	[BK]\nWell, I don't understand why because all Saphas\nare beautiful.	[皮凱伊]\n唉，我真搞不懂，\n明明所有邪派族都那麼美麗。
+say	- BK says this and takes the exploit certification out of your hand.\nShocking information that the Sapha minister Ahat is not a Sapha!-	－皮凱伊說完，從你手中拿走了功績認證書。\n邪派大臣阿哈特竟然不是邪派，真是驚人的情報！－
+say	[{*}]\n...I must find out.\n.. Near the crack he said...\nShould I talk to Shay?	[{*}]\n……我得查清楚。\n……他說在裂縫附近……\n要不要找夏伊談談？
+say	- BK holds up a front paw at my question.\nThe pink jelly like paws are asking for an exploit certification.-	－皮凱伊對我的問題舉起一隻前爪。\n粉紅色果凍般的肉球正在討功績認證書。－
+say	[BK]\nWhy are you always coming back?\nWhy don't you go to the crack yourself if you are curious about the new minister?\nYou'll find something there since he was from there. Meow	[皮凱伊]\n你怎麼老是跑回來？\n既然對新大臣這麼好奇，怎麼不自己去裂縫看看？\n他是從那裡來的，你一定會找到些什麼。喵
+menu	Rock Pile	石堆
+menu	Dirt Pile	土堆
+menu	Split Earth	龜裂的地面
+say	There are many piles of rock around because of the unstable crustal movements.\nThis rock pile is also one of them.	因為地殼變動不穩定，附近有很多石堆。\n這個石堆也是其中之一。
+say	There a several dirt piles nearby the crack.\nThis is one of them.	裂縫附近有好幾個土堆。\n這是其中之一。
+say	Surface of the earth is split by the shock from the dimensional crack.\nThe split earth is solid and icy making it look like sharp blades.	地表被次元裂縫的衝擊震裂了。\n龜裂的地面又硬又冰，看起來像銳利的刀刃。
+say	Don't see anything suspicious.	沒看到什麼可疑的地方。
+say	Knock down the pebbles that make up the pile of rocks and spread them out.	把堆成石堆的小石子推倒，然後撒開。
+say	You step on the dug up dirt pile and make the ground flat.	你踩平被挖開的土堆，把地面弄平。
+say	You step on the dry, split surface and make the ground flat.	你踩過乾裂的地面，把地面弄平。
+say	You feel an evil energy from the small stone fragments.\nDoesn't look natural but more like remnants from a powerful magic spell nearby.\nYou feel evil energy. Does this have anything to do with Ahat?\nYou collected a stone that emits strange energy.	你從細小的碎石中感受到一股邪惡的能量。\n看起來不像天然形成，比較像附近施放過強大魔法所留下的痕跡。\n感受到邪惡的能量。這和阿哈特有關嗎？\n你收集了一塊散發奇異能量的石頭。
+say	You poke around the dirt pile to find blood clotted in the dirt.\nYou feel evil energy. Does this have anything to do with Ahat?\nYou collect the clotted bloodstains.	你在土堆裡翻找，發現了凝固在土裡的血塊。\n感受到邪惡的能量。這和阿哈特有關嗎？\n你收集了凝固的血跡。
+say	There is something stuck by the frost on the sharp, crack surface.\nYou take a closer look and see it looks like the skin of a creature that crawls on the ground.\nYou feel evil energy. Does this have anything to do with Ahat?\nYou collect the clotted bloodstains.	銳利的裂縫表面上有東西被冰霜黏住。\n仔細一看，好像是某種在地上爬行的生物的皮。\n感受到邪惡的能量。這和阿哈特有關嗎？\n你收集了凝固的血跡。
+say	[{*}]\nHmm.. I may need to discuss these with Shay.	[{*}]\n嗯……這些可能得找夏伊商量一下。
+say	This is where you picked up the strange magical stone.	這是你撿到奇異魔力石頭的地方。
+say	Collected Clotted Bloodstains from the dirt pile here.	從這裡的土堆收集到了凝固的血跡。
+say	It is the place where the frozen skin was found.\nAlso feel a strange energy around.\nLet's go back to the pub and talk with Shay.	這是發現冰凍外皮的地方。\n周圍也感覺得到一股奇異的能量。\n回酒館找夏伊談談吧。
+say	There are many piles of rock around because of the unstable crustal movements.\nThis is one of them.\nYou feel an evil energy from the small stone fragments.	因為地殼變動不穩定，附近有很多石堆。\n這是其中之一。\n你從細小的碎石中感受到一股邪惡的能量。
+say	There a several dirt piles nearby the crack.\nThis is one of them.\nYou find a clotted bloodstain beneath the dirt pile.	裂縫附近有好幾個土堆。\n這是其中之一。\n你在土堆底下發現了凝固的血跡。
+say	Surface of the earth nearby the dimensional crack is split by some kind of impact.\nThis is one of them.\nThere is something stuck by the frost on the sharp, crack surface.	次元裂縫附近的地表被某種衝擊震裂了。\n這是其中之一。\n銳利的裂縫表面上有東西被冰霜黏住。
+say	You collect stone fragments.	你收集了碎石。
+say	Collect bloodstains.	收集血跡。
+say	Collect a piece of skin.	收集一片外皮。
+say	Collected enough for Cheshire but\nyou may need some more to report separately.	要給契休的已經收集夠了，\n但可能還需要多收集一些另外回報。
+say	Not enough was collected to fill Cheshire's request.	收集的量還不夠契休的委託。
+menu	stone fragments	碎石
+menu	bloodstains	血跡
+menu	pieces of skin	外皮碎片
+say	Need more {*} to report back to Doha at the expedition camp.	還需要更多{*}，才能回報給遠征隊營區的都夏。
+say	Need more stone fragments to report back to Doha at the expedition camp.	還需要更多碎石，才能回報給遠征隊營區的都夏。
+say	You've collected enough for Cheshire but need more to report back to Doha.	要給契休的已經收集夠了，但還需要更多才能回報給都夏。
+say	You've collected enough pieces of skin for Cheshire but need more to report back to Doha.	要給契休的外皮碎片已經收集夠了，但還需要更多才能回報給都夏。
+say	You collect another stone fragment that emits a strange magical force.	你又收集了一塊散發奇異魔力的碎石。
+say	You collect another clotted bloodstain from a dirt pile.	你又從土堆收集了一塊凝固的血跡。
+say	You collect another piece of skin frozen in the frost in the crack of the split earth.	你又從龜裂地面的冰霜中收集了一片冰凍的外皮。
+say	No need to collect more.	不需要再收集了。
+say	You feel an evil energy from the small stone fragments.\nCollect the stone fragment and knock down and spread out the stone pile to make it look natural.	你從細小的碎石中感受到一股邪惡的能量。\n收集碎石，再把石堆推倒撒開，讓它看起來很自然。
+say	You find a clotted bloodstain beneath the dirt pile.\nYou collect the clotted bloodstains and then step on the dirt pile to leave no trace.	你在土堆底下發現了凝固的血跡。\n收集凝固的血跡後，再踩平土堆，不留痕跡。
+say	There is some kind of skin stuck by the frost on the sharp, crack surface.\nYou collect the frozen piece of skin and then step on the ground to leave no trace.	銳利的裂縫表面上有某種外皮被冰霜黏住。\n收集冰凍的外皮碎片後，再踩平地面，不留痕跡。
+say	No need to collect more {*}.	不需要再收集{*}了。
+say	Found traces of something.\nWas arranged neatly.	發現了某種痕跡。\n被整理得很整齊。
+say	[Frede]\nMoan... moan...	[弗烈德]\n唔……唔……
+say	[{*}]\nAre you alright?\nYou don't look well. Do you need help?	[{*}]\n你還好嗎？\n你臉色不太好。需要幫忙嗎？
+say	[Frede]\nAh... thank you.\nIt's because of my injured leg.	[弗烈德]\n啊……謝謝你。\n是我受傷的腿在痛。
+say	[Frede]\nDo you mind helping me get to the building over there?\nI will feel better if I rest a little.	[弗烈德]\n可以麻煩你扶我到那邊的建築物嗎？\n休息一下應該就會好一點。
+say	[Frede]\nI'm getting tired. Can we continue talking inside.	[弗烈德]\n我有點累了。我們進去裡面再聊吧。
+say	[Frede]\nHow is my little favor going?\nWe can have a chat after you are done with it.	[弗烈德]\n我拜託你的小事進行得怎麼樣？\n等你辦完我們再好好聊聊。
+say	[Frede]\n{*}, the guys said they wanted to meet up together sometime.\nMake sure you ckear your schedule.	[弗烈德]\n{*}，那些傢伙說改天想一起聚聚。\n記得把時間空出來喔。
+say	[Frede]\n������ ��\n������ �� ��	[弗烈德]\n������ ��\n������ �� ��
+say	[Frede]\nZzz...Zzz...	[弗烈德]\n呼……呼……
+say	[Frede]\nPhew...\nThank you so much.\nI'm glad I got a shot of the ^f57d7dBradium^000000 before it was too late.	[弗烈德]\n呼……\n真是太感謝你了。\n幸好及時打了一劑^f57d7d鈽鐳^000000。
+say	[{*}]\nHuff...Huff...\nI'm glad that you feel better.	[{*}]\n呼……呼……\n你好多了就好。
+say	[Frede]\nOh my!! Why are you sweating so much!\nYou look a little pale too......	[弗烈德]\n哎呀！你怎麼流這麼多汗！\n臉色也有點蒼白……
+say	[{*}]\nNo, it's nothing.\nI'm only a little tired, that's all.	[{*}]\n沒有，沒什麼。\n只是有點累而已。
+say	[Frede]\nHere, sit and eat this.\nThe cats outside gave it to me. It doesn't do much good for Saphas but I heard it's suppose to help you humans.	[弗烈德]\n來，坐下吃點這個。\n這是外面的貓咪給我的。對邪派族沒什麼效果，但聽說對你們人類很有幫助。
+say	[{*}]\nBut the injury on your leg doesn't look new. Why did you come out with a wounded leg?	[{*}]\n可是你腿上的傷看起來不是新傷。怎麼帶著傷腿還跑出來？
+say	[Frede]\nI can still move around with this leg and I wanted to help the village.	[弗烈德]\n這條腿還能走動，我也想為村子幫點忙。
+say	[{*}]\nBut you should stay home and recover.	[{*}]\n可是你應該待在家裡好好休養。
+say	[Frede]\nThe fact is, my leg will never recover.\nI can only keep my injury from getting worse.	[弗烈德]\n老實說，我的腿永遠好不了了。\n只能讓傷勢不再惡化而已。
+say	[Frede]\nBut I'm grateful that I can still move around.\nHa......\nWhen did we start to be afraid of 'death'.	[弗烈德]\n不過還能走動，我已經很感激了。\n哈……\n我們是從什麼時候開始害怕「死亡」的呢。
+say	[Frede]\nSaphas have never had any 'sicknesses' and we don't die unless there is a terrible accident.	[弗烈德]\n邪派族從來沒有「疾病」，除非發生可怕的意外，否則是不會死的。
+say	[Frede]\nThis is also the reason why we Saphas can maintain a perfect community.\nWe didn't have to be greedy.	[弗烈德]\n這也是我們邪派族能維持完美社會的原因。\n我們不需要貪婪。
+say	[Frede]\nBut suddenly we are hit with this epidemic and many Saphas have lost their loved ones ever since.	[弗烈德]\n可是這場傳染病突然襲來，從那時起，許多邪派族都失去了心愛的人。
+say	[Frede]\nWe weren't prepared for such a disaster.\nIt was chaos. Nobody knew what to do but watch them die.	[弗烈德]\n我們對這樣的災難毫無準備。\n一片混亂。除了眼睜睜看著他們死去，誰也不知道該怎麼辦。
+say	[Frede]\nIt was worse for us because we never experienced death from getting old.\nI also thought my ^f57d7dStill Friends^000000 would wake up one day.	[弗烈德]\n我們從來沒經歷過老死，所以情況更糟。\n我也一直以為我那些^f57d7d不動的朋友們^000000總有一天會醒來。
+say	[Frede]\nBut after a while, we realized it was a sickness that led to death and started to search for a cure but the situation was out of control.	[弗烈德]\n可是過了一陣子，我們才發現這是會致死的疾病，開始尋找解藥，但情況早已失控。
+say	[Frede]\nWe are very advanced in science technology but we lack knowledge in the medical field.	[弗烈德]\n我們的科學技術非常先進，但醫學方面的知識卻很缺乏。
+say	[Frede]\nA medicine was completed only after we lost many lives but it isn't enough to completely cure the sickness.	[弗烈德]\n犧牲了許多性命之後才總算做出藥來，但還不足以完全治好這種病。
+say	[Frede]\nAs long as I don't forget to take my Bradium, I can keep from getting any worse.	[弗烈德]\n只要我不忘記服用鈽鐳，就能讓病情不再惡化。
+say	[Frede]\nI recently did some ^f57d7drepair work in the cave next to the village^000000, but I forgot to take Bradium while I was working.	[弗烈德]\n我最近在^f57d7d村子旁邊的洞窟做修繕工作^000000，但工作時忘了服用鈽鐳。
+say	[Frede]\nI usually carry extra Bradium with me when I go outside of town for work but you can easily lose sense of time in a cave.	[弗烈德]\n我出城工作時通常會多帶些鈽鐳，可是在洞窟裡很容易忘記時間。
+say	[Frede]\n......umm......\n..............	[弗烈德]\n……嗯……\n…………
+say	[Frede]\nOh no!!!!!!!!!!!!!!!!\nCome... to think of it....\nMy friends!!!!!!!!!!	[弗烈德]\n糟了！！！！！！！！\n這麼……說來……\n我的朋友們！！！！！！！
+say	[Frede]\nI haven't seen my friends who I worked with in the cave.	[弗烈德]\n我一直沒看到在洞窟裡一起工作的朋友們。
+say	[Frede]\nThey have to return to the village once every few days to replenish their Bradium.\nMaybe......they forgot?	[弗烈德]\n他們每隔幾天就得回村子補充鈽鐳。\n難道……他們忘了？
+say	[Frede]\nOh... what should I do......\nI would run there myself if only my legs would move normally.	[弗烈德]\n唉……怎麼辦才好……\n要是我的腿能正常走動，我早就自己跑過去了。
+say	[Frede]\nWould you mind visiting the cave to see if my friends are alright?	[弗烈德]\n可以請你去洞窟看看我的朋友們是否平安嗎？
+menu	Will do.	好的。
+menu	No can't do.	不，沒辦法。
+say	[Frede]\nThank you so much.\nMy memory is a bit fuzzy since its been a while since I came back to the village,	[弗烈德]\n真是太感謝你了。\n我回村子已經有一段時間，記憶有點模糊了，
+say	[Frede]\nbut you will find a ^f57d7dcave nearby the village with repairmen work going on^000000.	[弗烈德]\n不過你可以在^f57d7d村子附近找到一個正在進行修繕工程的洞窟^000000。
+say	[Frede]\nI saw friends leaving the village after returning for more Bradium a few days ago.	[弗烈德]\n幾天前，我看到朋友們回來補充鈽鐳後又離開了村子。
+say	[Frede]\nI only hope they are all healthy and well.	[弗烈德]\n真希望他們都平安無事。
+say	[Frede]\nI guess I can't do anything about it.\nBut drag myself there.	[弗烈德]\n看來我也沒辦法了。\n只好拖著身子自己過去。
+menu	Will do..	好的……
+say	[Frede]\nI knew they were working all along and forgot to return back to the village.\nThey must have been short on Bradium.	[弗烈德]\n我就知道他們一直在工作，忘了回村子。\n他們一定是鈽鐳不夠了。
+say	[Frede]\nHmmm..	[弗烈德]\n嗯……
+say	[Frede]\nI'm sorry to ask again but can you take some Bradium to my friends?	[弗烈德]\n不好意思又要麻煩你，可以幫我把鈽鐳送去給我的朋友們嗎？
+say	[Frede]\nThey may be safe now, but they might forget and fall ill suddenly.	[弗烈德]\n他們現在也許沒事，但說不定會忘記服用而突然病倒。
+say	[Frede]\nAsk ^f57d7dBouy at the building located northwest of the village^000000 and he will give you some refined Bradium.\nI can't thank you enough.	[弗烈德]\n請去找^f57d7d村子西北邊建築物裡的布伊^000000，他會給你一些精煉過的鈽鐳。\n真不知道該怎麼感謝你才好。
+say	[Frede]\nYou can find them in the cave nearby the village with repair work going on.	[弗烈德]\n他們就在村子附近那個正在進行修繕工程的洞窟裡。
+say	[Frede]\nI hope they are all doing well.\nPlease get back to me once you meet my friends.	[弗烈德]\n希望他們都好好的。\n見到我的朋友們之後，請回來告訴我。
+say	[Frede]\nAsk the ^f57d7dBouy at the building located northwest of the village^000000 and he will give you some refined Bradium.\nI can't thank you enough.	[弗烈德]\n請去找^f57d7d村子西北邊建築物裡的布伊^000000，他會給你一些精煉過的鈽鐳。\n真不知道該怎麼感謝你才好。
+say	[Frede]\nSo they are out of Braidum.\nWill they need to wait till other Piom or Galtens return?	[弗烈德]\n原來他們的鈽鐳用完了。\n難道得等其他皮溫或高爾頓回來嗎？
+say	[Frede]\nSo they are out of Braidum.\nWill they need to wait till other Piom or Galtens return?.	[弗烈德]\n原來他們的鈽鐳用完了。\n難道得等其他皮溫或高爾頓回來嗎？
+say	[Frede]\nYou have too many kinds of items.\nPlease return after reducing the number of items.	[弗烈德]\n你身上的物品種類太多了。\n請減少物品數量後再回來。
+say	[Frede]\nYou have too many items.\nPlease return after reducing the weight of your items.	[弗烈德]\n你身上的物品太多了。\n請減輕物品重量後再回來。
+say	[Frede]\n{*} I'm forever in your debt!\nI just came back after meeting my friends!\nTyler needs some medical treatment but everyone else is safe.	[弗烈德]\n{*}，這份恩情我永遠還不完！\n我剛和朋友們見完面回來！\n泰勒需要治療，但其他人都平安無事。
+say	[Frede]\nI don't even want to imagine what could have happened if you, {*}, weren't here to help.\nI don't want to lose any more friends.	[弗烈德]\n要是沒有你{*}的幫忙，我真不敢想像會發生什麼事。\n我不想再失去任何朋友了。
+say	[Frede]\nPlease take this as a token of my gratitude and friendship.\nIt's nothing much but I want you to have it.\nWe may be from different races but we can be great friends.	[弗烈德]\n請收下這個，當作我的謝禮和友誼的證明。\n雖然不是什麼貴重的東西，但我想送給你。\n就算種族不同，我們也能成為好朋友。
+say	[Frede]\nPlease give this Bradium to my friends.\nThey must take this or else they may get sick.	[弗烈德]\n請把這些鈽鐳交給我的朋友們。\n他們一定要服用，不然可能會生病。
+say	[Frede]\n{*}, the guys said they wanted to meet up together sometime.\nMake sure you clear your schedule.	[弗烈德]\n{*}，那些傢伙說改天想一起聚聚。\n記得把時間空出來喔。
+say	[Frede]\n������ �� \n������ �� ��	[弗烈德]\n������ �� \n������ �� ��
+say	[Brian]\nYou never know what kind of accident might happen if we don't do a thorough job.	[布萊恩]\n工作要是不做得徹底一點，誰知道會出什麼意外。
+say	[Brian]\nNot only is creating things important, but regular maintenance is also very important.	[布萊恩]\n不只是建造東西重要，定期維修也非常重要。
+say	[Brian]\nOh... that reminds me, how many days passed since I came here...\nDo you happen to know what day it is today?	[布萊恩]\n喔……這麼說來，我來這裡已經幾天了……\n你知道今天是幾號嗎？
+say	[Brian]\nHmm. But what brings an outsider here?	[布萊恩]\n嗯。不過外地人怎麼會跑來這裡？
+say	[Brian]\nOh, you are here for Frede?\nHow is he doing?	[布萊恩]\n喔，你是為了弗烈德來的？\n他還好嗎？
+say	[Brian]\nI saw him a few days ago but I'm always worried about my old friend.	[布萊恩]\n我幾天前才見過他，但總是擔心我這位老朋友。
+say	[Brian]\nI hope he is getting used to his new work.\nI shouldn't be worried because he is very hardworking but...	[布萊恩]\n希望他已經習慣新工作了。\n他很勤奮，我不該擔心的，可是……
+say	[Brian]\nHe got sick by overworking himself already. But you don't have to tell him I said this.	[布萊恩]\n他已經因為工作過度病倒過一次了。不過你不用跟他說是我講的。
+say	[Brian]\nI just hope his condition doesn't get worse.	[布萊恩]\n只希望他的病情不要惡化。
+say	[Brian]\nI'm out of Bradium already.\nFrede has been nagging me about this all the time but now I see why.\nhaha.	[布萊恩]\n我的鈽鐳已經用完了。\n弗烈德老是為這件事唸我，現在我總算懂了。\n哈哈。
+say	[Brian]\nPlease tell Frede that I will return to the village after I recover.	[布萊恩]\n請告訴弗烈德，我恢復之後就會回村子。
+say	[Brian]\nI remember you.\nWhat brings you here this time?	[布萊恩]\n我記得你。\n這次又有什麼事？
+menu	You give Bradium to Brian.	把鈽鐳交給布萊恩。
+say	[{*}]\nFrede asked me to give you this.	[{*}]\n弗烈德託我把這個交給你。
+say	[Brian]\nCome to think of it, I do feel a bit heavy.\nI've been standing here all day and I could have stiffened up without knowing it.	[布萊恩]\n這麼說來，我確實覺得身體有點沉重。\n整天站在這裡，說不定在不知不覺中就僵硬了。
+say	[Brian]\nI'm out of Bradium already.\nFrede has been nagging me about this all the time but now I see why.\nHa ha..	[布萊恩]\n我的鈽鐳已經用完了。\n弗烈德老是為這件事唸我，現在我總算懂了。\n哈哈……
+say	[Brian]\nYou saved me from the inevitable.\nIf I didn't take Bradium then, I would have been frozen and gradually died.	[布萊恩]\n是你救了我一命。\n要是那時沒服用鈽鐳，我就會被凍住，然後慢慢死去。
+say	[Brian]\nI am able to work now after I recovered while I was in the village.\nThank you so much.	[布萊恩]\n我在村子裡休養好了，現在又能工作了。\n真是太感謝你了。
+say	[Brian]\n������ �� �𢱡� �� ��\n����� �� �С�� ��\n���� ��	[布萊恩]\n������ �� �𢱡� �� ��\n����� �� �С�� ��\n���� ��
+say	[Tyler]\nI still see things to fix after fixing all day!\nIt's logical to fix things that needs to be fixed!!	[泰勒]\n修了一整天還是看到要修的東西！\n需要修的東西就該修，這是理所當然的！！
+say	[Tyler]\nLabor is rewarding at the end!\nHahahahaha!!!!!	[泰勒]\n勞動最後總會有回報的！\n哈哈哈哈哈！！！！！
+say	[Tyler]\nIf you happen to bump into him in the village, please tell him I'm fine and not to worry.	[泰勒]\n要是你在村子裡碰到他，請告訴他我很好，叫他別擔心。
+say	[Tyler]\nLabor is rewarding at the end!\nHa ha ha ha ha!!!!!	[泰勒]\n勞動最後總會有回報的！\n哈 哈 哈 哈 哈！！！！！
+say	[Tyler]\nHuh?! Who are you?\nWhy is an outsider here?	[泰勒]\n咦？！你是誰？\n外地人怎麼會在這裡？
+say	[Tyler]\nYou came because of Frede?	[泰勒]\n你是為了弗烈德來的？
+say	[Tyler]\nI can't believe him.\nHe should take care of himself.	[泰勒]\n真受不了他。\n他應該好好照顧自己才對。
+say	[Tyler]\nWe two go way back.\nHe has always been the diligent one.	[泰勒]\n我們兩個是老交情了。\n他一直都是很勤奮的那一個。
+say	[Tyler]\nWe used to work together in a snack bar before.\nHe always said he wanted to do something related to ^f57d7dstone^000000 or ^f57d7dheavy metal^000000.	[泰勒]\n我們以前一起在小吃店工作過。\n他總說想做跟^f57d7d石頭^000000或^f57d7d重金屬^000000有關的工作。
+say	[Tyler]\nBut Pioms are not really good at brainwork so he was looking someplace else.	[泰勒]\n不過皮溫不太擅長動腦，所以他一直在找別的地方。
+say	[Tyler]\nAll of our friends applied for this job because we could do something related with stones and metal by working in a tunnel.	[泰勒]\n我們這群朋友都應徵了這份工作，因為在坑道裡工作可以接觸石頭和金屬。
+say	[Tyler]\nHe may be categorizing stones in the village now, but I'm sure he is happy with his work.	[泰勒]\n他現在可能在村子裡分類石頭，但我相信他很喜歡這份工作。
+say	[Tyler]\nDo you mind scratching my back?\nI have an itch probably from a bug bite.\nBut I doubt there is a bug big enough to bite me on the back.	[泰勒]\n可以幫我抓抓背嗎？\n大概是被蟲咬了，好癢。\n不過應該沒有大到能咬我背的蟲吧。
+say	[Tyler]\nOh!! I was out of Bradium. How did you know!\nThanks!	[泰勒]\n喔！！我的鈽鐳用完了。你怎麼知道的！\n謝啦！
+say	[Tyler]\nI always end up short even if I bring extra.\nI will have to go back to the village after I'm done with this to bring back more.	[泰勒]\n就算多帶一些，最後還是不夠用。\n這邊忙完之後得回村子一趟，再多拿一點回來。
+say	[Tyler]\nWe meet again!	[泰勒]\n我們又見面了！
+say	[Tyler]\nI've been waiting for you!\nScratch my back please~\nIt felt so good the last time you scratched it for me.	[泰勒]\n我一直在等你！\n拜託幫我抓抓背～\n上次你幫我抓的時候好舒服喔。
+menu	You give Bradium to Tyler.	把鈽鐳交給泰勒。
+say	[Tyler]\nI visited the village afterwards.\nBut the itch on my back wasn't a bug bite.	[泰勒]\n後來我回村子去了。\n結果背上的癢根本不是蟲咬的。
+say	[Tyler]\nSomething terrible might have happened if it was too late.\nI must visit the village often just so that my friends don't worry.	[泰勒]\n要是再晚一點，可能就出大事了。\n為了不讓朋友們擔心，我得常常回村子才行。
+say	[Tyler]\n�����\n����� �� �С��� �� \n����� �� 	[泰勒]\n�����\n����� �� �С��� �� \n����� �� 
+say	[John]\n-muffling-\n-tap tap-	[約翰]\n－窸窸窣窣－\n－叩叩－
+say	[John]\n-crunch-\n-blob-	[約翰]\n－喀啦－\n－咕嚕－
+say	[John]\n-slide-\n-thud-	[約翰]\n－嘶溜－\n－咚－
+say	[John]\nOh well...\nThere... is nothing to worry about.	[約翰]\n唉，算了……\n沒……沒什麼好擔心的。
+say	[John]\nDon't worry.	[約翰]\n別擔心。
+say	[John]\nWh..Who is it?	[約翰]\n是……是誰？
+say	[John]\nOh, are you a friend of Frede's?	[約翰]\n喔，你是弗烈德的朋友嗎？
+say	[John]\n-whiz-\n-clink-	[約翰]\n－咻－\n－鏗－
+say	[John]\n......\nThanks....	[約翰]\n……\n謝謝……
+say	[John]\n......	[約翰]\n……
+menu	You give Bradium to John.	把鈽鐳交給約翰。
+say	[John]\n...\nI'm... okay now...\nThanks...	[約翰]\n……\n我……現在沒事了……\n謝謝……
+say	[John]\n������ �� ��\n���� �� ����� �� ����� �� ���� �� 	[約翰]\n������ �� ��\n���� �� ����� �� ����� �� ���� �� 
+say	[Rose]\nLalala~\nYeah~!	[羅斯]\n啦啦啦～\n耶～！
+say	[Rose]\nHe he he!\nI'm so awesome!\nThis is a perfect fix!\nI see no errors in my work!	[羅斯]\n嘿嘿嘿！\n我真是太厲害了！\n修得完美無缺！\n我的作品挑不出半點毛病！
+say	[Rose]\nTell him there is no problem at all except that I am too good at my job.\nBecause I'm perfect.	[羅斯]\n跟他說一點問題都沒有，硬要說的話就是我工作能力太好了。\n因為我很完美。
+say	[Rose]\nWho are you!\nYou can never hide beauty. Please try not to stare intensely at me. I know I'm beautiful.	[羅斯]\n你是誰！\n美貌是藏不住的。請別這樣目不轉睛地盯著我看。我知道我很美。
+say	[Rose]\nWhat? You came on behalf of Frede?\nYou mean you're not my admirer?\nTsk....	[羅斯]\n什麼？你是替弗烈德來的？\n所以你不是我的愛慕者？\n嘖……
+say	[Rose]\nI'll return to the village soon.\nWe can meet up then~	[羅斯]\n我很快就會回村子。\n到時候再見吧～
+say	[Rose]\nAh~\nSo you came back because you missed me?	[羅斯]\n啊～\n你是因為想我才回來的吧？
+say	[Rose]\nDon't have to be shy.\nIf you really have feelings, race differences shouldn't be a problem.	[羅斯]\n不用害羞。\n如果是真心的，種族不同也不是問題。
+menu	You give Bradium to Rose.	把鈽鐳交給羅斯。
+say	[{*}]\nYou give Bradium to Rose.	[{*}]\n你把鈽鐳交給了羅斯。
+say	[Rose]\nAww... you shouldn't have.\nMy ^f57d7dheartbeat^000000 skipped.\nYou are already taking care of me.\nHe he he	[羅斯]\n哎呀……你太客氣了。\n我的^f57d7d心跳^000000漏了一拍。\n你已經在照顧我了呢。\n嘿嘿嘿
+say	[Rose]\nYou're here?\nJust in time when I was about to return to the village because I missed you.	[羅斯]\n你來啦？\n我正想你想到打算回村子呢，你來得正好。
+say	[Rose]\nWe must be connected?\n^f57d7dHahaha��^000000	[羅斯]\n我們一定是心有靈犀吧？\n^f57d7d哈哈哈♥^000000
+say	[Rose]\n����� �� ��\n������ �� ��\n����	[羅斯]\n����� �� ��\n������ �� ��\n����
+say	[Bain]\nYou take sturdy lumber and erect it to make a pillar.\nSimple, isn't it?	[倍因]\n把堅固的木材立起來，當成柱子。\n很簡單吧？
+say	[Bain]\nTo fix the erected lumber, you need to use wedges to keep it in place.\nSimple, isn't it?	[倍因]\n要固定立好的木材，得用楔子把它卡住。\n很簡單吧？
+say	[Bain]\nJust tell him I'm doing well.\nSimple, isn't it?	[倍因]\n跟他說我過得很好就行了。\n很簡單吧？
+say	[Bain]\nWhat is it? Do you have any questions?	[倍因]\n什麼事？有什麼問題嗎？
+say	[Bain]\nFrede asked you to come?\nJust tell him I'm doing well.\nSimple, isn't it?	[倍因]\n是弗烈德叫你來的？\n跟他說我過得很好就行了。\n很簡單吧？
+say	[Bain]\nBut I will be in trouble if I don't go back to the village for Bradium.	[倍因]\n不過要是不回村子拿鈽鐳，我就麻煩了。
+say	[Bain]\nThank you.\nHope to see you again.	[倍因]\n謝謝你。\n希望還能再見面。
+say	[Bain]\nI found a dark brown stain on my shoulder.\nIt doesn't come off. I'll have to go back to the village to get treatment.	[倍因]\n我發現肩膀上有一塊深褐色的斑。\n怎麼擦都擦不掉。得回村子接受治療才行。
+menu	Give Bradium.	交出鈽鐳。
+say	[Bain]\nWe meet again.\nI wouldn't have had the chance to return to the village if you didn't give me the Bradium before.	[倍因]\n我們又見面了。\n要不是你之前給了我鈽鐳，我根本沒機會回村子。
+say	[Bain]\nI am forever grateful.\nI'm willing to teach you how to erect a pillar anytime you want.	[倍因]\n我永遠感激你。\n只要你想學，我隨時都願意教你怎麼立柱子。
+say	[Bain]\nI don't teach these things to just anyone!!\nHa ha ha!!\nAren't you excited about it?	[倍因]\n這種事我可不是隨便教人的！！\n哈哈哈！！\n你不覺得很興奮嗎？
+say	[Bain]\n����� �� \n����� �� ��	[倍因]\n����� �� \n����� �� ��
+say	[Lash]\nSigh......\nI'm so tired...\nBut fatigue helps me to move forward.	[賴旭]\n唉……\n好累啊……\n不過疲勞會推動我前進。
+say	[Lash]\nThe sweat, heavy breathing, and continuous tiredness proves that I'm a true Sapha.\nAnd I actually enjoy it. Ha ha ha ha.	[賴旭]\n汗水、喘息和永不停止的疲憊，證明我是個真正的邪派。\n而且我其實樂在其中。哈哈哈哈。
+say	[Lash]\nIf you'd like to tell him how I'm doing, look at my forearm. Doesn't it spell out 'Strong' on it?	[賴旭]\n如果你想告訴他我過得怎樣，就看看我的前臂吧。上面是不是寫著「強壯」？
+say	[Lash]\nJust tell him what you see!\nHa ha ha ha ha!	[賴旭]\n把你看到的告訴他就對了！\n哈哈哈哈哈！
+say	[Lash]\nBut what is your business here?\nYou want to share the labor and sweat?	[賴旭]\n不過你來這裡有什麼事？\n想一起分擔勞動和汗水嗎？
+say	[Lash]\nHm?\nOh, you are Frede's messenger?\nTo bad.\nI thought you were like me judging from your forearm.	[賴旭]\n嗯？\n喔，你是弗烈德派來的？\n真可惜。\n看你的前臂，我還以為你跟我是同一類人呢。
+say	[Lash]\nIf you'd like to tell him how I'm doing, look at my forearm. Doesn't it spell out 'Strong' on it?\n[Lash]\nJust tell him what you see!\nHa ha ha ha ha!	[賴旭]\n如果你想告訴他我過得怎樣，就看看我的前臂吧。上面是不是寫著「強壯」？\n[賴旭]\n把你看到的告訴他就對了！\n哈哈哈哈哈！
+say	[Lash]\nWow!!!!\nYou've saved me!\n[Lash]\nI would have perished into ashes here if it weren't for you!	[賴旭]\n哇！！！！\n你救了我！\n[賴旭]\n要不是你，我早就在這裡化成灰了！
+say	[Lash]\nMoan...\nIs... this what they call fatigue!\nNever knew I would feel this. Sob.	[賴旭]\n唔……\n這……就是所謂的疲勞嗎！\n沒想到我也會有這種感覺。嗚嗚。
+menu	You give Bradium to Lash.	把鈽鐳交給賴旭。
+say	[Lash]\nWow!!!!\nYou've saved me!	[賴旭]\n哇！！！！\n你救了我！
+say	[Lash]\nI would have perished into ashes here if it weren't for you!	[賴旭]\n要不是你，我早就在這裡化成灰了！
+say	[Lash]\nHa ha ha!!\nYou are my savior!\nOur friendship will last forever regardless of race!	[賴旭]\n哈哈哈！！\n你是我的救命恩人！\n不管種族為何，我們的友情都會永遠長存！
+say	[Lash]\n������ �� �𢱡� �� ��\n����� �� �С�� �� \n���� �� \n��\n������ �� ��	[賴旭]\n������ �� �𢱡� �� ��\n����� �� �С�� �� \n���� �� \n��\n������ �� ��
+say	[Bouy]\nOutsiders are prohibited here.\nIf you have come here by mistake, please find your way out now.	[布伊]\n外地人禁止進入這裡。\n如果是不小心走進來的，請現在就離開。
+menu	I came on behalf of Frede.	我是替弗烈德來的。
+say	[Bouy]\nI didn't know. Excuse me.\nWhat did he ask you to do?	[布伊]\n原來如此，失禮了。\n他拜託你做什麼？
+say	[{*}]\nHe asked me to deliver Bradium to his friends working in the cave outside the village.	[{*}]\n他請我把鈽鐳送給在村外洞窟工作的朋友們。
+say	[Bouy]\nOh no. I don't have any portable Bradium because of insufficient supplies.	[布伊]\n糟了。因為補給不足，我手上沒有攜帶用的鈽鐳。
+say	[Bouy]\nI will only be able to get the Bradium that is being refined now in a few days. We let Pioms returning from outside work stay and rest in the village.	[布伊]\n現在正在精煉的鈽鐳要過幾天才拿得到。從外面工作回來的皮溫，我們都讓他們留在村子裡休息。
+say	[Bouy]\nBut I see they haven't returned yet.\nThey must be out of Bradium by now.\nThis isn't good.	[布伊]\n可是他們好像還沒回來。\n現在鈽鐳應該已經用完了。\n這可不妙。
+say	[Bouy]\nWorst case, they wouldn't come back to the village at all.	[布伊]\n最糟的情況，他們可能再也回不了村子。
+say	[{*}]\nIs there another way?	[{*}]\n還有其他辦法嗎？
+say	[Bouy]\nIt takes a lot of time to refine a large Bradium mineral but small pieces of Bradium will be quick.	[布伊]\n精煉大塊的鈽鐳礦石很花時間，但鈽鐳碎片就很快。
+say	[Bouy]\nBradium mineral can be collected anywhere in this area but the effectiveness of refined pieces is low.	[布伊]\n這一帶到處都能採到鈽鐳礦石，但精煉成碎片後效果比較差。
+say	[Bouy]\nYou can easily collect ^f57d7dpieces of Bradium from monsters nearby^000000.	[布伊]\n你可以從^f57d7d附近的魔物身上輕鬆收集到鈽鐳碎片^000000。
+say	[Bouy]\nAbout ^f57d7d30 pieces of Bradium^000000 will be enough to share with 6 people.	[布伊]\n大約^f57d7d30個鈽鐳碎片^000000就夠6個人分了。
+say	[Bouy]\nYou've brought back the Bradium.\nI've been waiting for the Galtens to return because I'm not accustomed to battle since I'm Venknick. Thank you very much.	[布伊]\n你把鈽鐳帶回來了。\n我是扁可尼，不擅長戰鬥，一直在等高爾頓們回來。真是太感謝你了。
+say	[Bouy]\nHandwork is much faster to refine pieces of Bradium instead of using a machine. I will only need two hours to finish.	[布伊]\n精煉鈽鐳碎片用手工比用機器快多了。我只需要兩個小時就能完成。
+say	[Bouy]\nPlease go rest while I get to work.	[布伊]\n我工作的時候，請你先去休息吧。
+say	[Bouy]\nI did it!\nI was a bit nervous because it has been a long time since I did manual work but I think I did a good job.\nPlease take these to them.	[布伊]\n完成了！\n好久沒做手工了，有點緊張，不過我覺得做得還不錯。\n請把這些交給他們。
+say	[Bouy]\nI'm still working on it so please rest a little more.	[布伊]\n我還在處理，請再休息一下。
+say	[Bouy]\nSaphas cannot live unless we consume Bradium continuously.\nThat is why we needed spaces for us to inject Bradium all over the village.	[布伊]\n我們邪派族不持續服用鈽鐳就無法存活。\n所以村子裡到處都需要能注射鈽鐳的地方。
+say	[Bouy]\nBut those working outside of the village cannot return often to refill their Bradium so we provide Bradium that is portable.	[布伊]\n但在村外工作的人沒辦法常常回來補充鈽鐳，所以我們會提供攜帶用的鈽鐳。
+say	[Bouy]\nBut there was a problem with the Bradium mining in the Manuk area recently and we have a shortage of supplies. We don't have enough to give out.	[布伊]\n可是最近魔怒克地區的鈽鐳開採出了問題，補給不足，沒有足夠的量可以發放。
+say	[Bouy]\nThat is why many Pioms working in the outskirts of the village return for more supplies,	[布伊]\n所以很多在村子外圍工作的皮溫都會回來拿補給，
+say	[Bouy]\nand the time spent on transportation is what is slowing down work.	[布伊]\n而花在往返運送上的時間，就拖慢了工作進度。
+say	[Bouy]\nTo tell you the truth, transportation time doesn't make much difference but it adds up in the end.	[布伊]\n老實說，往返的時間影響不大，但累積起來就很可觀了。
+say	[Bouy]\nWe call this the ^f57d7dCreamy Effect^000000.	[布伊]\n我們把這叫做^f57d7d克瑞米效應^000000。
+say	[Bouy]\n������ �� ����� ��\n����� ��\n����� ��	[布伊]\n������ �� ����� ��\n����� ��\n����� ��
+say	[Maha]\nBut I do think the Sapha race is overly kind, almost unnaturally.\nGuess it'll be fine.	[瑪哈]\n不過我確實覺得邪派善良得過頭，幾乎不太自然。\n應該沒問題吧。
+say	[Ben]\nThere is nothing strange!\nI'd love to be like you and respected by many people.	[班]\n沒什麼好奇怪的！\n我也想跟你一樣，受到很多人尊敬。
+say	[Ben]\nI can also visit the Sapha if I work well here, can't I?	[班]\n如果我在這裡好好表現，也能去拜訪邪派吧？
+say	[Ben]\nHmm. Hey, Maha,\nwhat do you think?\nWhy do you think he is here?	[班]\n嗯。喂，瑪哈，\n你怎麼想？\n你覺得他為什麼會在這裡？
+say	[Maha]\nDon't know. Not interested.	[瑪哈]\n不知道。沒興趣。
+say	[Ben]\nDon't you find that guy strange?\nI've never seen his race before I joined the expedition.	[班]\n你不覺得那傢伙很奇怪嗎？\n在加入遠征隊之前，我從沒見過他那個種族。
+say	[Maha]\nAh. Really?\nThen it's only you.\nThere must be a reason why he is here.	[瑪哈]\n啊，是嗎？\n那就只有你沒見過吧。\n他會在這裡一定有他的理由。
+say	[Ben]\n................\nOh no you don't...	[班]\n…………\n喂，你可別……
+say	[Maha]\nThey may make an announcement soon.\nAll we need to do is wait for the announcement.\nIt will give us the answers.	[瑪哈]\n上面可能很快就會公布了。\n我們只要等公告就好。\n到時候就會知道答案了。
+menu	Stay silent and listen.	保持沉默，繼續聽。
+say	[Ben]\nHmm...\nThat can be true but aren't you thinking too much?	[班]\n嗯……\n也許是那樣沒錯，但你會不會想太多了？
+say	[Maha]\nI don't like to get into trouble.\nI only follow orders.\nBesides, there is nothing out of the ordinary.	[瑪哈]\n我不喜歡惹麻煩。\n我只聽命令行事。\n而且也沒什麼不尋常的地方。
+say	[Maha]\nFrom what I can tell\nThat tree-like giant race called Sapha are kind.\nThere won't be any trouble. Relax.	[瑪哈]\n依我看，\n那個叫邪派的樹木般巨大種族很善良。\n不會有什麼麻煩的。放輕鬆吧。
+say	[Ben]\nHuh? Did you hear us?\nNothing really or maybe something...\nSo...	[班]\n咦？你聽到我們說話了？\n也沒什麼啦，也可能有點什麼……\n所以……
+say	[Ben]\nResearch members dispatched to Manuk just came back.\nBut...	[班]\n派去魔怒克的調查隊員剛回來。\n不過……
+say	[Ben]\nWell... they came back with a Manuk messenger!\n...Sapha of Manuk.	[班]\n那個……他們帶了一位魔怒克的使者回來！\n……是魔怒克的邪派。
+menu	Where is he?!	他在哪裡？！
+menu	Is this top secret information?!	這是最高機密嗎？！
+say	[Ben]\nHe's in the command center right now.\nWe should go there.	[班]\n他現在在指揮所。\n我們應該過去看看。
+say	[Ben]\nExcuse me.\nThere was no order to restrict or keep it a secret.\nAnd it looks like they are making an official visit.	[班]\n不好意思。\n上面沒有下令限制或保密。\n而且看起來他們是正式來訪的。
+say	[Ben]\nWe might be able to know something if we go to the command center now\nTry seeing ^4d4dffAello^000000.	[班]\n現在去指揮所的話，或許能知道些什麼。\n去找^4d4dff阿耶羅^000000看看吧。
+say	[Aello]\nAh, you. Good timing.\nI have something urgent to tell you.	[阿耶羅]\n啊，是你。來得正好。\n我有急事要告訴你。
+say	[Aello]\nDo you happen to know that a messenger from Manuk is here?\nNot a big secret but..	[阿耶羅]\n你知道魔怒克的使者來了嗎？\n雖然不是什麼大祕密……
+say	[Aello]\nThe Sapha from Manuk wants to talk to you.\nAgiff says anyone of from the expedition can meet him but..\nI think someone with more experience should go.	[阿耶羅]\n魔怒克的邪派想跟你談談。\n阿吉普說遠征隊的任何人都可以去見他……\n但我覺得應該派經驗更豐富的人去。
+say	[Aello]\nI know your abilities\nand trust you.\nThe delegation is in the room at the right on the second floor.	[阿耶羅]\n我了解你的能力，\n也信任你。\n使節團在2樓右邊的房間。
+say	[Aello]\nThere will be a guard standing in front\njust tell him you got authorization.\nHe is interested in humans, so try to be courteous while talking to him.	[阿耶羅]\n門口會有衛兵站崗，\n跟他說你已經獲得許可就行了。\n他對人類很感興趣，跟他說話時盡量有禮貌一點。
+say	[Aello]\nIt's the room at the right on the second floor.\nThere is a guard in front of the room.\nHe'll let you pass if you tell him you have authorization.	[阿耶羅]\n就是2樓右邊的房間。\n房間門口有衛兵。\n跟他說你已經獲得許可，他就會讓你通過。
+say	[Aello]\nTry not to give unnecessary information\nand only do small talk.	[阿耶羅]\n別透露不必要的情報，\n閒聊就好。
+say	[Aello]\nI knew I could count on you.\nYou're activities will help us tremendously in expanding our territory.	[阿耶羅]\n我就知道可以信任你。\n你的活躍對我們擴張領土會有莫大的幫助。
+say	[Aello]\nI am only interested in the most skillful\nand trustworthy person among the Ash-Vacuum expedition.	[阿耶羅]\n我只想找灰燼真空遠征隊中\n最有本事、最值得信賴的人。
+say	[Aello]\nBut.. you are a new face around here.\nHmm... sorry but you won't do.\nYou'll have to get yourself familiar with this camp first.	[阿耶羅]\n不過……你是新面孔吧。\n嗯……抱歉，你還不行。\n你得先熟悉這個營區才行。
+say	[Soldier]\nSorry, but this room is currently restricted from visitors.	[士兵]\n抱歉，這個房間目前謝絕訪客。
+menu	I have authorization.	我已經獲得許可了。
+menu	Is that so.	這樣啊。
+say	[Soldier]\nYou do?\nWhat is your name.\nThank you.\nSo you are {*}.	[士兵]\n是嗎？\n你叫什麼名字？\n謝謝。\n原來你就是{*}。
+say	[Soldier]\nYou may go in now.	[士兵]\n你可以進去了。
+say	[Soldier]\nYou mustn't enter without Aello's permission.\nNo exceptions.	[士兵]\n沒有阿耶羅的許可不能進去。\n沒有例外。
+say	[Soldier]\nYou're back.\nAre you acquainted with the Sapha messenger now?\nWe have high expectations from you.	[士兵]\n你回來了。\n跟邪派使者熟起來了嗎？\n我們對你寄予厚望。
+say	[Soldier]\nSorry.\nThis room is restricted from visitors.	[士兵]\n抱歉。\n這個房間謝絕訪客。
+say	[Hound]\nLet's continue..\nAlthough the details are already settled.	[夏溫特]\n我們繼續吧……\n雖然細節都已經談好了。
+say	[Vyhannus]\nAh, yes.\nWhere was I?\nAh, yes.\nEl Dicastes!\nEl Dicastes is the capital city of Sapha.	[皮夏努斯]\n啊，對了。\n我說到哪裡了？\n啊，對。\n艾爾迪卡斯特！\n艾爾迪卡斯特是邪派的首都。
+say	[Vyhannus]\nA city like a sparkling jewel in white snow.\nManuk was originally a village created to mine Bradium.\nEl Dicastes has now grown to be the Sapha home ground.	[皮夏努斯]\n那是一座宛如白雪中閃耀寶石的城市。\n魔怒克原本是為了開採鈽鐳而建的村子。\n艾爾迪卡斯特如今已發展成邪派的根據地。
+say	[Vyhannus]\nRavail holds all authority in El Dicastes\nand makes decisions on reports from Manuk.	[皮夏努斯]\n拉貝爾掌握艾爾迪卡斯特的一切權力，\n並根據魔怒克的報告做出決定。
+say	[Vyhannus]\nKind race born from a world other than ours\nwe are grateful for your kindness\nin helping and cooperating with us.	[皮夏努斯]\n來自另一個世界的善良種族啊，\n我們很感謝你們\n願意幫助我們、與我們合作。
+say	[Vyhannus]\nRavail, representative of Sapha\nwould like to invite humans to El Dicastes,\nSapha's capital city.	[皮夏努斯]\n邪派的代表拉貝爾\n想邀請人類前往\n邪派的首都艾爾迪卡斯特。
+menu	Invite? Visit? City?!	邀請？拜訪？城市？！
+menu	What is that suppose to mean, Hound?	夏溫特，這是什麼意思？
+say	[Hound]\nJust as he said.\nOur expedition team has helped the Saphas for some time.\nCollect Bradium for their survival or	[夏溫特]\n就像他說的。\n我們遠征隊幫助邪派族已經有一段時間了。\n為了他們的生存收集鈽鐳，或是
+say	[Hound]\nEliminate vicious beasts that threaten them.\n.. ......	[夏溫特]\n消滅威脅他們的兇猛野獸。\n……
+say	[Hound]\nSo they have given us an official invitation to visit their capital city in return.\nThat is why I've been selecting expedition members to send to El Dicastes, the capital city of Sapha.	[夏溫特]\n所以他們正式邀請我們去他們的首都作為回報。\n因此我一直在挑選要派往邪派首都艾爾迪卡斯特的遠征隊員。
+menu	..You mean..	……你的意思是……
+say	[Vyhannus]\nYes.\nThat is what he meant.\nAgiff also approved before he left.\n{*}, you are invited.	[皮夏努斯]\n沒錯。\n他就是這個意思。\n阿吉普離開前也同意了。\n{*}，你受邀了。
+say	[Vyhannus]\nYou are kind and respect others\npolite and trustworthy and most of all, fun in character.	[皮夏努斯]\n你善良又尊重他人，\n有禮貌、值得信賴，最重要的是，個性很有趣。
+say	[Vyhannus]\nYou are perfect. Ravail will approve too.\nThat is why I'm here.	[皮夏努斯]\n你是最適合的人選。拉貝爾也會認同的。\n所以我才會來這裡。
+say	[Vyhannus]\nI invite you to El Dicastes, our capital city.\n{*}	[皮夏努斯]\n我邀請你前往我們的首都艾爾迪卡斯特。\n{*}
+menu	Never would have imagined.	真是想都沒想到。
+say	[Hound]\nShouldn't you already be used to the unexpected by now?\nCome on... you're not a rookie.. haha.	[夏溫特]\n你現在不是早該習慣意外了嗎？\n拜託……你又不是菜鳥……哈哈。
+say	[Hound]\nIf you are going to leave, better be now.\nCome back to me once you are ready to leave.\nI will let you know your mission.	[夏溫特]\n如果要出發，最好現在就走。\n準備好出發時再回來找我。\n我會告訴你任務內容。
+say	[Vyhannus]\nFirst go to Manuk and meet General Guard Avalanche.\nAvalanche will be heavily armed because he is Galten.\nYou can't miss him.	[皮夏努斯]\n首先到魔怒克去見警備隊長阿巴藍齊。\n阿巴藍齊是高爾頓，所以全副武裝。\n你一眼就能認出他。
+say	[Vyhannus]\nOnce you tell Avalanche that you are a guest of the city, he will let you pass the path to El Dicastes.	[皮夏努斯]\n只要告訴阿巴藍齊你是城市的貴賓，他就會讓你走通往艾爾迪卡斯特的路。
+say	[Vyhannus]\nYou cannot go pass without his approval so make sure you get his permission.\nHe will let you pass with my recommendations.	[皮夏努斯]\n沒有他的許可就無法通過，所以一定要取得他的同意。\n有我的推薦，他會讓你通過的。
+say	[Vyhannus]\nI'm a little excited.\non what our meeting will bring in the future.\nOnly hope it won't be like a blizzard in the middle of the night.	[皮夏努斯]\n我有點興奮，\n不知道我們的相遇將來會帶來什麼。\n只希望不會像半夜的暴風雪那樣。
+say	[Hound]\nMy name is Hound.\nAre you here by Aello's request?	[夏溫特]\n我叫夏溫特。\n你是受阿耶羅之託來的嗎？
+menu	Yes. He told me to meet the Sapha.	是的。他叫我來見邪派。
+say	[Hound]\nOkay. You should be able to talk to him, right?\nShall we start with introducing ourselves?\nThis is...\n{*}...	[夏溫特]\n好。你應該能跟他溝通吧？\n我們先來自我介紹吧？\n這位是……\n{*}……
+say	[Vyhannus]\nMy name is Vyhannus.\n{*}..?\nGlad to meet you.	[皮夏努斯]\n我叫皮夏努斯。\n{*}……？\n很高興認識你。
+menu	Same here.	我也是。
+menu	A tree monster!	是樹妖！
+say	[Vyhannus]\nAmazing.\nLike with Hound, that ring you humans made...\nis like a ring of wisdom.	[皮夏努斯]\n真厲害。\n和夏溫特一樣，你們人類做的那枚戒指……\n簡直就像智慧之戒。
+say	[Hound]\nWhat are you saying?\nThat was rude!	[夏溫特]\n你在說什麼？\n太沒禮貌了！
+say	[Vyhannus]\nOh. Monster?\nThat is something new.\nHound. I'm fine. You humans are amusing.	[皮夏努斯]\n喔。魔物？\n這倒是新鮮。\n夏溫特，我不介意。你們人類真有趣。
+say	[Vyhannus]\nShall we skip to the point?\nThe reason why I am here...	[皮夏努斯]\n那我們就直接說重點吧？\n我來這裡的原因是……
+say	[Someone's voice]\nExcuse me, hold on a second.	[某人的聲音]\n不好意思，等一下。
+say	[Hound]\nCommander!\nYou've come at such short notice.\nIs there a situation?	[夏溫特]\n指揮官！\n您怎麼突然來了。\n發生什麼狀況了嗎？
+say	[Hibba Agip]\nHuh? Nothing.\nWas there anything.\nYou said you wanted to send a trustworthy person, right?\nI wanted to see the person Aello chosen to send.	[希巴 阿吉普]\n嗯？沒什麼。\n有什麼事嗎？\n你不是說要派一個值得信賴的人嗎？\n我想來看看阿耶羅選的人。
+say	[Hibba Agip]\nHm... Ah.\nIs it you?\nI see, just as Aello explained.\nWell, I think we are in good hands if it is you.	[希巴 阿吉普]\n嗯……啊。\n就是你嗎？\n原來如此，跟阿耶羅說的一樣。\n嗯，如果是你的話，我想可以放心了。
+menu	What are you implying?	您這話是什麼意思？
+say	[Vyhannus]\nSo... It's like this.\nBoth Saphas and humans had many differences in the past.	[皮夏努斯]\n所以……是這樣的。\n過去邪派族和人類之間有過許多分歧。
+say	[Vyhannus]\nWe've worried about becoming enemies with your race after you've suddenly appeared\nand were afraid of your abilities.	[皮夏努斯]\n你們突然出現之後，我們擔心會和你們的種族成為敵人，\n也害怕你們的能力。
+say	[Vyhannus]\nBut you have respected us Saphas\nand helped Manuk with many deeds.\nWe've come to recognize humans as good people.	[皮夏努斯]\n但是你們尊重我們邪派族，\n還為魔怒克做了許多事。\n我們已經認同人類是善良的人。
+say	[Hibba Agip]\nYes, we made efforts.\nWe also tried to keep a neutral attitude.\nBecause it is always better to strengthen amnity as a third party then taking sides in a conflict.	[希巴 阿吉普]\n是啊，我們很努力。\n也盡量保持中立的態度。\n因為以第三方身分加強友好，總比在衝突中選邊站要好。
+say	[Hound]\nWell..\nNot totally wrong, I guess...	[夏溫特]\n嗯……\n我想也不算全錯吧……
+say	[Vyhannus]\n(Vyhannus smiles)\nWe have told Ravail about you humans.\nRavail is the highest elder of glorious ^4d4dffEl Dicastes^000000.	[皮夏努斯]\n（皮夏努斯露出微笑）\n我們已經向拉貝爾報告了你們人類的事。\n拉貝爾是榮耀的^4d4dff艾爾迪卡斯特^000000的最高長老。
+menu	El Dicastes?	艾爾迪卡斯特？
+menu	Ravail?	拉貝爾？
+say	[Hibba Agip]\nAh, sorry for interrupting.\nI have to go now.\nHound, I approve.\nI think he will do just fine.	[希巴 阿吉普]\n啊，抱歉打斷你們。\n我得走了。\n夏溫特，我同意了。\n我想他會做得很好。
+say	[Hibba Agip]\nThen it's settled with him.\nAnd... ah yes, you.\nPlease go meet the inspector in the next room after this.\nGot it?	[希巴 阿吉普]\n那就決定是他了。\n還有……啊對，你。\n這邊結束之後，請去隔壁房間見督察。\n知道了嗎？
+say	[Hibba Agip]\nI'm leaving now.\nVyhannus? I'll come by to see you again.\nAnd you should ^4d4dffmeet Inspector Doha after talking with Vyhannus^000000.\nThen bye everyone.	[希巴 阿吉普]\n我先走了。\n皮夏努斯？我會再來看你的。\n還有你，^4d4dff跟皮夏努斯談完後，去見督察都夏^000000。\n那各位再見了。
+say	Commander Hibba Agip quickly left the room after saying what he wanted to say.\nFirst, let's listen to Vyhannus's story.	希巴 阿吉普指揮官說完想說的話，就匆匆離開了房間。\n先聽聽皮夏努斯怎麼說吧。
+say	-Looks like the Sapha messenger from Manuk.-	－看起來像是魔怒克來的邪派使者。－
+say	[Hound]\nSorry but will you leave now?\nYou don't seem to have authorization from the captain or Aello?	[夏溫特]\n抱歉，可以請你離開嗎？\n你好像沒有隊長或阿耶羅的許可吧？
+say	[Sapha]\n- This person look like the Sapha messenger from Manuk. -\nYou just stand there without\nknowing what he says, so the\nexpedition guard next to you starts to talk. -	[邪派]\n－這位看起來像是魔怒克來的邪派使者。－\n你聽不懂他在說什麼，只能站在原地，\n於是旁邊的遠征隊衛兵開口了。－
+say	[Vyhannus]\nYour commander is like the wind.\nWe have someone like that in Manuk, too.\nHe's name is Galten. He is so quick, you won't notice the weight of his armor.	[皮夏努斯]\n你們的指揮官就像一陣風。\n魔怒克也有這樣的人。\n他叫高爾頓。他動作快到讓人察覺不到他鎧甲的重量。
+say	[Vyhannus]\nAvalanche will be at the Manuk Operations building.\nOnce he approves, you can use the tunnel that leads to the capital city.\nThe tunnel might be a little scary.\nBut I'm sure you will reach the end of it since you are strong.	[皮夏努斯]\n阿巴藍齊會在魔怒克的業務處。\n只要他同意，你就可以使用通往首都的坑道。\n坑道可能有點可怕。\n但你這麼強，一定能走到盡頭的。
+say	[Vyhannus]\nOh, the tunnel?\nIt was originally a mineral mine.\nBut we found ourselves on the opposite side while mining away.	[皮夏努斯]\n喔，你說坑道？\n那裡原本是礦坑。\n但我們挖著挖著，就挖到了另一頭。
+say	[Vyhannus]\nWe found better mines afterwards and that is how Manuk came about.\nThe tunnel is reorganized with paths between the capital city and Manuk.	[皮夏努斯]\n後來我們找到更好的礦脈，魔怒克就是這樣來的。\n坑道經過整修，成了首都和魔怒克之間的通道。
+say	[Vyhannus]\nThat is it.	[皮夏努斯]\n就是這樣。
+say	[Vyhannus]\nYou received the Light of El Dicastes.\nWith this, you can return to Diel from anywhere, anytime.\nLooks like an item made for your convenience.	[皮夏努斯]\n你拿到艾爾迪卡斯特之光了。\n有了它，你隨時都能從任何地方回到艾爾迪卡斯特。\n看來是為了方便你而做的道具。
+say	[Vyhannus]\nRavail seems to like you very much.\nThe Light of El Dicastes is convenient to use instead of moving through long tunnels.	[皮夏努斯]\n拉貝爾似乎非常喜歡你。\n比起穿過漫長的坑道，用艾爾迪卡斯特之光方便多了。
+say	[Vyhannus]\nThe tunnel that connects Manuk and the capital city.\nIt was originally a mineral mine.\nBut we found ourselves on the opposite side while mining away.	[皮夏努斯]\n就是連接魔怒克和首都的那條坑道。\n那裡原本是礦坑。\n但我們挖著挖著，就挖到了另一頭。
+say	[Sapha]\n�����? �� ����...\n���� �� ?\n���..?	[邪派]\n�����? �� ����...\n���� �� ?\n���..?
+say	[Hound]\nWhere is your interpreter ring?\nI'm not going to be your personal translator.	[夏溫特]\n你的翻譯戒指呢？\n我可不打算當你的私人翻譯。
+say	[Hound]\nWhere is the interpreter ring?\nWe should create it if we don't have one.\nI would like to speak in person.	[夏溫特]\n翻譯戒指呢？\n沒有的話就該做一個。\n我想直接跟他對話。
+say	[Hound]\nFirst thing you need to do when you reach Manuk is to meet General Guard Avalanche.\nTell Avalanche that you are the one invited by Vyhannus.	[夏溫特]\n到了魔怒克，第一件事就是去見警備隊長阿巴藍齊。\n告訴阿巴藍齊你就是皮夏努斯邀請的人。
+say	[Hound]\nThen you'll go through a simply process of confirmation and will be permitted to go through the tunnel to the capital city.\nPassing through the tunnel is easy as long as you are polite.	[夏溫特]\n接著你會通過簡單的確認程序，然後就能獲准穿過坑道前往首都。\n只要有禮貌，通過坑道很簡單。
+say	[Hound]\nAnd don't forget what the captain said.\nInspector Doha is in the next room.	[夏溫特]\n還有別忘了隊長說的話。\n督察都夏就在隔壁房間。
+say	[Hound]\nI've just returned from Manuk from a long term dispatch\nand haven't gotten any rest yet.\nEl Dicastes.. I will find the time to visit once your advance party settles in.	[夏溫特]\n我才剛從魔怒克長期派駐回來，\n都還沒休息。\n艾爾迪卡斯特嘛……等你們先遣隊安頓好，我會找時間去看看。
+say	[Hound]\nI have to take care of Vyhannus here.\nWe might see the day when Saphas like Vyhannus will be living with us on our continent.	[夏溫特]\n我得在這裡照顧皮夏努斯。\n說不定有一天，像皮夏努斯這樣的邪派族會和我們一起住在我們的大陸上。
+say	[Hibba Agip]\nHmm..?\nI should go now.	[希巴 阿吉普]\n嗯……？\n我該走了。
+say	[Guard Captain Avalanche]	[警備隊長 阿巴藍齊]
+say	�����? �� ����...\n���� �� ?\n���..?	�����? �� ����...\n���� �� ?\n���..?
+say	[Avalanche]\nYou are human.\nWhat do you want here?	[阿巴藍齊]\n你是人類。\n你在這裡有什麼事？
+menu	I've come with Vyhannus's invitation.	我是受皮夏努斯邀請而來的。
+say	[Avalanche]\nAh. Jarute Vyhannus.\nI thought it would be better for him to take a guard with him but.	[阿巴藍齊]\n啊，傑盧拓皮夏努斯。\n我本來覺得他帶個護衛同行比較好……
+say	[Avalanche]\nI guess Vyhannus had trust in you humans.\nI'm fine as long as Vyhannus approved you.	[阿巴藍齊]\n看來皮夏努斯很信任你們人類。\n只要皮夏努斯認可你，我就沒問題。
+say	[Avalanche]\nI authorize you to pass through to El Dicastes, the capital city.\nThere is a tunnel that leads to the capital city right outside this building which goes down by the east mountain range of this village.	[阿巴藍齊]\n我准許你通往首都艾爾迪卡斯特。\n這棟建築物外面就有一條通往首都的坑道，從村子東邊的山脈往下走就是了。
+say	[Avalanche]\nIt is a tunnel that reaches the capital city. There is no other detour because Kamidal mountain is so huge.	[阿巴藍齊]\n那是通往首都的坑道。卡米達爾山太過巨大，沒有其他路可以繞。
+say	[Avalanche]\nThe tunnel is well maintained but there was a time when part of the tunnel which connects\nwith the lowest cave of the mountain collapsed and reports of wild monsters was received.	[阿巴藍齊]\n坑道維護得很好，但曾經有一段時間，與山中最底層洞窟相連的部分坑道崩塌了，\n也接到有野生魔物出沒的報告。
+say	[Avalanche]\nSo I recommend that you move in a group.\nIt is dangerous and can be a long journey.\nThat is all I have to say for now.	[阿巴藍齊]\n所以我建議你們結伴同行。\n這段路很危險，可能也會很漫長。\n我現在要說的就這些了。
+say	[Avalanche]\nPlease let me know any news about the capital city when you come back.\nHahaha..	[阿巴藍齊]\n回來的時候，請告訴我首都的消息。\n哈哈哈……
+say	[Avalanche]\nGo out of this building and straight below the mountain east from the village.\nYou will know where it is if you see soldiers guarding the tunnel.	[阿巴藍齊]\n走出這棟建築物，從村子往東直走到山腳下。\n看到守衛坑道的士兵就知道是哪裡了。
+say	[Avalanche]\nI hope that the Light of El Dicastes will show you the way.	[阿巴藍齊]\n願艾爾迪卡斯特之光為你指引道路。
+say	[Avalanche]\nOh... You have the Light of El Dicastes.\nit would be helpful for your travel.	[阿巴藍齊]\n喔……你有艾爾迪卡斯特之光。\n這對你的旅途會很有幫助。
+say	[Avalanche]\nThe path to the capital city was previously a mine.\nso we have reports of wild monsters appearing although the tunnel is well maintained.	[阿巴藍齊]\n通往首都的路以前是礦坑，\n所以就算坑道維護得很好，還是有野生魔物出沒的報告。
+say	[Avalanche]\nAlways take care of yourself at all times.\nHaha.. but then you humans are very strong.	[阿巴藍齊]\n隨時都要好好保重。\n哈哈……不過你們人類都很強嘛。
+say	[Avalanche]\nAlways take care of yourself at all times.\nHaha... but then you humans are very strong.	[阿巴藍齊]\n隨時都要好好保重。\n哈哈……不過你們人類都很強嘛。
+say	[Clerk Knit]\n���� �� ������ �� ��...?\n������ ... �� ������ �� �С���...	[職員 尼特]\n���� �� ������ �� ��...?\n������ ... �� ������ �� �С���...
+say	[Clerk Rhawyne]\nHow can I help you?	[職員 拉威恩]\n有什麼需要幫忙的嗎？
+menu	Register as an adventurer.	登記為冒險者。
+say	[Clerk Rhawyne]\nDo you want to register as an adventurer?\nStrange.\nYou are not on our list of visitors.\nDid you enter without permission?	[職員 拉威恩]\n你想登記為冒險者？\n奇怪。\n訪客名單上沒有你。\n你是擅自闖進來的嗎？
+say	[Clerk Rhawyne]\nAll other races without official permission are restricted.\nI will send for a Galten right away.	[職員 拉威恩]\n沒有正式許可的其他種族一律禁止進入。\n我馬上叫高爾頓過來。
+say	The Sapha clerk is ready to call on a Guard Galten any time.\nIt's best to avoid this situation.	邪派職員隨時準備叫高爾頓衛兵過來。\n最好避免這種狀況。
+say	[Clerk Rhawyne]\nDo you want to register as an adventurer?\nI will compare with the invitation list from Manuk.\nWhat is your name?	[職員 拉威恩]\n你想登記為冒險者？\n我來對照魔怒克送來的邀請名單。\n請問你的名字是？
+say	[{*}]\nIt is {*}.	[{*}]\n我是{*}。
+say	[Clerk Rhawyne]\nYes.. {*}...\nI found it.\nWelcome to El Dicastes, capital city of Sapha.	[職員 拉威恩]\n好的……{*}……\n找到了。\n歡迎來到邪派的首都艾爾迪卡斯特。
+say	[Clerk Rhawyne]\nYou will be treated the same as other Saphas here\nand is allowed to do as you wish\nand can have contracts with official requests from Dicastes.	[職員 拉威恩]\n你在這裡會受到和其他邪派族一樣的待遇，\n可以自由行動，\n也可以承接迪卡斯特的正式委託。
+say	[Clerk Rhawyne]\nThis is a little souvenir for visiting El Dicastes.\nYou can use it to return to El Dicastes whenever you wish.	[職員 拉威恩]\n這是造訪艾爾迪卡斯特的小紀念品。\n你隨時都能用它回到艾爾迪卡斯特。
+say	[Clerk Rhawyne]\nThere is a special place for humans located beneath the residential area of Pioms.\nIt is called in your language...\nPub. Hope you get to visit there.	[職員 拉威恩]\n皮溫住宅區的下方有一個專為人類準備的地方。\n用你們的話來說叫做……\n酒館。希望你有空去看看。
+say	[Clerk Rhawyne]\nStrange.\nAren't you already registered?\nI see your name in the records.	[職員 拉威恩]\n奇怪。\n你不是已經登記過了嗎？\n紀錄上有你的名字。
+say	[Clerk Rhawyne]\nI recognize you.\nHow can I help you?	[職員 拉威恩]\n我認得你。\n有什麼需要幫忙的嗎？
+menu	I want to meet the minister.	我想見大臣。
+menu	Nothing particular.	沒什麼事。
+say	[Clerk Rhawyne]\nYou want to meet the minister?\nWhich minister?\nRavail cannot be met in person even with exploit certifications.	[職員 拉威恩]\n你想見大臣？\n哪一位大臣？\n就算有功績認證書，也不能親自見拉貝爾。
+menu	Another minister	其他大臣
+say	[Clerk Rhawyne]\nYou've really collected 3 exploit certification of Sapha already.\nAlright. I will send a request.	[職員 拉威恩]\n你真的已經收集到3張邪派功績認證書了。\n好的，我會幫你提出申請。
+say	[Clerk Rhawyne]\nPlease take the elevator up to the Administrative Office.\nThere is another elevator in the corridor next to the Administrative Office.	[職員 拉威恩]\n請搭電梯上到行政處。\n行政處旁邊的走廊還有另一部電梯。
+say	[Clerk Rhawyne]\nIt is a separate elevator that leads to the high minister's office\nYou will be guided in front of the office.	[職員 拉威恩]\n那是通往最高大臣辦公室的專用電梯，\n會有人帶你到辦公室門口。
+say	[Clerk Rhawyne]\nYou need 3 exploit certification of Sapha to meet Ahat.\nYou know what exploit certification of Sapha is, right?\nWell, please try to help around El Dicastes to collect them.	[職員 拉威恩]\n要見阿哈特需要3張邪派功績認證書。\n你知道邪派功績認證書是什麼吧？\n那就請你在艾爾迪卡斯特各處幫忙收集吧。
+say	[Clerk Rhawyne]\nAnother minister? Who?	[職員 拉威恩]\n其他大臣？哪一位？
+menu	Sorry, but I know no one else.	抱歉，其他人我都不認識。
+say	[Clerk Rhawyne]\nYou are difficult.\nUnlike other Saphas, ministers are very busy.	[職員 拉威恩]\n你真難搞。\n和其他邪派族不同，大臣們都非常忙碌。
+say	[Clerk Rhawyne]\nWhat are you curious about today?	[職員 拉威恩]\n今天想知道什麼呢？
+say	[Clerk Rhawyne]\nAhat is on the same floor as high minister Ravail.\nTake the elevator up to the Administrative Office and then you will be guided in front of the separate elevator.	[職員 拉威恩]\n阿哈特和最高大臣拉貝爾在同一層樓。\n搭電梯上到行政處後，會有人帶你到專用電梯前。
+menu	About official requests	關於正式委託
+menu	About the adventurer's pub	關於冒險者酒館
+menu	Ahat?	阿哈特？
+menu	Exploit certification of Sapha?	邪派功績認證書？
+say	[Clerk Rhawyne]\nIf Diel or ministers need help on operations in the capital\nthey post a notice on the public board.	[職員 拉威恩]\n如果迪卡斯特或大臣們在首都的事務上需要幫忙，\n就會在公告欄張貼告示。
+say	[Clerk Rhawyne]\nAnyone who can take the job can take up the request.\nAdventurers who are officially registered can also take jobs.	[職員 拉威恩]\n只要能勝任，誰都可以接受委託。\n正式登記的冒險者也可以接工作。
+say	[Clerk Rhawyne]\nAfter you handle a request\nyou are given an exploit certification for helping El Dicastes.	[職員 拉威恩]\n完成委託後，\n你會獲得一張功績認證書，作為幫助艾爾迪卡斯特的證明。
+say	[Clerk Rhawyne]\nIt is better spend spare time on these official requests.\nBecause you are contributing to the community.	[職員 拉威恩]\n有空的時候最好多接這些正式委託。\n因為這是在為社會做出貢獻。
+say	[Clerk Rhawyne]\nDue to the increase of visitors from other worlds,\nsome requests are targeted for you.\nYou can take your pick.	[職員 拉威恩]\n因為來自其他世界的訪客增加了，\n有些委託是專門給你們的。\n你可以自己挑選。
+say	[Clerk Rhawyne]\nThe adventurer's pub is open for the convenience of visitors like you.\nIt is located in the Piom residential area below the mine and factory zone.	[職員 拉威恩]\n冒險者酒館是為了方便像你這樣的訪客而開的。\n位在礦場和工廠區下方的皮溫住宅區。
+say	[Clerk Rhawyne]\nWe thought the living environment here would be unfamiliar and inconvenient for you.\nSo we tried to make a place that is similar to what you have back home with a little help from adventurers.\nI hope you like it.	[職員 拉威恩]\n我們想這裡的生活環境對你們來說一定很陌生又不方便，\n所以在冒險者的一點協助下，試著打造一個跟你們家鄉類似的地方。\n希望你會喜歡。
+say	[Clerk Rhawyne]\nAhat is the next minister in line after Ravail.\nWhy?\nBecause we respect her.	[職員 拉威恩]\n阿哈特是僅次於拉貝爾的大臣。\n為什麼？\n因為我們很尊敬她。
+say	[Clerk Rhawyne]\nWhat should I say, we would like to protect her.\nBut I'm not sure how respect is used in your language.	[職員 拉威恩]\n該怎麼說呢，我們想守護她。\n不過我不確定你們的語言裡「尊敬」是怎麼用的。
+say	[Clerk Rhawyne]\nAhat is popular.\nNot many have seen him and he works in her room all the time.	[職員 拉威恩]\n阿哈特很受歡迎。\n沒幾個人見過他，他總是待在她的房間裡工作。
+say	[Clerk Rhawyne]\nIf you want to meet Ahat..well.\nHe is really good at his work but is very shy of strangers..	[職員 拉威恩]\n如果你想見阿哈特的話……這個嘛。\n他工作能力很強，但非常怕生……
+say	[Clerk Rhawyne]\nHe doesn't like to be in places where a lot of people are gathered.\nThat is why we barely see her.	[職員 拉威恩]\n他不喜歡待在人多的地方。\n所以我們幾乎見不到她。
+say	[Clerk Rhawyne]\nExploit certification?\nExploit certifications are made for outsiders like you.\nThey are given out as rewards when adventurers help with requests from Saphas throughout the city.	[職員 拉威恩]\n功績認證書？\n功績認證書是為了像你這樣的外地人做的。\n冒險者幫忙處理城裡邪派族的委託時，就會拿到它當作報酬。
+say	[Clerk Rhawyne]\nThe exploit certification is used to meet ministers.\nI guess in order to meet busy ministers, you must at least contribute to our society.	[職員 拉威恩]\n功績認證書是用來見大臣的。\n我想，要見忙碌的大臣，至少得對我們的社會有所貢獻吧。
+say	[Clerk Rhawyne]\nPlease feel free to ask questions when you need help.	[職員 拉威恩]\n需要幫忙的時候，請儘管提問。
+say	[Kareka]\nDo you want to upgrade the ^990099Light of El Dicastes^000000 again?	[卡羅克]\n你想再強化一次^990099艾爾迪卡斯特之光^000000嗎？
+say	[Kareka]\nThat will cost ^9900996 Sapha Certifications^000000 in order to retry.\nAnd note this, your current Light of El Dicastes will be destroyed along with all of its enchantments.	[卡羅克]\n重來一次需要^9900996張邪派認證書^000000。\n還有注意，你目前的艾爾迪卡斯特之光和上面所有的附魔都會一起消失。
+say	[Kareka]\nAre you sure you want to do this?	[卡羅克]\n你確定要這麼做嗎？
+menu	No, let me think about it.	不，我再想想。
+menu	Take my Light of El Dicastes.	拿去吧，我的艾爾迪卡斯特之光。
+say	[Kareka]\nYou need to bring the Light of El Dicastes and 6 Sapha Certifications!\nDon't try to cheat me!	[卡羅克]\n你得帶艾爾迪卡斯特之光和6張邪派認證書來！\n別想騙我！
+say	[Kareka]\nOk, let's get this started.\nI'm going to remove all enchantments from your Light of El Dicastes.\nHaaap--!	[卡羅克]\n好，我們開始吧。\n我要把你艾爾迪卡斯特之光上的附魔全部清除。\n嘿呀－－！
+say	[Kareka]\nThe Exploit Certifications of Sapha that you collect by helping throughout the city has other uses besides meeting the minister.	[卡羅克]\n你在城裡四處幫忙收集到的邪派功績認證書，除了見大臣以外還有別的用途。
+say	[Kareka]\nIf you come across an exploit certification, please come back to me.	[卡羅克]\n如果你拿到功績認證書，請回來找我。
+say	[Kareka]\nI can cast an additional spell to your ^990099Light of El Dicastes^000000 accessory.	[卡羅克]\n我可以為你的^990099艾爾迪卡斯特之光^000000飾品追加施法。
+say	[Kareka]\nYou've come to awaken the ^990099Light of El Dicastes^000000 infinite strength. 	[卡羅克]\n你是來喚醒^990099艾爾迪卡斯特之光^000000的無限力量的吧。
+menu	Please explain.	請說明一下。
+menu	I want to upgrade.	我想強化。
+say	[Kareka]\nI heard some craftsmen outside of the city can also cast spells on equipment.	[卡羅克]\n聽說城外也有些工匠能對裝備施法。
+say	[Kareka]\nI'm the same but at least I don't destroy equipment.	[卡羅克]\n我也一樣，不過至少我不會把裝備弄壞。
+say	[Kareka]\nIf you bring exploit certifications of Sapha, I will cast spells from 1 to 3 steps to your ^990099Light of El Dicastes^000000.	[卡羅克]\n只要你帶邪派功績認證書來，我就會為你的^990099艾爾迪卡斯特之光^000000施加1到3階段的魔法。
+say	[Kareka]\nBut of course, since this is adding spells on top of its original magic, I cannot guarantee that you will get what you want on one try.	[卡羅克]\n不過，畢竟是在原本的魔力上再追加魔法，我可不保證一次就能得到你想要的結果。
+say	[Kareka]\nEither you are not wearing or don't have the equipment to upgrade on you.	[卡羅克]\n你要強化的裝備不是沒穿在身上，就是沒帶在身上。
+say	It is difficult to find fish here. Can't find any so Jahbong would forget that he's busy or angry at the sight of a Fish Tail.	這裡很難找到魚。完全找不到，所以賈彭一看到魚尾，就會忘了自己很忙或正在生氣。
+say	Grrr... I was punished with a ladle for peeing on my blanket yesterday.	嗚……昨天尿在毯子上，被罰用湯勺打了一頓。
+say	I dream sometimes of a giant patting me on the head. But I feel more annoyed than afraid.	我有時會夢到一個巨人摸我的頭。不過比起害怕，更覺得煩。
+say	Newbie Jarute, Ahat doesn't seem to look like a Sapha.	菜鳥傑盧拓，阿哈特看起來不像邪派。
+say	Our people say Ahat looks like a beautiful cat.	我們族人說阿哈特看起來像一隻漂亮的貓。
+say	I heard there was a superior equipment upgrade craftsman in the capital city of Manuk.	聽說魔怒克的首都有一位厲害的裝備強化工匠。
+say	Grrr... I don't think my voice sounds normal these days. I think it's the weather.	嗚……最近覺得自己的聲音怪怪的。應該是天氣的關係。
+say	There are times when I shout out loud but it is only because I am in a good mood. No need to be startled.	我有時會大叫，但那只是因為心情好。不用嚇到。
+say	I feel an urge to jump on a pile with my four paws when I see one.	每次看到一堆東西，就忍不住想用四隻腳跳上去。
+say	I must have been a cat in my previous life.	我上輩子一定是貓。
+say	I dreamt about the giant again. I waved my paws annoyed and he kept on patting me.	我又夢到那個巨人了。我不耐煩地揮著爪子，他還是一直摸我。
+say	Yup!! Was the rumor true that Ahat looks like a human?! 	耶！！阿哈特長得像人類的傳聞是真的嗎？！
+say	I heard on my way that this Pinqucula Dark has a Withered Flower.	我在路上聽說，這隻黑暗捕蟲堇妖身上有枯花。
+say	There is a guy named Pinguicula nearby who has the Sharp Leaf nearby.	附近有個叫捕蟲堇妖的傢伙，身上有尖銳的葉子。
+say	There is a guy named Pinguicula nearby who has the Great Leaf nearby.	附近有個叫捕蟲堇妖的傢伙，身上有巨大的葉子。
+say	I recommend getting it from the Dracos nearby. But then, they only drop it randomly so you may come back empty handed...	我推薦你從附近的暴躁龍身上取得。不過它們只是隨機掉落，你可能會空手而回……
+say	Hmm... This may not be important to you but.	嗯……這對你來說可能不重要，不過……
+say	Oh... no luck on Sapha Certifications?	喔……邪派認證書運氣不好嗎？
+say	So you haven't got any...	所以你一張都沒拿到……
+say	That's sad. They're very are useful, you know...	真可惜。那東西很有用的……
+say	If you work hard in this city, you will get an Exploit Certification of Sapha.	只要在這座城市努力工作，就能拿到邪派功績認證書。
+say	If you do come across one of the certifications, can you bring it to me?	如果你拿到了認證書，可以拿來給我嗎？
+say	We can make an exchange and you won't regret it.	我們可以交換，你不會後悔的。
+say	I've been gathering exploit certifications of Sapha for a year now to meet Ahat.	為了見阿哈特，我已經收集邪派功績認證書一年了。
+say	But I'm far from it because it takes a high position and some bribery for a low creature like me to meet him.	可是像我這種低下的傢伙，要見他得有高地位又得送點賄賂，所以還差得遠呢。
+say	If you have any exploit certifications of Sapha to spare, please share them with me. I promise to pay you back in services. You'll never get anywhere else.	如果你有多的邪派功績認證書，請分一些給我。我保證用服務回報你，這可是別的地方享受不到的。
+say	Do you want to look luxurious with Golden Bells?	想戴上黃金鈴鐺，看起來更華麗嗎？
+say	You must be interested in the ^800080Feral Tail^000000?	你一定對^800080野獸尾巴^000000有興趣吧？
+say	You've come for Feral Boots. I have just the item for you.	你是為了野獸靴子來的吧。我這裡剛好有適合你的東西。
+menu	I want to reset.	我想重置。
+say	Hmm. The ^990099Golden Bell^000000 is an accessory awarded to only the best and bravest warriors among our people.	嗯。^990099黃金鈴鐺^000000是只頒給我們族裡最優秀、最勇敢的戰士的飾品。
+say	A random skill is casted up to the first and second steps but	第1和第2階段會隨機附加技能，但是
+say	There is a risk of the item breaking during the third upgrade.	第3階段強化時有可能把道具弄壞。
+say	You say you want me to explain about upgrade?	你要我說明強化的事嗎？
+say	Hmm. The ^990099Feral Tail^000000 is an unique item. It looks just like our tails.	嗯。^990099野獸尾巴^000000是很獨特的道具。看起來就跟我們的尾巴一模一樣。
+say	It is not only strong and warm but is also powerful enough to be enchanted with magical spells.	它不但堅固又保暖，還能承受魔法附魔的力量。
+say	[Mancho]\nWell... it comes with the same risks as the ^990099Feral Boots^000000 of breaking at the third step of upgrade.	[布拉若]\n這個嘛……它和^990099野獸靴子^000000一樣，第3階段強化時有損壞的風險。
+say	Hmm. The ^990099Feral Boots^000000 are very unique. A shoemaker took the design of our feet and designed this item long ago.	嗯。^990099野獸靴子^000000非常獨特。很久以前有位鞋匠參考我們的腳設計出這件道具。
+say	I do not know the actual materials used but they are strong enough to enchant up to 3 kinds of upgrade magic spells.	我不知道實際用了什麼材料，但它堅固到可以附加3種強化魔法。
+say	Well... some do get broken at the third upgrade and I do have some customers complaining when that happens.......meow	這個嘛……有些確實會在第3次強化時壞掉，那時候也會有客人來抱怨……喵
+say	... I almost died in one occasion. (murmuring)	……我還差點因此沒命過一次。（喃喃自語）
+say	Do you want to reset?\nThis involves ^990000destroying the Feral Tail^000000 you are upgrading and cancelling all records of it. Are you sure?	你想重置嗎？\n這會^990000銷毀你正在強化的野獸尾巴^000000，並取消所有紀錄。確定嗎？
+say	Reset? Are you sure?\nThis involves ^990000destroying the Feral Boots^000000 you are upgrading and cancelling all records of it. Are you sure?	重置？確定嗎？\n這會^990000銷毀你正在強化的野獸靴子^000000，並取消所有紀錄。確定嗎？
+say	Reset!!\nThis involves ^990000destroying the Golden Bell^000000 you are upgrading and cancelling all records of it. Are you sure?	重置！！\n這會^990000銷毀你正在強化的黃金鈴鐺^000000，並取消所有紀錄。確定嗎？
+menu	Please reset it.	請幫我重置。
+say	When you are ready,\nPlease come back again	準備好的時候，\n請再來找我。
+say	Then, take the equipment off first.	那請先把裝備脫下來。
+say	I've collected all equipment and erased all records as you requested. Now all your equipment and records are clean.	已經照你的要求回收了所有裝備，並刪除了所有紀錄。現在你的裝備和紀錄都清乾淨了。
+say	I only do what I'm asked to do. I've retrieved all equipment and cancelled all records.	我只做客人要求的事。所有裝備都回收了，所有紀錄也取消了。
+say	But...\nyou don't seem to be wearing or even carrying equipment to upgrade on you.	可是……\n你身上好像沒穿，也沒帶要強化的裝備。
+say	I'm preparing for the\nfirst step of upgrade.\nOnce equipment is upgraded\nyou cannot change the upgrade\nbefore you destroy it.	我正在準備\n第1階段強化。\n裝備一旦強化，\n在銷毀之前\n都無法更改強化內容。
+say	First upgrade step requires ^8000801 Sapha Certification^000000. Do you want to proceed?	第1階段強化需要^8000801張邪派功勳證^000000。要繼續嗎？
+say	I'm preparing for the\nsecond step of upgrade.\nOnce equipment is upgraded\nyou cannot change the upgrade\nbefore you destroy it.	我正在準備\n第2階段強化。\n裝備一旦強化，\n在銷毀之前\n都無法更改強化內容。
+say	Second upgrade step requires ^9900992 Exploit Certifications of Sapha^000000. Do you want to proceed?	第2階段強化需要^9900992張邪派功績認證書^000000。要繼續嗎？
+say	I'm preparing for the\nthird step of upgrade.\nOnce equipment is upgraded\nyou cannot change the upgrade\nbefore you destroy it.	我正在準備\n第3階段強化。\n裝備一旦強化，\n在銷毀之前\n都無法更改強化內容。
+say	And this is the most important,\nthe risk of equipment to break\nduring the third upgrade step is high!\nAnd you need ^9900993 Exploit Certifications of Sapha^000000 for the procedure.	還有最重要的一點，\n第3階段強化時\n裝備損壞的風險很高！\n而且這個程序需要^9900993張邪派功績認證書^000000。
+say	Please keep in mind that\nthis is a delicate process of\ncasting immense power to the equipment.\nAre you ready?	請記住，\n這是把強大力量注入裝備的\n精細過程。\n準備好了嗎？
+say	You are done with the\nthird step of upgrade.	第3階段強化\n已經完成了。
+say	If you do not like\nyour equipment upgrade\nI can withdraw your equipment\nand destroy all records\nof it	如果你不喜歡\n這次的裝備強化，\n我可以回收你的裝備，\n並銷毀它的\n所有紀錄。
+menu	I'll just use it.	我就這樣用吧。
+menu	Please take it.	請收回去吧。
+say	Whenever you change your mind.\nPlease come back again	改變主意的時候，\n請再來找我。
+say	I have erased all previous records\nof upgrades to start all over with\nany new equipment without upgrades\nyou bring.	我已經刪除了所有強化紀錄，\n你帶來任何沒有強化過的新裝備，\n都可以從頭開始。
+say	Hm?\nDo you want anything from me?	嗯？\n你找我有什麼事嗎？
+say	When you are ready,\nPlease come back again.	準備好的時候，\n請再來找我。
+say	But you don't have enough exploit certifications. You need {*} exploit certification of Sapha for the {*} step of upgrade.	可是你的功績認證書不夠。需要{*}張邪派功績認證書才能進行第{*}階段強化。
+say	Then let's start.	那我們開始吧。
+say	Ha ha ha. See, I told you. Oops, sorry. Forget that I just said that!!	哈哈哈。看吧，我就說嘛。哎呀，抱歉。當我沒說！！
+say	Greed is the reason for failing investments. Tsk, tsk.	貪心是投資失敗的原因。嘖嘖。
+say	Oh no....!!!! What happened to the Golden Bell!	糟了……！！！！黃金鈴鐺怎麼了！
+say	I'm done. Hehe	完成了。嘿嘿
+say	[Jahbong]	[賈彭]
+say	You haven't received a Sapha Certification yet?	你還沒拿到邪派功勳證嗎？
+say	[Jahbong]\nCome back to me once you have one. I'll give you something good in exchange.	[賈彭]\n拿到之後再來找我。我會跟你換好東西。
+say	Don't touch my back! I might bite you unconsciously.	別碰我的背！我可能會不自覺咬你喔。
+say	Pub owner Shay carried something away to make something strange! Be careful!	酒館老闆夏伊搬走了一些東西，要做奇怪的玩意！小心點！
+say	We cats can jump 5 times our size. Isn't it cool? But then, don't ask me to jump from here now.	我們貓可以跳到自己身長5倍的高度。很厲害吧？不過現在可別叫我從這裡跳。
+say	I have to be diligent with my grooming to maintain beautiful fur.	想維持漂亮的毛，就得勤快地理毛。
+say	I have to groom myself everyday to maintain shiny fluffy fur. But I don't have very nice fur in the first place. Very sad.	為了維持毛茸茸又有光澤的毛，我每天都得理毛。可是我的毛本來就不怎麼好看。好難過。
+say	You should receive a Sapha Certification with both paws as a sign of respect. No cat deserves a certification if they don't!	收下邪派功勳證時要用兩隻前爪捧著，表示尊敬。不這麼做的貓根本不配拿認證書！
+say	I don't really talk that much! Ahat looks like... meow meow meooow... sorry.	我其實沒那麼多話啦！阿哈特看起來像……喵喵喵～……抱歉。
+say	Meow~~~~~~~~~~	喵～～～～～～～～
+say	Yarn is a great way to calm a cat.	毛線球是讓貓冷靜下來的好方法。
+say	[Jahbong]\nWhy are you here?\nJahbong will exchange ^8000801 Sapha Certification^000000 for ^8000801 item^000000!	[賈彭]\n你來做什麼？\n賈彭可以用^8000801張邪派功勳證^000000換^8000801個道具^000000喔！
+menu	Just came to see what you have.	只是來看看你有什麼。
+menu	I want the Feral Boots!	我要野獸靴子！
+menu	Give me the Feral Tail!	給我野獸尾巴！
+menu	Give me the Golden Bell!	給我黃金鈴鐺！
+menu	How much to buy you?	要多少錢才能買下你？
+say	[Jahbong]\nMeow!	[賈彭]\n喵！
+say	[Jahbong]\n^8000801Feral Boots^000000 are shoes for your feet! Buy one and Jalapeno over there will refine it for you!	[賈彭]\n^8000801雙野獸靴子^000000是穿在腳上的鞋！買一雙的話，那邊的海拉皮諾會幫你強化！
+say	[Jahbong]\n^8000801Feral Tail^000000 is pretty rough! Mancho over there can help you fix it!!	[賈彭]\n^8000801條野獸尾巴^000000很粗糙！那邊的布拉若可以幫你弄好！！
+say	[Jahbong]\n^8000801Golden Bell^000000 is an accessory. Brare spent 40 years making this! Or maybe 4 years! Oh well, come back when you need anything!	[賈彭]\n^8000801個黃金鈴鐺^000000是飾品。萬草花了40年才做出來的！還是4年？算了，有需要再來吧！
+say	[Jahbong]\nThere are some crazy adventurers asking if they can purchase me! Jahbong is not for sale! I'll just bite you if you ask!!	[賈彭]\n有些瘋狂的冒險者問能不能買下我！賈彭是非賣品！敢問我就咬你喔！！
+say	[Jahbong]\nMeooooooooooow!!!!!!!!~~ Meooooooooow!!!!!	[賈彭]\n喵嗚嗚嗚嗚嗚嗚！！！！！！！～～喵嗚嗚嗚嗚嗚！！！！！
+say	- ^800080Jahbong goes wild^000000. -	－^800080賈彭抓狂了^000000。－
+say	[Jahbong]\nI'm not an item!! I will not be merciful if you treat me like one!!	[賈彭]\n我才不是道具！！敢把我當道具，我可不會手下留情！！
+say	- He may react extremely, but Jahbong doesn't seem to be really angry. -	－雖然反應很激烈，但賈彭看起來並不是真的生氣。－
+say	[Jahbong]\nAre you really buying something?!	[賈彭]\n你真的要買東西嗎？！
+menu	Give me!!!	給我！！！
+say	[Jahbong]\nOkay!	[賈彭]\n好！
+say	[Jahbong]\nHere you go!	[賈彭]\n拿去吧！
+say	[Cat Paw Agent]\nHey, human! Did you come to make a request, too? When will it be my turn?	[貓咪手組員]\n喂，人類！你也是來委託的嗎？什麼時候才輪到我啊？
+say	[Cat Paw Agent]\nOur Cat Paw Merchant group really needs any help it can get. But by the looks of all those requests that Ebenor is holding in his hand, Cat Paw Merchant will be closed by the time my request is put up on the board!	[貓咪手組員]\n我們貓咪手商隊非常需要幫忙。可是看艾本諾手上那疊委託，等我的委託貼上公告欄，貓咪手商隊早就倒了！
+say	[Cat Paw Agent]\nIt breaks my heart to think my colleagues will be shivering in the blizzard. I hope I don't get into trouble since I can't do anything about it, right?	[貓咪手組員]\n一想到我的同伴們在暴風雪中發抖，我就好心痛。我什麼都做不了，應該不會被罵吧？
+menu	Why don't you collect it yourself?	你為什麼不自己去收集？
+say	[Cat Paw Agent]\nHuman!! You're a genius!!\nHow did you come up with that?	[貓咪手組員]\n人類！！你是天才！！\n你怎麼想到的？
+say	[Agent Geck]\nI'm Agent Geck from the Cat Paw Merchant.\nCar Paw Merchant has been wandering for a long time in this Midgard world ever since we lost our homeland.	[組員 格克]\n我是貓咪手商隊的組員格克。\n自從失去故鄉後，貓咪手商隊就在米德加爾特這個世界流浪了很久。
+say	[Agent Geck]\nBut now we realize there is no place for our group here in Midgard.\nGeck, Gyareuk and Gorureung did a lot of thinking about it.	[組員 格克]\n可是現在我們發現，米德加爾特已經沒有我們的容身之處了。\n格克、加勒克和哥魯隆為此想了很多。
+say	[Agent Geck]\nBut we finally found a place to settle!\nIt may be a bit cold but there are no Kafra or Jonda there!\nWe will gain ground in our new land!	[組員 格克]\n不過我們終於找到可以定居的地方了！\n那裡也許有點冷，但沒有卡普拉也沒有准它！\n我們要在新天地站穩腳步！
+say	[Agent Geck]\nBut of course, we don't have any influence over there to start with.\nHowever, we plan to spare no efforts on it.	[組員 格克]\n當然，一開始我們在那裡沒有任何影響力。\n不過我們打算全力以赴。
+say	[Agent Geck]\nHuman!! Did you know there is a huge hole near the Morocc village and nearby area?\nThey say you can travel to a new area through the hole!	[組員 格克]\n人類！！你知道夢羅克村附近有一個大洞嗎？\n聽說可以穿過那個洞去到新的地方！
+say	[Agent Geck]\nBut you will have to go through tests and research to get to a place before trying it out.\nTo me, I think its all nonsense to go through the trouble!	[組員 格克]\n可是在嘗試之前，得先經過測試和研究才能過去。\n要我說，這麼麻煩根本是胡鬧！
+say	[Agent Geck]\nWe must send someone as soon as possible to start exploring the area.\nWhile the humans are frittering away, our Cat Paw Merchant should settle first and continue with our research.	[組員 格克]\n我們必須盡快派人去開始探索那一帶。\n趁人類還在磨磨蹭蹭的時候，我們貓咪手商隊要先定居下來，繼續我們的研究。
+menu	I also want to go and help the merchants.	我也想去幫忙商隊。
+say	[Agent Geck]\nYou are better than other humans!\nIf you really mean it, then sign here.\nI'm collecting signs to get on Gyareuk's good side... never mind. I will let them know you are my sponsor!	[組員 格克]\n你比其他人類好多了！\n如果你是認真的，就在這裡簽名。\n我在收集簽名討加勒克歡心……算了，當我沒說。我會告訴他們你是我的贊助者！
+say	[Agent Geck]\n{*}? Human names are strange to me.	[組員 格克]\n{*}？人類的名字對我來說好奇怪。
+say	[Agent Geck]\nNow you are Geck's personal slav... sponsor.\nDon't ask why you aren't Merchant sponsor.\nA good human does not poke around where they are not supposed to.	[組員 格克]\n現在你就是格克的私人奴……贊助者了。\n別問為什麼不是商隊的贊助者。\n好人類不會到處打探不該打探的事。
+say	[Agent Geck]\nNow since you've signed, all we need to do is leave for the other world.\nI heard humans call it Ash-Vacuum.\nNobody explained to Geck why it was called that.	[組員 格克]\n既然你簽名了，接下來只要出發去另一個世界就好。\n聽說人類把那裡叫做灰燼真空。\n沒有人跟格克解釋為什麼要這樣叫。
+say	[Agent Geck]\nBut human.\nYou will need to pay to get to the Ash-Vacuum.\nThere wouldn't be any expense for Geck to send you there myself but we must ask for help from other agents.	[組員 格克]\n不過，人類。\n去灰燼真空需要付錢。\n格克親自送你過去是不用花錢啦，但我們得請其他組員幫忙。
+say	[Agent Geck]\nSo you will need some money to buy fish for agents who help you.\nI will introduce you to an agent who will send you to the other world with no questions asked for only 50,000 zeny.	[組員 格克]\n所以你需要一點錢，買魚給幫你的組員。\n我會介紹一位組員給你，只要50,000 Zeny，他什麼都不問就送你去另一個世界。
+menu	Pay 50,000 zeny.	支付50,000 Zeny。
+say	[Agent Geck]\nGeck learned not to deal with people who can't pay.	[組員 格克]\n格克學乖了，不跟付不出錢的人打交道。
+say	[Agent Geck]\nWith this, our contract is now complete.\nGeck will help you to get to Ash-Vacuum in one piece.	[組員 格克]\n這樣我們的契約就成立了。\n格克會幫你毫髮無傷地抵達灰燼真空。
+say	[Agent Geck]\nDon't forget, human. The reason why Geck is helping you is to help the Cat Paw Merchant working hard in the other world.	[組員 格克]\n別忘了，人類。格克幫你，是為了幫助在另一個世界努力工作的貓咪手商隊。
+say	[Agent Geck]\nNow, I will transport you. Go meet our agent in the right corner.	[組員 格克]\n好了，我來傳送你。去右邊角落找我們的組員吧。
+say	[Agent Geck]\nGeck doesn't force humans.\nBut I think you will change your mind.	[組員 格克]\n格克不會勉強人類。\n不過我想你會改變主意的。
+say	[Agent Geck]\nDid you meet the Cat Paw Merchant in Ash-Vacuum, human?	[組員 格克]\n人類，你在灰燼真空見到貓咪手商隊了嗎？
+say	[Cat Paw Agent]\nBut our Cat Paw Merchant will overcome any obstacle!	[貓咪手組員]\n不過我們貓咪手商隊一定能克服任何困難！
+menu	Send me back	送我回去
+menu	I'm busy	我很忙
+say	[Agent Geck]\nThere is no time to waste, human!\nI'll send you back right away!	[組員 格克]\n沒時間浪費了，人類！\n我馬上送你回去！
+say	[Agent Geck]\nHey, human! Didn't you say you will help the Cat Paw Merchant!	[組員 格克]\n喂，人類！你不是說要幫忙貓咪手商隊嗎！
+say	[Cat]\nMeow~	[貓]\n喵～
+say	A small Cat Paw Agent looks at you and nods its head towards the back.\nLooks like it wants you to step up on its back to climb over the wall.	一隻小小的貓咪手組員看著你，把頭朝自己的背點了點。\n看來是要你踩著牠的背翻過牆去。
+menu	But you are so cute...	可是你這麼可愛……
+say	The small Cat Paw Agent has small black patterns as if it were stamped on it's white fur.	小小的貓咪手組員雪白的毛上，有著像蓋了章似的黑色小花紋。
+say	The small body isn't as tall as your ankle and its small but thick paws look like little cushions. The ears that bent backwards when it looked at how big you were stirred up your protective instinct.	小小的身體還不到你的腳踝高，又小又厚的肉球就像小坐墊。看到你這麼大隻時，牠那往後壓的耳朵，激起了你的保護慾。
+say	You don't seem to have the nerve to step on the Cat Paw Agent.	你似乎狠不下心踩貓咪手組員。
+say	You look at the Cat Paw Agent's small back and climb over the wall as quick as possible so that it wouldn't notice your weight.	你看著貓咪手組員小小的背，以最快的速度翻過牆，好讓牠感覺不到你的重量。
+say	[Cat Paw Agent]\nThis place as no meaning for us.	[貓咪手組員]\n這個地方對我們來說沒有意義。
+say	[Cat Paw Agent]\nHeard from Geck.\nI'm the Cat Paw Merchant's rising star, Tat.	[貓咪手組員]\n聽格克說了。\n我是貓咪手商隊的明日之星，塔特。
+say	[Tat]\nI heard you are offering high-quality fish to pay for our passage.\nI also heard the fish is very fresh and has shiny golden scales.	[塔特]\n聽說你要用高級的魚來付我們的通行費。\n還聽說那魚非常新鮮，有著閃亮的金色鱗片。
+say	[Tat]\nI usually only allow our Cat Paw Merchant agents to go through but since you are here on Geck's behalf and seeing you are reliable, I'll let you through.	[塔特]\n平常我只讓我們貓咪手商隊的組員通過，不過你是替格克來的，看起來也很可靠，就讓你過去吧。
+say	[Tat]\nAre you ready?	[塔特]\n準備好了嗎？
+menu	To the other world!	前往另一個世界！
+menu	I need some time.	我需要一點時間。
+say	[Tat]\nDon't forget you are in debt to the Cat Paw Merchant, human!	[塔特]\n別忘了你欠貓咪手商隊一份人情，人類！
+say	[Tat]\nAren't you suppose to be done getting ready before you come here?	[塔特]\n你不是應該準備好了再來嗎？
+say	[Yulma]\nUh... who are you?\nSorry, I'm not good at remembering people's faces! But I think you are not good enough to ask about my work here.	[儒瑪]\n呃……你是誰？\n抱歉，我不太會記人的臉！不過我想你的程度還不夠格問我在這裡的工作。
+say	 - This is a quest that can be performed at level 200 or higher - 	 － 這是基本等級200以上才能進行的任務 －
+say	[Yulma]\nOh, {*}. Are you here for a drink?\nI just had a business, and it went well.	[儒瑪]\n喔，{*}。來喝一杯嗎？\n我剛談完一筆生意，談得很順利。
+menu	What is it for?	是什麼生意？
+say	[Yulma]\nYou know that Secret Wing and our rebellion have been tracking the traces of Illusion's illegal experiments, right?	[儒瑪]\n你知道秘密之翼和我們叛亂者一直在追查幻影非法實驗的蹤跡吧？
+say	[Yulma]\nIn the meantime, I found a way to the 4th floor of Rudus.	[儒瑪]\n在這段期間，我找到了通往魯杜斯4樓的路。
+menu	Well, I know.	嗯，我知道。
+menu	Where was Rudus?	魯杜斯在哪裡？
+say	[Yulma]\nHehe, it's good to have a good conversation with {*}.	[儒瑪]\n嘿嘿，跟{*}聊天真愉快。
+say	[Yulma]\nWhat, how many times did you forget?\nIt was the place where Illusion abandoned the failed works that were created after the experiment.	[儒瑪]\n什麼，你到底忘了幾次啊？\n那裡是幻影丟棄實驗失敗品的地方。
+say	[Yulma]\nRemember Morning? Where the little boy stays.\nHe is on the first floor, and Rudus itself exists on the second and third floors.	[儒瑪]\n記得晨光嗎？就是那個小男孩待的地方。\n他在1樓，魯杜斯本身則在2樓和3樓。
+say	[Yulma]\nBy the way, the 4th floor of Rudus is quite amazing...\nSomehow, among the test subjects abandoned in Rudus, only particularly strong ones seem to be gathered.	[儒瑪]\n話說回來，魯杜斯4樓還真是驚人……\n被丟棄在魯杜斯的實驗體當中，似乎只有特別強的才聚集在那裡。
+say	[Yulma]\nResearchers of the Secret Wing say that after fierce competition among the subjects, the strongest subjects seem to have settled there.	[儒瑪]\n秘密之翼的研究員說，實驗體之間經過激烈的競爭後，最強的那些似乎就在那裡落腳了。
+say	[Yulma]\nWell, actually, I'm not sure how complicated it is!\nIt seems that the Secret Wing researchers need to study the entities there.	[儒瑪]\n嗯，其實我也不太清楚有多複雜啦！\n看來秘密之翼的研究員需要研究那裡的個體。
+say	[Yulma]\nSo I was looking for someone to help me.\nTo be precise you, {*}!	[儒瑪]\n所以我在找人幫忙。\n說得精確一點，就是你，{*}！
+say	[Yulma]\nDo you need a job? I know everything~\nIf you have an idea, go to the 3rd floor of Rudus.	[儒瑪]\n你需要工作嗎？我什麼都知道喔～\n有意思的話，就去魯杜斯3樓吧。
+say	[Yulma]\n<NAVI>[Pion]<INFO>sp_rudus3,380,42,0,101,0</INFO></NAVI> is in control of the path leading down to the fourth floor.\nGo and tell him I sent you, and find out if it's worth it to come!	[儒瑪]\n<NAVI>[派恩]<INFO>sp_rudus3,380,42,0,101,0</INFO></NAVI>負責管制通往4樓的路。\n去跟他說是我介紹的，看看值不值得來一趟吧！
+say	[Yulma]\nOh, you went down to the 4th floor of Rudus. How was it?\nIs Pian doing well? Did the subjects feel a bit worthy of a fight?	[儒瑪]\n喔，你去過魯杜斯4樓了啊。怎麼樣？\n派恩還好嗎？那些實驗體有一點值得一戰的感覺嗎？
+say	[Yulma]\nThen help me study the people from the Secret Wing.\nI was looking for someone to hunt them, because I was not enough to catch and research monsters myself.	[儒瑪]\n那就幫秘密之翼的人做研究吧。\n光靠我一個人抓魔物做研究不夠，所以一直在找能去狩獵的人。
+menu	Ask if I can just hunt	問能不能只負責狩獵
+say	[Yulma]\nOh, I almost forgot.\nIf you attach this chip somewhere on your body and hunt them, researchers can receive data.	[儒瑪]\n喔，差點忘了。\n把這個晶片貼在身上某處再去狩獵，研究員就能收到資料。
+say	[Yulma]\nNew material, eco-friendly, non-toxic, safe material, so you don't have to worry about it.\nWhere would you like to hang it?	[儒瑪]\n新材質，環保、無毒又安全，不用擔心。\n你想貼在哪裡？
+menu	Earlobe	耳垂
+menu	Back neck	後頸
+menu	Back of hand	手背
+menu	Forehead	額頭
+say	[Yulma]\nOkay, I'll attach it well so it doesn't bother you.\nOkay, that's it then...	[儒瑪]\n好，我會好好貼上，不會讓你覺得不舒服。\n好，這樣就行了……
+say	[Yulma]\nPlease take good care of me today!\nSo, what kind of research would you like to help with today?	[儒瑪]\n今天也請多多關照！\n那麼，今天想幫忙哪種研究呢？
+menu	Abyssal Solitude	深淵的孤獨
+menu	Transformation and Evolution	變形與進化
+menu	Data Backup	資料備份
+menu	Don't help	不幫忙
+say	[Yulma]\nSecret Wing researchers are resting.\nSo, {*}, how about coming back after a little rest?	[儒瑪]\n秘密之翼的研究員正在休息。\n所以，{*}，要不要稍微休息一下再來？
+say	[Yulma]\nThe 4th floor of Rudus is not a comfortable place to go in and out easily.\nLet's get some rest and work fully prepared!	[儒瑪]\n魯杜斯4樓可不是能輕鬆進出的地方。\n先休息一下，做好萬全準備再工作吧！
+say	[Yulma]\nA place where only strong individuals survive and bite weaker ones...\nLike a deep, dark pit of solitude.	[儒瑪]\n只有強者才能存活、啃食弱者的地方……\n就像一個深邃黑暗的孤獨深淵。
+say	[Yulma]\nWell, I don't know about that!\nMy job is to deliver the requests of researchers.	[儒瑪]\n嗯，那我就不知道了！\n我的工作是轉達研究員的委託。
+say	[Yulma]\nResearchers want to know how the subjects of Rudus differ from those distributed on the 4th floor.	[儒瑪]\n研究員想知道魯杜斯的實驗體和分布在4樓的有什麼不同。
+say	[Yulma]\nHow much more has it lost it's original form, and whether it has changed itself after the experiment.\n<FONT SIZE = 9>Um... these researchers look a little dangerous too? I think that's how all researchers are, to a person like me.</FONT>	[儒瑪]\n失去了多少原本的樣貌，實驗之後自己又有沒有產生變化。\n<FONT SIZE = 9>嗯……這些研究員看起來好像也有點危險？對我這種人來說，研究員大概都是這樣吧。</FONT>
+say	[Yulma]\nAnyway, you want to collect <FONT COLOR = 0000CD>Dolorian, Plagarion, and Deadre</FONT> data.\nWhat if we hunt 10 individuals each?	[儒瑪]\n總之，要收集<FONT COLOR = 0000CD>多洛里安、飛拉加里安和戴德雷</FONT>的資料。\n各狩獵10隻怎麼樣？
+menu	I'll come hunting	我去狩獵
+menu	I refuse	我拒絕
+say	[Yulma]\nWe're already comrades on the same boat~?\nIsn't that right, comrade? Think again!	[儒瑪]\n我們已經是同一條船上的夥伴了吧～？\n對吧，夥伴？再想想嘛！
+say	[Yulma]\nOkay, if you go hunting and from hunting, data will be gathered.\nAnd my allowance will be accumulating!	[儒瑪]\n好，你去狩獵，資料就會透過狩獵收集起來。\n我的零用錢也會越存越多！
+say	[Yulma]\nSecret Wing researchers want to collect <FONT COLOR = 0000CD>Dolorian, Plagarion, and Deadre</FONT> data.\nWhat if we hunt 10 individuals each?	[儒瑪]\n秘密之翼的研究員想收集<FONT COLOR = 0000CD>多洛里安、飛拉加里安和戴德雷</FONT>的資料。\n各狩獵10隻怎麼樣？
+say	[Yulma]\nToday's hunting seems to be successful!\nHow did you know, {*}, the chip I put on you worked today.	[儒瑪]\n今天的狩獵好像很成功！\n{*}，你怎麼知道的，我貼在你身上的晶片今天有發揮作用喔。
+say	[Yulma]\nI see it every time, but every time it's amazing, how the chip works.\nWell, I should pay you for the work you did today.	[儒瑪]\n每次看都覺得晶片運作的方式好神奇。\n好了，我該付你今天的工錢了。
+say	[Yulma]\nHere you are!\nThen since you've finished your work, take a good rest. Please take care of me tomorrow as well~	[儒瑪]\n拿去吧！\n工作做完了就好好休息吧。明天也請多多關照～
+say	[Yulma]\nSecret Wing researchers left work already.\nSo, {*}, how about coming back after a little rest?	[儒瑪]\n秘密之翼的研究員已經下班了。\n所以，{*}，要不要稍微休息一下再來？
+say	[Yulma]\nThe 4th floor of Rudus is not a comfortable place to go in and out easily.\nYou too, get a good rest, and let's work fully prepared!	[儒瑪]\n魯杜斯4樓可不是能輕鬆進出的地方。\n你也好好休息，做好萬全準備再工作吧！
+say	[Yulma]\nThe 4th-floor entities Giant Caput and Venedi are greatly altered from the other-floor entities\nto become gigantic, or to harbor more venom...	[儒瑪]\n4樓的個體巨人卡夫特和貝內迪，和其他樓層的個體相比變異得很嚴重，\n不是變得巨大，就是帶有更多毒液……
+say	[Yulma]\nResearchers seem to be very interested in these guys.\nThat's why I ask you to hunt them.\n<FONT SIZE = 9>Um...why don't we do it? There must be something complicated at the upper level. I don't know.</FONT>	[儒瑪]\n研究員似乎對這些傢伙很感興趣。\n所以才請你去狩獵牠們。\n<FONT SIZE = 9>嗯……為什麼不自己來呢？上頭一定有什麼複雜的原因吧。我也不知道。</FONT>
+say	[Yulma]\nCan you hunt 15 <FONT COLOR = 0000CD>Giant Caput and Venedi</FONT> each?\nData will be collected automatically, so you just need to focus on hunting.	[儒瑪]\n可以各狩獵15隻<FONT COLOR = 0000CD>巨人卡夫特和貝內迪</FONT>嗎？\n資料會自動收集，你只要專心狩獵就好。
+menu	I'll hunt them	我去狩獵牠們
+say	[Yulma]\nOkay, go and hunt hard!\nMy bonus depends on your performance!	[儒瑪]\n好，去努力狩獵吧！\n我的獎金就看你的表現了！
+say	[Yulma]\nHave you been well? You came back from hunting safely.\nPlease tell me that the researchers worked hard today.	[儒瑪]\n還好嗎？你平安狩獵回來了。\n請告訴我研究員今天也很努力。
+say	[Yulma]\nLooks like good data has been gathered.\nThen I should pay you for the work you did today.	[儒瑪]\n看來收集到不錯的資料了。\n那我該付你今天的工錢了。
+say	[Yulma]\nHere you are!\nYou worked hard today, so get a good rest and come back. Let's work hard tomorrow!	[儒瑪]\n拿去吧！\n你今天辛苦了，好好休息再來吧。明天也一起加油！
+say	[Yulma]\nThe researcher said he's withdrawn now. Chip maintenance is enough once a day!\nSo, {*}, how about coming back after a little rest?	[儒瑪]\n研究員說他現在已經撤收了。晶片保養一天一次就夠了！\n所以，{*}，要不要稍微休息一下再來？
+say	[Yulma]\nOh, by the way, are the chips sticking well?\nIt doesn't last that long...	[儒瑪]\n喔，對了，晶片貼得還牢嗎？\n那東西撐不了太久……
+say	[Yulma]\nAnd I have to back up and format the data I have collected so that I can receive new data, but I don't have the talent to do that...	[儒瑪]\n而且我得把收集到的資料備份再格式化，才能接收新的資料，可是我沒這個本事……
+say	[Yulma]\nI'll introduce you to a researcher who is currently in the field, would you like to go directly?\nHe is probably disguised to observe monsters, but I'll give you the location, so go check it out!	[儒瑪]\n我介紹一位目前在現場的研究員給你，要不要直接去找他？\n他可能偽裝起來在觀察魔物，不過我會告訴你位置，去看看吧！
+menu	Look for him	去找他
+menu	Don't look for him	不去找他
+say	[Yulma]\nIsn't it frustrating to only work with me?\nIt wouldn't be a bad idea to meet the researchers working in the field...	[儒瑪]\n只跟我一起工作不會很無聊嗎？\n去見見在現場工作的研究員也不錯啊……
+say	[Yulma]\nYeah! Isn't it frustrating to only meet with me to get work delivered?	[儒瑪]\n對吧！只跟我見面接工作，不會很無聊嗎？
+say	[Yulma]\nI'm on my way to see him, so if you have any questions, you can ask him directly!\nI heard that <NAVI>[Researcher]<INFO>sp_rudus4,192,204,0,101,0</INFO></NAVI> mostly burrows around the center of the 4th floor of Rudus.	[儒瑪]\n我也正要去見他，有什麼問題可以直接問他！\n聽說<NAVI>[研究員]<INFO>sp_rudus4,192,204,0,101,0</INFO></NAVI>大多躲在魯杜斯4樓的中央一帶。
+say	[Yulma]\nI'm on my way to meet the Secret Wing researcher, so if you have any questions, you can ask him directly!\nI heard that <NAVI>[Researcher]<INFO>sp_rudus4,192,204,0,101,0</INFO></NAVI> mostly burrows around the center of the 4th floor of Rudus.	[儒瑪]\n我正要去見秘密之翼的研究員，有什麼問題可以直接問他！\n聽說<NAVI>[研究員]<INFO>sp_rudus4,192,204,0,101,0</INFO></NAVI>大多躲在魯杜斯4樓的中央一帶。
+say	[Yulma]\nHave you been there? Did you talk a bit?\nIs the researcher hiding well?	[儒瑪]\n你去過了嗎？有聊一下嗎？\n研究員躲得好不好？
+say	[Yulma]\nHe's known for hiding very well, even though he doesn't have the skills to hide.\nThat's why you're out in the field.	[儒瑪]\n他雖然沒什麼躲藏的本事，卻以很會躲出名。\n所以才讓你去現場。
+say	[Yulma]\nBecause this is also a job... Since I safely replaced him, the superiors asked me to take care of the allowance.	[儒瑪]\n畢竟這也是工作……我平安替換了他，所以上頭請我負責發零用錢。
+say	[Yulma]\nWell, it's good that you came back to me too!\nThen have a good day and see you tomorrow!	[儒瑪]\n好啦，你也回來找我了，真好！\n那就祝你有美好的一天，明天見！
+say	[Yulma]\nEh, won't you?\nI was eagerly waiting for {*}!	[儒瑪]\n咦，你不去嗎？\n我可是一直在等{*}耶！
+say	[Pion]\nZzz... Whoa!\nExcuse me, sir! No more work!	[派恩]\n呼……呼……哇！\n對、對不起！我不會再偷懶了！
+say	[Pion]\nSeup, Ha-am... Down this slope is an access control area.\nPeople are not allowed to enter.	[派恩]\n嘶，哈啊……從這個斜坡下去是管制區域。\n一般人不准進入。
+menu	I'm not an ordinary person.	我可不是一般人。
+say	[Pion]\nYes? Ah... ah no! {*} !\nThat... Still, I can't let you in on my own.	[派恩]\n是？啊……啊不！是{*}！\n那個……就算這樣，我也不能自作主張讓你進去。
+say	[Pion]\nZzz... Whoa!\nExcuse me! No more work!	[派恩]\n呼……呼……哇！\n對不起！我不會再偷懶了！
+say	[Pion]\nOops... ah, this is definitely not saliva\nIt is a drop of sweat that shines with passion and effort.	[派恩]\n哎呀……啊，這絕對不是口水，\n是閃耀著熱情與努力光芒的汗水。
+say	[Pion]\nHmm, hmmm. The entrance down this slope is now restricted...\nWhat's going on?	[派恩]\n嗯、嗯哼。這個斜坡下去的入口目前限制進入……\n有什麼事嗎？
+menu	I want to go to the 4th floor of Rudus.	我想去魯杜斯4樓。
+menu	Point out the working attitude.	指出他的工作態度問題。
+say	[Pion]\nOh, there's a problem with your working attitude?\nSa, some people might sleep!!	[派恩]\n喔，工作態度有問題？\n人、人總是會想睡的嘛！！
+say	[Pion]\nI only slept a little!\nReally!	[派恩]\n我只睡了一下下！\n真的！
+say	[Pion]\nFourth floor? I'm in control right there...\nAh, did you come to see Yulma from Bullet Meow?	[派恩]\n4樓？那邊正是我在管制……\n啊，你是來找喵星人子彈的儒瑪的嗎？
+say	[Pion]\nThen you should pass it.\nIf you want to look at the specimens on the 4th floor and help with a research request, go back to <NAVI>[Yulma]<INFO>pub_cat,94,43,0,101,0</INFO></NAVI> and ask.	[派恩]\n那你就可以通過。\n如果想看看4樓的實驗體、幫忙研究委託，就回去找<NAVI>[儒瑪]<INFO>pub_cat,94,43,0,101,0</INFO></NAVI>問問吧。
+say	[Pion]\nI'll move you to the 4th floor.	[派恩]\n我送你去4樓。
+say	[Pion]\nZzz... Huh! Shi, excuse me!\nAre you sure you want to go down to the 4th floor of Rudus?	[派恩]\n呼……呼……嗯！對、對不起！\n你確定要下去魯杜斯4樓嗎？
+say	[Pion]\nI see. Ha-am....	[派恩]\n我知道了。哈啊……
+say	[Pion]\nI'll move you. Take care!	[派恩]\n我送你過去。路上小心！
+say	[Secret Wing Researcher]\nGood. Field work.\nYou have to watch a lot of monsters.	[秘密之翼研究員]\n好。現場工作。\n得觀察很多魔物才行。
+say	[Secret Wing Researcher]\n...huh!\nHow did you recognize me?	[秘密之翼研究員]\n……咦！\n你怎麼認出我的？
+say	[Secret Wing Researcher]\nOh, look again, {*}.\nI got a call. Are you here to renew the chip?	[秘密之翼研究員]\n喔，你仔細看，是{*}啊。\n我接到通知了。你是來更新晶片的嗎？
+say	[Secret Wing Researcher]\nLet's see... Let's get some chips.\nHmmmm... Connect with my machine... Empty data...	[秘密之翼研究員]\n我看看……把晶片拿來。\n嗯嗯嗯……連上我的機器……清空資料……
+say	[Secret Wing Researcher]\nOkay, that's it! The data is clean and very nice. I'll paste it again.	[秘密之翼研究員]\n好，完成了！資料很乾淨，非常好。我再幫你貼回去。
+say	[Secret Wing Researcher]\nBecause this is also a job, <NAVI>[Yulma]<INFO>pub_cat,94,43,0,101,0</INFO></NAVI> will give you a small allowance when you return.\nI am always indebted to you. Good job!	[秘密之翼研究員]\n畢竟這也是工作，你回去的時候，<NAVI>[儒瑪]<INFO>pub_cat,94,43,0,101,0</INFO></NAVI>會給你一點零用錢。\n一直以來都受你照顧了。辛苦了！
+say	[Secret Wing Researcher]\nEvil! If you pretend to know, monsters will come!\nGo away!	[秘密之翼研究員]\n噓！你要是裝作認識我，魔物就會過來了！\n快走開！
+say	[Old scholar]\nI would like to do more research, but if my life is really in danger...	[老學者]\n我是想再多做點研究，但要是真的有生命危險……
+say	[Old scholar]\nI have no choice but to hire a strong and sincere adventurer. Hmm...	[老學者]\n只好僱用一位強大又誠懇的冒險者了。嗯……
+say	[Old scholar]\nI think level 200 would be enough... It's easy to say, but that is not the type of person who can be easily found.	[老學者]\n我想200級應該就夠了……說是這麼說，但那種人可不是隨便就找得到的。
+say	[Old scholar]\nOh, oh my, my gosh. The strong and sincere adventurer I've been looking for has appeared here.\nWould you like to help me with my research?	[老學者]\n喔，喔天哪，我的天啊。我一直在找的強大又誠懇的冒險者就出現在這裡了。\n你願意幫我做研究嗎？
+menu	Listen to the request	聽聽他的委託
+menu	Suspicious...	好可疑……
+say	[Old scholar]\nEven if I look at you with my eyes I recognize your skills at a glance, please do something...!	[老學者]\n我這雙眼睛一眼就看出你的本事了，拜託幫幫忙吧……！
+say	...?\nWhat? Will you help me?	……？\n什麼？你願意幫我？
+say	[Old scholar]\nNo, that's it... Everyone refused, so the hanging words got stuck in my mouth.\nThank you for your cooperation.	[老學者]\n不，就是……大家都拒絕了，話都卡在嘴邊說不出來。\n感謝你的協助。
+menu	You're still cooperating...	我還在協助喔……
+say	[Old scholar]\nCome on, that's it. Of course someone as talented as you can go to Niflheim.\nOf course I don't have many days left and it's not the right time for me to go and I can't come back in time.	[老學者]\n好了，就是這樣。像你這麼有才能的人，當然去得了尼芙菲姆。\n我當然也來日無多，現在不是我去的時候，去了也沒辦法及時回來。
+say	[Old scholar]\nAccording to recent sources... Deep in the darkness of Niflheim, the dead hold a banquet,\nin a form we cannot imagine.\nBut there is nowhere to hear more about it.	[老學者]\n根據最近的消息……在尼芙菲姆的黑暗深處，亡者們正以我們無法想像的樣貌舉辦宴會。\n可是哪裡都打聽不到更多消息。
+say	[Old scholar]\nYou'll find out soon anyway, but I'm curious now.\nCan you take a look? I'll give you plenty of examples.	[老學者]\n反正我很快就會知道了，但我現在就好奇得不得了。\n你可以去看看嗎？我會給你很多報酬的。
+menu	That's enough. Can I come back?	夠了。我可以回來嗎？
+menu	What if I can't come back?	要是回不來怎麼辦？
+say	[Old scholar]\nYou wouldn't even think that you wouldn't be able to come back at your level...\nIf you're still that careful, okay. Come back when you're ready.	[老學者]\n以你的等級，怎麼會想到回不來呢……\n如果你還是那麼小心，好吧。準備好再來。
+say	[Garim Springfield]\nThank you. Turns out I forgot to introduce myself.\nMy name is Garim Springfield.\nI worked at Sage Castle for a long time... Now that I'm retired, I want to spend some leisure time here and also put in requests...	[加林．斯普林菲爾德]\n謝謝你。原來我忘了自我介紹。\n我叫加林．斯普林菲爾德。\n我在賢者城堡工作了很久……現在退休了，想在這裡悠閒度日，順便提出些委託……
+say	[{*}]\nRelax...	[{*}]\n放輕鬆……
+say	[Garim Springfield]\nOkay. It's worth it.\nGrant an idle old man a wish.\nThen I'll wait for the good news.	[加林．斯普林菲爾德]\n好。這很值得。\n就請你完成一個閒散老人的心願吧。\n那我就等你的好消息了。
+say	[Garim Springfield]\nWhat are you doing? Go fast.	[加林．斯普林菲爾德]\n你在做什麼？快去吧。
+say	[Garim Springfield]\nHuh? Did you really visit the banquet hall deep in Niflheim?\nYou came back alive?\nOkay then, tell me your story.	[加林．斯普林菲爾德]\n嗯？你真的去了尼芙菲姆深處的宴會廳？\n還活著回來了？\n好，那就說說你的經歷吧。
+say	[Garim Springfield]\nHmm hmm... I see!\nI am prepared like this, so I won't be afraid if I go later!	[加林．斯普林菲爾德]\n嗯嗯……原來如此！\n我已經做好這樣的準備，以後去的時候就不會害怕了！
+say	[Garim Springfield]\nThe research will last forever...!	[加林．斯普林菲爾德]\n研究會永遠持續下去……！
+say	[Garim Springfield]\nI felt like I could do research even after dying, so I felt better.	[加林．斯普林菲爾德]\n感覺死後也能繼續做研究，心情就好多了。
+say	[Tired looking dead]\nHa-am...\nI can't sleep\nWhat's the fuss that you can't sleep even after you're dead?\nLet's get some sleep...\nI'm going to die because of the noise.	[看起來疲憊的亡者]\n哈啊……\n睡不著啊\n到底在吵什麼，連死了都睡不著？\n讓我睡一下吧……\n吵到我都快死了。
+say	[Tired looking dead]\nHa-am...\nHuh? What? I don't deal with peddlers.	[看起來疲憊的亡者]\n哈啊……\n嗯？什麼？我不跟小販打交道。
+menu	You have a bad complexion	你的氣色很差
+menu	Go back quietly	安靜地離開
+say	[Tired looking dead]\nOh, I did mean to ask you if you had sleeping pills... But I'm dead... You won't hear me... Hmm.	[看起來疲憊的亡者]\n喔，我本來是想問你有沒有安眠藥……可是我已經死了……你聽不到我說話吧……嗯。
+say	[Tired looking dead]\nUh, how did you know?\nMy complexion must look real bad...\nDo you have a sleeping pill?	[看起來疲憊的亡者]\n呃，你怎麼知道？\n我的氣色一定很差吧……\n你有安眠藥嗎？
+menu	I'm not a junkie	我又不是藥頭
+say	[Tired looking dead]\nAh... I'm sorry. I misunderstood. All the people who have come this far were weird kids or people who sold drugs, so I kicked them out.	[看起來疲憊的亡者]\n啊……對不起。是我誤會了。來到這裡的人不是怪小孩就是賣藥的，所以我都把他們趕走了。
+say	[Tired looking dead]\nBy the way... how did you know that I am tired? Does my complexion look that bad?	[看起來疲憊的亡者]\n話說……你怎麼知道我很累？我的氣色有那麼差嗎？
+say	[Tired looking dead]\nActually, I've been dead for a while, but I've only recently come to Niflheim. So I decided to sleep here in this house...\nI can't sleep at night because it's so noisy next door.	[看起來疲憊的亡者]\n其實我已經死了一陣子了，但最近才來到尼芙菲姆。所以決定在這間房子睡覺……\n可是隔壁太吵了，晚上根本睡不著。
+say	[Tired looking dead]\nNo, it's the pain of not being able to sleep because the next door is noisy even though I'm already dead..\nOh, not next door. They all ran away.\nThere's a reason why it is so cheap...	[看起來疲憊的亡者]\n不，明明都已經死了，還因為隔壁太吵而睡不著，真是痛苦……\n喔，不是隔壁。他們都跑光了。\n這裡會這麼便宜是有原因的……
+say	[Tired looking dead]\nYes, <NAVI>[there]<INFO>niflheim,148,124,0,101,0</INFO></NAVI>\nThe crazy villagers over there... they have a banquet every day.	[看起來疲憊的亡者]\n對，就是<NAVI>[那裡]<INFO>niflheim,148,124,0,101,0</INFO></NAVI>\n那邊那些瘋狂的村民……每天都在辦宴會。
+say	[Tired looking dead]\nI'm in there every day, every day!!	[看起來疲憊的亡者]\n每天都在裡面，每天啊！！
+say	[Tired looking dead]\nHa... I know, even if it's every day, there's a set time.\nBy the way... If you were a drinker, who would have gone home on time, while you were alive, would you do that even in death?	[看起來疲憊的亡者]\n唉……我知道，就算每天辦，也有固定的時間。\n不過……如果你活著的時候是個會準時回家的酒鬼，死了以後還會那樣嗎？
+say	[Tired looking dead]\nI'm... dead, so I just want to sleep peacefully...\nI hope they return to their senses after the banquet is over.	[看起來疲憊的亡者]\n我……已經死了，只想安安穩穩地睡覺……\n真希望他們宴會結束後能清醒一點。
+menu	Banquet is...	宴會是……
+say	[Tired looking dead]\nYeah... you look pretty strong and there's alcohol... they are dead, so it's magic.\nIf you can silence those who are drunk with magical powers all night long, I will reward you.\nYes, of course every day.	[看起來疲憊的亡者]\n是啊……你看起來挺強的，至於酒……他們已經死了，所以是魔力。\n如果你能讓那些整晚被魔力灌醉的傢伙安靜下來，我會給你報酬。\n對，當然是每天。
+say	[Milla]\nI am Milla. I am now a resident of Niflheim.\nPlease help me sleep, my dear.	[米拉]\n我是米拉。現在是尼芙菲姆的居民。\n親愛的，請幫我好好睡一覺吧。
+say	[Milla]\nYes, thank you for coming back.\nHa-am...\nFor me and my neighbors... for a good night's sleep.	[米拉]\n是的，謝謝你回來。\n哈啊……\n為了我和鄰居們……能睡個好覺。
+menu	Listen to the request.	聽聽她的委託。
+say	[Milla]\nYou can't do this if you're busy...\nAh, after all, the living do not hear that sound. This is my agony only known to the dead...	[米拉]\n你很忙的話也沒辦法……\n唉，畢竟活人聽不到那種聲音。這是只有亡者才懂的痛苦……
+say	[Milla]\nBeloved living, thank you for your mercy.\nIt's a luxurious facility with a banquet hall and an Opera House, but each one is a little different.\nI'll ask for that kind of skill based on your kindness...	[米拉]\n親愛的活人，感謝你的慈悲。\n那裡是有宴會廳和歌劇院的豪華設施，但每個地方都有點不同。\n我就憑著你的好心，拜託你那種本事了……
+menu	He looks cute	看起來很可愛的傢伙
+menu	That's not an instrument	那不是樂器
+menu	Playing the piano	彈鋼琴
+menu	Guys with messy hair	頭髮亂糟糟的傢伙
+menu	The ones with dolls	拿著娃娃的傢伙
+menu	Wake them up	叫醒他們
+say	[Milla]\nI think they've had enough today.\nI hope you can help me tomorrow if you have time.	[米拉]\n我想他們今天已經受夠了。\n你明天有空的話，希望能再幫我。
+say	[Milla]\nThey look cute... but they're terribly noisy.\n^0000FF{*}^000000,\n^0000FF{*}^000000	[米拉]\n他們看起來很可愛……可是吵得要命。\n^0000FF{*}^000000，\n^0000FF{*}^000000
+say	[Milla]\nI wish you could beat 15 {*}\nand 15 of their mate {*}, who haunted the banquet hall of the dead,\nand make them holy for a day.	[米拉]\n希望你能打倒15隻在亡者宴會廳作祟的{*}\n和15隻牠們的同伴{*}，\n讓牠們安分一天。
+menu	I'm busy today	我今天很忙
+say	[Milla]\nUmmm...\nYeah... Well, I won't die just because I can't sleep...\nI'm already dead	[米拉]\n嗯……\n是啊……反正睡不著也不會死……\n我已經死了
+say	[Milla]\nThank you for your kind heart.\nBlessed be the mercy of the living!	[米拉]\n感謝你的好心。\n願活人的慈悲受到祝福！
+say	[Milla]\nKya, did you hear them scream all the way here?\nI think I can sleep a little deeper today thanks to you...\nI have to make it through this commotion again tomorrow.\nThank you.	[米拉]\n呀，你有聽到牠們一路尖叫到這裡嗎？\n多虧了你，今天應該能睡得熟一點……\n明天又得熬過這場騷動了。\n謝謝你。
+say	[Milla]\nIt's called ^0000FF{*}^000000.\nThey have knives in their hands... \nIt's too loud to knock anywhere!	[米拉]\n牠們叫做^0000FF{*}^000000。\n手上拿著刀……\n吵到到處都敲得到！
+say	[Milla]\nI wish you could beat 10 {*}\nand 10 of their mate {*}, who haunted the banquet hall of the dead,\nand make them holy for a day.	[米拉]\n希望你能打倒10隻在亡者宴會廳作祟的{*}\n和10隻牠們的同伴{*}，\n讓牠們安分一天。
+say	[Milla]\nUmmm...\nYeah... Well, I won't die just because I can't sleep...\nI'm already dead.	[米拉]\n嗯……\n是啊……反正睡不著也不會死……\n我已經死了。
+say	[Milla]\nKya, did you hear the sound of their cleavers and their helmets flying all the way up to here?\nI think I can sleep a little deeper today thanks to you...\nThank you.	[米拉]\n呀，你有聽到牠們的菜刀和頭盔一路飛到這裡的聲音嗎？\n多虧了你，今天應該能睡得熟一點……\n謝謝你。
+say	[Milla]\nIf you go into the banquet hall of the dead there, there will be a piano.\nIt actually screams when a living person knocks on it.\nWould it be fun?	[米拉]\n走進那邊的亡者宴會廳，會看到一台鋼琴。\n活人一碰它，它就會尖叫。\n會很好玩嗎？
+say	[Milla]\nPlay the <NAVI>[piano]<INFO>nif_dun01,140,202,0,101,0</INFO></NAVI>\nof the banquet hall of the dead.\nThere is no such thing as a song request.	[米拉]\n去彈亡者宴會廳的\n<NAVI>[鋼琴]<INFO>nif_dun01,140,202,0,101,0</INFO></NAVI>吧。\n沒有點歌這回事喔。
+say	[Milla]\nHahaha, did you hear that? It's like alcohol... No, it's like that if you drink magic and act like a hawk.\nI think I can sleep a little deeper today thanks to you...\nThank you.	[米拉]\n哈哈哈，你聽到了嗎？就像喝了酒……不，就像喝了魔力就撒起野來一樣。\n多虧了你，今天應該能睡得熟一點……\n謝謝你。
+say	[Milla]\nHmm... no.\nIt's still too early to leave it to you...\nI'll wait until you reach level 240.\nI have time.	[米拉]\n嗯……不行。\n現在交給你還太早了……\n等你到了240級再說吧。\n我有的是時間。
+say	[Milla]\nI mean, there are kids called ^0000FF{*}^000000. \nThey've got their hair as if a bomb hit, and they look so excited.\n^0000FF{*}^000000, it can't be that loud when you get together with guys with broom hair.	[米拉]\n我是說，有一群叫^0000FF{*}^000000的傢伙。\n頭髮像被炸彈炸過一樣，看起來超興奮。\n^0000FF{*}^000000跟那些掃把頭湊在一起，能不吵嗎。
+say	[Milla]\nI hope you show the hot taste to\nthe 15 ^0000FF{*}^000000 and the 15 ^0000FF{*}^000000\nthat haunt the collapsed Opera House.	[米拉]\n希望你讓在倒塌歌劇院作祟的\n15隻^0000FF{*}^000000和15隻^0000FF{*}^000000\n嚐嚐厲害。
+say	[Milla]\nHuh, huh, I can hear the bomb head dusting all the way up to here.\nThanks to you, I will sleep well today.\nThank you. See you again tomorrow.	[米拉]\n呵、呵，我在這裡都聽得到爆炸頭被打得灰頭土臉的聲音。\n多虧了你，今天能睡個好覺了。\n謝謝你。明天見。
+say	[Milla]\nIf you look at the collapsed Opera House there,\nyou'll see the ones with dolls. There's {*} and {*}^000000...\nAll the ones with dolls are so noisy.	[米拉]\n去那邊倒塌的歌劇院看看，\n就會看到拿著娃娃的傢伙。有{*}和{*}^000000……\n拿娃娃的傢伙全都吵得要命。
+say	[Milla]\nI hope you show the hot taste to\nthe 10 ^0000FF{*}^000000 and the 10 ^0000FF{*}^000000\nthat haunt the collapsed Opera House.	[米拉]\n希望你讓在倒塌歌劇院作祟的\n10隻^0000FF{*}^000000和10隻^0000FF{*}^000000\n嚐嚐厲害。
+say	[Milla]\nKyak-kyak-kyak-kyak-kyak-kyak-kyak, what did you really do?\nA while ago, {*} and {*} went home saying they wouldn't make a noise again.\nOf course not. They will come again tomorrow.\nThank you. See you tomorrow.	[米拉]\n呀哈哈哈哈哈哈，你到底做了什麼？\n剛才{*}和{*}說再也不吵了，就回家去了。\n當然不可能。牠們明天還會再來。\n謝謝你。明天見。
+say	[Milla]\nThe smashed... no, don't say that.\nIf you go to the collapsed Opera House, you will find ghosts in the frames.\nBut they don't even have a body...\nSnoring, my dear.	[米拉]\n砸爛的……不，別這麼說。\n去倒塌的歌劇院，會在畫框裡看到幽靈。\n可是它們連身體都沒有……\n還會打呼呢，親愛的。
+say	[Milla]\nA <NAVI>[ghost talking]<INFO>nif_dun02,37,221,0,101,0</INFO></NAVI>\nand <NAVI>[snoring]<INFO>nif_dun02,249,221,0,101,0</INFO></NAVI>\ninside the banquet hall of the dead, twist your nose.\nYou need to calm them down.	[米拉]\n去捏捏亡者宴會廳裡\n<NAVI>[說話的幽靈]<INFO>nif_dun02,37,221,0,101,0</INFO></NAVI>\n和<NAVI>[打呼的幽靈]<INFO>nif_dun02,249,221,0,101,0</INFO></NAVI>的鼻子。\n得讓它們安靜下來才行。
+say	[Milla]\n...I can't eat any more...\n...hick.\nOh, have you been there? I fell asleep without realizing it.\nIt's really annoying to hear that snoring all the way...	[米拉]\n……我吃不下了……\n……嗝。\n喔，你去過了嗎？我不知不覺就睡著了。\n那打呼聲一路傳過來真的很煩……
+say	[Milla]\nIt seems that the living do not hear well.\nAnyway, thank you for today.\nSleep is precious...\nSleep enough while you're alive.	[米拉]\n看來活人聽力不太好。\n總之，今天謝謝你了。\n睡眠很珍貴……\n趁活著的時候多睡一點吧。
+say	I couldn't hear anything, but the dead around me seem to be in an uproar.\nLet's report to Milla.	我什麼也聽不到，但周圍的亡者似乎鬧成一團。\n去向米拉回報吧。
+say	I twisted the nose of the ghost in the frame.\nThere was no touch, but the ghost stopped talking.	我捏了畫框裡幽靈的鼻子。\n沒有觸感，但幽靈不說話了。
+say	Let's go report to Milla.	去向米拉回報吧。
+say	The ghost that was talking about is not seen, and another ghost is sleeping.	沒看到剛才在說話的幽靈，有另一個幽靈在睡覺。
+say	I twisted the nose of the ghost in the frame.\nThere was no touch, but the ghost stopped snoring.	我捏了畫框裡幽靈的鼻子。\n沒有觸感，但幽靈不打呼了。
+say	The snoring ghost is nowhere to be seen, and another ghost is sleeping.	沒看到在打呼的幽靈，有另一個幽靈在睡覺。
+say	[Lana]\nBeyond this it is dangerous, so access is restricted except for adventurers above a certain level.	[拉娜]\n再往前很危險，除了一定等級以上的冒險者，禁止進入。
+say	 - This area can be accessed from level 215 or higher -	 － 基本等級215以上才能進入這個區域 －
+say	[Lana]\nWould you like to go to the first floor of the Amicitia General Lab?	[拉娜]\n你要前往阿米希提婭綜合研究所1樓嗎？
+say	[Lana]\nOkay. Have a nice adventure then.	[拉娜]\n好的。祝你冒險愉快。
+say	[Lana]\nOkay. I will transfer you to the Amicitia General Lab.	[拉娜]\n好的。我送你到阿米希提婭綜合研究所。
+say	[Ansuriya]\nOh, you are the hero of the last operation.\nIt's an honor to meet you in a place like this. May I buy you a drink?	[安秀莉亞]\n喔，你就是上次作戰的英雄。\n能在這種地方遇見你真是榮幸。我請你喝一杯吧？
+say	 - This is a quest that can be performed at level 215 or higher - 	 － 這是基本等級215以上才能進行的任務 －
+say	[Gerbena]\nWow, {*}! Can I get an autograph?\nIt's an honor! Hehe~	[格韋納]\n哇，{*}！可以幫我簽名嗎？\n真是榮幸！嘿嘿～
+say	[Ansuriya]\nHere, a glass of Tropical Sograt, please!\nOh, are you okay with Tropical Sograt?	[安秀莉亞]\n這裡，來一杯熱帶蘇格拉特飲料！\n喔，熱帶蘇格拉特飲料你可以嗎？
+say	[Gerbena]\nI like chocolate milk.	[格韋納]\n我喜歡巧克力牛奶。
+say	[Ansuriya]\nYou buy it with your money.\nBy the way Gerbena, how is the Amicitia team?	[安秀莉亞]\n你自己出錢買。\n對了格韋納，阿米希提婭小隊怎麼樣了？
+say	[Gerbena]\nWell, that's... I've finished organizing for now.\nHowever, it is true that the number of rebellions to be deployed is a bit short since the total number of members is small.	[格韋納]\n這個嘛……目前先整編完了。\n不過總人數少，可以派出去的叛亂者確實有點不夠。
+say	[Ansuriya]\nHmm, what should I do? Gerbena. Do you want to go?	[安秀莉亞]\n嗯，怎麼辦呢？格韋納，你要去嗎？
+say	[Gerbena]\nAh, take a look. My head is falling out just with all the staff.	[格韋納]\n啊，你看。光是處理人員我的頭都要掉了。
+say	[Ansuriya]\nWhat should I do? We need two teams per floor...	[安秀莉亞]\n怎麼辦？每層樓需要兩個小隊……
+say	[Gerbena]\nYou're a hero.\nCan you help us?	[格韋納]\n您是英雄。\n可以幫幫我們嗎？
+say	[Ansuriya]\nGerbena, what are you talking about all of a sudden!	[安秀莉亞]\n格韋納，你突然在說什麼！
+say	[Gerbena]\nNo, the hero was assigned a mission in association with Rebellion in the last operation.\nSo I was wondering if you could apply for me again this time...	[格韋納]\n不是啦，上次作戰時英雄有跟叛亂者合作執行任務。\n所以我在想這次能不能再請您幫忙……
+say	[Ansuriya]\nUh! yes.\nAdventurer. What do you think?	[安秀莉亞]\n呃！對。\n冒險者，你覺得呢？
+menu	Listen to what's going on...	先聽聽是怎麼回事……
+say	[Ansuriya]\nOh, yes. That's the order.\nNothing else, we have discovered a new laboratory around Einbroch.	[安秀莉亞]\n喔，對。是這樣的。\n不是別的，我們在艾音布羅克附近發現了一座新的研究所。
+say	[Ansuriya]\nThe name is <FONT COLOR = 0000CD>Amicitia General Lab</FONT>. According to the data provided by Rekenber, it is said to be a sister laboratory of the Werner Institute.	[安秀莉亞]\n名字叫<FONT COLOR = 0000CD>阿米希提婭綜合研究所</FONT>。根據雷根貝勒提供的資料，據說是維爾納研究所的姊妹研究所。
+say	[Ansuriya]\nIt seems that it did not conduct very illegal experiments and focused on the study of culturing chimeras as homunculus, but it is said that it was abandoned after an explosion at an underground magical power plant.	[安秀莉亞]\n它似乎沒有做太多非法實驗，主要專注於把凱美拉培養成生命體的研究，但據說地下魔力發電廠爆炸之後就被廢棄了。
+say	[Ansuriya]\nIt came under investigation because one of the administrators of that abandoned lab was Werner.	[安秀莉亞]\n因為那座廢棄研究所的管理者之一是維爾納，才被列入調查。
+say	[Ansuriya]\nAs a result of the investigation, the chimeras that were being cultivated ran out of control due to an explosion accident and turned into monsters and were left unattended.	[安秀莉亞]\n調查的結果，正在培養的凱美拉因為爆炸事故失控，變成魔物後就被棄置不管了。
+say	[Ansuriya]\nI couldn't tell if it was just neglected or intentionally.	[安秀莉亞]\n不知道只是被疏忽了，還是故意放著不管。
+say	[Ansuriya]\nIt's not far from the city, so Rebellion took care of organizing it for safety reasons... As you've heard, we're having trouble with the lack of staff.	[安秀莉亞]\n那裡離城市不遠，為了安全起見，就由叛亂者負責清理……就像你聽到的，我們正為人手不足傷腦筋。
+say	[Gerbena]\nWith your help, we can make the cleanup easier!	[格韋納]\n有您的幫忙，清理工作就能輕鬆多了！
+say	[Ansuriya]\nOkay. Could you help me with the subjugation?	[安秀莉亞]\n好吧。你願意幫忙討伐嗎？
+say	[Ansuriya]\nAh... Excuse me.\nIt's our job and we're just looking for help.	[安秀莉亞]\n啊……不好意思。\n這是我們的工作，我們只是在找人幫忙而已。
+say	[Ansuriya]\nYou must have your own things to do!\nWe will try to solve this by ourselves.	[安秀莉亞]\n你一定也有自己的事要做！\n我們會試著自己解決。
+say	[Gerbena]\nIt is an honor to work with you!	[格韋納]\n能和您一起工作真是榮幸！
+say	[Ansuriya]\nThank you for your cooperation!\nLet's organize the group again...	[安秀莉亞]\n感謝你的協助！\n來重新編組吧……
+say	[Ansuriya]\nAre you comfortable taking the mission alone or with the Rebellion's mission team?	[安秀莉亞]\n你想單獨執行任務，還是跟叛亂者的任務小隊一起？
+menu	I'm comfortable alone	我一個人比較自在
+say	[Ansuriya]\nIf so, let's combine the Rebellion mission groups into one, and the hero's solo mission... mumble mumble.\nOh, why am I the only one thinking. Gerbena, help me!	[安秀莉亞]\n這樣的話，就把叛亂者的任務小組合併成一組，英雄單獨執行任務……嘀嘀咕咕。\n喔，為什麼只有我在想啊。格韋納，幫幫我！
+say	[Gerbena]\nOops, yes!	[格韋納]\n哎呀，是！
+say	[Ansuriya]\nHero, these are the things we would like to ask of you from Amicitia.\nWhich of these would you like to help with?	[安秀莉亞]\n英雄，這些是我們想在阿米希提婭拜託你的事。\n你想幫忙哪一項呢？
+menu	Earth and Fire	大地與火焰
+menu	Water and Wind	水與風
+menu	Traces of Werner	維爾納的痕跡
+say	[Ansuriya]\nNow, the Rebellion unit is in the process of following up.\nIt's okay, hero, to rest a little longer.	[安秀莉亞]\n叛亂者部隊正在進行後續處理。\n英雄，你可以再多休息一下。
+say	[Ansuriya]\nThank you for being so active with us.\nCan you come back after dawn?	[安秀莉亞]\n謝謝你這麼積極地和我們一起行動。\n可以等天亮後再來嗎？
+say	[Ansuriya]\nI would like to ask you to hunt <FONT COLOR = 0000CD>{*} and {*}</FONT> among the chimeras in culture.	[安秀莉亞]\n我想請你在培養中的凱美拉當中，狩獵<FONT COLOR = 0000CD>{*}和{*}</FONT>。
+say	[Ansuriya]\nYou will be able to recognize them right away as the attribute characteristics of earth and fire appear much stronger than those of existing entities.\nActually, it's more like a monster than a homunculus...	[安秀莉亞]\n牠們的地屬性和火屬性特徵比現有個體強烈得多，你應該一眼就認得出來。\n其實比起生命體，更像是魔物……
+say	[Ansuriya]\nDespite the destruction of the culture facility, the number of individuals continues to increase, so I would like to ask you to hunt about 15 specimens of each!	[安秀莉亞]\n培養設施雖然被破壞了，個體數量卻持續增加，所以想請你各狩獵大約15隻！
+menu	Hunt	狩獵
+menu	Do not hunt	不狩獵
+say	[Ansuriya]\nHmm? Have you changed your mind?	[安秀莉亞]\n嗯？你改變主意了嗎？
+say	[Ansuriya]\nWell, then! We have to re-organize! Ugh.\nHero, why don't you reconsider calmly?	[安秀莉亞]\n唉，那！又得重新編組了！唉。\n英雄，要不要冷靜下來再考慮一下？
+say	[Ansuriya]\nThank you very much for your support. The two types of chimeras will probably be roaming the ground floor of the closed lab Amicitia.	[安秀莉亞]\n非常感謝你的支援。這兩種凱美拉應該在封閉研究所阿米希提婭的地面樓層徘徊。
+say	[Ansuriya]\nPlease don't let the chimeras leave the lab.	[安秀莉亞]\n請別讓凱美拉離開研究所。
+say	[Ansuriya]\n<FONT COLOR = 0000CD>{*} and {*}</FONT> will be roaming the first floor of the closed lab Amicitia.	[安秀莉亞]\n<FONT COLOR = 0000CD>{*}和{*}</FONT>會在封閉研究所阿米希提婭的1樓徘徊。
+say	[Ansuriya]\nPlease hunt 15 of each.	[安秀莉亞]\n請各狩獵15隻。
+say	[Ansuriya]\nHave you been there? You have completed all the tasks I mentioned.	[安秀莉亞]\n你去過了嗎？我提到的任務你全都完成了。
+say	[Ansuriya]\nRebellion units are also on duty.\nThanks to the hero who organized it one step ahead, it seems to have made it easier to enter.	[安秀莉亞]\n叛亂者部隊也在執行任務。\n多虧英雄先一步清理過，進去似乎容易多了。
+say	[Ansuriya]\nAs expected from a hero. It is rare to find someone outside of the Rebellions who works with such sincerity and cleanliness.\nI would be grateful if you could join the mission tomorrow as well.	[安秀莉亞]\n不愧是英雄。叛亂者以外的人能這麼認真又俐落地工作，真的很少見。\n如果你明天也能加入任務，我會很感激的。
+say	[Ansuriya]\nI would like to ask you to hunt <FONT COLOR = 0000CD>{*} and {*}</FONT> among the chimeras that were being cultured.	[安秀莉亞]\n我想請你在原本培養中的凱美拉當中，狩獵<FONT COLOR = 0000CD>{*}和{*}</FONT>。
+say	It's not difficult to tell them apart because they've mutated into an appearance that clearly reveals the attributes of wind and water.	牠們已經突變成明顯帶有風屬性和水屬性的模樣，要分辨並不難。
+say	[Ansuriya]\nThe number of individuals continues to increase without the help of a culture facility, so please hunt 15 of each.	[安秀莉亞]\n就算沒有培養設施，個體數量還是持續增加，所以請各狩獵15隻。
+say	[Ansuriya]\nWell, then! we have to re-organize! Ugh.\nHero, why don't you reconsider calmly?	[安秀莉亞]\n唉，那！又得重新編組了！唉。\n英雄，要不要冷靜下來再考慮一下？
+say	[Ansuriya]\nThank you very much for your support. The two types of chimeras are staying on the first floor of the closed lab Amicitia.	[安秀莉亞]\n非常感謝你的支援。這兩種凱美拉待在封閉研究所阿米希提婭的1樓。
+say	[Ansuriya]\n<FONT COLOR = 0000CD>{*} and {*}</FONT> are staying on the first floor of the closed lab Amicitia.	[安秀莉亞]\n<FONT COLOR = 0000CD>{*}和{*}</FONT>待在封閉研究所阿米希提婭的1樓。
+say	[Ansuriya]\nMission completed, confirmed.\nNow deploy the rebellion troops.	[安秀莉亞]\n任務完成，確認無誤。\n現在派出叛亂者部隊。
+say	[Ansuriya]\nThanks to the hero who organized it one step ahead, we will be able to enter easily..\nThank you very much.	[安秀莉亞]\n多虧英雄先一步清理過，我們就能輕鬆進去了……\n非常感謝你。
+say	[Ansuriya]\nWorking with someone outside of Rebellion, this is the first time I've felt such a good fit.\nHero, would you like to join the mission tomorrow as well?	[安秀莉亞]\n跟叛亂者以外的人合作，這還是我第一次覺得這麼合拍。\n英雄，明天也願意加入任務嗎？
+say	[Ansuriya]\nThis is a high-security job, so I only want to ask the hero a favor.	[安秀莉亞]\n這是需要高度保密的工作，所以我只想拜託英雄。
+say	[Ansuriya]\nI didn't want to go through the mouths of as many people as possible, so the Rebellion units were excluded from this job.	[安秀莉亞]\n我不想讓這件事經過太多人的嘴，所以這次沒讓叛亂者部隊參與。
+say	[Ansuriya]\nNothing else, but to find <FONT COLOR = 0000CD>Traces of Werner</FONT> on the 1st floor of the abandoned lab Amicitia.	[安秀莉亞]\n不是別的，就是要在廢棄研究所阿米希提婭1樓找出<FONT COLOR = 0000CD>維爾納的痕跡</FONT>。
+say	[Ansuriya]\nWhat part of Amicitia was managed by Werner, what kind of experiments he conducted, etc...\nIf anything has had an impact on the Institute, please come to me.	[安秀莉亞]\n阿米希提婭的哪個部分由維爾納管理、他做了什麼樣的實驗等等……\n只要是對研究所有影響的東西，請拿來給我。
+say	[Ansuriya]\nDocuments, files, data! Anything is fine.\nWould you like to go for me?	[安秀莉亞]\n文件、檔案、資料！什麼都可以。\n你願意替我跑一趟嗎？
+menu	I will go	我去
+menu	I will not go	我不去
+say	[Ansuriya]\nThat's alright. But it's also annoying...	[安秀莉亞]\n沒關係。不過也真讓人傷腦筋……
+say	[Ansuriya]\nI would appreciate it if you could keep this request a secret.	[安秀莉亞]\n希望你能對這個委託保密。
+say	[Ansuriya]\nOkay. It won't be easy to find... Any traces, so please come back to me with just one.\nThen, I would like to thank you.	[安秀莉亞]\n好。要找到痕跡不容易……只要找到一個就請回來找我。\n到時候我會好好謝謝你。
+say	[Ansuriya]\nIt won't be easy to find... Any traces, so please come back to me with just one.\nThen, I would like to thank you.	[安秀莉亞]\n要找到痕跡不容易……只要找到一個就請回來找我。\n到時候我會好好謝謝你。
+say	[Ansuriya]\nDid you find any traces?\nYou've come to the right place. This note is in Werner's handwriting.	[安秀莉亞]\n你找到痕跡了嗎？\n你找對地方了。這張筆記是維爾納的筆跡。
+say	[Ansuriya]\nThank you. We will hand this over to the secret wing agents for investigation.\nThen you should be rewarded for your hard work.	[安秀莉亞]\n謝謝你。我們會把這個交給秘密之翼的人員調查。\n那我該給你辛苦的報酬了。
+say	[Ansuriya]\nThank you for coming back tomorrow and working with me.\nBecause I can't just leave this to anyone.	[安秀莉亞]\n謝謝你明天再來和我一起工作。\n因為這件事不能隨便交給任何人。
+say	[Something]\nThere is something on the floor. Shall we take a closer look?	[某樣東西]\n地上有某樣東西。要仔細看看嗎？
+say	[Something]\nResearch memo in neat handwriting. Werner's handwriting is exactly like this.	[某樣東西]\n字跡工整的研究筆記。維爾納的筆跡正是這個樣子。
+say	[Something]\nLet's take it and check it out.	[某樣東西]\n拿回去確認看看吧。
+say	[Something]\nSomething is off the floor.\nIt looks like it's just garbage.	[某樣東西]\n地上有某樣東西。\n看起來只是垃圾。
+say	 - This is a quest that can be performed at level 230 or higher - 	 － 這是基本等級230以上才能進行的任務 －
+say	[Gerbena]\nHero, there was a homunculus intensive culture room on the second floor of the Amicitia lab.\nThey were creating more powerful mutated chimeras.	[格韋納]\n英雄，阿米希提婭研究所2樓有一間生命體集中培養室。\n他們在那裡製造更強大的變異凱美拉。
+say	[Gerbena]\nIt's pitiful, but if they are released from the lab, they will do more damage than you can imagine.\nCan you help me clean up these chimeras?	[格韋納]\n雖然很可憐，但要是讓牠們從研究所跑出去，會造成難以想像的傷害。\n可以幫我清除這些凱美拉嗎？
+menu	Imitation and Real	模仿與真實
+menu	Natural change	自然的變化
+say	[Gerbena]\nHave you already been there today? If so, how about taking a break?\nIf you overwork your body, you may not do well.	[格韋納]\n您今天已經去過了嗎？那要不要休息一下？\n身體操勞過度，可能會表現不好喔。
+say	[Gerbena]\nCome back after dawn and work with us!	[格韋納]\n天亮後再來和我們一起工作吧！
+say	[Gerbena]\nSome of the work they were doing in the incubator was mass production of mutated chimeras.	[格韋納]\n他們在培養槽裡做的工作之一，就是大量生產變異凱美拉。
+say	[Gerbena]\nThey re-mutated the mutated homunculus and further strengthened their aggression.	[格韋納]\n他們讓已經變異的生命體再次變異，進一步強化了牠們的攻擊性。
+say	[Gerbena]\nPlease hunt 15 <FONT COLOR = 0000CD>{*} and {*}</FONT> each.\nBoth are creatures that imitate human form, but add a powerful transformation of the chimera properties to it.	[格韋納]\n請各狩獵15隻<FONT COLOR = 0000CD>{*}和{*}</FONT>。\n兩者都是模仿人類外形的生物，再加上強大的凱美拉特性變化。
+say	[Gerbena]\nIt's been quite some time since the lab was closed and left unattended.\nA quick hunt would make me feel more comfortable.	[格韋納]\n研究所關閉後被棄置不管已經很久了。\n能盡快狩獵掉的話，我會比較安心。
+menu	Help hunting	幫忙狩獵
+say	[Gerbena]\nAh, you changed your words!\nGerbena is heartbroken!	[格韋納]\n啊，您反悔了！\n格韋納好傷心！
+say	[Gerbena]\nBut it was our one-sided request.\nEven if you refuse, we can't help it...	[格韋納]\n不過這本來就是我們單方面的請求。\n就算您拒絕，我們也沒辦法……
+say	[Gerbena]\nIt's an honor that you help us!\nCan I participate with you hero?	[格韋納]\n能得到您的幫助真是榮幸！\n我可以和英雄您一起參加嗎？
+say	[Ansuriya]\nHe doesn't like it. He is more comfortable doing it alone, calm down, Gerbena.	[安秀莉亞]\n人家不喜歡啦。他一個人做比較自在，冷靜點，格韋納。
+say	[Gerbena]\nUgh! Please take care of it for me!!	[格韋納]\n唉！那就拜託您了！！
+say	[Gerbena]\nNow the Illusion Forces are deployed and continue their mission.\nThanks to the hero, it's easy to enter and subdue the Chimera.	[格韋納]\n現在幻影部隊已經出動，繼續執行任務。\n多虧了英雄，要進去制伏凱美拉很容易。
+say	[Gerbena]\nUgh, I also wanted to see the hero's wonderful battle in person...\nMaybe someday I'll have a chance to see you?	[格韋納]\n唉，我也想親眼看看英雄精彩的戰鬥……\n說不定哪天有機會看到？
+say	[Gerbena]\nIf it's okay with you, why don't you come back tomorrow and work with us?	[格韋納]\n如果您願意，明天要不要再來和我們一起工作？
+say	[Gerbena]\nAmong the homunculus in the intensive culture chamber, there are Mutant Chimera Lavaeter and Mutant Chimera Fulgor.	[格韋納]\n集中培養室的生命體當中，有變異熔岩凱美拉和變異獨角光輝凱美拉。
+say	[Gerbena]\nIt looks similar to the existing Homunculus Dieter and Homunculus Bayeri, but they are very different.\nIt is different from a homunculus in that it reproduces itself and it decides without an owner.	[格韋納]\n牠們看起來和現有的生命體迪特、生命體拜耶莉很像，但其實非常不一樣。\n不同於生命體的是，牠們會自我繁殖，而且沒有主人也會自己做決定。
+say	[Gerbena]\nYou can't rescue them or do anything. All, every single one of them has to be killed.	[格韋納]\n沒辦法拯救牠們，也沒辦法做什麼。全部，每一隻都得消滅才行。
+say	[Gerbena]\nSo, hero, would you like to help us hunt 15 <FONT COLOR = 0000CD>{*} and {*}</FONT> each?	[格韋納]\n所以，英雄，可以幫我們各狩獵15隻<FONT COLOR = 0000CD>{*}和{*}</FONT>嗎？
+say	[Ansuriya]\nHe said he doesn't like it. He is more comfortable doing it alone, calm down, Gerbena.	[安秀莉亞]\n他就說不喜歡嘛。他一個人做比較自在，冷靜點，格韋納。
+say	[Gerbena]\nHero, can you hunt 15 <FONT COLOR = 0000CD>{*} and {*}</FONT> each?\nYou can't rescue them or do anything. All, every single one of them has to be killed.	[格韋納]\n英雄，可以各狩獵15隻<FONT COLOR = 0000CD>{*}和{*}</FONT>嗎？\n沒辦法拯救牠們，也沒辦法做什麼。全部，每一隻都得消滅才行。
+say	[Gerbena]\nYes! Mission completed, confirmed. Now, Illusion troops are in!\nThanks to you, they will be able to easily enter and subdue the Chimera.	[格韋納]\n好！任務完成，確認無誤。現在幻影部隊進場了！\n多虧了您，他們就能輕鬆進去制伏凱美拉了。
+say	[Gerbena]\nUgh, I also wanted to see the hero's beautiful battle in person...\nMaybe someday I'll have a chance to see you?	[格韋納]\n唉，我也想親眼看看英雄美妙的戰鬥……\n說不定哪天有機會看到？

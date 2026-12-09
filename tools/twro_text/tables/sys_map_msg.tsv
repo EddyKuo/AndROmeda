@@ -1,0 +1,1264 @@
+# twro-text-all: rathena conf/msg_conf/map_msg.conf, printf fields as {*} (tools/twro_text_prepare.py); reference: build/twro_gaps/map_msg_ref.tsv
+sys	Warped.	已傳送。
+sys	Map not found.	找不到地圖。
+sys	Invalid coordinates, using random target cell.	座標無效，改為隨機目標格。
+sys	Character not found.	找不到角色。
+sys	Jump to {*}	跳躍至 {*}
+sys	Jump to {*} {*}	跳躍至 {*} {*}
+sys	Your save point has been changed.	你的儲存點已變更。
+sys	Warping to save point.	正在傳送至儲存點。
+sys	Speed changed.	移動速度已變更。
+sys	Options changed.	狀態已變更。
+sys	Invisible: Off	隱形：關閉
+sys	Invisible: On	隱形：開啟
+sys	Your job has been changed.	你的職業已變更。
+sys	You've died.	你已經死亡。
+sys	Character killed.	角色已被擊殺。
+sys	Player warped (message sent to player too).	玩家已傳送（也已通知該玩家）。
+sys	You've been revived!	你已復活！
+sys	HP, SP recovered.	HP、SP 已恢復。
+sys	Item created.	道具已建立。
+sys	Invalid item ID or name.	道具編號或名稱無效。
+sys	All of your items have been removed.	你所有的道具都已移除。
+sys	Base level raised.	基本等級已提升。
+sys	Base level lowered.	基本等級已降低。
+sys	Job level can't go any higher.	職業等級已無法再提高。
+sys	Job level raised.	職業等級已提升。
+sys	Job level lowered.	職業等級已降低。
+sys	Help commands:	求助指令：
+sys	No player found.	找不到玩家。
+sys	1 player found.	找到 1 位玩家。
+sys	{*} players found.	找到 {*} 位玩家。
+sys	PvP: Off.	PvP：關閉。
+sys	PvP: On.	PvP：開啟。
+sys	GvG: Off.	GvG：關閉。
+sys	GvG: On.	GvG：開啟。
+sys	You can't use this command with this class.	此職業無法使用這個指令。
+sys	Appearance changed.	外觀已變更。
+sys	An invalid number was specified.	指定的數字無效。
+sys	Invalid location number, or name.	地點編號或名稱無效。
+sys	All monsters summoned!	已召喚所有魔物！
+sys	Invalid monster ID or name.	魔物編號或名稱無效。
+sys	Unable to decrease the number/value.	無法減少該數量或數值。
+sys	Stat changed.	素質已變更。
+sys	You're not in a guild.	你不在公會中。
+sys	You're not the master of your guild.	你不是公會的會長。
+sys	Guild level change failed.	公會等級變更失敗。
+sys	{*} recalled!	已召喚 {*}！
+sys	Base level can't go any higher.	基本等級已無法再提高。
+sys	Character's job changed.	角色的職業已變更。
+sys	Invalid job ID.	職業編號無效。
+sys	You already have some GM powers.	你已經擁有部分 GM 權限。
+sys	Character revived.	角色已復活。
+sys	This option cannot be used in PK Mode.	PK 模式下無法使用此選項。
+sys	'{*}' stats:	「{*}」的素質：
+sys	No player found in map '{*}'.	地圖「{*}」中找不到玩家。
+sys	1 player found in map '{*}'.	地圖「{*}」中有 1 位玩家。
+sys	{*} players found in map '{*}'.	找到 {*} 位玩家，位於地圖「{*}」。
+sys	Character's save point changed.	角色的儲存點已變更。
+sys	Character's options changed.	角色的狀態已變更。
+sys	Night Mode Activated.	已啟用夜晚模式。
+sys	Day Mode Activated.	已啟用白天模式。
+sys	The holy messenger has given judgement.	神聖的使者降下了審判。
+sys	Judgement has passed.	審判已經結束。
+sys	Mercy has been shown.	已施予慈悲。
+sys	Mercy has been granted.	慈悲已降臨。
+sys	Character's base level raised.	角色的基本等級已提升。
+sys	Character's base level lowered.	角色的基本等級已降低。
+sys	Character's job level can't go any higher.	角色的職業等級已無法再提高。
+sys	Character's job level raised.	角色的職業等級已提升。
+sys	Character's job level lowered.	角色的職業等級已降低。
+sys	You have learned the skill.	你已學會該技能。
+sys	You have forgotten the skill.	你已遺忘該技能。
+sys	War of Emperium has been initiated.	已開始攻城戰。
+sys	War of Emperium is currently in progress.	攻城戰正在進行中。
+sys	War of Emperium has been ended.	攻城戰已結束。
+sys	War of Emperium is currently not in progress.	目前沒有進行攻城戰。
+sys	All skills have been added to your skill tree.	所有技能都已加入你的技能樹。
+sys	The reference result of '{*}' (name: id):	「{*}」的查詢結果（名稱：編號）：
+sys	It is {*} affair above.	以上共有 {*} 筆資料。
+sys	Give the display name or monster name/id please.	請提供顯示名稱或魔物名稱／編號。
+sys	Your GM level doesn't authorize you to perform this action on the specified player.	你的 GM 等級不允許對指定的玩家執行此操作。
+sys	Please provide a name or number from the list provided:	請從提供的清單中選擇名稱或編號：
+sys	Monster 'Emperium' cannot be spawned.	無法生成魔物「華麗金屬」。
+sys	All stats changed!	所有素質已變更！
+sys	Invalid time for {*} command (time={*}).	{*} 指令的時間無效（time={*}）。
+sys	Sorry, player names have to be at least 4 characters.	抱歉，玩家名稱至少要有 4 個字元。
+sys	Sorry, player names can be no longer than 23 characters.	抱歉，玩家名稱不可超過 23 個字元。
+sys	Sending request to {*} server...	正在向 {*} 伺服器送出請求……
+sys	Night mode is already enabled.	夜晚模式已經啟用。
+sys	Day mode is already enabled.	白天模式已經啟用。
+sys	Character's base level can't go any higher.	角色的基本等級已無法再提高。
+sys	All characters recalled!	已召喚所有角色！
+sys	All online characters of the {*} guild have been recalled to your position.	{*} 公會所有線上的角色已被召喚到你的位置。
+sys	Incorrect name/ID, or no one from the specified guild is online.	名稱或編號錯誤，或指定的公會沒有人在線上。
+sys	All online characters of the {*} party have been recalled to your position.	{*} 隊伍所有線上的角色已被召喚到你的位置。
+sys	Incorrect name/ID, or no one from the specified party is online.	名稱或編號錯誤，或指定的隊伍沒有人在線上。
+sys	Item database has been reloaded.	道具資料庫已重新載入。
+sys	Monster database has been reloaded.	魔物資料庫已重新載入。
+sys	Skill database has been reloaded.	技能資料庫已重新載入。
+sys	Scripts have been reloaded.	腳本已重新載入。
+sys	Login-server asked to reload GM accounts and their level.	登入伺服器已被要求重新載入 GM 帳號及其等級。
+sys	You have mounted a Peco Peco.	你騎上了大嘴鳥。
+sys	No longer spying on the {*} guild.	已不再監聽 {*} 公會。
+sys	Spying on the {*} guild.	正在監聽 {*} 公會。
+sys	No longer spying on the {*} party.	已不再監聽 {*} 隊伍。
+sys	Spying on the {*} party.	正在監聽 {*} 隊伍。
+sys	All items have been repaired.	所有道具都已修理。
+sys	No item need to be repaired.	沒有需要修理的道具。
+sys	Player has been nuked!	玩家已被轟下線了！
+sys	NPC Enabled.	NPC 已啟用。
+sys	This NPC doesn't exist.	此 NPC 不存在。
+sys	NPC Disabled.	NPC 已停用。
+sys	{*} item(s) removed by a GM.	GM 移除了 {*} 個道具。
+sys	{*} item(s) removed from the player.	已從玩家身上移除 {*} 個道具。
+sys	{*} item(s) removed. Player had only {*} on {*} items.	已移除 {*} 個道具。玩家只有 {*} 個，要求移除 {*} 個。
+sys	Character does not have the specified item.	角色沒有指定的道具。
+sys	You have been placed in jail by a GM.	你被 GM 關進監獄了。
+sys	Player warped to jail.	玩家已被傳送至監獄。
+sys	This player is not in jail.	此玩家不在監獄中。
+sys	A GM has discharged you from jail.	GM 已將你從監獄釋放。
+sys	Player unjailed.	玩家已被釋放。
+sys	Disguise applied.	已套用變裝。
+sys	Invalid Monster/NPC name/ID specified.	指定的魔物／NPC 名稱或編號無效。
+sys	Undisguise applied.	已解除變裝。
+sys	You're not disguised.	你沒有變裝。
+sys	Cannot clone a player of higher GM level than yourself.	無法複製 GM 等級比你高的玩家。
+sys	You've reached your slave clones limit.	你的從屬分身已達上限。
+sys	Evil clone spawned.	已生成邪惡分身。
+sys	Unable to spawn evil clone.	無法生成邪惡分身。
+sys	Clone spawned.	已生成分身。
+sys	Unable to spawn clone.	無法生成分身。
+sys	Slave clone spawned.	已生成從屬分身。
+sys	Unable to spawn slave clone.	無法生成從屬分身。
+sys	Character's disguise applied.	已套用角色的變裝。
+sys	Character's undisguise applied.	已解除角色的變裝。
+sys	Character is not disguised.	角色沒有變裝。
+sys	Commands are disabled on this map.	此地圖已停用指令。
+sys	Invalid e-mail. If you have default e-mail, type a@a.com.	電子郵件無效。如果你使用預設電子郵件，請輸入 a@a.com。
+sys	Invalid new e-mail. Please enter a real e-mail.	新的電子郵件無效。請輸入真實的電子郵件。
+sys	New e-mail must be a real e-mail.	新的電子郵件必須是真實的電子郵件。
+sys	New e-mail must be different from the current e-mail.	新的電子郵件必須與目前的電子郵件不同。
+sys	Information sent to login-server via char-server.	資訊已透過角色伺服器傳送至登入伺服器。
+sys	Impossible to increase the number/value.	無法增加該數量或數值。
+sys	No GM found.	找不到 GM。
+sys	1 GM found.	找到 1 位 GM。
+sys	{*} GMs found.	找到 {*} 位 GM。
+sys	{*} is Unknown Command.	{*} 是未知的指令。
+sys	{*} failed.	{*} 失敗。
+sys	You are unable to change your job.	你無法變更職業。
+sys	HP or/and SP modified.	HP 或 SP 已修改。
+sys	HP and SP have already been recovered.	HP 和 SP 已經恢復。
+sys	Base level can't go any lower.	基本等級已無法再降低。
+sys	Job level can't go any lower.	職業等級已無法再降低。
+sys	PvP is already Off.	PvP 已經是關閉狀態。
+sys	PvP is already On.	PvP 已經是開啟狀態。
+sys	GvG is already Off.	GvG 已經是關閉狀態。
+sys	GvG is already On.	GvG 已經是開啟狀態。
+sys	Your memo point #{*} doesn't exist.	你的記憶點 #{*} 不存在。
+sys	All monsters killed!	所有魔物已被擊殺！
+sys	No item has been refined.	沒有任何道具被精煉。
+sys	1 item has been refined.	已精煉 1 個道具。
+sys	{*} items have been refined.	已精煉 {*} 個道具。
+sys	The item ({*}: '{*}') is not equipable.	道具（{*}：「{*}」）無法裝備。
+sys	The item is not equipable.	此道具無法裝備。
+sys	{*} - void	{*} - 空
+sys	Number of status points changed.	素質點數已變更。
+sys	Number of skill points changed.	技能點數已變更。
+sys	Current amount of zeny changed.	目前的 Zeny 已變更。
+sys	You cannot decrease that stat anymore.	該素質已無法再降低。
+sys	You cannot increase that stat anymore.	該素質已無法再提高。
+sys	Guild level changed.	公會等級已變更。
+sys	The monster/egg name/ID doesn't exist.	魔物／寵物蛋的名稱或編號不存在。
+sys	You already have a pet.	你已經有寵物了。
+sys	Pet intimacy changed.	寵物親密度已變更。
+sys	Pet intimacy is already at maximum.	寵物親密度已經達到最高。
+sys	Sorry, but you have no pet.	抱歉，你沒有寵物。
+sys	Pet hunger changed.	寵物飽腹度已變更。
+sys	Pet hunger is already at maximum.	寵物飽腹度已經達到最高。
+sys	You can now rename your pet.	你現在可以替寵物改名了。
+sys	You can already rename your pet.	你已經可以替寵物改名了。
+sys	This player can now rename his/her pet.	此玩家現在可以替他／她的寵物改名了。
+sys	This player can already rename his/her pet.	此玩家已經可以替他／她的寵物改名了。
+sys	Sorry, but this player has no pet.	抱歉，此玩家沒有寵物。
+sys	Unable to change the specified character's job.	無法變更指定角色的職業。
+sys	Character's base level can't go any lower.	角色的基本等級已無法再降低。
+sys	Character's job level can't go any lower.	角色的職業等級已無法再降低。
+sys	All players have been kicked!	所有玩家已被踢下線！
+sys	You already have this quest skill.	你已經擁有這個任務技能。
+sys	This skill number doesn't exist or isn't a quest skill.	此技能編號不存在，或不是任務技能。
+sys	This skill number doesn't exist.	此技能編號不存在。
+sys	This player has learned the skill.	此玩家已學會該技能。
+sys	This player already has this quest skill.	此玩家已經擁有這個任務技能。
+sys	You don't have this quest skill.	你沒有這個任務技能。
+sys	This player has forgotten the skill.	此玩家已遺忘該技能。
+sys	This player doesn't have this quest skill.	此玩家沒有這個任務技能。
+sys	You can't open a shop on this cell.	你無法在這個格子開設商店。
+sys	Maybe you meant:	你的意思可能是：
+sys	'{*}' skill points reset.	「{*}」的技能點數已重設。
+sys	'{*}' stats points reset.	「{*}」的素質點數已重設。
+sys	'{*}' skill and stat points have been reset.	「{*}」的技能與素質點數已重設。
+sys	Character's skill points changed.	角色的技能點數已變更。
+sys	Character's status points changed.	角色的素質點數已變更。
+sys	Character's current zeny changed.	角色目前的 Zeny 已變更。
+sys	Cannot mount while in disguise.	變裝時無法騎乘。
+sys	You can not mount a Peco Peco with your current job.	以你目前的職業無法騎乘大嘴鳥。
+sys	You have released your Peco Peco.	你已放開你的大嘴鳥。
+sys	This player cannot mount a Peco Peco while in disguise.	此玩家變裝時無法騎乘大嘴鳥。
+sys	This player has mounted a Peco Peco.	此玩家已騎上大嘴鳥。
+sys	This player cannot mount a Peco Peco with his/her current job.	此玩家以目前的職業無法騎乘大嘴鳥。
+sys	This player's Peco Peco has been released.	此玩家的大嘴鳥已被放開。
+sys	{*} day	{*} 天
+sys	{*} days	{*} 天
+sys	{*} {*} hour	{*} {*} 小時
+sys	{*} {*} hours	{*} {*} 小時
+sys	{*} {*} minute	{*} {*} 分鐘
+sys	{*} {*} minutes	{*} {*} 分鐘
+sys	{*} and {*} second	{*} 又 {*} 秒
+sys	{*} and {*} seconds	{*} 又 {*} 秒
+sys	Party modification is disabled on this map.	此地圖已停用隊伍變更。
+sys	Guild modification is disabled on this map.	此地圖已停用公會變更。
+sys	Your effect has changed.	你的效果已變更。
+sys	Server time (normal time): %A, %B {*} %Y {*}.	伺服器時間（一般時間）：%A, %B {*} %Y {*}。
+sys	Game time: The game is in permanent daylight.	遊戲時間：遊戲處於永久白天。
+sys	Game time: The game is in permanent night.	遊戲時間：遊戲處於永久夜晚。
+sys	Game time: The game is in night for {*}.	遊戲時間：遊戲將維持夜晚 {*}。
+sys	Game time: After, the game will be in permanent daylight.	遊戲時間：之後遊戲將進入永久白天。
+sys	Game time: The game is in daylight for {*}.	遊戲時間：遊戲將維持白天 {*}。
+sys	Game time: After, the game will be in permanent night.	遊戲時間：之後遊戲將進入永久夜晚。
+sys	Game time: After, the game will be in night for {*}.	遊戲時間：之後遊戲將進入夜晚 {*}。
+sys	Game time: A day cycle has a normal duration of {*}.	遊戲時間：一個晝夜週期的一般長度為 {*}。
+sys	Game time: After, the game will be in daylight for {*}.	遊戲時間：之後遊戲將進入白天 {*}。
+sys	{*} monster(s) summoned!	已召喚 {*} 隻魔物！
+sys	You can now attack and kill players freely.	你現在可以自由攻擊並擊殺玩家。
+sys	You can now be attacked and killed by players.	你現在會被其他玩家攻擊並擊殺。
+sys	Skills have been disabled on this map.	此地圖已停用技能。
+sys	Skills have been enabled on this map.	此地圖已啟用技能。
+sys	Server Uptime: {*} days, {*} hours, {*} minutes, {*} seconds.	伺服器運行時間：{*} 天 {*} 小時 {*} 分鐘 {*} 秒。
+sys	Your GM level doesn't authorize you to perform this action.	你的 GM 等級不允許執行此操作。
+sys	You are not authorized to warp to this map.	你沒有權限傳送至此地圖。
+sys	You are not authorized to warp from your current map.	你沒有權限從目前的地圖傳送離開。
+sys	You are not authorized to warp to your save map.	你沒有權限傳送至你的儲存地圖。
+sys	You have already opened your storage. Close it first.	你已經開啟倉庫，請先關閉。
+sys	You have already opened your guild storage. Close it first.	你已經開啟公會倉庫，請先關閉。
+sys	You are not in a guild.	你不在公會中。
+sys	GM command configuration has been reloaded.	GM 指令設定已重新載入。
+sys	Battle configuration has been reloaded.	戰鬥設定已重新載入。
+sys	Status database has been reloaded.	狀態資料庫已重新載入。
+sys	Player database has been reloaded.	玩家資料庫已重新載入。
+sys	Sent packet 0x{*} ({*})	已送出封包 0x{*}（{*}）
+sys	Invalid packet	無效的封包
+sys	This item cannot be traded.	此道具無法交易。
+sys	Script could not be loaded.	無法載入腳本。
+sys	Script loaded.	腳本已載入。
+sys	This item cannot be dropped.	此道具無法丟棄。
+sys	This item cannot be stored.	此道具無法存放。
+sys	{*} has bought your item(s).	{*} 購買了你的道具。
+sys	Some of your items cannot be vended and were removed from the shop.	你有部分道具無法販售，已從商店中移除。
+sys	'{*}' designated maps reset.	「{*}」指定的地圖已重設。
+sys	Reloaded the Message of the Day.	已重新載入每日訊息。
+sys	Displaying first {*} matches	顯示前 {*} 筆符合的結果
+sys	You can't drop items on this map.	你無法在此地圖丟棄道具。
+sys	You can't trade on this map.	你無法在此地圖交易。
+sys	Commands available:	可用的指令：
+sys	{*} commands found.	找到 {*} 個指令。
+sys	No commands found.	找不到指令。
+sys	You can't open a shop on this map	你無法在此地圖開設商店。
+sys	Usage: @request <petition/message to online GMs>.	用法：@request <給線上 GM 的請願／訊息>。
+sys	(@request): {*}	（@request）：{*}
+sys	@request sent.	@request 已送出。
+sys	Invalid name.	名稱無效。
+sys	You can't create chat rooms on this map.	你無法在此地圖建立聊天室。
+sys	You need to be a party leader to use this command.	你必須是隊長才能使用此指令。
+sys	Target character must be online and in your current party.	目標角色必須在線上，並且在你目前的隊伍中。
+sys	Leadership transferred.	隊長已轉移。
+sys	You've become the party leader.	你成為了隊長。
+sys	There's been no change in the setting.	設定沒有任何變更。
+sys	You cannot change party leaders on this map.	你無法在此地圖變更隊長。
+sys	You are no longer killable.	你已不再可被擊殺。
+sys	The player is now killable.	該玩家現在可被擊殺。
+sys	The player is no longer killable.	該玩家已不再可被擊殺。
+sys	Weather effects will dispell on warp/refresh	天氣效果會在傳送或重新整理時消失。
+sys	Killer state reset.	擊殺狀態已重設。
+sys	This bounded item cannot be traded to that character.	此綁定道具無法交易給該角色。
+sys	This bounded item cannot be stored there.	此綁定道具無法存放在該處。
+sys	Please enter an item name or ID (usage: @item <item name/ID> <quantity> <bound type>).	請輸入道具名稱或編號（用法：@item <道具名稱／編號> <數量> <綁定類型>）。
+sys	Please enter all parameters (usage: @item2 <item name/ID> <quantity>	請輸入所有參數（用法：@item2 <道具名稱／編號> <數量>
+sys	  <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4> <bound type>).	  <鑑定旗標> <精煉> <屬性> <卡片1> <卡片2> <卡片3> <卡片4> <綁定類型>）。
+sys	Invalid bound type. Valid types: 1-Account, 2-Guild, 3-Party, 4-Character	綁定類型無效。有效類型：1-帳號，2-公會，3-隊伍，4-角色
+sys	None Taken	無人佔領
+sys	One Castle	一座城堡
+sys	Two Castles	兩座城堡
+sys	Three Castles	三座城堡
+sys	Four Castles	四座城堡
+sys	Five Castles	五座城堡
+sys	Six Castles	六座城堡
+sys	Seven Castles	七座城堡
+sys	Eight Castles	八座城堡
+sys	Nine Castles	九座城堡
+sys	Ten Castles	十座城堡
+sys	Eleven Castles	十一座城堡
+sys	Twelve Castles	十二座城堡
+sys	Thirteen Castles	十三座城堡
+sys	Fourteen Castles	十四座城堡
+sys	Fifteen Castles	十五座城堡
+sys	Sixteen Castles	十六座城堡
+sys	Seventeen Castles	十七座城堡
+sys	Eighteen Castles	十八座城堡
+sys	Nineteen Castles	十九座城堡
+sys	Twenty Castles	二十座城堡
+sys	Twenty-One Castles	二十一座城堡
+sys	Twenty-Two Castles	二十二座城堡
+sys	Twenty-Three Castles	二十三座城堡
+sys	Twenty-Four Castles	二十四座城堡
+sys	Twenty-Five Castles	二十五座城堡
+sys	Twenty-Six Castles	二十六座城堡
+sys	Twenty-Seven Castles	二十七座城堡
+sys	Twenty-Eight Castles	二十八座城堡
+sys	Twenty-Nine Castles	二十九座城堡
+sys	Thirty Castles	三十座城堡
+sys	Thirty-One Castles	三十一座城堡
+sys	Thirty-Two Castles	三十二座城堡
+sys	Thirty-Three Castles	三十三座城堡
+sys	Total Domination	完全支配
+sys	You can't apply to a battleground queue from this map.	你無法從此地圖申請戰場佇列。
+sys	You can't apply to a battleground queue due to recently deserting a battleground. Time remaining: {*} minutes and {*} seconds.	你最近逃離了戰場，因此無法申請戰場佇列。剩餘時間：{*} 分 {*} 秒。
+sys	You can't apply to a battleground queue for {*} seconds due to recently leaving one.	你最近離開了戰場，{*} 秒內無法申請戰場佇列。
+sys	Participants were unable to join. Delaying entry for more participants.	參加者無法加入。將延後入場以等待更多參加者。
+sys	Name: {*}	名稱：{*}
+sys	| Party: '{*}'	| 隊伍：「{*}」
+sys	| Guild: '{*}'	| 公會：「{*}」
+sys	| Lv:{*}/{*} | Job: {*}	| 等級：{*}／{*} | 職業：{*}
+sys	| Location: {*} {*} {*}	| 位置：{*} {*} {*}
+sys	Please enter a player name (usage: @fullstrip <char name/ID>).	請輸入玩家名稱（用法：@fullstrip <角色名稱／編號>）。
+sys	Duel: You can't use @invite. You aren't a duelist.	決鬥：你無法使用 @invite，你不是決鬥者。
+sys	Duel: The limit of players has been reached.	決鬥：已達玩家人數上限。
+sys	Duel: Player name not found.	決鬥：找不到玩家名稱。
+sys	Duel: The Player is in the duel already.	決鬥：該玩家已在決鬥中。
+sys	Duel: Invitation has been sent.	決鬥：邀請已送出。
+sys	Duel: You can't use @duel without @reject.	決鬥：沒有 @reject 就無法使用 @duel。
+sys	Duel: You can take part in duel once per {*} minutes.	決鬥：你每 {*} 分鐘只能參加一次決鬥。
+sys	Duel: Invalid value.	決鬥：數值無效。
+sys	Duel: You can't use @leave. You aren't a duelist.	決鬥：你無法使用 @leave，你不是決鬥者。
+sys	Duel: You've left the duel.	決鬥：你已離開決鬥。
+sys	Duel: You can't use @accept without a duel invitation.	決鬥：沒有決鬥邀請時無法使用 @accept。
+sys	Duel: The duel invitation has been accepted.	決鬥：已接受決鬥邀請。
+sys	Duel: You can't use @reject without a duel invitation.	決鬥：沒有決鬥邀請時無法使用 @reject。
+sys	Duel: The duel invitation has been rejected.	決鬥：已拒絕決鬥邀請。
+sys	Duel: You can't invite {*} because he/she isn't on the same map.	決鬥：你無法邀請 {*}，因為他／她不在同一張地圖。
+sys	Duel: Can't use {*} in duel.	決鬥：決鬥中無法使用 {*}。
+sys	 -- Duels: {*}/{*}, Members: {*}/{*}, Max players: {*} --	 -- 決鬥：{*}／{*}，成員：{*}／{*}，最多玩家：{*} --
+sys	 -- Duels: {*}/{*}, Members: {*}/{*} --	 -- 決鬥：{*}／{*}，成員：{*}／{*} --
+sys	 -- Duel has been created (Use @invite/@leave) --	 -- 已建立決鬥（使用 @invite/@leave）--
+sys	 -- Player {*} invites {*} to duel --	 -- 玩家 {*} 邀請 {*} 決鬥 --
+sys	Blue -- Player {*} invites you to PVP duel (Use @accept/@reject) --	Blue -- 玩家 {*} 邀請你進行 PVP 決鬥（使用 @accept/@reject）--
+sys	 <- Player {*} has left the duel --	 <- 玩家 {*} 已離開決鬥 --
+sys	 -> Player {*} has accepted the duel --	 -> 玩家 {*} 已接受決鬥 --
+sys	 -- Player {*} has rejected the duel --	 -- 玩家 {*} 已拒絕決鬥 --
+sys	Eleanor is now in {*} mode.	艾莉諾現在處於 {*} 模式。
+sys	Item Failed. [{*}] is cooling down. Wait {*} minutes.	道具使用失敗。[{*}] 冷卻中，請等待 {*} 分鐘。
+sys	Item Failed. [{*}] is cooling down. Wait {*} seconds.	道具使用失敗。[{*}] 冷卻中，請等待 {*} 秒。
+sys	Skill Failed. [{*}] requires {*}x {*}.	技能施放失敗。[{*}] 需要 {*} 個 {*}。
+sys	You're too close to a stone or emperium to use this skill.	你離石頭或華麗金屬太近，無法使用此技能。
+sys	You cannot create a savepoint in an instance.	你無法在副本中建立儲存點。
+sys	You cannot create a memo in an instance.	你無法在副本中建立記憶點。
+sys	You're not allowed to change emblem during WOE	攻城戰期間不允許更換徽章。
+sys	The chosen emblem was detected invalid	所選的徽章被判定為無效。
+sys	The chosen emblem was detected invalid as it contain too much transparency (limit={*})	所選的徽章因透明部分過多而被判定為無效（上限＝{*}）。
+sys	You cannot use this item while storage is open.	倉庫開啟時無法使用此道具。
+sys	Speed returned to normal.	速度已恢復正常。
+sys	Autorejecting is activated.	自動拒絕已啟用。
+sys	Autorejecting is deactivated.	自動拒絕已停用。
+sys	You request has been rejected by autoreject option.	你的請求已被自動拒絕選項拒絕。
+sys	Autorejected trade request from {*}.	已自動拒絕 {*} 的交易請求。
+sys	Autorejected party invite from {*}.	已自動拒絕 {*} 的組隊邀請。
+sys	Autorejected guild invite from {*}.	已自動拒絕 {*} 的公會邀請。
+sys	Autorejected alliance request from {*}.	已自動拒絕 {*} 的同盟請求。
+sys	Autorejected opposition request from {*}.	已自動拒絕 {*} 的敵對請求。
+sys	Autorejected friend request from {*}.	已自動拒絕 {*} 的好友請求。
+sys	Usage: @jailfor <time> <character name>	用法：@jailfor <時間> <角色名稱>
+sys	You have been jailed for {*} years, {*} months, {*} days, {*} hours and {*} minutes	你已被關入監獄 {*} 年 {*} 個月 {*} 天 {*} 小時 {*} 分鐘
+sys	{*} in jail for {*} years, {*} months, {*} days, {*} hours and {*} minutes	{*} 在監獄中，刑期 {*} 年 {*} 個月 {*} 天 {*} 小時 {*} 分鐘
+sys	War of Emperium SE has been initiated.	已開始攻城戰 SE。
+sys	War of Emperium SE is currently in progress.	攻城戰 SE 正在進行中。
+sys	War of Emperium SE has been ended.	攻城戰 SE 已結束。
+sys	War of Emperium SE is currently not in progress.	目前沒有進行攻城戰 SE。
+sys	Char-Server disconnected	角色伺服器已中斷連線
+sys	Need disconnection to perform change-sex request...	需要中斷連線才能執行變更性別請求……
+sys	Your sex has been changed (need disconnection by the server)...	你的性別已變更（需要由伺服器中斷連線）……
+sys	Removed {*} cash points. Total {*} points.	已扣除 {*} 點現金點數，共 {*} 點。
+sys	Removed {*} kafra points. Total {*} points.	已扣除 {*} 點卡普拉點數，共 {*} 點。
+sys	Your account has 'Unregistered'.	你的帳號是「未註冊」。
+sys	Your account has an 'Incorrect Password'...	你的帳號「密碼不正確」……
+sys	Your account has expired.	你的帳號已過期。
+sys	Your account has been rejected from server.	你的帳號已被伺服器拒絕。
+sys	Your account has been blocked by the GM Team.	你的帳號已被 GM 團隊封鎖。
+sys	Your Game's EXE file is not the latest version.	你的遊戲執行檔不是最新版本。
+sys	Your account has been prohibited to log in.	你的帳號已被禁止登入。
+sys	Server is jammed due to over populated.	伺服器因人數過多而壅塞。
+sys	Your account has not more authorised.	你的帳號已不再被授權。
+sys	Your account has been totally erased.	你的帳號已被完全刪除。
+sys	Your {*} has been banished until {*}	你的 {*} 已被封禁至 {*}
+sys	Login-serv has been asked to {*} the player '%.*s'.	已要求登入伺服器對玩家「%.*s」執行 {*}。
+sys	The player '%.*s' doesn't exist.	玩家「%.*s」不存在。
+sys	Your GM level doesn't authorise you to {*} the player '%.*s'.	你的 GM 等級不允許你對玩家「%.*s」執行 {*}。
+sys	Login-server is offline. Impossible to {*} the player '%.*s'.	登入伺服器已離線，無法對玩家「%.*s」執行 {*}。
+sys	block	封鎖
+sys	ban	封禁
+sys	unblock	解除封鎖
+sys	unban	解除封禁
+sys	change the sex of	變更性別
+sys	This character has been banned until	此角色已被封禁至
+sys	Char-server has been asked to {*} the character '%.*s'.	已要求角色伺服器對角色「%.*s」執行 {*}。
+sys	Please enter a player name (usage: {*} <char name>).	請輸入玩家名稱（用法：{*} <角色名稱>）。
+sys	VIP	{keep}
+sys	GM's cannot become a VIP.	GM 無法成為 VIP。
+sys	You are no longer VIP.	你已不再是 VIP。
+sys	You already have a homunculus	你已經有生命體了。
+sys	Cash Shop is disabled on this map.	此地圖已停用現金商城。
+sys	Please enter a valid language (usage: @langtype <language>).	請輸入有效的語言（用法：@langtype <語言>）。
+sys	Language is now set to {*}.	語言已設定為 {*}。
+sys	This language is currently disabled.	目前停用此語言。
+sys	Message configuration has been reloaded.	訊息設定已重新載入。
+sys	---- Available languages:	---- 可用的語言：
+sys	----- Players in Map -----	----- 地圖中的玩家 -----
+sys	Player '{*}' (session #{*}) | Location: {*},{*}	玩家「{*}」（連線 #{*}）| 位置：{*},{*}
+sys	----- NPCs in Map -----	----- 地圖中的 NPC -----
+sys	----- Chats in Map -----	----- 地圖中的聊天室 -----
+sys	Chat: {*} | Player: {*} | Location: {*} {*}	聊天室：{*} | 玩家：{*} | 位置：{*} {*}
+sys	   Users: {*}/{*} | Password: {*} | Public: {*}	   使用者：{*}／{*} | 密碼：{*} | 公開：{*}
+sys	Yes	是
+sys	No	否
+sys	Please enter at least one valid list number (usage: @mapinfo <0-3> <map>).	請至少輸入一個有效的清單編號（用法：@mapinfo <0-3> <地圖>）。
+sys	NPC {*}: {*}::{*} | Direction: {*} | Sprite: {*} | Location: {*} {*}	NPC {*}：{*}::{*} | 方向：{*} | 外觀：{*} | 位置：{*} {*}
+sys	NPC {*}: {*} | Direction: {*} | Sprite: {*} | Location: {*} {*}	NPC {*}：{*} | 方向：{*} | 外觀：{*} | 位置：{*} {*}
+sys	North	北
+sys	North West	西北
+sys	West	西
+sys	South West	西南
+sys	South	南
+sys	South East	東南
+sys	East	東
+sys	North East	東北
+sys	Unknown	未知
+sys	Your account time limit is: {*}-%m-%Y %H:%M:%S.	你的帳號期限為：{*}-%m-%Y %H:%M:%S。
+sys	Day Mode is activated	白天模式已啟用
+sys	Night Mode is activated	夜晚模式已啟用
+sys	Used {*} kafra points and {*} cash points. {*} kafra and {*} cash points remaining.	已使用 {*} 點卡普拉點數和 {*} 點現金點數。剩餘卡普拉點數 {*} 點、現金點數 {*} 點。
+sys	Gained {*} cash points. Total {*} points.	獲得 {*} 點現金點數，共 {*} 點。
+sys	Gained {*} kafra points. Total {*} points.	獲得 {*} 點卡普拉點數，共 {*} 點。
+sys	This player has been banned for {*} minute(s).	此玩家已被封禁 {*} 分鐘。
+sys	This player hasn't been banned (Ban option is disabled).	此玩家沒有被封禁（封禁選項已停用）。
+sys	Script-bound commands:	腳本綁定指令：
+sys	You have {*} new emails ({*} unread)	你有 {*} 封新郵件（{*} 封未讀）
+sys	Your instance has been reloaded.	你的副本已重新載入。
+sys	Instance database has been reloaded.	副本資料庫已重新載入。
+sys	Auction System is disabled.	拍賣系統已停用。
+sys	Lower Costume Head,	服飾下段頭飾，
+sys	Top Costume Head,	服飾上段頭飾，
+sys	Top/Lower Costume Head,	服飾上段／下段頭飾，
+sys	Mid Costume Head,	服飾中段頭飾，
+sys	Mid/Lower Costume Head,	服飾中段／下段頭飾，
+sys	Top/Mid/Lower Costume Head,	服飾上段／中段／下段頭飾，
+sys	Costume Robe,	服飾披風，
+sys	Costume Floor,	服飾地板，
+sys	Ammo,	箭矢，
+sys	Shadow Body,	影子鎧甲，
+sys	Shadow Right Hand,	影子右手，
+sys	Shadow Left Hand,	影子左手，
+sys	Shadow Both Hands,	影子雙手，
+sys	Shadow Shoes,	影子鞋子，
+sys	Shadow Right Accessory,	影子右飾品，
+sys	Shadow Left Accessory,	影子左飾品，
+sys	Shop is out of stock! Please come back later.	商店已缺貨！請稍後再來。
+sys	Possible use of BOT (99% of chance) or modified client by '{*}' (account: {*}, char_id: {*}). This player ask your name when you are hidden.	「{*}」（帳號：{*}，角色編號：{*}）可能使用了外掛程式（99% 機率）或修改過的客戶端。此玩家在你隱身時詢問你的名字。
+sys	Character '{*}' (account: {*}) is trying to use a bot (it tries to detect a fake player).	角色「{*}」（帳號：{*}）正在嘗試使用外掛程式（嘗試偵測假玩家）。
+sys	Character '{*}' (account: {*}) is trying to use a bot (it tries to detect a fake mob).	角色「{*}」（帳號：{*}）正在嘗試使用外掛程式（嘗試偵測假魔物）。
+sys	Hack on trade: character '{*}' (account: {*}) try to trade more items that he has.	交易作弊：角色「{*}」（帳號：{*}）嘗試交易超過他持有數量的道具。
+sys	This player has {*} of a kind of item (id: {*}), and tried to trade {*} of them.	此玩家有 {*} 個同種道具（編號：{*}），卻嘗試交易 {*} 個。
+sys	This player has been definitivly blocked.	此玩家已被永久封鎖。
+sys	'{*}' got {*}'s {*} (chance: {*}%)	「{*}」獲得了 {*} 的 {*}（機率：{*}%）
+sys	'{*}' stole {*}'s {*} (chance: {*}%)	「{*}」偷走了 {*} 的 {*}（機率：{*}%）
+sys	You should have a shop open to use @autotrade.	你必須先開設商店才能使用 @autotrade。
+sys	Novice	初學者
+sys	Swordsman	劍士
+sys	Magician	魔法師
+sys	Archer	弓箭手
+sys	Acolyte	服事
+sys	Merchant	商人
+sys	Thief	盜賊
+sys	Knight	騎士
+sys	Priest	祭司
+sys	Wizard	巫師
+sys	Blacksmith	鐵匠
+sys	Hunter	獵人
+sys	Assassin	刺客
+sys	Crusader	十字軍
+sys	Monk	武道家
+sys	Sage	賢者
+sys	Rogue	流氓
+sys	Alchemist	鍊金術師
+sys	Bard	吟遊詩人
+sys	Dancer	舞孃
+sys	Wedding	結婚
+sys	Super Novice	超級初學者
+sys	Gunslinger	神槍手
+sys	Ninja	忍者
+sys	Christmas	聖誕
+sys	High Novice	進階初學者
+sys	High Swordsman	進階劍士
+sys	High Magician	進階魔法師
+sys	High Archer	進階弓箭手
+sys	High Acolyte	進階服事
+sys	High Merchant	進階商人
+sys	High Thief	進階盜賊
+sys	Lord Knight	騎士領主
+sys	High Priest	神官
+sys	High Wizard	超魔導師
+sys	Whitesmith	神工匠
+sys	Sniper	神射手
+sys	Assassin Cross	十字刺客
+sys	Paladin	聖殿十字軍
+sys	Champion	武術宗師
+sys	Professor	智者
+sys	Stalker	神行太保
+sys	Creator	創造者
+sys	Clown	搞笑藝人
+sys	Gypsy	冷豔舞姬
+sys	Baby Novice	初學者寶寶
+sys	Baby Swordsman	劍士寶寶
+sys	Baby Magician	魔法師寶寶
+sys	Baby Archer	弓箭手寶寶
+sys	Baby Acolyte	服事寶寶
+sys	Baby Merchant	商人寶寶
+sys	Baby Thief	盜賊寶寶
+sys	Baby Knight	騎士寶寶
+sys	Baby Priest	祭司寶寶
+sys	Baby Wizard	巫師寶寶
+sys	Baby Blacksmith	鐵匠寶寶
+sys	Baby Hunter	獵人寶寶
+sys	Baby Assassin	刺客寶寶
+sys	Baby Crusader	十字軍寶寶
+sys	Baby Monk	武道家寶寶
+sys	Baby Sage	賢者寶寶
+sys	Baby Rogue	流氓寶寶
+sys	Baby Alchemist	鍊金術師寶寶
+sys	Baby Bard	吟遊詩人寶寶
+sys	Baby Dancer	舞孃寶寶
+sys	Super Baby	超級初學者寶寶
+sys	Taekwon	跆拳少年
+sys	Star Gladiator	拳聖
+sys	Soul Linker	悟靈士
+sys	Summer	夏季
+sys	Gangsi	殭屍
+sys	Death Knight	死亡騎士
+sys	Dark Collector	暗黑收集者
+sys	Rune Knight	盧恩騎士
+sys	Warlock	咒術士
+sys	Ranger	遊俠
+sys	Arch Bishop	大主教
+sys	Mechanic	機械工匠
+sys	Guillotine Cross	十字斬首者
+sys	Royal Guard	皇家禁衛隊
+sys	Sorcerer	妖術師
+sys	Minstrel	宮廷樂師
+sys	Wanderer	浪姬舞者
+sys	Sura	修羅
+sys	Genetic	基因學者
+sys	Shadow Chaser	魅影追蹤者
+sys	Baby Rune Knight	盧恩騎士寶寶
+sys	Baby Warlock	咒術士寶寶
+sys	Baby Ranger	遊俠寶寶
+sys	Baby Arch Bishop	大主教寶寶
+sys	Baby Mechanic	機械工匠寶寶
+sys	Baby Guillotine Cross	十字斬首者寶寶
+sys	Baby Royal Guard	皇家禁衛隊寶寶
+sys	Baby Sorcerer	妖術師寶寶
+sys	Baby Minstrel	宮廷樂師寶寶
+sys	Baby Wanderer	浪姬舞者寶寶
+sys	Baby Sura	修羅寶寶
+sys	Baby Genetic	基因學者寶寶
+sys	Baby Shadow Chaser	魅影追蹤者寶寶
+sys	Expanded Super Novice	擴充型超級初學者
+sys	Expanded Super Baby	擴充型超級初學者寶寶
+sys	Kagerou	日影忍者
+sys	Oboro	月影忍者
+sys	Unknown Job	未知職業
+sys	Tomb	墓碑
+sys	Has met its demise	已經死亡
+sys	Time of death : ^EE0000{*}^000000	死亡時間：^EE0000{*}^000000
+sys	Defeated by	被擊敗於
+sys	You must be at least {*} cells away from any NPC.	你必須與任何 NPC 至少相隔 {*} 格。
+sys	Duel: Can't use this item in duel.	決鬥：決鬥中無法使用此道具。
+sys	You cannot use this command when dead.	死亡時無法使用此指令。
+sys	Can't create chat rooms in this area.	此區域無法建立聊天室。
+sys	Pets are not allowed in Guild Wars.	攻城戰中不允許使用寵物。
+sys	You're not dead.	你還沒有死亡。
+sys	Your actual memo positions are:	你目前的記憶點位置：
+sys	You can't catch any pet on this map.	你無法在此地圖捕捉任何寵物。
+sys	You can't leave battleground guilds.	你無法離開戰場公會。
+sys	Friend already exists.	好友已存在。
+sys	Name not found in list.	清單中找不到該名稱。
+sys	This action can't be performed at the moment. Please try again later.	目前無法執行此操作，請稍後再試。
+sys	Friend removed.	好友已移除。
+sys	Cannot send mails too fast!!	寄送郵件太快了！！
+sys	Alliances cannot be made during Guild Wars!	攻城戰期間無法締結同盟！
+sys	Alliances cannot be broken during Guild Wars!	攻城戰期間無法解除同盟！
+sys	You are no longer the Guild Master.	你已不再是公會會長。
+sys	You have become the Guild Master!	你成為了公會會長！
+sys	You have been recovered!	你已被恢復！
+sys	Rune Knight T	盧恩騎士（轉生）
+sys	Warlock T	咒術士（轉生）
+sys	Ranger T	遊俠（轉生）
+sys	Arch Bishop T	大主教（轉生）
+sys	Mechanic T	機械工匠（轉生）
+sys	Guillotine Cross T	十字斬首者（轉生）
+sys	Royal Guard T	皇家禁衛隊（轉生）
+sys	Sorcerer T	妖術師（轉生）
+sys	Minstrel T	宮廷樂師（轉生）
+sys	Wanderer T	浪姬舞者（轉生）
+sys	Sura T	修羅（轉生）
+sys	Genetic T	基因學者（轉生）
+sys	Shadow Chaser T	魅影追蹤者（轉生）
+sys	Hanbok	韓服
+sys	Rebellion	叛亂者
+sys	Oktoberfest	十月啤酒節
+sys	Summoner	召喚師
+sys	Baby Summoner	召喚師寶寶
+sys	Baby Ninja	忍者寶寶
+sys	Usage: @vip <time> <character name>	用法：@vip <時間> <角色名稱>
+sys	Invalid time for VIP command.	VIP 指令的時間無效。
+sys	Time parameter format is +/-<value> to alter. y/a = Year, m = Month, d/j = Day, h = Hour, n/mn = Minute, s = Second.	時間參數格式為 +/-<數值> 來增減。y/a = 年，m = 月，d/j = 日，h = 小時，n/mn = 分鐘，s = 秒。
+sys	GM has removed your VIP time.	GM 已移除你的 VIP 時間。
+sys	Player '{*}' is no longer VIP.	玩家「{*}」已不再是 VIP。
+sys	Your VIP status is valid for {*} years, {*} months, {*} days, {*} hours, {*} minutes and {*} seconds.	你的 VIP 狀態有效期限為 {*} 年 {*} 個月 {*} 天 {*} 小時 {*} 分鐘 {*} 秒。
+sys	Player '{*}' is now VIP for {*} years, {*} months, {*} days, {*} hours, {*} minutes and {*} seconds.	玩家「{*}」現在是 VIP，期限為 {*} 年 {*} 個月 {*} 天 {*} 小時 {*} 分鐘 {*} 秒。
+sys	You are VIP until: {*}	你的 VIP 期限至：{*}
+sys	The player is now VIP until: {*}	該玩家的 VIP 期限至：{*}
+sys	Item {*} has been removed from your inventory.	道具 {*} 已從你的背包移除。
+sys	Item {*} has been removed from your cart.	道具 {*} 已從你的手推車移除。
+sys	Item {*} has been removed from your storage.	道具 {*} 已從你的倉庫移除。
+sys	You do not have enough {*} ({*}).	你的 {*}（{*}）不足。
+sys	You do not have enough '{*}'.	你的「{*}」不足。
+sys	Item Shop List: {*} ({*})	道具商店清單：{*}（{*}）
+sys	Point Shop List: '{*}'	點數商店清單：「{*}」
+sys	Your '{*}' is now: {*}	你的「{*}」現在為：{*}
+sys	Congratulations! You are the MVP! Your reward EXP Points are {*} !!	恭喜！你是 MVP！獎勵經驗值為 {*}！！
+sys	Personal rate information is not displayed now.	目前不顯示個人倍率資訊。
+sys	Personal rate information will be shown.	將顯示個人倍率資訊。
+sys	[{*}] Poison effect was applied to the weapon.	[{*}] 武器已附加毒效果。
+sys	'{*}' is an unknown costume	「{*}」是未知的服裝外觀
+sys	You're already wearing a(n) '{*}' costume, type '@costume' to remove it.	你已經穿著「{*}」外觀，輸入「@costume」可以脫下。
+sys	- Available Costumes	- 可用的服裝外觀
+sys	'{*}' Costume removed.	已移除「{*}」外觀。
+sys	Traaaansformation-!! {*} form!!	變～～身～～！！{*} 型態！！
+sys	Cannot transform into monster while in disguise.	變裝時無法變身為魔物。
+sys	Character cannot be disguised while in monster form.	魔物型態時無法變裝。
+sys	Transforming into monster is not allowed in Guild Wars.	攻城戰中不允許變身為魔物。
+sys	Please enter a NPC file name (usage: @reloadnpcfile <file name>).	請輸入 NPC 檔案名稱（用法：@reloadnpcfile <檔案名稱>）。
+sys	Cannot clone your own {*}.	無法複製自己的 {*}。
+sys	Usage: {*} <char name/ID>	用法：{*} <角色名稱／編號>
+sys	Cannot clone {*} from this player.	無法從此玩家複製 {*}。
+sys	'{*}' ({*}) cannot be cloned, limit ({*}).	「{*}」（{*}）無法被複製，上限（{*}）。
+sys	Clone '{*}' is done.	已完成複製「{*}」。
+sys	This job has no alternate body styles.	此職業沒有其他外型樣式。
+sys	Gained	獲得
+sys	Lost	失去
+sys	Experience {*} Base:{*} ({*}%) Job:{*} ({*}%)	經驗值 {*} 基本：{*}（{*}%）職業：{*}（{*}%）
+sys	Baby already adopted or is in the process of being adopted.	寶寶已被收養，或正在被收養中。
+sys	You need to be married and in a party with your partner and the Baby to adopt.	你必須已結婚，並與伴侶及寶寶同隊才能收養。
+sys	Both parents need to have their wedding rings equipped.	雙方父母都必須裝備結婚戒指。
+sys	The Baby is not a Novice.	該寶寶不是初學者。
+sys	A parent or Baby was not found.	找不到父母或寶寶。
+sys	War of Emperium TE has been initiated.	已開始攻城戰 TE。
+sys	War of Emperium TE is currently in progress.	攻城戰 TE 正在進行中。
+sys	War of Emperium TE has been ended.	攻城戰 TE 已結束。
+sys	War of Emperium TE is currently not in progress.	目前沒有進行攻城戰 TE。
+sys	Baby Kagerou	日影忍者寶寶
+sys	Baby Oboro	月影忍者寶寶
+sys	Baby Taekwon	跆拳少年寶寶
+sys	Baby Star Gladiator	拳聖寶寶
+sys	Baby Soul Linker	悟靈士寶寶
+sys	Baby Gunslinger	神槍手寶寶
+sys	Baby Rebellion	叛亂者寶寶
+sys	You cannot join channel '{*}'. Limit of {*} has been met.	你無法加入頻道「{*}」，已達 {*} 人上限。
+sys	{*} {*} has joined.	{*} {*} 已加入。
+sys	You cannot leave channel '{*}'.	你無法離開頻道「{*}」。
+sys	{*} {*} left.	{*} {*} 已離開。
+sys	You cannot change the color for channel '{*}'.	你無法變更頻道「{*}」的顏色。
+sys	You're not allowed to ban a player.	你沒有權限封禁玩家。
+sys	You cannot kick a player from channel '{*}'.	你無法將玩家踢出頻道「{*}」。
+sys	You're not allowed to kick a player.	你沒有權限踢出玩家。
+sys	{*} {*} has been kicked.	{*} {*} 已被踢出。
+sys	{*} {*} has been banned.	{*} {*} 已被封禁。
+sys	{*} {*} has been unbanned.	{*} {*} 已解除封禁。
+sys	Achievement database has been reloaded.	成就資料庫已重新載入。
+sys	Achievements are disabled.	成就功能已停用。
+sys	This command requires packet version 2016-10-12 or newer.	此指令需要封包版本 2016-10-12 或更新。
+sys	This command is disabled via configuration.	此指令已透過設定停用。
+sys	You have already opened the refine UI.	你已經開啟精煉介面。
+sys	Star Emperor	拳皇
+sys	Soul Reaper	獵靈士
+sys	Baby Star Emperor	拳皇寶寶
+sys	Baby Soul Reaper	獵靈士寶寶
+sys	The guild does not have a guild storage.	該公會沒有公會倉庫。
+sys	You do not have permission to use the guild storage.	你沒有使用公會倉庫的權限。
+sys	<MSG>3455</MSG>	{keep}
+sys	<MSG>3456,{*}</MSG>	{keep}
+sys	You are not allowed to use the attendance system.	你沒有權限使用出席系統。
+sys	The private airship system is disabled.	私人飛艇系統已停用。
+sys	Usage @camerainfo range rotation latitude	用法：@camerainfo range rotation latitude
+sys	This action is currently blocked.	目前封鎖了此操作。
+sys	Attendance database has been reloaded.	出席資料庫已重新載入。
+sys	You cannot use RODEX on this map.	你無法在此地圖使用 RODEX。
+sys	This command is unavailable to non-4th class.	非 4 轉職業無法使用此指令。
+sys	This command requires packet version 2015-11-04 or newer.	此指令需要封包版本 2015-11-04 或更新。
+sys	You have already opened the stylist UI.	你已經開啟造型介面。
+sys	Dragon Knight	盧恩龍爵
+sys	Meister	機甲神匠
+sys	Shadow Cross	十字影武
+sys	Arch Mage	禁咒魔導士
+sys	Cardinal	樞機主教
+sys	Windhawk	風鷹狩獵者
+sys	Imperial Guard	帝國聖衛軍
+sys	Biolo	生命締造者
+sys	Abyss Chaser	深淵追跡者
+sys	Elemental Master	元素支配者
+sys	Inquisitor	聖裁者
+sys	Troubadour	天籟頌者
+sys	Trouvere	樂之舞靈
+sys	Sky Emperor	天帝
+sys	Soul Ascetic	魂靈師
+sys	Shinkiro	流浪忍者
+sys	Shiranui	疾風忍者
+sys	Night Watch	夜行使
+sys	Hyper Novice	終極初學者
+sys	Spirit Handler	契靈士
+sys	Please enter a number (usage: @trpoint <number of points>).	請輸入數字（用法：@trpoint <點數>）。
+sys	AP recovered.	AP 已恢復。
+sys	AP modified.	AP 已修改。
+sys	AP have already been recovered.	AP 已經恢復。
+sys	Usage: @displayskillcast <skill ID> {<skill level> <ground target flag> <cast time>}	用法：@displayskillcast <技能編號> {<技能等級> <地面目標旗標> <詠唱時間>}
+sys	Effect Types: 0: All, 1: Damage, 2: Splash Dmg, 3: No Damage, 4: Ground	效果類型：0：全部，1：傷害，2：範圍傷害，3：無傷害，4：地面
+sys	Usage: @displayskillunit <unit ID> {<skill level> <range>}	用法：@displayskillunit <單位編號> {<技能等級> <範圍>}
+sys	 RES:{*}  MRES:{*}	 RES：{*}  MRES：{*}
+sys	This command requires packet version {*} or newer.	此指令需要封包版本 {*} 或更新。
+sys	Enchanting is not possible for your item's enchant grade.	你的道具附魔等級無法進行附魔。
+sys	Barter database has been reloaded.	以物易物資料庫已重新載入。
+sys	You cannot use the Bank on this map.	你無法在此地圖使用銀行。
+sys	Cash shop database has been reloaded.	現金商城資料庫已重新載入。
+sys	Usage:	用法：
+sys	@send len <packet hex number>	@send len <封包十六進位編號>
+sys	@send <packet hex number> {<value>}*	@send <封包十六進位編號> {<值>}*
+sys	Value: <type=B(default),W,L><number> or S<length>"<string>"	值：<類型=B（預設）,W,L><數字> 或 S<長度>"<字串>"
+sys	Packet 0x{*} length: {*}	封包 0x{*} 長度：{*}
+sys	Unknown packet: 0x{*}	未知的封包：0x{*}
+sys	Not a string:	不是字串：
+sys	Not a hexadecimal digit:	不是十六進位數字：
+sys	Unknown type of value in:	下列內容的值類型未知：
+sys	Please enter a map (usage: @warp/@rura/@mapmove <mapname> <x> <y>).	請輸入地圖（用法：@warp/@rura/@mapmove <地圖名稱> <x> <y>）。
+sys	Please enter a player name (usage: @where <char name>).	請輸入玩家名稱（用法：@where <角色名稱>）。
+sys	Please enter a player name (usage: @jumpto/@warpto/@goto <char name/ID>).	請輸入玩家名稱（用法：@jumpto/@warpto/@goto <角色名稱／編號>）。
+sys	(CID:{*}/AID:{*})	（CID：{*}／AID：{*}）
+sys	Name: {*} (GM)	名稱：{*}（GM）
+sys	Name: {*} (GM:{*}) | Location: {*} {*} {*}	名稱：{*}（GM：{*}）| 位置：{*} {*} {*}
+sys	      BLvl: {*} | Job: {*} (Lvl: {*})	      基本等級：{*} | 職業：{*}（等級：{*}）
+sys	      Party: '{*}' | Guild: '{*}'	      隊伍：「{*}」| 公會：「{*}」
+sys	None	無
+sys	Please enter a speed value (usage: @speed <{*}-{*}>).	請輸入速度值（用法：@speed <{*}-{*}>）。
+sys	Storage opened.	已開啟倉庫。
+sys	Guild storage opened.	已開啟公會倉庫。
+sys	Please enter at least one option.	請至少輸入一個選項。
+sys	Please enter a job ID.	請輸入職業編號。
+sys	You can not change to this job by command.	無法透過指令轉換為此職業。
+sys	Please enter a message (usage: @kami <message>).	請輸入訊息（用法：@kami <訊息>）。
+sys	Please enter color and message (usage: @kamic <color> <message>).	請輸入顏色與訊息（用法：@kamic <顏色> <訊息>）。
+sys	Invalid color.	顏色無效。
+sys	Please enter an item name or ID (usage: @item <item name/ID> <quantity>).	請輸入道具名稱或編號（用法：@item <道具名稱／編號> <數量>）。
+sys	  <identify_flag> <refine> <attribute> <card1> <card2> <card3> <card4>).	  <鑑定旗標> <精煉> <屬性> <卡片1> <卡片2> <卡片3> <卡片4>）。
+sys	Please enter a level adjustment (usage: @lvup/@blevel/@baselvlup <number of levels>).	請輸入等級調整值（用法：@lvup/@blevel/@baselvlup <等級數>）。
+sys	Please enter a level adjustment (usage: @joblvup/@jlevel/@joblvlup <number of levels>).	請輸入等級調整值（用法：@joblvup/@jlevel/@joblvlup <等級數>）。
+sys	There is no help for {*}{*}.	沒有 {*}{*} 的說明。
+sys	Help for command {*}{*}:	指令 {*}{*} 的說明：
+sys	Available aliases:	可用的別名：
+sys	Please enter at least one value (usage: @model <hair ID: {*}-{*}> <hair color: {*}-{*}> <clothes color: {*}-{*}>).	請至少輸入一個值（用法：@model <髮型編號：{*}-{*}> <髮色：{*}-{*}> <服裝顏色：{*}-{*}>）。
+sys	Please enter a clothes color (usage: @dye/@ccolor <clothes color: {*}-{*}>).	請輸入服裝顏色（用法：@dye/@ccolor <服裝顏色：{*}-{*}>）。
+sys	Please enter a hair style (usage: @hairstyle/@hstyle <hair ID: {*}-{*}>).	請輸入髮型（用法：@hairstyle/@hstyle <髮型編號：{*}-{*}>）。
+sys	Please enter a hair color (usage: @haircolor/@hcolor <hair color: {*}-{*}>).	請輸入髮色（用法：@haircolor/@hcolor <髮色：{*}-{*}>）。
+sys	You cannot use @go on this map.	你無法在此地圖使用 @go。
+sys	Please enter a position and an amount (usage: @refine <equip position> <+/- amount>).	請輸入部位與數量（用法：@refine <裝備部位> <+/- 數量>）。
+sys	{*}: Lower Headgear	{*}：下段頭飾
+sys	{*}: Right Hand	{*}：右手
+sys	{*}: Garment	{*}：披風
+sys	{*}: Left Accessory	{*}：左飾品
+sys	{*}: Body Armor	{*}：身體鎧甲
+sys	{*}: Left Hand	{*}：左手
+sys	{*}: Shoes	{*}：鞋子
+sys	{*}: Right Accessory	{*}：右飾品
+sys	{*}: Top Headgear	{*}：上段頭飾
+sys	{*}: Mid Headgear	{*}：中段頭飾
+sys	Please enter at least one item name/ID (usage: @produce <equip name/ID> <element> <# of very's>).	請至少輸入一個道具名稱／編號（用法：@produce <裝備名稱／編號> <屬性> <# of very's>）。
+sys	Please enter a valid position (usage: @memo <memo_position:{*}-{*}>).	請輸入有效的位置（用法：@memo <記憶點位置：{*}-{*}>）。
+sys	Please enter a status type/flag (usage: @displaystatus <status type> <flag> <tick> {<val1> {<val2> {<val3>}}}).	請輸入狀態類型／旗標（用法：@displaystatus <狀態類型> <旗標> <tick> {<val1> {<val2> {<val3>}}}）。
+sys	Please enter a number (usage: @stpoint <number of points>).	請輸入數字（用法：@stpoint <點數>）。
+sys	Please enter a number (usage: @skpoint <number of points>).	請輸入數字（用法：@skpoint <點數>）。
+sys	Please enter an amount (usage: @zeny <amount>).	請輸入金額（用法：@zeny <金額>）。
+sys	Please enter a valid value (usage: @str/@agi/@vit/@int/@dex/@luk <+/-adjustment>).	請輸入有效的值（用法：@str/@agi/@vit/@int/@dex/@luk <+/- 調整值>）。
+sys	Please enter a valid level (usage: @guildlvup/@guildlvlup <# of levels>).	請輸入有效的等級（用法：@guildlvup/@guildlvlup <等級數>）。
+sys	Please enter a monster/egg name/ID (usage: @makeegg <pet>).	請輸入魔物／寵物蛋名稱或編號（用法：@makeegg <寵物>）。
+sys	Please enter a valid value (usage: @petfriendly <0-1000>).	請輸入有效的值（用法：@petfriendly <0-1000>）。
+sys	Please enter a valid number (usage: @pethungry <0-100>).	請輸入有效的數字（用法：@pethungry <0-100>）。
+sys	Please enter a player name (usage: @recall <char name/ID>).	請輸入玩家名稱（用法：@recall <角色名稱／編號>）。
+sys	You are not authorized to warp someone to this map.	你沒有權限將人傳送到此地圖。
+sys	You are not authorized to warp this player from their map.	你沒有權限將此玩家從他所在的地圖傳送走。
+sys	Please enter ban time and a player name (usage: {*} <time> <char name>).	請輸入封禁時間與玩家名稱（用法：{*} <時間> <角色名稱>）。
+sys	You are not allowed to alter the time of a ban.	你沒有權限變更封禁時間。
+sys	MVP Drop Rates: Common {*}x / Healing {*}x / Usable {*}x / Equipment {*}x / Card {*}x	MVP 掉寶倍率：一般 {*} 倍／補品 {*} 倍／消耗品 {*} 倍／裝備 {*} 倍／卡片 {*} 倍
+sys	The player is currently autotrading and cannot be recalled.	該玩家目前正在自動交易，無法被召喚。
+sys	Please enter a player name (usage: @kick <char name/ID>).	請輸入玩家名稱（用法：@kick <角色名稱／編號>）。
+sys	Please enter a quest skill number.	請輸入任務技能編號。
+sys	Please enter an amount (usage: @spiritball <number: 0-{*}>).	請輸入數量（用法：@spiritball <數量：0-{*}>）。
+sys	Please enter a party name (usage: @party <party_name>).	請輸入隊伍名稱（用法：@party <隊伍名稱>）。
+sys	Please enter a guild name (usage: @guild <guild_name>).	請輸入公會名稱（用法：@guild <公會名稱>）。
+sys	Please enter part of an item name (usage: @idsearch <part_of_item_name>).	請輸入道具名稱的一部分（用法：@idsearch <道具名稱的一部分>）。
+sys	You are not authorized to warp someone to your current map.	你沒有權限將人傳送到你目前的地圖。
+sys	Because you are not authorized to warp from some maps, {*} player(s) have not been recalled.	因為你沒有權限從部分地圖傳送，有 {*} 位玩家未被召喚。
+sys	Please enter a guild name/ID (usage: @guildrecall <guild_name/ID>).	請輸入公會名稱／編號（用法：@guildrecall <公會名稱／編號>）。
+sys	Please enter a party name/ID (usage: @partyrecall <party_name/ID>).	請輸入隊伍名稱／編號（用法：@partyrecall <隊伍名稱／編號>）。
+sys	------ Map Info ------	------ 地圖資訊 ------
+sys	Map: {*} | Players: {*} | NPCs: {*} | Chats: {*} | Vendings: {*}	地圖：{*} | 玩家：{*} | NPC：{*} | 聊天室：{*} | 商店：{*}
+sys	------ Map Flags ------	------ 地圖旗標 ------
+sys	Town Map	城鎮地圖
+sys	Autotrade Enabled	已啟用自動交易
+sys	Autotrade Disabled	已停用自動交易
+sys	Battlegrounds ON (type {*})	戰場開啟（類型 {*}）
+sys	PvP Flags:	PvP 旗標：
+sys	GvG Flags:	GvG 旗標：
+sys	Teleport Flags:	傳送旗標：
+sys	Weather Flags:	天氣旗標：
+sys	Other Flags:	其他旗標：
+sys	Skill Damage Adjustments:	技能傷害調整：
+sys	 > [Map] {*}%, {*}%, {*}%, {*}% | Caster:{*}	 > [地圖] {*}%，{*}%，{*}%，{*}% | 施放者：{*}
+sys	 > [Map Skill] Name : Player, Monster, Boss Monster, Other | Caster	 > [地圖技能] 名稱：玩家，魔物，頭目魔物，其他 | 施放者
+sys	Skill Duration Adjustments:	技能持續時間調整：
+sys	 No Exp Penalty: {*} | No Zeny Penalty: {*}	 無經驗值懲罰：{*} | 無 Zeny 懲罰：{*}
+sys	On	開
+sys	Off	關
+sys	No Save (Return to last Save Point)	不可儲存（返回上一個儲存點）
+sys	No Save, Save Point: {*},Random	不可儲存，儲存點：{*}，隨機
+sys	No Save, Save Point: {*},{*},{*}	不可儲存，儲存點：{*},{*},{*}
+sys	You have mounted your Dragon.	你騎上了龍。
+sys	You have released your Dragon.	你放開了龍。
+sys	You have mounted your Warg.	你騎上了座狼。
+sys	You have released your Warg.	你放開了座狼。
+sys	You have mounted your Mado Gear.	你駕駛起魔導戰甲。
+sys	You have released your Mado Gear.	你離開了魔導戰甲。
+sys	The mapserver has spy command support disabled.	地圖伺服器已停用監聽指令支援。
+sys	Please enter a guild name/ID (usage: @guildspy <guild_name/ID>).	請輸入公會名稱／編號（用法：@guildspy <公會名稱／編號>）。
+sys	Please enter a party name/ID (usage: @partyspy <party_name/ID>).	請輸入隊伍名稱／編號（用法：@partyspy <隊伍名稱／編號>）。
+sys	Please enter a player name (usage: @nuke <char name>).	請輸入玩家名稱（用法：@nuke <角色名稱>）。
+sys	Please enter a NPC name (usage: @tonpc <NPC_name>).	請輸入 NPC 名稱（用法：@tonpc <NPC 名稱>）。
+sys	Please enter a NPC name (usage: @enablenpc <NPC_name>).	請輸入 NPC 名稱（用法：@enablenpc <NPC 名稱>）。
+sys	Please enter a NPC name (usage: @hidenpc <NPC_name>).	請輸入 NPC 名稱（用法：@hidenpc <NPC 名稱>）。
+sys	Please enter a script file name (usage: @loadnpc <file name>).	請輸入腳本檔案名稱（用法：@loadnpc <檔案名稱>）。
+sys	Please enter a NPC name (usage: @unloadnpc <NPC_name>).	請輸入 NPC 名稱（用法：@unloadnpc <NPC 名稱>）。
+sys	Please enter a player name (usage: @jail <char_name>).	請輸入玩家名稱（用法：@jail <角色名稱>）。
+sys	Please enter a player name (usage: @unjail/@discharge <char_name>).	請輸入玩家名稱（用法：@unjail/@discharge <角色名稱>）。
+sys	Invalid time for jail command.	監獄指令的時間無效。
+sys	You are now	你現在被關押
+sys	This player is now	該玩家現在被關押
+sys	You are not in jail.	你不在監獄中。
+sys	You have been jailed indefinitely.	你被無限期關押。
+sys	You have been jailed for an unknown amount of time.	你被關押，刑期不明。
+sys	You will remain	你將繼續被關押
+sys	Please enter a Monster/NPC name/ID (usage: @disguise <name/ID>).	請輸入魔物／NPC 名稱或編號（用法：@disguise <名稱／編號>）。
+sys	Character cannot be disguised while mounted.	騎乘中無法變裝。
+sys	Please enter a Monster/NPC name/ID (usage: @disguiseall <name/ID>).	請輸入魔物／NPC 名稱或編號（用法：@disguiseall <名稱／編號>）。
+sys	Please enter a mob name/ID and guild name/ID (usage: @disguiseguild <mob name/ID>, <guild name/ID>).	請輸入魔物名稱／編號與公會名稱／編號（用法：@disguiseguild <魔物名稱／編號>, <公會名稱／編號>）。
+sys	Please enter guild name/ID (usage: @undisguiseguild <guild name/ID>).	請輸入公會名稱／編號（用法：@undisguiseguild <公會名稱／編號>）。
+sys	Base Level: {*} ({*}%) | Job Level: {*} ({*}%)	基本等級：{*}（{*}%）| 職業等級：{*}（{*}%）
+sys	Please enter a message (usage: @broadcast <message>).	請輸入訊息（用法：@broadcast <訊息>）。
+sys	Please enter a message (usage: @localbroadcast <message>).	請輸入訊息（用法：@localbroadcast <訊息>）。
+sys	Please enter 2 emails (usage: @email <actual@email> <new@email>).	請輸入 2 個電子郵件（用法：@email <目前@email> <新@email>）。
+sys	Please enter an effect number (usage: @effect <effect number>).	請輸入效果編號（用法：@effect <效果編號>）。
+sys	Usage: @npcmove <X> <Y> <npc_name>	用法：@npcmove <X> <Y> <NPC 名稱>
+sys	NPC is not on this map.	NPC 不在此地圖上。
+sys	NPC moved.	NPC 已移動。
+sys	Usage: @addwarp <mapname> <X> <Y> <npc name>	用法：@addwarp <地圖名稱> <X> <Y> <NPC 名稱>
+sys	Unknown map '{*}'.	未知的地圖「{*}」。
+sys	New warp NPC '{*}' created.	已建立新的傳送 NPC「{*}」。
+sys	Follow mode OFF.	跟隨模式：關閉。
+sys	Follow mode ON.	跟隨模式：開啟。
+sys	You currently cannot open your storage.	你目前無法開啟倉庫。
+sys	All items stored.	所有道具已存放。
+sys	Please enter a skill name to look up (usage: @skillid <skill name>).	請輸入要查詢的技能名稱（用法：@skillid <技能名稱>）。
+sys	skill {*}: {*} ({*})	技能 {*}：{*}（{*}）
+sys	Usage: @useskill <skill ID> <skill level> <char name>	用法：@useskill <技能編號> <技能等級> <角色名稱>
+sys	Usage: @displayskill <skill ID> {<skill level> <type>}	用法：@displayskill <技能編號> {<技能等級> <類型>}
+sys	Usage: @skilltree <skill ID> <char name>	用法：@skilltree <技能編號> <角色名稱>
+sys	Player is using {*} skill tree ({*} basic points).	玩家使用 {*} 技能樹（{*} 基本點數）。
+sys	The player cannot use that skill.	該玩家無法使用該技能。
+sys	Player requires level {*} of skill {*}.	玩家需要 {*} 級的技能 {*}。
+sys	The player meets all the requirements for that skill.	該玩家符合該技能的所有條件。
+sys	Usage: @marry <char name>	用法：@marry <角色名稱>
+sys	They are married... wish them well.	他們已經結婚了……祝福他們吧。
+sys	The two cannot wed because one is either a baby or already married.	兩人無法結婚，因為其中一人是寶寶或已經結婚。
+sys	'{*}' is not married.	「{*}」尚未結婚。
+sys	'{*}' and his/her partner are now divorced.	「{*}」和他／她的伴侶已經離婚。
+sys	Usage: @changelook {<position>} <view id>	用法：@changelook {<部位>} <外觀編號>
+sys	Position: 1-Top 2-Middle 3-Bottom 4-Weapon 5-Shield 6-Shoes 7-Robe 8-Body	部位：1-上段 2-中段 3-下段 4-武器 5-盾牌 6-鞋子 7-披風 8-身體
+sys	Autotrade is not allowed on this map.	此地圖不允許自動交易。
+sys	You cannot autotrade when dead.	死亡時無法自動交易。
+sys	You need to be a Guild Master to use this command.	你必須是公會會長才能使用此指令。
+sys	You cannot change guild leaders on this map.	你無法在此地圖變更公會會長。
+sys	Usage: @changegm <guild_member_name>	用法：@changegm <公會成員名稱>
+sys	Target character must be online and be a guild member.	目標角色必須在線上，並且是公會成員。
+sys	Usage: @changeleader <party_member_name>	用法：@changeleader <隊伍成員名稱>
+sys	Usage: @partyoption <pickup share: yes/no> <item distribution: yes/no>	用法：@partyoption <拾取共享：yes/no> <道具分配：yes/no>
+sys	Autolooting items with drop rates of {*}% and below.	自動拾取掉落率 {*}% 以下的道具。
+sys	Autoloot is now off.	自動拾取已關閉。
+sys	Item not found.	找不到道具。
+sys	You're already autolooting this item.	你已經在自動拾取這個道具了。
+sys	Your autolootitem list is full. Remove some items first with @autolootid -<item name or ID>.	你的自動拾取道具清單已滿，請先用 @autolootid -<道具名稱或編號> 移除一些道具。
+sys	Autolooting item: '{*}'/'{*}' {{*}}	自動拾取道具：「{*}」／「{*}」{{*}}
+sys	You're currently not autolooting this item.	你目前沒有自動拾取這個道具。
+sys	Removed item: '{*}'/'{*}' {{*}} from your autolootitem list.	已將道具「{*}」／「{*}」{{*}} 從你的自動拾取道具清單移除。
+sys	You can have {*} items on your autolootitem list.	你的自動拾取道具清單可放 {*} 個道具。
+sys	To add an item to the list, use "@alootid +<item name or ID>". To remove an item, use "@alootid -<item name or ID>".	要新增道具到清單，請使用「@alootid +<道具名稱或編號>」。要移除道具，請使用「@alootid -<道具名稱或編號>」。
+sys	"@alootid reset" will clear your autolootitem list.	「@alootid reset」會清空你的自動拾取道具清單。
+sys	Your autolootitem list is empty.	你的自動拾取道具清單是空的。
+sys	Items on your autolootitem list:	你的自動拾取道具清單內容：
+sys	Your autolootitem list has been reset.	你的自動拾取道具清單已重設。
+sys	Snow has stopped falling.	雪停了。
+sys	It has started to snow.	開始下雪了。
+sys	Cherry tree leaves no longer fall.	櫻花樹葉不再飄落。
+sys	Cherry tree leaves have begun to fall.	櫻花樹葉開始飄落。
+sys	The clouds has disappear.	雲消失了。
+sys	Clouds appear.	雲出現了。
+sys	The alternative clouds disappear.	替代的雲消失了。
+sys	Alternative clouds appear.	替代的雲出現了。
+sys	The fog has gone.	霧散了。
+sys	Fog hangs over.	起霧了。
+sys	Leaves no longer fall.	樹葉不再飄落。
+sys	Fallen leaves fall.	落葉飄落。
+sys	Fireworks have ended.	煙火結束了。
+sys	Fireworks are launched.	煙火施放了。
+sys	Please enter a sound filename (usage: @sound <filename>).	請輸入音效檔名（用法：@sound <檔名>）。
+sys	Please enter a monster name (usage: @mobsearch <monster name>).	請輸入魔物名稱（用法：@mobsearch <魔物名稱>）。
+sys	Invalid mob ID {*}!	魔物編號 {*} 無效！
+sys	Mob Search... {*} {*}	魔物搜尋…… {*} {*}
+sys	All dropped items have been cleaned up.	所有掉落的道具已清除。
+sys	Please enter the correct parameters (usage: @npctalk <npc name>, <message>).	請輸入正確的參數（用法：@npctalk <NPC 名稱>, <訊息>）。
+sys	Please enter the correct parameters (usage: @npctalkc <color> <npc name>, <message>).	請輸入正確的參數（用法：@npctalkc <顏色> <NPC 名稱>, <訊息>）。
+sys	Please enter a message (usage: @pettalk <message>).	請輸入訊息（用法：@pettalk <訊息>）。
+sys	Please enter a monster name (usage: @summon <monster name> {duration}).	請輸入魔物名稱（用法：@summon <魔物名稱> {持續時間}）。
+sys	Usage: @adjgroup <group_id>	用法：@adjgroup <群組編號>
+sys	Specified group does not exist.	指定的群組不存在。
+sys	Group changed successfully.	群組變更成功。
+sys	Your group has changed.	你的群組已變更。
+sys	Please enter a player name (usage: @trade <char name>).	請輸入玩家名稱（用法：@trade <角色名稱>）。
+sys	Usage: @setbattleflag <flag> <value> {<reload>}	用法：@setbattleflag <旗標> <值> {<重新載入>}
+sys	Unknown battle_config flag.	未知的 battle_config 旗標。
+sys	Set battle_config as requested.	已依要求設定 battle_config。
+sys	Please enter a player name (usage: @unmute <char name>).	請輸入玩家名稱（用法：@unmute <角色名稱>）。
+sys	Player is not muted.	該玩家沒有被禁言。
+sys	Player unmuted.	玩家已解除禁言。
+sys	Usage: @mute <time> <char name>	用法：@mute <時間> <角色名稱>
+sys	There are no items to appraise.	沒有需要鑑定的道具。
+sys	Please enter a monster name/ID (usage: @mobinfo <monster_name_or_monster_ID>).	請輸入魔物名稱／編號（用法：@mobinfo <魔物名稱或魔物編號>）。
+sys	MVP Monster: '{*}'/'{*}'/'{*}' ({*})	MVP 魔物：「{*}」／「{*}」／「{*}」（{*}）
+sys	Monster: '{*}'/'{*}'/'{*}' ({*})	魔物：「{*}」／「{*}」／「{*}」（{*}）
+sys	 Lv:{*}  HP:{*}  Base EXP:{*}  Job EXP:{*}  HIT:{*}  FLEE:{*}	 等級：{*}  HP：{*}  基本經驗值：{*}  職業經驗值：{*}  命中：{*}  迴避：{*}
+sys	 DEF:{*}  MDEF:{*}  STR:{*}  AGI:{*}  VIT:{*}  INT:{*}  DEX:{*}  LUK:{*}	 DEF：{*}  MDEF：{*}  STR：{*}  AGI：{*}  VIT：{*}  INT：{*}  DEX：{*}  LUK：{*}
+sys	 ATK:{*}~{*}  Range:{*}~{*}~{*}  Size:{*}  Race: {*}  Element: {*} (Lv:{*})	 ATK：{*}~{*}  射程：{*}~{*}~{*}  體型：{*}  種族：{*}  屬性：{*}（等級：{*}）
+sys	 Drops:	 掉落物：
+sys	This monster has no drops.	此魔物沒有掉落物。
+sys	 MVP Bonus EXP:{*}	 MVP 獎勵經驗值：{*}
+sys	 MVP drops:	 MVP 掉落物：
+sys	This monster has no MVP drops.	此魔物沒有 MVP 掉落物。
+sys	Invalid mob id {*}!	魔物編號 {*} 無效！
+sys	Can't show boss mobs!	無法顯示頭目魔物！
+sys	Please enter a level adjustment (usage: @homlevel <number of levels>).	請輸入等級調整值（用法：@homlevel <等級數>）。
+sys	You do not have a homunculus.	你沒有生命體。
+sys	Your homunculus doesn't evolve.	你的生命體無法進化。
+sys	Please enter a homunculus ID (usage: @makehomun <homunculus id>).	請輸入生命體編號（用法：@makehomun <生命體編號>）。
+sys	Invalid Homunculus ID.	生命體編號無效。
+sys	Please enter a friendly value (usage: @homfriendly <friendly value [0-1000]>).	請輸入親密度（用法：@homfriendly <親密度 [0-1000]>）。
+sys	Please enter a hunger value (usage: @homhungry <hunger value [0-100]>).	請輸入飢餓度（用法：@homhungry <飢餓度 [0-100]>）。
+sys	Please enter a message (usage: @homtalk <message>).	請輸入訊息（用法：@homtalk <訊息>）。
+sys	Homunculus stats:	生命體素質：
+sys	HP: {*}/{*} - SP: {*}/{*}	HP：{*}／{*} - SP：{*}／{*}
+sys	ATK: {*} - MATK: {*}~{*}	ATK：{*} - MATK：{*}~{*}
+sys	Hungry: {*} - Intimacy: {*}	飢餓度：{*} - 親密度：{*}
+sys	Stats: Str {*} / Agi {*} / Vit {*} / Int {*} / Dex {*} / Luk {*}	素質：Str {*} / Agi {*} / Vit {*} / Int {*} / Dex {*} / Luk {*}
+sys	Homunculus growth stats (Lv {*} {*}):	生命體成長素質（等級 {*} {*}）：
+sys	Max HP: {*} ({*}~{*})	最大 HP：{*}（{*}~{*}）
+sys	Max SP: {*} ({*}~{*})	最大 SP：{*}（{*}~{*}）
+sys	Str: {*} ({*}~{*})	Str：{*}（{*}~{*}）
+sys	Agi: {*} ({*}~{*})	Agi：{*}（{*}~{*}）
+sys	Vit: {*} ({*}~{*})	Vit：{*}（{*}~{*}）
+sys	Int: {*} ({*}~{*})	Int：{*}（{*}~{*}）
+sys	Dex: {*} ({*}~{*})	Dex：{*}（{*}~{*}）
+sys	Luk: {*} ({*}~{*})	Luk：{*}（{*}~{*}）
+sys	Homunculus stats altered.	生命體素質已變更。
+sys	Please enter an item name/ID (usage: @ii/@iteminfo <item name/ID>).	請輸入道具名稱／編號（用法：@ii/@iteminfo <道具名稱／編號>）。
+sys	Item: '{*}'/'{*}' ({*}) Type: {*} | Extra Effect: {*}	道具：「{*}」／「{*}」（{*}）類型：{*} | 額外效果：{*}
+sys	With script	附帶腳本
+sys	NPC Buy:{*}z, Sell:{*}z | Weight: {*}	NPC 買入：{*}z，賣出：{*}z | 重量：{*}
+sys	 - Available in the shops only.	 - 僅在商店販售。
+sys	 - Maximal monsters drop chance: {*}%	 - 魔物最高掉落機率：{*}%
+sys	 - Monsters don't drop this item.	 - 魔物不會掉落此道具。
+sys	Please enter item name/ID (usage: @whodrops <item name/ID>).	請輸入道具名稱／編號（用法：@whodrops <道具名稱／編號>）。
+sys	Item: '{*}' (ID: {*})	道具：「{*}」（編號：{*}）
+sys	 - Item is not dropped by mobs.	 - 魔物不會掉落此道具。
+sys	 - Common mobs with highest drop chance (only max {*} are listed):	 - 掉落機率最高的一般魔物（最多列出 {*} 隻）：
+sys	Please enter a monster name/ID (usage: @whereis <monster_name_or_monster_ID>).	請輸入魔物名稱／編號（用法：@whereis <魔物名稱或魔物編號>）。
+sys	{*} spawns in:	{*} 出沒於：
+sys	This monster does not spawn normally.	此魔物不會正常出現。
+sys	Usage: @adopt <father>,<mother>,<child>	用法：@adopt <父親>,<母親>,<孩子>
+sys	Adopting: --{*}--{*}--{*}--\n	收養：--{*}--{*}--{*}--\n
+sys	Cannot find player {*} online.	找不到線上的玩家 {*}。
+sys	They are family... wish them luck.	他們成為一家人了……祝福他們吧。
+sys	rAthena Version {*} {*}	rAthena 版本 {*} {*}
+sys	Cannot determine SVN/Git version.	無法判斷 SVN/Git 版本。
+sys	Please enter a time in minutes (usage: @mutearea/@stfu <time in minutes>).	請輸入分鐘數（用法：@mutearea/@stfu <分鐘數>）。
+sys	Experience rates: Base {*}x / Job {*}x	經驗值倍率：基本 {*} 倍／職業 {*} 倍
+sys	Normal Drop Rates: Common {*}x / Healing {*}x / Usable {*}x / Equipment {*}x / Card {*}x	一般掉落倍率：一般 {*} 倍／補品 {*} 倍／消耗品 {*} 倍／裝備 {*} 倍／卡片 {*} 倍
+sys	Boss Drop Rates: Common {*}x / Healing {*}x / Usable {*}x / Equipment {*}x / Card {*}x	頭目掉落倍率：一般 {*} 倍／補品 {*} 倍／消耗品 {*} 倍／裝備 {*} 倍／卡片 {*} 倍
+sys	Other Drop Rates: MvP {*}x / Card-Based {*}x / Treasure {*}x	其他掉落倍率：MvP {*} 倍／卡片類 {*} 倍／寶箱 {*} 倍
+sys	Please enter a message (usage: @me <message>).	請輸入訊息（用法：@me <訊息>）。
+sys	Size change applied.	已套用體型變更。
+sys	Please enter guild name/ID (usage: @sizeguild <size> <guild name/ID>).	請輸入公會名稱／編號（用法：@sizeguild <體型> <公會名稱／編號>）。
+sys	You are now immune to attacks.	你現在免疫攻擊。
+sys	Returned to normal state.	已恢復正常狀態。
+sys	Returned to real name.	已恢復真實名稱。
+sys	You must enter a name.	你必須輸入名稱。
+sys	Fake name must be at least two characters.	假名稱至少要有兩個字元。
+sys	Fake name enabled.	已啟用假名稱。
+sys	Enabled Mapflags in this map:	此地圖已啟用的地圖旗標：
+sys	Usage: "@mapflag monster_noteleport 1" (0=Off | 1=On)	用法：「@mapflag monster_noteleport 1」（0＝關閉 | 1＝開啟）
+sys	Type "@mapflag available" to list the available mapflags.	輸入「@mapflag available」可列出可用的地圖旗標。
+sys	Invalid flag name or flag.	旗標名稱或旗標無效。
+sys	Available Flags:	可用的旗標：
+sys	Gained/lost exp will not be shown.	將不顯示獲得／失去的經驗值。
+sys	Gained/lost exp is now shown.	現在會顯示獲得／失去的經驗值。
+sys	Gained zeny will not be shown.	將不顯示獲得的 Zeny。
+sys	Gained zeny is now shown.	現在會顯示獲得的 Zeny。
+sys	Skill delay failures will not be shown.	將不顯示技能延遲失敗。
+sys	Skill delay failures are now shown.	現在會顯示技能延遲失敗。
+sys	Please enter an amount.	請輸入數量。
+sys	You must enter a player name or ID.	你必須輸入玩家名稱或編號。
+sys	Reset 'Feeling' maps.	已重設「感覺」地圖。
+sys	[ K.S Protection Inactive ]	[ 搶怪保護未啟用 ]
+sys	[ K.S Protection Active - Option: Party ]	[ 搶怪保護已啟用 - 選項：隊伍 ]
+sys	[ K.S Protection Active - Option: Self ]	[ 搶怪保護已啟用 - 選項：個人 ]
+sys	[ K.S Protection Active - Option: Guild ]	[ 搶怪保護已啟用 - 選項：公會 ]
+sys	Usage: @noks <self|party|guild>	用法：@noks <self|party|guild>
+sys	[ Map K.S Protection Active ]	[ 地圖搶怪保護已啟用 ]
+sys	[ Map K.S Protection Inactive ]	[ 地圖搶怪保護未啟用 ]
+sys	------ {*} items list of '{*}' ------	------ {*} 道具清單：「{*}」 ------
+sys	 | Equipped:	 | 已裝備：
+sys	Garment,	披風，
+sys	Left Accessory,	左飾品，
+sys	Body/Armor,	身體／鎧甲，
+sys	Right Hand,	右手，
+sys	Left Hand,	左手，
+sys	Both Hands,	雙手，
+sys	Feet,	腳部，
+sys	Right Accessory,	右飾品，
+sys	Lower Head,	下段頭飾，
+sys	Top Head,	上段頭飾，
+sys	Top/Lower Head,	上段／下段頭飾，
+sys	Mid Head,	中段頭飾，
+sys	Mid/Lower Head,	中段／下段頭飾，
+sys	Top/Mid/Lower Head,	上段／中段／下段頭飾，
+sys	 -> (pet egg, pet id: {*}, named)	 -> （寵物蛋，寵物編號：{*}，已命名）
+sys	 -> (pet egg, pet id: {*}, unnamed)	 -> （寵物蛋，寵物編號：{*}，未命名）
+sys	 -> (crafted item, creator id: {*}, star crumbs {*}, element {*})	 -> （製作道具，製作者編號：{*}，星星的角 {*}，屬性 {*}）
+sys	 -> (produced item, creator id: {*})	 -> （製造道具，製作者編號：{*}）
+sys	 -> (card(s):	 -> （卡片：
+sys	No item found in this player's {*}.	此玩家的 {*} 中找不到道具。
+sys	{*} item(s) found in {*} {*} slots.	找到 {*} 個道具，分布在 {*} 個{*}欄位中。
+sys	Please enter an item name/ID, a quantity, and a player name (usage: #delitem <player> <item_name_or_ID> <quantity>).	請輸入道具名稱／編號、數量與玩家名稱（用法：#delitem <玩家> <道具名稱或編號> <數量>）。
+sys	Returning to normal font.	已恢復一般字型。
+sys	Use @font <1-9> to change your message font.	使用 @font <1-9> 變更你的訊息字型。
+sys	Use 0 or no parameter to return to normal font.	使用 0 或不加參數可恢復一般字型。
+sys	Invalid font. Use a value from 0 to 9.	字型無效。請使用 0 到 9 的值。
+sys	Font changed.	字型已變更。
+sys	Already using this font.	已經在使用此字型。
+sys	NOTICE: If you crash with mount your LUA is outdated.	注意：如果騎乘時當機，表示你的 LUA 已過期。
+sys	You have mounted.	你已騎乘。
+sys	You have released your mount.	你已放開坐騎。
+sys	Usage: @accinfo/@accountinfo <account_id/char name>	用法：@accinfo/@accountinfo <帳號編號／角色名稱>
+sys	You may search partial name by making use of '%' in the search, ex. "@accinfo %Mario%" lists all characters whose name contains "Mario".	搜尋時可使用「%」搜尋部分名稱，例如「@accinfo %Mario%」會列出名稱含有「Mario」的所有角色。
+sys	Usage: @set <variable name> <value>	用法：@set <變數名稱> <值>
+sys	Usage: ex. "@set PoringCharVar 50"	用法：例如「@set PoringCharVar 50」
+sys	Usage: ex. "@set PoringCharVarSTR$ Super Duper String"	用法：例如「@set PoringCharVarSTR$ Super Duper String」
+sys	Usage: ex. "@set PoringCharVarSTR$" outputs its value, Super Duper String.	用法：例如「@set PoringCharVarSTR$」會輸出其值 Super Duper String。
+sys	NPC variables may not be used with @set.	NPC 變數無法與 @set 一起使用。
+sys	Instance variables may not be used with @set.	副本變數無法與 @set 一起使用。
+sys	{*} value is now: {*}	{*} 的值現在是：{*}
+sys	{*} is blank.	{*} 是空白。
+sys	Please close the cashshop before using this command.	使用此指令前請先關閉現金商城。
+sys	Quest database has been reloaded.	任務資料庫已重新載入。
+sys	Usage: {*} <permission_name>	用法：{*} <權限名稱>
+sys	-- Permission List	-- 權限清單
+sys	'{*}' is unknown permission.	「{*}」是未知的權限。
+sys	User '{*}' already possesses the '{*}' permission.	使用者「{*}」已經擁有「{*}」權限。
+sys	User '{*}' doesn't possess the '{*}' permission.	使用者「{*}」沒有「{*}」權限。
+sys	-- User '{*}' Permissions	-- 使用者「{*}」的權限
+sys	User '{*}' permissions updated successfully. The changes are temporary.	使用者「{*}」的權限已更新成功。此變更為暫時性。
+sys	Usage: @unloadnpcfile <file name>	用法：@unloadnpcfile <檔案名稱>
+sys	File unloaded. Be aware that mapflags and monsters spawned directly are not removed.	檔案已卸載。請注意，地圖旗標以及直接生成的魔物不會被移除。
+sys	File not found.	找不到檔案。
+sys	Charcommand failed (usage: {*}<command> <char name> <parameters>).	角色指令失敗（用法：{*}<指令> <角色名稱> <參數>）。
+sys	{*} failed. Player not found.	{*} 失敗。找不到玩家。
+sys	Unknown Cart (usage: {*} <0-{*}>).	未知的手推車（用法：{*} <0-{*}>）。
+sys	You do not possess a cart to be removed	你沒有可移除的手推車
+sys	Cart Added.	已新增手推車。
+sys	You can't use commands while dead.	死亡時無法使用指令。
+sys	Your storage was cleaned.	你的倉庫已清空。
+sys	Your guild storage was cleaned.	你的公會倉庫已清空。
+sys	You do not have a cart to be cleaned.	你沒有可清空的手推車。
+sys	Your cart was cleaned.	你的手推車已清空。
+sys	-- Displaying first {*} partial matches:	-- 顯示前 {*} 筆部分符合的結果：
+sys	Unknown channel (usage: {*} <#channel_name>).	未知的頻道（用法：{*} <#頻道名稱>）。
+sys	Unknown channel '{*}' (usage: {*} <#channel_name>).	未知的頻道「{*}」（用法：{*} <#頻道名稱>）。
+sys	Channel '{*}' is password-protected (usage: {*} <#channel_name> <password>).	頻道「{*}」有密碼保護（用法：{*} <#頻道名稱> <密碼>）。
+sys	You're not in that channel (use '@join <#channel_name>').	你不在該頻道中（請使用「@join <#頻道名稱>」）。
+sys	You're now in the '{*}' channel.	你現在在「{*}」頻道中。
+sys	Channel name must start with '#'.	頻道名稱必須以「#」開頭。
+sys	Channel length must be between 3 and {*}.	頻道名稱長度必須介於 3 到 {*} 之間。
+sys	Channel '{*}' is not available.	頻道「{*}」無法使用。
+sys	Channel password may not contain spaces.	頻道密碼不可包含空格。
+sys	- #{*} ({*} users)	- #{*}（{*} 位使用者）
+sys	---- Public Channels ----	---- 公開頻道 ----
+sys	Unknown color '{*}'.	未知的顏色「{*}」。
+sys	You're not the owner of channel '{*}'.	你不是頻道「{*}」的擁有者。
+sys	'{*}' channel color updated to '{*}'.	「{*}」頻道顏色已更新為「{*}」。
+sys	---- Available options:	---- 可用的選項：
+sys	* {*} create <#channel_name> <channel_password>	* {*} create <#頻道名稱> <頻道密碼>
+sys	-- Creates a new channel.	-- 建立新頻道。
+sys	* {*} list	{keep}
+sys	-- Lists all public channels.	-- 列出所有公開頻道。
+sys	* {*} list colors	{keep}
+sys	-- Lists all available colors for custom channels.	-- 列出自訂頻道所有可用的顏色。
+sys	* {*} setcolor <#channel_name> <color_name>	* {*} setcolor <#頻道名稱> <顏色名稱>
+sys	-- Changes channel text to the specified color (channel owners only).	-- 將頻道文字變更為指定的顏色（僅限頻道擁有者）。
+sys	* {*} leave <#channel_name>	* {*} leave <#頻道名稱>
+sys	-- Leaves the specified channel.	-- 離開指定的頻道。
+sys	You're not part of the '{*}' channel.	你不在「{*}」頻道中。
+sys	You've left the '{*}' channel.	你已離開「{*}」頻道。
+sys	* {*} bindto <#channel_name>	* {*} bindto <#頻道名稱>
+sys	-- Binds your global chat to the specified channel, sending all global messages to that channel.	-- 將你的全域聊天綁定到指定的頻道，所有全域訊息都會傳送到該頻道。
+sys	* {*} unbind	{keep}
+sys	-- Unbinds your global chat from the attached channel, if any.	-- 解除你的全域聊天與已綁定頻道的綁定（若有）。
+sys	Your global chat is now binded to the '{*}' channel.	你的全域聊天現在已綁定到「{*}」頻道。
+sys	Your global chat is not binded to any channel.	你的全域聊天沒有綁定到任何頻道。
+sys	Your global chat is now unbinded from the '#{*}' channel.	你的全域聊天現在已與「#{*}」頻道解除綁定。
+sys	You're already in the '{*}' channel.	你已經在「{*}」頻道中。
+sys	You're now in the '#{*}' channel for '{*}'.	你現在在「#{*}」頻道中，對象為「{*}」。
+sys	Channel password can't be over {*} characters.	頻道密碼不可超過 {*} 個字元。
+sys	Player '{*}' is banned from the '{*}' channel.	玩家「{*}」已被「{*}」頻道封禁。
+sys	You're currently banned from the '{*}' channel.	你目前被「{*}」頻道封禁。
+sys	Channel '{*}' contains no banned players.	頻道「{*}」沒有被封禁的玩家。
+sys	Player '{*}' is not banned from this channel.	玩家「{*}」沒有被此頻道封禁。
+sys	Player '{*}' is unbanned from the '{*}' channel.	玩家「{*}」已被「{*}」頻道解除封禁。
+sys	Cleared all bans from the '{*}' channel.	已清除「{*}」頻道的所有封禁。
+sys	---- '#{*}' Ban List:	---- 「#{*}」封禁清單：
+sys	---- Available Colors ----	---- 可用的顏色 ----
+sys	You need to input an option.	你必須輸入選項。
+sys	Unknown channel option '{*}'.	未知的頻道選項「{*}」。
+sys	Channel '{*}' deleted.	頻道「{*}」已刪除。
+sys	Option '{*}' is already enabled (use '@channel setopt {*} 0' to disable).	選項「{*}」已經啟用（使用「@channel setopt {*} 0」可停用）。
+sys	Option '{*}' is enabled for channel '#{*}'.	選項「{*}」已在頻道「#{*}」啟用。
+sys	Value '{*}' for option '{*}' is out of range (limit 0-10).	值「{*}」超出選項「{*}」的範圍（限制 0-10）。
+sys	Option '{*}' is enabled for channel '#{*}' at {*} seconds.	選項「{*}」已在頻道「#{*}」啟用，間隔 {*} 秒。
+sys	Option '{*}' is disabled for channel '#{*}'.	選項「{*}」已在頻道「#{*}」停用。
+sys	Color set to '{*}'.	顏色已設定為「{*}」。
+sys	You're talking too fast!	你說話太快了！
+sys	* {*} ban <#channel_name> <player>	* {*} ban <#頻道名稱> <玩家>
+sys	-- Bans the specified player from the channel.	-- 將指定的玩家從頻道封禁。
+sys	* {*} banlist <#channel_name>	* {*} banlist <#頻道名稱>
+sys	-- Lists all players banned from the specified channel.	-- 列出指定頻道中所有被封禁的玩家。
+sys	* {*} unban <#channel_name> <player>	* {*} unban <#頻道名稱> <玩家>
+sys	-- Unbans the specified player from the channel.	-- 將指定的玩家從頻道解除封禁。
+sys	* {*} setopt <#channel_name> <option> <value>	* {*} setopt <#頻道名稱> <選項> <值>
+sys	-- Sets an option and value for the specified channel.	-- 為指定的頻道設定選項與值。
+sys	Ban failed for player '{*}'.	封禁玩家「{*}」失敗。
+sys	Player '{*}' is already banned from this channel.	玩家「{*}」已經被此頻道封禁。
+sys	Input the number of seconds (0-10) for the '{*}' option.	請輸入「{*}」選項的秒數（0-10）。
+sys	* {*} unbanall <#channel_name>	* {*} unbanall <#頻道名稱>
+sys	-- Clears all bans from the specified channel.	-- 清除指定頻道的所有封禁。
+sys	* {*} delete <#channel_name>	* {*} delete <#頻道名稱>
+sys	-- Destroys the specified channel.	-- 刪除指定的頻道。
+sys	* {*} list mine	{keep}
+sys	-- Lists all channels you have joined.	-- 列出你已加入的所有頻道。
+sys	* {*} join <#channel_name> <channel_password>	* {*} join <#頻道名稱> <頻道密碼>
+sys	-- Joins the specified channel.	-- 加入指定的頻道。
+sys	---- My Channels ----	---- 我的頻道 ----
+sys	You have not joined any channels.	你尚未加入任何頻道。
+sys	Please enter a valid effect id in the range from {*} to {*}.	請輸入範圍從 {*} 到 {*} 的有效效果編號。
+sys	Party share level range has been changed successfully.	隊伍共享等級範圍已成功變更。
+sys	Failed to update configuration. Character server is offline.	更新設定失敗。角色伺服器已離線。
+sys	Item type not found.	找不到道具類型。
+sys	You're already autolooting this item type.	你已經在自動拾取這個道具類型了。
+sys	Your autoloottype list has all item types. You can remove some items with @autoloottype -<type name or ID>.	你的自動拾取類型清單已包含所有道具類型。你可以用 @autoloottype -<類型名稱或編號> 移除部分類型。
+sys	Autolooting item type: '{*}' {{*}}	自動拾取道具類型：「{*}」{{*}}
+sys	You're currently not autolooting this item type.	你目前沒有自動拾取這個道具類型。
+sys	Removed item type: '{*}' {{*}} from your autoloottype list.	已將道具類型「{*}」{{*}} 從你的自動拾取類型清單移除。
+sys	To add an item type to the list, use "@aloottype +<type name or ID>". To remove an item type, use "@aloottype -<type name or ID>".	要新增道具類型到清單，請使用「@aloottype +<類型名稱或編號>」。要移除道具類型，請使用「@aloottype -<類型名稱或編號>」。
+sys	Type List: healing = 0, usable = 2, etc = 3, armor = 4, weapon = 5, card = 6, petegg = 7, petarmor = 8, ammo = 10	類型清單：healing = 0, usable = 2, etc = 3, armor = 4, weapon = 5, card = 6, petegg = 7, petarmor = 8, ammo = 10
+sys	"@aloottype reset" will clear your autoloottype list.	「@aloottype reset」會清空你的自動拾取類型清單。
+sys	Your autoloottype list is empty.	你的自動拾取類型清單是空的。
+sys	Item types on your autoloottype list:	你的自動拾取類型清單內容：
+sys	Your autoloottype list has been reset.	你的自動拾取類型清單已重設。
+sys	Usage: @dropall {<type>}	用法：@dropall {<類型>}
+sys	Type List: (default) all = -1, healing = 0, usable = 2, etc = 3, armor = 4, weapon = 5, card = 6, petegg = 7, petarmor = 8, ammo = 10	類型清單：（預設）all = -1, healing = 0, usable = 2, etc = 3, armor = 4, weapon = 5, card = 6, petegg = 7, petarmor = 8, ammo = 10
+sys	{*} items are dropped ({*} skipped)!	已丟棄 {*} 個道具（略過 {*} 個）！
+sys	You can't withdraw that much money	你無法提領這麼多 Zeny
+sys	Banking is disabled	銀行已停用
+sys	Roulette is disabled	輪盤已停用
+sys	You cannot create a guild because you are in a clan.	你屬於氏族，無法建立公會。
+sys	Please enter a clan name/ID (usage: @clanspy <clan_name/ID>).	請輸入氏族名稱／編號（用法：@clanspy <氏族名稱／編號>）。
+sys	No longer spying on the {*} clan.	已不再監聽 {*} 氏族。
+sys	Spying on the {*} clan.	正在監聽 {*} 氏族。
+sys	Incorrect clan name/ID.	氏族名稱／編號錯誤。
+sys	You've entered a PK Zone.	你進入了 PK 區域。
+sys	You've entered a PK Zone (safe until level {*}).	你進入了 PK 區域（等級 {*} 以前安全）。
+sys	Usage: {*} <quest ID>	用法：{*} <任務編號>
+sys	Quest {*} not found in DB.	資料庫中找不到任務 {*}。
+sys	Character already has quest {*}.	角色已經有任務 {*}。
+sys	Character doesn't have quest {*}.	角色沒有任務 {*}。
+sys	Checkquest value for quest {*}	任務 {*} 的 Checkquest 值
+sys	>    HAVEQUEST : {*}	>    HAVEQUEST：{*}
+sys	>    HUNTING   : {*}	>    HUNTING  ：{*}
+sys	>    PLAYTIME  : {*}	>    PLAYTIME ：{*}
+sys	Currently in WoE hours, unable to delegate Guild leader	目前為攻城戰時段，無法轉讓公會會長
+sys	You have to wait for a while before delegating a new Guild leader	你必須稍待片刻才能轉讓新的公會會長
+sys	Reset 'Hatred' monsters.	已重設「憎惡」魔物。
+sys	Usage: {*} <fame points>.	用法：{*} <名聲點數>。
+sys	Cannot add fame to class '{*}'.	無法對職業類別「{*}」增加名聲。
+sys	{*} points were added to '{*}'.	已增加 {*} 點給「{*}」。
+sys	Please enter a position and an amount (usage: @grade <equip position> <+/- amount>).	請輸入部位與數量（用法：@grade <裝備部位> <+/- 數量>）。
+sys	{*} items have been graded.	已提升 {*} 個道具的等級。
+sys	{*}: Shadow Armor	{*}：影子鎧甲
+sys	{*}: Shadow Weapon	{*}：影子武器
+sys	{*}: Shadow Shield	{*}：影子盾牌
+sys	{*}: Shadow Shoes	{*}：影子鞋子
+sys	{*}: Shadow Right Accessory	{*}：影子右飾品
+sys	{*}: Shadow Left Accessory	{*}：影子左飾品
+sys	Please enter the position, the slot number and the card ID (usage: @setcard <equip position> <slot> <card_id>).	請輸入部位、欄位編號與卡片編號（用法：@setcard <裝備部位> <欄位> <卡片編號>）。
+sys	You are not wearing any equipment in this position.	你在此部位沒有穿戴任何裝備。
+sys	The item type must be a card or enchant.	道具類型必須是卡片或附魔。
+sys	Invalid card ID.	卡片編號無效。
+sys	Invalid position.	部位無效。
+sys	Invalid slot number.	欄位編號無效。
+sys	You do not have a cart.	你沒有手推車。
+sys	Usage: @stockall {<type>}	用法：@stockall {<類型>}
+sys	{*} items are transferred ({*} skipped)!	已轉移 {*} 個道具（略過 {*} 個）！
+sys	Log configuration has been reloaded.	日誌設定已重新載入。
+sys	Found skill '{*}', unblocking...	找到技能「{*}」，正在解除封鎖……
+sys	Macro detection has been started on {*} players.	已對 {*} 位玩家開始偵測外掛巨集。
+sys	Appearance changed to default.	外觀已變更為預設。
+sys	Appearance is already set to default.	外觀已經是預設。

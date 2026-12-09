@@ -1,0 +1,709 @@
+# twro-text-all: npctalk / unittalk / mapannounce / announce / areaannounce / dispbottom / message / showscript / waitingroom text (tools/twro_text_prepare.py)
+# source: upstream/rathena/npc/re/quests/quests_17_2.txt
+# source: upstream/rathena/npc/re/quests/quests_18.txt
+# source: upstream/rathena/npc/re/quests/quests_dungeons_200.txt
+# source: upstream/rathena/npc/re/quests/quests_eclage.txt
+# source: upstream/rathena/npc/re/quests/quests_malangdo.txt
+# source: upstream/rathena/npc/re/quests/quests_malaya.txt
+# source: upstream/rathena/npc/re/quests/quests_mora.txt
+# source: upstream/rathena/npc/re/quests/quests_rockridge.txt
+talk	What? Now?	什麼？現在嗎？
+talk	What's this...! Ugh...,	這是什麼……！嗚……
+talk	Get knocked out, bastard!	給我倒下吧，混蛋！
+talk	Rookie : Then I'll be back!	小蟲：那我去去就回！
+talk	Sounds troublesome.	聽起來很麻煩。
+talk	Unusual signal?	異常的訊號？
+talk	Rookie: Did you call me?	小蟲：你叫我嗎？
+talk	Est: That was quicker than I thought.	艾絲特：比我想的還要快呢。
+talk	Rookie: So it's a place name, huh?	小蟲：所以是個地名啊？
+talk	Est: A place name.	艾絲特：是地名。
+talk	The meeting has ended.	會議結束了。
+talk	Don't forget to take it with you.	別忘了帶著它。
+talk	It's strange to be greeting each other like this when we're going together.	明明要一起去，卻還這樣互相道別，感覺怪怪的。
+talk	I'll get going.	我先走了。
+talk	You don't have to worry. This place is well guarded.	不用擔心，這裡戒備森嚴。
+talk	We're on 24-hour surveillance.	我們二十四小時監控。
+talk	Rest assured. The dolls can monitor without even blinking their eyes.	請放心，人偶連眼睛都不用眨就能監視。
+talk	Why does it take so long to search? Let us in. I can find it faster.	搜索怎麼這麼久？讓我們進去吧，我找得比較快。
+talk	We're experts in this field.	這方面我們是專家。
+talk	Time goes by while we're standing in here.	我們站在這裡的時間也一直在流逝。
+talk	If this goes wrong, I'll hold you responsible!	要是出了差錯，我唯你是問！
+talk	We also have that procedure! You're interrupting the operation!	我們也有那套程序！你在妨礙行動！
+talk	It's not a ghost, it's just a conspiracy around the mansion!	那不是幽靈，只是這棟宅邸周圍的陰謀而已！
+talk	It's a ghost. It has to be a ghost!	是幽靈，一定是幽靈！
+talk	There's something. That's terrifying. I'm excited!	有東西。好可怕。我好興奮！
+talk	Is there a something?	有什麼東西嗎？
+talk	Is Gonie just a simple force? It's too cold to losses in the midst of this.	高尼只是個單純的戰力嗎？在這種時候少了他也太冷血了。
+talk	He's still alive. That's what my guts tell me!	他還活著，我的直覺是這麼告訴我的！
+talk	Let's go in there quickly and find him. The adventurer is here too, we can find him faster!	我們快點進去找他吧。冒險家也在，一定能更快找到他！
+talk	No! How! You may not even know the dangers that lurks in their management!	不行！怎麼可以！你搞不好根本不知道他們的管理裡潛藏著什麼危險！
+talk	A lot of people saw it.	很多人都看到了。
+talk	You've only been fooled.	你只是被騙了而已。
+talk	Hair... there's a possibility. It doesn't match anything in the bathhouse.	頭髮……有可能。但和澡堂裡的任何東西都對不上。
+talk	What are you talking about now?	你現在在說什麼？
+talk	There's an automatic doll here that can think.	這裡有會思考的自動人偶。
+talk	They fought amongst themselves, and then they suddenly.	他們起了內訌，然後突然就……
+talk	Yeah, that's right. We'll look for Gonie. You'd better stay here.	嗯，沒錯。我們去找高尼，你最好留在這裡。
+talk	Leave it to me.	交給我吧。
+talk	Roger!	收到！
+talk	Got it!	知道了！
+talk	I clean often, but there are many of them.	我常常打掃，但是它們實在太多了。
+talk	Evil intruders. The intruders destroyed many facilities, even some of us were destroyed. We're restoring everything.	邪惡的入侵者。入侵者破壞了許多設施，連我們之中也有人被毀壞。我們正在修復一切。
+talk	Maybe it's done!	說不定完成了！
+talk	I wouldn't lie to you.	我才不會騙你。
+talk	So what is it?	所以那是什麼？
+talk	It looks exactly like you.	和你長得一模一樣。
+talk	Oh, that's right! He also told me to go to the lake too!	啊，對了！他也叫我去湖邊！
+talk	You lied to me...	你騙了我……
+talk	Ha. Yeah. I'm amazing.	哈，沒錯，我真厲害。
+talk	Maybe it's a Racoon.	說不定是浣熊。
+talk	Yeah, let's drive it away!	好，把牠趕走吧！
+talk	I never thought I'd use a trap here. I'm glad I brought it.	沒想到會在這裡用到陷阱，幸好有帶來。
+talk	I've seen it all before.	這些我都看過了。
+talk	{*} : This must be the place. The cold air started to flow when the trap was set. Let's move to the next location.	{*}：應該就是這裡了。陷阱設好後冷空氣就開始流動了。我們前往下一個地點吧。
+talk	{*} : I set the trap where Lucky asked me too. Let's move to the next location.	{*}：我在洛基拜託的地方設好陷阱了。我們前往下一個地點吧。
+talk	{*} : I set the trap securely in the marked position. Let's move to the next location.	{*}：我把陷阱穩穩地設在標記的位置了。我們前往下一個地點吧。
+talk	{*} : I've finally set all the traps securely. Where should I go now?	{*}：我終於把所有陷阱都設置妥當了。接下來該去哪裡？
+talk	Adventurer, have you set up all the traps? It already started over there. Hurry and go.	冒險家，你把陷阱都設好了嗎？那邊已經開始了，快點過去吧。
+talk	Lucky...?	洛基……？
+talk	Who's real?	誰才是真的？
+talk	This is Lucky. Right.	這個才是洛基，對吧。
+talk	Of course it's me!	當然是我！
+talk	You, I told you to stop readying spy novels, right?	你啊，我不是叫你別再看間諜小說了嗎？
+talk	Lucky, you'd better stand back a little. I think I'll get confused when you get too close with it.	洛基，你最好退後一點。你和它靠太近的話，我會搞混的。
+talk	Hey, Lucky. Gonie doesn't even know the code. What should we do?	喂，洛基。高尼連暗號都不知道，怎麼辦？
+talk	Doesn't the left one looks like Gonie? He looks like he's having a hard time?	左邊那個不是很像高尼嗎？他看起來好像很辛苦？
+talk	Gonie is obviously the one on the right. Look at those eyes.	高尼明明就是右邊那個。你看那眼神。
+talk	Of course it's me.	當然是我。
+talk	Denny, Magenta. Hold the fake firmly.	丹尼、克力斯，把冒牌貨抓緊。
+talk	What's wrong with you? Let go of me! That's the fake!	你們怎麼了？放開我！那個才是假的！
+talk	Reveal who you are! You villain!!!	說出你的真面目！你這個壞蛋！！！
+talk	You're more like a villain, Cyan...	你才比較像壞蛋吧，小倫……
+talk	Who's hurting who? I don't you don't know the situation you're in.	是誰在傷害誰啊？你大概還搞不清楚自己的處境。
+talk	But how can do it nicely!	可是這樣怎麼可能好好處理！
+talk	Sigh~ I'm not curious at all~	唉～我一點也不好奇～
+talk	I guess everyone learn such cliche lines from somewhere. It's all the same.	大家大概都是從哪裡學來這種老套台詞的吧，全都一個樣。
+talk	I'd like to know where's the place. So I can turn it to ashes.	我想知道那是什麼地方，好把它燒成灰燼。
+talk	Oh no... even an automatic doll...	糟了……連自動人偶都……
+talk	By the way, where is the East Sea? I've never heard of it.	話說回來，東海在哪裡？我從來沒聽過。
+talk	Oh, she's not a princess. Her name is Princess	啊，她不是公主，她的名字叫公主。
+talk	You're right. Shrine should be able to find it.	沒錯，紳士應該找得到。
+talk	The name fits you.	這名字很適合你。
+talk	Really? Do I really look like a strong being that can support everything?	真的嗎？我真的看起來像能撐起一切的強大存在嗎？
+talk	... that's what you meant?	……你是這個意思嗎？
+talk	... that's what it means.	……就是這個意思。
+talk	What's that supposed to mean?	那是什麼意思？
+talk	Does that make any sense?	這說得通嗎？
+talk	Well, I've never heard of that logic before.	嗯，我從沒聽過這種邏輯。
+talk	It is illegal extortion to acquire real estate of an object whose intention cannot be expressed.	向無法表達意願的對象取得不動產，屬於非法勒索。
+talk	Wait, is my common sense weird? Is that normal?	等等，是我的常識怪怪的嗎？這樣算正常嗎？
+talk	That sounds plausible, but it's weird if you listen to it carefully. Did you force Varmundt to adopt you?	聽起來好像有道理，但仔細聽就很奇怪。你是不是逼霸肋門德收養你？
+talk	I think... so?	我想……是這樣吧？
+talk	Real state is scary.	不動產好可怕。
+talk	People like us should just follow the law.	像我們這種人，乖乖守法就好。
+talk	Why do you keep taking the master's property.	你為什麼一直拿主人的財產？
+talk	There's no logic to your argument and there's no argument to be made out of it.	你的論點毫無邏輯，根本談不上什麼論點。
+talk	Woah... this atmosphere...	哇……這個氣氛……
+talk	I suddenly feel nervous.	我突然緊張起來了。
+talk	Why are you looking at us like that?	你為什麼那樣看著我們？
+talk	As expected...	果然……
+talk	Why aren't we receiving any?	為什麼我們都沒收到？
+talk	Thank you for your helping us find Gonie, adventurer.	謝謝你幫我們找到高尼，冒險家。
+talk	Beep- Are you lost?	嗶——你迷路了嗎？
+talk	{*} : I know that!	{*}：我知道！
+talk	{*} : I'm so eager to...	{*}：我真想要……
+talk	{*} : She said there's an emergency key over here... {*}	{*}：她說這附近有緊急鑰匙……{*}
+talk	{*} : I've found it!!!	{*}：找到了！！！
+talk	{*} : Let's go find the other emergency key.	{*}：我們去找其他的緊急鑰匙吧。
+talk	{*} : Now that you've found all the emergency keys, let's go open the locked door.	{*}：既然緊急鑰匙都找齊了，我們去打開上鎖的門吧。
+talk	I put three emergency keys in the lock and the door opened.	我把三把緊急鑰匙插進鎖孔，門就開了。
+talk	Emergency door opening.	緊急門開啟中。
+talk	Emergency Level 1.	緊急等級一。
+talk	Priority is life protection.	以保護生命為優先。
+talk	If a person is found injured, please check the signs of life and conduct a quick rescue operation.	發現有人受傷時，請確認生命跡象並迅速進行救援。
+talk	{*} : Let's see... What's worth using as the body...	{*}：我想想……什麼東西適合當身體呢……
+talk	{*} : I can't see anything suitable. Let's look again.	{*}：沒看到合適的東西，再找找看吧。
+talk	{*} : Looks like it can be used as a body. I'll take it. Let's look for the arms next.	{*}：這個看起來可以當身體，我拿走了。接下來去找手臂吧。
+talk	{*} : I already found something useful for the body. Now, let's go find an arm.	{*}：我已經找到可以當身體的東西了。現在去找手臂吧。
+talk	{*} : I shouldn't touch these kind things.	{*}：這種東西還是別碰比較好。
+talk	{*} : Arm... arm... I wonder which is suitable...	{*}：手臂……手臂……不知道哪個適合……
+talk	{*} : Is this good enough for the arm? Will it be okay? Let's just take it for now. Now all we have to do is find a leg.	{*}：這個拿來當手臂夠用嗎？應該可以吧？先拿走再說。現在只剩腿要找了。
+talk	{*} : I already found something useful for the arm. Now, let's go find a leg.	{*}：我已經找到可以當手臂的東西了。現在去找腿吧。
+talk	{*} : I'll just keep it pile up like this.	{*}：我就先這樣堆著吧。
+talk	{*} : Would he be satisfied with a leg like this? Let's go back.	{*}：這樣的腿他會滿意嗎？我們回去吧。
+talk	{*} : I already found everything. Let's go back.	{*}：我已經全部找齊了，我們回去吧。
+talk	{*} : Isn't this dangerous?	{*}：這樣不會很危險嗎？
+talk	(��_��?) �� Loading..	{keep}
+talk	Cleaning Robot �� : Communication is in progress for user recognition.	掃地機器人：正在進行使用者辨識通訊。
+talk	(��_��*) �� Connect !!	{keep}
+talk	Cleaning Robot �� : Unauthorized user. Communication terminated.	掃地機器人：未授權的使用者。通訊中斷。
+talk	Cleaning Robot �� : User authorized. Nice to meet you.	掃地機器人：使用者已授權。很高興認識您。
+talk	��(^��^)��Cleaning..	{keep}
+talk	��(X_X)��	{keep}
+talk	(-_-a);;;	{keep}
+talk	�Ѣ� �Ѣ��� �Ѣ�	{keep}
+talk	(�á��)������������	{keep}
+talk	(�á��)/	{keep}
+talk	��(^��^)�� Power..	{keep}
+talk	(�á��)~��	{keep}
+talk	��(^��^)�� Cleaning..	{keep}
+talk	(��_��). .(��_��). .(zZzZ)	{keep}
+talk	(��^��) OTL ..	{keep}
+talk	��(^��^)�ѥΡ�=��	{keep}
+talk	(�ܨ���)	{keep}
+talk	(�ۥ���)	{keep}
+talk	(�ݥ���)	{keep}
+talk	(*'��'*)b	{keep}
+talk	Kitty : ...	喵星人：……
+talk	Kitty : Tweet.	喵星人：啾。
+talk	Kitty : Cluck.	喵星人：咕咕。
+talk	Haha, the past.	哈哈，往事了。
+talk	No! I'll receive my next orders soon!	不行！我馬上就會收到下一道命令了！
+talk	Hey! Can't you hear me?!	喂！你聽不見我說話嗎？！
+talk	Sweety, you always talk like that~	親愛的，你每次都這樣說～
+talk	Elyumina : If I had, I wouldn't have been caught.	愛魯梅納：要是我有的話，就不會被抓了。
+talk	Lazy : The angry context is a bit weird. Are you sure you're okay?	雷基：生氣的語氣有點怪怪的，你真的沒事嗎？
+talk	Elyumina : I just realized, My way of thinking is wrong. This guy called Varmundt isn't he amazing?	愛魯梅納：我剛剛才發現，我的想法錯了。那個叫霸肋門德的傢伙，是不是很了不起？
+talk	Rookie : I don't know how I ended up with these two people.	小蟲：我也不知道怎麼會跟這兩個人混在一起。
+talk	Lazy : Um, it's a little hard to breathe here.	雷基：呃，這裡有點喘不過氣。
+talk	Elyumina : No, I didn't do it because I wanted to make contact. I'm telling you that's true.	愛魯梅納：不，我不是因為想接觸才那樣做的。我說的是真的。
+talk	Lazy : Well, it's a pleasant talk. But, you're not in a situation like that at all, are you?	雷基：嗯，聊得很愉快。不過你現在的處境根本不是這樣吧？
+talk	Lazy : Yeah, She still looks line an Illusion, but slightly different from the Illusion. Just slightly.	雷基：對，她看起來還是像幻影，但和幻影有一點點不一樣，只有一點點。
+talk	Elyumina : It's slightly...... can you please not lump me as the same category as those idiots?	愛魯梅納：只有一點點……你可以別把我和那些笨蛋歸為同一類嗎？
+talk	Rookie : Ah, Mina is so weak, I can't get used to it~!	小蟲：啊，梅納這麼軟弱，我實在不習慣～！
+talk	Elyumina : I think I'm a bit better now. It doesn't matter what happen to you when you're hated like this......	愛魯梅納：我覺得好一點了。被討厭成這樣，你發生什麼事都無所謂了……
+talk	Lazy : I've never seen Ms. Criminal Scientist so depressed before.	雷基：我從沒看過犯罪科學家小姐這麼消沉。
+talk	......Rookie, it's Rookie.	……小蟲，是小蟲。
+talk	What about me? Are you not thanking me?	那我呢？你不謝謝我嗎？
+talk	Rookie : I'm a sinner for letting you suffer alone. We should have went there too.	小蟲：讓你一個人受苦，是我的罪過。我們也該一起去的。
+talk	Lazy : I'm not in charge of combat. So, adventurer, do you have a favor to ask?	雷基：我不負責戰鬥。所以，冒險家，你有事想拜託嗎？
+talk	{*} : Mini Elly: Please take it out of the bag and put it on top of my head.	{*}：迷你愛麗：請從袋子裡拿出來，放在我的頭上。
+talk	Speaker: If we don't act now, the future of Arunafeltz will be in disarray!	演說者：如果現在不行動，阿盧納貝茲的未來將會一片混亂！
+talk	What is it?	那是什麼？
+talk	Who is it?	是誰？
+talk	Drag it out!	把他拖出來！
+talk	I've never seen them before. Who on earth are they?	我從沒見過他們。到底是什麼人？
+talk	Correct!	沒錯！
+talk	Hey, what are you, a native!	喂，你是什麼東西，原住民嗎！
+talk	Isn't it strange that there's a need to distinguish that?	還需要特地區分這個，不是很奇怪嗎？
+talk	What's your deal again!	你又是怎樣！
+talk	This guy doesn't have an answer.	這傢伙答不出來。
+talk	Hey, words are nice, but with people continuing to get hurt and taken to the hospital, do you think just talking will solve anything?	喂，話說得好聽，但現在不斷有人受傷、被送進醫院，你覺得光靠說話能解決什麼嗎？
+talk	Whose fault is that?	那是誰的錯？
+talk	You see, I've seen it before. When there's a fight, is it just a battlefield, or sometimes are immigrants the only targets?	你看，我以前就見過了。一打起來，只是單純的戰場，還是有時候只有移民會被當成目標？
+talk	I heard it was because the indigenous kids were beaten up before and then they retaliated.	我聽說是因為原住民的孩子先前被打，後來才反擊的。
+talk	It's wrong to use violence against people in the first place!	一開始就不該對人動手！
+talk	They must have done something wrong.	他們一定做錯了什麼。
+talk	I really dislike hearing the phrase 'they must have done something wrong.' What exactly does 'something wrong' mean?	我真的很討厭聽到「他們一定做錯了什麼」這句話。所謂「做錯了什麼」到底是指什麼？
+talk	Telling victims they have a reason to be victimized is wrong!	對受害者說他們活該被害，是不對的！
+talk	This is trouble...	這下麻煩了……
+talk	{*} : Mini Elly: It seems like there's someone here who doesn't quite fit in.	{*}：迷你愛麗：這裡好像有個格格不入的人。
+talk	How do I supposed to know that? You're a joke.	我哪知道啊？你真是個笑話。
+talk	What? Is there anything this guy can't say?	什麼？這傢伙有什麼話是不敢說的嗎？
+talk	Why are you fighting with him?	你為什麼要跟他吵？
+talk	They say fighting is for the ignorant.	都說吵架是無知的人才做的事。
+talk	Sounds like a good fit, right?	聽起來很合適，對吧？
+talk	This guy?	這傢伙？
+talk	Ah, fists are flying, fists are flying. Just try hitting me.	啊，拳頭飛過來了，拳頭飛過來了。有種就來打我啊。
+talk	What's going on here?	這裡是怎麼回事？
+talk	Oops...	糟糕……
+talk	That's nonsense, it's probably just a tourist gimmick.	胡說八道，大概只是觀光噱頭吧。
+talk	There are always those who boast about such things.	總是有人愛吹噓這種事。
+talk	Ah, before it becomes troublesome, let's bail.	啊，趁事情還沒變麻煩，我們閃人吧。
+talk	I hope I never have to see your face again.	希望我再也不用見到你的臉。
+talk	I should probably just go home...	我還是回家好了……
+talk	{*} : Mini Elly: Are you just going to let this slide like water under the bridge?	{*}：迷你愛麗：你就打算這樣讓它過去，當作什麼事都沒發生嗎？
+talk	{*} : Mini Elly: I'm curious about something.	{*}：迷你愛麗：我有件事很在意。
+talk	Junok: Adventurer?	朱洛：冒險家？
+talk	Junok: ?	朱洛：？
+talk	Guard: Weak and uncoordinated for the purpose of breaking in.	保安隊員：想闖進來，卻又弱又沒有默契。
+talk	{*} : Mini Elly: breaking in?	{*}：迷你愛麗：闖進來？
+talk	{*} : Mini Elly: Isn't it suspicious even to the guest's ears?	{*}：迷你愛麗：就連客人聽了，也覺得可疑吧？
+talk	Rookie Guard: Intruders to the west of the temple!	新進保安隊員：神殿西側有入侵者！
+talk	Junok: Did you know each other?	朱洛：你們認識嗎？
+talk	Guard Gala: Unilaterally.	保安隊員 加拉：單方面的。
+talk	Hmph.	哼。
+talk	Darn it.	可惡。
+talk	Guard Galla: Detain those individuals for now. They must be newcomers.	保安隊員 加拉：先把那些人扣留起來。他們一定是新來的。
+talk	Guard Chive: Understood.	保安隊員 柴依夫：了解。
+talk	Guard Iz: Priest, please don't step forward!	保安隊員 伊茲：神官大人，請不要上前！
+talk	Guard Karlsoth: Put down your weapons!	保安隊員 卡爾索斯：放下武器！
+talk	Hold on!! Hey!	等一下！！喂！
+talk	Sigh~ If only everyone would stop fighting for once...	唉～要是大家能停止爭吵就好了……
+talk	Just thinking about it makes my head ache.	光是想到就頭痛。
+talk	Hey, cut it out!	喂，住手！
+talk	Discrimination is no joke!	歧視可不是開玩笑的！
+talk	My son Maram will help with the task I asked earlier.	我兒子馬藍會協助處理我剛才拜託的事。
+talk	We don't know much about the situation of people coming to the temple.	我們對前來神殿的人的狀況所知不多。
+talk	Give us some information~	給我們一些情報吧～
+talk	Oh no!!! Wait a moment!	糟了！！！等一下！
+talk	Could we hear more details about this?	這件事可以讓我們聽聽更詳細的情形嗎？
+talk	High Priestess Niren!!!!	尼樂研大神官！！！！
+talk	Unbelievable...	難以置信……
+talk	Oh my...!	天啊……！
+talk	What? I don't know!	什麼？我不知道！
+talk	Suspicious?	可疑？
+talk	Just leave it to me.	交給我就好。
+talk	Why are they like that...	他們為什麼會那樣……
+talk	It's already been 5 minutes, hasn't it?	已經過了五分鐘了吧？
+talk	What a surprise!	真是嚇我一跳！
+talk	Please wait just a moment.	請稍等一下。
+talk	Oh!	喔！
+talk	Hahaha!	哈哈哈！
+talk	{*} : Where did Mini Elly go?	{*}：迷你愛麗跑去哪了？
+talk	Sorry.	抱歉。
+talk	No items?	沒有道具嗎？
+talk	I'll return it.	我會還回去的。
+talk	What are you implying!	你是什麼意思！
+talk	This is bad!	這下糟了！
+talk	Please wait a moment.	請稍等一下。
+talk	What is this!	這是什麼！
+talk	Calm down, Miriam.	冷靜點，米麗安。
+talk	This is reality.	這就是現實。
+talk	You're right.	你說得對。
+talk	Forget it!	算了！
+talk	Oh!!!! That's it!!!!	喔！！！！就是這個！！！！
+talk	Even if they couldn't survive without our help...	就算他們沒有我們的幫助就活不下去……
+talk	To prevent those children from experiencing the same suffering as me.	為了不讓那些孩子經歷和我一樣的痛苦。
+talk	Nice to see you!	很高興見到你！
+talk	Nice to see you again!	很高興再次見到你！
+talk	We'll manage to catch up.	我們會想辦法趕上的。
+talk	I'm so exhausted...	我累壞了……
+talk	You're both the same and different from us.	你們和我們既相同，又不一樣。
+talk	I'm sorry...	對不起……
+talk	To say such things, I'm the one who should apologize.	說出這種話，該道歉的人是我。
+talk	It means nothing!	這沒有任何意義！
+talk	That's true, but...	話是沒錯，但是……
+talk	Enough with the words!	別再說空話了！
+talk	That's not what we want, right?	那不是我們想要的，對吧？
+talk	Even Imril was in danger.	連伊姆利都陷入了危險。
+talk	By then, it'll be too late!	到那時就太遲了！
+talk	It seems like Niren is having another dreamy idea.	尼樂研好像又在做不切實際的夢了。
+talk	I abandoned that chance and ran away...	我放棄了那個機會，逃走了……
+talk	Are you allowing this so easily?	你就這麼輕易地允許了嗎？
+talk	I honestly didn't expect much!	老實說，我沒抱太大期望！
+talk	Then go back!!	那就回去吧！！
+talk	What power do I have.	我哪有什麼力量。
+talk	Help me...	救救我……
+talk	He's going to be really angry.	他一定會氣炸的。
+talk	Because he's someone with a strong sense of responsibility.	因為他是個責任感很強的人。
+talk	Let's fight! We must fight!	戰鬥吧！我們必須戰鬥！
+talk	Hahaha! Of course, I should win if I fight!	哈哈哈！當然，只要打起來我就會贏！
+talk	Destroy them all! Hoo! Hoo!	把他們全部消滅！呼！呼！
+talk	Burn everything!	把一切都燒光！
+talk	Suad: Everyone has gathered in their seats. Now, let's begin the meeting.	蘇亞德：大家都已就座。那麼，會議開始。
+talk	That's right! That's right!	沒錯！沒錯！
+talk	We must destroy everything!	我們必須毀掉一切！
+talk	There are things to say and things not to say!	有些話可以說，有些話不能說！
+talk	We need to break and seize it!	我們得打破它，把它奪過來！
+talk	That's right, we must fight now! It's war!	沒錯，現在就得戰鬥！這是戰爭！
+talk	Talking about war without even trying to fight is absurd!	連試都沒試過就談戰爭，太荒謬了！
+talk	The only option left for us is war!	我們只剩下戰爭這條路了！
+talk	Those who oppose are just the same oppressors!	反對的人不過是同樣的壓迫者！
+talk	Let's show our anger!	讓他們看看我們的憤怒！
+talk	Suad: Enough, this is not a place for us to blush among ourselves.	蘇亞德：夠了，這裡不是讓我們自己人臉紅脖子粗的地方。
+talk	We also agree up to the protests.	我們也贊成到抗議為止。
+talk	We oppose war, but if it's protests....	我們反對戰爭，但如果只是抗議的話……
+talk	Yes, that's right. Let's try to keep it quiet.	嗯，沒錯。我們盡量低調行事吧。
+talk	Suad: Let's conclude the main meeting here.	蘇亞德：正式會議就到此為止。
+talk	Let's win! Let's fight!	贏吧！戰鬥吧！
+talk	{*} : It seems like I've heard enough at this point. Let's go back to Suad.	{*}：聽到這裡應該夠了。我們回去找蘇亞德吧。
+talk	Maram: Bearded Jack?	馬藍：大鬍子傑克？
+talk	No, why are those young people behaving like that?	不是啊，那些年輕人為什麼會那樣？
+talk	That seems a bit off, tsk tsk.	這似乎不太對勁，嘖嘖。
+talk	It would be nice if you would listen to our opinions too...	要是你們也肯聽聽我們的意見就好了……
+talk	I don't agree with any opinions. Everyone is too naive.	我不贊同任何意見。大家都太天真了。
+talk	You...?	你……？
+talk	You didn't know? You really didn't know.	你不知道嗎？你真的不知道。
+talk	Is this plundered goods?	這是掠奪來的東西嗎？
+talk	Oh... They're really here, the plundered items.	喔……真的在這裡，被掠奪的東西。
+talk	Who dares to recklessly touch someone else's belongings?	是誰膽敢亂碰別人的東西？
+talk	Has the master thief appeared?	大盜出現了嗎？
+talk	It's audacious. Other people's belongings!!!	真是大膽。那是別人的東西！！！
+talk	Who is that person?	那個人是誰？
+talk	What's the problem?	有什麼問題？
+talk	Talking is easy, huh?	說得倒是輕鬆啊？
+talk	You'll also regret treating us like this.	你這樣對待我們，你也會後悔的。
+talk	Oh... It was there, after all.	喔……果然在那裡。
+talk	I thought it was a mosquito...?	我還以為是蚊子……？
+talk	There's so much we need!	我們需要的東西太多了！
+talk	No, there isn't. Think about it carefully. We avenged you.	不，沒有。仔細想想，我們可是替你們報了仇。
+talk	I don't know either. Didn't we help them?	我也不知道。我們不是幫了他們嗎？
+talk	We need to show that we can also make some waves.	我們得讓他們看看，我們也能掀起一些波瀾。
+talk	What do they mean, chasing us out!?	他們說要把我們趕出去是什麼意思！？
+talk	They're going to attack us??	他們要攻擊我們？？
+talk	Is this true?	這是真的嗎？
+talk	We're humans too. Just like them.	我們也是人，和他們一樣。
+talk	Now that we have weapons too.	如今我們也有武器了。
+talk	Yeah!! Let's do it!!!	沒錯！！動手吧！！！
+talk	Now it's our turn to speak up!	現在輪到我們發聲了！
+talk	That's right! It's our time to do so!	沒錯！現在正是我們發聲的時候！
+talk	How much longer are we going to live like this?	我們還要這樣過多久？
+talk	That's right!!!	沒錯！！！
+talk	Why do we have to live hiding like fugitives?	我們為什麼要像逃犯一樣躲躲藏藏地生活？
+talk	We can't live like this forever.	我們不能永遠這樣活下去。
+talk	We've roughly assessed the number of casualties.	我們已大致清點完傷亡人數。
+talk	We've also moved everyone to the safety zone here.	我們也已將所有人轉移到這裡的安全區域。
+talk	Oh! It's still there!	喔！還在那裡！
+talk	Isn't it too late?	是不是太遲了？
+talk	I have been waiting. Please come inside.	我一直在等你，請進。
+talk	Access is prohibited except for officials.	除相關人員外，禁止進入。
+talk	{*} : Elly: Allow me to explain.	{*}：愛麗：請容我說明。
+talk	We had to stop Father before he committed a greater sin.	我們必須在父親犯下更大的罪孽之前阻止他。
+talk	Thank you for helping the Gray Wolf Forest.	謝謝你幫助灰狼叢林。
+talk	I didn't expect Youth to be like that...	沒想到年輕人會是那樣……
+talk	Miriam has brought some information, let's hear it together.	米麗安帶來了一些情報，一起來聽聽吧。
+talk	I would appreciate it if I could accompany you when you go to find the heart.	你去尋找核心的時候，如果能讓我同行，我會很感激。
+talk	Gwogak... Gwogak...	咕嘎……咕嘎……
+talk	Cluck cluck cluck-	咕咕咕——
+talk	....cluck?	……咕？
+talk	Cluck!! Cluck!!!	咕！！咕！！！
+talk	Yaaaawwwwn~~~	呼啊啊～～～
+talk	Yum...	嗯嗯……
+talk	What's up?	怎麼了？
+talk	Hello. You are a strong and mighty adventurer.	你好。你是一位強大又威猛的冒險家。
+talk	He is a strong and mighty adventurer.	他是一位強大又威猛的冒險家。
+talk	Bringing back, huh! Watch your words!	說什麼帶回去！講話小心點！
+talk	Oh, what's with the awkward tone?	喔，這彆扭的語氣是怎麼回事？
+talk	What's with the glare?	瞪什麼瞪？
+talk	It's a wolf even without checking! I saw it all!	不用查也知道是狼！我全都看到了！
+talk	Where would the trouble be?	麻煩會出在哪裡？
+talk	Skania, adventurer, you are not someone whose worth is judged by your opinion.	史卡尼亞，冒險家，你的價值不是由你的意見來評斷的。
+talk	Who said that? I'll take care of it.	是誰說的？我來處理。
+talk	Scania!	史卡尼亞！
+talk	Wow!!	哇！！
+talk	What? Was that water frozen?	什麼？那水結冰了嗎？
+talk	No...?	不……？
+talk	I'm glad you think so! You did a great job too! We're both genius!	你這樣想我很高興！你也做得很好！我們都是天才！
+talk	What are you looking at me for? Hey, come with me.	你看我幹嘛？喂，跟我來。
+talk	A shepherd who is too lazy to feed his sheep.	懶得餵羊的牧羊人。
+talk	There's nothing you can't do!	沒有你辦不到的事！
+talk	Woof!	汪！
+talk	Hey, buddy, even if you want to go for a walk, try to be patient for a little while.	嘿，夥伴，就算你想去散步，也再忍耐一下。
+talk	Our Boksil, did she become cautious because a stranger came? Oh, well done~	我們的灰太狼，是因為有陌生人來才變得謹慎的嗎？喔，做得好～
+talk	Roar--	吼——
+talk	Roarr--	吼嗚——
+talk	Oh, does Boksil not like compliments? Alright, alright.	喔，灰太狼不喜歡被稱讚嗎？好啦好啦。
+talk	Woof?	汪？
+talk	Is everything okay? You seem uncomfortable.	一切都還好嗎？你看起來不太舒服。
+talk	Yahaha?	呀哈哈？
+talk	{*} : Already here. Do you like it here? Oh... There's no grass here. Let's look for another place. Do you have any place in mind?	{*}：已經到這裡了。你喜歡這裡嗎？喔……這裡沒有草。我們找別的地方吧，你有想去的地方嗎？
+talk	Yaaaaa!	呀啊啊啊！
+talk	{*} : Already gone. Let's get Ashring!	{*}：已經走了。我們去抓灰燼波利吧！
+talk	Are you full?	吃飽了嗎？
+talk	Yah ha ha!	呀哈哈！
+talk	Did Boksil take good care of the dog?	灰太狼有好好照顧那隻狗嗎？
+talk	Woof!!!	汪！！！
+talk	Good job. Let's go home!!!	幹得好。我們回家吧！！！
+talk	Yah ha ha?	呀哈哈？
+talk	You've already been here. Do you like it? Ah.. There is no grass here. Let's find another place. Is there any place you want?	你已經來過這裡了。喜歡嗎？啊……這裡沒有草。我們找別的地方吧，你有想去的地方嗎？
+talk	Already gone. Let's catch Ashling!!	已經走了。我們去抓灰燼波利吧！！
+talk	{*} : I've written down all three stories. Let's return to Gudra.	{*}：三個故事我都記下來了。我們回去找谷德蘿吧。
+talk	Did I tell you that I had to leave today or not?	我有沒有說過我今天得出發？
+talk	Yes, you did.	有，你說過了。
+talk	What's the matter with this cart? There's gold on the cart wheels, huh? Did you replace them with new wheels, or are my eyes getting too old to see?	這輛馬車是怎麼回事？車輪上怎麼有裂痕？是換了新輪子，還是我老眼昏花了？
+talk	Sorry! I quickly looked for new wheels, but I couldn't find any spares....	對不起！我趕緊去找新輪子，但找不到備用的……
+talk	To go upstream, there should be 30 pieces of leather among the items, but it seems I can't see it. Is this also a problem with my eyes?	要前往上游的話，貨物裡應該有三十張皮革，但我好像看不到。這也是我的眼睛有問題嗎？
+talk	Opps!	糟糕！
+talk	Where did the ox, which was pulling the cart, go off to now? I must be getting old, it seems like I should retire now. I can't see anything in front of the cart.	拉車的牛現在跑去哪了？我大概是老了，也該退休了。車前面什麼都看不見。
+talk	I'm sorry. I'll be there soon!	對不起，我馬上過去！
+talk	Have you recruited anyone to be the escort knight? Why doesn't anyone appear? Surely you don't expect me to pull this carriage alone.	護衛騎士招募到人了嗎？怎麼一個人都沒出現？你該不會指望我一個人拉這輛馬車吧。
+talk	That's... Master, I tried to recruit for the journey, but no one volunteered.	那個……師父，我有為這趟旅程招募過了，但是沒有人自願參加。
+talk	You have no intention of going upstream, Camille.... What are you thinking?.	你根本不打算前往上游吧，卡米爾……你在想什麼？
+talk	I will inquire thoroughly about any shortcomings in the preparations later, but for now, let's focus on practical matters.	準備上的疏失我之後會徹底追究，現在先處理實際的問題。
+talk	The transaction date has already been set, and the upstream carriage must depart. We need to address the issue of the carriage wheels and the insufficient upstream items. How do you plan to resolve it? 	交易日期已經訂好，前往上游的馬車必須出發。我們得處理車輪的問題，還有上游貨物不足的問題。你打算怎麼解決？
+talk	Um... for now, I will work on adjusting the leather quantity! Uma has sent someone, so it should be ready soon	呃……我先來調整皮革的數量！烏瑪已經派人過來了，應該很快就能備齊
+talk	What should we do about the carriage wheels? They look so unstable that it might collapse after just a few steps.	車輪該怎麼辦？看起來很不穩，感覺走幾步就會垮掉。
+talk	Hmm? What do you want with us? We've got enough trouble with that carriage wheels. Don't disturb us....	嗯？你找我們做什麼？光是那個車輪就夠我們頭痛了，別來打擾我們……
+talk	{*} : If we reinforce the wheel with a strong cord, it should roll somehow, don't you think?	{*}：如果用結實的繩子把車輪加固，應該還是能轉動吧，你覺得呢？
+talk	Oh, this person. The carriage wheel isn't like a wooden chair or anything... No, is it even possible?	哎呀，這個人。馬車的輪子又不是木椅之類的東西……不，這真的做得到嗎？
+talk	Adventurer. I am responsible for this ascent. If the adventurer solves the cart wheel, we will pay the adventurer the appropriate experience points based on the vision of our clan	冒險家，這趟前往上游的行程由我負責。如果冒險家能解決車輪的問題，我們會依照本族的標準，給予冒險家相應的經驗值
+talk	Thank you. Could you please take a look at this carriage right here?	謝謝你。可以請你看看這裡的這輛馬車嗎？
+talk	I would appreciate it if you could reinforce the wheels of this carriage enough for use in the expedition. Thank you. I need to go check the leather that will be used for the expedition, so I will be away for a moment..	如果你能把這輛馬車的車輪加固到足以用於遠征，我會很感激。謝謝你。我得去確認遠征要用的皮革，先離開一下……
+talk	Hmm, I'm not sure if you can really fix that carriage wheel, but I'll give you the benefit of the doubt..	嗯，我不確定你是否真的修得好那個車輪，但我就相信你一次吧……
+talk	Ah... you have quite an interesting skill, don't you?	啊……你這手藝還挺有意思的，不是嗎？
+talk	By the way, has Camille finished organizing things yet?	對了，卡米爾整理好了嗎？
+talk	Master, I have confirmed all the necessary supplies for the expedition. Now, we just need to check the carriage, and then we can depart...	師父，遠征所需的物資我都確認過了。現在只要檢查馬車，就可以出發了……
+talk	The adventurer here has taken care of the carriage wheels. Please express our gratitude.	這位冒險家已經處理好馬車的車輪了，請代我們表達謝意。
+talk	Thank you so much, adventurer. When you return from the expedition, please come visit us. Would you mind sharing your name?	非常感謝你，冒險家。遠征回來後，請來找我們。可以告訴我你的名字嗎？
+talk	Your are correct. I need to set off on the expedition for now. I will definitely come and greet you upon my return. {*} Alright then. I'll be off now, Master.	你說得對。我現在得先出發遠征了，回來後我一定會去向你問候。{*}，那麼，師父，我出發了。
+talk	Thank you for helping me with my shortcomings. Despite being clever, I tend to overthink, and I unintentionally showed a shameful side of myself..	謝謝你彌補了我的不足。我雖然聰明，卻容易想太多，不小心讓你看到我丟臉的一面……
+talk	I cannot guarantee whether that fellow will successfully complete the expedition unharmed. If my body were in better condition, I would have led the expedition.	我無法保證那傢伙能平安完成遠征。要是我的身體狀況好一點，我就親自帶隊了。
+talk	{*} Of course,If you have the time, could you please grant this old man one more favor?	{*}，當然，如果你有空，能不能再幫這個老頭子一個忙？
+talk	Camille is commanding the expedition for the first time, and it's making me uneasy in various ways. I wonder if they'll be able to avoid monster attacks. 	卡米爾第一次指揮遠征，我在各方面都很不放心。不知道他們能不能避開魔物的攻擊。
+talk	So, what I'm asking is, could you kindly keep an eye on him from behind while following along? I can't offer much, but I sincerely request your assistance..	所以，我想拜託的是，能不能請你跟在後面，幫忙照看他？我能給的不多，但還是誠心請求你的協助……
+talk	You're welcome. Truly, you have my gratitude.{*}	不客氣。真的，非常感謝你。{*}
+talk	Well then, I should get back to my duties as well.	那麼，我也該回去忙我的事了。
+talk	Arrgghh...	啊啊啊……
+talk	Good grief	真是的
+talk	Heuk...heuk... 	呼……呼……
+talk	No {*}If it weren't for your instructions, I would have been completely defeated..	不，{*}，要不是有你的指示，我早就一敗塗地了……
+talk	I was chasing the guys who were running away with the goods, and that's how it happened. I wasn't able to recover everything, but I did manage to save some of it..	我當時在追那些帶著貨物逃跑的傢伙，才會變成這樣。雖然沒能全部追回，但還是救回了一部分……
+talk	I need to move the expedition carriage back to the village first. We should gather the remaining supplies and apologize for the inconvenience..	我得先把遠征的馬車運回村子。我們要收集剩下的物資，並為造成的不便道歉……
+talk	The goods were essential for the village's survival. Losing them will be a major setback..	這些貨物對村子的生存至關重要，損失它們將是重大的打擊……
+talk	The fact that I insisted on leading the trade caravan even though my master stopped me is my fault. It's not like I was forced to do it.	明明師父阻止了我，我卻堅持要率領商隊，這是我的錯，並不是被逼的。
+talk	If I die or run away here, my master will have to take responsibility. That must never happen.	如果我死在這裡或逃跑，師父就得承擔責任。絕對不能發生這種事。
+talk	Thank you again for your help. I need to get back to my line now. If fate leads us, I hope to see you again...	再次感謝你的幫助。我得回到隊伍裡了。如果有緣，希望能再見到你……
+talk	You haven't left yet. I'll go first..	你還沒走啊。我先走了……
+talk	I apologize to everyone. I was lacking, and I couldn't properly guide my apprentice..	我向各位道歉。是我不夠好，沒能好好帶領我的徒弟……
+talk	Hazar, it's not your fault. It's more about Camille's ambitious decision to push the expedition beyond its limits..	哈札爾，這不是你的錯。更多是因為卡米爾野心勃勃，硬要把遠征推到極限……
+talk	No, it was my decision to push my apprentice into the expedition against their will..	不，是我決定違背徒弟的意願，把他推上遠征的……
+talk	Is that really true, Camille? Are you saying your mentor forced you into the expedition against your will.	這是真的嗎，卡米爾？你是說你的師父違背你的意願，強迫你參加遠征？
+talk	I sincerely apologize to everyone. And, it wasn't my mentor who forced me; I insisted on the expedition against their advice.	我誠心向各位道歉。而且不是師父強迫我，是我不顧他的勸告，堅持要遠征。
+talk	I knew it would come to this. Something seemed off ever since Hazar suddenly mentioned feeling unwell.	我就知道會變成這樣。從哈札爾突然說身體不舒服開始，我就覺得不對勁。
+talk	Camille, what on earth are you doing right now!	卡米爾，你現在到底在做什麼！
+talk	I insisted against my mentor's advice and failed to complete the task properly. It's all my fault.	我不顧師父的勸告堅持行動，卻沒能把任務好好完成。全都是我的錯。
+talk	Ahem... hmm	咳……嗯
+talk	Wow~	哇～
+talk	Tsk Tsk.	嘖嘖。
+talk	Seems like I have a rough idea of the situation now. Well then, let's discuss the post-incident procedures?	看來我大致了解狀況了。那麼，我們來討論事後的處理程序吧？
+talk	Listen, everyone! Why are we rushing to make decisions like this!	各位聽我說！為什麼我們要這麼急著做決定！
+talk	In truth, haven't we been watching over Camille since they were young? While I understand the circumstances.	說實在的，我們不是從卡米爾年紀還小時就一直看著他嗎？我也理解他的處境。
+talk	Indeed, there are circumstances, but the leadership has its own rules and regulations, right?.	確實有難處，但領導階層也有自己的規則和規定，對吧？
+talk	This person! According to the regulations, you should face the consequences! It's not something to be taken lightly!	這個人！按照規定，你就該承擔後果！這不是可以輕忽的事！
+talk	No, that's true, but... sigh, what should we do about this?.	不，話是沒錯，但是……唉，這該怎麼辦才好？
+talk	I will follow the rules. It seems appropriate since it was my own decision..	我會遵守規則。這是我自己的決定，這樣才合適……
+talk	Oh no! Camille, you rascal! This is not the time for you to speak!	哎呀！卡米爾，你這小子！現在不是你說話的時候！
+talk	Calm down. We're talking about the rules of the leadership. Let's first examine the basis for Camille's decision.	冷靜點。我們現在談的是領導階層的規則。先來檢視卡米爾做決定的依據吧。
+talk	A loss of 800kg of fur/leather intended for winter budget allocation. Additionally, the failure to purchase provisions due to this loss..	損失了預定用於冬季預算分配的八百公斤毛皮與皮革。此外，因為這筆損失，也無法採購糧食……
+talk	Well... even now, couldn't we organize a search party from the leadership to find the lost cargo?	嗯……就算是現在，我們不能由領導階層組織搜索隊去找回遺失的貨物嗎？
+talk	That's true. However, if the leadership resolves the situation, Camille's mistake will officially become a subject for punishment..	那倒是。但如果由領導階層出面解決，卡米爾的過失就會正式成為處分的對象……
+talk	Right, as of now, the villagers and the practical members of the leadership are still unaware of this fact. The moment we send out a search party, Camille's guilt will be confirmed.	沒錯，目前村民和領導階層的實務成員都還不知道這件事。一旦派出搜索隊，卡米爾的罪責就確定了。
+talk	{*} : If an external party unofficially recovers the cargo and returns it, how would it be handled by the leadership?	{*}：如果由外部人士私下找回貨物並歸還，領導階層會怎麼處理？
+talk	No, you are {*}aren't you?	不，你是{*}，對吧？
+talk	Oh, that's a good suggestion. If an outsider discreetly resolves it without anyone knowing, the incident itself may be considered non-existent..	喔，這個提議不錯。如果外人悄悄在無人知曉的情況下解決，這件事本身就可以視為不存在……
+talk	The leadership's rules cannot punish what they do not know..	領導階層的規則無法懲處他們不知道的事……
+talk	{*}does that mean... it's acceptable to interpret it as an offer to find the lost cargo on behalf of our leadership?	{*}，這是不是代表……可以解讀為你願意代替我們領導階層去找回遺失的貨物？
+talk	Thank you {*}I'll take the lead and guide the way	謝謝你，{*}，我來帶路
+talk	No, that won't do. This incident needs to become nonexistent. Camille, you can't take the lead on this..	不行，那樣不行。這件事必須變成不存在。卡米爾，你不能帶頭……
+talk	{*}You refer to me? Thank you for stepping forward on behalf of our poor Camille. I express my gratitude in your stead.	{*}，是你嗎？謝謝你替可憐的卡米爾挺身而出，我代他向你致謝。
+talk	I also express my gratitude. Despite some flaws in that lad, he's a talent that shouldn't lose his life over such an incident.	我也向你致謝。那孩子雖然有些缺點，但他是個不該因這種事丟掉性命的人才。
+talk	Expressing my gratitude to such an extent is difficult. What are you going to do? I'll provide you with Camille's approximate location.	要表達到這種程度的謝意並不容易。你打算怎麼做？我會告訴你卡米爾大概的位置。
+talk	Yes, I understand.	好的，我明白了。
+talk	Then {*}I'm putting everything on you	那麼，{*}，一切就拜託你了
+talk	Um, this meeting never happened. Let's quickly disperse.	呃，這場會議從沒開過。我們趕快散會吧。
+talk	Of course. I'm busy too. Let's disperse.	當然。我也很忙，散會吧。
+talk	{*} : I've collected the lost cargo as soon as it was spotted. Please check the quantity..	{*}：我一發現遺失的貨物就立刻收回來了，請確認一下數量……
+talk	Oh, this quickly?	喔，這麼快？
+talk	It seems I owe you a debt for the second time already. Well, considering the battle with Camille, is it the third time?	看來我已經是第二次欠你人情了。不過，把和卡米爾那場戰鬥也算進去的話，是第三次吧？
+talk	You have my gratitude. Truly... thank you..	我向你致謝。真的……謝謝你……
+talk	Let's see, 500 leather, 280 fur processing... hmm, a bit short on fur, but...	我看看，皮革五百、毛皮加工品二百八十……嗯，毛皮稍微少了一點，不過……
+talk	At this level, it's just ordinary loss and damage.	這個程度，只是一般的損耗與毀損。
+talk	Indeed, it's well within an acceptable range. Phew... We can proceed with the meeting agenda again.	確實，完全在可接受的範圍內。呼……我們可以重新進行會議議程了。
+talk	The original agenda was a meeting regarding the loss of trade goods, but now it has changed to a discussion about the delay in the leadership's departure. Isn't that correct, Chief?	原本的議題是討論交易貨物的損失，現在變成討論領導階層出發延遲的事了。沒錯吧，族長？
+talk	Oh... hmm. Yes, I see. It looks like we'll be departing two days later than the original schedule.	喔……嗯。是啊，我明白了。看來我們會比原定計畫晚兩天出發。
+talk	Master... that is...	師父……那個是……
+talk	Stay calm, Camille. Now, let's not rush to conclusions. What is the punishment for delaying?	冷靜點，卡米爾。現在先別急著下結論。延遲出發的處分是什麼？
+talk	It's a reflection period within the next three months, handling the duties of the leadership and reflecting on my actions as a top-tier administrator.	是在接下來三個月內的反省期，期間處理領導階層的事務，並以高階管理者的身分反省自己的行為。
+talk	I have no objections.	我沒有異議。
+talk	I also have no objections..	我也沒有異議……
+talk	Seems like you've dodged a major crisis there, Camille	看來你躲過了一場大危機，卡米爾
+talk	Thank you, Master. I'm also grateful to the Chief.	謝謝師父。我也感謝族長。
+talk	Ahem, enough of this. Since the departure is delayed, go and prepare to set out again.	咳，到此為止。既然出發延遲了，就去重新準備出發吧。
+talk	Indeed, starting from today, I'll have to endure the punishment as soon as possible.	沒錯，從今天起，我得盡快承受這個處分了。
+talk	Now that the important matters are settled, let's conclude our discussion. Thank you once again, {*}I truly appreciate it. Here's a small token of my gratitude.	重要的事都處理好了，我們就結束討論吧。再次謝謝你，{*}，我由衷感謝。這是一點小小的謝禮。
+talk	Thank you very much {*}You're my lifesaver. Here's a small token of my gratitude.	非常感謝你，{*}，你是我的救命恩人。這是一點小小的謝禮。
+talk	Didn't I make myself clear?	我說得還不夠清楚嗎？
+talk	We don't have the energy to do this!	我們沒力氣做這種事！
+talk	What? What do you mean?	什麼？你是什麼意思？
+talk	Exactly!	沒錯！
+talk	I mean it!	我是認真的！
+talk	Someone is waving to me in the distance...	遠處有人在向我揮手……
+talk	I beg your pardon? Are his legs rotting??	你說什麼？他的腿爛掉了？？
+talk	Would you rather have a plaster?	你比較想要膏藥嗎？
+talk	Ah, the size doesn't matter.	啊，大小不重要。
+talk	I didn't go out of my way to bring him in.	我可不是特地把他帶進來的。
+talk	Oh, no!!!	糟了！！！
+talk	Isn't he supposed to heal him?	他不是應該要治療他嗎？
+talk	Stop it!!!!	住手！！！！
+talk	Okay, okay, I'm listening, calm down.	好啦好啦，我在聽，冷靜點。
+talk	Really? We'll see about that later. Just listen to the story first.	真的嗎？這之後再說。先聽我把故事講完。
+talk	You're so good at calling yourself stubborn.	你還真會說自己固執。
+talk	Oh, that's kind of nice.	喔，這樣還滿不錯的。
+talk	Oh, I know what that is! They put an unknown salve on the wound!	啊，我知道那是什麼！他們在傷口上塗了不明的藥膏！
+talk	It looks like it could be useful.	看起來好像派得上用場。
+talk	If only we could have done this...	要是我們當初能這樣做就好了……
+talk	I'll carry anything I can.	我能搬的我都會搬。
+talk	Because the elderly here have a hard time adapting to anything too new.	因為這裡的老人很難適應太新的事物。
+talk	What wealth and glory did you come here to enjoy. What did you do?	你來這裡是想享受什麼榮華富貴？你做了什麼？
+talk	Everyone adjusted that way.	大家都是這樣調整過來的。
+talk	Is this a newcomer?	這是新來的嗎？
+talk	I'm not forgetting something, am I?	我沒有忘了什麼吧？
+talk	Sure. What else could it be?	當然。還能是什麼？
+talk	We're not being grumpy for no reason.	我們不是無緣無故在鬧脾氣。
+talk	That's what the people occupying our land want.	那是佔據我們土地的人想要的。
+talk	take care of Eruin's grandmother~!	照顧好艾璐音的奶奶～！
+talk	hehe.	嘿嘿。
+talk	Ahir: I'm really tired... and need more sleep.	愛希爾：我真的好累……還需要多睡一點。
+talk	Employee: Coming~	服務員：來了～
+talk	Man: Is this all I get in return after feeding and sheltering a tribal child with nowhere else to go?	男子：我收留並餵養這個無處可去的部落孩子，換來的就是這種回報嗎？
+talk	Man: Huh?! This isn't even funny. How dare you lay your hands on a guest's wallet?	男子：什麼？！這一點都不好笑。你竟敢動客人的錢包？
+talk	Man: Ugh... I was just heeding the advice around not to be lenient with the natives.	男子：唔……我只是聽從大家的建議，對原住民不能心軟。
+talk	Man: I must have lost my mind for a moment. I'll let it slide this time, but disappear from my sight immediately.	男子：我剛才大概是昏頭了。這次就當作沒這回事，但你馬上從我眼前消失。
+talk	Child: Aah!	孩子：啊！
+talk	Man: Can't you keep quiet? What are you doing making such a fuss and yelling all over the neighborhood?!	男子：你就不能安靜點嗎？鬧得這麼大聲、喊得整個街坊都聽到，你在幹什麼？！
+talk	Child: I didn't do anything. I've never seen the guest's wallet.	孩子：我什麼都沒做。我根本沒看過客人的錢包。
+talk	Man: This... This...	男子：你……你……
+talk	Man: How dare this kid talk back instead of begging for forgiveness?!	男子：這孩子竟敢頂嘴，不求饒？！
+talk	Man: So now you're lying even after I tried to let it slide and give you forgiveness?	男子：我都打算放過你、原諒你了，你現在還要說謊？
+talk	Man: I don't need insolent brats like you around! You're fired immediately!	男子：我不需要你這種無禮的小鬼！立刻開除！
+talk	Child: You're wrong, sir.	孩子：您誤會了，先生。
+talk	Child: Please, do not fire me... I needs to earn money for my father medication.	孩子：求求您，不要開除我……我需要賺錢給爸爸買藥。
+talk	Man: ?! Medication expenses?	男子：？！醫藥費？
+talk	Man: That's your business. Why should I even care?	男子：那是你家的事，我憑什麼要管？
+talk	Child: Sir, then how about the money I've earned for working until now?	孩子：先生，那我到現在為止工作賺的錢呢？
+talk	Man: What? Money you've earned?	男子：什麼？你賺的錢？
+talk	Man: Huh? What kind of era is this? I've heard all sorts of nonsense, but asking for money shamelessly after getting caught stealing?	男子：哈？這是什麼世道？我聽過各種荒唐話，但偷東西被抓到還厚臉皮要錢？
+talk	Man: Claiming compensation for the stolen wallet is embarrassing enough, but now you're asking for money? How laughable.	男子：光是要你賠償被偷的錢包就夠丟臉了，現在你還跟我要錢？真是可笑。
+talk	Man: Hey! Can't you keep it down?	男子：喂！你們就不能小聲一點嗎？
+talk	Man: Kid, if you're wandering around here again and I catch you, you better be prepared.	男子：小鬼，你要是再在這附近晃被我抓到，就給我小心點。
+talk	Man: Ah, luck just isn't on my side.	男子：唉，我的運氣就是不好。
+talk	Mejai: Let's assume that Half Flowers are blooming under the trees and start practicing.	梅傑：我們假設神奇雙色花正開在樹下，開始練習吧。
+talk	Mejai: Shall we start by cutting the stems of the Half Flowers?	梅傑：我們先從剪神奇雙色花的花莖開始好嗎？
+talk	Mejai: Thank you for your decision. Let's start by cutting the stem first.	梅傑：謝謝你的決定。我們先從剪花莖開始。
+talk	Mejai: Understood. Next, I'll remove the leaves. I'll leave just enough and remove the rest.	梅傑：了解。接下來我要摘掉葉子，留下適量的，其餘的都拿掉。
+talk	Mejai: Well done. Next, we'll prepare a jar to soak the stem end.	梅傑：做得好。接下來準備一個罐子，用來浸泡花莖末端。
+talk	Mejai: First, please fill the small jar with water.	梅傑：首先，請在小罐子裡裝滿水。
+talk	Mejai: I'll now add the secret powder I made to the water and mix it.	梅傑：現在我要把我調製的祕密粉末加進水裡攪拌。
+talk	Mejai: Please mix it in the right amount.	梅傑：請拌入適當的份量。
+talk	Mejai: Now, for the final step.	梅傑：接下來是最後一個步驟。
+talk	Mejai: Now, just put the cut stem ends into the container with the water and secret powder we just mixed, and we're done with the packaging!	梅傑：現在只要把剪好的花莖末端放進剛調好的水與祕密粉末的容器裡，包裝就完成了！
+talk	Mejai: Completed! Would you bring me the half flower you just harvested?	梅傑：完成了！可以把你剛採收的神奇雙色花拿給我嗎？
+talk	Mejai: Oh, you're here? Shall we start today energetically as well?	梅傑：喔，你來了？今天也精神飽滿地開始吧？
+talk	Mejai: Come on! Today's work is done.	梅傑：好了！今天的工作結束了。
+talk	Mejai: Go home and be faithful to your family. It's not like this is the only thing you have to do.	梅傑：回家好好陪伴家人吧。你要做的事又不是只有這一件。
+talk	Mejai: Hello. Let's do our best today too.	梅傑：你好。今天也一起加油吧。
+talk	Mejai: It seems you're busy with something? Please come see me when you're free.	梅傑：你好像在忙別的事？有空的時候再來找我吧。
+talk	Mejai: Are you planning to collect half flowers?	梅傑：你打算去採神奇雙色花嗎？
+talk	Mejai: Oh! Are you sure?	梅傑：喔！你確定嗎？
+talk	Mejai: Since today hasn't ended yet, if you happen to finish your tasks early today, please consider helping out at the Flower Room as well.	梅傑：今天還沒結束，如果你今天剛好提早做完事情，也請考慮來花之屋幫忙。
+talk	Mejai: Please be careful of the half flowers blooming near the trees today.	梅傑：今天請小心樹旁邊盛開的神奇雙色花。
+talk	Mejai: Alright! Fighting! Bring back some fresh half flowers with vigor today.	梅傑：好！加油！今天也請精神飽滿地帶回一些新鮮的神奇雙色花。
+talk	Mejai: Please continue your hard work for the fresh Half Flowers today.	梅傑：今天也請繼續為了新鮮的神奇雙色花努力。
+talk	Mejai: You've worked hard today as well. Please leave the rest to me.	梅傑：你今天也辛苦了。剩下的就交給我吧。
+talk	Mejai: It's a service that I'm still contemplating. Perhaps we could initiate it once the business stabilizes a bit?	梅傑：這項服務我還在考慮中。等生意稍微穩定之後，也許可以開始？
+talk	Mejai: When that time comes, I'll rely on your assistance.	梅傑：到時候就要仰賴你的協助了。
+talk	Half flower is blooming	神奇雙色花正在盛開
+talk	{*} : What angle should I cut the stem?	{*}：花莖要剪成什麼角度？
+talk	{*} : How many leaves should I leave?	{*}：要留幾片葉子？
+talk	{*} : How many milliliters of water should I put in the small bottle?	{*}：小瓶子裡要裝多少毫升的水？
+talk	{*} : How many grams of secret powder should I put in?	{*}：要放多少公克的祕密粉末？
+talk	I wanted to try camping~	我想體驗露營～
+talk	Another Dead: Noisy! Get some sleep!	另一個亡者：好吵！讓人睡覺啦！
+talk	Another Dead: He really can't sleep!	另一個亡者：他真的睡不著！
+talk	Funny Gatekeeper's Friend: Sing~ All night~ or forever~	開心的門衛的朋友：唱～整晚～或是永遠～
+talk	Angry Gatekeeper: Kye-Look! Living! Play! No need to go!	開心的門衛：嘰——看哪！活人！玩！不用走！
+talk	Funny Gatekeeper's Friend: No need to leave! Play with us!	開心的門衛的朋友：不用走！跟我們玩！
+talk	Clink clink... Crackle!	叮噹叮噹……劈啪！
+talk	Sleep alive! Kyaaak!	活著睡覺！嘰呀啊！
+talk	The living man plays the piano!	活人在彈鋼琴！
+talk	Oh my God, he can't really play...	天啊，他根本不會彈……
+talk	How could that be...	怎麼會這樣……
+talk	You ruined the atmosphere!	你破壞了氣氛！
+talk	Piano Ooo!!!	鋼琴喔喔喔！！！
+talk	The piano is stunned...	鋼琴愣住了……
+talk	Helpful Gatekeeper: Uh-huh-huh. You don't have enough grooming to get through here.	得意洋洋的門衛：呃哈哈哈。你的修養不夠，過不了這裡。
+talk	Silent Gatekeeper: ...means you are under-leveled.	話不多的門衛：……意思是你等級不足。
+talk	Helpful Gatekeeper: Uh-huh-huh. Mountain, go up. Can't come down.	得意洋洋的門衛：呃哈哈哈。山，上去。下不來。
+talk	Silent Gatekeeper: ...means welcome.	話不多的門衛：……意思是歡迎。
+talk	Silent Gatekeeper: ...	話不多的門衛：……
+talk	I want to eat it too... it looks delicious...	我也想吃……看起來好好吃……
+talk	Nang!	囊！
+talk	Dorolong Dorolong...	嘟嚕嚨 嘟嚕嚨……
+talk	Welcome, Sir Avant. User certification standby for 5 minutes.	歡迎，阿凡特大人。使用者認證待機五分鐘。
+talk	Warning: Long-term use was not certified. Restrictive magic on unauthorized personnel will automatically be executed.	警告：長時間使用未經認證。將自動對未授權人員施行限制魔法。
+talk	Research lab interior space has been distorted. Sweeping in process.	研究室內部空間已扭曲，正在進行清掃。
+talk	Hisie: This is it for you! Avant!!	希西艾：你完蛋了！阿凡特！！
+talk	Hisie: Watch out!!!	希西艾：小心！！！
+talk	{*} has enchanted Archangel Wing with amazing capability!	{*}為永恆之翼附上了驚人的能力！
+talk	Huuph...! Yucky..! Wa, Water...!!	呼噗……！噁……！水、水……！！
+talk	Yeeyuck...!! This is rotten!!	噁噁噁……！！這個壞掉了！！
+talk	Arrrrrgggg...!! Bu, Bu, Bugggggg!!!!!	啊啊啊啊啊……！！蟲、蟲、蟲啊啊啊！！！！！
+talk	Errrgg!!! This is so... bitter....!!	呃啊啊！！！這個好……苦……！！
+talk	....well, at least this is good for my health.	……嗯，至少這對我的身體有益。
+talk	Phewphew!! Argh.... Is this poisoned or what?!	呸呸！！啊啊……這該不會有毒吧？！
+talk	Whasdfhwkljhrtklwert....!!	嗚哇哩咕嚕嘰哩呱啦……！！
+talk	It's ok, no one saw me yet...	沒關係，還沒有人看到我……
+talk	I really need something to eat... ?? Sorry, little buggy.	我真的需要吃點東西……？？對不起啦，小蟲子。
+talk	The 'Pintados Festival' will be held for a week in Baryo Mahiwaga.	「平達多斯慶典」將在巴勒攸 馬西瓦哥舉行一週。
+talk	The 'Pintados Festival' ended with great success.	「平達多斯慶典」圓滿落幕。
+talk	You can now use the mysterious power of bath water.	現在可以使用洗澡水的神秘力量了。
+talk	You can no longer use the mysterious power of the bath water.	已無法再使用洗澡水的神秘力量。
+talk	Hello, promising adventurer! How about I introduce you to a new place for you to explore?	你好，前途無量的冒險家！要不要讓我介紹你一個可以探索的新地方？
+talk	Hey, may I talk to you for a second?	嘿，可以跟你說幾句話嗎？
+talk	...Ah, what's taking Karam so long? I needed people yesterday!	……啊，卡蘭怎麼這麼久？我昨天就需要人手了！
+talk	{*} : Mr. Costello?	{*}：科斯特先生？
+talk	*Gasp*	*倒抽一口氣*
+talk	EXCUSE ME?	你說什麼？
+talk	Geez! This makes no sense!	天啊！這根本說不通！
+talk	Huh?	嗯？
+talk	Argh, I don't want to be responsible for this hellhole!	啊，我才不想負責這個鬼地方！
+talk	I say we turn him against the rest of his gang.	我說，我們讓他和他的同夥反目成仇吧。
+talk	Don't you think regular torture or threats would work?	你不覺得一般的拷問或威脅就有用嗎？
+talk	Johnny James isn't the only one we have to worry about. There's?	需要擔心的不只喬尼 詹姆斯一個人，還有……？
+talk	I know. There's Albert.	我知道，還有艾伯特。
+talk	He probably wants us to exchange him for the ores.	他大概想要我們拿他去交換礦石。
+talk	We have to reclaim the mine too!	我們也必須奪回礦坑！
+talk	But they would never do that. They'd rather raid our village to save him than betray him.	但他們絕不會那樣做。比起背叛他，他們寧可襲擊我們的村子去救他。
+talk	You think we should pressure Albert, I see. What about Johnny?	你認為我們應該對艾伯特施壓，我明白了。那喬尼呢？
+talk	Yes, and we can use him to our advantage.	沒錯，而且我們可以利用他來佔優勢。
+talk	You'd better not do anything stupid.	你最好別做什麼蠢事。
+talk	I'm watching you like a hawk.	我會像老鷹一樣盯著你。
+talk	I can't believe you. Ugh!	我真不敢相信你。唉！
+talk	You didn't pay the restaurant bill on purpose, so you could go to jail, and then you've fattened yourself on prison food. That's messed up!	你故意不付餐廳的帳，好讓自己被關進監獄，然後靠牢飯把自己養胖。這太離譜了！
+talk	I can't help it when the food is so delicious.	食物這麼好吃，我也沒辦法。
+talk	Well, that I agree.	嗯，這點我同意。
+talk	When are we eating today? What are we having? Beans?	我們今天什麼時候吃飯？要吃什麼？豆子嗎？
+talk	It hasn't been even thirty minutes since our last meal!	距離上一餐連三十分鐘都不到！
+talk	You sneaky bastards, how dare you show up again! Go to hell!	你們這些卑鄙的混蛋，竟敢又出現！去死吧！
+talk	You sneaky bastards, how dare you show up again? Go to hell!	你們這些卑鄙的混蛋，竟敢又出現？去死吧！
+talk	Ah, you'd better show some respect to our future mayor.	啊，你最好對我們未來的鎮長放尊重點。
+talk	{*} : But the negotiation isn't over.	{*}：可是談判還沒結束。
+talk	What? Are you talking about Albert?	什麼？你是在說艾伯特嗎？
+talk	Hang what buffalo? Wait, are you talking about me?	吊死什麼水牛？等等，你是在說我嗎？
+talk	But he left you and hasn't come back to save you.	可是他丟下了你，到現在也沒回來救你。
+talk	Yes. The Sheriff's looking forward to the day he'd be executed. Hah hah hah!	沒錯。警長正期待著他被處決的那一天。哈哈哈！
+talk	{*} : Actually, you have.	{*}：其實，你有。
+talk	You're right, Mr. Future Mayor. You're genius!	您說得對，未來的鎮長先生。您真是天才！
+talk	Tell you what.	這樣吧。
+talk	{*} : I think this is the place, but maybe I came too early.	{*}：我想應該是這裡，但也許我來得太早了。
+talk	Who's this? You're not the one I was expecting.	這是誰？你不是我在等的人。
+talk	Hey Boss, I told you not to go without me.	嘿老大，我不是叫你別丟下我自己去嗎。
+talk	Mm? I don't remember if Costello looks like that.	嗯？我不記得科斯特長這樣。
+talk	Hey, I'm having an important meeting here. Scram!	喂，我在這裡開重要的會議，滾開！
+talk	Johnny James? You shouldn't be so rude to the Officer.	喬尼 詹姆斯？你不該對警官這麼無禮。
+talk	Ah, the sheriff's here. Who's that with you? I told you I wanted to talk to the mayor.	啊，警長來了。和你一起的那位是誰？我說過我要跟鎮長談。
+talk	Don't you want your ores and mine back, hmm?	你不想要回你的礦石和礦坑嗎，嗯？
+talk	{*} : I came all the way from Headquarters for this meeting.	{*}：我為了這場會議，特地從總部趕來。
+talk	{*} : You don't keep up with the news, do you? I'm the mayor now.	{*}：你都不看新聞的嗎？我現在是鎮長了。
+talk	Yes. You'll have to talk to him, not Costello.	是的。你得跟他談，而不是科斯特。
+talk	So the rumor was right: Costello finally got the hell out of Dodge, huh? Mwa hah hah!	所以傳聞是真的：科斯特終於滾出這個鬼地方了，是吧？哇哈哈哈！
+talk	These guys could be lying.	這些傢伙可能在說謊。
+talk	What good would lying do to us? We're the beggars here. Now tell us what you want.	說謊對我們有什麼好處？我們才是來求人的。現在說說你們想要什麼。
+talk	So he could go back to the Headquarters with your demand.	這樣他才能帶著你的要求回總部。
+talk	*Snort* You're an enemy, but I admire your straightforwardness. We want?	*哼* 你是敵人，但我欣賞你的直率。我們要的是？
+talk	Okay, that's enough.	好了，夠了。
+talk	What? I haven't even started?	什麼？我都還沒開始說？
+talk	Freeze!	不許動！
+talk	You're trapped,	你們被包圍了，
+talk	Buffaloes!	草寇們！
+talk	Wh-what the hell's going on?	怎、怎麼回事？
+talk	Boss! Boss!	老大！老大！
+talk	Everything went just as we planned!	一切都照我們的計畫進行！
+talk	You goddamn Cacti! You were disguised as the plants!	你們這些該死的凱特族！你們偽裝成植物！
+talk	Albert, stop looking and do something!	艾伯特，別光看著，做點什麼啊！
+talk	I-I'll go bring the rest of our gang!	我、我去叫剩下的同夥來！
+talk	WHAT?	什麼？
+talk	ALBERT!	艾伯特！
+talk	Hey Johnny, your friend left you.	嘿，喬尼，你的朋友丟下你了。
+talk	He ran to save himself. *Chuckle*	他跑去保命了。*輕笑*
+talk	Ivoka and our Cacti friends, you did a good job! You can take him away now.	伊伏卡和我們凱特族的朋友們，幹得好！現在可以把他帶走了。
+talk	Let's go!	走吧！
+talk	We've got you now!	這下抓到你了！
+talk	Stop resisting!	別再反抗了！
+talk	Hmpf, don't you want your ores back?!	哼，你們不想要回礦石嗎？！
+talk	Who cares about the ores?	誰在乎礦石？
+talk	Our job is to take you away!	我們的任務是把你帶走！
+talk	Shut up before I put a ring through your nose!	閉嘴，不然我在你鼻子上穿個環！
+talk	Guys, let's go!	各位，走吧！
+talk	Let's go back, shall we?	我們回去吧，好嗎？

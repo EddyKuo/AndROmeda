@@ -1,0 +1,892 @@
+# source: rathena/npc/re/merchants/coin_exchange.txt
+# source: rathena/npc/re/merchants/diamond.txt
+# source: rathena/npc/re/merchants/eden_market.txt
+# source: rathena/npc/re/merchants/enchan_edda_half_moon.txt
+# source: rathena/npc/re/merchants/enchan_illusion_17_1.txt
+# source: rathena/npc/re/merchants/enchan_illusion_dungeons.txt
+# source: rathena/npc/re/merchants/enchan_ko.txt
+say	[Coin Exchanger CX-1]\nWelcome to CX-1. If you have coins, you can exchange them to high or low grade coins.	[代幣兌幣機CX-1]\n歡迎使用CX-1。如果你有代幣，可以兌換成高級或低級代幣。
+say	[Coin Exchanger CX-1]\nThank you for coming.	[代幣兌幣機CX-1]\n感謝您的光臨。
+say	[Coin Exchanger CX-1]\nYou chose a coin that you don't have.\nThank you for coming.	[代幣兌幣機CX-1]\n您選擇了您沒有的代幣。\n感謝您的光臨。
+say	[Coin Exchanger CX-1]\n----Rate of exchange----\nHigher exchange - 30 to 10\nLower exchange - 10 to 30\n------------------------\n^ff3333When you exchange, we charge a fee according to the current market price.^000000	[代幣兌幣機CX-1]\n----兌換比率----\n往高級兌換－30換10\n往低級兌換－10換30\n------------------------\n^ff3333兌換時，將依目前市價收取手續費。^000000
+menu	higher	往高級
+menu	lower	往低級
+say	[Coin Exchanger CX-1]\nThis coin is not available to exchange to {*} coin.\nThank you for coming.	[代幣兌幣機CX-1]\n這種代幣無法兌換成{*}代幣。\n感謝您的光臨。
+say	[Coin Exchanger CX-1]\nYou don't have enough coins to exchange to {*} coin.\nThank you for coming.	[代幣兌幣機CX-1]\n您的代幣不足，無法兌換成{*}代幣。\n感謝您的光臨。
+say	[Coin Exchanger CX-1]\n^003399{*}^000000 unit(s) of ^003399 {*}^000000 taken.\nI exchanged them for ^003399{*} coins^000000, after deducting ^003399{*}^000000 unit(s), ^003399{*}^000000 unit(s) remaining.	[代幣兌幣機CX-1]\n已收取^003399{*}^000000個^003399 {*}^000000。\n已兌換為^003399{*}代幣^000000，扣除手續費^003399{*}^000000個，剩餘^003399{*}^000000個。
+say	[Special Vending Machine]\nWelcome to CX-82. You have a Silvervine Fruit, so you can purchase the Malangdo Specialty that has special ability.	[特產自動販賣機CX-82]\n歡迎使用CX-82。您持有獼猴桃果實，可以購買具有特殊能力的綿綿島特產。
+say	[Special Vending Machine]\nSeagod's Protection is an item used for entering the Culvert memorial dungeon during a certain period.	[特產自動販賣機CX-82]\n海神護身符是在一定期間內進入地下水道副本時使用的物品。
+say	[Special Vending Machine]\nOctopus Hunting Stick is an item used for entering the Culvert memorial dungeon during a certain period.	[特產自動販賣機CX-82]\n捕章魚棍是在一定期間內進入地下水道副本時使用的物品。
+say	[Special Vending Machine]\nPremium and Ordinary Lubricant are items used for separation of equipment and cards. If you visit the specialist Jeremy with either item, he will explain more details of the effects.	[特產自動販賣機CX-82]\n高級潤滑油和普通潤滑油是用來分離裝備與卡片的物品。帶著其中一種去找貓咪訓練師，他會詳細說明效果。
+say	[Special Vending Machine]\nSillit Pong is special item that separates sockets with MVP cards. Unable to separate MVP card by Premium and Ordinary Lubricant.	[特產自動販賣機CX-82]\n王水是能從裝備上分離MVP卡片的特殊物品。高級潤滑油和普通潤滑油無法分離MVP卡片。
+say	[Special Vending Machine]\nYou choose ^005500{*}^000000. For purchasing, you need ^005500{*}^000000 unit(s) of Silvervine Fruit.	[特產自動販賣機CX-82]\n您選擇了^005500{*}^000000。購買需要^005500{*}^000000個獼猴桃果實。
+say	[Special Vending Machine]\nThank you for coming.	[特產自動販賣機CX-82]\n感謝您的光臨。
+say	[Special Vending Machine]\nNot enough Silvervine Fruit.\nClosing the transaction.\nThank you for coming.	[特產自動販賣機CX-82]\n獼猴桃果實不足。\n交易結束。\n感謝您的光臨。
+say	[Special Vending Machine]\nThe transaction is completed. Thank you for coming.	[特產自動販賣機CX-82]\n交易完成。感謝您的光臨。
+say	It seems you have too much in your inventory. Let's try again after getting rid of some of your belongings.	你身上的物品好像太多了。整理掉一些物品後再試一次吧。
+say	Your inventory is too heavy now. Please come back after getting rid of some of your belongings.	你現在身上的東西太重了。請整理掉一些物品後再來。
+say	[Merchant K]\nThank you for the trade.\nWe exchange ^ff000010 C Grade Coin^000000 to ^3333ff1 Mora Coin^000000. Shall we begin then?	[黑暗的換錢商]\n感謝您的交易。\n我們用^ff000010個C級代幣^000000換^3333ff1個穆拉村硬幣^000000。那麼開始吧？
+say	[Merchant K]\nLet's exchange some other time.	[黑暗的換錢商]\n下次再來換吧。
+say	[Merchant K]\nYou need ^ff0000{*}^000000 C Grade Coin to perform the exchange. But you don't seem to have enough now.	[黑暗的換錢商]\n兌換需要^ff0000{*}^000000個C級代幣，但你現在好像不夠。
+say	[Merchant K]\nC Grade Coin ^003399{*}^000000 well received.\nExchanged to ^003399{*}^000000 Mora Coin.	[黑暗的換錢商]\n確實收到C級代幣^003399{*}^000000個。\n已兌換為^003399{*}^000000個穆拉村硬幣。
+say	[Merchant K]\nWould you like to continue?	[黑暗的換錢商]\n要繼續兌換嗎？
+say	[Dark Machine TX100]\nThank you for visiting TX100. You can exchange coins into higher or lower level coins.	[黑暗的換錢機TX100]\n感謝使用TX100。可以將代幣兌換成高等級或低等級的代幣。
+say	[Dark Machine TX100]\nFor a lower level coin exchange you can do 500 as a 1 time maximum, and for higher level coin exchange you can do 99 as a 1 time maximum.	[黑暗的換錢機TX100]\n往低等級兌換一次最多500個，往高等級兌換一次最多99個。
+say	[Dark Machine TX100]\nThank you for coming.	[黑暗的換錢機TX100]\n感謝您的光臨。
+say	[Dark Machine TX100]\nYou've chosen abnormal menu.\nAborting process. Thank you for coming.	[黑暗的換錢機TX100]\n您選擇了異常的選單。\n中止處理。感謝您的光臨。
+say	[Dark Machine TX100]\nYou chose a coin that you don't have.\nAborting process. Thank you for coming.	[黑暗的換錢機TX100]\n您選擇了您沒有的代幣。\n中止處理。感謝您的光臨。
+say	[Dark Machine TX100]\n----Exchange Rate----\nHigher Coin - 3 to 1\nLower Coin - 1 to 3\n---------------------\n^ff3333We take a small vendor fee from your exchanged coins.^000000	[黑暗的換錢機TX100]\n----兌換比率----\n往高等級－3換1\n往低等級－1換3\n---------------------\n^ff3333我們會從兌換的代幣中收取少許手續費。^000000
+say	[Dark Machine TX100]\nThis coin cannot be exchanged to a {*} level coin.\nAborting process. Thank you for coming.	[黑暗的換錢機TX100]\n這種代幣無法兌換成{*}等級的代幣。\n中止處理。感謝您的光臨。
+say	[Dark Machine TX100]\nYou have not enough coins for a {*} level coin exchange.\nAborting process. Thank you for coming.	[黑暗的換錢機TX100]\n您的代幣不足，無法兌換{*}等級的代幣。\n中止處理。感謝您的光臨。
+say	[Dark Machine TX100]\nYou have too many {*} level coins already. Please come back with less coins.	[黑暗的換錢機TX100]\n您身上的{*}等級代幣已經太多了。請減少代幣數量後再來。
+say	[Dark Machine TX100]\nReceived ^003399{*}^000000 for ^003399{*}^000000 unit(s).\nWe have exchanged your coin to ^003399{*}^000000 unit(s) of ^003399{*} Level Coin^000000, deducted ^003399{*}^000000 unit(s) as exchanging fee.	[黑暗的換錢機TX100]\n已收取^003399{*}^000000，共^003399{*}^000000個。\n已兌換為^003399{*}^000000個^003399{*}等級代幣^000000，扣除^003399{*}^000000個作為手續費。
+say	You seem to have too many items. Give it a try after sorting out the item kinds.	你身上的物品種類好像太多了。整理一下物品後再試一次吧。
+say	You're not likely to be able to go on due to the heavy items you've got. Give it a try after lightening the weight.	你身上的物品太重，恐怕沒辦法繼續。減輕負重後再試一次吧。
+say	[Can Agency Guard]\nHey, you there... Have you seen any ^0000ffMalangdo Cat Can^000000s around here?	[罐頭管理局人員]\n喂，那邊那位……你有沒有在這附近看到^0000ff綿綿島貓食罐頭^000000？
+menu	Why are you asking?	為什麼這樣問？
+menu	Oh, you mean these?	喔，你是說這些嗎？
+say	[Can Agency Guard]\nUmm.\nWe at the Can Agency recently got some suspicious intelligence about them...	[罐頭管理局人員]\n嗯。\n我們罐頭管理局最近收到一些關於它們的可疑情報……
+say	[Can Agency Guard]\nThere were faulty products in bulk on the can production line for Malangdo specialty. These products, to be discarded, seem to have fallen into a retail dealer's hands.	[罐頭管理局人員]\n綿綿島特產的罐頭生產線上出了一大批瑕疵品。這些本該銷毀的產品，似乎流進了零售商手裡。
+say	[Can Agency Guard]\nActually they were hard to distinguish from normal products. But it obviously says ^0000ffMalangdo Cat Can^000000 outside.	[罐頭管理局人員]\n其實它們跟正常產品很難分辨，但外面明明寫著^0000ff綿綿島貓食罐頭^000000。
+say	[Can Agency Guard]\nAs faulty products are moving around on the market, we've been collecting them as is our duty. Have you ever seen anyone who has things like what I'm describing?	[罐頭管理局人員]\n瑕疵品正在市面上流通，回收它們是我們的職責。你有沒有看過誰持有我說的這種東西？
+say	[Can Agency Guard]\nIf you find anyone selling these products, please come and tell me.	[罐頭管理局人員]\n如果發現有人在賣這些產品，請來告訴我。
+say	[Can Agency Guard]\nUmm? I cannot see the ^0000ffMalangdo Cat Can^000000 from you. Don't forget to bring it to me if you've found out...	[罐頭管理局人員]\n嗯？你身上沒有^0000ff綿綿島貓食罐頭^000000啊。要是找到了，別忘了拿來給我……
+say	[Can Agency Guard]\nThe Malangdo Cat Can is a faulty product. Let me exchange it to 3 E Grade Coins. How about that?	[罐頭管理局人員]\n綿綿島貓食罐頭是瑕疵品。我用3個E級代幣跟你換一個，怎麼樣？
+menu	I won't exchange	我不換
+menu	^0000ff1^000000 Can -> ^0000ff3^000000 E Grade Coin	^0000ff1^000000個罐頭 -> ^0000ff3^000000個E級代幣
+menu	^0000ff10^000000 Can -> ^0000ff30^000000 E Grade Coin	^0000ff10^000000個罐頭 -> ^0000ff30^000000個E級代幣
+menu	^0000ff100^000000 Can -> ^0000ff300^000000 E Grade Coin	^0000ff100^000000個罐頭 -> ^0000ff300^000000個E級代幣
+menu	Exchange all I've got	全部都換
+say	[Can Agency Guard]\nUmm, I'm not here forever, so come to me if you'd like to exchange while I still am.	[罐頭管理局人員]\n嗯，我不會一直待在這裡，想換的話趁我還在的時候來吧。
+say	[Can Agency Guard]\nUmm? I don't think you have enough to exchange... Come to me again when the amount is exactly decided.	[罐頭管理局人員]\n嗯？你的數量好像不夠換……決定好確切數量再來找我吧。
+say	[Can Agency Guard]\nExchanged {*} Malangdo Cat Can to {*} E Class Coin. Check it out.	[罐頭管理局人員]\n已將{*}個綿綿島貓食罐頭換成{*}個E級代幣，請確認一下。
+say	Ahaaa~\nIf you want to buy this stuff,\nyou can talk to me\nwhen you grow up a little more.\nThis stuff is too expensive\nfor a child~	啊哈～\n想買這些東西的話，\n等你再長大一點再來找我吧。\n這些東西對小孩子來說太貴了～
+say	Nice to meet you~~\nI am! YES~~ That's right!\nI'm selling special stuff\nwhich you can see only here on Meow Meow Island!	很高興認識你～～\n我就是！沒錯～～就是這樣！\n我賣的是只有在喵喵島這裡才看得到的特別商品！
+say	How about it? What are you waiting for?\nWhy don't you take a look at\nwhat kinds of stuff I have?	怎麼樣？還在等什麼？\n要不要看看我有哪些東西呢？
+say	[Wandering Merchant]\nOh~\nThese are rental items, so make sure you know if you have the ^0000FF1 hour^000000 or ^0000FF7 day^000000 version.	[流浪商人]\n喔～\n這些是租借物品，請確認清楚是^0000FF1小時^000000版還是^0000FF7天^000000版喔。
+say	[Roving Merchant]\nJust for your information,\nSow Bug, Starfish, Dried Squid, and Flying Fish are the items which you can use for 1 hour.	[浪跡商人]\n順便告訴你，\n鼠婦蟲子彈、海星飛鏢、魷魚乾飛刀和飛魚飛刀是可以使用1小時的物品。
+say	Well then, do you want to take a look at what I have now?	那麼，要看看我現在有什麼嗎？
+say	It seems that there are too many items in your inventory.\nPlease make space and come back again~	你身上的物品好像太多了。\n請騰出空間後再來～
+say	It seems that you're overweight.\nPlease reduce your weight and come back again~	你好像超重了。\n請減輕負重後再來～
+say	Well, take a good look at them~~~	好，慢慢看吧～～～
+say	Well, then. I'll see you next time.\nGoodbye.	那麼，下次見。\n再會。
+say	The price of ^0000FF[{*}]^000000 is	^0000FF[{*}]^000000的價格是
+say	{*} E Grade Coin or {*} Malangdo Canned Specialties.	{*}個E級代幣或{*}個綿綿島風味罐頭。
+say	{*} Malangdo Canned Specialties.	{*}個綿綿島風味罐頭。
+say	{*} Silvervine Fruit.	{*}個獼猴桃果實。
+say	Would you like to purchase\n^0000FF[{*}]^000000 with E Grade Coins?	要用E級代幣購買\n^0000FF[{*}]^000000嗎？
+say	Would you like to\npurchase ^0000FF[{*}]^000000?	要購買\n^0000FF[{*}]^000000嗎？
+say	I'm sorry, you need more {*}.	很抱歉，你需要更多的{*}。
+say	Sorry, you've purchased too many.\nYou need to make more space in your inventory. Please come back later.	抱歉，你買太多了。\n請先整理出物品欄的空間再來。
+say	Thank you.	謝謝。
+say	Always be careful\nwhen you purchase items.	購買物品時\n一定要小心喔。
+menu	Spearfish	劍旗魚槍
+menu	Tuna	鮪魚錘
+menu	Hairtail	白帶魚劍
+menu	Saurel	竹莢魚劍
+menu	Malang Snow Crab	綿綿大蟹弓
+menu	Brindle Eel	斑紋鰻魚弓
+menu	Hairtail (7Days)	白帶魚劍（7天）
+menu	Spearfish (7Days)	劍旗魚槍（7天）
+menu	Saurel (7Days)	竹莢魚劍（7天）
+menu	Tuna (7Days)	鮪魚錘（7天）
+menu	Brindle Eel (7Days)	斑紋鰻魚弓（7天）
+menu	Malang Snow Crab (7Days)	綿綿大蟹弓（7天）
+menu	[Spearfish(1hr)] 8 E-Coins/50 Cans	[劍旗魚槍(1小時)] 8個E級代幣／50個罐頭
+menu	[Tuna(1hr)] 8 E-Coins/50 Cans	[鮪魚錘(1小時)] 8個E級代幣／50個罐頭
+menu	[Hairtail(1hr)] 8 E-Coins/50 Cans	[白帶魚劍(1小時)] 8個E級代幣／50個罐頭
+menu	[Saurel(1hr)] 8 E-Coins/50 Can	[竹莢魚劍(1小時)] 8個E級代幣／50個罐頭
+menu	[Malang Snow Crab(1hr)] 8 E-Coins/50 Can	[綿綿大蟹弓(1小時)] 8個E級代幣／50個罐頭
+menu	[Brindle Eel(1hr)] 8 E-Coins/50 Can	[斑紋鰻魚弓(1小時)] 8個E級代幣／50個罐頭
+menu	[Hairtail(7Days)] 10 Silvervine Fruit	[白帶魚劍(7天)] 10個獼猴桃果實
+menu	[Spearfish(7Days)] 10 Silvervine Fruit	[劍旗魚槍(7天)] 10個獼猴桃果實
+menu	[Saurel(7Days)] 10 Silvervine Fruit	[竹莢魚劍(7天)] 10個獼猴桃果實
+menu	[Tuna(7Days)] 10 Silvervine Fruit	[鮪魚錘(7天)] 10個獼猴桃果實
+menu	[Brindle Eel(7Days)] 10 Silvervine Fruit	[斑紋鰻魚弓(7天)] 10個獼猴桃果實
+menu	[Malang Snow Crab(7Days)] 10 Silvervine Fruit	[綿綿大蟹弓(7天)] 10個獼猴桃果實
+menu	End purchasing.	結束購買。
+say	[Wandering Merchant]\nWell, then. I'll see you next time.\nGoodbye.	[流浪商人]\n那麼，下次見。\n再會。
+say	[Wandering Merchant]\nAre you interested in ^0000FF[{*}]^000000?	[流浪商人]\n你對^0000FF[{*}]^000000有興趣嗎？
+say	This is... a fish that moves according to the season, very tasty!\nBut this is only a food that I'm talking about, yummy~	這個是……會隨著季節洄游的魚，非常美味！\n不過我說的只是食物的部分啦，好吃～
+say	[Wandering Merchant]\nOf course, this is ^DC143CTwo-Handed Spear^000000.\nIt gives a high chance of\ncausing the Bleeding status\nwhen you're using Pierce or Clashing Spiral~	[流浪商人]\n當然，這是一把^DC143C雙手矛^000000。\n使用連刺攻擊或螺旋擊刺時，\n有很高的機率造成出血狀態～
+say	[Wandering Merchant]\nMore details are...\nIncrease 100% of Clashing Spiral ATK and 50% of Inspiration ATK,\nadditional ATK + 30 when Base Lv. is over 100.\nBase ATK is 220.	[流浪商人]\n更詳細地說……\n螺旋擊刺攻擊力增加100%，靈感攻擊力增加50%，\n基本等級100以上時，攻擊力再+30。\n基本攻擊力為220。
+say	This is a very popular fish\nwhich is used in various dishes.\nSwordman, Merchant, and Acolyte classes can use it\nas a ^DC143CMace^000000.	這是一種很受歡迎的魚，\n可以拿來做各種料理。\n劍士系、商人系和服事系職業\n可以把它當作^DC143C鈍器^000000使用。
+say	[Wandering Merchant]\nIt gives a high chance of executing the Stun or Auto-Spell Bash\nwhen using close-range physical attacks.\nBase ATK is 180.	[流浪商人]\n進行近距離物理攻擊時，\n有很高的機率造成昏迷或自動施放狂擊。\n基本攻擊力為180。
+say	[Wandering Merchant]\nMore details are...\nadditional ATK + 20 when Base Lv. is over 100,\nfreeze self with low rate.	[流浪商人]\n更詳細地說……\n基本等級100以上時，攻擊力再+20，\n並有低機率讓自己陷入冰凍。
+say	This fish looks like a long belt.	這條魚看起來像一條長長的腰帶。
+say	[Wandering Merchant]\nThis is a ^DC143CTwo-Handed Sword^000000\nwhich most swordmen can use.\nIt increases 50% of critical damage when attacking and CRI + 20.\nBase ATK is 220.	[流浪商人]\n這是大部分劍士都能使用的^DC143C雙手劍^000000。\n攻擊時爆擊傷害增加50%，爆擊+20。\n基本攻擊力為220。
+say	[Wandering Merchant]\nMore details are...\nadditional ATK + 50 when Base Lv. is over 100.	[流浪商人]\n更詳細地說……\n基本等級100以上時，攻擊力再+50。
+say	This is a ^DC143CDagger^000000 which gives MATK + 100\nand ATK + 30 for 7sec at a certain rate with physical attacks.	這是一把^DC143C短劍^000000，物理攻擊時有一定機率\n在7秒內魔法攻擊力+100、攻擊力+30。
+say	[Wandering Merchant]\nMore details are...\ngives MATK + 20 for 7sec at a certain rate with magical attacks\nand additional MATK + 10, ATK + 10 when Base Lv. is over 100.\nBase ATK is 160.	[流浪商人]\n更詳細地說……\n魔法攻擊時有一定機率在7秒內魔法攻擊力+20，\n基本等級100以上時，魔法攻擊力再+10、攻擊力再+10。\n基本攻擊力為160。
+say	This is a ^DC143CBow^000000 which increases LUK + 3 and 50% of critical damage,\nand increases 20% of long rage physical ATK when Base Lv. is over 100.\nBase ATK is 120.	這是一把^DC143C弓^000000，幸運+3，爆擊傷害增加50%，\n基本等級100以上時，遠距離物理攻擊力增加20%。\n基本攻擊力為120。
+say	[Wandering Merchant]\nMore details are...\ncan be used by Archer, Thief, and Rogue classes.	[流浪商人]\n更詳細地說……\n弓箭手系、盜賊和流氓職業都可以使用。
+say	This is a ^DC143CBow^000000.\nBecause it has elastic force,\nwe started to use it as a Bow.\nBase ATK is 180.	這是一把^DC143C弓^000000。\n因為它很有彈性，\n我們就開始拿它當弓來用了。\n基本攻擊力為180。
+say	[Wandering Merchant]\nMore details are...\nAGI + 3, and ASPD + 2 for 5sec at a certain rate with long range physical attacks.\nAlso gives additional 20% of long range physical ATK when Base Lv. is over 100.\nHunter, Bard, and Dancer classes can use it.	[流浪商人]\n更詳細地說……\n敏捷+3，遠距離物理攻擊時有一定機率在5秒內攻擊速度+2。\n基本等級100以上時，遠距離物理攻擊力再增加20%。\n獵人、吟遊詩人和舞孃職業可以使用。
+menu	Cat Paw Glove	貓掌手套
+menu	Cat Club	貓爪木錘
+menu	[Cat Paw Glove] 32 E-Coins/200 Cans	[貓掌手套] 32個E級代幣／200個罐頭
+menu	[Cat Club] 32 E-Coins/200 Cans	[貓爪木錘] 32個E級代幣／200個罐頭
+say	[Stinky Merchant]\nWell, then. I'll see you next time.\nGoodbye.	[勢利眼商人]\n那麼，下次見。\n再會。
+say	[Stinky Merchant]\nAre you interested in ^0000FF[{*}]^000000?	[勢利眼商人]\n你對^0000FF[{*}]^000000有興趣嗎？
+say	This is a glove which can give happiness\njust by wearing it.	這是一副只要戴上\n就能讓人感到幸福的手套。
+say	[Stinky Merchant]\nThis is an ^DC143CAccessory^000000\nand its defense is 5.\nIt also gives\nVIT + 1, AGI + 1, DEX + 1, LUK + 1.	[勢利眼商人]\n這是^DC143C飾品^000000，\n防禦力為5。\n另外還能讓\n體力+1、敏捷+1、靈巧+1、幸運+1。
+say	[Stinky Merchant]\nMore details are...\nSLOT : 1 / Refine : Unable / Destruction : Unable	[勢利眼商人]\n更詳細地說……\n插槽：1／精煉：不可／損壞：不會
+say	It looks like it wouldn't hurt, don't you think so?\nBut I'm telling you, it can hurt someone.	看起來好像打人不會痛，對吧？\n不過我跟你說，它可是會傷人的。
+say	[Stinky Merchant]\nThis is a ^DC143CMace^000000 that increases 15% of damage to the animal type of monster.\nBase ATK is 88.\nThe other details are\nWeapon Lv : 1 / SLOT : 3 / Refine : Able / Destruction : Unable	[勢利眼商人]\n這是一把^DC143C鈍器^000000，對動物型魔物的傷害增加15%。\n基本攻擊力為88。\n其他資訊為\n武器等級：1／插槽：3／精煉：可／損壞：不會
+menu	Flying Fish	飛魚飛刀
+menu	Sow Bug	鼠婦蟲子彈
+menu	Dried Squid	魷魚乾飛刀
+menu	Starfish	海星飛鏢
+menu	[Flying Fish] 200 Cans	[飛魚飛刀] 200個罐頭
+menu	[Sow Bug] 200 Cans	[鼠婦蟲子彈] 200個罐頭
+menu	[Dried Squid] 200 Cans	[魷魚乾飛刀] 200個罐頭
+menu	[Starfish] 200 Cans	[海星飛鏢] 200個罐頭
+say	[Roving Merchant]\nWell, then. I'll see you next time.\nGoodbye.	[浪跡商人]\n那麼，下次見。\n再會。
+say	[Roving Merchant]\nAre you interested in ^0000FF[{*}]^000000?	[浪跡商人]\n你對^0000FF[{*}]^000000有興趣嗎？
+say	This is the one that flies\nwith a big pectoral.	這是一種張著大胸鰭\n在空中飛的魚。
+say	[Roving Merchant]\nThis is a ^DC143CThrowing Weapon^000000.\nOf course, it can give fatal wounds to the enemy\nat a certain rate when attacking.	[浪跡商人]\n這是^DC143C投擲武器^000000。\n當然，攻擊時有一定機率\n對敵人造成致命傷。
+say	[Roving Merchant]\nIts property is neutral and ATK is 50.	[浪跡商人]\n屬性為無屬性，攻擊力為50。
+say	In that case, I'll explain for you.\nThis is a ^DC143CBullet^000000 which stuns the enemy at a certain rate when attacking.	那我來為你說明吧。\n這是^DC143C子彈^000000，攻擊時有一定機率讓敵人昏迷。
+say	[Roving Merchant]\nI feel somthing bad\nis moving in my pocket but...\nit is neutral property and its ATK is 50.	[浪跡商人]\n我感覺口袋裡\n好像有什麼噁心的東西在動……\n總之它是無屬性，攻擊力為50。
+say	I'll explain about this item.\nThis is a ^DC143CThrowing Weapon^000000 which causes darkness at a certain rate.\nIt's neutral property and its ATK is 50.	我來說明一下這個物品。\n這是^DC143C投擲武器^000000，有一定機率造成黑暗狀態。\n屬性為無屬性，攻擊力為50。
+say	[Roving Merchant]\nIt is compressed\nand put into a very small box,\nso be careful when you open it.	[浪跡商人]\n它被壓縮後\n裝進一個很小的盒子裡，\n打開時請小心。
+say	I'll explain about this item.\nThis is a ^DC143CThrowing Weapon^000000 which stuns the enemy at a certain rate.	我來說明一下這個物品。\n這是^DC143C投擲武器^000000，有一定機率讓敵人昏迷。
+say	[Roving Merchant]\nIt is perfectly organized and packed\nso you can't even see inside.\nIt is neutral property and its ATK is 110.	[浪跡商人]\n它被包裝得整整齊齊，\n連裡面都看不到。\n屬性為無屬性，攻擊力為110。
+say	[Roving Merchant]\nFor your information,\none box contains\n200 units.	[浪跡商人]\n順便告訴你，\n一個箱子裡\n裝有200個。
+say	- Stop Here!! -\n- You have too many items. -\n- You cannot carry any more items. -\n- Lighten your load and -\n- try again. -	－ 停下來！！ －\n－ 你身上的物品太多了。 －\n－ 無法再攜帶更多物品。 －\n－ 請減輕負重後 －\n－ 再試一次。 －
+say	[Armor Merchant]\nHello, this is Naphara's store, a place of high class goods.\nWhat would you need?	[防具商人 拿坡里]\n你好，這裡是拿坡里的商店，專賣高級商品。\n需要些什麼呢？
+menu	Str Glove	力量手套
+menu	Int Glove	智慧手套
+menu	Agi Glove	敏捷手套
+menu	Vit Glove	體力手套
+menu	Dex Glove	靈巧手套
+menu	Luk Glove	幸運手套
+say	[Armor Merchant]	[防具商人 拿坡里]
+say	^3131FFStr Glove^000000\n^3131FFMHP + 100, MSP + 20^000000\n^3131FFATK+1 increases for every STR+10^000000\n^3131FFATK +1% added above STR 110^000000	^3131FF力量手套^000000\n^3131FFMHP + 100，MSP + 20^000000\n^3131FF力量每+10，攻擊力+1^000000\n^3131FF力量110以上時，攻擊力+1%^000000
+say	^3131FFInt Glove^000000\n^3131FFMHP + 100, MSP + 20^000000\n^3131FFMATK+1 increases for every INT+10^000000\n^3131FFMATK +1% added above INT 110^000000	^3131FF智慧手套^000000\n^3131FFMHP + 100，MSP + 20^000000\n^3131FF智力每+10，魔法攻擊力+1^000000\n^3131FF智力110以上時，魔法攻擊力+1%^000000
+say	^3131FFAgi Glove^000000\n^3131FFMHP + 100, MSP + 20^000000\n^3131FFFLEE+1 increases for every AGI+10^000000\n^3131FFComplete Flee +1 added above AGI 110^000000	^3131FF敏捷手套^000000\n^3131FFMHP + 100，MSP + 20^000000\n^3131FF敏捷每+10，迴避率+1^000000\n^3131FF敏捷110以上時，完全迴避+1^000000
+say	^3131FFVit Glove^000000\n^3131FFMHP + 100, MSP + 20^000000\n^3131FFMHP+50 for every VIT+10^000000\n^3131FFMHP+1% added above VIT 110^000000	^3131FF體力手套^000000\n^3131FFMHP + 100，MSP + 20^000000\n^3131FF體力每+10，MHP+50^000000\n^3131FF體力110以上時，MHP+1%^000000
+say	^3131FFDex Glove^000000\n^3131FFMHP + 100, MSP + 20^000000\n^3131FFHIT+1 increases for every DEX+10^000000\n^3131FFRanged attack power +1% added above DEX 110^000000	^3131FF靈巧手套^000000\n^3131FFMHP + 100，MSP + 20^000000\n^3131FF靈巧每+10，命中率+1^000000\n^3131FF靈巧110以上時，遠距離攻擊力+1%^000000
+say	^3131FFLuk Glove^000000\n^3131FFMHP + 100, MSP + 20^000000\n^3131FFCRI+1 increases for every LUK+10^000000\n^3131FFCritical damage +1% added above LUK 110^000000	^3131FF幸運手套^000000\n^3131FFMHP + 100，MSP + 20^000000\n^3131FF幸運每+10，爆擊率+1^000000\n^3131FF幸運110以上時，爆擊傷害+1%^000000
+say	^3131FFRequired Level: 100^000000\n^3131FFSlot: 0^000000\n^3131FFWeight: 10^000000\nare the characteristic options.	以上是它的特性：\n^3131FF需求等級：100^000000\n^3131FF插槽：0^000000\n^3131FF重量：10^000000
+say	[Armor Merchant]\nIt costs 10 Splendide Coins.\nWould you like to buy it?	[防具商人 拿坡里]\n價格是10個史波浪壯麗硬幣。\n要購買嗎？
+menu	Buy it.	購買。
+menu	Don't buy it.	不買。
+say	[Armor Merchant]\nIt seems like you don't have enough coins.	[防具商人 拿坡里]\n你的硬幣好像不夠。
+say	[Armor Merchant]\nGreat, it's yours. Thank you.	[防具商人 拿坡里]\n好的，這是你的了。謝謝惠顧。
+say	[Slot Expert]\nI am Slot Expert Nattuer.\nIf you bring me an item from my little brother Naphara along with 5 Splendide Coins, I will open up one Slot for you.	[打洞專家 拿托里]\n我是打洞專家拿托里。\n只要帶著我弟弟拿坡里的物品和5個史波浪壯麗硬幣來，我就幫你打開一個插槽。
+menu	Activate a Slot.	開啟插槽。
+say	[Slot Expert]\nSlot activation is an extremely difficult procedure that can fail even with heightened care and the use of a magnifying lens.	[打洞專家 拿托里]\n開啟插槽是非常困難的作業，就算再小心、用上放大鏡也可能失敗。
+say	[Slot Expert]\nOf course, if your heart were as big as that flower-filled land, you wouldn't mind. Right? Should I go for it?	[打洞專家 拿托里]\n當然，如果你的心胸像那片花海一樣寬大，應該不會在意吧？要我動手了嗎？
+say	[Slot Expert]\nWhich item would you like to activate with a Slot?	[打洞專家 拿托里]\n你想替哪個物品開啟插槽？
+menu	Ag Glove	敏捷手套
+say	[Slot Expert]\nLet's confirm for the last time. Is the one you want {*}?	[打洞專家 拿托里]\n最後確認一次。你要的是{*}嗎？
+say	[Slot Expert]\nWhy don't you talk to me when you know for sure.	[打洞專家 拿托里]\n等你確定了再來找我吧。
+say	[Slot Expert]\nYou don't have that item. Why don't you talk to me when you know for sure.	[打洞專家 拿托里]\n你沒有那個物品。等你確定了再來找我吧。
+say	[Slot Expert]\nYou don't have enough coins. Why don't you talk to me when you know for sure.	[打洞專家 拿托里]\n你的硬幣不夠。等你確定了再來找我吧。
+say	[Slot Expert]	[打洞專家 拿托里]
+say	Shoot, I'm sorry. It failed.\nBut I'm sure it will work next time. I have a feeling.	可惡，對不起，失敗了。\n不過我相信下次一定會成功，我有這種預感。
+say	My eyes feel like they're gonna pop out.\nNonetheless, congratulations. Slot activation was successful.	我的眼睛好像快掉出來了。\n不管怎樣，恭喜你，插槽開啟成功了。
+say	[Herb Merchant]\nWelcome, this is Plafina's Herb Store where only the freshest herbs are provided~!	[藥草商人 普萊翩娜]\n歡迎光臨，這裡是普萊翩娜的藥草店，只賣最新鮮的藥草喔～！
+menu	Snow Flip	冰雪花瓣
+menu	Peony Mommy	溫馨花瓣
+menu	Slapping Herb	薄荷藥草
+menu	Yggdrasil Dust	天地樹灰塵
+say	[Herb Merchant]\nCome back anytime.	[藥草商人 普萊翩娜]\n歡迎隨時再來。
+say	[Herb Merchant]	[藥草商人 普萊翩娜]
+say	Snow Flip has special effects on ^3131FFBurning, Bleeding, Deep Sleep, Sleep^000000.	冰雪花瓣對^3131FF燃燒、出血、深度睡眠、睡眠^000000有特殊效果。
+say	Peony Mamy has special effects on ^3131FFFrost, Frozen, Freezing^000000	溫馨花瓣對^3131FF霜凍、冰凍、凍結^000000有特殊效果
+say	Slapping Herb has special effects on ^3131FFStun, Fear, Chaos, Hallucination^000000	薄荷藥草對^3131FF昏迷、恐懼、混亂、幻覺^000000有特殊效果
+say	Yggdrasil Dust has special effects on ^3131FFBlind, Curse, Decrease Agility, Reverse Orcish^000000.	天地樹灰塵對^3131FF黑暗、詛咒、速度減少、獸人化^000000有特殊效果。
+say	Requires 5 seconds between uses.\nIt costs {*} Splendide Coins for each.	每次使用需間隔5秒。\n每個要價{*}個史波浪壯麗硬幣。
+menu	Buy 1.	買1個。
+menu	Buy 10.	買10個。
+say	[Herb Merchant]\nWould you like to buy {*} {*}?	[藥草商人 普萊翩娜]\n要買{*}個{*}嗎？
+say	[Herb Merchant]\nYou don't have enough coins.	[藥草商人 普萊翩娜]\n你的硬幣不夠。
+say	[Herb Merchant]\nThank you for your business.	[藥草商人 普萊翩娜]\n謝謝惠顧。
+say	You have too many items to continue.	你身上的物品太多，無法繼續。
+say	[Paltu]\nWoohoo- Greetings. What are you looking for? Lots of goods here.	[複製專家 巴豆]\n呼呼－你好。在找什麼嗎？這裡貨可多了。
+menu	Replication?	複製？
+menu	I know you got lots up your sleeve!	我知道你一定還藏了不少本事！
+say	[Paltu]\nReally? Hmm?	[複製專家 巴豆]\n真的嗎？嗯？
+say	[Paltu]\nOne can say that there's no one better in Eclage than I at utilizing magic resistance.	[複製專家 巴豆]\n要說運用魔法抗性，整個埃克拉珠沒有人比我更厲害。
+say	[Paltu]\nI'll give you a good price whatever it is. Just trust me.	[複製專家 巴豆]\n不管是什麼，我都給你好價錢。相信我就對了。
+menu	Could you do something for me?	可以幫我做點東西嗎？
+say	[Paltu]\nHey, I like your attitude.	[複製專家 巴豆]\n嘿，我喜歡你的態度。
+say	[Paltu]\nAh- you know the hat you're wearing?	[複製專家 巴豆]\n啊－你頭上戴的那頂帽子？
+say	[Paltu]\nDon't you have any of those hats lying around in storage that are solid but too ugly to wear? You do, right?	[複製專家 巴豆]\n你倉庫裡是不是有那種很堅固、但醜到不想戴的帽子？有吧？
+say	[Paltu]\nSee! I knew it. I knew it from the first minute.	[複製專家 巴豆]\n看吧！我就知道。我一開始就看出來了。
+say	[Paltu]\nIf you bring me ^ff0000 50 Splendide Coins and the ingredients^000000, I'll make you a new hat in the same shape but worn as a ^ff0000Costume^000000.	[複製專家 巴豆]\n只要帶來^ff000050個史波浪壯麗硬幣和材料^000000，我就幫你做一頂形狀一樣、但是當作^ff0000服裝^000000穿戴的新帽子。
+say	[Paltu]\nHmm, what was it...?\nI think you adventurers call them ^0571B0Costumes^000000? right?	[複製專家 巴豆]\n嗯，那個叫什麼來著……？\n你們冒險家好像叫它^0571B0服裝^000000？對吧？
+menu	Yes~ What do you need?	對～需要什麼呢？
+say	[Paltu]\nI need 1 ^0571B0hat to replicate^000000 and\nI need ^E1281E 4 Crystal Mirrors^000000 for magic resistance, ^E1281E 1 Fairy Magic Powder^000000 as the catalyst, and ^E1281E Emerald, Ruby, Sapphire, Topaz, and Zircon, 10 of each^000000, to be used for amplifying the magic power.	[複製專家 巴豆]\n我需要1頂^0571B0要複製的帽子^000000，\n還有魔法抗性用的^E1281E4個水晶鏡子^000000、當催化劑的^E1281E1個精靈魔法粉末^000000，以及用來增幅魔力的^E1281E綠寶石、紅寶石、藍寶石、黃寶石、青綠寶石各10個^000000。
+say	[Paltu]\nThere's quite a lot of ingredients, right? Well, I can't do anything about that. Dealing with magic power is not a joke.	[複製專家 巴豆]\n材料很多吧？這也沒辦法，處理魔力可不是開玩笑的。
+menu	Which hats can be replicated?	哪些帽子可以複製？
+say	[Paltu]\nOh! You're pretty sharp!\nAlmost forgot the most important thing.	[複製專家 巴豆]\n喔！你還真精明！\n我差點忘了最重要的事。
+say	[Paltu]\nHats that I can replicate are:\n^0571B0Frog Hat, Romantic Flower, Magestic Goat, Blush, Valkyrie Helm, Deviruchi Hat, Assassin Mask, Elven Ears, Hahoe Mask, and Boys Cap^000000 a total of 10 types.	[複製專家 巴豆]\n我能複製的帽子有：\n^0571B0青蛙帽、花葉、山羊頭盔、紅暈、巴基力頭具、小惡魔帽、刺客口罩、妖精長耳朵飾、河回假面、學生帽^000000，總共10種。
+say	[Paltu]\nWhat do you think? I'll make it happen as long as I have the ingredients and the compensation.	[複製專家 巴豆]\n覺得怎麼樣？只要有材料和報酬，我就幫你做出來。
+menu	Show me what you got!	讓我看看你的本事！
+say	[Paltu]\nWhat? Are you kidding me? Please tell me you are!	[複製專家 巴豆]\n什麼？你在開玩笑吧？拜託告訴我你是開玩笑的！
+say	[Paltu]\nOh wow.\nYou made the right call. I thought I was going to starve to death because the Laphines have no interest in pretty hats.	[複製專家 巴豆]\n哇喔。\n你做了正確的決定。守護精靈對漂亮帽子一點興趣也沒有，我還以為自己要餓死了。
+say	[Paltu]\nI'll make it a great deal for you. You really should know I'm giving you a good deal here.	[複製專家 巴豆]\n我會給你很划算的價錢。你可要知道，我這是給你優惠喔。
+say	[Paltu]\nIs there something you had in mind? Why don't you take a look?	[複製專家 巴豆]\n有想好要做哪一頂嗎？看看吧。
+say	[Paltu]\nIs ^0571B0{*}^000000 what you wanted?	[複製專家 巴豆]\n你要的是^0571B0{*}^000000嗎？
+say	[Paltu]\nAy... Credit purchases are difficult for me.	[複製專家 巴豆]\n唉……賒帳我可不太方便。
+say	[Paltu]\n^0571B0{*}^000000 and\n^E1281E50 Splendide Coins, 4 Crystal Mirrors, 1 Fairy Magic Powder, 10 of each Emerald, Ruby, Sapphire, Topaz, and Zircon^000000 are necessary.	[複製專家 巴豆]\n需要^0571B0{*}^000000，以及\n^E1281E50個史波浪壯麗硬幣、4個水晶鏡子、1個精靈魔法粉末，綠寶石、紅寶石、藍寶石、黃寶石、青綠寶石各10個^000000。
+say	[Paltu]\nI'm in a tight spot myself. Please consider my situation also.	[複製專家 巴豆]\n我自己手頭也很緊，請體諒一下我的處境。
+say	[Paltu]\nYes, this is more than enough. Should I make it now?	[複製專家 巴豆]\n好，這樣綽綽有餘了。要現在做嗎？
+menu	Please make it now.	請現在就做。
+menu	Oops, I have to take care of something...	哎呀，我還有事要處理……
+say	[Paltu]\nHey.. Hey! Hey! Where you going?	[複製專家 巴豆]\n喂……喂！喂！你要去哪？
+say	[Paltu]\nI got it. Oh right! Almost forgot again.	[複製專家 巴豆]\n知道了。啊對了！我又差點忘了。
+say	[Paltu]\n^FF0000In the process of replication, magic intervention phenomenon causes the hat to lose all of its refinements, cards, and hidden enchantments.^000000	[複製專家 巴豆]\n^FF0000在複製過程中，魔力干涉現象會讓帽子失去所有精煉值、卡片和隱藏附魔。^000000
+say	[Paltu]\n^FF0000And if you possess multiple hats of the same type, the one you don't want can undergo the replication process, so please check to make sure.^000000	[複製專家 巴豆]\n^FF0000另外，如果你身上有好幾頂同種類的帽子，可能會把你不想複製的那頂拿去複製，請務必確認清楚。^000000
+say	[Paltu]\nSo any problems with that?	[複製專家 巴豆]\n這樣有問題嗎？
+menu	Let me go check.	我去確認一下。
+menu	Start the replication process.	開始複製。
+say	[Paltu]\nYeah, please make sure!	[複製專家 巴豆]\n好，請確認清楚喔！
+say	[Paltu]\nWoohoo- Got it.\nIt's finally time for me to use my skills again.	[複製專家 巴豆]\n呼呼－知道了。\n終於又到我施展手藝的時候了。
+say	[Paltu]\nDo this thing here, and do that thing there, and then do this thing here again...	[複製專家 巴豆]\n這裡弄一弄，那裡弄一弄，然後這裡再弄一弄……
+say	[Paltu]\n... .. ...	[複製專家 巴豆]\n……　……　……
+say	[Paltu]\nGood. This is a satisfying result.\nI'll do even a better job next time. Please tell others about my work. Have a good day~	[複製專家 巴豆]\n好，這成果真令人滿意。\n下次我會做得更好。請幫我跟別人宣傳一下。祝你有美好的一天～
+say	Ladies and Gentlemen! ! !\nYou've heard rumors but you've never once seen with your own eyes\nthe world's rarest diamond!\nThe ^FF82FF'17 Carat Diamond'^000000 is currently on sale for a cheap price!!\nIf valuable diamonds interest you then listen up!	各位先生女士！！！\n大家都聽過傳聞，卻從沒親眼見過的\n世界上最稀有的鑽石！\n^FF82FF「世界之星鑽石」^000000現在以超便宜的價格出售！！\n對珍貴鑽石有興趣的人，請仔細聽好！
+say	You can give the diamond as a gift to your lover.\nThe receiver of the ^FF82FF'17 Carat Diamond'^000000 will cherish it\nand treasure you in their heart.	你可以把這顆鑽石送給心愛的人。\n收到^FF82FF「世界之星鑽石」^000000的人一定會珍惜它，\n也會把你珍藏在心底。
+say	What? You don't have a lover?\nYou can still just hang on to it for yourself.\nThe enchanting aura of the ^FF82FF'17 Carat Diamond'^000000 is likely\nto bring love into your life.	什麼？你沒有戀人？\n那留著自己收藏也行。\n^FF82FF「世界之星鑽石」^000000迷人的光芒，\n說不定會為你的人生帶來愛情。
+say	Known as the captivating diamond of diamonds...\nIt is the ^FF82FF'17 Carat Diamond'^000000!	被譽為鑽石中最迷人的鑽石……\n那就是^FF82FF「世界之星鑽石」^000000！
+say	Yes!\nHehe, the ^FF82FF'17 Carat Diamond'^000000 you see right now\nis one of the highest quality 17 carat diamonds.\nComparing it to any pea-sized, colorless rock you may have\ndug up from Morocc is unspeakable!	沒錯！\n嘿嘿，你眼前這顆^FF82FF「世界之星鑽石」^000000\n可是最高品質的17克拉鑽石之一。\n那些從夢羅克挖出來、豌豆大小又沒顏色的石頭，\n根本沒得比！
+say	Some claim that this is the very same diamond\nthat was seen by Kachua in Comodo!	還有人說，這就是\n卡翠亞在克魔島看到的那顆鑽石！
+menu	How much is it?	多少錢？
+say	It's rather inexpensive!\nIf you're interested, talk to me any time!	價格相當便宜喔！\n有興趣的話，隨時來找我！
+say	Of course! The most important thing is price!\nAs I've said earlier, the ^FF82FF'17 Carat Diamond'^000000 has been\nappraised as a 17 carat diamond.\nThere aren't many like it in the world.	當然！最重要的就是價格！\n我剛才說過，^FF82FF「世界之星鑽石」^000000\n經過鑑定是17克拉的鑽石。\n世界上沒幾顆像這樣的。
+say	The price is a mere 500 million zeny!\nThere is also a 1,000,000z service fee.\nCompared to the quality of the diamond\nthis is a small price to pay.	價格只要5億Zeny！\n另外還有1,000,000Zeny的手續費。\n跟這顆鑽石的品質比起來，\n這只是一點小錢。
+menu	^828282It's too expensive.^000000	^828282太貴了。^000000
+menu	I'll buy it.	我要買。
+say	To say that a diamond such as the\n^FF82FF'17 Carat Diamond'^000000 is too expensive, \nyou leave me speechless.	像^FF82FF「世界之星鑽石」^000000這樣的鑽石\n你竟然嫌貴，\n真是讓我無話可說。
+say	OOOH! I knew from the moment I saw you that you were the rightful\nowner of this wonderful diamond.\nI'm glad I wasn't wrong!\nI believe this diamond will suit you quite well.\nAll I need from you is to complete this contract.	喔喔喔！我第一眼看到你就知道，\n你就是這顆美妙鑽石的真正主人。\n果然沒看錯！\n我相信這顆鑽石非常適合你。\n只要完成這份契約就行了。
+menu	^B9062FI will sign the contract.^000000	^B9062F我要簽約。^000000
+menu	^828282Nevermind, I changed my mind.^000000	^828282算了，我改變主意了。^000000
+say	I see, that's too bad..	原來如此，真可惜……
+say	What is your name?	你叫什麼名字？
+say	Alright then, please sign here.	好的，那麼請在這裡簽名。
+say	Okay, good.\nAll that is left now is payment.	好，很好。\n接下來只剩付款了。
+say	. . . . . .	……　……
+say	Calculating the price and service fee..\n501,000,000 zeny.\nAmount has been confirmed.	正在計算價格和手續費……\n501,000,000Zeny。\n金額已確認。
+say	You may exchange the diamond back for zeny at any time.\nHowever, there will be a 1,000,000z service fee.\nThank you for your business.	你隨時都可以把鑽石換回Zeny。\n不過要收取1,000,000Zeny的手續費。\n謝謝惠顧。
+say	Hm?\nI'm sorry, but you don't have sufficient funds.\nIncluding the service fee, a total of 501,000,000z is required.\nPlease check your zeny balance and try again.	嗯？\n很抱歉，你的資金不足。\n含手續費在內，總共需要501,000,000Zeny。\n請確認你的Zeny餘額後再試一次。
+say	Is this really your signature?\nWill sign again to confirm?	這真的是你的簽名嗎？\n要重新簽一次確認嗎？
+say	AAH. You would like to exchange your ^FF82FF'17 Carat Diamond'^000000 for zeny?	啊。你想把^FF82FF「世界之星鑽石」^000000換成Zeny嗎？
+say	Then, what is it you desire?..\n. . . . . ....	那麼，你想要什麼呢？……\n……　……
+say	I see. After I receive your signature, \nYou must offer your ^FF82FF'17 Carat Diamond'^000000.\nAlso don't forget there is a 1,000,000z service fee!	我明白了。收到你的簽名之後，\n你必須交出你的^FF82FF「世界之星鑽石」^000000。\n另外，別忘了還有1,000,000Zeny的手續費！
+say	The trade cannot be completed without your signature.	沒有你的簽名就無法完成交易。
+say	Your signature has been received.\nI will now take your ^FF82FF'17 Carat Diamond'^000000..\nYou will receive ^0000FF499,000,000z^000000 afterwards.	已收到你的簽名。\n現在我要收下你的^FF82FF「世界之星鑽石」^000000……\n之後你會拿到^0000FF499,000,000Zeny^000000。
+say	Thank you for your business.\nWhenever you need a ^FF82FF'17 Carat Diamond'^000000,\ncome back anytime with 500 million zeny.	謝謝惠顧。\n需要^FF82FF「世界之星鑽石」^000000的時候，\n隨時帶著5億Zeny再來吧。
+say	[Hustler]\nHey, adventurer.\nI can take you to somewhere nice. Are you interested?	[掮客]\n嘿，冒險家。\n我可以帶你去個好地方，有興趣嗎？
+menu	Move to Eden Market Group!	前往伊甸園市集！
+menu	About Eden Market Group.	關於伊甸園市集。
+say	[Hustler]\nMoving~!	[掮客]\n出發囉～！
+say	[Hustler]\nHahaha... The Eden Market Group is a place where merchants gather around to sell various items.\nAnd I don't mean common stuff like Jellopy, which you can acquire anywhere. Here, we only deal in real goods.	[掮客]\n哈哈哈……伊甸園市集是商人們聚集起來販賣各種物品的地方。\n我說的可不是傑勒比結晶那種到處都拿得到的普通東西。這裡只賣真正的好貨。
+say	[Hustler]\nSimple ingredients, precious stones, rare items from dungeons and excavation sites, and exotic artifacts that hail from another dimension...\nEverything you could ever want!	[掮客]\n簡單的材料、珍貴的寶石、從地下城和挖掘現場找到的稀有物品，還有來自其他次元的奇異古物……\n你想要的應有盡有！
+menu	You mean, this is a black market?!	你是說，這裡是黑市？！
+say	[Hustler]\nAh... I wouldn't say that.\nThis marketplace is, say, technically legal...\nKeep in mind that most special products are of ^4d4dfflimited quantity^000000. If you are late, they might be sold out.	[掮客]\n啊……我可不會這麼說。\n這個市集嘛，嚴格說起來算是合法的……\n記住，大部分特殊商品都是^4d4dff限量^000000的。來晚了說不定就賣光了。
+say	[Hustler]\nDon't expect discounts for most limited quantity items.\nYou have to pay the full price.	[掮客]\n大部分限量商品都別指望打折，\n得付全額才行。
+say	[Hustler]\nAdventurers sometimes come by to sell what they have found on their expeditions.\nBut you have to see for yourself!	[掮客]\n有時候冒險家也會來賣他們在探險中找到的東西。\n不過你得親眼去看看才知道！
+say	[Hustler]\nKeep in mind that most stores are closed one day out of the week; ^4d4dffmost stores are not open on Wednesdays^000000.\nThough, not all of them close on Wednesdays; majority of them are still open.	[掮客]\n記住，大部分店家每週會休息一天；^4d4dff大多數店家週三不營業^000000。\n不過也不是全部都在週三休息，還是有不少店照常營業。
+say	[Hustler]\nMore special items are sold on weekends.\nI have even seen an {*} being sold~\nIt was amazing.\nOf course it was super expensive and only a handful were up for sale.	[掮客]\n週末會賣更多特別的物品。\n我甚至還看過有人在賣{*}～\n真是太驚人了。\n當然價格超貴，而且只有少少幾個在賣。
+say	[Hustler]\nHow about it? Interested?\nIsn't it worth paying a visit?\nHahahahaha!	[掮客]\n怎麼樣？有興趣嗎？\n不覺得值得去看看嗎？\n哈哈哈哈哈！
+say	[Hustler]\nCome by anytime, if you want to go to the Eden Market Group!	[掮客]\n想去伊甸園市集的話，隨時來找我！
+say	[Guide]\nHello. Welcome to Eden Market Group, the official marketplace run by the continental merchant coalition, supported by the Eden Group.	[解說員]\n你好。歡迎來到伊甸園市集，這是由大陸商人聯盟經營、伊甸園支援的官方市集。
+menu	About when we're open.	關於營業時間。
+menu	About Special Products.	關於特殊商品。
+say	[Guide]\nEden Market Group is a marketplace that contains many different shops.	[解說員]\n伊甸園市集是由許多不同商店組成的市集。
+say	[Guide]\nWednesday is an official holiday designated by the marketplace; most shops are closed on this day.	[解說員]\n週三是市集指定的公休日，大部分商店這天都不營業。
+say	[Guide]\nHowever, depending on the owner's wishes, and the type of items being offered, some shops remain partially open even on the holiday.	[解說員]\n不過依店主的意願和販售物品的種類，有些商店在公休日仍會部分營業。
+say	[Guide]\nAnd, some shops offer special items on certain days of the week. Keep that in mind.	[解說員]\n另外，有些商店會在每週特定幾天推出特殊物品，請記住這點。
+say	[Guide]\nSome shops will sell different items on weekends, certain days of the week, or even during certain hours; these items are different than their usual daily items.	[解說員]\n有些商店會在週末、每週特定幾天，甚至特定時段販賣不同的物品；這些物品和平常每天賣的不一樣。
+say	[Guide]\n'Wonderful Friends' and 'Strong Friends' will sell one rare item each weekend.\n'Miner's Coalition' will sell the anvil for blacksmithing only on weekends.	[解說員]\n「美妙好朋友」和「強力好朋友」每個週末各會販賣一件稀有物品。\n「礦工聯盟」只在週末販賣打鐵用的鐵鎚台。
+say	[Guide]\nI cannot tell you what items individual shops sell, because they are all different.\nWhy don't you find out for yourself by visiting often?	[解說員]\n每家店賣的東西都不一樣，所以我無法告訴你個別商店賣什麼。\n何不常常來逛，自己找找看呢？
+say	[Guide]\nThere are many people with the soul of a merchant that would like to sell their items to people in need of such.\nEden Market Group has designated a place for such people to buy and sell.	[解說員]\n有很多具備商人精神的人，想把自己的物品賣給需要的人。\n伊甸園市集為這些人指定了一個買賣的地方。
+say	[Guide]\nWe provide the means for goods that would otherwise have been contraband to be bought and sold in a fair and transparent manner, working in conjunction with the merchant coalitions and adventurers.	[解說員]\n我們和商人聯盟及冒險家合作，讓原本可能成為違禁品的貨物，能以公平透明的方式買賣。
+say	[Guide]\nSome people mutter that Eden Market Group is a black market... Haha, what a silly idea...\nWe are merely a merchant coalition.	[解說員]\n有些人私下說伊甸園市集是黑市……哈哈，真是荒唐的想法……\n我們只是一個商人聯盟而已。
+say	[Guide]\nA portion of our profits go towards running the Eden Group, an adventurer's guild.\nYou can sell the loot from your adventures here, and the profits we make go towards providing services that benefit you. We are killing two birds with one stone, really.	[解說員]\n我們的部分利潤會用來營運冒險家公會「伊甸園」。\n你可以在這裡賣掉冒險得來的戰利品，而我們賺到的利潤，則會用來提供對你有益的服務。這真的是一石二鳥。
+say	[Guide]\nKeep in mind that limited quantity items will never go on sale!	[解說員]\n請記住，限量物品絕對不會打折！
+say	[Guide]\nHave a good time!	[解說員]\n祝你玩得愉快！
+say	[Cassie]\nDo you wish to buy a drink?	[酒保 凱西]\n要來杯飲料嗎？
+menu	Tropical Sograt.	熱帶蘇格拉特飲料。
+menu	Vermilion on the Beach.	朱紅色海灘飲料。
+say	[Cassie]\nHave a good time.	[酒保 凱西]\n祝你玩得愉快。
+say	[Cassie]\nA drink costs 800z.	[酒保 凱西]\n一杯飲料800Zeny。
+say	[Cassie]\nEnjoy it	[酒保 凱西]\n請慢用
+say	[Leria]\nI sell coins that I have collected from alternate dimensions.\nPurchase whatever catches your eye.\nBe warned: they are rather pricey. I had to go through immense trouble in order to procure them.	[蕾莉亞]\n我賣的是從其他次元蒐集來的硬幣。\n看到喜歡的就買吧。\n先說好，價格不便宜。為了弄到這些，我可是費了好大的功夫。
+menu	See what is up for sale.	看看有什麼在賣。
+say	[Leria]\nI may not have any stock left since I sell only a handful of items.	[蕾莉亞]\n我只賣少少幾件物品，所以可能已經沒有存貨了。
+say	[Leria]\nSince I scour the world to find the items that I sell, the price is high...\nBut there are those who buy them anyway.	[蕾莉亞]\n我賣的東西都是走遍世界找來的，所以價格很高……\n不過還是有人會買。
+say	[Leria]\nWell, those who need them must pay the price. Isn't that so?	[蕾莉亞]\n嗯，需要的人就得付出代價。不是嗎？
+say	[Leria]\nAh... Today is the marketplace holiday.\nCome back tomorrow if you need coins.	[蕾莉亞]\n啊……今天是市集公休日。\n需要硬幣的話，明天再來吧。
+say	[Heimhunter]\nAh, are you the customer that wants 'that' from the ancient castle?\nI can only get one per day, but I will sell it.	[海姆獵人]\n啊，你就是想要古城裡「那個東西」的客人嗎？\n我一天只弄得到一個，不過可以賣給你。
+menu	See the item.	看看物品。
+say	[Heimhunter]\nThere's only one..\nIt might have been bought by someone else already.\nPlease understand.	[海姆獵人]\n只有一個……\n說不定已經被別人買走了。\n請見諒。
+say	[Heimhunter]\nAs you wish.	[海姆獵人]\n如你所願。
+say	[Heimhunter]\nToday is the official market holiday.\nI will take a break, too.	[海姆獵人]\n今天是市集的公休日。\n我也要休息一下。
+say	[Zephet]\nDo you need keys?\nI may have some extra keys for the clock tower?..	[賽菲特]\n需要鑰匙嗎？\n我手上或許還有幾把多的鐘塔鑰匙？……
+menu	Buy keys.	買鑰匙。
+say	[Zephet]\nI gather and sell the keys for the clock tower all by myself...\nEven though I scavenge for them all week, there's not a lot available.\nThey may be sold out already.	[賽菲特]\n鐘塔的鑰匙全是我一個人蒐集來賣的……\n就算我花一整個禮拜到處找，能拿到的也不多。\n說不定已經賣完了。
+say	[Zephet]\nYou have no need of keys?\nRemember that I sell keys here only on weekends.\nJust for your information.	[賽菲特]\n你不需要鑰匙嗎？\n記住，我只在週末在這裡賣鑰匙。\n給你參考一下。
+say	[Zephet]\nI don't have enough keys yet.\nCome back after Saturday afternoon.	[賽菲特]\n我的鑰匙還不夠。\n週六下午以後再來吧。
+say	 == Strong Friends == \nFrom common weapons to priceless jewel-encrusted swords!\nEvery weapon that you could ever want is here for your perusal.	 == 強力好朋友 == \n從普通武器到鑲滿寶石的無價寶劍！\n你想要的武器這裡全都有，歡迎慢慢挑選。
+say	[Miffy]\nA limited collection, only available on fiery Friday, Saturday and Sunday!\nWe offer an assortment of ancient weapons that adventurers have retrieved from dungeons!	[米菲]\n只在火熱的週五、週六、週日推出的限量收藏！\n我們提供冒險家從地下城帶回來的各式古代武器！
+menu	Look at the items.	看看物品。
+say	[Miffy]\nLet us show you the 'Strong Friends' special collection.\nIf you open the chest and there's nothing there, \nThat means the weapon has already been sold.\nThe spoils go toward people with quick reflexes.	[米菲]\n讓我們為你介紹「強力好朋友」的特別收藏。\n如果打開箱子發現裡面是空的，\n就代表那把武器已經賣出去了。\n好東西是留給手腳快的人的。
+say	[Miffy]\nSpecial weapons sold on weekends!\nCome see us anytime!	[米菲]\n週末限定販賣的特殊武器！\n歡迎隨時來看看！
+say	[Miffy]\nHello. This is the weapon shop 'Strong Friends'.\nWe sell weapons that adventurers retrieve from dungeons and in battle, \nroving over the continent.	[米菲]\n你好。這裡是武器店「強力好朋友」。\n我們販賣冒險家在大陸各地闖蕩時，\n從地下城和戰鬥中帶回來的武器。
+say	[Miffy]\n^000000Friday-Saturday-Sunday, a limited weapon collection offered for 3 consecutive days!^000000\nCome see us anytime!	[米菲]\n^000000週五－週六－週日，連續3天推出限量武器收藏！^000000\n歡迎隨時來看看！
+say	[Nelsha]\nHello.\nThis is 'Strong Friends', where a range of basic weapons are available for your perusal.	[奈沙]\n你好。\n這裡是「強力好朋友」，各種基本武器任你挑選。
+menu	para_wp01	{keep}
+menu	para_wp02	{keep}
+menu	para_wp03	{keep}
+menu	para_wp04	{keep}
+menu	para_wp05	{keep}
+menu	Maces, Rods and Knuckles	鈍器、杖、拳套
+menu	One-Handed Swords and Two-Handed Sword	單手劍、雙手劍
+menu	Bows, Innstruments and Whips	弓、樂器、鞭子
+menu	Daggers and Katars	短劍、拳刃
+menu	Axes and Spears	斧、矛
+menu	Maces, Rods, Knuckles	鈍器、杖、拳套
+menu	One-Handed Swords, Two-Handed Sword	單手劍、雙手劍
+menu	Bows, Innstruments, Whips	弓、樂器、鞭子
+menu	Daggers, Katars	短劍、拳刃
+menu	Axes, Spears	斧、矛
+say	[Nelsha]\nThank you for shopping.	[奈沙]\n謝謝惠顧。
+say	[Nelsha]\nI will show you {*}	[奈沙]\n讓你看看{*}
+say	 == Reliable Friends == \nDo you need shields, armor, and sturdy helmets?\nYou can rely on Reliable Friends!	 == 可靠好朋友 == \n需要盾牌、鎧甲和堅固的頭盔嗎？\n交給可靠好朋友就對了！
+say	[Coco]\nDo you need sturdy armors to protect your frail body?\nOr shields, to block the blows of your enemies?	[可可]\n需要堅固的鎧甲來保護你脆弱的身體嗎？\n還是要盾牌來擋下敵人的攻擊？
+menu	Look at armors.	看看鎧甲。
+menu	Look at shields.	看看盾牌。
+say	[Coco]\nCheap and sturdy armor.	[可可]\n便宜又堅固的鎧甲。
+say	[Coco]\nMay, or may not, block blows made with reasonable force...	[可可]\n力道普通的攻擊，或許擋得住，也或許擋不住……
+say	[Coco]\nCome again.	[可可]\n歡迎再來。
+say	 == Handsome Friends == \nA clothier for someone who loves to dress up!	 == 帥氣好朋友 == \n專為愛打扮的人開的服飾店！
+say	[Minho Doh]\nLimited item collection, only available on weekends!\nOnly one item. If you want it, purchase quickly! You know the drill.	[都敏皓]\n週末限定的限量物品收藏！\n只有一件，想要就趕快買！你懂的。
+menu	See the collection.	看看收藏。
+say	[Minho Doh]\nHere is our special collection!\nIf all the chests are empty, that means you are too late!	[都敏皓]\n這就是我們的特別收藏！\n如果箱子全是空的，就代表你來晚了！
+say	[Minho Doh]\nSee you again!\nHahahahaha!	[都敏皓]\n下次見！\n哈哈哈哈哈！
+say	[Minho Doh]\nDo you want to peruse our special collection of items?\nBut the collection wouldn't be special if you can see them every day, right?	[都敏皓]\n想看看我們的特別收藏嗎？\n不過要是每天都看得到，就不算特別了，對吧？
+say	[Minho Doh]\nCome on weekends if you want to see our special collection.\nWe sell ONE item per day, on ^000000 Saturdays and Sundays^000000.	[都敏皓]\n想看特別收藏的話，週末再來吧。\n我們在^000000週六和週日^000000每天只賣一件物品。
+say	[Minho Doh]\nHahahaha.. Aren't you looking forward to the special items soon to be revealed? Muhahahahaha!	[都敏皓]\n哈哈哈哈……是不是很期待即將揭曉的特別物品呢？呣哈哈哈哈哈！
+say	[Lapelt]\nWelcome! This is 'Handsome Friends', a clothier that will make you fashionable!\nWe sell common clothing and hats even on holidays.	[拉費特]\n歡迎光臨！這裡是讓你變時尚的服飾店「帥氣好朋友」！\n就算是公休日，我們也照樣販賣一般的衣服和帽子。
+menu	Clothes and shoes.	衣服和鞋子。
+menu	Hats and glasses.	帽子和眼鏡。
+say	[Lapelt]\nDon't look down on the items just because they are cheap.\nThey are well-made items from all over the world.	[拉費特]\n別因為便宜就小看這些物品，\n它們都是來自世界各地的精良商品。
+say	[Lapelt]\nFashion comes from matching accessories!\nWith matching items and a good hat, you can stand on the apex of fashion!	[拉費特]\n時尚來自飾品的搭配！\n只要有搭配得宜的物品和一頂好帽子，你就能站上時尚的頂點！
+say	[Lapelt]\nGoodbye.	[拉費特]\n再見。
+say	 == Meds for Pharmacists == \nWe sell assorted potions.\n\n[Days of Operation]\nSpecial potions - Mon, Tue, Thu, Fri, Sat\nCommon potions - every day	 == 藥劑師的藥 == \n販賣各式藥水。\n\n[營業日]\n特殊藥水－週一、週二、週四、週五、週六\n一般藥水－每天
+say	[Head Pharmacist]\nPotent poisons that will knock you out with one sip, meds that will protect your body and spirit, meds that will temporarily grant supernatural speed.\nWe have them all.\n'Meds for Pharmacists', here to supply you with the medication you need.	[藥劑師主任]\n喝一口就讓你倒地的強效毒藥、保護身體和精神的藥、能暫時賦予超凡速度的藥，\n我們應有盡有。\n「藥劑師的藥」為你提供所需的藥品。
+menu	Meds, please!	請給我藥！
+say	[Head Pharmacist]\nThis is what we currently have left.\nIf there's nothing, it means that we are sold out.\nWe do not brew potions in large batches. Please understand.	[藥劑師主任]\n這是我們目前剩下的。\n如果什麼都沒有，就代表賣完了。\n我們不大量調製藥水，請見諒。
+say	[Head Pharmacist]\nCome back if you have questions about the meds.	[藥劑師主任]\n對藥品有疑問的話，再來找我。
+say	[Head Pharmacist]\nOh, you need potions?\nWe do not sell common meds. We stick to special potions.\nAnd today is a holiday. We are currently brewing new potions.	[藥劑師主任]\n喔，你需要藥水嗎？\n我們不賣一般的藥，只賣特殊藥水。\n而且今天是公休日，我們正在調製新的藥水。
+say	[Head Pharmacist]\nI will show you a collection of our superior potions if you come back tomorrow, okay?\nHehe~	[藥劑師主任]\n明天再來的話，我就讓你看看我們的高級藥水收藏，好嗎？\n嘿嘿～
+say	[Johanna]\nWelcome to 'Meds for Pharmacists'.\nWhat do you need?	[約翰娜]\n歡迎光臨「藥劑師的藥」。\n需要什麼呢？
+menu	Look at items.	看看物品。
+menu	Sell items.	賣出物品。
+menu	Days of Operation.	營業日。
+say	[Johanna]\nHealing potions here.\nGood potions sold at an affordable price.	[約翰娜]\n這裡是治療藥水。\n好藥水，價格實惠。
+say	[Johanna]\nI will take them off your hands and pay you a hefty price.\nDon't tell other people I paid so much.	[約翰娜]\n我會用好價錢收購你的東西。\n別跟其他人說我付了這麼多喔。
+say	[Johanna]\nMost shops in the Eden Market Group do not operate on holidays.\nSome shops remain open on holidays, however.	[約翰娜]\n伊甸園市集的大部分商店在公休日都不營業。\n不過也有一些商店在公休日照常營業。
+say	[Johanna]\nOur pharmacy offers common healing potions even on holidays, though not the special potions.\nTake advantage of our services!	[約翰娜]\n我們藥局在公休日也照樣販賣一般的治療藥水，只是不賣特殊藥水。\n歡迎多加利用！
+say	[Johanna]\nGoodbye.	[約翰娜]\n再見。
+say	[Wyn]\n..Hello...\nThis is 'For Meds Pharmacists'....\nDo you need Blue Potions...?\nI make 100 of them each day... yes... just me.	[溫]\n……你好……\n這裡是「藥劑師的藥」……\n需要藍色藥水嗎……？\n我每天做100瓶……對……就我一個人。
+say	[Wyn]\nUhhh.. Not sure we have any left.\nA moment please. If not, we are sold out..\nAaaaa... Do I have to make more.\nAaa... The stench of herbs\nFeel like throwing up... Aaa..	[溫]\n呃……不確定還有沒有剩。\n請稍等。沒有的話就是賣完了……\n啊啊啊……我又得再做了嗎。\n啊……藥草的臭味……\n好想吐……啊……
+say	[Wyn]\nThank you.. Come again.	[溫]\n謝謝……歡迎再來。
+say	[Wyn]\nUhhh... Headache..\nI started working to pay off my college tuition...\nI feel like throwing up. Surrounded by the smell of herbs all week.\nBlerch-!	[溫]\n呃……頭好痛……\n我是為了還大學學費才開始打工的……\n一整個禮拜都被藥草味包圍，好想吐。\n嘔－！
+say	 == We-Have-Everything == \nElemental quivers, Traps, A DIY kit for poisons.\nAvailable always.\n\n[Days of Operation]\nWed - holiday!\nFri, Sat, Sun - Event Sales!	 == 什麼都有 == \n屬性箭筒、陷阱、自製毒藥工具組，\n隨時供應。\n\n[營業日]\n週三－公休！\n週五、週六、週日－特賣活動！
+say	[Napeed]\nThank you for visiting during the weekend sale.\n100 random item packages, sold on weekends only! Only one hundred available!\nDo you have anything you want?	[納皮德]\n感謝您在週末特賣期間光臨。\n週末限定販賣100個隨機物品包！只有一百個！\n有想要的嗎？
+say	[Napeed]\nThe popular choices are, 'Box of accessories', 'Gift-wrapped Mask', 'Worn Album', 'Presents to take to your Hometown'...\nIf you do not see anything, it means we are sold out. Come back on next weekend~	[納皮德]\n最受歡迎的有「飾品箱」、「禮品包裝面具」、「破舊的相簿」、「帶回家鄉的禮物」……\n如果沒看到東西，就代表賣完了。下個週末再來吧～
+say	[Napeed]\nThank you for frequenting 'We-Have-Everything'!	[納皮德]\n感謝您經常光顧「什麼都有」！
+say	[Napeed]\nWelcome, welcome~! This store is 'We-Have-Everything'. Everything we do have, we have, and everything we don't have, we don't!\nWe are currently not open.\nToday is a holiday, so we are brewing potions.	[納皮德]\n歡迎、歡迎～！這家店叫「什麼都有」。有的我們都有，沒有的我們就沒有！\n我們現在沒有營業。\n今天是公休日，我們正在調製藥水。
+say	[Parayo]\nThank you for coming to 'We-Have-Everything'.\nWe sell assorted elemental quivers and traps.\nIs there anything you want?	[店長帕勒歐]\n感謝您光臨「什麼都有」。\n我們販賣各種屬性箭筒和陷阱。\n有什麼想要的嗎？
+menu	Look at elemental quivers.	看看屬性箭筒。
+menu	Look at traps.	看看陷阱。
+say	[Parayo]\nWe try to be stocked up in order to serve as many customers as possible\nBut sometimes we are sold out, unfortunately.	[店長帕勒歐]\n我們盡量備足存貨，好服務更多客人，\n但很遺憾，有時候還是會賣完。
+say	[Parayo]\nHere are the traps.\n'We-Have-Everything' is always here for you.	[店長帕勒歐]\n這裡是陷阱。\n「什麼都有」永遠為您服務。
+say	[Parayo]\nThank you for being a loyal customer of 'We-Have-Everything'.\nCome again.	[店長帕勒歐]\n感謝您一直支持「什麼都有」。\n歡迎再來。
+say	[Parayo]\nHello, this is 'We-Have-Everything'.\nWednesdays are Eden Market Group official holidays, so we are not open during this time.\nGoodbye.	[店長帕勒歐]\n你好，這裡是「什麼都有」。\n每週三是伊甸園市集的公休日，所以這段時間我們不營業。\n再見。
+say	 == Malangdonya == \nSpecial items from Malangdo.\nThe Yggdrasil series and the Doram series is here!\n\n[Days of Operation]\nSpecial series - Mon, Tue, Thu, Fri, Sat, Sun\nAlways Selling - Mastela Fruit.	 == 綿綿喵 == \n綿綿島的特產。\n天地樹系列和喵族系列都在這裡！\n\n[營業日]\n特殊系列－週一、週二、週四、週五、週六、週日\n常態販售－瑪絲黛拉果實。
+say	[Whiteberry]\nPurr~ Welcome.\nThe Catpaw merchant group is pleased to welcome you. We sell special products from Malangdo, purr~	[白貝利]\n呼嚕～歡迎光臨。\n貓掌商團很高興為您服務。我們販賣綿綿島的特產，呼嚕～
+say	[Whiteberry]\nWe sell Mastela Fruit~\nWe sell certain items even on holidays~	[白貝利]\n我們有賣瑪絲黛拉果實～\n有些物品就算公休日也照樣販賣～
+say	[Whiteberry]\nFresh Mastela Fruit here, purr~\nPlease purchase a lot.\nThough we grow them ourselves, honestly they're too sour.. ah... never mind.	[白貝利]\n新鮮的瑪絲黛拉果實在這裡，呼嚕～\n請多買一點。\n雖然是我們自己種的，老實說實在太酸了……啊……沒事。
+say	[Whiteberry]\nPurr~ Will buy at a reasonable price.\nPlease sell items that are useful.	[白貝利]\n呼嚕～會用合理的價格收購。\n請賣些有用的物品給我們。
+say	[Whiteberry]\nPurr~ Goodbye~	[白貝利]\n呼嚕～再見～
+say	[Blackphone]\nMeow~ Welcome\nMeow~ The Malangdonya Catpaw merchant group welcomes you.\nMeow~ We sell various crops from Malangdo, as well as the Doram series.	[布萊彭]\n喵～歡迎光臨\n喵～綿綿喵貓掌商團歡迎您。\n喵～我們販賣綿綿島的各種農作物，還有喵族系列。
+say	[Blackphone]\nMeow~ Here are Doram cans and bottles, yggdrasil, and thorn berries.\nMeow~ If you see nothing, that means we are sold out. Come back tomorrow.	[布萊彭]\n喵～這裡有喵族罐頭和瓶裝品、天地樹，還有荊棘莓果。\n喵～如果什麼都沒有，就代表賣完了。明天再來吧。
+say	[Blackphone]\nMeow~ Come back soon. We offer interesting items.	[布萊彭]\n喵～早點再來喔。我們有很多有趣的物品。
+say	[Blackphone]\nMeow~ We do not open on holidays.\nMeow~ Today is the day we have our products shipped from Malangdo.\nMeow~ If you need bottles or cans of of Doram, or Yggdrasil fruits, come back tomorrow.	[布萊彭]\n喵～我們公休日不營業。\n喵～今天是從綿綿島進貨的日子。\n喵～需要喵族的瓶裝品、罐頭或天地樹果實的話，明天再來吧。
+say	[Jeffrey]\nEveryone assumes that I am the cook here. I'm not! I'm just here to collect on the debt that the restaurant owner owes me!	[杰弗里]\n大家都以為我是這裡的廚師。我才不是！我只是來向餐廳老闆討債的！
+say	[Jeffrey]\nI made a few dishes just to shut up the complaining customers, but this is getting out of hand!	[杰弗里]\n我只是為了讓那些抱怨的客人閉嘴才做了幾道菜，結果現在情況一發不可收拾！
+say	[Vincent]\n... The new cook makes amazing food, but apparently he's pretty lazy.	[文森特]\n……新來的廚師做的菜很好吃，但他好像很懶。
+say	[Panel]\nThis restaurant opened only recently, but it became really popular after they hired a new cook.	[帕內爾]\n這家餐廳才剛開不久，但請了新廚師之後就變得很受歡迎。
+say	[Matina]\nWhat is it? Are you going to order? Forget it. Look at the line-up.	[馬蒂納]\n幹嘛？你要點餐嗎？算了吧。看看那排隊的人潮。
+say	[Lucy]\nAh. I am going to wait a little more, but if I am still not served, I will leave.	[露西]\n啊。我再等一下，要是還沒輪到我，我就走了。
+say	[Mara]\nI heard that the owner of this restaurant went on a trip to a faraway land, and the new cook is running this place. I heard that his cooking skill is amazing.	[莫拉]\n聽說這家餐廳的老闆去遠方旅行了，現在是新廚師在經營。聽說他的廚藝很厲害。
+say	[Lana]\nI came two days ago, yesterday, and today too. The pasta they serve here is amazing. The only problem is that it's so hard to order here.	[拉娜]\n我前天、昨天、今天都來了。這裡的義大利麵超好吃，唯一的問題是很難點到餐。
+say	[Rahoul]\nI have been waiting for hours already and the cook is still not taking orders. Ah, I am so hungry that I might drop dead.	[拉霍]\n我已經等了好幾個小時，廚師還是不接單。啊，我餓到快死了。
+say	[Drunk]\nHey, bring more wine...	[無名酒鬼]\n喂，再拿酒來……
+say	[Annoyed Customer]\nI am going to talk to the owner once he comes back from his trip. Tell him to fire his employees there at the back.\nSo many customers milling about, and they aren't even serving anyone	[奧客]\n等老闆旅行回來，我一定要跟他說，叫他把後面那些員工開除。\n這麼多客人在這裡晃來晃去，他們卻一個也不招呼
+say	[Kalin]\nI am Thrann's colleague and I like being a cleaner at this store. I can be as lazy as I want and still get paid.	[卡琳]\n我是史蘭的同事，我很喜歡在這家店當清潔工。想怎麼偷懶就怎麼偷懶，還照樣領薪水。
+say	[Thrann]\nI spend hours here drinking coffee in peace, though I am technically at work, pretending to clean. They don't even kick me out.	[史蘭]\n我在這裡悠哉地喝咖啡喝了好幾個小時，雖然名義上是在上班，假裝在打掃。他們甚至沒趕我出去。
+say	[Sobok]\nI am called Sobok, of the Sobokru, Eden Market Group's leading restaurant.\nDo you wish to order? The dishes cost 3000 Zeny each - The weekend special is 5000 Zeny.	[廚師 小福]\n我叫小福，是伊甸園市集頭號餐廳「小福樓」的廚師。\n要點餐嗎？每道菜3000Zeny－週末特餐5000Zeny。
+menu	Goose Soup.	鵝肉湯。
+menu	Maccaroni Noodles.	通心麵。
+menu	Weekend Special.	週末特餐。
+say	[Sobok]\nCome by when you may.	[廚師 小福]\n有空再來吧。
+say	[Sobok]	[廚師 小福]
+say	[Sobok]\nDo you think you can eat for free??	[廚師 小福]\n你以為可以吃霸王餐嗎？？
+say	[Sobok]\nDelicious, isn't it?	[廚師 小福]\n很好吃吧？
+say	[Pomegranate]\nCome forth, hasten!\nAsk you where this is? Cafe Mora, open always.\nPomegranate, this thing and that thing sell.	[石榴]\n過來，快點！\n問我這是哪裡？穆拉咖啡廳，一直開著。\n石榴，這個那個，賣。
+menu	Check Shop.	查看商店。
+menu	Why do you speak like that?	你為什麼這樣說話？
+say	[Pomegranate]\nHave! Sap of Mora Village!\nSell! Beef toast.\nDelicious. Beef toast. Much. Good~\nPomegranate!	[石榴]\n有！穆拉村的樹液！\n賣！雙層牛肉堡。\n好吃。雙層牛肉堡。很多。好～\n石榴！
+say	[Pomegranate]\nKnow you not, Mora Tongue.\nPomegranate. Know. Human speech.\nPomegranate, awesome.\nStudy, did. Super hard!	[石榴]\n你不懂，穆拉語。\n石榴。懂。人類的話。\n石榴，很厲害。\n讀書，有讀。超級認真！
+say	[Pomegranate]\nSell. Master. Fri-Sat-Sun.\nDelicious. Squeezed fruit. Mora best!	[石榴]\n賣。老闆。五－六－日。\n好吃。現榨果汁。穆拉最棒！
+say	[Cocktail Master]\nWelcome to Mora Cafe.\nWe offer fruits and drinksfrom Mora.\nThey are ^4d4dffRafflechino, Mora Hip Tea, Mora Mandarin, and Mora Berry^000000. We may run out of stock.	[葡萄]\n歡迎光臨穆拉咖啡廳。\n我們提供穆拉的水果和飲料。\n有^4d4dff草精水果茶、穆拉高山茶、穆拉柑橘和穆拉水果^000000。可能會缺貨。
+say	[Cocktail Master]\nIf there is nothing, that means we are sold out. Come back tomorrow.	[葡萄]\n如果什麼都沒有，就代表賣完了。明天再來吧。
+say	[Cocktail Master]\nWe are thankful that you came to visit us.	[葡萄]\n非常感謝您來光顧我們。
+say	[Cocktail Master]\nDo you wish to purchase special Mora Drinks?\nWe are saddened to inform you that we only make drinks on weekends. Come back on ^4d4dffFri, Sat, Sun^000000.\nPomegranate, sell this and that.	[葡萄]\n想購買特製的穆拉飲料嗎？\n很遺憾，我們只在週末製作飲料。請在^4d4dff週五、週六、週日^000000再來。\n石榴，賣這個那個。
+say	[Hans]\nWe sell metal ores mined by our coalition.\nIf you need iron, steel, coal, or iron ores, look around.	[礦工聯盟 漢斯]\n我們販賣聯盟開採的金屬礦石。\n需要鐵、鋼鐵、煤礦或鐵礦石的話，就看看吧。
+menu	Look at ores.	看看礦石。
+say	[Hans]\nWe are sold out, if there is nothing here.\nWe mine iron, steel, coal, and iron ores every day, so come back tomorrow.	[礦工聯盟 漢斯]\n如果這裡什麼都沒有，就是賣完了。\n我們每天都會開採鐵、鋼鐵、煤礦和鐵礦石，明天再來吧。
+say	[Hans]\nOur stock of basic metal like iron, steel, coal, etc, are replenished every day.\nKeep that in mind.	[礦工聯盟 漢斯]\n鐵、鋼鐵、煤礦這類基本金屬，我們每天都會補貨。\n記住這點。
+say	[Hans]\nWe're closed today.\nI am just about to visit the mines.\nCome back tomorrow if you need anything.	[礦工聯盟 漢斯]\n今天休息。\n我正要去礦坑一趟。\n需要什麼的話，明天再來吧。
+say	[Dus the Smith]\nOridecon, Elunium, and Anvils here.\nNot a lot, but handcrafted, you'll see.	[鐵匠杜斯]\n這裡有神之金屬、鋁和鐵砧。\n數量不多，但都是手工打造的，你看了就知道。
+say	[Dus the Smith]\nNot sure if we have any left.\nPlease buy if we do.	[鐵匠杜斯]\n不確定還有沒有剩。\n有的話就買吧。
+say	[Dus the Smith]\nRare ores are hard to come by, and hard to refine.\nThat's why our stock is limited.	[鐵匠杜斯]\n稀有礦石很難弄到，也很難提煉。\n所以我們的存貨有限。
+say	[Dus the Smith]\nAh, a customer?\nSorry, we are not selling ores today.	[鐵匠杜斯]\n啊，有客人？\n抱歉，今天不賣礦石。
+say	[Dus the Smith]\nThey're hard to make, you see.\nWhat do we sell you ask?\nAhhh, we sell Oridecon, Elunium, and Anvils here.	[鐵匠杜斯]\n這些東西很難做的。\n你問我們賣什麼？\n啊，我們這裡賣神之金屬、鋁和鐵砧。
+say	[Dus the Smith]\nIf you need rare ores or anvils, come on weekends.\nLate Saturday afternoon would be perfect.	[鐵匠杜斯]\n需要稀有礦石或鐵砧的話，週末再來吧。\n週六傍晚來最好。
+say	? Rain of Gems ?\nWe deal in gold and gemstones!\n\n[Days of Operation]\nWe're closed on holidays.	？寶石之雨？\n我們經營黃金和寶石！\n\n[營業日]\n公休日不營業。
+say	[Aurora]\nWelcome~\nThis is 'Rain of Gems'. Our items range from pure gold to uncut gemstones like rosestone!\nWe sell gold, opals, phlogopite, muscovite, et cetera.\nThey are rare and hard to come by, therefore pricey!	[奧蘿拉]\n歡迎光臨～\n這裡是「寶石之雨」。從純金到玫瑰石英這類原石，應有盡有！\n我們販賣黃金、白寶石、金雲母、白雲母等等。\n這些東西稀有又難取得，所以價格比較高！
+say	[Aurora]\nIf you don't see anything, that means everything is sold out!\nThank you for visiting~!	[奧蘿拉]\n如果什麼都沒看到，就代表全部賣完了！\n感謝您的光臨～！
+say	[Aurora]\nWe will buy at a reasonable price.	[奧蘿拉]\n我們會用合理的價格收購。
+say	[Aurora]\nWe deal in products like gold, phlogopite, agate and turquoise.\nBut uncut gemstones are rare.	[奧蘿拉]\n我們經營黃金、金雲母、瑪瑙和綠松石等商品。\n不過原石很稀有。
+say	[Aurora]\nWe procure them from mines, but the supply is limited~\nOur stock is replenished every week, so if you time it just right.. maybe? Haha.	[奧蘿拉]\n我們從礦坑進貨，但供應量有限～\n每週會補貨一次，所以如果時機剛好的話……說不定？哈哈。
+say	[Aurora]\nAw, sorry that you came by today.\nOur Market Group is not open on Wednesdays.\nWe need time to restock and check our inventory levels, and of course, time to rest up.	[奧蘿拉]\n哎呀，抱歉讓你今天白跑一趟。\n我們市集每週三不營業。\n我們需要時間補貨、盤點存貨，當然也需要休息。
+say	[Aurora]\nIf you come by tomorrow, we would be happy to offer you our range of products that will make your weapons more powerful!	[奧蘿拉]\n明天再來的話，我們很樂意為你介紹能讓武器變得更強的各種商品！
+say	 == The Alchemical Cat == \nReagents for alchemy and\ningredients to make medication\nAll sold here~\n\n[Days of Operation]\nEvery day except for holidays	 == 鍊金貓 == \n鍊金術用的試劑，\n還有製藥用的材料，\n這裡全都有賣～\n\n[營業日]\n公休日以外每天營業
+say	[Dye the Alchemist]\nReagents for alchemy!\nWe sell Alcohol, Karvodailnirol, and Detrimindexta!\nWe sell 20 each, per day!	[鍊金術師塔伊]\n鍊金術用的試劑！\n我們販賣酒精、卡勒波迪藥水和帝特立米藥水！\n每種每天賣20個！
+menu	Look at the reagents.	看看試劑。
+say	[Dye the Alchemist]\nNot sure if we have any left!\nIf not, everything is sold out!\nThey may be a bit expensive, but easy consumption... well, you know what I am talking about. Yeah?	[鍊金術師塔伊]\n不確定還有沒有剩！\n沒有的話就是全部賣完了！\n價格可能有點貴，但很好用……嗯，你懂我的意思吧？對吧？
+say	[Dye the Alchemist]\nCome by tomorrow, we brew reagents every day!	[鍊金術師塔伊]\n明天再來吧，我們每天都會調製試劑！
+say	[Dye the Alchemist]\nWe are closed on Wednesdays~\nCome back tomorrow!	[鍊金術師塔伊]\n我們每週三公休～\n明天再來吧！
+say	[Earl the Alchemist]\nIngredients to make reagents, potions, \nand elemental stones for magical experiements, all sold here!	[鍊金術師艾爾]\n製作試劑、藥水的材料，\n還有魔法實驗用的屬性原石，這裡全都有賣！
+say	[Earl the Alchemist]\nNot sure how much remains of our stock, since our supply is limited, but...\nLooking for something?	[鍊金術師艾爾]\n我們的供應量有限，不確定存貨還剩多少，不過……\n在找什麼嗎？
+menu	Look at ingredients.	看看材料。
+menu	Look at elemental stones.	看看屬性原石。
+say	[Earl the Alchemist]\nImmortal Hearts, Stems, and many other ingredients from various dungeons\noffered here at a reasonable price	[鍊金術師艾爾]\n不死心臟、植物梗，還有許多來自各地下城的材料，\n都以合理的價格在這裡販售
+say	[Earl the Alchemist]\nIf you don't see anything, that means everything is sold out.	[鍊金術師艾爾]\n如果什麼都沒看到，就代表全部賣完了。
+say	[Earl the Alchemist]\nStardust, and Star Crumb here.\nNot sure if we have any left.	[鍊金術師艾爾]\n這裡有星塵和星星的角。\n不確定還有沒有剩。
+say	[Earl the Alchemist]\nCome again!\nKeep in mind that we don't open on Wednesdays, because that's when we have items shipped in!	[鍊金術師艾爾]\n歡迎再來！\n記住我們週三不營業，因為那天要進貨！
+say	[Earl the Alchemist]\nWednesday is a holiday.\nCome back tomorrow if there's anything you want to buy.	[鍊金術師艾爾]\n週三是公休日。\n有什麼想買的，明天再來吧。
+say	 == Manbok Groceries == \nWe offer amazing cooking ingredients!\nWolf blood and Petite's Tails!\n\n[Days of Operation]\nEvery day except for holidays	 == 滿福食材行 == \n我們提供超棒的料理食材！\n狼血和畢帝特龍尾！\n\n[營業日]\n公休日以外每天營業
+say	[Manbok]\nWelcome.\nIf you need cooking ingredients, you have come to the right place.	[滿福]\n歡迎光臨。\n需要料理食材的話，你來對地方了。
+menu	Advanced cooking ingredients.	高級料理食材。
+menu	Sauces and spies.	醬料和香料。
+say	[Manbok]\nNot sure how many we have left.\nWell,^4d4dffif you see nothing, that means everything is sold out^000000.\nPeruse at your pleasure.	[滿福]\n不確定還剩多少。\n嗯，^4d4dff如果什麼都沒看到，就代表全部賣完了^000000。\n請慢慢看。
+say	[Manbok]\nSauces and spices from all over the world..\nI am the person to go to if you want cooking ingredients.	[滿福]\n來自世界各地的醬料和香料……\n要找料理食材，找我就對了。
+say	[Manbok]\nIf it's a product I deal in, I will purchase them from you at a reasonable price.	[滿福]\n只要是我有經營的商品，我都會用合理的價格向你收購。
+say	[Manbok]\nYou might know this already, but I will say it anyways.\nWe have limited supplies. Our ingredients are often sold out if you hesitate for too long.	[滿福]\n你可能已經知道了，不過我還是說一下。\n我們的供應量有限，猶豫太久的話，食材常常就賣完了。
+say	[Manbok]\nJust saying.	[滿福]\n只是提醒一下。
+say	[Manbok]\nNot open on Wednesdays.\nWe restock today. Come back tomorrow.	[滿福]\n週三不營業。\n今天要補貨，明天再來吧。
+say	 == Ma-Ma-Ma-Ma == \n == Magical Store == \nIngredients and gems for magic, \nSpecializing in magic scrolls\n\n[Days of Operation]\nSome items not sold on holidays\nBut open every day.	 == 魔－魔－魔－魔 == \n == 魔法商店 == \n魔法用的材料和寶石，\n專營魔法卷軸\n\n[營業日]\n公休日部分物品不販售\n但每天營業。
+say	[Madoha]\nWelcome.\nThis is Ma-Ma-Ma-Ma the Magical Store, run by the Ma brothers, helping non-Mages use magic.	[魔導哈]\n歡迎光臨。\n這裡是由魔氏兄弟經營的魔法商店「魔－魔－魔－魔」，幫助非魔法師也能使用魔法。
+say	[Madoha]\nWe sell magic scrolls and gems.\nAnything particular that you are looking for?	[魔導哈]\n我們販賣魔法卷軸和寶石。\n有特別在找什麼嗎？
+say	[Madoha]\nBlue, red, yellow gems. Magic scrolls like Meteor Storm, Stormgust, Lord of Vermillion...\n^4d4dffIf there is nothing, it means everything is sold out^000000, please be aware.	[魔導哈]\n藍色、紅色、黃色魔力礦石，還有隕石術、暴風雪、怒雷強擊等魔法卷軸……\n^4d4dff如果什麼都沒有，就代表全部賣完了^000000，請留意。
+say	[Madoha]\nMaking magic scrolls is interesting work.\nMagic scrolls also help a lot of non-mage adventurers by allowing them to use magic they don't know.	[魔導哈]\n製作魔法卷軸是很有趣的工作。\n魔法卷軸也能讓許多非魔法師的冒險家使用自己不會的魔法，幫了很大的忙。
+say	[Madoha]\nBut there's a limit to how many scrolls I can scribe per week, so they sometimes run out.	[魔導哈]\n不過我每週能寫的卷軸數量有限，所以有時候會賣完。
+say	[Madoha]\nOh, a customer?\nToday is a holiday. We only sell basic magical ingredients today. No scrolls. Is that okay?\nWe have blue gems, points, and runestones..	[魔導哈]\n喔，有客人？\n今天是公休日，只賣基本的魔法材料，沒有卷軸。這樣可以嗎？\n我們有藍色魔力礦石、點數和盧恩原石……
+say	[Madoha]\nWe try to be stocked up as much as possible but we may have run out.\nIf you see nothing, that means everything is sold out.	[魔導哈]\n我們盡量備足存貨，但可能已經賣完了。\n如果什麼都沒看到，就代表全部賣完了。
+say	[Madoha]\nYellow and red gems, and magic scrolls, are sold on other days, \nSo come back tomorrow.	[魔導哈]\n黃色、紅色魔力礦石和魔法卷軸在其他日子販賣，\n明天再來吧。
+say	[Magiha]\nWelcome tooooooo.\nMa-Ma-Ma-Ma, the Magical Store.\nWe sell resistance potions to raise your elemental resistance..	[魔奇哈]\n歡～迎～光～臨～\n這裡是魔法商店「魔－魔－魔－魔」。\n我們販賣能提高屬性抗性的抗性藥水……
+say	[Magiha]\nWe brew and sell four types of resistance potions that ward against water, wind, earth, or fire.\nIf you see nothing, that means all the potions are sold out.	[魔奇哈]\n我們調製並販賣四種抗性藥水，分別抵抗水、風、地、火屬性。\n如果什麼都沒看到，就代表藥水全部賣完了。
+say	[Magiha]\nCome again!	[魔奇哈]\n歡迎再來！
+say	[Magiha]\nToday is a holiday! I did not brew any potions today...\nCome back tomorrow.	[魔奇哈]\n今天是公休日！我今天沒有調製任何藥水……\n明天再來吧。
+say	 == Blessings of Yggdrasil == \nMoving in soon	 == 天地樹的祝福 == \n即將進駐
+say	 == Exotic Plants == \nPoisonous plants sold.\nDays of Operation: always	 == 奇異植物 == \n販賣有毒植物。\n營業日：每天
+say	[Hwaran]\nWelcome to Exotic Plants.\nI deal with plants that are shockingly bitter when you chew on them.\nWill you look around?	[霍蘭]\n歡迎光臨奇異植物。\n我經營的是嚼起來苦得嚇人的植物。\n要看看嗎？
+say	[Hwaran]\nPlease shower them with affection, though they are poisonous plants.\nI selected these babies from the farm myself. Very potent when made into meds.	[霍蘭]\n雖然是有毒植物，也請好好疼愛它們。\n這些寶貝都是我親自從農場挑選的。做成藥的話效果非常強。
+say	[Hwaran]\nSo many frequent customers to my store are from the assassin's guild, surprisingly enough. I don't know why.\nObviously they must be peace-loving people at heart, since they are so fond of plants.	[霍蘭]\n說也奇怪，我店裡很多常客都來自刺客公會。我也不知道為什麼。\n他們這麼喜歡植物，內心一定是熱愛和平的人吧。
+say	 == You and Me == \nSpecializing in items for Cute Pets\nWe introduce you to beasts you can mount, and companions you can hunt with\n[Days of Operation]\nAlways!	 == 你和我 == \n專營可愛寵物用品\n為你介紹可以騎乘的坐騎，以及能一起狩獵的夥伴\n[營業日]\n每天！
+say	[Gecko the Trainer]	[訓練師格科]
+say	Welcome. Would you like to rent a Dragon?	歡迎光臨。要租龍嗎？
+say	[Gecko the Trainer]\nI see. Then have a great day.	[訓練師格科]\n這樣啊。那祝你有美好的一天。
+say	[Gecko the Trainer]\nPlease learn how to ride a Dragon first.	[訓練師格科]\n請先學會騎龍的方法。
+say	[Gecko the Trainer]\nYou already have a Dragon.	[訓練師格科]\n你已經有龍了。
+say	[Gecko the Trainer]\nPlease remove your cash mount.	[訓練師格科]\n請先卸下你的商城坐騎。
+say	Welcome. Would you like to rent a Gryphon?	歡迎光臨。要租獅鷲獸嗎？
+say	[Gecko the Trainer]\nPlease learn how to ride a Gryphon first.	[訓練師格科]\n請先學會騎乘獅鷲獸的方法。
+say	[Gecko the Trainer]\nYou already have a Gryphon.	[訓練師格科]\n你已經有獅鷲獸了。
+say	I'm here to provide Rune Knights and Royal Guards with riding creatures.	我在這裡為盧恩騎士和皇家禁衛隊提供騎乘用的坐騎。
+say	[Tete]\n'You and Me', we love animals!\nWe are open 24/7 to provide you with all the items your Cute Pets and companion animals need!\nDo you need items for your Pet?	[泰莫泰特]\n「你和我」，我們熱愛動物！\n我們全年無休，提供可愛寵物和夥伴動物需要的所有物品！\n需要寵物用品嗎？
+say	[Tete]\nWe have a diverse selection of food for Pets.\nWe have incubators, too!	[泰莫泰特]\n我們有各式各樣的寵物食物。\n也有孵化器喔！
+say	[Tete]\nThank you for coming by~!	[泰莫泰特]\n謝謝光臨～！
+say	[Mist, the Hunter]	[獵人米斯特]
+menu	Rent Falcon.	租借獵鷹。
+menu	Buy a Falcon Flute.	購買獵鷹笛。
+say	[Mist, the Hunter]\nUm...\nYou can't rent a Falcon\nuntil you dismiss your warg first!	[獵人米斯特]\n嗯……\n你得先解除你的座狼，\n才能租借獵鷹喔！
+say	[Mist, the Hunter]\nWhat is this?\nYou don't have\nenough zeny?!\nYou better start\nhunting money\ninstead of monsters~	[獵人米斯特]\n這是怎樣？\n你的Zeny\n不夠？！\n你最好開始\n狩獵金錢，\n而不是狩獵魔物～
+say	[Mist, the Hunter]\nGosh~\nGo learn how to\nmanage a Falcon\nfirst! I can't rent one\nto you if you can't\nhandle it, you know.	[獵人米斯特]\n天啊～\n先去學會怎麼\n駕馭獵鷹吧！\n你要是駕馭不了，\n我可不能租給你喔。
+say	[Mist, the Hunter]\nUm...\nYou already have\na Falcon. It's right\nthere, can't you see it?	[獵人米斯特]\n嗯……\n你已經有一隻\n獵鷹了。就在那裡，\n你沒看到嗎？
+say	[Mist, the Hunter]\nWith a magical Flute, you can call your Falcon from anywhere!	[獵人米斯特]\n有了魔法笛子，不管在哪裡都能呼喚你的獵鷹！
+say	[Mist, the Hunter]\nIt's marvelous, isn't it? Ha ha ha!	[獵人米斯特]\n很神奇吧？哈哈哈！
+say	[Mist, the Hunter]\nWhy I'm selling these Falcon Flutes?\nIt's because I have no clue how they work.\nHa ha ha!	[獵人米斯特]\n你問我為什麼要賣這些獵鷹笛？\n因為我根本不知道它們怎麼用。\n哈哈哈！
+say	[Mist, the Hunter]\nOf course, you'll need the Skill ^ff0000Falcon Mastery^000000.\nI don't have the Skill, so I don't know how to handle Falcons.\nAs it's for now, I may never have a Falcon.	[獵人米斯特]\n當然，你需要^ff0000馴鷹術^000000這個技能。\n我沒有這個技能，所以不知道怎麼駕馭獵鷹。\n照現在這樣看來，我大概永遠也不會有獵鷹吧。
+say	[Mist, the Hunter]\nBut I can't give you one for free!\nI have to make money since I also need to eat!	[獵人米斯特]\n不過我可不能免費送你！\n我也得吃飯，所以得賺錢才行！
+say	[Mist, the Hunter]\nIf you need a Falcon Flute I will sell them for 12,500 zeny. Or is that too expensive?	[獵人米斯特]\n需要獵鷹笛的話，一支賣你12,500Zeny。還是太貴了？
+say	[Mist, the Hunter]\nFor Rangers, however, I have a special price of 10,000 zeny!	[獵人米斯特]\n不過遊俠的話，有10,000Zeny的特價喔！
+menu	Don't buy one.	不買。
+say	[Mist, the Hunter]\nThat's too bad. If you need one, come back!	[獵人米斯特]\n真可惜。需要的話再來吧！
+say	[Mist, the Hunter]\nAs I can see you already have a Falcon Flute!\nDon't worry, my young friend, once you've purchased the Falcon Flute you won't need to do so again\nsince the Falcon Flute won't disappear upon usage, isn't that great?	[獵人米斯特]\n看來你已經有獵鷹笛了！\n別擔心，我的年輕朋友，獵鷹笛用了也不會消失，\n所以買過一次就不用再買了，很棒吧？
+say	[Mist, the Hunter]\nHere, take this flute.\nWith it you can whistle for your Falcon from anywhere.	[獵人米斯特]\n來，收下這支笛子。\n有了它，不管在哪裡都能吹笛呼喚你的獵鷹。
+say	[Mist, the Hunter]\nJust a reminder.\nYou need the Skill ^ff0000Falcon Mastery^000000 in order to use it!	[獵人米斯特]\n提醒你一下，\n要使用它必須學會^ff0000馴鷹術^000000這個技能喔！
+say	[Mist, the Hunter]\nI'm sorry but you don't have enough money to buy a Falcon Flute, please come back when you have more money!	[獵人米斯特]\n抱歉，你的錢不夠買獵鷹笛，等錢多一點再來吧！
+say	[Mist the Hunter]\nLook at other items in our store.\nWe may be offering a new Pet Items soon~\nHahahaha!	[獵人米斯特]\n看看我們店裡的其他物品吧。\n我們可能很快就會推出新的寵物用品喔～\n哈哈哈哈！
+say	[Temple Item Manager]\nIf you have 1 ^0000cd{*}^000000 and a ^0000cd{*}^000000, I will grant you the power of the Goddess.	[神殿物品管理員]\n只要帶來1個^0000cd{*}^000000和^0000cd{*}^000000，我就賜予你女神的力量。
+say	[Temple Item Manager]\nI'll do a good job. Leave it to me.	[神殿物品管理員]\n我會做得很好的。交給我吧。
+menu	What is a Goddess' power?	女神的力量是什麼？
+menu	Well then, please.	那就麻煩你了。
+say	[Temple Item Manager]\nWhat is the power of a Goddess? Did you just ask about the power of the Goddess?	[神殿物品管理員]\n女神的力量是什麼？你剛才是在問女神的力量嗎？
+menu	Yes. I asked.	對，我問了。
+say	[Temple Item Manager]\nI'd like to talk to you, please listen.	[神殿物品管理員]\n我有話想跟你說，請聽我說。
+say	[Temple Item Manager]\nPower of the Goddess!!! I love the Goddess! Goddess, you're awesome!!!	[神殿物品管理員]\n女神的力量！！！我愛女神！女神，您真是太棒了！！！
+say	[Temple Item Manager]\nThere's a story that needs to be told first.	[神殿物品管理員]\n有個故事得先說給你聽。
+say	[Temple Item Manager]\nI've always been a fan of the ^0000cdGoddess^000000. As I entered the temple and started my life as a devoted follower, my life began to blossom.	[神殿物品管理員]\n我一直都是^0000cd女神^000000的忠實信徒。自從進了神殿、開始虔誠的信徒生活後，我的人生就開始綻放光彩。
+say	[Temple Item Manager]\nOne day before I went to sleep, I had a ^0000cddream^000000 while I way praying to the Goddess.	[神殿物品管理員]\n有一天睡覺前，我一邊向女神祈禱，一邊做了一個^0000cd夢^000000。
+say	[Temple Item Manager]\nI heard the ^0000cdvoice^000000 of Goddess Freya in the full light.	[神殿物品管理員]\n在滿滿的光芒中，我聽見了菲依雅女神的^0000cd聲音^000000。
+say	[Temple Item Manager]\nBut unfortunately, as soon as I woke up, I forgot all about my dream. That's how dreams are.	[神殿物品管理員]\n可惜的是，我一醒來就把夢忘得一乾二淨。夢就是這樣。
+say	[Temple Item Manager]\nI cried endlessly because I felt sorry for that fact. But if the Goddess lets me hear her voice through a dream, wouldn't we too, be able to reach the Goddess through dreaming?	[神殿物品管理員]\n我為此難過得哭個不停。不過，既然女神能透過夢讓我聽見她的聲音，那我們是不是也能透過夢接觸到女神呢？
+say	[Temple Item Manager]\nI started to study dreams with all my passion. I thought this was the will of the Goddess, who's trying to convey to me through them.	[神殿物品管理員]\n於是我全心投入研究夢境。我認為這是女神的旨意，她想透過夢向我傳達些什麼。
+say	[Temple Item Manager]\nWhile I was working hard on my research, I made the ^0000cdPassage of Dreams^000000 at the request of our aunt, High Priestess Niren, who's right next to me. It's the result of what I dedicated my life to.	[神殿物品管理員]\n在我努力研究的時候，應我們的阿姨、就在我旁邊的尼樂研大神官的請求，我做出了^0000cd夢之通道^000000。這是我奉獻一生的成果。
+say	[Temple Item Manager]\nI can't reach the Goddess yet... But there aren't many people who encounter the Goddess in their dreams... Like me...	[神殿物品管理員]\n我還沒能接觸到女神……不過能在夢裡遇見女神的人可不多……像我這樣……
+say	[Temple Item Manager]\nAnyway, when I first heard the request from our aunt, High Priestess Niren, I was surprised.	[神殿物品管理員]\n總之，第一次聽到我們的阿姨尼樂研大神官的請求時，我嚇了一跳。
+say	[Temple Item Manager]\nWould you dare to enter the Pope's dream...? The High Priestess Niren convinced me to enter her dream, but there was nothing that I could do to help her.	[神殿物品管理員]\n你敢進入教皇的夢裡嗎……？尼樂研大神官說服我進入她的夢，但我卻幫不上任何忙。
+say	[Temple Item Manager]\nAnd the persuasion was surprisingly convincing.	[神殿物品管理員]\n而且她的說服出乎意料地有說服力。
+say	[{*}]\nSo what's the Power of the Goddess?	[{*}]\n所以女神的力量到底是什麼？
+say	[Temple Item Manager]\nWhen I first entered the Pope's dream, I was amazed.	[神殿物品管理員]\n第一次進入教皇的夢時，我驚呆了。
+say	[Temple Item Manager]\nOf my ^0000cdgenius^000000.	[神殿物品管理員]\n驚嘆於我的^0000cd天才^000000。
+say	[Temple Item Manager]\nCan anyone else in the world create a device that allows them to enter other people's dreams and experience them vividly? Kya- After all, Goddess' beloved lamb.	[神殿物品管理員]\n世界上還有誰能做出一個裝置，讓人進入別人的夢裡，還能親身體驗得那麼真實？呀－不愧是女神鍾愛的羔羊。
+say	[Temple Item Manager]\nAs I was walking through the Pope's dream, I accidentally found a ^0000cdPriest's Necklace^000000 from the priest and a special energetic ^0000cdFragment^000000 from the faceless shrine there.	[神殿物品管理員]\n我在教皇的夢裡走著走著，意外從祭司身上找到一條^0000cd祭司項鍊^000000，還從那裡沒有臉的祭壇找到充滿特殊能量的^0000cd碎片^000000。
+say	[Temple Item Manager]\nAnd I went around trying to find out as much as I could in my dreams, but when the Pope found me, she rejected me fiercely in fear.	[神殿物品管理員]\n我在夢裡到處走，想盡量多查出些什麼，但被教皇發現時，她害怕地激烈排斥我。
+say	[Temple Item Manager]\nI'm not the Pope's closest confidant, so I must have been just a stranger to her.	[神殿物品管理員]\n我不是教皇最親近的心腹，對她來說，我大概只是個陌生人吧。
+say	[Temple Item Manager]\nSo I was thrown out of the Pope's dream.	[神殿物品管理員]\n所以我就被趕出了教皇的夢。
+say	[Temple Item Manager]\nBy the way. When I woke up from my dream, I had the Priest's Necklace from the shrine and the strange fragment still in my hands. What do you think?	[神殿物品管理員]\n話說回來，當我從夢中醒來時，祭壇上的祭司項鍊和那塊奇怪的碎片竟然還在我手上。你覺得怎麼樣？
+say	[{*}]\nAmazing.	[{*}]\n好厲害。
+say	[Temple Item Manager]\nOh Goddess, please pity the blunt sensibility of an adventurer who can express these tremendous results in a word that is just amazing-	[神殿物品管理員]\n喔女神啊，請憐憫這位冒險家遲鈍的感受力吧，這麼驚人的成果，他居然只用一句「好厲害」帶過－
+say	[Temple Item Manager]\nI was able to bring out the things I got from other people's dreams. This is a big deal! Let's get down to business because you don't seem to empathize.	[神殿物品管理員]\n我能把從別人夢裡得到的東西帶出來耶。這可是件大事！看你好像沒什麼共鳴，我們直接進入正題吧。
+say	[Temple Item Manager]\nI began to study the necklace and the strange fragment of the shrine. The strange fragment was named the ^0000cdDream Fragment^000000, meaning the fragment obtained in a dream. Kyah- Name Sense!	[神殿物品管理員]\n我開始研究那條項鍊和祭壇上那塊奇怪的碎片。那塊奇怪的碎片，意思是在夢裡得到的碎片，所以取名叫^0000cd夢境碎片^000000。呀－真有命名品味！
+say	[Temple Item Manager]\nThey seemed normal when being separated, however I felt a subtle energy when I stacked them on top of each other.	[神殿物品管理員]\n它們分開時看起來很普通，但疊在一起時，我感受到一股微妙的能量。
+say	[Temple Item Manager]\nFrom then on, I entered the Pope's dream and began to study by collecting them one by one, without being noticed by the Pope.	[神殿物品管理員]\n從那之後，我就趁教皇沒發現，進入她的夢裡一個一個蒐集，開始研究。
+say	[Temple Item Manager]\nI discovered that by collecting about ^0000cd100 Dream Fragments^000000, compressing them with force, and putting them into the ^0000cdPriest's Necklace^000000, I can grant it ^0000cdspecial powers^000000.	[神殿物品管理員]\n我發現，只要蒐集大約^0000cd100個夢境碎片^000000，用力壓縮後放進^0000cd祭司項鍊^000000裡，就能賦予它^0000cd特殊的力量^000000。
+say	[Temple Item Manager]\nAnd by continuously researching and researching, I've succeeded in separating that power into three degrees.	[神殿物品管理員]\n然後我不斷地研究再研究，成功把那股力量分成了三個方向。
+say	[Temple Item Manager]\nThis power can help the wearer's ^0000cdphysical^000000, ^0000cdmagical^000000, or ^0000cdranged^000000 attacks. Without any side effects!	[神殿物品管理員]\n這股力量可以強化配戴者的^0000cd物理^000000、^0000cd魔法^000000或^0000cd遠距離^000000攻擊。而且沒有任何副作用！
+say	[Temple Item Manager]\nI gave these powers the names of ^0000cdGoddess of Justice, Goddess of Mercy, Goddess of Insight^000000, respectively. Isn't that plausible?	[神殿物品管理員]\n我分別把這些力量命名為^0000cd正義女神、慈悲女神、洞察女神^000000。很貼切吧？
+say	[Temple Item Manager]\nBut what's even more surprising is that if you put a larger amount of ^0000cdDream Fragments^000000, that's about ^0000cd1000pcs^000000 or so, you can enchant an even more ^0000cdpowerful power^000000.	[神殿物品管理員]\n不過更驚人的是，如果放進更大量的^0000cd夢境碎片^000000，大約^0000cd1000個^000000左右，就能附魔更^0000cd強大的力量^000000。
+say	[Temple Item Manager]\nAny more than that, the Priest's Necklace couldn't hold up to, so all the items I've gathered were destroyed. I'm still working on it, so I'm sure I'll succeed someday.	[神殿物品管理員]\n再多的話，祭司項鍊就承受不住，我蒐集的東西全都毀了。我還在繼續研究，相信總有一天會成功。
+say	[{*}]\nSo, give me a three-line summary.	[{*}]\n所以，用三行幫我總結一下。
+say	[Temple Item Manager]\nOh my, what should I do with this person? Still, I'm a kind Lamb of the Goddess, so I'll tell you briefly.	[神殿物品管理員]\n天啊，我該拿這個人怎麼辦？不過我是女神善良的羔羊，就簡單告訴你吧。
+say	[Temple Item Manager]\nIf you bring me ^0000cd1 Priest's Necklace and 100 Dream Fragments^000000 obtained in a dream, your ^0000cdPriest's Necklace will be enchanted with the Power of the Goddess^000000.	[神殿物品管理員]\n只要帶來在夢中取得的^0000cd1條祭司項鍊和100個夢境碎片^000000，你的^0000cd祭司項鍊就會被附魔上女神的力量^000000。
+say	[Temple Item Manager]\nAnd if you bring an enchanted ^0000ffPriest's Necklace with Goddess Power^000000 and ^0000ff1000 pieces of Dream Fragments^000000, you'll get even more power.	[神殿物品管理員]\n然後帶著已附魔的^0000ff女神之力祭司項鍊^000000和^0000ff1000個夢境碎片^000000來，就能得到更強的力量。
+say	[Temple Item Manager]\nThat's it!	[神殿物品管理員]\n就這樣！
+say	[{*}]\nOh, thank you.	[{*}]\n喔，謝謝。
+say	[Temple Item Manager]\nWould you like to hear it one more time?	[神殿物品管理員]\n要不要再聽一次？
+say	[{*}]\nOh no, that's enough. That's all right.	[{*}]\n喔不，這樣就夠了。不用了。
+say	[Temple Item Manager]\nOh, that's a shame. I was going to go into more detail this time.	[神殿物品管理員]\n喔，真可惜。這次我本來打算講得更詳細的。
+say	[Temple Item Manager]\nGreat decision! Do you want it on your ^0000cdleft^000000? Or the ^0000cdright^000000 side? I'm confident either way!...	[神殿物品管理員]\n明智的決定！要戴在^0000cd左邊^000000？還是^0000cd右邊^000000？哪邊我都有把握！……
+say	[Temple Item Manager]\nOh, why!!! I'm being nice to you!!!	[神殿物品管理員]\n喔，為什麼！！！我對你這麼好耶！！！
+say	[Temple Item Manager]\nUh, wait! That's not the ^0000cd{*}^000000, is it? Can you check it again?	[神殿物品管理員]\n呃，等等！那不是^0000cd{*}^000000吧？可以再確認一次嗎？
+say	[Temple Item Manager]\nWhat special abilities would you like to enchant your necklace with?	[神殿物品管理員]\n你想為項鍊附魔哪種特殊能力？
+menu	Goddess of Justice	正義女神
+menu	Goddess of Mercy	慈悲女神
+menu	Goddess of Insight	洞察女神
+say	[Temple Item Manager]\nYou have selected the {*} enchantment.\nPlease select the class\n{*}\n{*}	[神殿物品管理員]\n你選擇了{*}附魔。\n請選擇等級\n{*}\n{*}
+say	[Temple Item Manager]\nThe necklace will be enchanted with the {*}\nAre you really sure to proceed with this enchantment process?	[神殿物品管理員]\n項鍊將會被附魔上{*}\n確定要進行這次附魔嗎？
+menu	No, I need time to consider.	不，我需要時間考慮。
+menu	Yes, please proceed.	好，請進行。
+say	[Temple Item Manager]	[神殿物品管理員]
+say	You aren't wearing the {*}...!	你沒有裝備{*}……！
+say	Your {*} already has an enchant.	你的{*}已經附魔過了。
+say	You didn't bring enough {*}!	你帶來的{*}不夠！
+say	You need to have your necklace enchanted with {*} first.	你必須先為項鍊附魔{*}才行。
+say	The necklace has been enchanted according to your specifications.	已依照你的指定完成項鍊附魔。
+say	[Temple Item Manager]\nNothing? Did you forget what to say?	[神殿物品管理員]\n沒話說？忘了要說什麼了嗎？
+say	[Temple Item Manager]\nIf you're not busy right now, would you like to eat with me?	[神殿物品管理員]\n你現在不忙的話，要不要跟我一起吃個飯？
+say	[Temple Item Manager]\nWhy don't you take the time with me to talk about dreams, science, and the goddess?	[神殿物品管理員]\n要不要花點時間跟我聊聊夢、科學和女神？
+say	[{*}]\nWell, I'm busy so...	[{*}]\n呃，我很忙，所以……
+say	[Temple Item Manager]\nEven if you have nothing to say, just listen to me!!!	[神殿物品管理員]\n就算你沒話說，也聽我說嘛！！！
+say	[Butterfly Merchant]\nHey, nice to meet you.\nI'm selling {*}, do you want to buy it?	[翅膀商人]\n嘿，很高興認識你。\n我在賣{*}，要買嗎？
+say	[Grace Operator]\nHello.\nWe have ^4d4dffGrace^000000 equipment that can be exchanged for {*}.\nI will guide you to exchange items according to your job.	[恩典裝備兌換員]\n你好。\n我們有可以用{*}兌換的^4d4dff恩典^000000裝備。\n我會依照你的職業引導你兌換物品。
+say	[Rebellion]\nThe Rebellion is using this building for the moment.\nAlong with a few others around it.	[叛亂者]\n叛亂者目前正在使用這棟建築，\n還有周圍的幾棟。
+say	[Rebellion]\nWe haven't been this busy for a long time.\nI don't like that we're working with the President and the company, but it still feels good to be busy with something.	[叛亂者]\n我們已經很久沒這麼忙了。\n雖然我不喜歡跟總統和企業合作，但有事可忙的感覺還是不錯。
+say	[Rebellion]\nSo, you received the message. The Captains are having a meeting on the inside. Captain Elena Volkova must have called you.\n... I was going to call her, but she's already here.	[叛亂者]\n所以你收到消息了。隊長們正在裡面開會。一定是埃琳娜博克巴隊長叫你來的吧。\n……我正打算叫她，不過她已經來了。
+say	[Rebellion]\nDid you bring Damaged Weapons? Would you like to see that science criminal? He's in there. Want me to call him for you?\nOr do you have business with me? I can exchange Weapon Modification Devices and Armor Modification Modules.	[叛亂者]\n你帶損壞的武器來了嗎？要見那個科學罪犯嗎？他在裡面。要我幫你叫他嗎？\n還是你找我有事？我可以兌換武器改造裝置和防具改造模組。
+menu	See Elyumina.	見愛魯梅納。
+menu	Request Weapon Modification Device.	索取武器改造裝置。
+menu	Request Armor Modification Module.	索取防具改造模組。
+say	[Rebellion]\nOkay, enjoy your conversation.\nIt took a long time to coax him, but he eventually agreed to modify our weapons and armor. He's pretty good at it, too. He's been working all day, every day.	[叛亂者]\n好，你們慢慢聊。\n我們花了好長時間哄他，他總算答應幫我們改造武器和防具。他的手藝還真不錯，每天從早到晚都在工作。
+say	[Rebellion]\nDo you want a Weapon Modification Device? It's 5 {*} or 1 million Zeny.\nYour bag is full. Please make some room first.	[叛亂者]\n要武器改造裝置嗎？需要5個{*}或100萬Zeny。\n你的背包滿了，請先騰出一些空間。
+say	[Rebellion]\nDo you want a Weapon Modification Device? It's 5 {*} or 1 million Zeny.\nIf you want a weapon, you can talk to Elyumina.	[叛亂者]\n要武器改造裝置嗎？需要5個{*}或100萬Zeny。\n想要武器的話，可以去找愛魯梅納。
+menu	Request Weapon Modification Device (Physical).	索取武器改造裝置（物理）。
+menu	Request Weapon Modification Device (Magic).	索取武器改造裝置（魔法）。
+say	[Rebellion]\nI can randomly give you a {*},\n{*},\nor {*}.\nWhich one do you have, 5 Cor Cores or 1 million Zeny?	[叛亂者]\n我會隨機給你{*}、\n{*}\n或{*}其中之一。\n你要付哪一種，5個柯爾核心還是100萬Zeny？
+menu	5 Cor Cores	5個柯爾核心
+menu	1 million Zeny	100萬Zeny
+say	[Rebellion]\nThere seems to be a problem. Please check if your bag has enough free space, and you have all the exchange materials you need.	[叛亂者]\n好像有點問題。請確認背包有沒有足夠的空間，以及兌換所需的材料是否都帶齊了。
+say	[Rebellion]\nYou don't have enough Cor Cores. Please check your bag again.	[叛亂者]\n你的柯爾核心不夠。請再檢查一下背包。
+say	[Rebellion]\nYou don't have enough Zeny. Please check your wallet again.	[叛亂者]\n你的Zeny不夠。請再檢查一下錢包。
+say	[Rebellion]\nI gave you the best I had left.\nIf you want to refine it, the <NAVI>[Tin Can]<INFO>sp_cor,106,136,0,101,0</INFO></NAVI> next to me can take good care of you.	[叛亂者]\n我把剩下最好的給你了。\n想精煉的話，我旁邊的<NAVI>[鐵罐]<INFO>sp_cor,106,136,0,101,0</INFO></NAVI>會好好幫你處理。
+say	[Rebellion]\nDo you want an Armor Modification Module? It's 30 {*} and 5 {*}.	[叛亂者]\n要防具改造模組嗎？需要30個{*}和5個{*}。
+say	Your bag is full. Please make some room first.	你的背包滿了，請先騰出一些空間。
+say	The kind you get is randomly decided.	拿到的種類是隨機決定的。
+say	[Rebellion]\nFeel feel to talk to me if you want Armor Modification Modules.	[叛亂者]\n想要防具改造模組的話，隨時來找我。
+say	[Rebellion]\nEach Module requires 30 Mysterious Components and 5 Cor Cores. You don't have them all. Please check.	[叛亂者]\n每個模組需要30個神秘零件和5個柯爾核心。你沒有全部帶齊，請確認一下。
+say	[Rebellion]\nI gave you an Armor Modification Module.\nIf you want to refine it, the <NAVI>[Tin Can]<INFO>sp_cor,106,136,0,101,0</INFO></NAVI> next to me can take good care of you.	[叛亂者]\n給你一個防具改造模組。\n想精煉的話，我旁邊的<NAVI>[鐵罐]<INFO>sp_cor,106,136,0,101,0</INFO></NAVI>會好好幫你處理。
+say	[Elyumina]\nArgh! Why do you keep asking for me when I need to focus on my research? I'm busy, alright? If you're bored, go bring me more damaged weapons!	[愛魯梅納]\n啊啊！我得專心做研究，你們為什麼一直找我？我很忙，好嗎？閒著沒事的話，就去幫我多拿些損壞的武器來！
+say	[Elyumina]\nDidn't you come for weapons or armor? Your bag is full. I don't have time to wait for you while you rummage through your bag. Come back later.	[愛魯梅納]\n你不是來拿武器或防具的嗎？你的背包滿了。我可沒時間等你翻背包，晚點再來。
+say	 - Your bag is full. Please make some room, and then talk to me again. -	 - 你的背包滿了。請騰出一些空間後再跟我說話。 -
+say	[Elyumina]\nWhat is it so important that you had to interrupt my research? This had better be important.	[愛魯梅納]\n有什麼事重要到非得打斷我的研究不可？最好真的很重要。
+menu	Request OS Weapon.	索取OS武器。
+menu	Request Illusion Armor.	索取幻影防具。
+say	[Elyumina]\nOS weapons? I'll handle that if you bring me 1 {*} and 50 {*}.\nI'll give you whatever kind I want to give you, among the ones I have. Why should I let you pick?	[愛魯梅納]\nOS武器？帶1個{*}和50個{*}來，我就幫你處理。\n我手上有的，我想給你哪種就給你哪種。憑什麼讓你挑？
+menu	Exchange OS Weapon.	兌換OS武器。
+menu	Check the available list.	查看可兌換清單。
+say	[Elyumina]\nTsk, tsk. I said everything I make is good. Do you really have to choose? Alright, then listen up.	[愛魯梅納]\n嘖嘖。我說過了，我做的東西全都是好東西。你真的非挑不可嗎？好吧，那你聽好。
+say	[Elyumina]\nSword: {*}\nTwo-handed Sword: {*}\nStaff: {*}\nBook: {*}\nAxe: {*}\nMace: {*}\nBow: {*}\nCrossbow: {*}\nKatar: {*}\nKnuckle: {*}\nSniper Rifle: {*}\nDagger: {*}\nBow: {*}\nLance: {*}\nMace: {*}	[愛魯梅納]\n劍：{*}\n雙手劍：{*}\n杖：{*}\n書：{*}\n斧：{*}\n鈍器：{*}\n弓：{*}\n十字弓：{*}\n拳刃：{*}\n拳套：{*}\n狙擊步槍：{*}\n短劍：{*}\n弓：{*}\n長矛：{*}\n鈍器：{*}
+say	[Elyumina]\nI told you, bring me 1 Damaged Weapon and 50 Mysterious Components. You should listen when people talk.	[愛魯梅納]\n我說了，帶1個損壞的武器和50個神秘零件來。別人說話的時候要聽啊。
+say	[Elyumina]\n... What the? There's a problem.\nNot on my end, of course. This is on you. Check if your bag is full or you have all the materials you need.	[愛魯梅納]\n……搞什麼？出問題了。\n當然不是我的問題，是你的問題。確認一下背包是不是滿了，或材料是不是都帶齊了。
+say	[Elyumina]\nThere. If you want another, then bring me more Damaged Weapons and Mysterious Components.\nI'm locked up in here, fixing toys, because of you. You can deal with this, right?	[愛魯梅納]\n好了。還想要的話，就再帶損壞的武器和神秘零件來。\n都是因為你，我才被關在這裡修玩具。這點事你可以搞定吧？
+say	[Elyumina]\nIf you want Illusion armor, bring me 50 {*}. I'll give you a piece.\nLet's see... Ooh, when did I make so many varieties? Alright, I feel generous. What do you want?	[愛魯梅納]\n想要幻影防具的話，帶50個{*}來，我就給你一件。\n我看看……喔，我什麼時候做了這麼多種？好吧，我今天心情好。你想要哪個？
+menu	Illusion Armor	幻影鎧甲
+menu	Illusion Engine Wing	幻影引擎之翼
+menu	Illusion Leg	幻影之腿
+menu	Illusion Booster	幻影推進器
+menu	Illusion Battle Chip	幻影戰鬥晶片
+say	[Elyumina]\nWhich one?	[愛魯梅納]\n哪一個？
+say	[Elyumina]\nAlright, {*}, right? Do you really want to trade it for 50 Cor Cores?	[愛魯梅納]\n好，{*}對吧？你真的要用50個柯爾核心換嗎？
+menu	Do not exchange.	不兌換。
+say	[Elyumina]\nHey, are you kidding me? Hey, I tried to be nice!	[愛魯梅納]\n喂，你在耍我嗎？喂，我都對你這麼客氣了！
+say	[Elyumina]\nHey, are you kidding me? You don't have all the Cor Cores! Hey, I tried to be nice!	[愛魯梅納]\n喂，你在耍我嗎？你的柯爾核心根本不夠！喂，我都對你這麼客氣了！
+say	[Elyumina]\nHere, take this {*}. I bet it's probably the best armor you've ever had. You really ought to be grateful.	[愛魯梅納]\n來，拿去吧，這是{*}。我敢說這大概是你這輩子拿過最好的防具了。你真的該好好感謝我。
+say	[RS26]\n{*}.\nWelcome, Welcome!	[RS26]\n{*}。\n歡迎、歡迎！
+menu	Explore the devices.	了解這些裝置。
+menu	Enchant Illusion Armor.	附魔幻影鎧甲。
+menu	Enchant Illusion Engine Wing.	附魔幻影引擎之翼。
+menu	Enchant Illusion Leg.	附魔幻影之腿。
+menu	Enchant Illusion Accessory [R]	附魔幻影飾品［右］
+menu	Enchant Illusion Accessory [L]	附魔幻影飾品［左］
+say	^0000FF# I'm the latest hologram technology perfected to show natural responses and gestures. #^000000	^0000FF# 我是採用最新全像技術打造的，能做出自然的反應和動作。 #^000000
+say	[RS26]\nMy technology can only be found in future cities. I am RS26, a Regenschirm robotic machine.	[RS26]\n我的技術只有在未來都市才找得到。我是RS26，雷根貝勒的機器人。
+say	[RS26]\nIf you bring Illusion equipment with strengthening modules, I will improve them as you desire.	[RS26]\n只要帶著幻影裝備和強化模組來，我就會照你的意思強化它們。
+say	[RS26]\nSince these modules work with the standard equipment, they will not destroy the items. However, the number of upgrades can vary depending on the equipment.	[RS26]\n這些模組是配合標準裝備運作的，所以不會毀損物品。不過可以強化的次數會依裝備而不同。
+say	[RS26]\nPlease come back if you need my help~	[RS26]\n需要我幫忙的話，請再來喔～
+menu	Normal Grade.	普通等級。
+menu	Rare Grade.	稀有等級。
+menu	Unique Grade.	獨特等級。
+menu	Legendary Grade.	傳說等級。
+say	[RS26]\nI'm stopping here.	[RS26]\n就到此為止。
+say	[RS26]\nThe equipment needs to be checked. That thing is not something this device can work with.	[RS26]\n需要檢查裝備。那個東西不是這台裝置能處理的。
+say	[RS26]\nThe module needs to be checked. This device cannot detect it.	[RS26]\n需要檢查模組。這台裝置偵測不到它。
+say	[RS26]\nLooks like the equipment you're trying to strengthen is already at it's limit.	[RS26]\n你想強化的裝備似乎已經到達上限了。
+say	[RS26]\nYou need to have a module that matches the efficacy to proceed with enhancement.	[RS26]\n必須持有效果相符的模組，才能進行強化。
+say	[RS26]\nThe capabilities of this module can be enchanted up to {*} {*}. It seems that the module threshold is already at it's limit.	[RS26]\n這個模組的能力最多可以附魔到{*} {*}。模組的強化似乎已經到達上限了。
+say	[RS26]\n^0000FFYou have selected {*} {*}^000000\n------------------\nThe selected module can be enchanted up to ^0000FF{*} {*}^000000 on the equipment. This equipment is currently enchanted with this module by ^0000FF{*}.\nDo you want to proceed?	[RS26]\n^0000FF你選擇了{*} {*}^000000\n------------------\n選擇的模組最多可以在裝備上附魔到^0000FF{*} {*}^000000。這件裝備目前已用此模組附魔了^0000FF{*}。\n要繼續嗎？
+menu	I'll think about it more...	我再考慮一下……
+menu	Let's proceed.	開始吧。
+say	[RS26]\nThen, please visit me again when you need my help~	[RS26]\n那麼，需要我幫忙時請再來找我～
+say	[RS26]\nAttempting to upgrade the slot ^990000{*}^000000 of the equipment.	[RS26]\n正在嘗試強化裝備的第^990000{*}^000000個欄位。
+say	[ Gemcutter ]\nDo you have business with me?	[ 珠寶商 ]\n找我有事嗎？
+menu	Upgrade equipments	強化裝備
+say	[ Gemcutter ]\nI came to the ruined village,\nlooking for some materials. Touched some strange light, and now I'm here.	[ 珠寶商 ]\n我為了找材料來到這個荒廢的村子，\n碰到一道奇怪的光，然後就到這裡來了。
+say	[ Gemcutter ]\nI've decided to stick around for a little while. Figured I'd be safe so long as I stay close to this soldier.\nI have a proposition for you. I want some materials that can only be found in this place.	[ 珠寶商 ]\n我決定在這裡待一陣子。我想只要待在這個士兵旁邊應該就安全了。\n我有個提議。我想要一些只有這個地方才找得到的材料。
+say	[ Gemcutter ]\nGet them for me, and I'll improve your equipment in exchange. Just so you know, I can only improve certain types.	[ 珠寶商 ]\n幫我弄來，我就幫你強化裝備作為交換。先說好，我只能強化特定種類的裝備。
+say	[ Gemcutter ]\nIf you're interested, we can discuss the details of our bargain.	[ 珠寶商 ]\n有興趣的話，我們可以談談交易的細節。
+say	[ Gemcutter ]\nMake sure ^0000FFyour equipment is refined to at least +9^000000 before bringing it to me.\nThat's the minimum requirement for my upgrade service to have any visible effects on your equipment.	[ 珠寶商 ]\n帶裝備來之前，請確認^0000FF裝備至少精煉到+9^000000。\n這是我的強化服務能對你的裝備產生明顯效果的最低要求。
+say	[ Gemcutter ]\nMake sure you're ^0000FFequipped with the item that you want to improve.^000000\nOtherwise, I can't evaluate its condition.	[ 珠寶商 ]\n請確認你^0000FF已經裝備著想強化的物品。^000000\n否則我沒辦法評估它的狀態。
+say	[ Gemcutter ]\nAs you may have guessed, your equipment will transform into something new after this.\nIn other words, ^0000FFIt'll lose its current refining levels, cards and enchantments.^000000	[ 珠寶商 ]\n你應該也猜到了，經過這次強化後，你的裝備會變成新的東西。\n也就是說，^0000FF它會失去目前的精煉值、卡片和附魔。^000000
+say	[ Gemcutter ]\nAnd I need ^0000FFIllusion Stones and some other materials^000000 to upgrade your equipment.\nPick an item you want and I'll tell you what I need.	[ 珠寶商 ]\n而且我需要^0000FF幻影石和其他一些材料^000000才能強化你的裝備。\n選一個你想要的物品，我就告訴你需要什麼。
+say	[Great Merchant]\nAdventurer, do you have ^0000cdIllusion Stones^000000? If you have a ^0000cdweapon, a piece armor^000000, or ^0000cdan accessory at Refining Level 9 or higher^000000, \nthen I can exchange it for something better at the cost of some Illusion Stones and other materials.	[大賈]\n冒險家，你有^0000cd幻影石^000000嗎？如果你有^0000cd精煉值9以上的武器、防具^000000或^0000cd飾品^000000，\n我就能用一些幻影石和其他材料，幫你換成更好的東西。
+say	[Great Merchant]\nSo, what do you want?	[大賈]\n那麼，你想要什麼？
+menu	Exchange illusion equipment	兌換幻影裝備
+menu	What are Illusion Stones?	幻影石是什麼？
+menu	Can I strengthen the exchanged item?	兌換到的物品可以強化嗎？
+say	[Great Merchant]\nUse it well and come see me later if you find more Illusion Stones! *Chuckle*	[大賈]\n好好使用吧，如果找到更多幻影石，再來找我！＊竊笑＊
+say	[Great Merchant]\nWhat are ^0000cdIllusion Stones^000000, you ask? Well... I don't think anyone knows exactly what they are.	[大賈]\n你問^0000cd幻影石^000000是什麼？嗯……我想沒有人確切知道它們是什麼。
+say	[Great Merchant]\nI only know they're rare and can only be found in some special places, and I'm here to collect them for my clients.	[大賈]\n我只知道它們很稀有，只有在某些特別的地方才找得到，而我是來這裡替客戶蒐集的。
+say	[Great Merchant]\nMy clients want to figure out what these stones are. They're paying me a lot of money,	[大賈]\n我的客戶想弄清楚這些石頭到底是什麼。他們付我很多錢，
+say	[Great Merchant]\nso I could offer adventurers like you ^0000cdexpensive equipment in exchange for the stones^000000, and still fetch a profit.	[大賈]\n所以我可以用^0000cd昂貴的裝備跟像你這樣的冒險家交換石頭^000000，而且還有賺頭。
+say	[Great Merchant]\nBring ^0000cda piece of refined equipment, Illusion Stones^000000, and various materials that are only found in this place. I'll ^0000cdupgrade the equipment, weapon, armor, or accessory?^000000for you.	[大賈]\n帶來^0000cd一件精煉過的裝備、幻影石^000000，以及只有這個地方才有的各種材料，我就幫你^0000cd強化裝備、武器、防具或飾品？^000000
+say	[Great Merchant]\nThis benefits both of us. Let me know if you're interested in my proposition.	[大賈]\n這對我們雙方都有好處。如果對我的提議有興趣，再告訴我。
+say	[Great Merchant]\nSo, you want to reinforce the equipment you get. You're thorough. I like that!	[大賈]\n所以你想強化拿到的裝備。你還真仔細，我喜歡！
+say	[Great Merchant]\nA while ago, an adventurer who passed through this place told me that a chemist in Prontera refines the Illusion equipment in exchange for Illusion Stones.	[大賈]\n前陣子，有個路過這裡的冒險家告訴我，普隆德拉有個化學家會用幻影石來精煉幻影裝備。
+say	[Great Merchant]\nIt seems Illusion Stones are a popular topic everywhere. Everyone wants to know about what they are.	[大賈]\n看來幻影石到哪裡都是熱門話題。大家都想知道它們到底是什麼。
+say	[Great Merchant]\nIf you want to refine your equipment, then go to the <NAVI>Illusion Enchanter<INFO>prontera,90,115,000,0,</INFO></NAVI> near the Town Office.	[大賈]\n想精煉裝備的話，就去鎮公所附近找<NAVI>幻影附魔師<INFO>prontera,90,115,000,0,</INFO></NAVI>。
+say	[Great Merchant]\nDid you find anything you liked? If you need anything, please let me know at any time.	[大賈]\n有找到喜歡的嗎？需要什麼的話，隨時告訴我。
+say	[Illusion Stone Researcher]\nAh, Illusion Stones are truly mysterious...	[幻影石研究家]\n啊，幻影石真是太神秘了……
+say	[Illusion Stone Researcher]\nI'm here to find some Illusion Stones that I need for my research.	[幻影石研究家]\n我來這裡是為了找研究需要的幻影石。
+say	[Illusion Stone Researcher]\nThis cave is very mysterious, but I'm not strong enough to explore it by myself.\nIf you go in there, could you procure some things for me?	[幻影石研究家]\n這個洞窟非常神秘，但我沒有強到能獨自探索。\n如果你要進去的話，可以幫我弄些東西來嗎？
+say	[Illusion Stone Researcher]\nIn exchange, I'll improve your equipment.\nWhat do you say?	[幻影石研究家]\n作為交換，我會幫你強化裝備。\n你覺得怎麼樣？
+say	[Illusion Stone Researcher]\nMake sure ^4d4dffyour equipment is refined to at least +9^000000 before bringing it to me.\nMake sure you're ^4d4dffequipped with the item that you want to improve^000000.	[幻影石研究家]\n帶裝備來之前，請確認^4d4dff裝備至少精煉到+9^000000。\n也請確認你^4d4dff已經裝備著想強化的物品^000000。
+say	[Illusion Stone Researcher]\nAs you may have guessed, your equipment will transform into something new after this.\nIn other words, ^4d4dffit'll lose its current Refining and Upgrade levels.^000000	[幻影石研究家]\n你應該也猜到了，經過這次強化後，你的裝備會變成新的東西。\n也就是說，^4d4dff它會失去目前的精煉值和強化等級。^000000
+say	[Illusion Stone Researcher]\nAnd I need ^4d4dffIllusion Stones and some other materials^000000 to upgrade your equipment.\nPick an item you want. I'll tell you what I need.	[幻影石研究家]\n而且我需要^4d4dff幻影石和其他一些材料^000000才能強化你的裝備。\n選一個你想要的物品，我會告訴你需要什麼。
+say	[Illusion Stone Researcher]\nIt's just hard to get..	[幻影石研究家]\n只是很難弄到而已……
+say	I'm overweight. I'd better lighten my bag first.	我超重了。最好先減輕背包的重量。
+say	[Illusion Enchanter]\nOh, do you have Illusion equipment?	[幻影附魔師]\n喔，你有幻影裝備嗎？
+menu	No. I don't even know what Illusion equipment is.	沒有。我連幻影裝備是什麼都不知道。
+say	[Illusion Enchanter]\nOops, I'm sorry. I should've introduced myself first.	[幻影附魔師]\n哎呀，抱歉。我應該先自我介紹的。
+say	[Illusion Enchanter]\nI'm a chemist specializing in the study of Illusion Stones, which have been circulating among adventurers.	[幻影附魔師]\n我是一名化學家，專門研究在冒險家之間流通的幻影石。
+menu	Illusion Stones?	幻影石？
+say	[Illusion Enchanter]\nYou don't know, don't you? They're the hottest trend these days.	[幻影附魔師]\n你不知道嗎？這可是最近最熱門的潮流。
+menu	I don't care about trends.	我對潮流沒興趣。
+say	[Illusion Enchanter]\nYou must have heard about the strange places that have sprung up here and there lately. Illusion Stones are only found in those places,	[幻影附魔師]\n你一定聽說過最近各地冒出來的奇怪地方吧。幻影石只有在那些地方才找得到，
+say	[Illusion Enchanter]\nand their atomic structure is unlike any mineral I've seen. *Blah Blah* ...Their chemical chains... *Blah Blah*	[幻影附魔師]\n而且它們的原子結構跟我看過的任何礦物都不一樣。＊巴拉巴拉＊……它們的化學鏈……＊巴拉巴拉＊
+menu	(Uh-oh, he's zoning out!)	（糟了，他開始神遊了！）
+say	[Illusion Enchanter]\nAnyway, I can enchant equipment that is exchanged for or purchased with Illusion Stones. I call them the Illusion equipment.	[幻影附魔師]\n總之，用幻影石兌換或購買的裝備，我都可以附魔。我把它們叫做幻影裝備。
+menu	(He has no sense when it comes to names.)	（他取名字的品味真差。）
+say	[Illusion Enchanter]\nThis equipment at least responds positively to Illusion Stones, or it has the potential to be enchanted successfully.	[幻影附魔師]\n這些裝備至少對幻影石有正面反應，或者說有成功附魔的潛力。
+say	[Illusion Enchanter]\nExplore the worlds of illusions, collect Illusion Stones, and exchange them for equipment. I can enchant the equipment for you.	[幻影附魔師]\n去探索幻影的世界，蒐集幻影石，再拿去換裝備吧。我可以幫你的裝備附魔。
+say	[Illusion Enchanter]\nThis benefits both of us. I need Illusion Stones for my studies, and you need powerful equipment for your adventures.	[幻影附魔師]\n這對我們雙方都有好處。我的研究需要幻影石，而你的冒險需要強大的裝備。
+say	[Illusion Enchanter]\nThat said, my service is not for free. It requires a few Illusion Stones and Zeny.	[幻影附魔師]\n話雖如此，我的服務可不是免費的，需要一些幻影石和Zeny。
+say	[Illusion Enchanter]\nIf you're interested, how'd you like to get a membership for my service? You can get discounts that way!	[幻影附魔師]\n有興趣的話，要不要加入我的服務會員？這樣可以打折喔！
+say	[Illusion Enchanter]\nOkay, but let me know if you change your mind.	[幻影附魔師]\n好吧，不過改變主意的話再告訴我。
+say	[Illusion Enchanter]\nAlright, then I'll add you to my member list. I hope you'll have some Illusion equipment next time I see you.	[幻影附魔師]\n好，那我就把你加進會員名單。希望下次見面時，你已經有幻影裝備了。
+say	[Illusion Enchanter]\nI can enchant Illusion equipment.	[幻影附魔師]\n我可以為幻影裝備附魔。
+menu	How much do you charge?	要收多少錢？
+menu	Add stats to Illusion equipment.	為幻影裝備附加能力值。
+menu	Reset enchanted Illusion equipment.	重設已附魔的幻影裝備。
+say	[Illusion Enchanter]\nFirst, let me tell you that I can only enchant certain types of Illusion equipment.	[幻影附魔師]\n首先我要說明，我只能為特定種類的幻影裝備附魔。
+say	[Illusion Enchanter]\nUp to 2 sockets can be enchanted, and enchanting each socket requires 5 Illusion Stones. You can reset enchanted Illusion equipment at any time.	[幻影附魔師]\n最多可以附魔2個欄位，每個欄位附魔需要5個幻影石。已附魔的幻影裝備隨時都可以重設。
+say	[Illusion Enchanter]\nEnchanting never fails, but resetting sometimes failes. Even modern science can't change that.	[幻影附魔師]\n附魔絕對不會失敗，但重設有時候會失敗。就連現代科學也改變不了這點。
+say	[Illusion Enchanter]\nResetting requires a different amount of Zeny depending on the success chance you choose. Select the menu if you'd like to see the available payment options.	[幻影附魔師]\n重設所需的Zeny會依你選擇的成功率而不同。想看可選的付款方式的話，請選擇選單。
+menu	Right-handed Weapon	右手武器
+menu	Right Accessory	右側飾品
+menu	Left accessory	左側飾品
+menu	Helm (Upper)	頭飾（上段）
+menu	Left-handed Weapon/Shield	左手武器／盾牌
+say	[Illusion Enchanter]\nYou must be equipped with an item in the selected location to have it enchanted.	[幻影附魔師]\n必須在選擇的部位裝備物品，才能進行附魔。
+say	[Illusion Enchanter]\nThis equipment is not from a world of fantastic illusions. I'm offended that you even showed it to me.	[幻影附魔師]\n這件裝備不是來自奇幻的幻影世界。你竟然拿這個給我看，真讓我不爽。
+say	^ff0000Random options are checked for that equipment. The equipment cannot be enchanted.^000000	^ff0000這件裝備已有隨機選項，無法附魔。^000000
+say	[Illusion Enchanter]\nThis is the best of all Illusion equipment. There's no technology available in this day and age that can enchant it. Even the most skilled enchanter can't do that.	[幻影附魔師]\n這是所有幻影裝備中最頂級的。以這個時代的技術，沒辦法為它附魔。就算是最厲害的附魔師也做不到。
+say	[Illusion Enchanter]\nWell, not unless he's willing to risk his mental and physical health.	[幻影附魔師]\n嗯，除非他願意拿自己的身心健康去冒險。
+say	[Illusion Enchanter]\nBut who knows? Maybe someday you'll meet someone who is talented enough to handle this precious equipment.	[幻影附魔師]\n不過誰知道呢？也許有一天，你會遇到有足夠才能處理這件珍貴裝備的人。
+say	[Illusion Enchanter]\nThis equipment is already enchanted to the maximum limit.	[幻影附魔師]\n這件裝備已經附魔到最大上限了。
+say	[Illusion Enchanter]\nWhat kind of effect would you like to add?	[幻影附魔師]\n你想附加哪種效果？
+menu	Melee	近戰
+say	[Illusion Enchanter]	[幻影附魔師]
+say	I'll try to enchant the {*} ability for your item. ^ff0000Its existing Refining level and cards will not be damaged. It will not be destroyed, even if this attempt fails.^000000 Do you want to continue?	我會試著為你的物品附魔{*}能力。^ff0000現有的精煉值和卡片不會受損，就算這次嘗試失敗，物品也不會毀損。^000000要繼續嗎？
+say	[Illusion Enchanter]\nNo problem. Come back if you change your mind.	[幻影附魔師]\n沒問題。改變主意的話再來吧。
+say	[Illusion Enchanter]\nThis item requires {*} {*}, and you don't have all that I need from you.	[幻影附魔師]\n這個物品需要{*} {*}，你沒有帶齊我需要的東西。
+say	[Illusion Enchanter]\nIt's done. Please check.	[幻影附魔師]\n完成了。請確認一下。
+say	[Illusion Enchanter]\nOnly fully enchanted items can be reset. Please enchant it twice, and if you still want to reset it, then bring it to me.	[幻影附魔師]\n只有附魔滿的物品才能重設。請先附魔兩次，如果還是想重設，再拿來給我。
+say	[Illusion Enchanter]\nYour resetting chance varies, depending on the amount of Zeny you pay. What would you like to do?	[幻影附魔師]\n重設的成功率會依你支付的Zeny而不同。你想怎麼做？
+menu	100,000 Zeny (50%)	100,000Zeny（50%）
+menu	200,000 Zeny (60%)	200,000Zeny（60%）
+menu	300,000 Zeny (70%)	300,000Zeny（70%）
+menu	400,000 Zeny (80%)	400,000Zeny（80%）
+menu	500,000 Zeny (90%)	500,000Zeny（90%）
+say	[Illusion Enchanter]\nYou don't have enough money.	[幻影附魔師]\n你的錢不夠。
+say	[Illusion Enchanter]\nAh, that was unfortunate. Well, you can't always be lucky.	[幻影附魔師]\n啊，真不走運。嗯，運氣不會一直站在你這邊的。
+say	[Equipment Researcher]\nI'm the one who researches {*} to enhance armors and weapons.\nIf you have the materials I need for my research, wouldn't you hand them over?\nIf you give me some equipment and some materials, I'll exchange them for my reinforced equipment.	[裝備研究專家]\n我是研究用{*}強化防具和武器的人。\n如果你有我研究需要的材料，要不要交給我呢？\n只要給我一些裝備和材料，我就用我強化過的裝備跟你交換。
+menu	Exchange equipment	兌換裝備
+say	[Equipment Researcher]\nI'm working on how to use an {*} to strengthen equipment.\nI went to go to the place where {*} was found, and I barely got back..	[裝備研究專家]\n我正在研究怎麼用{*}來強化裝備。\n我去了找到{*}的地方，好不容易才回來……
+say	[Equipment Researcher]\nI think I met a girl...\nAnyway, after that, I couldn't find a way to go back.\nHere, we're getting research materials from adventurers with {*}, and I'm offering enhanced equipment instead.	[裝備研究專家]\n我好像遇到了一個女孩……\n總之，從那之後，我就找不到回去的路了。\n所以我在這裡向帶著{*}的冒險家取得研究材料，改提供強化過的裝備作為交換。
+say	[Equipment Researcher]\nWhat are the equipment I can exchange? Wait a minute. I'll let you know.	[裝備研究專家]\n可以兌換哪些裝備？等一下，我告訴你。
+say	[Equipment Researcher]\nAs a material, you can bring ^0000CDexisting equipment that have been refined to +9 or higher.^000000\nAnd I need some ^0000CD{*} and other materials.^000000	[裝備研究專家]\n材料方面，你可以帶^0000CD精煉到+9以上的現有裝備。^000000\n另外我還需要一些^0000CD{*}和其他材料。^000000
+say	[Equipment Researcher]\nOf course, we're giving you new equipment, so don't forget that all the existing ^0000CDsmelting and enchantments^000000 will disappear.\nSo, what kind of weapon do you want?	[裝備研究專家]\n當然，因為我們給你的是新裝備，別忘了原本所有的^0000CD精煉值和附魔^000000都會消失。\n那麼，你想要哪種武器？
+say	[Village Soap]\nI've also rolled up my sleeves for the adventurers who work hard for the village. Can I make your equipment stronger? Is there anything on the list you want?	[村落匠人 皮努]\n為了替村子努力的冒險家們，我也捲起袖子了。要幫你把裝備變得更強嗎？清單上有你想要的嗎？
+menu	Look at the illusion equipment	看看幻影裝備
+say	[Village Soap]\nPlease come later. Just bring the ingredients and I'll make it for you.	[村落匠人 皮努]\n請晚點再來。只要帶材料來，我就幫你做。
+say	[Village Soap]\nWho made it? It might be useful for you to take it with you.	[村落匠人 皮努]\n這是誰做的？帶在身上說不定會派上用場。
+say	Conversation cannot proceed because you have too many items.\nPlease clean up your inventory and try again.	你身上的物品太多，無法繼續對話。\n請整理物品欄後再試一次。
+say	[Horen]\nHello. If you have rare materials from this place, I can enhance your equipment.	[奧倫]\n你好。如果你有這個地方的稀有材料，我可以幫你強化裝備。
+say	[Horen]\nWould you like to see upgradeable equipment?	[奧倫]\n要看看可以強化的裝備嗎？
+say	[Horen]\nCome back if interested.	[奧倫]\n有興趣的話再來吧。
+say	[Horen]\nThere are many types, so take your time. If you want something, I can enhance it right away.	[奧倫]\n種類很多，請慢慢看。有想要的話，我馬上幫你強化。
+say	[From]\nI feel like I'm going crazy.\nIt's because of my mood. I'm human and it's not like you're mistaken.\nI'll help you if you get a lot here.\nDo you want to enhance your equipment?	[弗羅姆]\n我覺得自己快瘋了。\n都是心情的關係。我也是人，不是你搞錯了。\n如果你在這裡弄到很多東西，我就幫你。\n要強化你的裝備嗎？
+say	[Illusion Merchant]\nI'm selling two random optional weapon grant scrolls that I made myself. You can choose the payment method you like.	[幻影商人]\n我在賣我親手做的兩種隨機選項武器賦予卷軸。付款方式隨你挑。
+menu	Purchase with Zeny.	用Zeny購買。
+menu	Purchase with Illusion Stones	用幻影石購買
+say	[Illusion Merchant]\nI hope you like it.	[幻影商人]\n希望你會喜歡。
+say	[Bear Wanting {*}]\nIf you give me an {*}, I'll do something nice for you!	[收集{*}的熊]\n只要給我{*}，我就幫你做好事！
+menu	Reason for being here	在這裡的原因
+menu	Good thing [Illusion equipment]	好東西［幻影裝備］
+say	[Bear Wanting {*}]\nI don't know why...!\nThe other teddy bears were in line, so I was in line too!\nWhoaaaaaa!!!!\nI didn't know it was here!	[收集{*}的熊]\n我不知道為什麼……！\n其他泰迪熊都在排隊，所以我也跟著排！\n哇啊啊啊啊！！！！\n我不知道原來在這裡！
+say	[Bear Wanting {*}]\nA teddy bear with an {*}!\nStrong!\nI don't have any {*}s!\nLess... stronger...	[收集{*}的熊]\n有{*}的泰迪熊！\n很強！\n我一個{*}都沒有！\n比較……不強……
+say	[Bear Wanting {*}]\nWhat are {*}s?\nI don't know but I want some!	[收集{*}的熊]\n{*}是什麼？\n我不知道，但我想要！
+say	[Bear Wanting {*}]\nMakes you good with what you have!	[收集{*}的熊]\n讓你手上的東西變好！
+say	[Bear Wanting {*}]\nIf you want to do well, bring equipment refined to ^ff0000+9 or higher. It'll all disappear... haha?^000000	[收集{*}的熊]\n想變好的話，就帶^ff0000精煉+9以上的裝備來。全部都會消失……哈哈？^000000
+say	[Bear Wanting {*}]\n^ff0000{*}^000000!!! {*} is the most important thing, but... other materials are also needed.\nFor every good thing you need another good thing.	[收集{*}的熊]\n^ff0000{*}^000000！！！{*}最重要，可是……也需要其他材料。\n每一個好東西，都需要另一個好東西來換。
+say	[Bear Wanting {*}]\nOkay...	[收集{*}的熊]\n好吧……
+say	[Artisan Tene]\nHello? I'm Artisan Tene, the most respectful blacksmith of them all.	[名匠 泰山]\n你好？我是名匠泰山，所有鐵匠中最受尊敬的一位。
+say	[Artisan Tene]\nHow may I help you?	[名匠 泰山]\n有什麼我能幫忙的嗎？
+menu	Which blacksmith?	哪一位鐵匠？
+menu	I want to add option.	我想附加選項。
+menu	I want to remove option.	我想移除選項。
+say	[Artisan Tene]\nOh! Sorry, I didn't introduce myself.	[名匠 泰山]\n喔！抱歉，我還沒自我介紹。
+say	[Artisan Tene]\nI can add or remove options from some weapons and armor at a small price.	[名匠 泰山]\n我可以收一點小錢，為某些武器和防具附加或移除選項。
+say	[Artisan Tene]\nOh! Do you want to know the list of weapons and armor I work on?	[名匠 泰山]\n喔！想知道我能處理哪些武器和防具嗎？
+menu	Take a look at the weapon list.	看看武器清單。
+menu	Take a look at the armor list.	看看防具清單。
+say	[Artisan Tene]\nAre you interested in the weapon list?	[名匠 泰山]\n對武器清單有興趣嗎？
+say	[Artisan Tene]\nThe weapons I work on are \n^ff0000Raksasa Dagger [1]^000000\n^ff0000Mikatsuki[1]^000000\n^ff0000Huuma Swirling Petal [2]^000000\n^ff0000Huuma Fluttering Snow^000000\n^ff0000Huuma Thunderstorm^000000	[名匠 泰山]\n我能處理的武器有\n^ff0000羅釵短劍 [1]^000000\n^ff0000彎月短劍[1]^000000\n^ff0000風魔飛鏢之飄花 [2]^000000\n^ff0000風魔飛鏢之暴雪^000000\n^ff0000風魔飛鏢之暴雨^000000
+say	[Artisan Tene]\nAre you interested in the armor list?	[名匠 泰山]\n對防具清單有興趣嗎？
+say	[Artisan Tene]\nThe armor I work on is\n^ff0000Wolf Armguard [1]^000000\n^ff0000Crescent Armguard [1]^000000\n^ff0000Ninja Scale Armor [1]^000000\n^ff0000Tenebris Latitantes [1]^000000\n^ff0000Special Ninja Suit [1]^000000	[名匠 泰山]\n我能處理的防具有\n^ff0000野狼圖騰護腕 [1]^000000\n^ff0000上弦月圖騰護腕 [1]^000000\n^ff0000忍者鱗片鎧甲 [1]^000000\n^ff0000霧中暗影 [1]^000000\n^ff0000特殊忍服血櫻 [1]^000000
+say	[Artisan Tene]\nThis is it. I'm still in practice to learn and handle more battlegear.	[名匠 泰山]\n就這些了。我還在練習，好學會處理更多裝備。
+say	[Artisan Tene]\nIf you'd like, I can add options to your 4th and 3rd Slots at a small cost.	[名匠 泰山]\n你願意的話，我可以收一點小錢，在第4和第3個插槽附加選項。
+say	[Artisan Tene]\nOh! You need to add an option.\nI use the method of adding options to your 4th and 3rd slots of battlegear equipped.	[名匠 泰山]\n喔！你要附加選項啊。\n我的做法是在你裝備中的裝備的第4和第3個插槽附加選項。
+say	[Artisan Tene]\nSince I use a stable and unique way of adding options, there are no risks of ^ff0000'Reset Refine'^000000 or ^ff0000'Losing Cards'^000000 equipped.	[名匠 泰山]\n我用的是穩定又獨門的方法附加選項，所以不會有^ff0000「精煉值重設」^000000或^ff0000「卡片遺失」^000000的風險。
+say	[Artisan Tene]\nBut since the costs of materials are high, I only ask for a ^5565AA small cost^000000 for my services with the exception of the material expenses.	[名匠 泰山]\n不過材料成本很高，所以除了材料費之外，我只收取^5565AA一點小錢^000000作為服務費。
+say	[Artisan Tene]\nHa ha. I must have talked too much. Which class of equipment do you want to add an option to?	[名匠 泰山]\n哈哈。我好像說太多了。你想為哪一類裝備附加選項？
+menu	Weapon...	武器……
+menu	Armor...	防具……
+say	[Artisan Tene]\nSo you want to add an option to your weapon. That will be ^ff0000100,000 Zeny for a 1 time service.^000000	[名匠 泰山]\n你想為武器附加選項啊。^ff0000每次服務10萬Zeny。^000000
+say	[Artisan Tene]\n^FF0000Ah! I can add an additional option if you equip a one-handed weapon on your right hand because it is easier for me to work on.^000000	[名匠 泰山]\n^FF0000啊！如果你右手裝備單手武器，我比較好處理，就能多附加一個選項。^000000
+say	[Artisan Tene]\nWhich weapon do you want to add an option to?	[名匠 泰山]\n你想為哪一把武器附加選項？
+menu	Later...	以後再說……
+menu	Raksasa Dagger [1]	羅釵短劍 [1]
+menu	Mikatsuki [1]	彎月短劍 [1]
+menu	Huuma Swirling Petal [2]	風魔飛鏢之飄花 [2]
+menu	Huuma Fluttering Snow	風魔飛鏢之暴雪
+menu	Huuma Thunderstorm	風魔飛鏢之暴雨
+say	[Artisan Tene]\nChanged your mind? Very well. Hope to see you later.	[名匠 泰山]\n改變主意了？好吧，希望下次再見。
+say	[Artisan Tene]\nSo you want to add an option to your armor. That will be ^ff0000100,000 Zeny for a 1 time service.^000000	[名匠 泰山]\n你想為防具附加選項啊。^ff0000每次服務10萬Zeny。^000000
+say	[Artisan Tene]\nWhich armor do you want to add an option to?	[名匠 泰山]\n你想為哪一件防具附加選項？
+menu	Wolf Armguard [1]	野狼圖騰護腕 [1]
+menu	Crescent Armguard [1]	上弦月圖騰護腕 [1]
+menu	Ninja Scale Armor [1]	忍者鱗片鎧甲 [1]
+menu	Tenebris Latitantes [1]	霧中暗影 [1]
+menu	Special Ninja Suit [1]	特殊忍服血櫻 [1]
+say	[Artisan Tene]\nYou want to remove an option from your item. You didn't like the option?	[名匠 泰山]\n你想移除物品的選項啊。不喜歡那個選項嗎？
+say	[Artisan Tene]\nSorry but I'm not experienced enough. You've paid me for nothing.	[名匠 泰山]\n抱歉，是我的經驗還不夠，讓你白花錢了。
+say	[Artisan Tene]\n^ff0000Removing an option will be 100,000 Zeny.^000000 Which option from the list of items do you want to remove?	[名匠 泰山]\n^ff0000移除選項要10萬Zeny。^000000你想移除清單上哪個物品的選項？
+say	[Artisan Tene]\nRemoving options is expensive, isn't it? Sorry. I will work harder in developing my skills and bring down costs as well.	[名匠 泰山]\n移除選項很貴，對吧？抱歉。我會更努力磨練技術，也會把價格降下來。
+say	[Artisan Tene]\nYou want to reset ^44B7BC{*}^000000?	[名匠 泰山]\n你要重設^44B7BC{*}^000000嗎？
+say	[Artisan Tene]\nThe cost is the same but I do provide a service to remove only the option on the 3rd slot and leave the 4th slot as is. Are you interested?	[名匠 泰山]\n價格一樣，不過我也提供只移除第3個插槽的選項、保留第4個插槽的服務。有興趣嗎？
+menu	Reset only the 3rd Slot.	只重設第3個插槽。
+menu	Reset all.	全部重設。
+say	[Artisan Tene]\nVery well. I will reset only your 3rd slot.	[名匠 泰山]\n好的。我只重設你的第3個插槽。
+say	[Artisan Tene]\nVery well. I will reset all slots.	[名匠 泰山]\n好的。我會重設所有插槽。
+say	[Artisan Tene]\nYou will have to equip all items before ^44B7BC{*}^000000.	[名匠 泰山]\n你必須先裝備好^44B7BC{*}^000000才行。
+say	[Artisan Tene]\nI'm sorry, but you don't have enough Zeny!	[名匠 泰山]\n抱歉，你的Zeny不夠！
+say	[Artisan Tene]\nOur charge is very low, so please bear with me.	[名匠 泰山]\n我們收費已經很低了，請多包涵。
+say	[Artisan Tene]\nI don't think this is the equipment you requested.	[名匠 泰山]\n這好像不是你委託的裝備。
+say	[Artisan Tene]\nI cannot work on equipment other than those from my list.	[名匠 泰山]\n我清單以外的裝備，我沒辦法處理。
+say	[Artisan Tene]\nThe third slot is is not enchanted. Please check again.	[名匠 泰山]\n第3個插槽沒有附魔。請再確認一下。
+say	[Artisan Tene]\nThis equipment is is not enchanted. Please check again.	[名匠 泰山]\n這件裝備沒有附魔。請再確認一下。
+say	[Artisan Tene]\nInitialization complete.	[名匠 泰山]\n初始化完成。
+say	[Artisan Tene]\nThis equipment cannot be further enchanted.	[名匠 泰山]\n這件裝備無法再附魔了。
+say	[Artisan Tene]\nIf you are not satisfied with the enchantments, I suggest that you initialize.	[名匠 泰山]\n如果你對附魔不滿意，建議你初始化。
+say	[Artisan Tene]\nThe fourth slot has already been enchanted. Shall I enchant the third slot as well?	[名匠 泰山]\n第4個插槽已經附魔過了。要連第3個插槽也附魔嗎？
+menu	Do it later	以後再做
+menu	Do it now	現在就做
+say	[Artisan Tene]\nVery well. Hope to see you later.	[名匠 泰山]\n好的。希望下次再見。
+say	[Artisan Tene]\nStarting to enchant the third slot.	[名匠 泰山]\n開始為第3個插槽附魔。
+say	[Artisan Tene]\nThis equipment is not currently enchanted. Shall I enchant the fourth slot?	[名匠 泰山]\n這件裝備目前沒有附魔。要為第4個插槽附魔嗎？
+say	[Artisan Tene]\nStarting to enchant the fourth slot.	[名匠 泰山]\n開始為第4個插槽附魔。
+say	[Artisan Tene]\nAn unknown error has occurred. Please contact customer service. *^_^*	[名匠 泰山]\n發生未知的錯誤。請聯絡客服。＊^_^＊
+say	[Artisan Tene]\n^44B7BC{*}^000000\nThe equipment has been enchanted.	[名匠 泰山]\n^44B7BC{*}^000000\n裝備已附魔完成。

@@ -1,0 +1,901 @@
+# source: rathena/npc/re/jobs/novice/academy.txt
+say	[Wounded]\nWow! Thanks a lot!\nI don't know how this happened to our ship\nbut we should go to see the captain.	[受傷的男子]\n哇！真是太感謝你了！\n不知道我們的船怎麼會變成這樣，\n總之我們先去見船長吧。
+say	[Wounded]\n... ohh, it seems my body is too injured.\nMaybe you can go without me?	[受傷的男子]\n……唔，看來我傷得太重了。\n你能不能先走，不用管我？
+say	^4d4dff!- Information -!^000000\nNPC Quest Received.	^4d4dff!- 資訊 -!^000000\n接到NPC任務。
+say	[Wounded]\nLuckily the water has not entered the ship.\nI will wait here, you should go see the captain.	[受傷的男子]\n幸好海水還沒灌進船裡。\n我在這裡等，你快去見船長吧。
+say	[Wounded]\nI'm fine! I'm fine!\nDon't worry about me, you should really go to the captain!	[受傷的男子]\n我沒事！我沒事！\n別擔心我，你真的該去找船長了！
+say	^4d4dff!- Information -!^000000	^4d4dff!- 資訊 -!^000000
+say	^4d4dffQuestinfo Shortcut is Alt + U^000000\nYou can check your quest status there anytime.	^4d4dff任務資訊快捷鍵是 Alt + U^000000\n隨時都可以在那裡確認任務進度。
+say	[Captain Carocc]\nThere are still people in the cabins?!\nAt least you are safe.\nAre you alright?	[船長 卡魯]\n船艙裡還有人嗎？！\n至少你平安無事。\n你還好吧？
+menu	I'm alright, but others need help.	我沒事，但其他人需要幫忙。
+menu	I think I am the last?	我應該是最後一個了吧？
+say	[Captain Carocc]\nThere are more people left?\nI will send a rescue team to them.\nThank you for your report.	[船長 卡魯]\n還有人留在裡面？\n我會派救援隊過去。\n謝謝你通報。
+say	[Captain Carocc]\nAlright, that's good.\nThe storm came unexpectedly but I never thought it would hit us that hard.	[船長 卡魯]\n好，那就好。\n暴風雨來得突然，沒想到會把我們打得這麼慘。
+say	[Captain Carocc]\nAt least most people made it to safety.	[船長 卡魯]\n至少大部分的人都平安脫險了。
+say	[Captain Carocc]\nLook at the trees there, ^4d4dfffollow them to the southwest^000000 to find a new ship.\nThe ship will take you to ^4d4dffIzlude^000000, our original destination.	[船長 卡魯]\n看看那邊的樹，^4d4dff沿著樹往西南走^000000就能找到新的船。\n那艘船會載你到我們原本的目的地^4d4dff依斯魯得島^000000。
+say	[Captain Carocc]\nAh! Speaking of it, those ^4d4dffPorings^000000 on this island drop several materials we could use for repairs.	[船長 卡魯]\n啊！說到這個，這座島上的^4d4dff波利^000000會掉落一些可以拿來修船的材料。
+say	[Captain Carocc]\n^4d4dffKill the Porings and bring 2 Lumbers to the southern crew^000000.	[船長 卡魯]\n^4d4dff去打倒波利，把2個木材交給南邊的船員^000000。
+say	[Captain Carocc]\nIt is a hard task, but you look tough enough.	[船長 卡魯]\n這任務不輕鬆，不過你看起來夠強壯。
+say	[Captain Carocc]\nSpeaking of Porings, you have to equip your gears.\nYou should have a ^4d4dffweapon and an armor^000000 equipped.	[船長 卡魯]\n說到波利，你得先把裝備穿上。\n身上應該要裝備好^4d4dff武器和鎧甲^000000。
+say	!- Information -!\n^4d4dffYou can equip gear or use items by simply double clicking them.\nThe item window can be opened by pressing Alt + E or using the menu button.^000000	!- 資訊 -!\n^4d4dff只要在道具上點兩下，就能裝備或使用。\n按 Alt + E 或用選單按鈕都能開啟道具視窗。^000000
+say	!- Information -!\n^4d4dffEquipped Items can be seen by pressing Alt + Q.\nEither double click or drag & drop to equip or unequip them.^000000	!- 資訊 -!\n^4d4dff按 Alt + Q 可以查看身上的裝備。\n點兩下或用拖放的方式就能穿上或卸下。^000000
+say	[Captain Carlock]\nDid you check all your equipment?\n^4d4dffSkill distribution^000000 should be done.	[船長 卡魯]\n裝備都檢查過了嗎？\n也該做好^4d4dff能力分配^000000了。
+say	[Captain Carlock]\nFor a smooth battle, you have to distribute your abilities properly.\n^4d4dffIf you want to increase your strength, you need to raise Str^000000. ^4d4dffIf you want to increase your hit, you must raise Dex^000000.	[船長 卡魯]\n想要戰鬥順利，能力值就得好好分配。\n^4d4dff想提高力量就要點Str^000000，^4d4dff想提高命中就要點Dex^000000。
+say	[Captain Carocc]	[船長 卡魯]
+say	^4d4dffThe Ship^000000 is anchored in the southwest. It will take you to Izlude.\nDon't forget to ^4d4dffget some Lumber^000000 for the ship.	^4d4dff船^000000停在西南邊，會載你到依斯魯得島。\n別忘了幫船^4d4dff弄些木材^000000回來。
+say	[Captain Carocc]\nDon't forget to raise your ^4d4dffskills^000000.	[船長 卡魯]\n別忘了提升你的^4d4dff技能^000000。
+say	[Captain Carocc]\nEverything is ready to sail over to Izlude.\nThe ship is located at the south-western part of the island.	[船長 卡魯]\n往依斯魯得島的準備都好了。\n船停在島的西南邊。
+say	! - Information -!\n^4d4dffYou get a stats bonus for every level you raise.\nThe status window can be opened and closed with the shortcut Alt + A^000000.	! - 資訊 -!\n^4d4dff每升一級都會得到能力點數。\n能力視窗可以用快捷鍵 Alt + A 開關^000000。
+say	! - Information -!\n^4d4dffPlease properly allocate the stats you need to battle^000000.	! - 資訊 -!\n^4d4dff請好好分配戰鬥需要的能力值^000000。
+say	[Captain Carocc]\nKill Porings and bring the Lumber to the crew.\nGood luck!	[船長 卡魯]\n去打倒波利，把木材交給船員。\n祝你好運！
+say	[Lumin]\n.............\n..?	[魯米]\n…………\n……？
+say	[Captain Carocc]\nHad a good dream?\nSoon, we will get to Izlude. And you can talk to other people like you just talked to me.	[船長 卡魯]\n睡得好嗎？\n我們很快就要到依斯魯得島了。到時候你可以像剛才跟我說話一樣，跟其他人交談。
+say	[Captain Carocc]\nI think that guy over there lost his memory. I gave him a new name.\nLumin.	[船長 卡魯]\n那邊那傢伙好像失去記憶了，我幫他取了個新名字。\n叫魯米。
+say	[Captain Carocc]\nMany youngsters visit the ^4d4dffRune-Midgarts Kingdom^000000 to chase their dreams.\nIzlude is a satellite city of Prontera, the capital of the Rune-Midgarts Kingdom.	[船長 卡魯]\n很多年輕人來到^4d4dff盧恩-米德加茲王國^000000追尋夢想。\n依斯魯得島是王國首都普隆德拉的衛星都市。
+say	[Captain Carocc]\nIzlude always welcomes young adventurers like you who have just started their journey through the world.\nYou are one of them, of course.	[船長 卡魯]\n依斯魯得島一向歡迎像你這樣剛踏上旅途的年輕冒險家。\n當然，你也是其中之一。
+say	[Captain Carocc]\nI would like to tell you more stories, but it's time to get ready for arrival.\nThere is an academy in Izlude for newcomers like yourself.	[船長 卡魯]\n我還想多說些故事，不過該準備靠岸了。\n依斯魯得島有一間專為你這種新人設立的學院。
+say	[Captain Carocc]\nLet me give you more details later. See you back at the harbor deck.	[船長 卡魯]\n細節之後再跟你說。待會在港口甲板見。
+say	[Captain Carocc]\nTo get off this ship, you should enter the ^4d4dffShining Portal^000000 over there.\nAll transportation is made through the portals.	[船長 卡魯]\n要下船的話，就走進那邊的^4d4dff發光傳送點^000000。\n所有的移動都是透過傳送點進行的。
+say	[Lumin]\nYes.	[魯米]\n嗯。
+say	[Captain Carocc]\nOh boy.\nWhat a cute reaction.	[船長 卡魯]\n哎呀。\n反應真可愛。
+say	[Lumin]\n.....	[魯米]\n……
+menu	Should I introduce myself?	要不要自我介紹一下？
+menu	My name is ~!	我的名字是～！
+say	[{*}]\nI am {*}!	[{*}]\n我是{*}！
+say	[Lu]\n.....	[魯]\n……
+say	[Lu]\n.....\n....So?	[魯]\n……\n……所以呢？
+say	- Lu just walked away with a cynical look on his face.	- 魯一臉不屑地走掉了。
+say	[Captain Carocc]\nLooks like... he has a shy personality.\nWhen you go to Izlude, will you check on him?	[船長 卡魯]\n看來……他是個害羞的人。\n你到了依斯魯得島，能幫我照看他一下嗎？
+say	[Captain Carocc]\nFrom now on I'll be sailing the ship around the island.\nLet's go, shall we?	[船長 卡魯]\n接下來我要開船繞島航行。\n我們出發吧？
+say	[Sailor]\nThese Porings stole my materials to repair the ship. Can you help me to get them back?\nThere are plenty of Porings on this island.	[船員]\n這些波利偷走了我修船用的材料，你能幫我拿回來嗎？\n這座島上有很多波利。
+say	[Sailor]\nI would really appreciate it if you help me.\nI am not allowed to set foot on this island.\nThat's why I ask for your help~	[船員]\n你肯幫忙的話我會非常感激。\n我不能踏上這座島，\n所以才拜託你～
+say	[Sailor]\nUnbelievable, perfect! Any chance you want to join my crew?\nEnough talking!!\nCome on, we're ready to set sail!\nThank you so much!	[船員]\n太不可思議了，完美！要不要加入我的船隊？\n不多說了！！\n來吧，我們準備出航了！\n真的非常謝謝你！
+say	[Sailor]\nIf you want to sail with us to Izlude, jump on board!	[船員]\n想跟我們一起航向依斯魯得島的話，就上船吧！
+say	[Sailor]\nOh, and take these ^4d4dffMagnifiers^000000.\nWhen you hunt monsters you can find ^4d4dffunidentified items^000000.	[船員]\n喔，還有這些^4d4dff放大鏡^000000拿去吧。\n狩獵魔物時可能會撿到^4d4dff未鑑定的道具^000000。
+say	[Sailor]\nUsing a Magnifier will identify the item.	[船員]\n用放大鏡就能鑑定道具。
+say	[Sailor]\nMaybe you already have some unidentified items from your fights with those Porings?	[船員]\n說不定你跟波利打的時候，已經撿到一些未鑑定的道具了？
+say	[Sailor]\nThe ship is heading to Izlude soon~!\nI'll let you know when we set sail~!	[船員]\n船馬上就要開往依斯魯得島了～！\n出航時我會通知你～！
+say	[Carocc]\nOh, {*}!\nWhy are you here at the wharf?\nI guess you are doing well at the academy.	[卡魯]\n喔，{*}！\n你怎麼會在碼頭？\n看來你在學院過得不錯嘛。
+say	[Carocc]\nI'm going to be docking and reparing the ship here for a while.\nI will be taking the same route I tried before.	[卡魯]\n我會在這裡停靠修船一陣子。\n之後還是走之前那條航線。
+say	[Carocc]\nHmm? You must be a student of the Criatura Academy?\nWere you on my ship?\nHmm I can't remember.	[卡魯]\n嗯？你是克里圖拉學院的學生吧？\n你搭過我的船嗎？\n嗯……我記不得了。
+say	[Carocc]\nWell, anything is fine.\nShall I go easy on you since you said you were a student of the Academy?\nI am still the captain of the ship, regardless.	[卡魯]\n算了，怎樣都好。\n你說你是學院的學生，那我要對你手下留情嗎？\n不管怎樣，我還是這艘船的船長。
+say	[Carocc]\nI plan on taking off as soon as the repairs are complete.\nThe route will open with ^4d4dffPharos Lighthouse^000000 by then.	[卡魯]\n我打算等修理完就出航。\n到時候會開通往^4d4dff法羅斯燈塔^000000的航線。
+say	[Carocc]\nThis is Izlude.\nThe best city for you to take wings to your dreams.	[卡魯]\n這裡是依斯魯得島。\n是最適合你展翅追夢的城市。
+say	[Carocc]\nAlthough I don't have any particular feelings for you,\nI've seen a lot of young people like you, while operating the ship.	[卡魯]\n雖然我對你沒什麼特別的感情，\n不過開船這些年，看過很多像你這樣的年輕人。
+say	[Carocc]\nThere were those among them who succeeded and failed and went back after being unable to adjust.\nI want you to have a successful start with this place.	[卡魯]\n他們之中有人成功，也有人失敗，或是適應不了就回去了。\n我希望你能在這裡有個好的開始。
+say	[Carocc]\nDid you know this?\nIzlude has a new Institute for budding adventurers like you!	[卡魯]\n你知道嗎？\n依斯魯得島新成立了一間專為你這種新手冒險家設立的學院！
+menu	You mean the Academy?	你是說學院嗎？
+say	[Carocc]\nYes! It's called the ^4d4dffRoyal Criatura Academy^000000.\nFounded by the Rune-Midgarts lineage to help out new adventurers.	[卡魯]\n沒錯！叫做^4d4dff皇家克里圖拉學院^000000。\n是盧恩-米德加茲王室為了幫助新冒險家而創立的。
+say	[Carocc]\nA friend of mine works there, so I'll give you the introduction to him.\nHe could make a lot of things easier for you.	[卡魯]\n我有個朋友在那裡工作，我幫你引見一下。\n他能幫你省下不少麻煩。
+say	[Carocc]\nHe usually talks to new adventurers near the entrance of the academy.\nGo and meet him there.	[卡魯]\n他通常在學院入口附近跟新冒險家說話。\n去那裡找他吧。
+say	[Carocc]\nHis name is ^4d4dffHun^000000\nI will mark his spot on the map so go to see him.	[卡魯]\n他的名字叫^4d4dff勳^000000。\n我會在地圖上標出他的位置，去找他吧。
+say	!- Information -!\nThe ^4d4dffMini map can be seen on the right top of the screen.\nYou can zoom in with +, zoom out with -. The waypoint from the NPC will be marked on it. ^000000	!- 資訊 -!\n^4d4dff小地圖在畫面右上角。\n按 + 放大、按 - 縮小。NPC 指示的路標會標在上面。^000000
+say	!- Information -!\nReceived a Quest from ^4d4dffCaptain Carocc.\nThe quest content can be checked from the quest window.	!- 資訊 -!\n接到了^4d4dff船長 卡魯的任務。\n任務內容可以在任務視窗確認。
+say	!- Information -!\nQuest window can be opened by pressing ^4d4dffAlt + u^000000 keys together.	!- 資訊 -!\n同時按下^4d4dff Alt + u^000000 就能開啟任務視窗。
+say	[Carocc]\nIf you need more help with the map, press <NAVI>[Hun]<INFO>izlude,122,207</INFO></NAVI> here\nYes, the part that says 'Hun'.	[卡魯]\n如果看地圖還需要幫忙，就按這裡的<NAVI>[勳]<INFO>izlude,122,207</INFO></NAVI>\n對，就是寫著「勳」的地方。
+say	!- Information -!\n^4d4dffThe icon during talk <NAVI>[Hun]<INFO>izlude,122,207</INFO></NAVI> means a link to navigation directions.	!- 資訊 -!\n^4d4dff對話中的圖示<NAVI>[勳]<INFO>izlude,122,207</INFO></NAVI>是導航指引的連結。
+say	!- Information -!\nIf you press info after selecting a task in the objectives^4d4dff,\nan arrow pointing to the location of the objective will pop up along with the navigation help.	!- 資訊 -!\n在任務目標中選擇項目後按下資訊^4d4dff，\n就會出現指向目標位置的箭頭和導航提示。
+say	[Carocc]\nAnyway, my friend will help you register with the academy\nI hope it can help you for your future.	[卡魯]\n總之，我朋友會幫你辦學院的入學登記。\n希望對你的將來有幫助。
+menu	I know who you're talking about.	我知道你說的是誰。
+say	[Carocc]\nThen there's no worry.\nHe'll introduce you to the academy.	[卡魯]\n那就不用擔心了。\n他會帶你認識學院。
+say	[Carocc]\nOK. I will show you the direction. You try it again.\nBy the way, did I tell you his name? His name is ^4d4dffHun^000000	[卡魯]\n好，我幫你指個方向，你再試一次。\n對了，我有跟你說他的名字嗎？他叫^4d4dff勳^000000。
+say	!- Information -!\n^4d4dff Mini map can be seen on the right top of the screen.\nYou can zoom in with +, zoom out with -. The waypoint from the NPC will be marked on it. ^000000	!- 資訊 -!\n^4d4dff小地圖在畫面右上角。\n按 + 放大、按 - 縮小。NPC 指示的路標會標在上面。^000000
+say	[Carocc]\nIf you need more help with the map, press <NAVI>[Hun]<INFO>izlude,122,207</INFO></NAVI> here\nYes, the part that says [Hun].	[卡魯]\n如果看地圖還需要幫忙，就按這裡的<NAVI>[勳]<INFO>izlude,122,207</INFO></NAVI>\n對，就是寫著[勳]的地方。
+say	!- Information -!\n^4d4dff the icon during talk <NAVI>[Hun]<INFO>izlude,122,207</INFO></NAVI> means\na link to navigation directions.	!- 資訊 -!\n^4d4dff對話中的圖示<NAVI>[勳]<INFO>izlude,122,207</INFO></NAVI>\n是導航指引的連結。
+say	!- Information -!\nIf you press info after selecting a task in the objectives^4d4dff,\nan arrow pointing to the location of the objective will pop up along with navigation help	!- 資訊 -!\n在任務目標中選擇項目後按下資訊^4d4dff，\n就會出現指向目標位置的箭頭和導航提示。
+say	[Carocc]\nAnyway, my friend will help you register with the academy\nI hope it will help you out in your journey	[卡魯]\n總之，我朋友會幫你辦學院的入學登記。\n希望對你的旅程有幫助。
+say	[Carocc]\nIf you want, you can step forward to the world right away.\nHowever, I recommend you visit the Academy first.	[卡魯]\n想的話，你現在就能直接踏進這個世界。\n不過我建議你先去學院看看。
+say	[Carocc]\nThe world is a lonely place to be alone.\nThe Academy has people you can make as lifetime companions.	[卡魯]\n一個人闖蕩世界是很寂寞的。\n在學院能認識可以相伴一生的夥伴。
+say	[Carocc]\nMy friend Hun will be around the academy entrance.\nIf you don't know the way I'll point it out to you again.	[卡魯]\n我朋友勳會在學院入口附近。\n不知道路的話，我再幫你指一次。
+say	[Carocc]\nIf you need more help with the map, press <NAVI>[Hun]<INFO>izlude,122,207</INFO></NAVI> here\nYes, the part that says ''Hun''.	[卡魯]\n如果看地圖還需要幫忙，就按這裡的<NAVI>[勳]<INFO>izlude,122,207</INFO></NAVI>\n對，就是寫著「勳」的地方。
+say	!- Information -!\nIf you press info after selecting a task in the objectives^4d4dff,\nan arrow pointing to the location of the objective will pop up along with navigation help.	!- 資訊 -!\n在任務目標中選擇項目後按下資訊^4d4dff，\n就會出現指向目標位置的箭頭和導航提示。
+say	[Carocc]\nAnyway, my friend will help you register with the academy.\nI hope it will help you out in your journey.	[卡魯]\n總之，我朋友會幫你辦學院的入學登記。\n希望對你的旅程有幫助。
+say	[Carocc]\nOh, {*}!\nStill being dilligent?\nI've been busy, also.\nI was reparing the ship.	[卡魯]\n喔，{*}！\n還是這麼認真啊？\n我也一直很忙，\n忙著修船。
+say	[Carocc]\nI'll be taking off as soon as the repairs are complete.\nAt that time, the sailing route to ^4d4dffPharos lighthouse ^000000will be opened.\nBe excited for it.	[卡魯]\n等修理一完成我就出航。\n到時候就會開通往^4d4dff法羅斯燈塔^000000的航線。\n好好期待吧。
+say	[Carocc]\nHello?\nIs it your first time on Izlude?	[卡魯]\n你好？\n第一次來依斯魯得島嗎？
+menu	Hello?	你好？
+menu	Let me get on the ship!	讓我上船吧！
+menu	I don't know what to do.	我不知道該做什麼。
+say	[Carocc]\nYou look strong and able!\nI like able people like you!\nAlways be healthy and strong as you are now.	[卡魯]\n你看起來又強壯又能幹！\n我就喜歡你這種能幹的人！\n要一直像現在這樣健康強壯喔。
+say	[Carocc]\nI usually travel to ^4d4dffPharos Lighthouse^000000.\nBut I'm resting up due to some problems.	[卡魯]\n我平常都開往^4d4dff法羅斯燈塔^000000。\n不過因為一些問題，現在暫時休息中。
+say	[Carocc]\nIf it's Alberta or Byalan Island, talk to the next sailor.	[卡魯]\n要去艾爾貝塔或柏伊亞嵐島的話，找旁邊那位船員。
+say	[Carocc]\nHmm? You said you didn't know what to do.\nSince you're at Izlude, why don't you visit ^4d4dffCriatura Academy^000000?	[卡魯]\n嗯？你說你不知道該做什麼？\n既然都來到依斯魯得島了，何不去^4d4dff克里圖拉學院^000000看看？
+say	[Carocc]\nIzlude has the Institute for budding adventurers like you\nA friend of mine works there, so I'll give you the introduction to him.	[卡魯]\n依斯魯得島有一間專為你這種新手冒險家設立的學院。\n我有個朋友在那裡工作，我幫你引見一下。
+say	[Carocc]\nHe ususally talks to new adventurers near the entrance of an academy.\nGo and meet him personally.	[卡魯]\n他通常在學院入口附近跟新冒險家說話。\n你親自去見見他吧。
+say	[Carocc]\nHis name is ^4d4dffHun^000000\nI will mark his location on the map so go to see him.	[卡魯]\n他的名字叫^4d4dff勳^000000。\n我會在地圖上標出他的位置，去找他吧。
+say	!- Information -!\nReceived a Quest from ^4d4dffCaptain Carocc.\nContents of your Quest can be monitored on the Quest information window.	!- 資訊 -!\n接到了^4d4dff船長 卡魯的任務。\n任務內容可以在任務資訊視窗查看。
+say	!- Information -!\nQuest window can be opened by pressing the ^4d4dffAlt + u^000000 key.	!- 資訊 -!\n按下^4d4dff Alt + u^000000 就能開啟任務視窗。
+say	[Carocc]\nAh, it's you.\nThis guy has also decided to register at Criatura Academy.\nThis might be a good destiny for you. Hope you and him can be good friends.	[卡魯]\n啊，是你啊。\n這傢伙也決定要去克里圖拉學院登記了。\n說不定這是種緣分，希望你們能成為好朋友。
+say	[Lumin]\n.........	[魯米]\n…………
+say	[Carocc]\nThe world is a lonely place to be alone.\nThe Academy has people you could make into lifetime companions.	[卡魯]\n一個人闖蕩世界是很寂寞的。\n在學院能認識可以相伴一生的夥伴。
+say	[Carocc]\nMy friend <NAVI>[Hun]<INFO>izlude,122,207</INFO></NAVI> will be around the academy entrance.\nIf you don't know the way I'll point it out to you again.	[卡魯]\n我朋友<NAVI>[勳]<INFO>izlude,122,207</INFO></NAVI>會在學院入口附近。\n不知道路的話，我再幫你指一次。
+say	[Carocc]\nthen, Good luck!	[卡魯]\n那就祝你好運！
+say	[Carocc]\nOh, We meet again.\nDo you by any chance need a ship?\nI usually travel to the port in Paros.\nIf you need to go to Paros later, come see me.	[卡魯]\n喔，我們又見面了。\n你該不會需要搭船吧？\n我平常都開往法羅斯的港口。\n之後要去法羅斯的話，再來找我。
+say	[Carocc]\nIt's been a while!\nLooking at your expression, you must be doing well.	[卡魯]\n好久不見！\n看你的表情，應該過得很不錯吧。
+menu	Take me to Pharos Lighthouse	載我去法羅斯燈塔
+menu	To Alberta	去艾爾貝塔
+say	[Carocc]\nDo you want to go to Pharos Lighthouse on the southern coast of Morocc?\nThe fee is 2800 zeny. I have a crew that needs payment so this fee is non-negotiable.	[卡魯]\n要去夢羅克南方海岸的法羅斯燈塔嗎？\n船資是2800 Zeny。我還得付船員薪水，所以不能講價。
+menu	To Pharos Lighthouse!	去法羅斯燈塔！
+say	[Carocc]\nLet us travel with the wing in our hair.	[卡魯]\n讓我們吹著海風出發吧。
+say	[Carocc]\nSorry but you are short of the boarding fee.\nI need 2800z to operate.	[卡魯]\n抱歉，你的船資不夠。\n我需要2800 Zeny才能開船。
+say	[Carocc]\nOK.\nDo you know this, by the way?\n^4d4dffThere's a Rogue hideout at Pharos Lighthouse^000000.\nYou already knew this?	[卡魯]\n好。\n對了，你知道這件事嗎？\n^4d4dff法羅斯燈塔有流氓的藏身處^000000。\n你早就知道了？
+say	[Carocc]\nI thought you knew that I only go to Pharos?\nAsk the sailor over there, he's the one that goes there frequently.	[卡魯]\n你不是知道我只跑法羅斯嗎？\n去問那邊的船員吧，他常常跑那裡。
+say	[Carocc]\nThere are plenty of other ships that travel to Alberta and Byalan Islands.	[卡魯]\n往艾爾貝塔和柏伊亞嵐島的船還有很多。
+say	[Carocc]\nHmm. I'm content with the well being of you and other adventurers who passed me by.	[卡魯]\n嗯，看到你和其他遇過的冒險家都過得好好的，我就滿足了。
+say	[Carocc]\nLumin must be doing well too.\nI wonder why you feel like my own child even though we've only met from the sea.	[卡魯]\n魯米應該也過得不錯吧。\n明明只是在海上相遇，怎麼總覺得你們像是我自己的孩子呢。
+say	[Carocc]\nI am Carocc, the caption of this ship.\nDo you need a ship?	[卡魯]\n我是這艘船的船長卡魯。\n需要搭船嗎？
+menu	Pharos Lighthouse - 2800z	法羅斯燈塔 - 2800 Zeny
+menu	Don't need it.	不需要。
+say	[Carocc]\nLet us travel with the wind in our hair.	[卡魯]\n讓我們吹著海風出發吧。
+say	[Carocc]\nThen use it next time.	[卡魯]\n那下次再搭吧。
+say	Quest cannot be continued due to the overfilled inventory.\nContinue the quest after organizing the inventory.	物品欄太滿，無法繼續任務。\n請整理物品欄後再繼續任務。
+say	[Hun]\nOh.. you must be the adventurer Carocc was talking about.\nI don't know where your homeland is but Midgard is a good place to start your life's journey.	[勳]\n喔……你就是卡魯說的那位冒險家吧。\n我不知道你的故鄉在哪裡，不過米德加爾特是開始人生旅程的好地方。
+say	[Hun]\nIt's a good sight to see new adventurers start their journey.\nYou must be tired. Need a drink?	[勳]\n看到新冒險家踏上旅程真是令人高興。\n你一定累了吧，要不要喝點東西？
+say	[Hun]\nYou can open the Item window by clicking on the 'item' icon on top left portion of the screen.	[勳]\n點畫面左上方的「道具」圖示，就能打開道具視窗。
+say	[Hun]\nThe items are automatically catagorized by 'consumables' 'equipment' 'etcetera' and 'personal' suitable for each use.\nIt will do the automatic sorting per indiviaul useage to	[勳]\n道具會依用途自動分成「消耗品」、「裝備」、「其他」和「個人」幾類。\n會依照各自的用途自動整理，
+say	[Hun]\nEither ^4d4dffdouble click on the item^000000 you intend to use\nor drag it onto^4d4dff the equipment window and use it^000000	[勳]\n想使用的道具，可以^4d4dff在道具上點兩下^000000，\n或是拖到^4d4dff裝備視窗上使用^000000。
+say	!- Information -!\n^4d4dffItems can be used or equipped with simply double-clicking.\nItem window can be opened with shortcut key Alt+E	!- 資訊 -!\n^4d4dff在道具上點兩下就能使用或裝備。\n道具視窗可以用快捷鍵 Alt+E 開啟。
+say	!- Information -!\n^4d4dff Equipped items can be checked with Alt+ Q\nItems can also be dragged onto the location where you wish to equip it.	!- 資訊 -!\n^4d4dff按 Alt+Q 可以查看已裝備的道具。\n也可以把道具拖到想裝備的位置上。
+say	[Hun]\nFor detailed info on individual items^4d4dff, right click ^000000on that item.\nYou can check the detailed info on the item.	[勳]\n想看個別道具的詳細資訊，^4d4dff在道具上按右鍵^000000。\n就能查看道具的詳細資訊。
+say	!- Information -!\n^4d4dffRight-clicking on the item icon^4d4dff  brings up detailed info on the item.	!- 資訊 -!\n^4d4dff在道具圖示上按右鍵^4d4dff，就會顯示道具的詳細資訊。
+say	!- Information -!\n^4d4dffWhen you select other players, you can trade, party up with them with the community window that pops up.	!- 資訊 -!\n^4d4dff選擇其他玩家時，會跳出社群視窗，可以和對方交易或組隊。
+say	[Hun]\nOk now ^4d4dffdrink the apple juice that I gave you^000000.	[勳]\n好，現在^4d4dff把我給你的蘋果汁喝掉^000000吧。
+say	[Hun]\nHey there.\nRest up for a bit.	[勳]\n嗨。\n先休息一下吧。
+say	[Hun]\nIt's joyous to see new adventurers starting out.\nYou want something to drink while you are resting?	[勳]\n看到新冒險家起步真是令人開心。\n休息時要不要喝點東西？
+say	[Hun]\nRight clicking on the item icon ^4d4dffon the basic item window at the upper left corner brings up the detailed info on the item	[勳]\n在^4d4dff左上角基本道具視窗的道具圖示上按右鍵，就會顯示道具的詳細資訊。
+say	[Hun]\nFor detailed info on individual items^4d4dff, right-click ^000000on the item.\nYou can check the detailed info on the item.	[勳]\n想看個別道具的詳細資訊，^4d4dff在道具上按右鍵^000000。\n就能查看道具的詳細資訊。
+say	!- Information -!\nRight clicking on the item icon ^4d4dffbrings up the detailed info on the item	!- 資訊 -!\n在道具圖示上按右鍵^4d4dff就會顯示道具的詳細資訊。
+say	!- Information -!\nWhen you select on other players^4d4dff you can trade, party up with them with the community window that pops up.	!- 資訊 -!\n選擇其他玩家時^4d4dff會跳出社群視窗，可以和對方交易或組隊。
+say	[Hun]\nConsume the apple juice that I gave you in your inventory.\nThen we'll talk.	[勳]\n先把我給你的蘋果汁從物品欄裡拿出來喝掉。\n然後我們再聊。
+say	[Hun]\nHow's the taste?\nPretty good-taste of sweet and sour, right? It might not be much but it also has healing properties.	[勳]\n味道怎麼樣？\n酸酸甜甜的很不錯吧？雖然不多，但也有恢復體力的效果。
+say	[Hun]\nI want to give you more but that was the last of it\nAnyways here's some potions. They'll come in handy when you start fighting.	[勳]\n本來想多給你一些，可惜那是最後一瓶了。\n總之這些藥水給你，開始戰鬥後會派上用場的。
+say	[Hun]\nCriatura Academy is a good place to build up experience for the future.\nAnd I'm not just saying this because I work here.	[勳]\n克里圖拉學院是為將來累積經驗的好地方。\n我可不是因為在這裡工作才這麼說的。
+say	[Hun]\nI'm for real... haha	[勳]\n我是說真的……哈哈。
+say	[Hun]\nWhat do you plan to do from now on?\nHave you found a place to stay?	[勳]\n你接下來打算做什麼？\n找到落腳的地方了嗎？
+menu	I need help with that	這部分我需要幫忙
+menu	Anything will do really.	其實怎樣都行。
+menu	Don't worry.	不用擔心。
+say	[Hun]\nBut still, though.\nIt's tough to be out alone in a new place.\nThat's why Criatura Academy is there.	[勳]\n話是這麼說，\n一個人在陌生的地方還是很辛苦的。\n所以才有克里圖拉學院啊。
+say	[Hun]\nCarocc sent you to me probably for the same reason.\nEven though I'm just a work-hand here, I could show you around.	[勳]\n卡魯會叫你來找我，大概也是這個原因。\n雖然我只是在這裡打雜的，還是可以帶你四處看看。
+say	[Hun]\nIf you follow this road up to north, you can see\n<NAVI>[the Academy building]<INFO>iz_ac01,100,39</INFO></NAVI>.\nAnybody can enroll, so take advantage of it.	[勳]\n沿著這條路往北走，就會看到\n<NAVI>[學院大樓]<INFO>iz_ac01,100,39</INFO></NAVI>。\n任何人都可以入學，好好利用吧。
+say	[Information Staff]\nSorry to interrupt.\nBut ^4d4dffif you need location info, please ask me.^000000	[導覽人員]\n抱歉打擾一下。\n^4d4dff如果需要位置資訊，請來問我。^000000
+say	[Information Staff]\nHun's information has limits	[導覽人員]\n勳知道的資訊有限。
+say	[Hun]\nHow optimistic of you.\nIf you need help, feel free to visit Criatura Academy any time.	[勳]\n你真樂觀。\n需要幫忙的話，隨時歡迎來克里圖拉學院。
+say	[Hun]\nThere's no requirement or payment to enroll so it would be a great help to you.\nWhen you go through this way to the north, you'll find\n<NAVI>[the academy building]<INFO>iz_ac01,100,39</INFO></NAVI>.	[勳]\n入學沒有任何條件也不用付錢，對你會很有幫助的。\n從這條路往北走，就會看到\n<NAVI>[學院大樓]<INFO>iz_ac01,100,39</INFO></NAVI>。
+say	[Hun]\nIf there are more adventurers like you, the future will be brighter.\nHahahaha.	[勳]\n要是有更多像你這樣的冒險家，未來一定會更光明。\n哈哈哈哈。
+say	[Hun]\nYou already have a plan laid out?\nWell prepared.\nBut just in case, if you are curious about the Criatura Academy, make a visit.	[勳]\n你已經有計畫了？\n準備得真周全。\n不過以防萬一，如果對克里圖拉學院有興趣，就去看看吧。
+say	[Hun]\nWhen you go through this way to the north, you'll find\n<NAVI>[the academy building]<INFO>iz_ac01,100,39</INFO></NAVI>.\nWhat is well, is well- isn't it?	[勳]\n從這條路往北走，就會看到\n<NAVI>[學院大樓]<INFO>iz_ac01,100,39</INFO></NAVI>。\n好就是好，不是嗎？
+say	[Information Staff]\nYou are correct.\nPreperation is the key.\nBut ^4d4dffif you need location info, please ask me.^000000	[導覽人員]\n你說得對。\n準備才是關鍵。\n不過^4d4dff如果需要位置資訊，請來問我。^000000
+say	[Information Staff]\nHun's information has limits.	[導覽人員]\n勳知道的資訊有限。
+say	[Hun]\nIt's you..\nWhat do you plan to do from now on?\nHave you found a place to stay?	[勳]\n是你啊……\n你接下來打算做什麼？\n找到落腳的地方了嗎？
+say	[Hun]\nCriatura Academy is a good place to build up experience for the future.\nI'm not saying this just because I work here.	[勳]\n克里圖拉學院是為將來累積經驗的好地方。\n我可不是因為在這裡工作才這麼說的。
+say	[Hun]\nFor real... hahahaha	[勳]\n我是說真的……哈哈哈哈。
+say	[Hun]\nThe Royal Criatura Academy was founded to help budding adventurers on their initial journey.	[勳]\n皇家克里圖拉學院是為了幫助剛起步的冒險家而創立的。
+say	[Hun]\nAlthough I'm but a work-hand here, it makes me happy to see students graduate here and become fine members of society.	[勳]\n雖然我只是在這裡打雜的，但看到學生從這裡畢業、成為優秀的社會一分子，我就很開心。
+say	Quest cannot be continued due to the invenory being full.\nPlease try it again after re-organizing your items.	物品欄已滿，無法繼續任務。\n請整理道具後再試一次。
+say	[Information Staff]\nHi, how are you?\nI am in charge of navigation directions for Izlude's key locations\nI wish to propose a simple game along with the navigation, would that be ok?	[導覽人員]\n你好嗎？\n我負責依斯魯得島主要地點的導航指引。\n想在導覽的同時跟你玩個小遊戲，可以嗎？
+menu	Sure, let's play!	好啊，來玩吧！
+menu	I already know them all.	我全都知道了。
+say	[Information Staff]\nFirst of all, how to check the mini-map.\nYou can check your location through the mini-map at the top right of the screen	[導覽人員]\n首先是怎麼看小地圖。\n透過畫面右上角的小地圖，就能確認自己的位置。
+say	[Information Staff]\nIf you receive information on a town or a city, a waypoint ^4d4dff+^000000 can be marked on the map.	[導覽人員]\n取得城鎮或都市的資訊時，地圖上會標出路標^4d4dff+^000000。
+say	[Information Staff]\nPress ^4d4dff[Ctrl] and [ ~ ] on your keyboard and you can see the world map^000000.	[導覽人員]\n按下鍵盤的^4d4dff[Ctrl]和[ ~ ]就能看到世界地圖^000000。
+say	[Information Staff]\nThrough the ^4d4dffworld map you can check the location of you, your party members and the level of monsters in the area.^000000	[導覽人員]\n透過^4d4dff世界地圖，可以確認自己和隊友的位置，以及當地魔物的等級。^000000
+say	[Information Staff]\nThis is useful info to remember.\nNow then, should we play a simple game?	[導覽人員]\n這些資訊記起來很有用。\n那麼，我們來玩個小遊戲吧？
+say	[Information Staff]\nI will ^4d4dffmark three specific locations on the mini-map.^000000\nPlease ^4d4dffvisit those locations ^000000using the waypoints as reference.	[導覽人員]\n我會^4d4dff在小地圖上標出三個地點。^000000\n請參考路標^4d4dff去這些地點看看^000000。
+say	[Information Staff]\nThink of it as a treasure hunt and go.\nI've hidden some useful items there.	[導覽人員]\n就當成是尋寶，出發吧。\n我在那裡藏了一些有用的道具。
+say	[Information Staff]\nVist me again after going by all three locations.\nI will check up on it.	[導覽人員]\n三個地點都去過之後再來找我。\n我會幫你確認。
+say	[Information Staff]\nAh, there' somebody who started out right before you!\nIf you don't hurry that person will take all the items!\nSo, run!	[導覽人員]\n啊，有個人比你早一步出發了！\n不快點的話，道具會全被那個人拿走喔！\n快跑！
+say	[Information Staff]\nDo you need information on all the locations of Izlude?\nBy clicking on the introduced ^B9062F[base camp name]^000000, I will offer you guidance so follow the ^B9062FRed Arrows^000000.	[導覽人員]\n需要依斯魯得島所有地點的資訊嗎？\n點選介紹的^B9062F[據點名稱]^000000，我就會為你帶路，請跟著^B9062F紅色箭頭^000000走。
+menu	[ Main facilities ]	[ 主要設施 ]
+menu	[ Guide & Helper ]	[ 導覽與小幫手 ]
+menu	Mini map marking removal	清除小地圖標記
+menu	[ Criatura Academy ]	[ 克里圖拉學院 ]
+menu	[ Wharf ]	[ 碼頭 ]
+menu	[ Airship (International) ]	[ 飛空艇（國際線） ]
+menu	[ Shop ]	[ 商店 ]
+menu	[ Swordman Guild ]	[ 劍士公會 ]
+menu	[ Blacksmith's Workshop ]	[ 鐵匠工坊 ]
+menu	Go back to the previous menu	回到上一個選單
+say	[Information Staff]\nIf you are the first time adventurer,\n<NAVI>[Criatura Academy]<INFO>iz_ac01,100,39,</INFO></NAVI>\ncan offer a lot of info and help.\nDo you need additonal directions?	[導覽人員]\n如果你是第一次冒險，\n<NAVI>[克里圖拉學院]<INFO>iz_ac01,100,39,</INFO></NAVI>\n能提供很多資訊和幫助。\n還需要其他指引嗎？
+say	[Information Staff]\nThrough the <NAVI>[Wharf]<INFO>izlude,197,205,</INFO></NAVI> in the north east,\n^8B4513Alberta^000000 or ^8B4513the Byalan Island^000000 can be visted.\nyou can go.	[導覽人員]\n從東北方的<NAVI>[碼頭]<INFO>izlude,197,205,</INFO></NAVI>\n可以前往^8B4513艾爾貝塔^000000或^8B4513柏伊亞嵐島^000000。
+say	[Information Staff]\nByalan Island is the scary place with ^8B4513Izlude dungeon^000000 in it.\nDo you need additional directions?	[導覽人員]\n柏伊亞嵐島上有^8B4513依斯魯得島地下城^000000，是個可怕的地方。\n還需要其他指引嗎？
+say	[Information Staff]\nTo the southeast, the <NAVI>[Airship]<INFO>izlude,206,75,</INFO></NAVI>\nwill be connected with the Capital of the republic of Schwarzwald -^8B4513 Juno^000000, and\nThe capital of the Arunapeltsdom -^8B4513 Rachel ^000000.\nDo you need additional directions?	[導覽人員]\n東南方的<NAVI>[飛空艇]<INFO>izlude,206,75,</INFO></NAVI>\n可以前往秀發茲發德共和國首都^8B4513朱諾^000000，\n以及阿盧納貝茲教國首都^8B4513拉赫^000000。\n還需要其他指引嗎？
+say	[Information Staff]\nThe <NAVI>[Arena]<INFO>izlude,213,161,</INFO></NAVI> located in the east\nis for testing your battle ability.\nIt's an excellent place.\nI will mark the location on the mini map.\nDo you need additional directions?	[導覽人員]\n東邊的<NAVI>[競技場]<INFO>izlude,213,161,</INFO></NAVI>\n是測試戰鬥能力的好地方。\n我會在小地圖上標出位置。\n還需要其他指引嗎？
+say	[Information Staff]\nI will mark the location of the\n<NAVI>[Shop]<INFO>izlude,110,182,</INFO></NAVI>\non the mini map.\nDo you need additional directions?	[導覽人員]\n我會在小地圖上標出\n<NAVI>[商店]<INFO>izlude,110,182,</INFO></NAVI>\n的位置。\n還需要其他指引嗎？
+say	[Information Staff]\n<NAVI>[Swordman guild]<INFO>izlude,51,172,</INFO></NAVI> is the place to manage the job transfer to a swordman.\nI will mark the location of the swordman guild on the mini map.\nDo you need additional directions?	[導覽人員]\n<NAVI>[劍士公會]<INFO>izlude,51,172,</INFO></NAVI>負責劍士的轉職。\n我會在小地圖上標出劍士公會的位置。\n還需要其他指引嗎？
+say	[Information Staff]\nI will mark the location of the\n<NAVI>[Enchant Association]<INFO>izlude,97,125,</INFO></NAVI>\non the mini map.\nDo you need additional directions?	[導覽人員]\n我會在小地圖上標出\n<NAVI>[強化協會]<INFO>izlude,97,125,</INFO></NAVI>\n的位置。\n還需要其他指引嗎？
+say	[Information Staff]\nI will mark the location of the\n<NAVI>[Blacksmith's Workshop]<INFO>izlude,153,126,</INFO></NAVI>\non the mini map.\nDo you need additional directions?	[導覽人員]\n我會在小地圖上標出\n<NAVI>[鐵匠工坊]<INFO>izlude,153,126,</INFO></NAVI>\n的位置。\n還需要其他指引嗎？
+menu	[ Eden Group Teleporter ]	[ 伊甸園傳送師 ]
+menu	[ Mesmerizer ]	[ 催眠師 ]
+menu	[ Wedding Secretary ]	[ 結婚小幫手 ]
+menu	[ Mercenary Guild Official ]	[ 傭兵公會管理員 ]
+menu	[ Taming Merchant ]	[ 捕捉道具商人 ]
+say	[Information Staff]\nFor now, I will mark the location of the\n<NAVI>[Eden Group Teleporter]<INFO>izlude,131,148,</INFO></NAVI>\non the mini map.\nDo you need additional directions?	[導覽人員]\n那我先在小地圖上標出\n<NAVI>[伊甸園傳送師]<INFO>izlude,131,148,</INFO></NAVI>\n的位置。\n還需要其他指引嗎？
+say	[Information Staff]\nI will mark the location of the\n<NAVI>[Kafra Employee]<INFO>izlude,128,148,</INFO></NAVI>\non the mini map.\nDo you need additional directions?	[導覽人員]\n我會在小地圖上標出\n<NAVI>[卡普拉職員]<INFO>izlude,128,148,</INFO></NAVI>\n的位置。\n還需要其他指引嗎？
+say	[Information Staff]\nI will mark the location of the\n<NAVI>[Mesmerizer]<INFO>izlude,124,127,</INFO></NAVI>\non the mini map.\nDo you need additional directions?	[導覽人員]\n我會在小地圖上標出\n<NAVI>[催眠師]<INFO>izlude,124,127,</INFO></NAVI>\n的位置。\n還需要其他指引嗎？
+say	[Information Staff]\nIf you want to visit ^8B4513Jawaii^000000 - the resort place for a couple,\ntalk to the <NAVI>[Wedding Secretary]<INFO>izlude,180,224,</INFO></NAVI>.\nJust ask the question about it.\nDo you need additional directions?	[導覽人員]\n想去情侶度假勝地^8B4513蜜月島爪哇^000000的話，\n就找<NAVI>[結婚小幫手]<INFO>izlude,180,224,</INFO></NAVI>。\n直接問她就行了。\n還需要其他指引嗎？
+say	[Information Staff]\nIf you need to know about the Mercenary Guild, go west and speak to the\n<NAVI>[Mercenary Guild Official]<INFO>izlude,47,170,</INFO></NAVI>.\nDo you need additional directions?	[導覽人員]\n想了解傭兵公會的話，往西走去找\n<NAVI>[傭兵公會管理員]<INFO>izlude,47,170,</INFO></NAVI>。\n還需要其他指引嗎？
+say	[Information Staff]\nI will mark the location of the\n<NAVI>[Taming Merchant]<INFO>izlude,118,163,</INFO></NAVI>\non the mini map.\nDo you need additional directions?	[導覽人員]\n我會在小地圖上標出\n<NAVI>[捕捉道具商人]<INFO>izlude,118,163,</INFO></NAVI>\n的位置。\n還需要其他指引嗎？
+say	[Information Staff]\nI will erase the marks.\nDo you need additional directions?	[導覽人員]\n我會清除標記。\n還需要其他指引嗎？
+say	[Information Staff]\nHave a wonderful adventure.\nGood bye~~!	[導覽人員]\n祝你冒險愉快。\n再見～～！
+say	[Information Staff]\nWhat's with the long face?\nIt looks like you found all the locations I marked.	[導覽人員]\n怎麼一臉沮喪？\n看來你已經找到我標記的所有地點了。
+say	[Lumin]\nTurtle...	[魯米]\n烏龜……
+menu	What'd you call me?	你叫我什麼？
+say	[Lumin]\nBecause you are too slow.\nYes, it is. I have been waiting for you for what seems like forever.	[魯米]\n因為你太慢了。\n沒錯，就是這樣。我等你等到天荒地老了。
+say	[Lumin]\n.......Shall I share with you?	[魯米]\n……要分你一點嗎？
+menu	I don't need your sympathy.	我不需要你的同情。
+say	[Lumin]\nIs that so?\nCaptain always told me to help the poor people.\nBut you get rid of my chance to help.	[魯米]\n是嗎？\n船長常說要幫助可憐的人。\n你卻把我幫忙的機會給推掉了。
+say	[Lumin]\nAhhh. Irritating.	[魯米]\n啊——真煩。
+say	[Lumin]\nWell, now we can divide 7 to 3?\nI am OK with 6 to 4.	[魯米]\n好吧，那我們七三分？\n六四分我也可以接受。
+say	[{*}]\nThis guy...	[{*}]\n這傢伙……
+say	[Information Staff]\nAhhh, you two calm down.\nLumin took them all.\n{*} I will give you one set separately.	[導覽人員]\n啊，你們兩個冷靜點。\n魯米全拿走了。\n{*}，我另外給你一份。
+say	[Information Staff]\nThink of the reason, it was my fault to leave one person's but sent both of you.	[導覽人員]\n想想也是，明明只準備了一人份，卻讓你們兩個都去找，是我的錯。
+say	[Lumin]\nSimple and fair decision.\nOK. Now I am going.\nSee you again, my friend.	[魯米]\n簡單又公平的決定。\n好，那我走了。\n下次見啦，朋友。
+say	[Information Staff]\nAren't you two friends?\nYou guys both seemed friendly enough right?	[導覽人員]\n你們不是朋友嗎？\n你們兩個看起來感情還不錯啊？
+say	[Information Staff]\nWell, this is my present for you.\nHope it will be useful.	[導覽人員]\n好了，這是送你的禮物。\n希望派得上用場。
+say	[Information Staff]\nHave a wonderful journey.	[導覽人員]\n祝你旅途愉快。
+say	[Information Staff]\nYou have not found the treasure I hid.\nHere are the locations again.\nHurry up!	[導覽人員]\n你還沒找到我藏的寶物。\n我再告訴你一次地點。\n快點！
+say	[Information Staff]\nThis is Izlude - the satellite city of Prontera.\nDo you need directions?	[導覽人員]\n這裡是普隆德拉的衛星都市依斯魯得島。\n需要指路嗎？
+say	[Information Staff]\nIf you click on the ^B9062F[area name]^000000, I can ^B9062Fnavigate^000000 a path for you to follow.	[導覽人員]\n點選^B9062F[區域名稱]^000000，我就能為你^B9062F導航^000000帶路。
+say	==== Airship Information====\nIzlude - Juno - Rachel\nTravellers bound for either the ^4d4dffSchwarzwalt Republic^000000 or ^4d4dffArunafeltz^000000 may board the airship here.	==== 飛空艇資訊 ====\n依斯魯得島 - 朱諾 - 拉赫\n要前往^4d4dff秀發茲發德共和國^000000或^4d4dff阿盧納貝茲^000000的旅客，可以在這裡搭乘飛空艇。
+say	Except the signboard of the free airship, nothing can be found.	除了免費飛空艇的告示牌之外，什麼也沒找到。
+menu	Where's the hidden treasure?	藏起來的寶物在哪裡？
+say	[Lumin]\nYo.\nSorry pal I got here first.\nShould've used a Fly wing like I did.	[魯米]\n喲。\n抱歉啦，我先到了。\n你應該跟我一樣用蒼蠅翅膀的。
+say	[Lumin]\nWhy do these wings teleport?\nI guess because they're from Creamy monsters...	[魯米]\n為什麼這種翅膀能傳送啊？\n大概因為是克瑞米身上掉的吧……
+say	[Lumin]\nAs the captain said, seeing is believing. The world is full of mysteries.	[魯米]\n就像船長說的，眼見為憑。這世界充滿了謎團。
+say	Seems like Lumin beat you again.\nBetter get to the next location before Lumin does.	看來魯米又搶先一步了。\n最好趕在魯米之前到下一個地點。
+say	[Lumin]\n.......	[魯米]\n……
+say	[Lumin]\nMuahahahaha.	[魯米]\n哇哈哈哈哈。
+menu	Are you kidding me?!	你在開玩笑吧？！
+menu	Where's the treasure?	寶物在哪裡？
+say	[Lumin]\nNo...\nMeeting three times in one day must be destiny.\nYou and I can be friends.	[魯米]\n不……\n一天碰面三次一定是命中註定。\n我們可以當朋友。
+menu	Or Frenemies!	還是當損友吧！
+say	[Lumin]\nFrene-what? Oh well I'm done with the mission.\nTake care.	[魯米]\n損什麼？算了，我的任務完成了。\n保重啦。
+say	[{*}]\nAre you even listening to me?!	[{*}]\n你到底有沒有在聽我說話？！
+say	^4d4dff...I have to report the result to the Information Staff...^000000.	^4d4dff……得去跟導覽人員回報結果……^000000。
+say	[Lumin]\nOoo Butterfly Wings.\nIf I hand it over to you, you'll just waste 'em so I'll just keep them.	[魯米]\n喔～蝴蝶翅膀。\n交給你的話你只會浪費掉，我就自己留著了。
+say	[Lumin]\nCome on this is just friendly competition.	[魯米]\n拜託，這只是朋友之間的良性競爭。
+say	[Lumin]\nI am doing this for you to make you stronger.\nNow, so long.	[魯米]\n我這麼做是為了讓你變強。\n那就這樣，再見啦。
+say	^4d4dff...I have to report the result to the Information staff...^000000.	^4d4dff……得去跟導覽人員回報結果……^000000。
+say	Except for the signboard of the free airship, nothing particular was found.	除了免費飛空艇的告示牌之外，沒發現什麼特別的東西。
+menu	Why is there nothing here?	為什麼這裡什麼都沒有？
+say	[Lumin]\nOf course.\nI already packed it in my bag.\nThere were Butterfly Wings here.	[魯米]\n當然啦。\n我早就裝進包包裡了。\n這裡原本有蝴蝶翅膀。
+menu	So can I have some?	那可以分我一點嗎？
+say	[Lumin]\nThat's not fair, I was here first so they're mine.\nYou better get to the next stop faster if you want the prize.	[魯米]\n那可不公平，我先到的，所以是我的。\n想要獎品的話，下一站最好快一點。
+say	[Lumin]\nWell, then.....	[魯米]\n那麼……
+say	Lumin disappeared with his long hair in the air.\n......	魯米甩著長髮消失了。\n……
+say	==== Airship Information ====\nIzlude - Juno - Rachel\nTravellers bound for either the ^4d4dffSchwarzwalt Republic^000000 or ^4d4dffArunafeltz^000000 may board the airship here.	==== 飛空艇資訊 ====\n依斯魯得島 - 朱諾 - 拉赫\n要前往^4d4dff秀發茲發德共和國^000000或^4d4dff阿盧納貝茲^000000的旅客，可以在這裡搭乘飛空艇。
+say	== Challenge! Arena! ==\nBreath taking battle with monsters!\nWhere is your limit?\nPvE party with your comrad!\nAll these at Arena!!	== 挑戰！競技場！ ==\n與魔物展開令人屏息的戰鬥！\n你的極限在哪裡？\n和夥伴組隊挑戰PvE！\n盡在競技場！！
+say	Except for the Arena promtional board, nothing can be found here.	除了競技場的宣傳看板之外，這裡什麼也沒有。
+menu	Nothing again?	又什麼都沒有？
+say	[Lumin]\nHmmm. Its not nothing....\nThere were potions here...\nI was tired of waiting for you so I took it too.	[魯米]\n嗯——也不是什麼都沒有啦……\n這裡原本有藥水……\n等你等得太無聊，所以我也拿走了。
+say	[Lumin]\nBut why does this potion never make me full?\n*gulp*\nOh well looks like it's all gone.	[魯米]\n不過為什麼這藥水怎麼喝都不會飽呢？\n*咕嚕*\n唉，看來全喝光了。
+say	Lumin beat you again.\nBetter beat him to the last spot.	又被魯米搶先了。\n最後一個地點一定要比他早到。
+say	[Lumin]\nMuahahaha.	[魯米]\n哇哈哈哈。
+say	[Lumin]\nRed potions.\nIf I hand it over to you, you'll just waste 'em so I'll just keep them.	[魯米]\n紅色藥水。\n交給你的話你只會浪費掉，我就自己留著了。
+say	^4d4dff...I have to report of the result to Information staff...^000000.	^4d4dff……得去跟導覽人員回報結果……^000000。
+say	Except for the Arena promotion signboard, nothing can be found.	除了競技場的宣傳看板之外，什麼也沒找到。
+menu	Why is there nothing?	為什麼什麼都沒有？
+say	[Lumin]\nOf course.\nI already packed it.\nThere were Red Potion hidden here.	[魯米]\n當然啦。\n我早就收起來了。\n這裡原本藏著紅色藥水。
+say	Lumin disappeared with his long hair in the air.\nThis guy...	魯米甩著長髮消失了。\n這傢伙……
+say	==== Information ====\nProntera Field.\nThe city of Prontera is located to the north.	==== 資訊 ====\n普隆德拉原野。\n往北就是普隆德拉城。
+say	Except for the simple signboard, nothing can be found here.	除了簡單的告示牌之外，這裡什麼也沒有。
+say	[Lumin]\nYo.\nSorry but I am quicker than you.\nThere were Fly Wings here..	[魯米]\n喲。\n抱歉，我比你快一步。\n這裡原本有蒼蠅翅膀。
+say	[Lumin]\nIn fact, I don't like Fly's wings.\nFlies are so dirty.	[魯米]\n其實我不喜歡蒼蠅翅膀。\n蒼蠅好髒。
+say	[Lumin]\nBy the way, why is one of the convenient transportations fly wing shaped?\nPerhaps you know?	[魯米]\n話說，為什麼這麼方便的移動道具偏偏是蒼蠅翅膀的形狀？\n你知道嗎？
+say	[Lumin]\n...you don't know.	[魯米]\n……你不知道啊。
+say	Defeated by Lumin again.\nKeep calm and find the next location.	又輸給魯米了。\n冷靜下來，去找下一個地點吧。
+say	[Lumin]\n...Hello	[魯米]\n……你好。
+say	[Lumin]\nFly Wings.\nIf I hand them over to you, you'll just waste 'em so I think I'll keep them.	[魯米]\n蒼蠅翅膀。\n交給你的話你只會浪費掉，我想我就自己留著了。
+say	Except for the simple signboard, nothing can be found.	除了簡單的告示牌之外，什麼也沒找到。
+say	[Lumin]\nOf course.\nFly's wings were here so I already packed them in my bag.	[魯米]\n當然啦。\n這裡原本有蒼蠅翅膀，我早就裝進包包裡了。
+say	Lumin disappeared with his long hair in the air.\nThis guy....	魯米甩著長髮消失了。\n這傢伙……
+say	Quest cannot be continued due to the overfilled inventory.\nPlease try it again after organizing the items.	物品欄太滿，無法繼續任務。\n請整理道具後再試一次。
+say	[Therapist]	[治療師]
+say	Are you a student?\nDo you have any problem in your body?	你是學生嗎？\n身體有哪裡不舒服嗎？
+say	This is the dispensary of the Royal Criatura Academy.\nHow can I help you?	這裡是皇家克里圖拉學院的醫務室。\n有什麼需要幫忙的嗎？
+say	[Therapist]\nAre you injured?\nEven the emergency treatment didn't work for you?	[治療師]\n你受傷了嗎？\n連緊急治療都沒用嗎？
+say	[Therapist]\nIs that good enough?\nHave you recovered?\nIf you are sane, go to bed and rest before you go.	[治療師]\n這樣可以了嗎？\n恢復了嗎？\n如果已經清醒了，先上床休息一下再走吧。
+say	[Therapist]\nI feel sorry for you but...\nI can only give my free healing service to those under base level 20.\nYou don't look like you're going to die anyways.	[治療師]\n很抱歉……\n免費治療只提供給基本等級20以下的人。\n反正你看起來也不像快死了。
+say	[Therapist]\nJust take a rest here until you've recovered.\nThere are lots of vacant beds!	[治療師]\n就在這裡休息到恢復為止吧。\n空床位多的是！
+say	[Therapist]\nYou already know about First Aid.\nWe both are busy. Don't bother me.	[治療師]\n你已經知道緊急治療了。\n我們都很忙，別來煩我。
+say	[Therapist]\nYou are commendable!\nFirst Aid is a skill that transfers SP to HP during emergency situations.	[治療師]\n值得嘉許！\n緊急治療是在危急時把SP轉換成HP的技能。
+say	[Therapist]\nRecovery ratio is very minimal...\nIt can help you avoid dying but won't give you much HP.	[治療師]\n恢復量非常少……\n雖然能讓你免於一死，但補不了多少HP。
+say	[Therapist]\nPress ^4d4dffALT + S^000000 to open your Skill window to see your skills.	[治療師]\n按^4d4dffALT + S^000000打開技能視窗，就能看到你的技能。
+say	[Therapist]\nIf you press ^4d4dffF12^000000...\nThe shortcut window will open up with nine small compartments to register your skills to.	[治療師]\n按下^4d4dffF12^000000……\n就會打開快捷列，上面有九個小格子可以登錄技能。
+say	[Therapist]\nDragging the right hand corner at the shortcut window, you can open up more skill shortcut pages.	[治療師]\n拖曳快捷列的右側角落，就能打開更多技能快捷列。
+say	[Therapist]\nIt is a simple use.. ^4d4dffEach slot responds to individual keys from F1 to F9^000000.\nNeeded skills or items can be immediately used after registering on the corresponding slots.	[治療師]\n用法很簡單……^4d4dff每一格分別對應F1到F9鍵^000000。\n把需要的技能或道具登錄到對應的格子後，就能立刻使用。
+say	!- Information -!\nYou can register needed items or skills at ^4d4dffshortcut slots by dragging the icons.	!- 資訊 -!\n把圖示拖到^4d4dff快捷列的格子上，就能登錄需要的道具或技能。
+say	!- Information -!\n^4d4dff The registered items and equipment at^4d4dff the slots can be immediately used or armed by pressing the reponding F1 - F9 keys.	!- 資訊 -!\n^4d4dff登錄在格子上的道具和裝備，^4d4dff按下對應的F1～F9鍵就能立刻使用或裝備。
+say	!- Information -!\nBy setting the ^4d4dffshortcut keys as you want, you can use the responding shortcut key.	!- 資訊 -!\n依自己的習慣^4d4dff設定快捷鍵，就能用對應的快捷鍵操作。
+say	!- Information -!\n^4d4dffyou may register the frequently using items and skills, and use them at your convenience.	!- 資訊 -!\n^4d4dff可以把常用的道具和技能登錄上去，方便使用。
+say	[Therapist]\nNow open the skill window and register [First Aid] as shortcut key, then use it.\nYou will find it is more covenient to use this way.	[治療師]\n現在打開技能視窗，把[緊急治療]登錄到快捷鍵上，然後用用看。\n你會發現這樣用方便多了。
+say	[Therapist]\nHave you investigated the growing plants in the field?\n^4d4dff Red Plant, Blue Plant, Green Plant, White Plant^000000etc..	[治療師]\n你觀察過原野上生長的植物了嗎？\n^4d4dff紅草、藍草、綠草、白草^000000等等……
+say	[Therapist]\nYou can get different colored herbs from the various plants.\nProcessing herbs turns to be a various useful potions.	[治療師]\n從各種植物上可以採到不同顏色的藥草。\n藥草加工後就能變成各種有用的藥水。
+say	[Therapist]\nNow, shall we collect the Red Herb with your hands?	[治療師]\n那麼，要不要親手採一株紅色藥草看看？
+say	[Therapist]\nA ^4d4dffRed Plant is growing near the academy building.^000000.\nI secretly planted it for today.\nGo and get ^4d4dff1 Red Herb^000000.	[治療師]\n^4d4dff學院大樓附近長著紅草^000000。\n是我為了今天偷偷種的。\n去採^4d4dff1個紅色藥草^000000回來吧。
+say	[Therapist]\nYou got it.\n^4d4dffYou could eat this herb and get the benefit of it immediately but it will be more efficient if you make it into a potion.^000000.	[治療師]\n你拿到了。\n^4d4dff這種藥草直接吃就能馬上見效，不過做成藥水會更有效率^000000。
+say	[Therapist]\nHerbs vary their virtues according to their color.\n^4d4dffGreen Herbs^000000 detox you.\n^4d4dffBlue Herbs^000000 recover your SP.	[治療師]\n藥草的功效依顏色而不同。\n^4d4dff綠色藥草^000000能解毒。\n^4d4dff藍色藥草^000000能恢復SP。
+say	[Therapist]\nAny other?\nWell, HP is recovering like this red herb.\nThis like this... Make a nectar and put it into a bottle....	[治療師]\n還有呢？\n嗯，像這種紅色藥草可以恢復HP。\n像這樣……熬成汁液裝進瓶子裡……
+say	[Therapist]\nThis becomes the recovering potion possible to take anywhere, anytime.\nI will give it to you as souvenir.\nAnd also give you the recipe to make potions easily.	[治療師]\n就成了隨時隨地都能喝的恢復藥水。\n這個就送你當紀念。\n順便給你一本能輕鬆製作藥水的配方。
+say	[Therapist]\nThis is the book for the simple combination of potion use.\nYou can make it easily by ^4d4dffusing the combination kit or cooking tool^000000.	[治療師]\n這本書記載了藥水的簡易調配方法。\n^4d4dff使用組合專用工具或料理工具^000000就能輕鬆做出來。
+say	[Therapist]\nNot only potions but also other easily attainable things can be turned to various tools. Please make use of them.	[治療師]\n不只藥水，其他容易取得的東西也能做成各種道具。請好好利用。
+say	[Therapist]\nFor your trial to make it, I gave you a Red Herb and one Apple,\nHow about making it with the combination kit?	[治療師]\n為了讓你試做，我給了你1個紅色藥草和1個蘋果。\n用組合專用工具做做看吧？
+say	[Therapist]\nRead the combination kit by ^4d4dffright-clicking^000000, and ^4d4dffclick the book shaped icon^000000 which will open up the explanation window.	[治療師]\n在組合專用工具上^4d4dff按右鍵^000000閱讀，再^4d4dff點書本形狀的圖示^000000，就會打開說明視窗。
+say	[Therapist]\nWhy don't you learn about the virtues of herbs?\nBring one Red Herb by beating the growing Red Herb near the academy building.	[治療師]\n要不要學學藥草的功效？\n打倒學院大樓附近生長的紅草，帶1個紅色藥草回來。
+say	[Therapist]\nYou can find it near the entrance of the academy.	[治療師]\n在學院入口附近就找得到。
+say	[Therapist]\nI already let you know about the basic medical botany.\nBy the way, there is something called a ^4d4dffShining Plant^000000 here on Midgard.	[治療師]\n基本的藥用植物學我已經教過你了。\n對了，米德加爾特有一種叫^4d4dff光芒草^000000的植物。
+say	[Therapist]\nNobody knows which herb comes out from this plant.\nOnce I got the fruit of Yggdrasil.	[治療師]\n沒人知道這種植物會長出哪種藥草。\n我曾經從它身上採到天地樹果實呢。
+say	[Therapist]\nAnd, in the Alberta merchant guild, there is an old man making potions.\nYou can ask him for help.	[治療師]\n還有，艾爾貝塔的商人公會裡有位會做藥水的老爺爺。\n你可以去請他幫忙。
+say	[Therapist]\n^4d4dffAlchemist^000000 or ^4d4dffBiochemist^000000 or the higher class job ^4d4dffGeneticist^000000 are all good at creating potions.	[治療師]\n^4d4dff鍊金術師^000000、^4d4dff創造者^000000，或是更高階的職業^4d4dff基因學者^000000，都很擅長製作藥水。
+say	[Therapist]\nIf you want to have a well-made potion, it may be a good idea to ask for a specialist.	[治療師]\n想要做工精良的藥水，找專家幫忙或許是個好主意。
+say	[Therapist]\nI see...\nFor emergency situations, in case you've fainted and want to be brought back here, I will save your current location.	[治療師]\n原來如此……\n為了以防萬一，像是你昏倒時想被送回這裡，我先幫你記錄目前的位置。
+say	Your inventory is too full so you can't continue this quest.\nPlease try it again after organizing the items.	物品欄太滿，無法繼續這個任務。\n請整理道具後再試一次。
+say	[Lumin]\nHey there Turtle\nYou are really slow.\nThis Red Plant is no longer useful for you.	[魯米]\n嘿，烏龜。\n你真的很慢耶。\n這株紅草對你已經沒用了。
+menu	Who're you?	你是誰？
+say	[Lumin]\nYou heard me.\nAren't you here to collect the Red Plant for the Academy Therapist.	[魯米]\n你沒聽錯。\n你不是來幫學院治療師採紅草的嗎？
+say	[Lumin]\nBut, But something weird just happened.\nIt happened right before my eyes.	[魯米]\n可、可是剛剛發生了一件怪事。\n就在我眼前發生的。
+say	[Lumin]\nDid you lose your memory?\nIf the captain hears about it, he'll cry.\nIt is still ok as long as I remember you.	[魯米]\n你失憶了嗎？\n船長要是聽到會哭的。\n算了，只要我記得你就好。
+say	[Lumin]\nLumin.\n.......\nHow about being happy?	[魯米]\n魯米。\n……\n這樣你開心了吧？
+say	[Lumin]\nAnyway, let me explain it to you, I have just cut all the leaves of this Red Plant.\nYou can't collect the Red Plant anymore.	[魯米]\n總之，我跟你解釋一下，我剛剛把這株紅草的葉子全剪光了。\n你沒辦法再採紅草了。
+menu	Ok so give me a ^ff0000Red Herb^000000	好，那給我一個^ff0000紅色藥草^000000
+say	[Lumin]\nOK... then...\nI don't even need it anyways. I already know all about basic medical botany.	[魯米]\n好……那……\n反正我也用不到。基本的藥用植物學我早就全懂了。
+menu	Then, why did you do it?	那你幹嘛這麼做？
+say	[Lumin]\nI didn't do it!\nI was just standing here.	[魯米]\n不是我做的！\n我只是站在這裡而已。
+say	[Lumin]\nHere take this Red Herb.	[魯米]\n拿去，這個紅色藥草給你。
+say	[Lumin]\nAh... see it's growing back.	[魯米]\n啊……你看，又長回來了。
+say	[Lumin]\nI guess you should go back to the Therapist.\nHe's probably waiting for you..	[魯米]\n我看你還是回去找治療師吧。\n他大概在等你了……
+say	He seems to think of something deeply.\nDisregard it.	他好像在認真思考什麼。\n別理他了。
+say	[Criatura Student]\n.......	[克里圖拉學生]\n……
+say	This student looks familiar...	這個學生看起來好眼熟……
+say	[Instructor Argos]\nsnoring... snoring...	[教官 亞勒庫斯]\n呼……呼……
+say	- ......	- ……
+say	- A man is lying here\n- he's barely breathing.	- 有個男人倒在這裡，\n- 幾乎沒有呼吸。
+say	- Is this maybe...?!	- 難道是……？！
+say	- an accident...\n- yes, this is a murder!\n- There's a murderer here!	- 意外……\n- 不，這是謀殺！\n- 兇手就在這裡！
+say	- I swear on some old person's grave\n- I will solve this case!	- 我以某位老人家的名譽發誓，\n- 一定要破解這個案子！
+say	[Instructor Argos]\nYawn. Who are you making so much noise next to me...	[教官 亞勒庫斯]\n呼啊～是誰在我旁邊吵吵鬧鬧的……
+menu	You aren't dead?	你沒死？
+say	[Instructor Argos]\nDead?! Who....?\nme? Pu ha ha ha!!	[教官 亞勒庫斯]\n死了？！誰……？\n我？噗哈哈哈！！
+say	[Instructor Argos]\nSorry for laughing. Ha ha ha!\nI was just taking a nap because the weather is good.	[教官 亞勒庫斯]\n抱歉笑出來了。哈哈哈！\n我只是看天氣好，在這裡睡個午覺而已。
+menu	But you weren't breathing...	可是你剛才沒在呼吸……
+say	[Instructor Argos]\nAhh...... that?\nRight it makes sense that you misunderstood.	[教官 亞勒庫斯]\n啊……你說那個？\n對，難怪你會誤會。
+say	[Instructor Argos]\nI used the skill<^ff0000Play Dead^000000> because I didn't want to be disturbed by monsters or someone else.	[教官 亞勒庫斯]\n因為不想被魔物或其他人打擾，我用了<^ff0000裝死^000000>技能。
+say	[Instructor Argos]\nI never thought someone would think of me as an actual dead body.	[教官 亞勒庫斯]\n沒想到竟然有人把我當成真的屍體。
+say	[Instructor Argos]\nOh, I see... you are a new novice who just has arrived here?	[教官 亞勒庫斯]\n喔，原來如此……你是剛來到這裡的初學者吧？
+say	[Instructor Argos]\nI guess it is unexpected and surprising but do you want to learn <^ff0000Play Dead^000000>?	[教官 亞勒庫斯]\n雖然有點突然，不過你想學<^ff0000裝死^000000>嗎？
+say	[Instructor Argos]\nI am sure that it will help you. How do you think about it?	[教官 亞勒庫斯]\n我保證對你會有幫助。你覺得怎麼樣？
+menu	I am sorry but I am busy.	抱歉，我很忙。
+menu	I want to learn it!	我想學！
+say	[Instructor Argos]\nReally ? If you are busy then fine by me.\nI should keep sleeping.\nyawning...	[教官 亞勒庫斯]\n真的嗎？你忙的話我也無所謂。\n我繼續睡我的。\n呼啊……
+say	[Instructor Argos]\nYou made a right decision!\nI want to teach you for good.	[教官 亞勒庫斯]\n你做了正確的決定！\n我會好好教你的。
+say	[Instructor Argos]\nA novice does not know the potential power of himself nor how strong the enemy is.	[教官 亞勒庫斯]\n初學者既不知道自己的潛力，也不知道敵人有多強。
+say	[Instructor Argos]\nThere is a studious type of novice who studies well..but i guess we are not.	[教官 亞勒庫斯]\n有些初學者很用功，會好好學習……不過我們大概不是那種人。
+say	[Instructor Argos]\nJust take prompt action.\nAnd sometimes you'll be defeated by stong enemies...	[教官 亞勒庫斯]\n總之就是先衝再說，\n然後偶爾會被強敵打倒……
+say	[Instructor Argos]\nHuh? You're right this is my story.\nI was getting sick of being defeated.	[教官 亞勒庫斯]\n嗯？你說得沒錯，這是我自己的故事。\n我一直被打倒，都快受不了了。
+say	[Instructor Argos]\nOne day, a good idea came to my mind. If I pretend to be dead when I find a strong enemy...	[教官 亞勒庫斯]\n有一天，我想到一個好主意。如果遇到強敵就裝死的話……
+say	[Instructor Argos]\nI was faced with the risk of death, because I was not good at pretending to be dead.\nEven when I look back at that time. it is still thrilling...	[教官 亞勒庫斯]\n因為我裝死裝得不好，差點就真的沒命了。\n現在回想起來還是很驚險……
+say	[Instructor Argos]\nlet's continue to talk\nSo ever since then, Playing Dead started working out for me!	[教官 亞勒庫斯]\n我們繼續說。\n從那之後，裝死就開始對我管用了！
+say	[Instructor Argos]\nAnd then...\nI could not hold a breath for a long time.\nThat was a problem!\nClever monsters were checking out my breath!	[教官 亞勒庫斯]\n然後……\n我沒辦法憋氣憋太久。\n這可是個問題！\n聰明的魔物會檢查我還有沒有呼吸！
+say	[Instructor Argos]\nSo I had to train myself to hold my breath for a long time.	[教官 亞勒庫斯]\n所以我只好訓練自己長時間憋氣。
+say	[Instructor Argos]\nSounds complicated.. but it is quite simple.	[教官 亞勒庫斯]\n聽起來很複雜……其實很簡單。
+say	[Instructor Argos]\nIf you feel like you can not beat the enemy, when a strong one appears, just fall down on the ground and pretend to be dead.	[教官 亞勒庫斯]\n出現強敵、覺得打不贏的時候，就倒在地上裝死。
+say	[Instructor Argos]\nI will put you on a brief test whether you hold you breathe or not.	[教官 亞勒庫斯]\n我來簡單測試一下你能不能憋住氣。
+say	[Instructor Argos]\nHold a breath for 20 seconds, then talk to me later. I won't admit you if you talk to me before that time is over!	[教官 亞勒庫斯]\n憋氣20秒之後再來跟我說話。時間還沒到就跟我說話的話，我可不承認喔！
+say	[Instructor Argos]\nStart!	[教官 亞勒庫斯]\n開始！
+say	[Instructor Argos]\nWhat? You aren't able to hold your breath for even 20 seconds?\nYou can't learn this skill until you are able to hold it!	[教官 亞勒庫斯]\n什麼？連20秒都憋不住？\n憋不住的話就學不了這個技能！
+say	[Instructor Argos]\nHold breath for 20 seconds again!\nThen talk to me.	[教官 亞勒庫斯]\n再憋氣20秒！\n然後再來跟我說話。
+say	- Learned the <^ff0000Play Dead^000000>skill.	- 學會了<^ff0000裝死^000000>技能。
+say	[Instructor Argos]\nOkay, good job.\nIf you have strong patience like that, it will save you. There will be no monsters that can hurt you.	[教官 亞勒庫斯]\n好，做得好。\n只要有這種耐性，它就能救你一命。沒有魔物能傷得了你。
+say	[Instructor Argos]\nThe <^ff0000Play Dead^000000> skill is in your skill list which you can open by pressing <Alt + S>, Please do not forget to use it, it will save you when you are in a danger.	[教官 亞勒庫斯]\n按<Alt + S>打開技能清單就能找到<^ff0000裝死^000000>技能。遇到危險時別忘了用，它會救你一命。
+say	[Instructor Argos]\nIf you grow up and get another job, then you do not need this skill so do not spare it! Wse it when you need to and don't hesitate.	[教官 亞勒庫斯]\n等你長大轉職之後就用不到這個技能了，所以別省著用！需要的時候就毫不猶豫地用吧。
+say	[Instructor Argos]\nI need to get some sleep, do not wake me up. Yawn.	[教官 亞勒庫斯]\n我要睡一下，別吵醒我。呼啊。
+say	[Receptionist]\nHello, {*}.\nHow are you today?\nI am in charge guiding you here in the Academy.	[接待員]\n你好，{*}。\n今天過得好嗎？\n我負責在學院裡為你導覽。
+say	[Receptionist]\nWelcome to our Academy. I am in charge with the guide and registration for Novice education courses.	[接待員]\n歡迎來到本學院。我負責初學者教育課程的導覽和登記。
+say	[Receptionist]\nWhat can I do for you?	[接待員]\n有什麼能為你服務的嗎？
+say	- As you are overloaded with too many items, quest can't be continued.-	- 身上道具太多，無法繼續任務。-
+say	[Receptionist]\nLet me see... Your name is... {*}.\nI will make a new registration for you.\nYou can choose the course freely and each course has individual features.	[接待員]\n我看看……你的名字是……{*}。\n我來幫你辦新的登記。\n課程可以自由選擇，每個課程都有各自的特色。
+say	[Receptionist]\nAnd this is the basic equipment for the educational course.\nPlease make a good use of it.\nBe careful with it as it won't be provided again.	[接待員]\n這是教育課程的基本裝備。\n請好好利用。\n不會再發第二次，請小心保管。
+say	[Receptionist]\nIt is your first step to be an adventurer that you have made a visit to us.	[接待員]\n你來拜訪我們，就是成為冒險家的第一步。
+say	[Receptionist]\nOn our next meeting, I anticipate you will grow up a bit more.	[接待員]\n下次見面時，相信你會更成長一些。
+say	[Receptionist]\nOne who is not a Novice can't attend the educational course.	[接待員]\n不是初學者的人無法參加教育課程。
+say	[Receptionist]\nHowever, a part of the educational course except the character cultivation can be freely attended. So, you may look around the Academy and neighboring places.	[接待員]\n不過，除了角色培育之外的部分課程都可以自由參加。你可以在學院和附近四處看看。
+menu	What's on the 1st floor	1樓有什麼
+menu	What's on the 2nd floor	2樓有什麼
+menu	Explanation about towns	城鎮介紹
+say	[Receptionist]\nThe first floor is equipped with instructors that give you lessons on how the world works here in Midgard.	[接待員]\n1樓有教官教你米德加爾特這個世界是怎麼運作的。
+say	[Receptionist]\nFirst of all, at the dispensary, you can learn how to recover your physical strength and learn a skill to heal your HP	[接待員]\n首先，在醫務室可以學到如何恢復體力，以及恢復HP的技能。
+say	[Receptionist]\nAt the armory, you can get simple training about battling monsters in Midgard.	[接待員]\n在武器庫可以接受和米德加爾特魔物戰鬥的簡單訓練。
+say	[Receptionist]\nAt the cafeteria, you can practice cooking and and will learn its many benefits.	[接待員]\n在餐廳可以練習料理，了解料理的各種好處。
+say	[Receptionist]\nAt the 2nd floor, there are trainers that will teach you about the different job classes in the world.	[接待員]\n2樓有訓練官，會教你這個世界的各種職業。
+say	[Receptionist]\nListen to the trainers and decide for yourself which job suits your personal style.	[接待員]\n聽聽訓練官的說明，再自己決定哪個職業適合你的風格。
+say	[Receptionist]\nThis town is called 'Izlude' the satellite and port city of the Capital City of the Rune-Midgarts Kingdom Prontera.	[接待員]\n這座城鎮叫做「依斯魯得島」，是盧恩-米德加茲王國首都普隆德拉的衛星都市兼港口都市。
+say	[Receptionist]\nThis town was re-organized to suit the education of Novices.	[接待員]\n這座城鎮經過重新規劃，以配合初學者的教育。
+say	[Receptionist]\nPlease find me, if you need anything else.	[接待員]\n還有其他需要的話，請來找我。
+menu	Game Mechanic Tutorial Instructors	遊戲操作教學教官
+menu	1st job trainers	一轉職業訓練官
+menu	Return to the previous menu	回到上一個選單
+say	[Receptionist]\nLeft-Click your mouse on the name of the trainer you are looking for and I will give guide you to them.	[接待員]\n用滑鼠左鍵點選你要找的訓練官名字，我就會為你帶路。
+say	<NAVI>[Therapist]<INFO>iz_ac01,59,43</INFO></NAVI>, status recovery trainer\n<NAVI>[Subino]<INFO>iz_ac01,59,83</INFO></NAVI>, battle trainer\n<NAVI>[Mainz]<INFO>iz_ac01,134,47</INFO></NAVI>, abnormal stats trainer\n<NAVI>[Dakuwazu]<INFO>iz_ac01,147,47</INFO></NAVI>, Cooking Trainer.\n<NAVI>[Han]<INFO>izlude,153,126</INFO></NAVI>, Refining Trainer.\n<NAVI>[Mounds]<INFO>izlude,96,125</INFO></NAVI> Enchanting Trainer.\n<NAVI>[Cream Puff]<INFO>iz_ac02,143,55</INFO></NAVI>, Class Aptitude Test.	<NAVI>[治療師]<INFO>iz_ac01,59,43</INFO></NAVI>，狀態恢復教官\n<NAVI>[史必奴]<INFO>iz_ac01,59,83</INFO></NAVI>，戰鬥教官\n<NAVI>[麥因斯]<INFO>iz_ac01,134,47</INFO></NAVI>，異常狀態教官\n<NAVI>[達庫瓦茲]<INFO>iz_ac01,147,47</INFO></NAVI>，料理教官\n<NAVI>[阿威]<INFO>izlude,153,126</INFO></NAVI>，精煉教官\n<NAVI>[孟茲]<INFO>izlude,96,125</INFO></NAVI>，附魔教官\n<NAVI>[休可寧]<INFO>iz_ac02,143,55</INFO></NAVI>，職業適性測驗
+say	[Receptionist]\nIs that helpful?	[接待員]\n這樣有幫助嗎？
+menu	Just a moment.	請稍等一下。
+menu	I have to leave.	我得走了。
+say	[Receptionist]\nI believe you'll become nicer on our next meeting. Try your best~~~	[接待員]\n相信下次見面時你會變得更棒。加油喔～～～
+say	Swordman Instructor <NAVI>[Adric]<INFO>iz_ac02,62,51</INFO></NAVI>\nAcolyte Instructor <NAVI>[Alice]<INFO>iz_ac02,156,169</INFO></NAVI>\nArcher Instructor <NAVI>[Marlbron]<INFO>iz_ac02,65,109</INFO></NAVI>\nMage Instructor <NAVI>[Chuck]<INFO>iz_ac02,148,110</INFO></NAVI> \nThief Instructor <NAVI>[Mayssel]<INFO>iz_ac02,52,136</INFO></NAVI>\nMerchant Instructor <NAVI>[Salim]<INFO>iz_ac02,50,169</INFO></NAVI>\nNinja Instructor <NAVI>[Ninja Guide]<INFO>iz_ac02,140,139</INFO></NAVI>\nGunslinger Instructor<NAVI>[Lusa]<INFO>iz_ac02,142,85</INFO></NAVI>\nTaekwon Instructor <NAVI>[Arang]<INFO>iz_ac02,70,85</INFO></NAVI>	劍士訓練官 <NAVI>[艾德里克]<INFO>iz_ac02,62,51</INFO></NAVI>\n服事訓練官 <NAVI>[艾莉絲]<INFO>iz_ac02,156,169</INFO></NAVI>\n弓箭手訓練官 <NAVI>[馬爾布朗]<INFO>iz_ac02,65,109</INFO></NAVI>\n魔法師訓練官 <NAVI>[查爾斯]<INFO>iz_ac02,148,110</INFO></NAVI> \n盜賊訓練官 <NAVI>[梅雪]<INFO>iz_ac02,52,136</INFO></NAVI>\n商人訓練官 <NAVI>[薩林]<INFO>iz_ac02,50,169</INFO></NAVI>\n忍者訓練官 <NAVI>[忍者導遊]<INFO>iz_ac02,140,139</INFO></NAVI>\n神槍手訓練官<NAVI>[魯斯]<INFO>iz_ac02,142,85</INFO></NAVI>\n跆拳訓練官 <NAVI>[阿郎]<INFO>iz_ac02,70,85</INFO></NAVI>
+say	[Mainz]\nHa ah....\nWhat should I do with this lunchbox?	[麥因斯]\n唉……\n這個便當該怎麼辦才好呢？
+say	- Here, just moment!! -\n- As you are overloaded with too many items in your inventory -\n- You can't receive the items anymore -\n- Let yourself enlightened -\n- and please try again -	- 等一下！！ -\n- 物品欄裡的道具太多了 -\n- 無法再領取道具 -\n- 請整理一下 -\n- 再試一次 -
+say	[Mainz]\nAre you ready to learn about abnormal statuses? I promise that I won't trick you anymore. I am a ''trainer'' after all right?	[麥因斯]\n準備好學習異常狀態了嗎？我保證不會再捉弄你了。我好歹也是個「教官」嘛，對吧？
+say	[Mainz]\nFirst of all, I'll tell you about <^FF0000Poison^000000>.	[麥因斯]\n首先，我來說明<^FF0000中毒^000000>。
+say	[Mainz]\nAs you already experienced, when you are poisoned, your body turns purple and you lose a little HP every second.	[麥因斯]\n就像你已經體驗過的，中毒時身體會變成紫色，每秒會減少一點HP。
+say	[Mainz]\nYou can't lose HP forever so you won't die from poison.	[麥因斯]\nHP不會一直減下去，所以不會因為中毒而死。
+say	[Mainz]\nExperiencing is believing! I will put you in a poisoned status.	[麥因斯]\n百聞不如一見！我讓你進入中毒狀態。
+say	[Mainz]\nSee what happens to you in the poisoned status.	[麥因斯]\n看看中毒狀態下會發生什麼事。
+say	You are- <^FF0000Poisoned^000000>.	你- <^FF0000中毒了^000000>。
+say	[Mainz]\n......	[麥因斯]\n……
+say	[Mainz]\nDid you see what is the poisoned status? After a certain period of time, you could be detoxicated, but if you're being attached, it is dangerous to expect being detoxicated naturally.	[麥因斯]\n知道中毒狀態是什麼樣子了嗎？過一段時間就會自然解毒，但如果正在被攻擊，指望自然解毒是很危險的。
+say	[Mainz]\nRefer to the detoxicants such as <^0022FFGreen Herb^000000>, <^0022FFGreen Potion^000000>, <^0022FFPanacea^000000> and <^0022FFRoyal Jelly^000000>.	[麥因斯]\n可以使用<^0022FF綠色藥草^000000>、<^0022FF綠色藥水^000000>、<^0022FF萬能藥^000000>、<^0022FF蜂膠^000000>等解毒道具。
+say	[Mainz]\nNext, I'll tell you about<^FF0000 Stun^000000.	[麥因斯]\n接下來，我來說明<^FF0000昏迷^000000。
+say	[Mainz]\nWhile in the Stun status, stars will circle around your head and you can't move basically you'll be ''defenseless''.	[麥因斯]\n昏迷狀態下，頭上會有星星在轉，基本上完全不能動，也就是「毫無防備」。
+say	[Mainz]\nAs you are defenseless, you can't move, use skills, and use items.\nSo, it is impossible to recover from it by yourself.	[麥因斯]\n因為毫無防備，所以不能移動、不能使用技能，也不能使用道具。\n所以不可能靠自己恢復。
+say	[Mainz]\nThe exceptional case is you can recover from it by the skill called <^0022FFGentle Touch-Cure^000000> if you are a Sura.	[麥因斯]\n例外的情況是，如果你是修羅，可以用<^0022FF點穴-快^000000>技能恢復。
+say	[Mainz]\nYou can recover with skills such as the Priest's <^0022FFRecovery ^000000> or the Arch Bishop's <^0022FFLauda Ramus^000000>.	[麥因斯]\n也可以用祭司的<^0022FF痊癒術^000000>或大主教的<^0022FF折枝讚頌^000000>等技能恢復。
+say	[Mainz]\nLet me show you what will happen in the Stun status!	[麥因斯]\n讓你看看昏迷狀態會發生什麼事！
+say	<^FF0000 Stun ^000000>.	<^FF0000 昏迷 ^000000>。
+say	[Mainz]\nHow was it?\nDidn't you feel oppressed since you couldn't move?	[麥因斯]\n怎麼樣？\n動彈不得是不是很難受？
+say	[Mainz]\nImagine that you are in that status and monsters are rushing to you...\nBelieve me it'll happen.	[麥因斯]\n想像一下，你在那種狀態下，魔物又朝你衝過來……\n相信我，真的會發生的。
+say	[Mainz]\nThis time, I will teach you about <^FF0000Sleep^000000>.	[麥因斯]\n這次我來教你<^FF0000睡眠^000000>。
+say	[Mainz]\nIn Sleep status, you fall asleep with a <Zzz> popped up over your head.	[麥因斯]\n睡眠狀態下，你會睡著，頭上會冒出<Zzz>。
+say	[Mainz]\nSame as the Stun status, you are defenseless, but the difference is you can recover from the enemy's attack.	[麥因斯]\n跟昏迷一樣毫無防備，不同的是被敵人攻擊時就會醒過來。
+say	[Mainz]\nBut in Sleep status, the possibility to be hit by ''Critical'' attacks from enemy's attack is increased, you are in danger and exposed a severe damage.	[麥因斯]\n不過在睡眠狀態下，被敵人打出「爆擊」的機率會提高，很容易受到重創，非常危險。
+say	[Mainz]\nFor your reference, recovery by yourself is impossible and is only possible with the <^0022FF Recovery ^000000>skill of a Priest.	[麥因斯]\n順帶一提，自己是無法恢復的，只能靠祭司的<^0022FF 痊癒術 ^000000>技能。
+say	[Mainz]\nLet me show you what will happen in the Sleep status.	[麥因斯]\n讓你看看睡眠狀態會發生什麼事。
+say	<^FF0000 Sleep ^000000>.	<^FF0000 睡眠 ^000000>。
+say	[Mainz]\nHow was it? It isn't fun to imagine being asleep in front of a dangerous enemy is it?	[麥因斯]\n怎麼樣？光想像自己在危險的敵人面前睡著就不好玩吧？
+say	[Mainz]\nSleep is good for recovery but not necessarily good while you're in the middle of a battle.	[麥因斯]\n睡覺雖然有助恢復，但在戰鬥中可就不一定是好事了。
+say	[Mainz]\nLastly, I will teach you about  <^FF0000 Silence ^000000>.	[麥因斯]\n最後，我來教你<^FF0000 沉默 ^000000>。
+say	[Mainz]\nIn Silence status,  you can't use any magic skills and a <...> will appear above your head.	[麥因斯]\n沉默狀態下，無法使用任何魔法技能，頭上會出現<...>。
+say	[Mainz]\nBut all attacks are not impossible. Normal attacks can still be done while silenced.	[麥因斯]\n不過並不是完全不能攻擊。沉默時還是可以普通攻擊。
+say	[Mainz]\nIn the silence status, you can merely still physically attack or recover by using potions.	[麥因斯]\n沉默狀態下，你只能用物理攻擊，或是喝藥水恢復。
+say	[Mainz]\nIt's possible to recover with the items such as<^0022FF Green Herb^000000>, <^0022FFGreen Potion^000000>, <^0022FFPanacea^000000> and <^0022FFRoyal Jelly^000000>.	[麥因斯]\n可以用<^0022FF綠色藥草^000000>、<^0022FF綠色藥水^000000>、<^0022FF萬能藥^000000>、<^0022FF蜂膠^000000>等道具恢復。
+say	[Mainz]\nLet me show you what will happen in Sleep status.	[麥因斯]\n讓你看看沉默狀態會發生什麼事。
+say	<^FF0000Silence^000000>	<^FF0000沉默^000000>
+say	[Mainz]\nIt's frustrating to not be able to use your skills right?	[麥因斯]\n不能用技能很讓人抓狂吧？
+say	[Mainz]\nEspecially, when you are a high class depending upon the skills rather than physical attacks or in Sleep status during the battle, you will be damaged severely.	[麥因斯]\n特別是比起物理攻擊更依賴技能的高階職業，或是在戰鬥中陷入睡眠狀態時，都會受到重創。
+say	[Mainz]\nIn addtion, there are other statuses like Darkness, Frozen, Curse, Stone, Confusion etc, but I can let you experience all of them.	[麥因斯]\n此外還有黑暗、冰凍、詛咒、石化、混亂等狀態，不過就沒辦法一一讓你體驗了。
+say	[Mainz]\nI hope this was helpful for you to experience some of the things that you will see out in the world.	[麥因斯]\n希望先體驗一下你將來在外面會碰到的狀況，對你有所幫助。
+say	[Mainz]\nWhenever you want to experience an abnormal status, please come to me.	[麥因斯]\n想體驗異常狀態的時候，隨時來找我。
+say	[Mainz]\nAs an apology for the lunchbox matter, I will give you a small gift.	[麥因斯]\n為了便當那件事向你賠罪，送你一份小禮物。
+say	[Mainz]\nWish you have good luck in your adventures!	[麥因斯]\n祝你冒險順利！
+say	[Mainz]\nHey, you there!\nBy any chance, are you a training beginner?	[麥因斯]\n嘿，你！\n你該不會是來受訓的新手吧？
+say	[Mainz]\nI'm Trainer Mainz; and I'm in charge of education at this Academy.	[麥因斯]\n我是教官麥因斯，負責這間學院的教育工作。
+say	[Mainz]\nWhich course?\nIt is not important so I will let you know later.	[麥因斯]\n哪個課程？\n那不重要，之後再告訴你。
+say	[Mainz]\nYou must be very exhausted after having to read and learn so much right?	[麥因斯]\n要讀要學的東西這麼多，你一定累壞了吧？
+say	[Mainz]\nOf course, you are... Oh, you poor thing.	[麥因斯]\n當然累啦……喔，真是可憐的孩子。
+say	[Mainz]\nThere's a person who can help you when you need it.\nDo you know who is it?	[麥因斯]\n有個人能在你需要的時候幫你一把。\n你知道是誰嗎？
+say	[Mainz]\nThat's me!	[麥因斯]\n就是我！
+say	[Mainz]\nWhat does that mean?\nIt means I have prepared a special gift just for your exhausted self!	[麥因斯]\n什麼意思？\n就是我為累壞的你準備了一份特別的禮物！
+say	[Mainz]\nA lunchbox for you!!! Hahahaha!	[麥因斯]\n送你一個便當！！！哈哈哈哈！
+say	[Mainz]\nSince I'm not the one who made it don't worry.\nMy beloved wife prepared it. So, just be my guest and enjoy!	[麥因斯]\n不是我做的，別擔心。\n是我心愛的老婆準備的。別客氣，好好享用吧！
+menu	Don't take it.	不要拿。
+say	[Mainz]\nYou don't want to have this lunchbox? I guess it's your loss then.	[麥因斯]\n你不想要這個便當？那是你的損失囉。
+say	[Mainz]\nShould I just take it for myself then?	[麥因斯]\n那我就自己吃掉好了？
+say	[Mainz]\nYes... You made a right decision.\nPlease keep in mind that I really wanted to have it but since you look exhausted I offered it to you first!	[麥因斯]\n是啊……你的決定是對的。\n要記得，我其實很想自己吃，但看你那麼累才先讓給你的！
+say	- You open the lunchbox and there is some type of food inside -	- 你打開便當，裡面裝著某種食物 -
+say	[Mainz]\nWahahahat! Don't hesitate and just take it!\nIt will refresh you from your fatigue!\nEat it~~ Eat it~~	[麥因斯]\n哇哈哈哈！別猶豫，收下吧！\n吃了就能消除疲勞！\n吃吧～～吃吧～～
+say	- Since you're tired and starved you're obliged to take the box -	- 又累又餓的你只好收下了便當 -
+say	- You eat the food and suddenly feel a sharp pain in your stomach. Your vision seems to be blurry too -	- 吃下食物後，你突然感到胃部一陣劇痛，視線也變得模糊 -
+say	[Mainz]\nOh... what happened to you?\nYou don't look too good!	[麥因斯]\n喔……你怎麼了？\n臉色看起來很差耶！
+say	[Mainz]\nOh, man...\nI think you've been poisoned.	[麥因斯]\n哎呀……\n你好像中毒了。
+say	[Mainz]\nI will give you an antidote. You might get better if you take it.	[麥因斯]\n我給你解毒劑，吃了應該會好一點。
+say	- You reluctantly take the antidote -	- 你不情願地吃下解毒劑 -
+say	[Mainz]\nWell, how the heck were you poisoned?	[麥因斯]\n奇怪，你到底是怎麼中毒的？
+say	[Mainz]\nBy the way, I heard that there's a ghost wandering around the Royal Criatura Academy.	[麥因斯]\n對了，聽說皇家克里圖拉學院附近有幽靈在遊蕩。
+say	[Mainz]\nI think the ghost must have poisoned you.	[麥因斯]\n我想一定是那個幽靈對你下的毒。
+say	- You roll your eyes at Mainz -\n- Mainz turns his head as if he doesn't notice -	- 你瞪了麥因斯一眼 -\n- 麥因斯若無其事地把頭轉開 -
+say	[Mainz]\nEhem! Anyway, I am sorry.\nPlease understand there is no malice.	[麥因斯]\n咳咳！總之，對不起啦。\n請理解我沒有惡意。
+say	[Mainz]\nAll of these are for you...\nWant to know what I mean?	[麥因斯]\n這一切都是為了你……\n想知道我的意思嗎？
+say	[Mainz]\nThere are various kinds of monsters on the Midgard continent. And some of them can poison you or put you in abnormal conditions.	[麥因斯]\n米德加爾特大陸上有各種魔物，其中有些會讓你中毒或陷入異常狀態。
+say	[Mainz]\nUsually, anybody is too embarrassed to admit being poisoned without knowing.  I just did it on purpose to let you have the experience in case it happens out in the real world.	[麥因斯]\n一般人在不知情的狀況下中毒，都會不好意思承認。我是故意這麼做，讓你先體驗一下，以免在外面真的碰上。
+say	[Mainz]\nUnderstand that I didn't intend to pass my wife's lunchbox as if it was a present. It was just another lesson from the Criatura Academy.	[麥因斯]\n要知道，我可不是想把老婆的便當當成禮物塞給你。這只是克里圖拉學院的另一堂課而已。
+say	[Mainz]\nAs an apology, I would like to inform you of several abnormal statuses you might experience in the Midgard Continent.	[麥因斯]\n為了賠罪，我想告訴你在米德加爾特大陸上可能碰到的幾種異常狀態。
+say	[Mainz]\nDon't decline it! Being ready to learn so speak to me again.	[麥因斯]\n別拒絕啊！準備好要學了就再來跟我說話。
+say	[Mainz]\nAre you here for an explanation about the abnormal statuses? What makes you anxious?	[麥因斯]\n你是來聽異常狀態說明的嗎？哪個讓你擔心？
+menu	<^FF0000Poison^000000>	<^FF0000中毒^000000>
+menu	<^FF0000Stun^000000>	<^FF0000昏迷^000000>
+menu	<^FF0000Sleep^000000>	<^FF0000睡眠^000000>
+menu	<^FF0000Silence ^000000>	<^FF0000沉默 ^000000>
+menu	I have no questions.	我沒有問題了。
+say	[Mainz]\nI'll tell you about <^FF0000Poison^000000>.	[麥因斯]\n我來說明<^FF0000中毒^000000>。
+say	[Mainz]\nWhat else are you anxious about?	[麥因斯]\n還有什麼讓你擔心的？
+say	[Mainz]\nI'll tell you about <^FF0000Stun^000000>.	[麥因斯]\n我來說明<^FF0000昏迷^000000>。
+say	[Mainz]\nI will teach you about <^FF0000Sleep^000000>.	[麥因斯]\n我來教你<^FF0000睡眠^000000>。
+say	[Mainz]\nI will teach you about  <^FF0000 Silence ^000000>.	[麥因斯]\n我來教你<^FF0000 沉默 ^000000>。
+say	[Mainz]\nDo you have any more questions?	[麥因斯]\n還有其他問題嗎？
+say	[Mainz]\nIf you don't have any more questions, would you please have my lunchbox on behalf of me?\nNo?	[麥因斯]\n如果沒有其他問題了，能不能幫我把便當吃掉？\n不要？
+say	[Mainz]\nHaaaaa...\nWhat should I do with this lunchbox?	[麥因斯]\n唉……\n這個便當該怎麼辦才好呢？
+say	[Odd Novice]\nAhaaa~~ sticking at the dispensary.\nPlaying hooky is cool and awesome.	[奇怪的初學者]\n啊哈～～窩在醫務室。\n翹課最酷最棒了。
+say	while XXXXXX, but what are you?\nAre you the same kind of XXXXX?	正在XXXXXX的時候，你又是什麼？\n你也是同一種XXXXX嗎？
+say	[Odd Novice]\nHmmm... you look like you have some talent.\nBeing in a good mood, shall I show you something newfangled?	[奇怪的初學者]\n嗯……你看起來有點天分。\n我現在心情好，要不要給你看點新奇的東西？
+menu	Newfangled?	新奇的東西？
+menu	Who are you..?	你是誰……？
+say	[Odd Novice]\nI may look ordinary to you but I have a newfangled talent.\nNot my fault, if you are shocked at seeing it.	[奇怪的初學者]\n我看起來也許很普通，但我有新奇的才能。\n看了嚇到可不關我的事喔。
+say	[Odd Novice]\nOK. Where should I start?\nFirst, Bash!	[奇怪的初學者]\n好，從哪裡開始呢？\n首先，狂擊！
+say	[Odd Novice]\nHehehe.. Surprised?\nI'm just pretending...\nIt's not a real punch.	[奇怪的初學者]\n嘿嘿嘿……嚇到了吧？\n我只是做做樣子……\n不是真的打你啦。
+say	[Odd Novice]\nLooks like you were surprised!	[奇怪的初學者]\n看來你嚇了一跳！
+say	[Odd Novice]\nJust keep calm\nand have a potion\nBut that's not the last of it.	[奇怪的初學者]\n冷靜一點，\n喝瓶藥水吧。\n不過這還沒完喔。
+say	[Odd Novice]\nI have stolen one thread of your hair.\nI don't believe in Voodooism.\nRegard it as your luck.	[奇怪的初學者]\n我偷了你一根頭髮。\n我可不信巫毒術那一套。\n就當你運氣好吧。
+say	[Odd Novice]\nThe last one is a flame, to say the least!\nHow about it? Newfangled.\nIdling away too long,\nAll the skills learnt over your shoulder could be used.	[奇怪的初學者]\n最後一招，說穿了就是火焰！\n怎麼樣？很新奇吧。\n閒晃了這麼久，\n偷學來的技能全都能用喔。
+say	[Odd Novice]\nUgh, all my SP is gone...\nand wasted... I am tired.\nI am going back to rest.\nSo long, Bye-bye~~ Don't bother me anymore.	[奇怪的初學者]\n呃，SP全用光了……\n白白浪費了……好累。\n我要回去休息了。\n再見，掰掰～～別再來煩我了。
+say	[Odd Novice]\nWhat? You, disturbing me.\nGet away from me kid you're botherin' me.	[奇怪的初學者]\n什麼？你在打擾我。\n走開啦小鬼，很煩耶。
+say	[Odd Novice]\nMe? I'm Novice.\nWhat? Strange? You seein' me for the first time?	[奇怪的初學者]\n我？我是初學者。\n什麼？很奇怪？你第一次看到我嗎？
+say	[Odd Novice]\nIf I look shabby, you should go find a mirror.\nYou and I are wearing the same thing pal.	[奇怪的初學者]\n要是覺得我很寒酸，你最好去照照鏡子。\n老兄，我們穿的可是一模一樣喔。
+say	[Odd Novice]\nI'm what you call a Novice of all Novices.\nA Jack of all trades but a master of none.	[奇怪的初學者]\n我就是所謂初學者中的初學者。\n樣樣通，樣樣鬆。
+say	[Odd Novice]\nIf you don't graduate from school and hang around and only mimic other's lifesstyles you'll end up like me.	[奇怪的初學者]\n要是不從學校畢業，整天閒晃，只會模仿別人的生活方式，你就會變得跟我一樣。
+say	[Odd Novice]\nGenius and idiot has a paper thin difference.\nThose of versatility but of no special capability, that is the Super Novice.\nThat's what everyone calls us.	[奇怪的初學者]\n天才和白痴只有一線之隔。\n什麼都會一點卻沒有專長，那就是超級初學者。\n大家都是這麼叫我們的。
+say	[Odd Novice]\nA rose by any other name...\nI am what I am. A Super Novice!	[奇怪的初學者]\n名字只是個稱呼……\n我就是我。超級初學者！
+say	[Odd Novice]\nYou, talking like this, why don't you go and change your job already instead of hanging around here?\nHmm, did you want to be like me maybe?	[奇怪的初學者]\n你在這裡跟我說這些，怎麼不乾脆去轉職，還在這裡晃？\n嗯，難道你想變得跟我一樣？
+say	[Odd Novice]\nAha~ If you want all the different skills...	[奇怪的初學者]\n啊哈～如果你想要各式各樣的技能……
+say	[Odd Novice]\nIf you do like I do, then you will be a great Super Novice.	[奇怪的初學者]\n照我這樣做，你就能成為了不起的超級初學者。
+say	[Odd Novice]\nHmmm. Dirty mouth!\nWhen I was at your age,\nIf I recklessly spoke like you, I was dragged to the backside mountain, and then...	[奇怪的初學者]\n嗯，嘴巴真壞！\n我像你這個年紀的時候，\n要是敢像你這樣亂說話，就會被拖到後山，然後……
+say	[Odd Novice]\nOK... that's enough..\nNow I am in a good mood?\nWhen I am using good words,\ngo away silently, yes?	[奇怪的初學者]\n好啦……夠了……\n我現在心情好嗎？\n趁我還好好說話的時候，\n安靜地走開，好嗎？
+say	[Odd Novice]\nAre you idling around at school?\nI don't need to tell you about it.\nIf you are loafing around here,\nOnce grown up, you will be a man like me.\nScary, isn't it?	[奇怪的初學者]\n你在學校混日子嗎？\n這不用我說吧。\n要是你在這裡遊手好閒，\n長大後就會變成我這樣的人。\n很可怕吧？
+say	[Odd Novice]\nI know, I know, before we are found by a teacher or even worse the principal.\nGo away, gooooooawaaaaaayyyyyyyyy~	[奇怪的初學者]\n我知道、我知道，趁還沒被老師、甚至是校長發現之前。\n快走開，快——走——開——～
+say	[Odd Novice]\nWell,\nWhat am I doing?\nI became like this, in the blink of an eye.	[奇怪的初學者]\n唉，\n我到底在幹嘛？\n一眨眼就變成這副德性了。
+say	[Odd Novice]\nBy nature, I had a great dream...\nHaaaa~~ Because I dreamt of too many things to do?	[奇怪的初學者]\n我本來也懷抱著遠大的夢想……\n唉～～是因為想做的事太多了嗎？
+say	[Odd Novice]\nYes, yes, take your way...\nI am the Novice of pride and loneliness.\nI can enjoy myself.	[奇怪的初學者]\n好啦好啦，你走你的路吧……\n我是驕傲又孤獨的初學者。\n我自己也能玩得很開心。
+say	- Quest cannot be continued due to your overfilled inventory. -	- 物品欄太滿，無法繼續任務。 -
+say	[Shop Helper Leonie]\nHow are you doing with your basic studies?\nYou need to learn about the shop information.	[商店服務員雷歐尼]\n基礎課程學得怎麼樣？\n你得學學商店的相關知識。
+menu	I'm doing fine myself!	我自己學得很好！
+menu	Ok I'll listen!	好，我聽！
+say	[Shop Helper Leonie]\nIf you listen carefully, I will give you a souvenir.	[商店服務員雷歐尼]\n好好聽的話，我會送你一份紀念品。
+say	[Shop Helper Leonie]\nWise choise.\nMidgard has many shops and many variety of currencies.\nSo you need to listen to me well to use them accordingly.	[商店服務員雷歐尼]\n明智的選擇。\n米德加爾特有很多商店，貨幣也有很多種。\n所以你要好好聽我說，才能用對地方。
+say	[Shop Helper Leonie]\nLet's start.	[商店服務員雷歐尼]\n開始吧。
+say	[Shop Helper Leonie]\nOk 1 ^0000ffRed Potion^000000.\nFor now on you can use them at a field in a dungeon.\nAs a reward I'll give you a couple of ^ff0000Fly Wing^000000s.	[商店服務員雷歐尼]\n好，1瓶^0000ff紅色藥水^000000。\n之後你可以在原野或地下城使用。\n作為獎勵，我給你幾個^ff0000蒼蠅翅膀^000000。
+say	[Shop Helper Leonie]\nGo to the shop and buy one ^0000ffRed Potion^000000 and bring it back.\nYou have that much money, right?	[商店服務員雷歐尼]\n去商店買1瓶^0000ff紅色藥水^000000帶回來。\n你應該有這點錢吧？
+say	[Shop Helper Leonie]\nIf not, go hunt monsters in the vicnity and then when you sell their loot you should make enough money.	[商店服務員雷歐尼]\n沒有的話，就去附近狩獵魔物，把掉落的東西賣掉，應該就能賺到足夠的錢。
+menu	I will do it.	我會去做。
+menu	Question about the shop.	關於商店的問題。
+say	[Shop Helper Leonie]\nLet's go into the next lesson.\nHurry back.	[商店服務員雷歐尼]\n我們進行下一課吧。\n快去快回。
+say	[Shop Helper Leonie]	[商店服務員雷歐尼]
+say	[Shop Helper Leonie]\nWe'll do the next lesson.\nIn your future travels.\nYou will acquire many items in your inventory.	[商店服務員雷歐尼]\n我們來上下一課。\n在往後的旅程中，\n你的物品欄裡會累積很多道具。
+say	[Shop Helper Leonie]\nAmong those items, there will be ones that you can't drop or trade, these are for quests. These are important items but often times you will also find them to be a burden.	[商店服務員雷歐尼]\n這些道具中，有些是不能丟棄或交易的任務道具。雖然很重要，但很多時候也會成為負擔。
+say	[Shop Helper Leonie]\nIn those times, sell what you can to shops in order to decrease your inventory.\nI'll give you an example.\nGo to a shop to unload it.	[商店服務員雷歐尼]\n這種時候，就把能賣的賣給商店，減少物品欄的負擔。\n我給你一個例子。\n去商店把它賣掉吧。
+menu	I don't want to do it.	我不想做。
+say	[Shop Helper Leonie]\nStingy person!	[商店服務員雷歐尼]\n小氣鬼！
+say	[Shop Helper Leonie]\nAbout shop variety.\nYou can buy these items everywhere in the world.\nGo sell one ^ff0000Poor Can^000000 that I gave you to the shop.	[商店服務員雷歐尼]\n關於商店的種類。\n這些道具在世界各地都買得到。\n去把我給你的1個^ff0000報廢罐頭^000000賣給商店。
+say	[Shop Helper Leonie]\nYou went and sold the ^ff0000Poor Can^000000.\nGood work, here's the reward for it.\nThe things I haven't told you, you will learn throughout your travels.	[商店服務員雷歐尼]\n你把^ff0000報廢罐頭^000000賣掉了。\n做得好，這是獎勵。\n我沒告訴你的事，你會在旅途中慢慢學到。
+say	[Shop Helper Leonie]\nYou are now in trial period.\nGo sell the Poor Can and come back after selling it.	[商店服務員雷歐尼]\n你現在還在實習期間。\n去把報廢罐頭賣掉，賣完再回來。
+say	[Shop Helper Leonie]\nAnything else?	[商店服務員雷歐尼]\n還有什麼事嗎？
+menu	Yes, there are lot.	有，還有很多。
+say	[Shop Helper Leonie]\nGoodbye.\nThe things I haven't told you, you will learn throughout your travels.	[商店服務員雷歐尼]\n再見。\n我沒告訴你的事，你會在旅途中慢慢學到。
+say	What would you like to know?	你想知道什麼？
+say	[Shop Helper Leonie]\nYou can buy weapons and armor at various armory merchants in each town.	[商店服務員雷歐尼]\n武器和防具可以在各城鎮的武器防具商人那裡買到。
+say	[Shop Helper Leonie]\nHealing potions and movement consummables can be found at Tool Shops.	[商店服務員雷歐尼]\n恢復藥水和移動用的消耗品可以在道具商店找到。
+say	[Shop Helper Leonie]\nYou'll also find merchants selling items for refining.	[商店服務員雷歐尼]\n也有商人在賣精煉用的道具。
+say	[Shop Helper Leonie]\nSo when you go into a town, try figuring out what shops there are for your benefit.	[商店服務員雷歐尼]\n所以到了一座城鎮，就先弄清楚那裡有哪些對你有用的商店。
+say	[Shop Helper Leonie]\nKafras and most NPC merchants use ^ff0000Zeny^000000 but Malangdo and some of the Ash Vacuum worlds use different types of currency.	[商店服務員雷歐尼]\n卡普拉和大部分的NPC商人都用^ff0000Zeny^000000，不過綿綿島和部分灰燼真空地區使用的是其他種類的貨幣。
+say	[Shop Helper Leonie]\nThey are ^ff0000Silvervine Fruit^000000, ^ff0000Splendide Coins^000000, they can be bought at Cash Shop or acquired through quests. The fruits and coins that are collected this way.	[商店服務員雷歐尼]\n像是^ff0000獼猴桃果實^000000、^ff0000史波浪壯麗硬幣^000000，可以在商城購買或透過任務取得。這樣收集到的果實和硬幣，
+say	[Shop Helper Leonie]\nThey can be exchanged with unique equipments or gears.\nSo, if you have plans to venture out to these areas, be sure to collect them.	[商店服務員雷歐尼]\n可以拿來兌換特殊的裝備。\n所以如果打算去這些地區冒險，記得多收集一些。
+say	[Shop Helper Leonie]\nThe icon on the right side called Cash Shop, if you click on it, whether you're in a town, dungeon, or field, you can still buy items anywhere you want.	[商店服務員雷歐尼]\n點選右側叫做商城的圖示，不管你在城鎮、地下城還是原野，都能隨時隨地購買道具。
+say	[Shop Helper Leonie]\nThe cash you need to buy the items can be charged on the website.	[商店服務員雷歐尼]\n購買道具所需的點數可以在官方網站儲值。
+say	[Shop Helper Leonie]\nLet's do a simple tutorial.\nGo to the shop and buy one ^0000ffRed Potion^000000 and bring it back.\nYou have that much money, right?	[商店服務員雷歐尼]\n我們來做個簡單的教學。\n去商店買1瓶^0000ff紅色藥水^000000帶回來。\n你應該有這點錢吧？
+menu	That's too tedious.	太麻煩了。
+say	[Shop Helper Leonie]\nAre you that lazy?\nI am watching!	[商店服務員雷歐尼]\n你有這麼懶嗎？\n我在看著喔！
+say	[Shop Helper Leonie]\nThat's a relief that you know enough.\nIf you have more questions, please ask me again.	[商店服務員雷歐尼]\n你懂得夠多，我就放心了。\n還有問題的話，再來問我。
+say	[Attribute Expert]\nAre you a new student? Ask me anything if you have questions about atttribute. I am an attribute expert.	[屬性專家]\n你是新生嗎？有關屬性的問題儘管問我。我是屬性專家。
+menu	What are attributes?	屬性是什麼？
+menu	Harmony of attributes	屬性的相剋關係
+menu	Experience of attribute	屬性體驗
+say	[Attribute Expert]\nAll materials in the world have their own attributes.	[屬性專家]\n世上所有的物質都有自己的屬性。
+say	[Attribute Expert]\nThere are many types of attributes. There are 4 elemental attributes ^0D6EF2Water^000000, ^006600Wind^000000, ^FF0000Fire^000000, ^B97246Earth^000000.	[屬性專家]\n屬性有很多種。四大元素屬性是^0D6EF2水^000000、^006600風^000000、^FF0000火^000000、^B97246地^000000。
+say	[Attribute Expert]\nThere are more uncommon ones like... Neutral, Poison, Holy, Dark, Angel, Undead.\nThere are more types than you think right?	[屬性專家]\n比較少見的還有……無、毒、聖、暗、天使、不死。\n種類比你想的還多吧？
+say	[Attribute Expert]\nAll right, here's the question which attribute do we belong to?	[屬性專家]\n好，問題來了，我們屬於哪種屬性？
+menu	Angel	天使
+say	[Attribute Expert]\nCorrect! You are good. Yes we belong to the Neutral attribute.	[屬性專家]\n答對了！你真厲害。沒錯，我們屬於無屬性。
+say	[Attribute Expert]\nDo you think so?\nWe belong to the Neutral.	[屬性專家]\n你是這麼想的嗎？\n我們屬於無屬性喔。
+say	[Attribute Expert]\nThen, why do we need attributes? Maybe you know the answer... right?	[屬性專家]\n那為什麼需要屬性呢？也許你知道答案……對吧？
+say	[Attribute Expert]\nEverything needs to balance with something srong and something weak. So ^3131FFbalance and harmony^000000 comes along all the time.	[屬性專家]\n萬物都需要強弱之間的平衡，所以^3131FF平衡與調和^000000是無時無刻都存在的。
+say	[Attribute Expert]\nBalance and harmony is strongly related to your power as well. So remember well.	[屬性專家]\n平衡與調和也跟你的力量息息相關，要好好記住。
+menu	Etc...	其他……
+menu	I already know	我已經知道了
+say	[Attribute Expert]\n^0D6EF2Water^000000 is stronger than ^FF0000Fire^000000, so they give bonus damage to anything with Fire attribute!\nBut it is weak to ^006600Wind^000000.	[屬性專家]\n^0D6EF2水^000000剋^FF0000火^000000，所以對火屬性的對象會造成額外傷害！\n但是怕^006600風^000000。
+say	[Attribute Expert]\nExamples of monsters with the Water Attribute are Poring and Roda Frog... have you heard of those monsters?	[屬性專家]\n水屬性的魔物有波利和羅達蛙……聽過這些魔物嗎？
+say	[Attribute Expert]\n^FF0000Fire^000000 is stronger than ^B97246Earth^000000, so they give bonus damage to anything with Earth attribute!\nExamples of monsters with the Fire Attribute are Drops and Picky.	[屬性專家]\n^FF0000火^000000剋^B97246地^000000，所以對地屬性的對象會造成額外傷害！\n火屬性的魔物有土波利和小雞。
+say	[Attribute Expert]\nExamples of monsters with the Fire Attribute are Drops and Picky.	[屬性專家]\n火屬性的魔物有土波利和小雞。
+say	[Attribute Expert]\n^B97246Earth^000000 is stronger than  ^006600Wind^000000, so they give bonus damage to anything with Wind attribute!\nBut it is weak to ^FF0000Fire^000000.	[屬性專家]\n^B97246地^000000剋^006600風^000000，所以對風屬性的對象會造成額外傷害！\n但是怕^FF0000火^000000。
+say	[Attribute Expert]\nExamples of monsters with the Earth Attribute are Pupa and Fabre.	[屬性專家]\n地屬性的魔物有蟲蛹和綠棉蟲。
+say	[Attribute Expert]\n^006600Wind^000000 is stronger than ^0D6EF2Water^000000, so they give bonus damage to anything with Water attribute!\nBut it is weak to ^B97246Earth^000000.	[屬性專家]\n^006600風^000000剋^0D6EF2水^000000，所以對水屬性的對象會造成額外傷害！\n但是怕^B97246地^000000。
+say	[Attribute Expert]\nExamples of monsters with the Wind Attribute are ChonChon and Hornet.	[屬性專家]\n風屬性的魔物有蒼蠅和蜂兵。
+say	[Attribute Expert]\n^3131FFPoison^000000 is stronger than Fire, Wind, and Earth, but weak at Undead attribute.	[屬性專家]\n^3131FF毒^000000剋火、風、地，但是怕不死屬性。
+say	[Attribute Expert]\nIt is important.. Isn't it?	[屬性專家]\n這很重要……對吧？
+say	[Attribute Expert]\nDo you want to experience an attribute?	[屬性專家]\n想體驗一下屬性嗎？
+say	[Attribute Expert]\nAll right, do you see those ^3131FFFire Eggs^000000 over there?\nGo over there and smack one of them.\nDon't worry about destroying it either.	[屬性專家]\n好，看到那邊的^3131FF火焰蛋^000000了嗎？\n過去打一個看看。\n打壞了也沒關係。
+say	[Attribute Expert]\nHow is it? Have you ever attacked to Fire Eggs?	[屬性專家]\n怎麼樣？攻擊過火焰蛋了嗎？
+say	[Attribute Expert]\nHow much damage did you give?	[屬性專家]\n你打出了多少傷害？
+say	[Attribute Expert]\nOh man, {*}! Are you even trying?\nYou're barely hitting it.	[屬性專家]\n我說{*}啊！你有認真打嗎？\n根本沒打出什麼傷害嘛。
+say	[Attribute Expert]\nYou are good I guess...	[屬性專家]\n看來你打得還不錯……
+say	[Attribute Expert]\nBut wait that's impossible.	[屬性專家]\n等等，這不可能啊。
+say	[Attribute Expert]\nAll right. Class is over.	[屬性專家]\n好，下課。
+say	[Attribute Expert]\nI am not sure if you remember monsters with ^FF0000Fire^000000 are weak against ^0D6EF2Water^000000.	[屬性專家]\n不曉得你記不記得，^FF0000火^000000屬性的魔物怕^0D6EF2水^000000。
+say	[Attribute Expert]\nI will give the ^0D6EF2Water^000000 attribute to you as a present.\nIf you attack the Fire Eggs again you should do more damage now.	[屬性專家]\n我送你^0D6EF2水^000000屬性當禮物。\n再去攻擊火焰蛋，應該就能打出更多傷害了。
+say	[Attribute Expert]\nThere is only one more chance!\nHurry up, the attribute magic will be gone if you take more time thanks for joining to my class.	[屬性專家]\n只剩一次機會了！\n快點，拖太久屬性魔法就會消失。謝謝你來上我的課。
+say	[Attribute Expert]\nGo and smack those eggs over there.\nThe egg of an ant is strong so don't worry about destroying them too much.	[屬性專家]\n去打那邊的蛋。\n螞蟻蛋很硬，不用太擔心會打壞。
+say	[Attribute Expert]\nThere is nothing I can do. But I will help you anytime if you need.	[屬性專家]\n我也沒辦法了。不過你需要的話，我隨時都會幫你。
+say	[Attribute Expert]\nMagic basically consists of different attribute attacks. There is another way of giving the attribute to your weapon by using skill or item. You will learn more the longer you play. Good luck!	[屬性專家]\n魔法基本上是由各種屬性攻擊組成的。另外也可以用技能或道具賦予武器屬性。玩得越久你就會學到越多。祝你好運！
+say	[Attribute Expert]\nAre you getting interested in the depth of the different attributes?	[屬性專家]\n開始對屬性的奧妙感興趣了嗎？
+say	Why are you carrying so much stuff?\nPut them down and come back.	你怎麼帶了這麼多東西？\n先放下再回來吧。
+say	[Dacquoise]\nWhat an alluring smell!	[塔庫瓦茲]\n多麼誘人的香氣啊！
+say	[Eclaire]\nVarious dishes to stimulate the five senses. Oh, its heaven!	[艾克萊爾]\n各式各樣刺激五感的料理。喔，簡直是天堂！
+say	[Mille Feuille]\nIt's not an accident that you came here!	[覓佩優]\n你會來到這裡絕非偶然！
+say	[Dacquoise]\nWhat's your name stranger?	[塔庫瓦茲]\n陌生人，你叫什麼名字？
+say	[{*}]\n{*}, hello.	[{*}]\n{*}，你好。
+say	[Dacquoise]\nI am Dacquoise, the pupil of the legendary chef of Rune-Midgarts, ^0000cdCharles Orleans^000000.	[塔庫瓦茲]\n我是塔庫瓦茲，盧恩-米德加茲傳奇主廚^0000cd夏羅樂 歐羅萊昂^000000的徒弟。
+say	[Eclaire]\nAnd we are also club members of Sir Orleans' ^0000cdfan club- Loverleans^000000.	[艾克萊爾]\n我們也是歐羅萊昂大人^0000cd粉絲俱樂部「愛萊昂」^000000的會員。
+say	[Mille Feuille]\nOrlean belongs to all of us!	[覓佩優]\n歐羅萊昂大人是屬於大家的！
+say	[Dacquoise]\nAh, what do all the fools of the land eat?	[塔庫瓦茲]\n啊，這片土地上的蠢人們都吃些什麼呢？
+say	[Dacquoise]\nFruits? Of course you can eat it raw, but isn't it art when you see the red strawberries laying on top of a creampie?	[塔庫瓦茲]\n水果？當然可以直接生吃，但鮮紅的草莓擺在奶油派上，那不就是一件藝術品嗎？
+say	[Eclaire]\nBread? Of course you can eat it plain, but can you resist the fantastic harmony of meat and cheese and vegetables in a perfect sandwich?	[艾克萊爾]\n麵包？當然可以直接吃，但你抗拒得了完美三明治裡肉、起司和蔬菜的絕妙搭配嗎？
+say	[Mille Feuille]\nI like the steamed horse feet of Minourus!	[覓佩優]\n我喜歡清蒸米洛斯馬蹄！
+say	[Dacquoise]\nIf you eat a dedicated meal, you can ^0000cdraise a specific stats^000000 and additionally, ^0000cdrecover your health^000000, so what's the reason not to cook?	[塔庫瓦茲]\n吃下用心做的料理，就能^0000cd提升特定能力值^000000，還能^0000cd恢復體力^000000，有什麼理由不下廚呢？
+say	[Eclaire]\nYou, do you want to know more about cooking?	[艾克萊爾]\n你，想多了解料理嗎？
+say	[Mille Feuille]\nWill you exeprience the various spectrums of cooking?	[覓佩優]\n要不要體驗料理的多樣面貌呢？
+menu	I'm not interested, excuse me...	我沒興趣，失陪了……
+menu	Wow! I want to know more!	哇！我想多了解一點！
+say	[Dacquoise]\nReally? Okay then... come back whenever you change your mind.	[塔庫瓦茲]\n真的嗎？好吧……改變主意的話隨時回來。
+say	[Eclaire]\nI have a hunch that you will come back again!	[艾克萊爾]\n我有預感你還會回來的！
+say	[Mille Feuille]\nDon't forget to pound your chest if you choke on sweet potato!	[覓佩優]\n吃地瓜噎到的時候，別忘了捶捶胸口喔！
+say	[Dacquoise]\nOk, we will be kind guides to the journey of cooking!!	[塔庫瓦茲]\n好，我們會當你料理之旅的親切嚮導！！
+say	[Eclaire]\nIt's ok with me, asking me everthing you want to know.	[艾克萊爾]\n想知道什麼儘管問我。
+say	[Mille Feuille]\nKindness is our spice~	[覓佩優]\n親切就是我們的調味料～
+menu	Cooking Benefits	料理的好處
+menu	Cooking Methods	料理的方法
+menu	Actually, I have to go...	其實我得走了……
+say	[Dacquoise]\nAha! You want to know about the benefits of cooking? Cooked meals have two benefits!	[塔庫瓦茲]\n啊哈！你想知道料理的好處嗎？料理有兩大好處！
+say	[Dacquoise]\nFirst, ^0000cdincreased stats!^000000 Baaam!!	[塔庫瓦茲]\n第一，^0000cd提升能力值！^000000碰！！
+say	[Eclaire]\nCooking is divided into 6 catagories. Each will raise up ^0000cdStr, Agi, Vit, Int, Dex, Luk^000000.	[艾克萊爾]\n料理分成6大類，分別能提升^0000cdStr、Agi、Vit、Int、Dex、Luk^000000。
+say	[Mille Feuille]\nThe amount of the stat increase changes depending on the level of cooking.	[覓佩優]\n能力值提升多少，會依料理的等級而不同。
+say	[Dacquoise]\nAnd the next benefit? Babam!	[塔庫瓦茲]\n那第二個好處呢？碰碰！
+say	[Eclaire]\n^0000cdHP and SP recovery^000000 effect!	[艾克萊爾]\n^0000cd恢復HP和SP^000000的效果！
+say	[Mille Feuille]\nThis also differs with cooking levels, and some only recover HP.	[覓佩優]\n這也會依料理等級而不同，有些只能恢復HP。
+say	[Dacquoise]\nHow is it? Sounds yummy right?	[塔庫瓦茲]\n怎麼樣？聽起來很好吃吧？
+say	[Eclaire]\nYour level is too low to experience the effects right now. If you level up more you will experience and cry for the effect of cooking.	[艾克萊爾]\n你現在等級太低，還體驗不到效果。等你等級再高一點，就會感動到為料理的效果流淚。
+say	[Mille Feuille]\nPrepare lace handkerchief.	[覓佩優]\n先準備好蕾絲手帕吧。
+menu	How can I cook?	要怎麼做料理？
+say	[Dacquoise]\nThere you go! Now you seem interested!	[塔庫瓦茲]\n這就對了！你終於有興趣了！
+say	[Dacquoise]\nBut haste is waste in cooking! Proper cooking requires preparation.	[塔庫瓦茲]\n不過料理可是欲速則不達！好的料理需要事前準備。
+say	[Eclaire]\nOnly the one who is well prepared can enter the world of cooking!	[艾克萊爾]\n只有準備周全的人，才能踏入料理的世界！
+say	[Mille Feuille]\nPreparation, it's not hard!	[覓佩優]\n準備一點都不難！
+say	[Dacquoise]\nPreparation can also be split into two stages.	[塔庫瓦茲]\n準備工作也可以分成兩個階段。
+say	[Dacquoise]\nRight, cooking needs some preparation. This can also be divided into two catagories.	[塔庫瓦茲]\n沒錯，料理需要一些準備，這也可以分成兩大類。
+say	[Dacquoise]\nWhat is this? What a waste of time!	[塔庫瓦茲]\n搞什麼？真是浪費時間！
+say	[Eclaire]\nI thought we were going to get more members!	[艾克萊爾]\n我還以為會有新會員加入呢！
+say	[Mille Feuille]\nNever show up again!!	[覓佩優]\n別再出現了！！
+say	[Dacquoise]\nFirst, you need a ^0000cdCookbook.^000000	[塔庫瓦茲]\n首先，你需要一本^0000cd料理書。^000000
+say	[Eclaire]\nLet's say you have a mountain of ingredients, but you don't know what to do with them?	[艾克萊爾]\n假設你有堆積如山的食材，卻不知道該拿它們怎麼辦？
+say	[Mille Feuille]\nThat's when you open the Cookbook.	[覓佩優]\n這時候就要打開料理書。
+say	[Dacquoise]\nYou need a Cookbook to know how to prepare the ingredients for cooking.	[塔庫瓦茲]\n要知道怎麼處理食材，就需要料理書。
+say	[Eclaire]\nSo how can I get these Cookbooks?	[艾克萊爾]\n那要怎麼取得料理書呢？
+say	[Mille Feuille]\nCookbook can be earned ^0000cdthrough Quest^000000s or can be found by hunting ^0000cdmonster^000000s.	[覓佩優]\n料理書可以^0000cd透過任務^000000取得，或是在狩獵^0000cd魔物^000000時找到。
+say	[Dacquoise]\nAfter getting the Cookbook, next preperation is!\nThe ^0000cdingredients!^000000.	[塔庫瓦茲]\n拿到料理書之後，接下來要準備的是！\n^0000cd食材！^000000。
+say	[Eclaire]\nYou can't cook without ingredients! Even a novice knows that!	[艾克萊爾]\n沒有食材就做不了料理！連初學者都知道！
+say	[Mille Feuille]\nYou can get ingredients by beating or smashing ^0000cdmonster^000000 or you can buy them from a ^0000cdCooking Ingredient Merchant^000000.	[覓佩優]\n食材可以打倒^0000cd魔物^000000取得，也可以向^0000cd料理食材商人^000000購買。
+say	[Dacquoise]\nCooking requires some preparation but the benefits are well worth it.	[塔庫瓦茲]\n料理雖然需要一些準備，但好處絕對值得。
+say	[Dacquoise]\nAnd one thing to remember, there is ^0000cda potential to fail in cooking^000000.  Be careful as it depends on your cookwares and cooking level.	[塔庫瓦茲]\n還有一點要記住，^0000cd料理有可能會失敗^000000。成功率取決於料理器具和料理等級，要小心喔。
+menu	I want to cook!	我想做料理！
+say	[Dacquoise]\nThat's the spirit! Let's cook for real!\nGet prepared and come back!	[塔庫瓦茲]\n就是要有這種精神！我們來真的做料理吧！\n準備好再回來！
+say	[Eclaire]\nWe are not responsible even if it fails!	[艾克萊爾]\n就算失敗了我們也不負責喔！
+say	[Dacquoise]\nDid you bring them all?	[塔庫瓦茲]\n都帶來了嗎？
+menu	Yes! I did!	對！我帶來了！
+menu	No, I gave up.	沒有，我放棄了。
+say	[Dacquoise]\nI used my valuable time to introduce the cooking world to you.\nThen you just give up?	[塔庫瓦茲]\n我花了寶貴的時間為你介紹料理的世界，\n結果你就這樣放棄了？
+say	[Eclaire]\nYou have insulted us!	[艾克萊爾]\n你侮辱了我們！
+say	[Mille Feuille]\nCome back again, if you want to learn later~ I guess...	[覓佩優]\n以後想學再來吧～大概吧……
+say	[Dacquoise]\nCan I have a look?	[塔庫瓦茲]\n我可以看看嗎？
+say	[Dacquoise]\nYou brough what I need! Okay, then I will cook for you as I promised.\nTime to move like greased lightning!!!!	[塔庫瓦茲]\n你把我要的東西帶來了！好，那我就照約定為你做料理。\n要用閃電般的速度上工了！！！！
+say	[Eclaire]\nGo hunting after eating this. You will feel your power enhanced.	[艾克萊爾]\n吃完這個再去打獵，你會感覺到力量變強了。
+say	[Mille Feuille]\nIf you really want to cook, go and see ^0000ffSir. Charles Orleans at the basement of Prontera castle^000000!!\nKya... Sir Orleans!!	[覓佩優]\n如果真的想學料理，就去^0000ff普隆德拉城地下室找夏羅樂 歐羅萊昂大人^000000！！\n呀……歐羅萊昂大人！！
+say	[Eclaire]\nTry this. It will make you run like you are a flying bee.	[艾克萊爾]\n吃吃看這個。會讓你跑得像飛舞的蜜蜂一樣快。
+say	[Mille Feuille]\nIf you really want to cook, go and see ^0000ffSir. Charles Orleans at the basement of Prontera castle^000000!! You must be attracted by him!!	[覓佩優]\n如果真的想學料理，就去^0000ff普隆德拉城地下室找夏羅樂 歐羅萊昂大人^000000！！你一定會被他迷倒的！！
+say	[Eclaire]\nCan you feel unknown power coursing through your veins? You're eating it!	[艾克萊爾]\n感覺到一股未知的力量在血管裡奔流了嗎？這就是你吃下去的東西！
+say	[Mille Feuille]\nIf you are really curious about the cooking, go seek Sir. Charles Orleans at the basement of Prontera Castle.	[覓佩優]\n如果真的對料理很好奇，就去普隆德拉城地下室找夏羅樂 歐羅萊昂大人吧。
+say	[Eclaire]\nIf you eat this. You will never miss your target!\nIn fact, never miss the target for level 1!	[艾克萊爾]\n吃了這個，你就絕對不會打不中目標！\n其實是對1級的目標絕對不會打偏啦！
+say	[Mille Feuille]\nGo and see Sir. Charles Orleans at the basement of Prontera castle!!\nYou can learn real cooking from him!	[覓佩優]\n去普隆德拉城地下室找夏羅樂 歐羅萊昂大人！！\n你可以跟他學到真正的料理！
+say	[Dacquoise]\nWhat do you want me to do without ingredients? Go and get them myself?	[塔庫瓦茲]\n沒有食材你要我怎麼辦？要我自己去找嗎？
+say	[Dacquoise]\nYou came back to me again because you want to cook, right?	[塔庫瓦茲]\n你又回來找我，是因為想做料理吧？
+say	[Eclaire]\nSo what do you want to cook?	[艾克萊爾]\n那你想做什麼料理？
+say	[Mille Feuille]\nOh? That kid is back again. {*} right? So what do you want?	[覓佩優]\n喔？那孩子又回來了。是{*}對吧？你想要什麼？
+say	[Dacquoise]\nAre you ready? Then making is believing! Let's cook!	[塔庫瓦茲]\n準備好了嗎？那就做中學吧！來做料理！
+say	[Eclaire]\nFor this demonstration the duration of the cooking will be shortened.	[艾克萊爾]\n這次示範會縮短料理的時間。
+say	[Mille Feuille]\nThe cooking we are about to show you requires a recipe and cooking equipment but it is difficult for novices so I will cook for you.	[覓佩優]\n我們要示範的料理需要食譜和料理器具，但對初學者來說太難了，所以我來幫你做。
+say	[Dacquoise]\nWhy are you saying you will make them?	[塔庫瓦茲]\n你為什麼說你要做？
+say	[Mille Feuille]\nAh, Why not?	[覓佩優]\n啊，為什麼不行？
+say	[Dacquoise]\nI am the leader of this flame cooking trio chefs!	[塔庫瓦茲]\n我可是這個火焰料理三人組的隊長！
+say	[Eclaire]\nWhat?!! When was that decided?	[艾克萊爾]\n什麼？！什麼時候決定的？
+say	[Dacquoise]\nIs there anyone who is older than me?	[塔庫瓦茲]\n有人比我年紀大嗎？
+say	[Eclaire]\nAge! There is nothing I can do with it.	[艾克萊爾]\n年紀！這我就沒辦法了。
+say	[Mille Feuille]\nJust because you're one year older, you want to automatically be rejected. Anyone have an objection?	[覓佩優]\n只不過大了一歲，就想自動當上隊長。有人反對嗎？
+say	[Dacquoise]\nQuiet!	[塔庫瓦茲]\n安靜！
+say	[Dacquoise]\nSo what do you want to make? Int and Luk meals would have no benefit to you, so I prepared the other 4 foods.	[塔庫瓦茲]\n那你想做什麼？Int和Luk料理對你沒什麼用，所以我準備了另外4種料理。
+menu	Fragrant Herb Mix	香拌藥草
+menu	Mixed Shabu Shabu	綜合火鍋
+menu	Golden Apple Roast	金黃烤蘋果
+say	[Dacquoise]\n^0000cdFragrant Herb Mix^000000. It increases ^0000cdStr^000000.	[塔庫瓦茲]\n^0000cd香拌藥草^000000，能提升^0000cdStr^000000。
+say	[Equazu]\nIt's usually eaten by people of strength.	[艾克萊爾]\n通常是講究力量的人在吃的。
+say	[Mille Feuille]\nIngredients- ^0000cd1 Clover, 1 Green Herb, 1 Red Herb^000000.	[覓佩優]\n材料是^0000cd三葉幸運草1個、綠色藥草1個、紅色藥草1個^000000。
+say	[Dacquoise]\nClover and the Red Herb are dropped by Lunatic or Fabre monsters wandering everywhere on the field outside Izlude.	[塔庫瓦茲]\n三葉幸運草和紅色藥草，打倒依斯魯得島外原野上到處遊蕩的瘋兔或綠棉蟲就能取得。
+say	[Eclaire]\nGreen Herbs are dropped by Fabres.	[艾克萊爾]\n綠色藥草是綠棉蟲掉的。
+say	[Mille Feuille]\nWe can cook once you bring all the ingredients.	[覓佩優]\n材料都帶來之後，我們就能做料理了。
+say	[Dacquoise]\nCrunchy Salad. This I really like. You know your cooking.	[塔庫瓦茲]\n清脆沙拉。這個我很喜歡。你很懂料理嘛。
+say	[Eclaire]\nCrunchy Salad increases ^0000cdAgi^000000. Good for fast attacks and avoiding damage from monsters.	[艾克萊爾]\n清脆沙拉能提升^0000cdAgi^000000，適合快速攻擊和閃避魔物的攻擊。
+say	[Mille Feuille]\nIngredients are ^0000cd1 Apple & 2 Carrots^000000.	[覓佩優]\n材料是^0000cd蘋果1個和紅蘿蔔2個^000000。
+say	[Dacquoise]\nApples are dropped by Porings bouncing around the field outside of Izlude.	[塔庫瓦茲]\n蘋果是依斯魯得島外原野上蹦蹦跳跳的波利掉的。
+say	[Eclaire]\nCarrots are given by Lunatics.	[艾克萊爾]\n紅蘿蔔是瘋兔給的。
+say	[Mille Feuille]\nIf you bring all the ingredients we can cook.	[覓佩優]\n材料都帶來的話，我們就能做料理了。
+say	[Dacquoise]\nScary ^0000cdAnything ShabuShabu!^000000 This raises ^0000cdVit^000000. Even a small portion makes you full.	[塔庫瓦茲]\n恐怖的^0000cd綜合火鍋！^000000能提升^0000cdVit^000000。就算只吃一點點也會很飽。
+say	[Eclaire]\nIf you eat this, you can feel less pain from monsters.	[艾克萊爾]\n吃了這個，被魔物打的時候就沒那麼痛了。
+say	[Mille Feuille]\nIngredients are ^0000cd1 Jellopy, 1 Fluff, 1 Feather^000000.	[覓佩優]\n材料是^0000cd傑勒比結晶1個、毛1個、柔毛1個^000000。
+say	[Dacquoise]\nJellopy are dropped by Porings bouncing around the field of Izlude.	[塔庫瓦茲]\n傑勒比結晶是依斯魯得島原野上蹦蹦跳跳的波利掉的。
+say	[Eclaire]\nFluff can be received from Fabre or Lunatic.	[艾克萊爾]\n毛可以從綠棉蟲或瘋兔身上取得。
+say	[Mille Feuille]\nFeathers are dropped by Lunatics or Fabres.	[覓佩優]\n柔毛是瘋兔或綠棉蟲掉的。
+say	[Dacquoise]\nWhen you bring all the ingredients I'll make them for you.	[塔庫瓦茲]\n材料都帶來的話，我就做給你吃。
+say	[Dacquoise]\n^0000cdGolden Apple Toast~^000000 shiny golden glaze...  It tastes as good as it looks.	[塔庫瓦茲]\n^0000cd金黃烤蘋果～^000000閃亮的金黃色糖衣……吃起來就跟看起來一樣美味。
+say	[Eclaire]\nThis raises ^0000cdDex^000000. It is mainly enjoyed by Archers who want to increase his attacking power or by people to increase their hit rate.	[艾克萊爾]\n這能提升^0000cdDex^000000。主要是想提升攻擊力的弓箭手，或想提高命中率的人愛吃的。
+say	[Mille Feuille]\nIngredients are-^0000cd 1 Apple & 1 Clover^000000.	[覓佩優]\n材料是^0000cd蘋果1個和三葉幸運草1個^000000。
+say	[Dacquoise]\nApple can be found in Porings in the field outside of Izlude.	[塔庫瓦茲]\n蘋果可以從依斯魯得島外原野的波利身上取得。
+say	[Eclaire]\nClovers are dropped by Lunatics or Fabre in the field outside Izlude.	[艾克萊爾]\n三葉幸運草是依斯魯得島外原野的瘋兔或綠棉蟲掉的。
+say	[Mille Feuille]\nWhen you bring all the ingredients I'll make them for you.	[覓佩優]\n材料都帶來的話，我就做給你吃。
+say	[Eclaire]\nSteaks not only increase stats but also recover both your HP and SP.	[艾克萊爾]\n牛排不但能提升能力值，還能同時恢復HP和SP。
+say	[Mille Feuille]\nIf you really want to cook, go and see^0000cd Sir. Charles Orleans at the basement of Prontera castle^000000!! You must be attracted by him!!	[覓佩優]\n如果真的想學料理，就去^0000cd普隆德拉城地下室找夏羅樂 歐羅萊昂大人^000000！！你一定會被他迷倒的！！
+say	[Dacquoise]\nLooks like you're no longer a beginner. Are you cooking these days?	[塔庫瓦茲]\n看來你已經不是新手了。最近有在做料理嗎？
+say	[Eclaire]\nIf not why don't we start?	[艾克萊爾]\n沒有的話，要不要開始做呢？
+say	[Mille Feuille]\nSteaks not only increase stats but also recover both your HP and SP.	[覓佩優]\n牛排不但能提升能力值，還能同時恢復HP和SP。
+say	[Flame Cook Trio Chefs]\nIf you really want to cook, go and meet ^0000cdSir. Charles Olreans at the basement of the Prontera castle^000000! You must be attracted by him.	[火焰料理三人組]\n如果真的想學料理，就去見^0000cd普隆德拉城地下室的夏羅樂 歐羅萊昂大人^000000！你一定會被他迷倒的。
+say	[Querrie]\nAre you interested in the beginner's guild?\nI am selling Combination books and kits.	[奎莉]\n對新手公會有興趣嗎？\n我在賣組合書和組合專用工具。
+say	[Querrie]\nTo the Criatura students below level 20, a special sale is going on. Hope you to buy a lot!!!	[奎莉]\n克里圖拉學院基本等級20以下的學生，現在有特價優惠喔。希望你多買一點！！！
+menu	Novice Combination Book	新手物品組合書
+menu	Combination Kit	組合專用工具
+say	[Querrie]\nHave you been treated by the Therapist?\nAt the medical botany class, you may receive a guild book.	[奎莉]\n你給治療師治療過了嗎？\n在藥用植物學的課堂上，可以拿到公會的書喔。
+menu	Ah... is that so?	啊……是這樣嗎？
+menu	I lost it.	我弄丟了。
+say	[Querrie]\nLater, buy a lot of the guild combination kits~~~\nI am selling them at a jaw dropping price to students below base level 20.	[奎莉]\n之後要多買一些公會的組合專用工具喔～～～\n基本等級20以下的學生，我用讓人下巴掉下來的價格賣。
+say	[Querrie]\nSay what?	[奎莉]\n你說什麼？
+say	[Querrie]\nYou mean the combination book.	[奎莉]\n你是說組合書吧。
+say	A book costs you 1000z.	一本書要1000 Zeny。
+menu	Don't buy.	不買。
+say	[Querrie]\nUse it next time.	[奎莉]\n下次再來買吧。
+say	[Querrie]\nHere you are.\nThis book is for the beginners. But it will allow you combine the useful tools together, if you use it correctly.	[奎莉]\n給你。\n這本書是給新手用的。不過只要用得正確，就能把有用的道具組合在一起。
+say	[Querrie]\nThe book price is 1000 zeny.\nYou seem to be short of zeny.	[奎莉]\n這本書要1000 Zeny。\n你的Zeny好像不夠。
+say	[Querrie]\nBreaking news! Special sale for you only!\nOne combination kit only for 30z!\nHow many do you need?	[奎莉]\n大消息！只限你的特價優惠！\n組合專用工具1個只要30 Zeny！\n你需要幾個？
+say	[Querrie]\nNo sales today.\nOne combination kit costs you 500z.\nTell me how many pieces you need?	[奎莉]\n今天沒有特價。\n組合專用工具1個要500 Zeny。\n告訴我你需要幾個？
+say	[Querrie]\nWell, you don't need to buy it now.\nUse it next time.	[奎莉]\n嗯，現在不買也沒關係。\n下次再來買吧。
+say	[Querrie]\nHow many pieces do you need?\nYou can buy up to 99 at once.	[奎莉]\n你需要幾個？\n一次最多可以買99個。
+say	[Querrie]\n{*} combination kits will cost you {*}.... zeny.	[奎莉]\n{*}個組合專用工具，總共是{*}…… Zeny。
+say	You look short of money for that amount.	你的錢好像不夠買這麼多。
+say	Thank you. Come back again.	謝謝惠顧，歡迎再來。
+say	- You have too many items.\n- Clear inventory and try again.	- 你的道具太多了。\n- 請清空物品欄後再試一次。
+say	[Battle Instructor Subino]\nYou shouldn't be like this, you are high enough to change your job.\nI won't stop you even if you stay still...	[戰鬥教官 史必奴]\n你已經可以轉職了，不該還在這裡。\n就算你一直待著我也不會阻止你啦……
+say	[Battle Instructor Subino]\nTry to talk to ^ff0000each job instructor^000000 on the 2nd floor of the Academy if you aren't sure what job you want still.	[戰鬥教官 史必奴]\n如果還不確定想轉什麼職業，可以去學院2樓跟^ff0000各職業的訓練官^000000聊聊。
+say	[Battle Instructor Subino]\nWelcome!\nI am ^ff0000Battle Instructor Subino^000000.\nI ^ff0000provice a simple request^000000 to help you to grow up as good a soldier as fast as you can, so look around.	[戰鬥教官 史必奴]\n歡迎！\n我是^ff0000戰鬥教官 史必奴^000000。\n為了幫你盡快成長為優秀的戰士，我會^ff0000提供一些簡單的委託^000000，看看吧。
+menu	Check requests	查看委託
+menu	Warp me to the Field	把我傳送到原野
+menu	The most delicious in the world (1~3)	世上最美味的東西（1～3）
+menu	Carrots are delicious (1~3)	紅蘿蔔真好吃（1～3）
+menu	Fabre rolling clothes (4~6)	綠棉蟲滾滾做衣服（4～6）
+menu	Barrier!! (4~6)	防護罩！！（4～6）
+menu	Buzzing~ (7~10)	嗡嗡嗡～（7～10）
+say	[Battle Instructor Subino]\n^ff0000Poring^000000s are very cute monsters when you see them.	[戰鬥教官 史必奴]\n^ff0000波利^000000是看起來非常可愛的魔物。
+say	[Battle Instructor Subino]\nThey drop Jellopy which are regarded as a main cooking material in Criatura Academy so we always need to hunt Porings.	[戰鬥教官 史必奴]\n牠們會掉落傑勒比結晶，這在克里圖拉學院被視為主要的料理材料，所以我們一直需要狩獵波利。
+say	[Battle Instructor Subino]\n^ff0000Lunatic^000000s are very cute animal that live near Prontera.\nTender...Soft...Very cute... It is very cute........	[戰鬥教官 史必奴]\n^ff0000瘋兔^000000是住在普隆德拉附近非常可愛的動物。\n軟綿綿的……毛茸茸的……超可愛……真的超可愛……
+say	[Battle Instructor Subino]\nIt always bring ^ff0000Carrot^000000s with it, so it is easy to get a delicious carrot by hunting them.	[戰鬥教官 史必奴]\n牠總是帶著^ff0000紅蘿蔔^000000，所以狩獵牠們就能輕鬆拿到好吃的紅蘿蔔。
+say	[Battle Instructor Subino]\nA carrot has lots of fibrous cells and contains vitamin A and carotin so it is good for eyes!	[戰鬥教官 史必奴]\n紅蘿蔔富含纖維，還有維他命A和胡蘿蔔素，對眼睛很好！
+say	[Battle Instructor Subino]\n^ff0000Fabre^000000 is the most common bug which is usually seen in Rune-Midgarts Kingdom..\nIt is a worm but it is very popular because it looks cute.	[戰鬥教官 史必奴]\n^ff0000綠棉蟲^000000是盧恩-米德加茲王國最常見的蟲子。\n雖然是毛毛蟲，但因為長得可愛，所以很受歡迎。
+say	[Battle Instructor Subino]\nMost of the clothes provided by Criatura Academy are made from ^ff0000Fluff^000000 from Fabres. It makes very strong and warm fabric.	[戰鬥教官 史必奴]\n克里圖拉學院發的衣服，大多是用綠棉蟲的^ff0000毛^000000做的，能做出非常堅韌又保暖的布料。
+say	[Battle Instructor Subino]\n^ff0000Pupa^000000 is the intermediate stage of a Fabre before transforming into a Creamy.\nThe process of a larva turning into a buttefly is mysterious.	[戰鬥教官 史必奴]\n^ff0000蟲蛹^000000是綠棉蟲變成克瑞米之前的中間階段。\n幼蟲變成蝴蝶的過程真是神奇。
+say	[Battle Instructor Subino]\nAs a Fabre transforms to a Creamy I hope that all Novices turn to be great adventurers! So ^ff0000Chrysalis^000000.	[戰鬥教官 史必奴]\n就像綠棉蟲變成克瑞米一樣，希望所有初學者都能成為了不起的冒險家！所以要收集^ff0000蛹殼^000000。
+say	[Battle Instructor Subino]\n^ff0000Hornet^000000s are a group of bees that live near Prontera under control of the Queen bee Mistress.\nNot aggressive... They only attack with their stingers when they are in danger.	[戰鬥教官 史必奴]\n^ff0000蜂兵^000000是住在普隆德拉附近、受蜂后統治的蜂群。\n牠們不主動攻擊……只有在遇到危險時才會用螫針攻擊。
+say	[Battle Instructor Subino]\nThere is a study about using the poison extracted from their stingers to make an antidote in Criatura Academy.	[戰鬥教官 史必奴]\n克里圖拉學院正在研究用牠們螫針萃取出來的毒製作解毒劑。
+say	[Battle Instructor Subino]\nYou don't seem to be interested.\nCome back again if you change your mind.	[戰鬥教官 史必奴]\n你好像沒什麼興趣。\n改變主意的話再來吧。
+say	[Battle Instructor Subino]\nOk, I'll send you to the West field of Izlude.\nBe sure you know how to get back.	[戰鬥教官 史必奴]\n好，我把你送到依斯魯得島西邊的原野。\n記得要知道怎麼回來喔。
+say	[Battle Instructor Subino]\nYou didn't register with the ^ff0000Criatura Academy^000000 yet?\nIt requires a simple procedure so go and register.\nYou can register at the ^ff0000information center of academy^000000.	[戰鬥教官 史必奴]\n你還沒在^ff0000克里圖拉學院^000000登記嗎？\n手續很簡單，快去登記吧。\n可以在^ff0000學院的服務台^000000登記。
+say	[Battle Instructor Subino]\nYou don't seem to need my help.\nYou'd better look around somewhere else or go to the wider world.	[戰鬥教官 史必奴]\n你好像不需要我的幫忙。\n最好去別的地方看看，或是到更廣闊的世界去。
+say	[Battle Instructor Subino]\nVisit the ^ff0000support of the class guild (Lv. 10~20) or check out the Eden Group (Lv. 15~100)^000000.	[戰鬥教官 史必奴]\n可以去找^ff0000各職業公會的支援（Lv. 10～20），或是看看伊甸園（Lv. 15～100）^000000。
+say	[Battle Instructor Subino]\n^ff0000Ask the staff of each job on the second floor about the location of each class guild^000000 and you will find the ^ff0000Eden Group Headquarters^000000 where you can find easy hunt quests.	[戰鬥教官 史必奴]\n^ff0000各職業公會的位置可以去問2樓的各職業人員^000000，另外也可以找到^ff0000伊甸園總部^000000，那裡有簡單的狩獵任務。
+say	[Battle Instructor Subino]\nIt is ^ff0000displayed in the map of right screen^000000, so search for it.\nIf you do not know, then you should get a help from a ^ff0000Town Guide^000000.	[戰鬥教官 史必奴]\n^ff0000畫面右邊的地圖上有標示^000000，找找看吧。\n不知道的話，就請^ff0000城鎮的解說員^000000幫忙。
+menu	Take quest.	接受任務。
+say	[Battle Instructor Subino]	[戰鬥教官 史必奴]
+say	{*}s {*} in ^ff0000West field of Prontera^000000.\n{*}s are difficult to catch for a Novice... But if you gather more Novices, you can do it.	{*}{*}，就在^ff0000普隆德拉西邊原野^000000。\n{*}對初學者來說很難抓……不過多找幾個初學者一起就辦得到。
+say	{*} {*} at the ^ff0000West field of Izlude^000000.\n{*} ^ff0000{*} {*}s^000000 and bring ^ff0000{*} {*}^000000.\nYou can check received quests by pressing ^ff0000Alt + U^000000.	{*}{*}，就在^ff0000依斯魯得島西邊原野^000000。\n去{*}^ff0000{*}隻{*}^000000，帶回^ff0000{*}個{*}^000000。\n按^ff0000Alt + U^000000可以查看接受的任務。
+menu	Give up on the quest.	放棄任務。
+say	[Battle Instructor Subino]\nWill you really give up on the quest?	[戰鬥教官 史必奴]\n真的要放棄任務嗎？
+menu	Give up for sure.	確定放棄。
+say	[Battle Instructor Subino]\nYou can challenge the quest as long as you need my help so come to me anytime.	[戰鬥教官 史必奴]\n只要你還需要我的幫忙，隨時都可以來挑戰任務。
+say	[Battle Instructor Subino]\nYou don't have enough ^ff0000{*}^000000.\nDo better!	[戰鬥教官 史必奴]\n你的^ff0000{*}^000000不夠。\n再加把勁！
+menu	Yes, give up.	對，放棄。
+say	[Battle Instructor Subino]\nWow..!!\nWell done!!	[戰鬥教官 史必奴]\n哇……！！\n做得好！！
+say	[Adept Adventurer]\nAny questions about getting a monster to become a pet?	[老練的冒險家]\n對於讓魔物變成寵物有什麼問題嗎？
+menu	Taming a monster	捕捉魔物
+menu	Hatching the egg	孵化寵物蛋
+menu	Monitoring pet's status	查看寵物狀態
+menu	Feeding	餵食
+menu	Performances	表演
+menu	Removing the accessory	卸下飾品
+menu	Transforming back to egg	變回寵物蛋
+say	[Adept Adventurer]\nOnly some monsters can become pets and they all have different things to tame them.	[老練的冒險家]\n只有部分魔物能成為寵物，而且每種的捕捉方法都不一樣。
+say	[Adept Adventurer]\nEach monster that can be tamed requires a specific ^3131FFtaming item^000000.	[老練的冒險家]\n每種能捕捉的魔物，都需要特定的^3131FF捕捉道具^000000。
+say	[Adept Adventurer]\nTo begin taming,\n^3131FFdouble click^000000 the taming item in your inventory and select which monster to tame.	[老練的冒險家]\n要開始捕捉時，\n在物品欄裡的捕捉道具上^3131FF點兩下^000000，再選擇要捕捉的魔物。
+say	[Adept Adventurer]\nPress ^3131FFClick^000000 in the center of the pop-up slot machine to tame the monster..	[老練的冒險家]\n按下跳出來的拉霸機中間的^3131FF按鈕^000000，就能捕捉魔物。
+say	[Adept Adventurer]\nIf successful, the monster will be tranformed into an egg!	[老練的冒險家]\n成功的話，魔物就會變成一顆蛋！
+say	[Adept Adventurer]\nHatching requires you to have a ^3131FF<Pet Incubator>^000000 to awaken a monster in the egg.	[老練的冒險家]\n要孵化的話，需要用^3131FF<攜帶用孵蛋器>^000000喚醒蛋裡的魔物。
+say	[Adept Adventurer]\nMost towns have a ^3131FF<Pet Groomer>^000000 where you can buy the ^3131FF<Pet Incubator>^000000.\nAsk the town guide for the location of the Pet Groomer if you can't find them.	[老練的冒險家]\n大部分的城鎮都有^3131FF<寵物商人>^000000，可以在那裡買到^3131FF<攜帶用孵蛋器>^000000。\n找不到寵物商人的話，就問城鎮的解說員。
+say	[Adept Adventurer]\n^3131FFRight-click^000000 on your pet and select ^3131ffCheck the Pet Status^000000 to check on its status. Or you can press ^3131FF<Alt+J>^000000.	[老練的冒險家]\n在寵物身上^3131FF按右鍵^000000，選擇^3131ff查看寵物狀態^000000就能看到牠的狀態。也可以按^3131FF<Alt+J>^000000。
+say	[Adept Adventurer]\nThis will open up the Status Window. Here you can change the pet's ^3131FFname^000000 as well as check their ^3131FFHunter^000000 and ^3131FFIntimacy^000000.	[老練的冒險家]\n這樣就會打開狀態視窗。在這裡可以幫寵物改^3131FF名字^000000，也能查看牠的^3131FF飽食度^000000和^3131FF親密度^000000。
+say	[Adept Adventurer]\nThere are some special pets that gives special skills when their ^3131FFIntimacy^000000 level becomes Loyal. Most pets start off as shy and time and food changes that.	[老練的冒險家]\n有些特殊的寵物在^3131FF親密度^000000達到忠誠時，會給予特殊技能。大部分寵物一開始都很害羞，時間和食物會改變這一點。
+say	[Adept Adventurer]\n<Pet Food> is normal food for pets but some pets prefer other foods. You should keep enough with you so your pet doesn't get hungry.	[老練的冒險家]\n<寵物飼料>是寵物的一般食物，但有些寵物喜歡別的食物。身上要帶足夠的量，別讓寵物餓肚子。
+say	[Adept Adventurer]\nPets will ^3131FFrun away^000000 if they are too full or too hungry. So make sure you check your pets hunger status frequently!	[老練的冒險家]\n寵物太飽或太餓都會^3131FF逃走^000000。所以要常常確認寵物的飽食度！
+say	[Adept Adventurer]\nSome pets will show a special performance when they are in a good mood.	[老練的冒險家]\n有些寵物心情好的時候會表演特別的動作。
+say	[Adept Adventurer]\nSome pets can even wear accessory items.\n^3131FF<Pet Groomer>^000000 will sell some pet accessory items but some monsters will also drop pet accessory items as well.	[老練的冒險家]\n有些寵物甚至能戴上飾品。\n^3131FF<寵物商人>^000000有賣一些寵物飾品，有些魔物也會掉落寵物飾品。
+say	[Adept Adventurer]\nI think it is better off experiencing more together than transforming back to the eggs?	[老練的冒險家]\n我覺得與其變回蛋，不如多一起累積經驗比較好吧？
+say	[Adept Adventurer]\nCome back again when you have another question.	[老練的冒險家]\n還有其他問題的話再來吧。
+say	[Adventurer's Pet]\nI am hungry~ Feed me first, then let's walk around~	[冒險家的寵物]\n我好餓～先餵我，再一起去散步嘛～
+say	[Adept Adventurer]\nCalm down now, here you go!	[老練的冒險家]\n好啦好啦，冷靜點，給你！
+say	[Adventurer's Pet]\nPhew, it was good. I'm full.	[冒險家的寵物]\n呼，真好吃。我吃飽了。
+menu	A talking monster!	會說話的魔物！
+say	[Adept Adventurer]\nPets make the best companions for lonely journeys...	[老練的冒險家]\n寵物是孤單旅途中最好的夥伴……
+say	[Adept Adventurer]\nOnce it was a dangerous monster, now it is my closest friend. This is my ^3131FFpet^000000 which is called as Debbie Ruchi.	[老練的冒險家]\n牠曾經是危險的魔物，現在卻是我最親密的朋友。這是我的^3131FF寵物^000000，名叫黛比露琪。
+menu	What is a pet?	寵物是什麼？
+say	[Adventurer's Pet]\nYawn~ I am bored to death!	[冒險家的寵物]\n呼啊～我快無聊死了！
+say	[Adept Adventurer]\nWell they're loyal ^3131FFmonster^000000s that stand by your side.	[老練的冒險家]\n嗯，就是會忠心待在你身邊的^3131FF魔物^000000。
+menu	Does it help you fight?	牠會幫你戰鬥嗎？
+say	[Adept Adventurer]\nIt doesn't help me battle but it helps by giving me bonus ^3131FFstats^000000 and other bonus effects.	[老練的冒險家]\n牠不會幫我戰鬥，但會給我額外的^3131FF能力值^000000和其他加成效果。
+say	[Adept Adventurer]\nAll these things are possible when ^3131FFIntimacy^000000 with your pet is very high.	[老練的冒險家]\n這些都要在跟寵物的^3131FF親密度^000000非常高的時候才辦得到。
+say	[Adept Adventurer]\nIntimacy requires a time commitment and a lot of food. Food is the way to any being's loyalty right? ha ha	[老練的冒險家]\n親密度需要花時間培養，還要很多食物。要贏得任何生物的忠誠，靠的就是食物，對吧？哈哈。
+menu	How do I get a pet?	要怎麼得到寵物？
+say	[Adept Adventurer]\nDo you need a pet?	[老練的冒險家]\n你需要寵物嗎？
+say	[Adept Adventurer]\nHmm then let's go to the Academy Gardens together!\nI'll show you how it's done.	[老練的冒險家]\n嗯，那我們一起去學院花園吧！\n我示範給你看。
+say	[Adept Adventurer]\nTalk to me when you are ready to go to the garden!	[老練的冒險家]\n準備好去花園的話就跟我說！
+say	[Adept Adventurer]\nShall we go to the garden of Criatura Academy?	[老練的冒險家]\n要去克里圖拉學院的花園嗎？
+menu	Send me now!	現在就送我過去！
+say	[Adept Adventurer]\nAll right, come this way.	[老練的冒險家]\n好，往這邊走。
+say	[Adept Adventurer]\nIf you want, I will guide you anytime.	[老練的冒險家]\n想去的話，我隨時都可以帶你去。
+say	[Adept Adventurer]\nAny questions about the cute pet?	[老練的冒險家]\n對可愛的寵物有什麼問題嗎？
+say	[Adept Adventurer]\nYou can return to the Academy through the portal to the north.	[老練的冒險家]\n從北邊的傳送點可以回到學院。
+say	[Adept Adventurer]\nWould you look at that...Porings growing in the garden of the closed Criatura Academy like little Jelly Babies.	[老練的冒險家]\n你看那個……封閉的克里圖拉學院花園裡，波利像小軟糖一樣長得到處都是。
+say	[Adept Adventurer]\nNot all monsters in Midgard are our for your blood, just most of them.	[老練的冒險家]\n米德加爾特的魔物並不是全都想取你性命，只是大部分而已。
+say	[Adept Adventurer]\nTake a look at that, looks like that ^3131FFPoring^000000 has something to say to you	[老練的冒險家]\n你看，那隻^3131FF波利^000000好像有話要跟你說。
+say	[Adept Adventurer]\nIf you are confused, Please check the quest status by pressing ^3131FF<Alt+U>^000000 anytime.	[老練的冒險家]\n搞不清楚的話，隨時可以按^3131FF<Alt+U>^000000查看任務狀態。
+menu	How to gain Unripe Apples	怎麼取得青蘋果
+say	[Adept Adventurer]\nYou'd want to go to the Dispensary to learn how to make ^3131FFUnripe Apple^000000s.	[老練的冒險家]\n想學怎麼做^3131FF青蘋果^000000，就去醫務室吧。
+say	[Adept Adventurer]\nOne of the staff there should have a ^3131FFItem compounding book^000000 for novices, ^3131FFHow to make Unripe Apples^000000 is one of the subjects.	[老練的冒險家]\n那裡的職員應該有初學者用的^3131FF物品組合書^000000，其中一個主題就是^3131FF青蘋果的製作方法^000000。
+say	[Adept Adventurer]\nSo you used the taming item on the Little Porings, then they turned into eggs?	[老練的冒險家]\n所以你對寶貝波利用了捕捉道具，牠們就變成蛋了？
+say	[Adept Adventurer]\nHa ha ha, don't fret my pet.\nYou just cleared ^3131FFtaming^000000.	[老練的冒險家]\n哈哈哈，別緊張嘛。\n你剛剛完成了^3131FF捕捉^000000。
+menu	Taming?	捕捉？
+say	[Adept Adventurer]\nYep, it means you are ready to be a friend like me and Debbie Ruchi.	[老練的冒險家]\n沒錯，意思就是你已經可以跟牠成為朋友，就像我和黛比露琪一樣。
+say	[Adept Adventurer]\nThere are lots of different monsters and tames out there.	[老練的冒險家]\n外面有各式各樣的魔物和捕捉方法。
+say	[Adept Adventurer]\nIf you successfully tame it you end up with a little egg.	[老練的冒險家]\n捕捉成功的話，就會得到一顆小小的蛋。
+say	[Adept Adventurer]\nSo congratulations again for passing the test, the friendship test!\nAsk anytime whenever you have a question about cute pets.	[老練的冒險家]\n再次恭喜你通過考驗，友情的考驗！\n對可愛的寵物有任何問題，隨時來問我。
+say	[Adept Adventurer]\nDo you see the shivering poring over there? Go easy on the lil' blighter, okay?	[老練的冒險家]\n看到那邊發抖的波利了嗎？對那個小傢伙溫柔一點，好嗎？
+say	[Adept Adventurer]\nIf you are confused, Please check the quest status by clicking ^3131FF<Alt+U>^000000 anytime.	[老練的冒險家]\n搞不清楚的話，隨時可以按^3131FF<Alt+U>^000000查看任務狀態。
+say	[Poring]\nYou have too many items to continue the quest.	[波利]\n你的道具太多，無法繼續任務。
+say	[Poring]\nOpen inventory with ^3131FFAlt+E^000000 key, if you find unnecessaty items, sell them to ^3131FFmerchant^000000 or put into ^3131FFwarehouse^000000 by using kafra service~.	[波利]\n按^3131FFAlt+E^000000打開物品欄，有不需要的道具就賣給^3131FF商人^000000，或用卡普拉服務放進^3131FF倉庫^000000～。
+say	[Poring]\nHelp me novice...	[波利]\n救救我，初學者……
+say	[Poring]\nDear oh dear...what do we have 'ere?	[波利]\n哎唷喂呀……這是哪位啊？
+menu	Ignore him/it?	不理牠？
+say	[Poring]\nOh dear, oh dear...	[波利]\n哎唷喂呀……
+say	[Poring]\nWot a sad state of affairs.	[波利]\n真是慘兮兮啊。
+say	[Poring]\nThat geeza' ghostring got defeated out in his dungeon and came here to pick on other monsters like me.	[波利]\n那個幽靈波利老兄在自己的地下城被打敗，跑來這裡欺負我們這些魔物。
+say	[Poring]\nI'm too low level to stop 'im, you can hear them cheering now...	[波利]\n我等級太低擋不住牠，你聽，牠們現在還在歡呼咧……
+say	[Ghostring]\nOi you lot! Tell me wot I want to hear!	[幽靈波利]\n喂，你們這些傢伙！說點我愛聽的！
+say	[Unskilled Poring]\nGhostring's the strongest in the world!	[不熟練的波利]\n幽靈波利是世界最強的！
+say	[Ghostring]\nWhat kind of monster I am?	[幽靈波利]\n我是什麼樣的魔物？
+say	[Unskilled Poring]\nGhostring's da Boss!	[不熟練的波利]\n幽靈波利是老大！
+say	[Ghostring]\nBwa ha ha ha~	[幽靈波利]\n哇哈哈哈～
+say	[Poring]\nBleedin' shame...\nLittle Porings takin' up with a git like that and not bein' cute anymore.	[波利]\n真是夭壽……\n寶貝波利們跟那種傢伙混在一起，都不可愛了。
+say	[Poring]\nThe Little Porings aren't bad'uns, they've just not been to the outside world.	[波利]\n寶貝波利們本性不壞，只是沒見過外面的世界。
+say	[Poring]\nIf this keeps up, all of the Porings in Midgard will be under the sway of Ghostring.	[波利]\n再這樣下去，米德加爾特所有的波利都會被幽靈波利控制。
+menu	Can I help you?	我能幫你嗎？
+menu	Too bad.	真可惜。
+say	[Poring]\nOh dear, oh dear.....	[波利]\n哎唷喂呀……
+say	[Poring]\nNow that you mention it sir, I could use some help.	[波利]\n這位大人，經你這麼一說，我還真需要幫忙。
+say	[Unskilled Poring]\nWot's Dat? Onna them Poring's talkin' to a huumie.\nShall we beat him up?	[不熟練的波利]\n那是啥？有隻波利在跟人類講話耶。\n要不要扁他？
+say	[Poring]\nBlimey!\nHelp me! Save me!	[波利]\n天啊！\n救我！救救我！
+menu	What can I do to help?	我能怎麼幫你？

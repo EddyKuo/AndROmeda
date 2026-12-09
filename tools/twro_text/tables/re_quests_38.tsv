@@ -1,0 +1,743 @@
+# source: rathena/npc/re/quests/quests_malaya.txt
+say	[Master of Hunting]\nHmm. The monster the kid saw must be Buwaya. No doubt about it.	[狩獵高手]\n嗯，那孩子看到的魔物一定是寶箱巨鱷，錯不了。
+say	[Master of Hunting]\nI've heard that the wife of the neighbor of my grandfather's uncle on my mom's side was also killed by Buwaya.	[狩獵高手]\n聽說我外婆那邊，我外公的叔叔的鄰居的老婆，也是被寶箱巨鱷害死的。
+say	[Master of Hunting]\nThey say no living thing is left after Buwaya passes by.\nTotoy is one lucky kid. Wow!	[狩獵高手]\n據說寶箱巨鱷經過的地方不會留下任何活口。\n土豆真是個幸運的孩子，哇！
+say	[Master of Hunting]\nBuwaya was inactive for a long time. Wonder if it was hibernating? Hmm.	[狩獵高手]\n寶箱巨鱷已經很久沒有活動了，難道是在冬眠嗎？嗯。
+say	[Master of Hunting]\nNow that I know that a monster like that is out there, I should be cautious, too.\nMust tell the villagers not to go too deep into the woods.	[狩獵高手]\n既然知道外頭有那種魔物，我也得小心才行。\n得告訴村民別走進森林太深的地方。
+say	[Master of Hunting]\nPlease go and tell the Guard Leader that Buwaya is active again.\nI will contact other hunters in the meantime and think of a plan to kill Buwaya.	[狩獵高手]\n請你去告訴警備隊長，寶箱巨鱷又出沒了。\n我這段時間會聯絡其他獵人，想辦法除掉寶箱巨鱷。
+say	- You don't have to collect any more samples. -	－ 已經不需要再收集樣本了。－
+say	- You see something entangled with soil and grass. -	－ 看到某個東西和泥土、雜草纏在一起。－
+say	- You are nauseous by the foul smell coming from the samples you are collecting. -	－ 正在收集的樣本發出惡臭，讓你一陣反胃。－
+say	- You slowing and cautiously collect the squashy and slightly warm substance. -	－ 你緩慢又小心地收集那團軟爛、還有點溫熱的東西。－
+say	[{*}]\nIt's warm as a mother's bosom.	[{*}]\n溫暖得就像母親的懷抱。
+say	[Guard Leader]\nWe are busy as hell because of Bangungots servants attacking the hospital.	[警備隊長]\n噩夢死神的手下一直襲擊醫院，我們忙得要命。
+say	[Guard Leader]\nWe are doing our best in securing the safety of our village so please enjoy your stay in Port Malaya.	[警備隊長]\n我們正盡全力守護村子的安全，請在馬來港好好享受旅程吧。
+menu	Tell him about Buwaya.	告訴他寶箱巨鱷的事。
+menu	Done with conversation.	結束對話。
+say	[Guard Leader]\nBuwaya? The merciless creature is back?	[警備隊長]\n寶箱巨鱷？那隻殘暴的怪物又回來了？
+say	[Guard Leader]\nThat's bad news. We are already short-handed by assigning everyone to fight off Bangungot.	[警備隊長]\n這可是壞消息。為了對付噩夢死神，我們已經把所有人手都派出去了。
+say	[Guard Leader]\nAnd villagers need to go to the woods to collect fruits and vegetables.	[警備隊長]\n而且村民還得進森林採水果和蔬菜。
+say	[Guard Leader]\nHmm... will you be able to help Port Malaya?	[警備隊長]\n嗯……你能幫幫馬來港嗎？
+menu	I'm pretty busy myself.	我自己也很忙。
+say	[Guard Leader]\nReally? That's no good. All the lives of the villagers will be at stake if we don't do something. How can a youth like you be so heartless. Are all outsiders like you? Hmph! Can't trust young people these days. Hmph.	[警備隊長]\n真的嗎？那可不妙。不想點辦法的話，全村人的性命都會有危險。年紀輕輕怎麼這麼冷漠？外地人都像你這樣嗎？哼！現在的年輕人真靠不住。哼。
+say	[Guard Leader]\nI knew I could count on you.	[警備隊長]\n我就知道可以靠你。
+say	[Guard Leader]\nGood. I will trust you.\nI need to know where Buwaya will likely appear in order to secure villagers living area.\nGuess Buwayas nest will be the best bet.	[警備隊長]\n很好，我相信你。\n為了保護村民的生活區域，我得知道寶箱巨鱷可能會在哪裡出沒。\n我猜寶箱巨鱷的巢穴是最有可能的地方。
+say	[Guard Leader]\n^3131FFShoot a smoke bomb^000000 once you reach the area.\nThen we will run to where the smoke bomb was shot.	[警備隊長]\n到了那裡就^3131FF發射煙霧彈^000000。\n我們會往煙霧彈發射的地方趕過去。
+say	[Guard Leader]\nThen take care and good luck.	[警備隊長]\n那麼請多保重，祝你好運。
+say	[{*}]\nLet's first bring Ed to Totoy.	[{*}]\n先把艾德帶去給土豆吧。
+say	[Guard Leader]\nThe Guard Leader gave you the location of Buwaya's cave.\nThis can't be happening.	[警備隊長]\n警備隊長說出了寶箱巨鱷洞穴的位置。\n怎麼會這樣。
+say	[Guard Leader]\nI'm way out of men to assign to the Buwaya situation but well have to do something with what we got.	[警備隊長]\n我已經沒有多餘的人手能派去處理寶箱巨鱷了，不過還是得用現有的人想辦法。
+say	[Guard Leader]\nHere, this is a symbol of our gratitude.\nIf you would like to help with Buwaya again, please look for me.\nHope you have a great journey.	[警備隊長]\n來，這是我們的一點謝意。\n如果還想幫忙對付寶箱巨鱷，請再來找我。\n祝你旅途愉快。
+say	[Guard Leader]\nHear Buwaya appeared from the depth of the Forest.\nAs everyone knows, all our manpower is dispatched to handle Bangungots servants attacking the hospital recently.	[警備隊長]\n聽說寶箱巨鱷從森林深處出現了。\n大家都知道，最近噩夢死神的手下一直襲擊醫院，我們所有人手都派去應付了。
+say	[Guard Leader]\nThat is why we have no choice but to ask an outsider to help eliminate Buwaya.\nThey say Buwaya is a very strong and ugly monster with two heads.\nWill you help us defeat Buwaya?	[警備隊長]\n所以我們只好請外地人幫忙消滅寶箱巨鱷。\n據說寶箱巨鱷是長著兩顆頭、非常強大又醜陋的魔物。\n你願意幫我們打倒寶箱巨鱷嗎？
+say	[Guard Leader]\nBuwaya is known to be a very dangerous monster.\nThere is no shame in rejecting this request.	[警備隊長]\n寶箱巨鱷是出了名的危險魔物。\n拒絕這個請求並不丟臉。
+say	[Guard Leader]\nThis mission will be a dangerous one.\nIf you want to help get rid of Buwaya, you must be prepared.\nCome back once you reach LV 130.	[警備隊長]\n這個任務很危險。\n如果想幫忙除掉寶箱巨鱷，你得先做好準備。\n等你達到 130 等再回來吧。
+say	[Guard Leader]\nAccording to the legend, Buwaya kidnaps people and puts them in the sack on its back and then eats them later.	[警備隊長]\n根據傳說，寶箱巨鱷會把人抓走塞進背上的袋子，之後再吃掉。
+say	[Guard Leader]\nKeep this in mind and be cautious at all times.\nI recommend asking trustful colleagues for help.	[警備隊長]\n請記住這點，隨時保持警覺。\n我建議你找值得信賴的夥伴幫忙。
+say	[Guard Leader]\nHow is it going with the Buwaya situation?	[警備隊長]\n寶箱巨鱷的事情處理得怎麼樣了？
+menu	Still fighting.	還在奮戰中。
+say	[Guard Leader]\nCan't believe you really got rid of Buwaya!\nYou aren't just any ordinary youth, aren't you? People of Port Malaya can now sleep at night.	[警備隊長]\n真不敢相信你真的除掉寶箱巨鱷了！\n你果然不是普通的年輕人吧？馬來港的人們晚上終於能安心睡覺了。
+say	[Guard Leader]\nGood work.	[警備隊長]\n辛苦了。
+say	[Guard Leader]\nI will not stand down until all of Port Malaya, including Baryo Mahiwaga, is safe from Buwaya. Promise to take care of yourself.	[警備隊長]\n在包括巴勒攸在內的整個馬來港都不再受寶箱巨鱷威脅之前，我不會鬆懈。請答應我要好好照顧自己。
+say	Bark bark!!	汪汪！！
+say	[{*}]\nWhy is a dog here?	[{*}]\n這裡怎麼會有狗？
+menu	Look closely at the dog.	仔細看看這隻狗。
+say	[{*}]\nLooks like a lost dog.	[{*}]\n看起來是隻走失的狗。
+say	- Looked real hard at the dirty dog and noticed an old collar on its neck. -	－ 仔細端詳這隻髒兮兮的狗，發現牠脖子上戴著一個舊項圈。－
+say	- The collar says, 'Forever with Totoy'. -	－ 項圈上寫著「永遠和土豆在一起」。－
+say	[{*}]\nSo you are Ed?	[{*}]\n所以你就是艾德？
+say	[Dog]\nBark bark!	[狗]\n汪汪！
+say	[{*}]\nYou didn't get killed by Buwaya. You lucky little dog. Let's go back to your owner.	[{*}]\n你沒被寶箱巨鱷吃掉，真是隻幸運的小狗。我們回你主人那裡吧。
+say	[{*}]\nAh, before we go, do you happen to know where Buwaya's nest is?	[{*}]\n啊，出發前先問一下，你知道寶箱巨鱷的巢穴在哪裡嗎？
+say	[Dog]\nWoof!	[狗]\n汪！
+say	- Ed is one smart dog and understood what you asked him. Ed started to bark towards the north. -	－ 艾德是隻聰明的狗，聽懂了你的問題，開始朝北邊吠叫。－
+say	[{*}]\nBuwaya is over there!\nThen I should shoot the smoke bomb here.	[{*}]\n寶箱巨鱷在那邊！\n那我就在這裡發射煙霧彈吧。
+say	- You take the smoke bomb out of your inventory and shoot towards the sky. -	－ 你從物品欄拿出煙霧彈，朝天空發射。－
+say	^FF0000- Shoook-^000000	^FF0000－ 咻——－^000000
+say	[Guard]\nJob well done!\nSo Buwaya lives in remote place like this. I will make sure this information goes to the Guard Leader!	[警備兵]\n做得好！\n原來寶箱巨鱷住在這麼偏僻的地方。我一定會把這個消息轉告警備隊長！
+say	[{*}]\nShould I return Ed to Totoy first and then go see the Guard Leader?	[{*}]\n要先把艾德送回土豆那裡，再去找警備隊長嗎？
+say	[{*}]\nLets first bring Ed to Totoy and then go back to the Guard Leader.	[{*}]\n先把艾德帶去給土豆，再回去找警備隊長吧。
+say	[Singing Man]\nStory of dragon that lives at a lake~\nStory of an old lady\nthat became a dragon long ago~	[唱歌的男子]\n住在湖裡的龍的故事～\n很久以前，有位老婆婆變成了龍～
+say	[Singing Man]\nWaiting for the son that left for a foreign land,\nmy son will return\nwhen that moon sets for the 90th time	[唱歌的男子]\n她等著遠赴異鄉的兒子，\n當那月亮落下第 90 次，\n我的兒子就會回來
+say	[Singing Man]\nThe moon sets for the 89th,\nThe moon sets for the 90th,\nThe moon sets for the 191st...	[唱歌的男子]\n月亮落下第 89 次，\n月亮落下第 90 次，\n月亮落下第 191 次……
+say	[Singing Man]\nThat moon has taken my son away~\nThat horrible thing\nhas swallowed my son,\nand I will punish that moon~	[唱歌的男子]\n那月亮奪走了我的兒子～\n那可怕的東西吞掉了我的兒子，\n我要懲罰那月亮～
+say	[Singing Man]\nThe day the furious moon hides itself from sight,\nthe whole world will be flooded with rain\nwith all the villages and people facing death under water~	[唱歌的男子]\n憤怒的月亮隱去身影的那天，\n大雨將淹沒整個世界，\n所有村莊和人們都將葬身水底～
+say	[Singing Man]\nThe old lady's curse made the moon furious~\nGet rid of the old lady to calm the moon~\nIf only the old lady wasn't here, If only the old lady wasn't here...	[唱歌的男子]\n老婆婆的詛咒激怒了月亮～\n除掉老婆婆，讓月亮平息～\n要是老婆婆不在就好了，要是老婆婆不在就好了……
+say	[Singing Man]\nI hear rumors~\nThe old lady threw herself into the lake~\nthe old lady, now turned into a dragon, will swallow the moon\nand soon swallow the village too~	[唱歌的男子]\n我聽到傳聞～\n老婆婆投湖了～\n變成龍的老婆婆將吞下月亮，\n不久也會吞下村子～
+say	[Singing Man]\nYou say the legend is all a lie?\nYou mean my ancestors are all liars\nand swindlers?	[唱歌的男子]\n你說傳說全是騙人的？\n你是說我的祖先全都是騙子、\n全都是大話精嗎？
+say	[Singing Man]\nThis village is built on an old legend\nand history.\nThey are not the kind of people that will be shaken by\nfoolish words of an imbecile such as yourself.	[唱歌的男子]\n這個村子建立在古老的傳說和歷史之上。\n這裡的人不會被你這種蠢蛋的胡言亂語動搖。
+say	[Singing Woman]\nBakonawa that live at a lake,\nstory of an old lady that became a dragon.	[唱歌的女子]\n住在湖裡的食月暴龍，\n老婆婆變成龍的故事。
+say	[Singing Woman]\nThe son that was suppose to return after the moon sets for the 90th time\nnever did come back even after the moon had set for a few hundred times~\nThe moon has swallowed the old lady's son~	[唱歌的女子]\n本該在月亮落下 90 次後回來的兒子，\n就算月亮落下了好幾百次，也始終沒有回來～\n月亮吞掉了老婆婆的兒子～
+say	[Singing Woman]\nThe moon, the moon, you shall receive the old lady's curse~\nThe whole village was immersed in death\nwith rain and floods sent by the furious moon~	[唱歌的女子]\n月亮啊月亮，你將受到老婆婆的詛咒～\n憤怒的月亮降下大雨和洪水，\n整個村子都沉入了死亡～
+say	[Singing Woman]\nThe moon, the moon, be still and be calm,\nfor the old lady is gone and she is no more~\nThe old lady has drowned in the lake~\nShe will transform into Bakonawa and come back...	[唱歌的女子]\n月亮啊月亮，請靜下來、平息吧，\n老婆婆已經走了，不在了～\n老婆婆已經沉入湖中～\n她將化為食月暴龍歸來……
+say	[Singing Woman]\n...to swallow you and\npunish the village soon~\nThe day the moon dies\nis the day the village dies too~	[唱歌的女子]\n……把你吞下，\n不久也將懲罰村子～\n月亮死去的那天，\n也是村子滅亡的那天～
+say	[Singing Woman]\nThe legends are all a lie?\nWhy do you say such nonsense?\nIs there nothing\nthat is important for you to protect?	[唱歌的女子]\n傳說全是騙人的？\n你怎麼說這種胡話？\n難道你沒有\n想要守護的重要事物嗎？
+say	[Singing Woman]\nPoor Bakonawa...\nI would be happy\nif she took a big bite out of someone like you!	[唱歌的女子]\n可憐的食月暴龍……\n要是她能把你這種人大口吞下去，\n我會很開心的！
+say	- He seems cautious of you. -	－ 他似乎對你很戒備。－
+say	[Frightened Boy]\nThe vicious monster Bakonawa will soon come\nto swallow the moon and take vengeance upon the village.\nI'm scared, please help...	[嚇呆的少年]\n兇惡的魔物食月暴龍很快就會出現，\n吞下月亮，向村子復仇。\n我好害怕，請救救我……
+say	[Frightened Boy]\nThe legend of Bakonawa is all a lie?\nSo that means Bakonawa doesn't exist?\nI'm going to play with my friends at the lake later.\nYou told me it was all a lie right?	[嚇呆的少年]\n食月暴龍的傳說全是騙人的？\n那就是說食月暴龍不存在囉？\n我等一下要跟朋友去湖邊玩。\n你說那全是騙人的，對吧？
+say	- She seems cautious of you. -	－ 她似乎對你很戒備。－
+say	[Frightened Maiden]\nIt is said that Bakonawa hates loud noises.\nPound the pot if you want to live!	[嚇呆的女孩]\n聽說食月暴龍討厭吵鬧的聲音。\n想活命的話就敲鍋子吧！
+menu	Hates loud noises?	討厭吵鬧的聲音？
+menu	What is Bakonawa?	食月暴龍是什麼？
+say	[Frightened Maiden]\nYou already heard that the old lady\ndied and became Bakonawa, right?	[嚇呆的女孩]\n你已經聽說老婆婆死後變成食月暴龍了吧？
+say	[Frightened Maiden]\nThe legend has it that\nthe old lady had very keen hearing\nbecause she was always focusing on\nthe returning of her traveling son.	[嚇呆的女孩]\n傳說那位老婆婆一心盼著出遠門的兒子回來，\n所以耳朵非常靈。
+say	[Frightened Maiden]\nSo naturally, Bakonawa also\nhas very keen hearing.\nThe reason why everyone is banging\npots and pans is because of this.	[嚇呆的女孩]\n所以食月暴龍的耳朵當然也很靈。\n大家之所以一直敲鍋碗瓢盆，就是這個原因。
+say	[Frightened Maiden]\nIt is a terrible monster that lives at a lake.\nWe are all trembling with fear\nbecause we don't know when it might attack the village.	[嚇呆的女孩]\n那是住在湖裡的可怕魔物。\n誰也不知道牠什麼時候會攻擊村子，\n大家都怕得發抖。
+say	[Frightened Maiden]\nSome say that it is more obsessed with swallowing the moon\nthan attacking the village.\nif that's the case, I wish it would just swallow the moon\nand leave us alone.	[嚇呆的女孩]\n也有人說，比起攻擊村子，\n牠更執著於吞下月亮。\n要是那樣的話，真希望牠乾脆把月亮吞了，\n別來煩我們。
+say	[Frightened Maiden]\nThe villagers hate you now.\nYou've been saying that legend of Bakonawa\nis a lie and they are saying you are more of a monster\nthan Bakonawa.	[嚇呆的女孩]\n村民現在都很討厭你。\n你一直說食月暴龍的傳說是騙人的，\n大家都說你比食月暴龍還像怪物。
+say	- Old Fortune Teller seems cautious of you. -	－ 老占卜師似乎對你很戒備。－
+say	[Old Fortune Teller]\nYou must not hate Bakonawa.\nThe hate against it is only feeding its rage\nto grow bigger.	[老占卜師]\n你千萬不能憎恨食月暴龍。\n對牠的恨意只會讓牠的怒火越燒越旺。
+say	[Old Fortune Teller]\nTo calm the dead lady's anger,\nwe annually hold a ceremony and prepare food.\nBut there seems to be no way to calm the\never growing anger of the old lady.	[老占卜師]\n為了平息死去老婆婆的怒氣，\n我們每年都會舉行祭典、準備供品。\n但老婆婆的怒氣不斷增長，\n似乎怎麼樣都平息不了。
+say	[Old Fortune Teller]\nThe day is nearing. I can sense it.\nBakonawa will soon swallow the moon\nand come to punish the village.	[老占卜師]\n那一天快到了，我感覺得到。\n食月暴龍很快就會吞下月亮，\n前來懲罰村子。
+say	[Old Fortune Teller]\nHow can you say the legend is a lie!\nBecause of you, the fury of Bakonawa\ngrew even larger!\nIf the village perishes,\nit is all your fault!	[老占卜師]\n你怎麼能說傳說是假的！\n就是因為你，食月暴龍的怒火變得更大了！\n要是村子毀了，全都是你的錯！
+say	You cannot start the conversation. You are carrying too many items. -	身上攜帶的物品太多，無法開始對話。－
+say	[Old Legend Teller]\nThere is something that needs to be done\nbut you look too fragile\nto give me a hand.	[對傳說靈光的老人]\n有件事得有人去做，\n但你看起來太弱了，\n幫不上我的忙。
+say	[Old Legend Teller]\nCome back when\nyour strength grows strong enough\nto match Incubus.	[對傳說靈光的老人]\n等你強大到足以對抗惡魔侍者時，\n再回來吧。
+say	[Old Legend Teller]\nThe old lady has come back\nto life as Bakonawa.\nSoon she will come to take vengeance on the village.\nWe must calm her\nif to prevent further destruction...	[對傳說靈光的老人]\n老婆婆化為食月暴龍復活了。\n她很快就會來向村子復仇。\n要防止更大的災難，\n我們必須平息她的怒氣……
+menu	Calm Bakonawa?	平息食月暴龍的怒氣？
+menu	Further destruction?	更大的災難？
+say	[Old Legend Teller]\nThe old lady faced an unjust death\nbecause of villagers' selfishness.\nShe was a caring mother who loved her\nson dearly.	[對傳說靈光的老人]\n因為村民的自私，\n老婆婆死得很冤枉。\n她是個很疼愛兒子的慈祥母親。
+say	[Old Legend Teller]\nIf we track the whereabouts of her son and hold a ritual\nwith her son's belongings,\nher restless soul will be calmed\nand she will spare us from destruction.	[對傳說靈光的老人]\n只要查出她兒子的下落，\n用她兒子的遺物舉行儀式，\n她不安的靈魂就會平靜下來，\n饒過我們，不再降下災難。
+say	[Villagers]\nIt is no use sir!!	[村民們]\n沒用的，老爺爺！！
+say	[Villagers]\nYou cannot stop the monster that way!	[村民們]\n那樣是阻止不了那怪物的！
+say	[Old Legend Teller]\nOf course, it will not be easy to track down the whereabouts of a person\nwho has been gone for a hundred years.\n...	[對傳說靈光的老人]\n當然，要追查一個消失了 100 年的人的下落，\n絕不是件容易的事。\n……
+say	[Old Legend Teller]\nStill, don't you think\nit is worth a try?\nPlease help us and save us from our misery.	[對傳說靈光的老人]\n不過，你不覺得值得一試嗎？\n請幫幫我們，讓我們脫離苦難吧。
+menu	It is no use.	沒用的。
+say	[Old Legend Teller]\nYes, you are also right.\nYou are up against not a human,\nbut a monster.\nStill, I trust in that old lady's\ngood heart.	[對傳說靈光的老人]\n是啊，你說的也沒錯。\n你要面對的不是人，\n而是怪物。\n但我還是相信那位老婆婆的善良。
+say	[Old Legend Teller]\nWill you do it?\nAccording to the legend,\nthe old lady's son was limping\nand was a traveling merchant that sold wooden dolls.	[對傳說靈光的老人]\n你願意幫忙嗎？\n根據傳說，老婆婆的兒子跛著腳，\n是個販賣木頭娃娃的行商。
+say	[Old Legend Teller]\nThere is a ^FF0000Slate Piece^000000 he left.\nBut the piece is small and damaged,\nits hard to identify it.	[對傳說靈光的老人]\n他留下了一塊^FF0000石板碎片^000000。\n不過那塊碎片又小又破損，\n很難辨認。
+say	[Old Legend Teller]\nFirst, bring it to me.\nDown along this path\nyou will meet my granddaughter near the port.\nGet the Slate Piece from there.	[對傳說靈光的老人]\n先把它拿來給我吧。\n沿著這條路往下走，\n你會在港口附近遇到我的孫女。\n去她那裡拿石板碎片。
+say	[Old Legend Teller]\nThe grudge against the people of\nBakonawa- I mean, the dead old lady.\nThe moon and this village...\nShe will try to destroy it.	[對傳說靈光的老人]\n她對食月暴龍的……\n我是說，那位死去的老婆婆對人們的怨恨。\n月亮和這個村子……\n她會試圖毀掉它們。
+menu	Take vengeance? After all these years?	復仇？都過了這麼多年？
+say	[Old Legend Teller]\nFor some time, she has\nblamed the moon and\nresented the villagers.\nThe feeling grew larger as the time passed.	[對傳說靈光的老人]\n有好一段時間，\n她一直怪罪月亮，\n怨恨村民。\n隨著時間過去，這份怨念越來越深。
+say	[Old Legend Teller]\nWhy do you think she became such a monster?\nWhat do you think went through her head\nfor years and years?\nAnger and vengeance.	[對傳說靈光的老人]\n你覺得她為什麼會變成那樣的怪物？\n你覺得這麼多年來，\n她腦子裡想的是什麼？\n是憤怒和復仇。
+say	[Old Legend Teller]\nUnforgettable grudge\nthat she was abandoned.\nagainst the moon and the village.\nThis is why this grudge must be resolved.	[對傳說靈光的老人]\n被拋棄的怨恨，\n對月亮和村子那份忘不了的怨恨。\n所以這份怨恨必須化解才行。
+say	[Old Legend Teller]\nPlease bring the ^FF0000Slate Piece^000000.\nDown along this path\nyou will meet my granddaughter near the port.\nGet the Slate Piece from there.	[對傳說靈光的老人]\n請把^FF0000石板碎片^000000拿來。\n沿著這條路往下走，\n你會在港口附近遇到我的孫女。\n去她那裡拿石板碎片。
+say	[Old Legend Teller]\nGood, you have the Slate Piece.\nHold on to it and don't lose it.\nIt will be of helpful in tracking down the legend.	[對傳說靈光的老人]\n很好，你拿到石板碎片了。\n好好收著，別弄丟了。\n它會在追查傳說時派上用場。
+say	[Old Legend Teller]\nI heard there is a man that lives by himself\nat the end of northwestern part of Forest Field.\nI heard someone saw a wooden doll there.\nIt is such a remote place that people like us\nsimply cannot travel there.\nCould you visit the place for us?	[對傳說靈光的老人]\n聽說在森林原野西北邊的盡頭，\n住著一個獨居的男人。\n有人在那裡看過木頭娃娃。\n那地方太偏僻，\n我們這種人根本去不了。\n你能替我們走一趟嗎？
+menu	Go there yourself!	你自己去！
+menu	Your explanation is too vague.	你說得太模糊了。
+menu	On my way!	馬上出發！
+say	[Old Legend Teller]\nYou twisted youth!	[對傳說靈光的老人]\n你這個彆扭的年輕人！
+say	[Old Legend Teller]\nYou have a point, but\nthis is the best I can do for now.\nThe place is at the end of northwestern part of the forest.\nAfter you pass the bridge and travel west,\nyou will see a person.	[對傳說靈光的老人]\n你說得有道理，\n但我現在只能說到這樣。\n那地方在森林西北邊的盡頭。\n過了橋往西走，\n就會看到一個人。
+say	[Old Legend Teller]\nYou have a good heart young man!\nThe place is at the end of northwestern part of the forest.\nAfter you pass the bridge and travel west,\nYou will see a ^0000FFMalaya Immigrant^000000.	[對傳說靈光的老人]\n年輕人，你心地真好！\n那地方在森林西北邊的盡頭。\n過了橋往西走，\n就會看到一位^0000FF馬來 外省人^000000。
+say	Good luck to you... for our sake...	祝你好運……為了我們……
+say	[Old Legend Teller]\nThe place is at the end of northwestern part of the forest.\nAfter you pass the bridge and travel west,\nyou will see a person.\nGood luck to you... for our sake...	[對傳說靈光的老人]\n那地方在森林西北邊的盡頭。\n過了橋往西走，\n就會看到一個人。\n祝你好運……為了我們……
+say	[Old Legend Teller]\nThe track of the old lady's son\nis connected all the way to\nBaryo Mahiwaga?\nThere is a chance he wasn't a merchant...\nI'm really curious about who he was...	[對傳說靈光的老人]\n老婆婆兒子的蹤跡，\n一路延伸到巴勒攸？\n說不定他根本不是商人……\n我真的很好奇他到底是誰……
+say	[Old Legend Teller]\nWhy did you come back here\ninstead of going straight to\nBaryo Mahiwaga?	[對傳說靈光的老人]\n你怎麼沒直接去巴勒攸，\n反而跑回這裡來了？
+say	[Old Legend Teller]\nIs that really true?\nBakonawa turning into an old lady\nand fabricating the legend...\nIt seems all the villagers up until now\nhave been manipulated by that terrible monster.	[對傳說靈光的老人]\n這是真的嗎？\n食月暴龍變成老婆婆，\n還捏造了傳說……\n看來到現在為止，\n全村的人都被那可怕的怪物玩弄了。
+say	[Old Legend Teller]\nThere is no reason to hesitate then.\nYou must go into Bakonawa's lair\nbefore it attacks first.\nI believe we can trust you to do this, yes?	[對傳說靈光的老人]\n那就沒什麼好猶豫的了。\n你必須趁牠先發動攻擊之前，\n闖進食月暴龍的巢穴。\n我相信可以把這件事交給你，對吧？
+say	[Old Legend Teller]\nThe atmosphere was really good\nbut suddenly it's all ruined.\nI didn't expect you to be so shy...	[對傳說靈光的老人]\n剛才氣氛還很好，\n一下子全毀了。\n沒想到你這麼害羞……
+say	[Old Legend Teller]\nI will speak to\nthe village chief for you\nso that you can enter the Bakonawa Lake.\nPlease get rid of this monster for us.	[對傳說靈光的老人]\n我會替你跟村長說一聲，\n讓你能進入食月暴龍湖。\n請替我們除掉這個怪物。
+say	[Old Legend Teller]\nIf you don't mind,\ncould you lend a hand to the Village Chief?\nNobody cares for each other anymore\nbecause of Bakonawa...	[對傳說靈光的老人]\n不介意的話，\n能請你幫幫村長嗎？\n因為食月暴龍，\n大家都不再互相關心了……
+say	[Old Legend Teller]\nThe legend that\nwe believed for a hundred years,\nall lies....\nPlease get rid of this monster for us.	[對傳說靈光的老人]\n我們相信了 100 年的傳說，\n全是謊言……\n請替我們除掉這個怪物。
+say	[Malaya Immigrant]\nYou must have a brave heart\nto come to such a remote place.\nHow is Port Malaya these days?\nI heard the monster that lives at the lake, Baknoawa\nis threatening the villagers.\nI am in the dark about what is going on because I'm here all the time.	[馬來 外省人]\n能來到這麼偏僻的地方，\n你膽子一定很大。\n最近馬來港怎麼樣？\n聽說住在湖裡的魔物食月暴龍\n在威脅村民。\n我一直待在這裡，所以完全不清楚發生了什麼事。
+say	[Malaya Immigrant]\nAre you the traveling merchant who used to sell Wooden Doll, right?\nI don't know about any traveling merchant, but by Wooden Doll\n(going through things) do you mean this?\nI don't know about the specifics, but\nI think it's related to what I heard long time ago.	[馬來 外省人]\n你是說以前賣木頭娃娃的那個行商吧？\n我不知道什麼行商，不過說到木頭娃娃，\n（翻找東西）你是說這個嗎？\n詳細情形我不清楚，\n但我想跟很久以前聽到的事有關。
+menu	Do you know about this Slate Piece?	你知道這塊石板碎片嗎？
+menu	Please tell me the story.	請告訴我那個故事。
+menu	Who is the traveling merchant?	那個行商是誰？
+say	[Malaya Immigrant]\nI liked the environment here\nso I decided to stay and live.\nThere is no obligation here.\nTo me, that's as good as heaven.	[馬來 外省人]\n我喜歡這裡的環境，\n所以決定在這裡住下來。\n這裡沒有任何責任義務。\n對我來說，這裡就跟天堂一樣。
+say	[Malaya Immigrant]\nIt is a very old Slate Piece.\nI'm sorry but I never seen this before.\nThere is some kind of writing here\nbut I can't make it out.	[馬來 外省人]\n這是塊很古老的石板碎片。\n抱歉，我從來沒見過。\n上面好像寫著什麼字，\n但我看不懂。
+say	[Malaya Immigrant]\nIt's a simple story.\n^0000FFA wounded man who I had never seen before^000000\n^0000FFcame to my house and asked for help.^000000\n^0000FFOnce healed, he made a Wooden Doll^000000	[馬來 外省人]\n故事很簡單。\n^0000FF有個我從沒見過的受傷男子^000000\n^0000FF來到我家請求幫助。^000000\n^0000FF傷好之後，他做了一個木頭娃娃^000000
+say	[Malaya Immigrant]\n^0000FFthat is suppose to chase away evil spirits ^000000\n^0000FFas a token of gratitude,^000000\n^0000FFand left for Baryo Mahiwaga.^000000	[馬來 外省人]\n^0000FF據說能驅除邪靈，^000000\n^0000FF當作謝禮，^000000\n^0000FF然後就前往巴勒攸了。^000000
+menu	He left for Baryo Mahiwaga?	他前往巴勒攸了？
+say	[Malaya Immigrant]\nAccording to what I've heard\nthat's correct. But the story has been\npassed on from mouth to mouth for a\nlong time. I can't be sure.	[馬來 外省人]\n照我聽到的說法是這樣沒錯。\n不過這故事已經口耳相傳很久了，\n我也不敢肯定。
+say	From Baryo Mahiwaga village, using keyword ^0000FFMalaya^000000,\nor ^0000FFBakonawa^000000,\nmaybe I could find out the identity and whereabouts\nof the traveling merchant.	在巴勒攸村用^0000FF馬來^000000\n或^0000FF食月暴龍^000000當關鍵字打聽，\n或許能查出那個行商的身分和下落。
+say	[Malaya Immigrant]\nWell, there is a lack of information\nso I can't make say for sure but\nI'm skeptical if he was in fact even a merchant.\nComing to a town with a\ncritical wound seems too suspicious...	[馬來 外省人]\n嗯，資訊太少，我不敢斷定，\n但我很懷疑他到底是不是商人。\n帶著重傷來到村子，\n實在太可疑了……
+say	[Malaya Immigrant]\nAnd craving a Wooden Doll\ncould be seen to have some kind of ritualistic meaning.\nProtecting one from some evil force...\nthat kind of thing.	[馬來 外省人]\n而且雕刻木頭娃娃，\n可能帶有某種儀式上的意義。\n保護自己不受邪惡力量侵害……\n之類的。
+say	Identity of the traveling merchant...\nLooks like there is one more\nmystery to be solved.\nI suppose it will all come to light\nsoon enough.	行商的真實身分……\n看來又多了一個待解的謎。\n我想很快就會真相大白了。
+say	[Malaya Immigrant]\nI will tell you again slowly\nthe story that has been passed on.\nListen carefully and repeat...\nno, I mean, you don't have repeat it.	[馬來 外省人]\n我再慢慢跟你說一次流傳下來的故事。\n仔細聽，然後跟著複誦……\n不對，我是說，你不用複誦。
+say	[Orally Transmitted Story]\n^0000FFA wounded man who I had never seen before^000000\n^0000FFcame to my house and asked for help.^000000\n^0000FFOnce healed, as a token of gratitude, he made a Wooden Doll^000000\n^0000FFthat is suppose to chase away evil sprits.^000000\n^0000FFThen he left for Baryo Mahiwaga.^000000	[口耳相傳的故事]\n^0000FF有個我從沒見過的受傷男子^000000\n^0000FF來到我家請求幫助。^000000\n^0000FF傷好之後，為了表達謝意，他做了一個木頭娃娃^000000\n^0000FF據說能驅除邪靈。^000000\n^0000FF然後他就前往巴勒攸了。^000000
+say	[Malaya Immigrant]\nHave you been to\nPort Malaya?\nI am curious to know\nwhat is going on there\nbut I can't travel because there are monsters everywhere.	[馬來 外省人]\n你去過馬來港嗎？\n我很想知道那邊發生了什麼事，\n但到處都是魔物，我沒辦法出門。
+say	[Malaya Immigrant]\nWooden Doll?\nThere is a tale related to that,\nbut you didn't come all the way\njust to hear some folktale right?	[馬來 外省人]\n木頭娃娃？\n是有個跟它有關的傳說，\n但你應該不是大老遠跑來\n只為了聽民間故事的吧？
+menu	I just came here to take a break.	我只是來這裡休息一下。
+menu	Tell me the tale.	告訴我那個傳說。
+say	[Malaya Immigrant]\nYou must have a lot of free time on your hands!\nI'm no travel agent\nso go bother someone else!	[馬來 外省人]\n你還真閒啊！\n我又不是導遊，\n去煩別人吧！
+say	[Malaya Immigrant]\nIt's baloney\nso I don't really remember the details.	[馬來 外省人]\n那都是胡扯的，\n所以細節我記不太清楚。
+say	[Summary of the folktale]\nLong time ago, 5 swordsmen fought\nagainst the monster Bakonawa.\nFour died and one left a critical wound\nto the monster but in return\nsustained a serious wound in his leg himself.	[民間故事概要]\n很久以前，5 名劍士和魔物食月暴龍交戰。\n4 人戰死，剩下一人重創了魔物，\n但自己的腿也受了重傷。
+say	[Summary of the folktale]\nAfter escaping the scene, Bakonawa transformed into a human\nand secretly pursued the swordsman.\nThe swordsman made a Wooden Doll that\ncan keep the monster from approaching.	[民間故事概要]\n逃離現場後，食月暴龍化為人形，\n暗中追趕那名劍士。\n劍士做了一個木頭娃娃，\n能讓魔物無法靠近。
+say	[Malaya Immigrant]\nThis is the end of story.\nWithout any conclusion...	[馬來 外省人]\n故事就到這裡。\n沒有任何結局……
+say	[Malaya Immigrant]\nI heard there is a record that the swordsman left\nbut I don't understand why\nhe would leave it here in such a distant place\nhere instead of Malaya.	[馬來 外省人]\n聽說那名劍士留下了一份紀錄，\n但我不懂他為什麼不留在馬來，\n而是留在這麼遙遠的地方。
+menu	I wish to see the record.	我想看看那份紀錄。
+say	[Malaya Immigrant]\nThe record is engraved on the stone ahead.\nHowever, the stone is so badly\ndamaged and some pieces fell out that\nit will be hard to make the words out.	[馬來 外省人]\n紀錄就刻在前面那塊石頭上。\n不過石頭損壞得很嚴重，\n還有幾塊碎片掉了，\n應該很難看懂上面的字。
+say	Investigate the stone ahead.	調查前面的石頭。
+say	[Malaya Immigrant]\nThe stone ahead holds a record that\na swordsman from a long time ago left.	[馬來 外省人]\n前面那塊石頭上，\n有很久以前一名劍士留下的紀錄。
+menu	Where did this swordsman go after?	這名劍士後來去了哪裡？
+menu	Tell me the tale again.	再跟我說一次那個傳說。
+say	[Malaya Immigrant]\nWell, there is no story after that so\nI guess nobody would know what happened.	[馬來 外省人]\n嗯，故事後面就沒了，\n我想沒人知道後來發生了什麼事。
+say	[Summary of the folktale]\nLong time ago, 5 swordsmen fought\nagainst the monster Bakonawa.\nFour died and one left a critical wound\non the monster but in return\nsustained a serious wound in his leg himself.	[民間故事概要]\n很久以前，5 名劍士和魔物食月暴龍交戰。\n4 人戰死，剩下一人重創了魔物，\n但自己的腿也受了重傷。
+say	[Malaya Immigrant]\nI suppose you wish to hear the story again right?\nNo problem! I can tell this story forever!	[馬來 外省人]\n你想再聽一次故事對吧？\n沒問題！這個故事我講幾遍都行！
+say	The damage is so severe\nthat the record is unidentifiable.\nWhen inserting the Slate Piece\nto a hole on the wall, it fits perfectly like a piece of puzzle.\nThe letters are not clear but you can still read it.	損壞得太嚴重，看不出紀錄的內容。\n把石板碎片嵌進牆上的洞裡，\n就像拼圖一樣剛好吻合。\n字跡雖然模糊，但還讀得出來。
+say	Here is the record left by a swordsman\nfrom a hundred years ago.	這是 100 年前一名劍士留下的紀錄。
+menu	I don't need to read it.	不需要讀。
+menu	Read the record again.	再讀一次紀錄。
+say	I remember the story clearly.\nLet's tell the ^0000FFOld Legend Teller^000000 in Malaya\nabout what I discovered.	故事我已經記清楚了。\n去把我發現的事告訴馬來的\n^0000FF對傳說靈光的老人^000000吧。
+say	[Record left by a swordsman from a hundred years ago]\nAfter fighting with Bakonawa, I sustained a critical wound\nand came to this place.\nOnly thing I can do is\nPlace the Wooden Doll in one place\nthe monster would come.	[100 年前劍士留下的紀錄]\n和食月暴龍交戰後，我身受重傷，\n來到了這裡。\n我唯一能做的，\n就是把木頭娃娃放在\n那魔物會來的地方。
+say	[Record left by a swordsman from a hundred years ago]\n^0000FFSometimes transforming into a child, or even a old lady,^000000\nI know that ^0000FFBakonawa^000000has been\nchasing after me in secret to kill me.\nBecause of that critical injury the monster * sustained,	[100 年前劍士留下的紀錄]\n^0000FF有時化為孩童，有時甚至化為老婆婆，^000000\n我知道^0000FF食月暴龍^000000一直暗中追趕我，\n想要殺了我。\n由於魔物 * 所受的重傷，
+say	[Record left by a swordsman from a hundred years ago]\n** it will need nearly a hundred years\nfor Bakonawa to absorb the power of the moon\nto fully recover its power.\nBeware of the day the moon disappears.	[100 年前劍士留下的紀錄]\n** 食月暴龍需要將近 100 年\n吸收月亮的力量，\n才能完全恢復力量。\n當心月亮消失的那一天。
+say	[Record left by a swordsman from a hundred years ago]\nThe day will come when Bakonawa\nwill run amuck.\nBut it will take nearly a hundred years to fully recover its power.\nThere will always be someone better than me\nto defeat the vile creature.	[100 年前劍士留下的紀錄]\n食月暴龍總有一天會再次肆虐。\n但牠要完全恢復力量，需要將近 100 年。\n總會有比我更強的人，\n能打倒那邪惡的怪物。
+say	[Record left by a swordsman from a hundred years ago]\nI will place my trust in the one that will replace me ages from now...	[100 年前劍士留下的紀錄]\n我將希望託付給多年後接替我的人……
+say	How could this be...\nLie told by Bakonawa when it turned into an old lady\nin order to take revenge on the swordsman\nturned into a legend after all these years.	怎麼會這樣……\n食月暴龍為了向劍士復仇而化為老婆婆時說的謊，\n經過這麼多年，竟然變成了傳說。
+say	I found out that Bakonawa\nis nothing but a blood thirsty monster.\nI must tell what I know to the ^0000FFOld Legend Teller^000000\nin Malaya.	我發現食月暴龍不過是嗜血的怪物。\n必須把我知道的事告訴馬來的\n^0000FF對傳說靈光的老人^000000。
+say	[Old Man's Granddaughter]\nGrandpa believes\nBakonawa can\nturn good.\nDo you think it's possible?	[老人的孫女]\n爺爺相信食月暴龍\n能夠變好。\n你覺得有可能嗎？
+say	[Old Man's Granddaughter]\n^FF0000Slate Piece^000000?\nWhy would you need something\nthat is barely recognizable?\nI'll give it to you if you want.	[老人的孫女]\n^FF0000石板碎片^000000？\n那種幾乎認不出是什麼的東西，\n你要它做什麼？\n想要的話就給你吧。
+say	Let's go to the\n^FF0000Old Legend Teller^000000\nnow that I have the Slate Piece.	拿到石板碎片了，\n現在就去找\n^FF0000對傳說靈光的老人^000000吧。
+say	[Old Man's Granddaughter]\nPlease take this Slate Piece\nand deliver it to my grandpa.	[老人的孫女]\n請收下這塊石板碎片，\n交給我爺爺。
+say	[Old Man's Granddaughter]\nBecause of Bakonawa,\nthe village is always unpeaceful.	[老人的孫女]\n因為食月暴龍，\n村子從來沒有安寧過。
+say	[Angry Man]\nCalm Bakonawa?\nDo you know how many people have been\nsacrificed by Bakonawa?\nI will fight on my own if I have to!	[憤怒的男子]\n平息食月暴龍的怒氣？\n你知道有多少人被食月暴龍害死了嗎？\n必要的話，我自己一個人也要去打！
+say	[Calm Little Girl]\nIt is too dangerous to fight against\nBakonawa. There is a chance\nit will get more angry and put children and\nelders in danger.	[冷靜的小女孩]\n和食月暴龍戰鬥太危險了。\n說不定會讓牠更生氣，\n讓孩子和老人陷入危險。
+say	[Angry Boy]\nI lost my father and my friend\nto that Bakonawa.\nI will surely revenge them!	[憤怒的少年]\n我爸爸和朋友\n都被那隻食月暴龍害死了。\n我一定要替他們報仇！
+say	[Village Chief]\nI'm desperate for a helping hand\nbut you look\ntoo weak and fragile.	[村長]\n我急需有人幫忙，\n但你看起來太弱了。
+say	[Village Chief]\nPlease come back when\nyou grow strong enough\nto match Incubus.	[村長]\n等你強大到足以對抗惡魔侍者時，\n再回來吧。
+say	[Village Chief]\nI'm don't know what's the right decision.\nTo fight against Bakonawa,\nor calm it by offering it a sacrificial gift.	[村長]\n我不知道怎麼做才對。\n是要和食月暴龍戰鬥，\n還是獻上祭品平息牠的怒氣。
+say	[Village Chief]\nThe legend was all a lie?\nIt seems all the villagers up until now\nwere manipulated by that vile monster.	[村長]\n傳說全是騙人的？\n看來到現在為止，\n全村的人都被那邪惡的怪物玩弄了。
+say	[Village Chief]	[村長]
+say	Recently, there have been more people that have\nbeen harmed by Bakonawa.	最近被食月暴龍傷害的人越來越多了。
+say	[Village Chief]\nThere are some missing villagers\nbut I can't find out if\nthey are simply missing or if they have been\nkilled by Bakonawa.	[村長]\n有幾位村民失蹤了，\n但我查不出他們只是失蹤，\n還是已經被食月暴龍殺害了。
+say	[Village Chief]\nI heard that the belongings of the missing people\nare being found at Baryo Mahiwaga Field.\nPlease go there to find ^0000FFLost Belongings^000000\nand give them to the families of\nthe missing people\nin whatever amount they want.	[村長]\n聽說在巴勒攸 馬西瓦哥原野找到了失蹤者的物品。\n請去那裡找回^0000FF失落的物品^000000，\n按照失蹤者家屬想要的數量\n交給他們。
+say	[Village Chief]\n^0000FFLost Belongings^000000\nare said to be carried by\n^FF0000Tiyanak^000000 that roams Baryo Mahiwaga.	[村長]\n據說^0000FF失落的物品^000000\n在巴勒攸遊蕩的^FF0000惡魔嬰兒^000000身上。
+menu	Do it yourself.	你自己去做。
+menu	I'm on my way.	我這就出發。
+say	[Village Chief]\nYou give me a lot to think about.\nLeave the village at once.	[村長]\n你真讓我傷腦筋。\n立刻離開村子。
+say	[Village Chief]\nLet's start then. First,\nretrieve two ^FF0000Lost Belongings^000000 from Tiyanak\nand take them to ^0000FFMissing Person's Father^000000\nfor me.	[村長]\n那就開始吧。首先，\n請從惡魔嬰兒身上取回 2 個^FF0000失落的物品^000000，\n替我交給^0000FF失蹤者的父親^000000。
+say	[Village Chief]\nFrom Tiyanak that roams Baryo Mahiwaga Field,\nretrieve two ^FF0000Lost Belongings^000000\nand deliver them to ^0000FFMissing Person's Father^000000\nfor me.	[村長]\n請從在巴勒攸 馬西瓦哥原野遊蕩的惡魔嬰兒身上，\n取回 2 個^FF0000失落的物品^000000，\n替我交給^0000FF失蹤者的父親^000000。
+say	[Village Chief]\nRetrieve Seven ^FF0000Lost Belongings^000000 from Tiyanak\nand deliver them to ^0000FFMissing Person's Friend^000000\nfor me.	[村長]\n請從惡魔嬰兒身上取回 7 個^FF0000失落的物品^000000，\n替我交給^0000FF失蹤者的朋友^000000。
+say	[Village Chief]\nRetrieve three ^FF0000Lost Belongings^000000 from Tiyanak\nand deliver them to ^0000FFMissing Person's Son^000000\nfor me.	[村長]\n請從惡魔嬰兒身上取回 3 個^FF0000失落的物品^000000，\n替我交給^0000FF失蹤者的兒子^000000。
+say	[Village Chief]\nRetrieve five ^FF0000Lost Belongings^000000 from Tiyanak\nand deliver them to ^0000FFMissing Person's Mother^000000\nfor me.	[村長]\n請從惡魔嬰兒身上取回 5 個^FF0000失落的物品^000000，\n替我交給^0000FF失蹤者的母親^000000。
+say	[Village Chief]\nSo it's clear that all the missing people\nhave been killed by Bakonawa.	[村長]\n這樣就很清楚了，\n所有失蹤的人都被食月暴龍殺害了。
+say	[Villagers]\nKill Bakonawa!\nLet's get rid of the monster ourselves!	[村民們]\n殺了食月暴龍！\n我們自己來除掉那怪物！
+say	[Village Chief]\nIt seems we would no longer be able to\nhold rituals to calm Bakonawa.	[村長]\n看來我們再也不能舉行儀式\n平息食月暴龍的怒氣了。
+say	[Village Chief]\nYoung Fortune Teller is looking for your help\nsaying that the energy of the moon seems strange.	[村長]\n年輕的占卜師說月亮的能量好像不太對勁，\n正在找你幫忙。
+say	[Village Chief]\nI know that terrible things happened\nlong time ago when the moon disappeared.\nI hope the moon recovers its strength\nwith your devoted effort.	[村長]\n我知道很久以前月亮消失的時候，\n發生過很可怕的事。\n希望在你的努力下，\n月亮能恢復力量。
+say	[Village Chief]\nI will tell the\nYoung Fortune Teller to help you.\nBut before that, there is\nsomething you must do immediately.	[村長]\n我會請年輕的占卜師幫你。\n不過在那之前，\n有件事你得馬上去做。
+say	[Village Chief]\nWe never know when Bakonawa will attack\nthe village so we must set traps near the village\nentrance and near the cave.	[村長]\n誰也不知道食月暴龍什麼時候會攻擊村子，\n所以我們得在村子入口\n和洞窟附近設下陷阱。
+say	[Village Chief]\nI would be grateful if you help us.\nI have dispatched workers\nnear where traps will be set up,\nso you just have to visit about 5 places.	[村長]\n如果你肯幫忙，我會很感激。\n我已經派工人到要設陷阱的地點，\n你只要去 5 個地方就行了。
+menu	Sounds like too much work.	聽起來好麻煩。
+say	[Village Chief]\nThis operation means life and death to us\nyet you refuse it easily as if\nit was some kind of a chore...	[村長]\n這次行動攸關我們的生死，\n你卻像推掉什麼雜事一樣\n輕易拒絕……
+say	[Village Chief]\nWhat a hero!	[村長]\n真是英雄！
+say	[Village Chief]\nThe first trap will be set up at\nBaryo Mahiwaga Field\nnear the village entrance. ^0000FFGruffy Worker^000000\nwill be waiting for you. He will be very helpful.	[村長]\n第 1 個陷阱設在\n巴勒攸原野的村子入口附近。\n^0000FF老實工人^000000會在那裡等你。\n他會幫上很大的忙。
+say	[Village Chief]\nThe second trap will be set up\nnear a place where it connects from\nBaryo Mahiwaga Field to Bakonawa Lake.\n^0000FFGrumpy Worker^000000\nwill be waiting for you. He will be very helpful.	[村長]\n第 2 個陷阱設在\n巴勒攸原野通往食月暴龍湖的地方附近。\n^0000FF麻煩工人^000000會在那裡等你。\n他會幫上很大的忙。
+say	[Village Chief]\nThe third trap will be set up\nnear Bakonawa Lake Entrance.\n^0000FFCowardly Worker^000000\nwill be waiting for you. He will be very helpful.	[村長]\n第 3 個陷阱設在\n食月暴龍湖入口附近。\n^0000FF膽小鬼工人^000000會在那裡等你。\n他會幫上很大的忙。
+say	[Village Chief]\nThe fourth trap will be set up\nnear the entrance of Bakonawa Lake as well.\n^0000FFGloomy Worker^000000 will be waiting for you.\nHe will be very helpful.	[村長]\n第 4 個陷阱也設在\n食月暴龍湖入口附近。\n^0000FF憂鬱工人^000000會在那裡等你。\n他會幫上很大的忙。
+say	[Village Chief]\nThe fifth trap will be set up\nnear the entrance of Bakonawa Lake too.\n^0000FFSentimental Worker^000000\nwill be waiting for you. He will be very helpful.	[村長]\n第 5 個陷阱同樣設在\n食月暴龍湖入口附近。\n^0000FF感慨工人^000000會在那裡等你。\n他會幫上很大的忙。
+say	[Village Chief]\nIt looks like the traps are all set up.\nWe just finished our village meeting on\nwhat to do about Bakonawa.	[村長]\n陷阱好像都設好了。\n我們剛開完村民大會，\n討論了該怎麼對付食月暴龍。
+say	[Village Chief]\nWe have concluded that\nwe will fight against Bakonawa.\nPlease help us by\nattacking his lair.	[村長]\n我們的結論是，\n要和食月暴龍戰鬥。\n請幫我們攻進牠的巢穴。
+say	Would you visit ^0000FFOld Legend Teller^000000\nwhen you have a chance?\nI think you would be able to help him.	有機會的話，\n能請你去找^0000FF對傳說靈光的老人^000000嗎？\n我想你應該幫得上他的忙。
+say	[Village Chief]\nThank you.	[村長]\n謝謝你。
+say	Please think of the countless victims\nand defeat Bakonawa\nfor their sake.	請想想那些數不清的犧牲者，\n為了他們打倒食月暴龍。
+say	[Missing Person's Father]\nPlease find our\nchild.\nBakonawa would have not harmed our child.\nHe must be around here somewhere.	[失蹤者的父親]\n請找到我們的孩子。\n食月暴龍不會傷害我們的孩子的。\n他一定就在這附近。
+say	[Missing Person's Father]\nYou are looking for two of his ^FF0000Lost Belongings^000000?\nAre you confident that\nhe already died?	[失蹤者的父親]\n你在找他的 2 個^FF0000失落的物品^000000？\n你確定他已經死了嗎？
+say	[Missing Person's Father]\nThis... is our child's ^FF0000Lost Belongings^000000\nfor sure.\nThe monster got to him after all....	[失蹤者的父親]\n這……確實是我們孩子的\n^FF0000失落的物品^000000。\n他終究還是被那怪物……
+say	The man is unable to continue as he tries to hold back his tears.\nLet's continue to find the lost belongings of the missing people.\nLet's retrieve them from Tiyanak that roams Baryo Mahiwaga Field,\nseven ^FF0000Lost Belongings^000000\nand deliver them to ^0000FFMissing Person's Friend^000000.	男子強忍著淚水，說不下去了。\n繼續尋找失蹤者的物品吧。\n從在巴勒攸 馬西瓦哥原野遊蕩的惡魔嬰兒身上，\n取回 7 個^FF0000失落的物品^000000，\n交給^0000FF失蹤者的朋友^000000吧。
+say	[Missing Person's Father]\nMy baby... my poor baby...	[失蹤者的父親]\n我的孩子……我可憐的孩子……
+say	The man is unable to continue as he tries to hold back his tears.\nLet's continue to find the lost belongings of the missing people.\nRetrieve seven ^FF0000Lost Belongings^000000 from Tiyanak\nand deliver them to ^0000FFMissing Person's Friend^000000.	男子強忍著淚水，說不下去了。\n繼續尋找失蹤者的物品吧。\n從惡魔嬰兒身上取回 7 個^FF0000失落的物品^000000，\n交給^0000FF失蹤者的朋友^000000。
+say	[Missing Person's Friend]\nPlease find\nmy friend.\nWe were playing ball together\nand suddenly my friend disappeared.	[失蹤者的朋友]\n請找到我的朋友。\n我們本來在一起玩球，\n我朋友突然就不見了。
+say	[Missing Person's Friend]\nI'm sure he is alive and well\nsomewhere.	[失蹤者的朋友]\n我相信他一定在某個地方\n平安地活著。
+say	[Missing Person's Friend]\nYou are looking for seven ^FF0000Lost Belongings^000000\nof my friend?\nMy friend is not dead!	[失蹤者的朋友]\n你在找我朋友的 7 個\n^FF0000失落的物品^000000？\n我朋友才沒有死！
+say	[Missing Person's Friend]\nThese are marbles and toys I gave him...\nThese are clearly ^FF0000Lost Belongings^000000\nof my friend... Where is my friend?\nBring him here, bring him here now!	[失蹤者的朋友]\n這些是我送他的彈珠和玩具……\n這些確實是我朋友的^FF0000失落的物品^000000……\n我朋友在哪裡？\n帶他來這裡，現在就帶他來！
+say	[Missing Person's Friend]\nBring back my friend!\nBring back my friend now!\nMy friend is alive,\nIt's all a lie, sob~	[失蹤者的朋友]\n把我朋友還來！\n現在就把我朋友還來！\n我朋友還活著，\n那全是騙人的，嗚嗚～
+say	Leaving behind the crying boy,\nlet's continue to find the lost belongings of the missing people.\nRetrieve three ^FF0000Lost Belongings^000000 from Tiyanak\nand deliver them to ^0000FFMissing Person's Son^000000.	留下哭泣的少年，\n繼續尋找失蹤者的物品吧。\n從惡魔嬰兒身上取回 3 個^FF0000失落的物品^000000，\n交給^0000FF失蹤者的兒子^000000。
+say	[Missing Person's Son]\nBakonawa has hurt my father?\nI can't believe this.\nPlease find my father!	[失蹤者的兒子]\n食月暴龍傷害了我父親？\n我不敢相信。\n請找到我父親！
+say	[Missing Person's Son]\nYou are looking for three ^FF0000Lost Belongings^000000\nof my father? Why lost belongings and not my father?\nNo, that can't be it. He is alive somewhere!	[失蹤者的兒子]\n你在找我父親的 3 個\n^FF0000失落的物品^000000？為什麼是找遺物，而不是找我父親？\n不，不可能。他一定還活在某個地方！
+say	[Missing Person's Son]\nThese are clearly his clothes and shoes...\nThese are ^FF0000Lost Belongings^000000 of my father.\nOh dear lord... father!	[失蹤者的兒子]\n這些確實是他的衣服和鞋子……\n是我父親的^FF0000失落的物品^000000。\n天啊……父親！
+say	[Missing Person's Son]\nWhy did such a thing happen....	[失蹤者的兒子]\n怎麼會發生這種事……
+say	Man crying in agony.\nLet's continue to find the lost belongings of the missing people.\nRetrieve five ^FF0000Lost Belongings^000000 from Tiyanak\nand deliver them to ^0000FFMissing Person's Mother^000000.	男子痛哭失聲。\n繼續尋找失蹤者的物品吧。\n從惡魔嬰兒身上取回 5 個^FF0000失落的物品^000000，\n交給^0000FF失蹤者的母親^000000。
+say	[Missing Person's Mother]\nPlease find my child.\nI sent her out to do a chore\nand she still isn't back.	[失蹤者的母親]\n請找到我的孩子。\n我叫她出去辦點事，\n到現在都還沒回來。
+say	[Missing Person's Mother]\nYou are looking for five ^FF0000Lost Belongings^000000 of my child?\nWhat does this mean?\nAre you saying my child is dead?	[失蹤者的母親]\n你在找我孩子的 5 個^FF0000失落的物品^000000？\n這是什麼意思？\n你是說我的孩子死了嗎？
+say	[Missing Person's Mother]\nThis is my child's hair comb.\nWhy do you have five ^FF0000Lost Belongings^000000 of my child?\nWhy...? She's... dead?	[失蹤者的母親]\n這是我孩子的髮梳。\n你為什麼會有我孩子的 5 個^FF0000失落的物品^000000？\n為什麼……？她……死了？
+say	[Missing Person's Mother]\nNo wait... I think I hear her voice.\nShe's going to be home soon. I should go home now.\nI should prepare a dinner for her. She must be starving.\nHa ha...	[失蹤者的母親]\n不，等等……我好像聽到她的聲音了。\n她快回家了，我得回家才行。\n得幫她準備晚餐，她一定餓壞了。\n哈哈……
+say	A mother that has gone mad...\nNow that I finished finding the missing people,\nI should report back to the Village Chief.	發了瘋的母親……\n失蹤者的事都查完了，\n該回去向村長報告了。
+say	[Missing Person's Mother]\nHa ha ha... I can hear my child's voice,\njust listen closely.\nCan't you hear her calling her mother?\nHa ha ha...	[失蹤者的母親]\n哈哈哈……我聽得到我孩子的聲音，\n你仔細聽。\n你沒聽到她在叫媽媽嗎？\n哈哈哈……
+say	A mother that has gone mad...	發了瘋的母親……
+say	Now that I finished finding the missing people,\nI should report back to the Village Chief.	失蹤者的事都查完了，\n該回去向村長報告了。
+say	[Young Fortune Teller]\nThe energy of the moon grew weak.\nThe reason there are more monsters,\nand the reason there are more victims,\nis all because of this.	[年輕的占卜師]\n月亮的能量變弱了。\n魔物變多、犧牲者變多，\n全都是因為這個。
+say	[Young Fortune Teller]\nThe energy of the moon grew weak for a couple of days.\nThe reason there are more monsters,\nand the reason there are more victims, is all because of this.	[年輕的占卜師]\n這幾天月亮的能量變弱了。\n魔物變多、犧牲者變多，全都是因為這個。
+say	[Young Fortune Teller]\nI'm trying to hold a ritual\nthat will restore the moon's energy by sacrificing monsters' blood,\nso I need you to hunt fifteen ^FF0000Tikbalang^000000\nat Baryo Mahiwaga Field.	[年輕的占卜師]\n我想舉行一場儀式，\n用魔物的血當祭品來恢復月亮的能量，\n所以需要你到巴勒攸 馬西瓦哥原野\n獵殺 15 隻^FF0000邪魔馬^000000。
+menu	It's none of my business.	不關我的事。
+say	[Young Fortune Teller]\nYou are so selfish!\nDuring the ritual,\nI will pray for your bad luck too.	[年輕的占卜師]\n你真自私！\n舉行儀式的時候，\n我也會順便詛咒你倒楣。
+say	[Young Fortune Teller]\nHurry.\nIf the moon completely disappears,\nthere will be a great disaster.	[年輕的占卜師]\n快一點。\n要是月亮完全消失，\n就會發生大災難。
+say	[Young Fortune Teller]\nIt looks like you took care of ^FF0000Tikbalang^000000\nwell enough.\nI think I can start the ritual now.\nThere are some items that we need, please go to\nthe Village Chief for help.	[年輕的占卜師]\n看來你把^FF0000邪魔馬^000000處理得差不多了。\n我想現在可以開始儀式了。\n還需要一些物品，\n請去找村長幫忙。
+say	[Young Fortune Teller]\nI need you to hunt fifteen ^FF0000Tikbalang^000000\nat Baryo Mahiwaga Field.	[年輕的占卜師]\n需要你到巴勒攸 馬西瓦哥原野\n獵殺 15 隻^FF0000邪魔馬^000000。
+say	[Young Fortune Teller]\nI think I can start the ritual now.\nThere are some items that we need, please go to\nthe Village Chief for help.	[年輕的占卜師]\n我想現在可以開始儀式了。\n還需要一些物品，\n請去找村長幫忙。
+say	[Young Fortune Teller]\nOn the day when the moon fully disappears,\nthe dragon will attack the village.\nNo one will be safe.	[年輕的占卜師]\n月亮完全消失的那天，\n龍就會襲擊村子。\n誰都逃不掉。
+say	[Gruffy Worker]\nThe Village Chief told me to\nwait for you here.	[老實工人]\n村長要我在這裡等你。
+say	[Gruffy Worker]\nThe trap will be set right in front.\nWalk forward a little.	[老實工人]\n陷阱就設在正前方。\n往前走一點。
+say	[Gruffy Worker]\nYou can find the\nGrumpy Worker near where\nBaryo Mahiwaga Field connects to Bakonawa Lake.\nGo and set up the trap together.	[老實工人]\n在巴勒攸原野通往食月暴龍湖的地方附近，\n可以找到麻煩工人。\n去和他一起設陷阱吧。
+say	[Gruffy Worker]\nAre you trying to advertise that\nthere is a trap here? Step aside.	[老實工人]\n你是想昭告天下\n這裡有陷阱嗎？讓開。
+say	I should set up the trap\nright about here.	陷阱應該就設在這附近。
+say	[Gruffy Worker]\nUsing the tools like this\nbang bang bang!	[老實工人]\n像這樣用工具，\n咚咚咚！
+say	bang bang bang!	咚咚咚！
+say	The trap is now set.	陷阱設好了。
+say	The trap has been set up here.	陷阱已經設在這裡了。
+say	[Gruffy Worker]\nThis trap is not meant to capture you,\nso move.	[老實工人]\n這陷阱又不是用來抓你的，\n讓開。
+say	[Gruffy Worker]\nYou can find the\nGrumpy Worker near where\nBaryo Mahiwaga Field connects to Bakonawa Lake.\nGo there to him.	[老實工人]\n在巴勒攸原野通往食月暴龍湖的地方附近，\n可以找到麻煩工人。\n去找他吧。
+say	[Grumpy Worker]\nVillage Chief told me to\nwait for you here.\nSooo boring!	[麻煩工人]\n村長要我在這裡等你。\n無～聊～死～了！
+say	[Grumpy Worker]\nA hole needs to be dug up in front of here?\nI have to dig too?\nSays who?	[麻煩工人]\n要在這前面挖個洞？\n我也要挖？\n誰說的？
+say	[Grumpy Worker]\nGo find the Cowardly Worker\nnear the entrance of Bakonawa Lake.\nCome on, move it!	[麻煩工人]\n去食月暴龍湖入口附近\n找膽小鬼工人。\n快點，動作快！
+say	[Grumpy Worker]\nI set up the trap\nand you are advertising that it's here.\nScram!	[麻煩工人]\n我陷阱都設好了，\n你還在這裡昭告天下。\n滾開！
+say	[Grumpy Worker]\nI really don't like it here!\n...\nWith this pickax,\ndig dig dig!	[麻煩工人]\n我真的很討厭這裡！\n……\n用這把十字鎬，\n挖挖挖！
+say	dig dig dig!	挖挖挖！
+say	[Grumpy Worker]\nAre you trying to test\nwith your body if the trap works?\nMove aside!	[麻煩工人]\n你是想用身體\n測試陷阱有沒有用嗎？\n讓開！
+say	[Cowardly Worker]\nVillage Chief told me to\nwait for you here.\nWhy me? I have a bad feeling about this....	[膽小鬼工人]\n村長要我在這裡等你。\n為什麼是我？我有不好的預感……
+say	[Cowardly Worker]\nset up a trap in front of here?\nVillage Chief said I have to help too?\nCan you please do it by yourself?	[膽小鬼工人]\n要在這前面設陷阱？\n村長說我也得幫忙？\n能不能請你自己來？
+say	[Cowardly Worker]\nGo up and you will\nfind the Gloomy Worker.\nGo! You scare me.\nYou look like you are going to beat me up.	[膽小鬼工人]\n往上走就會找到憂鬱工人。\n快去！你好可怕，\n看起來好像要揍我。
+say	[Cowardly Worker]\nGo away!\nWhat if Bakonawa\nappears because of you?\nI'm scared to death!	[膽小鬼工人]\n走開！\n萬一食月暴龍因為你跑出來怎麼辦？\n我快嚇死了！
+say	[Cowardly Worker]\nThere is nothing weird\nburied here right?\n...\nUsing the shovel, dig dig dig!	[膽小鬼工人]\n這裡沒埋什麼奇怪的東西吧？\n……\n用鏟子，挖挖挖！
+say	[Cowardly Worker]\nGo up and you will\nfind the Gloomy Worker.	[膽小鬼工人]\n往上走就會找到憂鬱工人。
+say	[Cowardly Worker]\nStep aside immediately!\nBakonawa might find out this is a trap\nand come for us.	[膽小鬼工人]\n馬上讓開！\n食月暴龍可能會發現這是陷阱，\n跑來找我們。
+say	[Gloomy Worker]\nVillage Chief told me to wait for you here.\nHe must want me to do something.\nWhew...	[憂鬱工人]\n村長要我在這裡等你。\n他一定是要我做什麼事。\n唉……
+say	[Gloomy Worker]\nset up a trap on the left side?\nI don't think it will be much use...\nWhew, I should've moved away or something...	[憂鬱工人]\n要在左邊設陷阱？\n我看也沒什麼用……\n唉，早知道就搬走了……
+say	[Gloomy Worker]\nWe are all gonna die anyway by Bakonawa.\nThis is pointless.\nJust go up the path and you will find\nSentimental Worker.	[憂鬱工人]\n反正我們都會被食月暴龍殺死。\n做這些根本沒意義。\n沿著路往上走，就會找到感慨工人。
+say	[Gloomy Worker]\nBakonawa is going to attack us anyway.\nWhat pointless work...	[憂鬱工人]\n反正食月暴龍還是會來攻擊我們。\n做這種事有什麼意義……
+say	[Gloomy Worker]\nJust catch this net,\nthrow throw!	[憂鬱工人]\n接住這張網，\n丟、丟！
+say	throw throw!	丟、丟！
+say	[Gloomy Worker]\nJust go up the path and you will find\nSentimental Worker.\nThough I doubt it will be much help.	[憂鬱工人]\n沿著路往上走，就會找到感慨工人。\n雖然我看他也幫不上什麼忙。
+say	[Gloomy Worker]\nThe trap is meaningless.\nSee? It doesn't even work.	[憂鬱工人]\n陷阱根本沒意義。\n你看，根本沒用。
+say	[Sentimental Worker]\nVillage Chief told me to wait for you here.\nIs there a some kind of surprise event?\nMy heart is beating faster~	[感慨工人]\n村長要我在這裡等你。\n是有什麼驚喜活動嗎？\n我的心跳越來越快了～
+say	[Sentimental Worker]\nWow! So we are going to work together\nto set up a trap behind this place?\nThis is sooo cool!\nThis is the coolest thing in the world!	[感慨工人]\n哇！我們要一起\n在這後面設陷阱嗎？\n太～酷～了！\n這是全世界最酷的事！
+say	[Sentimental Worker]\nNow that the trap is set,\nAre we going to report back to Village Chief?\nOh what fun!\nIt sounds so exiting!	[感慨工人]\n陷阱設好了，\n接下來要回去向村長報告嗎？\n哇，好好玩！\n聽起來好刺激！
+say	[Sentimental Worker]\nMore I think about it, more exited I get.\nI'm secretly guarding the trap!\nI want to hear out loud.\nI have a trap in front of me! Ha ha ha ha~	[感慨工人]\n越想越興奮。\n我在偷偷守護陷阱！\n好想大聲說出來。\n我面前有個陷阱！哈哈哈哈～
+say	[Sentimental Worker]\nWow! This really is a perfect place\nto set up a trap.\nI'm going to throw the rope!\nHere goes the rope!	[感慨工人]\n哇！這裡真是設陷阱的絕佳地點。\n我要丟繩子囉！\n繩子來囉！
+say	Here goes the rope!	繩子來囉！
+say	The trap is now set.\nLet's go to the Village Chief\nnow that the trap is set.	陷阱設好了。\n陷阱設好了，\n去找村長吧。
+say	The trap is set here.	陷阱設在這裡。
+say	[Sentimental Worker]\nTry out the trap first!\nI'm so curious\nwhat would happen!\nIt's going to be so much fun!	[感慨工人]\n先試試看陷阱嘛！\n我好好奇會發生什麼事！\n一定會很好玩！
+say	Seafood and Black Bean Sauce Noodle!	海鮮炸醬麵！
+say	[Briquet Scheme]\nJust boldly tell me\nwhat is it that you want!	[布里凱計畫]\n想要什麼，\n就大膽說出來吧！
+menu	Reset all quests	重置所有任務
+menu	Just before the end of first quest	第一個任務結束前
+menu	Reset secondary quest	重置第二個任務
+menu	Distribution of lost belongings	分配失落的物品
+menu	Just after hunting	狩獵結束後
+say	Here you go!	拿去吧！
+say	[Briquet Scheme]\nHere you go!	[布里凱計畫]\n拿去吧！
+say	[Nurse Las]\nA talisman?\nI think you should search for something else.	[護士娜娜]\n符咒？\n我想你應該找找別的東西。
+say	[Nurse Las]\nA talisman and a person?	[護士娜娜]\n符咒和一個人？
+say	[Nurse Las]\nI did see the talisman but I didn't go near it because I got a bad feeling about it.	[護士娜娜]\n我是有看到那張符咒，但我覺得不太對勁，所以沒有靠近。
+say	[Nurse Las]\nOh!\nSpeaking of talismans, wouldn't that old lady know about them, since she put some around the village?\nI think it'll be a good idea to ask her.	[護士娜娜]\n啊！\n說到符咒，那位老婆婆在村子周圍貼了一些，她應該知道吧？\n我想去問問她是個好主意。
+say	[Nurse Las]\nOh!\nSpeaking of talismans, wouldn't that old lady know about them, since she put some around the hospital?\nI think it'll be a good idea to ask her.	[護士娜娜]\n啊！\n說到符咒，那位老婆婆在醫院周圍貼了一些，她應該知道吧？\n我想去問問她是個好主意。
+say	[Nurse Las]\nA shaman... Best if we met her.	[護士娜娜]\n薩滿……最好去見見她。
+say	[Nurse Las]\nOh!\nYou must have met her.\nI feel something strong...	[護士娜娜]\n啊！\n你一定見過她了。\n我感覺到一股強大的力量……
+menu	Tell her about the talisman.	告訴她符咒的事。
+say	[Nurse Las]\nYes!\nI have an idea.\nHow about we stick that one over the one we saw on the 2nd floor door?	[護士娜娜]\n對了！\n我有個主意。\n把那張符咒貼在我們在 2 樓門上看到的那張上面，怎麼樣？
+say	[Nurse Las]\nMaybe it will block the bad energy it's giving out.	[護士娜娜]\n說不定能擋住它散發出來的邪氣。
+say	[Nurse Maenne]\n*Sigh*...\nI thought it strange when you were standing behind me....	[護士梅恩]\n唉……\n你站在我背後的時候，我就覺得奇怪了……
+say	[Nurse Maenne]\nI didn't think you'd do something like this.	[護士梅恩]\n沒想到你會做出這種事。
+say	[Nurse Maenne]\nWe were just about to enter Bangungot's room, before we were thrown out...	[護士梅恩]\n我們本來正要進入噩夢死神的房間，結果被趕了出來……
+menu	Bangungot?	噩夢死神？
+menu	Nurse Maenne?	護士梅恩？
+menu	Nurse Maenne	護士梅恩
+menu	Bangungot	噩夢死神
+menu	Enter the hospital.	進入醫院。
+say	[Nurse Maenne]\nHmmm...	[護士梅恩]\n嗯……
+say	- Wait !! -\n- You have too many items. -\n- Cannot receive item. -\n- Please lighten your bag -\n- and try again. -	－ 等一下！！－\n－ 身上的物品太多了。－\n－ 無法領取物品。－\n－ 請減輕背包重量－\n－ 再試一次。－
+say	- Wait !! -\n- You are carrying too many items. -\n- Cannot receive item. -\n- Please lighten your bag -\n- and try again. -	－ 等一下！！－\n－ 身上攜帶的物品太多了。－\n－ 無法領取物品。－\n－ 請減輕背包重量－\n－ 再試一次。－
+say	[Nurse Las]\nTsk...	[護士娜娜]\n嘖……
+say	[Nurse Maenne]\nIt's a vicious monster roaming this hospital.	[護士梅恩]\n那是在這間醫院裡徘徊的兇惡魔物。
+say	[Nurse Maenne]\nHmmmm...\nIt's not exactly a monster....\nMore like a curse or disease...	[護士梅恩]\n嗯……\n說是魔物也不太對……\n比較像是詛咒或疾病……
+say	[Nurse Maenne]\nThere's a story saying that it used to be a wood fairy.	[護士梅恩]\n有個說法是，它以前是森林裡的妖精。
+say	[Nurse Maenne]\nAnyway, it doesnt change the fact that she killed the patients of this hospital and turned them into monsters.	[護士梅恩]\n總之，不管怎麼說，她殺了這間醫院的病人，還把他們變成了魔物，這是事實。
+say	[Nurse Maenne]\nMe?\nAs you can see, I'm the new nurse here.\nI'm a nurse who specializes in 'this' kind of work, instead of looking after patients.	[護士梅恩]\n我？\n如你所見，我是這裡新來的護士。\n我不是照顧病人的護士，而是專門處理「這類」工作的。
+say	[Nurse Maenne]\nOh!\nThe Bangungot pretended to be me?	[護士梅恩]\n啊！\n噩夢死神假扮成我？
+say	[Nurse Maenne]\nSeeing how much it rattled you.\nIt's a rather smart one.	[護士梅恩]\n看你被它嚇成這樣，\n它還挺聰明的。
+say	[Nurse Maenne]\nSimply said, I cure unnatural phenomenon around hospitals.	[護士梅恩]\n簡單來說，我負責處理醫院周遭的超自然現象。
+say	[Nurse Maenne]\nMany things happen in the world.	[護士梅恩]\n這世上什麼事都可能發生。
+say	[Nurse Maenne]\nShe may have rooted here deeper than I thought.\nI can still feel her presence.	[護士梅恩]\n她在這裡紮根可能比我想的還要深。\n我還感覺得到她的氣息。
+say	[Nurse Maenne]\nWhat you killed was a part of her...\nBut, it was a big help since you confused and damaged her at the same time.	[護士梅恩]\n你殺掉的只是她的一部分……\n不過你同時擾亂了她又重創了她，幫了很大的忙。
+say	[Nurse Maenne]\nIt makes things a lot easier.\nThank you.	[護士梅恩]\n事情好辦多了。\n謝謝你。
+say	[Nurse Maenne]\nIt would've been easier if she was apart from her body, but now that she returned to her room, this is going to be a little tricky.	[護士梅恩]\n如果她和本體分開，事情會簡單一點，但她現在回到自己的房間，這就有點棘手了。
+say	[Nurse Maenne]\nOf course, don't you dare walk away from this, since you disturbed my job and led her to her room.	[護士梅恩]\n當然，你打亂了我的工作，又把她引回房間，可別想就這樣一走了之。
+say	[Nurse Maenne]\nIf you make it to the 2nd floor door, I'll open a small door to her room for you.\nAfter that, she's all yours.	[護士梅恩]\n只要你到得了 2 樓的門，我就幫你打開一扇通往她房間的小門。\n之後就交給你了。
+say	[Nurse]\nPeople of this town are too cautious of outsiders.	[護士]\n這個鎮上的人對外地人太戒備了。
+say	[Nurse]\nI'm sure they have their reasons, but I wish they'd tell me how to get closer...	[護士]\n他們一定有自己的理由，但真希望有人告訴我怎麼跟他們拉近關係……
+say	There's a nurse outside the hospital holding a large bag.\nI don't think I can help her.	醫院外面有個提著大包包的護士。\n我應該幫不上她的忙。
+say	[Nurse]\nHey, hold on.\nAre you planning on going inside?	[護士]\n嘿，等一下。\n你打算進去嗎？
+say	[Nurse]\nOh~\nI'm so glad!\nI was literally waiting all day for someone to some by.	[護士]\n喔～\n太好了！\n我真的等了一整天，就等有人經過。
+menu	About the hospital	關於醫院
+menu	Reason for stalling me	攔住我的理由
+say	[Nurse]\nThis hospital is the only one in town.\nAnd it's going to be my new job.	[護士]\n這是鎮上唯一的一間醫院，\n也是我的新工作地點。
+say	[Nurse]\nI heard it was just built, but it seems so creepy....	[護士]\n聽說才剛蓋好，但看起來好陰森……
+say	[Nurse]\nI was surprised when I got here too.\nIt says 'closed' all around it!	[護士]\n我剛到的時候也嚇了一跳。\n四周到處都寫著「停業」！
+menu	Reason for stalling me.	攔住我的理由。
+say	[Nurse]\nI was told that they needed nurses in this town,\nso I came here after turning down numerous proposals.	[護士]\n聽說這個鎮上需要護士，\n所以我推掉了好多邀約才來到這裡。
+say	[Nurse]\nI'd heard they were really cautious of outsiders...	[護士]\n我是聽說這裡的人很提防外地人……
+say	[Nurse]\nNot even a soul to welcome me, let alone a party!\nShocking!	[護士]\n別說歡迎派對了，連個來接我的人都沒有！\n真是太震驚了！
+say	[Nurse]\nWhat's more, I made it here after being lost and now I'm facing a creepy and locked hospital!	[護士]\n更慘的是，我迷路了好久才走到這裡，結果眼前是一間陰森又上鎖的醫院！
+say	[Nurse]\nYes, you must be busy.\nOh, well.\nI'll let you be on your way.\nDon't mind me. *Sob*	[護士]\n是啊，你一定很忙吧。\n唉，算了。\n你去忙你的吧。\n別管我了。嗚嗚。
+say	[Nurse]\nOh, I see...	[護士]\n喔，這樣啊……
+say	[Nurse]\nNow that you say it... If you're going inside, could you take me with you?	[護士]\n經你這麼一說……如果你要進去，能不能帶我一起去？
+say	[Nurse]\nDoors are locked!\nMy bags are heavy!\nAnd my legs are killing me.	[護士]\n門鎖住了！\n包包好重！\n腳也痛死了。
+say	[Nurse]\nIf I knew this was going to happen, I would've worn ER night-shift shoes instead of first-day shoes... *sniff*	[護士]\n早知道會這樣，就穿急診大夜班的鞋子，而不是上班第一天的新鞋了……嗚。
+say	[Nurse]\n*Sob*\nI guess this world is still worth living in.\nYou are too kind.	[護士]\n嗚……\n看來這世界還是值得活下去的。\n你人真好。
+say	[Nurse Las]\nI'm 'Las', who's supposed to work in this hospital.\nBy the looks of it, though, I may become jobless...	[護士娜娜]\n我是「拉絲」，本來應該在這間醫院工作的。\n不過看這情形，我可能要失業了……
+say	[Nurse Las]\nLet's start by getting inside.	[護士娜娜]\n我們先想辦法進去吧。
+say	[Nurse Las]\nBefore that....\nCould you get something to wrap my feet? I can't put my shoes on because I've got blisters.	[護士娜娜]\n在那之前……\n你能幫我找點東西包住腳嗎？我腳起水泡，穿不了鞋子。
+say	[Nurse Las]\n2 Rotten Bandages should do to wrap both my feet. They may look dirty, but they have special liquid on them that have amazing effects.	[護士娜娜]\n2 個腐爛繃帶應該就夠包住兩隻腳了。它們看起來很髒，但上面沾了特殊的藥水，效果非常好。
+say	[Nurse Las]\nOh......\nI know they're effective but... Not so tempting.	[護士娜娜]\n喔……\n我知道它很有效，但是……實在提不起勁。
+say	[Nurse Las]\nRotten Bandages... A fit name for something that seems to have been cut fresh from a mummy.	[護士娜娜]\n腐爛繃帶……看起來就像剛從木乃伊身上剪下來的，這名字真貼切。
+say	[Nurse Las]\nI'm having second thoughts looking at them, but as I am to be a professional nurse!!\nHere goes nothing!!!\nEwwww!!	[護士娜娜]\n看著它我又猶豫了，但我可是要成為專業護士的人！！\n豁出去了！！！\n噁～～！！
+say	[Nurse Las]\n*Squish*\n*Squelch*	[護士娜娜]\n*噗滋*\n*咕啾*
+say	[Nurse Las]\nBefore that...\nCould you get something to wrap my feet? I can't put my shoes on because I've got blisters.	[護士娜娜]\n在那之前……\n你能幫我找點東西包住腳嗎？我腳起水泡，穿不了鞋子。
+say	[Nurse Las]\n2 Rotten Bandages should do to wrap both my feet. They may look dirty, but they have special liquid on that have with amazing effects.	[護士娜娜]\n2 個腐爛繃帶應該就夠包住兩隻腳了。它們看起來很髒，但上面沾了特殊的藥水，效果非常好。
+say	[Nurse Las]\nAhhhhh...\nMy feet feel a lot better now, but it smells funny.	[護士娜娜]\n啊～～……\n腳舒服多了，但味道好奇怪。
+say	[Nurse Las]\nOh...... the smell......\nMy new shoes will be ruined...	[護士娜娜]\n喔……這味道……\n我的新鞋要毀了……
+say	[Nurse Las]\nOkay!!!!!!\nI don't know if it's locked or stuck, let's try pushing it together!	[護士娜娜]\n好！！！！！！\n不知道是鎖住還是卡住了，我們一起推推看吧！
+say	[{*}]\nWe pushed and pulled, but it won't budge.	[{*}]\n我們又推又拉，門卻動也不動。
+say	[Nurse Las]\nStrange~\nThey wouldn't have sent me to a closed down hospital.	[護士娜娜]\n好奇怪～\n總部不可能把我派到一間已經關門的醫院吧。
+say	[Nurse Las]\nHmmm!\nI can't stand it anymore!	[護士娜娜]\n嗯！\n我受不了了！
+say	[Nurse Las]\nCould you ask the townsfolk about the hospital while I contact HQ?	[護士娜娜]\n我聯絡總部的時候，你能去問問鎮上的人醫院的事嗎？
+say	[Nurse Las]\nHey, why don't you start with that girl over there?\nPerhaps she'll tell you something.	[護士娜娜]\n嘿，要不要先從那邊那個女孩問起？\n說不定她會告訴你些什麼。
+say	[Nurse Las]\nWhat did she say?	[護士娜娜]\n她說了什麼？
+menu	Tell her what she said.	轉告她說的話。
+say	[Nurse Las]\nStrange.\nHQ confirmed that I am assigned here.	[護士娜娜]\n好奇怪。\n總部確認我確實是被派到這裡。
+say	[Nurse Las]\nMaybe that girl doesn't know about this place?\nHQ couldn't have sent me here and be lying about it. Could you ask someone else in town?	[護士娜娜]\n也許那女孩不知道這地方的事？\n總部不可能派我來這裡又騙我。你能再去問問鎮上其他人嗎？
+say	[Nurse Las]\nI'll contact HQ again for more info.\nHey, why not ask that man over there?\nI'm sure he'll know something.	[護士娜娜]\n我再聯絡總部問清楚一點。\n嘿，要不要問問那邊那個男人？\n他一定知道些什麼。
+say	[Nurse Las]\nAn inn?\nGood gracious!\nIf they'd have told me earlier I wouldn't have had to stand out here for so long!	[護士娜娜]\n旅館？\n天啊！\n要是早點告訴我，我就不用在外面站這麼久了！
+say	[Nurse Las]\nUmmm......\n......\n......	[護士娜娜]\n嗯……\n……\n……
+say	[Nurse Las]\nHey... you know what...	[護士娜娜]\n那個……你知道的……
+say	[Nurse Las]\nI don't think I can move anymore because of my feet. Could you go to the inn for me?	[護士娜娜]\n我的腳好像已經走不動了。你能替我去旅館一趟嗎？
+say	[Nurse Las]\nI can't carry my bags around so I'll stay here and watch over them while I treat my feet.	[護士娜娜]\n我提不動包包，所以會留在這裡顧行李，順便處理一下腳傷。
+say	[Nurse Las]\nI have to be back here again anyway.\nThank you.	[護士娜娜]\n反正我還是得回來這裡。\n謝謝你。
+say	[Nurse Las]\nHey~\nHow'd it go?	[護士娜娜]\n嘿～\n怎麼樣了？
+menu	Hand over the key and message.	交出鑰匙和留言。
+say	[Nurse Las]\nKeys?\nWell this is one step closer to my goals!\nLet's open the door right now!	[護士娜娜]\n鑰匙？\n這下離我的目標又近了一步！\n馬上去開門吧！
+say	[Nurse Las]\nThat's weird~!\nThe door's not locked?\nHow can this be?????\n????	[護士娜娜]\n好奇怪～！\n門沒有鎖？\n怎麼會這樣？？？？？\n？？？？
+say	[Nurse Las]\nOh no!!!\nEverything's falling apart.\nMaybe we should wait for the doctor to come.....	[護士娜娜]\n糟了！！！\n一切都亂七八糟。\n也許我們該等醫生來……
+say	[???]\n*Snigger*	[？？？]\n嘻嘻……
+say	[???]\nHey {*},\nYou're not getting in the hospital.	[？？？]\n嘿，{*}，\n你進不了醫院的。
+say	[{*}]\nWho's there?!	[{*}]\n是誰？！
+say	[???]\nThat's a secret~\nMy mom will kill me if she knew I was here!	[？？？]\n這是祕密～\n要是被我媽知道我在這裡，她會殺了我！
+menu	About entering the hospital.	關於進入醫院。
+menu	About it's mom.	關於他的媽媽。
+menu	About ???	關於？？？
+say	[???]\nA few days ago, the old lady who lives near us went around the hospital sticking some kind of sticks into the ground.	[？？？]\n幾天前，住在我們附近的老婆婆繞著醫院，在地上插了一些樹枝。
+say	[???]\nShe was mumbling and looking around a lot.	[？？？]\n她一直喃喃自語，還東張西望的。
+say	[???]\nI was well hidden here because I wasn't supposed to be here.	[？？？]\n我本來就不該來這裡，所以躲得好好的。
+say	[???]\nMy mom once told me.\nThe old lady's daughter was hospitalized here.	[？？？]\n我媽跟我說過，\n那個老婆婆的女兒以前住過這間醫院。
+say	[???]\nShe never got out of it though...	[？？？]\n不過她再也沒出院……
+say	[???]\nShe wasn't the only one. There were many strange things going on at the hospital.	[？？？]\n不只是她，這間醫院發生過很多奇怪的事。
+say	[???]\nThat's why my mom doesn't want me coming around here.	[？？？]\n所以我媽才不准我來這附近。
+say	[???]\nNo way Jose!\nI got a spanking last time I was caught around here!	[？？？]\n才不要咧！\n上次在這附近被抓到，我就被打屁股了！
+say	[???]\nIf I'm caught again, it won't end with a spanking....\nSo scary.	[？？？]\n要是再被抓到，就不只是打屁股了……\n好可怕。
+say	[???]\nHumph!!	[？？？]\n哼！！
+say	The voice seems to be coming from the bushes near the entrance of the hospital.	聲音好像是從醫院入口附近的草叢裡傳來的。
+say	The voice seems to be coming from the bushes near the entrance of the hospital.\nLet's check around.	聲音好像是從醫院入口附近的草叢裡傳來的。\n到附近找找看吧。
+say	[Nurse Las]\nHmmm... Let's look around the hospital.	[護士娜娜]\n嗯……我們在醫院附近找找看吧。
+say	[Nurse Las]\nHey... ummm...\nYou know...\nCould you give that old lady a visit?	[護士娜娜]\n那個……嗯……\n你知道的……\n你能去拜訪一下那位老婆婆嗎？
+say	[Nurse Las]\nOh, me? I'll look be looking around here.	[護士娜娜]\n喔，我嗎？我會在這附近看看。
+say	[Nurse Las]\nAs you know, my feet hurt...\nYes?\nYes?	[護士娜娜]\n你也知道，我的腳很痛……\n對吧？\n對吧？
+say	[Nurse Las]\nOkay, off you go.\nI think she lives on the west side of town.\nGo on.	[護士娜娜]\n好，去吧。\n她好像住在鎮上的西邊。\n快去吧。
+say	[Nurse Las]\nHey you in the bushes, I'll tell on you if you don't go home now!	[護士娜娜]\n草叢裡的那個，再不回家我就去告狀喔！
+say	[Nurse Las]\nWhy!?\nStaying here won't solve anything.	[護士娜娜]\n為什麼！？\n待在這裡也解決不了任何事。
+say	[Nurse Las]\nHow'd it go?\nDid you meet the old lady?	[護士娜娜]\n怎麼樣？\n見到老婆婆了嗎？
+say	[Nurse Las]\nOh by the way, when [{*}], you were gone, I tried the door.\nIt did open...	[護士娜娜]\n喔對了，[{*}]，你不在的時候，我試著開了門。\n門真的打開了……
+say	[Nurse Las]\nBut the way to the 2nd floor was blocked.\nI thought the door opening was a break through, but turns out it wasn't.	[護士娜娜]\n但通往 2 樓的路被擋住了。\n我還以為門打開就是突破，結果並不是。
+say	[Nurse Las]\nAnyway, the first floor door is open, so let's go inside.\nEverything would be meaningless if the second floor door is not opened.	[護士娜娜]\n總之，1 樓的門開了，我們進去吧。\n不過 2 樓的門打不開的話，一切都沒有意義。
+say	[Nurse Las]\nCould you check the 2nd floor door again in case I missed something?	[護士娜娜]\n你能再去檢查一次 2 樓的門嗎？說不定我漏看了什麼。
+say	The hospital is infested with monsters, like the old lady said.\nHow could she have gone back and forth to the 2nd floor with her feet like that....	醫院裡就像老婆婆說的那樣，到處都是魔物。\n她的腳那樣，是怎麼往返 2 樓的……
+say	[Nurse]\nI want to be left alone.\nPlease leave.	[護士]\n我想一個人靜一靜。\n請離開。
+say	There's a talisman similar to the ones outside the hospital.\nLet's look around for something else.	那裡有一張和醫院外面那些很像的符咒。\n再找找看其他東西吧。
+say	After sticking on the talisman over the other one, the dark feeling lifted away, just like Las said.	把符咒貼在另一張上面後，就像拉絲說的，陰暗的感覺消失了。
+say	[Nurse Las]\n*Snigger*	[護士娜娜]\n嘻嘻……
+say	[Nurse Las]\nYes, yes!	[護士娜娜]\n好耶，好耶！
+say	[Nurse Las]\nThe annoying talismans are gone!	[護士娜娜]\n煩人的符咒不見了！
+say	[Nurse Las]\n*Giggle*	[護士娜娜]\n呵呵……
+say	[Nurse Las]\nHuman's are so dumb. You show them a pretty little helpless look and they fall for it.	[護士娜娜]\n人類真是愚蠢。只要裝出一副楚楚可憐的樣子，他們就會上當。
+say	[Nurse Las]\nFor your work, I shall take you to my room...\nDarn...	[護士娜娜]\n為了答謝你的辛勞，我就帶你去我的房間……\n可惡……
+say	[Nurse Las]\n......	[護士娜娜]\n……
+say	[Nurse Las]\nNo no no!\nYou still have those annoying talismans!!!	[護士娜娜]\n不不不！\n你身上還有那些煩人的符咒！！！
+say	[Nurse Las]\nThis is your lucky day!\n*Snigger*	[護士娜娜]\n今天算你走運！\n嘻嘻……
+say	Cannot feel anything evil about the talisman.\nOnly the bitter taste of being fooled around Las remains...	符咒上感覺不到任何邪氣。\n只剩下被拉絲耍得團團轉的苦澀……
+say	No power can be felt.	感覺不到任何力量。
+say	Pushed hard on the door, but it won't open.\nIt doesn't feel like it's locked or stuck, but encased by a layer of something.	用力推門，門卻打不開。\n感覺不像是鎖住或卡住，而是被某種東西包覆住了。
+say	Put the key inside the lock of the hospital door...\nBut it's not locked as expected.	把鑰匙插進醫院大門的鎖孔……\n果然，門並沒有上鎖。
+say	Then why is the door not opening?	那門為什麼打不開？
+say	The hospital door seems to be closed.	醫院的門好像關著。
+say	[Village Woman]\n......	[村莊小姐]\n……
+say	Seems very cautious about you.	她似乎對你很戒備。
+say	[Village Woman]\nOh~Are you an adventurer?\nIt seems like we have a lot of them in town lately.	[村莊小姐]\n喔～你是冒險家嗎？\n最近鎮上好像來了很多冒險家。
+say	[Village Woman]\nI was born here and never went far away from here, so I always feel like going on my adventures when I hear the stories they bring.	[村莊小姐]\n我在這裡出生，從來沒去過遠方，所以每次聽冒險家說故事，都好想去冒險。
+menu	Ask about the hospital.	詢問醫院的事。
+say	[Village Woman]\nThe hospital?\nIt's been closed for a very long time.\nThey don't talk about it around here.	[村莊小姐]\n醫院？\n它已經關閉很久了。\n這附近的人都不提那件事。
+say	[Village Woman]\nI never had to go to the hospital.\nI've been there once when I had a stomach ache as a child. I remember the place being creepy.	[村莊小姐]\n我從來不需要去醫院。\n只有小時候肚子痛去過一次。我記得那裡很陰森。
+say	[Village Woman]\nChildren never like hospitals.	[村莊小姐]\n小孩子都不喜歡醫院嘛。
+menu	Ask about the nurse.	詢問護士的事。
+say	[Village Woman]\nThe new nurse?\nI don't know.\nI haven't given it a thought.\nIt is strange to have a new nurse coming to a closed hospital.	[村莊小姐]\n新來的護士？\n我不知道。\n我沒想過這件事。\n一間關閉的醫院卻有新護士要來，確實很奇怪。
+say	[Village Woman]\nHave a nice day~	[村莊小姐]\n祝你有美好的一天～
+say	[Village Man]\nHmmm! Haven't seen you around?\nWhat brings you to our town?	[村莊先生]\n嗯！沒見過你呢？\n是什麼風把你吹到我們鎮上來的？
+say	[Village Man]\n*Laughs*\nAn adventurer, are you?\nWhen you have time, come and take a look around my pineapple farm.	[村莊先生]\n哈哈哈\n你是冒險家啊？\n有空的話，來我的鳳梨田逛逛吧。
+say	[Village Man]\nJust a little bit~\nfar from the village, but I'll give you all the pineapple you want in exchange for a good story of yours!	[村莊先生]\n離村子有那麼一點點～遠，不過只要你跟我說個精采的故事，鳳梨要多少我都給你！
+say	[Village Man]\nUmmm......\nYou mean that hospital?	[村莊先生]\n嗯……\n你是說那間醫院？
+say	[Village Man]\nIt was closed down because of an accident.\nBut I wouldn't trouble an outsider with the details......\nThere's not much I can tell you.	[村莊先生]\n因為發生了意外，醫院就關了。\n不過細節我不想讓外地人操心……\n我能告訴你的不多。
+say	[Village Man]\nOh!!!\nDid you meet the nurse?!	[村莊先生]\n喔！！！\n你見到護士了？！
+say	[{*}]\nShe was standing in front of the hospital.\nOh!\nShe must have gone to contact HQ.	[{*}]\n她剛才站在醫院前面。\n喔！\n她一定是去聯絡總部了。
+say	[Village Man]\nWe requested 'the nurse', and she's already here! We're saved!	[村莊先生]\n我們請來的「那位護士」已經到了！我們得救了！
+menu	The nurse?	那位護士？
+say	[Village Man]\nShe was invited here to save our hospital.	[村莊先生]\n她是我們請來拯救醫院的人。
+say	[Village Man]\nNow I have to spread the good news! Could you bring her to the inn at the center of town?	[村莊先生]\n我得趕快去散播這個好消息！你能帶她到鎮中心的旅館嗎？
+say	[Village Man]\nThat's where the doctor is staying.\nHe's been there ever since the hospital was closed.	[村莊先生]\n醫生就住在那裡。\n醫院關閉以後，他就一直待在那裡。
+say	[Village Man]\nWhoopeee!	[村莊先生]\n太好啦！
+say	[Village Man]\nWhoopeee!\nAn adventurer, are you?\nWhen you have time, come and take a look around my pineapple farm.	[村莊先生]\n太好啦！\n你是冒險家啊？\n有空的話，來我的鳳梨田逛逛吧。
+say	[Dr. Boon]\n......	[菲醫生]\n……
+say	[Dr. Boon]\nSo~ You're the new nurse?	[菲醫生]\n所以～你就是新來的護士？
+say	[Dr. Boon]\nNothing's more important for a nurse than their white uniform.\nGo get changed!	[菲醫生]\n對護士來說，沒有什麼比白色制服更重要了。\n快去換衣服！
+say	[Dr. Boon]\nOh! I'm sorry.\nWe're waiting for a new nurse.\nMy bad.	[菲醫生]\n喔！抱歉。\n我們在等新來的護士。\n是我搞錯了。
+say	[Dr. Boon]\nAha~\nSo that's what happened.\nOh, dear. I guess there was a misunderstanding.	[菲醫生]\n啊哈～\n原來是這麼回事。\n哎呀，看來是有誤會了。
+say	[Dr. Boon]\nYou see, I've been treating patients at the inn after what happened to the hospital.	[菲醫生]\n是這樣的，醫院出事以後，我就一直在旅館替病人看病。
+say	[Dr. Boon]\nEven so, I must apologize for making her stand there so long.	[菲醫生]\n即使如此，讓她在那裡站那麼久，我還是得道歉。
+say	[Dr. Boon]\nI can't leave right now because I have patients to look after. Why don't you go over and hand over this key?	[菲醫生]\n我有病人要照顧，現在走不開。你能替我把這把鑰匙交給她嗎？
+say	[Dr. Boon]\nAnd give her a message with the key saying, 'I'll leave it to your own discretion'.	[菲醫生]\n交鑰匙的時候，也幫我轉告她：「一切由妳自行判斷。」
+say	[Dr. Boon]\nI'll be there as soon as I'm done here.\nGood luck~	[菲醫生]\n我這邊一忙完就過去。\n祝你好運～
+say	[Dr. Boon]\n*Sigh*\nThe work... It never ends...\nHow am I supposed to handle all these patients on my own?	[菲醫生]\n唉……\n工作……永遠做不完……\n這麼多病人要我一個人怎麼顧得來？
+say	[Dr. Boon]\nWhat? What's a doctor doing in an inn?\nWell, why not?	[菲醫生]\n什麼？醫生怎麼會在旅館裡？\n這有什麼不可以的？
+say	It's just a bush.\nA sweet scent of wood rises when shaken.	只是一叢灌木。\n搖一搖，就飄出一股甜甜的木頭香氣。
+say	[???]\nDon't come any closer!\nOld {*}!\nHow'd you know I was here?	[？？？]\n不要過來！\n{*}老頭！\n你怎麼知道我在這裡？
+say	[{*}]\nI'm not old.	[{*}]\n我才不老。
+menu	About its mom.	關於他的媽媽。
+menu	About ???.	關於？？？。
+menu	Ask about the old lady.	詢問老婆婆的事。
+menu	Ask about the hospital grounds.	詢問醫院周遭的事。
+say	[???]\nIt's the lady who lives next door to us.	[？？？]\n是住在我們家隔壁的老婆婆。
+say	[???]\nI saw her a few days ago doing something around the hospital.	[？？？]\n幾天前，我看到她在醫院附近做些什麼。
+say	[???]\nI couldn't see what she was doing from here, but I found some sticks there after she'd left.	[？？？]\n從這裡看不清楚她在做什麼，不過她走了以後，我在那裡發現了一些樹枝。
+say	[???]\nI dunno.\nNothing's different except for the sticks.	[？？？]\n我不知道。\n除了樹枝以外，沒什麼不一樣。
+say	[???]\nThe old lady comes back once in a while to check on the sticks.\nMy heart races when that happens!	[？？？]\n老婆婆偶爾會回來檢查那些樹枝。\n每次那樣我的心都跳得好快！
+say	[???]\nPromise me you won't tell anyone that you saw me!!!\nPromise?!	[？？？]\n答應我，不要跟任何人說你看到我了！！！\n答應我喔？！
+say	There's a trace of a young child.\nThink the child's gone home now.	這裡有小孩子留下的痕跡。\n那孩子應該已經回家了。
+say	A strange stick is planted on the ground.\nA mysterious force can be felt.	地上插著一根奇怪的樹枝。\n感覺得到一股神祕的力量。
+menu	Pull it out.	拔出來。
+say	Pulled out the deeply planted stick.\nThe hospital seems to have become more gloomy.	把插得很深的樹枝拔了出來。\n醫院似乎變得更陰森了。
+say	Better show Las the talisman.	最好把符咒拿給拉絲看看。
+say	After pulling out the deeply planted stick, an uneasy feeling washes over.	把插得很深的樹枝拔出來後，一股不安的感覺湧上心頭。
+say	It looks ominous. Better leave it alone.	看起來很不祥，最好別碰它。
+say	There's a strange looking stick.	有一根看起來很奇怪的樹枝。
+say	[Bent Old Lady]\nHo ho ho ho~~	[彎腰老太太]\n呵呵呵呵～～
+say	[{*}]\nMa'am, excuse me, but can I ask you a question?	[{*}]\n老婆婆，不好意思，可以請教您一個問題嗎？
+say	[{*}]\nMa'am?	[{*}]\n老婆婆？
+say	[{*}]\nMa'am!!!!!!!!!	[{*}]\n老婆婆！！！！！！！！
+say	[Bent Old Lady]\nWho? What?	[彎腰老太太]\n誰？什麼？
+say	[{*}]\nExcuse me, but can I ask you something?	[{*}]\n不好意思，可以問您一件事嗎？
+say	[Bent Old Lady]\nWhat? I can't hear you.\nSpeak up!	[彎腰老太太]\n什麼？我聽不到。\n大聲一點！
+say	[{*}]\nI! Have! Something! To! Ask! You!	[{*}]\n我！有！事！要！問！您！
+say	[Bent Old Lady]\nOh~Yes dear~\nI'll tell you everything I know, dear~	[彎腰老太太]\n喔～好啊，孩子～\n我知道的都告訴你喔，孩子～
+say	[{*}]\nDo you know anything about the hospital?	[{*}]\n您知道醫院的事嗎？
+say	[Bent Old Lady]\nHospital?\n........	[彎腰老太太]\n醫院？\n……
+say	[Bent Old Lady]\nHospital?!?!?!?	[彎腰老太太]\n醫院？！？！？！？
+say	[Bent Old Lady]\nThat hospital is cursed!\nSomething wicked is living there!	[彎腰老太太]\n那間醫院被詛咒了！\n有邪惡的東西住在那裡！
+say	[Bent Old Lady]\nThe thing took away my poor little girl.	[彎腰老太太]\n那東西帶走了我可憐的女兒。
+menu	Ask about her daughter.	詢問她女兒的事。
+say	[Bent Old Lady]\nEverybody was happy to hear about the hospital being built.	[彎腰老太太]\n聽到要蓋醫院的時候，大家都很高興。
+say	[Bent Old Lady]\nWe no longer had to go to other towns for medical care.	[彎腰老太太]\n我們再也不用跑到別的鎮上看病了。
+say	[Bent Old Lady]\nBut the one they built didn't work out so well.\nIt couldn't cure people.\nI knew this would happen when they chopped down the old tree to build it.	[彎腰老太太]\n可是他們蓋的醫院不太順利，\n根本治不好人。\n當他們砍掉那棵老樹來蓋醫院時，我就知道會這樣了。
+say	[Bent Old Lady]\nBut the administrator wouldn't listen.\nFar from curing people, they started to die.\nSo did my daughter...	[彎腰老太太]\n但院長就是不聽。\n別說治好人了，病人反而開始死去。\n我女兒也是……
+say	[Bent Old Lady]\nShe suffered from nothing life threatening.\nIt was...\nJust a cold......	[彎腰老太太]\n她得的根本不是什麼要命的病。\n只是……\n只是感冒而已……
+say	[Bent Old Lady]\nThe wicked thing.... My daughter...\nThere's something in that hospital.	[彎腰老太太]\n那邪惡的東西……我的女兒……\n那間醫院裡有東西。
+menu	Show her the stick.	給她看樹枝。
+say	[Bent Old Lady]\nWhat?\nArghhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh	[彎腰老太太]\n什麼？\n啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊
+say	[Bent Old Lady]\nArghhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh	[彎腰老太太]\n啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊
+say	[Bent Old Lady]\nArghhhhhhhhhh!!!!!!!!!!!	[彎腰老太太]\n啊啊啊啊啊！！！！！！！！！！！
+say	[Bent Old Lady]\nWhat have you done!\nThat... That was a talisman to stop the wicked thing!	[彎腰老太太]\n你做了什麼！\n那……那是用來鎮住那邪惡東西的符咒啊！
+say	[Bent Old Lady]\nIf you pull them up, it will go after people again!	[彎腰老太太]\n要是把它們拔起來，那東西又會去找人下手了！
+say	[Bent Old Lady]\nI saw it!\nI saw it when they closed the hospital saying that everybody had died.	[彎腰老太太]\n我看到了！\n他們說大家都死了，把醫院關起來的時候，我看到了。
+say	[Bent Old Lady]\nBut they all knew.\nThe patients weren't all dead.	[彎腰老太太]\n可是大家都心知肚明。\n病人並沒有全部死掉。
+say	[Bent Old Lady]\nTaken alive...\nBy the thing that took my daughter...	[彎腰老太太]\n是被活生生帶走的……\n被帶走我女兒的那東西……
+say	[Bent Old Lady]\nOh dear.	[彎腰老太太]\n天啊。
+say	Nurse Las may be in danger, standing alone in front of the hospital.\nIf I don't return quickly...	護士娜娜一個人站在醫院前面，可能會有危險。\n要是不趕快回去……
+say	[Bent Old Lady]\nYes? The talisman?\nI asked the shaman up north of the village to make them,	[彎腰老太太]\n嗯？符咒？\n那是我請村子北邊的薩滿做的，
+say	[Bent Old Lady]\nNot famous, but a talented shaman.	[彎腰老太太]\n她雖然沒什麼名氣，但是個很有本事的薩滿。
+say	[Bent Shaman]\nUrgh Urgh Urghhhhhh	[彎腰薩滿]\n嗚呃、嗚呃、嗚呃呃呃～
+say	Doesn't give even a glance...	連看都不看一眼……
+say	[Bent Shaman]\nHmmmm...\nI feel, feel....	[彎腰薩滿]\n嗯……\n我感覺到、感覺到……
+say	[Bent Shaman]\nI feel something bad from you...	[彎腰薩滿]\n我從你身上感覺到不好的東西……
+say	[Bent Shaman]\nNo no...\nYou need not say anything!\nYou'll be needing this.	[彎腰薩滿]\n不不……\n你什麼都不用說！\n你會需要這個的。
+say	[Bent Shaman]\nIt's okay.\nNo need for money.\nIt's the karma this village must face...	[彎腰薩滿]\n沒關係。\n不用錢。\n這是這個村子必須面對的業障……
+say	Bingo!	賓果！
+say	Error occurred.	發生錯誤。
+say	Hi, I'm the Pintados Festival Manager. Please select an item.\nTime Value: ({*}/344)\nLesser Agimat Value: ({*}/1,000)\nCross Value: ({*}/1,000)\nDyestuffs Value: ({*}/300)\nRecent Tattoo Creator: {*}	你好，我是平達多斯慶典管理員。請選擇項目。\n時間數值：（{*}/344）\n平安符(小)數值：（{*}/1,000）\n十字架數值：（{*}/1,000）\n染料數值：（{*}/300）\n最近的刺青製作者：{*}
+menu	Eastern Medicine Button ? Start & End	東方醫學按鈕 ? 開始與結束
+menu	Detail Button ? Adjust Value	詳細按鈕 ? 調整數值
+menu	Start Timer	開始計時
+menu	End Timer	結束計時
+say	This is the Eastern Medicine Control Button.\nYou can set the Start or End values for the festival.	這是東方醫學控制按鈕。\n可以設定慶典的開始或結束數值。
+menu	Start Pintados Festival	開始平達多斯慶典
+menu	End Pintados Festival	結束平達多斯慶典
+menu	NPC_ON	{keep}
+menu	NPC_OFF	{keep}
+say	Start the Pintados Festival.	開始平達多斯慶典。
+say	End the Pintados Festival.	結束平達多斯慶典。
+say	Add an NPC.	新增 NPC。
+say	Remove an NPC.	移除 NPC。
+say	Adjust the global value. Please select the value to adjust.	調整全域數值。請選擇要調整的數值。
+menu	Complete Adjustment	完成調整
+menu	Time (	時間 (
+menu	Lesser Agimat (	平安符(小) (
+menu	Silver Cross (	銀十字架 (
+menu	Dyestuffs (	染料 (
+say	Completed global adjustment.	已完成全域數值調整。
+say	Adjust Time [0~344]\nGlobal Increase by 1/30 min.\n1 - 49 -> Day 1\n50 - 98 -> Day 2\n99 - 147 -> Day 3\n148 - 196 -> Day 4\n197 - 245 -> Day 5\n246 - 294 -> Day 6\n295 - 343 -> Day 7\nGlobal 1 = 1 hr.	調整時間 [0~344]\n全域數值每 30 分鐘增加 1。\n1 - 49 -> 第 1 天\n50 - 98 -> 第 2 天\n99 - 147 -> 第 3 天\n148 - 196 -> 第 4 天\n197 - 245 -> 第 5 天\n246 - 294 -> 第 6 天\n295 - 343 -> 第 7 天\n全域數值 1 = 1 小時。
+say	Adjust the accumulated value for the Lesser Agimat.\nValues can be adjusted between 0 to 1000.	調整平安符(小)的累計數值。\n可調整範圍為 0 到 1000。
+say	Adjust the accumulated value of the Silver Cross.\nValues can be adjusted between 0 to 1000.	調整銀十字架的累計數值。\n可調整範圍為 0 到 1000。
+say	Adjust the accumulated value for the Dyestuff.\nValues can be adjusted between 0 to 300.	調整染料的累計數值。\n可調整範圍為 0 到 300。
+say	Time Value: ({*}/344)\nLesser Agimat Value: ({*}/1,000)\nCross Value: ({*}/1,000)\nDyestuffs Value: ({*}/300)\nThis is the current value. Do you want to adjust it?	時間數值：（{*}/344）\n平安符(小)數值：（{*}/1,000）\n十字架數值：（{*}/1,000）\n染料數值：（{*}/300）\n這是目前的數值。要調整嗎？
+say	[Isco]\nMany adventurers helped find festival items that I returned to the village.	[伊斯可]\n很多冒險家幫我找回了要帶回村子的慶典物品。
+say	[Isco]\nHe he... Now we can hold the '^7A96E0Pintados Festival^000000'.	[伊斯可]\n嘿嘿……這下可以舉辦「^7A96E0平達多斯慶典^000000」了。
+say	[Isco]\nHe he... The fun '^7A96E0Pintados Festival^000000' is in full swing.	[伊斯可]\n嘿嘿……好玩的「^7A96E0平達多斯慶典^000000」正熱鬧著呢。
+say	[Isco]\nToday's the first day of the '^7A96E0Pintados Festival^000000'. The festival is held for 7 days, so have fun.	[伊斯可]\n今天是「^7A96E0平達多斯慶典^000000」的第一天。慶典會舉辦 7 天，好好玩吧。
+say	[Isco]\nOh! Did you know?\nVillage tattooists draw tattoos only during the '^7A96E0Pintados Festival^000000'.	[伊斯可]\n喔！你知道嗎？\n村裡的刺青師只有在「^7A96E0平達多斯慶典^000000」期間才會幫人刺青。
+say	[Isco]\nToday's the third day of the '^7A96E0Pintados Festival^000000'.	[伊斯可]\n今天是「^7A96E0平達多斯慶典^000000」的第三天。
+say	[Isco]\nVillagers say that an adventurer named {*} got a tattoo at the festival.	[伊斯可]\n村民說有位叫 {*} 的冒險家在慶典上刺了青。
+say	[Isco]\nThe Tattooist is scary and doesn't draw tattoos for just anyone so the adventurer must be special.	[伊斯可]\n刺青師很可怕，不是誰都肯幫忙刺青，那位冒險家一定很特別。
+say	[Isco]\nAn adventurer named {*} is famous in the village.	[伊斯可]\n有位叫 {*} 的冒險家在村子裡很出名。
+say	[Isco]\nHave you every seen ^FF8440Bakonawa^000000, the monster known to swallow the moon? They say he is really ferocious.	[伊斯可]\n你看過會吞下月亮的魔物^FF8440食月暴龍^000000嗎？聽說牠非常兇猛。
+say	[Isco]\nI'm so sad. Many adventurers helped to hold the '^7A96E0Pintados Festival^000000' and now only one day is left.	[伊斯可]\n好難過。很多冒險家幫忙才辦成「^7A96E0平達多斯慶典^000000」，現在只剩下一天了。
+say	[Isco]\nOh gosh! It's already the last day of the '^7A96E0Pintados Festival^000000'. Can't believe there won't be more festivities.	[伊斯可]\n天啊！已經是「^7A96E0平達多斯慶典^000000」的最後一天了。真不敢相信熱鬧要結束了。
+say	[Isco]\nOh no. What will we do with the festival coming to an end.	[伊斯可]\n糟糕，慶典要結束了，我們該怎麼辦。
+menu	How many did you collect?	你收集了多少？
+menu	Brought back a lost belonging.	帶回了遺失的物品。
+say	[Isco]\nThere is a traditional festival held since ancient times\nin Baryo Mahiwaga called the '^7A96E0Pintados Festival^000000'.	[伊斯可]\n巴勒攸從古時候就有一個傳統慶典，\n叫做「^7A96E0平達多斯慶典^000000」。
+say	[Isco]\nI don't think I'll make it to the festival this time.	[伊斯可]\n這次的慶典我恐怕趕不上了。
+say	[Isco]\nI was going back to the village delivering 1000 Lesser Agimats, 1000 Silver Crosses, and 300 Dyestuffs as an errand from Port Malaya.	[伊斯可]\n我幫馬來港跑腿，要把 1000 個平安符(小)、1000 個銀十字架和 300 個染料送回村子。
+say	[Isco]\nBut '^FF8440Bongisungisu^000000' appeared out of nowhere and took the items away from me.	[伊斯可]\n結果「^FF8440獨眼怪^000000」不知道從哪裡冒出來，把東西搶走了。
+menu	Are you hurt?	你受傷了嗎？
+say	[Isco]\nFortunately not.	[伊斯可]\n幸好沒有。
+say	[Isco]\nBut I'm in deep trouble. The '^7A96E0Pintados Festival^000000' can't be held without those items. What should I do.	[伊斯可]\n可是我麻煩大了。沒有那些物品，「^7A96E0平達多斯慶典^000000」就辦不成了。該怎麼辦才好。
+say	[Isco]\nMany adventurers are helping out but only collected...	[伊斯可]\n很多冒險家都在幫忙，但目前只收集到……
+say	[Isco]\nLesser Agimat {*}, Silver Cross {*}, Dyestuff {*} so far.	[伊斯可]\n平安符(小) {*} 個、銀十字架 {*} 個、染料 {*} 個。
+say	[Isco]\nSigh... We are still short of materials to start the '^7A96E0Pintados Festival^000000'.	[伊斯可]\n唉……要開始「^7A96E0平達多斯慶典^000000」，材料還是不夠。
+say	[Isco]\nOh~ Really? Wow!\nThanks! {*} {*}!!\nHe he. What did you bring?	[伊斯可]\n喔～真的嗎？哇！\n謝謝！{*} {*}！！\n嘿嘿，你帶了什麼來？
+menu	Lesser Agimat (^FF0000	平安符(小) (^FF0000
+menu	Collection complete	收集完成
+menu	short	不足
+menu	Silver Cross (^FF0000	銀十字架 (^FF0000
+menu	Dyestuff (^FF0000	染料 (^FF0000
+say	[Isco]\nWow! {*} You've brought {*}!	[伊斯可]\n哇！{*}，你帶 {*} 來了！
+say	[Isco]\nWait. One... two...	[伊斯可]\n等等，1 個……2 個……
+say	Eh... oh? I already have all the {*} I need. {*}! But thank you for helping.	咦……喔？{*} 我已經收集夠了。{*}！不過還是謝謝你幫忙。
+say	I am {*} short of {*}. How many did you bring?	{*} 還差 {*} 個。你帶了多少來？
+menu	One?!	1 個？！
+menu	Enter quantity.	輸入數量。
+say	[Isco]\nHe he... You've brought back one.	[伊斯可]\n嘿嘿……你帶回了 1 個。
+say	[Isco]\nHe he... I'm slow with numbers. I get lost when it's over 50. How many will you give me?	[伊斯可]\n嘿嘿……我對數字很不在行，超過 50 就搞不清楚了。你要給我幾個？
+say	[Isco]\nSigh~ I'm lost! I can't count if the numbers are weird.	[伊斯可]\n唉～我搞糊塗了！數字怪怪的我就數不來。
+say	[Isco]\nSigh~ {*}! Where is the {*}?	[伊斯可]\n唉～{*}！{*} 在哪裡？
+say	I am {*} short of Dyestuffs. What kind of Dyestuff did you bring?	染料還差 {*} 個。你帶了哪一種染料來？
+say	[Isco]\nSigh~ You don't have any {*}.	[伊斯可]\n唉～你身上沒有 {*}。
+say	[Isco]\n{*}! How many {*} can you give me from the {*} you have?	[伊斯可]\n{*}！你身上的 {*} 可以給我幾個？（目前有 {*} 個）
+menu	Enter Quantity	輸入數量
+menu	All	全部
+say	[Isco]\nSigh~ I told you I'm not good with numbers.	[伊斯可]\n唉～我就說我對數字不在行嘛。
+say	[Isco]\nSigh... I'm short of {*}.	[伊斯可]\n唉……{*} 不夠。
+say	[Isco]\nHe he... Thanks. {*}!	[伊斯可]\n嘿嘿……謝謝。{*}！
+say	Whoa! We've collected all the {*} we need. Happy~!	哇！需要的 {*} 都收集齊了。好開心～！
+say	I only need {*} more {*}.	只差 {*} 個 {*} 了。
+say	[Tattooist]\nWhy do you want a Tattoo?	[刺青師]\n你為什麼想要刺青？
+menu	What is a Tattoo?	刺青是什麼？
+menu	I'm curious about the effect of Tattoos.	我很好奇刺青的效果。
+menu	I need a Tattoo.	我需要刺青。
+say	[Tattooist]\nA Tattoo of a powerful monster is said to increase the ability of the holder.	[刺青師]\n據說刺上強大魔物的刺青，就能提升刺青者的能力。
+menu	Awesome. How can I get one?	太棒了。要怎麼樣才能刺青？
+say	[Tattooist]\nDrawing a Tattoo is a very holy task.	[刺青師]\n刺青是一項非常神聖的工作。
+say	[Tattooist]\n10 Ancient Grudges to protect me while I draw Tattoos.	[刺青師]\n需要 10 個御守平安符，在我刺青時保護我。
+say	[Tattooist]\n1 Doll that looks like a powerful monster.	[刺青師]\n1 個模樣像強大魔物的娃娃。
+say	[Tattooist]\nAnd last but not least, 1 Spirit Piece to imbue the energy of a powerful monster into the Tattoo.	[刺青師]\n最後也是最重要的，1 個靈魂碎片，把強大魔物的能量注入刺青裡。
+menu	What kind of Tattoo will you draw?	你會畫哪種刺青？
+say	[Tattooist]\nI can draw 3 kinds of Tattoos.	[刺青師]\n我會畫 3 種刺青。
+say	[Tattooist]\nBangungot Agimat Tattoo for a powerful monster that comes from an old gigantic tree in Port Malaya.	[刺青師]\n噩夢死神符紋，代表來自馬來港古老巨樹的強大魔物。
+say	[Tattooist]\nBakonawa Agimat Tattoo for a huge monster that can swallow the moon.	[刺青師]\n巴庫暴龍符紋，代表能吞下月亮的巨大魔物。
+say	[Tattooist]\nBuwaya Agimat Tattoo for a giant alligator that kidnaps people.	[刺青師]\n寶箱巨鱷符紋，代表會擄人的巨型鱷魚。
+menu	Where can I get the Spirit Pieces and Doll?	靈魂碎片和娃娃要去哪裡取得？
+say	[Tattooist]\nYou can get these powerful items from Buwaya, Bangungot, and Bakonawa themselves but it won't be an easy task.	[刺青師]\n這些強大的物品可以從寶箱巨鱷、噩夢死神和食月暴龍身上取得，不過可不是件容易的事。
+say	[Tattooist]\nThis holy task isn't done every day. Tattoos are drawn only during the '^7A96E0Pintados Festival^000000'.	[刺青師]\n這神聖的工作不是天天都做的。只有在「^7A96E0平達多斯慶典^000000」期間才會刺青。
+say	[Tattooist]\nWhich Tattoo's effect are you curious about?	[刺青師]\n你對哪一種刺青的效果感興趣？
+menu	Bangungot Agimat Tattoo	噩夢死神符紋
+menu	Buwaya Agimat Tattoo	寶箱巨鱷符紋
+menu	Bakonawa Agimat Tattoo	巴庫暴龍符紋
+say	[Tattooist]\nNeed 10 Ancient Grudges, 1 Piece of Bangungot's Spirit, and 1 Bangungot Doll to create	[刺青師]\n製作需要 10 個御守平安符、1 個噩夢死神靈魂碎片和 1 個噩夢死神娃娃
+say	[Tattooist]\nThe Bangungot Agimat Tattoo holds the energy of an old gigantic tree in Port Malaya.	[刺青師]\n噩夢死神符紋蘊含馬來港古老巨樹的能量。
+say	[Tattooist]\nIncreases the effect of healing others by 4% and healing from others by 7%.	[刺青師]\n對他人的治癒效果提升 4%，受到他人治癒的效果提升 7%。
+say	[Tattooist]\nNeed 10 Ancient Grudges, 1 Piece of Buwaya's Spirit, and 1 Buwaya Doll to create	[刺青師]\n製作需要 10 個御守平安符、1 個寶箱巨鱷靈魂碎片和 1 個寶箱巨鱷娃娃
+say	[Tattooist]\nThe Buwaya Agimat Tattoo contains the energy from a giant alligator.	[刺青師]\n寶箱巨鱷符紋蘊含巨型鱷魚的能量。
+say	[Tattooist]\nIncreases MATK by +7% and decreases Fixed Casting by 7%.	[刺青師]\nMATK +7%，固定詠唱時間減少 7%。
+say	[Tattooist]\nNeed 10 Ancient Grudges, 1 Piece of Bakonawa's Spirit, and 1 Bakonawa Doll to create	[刺青師]\n製作需要 10 個御守平安符、1 個巴庫暴龍靈魂碎片和 1 個巴庫暴龍娃娃
+say	[Tattooist]\nThe Bakonawa Agimat Tattoo holds the energy from a gigantic monster that can swallow the moon.	[刺青師]\n巴庫暴龍符紋蘊含能吞下月亮的巨大魔物的能量。
+say	[Tattooist]\nIncreases ATK by +7% and ASPD by 10%.	[刺青師]\nATK +7%，ASPD 提升 10%。
+say	[Tattooist]\nLooks like you've got all the answers. Hope you enjoy your journey.	[刺青師]\n看來你的問題都問完了。祝你旅途愉快。
+say	[Tattooist]\nDo you have any questions about other Tattoo effects?	[刺青師]\n對其他刺青的效果還有疑問嗎？
+say	[Tattooist]\nThe holy task of drawing Tattoos is only done during the '^7A96E0Pintados Festival^000000'. Sorry but looks like the festival is not on.	[刺青師]\n刺青這項神聖的工作只在「^7A96E0平達多斯慶典^000000」期間進行。抱歉，現在似乎不是慶典期間。
+say	[Tattooist]\nYou've come right on time during the '^7A96E0Pintados Festival^000000'.	[刺青師]\n你來得正是時候，正好是「^7A96E0平達多斯慶典^000000」期間。
+say	[Tattooist]\nThere is no time like during the holy '^7A96E0Pintados Festival^000000' to draw Tattoos.	[刺青師]\n沒有比神聖的「^7A96E0平達多斯慶典^000000」期間更適合刺青的時候了。
+say	[Tattooist]\nThe festival doesn't last long so I should start drawing. What Tattoo do you need?	[刺青師]\n慶典時間不長，我得趕快開始了。你需要哪一種刺青？
+menu	I will think it over.	我再考慮一下。
+say	[Tattooist]\nHope you enjoy the '^7A96E0Pintados Festival^000000'.	[刺青師]\n祝你好好享受「^7A96E0平達多斯慶典^000000」。
+say	[Tattooist]\nI think you are short on materials.\nNeed 10 Ancient Grudges, 1 Piece of {*}'s Spirit, and 1 {*} Doll to create a ^EE1D11{*} Agimat Tattoo^000000.	[刺青師]\n你的材料好像不夠。\n製作需要 10 個御守平安符、1 個 {*} 靈魂碎片和 1 個 {*} 娃娃，才能做出^EE1D11{*} 符紋^000000。
+say	[Tattooist]\nThe materials are full with holy energy. I'm sure we'll get a great Tattoo using these.	[刺青師]\n這些材料充滿了神聖的能量。用它們一定能做出很棒的刺青。
+say	[Tattooist]\nPlease don't interrupt while I'm working on drawing a holy Tattoo if you want it to come out right.	[刺青師]\n想要刺青成功的話，在我畫神聖刺青的時候請不要打擾我。
+say	The Tattooist placed the Ancient Grudges around the workplace.	刺青師把御守平安符擺在工作區四周。
+say	The Ancient Grudge lit up and tools starts to glow. He smiled satisfyingly at the glowing tools and materials.	御守平安符亮了起來，工具也開始發光。他看著發光的工具和材料，滿意地笑了。
+say	And then {*} stared intensely at the doll as if to remember every detail of it in his head.	接著 {*} 目不轉睛地盯著娃娃，彷彿要把每個細節都記在腦海裡。
+menu	Aren't you going to start?	你還不開始嗎？
+say	[Tattooist]\nOh no, now you ruined it.\nI cannot draw a Tattoo for someone like you who doesn't understand art. You can take back the remaining materials.	[刺青師]\n唉，你把一切都毀了。\n我沒辦法替你這種不懂藝術的人刺青。剩下的材料你拿回去吧。
+say	Received back 5 Ancient Grudges, {*} Doll, and Piece of {*}'s Spirit.	拿回了 5 個御守平安符、{*} 娃娃和 {*} 靈魂碎片。
+say	Think he will melt the doll with his eyes?	他該不會想用眼神把娃娃融化吧？
+say	He closed and opened his eyes slowly as if to memorize the doll in his head and then held up a glowing tool to start drawing.	他緩緩閉上眼又睜開，像是要把娃娃牢記在心裡，接著舉起發光的工具開始作畫。
+say	The {*} Tattoo was completed almost instantly.	{*} 的刺青圖幾乎一下子就畫好了。
+say	But he kept on looking at each corner of the drawing as if he didn't like some of its details.	但他還是一直盯著圖的每個角落，好像有些細節不太滿意。
+menu	Looks good to me.	我覺得很好啊。
+say	[Tattooist]\nErgh! I told you not to interrupt!	[刺青師]\n呃啊！我說過不要打擾我！
+say	The Tattooist ripped up the drawing irritably.	刺青師煩躁地把圖撕掉了。
+say	[Tattooist]\nI can't continue like this. Maybe another time. You can take back the remaining materials.	[刺青師]\n這樣我沒辦法繼續。下次吧。剩下的材料你拿回去吧。
+say	He looked at the drawing intensely for a long time and then nodded with a satisfied smile.	他盯著圖看了很久，然後滿意地笑著點了點頭。
+say	Looks like he is satisfied with the {*} drawing.	看來他對 {*} 的圖很滿意。
+say	But now he is staring at the sky without doing anything else. What is he waiting for?	但他現在什麼也不做，只是盯著天空。他在等什麼？
+menu	When will it be done?	什麼時候會好？
+say	[Tattooist]\n.	[刺青師]\n.
+say	[Tattooist]\n. .	[刺青師]\n. .
+say	[Tattooist]\n. . .	[刺青師]\n. . .
+say	[Tattooist]\n. . . .	[刺青師]\n. . . .
+say	[Tattooist]\n. . . . .	[刺青師]\n. . . . .
+say	[Tattooist]\n. . . . . .	[刺青師]\n. . . . . .
+say	[Tattooist]\n. . . . . . .	[刺青師]\n. . . . . . .
+say	The Tattooist's eyes started to shine after staring at the sky for awhile, then he broke the Piece of {*}'s Spirit with both his hands.	刺青師盯著天空好一會兒，眼睛開始發亮，接著用雙手捏碎了 {*} 靈魂碎片。
+say	The Piece of {*}'s Spirit is shattered into powder. The Tattooist's hands are glowing.	{*} 靈魂碎片碎成了粉末。刺青師的雙手正在發光。
+menu	Why did you break the pieces...	你為什麼要捏碎碎片……
+say	The glowing light from his hands faded away. He starred at his hands for a while and then ripped up the drawing irritably.	他手上的光芒漸漸消失了。他盯著自己的手看了一會兒，然後煩躁地把圖撕掉了。
+say	[Tattooist]\nI was this close to completing a wonderful piece but you ruined it. Not in a good mood. You can take the remaining materials.	[刺青師]\n差一點就要完成一件傑作了，卻被你毀了。我現在心情很差。剩下的材料你拿回去吧。
+say	Received back 5 Ancient Grudges and the doll.	拿回了 5 個御守平安符和娃娃。
+say	He held up the powder in both hands and then blew it onto the drawing.	他雙手捧起粉末，朝圖上吹了過去。
+say	All Ancient Grudges started to burn and then the glowing light from the {*} drawing faded away.	所有御守平安符開始燃燒，接著 {*} 圖上的光芒漸漸消失了。
+say	Blinking light on top of the drawing.	圖上閃爍著光芒。
+say	Light faded away and the {*} drawing is no longer the simple one it was before.	光芒消失後，{*} 的圖已經不再是原本那張普通的圖了。
+say	The {*} drawing looks as if it is... alive.	{*} 的圖看起來彷彿……活了過來。
+say	The Tattooist is finally satisfied and is all smiles.	刺青師終於滿意了，笑得合不攏嘴。
+say	[Tattooist]\nHa ha. It came out great.	[刺青師]\n哈哈，做得太好了。
+say	[Tattooist]\nI'm sorry you had to wait for a long time. But it was worth it cause I haven't created a Tattoo of this quality in a long time.	[刺青師]\n抱歉讓你等了這麼久。不過很值得，我已經很久沒做出這麼好的刺青了。
+say	[Tattooist]\nThe ^EE1D11{*} Agimat Tattoo^000000 you've waited for is now completed.	[刺青師]\n你等待已久的^EE1D11{*} 符紋^000000完成了。
+say	[Tourist]\nI came from afar and dropped everything to come and enjoy the 'Pintados Festival'.	[觀光客]\n我大老遠拋下一切，就是為了來參加「平達多斯慶典」。
+say	[Tourist]\nI don't regret visiting but...	[觀光客]\n來這一趟是不後悔啦，但是……
+say	[Tourist]\nI don't like the Tattoo I got after all I've gone through to get it.	[觀光客]\n費了這麼大的工夫，結果刺出來的刺青我不喜歡。
+say	[Tourist]\nI've looked at it in the light but I think the Tattooist made a mistake.	[觀光客]\n我拿到光線下看過了，我覺得刺青師搞錯了。
+say	[Tourist]\nThis ruined my whole visit.	[觀光客]\n整趟旅行都被毀了。
+say	[Tourist]\nTsk!	[觀光客]\n嘖！
+say	[Tourist]\nI heard of the 'Pintados Festival' and came all the way from Kunlun.	[觀光客]\n我聽說了「平達多斯慶典」，大老遠從崑崙跑來。
+say	[Tourist]\nJust in case you might think otherwise, this is a mask on my face and not a tattoo.	[觀光客]\n先說清楚，免得你誤會，我臉上這個是面具，不是刺青。
+say	[Tourist]\nHey, hear me. This isn't the Tattoo I wanted.	[觀光客]\n喂，聽我說。這不是我要的刺青。
+say	[Tourist]\nI asked for a Bakonawa Tattoo but the more I look at it, this is Bangungot.	[觀光客]\n我要的是食月暴龍的刺青，可是越看越覺得這是噩夢死神。
+say	[Tattooist]\nNo... you said that you wanted that one. Don't be so difficult.	[刺青師]\n不……是你說要這個的。別這麼難搞。
+say	[Tourist]\nDon't you know that customer is king? Huh? Do you want a bad reputation?	[觀光客]\n你不知道顧客至上嗎？嗯？想被說閒話是不是？
+say	[Tattooist]\nUgh... Can't believe this.	[刺青師]\n唉……真不敢相信。
+say	[Tattooist]\nAh... I can't work with customers like this.	[刺青師]\n啊……碰到這種客人我沒辦法做事。
+say	[Tattooist]\nHow many times do I have to tell you, you said you wanted a Bangungot.	[刺青師]\n到底要我講幾遍，你說你要的是噩夢死神。
+say	[Tattooist]\nOuch, my throat... Shouting will get me nowhere.	[刺青師]\n唉唷，我的喉嚨……吼也沒用。
+say	[Tourist]\nThey say the Pintados Festival will only be held for one week.	[觀光客]\n聽說平達多斯慶典只會舉辦一個星期。
+say	[Tourist]\nI came from Luoyang without knowing about the festival. Must be my lucky day.	[觀光客]\n我從龍之城來，事先不知道有慶典。今天一定是我的幸運日。
+say	ba-dum-DUM- ba-dum-DUM	咚咚咚－咚咚咚
+say	[Drumming Young Man]\nThe Pintados Festival wouldn't be a festival without a drummer.	[打鼓的青年]\n平達多斯慶典沒有鼓手就不像慶典了。
+say	[Drumming Young Man]\nWhy don't you join?	[打鼓的青年]\n要不要一起來？
+say	[Drumming Young Man]\nThe Pintados from Pintados Festival means painted in our language.	[打鼓的青年]\n平達多斯慶典的「平達多斯」，在我們的語言裡是「彩繪」的意思。
+say	[Drumming Young Man]\nSo that is probably why we have people drawing special Tattoos during the festival.	[打鼓的青年]\n所以慶典期間才會有人畫特別的刺青吧。
+say	[Drumming Young Man]\nI don't remember it accurately, but they say the Pintados Festival was to celebrate a rich harvest.	[打鼓的青年]\n我記不太清楚，不過聽說平達多斯慶典是為了慶祝豐收。
+say	ba-dum-TSH- ba-dum-TSH-	咚咚鏘－咚咚鏘－
+say	[Beat Catching Boy]\nI always get energetic when I hear drums and sticks in a rhythmic beat.	[打拍子的少年]\n每次聽到鼓和鼓棒打出節奏，我就渾身是勁。
+say	[Beat Catching Boy]\nba-dum-TSH- ba-dum-TSH- So much fun!	[打拍子的少年]\n咚咚鏘－咚咚鏘－好好玩！
+say	[Beat Catching Boy]\nI may be using sticks to catch the beat right now but you never know if I'll grow big enough to play the drums, right?	[打拍子的少年]\n我現在雖然只是用棒子打拍子，但說不定哪天長大了就能打鼓了，對吧？

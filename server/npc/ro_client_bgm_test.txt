@@ -1,0 +1,24 @@
+//===== ro-research test NPC: NPC music and sounds ===========
+//= Only for testing ro_client's ZC_PLAY_NPC_BGM / ZC_SOUND handling
+//= (docs/ro-client-features/npc-bgm-pin.md). Not loaded at start: copy it
+//= into the rathena container, then as a GM
+//=   @loadnpc npc/custom/ro_client_bgm_test.txt
+//= and when done
+//=   @unloadnpc BGM Tester#roc
+//============================================================
+
+// Page 1: playBGM without an extension and a sound effect (act 0).
+// Page 2: playBGM with a "bgm\" folder and ".mp3", and the same sound
+// stopped (act 2).
+prontera,158,193,4	script	BGM Tester#roc	86,{
+	mes "[BGM Tester]";
+	mes "playBGM \"101\" and soundeffect \"humming.wav\", 0.";
+	playBGM "101";
+	soundeffect "humming.wav", 0;
+	next;
+	mes "[BGM Tester]";
+	mes "playBGM \"bgm\\\\125.mp3\" and soundeffect \"humming.wav\", 2.";
+	playBGM "bgm\\125.mp3";
+	soundeffect "humming.wav", 2;
+	close;
+}

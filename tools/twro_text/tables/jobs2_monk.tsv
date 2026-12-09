@@ -1,0 +1,416 @@
+# source: rathena/npc/jobs/2-2/monk.txt
+say	[Tohobu]\nHmm? What business do you have here?\nIf you wish to enter this sacred area,\nyou must give me your name and job level!	[道虎布]\n嗯？你來這裡有什麼事？\n想進入這塊聖地的話，\n就報上你的名字和職業等級！
+say	[Tohobu]\n....Eh?\nOh!^FF0000gosh^000000! I am sorry, I think I misunderstood you from someone I know.	[道虎布]\n……咦？\n喔！^FF0000天啊^000000！真抱歉，我好像把你誤認成我認識的人了。
+say	[Tohobu]\n.......\n........	[道虎布]\n…………\n…………
+say	[Tohobu]\nIt is odd...I never misunderstand people...oh, well. Have a good day.	[道虎布]\n真奇怪……我從來不會認錯人的……算了。祝你有美好的一天。
+say	[Tohobu]\nNow, please tell me your name and job level.	[道虎布]\n那麼，請報上你的名字和職業等級。
+menu	Ignore him.	不理他。
+menu	Tell him.	告訴他。
+say	[Tohobu]\nTo ignore another is disrespectful, get out!	[道虎布]\n無視他人是失禮的行為，出去！
+say	[Tohobu]\nHmm... {*} is your name?\n...did I say it right?\nOkay, and your job level is {*} correct?	[道虎布]\n嗯……你的名字是{*}？\n……我念得對嗎？\n好，你的職業等級是{*}，沒錯吧？
+say	[Tohobu]\nVery well... why have you come here\n{*}?	[道虎布]\n很好……{*}，\n你為何來到這裡？
+menu	To visit and learn about monks.	來參觀，順便了解武道家。
+menu	I wish to become a monk...	我想成為武道家……
+menu	I'm tired and need to rest...	我累了，想休息一下……
+say	[Tohobu]\nI see...\nWe monks live our lives for spiritual enlightenment.\nWe improve our bodies as well as our minds to reach true inner peace.\nMay you find your inner peace as well.	[道虎布]\n原來如此……\n我們武道家為了心靈的開悟而活。\n我們鍛鍊身體，也磨練心智，以求達到真正的內心平靜。\n願你也能找到內心的平靜。
+say	[Tohobu]\nHmm you seem as though you have been training for this...\nThat is good. Go see our sensei Moohae. Speak with him.\nHe will help you start your training.	[道虎布]\n嗯，看來你已經為此修練過了……\n很好。去見我們的長老，和他談談吧。\n他會帶領你開始修行。
+say	[Tohobu]\nHmm, you do not seem ready to become a monk.\nTo become a monk you must be,\nat least a job level 40 Acolyte.\nIf not, you are not yet ready to become a monk.	[道虎布]\n嗯，你看起來還沒準備好成為武道家。\n想成為武道家，至少得是職業等級40的服事。\n否則，你還沒有資格成為武道家。
+say	[Tohobu]\nCome back to me when you have trained more\nand I will let you know if you are ready.	[道虎布]\n等你修練得更多再來找我，\n我會告訴你是否準備好了。
+say	[Tohobu]\nI hope that you will soon join us on our\npath of inner peace and enlightenment.\nI'll be waiting here for you.	[道虎布]\n希望你很快就能和我們一起\n走上內心平靜與開悟之路。\n我會在這裡等你。
+say	[Tohobu]\nHahahha that was a good joke!	[道虎布]\n哈哈哈哈，這個玩笑開得好！
+say	[Tohobu]\nYes, we all need to take a rest once in a while...\nIt is a good idea not to stress your self.\nCome in and make yourself comfortable.\nRest as long as you need to.	[道虎布]\n是啊，每個人偶爾都需要休息……\n別給自己太大壓力是好事。\n請進，放輕鬆。\n想休息多久都可以。
+say	[Tohobu]\nI hope that you become energized\nwhen observing our brothers in their\npursuit of spiritual enlightenment.\nI hope you reach it too.	[道虎布]\n希望你看著弟兄們追求心靈開悟的模樣，\n也能重新振作起來。\n願你也能達到開悟。
+say	[Tohobu]\nWhat do you think? Did your visit reveal anything to your spirit?	[道虎布]\n你覺得如何？這次參觀有讓你的心靈有所領悟嗎？
+menu	No...	沒有……
+menu	I wish to become a monk.	我想成為武道家。
+menu	I need to rest...	我需要休息……
+say	[Tohobu]\nI see, there is no shame in that.\nI hope that your experience here with\nour brothers has helped you become one\nstep closer to true enlightenment.	[道虎布]\n原來如此，這沒什麼好丟臉的。\n希望你在這裡與弟兄們相處的經驗，\n讓你朝真正的開悟更近了一步。
+say	[Tohobu]\nCome back to me when you have trained more on your own\nand I will let you know if you are ready.	[道虎布]\n等你自己修練得更多再來找我，\n我會告訴你是否準備好了。
+say	[Tohobu]\nI hope that you will soon join us in our\npath to inner peace and enlightenment.\nI'll be waiting here for you.	[道虎布]\n希望你很快就能和我們一起\n走上內心平靜與開悟之路。\n我會在這裡等你。
+say	[Tohobu]\nHmm? What business do you have here?\nIf you wish to enter this sacred area,\nYou must give me your name, job level, and level!	[道虎布]\n嗯？你來這裡有什麼事？\n想進入這塊聖地的話，\n就報上你的名字、職業等級和等級！
+say	[Tohobu]\nNow, please tell me your name as well as your job level!	[道虎布]\n那麼，請報上你的名字和職業等級！
+menu	Ignore.	不理會。
+say	[Tohobu]\nOkay, Now, why have you come here\n{*}?	[道虎布]\n好，那麼{*}，\n你為何來到這裡？
+say	[Tohobu]\nI see...\nWe monks live our lives for God and spiritual enlightenment.\nWe improve our bodies as well as our minds to reach true inner peace.\nMay you find your inner peace as well.	[道虎布]\n原來如此……\n我們武道家為了神與心靈的開悟而活。\n我們鍛鍊身體，也磨練心智，以求達到真正的內心平靜。\n願你也能找到內心的平靜。
+say	[Tohobu]\nHmm you seem as though you have been training for this...\nThat is good. Go see our sensei Moohae, speak with him\nand he will help you start new training.	[道虎布]\n嗯，看來你已經為此修練過了……\n很好。去見我們的長老，和他談談，\n他會帶領你開始新的修行。
+say	[Tohobu]\nListen carefully on your journey.\nThere is much to learn.	[道虎布]\n旅途中要仔細聆聽。\n要學的東西還很多。
+say	[Tohobu]\nHmm... would you like to meet sensei Moohae?\nHe is in the south east area in 'The Hall of Monks'.	[道虎布]\n嗯……你想見長老嗎？\n他在「武道家之廳」的東南方。
+say	[Tohobu]\nI hope you do well in your training and I look forward to seeing you again.	[道虎布]\n祝你修行順利，期待再次見到你。
+say	[Tohobu]\nWelcome to the central chamber of our Church.\nPlease, try not to disturb the other monks.\nEven if you are a monk yourself.	[道虎布]\n歡迎來到本教會的中央大廳。\n請盡量別打擾其他武道家。\n即使你自己也是武道家也一樣。
+say	[Tohobu]\nHow dare you set foot in\nthis holy building! ! !\nWhere is your respect?!	[道虎布]\n你竟敢踏進\n這座神聖的建築！！！\n你的敬意到哪去了？！
+say	[Tohobu]\nLeave this place ! ! !	[道虎布]\n離開這裡！！！
+say	[Tohobu]\nHmmm... come in.\nYou may learn something...	[道虎布]\n嗯……進來吧。\n或許你能學到些什麼……
+say	[Tohobu]\nHmm.....you wish to see our sensei Moohae?\nHe is in the south east section of this building.	[道虎布]\n嗯……你想見我們的長老？\n他在這棟建築的東南區。
+say	[Tohobu]\nI look forward to seeing you become a monk and joining us.	[道虎布]\n期待看到你成為武道家，加入我們。
+say	[Sensei Moohae]\nGreetings, you seem to be on a pure path.\nCome in, come in, what can I do for you today?	[長老]\n你好，看來你走在純淨的道路上。\n進來進來，今天有什麼我能為你效勞的？
+say	[Sensei Moohae]\nIf you have free skill points, you will lose them during a job change.\nMake sure to use any skill points you have.	[長老]\n如果還有沒用掉的技能點數，轉職時會全部消失。\n務必先把技能點數用完。
+say	[Sensei Moohae]\nI sense a fighting spirit, do you wish to become a monk? 	[長老]\n我感受到一股鬥志，你想成為武道家嗎？
+menu	Yes.	是。
+menu	No.	不是。
+say	[Sensei Moohae]\nMy apologies... It has been some time since\nI have sensed someone with your strength.\nI hope you find your path young one.	[長老]\n抱歉……已經好一陣子\n沒感受到像你這般強大的人了。\n年輕人，願你找到自己的道路。
+say	[Sensei Moohae]\nThere are still those who wish to follow the old ways.	[長老]\n仍然有人願意追隨古老的傳統啊。
+say	A strong young man. I am pleased of your will to join us.	真是個強壯的年輕人。很高興你有意加入我們。
+say	Such a delicate flower. I am pleased to see your will to join us.	真是一朵嬌嫩的花朵。很高興看到你有意加入我們。
+say	[Sensei Moohae]\nOh, you are the new pupil that wishes to join us...\nWell there are a few things that you should know prior to beginning your training.	[長老]\n喔，你就是想加入我們的新弟子啊……\n在開始修行之前，有幾件事你應該先知道。
+say	[Sensei Moohae]\nWe monks are on a path of inner peace and enlightenment.\nWe strive to bring such peace to all others with great care.	[長老]\n我們武道家走在內心平靜與開悟的道路上。\n我們致力於用心將這份平靜帶給所有人。
+say	[Sensei Moohae]\nWe monks achieve this from mental and physical training.\nWe search for enlightenment in our surroundings and in nature.	[長老]\n我們武道家透過心靈與肉體的修練達成這一點。\n我們從周遭環境與大自然中追尋開悟。
+say	[Sensei Moohae]\nIt is, of course, important to always keep our original faith in God.	[長老]\n當然，永遠保持對神最初的信仰也很重要。
+say	[Sensei Moohae]\nThis is not an easy life and the true test of becoming a monk is having the ability to endure all of which I said...\nThe life of a monk is not for everybody, only those strong enough can become a monk.	[長老]\n這不是輕鬆的生活，成為武道家真正的考驗，在於能否忍受我剛才說的一切……\n武道家的生活不是每個人都過得來，只有夠堅強的人才能成為武道家。
+say	[Sensei Moohae]\nNow, that you understand all of this,\nprepare yourself to train\nyour strength and spirit.	[長老]\n既然你都明白了，\n就做好準備，\n鍛鍊你的力量與精神吧。
+say	[Sensei Moohae]\nLet us start with a simple task.	[長老]\n我們先從簡單的任務開始。
+say	[Sensei Moohae]\n{*} {*},\n{*} {*},\n{*} {*}.\nFind these items and return to me.	[長老]\n{*}個{*}、\n{*}個{*}、\n{*}個{*}。\n找齊這些物品再回來找我。
+say	[Sensei Moohae]	[長老]
+say	Why the face? This is a test of your abilities.	幹嘛擺那種臉？這是在測試你的能力。
+say	What's wrong? This is a test of your abilities.	怎麼了？這是在測試你的能力。
+say	You do understand don't you? This is a test of your abilities.	你懂的吧？這是在測試你的能力。
+say	Don't look at me like that. This is a test of your abilities.	別那樣看著我。這是在測試你的能力。
+say	You don't seem concerned, this is a test of your abilities You should take this seriously.	你看起來不太在意，這可是在測試你的能力，要認真看待。
+say	It is a test of your abilities so make sure you acquire these on your own.	這是在測試你的能力，所以一定要靠自己取得。
+say	Don't be concerned, I believe you can do it. This is only to test your abilities.	別擔心，我相信你做得到。這只是在測試你的能力而已。
+say	[Sensei Moohae]\nIf you are unable to return with these items, you are not yet ready to become a monk.\nBe sure to collect all the items I listed.\nMay God be with you.	[長老]\n如果你沒辦法帶著這些物品回來，就表示你還沒準備好成為武道家。\n務必把我列出的物品全部收集齊。\n願神與你同在。
+say	[Sensei Moohae]\nYou are back, did you bring what I asked?	[長老]\n你回來了，我要的東西帶來了嗎？
+say	[Sensei Moohae]\nWell done, you found all the items.\nI will tell this to the elders.	[長老]\n做得好，物品都找齊了。\n我會把這件事轉告長老們。
+say	[Sensei Moohae]\nLet's see who is to see you next..\nAh... go find elder Touha.\nHe is in the north west.	[長老]\n我看看接下來該由誰見你……\n啊……去找道武俠長老吧。\n他在西北方。
+say	[Sensei Moohae]\nHow can you think to be done?\nYou do not have what I asked for!\n5 Sticky Mucus,\n10 Earthworm Peeling,\n20 Green Herb.\nThese are the items I require, go find them all.	[長老]\n你怎麼會覺得這樣就完成了？\n我要的東西你根本沒帶來！\n粘稠液體5個、\n蚯蚓皮10個、\n綠色藥草20個。\n這些是我需要的物品，全部找齊吧。
+say	[Sensei Moohae]\n...eh?	[長老]\n……咦？
+say	[Sensei Moohae]\nVery good, you found all the items.\nI will tell this to the elders.	[長老]\n很好，物品都找齊了。\n我會把這件事轉告長老們。
+say	[Sensei Moohae]\nWhy did you return?\nYou do not have what I asked for!\n20 Yoyo Tail,\n5 Iron Ore,\n3 Blue Herb.\nThese are the items I require, go find them all.	[長老]\n你回來做什麼？\n我要的東西你根本沒帶來！\n猴子尾巴20個、\n鐵礦石5個、\n藍色藥草3個。\n這些是我需要的物品，全部找齊吧。
+say	[Sensei Moohae]\nHmm?	[長老]\n嗯？
+say	[Sensei Moohae]\nSee, that wasn't so bad you real found all the items.\nI will tell this to the elders.	[長老]\n你看，沒那麼難吧，物品真的都找齊了。\n我會把這件事轉告長老們。
+say	[Sensei Moohae]\nThe next step will be given\nto you by Touha.\nHe is in the north west.	[長老]\n下一個步驟\n會由道武俠交代給你。\n他在西北方。
+say	[Sensei Moohae]\nHow can you think to be done?\nYou do not have what I asked for!\n30 Stem,\n5 Jellopy\n10 Worm Peelings\nThese are the items I require, go find them all.	[長老]\n你怎麼會覺得這樣就完成了？\n我要的東西你根本沒帶來！\n植物梗30個、\n傑勒比結晶5個、\n昆蟲外殼10個。\n這些是我需要的物品，全部找齊吧。
+say	[Sensei Moohae]\nI have been waiting for you.	[長老]\n我一直在等你。
+say	[Sensei Moohae]\nImpressive, you really found all the items.\nI will tell this to the elders.	[長老]\n了不起，物品真的都找齊了。\n我會把這件事轉告長老們。
+say	[Sensei Moohae]\nYour next step will be with..\nelder Touha. Go find him.\nHe is in the north west.	[長老]\n你的下一個步驟……\n要找道武俠長老。去找他吧。\n他在西北方。
+say	[Sensei Moohae]\nHow can you think to be done?\nYou do not have what I asked for!\n5 Solid Shell,\n20 Shell,\n5 Zargon.\nThese are the items I require, go find them all.	[長老]\n你怎麼會覺得這樣就完成了？\n我要的東西你根本沒帶來！\n堅硬外皮5個、\n堅硬外殼20個、\n剎勒空結晶5個。\n這些是我需要的物品，全部找齊吧。
+say	[Sensei Moohae]\nHello again. Back so soon?	[長老]\n又見面了。這麼快就回來了？
+say	[Sensei Moohae]\nVery nice, you found all the items.\nI will tell this to the elders.	[長老]\n非常好，物品都找齊了。\n我會把這件事轉告長老們。
+say	[Sensei Moohae]\nWhere are the items...?\nYou do not have what I asked for!\n5 Cyfar,\n10 White Herb,\n10 Yellow Herb.\nThese are the items I require, go find them all.	[長老]\n物品呢……？\n我要的東西你根本沒帶來！\n賽依伐5個、\n白色藥草10個、\n黃色藥草10個。\n這些是我需要的物品，全部找齊吧。
+say	[Sensei Moohae]\nExcellent, all the items I asked for.\nI will tell this to the elders.	[長老]\n太好了，我要的物品全都在這。\n我會把這件事轉告長老們。
+say	[Sensei Moohae]\nHow can you think to be done?\nYou do not have what I asked for!\n10 Tooth of Bat,\n5 Bear's Foot skin\n20 Poison Spore\nThese are the items I require, go find them all.	[長老]\n你怎麼會覺得這樣就完成了？\n我要的東西你根本沒帶來！\n蝙蝠牙10個、\n熊掌5個、\n毒魔菇芽孢20個。\n這些是我需要的物品，全部找齊吧。
+say	[Sensei Moohae]\nWelcome back.	[長老]\n歡迎回來。
+say	[Sensei Moohae]\nWow, you found all the items!!\nI will tell this to the elders.	[長老]\n哇，物品都找齊了！！\n我會把這件事轉告長老們。
+say	[Sensei Moohae]\nHow can you think to be done?\nYou do not have what I asked for!\n5 Porcupine Quill,\n20 Cobweb,\n10 Bug Leg.\nThese are the items I require, go find them all.	[長老]\n你怎麼會覺得這樣就完成了？\n我要的東西你根本沒帶來！\n刺蝟尖刺5個、\n蜘蛛絲20個、\n昆蟲後腳10個。\n這些是我需要的物品，全部找齊吧。
+say	[Sensei Moohae]\nI told you already.\nGo find ^CC0000Touha^000000.\nHe is a little north west of here.	[長老]\n我已經跟你說過了。\n去找^CC0000道武俠^000000。\n他在這裡稍微往西北一點的地方。
+say	[Sensei Moohae]\nOh, are you still in the process of training?\nHurry and finish!	[長老]\n喔，你還在修行中嗎？\n快點完成吧！
+say	[Sensei Moohae]\nI hear good things coming from your training.\nGood luck and work hard. You will do great things as a monk.	[長老]\n我聽說你修行的表現很不錯。\n祝你好運，好好努力。你會成為了不起的武道家的。
+say	[Sensei Moohae]\n.......Hmmm.....\nGo to Tomoon, get a special potion from him. It will look like a green potion, but it isn't. Bring it to me...	[長老]\n……嗯……\n去找道文，向他拿一瓶特製藥水。它看起來像綠色藥水，但其實不是。把它帶來給我……
+say	[Sensei Moohae]\nDo you still have the medicine you were supposed to bring?\nYou must drink that green potion to strengthen yourself for becoming a monk.	[長老]\n你應該帶來的藥還在你身上嗎？\n你必須喝下那瓶綠色藥水，強化自己的身體，才能成為武道家。
+say	[Sensei Moohae]\nHave you finished the task? Good, so you do have what it takes to become a monk.\nYou didn't throw away the precious potion did you?	[長老]\n任務完成了嗎？很好，看來你確實具備成為武道家的條件。\n你沒有把那瓶珍貴的藥水扔掉吧？
+say	[Sensei Moohae]\nThe potion you drank earlier must be taking its effect by now.\nNow that you drank the potion your training to become a monk will begin shortly...	[長老]\n你剛才喝下的藥水現在應該開始生效了。\n既然喝了藥水，成為武道家的修行很快就要開始了……
+say	[Sensei Moohae]\nBut first, answer me these questions.\nDo you dedicate the remainder of your life to the pursuit of purity?	[長老]\n不過，先回答我這幾個問題。\n你願意將餘生奉獻給對純潔的追求嗎？
+say	[Sensei Moohae]\n....with that kind of reply...\nHave you not enough heart to become a monk?\nDo you feel you have not suffered enough?	[長老]\n……竟然這樣回答……\n你沒有足夠的決心成為武道家嗎？\n還是你覺得自己吃的苦還不夠？
+say	[Sensei Moohae]\nThink about it a little more and return!\nWe cannot accept a monk who is tainted with doubt...	[長老]\n再好好想想再回來！\n我們不能接受心存疑慮的武道家……
+say	[Sensei Moohae]\nWill you take advantage of the abilities gained through our training to use for personal benefit?	[長老]\n你會利用修行中得到的能力，來謀取個人利益嗎？
+say	[Sensei Moohae]\n...then we cannot accept you as a monk. We, monks do not practice for personal benefit.\nWe lead our lives honorably and as holy executioners to the damned.	[長老]\n……那我們就不能接受你成為武道家。我們武道家不是為了私利而修行。\n我們光明正大地生活，是制裁罪人的神聖執行者。
+say	[Sensei Moohae]\nGo back where you're from and reconsider what it means to be a monk...\nHow you stand before me now, you will never last as a monk and will be tainted by that which is evil...	[長老]\n回去你原本的地方，重新想想身為武道家的意義……\n照你現在站在我面前的樣子，絕對當不成武道家，還會被邪惡所玷污……
+say	[Sensei Moohae]\nWill you punishing those who are against\nveritas and aequitas? ^CCCCCC(Truth and Justice)^000000	[長老]\n你會懲罰那些違背 veritas 與 aequitas ^CCCCCC（真理與正義）^000000的人嗎？
+say	[Sensei Moohae]\nWho do you think we, the monks are for!\nAny creature that is against the will of such spawns from the dregs of the world!\nThey are not worthy to exist!	[長老]\n你以為我們武道家是為了什麼而存在！\n任何違背這份意志的生物，都是從世間渣滓中誕生的東西！\n牠們不配存在！
+say	[Sensei Moohae]\nReturn when you are ready to face and eliminate that which is evil.\nThen you will know what you have to do next without my instructions.	[長老]\n等你準備好面對並消滅邪惡時再回來。\n到時候不用我指示，你也會知道接下來該做什麼。
+say	[Sensei Moohae]\nWill you cooperate with others who have the same goal as yours and sacrifice yourself as a means to an end?	[長老]\n你願意和與你目標相同的人合作，並為了達成目的犧牲自己嗎？
+say	[Sensei Moohae]\nDid you say no...? This is unacceptable...\nIf you can help your comrades by sacrificing yourself that is a true display of purity.	[長老]\n你說不願意……？這可不行……\n能夠犧牲自己幫助同伴，才是純潔的真正展現。
+say	[Sensei Moohae]\nGo back and contemplate upon what it means to sacrifice yourself for those you care for.\nSacrificing yourself for others may seem easy, but it's the most difficult thing to do as a human being.	[長老]\n回去好好思考，為了所珍視的人犧牲自己是什麼意思。\n為他人犧牲看似容易，卻是身為人最難做到的事。
+say	[Sensei Moohae]\nWill you assist your comrades by gathering monsters to follow you?	[長老]\n你會為了幫助同伴，去引一群魔物跟著你嗎？
+say	[Sensei Moohae]\nThat is not acceptable. Purposely taunting monsters to follow you can be very dangerous and harmful to others. This is not the way of a monk.\n... that behavior is regarded as careless and is not tolerated.	[長老]\n這是不被允許的。故意挑釁魔物跟著你跑，對他人非常危險，也會造成傷害。這不是武道家之道。\n……這種行為被視為輕率，絕不容許。
+say	[Sensei Moohae]\nEven though you may be nearly invincible when hardening your body that skill is meant to be used for emergency situation not to be used for such disrespectful use!	[長老]\n雖然金剛不壞能讓你近乎刀槍不入，但那個技能是給緊急狀況用的，不是拿來做這種失禮的事！
+say	[Sensei Moohae]\nYou might feel that's helping others, but it's not true.\nConsider what it is you must do as a monk for others again.	[長老]\n你或許覺得這是在幫助別人，但事實並非如此。\n再想想身為武道家，你該為他人做些什麼。
+say	[Sensei Moohae]\nWill you yell and shout the same things over and over again in towns or in fields?	[長老]\n你會在城鎮或原野一直重複大喊同樣的話嗎？
+say	[Sensei Moohae]\nYou are not allowed to do so. This doesn't apply only to monks but to everyone.\nNobody wants their peace disturbed!\nEven if you mean well by it, it is disrespectful and not allowed.	[長老]\n這是不被允許的。不只是武道家，所有人都一樣。\n沒有人希望自己的寧靜被打擾！\n就算你是出於好意，這也是失禮的行為，不被允許。
+say	[Sensei Moohae]\nAre you willing to die for others on your monk's path of being a holy executioner?	[長老]\n你願意在身為神聖執行者的武道家之路上，為他人而死嗎？
+say	[Sensei Moohae]\nYou cannot become a monk with such an attitude!!!\nIf we can eliminate at least one more enemy of ours by sacrificing ourselves, that's what is expected of you as a holy executioner in whom we are trained to be.	[長老]\n抱著這種態度，你不可能成為武道家！！！\n只要犧牲自己能多消滅一個敵人，這就是我們對神聖執行者的期望，也是我們修行的目的。
+say	[Sensei Moohae]\nIf you are unwilling to sacrifice yourself for those you care about,\nhow can you expect to reach true enlightenment?\nPonder upon the real meaning of life and death!!	[長老]\n如果你不願意為了所珍視的人犧牲自己，\n又怎麼能期望達到真正的開悟？\n好好思考生與死的真正意義吧！！
+say	Lastly, make your oath that you will keep these vows.	最後，立下誓言，你將遵守這些誓約。
+menu	I vow to keep these oaths.	我發誓遵守這些誓約。
+menu	...eh...no...	……呃……不要……
+say	[Sensei Moohae]\n..............	[長老]\n…………
+say	[Sensei Moohae]\nThen your training isn't completed.	[長老]\n那麼你的修行還沒完成。
+say	You will not be accepted as a monk my boy.	孩子，你無法被接納為武道家。
+say	You will not be accepted as a monk little girl.	小姑娘，你無法被接納為武道家。
+say	[Sensei Moohae]\nIn light of this, your training will start again from the beginning....	[長老]\n既然如此，你的修行要從頭開始……
+say	Calm down yourself... I reconsidered... perhaps you are simply not ready for the commitment yet.\nCome back later when you're ready...	冷靜下來……我重新想過了……也許你只是還沒準備好許下承諾。\n等你準備好再來吧……
+say	I hope that you are able to realize what you are to become soon my boy...	孩子，希望你能早日明白自己將成為什麼樣的人……
+say	I hope that you are able to realize what you are to become soon my girl...	姑娘，希望你能早日明白自己將成為什麼樣的人……
+say	[Sensei Moohae]\nThen your training is complete...\nPlease come closer.	[長老]\n那麼你的修行完成了……\n請靠近一點。
+say	We welcome you brother, in our holy battle against evil!	兄弟，歡迎你加入我們對抗邪惡的聖戰！
+say	We welcome you sister, in our holy battle against evil!	姊妹，歡迎你加入我們對抗邪惡的聖戰！
+say	My brother, your oath has been heard by all around us.	我的兄弟，你的誓言已被我們周遭的一切所聽見。
+say	My sister, your oath has been heard by all around us.	我的姊妹，你的誓言已被我們周遭的一切所聽見。
+say	[Sensei Moohae]\nI will now perform the ultimate techniques upon your body...	[長老]\n現在，我要在你身上施展終極的秘技……
+say	[Sensei Moohae]\nI will use these ancient techniques to amplify your strength through the use of pressure points on your body.	[長老]\n我要用這套古老的秘技，透過你身上的穴道來增幅你的力量。
+say	[Sensei Moohae]\nClose your eyes.........	[長老]\n閉上眼睛…………
+say	[Sensei Moohae]\nAnd relax your body.......	[長老]\n放鬆身體…………
+say	[{*}]\n^00CCCC- You breathe in deeply -^000000	[{*}]\n^00CCCC－你深深吸了一口氣－^000000
+say	[{*}]\n^CC0000- You feel fingers poking you all over your body with swiftness -^000000	[{*}]\n^CC0000－你感覺到有手指飛快地戳遍你全身－^000000
+say	[Sensei Moohae]\nKiiii~~~Yahahhhhhhh!!!	[長老]\n喝咿～～～呀哈哈哈哈哈！！！
+say	[Sensei Moohae]\nOoooohaaa!!!	[長老]\n喔喔喔喔哈！！！
+say	[Sensei Moohae]\nKiii~~~Yahahhhhhhh!!!	[長老]\n喝咿～～～呀哈哈哈哈哈！！！
+say	[Sensei Moohae]\nHaa~ Haa~ Haa~!!!!!	[長老]\n哈～哈～哈～！！！！
+say	[Sensei Moohae]\n.... now open your eyes......	[長老]\n……現在，睜開眼睛……
+say	[Sensei Moohae]\n....and see life through the eyes of a monk.	[長老]\n……用武道家的眼睛去看這個世界。
+say	[Sensei Moohae]\n....You are a monk.	[長老]\n……你是武道家了。
+say	[Sensei Moohae]\n...heh.	[長老]\n……呵。
+say	[Sensei Moohae]\nWell...I guess I am too old to do that anymore...I was better when I was younger...	[長老]\n唉……看來我年紀太大，做不來這種事了……年輕時可是更厲害的……
+say	[Sensei Moohae]\n...anyways, you are a monk now.\nWelcome!	[長老]\n……總之，你現在是武道家了。\n歡迎！
+say	[Sensei Moohae]\nI hope you will keep your vow..	[長老]\n希望你能遵守你的誓言……
+say	[Sensei Moohae]\ncontinue your training on your path and practice harder.	[長老]\n在你的道路上繼續修行，更加努力地鍛鍊。
+say	[Sensei Moohae]\nNow...you may leave where the wind may take you.\nOh and I have a gift for you before you leave.	[長老]\n現在……你可以隨風而去了。\n對了，在你離開前，我有份禮物要送你。
+say	[Sensei Moohae]\nYou are...an acolyte..?\nIf you seek consultation, go to the Sanctuary in Prontera. This place is for Monks, not for you.\nUnless you intend to become a monk....please leave.	[長老]\n你是……服事……？\n想尋求指點的話，去普隆德拉的聖堂吧。這裡是武道家的地方，不是你該來的。\n除非你打算成為武道家……否則請離開。
+say	[Sensei Moohae]\nHow's your practice going?\nI hope you are still training and keeping your vows.	[長老]\n修行進展得如何？\n希望你仍在修行，並遵守著你的誓言。
+say	[Sensei Moohae]\nWe must always continue our training in life and stay true to our path.\nOtherwise evil will come and taint our mind with impurities.	[長老]\n我們必須終生持續修行，忠於自己的道路。\n否則邪惡就會到來，用不潔之物玷污我們的心。
+say	[Sensei Moohae]\nDon't forget your vows, stay on your path and\ndo not let any evil taint your pure heart.	[長老]\n別忘了你的誓言，堅守你的道路，\n別讓任何邪惡玷污你純潔的心。
+say	[Sensei Moohae]\nIf you seek consultation, go to the Sanctuary in Prontera.\nWe do not have anything of interest to you here, please leave and do not disturb the other monks.	[長老]\n想尋求指點的話，去普隆德拉的聖堂吧。\n這裡沒有你感興趣的東西，請離開，別打擾其他武道家。
+say	[Touha]\nWhat brings you to me.\nDo you wish to share a conversation with me?	[道武俠]\n什麼風把你吹來了？\n你想和我聊聊嗎？
+say	[Touha]\nOh, I see. You're on the monk in training.\nYou already possess a similar spirit as a monk's.	[道武俠]\n喔，我明白了。你是正在修行的武道家候補。\n你已經擁有和武道家相近的精神了。
+say	[Touha]\nBy the looks of you, it seems, you\nhave already visited Sensei Moohae. Good.	[道武俠]\n看你的樣子，你似乎已經見過長老了。很好。
+say	[Touha]\nLet me inform you about certain things you must know as a monk.\nThen I will help you to strengthen your body so that you can bear your next training.	[道武俠]\n我來告訴你身為武道家必須知道的幾件事。\n接著我會幫你強化身體，讓你承受得住接下來的修行。
+say	[Touha]\nCalm your mind.\nRelax your body...are you ready?	[道武俠]\n靜下心來。\n放鬆身體……準備好了嗎？
+say	[Touha]\nPlease come back when you're ready.	[道武俠]\n準備好了再來吧。
+say	[Touha]\nOk...then.	[道武俠]\n好……那麼。
+say	[Touha]\nPlease repeat after me.	[道武俠]\n請跟著我念。
+say	[Touha]\nNow, pay attention this time...	[道武俠]\n好，這次要專心聽……
+say	[Touha]	[道武俠]
+say	I seek the path	我追尋著
+say	[Touha]\nof enlightenment.	[道武俠]\n開悟之道。
+say	[Touha]\nWe monks	[道武俠]\n我們武道家
+say	[Touha]\nshall hold true	[道武俠]\n必將堅守
+say	[Touha]\nto what we believe	[道武俠]\n自己的信仰，
+say	[Touha]\nand will help protect others	[道武俠]\n並守護他人，
+say	[Touha]\nthrough the teachings	[道武俠]\n憑藉著
+say	[Touha]\nwe learn through our lives.	[道武俠]\n一生所學的教誨。
+say	[Touha]\nIn nomine Patris, et Filii	[道武俠]\nIn nomine Patris, et Filii
+say	[Touha]\net Spiritus Sancti.	[道武俠]\net Spiritus Sancti.
+say	I commit myself to	我誓言奉行
+say	[Touha]\nveritas and aequitas.	[道武俠]\nveritas 與 aequitas。
+say	[Touha]\nI will follow my path	[道武俠]\n我將走在
+say	[Touha]\nto enlightenment and purity.	[道武俠]\n通往開悟與純潔的路上。
+say	[Touha]\nI will protect my	[道武俠]\n我將以生命
+say	[Touha]\nbrothers with my life.	[道武俠]\n守護我的兄弟。
+say	[Touha]\nEvil shall never be	[道武俠]\n邪惡永遠無法
+say	[Touha]\nvictorious while I breathe.	[道武俠]\n在我有生之年得勝。
+say	And shepherds we shall be,	我們將成為牧者，
+say	[Touha]\nfor thee my lord for thee.	[道武俠]\n為了祢，我主，為了祢。
+say	[Touha]\nPower hath descended forth	[道武俠]\n力量已然降臨
+say	[Touha]\nfrom the hand	[道武俠]\n自祢的手中，
+say	[Touha]\nso our feet may swiftly carry	[道武俠]\n使我們的雙足迅速
+say	[Touha]\nout thy command. And we shall	[道武俠]\n執行祢的命令。我們將
+say	[Touha]\nflow a river forth to thee and	[道武俠]\n為祢匯流成河，
+say	[Touha]\nteeming with souls shall it ever be	[道武俠]\n河中永遠充滿靈魂。
+say	[Touha]\nOk, that is all. Now repeat what I have spoken.\n{*}, your turn.	[道武俠]\n好，就這些。現在把我說過的話重複一遍。\n{*}，換你了。
+menu	shall hold true	必將堅守
+menu	We monks	我們武道家
+menu	and will help protect others	並守護他人，
+menu	through the teachings	憑藉著
+menu	In nomine Patris, et Filii	{keep}
+menu	to what we believe	自己的信仰，
+menu	I seek the path	我追尋著
+menu	we learn through our lives.	一生所學的教誨。
+menu	et Spiritus Sancti.	{keep}
+menu	of enlightenment.	開悟之道。
+say	[{*}]\nshall hold true	[{*}]\n必將堅守
+say	[{*}]\nWe monks	[{*}]\n我們武道家
+say	[{*}]\nand will help protect others	[{*}]\n並守護他人，
+say	[{*}]\nthrough the teachings	[{*}]\n憑藉著
+say	[{*}]\nIn nomine Patris, et Filii	{keep}
+say	[{*}]\nto what we believe	[{*}]\n自己的信仰，
+say	[{*}]\nI seek the path	[{*}]\n我追尋著
+say	[{*}]\nwe learn through our lives.	[{*}]\n一生所學的教誨。
+say	[{*}]\net Spiritus Sancti.	{keep}
+say	[{*}]\nof enlightenment.	[{*}]\n開悟之道。
+say	We monks	我們武道家
+say	In nomine Patris, et Filii	{keep}
+say	shall hold true	必將堅守
+say	of enlightenment.	開悟之道。
+say	and will help protect others	並守護他人，
+say	we learn through our lives.	一生所學的教誨。
+say	through the teachings	憑藉著
+say	to what we believe	自己的信仰，
+say	et Spiritus Sancti.	{keep}
+menu	I will follow my path	我將走在
+menu	veritas and aequitas.	veritas 與 aequitas。
+menu	to enlightenment and purity.	通往開悟與純潔的路上。
+menu	I commit myself to	我誓言奉行
+menu	I will protect my	我將以生命
+menu	victorious while I breathe.	在我有生之年得勝。
+menu	brothers with my life.	守護我的兄弟。
+menu	Evil shall never be	邪惡永遠無法
+say	[{*}]\nI will follow my path	[{*}]\n我將走在
+say	[{*}]\nveritas and aequitas.	[{*}]\nveritas 與 aequitas。
+say	[{*}]\nto enlightenment and purity.	[{*}]\n通往開悟與純潔的路上。
+say	[{*}]\nI will protect my	[{*}]\n我將以生命
+say	[{*}]\nvictorious while I breathe.	[{*}]\n在我有生之年得勝。
+say	[{*}]\nbrothers with my life.	[{*}]\n守護我的兄弟。
+say	[{*}]\nEvil shall never be	[{*}]\n邪惡永遠無法
+say	I will follow my path	我將走在
+say	I will protect my	我將以生命
+say	brothers with my life.	守護我的兄弟。
+say	to enlightenment and purity.	通往開悟與純潔的路上。
+say	Evil shall never be	邪惡永遠無法
+say	victorious while I breathe.	在我有生之年得勝。
+say	veritas and aequitas.	veritas 與 aequitas。
+menu	for thee my lord for thee.	為了祢，我主，為了祢。
+menu	And shepherds we shall be,	我們將成為牧者，
+menu	Power hath descended forth	力量已然降臨
+menu	out thy command. And we shall	執行祢的命令。我們將
+menu	from the hand	自祢的手中，
+menu	flow a river forth to thee and	為祢匯流成河，
+menu	so our feet may swiftly carry	使我們的雙足迅速
+menu	teeming with souls shall it ever be	河中永遠充滿靈魂。
+say	[{*}]\nfor thee my lord for thee.	[{*}]\n為了祢，我主，為了祢。
+say	[{*}]\nPower hath descended forth	[{*}]\n力量已然降臨
+say	[{*}]\nout thy command. And we shall	[{*}]\n執行祢的命令。我們將
+say	[{*}]\nfrom the hand	[{*}]\n自祢的手中，
+say	[{*}]\nflow a river forth to thee and	[{*}]\n為祢匯流成河，
+say	[{*}]\nso our feet may swiftly carry	[{*}]\n使我們的雙足迅速
+say	[{*}]\nteeming with souls shall it ever be	[{*}]\n河中永遠充滿靈魂。
+say	teeming with souls shall it ever be	河中永遠充滿靈魂。
+say	flow a river forth to thee and	為祢匯流成河，
+say	so our feet may swiftly carry	使我們的雙足迅速
+say	Power hath descended forth	力量已然降臨
+say	for thee my lord for thee.	為了祢，我主，為了祢。
+say	from the hand	自祢的手中，
+say	out thy command. And we shall	執行祢的命令。我們將
+say	[Touha]\n...	[道武俠]\n……
+say	[Touha]\nHmm...	[道武俠]\n嗯……
+say	[Touha]\n...well done, that was perfect. You pay attention well...	[道武俠]\n……做得好，一字不差。你很專心……
+say	[Touha]\nHowever, now is not the time to relax. Your path is still long ahead of you.	[道武俠]\n不過，現在還不是放鬆的時候。你的路還很長。
+say	[Touha]\nNow as I promised, I will help strengthen your body.	[道武俠]\n現在，就如我所承諾的，我來幫你強化身體。
+say	Focus your mind and do not move.	集中精神，不要動。
+say	^33CCFFYou feel wind all around your body.^000000	^33CCFF你感覺到全身被風包圍。^000000
+say	^33CCFFAn energy within you grows.^000000	^33CCFF一股能量在你體內滋長。^000000
+say	[Touha]\nI feel what grows within you.\nYou may now continue on...	[道武俠]\n我感受到你體內滋長的力量了。\n你可以繼續前進了……
+say	[Touha]\n...the next course will be with Boohae.	[道武俠]\n……下一關要找富海。
+say	[Touha]\nI wish you well on your journey.\nDon't forget, his name is ^CC0000Boohae^000000.	[道武俠]\n祝你旅途順利。\n別忘了，他的名字叫^CC0000富海^000000。
+say	[Touha]\nI see you did not pay attention.. If you wish to become a monk, you must take this seriously.	[道武俠]\n看來你沒有專心聽……想成為武道家，就必須認真看待這件事。
+say	[Touha]\nPerhaps the path of a monk is too difficult for you?\nYou must take this seriously if you wish to continue...	[道武俠]\n也許武道家之路對你來說太艱難了？\n想繼續下去的話，就得認真看待……
+say	[Touha]\nI will give you another chance.	[道武俠]\n我再給你一次機會。
+say	[Touha]\nIf you cannot pay attention and repeat what I ask you to, I will not allow you to continue your training here..	[道武俠]\n如果你沒辦法專心，照我說的複誦，我就不准你在這裡繼續修行……
+say	[Touha]\nHmm... did you forget who to visit?	[道武俠]\n嗯……你忘了要去找誰嗎？
+say	[Touha]\nI wonder about your abilities if you cannot remember such a simple thing.	[道武俠]\n連這麼簡單的事都記不住，我真懷疑你的能力。
+say	[Touha]\n...are you testing my patience?	[道武俠]\n……你是在考驗我的耐心嗎？
+say	[Touha]\nYou wear my patience thin...\n... go visit Boohae.	[道武俠]\n你快把我的耐心磨光了……\n……去找富海。
+say	[Touha]\n...do your best for the final test.	[道武俠]\n……最後的考驗要全力以赴。
+say	[Touha]\nNever shall innocent blood be shed.	[道武俠]\n絕不讓無辜之人流血。
+say	[Touha]\nYet the blood of the wicked shall flow like a river.	[道武俠]\n但惡人之血將匯流成河。
+say	[Touha]\nWe shall spread our blackened wings and be the vengeful striking hammer of god.	[道武俠]\n我們將展開漆黑的羽翼，成為神復仇的重錘。
+say	[Touha]\nWe shall flow a river forth to thee, and teeming with souls shall it ever be.	[道武俠]\n我們將為祢匯流成河，河中永遠充滿靈魂。
+say	[Touha]\nIn nomine Patris, et Filii, et Spiritus Sancti.	[道武俠]\nIn nomine Patris, et Filii, et Spiritus Sancti.
+say	[Touha]\n...You don't have to be afraid of me...	[道武俠]\n……你不必怕我……
+say	[Boohae]\n...	[富海]\n……
+say	[Boohae]\n......	[富海]\n………
+say	[Boohae]\n.........	[富海]\n…………
+say	[Boohae]\n............	[富海]\n……………
+menu	...excuse me...?	……打擾一下……？
+say	[Boohae]\n...\nYou just interrupted my meditation, I should break your legs...	[富海]\n……\n你打斷了我的冥想，我該打斷你的腿才對……
+say	[Boohae]\n........\nI will give you a chance to explain why you interrupted me.	[富海]\n…………\n我給你一個機會，解釋你為什麼打擾我。
+say	[Boohae]\n.....	[富海]\n……
+say	[Boohae]\nWell, start explaining... or you'll be crawling soon...	[富海]\n好了，開始解釋吧……不然你很快就得用爬的了……
+menu	Touha sent me.	是道武俠叫我來的。
+menu	Sorry, nothing.	抱歉，沒事。
+say	[Boohae]\n........\n...you must have a death wish to have interrupted me intentionally...	[富海]\n…………\n……故意打擾我，你一定是活得不耐煩了……
+say	[Boohae]\nI see...\nWell then, let's see....	[富海]\n原來如此……\n那麼，讓我看看……
+say	[Boohae]\n....your body seems..\nstrengthened. Good...	[富海]\n……你的身體似乎……\n強化過了。很好……
+say	[Boohae]\nWhat did you do with Touha?	[富海]\n你和道武俠做了什麼？
+menu	Umm... well...ah..	呃……這個嘛……啊……
+menu	We recited a holy pledge.	我們念誦了神聖的誓詞。
+menu	He diagnosed my physical status.	他診斷了我的身體狀況。
+say	[Boohae]\nYou are not ready if you\ncannot answer a simple question.\nLeave me to my prayers.	[富海]\n連這麼簡單的問題都答不出來，\n你還沒準備好。\n別打擾我禱告。
+say	[Boohae]\n... I see...\nDidn't he do anything for you?	[富海]\n……原來如此……\n他沒有為你做什麼嗎？
+menu	He taught me about being a monk.	他教了我身為武道家的道理。
+menu	He modified my body.	他改造了我的身體。
+say	[Boohae]\nThat is unimportant to me...\nStop disturbing me and go away!	[富海]\n那對我來說不重要……\n別再打擾我，走開！
+say	[Boohae]\nThe teachings of becoming a monk are learned after becoming one.\nThis is not what I am looking for...	[富海]\n武道家的教誨是成為武道家之後才學的。\n這不是我要的答案……
+say	[Boohae]\nVery well, you seem to realize your body has something new inside.\nWell then, we shall move on to the next step...	[富海]\n很好，看來你察覺到自己體內多了些新的東西。\n那麼，我們進入下一個步驟……
+say	[Boohae]\n...You interrupted me to tell me that...?\nGet lost before I break your legs...	[富海]\n……你打擾我就為了說這個……？\n在我打斷你的腿之前快滾……
+say	[Boohae]\nAlright... well we have two tests...\nChoose which one you want to do...	[富海]\n好吧……我們有兩種考驗……\n選一個你想做的……
+menu	Gathering mushrooms	採香菇
+menu	Marathon	馬拉松
+say	[Boohae]\nHmm....gathering mushrooms. So you want to test your tolerance huh?\nGo prepare and come back later when you're ready.	[富海]\n嗯……採香菇。所以你想考驗自己的忍耐力是吧？\n去準備一下，準備好了再來。
+say	[Boohae]\nGood choice. Forcing your physical limits to their boundaries and grants a higher amount of self control.\nGo prepare and come back later when you're ready.	[富海]\n好選擇。把身體逼到極限，能讓你獲得更強的自制力。\n去準備一下，準備好了再來。
+say	[Boohae]\nSo, are you ready? You won't need anything but a great deal of determination.	[富海]\n那麼，準備好了嗎？你什麼都不需要，只要有十足的決心。
+say	[Boohae]\nThe gathering mushroom test is intended,\nto test your patience.	[富海]\n採香菇的考驗，\n是為了測試你的耐心。
+say	[Boohae]\nGo inside the building near this abbey.	[富海]\n到這座修道院附近的建築物裡去。
+say	[Boohae]\nOther monk candidates will be with you for the same test,	[富海]\n其他武道家候補也會跟你一起接受同樣的考驗，
+say	[Boohae]\nThe more people that are there, the less mushrooms they'll find.\nSo I hope you will understand that they are testing their patience, just like you.	[富海]\n人越多，每個人能找到的香菇就越少。\n希望你能理解，他們也和你一樣在考驗自己的耐心。
+say	[Boohae]\nWelcome back, did you prepare? You won't need anything except strong legs.	[富海]\n歡迎回來，準備好了嗎？你什麼都不需要，只要一雙強壯的腿。
+say	[Boohae]\nThe marathon is intended,\nto test your self-control ability.	[富海]\n馬拉松的考驗，\n是為了測試你的自制力。
+say	[Boohae]\nAll you have to do is run around the building as many times as you're required.\nWell... get going.	[富海]\n你只要照規定的圈數繞著建築物跑就行了。\n好了……出發吧。
+say	[Boohae]\nNow, go visit 'Tomoon'. How many times should I tell you this?\nNow you have a lot of chance to damage your body because you're so exhausted right now.\n'Tomoon' is staying in a deepest place inside a building near this abbey.	[富海]\n快去找「道文」。這要我說幾遍？\n你現在累成這樣，身體很容易受傷。\n「道文」待在這座修道院附近建築物的最深處。
+say	[Boohae]\n...........	[富海]\n…………
+say	-He seems to be in meditation.-	－他似乎正在冥想。－
+say	[Boohae]\nHmmmm....!!	[富海]\n嗯嗯嗯……！！
+say	[Keeper Chorip]\n....this place is for those\n in testing for becoming a monk.	[看守者 草立]\n……這裡是給\n接受武道家考驗的人用的。
+say	[Keeper Chorip]\nHuh? Did you just say Boohae?	[看守者 草立]\n咦？你剛才是說富海嗎？
+say	[Keeper Chorip]\nBoohae... tends to hide in some quite places, so you might not be able to find him. For instance... a corner...	[看守者 草立]\n富海……常躲在安靜的地方，所以你可能找不到他。比如說……某個角落……
+say	[Keeper Chorip]\nIs your name {*}?	[看守者 草立]\n你的名字是{*}？
+say	[Keeper Chorip]\nAlright you're cool... go on in. Your test is waiting for you. Good luck.	[看守者 草立]\n好，沒問題……進去吧。你的考驗在等你。祝你好運。
+say	[Keeper Chorip]\nYeah right, I know who you are... get in there... your test is ready.	[看守者 草立]\n好啦，我知道你是誰……進去吧……你的考驗準備好了。
+say	[Keeper Chorip]\n...please be quiet inside.	[看守者 草立]\n……在裡面請保持安靜。
+say	[Bashu]\nSo, which test do you want to do...?	[助教]\n那麼，你想接受哪一種考驗……？
+say	[Bashu]\nFrom what I've heard, you chose the mushroom test...\nOh well, it's still your choice.	[助教]\n據我所知，你選的是香菇考驗……\n算了，反正還是由你決定。
+say	[Bashu]\nWhich test hall do you wish to enter?	[助教]\n你想進入哪一個考場？
+say	[Bashu]\nWell, as far as I've been told, you chose the marathon test...\nOh well, it's your choice.	[助教]\n嗯，據我所知，你選的是馬拉松考驗……\n算了，由你決定。
+say	[Bashu]\nWhich test hall do you wish to enter?\nYou can choose which one you want.	[助教]\n你想進入哪一個考場？\n你可以自己選。
+menu	Tolerance - Gathering Mushrooms	忍耐力－採香菇
+menu	Self-Control - Marathon	自制力－馬拉松
+say	You have decided to take the test of tolerance by ^FF0000gathering mushrooms^000000.	你決定接受^FF0000採香菇^000000的忍耐力考驗。
+say	You have decided to take the test of self control by taking a ^FF0000marathon^000000.	你決定接受^FF0000馬拉松^000000的自制力考驗。
+say	[Bashu]\nWelcome... this place is a training place for monks, Saint Capitolina Abbey.\nWhen you go inside....you will meet Tomoon the oldest monk who succeeds to the predecessors,	[助教]\n歡迎……這裡是武道家的修行之地，聖卡畢利那修道院。\n進去之後……你會見到繼承先人衣缽、最年長的武道家道文，
+say	[Bashu]\nPlease be advised and do not touch anything.\nAnd please avoid talking loud in front of Tomoon.	[助教]\n請注意，不要觸碰任何東西。\n也請避免在道文面前大聲說話。
+say	[Bashu]\nI hope you will have a great time in here.	[助教]\n希望你在這裡過得愉快。
+say	[Monk Apprentice]\nW... welcome!\nTh... this place is for testing the tolerance of monk candidates!	[武道家見習生]\n歡……歡迎！\n這……這裡是測試武道家候補忍耐力的地方！
+say	[Monk Apprentice]\nJu... just run...\nuntil you're told to stop,\nRu...ruu....run!	[武道家見習生]\n只……只要跑……\n跑到有人叫你停為止，\n跑……跑跑……跑！
+say	[Monk Apprentice]\nM... m... me? I'll run one of these days!	[武道家見習生]\n我……我……我嗎？我總有一天也會跑的！
+say	[Monk Apprentice]\nM... monk... are you going to be... a... m...m...monk??	[武道家見習生]\n武……武道家……你要成為……武……武……武道家嗎？？
+say	[Monk Apprentice]\nAr...are...you...sure you are.. aren't... going to quit?	[武道家見習生]\n你……你確……確定……你不……不會放棄嗎？
+menu	Quit.	放棄。
+menu	Keep running.	繼續跑。
+say	[Monk Apprentice]\n{*}...q.q..q. .quit! ...the marathon!! Y...you do not have what it takes to be a m... monk!	[武道家見習生]\n{*}……放……放……放、放棄了！……馬拉松！！你……你沒有成為武……武道家的資質！
+say	[Monk Apprentice]\nUntil you're told to stop,\nRu...ruu....run!	[武道家見習生]\n跑到有人叫你停為止，\n跑……跑跑……跑！
+say	[Supervisor]\nNow...you may go visit Tomoon.\nTomoon is in the deepest room inside a building near this abbey.	[監督員]\n現在……你可以去找道文了。\n道文在這座修道院附近建築物最深處的房間。
+say	[Hyunmoo]\nYou didn't bring enough mushrooms... go get some more.	[助教]\n你帶來的香菇不夠……再去採一些。
+say	[Hyunmoo]\nOr is it you want to quit... do you want to quit?	[助教]\n還是你想放棄……你要放棄嗎？
+say	[Hyunmoo]\nThen move!	[助教]\n那就動起來！
+say	[Hyunmoo]\n.....I figured as much....you don't have a spirit.	[助教]\n……我就知道……你沒有那份精神。
+say	[Hyunmoo]\nNice to meet you. My name is Hyunmoo. I am in charge of the mushroom test.	[助教]\n幸會。我叫玄武，負責香菇考驗。
+say	[Hyunmoo]\nYour task will be to gather mushrooms.\nUnderstand?	[助教]\n你的任務是採香菇。\n明白嗎？
+say	[Hyunmoo]\nPicking the mushrooms is to train your tolerance.\nWe planted a garden in order to survive as well as to discipline our minds.	[助教]\n採香菇是為了鍛鍊你的忍耐力。\n我們種了一座菜園，一方面為了生存，一方面也為了修心。
+say	[Hyunmoo]\nI believe there is no better way to find true inner peace then to be one with nature.\nSo we created our garden, however these mushrooms started sprouting up everywhere!	[助教]\n我相信要找到真正的內心平靜，沒有比與大自然合而為一更好的方法了。\n所以我們打造了菜園，但這些香菇卻開始到處冒出來！
+say	[Hyunmoo]\nWhat we ask of you as part of your training is to remove these mushrooms.\nGo help the others remove as many mushrooms as you can and bring me back\nenough ^FF0000Orange Net Mushrooms^000000 and ^FF0000Orange Gooey Mushroom^000000 as proof.	[助教]\n我們要你在修行中做的，就是除掉這些香菇。\n去幫其他人盡量除掉香菇，再帶回足夠的^FF0000毒香菇^000000和^FF0000惡臭香菇^000000當作證明。
+say	[Hyunmoo]\nNow, go get some mushrooms.\nCheck back with me when you have picked some, I will tell you if it is enough.\nAnd remember, find peace when gardening.	[助教]\n好了，去採香菇吧。\n採了一些就回來找我，我會告訴你夠不夠。\n記住，在照料菜園時找到內心的平靜。
+say	[Hyunmoo]\n...or do you want to quit?	[助教]\n……還是你想放棄？
+say	[Hyunmoo]\nAlright then, keep going.	[助教]\n好吧，那就繼續。
+say	[Hyunmoo]\n.....yeah I thought as much....you don't have the spirit needed to become a monk.	[助教]\n……嗯，我就知道……你沒有成為武道家所需的那份精神。
+say	[Hyunmoo]\n...hmm... not bad.\nOk, you passed.	[助教]\n……嗯……還不錯。\n好，你過關了。
+say	[Hyunmoo]\nGo meet Tomoon for your next test.\nTomoon is staying in the deepest room inside a building near this abbey.	[助教]\n去找道文接受下一個考驗。\n道文待在這座修道院附近建築物最深處的房間。
+say	[Hyunmoo]\nDidn't I tell you to go meet ^FF0000Tomoon^000000? Or do you want to pick some more mushrooms?\nTomoon is staying in the deepest room inside a building near this abbey.	[助教]\n我不是叫你去找^FF0000道文^000000了嗎？還是你想再採點香菇？\n道文待在這座修道院附近建築物最深處的房間。
+say	[Hyunmoo]\nAs I see vegetables growing, I feel myself growing within.	[助教]\n看著蔬菜成長，我也感覺到自己內在的成長。
+say	[Hyunmoo]\nAs I see other monks working hard on growing vegetables,\nit warms my heart to see others enjoying gardening as I do.	[助教]\n看到其他武道家努力種菜，\n大家和我一樣享受園藝之樂，我心裡就覺得很溫暖。
+say	[Hyunmoo]\nTo be honest with you, I think gardening is the greatest thing ever...\nWe should give thanks to the brothers who prepare our food for us through their hard work.	[助教]\n老實說，我覺得園藝是世上最棒的事……\n我們應該感謝那些辛苦為我們準備食物的弟兄。
+say	[Hyunmoo]\nDon't forget to thank them as you go by for their hard work.	[助教]\n經過時別忘了感謝他們的辛勞。
+say	[Hyunmoo]\nDidn't I tell you to go meet Tomoon? Or do you want to pick more mushrooms?\nTomoon is staying in the deepest room inside a building near this abbey.	[助教]\n我不是叫你去找道文了嗎？還是你想再採點香菇？\n道文待在這座修道院附近建築物最深處的房間。
+say	[Tomoon]\nWelcome young one.\nMy name is Tomoon, I am in charge of the last test of spiritual training!	[道文]\n歡迎你，年輕人。\n我叫道文，負責精神修行的最後一項考驗！
+say	[Tomoon]\nNow you don't need to be instructed any more than this:\n^990000Terminate every living thing in your way!^000000 That's all!	[道文]\n接下來不需要更多指示了：\n^990000消滅擋在你面前的所有生物！^000000就這樣！
+say	[Tomoon]\nWhile you're wandering around within the maze, if you encounter any evil creatures, just kill them! Release their tortured souls!!	[道文]\n在迷宮裡徘徊時，只要遇到邪惡的生物，殺了就對了！解放牠們受折磨的靈魂！！
+say	[Tomoon]\nDo not compare us to the weakling priests! We are monks and we will always be the strongest!!	[道文]\n別把我們跟那些軟弱的祭司相提並論！我們是武道家，永遠是最強的！！
+say	[Tomoon]\nWe are not like priests who cower behind the strength of others!	[道文]\n我們可不像那些躲在別人力量背後的祭司！
+say	[Tomoon]\nNow, focus!! Keep your fists tight and your eyes open! It's time to show me what you got.	[道文]\n好，集中精神！！握緊拳頭，睜大眼睛！讓我看看你的本事。
+say	[Tomoon]\nLet's see if you got what it takes to be a true monk!!	[道文]\n看看你有沒有成為真正武道家的資質！！
+say	[Tomoon]\nHmm... you failed?\nCheer up! Failure is but a process to success!\nGo! Start again! Kill them all!!	[道文]\n嗯……你失敗了？\n振作點！失敗只是成功的過程！\n去吧！重新開始！把牠們全部殺光！！
+say	[Tomoon]\nExcellent job!!\nI knew you'd make it through!\nNow...I will give you a secret potion which will double your physical strength.	[道文]\n幹得好！！\n我就知道你能撐過去！\n現在……我給你一瓶能讓體力倍增的秘藥。
+say	Drink this potion and you will be able to become a monk!!!\n... now go back to sensei Moohae!!!	喝下這瓶藥水，你就能成為武道家了！！！\n……現在回去找長老吧！！！
+say	[Tomoon]\nI already told you, go back to sensei Moohae!!!	[道文]\n我已經說過了，回去找長老！！！
+say	[Tomoon]\n....be quiet.\n.....	[道文]\n……安靜。\n……
+say	[Tomoon]\nI will not allow anyone to cause any trouble in this abbey.	[道文]\n我不允許任何人在這座修道院裡惹麻煩。
+say	[Tomoon]\nYou'd better not be thinking about causing any trouble.	[道文]\n你最好別打什麼惹麻煩的主意。
+say	[Proctor]\nSo, are you ready to undergo the spiritual training?	[考試 監督]\n那麼，你準備好接受精神修行了嗎？
+menu	Yes!	是！
+menu	What do I have to do?	我要做什麼？
+say	[Proctor]\nAlright! I wish you luck. If you get lost and can't find a way out, simply log out and log back in.\nThen you will return to your save point. What's that mean? Heck if I know, I'm just told to say that. Oh yes and also, please cooperate with your comrades.	[考試 監督]\n好！祝你好運。如果迷路找不到出口，只要登出再重新登入就行了。\n然後你就會回到存檔點。這是什麼意思？天知道，我只是被交代要這麼說。對了，還有，請和你的同伴互相合作。
+say	[Proctor]\nI see. Take your time.	[考試 監督]\n明白了。慢慢來。
+say	[Proctor]\nInside this test hall is the maze of spirits.\nThere are spirits inside which will block you from moving freely.	[考試 監督]\n這個考場裡是靈魂迷宮。\n裡面有會阻擋你自由行動的靈魂。
+say	[Proctor]\nIf you want to exit the test hall, you must make your way to the warp portal located at the opposite side from the start point.	[考試 監督]\n想離開考場的話，必須走到起點對面的傳送之陣。
+say	[Proctor]\n....Oh yes and also there are monsters wandering around in the maze, please clear them.\nGood luck.	[考試 監督]\n……對了，還有，迷宮裡有魔物在徘徊，請把牠們清掉。\n祝你好運。
+say	[Proctor]\nYou did well. Please return to Tomoon, he's waiting for you.	[考試 監督]\n做得好。請回去找道文，他在等你。
+say	[Proctor]\nSo, are you ready to undergo this spiritual training?	[考試 監督]\n那麼，你準備好接受這項精神修行了嗎？
+menu	Check the caution for the test.	確認考試注意事項。
+say	Grrrr...\nAll monsters in the monk job chance place have been reset.\nTimer's activated.	嘎嚕嚕嚕……\n武道家轉職場所的所有魔物都已重置。\n計時器已啟動。

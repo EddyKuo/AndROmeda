@@ -1,0 +1,919 @@
+# source: rathena/npc/merchants/advanced_refiner.txt
+# source: rathena/npc/merchants/alchemist.txt
+# source: rathena/npc/merchants/buying_shops.txt
+# source: rathena/npc/merchants/cashheadgear_dye.txt
+# source: rathena/npc/merchants/coin_exchange.txt
+# source: rathena/npc/merchants/dye_maker.txt
+# source: rathena/npc/merchants/elemental_trader.txt
+# source: rathena/npc/merchants/enchan_arm.txt
+# source: rathena/npc/merchants/gemstone.txt
+# source: rathena/npc/merchants/hair_dyer.txt
+# source: rathena/npc/merchants/hair_style.txt
+# source: rathena/npc/merchants/inn.txt
+# source: rathena/npc/merchants/kunai_maker.txt
+# source: rathena/npc/merchants/milk_trader.txt
+# source: rathena/npc/merchants/novice_exchange.txt
+# source: rathena/npc/merchants/old_pharmacist.txt
+# source: rathena/npc/merchants/quivers.txt
+# source: rathena/npc/merchants/refine.txt
+# source: rathena/npc/merchants/renters.txt
+# source: rathena/npc/merchants/socket_enchant.txt
+# source: rathena/npc/merchants/socket_enchant2.txt
+# source: rathena/npc/merchants/wander_pet_food.txt
+say	[Suhnbi]\nI am the Armsmith\nI can refine all kinds of weapons,\narmor and equipment, so let me\nknow what you want to refine.	[順比]\n我是武器工匠，各種武器、防具和裝備我都能精煉。\n想精煉什麼就跟我說吧。
+say	[Suhnbi]\nI don't think I can refine any items you have...	[順比]\n你身上的東西，我看沒有一樣能精煉的……
+say	[Suhnbi]\nGo find another Blacksmith. You can't refine this thing.	[順比]\n去找別的鐵匠吧。這東西沒辦法精煉。
+say	[Suhnbi]\nHmm... someone perfected this already. I don't think I can work on it further.	[順比]\n嗯……已經有人把它精煉到極限了。\n我想我沒辦法再加工了。
+say	[Suhnbi]\nClang! Clang! Clang!	[順比]\n鏗！鏗！鏗！
+say	[Suhnbi]\nThere you go! It's done.\nIt's been a while since I've made such a fine {*}. You must be happy because it has become stronger!	[順比]\n好啦！完成了。\n好久沒做出這麼棒的{*}了。\n變得更強了，你一定很開心吧！
+say	[Suhnbi]\nUuuuuuuuuummmmmph!!!	[順比]\n嗚嗚嗚嗚嗚嗚嗚嗯嗯嗯！！！
+say	[Suhnbi]\n...\n.....\n.......Huhuhuhuhu~\n........It was your choice and my ability, no regret.	[順比]\n……\n…………\n…………呼呼呼呼呼～\n…………這是你的選擇，也是我的實力，沒什麼好後悔的。
+say	[Suhnbi]	[順比]
+say	You want to refine a level {*} weapon?\nTo refine that, you'll need to have one ^ff9999{*}^000000 and {*} zeny.\nWould you like to continue?	要精煉{*}級武器嗎？\n精煉需要1個^ff9999{*}^000000和{*} Zeny。\n要繼續嗎？
+say	[Suhnbi]\nWow!!\nThis weapon probably\nlooks like it's been refined...\nmany times...\nIt may break if\nyou refine it again.	[順比]\n哇！！\n這把武器看起來已經精煉過……\n好多次了……\n再精煉的話可能會損壞。
+say	And if it breaks,\nyou can't use it anymore!\nAll the cards in it and the properties ^ff0000will be lost^000000!\n^ff0000Besides, the equipment will break!^000000\nAre you sure you still want to continue?	萬一損壞了，就再也不能用了！\n上面所有的卡片和屬性都會^ff0000消失^000000！\n^ff0000而且裝備會損壞！^000000\n你確定還要繼續嗎？
+say	[Suhnbi]\nGood.\nBecause if the weapon breaks from unreasonable refining, then I get a bad mood, too.	[順比]\n很好。\n要是武器因為硬要精煉而壞掉，我心情也會很差的。
+say	[Suhnbi]\nGiggle. Giggle. Oh, you have guts, daring to refine this.\nYou know it's pretty risky, don't you?	[順比]\n嘻嘻，嘻嘻。哦，你膽子不小嘛，竟敢精煉這個。\n你知道風險很高吧？
+say	If your defensive equipment is broken, you'll never be able to use it again.\nEven your cards and your modifications will ^ff0000completely disappear^000000.\nDo you really wish to continue?	防具一旦損壞，就再也不能使用了。\n連卡片和改造效果都會^ff0000完全消失^000000。\n真的要繼續嗎？
+say	[Suhnbi]\nWhat nonsense. You waste my precious time.\nGet lost, punk.	[順比]\n胡說八道。浪費我寶貴的時間。\n滾開，臭小子。
+say	Wait a second...\nDo you think I'm stupid?!\nYou switched the item while I wasn't looking! Get out of here!	等一下……\n你當我是笨蛋嗎？！\n你趁我不注意把東西掉包了！給我出去！
+say	[Suhnbi]\nAre these all you have?\nI'm very sorry, but I can't do anything without all the materials. Besides, I deserve some payments for my work, don't I?	[順比]\n你就只有這些嗎？\n很抱歉，材料不齊我什麼都做不了。\n再說，我工作也該拿點報酬吧？
+say	[Suhnbi]\nI can't help it even if you're not happy about it...	[順比]\n就算你不高興，我也沒辦法……
+say	[Gever Al Sharp]\nWelcome to the\nAlchemist Union.\nHow can I assist you today?	[葛巴 艾爾夏普]\n歡迎來到鍊金術師協會。\n今天有什麼需要嗎？
+menu	Purchase materials.	購買材料。
+menu	Purchase a production manual.	購買製作說明書。
+say	[Gever Al Sharp]\nWhat would you like?	[葛巴 艾爾夏普]\n你需要什麼呢？
+menu	Medicine Bowl - 8 Zeny	藥缽 - 8 Zeny
+say	[Gever Al Sharp]\nHow many do you want?\nEnter '0' if you want to quit.	[葛巴 艾爾夏普]\n要買幾個？\n不買的話請輸入「0」。
+say	[Gever Al Sharp]\nThe deal was cancelled.\nCome again next time.	[葛巴 艾爾夏普]\n交易取消了。\n下次再來吧。
+say	[Gever Al Sharp]\nThe number must\nbe less than 2000.	[葛巴 艾爾夏普]\n數量必須少於2000。
+say	[Gever Al Sharp]\nYou don't\nhave enough zeny.\nCheck how much zeny\nyou have first.	[葛巴 艾爾夏普]\n你的Zeny不夠。\n請先確認身上有多少Zeny。
+say	[Gever Al Sharp]\nIt doesn't seem like\nyou can carry everything.\nPlease check the space\nin your inventory.	[葛巴 艾爾夏普]\n看來你拿不了這麼多。\n請確認一下物品欄的空間。
+say	[Gever Al Sharp]\nThank you.\nCome again.	[葛巴 艾爾夏普]\n謝謝惠顧。\n歡迎再來。
+say	[Gever Al Sharp]\nWell then,\ncome again when\nyou need to purchase\nmaterials related to\nAlchemy, alright?	[葛巴 艾爾夏普]\n那麼，需要買鍊金術相關材料的時候再來吧。
+say	[Gever Al Sharp]\nWhat do you need?\nManuals are generally 100,000 zeny. But there are a couple of special manuals that will cost more.	[葛巴 艾爾夏普]\n需要什麼呢？\n說明書一般是100,000 Zeny，\n不過有幾本特別的會比較貴。
+menu	Potion Creation Guide	一般藥水製作說明書
+menu	Alcohol Creation Guide	酒精製作說明書
+menu	Bottle Grenade Creation Guide	火煙瓶製作說明書
+menu	Acid Bottle Creation Guide	鹽酸瓶製作說明書
+menu	Plant Bottle Creation Guide	植物瓶製作說明書
+menu	Marine Sphere Bottle Creation Guide	刺錘瓶製作說明書
+menu	Glistening Coat Creation Guide	護貝藥製作說明書
+menu	Condensed Potion Creation Guide	纖細藥水製作說明書
+menu	Cancel Deal.	取消交易。
+say	[Gever Al Sharp]\nWell then...\nCome back if you\never need to buy\na production manual.	[葛巴 艾爾夏普]\n那麼……\n需要買製作說明書的時候再來吧。
+say	[Gever Al Sharp]\nAlright then,\nhave a good day.	[葛巴 艾爾夏普]\n好的，祝你有美好的一天。
+say	[Gever Al Sharp]\n{*}?\nThat'll be {*} zeny.	[葛巴 艾爾夏普]\n{*}嗎？\n一共是{*} Zeny。
+menu	Purchase.	購買。
+say	[Gever Al Sharp]\nThank you for\nyour patronage.	[葛巴 艾爾夏普]\n感謝惠顧。
+say	[Gever Al Sharp]\nCome again\nnext time.	[葛巴 艾爾夏普]\n下次再來吧。
+say	[Mr. Jass]\nYou're too greedy, even compared to someone like me!\nWhy don't you go lighten your bag first?	[傑斯先生]\n你比我還貪心耶！\n先去把包包清輕一點再來吧？
+say	[Mr. Jass]\nHey, you already made a contract with Hugh.\nI don't have any business with you.	[傑斯先生]\n喂，你已經跟修簽約了。\n我跟你沒什麼好談的。
+say	[Mr. Jass]\nYou must need something badly to come to find me.\nWhat do you want?	[傑斯先生]\n會來找我，一定是很想要什麼東西吧。\n你要什麼？
+menu	Bulk Buyer Shop License	採購商店執照
+menu	Nothing, nothing!	沒事，沒事！
+say	[Mr. Jass]\nI knew it!\nSure, I can make it for you.\nMine looks just like the authentic one that Merchants get from that bastard Mr. Hugh!	[傑斯先生]\n我就知道！\n當然，我可以幫你做。\n我做的跟商人從修那混蛋手上拿到的正牌執照一模一樣！
+say	[Mr. Jass]\nAnd my license is better 'cuz you don't need ta' learn any skills.\nHow many do you want?	[傑斯先生]\n而且我的執照更好，因為不用學什麼技能。\n你要幾張？
+say	[Mr. Jass]\nJust so you know, I can only make them in small quantities, up to 10 at a time.\nIt'll cost 500 zeny for each one.	[傑斯先生]\n先說好，我只能少量製作，一次最多10張。\n每張500 Zeny。
+say	[Mr. Jass]	[傑斯先生]
+say	Don't you need those licenses?	你不要執照了嗎？
+say	I can only make up to 10 at a time, you know.	我一次最多只能做10張啦。
+say	It'll cost {*} zeny.	一共{*} Zeny。
+say	but you don't have enough money.	可是你的錢不夠。
+say	[Mr. Jass]\nDon't you know the basics of business? Everything has a price.\nIf you want something, you gotta pay for it.	[傑斯先生]\n你連做生意的基本道理都不懂嗎？凡事都有價錢。\n想要東西就得付錢。
+say	Ha... Ha ha ha!\nMr. Hugh, I'll take over your license business. You'll see!\n*Giggle Giggle*	哈……哈哈哈！\n修先生，你的執照生意我接收了。等著瞧吧！\n＊嘻嘻嘻嘻＊
+say	[Mr. Jass]\nI left my hometown a long time ago.\nIt's meaningless to ask who I am because all I've got left now is my hatred.	[傑斯先生]\n我很久以前就離開故鄉了。\n問我是誰也沒意義，因為我現在只剩下仇恨。
+say	[Mr. Jass]\n...\nHugh is a corrupt merchant with no sense of business ethics.\nMy sole purpose in life is to destroy Hugh.	[傑斯先生]\n……\n修是個毫無商業道德的黑心商人。\n我活著唯一的目的就是要毀掉修。
+say	[Mr. Jass]\nAw, I drank too much... (*Hic*)\nThat's just the alohol talking.\nPlease forget anything I said.	[傑斯先生]\n唉，我喝太多了……（嗝）\n那只是酒話而已。\n我說的話就忘了吧。
+say	[Mr. Jass]\nAlright, alright! You don't have to yell.\nJust leave me alone if you've got no business with me.	[傑斯先生]\n好啦，好啦！不用那麼大聲。\n沒事的話就別管我。
+say	- You cannot converse or perform the quest because you are carrying too many items. -	－身上攜帶的物品太多，無法對話或進行任務。－
+say	[Mr. Hugh]	[修先生]
+say	I'm Hugh from the Purchasing Team.\nHow may I help you today?	我是採購組的修。\n今天有什麼需要嗎？
+menu	Purchase Bulk Buyer Shop License	購買採購商店執照
+say	[Mr. Hugh]\nPlease feel free to ask me if you need any Bulk Buyer Shop Licenses.\nCome again~	[修先生]\n需要採購商店執照的話，隨時來找我。\n歡迎再來～
+say	[Mr. Hugh]\nIt's 200 zeny for each Bulk Buyer Shop License, and you may purchase up to 50 at a time.\nHow many licenses do you need?	[修先生]\n採購商店執照每張200 Zeny，一次最多可以買50張。\n你需要幾張？
+say	You have cancelled the trade.\nHave a good day.	交易已取消。\n祝你有美好的一天。
+say	Please enter a value of 50 or less.	請輸入50以下的數字。
+say	It'll cost {*} zeny for {*} licenses.	{*} Zeny可買{*}張執照。
+say	but you don't seem to have enough money.	不過你的錢好像不夠。
+say	Thank you for your patronage.	感謝惠顧。
+say	I'm Hugh from the Purchasing Team at the Alberta Merchant Guild.\nYou're...	我是艾爾貝塔商人公會採購組的修。\n你是……
+say	[Mr. Hugh]\nDid you know? Our guild has issued a license to allow individuals to buy goods from others.	[修先生]\n你知道嗎？我們公會發行了一種執照，讓個人也能向別人收購物品。
+menu	I've never had problems buying items...	我買東西從來沒遇過問題啊……
+say	[Mr. Hugh]\nYou're right, but think about it:\nhaven't you had a hard time buying in bulk?\nYou'd have to find and talk to everyone that has an item you want.\nPretty inconvenient, isn't it?	[修先生]\n話是沒錯，不過你想想看：\n要大量收購的時候是不是很麻煩？\n得一個一個去找有那樣東西的人談。\n很不方便吧？
+say	[Mr. Hugh]\nSince buying in bulk is an important issue to us Merchants,\nI've proposed an innovative plan to our guild, based on my 10 years of experience in making purchases.	[修先生]\n大量收購對我們商人來說是很重要的課題，\n所以我依據10年的採購經驗，向公會提出了一個創新的企劃。
+say	[Mr. Hugh]\n'Let Individuals Open\na Bulk Buyer Shop!'\nThat's the title of my proposal.\nYou'll see, when you read it...	[修先生]\n「讓個人也能開設採購商店！」\n這就是我企劃書的標題。\n你讀了就會明白……
+say	[Mr. Hugh]\n...\n...(Mr. Hugh yammers on and on with all the details.)	[修先生]\n……\n……（修先生滔滔不絕地講著所有細節。）
+menu	Alright, what's your point?	好啦，你的重點是什麼？
+say	[Mr. Hugh]\nOh, yes. In summary,\nyou can buy certain items in bulk through Vending.	[修先生]\n喔，對。簡單來說，\n就是可以透過露天商店大量收購特定物品。
+say	[Mr. Hugh]\nIn order to open a Bulk Buyer Shop, you need a license issued from the Merchant Guild.	[修先生]\n要開設採購商店，需要商人公會發行的執照。
+say	[Mr. Hugh]\nYou need it every time you open the shop. We're expecting a significant increase in profits through this new kind of licensing.	[修先生]\n每次開店都需要執照。\n我們預期這種新執照能帶來可觀的收益。
+say	[Mr. Hugh]\nThat's the point of my proposal!\nOur president was so happy to hear that we're going to make big bucks!	[修先生]\n這就是我企劃的重點！\n會長聽到我們能大賺一筆，可高興了！
+say	[{*}]\nPlease get to the point already!	[{*}]\n拜託快講重點啦！
+say	[Mr. Hugh]\nDon't be so impatient, alright?\nMy point is, we can let you open the Bulk Buyer Shop if you've learned Vending.	[修先生]\n別這麼急嘛。\n我的重點是，只要你學會了露天商店，我們就能讓你開設採購商店。
+say	[Mr. Hugh]\nOf course, we charge 10,000 zeny as a one-time registration fee.\nYou will need the ^4A4AFFBulk Buyer Shop License^000000 every time you open the shop.	[修先生]\n當然，我們會收取一次性的登記費10,000 Zeny。\n每次開店都需要^4A4AFF採購商店執照^000000。
+say	[Mr. Hugh]\nSay, would you like to register now?\nIf you do, I'll teach you how to open the Bulk Buyer Shop.	[修先生]\n怎麼樣，要現在登記嗎？\n登記的話，我就教你怎麼開設採購商店。
+menu	Learn how to open Bulk Buyer Shop	學習開設採購商店
+say	[Mr. Hugh]\nMan, that's disappointing!\nUsing this bulk buyer option can benefit your business in many ways, but it's your call.\nI'm always open for consultation!	[修先生]\n唉，真可惜！\n使用採購功能對你的生意有很多好處，不過還是由你決定。\n隨時歡迎來找我諮詢！
+say	The registration fee is 10,000 zeny.\nPlease have the fee ready first.	登記費是10,000 Zeny。\n請先準備好費用。
+say	You've made a good decision.\nPlease give me the registration fee, and sign right here....	你做了正確的決定。\n請支付登記費，然後在這裡簽名……
+say	[Mr. Hugh]\n{*}....\nI like your handwriting.\nOkay, you're now approved to open the Bulk Buyer Shop.	[修先生]\n{*}……\n你的字寫得真好。\n好，你現在已獲准開設採購商店了。
+say	[Mr. Hugh]\nCurrently, only normal items ^8C2121EXCEPT^000000 equipment, certain potions, and hand-crafted items can be purchased in bulk, but this can still be very beneficial to you, depending on how you use it.	[修先生]\n目前只能大量收購一般物品，^8C2121不包括^000000裝備、部分藥水和製作出來的物品。\n不過看你怎麼運用，還是會很有幫助的。
+say	[Mr. Hugh]\nOh, and you need at least one of the item that you want to buy in your inventory because you have to show it to other through your shop.	[修先生]\n喔對了，你的物品欄裡至少要有1個想收購的物品，因為要在商店裡展示給別人看。
+say	[Mr. Hugh]\nYour skill should now be registered in your skill window. If you can't see it you probably have to minimize your Skill List and check the 3rd Job Tab.	[修先生]\n技能應該已經登錄在技能視窗裡了。\n如果看不到，可能要把技能列表縮小，再確認第3個職業分頁。
+say	[Mr. Hugh]\nI've given you 5 Bulk Buyer Shop Licenses for your trial.\nEnjoy shopping!	[修先生]\n我送你5張採購商店執照試用。\n祝你採購愉快！
+say	I'm Hugh from the Purchasing Team at the Alberta Merchant Guild.\nI'd love to chat, but I'm too busy at the moment.	我是艾爾貝塔商人公會採購組的修。\n很想跟你聊聊，可是我現在太忙了。
+say	[Mr. Hugh]\nMy time is solely dedicated to our customers in the Merchant industry.	[修先生]\n我的時間全都奉獻給商人業界的顧客了。
+menu	Mage Hat	魔法師帽
+menu	Beanie	毛帽
+menu	Drooping Cat	懶洋洋的貓
+menu	Deviruchi Hat	小惡魔帽
+menu	Wig	三色假髮
+menu	Ribbon	紫蝶髮帶
+menu	Magestic Goat	山羊頭盔
+say	[Alora]\nHello, I can change your headgear's color if you bring me a Mysterious Dyestuff.	[實習助理 嘉嘉]\n你好，只要帶神秘染料來，我就能幫你的頭飾換顏色。
+say	[Alora]\nDo you have a headgear that you would like to dye?	[實習助理 嘉嘉]\n有想要染色的頭飾嗎？
+say	[Alora]\nHave a good journey adventurer!\nIf you ever are curious to try a new color on your Kafra headgear or the ones you found on your adventures please come to me!	[實習助理 嘉嘉]\n冒險者，祝你旅途愉快！\n如果想幫卡普拉頭飾或冒險中找到的頭飾換個新顏色，請來找我！
+say	[Alora]\nOkay, what color do you want to change it to?	[實習助理 嘉嘉]\n好，你想換成什麼顏色？
+say	[Alora]\nOh, okay no problem!	[實習助理 嘉嘉]\n喔，好的，沒問題！
+say	[Alora]\nOh I'm so excited aren't you?\nAnd just to be sure, what color is the {*} you want me to use?	[實習助理 嘉嘉]\n哇，好期待喔，你不覺得嗎？\n再確認一下，你要我用的{*}是什麼顏色的？
+say	[Alora]\nPlease understand that I'm going to use the ^FF00001st {*} of that color in your inventory!^000000	[實習助理 嘉嘉]\n請注意，我會使用你物品欄中^FF0000第1個該顏色的{*}！^000000
+say	[Alora]\nAny upgrades and cards will be dissolved by the mysterious dye, so be sure you are ok with having a ^0000FF+0 {*} without any cards.^000000	[實習助理 嘉嘉]\n神秘染料會讓精煉值和卡片全部消失，\n請確定你能接受變成^0000FF沒有卡片的+0 {*}。^000000
+say	[{*}]\nOk, thanks for the warning, I think I'll give you my	[{*}]\n好，謝謝提醒，我決定交給你的是我的
+say	[Alora]\nIt's best to be very sure, have a safe journey.	[實習助理 嘉嘉]\n最好要非常確定喔，祝你旅途平安。
+say	[Alora]\nWoah what happened?	[實習助理 嘉嘉]\n哇，發生什麼事了？
+say	[Alora]\nOh my, you seem to be missing something.	[實習助理 嘉嘉]\n哎呀，你好像少了什麼東西。
+say	[Alora]\nLooks great doesn't it?!\nI hope you'll come back to dye more pretty headgears!	[實習助理 嘉嘉]\n很好看吧？！\n希望你再來染更多漂亮的頭飾！
+say	It looks like you're carrying too many things.\nWhy not put some of your items in storage and come back?	你身上的東西好像太多了。\n先把一些物品放進倉庫再來吧？
+say	Hello.\nWhat are you looking for?	你好。\n要找什麼呢？
+menu	View item description	查看物品說明
+menu	Manuk's Opportunity	魔怒克的良機
+menu	Manuk's Courage	魔怒克的意志
+menu	Manuk's Faith	魔怒克的信念
+menu	Buy Pinguicula's Fruit Jam	購買捕蟲堇妖果醬
+menu	Buy Luciola's Honey Jam	購買魯修拉的蜜醬
+menu	Buy Cornus' Tears	購買獨角飛馬之淚
+menu	Do nothing	什麼都不做
+say	Here are the item descriptions.	以下是物品說明。
+say	I can sell you 3 {*} for ^3131FF1 coin^000000.	^3131FF1枚硬幣^000000可以賣你3個{*}。
+menu	Purchase	購買
+menu	Do not purchase	不購買
+say	Thank you for coming.	謝謝光臨。
+say	You don't have enough coins.	你的硬幣不夠。
+say	Come again if you change your mind.	改變主意的話再來吧。
+say	Rtt od d\nQwo hd is d irr	{keep}
+say	BurWehAla\ntasnarAndu Ie Ru	{keep}
+say	- Wait a moment! -\n- Currently you're carrying -\n- too many items with you. -\n- Please come back later -\n- after you put some items into kafra storage. -	－請稍等！－\n－你目前身上攜帶的物品太多。－\n－請先把一些物品存進卡普拉倉庫，－\n－再回來吧。－
+say	[Dye Maker Java Dullihan]\nWow...\nSuch a nice day. Days like this are perfect to make dyes.	[佳巴杜里漢]\n哇……\n真是好天氣。這種日子最適合做染料了。
+menu	Make Dyestuffs	製作染料
+say	[Dye Maker Java Dullihan]\nErm, I don't really have much to say to you. But, if you would like me to tell you about my life, I can do that. It's a little long and boring, but would you like to listen?	[佳巴杜里漢]\n呃，我跟你也沒什麼好說的。\n不過如果你想聽我的人生故事，我可以講給你聽。\n有點長又有點無聊，要聽嗎？
+menu	Listen	聽
+menu	Don't Listen	不聽
+say	[Dye Maker Java Dullihan]\nAs long as I can remember, my father has been making dyes. He used to spend countless hours making dyes of different colors. Even when my mother passed away, he never stopped.	[佳巴杜里漢]\n從我有記憶以來，父親就一直在做染料。\n他總是花上無數個小時調製各種顏色的染料。\n就連母親過世的時候，他也沒有停下來。
+say	[Dye Maker Java Dullihan]\nAt one point in my life, I became rebellious and ran away from home. I didn't want to be stuck to the family business and wanted to try other things.	[佳巴杜里漢]\n我曾經叛逆過一陣子，還離家出走。\n我不想被家業綁住，想試試別的事情。
+say	[Dye Maker Java Dullihan]\nAnyways...\nI eventually wound up back home to carry on the family tradition, making dyes for 15 years already. I guess it was really in my blood.	[佳巴杜里漢]\n總之……\n最後我還是回到家繼承家業，做染料已經15年了。\n看來這真的是流在血液裡的東西吧。
+say	[Dye Maker Java Dullihan]\nSomething I realized these days is that now I can understand my father. Why my father devoted everything to making dyes...	[佳巴杜里漢]\n最近我發現，我終於能理解父親了。\n理解他為什麼會把一切都奉獻給染料……
+say	[Dye Maker Java Dullihan]\nIn the middle of all that tedious and hard work, he probably felt the magic of those colors passing on so many dreams for other people.	[佳巴杜里漢]\n在那些枯燥又辛苦的工作中，\n他大概感受到了色彩的魔力，能把夢想傳遞給許多人。
+say	[Dye Maker Java Dullihan]\nIt was probably for those dreams that he tried so hard to make dyes for his customers...	[佳巴杜里漢]\n他那麼努力為客人做染料，大概就是為了那些夢想吧……
+say	[Dye Maker Java Dullihan]\nHeh... How do I know this? Well, that's the way I feel right now. Since a couple years ago, I've been able to hear what the colors were saying...	[佳巴杜里漢]\n嘿……你問我怎麼知道？\n因為我現在就是這種感覺。\n從幾年前開始，我就聽得見色彩在說話了……
+say	[Dye Maker Java Dullian]\nJust watch. Someday, I'm going to succeed in making the color my father wanted to, but never got the chance to make.	[佳巴杜里漢]\n等著瞧吧。總有一天，我會成功做出父親一直想做、卻沒有機會做出來的顏色。
+say	[Dye Maker Java Dullihan]\nAhahahaha...\nWell, I guess no one would want to listen to a measly dyemaker's story anyway. Hahaha....	[佳巴杜里漢]\n啊哈哈哈哈……\n算了，反正也沒人想聽一個小小染料師的故事吧。哈哈哈……
+say	[Dye Maker Java Dullihan]\nGreat! If you want it, I'll make it for you. I promise I'll make you the color you want. But what color dye would you like to make? The fee is different depending on the color.	[佳巴杜里漢]\n太好了！你想要的話，我就幫你做。\n我保證會做出你想要的顏色。\n你想做什麼顏色的染料呢？\n費用會依顏色不同而有差別。
+say	[Dye Maker Java Dullihan]\nWhy, do you ask? Just remember that there are colors that are easy to make, and those that require more effort and work. Please don't think the fee is too expensive.	[佳巴杜里漢]\n為什麼？你只要記得，有些顏色很好做，有些則要花更多心力和功夫。\n請別覺得費用太貴喔。
+say	[Dye Maker Java Dullihan]\nThe color of the dye is special, made with all my heart and soul.	[佳巴杜里漢]\n這些染料的顏色都很特別，是我用全部心血做出來的。
+menu	Scarlet Dyestuffs	紅色染料
+menu	Lemon Dyestuffs	黃色染料
+menu	Cobaltblue Dyestuffs	藍色染料
+menu	Darkgreen Dyestuffs	綠色染料
+menu	Orange Dyestuffs	赤色染料
+menu	Violet Dyestuffs	紫色染料
+menu	White Dyestuffs	白色染料
+menu	Black Dyestuffs	黑色染料
+say	[Dye Maker Java Dullihan]\nEeeehhhh!! What's this? You change your mind now!? So disappointing...	[佳巴杜里漢]\n欸欸欸！！怎麼這樣？\n你現在才改變主意！？真讓人失望……
+say	[Dye Maker Java Dullihan]\nI'm not bragging or anything. But I have the skills to make dyestuff. If you ever need dyestuff, please come to me. I'll make them for you at a reasonable price.	[佳巴杜里漢]\n我不是在吹牛，但做染料的功夫我可是有的。\n需要染料的話請來找我，我會用合理的價格幫你做。
+say	[Dye Maker Java Dullihan]	[佳巴杜里漢]
+say	Mmm... I need 30 Red Herbs, 1 Counteragent, and 1 Empty Bottle to make Red Dyestuffs. The fee is only 3000 zeny to make it.	嗯……做紅色染料需要30個紅色藥草、1個中和劑和1個空瓶。\n手工費只要3000 Zeny。
+say	Mmm... I need 30 Yellow Herbs, 1 Couneragent, and 1 Empty Bottle to make Lemon Dyestuffs. The fee is only 3000 zeny to make it.	嗯……做黃色染料需要30個黃色藥草、1個中和劑和1個空瓶。\n手工費只要3000 Zeny。
+say	Mmm... I need 20 Blue Herbs, 1 Counteragent, and 1 Empty Bottle to make Cobaltblue Dyestuff. It's hard to use the Blue Herb, so the fee is going to be 3500 zeny.	嗯……做藍色染料需要20個藍色藥草、1個中和劑和1個空瓶。\n藍色藥草很難處理，所以手工費是3500 Zeny。
+say	Mmm... I need 5 Blue Herbs, 20 Green Herbs, 20 Yellow Herbs, 1 Counteragent, 1 Mixture, and 1 Empty Bottle to make Darkgreen Dyestuffs. Don't get all of the materials confused. The fee is only 5000 zeny.	嗯……做綠色染料需要5個藍色藥草、20個綠色藥草、20個黃色藥草、1個中和劑、1個混合劑和1個空瓶。\n材料別搞混了。手工費只要5000 Zeny。
+say	Mmm... I need 20 Red Herbs, 20 Yellow Herbs, 1 Counteragent, 1 Mixture, and 1 Empty Bottle to make Orange Dyestuff. The fee is going to be 5000 zeny.	嗯……做赤色染料需要20個紅色藥草、20個黃色藥草、1個中和劑、1個混合劑和1個空瓶。\n手工費是5000 Zeny。
+say	Mmm... I need 10 Blue Herbs, 30 Red Herbs, 1 Counteragent, 1 Mixture, and 1 Empty Bottle to make Violet Dyestuffs. The fee will be 5000 zeny.	嗯……做紫色染料需要10個藍色藥草、30個紅色藥草、1個中和劑、1個混合劑和1個空瓶。\n手工費是5000 Zeny。
+say	Mmm... I need 30 White Herbs, 1 Counteragent, and 1 Empty bottle to make White Dyestuffs. The fee will be 3000 zeny.	嗯……做白色染料需要30個白色藥草、1個中和劑和1個空瓶。\n手工費是3000 Zeny。
+say	Mmm... I need 30 of each Red, Yellow, and Green Herb, 5 Blue Herbs, 1 Counteragent, 1 Mixture, and 1 Empty Bottle. The process takes longer and more effort than the others, so it is going to be 7000 zeny.	嗯……需要紅色、黃色、綠色藥草各30個、5個藍色藥草、1個中和劑、1個混合劑和1個空瓶。\n這個比其他的更花時間和功夫，所以要7000 Zeny。
+say	Ah! I think you would have everything ready. Would you like to start the process?	啊！我想你應該都準備好了。\n要開始製作嗎？
+say	Okay! I believe you would have everything ready. Would you like to start the process?	好！我相信你都準備好了。\n要開始製作嗎？
+say	Okay! I believe you would have everything ready. Shall we begin the process?	好！我相信你都準備好了。\n我們開始製作吧？
+say	Okay! I believe you would have everything prepared. Would you like to start the process?	好！我相信你都準備齊全了。\n要開始製作嗎？
+say	[Dye Maker Java Dullihan]\nHmmm. Not enough...\nI don't think I'll be able to make the color you want with those materials. Why don't you go get some more materials...?	[佳巴杜里漢]\n嗯……不夠……\n用這些材料，我想做不出你要的顏色。\n要不要再去收集一些材料呢……？
+say	[Dye Maker Java Dullihan]\nHmm... It came out pretty well. A very rich color. Of course I'll be trying harder to make a more charming color...	[佳巴杜里漢]\n嗯……做得還不錯。顏色很飽滿。\n當然，我還會更努力做出更迷人的顏色……
+say	[Dye Maker Java Dullihan]\nWell, then. Stop by whenever you need more dyes.	[佳巴杜里漢]\n那麼，需要染料的時候隨時再來吧。
+say	[Dye Maker Java Dullihan]\nEeeehhhh!! What's this?\nYou change your mind now!? So disappointing...	[佳巴杜里漢]\n欸欸欸！！怎麼這樣？\n你現在才改變主意！？真讓人失望……
+say	[Laspuchin Gregory]\nKeekeekeeKeheheh.\nThis is amazing!\nThe results are extraordinary!!	[拉斯普欽．格雷戈里]\n嘰嘰嘰嘿嘿嘿。\n太驚人了！\n結果真是非比尋常！！
+say	[Laspuchin Gregory]\nUsing my skills in this distant\nland was unexpected...\nKeheheh... The lord of palace\nwas quite accomodating.	[拉斯普欽．格雷戈里]\n沒想到會在這麼遙遠的地方施展我的本事……\n嘿嘿嘿……宮殿的主人可真是大方。
+say	[Laspuchin Gregory]\nOops, I better be careful...\nIf the guild finds out my\nlocation, stupid Myster will\nget mad at me. Kehehehkeh...	[拉斯普欽．格雷戈里]\n糟糕，得小心點……\n要是被公會發現我在這裡，\n那個笨米斯特會對我發火的。嘿嘿嘿嘿……
+say	[Laspuchin Gregory]\nWhat? Wanna say something?\nIf you are here for tourism,\nenjoy your day off, then go back to your hometown.\nKeekeekee... Or else,\nI will let you taste my acid bottle...!	[拉斯普欽．格雷戈里]\n幹嘛？想說什麼嗎？\n如果你是來觀光的，就好好享受假期，然後回你的老家去。\n嘰嘰嘰……不然的話，\n我就讓你嚐嚐我的鹽酸瓶……！
+menu	Please, excuse me	失禮了
+menu	Do you need help?	需要幫忙嗎？
+say	[Laspuchin Gregory]\nKeheheh... Did you hear\nwhat I said? It would be\nbetter to forget...\nKeekeekeekeekee...	[拉斯普欽．格雷戈里]\n嘿嘿嘿……你聽見我說的話了？\n最好忘掉喔……\n嘰嘰嘰嘰嘰……
+say	[Laspuchin Gregory]\nHelp, eh?...\nNow that I think about it...\nI need some items right now...\nKeeheeheekeehee...	[拉斯普欽．格雷戈里]\n幫忙，是嗎？……\n這麼說起來……\n我現在正好需要一些東西……\n嘰嘿嘿嘰嘿嘿……
+say	[Laspuchin Gregory]\nSir Laspuchin needs some\nenchant stones for an experiment.\nI will use it efficiently...\nDo you have them now?	[拉斯普欽．格雷戈里]\n拉斯普琴大人做實驗需要一些附魔石。\n我會好好利用的……\n你現在有嗎？
+menu	Nope	沒有
+menu	I got some	我有一些
+say	[Laspuchin Gregory]\nThen, find 8 stones of one kind.\nIf you bring 8 of one kind of\nenchant stones, I will change it\nto a better one...	[拉斯普欽．格雷戈里]\n那就去找8顆同一種的石頭。\n只要帶來8顆同一種附魔石，\n我就幫你換成更好的……
+say	[Laspuchin Gregory]\nThen, find 8 stones of one kind.\nnot the round gemstones but\nenchant stones.\nIf you bring the wrong stones,\nI will throw a flame bottle!	[拉斯普欽．格雷戈里]\n那就去找8顆同一種的石頭。\n不是圓圓的魔力礦石，是附魔石。\n要是帶錯石頭，\n我就丟火煙瓶過去！
+say	[Laspuchin Gregory]\nBring me stones, slave~!!\nAnd keep your promise! Kehehehkehkeh...	[拉斯普欽．格雷戈里]\n給我帶石頭來，奴隸～！！\n說好了就要遵守！嘿嘿嘿嘿……
+say	[Laspuchin Gregory]\nUh-huh, what did you bring?	[拉斯普欽．格雷戈里]\n嗯哼，你帶了什麼來？
+say	[Laspuchin Gregory]	[拉斯普欽．格雷戈里]
+say	I will take 8 of them and\ngive you an enchant stone.\nHow's that sound?\nKeheheh.....	我收下其中8顆，\n換給你1顆附魔石。\n怎麼樣？\n嘿嘿嘿……
+say	[Laspuchin Gregory]\nHeeHee, what do you want? Choose one!	[拉斯普欽．格雷戈里]\n嘿嘿，你要哪一個？選一個吧！
+say	Oh, well.\nDon't tell anyone about my location...\nKeheheh...after all, you did promise~	喔，好吧。\n別告訴任何人我在哪裡……\n嘿嘿嘿……畢竟你答應過我了～
+say	Kehhehheh, You know something?\nI don't have many of those\nso I'm going to take ^0000FF12^000000 of yours, okay?\nOf course, it is okay.\nIt is an honor to help Laspuchin!	嘿嘿嘿，告訴你喔？\n那種我手上不多，\n所以要收你^0000FF12^000000顆，可以吧？\n當然可以囉。\n能幫上拉斯普琴大人是你的榮幸！
+say	Keheheh, You know something.\nI don't have many of these so\nI can't just get 8 of yours.\nIf you want to change them to Rough Wind,\nbring me 4 more stones. 8 + 4 = 12...\nRequires ^0000FF12^000000 stones.	嘿嘿嘿，告訴你喔，\n這種我手上不多，\n只收你8顆可不行。\n想換成風靈原石的話，\n再多帶4顆來。8 + 4 = 12……\n需要^0000FF12^000000顆石頭。
+say	[Laspuchin Gregory]\nBring me stones, slave~!!\nAnd keep your promise! Kehheheheheh...	[拉斯普欽．格雷戈里]\n給我帶石頭來，奴隸～！！\n說好了就要遵守！嘿嘿嘿嘿……
+say	Keheheh! You've chosen a good one!\nUse it well...\nBring me other stones if you have them!	嘿嘿嘿！你挑了個好東西！\n好好用吧……\n有其他石頭的話再帶來給我！
+say	You can't help Laspuchin with just a couple\nof enchant stones... I said 8!\nBring me just 8 stones!\nKeheheh.....	才這幾顆附魔石，幫不了拉斯普琴大人的……\n我說了要8顆！\n就給我帶8顆來！\n嘿嘿嘿……
+say	[Laspuchin Gregory]\nBring me stones, slave~!!\nAnd keep your promise! Keheheheheh...	[拉斯普欽．格雷戈里]\n給我帶石頭來，奴隸～！！\n說好了就要遵守！嘿嘿嘿嘿……
+say	Keheheh~ Check your pockets\nbefore you tell me\nhow foolish you are.....	嘿嘿嘿～在說自己有多蠢之前，\n先檢查一下你的口袋吧……
+say	[Laspuchin Gregory]\nBring me stones! You said you are going to help me!\nKeep your promises! Kehehehkehkeh...	[拉斯普欽．格雷戈里]\n給我帶石頭來！你說過要幫我的！\n說好了就要遵守！嘿嘿嘿嘿……
+say	[Apprentice Craftsman]	[實習打洞師]
+say	I've been studying ways to enhance an armor to maximize its capability.	我一直在研究怎麼強化鎧甲，把它的能力發揮到極限。
+say	[Apprentice Craftsman]\nEnchanting is an awesome skill that infuses a mysterious status powers into the armor's hidden socket.	[實習打洞師]\n附魔是一種很厲害的技術，能把神秘的能力值注入鎧甲隱藏的洞裡。
+say	[Apprentice Craftsman]\nHowever, you have to keep in mind that if there are two armors of the same kind in your possession, the Enchantment will be applied in the order they are placed in your inventory.	[實習打洞師]\n不過要注意，如果你身上有兩件同種類的鎧甲，\n附魔會依照物品欄中的排列順序套用。
+say	[Apprentice Craftsman]\nIn that case, the Enchantment may be applied to an item which you didn't mean to Enchant. So just bring ^5555ffONE Armor^000000 you want enchanted to be safe...	[實習打洞師]\n這樣的話，附魔可能會套用到你不想附魔的物品上。\n為了安全起見，只帶^5555ff1件^000000想附魔的鎧甲來吧……
+say	[Apprentice Craftsman]\nI'm not responsible for what would happen if you have more than one of the same kind in your inventory.	[實習打洞師]\n如果你物品欄裡有不只1件同種類的東西，\n發生什麼事我可不負責。
+menu	Non Slotted Armor.	無洞鎧甲。
+menu	Slotted Armor.	有洞鎧甲。
+menu	High Grade Armor.	高級鎧甲。
+say	[Apprentice Craftsman]\nPlease come back when you have any interest in enchanting your armor.	[實習打洞師]\n想幫鎧甲附魔的時候再來吧。
+say	I am in charge of Enchanting Armors. Simply put, I've been studying ways to power-up armor.	我負責鎧甲附魔。\n簡單來說，我一直在研究強化鎧甲的方法。
+say	[Apprentice Craftsman]\nIf by any chance, you would want to enchant your armor, bring me 400,000 zeny and the armor you want to enchant and you are all set to go.	[實習打洞師]\n如果你想幫鎧甲附魔，\n只要帶400,000 Zeny和想附魔的鎧甲來就行了。
+say	Socket enchant will cost you 400,000 zeny. And there will be a random option enchanted. Of course, there is a chance of breaking your armor.	附魔要花400,000 Zeny，\n會隨機附上一種效果。\n當然，鎧甲也有損壞的可能。
+say	[Apprentice Craftsman]\nFirst and most importantly.\n^ff5555Existing Refine Level of the Armor\nand Cards will be GONE.^000000\nDo you still want to try an Enchant?	[實習打洞師]\n首先，也是最重要的一點：\n^ff5555鎧甲原有的精煉值和卡片都會消失。^000000\n你還是要附魔嗎？
+menu	Hmm... Let me think it over.	嗯……讓我考慮一下。
+menu	Go ahead.	開始吧。
+say	[Apprentice Craftsman]\nWell, I can't blame you. Safety first, eh?\nNow you have a nice day.	[實習打洞師]\n嗯，這也不能怪你。安全第一嘛？\n祝你有美好的一天。
+say	[Apprentice Craftsman]\nQuite of an adventurer huh? Well, shall we?	[實習打洞師]\n真是個勇敢的冒險者呢？那麼，開始吧？
+say	[Apprentice Craftsman]\nSorry, but you don't have enough zeny.	[實習打洞師]\n抱歉，你的Zeny不夠。
+say	[Apprentice Craftsman]\nWell that's too bad.\nThe requested equipment has failed to enchant.	[實習打洞師]\n唉，真可惜。\n你的裝備附魔失敗了。
+say	Hmm? There's nothing to be enchanted!\nPlease come back with just ONE equipment to be enchanted.	嗯？沒有可以附魔的東西！\n請只帶1件要附魔的裝備來。
+say	^3355FFWait a second! Right now, you're carrying too many items with you. Please come back after putting some of your things into Kafra Storage.^000000	^3355FF請稍等！你目前身上攜帶的物品太多。\n請先把一些東西存進卡普拉倉庫再來吧。^000000
+say	[Jade]\nBring me two\nGemstones of the\nsame color, and I will\nchange them to Gemstones\nof a different color.	[傑依德]\n只要帶2顆同顏色的魔力礦石來，\n我就幫你換成另一種顏色的魔力礦石。
+menu	Blue Gemstones into Red ones!	把藍色魔力礦石換成紅色！
+menu	Red Gemstones into Yellow ones!	把紅色魔力礦石換成黃色！
+menu	Yellow Gemstones into Blue ones!	把黃色魔力礦石換成藍色！
+say	[Jade]\nHah...!\nYou're kidding me, right?\nI can't provide you with this\nservice if you don't\ngive me at least\n2 {*}s!	[傑依德]\n哈……！\n你在開玩笑吧？\n至少要給我2個{*}，\n我才能幫你換喔！
+say	[Jade]\nI believe I can create\na total of {*} {*}s\nusing the {*}s\nthat you currently have.\nWhat do you want to do?	[傑依德]\n我想總共可以做出{*}個{*}，\n用的是你現在身上的{*}。\n你要怎麼做？
+menu	Give me as many as you can.	能換多少就換多少。
+menu	I want to set the amount.	我要自己決定數量。
+menu	I quit.	算了。
+say	[Jade]\nSo how many\ndo you want?\nThe maximum number\nthat you can enter is 100.	[傑依德]\n那你要換幾個？\n最多可以輸入100。
+say	[Jade]\nNone at all?\nI guess you\nchanged your mind...	[傑依德]\n一個都不要？\n看來你改變主意了……
+say	[Jade]\nErrm...\nI asked you to enter\nan amount no greater\nthan 100, remember...?	[傑依德]\n呃……\n我請你輸入100以下的數量，\n記得嗎……？
+say	[Jade]\nErrm...\nYou don't have that\nmany gems to trade...	[傑依德]\n呃……\n你沒有那麼多礦石可以換……
+say	[Jade]\nSure, no problem.\nCome back any time.	[傑依德]\n好，沒問題。\n隨時再來吧。
+say	[Jade]\nThere you go.\nFeel free to come\nback any time.\nHm, what's that look for?\nIs there something on my face?	[傑依德]\n好了。\n歡迎隨時再來。\n嗯？幹嘛那樣看我？\n我臉上有東西嗎？
+say	[Rossa]	[羅莎]
+say	Welcome, come in~\nOh, I see that you take\nmuch better care of your\nhair than those other boys.\nNow would you like to dye\nyour hair another color?	歡迎，請進～\n哎呀，你的頭髮保養得比其他男生好多了。\n要不要把頭髮染成別的顏色呢？
+say	Oh, wow~ Where did\nyou get your hair styled?\nI love it! But... It would\nbe even more beautiful if\nyou dyed your hair. What\ndo you think about that?	哇～你在哪裡做的造型？\n我好喜歡！不過……要是染個髮，會更漂亮喔。\n你覺得怎麼樣？
+menu	Dye Hair	染髮
+menu	Coloring Information	染髮說明
+say	[Rossa]\nHo ho ho ho~\nSo which color would\nyou like to try? Something\nvivid or dark? Sexy or cute?	[羅莎]\n呵呵呵呵～\n你想試試哪種顏色？\n鮮豔的還是深色的？性感的還是可愛的？
+say	[Rossa]\nOoh, I like this color!\nBut would you like to\ntry a different one?	[羅莎]\n喔，我喜歡這個顏色！\n不過要不要試試別的呢？
+say	[Rossa]\nPlease select\nanother color~	[羅莎]\n請選擇別的顏色～
+say	[Rossa]\nAn excellent choice~\nAlright then, thank you\nfor using my service and\nI hope you come by again!	[羅莎]\n選得真好～\n那麼，謝謝你的光臨，希望你再來喔！
+menu	Red, please.	請染紅色。
+menu	Yellow, please.	請染黃色。
+menu	Purple, please.	請染紫色。
+menu	Orange, please.	請染橘色。
+menu	Green, please.	請染綠色。
+menu	Blue, please.	請染藍色。
+menu	White, please.	請染白色。
+menu	Dark Brown, please.	請染深褐色。
+menu	I like my hair color.	我喜歡現在的髮色。
+say	[Rossa]\nAre you sure?\nAlright then, you\nknow what's best for\nyour beauty and to tell\nthe truth, I agree with you~	[羅莎]\n你確定嗎？\n好吧，你最清楚什麼最適合自己。\n老實說，我也這麼覺得～
+say	[Rossa]\nOh, I see. Still, I can't\nhelp but feel so disappointed.\nYou'd look so good if you dyed\nyour hair a different color~	[羅莎]\n喔，這樣啊。\n不過我還是忍不住覺得好失望。\n你染個別的顏色一定很好看的～
+say	[Rossa]\nHmm, your hair color\nis still fine, so there's\nno need to dye it the same\ncolor again, if that's what\nyou're worried about.	[羅莎]\n嗯，你的髮色還很漂亮，\n如果你是在擔心這個，\n其實不用再染一次同樣的顏色喔。
+say	[Rossa]\nOh, I'm sorry dear,\nbut I can't dye your\nhair if you didn't bring\nScarlet Dyestuffs with you...	[羅莎]\n喔，親愛的，真抱歉，\n你沒帶紅色染料來，我沒辦法幫你染髮……
+say	[Rossa]\nOh, I'm sorry dear,\nbut I can't dye your\nhair if you didn't bring\nLemon Dyestuffs with you...	[羅莎]\n喔，親愛的，真抱歉，\n你沒帶黃色染料來，我沒辦法幫你染髮……
+say	[Rossa]\nOh, I'm sorry dear,\nbut I can't dye your\nhair if you didn't bring\nViolet Dyestuffs with you...	[羅莎]\n喔，親愛的，真抱歉，\n你沒帶紫色染料來，我沒辦法幫你染髮……
+say	[Rossa]\nOh, I'm sorry dear,\nbut I can't dye your\nhair if you didn't bring\nOrange Dyestuffs with you...	[羅莎]\n喔，親愛的，真抱歉，\n你沒帶赤色染料來，我沒辦法幫你染髮……
+say	[Rossa]\nOh, I'm sorry dear,\nbut I can't dye your\nhair if you didn't bring\nDarkgreen Dyestuffs\nwith you. Would you come\nback after you get some?	[羅莎]\n喔，親愛的，真抱歉，\n你沒帶綠色染料來，我沒辦法幫你染髮。\n拿到之後再來好嗎？
+say	[Rossa]\nOh, I'm sorry dear,\nbut I can't dye your\nhair if you didn't bring\nCobaltblue Dyestuffs\nwith you. Would you come\nback after you get some?	[羅莎]\n喔，親愛的，真抱歉，\n你沒帶藍色染料來，我沒辦法幫你染髮。\n拿到之後再來好嗎？
+say	[Rossa]\nOh, I'm sorry dear,\nbut I can't dye your\nhair if you didn't bring\nWhite Dyestuffs with you...	[羅莎]\n喔，親愛的，真抱歉，\n你沒帶白色染料來，我沒辦法幫你染髮……
+say	[Rossa]\nOh, I'm sorry dear,\nbut I can't dye your\nhair if you didn't bring\nBlack Dyestuffs with you...	[羅莎]\n喔，親愛的，真抱歉，\n你沒帶黑色染料來，我沒辦法幫你染髮……
+say	[Rossa]\nOh, I'm so sorry dear,\nbut my service fee is\n1,000 zeny. Did you forget\nto bring your money with you?	[羅莎]\n喔，親愛的，真不好意思，\n我的服務費是1,000 Zeny。\n你是不是忘了帶錢？
+say	[Rossa]\nWhen you're feeling\ndown, when you just want\nto look nice for the one you\nlove, or when you just want\na different look, why don't\nyou dye your hair?	[羅莎]\n心情低落的時候、想在心上人面前打扮得漂漂亮亮的時候，\n或是只想換個樣子的時候，\n何不染個頭髮呢？
+say	[Rossa]\nAll you need is one\nDyestuffs item of the\ncolor that you want to\ndye your hair, as well as\na 1,000 zeny service fee.\nI'm here for your beauty needs~	[羅莎]\n你只要帶1個想染的顏色的染料，\n再加上1,000 Zeny的服務費就行了。\n美麗的需求就交給我吧～
+say	[Rossa]\nYou know, when you\nput some effort into\nyour appearance, you'll\nnot only look better, but\nyou'll feel better about\nyourself. Makes sense, right?	[羅莎]\n你知道嗎，只要在外表上花點心思，\n不只看起來更好看，\n對自己也會更有自信。\n很有道理吧？
+say	[Rui Vishop]\nThat Veronica...\nHah! Best hair dresser my ass.\nShe's not the best hair dresser...\n...\nI am!	[路易 畢夏普]\n那個維諾妮卡……\n哈！什麼最好的美髮師，少來了。\n她才不是最好的美髮師……\n……\n我才是！
+say	[Rui Vishop]\nI, Rui Vishop, the man to whom\nall scalps are canvases\nwaiting to be transformed into\nworks of magnificent art~!	[路易 畢夏普]\n我，路易 畢夏普，\n在我眼中，所有頭皮都是畫布，\n等著被改造成壯麗的藝術品～！
+menu	What are you?	你是什麼人？
+menu	Do my hair, please!	請幫我做頭髮！
+say	[Rui Vishop]\nDo you not know that I, Rui\nVishop, maestro of the shears\nand sculptor of hair, am an\nartist far ahead of his time?!\nWell, I suppose an adventurer\nlike yourself wouldn't know...	[路易 畢夏普]\n你不知道我路易 畢夏普，\n剪刀大師、頭髮雕塑家，\n是走在時代尖端的藝術家嗎？！\n唉，像你這樣的冒險者大概不會知道吧……
+say	[Rui Vishop]\nAs a hair sculptor, I find joy\nin bestowing upon others the\nsupreme favour of doing their\nhairstyle at a reasonable price.	[路易 畢夏普]\n身為頭髮雕塑家，\n我的樂趣就是用合理的價格為人打理髮型，\n賜予他們無上的恩惠。
+say	[Rui Vishop]\nRecently, however, I happened to\noverhear that some tyro has had\nthe audacity to call herself a\nhair dresser.	[路易 畢夏普]\n不過最近，我無意間聽說\n有個新手竟敢自稱美髮師。
+say	[Rui Vishop]\nSo one day I went there,\npretending to be a customer.\nI was apalled to see the boring,\nlifeless hairstyles that she was\ngiving all of her clients...	[路易 畢夏普]\n於是有一天，我假裝成客人去了那裡。\n看到她給每位客人做的髮型都那麼無聊、毫無生氣，\n我真是嚇壞了……
+say	[Rui Vishop]\nIt wasn't hard to notice that her\nskills, or lack thereof, are a\njoke. She brings shame to the\ngreat and honorable\nprofession of hair dressing.\nA complete and utter disgrace!	[路易 畢夏普]\n不難看出她的手藝，或者說她根本沒手藝，\n簡直是個笑話。\n她讓偉大又光榮的美髮業蒙羞。\n真是丟臉丟到家了！
+say	[Rui Vishop]\nBut the worst part was...\nshe forced her customers to\nchoose a hairstyle before she\nstyled their hair!	[路易 畢夏普]\n但最糟的是……\n她竟然要客人在做頭髮之前先選髮型！
+say	[Rui Vishop]\nThat's not how talented hair\ndressers do their job! She\nshould know what hair style will\nfit a customer without ever\nasking them!	[路易 畢夏普]\n有才華的美髮師才不是那樣做事的！\n她應該不用問就知道什麼髮型適合客人！
+say	[Rui Vishop]\nIf by any chance you decide to\ndo your hair, don't even think\nabout giving her patronage.\nInstead, you may ask for my\nservices. I assure you, I am\nfaaaar better than her.	[路易 畢夏普]\n如果你哪天決定要做頭髮，\n千萬別去光顧她。\n你可以來找我。\n我保證，我比她強太～多了。
+say	[Rui Vishop]\nDo you understand? I mean, don't\nlet her ruin your hair needlessly!\nYou could get a Swordman to hack\naway at your hair if you want a\nhairstyle that horrible~!	[路易 畢夏普]\n懂了嗎？我是說，別白白讓她毀了你的頭髮！\n想要那麼可怕的髮型，\n還不如找個劍士亂砍一通～！
+say	[Rui Vishop]\nHmm, I must say, your current\nstyle fits you best. Trust me, I know what I am saying.	[路易 畢夏普]\n嗯，我得說，你現在的髮型最適合你了。\n相信我，我說的準沒錯。
+say	[Rui Vishop]\nAh, I see that that you can\nrecognize genius when it is\nright before you. In light\nof your good taste, I will\nonly require money for my\nservices.	[路易 畢夏普]\n啊，看來你懂得欣賞眼前的天才。\n看在你品味不錯的份上，\n我只收服務費就好。
+say	[Rui Vishop]\nSimply pay me the small\nfee of 199,800 zeny. You must\nknow that I am doing you a\nhuge favor by charging you\nsuch a small amount. My\nart is priceless, after all.	[路易 畢夏普]\n只要付一點點費用，199,800 Zeny就好。\n你要知道，收你這麼少已經是幫你大忙了。\n畢竟我的藝術是無價的。
+say	[Rui Vishop]\nAlright, I will be taking my\n199,800 zeny service charge now.	[路易 畢夏普]\n好，那我就收下199,800 Zeny的服務費了。
+say	[Rui Vishop]\nIf you don't wish to do\nthis right now, though I can't\nimagine why, you may ask that\nstupid hair dresser to\ndo her clumsy work on you...	[路易 畢夏普]\n如果你現在不想做，\n雖然我實在想不出為什麼，\n那你就去找那個笨美髮師，讓她亂搞一通吧……
+menu	No, please do my hair.	不，請幫我做頭髮。
+menu	Umm, I changed my mind.	呃，我改變主意了。
+say	[Rui Vishop]\nO~k~a~y!\nNow, let us begin~!	[路易 畢夏普]\n好～～～！\n那麼，開始吧～！
+say	[Rui Vishop]\nWooooo~oooohhhh!! Toohhhhh~oooohhhh!!	[路易 畢夏普]\n喔喔喔喔～喔喔喔！！嘟喔喔喔～喔喔喔！！
+say	[Rui Vishop]\nWoooooo~aaaaaaahhhhh!!	[路易 畢夏普]\n喔喔喔喔喔～啊啊啊啊啊啊！！
+say	[Rui Vishop]\nVoila!	[路易 畢夏普]\n完成！
+say	[Rui Vishop]\nOh, great~ it's awesome!\nAnother Vishop masterpiece~\nOnce more I've outdone myself.\nIt's such a unique and talented\nstyle! Yes, I am the best! Wooohahahahahaha!	[路易 畢夏普]\n喔，太棒了～真是了不起！\n又一件畢夏普的傑作～\n我又一次超越了自己。\n多麼獨特又有才華的髮型！\n沒錯，我就是最棒的！嗚哈哈哈哈哈哈！
+say	[Rui Vishop]\nBah! Alright! It's your decision.\nBut don't blame me later!\nOne day you'll wake up, realize\nyou're ugly and regret not\nhaving my genius shape every lock\nof hair on your head.	[路易 畢夏普]\n哼！好吧！是你自己決定的。\n以後可別怪我！\n總有一天你會醒來，發現自己很醜，\n然後後悔沒讓我這個天才幫你打理每一根頭髮。
+say	[Rui Vishop]\nWhat? What a shame!\nWill you let that...that\ncharlatan of a hair dresser ruin\nyour hairstyle!? I'm sure the\nheavens are crying tears of\npity at mankind's ignorance...	[路易 畢夏普]\n什麼？真可惜！\n你要讓那個……那個江湖郎中美髮師毀了你的髮型嗎！？\n我相信老天爺一定在為人類的無知流下同情的眼淚……
+say	[Assistant Beautician]\nWah?! Sweet Jiminy,\nyou freaked me out!\nWhat are you doing?!	[實習美容師]\n哇？！天哪，嚇死我了！\n你在幹嘛啦？！
+say	[Assistant Beautician]\nOh! Um, a customer!\nH-h-h-h-h-hello! Can\nI help you with anything?	[實習美容師]\n喔！呃，是客人！\n你、你、你、你、你好！\n有什麼需要幫忙的嗎？
+menu	What do you do?	你是做什麼的？
+menu	Please change my hairstyle.	請幫我換髮型。
+menu	Who is Prince Shammi?	夏米王子是誰？
+say	[Assistant Beautician]\nOh! Me...? I'm\njust an assistant\nbeautician, but I'm\ntraining hard everyday\nso that I can become\na real professional!	[實習美容師]\n喔！我……？\n我只是個實習美容師，\n不過我每天都很努力練習，\n希望能成為真正的專業美容師！
+say	[Assistant Beautician]\nYeah, I do all sorts of\ngrunt work for the boss while\nI'm in training. Sometimes, he\nmakes me work pretty hard.\nIn fact, I better get back to work before he gets angry at me!	[實習美容師]\n是啊，實習期間我幫老闆做各種雜事。\n有時候他會讓我做得很辛苦。\n說到這個，我最好趕快回去工作，免得他生氣！
+say	[Assistant Beautician]\nMe...? Oh no,\nno I can't! I mean,\nI'd love to but, I'm\nstill in training and\nI can't take responsibility\nif I mess up on a little kid!	[實習美容師]\n我……？喔不，\n不行啦！我是說，我很想幫你，\n可是我還在實習，\n要是把小朋友的頭髮弄壞了，我負不起責任！
+say	[Assistant Beautician]\nWell... I'm just an\nassistant, but I have been\nstudying hairstyling after\nwork. If you want, just bring\nme 250,000 zeny and I'll try\nmy best to change your hair~	[實習美容師]\n嗯……我雖然只是助理，\n不過下班後一直在研究美髮。\n如果你願意，只要帶250,000 Zeny來，\n我會盡全力幫你換髮型～
+say	[Assistant Beautician]\nI'd appreciate it if you'd\ngive me this chance! The\nboss doesn't think I'm ready\nfor styling real people yet, so\nI haven't had much practice!	[實習美容師]\n如果你願意給我這個機會，我會很感激的！\n老闆覺得我還沒辦法幫真人做造型，\n所以我沒什麼練習的機會！
+say	[Assistant Beautician]\nI just know I could\ndo a good job on your\nhair! Just... Just please\nunderstand if I mess up.\nIt won't be too bad, I promise~	[實習美容師]\n我就是知道我能把你的頭髮做好！\n只是……只是萬一我搞砸了，\n請你多多包涵。\n不會太糟的，我保證～
+say	[Assistant Beautician]\nYou're really going to\ngive me a chance to practice?\nOh, I love you so much! Okay,\nI'll need 250,000 zeny to make\nup for the material expenses.\nIs that okay with you?	[實習美容師]\n你真的要給我練習的機會？\n喔，我好愛你！好，\n我需要250,000 Zeny來補貼材料費。\n這樣可以嗎？
+menu	Of course~	當然～
+menu	On second thought...	仔細想想……
+say	[Assistant Beautician]\nGreat! Now, please\nchoose a hairstyle\nfrom ''1'' to ''23.''\nUm, if you need to\ncancel, just enter ''0.''	[實習美容師]\n太好了！那麼，\n請從「1」到「23」中選一個髮型。\n呃，如果要取消，就輸入「0」。
+say	[Assistant Beautician]\nAwwww...\nI guess you don't\ntrust me after all...	[實習美容師]\n嗚嗚嗚……\n看來你還是不相信我……
+say	[Assistant Beautician]\nHuh? I thought I asked\nyou to enter a number from\n''1'' to ''23?'' What did I do\nwrong this time? Hmmm...	[實習美容師]\n咦？我不是請你輸入「1」到「23」的數字嗎？\n我這次又哪裡做錯了？嗯……
+say	[Assistant Beautician]\nSo this is the\nstyle you want me\nto try to do for you?	[實習美容師]\n這就是你想讓我試試看的髮型嗎？
+menu	Yes, let's try it~	對，試試看吧～
+say	[Assistant Beautician]\nOooh, there must\nbe some style that\nyou like, right? Hmmm...	[實習美容師]\n喔喔，一定有你喜歡的髮型吧？\n嗯……
+say	[Assistant Beautician]\nGreat, you finally\npicked one! What, which\none did you pick again?\nAh, I found it, I found it!\nHaha! No problem here!\nNow it's time to style!	[實習美容師]\n太好了，你終於選好了！\n咦，你選的是哪一個來著？\n啊，找到了，找到了！\n哈哈！沒問題！\n現在開始做造型囉！
+say	[Assistant Beautician]\nBwwwwaaaahhhh!	[實習美容師]\n噗哇哇哇哇啊啊啊！
+say	[Assistant Beautician]\nYap! Pwwwaaattt!	[實習美容師]\n呀！噗啪啪啪！
+say	[Assistant Beautician]\nWaaaah!\nOh crap!\nWait, I can...\nI can fix this!	[實習美容師]\n哇啊啊！\n慘了！\n等等，我可以……\n我可以補救的！
+say	[Assistant Beautician]\n^333333*Pant Pant Pant*^000000	[實習美容師]\n^333333＊呼哧呼哧呼哧＊^000000
+say	[Assistant Beautician]\nBwahahaha! Success!	[實習美容師]\n噗哈哈哈！成功了！
+say	So... How do you like\nyour new style? I love it!	怎麼樣……\n喜歡你的新髮型嗎？我超喜歡的！
+say	Wha...? This isn't what\nyou wanted? Uh oh... Um...\nWell, next time I know I can\ndo a much better job! Right!	什……？這不是你要的？\n糟糕……呃……\n下次我一定能做得更好！沒錯！
+say	[Assistant Beautician]\nOh, you're such a\nsweetheart for helping\nme! Thank you for using\nmy service and come again~	[實習美容師]\n喔，你願意幫我，人真好！\n謝謝你的光臨，歡迎再來～
+say	[Assistant Beautician]\nHuh? Oh no, you're\nquitting? Well, I guess\nI couldn't trust me to\nstyle my hair either...\nYou're... You're right.	[實習美容師]\n咦？喔不，你不做了？\n嗯，換作是我，大概也不敢讓自己做頭髮吧……\n你……你說得對。
+say	[Assistant Beautician]\nPrince Shammi?\nHe's only a genius when\nit comes to hairstyling!\nI'm just his apprentice, but\nmaybe someday, I can be a\nforce in the fashion world too!	[實習美容師]\n夏米王子？\n他可是美髮界的天才！\n我只是他的學徒，\n不過說不定有一天，\n我也能在時尚界闖出一片天！
+say	[Hotel Employee]\nWelcome to\nthe Royal Dragon,\nwhere you can find the\nfinest accomodations\nand the best service.	[飯店 職員]\n歡迎光臨皇家飛龍飯店，\n這裡有最高級的住宿和最好的服務。
+menu	Save Point	儲存地點
+menu	Rest - 5,000 zeny	休息 - 5,000 Zeny
+say	[Hotel Employee]\nThank you, your\nRespawn Point has\nbeen saved here in\nthe Royal Dragon.	[飯店 職員]\n謝謝，\n您的重生點已儲存在皇家飛龍飯店。
+say	[Hotel Employee]\nI'm sorry, but\nyou need 5,000 zeny\nin order to check in.	[飯店 職員]\n很抱歉，\n入住需要5,000 Zeny。
+say	[Hotel Employee]\nThank you~\nI hope you enjoy\nyour stay in the\nRoyal Dragon.	[飯店 職員]\n謝謝～\n希望您在皇家飛龍飯店住得愉快。
+say	[Hotel Employee]\nThank you and\nhave a nice day.	[飯店 職員]\n謝謝您，祝您有美好的一天。
+say	[Inn Master]\nGood day~\nWelcome to the\nmost comfortable\ninn here in Veins~	[旅館 主人]\n您好～\n歡迎來到菲音斯最舒適的旅館～
+menu	Take a Rest -> 5000 zeny	休息 -> 5000 Zeny
+say	[Inn Master]\nYour Respawn Point\nhas been saved in Veins.\nEnjoy your stay in town~	[旅館 主人]\n您的重生點已儲存在菲音斯。\n祝您在鎮上玩得愉快～
+say	[Inn Master]	[旅館 主人]
+say	I'm sorry, but I don't\nthink you have enough\nmoney to check in. The\nservice charge is 5,000 zeny.	很抱歉，您的錢好像不夠入住。\n住宿費是5,000 Zeny。
+say	Enjoy your stay~	祝您住得愉快～
+say	[Inn Master]\nPlease come again.	[旅館 主人]\n歡迎再來。
+say	[Hotel Keeper]\nWelcome to the beautiful Brasilis Hotel.	[大飯店主管]\n歡迎光臨美麗的巴西飯店。
+menu	Rest -5000 zeny	休息 -5000 Zeny
+say	[Hotel Keeper]\nDo you want to save here at the Brasilis Hotel?	[大飯店主管]\n要在巴西飯店這裡儲存嗎？
+menu	No thank you.	不用了，謝謝。
+menu	Absolutely.	當然。
+say	[Hotel Keeper]\nOk then, enjoy your stay.	[大飯店主管]\n好的，祝您住得愉快。
+say	[Hotel Keeper]\nYour respawn has been saved here at the hotel. I hope that you enjoy your stay here in Brasilis.	[大飯店主管]\n您的重生點已儲存在本飯店。\n希望您在巴西玩得愉快。
+say	[Hotel Keeper]\nI will show you a great room.	[大飯店主管]\n我帶您去一間很棒的房間。
+say	[Hotel Keeper]\nI'm sorry, but the service charge is 5,000 zeny per night.	[大飯店主管]\n很抱歉，住宿費是每晚5,000 Zeny。
+say	[Hotel Employee]\nGood day, welcome to the\nEinbroch Hotel. The staff is\nalways striving to accommodate\nour guests with the highest\nstandards in cleanliness,\nservice and convenience~	[飯店 職員]\n您好，歡迎光臨艾音布羅克飯店。\n本飯店全體員工隨時致力於提供客人\n最高標準的整潔、服務與便利～
+say	[Hotel Employee]\nAre you looking\nfor Mr. Defru Ark?\nOh right, he did mention\nwaiting for some package\nfrom the Airport. Now let\nme pull up that information...	[飯店 職員]\n您在找迪弗魯 阿克先生嗎？\n對了，他有提到在等機場送來的包裹。\n我查一下資料……
+say	[Hotel Employee]\nAh, here we are.\nMr. Defru Ark is\nstaying in Room 201.	[飯店 職員]\n啊，找到了。\n迪弗魯 阿克先生住在201號房。
+menu	Take Rest - 5,000 zeny	休息 - 5,000 Zeny
+say	[Hotel Employee]\nYour Respawn Point\nhas been saved here\nin the Einbroch Hotel.\nThank you, and please\ncome again.	[飯店 職員]\n您的重生點已儲存在艾音布羅克飯店。\n謝謝您，歡迎再來。
+say	[Hotel Employee]\nThank you.\nPlease enjoy\nyour rest~	[飯店 職員]\n謝謝您。\n請好好休息～
+say	[Hotel Employee]\nI'm sorry, but the\naccommodation fee is\n5,000 zeny. Next time,\nplease make sure that you\nbring enough zeny, okay?	[飯店 職員]\n很抱歉，住宿費是5,000 Zeny。\n下次請記得帶足Zeny喔，好嗎？
+say	[Hotel Employee]\nThank you and\nplease come again~	[飯店 職員]\n謝謝您，歡迎再來～
+say	[Hotel Employee]\nHave a good day.	[飯店 職員]\n祝您有美好的一天。
+say	Welcome to\n{*}.\nHow may I help you?	歡迎光臨{*}。\n有什麼可以為您服務的嗎？
+say	Your respawn point\nhas been saved.\nThank you,\nplease come again.	您的重生點已儲存。\n謝謝您，歡迎再來。
+say	I'm sorry, but the service charge is 5,000 zeny. Please make sure that you have enough money to check in next time, okay?	很抱歉，住宿費是5,000 Zeny。\n下次入住前請確認錢帶夠了，好嗎？
+say	Thank you.\nI hope you\nenjoy your rest~	謝謝您。\n希望您休息愉快～
+say	[Kashin]\nI am Kashin, distributor\nof Kunai for Ninjas. Take\na look around and let me\nknow if you're interested\nin any of my wares.	[卡新]\n我是卡新，專門為忍者供應飛刀。\n請隨便看看，有興趣的商品就跟我說吧。
+menu	10 Fell Poison Kunai	10個巨毒飛刀
+menu	10 Icicle Kunai	10個垂冰飛刀
+menu	10 High Wind Kunai	10個強風飛刀
+menu	10 Black Earth Kunai	10個黑土飛刀
+menu	10 Heat Wave Kunai	10個火焰飛刀
+say	[Kashin]\nWell then, thank you\nfor visiting my shop.\nPlease come to me when\nyou need to buy some\nKunais. Goodbye for now~	[卡新]\n那麼，謝謝你光臨本店。\n需要買飛刀的時候再來找我吧。\n先告辭了～
+say	[Kashin]\nI am Kashin, distributor\nof Kunai for Ninjas. If you\nhave any friends that are\nNinjas, then you might\nwant to tell them about me.	[卡新]\n我是卡新，專門為忍者供應飛刀。\n如果你有當忍者的朋友，\n不妨跟他們介紹一下我。
+say	[Kashin]\nYou can exchange\n{*} {*} and\n{*} {*} for every\nset of 10 {*}.	[卡新]\n每{*}個{*}加上{*}個{*}，\n可以換1組10個{*}。
+say	[Kashin]\nI can only give you a maximum of 500 sets of Kunais at a time.\nIf you want to cancel the trade, then please enter ''0.'' How many\nKunai sets would you like?	[卡新]\n一次最多只能給你500組飛刀。\n要取消交易的話，請輸入「0」。\n你要幾組飛刀？
+say	[Kashin]\nEh? I'm sorry, but\nI can't give you that\nmany Kunai sets. Please\nenter a value less than 500.	[卡新]\n咦？很抱歉，\n我沒辦法給你那麼多組飛刀。\n請輸入少於500的數字。
+say	[Kashin]\nHmm, you don't have\nenough items for this\nKunai exchange. Please\ncheck your items again.	[卡新]\n嗯，你的物品不夠換這些飛刀。\n請再確認一下你的物品。
+say	[Kashin]\nHmm, it seems like your\nInventory doesn't have\nenough space to store\nmore items. You better\nfree up some space first.	[卡新]\n嗯，你的物品欄好像沒有足夠的空間放更多東西了。\n最好先清出一些空間。
+say	[Kashin]\nGreat, everything is in\norder, so let's go ahead\nand complete this trade.\nI'm sure that you'll be\nquite satisfied with\nthese Kunais.	[卡新]\n很好，一切都沒問題，\n那我們就完成這筆交易吧。\n我相信你一定會很滿意這些飛刀的。
+say	^3355FFJust a minute!\nI can't offer any of my\nservices to you because\nyou're carrying too much\nstuff. Put your extra items in\nKafra Storage and come again~	^3355FF請稍等！\n你身上的東西太多了，\n我沒辦法為你服務。\n請把多餘的物品存進卡普拉倉庫再來吧～
+say	[Milk Vendor]\nHey, hey...\nIf you bring me\n1 Empty Bottle and\n15 Zeny, I'll exchange\nthem for 1 Milk. How\ndoes that sound?	[牛奶商人]\n嘿，嘿……\n只要帶1個空瓶和15 Zeny來，\n我就換1瓶牛奶給你。\n怎麼樣？
+menu	Exchange all empty bottles.	把空瓶全部換掉。
+say	[Milk Vendor]\nHey...\nYou don't have\nany Empty Bottles.\nI can't really give you\nthis milk any other\nway, you know...	[牛奶商人]\n嘿……\n你一個空瓶都沒有。\n沒有空瓶，我實在沒辦法給你牛奶啊……
+say	[Milk Vendor]\nOh, whoa~!\nYou don't have enough\nzeny to exchange all\nthese Empty Bottles for\nMilk. You need to have\nat least {*} zeny.	[牛奶商人]\n喔，哇～！\n你的Zeny不夠把這些空瓶全部換成牛奶。\n至少要有{*} Zeny才行。
+say	[Milk Vendor]\nHmm...\nWould you make\na little more room\nin your inventory\nbefore I give you\nall of this milk?	[牛奶商人]\n嗯……\n在我把這些牛奶全給你之前，\n可以先把物品欄清出一點空間嗎？
+say	[Merchant]\nHaha!\nWhat are you, superhuman?\nYou're carrying so much stuff!\nYou better put some of that\ninto Kafra Storage~	[商人]\n哈哈！\n你是超人嗎？\n帶了這麼多東西！\n最好把一些存進卡普拉倉庫吧～
+say	[Merchant]\nGood day!\nHave you collected any\nitems like Shells or Fluff?\nWhat about Jellopies? Oh yeah,\nI need those for something.	[商人]\n你好！\n你有收集到堅硬外殼或毛之類的東西嗎？\n傑勒比結晶呢？喔對，\n我有用處需要這些東西。
+say	[Merchant]\nOf course, I won't ask you\nto give me that stuff for free. What about if I trade a Red Potion for 5 Shells, 10 Fluff,\nor 10 Jellopies?	[商人]\n當然，我不會叫你白白給我。\n5個堅硬外殼、10個毛\n或10個傑勒比結晶換1瓶紅色藥水，怎麼樣？
+menu	I think it's a rip-off!	我覺得這根本是坑人！
+say	[Merchant]\nSo which item do\nyou want to bring me?\nShells, Fluffs, or Jellopies?	[商人]\n那你要帶哪種東西給我？\n堅硬外殼、毛，還是傑勒比結晶？
+menu	Shells	堅硬外殼
+menu	Jellopies	傑勒比結晶
+menu	Fluff	毛
+say	[Merchant]\nSure~\nNo problem.	[商人]\n好～\n沒問題。
+say	[Merchant]\nA rip-off...?\nIf you check the market value\nof the items being traded, I'm actually the one getting\nripped off here.	[商人]\n坑人……？\n你去查查這些交易物品的市價，\n其實被坑的是我才對。
+say	[Merchant]\nAlright,\nno problem.\nBut come back to me\nif you change your mind.	[商人]\n好吧，沒問題。\n改變主意的話再來找我吧。
+say	[Merchant]\nGood day!\nHave you collected any\nShells or Feathers of Bird?\nWhat about Jellopies? Oh yeah,\nI need those for something.	[商人]\n你好！\n你有收集到堅硬外殼或羽毛嗎？\n傑勒比結晶呢？喔對，\n我有用處需要這些東西。
+say	[Merchant]\nOf course, I won't ask you\nto give me that stuff for free. What about if I trade a Red Potion for 5 Shells, 7 Feathers of Bird\nor 10 Jellopies?	[商人]\n當然，我不會叫你白白給我。\n5個堅硬外殼、7個羽毛\n或10個傑勒比結晶換1瓶紅色藥水，怎麼樣？
+say	[Merchant]\nSo which item do\nyou want to bring me?\nShells, Feathers of Birds,\nor Jellopies?	[商人]\n那你要帶哪種東西給我？\n堅硬外殼、羽毛，\n還是傑勒比結晶？
+menu	Feathers of Birds	羽毛
+say	[Merchant]\nGood day!\nHave you collected\nitems like Tree Roots?\nWhat about Jellopies? Oh yeah,\nI need those for something.	[商人]\n你好！\n你有收集到樹根之類的東西嗎？\n傑勒比結晶呢？喔對，\n我有用處需要這些東西。
+say	[Merchant]\nOf course, I won't ask you\nto give me that stuff for free. What about if I trade a Red Potion for 6 Tree Roots or 10 Jellopies?	[商人]\n當然，我不會叫你白白給我。\n6個樹根或10個傑勒比結晶換1瓶紅色藥水，怎麼樣？
+say	[Merchant]\nSo which item do\nyou want to bring me?\nTree Roots, or Jellopies?	[商人]\n那你要帶哪種東西給我？\n樹根，還是傑勒比結晶？
+menu	Tree Roots	樹根
+say	[Merchant]\nGood day!\nHave you collected any\nWorm Peelings or Feather of Birds?\nHow about Jellopies? Oh yeah,\nI need those for something.	[商人]\n你好！\n你有收集到昆蟲外殼或羽毛嗎？\n傑勒比結晶呢？喔對，\n我有用處需要這些東西。
+say	[Merchant]\nOf course, I won't ask you\nto give me that stuff for free. What about if I trade a Red Potion for 1 Worm Peeling, 7 Feather of Birds, or 10 Jellopies?	[商人]\n當然，我不會叫你白白給我。\n1個昆蟲外殼、7個羽毛\n或10個傑勒比結晶換1瓶紅色藥水，怎麼樣？
+say	[Merchant]\nSo which item do\nyou want to bring me?\nFeathers of Birds?\nWorm Peelings?\nOr Jellopies?	[商人]\n那你要帶哪種東西給我？\n羽毛？\n昆蟲外殼？\n還是傑勒比結晶？
+menu	Worm Peelings	昆蟲外殼
+say	[Merchant]\nGood day!\nHave you collected any\nitems like Shells or Chrysalises?\nWhat about Jellopies? Oh yeah,\nI need those for something.	[商人]\n你好！\n你有收集到堅硬外殼或蛹殼之類的東西嗎？\n傑勒比結晶呢？喔對，\n我有用處需要這些東西。
+say	[Merchant]\nOf course, I won't ask you\nto give me that stuff for free. What about if I trade a Red Potion for 5 Shells or 6 Chrysalises, or 10 Jellopies?	[商人]\n當然，我不會叫你白白給我。\n5個堅硬外殼、6個蛹殼\n或10個傑勒比結晶換1瓶紅色藥水，怎麼樣？
+say	[Merchant]\nSo which item do\nyou want to bring me?\nShells, Chrysalises, or Jellopies?	[商人]\n那你要帶哪種東西給我？\n堅硬外殼、蛹殼，還是傑勒比結晶？
+menu	Chrysalises	蛹殼
+say	[Merchant]\nHey, where are\nall those {*}\nthat you promised?\nGive me {*}!	[商人]\n喂，你答應給我的那些{*}呢？\n快給我{*}！
+say	[Merchant]\nOkay, let me check\nhow many {*} you\nhave on you. Hmm...	[商人]\n好，我來看看你身上有多少個{*}。\n嗯……
+say	[Merchant]\nYou have\na total of {*} {*}.\nI can give you a total\nof {*} Red Potions for those.	[商人]\n你總共有{*}個{*}。\n這些可以換{*}瓶紅色藥水給你。
+say	[Merchant]\nWhat do you say?\nDo we have a deal?	[商人]\n怎麼樣？\n成交嗎？
+menu	No deal.	不成交。
+say	[Merchant]\nYou know the exact\nnumber of Red Potions\nyou want to receive for\nthose {*}, don't you?	[商人]\n你很清楚這些{*}能換幾瓶紅色藥水吧？
+say	[Merchant]\nNow, I can trade you\na minimum of 1 Red Potion\nand a maximum of 100 Red Potions\nat one time. If you change your\nmind, just enter '0' to cancel.	[商人]\n我一次最少可以換1瓶紅色藥水，\n最多100瓶。\n改變主意的話，輸入「0」就能取消。
+say	[Merchant]\nWhat...?\nWhy the hell do you\neven bother to talk to me?\nPretty indecisive, aren't you?	[商人]\n什麼……？\n那你幹嘛來找我講話？\n還真是優柔寡斷耶？
+say	[Merchant]\nI can't give you more\nthan 100 Red Potions\nat once. Let's try\nthis again.	[商人]\n我一次沒辦法給你超過100瓶紅色藥水。\n我們再來一次吧。
+say	[Merchant]\nUh oh, the number you entered doesn't seem right. You better check the number of Red Potions that you can trade for again.	[商人]\n哎呀，你輸入的數字好像不對。\n最好再確認一下你能換幾瓶紅色藥水。
+say	[Merchant]\nThere you go!\nCheck how many Red Potions\nI've given you, it should be good. Thanks, that was a good deal~	[商人]\n給你！\n看看我給了你幾瓶紅色藥水，應該沒錯。\n謝啦，這是筆好交易～
+say	[Merchant]\nHuh~\nAlright.\nThough aren't\nRed Potions more useful\nto an adventurer like you?	[商人]\n唉～\n好吧。\n不過對你這樣的冒險者來說，\n紅色藥水不是更有用嗎？
+say	[Old Pharmacist]\nUmmmm...\nWhat brings you here...?	[老藥劑師]\n嗯……\n你來這裡做什麼……？
+menu	Make Potion	製作藥水
+menu	Talk.	聊天。
+menu	Mixing Information	調製說明
+say	[Old Pharmacist]\nWhy are you carrying these so many!\nDon't be greedy, carry only as much you need!	[老藥劑師]\n你幹嘛帶這麼多東西！\n別那麼貪心，帶需要的量就好！
+say	[Old Pharmacist]\nYou are too heavy to receive potions from me...\nGo store some items in your storage first!	[老藥劑師]\n你身上太重了，沒辦法從我這裡拿藥水……\n先去把一些東西存進倉庫吧！
+say	[Old Pharmacist]\nYou have all the stuff ready, right? Which one would you like?	[老藥劑師]\n東西都準備好了吧？你要哪一種？
+menu	Red Potion.	紅色藥水。
+menu	Orange Potion.	赤色藥水。
+menu	Yellow Potion.	黃色藥水。
+menu	White Potion.	白色藥水。
+menu	Blue Potion.	藍色藥水。
+menu	Green Potion.	綠色藥水。
+menu	Actually, I don't want anything.	其實我什麼都不要。
+say	[Old Pharmacist]	[老藥劑師]
+say	You rascal! What did you expect?! Coming here with nothing. Tsk!\nGet lost!	你這小鬼！你以為會怎樣？！兩手空空就跑來。嘖！\n滾開！
+say	How many?	要幾瓶？
+menu	Make as many as I can.	能做多少就做多少。
+menu	I want to choose an amount.	我要自己決定數量。
+say	[Old Pharmacist]\nYou rascal! You don't even have all the materials and you want me to make you potions?!	[老藥劑師]\n你這小鬼！材料都不齊，還想叫我幫你做藥水？！
+say	[Old Pharmacist]\nThen pick a number below 100. If you don't want any, just enter '0'. With the materials you have, you can make about {*} potions.	[老藥劑師]\n那就選個100以下的數字。不要的話就輸入「0」。\n用你身上的材料，大概可以做{*}瓶藥水。
+say	[Old Pharmacist]\nMake up your mind, will you?!	[老藥劑師]\n你到底要不要，快決定啦？！
+say	[Old Pharmacist]\nAre you deaf? I said less than 100!	[老藥劑師]\n你耳聾啊？我說100以下！
+say	[Old Pharmacist]\nWhat?!\nGrrr...\nBleh!\nGet lost!	[老藥劑師]\n什麼？！\n哼……\n呸！\n滾開！
+say	[Old Pharmacist]\nHere you go. It's all done so you can take it. But remember! Abusing medicine is not good.	[老藥劑師]\n給你。全都做好了，拿去吧。\n不過要記住！藥物濫用可不好。
+say	[Old Pharmacist]\nWith medicine, you can increase a person's ability to regenerate. But, they're only good up to a point. *Sigh* I'm starting to think of the days when I was young. I must be getting old.	[老藥劑師]\n藥物能提升人的恢復能力，\n但也只能到某種程度而已。\n＊唉＊我開始想起年輕時的日子了。\n看來我真的老了。
+say	[Old Pharmacist]\nAnyways, a potion is merely a potion. Nothing more and nothing less.	[老藥劑師]\n總之，藥水就只是藥水。\n不多也不少。
+say	[Old Pharmacist]\nHrrrmm...\nYou young ones can be quite annoying. But, since you asked, I'll explain.	[老藥劑師]\n哼嗯……\n你們年輕人還真煩人。\n不過既然你問了，我就說明一下。
+say	[Old Pharmacist]\nHerbs work well by themselves, but if you use my special techniques and skills to make potions out of them, the effect is much much greater.	[老藥劑師]\n藥草本身就很有效，\n但只要用我的獨門技術做成藥水，效果會好上好幾倍。
+say	[Old Pharmacist]\nIf you ask eagerly and politely, I will make them for you. But, not for free... Don't worry though, I only charge a small fee, so it's not that expensive.	[老藥劑師]\n只要你誠心又有禮貌地拜託，我就幫你做。\n不過可不是免費的……\n別擔心，我只收一點點手工費，不會很貴的。
+say	[Old Pharmacist]\nRed Potion - ^0098E52 Red Herbs, 1 Empty Bottle, 2 zeny fee.^000000\nOrange Potion - ^0098E51 Red Herb, 1 Yellow Herb, 1 Empty Bottle, 5 zeny fee.^000000\nYellow Potion - ^0098E52 Yellow Herbs, 1 Empty Bottle, 10 zeny.^000000	[老藥劑師]\n紅色藥水 - ^0098E52個紅色藥草、1個空瓶、手工費2 Zeny。^000000\n赤色藥水 - ^0098E51個紅色藥草、1個黃色藥草、1個空瓶、手工費5 Zeny。^000000\n黃色藥水 - ^0098E52個黃色藥草、1個空瓶、10 Zeny。^000000
+say	[Old Pharmacist]\nWhite Potion - ^0098E52 White Herbs, 1 Empty Bottle, 20 zeny fee.^000000\nBlue Potion - ^0098E52 Blue Herbs, 1 Empty Bottle, 30 zeny fee.^000000\nGreen Potion - ^0098E52 Green Herbs, 1 Empty Bottle, 3 zeny fee.^000000	[老藥劑師]\n白色藥水 - ^0098E52個白色藥草、1個空瓶、手工費20 Zeny。^000000\n藍色藥水 - ^0098E52個藍色藥草、1個空瓶、手工費30 Zeny。^000000\n綠色藥水 - ^0098E52個綠色藥草、1個空瓶、手工費3 Zeny。^000000
+say	[Old Pharmacist]\nWhat a boring person. If you have something to say, why don't you say it?!	[老藥劑師]\n真是個無趣的傢伙。\n有話要說就直說啊？！
+say	[Inventor Jaax]\nHey, you're carrying\nway too much stuff. Why don't you stash it away in Kafra Storage? We can talk after you do that, right?	[符咒商人]\n喂，你身上帶太多東西了。\n要不要先存進卡普拉倉庫？\n存好之後我們再聊，好嗎？
+say	[Inventor Jaax]\nMy name is Jaax.\nWithout ego, I can\nsay that I am perhaps the\n^663300greatest inventor of our time^000000.	[符咒商人]\n我叫賈克斯。\n不是我自誇，我大概是\n^663300當代最偉大的發明家^000000。
+say	[Inventor Jaax]\nThis time, I've\ncreated something\ntruly extraordinary. I call them... ^663300Magic Quivers^000000 !! This will be remembered in history as an\narrow revolution!	[符咒商人]\n這次我做出了真正非凡的東西。\n我叫它們……^663300魔法箭矢筒^000000！！\n這將會成為箭矢革命而名留青史！
+say	[Inventor Jaax]\nI've studied magic and quivers for years, working night and day until I finally figured how to condense arrows with magic! With magic quivers, you'll be carrying more arrows, but with less weight!	[符咒商人]\n我研究魔法和箭筒好幾年，日以繼夜，\n終於找出用魔法壓縮箭矢的方法！\n有了魔法箭矢筒，你能帶更多箭，重量卻更輕！
+say	[Inventor Jaax]\nWould you like to try using one of my arrow quivers? I have no doubt that someone like you can appreciate my genius!	[符咒商人]\n要不要試用看看我的箭矢筒？\n我相信像你這樣的人一定懂得欣賞我的天才！
+menu	Quiver	箭矢筒
+menu	Iron Arrow Quiver	鐵箭矢筒
+menu	Steel Arrow Quiver	鋼鐵箭矢筒
+menu	Oridecon Arrow Quiver	神之金屬箭矢筒
+menu	Fire Arrow Quiver	火箭矢筒
+menu	Silver Arrow Quiver	銀箭矢筒
+menu	Wind Arrow Quiver	風靈箭矢筒
+menu	Stone Arrow Quiver	地靈箭矢筒
+menu	Crystal Arrow Quiver	水靈箭矢筒
+menu	Shadow Arrow Quiver	影子箭矢筒
+menu	Immaterial Arrow Quiver	無形箭矢筒
+menu	Rusty Arrow Quiver	鐵銹箭矢筒
+say	[Inventor Jaax]\nExcellent!\nAre you carrying any Arrows with you? I'll provide you with a quiver that can carry {*} of your {*}s for only ^FF3131{*} Zeny^000000.	[符咒商人]\n太好了！\n你身上有帶箭矢嗎？\n只要^FF3131{*} Zeny^000000，\n我就給你一個能裝{*}支{*}的箭矢筒。
+menu	Store as many Arrows in quivers as possible	把身上的箭矢盡量裝進箭矢筒
+menu	Purchase 1 quiver	購買1個箭矢筒
+say	Number of\nArrows: ^3131FF{*} ^000000\nMaximum Number\nof Purchasable\nQuivers: ^3131FF{*} ^000000\nZeny required: ^3131FF{*} Zeny^000000	箭矢數量：^3131FF{*} ^000000\n最多可購買的箭矢筒數量：^3131FF{*} ^000000\n所需Zeny：^3131FF{*} Zeny^000000
+say	[Inventor Jaax]\nWould you like to\nbuy as many Quivers\nas you can for the Arrows\nyou are currently carrying?	[符咒商人]\n要用你身上現有的箭矢，\n買下能買的所有箭矢筒嗎？
+say	[Inventor Jaax]\nThere you go!\nJust remember, ^FF0000you won't be able to use the Quiver when your carried weight is 90% of your maximum weight limit^000000.	[符咒商人]\n給你！\n不過要記住，^FF0000負重達到最大負重的90%時，\n就不能使用箭矢筒^000000。
+say	[Inventor Jaax]\nSo...\nJust keep track\nof how much you're\ncarrying from time\nto time and you should\nbe alright.	[符咒商人]\n所以……\n只要隨時注意自己的負重，\n應該就沒問題了。
+say	[Inventor Jaax]\nI'm sorry, but you don't have enough Zeny. I can't just give these away after working years\nto develop this revolutionary technology!	[符咒商人]\n很抱歉，你的Zeny不夠。\n我花了好幾年才研發出這項革命性的技術，\n不能就這樣白送啊！
+say	[Inventor Jaax]\nYou changed your mind?\nWhen the glory of owning\na quiver is so close?	[符咒商人]\n你改變主意了？\n擁有箭矢筒的榮耀就近在眼前耶？
+say	[Inventor Jaax]\nYou don't even\nhave {*} Zeny?\nI'm so sorry. I had no\nidea that you were so...\n^333333Destitute^000000.	[符咒商人]\n你連{*} Zeny都沒有？\n真抱歉，我不知道你這麼……\n^333333窮困潦倒^000000。
+say	[Inventor Jaax]\nWhat...?\nDo you not see that this invention can forever change the way Arrows are carried?! The future is now!	[符咒商人]\n什麼……？\n你看不出這項發明會徹底改變帶箭的方式嗎？！\n未來就是現在！
+say	[Inventor Jaax]\nYou can carry a maximum of {*} Arrows within this quiver. It was made using my secret method,\nso the total weight of the Arrows and Quiver is less than carrying the Arrows alone.	[符咒商人]\n這個箭矢筒最多可以裝{*}支箭矢。\n因為是用我的獨門方法做的，\n箭矢加箭矢筒的總重量比單帶箭矢還輕。
+say	[Inventor Jaax]\nIt's a miracle of science! One that you can experience for yourself if you bring me at least {*} Arrows and {*} Zeny for each Quiver.	[符咒商人]\n這是科學的奇蹟！\n只要每個箭矢筒帶至少{*}支箭矢和{*} Zeny來，\n你就能親身體驗。
+say	[Christopher Guillenrow]\nWelcome to Christopher's Workshop. Ye can get all yer stuff for forging here. What business\nbrings ye to me?	[克里斯多福 吉倫羅]\n歡迎來到克里斯多福工房。\n鍛造要用的東西這裡都買得到。\n你找我有啥事啊？
+menu	Purchase Anvil	購買鐵砧
+menu	Purchase Forging Item	購買鍛造用品
+menu	Purchase Metal	購買金屬
+menu	Purify Rough Ores	精煉原石
+say	[Christopher Guillenrow]\nA better Anvil gives ye a greeeater chance to make better weapons, ye know? But they'll cost ye more zeny. Just get it off yer chest and buy what fits your purposes best, laddy.	[克里斯多福 吉倫羅]\n鐵砧越好，做出好武器的機率就越～高，懂吧？\n不過也越貴。\n照你的需要，買最合適的就對啦，小夥子。
+menu	Anvil - 30,000 zeny	鐵砧 - 30,000 Zeny
+menu	Oridecon Anvil - 120,000 zeny	神之金屬鐵砧 - 120,000 Zeny
+menu	Golden Anvil - 300,000 zeny	黃金鐵砧 - 300,000 Zeny
+menu	Better Anvil than the others.	比這些更好的鐵砧。
+say	[Christopher Guillenrow]\nI don't think I can let ye have this with the zeny ye have. I can't lose me money because of ye.	[克里斯多福 吉倫羅]\n憑你身上這點Zeny，俺可不能把這個賣你。\n俺可不能因為你賠錢啊。
+say	[Christopher Guillenrow]\nThis is the cheapest one, but efficient enough to forge most items. Thank ye fer shopping at me workshop.  Feel free to come anytime, whenever ye need.	[克里斯多福 吉倫羅]\n這是最便宜的，不過拿來鍛造大部分東西都夠用了。\n謝謝你來俺工房買東西。\n有需要的話隨時再來啊。
+say	[Christopher Guillenrow]\nAye, friend ye have an eye for the anvil. This must be the proper anvil for a Blacksmith, eh? Thank ye fer shopping at me workshop.  Feel free to come anytime, whenever ye need.	[克里斯多福 吉倫羅]\n好傢伙，朋友，你挑鐵砧挺有眼光的。\n這才是鐵匠該用的鐵砧，對吧？\n謝謝你來俺工房買東西。\n有需要的話隨時再來啊。
+say	[Christopher Guillenrow]\nThis one is the best among all me stuffs in me workshop! With this, ye can rule the Blacksmith world! Thank ye fer shopping at me workshop.  Feel free to come anytime, whenever ye need.	[克里斯多福 吉倫羅]\n這可是俺工房裡最頂級的貨！\n有了它，你就能稱霸鐵匠界啦！\n謝謝你來俺工房買東西。\n有需要的話隨時再來啊。
+say	[Christopher Guillenrow]\nWell, sorry. But I don't have anythin' harder' than the Golden Anvil.	[克里斯多福 吉倫羅]\n呃，抱歉啦。\n俺這裡沒有比黃金鐵砧更硬的了。
+say	[Christopher Guillenrow]\nMe thinks 'Ringgel,' the Legendary Anvil Maker would have one. But, I don't think ye can find him, though he be somewhere in this world.	[克里斯多福 吉倫羅]\n俺想傳說中的鐵砧工匠「林蓋爾」應該會有。\n不過他雖然在這世上某個地方，俺看你是找不到他的。
+say	[Christopher Guillenrow]\nOkay, feel free to come anytime, whenever ye need. Fare ye well.	[克里斯多福 吉倫羅]\n好啦，有需要的話隨時再來。\n一路順風啊。
+say	[Christopher Guillenrow]\nA respectable blacksmith uses fine tools. Ye can become one o'those with me Stuff. Choose anything ye want.	[克里斯多福 吉倫羅]\n像樣的鐵匠就要用好工具。\n用俺的東西，你也能成為那樣的鐵匠。\n想要什麼隨便挑。
+menu	Mini-Furnace - 150 zeny	攜帶用熔礦爐 - 150 Zeny
+menu	Iron Hammer - 1000 zeny	鋼鐵錘子 - 1000 Zeny
+menu	Golden Hammer - 3000 zeny	黃金錘子 - 3000 Zeny
+menu	Oridecon Hammer - 5000 zeny	神之金屬錘子 - 5000 Zeny
+say	[Christopher Guillenrow]\nIt's a much needed tool fer refining metal! So, How many do ye wish to buy? If ye want to quit, just type the number '0.'	[克里斯多福 吉倫羅]\n這可是精煉金屬不可少的工具！\n那麼，你要買幾個？\n不買的話，輸入數字「0」就行。
+say	[Christopher Guillenrow]\nAye, the deal is canceled. Fare ye well.	[克里斯多福 吉倫羅]\n好，交易取消啦。\n一路順風啊。
+say	[Christopher Guillenrow]\nYe can buy 500, er less.	[克里斯多福 吉倫羅]\n最多只能買500個啦。
+say	[Christopher Guillenrow]\nYe look like you don't got enough room in yer inventory. Put some stuff into your Kafra Storage, why don't ye?	[克里斯多福 吉倫羅]\n看來你的物品欄放不下了。\n何不先把一些東西存進卡普拉倉庫呢？
+say	[Christopher Guillenrow]\nThank ye fer shopping at me workshop. Feel free to come anytime, whenever ye need.	[克里斯多福 吉倫羅]\n謝謝你來俺工房買東西。\n有需要的話隨時再來啊。
+say	[Christopher Guillenrow]\nFeel free to come anytime, whenever ye need. Fare ye well.	[克里斯多福 吉倫羅]\n有需要的話隨時再來。\n一路順風啊。
+say	[Christopher Guillenrow]\nI prepare every Metal, and only the high quality ones o'course. Now then, which one do ye need?	[克里斯多福 吉倫羅]\n各種金屬俺都有準備，當然全是上等貨。\n那麼，你需要哪一種？
+menu	Phracon - 200z.	強化武器金屬-級數一 - 200 Zeny。
+menu	Emveretarcon - 1000z.	強化武器金屬-級數二 - 1000 Zeny。
+say	[Christopher Guillenrow]\nSo, How many do ye wish to buy? If ye dont want anything, just type the number as '0.'	[克里斯多福 吉倫羅]\n那麼，你要買幾個？\n什麼都不要的話，輸入數字「0」就行。
+say	[Christopher Guillenrow]\nDeal has\nbeen canceled.\nFare ye well.	[克里斯多福 吉倫羅]\n交易取消啦。\n一路順風啊。
+say	[Christopher Guillenrow]\nYe don't have enough money. Ye know I can't sell this at a lower price... You know how the wifey nags about Zeny.	[克里斯多福 吉倫羅]\n你的錢不夠啊。\n你也知道俺不能再算便宜了……\n俺家那口子為了Zeny可是會念個沒完的。
+say	[Christopher Guillenrow]\nYe look like you don't have the room to carry anythin' new. Why don't ye put some things into Kafra Storage n' come back.	[克里斯多福 吉倫羅]\n看來你沒空間再拿新東西了。\n何不先把一些東西存進卡普拉倉庫再來？
+say	[Christopher Guillenrow]\nSo, how many do ye wish to buy? If ye dont want anything at all, just type the number as '0.'	[克里斯多福 吉倫羅]\n那麼，你要買幾個？\n什麼都不要的話，輸入數字「0」就行。
+say	[Christopher Guillenrow]\nMe friend... Seems to me ye don't have Inventory space. Why doncha put some things into Kafra Storage first?	[克里斯多福 吉倫羅]\n朋友啊……\n看來你的物品欄沒空間了。\n何不先把一些東西存進卡普拉倉庫呢？
+say	[Christopher Guillenrow]\nThank ye fer shopping at me workshop. Feel free to come anytime, whenever ye need, whenever ye want.	[克里斯多福 吉倫羅]\n謝謝你來俺工房買東西。\n有需要、想來的時候，隨時再來啊。
+say	[Christopher Guillenrow]\nI can purify yer Oridecon and Elunium. I make a refined Ore out of 5 o'each rough ones. Well... Which one do ye want to make?	[克里斯多福 吉倫羅]\n俺可以幫你精煉神之金屬和鋁。\n每5個原石可以煉成1個精煉好的礦石。\n嗯……你想煉哪一種？
+menu	Make Oridecon	製作神之金屬
+menu	Make Elunium	製作鋁
+say	[Christopher Guillenrow]\nI told ye, I need 5 o'the rough Oridecons fer one Oridecon.	[克里斯多福 吉倫羅]\n俺說過了，1個神之金屬要5個神之金屬原石。
+say	[Christopher Guillenrow]\nHere's an Oridecon fer ye. Ye will be always welcome here, I'll be waitin' for ye.	[克里斯多福 吉倫羅]\n這是你的神之金屬。\n這裡永遠歡迎你，俺等你再來啊。
+say	[Christopher Guillenrow]\nI told ye, I need 5 rough Eluniums fer one Elunium.	[克里斯多福 吉倫羅]\n俺說過了，1個鋁要5個鋁原石。
+say	[Christopher Guillenrow]\nArrr, here's yer Elunium. Yer business is always welcome here, so feel free to come again.	[克里斯多福 吉倫羅]\n啊哈，這是你的鋁。\n這裡永遠歡迎你上門，隨時再來啊。
+say	[Christopher Guillenrow]\nFeel free to come anytime, whenever ye need and whenever ye want. Fare ye well.	[克里斯多福 吉倫羅]\n有需要、想來的時候，隨時再來。\n一路順風啊。
+say	[Paul Spanner]\nWelcome, my friend.\nIn my shop, you will find everything that you need in forging.\nTell me what you need.	[福 斯培諾]\n歡迎，朋友。\n鍛造需要的東西，我店裡應有盡有。\n告訴我你需要什麼吧。
+menu	Purchase Anvil.	購買鐵砧。
+menu	Purchase Forging Items.	購買鍛造用品。
+menu	Purchase Metal.	購買金屬。
+menu	Process Ores.	精煉原石。
+say	[Paul Spanner]\nAnvil is the most necessary item for Blacksmiths.\nSince you will use an Anvil more than once, you'd better buy a nice one.	[福 斯培諾]\n鐵砧是鐵匠最需要的東西。\n既然鐵砧要用很多次，最好買個好一點的。
+menu	Anvil - 30,000z.	鐵砧 - 30,000 Zeny。
+menu	Oridecon Anvil - 120,000z.	神之金屬鐵砧 - 120,000 Zeny。
+menu	Golden Anvil - 300,000z.	黃金鐵砧 - 300,000 Zeny。
+menu	I need a better anvil.	我需要更好的鐵砧。
+say	[Paul Spanner]\nWith that much of money, you cannot even buy a toy anvil!	[福 斯培諾]\n這點錢連玩具鐵砧都買不起！
+say	[Paul Spanner]\nIt is the cheapest anvil which has the most basic ability.\nThank you for using my shop. If you need anything, just let me know.	[福 斯培諾]\n這是最便宜、功能最基本的鐵砧。\n謝謝光臨本店。需要什麼的話儘管說。
+say	[Paul Spanner]\nAh, you have an eye for anvil. A Blacksmith needs an anvil at least as good as this.\nThank you for using my shop. If you need anything, just let me know.	[福 斯培諾]\n啊，你挑鐵砧很有眼光。\n鐵匠至少需要這種等級的鐵砧。\n謝謝光臨本店。需要什麼的話儘管說。
+say	[Paul Spanner]\nI can tell your ambition to become a good Blacksmith just by looking at you to choose this Golden Anvil!\nThis anvil will surely aid you in creating the best weapons.	[福 斯培諾]\n看你挑了黃金鐵砧，\n我就知道你立志成為一流的鐵匠！\n這個鐵砧一定能幫你打造出最好的武器。
+say	[Paul Spanner]\nI am sorry, but I do not sell better anvils than Golden Anvil.\nUnless you find the legendary anvil of 'Linggell', I don't think that you could find better one than Golden Anvil in any other places.	[福 斯培諾]\n很抱歉，我沒有賣比黃金鐵砧更好的鐵砧。\n除非你找到傳說中「林蓋爾」的鐵砧，\n否則我想不管去哪裡，都找不到比黃金鐵砧更好的了。
+say	[Paul Spanner]\nIf you need anything, just let me know.	[福 斯培諾]\n需要什麼的話儘管說。
+say	[Paul Spanner]\nYou need various materials to process ores and to forge weapons.\nI have everything that you need. Take a look.	[福 斯培諾]\n精煉原石和鍛造武器需要各種材料。\n你需要的我這裡都有，看看吧。
+menu	Mini Furnace - 150z.	攜帶用熔礦爐 - 150 Zeny。
+menu	Iron Hammer - 1,000z.	鋼鐵錘子 - 1,000 Zeny。
+menu	Golden Hammer - 3,000z.	黃金錘子 - 3,000 Zeny。
+menu	Oridecon Hammer - 5,000z.	神之金屬錘子 - 5,000 Zeny。
+say	[Paul Spanner]\nYou definitely need this furnace to process ores!	[福 斯培諾]\n精煉原石一定少不了這個熔礦爐！
+say	[Paul Spanner]\nSo, how many do you need? If you want to cancel the trade, enter '0'.	[福 斯培諾]\n那麼，你需要幾個？\n要取消交易的話，請輸入「0」。
+say	[Paul Spanner]\nYou have canceled the trade. If you need anything, just let me know.	[福 斯培諾]\n你取消了交易。需要什麼的話儘管說。
+say	[Paul Spanner]\nYou can only buy 500 or less at a time.	[福 斯培諾]\n一次只能買500個以下。
+say	[Paul Spanner]\nYou don't have enough money. Sorry, I cannot sell them at a loss.	[福 斯培諾]\n你的錢不夠。抱歉，我不能賠本賣。
+say	[Paul Spanner]\nHey, you look pale. Why don't you go lighten your weight first.	[福 斯培諾]\n喂，你臉色好差。\n先去減輕一下負重吧。
+say	[Paul Spanner]\nThank you for using my shop. If you need anything, just let me know.	[福 斯培諾]\n謝謝光臨本店。需要什麼的話儘管說。
+say	[Paul Spanner]\nI have high quality metal.\nSo, which metal would you like to buy?	[福 斯培諾]\n我這裡有高品質的金屬。\n那麼，你想買哪一種金屬？
+menu	Emveretarcon - 1,000z.	強化武器金屬-級數二 - 1,000 Zeny。
+say	[Paul Spanner]\nSo, how many of them do you need? If you want to cancel the trade, enter '0'.	[福 斯培諾]\n那麼，你需要幾個？\n要取消交易的話，請輸入「0」。
+say	[Paul Spanner]\nThe trade has been canceled. If you need anything, just let me know.	[福 斯培諾]\n交易已取消。需要什麼的話儘管說。
+say	[Paul Spanner]\nYou can buy 500 or less at a time.	[福 斯培諾]\n一次可以買500個以下。
+say	[Paul Spanner]\nHey, you look pale. Why don't you go lighten your weight first?	[福 斯培諾]\n喂，你臉色好差。\n先去減輕一下負重吧？
+say	[Paul Spanner]\nI can process Oridecon and Elunium for you.\nYou need 5 ores to process them into one Oridecon or Elunium.\nSo, which one do you want to process?	[福 斯培諾]\n我可以幫你精煉神之金屬和鋁。\n5個原石可以煉成1個神之金屬或鋁。\n那麼，你想精煉哪一種？
+say	[Paul Spanner]\nYou need 5 ores to process them into one pure Oridecon.	[福 斯培諾]\n要5個原石才能煉成1個純的神之金屬。
+say	[Paul Spanner]\nThere you go. Thank you for using my service.	[福 斯培諾]\n給你。謝謝惠顧。
+say	[Paul Spanner]\nYou need 5 ores to process them into one pure Elunium.	[福 斯培諾]\n要5個原石才能煉成1個純的鋁。
+say	[Hollgrehenn]\nI'm a blacksmith who can refine weapons and equipment.\nDo you have any items that you'd like to refine?	[忽克連]\n我是鐵匠，能精煉武器和裝備。\n有想精煉的物品嗎？
+say	[Aragham]\nDe~ sert~ Blacksmith~\nAragham Ssaleh~ who can refine anything Ssaleh~\nLet me see what you'd like to refine~	[阿拉缸]\n沙～漠～的鐵匠～\n什麼都能精煉的阿拉缸，沙雷～\n讓我看看你想精煉什麼～
+say	[Antonio]\nStop nagging and get me the equipment you want to refine.	[安東尼奧]\n別囉唆了，把想精煉的裝備拿來。
+say	[Fredrik Hermanthorn]\nI am a blacksmith who can refine your weapon or equipment.\nDo you have anything that you'd like to refine?	[弗雷德利]\n我是鐵匠，能精煉你的武器或裝備。\n有想精煉的東西嗎？
+say	[Lambert]\nWel...come... This is... the best... smithy... in Juno.	[迪斯特伏]\n歡……迎……這裡是……朱諾……最好的……鐵匠鋪。
+say	[Manthasman Pruhag]\nHahaha, you already knew it. So you'd like to refine something?\nLet's try something risky today!	[曼塔斯曼]\n哈哈哈，你早就知道了嘛。\n所以你想精煉什麼嗎？\n今天就來點刺激的吧！
+say	[Fulerr]\nHehe... You wanna refine?\nHehe.. Consider it done..\nHehe....	[保洛]\n嘿嘿……你想精煉嗎？\n嘿嘿……包在我身上……\n嘿嘿……
+say	[{*}]\nI'm the Armsmith.\nI can refine all kinds of weapons, armor and equipment, so let me\nknow what you want me to refine.	[{*}]\n我是武器工匠。\n各種武器、防具和裝備我都能精煉，\n想精煉什麼就跟我說吧。
+say	[{*}]\nI don't think I can refine any items you have...	[{*}]\n你身上的東西，我看沒有一樣能精煉的……
+say	[{*}]\nYou're not wearing\nanything there that\nI can refine.	[{*}]\n你那個部位沒有穿戴我能精煉的東西。
+say	[{*}]\nI don't think I can\nrefine this item at all...	[{*}]\n這件物品我想完全沒辦法精煉……
+say	[{*}]\nI can't refine this\nany more. This is as\nrefined as it gets!	[{*}]\n這個沒辦法再精煉了。\n已經精煉到極限了！
+say	[{*}]\nTo refine this I need\none ^003366{*}^000000 and\na service fee of {*} Zeny.\nDo you really wish to continue?	[{*}]\n精煉這個需要1個^003366{*}^000000\n和{*} Zeny的手工費。\n你真的要繼續嗎？
+say	[{*}]\nYeah...\nThere's no need to\nrush. Take your time.	[{*}]\n嗯……\n不用急，慢慢來。
+say	[{*}]\nOh no! If I continue to\nrefine this, there's a risk it could	[{*}]\n喔不！要是繼續精煉下去，
+say	be destroyed! That means that ^FF0000this equipment^000000, and ^FF0000any cards^000000 or special properties added to this armor, ^FF0000will be gone^000000.	可能會損壞！也就是說，^FF0000這件裝備^000000，\n連同鑲在這件防具上的^FF0000所有卡片^000000和特殊屬性，\n都會^FF0000消失^000000。
+say	be destroyed, and you'd ^FF0000lose the weapon^000000, any ^FF0000cards in the weapon^000000,\nor any added special properties.	可能會損壞，你會^FF0000失去這把武器^000000，\n連同^FF0000武器上的卡片^000000和附加的特殊屬性。
+say	[{*}]\nI can't make it any clearer.\nOnce a weapon is destroyed,\nthere's no getting it back.\nYou really have a chance to\n^FF0000lose this weapon^000000 forever.\nDo you still want to refine?	[{*}]\n我已經說得很清楚了。\n武器一旦損壞，就再也拿不回來。\n你真的有可能永遠^FF0000失去這把武器^000000。\n還是要精煉嗎？
+say	[{*}]\nI completely agree...\nI might be a great refiner, but sometimes even I make mistakes.	[{*}]\n我完全同意……\n雖然我是很厲害的精煉師，但有時候也會失手。
+say	[{*}]\nYou don't seem to have\nenough Zeny or {*}...\nGo get some more. I'll be\nhere all day if you need me.	[{*}]\n你的Zeny或{*}好像不夠……\n再去多弄一點吧。\n有需要的話，我整天都在這裡。
+say	OH! MY GOD!\nDamn it! Not again!\nI'm terribly sorry, but you know practice does make perfect.\nUm, right? Heh heh...	我的天哪！\n可惡！又來了！\n真的很抱歉，不過熟能生巧嘛。\n呃，對吧？嘿嘿……
+say	Nooooooo!\nIt broke!\nI-I'm sorry!	不～～～！\n壞掉了！\n對、對不起！
+say	Crap!\nIt couldn't take\nmuch more tempering!\nSorry about this...	糟了！\n它承受不了更多鍛造了！\n真抱歉……
+say	Perfect!\nHeh heh!\nOnce again,\nflawless work\nfrom the master~	完美！\n嘿嘿！\n大師又一次完美出擊～
+say	Success...!\nYet again, my amazing\ntalent truly dazzles\nand shines today.	成功了……！\n今天我驚人的才華，\n又再一次閃耀奪目。
+say	Heh heh!\nI'm all done.\nNo doubt, my work is\nto your satisfaction.\nSheer, utter perfection~	嘿嘿！\n完成了。\n我的作品一定讓你滿意。\n簡直完美無瑕～
+say	[{*}]\nI can refine this to the safe limit or a desired number of times. It's your choice.	[{*}]\n我可以幫你精煉到安全上限，或是你指定的次數。\n由你決定。
+menu	To the safe limit, please.	請精煉到安全上限。
+menu	I'll decide how many times.	我要自己決定次數。
+menu	I've changed my mind...	我改變主意了……
+say	[{*}]\nHow many times would you like me to refine your item?	[{*}]\n你要我幫你精煉幾次？
+say	[{*}]\nI can't refine this item that many times.	[{*}]\n這件物品沒辦法精煉那麼多次。
+say	[{*}]\nThis will try to refine the equipment {*} times past the safe limit. Your equipment may be destroyed... is that ok?	[{*}]\n這會在超過安全上限後，再嘗試精煉{*}次。\n裝備可能會損壞……這樣可以嗎？
+say	[{*}]\nYou said so... So be it.	[{*}]\n既然你這麼說……那就這樣吧。
+say	[{*}]\nThat will cost you {*} {*} and {*} Zeny. Is that ok?	[{*}]\n這樣需要{*}個{*}和{*} Zeny。\n可以嗎？
+say	[{*}]\nIs that all you got? Unfortunately I can't work for you at a lower price. Try putting yourself in my shoes.	[{*}]\n你就只有這些嗎？\n可惜我不能算你更便宜。\n你也站在我的立場想想吧。
+say	[{*}]\nLook here... you don't have any items on...	[{*}]\n你看看……你身上什麼都沒穿戴……
+say	[{*}]\nClang... No, but did you imagine I could be so stupid?!\nYou changed it...\nGet out before I stun you with my Hammer!!	[{*}]\n鏗……不對，你以為我有那麼笨嗎？！\n你把東西掉包了……\n趁我還沒用鐵鎚把你敲昏，快滾！！
+say	Clang, clang!!!	鏗，鏗！！！
+say	[{*}]\nWAHHHH!!! I'm so sorry... I warned you this could happen...	[{*}]\n哇啊啊啊！！！真對不起……\n我警告過你可能會這樣……
+say	Here's the unused Zeny and materials back...	沒用到的Zeny和材料還給你……
+say	[{*}]\nAll finished... Come again soon.	[{*}]\n全部完成了……\n歡迎再來。
+say	[{*}]\nI sell 2 kinds of Metal\nfor tempering weaponry.\nI have ^007777Phracon^000000 for Level 1\nWeapons, and ^007777Emveretarcon^000000\nfor Level 2 Weapons.	[{*}]\n我賣2種鍛造武器用的金屬。\n1級武器用^007777強化武器金屬-級數一^000000，\n2級武器用^007777強化武器金屬-級數二^000000。
+menu	Phracon - 200 Zeny	強化武器金屬-級數一 - 200 Zeny
+menu	Emveretarcon - 1000 Zeny	強化武器金屬-級數二 - 1000 Zeny
+menu	Ask about other Metals	詢問其他金屬
+say	[{*}]\nOther metals?\nWell, you'll need special metals to upgrade higher level weapons, or any kind of armor. But you know, Oridecon and Elunium is really\nhard to just find...	[{*}]\n其他金屬？\n嗯，要強化更高等級的武器或各種防具，就需要特殊的金屬。\n不過你也知道，神之金屬和鋁實在很難找……
+say	[{*}]\nSo how many do you wish to buy?\nIf you don't want any, please enter the number, '0.'	[{*}]\n那麼，你要買幾個？\n不要的話，請輸入數字「0」。
+say	[{*}]\nThe deal has\nbeen cancelled.	[{*}]\n交易已取消。
+say	[{*}]\nAlright, you can\npuchase up to 500.\nNo more than that,\ngot it? Good.	[{*}]\n好，最多可以買500個。\n不能再多了，懂嗎？很好。
+say	[{*}]\nErr...\nYou don't have\nenough Zeny to buy\n{*} of them.	[{*}]\n呃……\n你的Zeny不夠買{*}個。
+say	[{*}]\nHmm...\nI can't give you anything if you don't have enough room in your inventory. Why don't you put your extra things in Kafra Storage and try again?	[{*}]\n嗯……\n你的物品欄空間不夠，我沒辦法給你東西。\n何不把多餘的東西存進卡普拉倉庫，再來一次？
+say	[{*}]\nHere you are!\nThank you for\nyour patronage.	[{*}]\n給你！\n感謝惠顧。
+say	[{*}]\nI can purify your\nRough Oridecons or\nRough Eluniums. I'll need\n5 Rough Stones to make\n1 pure one for you.	[{*}]\n我可以幫你精煉神之金屬原石或鋁原石。\n5個原石可以幫你煉成1個純的。
+menu	Ask about Enchanted Stones	詢問屬性原石
+say	[{*}]\nHere's your Oridecon.\nYou're welcome to come\nback whenever you want.	[{*}]\n這是你的神之金屬。\n歡迎隨時再來。
+say	[{*}]\nYou're kidding me, right?\nI just told you that I need 5 Rough Oridecons to make a pure Oridecon.	[{*}]\n你在開玩笑吧？\n我剛才才說過，1個純的神之金屬要5個神之金屬原石。
+say	[{*}]\nHere's your Elunium.\nYou're welcome to come\nback whenever you want.	[{*}]\n這是你的鋁。\n歡迎隨時再來。
+say	[{*}]\nYou're kidding me, right?\nI just told you that I need 5 Rough Eluniums to make a pure Elunium.	[{*}]\n你在開玩笑吧？\n我剛才才說過，1個純的鋁要5個鋁原石。
+say	[{*}]\nEnchanted Stones...?\nI've been a stonesmith for 20 years, so I've heard a lot about them. Supposedly, there are\nfour different kinds.	[{*}]\n屬性原石……？\n我當了20年的石匠，聽過不少關於它的事。\n據說總共有4種。
+say	[{*}]\nEach Enchanted Stone possesses one of the following elemental properties: Earth, Wind, Water and Fire.	[{*}]\n每種屬性原石都帶有地、風、水、火其中一種屬性。
+say	[{*}]\nIf someone combines a Enchanted Stone with a weapon while smithing, that weapon will possess the same property as the Stone.	[{*}]\n如果在鍛造時把屬性原石和武器結合，\n那把武器就會帶有和原石一樣的屬性。
+say	[{*}]\nNeedless to say, you need to have some smithing skill to produce this kind of elemental weapon.	[{*}]\n不用說，要做出這種屬性武器，\n得先有一定的鍛造技術才行。
+say	[{*}]\nHey there!\nDo you want me\nto repair any items?\nYou can count on me\nfor item repairs!	[{*}]\n嘿！\n要我幫你修理物品嗎？\n修理物品就交給我吧！
+menu	Actually, I do have some items...	其實我有些東西要修……
+menu	None at the moment.	目前沒有。
+say	[{*}]\nOh wow, this is incredible!\nYou must take very good care of your things. None of your items are damaged!	[{*}]\n喔哇，太厲害了！\n你一定很愛惜自己的東西。\n你的物品一件都沒壞！
+say	[{*}]\nIf everyone is like you, I'm going to be unemployed!! Haha~!	[{*}]\n要是大家都像你一樣，我就要失業了！！哈哈～！
+say	[{*}]\nHmm...\nLet's see...\nOut of all your items,\n{*} are damaged.\nWould you like to repair?	[{*}]\n嗯……\n我看看……\n你所有的物品中，\n有{*}件損壞了。\n要修理嗎？
+say	[{*}]\nEach repair costs {*} Zeny. So to repair all your damaged items would cost {*} Zeny! Would you like to repair the items?	[{*}]\n每件修理費是{*} Zeny。\n所以修好所有損壞的物品要{*} Zeny！\n要修理嗎？
+say	[{*}]\nWhoa whoa...\nCheck your wallet before you receive the repair bill! I can't repair anything because you don't have enough Zeny.	[{*}]\n哇哇……\n收修理帳單前，先看看你的錢包吧！\n你的Zeny不夠，我什麼都沒辦法修。
+say	[{*}]\nOkay! All done. Now, try to be a little more careful. Items have lives too you know.	[{*}]\n好！全部修好了。\n以後小心一點喔。\n物品也是有生命的。
+say	[{*}]\nMmm? Something's wrong. Wait... Equip the items you need to repair and then come back to me.	[{*}]\n嗯？好像怪怪的。等等……\n先把要修理的物品裝備起來，再來找我吧。
+say	[{*}]\nWell, it's no skin off my nose, but it's not good to leave items damaged. You should get them repaired as soon as possible!	[{*}]\n嗯，這跟我是沒什麼關係啦，\n不過物品壞了放著不管可不好。\n最好趕快拿去修理！
+say	[{*}]\nHohoho...\nYou don't have\nany business with me\nif you don't have any\nitems to repair.	[{*}]\n呵呵呵……\n如果你沒有要修理的物品，\n那就跟我沒什麼好談的了。
+say	[Peco Peco Breeder]	[大嘴鳥 管理兵]
+say	Welcome.\nHonorable Knight,\nwould you like to rent\na Peco Peco? The rental\nfee is {*} zeny.	歡迎。\n尊貴的騎士，\n要租一隻大嘴鳥嗎？\n租金是{*} Zeny。
+menu	Rent Peco Peco	租大嘴鳥
+say	[Peco Peco Breeder]\nYou do not\nhave enough zeny.\nAre you...\nbankrupt?	[大嘴鳥 管理兵]\n你的Zeny不夠。\n你該不會是……\n破產了吧？
+say	[Peco Peco Breeder]\nI'm sorry, but you're\nnot eligible for this\nservice. Please go learn\nthe Peco Peco Ride skill first.	[大嘴鳥 管理兵]\n很抱歉，你沒有資格使用這項服務。\n請先去學習騎乘大嘴鳥的技能。
+say	[Peco Peco Breeder]\nYou're already\nmounted on a\nPeco Peco.	[大嘴鳥 管理兵]\n你已經騎著大嘴鳥了。
+say	[Peco Peco Breeder]\nPlease remove your cash mount.	[大嘴鳥 管理兵]\n請先解除商城坐騎。
+say	[Peco Peco Breeder]\nI see.\nWell then,\nhave a good day.	[大嘴鳥 管理兵]\n這樣啊。\n那麼，祝你有美好的一天。
+say	I'm sorry, but these\nPeco Pecos are only\navailable for Knights\nand Lord Knights.	很抱歉，這些大嘴鳥只租給騎士和騎士領主。
+say	Welcome, Crusader.	歡迎，十字軍。
+say	Welcome, Paladin.\nWe have a special\nPeco Peco prepared\nfor you. To rent one\nwill cost {*} zeny.	歡迎，聖殿十字軍。\n我們為你準備了特別的大嘴鳥。\n租一隻要{*} Zeny。
+menu	Rent a PecoPeco	租大嘴鳥
+say	[Peco Peco Breeder]\nYou do not\nhave enough zeny.\nIf you would like\na Peco Peco please\nbring {*} zeny...	[大嘴鳥 管理兵]\n你的Zeny不夠。\n想要大嘴鳥的話，\n請帶{*} Zeny來……
+say	[Peco Peco Breeder]\nYou must first learn\nto ride a PecoPeco before\nI can rent one to you.	[大嘴鳥 管理兵]\n你得先學會騎乘大嘴鳥，\n我才能租給你。
+say	[Peco Peco Breeder]\nYou are already\nmounted on a Peco Peco.	[大嘴鳥 管理兵]\n你已經騎著大嘴鳥了。
+say	[Peco Peco Breeder]\nSee you around.	[大嘴鳥 管理兵]\n再見。
+say	What can I do for you?\nPlease be aware that\nthis Peco Peco rental\nservice is strictly for\nCrusaders and Paladins.	有什麼需要嗎？\n請注意，這項大嘴鳥租借服務\n只限十字軍和聖殿十字軍使用。
+say	[Falcon Breeder]	[獵鷹管理員]
+say	Um...\nYou can't rent a Falcon\nuntil you dismiss your warg first!	呃……\n你得先讓座狼離開，\n才能租獵鷹喔！
+say	Do you need a Falcon?\nYou can rent your own\ntrusty bird of prey for a\nfee of just {*} zeny~	需要獵鷹嗎？\n只要{*} Zeny，\n就能租一隻屬於你的可靠猛禽～
+menu	Rent Falcon	租獵鷹
+say	[Falcon Breeder]\nUm...\nYou can't rent a Falcon\nuntil you dismiss your warg first!	[獵鷹管理員]\n呃……\n你得先讓座狼離開，\n才能租獵鷹喔！
+say	[Falcon Breeder]\nWhat is this?\nYou don't have\nenough zeny?!\nYou better start\nhunting money\ninstead of monsters~	[獵鷹管理員]\n這是怎樣？\n你的Zeny不夠？！\n你最好別再獵魔物，\n改去獵錢吧～
+say	[Falcon Breeder]\nGosh~\nGo learn how to\nmanage a Falcon\nfirst! I can't rent one\nto you if you can't\nhandle it, you know.	[獵鷹管理員]\n天哪～\n先去學怎麼操控獵鷹吧！\n你要是駕馭不了，我可不能租給你。
+say	[Falcon Breeder]\nUm...\nYou already have\na Falcon. It's right\nthere, can't you see it?	[獵鷹管理員]\n呃……\n你已經有獵鷹了。\n就在那裡，你沒看到嗎？
+say	[Falcon Breeder]\nW-wait, where're\nyou goin'? These\nFalcons are top notch,\nI guarantee it! C'mon, yo~	[獵鷹管理員]\n等、等一下，你要去哪？\n這些獵鷹都是一流的，我保證！\n拜託啦，喲～
+say	Young fool!\nFalcons can only\nbe used by Hunters\nand Snipers, capish?\n...Heh heh, jealous?	傻小子！\n獵鷹只有獵人和神射手才能用，懂嗎？\n……嘿嘿，羨慕嗎？
+say	[Seiyablem]\nI'm an engineer that specializes in adding Slots to normal Weapons and Armor.\nMy service fee, the required materials and the chance of success all depend on the specific item I'm working on.	[世亞布連]\n我是專門幫一般武器和防具打洞的技師。\n手工費、需要的材料和成功率，\n都要看我處理的是什麼物品。
+say	[Seiyablem]\nAdding Slots may seem simple, but it's far more complicated than it looks.\nIf you're interested in my service, let me know.	[世亞布連]\n打洞看起來簡單，其實比想像中複雜多了。\n對我的服務有興趣的話，跟我說一聲吧。
+menu	Add Slot to Weapon	幫武器打洞
+menu	Add Slot to Armor	幫防具打洞
+menu	Slot Attempt Info	打洞說明
+say	[Seiyablem]\nYou want to add a Slot to a weapon?\nI categorize weapons by their difficulty in adding a Slot, C Class being easiest and S Class the most difficult.\nWhich class would you like to try?	[世亞布連]\n你想幫武器打洞？\n我把武器依打洞的難度分級，C級最簡單，S級最難。\n你想試哪一級？
+menu	C Class	C級
+menu	B Class	B級
+menu	A Class	A級
+menu	S Class	S級
+say	[Seiyablem]\nC Class, eh?\nNow, I can only upgrade certain equipment in that class, so please choose one of the following items, so we can try to add a Slot to it.	[世亞布連]\nC級是吧？\n這一級我只能處理特定的裝備，\n請從下面選一件，我們來試著打洞。
+menu	Trident	德瑞尹長戟
+menu	Rope	鞭子
+menu	Violin	小提琴
+say	[Seiyablem]\nB Class?\nAlright, this is the average equipment category.\nPlease choose the weapon to which you'd like me to try to add a Slot.	[世亞布連]\nB級？\n好，這是一般難度的裝備。\n請選擇你想讓我試著打洞的武器。
+menu	Gakkung Bow	角弓
+menu	Pike	步兵長矛
+menu	Haedonggum	海東劍
+menu	Lute	魯特琴
+menu	Wire	鋼鐵鞭子
+menu	Waghnakh	虎爪拳套
+menu	Arbalest Bow	亞伯雷弓
+say	[Seiyablem]\nOoh, A Class.\nThis is some high risk territory!\nAlright, which weapon would you like me to try adding a Slot?	[世亞布連]\n喔喔，A級。\n這可是高風險領域啊！\n好，你想讓我幫哪件武器打洞？
+menu	Hunter Bow	獵人之弓
+menu	Survivor's Rod(INT)	高等生存的魔杖（INT）
+menu	Zweihander	巨大雙手劍
+menu	Ballista	貝利斯塔強弩
+menu	Stunner	昏迷之錘
+menu	Berserk	秘拳套 閃光
+say	[Seiyablem]\nWhoa, whoa, whoa...\nS class? Alright...\nIt'd be a near miracle if I can actually pull this off.\nOkay... Which weapon shall we try adding a Slot to?	[世亞布連]\n哇、哇、哇……\nS級？好吧……\n要是我真的辦得到，那幾乎是奇蹟了。\n好……我們要幫哪件武器打洞？
+menu	Gungnir	剛尼爾長矛
+menu	Poison Knife	巨毒短劍
+menu	Ice Pick	破甲短錐
+menu	Sucsamad	砂塵短劍
+menu	Ginnungagap	卡卡普劍
+menu	Cutlas	白帶魚劍
+menu	Survivor's Rod(DEX)	生存的魔杖（DEX）
+say	[Seiyablem]\nArmor, you said?\nSure, no problem.\nArmor is divided into 4 different classes, depending on the work difficulty.\nC Class is the easiest one, and S Class he hardest one.\nWhich class would you like to try?	[世亞布連]\n你說防具？\n好，沒問題。\n防具依作業難度分成4個等級。\nC級最簡單，S級最難。\n你想試哪一級？
+say	[Seiyablem]\nC Class Armor, eh?\nSounds reasonable.\nWhich armor would you like to try adding a Slot?	[世亞布連]\nC級防具是吧？\n很合理。\n你想幫哪件防具打洞？
+menu	Coat	長大衣
+menu	Biretta	聖職之帽
+say	[Seiyablem]\nYou have chosen average B Class.\nSo, what kind of armor do you have?	[世亞布連]\n你選了一般難度的B級。\n那麼，你有什麼防具？
+menu	Mirror Shield	鏡盾
+menu	Chain Mail	鋼鐵鎖子甲
+menu	Saint Robe	聖職之衣
+menu	Muffler	披肩
+menu	Guard	鐵盾
+menu	Buckler	圓盾
+menu	Shield	鋼盾
+menu	Bongun Hat	妖道帽
+say	[Seiyablem]\nOoh, A Class.\nThis is some high risk territory!\nAlright, which armor would you like me to try adding a Slot?	[世亞布連]\n喔喔，A級。\n這可是高風險領域啊！\n好，你想讓我幫哪件防具打洞？
+menu	Gemmed Sallet	寶石頭盔
+menu	Bucket Hat	軟呢帽
+menu	Memory Book	謊言紀錄本
+menu	Tights	緊身便衣
+menu	Legion Plate Armor	秘銀金屬鎧甲
+menu	Full Plate	鋼鐵鎧甲
+menu	Thief Clothes	盜賊之衣
+menu	Greaves	重靴
+menu	Coif	修女的帽子
+menu	Manteau	斗篷
+menu	Ninja Suit	忍服 血櫻
+menu	Orc Helm	獸人頭盔
+menu	Ancient Cape	伯爵斗篷
+menu	Golden Gear	黃金帽
+menu	Munak Hat	殭屍帽
+say	[Seiyablem]\nUm... S Class?\nYou sure about this?\nAlright... Let me know the Armor to which you'd like to add a Slot, and I'll tell what I need to try it.	[世亞布連]\n呃……S級？\n你確定嗎？\n好吧……告訴我你想打洞的防具，\n我再跟你說需要什麼。
+menu	Spiky Band	尖角髮圈
+menu	Bone Helm	骨製頭盔
+menu	Corsair	海盜船長帽
+menu	Crown	王冠
+menu	Tiara	后冠
+menu	Sphinx Hat	人面獅身帽
+menu	Robe of Cast	創作者外袍
+menu	Ring	力量戒指
+menu	Bow Thimble	神射手套
+say	[Seiyablem]\nWell, I haven't really refined the art of Slot Addition.\nIt's so complicated that I'd be lying if I told you that I knew every factor that affected the process.\nStill, I do notice a few trends...	[世亞布連]\n老實說，我還沒把打洞技術練到爐火純青。\n這實在太複雜了，要是說我知道所有影響過程的因素，那是騙人的。\n不過，我倒是注意到一些規律……
+say	[Seiyablem]\nIn some towns, Slot addition attempts are more successful for equipment with fewer upgrades.\nIn other towns, the opposite is true.\nisn't that really peculiar?	[世亞布連]\n在某些城鎮，精煉值越低的裝備越容易打洞成功。\n在其他城鎮卻剛好相反。\n是不是很奇怪？
+say	[Seiyablem]\nOh, there's also something really important that you should know.\nIf you ask me to add a Slot to something, make sure that you don't have multiples of it in your inventory.	[世亞布連]\n喔，還有一件很重要的事你得知道。\n要我幫東西打洞時，\n物品欄裡千萬不要有好幾件同樣的東西。
+say	[Seiyablem]\nHere's an example: if you have a +7 Manteau and a normal Manteau in your inventory, then I will randomly pick one of them for my Slot Addition attempt.\nJust remember to be careful.	[世亞布連]\n舉個例子：如果你物品欄裡有+7斗篷和普通斗篷，\n我會隨機挑一件來打洞。\n記得要小心。
+say	[Seiyablem]\nAgain, ^FF0000only carry one of the equipment to which you want me to add a Slot^000000.\nAll other equipment with the same name should be placed in your Kafra Storage, got it?	[世亞布連]\n再說一次，^FF0000要打洞的裝備只能帶1件^000000。\n其他同名的裝備都要放進卡普拉倉庫，懂了嗎？
+say	[Seiyablem]\nTake it easy, adventurer.\nIf you ever want to try adding a Slot to some of your equipment, come back and let me know.\nSeeya~	[世亞布連]\n放輕鬆，冒險者。\n哪天想幫裝備打洞的話，再回來找我吧。\n再見～
+say	[Seiyablem]\nYou want to add a Slot to a {*}?\nAlright, please bring me ^FF0000{*} {*}^000000, {*}and my ^FF0000{*},000 zeny^000000 service fee.\nAh, and don't forget to bring that {*}!	[世亞布連]\n你想幫{*}打洞？\n好，請帶^FF0000{*}個{*}^000000、{*}還有^FF0000{*},000 Zeny^000000的手工費來。\n啊，別忘了帶那件{*}！
+say	[Seiyablem]	[世亞布連]
+say	I can try to add a slot now if you have the required items and zeny.\nHowever, you should know that there's a chance that I might fail.\nTherefore, I need to give you a fair warning...	如果必要的物品和Zeny都帶齊了，我現在就可以試著打洞。\n不過你要知道，我有可能會失敗。\n所以我得先好好警告你……
+say	[Seiyablem]\nIf this attempt to add a Slot to your Weapon fails, then the ^FF0000Weapon^000000, ^FF0000and any Cards compounded to it will be destroyed^000000.	[世亞布連]\n如果幫武器打洞失敗，\n^FF0000武器^000000^FF0000和鑲在上面的卡片都會損壞^000000。
+say	If you have all the required materials, my zeny service fee and the Armor, then we can go ahead with the Slot Addition attempt.\nBut before that, I must warn you of the risk.	如果必要的材料、手工費和防具都帶齊了，\n我們就可以開始打洞。\n不過在那之前，我得先警告你風險。
+say	[Seiyablem]\nIf this attempt to add a Slot to your Armor fails, then the ^FF0000Armor^000000, ^FF0000it's upgrades^000000 ^FF0000and any Cards compounded to it will be destroyed^000000.	[世亞布連]\n如果幫防具打洞失敗，\n^FF0000防具^000000、^FF0000精煉值^000000\n^FF0000和鑲在上面的卡片都會損壞^000000。
+say	Do you still want to try to add a Slot?	你還是要試著打洞嗎？
+menu	Attempt Slot Addition	嘗試打洞
+say	[Seiyablem]\nAlright then, let the work begin!\nYou'd better pray for a successful result.	[世亞布連]\n好，那就開工吧！\n你最好祈禱能成功。
+say	[Seiyablem]\nGreat, it seems to be successful.\nIt looks pretty well done. Congratulations!	[世亞布連]\n太好了，看來成功了。\n做得相當漂亮。恭喜你！
+say	[Seiyablem]\nSee you again, buddy!	[世亞布連]\n再見啦，朋友！
+say	[Seiyablem]\nWah! ...I am so sorry, it failed.\nHowever, I am completely innocent.\nThis is your luck, and it is destined by god, okay?\nDon't be so disappointed, and try next time.	[世亞布連]\n哇！……真的很抱歉，失敗了。\n不過這完全不是我的錯。\n這是你的運氣，是老天註定的，好嗎？\n別太失望，下次再試試吧。
+say	[Seiyablem]\nI wish you good luck next time!	[世亞布連]\n祝你下次好運！
+say	[Seiyablem]\nI'd like to go ahead with this Slot Addition attempt, but you're missing a few things.\nYou sure that you have the equipment, required materials and the zeny?	[世亞布連]\n我是很想幫你打洞，可是你少了些東西。\n你確定裝備、必要的材料和Zeny都帶齊了嗎？
+say	[Seiyablem]\nNeed some time to think about it, huh?\nAlright, I can understand.\nJust remember that life's no fun if you're always playing it safe~	[世亞布連]\n需要時間考慮是吧？\n好，我能理解。\n不過要記得，人生總是求穩就太無趣了～
+say	[Young Man]\nI'm considering becoming a Slotting Engineer.\nIt's a new field where you can add Slots to equipment, and it'd be cool if I can work in such a lucrative career.	[青年]\n我在考慮要不要當打洞技師。\n這是能幫裝備打洞的新領域，\n要是能做這麼賺錢的工作就太酷了。
+say	[Young Man]\nThere's a huge element of luck involved in successfully adding Slots from what I can understand.\nYou fail sometimes, but if you're super lucky, you can add two Slots.\nCrazy. Huh?	[青年]\n據我所知，打洞能不能成功，運氣占了很大的成分。\n有時候會失敗，但如果超級幸運，還能打出兩個洞。\n很誇張吧？
+say	[Young Man]\nBut don't get too excited.\nOnly certain equipment can handle the addition of two extra Slots.\nThere's so much more I have to learn before I can even be an apprentice...	[青年]\n不過也別太興奮。\n只有特定的裝備才能多打兩個洞。\n在當上學徒之前，我要學的東西還多著呢……
+say	[Leablem]\nGood day. My name is Leablem,\nand I'm a technician that specializes in\nadding slots to weapons and armors.\nIt can be very hard sometimes, but I like\nwhat I do, and take pride in it.	[雷亞布連]\n你好。我叫雷亞布連，\n是專門幫武器和防具打洞的技師。\n這工作有時候很難，\n但我喜歡我做的事，也以此為傲。
+say	[Leablem]\nI've learned most of the things from my brother, Seyablem,\nbut I think I still have a lot to learn.\nSo please understand my slotting services are limited,\nunlike my brother Seyablem.	[雷亞布連]\n我大部分的本事都是跟哥哥世亞布連學的，\n不過我覺得自己要學的還很多。\n所以請見諒，我的打洞服務比較有限，\n不像我哥哥世亞布連那樣。
+say	[Leablem]\nMy brother wasn't so happy to teach me\nhis skills because he was worried that his skills\nwouldn't be unique anymore. He did, however, his best\nto teach me.	[雷亞布連]\n我哥哥本來不太想教我，\n因為他擔心自己的技術就不再獨一無二了。\n不過他還是盡全力教我了。
+say	[Leablem]\nThanks to him, I've learned lots of things.\nI'm not very confident\nin trying many different things,\nbut I'll do what\nI can do for now.	[雷亞布連]\n多虧了他，我學到了很多。\n雖然我對嘗試各種不同的東西還沒什麼信心，\n但我會先做好我能做的。
+say	[Leablem]\nIn fact, there's one thing\nthat my brother doesn't want me to do.\nI don't want to upset him, so...let's just skip that part.\nI'll say no more about it!	[雷亞布連]\n其實，有一件事我哥哥不希望我做。\n我不想惹他生氣，所以……那部分就跳過吧。\n我不會再多說了！
+say	[Leablem]\nAnyways, do you have any equipment\nwhich you'd like to add to the slots?\nMy service charge, the materials,\nand the success chance all depend on\nthe specific item I'm working on.	[雷亞布連]\n總之，你有想打洞的裝備嗎？\n手工費、材料和成功率，\n都要看我處理的是什麼物品。
+menu	About that thing you skipped	關於你跳過的那件事
+menu	More information	更多說明
+say	[Leablem]\nWeapon, you said? Sure, no problem.\nWeapons are divided into 4 different class\ndepending on the work difficulty.\nC class is the easiest one, and S class is the hardest one.\nWhich class would you like to try?	[雷亞布連]\n你說武器？好，沒問題。\n武器依作業難度分成4個等級。\nC級最簡單，S級最難。\n你想試哪一級？
+menu	C	C
+menu	B	B
+menu	A	A
+menu	S	S
+say	[Leablem]\nC class, I see.\nSo, what kind of weapon do you have?	[雷亞布連]\nC級，我知道了。\n那麼，你有什麼武器？
+menu	Book of Mother Earth	地靈之書
+menu	Book of Billows	水靈之書
+menu	Book of Gust of Wind	風靈之書
+menu	Book of the Blazing Sun	火靈之書
+say	[Leablem]\nYou have chosen average B class.\nSo, what kind of weapon do you have?	[雷亞布連]\n你選了一般難度的B級。\n那麼，你有什麼武器？
+menu	Orcish Axe	獸人斧
+menu	Scimiter	彎刀
+menu	Spike	闇盲之錘
+say	[Leablem]\nA class? You seem to want little too much. But, no problem.\nSo, what kind of weapon do you have?	[雷亞布連]\nA級？你好像有點太貪心了。不過沒問題。\n那麼，你有什麼武器？
+menu	Dragon Killer	天龍短劍
+menu	Katar of Quaking	刺藤拳刃
+menu	Katar of Frozen Icicle	冰靈拳刃
+menu	Katar of Piercing Wind	風靈拳刃
+menu	Golden Mace	黃金之錘
+menu	Oriental Lute	琵琶
+menu	Queen's Whip	女王的鞭子
+menu	Spectral Spear	妖怪的槍
+menu	Gae Bolg	加野矛
+menu	Schweizersabel	風靈之劍
+say	[Leablem]\nHuh, S Class?! Oh my god, are you serious?*Tremble*\nSo...which S class weapon would you like to make a slot?!	[雷亞布連]\n咦，S級？！我的天，你是認真的嗎？＊發抖＊\n那……你想幫哪件S級武器打洞？！
+menu	Mailbreaker	破甲短劍
+menu	Dragon Slayer	龍牙劍
+menu	Swordbreaker	削刃短劍
+menu	Assasin Dagger	妖短劍 泣神怨
+menu	Grand Cross	聖錘 十字星
+menu	Executioner	死神之劍 行刑者
+say	[Leablem]\nArmor, you said? Sure, no problem.\nArmors are divided into 4 different class\ndepending on the work difficulty.\nC class is the easiest one, and S class is the hardest one.\nWhich class would you like to try?	[雷亞布連]\n你說防具？好，沒問題。\n防具依作業難度分成4個等級。\nC級最簡單，S級最難。\n你想試哪一級？
+say	[Leablem]\nC class, I see.\nSo, what kind of armor do you have?	[雷亞布連]\nC級，我知道了。\n那麼，你有什麼防具？
+menu	Sunflower	向日葵頭飾
+menu	Ph.D Hat	學士帽
+menu	Big Ribbon	紅蝶髮帶
+say	[Leablem]\nYou have chosen average B class.\nSo, what kind of armor do you have?	[雷亞布連]\n你選了一般難度的B級。\n那麼，你有什麼防具？
+menu	Skull Ring	骷髏戒指
+menu	High Heels	抗魔鞋
+say	[Leablem]\nA class? You seem to want little too much. But, no problem.\nSo, what kind of armor do you have?	[雷亞布連]\nA級？你好像有點太貪心了。不過沒問題。\n那麼，你有什麼防具？
+menu	Pirate Bandana	海盜頭巾
+menu	Black Leather Boots	黑色皮革長靴
+say	[Leablem]\nHuh, S Class?! Oh my god, are you serious?*Tremble*\nSo...which S class armor would you like to make a slot?!	[雷亞布連]\n咦，S級？！我的天，你是認真的嗎？＊發抖＊\n那……你想幫哪件S級防具打洞？！
+menu	Mage Coat	魔法外套
+menu	Holy Robe	天衣 月舞
+menu	Sacred Mission	大天使之盾
+menu	Undershirt	襯衫
+menu	Pantie	三角褲
+say	[Leablem]\nOh, it's nothing special, but he thinks\nit's not something for humans to mess with. \nI don't want to upset my brother,\nso I'd better forget about it.	[雷亞布連]\n喔，其實也沒什麼特別的，\n只是他覺得那不是凡人該碰的東西。\n我不想惹哥哥生氣，\n所以最好還是忘了吧。
+say	[Leablem]\n...That service itself has a very high success chance,\nbut requires a lot of materials and a high-rate service charge.\nI highly doubt that anyone would actually want to use\nthe service, even if I did open it.	[雷亞布連]\n……那項服務本身的成功率很高，\n可是需要大量材料和很高的手工費。\n就算我真的開放了，\n我也很懷疑會有人真的想用。
+say	[Leablem]\n...Ummm...	[雷亞布連]\n……呃……
+say	[Leablem]\n.............	[雷亞布連]\n…………
+say	[Leablem]\nYou seem interested in using that service.\nIf you want, I can at least tell you about it.\nBut you must promise to keep this a secret.\nIf my brother finds out what I'm about to tell you,\nhe's gonna give me a beating!	[雷亞布連]\n你好像對那項服務很有興趣。\n如果你想，我至少可以跟你說明一下。\n不過你得答應我要保密。\n要是我哥哥發現我跟你說了，\n他會揍我的！
+say	[Leablem]\nThis special service has a 90% success chance,\nbut requires 2 Gold and 2 hundred million zeny:\nI can add slots to the Hat of the Sun God.	[雷亞布連]\n這項特別服務的成功率是90%，\n不過需要2個黃金和2億Zeny：\n我可以幫太陽神頭盔打洞。
+say	[Leablem]\nMy brother said that, even since ancient times, it's forbidden to modify that hat.\nBut I believe humans are too curious not to\nexperiment, especially when it's forbidden.\nI just don't want my brother to yell at me. That's all.	[雷亞布連]\n我哥哥說，自古以來就禁止改造那頂頭盔。\n但我相信人類的好奇心太強了，\n越是禁止就越想試試看。\n我只是不想被哥哥罵而已，就這樣。
+menu	Use the Service	使用這項服務
+say	[Leablem]\n.................	[雷亞布連]\n…………
+say	[Leablem]\n...Wh... What? No!\nGiving me that dirty look\nwon't make me do it!\nNo, I said no! No is no! No!	[雷亞布連]\n……什……什麼？不行！\n用那種眼神看我，\n我也不會答應的！\n不行，我說不行！不行就是不行！不行！
+say	[Leablem]\nNo, I won't! No!	[雷亞布連]\n不要，我不做！不行！
+say	[Leablem]\nI can't do it...	[雷亞布連]\n我沒辦法……
+say	[Leablem]\nI can't do... It...	[雷亞布連]\n我沒辦法……做……
+say	[Leablem]\nUmm...	[雷亞布連]\n呃……
+say	[Leablem]\nYou're so persistent. Okay, I'll make you an exception.\nJust don't tell anyone,\nespecially my brother. Do you promise?	[雷亞布連]\n你真是死纏爛打。好吧，我為你破例一次。\n只是別告訴任何人，\n尤其是我哥哥。你答應嗎？
+say	[Leablem]\nOkay then, please bring me\n^FF00002 Gold, 2 hundred million zeny -- the service charge --,\n^FF0000and a Hat of the Sun God.\n^FF0000You know your chance of success is 90% with this, don't you?^000000\nWe don't have time to waste,\nso let's get down to business right away.	[雷亞布連]\n好，那請帶\n^FF00002個黃金、手工費2億Zeny，\n^FF0000還有1頂太陽神頭盔來。\n^FF0000你知道這個的成功率是90%吧？^000000\n我們沒時間浪費了，\n馬上開始吧。
+say	[Leablem]\nShall we start now?\nPray to your gods for good luck.	[雷亞布連]\n現在開始吧？\n向你的神祈求好運吧。
+say	[Leablem]\nExcellent! Wow, I guess the 90% success chance is true!\nLook, the slot was added in the perfect place.\nCongratulations.	[雷亞布連]\n太好了！哇，看來90%的成功率是真的！\n你看，洞打在完美的位置上。\n恭喜你。
+say	[Leablem]\nThis is the first and last time I will do this for you.\nDon't ever tell anyone\nabout this. Okay?	[雷亞布連]\n這是我第一次、也是最後一次幫你做這件事。\n千萬別告訴任何人，好嗎？
+say	[Leablem]\nWah! Oh my god, we failed!\nMy god, I guess we had the worst kind of luck...\nWhat should we do? ...This is why\nI didn't want to do in the first place!	[雷亞布連]\n哇！我的天，失敗了！\n天哪，看來我們的運氣糟透了……\n怎麼辦？……\n所以我一開始就不想做嘛！
+say	[Leablem]\nNo, don't ever ask me to do such a risky thing again!\nBah~	[雷亞布連]\n不要，別再叫我做這麼危險的事了！\n哼～
+say	[Leablem]\nYou don't have enough materials.\nMan, why did you even ask me to try?\nI'm not going to do this again for you,\neven if you bring enough materials. Bah~	[雷亞布連]\n你的材料不夠。\n真是的，那你幹嘛還叫我試？\n就算你帶齊了材料，我也不會再幫你做了。哼～
+say	[Leablem]\nDon't ever tell anyone\nabout what I told you. Okay?	[雷亞布連]\n我跟你說的事，千萬別告訴任何人，好嗎？
+say	[Leablem]\nDo you want to know more information?\nWell, I don't think there's something\nthat you specifically need to know.\nBut I can at least give you a tip.	[雷亞布連]\n想知道更多說明嗎？\n嗯，我想也沒什麼你特別需要知道的。\n不過我至少可以給你一個建議。
+say	[Leablem]\nThe slot technicians in each town\nprovide different slotting success chances\ndepending on your equipment's upgrade level.\nI don't know if that's true,\nbut I can see the difference in each town.	[雷亞布連]\n每個城鎮的打洞技師，\n會依裝備的精煉值提供不同的成功率。\n我不知道是不是真的，\n但我看得出每個城鎮都不一樣。
+say	[Leablem]\nFor instance, a slot technician in one town\nprovides a higher success chance to\nequipment items at higher upgrade levels,\nwhile a technician in another town has higher\nsuccess at lower upgrade levels.	[雷亞布連]\n比如說，某個城鎮的打洞技師，\n對精煉值高的裝備成功率比較高，\n而另一個城鎮的技師，\n則是精煉值低的成功率比較高。
+say	[Leablem]\nWhen you fail to add a slot, the equipment\nwill become broken and disappear.\nI try my best to succeed, but\nslotting is complicated work.	[雷亞布連]\n打洞失敗的話，裝備會損壞並消失。\n我會盡全力讓它成功，\n不過打洞是很複雜的工作。
+say	[Leablem]\nOh, there's an important thing that you need to be careful about.\n^FF0000Try not to carry two identical equipment items\n^FF0000with you when you add slots.\n^FF0000Otherwise, slots may be added to one of the randomly chosen items,\n^FF0000and in the worst case, you may lose an item that is more valuable to you.^000000	[雷亞布連]\n喔，有件重要的事你得小心。\n^FF0000打洞時盡量不要帶\n^FF0000兩件一模一樣的裝備。\n^FF0000否則我會隨機挑一件來打洞，\n^FF0000最糟的情況下，你可能會失去對你更有價值的那件。^000000
+say	[Leablem]\nI hope this information will be helpful to you.\nThanks.	[雷亞布連]\n希望這些資訊對你有幫助。\n謝謝。
+say	[Leablem]\nAlright, then.	[雷亞布連]\n好吧，那就這樣。
+say	[Leablem]	[雷亞布連]
+say	{*}... Okay, then you need to bring me\n^FF0000{*},000 zeny as service charge,\n^FF0000{*}ea {*} and {*}ea {*}.\n^FF0000Of course, you need a {*}.^000000	{*}……好，那你需要帶\n^FF0000{*},000 Zeny的手工費、\n^FF0000{*}個{*}和{*}個{*}來。\n^FF0000當然，還需要1件{*}。^000000
+say	{*}? Okay, then you need to bring me\n^FF0000{*},000 zeny as service charge and {*} {*} as the requirement.\n^FF0000Of course, don't forget to bring me a {*}.\n^FF0000You should have all items.^000000	{*}？好，那你需要帶\n^FF0000{*},000 Zeny的手工費，還有必要材料{*}個{*}來。\n^FF0000當然，別忘了帶1件{*}。\n^FF0000所有物品都要帶齊。^000000
+say	[Leablem]\nDid you already bring all of them?\nFor your information, if you fail to create a slot,\nyou will lose all the item requirement as well as the target {*}.\nAlso remember, if the {*} has been upgraded, and has been inserted with a card,\nyou will lose them even if you succeed in creating a slot.	[雷亞布連]\n東西都帶齊了嗎？\n先告訴你，如果打洞失敗，\n所有材料和要打洞的{*}都會消失。\n還有要記住，如果那件{*}有精煉過或插了卡片，\n就算打洞成功，那些也都會消失。
+menu	Ask for slot creation.	請幫我打洞。
+menu	Try next time.	下次再試。
+say	[Leablem]\nAlright then, let the work begin!\nYou'd better pray for a successful result.	[雷亞布連]\n好，那就開工吧！\n你最好祈禱能成功。
+say	[Leablem]\nGreat, it seems to be successful.\nIt looks pretty well done. Congratulations!	[雷亞布連]\n太好了，看來成功了。\n做得相當漂亮。恭喜你！
+say	[Leablem]\nSee you again, buddy!	[雷亞布連]\n再見啦，朋友！
+say	[Leablem]\nWah! ...I am so sorry, it failed.\nHowever, I am completely innocent.\nThis is your luck, and it is destined by god, okay?\nDon't be so disappointed,\nand try next time.	[雷亞布連]\n哇！……真的很抱歉，失敗了。\n不過這完全不是我的錯。\n這是你的運氣，是老天註定的，好嗎？\n別太失望，下次再試試吧。
+say	[Leablem]\nAre you stupid or what? You didn't bring all of the required items!\nGo bring them quick!	[雷亞布連]\n你是笨蛋嗎？必要的物品你沒帶齊！\n快去拿來！
+say	[Leablem]\nSee you next time.	[雷亞布連]\n下次見。
+say	[Pet Enthusiast Jenny]\nOh, Hi there!\nAre you a lover of animals like I am?	[寵物愛好者 傑尼]\n喔，你好！\n你也跟我一樣喜歡動物嗎？
+say	[Pet Enthusiast Jenny]\nI know that it's really hard to keep your cute pets happy.\nAll it takes is the right kind of food.	[寵物愛好者 傑尼]\n我知道要讓可愛的寵物開心真的很不容易。\n只要有對的食物就行了。
+say	[Pet Enthusiast Jenny]\nI know that sometimes it is really hard to get the right food for your pet.	[寵物愛好者 傑尼]\n我知道有時候要幫寵物找到對的食物真的很難。
+say	[Pet Enthusiast Jenny]\nDo you have any food that you are looking for?	[寵物愛好者 傑尼]\n你有在找什麼食物嗎？
+say	[Pet Enthusiast Jenny]\nOh, you have ^ff000020 Broken Liquor Jar^000000s and ^ff00001 Alcohol^000000!\nDo you want to exchange them for\n^ff000020 Spirit Liquor^000000 for your Wanderer pet?	[寵物愛好者 傑尼]\n喔，你有^ff000020個破碎的酒缸^000000和^ff00001個酒精^000000！\n要不要幫你的邪骸浪人寵物換成^ff000020個靈魂酒^000000？
+menu	Yes, please!	好，麻煩你了！
+say	[Pet Enthusiast Jenny]\nOk here you go then.\nI hope it keeps your\ncute pet happy.	[寵物愛好者 傑尼]\n好，給你。\n希望能讓你可愛的寵物開心。
+say	[Pet Enthusiast Jenny]\nHehe, well just let me know if you change your mind.	[寵物愛好者 傑尼]\n嘿嘿，改變主意的話再跟我說喔。
+say	[Pet Enthusiast Jenny]\nActually, right now I can help you get Spirit Liquor for Wanderer pets.	[寵物愛好者 傑尼]\n其實，我現在可以幫你取得邪骸浪人寵物要吃的靈魂酒。
+say	[Pet Enthusiast Jenny]\nAll you have to do is bring me ^FF0000 20 Broken Liquor Jars^000000 and ^FF0000 1 Alcohol^000000.\nI can give you ^FF0000 20 Spirit Liquor^000000 for that.	[寵物愛好者 傑尼]\n你只要帶^FF000020個破碎的酒缸^000000和^FF00001個酒精^000000來，\n我就能給你^FF000020個靈魂酒^000000。
+say	You can get the Broken Liquor Jars from Tengu monsters in Amatsu dungeon.	破碎的酒缸可以從天津地下城的天狗身上取得。

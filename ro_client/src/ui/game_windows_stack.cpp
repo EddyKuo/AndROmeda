@@ -1,0 +1,51 @@
+// ui-finish (docs/ro-client-features/ui-finish.md §1): GameWindows' groups in
+// the one window stack (window_stack.hpp): its own panels as "game_windows",
+// each drawing module under its module name.
+#include "ui/game_windows.hpp"
+#include "ui/window_stack.hpp"
+
+#include <algorithm>
+
+std::vector<std::string> GameWindows::layer_keys() {
+    // GameWindows::draw: the panels, then module_order().draw (later on top).
+    std::vector<std::string> keys{"game_windows"};
+    for (const auto* module : client::module_order().draw) keys.emplace_back(module->name());
+    return keys;
+}
+
+bool GameWindows::owns_layer(std::string_view key) {
+    if (key == "game_windows") return true;
+    return std::ranges::any_of(client::module_order().draw,
+                               [&](const client::ClientModule* module) { return module->name() == key; });
+}
+
+bool GameWindows::layer_contains(std::string_view key, float x, float y) const {
+    if (key == "game_windows") {
+        for (int id = 0; id < count; ++id) {
+            if (const_cast<GameWindows*>(this)->panel(id).contains(x, y)) return true;
+        }
+        return false;
+    }
+    // The cash shop / roulette buttons are drawn under every window
+    // (draw_under), so they are not part of shop_enchant's group.
+    if (key == "shop_enchant") return shop_enchant.contains(x, y);
+    for (const auto* module : client::module_order().draw) {
+        if (module->name() == key) return module->contains(*this, x, y);
+    }
+    return false;
+}
+
+std::vector<std::string> GameWindows::layers_top_first() const {
+    std::vector<std::string> keys;
+    const auto& order = ui_stack::stack().order();
+    for (auto it = order.rbegin(); it != order.rend(); ++it) {
+        if (owns_layer(*it)) keys.push_back(*it);
+    }
+    if (keys.empty()) {
+        // No stack (tests, before ClientApp set it up): the order before
+        // ui-finish, modules first (module_order().mouse_down), then the panels.
+        for (const auto* module : client::module_order().mouse_down) keys.emplace_back(module->name());
+        keys.emplace_back("game_windows");
+    }
+    return keys;
+}

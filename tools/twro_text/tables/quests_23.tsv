@@ -1,0 +1,724 @@
+# source: rathena/npc/quests/quests_lutie.txt
+# source: rathena/npc/quests/quests_morocc.txt
+say	[Titicupe]\nHmm...?\nI, Titicupe, esteemed manager of the Toy Factory and genius inventor, has done it again! I've just created the world's most sophisticated vending machine!	[提提庫比]\n嗯……？\n我，提提庫比，玩具工廠的尊貴廠長兼天才發明家，又成功了！\n我剛做出了全世界最精密的自動販賣機！
+menu	Talk to him about the Vending Machine	問他自動販賣機的事
+menu	Items in the Vending Machine	販賣機能換的物品
+say	[Titicupe]\nCan you see the little snowman to the left side of me? Can you? If you look at his mouth closely, you'll see that it's been built quite largely. You might say, a bit too large for normal purposes...	[提提庫比]\n看到我左邊那個小雪人了嗎？看到了沒？\n仔細看它的嘴巴，就會發現做得特別大。\n可以說，大到不像一般用途……
+say	[Titicupe]\nYou see, that snowman is actually an amazing vending machine that I invented out of my blood, sweat, tears and snow.	[提提庫比]\n其實啊，那個雪人是我用血、汗、淚水和雪發明出來的神奇自動販賣機。
+say	[Titicupe]\nYou can put all sorts of things inside its mouth, and if you insert the right items, you'll get some hats in return...	[提提庫比]\n它的嘴裡什麼東西都能放，只要放對物品，就能換到帽子……
+say	[Titicupe]\nFashionable hats that you've always dreamed of wearing...! Bwahahahaha~!	[提提庫比]\n你一直夢想戴上的時髦帽子……！\n哇哈哈哈哈～！
+say	[Titicupe]\nOh, this creation of mine is so magnificent!	[提提庫比]\n喔，我的這件作品真是太偉大了！
+say	[Titicupe]\nAnd the headgears--! I... I can't contain myself!	[提提庫比]\n還有那些頭飾──！\n我……我快要按捺不住了！
+say	^3355FFToy factory manager Titicupe jumps and convulses with joy. Clearly he's insane, but it may be possible that he may be brilliant.^000000	^3355FF玩具工廠廠長提提庫比高興得又跳又抽搐。他顯然瘋了，不過說不定也是個天才。^000000
+say	[Titicupe]\nOh right! You need to know what kind of items to put into the Vending Machine to get what you want, yes? Go ahead... Ask me~	[提提庫比]\n喔對了！你得知道要放什麼物品進販賣機，才能換到想要的東西，對吧？\n儘管問我吧～
+menu	Raccoon Hat	貍貓帽
+menu	Spore Hat	魔菇帽
+menu	Wonder Nutshell	神秘的水果皮帽
+menu	Ranbow Eggshell	藍白蛋殼帽
+menu	Blush	紅暈
+menu	Chef Hat	廚師帽
+menu	Candle	蠟燭頭飾
+menu	Cake Hat	蛋糕帽
+say	[Titicupe]\nRaccoon Hat?\n1 Kitty Band\n20 Dragon Scale\n200 Tough Scalelike Stem\n300 Sea-otter Fur	[提提庫比]\n貍貓帽？\n貓耳髮圈 1個\n龍鱗 20個\n強韌鱗梗 200個\n海獺的皮革 300個
+say	[Titicupe]\nSpore Hat?\n850 Poison Spore\n300 Burnt Tree\n1 Tongue	[提提庫比]\n魔菇帽？\n毒魔菇芽孢 850個\n燃燒一半的木材 300個\n細長舌頭 1個
+say	[Titicupe]\nWonder Nutshell?\n1 Nut Shell\n500 Wing of Dragonfly	[提提庫比]\n神秘的水果皮帽？\n水果皮帽 1個\n蜻蜓的翅膀 500個
+say	[Titicupe]\nRainbow Eggshell?\n1 Egg Shell\n1 Cobaltblue Dyestuffs\n50 Claw of Desert Wolf	[提提庫比]\n藍白蛋殼帽？\n蛋殼帽 1個\n藍色染料 1個\n沙漠之狼之指甲 50個
+say	[Titicupe]\nBlush?!\nYou!\nYou know something...\nHeh heh~ Anyway\n100 Alice's Apron	[提提庫比]\n紅暈？！\n你！\n你很懂嘛……\n嘿嘿～總之\n愛麗絲的圍裙 100個
+say	[Titicupe]\nChef Hat?\n120 Piece of Cake\n1 White Dyestuffs\n330 Feather\n450 Dragon Scale	[提提庫比]\n廚師帽？\n小蛋糕 120個\n白色染料 1個\n柔毛 330個\n龍鱗 450個
+say	[Titicupe]\nCandle?\n1 Bomb Wick\n50 Matchstick\n100 Royal Jelly	[提提庫比]\n蠟燭頭飾？\n火線頭飾 1個\n火柴 50個\n蜂膠 100個
+say	[Titicupe]\nCake Hat?\n10 Candy\n5 Candy Cane\n15 Well-baked Cookie\n20 Piece Of Cake\n10 Steel	[提提庫比]\n蛋糕帽？\n糖果 10個\n柺杖糖 5個\n薑餅 15個\n小蛋糕 20個\n鋼鐵 10個
+say	[Titicupe]\nAsk me anytime. Those kinds of questions are no problem for geniuses like me!	[提提庫比]\n隨時來問我。\n這種問題對我這種天才來說根本不算什麼！
+say	[Titicupe]\nSo happy!!\nI'm a genius~!\nHo ho ho\nHo ho ho ho!	[提提庫比]\n好開心！！\n我是天才～！\n呵呵呵\n呵呵呵呵！
+say	[Titicupe]\nSometimes, I can't believe how magnificent this invention of mine is...!	[提提庫比]\n有時候連我自己都不敢相信，我的發明竟然這麼偉大……！
+say	[Titicupe]\nI...\nI love you\nMister Snowman\nVending Machine.	[提提庫比]\n我……\n我愛你\n雪人先生\n自動販賣機。
+say	^3355FFToy factory manager Titicupe begins to jump around and emit screams of unbridled ecstacy. At this point, it's not difficult to doubt his sanity, as well as his genius.	^3355FF玩具工廠廠長提提庫比開始跳來跳去，發出狂喜的尖叫。到了這個地步，很難不懷疑他的理智，連他是不是天才也很可疑。
+say	[Audi]\n^555555Exciting item vending machine. Invented by great Titicupe. Select the desired item and place required items into snowmouth receptacle.^000000	[奧迪]\n^555555令人興奮的物品自動販賣機。由偉大的提提庫比發明。請選擇想要的物品，並將所需物品放入雪人嘴巴投入口。^000000
+menu	^FF3355Notice (Must Read)^000000	^FF3355注意事項（必讀）^000000
+menu	Rainbow Eggshell	藍白蛋殼帽
+say	[Audi]\nHi~ !\nI need to tell you one important thing. This vending machine is not equipped to differentiate between special items and ordinary items.	[奧迪]\n嗨～！\n有件重要的事要告訴你。\n這台販賣機無法分辨特殊物品和一般物品。
+say	[Audi]\nSo if you use an item that has been ^FF3355upgraded, or has a card compounded to it^000000, any cards or upgrades will be lost in creating the new item.	[奧迪]\n所以如果你放入^FF3355精煉過或插了卡片^000000的物品，製作新物品時，卡片和精煉都會消失。
+say	[Audi]\nSo when you try to exchange and generate items, please put all the valuable items you won't be using into the Kafra Storage.	[奧迪]\n所以兌換物品時，請把不會用到的貴重物品先存進卡普拉倉庫。
+say	[Audi]\nPlease keep this in mind because this Vending Machine does not provide any returns, refunds or exchanges.	[奧迪]\n這台自動販賣機不提供退貨、退款或換貨，請務必記住。
+say	[Audi]\nHave a great time!\nThank you!	[奧迪]\n祝你玩得愉快！\n謝謝！
+say	^3355FFYou gingerly place the items into the snowman's mouth.^000000	^3355FF你小心翼翼地把物品放進雪人嘴裡。^000000
+say	^3355FF*Vroooooom~~*\n*Bzzzzzt*\n*choogachooga*\n*Kapang!*^000000	^3355FF＊嗡嗡嗡嗡～～＊\n＊滋滋滋＊\n＊喀啦喀啦＊\n＊砰！＊^000000
+say	[Audi]\n^555555Thank you for coming by.\nPlease come again!\nOh, and tell a friend!^000000	[奧迪]\n^555555謝謝光臨。\n歡迎再來！\n喔，還有請告訴朋友！^000000
+say	^3355FF*Vroooooom~~*\n*Bzzzzzt*\n*choogachooga*\n*Kapang!*\n*Wek Wek*^000000	^3355FF＊嗡嗡嗡嗡～～＊\n＊滋滋滋＊\n＊喀啦喀啦＊\n＊砰！＊\n＊呱呱＊^000000
+say	^555555Thank you for coming by.\nPlease come again!\nOh, and tell a friend!^000000	^555555謝謝光臨。\n歡迎再來！\n喔，還有請告訴朋友！^000000
+say	^3355FF*Vroooooom~~*\n*Bzzzzzt*\n*choogachooga*\n*Kapang!*\n*BeepBoopBeepBoop*\n*Beeeeeeoop*^000000	^3355FF＊嗡嗡嗡嗡～～＊\n＊滋滋滋＊\n＊喀啦喀啦＊\n＊砰！＊\n＊嗶啵嗶啵＊\n＊嗶──啵＊^000000
+say	^3355FF*Vroooooom~~*\n*Bzzzzzt*\n*choogachooga*\n*OoooEeeeeeee~*^000000	^3355FF＊嗡嗡嗡嗡～～＊\n＊滋滋滋＊\n＊喀啦喀啦＊\n＊嗚喔咿咿咿～＊^000000
+say	^3355FFYou gingerly place all 100 Aprons into the snowman's mouth.^000000	^3355FF你小心翼翼地把100件圍裙全放進雪人嘴裡。^000000
+say	^3355FF*Vroooooom~~*\n*Bzzzzzt*\n*choogachooga*\n*Kapang!*\n*ChoopChoop*\n*Chaaawah!*^000000	^3355FF＊嗡嗡嗡嗡～～＊\n＊滋滋滋＊\n＊喀啦喀啦＊\n＊砰！＊\n＊啾啾＊\n＊鏘哇！＊^000000
+say	[Titicupe]\nYou got Blush?! Huh. I guess you really like looking glamourous~! I bet you really appreciate my genius now, huh?	[提提庫比]\n你換了紅暈？！\n哈，看來你真的很喜歡打扮得美美的～！\n現在總算懂得欣賞我的天才了吧？
+say	^3355FF*Vroooooom~~*\n*Bzzzzzt*\n*choogachooga*\n*Kapang!*\n*Muuuuuuugeeee*^000000	^3355FF＊嗡嗡嗡嗡～～＊\n＊滋滋滋＊\n＊喀啦喀啦＊\n＊砰！＊\n＊咕嗚嗚嗚嗚嘰──＊^000000
+say	[Audi]\n^555555Please...\nInsert...\nItems.^000000	[奧迪]\n^555555請……\n投入……\n物品。^000000
+say	[Audi]\n^555555Error Error!\nIncorrect items!^000000	[奧迪]\n^555555錯誤、錯誤！\n物品不正確！^000000
+say	[Titicupe]\nI...\nI guess a lot of people would do anything to get their hands on some Blush.	[提提庫比]\n我……\n我猜很多人為了弄到紅暈，什麼事都做得出來。
+say	[William]\nWelcome to\nMacMillan's ^3355FFPost^000000 Workshop.	[威廉]\n歡迎光臨\n麥克米倫^3355FF標誌^000000工坊。
+say	[William]\nMy family, the MacMillan Clan, has been producing Professional Traffic Signal Posts for more than 250 years. Nowadays, we are booking Special Orders for our unique ornament, ^3355FFStop Post^000000.	[威廉]\n我們麥克米倫家族製作專業交通號誌標誌已經超過250年了。\n最近我們正在接受獨家飾品^3355FF停止標誌頭飾^000000的特別訂單。
+menu	Could I order one ^3355FFStop Post^000000?	我可以訂一個^3355FF停止標誌頭飾^000000嗎？
+menu	Nah...	算了……
+say	[William]\nThis unique ornament, ^3355FFStop Post^000000, is a traffic signal on the road, and doubles as a hair ornament! This, we solemnly promise on the strength of a 100-year guarantee.	[威廉]\n這款獨家飾品^3355FF停止標誌頭飾^000000，既是路上的交通號誌，也能當髮飾！\n這點我們以100年保固鄭重保證。
+say	[William]\nTo produce a ^3355FFStop Post^000000, we need ^3355FF91100 Zeny^000000, ^3355FF50 Trunk^000000 and ^3355FF1 Black Dyestuffs^000000.	[威廉]\n製作一個^3355FF停止標誌頭飾^000000，需要^3355FF91100 Zeny^000000、^3355FF瑪哪樹枝 50個^000000和^3355FF黑色染料 1個^000000。
+say	[William]\nHere you are~!\nThis ^3355FFStop Post^000000 has\nbeen especially made\njust for you!\nThank you for stopping by!\n...Get the joke?	[威廉]\n來，給你～！\n這個^3355FF停止標誌頭飾^000000是特別為你打造的！\n謝謝你停下腳步光臨！\n……懂這個笑點嗎？
+say	[William]\nSo...\nWhen you get those items, swing on by and we'll give you a Stop Post.	[威廉]\n那麼……\n等你把那些物品湊齊，再過來一趟，我們就給你停止標誌頭飾。
+say	[William]\nAnyway, thank you for coming by 'MacMillan's Workshop.' But think about buying something next time, will ya?	[威廉]\n總之，謝謝你光臨「麥克米倫工坊」。\n不過下次考慮買點東西好嗎？
+say	[Marius]\nHowdy, new customer!!\nI know what you're gonna talk about. You want the Magic Glasses from me, riiiiight?	[馬留斯]\n嗨，新客人！！\n我知道你要說什麼。\n你想跟我要魔法眼鏡，對～不～對？
+menu	Ignore him	不理他
+say	[Marius]\nHmm~!\nWell, the official name for them is ^3355FFBinoculars^000000! An optical device that works like a pair of field glasses, they're designed for simultaneous use by both eyes!	[馬留斯]\n嗯～！\n其實它的正式名稱是^3355FF望遠鏡^000000！\n一種像雙筒野戰鏡的光學儀器，設計成兩眼同時使用！
+say	[Marius]\nThey're made up of two small telescopes joined with a single focusing device. You can arrange the lenses to produce stereoscopic vision.	[馬留斯]\n它由兩支小望遠鏡和一個對焦裝置組成。\n調整鏡片就能產生立體視覺。
+say	[Marius]\nSo?\nAin't that\nsomething, huh?\nMuhahahahahaha!\n. . . . .	[馬留斯]\n怎樣？\n很厲害吧？\n嗯哈哈哈哈哈哈！\n．．．．．
+say	[Marius]\nHm? You don't seem to\nbelieve what I just said?\nOh c'mon, jerk. It's real!!	[馬留斯]\n嗯？你好像不相信我說的話？\n拜託喔，混蛋。這是真的啦！！
+say	[Marius]\nI will let you\nknow the items I need...\n1 ^3355FFGeek Glasses^000000! 100 ^3355FFSteel^000000!\nAnd ^3355FF50000 Zeny^000000!	[馬留斯]\n我告訴你需要哪些物品……\n^3355FF旋轉眼鏡^000000 1個！^3355FF鋼鐵^000000 100個！\n還有^3355FF50000 Zeny^000000！
+say	[Marius]\nPerfect, perfect !\nNow my masterpiece will be complete!\nMuhahahaha !	[馬留斯]\n完美，完美！\n這下我的傑作就要完成了！\n嗯哈哈哈哈！
+say	[Marius]\nHere you are!\nBinoculars !	[馬留斯]\n來，給你！\n望遠鏡！
+say	[Marius]\nJust remember...\nDon't peep at something you shouldn't look at. Well, at least try not to.	[馬留斯]\n只是要記住……\n不該看的東西別偷看。\n嗯，至少盡量別看。
+say	[Marius]\nArgggghhhhhhh!!\nYou didn't bring\nenough items!!!!\nHow dare you\ndisgrace me!!!\nBaaaadddd !!	[馬留斯]\n啊啊啊啊啊啊！！\n你帶來的物品不夠！！！！\n竟敢這樣羞辱我！！！\n壞～透～了！！
+say	[Marius]\nHey you~!\nNow you're in front of Marius, an Alchemist among Alchemists. Ignoring me, eh? Come on, I'll beat your ass!	[馬留斯]\n喂，你～！\n站在你面前的可是鍊金術師中的鍊金術師馬留斯。\n竟敢無視我？來啊，我揍扁你！
+say	[{*}]\nExcuse me, but may I ask\nyou a question?	[{*}]\n不好意思，可以問你一個問題嗎？
+say	[Yunia]\nEh? Oh, I'm sorry, I was\nso busy reading this book!\nSo, uh, what exactly did\nyou want to ask me?	[尤妮亞]\n咦？啊，抱歉，我剛剛看書看得太入迷了！\n那個，你想問我什麼？
+menu	What are you reading?	你在看什麼？
+say	[Yunia]\nAh! This is one of the best sellers of Joshua Vansei's.\nThe main character is a writer, and it's so touching that this guy writes a story of his mistress...	[尤妮亞]\n啊！這是約書亞．范賽的暢銷書之一。\n主角是個作家，他寫下自己情人的故事，真的好感人……
+say	[Yunia]\nOh.. I can't wait to see Hoein Special..\nAnd this, you could have a look if you want to.	[尤妮亞]\n喔……好想快點看到「霍恩特別篇」……\n還有這本，你想看的話可以借你看看。
+say	[{*}]\nOh, now, I shouldn't.\nLooks like the cover's rounded with a red strap,\nwhich..I really think is for adults only.\nex..cuse me~!	[{*}]\n喔，不了，我還是別看好了。\n封面好像綁著紅色帶子，\n我想……這應該是限制級的吧。\n失……失陪了～！
+say	[Sephit]\nI've always believed in Satan..\nHaah... Guess it's good to be living, after all.	[賽菲特]\n我一直相信撒旦的存在……\n哈啊……看來活著還是好事。
+say	[Sephit]\nWho would've thought to actually see the Satan while alive.....?	[賽菲特]\n誰想得到，活著的時候竟然真的能見到撒旦……？
+say	[Girl]\nOh, the world.. the world is doomed..\n-sobbing-\nNothing seems to be working now..	[少女]\n喔，世界……世界要毀滅了……\n─嗚咽─\n現在好像什麼都不對勁了……
+say	[{*}]\n....Tsk..tsk...\nGood heavens.. I can't believe this young girl's drinking with sadness....	[{*}]\n……嘖……嘖……\n天啊……真不敢相信這麼年輕的女孩在借酒澆愁……
+say	[Continental Guard]\nNo commoners are allowed in the area beyond this point.\nThis place is extremely dangerous so you are restricted from entering.	[洲際衛隊警備兵]\n此處以後禁止一般民眾進入。\n這裡非常危險，限制進入。
+menu	Cancel Conversation	結束對話
+menu	Ask What Happened	詢問發生什麼事
+say	[Continental Guard]\nDidn't you know? Satan Morocc has resurrected and broke out of Morocc Village where he was confined.	[洲際衛隊警備兵]\n你不知道嗎？魔王夢羅克復活了，還衝破了封印他的夢羅克村。
+say	[Continental Guard]\nHis resurrection has caused irreparable damage to the village and to the desert around it, and now he has moved to the Sograt Desert.	[洲際衛隊警備兵]\n他的復活對村子和周圍的沙漠造成了無法挽回的破壞，現在他已經移動到蘇克拉特沙漠。
+say	[Continental Guard]\nWe are here to carry out the orders of the Prontera Kingdom by preventing commoners, aside from the members of the Morocc Subjugation, from accessing the area.	[洲際衛隊警備兵]\n我們奉普隆德拉王國的命令駐守在此，除了夢羅克討伐隊的成員以外，禁止一般民眾進入這個區域。
+say	[Continental Guard]\nIf you'd like to know more information, I suggest that you speak to the Continental Guard in charge of the accident site in Morocc Village.	[洲際衛隊警備兵]\n想知道更多的話，建議你去找夢羅克村事故現場負責的洲際衛隊。
+menu	Ask About Guard's Location	詢問警備兵的位置
+say	[Continental Guard]\nThe guard that you want to talk to is at a camp built in the center of Morocc Village.	[洲際衛隊警備兵]\n你要找的警備兵在夢羅克村中央搭建的營地。
+say	[Continental Guard]\nIf you'd like, I can send you there directly.	[洲際衛隊警備兵]\n願意的話，我可以直接送你過去。
+menu	Please do.	麻煩你了。
+say	[Continental Guard]\nI see. Well then, for your safety, please leave this dangerous area as soon as possible.	[洲際衛隊警備兵]\n我明白了。\n那麼為了你的安全，請盡快離開這個危險區域。
+say	[Continental Guard]\nGreat. I'll send you to Morocc Village's accident site shortly.	[洲際衛隊警備兵]\n好的。\n我馬上送你到夢羅克村的事故現場。
+menu	Enter the Field to Investigate	進入原野調查
+menu	Move to Morocc's Accident Site	移動到夢羅克事故現場
+say	[Continental Guard]\n......	[洲際衛隊警備兵]\n……
+say	[Continental Guard]\nYes, I've confirmed that you're a member of the Continental Guards. I wish you good luck in accomplishing your mission.	[洲際衛隊警備兵]\n好，已確認你是洲際衛隊的成員。\n祝你順利完成任務。
+say	[Continental Guard]\nI'll send you to the field shortly. Please use the warp at the field entrance to come back to this area.	[洲際衛隊警備兵]\n我馬上送你到原野。\n要回到這裡，請使用原野入口的傳送點。
+say	[Continental Guard]\nWelcome, members of the Continental Guards. I have a special order from Chief Balrog for you, so let me read it for you.	[洲際衛隊警備兵]\n歡迎，洲際衛隊的各位。\n巴爾洛格隊長給你們下了一道特別命令，我來唸給你們聽。
+say	[Continental Guard]\n'Due to the dangers of this area, I hereby prohibit members of the Continental Guard to investigate the area alone. You must organize a party of at least 2 members to carry out your missions from now on.'	[洲際衛隊警備兵]\n「此區域十分危險，即日起禁止洲際衛隊成員單獨調查。\n往後執行任務時，必須組成至少2人的隊伍。」
+say	[Continental Guard]\n...You understand that, right? Please go back to the site, and come back in a party of at least 2 members. Thank you.	[洲際衛隊警備兵]\n……你明白了吧？\n請先回到現場，組成至少2人的隊伍後再來。謝謝。
+say	[Continental Guard]\nOnly members of the Continental Guards with Continental Guard Certificates are allowed to proceed beyond this point.	[洲際衛隊警備兵]\n只有持有洲際衛隊證明書的洲際衛隊成員，才能進入此處以後的區域。
+say	[Continental Guard]\nWe've received orders from Headquarters to block access to this area since an unusual space-time phenomenon has been detected from the Morocc field.	[洲際衛隊警備兵]\n夢羅克原野偵測到異常的時空現象，我們接到總部命令封鎖此區域。
+say	[Continental Guard]\nWe need to wait until the phenomenon is over, and then we'll let you proceed with your investigation.	[洲際衛隊警備兵]\n我們得等現象結束，才能讓你繼續調查。
+say	[Continental Guard]\nAh, you're an adventurer working for the Continental Guard. Nice to meet you. Feel free to ask me if you need my assistance.	[洲際衛隊警備兵]\n啊，你是替洲際衛隊工作的冒險家吧。\n幸會。需要幫忙的話儘管開口。
+menu	Enter the First Field to Investigate	進入第一原野調查
+menu	Enter the Second Field to Investigate	進入第二原野調查
+menu	Return to Morocc's Accident Site	回到夢羅克事故現場
+say	[Continental Guard]\n...So please go back to the site, and come back in a party of at least 2 members. Thank you.	[洲際衛隊警備兵]\n……所以請先回到現場，組成至少2人的隊伍後再來。謝謝。
+say	[Continental Guard Messenger]\nGood day, {*}. We don't have the luxury of time in this dire situation so I'll try to make this quick.	[洲際衛隊傳令兵]\n你好，{*}。\n現在情況危急，沒有多餘的時間，我就長話短說。
+say	[Continental Guard Messenger]\nI'm a messenger dispatched here to {*} from the Morocc Continental Guard Headquarters. My duty is to deliver this important message to as many renowned adventurers as I can. I'm glad that I was finally able to find you, {*}.	[洲際衛隊傳令兵]\n我是從夢羅克洲際衛隊總部被派到{*}的傳令兵。\n我的任務是把這個重要消息傳達給越多知名冒險家越好。\n真高興終於找到你了，{*}。
+menu	Morocc Continental Guard Headquarters?	夢羅克洲際衛隊總部？
+say	[Continental Guard Messenger]\nTime's running out, so I can only give you a brief explanation.	[洲際衛隊傳令兵]\n時間不多，我只能簡單說明。
+say	[Continental Guard Messenger]\nSatan Morocc, the heinous demon imprisoned deep in Morocc's underground for centuries, has resurrected and broken free.	[洲際衛隊傳令兵]\n被囚禁在夢羅克地底深處數百年的邪惡魔王夢羅克，已經復活並逃脫了。
+say	[Continental Guard Messenger]\nThe revival of Satan Morocc has completely devastated Morocc Village and the area surrounding it.	[洲際衛隊傳令兵]\n魔王夢羅克的復活，讓夢羅克村和周邊地區徹底毀滅。
+say	[Continental Guard Messenger]\nAll of the death and suffering... Anywhere else must seem like heaven compared to what's happening in and around Morocc.	[洲際衛隊傳令兵]\n到處都是死亡與苦難……\n跟夢羅克一帶發生的事比起來，其他地方簡直就像天堂。
+say	[Continental Guard Messenger]\nThe Morocc Continental Guard was immediately organized to fight Satan Morocc and bring relief to this dire situation. I'm here to inform everyone in the Rune-Midgarts Kingdom about this catastrophe.	[洲際衛隊傳令兵]\n為了對抗魔王夢羅克、救援這場危機，夢羅克洲際衛隊立刻成立了。\n我來這裡，是要把這場災難告訴盧恩-米德加茲王國的所有人。
+say	[Continental Guard Messenger]\nWe need your help, {*}. We need reputable adventurers like you to seal away Satan Morocc once again.	[洲際衛隊傳令兵]\n我們需要你的幫助，{*}。\n需要像你這樣有名望的冒險家，再次封印魔王夢羅克。
+say	[Continental Guard Messenger]\nFor more information, please speak to the captain of the Morocc Continental Guard. He is waiting for you, {*}.	[洲際衛隊傳令兵]\n想知道更多，請去找夢羅克洲際衛隊的隊長。\n他正在等你，{*}。
+say	[Continental Guard Messenger]\nThe Continental Guard Headquarters is located near the center palace of Morocc, so please go speak to the chief as soon as you can.	[洲際衛隊傳令兵]\n洲際衛隊總部就在夢羅克中央宮殿附近，請盡快去找隊長談談。
+say	[Continental Guard Messenger]\nI'm a messenger from the Morocc Continental Guards Headquarters, and I've come here to {*} with an urgent message for everyone here in Rune-Midgarts Kingdom.	[洲際衛隊傳令兵]\n我是夢羅克洲際衛隊總部的傳令兵，帶著緊急消息來到{*}，要告訴盧恩-米德加茲王國的每一個人。
+say	[Continental Guard Messenger]\nPart of my duty is to help recruit adventurers from around the world to help drive Satan Morocc back into confinement. It won't be easy, but he was defeated once before. Satan Morocc can be sealed away again.	[洲際衛隊傳令兵]\n我的任務之一，是從世界各地招募冒險家，協助把魔王夢羅克再次封印。\n這不容易，但他曾經被打敗過一次。\n魔王夢羅克一定能再次被封印。
+say	[Continental Guard Messenger]\nAt least 70% of Morocc Village was destroyed by the fallout of Satan Morocc's resurrection.	[洲際衛隊傳令兵]\n魔王夢羅克復活的餘波，摧毀了夢羅克村至少70%的地方。
+say	[Continental Guard Messenger]\nThe desert around Morocc has also turned into a land of death after it was claimed by Satan Morocc and his powerful doppelgangers and underlings.\nSo heed my warning, stay away from the Morocc area unless you're on a mission organized by the Morocc Continental Guard.	[洲際衛隊傳令兵]\n夢羅克周圍的沙漠被魔王夢羅克和他強大的分身與手下佔據後，也變成了死亡之地。\n所以聽我的警告，除非是夢羅克洲際衛隊安排的任務，否則別靠近夢羅克一帶。
+say	[Continental Guard Messenger]\nAre you... {*}?\nAh, very well. I have an extremely important message for you.	[洲際衛隊傳令兵]\n你是……{*}嗎？\n啊，太好了。我有非常重要的消息要告訴你。
+say	[Continental Guard Messenger]\nThe situation is urgent, so please listen to me carefully.	[洲際衛隊傳令兵]\n情況緊急，請仔細聽我說。
+say	[Continental Guard Official]\nOn behalf of the Continental Guard, I thank you for your efforts. Now, let me see if I've received any news from Headquarters that you should know...	[洲際衛隊行政官]\n我代表洲際衛隊感謝你的努力。\n我來看看總部有沒有傳來你該知道的消息……
+say	[Continental Guard Official]\nHmm...	[洲際衛隊行政官]\n嗯……
+say	[Continental Guard Official]\nNothing yet. Please carry on with your current mission. Once again, thank you.	[洲際衛隊行政官]\n目前還沒有。\n請繼續執行你現在的任務。再次感謝你。
+say	[Continental Guard Official]\nWelcome to the Morocc Subjugation Information Center. How may I help you?	[洲際衛隊行政官]\n歡迎來到夢羅克討伐服務處。\n有什麼需要幫忙的嗎？
+menu	What is this place for?	這裡是做什麼的？
+menu	I'm here to volunteer.	我是來志願參加的。
+menu	Tell me about the village situation.	請告訴我村子的情況。
+say	[Continental Guard Official]\nI'm stationed here to assist adventurers who wish to volunteer and help the Continental Guard fight Satan Morocc.	[洲際衛隊行政官]\n我駐守在這裡，協助想志願幫助洲際衛隊對抗魔王夢羅克的冒險家。
+say	[Continental Guard Official]\nI am sure you are already aware that Satan Morocc's revival threatens the peace of the Rune-Midgarts kingdom, and if Satan Morocc is allowed to roam free, it will devour the entire world.	[洲際衛隊行政官]\n相信你已經知道，魔王夢羅克的復活威脅著盧恩-米德加茲王國的和平。\n要是放任魔王夢羅克四處橫行，整個世界都會被他吞噬。
+say	[Continental Guard Official]\nThe Continental Guard is currently planning an array of countermeasures to suppress Satan Morocc under the order of the kingdom.	[洲際衛隊行政官]\n洲際衛隊目前正奉王國之命，籌劃各種壓制魔王夢羅克的對策。
+say	[Continental Guard Official]\nIf you have been invited by our messenger, or are confident in your skills, we encourage you to volunteer for the Continental Guards and bring peace back to this continent.	[洲際衛隊行政官]\n如果你受到我們傳令兵的邀請，或對自己的實力有信心，歡迎志願加入洲際衛隊，讓這片大陸重回和平。
+say	[Continental Guard Official]\nWelcome, {*}. I've been waiting for you. I assume our messenger informed you of our situation.	[洲際衛隊行政官]\n歡迎，{*}。我一直在等你。\n想必我們的傳令兵已經告訴你現在的情況了。
+say	[Continental Guard Official]\nLet me process your application immediately. Please wait.	[洲際衛隊行政官]\n我馬上處理你的申請。請稍候。
+say	[Continental Guard Official]\nNow please go speak to Chief Balrog of the Continental Guard. You can find him in the center.	[洲際衛隊行政官]\n現在請去找洲際衛隊的巴爾洛格隊長。\n他就在中央。
+say	[Continental Guard Official]\nI applaud you for your courage, but you will need more than just courage to help us.	[洲際衛隊行政官]\n我很佩服你的勇氣，但要幫我們，光有勇氣是不夠的。
+say	[Continental Guard Official]\nSatan Morocc is most powerful evil that exists in the mortal world. Snuffing out your life would be so trivial to him.	[洲際衛隊行政官]\n魔王夢羅克是人間最強大的邪惡存在。\n要奪走你的性命，對他來說根本不值一提。
+say	[Continental Guard Official]\nI strongly recommend that you just think about your own safety for now. When the final battle comes, I am sure that no place will be safe.	[洲際衛隊行政官]\n我強烈建議你現在先顧好自己的安全。\n等到最終決戰來臨時，我相信沒有任何地方是安全的。
+say	[Continental Guard Official]\nAs you can see, the situation can't be worse. The village and the surrounding area were irreparably damaged by Satan Morocc's resurrection.	[洲際衛隊行政官]\n如你所見，情況已經糟到不能再糟。\n魔王夢羅克的復活，讓村子和周邊地區受到無法挽回的破壞。
+say	[Continental Guard Official]\nSince the kingdom has dispatched Continental Guard Messengers everywhere, many able adventurers have flocked to this place, but... I'm afraid they still might not be enough to defeat the demon.	[洲際衛隊行政官]\n王國把洲際衛隊傳令兵派往各地後，許多能幹的冒險家都趕來這裡，但是……\n恐怕還是不足以打倒那個魔王。
+say	[Continental Guard Official]\nPlease follow our instructions, at least around this area, and stay out of danger for now.	[洲際衛隊行政官]\n至少在這一帶，請聽從我們的指示，暫時遠離危險。
+say	[Continental Guard Official]\nYour application already has been registered. Please go speak to Chief Balrog.	[洲際衛隊行政官]\n你的申請已經登記好了。\n請去找巴爾洛格隊長。
+say	[Chief Balrog]\nYou've come here at a bad time, but it's nice to meet you. I'm Continental Guard Chief Balrog. We've been dispatched to Morocc in order to suppress Satan Morocc... We'll need all the strength and luck we can gather.	[巴爾洛格隊長]\n你來的時機不太好，不過很高興認識你。\n我是洲際衛隊隊長巴爾洛格。\n我們被派到夢羅克來壓制魔王夢羅克……\n能集結的力量和運氣，我們全都需要。
+say	[Chief Balrog]\nI'm sorry, but I'm too busy checking through all these applications for future Continental Guards to greet you adventurers one by one.	[巴爾洛格隊長]\n抱歉，我忙著審核未來洲際衛隊成員的申請書，沒辦法一一招呼你們這些冒險家。
+say	[Chief Balrog]\nListen, it might be more helpful if you talk to some other people first. I'm sure one of the other Continental Guards or our messengers will be better equipped to help you out.	[巴爾洛格隊長]\n聽著，你先跟其他人談談可能會比較有幫助。\n其他洲際衛隊成員或傳令兵應該更能幫上你的忙。
+say	[Chief Balrog]\nIt looks like you have business with me. Please make it brief since I don't have a lot of time on my hands. There's lots of things I need to take care of...	[巴爾洛格隊長]\n看來你找我有事。\n請長話短說，我沒什麼時間。\n要處理的事情一大堆……
+menu	Ask about Continental Guards	詢問洲際衛隊的事
+menu	I want to join the Continental Guard.	我想加入洲際衛隊。
+say	[Chief Balrog]\nThe damage that Satan Morocc's resurrection has caused is obvious just by taking a look around this area.\nWhat's scary is that all this was caused just by breaking out from it's prison. Just think of the damage it could do if it was left to roam around freely...	[巴爾洛格隊長]\n魔王夢羅克的復活造成多大的破壞，看看這一帶就知道了。\n可怕的是，這一切光是他逃出牢籠就造成了。\n要是放任他到處橫行，想想會造成多大的破壞……
+say	[Chief Balrog]\nMorocc Village is completely devastated, and Satan Morocc has now claimed possession of the Sograt Desert.	[巴爾洛格隊長]\n夢羅克村已經徹底毀滅，現在魔王夢羅克佔據了蘇克拉特沙漠。
+say	[Chief Balrog]\nI've no doubt that if left unchecked, Satan Morocc will take over the entire Midgard Continent. We've got to stop him right now before the entire world suffers.	[巴爾洛格隊長]\n我毫不懷疑，要是放著不管，魔王夢羅克會佔領整個米德加德大陸。\n我們必須現在就阻止他，以免全世界受難。
+say	[Chief Balrog]\nThat's why the kingdom has ordered us elite soldiers to form the Continental Guard, and recruit reputable adventurers around the world so that we can make a united stand against Satan Morocc.	[巴爾洛格隊長]\n所以王國命令我們這些精銳士兵組成洲際衛隊，並招募世界各地有名望的冒險家，一起團結對抗魔王夢羅克。
+say	[Chief Balrog]\nOf course, it'll be incredibly difficult... We'll need to make sacrifices... I'm not even sure if we can win. Still, the fate of the world is at stake, and we've got to do something. Dark times have truly fallen upon us...	[巴爾洛格隊長]\n當然，這會非常困難……\n我們必須有所犧牲……我甚至不確定能不能贏。\n但世界的命運岌岌可危，我們總得做點什麼。\n黑暗的時代真的降臨了……
+say	[Chief Balrog]\nHuh? Do you want to join us and volunteer for the Continental Guard?	[巴爾洛格隊長]\n嗯？你想加入我們，志願成為洲際衛隊的一員？
+say	[Chief Balrog]\nWhat was your name? {*}? Oh yes, I've heard of you.	[巴爾洛格隊長]\n你叫什麼名字？{*}？\n喔對，我聽說過你。
+say	[Chief Balrog]\nHmm, it occurs to me that you don't understand the danger involved in all this. Do you have any idea how powerful Satan Morocc is?	[巴爾洛格隊長]\n嗯，看來你還不了解這件事有多危險。\n你知道魔王夢羅克有多強嗎？
+say	[Chief Balrog]\nYou won't be able to help us if you don't fully understand the risks. I've seen thousands of foolhardy adventurers throw their lives away by thinking they could defeat Satan Morocc with their own strength.	[巴爾洛格隊長]\n如果你不完全明白其中的風險，是幫不上我們的。\n我已經看過成千上萬個魯莽的冒險家，以為憑自己的力量就能打倒魔王夢羅克，結果白白送命。
+say	[Chief Balrog]\nWe are facing a threat that will determine the world's future, and fools that can't work in a team will be liabilities, not assets.	[巴爾洛格隊長]\n我們面對的是決定世界未來的威脅，不懂團隊合作的笨蛋只會是累贅，不是助力。
+say	[Chief Balrog]\nI'm sorry, but inexperienced adventurers would just get in our way. I hope you understand. If you really want to help us, then please focus on your training for now.	[巴爾洛格隊長]\n抱歉，沒經驗的冒險家只會礙事。\n希望你能理解。\n如果真的想幫我們，現在就先專心修練吧。
+menu	Ask Again	再拜託一次
+say	[Chief Balrog]\nLook, I understand your enthusiasm, but you're mistaken if you think you can help us. I don't have time to fully explain the danger that we're all facing.	[巴爾洛格隊長]\n聽著，我明白你的熱忱，但如果你以為自己幫得上忙，那就錯了。\n我沒時間詳細解釋我們大家面對的危險。
+say	[Chief Balrog]\nSatan Morocc is nothing like the monsters you may have encountered. At best you'll throw your life away, but there's the chance that you might get one of my men killed by your mistakes and incompetence. I can't have that!	[巴爾洛格隊長]\n魔王夢羅克跟你遇過的魔物完全不同。\n運氣好的話只是你自己送命，但你也可能因為失誤和無能害死我的部下。\n我不能容許那種事！
+say	[Chief Balrog]\nPlease understand that this is for your own good. Fight some Porings or whatever else might be a good match for your level.	[巴爾洛格隊長]\n請明白這是為了你好。\n去打打波利，或是其他適合你等級的對手吧。
+menu	You've just got to let me join!	拜託一定要讓我加入！
+say	[Chief Balrog]\nSigh... Why are you so persistent? Can't you understand that no means no? Let me say this one more time.	[巴爾洛格隊長]\n唉……你怎麼這麼固執？\n不行就是不行，聽不懂嗎？\n我再說最後一次。
+say	[Chief Balrog]\nWe're too busy fighting Satan Morocc to watch after rookies like you. You'd just be throwing your life away.	[巴爾洛格隊長]\n我們忙著對抗魔王夢羅克，沒空照顧你這種菜鳥。\n你只會白白送命。
+say	[Chief Balrog]\nStop bothering me. You'd be nothing but a burden.	[巴爾洛格隊長]\n別再煩我了。\n你只會是個累贅。
+menu	Give Up	放棄
+menu	Give me a chance to prove myself!	給我一個證明自己的機會！
+say	[Chief Balrog]\nHuh? You want a chance to prove yourself?	[巴爾洛格隊長]\n嗯？你想要一個證明自己的機會？
+say	[{*}]\nYes, I'll do whatever it takes to join the Continental Guard!	[{*}]\n是的，為了加入洲際衛隊，要我做什麼都行！
+say	[Chief Balrog]\nHmm...	[巴爾洛格隊長]\n嗯……
+say	[Chief Balrog]\nInteresting. You have my attention. Alright, I guess it's only fair that I acknowledge your strength if you can handle something for me.	[巴爾洛格隊長]\n有意思。你引起我的注意了。\n好吧，如果你能替我辦好一件事，我就承認你的實力，這樣才公平。
+say	[Chief Balrog]\nThe Continental Guard has been on full alert around this village and the desert. We need to be prepared in case Satan Morocc storms our defenses.	[巴爾洛格隊長]\n洲際衛隊在這個村子和沙漠一帶全面戒備。\n得預防魔王夢羅克突破我們的防線。
+say	[Chief Balrog]\nSoldiers need firewood to keep the bonfires burning all night, but we've been suffering a firewood shortage.	[巴爾洛格隊長]\n士兵需要柴火讓營火整晚燒著，但我們一直缺柴火。
+say	[Chief Balrog]\nI happened to hear that the monsters in the Lava Dungeon have everlasting flame which would solve our bonfire problems. I want you to gather those flames for us.	[巴爾洛格隊長]\n我碰巧聽說熔岩洞窟的魔物身上有永不熄滅的火焰，能解決我們營火的問題。\n我要你去幫我們收集那些火焰。
+menu	That's too hard! Let me think about it!	太難了！讓我考慮一下！
+say	[Chief Balrog]\nHmpf, I was right. I knew you wouldn't be able to handle such a simple task. I shouldn't have wasted my time with you.	[巴爾洛格隊長]\n哼，果然沒錯。\n我就知道你連這麼簡單的任務都辦不到。\n真不該在你身上浪費時間。
+say	[Chief Balrog]\nExcellent! Bring back ^0000FF30 Live Coals^000000. I'll be waiting for your return.	[巴爾洛格隊長]\n很好！\n帶^0000FF火種 30個^000000回來。\n我等你回來。
+say	[Chief Balrog]\nWhat? How can you even think of joining us when you don't have any real skills to offer?	[巴爾洛格隊長]\n什麼？你連一點真本事都沒有，怎麼會想加入我們？
+say	[Chief Balrog]\nI guarantee that you'd just drag my soldiers down with you. You'd only be a threat to Satan Morocc in your dreams. Just give it up.	[巴爾洛格隊長]\n我保證你只會拖累我的士兵。\n你能威脅到魔王夢羅克，只會發生在你的夢裡。\n放棄吧。
+say	[Chief Balrog]\nSo, did you find ^0000FF30 Live Coals^000000? You didn't come empty-handed, did you?	[巴爾洛格隊長]\n那麼，你找到^0000FF火種 30個^000000了嗎？\n該不會空手回來吧？
+say	[Chief Balrog]\nLet's see... One, two, three... Thirty, you've brought them all. Well, this was a pretty simple task. All it takes is time and a little effort. Anyone could do it.	[巴爾洛格隊長]\n我看看……一、二、三……三十，全都帶來了。\n嗯，這任務挺簡單的。\n只要花點時間和力氣，誰都辦得到。
+say	[Chief Balrog]\nAnyways, thank you for bringing the Live Coals. I guess you're stronger than I thought.	[巴爾洛格隊長]\n總之，謝謝你帶火種來。\n看來你比我想的還要強。
+say	[{*}]\nNow will you let me join the Continental Guard?	[{*}]\n現在可以讓我加入洲際衛隊了嗎？
+say	[Chief Balrog]\nNo, gathering these flames is a piece of cake compared to what we're going to do.	[巴爾洛格隊長]\n不行，跟我們接下來要做的事比起來，收集這些火焰簡直是小菜一碟。
+say	[Chief Balrog]\nI'm still not convinced that you're good enough to join us. Let me think... Hmm...	[巴爾洛格隊長]\n我還是不相信你有足夠的實力加入我們。\n讓我想想……嗯……
+say	[{*}]\nI didn't think you would accept me so easily. I'm ready. Ask me whatever you want.	[{*}]\n我也不覺得你會這麼輕易接受我。\n我準備好了，想要我做什麼儘管說。
+say	[Chief Balrog]\nAh, I've got an idea. Now, because this is an allied operation, we've accepted some mercenary soldiers from the Schwarzwald Republic to join the Continental Guard.	[巴爾洛格隊長]\n啊，我想到了。\n這次是聯合作戰，洲際衛隊也接納了一些來自秀發茲發德共和國的傭兵。
+say	[Chief Balrog]\nThese mercenaries have never seen the desert, and they're having trouble carrying out operations in the heat, dry air, and sandstorms. It's not their fault, but they could use a little help since they're out of their element.	[巴爾洛格隊長]\n這些傭兵從沒見過沙漠，在炎熱、乾燥和沙塵暴中執行任務非常吃力。\n這不是他們的錯，但他們離開了熟悉的環境，需要一點幫助。
+say	[{*}]\n(This guy seems threatening, but he seems to have a good heart.)	[{*}]\n（這傢伙看起來很兇，但心地好像不錯。）
+say	[Chief Balrog]\nNow, I remember hearing that the monsters in the Ice Cave to the north have frozen hearts. Those hearts might be able to relieve those soldiers from the heat.	[巴爾洛格隊長]\n我記得聽說過，北方冰之洞窟的魔物有冰凍的心臟。\n那些心臟或許能幫那些士兵消暑。
+menu	That's too hard!	太難了！
+menu	No problem. How many do you want?	沒問題。你要幾個？
+say	[Chief Balrog]\nI knew that'd be too tough for you. I'm glad you finally realized your limits before it was too late. It takes wisdom to recognize your weakness.	[巴爾洛格隊長]\n我就知道這對你來說太難了。\n還好你在太遲之前終於明白自己的極限。\n能認清自己的弱點，也需要智慧。
+say	[Chief Balrog]\nYou'd better pack up and return where you came from. You want to be far away from here when Satan Morocc attacks.	[巴爾洛格隊長]\n你最好收拾行李回老家去。\n魔王夢羅克來襲的時候，你最好離這裡遠遠的。
+say	[Chief Balrog]\nHuh?! Are you sure you can bring those? Hmm...	[巴爾洛格隊長]\n嗯？！你確定帶得來嗎？嗯……
+say	[Chief Balrog]\nWell... If you insist on giving it a try, then... I'll need at least 50 of those frozen hearts.	[巴爾洛格隊長]\n好吧……如果你堅持要試試看……\n那些冰凍的心臟我至少需要50個。
+say	[Chief Balrog]\nPlease bring me ^0000FF50 Glacial Hearts^000000. The faster you get them here, the better.	[巴爾洛格隊長]\n請帶^0000FF冰心臟 50個^000000給我。\n越快越好。
+say	[Chief Balrog]\nUmm... Didn't you hear what I said? I said 30 Live Coals, 30.	[巴爾洛格隊長]\n呃……你沒聽到我說的嗎？\n我說火種30個，30個。
+say	[Chief Balrog]\nNow hurry up. If you feel like giving up, it's no problem. Let me know, though!	[巴爾洛格隊長]\n快去吧。\n想放棄也沒關係，只是記得告訴我一聲！
+say	[Chief Balrog]\nSo, did you find 50 Glacial Hearts?	[巴爾洛格隊長]\n那麼，你找到冰心臟50個了嗎？
+say	[Chief Balrog]\nThank you. I'm sure that my soldiers will appreciate these... Those guys aren't used to the desert, and could use the relief.	[巴爾洛格隊長]\n謝謝你。我的士兵一定會很感激……\n那些傢伙不習慣沙漠，正需要消消暑。
+say	[Chief Balrog]\nWell... It looks like you earned this.	[巴爾洛格隊長]\n嗯……看來這是你應得的。
+say	[{*}]\nWhat's this?	[{*}]\n這是什麼？
+say	[Chief Balrog]\nYou'd know if you read it. It's a certificate that proves that you're a member of the Continental Guard. I admit that I'm impressed by your skills and gumption.	[巴爾洛格隊長]\n你看了就知道。\n這是證明你是洲際衛隊成員的證明書。\n我承認，你的實力和膽識讓我刮目相看。
+say	[Chief Balrog]\nWelcome to the Continental Guard, my friend. Are you ready to risk your life for the sake of peace in the world?	[巴爾洛格隊長]\n歡迎加入洲際衛隊，朋友。\n你準備好為了世界和平賭上性命了嗎？
+say	[Chief Balrog]\nYour mission from here on will be simple, but extremely difficult: you will join the rest of the Continental Guard to keep Satan Morocc from fully reviving its true power.	[巴爾洛格隊長]\n從現在起，你的任務很單純，卻極為艱難：\n和其他洲際衛隊成員一起，阻止魔王夢羅克完全恢復真正的力量。
+say	[Chief Balrog]\nMy soldiers are risking their lives to fight Morocc's doppelgangers and underlings in order to make it safer for their comrades to travel to Morocc's lair.	[巴爾洛格隊長]\n我的士兵正冒著生命危險和夢羅克的分身與手下作戰，好讓同伴能更安全地前往夢羅克的巢穴。
+say	[Chief Balrog]\nIt looks like your help could be useful after all. It's time for you to pitch in. Good luck.	[巴爾洛格隊長]\n看來你的幫助終究派得上用場。\n該你出力了。祝你好運。
+say	[Chief Balrog]\nUmm... Didn't you hear what I said? I said 50 Glacial Hearts, 50.	[巴爾洛格隊長]\n呃……你沒聽到我說的嗎？\n我說冰心臟50個，50個。
+say	[Chief Balrog]\nI guess you'd benefit from a full situational briefing. Shall I brief you now?	[巴爾洛格隊長]\n我想讓你聽一次完整的情勢簡報會比較好。\n現在就說明給你聽嗎？
+say	[Chief Balrog]\nI'm going to tell you some basic information about fighting Satan Morocc as a member of the Continental Guard.	[巴爾洛格隊長]\n我來告訴你，身為洲際衛隊成員對抗魔王夢羅克時需要知道的基本資訊。
+say	[Chief Balrog]\nDo you remember what Morocc was like before this happened? You would if you've been here before.	[巴爾洛格隊長]\n你還記得出事以前的夢羅克是什麼樣子嗎？\n如果你以前來過，應該記得。
+say	[Chief Balrog]\nRight now, all of Morocc's entrances and the outer fields leading to other villages are currently under our control.	[巴爾洛格隊長]\n現在夢羅克所有的出入口，以及通往其他村子的外圍原野，都在我們的控制之下。
+say	[Chief Balrog]\nThe main reason for this is because Satan Morocc has been sighted in Sograt Desert, but there's another important reason.	[巴爾洛格隊長]\n主要原因是有人在蘇克拉特沙漠目擊到魔王夢羅克，不過還有另一個重要原因。
+say	[Chief Balrog]\nSatan Morocc's power has been causing unnatural gaps in our time-space continuum. The gaps are isolated to this area for now, but we can't be sure if they'll spread.	[巴爾洛格隊長]\n魔王夢羅克的力量讓時空出現了不自然的裂縫。\n目前裂縫只出現在這一帶，但我們無法確定會不會擴散。
+say	[Chief Balrog]\nDue to the time-space gaps, Sograt Desert's terrain has changed, and some parts of the desert have disappeared.	[巴爾洛格隊長]\n因為時空裂縫，蘇克拉特沙漠的地形改變了，有些區域甚至消失了。
+say	[Chief Balrog]\nFurthermore, the situation's gotten worse since Satan Morocc's doppelgangers started appearing, and other monsters have become influenced by its power.	[巴爾洛格隊長]\n而且自從魔王夢羅克的分身開始出現，其他魔物也受到它力量的影響，情況變得更糟了。
+say	[Chief Balrog]\nThat's all we know so far. If you go out, you'll see what I mean... You may even see horrors that we haven't discovered yet. If you need more information, please speak to the Continental Official.	[巴爾洛格隊長]\n目前我們知道的就這些。\n你出去看看就會明白我的意思……\n說不定還會看到我們還沒發現的恐怖景象。\n需要更多資訊的話，請去找洲際衛隊行政官。
+say	[Chief Balrog]\nPlease do your best to hold back Satan Morocc. Don't forget that the future of the continent is in our hands. Dismissed.	[巴爾洛格隊長]\n請盡全力牽制魔王夢羅克。\n別忘了，大陸的未來掌握在我們手中。\n解散。
+say	[Chief Balrog]\nI see. Keep up your good work in fighting Satan Morocc. Don't forget that the future of the continent is in our hands.	[巴爾洛格隊長]\n我明白了。\n繼續努力對抗魔王夢羅克吧。\n別忘了，大陸的未來掌握在我們手中。
+say	[Chief Balrog]\nWah... What? Did you really defeat Satan Morocc?	[巴爾洛格隊長]\n哇……什麼？\n你真的打倒魔王夢羅克了？
+say	[Chief Balrog]\nHow? Do you have any proof of your victory?	[巴爾洛格隊長]\n怎麼辦到的？\n你有勝利的證據嗎？
+say	[Chief Balrog]\n...No, I can't just accept and trust your verbal account. I mean, if you've completed such an important mission, you must bring me some evidence.	[巴爾洛格隊長]\n……不，我不能光憑你的口頭說法就相信。\n我是說，完成這麼重要的任務，你一定要拿出證據來。
+say	[Chief Balrog]\nGo back, bring proof of your victory, and then come back.	[巴爾洛格隊長]\n回去把勝利的證據帶來，再來找我。
+say	[Chief Balrog]\nWhat? Did you really defeat Satan Morocc?	[巴爾洛格隊長]\n什麼？你真的打倒魔王夢羅克了？
+say	[Chief Balrog]\nIs... Isn't this?	[巴爾洛格隊長]\n這……這不就是？
+say	[Chief Balrog]\nWow... I think this is really the skin of Satan Morocc. Congratulations, soldier. You just saved this world and people from being consumed by destruction and evil.	[巴爾洛格隊長]\n哇……這真的是魔王夢羅克的皮膚。\n恭喜你，士兵。\n你拯救了這個世界和人們，免於被毀滅與邪惡吞噬。
+say	[Chief Balrog]\nI guess you seriously wounded Satan Morocc, and it retreated to a time-space gap. No doubt it's trying to recoup its strength.	[巴爾洛格隊長]\n看來你讓魔王夢羅克受了重傷，它逃進了時空裂縫。\n它一定正在試圖恢復力量。
+say	[Chief Balrog]\nMy only regret is that we can't pursue Morocc beyond this dimension. I'm glad, however, that you defeated Satan Morocc and kept it from regaining its full strength. For now, anyway...	[巴爾洛格隊長]\n唯一遺憾的是，我們無法追到這個次元之外。\n不過我很高興你打倒了魔王夢羅克，阻止它恢復全部力量。\n至少目前是這樣……
+say	[Chief Balrog]\nOur researchers might be able to learn some important new facts from this piece of skin... We need to learn all we can about that monster if peace is to be possible in our world's future.	[巴爾洛格隊長]\n我們的研究員或許能從這片皮膚中發現重要的新事實……\n為了世界未來的和平，我們必須盡可能了解那個怪物。
+say	[Chief Balrog]\nOnce again, I thank you for your distinguished service on behalf of the Continental Guard and the Rune-Midgarts Kingdom. I'll report your great achievement to His Majesty right away.	[巴爾洛格隊長]\n我再次代表洲際衛隊和盧恩-米德加茲王國，感謝你的卓越貢獻。\n我會立刻向國王陛下報告你的偉大功績。
+say	[Chief Balrog]\nI've prepared a few things to give as a reward for you. Let's see... I have three items. Which one do you like to receive?	[巴爾洛格隊長]\n我準備了一些東西要當作你的獎勵。\n我看看……有三樣物品。\n你想要哪一個？
+menu	1. Seal of Continental Guard	1. 洲際衛隊的印鑑
+menu	2. Morocc Charm Stone	2. 盧恩文字咒語石
+menu	3. Morocc Ring	3. 死亡之扣環
+say	[Chief Balrog]\nThe Seal of Continental Guard is an extremely valuable reward given directly from the kingdom court. It is a symbol of strength.	[巴爾洛格隊長]\n洲際衛隊的印鑑是王室直接頒發的珍貴獎賞，是力量的象徵。
+say	[Chief Balrog]\nThe accessory's options are: ^0000FF MHP+50, +3% Attack Speed^000000.	[巴爾洛格隊長]\n這件飾品的能力是：^0000FF MHP+50、攻擊速度+3%^000000。
+say	[Chief Balrog]\nDo you really want the Seal of Continental Guard?	[巴爾洛格隊長]\n你確定要洲際衛隊的印鑑嗎？
+menu	1. Yes.	1. 是的。
+menu	2. No.	2. 不要。
+say	[Chief Balrog]\nGreat, then I'll reward you with the Seal of Continental Guard. Congratulations.	[巴爾洛格隊長]\n好，那我就把洲際衛隊的印鑑頒給你。恭喜。
+say	[Chief Balrog]\nI hope you keep in mind that our battle is far from over. Our enemy is the king of demons... I fear that Satan Morocc will return someday soon.	[巴爾洛格隊長]\n希望你記住，我們的戰鬥還遠遠沒有結束。\n我們的敵人是魔族之王……\n我擔心魔王夢羅克不久就會捲土重來。
+say	[Chief Balrog]\nEnjoy your victory, but be ever watchful and vigilant. I will always be here to help and reward you for your service.	[巴爾洛格隊長]\n好好享受勝利吧，但要時時保持警覺。\n我會一直在這裡，幫助你並獎賞你的付出。
+say	[Chief Balrog]\nYou should go rest now. Don't worry, we'll take care of everything else here.	[巴爾洛格隊長]\n你該去休息了。\n別擔心，這裡其他的事交給我們。
+say	[Chief Balrog]\nNo problem. Take your time to think, and then speak to me again.	[巴爾洛格隊長]\n沒關係。慢慢考慮，再來跟我說。
+say	[Chief Balrog]\nThe Morocc Charm Stone is an extremely valuable reward given directly from the kingdom court, and it is a symbol of prosperity and mana.	[巴爾洛格隊長]\n盧恩文字咒語石是王室直接頒發的珍貴獎賞，象徵繁榮與魔力。
+say	[Chief Balrog]\nThe accessory's options are: ^0000FF MSP+50, -1% Casting Speed^000000.	[巴爾洛格隊長]\n這件飾品的能力是：^0000FF MSP+50、詠唱時間-1%^000000。
+say	[Chief Balrog]\nDo you really want a Morocc Charm Stone?	[巴爾洛格隊長]\n你確定要盧恩文字咒語石嗎？
+say	[Chief Balrog]\nGreat, then I'll reward you with a Morocc Charm Stone. Congratulations.	[巴爾洛格隊長]\n好，那我就把盧恩文字咒語石頒給你。恭喜。
+say	[Chief Balrog]\nThe Morocc Ring is an extremely valuable reward given directly from the kingdom court that symbolizes critical power.	[巴爾洛格隊長]\n死亡之扣環是王室直接頒發的珍貴獎賞，象徵致命一擊的力量。
+say	[Chief Balrog]\nThe accessory's option is: ^0000FF CRI + 5^000000.	[巴爾洛格隊長]\n這件飾品的能力是：^0000FF CRI + 5^000000。
+say	[Chief Balrog]\nDo you really want a Morocc Ring?	[巴爾洛格隊長]\n你確定要死亡之扣環嗎？
+say	[Chief Balrog]\nGreat, then I'll reward you with a Morocc Ring. Congratulations.	[巴爾洛格隊長]\n好，那我就把死亡之扣環頒給你。恭喜。
+say	[Chief Balrog]\nNo problem. Take your time to think about it, and then speak to me again.	[巴爾洛格隊長]\n沒關係。慢慢考慮，再來跟我說。
+say	[Chief Balrog]\nI've heard that the kingdom is planning to send out a large group of researchers to investigate the other world to which Satan Morocc has escaped.	[巴爾洛格隊長]\n聽說王國打算派出一大批研究員，去調查魔王夢羅克逃去的另一個世界。
+say	[Chief Balrog]\nThat means it's time for both of us -- you and I -- to get to work. Who knows when Morocc will return to plague us?	[巴爾洛格隊長]\n也就是說，你和我都該開始工作了。\n誰知道夢羅克什麼時候會回來作亂？
+say	[Chief Balrog]\nPlease keep up the good work, and don't forget that the future of the continent and the kingdom relies on us.	[巴爾洛格隊長]\n請繼續努力，別忘了大陸和王國的未來都靠我們了。
+say	Awed by the time-space gap where darkness is given life, you instinctively step back.	黑暗在此獲得生命的時空裂縫令你心生敬畏，你不由自主地後退了一步。
+say	You can feel the power of the darkness rise from the gap where light and darkness are mingled.	你能感覺到黑暗的力量，從光與暗交融的裂縫中升起。
+say	[{*}]\nWah...!	[{*}]\n哇……！
+say	The time-space gap's frightening darkness seems to dissipate as Satan Morocc fades away.	隨著魔王夢羅克的消失，時空裂縫中駭人的黑暗似乎也漸漸散去。
+say	You can see the fragments floating in the gap, and the radiating lights are now slowing their movement.	你看見碎片在裂縫中漂浮，四射的光芒也慢了下來。
+say	You stretch your hand and pick up a lusterless fragment.	你伸出手，撿起一塊黯淡無光的碎片。
+say	Slowly, erratically, the mysterious curtain of darkness casts over your eyes as you stare at the time-space gap.	你凝視著時空裂縫，一道神秘的黑暗帷幕緩慢而不規則地籠罩你的雙眼。
+say	You feel like it's too dangerous to come any closer.	你覺得再靠近就太危險了。
+say	[Helper]\nPlease enter the password and # button.	[小幫手]\n請輸入密碼並按下#鍵。
+say	[Helper]\nPlease press the numbers we always sing about.	[小幫手]\n請按下我們總是在唱的那串數字。
+say	[Helper]\nHello. I am a post office.\nI am currently checking Morocc status.	[小幫手]\n你好。我是郵局。\n目前正在確認夢羅克的狀態。
+say	=============\nCurrent State\n=============\n^3131FF<Morocc>^000000	=============\n目前狀態\n=============\n^3131FF<夢羅克>^000000
+say	Reset. Enable to summon Morocc.\n^3131FF<Continental Guards>^000000\nEnable to enter to moc_fild21 field.	已重置。可以召喚夢羅克。\n^3131FF<洲際衛隊>^000000\n可以進入moc_fild21原野。
+say	^3131FF<Morocc>^000000\nSome warrior entered after the reset. However, the warrior hasn't started the quest yet.\nThe warrior who has rebirth_moc_edq 4 and 7 is now enabled to summon Morocc.\n^3131FF<Continental Guards>^000000\nThe warrior who has rebirth_moc_edq 4 ~ 7 is now enabled to enter to moc_fild21.	^3131FF<夢羅克>^000000\n重置後已有戰士進入，但該戰士尚未開始任務。\nrebirth_moc_edq為4和7的戰士現在可以召喚夢羅克。\n^3131FF<洲際衛隊>^000000\nrebirth_moc_edq為4～7的戰士現在可以進入moc_fild21。
+say	^3131FF<Morocc>^000000\nMorocc has been summoned. After 90 minutes has passed, it will revert back to reset status.\n^3131FF<Continental Guards>^000000\nThe warrior who has rebirth_moc_edq 4 ~ 7 is now enabled to enter to moc_fild21.	^3131FF<夢羅克>^000000\n夢羅克已被召喚。經過90分鐘後會恢復為重置狀態。\n^3131FF<洲際衛隊>^000000\nrebirth_moc_edq為4～7的戰士現在可以進入moc_fild21。
+say	^3131FF<Morocc>^000000\nMorocc has been killed. Death time is {*}(00 hr/00 min/00 sec).\nAfter 6 hours later since the death time, it will be reset.\nThe warriors whom has remained in the field can continue the quest via Time Space Gap.\n^3131FF<Continental Guards>^000000\nDisabled to enter to moc_fild21 from outside of the field.	^3131FF<夢羅克>^000000\n夢羅克已被擊殺。死亡時間為{*}（00時/00分/00秒）。\n死亡時間的6小時後將會重置。\n留在原野中的戰士可以透過時空裂縫繼續任務。\n^3131FF<洲際衛隊>^000000\n無法從原野外進入moc_fild21。
+say	^3131FF<Morocc>^000000\nMorocc has been killed. Death time is {*}(00 hr/00 min/00 sec).\nAfter 6 hours later since the death time, it will be reset.\nIt has been already passed 30 minutes after Morocc's death, so warriors can not continue the quest even if they click the Time Space Gap.\n^3131FF<Continental Guards>^000000\nDisabled to enter to moc_fild21 from outside of the field.	^3131FF<夢羅克>^000000\n夢羅克已被擊殺。死亡時間為{*}（00時/00分/00秒）。\n死亡時間的6小時後將會重置。\n夢羅克死亡後已經超過30分鐘，即使點擊時空裂縫，戰士也無法繼續任務。\n^3131FF<洲際衛隊>^000000\n無法從原野外進入moc_fild21。
+say	[Helper]\nWhat do you want?	[小幫手]\n有什麼需要？
+say	[Helper]\nAlright.	[小幫手]\n好的。
+say	You can reset at moc_fild21 5 5.	可以在moc_fild21 5 5重置。
+say	Reset starts.	開始重置。
+say	Group of Evil NPC is appeared.\nTime-Space Gap NPC is disappeared.\n6 hours term timer is stopped.	邪惡NPC群出現了。\n時空裂縫NPC消失了。\n6小時計時器已停止。
+say	Morocc 90 minutes survival timer is stopped.\nMorocc is being killed.\nNow, Continental Guards will let players enter.	夢羅克90分鐘存活計時器已停止。\n夢羅克正在被擊殺。\n現在洲際衛隊會讓玩家進入。
+say	- You have too many items in your inventory to proceed with this quest. -	─ 你身上的物品太多，無法進行這個任務。─
+say	^660000Morocc, the City of the Desert, has been completely devastated by Satan Morocc.^000000	^660000沙漠之都夢羅克，已經被魔王夢羅克徹底摧毀。^000000
+say	^660000The people of Morocc were resilient enough to endure the region's harsh weather, but their toughness to the weather could not prepare them enough as they witnessed the destruction brought down upon the city by Satan Morocc.^000000	^660000夢羅克的居民堅忍到足以承受這一帶嚴酷的氣候，但再怎麼耐得住天候，也沒能讓他們做好準備，面對魔王夢羅克降臨在城市上的毀滅。^000000
+say	^660000This man, who looks as dry and thin as a fish dried up under the sun, still has a smile that reminds you of a benevolent god, and is touching a book in his hand.^000000	^660000這個男人看起來就像在太陽下曬乾的魚一樣又乾又瘦，臉上卻依然掛著令人聯想到慈悲神明的笑容，手裡還摸著一本書。^000000
+say	^660000Watching him makes you giggle, he looks no better than the dried corpses in the pyramid, but he is obviously alive and doesn't appear to be a monster. Somehow, you find yourself compelled to approach this interesting looking man.^000000	^660000看著他讓你忍不住偷笑，他看起來跟金字塔裡的乾屍沒兩樣，但顯然還活著，也不像是魔物。\n不知為何，你不由得想接近這個看起來很有趣的男人。^000000
+say	[Book-Touching Man]\nAh... Mammi...	[撫摸書的男子]\n啊……麻米……
+say	[Book-Touching Man]\nYour healthy golden skin is glowing under the blessed sunlight of Morocc.	[撫摸書的男子]\n妳那健康的金色肌膚，在夢羅克受祝福的陽光下閃閃發亮。
+say	[Book-Touching Man]\nYour smile outshines the aura of the gods of Valhalla. You are a living gospel. Your smile even makes Goddess Freya hide in the shadows in shame! Ah.... Mammi, my Mammi!	[撫摸書的男子]\n妳的笑容比英靈殿眾神的光輝還要耀眼。\n妳是活生生的福音。\n妳的笑容甚至讓女神菲依雅羞愧得躲進陰影裡！\n啊……麻米，我的麻米！
+say	^660000You wave your hand close to his face to get his attention. He seems, however, to be in his own dreams, completely oblivious of your presense.^000000	^660000你在他臉前揮了揮手想引起他注意，但他似乎沉浸在自己的夢裡，完全沒察覺你的存在。^000000
+menu	Speak	搭話
+menu	Pass Him By	走過去
+say	[{*}]\nAre you talking to yourself?	[{*}]\n你在自言自語嗎？
+say	[Book-Touching Man]\nWah! Oh, my god, you must be a messenger of the devil trying to interrupt me from feeling Mammi!\nI'm not afraid of you, so bring it on!	[撫摸書的男子]\n哇！我的天啊，你一定是惡魔派來打擾我感受麻米的使者！\n我才不怕你，放馬過來吧！
+say	^660000Surprised by your voice, he yelled at you, which seemed bizarre.\nYou wonder what he meant by feeling her when he was just watching and touching a book.^000000	^660000他被你的聲音嚇到，對你大吼大叫，看起來很古怪。\n他明明只是看著書、摸著書，你很好奇他說的「感受她」是什麼意思。^000000
+say	[{*}]\nWho's Mammi?	[{*}]\n麻米是誰？
+say	[Book-Touching Man]\nWhat? Don't you know Mammi, one of the three greatest Rune-Midgarts' idols?	[撫摸書的男子]\n什麼？你不知道麻米嗎？她可是盧恩-米德加茲三大偶像之一耶？
+say	[Book-Touching Man]\nMan, you don't know anything, do you?! Well, judging by the stupid look on your face, I guess you're an adventurer running around on meaningless errands for others. Heh heh!	[撫摸書的男子]\n老兄，你什麼都不懂耶？！\n看你一臉呆樣，我猜你就是那種到處替別人跑無聊腿的冒險家吧。\n嘿嘿！
+say	^660000Umm... You now regret speaking to him in the first place.^000000	^660000呃……你開始後悔一開始找他說話了。^000000
+say	[Book-Touching Man]\nMy Mammi is different from those other celebrities that only rely on their beauty and lack any real substance.\nShe always carries books with her despite her hectic schedule. That alone should tell you that she's more intelligent than all the others! Ah... Mammi...	[撫摸書的男子]\n我的麻米跟那些只靠美貌、沒有真材實料的明星不一樣。\n就算行程再忙，她也總是帶著書。\n光憑這點就知道她比其他人都聰明！\n啊……麻米……
+say	[Book-Touching Man]\nShe even mentioned in an interview in 'Morocc Times' that she wants to meet a man that loves books.	[撫摸書的男子]\n她在《夢羅克時報》的訪問裡還說過，想認識一個愛書的男人。
+say	[Book-Touching Man]\nThat means... She's waiting for someone like me. Hehehe!\nYou see, every book in Rune-Midgarts' Library has the name Benjamin written on them... That's me!	[撫摸書的男子]\n也就是說……她在等像我這樣的人。\n嘿嘿嘿！\n告訴你，盧恩-米德加茲圖書館的每一本書上都寫著班傑明這個名字……那就是我！
+say	^660000This Benjamin seems to be a huge fan of a female celebrity called Mammi. He didn't shut his mouth and worshipped her beauty for a while, but then he suddenly stopped and looked depressed.^000000	^660000這位班傑明似乎是女明星麻米的狂熱粉絲。\n他滔滔不絕地讚美她的美貌好一陣子，然後突然停下來，一臉沮喪。^000000
+say	[Benjamin]\nI have a problem....	[班傑明]\n我有個煩惱……
+say	[Benjamin]\nMy Mammi said that she's fallen in love with a book written by ^FF0000'Oliver Hilpert'^000000 of Schwarzwald: ^FF0000'The Crow of the Fate,'^000000 but I didn't have a chance of even looking at it!	[班傑明]\n我的麻米說她愛上了秀發茲發德作家^FF0000「奧利佛．希爾伯特」^000000寫的書^FF0000《命運的烏鴉》^000000，可是我連看一眼的機會都沒有！
+say	^660000The Crow of the Fate^000000?	^660000命運的烏鴉^000000？
+say	[Benjamin]\nUnless you're blind, you know how terrible Morocc is nowadays.	[班傑明]\n除非你是瞎子，不然你也知道夢羅克現在有多慘。
+say	[Benjamin]\nI really need to read that book and tell her that I'm here for her, but I don't even have the time to regain my breath because of this situation in our hands!	[班傑明]\n我真的很需要讀那本書，然後告訴她我一直在她身邊，可是現在這種情況，我連喘口氣的時間都沒有！
+say	[Benjamin]\nMy Mammi pillow cover is buried under debris... Gasp!\nMammi, I'm coming! Don't you die yet!	[班傑明]\n我的麻米枕頭套被埋在瓦礫堆底下……\n啊！\n麻米，我來了！妳可別死啊！
+say	^660000He seems to see an image of Mammi, and he shouted her name, gasping with anxiety. You feel so sorry for his agony.^000000	^660000他似乎看見了麻米的幻影，焦急地喘著氣大喊她的名字。\n看他這麼痛苦，你也替他難過。^000000
+say	^660000He inhaled deeply, and then suddenly turned his head toward you.^000000	^660000他深吸一口氣，突然轉頭看向你。^000000
+say	[Benjamin]\n....Ye... Yes, you!	[班傑明]\n……對……對，就是你！
+say	[Benjamin]\nYou look bored. You must be waiting for someone to give you something to do!\nHelp me connect with Mammi. Who knows? I may let you have a conversation with Mammi, whom everyone in Rune-Midgarts adores.	[班傑明]\n你看起來很閒。一定在等人給你事情做吧！\n幫我跟麻米牽上線。\n說不定喔？我也許會讓你跟全盧恩-米德加茲都崇拜的麻米說上話。
+say	^660000Didn't you just call me an adventurer that runs around on meaningless errands for others...?^000000	^660000你剛剛不是才說我是到處替別人跑無聊腿的冒險家嗎……？^000000
+say	[Benjamin]\nAll I'm asking is to check out a book from Prontera Library for me. It sounds easy, doesn't it?\nWell, you don't look like someone who loves reading, but I hope you at least know how to check out a book from a library.	[班傑明]\n我只是要你幫我去普隆德拉圖書館借一本書。\n聽起來很簡單吧？\n嗯，你看起來不像愛讀書的人，但至少希望你知道怎麼去圖書館借書。
+say	[Benjamin]\nIf you help me, I'll show you a limited picture book edition of Mammi... Once. Hehehehe.\nWhat do you say? You do want to help me, right?	[班傑明]\n如果你幫我，我就給你看麻米的限量寫真集……一次。\n嘿嘿嘿嘿。\n怎麼樣？你想幫我吧？
+say	[Benjamin]\nIf you help me, I'll show you a limited picture book edition of Mammi... Once. Hehehehe.\nSo, aren't you interested in looking at another girl's pictures? Umm, if you want, I can introduce you to a handsome guard in Morocc...\nWhat do you say? You do want to help me, right?	[班傑明]\n如果你幫我，我就給你看麻米的限量寫真集……一次。\n嘿嘿嘿嘿。\n怎麼，妳對別的女生的照片沒興趣？\n呃，想要的話，我可以介紹夢羅克的帥哥衛兵給妳……\n怎麼樣？妳想幫我吧？
+say	^660000What do you want to do?^000000	^660000你要怎麼做？^000000
+menu	Don't help him	不幫他
+say	[Benjamin]\nWow, are you really going to help me?	[班傑明]\n哇，你真的要幫我？
+say	[Benjamin]\nThank you so much! Then remember this title: 'The Crow of the Fate' written by 'Oliver Hilpert.' I'm sure you can find it in Prontera Library.\nHehehe, Mammi! I'm almost there!	[班傑明]\n太感謝了！\n那就記住這個書名：「奧利佛．希爾伯特」寫的《命運的烏鴉》。\n普隆德拉圖書館一定找得到。\n嘿嘿嘿，麻米！我就快到了！
+say	[Benjamin]\nWhat, don't you know how to check out a book from a library? Oh, my...	[班傑明]\n什麼，你不知道怎麼在圖書館借書？\n天啊……
+say	[Benjamin]\nOh... Mammi... My Mammi...	[班傑明]\n喔……麻米……我的麻米……
+say	[Benjamin]\nDon't you forget this title: 'The Crow of the Fate' written by 'Oliver Hilpert.' I'm sure you can find it in Prontera Library.	[班傑明]\n千萬別忘了書名：「奧利佛．希爾伯特」寫的《命運的烏鴉》。\n普隆德拉圖書館一定找得到。
+say	^660000Just like the last time that you saw him, Bejamin is living in his dreams, rubbing a book on his face.^000000	^660000就跟你上次見到他時一樣，班傑明活在自己的夢裡，拿著書在臉上蹭來蹭去。^000000
+say	^660000You carefully approached him, and then gave him a pat on the shoulder.^000000	^660000你小心地靠近他，拍了拍他的肩膀。^000000
+say	[Benjamin]\nGrrrr! Who dares touch me?!	[班傑明]\n吼吼吼！誰敢碰我？！
+say	^660000...Umm... Obviously you weren't careful enough... ^000000	^660000……呃……看來你不夠小心……^000000
+say	[Benjamin]\nWho dares interrupt me from feeling Mammi? Do you want a piece of me... Err?\nGosh, it's you. What took you so long? Wasn't Prontera Library, like, five minutes away?	[班傑明]\n誰敢打擾我感受麻米？想找架打是不是……呃？\n天啊，是你。怎麼這麼久？\n普隆德拉圖書館不是才五分鐘路程嗎？
+say	[{*}]\nAhchoo! Thanks to you, I couldn't find it from the library. So I travelled all the way up to Schwarzwald... Ahchoo!	[{*}]\n哈啾！託你的福，圖書館找不到那本書。\n所以我一路跑到秀發茲發德去……哈啾！
+say	^660000Feeling angry at him, you exaggerated a fit of sneezing which you have had for quite a while.^000000	^660000你對他很火大，便誇張地打了一連串噴嚏，其實你已經打了好一陣子了。^000000
+say	[Benjamin]\nOh... you did?\nHehehe, you're more reliable than I thought. Thanks for the book... Wait, does that mean I have to go up to Schwarzwald to return this? Man!	[班傑明]\n喔……是喔？\n嘿嘿嘿，你比我想的還可靠。謝謝你的書……\n等等，那我還書不就得跑去秀發茲發德？\n真是的！
+say	[Benjamin]\n...No, I can do anything as long as it's for Mammi. Heh heh, you're a kind adventurer. Thanks.\nWas it cold up there? I guess it is since Schwarzwald is located up north from here.	[班傑明]\n……不，只要是為了麻米，我什麼都辦得到。\n嘿嘿，你真是個好心的冒險家。謝啦。\n那邊很冷吧？秀發茲發德在這裡北方，應該很冷。
+say	[Benjamin]\nLet me think. If this book is not yet available in Prontera Library, it must mean that not many people of Rune-Midgarts have read this book.	[班傑明]\n我想想。如果普隆德拉圖書館還沒有這本書，代表盧恩-米德加茲沒多少人讀過。
+say	[Benjamin]\nGrrrr... Mammi! Here I am, following your noble tastes to read such a rare book! Mammi...!	[班傑明]\n吼吼……麻米！我追隨妳高貴的品味，要來讀這本珍貴的書了！\n麻米……！
+say	[Benjamin]\nI feel so excited to think about having a deep conversation with Mammi about literature! Yay!\nI should go read this book right away. Hehehe!	[班傑明]\n一想到能跟麻米深入聊文學，我就好興奮！耶！\n我要馬上來讀這本書。嘿嘿嘿！
+say	[Benjamin]\nOops, I must not forget to repay you. You know, I'm a polite man.	[班傑明]\n哎呀，可不能忘了報答你。\n你知道的，我是很有禮貌的人。
+say	[Benjamin]\nLook, it's the picture book of Mammi I told you about.	[班傑明]\n你看，這就是我跟你說的麻米寫真集。
+say	[Benjamin]\nAh... Look at this picture of her wearing the rolled-up puppy ears! Doesn't she look like a sad puppy wandering Comodo, the City of Lovers, all by herself?!\nHow could no one shed a tear after watching this sad picture of her?! Argh, Mammi! I'm coming to make you the happiest woman in the world!	[班傑明]\n啊……看這張她戴著捲捲狗耳朵的照片！\n是不是很像一隻孤零零在戀人之都克魔島徘徊的哀傷小狗？！\n看了這張哀傷的照片，怎麼可能有人不掉眼淚？！\n啊啊，麻米！我會讓妳成為世界上最幸福的女人！
+say	[{*}]\n'She looks different than I thought with these glasses and pony tails... She really looks like someone who loves literature.\nWait, when did people start calling Comodo the City of Lovers? Hmm... This guy really thinks weird things!'	[{*}]\n「戴著眼鏡綁馬尾，跟我想的不太一樣……她真的很像熱愛文學的人。\n等等，克魔島什麼時候變成戀人之都了？\n嗯……這傢伙的想法真奇怪！」
+say	[Benjamin]\nI've decided to give you this <Angel Mammi's Special picture book: In Comodo> which is full of her beautiful pictures in return of your favor. Ahem... What do you say?	[班傑明]\n為了報答你的幫忙，我決定把這本滿是她美照的《天使麻米特別寫真集：在克魔島》送給你。\n咳咳……怎麼樣？
+say	^660000He is staring at you arrogantly. Obviously, he doesn't care if you like the book or not.^000000	^660000他高傲地盯著你看。顯然他根本不在乎你喜不喜歡這本書。^000000
+menu	I'll take it.	我收下了。
+say	'^660000Well, if it's for free, and there's no harm keeping it.'^000000	「^660000嗯，反正是免費的，留著也沒什麼損失。」^000000
+say	[{*}]\nNo, thanks. I'm not interested in her as much as you.	[{*}]\n不用了，謝謝。我對她沒你那麼有興趣。
+say	...^660000Was what you were about to say, but you could not refuse his offer. Looking at his fanatical eyes, burning with love for her, even Odin could not refuse...^000000	……^660000你本來想這麼說，卻沒辦法拒絕他。\n看著他那雙燃燒著愛意的狂熱眼神，就算是奧丁也拒絕不了……^000000
+say	^660000Quickly blinking his eyes, he made you take Mammi's picture book in your arms\ndemanding that you must encase the book so it would not be damaged.^000000	^660000他飛快地眨著眼，硬把麻米的寫真集塞進你懷裡，\n還要求你一定要把書套好，免得弄壞。^000000
+say	[Benjamin]\nOh, right. If you're interested in this author, Oliver Hilpert, I suggest you read the prequel of <The Crow of the Fate>, ^3131FF<The Trace of the Fate>^000000 as well as the sequel.	[班傑明]\n喔對了，如果你對奧利佛．希爾伯特這位作家有興趣，建議你除了續集，也讀讀《命運的烏鴉》的前傳^3131FF《命運的蹤跡》^000000。
+say	[Benjamin]\nThat was also a bestseller.	[班傑明]\n那本也是暢銷書。
+say	[Benjamin]\nNow I need to start reading this book for the moment that I'll meet my Mammi, so please leave me alone.	[班傑明]\n我現在得開始讀這本書，為了跟我的麻米見面的那一刻做準備，請別打擾我。
+say	^660000As soon as he finished, he returned to escaping reality by indulging himself in his dreams of Mammi.^000000	^660000他一說完，又沉浸在麻米的白日夢裡逃避現實了。^000000
+say	^660000The Trace of the Fate, huh?\nWell, I don't have anything else to do. I might want to read the book...^000000	^660000命運的蹤跡啊？\n嗯，反正我也沒別的事，也許可以讀讀看……^000000
+say	[{*}]\nWait, does it mean that I have to go back to Juno Library?	[{*}]\n等等，這表示我得再回朱諾圖書館一趟？
+say	^660000Thinking of travelling back to Juno made you sigh in frustration.^000000	^660000一想到又要跑回朱諾，你就忍不住沮喪地嘆了口氣。^000000
+say	^660000You have embarked on a journey to Juno to read the prequel of <The Crow of the Fate>: <The Trace of the Fate>.^000000	^660000為了閱讀《命運的烏鴉》的前傳《命運的蹤跡》，你踏上了前往朱諾的旅程。^000000
+say	[{*}]\nHey, Benjamin!\nI've got the perfect thing to help you appeal to Mammi. Do you want to see?	[{*}]\n嘿，班傑明！\n我弄到了能幫你吸引麻米的好東西。要看看嗎？
+say	[Benjamin]\nWH... WHAT?!\nWhat is they? Show me!?	[班傑明]\n什……什麼？！\n是什麼東西？快給我看！？
+say	^660000You have shown him an autograph and a written note by Oliver Hilpert.^000000	^660000你給他看奧利佛．希爾伯特的簽名和親筆便條。^000000
+say	[Benjamin]\nOh, my god!\nThese will surely help me get closer to Mammi!\nGive them to me!	[班傑明]\n我的天啊！\n有了這些，我一定能更接近麻米！\n給我！
+menu	Don't Give	不給
+say	[Benjamin]\nOh, {*}!\nYou are the best! Thanks!	[班傑明]\n喔，{*}！\n你最棒了！謝謝！
+say	[Benjamin]\nMaaaammmiii!\nI'm going to see her tomorrow as soon as the morning comes! Mammi, I'm coming!	[班傑明]\n麻～～米～～！\n明天早上一到我就去見她！麻米，我來了！
+say	[Benjamin]\nHuh? What, are you kidding me?	[班傑明]\n嗯？什麼，你在開玩笑吧？
+say	[Benjamin]\nOh... Mammi... Oh...	[班傑明]\n喔……麻米……喔……
+say	With dreamy eyes, the man is looking down at a book in his hand.	男子用如夢似幻的眼神，低頭看著手中的書。
+say	[Curator Guys]\nOur library's Monster Encyclopedia has every monster in the Rune-Midgarts Kingdom categorized by dungeon, to help our readers find them easily.\nWe also have many essential books for adventurers. Why don't you take a look?	[圖書館管理員]\n本館的魔物百科依照地城分類，收錄了盧恩-米德加茲王國的所有魔物，方便讀者查找。\n我們也有很多冒險家必讀的書。要不要看看？
+say	[Curator Guys]\nThe other library across the street also has Monster Encyclopedias.\nIf you're interested, feel free to drop by that library as well.	[圖書館管理員]\n對街的另一間圖書館也有魔物百科。\n有興趣的話，也歡迎去那間圖書館看看。
+menu	Search books.	找書。
+menu	Look around the library.	參觀圖書館。
+say	[Curator Guys]\nDo you have a specific book in mind?\nNo problem, I'm here to assist you.\nWhat kind of book are you looking for?	[圖書館管理員]\n你有想找的書嗎？\n沒問題，我來幫你。\n你在找什麼樣的書？
+menu	Say the title.	說出書名。
+menu	Say the author.	說出作者。
+menu	Search by keyword.	用關鍵字搜尋。
+say	[Curator Guys]\nOh, do you know the title?\nSure, now what's the name?	[圖書館管理員]\n喔，你知道書名嗎？\n好的，書名是什麼？（請用英文輸入）
+say	[Curator Guys]\n{*}...?\nAlright, let me see...	[圖書館管理員]\n{*}……？\n好，我查查看……
+say	[Curator Guys]\nHmm... I'm sorry. I've worked at this place for a few decades, but I don't think I've ever seen such a book.	[圖書館管理員]\n嗯……抱歉。\n我在這裡工作了幾十年，好像從沒看過這本書。
+say	[Curator Guys]\nOh, do you know the author?\nSure, now what's the name?	[圖書館管理員]\n喔，你知道作者嗎？\n好的，作者叫什麼名字？（請用英文輸入）
+say	[Curator Guys]\nHmm... I'm sorry. I've worked at this place for a few decades, but I don't think I've ever heard of such an author.	[圖書館管理員]\n嗯……抱歉。\n我在這裡工作了幾十年，好像從沒聽過這位作者。
+say	[Curator Guys]\nYou must be having a hard time remembering the book's title or author.\nNo problem; why don't you tell me at least a little bit of what you remember?	[圖書館管理員]\n看來你想不太起來書名或作者。\n沒關係，你記得多少就告訴我一點吧？（請用英文輸入）
+say	[Curator Guys]\nHmm... I'm sorry. I've worked at this place for a few decades, but I don't think I've ever seen a book whose name is even close to the words you said.	[圖書館管理員]\n嗯……抱歉。\n我在這裡工作了幾十年，好像從沒看過名字跟你說的字沾得上邊的書。
+say	[Curator Guys]\nOh, right! I think I know the book:	[圖書館管理員]\n喔，對了！我想我知道是哪本書：
+say	[Curator Guys]\n^3131FFOliver Hilpert's\n<The Crow of the Fate>^000000!	[圖書館管理員]\n^3131FF奧利佛．希爾伯特（Oliver Hilpert）的\n《命運的烏鴉（The Crow of the Fate）》^000000！
+say	[{*}]\nThat's right! That's what I'm looking for!	[{*}]\n沒錯！我找的就是這本！
+say	[Curator Guys]\nHaha... But I have bad news for you.\nThe book has become so popular that you can't even find it from Schwarzwald, the author's country.\nWe tried to get a hold of the book, but it was too late. It'll take a while for the next editon to be published, so why don't you read a different book for now?	[圖書館管理員]\n哈哈……不過有個壞消息。\n這本書紅到連作者的國家秀發茲發德都找不到。\n我們也想進書，可惜太遲了。\n下一刷還要一段時間才會出版，要不要先讀別的書？
+say	[Curator Guys]\nIf you are not busy and really want to read the book, I have a suggestion: try Juno Library.\nYou can find every book published in Schwarzwald from the library. Chances are, you'll find it there.	[圖書館管理員]\n如果你不忙，又真的很想讀這本書，我有個建議：去朱諾圖書館看看。\n秀發茲發德出版的每一本書，那間圖書館都有。\n應該有機會找到。
+say	[Curator Guys]\nWell, Juno is quite far from here, but if you're really enthusiastic about reading such a popular book, it should be worthwile.	[圖書館管理員]\n嗯，朱諾離這裡滿遠的，不過如果你真的這麼想讀這本暢銷書，應該值得跑一趟。
+say	^660000The book isn't for you, but you believe in 100% customer satisfaction. Let's go to Juno Library now.^000000	^660000書不是你要讀的，但你相信顧客要百分之百滿意。\n現在就去朱諾圖書館吧。^000000
+say	[Curator Guys]\nEach book tells you a story of life, wisdom, happiness, and sensation.\nLook around! They are the witnesses of mankind. And everyday, we have new ones joining them.	[圖書館管理員]\n每一本書都訴說著人生、智慧、幸福與感動的故事。\n看看四周！它們都是人類的見證者。\n而且每天都有新書加入。
+say	[Curator Guys]\n^3131FFThe Crow of the Fate^000000 was sold out even before we got a hold of one copy. You won't be able to find the book anywhere in the Rune-Midgarts Kingdom.\nIf you really want to read the book, you should try Juno Library.	[圖書館管理員]\n^3131FF命運之鴉^000000在我們進到書之前就賣光了。\n在盧恩-米德加茲王國哪裡都找不到這本書。\n真的想讀的話，你應該去朱諾圖書館看看。
+say	[Curator Guys]\nOur library's Monster Encyclopedia has every monster in the Rune-Midgarts Kingdom, categorized by dungeon to help the readers find them easily.\nWe also have many essential books for adventurers. Why don't you take a look?	[圖書館管理員]\n本館的魔物百科依照地城分類，收錄了盧恩-米德加茲王國的所有魔物，方便讀者查找。\n我們也有很多冒險家必讀的書。要不要看看？
+say	[Dog]\nBowwow!\nGrrr... Bowwow!	[狗]\n汪汪！\n吼嚕嚕……汪汪！
+say	^660000A dog is barking loudly at the front of the library.^000000	^660000一隻狗在圖書館門口大聲吠叫。^000000
+say	[Library Master]\nYou damn bird! Fly away, leave!	[圖書館員]\n你這隻臭鳥！飛走，滾開！
+say	^660000A man is also yelling at the front of the library.^000000	^660000一個男人也在圖書館門口大吼大叫。^000000
+say	[Library Master]\nIt's nothing, but there's a gigantic crow sitting on the roof of this library, crowing for at least a few hours now.\nI was trying to drive it away because... It feels ominous somehow.	[圖書館員]\n沒什麼，只是有隻巨大的烏鴉停在這間圖書館的屋頂上，已經叫了好幾個小時了。\n我想把牠趕走，因為……總覺得有點不祥。
+say	[Library Master]\nGo! Fly away, you damn bird! Leave!!	[圖書館員]\n走開！飛走，你這隻臭鳥！滾！！
+say	^660000You looked up, and found a huge crow sitting on the roof of the library as if it owned the place.^000000	^660000你抬頭一看，發現一隻巨大的烏鴉大搖大擺地停在圖書館屋頂上，好像這裡是牠家一樣。^000000
+say	[Library Master]\nLeave! Gosh, it won't go away!\nI'm afraid that creepy bird will scare away my patrons!	[圖書館員]\n滾開！天啊，牠就是不走！\n我怕那隻詭異的鳥會把客人都嚇跑！
+say	[Library Master]\nUmm... Oh, well.\n(Grabbing a pebble)\nI said go away, you stupid bird!	[圖書館員]\n呃……算了。\n（撿起一顆小石子）\n我叫你滾開，你這隻笨鳥！
+say	(WHIZZ-)	（咻──）
+say	(THUD!)	（咚！）
+say	(Gush)	（噗）
+say	^660000Hit by the pebble which the man threw, the crow quickly flew up into the air.^000000\n^660000But then it started flying above the roof in a circle, and looked even spookier.^000000	^660000被男人丟的石子打中，烏鴉迅速飛上了天空。^000000\n^660000但接著牠開始在屋頂上方盤旋，看起來更詭異了。^000000
+say	[Library Master]\nGrrr... Can't you just go away?!	[圖書館員]\n吼……你就不能乾脆飛走嗎？！
+say	^660000He started yelling at the crow, but it didn't seem to care. Instead, it flew up a little higher.\nEventually he turned his head away from the crow, and gave up on driving it away. Then the dog stopped barking as well.^000000	^660000他開始對著烏鴉大吼，但烏鴉似乎毫不在意，反而飛得更高了。\n最後他把頭轉開，放棄驅趕烏鴉，狗也不再吠了。^000000
+say	^660000You looked down on the ground, and then found a couple of feathers dropped from the crow when it was hit by the pebble.^000000	^660000你低頭看向地面，發現幾根烏鴉被石子打中時掉下來的羽毛。^000000
+say	[{*}]\nWow, look at the size of these feathers. I guess such a huge crow needs big feathers to fly.	[{*}]\n哇，這些羽毛好大。\n這麼大的烏鴉，大概需要大羽毛才飛得起來吧。
+say	[Library Master]\nWhen I was young, I heard that bird feathers bring Odin's servants to bless their owner, and so many poets used them as bookmarks.	[圖書館員]\n我小時候聽說，鳥的羽毛會招來奧丁的僕人祝福牠的主人，所以很多詩人都拿羽毛當書籤。
+say	[Library Master]\nI used to have a small feather. I guess it's only natural that I've become a library master. Hahaha!	[圖書館員]\n我以前也有一根小羽毛。\n難怪我會當上圖書館員。哈哈哈！
+say	[Library Master]\nYou know the old saying, 'you can memorize Edda after 3 years of working at a library.'\nWhy don't you keep one of the feathers? Who knows? It may bring you good luck.	[圖書館員]\n你知道那句老話吧：「在圖書館工作三年，連埃達詩集都背得出來。」\n不如你留一根羽毛吧？說不定會帶給你好運喔。
+say	[{*}]\nI guess so.	[{*}]\n也是啦。
+say	^660000You picked up one of the big dark feathers from the ground.\nLooking at the lustrous feather somehow made you feel so happy, as if you had obtained treasure.^000000	^660000你從地上撿起一根又大又黑的羽毛。\n看著那根閃著光澤的羽毛，不知為何讓你很開心，彷彿得到了寶物。^000000
+say	[{*}]\n...Ahchoo!	[{*}]\n……哈啾！
+say	[Library Master]\nGod bless you. Oh, did you catch cold?\nYou should take good care of yourself, especially if you're an adventurer.	[圖書館員]\n保重啊。喔，你感冒了嗎？\n當冒險家的更要好好照顧身體。
+say	^660000You started feeling cold and began to shiver.^000000	^660000你開始覺得冷，身體不停發抖。^000000
+say	[Library Master]\nTry to drink hot Jellopy broth mixed with honey. My mother used to make that for me whenever I caught cold.\nI gurantee you that you'll get better quickly.	[圖書館員]\n試試喝加了蜂蜜的熱傑勒比結晶湯。\n我小時候每次感冒，我媽都會煮給我喝。\n保證你很快就會好起來。
+say	^660000He sounded sincere, but it doesn't sound like that kind of broth would even be effective...^000000	^660000他說得很誠懇，但那種湯聽起來根本不會有效……^000000
+say	[Library Master]\nBe careful to not catch cold!	[圖書館員]\n小心別感冒了！
+say	[Dog]\nBowwow!	[狗]\n汪汪！
+say	[Library Part-Timer]\nPeople should learn to put away books after pulling them out.\nAll these books piled up in the cart make me feel so frustrated, you know? Sigh...	[圖書館 工讀生]\n大家應該學會把拿出來的書放回去。\n推車上堆滿這些書，真的讓人很煩躁，你懂嗎？唉……
+say	[Library Part-Timer]\n...Now how may I help you?	[圖書館 工讀生]\n……請問需要什麼幫忙？
+say	[{*}]\nI'm looking for a book called <The Crow of the Fate> written by Oliver Hilpert... Ahchoo!	[{*}]\n我在找奧利佛．希爾伯特寫的《命運的烏鴉》……哈啾！
+say	[Library Part-Timer]\nAh, I remember that one... It's the one most frequently left in the cart.\nPlease enter the room on the ^3131FFright side^000000. You can find it in the Bestseller corner.	[圖書館 工讀生]\n啊，我記得那本……是最常被留在推車上的書。\n請進去^3131FF右邊^000000的房間，在暢銷書區可以找到。
+say	[{*}]\nThanks.	[{*}]\n謝謝。
+say	[Library Part-Timer]\nHow may I help you?	[圖書館 工讀生]\n請問需要什麼幫忙？
+say	[{*}]\nYes, umm... ahchoo! Where can I find old news articles...? Ahchoo!	[{*}]\n是的，呃……哈啾！\n請問舊報紙要去哪裡找……？哈啾！
+say	[Library Part-Timer]\nOh, you can find them in a corner of the right room.\nPlease be careful when you handle them since most of them are pretty ancient.	[圖書館 工讀生]\n喔，在右邊房間的角落可以找到。\n大部分都很舊了，翻閱的時候請小心。
+say	[{*}]\nThanks... Ahchoo!	[{*}]\n謝謝……哈啾！
+say	[Library Part-Timer]\n...How may I help you?	[圖書館 工讀生]\n……請問需要什麼幫忙？
+say	[{*}]\nCough... I'm looking for a book called <The Crow of the Fate> written by Oliver Hilpert.	[{*}]\n咳咳……我在找奧利佛．希爾伯特寫的《命運的烏鴉》。
+say	[Library Part-Timer]\nAh, I remember that one... It's the one most frequently left in the cart.\nGo ^3131FFupstairs^000000, and check the left shelf.	[圖書館 工讀生]\n啊，我記得那本……是最常被留在推車上的書。\n請到^3131FF樓上^000000，看左邊的書架。
+say	[Library Part-Timer]\nOliver Hilpert has attained huge fame despite his young age.\nI've read his <The Trace of the Fate> at least several times. I mean, that book is so captivating that I can never get tired of reading it.	[圖書館 工讀生]\n奧利佛．希爾伯特年紀輕輕就非常有名。\n他的《命運的蹤跡》我至少讀了好幾遍。\n那本書真的太吸引人了，怎麼讀都不膩。
+say	[Library Part-Timer]\nUmm... The most impressive scene was... Err...	[圖書館 工讀生]\n嗯……最令人印象深刻的一幕是……呃……
+say	[Library Part-Timer]\nRight! When the hero was meeting his end in the burning mansion... ^FF0000-- BEEP --^000000	[圖書館 工讀生]\n對了！就是主角在燃燒的宅邸裡迎接死亡的時候……^FF0000──嗶──^000000
+say	[Library Part-Timer]\nExcuse me, are you okay? I mean, you just kind of drifted off all of a sudden.\nYou look a little pale.	[圖書館 工讀生]\n不好意思，你還好嗎？\n你剛剛好像突然恍神了。\n臉色有點蒼白。
+say	[Library Part-Timer]\nWhy don't you go inside and take a rest? Read <The Trace of the Fate> or something.\nYou can find the book at the left bookshelf upstairs.	[圖書館 工讀生]\n要不要進去休息一下？\n讀讀《命運的蹤跡》之類的。\n那本書在樓上左邊的書架。
+say	^660000The countless number of books filling this room tell you why this place is called the Greatest Library of Juno, the City of Scholars.^000000	^660000這個房間裡塞滿了數不清的書，讓你明白為什麼這裡被稱為學術之都朱諾最大的圖書館。^000000
+say	^660000Books tagged as 'Bestseller of The Month' are stored in the middle of the shelf that's at your eye level.^000000	^660000貼著「本月暢銷書」標籤的書，放在書架中間跟視線同高的位置。^000000
+say	^660000It was not that difficult to find 'The Crow of the Fate'\nbecause it was the only book leaning against the wall of an empty shelf.^000000	^660000要找到《命運的烏鴉》並不難，\n因為它是空書架上唯一一本靠著牆的書。^000000
+say	[{*}]\nAh, luckily there's one... Ahchoo!	[{*}]\n啊，幸好還有一本……哈啾！
+say	[{*}]\nSniff... So now all I have to do is just check this out and deliver it to that Mammi fanatic.	[{*}]\n吸……現在只要借出來，送去給那個麻米狂粉就好了。
+say	^FF0000-- BEEP --^000000	^FF0000──嗶──^000000
+say	^660000You were about to pull out the book, complaining and grumbling, when suddenly it felt as if your brain exploded. You black out...^000000	^660000你一邊抱怨嘀咕，一邊正要把書抽出來，突然間腦袋像是爆炸了一樣。\n你眼前一黑……^000000
+say	...................................	……………………………
+say	...................................\n...................................	……………………………\n……………………………
+say	...................................\n...................................\n...................................	……………………………\n……………………………\n……………………………
+say	^660000You are still inside the library,\nbut you do not know if this is a dream or reality.^000000	^660000你還在圖書館裡，\n卻分不清這是夢還是現實。^000000
+say	^660000You turned your head toward the bookshelf, and found the bookshelf with the empty shelf.^000000	^660000你轉頭看向書架，看到了那個空著的書架。^000000
+say	[{*}]\nPhew... I guess I had a dream or something... Ahchoo!	[{*}]\n呼……我大概是做夢了吧……哈啾！
+say	^660000It was an indescribable dream: a burning laboratory in an unknown place in Schwarzwald.\nYou tried to think hard, but could not figure out what the dream meant.^000000	^660000那是個難以形容的夢：秀發茲發德某個不知名的地方，一間燃燒中的實驗室。\n你努力回想，卻想不出那個夢代表什麼。^000000
+say	^660000You carefully opened the book again, but nothing happened.^000000	^660000你小心地再次翻開書，但什麼事也沒發生。^000000
+say	<....at the end of the sooty fog and chaotic screams, there was a creature that looked too outrageous to be a human...>	〈……在煤煙瀰漫的濃霧與混亂的尖叫聲盡頭，有一個荒謬得不像人類的生物……〉
+say	<- Eva, what are you doing? Come over here! Hurry!-\n-I can't leave him here!-\nIgnoring the collapsing laboratory ceiling, Eva approached a test tube, carefully took out something, and then put it under her jacket. >	〈「伊娃，妳在做什麼？快過來！快點！」\n「我不能把他留在這裡！」\n伊娃不顧實驗室的天花板正在崩塌，走向一支試管，小心地取出某樣東西，藏進了外套裡。〉
+say	^660000...................................^000000	^660000……………………………^000000
+say	^660000The books was telling the exact scene that you have seen in your dream.^000000	^660000書裡描寫的，正是你在夢中看到的那一幕。^000000
+say	[{*}]\nDeja Vu? Am I having Deja Vu?	[{*}]\n既視感？我這是既視感嗎？
+say	^660000Of course, it was just a dream, but still was a very mysterious experience.^000000	^660000當然，那只是一場夢，但仍然是非常神秘的經驗。^000000
+say	'^660000Now I wonder if the scene is describing an accident that really happened in the past. If there was such big fire, I'm sure I can verify it in a newspaper.\n...I just want to know it out of curiosity...^000000'	「^660000我在想，這一幕會不會是在描寫過去真的發生過的意外。\n如果真的有那麼大的火災，報紙上一定查得到。\n……我只是出於好奇想知道而已……^000000」
+say	[{*}]\nIf I want to read news articles about fires, which section should I go to?	[{*}]\n如果我想看火災的新聞報導，應該去哪一區？
+say	^660000It is a folder with an wooden frame holding a thick pile of old newspapers.^000000	^660000這是一個木框資料夾，夾著厚厚一疊舊報紙。^000000
+say	^660000You carefully looked through the newspapers to see if you could find any articles about fire accidents.^000000	^660000你仔細翻閱報紙，看看能不能找到關於火災的報導。^000000
+say	- Page 1 -\nRenowned Assassin Sieglinde: 'I serve you only.'\n \n Sieglinde has attained the title of Greatest Assassin\nfor his professionalism\nand fame among ladies,\nfor his bad-boy image characterized by his sharpened Katar:\na handsome man that lives a life of romantic loneliness.\nRecently this Assassin-Turned-Into-Celebrity has made\na true confession with a smile on his face:\nhe has been secretly going out with a lady,\nand they are planning to wed next year.\n The lady in question is known as Priestess M,\nand she works in Prontera Church, but he refused to give us more information\nabout his fiancee for the sake of her safety.\nAs soon as the news spread,\nhis female fans showed a negative reaction\nsaying, 'This is ridiculous.\nAssassins must live alone under the shadows.'\nHopefully the fans' reaction won't cause too much worry\nto Siglinde and his soon-to-be wife.\n 	─ 第1版 ─\n知名刺客西格琳德：「我只為妳效勞。」\n \n西格琳德以專業的態度和在女性間的高人氣，獲得了最強刺客的稱號。\n他以磨得銳利的拳刃塑造出壞男孩形象，是個過著浪漫孤獨生活的美男子。\n最近，這位刺客出身的名人面帶微笑真情告白：\n他一直在和一位女士秘密交往，兩人計畫明年結婚。\n據說這位女士被稱為「祭司M」，在普隆德拉大聖堂工作，但為了未婚妻的安全，他拒絕透露更多資訊。\n消息一傳開，他的女性粉絲紛紛表示不滿：\n「太荒謬了。刺客就該獨自活在陰影之下。」\n希望粉絲的反應不會讓西格琳德和他未來的妻子太過困擾。\n 
+say	- Page 4 -\nFight Scene in Juno\n \nLast night, two young men were witnessed\nviolently fighting each other in Juno Plaza.\nAccording to the Juno soldier that arrested them,\nMr. B had not been so happy with Mr. A's\ncareless behavior, and it seems\nthat his patience finally ran out last night.\nIt seems the fight started when Mr. A put his bare sweaty feet on Mr. B's thigh,\nsaying that his feet are too sweaty.'\nBlame the hot weather, people!\n 	─ 第4版 ─\n朱諾鬥毆事件\n \n昨晚有人目擊兩名年輕男子在朱諾廣場激烈互毆。\n據逮捕他們的朱諾士兵表示，B先生一直對A先生的粗心舉動很不滿，昨晚似乎終於忍無可忍。\n據說起因是A先生說自己腳太會流汗，就把汗涔涔的光腳放到B先生的大腿上。\n各位，都怪天氣太熱了！\n 
+say	God's Warning: A Secret Lab Reduced to Ashes\n \n The smoke clouding the sky of Juno last night\nturned out to be from\na secret laboratory set on fire.\n More information about the laboratory\nhas not yet been released, but according to the witnesses,\nthe laboratory was found empty\nwithout anybody or anything inside\nexcept broken pieces of test tubes\nwhich proved that the place was used as a laboratory.\n Scientist Sion, the accident scene investigator,\nsuspects from the remnants of machines inside\nthat the laboratory must have been used\nto test biotechnology projects,\nand expressed his belief that the fire was the wrath of God,\nrighteous punishment for trifling with his creations.\n 	神的警告：秘密實驗室付之一炬\n \n昨晚籠罩朱諾天空的濃煙，原來是一間秘密實驗室起火所致。\n關於這間實驗室的詳細資訊尚未公開，但根據目擊者表示，實驗室裡空無一人、空無一物，只剩下試管碎片，證明這裡曾被當作實驗室使用。\n負責調查事故現場的科學家賽恩，從裡面殘留的機器推測，這間實驗室應該是用來進行生物科技研究，\n他也表示相信這場火災是神的憤怒，是對玩弄神之創造物的正義懲罰。\n 
+say	[{*}]\n...........................\n...........................\nThis is the place I've seen in my dream!	[{*}]\n……………………………\n……………………………\n這就是我在夢裡看到的地方！
+say	Wait, then what about the place where they escaped...?	等等，那他們逃去的地方呢……？
+say	You quickly checked the date of the news. It was too long ago\nfor you to find any more information from searching news articles.	你趕緊確認報導的日期。\n已經是很久以前的事，光靠翻舊報紙查不到更多資訊了。
+say	What if they have any descendents or successors?	他們會不會有後代或繼承者？
+say	You feel your heart beating faster with excitement.\nYou are now convinced this was not just your dream or illusion. You had a vision of what really happened in the past.	你興奮得心跳加速。\n現在你確信這不只是夢或幻覺。\n你看見的是過去真實發生過的事。
+say	[{*}]\nI can't believe this is happening!\nThink hard... It was ^FF0000an area connected to a northern cave^000000.	[{*}]\n真不敢相信會發生這種事！\n仔細想想……那是^FF0000一個連著北方洞窟的地方^000000。
+say	- Culture Page -\n- Please Save My Water -\n \nA recently acclaimed young author,\nJean Cadoc's new series\n'Please Save My Water' has been ranked at the top\nfor the most checked-out book in libraries.\n'Please Save My Water' is about a girl called Ujer\nwho was blessed by Mother Nature.\nHer father left a will on his deathbed\n to 'protect the water' against the evil,\nand she is fighting against a group of evil villains\nthat are contaminating nature so that she can purify the water.\nThis book will be soon selected as an essential academic book of\nthe Schwarzwald Republic for\npromoting morality and\npromoting environmental protection throughout the nation.\n 	─ 文化版 ─\n─ 請拯救我的水 ─\n \n近來備受好評的年輕作家尚．卡多克的新系列《請拯救我的水》，登上圖書館借閱排行榜第一名。\n《請拯救我的水》講述一個受大自然祝福的少女烏潔兒的故事。\n她的父親臨終前留下遺言，要她對抗邪惡「守護水源」，於是她為了淨化水源，與污染大自然的邪惡反派集團戰鬥。\n這本書即將被選為秀發茲發德共和國的必讀學術書籍，以在全國提倡道德與環境保護。\n 
+say	Einbech Mine Collapsed (2)\n \nAccording to an employee of Rekenber Corporation,\nwhich has been leading Einbech's mining business,\nthree dead bodies have been discovered,\nbut one survivor was admitted into a hospital.\nHe is in a critical condition,\nand also informed us that they are\nstill searching for survivors,\nand have hired specialists to investigate\nthe cause of the accident.\n 	艾音貝赫礦坑崩塌（2）\n \n據主導艾音貝赫採礦事業的雷根貝勒公司職員表示，目前已發現三具遺體，另有一名生還者送醫。\n他的情況危急，該職員也告訴我們，他們仍在搜尋生還者，並已聘請專家調查事故原因。\n 
+say	^660000It is a folder with a wooden frame holding a thick pile of old newspapers.^000000	^660000這是一個木框資料夾，夾著厚厚一疊舊報紙。^000000
+say	^660000The writer was writing in the notebook at an extremely fast pace.^000000	^660000作家正以飛快的速度在筆記本上寫字。^000000
+say	[{*}]\nLet's not disturb him, especially when he is full of creative ideas. That doesn't happen very often.	[{*}]\n還是別打擾他吧，尤其是他靈感泉湧的時候。\n那種時候可不常有。
+say	[Oliver Hilpert]\nLady Mammi...	[奧利佛．希爾伯特]\n麻米小姐……
+say	[Oliver Hilpert]\nDid you change your mind about selling Lady Mammi's picture book to me?	[奧利佛．希爾伯特]\n你改變心意，願意把麻米小姐的寫真集賣給我了嗎？
+say	[Oliver Hilpert]\nWow, thanks!	[奧利佛．希爾伯特]\n哇，謝謝！
+say	[Oliver Hilpert]\nUmm... I haven't received my publishing advance yet, but do you mind taking this instead?	[奧利佛．希爾伯特]\n呃……我的稿費預付金還沒拿到，你介意拿這個代替嗎？
+say	[Oliver Hilpert]\nOkay... I see...	[奧利佛．希爾伯特]\n好吧……我明白了……
+say	[Oliver Hilpert]\nI haven't had a chance to open it, but my publisher said it has something very rare inside. I hope that it's enough to pay you for your book.	[奧利佛．希爾伯特]\n我還沒機會打開，但出版社說裡面有非常稀有的東西。\n希望夠付你那本書的錢。
+say	[{*}]\nHaha, thanks.\nYou know, in Morocc... Ahchoo! ...There's someone who's as big a fan of Mammi's as you... Ahchoo! So why don't you go meet him?	[{*}]\n哈哈，謝謝。\n對了，在夢羅克……哈啾！……有個跟你一樣是麻米的大粉絲……哈啾！\n你要不要去見見他？
+say	[{*}]\nI got that book from him as a gift. He may have more rare books of her... Ahchoo!	[{*}]\n那本書就是他送我的。\n他可能還有更多她的稀有寫真集……哈啾！
+say	[Oliver Hilpert]\nOh, thank you so much for such valuable information!	[奧利佛．希爾伯特]\n喔，非常感謝你告訴我這麼寶貴的消息！
+say	[Oliver Hilpert]\nWah! I must write down the story that I saw in my dream last night before I forget!	[奧利佛．希爾伯特]\n哇！我得趁還沒忘記，把昨晚夢到的故事寫下來！
+say	[Oliver Hilpert]\nI hope you'll also like my next book. Then I must go... Thank you for the picture book!	[奧利佛．希爾伯特]\n希望你也會喜歡我的下一本書。\n那我先走了……謝謝你的寫真集！
+say	^660000He started running around like a chicken with its head cut off. He quickly opened his bag, took out his notebook, ran to a table, and then started writing down something at a fast speed.\nAt first, he looked pretty silly, but now he strikes you as a man that's very serious about his writing.^000000	^660000他像隻無頭蒼蠅一樣到處亂跑。\n他迅速打開包包拿出筆記本，跑到桌邊，開始飛快地寫起東西。\n一開始他看起來挺傻的，但現在你覺得他是個對寫作非常認真的人。^000000
+say	^660000You were about to leave when you found a piece of paper on the ground.^000000	^660000你正要離開時，發現地上有一張紙。^000000
+say	^660000The piece of paper is covered with scribbles, and is labeled <The Crow of the Fate> at the top. Oliver must have dropped this note containing information about his novel, <The Crow of the Fate>.^000000	^660000紙上寫滿了潦草的字，最上面寫著《命運的烏鴉》。\n這一定是奧利佛掉的，上面記著他的小說《命運的烏鴉》的資料。^000000
+say	^3131FFAncient weapon = Some kind of power source^000000\n^3131FFSeclusion - A female disciple's letter^000000\n^3131FFThe stepmother = Lover from a past life?!^000000	^3131FF古代兵器＝某種動力來源^000000\n^3131FF隱居──女弟子的信^000000\n^3131FF繼母＝前世的戀人？！^000000
+say	[{*}]\nThis dream seems pretty meaningful somehow.\nI'd better give him this note back.	[{*}]\n這個夢好像有什麼特別的意義。\n還是把這張筆記還給他吧。
+say	[{*}]\nExcuse me, Mr. Hilpert.	[{*}]\n不好意思，希爾伯特先生。
+say	[Oliver Hilpert]\n.................\n.................\n...........Huh?	[奧利佛．希爾伯特]\n………………\n………………\n…………嗯？
+say	You felt sorry for interrupting him from writing.	打斷了他的寫作，你覺得有點抱歉。
+say	[{*}]\nI think you've dropped this.	[{*}]\n你好像掉了這個。
+say	^660000You rummaged your pocket to find the memo, and then happened to drop the crow feather which you picked up outside the library. Then suddenly...^000000	^660000你在口袋裡翻找那張筆記，結果不小心把在圖書館外撿到的烏鴉羽毛掉了出來。\n接著突然……^000000
+say	(WHACK)	（啪！）
+say	^660000Oliver picked up the feather more quickly than you could, and then tore it into pieces before you could even say anything.^000000	^660000奧利佛比你更快撿起羽毛，你還來不及開口，他就把羽毛撕成了碎片。^000000
+say	^660000You looked angrily at him, and found out that he turned into a completely different person; he no longer looked stupid or serious but extremely coldhearted.^000000	^660000你氣憤地看著他，卻發現他彷彿變了一個人；\n他看起來不再傻氣或認真，而是極度冷酷。^000000
+say	[Oliver Hilpert]\nErrr?!\nWhat's happened to this feather?	[奧利佛．希爾伯特]\n呃？！\n這根羽毛怎麼了？
+say	[Oliver Hilpert]	[奧利佛．希爾伯特]
+say	Wah! Did I do this?\nOh my god, I'm sorry! I'm so sorry!	哇！是我做的嗎？\n天啊，對不起！真的很對不起！
+say	^660000He changed back to himself, and started apologizing to you for his sudden rage.^000000	^660000他恢復了原本的樣子，開始為自己突然發怒向你道歉。^000000
+say	[Oliver Hilpert]\nI... I don't know how to apologize...\nIt's just that... I became so angry that I--! Argh, I'm sorry!	[奧利佛．希爾伯特]\n我……我不知道該怎麼道歉才好……\n只是……我突然好生氣，就──！\n啊啊，對不起！
+say	[{*}]\nWell, it's okay. I happened to pick it up from the street. You don't have to apologize.	[{*}]\n嗯，沒關係。那只是我在路上撿到的。\n你不用道歉。
+say	[Oliver Hilpert]\nIf you say so, thank you for your understanding.\nPhew, I felt so guilty...	[奧利佛．希爾伯特]\n既然你這麼說，謝謝你的體諒。\n呼，我好內疚……
+say	[{*}]\nHere, take your memo back.	[{*}]\n來，你的筆記還你。
+say	[Oliver Hilpert]\nOh, you can just throw it away. It's no longer useful.\nPhew...	[奧利佛．希爾伯特]\n喔，你直接丟掉就好。\n已經沒用了。\n呼……
+say	[Oliver Hilpert]\nI'm having great ideas right now. I'm sorry, but I should go.	[奧利佛．希爾伯特]\n我現在靈感源源不絕。\n抱歉，我得走了。
+say	^660000As soon as he talked to you, he went back to his writing and became completely absorbed in his work.^000000	^660000他一跟你說完話，就回去寫作，完全沉浸在工作中。^000000
+say	[{*}]\nHe has such amazing concentration.\nI guess not everyone can make bestselling books, huh?	[{*}]\n他的專注力真驚人。\n看來不是每個人都寫得出暢銷書，對吧？
+say	[{*}]\n...Wait, I'm not sneezing anymore...\nThe headache and the heavy feeling in my chest is gone too!	[{*}]\n……等等，我不打噴嚏了……\n頭痛和胸口悶悶的感覺也消失了！
+say	[{*}]\nWhat if it was all caused by that crow feather? What if...?	[{*}]\n難道這一切都是那根烏鴉羽毛造成的？\n難道……？
+menu	It was cursed by the pebble.	是石子帶來的詛咒。
+menu	The crow has something to do with Oliver.	烏鴉跟奧利佛有關。
+say	[{*}]\nAh, I see.\nI think when the crow was hit by the pebble, its wisdom must have turned into disaster.	[{*}]\n啊，原來如此。\n我想烏鴉被石子打中的時候，牠的智慧一定變成了災禍。
+say	[{*}]\nArgh, that was all because of the library master!\nLuckily the feather is gone, so hopefuly I won't suffer any more disaster.	[{*}]\n啊啊，全都是那個圖書館員害的！\n幸好羽毛已經沒了，希望我不會再遇到什麼災難。
+say	[{*}]\nI remember Mr. Zid saying Eva had left a black feather behind her.	[{*}]\n我記得吉德先生說過，伊娃留下了一根黑色羽毛。
+say	[{*}]\nAlso, the female assistant turned into a crow flying away, and then the crow feather made me sneeze and cough.	[{*}]\n還有，那個女助手變成烏鴉飛走了，然後烏鴉羽毛就害我又打噴嚏又咳嗽。
+say	[{*}]\nYes, Mr. Hilpert's soul is cursed by the Crow!\nI wonder if he threw rocks at crows like the library master...	[{*}]\n對，希爾伯特先生的靈魂被烏鴉詛咒了！\n不知道他是不是也像圖書館員一樣拿石頭丟過烏鴉……
+say	[{*}]\n..................\nI guess it's a stupid idea.	[{*}]\n………………\n我看這個想法很蠢。
+say	[{*}]\nOh well, whatever.\nWhat matters is that I'm cured!\nIf I have another dream, I'll deal with it then~	[{*}]\n喔，算了，管他的。\n重要的是我好了！\n要是再做夢，到時候再說吧～
+say	^660000As you left the library, you thought that thinking Mr. Oliver is your half would be a better idea.^000000	^660000離開圖書館時，你覺得把奧利佛先生當成自己的另一半，或許是更好的想法。^000000
+say	[{*}]\nThat was pretty fun, but also pretty tiring. Where should I head for my next adventure?	[{*}]\n挺好玩的，不過也挺累的。\n下一趟冒險該往哪裡去呢？
+say	^660000A suspicious-looking young man is searching passing faces as if he is looking for someone.^000000	^660000一個看起來很可疑的年輕男子，打量著路過的每一張臉，好像在找人。^000000
+say	- You felt as if you have left something important behind. -	─ 你覺得自己好像把什麼重要的東西忘在後面了。─
+say	^660000The book's cover was seriously damaged, considering its recent publishing date. Many people must have turned its pages.^000000	^660000以出版不久的書來說，這本書的封面破損得很嚴重。\n一定有很多人翻過。^000000
+say	^660000You carefully turned the first page, worrying that you might have another crazy dream.^000000	^660000你擔心又會做奇怪的夢，小心翼翼地翻開第一頁。^000000
+say	.........................\n.........................\n.........................	……………………………\n……………………………\n……………………………
+say	< Since he was young - it was before he could even remember exactly how young he was - his dreams have filled his brain with immense knowledge that he had never seen or learned from anywhere else.\nHe was a little boy outside, but wiser than any grown sage. He spoke many languages so fluently that they sounded like Edda chanted by Odin.\nTo him, his small and dark underground village was a prison blocking him from satisfying his curiosity and desire for freedom.\nHe expressed his desire to learn more knowledge of the outside world to stepmother Eva, but she always ignored his wish with a stern look.\nEventually, her unreasonable dissuasion could no longer stop him from escaping his reality.\n \n- Gasp! Gasp! -\nHe ran through the darkness which seemed to have no end. He was running away from everything that tried to confine him.>	〈從他小時候起──小到他連自己當時幾歲都記不清──他的夢就讓腦中充滿了龐大的知識，那些是他從沒在任何地方看過或學過的。\n他外表是個小男孩，卻比任何成年的賢者都聰明。\n他能流利地說好幾種語言，聽起來就像奧丁吟誦的埃達詩篇。\n對他來說，那個又小又暗的地底村落，是一座阻止他滿足好奇心與自由渴望的牢籠。\n他向繼母伊娃表達想多了解外面世界的心願，她卻總是板著臉不理會。\n終於，她不講理的勸阻再也攔不住他逃離現實。\n \n─ 呼！呼！─\n他在彷彿沒有盡頭的黑暗中奔跑，逃離所有想束縛他的事物。〉
+say	< - Umm...-\n-...He's awake.-\n- Hello, can you see me? How do you feel? -\nAn old man slowly walked into the room. With a smile on the face, he sat down on a chair. The little boy felt afraid for a little while after seeing people outside his village for the first time,\nbut then he forced himself up from the bed, and looked around.\n \n- Where am I? Why am I here? - \n- I was riding a carriage last night, and found you lying in the street. My name is Haeji. You may call me Mr. Haeji, son.-\n-.......-\n- What's your name? -\n-......Al.-\n- Do you know why you're on the street? Where do you live? Your parents must be dying to see you.-\nHaeji's comment instantly brought the monsterous image of Eva to Al's mind. Inwardly, he screamed in fear.\n- I live nowhere, and I don't have parents. -\nAl had to lie no matter how long, he thought. The old man seemed to understand him: his eyes showed sympathy for the little boy. Haeji insisted that Al could stay in his mansion as long as he wanted.\nLater, after learning that Haeji was a professor of Juno City University, Al was convinced that the fates were on his side.>	〈─ 嗯……─\n─ ……他醒了。─\n─ 你好，看得見我嗎？覺得怎麼樣？─\n一位老人慢慢走進房間，面帶微笑地在椅子上坐下。小男孩第一次見到村外的人，害怕了一會兒，\n接著勉強從床上撐起身子，環顧四周。\n \n─ 這是哪裡？我為什麼在這裡？─\n─ 我昨晚搭馬車時，發現你倒在路上。我叫海吉。孩子，你可以叫我海吉先生。─\n─ ……─\n─ 你叫什麼名字？─\n─ ……艾爾。─\n─ 你知道自己為什麼會在路上嗎？你住在哪裡？你爸媽一定急著找你。─\n海吉的話讓艾爾腦中立刻浮現伊娃那怪物般的模樣。他在心裡恐懼地尖叫。\n─ 我沒有地方住，也沒有爸媽。─\n艾爾心想，不管多久都得把謊撒下去。老人似乎明白了，眼中流露出對小男孩的同情。海吉堅持艾爾想在他的宅邸住多久都可以。\n後來，艾爾得知海吉是朱諾市立大學的教授，便確信命運站在自己這邊。〉
+say	^660000You felt somebody staring at you reading the book. You turned your head, and found a dandy and yet suspicious-looking young man.^000000	^660000你感覺到有人盯著正在看書的你。\n你轉過頭，看見一個打扮時髦卻看起來很可疑的年輕男子。^000000
+say	^660000The young man approached and shook your hand with a grin on his face.^000000	^660000年輕男子走過來，笑嘻嘻地跟你握手。^000000
+say	[Suspicious-Looking Man]\nHey, you're reading <The Trace of the Fate>!\nHahaha, nice to meet you. I'm the author of that book. I've come by to check how well my new book, <The Crow of the Fate>, is doing, and it's a great honor to meet a fan of mine! I feel embarrassed, but thanks! Hehe.	[看似可疑的男子]\n嘿，你在看《命運的蹤跡》耶！\n哈哈哈，幸會。我就是那本書的作者。\n我是來看看我的新書《命運的烏鴉》賣得怎麼樣，能遇到我的書迷真是莫大的榮幸！\n真不好意思，不過謝謝你！嘿嘿。
+say	[{*}]\nCough, no, I'm not a fa...	[{*}]\n咳，不，我不是書……
+say	[Oliver Hilpert]\nOh, right! Do you want my autograph?	[奧利佛．希爾伯特]\n喔，對了！你要我的簽名嗎？
+say	(Scribble)	（唰唰唰）
+say	[Oliver Hilpert]\n^660000He took out a big piece of paper from his bag, drew something really fast, and then handed it to you.^000000	[奧利佛．希爾伯特]\n^660000他從包包裡拿出一大張紙，飛快地畫了些什麼，然後遞給你。^000000
+say	Haha, look. I've signed it as big as I could so that you can brag about this to your friends!	哈哈，你看。我簽得能多大就多大，讓你可以跟朋友炫耀！
+say	[Oliver Hilpert]\nYou know, I just wrote what I saw in my dream; I didn't know people would love my stories so much! It's very surprising to me.	[奧利佛．希爾伯特]\n其實啊，我只是把夢裡看到的寫下來而已，沒想到大家這麼喜歡我的故事！\n我自己也很驚訝。
+say	[{*}]\nDream?	[{*}]\n夢？
+say	[Oliver Hilpert]\nYes, I've been having dreams that are so vivid, they feel like reality.\nI was told great writers usually find their inspiration from their dreams. I guess I was born to be one of them. Hahaha!	[奧利佛．希爾伯特]\n對，我一直在做非常逼真的夢，感覺就像真的一樣。\n聽說偉大的作家通常都是從夢裡得到靈感。\n看來我天生就是其中之一。哈哈哈！
+say	You felt something uncomfortable about this so-called dream. You wanted to understand the meaning of what you've seen while reading the book.\nIf Oliver was dreaming exactly the same things as you, that might mean he and you are sharing dreams. Then again, you've discovered the cave village in the book actually exists.	你對這個所謂的夢感到有點不對勁。你想弄懂自己讀書時看到的東西代表什麼。\n如果奧利佛夢到的跟你一模一樣，可能代表你們在共享夢境。\n再說，你也發現書中那個洞窟村落真的存在。
+say	[{*}]\nThe hero Al was having dreams...	[{*}]\n主角艾爾也在做夢……
+say	[Oliver Hilpert]\nWah!\nIsn't that over there?!	[奧利佛．希爾伯特]\n哇！\n那邊那個不就是嗎？！
+say	^660000You quickly turned your head following his eyes. There was nothing but your bag.^000000	^660000你順著他的視線趕緊轉頭，那裡除了你的包包什麼也沒有。^000000
+say	[{*}]\nAh... Ahchoo! Mr. Hilpert, are you interested in my bag? It's just a simple bag I got from the Novice Training Grounds...	[{*}]\n啊……哈啾！希爾伯特先生，你對我的包包有興趣嗎？\n這只是我在初學者修練場拿到的普通包包……
+say	[Oliver Hilpert]\nNo, no!	[奧利佛．希爾伯特]\n不是，不是！
+say	[Oliver Hilpert]\nI was looking at the thing shining under the cover of the bag!	[奧利佛．希爾伯特]\n我是在看包包蓋子底下那個閃閃發亮的東西！
+say	^660000You checked what the thing in your bag was, and it was...^000000	^660000你看了看包包裡的東西，那是……^000000
+say	[Oliver Hilpert]\nLady Mammi!	[奧利佛．希爾伯特]\n麻米小姐！
+say	^660000Yes, it was the picture book of Mammi, an idol whom Benjamin of Morocc insists to be one of the three greatest idols in the Rune-Midgarts Kingdom. That must be why Oliver is squealing in delight.^000000	^660000沒錯，那是麻米的寫真集。\n夢羅克的班傑明堅稱她是盧恩-米德加茲王國三大偶像之一。\n難怪奧利佛會高興得尖叫。^000000
+say	[{*}]\nAhchoo! Are you also a Mammi fan?	[{*}]\n哈啾！你也是麻米的粉絲嗎？
+say	[Oliver Hilpert]\nAre you kidding?! Of course!\nTell me, where you can find another intelligent and beautiful woman like her?\nI believe she's the reincarnation of the Wisdom Goddess who was expelled to the Midgard Continent by jealous goddesses.	[奧利佛．希爾伯特]\n你在開玩笑嗎？！當然是！\n你說說看，還能在哪裡找到像她這麼聰明又美麗的女人？\n我相信她是被善妒的女神們趕到米德加德大陸的智慧女神轉世。
+say	^660000Mammi seems to have a strange level of popularity that you can never understand.^000000	^660000麻米似乎有一種你永遠無法理解的奇妙人氣。^000000
+say	[Oliver Hilpert]\nMay I see?	[奧利佛．希爾伯特]\n可以給我看看嗎？
+say	^660000You have given him Mammi's picture book.^000000	^660000你把麻米的寫真集交給他。^000000
+say	[Oliver Hilpert]\n.................	[奧利佛．希爾伯特]\n………………
+say	[Oliver Hilpert]\n...Oh!	[奧利佛．希爾伯特]\n……喔！
+say	[Oliver Hilpert]\n...Ooooh!	[奧利佛．希爾伯特]\n……喔喔喔！
+say	[Oliver Hilpert]\nAh... This is why I'm in love with Lady Mammi.\nAdventurer, you must be an enthusiastic fan of her as well. Where did you find this rare picture book?	[奧利佛．希爾伯特]\n啊……這就是我愛上麻米小姐的原因。\n冒險家，你一定也是她的狂熱粉絲吧。\n這本稀有的寫真集你是在哪裡找到的？
+say	[{*}]\nNo, I got it as a gift from someone... Ahchoo!	[{*}]\n不，這是別人送我的……哈啾！
+say	[Oliver Hilpert]\nWhat? Now I'm shocked!\nIt's shocking to see you unimpressed by the beauty of Lady Mammi,\nbut it is more shocking that God has given such a rare picture book of her\nto someone like you who does not appreciate its value!\nI flew over to the Rune-Midgarts Kingdom on the earliest airship\nto get this book on the day it was released, but the books were sold out. The person right in front of me got the last one!	[奧利佛．希爾伯特]\n什麼？我太震驚了！\n你對麻米小姐的美貌無動於衷已經夠讓人震驚了，\n更震驚的是，神竟然把她這麼稀有的寫真集，\n交給你這種不懂得欣賞它價值的人！\n為了在發售當天買到這本書，我搭最早的飛空艇飛到盧恩-米德加茲王國，結果書賣光了。\n最後一本被排在我正前面的人買走了！
+say	[{*}]\n...............\nI... I see...	[{*}]\n……………\n這……這樣啊……
+say	[Oliver Hilpert]\nUmm...\nIf you don't really like that book, why don't you sell it to me?	[奧利佛．希爾伯特]\n呃……\n如果你沒那麼喜歡那本書，要不要賣給我？
+say	[Oliver Hilpert]\nAs I told you earlier, it's something I'm willing to cross continents to get. Please?\nI really want to buy your book!	[奧利佛．希爾伯特]\n我剛才說過，那是我願意跨越大陸也要得到的東西。\n拜託？\n我真的很想買你的書！
+menu	Sell	賣
+menu	Don't Sell	不賣
+say	[???]\nWaaaaah!	[？？？]\n哇啊啊啊啊！
+say	^660000Startled by a terrifying scream, you regained consciousness. It seems that you were lost in time for quite a while.^000000	^660000一聲恐怖的尖叫把你嚇醒了。\n你似乎失去時間感好一陣子了。^000000
+say	^660000You scrambled to stand on you feet, and then followed the sound of the scream to an old and abandoned building.^000000	^660000你連忙站起來，循著尖叫聲來到一棟老舊的廢棄建築。^000000
+say	^660000The old, huge and somehow intimidating building was expelling dark red smoke out of broken and open windows.^000000	^660000這棟又老又大、莫名給人壓迫感的建築，正從破碎敞開的窗戶冒出暗紅色的濃煙。^000000
+say	^660000While trying to remember what happened, you encounter a woman who passes by you. You instinctively reach for her shoulder to get her attention.^000000	^660000你努力回想發生了什麼事時，一個女人從你身旁經過。\n你本能地伸手搭她的肩膀，想引起她注意。^000000
+say	[{*}]\nAhchoo! Ahchoo! Gosh...\nHey, where am I...?	[{*}]\n哈啾！哈啾！天啊……\n喂，這裡是哪裡……？
+say	- Pzzzz -	─ 滋滋滋 ─
+say	^660000Surprisingly, your arm passed through her body.^000000	^660000令人驚訝的是，你的手臂穿過了她的身體。^000000
+say	[{*}]\n...Where the hell am I?	[{*}]\n……這到底是什麼鬼地方？
+say	[Researcher]\nFire!\nEverybody, move, move!	[研究員]\n失火了！\n大家快走，快走！
+say	[Researcher]\nCough, cough!\nArgh... I can't breathe... I have to get out...	[研究員]\n咳咳！\n啊……喘不過氣……得快出去……
+say	^660000You walked through the flame engulfed hallway and ended at a room that was about to collapse, just like everywhere else in this place.^000000	^660000你穿過被火焰吞噬的走廊，來到一個房間，這裡就跟其他地方一樣搖搖欲墜。^000000
+say	^660000You could not clearly see what was inside the room because of all the smoke, but you knew there was something there.^000000	^660000因為滿是濃煙，你看不清房間裡有什麼，但你知道那裡有東西。^000000
+say	^660000You squinted your eyes, and listened. You could hear human voices, but their silhouettes of whomever was talking were not human shaped.^000000	^660000你瞇起眼睛仔細聽。\n你聽得到人的聲音，但說話者的身影卻不是人形。^000000
+say	[Female]\nCough! Fire... Cough!\nGoddamn humans... Cough, cough!	[女性]\n咳！火……咳！\n該死的人類……咳咳！
+say	^660000Her coughing grew worse as the roaring of the flames grew stronger.^000000	^660000隨著火焰的咆哮越來越猛烈，她咳得也越來越厲害。^000000
+say	[Male]\nThey ran away, and left us behind to die!	[男性]\n他們逃走了，把我們丟在這裡等死！
+say	[Female]\n...Are we going to die?	[女性]\n……我們會死嗎？
+say	[Male]\nDie? ...Haha.\n^3131FF'Eva'^000000, we won't die... We were never exactly alive to begin with.	[男性]\n死？……哈哈。\n^3131FF「伊娃」^000000，我們不會死的……\n我們本來就不算真正活著。
+say	- Crumbling -	─ 崩塌 ─
+say	[Male]\nArgh!	[男性]\n啊！
+say	^660000The only exit was blocked by steel bars; no one could get out of the room enveloped in flames. Then, a corner of a wall crumbled by the heat from the fire.^000000	^660000唯一的出口被鐵柵欄擋住了，沒有人能逃出這個被火焰包圍的房間。\n這時，牆壁的一角被火的高溫燒得崩塌了。^000000
+say	^660000The male silhouette quickly approached the wall, and started to dig at the crumbled corner.^000000	^660000男性身影迅速走向牆邊，開始挖那個崩塌的角落。^000000
+say	[Male]\n...It's done!	[男性]\n……好了！
+say	[Male]\nLet's go, Eva!	[男性]\n走吧，伊娃！
+say	[Eva]\nWait, we have to take the children with us.	[伊娃]\n等等，我們得把孩子們一起帶走。
+say	^660000The female silhouette called Eva approached the test tubes standing in a row against a wall.^000000	^660000被稱為伊娃的女性身影，走向靠牆排成一列的試管。^000000
+say	[Male]\nEva!! We don't have time to save all of them! Come here!	[男性]\n伊娃！！我們沒時間救他們全部！快過來！
+say	^660000Suddenly a flash of light stung your eyes. A few seconds later, you opened your eyes and found that you were somewhere in Schwarzwald.^000000	^660000突然一道閃光刺痛了你的眼睛。\n幾秒後你睜開眼，發現自己在秀發茲發德的某處。^000000
+say	^660000And you aren't alone: you can now clearly see the man and woman that escaped the laboratory.^000000	^660000而且你不是一個人：\n你現在能清楚看見從實驗室逃出來的那對男女。^000000
+say	[{*}]\nUmm...	[{*}]\n呃……
+say	[Grotesque Man]\nWhere should we go?\nNo one will welcome us... We look like monsters!	[怪異的男子]\n我們該去哪裡？\n沒有人會歡迎我們……我們看起來就像怪物！
+say	[Eva]\n...\nI know a cave that's hidden in the north.\nWe can stay there for a while.	[伊娃]\n……\n我知道北方有個隱密的洞窟。\n我們可以在那裡待一陣子。
+say	^660000They seemed completely oblivious of your presence, and headed north.^000000	^660000他們似乎完全沒察覺你的存在，往北方走去。^000000
+say	^660000You were looking at their backs as they left, and then noticed that you were holding the book you were reading in your hands. Then....^000000	^660000你看著他們離去的背影，發現自己手上拿著剛才在讀的書。\n接著……^000000
+say	^660000You wake up, and look around you. Somehow, you've now ended up in a huge mansion.^000000	^660000你醒過來環顧四周。\n不知為何，你現在來到了一座巨大的宅邸。^000000
+say	^660000You suddenly feel a sharp pain in your chest, as if someone were squeezing your heart.^000000	^660000你突然感到胸口一陣劇痛，彷彿有人緊緊揪住你的心臟。^000000
+say	^660000This mansion looks very elegant and expensive, but it is on fire, just like the laboratory in your first dream.^000000	^660000這座宅邸看起來非常高雅昂貴，卻跟你第一個夢裡的實驗室一樣陷入火海。^000000
+say	^660000You're having trouble thinking because of your chest pain and the fire, but you know that this mansion won't last long. You look around for an exit, and see a man standing downstairs in the center of flames.^000000	^660000胸口的痛和大火讓你難以思考，但你知道這座宅邸撐不了多久。\n你四處尋找出口，看見一個男人站在樓下的火焰中央。^000000
+say	^660000He didn't seem to care that he'd perish along with the mansion, and was talking slowly in a low, sad voice.^000000	^660000他似乎不在乎自己會跟宅邸一起燒毀，用低沉悲傷的聲音緩緩說著話。^000000
+say	[Mysterious Man]\n.....................\nAfter all, God has trifled with me...\nThis was his plan all long...\nEven my best friends were his puppets...	[神秘男子]\n…………………\n終究，神還是玩弄了我……\n這一切從頭到尾都是祂的計畫……\n就連我最好的朋友都是祂的傀儡……
+say	[Mysterious Man]\nI strongly resent my fate...\nBut I'm ready to accept the end... Of everything...	[神秘男子]\n我深深怨恨自己的命運……\n但我已經準備好接受終結……一切的終結……
+say	^660000He could not finish his words before flames swallowed him up. At the same time, you were...^000000	^660000他話還沒說完，就被火焰吞沒了。\n同時，你也……^000000
+say	..................\n..................\n..................\n..................	………………\n………………\n………………\n………………
+say	[Mysterious Man]\n..................\n..................\n..................\nE...Eva, no!	[神秘男子]\n………………\n………………\n………………\n伊……伊娃，不要！
+say	[Mysterious Man]\nWas it a dream?\n..................\n...Gosh, that was strange.	[神秘男子]\n是夢嗎？\n………………\n……天啊，好奇怪的夢。
+say	[Mysterious Man]\nMother was... She was a regular human.\nWas I standing next to her?\n..................	[神秘男子]\n母親她……她是個普通人類。\n我當時站在她旁邊嗎？\n………………
+say	^660000He mumbled to himself, and brushed back his sweaty hair with a trembling hand.^000000	^660000他喃喃自語，用顫抖的手撥開汗濕的頭髮。^000000
+say	[{*}]\nA dream again.\nI guess he won't be able to see or hear me, just like the others.	[{*}]\n又是夢。\n我想他也跟其他人一樣，看不到也聽不到我吧。
+say	^660000You put your guard down, and stare at him.\nSuddenly his face distorted in anger as he looked right back at you.^000000	^660000你放下戒心，盯著他看。\n突然間，他直直回望著你，臉孔因憤怒而扭曲。^000000
+say	[Mysterious Man]\nHow the hell did you find me?!	[神秘男子]\n你到底是怎麼找到我的？！
+say	[{*}]\n...Wah! He can see me! He can see me!	[{*}]\n……哇！他看得到我！他看得到我！
+say	[Mysterious Woman]\nYou don't have to be so angry at me, sir.	[神秘女子]\n您用不著對我這麼生氣，先生。
+say	^660000As soon as you heard her voice,\nyou turned around and found a woman standing there.^000000	^660000一聽到她的聲音，\n你轉過身，發現一個女人站在那裡。^000000
+say	[Mysterious Woman]\nIt was almost done, but then you broke all of them -- even ^FF00FFBEEP^000000 and ^FF00FFBEEP^000000 -- and were hiding in here.	[神秘女子]\n明明就快完成了，你卻把它們全毀了──連^FF00FF嗶^000000和^FF00FF嗶^000000也是──然後躲在這裡。
+say	[Mysterious Man]\nThey weren't supposed to exist in this world!	[神秘男子]\n它們本來就不該存在於這個世界！
+say	[Mysterious Woman]\nIt's his decision. Your fate is on his...	[神秘女子]\n這是祂的決定。你的命運就掌握在祂的……
+say	[Mysterious Man]\nShut up!	[神秘男子]\n閉嘴！
+say	^660000The raging man drew a sword, and pointed it at her. She then suddenly transformed into a crow and flew away. The echos of her laughter could be heard outside the window.^000000	^660000暴怒的男子拔出劍指向她。\n她卻突然變成一隻烏鴉飛走了。\n窗外迴盪著她的笑聲。^000000
+say	[Echoing Voice]\nYou are bound to your fate, no matter how hard you try to escape...	[迴盪的聲音]\n不管你多努力想逃，你都被命運束縛著……
+say	[Cave Settler]\nNo outsiders are allowed beyond this point.	[洞穴村民]\n外人不准再往前走。
+menu	No, listen to me!	不，聽我說！
+say	[Cave Settler]\nHah, I knew you would be scared of me!	[洞穴村民]\n哈，我就知道你會怕我！
+say	[{*}]\nAh... Ahchoo!\n'I'm not like other outsiders... Ahchoo!\nI have a goal to achieve in here... Ahchoo!	[{*}]\n啊……哈啾！\n「我跟其他外人不一樣……哈啾！\n我來這裡有目的……哈啾！
+say	^660000Although you a bit intimidated by this guard, and your sneezing definitely not helping, you continue.^000000	^660000雖然這個守衛讓你有點畏懼，噴嚏也絕對幫不上忙，你還是繼續說下去。^000000
+say	[{*}]\nI'm here to find somebody!	[{*}]\n我是來找人的！（請用英文輸入她的名字）
+say	Her name is ^FF0000{*}^000000!	她的名字是^FF0000{*}^000000！
+say	[Cave Settler]\nAre you kidding me? If you're looking for a missing child, go to the Juno police station!	[洞穴村民]\n你在開玩笑嗎？要找走失的小孩，去朱諾警察局！
+say	[Cave Settler]\n............!!!!	[洞穴村民]\n…………！！！！
+say	[Cave Settler]\nDid you just say Eva?\nHmm...\nWait here.	[洞穴村民]\n你剛剛說伊娃？\n嗯……\n在這裡等著。
+say	[Cave Settler]\nHey, Jaeda!	[洞穴村民]\n喂，傑宜達！
+say	[Cave Settler]\nGo upstairs, and tell Eva that she has a visitor.	[洞穴村民]\n上樓去，告訴伊娃有人來找她。
+say	^660000Surprisingly, he seemed to know who Eva is. You still could not believe that she actually exists! It's all so very strange.^000000	^660000令人意外的是，他似乎知道伊娃是誰。\n你還是不敢相信她真的存在！\n這一切實在太奇怪了。^000000
+say	^660000You can feel the excitement and anticipation well within you. Maybe you're coming closer to learning what your dreams really mean.^000000	^660000你能感覺到心中湧起的興奮與期待。\n說不定你就快弄懂那些夢真正的意義了。^000000
+say	[Cave Settler]\nHmm... Yeah? I see.	[洞穴村民]\n嗯……是嗎？我知道了。
+say	[Cave Settler]\nHey, you can pass. Go upstairs, but you'd better think twice before trying anything funny. Do you understand me?	[洞穴村民]\n喂，你可以過去了。\n上樓吧，不過想耍什麼花招之前最好三思。\n聽懂了沒？
+say	^660000The stern-looking man examined you, and then stepped to the side, allowing you to pass.\nYou clenched your fists in nervousness, and then started up the dark stairwell.^000000	^660000那個表情嚴厲的男人打量了你一番，然後退到一旁讓你通過。\n你緊張地握緊拳頭，走上昏暗的樓梯。^000000
+say	^660000His voice is as stern and intimidating as his appearance.^000000	^660000他的聲音就跟他的外表一樣嚴厲又嚇人。^000000
+say	[Cave Settler]\nDo you still have business with Zid?\nYou'd better finish it quickly because we don't like outsiders running around our village.	[洞穴村民]\n你還有事找吉德嗎？\n最好快點辦完，我們不喜歡外人在村子裡亂晃。
+say	^660000Although you're a bit intimidated by this guard, and your sneezing definitely not helping, you continue.^000000	^660000雖然這個守衛讓你有點畏懼，噴嚏也絕對幫不上忙，你還是繼續說下去。^000000
+say	^660000You are looking at a man who appears as hideous as a monster.\nHe was the man with Eva that you saw in your dream. Of course, he's older now, and his age is showing in his face and skin.^000000	^660000你眼前是一個長得像怪物一樣醜陋的男人。\n他就是你在夢中看到、跟伊娃在一起的那個男人。\n當然，他現在老了，歲月都寫在他的臉和皮膚上。^000000
+say	(WHIZZ)	（咻）
+say	[{*}]\nArgh...	[{*}]\n啊……
+say	^660000The pain in your chest suddenly hits you...\nAnd your lungs seem much weaker from all of the coughing and sneezing you've suffered lately.^000000	^660000胸口的疼痛突然襲來……\n最近一直咳嗽打噴嚏，你的肺似乎變得虛弱許多。^000000
+say	^660000Rubbing your chest to ease the pain, you keep staring at him in surprise.^000000	^660000你揉著胸口減輕疼痛，依然驚訝地盯著他看。^000000
+say	^660000Thankfully, he speaks to you first.^000000	^660000幸好，他先開口了。^000000
+say	[Monsterous Man]\nDoes my appearance bother you?	[怪物長相的男子]\n我的樣子讓你不舒服嗎？
+say	[Monsterous Man]\nSo, you know Eva... Huh?	[怪物長相的男子]\n所以，你認識伊娃……是嗎？
+say	^660000He sounded weak, as if he did not have enough energy to talk.^000000	^660000他的聲音很虛弱，好像連說話的力氣都沒有。^000000
+say	[{*}]\nUmm... Ahchoo!	[{*}]\n呃……哈啾！
+say	[{*}]\nDo you know a man by the name of Oliver Hilpert?	[{*}]\n你認識一個叫奧利佛．希爾伯特的人嗎？
+say	[Monsterous Man]\nOliver? Well, I don't think so.\nWhat does he have to do with anything?	[怪物長相的男子]\n奧利佛？嗯，應該不認識。\n他跟這件事有什麼關係？
+say	^660000You have given him Oliver's novel, <The Crow of the Fate>, explaining strange events that have happened to you.^000000	^660000你把奧利佛的小說《命運的烏鴉》交給他，並說明發生在你身上的怪事。^000000
+say	....................\n....................	………………\n………………
+say	....................\n....................\n....................	………………\n………………\n………………
+say	^660000He squinted his eyes in curiosity and looked through a few pages of the book quietly. Then he opened his mouth as he handed the book back to you.^000000	^660000他好奇地瞇起眼，安靜地翻了幾頁。\n接著他把書還給你，開口說話。^000000
+say	[Monsterous Man]\nI'm surprised that the story in this book is... It's similar to my life story. Very similar.	[怪物長相的男子]\n真驚訝，這本書裡的故事……跟我的人生很像。\n非常像。
+say	[Zid]\nMy name is Zid. Tell me what you want from me. I want to know more about this book.	[吉德]\n我叫吉德。\n告訴我你想問什麼。\n我想多了解這本書。
+menu	About the Cave Village	關於洞窟村落
+menu	About Himself	關於他自己
+menu	About Eva	關於伊娃
+say	[Zid]\nDid you notice that our villagers look different?	[吉德]\n你有注意到我們村民的長相跟一般人不一樣嗎？
+say	[Zid]\nHuman curiosity has led to great achievements and contributions, but there is a point where knowledge may be too much to handle.\nEveryone in this village is a runaway... We are victims of what happens when people play God, seek out forbidden knowledge, and toy with life.	[吉德]\n人類的好奇心帶來了偉大的成就與貢獻，但知識總有超出人所能承受的時候。\n這個村子裡的每個人都是逃亡者……\n我們是人類扮演上帝、追求禁忌知識、玩弄生命所造成的犧牲者。
+say	[Zid]\nWe have no choice but hide here because they are too powerful for us to speak out against... And we know that isn't right.	[吉德]\n他們太強大了，我們沒辦法出聲反抗，只好躲在這裡……\n我們也知道這樣不對。
+say	[Zid]\nI was a normal man once, but poverty made me lose my pride, self-esteem, and identity.\nI was sick and tired of worrying about food everyday, and I volunteered to be a test subject in some experiment.\nI no longer had to worry about starving, but my life as a 'human' ended that day.	[吉德]\n我曾經是個普通人，但貧窮讓我失去了自尊、自信和自我。\n我厭倦了每天為三餐發愁，就自願去當某個實驗的受試者。\n從此我再也不必擔心挨餓，但我身為「人類」的人生也在那天結束了。
+say	[Zid]\nAt first, Eva and I were the only ones here, but others joined us, and we formed a small settlement.\nNow I'm the oldest villager, and feel the heavy responsibility of protecting others.	[吉德]\n一開始這裡只有我和伊娃，後來其他人也加入我們，形成了一個小聚落。\n現在我是村裡最年長的人，深感保護其他人的責任重大。
+say	[Zid]\nThe laboratory in which Eva and I were being tested was not ordinary.\nIt was built to test and duplicate God's power of creation.	[吉德]\n我和伊娃接受實驗的那間實驗室並不尋常。\n它是為了測試並複製神的創造之力而建的。
+say	[Zid]\nThey failed to achieve their objective, and caused a series of unfortunate events\nby trying to manipulate materials that were difficult to even examine.\nThey believed their research would open a whole new world for mankind...	[吉德]\n他們沒能達成目標，\n還因為試圖操控那些連研究都很困難的材料，引發了一連串不幸的事件。\n他們相信自己的研究會為人類開啟一個全新的世界……
+say	[Zid]\nEva was one of them... Although she wasn't kind, she at least sympathized for me because I sold myself out of poverty.	[吉德]\n伊娃也是他們的一員……\n她雖然不算親切，但至少同情我是因為貧窮才出賣自己。
+say	[Zid]\nShe had a man who loved her so much...\nHis name was Sefakiest, and he always supported her research.	[吉德]\n有個男人非常愛她……\n他叫塞法基斯特，總是支持她的研究。
+say	[Zid]\nHe... Killed himself in despair after Eva was turned into a mutant just like me... She wanted him to use her as his test subject.\nNo one expected him to end his life so easily when he was the most enthusiastic researcher of all.	[吉德]\n他……在伊娃變成跟我一樣的突變體後，絕望地自殺了……\n是她自己要他把她當成受試者的。\n他明明是所有研究員中最熱衷的一個，沒人想到他會這麼輕易地結束生命。
+say	[Zid]\nThen somebody set the laboratory on fire. I assume you've seen that in your dream. The fire completely burned down the building.	[吉德]\n後來有人放火燒了實驗室。\n我想你在夢裡已經看到了。\n那場大火把整棟建築燒得精光。
+say	[Zid]\nEva and I were able to escape before we could be found, and then settled down here. After all, we can't just mingle with ordinary humans.	[吉德]\n我和伊娃在被人發現之前逃了出來，然後在這裡定居。\n畢竟我們不能混在普通人類之中。
+say	[Zid]\nEva managed to save one of the test subjects which actually grew up into a normal looking human, but he was actually perfect.	[吉德]\n伊娃救出了其中一個實驗體，他長大後外表跟普通人類沒兩樣，但其實他是完美的。
+say	[Zid]\nThat boy ran away when he was about 10. I guess he hit puberty... You know boys and girls at that age.	[吉德]\n那個男孩大約10歲時逃走了。\n大概是進入青春期了吧……\n你也知道那個年紀的孩子是什麼樣子。
+say	[Zid]\nEva couldn't forget him. She was waiting for his return inside this dark cave. For a while, he was sending letters without his address, but then they stopped coming. That's when Eva disappeared.\nI found ^3131FFa giant black feather^000000 in her room after she left.	[吉德]\n伊娃忘不了他。\n她一直在這個黑暗的洞窟裡等他回來。\n有一陣子他會寄來沒寫地址的信，後來就再也沒有了。\n伊娃就是在那時候失蹤的。\n她離開後，我在她房間裡發現了^3131FF一根巨大的黑色羽毛^000000。
+say	[Zid]\nI don't know why, but... I believe Eva no longer exists...	[吉德]\n我也不知道為什麼……\n但我相信伊娃已經不在這世上了……
+say	[Zid]\nHmm...\nMaybe Oliver is Eva's boy...	[吉德]\n嗯……\n說不定奧利佛就是伊娃的那個男孩……
+say	[Zid]\nNo, he's too young to be him because it happened a long time ago...	[吉德]\n不，那是很久以前的事了，他太年輕，不可能是他……
+say	[Zid]\n.........................	[吉德]\n……………………………
+say	[Zid]\nI guess it's just an old memory... Why should I care? Why should anyone?	[吉德]\n我想那只是陳年往事罷了……\n我又何必在意？又有誰會在意？
+say	^660000Zid stopped talking, and then lowered his head. After the pause, he opened his mouth again.^000000	^660000吉德停下話，低下了頭。\n沉默了一會兒，他再次開口。^000000
+say	[Zid]\nNow I'm too old to remember even Eva or the boy.\nMy purpose in life is to protect the other villagers. They have lives ahead of them, living inside this dark cave.	[吉德]\n現在我老得連伊娃和那個男孩都記不太清了。\n我活著的目的是保護其他村民。\n他們還有未來，得在這個黑暗的洞窟裡活下去。
+say	[Zid]\nThe book was interesting, but I'm sure that guy, Oliver, experienced the same thing that happened to you.	[吉德]\n這本書很有意思，但我相信那個叫奧利佛的人，也經歷了跟你一樣的事。
+say	[Zid]\nEven if he has something to do with Eva, it's too late to do anything for her.	[吉德]\n就算他跟伊娃有關，現在也來不及為她做什麼了。
+say	[Zid]\nThink about it: who can save us from this dark cave, even if Eva or that boy is still alive? The answer is nobody.	[吉德]\n想想看：就算伊娃或那個男孩還活著，誰能把我們從這個黑暗的洞窟裡救出去？\n答案是沒有人。
+say	[Zid]\n.................................	[吉德]\n……………………………
+say	[Zid]\nI'm so sorry for not being much help.\nYou'd better wake up from the dream, and move on with your life.\n...Sadly everything is nothing but a dream...	[吉德]\n很抱歉沒幫上什麼忙。\n你最好從夢裡醒來，繼續過你的人生。\n……可悲的是，一切都不過是一場夢……
+say	[Zid]\nIf you really feel sorry for us, please do not let others know where we are.	[吉德]\n如果你真的同情我們，請不要讓別人知道我們在哪裡。
+say	^660000Zid turned his head away from you. You're still not sure if all of this is really happening. It's all so surreal...^000000	^660000吉德把頭轉開。\n你還是不確定這一切是不是真的。\n實在太不真實了……^000000
+say	^660000Frustrated by the conversation with Zid, you have decided to go back to Morocc and forget everything.^000000	^660000跟吉德的談話讓你很沮喪，你決定回夢羅克，把一切都忘掉。^000000
+say	Zid seemed to have lost his interest in the book.\nYou have decided to deliver the book to Benjamin of Morocc.	吉德似乎對這本書失去了興趣。\n你決定把書交給夢羅克的班傑明。
+say	[Monsterous Man]\nDon't look at my face...	[怪物長相的男子]\n別看我的臉……
+say	[Cave Settler]\n(Startled)	[洞穴村民]\n（嚇一跳）
+say	[Cave Settler]\nMumble... Mumble...	[洞穴村民]\n嘀嘀咕咕……嘀嘀咕咕……
+say	[Cave Settler]\nHeh...\nYou want... This?	[洞穴村民]\n嘿嘿……\n你想要……這個？
+say	- She showed you Monster's Feed. -	─ 她給你看了魔物飼料。─
+say	[Cave Settler]\nAccessory!\nMy pretty accessory!\nWaaah!\nMy accessory is gone!	[洞穴村民]\n飾品！\n我漂亮的飾品！\n哇啊啊！\n我的飾品不見了！
+say	[Cave Settler]\nNo one in this village welcomes you. Go back.	[洞穴村民]\n這個村子沒有人歡迎你。\n回去吧。
+say	[Cave Settler]\nYour eyes are so tempting... I wanna eat them! Heh heh!	[洞穴村民]\n你的眼睛好誘人……好想吃掉！\n嘿嘿！
+say	[Cave Settler]\nHoho, did he really say that yesterday...?\nWah!	[洞穴村民]\n呵呵，他昨天真的那樣說了嗎……？\n哇！
+say	[Cave Settler]\nIt's a human...	[洞穴村民]\n是人類……
+say	(Whisper)\n(Whisper)	（竊竊私語）\n（竊竊私語）

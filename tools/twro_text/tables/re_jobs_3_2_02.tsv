@@ -1,0 +1,847 @@
+# source: rathena/npc/re/jobs/3-2/shadow_chaser.txt
+# source: rathena/npc/re/jobs/3-2/sorcerer.txt
+# source: rathena/npc/re/jobs/3-2/sura.txt
+say	[Girl]	[少女]
+say	You're not ready.	你還沒準備好。
+say	Hey? Stop!\nAren't you interested in hearing a funny story?	嘿？等一下！\n要不要聽個有趣的故事？
+menu	What story?	什麼故事？
+say	[Girl]\nHave you been to the guild recently?\nSome interesting things have happened lately.\nMaybe new guests...	[少女]\n你最近有去公會嗎？\n最近發生了一些有趣的事。\n好像有新客人……
+say	[Girl]\nI heard it has to do with something called a Shadow Chaser.\nYou should go and check it out.	[少女]\n聽說跟一種叫魅影追蹤者的東西有關。\n你應該去看看。
+say	[Girl]\nEvery time they visit us, they are on new missions.\nWhat missions are they doing I wonder?	[少女]\n他們每次來都帶著新任務。\n不知道他們在做什麼任務呢？
+say	If you have any interest... just go!\nDo you know where the guild is?	如果有興趣……就去吧！\n你知道公會在哪裡嗎？
+say	[Girl]\nIt is in a fortress under Pharos lighthouse.\nSigh....\nYou must visit there!	[少女]\n就在發樂斯燈塔底下的要塞裡。\n唉……\n你一定要去看看！
+say	Wow, you look busy.\nHave you heard that there are visiters?\nThey're on a treasure hunt!	哇，你看起來好忙。\n你聽說有訪客來了嗎？\n他們在尋寶耶！
+say	[Girl]\nIt must be fun.\nI wanna try!	[少女]\n一定很好玩。\n我也想試試看！
+say	Eh?\nI don't have anything for you...	咦？\n我沒有東西要給你……
+say	[Girl]\nHey? Stop!\nAren't you interested in hearing a funny story?	[少女]\n嘿？等一下！\n要不要聽個有趣的故事？
+say	[Vin]\nAh? What's this?\nLotte, you know what this means?	[賓]\n啊？這是什麼？\n蘿特，你知道這是什麼意思嗎？
+say	[Lotte]\nHmm '3847147298' this is the only thing I've used on...\nThen, why'd they use numbers to name the villages?	[蘿特]\n嗯，「3847147298」，我只用過這個……\n那他們為什麼要用數字替村莊命名啊？
+say	[Lotte]\nVin! This is crap!	[蘿特]\n賓！這根本是垃圾！
+say	[Vin]\nWhat?	[賓]\n什麼？
+say	[Scary man]\nHey there?	[可怕的男人]\n喂，那邊的？
+menu	Me?	我嗎？
+menu	Sorry, I am busy...	抱歉，我很忙……
+say	[Scary man]\nYes! You there!\nLet me introduce myself to you.\nMy name is Urupa.\nIf you are interested, could you come over here?	[可怕的男人]\n對！就是你！\n讓我自我介紹一下。\n我叫沃爾帕。\n有興趣的話，可以過來一下嗎？
+say	[Scary man]\nWhat? You're just going to give up like that?\nSo disappointing...	[可怕的男人]\n什麼？你就這樣放棄了？\n真令人失望……
+say	[Scary man]\nYou are supposed to figure this one out!\nBut you are still so... weak.	[可怕的男人]\n這題應該要你自己想出來的！\n但你還是這麼……弱。
+say	[Vin]\nYes...\nSooner or later I'll solve it myself if I dare to get the map...!	[賓]\n是啊……\n只要我敢去拿地圖，遲早會自己解開的……！
+say	[Vin]\nHuh! This is a Shadow Chaser!\nHow unbelievable!\nBut it seems familiar doesn't it?	[賓]\n哈！是魅影追蹤者！\n真不敢相信！\n不過好像有點眼熟對吧？
+say	[Vin]\nHmm......\n..........\nOh my! I can't remember...!	[賓]\n嗯……\n…………\n天啊！我想不起來……！
+say	[Vin]\nAh? Who's there?\nWe are flooded with guests today...	[賓]\n啊？誰在那裡？\n今天客人怎麼這麼多……
+say	[Lotte]\nWhat?\nDamn...	[蘿特]\n什麼？\n可惡……
+say	[Lotte]\nI just hate numbers!	[蘿特]\n我最討厭數字了！
+say	[Lotte]\nWow!\nYou are the one!\nJust extraordinary smart and emotionally advanced...	[蘿特]\n哇！\n就是你！\n真是聰明絕頂又成熟穩重……
+say	[Lotte]\nSHADOW CHASER!\nWow when could I become one.	[蘿特]\n魅影追蹤者！\n哇，我什麼時候才能當上啊。
+say	[Lotte]\nI don't need anything.	[蘿特]\n我什麼都不需要。
+say	[Scary man]\nOh you are so talented?\nNow I have one interesting quetion! Do you want it solved?	[可怕的男人]\n喔，你這麼有才華？\n那我有個有趣的問題！你想解解看嗎？
+say	[Urupa]\nMy name is Urupa.\nIf you have anything interesting just challenge it.	[沃爾帕]\n我叫沃爾帕。\n有什麼有趣的東西就儘管挑戰吧。
+say	[Scary man]\nWhat's your business?\nI don't have anything to do with you.\nI don't care for people like you. I just deal with the extraordinary.	[可怕的男人]\n你有什麼事？\n我跟你沒什麼好說的。\n我對你這種人沒興趣，我只跟不凡的人打交道。
+say	[Urupa]\nWe give a quiz and nobody has yet to solve it.\nYou want it to be solved?\nThis is a code.\nLook at it.	[沃爾帕]\n我們出了一道謎題，到現在還沒人解開。\n你想解解看嗎？\n這是一組密碼。\n你看看。
+say	- The message is -\n- written in a cipher. -\nThe mission seems to be to break the code...	－訊息是用－\n－密碼寫成的。－\n任務似乎就是要破解這組密碼……
+say	[Urupa]\nThis is the code.\nIt is just numbering a cipher to make the message make sense.\nFor example...	[沃爾帕]\n這就是密碼。\n只要把密碼對應成數字，訊息就看得懂了。\n舉個例子……
+say	[Urupa]\nNow here's what needs to be to solved.\nDecipher the code and go where it tells you...	[沃爾帕]\n現在要解的就是這個。\n破解密碼，然後到它指示的地方去……
+say	[Urupa]\nSo write this down!\nI expected that you would take this adventure!	[沃爾帕]\n所以把這個抄下來！\n我就知道你會接下這場冒險！
+say	[Urupa]\nYou want one more explanation?\nOr do you just want the code?	[沃爾帕]\n要再聽一次說明嗎？\n還是直接要密碼？
+menu	More explanation.	再說明一次。
+menu	Get the code.	拿密碼。
+say	[Urupa]\nNow it's up to you!\nSo go! Go!	[沃爾帕]\n接下來就看你的了！\n去吧！快去！
+say	[Urupa]\nLet me show you the code again...	[沃爾帕]\n我再給你看一次密碼……
+say	[Urupa]\nOk, have you solved it yet?\nGood luck!	[沃爾帕]\n怎麼樣，解開了嗎？\n祝你好運！
+say	[Urupa]\nYou have just become a Shadow Chaser.\nThe quizzes are for collecting the right people...	[沃爾帕]\n你已經成為魅影追蹤者了。\n這些謎題是用來找出合適人選的……
+say	[Urupa]\nNothing special?\nAs you see... I am ok here!	[沃爾帕]\n沒什麼特別的？\n你看……我在這裡好好的！
+say	[Urupa]\n3511543433\nThis means PAYON.	[沃爾帕]\n3511543433\n這代表 PAYON。
+say	[Urupa]\nThe numbers have to be paired.\n3511543433\n35 11 54 34 33 breaks down into 5 pairs!	[沃爾帕]\n數字要兩個一組。\n3511543433\n35 11 54 34 33，拆成 5 組！
+say	[Urupa]\nSo the pairs mean:\n35 - P, 11 - A,\n54 - Y, 34 - O, 33 - N.	[沃爾帕]\n每組的意思是：\n35 - P，11 - A，\n54 - Y，34 - O，33 - N。
+say	[Urupa]\nHere are the numbers all in a row.\n33, 34, 35!\nN , O , P ?	[沃爾帕]\n把數字排成一列看看。\n33，34，35！\nN，O，P？
+say	Here we go!	開始吧！
+say	^4d4dff\n43231114345243\n11441531241542\n2433\n3542343344154211\n^000000	{keep}
+say	[Urupa]\nCould you do that?\nIf you visit there, you might be surprised...	[沃爾帕]\n你做得到嗎？\n去了那裡，你可能會嚇一跳喔……
+say	[Manager]\nWhere's Max!?\nDamn, there're so many strangers around.\nHey...	[管理員]\n邁克斯呢！？\n可惡，怎麼這麼多陌生人。\n喂……
+menu	Show the deciphered code!	出示解開的密碼！
+say	[Manager]\nWow, you deciphered it?\nSo, what's the right answer?	[管理員]\n哇，你解開了？\n那正確答案是什麼？（請用英文輸入）
+say	[Manager]\nGood.\nYou just got it.\nThen why have you come over here?	[管理員]\n很好。\n答對了。\n那你來這裡做什麼？
+menu	The code says here's the one...	密碼說就是這裡……
+say	[Manager]\nSo you are the one.\nCould you wait for a sec'?	[管理員]\n原來就是你。\n可以稍等一下嗎？
+say	[Manager]\nRemember to put the code exactly as it should be deciphered.\nMaybe you should try again...	[管理員]\n記得要把密碼解出來的內容一字不差地輸入。\n也許你該再試一次……
+say	[Manager]\nOnly allowed for people involved....\nCould you ask the clerk at the shop?	[管理員]\n閒雜人等不得進入……\n你可以去問問店裡的店員嗎？
+say	[Manager]\nNow let me introduce myself to you!\nI am Graham, the manager of this shadow gallery...	[管理員]\n現在讓我自我介紹！\n我是格雷姆，這間影子工房的管理員……
+say	[Graham]\nYou may have already guessed.\nThis is an additional facility for rogues.\nWe adopt things like art and other historical stuff.	[格雷姆]\n你可能已經猜到了。\n這裡是流氓的附屬設施。\n我們收藏藝術品和其他歷史文物。
+say	[Graham]\nThese things are illegal.\nSuch things you guys bring us from historical places...\nOk.	[格雷姆]\n這些東西都是非法的。\n就是你們從古蹟裡帶回來的那些……\n好。
+say	[Graham]\nSo we've got to know things like...\nspecial codes and information where the treasures are.	[格雷姆]\n所以我們得知道一些事……\n像是特殊密碼，還有寶物所在的情報。
+say	[Graham]\nWe need you guys...\nSo we've asked assistance from the Rogue guild.	[格雷姆]\n我們需要你們……\n所以才請流氓公會協助。
+menu	Any other places you guys work?	你們還有在其他地方活動嗎？
+say	[Graham]\nAh, yes...\nWe are in Prontera, Juno, Rachel, and Lighthalzen.\nOk?	[格雷姆]\n啊，有的……\n我們在普隆德拉、朱諾、拉赫和里希塔樂鎮都有據點。\n知道嗎？
+say	[Graham]\nAnyway....\nWe all really want to know where the treasures are.\nSo the code is to break into each of those places.	[格雷姆]\n總之……\n我們都很想知道寶物在哪裡。\n密碼就是用來潛入那些地方的。
+say	[Graham]\nYou seem like the right one.\nSo I will give you the code.\nPlease find the treasure!	[格雷姆]\n你看起來是合適的人選。\n所以我把密碼交給你。\n請找到寶物吧！
+menu	I'll give it a try!	我來試試看！
+say	[Graham]\nWhat the hell?\nIf you are not going to help then I'll just find someone else.	[格雷姆]\n搞什麼？\n你不幫忙的話，我就去找別人。
+say	[Graham]\nYou are so powerful!\nSo here...	[格雷姆]\n你真厲害！\n那這個給你……
+say	[Graham]\nAre you interested in it now?	[格雷姆]\n現在有興趣了嗎？
+menu	Hmm, I'll take it.	嗯，我收下了。
+say	[Graham]\nDamn it.	[格雷姆]\n可惡。
+say	[Graham]\nYou are just so picky...\nHere...	[格雷姆]\n你還真挑剔……\n拿去……
+say	[Graham]\nDid you find something?	[格雷姆]\n有發現什麼嗎？
+menu	I need an explanation.	我需要說明。
+menu	What's the code again?	密碼是什麼來著？
+say	[Graham]\nYou are so powerful!	[格雷姆]\n你真厲害！
+say	[Graham]\nGot it?	[格雷姆]\n懂了嗎？
+say	[Graham]\nI've given you the code.\nSo crazy...\nDon't you have a memo of it?	[格雷姆]\n密碼我已經給你了。\n真是瘋了……\n你沒有抄下來嗎？
+say	[Graham]\nNothing special...?\nYou've been to places...?\nThere's definetely something.	[格雷姆]\n沒什麼特別的……？\n你去過那些地方了……？\n一定有什麼東西。
+say	Graham seems to know something.\nI'd better go there again.	格雷姆似乎知道些什麼。\n最好再去那裡一趟。
+say	[Graham]\nSo, any improvements?	[格雷姆]\n怎麼樣，有進展嗎？
+menu	Show him the key.	把鑰匙拿給他看。
+say	[Graham]\nDeception!\nYou are deceiving me!	[格雷姆]\n欺騙！\n你在欺騙我！
+say	[Graham]\nThis is all?\nOnly one key.\nHow deceptive!\nJust as I thought, it's a kind of treasure.	[格雷姆]\n就這樣？\n只有一把鑰匙。\n真是欺騙人！\n果然跟我想的一樣，這是一種寶物。
+say	[Graham]\nYou just gave me a shock.\nOk...\nThe code is kept in galleries.	[格雷姆]\n你真是嚇了我一跳。\n好……\n密碼都保管在各個工房裡。
+say	[Graham]\nOk there's more galleries than this one...\nJuno and Rachel have the codes...	[格雷姆]\n除了這裡還有其他工房……\n朱諾和拉赫也有密碼……
+say	[Graham]\nThis is just what I was guessing.\nThe codes kept by other galleries aren't treasures at all...	[格雷姆]\n這正是我猜的。\n其他工房保管的密碼根本不是寶物……
+say	[Graham]\nGo to Rachel...	[格雷姆]\n去拉赫吧……
+say	[Graham]\nFind the gallery in Rachel...\nTell 'em that you just came from Graham and ask for the code.	[格雷姆]\n找到拉赫的工房……\n跟他們說你是格雷姆派來的，向他們要密碼。
+say	[Graham]\nOk?\nThen go there!	[格雷姆]\n好嗎？\n那就去吧！
+say	[Graham]\nThere're four galleries...\nProntera, Rachel, Juno, and Lighthalzen.	[格雷姆]\n工房總共有四間……\n普隆德拉、拉赫、朱諾和里希塔樂鎮。
+say	[Graham]\nOne of the codes kept by the galleries is already deciphered.\nIt's just one key....	[格雷姆]\n各工房保管的密碼中，有一組已經解開了。\n那只是一把鑰匙……
+say	[Graham]\nBut here's what I am guessing.\nThe codes are linked to each other.\nAnd the purpose is different for each one.	[格雷姆]\n不過我是這麼猜的。\n這些密碼彼此有關聯。\n而且每一組的用途都不一樣。
+say	[Graham]\nFor example...\nIf one is just a key then the others are things requiring the key.	[格雷姆]\n舉例來說……\n如果其中一組只是鑰匙，那其他組就是需要鑰匙的東西。
+say	[Graham]\nThe key must be for opening the box.\nCan you guess what's inside?	[格雷姆]\n鑰匙一定是用來開箱子的。\n你猜得到裡面有什麼嗎？
+menu	Umm, treasure?	嗯，寶物？
+say	[Graham]\nYES.\nThat's why we're here!	[格雷姆]\n沒錯。\n這就是我們在這裡的原因！
+say	[Graham]\nPeople think that we are just trading the stuff...\nBut we are here for very special things.	[格雷姆]\n大家都以為我們只是在買賣東西……\n但我們是為了非常特別的東西而來的。
+say	[Graham]\nGo to ^4d4dffRachel Gallery^000000 and get the code...\nThey will support you if you explain everything.\nOk?	[格雷姆]\n去^4d4dff拉赫工房^000000拿密碼……\n只要把事情解釋清楚，他們會協助你的。\n好嗎？
+say	[Graham]\nHow about everything?\nWe are dying to know about the key.\nSo you got support from the other galleries.	[格雷姆]\n一切都還順利嗎？\n我們好想知道那把鑰匙的事。\n看來你得到其他工房的協助了。
+say	[Graham]\nShadow Chaser!!\nAh!	[格雷姆]\n魅影追蹤者！！\n啊！
+say	[Graham]\nIt's not intentionally decieving...\nHahaha!!	[格雷姆]\n我不是故意騙你的……\n哈哈哈！！
+say	[Graham]\nIsn't it interesting?\nIt's more than just taking exams.\nWe got to know about you and figured out who you are.	[格雷姆]\n很有趣吧？\n這可不只是考試而已。\n我們藉此認識你，也看清了你是什麼樣的人。
+say	[Graham]\nHow's my acting?\nIt worked?	[格雷姆]\n我的演技如何？\n有騙到你吧？
+say	[Graham]\nIf you need anything just ask them what you want.	[格雷姆]\n需要什麼的話，就跟他們說吧。
+say	[Manager]\nOnly allowed for people involved...\nCould you ask the clerk at the shop?	[管理員]\n閒雜人等不得進入……\n你可以去問問店裡的店員嗎？
+say	-note.\n^4d4dff 13 15 18 15 3 3 18 21 9 14^000000\nkey : 0 -	－紙條。\n^4d4dff 13 15 18 15 3 3 18 21 9 14^000000\n關鍵數：0－
+menu	These are just numbers...	這些只是數字……
+say	[Graham]\nThe only difference from the one from the Rogue Guild is that you don't need to match them in pairs.	[格雷姆]\n跟流氓公會那組唯一的不同，是這次不用兩個一組。
+say	[Graham]\nAlso here's the keyword...\nThis case is key 0.	[格雷姆]\n另外這是關鍵數……\n這個例子的關鍵數是 0。
+say	[Graham]\nLet's see. For example.\n13 15 18 15 3 3 18 21 9 14 =\nM O R O C C R U I N	[格雷姆]\n我們來看個例子。\n13 15 18 15 3 3 18 21 9 14 =\nM O R O C C R U I N
+say	[Graham]\nLook at this... C = 3.\nC is the third letter right?	[格雷姆]\n你看……C = 3。\nC 是第三個字母對吧？
+say	[Graham]\nDo you get it?\nBut this won't be given with keyword 0. When I give you the keyword you can figure it out for yourself.	[格雷姆]\n懂了嗎？\n不過關鍵數不會是 0。我給你關鍵數後，你就能自己解出來。
+say	[Graham]\nNow let's move on to the mission.\nHere's the cipher...	[格雷姆]\n現在進入任務吧。\n這是密文……
+say	^4d4dff{*} {*} {*} {*} \n{*} {*} {*} {*} \n{*} {*} \n{*} {*} {*} {*} {*} {*} \n{*} {*} {*} {*} {*} {*} \n{*} {*} {*} {*} {*} \n{*} {*} {*} {*} {*} \nkey : {*}.	^4d4dff{*} {*} {*} {*} \n{*} {*} {*} {*} \n{*} {*} \n{*} {*} {*} {*} {*} {*} \n{*} {*} {*} {*} {*} {*} \n{*} {*} {*} {*} {*} \n{*} {*} {*} {*} {*} \n關鍵數：{*}。
+say	[Graham]\nJust take it.\nI have a bad memory.\nYou have all the information so you are on your own now.	[格雷姆]\n拿著吧。\n我記性不好。\n情報都給你了，接下來就靠你自己。
+say	[Graham]\nOnce you get something come over here.	[格雷姆]\n有發現就回來這裡。
+say	- You take the memo from Graham.\nDon't forget it! -	－你從格雷姆那裡拿到紙條。\n別忘了！－
+say	[Manager]\nWho are you?\nThis place isn't for you.	[管理員]\n你是誰？\n這裡不是你該來的地方。
+say	[Manager]\nWhat are they doing up there?\nBleh...	[管理員]\n上面那些人在搞什麼？\n呸……
+menu	Give me your password!	把你的密碼給我！
+menu	I was sent by Graham.	我是格雷姆派來的。
+say	[Manager]\nYou need my password?\nHow much would you pay me?	[管理員]\n你要我的密碼？\n你願意付多少錢？
+say	[Manager]\n10 million zeny?\nOk I'll take that then!	[管理員]\n1000 萬 Zeny？\n好啊，那我就收下了！
+say	[Manager]\nYeah right!\nWho the hell are you?\nHow dare you just ask for my password?	[管理員]\n最好是啦！\n你到底是誰？\n竟敢直接跟我要密碼？
+say	[Manager]\nGraham?\nWhy?	[管理員]\n葛拉罕？\n為什麼？
+say	You don't seem to have brought it here.	你好像沒有把它帶來。
+say	[Manager]\nAre you mute?\nI don't know why Graham sent you here.\nJust go if you don't have any business here!	[管理員]\n你是啞巴嗎？\n我不知道格雷姆為什麼派你來。\n沒事的話就走吧！
+say	[Manager]\nSo this key was sent by him.	[管理員]\n所以這把鑰匙是他送來的。
+menu	No, I found it as the clue.	不，是我照著線索找到的。
+say	[Manager]\nAh?\nSo doesn't that mean that one code could be exchanged as a treasure...?	[管理員]\n啊？\n那不就代表一組密碼可以換成一份寶物……？
+menu	Maybe.	也許吧。
+say	[Manager]\n...........\nHmm....	[管理員]\n…………\n嗯……
+say	[Manager]\nHmm...	[管理員]\n嗯……
+say	- The manager seems -\n- to be thinking about -\n- something. Then he-\n- hands over a paper. -	－管理員似乎在思考－\n－什麼事情，接著－\n－遞給你一張紙。－
+say	[Manager]\nNo way.\nHere's the clue.\nTry to find it.	[管理員]\n真不敢相信。\n這是線索。\n試著找找看吧。
+say	[Manager]\nAnyway my name is Paul.\n...........	[管理員]\n對了，我叫保羅。\n…………
+say	[Paul]\nNaturally...\nI've already solved the clue.	[保羅]\n當然了……\n這條線索我早就解開了。
+say	- Here's the paper that -\n- Paul handed over. -	－這是保羅遞給你的－\n－紙條。－
+say	R-E-N-N-N-D\nL-N-N-W-W-N-D	R-E-N-N-N-D\nL-N-N-W-W-N-D
+say	[Paul]\nIsn't it so simple?\nWhat do you think?\nRENNND / LNNWWND means one thing.	[保羅]\n很簡單吧？\n你覺得呢？\nRENNND／LNNWWND 指的是同一件事。
+menu	I think I got it.	我好像懂了。
+menu	I have no clue.	我完全沒頭緒。
+say	[Paul]\nWhat? You don't know it?\nThen you'd better think about it more.\nIt's so easy.	[保羅]\n什麼？你不懂？\n那你最好再想想。\n很簡單的。
+say	[Paul]\nSo did you get what it means?	[保羅]\n所以你懂它的意思了嗎？
+menu	No, I don't think so.	不，我不懂。
+say	[Paul]\nIs it that hard?	[保羅]\n有那麼難嗎？
+menu	I can't do it...	我解不出來……
+say	[Paul]\nNo way.\nCan I give you a hint?\nCompass!	[保羅]\n不會吧。\n給你個提示好了？\n指南針！
+say	[Paul]\nI've already given you all the info you need.	[保羅]\n你需要的情報我都給你了。
+say	[Paul]\nI've given you one more clue.\nIsn't it enough?	[保羅]\n我已經多給你一條線索了。\n還不夠嗎？
+say	[Paul]\nAs you and Graham mentioned.\nGo and find it out.	[保羅]\n就像你和格雷姆說的。\n去找出來吧。
+say	[Paul]\nIf you find real things like treasure,\ncome back here.	[保羅]\n如果找到寶物之類的真東西，\n就回來這裡。
+say	[Paul]\nYou must find the right place.\nThe word is RENNND\nIt's refering the cave East - North - North - North from this Rachel.	[保羅]\n你一定要找到正確的地點。\n這個字是 RENNND。\n指的是從拉赫往東－北－北－北走的洞窟。
+say	[Paul]\nL-N-N-W-W-N-D is also same.\nL is for Lighthalzen.\nLighthalzen - North- North - West - West.\nThat's the ice cave.	[保羅]\nL-N-N-W-W-N-D 也一樣。\nL 代表里希塔樂鎮。\n里希塔樂鎮－北－北－西－西。\n那就是冰洞。
+say	[Paul]\nIs there any improvement!?	[保羅]\n有進展了嗎！？
+menu	You need to investigate more?	還需要再調查嗎？
+say	[Paul]\nReally? Ok...\nNo way....\nWe will expect a good result.	[保羅]\n真的嗎？好吧……\n不會吧……\n我們會期待好結果的。
+say	[Paul]\nI am dying to wait for you.\nSo what did you find out?	[保羅]\n我等你等得好心急。\n所以你發現了什麼？
+menu	I found the key.	我找到鑰匙了。
+say	- You hand over the 'Illusion Key' that you found in the ice cave. -	－你交出在冰洞找到的「虛幻之鑰」。－
+say	[Paul]\nIllusion! Haha!\nAfter deception is illusion!\nSo are you lying to me?	[保羅]\n虛幻！哈哈！\n欺騙之後是虛幻！\n所以你在騙我嗎？
+say	[Paul]\nI can feel how Graham felt it...\nWe don't dare to get that tiny key...	[保羅]\n我能體會格雷姆的感受了……\n我們可不敢去拿那把小鑰匙……
+say	[Paul]\nThe young guy in Lighthalzen is quite challenging to deal with...\nSo we'd better request assistance from Haled...	[保羅]\n里希塔樂鎮那個年輕人很難應付……\n所以我們最好請哈雷德幫忙……
+say	[Paul]\nHey...\nIf you go to Juno...\nThere's a gallery...	[保羅]\n喂……\n你去朱諾的話……\n那裡有間工房……
+say	[Paul]\nSo could you ask him to get the password?\nHmm...	[保羅]\n可以請他去拿密碼嗎？\n嗯……
+say	[Paul]\nI feel like the red hair guy in the main gallery is teasing me...\nAnyway...\nSo I really like to know the password and the identity of the key...	[保羅]\n總覺得總工房那個紅頭髮的傢伙在耍我……\n總之……\n我真的很想知道密碼和那把鑰匙的真面目……
+say	[Paul]\nIf Haled isn't supportive...\nTell him ^4d4dffI know what you did last summer!^000000\nYou shouldn't be wrong...!?	[保羅]\n如果哈雷德不肯幫忙……\n就跟他說^4d4dffI know what you did last summer!^000000\n（我知道你去年夏天做了什麼！請用英文輸入）\n可別說錯了……！？
+say	[Paul]\nYou could ask him to get the key...\nHe will help you if you tell him something...	[保羅]\n你可以請他去拿鑰匙……\n只要跟他說點什麼，他就會幫你……
+say	[Paul]\nIf Haled isn't supportive...\nTell him ^4d4dffI know what you did last summer!^000000	[保羅]\n如果哈雷德不肯幫忙……\n就跟他說^4d4dffI know what you did last summer!^000000\n（請用英文輸入）
+say	[Paul]\nSo you are still looking for the treasure... right?\nI would look for it...	[保羅]\n所以你還在找寶物……對吧？\n換作是我也會找……
+say	[Paul]\nNow I almost guessed what would happen later...\nIt can't have happened!	[保羅]\n現在我差不多猜到之後會發生什麼了……\n怎麼可能！
+say	[Paul]\nAre you shocked?\nDon't think worse.\nYou could get a good person.\nHahaha...	[保羅]\n嚇到了嗎？\n別想太多。\n你會遇到好人的。\n哈哈哈……
+say	[Paul]\nDo you need a painting tool?\nThen you can request that to the assistant.\nWe always have it just in case.	[保羅]\n需要繪畫工具嗎？\n可以跟助手要。\n我們隨時都有準備。
+say	[Paul]\nReally? Then I don't need to give you the answer.\nCould you interpret the meaning of each letter.	[保羅]\n真的嗎？那我就不用告訴你答案了。\n你能解釋每個字母的意思嗎？
+menu	It's kinda the combination of places.	好像是地點的組合。
+say	[Paul]\nSo?	[保羅]\n然後呢？
+menu	E-N meaning East - North	E-N 代表東－北
+say	[Paul]\nOk that's good enough.\nThen go and find out.	[保羅]\n好，這樣就夠了。\n那就去找吧。
+say	[Paul]\nMemorize this.\nYou might need it. It could be a clue for you.	[保羅]\n把這個記下來。\n你可能會用到，說不定會是你的線索。
+say	[Paul]	[保羅]
+say	[ S E E D ]\nS E E D?	[ S E E D ]\nS E E D？
+say	[ F O O T ]\nF O O T?	[ F O O T ]\nF O O T？
+say	[ C O L D ]\nC O L D?	[ C O L D ]\nC O L D？
+say	I don't know what it really means, but it would be helpful to you to figure it out.	我不知道這到底是什麼意思，不過應該有助於你解謎。
+say	[Manager]\nWhat?\nIf you've come here for some money, you are wrong.\nThis isn't a pawnshop.	[管理員]\n什麼？\n如果你是來要錢的，那就找錯地方了。\n這裡不是當鋪。
+menu	You are... Haled?	你是……哈雷德？
+say	[Haled]\nHmm? I'm the manager of this workplace in Juno. What's the matter?	[哈雷德]\n嗯？我是朱諾這間工房的管理員。有什麼事？
+say	[Haled]\nHmm. You were sent by Graham and Paul?\nI thought that you just came here to beg for money with fossil pieces.	[哈雷德]\n嗯，你是格雷姆和保羅派來的？\n我還以為你是拿化石碎片來討錢的。
+say	[Haled]\nIt's a classic way that poor scholars use.\nSometimes I buy good stuff so some people know that this is a pawnshop.	[哈雷德]\n這是窮學者常用的老招。\n我有時會收購好東西，所以有些人以為這裡是當鋪。
+say	[Haled]\nLet me hear your story.	[哈雷德]\n說說你的來意吧。
+say	- You explain everything so far and show the key of arrogance. -	－你把到目前為止的事全說了，並拿出傲慢之鑰。－
+say	[Haled]\nSo...\nI totally understand.\nIt's this key's location that\nshared the informaton!	[哈雷德]\n原來如此……\n我完全明白了。\n情報指向的就是這把鑰匙的所在地！
+say	[Haled]\nAnyway. Two are keys and the treasure that I have to open with this key, what can I do?	[哈雷德]\n總之，有兩把鑰匙，還有我得用這把鑰匙打開的寶物，我能怎麼辦？
+say	[Haled]\nWe will investigate Juno's workplace, so give it to me?	[哈雷德]\n我們朱諾工房會調查的，交給我吧？
+say	- Haled doesn't want to cooperate with you.\nRemember what Paul said. -	－哈雷德不想跟你合作。\n想想保羅說過的話。－
+say	[Haled]\nSo what?\nHe's a wild-eyed person.\nDid you just speak to me in a threatening tone?	[哈雷德]\n那又怎樣？\n他是個瘋瘋癲癲的人。\n你剛剛是在威脅我嗎？
+say	[Haled]\nWhat?\nYou want to talk with me?\nHow about you just hand over that key to me?	[哈雷德]\n什麼？\n你想跟我談？\n不如直接把鑰匙交給我吧？
+say	[Haled]\nWhat's wrong with you?\nAre you ok?\nPaul? What do you want to say?	[哈雷德]\n你怎麼了？\n還好嗎？\n保羅？你想說什麼？
+say	[Haled]\nGot it.\nOk.\nYou need to know where the place with the code is?	[哈雷德]\n知道了。\n好吧。\n你想知道藏密碼的地方在哪裡？
+say	[Haled]\nI don't have a choice.\nListen carefully to this poem.	[哈雷德]\n我別無選擇。\n仔細聽這首詩。
+say	[Haled]\n^4d4dffThe end of thin root of life-giving water.\nIt's all of tears and signs of living people.\nThey are us but also not us.\nResidents of forgotten night\nplay the waltz of despair^000000.	[哈雷德]\n^4d4dff賜予生命之水的細根末端。\n盡是活人的淚水與痕跡。\n他們是我們，卻又不是我們。\n被遺忘之夜的居民\n跳著絕望的華爾滋^000000。
+say	[Haled]\nDo you know where it is?\nYou know where it is right?\nIt's only my opinion, but...\nIt can't be possible...	[哈雷德]\n你知道是哪裡嗎？\n你知道吧？\n這只是我個人的看法……\n但那不可能……
+say	[Haled]\nAnyway, if you want to do it, go ahead.\nIf you know what this poem means.	[哈雷德]\n總之，想去就去吧。\n前提是你懂這首詩的意思。
+say	[Haled]\nOf course, if you find something, you have to come back.\nGot it?\nI'm going to write it down so that you won't forget.	[哈雷德]\n當然，找到東西的話一定要回來。\n懂嗎？\n我幫你寫下來，免得你忘了。
+say	[Haled]\nI won't be surprised with whatever you find.\nYou have to find the place that the poem speaks of.	[哈雷德]\n不管你找到什麼，我都不會驚訝。\n你得找到這首詩說的地方。
+say	[Haled]\nOf course, if you find something, you have to come back.\nGot it?	[哈雷德]\n當然，找到東西的話一定要回來。\n懂嗎？
+say	[Haled]\nHow's it going?\nIf you find something, you have to come back.\nDon't go to Graham or Paul.	[哈雷德]\n進行得如何？\n找到東西一定要回來這裡。\n別去找格雷姆或保羅。
+say	[Haled]\nDid you find something?	[哈雷德]\n有發現什麼嗎？
+menu	Show the key of pleasure.	拿出歡喜之鑰。
+say	[Haled]\nHa..........akkk.\nAnother key?\nIs it the only key?!	[哈雷德]\n哈…………啊啊。\n又是鑰匙？\n只有鑰匙而已嗎？！
+say	[Haled]\nThen... do I have to ask help from the young man from Lighthalzen?\n...........\nAh...	[哈雷德]\n那……我得找里希塔樂鎮那個年輕人幫忙嗎？\n…………\n唉……
+say	[Haled]\nI have no choice.\nGo to Lighthalzen with the three keys.\nMeet Vicente who is master of the store in Lighthalzen and tell him everything.	[哈雷德]\n沒辦法了。\n帶著三把鑰匙去里希塔樂鎮。\n去見里希塔樂鎮那間店的老闆維森特，把一切都告訴他。
+say	[Haled]\nI told you that the old man is persistant and he ruins everything.	[哈雷德]\n我跟你說過，那老頭很固執，什麼事都會被他搞砸。
+say	[Haled]\nYou have to have all your facts straight to send information to the guild.\nFirst you have to work together in one accord.	[哈雷德]\n要把情報傳給公會，你得先把事實弄清楚。\n首先大家要同心協力。
+say	[Haled]\nThe thing you find can belong to the workplace.\nIt can be shared.	[哈雷德]\n你找到的東西可以歸工房所有。\n大家可以共享。
+say	[Haled]\nI thought that it was a very simple thing.\nWe couldn't share that stuff together.	[哈雷德]\n我以為這是件很簡單的事。\n結果那些東西我們沒辦法共享。
+say	[Haled]\nAll of the information that I got from workplace are key.\nThere must be something to use three key with.	[哈雷德]\n我從工房得到的情報全都是鑰匙。\n一定有什麼東西要用這三把鑰匙。
+say	[Haled]\nAnyway it has to do with deceit and pleasure...\nIs it teasing me...	[哈雷德]\n總之跟欺騙和歡喜有關……\n是在耍我嗎……
+say	[Haled]\nOk. Let me finish.\nGo to Vicente in Lighthalzen.	[哈雷德]\n好，讓我把話說完。\n去找里希塔樂鎮的維森特。
+say	[{*}]\nI'm sorry.\nI found one more key but I didn't bring it.\nI'll bring it soon.	[{*}]\n抱歉。\n我又找到一把鑰匙，但沒帶來。\n我馬上拿過來。
+say	[Haled]\nShadow workplace in Lighthalzen.\nThe manager's name is Vicente.\nTell him everything and get one last information.	[哈雷德]\n里希塔樂鎮的影子工房。\n管理員叫維森特。\n把一切告訴他，拿到最後的情報。
+say	[Haled]\nHey, you!\nWas Vicente helpful to you?\nYou have something important...\nSo you have to find out what is it.	[哈雷德]\n喂，你！\n維森特有幫上忙嗎？\n你手上有很重要的東西……\n你得查出那是什麼。
+say	[Haled]\nKeep trying.	[哈雷德]\n繼續努力吧。
+say	[Haled]\nHey, you!\nWhat's going on?\nWhat? Shadow Chaser?	[哈雷德]\n喂，你！\n怎麼回事？\n什麼？魅影追蹤者？
+say	[Haled]\nDid I know that fact?\nSure. I heard a little bit before\nI used to do work like this.	[哈雷德]\n我知道這件事嗎？\n當然，以前多少聽說過，\n我以前也做過這種工作。
+say	[Haled]\nIt's an honor for me to pick a person who belongs to us.\nJust accept that. You are going to be a good Shadow Chaser.	[哈雷德]\n能挑選到我們的自己人，是我的榮幸。\n接受吧。你會是個優秀的魅影追蹤者。
+say	[Haled]\nI like your face.\nWe don't have any special thing.\nAn assistant sells some paint and tool.	[哈雷德]\n我喜歡你這張臉。\n我們這裡沒什麼特別的東西。\n助手有在賣一些顏料和工具。
+say	[{*}]\nPaul said...	[{*}]\n保羅說……
+say	[{*}]\nPaul said...\n'{*}' .	[{*}]\n保羅說……\n「{*}」。
+say	[Haled]\nEkk... He...\nKnew everything...\nHmm...\nI can help.\nI will cooperate.	[哈雷德]\n呃……他……\n全都知道了……\n嗯……\n我可以幫忙。\n我會配合的。
+say	[Haled]\nI need some time to collect my thoughts.\nWait for me a bit.	[哈雷德]\n我需要一點時間整理思緒。\n稍等我一下。
+say	[Manager]\nYou are?\nSorry, but we don't trade old art goods.\nIf you neeed something, then ask an assistant.	[管理員]\n你是？\n抱歉，我們不收購古董藝術品。\n需要什麼的話，請問助手。
+say	[Vicente]\nWelcome.\nI've been waiting for you.	[維森特]\n歡迎。\n我一直在等你。
+menu	For me?	等我？
+say	[Vicente]\nI wondered when you would visit.\nI've been waiting a long time for you.\nHuhu...	[維森特]\n我一直在想你什麼時候會來。\n我等你很久了。\n呼呼……
+say	[Vicente]\nHow were Graham,Paul and Haled?\nThey are not easy people to deal with huh?	[維森特]\n格雷姆、保羅和哈雷德怎麼樣？\n他們不好應付吧？
+menu	You know everything?	你全都知道？
+say	[Vicente]\nSure.\nThey ignore me because they think that I'm too young.\nAs if they were all perfect. HahahaHah...	[維森特]\n當然。\n他們覺得我太年輕，所以都不理我。\n好像他們自己多完美似的。哈哈哈哈……
+say	[Vicente]\nDid you bring all of the keys?\nThere should be three.\nYou came here to find out how to use them I assume, right?	[維森特]\n鑰匙都帶來了嗎？\n應該有三把。\n我想你是來問怎麼使用的吧？
+menu	Yeah, you're right!	對，沒錯！
+say	[Vicente]\nYou don't have to be surprised.\nI can't find how long it took for those three men to investigate before.\nI already finished my work.	[維森特]\n你不用驚訝。\n我不知道那三個人之前調查了多久，\n但我早就完成我的工作了。
+say	[Vicente]\nWhen I went to the final location I found a stone statue.\nBut it needs to have key.	[維森特]\n我到了最後的地點時，發現一座石像。\n不過它需要鑰匙。
+say	[Vicente]\nEven Three.\n \n(Vicente smiles)	[維森特]\n而且要三把。\n \n（維森特笑了）
+say	[Vicente]\nAt first, the information that was given from the guild means only one thing.\nBecause of the saying that they respect the right of our possessions,\nwe shared our information.	[維森特]\n一開始，公會給的情報只代表一件事。\n因為公會說會尊重我們的持有權，\n所以我們才共享情報。
+say	[Vicente]\nSo we had to wait for it.\nI thought the last man would never give it to me...	[維森特]\n所以我們只能等。\n我還以為最後那個人永遠不會交給我……
+say	[Vicente]\nThey thought I wanted to have the treasure for myself.\nSo that's why I've just been waiting for you.	[維森特]\n他們以為我想獨占寶物。\n所以我才一直等你來。
+say	[Vicente]\nThen let's make a point!\nDo you know thanatos tower?	[維森特]\n那我們說重點吧！\n你知道達納托斯之塔嗎？
+menu	The tower of death?	死亡之塔？
+say	[Vicente]\nYou know that.\nThen you can understand easily.	[維森特]\n你知道啊。\n那就好懂了。
+say	[Vicente]\nYes, that tower in northen Juno.\nThere are huge monsters there.	[維森特]\n對，就是朱諾北邊那座塔。\n那裡有很強的魔物。
+say	[Vicente]\nYou told me that you went to the final place with the information?\nThat's the Thanatos Tower.	[維森特]\n你說你帶著情報去了最後的地點？\n那就是達納托斯之塔。
+say	[Vicente]\nFortunately, the location is the 1st floor of that tower.\nSo I'm going to tell what you have to do.	[維森特]\n幸好地點在那座塔的 1 樓。\n我來告訴你該怎麼做。
+say	[Vicente]\nAt the 1st floor of thanatos tower, there are members from the Rekenber Corporation.\nGo north from their desk...	[維森特]\n達納托斯之塔 1 樓有雷根貝勒公司的人。\n從他們的桌子往北走……
+say	[Vicente]\nAnd you can find stairs and a location where light comes out of.\nThat's the location of the information that I have.	[維森特]\n就會找到樓梯和一個有光透出來的地方。\n那就是我手上情報所指的地點。
+say	[Vicente]\nNow you know the location you have to go to with the three keys.\nFind out the secret of the stone statue.	[維森特]\n現在你知道要帶三把鑰匙去哪裡了。\n去揭開石像的秘密吧。
+say	[Vicente]\nYou can't imagine what kind of things you might find.\nThat's the final destination of all of the keys.	[維森特]\n你想像不到會找到什麼。\n那裡就是所有鑰匙的最終目的地。
+say	[Vicente]\nGood luck.	[維森特]\n祝你好運。
+say	[Vicente]\nListen carefully.\nThe location you need to find is\nnorth from middle of thanatos 1st floor.\nYou can find stairs and a location where light comes out.	[維森特]\n仔細聽好。\n你要找的地點在\n達納托斯之塔 1 樓中央的北邊。\n會看到樓梯和有光透出來的地方。
+say	[Vicente]\nIf you find something, come back here.\nActually, I want to get the key from you, but...	[維森特]\n有發現就回來這裡。\n其實我很想跟你要鑰匙，不過……
+say	[Vicente]\nI just respect your opinion.\nIf you find something, come back here. Got it?	[維森特]\n我尊重你的意思。\n有發現就回來這裡，知道嗎？
+say	[Vicente]\nYou are back?\nFind anything?	[維森特]\n你回來了？\n有找到什麼嗎？
+menu	Throw the brush.	把刷子丟過去。
+menu	Grab him by the collar.	揪住他的衣領。
+menu	Drop the brush.	把刷子丟在地上。
+say	[Vicente]\nHey, what are you doing?\nThis brush...\nIs this the treasure hidden in the Thanatos Tower?	[維森特]\n喂，你在幹嘛？\n這把刷子……\n這就是藏在達納托斯之塔的寶物？
+say	Vicente looks surprised after taking a look at it.	維森特看了一眼，露出驚訝的表情。
+say	[Vicente]\nWhat's wrong with you?\nYou can tell me more details?	[維森特]\n你怎麼了？\n可以說得詳細一點嗎？
+say	Vincente looks surpised after taking a look at it.	維森特看了一眼，露出驚訝的表情。
+say	[Vicente]\nIs this the treasure hidden in the Thanatos Tower?	[維森特]\n這就是藏在達納托斯之塔的寶物？
+say	[Vicente]\nWhat the matter?\nAre you ok?	[維森特]\n怎麼了？\n你還好嗎？
+say	Vicente looks at me with a surprised face.	維森特一臉驚訝地看著我。
+menu	Point at the brush.	指著刷子。
+say	[Vicente]\nHaha!!\nAhahahaha!!!!!\nI got it now!\nCongratulations.	[維森特]\n哈哈！！\n啊哈哈哈哈！！！！！\n我懂了！\n恭喜你。
+say	[Vicente]\nIt's treasure.\nYou found a big treasure!\nTalk to me for bit, won't you?	[維森特]\n這就是寶物。\n你找到了一個大寶物！\n可以跟我聊一下嗎？
+say	[Vicente]\nThere is someone who has been waiting for you.\nHe's been waiting for someone to bring this brush back.\nLet's go inside.	[維森特]\n有個人一直在等你。\n他一直在等有人把這把刷子帶回來。\n我們進去吧。
+say	[Vicente]\nI'm going to listen to your story.	[維森特]\n我來聽聽你的故事。
+say	[Vicente]\nI'm expecting your work from now on.\nYou must be a good Shadow Chaser.\nI'm sure of it.	[維森特]\n我很期待你接下來的表現。\n你一定會是個優秀的魅影追蹤者。\n我很確定。
+say	[Vicente]	[維森特]
+say	If you don't have anything special to do here, you'd better leave.\nNo trespassing.	如果在這裡沒什麼特別的事，最好離開。\n禁止擅闖。
+say	This way.\nHe's been waiting for you a while.\nNot me, Dumk.	這邊請。\n他已經等你一陣子了。\n不是我，是頓克。
+say	Dumk wants to have you as a Shadow Chaser.\nBig news right?	頓克想讓你成為魅影追蹤者。\n是個大消息吧？
+say	I'm expecting your work from now on.\nYou must be a good Shadow Chaser.\nI'm sure of it.	我很期待你接下來的表現。\n你一定會是個優秀的魅影追蹤者。\n我很確定。
+say	I don't have any special reason to visit here.\nAn assistant sells tools and paint.	我沒什麼特別的理由來這裡。\n助手有在賣工具和顏料。
+say	[Dumk]\nWhat is it?\nHave you been enjoying your new skills?	[頓克]\n什麼事？\n新技能用得還開心嗎？
+say	[Dumk]\nIf you want to improve your skills, you have to seek out new uses for paint.	[頓克]\n想提升技能的話，就得找出顏料的新用法。
+say	[Dumk]\nDon't forget.\nWe are Shadow Chasers.\nHuhu...\nHuhuHuhu...	[頓克]\n別忘了。\n我們是魅影追蹤者。\n呼呼……\n呼呼呼呼……
+say	- You can't continue on in this quest because you are overweight. -	－你的負重過重，無法繼續這個任務。－
+say	[Dumk]\nWho is this guy? Why should he sit in front of me so high?\nAlthough I do not know why you riding on it, but here is in door,\nThat is no danger to rely on animals to escape, so you please get down!	[頓克]\n這傢伙是誰？為什麼坐得比我還高？\n我不知道你為什麼騎著那東西，但這裡是室內，\n沒有需要靠動物逃跑的危險，請你下來！
+say	[Dumk]\nVicente. No Soliciting.	[頓克]\n維森特。謝絕推銷。
+say	[Vicente]\nA solicitor?\nI don't think so. He's our colleage.	[維森特]\n推銷員？\n不是啦，他是我們的同伴。
+say	[Dumk]\n...Ah?	[頓克]\n……啊？
+say	[Dumk]\nYou are still green!\nDid you expect that you can learn the dark arts with your ability?\nYou are wrong!	[頓克]\n你還太嫩了！\n以為憑你的能力就能學會黑暗技藝嗎？\n你錯了！
+say	[Vicente]\nHaha...\nPlease, understand. Dumk has very bad communication skills.\nEven doesn't talk to anyone who isn't a high enough level.	[維森特]\n哈哈……\n請見諒，頓克非常不擅長溝通。\n等級不夠高的人，他連話都不說。
+say	[Vicente]\nAnd as person who isn't not ready.\n^4d4dffYou maybe are not ready for him^000000.	[維森特]\n而且對還沒準備好的人也是。\n^4d4dff你可能還沒準備好見他^000000。
+say	[Dumk]\nYou talk too much.\nHeh.	[頓克]\n你話太多了。\n哼。
+say	[Vicente]\n- He is pleased. -\nHey.\nHe could be ashamed.	[維森特]\n－他很高興。－\n喂。\n他會害羞的。
+say	[Dumk]\nIt's you? You are the one who found the brush?	[頓克]\n是你？找到刷子的人就是你？
+menu	Show the brush to him.	把刷子拿給他看。
+say	[Dumk]\nThat's it.\nDid you find it by yourself?	[頓克]\n就是這個。\n是你自己找到的嗎？
+menu	With my friends	和朋友一起
+say	[Dumk]\nHmm...\nYou have a high ability.\nBreaking the codes should have been tough.\nBut it wasn't for you.	[頓克]\n嗯……\n你的能力很強。\n破解密碼應該很難，\n但對你來說不算什麼。
+say	[Dumk]\nHmm...\nThat's your other skill.\nPeople who have no friends must be lonely.	[頓克]\n嗯……\n那是你的另一項本事。\n沒有朋友的人一定很寂寞。
+say	[Dumk]\nTo us, relationships are very important.\nYou get more people, you get more help.	[頓克]\n對我們來說，人脈非常重要。\n認識的人越多，得到的幫助就越多。
+say	[Dumk]\nIt's time to introduce myself.\nI'm Dumk.	[頓克]\n該自我介紹了。\n我是頓克。
+say	[Vicente]\nChicken! How about the chicken for this supper?	[維森特]\n雞！今天晚餐吃雞怎麼樣？
+say	[Dumk]\nWhy chicken?\nWhy are you interrupting?\nYou wanna be fired?	[頓克]\n為什麼是雞？\n為什麼要插嘴？\n想被開除嗎？
+say	[Vicente]\nSorry...\n \n(He turns to you and says it's taboo to talk about chicken.)	[維森特]\n抱歉……\n \n（他轉頭跟你說，在這裡提到雞是禁忌。）
+say	[Dumk]\nAnyway, let's make a point.\nYou.\nWill you yield to the will of the brush?	[頓克]\n總之，我們說重點吧。\n你。\n你願意順從刷子的意志嗎？
+menu	Yield to? What?	順從？什麼？
+say	[Dumk]\nThis brush was used by the master.\nPaintings by him have mysterious power.	[頓克]\n這把刷子是大師用過的。\n他畫的畫擁有神秘的力量。
+say	[Dumk]\nI can't tell you the root of the power.\nSomeday you will find out.\nHe sublimates power through the medium of his paintings.	[頓克]\n我不能告訴你這股力量的根源。\n總有一天你會明白。\n他透過畫作這個媒介來昇華力量。
+menu	I don't get it...?	我聽不懂……？
+say	[Dumk]\nWe walk in darkness without moonlight.\nAnd find out our shining days are over.	[頓克]\n我們行走在沒有月光的黑暗中，\n並發現閃耀的日子已經結束。
+say	[Dumk]\nWe follow to other shadows\nand we can be real\nShadow Chasers!	[頓克]\n我們追隨其他的影子，\n才能成為真正的\n魅影追蹤者！
+say	[Vicente]\nHe suggests that you become a Shadow Chaser.	[維森特]\n他是在建議你成為魅影追蹤者。
+say	[Vicente]\nIn our guild, there is a special group that have unique skills.\nThey are Shadow Chasers.\nThey usually hide ther figure and they think they are different from others.	[維森特]\n我們公會裡有個擁有獨特技能的特殊團體，\n就是魅影追蹤者。\n他們通常隱藏身影，自認跟其他人不一樣。
+say	[Dumk]\nDon't be so sarcastic, Vicente!\nI told you.\nYou are qualified to be a Shadow Chaser!	[頓克]\n別那麼愛挖苦人，維森特！\n我說過了。\n你有資格成為魅影追蹤者！
+say	[Dumk]\nGive that brush to me.\nI need it again.\nI'm so thirsty.\nWait a minute.	[頓克]\n把那把刷子給我。\n我又需要它了。\n我好渴。\n等一下。
+say	[Dumk]\nLet me see...\nDid you bring the brush?	[頓克]\n我看看……\n刷子帶來了嗎？
+say	[Dumk]\nWhat are you doing?\nShow me the brush?\nYou didn't bring it?\nYou are not very careful...	[頓克]\n你在幹嘛？\n刷子給我看看？\n你沒帶來？\n你真不小心……
+say	[Dumk]\nSo, do you want me to keep talking about Shadow Chasers?	[頓克]\n那麼，要我繼續講魅影追蹤者的事嗎？
+menu	What is a Shadow Chaser?	什麼是魅影追蹤者？
+menu	Change me to Shadow Chaser.	讓我轉職成魅影追蹤者。
+say	[Dumk]\nMost spells are exclusively for Wizards and their kind.\nBut Knight has since been able to use a kind of magic with things called Runes.	[頓克]\n大部分的法術都是巫師那類人專用的。\n不過騎士後來也能用一種叫符文的東西施展魔法了。
+say	[Dumk]\nSo we tried finding a medium for spells that suit our characteristics.	[頓克]\n所以我們也試著尋找適合我們特性的法術媒介。
+say	[Dumk]\nSo finally...\nWe found paint!	[頓克]\n最後……\n我們找到了顏料！
+say	[Dumk]\nPaint gives us lots of feelings.\nWe can feel peaceful and happy or it can give us feelings of sorrow and fear.	[頓克]\n顏料能帶給人各種感受。\n可以讓人平靜快樂，也能讓人悲傷恐懼。
+say	[Dumk]\nWe use that to harness the different emotions of people and exploit them when they're most vulnerable.	[頓克]\n我們用它來操控人的各種情緒，趁對方最脆弱時加以利用。
+say	[Dumk]\nThe effects on our enemies are similar to that of magic spells.	[頓克]\n它對敵人的效果跟魔法差不多。
+say	[Dumk]\nFor instance, this power could be used to create blackholes to make your enemies vanish.	[頓克]\n舉例來說，這股力量可以製造黑洞，讓敵人消失。
+say	[Dumk]\nSo if you want to have that power then you must have artistry.	[頓克]\n所以想擁有這股力量，就得有藝術天分。
+say	[Dumk]\nYou have to be a trendsetter when it comes to fashion!\nThe ability to understand art!\nYou should have everything.	[頓克]\n說到時尚，你得走在潮流尖端！\n還要懂得欣賞藝術！\n你得樣樣具備。
+menu	Then what is the Master Brush?	那大師之刷是什麼？
+say	[Dumk]\nAh?\nThat was a brush who was a master of dark arts.\nNow we are looking for someone who can be a Shadow Chaser.	[頓克]\n啊？\n那是黑暗技藝大師用過的刷子。\n現在我們在找能成為魅影追蹤者的人。
+say	[Dumk]\nThis is a kind of game.\nIf there is someone who wants to become a Shadow Chaser,\nwe just start the process to find this brush.	[頓克]\n這算是一種遊戲。\n只要有人想成為魅影追蹤者，\n我們就開始讓他尋找這把刷子。
+say	[Dumk]\nWe put the codes to make sure that you can think outside of the box.\nDid you have fun?	[頓克]\n我們設下密碼，是為了確認你能跳脫框架思考。\n好玩嗎？
+say	[Dumk]\nYou decided!\nAs your case, you can master the art of psychological warfare using paint!\nThe art created is beautiful but dangerous.	[頓克]\n你決定了！\n像你這樣，就能精通用顏料進行的心理戰技藝！\n創造出的藝術美麗卻危險。
+say	[Dumk]\nWe use paint as a medium for spells.\nWe use that to harness the different emotions of people and exploit them when they're most vulnerable.	[頓克]\n我們把顏料當成法術的媒介，\n用它來操控人的各種情緒，趁對方最脆弱時加以利用。
+say	[Dumk]\nFor instance, this power could be used to create black holes to make your enemies vanish.	[頓克]\n舉例來說，這股力量可以製造黑洞，讓敵人消失。
+say	[Dumk]\nYou performed your duties diligently and found the brush.\nSo you are qualified to be a Shadow Chaser.	[頓克]\n你認真完成了任務，找到了刷子。\n所以你有資格成為魅影追蹤者。
+say	[Dumk]\nCongratulations.\nWelcome to your new life.	[頓克]\n恭喜你。\n歡迎展開新的人生。
+say	[Dumk]\nIt's a fashionable uniform.\nIt uses patterns of leopard and feathers\nThe fashion world will be shocked.	[頓克]\n這是很時髦的制服。\n用了豹紋和羽毛的圖案，\n時尚界一定會大吃一驚。
+say	[Dumk]\nThis shadow peacock I designed myself.\nIt's too hard to create something that absorbs my art sense.\nThen about this part...	[頓克]\n這隻暗影孔雀是我親自設計的。\n要做出能承載我藝術品味的東西實在太難了。\n然後這個部分……
+say	Dumk keeps talking about fashion, art sense, paint and feeling.\nHe's obviously in his own world.	頓克不停地講著時尚、藝術品味、顏料和感覺。\n他顯然沉浸在自己的世界裡。
+menu	About this brush...	關於這把刷子……
+say	[Vicente]\nAh, I'll expain.\nWe need tools for painting.	[維森特]\n啊，我來說明。\n我們需要繪畫用的工具。
+say	[Vicente]\nThe make-up brush is used for face painting.\nYou can get paint from the workplace.	[維森特]\n美容筆是用來畫人體彩繪的。\n顏料可以在工房拿到。
+say	[Vicente]\nThe paint brush is used for painting big spaces.\nYou can get paint from the workplace too.	[維森特]\n塗料筆是用來塗大面積的。\n顏料一樣可以在工房拿到。
+say	[Vicente]\nDon't you remember the location of the workplace?\nJuno, Prontera, Rachel and Lighthalzen.	[維森特]\n你不記得工房在哪裡了嗎？\n朱諾、普隆德拉、拉赫和里希塔樂鎮。
+say	[Vicente]\nIf you need paint, go to an assistant.\n^4d4dffIf you don't have any tools, you can use skill needed paints.^000000	[維森特]\n需要顏料的話，就去找助手。\n^4d4dff沒有工具的話，可以使用技能所需的顏料。^000000
+say	[Vicente]\nCongratulations to be our person.	[維森特]\n恭喜你成為我們的一員。
+say	[Dumk]\nWhat?\nWhy not?\nYou don't want to be a Shadow Chaser?\nI can teach you so much about painting.	[頓克]\n什麼？\n為什麼不要？\n你不想成為魅影追蹤者嗎？\n我可以教你很多繪畫的事。
+say	[Dumk]\nYou really won't understand until you become one.	[頓克]\n你不親自成為魅影追蹤者，是不會懂的。
+say	[Dumk]\nDon't you want to learn how to harness a power stronger than what you know?\n....	[頓克]\n你不想學會駕馭比你所知更強大的力量嗎？\n……
+say	Dumk seemed to be dissapointed because I didn't answer him.	我沒有回答，頓克似乎很失望。
+say	[Dumk]\n..........\nHeh.	[頓克]\n…………\n哼。
+say	[Vicente]\nI'm sorry.\nHe is not interested in other people.\nBut you can't enter this space.\nYou can get tools at the store.	[維森特]\n抱歉。\n他對別人沒興趣。\n不過你不能進入這裡。\n工具可以在商店買到。
+say	A blue flame is roaring.\nThe deciphered code means...	藍色的火焰熊熊燃燒。\n解開的密碼意思是……（請用英文輸入）
+say	[{*}]\nWhat was it?\nI guess I have to make sure I don't use any capital letters.	[{*}]\n是什麼來著？\n看來要全部用英文小寫輸入才行。
+say	[{*}]\n^4d4dff{*}^000000\nIt's clearly pointing to this.	[{*}]\n^4d4dff{*}^000000\n很明顯就是指這裡。
+say	You just murmur the sentence when the flame begins growing.	火焰開始變大時，你低聲唸出了那句話。
+say	[Unknown voice]\nHm? Someone is coming?\nYou are the one who wants to have my treasure?\nBut your limitation is over.	[神秘的聲音]\n嗯？有人來了？\n你就是想要我寶物的人？\n可惜你的極限到了。
+say	The flame is talking.\nThe voice is snake-like.\nIn the middle of blue flame, there are two marble eyes.	火焰在說話。\n那聲音像蛇一樣。\n藍色火焰中央有兩顆彈珠般的眼睛。
+menu	Pick it up.	撿起來。
+say	[Unknown voice]\nYou are in a hurry.\nHahaha, humans usually do things like that.\nThey can't see the truth.	[神秘的聲音]\n你真心急。\n哈哈哈，人類總是這樣，\n看不見真相。
+say	[Unknown voice]\nHow about you?\nI don't expect that you will do harm to this blue flame.\nIt's the only one with two...	[神秘的聲音]\n你又如何呢？\n我不認為你會對這藍色火焰造成傷害。\n它是唯一擁有兩顆的……
+say	[Shadow of Deception]\nMe? I'm a deception.\nI sneer at people who are stupid.\nI laugh behind their backs.\nHahaHaha...	[欺騙之影]\n我？我就是欺騙。\n我嘲笑愚蠢的人，\n在他們背後偷笑。\n哈哈哈哈……
+say	The Blue Flame is growning and rolling.\nThey seem to be related.	藍色火焰越燒越旺，不停翻騰。\n它們似乎有某種關聯。
+say	It looks like the blue flame is under the limitation.\nYou can't feel that rolling effect of a spell like before.	藍色火焰似乎受到了束縛。\n你感覺不到之前那種法術翻騰的效果了。
+menu	Pick up the marbles.	撿起彈珠。
+say	When you pick them up, you can feel that your weight is lightened.	你撿起彈珠時，感覺身上的負重變輕了。
+say	The flame is still rolling with a strong spell.\nYou have to cut the relation with it.	火焰仍伴隨著強大的法術翻騰著。\n你必須切斷和它的連結。
+say	When you pick it up, you can feel that your weight is lightened.	你撿起它時，感覺身上的負重變輕了。
+say	The flame is rolling.	火焰在翻騰著。
+say	An unknown red flame is roaring.	一團不明的紅色火焰熊熊燃燒。
+say	The red flame is roaring.\nIt changed to a woman in black.	紅色火焰熊熊燃燒，\n變成了一名黑衣女子。
+say	[Woman in black]\nCan you hear me?\nHuhu.\nCan you see me?	[黑衣女子]\n聽得到我嗎？\n呼呼。\n看得到我嗎？
+say	[Woman in black]\nYou are the chosen one?\nYou can know that.\nThere is a soul that is the same as me.	[黑衣女子]\n你就是被選中的人？\n你會明白的。\n有個靈魂和我一樣。
+say	[Woman in black]\nI'm a shadow.\nA wandering shadow.\nSad soul.\nA shadow of illusion without truth.	[黑衣女子]\n我是影子。\n徘徊的影子。\n悲傷的靈魂。\n沒有真實的虛幻之影。
+say	[Shadow of Illusion]\nWhat do you want?\nDo you want treasure?\nThen pick it up.\nTear my soul and\nshow the truth.	[虛幻之影]\n你想要什麼？\n想要寶物嗎？\n那就撿起來吧。\n撕裂我的靈魂，\n揭露真相。
+say	You can't feel the soul from the flame.\nWhen you go closer, you can't see well because of darkness.	你感覺不到火焰中的靈魂。\n靠近時，因為太暗而看不清楚。
+say	[Shadow of Illusion]\nHuhu.\nWhat's wrong?\nYou couldn't find the half of my soul?\nHuhu...	[虛幻之影]\n呼呼。\n怎麼了？\n找不到我另一半的靈魂嗎？\n呼呼……
+say	[Shadow of Illusion]\nAh, hurry and give me rest.\nI want to die softly.\nI want to give up the phony life.	[虛幻之影]\n啊，快讓我安息吧。\n我想安詳地死去。\n我想放下這虛假的生命。
+say	[Shadow of Illusion]\nHuhu...\nWhen the false shadow is gone, you can see the truth.\nPlease, tear the false to dazzle who are blind...\nWithout any trace...	[虛幻之影]\n呼呼……\n虛假的影子消失後，你就能看見真相。\n請撕碎這虛假，讓盲目的人看清……\n不留一點痕跡……
+say	The flame is rolling.\nYou can't see well because of the light of ice.	火焰在翻騰著。\n冰的光芒讓你看不清楚。
+say	That's a mysterious flame.\nIt looks like cursing.\nGo away form that.	那是神秘的火焰。\n看起來像是詛咒。\n離它遠一點。
+say	[{*}]\nThe poem that Haled told me was pointing to Niflheim.\nThere is a flame that looks like the one from turtle island and ice dungeon.	[{*}]\n哈雷德告訴我的詩指的是尼芙菲姆。\n這裡有一團火焰，跟烏龜島和冰洞裡的很像。
+say	[{*}]\nThe end of living tree's roots.\nTears of all living people.\nSign of all dead people.	[{*}]\n活著的樹的根部末端。\n所有活人的眼淚。\n所有死者的痕跡。
+say	[{*}]\nThey are us but also not us.	[{*}]\n他們是我們，卻又不是我們。
+say	[Someone's voice]\nThey are us but also not us.	[某人的聲音]\n他們是我們，卻又不是我們。
+say	[Someone's voice]\nResidents of the night forgotten...	[某人的聲音]\n被遺忘之夜的居民……
+menu	Who is playing that?	是誰在演奏？
+say	[Someone's voice]\nWho is playing the waltz of desperation?\n.....	[某人的聲音]\n是誰在演奏絕望的華爾滋？\n……
+say	[Someone's voice]\nHa...\nYou came here to dig the secret of death.\nCan you play the waltz of death for me?	[某人的聲音]\n哈……\n你是來挖掘死亡的秘密的。\n可以為我演奏死亡的華爾滋嗎？
+say	[Someone's voice]\nI don't to be subject to restraint\nand be with sign of dead people.	[某人的聲音]\n我不想受到束縛，\n和死者的痕跡待在一起。
+say	[Shadow of Pleasure]\nI'm a shadow.\nI show that best of the pleasure in this world.\nIllusions such that you don't want to be awaken from the dream.	[歡喜之影]\n我是影子。\n我展現這世上最極致的歡愉。\n讓你不想從夢中醒來的幻象。
+say	[Shadow of Pleasure]\nThe soul got tangled by cold chains\nI can't see the dream\nand the shadow lost the pleasure that will be lasting forever.	[歡喜之影]\n靈魂被冰冷的鎖鏈纏住，\n我看不見夢，\n影子失去了永恆的歡愉。
+say	[Shadow of Pleasure]\nPlease, help me.\nGive me two hands to\nescape from here!	[歡喜之影]\n求求你，救救我。\n伸出你的雙手，\n讓我逃離這裡！
+say	[Shadow of Pleasure]\nCan you stifle me with two hands?\nThe other side of my senses\ngas for breath.	[歡喜之影]\n你能用雙手讓我窒息嗎？\n在我感官的另一端，\n喘著氣。
+say	[Shadow of Pleasure]\nThat's the evidence that I live.\nThat's the evidence that I cross over the line.\nWith start of life\nthe last pleasure.	[歡喜之影]\n那是我活著的證據。\n那是我越過界線的證據。\n隨著生命的開始，\n最後的歡愉。
+say	[Shadow of Pleasure]\nShow me the\nsweet death.	[歡喜之影]\n讓我看看\n甜美的死亡。
+say	The flame is dying.\nYou should handle the shadow of pleasure.	火焰逐漸熄滅。\n你該對付歡喜之影。
+say	You can feel a strong soul in the flame.\nYou should handle the shadow of pleasure.	你能感覺到火焰中有強大的靈魂。\n你該對付歡喜之影。
+say	There is a flame.\nYou can't feel anything from it.	這裡有一團火焰。\n你感覺不到任何東西。
+say	It's a small box made of a hard turtle's shell.\nThe middle of it...	這是用堅硬的龜殼做成的小盒子。\n盒子中央……
+menu	Touch the middle.	摸摸中央。
+menu	Push the middle.	按下中央。
+say	When you touch it, something comes out!	你一碰，就有東西冒出來！
+menu	EFDFJWF	{keep}
+menu	FGEGKXG	{keep}
+menu	GHFHLYH	{keep}
+menu	HIGIMZI	{keep}
+menu	IJHJNAJ	{keep}
+menu	JKIKOBK	{keep}
+menu	KLJLPCL	{keep}
+menu	LMKMQDM	{keep}
+menu	IPOFTUZ	{keep}
+menu	JQPGUVA	{keep}
+menu	KRQHVWB	{keep}
+menu	LSRIWXC	{keep}
+menu	MTSJXYD	{keep}
+menu	NUTKYZE	{keep}
+menu	OVULZAF	{keep}
+menu	PWVMABG	{keep}
+say	 \n \n DECEIVE	{keep}
+say	It shows some letters and numbers.\n \nDeceive.\nThen {*}.\nAnd {*}.	上面顯示了一些字母和數字。\n \nDeceive（欺騙）。\n然後是 {*}。\n還有 {*}。
+menu	What does it mean?	這是什麼意思？
+say	[{*}]\nIs it also code.\nIt must be!\nAh, something is showing up again...?	[{*}]\n這也是密碼吧。\n一定是！\n啊，又有東西出現了……？
+say	- You can see some letters on the turtle's shell. -	－你看到龜殼上浮現一些字母。－
+say	 \nHONESTY\n \nAnd also letters. They are blinking as if waiting for a code to be input.	 \nHONESTY\n \n還有一些字母，閃爍著像是在等人輸入密碼。（請用英文輸入）
+say	When you put the correct answer in there,\nthe box is opened.\nThere is a small and fabulous key.	輸入正確答案後，\n盒子打開了。\n裡面有一把小巧精緻的鑰匙。
+say	- You get the Key of Deception. -	－你得到了欺騙之鑰。－
+say	- You put the answer -\n- but it doesn't work. -\n- You have failed. -	－你輸入了答案，－\n－但沒有反應。－\n－你失敗了。－
+say	You don't have to stay in here.	你不必待在這裡。
+menu	Stay here.	留在這裡。
+menu	SEED	{keep}
+menu	FOOT	{keep}
+menu	COLD	{keep}
+say	There are lots of boxes.\nwith sort of numbers.	這裡有很多箱子，\n上面有各種數字。
+say	 1 2 3 4 5\n 6 7 8 9 0\n \n [ ][ ] 	 1 2 3 4 5\n 6 7 8 9 0\n \n [ ][ ] 
+say	When you touched that number, then it moved.\nYou find the empty space.	你一碰那個數字，它就移動了。\n你發現了一個空格。
+say	[{*}]\nI guess I have to put the number in the empty space...\nI have two empty squares to put two numbers.\nWhat will it be good for?	[{*}]\n看來要把數字填進空格裡……\n有兩個空格，可以填兩個數字。\n這要做什麼用呢？
+menu	I think it's related with the word given by Paul.	應該跟保羅給的那個字有關。
+say	[{*}]\nI got {*}.\nNow I have to convert it into a number...	[{*}]\n我拿到的是 {*}。\n現在得把它轉換成數字……
+menu	Input the answer.	輸入答案。
+menu	I can't get it.	我解不出來。
+say	You put 2 and {*}.\nThe box opens and you get one key.	你填入了 2 和 {*}。\n箱子打開了，你拿到一把鑰匙。
+say	You got the Key of Illusion.	你得到了虛幻之鑰。
+say	[{*}]\nIt's not a treasure.\nThe Key of Illusion? Is it related with the Shadow of Illusion?\nI got the Key of Deception after I handled Deception...	[{*}]\n這不是寶物。\n虛幻之鑰？跟虛幻之影有關嗎？\n我對付了欺騙之後，拿到了欺騙之鑰……
+say	[{*}]\nAnyway, Paul will be disappointed.\nKey again...\nHow can I escape from here...?	[{*}]\n總之，保羅一定會很失望。\n又是鑰匙……\n我要怎麼離開這裡……？
+say	When I push the box, it shows the door to go outside.	我推了一下箱子，出現了通往外面的門。
+say	When you enter the number, it goes back to the first.	你輸入數字後，它又回到了原樣。
+say	[{*}]\nHmm.\nI can't get it...\nIs it the same code as the Prontera workplace...?	[{*}]\n嗯。\n我解不出來……\n跟普隆德拉工房的是同一種密碼嗎……？
+say	[{*}]\nAccording to that method...\nA means 11 and B means 12.	[{*}]\n照那個方法……\nA 是 11，B 是 12。
+say	It's a myterious box.\nWhen I push the box, it shows the door to go outside.	這是個神秘的箱子。\n我推了一下箱子，出現了通往外面的門。
+say	There is a box that looks like a house.\nThere's a small paper in the chimney.	這裡有個像房子的箱子。\n煙囪裡塞著一張小紙條。
+say	It says...\n-----------------\n 20 21 18 14\n 1 14 4\n 19 8 1 11 5\n-----------------	上面寫著……\n-----------------\n 20 21 18 14\n 1 14 4\n 19 8 1 11 5\n-----------------
+say	[{*}]\nI think it's another code.	[{*}]\n這好像又是一組密碼。
+say	[{*}]\nLet me think again...\n20 21 18 14\n1 14 4 \n19 8 1 11 5\n...	[{*}]\n再想想看……\n20 21 18 14\n1 14 4 \n19 8 1 11 5\n……
+say	[{*}]\nIt's the same as before.\nThere's no code, so 1 should be A.\nAnd the answer is...	[{*}]\n跟之前一樣。\n沒有關鍵數，所以 1 應該是 A。\n答案是……（請用英文輸入）
+say	[{*}]\nTurn... Turn... and\nShake? Shake?\nFor what?	[{*}]\n轉……轉……然後\n搖？搖？\n要做什麼？
+menu	Turn the roof.	轉動屋頂。
+menu	Turn the house.	轉動房子。
+menu	Turn the handle.	轉動把手。
+say	You turn the roof.	你轉動了屋頂。
+menu	Shake the roof.	搖晃屋頂。
+menu	Shake the house.	搖晃房子。
+say	Even though you shake the roof but\nnothing happens.	你搖了搖屋頂，\n但什麼事都沒發生。
+say	[{*}]\nThat's not it.\nHmm...	[{*}]\n不是這樣。\n嗯……
+say	You tried to shake the house but\nit doesn't do anything.	你試著搖晃房子，\n但沒有任何反應。
+say	[{*}]\nIt's wrong.\nPut it back\nand try it again.	[{*}]\n不對。\n放回去\n再試一次。
+say	You grab the whole house and turn it.	你抓起整間房子轉動。
+menu	Shake up and down.	上下搖晃。
+menu	Shake back and forth.	前後搖晃。
+menu	Turn 'round and 'round and shake.	轉個不停再搖晃。
+menu	Roll it upside down.	上下翻過來。
+say	Nothing happens.\nYou think there is something inside, but it won't come out.	什麼事都沒發生。\n你覺得裡面有東西，但它出不來。
+say	You shake it slowly.\nYou can hear a noise,\nbut nothing's coming out.	你慢慢地搖晃。\n聽得到聲音，\n但什麼都沒出來。
+say	Rolling it upside down causes something inside to move.	把它翻過來後，裡面有東西在動。
+say	You shake it slowly.\nYou can hear some noise.\nSomething's coming out.	你慢慢地搖晃。\n聽得到一些聲音。\n有東西掉出來了。
+say	- You got the Key of Pleasure. -	－你得到了歡喜之鑰。－
+say	[{*}]\nWhat? A key again!\nHaled will be disappointed.\nI better go back.	[{*}]\n什麼？又是鑰匙！\n哈勒德一定會很失望。\n我還是回去吧。
+say	You tried to turn the small handle\nbut it doesn't work.	你試著轉動小把手，\n但轉不動。
+say	[{*}]\nWhat should I do now?	[{*}]\n現在該怎麼辦？
+say	What does that mean?	這是什麼意思？
+say	Again? I don't get it.	又來了？我不懂。
+say	You don't have to stay in here.\nYou put the box down and see that there is a door to go outside.	你不必待在這裡。\n你放下箱子，發現有扇通往外面的門。
+say	There is a stone statue that looks\nlike a small casket with a fabulous pattern around it.	這裡有一座石像，\n看起來像小棺材，周圍刻著精美的花紋。
+say	But you can't feel any power from it.\nYou find three holes in there.	但你感覺不到任何力量。\n你發現上面有三個洞。
+say	Inscribed next to the holes is written\ndeception, illusion and pleasure.	洞旁邊刻著\n欺騙、虛幻和歡喜。
+menu	Place the key in the holes.	把鑰匙插進洞裡。
+say	[{*}]\nAt first, Deception...\nthen Illusion...\nand Pleasure...\nLet me see.	[{*}]\n首先是欺騙……\n然後是虛幻……\n再來是歡喜……\n我看看。
+say	When you put the keys in\nsomething comes out.	把鑰匙插進去後，\n有東西跑了出來。
+say	- You got a brush with a fabulous pattern on it. -	－你得到一把有精美花紋的刷子。－
+say	[{*}]\nWhat???\nA brush!!!!\nThis isn't treasure!!!	[{*}]\n什麼？？？\n刷子！！！！\n這根本不是寶物！！！
+say	[{*}]\nAhahhah!!!!\n*sniff*\nIt's not treasure!	[{*}]\n啊哈哈哈！！！！\n＊吸鼻子＊\n這不是寶物啦！
+menu	Now I'm pissed off.	我火大了。
+say	[{*}]\n*Sigh*\nGuess I should bring this to ^4d4dffVicente^000000!	[{*}]\n＊嘆氣＊\n還是把這個拿去給^4d4dff維森特^000000吧！
+say	[{*}]\nI didn't bring all of the keys.\nHow could I be so stupid?	[{*}]\n鑰匙沒有全部帶來。\n我怎麼這麼笨？
+say	It's an empty stone statue.	這是一座空的石像。
+say	[Max]\nWelcome~	[邁克斯]\n歡迎光臨～
+say	You are a member of the Rogue guild!\nWhat can I help you with?	你是流氓公會的成員！\n有什麼需要幫忙的嗎？
+menu	I need a make-up brush.	我需要美容筆。
+menu	I need a paint brush.	我需要塗料筆。
+say	[Max]	[邁克斯]
+say	If you need more\njust visit me!	還需要的話，\n再來找我吧！
+say	Are you kidding me?\nYou already have it?\nYou don't need anything else.	你開玩笑吧？\n你已經有了？\n你不需要別的東西了。
+say	[Max]\nVisit later and use what you have!	[邁克斯]\n之後再來，先用你手上的吧！
+say	Oh you brought all the things required.\nHold on a bit.	喔，你需要的東西都帶來了。\n稍等一下。
+say	[Max]\nHere's what you need.	[邁克斯]\n這是你要的東西。
+say	[Max]\nTake it.\nGood luck!	[邁克斯]\n拿去吧。\n祝你好運！
+say	Here's what you need to get a make-up brush.\n{*} Bamboo Cut,\n{*} Feather,\nand {*}00,000 zeny.	要拿到美容筆，你需要：\n竹筒 {*} 個、\n柔毛 {*} 個、\n以及 {*}00,000 Zeny。
+say	We sell all art related things here~	這裡販售所有跟藝術有關的東西～
+menu	Paint!?	顏料！？
+menu	Where's the manager?	管理員在哪裡？
+say	[Max]\nYou are asking for paint?\nCould you just ask them to get the paint?~	[邁克斯]\n你要顏料？\n可以直接跟他們要顏料嗎？～
+say	[Max]\nThere's our manager.\nRight over there.\n**points**\nAre you blind?	[邁克斯]\n我們的管理員在那裡。\n就在那邊。\n＊指＊\n你看不到嗎？
+say	[Titika]\nWelcome.	[媞堤卡]\n歡迎光臨。
+say	You are in a guild.\nWhat can I help you with?	你是公會的人。\n有什麼需要幫忙的嗎？
+menu	Make a new make-up brush.	製作新的美容筆。
+menu	Make a new paint brush.	製作新的塗料筆。
+say	[Titika]	[媞堤卡]
+say	Visit me again.	歡迎再來。
+say	You already have a paint brush?\nI think it's enough...	你已經有塗料筆了？\n我想這樣就夠了……
+say	You brought all the materials.\nI'll exchange it with the goods that I made.	材料都帶齊了。\n我拿我做好的東西跟你換。
+say	To make a paint brush,\nyou need {*} Bamboo Cut,\n{*} Feathers,\nand {*}00,000 zeny.	要製作塗料筆，\n你需要竹筒 {*} 個、\n柔毛 {*} 個、\n以及 {*}00,000 Zeny。
+say	This is the Shadow Chaser workplace~	這裡是魅影追蹤者工房～
+menu	Where is the paint?	顏料在哪裡？
+menu	Where is the manager?	管理員在哪裡？
+say	[Titika]\nYou mean paint?\nTalk to the assistant and ask about the paint tool.	[媞堤卡]\n你是說顏料？\n去跟助手詢問繪畫工具吧。
+say	[Titika]\nMy manager is inside of the workplace.\nIf you visit him without a special reason, he will ignore you.	[媞堤卡]\n我們管理員在工房裡面。\n沒什麼特別理由就去找他的話，他不會理你的。
+say	[RimiGX]\nWelcome.	[理美GX]\n歡迎光臨。
+say	What are you looking for?	你在找什麼呢？
+menu	Make a new blush for make-up.	製作新的美容用刷子。
+menu	Make a new blush for painting.	製作新的塗料用刷子。
+say	[RimiGX]	[理美GX]
+say	I can't offer extra stuff.\nVisit here when you lost stuff.	我不能多給你。\n東西弄丟了再來吧。
+say	You brought stuff you need.\nIt will be fast when I exchange the stuff made?	需要的東西你都帶來了。\n我拿做好的東西跟你換，很快的。
+say	For blush to {*}\nyou need {*} Bamboo Cut,\n{*} Feather, and {*}00,000 zeny.	要製作（{*}）用的刷子，\n你需要竹筒 {*} 個、\n柔毛 {*} 個、以及 {*}00,000 Zeny。
+say	It's the shadow workplace~	這裡是影子工房～
+say	[RimiGX]\nPaint?\nAsk an assistant who works over there.	[理美GX]\n顏料？\n去問在那邊工作的助手吧。
+say	[RimiGX]\nManager? He's in inside of the workplace.\nBut when you visit him, you should have something to tell him....	[理美GX]\n管理員？他在工房裡面。\n不過去找他的時候，你最好有話要跟他說……
+say	[Vito]\nWelcome.	[比托]\n歡迎光臨。
+say	[Vito]	[比托]
+say	Whenever you need a blush, visit me.\nSee you!	需要刷子的時候，隨時來找我。\n再見！
+say	We offer only one blush to each person.\nWe can't offer extra blushes.	每個人只能拿一支刷子。\n我們不能多給。
+say	You brought all what you need.\nI'm going to exchange the blush I made before.	需要的東西你都帶來了。\n我拿之前做好的刷子跟你換。
+say	It's the shadow workplace.	這裡是影子工房。
+say	[Vito]\nPaint?\nAsk the assistant standing over there.	[比托]\n顏料？\n去問站在那邊的助手吧。
+say	[Vito]\nThe man standing in front of the counter is the manager.	[比托]\n站在櫃檯前的那位就是管理員。
+say	You can feel weird power.	你感覺到一股奇怪的力量。
+say	You are getting dizzy.	你開始頭暈了。
+say	You don't know what it is.	你不知道那是什麼。
+say	[Merito]	[梅利托]
+say	You packed so much in your bag. Try again after emptying your bag.	你包包裡塞了太多東西。清空包包後再來吧。
+say	Please get on with the sprits well~ You should~!	請和精靈好好相處喔～一定要喔～！
+say	Wow~ you are a young adventurer. I envy you.	哇～你是個年輕的冒險家，真羨慕你。
+say	Ahh~ I think you don't need to have a conversation with me.	啊～我想你沒必要跟我說話。
+say	Welcome. What can I help you with?	歡迎。有什麼需要幫忙的嗎？
+menu	Do you know about Sorcerers?	你知道妖術師嗎？
+say	[Merito]\nWouldn't it be more comfortable to just live as a scholar? Sorcerers are busy communicating with the spirits and don't have much time to read books...	[梅利托]\n當個學者過日子不是比較輕鬆嗎？妖術師忙著和精靈交流，沒什麼時間讀書……
+say	[Merito]\nWhat made you want to be a sorcerer?	[梅利托]\n你為什麼想成為妖術師？
+menu	The spirit of fire led me here.	火之精靈引領我來到這裡。
+menu	The spirit of water led me here.	水之精靈引領我來到這裡。
+menu	The spirit of earth led me here	地之精靈引領我來到這裡
+menu	The spirit of meat led me here.	肉之精靈引領我來到這裡。
+say	[Merito]\nThat kind of spirit doesn't exist!	[梅利托]\n根本沒有那種精靈！
+say	[Merito]\nOh, I see.\nYou must be born with the natural ability to see that you already communicated with the spirits, or you must be an excellent liar.	[梅利托]\n喔，原來如此。\n你要不是天生就能和精靈交流，就是個很會說謊的人。
+say	[Merito]\nHmm... Then first, can you write down your name on this list?	[梅利托]\n嗯……那首先，可以在這份名單上寫下你的名字嗎？
+menu	Write name.	寫下名字。
+menu	I won't.	我不要。
+say	[Merito]\nWell, okay. See you again when you get a chance.	[梅利托]\n好吧。有機會再見。
+say	[Merito]\nSo, you are [{*}].	[梅利托]\n所以你是 [{*}]。
+say	[Merito]\nGive me a second to register your name.\nTalk to me again in a second.	[梅利托]\n稍等一下，我幫你登記名字。\n等等再跟我說話。
+say	Good, then I'll give you a short explanation about the Sorcerer.	很好，那我簡單說明一下妖術師。
+say	[Merito]\n[{*}], can you handle magic skillfully?	[梅利托]\n[{*}]，你能熟練地運用魔法嗎？
+menu	No, I'm not really good at it.	不，我不太擅長。
+say	[Merito]\nWhat!? You don't know how to use magic?\nWhat are you doing here then? Get out of here. Right now!	[梅利托]\n什麼！？你不會用魔法？\n那你來這裡做什麼？出去，馬上出去！
+say	[Merito]\nOkay, that should be obvious.\nOf course, Sorcerers use magic, too. But, do you know the main difference Sorcerers have from other magical jobs?	[梅利托]\n好，這是當然的。\n妖術師當然也會用魔法。不過，你知道妖術師和其他魔法職業最大的差別在哪裡嗎？
+menu	They know how to sing.	他們會唱歌。
+menu	They're all old fogies.	他們全是老古板。
+menu	They can deal with the spirits.	他們能和精靈打交道。
+say	[Merito]\nWell maybe some but that's not the main difference.	[梅利托]\n嗯，或許有些人會，但那不是最大的差別。
+say	[Merito]\nWhat! How dare you!?!	[梅利托]\n什麼！你好大的膽子！？！
+say	[Merito]\nThat's right. That is the most distinguishing feature that Sorcerers have.	[梅利托]\n沒錯，那就是妖術師最大的特色。
+say	[Merito]\nWhen the people who want to be a Sorcerer come, the first thing we do is to check whether they can communicate with spirits or not.	[梅利托]\n想成為妖術師的人來的時候，我們第一件事就是確認他能不能和精靈交流。
+say	[Merito]\nSo that's the basic introduction, so you just need to decide whether or not you want to take the qualification test.	[梅利托]\n基本介紹就到這裡，接下來你只要決定要不要參加資格考試。
+say	[Merito]\nWell, it's all up to you. What are you going to do?	[梅利托]\n嗯，全看你自己。你打算怎麼做？
+menu	I will take the test.	我要參加考試。
+say	[Merito]\nOkay. \nThen I'll hand it over to Karacas who is on the 4th floor. He will guide you through the process of the test.	[梅利托]\n好。\n那我把你交給 4 樓的卡拉卡斯，他會帶你進行考試。
+say	[Merito]\nWhat? I was sure that you wanted to become a Sorcerer.	[梅利托]\n什麼？我還以為你很想成為妖術師呢。
+say	How about your test? Well, Karacas is a little lazy, so that might bother you some... kkk	考試進行得如何？嗯，卡拉卡斯有點懶散，可能會讓你有點困擾……呵呵呵
+say	[Karacas]	[卡拉卡斯]
+say	Oh, it seems that you're too heavy. Empty your bag and then come again.	喔，你好像太重了。清空包包後再來吧。
+say	You look happy. Have a great journey.	你看起來很開心。祝你旅途愉快。
+say	Is there anything I can do for you?	有什麼我能為你做的嗎？
+say	I belong to the Sorcerer association. I don't think you have any business with me.	我隸屬於妖術師協會。我想你跟我沒什麼事要談。
+say	More people are visiting Geffen Tower these days.	最近來吉芬塔的人變多了。
+menu	Ah... excuse me~	啊……不好意思～
+say	[Karacas]\n... (Z z z~)	[卡拉卡斯]\n……（呼呼呼～）
+menu	Hm hm!!!~	嗯哼！！！～
+say	[Karacas]\nAaaak!! \nOh, my... 	[卡拉卡斯]\n哇啊啊！！\n喔，天啊……
+say	[Karacas]\nWh... where are you from?	[卡拉卡斯]\n你……你是哪裡來的？
+menu	Merito told me to visit you.	梅利托叫我來找你。
+say	[Karacas]\nI see, give me a moment.\nThe list... has already arrived.	[卡拉卡斯]\n原來如此，稍等一下。\n名單……已經送到了。
+say	[Karacas]\nSo, you are [{*}]... right?	[卡拉卡斯]\n所以你是 [{*}]……對吧？
+menu	No, I'm not!	不，我不是！
+say	[Karacas]\nOh, there must be some mistake in the list, I think. Will you come again later?	[卡拉卡斯]\n喔，我想名單一定是哪裡弄錯了。你晚點再來好嗎？
+say	[Karacas]\nBefore you take the Sorcerer test, let me give you the basic information.	[卡拉卡斯]\n在你參加妖術師考試之前，我先跟你說明基本事項。
+say	[Karacas]\nThe way to get a Sorcerer registration ticket is really simple. You just need to go and find one of each spirit scattered around the world, and then convert their power into the shape of a certain material.	[卡拉卡斯]\n取得妖術師登記證的方法非常簡單。只要去找出散布在世界各地的各種精靈，每種找一個，再把它們的力量轉化成某種物質的形態就好。
+say	[Karacas]\nSounds easy, right?	[卡拉卡斯]\n聽起來很簡單，對吧？
+menu	Ahh... sir. Is that really possible?	啊……先生，這真的辦得到嗎？
+say	[Karacas]\nWell, it is impossible to meet every spirit by yourself. You need to train yourself very hard to give a shape to the spirits and see them clearly through your eyes.	[卡拉卡斯]\n嗯，光靠自己是不可能見到每一種精靈的。你得非常努力地修練，才能讓精靈現出形體，用自己的眼睛看清楚它們。
+say	[Karacas]\nSo, usually we perform a certain ceremony parade toward the place where we can feel the spirits.	[卡拉卡斯]\n所以我們通常會朝感覺得到精靈的地方，舉行某種儀式遊行。
+say	[Karacas]\nI will tell you how to do that. So listen carefully.	[卡拉卡斯]\n我來告訴你怎麼做，仔細聽好。
+say	[Karacas]\nUsually we cannot see the spirits with our eyes but there is a way to realize the part of the spirits through a special medium.	[卡拉卡斯]\n通常我們用肉眼看不到精靈，但有個方法能透過特殊媒介，讓精靈的一部分顯現出來。
+say	[Karacas]\nFor example, if you visit the place where the spirit of wind stays with a certain amount of Wind of Verdure, the reaction of the spirit is amplified.	[卡拉卡斯]\n舉例來說，如果你帶著一定數量的風靈礦石，前往風之精靈所在的地方，精靈的反應就會被放大。
+say	[Karacas]\nLikewise, if you approach the place where the spirit of fire seems to stay while you have a certain amount of Red Blood, the spirit will show the adverse reaction.	[卡拉卡斯]\n同樣地，如果你帶著一定數量的火靈礦石，接近火之精靈似乎所在的地方，精靈就會產生相應的反應。
+say	[Karacas]\nSorcerers use this basic principle, this is the essential knowledge that Sorcerers need to have to reach the spirits.	[卡拉卡斯]\n妖術師就是利用這個基本原理，這是妖術師接觸精靈必須具備的基本知識。
+menu	So communicating with spirits...	所以和精靈交流就是……
+say	[Karacas]\nRight~\nThis job is based on the power of spirits.	[卡拉卡斯]\n沒錯～\n這個職業是以精靈的力量為基礎的。
+say	[Karacas]\nHmm, but it might be hard for someone like you who's focused only on reading books...	[卡拉卡斯]\n嗯，不過對你這種只顧著讀書的人來說，可能會有點難……
+say	[Karacas]\nFirst, you need to bring the following materials needed for the test.	[卡拉卡斯]\n首先，你得帶來考試需要的以下材料。
+say	[Karacas]\n3 Wind of Verdure.\n3 Crystal Blue.\n3 Red Blood.\n3 Green Live.	[卡拉卡斯]\n風靈礦石 3 個。\n水靈礦石 3 個。\n火靈礦石 3 個。\n地靈礦石 3 個。
+say	[Karacas]\nWhen you bring these materials, I'll tell you the next step.	[卡拉卡斯]\n帶來這些材料後，我再告訴你下一步。
+say	Oh, you have all the materials.	喔，材料都帶齊了。
+menu	What should I do next?	接下來該做什麼？
+say	[Karacas]\nI'll tell you about it now. First, I'll tell you the places for the test. You better write them down.	[卡拉卡斯]\n現在就告訴你。首先，我告訴你考試的地點，最好抄下來。
+say	[Karacas]\n1. 1st floor of Ice Cave\n2. 1st floor of Thor Volcano Dungeon\n3. 3rd floor of Mjolnir Dead Pit\n4. 2nd floor of Kunlun Dungeon	[卡拉卡斯]\n1. 冰洞 1 樓\n2. 托爾火山洞穴 1 樓\n3. 妙勒尼廢礦 3 樓\n4. 崑崙迷宮 2 樓
+say	[Karacas]\nWe have set up the detecting poles in these 4 places so that ordinary people can communicate with the spirits.	[卡拉卡斯]\n我們在這 4 個地方設置了探測柱，讓一般人也能和精靈交流。
+say	[Karacas]\nBe aware that these detecting poles are activated only when you have more than the certain amount of property stones.	[卡拉卡斯]\n要注意，只有帶著超過一定數量的屬性礦石，探測柱才會啟動。
+say	[Karacas]\nYou need to prepare at least 3 small stones for each property. For example, you need Wind of Verdure, not Rough Wind.	[卡拉卡斯]\n每種屬性至少要準備 3 顆小礦石。例如你需要的是風靈礦石，不是風靈原石。
+menu	So I need the property stones...	所以我需要屬性礦石……
+say	[Karacas]\nYes, you have quick wits!	[卡拉卡斯]\n對，你真機靈！
+say	[Karacas]\nOnce you bring the stones to the poles, put them into the property decomposing machine which is attached to the pole. The detecting pole will be activated, and you can communicate with the spirit.	[卡拉卡斯]\n把礦石帶到探測柱後，放進柱子上附的屬性分解機。探測柱就會啟動，你就能和精靈交流。
+say	[Karacas]\nIf you succeed, you can extract a part of the spirit as a reagent. If you fail, the property stone will break up.	[卡拉卡斯]\n成功的話，就能萃取出一部分精靈當作試劑。失敗的話，屬性礦石就會碎掉。
+say	[Karacas]\nOf course if you are lucky enough, if you fail, a Wind of Verdure can be changed into a Rough Wind... Well, that's not a common situation so let's leave that out of the discussion for now.	[卡拉卡斯]\n當然，如果你夠幸運，失敗時風靈礦石也可能會變成風靈原石……嗯，那種情況不常見，現在先不談。
+menu	What if I run out of stones?	礦石用完了怎麼辦？
+say	[Karacas]\nAhahaha... If you run out of property stones, you simply have to get more.	[卡拉卡斯]\n啊哈哈哈……屬性礦石用完了，再去拿就好了。
+say	[Karacas]\nSo people who have this test usually start with as many property stones as they can carry. The amount I told you to get is just the bare minimum.	[卡拉卡斯]\n所以來考試的人，通常一開始都會帶上能拿得動的最多屬性礦石。我跟你說的數量只是最低限度。
+say	[Karacas]\nIf you are an advanced Sorcerer, you will be able to talk with spirits without going through this process again. But beginners need to use that kind of medium to talk with them.	[卡拉卡斯]\n如果是資深的妖術師，不必再經過這個程序就能和精靈對話。不過初學者需要用這類媒介來跟它們說話。
+menu	So the reagent is...?	那試劑是……？
+say	[Karacas]\nWe don't know which reagent is going to be made from the spirits. It differs by the state of spirits.	[卡拉卡斯]\n我們不知道精靈會產生哪一種試劑，會因精靈的狀態而不同。
+say	[Karacas]\nWhen you succeed in getting 3 different kinds of reagents, you can come back.	[卡拉卡斯]\n成功拿到 3 種不同的試劑後，就可以回來了。
+say	[Karacas]\nA reagent that one spirit makes won't be over 2 kinds so if you're going to make 3 kinds of reagents, I suggest you go around several places.	[卡拉卡斯]\n一種精靈產生的試劑不會超過 2 種，所以如果要做出 3 種試劑，建議你多跑幾個地方。
+say	[Karacas]\nHave any questions?	[卡拉卡斯]\n有什麼問題嗎？
+menu	Please explain it again.	請再說明一次。
+say	[Karacas]\nHaha, then can I have a cup of water for a minute? Please come and find me again later.	[卡拉卡斯]\n哈哈，那可以讓我先喝杯水嗎？晚點再來找我吧。
+say	[Karacas]\nThen I'll write down the progress that I've summarized shortly. Wait...	[卡拉卡斯]\n那我把剛剛整理的流程簡單寫下來。等一下……
+say	^000099You got a paper on which the way of communicating with spirits is written. For more information please open your quest window^000000.	^000099你拿到一張寫著和精靈交流方法的紙。詳細內容請打開任務視窗查看^000000。
+say	Before I let you know the progressing way, you'll need to bring some required material.	在告訴你進行方式之前，你得先帶來一些必要的材料。
+say	[Karacas]\nWhen you bring these basic things, I'll guide you to the next step.	[卡拉卡斯]\n帶來這些基本的東西後，我再帶你進行下一步。
+say	Wow~ your skill is good.\nI thought you'd be overwhelmed by the spirits but you've managed to get the effective medicine!	哇～你的本事真好。\n我還以為你會被精靈壓倒，沒想到你拿到了有效的藥劑！
+menu	Is this all I need to do?	這樣就可以了嗎？
+say	[Karacas]\nWell done. First, I will organize the miraculous medicine so please wait a moment.	[卡拉卡斯]\n做得好。首先，我來整理這些神奇的藥劑，請稍等一下。
+say	It's not an easy thing to get the desired effect by communicating with spirits.	透過和精靈交流得到想要的效果，可不是件容易的事。
+say	[Karacas]\nDon't give up and keep on trying~	[卡拉卡斯]\n別放棄，繼續努力吧～
+say	Originally my teacher needs to check the Sorcerer job change but after he went out to find the spirit of fish, I can't see him. So I'll check it myself.	本來妖術師的轉職應該由我老師來確認，但他出去找魚之精靈後就不見人影了，所以由我親自來確認。
+say	[Karacas]\nDear [{*}],\nyou went around the rough wilds to open the door as a Sorcerer and passed all the requirements that our Academy has given.	[卡拉卡斯]\n親愛的 [{*}]，\n你走遍荒野，只為打開成為妖術師的大門，並通過了我們學院給的所有要求。
+say	[Karacas]\nOf course it is just a beginning, we don't know which spirit you're going to commune with or what kind of hardships await you.	[卡拉卡斯]\n當然這只是開始，我們不知道你會和哪種精靈交流，也不知道有什麼樣的考驗在等著你。
+say	[Karacas]\nBut with the ability you've shown until now, you will be capable to do anything from now on. Dear [{*}]	[卡拉卡斯]\n但憑你到目前為止展現的能力，從今以後你一定什麼都做得到。親愛的 [{*}]
+say	[Kalakas]	[卡拉卡斯]
+say	Before I appointed you the need job, please check on your own body status. 	在我授予你新職業之前，請先確認你自己的身體狀態。
+say	[Kalakas]\nYou must have the etiquette of your job now before you accept the new job! 	[卡拉卡斯]\n在接受新職業之前，你必須先遵守現在職業的禮節！
+say	Good, before we get started...\nPlease unequip your riding pet~	很好，開始之前……\n請先卸下你的騎乘寵物～
+say	Moreover, I formally acknowledge that you've completed all the job transfer tests of the Sorcerer Academy.	此外，我正式承認你已完成妖術師學院所有的轉職考試。
+say	[Karacas]\nCongratulations, [{*}]	[卡拉卡斯]\n恭喜你，[{*}]
+say	[Karacas]\nI hope that you gain more communion with spirits from now on.	[卡拉卡斯]\n希望你今後能和精靈有更多的交流。
+say	You got a reagent by communicating with an unseen spirit.	你透過和看不見的精靈交流，得到了試劑。
+say	It doesn't seem like you got anything special from the spirits.	你似乎沒有從精靈那裡得到什麼特別的東西。
+say	The spirit combined the property stones into a huge property stone.	精靈把屬性礦石合成了一顆巨大的屬性礦石。
+say	You used the property stones but it looks like you failed to communicate with the spirits.	你使用了屬性礦石，但似乎沒能和精靈交流。
+say	I can see the detecting staff that's been installed by the Sorcerer Union to communicate with the spirits.	你看到妖術師協會為了和精靈交流而設置的探測柱。
+say	If you have the suitable property stones, you should be able to commune with the spirits.	只要有合適的屬性礦石，應該就能和精靈交流。
+say	[King Crab]\nKhh ha ha ha ha ha ha.\nThat little rookie was knocked out by my one blow!	[金克雷]\n咯哈哈哈哈哈哈。\n那個小菜鳥被我一拳就打昏了！
+say	[Sludge Worm]\nThose arrogant fellows deserve a bitter lesson.\nHow dare a little rookie attack you, boss!	[斯拉吉沃]\n那些囂張的傢伙就該好好教訓一頓。\n小菜鳥竟敢攻擊老大您！
+say	[King Crab]\nKhhha ha ha ha ha ha!!!!\nOne more cup of beer, here!!!\nI will drink today!!!	[金克雷]\n咯哈哈哈哈哈哈！！！！\n這裡再來一杯啤酒！！！\n今天我要喝個痛快！！！
+say	[Sludge Worm]\nKing Crab!!! I will follow you forever!!	[斯拉吉沃]\n金克雷！！！我會永遠追隨您的！！
+say	[King Crab]\nHa ha ha ha ha ha ha!!!!	[金克雷]\n哈哈哈哈哈哈哈！！！！
+say	[Sludge Worm]\nHey! Right here!!! One more cup of beer!!!\nWhat are you doing? My boss's cup is already empty! Come quickly!	[斯拉吉沃]\n喂！這裡！！！再來一杯啤酒！！！\n你在幹嘛？我老大的杯子已經空了！快點過來！
+say	[Waitress]\nYes, I will bring it right away.	[服務生]\n是，我馬上送過去。
+say	[Sludge Worm]\nToo slow!!! Who do you think my boss is? Huh!?	[斯拉吉沃]\n太慢了！！！你以為我老大是誰？嗯！？
+say	[Waitress]\nI... I'm really sorry, sir...	[服務生]\n真……真的很抱歉，先生……
+say	[King Crab]\nK k k k k. That's enough.\nThat cute girl seems to be scared of you!\nHey lady~ We are not scary people~~	[金克雷]\n咯咯咯咯咯。夠了。\n那個可愛的小姐好像被你嚇到了！\n嘿，小姐～我們不是什麼可怕的人啦～～
+say	[Waitress]\nAaaaaaaaaaak! Don't do this!!	[服務生]\n呀啊啊啊啊啊！不要這樣！！
+say	- Bang -	－砰－
+say	[???]\nHey, there.\nI've been watching you, making a ruckus like you own this place.	[？？？]\n喂，你們。\n我看你們很久了，鬧得好像這裡是你家一樣。
+say	[???]\nIt's too noisy. So if you want to say that nonsense again, go home.	[？？？]\n吵死了。想再胡說八道的話，就給我回家。
+say	[Sludge Worm]\nWhat?!\nI don't know who you are but you must've lost your mind!\nDo you have any idea who my boss is?!!	[斯拉吉沃]\n什麼？！\n我不知道你是誰，但你一定是瘋了！\n你知道我老大是誰嗎？！！
+say	[Sludge Worm]\nThis is the famous King Crab!!!\nWho can decimate entire armies with his fist!!!	[斯拉吉沃]\n這位就是鼎鼎大名的金克雷！！！\n一拳就能殲滅整支軍隊！！！
+say	[???]\nYou do all the dirty things like your dirty face.\nYou're just a thug satisfying your desires.	[？？？]\n你們就跟你們那張臉一樣，盡做些骯髒事。\n不過是滿足自己慾望的流氓罷了。
+say	[King Crab]\nWhat?\nHow dare you say those things?\nJust because you're a girl doesn't mean I'll just let it go.	[金克雷]\n什麼？\n你竟敢說這種話？\n別以為你是女人，我就會放過你。
+say	[Sludge Worm]\nHuh! The boss is really mad!\nI can beat you up with one blow...	[斯拉吉沃]\n哈！老大真的生氣了！\n我一拳就能把你打趴……
+say	[{*}]\nHey! How dare you use violence against a lady!?	[{*}]\n喂！你們竟敢對女士動粗！？
+say	[???]\nMove back, you little thing...	[？？？]\n退後，小鬼……
+say	[???]\nOh, I'm glad to hear that.\nI won't attack first because I'm in the middle of training.	[？？？]\n喔，聽你這麼說我很高興。\n我正在修練中，所以不會先出手。
+say	[King Crab & Sludge Worm]\nWhat?	[金克雷＆斯拉吉沃]\n什麼？
+say	[King Crab & Sludge Worm]\nUhhhh?!	[金克雷＆斯拉吉沃]\n呃啊啊？！
+say	[King Crab & Sludge Worm]\nAaaaaahhhhhhhhk!!!!!!!!	[金克雷＆斯拉吉沃]\n啊啊啊啊啊啊啊！！！！！！！！
+say	- What is that amazing power? -\n- I've never seen this -\n- kind of skill before... -	－那是多麼驚人的力量？－\n－我從來沒看過－\n－這種技巧……－
+say	[???]\nWell, the mood is spoiled...	[？？？]\n唉，興致都沒了……
+say	[Waitress]\nTha... Thank you so much...\nHow can I repay you?	[服務生]\n謝……謝謝你……\n我該怎麼報答你？
+say	[???]\nIt's not a big deal. It's okay.	[？？？]\n沒什麼大不了的，別在意。
+say	[Waitress]\nAre you going back to your lodging?\nIf it's okay with you, can I deliver you a meal?	[服務生]\n你要回住的地方嗎？\n不介意的話，我可以幫你送餐過去嗎？
+say	[???]\nOh, you don't really need to.\nJust a slice of bread and warm soup will be enough for me.\nThen, I've got to say goodbye. Bye.	[？？？]\n喔，其實不用麻煩。\n一片麵包和一碗熱湯就夠了。\n那我先走了，再見。
+say	[Waitress]\nBye...\n...\n.....\n........(cheeks glowing)	[服務生]\n再見……\n……\n……\n……（臉頰泛紅）
+say	[King Crab]\nHow come a little rookie knocked me out! Me! The great King Crab...	[金克雷]\n怎麼會被一個小菜鳥打昏！我！偉大的金克雷……
+say	[Sludge Worm]\nBoss... Are we really past our prime now?\nSob... sob...	[斯拉吉沃]\n老大……我們真的已經不行了嗎？\n嗚……嗚……
+say	Oh no~\nI hate those noisy and impolite customers!\nI hope there is someone who can scold them for me.	唉唷～\n我最討厭那些吵鬧又沒禮貌的客人了！\n真希望有人能幫我教訓他們。
+say	Oh dear~\nI really appreciate you, {*}, for helping me a while ago.	哎呀～\n{*}，真的很謝謝你剛才幫了我。
+say	Ah, the person we saw before?\nShe has been staying in this village for days,\nIsn't she so great?	啊，你說剛才那個人？\n她在這個村子已經待了好幾天了，\n很厲害吧？
+say	[Waitress]\nAlthough she is a woman like me, she was so cool!\nAaahh~ That beautiful and imposing figure...	[服務生]\n雖然她跟我一樣是女生，但真的好帥！\n啊啊～那美麗又威風的身影……
+say	[Waitress]\nOh my!!\nI forgot to do something!\nI should cook right away and then bring the meal to the Inn. Aaahh~	[服務生]\n天啊！！\n我忘了做一件事！\n我得馬上做菜，然後把餐點送去旅館。啊啊～
+say	[Waitress]\nIf you still don't know where to stay, please use ^f57d7dthe Inn at the upper side of this building^000000.	[服務生]\n如果你還不知道要住哪裡，請利用^f57d7d這棟建築物上面的旅館^000000。
+say	Now that the customers have become a little quiet.\nAhhhh, I feel better now!!	現在客人終於安靜一點了。\n啊～我覺得舒服多了！！
+say	[???]\nWho is it?!	[？？？]\n是誰？！
+say	I am the person who was at the pub a while ago.\nI have something to ask.	我是剛才在酒館的人。\n我有事想問你。
+say	[???]\nDon't bother me, just go away!	[？？？]\n別煩我，走開！
+say	Please, I just want to talk.	拜託，我只是想談談。
+say	Don't ignore me, just talk to me.	別不理我，跟我說說話嘛。
+say	Just for a moment, isn't it okay?	一下下就好，不行嗎？
+say	I'm not here to hurt you.	我不是來傷害你的。
+say	How could you treat someone who came to your door so badly?	怎麼可以這樣對待上門來的人？
+say	You're going too far.	你太過分了。
+say	After I saw you fighting...	看到你打架之後……
+say	I thought that you must have practiced martial arts and I came here to meet you.	我想你一定練過武術，所以才來找你。
+say	But seeing that you stood me up outside like this...	可是你就這樣把我晾在外面……
+say	You must be advanced in martial arts...	你的武藝一定很高強……
+say	[???]\nHow persistent...	[？？？]\n真是死纏爛打……
+say	[???]\nWhat the hell do you want?	[？？？]\n你到底想怎樣？
+say	[Fighter]\nAhhhh~ I'm so tired.\nTraining is so tough and I have a long way to go!	[格鬥家]\n啊～好累。\n修練好辛苦，我還有很長的路要走！
+say	[{*}]\nI want to know about the skill you used a while ago.	[{*}]\n我想知道你剛才用的那招。
+say	[???]\n...\n......\n.........\n............ A rookie like you doesn't need to know.	[？？？]\n……\n……\n……\n……像你這種菜鳥不需要知道。
+say	[{*}]\nRookie?!\nI have steadily practiced martial arts.\nI am confident that I will never lose.	[{*}]\n菜鳥？！\n我一直勤練武術。\n我有自信絕對不會輸。
+say	[???]\nSo you can beat me, too?	[？？？]\n所以你也打得贏我？
+say	[{*}]\nNo...\nI guess that's too much...\nFrankly speaking, I was quite amazed by you.	[{*}]\n不……\n那應該太勉強了……\n老實說，我被你嚇到了。
+say	[{*}]\nI had thought that I was strong enough but after seeing you fight, I realized that I was full of conceit.	[{*}]\n我本來以為自己夠強了，但看到你打架後，才發現我太自大了。
+say	[???]\nHuuuh~ No matter how strong you are,\nyou cannot avoid reaching for your true limit.	[？？？]\n唉～不管你多強，\n終究會碰到自己真正的極限。
+say	[{*}]\nYou are just the person that I expected.	[{*}]\n你正是我期待的那種人。
+say	[{*}]\nI think you would know\nhow to overcome this limitation.	[{*}]\n我想你一定知道\n怎麼突破這個極限。
+say	[???]\nStop it.	[？？？]\n住口。
+say	[{*}]\nWhat? Why?	[{*}]\n什麼？為什麼？
+say	[???]\nAre you a human?	[？？？]\n你是人類嗎？
+say	[{*}]\nWhat?\nOf course, I am a human.	[{*}]\n什麼？\n我當然是人類。
+say	[???]\nTo become stronger is too hard for a mere human.\nIf you want to, just buy better equipment.	[？？？]\n對區區人類來說，要變得更強太難了。\n想變強的話，去買更好的裝備吧。
+say	[{*}]\nThen, what are you?\nYou mean you're not a human being?	[{*}]\n那你是什麼？\n你是說你不是人類？
+say	[???]\nTo overstep the limit...\nis impossible for a human.\nIt's a ghost's way...	[？？？]\n要超越極限……\n人類是辦不到的。\n那是鬼的道路……
+say	[{*}]\nGhost?	[{*}]\n鬼？
+say	[???]\nI gave up being a human after I chose this way.\nThe way to become a Sura abandoning divine protection.	[？？？]\n我選了這條路之後，就放棄當人了。\n捨棄神的庇護，成為修羅的道路。
+say	[???]\nYou won't even have time to take a rest if you choose this way.\nYou'll become a puppet for war...	[？？？]\n選了這條路，你連休息的時間都沒有。\n你會變成戰爭的傀儡……
+menu	But I still want to know more.	但我還是想多了解一點。
+menu	Well, I quit then.	嗯，那我放棄。
+say	[???]\nAren't you an idiot?\nWhy are you so happy about becoming a ghost?	[？？？]\n你是笨蛋嗎？\n要變成鬼有什麼好高興的？
+say	[???]\nYou'll regret it, so just be satisfied with your present life.	[？？？]\n你會後悔的，就滿足於現在的生活吧。
+say	[{*}]\nWell, now that I've met you, I won't live my life this way anymore!	[{*}]\n不，既然遇見了你，我就不會再這樣過日子了！
+say	[???]\nHah... you're really making me tired.	[？？？]\n唉……你真讓我累。
+say	[???]\nOkay, then^f57d7d go and kill 100 Desert Wolves.^000000\nAfter that, I'll think about it again.	[？？？]\n好吧，那你^f57d7d去打倒 100 隻沙漠之狼。^000000\n之後我再考慮看看。
+say	[???]\nWell, good choice.\nYou don't need to look for trouble.	[？？？]\n嗯，明智的選擇。\n你沒必要自找麻煩。
+say	[???]\nWow~\nDid you really kill all those wolves?\nI figured you'd have given up.	[？？？]\n哇～\n你真的把那些狼全打倒了？\n我還以為你早就放棄了。
+say	[???]\nA woman's word is her bond!!\nA promise is a promise.	[？？？]\n女人說話算話！！\n答應的事就是答應了。
+say	[???]\nGo to ^f57d7dEl Mes Gorge Southeast of Juno^000000.\nMy colleague ^f57d7dBuddy^000000 will be training himself near the center of that area.	[？？？]\n去^f57d7d朱諾東南方的爾邁斯峽谷^000000。\n我的同伴^f57d7d博迪^000000會在那一帶的中央附近修練。
+say	[Bruno]\nTell him that 'Bruno' sent you there and after that, just suit yourself.	[布魯諾]\n跟他說是「布魯諾」叫你去的，之後就隨你了。
+say	[???]\nOkay, then^f57d7d go and kill 100 Desert Wolves.^000000\nThen I'll think about it again.	[？？？]\n好吧，那你^f57d7d去打倒 100 隻沙漠之狼。^000000\n之後我再考慮看看。
+say	[Bruno]\nGo to ^f57d7dEl Mes Gorge Southeast of Juno^000000.\nMy colleague ^f57d7dBuddy^000000 will be training himself near the center of that area.	[布魯諾]\n去^f57d7d朱諾東南方的爾邁斯峽谷^000000。\n我的同伴^f57d7d博迪^000000會在那一帶的中央附近修練。
+say	[Bruno]\nHey~ !\nHow are you doing?	[布魯諾]\n嘿～！\n最近好嗎？
+say	[Bruno]\nDon't you have any presents for your teacher?	[布魯諾]\n沒帶什麼禮物給你老師嗎？
+say	[Bruno]\nI recommend you to reconsider being a Sura.\nSura is strong and cool, but that's not all.	[布魯諾]\n我建議你重新考慮要不要當修羅。\n修羅又強又帥，但不只是這樣而已。
+say	[Bruno]\nMe?\nIf I need to choose a job again, I will definitely choose Sura.	[布魯諾]\n我？\n如果要我再選一次職業，我一定還是選修羅。
+say	[Buddy]\nHaaap!!! Haaaap!!! Whoo!! Haahhp!!!	[博迪]\n哈啊！！！哈啊啊！！！呼！！哈啊！！！
+say	[Buddy]\nI don't know why you're here but please don't stand behind me unless you want to die.	[博迪]\n我不知道你為什麼來這裡，但除非你想死，否則別站在我後面。
+say	[{*}]\n'Bruno' sent me here.	[{*}]\n是「布魯諾」叫我來的。
+say	[Buddy]\nAh! My colleague introduced me to you!\nAnyway, why are you here to see me?	[博迪]\n啊！是我同伴介紹你來的！\n所以，你為什麼來找我？
+say	[{*}]\nI asked Bruno about her strength, and she recommended me to you.	[{*}]\n我向布魯諾問起她的力量，她就推薦我來找你。
+say	[Buddy]\nThat difficult girl... no, just kidding.\nYou must be a special person for her to send you to me.	[博迪]\n那個難搞的女人……不，開玩笑的。\n她會叫你來找我，你一定是個特別的人。
+say	[Buddy]\nWell, I can't answer your question because I'm in the process of self-training, so I will take you to our master.	[博迪]\n嗯，我正在自我修練中，沒辦法回答你的問題，我帶你去見我們師父。
+say	[Buddy]\nMy master doesn't like noise, so please ^f57d7dwait in the living room silently.^000000	[博迪]\n我師父不喜歡吵鬧，所以請^f57d7d安靜地在客廳等候。^000000
+say	[Buddy]\nThis way...	[博迪]\n這邊請……
+say	[Buddy]\nAh, long time no see, {*}.\nAre you here to meet my master?	[博迪]\n啊，好久不見，{*}。\n你是來見我師父的嗎？
+say	[Buddy]\nI'll take you right away.	[博迪]\n我馬上帶你過去。
+say	[Buddy]\nThen, why are you here?\nYou are not here to see me, aren't you?	[博迪]\n那你來這裡做什麼？\n你不是來找我的吧？
+say	[Buddy]\n{*}, didn't you meet the master yet?	[博迪]\n{*}，你還沒見到師父嗎？
+menu	Go to the living room.	前往客廳。
+say	[Buddy]\nPlease wait in the living room at the upper side.	[博迪]\n請在上面的客廳等候。
+say	[Buddy]\nThen, see you again.	[博迪]\n那我們下次見。
+say	I'll show you the way. This way.	我來帶路。這邊請。
+say	Why are you here?	你來這裡做什麼？
+say	[Bruno]\nHey~ {*}, what's up?	[布魯諾]\n嘿～{*}，怎麼了？
+menu	Let's have conversation.	聊聊天吧。
+say	[Bruno]\nMy master?\nHe said he has put the world out of his mind and he is a ghost who gave up being a human but he seems to have a lingering desire for the world.	[布魯諾]\n我師父？\n他說他已經把世俗拋在腦後，是個放棄當人的鬼，但他對這世界好像還有些留戀。
+say	[Bruno]\nWell, I am also a Sura but I still enjoy traveling and meeting many people~	[布魯諾]\n嗯，我也是修羅，但我還是很喜歡旅行、認識很多人～
+say	[Bruno]\nIn the old days, my master had one close friend but after becoming a Sura,	[布魯諾]\n以前我師父有個很要好的朋友，但成為修羅之後，
+say	[Bruno]\nI heard that he wrote a letter to the friend that he had died.\nThen he sometimes visits 'the place of memory' secretly.	[布魯諾]\n聽說他寫了一封信給那位朋友，說自己已經死了。\n之後他偶爾會偷偷去「回憶之地」。
+say	[Bruno]\nIt would be better not saying that he died and just keep meeting his friend.\nHe's a bit of a stick-in-the-mud.	[布魯諾]\n其實不要說自己死了，繼續跟朋友見面不是比較好嗎。\n他就是有點死腦筋。
+say	[Bruno]\nBut he is really cool and awesome.\nHo ho.	[布魯諾]\n不過他真的很帥又很厲害。\n呵呵。
+say	[Bruno]\nThe reason why I keep traveling is to find 'the precious friend' of my master and not to training myself more.	[布魯諾]\n我一直在旅行，不是為了修練自己，而是為了找到師父那位「珍貴的朋友」。
+say	[Bruno]\nI feel heavy-hearted when I see my master missing his friend...\nIt's not... not just for my... master!	[布魯諾]\n看到師父思念朋友的樣子，我心裡也很沉重……\n不、不是只為了我……師父啦！
+say	[Bruno]\nWow~ I thought you would be knocked out before seeing my master but you are finally here now?	[布魯諾]\n哇～我還以為你見到師父之前就會被打趴，你終於來到這裡了？
+say	[Bruno]\nAnyway you are here now, so I am your immediate superior.	[布魯諾]\n總之你既然來了，我就是你的直屬前輩。
+say	[Bruno]\nWe don't care about your age in our world!	[布魯諾]\n在我們的世界裡，年紀不重要！
+say	[Bruno]\nCome again whenever you want to~\nI will show you the training course of the dead~	[布魯諾]\n想來的時候隨時都可以來～\n我會帶你走一趟死亡的修練之路～
+say	[Bruno]\nWhat are you?\nHow did you find this place!\nGo away!!!	[布魯諾]\n你是什麼人？\n你怎麼找到這裡的！\n走開！！！
+say	[Master]	[師父]
+say	You must have bright eyes to see that you finally came to this room.	你終於來到這個房間，眼光一定很敏銳。
+say	You can't become a Sura unless you use all your skill points.	不把所有技能點數用完，就無法成為修羅。
+say	You seem to be heavily burdened. Please remove some of it.	你身上的負擔好像太重了，請拿掉一些。
+say	You don't seem to have reached the limit of a human, you still have far to go in order to become Sura.\nPlease go practice some more.	你似乎還沒到達人類的極限，要成為修羅還有很長的路要走。\n請再去多修練一些。
+say	Hmm?	嗯？
+say	Of course~\nI have keen eyes.	當然了～\n我的眼光很銳利。
+say	[Bruno]\nMaster! This is a wolf fur coat.\nPut it on when it's cold.	[布魯諾]\n師父！這是狼皮大衣。\n天冷的時候穿上吧。
+say	[{*}]\nAhhk! That is the wolf I... caught... Uhh.	[{*}]\n啊！那是我……抓的……狼……呃。
+say	- Whack -	－啪－
+say	[Bruno]\nHo ho ho~\nDo you have something to say, {*}?\nYou became a member of our family, let's get along together ~	[布魯諾]\n呵呵呵～\n{*}，你有什麼話要說嗎？\n你已經是我們家族的一員了，好好相處吧～
+say	[Master]\nRight, I now accept you as my student, too.	[師父]\n好，我現在也收你為徒了。
+say	[Master]\nI think you already know it, but to live as a Sura will not be that easy.	[師父]\n我想你應該已經知道，以修羅的身分活下去並不容易。
+say	[Master]\nI also shut myself off from the world. If there comes a day when we go to the world again, it must be the day when the world needs ghosts for the wars.	[師父]\n我也與世隔絕。如果有一天我們再度踏入世間，那一定是世界需要鬼來打仗的時候。
+say	[Master]\nI hope those days will not come but... I'll willingly be the ghost and kill all enemies.	[師父]\n我希望那一天不會到來……但若真有那天，我會甘願成為鬼，殺光所有敵人。
+say	[Master]\nSo... please get down from your riding pet!\nIt is a loss of etiquette on this situation.	[師父]\n所以……請從你的騎乘寵物上下來！\n在這種場合這樣很失禮。
+say	[Master]\nYou should train yourself steadily until that day.	[師父]\n在那天到來之前，你要持續修練自己。
+say	Once I was also an ordinary young man who traveled a lot and met many friends.	我以前也是個普通的年輕人，到處旅行，結交了很多朋友。
+say	[Master]\nHowever, as you might have felt, I finally faced my limitation.	[師父]\n不過，如你所感覺到的，我終究碰到了自己的極限。
+say	[Master]\nSometimes I wondered 'should I have to give up everything to be more powerful...?'	[師父]\n有時我會想：「為了變得更強，我真的得放棄一切嗎……？」
+say	[Master]\nBut what's done is done...	[師父]\n但事已至此……
+say	This is not a place where you can stay.\nPlease go back.	這裡不是你可以待的地方。\n請回去吧。
+menu	Turn on arena.	開啟競技場。
+menu	Turn off arena.	關閉競技場。
+menu	Turn on the living room.	開啟客廳。
+menu	Turn on Buddy.	開啟博迪。
+menu	Turn on Gara.	開啟加拉。
+menu	Turn off all.	全部關閉。
+menu	Close	關閉
+say	Turn on arena.	開啟競技場。
+say	Turn off arena.	關閉競技場。
+say	Turn on the living room.	開啟客廳。
+say	Turn on Buddy.	開啟博迪。
+say	Turn on Gara.	開啟加拉。
+say	Turn off all.	全部關閉。
