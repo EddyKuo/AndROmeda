@@ -1,0 +1,46 @@
+# V3 reference run (docs/2-dev/22-server/227-csharp-server-prd.md §9.4, gate G-S3). A second rathena with
+# its own throw-away MariaDB (tmpfs, so every `up` starts from main.sql + the test accounts) and
+# the test NPCs of ro_server/tests/script_conformance mounted at npc/custom/conformance. The
+# day-to-day rathena (server/docker-compose.yml) is not touched. Uses the image that compose
+# builds from upstream/rathena with server/rathena.Dockerfile (built here too when it is missing).
+# Ports on 127.0.0.1: login 16900, char 16121, map 15121. Driven by
+# ro_server/tools/RoServer.Diff/conformance.py; steps in docs/4-status/43-testing/439-ro-server-local-gates.md.
+name: ro-conformance
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: ragnarok-root
+      MARIADB_DATABASE: ragnarok
+      MARIADB_USER: ragnarok
+      MARIADB_PASSWORD: ragnarok
+    volumes:
+      - ../../upstream/rathena/sql-files/main.sql:/docker-entrypoint-initdb.d/01-main.sql:ro
+      - ../../upstream/rathena/sql-files/logs.sql:/docker-entrypoint-initdb.d/02-logs.sql:ro
+      - ../../server/sql/03-test-account.sql:/docker-entrypoint-initdb.d/03-test-account.sql:ro
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  rathena:
+    image: ro-research-server-rathena:latest
+    build:
+      context: ../../upstream/rathena
+      dockerfile: ../../server/rathena.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ../../server/start.sh:/start.sh:ro
+      - ../../server/conf/inter_conf.txt:/rathena/conf/import/inter_conf.txt:ro
+      - ../../server/conf/char_conf.txt:/rathena/conf/import/char_conf.txt:ro
+      - ./conformance/map_conf.txt:/rathena/conf/import/map_conf.txt:ro
+      - ./conformance/packet_conf.txt:/rathena/conf/import/packet_conf.txt:ro
+      - ../tests/script_conformance:/rathena/npc/custom/conformance:ro
+    ports:
+      - "127.0.0.1:16900:6900"
+      - "127.0.0.1:16121:6121"
+      - "127.0.0.1:15121:5121"

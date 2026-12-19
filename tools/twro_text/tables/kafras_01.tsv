@@ -1,0 +1,76 @@
+# source: rathena/npc/kafras/cool_event_corp.txt
+# source: rathena/npc/kafras/dts_warper.txt
+say	[Cool Event Corp. Staff]\nWelcome to Cool Event Corp.\nOur staff is always working\nto surpass your expactations\nfor quality service. So how\nmay I assist you today?	[准它企劃公司職員]\n歡迎光臨准它企劃公司。\n我們的員工隨時努力提供超乎您期待的優質服務。\n請問今天有什麼需要幫忙的嗎？
+say	[Cool Event Corp. Staff]\nYour Respawn Point\nhas been saved here\n{*}.\nThank you for using the\nCool Event Corp. service~	[准它企劃公司職員]\n已將您的重生點儲存在\n{*}。\n感謝您使用准它企劃公司的服務～
+say	[Cool Event Corp. Staff]	[准它企劃公司職員]
+say	I'm sorry, but you don't\nhave enough Zeny to use\nthe Storage Service. Our\nStorage access fee is 40 Zeny.	很抱歉，您的 Zeny 不足，無法使用倉庫服務。\n倉庫使用費為 40 Zeny。
+say	Let me open your personal\nstorage for you right away.\nThanks for supporting Cool\nEvent Corp. by using our\nservices. Have a good day~	馬上為您開啟個人倉庫。\n感謝您使用准它企劃公司的服務，祝您有美好的一天～
+say	Please choose\nyour destination.	請選擇您的目的地。
+menu	z	z
+say	[Cool Event Corp. Staff]\nI'm sorry, but you don't have\nenough zeny for the Teleport\nService. The fee to teleport\nto {*} is {*} zeny.	[准它企劃公司職員]\n很抱歉，您的 Zeny 不足，無法使用傳送服務。\n傳送到{*}的費用是 {*} Zeny。
+say	I'm sorry, but the\nPushcart rental service	很抱歉，手推車租借服務
+say	is only available to Merchants,\nBlacksmiths, White Smiths,\nAlchemists and Creators.	只提供給商人、鐵匠、神工匠、\n鍊金術師和創造者使用。
+say	You can only rent a cart after\nlearning the Pushcart Skill.	必須先學會手推車技能才能租借手推車。
+say	You already have\na Pushcart equipped.\nUnfortunately, we can't\nrent more than one to\neach customer at a time.	您已經裝備手推車了。\n很遺憾，每位客人一次只能租借一台。
+say	The Pushcart rental\nfee is 800 Zeny. Would\nyou like to rent a Pushcart?	手推車的租借費用是 800 Zeny。\n要租借手推車嗎？
+say	[Cool Event Corp. Staff]\nI'm sorry, but you\ndon't have enough\nZeny to pay the Pushcart\nrental fee of 800 Zeny.	[准它企劃公司職員]\n很抱歉，您的 Zeny 不足以支付\n800 Zeny 的手推車租借費。
+say	[Cool Event Corp. Staff]\nCool Event Corp. is always\nstriving to provide the best\nservices for our customers.\nHelp us become the best by\nproviding us with your opinions\nand honest feedback. Thank you.	[准它企劃公司職員]\n准它企劃公司隨時致力於為顧客提供最好的服務。\n請提供您的意見和真實的回饋，幫助我們做得更好。謝謝您。
+say	[Kafra Voting Staff]\nGreetings, adventurer.\nAs you may be aware, we\nare holding an election to\ndetermine which company will\nprovide the Dungeon Teleport\nService. How may I help you?	[卡普拉投票宣傳人員]\n您好，冒險家。\n想必您已經知道，我們正在舉行選舉，\n決定由哪家公司提供地下城傳送服務。\n請問有什麼能為您效勞的？
+menu	Reason for Election	舉行選舉的原因
+menu	Cast a Vote	投票
+say	[Kafra Voting Staff]\nCool Event Corp and the\nKafra Corporation have both\nbeen planning to provide a\nTeleport Service to dungeons.	[卡普拉投票宣傳人員]\n准它企劃公司和卡普拉公司\n都計劃提供前往地下城的傳送服務。
+say	[Kafra Voting Staff]\nBut due to technological\nlimitations, only one company\ncan serve as provider for this\nDungeon Teleport Service at a\ntime. There, both companies have agreed to hold special elections.	[卡普拉投票宣傳人員]\n但是受限於技術，同一時間只能由一家公司提供地下城傳送服務。\n因此兩家公司同意舉行特別選舉。
+say	[Kafra Voting Staff]\nEach company has its own\npolicies and guarantees in\nregards to the Dungeon Teleport Service, and in this election, the\ncustomers will ultimately decide and choose what's best for them.	[卡普拉投票宣傳人員]\n兩家公司對地下城傳送服務各有自己的方針和保證，\n這次選舉將由顧客自己決定哪家最好。
+say	[Kafra Voting Staff]\nFor now, the Dungeon\nTeleport Service will be\nprovided in a series of trial periods. This way, customers can\nsee the benefits of both companies before making the final decision.	[卡普拉投票宣傳人員]\n目前地下城傳送服務會分成幾段試營運期提供。\n這樣顧客就能在最後決定前，親身體驗兩家公司的優點。
+say	[Kafra Voting Staff]\nIf you are qualified,\nplease vote in each election\nto decide which company will\nprovide the Dungeon Teleport\nService for the next trial period. Thank you for your support~	[卡普拉投票宣傳人員]\n如果您符合資格，請在每次選舉中投票，\n決定下一段試營運期由哪家公司提供地下城傳送服務。\n感謝您的支持～
+say	[Kafra Voting Staff]\nWe, the Kafra Corporation,\nare planning to provide the\nDungeon Teleport Service\nto the following dungeons...	[卡普拉投票宣傳人員]\n我們卡普拉公司計劃提供\n前往下列地下城的傳送服務……
+say	 \n 	 \n 
+say	^FF0000Toy Factory, Level 2^000000	^FF0000薑餅城玩具工廠 2樓^000000
+say	^FF0000Toy Factory, Level 2^000000\n^FF0000Al De Baran Clock Tower, Level 3 ^000000	^FF0000薑餅城玩具工廠 2樓^000000\n^FF0000艾爾帕蘭鐘塔 地下3樓 ^000000
+say	^FF0000Toy Factory, Level 2^000000\n^FF0000Al De Baran Clock Tower, Level 3 Lava Dungeon, Level 2^000000	^FF0000薑餅城玩具工廠 2樓^000000\n^FF0000艾爾帕蘭鐘塔 地下3樓、諾可羅德 2樓^000000
+say	[Kafra Voting Staff]\nIf you are interested in\na Teleport Service to this\narea, then please vote for\nus. Would you like to vote\nfor the Kafra Corporation?	[卡普拉投票宣傳人員]\n如果您對前往這個地區的傳送服務有興趣，\n請投我們一票。\n要投票給卡普拉公司嗎？
+say	[Kafra Voting Staff]\nI understand. But if you\nhappen to change your mind,\nyou are welcome to come back\nat any time. Thank you and\nhave a good day, adventurer.	[卡普拉投票宣傳人員]\n我明白了。不過如果您改變心意，\n隨時歡迎回來。\n謝謝您，祝您有美好的一天，冒險家。
+say	[Kafra Voting Staff]\nThanks for your vote!\nWe'll continue to do our best\nto provide the highest quality\nservice to our customers. Have\na good day and remember that the Kafra service is on your side~	[卡普拉投票宣傳人員]\n感謝您的投票！\n我們會繼續努力為顧客提供最優質的服務。\n祝您有美好的一天，別忘了卡普拉服務永遠站在您這邊～
+say	[Kafra Voting Staff]\nI'm sorry, but you've \nalready participated in\nthis election. When the next\nelection comes, you will be\nable to vote once again.\nThank you for your support~	[卡普拉投票宣傳人員]\n很抱歉，您已經參加過這次選舉了。\n下次選舉時就能再投票。\n感謝您的支持～
+say	[Kafra Voting Staff]\nAfter totalling the number of\nvotes from the last election,\nwe have concluded that the\nminimum voter participation\ncondition was not satisfied.	[卡普拉投票宣傳人員]\n統計上次選舉的票數後，\n我們確認投票人數沒有達到最低門檻。
+say	[Kafra Voting Staff]\nTherefore, another election to\ndetermine which company will\nprovide the Dungeon Teleport\nService will be held. The Kafra\nCorporation will teleport to\nthe following dungeons...	[卡普拉投票宣傳人員]\n因此將再次舉行選舉，\n決定由哪家公司提供地下城傳送服務。\n卡普拉公司將提供前往下列地下城的傳送……
+say	[Kafra Voting Staff]\nIf you are interested in\na Teleport Service to these\nareas, then please vote for\nus. Would you like to vote\nfor the Kafra Corporation?	[卡普拉投票宣傳人員]\n如果您對前往這些地區的傳送服務有興趣，\n請投我們一票。\n要投票給卡普拉公司嗎？
+say	[Kafra Voting Staff]\nTherefore, another election to\ndetermine which company will\nprovide the Dungeon Teleport\nService will be held. However,\nsince you've already voted, you cannot vote again in this election.	[卡普拉投票宣傳人員]\n因此將再次舉行選舉，\n決定由哪家公司提供地下城傳送服務。\n不過您已經投過票了，這次選舉無法再投。
+say	[Kafra Voting Staff]\nYour participation in these\nelections is much appreciated,\nand we encourage you to vote\nagain during the next election.\nThank you and have a nice day~	[卡普拉投票宣傳人員]\n非常感謝您參與選舉，\n也歡迎您在下次選舉時再來投票。\n謝謝您，祝您有美好的一天～
+say	[Kafra Voting Staff]\nI'm sorry, but there are\nno elections taking place at\nthis time. When the polls are\nopen, we encourage you to take\npart and voice your opinions.\nThank you for your support~	[卡普拉投票宣傳人員]\n很抱歉，目前沒有舉行任何選舉。\n開放投票時，歡迎您踴躍參與、表達意見。\n感謝您的支持～
+say	[Kafra Voting Staff]\nThank you for choosing the\nDungeon Teleport Service.\nPlease keep in mind that the\nFree Warp Tickets and Kafra\nSpecial Reserve Points do not\napply in this special service.	[卡普拉投票宣傳人員]\n感謝您選擇地下城傳送服務。\n請注意，免費傳送券和卡普拉特別積分\n不適用於這項特別服務。
+menu	Toy Factory, Level 2 -> 4,000 z	玩具工廠 2樓 -> 4,000 z
+say	[Kafra Voting Staff]\nI'm sorry, but you don't\nhave enough money to pay\nthe 4,000 zeny fee to teleport\nto the Toy Factory. Please\ncheck your funds again.	[卡普拉投票宣傳人員]\n很抱歉，您的錢不夠支付\n傳送到玩具工廠的 4,000 Zeny 費用。\n請再確認一下您的錢。
+say	[Kafra Voting Staff]\nWe, here at Kafra Corporation,\nare always endeavoring to provide you with the best services. We hope that we meet your adventuring needs and standards of excellence.	[卡普拉投票宣傳人員]\n我們卡普拉公司隨時致力於提供最好的服務。\n希望能滿足您冒險的需求和對卓越品質的要求。
+menu	Clock Tower, Level 3 -> 4,000 z	鐘塔 地下3樓 -> 4,000 z
+say	[Kafra Voting Staff]\nI'm sorry, but you don't\nhave enough money to pay\nthe 4,000 zeny fee to teleport\nto the Clock Tower. Please\ncheck your funds again.	[卡普拉投票宣傳人員]\n很抱歉，您的錢不夠支付\n傳送到鐘塔的 4,000 Zeny 費用。\n請再確認一下您的錢。
+menu	Lava Dungeon, Level 2 -> 4,000 z	諾可羅德 2樓 -> 4,000 z
+say	[Kafra Voting Staff]\nI'm sorry, but you don't\nhave enough money to pay\nthe 4,000 zeny fee to teleport\nto the Lava Dungeon. Please\ncheck your funds again.	[卡普拉投票宣傳人員]\n很抱歉，您的錢不夠支付\n傳送到諾可羅德的 4,000 Zeny 費用。\n請再確認一下您的錢。
+say	[Kafra Voting Staff]\nI'm sorry, but because of\nthe results from the most\nrecent election, Cool Event\nCorp. is currently handling\nthe Dungeon Teleport Service. We apologize for the inconvenience.	[卡普拉投票宣傳人員]\n很抱歉，依照最近一次選舉的結果，\n目前地下城傳送服務由准它企劃公司負責。\n造成不便，敬請見諒。
+say	[Kafra Voting Staff]\nI'm sorry, but the\nDungeon Teleport Service\nis not active during the voting\nperiod. Once the election is\nover, the Dungeon Teleport\nService will become available.	[卡普拉投票宣傳人員]\n很抱歉，投票期間不提供地下城傳送服務。\n選舉結束後就會恢復服務。
+say	[Cool Event Corp. Voting Staff]\nHello! Don't forget to make\nyour voice be heard and make\nsure you vote in the elections\nbetween Cool Event Corp. and\nKafra Corporation for control of the Dungeon Teleport Service!	[准它投票宣傳人員]\n您好！准它企劃公司和卡普拉公司\n正在舉行選舉，爭取地下城傳送服務的經營權。\n別忘了投下您寶貴的一票！
+say	[Cool Event Corp. Voting Staff]\nCool Event Corp. has been\nplanning to provide a new\nDungeon Teleport Service to\nits customers, a service not\nalready provided by the Kafra\nCorporation. However...	[准它投票宣傳人員]\n准它企劃公司一直計劃推出\n卡普拉公司沒有提供的全新地下城傳送服務。\n可是……
+say	[Cool Event Corp. Voting Staff]\nKafra Corporation, which\nalready monopolizes the\npublic teleportation market,\nactually also had plans to\nprovide a similar service.	[准它投票宣傳人員]\n早已壟斷公共傳送市場的卡普拉公司，\n其實也打算提供類似的服務。
+say	[Cool Event Corp. Voting Staff]\nBecause of technological\nlimitations, only one company\ncan be chosen as the provider\nof this Dungeon Teleport Service. Hence, we will let the customers\ndecide through these elections.	[准它投票宣傳人員]\n受限於技術，只能選出一家公司提供地下城傳送服務。\n因此，我們決定透過選舉交給顧客來決定。
+say	[Cool Event Corp. Voting Staff]\nMultiple elections will be\nheld so that our customers\ncan test out the special services of each company for themselves.\nHowever, keep in mind that you must be eligible in order to vote.	[准它投票宣傳人員]\n我們會舉行好幾次選舉，\n讓顧客親自體驗兩家公司的特別服務。\n不過請注意，必須符合資格才能投票。
+say	[Cool Event Corp. Voting Staff]\nFor voter eligibility\ndetails, please visit our\nheadquarters in the city of\nLighthalzen located in the\nSchwarzwald Republic.\nThank you for your time.	[准它投票宣傳人員]\n投票資格的詳細內容，\n請到秀發茲發德共和國里希塔樂鎮的總公司洽詢。\n謝謝您撥冗聆聽。
+say	[Cool Event Corp. Voting Staff]\nCool Event Corp.,\nif chosen to provide the\nDungeon Teleport Service,\nwill teleport adventurers to\nthe following dungeons...	[准它投票宣傳人員]\n如果准它企劃公司獲選提供地下城傳送服務，\n將會把冒險家傳送到下列地下城……
+say	^FF0000Byalan Dungeon, Level 3^000000	^FF0000海底洞穴 3樓^000000
+say	^FF0000Byalan Dungeon, Level 3^000000\n^FF0000Clock Tower, 3rd Floor^000000	^FF0000海底洞穴 3樓^000000\n^FF0000鐘塔 地上3樓^000000
+say	^FF0000Byalan Dungeon, Level 3^000000\n^FF0000Clock Tower, 3rd Floor^000000\n^FF0000Glast Heim Entrance^000000	^FF0000海底洞穴 3樓^000000\n^FF0000鐘塔 地上3樓^000000\n^FF0000克雷斯特漢姆古城入口^000000
+say	[Cool Event Corp. Voting Staff]\nIf you are interested in\nthese destinations, then\nit would be in your best\ninterest to vote for us.\nWould you like to vote\nfor Cool Event Corp.?	[准它投票宣傳人員]\n如果您對這些目的地有興趣，\n投我們一票對您絕對有好處。\n要投票給准它企劃公司嗎？
+say	[Cool Event Corp. Voting Staff]\nAh, I see... Well, if you\nhappen to change your mind,\nfeel free to come back and\ncast your vote for Cool Event\nCorp, alright? Have a nice day~	[准它投票宣傳人員]\n啊，這樣啊……\n如果您改變心意，隨時歡迎回來投准它企劃公司一票喔！\n祝您有美好的一天～
+say	[Cool Event Corp. Voting Staff]\nThank you for your vote!\nIt's customers like you who\nensure the success and great\nservice that you have come to\nexpect from Cool Event Corp.\nThank you and have a nice day~	[准它投票宣傳人員]\n感謝您的投票！\n正是有像您這樣的顧客，\n准它企劃公司才能成功並提供您期待的優質服務。\n謝謝您，祝您有美好的一天～
+say	[Cool Event Corp. Voting Staff]\nI'm sorry, but you've\nalready cast your vote\nin this election. However,\nplease don't let that stop you\nfrom voting for Cool Event\nCorp. in the next election~	[准它投票宣傳人員]\n很抱歉，您已經在這次選舉投過票了。\n不過下次選舉，也請繼續支持准它企劃公司～
+say	[Cool Event Corp. Voting Staff]\nUnfortunately, there wasn't\nenough voter turnout in the\nlast election, so we're holding\nanother election to determine\nwhich company will provide the\nDungeon Teleport Service.	[准它投票宣傳人員]\n很遺憾，上次選舉的投票人數不足，\n所以我們將再次舉行選舉，\n決定由哪家公司提供地下城傳送服務。
+say	[Cool Event Corp. Voting Staff]\nWe appreciate that\nyou've already participated\nin this second election by\ncasting your vote. Thank\nyou for your support~	[准它投票宣傳人員]\n感謝您已經參加了這第二次選舉並投下一票。\n謝謝您的支持～
+say	[Cool Event Corp. Voting Staff]\nI'm sorry, but an election is\nnot currently being held at this time. Please come and cast your\nvote at the next election to decide which company will provide the\nDungeon Teleport Service.	[准它投票宣傳人員]\n很抱歉，目前沒有舉行選舉。\n下次選舉時，請來投票決定\n由哪家公司提供地下城傳送服務。
+say	[Cool Event Corp. Voting Staff]\nPlease remember that we\ncannot accept Free Warp Tickets\nor award Special Reserve Points\nfor this service. Now, please\nchoose your destination.	[准它投票宣傳人員]\n請注意，這項服務不能使用免費傳送券，\n也不會累積特別積分。\n那麼，請選擇您的目的地。
+menu	Byalan Dungeon, Level 3 -> 4,000 z	海底洞穴 3樓 -> 4,000 z
+say	[Cool Event Corp. Voting Staff]\nI'm sorry, but you do\nnot have enough zeny to\nteleport to this destination.\nThe teleport fee is 4,000 zeny.	[准它投票宣傳人員]\n很抱歉，您的 Zeny 不足，無法傳送到這個目的地。\n傳送費用是 4,000 Zeny。
+say	[Cool Event Corp. Voting Staff]\nAlways be assured that\nCool Event Corp. will do\neverything in its power to\nensure the satisfaction of\nits customers, young and old\nand big and small. Thank you~	[准它投票宣傳人員]\n請放心，准它企劃公司會盡一切努力，\n讓男女老少每一位顧客都滿意。\n謝謝您～
+menu	Clock Tower, 3rd Floor -> 4,000 z	鐘塔 地上3樓 -> 4,000 z
+menu	Glast Heim Entrance -> 4,000 z	克雷斯特漢姆古城入口 -> 4,000 z
+say	[Cool Event Corp. Voting Staff]\nI'm sorry, but Cool Event\nCorp. does not currently offer\nthe Dungeon Teleport Service\ndue to the results of the last\nelection. Please vote for us\nnext time, alright? Good day~	[准它投票宣傳人員]\n很抱歉，依照上次選舉的結果，\n准它企劃公司目前沒有提供地下城傳送服務。\n下次請投我們一票喔！祝您愉快～
+say	[Cool Event Corp. Voting Staff]\nI'm sorry, but the\nDungeon Teleport Service is\nunavailable during elections\nand will be reactivated after the election results are announced.\nThank you and have a nice day.	[准它投票宣傳人員]\n很抱歉，選舉期間無法使用地下城傳送服務，\n選舉結果公布後就會恢復。\n謝謝您，祝您有美好的一天。
+say	[Cool Event Corp. Voting Staff]\nCool Event Corp. is always\nworking to make sure that\nnot only are our customers\nsatisfied, but that we also\nexceed your utmost standards.\nThank you and have a good day.	[准它投票宣傳人員]\n准它企劃公司隨時努力，\n不只讓顧客滿意，更要超越您最高的標準。\n謝謝您，祝您有美好的一天。

@@ -1,0 +1,785 @@
+# source: rathena/npc/re/quests/eden/11-25.txt
+# source: rathena/npc/re/quests/eden/26-40.txt
+# source: rathena/npc/re/quests/eden/41-55.txt
+# source: rathena/npc/re/quests/eden/56-70.txt
+# source: rathena/npc/re/quests/eden/71-85.txt
+# source: rathena/npc/re/quests/eden/86-90.txt
+# source: rathena/npc/re/quests/eden/91-99.txt
+# source: rathena/npc/re/quests/eden/eden_100_111.txt
+say	- You need to have an -\n- ^4d4dff'Eden Group Mark'^000000 -\n- to receive these missions. -	- 必須持有 -\n- ^4d4dff「伊甸園徽章」^000000 -\n- 才能接受這些任務。 -
+say	 - You must collect your - \n - reward before starting - \n - a new mission. - \n \n - Manager : Spike - 	 - 開始新任務之前， - \n - 請先領取獎勵。 - \n \n - 負責人：斯派克 - 
+say	 - You can only request - \n - one mission at a time. - \n \n - Manager : Spike - 	 - 一次只能接受 - \n - 一個任務。 - \n \n - 負責人：斯派克 - 
+say	 - There are no tasks - \n - open for you right now. - 	 - 目前沒有 - \n - 你可以接的任務。 - 
+say	 - These missions are too - \n - easy for your caliber - \n - search for a more level - \n - appropriate mission. - 	 - 這些任務對你的程度來說 - \n - 太簡單了， - \n - 請找更適合你等級的 - \n - 任務。 - 
+say	 - Mission bulletin board -\n - for beginners. -\n \n - Manager : Spike -	 - 新手用任務公告欄 -\n \n - 負責人：斯派克 -
+menu	Hornet Hunting	討伐蜂兵
+menu	Condor Hunting	討伐禿鷹
+menu	Worm Tail Hunting	討伐森靈
+menu	Spore Hunting	討伐魔菇
+menu	Pest Control	驅除害蟲
+menu	Muka Hunting	討伐摩卡
+menu	Familiar Hunting	討伐吸血蝙蝠
+menu	Collect Feathers	收集羽毛
+menu	Collect Poison Spores	收集毒魔菇芽孢
+say	 - Stop reading the bulletin board. - 	 - 不再看公告欄。 - 
+say	 - Mission ^4d4dff{*}^000000 - \n - is already finished for today. - \n \n - Manager : Spike - 	 - 任務^4d4dff{*}^000000 - \n - 今天已經完成了。 - \n \n - 負責人：斯派克 - 
+say	 - Mission '{*}' - 	 - 任務「{*}」 - 
+say	 \n - Manager : Spike - 	 \n - 負責人：斯派克 - 
+menu	I will do this mission.	我要接這個任務。
+menu	Look for other missions.	看看其他任務。
+say	 - Let's search for -\n - other missions. - 	 - 來找找 -\n - 其他任務吧。 - 
+say	[Spike]\nYou haven't finished your mission yet.\nKeep up the good work. You are almost done.	[仲介委託獎勵負責人]\n你的任務還沒完成喔。\n繼續加油，就快好了。
+say	[Spike]\nAre you looking for a job?\nWe always have lots of work to do.	[仲介委託獎勵負責人]\n在找工作嗎？\n我們這裡隨時都有一堆工作要做。
+say	[Spike]\nWhy don't you look around and find some interesting tasks?	[仲介委託獎勵負責人]\n要不要四處看看，找些有趣的任務？
+say	[Spike]\nYou don't have enough {*}.\nYou need to bring {*} {*}.	[仲介委託獎勵負責人]\n你的{*}不夠。\n你得帶來{*}個{*}。
+say	[Spike]\nHmm... let me see~\nYou have completed the '{*}' mission.	[仲介委託獎勵負責人]\n嗯……我看看～\n你完成了「{*}」任務。
+say	[Spike]\nGood work~!!\nOur client is so happy with your work. He will appreciate what you have done.\nPlease help us again. Thanks!	[仲介委託獎勵負責人]\n做得好～！！\n委託人對你的表現非常滿意，他會感謝你的。\n請再來幫我們的忙，謝謝！
+say	You are not a qualified member. You can not use the bulletin board.	你不是合格的成員，不能使用公告欄。
+say	[26 ~ 40 Lv. Mission Board]\n- Many missions are -\n- on the bulletin board. -	[26～40級任務公告欄]\n- 公告欄上貼了 -\n- 許多任務。 -
+say	Your level is not qualified. You can not use the bulletin board.	你的等級不符資格，不能使用公告欄。
+menu	Hunting Mission	討伐任務
+menu	Delivery Mission	運送任務
+menu	Gathering Mission	收集任務
+menu	Escort Mission	護送任務
+say	[Hunting Mission Board]\n- Hunting Mission details -\n- are on the board. -	[討伐任務公告欄]\n- 公告欄上貼著 -\n- 討伐任務的內容。 -
+menu	Hunting Poison Spore	討伐毒魔菇
+menu	Hunting Smokie	討伐狸貓
+menu	Hunting Elder Willow(Above Lv.30)	討伐長老樹精（30級以上）
+menu	Hunting Coco(Above Lv.35)	討伐松鼠（35級以上）
+menu	Hunting Thara Frog(Above Lv.38)	討伐達拉蛙（38級以上）
+say	[Delivery Mission Board]\n- Delivery Mission details -\n- are on the board. -	[運送任務公告欄]\n- 公告欄上貼著 -\n- 運送任務的內容。 -
+menu	Deliver an Insecticide	運送殺蟲劑
+menu	Deliver Honey	運送蜂蜜
+menu	Deliver Blanket(Above Lv.35)	運送毛毯（35級以上）
+say	[Gathering Mission Board]\n- Gathering Mission details -\n- are on the board. -	[收集任務公告欄]\n- 公告欄上貼著 -\n- 收集任務的內容。 -
+menu	Gather Bones	收集骨頭
+menu	Gather Animal Skins	收集動物外皮
+menu	Gather Peelings(Above Lv.30)	收集外殼（30級以上）
+menu	Gather Tails(Above Lv.32)	收集尾巴（32級以上）
+menu	Gather Cookies(Above Lv.35)	收集餅乾（35級以上）
+menu	Gather Mustaches(Above Lv.35)	收集鬍鬚（35級以上）
+say	[Escort Mission Board]\nThere are currently no Escort Missions registered on the board.	[護送任務公告欄]\n目前公告欄上沒有任何護送任務。
+say	Your level doesn't meet the requirements. You can't take the '{*}' mission.	你的等級不符資格，不能接「{*}」任務。
+say	[{*} !!]\nClient : {*}\nClient Location : {*}\nRequested Mission : {*}\n \nWill you accept this mission?	[{*}！！]\n委託人：{*}\n委託人位置：{*}\n委託內容：{*}\n \n要接受這個任務嗎？
+menu	No, I won't accept it.	不，我不接。
+menu	Yes, I will accept it.	好，我接受。
+say	You have declined the {*} mission.	你拒絕了{*}任務。
+say	You are already doing this mission.	你已經在進行這個任務了。
+say	You have accepted the {*} mission.	你接受了{*}任務。
+say	You can get a reward from the client after you finish the mission.	完成任務後，可以向委託人領取獎勵。
+say	For more details, please press 'Alt + U', to get more information from the Quest Window.	詳細內容請按「Alt + U」，在任務視窗中查看。
+say	[Sponiac]\nWhy are you carrying so many items?\nAre you in a training course or something?	[斯波尼亞克]\n你怎麼帶這麼多東西？\n在受訓還是什麼的嗎？
+say	[Sponiac]\nLu~lu~lu~lu~\nLu~ Huh?	[斯波尼亞克]\n嚕～嚕～嚕～嚕～\n嚕～咦？
+say	[Sponiac]\nWow, you must be a beginner, right?\nWhat an innocent face! Ha~ hahaha.	[斯波尼亞克]\n哇，你是新手吧？\n好天真的臉！哈～哈哈哈。
+say	[Sponiac]\nWhy don't you do some hunting outside instead of walking around and wasting your time?	[斯波尼亞克]\n與其在這裡晃來晃去浪費時間，不如去外面打打怪吧？
+menu	I am about to leave now.	我正要走了。
+menu	I've got a Hunting Mission.	我接了討伐任務。
+say	[Sponiac]\nOh, well. Then, go figure.\nBye~ bye.	[斯波尼亞克]\n喔，好吧，隨便你。\n掰～掰。
+say	[Sponiac]\nOh, you are from the Eden Group?\nWhat mission do you have?	[斯波尼亞克]\n喔，你是伊甸園的人？\n你接了什麼任務？
+menu	Hunting Elder Willow	討伐長老樹精
+menu	Hunting Coco	討伐松鼠
+menu	Hunting Thara Frog	討伐達拉蛙
+say	[Sponiac]\n{*}!\nWow, I didn't expect you would do that mission. I was just about to give up. But you did good job. I appreciate it!	[斯波尼亞克]\n{*}！\n哇，沒想到你真的做了那個任務。我本來都快放棄了。\n你做得很好，謝謝你！
+say	[Sponiac]\nWell, I requested the mission and you did an excellent job.\nI will give you a reward as I promised.	[斯波尼亞克]\n嗯，是我委託的任務，你做得非常出色。\n就照約定給你獎勵吧。
+say	[Sponiac]\nHere it is. Thank you very much. God bless you!	[斯波尼亞克]\n拿去吧，非常謝謝你。願神保佑你！
+say	[Sponiac]\nOh, you are right.	[斯波尼亞克]\n喔，沒錯。
+say	[Sponiac]\nBut, you haven't done the mission yet. Why did you come to me now? You haven't completed the mission!\nI will give you a reward if you complete the mission. Ok? Are we good?	[斯波尼亞克]\n不過你還沒完成任務啊。怎麼現在就跑來找我？任務根本還沒做完！\n完成任務我就會給你獎勵。好嗎？這樣可以吧？
+say	[Sponiac]\nYou can check the world map by pressing 'ctrl + ~' key.	[斯波尼亞克]\n按「Ctrl + ~」鍵可以查看世界地圖。
+say	[Sponiac]\nAnyway, I will be here waiting for you. Please come back when you finish the mission!	[斯波尼亞克]\n總之我會在這裡等你。任務完成就回來吧！
+say	[Sponiac]\nHuh? Are you sure? Something is wrong...	[斯波尼亞克]\n咦？你確定嗎？好像哪裡怪怪的……
+say	[Sponiac]\nIt is weird.\nPlease check your Quest Window by pressing 'alt + u'.	[斯波尼亞克]\n真奇怪。\n請按「Alt + U」查看任務視窗。
+say	[Dieshin Man]\nWhy are you carrying so many items?\nAre you in a training course or something?	[迪信快遞員]\n你怎麼帶這麼多東西？\n在受訓還是什麼的嗎？
+say	[Dieshin Man]\nHu hu~~ we are delivery men~\nWe are faster than any flight~!	[迪信快遞員]\n呼呼～～我們是快遞員～\n比任何航班都還快～！
+say	[Dieshin Man]\nWelcome~ welcome!\nWe are the fastest delivery company, Dieshin Corperation.	[迪信快遞員]\n歡迎～歡迎！\n我們是最快的快遞公司，迪信快遞。
+say	[Dieshin Man]\nHow can I help you?	[迪信快遞員]\n有什麼需要幫忙的嗎？
+menu	I don't need help.	我不需要幫忙。
+menu	I've got a Delivery Mission.	我接了運送任務。
+say	[Dieshin Man]\nOh, well. Then, go figure. Bye~!	[迪信快遞員]\n喔，好吧，隨便你。掰～！
+say	[Dieshin Man]\nOh, you are from the Eden Group?\nWhat mission do you have?	[迪信快遞員]\n喔，你是伊甸園的人？\n你接了什麼任務？
+menu	Deliver an Insecticide.	運送殺蟲劑。
+menu	Deliver Honey.	運送蜂蜜。
+menu	Deliver Blankets.	運送毛毯。
+say	[Dieshin Man]\nHuh? Are you sure? Something is wrong...	[迪信快遞員]\n咦？你確定嗎？好像哪裡怪怪的……
+say	[Dieshin Man]\nIt is weird.\nPlease check your Quest Window by pressing 'alt + u'.	[迪信快遞員]\n真奇怪。\n請按「Alt + U」查看任務視窗。
+say	[Dieshin Man]\nWait, but you already have a delivery box.	[迪信快遞員]\n等等，你身上已經有一個快遞箱了。
+say	[Dieshin Man]\nWe can't allow you to deliver two boxes at once. So, please finish your delivery first.	[迪信快遞員]\n我們不能讓你一次送兩箱，請先把手上的送完。
+say	[Dieshin Man]\nIf you forgot where to deliver, then please check Quest Window by pressing 'alt + u'.	[迪信快遞員]\n如果忘了要送去哪裡，請按「Alt + U」查看任務視窗。
+say	[Dieshin Man]\nAh ha! I got it!\nThe insecticide? It must be the Zoologist on the southeast of Payon who ordered the Insecticide.	[迪信快遞員]\n啊哈！我知道了！\n殺蟲劑？訂殺蟲劑的一定是斐揚東南邊的動物學家。
+say	[Dieshin Man]\nAh ha! I got it!\nHoney? It must be the Entomologist at the west of St. Capitolina Abbey, wich is northeast of Prontera who ordered the Honey.	[迪信快遞員]\n啊哈！我知道了！\n蜂蜜？訂蜂蜜的一定是普隆德拉東北邊、聖卡畢利那修道院西邊的昆蟲學家。
+say	[Dieshin Man]\nOh, Right!\nThe blankets! It must be the biologist in the south of Lutie field who ordered the blankets.	[迪信快遞員]\n喔，對了！\n毛毯！訂毛毯的一定是薑餅城原野南邊的生物學家。
+say	[Dieshin Man]\nYou can can go to Lutie by asking Mr. Claus in the northeastern part of Al De Baran.	[迪信快遞員]\n要去薑餅城，可以找艾爾帕蘭東北邊的連結耶誕。
+say	[Dieshin Man]\nDieshin's cooperation motive is to give the fastest and credited delivery. So please deliver it now without any delay.	[迪信快遞員]\n迪信快遞的宗旨就是提供最快、最可靠的配送。\n所以請馬上送過去，不要拖延。
+say	[Dieshin Man]\nIf you forgot where to make the delivery, then please check the Quest Window by pressing 'alt + u'.	[迪信快遞員]\n如果忘了要送去哪裡，請按「Alt + U」查看任務視窗。
+say	[Zoologist]\nWhy are you carrying so many items?\nAre you in a training course or something?	[動物學家]\n你怎麼帶這麼多東西？\n在受訓還是什麼的嗎？
+say	[Zoologist]\nHave you heard of a monster named Bigfoot?\nIt looks like a bear with red fur and has a 'X' shape scar on his shoulder.	[動物學家]\n你聽過一種叫大腳熊的魔物嗎？\n牠長得像一頭紅毛熊，肩膀上有個X形的傷疤。
+say	[Zoologist]\nAccording to the recent research, flies and Bigfoot monsters have a symbiotic relationship.	[動物學家]\n根據最近的研究，蒼蠅和大腳熊之間有共生關係。
+say	[Zoologist]\nI am currently studying about it and try to prove the theory. So I plan to kill the flies around Bigfoot and observe his reaction.	[動物學家]\n我正在研究這件事，想證明這個理論。\n所以我打算把大腳熊身邊的蒼蠅消滅掉，觀察牠的反應。
+menu	...I am not interested.	……我沒興趣。
+menu	Here is the Insecticide.	殺蟲劑在這裡。
+say	[Zoologist]\nOh, I need an Insecticide to continue the study.	[動物學家]\n喔，我需要殺蟲劑才能繼續研究。
+say	[Zoologist]\nHuh?\nYou are not Dieshin's delivery man?	[動物學家]\n咦？\n你不是迪信快遞的人嗎？
+say	[Zoologist]\nI am waiting for a special delivery.	[動物學家]\n我在等一件特別的包裹。
+say	[Zoologist]\nOh ho! Yes! That one!	[動物學家]\n喔喔！對！就是那個！
+say	[Zoologist]\nThat is the Insecticide that I ordered! You were sent by Dieshin right?	[動物學家]\n那就是我訂的殺蟲劑！你是迪信快遞派來的吧？
+say	[Zoologist]\nI have been waiting for this!\nGive it to me!	[動物學家]\n我等好久了！\n快給我！
+say	[Zoologist]\nIt arrived much faster than I thought. I want to test it right away!	[動物學家]\n比我想的快多了。我要馬上試試看！
+say	[Zoologist]\nWell done. Good Job! Thank you so much! Here is a little gift for you.	[動物學家]\n做得好，辛苦了！非常謝謝你！\n這是一點小禮物。
+say	[Zoologist]\nI appreciate your kindness.\nBut, what did you bring?	[動物學家]\n謝謝你的好意。\n可是你帶來的是什麼？
+say	[Zoologist]\nHmm, I thought that Dieshin was fast and accurate, but you brought me an empty box. How disappointing.	[動物學家]\n嗯，我還以為迪信快遞又快又準，結果你帶來的是空箱子。\n真令人失望。
+say	[Zoologist]\nPlease bring my order. Dieshin will give you my product.	[動物學家]\n請把我訂的東西帶來。迪信快遞會把貨交給你。
+say	[Entomologist]\nWhy are you carrying so many items?\nAre you in a training course or something?	[昆蟲學家]\n你怎麼帶這麼多東西？\n在受訓還是什麼的嗎？
+say	[Entomologist]\nHave you heard about the Horn monster?\nIt's shaped like an insect with black sleek skin and it has a giant horn it's head.	[昆蟲學家]\n你聽過鍬形蟲這種魔物嗎？\n牠長得像昆蟲，有一身光滑的黑色外殼，頭上還有一支巨大的角。
+say	[Entomologist]\nRecent research came out and showed that this monster can be tamed and trained by Honey.	[昆蟲學家]\n最新的研究顯示，這種魔物可以用蜂蜜來馴服和訓練。
+say	[Entomologist]\nI am currently studying about it and trying to prove the theory. So I plan to set a Honey trap on the places he usually passes and observe his reaction.	[昆蟲學家]\n我正在研究這件事，想證明這個理論。\n所以我打算在牠常經過的地方設下蜂蜜陷阱，觀察牠的反應。
+menu	Here is the Honey.	蜂蜜在這裡。
+say	[Entomologist]\nOh, I need Honey to continue the study.	[昆蟲學家]\n喔，我需要蜂蜜才能繼續研究。
+say	[Entomologist]\nHuh?\nYou are not Dieshin's delivery man?	[昆蟲學家]\n咦？\n你不是迪信快遞的人嗎？
+say	[Entomologist]\nI am waiting for a special delivery.	[昆蟲學家]\n我在等一件特別的包裹。
+say	[Entomologist]\nOh ho! Yes! That one!	[昆蟲學家]\n喔喔！對！就是那個！
+say	[Entomologist]\nThat is the Honey that I ordered! You were sent by Dieshin right?	[昆蟲學家]\n那就是我訂的蜂蜜！你是迪信快遞派來的吧？
+say	[Entomologist]\nI have been waiting for this!\nGive it to me!	[昆蟲學家]\n我等好久了！\n快給我！
+say	[Entomologist]\nIt arrived much faster than I thought. I want to test it right away!	[昆蟲學家]\n比我想的快多了。我要馬上試試看！
+say	[Entomologist]\nWell done. Good Job! Thank you so much! Here is a little gift for you.	[昆蟲學家]\n做得好，辛苦了！非常謝謝你！\n這是一點小禮物。
+say	[Entomologist]\nI appreciate your kindness.\nBut, what did you bring?	[昆蟲學家]\n謝謝你的好意。\n可是你帶來的是什麼？
+say	[Entomologist]\nHmm, I thought that Dieshin was fast and accurate, but you brought me an empty box. How disappointing.	[昆蟲學家]\n嗯，我還以為迪信快遞又快又準，結果你帶來的是空箱子。\n真令人失望。
+say	[Entomologist]\nPlease bring my order. Dieshin will give you my product.	[昆蟲學家]\n請把我訂的東西帶來。迪信快遞會把貨交給你。
+say	[Biologist]\nWhy are you carrying so many items?\nAre you in a training course or something?	[生物學家]\n你怎麼帶這麼多東西？\n在受訓還是什麼的嗎？
+say	[Biologist]\nHave you heard about the Marin monster?\nIt does look like the usual poring, but it has unique characteristic.	[生物學家]\n你聽過冰波利這種魔物嗎？\n牠看起來跟一般的波利一樣，但有個獨特的習性。
+say	[Biologist]\nPorings steal items if they see them on the ground. However, Marin has no interest in dropped items. So I was wondering, how come Marin doesn't pay attention to gathering items even though they are the same kind of monster as Porings.	[生物學家]\n波利看到地上有道具就會撿走，可是冰波利對掉在地上的道具完全沒興趣。\n我一直很好奇，冰波利明明跟波利是同一類魔物，為什麼不會去撿道具呢？
+say	[Biologist]\nBut, this place is freaking cold.	[生物學家]\n不過這裡真是冷死了。
+menu	Here are the blankets.	毛毯在這裡。
+say	[Biologist]\nHuh, whatever. But be careful! It's very slippery here.	[生物學家]\n嗯，算了。不過要小心！這裡很滑。
+say	[Biologist]\nHuh?\nYou are not Dieshin's delivery man?	[生物學家]\n咦？\n你不是迪信快遞的人嗎？
+say	[Biologist]\nI am waiting for a special delivery.	[生物學家]\n我在等一件特別的包裹。
+say	[Biologist]\nOh ho! Yes! That one!	[生物學家]\n喔喔！對！就是那個！
+say	[Biologist]\nThose are the Blankets that I ordered! You were sent by Dieshin right?	[生物學家]\n那就是我訂的毛毯！你是迪信快遞派來的吧？
+say	[Biologist]\nI have been waiting for this!\nGive it to me!	[生物學家]\n我等好久了！\n快給我！
+say	[Biologist]\nIt arrived much faster than I thought. I want to test them right away!	[生物學家]\n比我想的快多了。我要馬上試試看！
+say	[Biologist]\nWell done. Good Job! Thank you so much! Here is a little gift for you.	[生物學家]\n做得好，辛苦了！非常謝謝你！\n這是一點小禮物。
+say	[Biologist]\nI appreciate your kindness.\nBut, what did you bring?	[生物學家]\n謝謝你的好意。\n可是你帶來的是什麼？
+say	[Biologist]\nHmm, I thought that Dieshin was fast and accurate, but you brought me an empty box. How disappointing.	[生物學家]\n嗯，我還以為迪信快遞又快又準，結果你帶來的是空箱子。\n真令人失望。
+say	[Biologist]\nPlease bring my order. Dieshin will give you my product.	[生物學家]\n請把我訂的東西帶來。迪信快遞會把貨交給你。
+say	[Dashia]\nWhy are you carrying so many items?\nAre you in a training course or something?	[達西亞]\n你怎麼帶這麼多東西？\n在受訓還是什麼的嗎？
+say	[Dashia]\nHere is some hair~ a broken clock~!	[達西亞]\n這裡有些頭髮～還有壞掉的時鐘～！
+say	[Dashia]\nBroken clock..? Hu hu..	[達西亞]\n壞掉的時鐘……？呼呼……
+say	[Dashia]\nHey~! Dude! You look like a very rich adventurer.	[達西亞]\n嘿～！老兄！你看起來是個很有錢的冒險者。
+menu	I am a poor adventurer.	我是個窮冒險者。
+menu	I have a gathering mission.	我接了收集任務。
+say	[Dashia]\nReally? Hmm, oh right. You don't look sophisticated.	[達西亞]\n真的？嗯，喔對，你看起來確實不怎麼體面。
+say	[Dashia]\nYou are a poor adventurer~! Good luck!	[達西亞]\n原來是個窮冒險者～！祝你好運！
+say	[Dashia]\nOh, you are from the Eden Group?\nWhat mission do you have?	[達西亞]\n喔，你是伊甸園的人？\n你接了什麼任務？
+menu	Gather Animal Skin	收集動物外皮
+menu	Gather Peelings	收集外殼
+menu	Gather Tails	收集尾巴
+menu	Gather Cookies	收集餅乾
+menu	Gather Mustaches	收集鬍鬚
+say	[Dashia]\nI can see that you have a gathering mission.\nBut, where are the Skel-Bones?	[達西亞]\n看得出來你接了收集任務。\n可是死人遺骨在哪裡？
+say	[Dashia]\nYou haven't done the mission yet. Why did you come back here?	[達西亞]\n你還沒完成任務啊，怎麼跑回來了？
+say	[Dashia]\nYou don't have enough 'Skel-Bones'... You can find it when you hunt Skeletons.	[達西亞]\n你的「死人遺骨」不夠……打邪骸戰士就能拿到。
+say	[Dashia]\nTo find Skeletons, you better check Payon Dungeon 1F, which is located in Archer Village, north of Payon.	[達西亞]\n要找邪骸戰士，最好去斐揚北邊弓手村裡的斐揚洞窟1樓。
+say	[Dashia]\nI can see that you have a gathering mission.\nBut, where is the Bear's Footskins and Animal Skins?	[達西亞]\n看得出來你接了收集任務。\n可是熊掌和動物外皮在哪裡？
+say	[Dashia]\nYou have to bring 10 Bear's Footskins' and '5 Animal Skins!\nYou can find Bear's Footskin from Bigfoot and Animal Skin from Animals.	[達西亞]\n你得帶來「10個熊掌」和「5個動物外皮」！\n熊掌可以從大腳熊身上拿到，動物外皮可以從動物身上拿到。
+say	[Dashia]\nBigfoot is around the north of Geffen field or the southeast of Payon field.	[達西亞]\n大腳熊在吉芬原野北邊或斐揚原野東南邊附近。
+say	[Dashia]\nI can see that you have a gathering mission.\nBut, where are the Worm Peelings and Garlets?	[達西亞]\n看得出來你接了收集任務。\n可是昆蟲外殼和加勒結晶在哪裡？
+say	[Dashia]\nYou have to bring '20 Worm Peelings' and '20 Garlets' to complete the mission.	[達西亞]\n你得帶來「20個昆蟲外殼」和「20個加勒結晶」才能完成任務。
+say	[Dashia]\nYou can get those items from 'Piere', 'Andre', 'Deniro', 'Vitata', 'Thief Bug', 'Female Thief Bug' and 'Male Thief Bug'.	[達西亞]\n這些道具可以從「工蟻」、「白蟻」、「兵蟻」、「黑蟻」、「盜蟲」、「浮勒盜蟲」和「瑪勒盜蟲」身上拿到。
+say	[Dashia]\n'Piere', 'Andre', 'Deniro' and 'Vitata' are in Ant Hell which is located near the Saint Darmain Fortress soutwest of Morocc.	[達西亞]\n「工蟻」、「白蟻」、「兵蟻」和「黑蟻」在夢羅克西南邊、聖達爾曼要塞附近的螞蟻地獄。
+say	[Dashia]\n'Thief Bug', 'Female Thief Bug' and 'Male Thief Bug' are int he Prontere Culvert. To get there, you need to be a volunteer of the Prontera Culvert's punitive force.	[達西亞]\n「盜蟲」、「浮勒盜蟲」和「瑪勒盜蟲」在普隆德拉地下水道。\n要進去的話，得先自願加入普隆德拉地下水道討伐隊。
+say	[Dashia]\nI can see that you have a gathering mission.\nBut, where are the Yoyo Tails, Acorns and Raccoon Leafs?	[達西亞]\n看得出來你接了收集任務。\n可是猴子尾巴、橡實和變身葉子在哪裡？
+say	[Dashia]\nYou haven't done the mission yet. Why did you come back here?\nYou have to bring '10 Yoyo Tails,' '10 Acorns' and '10 Raccoon Leafs' to complete the mission.	[達西亞]\n你還沒完成任務啊，怎麼跑回來了？\n你得帶來「10個猴子尾巴」、「10個橡實」和「10個變身葉子」才能完成任務。
+say	[Dashia]\nYou can get Yoyo Tails from 'Yoyo's', Acorn from 'Coco's' and Raccoon Leaf from 'Smokies'.	[達西亞]\n猴子尾巴可以從「溜溜猴」、橡實可以從「松鼠」、變身葉子可以從「狸貓」身上拿到。
+say	[Dashia]\nYou can find them easily around fields, but the field east of Ayothaya is the best spot for hunting all 3 monsters.	[達西亞]\n這三種魔物在原野上都很容易找到，不過哎喲泰雅東邊的原野是一次打齊三種的最佳地點。
+say	[Dashia]\nTo get to Ayothaya, you better go to 'Aibakthing' in Alberta and pay his fare.	[達西亞]\n要去哎喲泰雅，最好去艾爾貝塔找「哎伊拜婷」，付船費過去。
+say	[Dashia]\nI can see that you have a gathering mission.\nBut, where are the Well-baked Cookies and the Piece of Cake?	[達西亞]\n看得出來你接了收集任務。\n可是薑餅和小蛋糕在哪裡？
+say	[Dashia]\nYou haven't done the mission yet. Why did you come back here?\nYou have to bring '5 Well-baked Cookies' and '1 Piece of Cake' to complete the mission.	[達西亞]\n你還沒完成任務啊，怎麼跑回來了？\n你得帶來「5個薑餅」和「1個小蛋糕」才能完成任務。
+say	[Dashia]\nYou can get Well-baked Cookie from 'Cookies' who wears red or green shirts.\nFor getting Piece of Cake, you should look for 'Mystcases'.	[達西亞]\n薑餅可以從穿紅色或綠色衣服的「餅人」身上拿到。\n小蛋糕的話，要去找「邪惡禮盒」。
+say	[Dashia]\nBoth monsters canbe found in the Toy Factory Warehouse or Toy Monitoring Room. To get there, ask Mr. Claus in the northeastern part of Al De Baran.	[達西亞]\n這兩種魔物都在玩具工廠倉庫或玩具監控室。\n要去那裡，可以找艾爾帕蘭東北邊的連結耶誕。
+say	[Dashia]\nI can see that you have a gathering mission.\nBut, where are the Mole Whiskerss and Mole Claws??	[達西亞]\n看得出來你接了收集任務。\n可是鼠鬚和鼠指甲在哪裡？？
+say	[Dashia]\nYou haven't done the mission yet. Why did you come back here?\nYou have to bring '5 Mole Whiskers' and '3 Mole Claws' to complete the mission.	[達西亞]\n你還沒完成任務啊，怎麼跑回來了？\n你得帶來「5個鼠鬚」和「3個鼠指甲」才能完成任務。
+say	[Dashia]\nYou can get those items from 'Martins'.\nMartins can be found in the Mjolnir Dead Pit, but the second floor is dangerous, so be careful!	[達西亞]\n這些道具可以從「土撥鼠」身上拿到。\n土撥鼠在妙勒尼礦坑，不過2樓很危險，要小心！
+say	[Dashia]\nTo get there, ask a Kafra Employee in Geffen, they can warp you there.	[達西亞]\n要去那裡，可以請吉芬的卡普拉職員傳送你過去。
+say	[Dashia]\nAnyway, I will be here waiting for you. Please come back when you finish the mission!	[達西亞]\n總之我會在這裡等你。任務完成就回來吧！
+say	[Dashia]\nHuh? Are you sure? Something is wrong...	[達西亞]\n咦？你確定嗎？好像哪裡怪怪的……
+say	[Dashia]\nIt is weird.\nPlease check your Quest Window by pressing 'alt + u'.	[達西亞]\n真奇怪。\n請按「Alt + U」查看任務視窗。
+say	[Dashia]\nWow~ you did an excellent job!	[達西亞]\n哇～你做得太好了！
+say	[Dashia]\nThank you very much. God bless you!	[達西亞]\n非常謝謝你。願神保佑你！
+say	[Dashia]\nHa~! Ha~!\nI will give you a reward as promised.	[達西亞]\n哈～！哈～！\n就照約定給你獎勵吧。
+say	You are not an Eden group member. You are not qualified to access the bulletin board.	你不是伊甸園的成員，沒有資格使用公告欄。
+say	Mission bulletin board for Lv41~55 adventurers.	41～55級冒險者用的任務公告欄。
+say	[Mission Board]\nMission bulletin board.	[任務公告欄]\n任務公告欄。
+menu	Check the Missions.	查看任務。
+say	^000077Ok. Let's check the missions next time.^000000.	^000077好，下次再看任務吧。^000000。
+menu	Thara Frog Hunting	討伐達拉蛙
+menu	Cruiser Hunting	討伐玩具士兵
+menu	Kukre Hunting	討伐庫克雷
+menu	Orc Baby Hunting	討伐獸人嬰兒
+menu	Orc Warrior Hunting	討伐獸人戰士
+menu	Vadon Hunting	討伐螃蟹
+menu	Megalodon Hunting	討伐邪骸食人魚
+menu	Marse Hunting	討伐烏賊
+menu	Cornutus Hunting	討伐卡那多斯
+menu	Myst Hunting	討伐麥斯特
+menu	Shellfish Hunting	討伐貝殼魔靈
+menu	Marine Sphere Hunting	討伐氣泡蟲
+say	[Mission Board]\nYou have completed the mission.\nHere is your reward.	[任務公告欄]\n你完成了任務。\n這是你的獎勵。
+say	You may now view the bulletin board.	現在可以查看公告欄了。
+say	There is nothing special to do.	沒有什麼特別要做的事。
+say	[Mission Board Memo]	[任務公告欄備忘]
+menu	Accept the mission.	接受任務。
+say	[Mission Board]\nYou have accepted the mission. For more details, please press 'alt + u' keys, you can get information from the Quest Window.	[任務公告欄]\n你接受了任務。詳細內容請按「Alt + U」，在任務視窗中查看。
+say	To get these missions, I need to Join the Eden Group first. I must find Secretary Lime Evenor and become a member.	要接這些任務，得先加入伊甸園。\n我得去找秘書萊茵伊貝努勒，成為成員才行。
+say	Here is the list of various adventures for level 56~70 adventurers.	這是給56～70級冒險者的各種冒險清單。
+say	Lots of missions such as a Monster Hunting, Delivery Goods, Finding People.	有討伐魔物、運送物品、尋人等等許多任務。
+menu	Mission Numbers 1~5	任務編號1～5
+menu	Mission Numbers 6~10	任務編號6～10
+menu	Mission Numbers 11~15	任務編號11～15
+menu	What is this Bandage?	這繃帶是怎麼回事？
+menu	Dangerous Alligators.	危險的鱷魚
+menu	That wasn't a mermaid...	那不是美人魚……
+menu	My country is calling me!	國家在召喚我！
+menu	Hunt Wild Boar	討伐野豬
+menu	Preparing the Summer	準備過夏天
+menu	A Woman's Grudge	女人的怨念
+menu	Special ingredients	特殊材料
+menu	Puppet Master's Agony	傀儡師的苦惱
+menu	Tiresome Flies	煩人的蒼蠅
+menu	Dangerous Munak	危險的僵屍
+menu	Make the World green	讓世界變綠
+menu	Magic Wand	魔法棒
+say	Would you like to accept this mission?	要接受這個任務嗎？
+menu	Do not accept the mission.	不接受任務。
+say	These missions are not fit for my level. I should look for other missions.	這些任務不適合我的等級，我得找其他任務。
+say	I have successfully accepted the mission. I have to come back and confirm my work after I complete the mission.	我順利接下了任務。任務完成後，得回來確認結果。
+say	This mission doesn't have time limits.	這個任務沒有時間限制。
+say	You have an on-going mission. Would you like to check the details?	你有進行中的任務。要查看詳細內容嗎？
+menu	Check the details.	查看詳細內容。
+say	I have done pretty well for the mission. Should I report it now?	任務完成得差不多了。現在要回報嗎？
+menu	Report the mission.	回報任務。
+menu	Do not report it yet.	先不回報。
+say	You have completed the mission. Get rewards.	你完成了任務，領取獎勵吧。
+say	This mission is assigned by the Rekenber corporation from Lighthalzen. Below are the details.	這個任務是里希塔樂鎮的雷根貝勒公司委託的，詳細內容如下。
+say	Rekenber corporation is about to launch a new project called 'Green Medical Center'. For the first product of the project, we are preparing well-being Bandages.	雷根貝勒公司即將推出名為「綠色醫療中心」的新企劃，\n企劃的第一項產品是健康繃帶，目前正在準備中。
+say	Regarding the project, we need to research monster's reactions when they are wrapped with Rotten Bandages.	為了這項企劃，我們需要研究魔物被腐爛繃帶纏住時的反應。
+say	If you are interested, please hunt 30 Mummies and bring 30 Rotten Bandages. You can find them in the Pyramid West of Morocc.	有興趣的話，請討伐30隻木乃伊，帶回30個腐爛繃帶。\n木乃伊在夢羅克西邊的金字塔裡。
+say	Please confirm it to us after you complete the mission, then we will give you proper rewards.	完成任務後請向我們確認，我們會給予相應的獎勵。
+say	- Rekenber corporation chief director 'Julie E Delph' -	- 雷根貝勒公司首席理事「茱莉．E．德爾芙」 -
+say	This mission is assigned by the Comodo cooperative society. Below are the details.	這個任務是克魔島合作社委託的，詳細內容如下。
+say	Alligators have gone wild these days, they attack women and drunken people who hang out near the beach.	最近鱷魚人變得很兇暴，會攻擊在海邊遊蕩的女性和醉漢。
+say	This is a very shameful situation for us, the most wonderful vacation spot in Rune-Midgarts.	這對我們這個盧恩-米德加茲最棒的度假勝地來說，實在太丟臉了。
+say	So, it would be very helpful if you hunt 30 Alligators to clean out this situation.	所以，如果您能討伐30隻鱷魚人解決這個狀況，就幫了我們大忙了。
+say	This mission is assigned by an unknown client from Izlude.	這個任務是依斯魯得島一位不具名的委託人委託的。
+say	I have admired the beach of Izlude, ever since I was born.	我從出生起就一直很嚮往依斯魯得島的海灘。
+say	When I was young, I found a mysterious creature in the Izlude dungeon, I had never seen something like that before...	小時候，我在依斯魯得島的洞窟裡發現了一種神祕的生物，那是我從沒見過的東西……
+say	I instantly thought it was a mermaid. I was so supprised, I have studied about mermaids in whole my life.	我當下就認定那是美人魚。我驚訝極了，從此一輩子都在研究美人魚。
+say	But, as I studied harder, I found that the creature was not a mermaid... yes, It wasn't beautiful at all like other mermaids...	可是越研究越發現，那個生物根本不是美人魚……\n對，牠一點都不像其他美人魚那麼漂亮……
+say	I finally tracked down the fact that it was a Merman, not a Mermaid!	我終於查出來了，那是人魚士兵，不是美人魚！
+say	Merman... I have wasted my life studying this monster! So please hunt 30 Mermans to make me feel better.	人魚士兵……我竟然把一生都浪費在研究這種魔物上！\n所以拜託討伐30隻人魚士兵，讓我出口氣吧。
+say	-- Izlude 'The Lost dream mermaid' --	-- 依斯魯得島「夢碎的美人魚」 --
+say	This mission is assigned by the government officer of the Rune-Midgarts Kingdom.	這個任務是盧恩-米德加茲王國的政府官員委託的。
+say	To prevent a flood in Prontera, we decided to build a huge dam to regulate the water supply.	為了防止普隆德拉淹水，我們決定興建一座大水壩來調節水量。
+say	But, we are shorthanded on supplies and we need to collect Fine Sand and Grit.	可是物資不足，我們需要收集黃晶沙和黃玉碎片。
+say	So, we would like to ask for help. People, please bring us 10 Fine Sand and 30 Grit each so we can build the dam.	所以想請大家幫忙。\n請各帶10個黃晶沙和30個黃玉碎片來，讓我們把水壩蓋起來。
+say	You can get those materials from Sand Man, I wish you good luck!	這些材料可以從泥人身上拿到，祝你好運！
+say	-- Government officer of the Rune-Midgarts Kingdom, Dufre Kent --	-- 盧恩-米德加茲王國政府官員 杜夫雷．肯特 --
+say	This mission is assigned by the Payon town hall.	這個任務是斐揚村公所委託的。
+say	Wild animals are always annoyances to farmers.	野生動物一直是農民的心頭大患。
+say	They attack our farm and ruin whole crops!! We can't stand it anymore!	牠們跑來攻擊農田，把整片作物都毀了！！\n我們再也受不了了！
+say	So, we would like to ask for the help from brave adventurers.	所以想請勇敢的冒險者幫忙。
+say	Please, hunt 30 Savages to save our crops!	請討伐30隻野豬，拯救我們的作物！
+say	You can easily find those monsters around our town and field.	在我們村子周圍和原野上很容易就能找到這些魔物。
+say	-- Payon town hall members --	-- 斐揚村公所全體人員 --
+say	This mission is assigned by the Morocc blacksmith Aragham.	這個任務是夢羅克的鐵匠阿拉缸委託的。
+say	Hello~~~~, Adventurers! This is Aragham, the hottest blacksmith in Morocc!	各位冒險者，哈～～～囉！\n我是阿拉缸，夢羅克最火紅的鐵匠！
+say	Anyway, I have a son named Aragam Junior, the cute one. Haha.	話說，我有個兒子叫阿拉缸Jr.，很可愛的那個。哈哈。
+say	He will be attending summer camp this summer, but he doesn't know how to swim.	他今年夏天要去參加夏令營，可是他不會游泳。
+say	I want to teach him, but as you know I am a blacksmith, a far cry from swimming! Hehe.	我想教他，可是你也知道我是鐵匠，跟游泳八竿子打不著！嘿嘿。
+say	But, I figured that if I make swim fins, it will be great for his confidence~!	不過我想到了，如果我幫他做一副蛙鞋，應該能讓他很有信心～！
+say	To make it, I need 30 Sticky Webfoots from a Roda Frog. Can you bring them to me?	要做蛙鞋，我需要30個羅達蛙的粘糊的蹼。可以幫我帶來嗎？
+say	PS. Do not compare me with Hollgrehenn or Antonio!!!!	附註：別拿我跟忽克連或安東尼奧比！！！！
+say	-- The hottest blacksmith, Morocc blacksmith Aragham --	-- 最火紅的鐵匠，夢羅克鐵匠阿拉缸 --
+say	This mission is assigned by an inventor Dorian from Izlude.	這個任務是依斯魯得島的發明家杜立安委託的。
+say	Have you heard the story that if women have a grudge on their mind, it will bring natural disasters.	你聽過這個說法嗎？女人心裡有怨念的話，就會引發天災。
+say	Wow, so guys must watch out for those sensitive women! Make sure they don't have any grudges on you.	哇，所以男人可得小心那些敏感的女人！千萬別讓她們對你懷恨在心。
+say	Women can bring strange phenomenons with them!	女人會帶來奇怪的現象！
+say	I am so intrigued with that story that I'm trying to prove that it can be true.	我對這個說法非常感興趣，想證明它是真的。
+say	So I need to make women upset! Haha, I know what a mean idea, right?	所以我得惹女人生氣！哈哈，我知道這主意很壞，對吧？
+say	But this is seriously just for studying... So please hunt 30 Sohee's who seems to be revived from victimized souls.	不過這真的只是為了研究……\n所以請討伐30隻鬼女，她們好像是受害者的怨靈復活而成的。
+say	So I can keep observing the case.	這樣我才能繼續觀察。
+say	-- Elegance inventor Dorian --	-- 優雅的發明家 杜立安 --
+say	This mission is assigned by Wallah from Payon.	這個任務是斐揚的瓦菈委託的。
+say	Hello, adventurer. How are you? How is your health?	冒險者你好，最近好嗎？身體還好嗎？
+say	I am a pharmacist and I am having a hard time getting special ingredients lately.	我是個藥劑師，最近特殊材料很難取得。
+say	Because I am a little sensitive girl, how can I possibly get those things by myself.	我是個有點纖細的女孩子，怎麼可能自己去拿那些東西呢。
+say	So, please help me. Just bring 40 Huge Leafs to me, that will be enough to complete my special medicine!	所以請幫幫我。\n只要帶40個巨大葉子給我，就足夠完成我的特製藥了！
+say	Please bring it as soon as possible, people need my medicine.	請盡快帶來，大家都需要我的藥。
+say	-- Wallah --	-- 瓦菈 --
+say	This mission is assigned by puppet master Woonute from Geffen.	這個任務是吉芬的傀儡師烏努特委託的。
+say	You know being a puppet master is kind of a hard job to satisfy people.	你知道嗎，當傀儡師要讓人滿意是件很辛苦的事。
+say	People can search and see so many different things on their own thesedays.	現在大家自己就能找到、看到各式各樣的東西。
+say	Their expectations are getting high, I can't satisfy them anymore.	大家的期待越來越高，我已經沒辦法讓他們滿意了。
+say	But if I can make new toy concepts, like living toys, it will be ground breaking.	不過如果我能做出新概念的玩具，像是會動的玩具，那就是劃時代的創舉了。
+say	I heard that there are live dolls called Marionettes. Can you hunt 30 Marionettes for me? And also bring 30 Golden Hair, those will be great materials for the new toys.	聽說有一種會動的娃娃叫傀儡娃娃。\n可以幫我討伐30隻傀儡娃娃嗎？\n另外也請帶30個金色頭髮來，那會是做新玩具的好材料。
+say	-- Puppet Master Woonute --	-- 傀儡師 烏努特 --
+say	This mission is assigned by an exterminator from Prontera.	這個任務是普隆德拉的除蟲業者委託的。
+say	As the weather gets warmer, insects multiply more and more. It is already out of control.	天氣越來越暖和，蟲子越生越多，已經失控了。
+say	People in Prontera cannot sleep because of all the bugs in their house.	普隆德拉的居民因為家裡到處是蟲，根本睡不著。
+say	So, please help us, hunt 30 Hunter Flies. Then the flies can be reduced slowly.	所以請幫幫我們，討伐30隻赤蒼蠅，這樣蒼蠅就能慢慢減少。
+say	-- The Prontera exterminator --	-- 普隆德拉除蟲業者 --
+say	This mission is assigned by Cheese Dongja from Payon.	這個任務是斐揚的起士童子委託的。
+say	Have you heard about Munak?	你聽過僵屍嗎？
+say	The ugly monster Munak is threatening people in Payon.	醜陋的魔物僵屍正在威脅斐揚的居民。
+say	So we need brave adventurers like you!	所以我們需要像你這樣勇敢的冒險者！
+say	Please hunt 30 Munaks then Payon will be in peace.	請討伐30隻僵屍，斐揚就能恢復和平。
+say	- Payon Cheese Dongja -	- 斐揚 起士童子 -
+say	This mission is assigned by a gem dealer, Ibraham from Morocc.	這個任務是夢羅克的寶石商易卜拉罕委託的。
+say	A small beautiful flower in the barren desert... What an incredible scene it would be!	荒涼沙漠中的一朵美麗小花……那會是多麼不可思議的景象啊！
+say	Planting flowers can make the world green and it will be so pretty everywhere.	種花能讓世界變綠，到處都會變得好漂亮。
+say	I plan to plant strong flowers in the Morocc desert so the soil gets better.	我打算在夢羅克沙漠種一些強韌的花，讓土壤變好。
+say	I need 40 Maneater Blossom from Flora, I know Maneater Blossom is an ugly flower, but still it is a plant.	我需要噬人花的40個噬人樹花。\n我知道噬人樹花是很醜的花，但它終究是植物。
+say	I hope you can hunt Flora and get me 40 Maneater Blossoms. You are making the world green! Be proud!	希望你能討伐噬人花，幫我拿到40個噬人樹花。\n你正在讓世界變綠！要感到驕傲！
+say	-- Morocc Ibraham --	-- 夢羅克 易卜拉罕 --
+say	This mission is assigned by the Payon blacksmith Antonio.	這個任務是斐揚的鐵匠安東尼奧委託的。
+say	Magic wand! Have you heard about it? It is an incredible wand!	魔法棒！你聽過嗎？那是一根不可思議的棒子！
+say	If you say the magic words and swing the wand, it will make your wishes come true.	只要唸出咒語、揮一揮魔法棒，願望就會實現。
+say	So, I decided to make it by myself. Then I will be rich and powerful~! Haha!!	所以我決定自己做一根。這樣我就能又有錢又有權勢了～！哈哈！！
+say	To make the wand, I need some special materials.	要做魔法棒，我需要一些特殊的材料。
+say	Please bring me 30 Dokebi Horns and 30 Trunks. If you do so, I will lend you my magic wand once. Haha, good deal?	請帶30個土人之角和30個瑪哪樹枝給我。\n這樣的話，我就借你用一次我的魔法棒。哈哈，划算吧？
+say	-- Payon blacksmith Antonio --	-- 斐揚鐵匠 安東尼奧 --
+say	- Only members of the -\n- Eden Group can read -\n- this bulletin board. -	- 只有伊甸園的 -\n- 成員才能閱讀 -\n- 這個公告欄。 -
+say	- Since the client has moved -\n- to another place, -\n- the application form has been removed. -	- 委託人已經搬到 -\n- 別的地方， -\n- 委託單已經撤下了。 -
+say	- Only members of the -\n- right level can read -\n- this bulletin board. -\n- Try to find a board -\n- that suits your level. -	- 只有等級符合的 -\n- 成員才能閱讀 -\n- 這個公告欄。 -\n- 請找適合自己 -\n- 等級的公告欄。 -
+say	You have quests in progress.\nDo you want to turn them in?	你有進行中的任務。\n要回報嗎？
+say	- Choose where you -\n- would like to hunt. -	- 請選擇 -\n- 要去哪裡狩獵。 -
+menu	Sphinx Dungeon	人面獅身像
+menu	Glast Heim	克雷斯特漢姆古城
+menu	Juno Area	朱諾一帶
+menu	Clock Tower	鐘塔
+menu	Localized Islands	地方島嶼
+say	- There are several requests -\n- related to the Sphinx Dungeon -\n- on this mission Board. -	- 這個任務公告欄上 -\n- 有好幾件和人面獅身像 -\n- 有關的委託。 -
+menu	Hunt Requiem	討伐諾可伊
+menu	Hunt Marduk	討伐馬爾杜克
+menu	Hunt Pasana	討伐帕莎納
+say	- There are several requests -\n- related to Glast Heim -\n- on this mission Board. -	- 這個任務公告欄上 -\n- 有好幾件和克雷斯特漢姆古城 -\n- 有關的委託。 -
+menu	Hunt Dark Frame	討伐鏡妖
+menu	Hunt Evil Druid	討伐闇神官
+menu	Hunt Wraith	討伐惡靈
+menu	Hunt Raydric Archer	討伐幽靈弓箭手
+say	- There are several requests -\n- related to the area -\n- around Juno. -	- 這裡有好幾件 -\n- 和朱諾一帶 -\n- 有關的委託。 -
+menu	Hunt Grand Peco	討伐七彩大嘴鳥
+menu	Hunt Sleeper	討伐沙妖
+menu	Hunt Goat	討伐魔羌
+menu	Hunt Harpy	討伐鳥人哈比
+say	- There are several requests -\n- related to the Clock Tower -\n- on this mission Board. -	- 這個任務公告欄上 -\n- 有好幾件和鐘塔 -\n- 有關的委託。 -
+menu	Hunt Clock	討伐古鐘魔
+menu	Hunt Punk	討伐朽魔
+menu	Hunt Rideword	討伐飛行魔書
+say	- There are several requests -\n- related to the Localized Islands -\n- on this mission Board. -	- 這個任務公告欄上 -\n- 有好幾件和地方島嶼 -\n- 有關的委託。 -
+menu	Hunt Kikimora	討伐樹林女巫
+menu	Hunt Miyabi Doll	討伐米雅畢
+menu	Hunt Mi Gao	討伐米糕
+menu	Hunt Headless Mule	討伐無頭騾
+menu	Hunt Tamruan	討伐塔嚕安
+menu	Gather Festival Masks for the Festival	為慶典收集慶典面具
+say	'{*}' completed. Do you want to turn it in and receive your reward?	「{*}」已完成。要回報並領取獎勵嗎？
+menu	Turn in quest.	回報任務。
+say	You've received EXP for finishing the quest.	完成任務，獲得了經驗值。
+say	Return here when you've finished the quest.	任務完成後再回來這裡。
+say	You have completed the quest.	你完成了任務。
+say	Do you want to accept the quest?	要接受這個任務嗎？
+say	You've received the quest '{*}'. View your quest info for more details.	你接下了任務「{*}」。詳細內容請查看任務資訊。
+say	Wait a minute!\n-You need to have an-\n-^4d4dff'Eden Group Mark'^000000-\n-to receive these missions.-	等一下！\n-必須持有-\n-^4d4dff「伊甸園徽章」^000000-\n-才能接受這些任務。-
+menu	Just walk away.	直接走開。
+menu	^0000FFEden Group^000000 missions?	^0000FF伊甸園^000000任務？
+menu	How can I be a member of the ^0000FFEden Group^000000?	要怎麼成為^0000FF伊甸園^000000的成員？
+say	::The Eden Group Missions\n::are basically missions\n::requested by\n::people from all around the kingdom.\n::We just categorize them.	::伊甸園任務\n::基本上都是王國各地的人\n::提出的委託。\n::我們只是把它們分類整理。
+say	::In the Eden Group,\n::we sorted out the missions\n::according to the level of difficulty.\n::According to this level,\n::you can find\n::missions that\n::suit you.	::在伊甸園，\n::任務依照難易度分類。\n::依照這個等級，\n::就能找到適合自己的任務。
+say	::When you are done,\n::you can come back\n::to the mission board.	::完成任務後，\n::回到任務公告欄就行了。
+say	::Then you will be\n::rewarded!!\n::Simple, isn't it!!\n::No commission required!!	::然後你就能拿到獎勵！！\n::很簡單吧！！\n::不收任何手續費！！
+say	::You can become a member\n::of the Eden Group\n::to ^0000FFLaime Evenor^000000,\n::who is waiting on the 1st floor.	::想成為伊甸園的成員，\n::可以去找在1樓等候的\n::^0000FF萊茵伊貝努勒^000000。
+say	::If you become a member,\n::you will get an\n::"^006400Eden Group Mark^000000".\n::Then you will be able\n::to see the mission board.	::成為成員後，\n::你會拿到\n::「^006400伊甸園徽章^000000」。\n::這樣就能看任務公告欄了。
+menu	Dragon Tail	刺尾蜻蜓
+menu	Spring Rabbit	彈簧兔
+menu	Bathory	巫婆
+menu	Alarm	鐘怪
+menu	Baba Yaga	芭芭亞卡
+menu	Firelock Soldier	武士火槍兵
+menu	Zipper Bear	拉鏈熊
+menu	Ground Petite	畢帝特地龍
+menu	Rafflesia	草精
+menu	Venomous	毒液魔
+menu	Pitman	礦工魔
+menu	Yellow Novus	黃諾博斯
+say	You must be within level 86-90 to accept these missions.	等級必須在86～90之間才能接這些任務。
+say	:: You cannot proceed in\n:: ^0000FF{*} Hunting^000000.\n:: The registration to the mission\n:: is cancelled.	:: 無法進行\n:: ^0000FF{*}討伐^000000。\n:: 任務登記已取消。
+say	:: You added information\n:: about the mission\n:: ^0000FF{*} Hunting^000000\n:: on the mission board.\n:: You've got a\n:: salutary experience.	:: 你在任務公告欄上\n:: 登記了\n:: ^0000FF{*}討伐^000000\n:: 的任務資訊。\n:: 獲得了寶貴的經驗。
+say	[86-90 Mission Board]\nThere are several requests on this board.	[86～90級任務公告欄]\n這個公告欄上有好幾件委託。
+menu	^8B4513Turtle Island^000000	^8B4513烏龜島^000000
+menu	^8B4513Clock Tower Dungeon^000000	^8B4513鐘塔地下^000000
+menu	^8B4513Expansion Towns^000000	^8B4513擴充城鎮^000000
+menu	^8B4513Other Regions^000000	^8B4513其他地區^000000
+say	^8B4513Turtle Island^000000.\nWhich monster will you hunt or have you finished hunting?	^8B4513烏龜島^000000。\n你要討伐哪種魔物，或是已經討伐完哪種魔物了？
+menu	^0000FFDragon Tail^000000	^0000FF刺尾蜻蜓^000000
+menu	^0000FFSpring Rabbit^000000	^0000FF彈簧兔^000000
+menu	^0000FFPest^000000	^0000FF單眼蟲^000000
+say	^8B4513Clock Tower Dungeon^000000.\nWhich monster will you hunt or have you finished hunting?	^8B4513鐘塔地下^000000。\n你要討伐哪種魔物，或是已經討伐完哪種魔物了？
+menu	^0000FFBathory^000000	^0000FF巫婆^000000
+menu	^0000FFAlarm^000000	^0000FF鐘怪^000000
+say	^8B4513Expansion Cities^000000\nWhich monster will you hunt or have you finished hunting?	^8B4513擴充城鎮^000000\n你要討伐哪種魔物，或是已經討伐完哪種魔物了？
+menu	^0000FFBaba Yaga^000000	^0000FF芭芭亞卡^000000
+menu	^0000FFYao Jun^000000	^0000FF妖君^000000
+menu	^0000FFFirelock Soldier^000000	^0000FF武士火槍兵^000000
+menu	^0000FFZipper Bear^000000	^0000FF拉鏈熊^000000
+say	[86-90 Mission Board]\nHere is a list of random requests to hunt monsters in other regions of Midgard.\nWhich monster will you hunt or have you finished hunting?	[86～90級任務公告欄]\n這裡列出了米德加爾特其他地區的各種魔物討伐委託。\n你要討伐哪種魔物，或是已經討伐完哪種魔物了？
+menu	^0000FFGround Petite^000000	^0000FF畢帝特地龍^000000
+menu	^0000FFRafflesia^000000	^0000FF草精^000000
+menu	^0000FFVenomous^000000	^0000FF毒液魔^000000
+menu	^0000FFPitman^000000	^0000FF礦工魔^000000
+menu	^0000FFYellow Novus^000000	^0000FF黃諾博斯^000000
+say	[86-90 Mission Board]\nYou need to wait 3 hours before you can take this mission again.	[86～90級任務公告欄]\n這個任務要再等3小時才能接。
+say	[86-90 Mission Board]\nHave you finished hunting all 30 {*} yet?	[86～90級任務公告欄]\n30隻{*}都討伐完了嗎？
+say	[86-90 Mission Board]\nYou have completed the hunting.\nPlease accept this reward as a compensation.	[86～90級任務公告欄]\n你完成了討伐。\n請收下這份獎勵作為酬勞。
+say	[86-90 Mission Board]	[86～90級任務公告欄]
+say	[86-90 Mission Board]\nHunt 30 {*} monsters there and post your success on this board.	[86～90級任務公告欄]\n請到那裡討伐30隻{*}，再到這個公告欄登記完成。
+menu	I'll hunt them.	我去討伐。
+say	[86-90 Mission Board]\nWhen you have completed the mission, post it on this board and collect your reward.	[86～90級任務公告欄]\n完成任務後，請到這個公告欄登記，領取獎勵。
+menu	Solider	岩石龜
+menu	Freezer	水靈龜
+menu	Heater	火焰龜
+menu	Dark Priest	暗黑祭司
+menu	Stapo	石頭波利
+menu	Roween	土狼
+menu	Siroma	小雪獸
+menu	Shinobi	火忍西怒畢
+menu	Evil Nymph	妖仙女
+menu	Kaho	卡浩
+menu	Neraid	奈利蟲
+menu	Disguise	假面鬼
+say	You must be within level 91-99 to accept these missions.	等級必須在91～99之間才能接這些任務。
+say	[91-99 Mission Board]\nThere are several requests on this board.	[91～99級任務公告欄]\n這個公告欄上有好幾件委託。
+menu	^8B4513Glast Heim^000000	^8B4513克雷斯特漢姆古城^000000
+menu	^8B4513Rachel / Veins^000000	^8B4513拉赫／菲音斯^000000
+menu	^8B4513Expansion Cities^000000	^8B4513擴充城鎮^000000
+menu	^8B4513Other regions^000000	^8B4513其他地區^000000
+menu	^0000FFSolider^000000	^0000FF岩石龜^000000
+menu	^0000FFFreezer^000000	^0000FF水靈龜^000000
+menu	^0000FFHeater^000000	^0000FF火焰龜^000000
+say	^8B4513Glast Heim^000000.\nWhich monster will you hunt or have you finished hunting?	^8B4513克雷斯特漢姆古城^000000。\n你要討伐哪種魔物，或是已經討伐完哪種魔物了？
+menu	^0000FFInjustice^000000	^0000FF邪惡使者^000000
+menu	^0000FFRybio^000000	^0000FF瑞比歐^000000
+menu	^0000FFDark Priest^000000	^0000FF暗黑祭司^000000
+say	^8B4513Rachel / Veins^000000.\nWhich monster will you hunt or have you finished hunting?	^8B4513拉赫／菲音斯^000000。\n你要討伐哪種魔物，或是已經討伐完哪種魔物了？
+menu	^0000FFStapo^000000	^0000FF石頭波利^000000
+menu	^0000FFRoween^000000	^0000FF土狼^000000
+menu	^0000FFSiroma^000000	^0000FF小雪獸^000000
+say	^8B4513Expansion Cities^000000.\nWhich monster will you hunt or have you finished hunting?	^8B4513擴充城鎮^000000。\n你要討伐哪種魔物，或是已經討伐完哪種魔物了？
+menu	^0000FFShinobi^000000	^0000FF火忍西怒畢^000000
+menu	^0000FFEvil Nymph^000000	^0000FF妖仙女^000000
+say	Other Regions.\nWhich monster will you hunt or have you finished hunting?	其他地區。\n你要討伐哪種魔物，或是已經討伐完哪種魔物了？
+menu	^0000FFDeviruchi^000000	^0000FF小惡魔^000000
+menu	^0000FFMineral^000000	^0000FF礦石魔^000000
+menu	^0000FFKaho^000000	^0000FF卡浩^000000
+menu	^0000FFNeraid^000000	^0000FF奈利蟲^000000
+menu	^0000FFDisguise^000000	^0000FF假面鬼^000000
+say	[91-99 Mission Board]\nYou need to wait 3 hours before you can take this mission again.	[91～99級任務公告欄]\n這個任務要再等3小時才能接。
+say	[91-99 Mission Board]\nHave you finished hunting all 30 {*} yet?	[91～99級任務公告欄]\n30隻{*}都討伐完了嗎？
+say	[91-99 Mission Board]\nYou have completed the hunting.\nPlease accept this reward as a compensation.	[91～99級任務公告欄]\n你完成了討伐。\n請收下這份獎勵作為酬勞。
+say	[91-99 Mission Board]	[91～99級任務公告欄]
+say	[91-99 Mission Board]\nHunt 30 {*} monsters there and post your success on this board.	[91～99級任務公告欄]\n請到那裡討伐30隻{*}，再到這個公告欄登記完成。
+say	[91-99 Mission Board]\nWhen you have completed the mission, post it on this board and collect your reward.	[91～99級任務公告欄]\n完成任務後，請到這個公告欄登記，領取獎勵。
+say	^FF0000-Warning Message-\n- Wait for a minute !! -\n- You have too many items -\n- Not able to receive items. -\n- Reduce the weight of body -\n- Please try again. -^000000	^FF0000-警告訊息-\n- 請等一下！！ -\n- 你身上的道具太多了， -\n- 無法領取道具。 -\n- 請減輕負重後 -\n- 再試一次。 -^000000
+say	[Gelkah]	[伊甸園物流總監]
+say	Show me proof that you're part of the Eden Group or I have no business with you.\nI'm giving requests to base level ^FF0000100 - 110^000000 adventurers.	拿出你是伊甸園成員的證明，不然我跟你沒什麼好談的。\n我只給基本等級^FF0000100～110^000000的冒險者委託。
+say	You're not a mature enough adventurer. You should be at least base level 100. So basically at least a third class.	你還不是夠成熟的冒險者。基本等級至少要100，\n說白了，至少要是三轉職業才行。
+say	[Gelkah]\nThe request is from ^FF0000somewhere else^000000 other than Midgard.	[伊甸園物流總監]\n這個委託來自米德加爾特以外的^FF0000某個地方^000000。
+say	Adventurers!	冒險者們！
+say	[Gelkah]\nI've recently received several requests from clients that need the help of Adventurers just like yourself.	[伊甸園物流總監]\n最近我收到好幾件委託，委託人都需要像你這樣的冒險者幫忙。
+menu	I like requests!	我喜歡接委託！
+menu	A boring quest... No thanks!	無聊的任務……不用了，謝謝！
+say	[Gelkah]\nYou know that harder requests yield better rewards right?	[伊甸園物流總監]\n你知道委託越難，獎勵就越好吧？
+say	[Gelkah]\nActually, I can't just accept just any schmo off the street. My Master hates indecisive people.	[伊甸園物流總監]\n其實我不能隨便找路邊的阿貓阿狗。\n我師父最討厭優柔寡斷的人了。
+menu	Who's your master?	你師父是誰？
+menu	I am not indecisive!	我才不優柔寡斷！
+say	[Gelkah]\nThat person standing next to me is my master... He came back after long journey of practice.	[伊甸園物流總監]\n站在我旁邊的那位就是我師父……\n他結束漫長的修行旅程，剛回來。
+say	[Gelkah]\nI understand you might wonder why a Sura wants an Archbishop as a teacher...	[伊甸園物流總監]\n我知道你可能會好奇，為什麼一個修羅會拜大主教為師……
+say	You think you're a veteran just because you've become a third class...	你以為轉成三轉職業就是老手了嗎……
+say	I know you're not exactly a novice but my Master thinks you're no different from one. In my opinion, You are a great adventurer!	我知道你不算是新手，可是在我師父眼裡，你跟新手沒兩樣。\n不過在我看來，你是很棒的冒險者！
+say	[Gelkah]\nWe need adventurers that are willing to help. Will you help us?	[伊甸園物流總監]\n我們需要願意幫忙的冒險者。你願意幫我們嗎？
+menu	Ok, I'll help.	好，我來幫忙。
+menu	I have no interest in helping you.	我沒興趣幫你們。
+say	[Gelkah]\nHow do you know without doing it.	[伊甸園物流總監]\n沒做過怎麼知道呢。
+say	[Gelkah]\nThat is what an Adventurer does!	[伊甸園物流總監]\n這就是冒險者該做的事！
+say	[Gelkah]\nI would like to know if you are capable of doing a request. Let me see...	[伊甸園物流總監]\n我想知道你有沒有能力完成委託。我想想……
+say	[Gelkah]\nCollect 50 ^ff0000Brigan.^000000 It is a simple and complicated test.	[伊甸園物流總監]\n去收集50個^ff0000布里刊。^000000\n這是個既簡單又複雜的測驗。
+say	[Gelkah]\nIt is easy to find from monsters at Turtle Island or at Glastheim.	[伊甸園物流總監]\n烏龜島或克雷斯特漢姆古城的魔物身上很容易就能拿到。
+say	[Gelkah]\nLets do the real request after clearing the simple one.	[伊甸園物流總監]\n先完成這個簡單的，再來做真正的委託吧。
+say	Did you bring all the Brigans I asked for?	我要的布里刊都帶來了嗎？
+say	[Gelkah]\nI do not need to count one by one. This request is for selecting the best adventurer.	[伊甸園物流總監]\n我不需要一個一個數。\n這個委託是用來挑選最優秀的冒險者的。
+say	[Gelkah]\nDon't be upset because Master is ultimately responsible if an Adventurer gets injured during a request.	[伊甸園物流總監]\n別不高興，冒險者在委託中受傷的話，最後要負責的是師父。
+say	[Gelkah]\nMaster decided that adventurer's safety is important because lots of new requests are dangerous.	[伊甸園物流總監]\n新的委託很多都很危險，所以師父認為冒險者的安全很重要。
+say	[Rohtert]\nHmm...	[羅赫特]\n嗯……
+say	[Gelkah]\nI hope you didn't peek. The Assessment for your capability of standard requests is almost done.	[伊甸園物流總監]\n希望你沒有偷看。\n一般委託的能力評估差不多完成了。
+say	[Gelkah]\nNo time to make ^ff0000The badge of advanced Eden Group.^000000	[伊甸園物流總監]\n沒時間做^ff0000高級伊甸園徽章^000000了。
+say	[Gelkah]\n^ff0000Time is money novice!^000000\nI think that's what a true master would sound like right?	[伊甸園物流總監]\n^ff0000時間就是金錢，新手！^000000\n真正的師父講話就是這樣吧？
+say	[Gelkah]\n{*} will make a request list for you so go talk to my Master now and show your respects.	[伊甸園物流總監]\n{*}，我會幫你擬一份委託清單，\n你現在就去找我師父，好好打個招呼。
+say	Haven't found 50 Brigan yet? Master says that it's such a simple task...	還沒找到50個布里刊嗎？\n師父說這明明是很簡單的工作……
+say	[Gelkah]\nPlease hurry up! We need a real adventurer to perform the request.	[伊甸園物流總監]\n請快一點！我們需要真正的冒險者來執行委託。
+say	Wait a minute. I am making a request list. I just do not know which one I have to give to you. I am a good man.	等一下，我正在擬委託清單。\n只是不知道該給你哪一個。我可是個好人喔。
+say	The request list is ready. Do you want to start?	委託清單準備好了。要開始嗎？
+menu	Hunting Quests	討伐任務
+menu	Inquire regards	打聽消息
+menu	Show kindness pass	出示好運彩券
+say	You don't need to take all requests at once. Choose a request area that suits your particular skills. One that enables you to perform the request and enjoy the trip at the same time.	不用一次接下所有委託。\n選一個適合你專長的委託地區吧，\n既能完成委託，又能同時享受旅程的那種。
+menu	Glastheim related request	克雷斯特漢姆古城相關委託
+menu	Ash Vacuum related request	灰燼真空相關委託
+menu	Ice Dungeon related request	冰穴相關委託
+menu	Magma Dungeon related request	諾可羅德相關委託
+menu	Other requests	其他委託
+say	Here are the requests from the Glastheim area.	這些是克雷斯特漢姆古城一帶的委託。
+menu	Carat Hunting	討伐卡拉特小丑
+menu	Arclouse Hunting	討伐捲甲蟲
+menu	Anolian Hunting	討伐虎蜥人
+menu	Sting Hunting	討伐史汀
+menu	Majoruros Hunting	討伐狂暴米諾斯
+say	You just finished a request. It is important that you rest for a while. There will always be a requests waiting for you.	你才剛完成一件委託，休息一下很重要。\n委託隨時都在等著你。
+say	This request is to clear ^0000FF30^000000 ^FF0000Carat^000000 inside of Glastheim castle's first floor.	這個委託是要清除克雷斯特漢姆古城1樓的^0000FF30^000000隻^FF0000卡拉特小丑^000000。
+say	[Gelkah]\nPlease inform me when you've completed the request.	[伊甸園物流總監]\n完成委託後請通知我。
+say	Visiting to scary old castle must be tough. I am sure it would be a good experience for me someday.	去那座可怕的古城一定很辛苦吧。\n我相信總有一天這對我來說也會是很好的經驗。
+say	This request is from a merchant from Morocc who is somehow losing business from these monsters in Glastheim.	這個委託來自夢羅克的一位商人，\n他的生意不知為何被克雷斯特漢姆古城的這些魔物影響了。
+say	[Gelkah]\nEden Group is aware that this is not a great reason but a request is a request. So please clear ^FF000030 Carat^000000 monsters inside of Glastheim castle.	[伊甸園物流總監]\n伊甸園也知道這不是什麼好理由，但委託就是委託。\n所以請清除克雷斯特漢姆古城裡的^FF000030隻卡拉特小丑^000000。
+say	You just finished a request. Please take a rest. There will always be a request for you.	你才剛完成一件委託，請休息一下。\n委託隨時都在等著你。
+say	Please clear ^FF000022 Arclouse^000000.	請清除^FF000022隻捲甲蟲^000000。
+say	[Gelkah]\nPlease inform me when you've cleared this request.	[伊甸園物流總監]\n完成這件委託後請通知我。
+say	You did a great job.	你做得很好。
+say	Do you know there are beans used as food here in Midgard? When an Arclouse rolls, it resembles a bean.	你知道米德加爾特有一種拿來當食物的豆子嗎？\n捲甲蟲滾起來的時候，看起來就像一顆豆子。
+say	[Gelkah]\nEden Group Headquarters wants to investigate the Arclouse as a possible mascot.	[伊甸園物流總監]\n伊甸園總部想調查捲甲蟲，看能不能當吉祥物。
+say	[Gelkah]\nPlease clear ^FF000022 Arclouse^000000.	[伊甸園物流總監]\n請清除^FF000022隻捲甲蟲^000000。
+say	[Gelkah]\nThat is too bad. It was an interesting request.	[伊甸園物流總監]\n真可惜，這是個很有趣的委託說。
+say	You just finished a request. Adventure is important but taking a rest is important too. There will always be a request waiting for.	你才剛完成一件委託。冒險很重要，但休息也很重要。\n委託隨時都在等著你。
+say	A monk is on a pilgrimage and seeks protection against some alligator-like creatures.	有一位武道家正在朝聖，希望有人保護他不受一些像鱷魚的生物侵擾。
+say	[Gelkah]\nAnyways, this request is to clear out Anolians in underground waterway to make way for a safe pilgrimage.	[伊甸園物流總監]\n總之，這個委託是要清除地下水道的虎蜥人，讓朝聖之路變得安全。
+say	You fared well with this request.	這件委託你做得很好。
+say	Glastheim seems to be a good sacred place not only to adventurers but also to monks. I have no idea what really attracts them there.	克雷斯特漢姆古城好像不只是冒險者的好去處，對武道家來說也是個聖地。\n我實在不知道那裡到底哪裡吸引他們。
+say	[Gelkah]\nA Pilgrimage from the monastery to the underground waterway is a journey. The request is to clear ^FF000030 Anolian^000000 in the Glastheim sewer for a safe pilgrimage.	[伊甸園物流總監]\n從修道院到地下水道的朝聖是一段旅程。\n這個委託是要清除克雷斯特漢姆古城地下水道的^FF000030隻虎蜥人^000000，讓朝聖安全進行。
+say	There are many Sting monsters in the underground waterway and underground cave so it will be easy to clear.	地下水道和地下洞穴裡有很多史汀，清起來應該很容易。
+say	[Gelkah]\nThe request is to clear ^FF000030 Sting^000000 in underground waterway and underground cave for a safe pilgrimage.	[伊甸園物流總監]\n這個委託是要清除地下水道和地下洞穴的^FF000030隻史汀^000000，讓朝聖安全進行。
+say	Visiting to filthy and smelly underground must be tough. It would be a good experience for you.	去又髒又臭的地底下一定很辛苦吧。\n這對你來說會是很好的經驗。
+say	Have you heard about a monk's pilgrimage? There are so many Stings in the underground waterway and cave so they disturb the peaceful monks.	你聽過武道家的朝聖嗎？\n地下水道和洞穴裡有太多史汀，打擾了平靜的武道家們。
+say	[Gelkah]\nMaster accepted this request because he respects those monks. The request is to clear ^FF000030 Sting^000000 monsters in underground waterway for a safe pilgrimage.	[伊甸園物流總監]\n師父很尊敬那些武道家，所以接下了這個委託。\n這個委託是要清除地下水道的^FF000030隻史汀^000000，讓朝聖安全進行。
+say	You just finished a request. Adventure is important but taking a rest is important too. Pilgrimage will be continued so there will be another request again.	你才剛完成一件委託。冒險很重要，但休息也很重要。\n朝聖還會繼續，所以還會有新的委託。
+say	I wonder what the reason is behind these monk pilgrimages and why they keep doing it... There must be a hidden reason.	真好奇這些武道家為什麼要朝聖，又為什麼一直走下去……\n背後一定有什麼隱情。
+say	[Gelkah]\nI used to take care of the request but I am worried. The request is to clear ^FF000030 Majoruros^000000 from the 2nd floor of the underground cave.	[伊甸園物流總監]\n這個委託以前都是我在處理的，但我有點擔心。\n這個委託是要清除地下洞穴2樓的^FF000030隻狂暴米諾斯^000000。
+say	Visiting for a long pilgrimage must be tiring.\nIt would be a good experience for you.	長途朝聖一定很累吧。\n這對你來說會是很好的經驗。
+say	The monk's pilgrimage destination is on the 2nd floor of the Glastheim castle underground cave. It is not an easy journey but will be a good experience.	武道家朝聖的目的地是克雷斯特漢姆古城地下洞穴2樓。\n雖然不是輕鬆的旅程，但會是很好的經驗。
+say	[Gelkah]\nMajoururos is not easy to hunt so be careful. The request is to clear ^FF000030 Majoruros^000000 in the underground cave second floor.	[伊甸園物流總監]\n狂暴米諾斯不好打，要小心。\n這個委託是要清除地下洞穴2樓的^FF000030隻狂暴米諾斯^000000。
+say	There are many requests coming through from the Midgard Expedition.	米德加爾特遠征隊那邊送來了很多委託。
+menu	Trauma	心理創傷
+say	You just finished a request. Adventure is important but taking a rest is important too. Please take a rest. There will always be a request for you.	你才剛完成一件委託。冒險很重要，但休息也很重要。\n請休息一下，委託隨時都在等著你。
+say	Outbound space is mysterious.. Monsters are unique.	異界真是神祕……魔物也很獨特。
+say	[Gelkah]\nThis is an unusual request. Please clear ^FF000030 Pinguicula^000000.	[伊甸園物流總監]\n這是個不太尋常的委託。\n請清除^FF000030隻捕蟲堇妖^000000。
+say	Visiting the Ash Vacuum must be tough.\nIt would be a good experience for you.	去灰燼真空一定很辛苦吧。\n這對你來說會是很好的經驗。
+say	Pinguicula is one of the first monsters that adventurers encounter when they step into the Ash Vacuum. They expect us to reduce monsters around the Expedition Camp.	捕蟲堇妖是冒險者踏進灰燼真空時最先遇到的魔物之一。\n他們希望我們減少遠征隊營區周圍的魔物。
+say	[Gelkah]\nIt is natural to have more accidents with new monsters. It is a common request. Please clear ^FF000030 Pinguicula^000000.	[伊甸園物流總監]\n遇到新魔物，意外變多也是很自然的事。\n這是很普通的委託，請清除^FF000030隻捕蟲堇妖^000000。
+say	You just finished a request. Adventure is important but taking a rest is important too. Please take a rest. This request is not worth working so hard.	你才剛完成一件委託。冒險很重要，但休息也很重要。\n請休息一下，這個委託不值得那麼拚命。
+say	This is a strange request and a strange reason but we should accept it anyway.	這委託很奇怪，理由也很奇怪，不過我們還是得接。
+say	[Gelkah]\nPlease clear ^FF000030 Luciola Vespa^000000.	[伊甸園物流總監]\n請清除^FF000030隻魯修拉黃蜂^000000。
+say	It must be very tough to do such a strange request.	做這麼奇怪的委託一定很辛苦吧。
+say	This is a very personal request. It is unusual but this request is from an adventurer who is friendly with Rohtert.. It is requested by Pretty Boy. Why did he write this?	這是件非常私人的委託。很不尋常，委託人是一位跟羅赫特交情不錯的冒險者……\n委託人是美少年。他為什麼會寫這種東西啊？
+say	[Gelkah]\nIt is too personal that he got stung by a bee when he was young. It traumatized him so he can't travel to Ash Vacuum.	[伊甸園物流總監]\n理由太私人了，他小時候被蜜蜂螫過，\n留下心理陰影，所以沒辦法去灰燼真空。
+say	Gelkah is staring at Rohtert.	伊甸園物流總監盯著羅赫特看。
+say	[Gelkah]\nThis seems to be a request for increased travelers to the new world. Please clear ^FF000030 Luciola Vespa^000000.	[伊甸園物流總監]\n這似乎是為了讓更多旅人能前往新世界的委託。\n請清除^FF000030隻魯修拉黃蜂^000000。
+say	There are many request near or in the Ice Dungeon in Rachel.	拉赫的冰穴裡面和附近有很多委託。
+menu	Desert Wolf Hunting	討伐沙漠之狼
+menu	Snowier Hunting	討伐雪獸
+menu	Ice Titans...	冰巨人……
+say	You just finished a request. Adventure is important but taking a rest is important too.	你才剛完成一件委託。冒險很重要，但休息也很重要。
+say	Have you read old books? That is about an adventurer who was fighting with big wolves and it ended up with a friendship. It's called Samba's with Wolves.	你讀過老書嗎？\n有本書講一個冒險者跟大狼搏鬥，最後卻跟牠們成了朋友。\n書名叫《與狼共舞森巴》。
+say	[Gelkah]\nA novel is a novel. Please clear ^FF000030 Desert Wolf^000000 near the entrance to the Ice dungeon in Rachel.	[伊甸園物流總監]\n小說歸小說。\n請清除拉赫冰穴入口附近的^FF000030隻沙漠之狼^000000。
+say	Wasn't that cute?\nIt would be a good experience for you.	很可愛吧？\n這對你來說會是很好的經驗。
+say	The Ice cave is directly north of Rachel. The problem is that the Wolves frighten tourists when they are heading to see the Ice cave.	冰穴就在拉赫的正北方。\n問題是觀光客要去看冰穴時，會被那些狼嚇到。
+say	[Gelkah]\nIt would be fun if we can talk and samba with wolves! Please clear ^FF000030 Desert Wolf^000000 near Ice dungeon.	[伊甸園物流總監]\n要是能跟狼聊天、一起跳森巴就好玩了！\n請清除冰穴附近的^FF000030隻沙漠之狼^000000。
+say	Rough breath, insecure eyes, freezing cold.. It is not easy request so get yourself warm.	粗重的喘息、不安的眼神、刺骨的寒冷……\n這不是簡單的委託，要穿暖一點。
+say	[Gelkah]\nPlease clear ^FF000030 Snowier^000000 on the second floor of Ice dungeon.	[伊甸園物流總監]\n請清除冰穴2樓的^FF000030隻雪獸^000000。
+say	Visiting the freezing ice dungeon must be tough.\nIt would be a good experience for you.	去冰天雪地的冰穴一定很辛苦吧。\n這對你來說會是很好的經驗。
+say	People who have been to ice dungeon say there are noisy monsters disturbing their visits. Please clear them if you can put up with it.	去過冰穴的人說，那裡有吵鬧的魔物打擾他們參觀。\n如果你受得了的話，請把牠們清掉。
+say	Please clear ^FF000030 Ice Titan^000000 at the Ice cave.	請清除冰穴的^FF000030隻冰巨人^000000。
+say	Visiting that cold dark cave must be tough.\nIt would be a good experience for you.	去那個又冷又暗的洞窟一定很辛苦吧。\n這對你來說會是很好的經驗。
+say	Have you been to Ice cave north of Rachel? There are monsters called as Ice Titans deep in the dungeon. Scholars want to determine if they are golems or not.	你去過拉赫北邊的冰穴嗎？\n洞窟深處有一種叫冰巨人的魔物。\n學者們想確認牠們到底是不是魔像。
+say	[Gelkah]\nThe request is to reduce the number of them for the scholar's safety. Please clear ^FF000030 Ice Titan^000000 at the Ice cave.	[伊甸園物流總監]\n這個委託是要減少牠們的數量，確保學者的安全。\n請清除冰穴的^FF000030隻冰巨人^000000。
+say	There is a request for monster hunts in Magma Dungeon. ^DA26DAPretty girl wanderer^000000 is requesting this from Comodo.	有一件在諾可羅德討伐魔物的委託。\n委託人是克魔島的^DA26DA流浪美少女^000000。
+menu	Nightmare Terror Hunting	討伐七彩夢魘
+menu	Deleter Hunting	討伐七彩飛龍
+say	You just finished a request. Thanks for keeping memory.. but You should take a rest.	你才剛完成一件委託。謝謝你守護回憶……不過你該休息了。
+say	The memory of a girl is important ! Please clear ^FF000030 Nightmare Terror^000000.	少女的回憶很重要！\n請清除^FF000030隻七彩夢魘^000000。
+say	Consider the memory of others. There is stil abeauty in the world. It would be a good experience for you.	多體諒別人的回憶。這世界還是有美好的地方。\n這對你來說會是很好的經驗。
+say	This request is from a client that is sad because the magma dungeon is full of monsters when she came back to return after breaking up with her lover. Apparently, she spent a lot of time with him there and wants some peace.	委託人跟情人分手後回到諾可羅德，卻發現裡面滿滿都是魔物，讓她很難過。\n她好像跟他在那裡度過了很多時光，想要一點清靜。
+say	[Gelkah]\nThe memory of a girl is important! Please clear ^FF000030 Nightmare Terror^000000.	[伊甸園物流總監]\n少女的回憶很重要！\n請清除^FF000030隻七彩夢魘^000000。
+say	You just finished a request. Did you take enough time to cool down? Take enough rest.	你才剛完成一件委託。冷靜下來了嗎？好好休息吧。
+say	A client showed a wonderful dance to a lover. One day, they were attacked from a Deleter while they are dancing in the magma dungeon.	委託人曾經為情人跳了一支美妙的舞。\n有一天，他們在諾可羅德跳舞時被七彩飛龍攻擊了。
+say	[Gelkah]\nThe attack ruined their dance and eventually their relationship because the guy blamed the girl for being attacked.	[伊甸園物流總監]\n那次攻擊毀了他們的舞，最後連感情也毀了，\n因為男方怪女方害他們被攻擊。
+say	[Gelkah]\nNow she blames the Deleters so she has made this request. Please clear ^FF000030 Flying Deleter^000000.	[伊甸園物流總監]\n現在她把錯怪到七彩飛龍頭上，所以提出了這個委託。\n請清除^FF000030隻七彩飛龍^000000。
+say	Eden Group protects love, justice and Midgard! hurrah!\nIt would be a good memory.	伊甸園守護愛、正義與米德加爾特！萬歲！\n這會是很好的回憶。
+say	Here is a list of other requests from all over Midgard.	這裡是米德加爾特各地的其他委託清單。
+menu	Loli Ruri Hunting - Niflheim	討伐銀月魔女－尼芙菲姆
+menu	Medusa Hunting - Comodo	討伐米杜沙－克魔島
+menu	Anubis Hunting - Sphinx	討伐胡狼頭神－人面獅身像
+say	I think you should rest a bit. Even adventurers need their rest right?	我覺得你該休息一下了。冒險者也需要休息，對吧？
+say	Eden Group is planning to send a notice that unmature adventurers are not sent to night time requests because it is too dangerous.	伊甸園打算發布公告，說太危險了，所以不派不成熟的冒險者去做夜間委託。
+say	[Gelkah]\nI wonder why they are scheming this kind of ^FF0000nonsense^000000... makes me wonder if they even know anything about adventuring.	[伊甸園物流總監]\n真不知道他們為什麼要搞這種^FF0000莫名其妙^000000的東西……\n讓人懷疑他們到底懂不懂冒險。
+say	[Gelkah]\nWe should accept this simple request before we start getting even more nonsense ones. Please clear ^FF000030 Loli Ruri^000000 in Niflheim.	[伊甸園物流總監]\n在更多莫名其妙的委託出現之前，先接下這個簡單的吧。\n請清除尼芙菲姆的^FF000030隻銀月魔女^000000。
+say	Are you mentally wounded? I am happy that you're back safely.\nIt would be a good experience for you.	精神上有受傷嗎？你平安回來我就很高興了。\n這對你來說會是很好的經驗。
+say	A secret society requested the protection of the Eden Group from the Loli Ruris because they believe that they have mental powers.	有一個祕密結社相信銀月魔女擁有精神力量，\n所以委託伊甸園保護他們不受銀月魔女侵擾。
+say	[Gelkah]\nThey said that they would heal Eden Group adventurers who are exhausted in exchange for the request but we're not sure they'll follow through.	[伊甸園物流總監]\n他們說會治療累壞的伊甸園冒險者當作回報，\n不過我們不確定他們會不會說到做到。
+say	[Gelkah]\nWe should accept the simple request anyways. Please clear ^FF000030 Loli Ruri^000000 in Niflheim.	[伊甸園物流總監]\n總之還是接下這個簡單的委託吧。\n請清除尼芙菲姆的^FF000030隻銀月魔女^000000。
+say	Adventure is important but taking a rest is important too.	冒險很重要，但休息也很重要。
+say	I do not know why master likes this kind of request. He also used to say any request is a good request for an adventurer...	我不知道師父為什麼喜歡這種委託。\n他以前也常說，對冒險者來說任何委託都是好委託……
+say	[Gelkah]\nPlease clear ^FF000030 Medusa^000000 in the western cave of Comodo.	[伊甸園物流總監]\n請清除克魔島西邊洞穴的^FF000030隻米杜沙^000000。
+say	How is Comodo beach? Take a look around instead of paying too much attention to the request.\nIt will be a good experience for sure.	克魔島的海灘怎麼樣？\n別光顧著委託，四處看看吧。\n這一定會是很好的經驗。
+say	This is a request from a hair designer in Alberta. He wants to know if the snakes on the Medusa's head are really snakes or fancy hair...	這是艾爾貝塔一位髮型設計師的委託。\n他想知道米杜沙頭上的蛇到底是真的蛇，還是造型華麗的頭髮……
+say	[Gelkah]\nObviously they're snakes but who are we to stamp on this crazy guy's dreams right?	[伊甸園物流總監]\n那顯然是蛇啊，不過我們哪有資格踐踏這個怪人的夢想呢？
+say	[Gelkah]\nMy master accepted this request simply because it was insane. Please clear ^FF000030 Medusa^000000 monster in the west cave of Comodo.	[伊甸園物流總監]\n我師父接下這個委託，單純是因為它太瘋狂了。\n請清除克魔島西邊洞穴的^FF000030隻米杜沙^000000。
+say	The request from Sphinx is done. Please take a rest.	人面獅身像的委託完成了，請休息一下。
+say	I shoud investigate about the client by myself but for now please clear ^FF000020 Anubis^000000 on the 4th floor of Sphinx dungeon.	我應該親自去調查一下委託人，不過現在請先清除人面獅身像地下4樓的^FF000020隻胡狼頭神^000000。
+say	Sphinx dungeon is such a maze.\nIt would be a good experience for you.	人面獅身像簡直是座迷宮。\n這對你來說會是很好的經驗。
+say	An anonymous client sent a request to help clear monsters in Sphinx dungeon because adventurers hardly visit Morocc anymore. The monsters seem to be running rampant there.	有一位匿名委託人送來委託，希望幫忙清除人面獅身像裡的魔物，\n因為冒險者幾乎都不去夢羅克了，魔物在那裡好像越來越猖狂。
+say	[Gelkah]\nPlease clear ^FF000020 Anubis^000000 on the 4th floor of Sphinx dungeon.	[伊甸園物流總監]\n請清除人面獅身像地下4樓的^FF000020隻胡狼頭神^000000。
+say	We are so busy taking requests that need to be taken care of. It is my first time handling so much pressure.	我們忙著接各種得處理的委託。\n我還是第一次承受這麼大的壓力。
+say	I thought Eden Group was busy but I could not imagine it is this much. I should do more as an adventurer!	我就知道伊甸園很忙，可是沒想到忙成這樣。\n身為冒險者，我應該更努力才對！
+say	I wish I could have a glass of fresh fruit juice...	真想來一杯新鮮果汁啊……
+say	Adventurers sometimes bring special things or trophies from where they visited for a request. It is very good!	冒險者有時會從委託去過的地方帶回特別的東西或戰利品。\n真的很棒！
+say	If there is something good {*} I will try to give you a couple things. I am not sure if there will be enough to give because of so many adventurers.	如果有好東西的話，{*}，我會分你幾樣。\n不過冒險者太多了，不確定夠不夠分。
+say	Handling documents must be difficult. It's so much easier to just be out in the field.	處理文件一定很辛苦吧。直接到外頭冒險還輕鬆多了。
+say	I will let you know if there is something good.	有好東西的話我會告訴你。
+say	Are you get used to the requests? It is weird that I am guiding adventurers instead of taking requests myself.	習慣接委託了嗎？\n我自己不接委託，反而在指導冒險者，感覺真奇怪。
+say	It will be good if you clear one at a time after receiving all the requests from Glastheim.	把克雷斯特漢姆古城的委託全部接下後，一件一件完成會比較好。
+say	I am busy but clearing a lot of requests {*} I appreciate it. Lets see. I got some good food from an adventurer that he received during a request.	我很忙，不過{*}，謝謝你完成了那麼多委託。\n我看看，我這裡有一位冒險者在委託中拿到、送給我的好吃東西。
+say	[Gelkah]\nOops I ate all? Okay just one left. Please drop by later!	[伊甸園物流總監]\n哎呀，我全吃光了？好吧，只剩一個。\n請晚點再來吧！
+say	Cheer up! {*} I'm not sure if he thinks of you as his pupil. He is just out of control.	打起精神！{*}，我不確定他有沒有把你當成徒弟。\n他就是個控制不了自己的人。
+say	There are a lot of presents coming in whenever the requests are done efficiently. Here, take this as a prize.	委託處理得有效率，就會收到很多禮物。\n來，這個當作獎品送你。
+say	It is tough work but also fun to with master right {*}?	跟師父一起做事雖然辛苦，但也很好玩吧，{*}？
+menu	I hate that hot-tempered fool.	我討厭那個暴躁的笨蛋。
+menu	I want you to be the master.	我希望你當我的師父。
+menu	I would follow you to any battle.	無論什麼戰鬥我都跟著你。
+say	I understand you. I got into a fight when I first met master in Mora village.	我懂你的感受。\n我第一次在穆拉村遇到師父的時候，還跟他打了一架。
+say	[Gelkah]\nHe was almost crying when I first met him. It was difficult to pretend to lose to him. Please keep it a secret.	[伊甸園物流總監]\n我第一次見到他的時候，他都快哭了。\n要假裝輸給他還真難。請幫我保密喔。
+say	I'm not sure if I'm cut out for that job. Besides...	我不確定自己適不適合那份工作。而且……
+say	I am sorry to say this but I am the only pupil of master now and forever... He said ^FF0000I don't need an ugly female pupil^000000 but I still stick to him.	抱歉這麼說，但師父現在和以後都只會有我這個徒弟……\n他說^FF0000我才不需要醜女徒弟^000000，可是我還是黏著他。
+say	Oh no... Please don't do that. I am sorry please keep it as a secret to a master. I was careless.	喔不……請不要那樣。對不起，請對師父保密。是我太大意了。
+say	Good luck on the remained requests.	剩下的委託也祝你順利。
+say	Good luck on the remained request. ^FF0000Master says he has something to say to you.^000000	剩下的委託也祝你順利。^FF0000師父說他有話要跟你說。^000000
+say	I am sorry but I am a little bit busy. Can we talk later?	抱歉，我現在有點忙。晚點再聊好嗎？
+say	Did you bring the kindness pass?	你帶好運彩券來了嗎？
+menu	The ^FF0000kindness pass^000000?	^FF0000好運彩券^000000？
+menu	Exchange pass for prizes.	用彩券換獎品。
+say	[Gelkah]\nI know it sounds childish. Right? The shape is just like the card we used to play when we were kids.	[伊甸園物流總監]\n聽起來很幼稚對吧？\n它的形狀就跟我們小時候玩的尪仔標一樣。
+menu	A card? What is it?	尪仔標？那是什麼？
+menu	Uh, yeah those were fun...	呃，對啊，那很好玩……
+say	[Gelkah]\nI am sorry... It must be popular only in our village. Throw, heat and let it fly it.	[伊甸園物流總監]\n抱歉……那大概只在我們村子流行吧。\n丟出去、拍一拍，讓它翻過來。
+say	[Gelkah]\nAs you see, master made it himself and put his picture on it. He used to travel aroung for looking for the paper material to make the card.	[伊甸園物流總監]\n你看，這是師父親手做的，上面還印了他的照片。\n他以前常到處旅行，尋找做卡片的紙材。
+say	[Gelkah]\nIf they were not filed properly, the request of looking for a paper will be included to the request list.	[伊甸園物流總監]\n如果紙材沒整理好，尋找紙材的委託就會被加進委託清單裡。
+say	[Gelkah]\nHe is very kind even though he doesn't look like it. Master used it to give something to adventurers for their devotion.	[伊甸園物流總監]\n師父雖然看起來不像，但他人很好。\n他用這個來答謝冒險者的付出。
+say	[Gelkah]\nGive the story about adventure or trophy by using 1,10,20 and 30 cards.	[伊甸園物流總監]\n用1張、10張、20張或30張彩券，換冒險故事或戰利品吧。
+say	[Gelkah]\nIt will be agood experience if you listen to the story of adventurer. There are so much adventure that we heard from a master.	[伊甸園物流總監]\n聽聽冒險者的故事會是很好的經驗。\n我們從師父那裡聽過好多冒險故事。
+say	[Gelkah]\nIf you are matured enough not to need a request Make sure that you are not allowed to use a pass.	[伊甸園物流總監]\n如果你已經成熟到不需要委託了，\n要知道你就不能再用彩券囉。
+say	[Gelkah]\nHow do you want to use this pass?	[伊甸園物流總監]\n這張彩券你想怎麼用？
+menu	Exchange for prizes	換獎品
+menu	Listen to a story and get EXP	聽故事拿經驗值
+say	[Gelkah]\nYou can pick a trophy in this bag. Please do not be disappointed even if you picked up something you do not want. How many do you want to exchange?	[伊甸園物流總監]\n你可以從這個袋子裡抽一個戰利品。\n就算抽到不想要的東西也別失望喔。\n你要換幾次？
+menu	Exchange kindness ^FF00001^000000 pass	用^FF00001^000000張好運彩券兌換
+menu	Exchange kindness ^FF000010^000000 pass	用^FF000010^000000張好運彩券兌換
+say	[Gelkah]\nPlease give me a pass and put your hand in a bag to pick.	[伊甸園物流總監]\n請把彩券給我，然後把手伸進袋子裡抽。
+say	[Gelkah]\n^FF0000Kindness pass^000000 is insufficient.	[伊甸園物流總監]\n^FF0000好運彩券^000000不夠。
+say	browsing	翻找中
+say	You reach into the bag and grab ^0000FF{*} {*}^000000.	你把手伸進袋子裡，抽到了^0000FF{*}個{*}^000000。
+say	[Gelkah]\nMake good use of it.	[伊甸園物流總監]\n好好利用吧。
+say	[Gelkah]\nOk, I've got a story for you in exchange for the kindness pass.	[伊甸園物流總監]\n好，我用一個故事跟你換好運彩券。
+menu	Give ^FF000010^000000 kindness pass	交出^FF000010^000000張好運彩券
+menu	Give ^FF000020^000000 kindness pass	交出^FF000020^000000張好運彩券
+menu	Give ^FF000030^000000 kindness pass	交出^FF000030^000000張好運彩券
+say	You don't have enough kindness passes.	你的好運彩券不夠。
+say	Have you seen the sunken ship near Alberta?	你看過艾爾貝塔附近的沉船嗎？
+say	Master Rohter and I traveled deep into the ship and battled a monster known as ^FF0000Drake^000000. That day I was determined that I would be the best adventurer.	我和羅赫特師父深入那艘船，跟一隻叫^FF0000海盜之王^000000的魔物大戰了一場。\n那天我下定決心，要成為最強的冒險者。
+say	One time, master and I went to the cave west of Comodo and when we saw the Medusa monster...	有一次，我和師父去了克魔島西邊的洞穴，看到米杜沙那種魔物的時候……
+say	Oh boy the look on his face was priceless!	天啊，他那時候的表情真是太經典了！
+say	I once got lost in a maze north of Prontera. I thought I was going in circles forever until I finally made it out.	我曾經在普隆德拉北邊的迷宮裡迷路。\n我還以為會永遠在裡面繞圈圈，最後總算走出來了。
+say	Rumor has it that if you get lost in that maze you'll turn into one of the monsters there.	傳說在那座迷宮裡迷路的話，就會變成那裡的魔物。
+say	Once I found a secret route to get to Jawaii... It's only for couples but some of us know how to get there still.	有一次我發現了一條通往爪哇的祕密路線……\n那裡本來只有情侶能去，不過我們有些人還是知道怎麼過去。
+say	Kind of useless to be there without a partner but oh well.	沒有另一半的話去那裡也沒什麼意思就是了，算了。
+say	So one time, master was part of a guild called wing something... Chicken wing...?	有一次，師父加入了一個叫什麼翅膀的公會……雞翅膀……？
+say	It was a fun guild because no one took things seriously but master got tired of their laziness so he left.	那個公會很好玩，因為大家都不認真，\n可是師父受不了他們那麼懶散，就退出了。
+say	Have you been up to ^FF0000endless tower^000000? Master and I went there but only got to the 20th floor because his knee gave out while climbing...	你上過^FF0000魔物終結塔^000000嗎？\n我和師父去過，可是只爬到20樓，因為他爬到一半膝蓋撐不住了……
+say	^FF0000Endless tower^000000 is somewhere in the sea. You have to find a guy named Jansor or Jans-something in Alberta and he'll sail you there.	^FF0000魔物終結塔^000000在海上的某個地方。\n去艾爾貝塔找一個叫楊森還是楊什麼的人，他會開船載你過去。
+say	Master's guild was dismissed at the Ash Vacuum because their guild master went missing after a battle with some Cornus monsters.	師父的公會在灰燼真空解散了，\n因為他們的公會會長在跟一些獨角飛馬戰鬥後就失蹤了。
+say	[Gelkah]\nEver since then he started being mean to weaker adventurers...	[伊甸園物流總監]\n從那以後，他就開始對比較弱的冒險者很兇……
+say	[Gelkah]\nI don't think he ever saw that guild master again after that day.	[伊甸園物流總監]\n我想從那天起，他就再也沒見過那位公會會長了。
+say	[Gelkah]\nMaster started out as a popular support Monk at the Prontera monastery.	[伊甸園物流總監]\n師父一開始是普隆德拉修道院裡很受歡迎的支援型武道家。
+say	[Gelkah]\nBut he was also regarded as a troublemaker because of his competitive nature so he left.	[伊甸園物流總監]\n不過他好勝心很強，也被當成麻煩人物，所以就離開了。
+say	[Gelkah]\nPlease come back to me if you are received more kindness passes!	[伊甸園物流總監]\n拿到更多好運彩券的話，再來找我吧！
+say	{*}! You did a good job! There are more requests but reserve them for the other adventurers.	{*}！你做得很好！\n還有其他委託，不過就留給其他冒險者吧。
+say	I do not think you are suitable to the request I can give. Please find other adventures.	我覺得你不適合我能給的委託。請去找別的冒險吧。
+menu	Accept the request.	接受委託。
+say	[Gelkah]\nPlease inform me when you've cleared the request.	[伊甸園物流總監]\n完成委託後請通知我。
+say	[Gelkah]\nThe journey to the lowest floor of Glastheim is a long trip but it can be fun if you go with a party.	[伊甸園物流總監]\n前往克雷斯特漢姆古城最底層是一趟漫長的旅程，\n不過跟隊伍一起去的話會很好玩。
+say	[Gelkah]\nYou completed the request\n^FF0000{*} Hunting^000000.\nI will mark you down as having completed this request.	[伊甸園物流總監]\n你完成了委託\n^FF0000{*}討伐^000000。\n我會把你記錄為已完成這件委託。
+say	[Rohtert]	[羅赫特]
+say	You are not even a member of Eden Group. What are you doing here?\nI'm only dealing with base level ^FF0000100 - 110^000000 adventurers.	你連伊甸園的成員都不是，在這裡做什麼？\n我只跟基本等級^FF0000100～110^000000的冒險者打交道。
+say	Such a novice... go and train yourself more. What? Don't like the way I talk? Then get stronger.	真是個菜鳥……去多練練吧。\n什麼？不喜歡我講話的方式？那就變強啊。
+say	You are a little bit too mature of an adventurer. You have no business with me. Just leave. My business is with new third class adventurers up to level 110.	你這個冒險者有點太老練了，跟我沒什麼好談的，走吧。\n我只跟110級以下、剛轉三轉的冒險者打交道。
+say	Yeah waddya want from me kid? You think I'm just gonna say ok I'll be your master and teach you everything I know?	對啦，小鬼，你想要我幹嘛？\n你以為我會說「好，我當你師父，把我會的全部教給你」嗎？
+say	[Rohtert]\nI'm not a charity so get lost.	[羅赫特]\n我又不是做慈善的，滾吧。
+say	You a new adventurer?	你是新來的冒險者？
+say	[Rohtert]\nThere are so much things to do and you're wasting your time with me. Talk to Gelkah she's more chatty than I'll ever be to you.	[羅赫特]\n要做的事那麼多，你還在我這裡浪費時間。\n去找物流總監吧，她比我愛聊多了。
+say	[Rohtert]\nYou seem brave enough to be a good adventurer but you're nothing but a Novice in my eyes.	[羅赫特]\n你看起來夠勇敢，可以成為好冒險者，\n不過在我眼裡你只是個初學者。
+say	I used to an adventurer for the Eden Group just like you but of course I was the best.	我以前也跟你一樣是伊甸園的冒險者，不過我當然是最強的。
+say	[Rohtert]\nI guess I'm retired now because my adventuring skills are just too good to compete with all you kids.	[羅赫特]\n我大概算是退休了吧，\n因為我的冒險本事太強了，跟你們這些小鬼比根本不公平。
+say	Anyway, I'm doing this a favor to the Eden Group.	總之，我這是在幫伊甸園一個忙。
+say	[Rohtert]\nI am looking for someone who regards friendship or loyalty like a Spoon Stub.	[羅赫特]\n我在找一個把友情和忠誠看得跟老舊湯匙一樣的人。
+menu	A Spoon what?	老舊什麼？
+menu	You're a bad person.	你是個壞人。
+say	[Rohtert]\nYou know? A Spoon Stub. Zombie Prisoners drop them and they seem like they're usefull but really they're kinda worthless.	[羅赫特]\n你知道吧？老舊湯匙。\n腐屍戰俘會掉的那個，看起來好像有用，其實根本沒什麼價值。
+say	[Rohtert]\nAnyway, I guess you seem like the loyal type... sort of...	[羅赫特]\n總之，我猜你看起來算是忠誠的那種……大概吧……
+say	[Rohtert]\nThat makes me feel weird. That is not bad but I guess I'm bad and I don't care.	[羅赫特]\n這讓我感覺怪怪的。\n這不是壞事，不過我大概是個壞人，而且我不在乎。
+say	[Rohtert]\nRemember to stay brave you silly adventurer.	[羅赫特]\n記得保持勇敢啊，你這傻冒險者。
+say	Okay ! You are doing the best that you can do.	好！你正在盡你所能。
+say	[Rohtert]\nI am afraid if you are becoming like Gelkah. She's like a lost puppy. Don't be like her. Okay?	[羅赫特]\n我怕你變得跟物流總監一樣。\n她就像隻迷路的小狗。別學她，懂嗎？
+say	You busy looking all around.	你到處東張西望，很忙嘛。
+say	I am done with my business.\nI am responsible for clearing documents. I hate doing this stuff.	我的事辦完了。\n我負責處理文件，我最討厭做這種事了。
+say	[Rohtert]\nI guess I should talk to him one more time... Come back tomorrow!	[羅赫特]\n我看我應該再跟他談一次……明天再來吧！
+say	Oh, how long has it been?	喔，多久沒見啦？
+say	White is a paper and black is a letters. I hate public documents. But, I have to do this so I am busy for a while.	白的是紙，黑的是字。我最討厭公文了。\n可是我又非做不可，所以會忙上一陣子。
+say	I know that hunting the Tens Drillion can't be too difficult for you.	我知道討伐三腳狂師獸對你來說不會太難。
+say	Good ! You are becoming a good adventurer! Do your best!	很好！你越來越像個好冒險者了！加油！
+say	Tens Drillion I think we should teach it more lessons to show it who's boss!	三腳狂師獸啊，我想我們應該再多教訓牠幾次，讓牠知道誰才是老大！
+menu	Lets give a good lesson for sure.	當然要好好教訓牠。
+menu	I think once is enough.	我覺得一次就夠了。
+say	[Rohtert]\nIt is fine there are still many adventurers that can do this.	[羅赫特]\n沒關係，還有很多冒險者可以做這件事。
+say	[Rohtert]\nIt is not because I am coward.	[羅赫特]\n這可不是因為我膽小。
+say	[Rohtert]\nGood luck. Make sure you finish it off this time. Hah hah!	[羅赫特]\n祝你好運。這次一定要把牠解決掉。哈哈！
+say	You still there novice? If you can't handle this by yourself then ask your friends because this is not the easiest thing to do.	你還在啊，菜鳥？\n一個人應付不來的話就找朋友幫忙，這可不是件簡單的事。
+say	Oh you're back safely!\nI guess you're not a scrub like I thought you were.	喔，你平安回來啦！\n看來你沒有我想的那麼遜嘛。
+say	Do you mind doing a simple errand?	幫我跑個簡單的腿，可以嗎？
+menu	No I don't mind!	可以，沒問題！
+menu	Simple errands are for simpletons.	簡單的跑腿是給頭腦簡單的人做的。
+say	[Rohtert]\nYou are a strange adventurer...	[羅赫特]\n你真是個奇怪的冒險者……
+say	[Rohtert]\nOne fine windy day, I was collecting flowers in west south of the Midgard Allied Forces Post to fulfill an Eden Group request.	[羅赫特]\n在一個風很大的晴天，\n我為了完成伊甸園的委託，在米德加爾特聯盟營區西南邊採花。
+say	[Rohtert]\nThen that one suddenly showed up.	[羅赫特]\n結果那傢伙突然冒了出來。
+menu	One what?	哪傢伙？
+say	[Rohtert]\nIt was a ^FF0000Tens Drillion.^000000	[羅赫特]\n是一隻^FF0000三腳狂師獸。^000000
+say	[^FF0000Gelkah^000000]\nOops! Its actually ^FF0000Tendrilion^000000!! Master!	[^FF0000伊甸園物流總監^000000]\n哎呀！其實是^FF0000三角狂獅獸^000000啦！！師父！
+say	[Rohtert]\nYeah yeah potato po-tah-toh!	[羅赫特]\n好啦好啦，差不多啦！
+say	[^FF0000Gelkah^000000]\n......	[^FF0000伊甸園物流總監^000000]\n……
+say	[Rohtert]\nWe realized when we faced the eyes of the beast that it looked like a lion but it isn't any normal animal.	[羅赫特]\n我們跟那頭野獸對上眼的時候才發現，\n牠長得像獅子，但絕對不是普通的動物。
+say	[Rohtert]\n^8008F8I knew that it was kill or be killed.^000000	[羅赫特]\n^8008F8我知道那是一場不是你死就是我亡的戰鬥。^000000
+say	[Rohtert]\nOf course I beat that beast easily! It was easier than taking candy from a Poring.	[羅赫特]\n當然，我輕輕鬆鬆就打倒那頭野獸了！\n比從波利手上搶糖果還簡單。
+say	[Rohtert]\nBut to my surprise, the beast got back up. I was forced to beat it down 12 more times before it stayed down. This was not a normal Tens Drillion.	[羅赫特]\n可是讓我吃驚的是，那頭野獸又站了起來。\n我又把牠打倒了12次，牠才終於起不來。\n那可不是普通的三腳狂師獸。
+say	[Rohtert]\nI heard it is still wandering place to palce but I am kind of busy now.	[羅赫特]\n聽說牠還在到處遊蕩，不過我現在有點忙。
+say	[Rohtert]\nI want you to take care of it. For me it was fine to be there alone. But for you.. I recommend you to bring more adventurers.	[羅赫特]\n我要你去收拾牠。\n我一個人去是沒問題，可是你的話……我建議你多帶幾個冒險者。
+menu	You sure you did this yourself?	你確定那是你自己一個人打的？
+say	[Rohtert]\nThe fact that I am strong is more important than the number. Just go there and take the beast out.	[羅赫特]\n我很強這件事比人數重要多了。\n你就去把那頭野獸解決掉吧。
+say	[Rohtert]\nYou'll find it west of the Midgard Allied Forces Post at the Ash Vacuum.	[羅赫特]\n牠在灰燼真空的米德加爾特聯盟營區西邊。
+menu	I guess I have no choice.	看來我別無選擇了。
+say	[Rohtert]\nYou still there novice? If you can not handle by yourself then ask to your friends because it is not easy one.	[羅赫特]\n你還在啊，菜鳥？\n一個人應付不來的話就找朋友幫忙，這可不簡單。
+say	[^FF0000Gelkah^000000]\n.......{*} wait...	[^FF0000伊甸園物流總監^000000]\n…………{*}，等一下……
+say	[^FF0000Gelkah^000000]\nIf you find it don't be scared. Master did not have to fight the Tendrilion 12 times.	[^FF0000伊甸園物流總監^000000]\n找到牠的時候別害怕。\n師父根本沒有跟三角狂獅獸打12次。
+say	[^FF0000Gelkah^000000]\nIn fact, master was so drunk he barely remembers the thing.	[^FF0000伊甸園物流總監^000000]\n其實師父那時候醉得一塌糊塗，幾乎不記得那隻東西了。
+say	[^FF0000Gelkah^000000]\nI just left it alone because it was a little bit cute that a master was fighting with one Tendrilion. Now its becoming a problem.	[^FF0000伊甸園物流總監^000000]\n我覺得師父跟一隻三角狂獅獸打來打去有點可愛，就沒管牠。\n結果現在變成麻煩了。
+say	[^FF0000Gelkah^000000]\nPlease come back after clearing one Tendrilion. Oh and please keep this a secret from master.	[^FF0000伊甸園物流總監^000000]\n解決一隻三角狂獅獸之後請回來找我。\n喔，還有請對師父保密喔。

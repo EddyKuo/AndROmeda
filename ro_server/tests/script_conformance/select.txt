@@ -1,0 +1,12 @@
+//! command: select, @menu
+//! forms: .@i = select("a:b:c"); the result and @menu
+//! npc: c_select
+//! choices: 2
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena); ends with close so the dialog is closed with its own button.
+prontera,152,196,4	script	c_select	86,{
+	mes "[c_select]";
+	.@i = select("one:two:three");
+	mes "picked " + .@i + " menu " + @menu;
+	close;
+}

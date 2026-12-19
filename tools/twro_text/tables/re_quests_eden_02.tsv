@@ -1,0 +1,707 @@
+# source: rathena/npc/re/quests/eden/eden_111_120.txt
+# source: rathena/npc/re/quests/eden/eden_121_130.txt
+# source: rathena/npc/re/quests/eden/eden_131_140.txt
+# source: rathena/npc/re/quests/eden/eden_common.txt
+say	[Mingmin]	[明明]
+say	A stranger. This place is supposed to be for Eden Group Members only.\nI'm in need base level ^FF0000111 - 120^000000 adventurers to help my research.	陌生人啊。這裡照理說只有伊甸園成員才能進來。\n我正在找基本等級 ^FF0000111～120^000000 的冒險家協助我的研究。
+say	[Mingmin]\n(Wow...)	[明明]\n（哇……）
+say	The Geneticist is muttering to herself.	這位基因學者正在自言自語。
+say	[Mingmin]\n......	[明明]\n……
+say	[Mingmin]\n^0000ffA question: Art thou my servant?^000000	[明明]\n^0000ff問汝一句：汝可是吾之僕人？^000000
+say	[{*}]\n(What's this lady talking about?)	[{*}]\n（這位小姐在說什麼啊？）
+say	[Mingmin]\nAnswer me!\nArt thou my servant?	[明明]\n回答我！\n汝可是吾之僕人？
+menu	I am not.	我不是。
+menu	You be trippin'?	妳是在嗨什麼？
+say	[Mingmin]\nThou art not? Splendid...because I deigned that any servant of mine would have more dignity.	[明明]\n汝不是？甚好……吾之僕人理應更有威嚴才是。
+say	[Mingmin]\nWell, non-servant...What are you looking for here?	[明明]\n那麼，非僕人……汝來此尋找何物？
+menu	Quests! Who are you?	找任務！妳是誰？
+say	[Mingmin]\nThat is acceptable, I hope ye find what ye seek.	[明明]\n那就好，願汝能找到所尋之物。
+say	[Mingmin]\nOh me? I am ^E51BD8Busaner Mingmin^000000 and I'm researching monsters by request of the Eden Group.	[明明]\n我嗎？我是 ^E51BD8布薩納．明明^000000，受伊甸園之託在研究魔物。
+say	[Mingmin]\nI used to collect fungus and mold alone at my mountain lab. Since then, I joined a group looking for new monsters...	[明明]\n我以前一個人在山上的研究室收集菌類和黴菌。後來才加入一個尋找新魔物的團體……
+say	[Mingmin]\nWith all my experience, they actually made me a professor here at the Eden Group.	[明明]\n憑著我的經驗，他們竟然讓我在伊甸園當上了教授。
+say	[Mingmin]\nAnyways, there is a pressing task I must complete, please excuse me for a moment.	[明明]\n總之，我有件急事得先處理，失陪一下。
+say	^0C0CF2Pop quiz hot shot: Art thou my servant?^000000	^0C0CF2隨堂小考，高手：汝可是吾之僕人？^000000
+menu	No~ I'm	不是～我是
+menu	remember?	，記得嗎？
+say	[Mingmin]\nOh I have met you before, living in a house full of fungus seems to cause memory loss.	[明明]\n喔，我們見過面嘛。住在滿是菌類的屋子裡，好像會讓人失憶。
+say	[Mingmin]\nWho were you again?	[明明]\n汝剛才說汝是誰來著？
+menu	Eden Group requests and research	伊甸園的委託與研究
+say	[Mingmin]\nAh, that I do remember.	[明明]\n啊，這個我倒是記得。
+say	[Mingmin]\nI am collecting information on the flora and fauna of Midgard for the Eden Group.	[明明]\n我在替伊甸園收集米德加茲各地動植物的資料。
+say	[Mingmin]\nThe intention is to scientifically catalog and itemize the dangers of the world. I do not like this idea personally.	[明明]\n目的是用科學方法把世界上的危險分門別類記錄下來。我個人並不喜歡這個主意。
+say	[Mingmin]\nTheory will only take you so far in this world.	[明明]\n在這個世界上，光靠理論是走不遠的。
+say	[Mingmin]\nMorever, an adventurer who travelled outside of Rune-Midgarts should be experienced enough to know themselves.	[明明]\n況且，到過盧恩-米德加茲王國以外的冒險家，經驗應該足以了解自己才對。
+say	[Mingmin]\nThis is ^ff0000my opinion^000000 only so do not concern thyself.	[明明]\n這只是 ^ff0000我個人的看法^000000，汝不必放在心上。
+say	[Mingmin]\nWell, after all this talking I need to take a rest. My feet are rather tired.	[明明]\n好了，說了這麼多我得休息一下，腳有點累了。
+say	Oh, {*} its you... it is good you have ed, I was bored.	喔，{*}，是汝啊……汝來得正好，我正無聊呢。
+say	[Mingmin]\nWhere was I? I just finished talking about the Eden Group's duty to protect others from danger.	[明明]\n剛才說到哪了？我剛講完伊甸園保護大家免於危險的職責。
+say	[Mingmin]\nTo protect more people, I think they need adventurers who have experienced things first-hand.	[明明]\n要保護更多人，我認為他們需要親身經歷過的冒險家。
+say	[Mingmin]\nSo we need those brave or foolhardy enough to venture out to gather info in the field.	[明明]\n所以我們需要夠勇敢、或者說夠魯莽的人，到野外去收集情報。
+menu	Sounds dangerous... when can I start?	聽起來很危險……我什麼時候可以開始？
+say	[Mingmin]\nTalk to me in a second and we'll get going.	[明明]\n等一下再跟我說話，我們就出發。
+say	Question {*}! I was practising because new servant is coming soon.	問汝一句，{*}！新僕人快來了，我正在練習呢。
+menu	Waddya mean new servant?	什麼叫新僕人？
+say	[Mingmin]\nOh...sorry, I meant squire...\nI mean adventurer...	[明明]\n喔……抱歉，我是說隨從……\n我是說冒險家……
+say	[Mingmin]\nSorry, the fungus in my home has been getting quite rampant.	[明明]\n抱歉，我家裡的菌類最近長得太猖狂了。
+say	[Mingmin]\nI found Rohtert is working here when I arrived with a request from Eden Group.	[明明]\n我帶著伊甸園的委託來到這裡時，才發現羅赫特在這裡工作。
+say	[Mingmin]\nThou has met him prior to now? I do have a history with him.	[明明]\n汝之前見過他了嗎？我跟他有些淵源。
+say	[Mingmin]\nThe guy with white hair by the entrance. You should drop by if you are interested, he is managing level 100-110 adventurers.	[明明]\n就是入口旁那個白頭髮的傢伙。有興趣的話可以去找他，他負責等級 100～110 的冒險家。
+say	[Mingmin]\nAnyways, he had been working here so he knows better than me. I just came by to get advice.	[明明]\n總之，他在這裡工作比較久，懂得比我多。我只是來請教他的。
+say	[Mingmin]\nThat was not that difficult so..	[明明]\n其實也沒那麼難啦，所以……
+say	[Mingmin]\nSilly adventurers are going to come and ask me, ^ff0000'My queen, treat me like a naughty servant!'^000000	[明明]\n那些傻冒險家會跑來求我說：^ff0000「女王大人，請把我當成不乖的僕人吧！」^000000
+menu	......Uh......	……呃……
+say	[Mingmin]\n For some reason there aren't many people lining up to assist me yet.	[明明]\n不知為何，到現在還沒什麼人排隊來幫我。
+say	[Mingmin]\nI think it requires ^ff0000bravery^000000 to take a new request.	[明明]\n我想，接新的委託需要 ^ff0000勇氣^000000 吧。
+say	[Mingmin]\nEnough dilly-dallying, I want to make a contract with someone who really craves adventure.	[明明]\n別再磨蹭了，我想跟真正渴望冒險的人簽約。
+say	[Mingmin]\nMaybe {*} I'll let you be my servant if you are interested in doing this Eden Group request for my research.	[明明]\n{*}，如果汝有興趣替我的研究接下這份伊甸園委託，或許我會讓汝當我的僕人。
+say	Welcome! {*}...	歡迎！{*}……
+say	Hello {*}.	你好，{*}。
+menu	Request to research monsters	魔物研究委託
+menu	Make small-talk	閒聊
+say	I think I already told you that I am looking for an adventurer with more experience for my monster research. 	我應該說過了，我在找更有經驗的冒險家來協助魔物研究。
+say	[Mingmin]\nIt is because this mission has very dangerous requests.	[明明]\n因為這個任務的委託都非常危險。
+say	[Mingmin]\nLets see. If you can handle all requests from rohtert standing there, then I will reconsider.	[明明]\n這樣吧，如果汝能完成站在那邊的羅赫特所有的委託，我就再考慮看看。
+say	[Mingmin]\nI will reconsider if you turn to base level 111.	[明明]\n等汝到了基本等級 111，我再考慮看看。
+say	Oh, you want to help me with my research?	喔，汝想幫我做研究？
+say	She seems to be waiting for a ^FF0000special signal.^000000 What do you want to do?	她似乎在等待某種 ^FF0000特別的暗號^000000。你要怎麼做？
+menu	Make a heart with two hands.	用雙手比愛心。
+menu	Dance around like a crazy person	像瘋子一樣亂跳舞
+menu	Wink at her	對她眨眼
+menu	Whistle at her.	對她吹口哨。
+say	[Mingmin]\nWhat's that for?	[明明]\n那是在幹嘛？
+say	Hmm, she didn't go for that.	嗯，她不吃這套。
+say	[Mingmin]\nThis signal!?	[明明]\n這個暗號！？
+say	[Mingmin]\n^FF0000..................now?^000000	[明明]\n^FF0000……………………現在嗎？^000000
+menu	Say nothing and nod...	不說話，點點頭……
+say	[Mingmin]\nQuestion...! Art thou my servant?	[明明]\n問汝一句……！汝可是吾之僕人？
+menu	Yes, my leige...	是的，我的主人……
+say	[Mingmin]\n............	[明明]\n…………
+say	[Mingmin]\nWell, that's all settled then! Thou shalt signeth this form.	[明明]\n好，那就這麼說定了！汝須在這份文件上簽名。
+say	[Contract]\nA - adventurer shall not talk back to Busaner Mingmin and will not complain under any circumstance.	[契約書]\n甲、冒險家不得頂撞布薩納．明明，無論任何情況都不得抱怨。
+say	[Contract]\nB - adventurer shall proceed to complete the request for Busaner Mingmin as quick as humanly possible.	[契約書]\n乙、冒險家須以人類所能的最快速度，完成布薩納．明明的委託。
+say	[Contract]\nC -This contract is terminated on the day that a request of the adventurer is completed.	[契約書]\n丙、本契約於冒險家完成委託當日終止。
+say	[Contract]\nD - this contract shall be confidential except between the adventurer and Mingmin under ^FF0000penalty of death.^000000	[契約書]\n丁、本契約內容僅限冒險家與明明知悉，違者 ^FF0000處以死刑。^000000
+say	[Mingmin]\nDon't worry too much. The Unions require it you know. Just sign on the line that is dotted.	[明明]\n別太擔心，這是公會規定的，汝懂的。只要在虛線上簽名就好。
+menu	Sign the contract.	簽下契約。
+menu	Take time to think.	再考慮一下。
+say	[Mingmin]\nYou can take your time....	[明明]\n汝慢慢考慮吧……
+say	[Mingmin]\nDid you sign it?	[明明]\n簽好了嗎？
+say	[Mingmin]\nHaha! I feel much better now.	[明明]\n哈哈！我心情好多了。
+say	[Mingmin]\nThank you for accepting the strange contract. Looking forward to working with thee.	[明明]\n謝謝汝願意接下這份奇怪的契約。今後請多指教。
+say	[Mingmin]\nI was careful for public requests because I have to be polite to adventurers.	[明明]\n公開委託時我很小心，因為對冒險家得有禮貌。
+say	[Mingmin]\nI tried to be poilte . But it just doesn't suit my personality.	[明明]\n我試著客氣一點，但實在不合我的個性。
+say	[Mingmin]\nThou shouldst be more careful...Did you notice something about the pen you signed with? There were ^FF0000orange shiitake mushroom spores^000000 on it.	[明明]\n汝應該更小心才對……有沒有注意到汝簽名用的那支筆？上面沾了 ^FF0000橘色香菇孢子^000000 喔。
+say	[Mingmin]\nIf the spores get in your bloodstream, you might grow mushrooms inside of your own body.	[明明]\n孢子要是跑進血液裡，汝的身體裡可能會長出香菇來。
+say	[Mingmin]\nIt takes quite a long time so do thine best. I might give you the antidote if you do well.	[明明]\n這要花很長的時間，汝就盡力吧。表現好的話，我也許會給汝解藥。
+say	[Mingmin]\nAll right we became quite familiar now. So. Shall we get start to work?	[明明]\n好了，我們現在也算熟了。那麼，開始工作吧？
+say	We need some more information on the following monsters. Choose.	我們還需要以下魔物的更多資料。選一個吧。
+menu	Glastheim related requests	克雷斯特漢姆古城相關委託
+menu	Thanatos tower related requests	達納托斯塔相關委託
+menu	Ash Vacuum related requests	灰燼真空相關委託
+menu	Mingmin's personal request	明明的私人委託
+say	I heard something is going on in Glastheim. Monsters are afoot.	聽說克雷斯特漢姆古城出了些狀況，魔物正蠢蠢欲動。
+menu	Raydric Research	幽靈劍士研究
+menu	Khalitzberg Research	卡利斯格研究
+menu	Wanderer Research	邪骸浪人研究
+say	Raydric's research is going well. It is better off having more samples to research.!	幽靈劍士的研究進行得很順利。樣本越多越好！
+say	You can find Raydric in the west entrance or on the 2nd floor of Glastheim.	幽靈劍士在克雷斯特漢姆古城的西側入口或 2 樓都找得到。
+say	[Mingmin]\nI need information and document no matter what happens. Come back to me after dealing with ^FF000030 Raydric^000000's.	[明明]\n不管發生什麼事，我都需要情報和文件。解決 ^FF000030 隻幽靈劍士^000000 後再回來找我。
+say	[Mingmin]\nThe experience you learn by fighting with monsters will be a good record for the research!	[明明]\n汝與魔物戰鬥得到的經驗，會成為很好的研究紀錄！
+say	How do you feel dealing with tough monsters? Good documents and good experience to you as well.	對付強悍魔物的感覺如何？對汝來說也是很好的紀錄和經驗吧。
+say	Something is happening in Glastheim. And that clue is in Raydrics that is information I have.	克雷斯特漢姆古城正在發生某些事。據我掌握的情報，線索就在幽靈劍士身上。
+menu	Take the request.	接下委託。
+say	[Mingmin]\nPlease come back to me after dealing with the monsters. I need all your stories for documentation.	[明明]\n解決魔物之後請回來找我。我需要汝所有的經歷來做紀錄。
+say	Khalitzburg's research is going well. It is better off having more samples to research!	卡利斯格的研究進行得很順利。樣本越多越好！
+say	Khalitzburg will be found in west entrance of Glastheim.	卡利斯格在克雷斯特漢姆古城的西側入口找得到。
+say	[Mingmin]\nI need information and document no matter what happens. Come back to me after dealing with ^FF000030 Khalitzburg's^000000	[明明]\n不管發生什麼事，我都需要情報和文件。解決 ^FF000030 隻卡利斯格^000000 後再回來找我。
+say	How do you feel of dealing with tough monsters? Good documents and good experience to you as well.	對付強悍魔物的感覺如何？對汝來說也是很好的紀錄和經驗吧。
+say	Maybe Khalitzburg is linked to what is happening in glastheim so lets research it.	卡利斯格說不定和克雷斯特漢姆古城發生的事有關，我們來研究看看吧。
+say	[Mingmin]\nPlease tell me the story after dealing with them one by one. They will be important documents...	[明明]\n每解決一隻，就請把經過告訴我。那些都會是重要的文件……
+say	Wanderer's research is going well. It is better off having more samples to research!	邪骸浪人的研究進行得很順利。樣本越多越好！
+say	Wanderer will be found if you enter from the north entrance and go to big entrance in the middle of the road in Glastheim.	在克雷斯特漢姆古城從北側入口進去，走到路中間的大門口，就能找到邪骸浪人。
+say	[Mingmin]\nI need information and documents no matter what happens. How about dealing with ^FF000030 Wanderers^000000.	[明明]\n不管發生什麼事，我都需要情報和文件。去解決 ^FF000030 隻邪骸浪人^000000 如何？
+say	Wanderer is the representative of Glastheim. It is dangerous but cool!	邪骸浪人是克雷斯特漢姆古城的代表魔物，危險歸危險，但很帥！
+say	[Mingmin]\nIt will be a good research. Come back after dealing with ^FF000030 Wanderers^000000.	[明明]\n這會是很好的研究。解決 ^FF000030 隻邪骸浪人^000000 後再回來吧。
+say	We need to research monsters in Thanatos tower.	我們需要研究達納托斯塔的魔物。
+menu	Ancient Mimic research	狂暴邪惡箱研究
+menu	Deathword research	死亡魔書研究
+menu	Owl Baron research	鴞裊男爵研究
+menu	Bloody Page research	血跡書頁研究
+say	Ancient mimic research is going well. It is better off having more samples for the research!	狂暴邪惡箱的研究進行得很順利。樣本越多越好！
+say	It is not far if you move from Juno or Hugel to Thanatos or Abyss lake.	從朱諾或毀葛前往達納托斯塔或深淵湖水，路程並不遠。
+say	[Mingmin]\nDo not complain! It will be a good experience for you!	[明明]\n不准抱怨！這對汝來說會是很好的經驗！
+say	[Mingmin]\nThe experience you learn by fighting with monsters will be a good record to research!	[明明]\n汝與魔物戰鬥得到的經驗，會成為很好的研究紀錄！
+say	You did good work today!	汝今天表現得很好！
+say	You will see them often at thanatos tower or abyss lake. They are not generous with their drops but that is not important to finishing this request.	在達納托斯塔或深淵湖水常會看到牠們。牠們掉的東西不怎麼大方，不過那跟完成這份委託無關。
+say	[Mingmin]\nI can not find any connection in two areas but they keep coming up so it is worth researching. Come back after taking care of ^FF000030 ancient mimic^000000.	[明明]\n我找不出這兩個地方有什麼關聯，但牠們一直出現，值得研究。解決 ^FF000030 隻狂暴邪惡箱^000000 後再回來吧。
+say	[Mingmin]\nIf you possibly get a good drop from them, you know right? Do not forget about me!	[明明]\n萬一汝從牠們身上拿到好東西，汝懂的吧？可別忘了我！
+say	Deathword's research is going well. It is better off having more samples for the research!	死亡魔書的研究進行得很順利。樣本越多越好！
+say	Thanatos tower will be more dangerous than you thought. You might want to organize a party before going there.	達納托斯塔會比汝想像的更危險。去之前最好先組個隊伍。
+say	[Mingmin]\nI want to research this so take this request please!	[明明]\n我很想研究這個，請接下這份委託吧！
+say	[Mingmin]\nI will give you a reward...	[明明]\n我會給汝報酬的……
+say	Thank you so much. This will be great research.	太感謝了。這會是很棒的研究。
+say	That is the reason why I chose Thanatos tower to research. Do not be surprised. This one is an old book that became a monster!	這就是我選擇研究達納托斯塔的原因。別驚訝，這東西是一本變成魔物的古書！
+say	[Mingmin]\nI want to research the background of those creatures. Please check ^FF000030 Deathwords^000000.	[明明]\n我想研究那些生物的來歷。請去調查 ^FF000030 隻死亡魔書^000000。
+say	[Mingmin]\nPlease take care of them one by one. Those books contain precious history of Midgard so I want to research them.	[明明]\n請一隻一隻解決牠們。那些書記載著米德加茲珍貴的歷史，所以我想研究。
+say	Owl Baron's research is going well. It is better off having more samples for the research!	鴞裊男爵的研究進行得很順利。樣本越多越好！
+say	You can meet it if you climb the tower according to the rumors. For me, well I've never been up there.	據傳聞，爬上塔就能遇到牠。至於我嘛，我從來沒上去過。
+say	[Mingmin]\nThe guy with blue hat went to the top but I didn't bother to follow.	[明明]\n那個戴藍帽子的傢伙爬到頂樓去了，不過我懶得跟上去。
+say	[Mingmin]\nAnyways, There will be enough reward for sure.	[明明]\n總之，報酬一定夠的。
+say	Safely back!? Eden Group will be happy.	平安回來了！？伊甸園會很高興的。
+say	Personally I have no interest in this monster but it was requested from the Eden Group.	我個人對這種魔物沒興趣，但這是伊甸園的委託。
+say	[Mingmin]\nPlease take care of ^FF000020 Owl Barons^000000. It will help other adventurers to explore Thanatos tower.	[明明]\n請解決 ^FF000020 隻鴞裊男爵^000000。這能幫助其他冒險家探索達納托斯塔。
+say	[Mingmin]\nIt does not mean I am not going to research them. The more documents the better research.	[明明]\n這不代表我不研究牠們。文件越多，研究就越好。
+say	I like old books! Okay I need to analyze this. Bloody Pages! Please bring more tomorrow or the day after tomorrow. Anytime!	我喜歡古書！好，我得來分析一下。血跡書頁！明天或後天請再多帶一些來，什麼時候都行！
+say	Wow. It is so curious. It is exciting!	哇，真是太奇妙了。好興奮！
+say	3rd floor of thanatos has Deathword monsers that drop these bloody pages.	達納托斯塔 3 樓的死亡魔書會掉落血跡書頁。
+say	[Mingmin]\nI think if thou shalt collect 20 of these it should be enough for my research. It's barbaric, but it is a job!	[明明]\n我想汝若能收集 20 張，研究就夠用了。雖然有點野蠻，但工作就是工作！
+say	[Mingmin]\nThere will be enough reward for sure.	[明明]\n報酬一定夠的。
+say	The fact that I decided to travel to Thanatos has the reason. Haha, I heard that I can get Bloody Pages from Deathword monsters.	我決定到達納托斯塔來是有原因的。哈哈，聽說可以從死亡魔書身上拿到血跡書頁。
+say	[Mingmin]\nI know they're gross and bloody but just imagine the centuries of stories preserved in those pages...	[明明]\n我知道那些東西又噁心又沾滿血，但想想看，那些書頁裡保存了好幾世紀的故事……
+say	[Mingmin]\nCan you please get me 20 ^FF0000Bloody Pages^000000? I will be happy if there is one useful bookshelf we can use when you bring them back.	[明明]\n可以幫我帶 20 張 ^FF0000血跡書頁^000000 來嗎？汝帶回來時，要是能湊成一座有用的書架，我會很高興的。
+say	[Mingmin]\nPlease, I really want to research this.	[明明]\n拜託，我真的很想研究這個。
+say	The research for Ash Vacuum is just beginning. So there are still many thing to study!	灰燼真空的研究才剛起步，還有很多東西要研究！
+menu	Dark Pinguicula research	黑暗捕蟲堇妖研究
+menu	Nepenthes research	豬籠草研究
+menu	Naga research	那迦研究
+menu	Centipede Larva research	變異蜈蚣幼蟲研究
+menu	Cornus research	獨角飛馬研究
+menu	We know the magic power of the horn we saw that day.	我們知道那天看到的角擁有魔力。
+say	Pinguicula dark's research is ongoing. Please come back to me next time.!	黑暗捕蟲堇妖的研究還在進行中，下次再來找我吧！
+say	I think this research is easy. They are not too dangerous from the initial reports I've received.	我想這個研究很簡單。根據我收到的初步報告，牠們沒那麼危險。
+say	[Mingmin]\nIt is north west from the Allied Forces Camp. It is not that far so hurry up.	[明明]\n在米德加爾特聯盟營區的西北方。沒那麼遠，快去吧。
+say	Good job! keep helping my research. I still have so much to do.	做得好！繼續協助我的研究吧，我還有好多事要做。
+say	It is the monster living northwest of the Allied Forces Camp. I am not interested in going myself but the request was already paid for and I may as well research them.	那是住在米德加爾特聯盟營區西北方的魔物。我沒興趣親自去，不過委託費已經付了，乾脆研究一下。
+say	[Mingmin]\nHunt ^FF000030 Dark Pinguicula^000000. Battling it will provide some good research materials.	[明明]\n去獵殺 ^FF000030 隻黑暗捕蟲堇妖^000000。與牠戰鬥能取得不錯的研究資料。
+say	[Mingmin]\nBe careful and safe.	[明明]\n小心安全。
+say	Nepenthes's research is still ongoing. Please come back to me next time!	豬籠草的研究還在進行中，下次再來找我吧！
+say	It could be a simple request or tough request. Try to find friends if you are in trouble. That is adventure too!	這可能是簡單的委託，也可能很難。遇到麻煩就找朋友幫忙吧，那也是冒險的一部分！
+say	[Mingmin]\nIt is east of the Allied Forces Camp. It is not that far so hurry up.	[明明]\n在米德加爾特聯盟營區的東邊。沒那麼遠，快去吧。
+say	Good job! Keep assisting with my research. I still have so much to do.	做得好！繼續協助我的研究吧，我還有好多事要做。
+say	Do you know the monster name as mandragora? There is similar monster to the east of the expedition station. I am sure it will be related for researching monsters.	汝知道有種叫曼陀羅魔花的魔物嗎？遠征隊營區東邊也有類似的魔物。我相信這和魔物研究一定有關。
+say	[Mingmin]\nWhy don't you hunt 30 ^FF0000Nepenthes^000000? Their vines crawl up everywhere so be careful.	[明明]\n去獵殺 30 隻 ^FF0000豬籠草^000000 如何？牠們的藤蔓到處爬，要小心。
+say	[Mingmin]\nThe request like this satisfies me and the Eden Group. Be careful though.	[明明]\n這樣的委託讓我和伊甸園都很滿意。不過還是要小心。
+say	Naga's research is still ongoing. Please come back to me next time.	那迦的研究還在進行中，下次再來找我吧。
+say	You take care of those addicted to magic powers, I have no interest.	那些沉迷魔力的傢伙就交給汝處理，我沒興趣。
+say	[Mingmin]\nPlease take care of 30 Naga monsters northwest of the expedition station.	[明明]\n請解決遠征隊營區西北方的 30 隻那迦。
+say	Good. Keep helping my research. I have too many to check out.	很好。繼續幫我做研究吧，我要調查的東西太多了。
+say	Please take care of 30 ^FF0000Naga^000000 monsters northwest of the expedition station.	請解決遠征隊營區西北方的 30 隻 ^FF0000那迦^000000。
+say	[Mingmin]\nI have no interest in it but it bothers my time to research the other monsters that I actually want to study. So I want the number of them to be reduced.	[明明]\n我對牠沒興趣，但牠們會耽誤我研究其他真正想研究的魔物，所以我希望牠們的數量少一點。
+say	[Mingmin]\nPlease do your best. This request is also important to unlock additional research.	[明明]\n請盡力而為。這份委託對開啟更多研究也很重要。
+say	I'm still researching the Centipede Larva. Please come and help me next time.	我還在研究變異蜈蚣幼蟲，下次再來幫我吧。
+say	Oh... No Lets take a deep breath. For me, I want to exterminate more than 20 for research.	喔……不，先深呼吸一下。以我來說，為了研究想消滅 20 隻以上。
+say	[Mingmin]\nBe careful. And they're east of the expedition station.	[明明]\n要小心。牠們在遠征隊營區的東邊。
+say	Oh. Okay. You do not need to explain.	喔，好了好了，汝不用解釋。
+say	Yuck! It is very disgusting. Look at me. It is so creepy I wanted to survey it because I was interested in Nepenthes. But I hate bugs with lots of legs...	噁！真是太噁心了。汝看看我，好毛喔。我是因為對豬籠草有興趣才想調查的，可是我最討厭腳很多的蟲子了……
+say	[Mingmin]\nCome back after 20 ^FF0000Centipede Larva^000000 are exterminated. Can you imagine how big they became? Just the thought makes my skin crawl.	[明明]\n消滅 20 隻 ^FF0000變異蜈蚣幼蟲^000000 後再回來。汝能想像牠們長大後有多大嗎？光想就起雞皮疙瘩。
+say	[Mingmin]\nI'm sorry that I didn't do it myself. I'm not ashamed to admit that it's too disgusting for me.	[明明]\n抱歉我沒有親自去。我坦白承認，那對我來說實在太噁心了。
+say	Cornus's research is still ongoing. Please research for other adventurers.	獨角飛馬的研究還在進行中。請為了其他冒險家繼續研究吧。
+say	I need to research those flying horse creatures so please help me out.	我得研究那些會飛的馬，請幫我一把。
+say	[Mingmin]\nOf course, It will help your adventurers too in some way I suppose.	[明明]\n當然，我想這多少也會對汝們冒險家有幫助。
+say	How was it ? Is that monster easy for adventurers to get?	怎麼樣？那種魔物對冒險家來說好打嗎？
+say	I found the monster that satisfies my research needs and helps adventurers to gain experience from the Eden Group. It is not weak or fierce monster either.	我找到一種既符合我的研究需求、又能讓伊甸園的冒險家累積經驗的魔物。牠不弱也不兇猛。
+say	[Mingmin]\nI believe that Adventurers will handle Cornus in the future, so go out and deal with ^FF000030 Cornus^000000 so I can research that viability.	[明明]\n我相信將來冒險家都會去對付獨角飛馬，所以去解決 ^FF000030 隻獨角飛馬^000000 吧，讓我研究看看是否可行。
+say	[Mingmin]\nThis could be a revolution for Eden Group Adventurers. Be positive with this request please.	[明明]\n這對伊甸園的冒險家來說可能是一場革命。請積極看待這份委託。
+say	I'm still researching the Mystic Horns you brought. Quite interesting. I can beat blue hat soon.	我還在研究汝帶來的魔力長角。挺有意思的。我很快就能贏過那個藍帽子了。
+say	Yes this one! It is worth doing. Thank you for taking this request.	對，就是這個！值得一做。謝謝汝接下這份委託。
+say	I am still researching but I hope to extract magic power from magical touched things.	我還在研究，但我希望能從沾染魔力的東西裡萃取出魔力。
+say	[Mingmin]\nIt will be useful for me and adventurers, right?	[明明]\n這對我和冒險家都有用，對吧？
+say	This is why I accepted the request for this from Eden Group. Find 20 ^FF0000Mystic Horn^000000 from the Cornus monsters.	這就是我接下伊甸園這份委託的原因。從獨角飛馬身上找 20 個 ^FF0000魔力長角^000000 來。
+say	[Mingmin]\nI think I can use this horn for good things. It is easy to get. I will let you know later.	[明明]\n我想這種角可以用在好地方，而且很容易取得。之後再告訴汝。
+say	[Mingmin]\nYe gain experience and I get research material. Good deal right? Excellent!	[明明]\n汝得到經驗，我得到研究材料。很划算吧？太好了！
+say	This request is for my personal research. I research for Eden Group and they support me to hire people assisting my research.	這份委託是為了我私人的研究。我替伊甸園做研究，他們則資助我雇人協助研究。
+menu	Ancient Mummy research	狂暴木乃伊研究
+menu	Geffenia survey	葛帔尼亞調查
+menu	Juperos survey	優配擂斯調查
+menu	Fragment and Rusty Screw collecting.	收集未知的碎片與生鏽的螺絲。
+say	Ancient Mummy's research is still ongoing.	狂暴木乃伊的研究還在進行中。
+say	If I finish researching, the first thing I'm going to do is eat a 10 year aged strawberry pudding...	等研究結束，我第一件事就是要吃陳放 10 年的草莓布丁……
+say	[Mingmin]\nTo finish my research I need you to hunt some Ancient Mummy.	[明明]\n為了完成研究，我需要汝去獵一些狂暴木乃伊。
+say	Did a good job. Fantastic strawberry pudding is not easy to make. Trust me. I will let thee taste it someday soon.	做得好。極品草莓布丁可不容易做，相信我。過陣子我會讓汝嘗嘗看。
+say	Things are supposed to go bad. Most of them but people want to keep and preserve food for a long time. 	東西本來就會壞，大部分都是。可是人們就是想把食物長久保存下來。
+say	[Mingmin]\nHave you even seen the bandage that Ancient Mummy are wound up in? They last even for centuries at a time.	[明明]\n汝有沒有看過狂暴木乃伊身上纏的繃帶？那東西可以撐上好幾個世紀。
+say	[Mingmin]\nI guess it is rotten but we can make big money if this research goes well. Preservatives can make a strawberry pudding that does not go bad with time.	[明明]\n我猜它是爛的，但如果研究順利就能大賺一筆。有了防腐劑，就能做出放再久也不會壞的草莓布丁。
+say	[Mingmin]\nThis research is necessary so that I can make my strawberry pudding.	[明明]\n為了做出我的草莓布丁，這項研究是必要的。
+say	Geffenia's research has just started. It is beginning so go slowly. Lets research.	葛帔尼亞的研究才剛開始。剛起步，慢慢來，一起研究吧。
+say	I do not expect a lot because it is very dangerous and not easy to access.	那裡非常危險又不容易進去，所以我不抱太大期望。
+say	[Mingmin]\nThis request is attempting to an adventurer who used to enjoy it. Simple! Fun! Worthy experience!	[明明]\n這份委託很適合以前喜歡這種事的冒險家。簡單！好玩！經驗值得！
+say	You are more talented than I thought. If you found a tact, I will request to you for next time as well. This research is up to you.	汝比我想的還有才能。要是汝找到訣竅，下次我也會委託汝。這項研究就看汝了。
+say	This is pre-survey for precious research because Geffenia is easy to access.	這是珍貴研究的事前調查，因為葛帔尼亞很容易進去。
+say	[Mingmin]\nThe request starts from how to find a way in. Please take a look what kind of monsters are in there. first of all, start by hunting ^FF000010^000000 Incubus, Succubus and Violy. Then lets research the details later.	[明明]\n這份委託要從怎麼找到入口開始。請看看裡面有哪些魔物。首先，從獵殺惡魔侍者、惡魔女僕和薇歐莉各 ^FF000010^000000 隻開始，細節之後再研究吧。
+say	[Mingmin]\nTry to start from Geffen fountain, if you want more information.	[明明]\n想知道更多的話，試著從吉芬的噴水池開始吧。
+say	They all look the same for me. I should research harder.	在我看來牠們全都長得一樣。我得更努力研究才行。
+say	There is one more reason why many adventurers are sent to Juperos and that is my real request.	派很多冒險家去優配擂斯還有一個原因，那才是我真正的委託。
+say	[Mingmin]\nIf you go to Juperos? I wish you to take a request about ^FF0000Venatus^000000.	[明明]\n汝要去優配擂斯嗎？希望汝能接下關於 ^FF0000凡娜圖^000000 的委託。
+say	You are not confused? I still do not know yet. What is the difference? Anyway good job.	汝沒搞混嗎？我到現在還分不出來。到底差在哪？總之，做得好。
+say	The remains of ancient, Juperos is mysterious. There are lots of ^FF0000secrets^000000. But this is yet again a simple monster research survey.	古代遺跡優配擂斯充滿謎團，有很多 ^FF0000秘密^000000。不過這次又只是單純的魔物研究調查。
+say	[Mingmin]\nThe monster ^FF0000Venatu^000000 in juperos has 4 types of colors. Which means there are four types of monsters.	[明明]\n優配擂斯的 ^FF0000凡娜圖^000000 有 4 種顏色，也就是說有 4 種魔物。
+say	[Mingmin]\nI thought they are the same because they look the same. Is it only me? I can not distinguish. Hunt 30 of each Green, Orange and Blue ones just to be sure.	[明明]\n我本來以為牠們長得一樣就是同一種。只有我這樣嗎？我分不出來。保險起見，綠色、橘色、藍色的各獵 30 隻吧。
+say	[Mingmin]\nIt wil not be easy to be alone. But looking for a fellow for adventure is what an adventurer does.	[明明]\n一個人恐怕不容易，不過尋找冒險夥伴本來就是冒險家該做的事。
+say	I will make anything better than you imagine.	我會做出比汝想像中更好的東西。
+say	Thank you. You will appreciate me if my research is completed.	謝謝。等我的研究完成，汝會感謝我的。
+say	You can find ^FF0000Fragment and Rusty Screw^000000 in juperos everywhere. Most of the monsters have it.	優配擂斯到處都找得到 ^FF0000未知的碎片和生鏽的螺絲^000000，大部分魔物身上都有。
+say	[Mingmin]\nI know it is not easy but I wish thee to take this request. Please.	[明明]\n我知道不容易，但希望汝能接下這份委託。拜託了。
+say	Juperos is intense and mysterious. When he showed up, It seems like it is not Midgard.	優配擂斯既緊張又神秘。他出現的時候，那裡簡直不像米德加茲。
+say	[Mingmin]\nIt is core research. I need to know who he is. That will be amazing. Can you bring me 10 ^FF0000Fragment^000000 and 20 ^FF0000Rusty Screw^000000?	[明明]\n這是核心研究。我得知道他是誰，那一定很驚人。可以幫我帶 10 個 ^FF0000未知的碎片^000000 和 20 個 ^FF0000生鏽的螺絲^000000 嗎？
+say	[Mingmin]\nI do not know how many drops you can carry but I want as many as you can. May I ask you to bring 10 ^FF0000Fragment^000000 and 20 ^FF0000Rusty Screw^000000?	[明明]\n我不知道汝能帶多少掉落物，但越多越好。可以請汝帶 10 個 ^FF0000未知的碎片^000000 和 20 個 ^FF0000生鏽的螺絲^000000 來嗎？
+say	The request for researching monsters seem to easy for you.	魔物研究的委託對汝來說似乎太簡單了。
+say	[Mingmin]\nThere is nothing I can do because these are the rules of the Eden Group.	[明明]\n這是伊甸園的規定，我也沒辦法。
+say	[Mingmin]\nThere is someone who strongly wishes you to solve your request.	[明明]\n有人非常希望汝去完成委託。
+say	Contract is terminated. {*} reward for completed research. ^FF0000I will delete incompleted research from your quest list.^000000	契約終止。已完成的研究報酬為 {*}。^FF0000未完成的研究會從汝的任務清單中刪除。^000000
+say	[Mingmin]\nIt is a little bit inconvenient. I will read to you politely ^FF0000again^000000 in public.	[明明]\n有點不方便呢。在公開場合我會 ^FF0000再次^000000 客客氣氣地對汝說話。
+say	[Mingmin]\nAnyway {*} thank you for helping me start my research.	[明明]\n總之，{*}，謝謝汝幫我展開研究。
+say	[Mingmin]\nDo not worry, I will treat you like a slave if we meet outside of Eden Group or if you tell anyone I was nice to you.	[明明]\n放心，如果我們在伊甸園以外碰面，或是汝跟別人說我對汝很好，我會把汝當奴隸使喚的。
+say	[Mingmin]\nJust because I'm being nice now doesn't mean we're automatically friends though.	[明明]\n不過別以為我現在對汝好，我們就自動成了朋友。
+say	Do you want to know something? I am busy researching.	想知道什麼嗎？我正忙著做研究。
+say	It is fine day for researching. It is always fun to talk to someone of sufficient intelligence.	今天是做研究的好日子。跟夠聰明的人聊天總是很愉快。
+menu	^0000ffFriends^000000 story	^0000ff朋友^000000 的故事
+menu	Something to research	研究的東西
+menu	Orange beard gluey mushroom...	橘色鬍子的黏糊糊香菇……
+menu	Finish conversation	結束對話
+say	I found a familiar face since I arrived to Eden Group with this request. ^ff0000Rohtert^000000 is the one.	我帶著這份委託來到伊甸園時，看到一張熟面孔，就是 ^ff0000羅赫特^000000。
+say	[Mingmin]\nI used to join clubs that researched rare monsters. I heard it became a guild and anyway I met him there.	[明明]\n我以前參加過研究稀有魔物的社團。聽說那個社團後來變成了公會，總之我就是在那裡認識他的。
+say	[Mingmin]\nI look younger but I am like his sister. There was so many things that happened in that club. However, I shouldn't go on and on about it. I might tell you later when we have time.	[明明]\n我看起來比較年輕，但我其實像他姊姊一樣。那個社團發生過好多事，不過我不該一直講下去。有空的話之後再告訴汝吧。
+say	I found a familiar face since I arrived to Eden Group with this request. Do you see the guy ^FF0000Rohtert^000000 with white hair near the entrance?	我帶著這份委託來到伊甸園時，看到一張熟面孔。汝有看到入口附近那個白頭髮的 ^FF0000羅赫特^000000 嗎？
+say	[Mingmin]\nNow that he's grown up... well he used to follow me calling me his sister. By the way where is the blue hat guy who used to stick to him like glue. Did they have a fight?	[明明]\n他現在長大了……以前老是跟在我後面叫我姊姊。對了，那個以前像膠水一樣黏著他的藍帽子跑哪去了？他們吵架了嗎？
+say	[Mingmin]\nThat blue hat guy... He used to annoy me even at the club. If I see him again I just might smack him...	[明明]\n那個藍帽子……在社團的時候就很煩人。要是再讓我看到他，我說不定會揍他一頓……
+say	I used to talk to Rohtert from time to time while researching. There was a lot of things to talk about ever since I left the guild.	我做研究時偶爾會跟羅赫特聊聊。自從我離開公會之後，有好多事可以聊。
+say	[Mingmin]\nI think the guild is still around since there were so many members even when I was there.	[明明]\n我那時候成員就很多了，我想那個公會應該還在吧。
+say	[Mingmin]\nI even heard that blue hat guy made himself a guild master. Imagine that fool being a master oh ho ho ho.	[明明]\n我甚至聽說那個藍帽子自己當上了公會會長。想想看那個笨蛋當會長，喔呵呵呵。
+say	I research monsters. Especially their features, personality, spleens, locations and relationship with other monsters. Etc.	我研究魔物，特別是牠們的特徵、習性、脾臟、棲息地，以及和其他魔物的關係等等。
+say	Researching these magic items there is more to it than just having them in your possession.	研究這些魔力道具，可不只是把它們拿在手上那麼簡單。
+say	[Mingmin]\nMy plan so far is like this. Extracted magic from the Mystic Horn is compressed by the Fragments and Screws. Then I will input the ancient information which was written in the Bloody Pages.	[明明]\n我目前的計畫是這樣：用未知的碎片和螺絲壓縮從魔力長角萃取出的魔力，再把血跡書頁裡記載的古代資訊輸入進去。
+say	[Mingmin]\nI'm hoping to create some type of small hand-held storage device.	[明明]\n我希望能做出某種可以拿在手上的小型儲存裝置。
+say	[Mingmin]\nI wil be rich if I complete this research! I am sure.	[明明]\n只要完成這項研究，我就發財了！我很確定。
+say	Well do you remember my personal research I mentioned before? It is not easy even I tried to develop...	汝還記得我之前說的私人研究嗎？就算是我，開發起來也不容易……
+say	[Mingmin]\nI tried to make a magic device that you can hold in your hand.	[明明]\n我想做出一種可以拿在手上的魔法裝置。
+say	[Mingmin]\nNo. I can not give up for this. I will make it.	[明明]\n不，我不能就這樣放棄。我一定要做出來。
+say	Orange mushroom? I do not know.	橘色香菇？我不知道耶。
+say	Do not worry. Ok, maybe worry because mushrooms could be growing in your body. I will get rid of it if you help me to research. It will be dangerous if it takes longer time.	別擔心。好吧，也許該擔心一下，因為汝的身體裡可能正在長香菇。只要汝幫我做研究，我就幫汝除掉。拖太久的話可就危險了。
+say	... orange shiitake gluey mushroom?	……橘色香菇黏糊糊的蘑菇？
+say	[Mingmin]\nLet me see. It might be dangerous.	[明明]\n讓我看看。這可能很危險。
+say	[Mingmin]\nYou helped me to research so let me help you! I will get rid of your mushroom spore infection.	[明明]\n汝幫我做了研究，換我來幫汝吧！我會幫汝清掉香菇孢子的感染。
+say	[Mingmin]\n...hee hee...	[明明]\n……嘻嘻……
+say	[Mingmin]\nHmmph, You are so naive. Did you believe it? Sticky.. some kind of mushroom is growing in your body? Hahaha	[明明]\n哼，汝也太天真了。汝真的相信了？黏糊糊的……某種香菇在汝身體裡長出來？哈哈哈
+say	[Mingmin]\nIt was just a joke. A little joke between friends.	[明明]\n只是開個玩笑啦。朋友之間的小玩笑。
+say	[Mingmin]\nI am sorry if you are upset. You made it too easy...	[明明]\n汝生氣的話我道歉。誰叫汝這麼好騙……
+say	[Mingmin]\nYou are funnier than I thought. Do not worry. That mushroom does not exist.	[明明]\n汝比我想的還有趣。別擔心，那種香菇根本不存在。
+say	Please help me there are so many things to research.	請幫幫我，要研究的東西實在太多了。
+say	I hope you have a good time	祝汝玩得愉快
+say	[Mingmin]\nYou finished researching about {*}. Thank you.	[明明]\n汝完成了 {*} 的研究。謝謝。
+say	[Mingmin]\nI will delete {*} research from request list.	[明明]\n我會把 {*} 的研究從委託清單中刪除。
+say	You finished researching about {*} and {*}. Thank you.	汝完成了 {*} 和 {*} 的研究。謝謝。
+say	You finished researching about {*}. Thank you.	汝完成了 {*} 的研究。謝謝。
+say	I will delete {*} and {*} research from request list.	我會把 {*} 和 {*} 的研究從委託清單中刪除。
+say	I will delete {*} research from request list.	我會把 {*} 的研究從委託清單中刪除。
+say	[Melody-Jack]	[旋律傑克]
+say	Who the hell are you? Get out of here!\nI'm only talking to base level ^FF0000121-130^000000 adventurers.	你是哪根蔥？滾出去！\n我只跟基本等級 ^FF0000121～130^000000 的冒險家說話。
+say	What? do not bother me. I am busy now.	幹嘛？別煩我，我現在很忙。
+say	You got a request from that little girl? The small, talktive and half-naked one over there?	你接了那個小丫頭的委託？那邊那個又矮、又多嘴、又穿得很清涼的？
+menu	Avoid answering.	避而不答。
+say	[Melody-Jack]\nNo. I do not care It will be fine if you stepped into this room not because you are lost. I need anyone except that kind of fool.	[旋律傑克]\n算了，我不在乎。只要你不是迷路才走進這房間就好。除了那種笨蛋，誰都行。
+say	[Melody-Jack]\nPlease listen to me, I will offer you an attractive suggestion.	[旋律傑克]\n聽我說，我有個很誘人的提議給你。
+say	[Melody-Jack]\nI am ^ff0000Melody - Jack!^000000 The best man with best dagger skills.	[旋律傑克]\n我是 ^ff0000旋律傑克！^000000短劍功夫最強的男人。
+say	Melody-Jack swipes a dagger in your direction.	旋律傑克朝你揮了一下短劍。
+say	[Melody-Jack]\nI am qualified to take secret missions. And right now you're in luck.	[旋律傑克]\n我有資格接秘密任務。而你現在運氣不錯。
+say	[Melody-Jack]\nIt seems that I have to lose one mission, deal and promise, I can not take it right now.	[旋律傑克]\n看來我得放掉一個任務。交易就是交易，約定就是約定，我現在接不了。
+say	[Melody-Jack]\nTake my mission and solve the request of Aigu. I will compensate you.	[旋律傑克]\n接下我的任務，把小可的委託解決掉。我會給你報酬。
+say	[Melody-Jack]\nOur deal will be kept as a secret to Aigu. If you do not have 9 lives. Lets start.	[旋律傑克]\n我們的交易要對小可保密。除非你有九條命。開始吧。
+menu	Show me the requests!	讓我看看委託！
+menu	Make small-talk.	閒聊。
+say	[Melody-Jack]\nWhat? Are you interested in me?	[旋律傑克]\n什麼？你對我有興趣？
+menu	I am interested.	我有興趣。
+menu	About requests	關於委託
+menu	About a deal	關於交易
+menu	What is a promise?	約定是什麼？
+say	Well go away. I have no interest in you.	那就滾吧。我對你沒興趣。
+say	I cannot stop it because of my bad credit. It drives me crazy.	我信用不好，沒辦法收手。真是快把我逼瘋了。
+say	[Melody-Jack]\nI am lucky to make a double contract with an adventurer like you. They are not included in our contract.	[旋律傑克]\n能跟你這樣的冒險家簽雙重契約，算我走運。他們不包含在我們的契約裡。
+say	To be honest I don't think there is anyone worthy of trust. Trust or promises are both silly.	老實說，我不認為有誰值得信任。信任也好，約定也好，都很蠢。
+say	[Melody-Jack]\nI trust only me and my deal. Trust or promises are empty if they ar broken but if a deal is broken there is compensation or revenge.	[旋律傑克]\n我只相信自己和我的交易。信任或約定一旦被打破就什麼都不剩，但交易被打破了，還有賠償或報復。
+say	Who're all of these kids?	這些小鬼都是誰啊？
+say	[Melody-Jack]\nI came out for nothing but I am supposed to fulfill my duty. I don't owe anyone a thing.	[旋律傑克]\n我白跑一趟，但該盡的義務還是得盡。我可不欠任何人。
+say	Oh, I made a mistake. You are not the level of adventurer I am looking for. I'm looking for base level 121 to 130 adventurers.	喔，我搞錯了。你不是我要找的那種等級的冒險家。我要找的是基本等級 121～130 的冒險家。
+say	I do not like it but a deal is a deal. Please come back after clearing monsters in the places where Aigu asked to search.	我不喜歡，但交易就是交易。去把小可要求搜索的地方的魔物清掉，再回來找我。
+menu	Thanatos Tower related	達納托斯塔相關
+menu	Rachel Shrine related	拉赫神殿相關
+menu	Nameless Island related	無名島相關
+menu	Abyss Lake related	深淵湖水相關
+say	Thanatos tower is the most annoying place. Do not worry about your compensation. I keep my word.	達納托斯塔是最煩人的地方。報酬的事你不用擔心，我說話算話。
+menu	Baroness of Retribution	代行刑者
+menu	Lady Solace	慰勞者
+menu	Mistress of Shelter	安息者
+menu	Dame of Sentinel	監視者
+say	I think I finished today's performance. I cannot relax what if monsters show up suddenly.	我想今天的演出結束了。萬一魔物突然冒出來怎麼辦，我可沒辦法放鬆。
+say	I do not like that creature not because Aigu doesn't like them... How dare you? Who is punishing whom?	我討厭那種生物，可不是因為小可不喜歡……你好大的膽子？到底是誰在懲罰誰？
+say	[Melody-Jack]\nThese are some of the most dangerous creatures in the world. These creatures deserve no justice.	[旋律傑克]\n這些是世上最危險的生物之一。這種生物不配得到任何公道。
+say	[Melody-Jack]\nOf course you can trust me. Because I believe in real deals. Lets sweep the creatures away.	[旋律傑克]\n你當然可以相信我，因為我相信真正的交易。把那些生物掃乾淨吧。
+say	Did you clear them? So that does not bother that little boy for a day. Good job.	清掉了嗎？那這一天那小子就不會被打擾了。幹得好。
+say	As you know, Thanatos Tower is where Aigu cares the most. It is the most dangerous place in some ways.	你也知道，達納托斯塔是小可最在意的地方。某種意義上也是最危險的地方。
+say	[Melody-Jack]\nPlease clear monsters to help Aigu. Amateurs will make things messy.	[旋律傑克]\n去清掉魔物，幫小可一把。外行人只會把事情搞砸。
+say	[Melody-Jack]\nThere must be a lot of them. Do not forget to keep this a secret. 	[旋律傑克]\n數量一定很多。別忘了要保密。
+say	I think I finished today's performance. I can not relax... What if monsters show up suddenly?	我想今天的演出結束了。我沒辦法放鬆……萬一魔物突然冒出來怎麼辦？
+say	The building does not seem to be designed by human beings and a strange melody is always playing there.	那棟建築看起來不像人類設計的，而且那裡總是迴盪著奇怪的旋律。
+say	[Melody-Jack]\nDo not fall into the mood of the melody because that can be your last song you hear.	[旋律傑克]\n別陷進那旋律的氛圍裡，那可能會是你聽到的最後一首歌。
+say	[Melody-Jack]\nRemember, there is strange music as sharp as knife to kill people in the world.	[旋律傑克]\n記住，這世上有種奇怪的音樂，像刀一樣鋒利，能殺人。
+say	Have you ever heard the melody they are playing? You will have a chance if that little boy begins to play the performance again.	你聽過牠們演奏的旋律嗎？等那小子又開始表演，你就有機會聽到了。
+say	Beautiful melody. Maybe it sounds beautiful because creatures are playing.	美麗的旋律。也許正因為是那些生物演奏的，聽起來才這麼美。
+say	[Melody-Jack]\nHowever that is another obstacle. A deal is prior to personal interest anytime. So clear Lady Solace.	[旋律傑克]\n不過那又是另一個阻礙了。交易永遠優先於個人興趣。所以去清掉慰勞者吧。
+say	[Melody-Jack]\nWe are just keeping our end of the deal. Clear those creatures now.	[旋律傑克]\n我們只是在履行交易中自己該做的部分。現在就去清掉那些生物。
+say	Do you know an angel that turned into a monster? I do not know if it was an angel or not. But its appearance was an angel.	你知道有天使變成了魔物嗎？我不知道那是不是天使，但牠的外表就是天使。
+say	[Melody-Jack]\nDo not panic due to beautiful appearances regardless if it is an angel or a creature. You should do your job.	[旋律傑克]\n不管是天使還是怪物，都別被美麗的外表嚇慌了。做好你該做的事。
+say	[Melody-Jack]\nEverything has its time. Maybe you requested this because that time has come.	[旋律傑克]\n凡事都有時機。也許你提出這個要求，正是因為時機到了。
+say	Good. Let me know if someone is looking for me. If so, I might need to change the details of the deal.	很好。要是有人在找我就告訴我。真是那樣的話，我可能得修改交易的內容。
+say	[Melody-Jack]\nI don't care if it is a real angel or just a creature. Clear Mistress of Shelter.	[旋律傑克]\n我才不管牠是真的天使還是單純的怪物。去清掉安息者。
+say	[Melody-Jack]\nDying flowers fall down by rain and wind. That is what you have to do.	[旋律傑克]\n凋零的花會被風雨打落。你要做的就是那樣。
+say	I finished my performance for today. I can not relax what if monsters show up suddenly.	我今天的演出結束了。萬一魔物突然冒出來怎麼辦，我可沒辦法放鬆。
+say	You may have felt they are watching once you stepped into the upper area of Thanatos Tower.	一踏進達納托斯塔的上層，你大概就會覺得有東西在盯著你。
+say	[Melody-Jack]\nDame of Sentinel is not easy to handle so be sure to be ready to fight.	[旋律傑克]\n監視者可不好對付，一定要做好戰鬥準備。
+say	[Melody-Jack]\nIt is a fine day to die. It will be you or them so do your best.	[旋律傑克]\n今天是赴死的好日子。不是你死就是牠們亡，盡力吧。
+say	You look fine. Maybe you are better than I thought? I did not check with my eyes though.	你看起來沒事。也許你比我想的還強？不過我沒親眼確認就是了。
+say	You will meet them if Aigu requests. The Dame of Sentinels.	只要小可提出委託，你就會遇到牠們，就是監視者。
+say	[Melody-Jack]\nI wish they are cleared as well for her to request this adventure easily.	[旋律傑克]\n希望把牠們也清掉，好讓她能輕鬆地委託這趟冒險。
+say	[Melody-Jack]\nA request for a request... Whatever.	[旋律傑克]\n替委託下委託……隨便啦。
+say	Aigu's adventure leads to Rachel Shrine. Okay... It is not strange if ^FF0000that human^000000 Aigu looking for is found anywhere.	小可的冒險通往拉赫神殿。好吧……小可在找的 ^FF0000那個人^000000 不管在哪裡被找到都不奇怪。
+menu	Vanberk and Isilla	潘貝勒克與伊西拉
+menu	Hodremlin	異型
+menu	Agav and Echio	阿卡布與埃奇歐
+say	You may take a rest for a day. You cleared enough but fanatic is increased.	今天就休息吧。你清得夠多了，但狂熱分子反而變多了。
+say	Someone who believes they are right are the most dangerous. This world is full of fools.	自以為是的人最危險。這世界到處都是笨蛋。
+say	[Melody-Jack]\nFinally force others to believe what they believe. Lets clear Vanberk and Isilla.	[旋律傑克]\n到最後還會逼別人相信他們相信的東西。去清掉潘貝勒克和伊西拉吧。
+say	[Melody-Jack]\nIt is not my business. But this time is different. A little boy might be in a danger so lets hurry to clear these monsters.	[旋律傑克]\n這不關我的事。但這次不一樣，那小子可能有危險，我們趕快把這些魔物清掉。
+say	Just a day. Will be fine.	就一天而已，沒事的。
+say	Sanctuary in Rachel is prohibited to normal people from entering. You gotta know that.	拉赫的聖域禁止一般人進入。你得知道這點。
+say	[Melody-Jack]\nThey think they can find a clue there but it is not a safe place. You should clear Vanberk and Isilla in advance.	[旋律傑克]\n他們以為能在那裡找到線索，但那不是安全的地方。你應該先把潘貝勒克和伊西拉清掉。
+say	[Melody-Jack]\nClear all as quickly as you can.	[旋律傑克]\n能多快就多快，全部清掉。
+say	Unknown mosters are dangerous so clear them first. I will inform you if something happens.	未知的魔物很危險，所以先清掉牠們。有什麼狀況我會通知你。
+say	Cold teeth might be approaching. Its teeth are faster than your hands.	冰冷的利牙可能正在逼近。牠的牙比你的手還快。
+say	[Melody-Jack]\nRachel sanctuary will be approaching from everywhere. You should be careful of this one.	[旋律傑克]\n拉赫的聖域四面八方都會有東西逼近。你要小心這傢伙。
+say	[Melody-Jack]\nJust think of the job at hand. That will be enough.	[旋律傑克]\n專心想著眼前的工作就夠了。
+say	I am not that worried but are you safe? Not bitten?	我不是很擔心啦，不過你沒事吧？沒被咬吧？
+say	Fanatics are a problem. A more serious problem is that they show up suddenly.	狂熱分子是個問題。更嚴重的問題是他們會突然冒出來。
+say	[Melody-Jack]\nGet rid of ^FF0000Hodremlin^000000 without any hesitation. Because they are very dangerous.	[旋律傑克]\n毫不猶豫地解決 ^FF0000異型^000000，因為牠們非常危險。
+say	[Melody-Jack]\nThey need faster hands than a head. I do not worry but you should be careful.	[旋律傑克]\n對付牠們要手比腦快。我不擔心，但你自己要小心。
+say	If you can talk. There are no requests right now. Take a rest for the day.	如果你要聊天的話，現在沒有委託。今天就休息吧。
+say	Full of madness here. I just feel disgusting.	這裡充滿瘋狂，我只覺得噁心。
+say	[Melody-Jack]\nIt is my feeling but you might like it. I am sure ^FF0000Agav^000000 and ^FF0000Echio^000000 will not like you.	[旋律傑克]\n這是我的感覺啦，不過你可能會喜歡。我很確定 ^FF0000阿卡布^000000 和 ^FF0000埃奇歐^000000 不會喜歡你。
+say	[Melody-Jack]\nThey will run into you. Do not hesitate and keep focused on the job.	[旋律傑克]\n牠們會衝向你。別猶豫，專心做事。
+say	Found anyone? I wouldn't worry. A promise ia a promise and a deal is a deal.	有找到誰嗎？我不擔心。約定就是約定，交易就是交易。
+say	It is true that it is getting more dangerous inside of Rachel sanctuary, but Aigu will not care for things we are not sure.	拉赫的聖域裡確實越來越危險了，但小可不會在意沒把握的事。
+say	[Melody-Jack]\nThat was not that bad. But someone needs to help? Lets clear ^FF0000Agav^000000 and ^FF0000Echio^000000 inside of Rachel Shrine.	[旋律傑克]\n其實沒那麼糟。不過總得有人幫忙吧？去清掉拉赫神殿裡的 ^FF0000阿卡布^000000 和 ^FF0000埃奇歐^000000。
+say	[Melody-Jack]\nI cannot leave so farewell.	[旋律傑克]\n我走不開，再會了。
+say	Nameless Island is not known to usual adventurers. Aigu is also interested in there.	一般冒險家不知道無名島。小可對那裡也有興趣。
+menu	Ragged Zombie Hunting	獵殺襤褸腐屍
+menu	Zombie Slaughter Hunting	獵殺屠殺腐屍
+menu	Banshee Hunting	獵殺惡耗女妖
+say	Ragged Zombie is reduced. It is a good time to proceed Aigu's request for a minute.	襤褸腐屍減少了。現在正是推進小可委託的好時機。
+say	It is easy to meet everything on Nameless Island. So boring.	在無名島什麼都很容易遇到。真無聊。
+say	[Melody-Jack]\nGet rid of it and help Aigu and the other adventurers.	[旋律傑克]\n把牠們除掉，幫幫小可和其他冒險家。
+say	Did you take a bath? It smells in here. But I am sure that you had a hard time with the smell.	你洗過澡了嗎？這裡好臭。不過我相信你被那股臭味折騰得很辛苦。
+say	The dead come back at night. Comes back sounds strange. Lets cut the crap.	死者會在夜晚回來。「回來」這說法真奇怪。廢話少說吧。
+say	[Melody-Jack]\nWish to clear ^FF0000Ragged Zombie^000000. It is easy because they show up everywhere.	[旋律傑克]\n希望你去清掉 ^FF0000襤褸腐屍^000000。牠們到處都是，很簡單。
+say	[Melody-Jack]\nTake a ^FF0000bath^000000 and you won't smell anymore.	[旋律傑克]\n去 ^FF0000洗個澡^000000 就不會臭了。
+say	I know the request to Nameless Island is not easy but I will be happy if you join again.	我知道無名島的委託不簡單，不過你願意再參加的話，我會很高興。
+say	It was not easy for me either to step into Nameless Island. I am not that patient.	對我來說踏進無名島也不容易。我可沒那麼有耐性。
+say	[Melody-Jack]\nBut adventurers should challenge once. ^FF0000Zombie Slaughter^000000 is worth clearing.	[旋律傑克]\n不過冒險家總該挑戰一次。^FF0000屠殺腐屍^000000 值得清一清。
+say	You are quite good! You cleared them. It will take time to return.	你挺厲害的嘛！把牠們清掉了。要恢復還得花點時間。
+say	They are dangerous unlike Ragged Zombie because they swing something sharp.	牠們跟襤褸腐屍不同，會揮舞尖銳的東西，很危險。
+say	[Melody-Jack]\nPlease clear ^FF0000Zombie Slaughter^000000. Be careful to avoid their blades.	[旋律傑克]\n請清掉 ^FF0000屠殺腐屍^000000。小心躲開牠們的刀刃。
+say	[Melody-Jack]\nYou've got many things to take care of so I will hold my words. Clear them.	[旋律傑克]\n你要處理的事很多，我就不多說了。清掉牠們。
+say	Banshee is cleared. Request is solved anyway but it is not the end. It will be required again sooner or later.	惡耗女妖清掉了。委託總算解決了，但還沒結束。遲早還會需要的。
+say	You will see there are unwelcoming things while adventuring sometimes regardless of monsters and companions.	冒險時偶爾會發現，不管魔物還是同伴，總有些不受歡迎的東西。
+say	[Melody-Jack]\nThis request is like that for me. I just do not like creatures or the reason of giving this request.	[旋律傑克]\n這份委託對我來說就是那樣。我就是不喜歡那些生物，也不喜歡提出這份委託的理由。
+say	You must be tired. You went to that tough place beyond your capability. Do not be angry. I will reward you for that.	你一定累了吧。跑去那種超出你能力的艱困地方。別生氣，我會為此給你報酬的。
+say	Please clear ^FF0000Banshee^000000 inside of Nameless Island. Do not say no. You know it is for Aigu as well.	請清掉無名島裡的 ^FF0000惡耗女妖^000000。不准說不，你知道這也是為了小可。
+say	[Melody-Jack]\nBoth Banshee and Aigu are annoying. I would not do this request but you will be different. Right?	[旋律傑克]\n惡耗女妖和小可都很煩。換作是我才不接這委託，但你不一樣，對吧？
+say	[Melody-Jack]\nSee? Someone needs this request. Clear ^FF0000Banshees^000000 at Nameless Island.	[旋律傑克]\n看吧？總有人需要這份委託。去清掉無名島的 ^FF0000惡耗女妖^000000。
+say	Abyss Lake has requests from a little girl. Very dilligent.	深淵湖水有個小女孩提出的委託。非常勤奮。
+menu	Ferus and Bewler are cleared.	紅、綠貝勒斯已清除。
+menu	Gold and Blue Acidus are cleared.	金色與藍色俄希托斯已清除。
+say	Green dragons and Red dragons remind me of watermelons.	綠龍和紅龍讓我想到西瓜。
+say	Abyss Lake... Do you possibly know how to get in there? You are not an adventurer with that information?	深淵湖水……你該不會知道怎麼進去吧？你不是有那種情報的冒險家嗎？
+say	[Melody-Jack]\nJust in case I will give you a clue that a key and an entrance are going to be found around there.	[旋律傑克]\n以防萬一，給你個提示：鑰匙和入口都會在那附近找到。
+say	Did you clear all of the dragons? Take a rest for a day.	龍都清光了嗎？今天就休息吧。
+say	Abyss Lake is full of dragons in and out. Dragons are not that special but there are so many.	深淵湖水裡裡外外都是龍。龍也沒什麼特別的，只是數量太多了。
+say	[Melody-Jack]\nWhich one is more dangerous between Ferus and Bewler? I do not know. Clear both of them.	[旋律傑克]\n紅貝勒斯和綠貝勒斯哪個比較危險？我不知道。兩種都清掉。
+say	[Melody-Jack]\nNeither green nor red are disturbing. But regardless, come back after clearing all.	[旋律傑克]\n綠的紅的都不礙事。不過不管怎樣，全部清完再回來。
+say	Take a rest. We should go and subdue Acidus dragons again.	休息一下吧。我們得再去收拾俄希托斯了。
+say	Abyss Lake is not close. But it is worth visiting.	深淵湖水不近，但值得一去。
+say	[Melody-Jack]\nThis is technically a training exercise but just pretend you are helping someone. There will be a reward.	[旋律傑克]\n嚴格說來這算是訓練，不過你就當作在幫助別人吧。會有報酬的。
+say	You are more of a talented adventurer than I thought. If you found a tactic, take care of it next time. This study is up to you.	你比我想的還有才能。要是你找到訣竅，下次也交給你處理。這項研究就看你了。
+say	There is a cave where dragons are living inside of Abyss Lake. There are so many but flying things are annoying.	深淵湖水裡有個龍棲息的洞窟。數量很多，而且會飛的東西很煩。
+say	[Melody-Jack]\nSubdue them as best as you can. Do not mind their colors because they are all to be cleared.	[旋律傑克]\n盡你所能收拾牠們。別在意顏色，反正全都要清掉。
+say	[Melody-Jack]\nSubdue the Gold and Blue Acidus monsters at the last level of Abyss Lake.	[旋律傑克]\n去收拾深淵湖水最底層的金色和藍色俄希托斯。
+say	You finished helping Aigu or did you quit? Anyways I have no more business for you. 	你幫完小可了，還是放棄了？總之我沒有別的事要找你了。
+say	[Melody-Jack]\nI am not sure if you found what you are looking for... I cannot be involved anymore. Thanks.	[旋律傑克]\n不知道你有沒有找到你要找的東西……我不能再插手了。謝啦。
+say	[Melody-Jack]\n{*} is cleared. No need to have more requests.	[旋律傑克]\n{*} 已清除。不需要再委託了。
+say	[Melody-Jack]\n{*} is cleared. A deal is a deal. I need to get paid.	[旋律傑克]\n{*} 已清除。交易就是交易，我得拿到報酬。
+say	[Melody-Jack]\nHey there! ... Wait.?	[旋律傑克]\n嘿，你好！……等等？
+say	[Aigu]	[小可]
+say	Oh, why aren't you a part of Eden Group?\nI'm only talking to base level ^FF0000121-130^000000 adventurers.	喔，你怎麼不是伊甸園的人？\n我只跟基本等級 ^FF0000121～130^000000 的冒險家說話。
+say	Hi? A fine day like today. Can I ask for a favor? I heard that adventurers in Eden Group are nice.	嗨？今天天氣真好。可以請你幫個忙嗎？聽說伊甸園的冒險家都很親切。
+menu	I'm not the nice kind.	我可不是親切的人。
+menu	Sure, I'll help.	好啊，我來幫忙。
+say	[Aigu]\nyek.. I hate.	[小可]\n噫……討厭。
+say	[Aigu]\nReally? I will introduce myself! I am the head of the ^ff0000Dandelion band Aigu.^000000	[小可]\n真的嗎？那我來自我介紹！我是 ^ff0000丹達倫樂團的團長小可。^000000
+say	[Aigu]\nI just came back from a local performance. There is someone I wanted to meet but is missing now so I came to Eden Group for a request.	[小可]\n我剛從地方巡演回來。我有個想見的人，可是現在下落不明，所以來伊甸園提出委託。
+say	[Aigu]\nI just decided to make a request by myself because no one is in charge and everyone is busy. Thanks for the help.	[小可]\n沒人負責，大家又都很忙，所以我決定自己來提委託。謝謝你幫忙。
+say	It is nice to come back to Midgard! Very exciting as the first day.	回到米德加茲真好！就像第一天一樣興奮。
+menu	What is your request?	你的委託是什麼？
+menu	Talk about something else.	聊點別的。
+say	[Aigu]\nDandelion band travels all around the world and conveys healing music to people	[小可]\n丹達倫樂團周遊世界各地，把療癒的音樂帶給大家。
+say	[Aigu]\nActually our songs have no magic but I am sure it helps people because I am singing.	[小可]\n其實我們的歌沒有魔力，但因為是我在唱，我相信一定能幫助大家。
+say	[Aigu]\nI think it is difficult for you to get my request? For now, I think it will make more people lost. How about widening your sight by travelling?	[小可]\n我的委託對你來說會不會太難了？我想現在去的話只會讓更多人迷路。要不要先去旅行開開眼界？
+say	[Aigu]\nI made a shelter for someone I am looking for and lost adventurers. I want to know which adventurer has been there.	[小可]\n我為正在找的人和迷路的冒險家設了避難所。我想知道有哪些冒險家去過那裡。
+menu	Thanatos Tower search	搜索達納托斯塔
+menu	Rachel Sanctuary search	搜索拉赫聖域
+menu	Nameless Island search	搜索無名島
+menu	Abyss Lake search	搜索深淵湖水
+say	I will ask to search again after for a while because there is hope since a trace of someone was found.	既然找到了某人的蹤跡，就還有希望，過一陣子我會再請你去搜索。
+say	You know someone went there but you do not know who that is? Thank you. But let me ask you to search again tomorrow since we do not know who it is.	你知道有人去過那裡，卻不知道是誰？謝謝你。不過既然還不知道是誰，明天再請你去搜索一次吧。
+say	You may find shelter on top of the tower. Even that shelter only has water and a bonfire.	塔頂上也許有避難所。不過就算是避難所，也只有水和篝火而已。
+say	Adventurers are easily lost because of dangerous monsters and the height of thanatos tower. But it isn't impossible for some adventurers so please check for me.	達納托斯塔又高、魔物又危險，冒險家很容易迷路。但對某些冒險家來說並非不可能，所以請幫我看看。
+menu	Begin to search.	開始搜索。
+say	[Aigu]\nThanatos tower is north of the Schwarzwald Republic! It is not far from Juno or Hugel.	[小可]\n達納托斯塔在秀發茲發德共和國的北方！離朱諾和毀葛都不遠。
+say	Searching Rachel was enough. I will ask you again after a while.	拉赫搜索得夠多了。過一陣子我再拜託你。
+say	How was your trip? No special news. But it is not done yet so I will ask you to search again.	旅途還順利嗎？沒什麼特別的消息。不過還沒結束，我會再請你去搜索的。
+say	Not able to enter the sanctuary in a usual way. It is not easy but we can find a clue at Rachel.	用一般方法進不了聖域。雖然不容易，但在拉赫能找到線索。
+say	There is a sanctuary inside of Rachel Shrine. It is possible to get stuck there once you're inside.	拉赫神殿裡有一座聖域。一旦進去，就可能被困在裡面。
+say	[Aigu]\nPlease take a look if there are any traces of lost adventurers at the southeast part of the 2nd floor in the middle zone.	[小可]\n請到中區 2 樓的東南方看看，有沒有迷路冒險家的蹤跡。
+menu	Begin the search.	開始搜索。
+say	[Aigu]\nI wish you safety in your search.	[小可]\n祝你搜索平安。
+say	Searching Nameless Island will continue at another time. How about taking a rest for a while?	無名島的搜索改天再繼續吧。要不要先休息一下？
+say	Thank you! There are wandering adventurers also helping! We should continue to search anyway. Please help me next time again.	謝謝你！也有到處流浪的冒險家在幫忙呢！不管怎樣都得繼續搜索。下次也請再幫我。
+say	Maybe... hanging out and drinking with the dead. But please talk with me.	說不定……正在跟死人一起喝酒閒晃。不過還是請陪我聊聊。
+say	Yes, Maybe they're not able to come because they've been captured by the dead! Nameless Island will be fine! Please search Nameless Island.	對，說不定他們是被死人抓走了，所以才回不來！無名島沒問題的！請去搜索無名島。
+say	[Aigu]\nI wil ask you to search the 1st underground of the monastery on Nameless Island. I cannot make you take that risk unless you volunteer.	[小可]\n我想請你搜索無名島修道院的地下 1 樓。除非你自願，否則我不能讓你冒那種險。
+say	I will try to search Abyss Lake again after a while.	過一陣子我會再試著搜索深淵湖水。
+say	You came back safely but I guess there was no good result for your face. I will search more so do not disappoint! Thank you.	你平安回來了，不過看你的表情，大概沒什麼好結果吧。我會再找找看的，別失望！謝謝你。
+say	Maybe, disappointed and fallen down because a monster was not found on the ground of the lake.	說不定是在湖底找不到魔物，失望得倒下了。
+say	I suggest to search Abyss Lake precisely the cave at the middle of the lake.	建議你仔細搜索深淵湖水，特別是湖中央的洞窟。
+say	[Aigu]\nYes! The end of a good adventure needs a dragon! I've heard there is a monster on the ground of a lake.	[小可]\n對！精彩冒險的結尾少不了龍！聽說湖底有魔物。
+say	[Aigu]\nAbyss Lake is the fastest way to get to Hugel. Please visit 3rd floor of underground cave.!	[小可]\n深淵湖水是前往毀葛最快的路。請去地下洞穴 3 樓看看！
+say	[Aigu]\nI can't give you any more search tasks right now! You need harder challenges suitable for your level.	[小可]\n我現在沒辦法再給你搜索任務了！你需要更適合你等級的困難挑戰。
+say	[Aigu]\nOh, you've been working on {*} Adventure task. Let me clear your record, so you can work on better tasks.	[小可]\n喔，你正在進行 {*} 冒險任務呢。我幫你把紀錄清掉，你就能去做更好的任務了。
+say	[Aigu]\nOh, you've already finished {*} Adventure. Thank you for helping me out with this task!.	[小可]\n喔，你已經完成 {*} 冒險了。謝謝你幫我完成這個任務！
+say	I found traces of someone who was here but I cannot find a clue. Lets go back and report to Aigu.	我找到有人來過這裡的痕跡，但找不到線索。回去向小可報告吧。
+say	There are traces of someone being here.	這裡有人待過的痕跡。
+say	[Disguised Adventurer]\nI am just working at this dangerous place for 5000 zeny... Are you the adventurer who got a request from Eden Group?	[偽裝的冒險家]\n我只是為了 5000 Zeny 在這危險的地方工作……你就是接了伊甸園委託的冒險家嗎？
+say	[Disguised Adventurer]	[偽裝的冒險家]
+say	I could see that is not you at first glance!	我一眼就看出不是你了！
+say	The adventurers proceeding the request for Aigu are warped to the upper level on behalf of Aigu.	替小可進行委託的冒險家，我會代表小可把你們傳送到上層。
+menu	Go up.	上去。
+menu	Do not go up.	不上去。
+say	It seems that you're currently not doing the Thanatos Tower adventure request. I'm sorry but I'm doing this for Aigu and not you.	看來你目前沒有在進行達納托斯塔的冒險委託。抱歉，我是為了小可才做這件事，不是為了你。
+say	Be careful! You can not come down once you go up. For Aigu!	小心！一旦上去就下不來了。為了小可！
+say	Or please pretend not to know me! I will be in a danger if you blow my cover!	不然就請裝作不認識我！要是你揭穿我的身分，我就危險了！
+say	[Ragi]	[拉吉]
+say	Only adventurers from Eden Group are welcome here.\nI'm giving requests to base level ^FF0000130-140^000000 adventurers only.	這裡只歡迎伊甸園的冒險家。\n我只給基本等級 ^FF0000130～140^000000 的冒險家委託。
+say	Hi. I'm the new member of the Dandelion band Ragi. I am making songs on behalf of Aigu. Are you interested in a story?	你好，我是丹達倫樂團的新成員拉吉。我正在代替小可寫歌。你對故事有興趣嗎？
+say	[Ragi]\nHaha. I am sorry to request to adventurers even though I am a new.	[拉吉]\n哈哈，我才剛加入就向冒險家提委託，真不好意思。
+say	[Ragi]\nJust take a look at the list. Can you help me if it is okay with you?	[拉吉]\n先看看清單吧。如果你方便的話，可以幫幫我嗎？
+say	I am collecting stories to make a song on behalf of Aigu.	我正在收集故事，好代替小可寫歌。
+menu	Request to collect stories	收集故事的委託
+menu	Conversation	對話
+say	This is the request of Aigu but it is dangerous. You should grow up more.	這是小可的委託，但很危險。你得再成長一些才行。
+say	This song and story is about monsters. ^FF0000Tell me the story about how you felt while you were fighting with them.^000000	這首歌和故事是關於魔物的。^FF0000請告訴我你和牠們戰鬥時有什麼感受。^000000
+menu	The story of the lost	迷失者的故事
+menu	Story of devil	惡魔的故事
+menu	Story from far away distance	遙遠之地的故事
+say	Lighthalzen has many stories that I'm sure are sad and lost. Their stories should not be forgotten so please tell me what you can.	里希塔樂鎮有很多故事，我相信都是些悲傷、迷失的故事。不該讓那些故事被遺忘，請把你知道的告訴我。
+menu	Egnigem Cenia (Swordman Monster)	闇●劍士（劍士魔物）
+menu	Armeyer Dinze (Merchant Monster)	闇●商人（商人魔物）
+menu	Wickebine Tres (Thief Monster)	闇●盜賊（盜賊魔物）
+menu	Kavach Icarus (Archer Monster)	闇●弓箭手（弓箭手魔物）
+menu	Errende Ebecee (Acolyte Monster)	闇●服事（服事魔物）
+menu	Laurell Weinder (Mage Monster)	闇●魔法師（魔法師魔物）
+say	Some adventurers tell me stories a little bit but they are not enough to make a song out of.	有些冒險家會跟我說一點故事，但還不夠寫成一首歌。
+say	She is a sad swordman in such a far away place. What brought here there do you think?	她是個在那麼遙遠的地方的悲傷劍士。你覺得是什麼把她帶到那裡的？
+say	[Ragi]\nThese are very important stories to someone. I want to make a song with these stories. Please help me.	[拉吉]\n這些故事對某個人來說非常重要。我想用這些故事寫一首歌，請幫幫我。
+say	Have you heard any new stories? Please tell me stories if you have any from your journey.	你有聽到什麼新故事嗎？旅途中聽到什麼的話，請告訴我。
+say	A sword woman who is stronger than any swordmen. Egnigem Cenia. That is her name. I am not sure if that is her or someone else.	一個比任何劍士都強的女劍士，艾格尼根．賽尼亞，那是她的名字。我不確定是她本人還是別人。
+say	[Ragi]\nI can not lose her story. I really wish you to stop by.	[拉吉]\n我不能失去她的故事。真心希望你能去一趟。
+menu	Take the request	接下委託
+say	[Ragi]\nIt will be more dangerous than you think. But story must be conveyed for everyone.	[拉吉]\n這會比你想的還危險。但故事一定要傳達給大家。
+say	How far could she have continued her journey? I guess she could not do it alone.	她的旅程能走多遠呢？我想她一個人是辦不到的。
+say	[Ragi]\nYou do not wonder why that journey should have stopped?	[拉吉]\n你不好奇那段旅程為什麼必須停下來嗎？
+say	[Ragi]\nI want to make a song with these stories. Please help me.	[拉吉]\n我想用這些故事寫一首歌，請幫幫我。
+say	A daughter of a merchant. Armeyer Dinze, she looks like a rich woman. But she looks insecure.	商人的女兒，阿梅雅．丁澤。她看起來像個有錢的女人，卻顯得很不安。
+say	[Ragi]\nWhat made her disappear? Or for what? Please listen to her story.	[拉吉]\n是什麼讓她消失了？又是為了什麼？請去聽聽她的故事。
+say	[Ragi]\nIt will be more dangerous than you think. But the story must be conveyed.	[拉吉]\n這會比你想的還危險。但故事一定要傳達出去。
+say	What might have moved her mind? She only cared about money.	是什麼打動了她的心呢？她明明只在乎錢。
+say	[Ragi]\nI wonder how far her heart has been reached? Please listen to her story. Please tell me.	[拉吉]\n不知道她的心到達了多遠的地方？請去聽聽她的故事，然後告訴我。
+say	[Ragi]\nPlease make a song for us.	[拉吉]\n請為我們寫一首歌吧。
+say	Nobody knows how it has started. Wickebine Tres is the name who could have found a true companion.	沒有人知道一切是怎麼開始的。修咖巴殷．特雷斯，這是一個或許找到了真正夥伴的名字。
+say	[Ragi]\nShe was the one who only cared for money. How far has her journey continued? Please listen to her story in Lighthalzen.	[拉吉]\n她曾經只在乎錢。她的旅程走了多遠呢？請到里希塔樂鎮聽聽她的故事。
+say	Yes. It seems that I have heard the same name from Payon. I am not sure it means the same.	是的，我好像在斐揚也聽過同樣的名字。不確定是不是同一個意思。
+say	[Ragi]\nPlease try to find him or a bow at Lighthalzen.	[拉吉]\n請到里希塔樂鎮找找他，或是他的弓。
+say	[Ragi]\nPlease do not forget to tell me any story you hear.	[拉吉]\n聽到任何故事都請別忘了告訴我。
+say	Kavach Icarus is the name whose hands are faster than eyes and shoots arrows swiftly.	卡瓦奇．伊卡魯斯，這個名字的主人手比眼還快，射箭迅捷無比。
+say	[Ragi]\nI heard his shadow and his arrow are wandering somewhere. Please go to Lighthalzen and tell me his story.	[拉吉]\n聽說他的影子和他的箭還在某處徘徊。請去里希塔樂鎮，然後告訴我他的故事。
+say	[Ragi]\nPlease be careful of his arrows. You may have laid down on the cold floor before this story is finished.	[拉吉]\n請小心他的箭。說不定故事還沒講完，你就已經躺在冰冷的地板上了。
+say	No matter if it was for friendship or a mission. If that journey was for someone, It would not be easy to stop the journey.	不管是為了友情還是任務，只要那段旅程是為了某個人，就不會輕易停下腳步。
+say	[Ragi]\nWhat made stopped their journey? What kind of story is in it?	[拉吉]\n是什麼讓他們的旅程停下來？其中藏著什麼樣的故事？
+say	[Ragi]\nPlease check that story in Lighthalzen.	[拉吉]\n請到里希塔樂鎮確認那個故事。
+say	Errende Ebecee is the one who started a journey to look for someone.	艾倫德．艾貝西是為了尋找某個人而踏上旅程的人。
+say	[Ragi]\nBut I guess... His journey also might have stopped somewhere in Lighthalzen. Please listen to his story.	[拉吉]\n不過我猜……他的旅程大概也在里希塔樂鎮的某處停下了。請去聽聽他的故事。
+say	[Ragi]\nPlease be careful not get lost like these ^FF0000poor souls^000000.	[拉吉]\n請小心，別像這些 ^FF0000可憐的靈魂^000000 一樣迷失了。
+say	By the way. I have read a book called ^FF0000How to be a wizard^000000...	對了，我讀過一本叫 ^FF0000《如何成為巫師》^000000 的書……
+say	[Ragi]\nAccording to that book, some magic by 25 years olds can be stronger than older wizards.	[拉吉]\n根據那本書，有些 25 歲的人施展的魔法，比年長的巫師還要強。
+say	[Ragi]\nWhat are you listening to seriously? Let's finish the request about Laurell Weinders story!	[拉吉]\n你聽得那麼認真幹嘛？我們把蘿芮兒．溫德的故事委託完成吧！
+say	Laurell Weinder, who decided to have a difficult journey to repay gratitude for some wizards deed.	蘿芮兒．溫德，為了報答某位巫師的恩情，決定踏上艱難的旅程。
+say	[Ragi]\nBut... These talented wizards could not return? Who made them? Find a clue in Lighthalzen.	[拉吉]\n可是……這些有才華的巫師卻回不來了？是誰造成的？到里希塔樂鎮找線索吧。
+say	[Ragi]\nI like this story but be careful if you do not want to end up a story yourself.	[拉吉]\n我喜歡這個故事，不過要是你不想自己也變成故事，就小心點。
+say	Do you know the story about Satan Morocc? I want to sing a song of their story even when time passes by.	你知道魔王夢羅克的故事嗎？就算時光流逝，我也想把他們的故事唱成歌。
+menu	Angel Incarnation	天使般的夢羅克門徒
+menu	Black Nightmare Incarnation	黑色夢魘般的夢羅克門徒
+menu	Ghost Incarnation	幽靈般的夢羅克門徒
+say	A monster from Morocc has wings like an angel. Maybe, Satan Morocc wants to be an angel?	夢羅克的魔物有一對像天使的翅膀。說不定魔王夢羅克想當天使？
+say	[Ragi]\nHaha please do not mind. It is just joke of a story teller. Please give me another story next time.	[拉吉]\n哈哈，請別介意，只是說書人的玩笑。下次請再給我別的故事。
+say	Appearance looks fine but inside.. I am sure they are flesh and blood!	外表看起來還好，但裡面……我很確定是血肉做的！
+say	[Ragi]\nOf course, I did not check by myself. But I am just a story teller as you see.	[拉吉]\n當然，我沒有親自確認過。你也看到了，我只是個說書人。
+say	[Ragi]\nBut it is not safe.. So be careful! Please give me more stories! Maybe I can meet Satan Morocc somewhere around here?	[拉吉]\n不過那裡不安全……所以要小心！請給我更多故事！說不定我能在這附近遇到魔王夢羅克？
+say	Wow. There are so many stories coming to me! Thanks to you!	哇，好多故事都來到我這裡了！多虧有你！
+say	Well... This song is not about the prince of darkness, but it is taken from people who claim to have seen him.	嗯……這首歌不是關於黑暗王子的，而是取材自那些自稱見過他的人。
+say	[Ragi]\nPlease help me to make a story by searching the flying Incarnations of Morocc.	[拉吉]\n請幫我搜尋會飛的夢羅克門徒，讓我寫成故事。
+say	[Ragi]\nBe sure to get at least 30 Angel looking Incarnations of Morocc.	[拉吉]\n天使模樣的夢羅克門徒至少要打倒 30 隻喔。
+say	Story is not made yet, so I will ask next time !	故事還沒寫好，下次再拜託你！
+say	The shape is not completed but it has a very sharp tooth.	形體還不完整，卻有一口非常銳利的牙齒。
+say	[Ragi]\nDo not you think that is going to be a very funny story?	[拉吉]\n你不覺得這會是個很有趣的故事嗎？
+say	I do not know if everything came out from Satan Morocc himself but things like this look horrible.	我不知道是不是全都出自魔王夢羅克本人，但這種東西看起來真恐怖。
+say	[Ragi]\nBut I think there also will be a story in it. That is why those creature are made. Please look for something black and tar-like.	[拉吉]\n不過我想這裡面也會有故事，所以那些生物才會被造出來。請去找找黑黑的、像焦油一樣的東西。
+say	[Ragi]\nFind and get rid of 30 Dark Incarnation of Morocc.	[拉吉]\n找到並除掉 30 隻黑暗的夢羅克門徒。
+say	The creature without clothing has very weird shape. Haha do not take it seriously. I am just a story teller.	那個沒穿衣服的生物形狀非常怪異。哈哈，別當真，我只是個說書人。
+say	This story should be spread out for weak adventurers like me! Because not everyone can be adventurer.	這個故事應該傳給像我一樣弱小的冒險家！因為不是每個人都能當冒險家。
+say	[Ragi]\nMaybe, adventurers have a good merit to know this kind of story. So can you please look for these creatures near Morocc?	[拉吉]\n知道這種故事，對冒險家來說應該很有好處。所以可以請你去夢羅克附近找找這些生物嗎？
+say	This one is weird.. But he is also is an Incarnation of Morocc.	這傢伙很奇怪……但牠也是夢羅克門徒。
+say	[Ragi]\nBut I am curious because it looks like a ghost and attacks does not work.	[拉吉]\n不過我很好奇，牠看起來像幽靈，攻擊都打不中。
+say	[Ragi]\nPlease make a story after hunting at least 30 Ghost Incarnation of Morocc!	[拉吉]\n請至少獵殺 30 隻幽靈般的夢羅克門徒，然後編成故事！
+say	I never been to Ash Vacuum but I heard there are many interesting creatures there in the Scaraba Hall.	我從沒去過灰燼真空，不過聽說那裡的甲蟲洞窟有很多有趣的生物。
+menu	Uni-Horn Scaraba Story	獨角甲蟲的故事
+menu	Horn Scaraba Story	雙角甲蟲的故事
+menu	Antler Scaraba Story	鹿角甲蟲的故事
+menu	Rake Horn Scaraba Story	尖角甲蟲的故事
+say	I am making a story about Uni-Horn Scaraba. One means less than two!~ I started but it is difficult to finish. Can you help me?	我正在寫獨角甲蟲的故事。一比二少！～我開始寫了，卻很難寫完。你能幫我嗎？
+say	They also have some stories right? First, I wonder about the shape of the one with one horn.	牠們也有故事吧？首先，我很好奇那隻只有一支角的長什麼樣子。
+say	I wonder what Uni-Horn Scarabas think? I want to make a song. Thanks for your help!	不知道獨角甲蟲在想什麼？我想寫一首歌。謝謝你的幫忙！
+say	New world is full of amazing monsters. They will become a dream for children who want to be adventurers.	新世界到處都是驚奇的魔物。牠們會成為想當冒險家的孩子們的夢想。
+say	[Ragi]\nI want to make a song about the ^FF0000Uni-Horn Scaraba^000000!? Children will really like it.	[拉吉]\n我想寫一首關於 ^FF0000獨角甲蟲^000000 的歌！？孩子們一定會很喜歡。
+say	[Ragi]\nYou can find them near somewhere in the east at Scaraba Hall.	[拉吉]\n在甲蟲洞窟東邊的某處可以找到牠們。
+say	I am making a story... Two means less than three~ I started to make a story but I can not finish. Will you help me?	我正在寫故事……二比三少～我開始寫了，卻寫不完。你願意幫我嗎？
+say	That horn thing bothers me a little bit. What is the difference between one and two horns? Just appearance?	那個角讓我有點在意。一支角和兩支角差在哪？只是外表嗎？
+say	[Ragi]\nMaybe it is unnecessary. But curiosity is important for story tellers. Hahaha.	[拉吉]\n或許沒必要啦。不過好奇心對說書人來說很重要。哈哈哈。
+say	You came back safely! How is it? Horn Scaraba seemed to be a fun story. You really did a good job.	你平安回來了！怎麼樣？雙角甲蟲好像是個有趣的故事。你真的做得很好。
+say	We talk about Horn Scaraba? There is one more we should mention.. That is Horn Scaraba!	說到雙角甲蟲？還有一個一定要提的……那就是雙角甲蟲！
+say	[Ragi]\nI do no know why. I just heard from people. I need to make a song so please take a look at their world!	[拉吉]\n我也不知道為什麼，只是聽人家說的。我得寫一首歌，所以請去看看牠們的世界！
+say	There seem to be more story about Antler Scaraba! Please help me if you have time.	鹿角甲蟲好像還有更多故事！有空的話請幫幫我。
+say	There seemed to be more special Scarabas according to rumors. Stronger and more scary ones.	根據傳聞，好像還有更特別的甲蟲，更強、更可怕。
+say	[Ragi]\nDo you think Antler Scaraba might be one of them?	[拉吉]\n你覺得鹿角甲蟲會不會就是其中之一？
+say	It must be tiring traveling long distance! Please tell me if there are more interesting stories!	長途旅行一定很累吧！如果還有更多有趣的故事，請告訴我！
+say	This one is very unique! Horns look like the one of a deer so it is called an Antler Scaraba.	這傢伙非常特別！牠的角長得像鹿角，所以叫做鹿角甲蟲。
+say	[Ragi]\nAren't you curious why it has that horn? I think it has an interesting story that people would like. Shall I ask you adventurer?	[拉吉]\n你不好奇牠為什麼有那種角嗎？我想那背後一定有個大家會喜歡的有趣故事。可以拜託你嗎，冒險家？
+say	[Ragi]\nCan you please find a story about Antler Scaraba? Experience yourself is the best I guess!	[拉吉]\n可以請你去找鹿角甲蟲的故事嗎？我想親身體驗是最好的！
+say	I feel like Rake Horn Scaraba has more story. Please help me if you have time.	我覺得尖角甲蟲還有更多故事。有空的話請幫幫我。
+say	Here my plan is. I am making 4 passages for each Scaraba.	我的計畫是這樣：每種甲蟲各寫 4 段。
+say	[Ragi]\nWhoever listen or sing will be confused to sing a troll. It sounds fun, right?	[拉吉]\n不管是聽的人還是唱的人，都會搞混得像在唱繞口令。聽起來很好玩，對吧？
+say	Thank you ! I am sure that I can make a great song.	謝謝你！我一定能寫出一首很棒的歌。
+say	I'm starting to get confused. I am going to make a song of the Rake Horn Scarabas story.	我開始搞混了。我要把尖角甲蟲的故事寫成一首歌。
+say	[Ragi]\nA song begins with Uni-horn Scaraba then sing along with Rake Horn Scaraba. Will you help me?	[拉吉]\n歌從獨角甲蟲開始，接著唱到尖角甲蟲。你願意幫我嗎？
+say	[Ragi]\nPlease find a story about Rake Horn Scaraba from Scaraba Hall. Battle or experienced stories are fine.	[拉吉]\n請到甲蟲洞窟找尖角甲蟲的故事。戰鬥經過或親身經歷都可以。
+say	I will continue to make a story or songs. But adventurers should step into a new adventure.	我會繼續寫故事和歌。不過冒險家應該踏上新的冒險了。
+say	[Ragi]\nI hope to see you again as we farewell with smile.	[拉吉]\n希望我們笑著道別，有緣再見。
+say	[Ragi]\nWell, I am kind of busy doing an errand for Sir Aigu. Do you have any questions?	[拉吉]\n嗯，我正忙著替小可大人跑腿。你有什麼問題嗎？
+menu	Where did you get your hair-do?	你的髮型是在哪裡弄的？
+menu	Please sing a song for me.	請為我唱首歌。
+menu	Do you have a girl friend?	你有女朋友嗎？
+menu	About Aigu	關於小可
+say	There is a fine hair artist in Alberta. He butchered my hair with a some cooking scissors. Looks illegal.	艾爾貝塔有個很厲害的美髮師。他拿料理剪刀把我的頭髮剪得亂七八糟，看起來像違法的。
+say	[Ragi]\nSometimes, hair-dos or color are strange... but I was lucky I didn't die.	[拉吉]\n有時候髮型或髮色會很奇怪……不過我沒死就算走運了。
+say	I did not make a song as a member of band yet. Someday, I will make a great song for you!	身為樂團成員，我還沒寫出任何歌。總有一天，我會為你寫一首很棒的歌！
+say	[Ragi]\nAigu is only on my mind. I can not think of anything else. I am fine even if it is just a one-sided love...	[拉吉]\n我心裡只有小可，其他什麼都想不了。就算只是單戀我也無所謂……
+say	I will never forget the first day I met her. She stared at me out of all the people in Izlude port. Now I help her by doing small errands.	我永遠忘不了第一次見到她的那天。在依斯魯得島的港口，她在人群中盯著我看。現在我替她跑跑腿，幫她的忙。
+say	[Ragi]\nBut alas, I think Aigu likes someone else. ^FF0000We've never met... But I hate him.^000000	[拉吉]\n可是唉，我想小可喜歡的是別人。^FF0000我們從沒見過面……但我討厭他。^000000
+say	[Ragi]\nBut I hate myself more because I want to stay around her even if she will never see me. Haha was I too serious?	[拉吉]\n不過我更討厭自己，就算她永遠不會看我一眼，我還是想待在她身邊。哈哈，我是不是太認真了？
+say	[Ragi]\nI am just a storyteller.. Any story can be made up. Most of the times it contains the truth.	[拉吉]\n我只是個說書人……什麼故事都能編，但大多數時候裡面都藏著真相。
+say	The rest of the story of {*} is Okay, I will ask to someone else.	{*} 剩下的故事沒關係，我去拜託別人。
+say	I will ask to other adventurers about the story of {*}.	{*} 的故事我會去問其他冒險家。
+say	Did you hear the story of {*}? Thanks you. I promise to make a good song.	你聽到 {*} 的故事了嗎？謝謝你。我保證會寫出一首好歌。
+say	Is Morocc's story good enough for songs? You did a good job.	夢羅克的故事夠寫成歌嗎？你做得很好。
+say	How was your adventure? Was it fun? Please let me hear your adventure story someday.	你的冒險怎麼樣？好玩嗎？改天請讓我聽聽你的冒險故事。
+say	[Lime Evenor]\nThanks to many adventurers visiting our Eden Group, we've recently prepared a new version of Eden Group Mark for our visitors.\nAnd it is also possible to exchange old version of Eden Group Mark into a new one.	[萊茵伊貝努勒]\n多虧有許多冒險家造訪伊甸園，我們最近為訪客準備了新版的伊甸園徽章。\n舊版的伊甸園徽章也可以換成新版。
+say	[Lime Evenor]\nThough it has a slight time delay, this new version of Eden Group Mark will send you back to current saved location.\nWould you like to exchange yours?	[萊茵伊貝努勒]\n雖然會稍微延遲一點時間，但新版的伊甸園徽章可以把你送回目前的儲存地點。\n要不要換一個呢？
+menu	I'm good.	不用了。
+say	[Lime Evenor]\nWhat possible reason would you have... to not exchange?	[萊茵伊貝努勒]\n到底有什麼理由……不換呢？
+say	[Lime Evenor]\nThere you go. Come back again~	[萊茵伊貝努勒]\n給你。歡迎再來～
+say	[Lime Evenor]\nPeople who follow their dreams and romances listen to me. We are representatives of the paradise called 'The garden of Eden' called the Eden group . There is no place like this anywhere.\nHello. Can I help you?	[萊茵伊貝努勒]\n追尋夢想與浪漫的人們，請聽我說。我們是名為「伊甸園」的樂園的代表——伊甸園。這樣的地方，世上找不到第二個。\n你好，有什麼需要幫忙的嗎？
+menu	What is Eden group?	伊甸園是什麼？
+menu	Join the Eden Group.	加入伊甸園。
+menu	Register new mission.	登記新任務。
+menu	Search for missions.	搜尋任務。
+say	[Lime Evenor]\nEden Group is a group that helps people who are suffering from distresses in Midgard.	[萊茵伊貝努勒]\n伊甸園是幫助米德加茲受苦受難之人的團體。
+say	[Lime Evenor]\nIf people need help, we put up the case on the bulletin board and introduce it to our members who are eager to help those in need.	[萊茵伊貝努勒]\n只要有人需要幫助，我們就把案子貼在佈告欄上，介紹給熱心助人的成員。
+say	[Lime Evenor]\nEden members will review the missions and help those who post them up.\nMembers do these missions for rewards.	[萊茵伊貝努勒]\n伊甸園的成員會審視任務，幫助張貼任務的人。\n成員完成任務就能得到報酬。
+say	[Lime Evenor]\nIf you are not too familiar with Midgard, this is a great way to explore the world.\nOr, if you are mature enough, you can travel the world and make new friends while doing missions. Your honorable name will be spread out among lands.	[萊茵伊貝努勒]\n如果你對米德加茲還不太熟悉，這是探索世界的好方法。\n如果你已經夠成熟，也可以一邊執行任務一邊環遊世界、結交新朋友。你的美名將傳遍各地。
+say	[Lime Evenor]\nYou can be a Eden's member by simply registering with me.\nWould you like to join Eden Group?	[萊茵伊貝努勒]\n只要在我這裡登記，就能成為伊甸園的成員。\n要加入伊甸園嗎？
+menu	Yes, I want to join.	好，我要加入。
+menu	No, I don't want to join.	不，我不想加入。
+say	[Lime Evenor]\nAright. Excellent! Please write down your name here.	[萊茵伊貝努勒]\n好的，太好了！請在這裡寫下你的名字。
+say	[Lime Evenor]\nAre you done?\nLet me see.	[萊茵伊貝努勒]\n寫好了嗎？\n我看看。
+say	[Lime Evenor]\nYour name is ^3131FFBo{*}Ba^000000...? Is that right?\nHuh? Isn't it??	[萊茵伊貝努勒]\n你的名字是 ^3131FF波{*}巴^000000……？對嗎？\n咦？不對嗎？？
+say	[Lime Evenor]\nHmm, that isn't what you wrote?\nOk, hmm, it seems a bit hard to read.	[萊茵伊貝努勒]\n嗯，你寫的不是這個？\n好吧，嗯，好像有點難認。
+say	[Lime Evenor]\nWould you please write your name again? Please write it ^3131FFClearly^000000.	[萊茵伊貝努勒]\n可以請你再寫一次名字嗎？請寫得 ^3131FF清楚一點^000000。
+say	[Lime Evenor]\nAh~ ha. You are ^3131FF{*}^000000.\nI got it right this time.	[萊茵伊貝努勒]\n啊～哈，你是 ^3131FF{*}^000000。\n這次總算讀對了。
+say	[Lime Evenor]\nWe already put your name on the list.\nWelcome to Eden's group new member!	[萊茵伊貝努勒]\n你的名字已經登記在名單上了。\n歡迎加入伊甸園，新成員！
+say	[Lime Evenor]\nHopefully you can do great work as an Eden's member.	[萊茵伊貝努勒]\n希望你能以伊甸園成員的身分大展身手。
+say	[Lime Evenor]\nDo you still have questions about Eden Group?	[萊茵伊貝努勒]\n關於伊甸園還有什麼問題嗎？
+say	[Lime Evenor]\nYou are already a member of Eden Group.	[萊茵伊貝努勒]\n你已經是伊甸園的成員了。
+say	[Lime Evenor]\nDo you want to register some missions that you want us to do?	[萊茵伊貝努勒]\n你有想委託我們執行的任務要登記嗎？
+menu	Yes, I want to register.	是，我要登記。
+say	[Lime Evenor]\nAlrigh. Please write down your name on it.	[萊茵伊貝努勒]\n好的，請在上面寫下你的名字。
+say	[Lime Evenor]\n^3131FF{*}^000000.. Is that your name?\nHmm, your handwriting is not clear. I can't read. it	[萊茵伊貝努勒]\n^3131FF{*}^000000……這是你的名字嗎？\n嗯，你的字跡不太清楚，我看不懂。
+say	[Lime Evenor]\n^3131FF{*}^000000, tell me what you want to register for.\nWhich map should we go to?	[萊茵伊貝努勒]\n^3131FF{*}^000000，請告訴我你要登記什麼。\n我們該去哪張地圖？
+say	[Lime Evenor]\n^3131FFMission Map: {*}^000000\nhum, I will note that.	[萊茵伊貝努勒]\n^3131FF任務地圖：{*}^000000\n嗯，我記下來了。
+say	[Lime Evenor]\nPlease let me know what kind of missions your are lookng for.\nIt should be briefly like 'Hunt 10 Porings.'	[萊茵伊貝努勒]\n請告訴我你要找的是哪種任務。\n要簡短，像是「獵殺 10 隻波利」這樣。
+say	[Lime Evenor]\nAre you done?\nLet me check.	[萊茵伊貝努勒]\n寫好了嗎？\n我確認一下。
+say	[Lime Evenor]\nHuh...........	[萊茵伊貝努勒]\n呃…………
+say	[Lime Evenor]\nHum.. huh??..................	[萊茵伊貝努勒]\n嗯……咦？？………………
+say	[Lime Evenor]\nI think you should complete one of our missions first before you take up a new mission.	[萊茵伊貝努勒]\n我想你在接新任務之前，應該先完成我們的一個任務。
+say	[Lime Evenor]\n^3131FFClient: Lime Evenor^000000\n^3131FFMission: Practice your handwriting for one month.^000000\nYou've got really bad penmanship!	[萊茵伊貝努勒]\n^3131FF委託人：萊茵伊貝努勒^000000\n^3131FF任務：練字一個月。^000000\n你的字真的有夠醜！
+say	[Lime Evenor]\n^3131FFMission:{*}^000000\nAnyway, you are done registering for a new mission.	[萊茵伊貝努勒]\n^3131FF任務：{*}^000000\n總之，新任務已經登記完成了。
+say	[Lime Evenor]\nMissions are fully booked. You have to wait for an spot to clear up.\nPlease kindly wait until your turn.	[萊茵伊貝努勒]\n任務已經額滿了，你得等空位出來。\n請耐心等候。
+say	[Lime Evenor]\nWould like to try some missions as an Eden member?	[萊茵伊貝努勒]\n想以伊甸園成員的身分試試看任務嗎？
+say	[Lime Evenor]\nCheck the right side of the bulletin board, there are various kinds of missions waiting for you.\nPlease carefully read the mission list and the qualifications and choose one of them.	[萊茵伊貝努勒]\n看看佈告欄的右邊，有各式各樣的任務在等著你。\n請仔細閱讀任務清單和資格條件，再從中挑選一個。
+say	[Lime Evenor]\nYou need to join Eden Group first if you want to do some missions.	[萊茵伊貝努勒]\n想執行任務的話，你得先加入伊甸園。
+say	[Lime Evenor]\nIf you have any questions please come back again.	[萊茵伊貝努勒]\n有任何問題請再來找我。
+say	[Eden Teleport Officer]\nThose who are wandering around this strange world with aimless eyes listen up and come to me!\nEden group is here to help you and will show you the great future.	[伊甸園傳送師]\n在這奇妙的世界裡漫無目的徘徊的人們，聽好了，到我這裡來！\n伊甸園會幫助你們，為你們指引美好的未來。
+say	[Eden Teleport Officer]\nYou have nothing to do but waste your time?\nYou are eager to do something good but no one offers you work?\nWould you like to be a problem solver?\nEden group is here to solve your problem.	[伊甸園傳送師]\n無所事事，只能虛度光陰？\n想做點好事，卻沒人給你工作？\n想成為解決問題的人嗎？\n伊甸園就是來解決你的問題的。
+menu	Move to Eden Group.	前往伊甸園。
+menu	Don't want to talk anymore.	不想再聊了。
+say	[Eden Teleport Officer]\nLet's go to our secret base!	[伊甸園傳送師]\n前往我們的秘密基地吧！
+say	[Eden Teleport Officer]\nIf you don't know what to do for your future, don't hesitate to tell me. Just drop by and talk to me! Ok?	[伊甸園傳送師]\n如果不知道未來該做什麼，別猶豫，儘管告訴我。順道過來找我聊聊就好！好嗎？
+say	[Lime Evenor]\nOh, it is an exclusive place only for Eden's members.\nIf you are a member, you can come whenever you want!	[萊茵伊貝努勒]\n喔，這裡是伊甸園成員專屬的地方。\n如果你是成員，隨時都可以來！
+menu	Don't Enter.	不進去。
+say	This door is beautifully decorated but seems a little bit too heavy.	這扇門裝飾得很漂亮，但好像有點太重了。
+say	[Lime Evenor]\nWell, if you are not interested.	[萊茵伊貝努勒]\n好吧，如果你沒興趣的話。
+say	[Lime Evenor]\nOh, this is an exclusive place for Eden's members only.\nIf you want to go inside, you have to join the Eden Group.	[萊茵伊貝努勒]\n喔，這裡是伊甸園成員專屬的地方。\n想進去的話，你得先加入伊甸園。
+say	[Old Adventurer]\nHarsh, I am strong enough even if I look old! What is her name? Lime Evenor? She just ignores me like I am a some kind of old senile bastard.	[年邁的冒險家]\n太過分了，我雖然看起來老，身子骨可硬朗得很！她叫什麼來著？萊茵伊貝努勒？她把我當成老糊塗一樣不理不睬。
+say	[Old Adventurer]\nI came here to join the Eden group! I don't deserve this!\nDo you also think I look like I'm senile?	[年邁的冒險家]\n我是來加入伊甸園的！我不該受這種待遇！\n你也覺得我看起來老糊塗了嗎？
+say	[Eden's Chief]\n{*}.. {*}... {*}.... {*}..?	[伊甸園料理師]\n{*}……{*}……{*}……{*}……？
+say	[Eden's Chief]\nOh, Shoot! How many eggs have I done?\nAww!!! I totally forgot! I have to count again!	[伊甸園料理師]\n喔，糟了！我煎到第幾顆蛋了？\n啊啊！我完全忘了！又得重數了！
+say	[Eden's Chief]\nWhy have you asked me to do this? What kind of mission is that?	[伊甸園料理師]\n你為什麼要叫我做這個？這算哪門子任務？
+say	[Eden's Chief]\nWhat are you going to with all of those fried eggs? I am sure you can't eat all of them. You just want to bother me, right?	[伊甸園料理師]\n你要那麼多荷包蛋做什麼？你一定吃不完的。你只是想找我麻煩，對吧？
+say	[Eden's Intern]\nActually, I realized that.	[見習伊甸園成員]\n其實，我發現了。
+say	[Eden's Intern]\nWe have to work really hard unless you want to fail.	[見習伊甸園成員]\n除非想不及格，不然我們得非常努力才行。
+say	[Eden's Intern]\nBut, I have never learned about pharmaceuticals yet.	[見習伊甸園成員]\n可是，我還沒學過藥學啊。
+say	[Eden's Intern]\nI'm going to fail. I can't do this.	[見習伊甸園成員]\n我一定會不及格的。我辦不到。
+say	[Neede]\nI became a Eden's member several years ago, but it feels like it was yesterday.\nI have been doing lots of work, so I didn't even notice how many years I spent here.	[妮蝶]\n我成為伊甸園成員已經好幾年了，卻感覺像昨天的事。\n工作一直很多，所以我連在這裡待了幾年都沒注意到。
+say	[Neede]\nIt reminds me that it was like a war everyday.	[妮蝶]\n回想起來，每天都像在打仗。
+say	[Neede]\nThe chief of ^3131FFthe restaurant on the right side^000000\nuses too much seasoning every time he cooks, the smell is all over the lobby. We have to open the window regularly because we can't stand the smell!	[妮蝶]\n^3131FF右邊那間餐廳^000000 的料理長\n每次做菜都放太多調味料，味道整個大廳都是。我們受不了那個味道，只好定時開窗！
+say	[Neede]\nAnd, do you see the ^3131FFgymnasium^000000 on the cross of ^3131FFthe north side of the lobby^000000? They always shout when they exercise, I can even hear them from here!	[妮蝶]\n還有，你看到 ^3131FF大廳北側^000000 交叉口的 ^3131FF健身房^000000 了嗎？他們運動時總是大吼大叫，我在這裡都聽得到！
+say	[Neede]\nBesides, the weird girl from ^3131FFthe second floor^000000 is crying all the time. Her cries drive me crazy.	[妮蝶]\n另外，^3131FF2 樓^000000 那個怪女孩一天到晚在哭。她的哭聲快把我逼瘋了。
+say	[Neede]\nAh, that weird girl is actually our boss...	[妮蝶]\n啊，那個怪女孩其實是我們的老大……
+say	[Neede]\nI don't know what she has been up to. But she cries and shouts all the time. Oh, sometimes I hear 'Bang!', loud booming sounds... I don't know where it came from.	[妮蝶]\n我不知道她在搞什麼。不過她總是又哭又叫。喔，有時候還會聽到「砰！」的巨響……不知道是從哪裡傳來的。
+say	[Neede]\nWait!\nShh! It is a secret, you can't tell anybody!	[妮蝶]\n等等！\n噓！這是秘密，你不能告訴任何人！
+say	[Neede]	[妮蝶]
+say	I don't trust Evenor. She never shows her feelings... she's going to snitch on me to my boss.	我不相信伊貝努勒。她從不表露感情……她一定會去跟老大打小報告。
+say	[Lime Evenor]\nI am not that kind of girl.	[萊茵伊貝努勒]\n我才不是那種人。
+say	[Neede]\nHuh? Did you hear that? Gosh~!	[妮蝶]\n咦？你聽到了嗎？天啊～！

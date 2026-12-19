@@ -1,0 +1,291 @@
+# source: rathena/npc/other/arena/arena_aco.txt
+# source: rathena/npc/other/arena/arena_lvl50.txt
+# source: rathena/npc/other/arena/arena_lvl60.txt
+# source: rathena/npc/other/arena/arena_lvl70.txt
+# source: rathena/npc/other/arena/arena_lvl80.txt
+# source: rathena/npc/other/arena/arena_party.txt
+# source: rathena/npc/other/arena/arena_point.txt
+# source: rathena/npc/other/arena/arena_room.txt
+say	Only Acolyte class are applicable to join this mode.	只有服事系職業才能參加這個模式。
+say	[Staff]\nNice work!\nYou might have failed\nthe Time Attack battle,\nbut you still earned a\nsmall Arena Point reward~	[職員]\n辛苦了！\n雖然你限時挑戰失敗了，\n但還是能得到少許競技場點數作為獎勵～
+say	[Staff]\nWait, I'm sorry, but you\nhave too many Arena Points.\nSince you've reached the point\nlimitation, I can't give you any point rewards until you spend\nsome of your Arena Points.	[職員]\n等等，抱歉，你的競技場點數太多了。\n你已經達到點數上限，在你花掉一些競技場點數之前，我沒辦法再給你點數獎勵。
+say	[Staff]\nWell, let me guide\nyou back outside.\nI hope you enjoyed\nyour battle in the area~	[職員]\n好了，我帶你回到外面。\n希望你在競技場的戰鬥玩得開心～
+say	[Staff]\nHow did you...?\nAccording to these re-\nUh oh. These records\ngot messed up somehow.\nTh-This isn't good at all!\nNow what am I gonna do?	[職員]\n你是怎麼……？\n根據這些紀……\n糟了，這些紀錄不知怎麼搞的全亂了。\n這、這下可不妙！\n我該怎麼辦才好？
+say	[Staff]\nWell, I'll give you the\nbenefit of the doubt and\nassume you completed the\narena battle under the time\nlimit. So, let me give you the\nstandard Arena Point reward.	[職員]\n好吧，我就姑且相信你，當作你在時限內完成了競技場戰鬥。\n我就給你標準的競技場點數獎勵吧。
+say	[Staff]\nI'm really sorry about\nthis, especially if you\nbroke some record, but\nall I can do is restore your\nHP and SP for you, {*}.	[職員]\n真的很抱歉，尤其你可能破了紀錄，\n但我能做的只有幫你恢復 HP 和 SP，{*}。
+say	[Staff]	[職員]
+say	Thank you.\nI hope you enjoy\nyour time in the Arena~	謝謝。\n希望你在競技場玩得愉快～
+say	[Staff]\n^3131FF{*}^000000, right?\nHey, you did great! You\ncompleted this Arena Battle\nin {*} min and {*} seconds!	[職員]\n你是 ^3131FF{*}^000000 對吧？\n嘿，你表現得很棒！\n你花了 {*} 分 {*} 秒完成了這場競技場戰鬥！
+say	[Staff]\nCurrently, ^3131FF{*}^000000\nis the top player, with a record\nof ^3131FF{*}^000000 minutes, ^3131FF{*}^000000 seconds, of the Acolyte Class Time Force Battle.	[職員]\n目前服事系限時激鬥的第一名是 ^3131FF{*}^000000，\n紀錄為 ^3131FF{*}^000000 分 ^3131FF{*}^000000 秒。
+say	[Staff]\nWait a second...\nYour time is better\nthan that. Well now.\nIt's time I made a little\ncorrection to the records.	[職員]\n等一下……\n你的時間比那更快。\n好啦，\n看來我得把紀錄修正一下了。
+say	[Staff]\nWow! A new record!\nExcellent!	[職員]\n哇！新紀錄！\n太棒了！
+say	[Staff]\n^333333*Ahem*^000000 Oh wow!\nA new record! Your\nname will now be listed\nunder the Time Force Battle\nArena - Acolyte Class Record!	[職員]\n^333333*咳咳*^000000 喔，哇！\n新紀錄！你的名字將會登上\n限時激鬥競技場－服事系紀錄！
+say	[Staff]\nAlright, let me reward you\nwith some Arena Poi--Wait.\nI can't. Your Arena Points are\nalready maxed out. I'm sorry,\nbut you'll have to spend some before you can receive more points.	[職員]\n好，讓我給你一些競技場點……等等。\n不行，你的競技場點數已經滿了。\n抱歉，你得先花掉一些才能再拿點數。
+say	[Staff]\nAnyway, you can check\nyour current Arena Point\ntotal in the Arena Lobby\nwith Vendigos. Well, I hope\nyou enjoyed your battle. Now, let me guide you back outside...	[職員]\n總之，你可以在競技場大廳找文迪戈斯查詢目前的競技場點數。\n希望你戰鬥得愉快。那麼，我帶你回到外面……
+say	[Staff]\nLet me reward you with some\nArena Points. This time, you'll\nbe getting more points since\nyou set a new record. Please\ntalk with ^3131FFVendigos^000000 in the lobby\nto check your new point total.	[職員]\n讓我給你一些競技場點數。\n這次你創下新紀錄，所以會拿到更多點數。\n請到大廳找 ^3131FF文迪戈斯^000000 查詢新的點數總額。
+say	[Staff]\nWell, I hope you\nenjoyed your battle.\nNow let me guide you\nback to the Arena Lobby...	[職員]\n希望你戰鬥得愉快。\n那麼我帶你回競技場大廳……
+say	[Staff]\nYou didn't break the\ncurrent record this time,\nbut you still gave an awesome\nperformance. Excellent work!	[職員]\n這次你沒有打破目前的紀錄，\n但表現還是很精彩。做得好！
+say	[Staff]\nLet me reward you\nwith some Arena Points.\nPlease check your new\nArena Point total in the\nArena Lobby by speaking\nto the friendly ^3131FFVendigos.^000000	[職員]\n讓我給你一些競技場點數。\n請到競技場大廳找親切的 ^3131FF文迪戈斯^000000 \n查詢新的競技場點數總額。
+say	[Staff]\nWow! A new record!\nThis is awsome!	[職員]\n哇！新紀錄！\n太厲害了！
+say	[Staff]\nOooh... A brand new\nrecord. ^3131FF{*}^000000, your\nname will now be listed in\nthe Time Force Battle Arena\nAcolyte Class Records.\nCongratulations~	[職員]\n喔喔……全新的紀錄。\n^3131FF{*}^000000，你的名字將會登上\n限時激鬥競技場服事系紀錄。\n恭喜～
+say	[Mathea]\nHello, I'm in charge of\nthe Acolyte Class Records\nin the Arena. If you'd like to\nview the other records, please\ntalk to the Arena Record Staff,\nOwen Kheuv, and he'll help you.	[瑪西亞]\n你好，我負責競技場的服事系紀錄。\n想查看其他紀錄的話，\n請找競技場紀錄職員歐文．奇烏夫，他會幫你。
+say	[Mathea]\nWould you like to\nsee who are the top\nplayers in the Acolyte\nClass Arena Challenges?\nPlease choose from the menu.	[瑪西亞]\n想看看服事系競技場挑戰的頂尖玩家是誰嗎？\n請從選單中選擇。
+menu	Acolyte Mode	服事模式
+menu	Priest - Level 70 or lower	祭司－等級 70 以下
+menu	Priest - Level 80 or lower	祭司－等級 80 以下
+menu	Priest - Level 90 or lower	祭司－等級 90 以下
+menu	Priest - Level 91 ~	祭司－等級 91～
+say	[Mathea]\n^3131FF{*}^000000\nis the top player of the\nAcolyte Mode, finishing\nwith a time of ^3131FF{*}^000000 minutes\nand ^3131FF{*}^000000 seconds. Thank you\nfor participating in the Arena.	[瑪西亞]\n服事模式的第一名是 ^3131FF{*}^000000，\n完成時間為 ^3131FF{*}^000000 分 ^3131FF{*}^000000 秒。\n感謝你參加競技場。
+say	[Mathea]\n^3131FF{*}^000000\nis the top player of this\nPriest Mode, finishing \nwith a time of ^3131FF{*} minutes\nand ^3131FF{*} seconds. Thank you\nfor participating in the Arena.	[瑪西亞]\n這個祭司模式的第一名是 ^3131FF{*}^000000，\n完成時間為 ^3131FF{*} 分 ^3131FF{*} 秒。\n感謝你參加競技場。
+say	[Alias]\nHello there, I'm here\nto inform you about\nthe Izlude Arena's\nAcolyte Class Mode.\nMy name is Alias,\nyour Arena Guide.	[艾莉亞斯]\n你好，我是來介紹依斯魯得島競技場服事系模式的。\n我叫艾莉亞斯，是你的競技場嚮導。
+say	[Alias]\nNow, there are two modes\nunder Acolyte Class Mode.\nThese are ^3131FFAcolyte Mode^000000 and\n^3131FFPriest Mode^000000. For both modes,\nyou will need to wait inside the ^3131FFAcolyte Class Waiting Room^000000.	[艾莉亞斯]\n服事系模式底下有兩種模式：\n^3131FF服事模式^000000 和 ^3131FF祭司模式^000000。\n兩種模式都要在 ^3131FF服事系等候室^000000 裡等待。
+say	[Alias]\nOnce it's your turn,\nyou'll be sent out of the\nwaiting room and guided to\nthe arena grounds. Oh, and\nthe entrance fee is 1,000 zeny.	[艾莉亞斯]\n輪到你的時候，你會被送出等候室，引導到競技場。\n喔對了，入場費是 1,000 Zeny。
+say	[Alias]\nIt'll be handy to know\nthat the Red Plants and\nPermeters in the Acolyte\nClass Mode will drop items\nand give experience. Other\nmonsters, however, won't.	[艾莉亞斯]\n先告訴你一件有用的事：\n服事系模式裡的紅草和果樹龜會掉落道具，也有經驗值。\n其他魔物則不會。
+say	[Alias]\nOnce you've been guided\nto the actual arena grounds,\nlisten to ^3131FFTrocco^000000 for the mission objectives that you will have to\ncomplete within the time limit\nof ^3131FF8 minutes^000000. Don't forget~	[艾莉亞斯]\n被引導到競技場之後，請聽 ^3131FF特羅可^000000 說明任務目標，\n你必須在 ^3131FF8 分鐘^000000 的時限內完成。別忘了～
+say	[Alias]\nUpon completing the\nentire stage, you will be\nwarped to the ^3131DDFinale Waiting\nRoom^000000 where you'll be rewarded\nwith Arena Points. But you must get your points within 1 minute.	[艾莉亞斯]\n完成整個關卡後，你會被傳送到 ^3131DD終點等候室^000000，\n在那裡領取競技場點數獎勵。\n不過你必須在 1 分鐘內領取點數。
+say	[Alias]\nOnce you're automatically\nsent outside of the Finale\nWaiting Room, you won't have\nthe chance to get your Arena\nPoints if you didn't get them\nthere, so be careful~	[艾莉亞斯]\n一旦被自動送出終點等候室，\n如果你還沒在那裡領取競技場點數，就再也拿不到了，\n要小心喔～
+say	[Alias]\nWell, I hope you enjoy\nthe Acolyte Mode Arena!\nGood luck and good fighting!	[艾莉亞斯]\n希望你玩得開心！\n祝你好運，奮戰到底！
+say	^3355FFIncorrect Password.^000000	^3355FF密碼錯誤。^000000
+say	[!!CAUTION!!]\n^3355FFThe following menu\nthe record for that\nparticular mode in the\nArena Acolyte Class Mode.^000000	[!!注意!!]\n^3355FF以下選單為競技場服事系模式中該模式的紀錄。^000000
+menu	~level 70	～等級 70
+menu	~level 80	～等級 80
+menu	~level 90	～等級 90
+menu	~level	～等級
+say	^3355FFCommand has\nbeen canceled.^000000	^3355FF指令已取消。^000000
+say	Command has\nbeen canceled.	指令已取消。
+say	This NPC opens and\ncloses the Warp Portal\nto the Arena's Acolyte\nClass Mode. Choose\nan option from the menu.	這個 NPC 負責開關競技場服事系模式的傳送點。\n請從選單中選擇。
+menu	Warp ON	開啟傳送
+menu	Warp OFF	關閉傳送
+say	The Warp Portal\nwill be opened shortly.	傳送點即將開啟。
+say	The Warp Portal\nwill be closed shortly.	傳送點即將關閉。
+say	[Staff]\nYou did a good job.\nEven if you have failed to clear a time attack battle, I will reward you with a small amount of arena points.	[職員]\n你做得很好。\n雖然限時挑戰失敗了，我還是給你少許競技場點數作為獎勵。
+say	[Staff]\nUh huh!\nYou already have enough arena points.\nPlease spend some arena points later. When I see you next time, I will make sure to give you some reward.	[職員]\n啊哈！\n你的競技場點數已經夠多了。\n之後請花掉一些競技場點數。下次見到你時，我一定會給你獎勵。
+say	[Staff]\nLet me guide you outside. I hope you had a good time.	[職員]\n我帶你到外面。希望你玩得愉快。
+say	[Staff]\nWow, you did a good job~ \nYour name is...^3131FF{*}^000000, isn't it?\n^3131FF{*}^000000, total time you spent to pass the battle..	[職員]\n哇，你做得真好～\n你的名字是……^3131FF{*}^000000 對吧？\n^3131FF{*}^000000，你通過這場戰鬥花費的總時間……
+say	[Staff]\nis {*}minutes {*}seconds.\nCongratulations!	[職員]\n是 {*} 分 {*} 秒。\n恭喜！
+say	[Staff]\nThe fastest player among people who cleared lvl 50s arena time force battle is ^3131FF{*}^000000.	[職員]\n通過 50 級競技場限時激鬥的人之中，最快的是 ^3131FF{*}^000000。
+say	[Staff]\n^3131FF{*}^000000's running time was ^3131FF{*}^000000minutes ^3131FF{*}^000000seconds.	[職員]\n^3131FF{*}^000000 的時間是 ^3131FF{*}^000000 分 ^3131FF{*}^000000 秒。
+say	[Staff]\nAlthough you failed to make a new record, I hope you will succeed next time.	[職員]\n雖然你沒能創下新紀錄，希望下次能成功。
+say	[Staff]\nThen let me reward you with some arena points....eh?\nYour arena points have exceeded the maximum amount. I cannot give you more points until you spend some points.	[職員]\n那麼讓我給你一些競技場點數……咦？\n你的競技場點數已經超過上限了。在你花掉一些點數之前，我不能再給你點數。
+say	[Staff]\nYou can check the amount of arena points you have in the arena waiting room.	[職員]\n你可以在競技場等候室查詢自己的競技場點數。
+say	[Staff]\nI hope you had a good time and let me guide you to the entrance of arena.\nThank you.	[職員]\n希望你玩得愉快，我帶你到競技場入口。\n謝謝你。
+say	[Staff]\nLet me reward you some arena points.\nIf you wish to check the amount of arena points you have, please go talk to ^3131FFVendigos^000000 at the arena entrance.	[職員]\n讓我給你一些競技場點數。\n想查詢自己的競技場點數，請到競技場入口找 ^3131FF文迪戈斯^000000。
+say	[Staff]\nLet me guide you to the entrance of arena.\nSee you later~	[職員]\n我帶你到競技場入口。\n下次見～
+say	[Staff]\nWow! You have renewed the record!\nWhat a great job!	[職員]\n哇！你刷新紀錄了！\n幹得真好！
+say	[Staff]\nYou have been recorded as the fastest player among people who cleared ^FF0000Arena Time Force Battle lvl 50s^000000, ^3131FF{*}^000000.	[職員]\n^3131FF{*}^000000，你已被登記為通過 ^FF0000競技場限時激鬥 50 級^000000 的人之中最快的玩家。
+say	[Staff]\nLet me reward you with some arena points.\nAt the same time, since you have renewed the record you will receive an extra amount of the points this time.	[職員]\n讓我給你一些競技場點數。\n同時，因為你刷新了紀錄，這次會額外多拿一些點數。
+say	[Staff]\nThe fastest player among people who cleared Lv60 arena time force battle is ^3131FF{*}^000000.	[職員]\n通過 60 級競技場限時激鬥的人之中，最快的是 ^3131FF{*}^000000。
+say	[Staff]\nYou have been recorded as the fastest player among people who cleared ^FF0000Arena Time Force Battle lvl 60s^000000, ^3131FF{*}^000000.	[職員]\n^3131FF{*}^000000，你已被登記為通過 ^FF0000競技場限時激鬥 60 級^000000 的人之中最快的玩家。
+say	[Staff]\nThe fastest player among people who cleared Lv70 arena time force battle is ^3131FF{*}^000000.	[職員]\n通過 70 級競技場限時激鬥的人之中，最快的是 ^3131FF{*}^000000。
+say	[Staff]\nYou have been recorded as the fastest player among people who cleared ^FF0000Arena Time Force Battle lvl 70s^000000, ^3131FF{*}^000000.	[職員]\n^3131FF{*}^000000，你已被登記為通過 ^FF0000競技場限時激鬥 70 級^000000 的人之中最快的玩家。
+say	[Staff]\nThe fastest player among people who cleared Lv80 arena time force battle is ^3131FF{*}^000000.	[職員]\n通過 80 級競技場限時激鬥的人之中，最快的是 ^3131FF{*}^000000。
+say	[Staff]\nYou have been recorded as the fastest player among people who cleared ^FF0000Arena Time Force Battle lvl 80s^000000, ^3131FF{*}^000000.	[職員]\n^3131FF{*}^000000，你已被登記為通過 ^FF0000競技場限時激鬥 80 級^000000 的人之中最快的玩家。
+say	[Helper Iriff]\nGood day, challengers!\nYou are in the party arena waiting room.	[助手伊莉芙]\n挑戰者們，你們好！\n這裡是隊伍競技場的等候室。
+say	[Helper Iriff]\nOnly one person at a time is allowed to stay in this waiting room.\nWould you like to start a battle now?	[助手伊莉芙]\n這間等候室一次只能待一個人。\n要現在開始戰鬥嗎？
+say	[Helper Iriff]\nI see.\nHowever, please remember you have only a limited amount of time.	[助手伊莉芙]\n我知道了。\n不過請記得，時間是有限的。
+say	[Helper Iriff]\nThank you, let me start a battle.\nA warp portal leading to the arena room will be open.\nI hope you will survive until the end of the battle and engrave your name on the list of honor...	[助手伊莉芙]\n謝謝，我來開始戰鬥。\n通往競技場的傳送點即將開啟。\n希望你能撐到戰鬥結束，把名字刻在榮譽榜上……
+say	[Staff]\nThe fastest party among people who cleared party arena time force battle is ^3131FF{*}^000000.	[職員]\n通過隊伍競技場限時激鬥的隊伍之中，最快的是 ^3131FF{*}^000000。
+say	[Staff]\nYou can record you and your party members on ^FF0000the hall of Arena Time Force Battle party ^000000.\nWhen you enter a name, the name will be remained on the top unless someone make a new record.	[職員]\n你可以把自己和隊友記錄在 ^FF0000競技場限時激鬥隊伍名人堂^000000 上。\n輸入名稱後，除非有人創下新紀錄，否則這個名稱會一直留在榜首。
+say	[Staff]\nPlease enter a name within 10 letters which can represent you and your party members.	[職員]\n請輸入 10 個字以內、能代表你和隊友的名稱。
+menu	Ok.	好。
+menu	Let me think.	讓我想想。
+say	[Staff]\nYou have entered ^3131FF{*}^000000. Is it correct?	[職員]\n你輸入的是 ^3131FF{*}^000000，對嗎？
+say	[Staff]\nYour record has been entered.	[職員]\n你的紀錄已登錄。
+say	[Staff]\nPlease take your time and think up a nice name.	[職員]\n請慢慢想個好名字吧。
+say	[Arena Point Manager]\nI hope you're having a good\ntime in the Arena. If you've\nearned Turbo Track Points at\nAl De Baran's Turbo Track, I can,\nconvert them into Arena Points.	[競技場點數管理員]\n希望你在競技場玩得愉快。\n如果你在艾爾帕蘭的競速場地賺到了競速點數，\n我可以幫你換成競技場點數。
+menu	Point Check	查詢點數
+menu	Convert Points	兌換點數
+menu	^660000Conversion Info^000000	^660000兌換說明^000000
+say	[Arena Point Manager]\n{*},\nyou currently have\n{*} Arena Points\nand {*} Turbo Track Points.	[競技場點數管理員]\n{*}，\n你目前有 {*} 點競技場點數，\n以及 {*} 點競速點數。
+say	[Arena Point Manager]\nPlease choose from among\nthe Track Point to Arena Point\nconversions. Keep in mind that\nwhen you convert more than 10\nTrack Points at one time, you can only convert in ^4D4DFFmultiples of 10^000000.	[競技場點數管理員]\n請選擇要將多少競速點數兌換成競技場點數。\n請注意，一次兌換超過 10 點競速點數時，只能以 ^4D4DFF10 的倍數^000000 兌換。
+menu	2 TP -> 1 AP	2 TP → 1 AP
+menu	4 TP -> 2 AP	4 TP → 2 AP
+menu	6 TP -> 3 AP	6 TP → 3 AP
+menu	8 TP -> 4 AP	8 TP → 4 AP
+menu	10 TP and more	10 TP 以上
+say	[Arena Point Manager]\nPlease enter the number\nof times you wish to convert\n10 Turbo Track Points into\nArena Points. The largest\nvalue you may enter is 20.\nTo cancel, enter ''^3355FF0^000000.''	[競技場點數管理員]\n請輸入要把 10 點競速點數兌換成競技場點數的次數。\n最多可輸入 20。\n要取消請輸入「^3355FF0^000000」。
+say	[Arena Point Manager]\nYou have\ncanceled\nthis service.	[競技場點數管理員]\n你已取消這項服務。
+say	[Arena Point Manager]\nYour request exceeds\nthe maximum limit. Please\nenter a value no greater than 20.	[競技場點數管理員]\n你輸入的數值超過上限。\n請輸入 20 以下的數值。
+say	[Arena Point Manager]\nYou will exceed the\nmaximum amount of\nArena Points if we proceed\nwith this conversion of your\nTurbo Track Points. You cannot\nhave more than 29,000 Arena Points.	[競技場點數管理員]\n如果進行這次競速點數的兌換，\n你的競技場點數將會超過上限。\n競技場點數最多不能超過 29,000 點。
+say	[Arena Point Manager]\nPlease spend some of\nyour Arena Points before\nusing this service again.\nThank you for your patronage.	[競技場點數管理員]\n請先花掉一些競技場點數，\n再來使用這項服務。\n感謝您的惠顧。
+say	[Arena Point Manager]\nI'm sorry, but\nyou don't have enough\nTurbo Track Points to\nperform this Arena\nPoint conversion.	[競技場點數管理員]\n很抱歉，\n你的競速點數不足，\n無法兌換競技場點數。
+say	[Arena Point Manager]\nYou have converted\n10 Turbo Track Points\ninto 5 Arena Points {*} times.\nA total of {*} Turbo Track Points were converted into\n{*} Arena Points.	[競技場點數管理員]\n你已將 10 點競速點數兌換成 5 點競技場點數，共 {*} 次。\n總共將 {*} 點競速點數兌換成\n{*} 點競技場點數。
+say	[Arena Point Manager]\n{*},\nyou now have\n^4682B4{*}^000000 Arena Points\nand ^00688B{*}^000000 Turbo Track Points.\nThank you for your patronage.	[競技場點數管理員]\n{*}，\n你現在有 ^4682B4{*}^000000 點競技場點數，\n以及 ^00688B{*}^000000 點競速點數。\n感謝您的惠顧。
+say	[Arena Point Manager]\n{*},\nyou've converted {*} Track\nPoints into {*} Arena Point.	[競技場點數管理員]\n{*}，\n你已將 {*} 點競速點數兌換成 {*} 點競技場點數。
+say	[Arena Point Manager]\nI'm sorry, but you don't have\nenough Turbo Track Points.\nYou need at least 2 Turbo Track Points for this conversion service.	[競技場點數管理員]\n很抱歉，你的競速點數不足。\n這項兌換服務至少需要 2 點競速點數。
+say	[Vendigos]\nWelcome to the world of Arena, the battle against a time limit.\nMy name is Vendigos, I am here to help you.	[文迪戈斯]\n歡迎來到競技場的世界，與時間賽跑的戰鬥。\n我叫文迪戈斯，是來為你服務的。
+say	[Vendigos]\nIf you have any questions, feel free to ask me.	[文迪戈斯]\n有任何問題，儘管問我。
+menu	How to challenge	挑戰方法
+menu	About Arena Points	關於競技場點數
+menu	My Current Arena Points	我目前的競技場點數
+say	[Vendigos]\nThere are two different kinds of arena mode such as ^3131FFPlayer Mode^000000 and ^3131FFParty Mode^000000.	[文迪戈斯]\n競技場分成 ^3131FF個人模式^000000 和 ^3131FF隊伍模式^000000 兩種。
+say	[Vendigos]\n^3131FFPlayer Mode^000000 consists of 4 different stages based on character level from 50~80.\nFor a party with 5 members, they can participate in ^3131FFParty Mode^000000.	[文迪戈斯]\n^3131FF個人模式^000000 依角色等級 50～80 分成 4 個關卡。\n5 人組成的隊伍則可以參加 ^3131FF隊伍模式^000000。
+say	[Vendigos]\nFor ^3131FFeach Player Mode Stage^000000, characters who are 20 levels higher than the level requirement on each stage cannot enter. This is to prevent high level characters preoccupying a low level stage.	[文迪戈斯]\n^3131FF個人模式的各關卡^000000，比該關卡等級條件高出 20 級的角色不能進入。這是為了防止高等級角色霸佔低等級關卡。
+say	[Vendigos]\nThere are the NPCs for Player Mode Stages from 12 o'clock direction to the reversed clock direction.\nWhile you're waiting in a chat room, you will be automatically guided to an arena room by the waiting order.	[文迪戈斯]\n個人模式各關卡的 NPC 從 12 點鐘方向起，以逆時針方向排列。\n在聊天室等候時，會依排隊順序自動被引導到競技場。
+say	[Vendigos]\nLet me explain about the ^3131FFArena Point^000000.\nIt is a reward point for players who ^3131FFsuccessfully cleared a arena stage^000000, a player can possess the maximum 30,000 points.	[文迪戈斯]\n我來說明一下 ^3131FF競技場點數^000000。\n這是給 ^3131FF成功通過競技場關卡^000000 的玩家的獎勵點數，每位玩家最多可持有 30,000 點。
+say	[Vendigos]\nEven if you did not clear a stage due to time-over or other errors, you will be given a very small amount of arena points.	[文迪戈斯]\n即使因為超時或其他失誤沒能通過關卡，也會得到非常少量的競技場點數。
+say	[Vendigos]\nRegarding the use of Arena Points,\nwe are providing various services such as souvenir photograph services through an NPC named Givu.	[文迪戈斯]\n至於競技場點數的用途，\n我們透過一位叫吉布的 NPC 提供紀念照拍攝等各種服務。
+say	[Vendigos]\nLet me check {*}'s current arena points.	[文迪戈斯]\n我來查一下 {*} 目前的競技場點數。
+say	[Vendigos]\n{*} has total ^3131FF{*}^000000 points.	[文迪戈斯]\n{*} 總共有 ^3131FF{*}^000000 點。
+say	[Vendigos]\nIf you wish to know how to use arena points, please refer to the 2nd menu ^3131FF'About Arena Points'^000000.	[文迪戈斯]\n想知道競技場點數的用法，請參考第 2 個選項 ^3131FF「關於競技場點數」^000000。
+say	[Vendigos]\nOkay then,\nplease have\na good time.	[文迪戈斯]\n那麼，\n祝你玩得愉快。
+say	[Vendigos]\nIs there anything\nmore I can help you with?	[文迪戈斯]\n還有什麼需要我幫忙的嗎？
+say	[Owen Kheuv]\nHello, my name is Own Kheuv\nin charge of every arena stage record of players.	[歐文．奇烏夫]\n你好，我叫歐文．奇烏夫，\n負責所有玩家的競技場關卡紀錄。
+say	[Owen Kheuv]\nWould you like to check the top record players in each stage?\nIf so, please choose a menu below.	[歐文．奇烏夫]\n想查看各關卡的最高紀錄保持者嗎？\n想的話，請從下方選單選擇。
+menu	Lv 50 Stage	50 級關卡
+menu	Lv 60 Stage	60 級關卡
+menu	Lv 70 Stage	70 級關卡
+menu	Lv 80 Stage	80 級關卡
+menu	Party Stage	隊伍關卡
+say	[Owen Kheuv]\nCurrently the top player of the arena Lv 50 stage is ^3131FF {*}^000000, the top record is ^3131FF{*}^000000 minutes ^3131FF{*}^000000 seconds.	[歐文．奇烏夫]\n目前競技場 50 級關卡的第一名是 ^3131FF {*}^000000，最高紀錄為 ^3131FF{*}^000000 分 ^3131FF{*}^000000 秒。
+say	[Owen Kheuv]\nCurrenly the top player of the arena Lv 60 stage is ^3131FF{*}^000000, the top record is ^3131FF{*}^000000 minutes ^3131FF{*}^000000 seconds.	[歐文．奇烏夫]\n目前競技場 60 級關卡的第一名是 ^3131FF{*}^000000，最高紀錄為 ^3131FF{*}^000000 分 ^3131FF{*}^000000 秒。
+say	[Owen Kheuv]\nCurrenly the top player of the arena Lv 70 stage is ^3131FF{*}^000000, the top record is ^3131FF{*}^000000 minutes ^3131FF{*}^000000 seconds.	[歐文．奇烏夫]\n目前競技場 70 級關卡的第一名是 ^3131FF{*}^000000，最高紀錄為 ^3131FF{*}^000000 分 ^3131FF{*}^000000 秒。
+say	[Owen Kheuv]\nCurrenly the top player of the arena Lv 80 stage is ^3131FF{*}^000000, the top record is ^3131FF{*}^000000 minutes ^3131FF{*}^000000 seconds.	[歐文．奇烏夫]\n目前競技場 80 級關卡的第一名是 ^3131FF{*}^000000，最高紀錄為 ^3131FF{*}^000000 分 ^3131FF{*}^000000 秒。
+say	[Owen Kheuv]\nCurrenly the top party is ^3131FF{*}^000000, the top record is ^3131FF{*}^000000 minutes ^3131FF{*}^000000 seconds.	[歐文．奇烏夫]\n目前第一名的隊伍是 ^3131FF{*}^000000，最高紀錄為 ^3131FF{*}^000000 分 ^3131FF{*}^000000 秒。
+say	[Pat]\nWelcome, welcome.\nI am a helper of the Lv 50 arena stage.	[派克]\n歡迎歡迎。\n我是 50 級競技場關卡的助手。
+say	[Pat]\nThis ^3131FFLv 50 arena stage^000000\nis accessable to characters from ^FF0000level 50^000000 to ^FF0000level 69^000000.	[派克]\n這個 ^3131FF50 級競技場關卡^000000\n開放給 ^FF0000等級 50^000000 到 ^FF0000等級 69^000000 的角色進入。
+say	[Pat]\nThis level limitation is to prevent high level characters abusing low level arena stages. I hope you will understand.\nAlso we accept an entrance fee, 1,000 zeny.	[派克]\n這個等級限制是為了防止高等級角色濫用低等級競技場關卡，請見諒。\n另外，入場費是 1,000 Zeny。
+say	[Pat]\nLet me introduce you about the play rules of arena.	[派克]\n我來介紹一下競技場的遊戲規則。
+say	[Pat]\n^3131FFWait in a chat room for your turn coming.^000000\nWhen it's your turn, you will be automatically warped to an arena map.	[派克]\n^3131FF請在聊天室裡等候輪到你。^000000\n輪到你的時候，會自動被傳送到競技場地圖。
+say	[Pat]\nAs immediately as you enter, a timer to check your play time will be activated.\nPlease follow what ^3131FFHeel and Toe^000000 guides you. 	[派克]\n一進場，計算遊戲時間的計時器就會啟動。\n請依照 ^3131FF腳跟與腳尖^000000 的指引行動。
+say	[Pat]\nYou have a ^3131FF5 minutes^000000 battle time.	[派克]\n戰鬥時間為 ^3131FF5 分鐘^000000。
+say	[Pat]\nAfter you clear every room including a boss room, you will be warped again to an ^3131FFending waiting room^000000.\nYou can only allow to stay in the waiting room for ^3131FF1 minute^000000, please hurry up to receive the arena points and leave.	[派克]\n通過包含頭目房在內的所有房間後，你會再被傳送到 ^3131FF終點等候室^000000。\n等候室最多只能待 ^3131FF1 分鐘^000000，請盡快領取競技場點數後離開。
+say	[Pat]\nIf you stay over 1 minute inside the ending waiting room, you will be forced outside and will not receive any arena points. Please remember that.	[派克]\n如果在終點等候室待超過 1 分鐘，就會被強制送出去，拿不到任何競技場點數。請記住這點。
+say	[Pat]\nI hope you will have a good time.	[派克]\n祝你玩得愉快。
+say	[Ben]\nWelcome, welcome.\nI am a helper of the Lv 60 arena stage.	[班]\n歡迎歡迎。\n我是 60 級競技場關卡的助手。
+say	[Ben]\nThis ^3131FFLv 60 arena stage^000000\nis accessable to characters from ^FF0000level 60^000000 to ^FF0000level 79^000000.	[班]\n這個 ^3131FF60 級競技場關卡^000000\n開放給 ^FF0000等級 60^000000 到 ^FF0000等級 79^000000 的角色進入。
+say	[Ben]\nThis level limitation is to prevent high level characters abusing low level arena stages. I hope you will understand.\nAlso we accept an entrance fee, 1,000 zeny.	[班]\n這個等級限制是為了防止高等級角色濫用低等級競技場關卡，請見諒。\n另外，入場費是 1,000 Zeny。
+say	[Ben]\nLet me introduce you about the play rules of arena.	[班]\n我來介紹一下競技場的遊戲規則。
+say	[Ben]\n^3131FFWait in a chat room for your turn coming.^000000\nWhen it's your turn, you will be automatically warped to an arena map.	[班]\n^3131FF請在聊天室裡等候輪到你。^000000\n輪到你的時候，會自動被傳送到競技場地圖。
+say	[Ben]\nAs immediately as you enter, a timer to check your play time will be activated.\nPlease follow what ^3131FFMinilover^000000 guides you. 	[班]\n一進場，計算遊戲時間的計時器就會啟動。\n請依照 ^3131FF迷你情人^000000 的指引行動。
+say	[Ben]\nYou have a ^3131FF6 minutes^000000 battle time.	[班]\n戰鬥時間為 ^3131FF6 分鐘^000000。
+say	[Ben]\nAfter you clear every room including a boss room, you will be warped again to an ^3131FFending waiting room^000000.\nYou can only allow to stay in the waiting room for ^3131FF1 minute^000000, please hurry up to receive the arena points and leave.	[班]\n通過包含頭目房在內的所有房間後，你會再被傳送到 ^3131FF終點等候室^000000。\n等候室最多只能待 ^3131FF1 分鐘^000000，請盡快領取競技場點數後離開。
+say	[Ben]\nIf you stay over 1 minute inside the ending waiting room, you will be forced outside and will not receive any arena points. Please remember that.	[班]\n如果在終點等候室待超過 1 分鐘，就會被強制送出去，拿不到任何競技場點數。請記住這點。
+say	[Ben]\nI hope you will have a good time.	[班]\n祝你玩得愉快。
+say	[Vicious]\nHey there.\nMy name is Vicious, I am a helper of Lv 70 arena stage.\n(...I have no clue how the hell I put myself into this crappy work...mumble mumble...grumble grumble..)	[維休斯]\n嘿。\n我叫維休斯，是 70 級競技場關卡的助手。\n（……我到底是怎麼淪落到做這種爛工作的……碎碎唸……嘀嘀咕咕……）
+say	[Vicious]\nThis ^3131FFLv 70 arena stage^000000\nis accessable to characters from ^FF0000level 70^000000 to ^FF0000level 89^000000.	[維休斯]\n這個 ^3131FF70 級競技場關卡^000000\n開放給 ^FF0000等級 70^000000 到 ^FF0000等級 89^000000 的角色進入。
+say	[Vicious]\nThis level limitation is to prevent high level characters abusing low level arena stages. I hope you will understand.\nAlso we accept an entrance fee, 1,000 zeny.	[維休斯]\n這個等級限制是為了防止高等級角色濫用低等級競技場關卡，請見諒。\n另外，入場費是 1,000 Zeny。
+say	[Vicious]\nLet me introduce you about the play rules of arena.	[維休斯]\n我來介紹一下競技場的遊戲規則。
+say	[Vicious]\n^3131FFWait in a chat room for your turn coming.^000000\nWhen it's your turn, you will be automatically warped to an arena map.	[維休斯]\n^3131FF在聊天室裡等著輪到你。^000000\n輪到你的時候，會自動被傳送到競技場地圖。
+say	[Vicious]\nAs immediately as you enter, a timer to check your play time will be activated.\nPlease follow what ^3131FFCadilac^000000 guides you. 	[維休斯]\n一進場，計算遊戲時間的計時器就會啟動。\n照 ^3131FF凱迪拉克^000000 的指引做就對了。
+say	[Vicious]\nYou have a ^3131FF7 minutes^000000 battle time.	[維休斯]\n戰鬥時間有 ^3131FF7 分鐘^000000。
+say	[Vicious]\nAfter you clear every room including a boss room, you will be warped again to an ^3131FFending waiting room^000000.\nYou can only allow to stay in the waiting room for ^3131FF1 minute^000000, please hurry up to receive the arena points and leave.	[維休斯]\n通過包含頭目房在內的所有房間後，你會再被傳送到 ^3131FF終點等候室^000000。\n等候室最多只能待 ^3131FF1 分鐘^000000，快點領完競技場點數就走。
+say	[Vicious]\nIf you stay over 1 minute inside the ending waiting room, you will be forced outside and will not receive any arena points. Remember that.	[維休斯]\n如果在終點等候室待超過 1 分鐘，就會被強制送出去，拿不到任何競技場點數。記住了。
+say	[Vicious]\nOkay, take care now.	[維休斯]\n好啦，自己保重。
+say	[Epin]\nGood day,\nI am a helper of Lv 80 arena stage and my name is Epin.\nI like reading and I am 19 years old...huh...? Don't you want to hear about me...?	[艾平]\n你好，\n我是 80 級競技場關卡的助手，我叫艾平。\n我喜歡看書，今年 19 歲……咦……？你不想聽我的事嗎……？
+say	[Epin]\nOkay...	[艾平]\n好吧……
+say	[Epin]\nThis ^3131FFLv 80 arena stage^000000\nis accessable to characters from ^FF0000level 80^000000 to ^FF0000level {*}^000000.	[艾平]\n這個 ^3131FF80 級競技場關卡^000000\n開放給 ^FF0000等級 80^000000 到 ^FF0000等級 {*}^000000 的角色進入。
+say	[Epin]\nThis level limitation is to prevent high level characters abusing low level arena stages. I hope you will understand.\nAlso we accept an entrance fee, 1,000 zeny.	[艾平]\n這個等級限制是為了防止高等級角色濫用低等級競技場關卡，請見諒。\n另外，入場費是 1,000 Zeny。
+say	[Epin]\nLet me introduce you about the play rules of arena.	[艾平]\n我來介紹一下競技場的遊戲規則。
+say	[Epin]\n^3131FFWait in a chat room for your turn coming.^000000\nWhen it's your turn, you will be automatically warped to an arena map.	[艾平]\n^3131FF請在聊天室裡等候輪到你。^000000\n輪到你的時候，會自動被傳送到競技場地圖。
+say	[Epin]\nAs immediately as you enter, a timer to check your play time will be activated.\nPlease follow what ^3131FFActus^000000 guides you. 	[艾平]\n一進場，計算遊戲時間的計時器就會啟動。\n請依照 ^3131FF阿克圖斯^000000 的指引行動。
+say	[Epin]\nYou have a ^3131FF8 minutes^000000 battle time.	[艾平]\n戰鬥時間為 ^3131FF8 分鐘^000000。
+say	[Epin]\nAfter you clear every room including a boss room, you will be warped again to an ^3131FFending waiting room^000000.\nYou can only allow to stay in the waiting room for ^3131FF1 minute^000000, please hurry up to receive the arena points and leave.	[艾平]\n通過包含頭目房在內的所有房間後，你會再被傳送到 ^3131FF終點等候室^000000。\n等候室最多只能待 ^3131FF1 分鐘^000000，請盡快領取競技場點數後離開。
+say	[Epin]\nIf you stay over 1 minute inside the ending waiting room, you will be forced outside and will not receive any arena points. Please remember that.	[艾平]\n如果在終點等候室待超過 1 分鐘，就會被強制送出去，拿不到任何競技場點數。請記住這點。
+say	[Epin]\nI hope you will have a good time.	[艾平]\n祝你玩得愉快。
+say	[Lunic]\nWelcome to party arena stage.\nI hope you will listen carefully to my introduction\nsince this party arena stage is a little bit different from player mode stages.	[盧尼克]\n歡迎來到隊伍競技場關卡。\n隊伍競技場關卡和個人模式關卡有點不同，\n請仔細聽我說明。
+say	[Lunic]\n^3131FFParty Arena Stage^000000\nis accessible to players from ^FF0000level 10^000000 to ^FF0000level {*}^000000.	[盧尼克]\n^3131FF隊伍競技場關卡^000000\n開放給 ^FF0000等級 10^000000 到 ^FF0000等級 {*}^000000 的玩家進入。
+say	[Lunic]\nAlso, arena will be not be started until all of 5 party members enter the room. We accept an entrance fee 1,000 zeny.	[盧尼克]\n另外，5 名隊員沒有全部進入房間前，競技場不會開始。入場費是 1,000 Zeny。
+say	[Lunic]\nLet me introduce you about the play rules of arena.	[盧尼克]\n我來介紹一下競技場的遊戲規則。
+say	[Lunic]\n^3131FFGroup a party with your friends and wait in a chat room^000000.\nYou must form a party beforehand. If you didn't do, you could still play but you would have a lot of inconvenience.	[盧尼克]\n^3131FF請和朋友組成隊伍，在聊天室裡等候^000000。\n必須事先組好隊伍。沒組隊的話雖然還是能玩，但會很不方便。
+say	[Lunic]\nAlso please remember 5 players automatically warped to the arena room will be in order of ^FF0000entering a chat room^000000 not in order of ^FF0000party^000000. Please remember that.	[盧尼克]\n另外請記得，自動傳送到競技場的 5 名玩家，是依 ^FF0000進入聊天室的順序^000000，而不是依 ^FF0000隊伍^000000。請記住這點。
+say	[Lunic]\nAnd please form a party with ^3131FF5 players^000000 before you enter a chat room.	[盧尼克]\n進入聊天室前，請先組成 ^3131FF5 人^000000 隊伍。
+say	[Lunic]\nWhen it becomes your turn, you will be warped into a small map where a warp and a help NPC are located.\nIn case you enter with members of a different party, use the warp to escape the map. Then you will return to the waiting room.	[盧尼克]\n輪到你們時，會被傳送到一張有傳送點和助手 NPC 的小地圖。\n如果和其他隊伍的成員一起進來了，請用傳送點離開那張地圖，就會回到等候室。
+say	[Lunic]\nIn case you enter with your party members, please proceed speaking with the help NPC in the small map.\nThe help NPC is only accessible to talk ^FF0000 1 player ^000000at a time.	[盧尼克]\n如果是和自己的隊員一起進來，請去和小地圖裡的助手 NPC 說話。\n助手 NPC 一次只能和 ^FF0000 1 名玩家^000000 對話。
+say	[Lunic]\nThe NPC will guide you and your party members to the actual arena room.\nHowever, if anyone in the party ^3131FFdoes not have enough money to pay the entrance fee, he will be warped outside^000000.	[盧尼克]\nNPC 會引導你和隊員進入真正的競技場。\n不過，隊伍中如果有人 ^3131FF付不出入場費，就會被傳送到外面^000000。
+say	[Lunic]\nAlso be aware that you can only stay inside the map for ^FF0000 1 minute^000000.	[盧尼克]\n還有，請注意你們只能在那張地圖待 ^FF0000 1 分鐘^000000。
+say	[Lunic]\nAs immediately as you enter the arena map, a timer which calculates your battle time will be activated.\nPlease follow what ^3131FFSlipslowrun^000000 guides you. 	[盧尼克]\n一進入競技場地圖，計算戰鬥時間的計時器就會啟動。\n請依照 ^3131FF慢慢滑^000000 的指引行動。
+say	[Lunic]\nYou will have ^3131FF10 minutes^000000 to clear the stage however it is not that easy to do. And you're advised to use the time wisely.	[盧尼克]\n你們有 ^3131FF10 分鐘^000000 通過關卡，但這可沒那麼容易，建議善用時間。
+say	[Lunic]\nAfter you clear every room including a boss room, you will be warped again to an ^3131FFending waiting room^000000.\nYou can only allow to stay in the waiting room for ^3131FF1 minute^000000, please hurry up to receive the arena points and leave.	[盧尼克]\n通過包含頭目房在內的所有房間後，你們會再被傳送到 ^3131FF終點等候室^000000。\n等候室最多只能待 ^3131FF1 分鐘^000000，請盡快領取競技場點數後離開。
+say	[Lunic]\nIf you stay over 1 minute inside the ending waiting room, you will be forced outside and will not receive any arena points. Please remember that.	[盧尼克]\n如果在終點等候室待超過 1 分鐘，就會被強制送出去，拿不到任何競技場點數。請記住這點。
+say	[Lunic]\nBesides, if a party make a new record on time to clear the map,\n^3131FFthe party master^000000 can record ^3131FFthe party name^000000.	[盧尼克]\n此外，如果隊伍創下通關時間的新紀錄，\n^3131FF隊長^000000 可以登錄 ^3131FF隊伍名稱^000000。
+say	[Lunic]\nIn this case, if a party has more than one master or none, it is impossible to write ^FF0000the top party record^000000.\nTherefore, it is strongly suggested to form one party before entering the arena map.	[盧尼克]\n這時，如果隊伍裡有多位隊長或沒有隊長，就無法登錄 ^FF0000最佳隊伍紀錄^000000。\n因此強烈建議在進入競技場地圖前，先組成同一支隊伍。
+say	[Lunic]\nThank you for listening and\nI hope you will have a good time.	[盧尼克]\n謝謝你耐心聽完，\n祝你玩得愉快。
+say	[Lonik]\nTah dah! Here I am!	[羅尼克]\n噹噹！我來啦！
+say	[Lonik]\nYou are curious if there is anyone inside or not, aren't you?	[羅尼克]\n你很好奇裡面有沒有人，對吧？
+say	[Lonik]\nMy answer is...\n.............	[羅尼克]\n我的答案是……\n…………
+say	Yes!\nThere is someone inside.	有！\n裡面有人。
+say	[Lonik]\nYou'd better wait a little bit longer!	[羅尼克]\n你最好再等一下！
+say	No!\nGo for it, good luck!	沒有！\n上吧，祝你好運！
+say	[Arena Manager]\nCommand has been canceled.	[競技場管理員]\n指令已取消。
+say	Password is incorrect.	密碼錯誤。
+say	[Arena Manager]\nSelect an option.	[競技場管理員]\n請選擇一個選項。
+menu	Restart arena	重啟競技場
+menu	Rearrange the Ranking Time	調整排名時間
+menu	Lv 50	50 級
+menu	Lv 60	60 級
+menu	Lv 70	70 級
+menu	Lv 80	80 級
+menu	Party Mode	隊伍模式
+say	[Arena Manager]\n== Caution ==\nYou have chosen to restart party arena stage.\nDo you wish to proceed?	[競技場管理員]\n== 注意 ==\n你選擇了重啟隊伍競技場關卡。\n確定要繼續嗎？
+say	[Arena Manager]\nThe arena stage has been successfuly reactivated.	[競技場管理員]\n競技場關卡已成功重新啟動。
+say	[Arena Manager]\n== Caution ==\nYou have chosen to restart Lv {*} arena stage.\nDo you wish to proceed?	[競技場管理員]\n== 注意 ==\n你選擇了重啟 {*} 級競技場關卡。\n確定要繼續嗎？
+say	[Arena Manager]\n== Caution ==\n^CE0000You have chosen to rearrange the ranking time. Make sure this is not a good decision unless if something serious was happened!^000000	[競技場管理員]\n== 注意 ==\n^CE0000你選擇了調整排名時間。除非發生了嚴重的狀況，否則這可不是個好決定，請三思！^000000
+say	[Arena Manager]\nAre you sure you want to rearrange the ranking time?	[競技場管理員]\n確定要調整排名時間嗎？
+say	[Arena Manager]\nPhew~ :)	[競技場管理員]\n呼～ :)
+say	[Arena Manager]\nPlease enter a value for minutes first and then seconds.	[競技場管理員]\n請先輸入分鐘數，再輸入秒數。
+say	[Arena Manager]\nCurrent {*} ranker's play time has been rearranged to ^FF0000{*}^000000 minutes and ^FF0000{*}^000000 seconds.	[競技場管理員]\n目前 {*} 第一名的遊戲時間已調整為 ^FF0000{*}^000000 分 ^FF0000{*}^000000 秒。
+say	[Reward Manager]\nCommand has been canceled.	[獎勵管理員]\n指令已取消。
+say	[Reward Manager]\nPassword is incorrect.	[獎勵管理員]\n密碼錯誤。
+say	[Reward Manager]\nYou have chosen to hide the teleporter NPC.	[獎勵管理員]\n你選擇了隱藏傳送 NPC。
+menu	Turn on	開啟
+say	[Reward Manager]\nYou have canceled the command.	[獎勵管理員]\n你已取消指令。
+say	[Reward Manager]\nNPC has been hidden.	[獎勵管理員]\nNPC 已隱藏。
+say	[Reward Manager]\nNPC has been enabled.	[獎勵管理員]\nNPC 已啟用。
+say	[Teleporter]\nI can move you to the reward arena!\nWould you like to go there?	[傳送員]\n我可以帶你到獎勵競技場！\n要過去嗎？
+say	[Teleporter]\nLet me guide you.	[傳送員]\n我來帶路。
+say	[Teleporter]\nNo problem, feel free to come back any time.	[傳送員]\n沒問題，隨時歡迎再來。
+say	- Wait a moment! -\n- Currently you're carrying -\n- too many items with you. -\n- Please lighten your weight -\n- and try again. -	－請稍等！－\n－你身上攜帶的道具太多了。－\n－請減輕負重後再試一次。－
+say	[Givu]\nHello, there. Welcome to the world of Arena.\nMy name is Givu, I am in charge of arena point exchange program.	[吉布]\n你好，歡迎來到競技場的世界。\n我叫吉布，負責競技場點數的兌換。
+say	[Givu]\nYou can exchange your arena points with various stuffs.\nPlease choose a menu below.	[吉布]\n你可以用競技場點數兌換各種東西。\n請從下方選單選擇。
+menu	Exchange with Consumable items	兌換消耗道具
+menu	Exchange with EXP points	兌換經驗值
+menu	Take a Souvenir Picture	拍紀念照
+menu	Check Current Arena Points	查詢目前的競技場點數
+say	[Givu]\nWhat consumable item do you wish to exchange?	[吉布]\n你想兌換哪種消耗道具？
+menu	Honey	蜂蜜
+menu	Mastela Fruit	瑪絲黛拉果實
+menu	Condensed White Potion	白色纖細藥水
+menu	Anodyne	曼特療傷藥
+menu	Old Blue Box	神秘箱子
+menu	Old Purple Box	神秘紫箱
+menu	Old Card Album	老舊收集冊
+say	[Givu]\nWould you like to exchange your arena points with experience points?\nIt requires 40 arena points.	[吉布]\n要用競技場點數兌換經驗值嗎？\n需要 40 點競技場點數。
+say	[Givu]\nYou have canceled your request.	[吉布]\n你已取消申請。
+say	[Givu]\nYou do not have enough arena points.\nPlease check the total amount of arena points you have.	[吉布]\n你的競技場點數不足。\n請確認你持有的競技場點數總額。
+say	[Givu]\nYou have gained experience points. Thank you.	[吉布]\n你獲得了經驗值。謝謝。
+say	[Givu]\nYou have chosen a souvenir picture services.	[吉布]\n你選擇了紀念照服務。
+menu	About souvenir Picture Services	關於紀念照服務
+menu	Take a picture	拍照
+say	[Givu]\nDo you see stairs at the right side of me?	[吉布]\n你有看到我右邊的樓梯嗎？
+say	[Givu]\nAt the stairs, you can take a screenshot with an NPC or a monster.	[吉布]\n在樓梯那邊，你可以和 NPC 或魔物一起拍截圖。
+say	[Givu]\nWhen you choose an NPC or a monster, it will show some emotion icons ^FF0000for 1 minute^000000.	[吉布]\n選好 NPC 或魔物後，它會在 ^FF00001 分鐘內^000000 做出一些表情符號。
+say	[Givu]\nDon't miss the chance to take a picture with your favorite NPC!	[吉布]\n別錯過和你喜歡的 NPC 合照的機會！
+say	[Givu]\nA souvenir picture services is on progress. Please wait.	[吉布]\n紀念照服務進行中，請稍候。
+say	[Givu]\nPlease choose an NPC at below.\nThe NPC will appear for 1 minute and this service requires 10 arena points.	[吉布]\n請從下方選擇一個 NPC。\nNPC 會出現 1 分鐘，這項服務需要 10 點競技場點數。
+menu	Dark Lord	黑暗之王
+menu	Doppelganger	死靈
+menu	Eddga	虎王
+menu	Dracula	德古拉男爵
+menu	Samurai	元靈武士
+menu	Stormy Knight	冰暴騎士
+menu	Phreeoni	皮里恩
+menu	Girl	少女
+menu	Valkyrie	女武神
+say	[Givu]	[吉布]
+say	Would you like to take a picture with pretty girls?	要和漂亮的女孩們合照嗎？
+say	Would you like to take a picture with a Valkyrie?	要和女武神合照嗎？
+say	Would you like to take a picture with a {*}?	要和{*}合照嗎？
+say	[Givu]\nThank you.	[吉布]\n謝謝。
+say	[Givu]\nWould you like to consider a little longer?	[吉布]\n要再考慮一下嗎？
+say	[Givu]\nLet me check {*}'s current arena points.	[吉布]\n我來查一下 {*} 目前的競技場點數。
+say	[Givu]\n{*} has total ^3131FF{*}^000000 points.	[吉布]\n{*} 總共有 ^3131FF{*}^000000 點。
+say	[Picture Manager]\nCommand has been canceled.	[照片管理員]\n指令已取消。
+say	[Picture Manager]\nPassword is incorrect.	[照片管理員]\n密碼錯誤。
+say	[Picture Manager]\nWould you like to reset Picture Reward variable to 0?	[照片管理員]\n要把照片獎勵變數重設為 0 嗎？
+say	[Picture Manager]\nYou have canceled your request.	[照片管理員]\n你已取消申請。
+say	[Picture Manager]\nPicture rewarding reseted.	[照片管理員]\n照片獎勵已重設。
+say	[Live Broadcast]\nCurrently there are {*} people in Lv 50s map.\nCurrently there are {*} people in Lv 60s map.\nCurrently there are {*} people in Lv 70s map.\nCurrently there are {*} people in Lv 80s map.\nCurrently there are {*} people in party map.\nCurrently there are {*} people in the waiting room.	[現場轉播]\n目前 50 級地圖有 {*} 人。\n目前 60 級地圖有 {*} 人。\n目前 70 級地圖有 {*} 人。\n目前 80 級地圖有 {*} 人。\n目前隊伍地圖有 {*} 人。\n目前等候室有 {*} 人。
+say	[Givu]\nWould you like to exchange your arena points with {*}?\nYou can exchange ^3131FF{*} arena points with {*} {*}^000000.\nIf you wish to cancel, please enter 0. If you don't, please enter how many ^3131FFtimes^000000 of arena points you wish to spend.	[吉布]\n要用競技場點數兌換{*}嗎？\n可以用 ^3131FF{*} 點競技場點數兌換 {*} 個{*}^000000。\n要取消請輸入 0。不取消的話，請輸入要兌換的 ^3131FF次數^000000。
+say	[Givu]\nYou have exceeded the maximum capacity.	[吉布]\n你已超過可攜帶上限。
+say	[Givu]\nThank you, please come again.	[吉布]\n謝謝，歡迎再來。

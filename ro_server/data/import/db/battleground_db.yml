@@ -1,0 +1,18 @@
+# ro_server's battleground names (docs/2-dev/README.md, docs/2-dev/23-story/232-content-npc-howto.md "新資料：data/import").
+# rAthena's db/battleground_db.yml imports db/import/battleground_db.yml last; ro_server reads this file
+# in its place, so an entry with an existing Id only changes the fields given here
+# (upstream/rathena/src/map/battleground.cpp:52-65: Name and Locations are required only for a new Id).
+#
+# The twRO client lists the queues by name (data/luafiles514/lua files/entryqueue/entryqueuelist.lub
+# in twRO's grf: "Tierra Gorge", "Flavius", "KVM (Above Lv80)") and sends that name in
+# CZ_REQ_ENTRY_QUEUE_APPLY; the server looks it up with bg_search_name (case-insensitive).
+# Tierra Gorge (Id 1) and Flavius (Id 2) already match rAthena's names. rAthena calls Id 3
+# "KVM (Level 80 and up)", so a twRO player applying for KVM got result 3 (invalid name).
+# Ids 4 and 5 (KVM Level 60~79 / 59 and below) are not in twRO's list and keep rAthena's names.
+Header:
+  Type: BATTLEGROUND_DB
+  Version: 1
+
+Body:
+  - Id: 3
+    Name: KVM (Above Lv80)

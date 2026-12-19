@@ -1,0 +1,774 @@
+# source: rathena/npc/re/jobs/3-1/ranger.txt
+# source: rathena/npc/re/jobs/3-1/rune_knight.txt
+say	[Survival Instructor, Rescue]	[生存教官瑞斯可]
+say	eeeeei~ ha!\nThe weather is really great.	咿咿咿咿咿～哈！\n天氣真是好啊。
+say	[Survival Instructor, Rescue]\nWhat's up?\nThe monsters here are a\nlittle tough so be careful.	[生存教官瑞斯可]\n怎麼了？\n這裡的魔物有點兇，要小心喔。
+menu	I came here to become to a Ranger.	我是來轉職成遊俠的。
+menu	I just came to look around.	我只是來看看。
+say	[Survival Instructor, Rescue]\nOh ya?\nThe weather is really great. Shall we take a picture to commemorate it?	[生存教官瑞斯可]\n喔，是嗎？\n天氣這麼好，要不要拍張照留念？
+say	[Survival Instructor, Rescue]\nNo?\nThen just look around quietly and then go back.	[生存教官瑞斯可]\n不要嗎？\n那就安靜地看一看再回去吧。
+say	[Survival Instructor, Rescue]\nHuh?\nHow did you find me?	[生存教官瑞斯可]\n咦？\n你是怎麼找到我的？
+say	[Survival Instructor, Rescue]\nWell, it's a passing mark that you recognize me... let me see.	[生存教官瑞斯可]\n嗯，能認出我來就算及格了……讓我看看。
+say	[Survival Instructor, Rescue]\nNo.\nI can tell just by looking at you that you seem to be inexperienced.	[生存教官瑞斯可]\n不行。\n光看你的樣子就知道你經驗還不夠。
+say	[Survival Instructor, Rescue]\nHave more pride in your job and get more experience, and then when you grow as a Hunter or a Sniper you can make an aura by yourself, please come back again.	[生存教官瑞斯可]\n對自己的職業多點自信，再多累積些經驗，等你成長為能自己散發出光環的獵人或神射手時，再回來吧。
+say	[Survival Instructor, Rescue]\nOk!\nIt looks like you have\nenough experience.	[生存教官瑞斯可]\n好！\n看來你的經驗已經足夠了。
+say	[Survival Instructor, Rescue]\nGood.\nFirst of all, let me tell you the job change qualifications to be a Ranger.	[生存教官瑞斯可]\n很好。\n首先，我來告訴你轉職成遊俠的資格。
+say	[Survival Instructor, Rescue]\nI've already checked the first qualification that you've experienced enough to make an aura as a Hunter or a Sniper.	[生存教官瑞斯可]\n第一項資格，也就是你身為獵人或神射手已累積足以散發光環的經驗，我已經確認過了。
+say	[Survival Instructor, Rescue]\nFor the second qualification to judge one's ability exactly, you need to lighten your body and mind.	[生存教官瑞斯可]\n第二項資格是要準確判斷一個人的能力，為此你必須讓身心都變得輕盈。
+say	[Survival Instructor, Rescue]\nAh wait, before that.\nWhen you change a job into a Ranger from a Hunter,\nyou won't get any chance to learn the skills of a Sniper, would that be okay?	[生存教官瑞斯可]\n啊，等等，在那之前。\n從獵人轉職成遊俠後，\n你就沒有機會學習神射手的技能了，這樣也沒關係嗎？
+menu	I'll think about it more.	我再考慮看看。
+menu	I want to be a Ranger already.	我現在就想成為遊俠。
+say	[Survival Instructor, Rescue]\nOkay.\nTake your time to think, if it's okay then come back.	[生存教官瑞斯可]\n好吧。\n慢慢考慮，想好了再回來。
+say	[Survival Instructor, Rescue]\nAll right.\nYou are ready then.	[生存教官瑞斯可]\n好。\n看來你已經準備好了。
+say	[Survival Instructor, Rescue]\nWell let's continue our conversation.\nBefore you change into a Ranger, even though you reached the highest level of a Hunter, it is not the best evaluation of your abilities.	[生存教官瑞斯可]\n那我們繼續說下去吧。\n在轉職成遊俠之前，就算你已經達到獵人的最高等級，那也不代表能正確評價你的能力。
+say	[Survival Instructor, Rescue]\nSo in order to check your abilities, I'll need to evaluate your pure abilities.~	[生存教官瑞斯可]\n所以為了確認你的能力，我得評估你最純粹的實力～
+say	[Survival Instructor, Rescue]\nBefore you change into a Ranger, even though you reached the highest level of a Sniper, it is not the best evaluation of your abilities.	[生存教官瑞斯可]\n在轉職成遊俠之前，就算你已經達到神射手的最高等級，那也不代表能正確評價你的能力。
+say	[Survival Instructor]\nSo in order to check your abilities, I'll need to evaluate your pure abilities.~	[生存教官]\n所以為了確認你的能力，我得評估你最純粹的實力～
+say	[Survival Instructor, Rescue]\nTo do this you need to be cleansed of body and soul.\nMake sure that your weight equals '0' to continue.	[生存教官瑞斯可]\n為此你必須淨化身心。\n請先把負重變成「0」再繼續。
+say	Wow, you've come back so quickly.	哇，你這麼快就回來了。
+say	[Survival Instructor, Rescue]\nOk, now I'll talk about the requirements to take the test to become a Ranger.	[生存教官瑞斯可]\n好，現在來說明參加遊俠轉職考試的條件。
+say	[Survival Instructor, Rescue]\nAll the tests to become a Ranger are going to be done with practical means.	[生存教官瑞斯可]\n遊俠的轉職考試全部都是實戰測驗。
+say	[Survival Instructor, Rescue]\nWill there be a written test?	[生存教官瑞斯可]\n會有筆試嗎？
+say	[Survival Instructor, Rescue]\nWhy do you want one?\nThe most important part of this test is the test of your experience on the battlefield.	[生存教官瑞斯可]\n你幹嘛想要筆試？\n這場考試最重要的，就是測試你在戰場上的經驗。
+say	[Survival Instructor, Rescue]\nTherefore, what I request of you is to prove your power of survival.	[生存教官瑞斯可]\n所以我要你做的，就是證明你的生存能力。
+say	[Survival Instructor, Rescue]\nI want to see the real power of survival, even if you fall down and get beat up.	[生存教官瑞斯可]\n就算你跌倒、被打得鼻青臉腫，我也想看看你真正的生存能力。
+say	[Survival Instructor, Rescue]\nIf you succeed with this survival power test, you will receive the first qualification.	[生存教官瑞斯可]\n如果你通過這場生存能力測驗，就能取得第一項資格。
+say	[Survival Instructor, Rescue]\nWell, let's talk about the details when you get the qualification for taking the test.\nWhen you want to take the survival power test, please talk to me again.	[生存教官瑞斯可]\n細節等你取得應考資格後再談吧。\n想參加生存能力測驗時，再來跟我說話。
+say	Before you change into a Ranger, I'll need to evaluate your pure abilities.	在轉職成遊俠之前，我得評估你最純粹的實力。
+say	[Survival Instructor, Rescue]\nTo do this you need to be cleansed of body and soul.\nMake sure that your weight equals 0 to continue.	[生存教官瑞斯可]\n為此你必須淨化身心。\n請先把負重變成0再繼續。
+say	Um. That you talked to me again means that you are determined to change into a Ranger and take the survival power test.	嗯。你再來找我，表示你已經下定決心要轉職成遊俠，並參加生存能力測驗了。
+menu	I'll think about it more	我再考慮看看
+menu	I'll take the test	我要參加測驗
+say	[Survival Instructor, Rescue]\nPrepare yourself very well before taking this test.	[生存教官瑞斯可]\n參加這場測驗前，要好好做準備。
+say	[Survival Instructor, Rescue]\nThink about it well and come back.	[生存教官瑞斯可]\n好好想清楚再回來。
+say	[Survival Instructor, Rescue]\nIf you are determined, then there's nothing to wait for.	[生存教官瑞斯可]\n既然你已經下定決心，那就沒什麼好等的了。
+say	[Survival Instructor, Rescue]\nI'll explain it simply.\nWhat I'm going to provide you is 10 Fly Wings, 500 of Arrows and 1 test Bow.	[生存教官瑞斯可]\n我簡單說明一下。\n我會提供你10個蒼蠅翅膀、500支箭矢和1把測驗用的弓。
+say	[Survival Instructor, Rescue]\nTake the provided items and all you have to do for the survival power test is ^0000ffgo to the Northwestern area of Turtle Island and find Instructor Teardrop^000000.\nEasy, right?	[生存教官瑞斯可]\n帶著這些物品，生存能力測驗要做的就只有一件事：^0000ff前往烏龜島西北方找到考官提耶德魯^000000。\n很簡單吧？
+say	[Survival Instructor, Rescue]\nRemember that you don't have any other equipment on, so be careful of the monsters.\nReady to start?	[生存教官瑞斯可]\n記住，你身上沒有其他裝備，要小心魔物。\n準備好開始了嗎？
+menu	Wait a second	等一下
+menu	Yes, I'm ready	是的，我準備好了
+say	[Survival Instructor, Rescue]\nWhat kind of preparation can be so long.	[生存教官瑞斯可]\n到底是要準備多久啊。
+say	[Survival Instructor, Rescue]\nCome again when you are absolutely ready.	[生存教官瑞斯可]\n等你完全準備好再來吧。
+say	[Survival Instructor, Rescue]\nWell, then let's start.\nThere's no time to hesitate.\nDo your best.	[生存教官瑞斯可]\n那麼，開始吧。\n沒時間猶豫了。\n加油。
+say	I knew it.	我就知道。
+say	[Survival Instructor, Rescue]\nWhy did you bring so much?\nIt's good that you do your best on the job change but, the key to this test is to test our true abilities...	[生存教官瑞斯可]\n你幹嘛帶這麼多東西？\n為了轉職全力以赴是很好，但這場考試的重點是測試真正的實力……
+say	[Survival Instructor, Rescue]\nIf you don't make your weight 0, you wouldn't be able to take the test.	[生存教官瑞斯可]\n負重不是0的話，就不能參加考試。
+say	Umm?\nWhat are you waiting for?	嗯？\n你還在等什麼？
+menu	Tell me the mission again.	請再告訴我一次任務內容。
+menu	I just wanted to talk.	我只是想聊聊。
+say	[Survival Instructor, Rescue]\nOh, ya.\nIs this the mind of a person who's going to take the test?	[生存教官瑞斯可]\n喔，是喔。\n這是要參加考試的人該有的心態嗎？
+say	[Survival Instructor, Rescue]\nStay alert and listen.	[生存教官瑞斯可]\n打起精神聽好。
+say	[Survival Instructor, Rescue]\nTake the provided items and all you have to do for the survival power test is ^0000ffgo to the Northwestern area of Turtle Island and find Instructor Teardrop^000000.\nIsn't that so easy?	[生存教官瑞斯可]\n帶著這些物品，生存能力測驗要做的就只有一件事：^0000ff前往烏龜島西北方找到考官提耶德魯^000000。\n是不是很簡單？
+say	[Survival Instructor, Rescue]\nAs you don't have any equipment on, be careful of the monsters in the field.\nWell, shall we start?	[生存教官瑞斯可]\n你身上沒有任何裝備，要小心野外的魔物。\n那麼，要開始了嗎？
+menu	Wait a minute	等一下
+menu	I will start	我要開始了
+say	[Survival Instructor, Rescue]\nOkay, let's start.\nThere's no time to hesitate, so do your best.	[生存教官瑞斯可]\n好，開始吧。\n沒時間猶豫了，加油。
+say	[Survival Instructor, Rescue]\nI don't think you have the time for that.	[生存教官瑞斯可]\n我想你沒時間做那種事吧。
+say	[Survival Instructor, Rescue]\nHurry up and finish the test.	[生存教官瑞斯可]\n快去完成考試吧。
+say	Are you still wandering about here?	你還在這裡晃來晃去啊？
+say	[Survival Instructor, Rescue]\nWell, if you are an easy person, that's none of my business but if you decided once, wouldn't it be better to take the practical test in a minute and meet me after becoming a Ranger?	[生存教官瑞斯可]\n嗯，你要是想慢慢來，那也不關我的事，不過既然已經決定了，趕快去參加實戰測驗，等成為遊俠後再來見我不是更好嗎？
+say	Oh, hey. What are you doing here?	喔，嘿。你在這裡做什麼？
+say	[Survival Instructor, Rescue]\nBecause you've disappeared suddenly, the Ranger Master was looking for you.\nDo you want to go to him now?	[生存教官瑞斯可]\n你突然不見了，遊俠導師正在找你呢。\n要現在去找他嗎？
+menu	Don't go	不去
+menu	Go	去
+say	[Survival Instructor, Rescue]\nAre you busy with something else?	[生存教官瑞斯可]\n你在忙別的事嗎？
+say	[Survival Instructor, Rescue]\nThen I'll send you, please be well.	[生存教官瑞斯可]\n那我送你過去，保重喔。
+say	Oh, hey. Who's this?	喔，嘿。這是誰啊？
+say	[Survival Instructor, Rescue]\nHey, you look great.\nCongratulations on becoming a Ranger~	[生存教官瑞斯可]\n嘿，你看起來很棒喔。\n恭喜你成為遊俠～
+say	[Survival Instructor, Rescue]\nNext time, try not to intimidate other people.	[生存教官瑞斯可]\n下次別再嚇唬別人了。
+say	Ho. Who's this~\nYou really look talented...	喔。這是誰啊～\n看起來真有天分……
+say	Ha ~ ha.\nThe weather is really great.	哈～哈。\n天氣真是好啊。
+say	[Test Instructor, Teardrop]	[術課考官提耶德魯]
+say	Good to goooooo!!!!!!!	準備好了嗎嗎嗎嗎嗎！！！！！！！
+say	[Test Instructor, Teardrop]\nHuh? Who are you? What are you doing here, you baby archer.	[術課考官提耶德魯]\n嗯？你是誰？你這個菜鳥弓箭手在這裡幹嘛？
+say	[Test Instructor, Teardrop]\nMay I tell you one thing?\nIf you want to change a job to a Ranger, first talk to Survival Instructor Rescue.	[術課考官提耶德魯]\n告訴你一件事吧。\n想轉職成遊俠的話，先去找生存教官瑞斯可。
+say	[Test Instructor, Teardrop]\nThen he will tell you the requirement for the job change test!!!	[術課考官提耶德魯]\n他會告訴你轉職考試的條件！！！
+say	[Test Instructor, Teardrop]\nThat you are coming and going bugs me so, would you please stop?!	[術課考官提耶德魯]\n你這樣跑來跑去很煩耶，可以停下來嗎？！
+menu	Ranger practical test building?	遊俠實戰測驗大樓？
+menu	I came for the test.	我是來考試的。
+say	[Test Instructor, Teardrop]\nWhat, what are you...?	[術課考官提耶德魯]\n什、什麼啦你……？
+say	[Test Instructor, Teardrop]\nWhat do you think you are looking at?	[術課考官提耶德魯]\n你在看什麼看？
+say	[Test Instructor, Teardrop]\nHow could you be a Ranger if you can't even recognize what's in front of you? Get out of here!	[術課考官提耶德魯]\n連眼前的東西都認不出來，還想當什麼遊俠？給我滾！
+say	[Test Instructor, Teardrop]\nHo, having come this far, it means you've passed the first survival test.	[術課考官提耶德魯]\n喔，能走到這裡，表示你已經通過第一階段的生存測驗了。
+say	[Test Instructor, Teardrop]\nBut, can you be sure that there wasn't any cheating?	[術課考官提耶德魯]\n不過，你能保證自己沒有作弊嗎？
+say	[Test Instructor, Teardrop]\nSee, I knew it.	[術課考官提耶德魯]\n看吧，我就知道。
+say	[Test Instructor, Teardrop]\nHaving done the test normally, you would have adjusted your weight to 0, and hold the items provided by Rescue!\nBut, how come you weigh so much?	[術課考官提耶德魯]\n正常參加考試的話，你的負重應該是0，而且身上只有瑞斯可提供的物品！\n可是你怎麼會這麼重？
+say	[Test Instructor, Teardrop]\nI consider this as cheating!\nCome and see me again!	[術課考官提耶德魯]\n我認定你作弊！\n重新來找我吧！
+say	[Test Instructor, Teardrop]\nHmm. It's doubtful...	[術課考官提耶德魯]\n嗯。很可疑……
+say	[Test Instructor, Teardrop]\nI don't smell any signs of cheating. For now...	[術課考官提耶德魯]\n我沒聞到作弊的味道。暫時是這樣……
+say	[Test Instructor, Teardrop]\nBefore taking a practical test, I want to eat something.\nYou know the food situation isn't always so good in a foreign land.	[術課考官提耶德魯]\n參加實戰測驗之前，我想先吃點東西。\n你也知道，在異鄉的伙食不一定都很好。
+say	[Test Instructor, Teardrop]\nI know that the very basic way to survive might be raising the strength of one's own body. But, I find that sending adventurers is easier for me.	[術課考官提耶德魯]\n我知道最基本的生存之道，或許是鍛鍊自己的身體。不過我覺得派冒險家去比較輕鬆。
+say	[Test Instructor, Teardrop]\nSo, kill ^0000ff1 Dragon Tail^000000 and bring me ^0000ff1 Wing of Dragonfly^000000.	[術課考官提耶德魯]\n所以，去打倒^0000ff1隻刺尾蜻蜓^000000，帶^0000ff1個蜻蜓的翅膀^000000回來給我。
+say	[Test Instructor, Teardrop]\nIf you run out of the provided items, we cannot support you more so take care.\nConsider this as an extension of the survival power test.	[術課考官提耶德魯]\n提供給你的物品用完的話，我們就不會再補給了，自己小心。\n就當作是生存能力測驗的延伸吧。
+say	Oh! Oh! Woooooow!\nYou've brought it! Let me see...	喔！喔！哇嗚嗚嗚嗚！\n你帶回來了！讓我看看……
+say	[Test Instructor, Teardrop]\nHmmmm, it's still hot?!\nYou don't seem to be hurt anywhere...	[術課考官提耶德魯]\n嗯嗯嗯，還熱騰騰的？！\n你看起來也沒有哪裡受傷……
+say	[Test Instructor, Teardrop]\nGood, for now you're qualified for the practical test.	[術課考官提耶德魯]\n很好，你暫時取得參加實戰測驗的資格了。
+say	[Test Instructor, Teardrop]\nWell, before I explain, could you please give me that Dragonfly wing?\nYou've heard the saying, 'in any situation, eating comes first'?	[術課考官提耶德魯]\n那麼，在我說明之前，可以先把那個蜻蜓翅膀給我嗎？\n你聽過「不管什麼情況，吃飯皇帝大」這句話吧？
+say	What are you doing there? Standing with a blank look.	你在那裡幹嘛？一臉呆樣站著。
+say	[Test Instructor, Teardrop]\nI'm hungry.\nBefore taking the practical test, I want to eat something.	[術課考官提耶德魯]\n我肚子餓了。\n參加實戰測驗之前，我想先吃點東西。
+say	[Test Instructor, Teardrop]\nSo, kill ^0000ff1 Dragon Tail^000000 and bring me ^0000ff1 Dragon Fly Wing^000000.	[術課考官提耶德魯]\n所以，去打倒^0000ff1隻刺尾蜻蜓^000000，帶^0000ff1個蜻蜓的翅膀^000000回來給我。
+say	[Test Instructor, Teardrop]\nIf you run out of the provided items, we cannot support more so take care.\nConsider this as an extension of the survival power test.	[術課考官提耶德魯]\n提供給你的物品用完的話，我們就不會再補給了，自己小心。\n就當作是生存能力測驗的延伸吧。
+say	Awooo. Yumyum.\nEh? What are you looking at?\nYou want to eat some?	啊嗚～嚼嚼。\n嗯？你在看什麼？\n你也想吃嗎？
+menu	Oh, just eat up	喔，你吃吧
+say	[Test Instructor, Teardrop]\nWhy aren't you eating?\nIt's quite edible.\nIf you cover it with rice, it's like roasted seaweed, very tasty and delicious.	[術課考官提耶德魯]\n你怎麼不吃？\n這還滿能吃的。\n拿來包飯的話，就像烤海苔一樣，香脆又好吃喔。
+say	[Test Instructor, Teardrop]\nYou need to be strong enough not to be so picky with such things...	[術課考官提耶德魯]\n你得強壯到不會對這種東西挑三揀四才行……
+say	[{*}]\nNo thanks... anyway...	[{*}]\n不用了，謝謝……總之……
+say	[Test Instructor, Teardrop]\nHmm? Oh my, oh my, I've shown you my sloppiness.	[術課考官提耶德魯]\n嗯？哎呀哎呀，讓你看到我邋遢的一面了。
+say	[Test Instructor, Teardrop]\nOk, I'll send you to the practical test field.	[術課考官提耶德魯]\n好，我送你去實戰測驗場。
+say	[Test Instructor, Teardrop]\nThe practical test consists of 3 parts in total.\nIt's to recheck the things you've learned as a hunter or a sniper, so there's nothing much to be worried.	[術課考官提耶德魯]\n實戰測驗總共分成3個部分。\n只是重新確認你身為獵人或神射手時學過的東西，沒什麼好擔心的。
+say	[Test Instructor, Teardrop]\nIf you get a passing mark over three tests, you'll be on your way to becoming a Ranger.	[術課考官提耶德魯]\n三項測驗都及格的話，你就能踏上成為遊俠的道路了。
+say	[Test Instructor, Teardrop]\nI'll explain the paths for the test.	[術課考官提耶德魯]\n我來說明一下測驗的流程。
+say	[Test Instructor, Teardrop]\nOnce you get into the test field, a staff will be waiting for you. Go into the room made by the staff, and standby.	[術課考官提耶德魯]\n一進入測驗場，會有工作人員在等你。進入工作人員開的房間待命就好。
+say	[Test Instructor, Teardrop]\nThe test is done one by one so, if there's many people, you might need to wait.	[術課考官提耶德魯]\n測驗是一個一個輪流進行的，人多的話可能要等一下。
+say	[Test Instructor, Teardrop]\nThe first test is to test of how keen your eyes are.\nDifferent monsters will appear in 8 places. Kill only the monster named 'Poring' and you get a point, when you reach a certain mark, then you pass. Easy, huh?	[術課考官提耶德魯]\n第一項測驗是測試你的眼力有多敏銳。\n不同的魔物會出現在8個位置，只有打倒名叫「波利」的魔物才能得分，分數達到一定標準就及格。很簡單吧？
+say	[Test Instructor, Teardrop]\nThe second test is about how much you can use a trap efficiently.\nGet rid of monsters and do the mission by using only the provided traps, and you pass. Just be careful not to be engulfed by the explosion.	[術課考官提耶德魯]\n第二項測驗是看你能多有效地運用陷阱。\n只用提供的陷阱消滅魔物、完成任務就及格。只是要小心別被爆炸波及。
+say	[Test Instructor, Teardrop]\nFor the 3rd test, when you become a Ranger you can handle a wolf, so you will be tested on how well you can handle such an animal.	[術課考官提耶德魯]\n第3項測驗，因為成為遊俠後就能駕馭狼，所以要測試你能多熟練地操控這種動物。
+say	[Test Instructor, Teardrop]\nWhen you remove a bomb by using the given wolf, you get points. You pass when you get a certain mark on the test.	[術課考官提耶德魯]\n利用給你的狼拆除炸彈就能得分，測驗分數達到一定標準就及格。
+say	[Test Instructor, Teardrop]\nThe staff there will tell you more details as well.	[術課考官提耶德魯]\n那裡的工作人員也會告訴你更詳細的內容。
+say	[Test Instructor, Teardrop]\nNow, I will enter you into the practical test field, is your preparation all done?	[術課考官提耶德魯]\n那麼，我要送你進實戰測驗場了，準備都做好了嗎？
+menu	Please wait a little	請稍等一下
+menu	Let's go to the practical test field!	前往實戰測驗場！
+say	[Test Instructor, Teardrop]\nUm? Aren't you ready?	[術課考官提耶德魯]\n嗯？你還沒準備好嗎？
+say	[Test Instructor, Teardrop]\nWell. To be careful is good.\nCome back when you are ready.	[術課考官提耶德魯]\n嗯。小心一點是好事。\n準備好了再回來吧。
+say	[Test Instructor, Teardrop]\nUm? What happened?\nWhy are you walking about here? What about the test?	[術課考官提耶德魯]\n嗯？怎麼了？\n你怎麼在這裡晃？考試呢？
+say	[Test Instructor, Teardrop]\nAha... You've failed the middle!\nYou are such a fool.	[術課考官提耶德魯]\n啊哈……你在中途失敗了！\n真是個笨蛋。
+say	[Test Instructor, Teardrop]\nSo what are you going to do? Try again?	[術課考官提耶德魯]\n那你打算怎麼辦？再試一次嗎？
+menu	Go to the practical test field!	前往實戰測驗場！
+menu	I give up the job change.	我放棄轉職。
+say	[Test Instructor, Teardrop]\nUm? Aren't you ready yet?	[術課考官提耶德魯]\n嗯？你還沒準備好嗎？
+say	[Test Instructor, Teardrop]\nAll right. To be careful is good.\nCome when you are ready.	[術課考官提耶德魯]\n好吧。小心一點是好事。\n準備好了再來吧。
+say	[Test Instructor, Teardrop]\nUm? What, you're kidding huh?	[術課考官提耶德魯]\n嗯？什麼，你在開玩笑吧？
+say	[Test Instructor, Teardrop]\nThink again.\nDo you really want to give up the job change to become a Ranger?	[術課考官提耶德魯]\n再想清楚。\n你真的要放棄轉職成遊俠嗎？
+menu	No, I'll try again	不，我要再試一次
+menu	I give up!	我放棄！
+say	[Test Instructor, Teardrop]\nHey. You were kidding after all?	[術課考官提耶德魯]\n喂。你果然是在開玩笑吧？
+say	[Test Instructor, Teardrop]\nIt's not funny so don't do that kind of joke again.	[術課考官提耶德魯]\n這一點都不好笑，別再開這種玩笑了。
+say	[Test Instructor, Teardrop]\nYou don't have as many guts as I thought.	[術課考官提耶德魯]\n你沒有我想像中那麼有膽量啊。
+say	[Test Instructor, Teardrop]\nOkay. I'll respect your opinion.\nI'll cancel the job change request from {*}.	[術課考官提耶德魯]\n好吧。我尊重你的意見。\n我會取消{*}的轉職申請。
+say	[Test Instructor, Teardrop]\nHuh? Where's the bow that I gave you for the practical tests?	[術課考官提耶德魯]\n咦？我給你參加實戰測驗用的弓呢？
+say	[Test Instructor, Teardrop]\nIf you don't return it, I can't cancel you job change request.	[術課考官提耶德魯]\n你不還回來的話，我沒辦法取消你的轉職申請。
+say	[Test Instructor, Teardrop]\nBecause you've disappeared suddenly, the Ranger Master was looking for you.\nDo you want to go to him now?	[術課考官提耶德魯]\n你突然不見了，遊俠導師正在找你呢。\n要現在去找他嗎？
+say	[Test Instructor, Teardrop]\nAre you busy with something else?	[術課考官提耶德魯]\n你在忙別的事嗎？
+say	[Test Instructor, Teardrop]\nThen I'll send you, please be well.	[術課考官提耶德魯]\n那我送你過去，保重喔。
+say	Wow. Who's this?	哇。這是誰啊？
+say	[Test Instructor, Teardrop]\nIt seems that your dull eyes became somewhat keen now?	[術課考官提耶德魯]\n看來你那雙遲鈍的眼睛現在變得有點敏銳了？
+say	[Test Instructor, Teardrop]\nThen, enjoy an adventure well as a Ranger.	[術課考官提耶德魯]\n那麼，就好好以遊俠的身分享受冒險吧。
+say	Good to gooooooooooooooo!!!!!!	準備好了嗎嗎嗎嗎嗎嗎嗎嗎嗎！！！！！！
+say	[Test Instructor]\nHuh? What are you? Where are you from?\nDon't hang around here doing nothing. This is my area!	[術課考官提耶德魯]\n嗯？你是什麼人？從哪裡來的？\n別在這裡無所事事地閒晃。這是我的地盤！
+say	[Test Instructor, Teardrop]\nStop!	[術課考官提耶德魯]\n站住！
+say	[Test Instructor, Teardrop]\nWhere do you think you're going with that mercenary?!	[術課考官提耶德魯]\n你帶著那個傭兵是想去哪裡？！
+say	[Test Instructor, Teardrop]\nIf you don't cancel the mercenary, you cannot get into the test field! Cancel it first!	[術課考官提耶德魯]\n不解除傭兵的話，就不能進入測驗場！先解除再說！
+say	[Test Instructor, Teardrop]\nWhat, what is this?\nYou shouldn't keep this around!	[術課考官提耶德魯]\n什、什麼東西啊這是？\n這種東西不能留在身上！
+say	[Test Instructor, Teardrop]\nWhat, what is this, a Bombring Capsule.\nYou shouldn't keep such a dangerous thing!	[術課考官提耶德魯]\n什、什麼，這是爆炸波利膠囊。\n這麼危險的東西不能留在身上！
+say	[Test Instructor, Teardrop]\nWhat, what are all these Documents?\nI think I know. You were going to send this to Caution, right?	[術課考官提耶德魯]\n什、這些文件是怎麼回事？\n我知道了。你是要拿去給考核官柯遜的吧？
+say	[Test Instructor, Teardrop]\nIf you hold such thing it would disturb your practical test so I'll take this.	[術課考官提耶德魯]\n帶著這種東西會妨礙你的實戰測驗，我先收走了。
+say	[Test Instructor, Teardrop]\nWell, then let's gooooooooo.... oo,um?	[術課考官提耶德魯]\n那麼，出發吧吧吧吧吧……吧，嗯？
+say	[Test Instructor, Teardrop]\nHey, what are you hiding there?\nI've pointed it out for several times, you should not even think to go in there secretly with anything other than the provided items!	[術課考官提耶德魯]\n喂，你在那裡藏了什麼？\n我已經提醒過好幾次了，除了提供的物品之外，別想偷偷帶任何東西進去！
+say	[Test Instructor, Teardrop]\nYou'd better lighten your weight.	[術課考官提耶德魯]\n你最好減輕一下負重。
+say	[Test Instructor, Teardrop]\nSee, for the last time, I warn you that cheating is strictly banned.	[術課考官提耶德魯]\n聽好，最後一次警告你，嚴禁作弊。
+say	[Test Instructor, Teardrop]\nOkay, once again I'll provide you with arrows, then I'll let you in.	[術課考官提耶德魯]\n好，我再提供一次箭矢給你，然後讓你進去。
+say	[Test Instructor, Teardrop]\nGood luck.\nBecome a Ranger and we shall meet again.	[術課考官提耶德魯]\n祝你好運。\n成為遊俠後再見吧。
+say	[Staff DTS]\nPlease wait at the practical test waiting room to start the test process.	[工作人員DTS]\n請在實戰測驗等候室等待測驗開始。
+say	[Staff DTS]\nIn the order you enter, you can take the practical test one by one.\nThere's 3 kinds of a Ranger job change practical tests, it takes a total of about 10 minutes.	[工作人員DTS]\n依照進入的順序，一個一個輪流參加實戰測驗。\n遊俠轉職實戰測驗共有3種，總共大約需要10分鐘。
+menu	Test explanation	測驗說明
+menu	I give up the Ranger test	我放棄遊俠測驗
+say	[Staff DTS]\nDon't you need any explanation?	[工作人員DTS]\n你不需要說明嗎？
+say	[Staff DTS]\nEnter into the chat room and wait for the order and take the job change practical test.	[工作人員DTS]\n請進入聊天室等待順序，參加轉職實戰測驗。
+say	[Staff DTS]\nPlease think about it again.\nIf you give up here, your job change request will be cancelled. Do you really want to give up the job change to a Ranger?	[工作人員DTS]\n請再考慮一下。\n在這裡放棄的話，你的轉職申請會被取消。你真的要放棄轉職成遊俠嗎？
+menu	No, I'll continue with the test	不，我要繼續參加測驗
+menu	I give up the Ranger job change	我放棄轉職成遊俠
+say	[Staff DTS]\nIf you want to continue with the practical test, please enter into the chat room.	[工作人員DTS]\n如果要繼續參加實戰測驗，請進入聊天室。
+say	[Staff DTS]\nYou don't have as many guts as I thought.	[工作人員DTS]\n你沒有我想像中那麼有膽量啊。
+say	[Staff DTS]\nOkay. I'll respect your opinion.\nI'll cancel the job change request from {*}.	[工作人員DTS]\n好吧。我尊重你的意見。\n我會取消{*}的轉職申請。
+say	[Staff DTS]\nHuh? Where's the bow that I gave you for the practical tests?	[工作人員DTS]\n咦？我給你參加實戰測驗用的弓呢？
+say	[Staff DTS]\nI'll explain the Ranger job change practical test.\nAmong the 1st, 2nd, and 3rd practical tests, which one's test method are you curious of?	[工作人員DTS]\n我來說明遊俠轉職實戰測驗。\n第1、第2、第3項實戰測驗中，你想知道哪一項的測驗方法？
+menu	1st Test	第1項測驗
+menu	2nd Test	第2項測驗
+menu	3rd Test	第3項測驗
+say	[Staff DTS]\nFor the 1st test, we test your eyesight and accuracy.	[工作人員DTS]\n第1項測驗是測試你的視力和準確度。
+say	[Staff DTS]\nMonsters appear randomly from 8 sides of the left, right, up and down of the player, among them if you get rid of a monster named 'Poring' you get a point.	[工作人員DTS]\n魔物會從玩家上下左右等8個方向隨機出現，其中打倒名叫「波利」的魔物就能得分。
+say	[Staff DTS]\n^0000ffWhatever the form looks like, you need to kill the monster named 'Poring' to get a point, and if you get rid of others your points get deducted, so be careful.^000000	[工作人員DTS]\n^0000ff不管外表長什麼樣子，都要打倒名叫「波利」的魔物才能得分，打倒其他魔物會被扣分，要小心。^000000
+say	[Staff DTS]\nThe 1st test progressing time will be about 3 minutes. When you get 15 points or more over 20, you are sent to 2nd test field.	[工作人員DTS]\n第1項測驗進行時間約3分鐘。20分中拿到15分以上，就會被送往第2項測驗場。
+say	[Staff DTS]\nThe 2nd test is to test the mission performance ability and the efficient use of a trap.	[工作人員DTS]\n第2項測驗是測試執行任務的能力，以及陷阱的有效運用。
+say	[Staff DTS]\nThe attendant receives 10 'Bombring Capsules'. When you consume the Bombring Capsule, a Bombring is summoned near and after the summoning when you reach a certain time, the Bombring explodes.	[工作人員DTS]\n應考者會拿到10個「爆炸波利膠囊」。使用爆炸波利膠囊後，附近會召喚出爆炸波利，召喚後經過一定時間，爆炸波利就會爆炸。
+say	[Staff DTS]\n^0000ffThe Bombring explosion affects you, so be careful not to get involved in the explosion. You need to get rid of the monster by using the Bombring Capsule, accomplish the mission and come out alive.^000000	[工作人員DTS]\n^0000ff爆炸波利的爆炸也會波及你，要小心別被捲進爆炸裡。你必須利用爆炸波利膠囊消滅魔物、完成任務，並且活著出來。^000000
+say	[Staff DTS]\nThe 2nd test progressing time will be about 3 minutes. When you consume all the Bombring Capsules, collect hidden equipment, and survive, you will be sent to the 3rd test field.	[工作人員DTS]\n第2項測驗進行時間約3分鐘。用完所有爆炸波利膠囊、找回藏起來的裝備並且存活下來，就會被送往第3項測驗場。
+say	[Staff DTS]\nThe 3rd is to test how you can efficiently use a wolf which is given Rangers.	[工作人員DTS]\n第3項測驗是測試你能多有效地運用遊俠的狼。
+say	[Staff DTS]\nThe tester is provided with disposable wolf summoning flute. Remove all bombs that are dispersed here and there by controlling the summoned warg and you get a point.	[工作人員DTS]\n應考者會拿到一次性的召喚狼笛子。操控召喚出來的座狼，清除散布在各處的所有炸彈就能得分。
+say	[Staff DTS]\n^0000ffThe tester cannot move while the test is going on and the test is completed when he or she removes the bombs quickly and accurately in time by using only the warg.^000000	[工作人員DTS]\n^0000ff測驗進行中應考者不能移動，只能利用座狼在時間內迅速準確地清除炸彈，就算完成測驗。^000000
+say	[Staff DTS]\nThe 3rd test progressing time would be about 3 minutes, when you get 10 or more over 20, all the practical tests are completed.	[工作人員DTS]\n第3項測驗進行時間約3分鐘，20分中拿到10分以上，所有實戰測驗就完成了。
+say	[Staff DTS]\nWhen you want to progress with the practical test, please enter into the chat room.	[工作人員DTS]\n想進行實戰測驗的話，請進入聊天室。
+menu	First	第一
+menu	Second	第二
+menu	Third	第三
+menu	Fourth	第四
+menu	Fifth	第五
+menu	Sixth	第六
+menu	Seventh	第七
+menu	Eighth	第八
+menu	Ninth	第九
+menu	Tenth	第十
+menu	Eleventh	第十一
+menu	Twelfth	第十二
+menu	Thirteenth	第十三
+menu	Fourteenth	第十四
+menu	Fifteenth	第十五
+menu	Sixteenth	第十六
+menu	Seventeenth	第十七
+menu	Eighteenth	第十八
+menu	Nineteenth	第十九
+menu	Last	最後
+menu	OnOne	{keep}
+menu	OnTwo	{keep}
+menu	OnThree	{keep}
+menu	OnFour	{keep}
+menu	OnFive	{keep}
+menu	OnSix	{keep}
+menu	OnSeven	{keep}
+menu	OnEight	{keep}
+say	[Staff Rust]\nI'll give you the 'Bombring Capsules.\nThe 'Bombring Capsules' can be given again only for the one who used it all, so please keep that in mind.	[工作人員羅斯特]\n我會給你「爆炸波利膠囊」。\n「爆炸波利膠囊」只有全部用完的人才能再領，請記住這一點。
+say	[Staff Rust]\nAnd the mission is.... to deliver these documents to the supervisor, Caution. He won't take what I give...	[工作人員羅斯特]\n然後任務是……把這些文件交給考核官柯遜。我給他的東西他都不收……
+say	[Staff Rust]\nI'm sorry, but you already have the 'Bombring Capsules', so I cannot provide you with more.	[工作人員羅斯特]\n不好意思，你已經有「爆炸波利膠囊」了，所以我不能再給你。
+say	[Staff Rust]\nExcuse me, but how did you get in?	[工作人員羅斯特]\n不好意思，請問你是怎麼進來的？
+say	[Staff Rust]\nIf you are not here for the job change test, please leave.	[工作人員羅斯特]\n如果你不是來參加轉職考試的，請離開。
+say	[Test Supervisor, Caution]\nCome, come near, nearer, nearer!!	[監考官柯吳先]\n過來，過來，再近一點，再近一點！！
+say	[Test Supervisor, Caution]\nNo, no!\nYou need to use all the 'Bombring Capsules'?!	[監考官柯吳先]\n不行，不行！\n你得把「爆炸波利膠囊」全部用完才行？！
+say	[Test Supervisor, Caution]\nUse it all and come back!\nTime is ticking so you'd better hurry.	[監考官柯吳先]\n全部用完再回來！\n時間一直在走，你最好快一點。
+say	[Test Supervisor, Caution]\nYou've arrived safely!!!	[監考官柯吳先]\n你平安抵達了！！！
+say	[Test Supervisor, Caution]\nWhat are those documents?	[監考官柯吳先]\n那些文件是什麼？
+menu	Mr. Rust asked me to give this to you.	羅斯特先生要我把這個交給你。
+say	[Test Supervisor, Caution]\nHaaaaaaaah!!\nI've been avoiding him so much!!	[監考官柯吳先]\n哈啊啊啊啊啊啊！！\n我一直拚命躲著他耶！！
+say	[Test Supervisor, Caution]\nI've never imagined this could be a test...	[監考官柯吳先]\n沒想到這居然是考試的一部分……
+say	[Test Supervisor, Caution]\nAnyway you've passed the 2nd test very well.	[監考官柯吳先]\n總之，你很漂亮地通過第2項測驗了。
+say	[Test Supervisor, Caution]\nPass the 3rd one and you will become a great ranger.	[監考官柯吳先]\n通過第3項測驗，你就會成為了不起的遊俠。
+say	[Test Supervisor, Caution]\nYou've arrived safely......uh?	[監考官柯吳先]\n你平安抵達了……嗯？
+say	[Test Supervisor, Caution]\nDidn't Rust give you something?	[監考官柯吳先]\n羅斯特沒有交給你什麼東西嗎？
+say	[Test Supervisor, Caution]\nWhere did you lose that?\nPick it up quickly!	[監考官柯吳先]\n你弄丟在哪裡了？\n快去撿回來！
+say	[Test Supervisor, Freeze]	[考核官弗利茲]
+say	Congrats for passing the 2nd practical test! I am the 3rd practical test supervisor Freeze!	恭喜你通過第2項實戰測驗！我是第3項實戰測驗的考核官弗利茲！
+say	[Test Supervisor, Freeze]\nFor the 3rd test, I'll test how much you could use a wolf effectively. When you become a Ranger in the future, you'll learn an wolf!	[考核官弗利茲]\n第3項測驗要測試你能多有效地運用狼。將來你成為遊俠後，就會學到駕馭狼的技能！
+say	[Test Supervisor, Freeze]\n^0000ffThe tester is provided with a disposable Wolf summoning Flute! When you remove egg bombs coming out from here and there by controlling the summoned wolf, you get points!^000000	[考核官弗利茲]\n^0000ff應考者會拿到一次性的召喚狼笛子！操控召喚出來的狼，清除四處冒出來的蛋炸彈就能得分！^000000
+say	[Test Supervisor, Freeze]\nTester cannot move during the test, and the test completes when all bombs are removed quickly and accurately within the given time only by using a wolf!	[考核官弗利茲]\n測驗中應考者不能移動，只能利用狼在限定時間內迅速準確地清除所有炸彈，就算完成測驗！
+say	[Test Supervisor, Freeze]\n^0000ffThe way to control an wolf is to press the alt key and left-click the surface, then the wolf moves to the point where you've clicked on!^000000\n^0000ffWhen you target the bomb and press one more, it starts to attack!^000000	[考核官弗利茲]\n^0000ff操控狼的方法是按住Alt鍵並用滑鼠左鍵點擊地面，狼就會移動到你點擊的位置！^000000\n^0000ff對準炸彈再點一次，牠就會開始攻擊！^000000
+say	[Test Supervisor, Freeze]\nThe 3rd test time limit is about 3 minutes, when you get 10 over 20 points, you can pass the practical test!	[考核官弗利茲]\n第3項測驗限時約3分鐘，20分中拿到10分，就能通過實戰測驗！
+say	[Test Supervisor, Freeze]\nWell, then first get this Wolf' flutes and after summoning the wolf, talk to me!	[考核官弗利茲]\n那麼，先拿著這支狼笛子，召喚出狼之後再來跟我說話！
+say	Good! Then I'll start the test right now!	很好！那我現在就開始測驗！
+say	[Test Supervisor, Freeze]\nKeep in mind! You need to remove the egg bomb before it gets exploded by only using a wolf!	[考核官弗利茲]\n記住！你必須只靠狼，在蛋炸彈爆炸前清除它！
+say	[Test Supervisor, Freeze]\nThen, good luck!	[考核官弗利茲]\n那麼，祝你好運！
+say	Huh?! There's no wolf, no Test Flute, where did you get rid of them?!	咦？！沒有狼，也沒有測驗用笛子，你把它們弄到哪裡去了？！
+say	[Test Supervisor, Freeze]\nI'll give you one more time specially, so hold yourself together!	[考核官弗利茲]\n我特別再給你一次機會，打起精神來！
+say	[Test Supervisor, Freeze]\nSummon the wolf quickly, and talk to me again!	[考核官弗利茲]\n快召喚狼，再來跟我說話！
+say	Ha? What are you doing?	哈？你在幹嘛？
+say	[Test Supervisor, Freeze]\nPlay the Test Flute quickly to summon the wolf and talk to me!	[考核官弗利茲]\n快吹測驗用笛子召喚狼，然後跟我說話！
+say	Who are you?	你是誰？
+say	[Test Supervisor, Freeze]\nThis area is for the Ranger Job Change test!\nYou are not authorized to be here, please get out!	[考核官弗利茲]\n這一區是遊俠轉職考試用的！\n你沒有權限待在這裡，請出去！
+say	[Ranger Master, Neveragain]	[遊俠導師奈佛艾根]
+say	... ...Huh?\nIt's weird... How did you get here?	……嗯？\n真奇怪……你是怎麼來到這裡的？
+say	[Ranger Master, Neveragain]\nYou don't seem to belong here...	[遊俠導師奈佛艾根]\n你好像不屬於這裡……
+say	[Ranger Master, Neveragain]\nGo away.\nYou are not supposed to be here.	[遊俠導師奈佛艾根]\n離開吧。\n你不應該在這裡。
+say	No.\nI can tell just by looking at you that you seem to be inexperienced.	不行。\n光看你的樣子就知道你經驗還不夠。
+say	[Ranger Master, Neveragain]\nHave more pride in your job and get more experience, and then when you grow as a Hunter or a Sniper you can make an aura by yourself, please come back again.	[遊俠導師奈佛艾根]\n對自己的職業多點自信，再多累積些經驗，等你成長為能自己散發出光環的獵人或神射手時，再回來吧。
+say	Congratulations!\nYou've completed all the rough practical tests!	恭喜你！\n你完成了所有艱難的實戰測驗！
+say	[Ranger Master, Neveragain]\nWell, you've had enough experience so I won't need to drag on.	[遊俠導師奈佛艾根]\n嗯，你的經驗已經足夠了，我就不多囉嗦了。
+say	[Ranger Master, Neveragain]\nBefore you do a job change ^0000ffdismiss your Falcon^000000, and check if you've used all of your ^0000ffSkill Points^000000.	[遊俠導師奈佛艾根]\n轉職前請先^0000ff解除你的獵鷹^000000，並確認是否已經用完所有^0000ff技能點數^000000。
+menu	I am ready	我準備好了
+say	[Ranger Master, Neveragain]\nI am not running away so take your time.	[遊俠導師奈佛艾根]\n我不會跑掉的，慢慢來。
+say	Didn't you dismiss your falcon??	你還沒解除獵鷹嗎？？
+say	[Ranger Master, Neveragain]\nPlease dismiss your falcon, and come back to me.	[遊俠導師奈佛艾根]\n請解除你的獵鷹，再回來找我。
+say	I think you need to learn more.	我想你還需要再多學一點。
+say	[Ranger Master Neveragain]\nUse up all of your skill points before continuing on.	[遊俠導師奈佛艾根]\n繼續之前，請先用完所有技能點數。
+say	Good. No falcon and you've used up all your skill points.	很好。沒有獵鷹，技能點數也都用完了。
+say	[Ranger Master, Neveragain]\nOkay, before you really change the job into a ranger, I'll ask you on more time.\nDo you really want to become a ranger?	[遊俠導師奈佛艾根]\n好，在你真正轉職成遊俠之前，我再問你一次。\n你真的想成為遊俠嗎？
+say	[Ranger Master, Neveragain]\n...Um? That's not the answer that I was waiting for...	[遊俠導師奈佛艾根]\n……嗯？這不是我在等的答案……
+say	[Ranger Master, Neveragain]\nEven after passing through all the rough practical tests, you don't want to become a ranger... are you sure?	[遊俠導師奈佛艾根]\n通過了所有艱難的實戰測驗，你卻不想成為遊俠……你確定嗎？
+say	Wait, who are you?\nYou are not a Hunter or a Sniper?!	等等，你是誰？\n你不是獵人也不是神射手啊？！
+say	[Ranger Master, Neveragain]\nWhat are you doing here?\nYou are not supposed to be here. Get out!	[遊俠導師奈佛艾根]\n你在這裡做什麼？\n你不應該在這裡。出去！
+say	Your firm answer seems very trustworthy!	你堅定的回答看起來非常可靠！
+say	[Ranger Master, Neveragain]\nUmm?\nYou need to return the borrowed stuff.\nWhere is the bow that was given to you for the job change test?	[遊俠導師奈佛艾根]\n嗯？\n借的東西要還回來。\n轉職考試時給你的弓在哪裡？
+say	[Ranger Master, Neveragain]\nFrom now on be active as a splendid Ranger!\nI wish you luck in your future!	[遊俠導師奈佛艾根]\n從今以後就以出色的遊俠身分大顯身手吧！\n祝你未來一切順利！
+say	Hey, you look great.\nWhat are you doing here?	嘿，你看起來很棒喔。\n你在這裡做什麼？
+menu	I just came by	我只是順道過來
+menu	Please let me be out	請讓我出去
+say	[Ranger Master, Neveragain]\nWell, there's nothing to see and you came.	[遊俠導師奈佛艾根]\n這裡明明沒什麼好看的，你還是來了。
+say	[Ranger Master, Neveragain]\nTake a rest as long as you want.\nIt's the place where you can have a tea easily.	[遊俠導師奈佛艾根]\n想休息多久就休息多久吧。\n這裡是可以輕鬆喝杯茶的地方。
+say	[Ranger Master, Neveragain]\nIt was good to see you.\nDon't lose the dignity as a Ranger wherever you go.	[遊俠導師奈佛艾根]\n很高興見到你。\n不管到哪裡，都別失去身為遊俠的尊嚴。
+menu	Enable Waiting Room	開啟等候室
+menu	Disable Waiting Room	關閉等候室
+menu	Enable 1st Test	開啟第1項測驗
+menu	Disable 1st Test	關閉第1項測驗
+menu	Enable 2nd Test	開啟第2項測驗
+menu	Disable 2nd Test	關閉第2項測驗
+menu	Enable 3rd Test	開啟第3項測驗
+menu	Disable 3rd Test	關閉第3項測驗
+say	Enabled Waiting Room	等候室已開啟
+say	Disabled Waiting Room	等候室已關閉
+say	1st Test Enabled	第1項測驗已開啟
+say	1st Test Disabled	第1項測驗已關閉
+say	2nd Test Enabled	第2項測驗已開啟
+say	2nd Test Disabled	第2項測驗已關閉
+say	3rd Test has been Enabled	第3項測驗已開啟
+say	3rd Test has been Disabled	第3項測驗已關閉
+say	[Rune Knight Manuel]	[盧恩騎士曼努爾]
+say	You are now a member of our select brethren. I can still remember when I first met you.	你現在是我們精選同胞的一員了。我還記得第一次見到你的時候。
+say	[Rune Knight Manuel]\nStrive to live the way of the sword with honor...	[盧恩騎士曼努爾]\n努力以榮譽走在劍之道上吧……
+say	[Rune Knight Manuel]\nCheers to our new future...	[盧恩騎士曼努爾]\n為我們新的未來乾杯……
+say	There are many paths one can take in the world. Most people can see their path but don't really follow it...	這世上有許多條路可以走。大多數人都看得見自己的路，卻不會真的走下去……
+say	[Rune Knight Manuel]\nAnyway the drinks here are really good. Would you like to have one?	[盧恩騎士曼努爾]\n總之，這裡的酒真的很棒。要不要來一杯？
+menu	Sure, let's have a drink.	好啊，一起喝一杯吧。
+menu	I refuse.	我拒絕。
+say	[Rune Knight Manuel]\nAre you sure? You don't know the true elegance of these drinks...	[盧恩騎士曼努爾]\n你確定嗎？你不懂這些酒真正的優雅之處啊……
+say	You walk the way of sword too don't you? Then we can understand each other. Drinks taste better when it's with a fellow Swordman.	你也走在劍之道上吧？那我們就能互相理解了。跟同為劍士的伙伴一起喝，酒會更好喝。
+say	[Rune Knight Manuel]\nI'll buy this round.\nA toast to friendship~	[盧恩騎士曼努爾]\n這一輪我請。\n為友情乾杯～
+say	In my opinion you seem to be ready to start a new way...	依我看，你似乎已經準備好踏上新的道路了……
+say	[Rune Knight Manuel]\nWalking the way of the sword is a perpetual battle. From now on you may have a rough journey ahead of you...	[盧恩騎士曼努爾]\n走在劍之道上是一場永無止盡的戰鬥。從現在起，你前方的旅途可能會很艱辛……
+say	[Rune Knight Manuel]\nIf you want to walk on your new way and surpass your current limits, I'm willing to help you.	[盧恩騎士曼努爾]\n如果你想走上新的道路、超越現在的極限，我很樂意幫你。
+say	[Rune Knight Manuel]\nThe true way of a Swordman who learned harmony to break the limit of a sword is a Rune Knight.	[盧恩騎士曼努爾]\n學會調和、突破劍之極限的劍士，其真正的道路就是盧恩騎士。
+say	[Rune Knight Manuel]\nWon't you join our brethren? You look like you're fully qualified to become one of us.	[盧恩騎士曼努爾]\n要不要加入我們的行列？你看起來完全有資格成為我們的一員。
+say	[Rune Knight Manuel]\nIf you are interested, I'll introduce you to the masters who will guide you to the way of the Rune Knight with my recommendation.	[盧恩騎士曼努爾]\n有興趣的話，我會寫推薦，把你介紹給引導你走上盧恩騎士之路的導師們。
+menu	I am not ready yet.	我還沒準備好。
+menu	I'm ready to be a Rune Knight.	我準備好成為盧恩騎士了。
+say	[Rune Knight Manuel]\nRight. Every challenge always needs preparation. Okay, I'll wait for you.	[盧恩騎士曼努爾]\n沒錯。任何挑戰都需要做好準備。好，我會等你。
+say	[Rune Knight Manuel]\nOf course, I would only accept you if you are one hundred percent sure of your conviction to become a Rune Knight.	[盧恩騎士曼努爾]\n當然，只有在你百分之百確定要成為盧恩騎士時，我才會接納你。
+say	[Rune Knight Manuel]\nYou're sure now?\nLet me send a dispatch to my comrades that you are willing to join our ranks.	[盧恩騎士曼努爾]\n你現在確定了嗎？\n我會通知我的同伴，說你願意加入我們的行列。
+say	[Rune Knight Manuel]\nYou know the place called Glast Heim? There's a Rune Knight waiting for you there, he will guide you to the entrance of Glast Heim Tower.	[盧恩騎士曼努爾]\n你知道克雷斯特漢姆古城這個地方嗎？那裡有一位盧恩騎士在等你，他會帶你到克雷斯特漢姆古城塔的入口。
+say	[Rune Knight Manuel]\nMy name is Manuel. I am called the Rune Knight of Brilliance. When you tell him that you are a Rune Knight candidate with my recommendation, he will handle the rest.	[盧恩騎士曼努爾]\n我叫馬努埃爾，人稱光輝的盧恩騎士。只要告訴他你是我推薦的盧恩騎士候選人，剩下的事他會處理。
+say	[Rune Knight Manuel]\nI will wait for the day that you become our comrade as a true Rune Knight.	[盧恩騎士曼努爾]\n我會等著你成為真正的盧恩騎士、成為我們同伴的那一天。
+say	If you continually walk the way of the sword, you will eventually feel the limits of your powers. Like myself before...	只要一直走在劍之道上，總有一天你會感受到自己力量的極限。就像以前的我一樣……
+say	[Rune Knight Manuel]\nWhen the time comes there will be a way to help you surpass that limit. Until the day that your strength has grown comes, we can at least still have a drink together.	[盧恩騎士曼努爾]\n時候到了，自然會有方法幫你超越那個極限。在你的力量成長到那一天之前，我們至少還能一起喝一杯。
+say	[Rune Knight Manuel]\nA toast to the day that your strength can withstand the powers of a Rune Knight!	[盧恩騎士曼努爾]\n為你的力量能承受盧恩騎士之力的那一天乾杯！
+say	I believe that the wind of change is not always a good one.	我認為變化之風不一定都是好的。
+say	[Rune Knight Manuel]\nJust like the taste of this drink. I wish the taste of this drink is kept here forever.	[盧恩騎士曼努爾]\n就像這杯酒的味道一樣。真希望這杯酒的味道能永遠留在這裡。
+say	The Rune Knight is waiting for you at Glast Heim. He will guide you to the entrance of Glast Heim Tower.	盧恩騎士在克雷斯特漢姆古城等你。他會帶你到克雷斯特漢姆古城塔的入口。
+say	[Rune Knight Manuel]\nTell him that you are a candidate to be a Rune Knight and he will handle the rest.	[盧恩騎士曼努爾]\n告訴他你是盧恩騎士候選人，剩下的事他會處理。
+say	[Rune Knight Manuel]\nI will wait for the day you become our comrade as a true Rune Knight.	[盧恩騎士曼努爾]\n我會等著你成為真正的盧恩騎士、成為我們同伴的那一天。
+say	Don't you have things to do right now?	你現在沒有事要做嗎？
+say	[Rune Knight Manuel]\nNo? Well then never mind.\nDon't you love the smell of alcohol?	[盧恩騎士曼努爾]\n沒有嗎？那就算了。\n你不喜歡酒的香味嗎？
+say	[Rune Leader Jungberg]	[盧恩騎士的引導者 隆貝爾戈]
+say	Oh, you must be {*}.\nWelcome.	喔，你一定就是{*}吧。\n歡迎。
+say	[Rune Leader Jungberg]\nWe are looking forward to you helping the Rune Knights spread honor throughout the world.	[盧恩騎士的引導者 隆貝爾戈]\n我們很期待你幫助盧恩騎士把榮譽傳遍全世界。
+say	[Rune Leader Jungberg]\nSo, What can I help you with?	[盧恩騎士的引導者 隆貝爾戈]\n那麼，有什麼需要我幫忙的嗎？
+menu	I want to go to the gathering place.	我想去集會所。
+say	[Rune Leader Jungberg]\nRight. I'll send you right now. I'll see you soon.	[盧恩騎士的引導者 隆貝爾戈]\n好。我現在就送你過去。待會見。
+say	I am the only knight who's keeping the way of the Swordsman in this cursed place Glast Heim.	我是在這被詛咒的克雷斯特漢姆古城中，唯一堅守劍士之道的騎士。
+say	[Rune Leader Jungberg]\nSince you don't walk the way of the Sword, you wouldn't understand our spirit. I can manage by myself. Follow your own path.	[盧恩騎士的引導者 隆貝爾戈]\n你並非走在劍之道上，無法理解我們的精神。我一個人應付得來。走你自己的路吧。
+say	Are you a cursed ghost of this place? Or are you an ignorant adventurer?	你是這地方被詛咒的亡魂？還是無知的冒險家？
+say	[Rune Leader Jungberg]\nIf you are a breathing human, then listen to me carefully. I wouldn't risk my life here by hesitating to talk to just anyone.	[盧恩騎士的引導者 隆貝爾戈]\n如果你是個活生生的人，就仔細聽好。我可不會在這裡冒著生命危險，隨便跟誰都搭話。
+say	[Rune Leader Jungberg]\nI am the only knight who's keeping the way of the Swordsman in this cursed place Glast Heim.	[盧恩騎士的引導者 隆貝爾戈]\n我是在這被詛咒的克雷斯特漢姆古城中，唯一堅守劍士之道的騎士。
+say	[Rune Leader Jungberg]\nIf you also follow the way of the Swordsman our paths will most certainly cross again when you have reached your full potential.	[盧恩騎士的引導者 隆貝爾戈]\n如果你也追隨劍士之道，等你發揮出全部潛力時，我們的道路一定會再次交會。
+say	[Rune Leader Jungberg]\nI am a man walking the way of the Sword. But I'm not exactly the same as the likes of you, Rune-Midgarts knight.	[盧恩騎士的引導者 隆貝爾戈]\n我是走在劍之道上的人。不過我和你這種盧恩-米德加茲王國的騎士並不完全一樣。
+say	[Rune Leader Jungberg]\nWe are not like the other Knights who are absorbed with pomp and circumstance so you may not know of us yet.	[盧恩騎士的引導者 隆貝爾戈]\n我們和那些沉迷於排場與虛禮的騎士不同，所以你可能還不知道我們的存在。
+say	[Rune Leader Jungberg]\nWe are the Rune Knights. A group that leads the true power as well as the physical strength to the righteous way of the Sword.	[盧恩騎士的引導者 隆貝爾戈]\n我們是盧恩騎士。是一群把真正的力量和肉體的力量，都引導到正確劍之道上的團體。
+say	[Rune Leader Jungberg]\nWe have been living in secret here in the deep of Glast Heim for a half century but it's time to let the world know our purpose.	[盧恩騎士的引導者 隆貝爾戈]\n我們在克雷斯特漢姆古城深處隱居了半個世紀，不過現在是讓世人知道我們目的的時候了。
+say	[Rune Leader Jungberg]\nNow there are many instructors who are looking for talented Sword wielders in various places of Rune-Midgarts. They are looking for a people who will join the true way of the Sword.	[盧恩騎士的引導者 隆貝爾戈]\n現在有許多導師在盧恩-米德加茲王國各地尋找有才能的用劍之人。他們在找願意加入真正劍之道的人。
+say	[Rune Leader Jungberg]\nIf you wish to join the Rune Knights. Please get a recommendation from one of the guides and come to me again.	[盧恩騎士的引導者 隆貝爾戈]\n如果你希望加入盧恩騎士，請先取得其中一位引導者的推薦，再來找我。
+menu	I came to be a Rune Knight.	我是來成為盧恩騎士的。
+say	[Rune Leader Jungberg]\nUm... Are you the Rune Knight candidate that Manuel talked about?	[盧恩騎士的引導者 隆貝爾戈]\n嗯……你就是馬努埃爾說的那位盧恩騎士候選人嗎？
+say	[Rune Leader Jungberg]\nYour name is {*}, right? I can see clearly that you are qualified to become our comrade.	[盧恩騎士的引導者 隆貝爾戈]\n你的名字是{*}，對吧？我看得很清楚，你有資格成為我們的同伴。
+say	[Rune Leader Jungberg]\nGood. I don't have to ask any more about your qualification to join our brethren....1.S... Now I'll give you your first assignment.	[盧恩騎士的引導者 隆貝爾戈]\n很好。關於你加入我們行列的資格，我不需要再多問了……1.S……現在我要交給你第一個任務。
+say	[Rune Leader Jungberg]\nFind our Rune Knight gathering place hidden inside of Glast Heim.	[盧恩騎士的引導者 隆貝爾戈]\n找出藏在克雷斯特漢姆古城裡的盧恩騎士集會所。
+say	[Rune Leader Jungberg]\nThere's a place that leads to the Rune Knight's secret gathering room inside the Glast Heim Chivalry. Find that place by yourself.	[盧恩騎士的引導者 隆貝爾戈]\n克雷斯特漢姆古城騎士團裡，有個地方通往盧恩騎士的秘密集會室。自己去找出那個地方吧。
+say	[Rune Leader Jungberg]\nIf you can find it, there'll be a person waiting to greet you, so let's start.	[盧恩騎士的引導者 隆貝爾戈]\n只要你找得到，就會有人在那裡迎接你，那就開始吧。
+say	[Rune Leader Jungberg]\nOf course your life might be at risk by the ghosts of Glast Heim... but overcoming the risk shouldn't be hard for a Rune Knight candidate.	[盧恩騎士的引導者 隆貝爾戈]\n當然，克雷斯特漢姆古城的亡靈可能會危及你的性命……不過對盧恩騎士候選人來說，克服這點危險應該不難。
+say	The 1st assignment is to find out our Rune Knight gathering place hidden inside of Glast Heim.	第1個任務是找出藏在克雷斯特漢姆古城裡的盧恩騎士集會所。
+say	[Rune Leader Jungberg]\nThere's a place that leads to the Rune Knights' secret gathering place inside Glast Heim Chivalry. Find that place by yourself.	[盧恩騎士的引導者 隆貝爾戈]\n克雷斯特漢姆古城騎士團裡，有個地方通往盧恩騎士的秘密集會所。自己去找出那個地方吧。
+say	It seems that you are still taking the test. Do your best and pass all the tests.	看來你還在考試中。盡力通過所有測驗吧。
+menu	Quit the conversation.	結束對話。
+say	[Rune Leader Jungberg]\nAll right. I'll send you right away. I'll check you later.	[盧恩騎士的引導者 隆貝爾戈]\n好。我馬上送你過去。之後再來確認你的狀況。
+say	[Rune Knight Staff]	[敢死隊隊員]
+say	Welcome, {*}. Are you going to the gathering place?	歡迎，{*}。你要去集會所嗎？
+menu	Yes, take me there.	是的，帶我過去。
+menu	I'm on other business.	我有其他事。
+say	[Rune Knight Staff]\nOkay, come in. I'll guide you.	[敢死隊隊員]\n好，進來吧。我來帶路。
+say	[Rune Knight Staff]\nOh, really? Then, keep on your work. I'll continue with my mission.	[敢死隊隊員]\n喔，是嗎？那你繼續忙吧。我也要繼續執行我的任務。
+say	Ah... this area is off limits, you are prohibited to be here. Please do not do anything to hinder our efforts.	啊……這一區禁止進入，你不能待在這裡。請不要做任何妨礙我們的事。
+say	[Rune Knight Staff]\nAlthough... you seem to have the potential to become a companion to those who follow the path of the sword.	[敢死隊隊員]\n不過……你似乎有潛力成為追隨劍之道者的同伴。
+say	[Rune Knight Staff]\nI'm sure we'll be crossing paths before long. I believe we will meet again.	[敢死隊隊員]\n我相信我們不久後就會再碰面。我們一定會再見的。
+say	You found this place correctly. Jungberg sent me to send you to the gathering place.	你正確地找到這個地方了。隆貝爾戈要我送你到集會所。
+say	[Rune Knight Staff]\nWhen you get into the gathering place, talk to Captain Tigris. He's always waiting for new members to show up.	[敢死隊隊員]\n進入集會所後，去找底格里斯隊長說話。他一直在等新成員出現。
+say	[Rune Knight Staff]\nWell, please follow me.	[敢死隊隊員]\n那麼，請跟我來。
+say	Wait! This place is prohibited. I don't mind you wandering about but, don't ever disturb me again.	等等！這裡禁止進入。你要到處晃我不在意，但別再來打擾我。
+say	You've got too many things. You cannot proceed anymore. Please try again after losing some weight.	你身上的東西太多了，無法再前進。請減輕負重後再試一次。
+say	[Captain Tigris]	[敢死隊隊長底格里斯]
+say	Oh, I see... Please wait a moment.	喔，原來如此……請稍等一下。
+say	[Captain Tigris]\nI forgot to check if you are qualified to get the celebration gift for changing your job...	[敢死隊隊長底格里斯]\n我忘了確認你有沒有資格領取轉職賀禮……
+say	[Captain Tigris]\nLet me check the report from the instructors who took care of your tests.	[敢死隊隊長底格里斯]\n讓我看看負責你考試的導師們交來的報告。
+say	Hm... This is perfect. You've come here with very rare good records.	嗯……太完美了。你帶著非常難得的好成績來到這裡。
+say	Hmm... This is great. You've come here with decent records.	嗯……很不錯。你帶著相當不錯的成績來到這裡。
+say	Hmm, not bad. It's not a great record but you tried your best.	嗯，還不錯。雖然不是很好的成績，但你已經盡力了。
+say	[Captain Tigris]\nHere, take this. It's a gift that I like to give to the younger generation like yourself.	[敢死隊隊長底格里斯]\n來，拿著這個。這是我很喜歡送給像你這樣的年輕一輩的禮物。
+say	Hey, long time no see, {*}. I don't think you've got any important matters to discuss but make yourself comfortable.	嘿，好久不見，{*}。我想你應該沒什麼要緊事要談，不過就別拘束了。
+say	A man wearing glorious armor and passion in his eyes is standing in front of me.	一個身穿光輝鎧甲、眼中燃燒著熱情的男人站在我面前。
+say	He stares at me with an absent look and after a while he begins to talk.	他心不在焉地盯著我看，過了一會兒才開口說話。
+say	[Captain Tigris]\nHey, are you the Rune Knight candidate that Manuel recommended? I am Captain Tigris from the Rune Knights, and your name is?	[敢死隊隊長底格里斯]\n嘿，你就是馬努埃爾推薦的盧恩騎士候選人嗎？我是盧恩騎士的底格里斯隊長，你叫什麼名字？
+say	[Captain Tigris]\nOh, I've heard it before but I've forgotten it. Right, were you {*}? I truly welcome you from the heart for coming here.	[敢死隊隊長底格里斯]\n喔，我之前聽過，但是忘了。對了，你是{*}嗎？我打從心底歡迎你來到這裡。
+say	[Captain Tigris]\nLet's see. How many candidates have come to this room? Hey, Lunarea, which candidate is this one here?	[敢死隊隊長底格里斯]\n我看看。這個房間來過幾個候選人了？喂，盧納里亞，這位是第幾個候選人？
+say	[Rune Knight, Lunarea]\n... 172nd.	[盧恩騎士盧納里亞]\n……第172個。
+say	[Captain Tigris]\nShe says so my friend. Actually I don't want to see the next one. So please do well.	[敢死隊隊長底格里斯]\n她是這麼說的，朋友。老實說我不想再看到下一個了，所以請好好表現。
+say	[Captain Tigris]\nLet me see... Manual and Jungberg must have finished the basic verification, then let's start the test right away.	[敢死隊隊長底格里斯]\n我看看……馬努埃爾和隆貝爾戈應該已經完成基本確認了，那我們馬上開始考試吧。
+say	[Captain Tigris]\nLunarea, proceed with the first test.	[敢死隊隊長底格里斯]\n盧納里亞，進行第一項測驗。
+say	[Rune Knight, Lunarea]\n...	[盧恩騎士盧納里亞]\n……
+say	This pale-skinned female Rune Knight called Lunarea is nodding her head quietly and watching me.	這位名叫盧納里亞、皮膚白皙的女盧恩騎士默默點了點頭，看著我。
+say	[Captain Tigris]\nThe test begins now. First, you'll get the 1st test from that beautiful icy lady, so please try your best.	[敢死隊隊長底格里斯]\n考試現在開始。首先，你要接受那位冰山美人的第1項測驗，請盡力而為。
+say	[Captain Tigris]\nWhen the test is done, talk to me. Anyway you'll need to care about the tests progressing with other people.	[敢死隊隊長底格里斯]\n測驗完成後來找我說話。總之，你也得注意其他人的考試進度。
+say	[Captain Tigris]\nWell then, I'll be waiting here so take the test.	[敢死隊隊長底格里斯]\n那麼，我會在這裡等你，去參加考試吧。
+say	[Captain Tigris]\nNow the test begins. First, you'll get the 1st test from that beautiful icy lady, so please try your best.	[敢死隊隊長底格里斯]\n考試現在開始。首先，你要接受那位冰山美人的第1項測驗，請盡力而為。
+say	[Captain Tigris]\nWhen the test is done, talk to me... anyway you'll need to care about the tests progressing with other people.	[敢死隊隊長底格里斯]\n測驗完成後來找我說話……總之，你也得注意其他人的考試進度。
+say	[Captain Tigris]\nHey you, weren't you testing? Lunarea, what happened? Is the test all done?	[敢死隊隊長底格里斯]\n喂，你不是在考試嗎？盧納里亞，怎麼了？測驗都結束了嗎？
+say	[Rune Knight, Lunarea]\n......	[盧恩騎士盧納里亞]\n…………
+say	She just shakes her head without saying any word, and stares at me. She has piercing eyes.	她一句話也沒說，只是搖搖頭盯著我。她的眼神很銳利。
+say	[Captain Tigris]\nOkay Lunarea. Hey, listen to me carefully. Lunarea is a poor talker and quiet but you shouldn't ignore her.	[敢死隊隊長底格里斯]\n好啦盧納里亞。喂，仔細聽好。盧納里亞不擅言詞又很安靜，但你可不能忽視她。
+say	[Captain Tigris]\nEven for me... no, any one of us who upsets her wouldn't be able to deal with that.	[敢死隊隊長底格里斯]\n就連我……不，我們之中不管是誰惹她生氣，都沒辦法收拾。
+say	[Captain Tigris]\nWhoa don't look at me like that. Okay, you see that? Aspiring Rune Knight. Go back to Lunarea and take the test as she says. That'll be good for you.	[敢死隊隊長底格里斯]\n哇，別那樣看我嘛。好，看到了吧？未來的盧恩騎士。回去找盧納里亞，照她說的參加測驗。這樣對你比較好。
+say	[Captain Tigris]\nUmm, it seems that you've passed Lunarea's test? I guess I won't have to test more for the basics.	[敢死隊隊長底格里斯]\n嗯，看來你通過盧納里亞的測驗了？我想基本功的部分不用再考了。
+say	[Captain Tigris]\nUndeniably our Rune Knights have some differences but we should not forget our Swordsman roots.	[敢死隊隊長底格里斯]\n不可否認，我們盧恩騎士有些不同之處，但我們不該忘記自己劍士的根本。
+say	[Captain Tigris]\nFrom now on, this will be the real test as a Rune Knight that you want to be. You'll need to prepare to take next test.	[敢死隊隊長底格里斯]\n從現在起，才是你想成為的盧恩騎士真正的考驗。你得做好準備參加下一項測驗。
+say	[Captain Tigris]\nRenoa, I know that you've been waiting for a long time but it's your turn.	[敢死隊隊長底格里斯]\n雷諾亞，我知道你等很久了，輪到你了。
+say	[Rune Knight, Renoa]\nIt really has been such a long time but Lunarea's test and mine differ like the sky to the earth. I hope you won't be just a muscle-headed fool.	[紅蓮盧恩騎士 雷諾亞]\n真的等了好久啊，不過盧納里亞的測驗和我的可是天差地遠。希望你不是只有肌肉的笨蛋。
+say	[Captain Tigris]\nHahaha. you heard that? It won't be easy this time. I hope you get through it my friend.	[敢死隊隊長底格里斯]\n哈哈哈。聽到了吧？這次可不容易喔。希望你能過關，朋友。
+say	[Captain Tigris]\nGo to that fiery lady in the library room to get the next test done and come back.	[敢死隊隊長底格里斯]\n去圖書室找那位火爆的小姐完成下一項測驗再回來。
+say	[Captain Tigris]\nNow, this will be the real test as a Rune Knight. You've got to prepare to take the next test.	[敢死隊隊長底格里斯]\n現在，這才是成為盧恩騎士真正的考驗。你得做好準備參加下一項測驗。
+say	[Captain Tigris]\nOh, I heard that you've passed Renoa's test which only few people could pass.	[敢死隊隊長底格里斯]\n喔，聽說你通過了只有少數人能通過的雷諾亞測驗。
+say	[Captain Tigris]\nI heard that the number of candidates who've given up while taking Renoa's test has been high.	[敢死隊隊長底格里斯]\n聽說在雷諾亞的測驗中途放棄的候選人可是很多呢。
+say	[Captain Tigris]\nYou have to understand. I think it was the test that shows exactly the test instructor's personality. Hmm...	[敢死隊隊長底格里斯]\n你要體諒啦。我想那場測驗正好反映了出題導師的個性。嗯……
+say	[Captain Tigris]\nNow, there's only the last test left. When you pass this, you will be on your way to officially becoming a Rune Knight.	[敢死隊隊長底格里斯]\n現在只剩最後一項測驗了。通過之後，你就能正式踏上成為盧恩騎士的道路。
+say	[Captain Tigris]\nTake the final test from the Rune Knight Velpino who is at the arsenal's right side.	[敢死隊隊長底格里斯]\n去找武器庫右側的盧恩騎士貝皮諾接受最後的測驗吧。
+say	[Captain Tigris]\nI'm not kidding, I am really looking forward to your new start as a Rune Knight.\nSo please do your best.	[敢死隊隊長底格里斯]\n我不是開玩笑，我真的很期待你以盧恩騎士身分重新出發。\n所以請盡力而為。
+say	[Captain Tigris]\nI'm not kidding, I am really looking forward to your new start as a Rune Knight. So please do your best.	[敢死隊隊長底格里斯]\n我不是開玩笑，我真的很期待你以盧恩騎士身分重新出發。所以請盡力而為。
+say	[Captain Tigris]\nCongratulations. Now you've passed all the tests and can walk the way of a Rune Knight.	[敢死隊隊長底格里斯]\n恭喜你。你已經通過所有測驗，可以走上盧恩騎士之路了。
+say	[Captain Tigris]\nI'm happy from the bottom of my heart. I'm very proud of you.	[敢死隊隊長底格里斯]\n我打從心底感到高興。我非常以你為榮。
+say	[Captain Tigris]\nNow you can be yourself around us and stand proud as one of us.	[敢死隊隊長底格里斯]\n現在你在我們身邊可以做自己，以我們一員的身分抬頭挺胸。
+say	[Captain Tigris]\nThere's the evaluations from Lunarea, Renoa and Velpino who took care of your tests.	[敢死隊隊長底格里斯]\n這裡有負責你考試的盧納里亞、雷諾亞和貝皮諾給的評價。
+say	[Captain Tigris]\nIt's not much but there are some gifts for new Rune Knights who got good scores on the tests.	[敢死隊隊長底格里斯]\n雖然不多，但有一些禮物要送給測驗成績優秀的新盧恩騎士。
+say	[Captain Tigris]\nThere will be a difference depending on the scores, but they are all helpful for anyone who is a Rune Knight.	[敢死隊隊長底格里斯]\n依分數會有所不同，不過對任何盧恩騎士來說都很有幫助。
+say	[Captain Tigris]\nLastly, there are several things to be aware of as a Knight who's experienced a job change to a Lord Knight in Valhalla.	[敢死隊隊長底格里斯]\n最後，對於曾在英靈殿轉生成騎士領主的騎士，有幾件事要注意。
+say	[Captain Tigris]\nWell, my job is done now. Would you like to start your new life as a Rune Knight?	[敢死隊隊長底格里斯]\n好，我的工作完成了。你要開始以盧恩騎士身分展開新生活了嗎？
+menu	Every preparation is done.	一切都準備好了。
+menu	I need more time to think.	我需要更多時間考慮。
+say	[Captain Tigris]\nWeren't you listening?	[敢死隊隊長底格里斯]\n你沒在聽嗎？
+say	[Captain Tigris]\nIf you understood, then make your preparations and come back.	[敢死隊隊長底格里斯]\n如果你明白了，就做好準備再回來。
+say	[Captain Tigris]\nIt seems not enough?	[敢死隊隊長底格里斯]\n好像還不夠？
+say	[Captain Tigris]\nPlease unequip your mount and come back again.	[敢死隊隊長底格里斯]\n請先下坐騎再回來。
+say	[Captain Tigris]\nOur Master, Beljeve... and the Great Sage, Serpeone...	[敢死隊隊長底格里斯]\n我們的導師貝爾傑夫……還有偉大的賢者塞爾培奧尼……
+say	[Captain Tigris]\nThis Knight is going to walk the way of the Rune Knights with us, so please give your blessing.	[敢死隊隊長底格里斯]\n這位騎士將與我們一同走上盧恩騎士之路，請賜予祝福。
+say	[Captain Tigris]\nCongratulations.\nYou are now an honorable Rune Knight.\nRemember this day from this day forth!	[敢死隊隊長底格里斯]\n恭喜你。\n你現在是光榮的盧恩騎士了。\n從今以後，要永遠記住這一天！
+say	[Captain Tigris]\nThere's a royal gift from the Rune-Midgarts Kingdom for all new Rune Knights.	[敢死隊隊長底格里斯]\n盧恩-米德加茲王國為所有新任盧恩騎士準備了王室賀禮。
+say	[Captain Tigris]\nGive me a second to get the royal gift and talk to me again.	[敢死隊隊長底格里斯]\n給我一點時間去拿王室賀禮，再來跟我說話。
+say	[Captain Tigris]\nI don't know how you were able to get here. But it looks like you've come to a place where you shouldn't be.	[敢死隊隊長底格里斯]\n我不知道你是怎麼來到這裡的。不過看來你來到了不該來的地方。
+say	[Captain Tigris]\nGo back to where you belong.	[敢死隊隊長底格里斯]\n回到你該待的地方去吧。
+say	[Captain Tigris]\nIf there's any equipment that you are wearing now, or anything you're holding. Please empty it for your job change moment.	[敢死隊隊長底格里斯]\n如果你身上有穿戴任何裝備，或拿著任何東西，請在轉職的這一刻全部清空。
+say	[Captain Tigris]\nTalk to the Kafra Employee to use the storage.	[敢死隊隊長底格里斯]\n要使用倉庫的話，請找卡普拉職員。
+say	[Captain Tigris]\nYou might know already, if you are riding a Peco Peco, you should have left it behind. If you brought it, leave it and come again.	[敢死隊隊長底格里斯]\n你可能已經知道了，如果你騎著大嘴鳥，應該先把牠留下。如果帶來了，就把牠留下再過來。
+say	[Captain Tigris]\nOne more thing. If you have any remaining skill-points, use it all and learn the skills. You won't be able to change jobs if you have any more skill points.	[敢死隊隊長底格里斯]\n還有一件事。如果你還有剩餘的技能點數，請全部用完學習技能。只要還有技能點數，就無法轉職。
+say	She holds up her chin quietly, nods lightly and notices me.	她默默抬起下巴，輕輕點頭，注意到了我。
+say	Then after a moment she puts her face down and seems absorbed with other thoughts.	接著過了一會兒，她低下頭，似乎陷入了別的思緒。
+say	She finally opens her mouth and begins to talk.	她終於開口說話了。
+say	[Rune Knight, Lunarea]\n5 minutes... When you endure and get rid of all, you succeed.	[盧恩騎士盧納里亞]\n5分鐘……撐下去並全部消滅，就算成功。
+say	[Rune Knight, Lunarea]\nIn this test, Captain Tigris, Renoa, Velpino and I will visit together.	[盧恩騎士盧納里亞]\n這場測驗中，底格里斯隊長、雷諾亞、貝皮諾和我會一起到場。
+say	[Rune Knight, Lunarea]\nIf you want to, you can ask help from one of us. But don't think that we will always help.	[盧恩騎士盧納里亞]\n你想的話，可以向我們其中一人求助。但別以為我們一定會幫忙。
+say	[Rune Knight, Lunarea]\nSince it's a test, getting help from us is completely your choice. It doesn't matter if you take the test with our help or all by yourself.	[盧恩騎士盧納里亞]\n既然是測驗，要不要找我們幫忙完全由你決定。靠我們的幫助或全靠自己參加測驗都沒關係。
+say	[Rune Knight, Lunarea]\nWhen you are ready to go to the test field talk to me.	[盧恩騎士盧納里亞]\n準備好前往測驗場時，再來跟我說話。
+menu	Move to the test field now.	現在前往測驗場。
+menu	Give me time to get ready.	給我時間準備一下。
+say	[Rune Knight, Lunarea]\nDid you fail? But, there's no limitation to the number of times you can try.	[盧恩騎士盧納里亞]\n失敗了嗎？不過，挑戰次數沒有限制。
+say	[Rune Knight, Lunarea]\nIf you want to take the test again. I can send you to the test field.	[盧恩騎士盧納里亞]\n如果你想再考一次，我可以送你到測驗場。
+say	[Rune Knight, Lunarea]\nIf you are ready to move to the test field talk to me.	[盧恩騎士盧納里亞]\n準備好前往測驗場的話，就跟我說話。
+menu	Please give me time to prepare.	請給我時間準備。
+say	[Rune Knight, Lunarea]\nOnce someone enters into the test field you cannot enter directly. The test is taken one by one.	[盧恩騎士盧納里亞]\n一旦有人進入測驗場，你就無法直接進去。測驗是一個一個輪流進行的。
+say	[Rune Knight, Lunarea]\nWhen it's your turn to enter you will be sent there directly.	[盧恩騎士盧納里亞]\n輪到你進場時，會直接送你過去。
+say	[Rune Knight, Lunarea]\nWas your test successful?	[盧恩騎士盧納里亞]\n測驗成功了嗎？
+say	She shows a small smile which is barely visible and looks at me.	她露出一抹幾乎看不出來的淺淺微笑，看著我。
+say	[Rune Knight, Lunarea]\nThis portion of the test is over. Go talk to Captain Tigris.	[盧恩騎士盧納里亞]\n這部分的測驗結束了。去找底格里斯隊長說話吧。
+say	[Rune Knight, Lunarea]\nThere are other tests you need to complete. I hope you do a good job.	[盧恩騎士盧納里亞]\n你還有其他測驗要完成。希望你好好表現。
+say	This pale-skinned absent-looking female Rune Knight doesn't seem to care. Of course she doesn't seem interested with my existence	這位皮膚白皙、神情恍惚的女盧恩騎士似乎毫不在意。當然，她似乎對我的存在也沒什麼興趣
+say	She nods her head and reaches out her hand lightly. Then she draws her sword and makes a signal.	她點點頭，輕輕伸出手。接著拔出劍，打了個信號。
+say	But her expression suddenly changed a bit as she looked at to speak.	但正要開口時，她的表情突然變了一下。
+say	[Rune Knight, Lunarea]\nNow... the testing room is currently occupied...	[盧恩騎士盧納里亞]\n現在……測驗室有人在使用……
+say	[Rune Knight, Lunarea]\nYou'll have to wait... it is regulation that the test must take place one by one.	[盧恩騎士盧納里亞]\n你得等一下……規定測驗必須一個一個輪流進行。
+say	[Rune Knight, Lunarea]\nJust wait 5 minutes and it should be your turn.	[盧恩騎士盧納里亞]\n等5分鐘應該就輪到你了。
+say	[Rune Knight, Renoa]	[紅蓮盧恩騎士 雷諾亞]
+say	Congratulations for becoming one of us. Junior Rune Knight, {*}.	恭喜你成為我們的一員。盧恩騎士後輩，{*}。
+say	[Rune Knight, Renoa]\nSoon you'll see the way we need to go clearly.	[紅蓮盧恩騎士 雷諾亞]\n很快你就會清楚看見我們該走的路。
+say	[Rune Knight, Renoa]\nUntil then, I'll be here to discover more candidates just like you.	[紅蓮盧恩騎士 雷諾亞]\n在那之前，我會待在這裡發掘更多像你一樣的候選人。
+say	Are you the one who wants to be a Rune Knight? There have been so many today.	你就是想成為盧恩騎士的人嗎？今天來的人可真多。
+say	[Rune Knight, Renoa]\nIt's too bad that there haven't been many candidates that have made it to my part of the test yet so I'm just taking a bit of a rest.	[紅蓮盧恩騎士 雷諾亞]\n可惜到目前為止，能撐到我這關測驗的候選人不多，所以我正在稍微休息一下。
+say	[Rune Knight, Renoa]\nIf you are taking the Rune Knight test I hope that you try your best. This won't be as easy to pass as Lunarea's test ok?	[紅蓮盧恩騎士 雷諾亞]\n如果你要參加盧恩騎士考試，希望你全力以赴。這可不像盧納里亞的測驗那麼容易過喔？
+say	Finally! Is it my turn? I'm so happy.	終於！輪到我了嗎？我好開心。
+say	[Rune Knight, Renoa]\nThere have been so many candidates failing Lunarea's test that I've given up counting.	[紅蓮盧恩騎士 雷諾亞]\n在盧納里亞的測驗失敗的候選人多到我都懶得數了。
+say	[Rune Knight, Renoa]\nI am Renoa. I am in charge of the teaching and testing of runes and magic for Rune Knight candidates.	[紅蓮盧恩騎士 雷諾亞]\n我是雷諾亞，負責教導並測驗盧恩騎士候選人關於盧恩與魔法的知識。
+say	[Rune Knight, Renoa]\nThank you for all of your trouble taking the test so far. Okay, anyway.	[紅蓮盧恩騎士 雷諾亞]\n到目前為止參加考試辛苦你了。好，總之。
+say	[Rune Knight, Renoa]\nWell first, I'll give you an assignment. Let's start by studying. Go to the library and study these books.	[紅蓮盧恩騎士 雷諾亞]\n首先，我要給你一份作業。就從讀書開始吧。去圖書室研讀這些書。
+say	[Rune Knight, Renoa]\nUmm, ^0000FFRunes and Rune Knights^000000, ^0000FFThe Principles of Runes^000000, ^0000FFThe Making and use of Runes^000000. Start with these 3...	[紅蓮盧恩騎士 雷諾亞]\n嗯，^0000FF盧恩與盧恩騎士^000000、^0000FF盧恩的原理^000000、^0000FF盧恩的製作與使用^000000。先從這3本開始……
+say	[Rune Knight, Renoa]\nRead the book thoroughly and come back. If you are the type of person who doesn't like reading and studying then it won't be easy for you to live as a Rune Knight.	[紅蓮盧恩騎士 雷諾亞]\n把書仔細讀完再回來。如果你是不喜歡讀書念書的人，要以盧恩騎士的身分過活可不容易。
+say	[Rune Knight, Renoa]\nDon't worry, you won't be required to have the same knowledge as the magicians of Geffen or Juno. But you can't be an idiot either.	[紅蓮盧恩騎士 雷諾亞]\n別擔心，我們不要求你具備吉芬或朱諾的魔法師那樣的知識。但也不能是個笨蛋。
+say	Well first, I'll give you an assignment. Let's start by studying. Go to the library and study these books.	首先，我要給你一份作業。就從讀書開始吧。去圖書室研讀這些書。
+say	Have you read all the books from the library? It won't be easy to read but if you are determined to be a Rune Knight, you have to have this kind of basic knowledge.	圖書室的書你都讀完了嗎？雖然不好讀，但如果你決心成為盧恩騎士，就得具備這種基本知識。
+say	[Rune Knight, Renoa]\nBasically, the power of magic cannot be used without training to draw out the power of nature and the elements.	[紅蓮盧恩騎士 雷諾亞]\n基本上，不經過引出自然與屬性之力的修練，就無法使用魔法的力量。
+say	[Rune Knight, Renoa]\nTherefore, jobs such as Wizard and Sage have come out and the magic became their own sacred field.	[紅蓮盧恩騎士 雷諾亞]\n因此才出現了巫師和賢者這類職業，魔法也成了他們專屬的神聖領域。
+say	[Rune Knight, Renoa]\nThe leader of the Rune Knights, Beljeve, is known to have been in touch with the fairies even before the dimensional door of the Ash-Vacuum was made when Satan Morocc resurrected.	[紅蓮盧恩騎士 雷諾亞]\n據說盧恩騎士的領袖貝爾傑夫，早在魔王夢羅克復活、通往灰燼真空的次元之門形成之前，就已經和守護精靈有所接觸。
+say	[Rune Knight, Renoa]\nI heard a story from the magical scholars about the technology that can substantialize the essence of magic. I began a study to substantialize it to a rune by getting their help.	[紅蓮盧恩騎士 雷諾亞]\n我從魔法學者那裡聽說了能將魔法本質實體化的技術，於是在他們的協助下，開始研究把它實體化成盧恩。
+say	[Rune Knight, Renoa]\nOur Rune Knight's were born from the result of that study, which enables practicing both the power of the sword and magic by using runes.	[紅蓮盧恩騎士 雷諾亞]\n我們盧恩騎士就是那項研究的成果，能夠利用盧恩同時施展劍與魔法的力量。
+say	[Rune Knight, Renoa]\nYou look like you don't understand why I'm repeating the teaching of the story already written in the book.	[紅蓮盧恩騎士 雷諾亞]\n你看起來不懂我為什麼要重複書上已經寫過的內容。
+say	[Rune Knight, Renoa]\nSo for the second test, you need to visit the Laphine magical scholars who had given the direct help to the birth of Rune Knights at Ash-Vacuum.	[紅蓮盧恩騎士 雷諾亞]\n所以第二項測驗，你要去拜訪在灰燼真空直接協助盧恩騎士誕生的守護精靈魔法學者。
+say	[Rune Knight, Renoa]\nFind the sage, Serpeone who's been studying and helping the Rune Knights who are out in the Midgard's camp at Ash-Vacuum.	[紅蓮盧恩騎士 雷諾亞]\n去找賢者塞爾培奧尼，她一直在灰燼真空的米德加爾特聯盟營區研究，並協助派駐在那裡的盧恩騎士。
+say	[Rune Knight, Renoa]\nThe sage has already been in touch with us for a long time so you don't need to worry about understanding Serpeone's language.	[紅蓮盧恩騎士 雷諾亞]\n那位賢者和我們往來已久，所以你不用擔心聽不懂塞爾培奧尼的語言。
+say	[Rune Knight, Renoa]\nIf you are ready I'll guide you to the warp that moves you directly to Serpeone. Meet her and get instructions from her.	[紅蓮盧恩騎士 雷諾亞]\n準備好的話，我會帶你到直接通往塞爾培奧尼那裡的傳送點。去見她，聽從她的指示。
+say	If you are ready I'll open the way to the sage, Serpeone who's in the Midgard post at Ash-Vacuum. Are you prepared?	準備好的話，我會打開通往灰燼真空米德加爾特聯盟營區的賢者塞爾培奧尼那裡的路。你準備好了嗎？
+menu	Yes, I am prepared.	是的，我準備好了。
+say	[Rune Knight, Renoa]\nGood. Then I'll send you there now. But, there's one thing I need to tell you.	[紅蓮盧恩騎士 雷諾亞]\n很好。那我現在就送你過去。不過，有件事我得先告訴你。
+say	[Rune Knight, Renoa]\nYou will be sent to the Ash-Vacuum. The people dispatched to the Midgard post are certified adventurers and officials.	[紅蓮盧恩騎士 雷諾亞]\n你會被送到灰燼真空。派駐在米德加爾特聯盟營區的都是經過認證的冒險家和官員。
+say	[Rune Knight, Renoa]\nBeljeve has an agreement with the other alliance countries that the free behavior of our Rune Knights is guaranteed but...	[紅蓮盧恩騎士 雷諾亞]\n貝爾傑夫和其他同盟國家有協議，保障我們盧恩騎士能自由行動，不過……
+say	[Rune Knight, Renoa]\nIf you want to move freely through all of Ash-Vacuum, you'll have to go through the normal route which is acquiring qualification with the Midgard alliance. It has nothing to do with us.	[紅蓮盧恩騎士 雷諾亞]\n如果你想在整個灰燼真空自由行動，就得走正常管道，取得米德加爾特聯盟的資格。那跟我們無關。
+say	[Rune Knight, Renoa]\nThe agreement only allows us to send candidates to the Midgard camp and nowhere else.	[紅蓮盧恩騎士 雷諾亞]\n協議只允許我們把候選人送到米德加爾特聯盟營區，其他地方都不行。
+say	[Rune Knight, Renoa]\nGood luck.	[紅蓮盧恩騎士 雷諾亞]\n祝你好運。
+say	[Rune Knight, Renoa]\nIf you are ready talk to me again. I'm free anytime.	[紅蓮盧恩騎士 雷諾亞]\n準備好了再來跟我說話。我隨時都有空。
+say	Umm, you're back? How's it like in the Ash-Vacuum?	嗯，你回來啦？灰燼真空那裡怎麼樣？
+say	[Rune Knight, Renoa]\nWell, a person of your strength must have been there already no?	[紅蓮盧恩騎士 雷諾亞]\n嗯，以你的實力，應該早就去過了吧？
+say	[Rune Knight, Renoa]\nNow it's time to take the test concerning runes. I know that you have been through quite a complicated process.	[紅蓮盧恩騎士 雷諾亞]\n現在是參加盧恩相關測驗的時候了。我知道你已經經歷了相當複雜的過程。
+say	[Rune Knight, Renoa]\nI am going to give you a test that allows you to deal with runes directly.	[紅蓮盧恩騎士 雷諾亞]\n我要給你一項直接處理盧恩的測驗。
+say	[Rune Knight, Renoa]\nIn this test you will be making a rune stone yourself which will also be used for your last test.	[紅蓮盧恩騎士 雷諾亞]\n這項測驗要你親手製作盧恩石，這些盧恩石也會在你最後的測驗中用到。
+say	[Rune Knight, Renoa]\nIf you remember what you read in the library just before, you'll be able to produce a rune stone here without my explanation.	[紅蓮盧恩騎士 雷諾亞]\n如果你還記得剛才在圖書室讀到的內容，不用我說明也能在這裡製作出盧恩石。
+say	[Rune Knight, Renoa]\nIf you succeed in making the rune stone it will automatically become the rune stone you'll use for yourself when you become a Rune Knight, so try your best.	[紅蓮盧恩騎士 雷諾亞]\n成功做出的盧恩石，會自動成為你成為盧恩騎士後自己使用的盧恩石，所以要盡力喔。
+say	[Rune Knight, Renoa]\nThe total number of rune stones you need to make is 20.\nRemember that well.	[紅蓮盧恩騎士 雷諾亞]\n你總共要製作20個盧恩石。\n好好記住。
+say	In this test you will be making a rune stone yourself which is going to be used for your last test.	這項測驗要你親手製作盧恩石，這些盧恩石會在你最後的測驗中用到。
+say	[Rune Knight, Renoa]\nIf you remember the books you've read in the library just before, you'll be able to produce a rune stone here without my explanation.	[紅蓮盧恩騎士 雷諾亞]\n如果你還記得剛才在圖書室讀過的書，不用我說明也能在這裡製作出盧恩石。
+say	[Rune Knight, Renoa]\nIf you succeed in making the rune stone automatically it becomes the rune stone you'll use for yourself when you succeed, and it's delivered to Captain Tigris...so try hard.	[紅蓮盧恩騎士 雷諾亞]\n成功做出的盧恩石，會自動成為你成功後自己使用的盧恩石，並送交給底格里斯隊長……所以要努力喔。
+say	[Rune Knight, Renoa]\nThe number of total rune stones you need to make is exactly 20. Remember that well.	[紅蓮盧恩騎士 雷諾亞]\n你總共要製作剛好20個盧恩石。好好記住。
+menu	Check number of made runes?	確認已製作的盧恩數量？
+menu	I've made all the 20 rune stones.	我已經做好20個盧恩石了。
+say	[Rune Knight, Renoa]\nThe number of rune stones made 'til now is {*}.	[紅蓮盧恩騎士 雷諾亞]\n到目前為止製作的盧恩石數量是{*}個。
+say	[Rune Knight, Renoa]\nHey! I think I told you to make at least 20.	[紅蓮盧恩騎士 雷諾亞]\n喂！我記得我說過至少要做20個吧。
+say	[Rune Knight, Renoa]\nYou've brought just the right amount. I'll hand over all the finished rune stones to Captain Tigris.	[紅蓮盧恩騎士 雷諾亞]\n你帶來的數量剛剛好。我會把做好的盧恩石全部交給底格里斯隊長。
+say	[Rune Knight, Renoa]\nWow! What's this? You've made over 20. It's ok for now but remember to follow directions next time.\nI'll hand over all the made rune stones to Captain Tigris.	[紅蓮盧恩騎士 雷諾亞]\n哇！這是怎樣？你做了超過20個。這次就算了，下次記得要照指示做。\n我會把做好的盧恩石全部交給底格里斯隊長。
+say	[Rune Knight, Renoa]\nBecause there is a test waiting for you that uses these rune stones.	[紅蓮盧恩騎士 雷諾亞]\n因為接下來還有一項要用這些盧恩石的測驗在等著你。
+say	[Rune Knight, Renoa]\nHere, you've passed. Go back to Captain Tigris and complete the next test.	[紅蓮盧恩騎士 雷諾亞]\n好，你合格了。回去找底格里斯隊長，完成下一項測驗吧。
+say	[Rune Knight, Renoa]\nHa! You did a good job considering how difficult my test is. If you were nervous, you can relax now.	[紅蓮盧恩騎士 雷諾亞]\n哈！以我的測驗難度來說，你做得很好。如果你很緊張，現在可以放輕鬆了。
+say	Become a proud Rune Knight.	成為驕傲的盧恩騎士吧。
+say	How... how did you get in here?! Captain, we have a spy!	你……你是怎麼進來的？！隊長，有間諜！
+say	[Captain Tigris]\nAh? What are you talking about, Renoa? Don't talk in such a manner! You make us sound like criminals.	[敢死隊隊長底格里斯]\n啊？雷諾亞，你在說什麼？別說這種話！講得好像我們是罪犯一樣。
+say	[Rune Knight, Renoa]\nWell, there is an unidentified person here.	[紅蓮盧恩騎士 雷諾亞]\n可是，這裡有個身分不明的人。
+say	[Captain Tigris]\nAh... hey, friend, come over here and let us talk for a minute...	[敢死隊隊長底格里斯]\n啊……嘿，朋友，過來這裡，我們聊一下……
+say	[Rune Knight Renoa]\nYou don't want to touch that thing. Believe me, I'm not kidding.	[紅蓮盧恩騎士 雷諾亞]\n你不會想碰那個東西的。相信我，我不是開玩笑。
+say	I can see a hole under the huge Rune Stone Statue behind Renoa. Clearly this is a mass-produced rune heating furnace that I read in the book.	我看見雷諾亞身後巨大的盧恩石像底下有個洞。這顯然就是我在書上讀到的量產型盧恩熔爐。
+menu	Use the Rune Heating Furnace	使用盧恩熔爐
+menu	Ehwaz	{keep}
+menu	This red hot spiral is...	這個紅熱的螺旋是……\n（請用英文輸入盧恩名稱）
+menu	Osilia	{keep}
+menu	The rune flashing with this violet oblique line shape is...	閃爍著紫色斜線形狀的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Mannaz	{keep}
+menu	This live emerald diamond rune is...	這個鮮活的翡翠色菱形盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Ansuz	{keep}
+menu	The rune flashing with an emerald round shape is...	閃爍著翡翠色圓形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Hagalas	{keep}
+menu	The rune flashing with this sky-blue star shape is...	閃爍著天藍色星形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Kano	{keep}
+menu	The rune flashing with a red diamond shape is...	閃爍著紅色菱形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Rhydo	{keep}
+menu	The rune flashing with this sky-blue oblique line shape is...	閃爍著天藍色斜線形狀的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Turisus	{keep}
+menu	The rune flashing with this yellow round shape is...	閃爍著黃色圓形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Dagaz	{keep}
+menu	The rune flashing with this emerald spiral line shape is...	閃爍著翡翠色螺旋線形狀的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Sowilo	{keep}
+menu	The rune flashing with this sky-blue fan-shape is...	閃爍著天藍色扇形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Laguz	{keep}
+menu	The rune flashing with this yellow diamond shape is...	閃爍著黃色菱形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Isia	{keep}
+menu	The rune flashing with this violet spiral line is...	閃爍著紫色螺旋線的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Pertz	{keep}
+menu	The rune flashing with this silver spiral shape is...	閃爍著銀色螺旋形狀的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Verkana	{keep}
+menu	The rune flashing with this gold star shape is...	閃爍著金色星形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Gebo	{keep}
+menu	The rune flashing with this yellow cone shape is...	閃爍著黃色圓錐形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Algiz	{keep}
+menu	The rune flashing with this emerald oblique line is...	閃爍著翡翠色斜線的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Arwez	{keep}
+menu	The rune flashing with this gray diamond is...	閃爍著灰色菱形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Teiwaz	{keep}
+menu	The rune flashing with this gold sphere is...	閃爍著金色球體的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Wunjo	{keep}
+menu	The rune flashing with this emerald star shape is...	閃爍著翡翠色星形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Jera	{keep}
+menu	The rune flashing with this yellow sphere is...	閃爍著黃色球體的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Nosiege	{keep}
+menu	The rune flashing with this yellow fan-shape is...	閃爍著黃色扇形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Ingz	{keep}
+menu	The rune flashing with this violet diamond shape is...	閃爍著紫色菱形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Fehu	{keep}
+menu	The rune flashing with this silver round shape is...	閃爍著銀色圓形的這個盧恩是……\n（請用英文輸入盧恩名稱）
+menu	Urj	{keep}
+menu	The rune flashing with this violet spiral is...	閃爍著紫色螺旋的這個盧恩是……\n（請用英文輸入盧恩名稱）
+say	The magical power of the rune pitches and tosses while it is getting shaped.	盧恩的魔力在成形的過程中劇烈翻騰著。
+say	[Rune Knight Renoa]\nWow! This is great. The image of the rune stone in my head and the modeled rune stone match perfectly. It's well made.	[紅蓮盧恩騎士 雷諾亞]\n哇！太棒了。我腦海中的盧恩石形象和塑造出來的盧恩石完全吻合。做得很好。
+say	[Rune Knight Renoa]\n1 {*} rune was created normally.	[紅蓮盧恩騎士 雷諾亞]\n成功製作出1個{*}盧恩。
+say	[Rune Knight Renoa]\nI was lucky. The image of the rune stone in my head and the modelled rune stone didn't match but it's made normally. This case is rare.	[紅蓮盧恩騎士 雷諾亞]\n運氣真好。腦海中的盧恩石形象和塑造出來的盧恩石雖然不吻合，卻還是做成功了。這種情況很少見。
+say	[Rune Knight Renoa]\nIt's a natural result. The image of the rune stone in my head and the modeled rune stone didn't match so the success rate just got lower.	[紅蓮盧恩騎士 雷諾亞]\n這是理所當然的結果。腦海中的盧恩石形象和塑造出來的盧恩石不吻合，所以成功率降低了。
+say	[Rune Knight Renoa]\nRefining the rune stone has failed... Please try again.	[紅蓮盧恩騎士 雷諾亞]\n盧恩石精製失敗了……請再試一次。
+say	[Rune Knight Renoa]\nBesides touching stuff in this place without permission. Would you be able to understand the contents of the book?	[紅蓮盧恩騎士 雷諾亞]\n先不說你未經許可就亂碰這裡的東西。你看得懂書裡的內容嗎？
+say	[Captain Tigris]\nHey Renoa, go easy on that Knight. You there too, you'd better stop touching stuff here without permission.	[敢死隊隊長底格里斯]\n喂，雷諾亞，對那位騎士客氣點。你也是，最好別再未經許可亂碰這裡的東西了。
+menu	The birth of Rune Knights	盧恩騎士的誕生
+menu	Runes and Magic Energy	盧恩與魔力
+menu	Stop Reading	停止閱讀
+say	Rune Knights are the gathering of evolved swordmen who have achieved the harmony of sword and magic.	盧恩騎士是一群達成劍與魔法調和、更進一步的劍士所組成的團體。
+say	It had been achieved by the legendary swordsman Beljeve who's been known as a Sword Master and a founder of dispensable expenditure.	這是由人稱劍聖、也是盧恩騎士創始者的傳奇劍士貝爾傑夫所達成的。
+say	Rune Knights use rune stones as a medium for magic power rather than using the magical energy made directly within the body.	盧恩騎士不直接使用體內產生的魔力，而是以盧恩石作為魔力的媒介。
+say	Magic power could only previously be used by those who can harness magic power within their bodies through a long time of research	過去，只有經過長時間研究、能駕馭體內魔力的人才能使用魔力
+say	However, for the direct research on the rune magical power which had broken the human's normal concept is now ongoing.	然而，打破人類一般觀念的盧恩魔力，其直接研究目前仍在進行中。
+say	It's known that the Sword Master Beljeve felt the limit of his power, so he studied the way to overcome the physical limitation of mortals.	據說劍聖貝爾傑夫感受到自身力量的極限，因而研究如何克服凡人肉體上的限制。
+say	We guess he had been already in touch with the Laphine tribe long before the dimensional rift was discovered to get to the Ash-Vacuum.	我們推測，早在發現通往灰燼真空的次元裂縫之前，他就已經和守護精靈族有所接觸。
+say	The Laphine tribe are the fairies from the Ash-Vacuum and are known to have a close relationship to the birth of the Rune Knights.	守護精靈族是來自灰燼真空的精靈，據說與盧恩騎士的誕生有密切關係。
+say	Now it's possible for those who are normally unsuited to using magic power to carry a medium that can carry magic that normal mortals could not wield before.	如今，原本不適合使用魔力的人，也能攜帶以往凡人無法駕馭、可承載魔法的媒介。
+say	The result of studying these techniques are the rune stones tuned in harmony with the physical power of swords.	研究這些技術的成果，就是與劍的肉體力量調和一致的盧恩石。
+say	Beljeve's disciples who started to learn the way to imbue their swords with rune stones became known as Rune Knights.	貝爾傑夫的弟子們開始學習將盧恩石之力灌注到劍中，後來便被稱為盧恩騎士。
+say	A jewel called as a Rune is a medium that contains the formless existence, the magical power and the essence of it can be used directly.	名為盧恩的寶石是一種媒介，蘊含著無形的存在與魔力，可以直接運用其本質。
+say	The Laphine Sage, Serpeone and the founder of Rune Knights Beljeve co-researched runes and the result of their research has only recently become to be known to the world.	守護精靈的賢者塞爾培奧尼與盧恩騎士創始者貝爾傑夫共同研究盧恩，他們的研究成果直到最近才為世人所知。
+say	It's a limitless alternative energy source and research on them is still ongoing. 	這是一種無窮無盡的替代能源，相關研究仍在持續進行中。
+say	Unlike humans, the living things in the Ash-Vacuum preserve magical energy by holding it in their bodies.	與人類不同，灰燼真空的生物會把魔力保存在體內。
+say	The discovery of transferring this magical power into runes was refined by Beljeve and Serpeone and shared with the Rune Knights.	將這種魔力轉移到盧恩中的發現，經由貝爾傑夫和塞爾培奧尼改良後，與盧恩騎士們共享。
+menu	The principle use of Runes	盧恩的使用原理
+menu	The types of Runes	盧恩的種類
+say	A rune is a kind of symbol that's been used on the Midgard continent since ancient times. Up until now it has only been used by occult circles.	盧恩是自古以來就在米德加爾特大陸上使用的一種符號。直到現在，都只有神秘學圈子在使用。
+say	Runes are used as a symbol system, however, by the story handed down orally, it's known to be used for fortune-telling or used to draw out the human sub consciousness.	盧恩被當作一種符號體系使用，不過根據口耳相傳的說法，據說也被用來占卜，或是引出人類的潛意識。
+say	Runes have their own system and types and can draw out various powers according to how they are arranged. But their power level can't currently be measured by known means.	盧恩有自己的體系與種類，依排列方式不同，能引出各式各樣的力量。不過以目前已知的方法，還無法測量它們的力量有多強。
+say	It is fortunate that the Rune Knights discovered their use for positive means. Runes have not been used for dark magic but it is certainly possible for their power to be misused if in the wrong hands.	幸好盧恩騎士發現了將它用在正途上的方法。盧恩沒有被用在黑魔法上，但落入不肖之徒手中時，它的力量確實有可能被濫用。
+say	The runes are created from a a total of 25 small stones and they are very fragile to physical shock. So they require special care when being handled.	盧恩是由總共25顆小石頭製作而成，非常不耐物理衝擊，因此在處理時需要特別小心。
+say	The 25 stones have different meanings and among these, 14 when counter-positioned can have entirely different power and meaning from the original so it's essential to study the exceptional aspects.	25顆石頭各有不同的含義，其中有14顆在逆位時會產生與原本完全不同的力量和含義，因此研究這些例外特性非常重要。
+say	The other 11 runes have consistent power, not influenced by any position so if you don't master all 11 ordinary runes and the 14 inverse runes, you cannot draw out all the complete power.	其餘11顆盧恩不論位置如何，力量都保持一致，所以若不能精通11顆一般盧恩和14顆逆位盧恩，就無法引出完整的力量。
+say	Among the 11 ordinary runes, the blank rune is an exception.	11顆一般盧恩之中，空白盧恩是個例外。
+say	The names of the 25 rune stones are the following:	25顆盧恩石的名稱如下：
+say	Ehwaz, Osilia, Mannaz, Ansuz, Hagalas, Kano, Rhydo, Turisus, Dagaz, Sowilo, Laguz, Isia, Pertz, Verkana, Gebo, Algiz, Arwez, Teiwaz, Wunjo, Jera, Nosiege, Ingz, Fehu, Urj.	Ehwaz、Osilia、Mannaz、Ansuz、Hagalas、Kano、Rhydo、Turisus、Dagaz、Sowilo、Laguz、Isia、Pertz、Verkana、Gebo、Algiz、Arwez、Teiwaz、Wunjo、Jera、Nosiege、Ingz、Fehu、Urj。
+menu	The Making of Rune Stones	盧恩石的製作
+menu	Rune Stone Ability Details	盧恩石能力詳解
+say	The making of Rune stones is achieved through a skill called rune mastery which is learned when one becomes a Rune Knight.	盧恩石的製作，要透過成為盧恩騎士後學會的盧恩精熟技能來完成。
+say	Rune Mastery is like a code that's been put into the body as a mark of a Rune Knight.	盧恩精熟就像是作為盧恩騎士的印記，刻進身體裡的一種密碼。
+say	Ordinary people can also learn this skill and it needs its own machine called a Rune Furnace.	一般人也能學習這項技能，但需要一種名為盧恩熔爐的專用機器。
+say	When you making a Rune stone with a Rune Furnace, the type of rune is determined by the magical energy put into it, and it cannot be changed.	使用盧恩熔爐製作盧恩石時，盧恩的種類取決於注入的魔力，而且無法改變。
+say	When making a rune stone by using Rune Mastery, it can be made into the rune property that you want but it's classified as a Rune Knights' own ability.	使用盧恩精熟製作盧恩石時，可以做出想要的盧恩屬性，但這被歸類為盧恩騎士專屬的能力。
+say	When you operate the Rune Furnace, the magical energy of the body gets concentrated through it and it enables the change into a Rune Stone.	啟動盧恩熔爐時，身體的魔力會透過它集中起來，進而轉化成盧恩石。
+menu	Chapter One	第一章
+menu	Chapter Two	第二章
+menu	Chapter Three	第三章
+menu	Chapter Four	第四章
+say	Ehwaz - This rune means the enhancement of luck and positive power. It shapes the source in the form of a red spiral in a Rune Furnace.	Ehwaz－這個盧恩代表運氣與正面力量的增強。在盧恩熔爐中，它的本源會塑造成紅色螺旋的形狀。
+say	Osilia - This rune is an equivalent exchange which means that you lose one and you gain one, and it also means the power that needs a cost. This is shaped into the form of a violet oblique line in a Rune Furnace.	Osilia－這個盧恩代表等價交換，失去一樣就得到一樣，也代表需要付出代價的力量。在盧恩熔爐中會塑造成紫色斜線的形狀。
+say	Mannaz - This rune means hope and a new start and also the positive power that can reverse a desperate situation. This is shaped into the form of an emerald diamond in a Rune Furnace.	Mannaz－這個盧恩代表希望與新的開始，也代表能扭轉絕境的正面力量。在盧恩熔爐中會塑造成翡翠色菱形。
+say	Ansuz - This rune means preparation or arrangement and the power that can overcome the uneasiness of the coming future. This is shaped into the form of an emerald round in a Rune Furnace. 	Ansuz－這個盧恩代表準備或安排，以及能克服對未來不安的力量。在盧恩熔爐中會塑造成翡翠色圓形。
+say	Hagalas - This rune means the freedom and the power that resists restraint. This is shaped into the form of a sky-blue colored star-shape in a Rune Furnace.	Hagalas－這個盧恩代表自由與抗拒束縛的力量。在盧恩熔爐中會塑造成天藍色星形。
+say	Kano - This rune means flame and passion, and the power that ends everything. The source of it is shaped into the form of a red diamond in a Rune Furnace.	Kano－這個盧恩代表火焰與熱情，以及終結一切的力量。在盧恩熔爐中，它的本源會塑造成紅色菱形。
+say	Rhydo - This rune means the combination and recombination and the power of completion. This is shaped into the sky-blue oblique line in a Rune Furnace.	Rhydo－這個盧恩代表結合與重組，以及完成的力量。在盧恩熔爐中會塑造成天藍色斜線。
+say	Turisus - This rune means the border and the power of limitation. This is shaped into a yellow round in a Rune Furnace.	Turisus－這個盧恩代表邊界與限制的力量。在盧恩熔爐中會塑造成黃色圓形。
+say	Dagaz - This rune means the talent and the power of enduring adversity. This is shaped into an emerald spiral in a Rune Furnace.	Dagaz－這個盧恩代表才能與承受逆境的力量。在盧恩熔爐中會塑造成翡翠色螺旋。
+say	Sowilo - This rune means victory and success and the power of arrangement and cessation. This is shaped into the form of a sky-blue fan-shape in a Rune Furnace.	Sowilo－這個盧恩代表勝利與成功，以及安排與終止的力量。在盧恩熔爐中會塑造成天藍色扇形。
+say	Laguz -This rune means uncertainty and the power that protects the inside. This is shaped into a form of a yellow diamond in a Rune Furnace.	Laguz－這個盧恩代表不確定性與守護內在的力量。在盧恩熔爐中會塑造成黃色菱形。
+say	Isia - This rune means the power that stops everything. This is shaped into a violet spiral in a Rune Furnace.	Isia－這個盧恩代表讓一切停止的力量。在盧恩熔爐中會塑造成紫色螺旋。
+say	Pertz - This rune means revelation and the power of chance. This is shaped into the form of silver spiral in a Rune Furnace.	Pertz－這個盧恩代表啟示與機運的力量。在盧恩熔爐中會塑造成銀色螺旋。
+say	Verkana - This rune means richness, birth and the power of defense and protection. This is shaped into the form of a gold-color star in a Rune Furnace.	Verkana－這個盧恩代表富饒、誕生，以及防禦與守護的力量。在盧恩熔爐中會塑造成金色星形。
+say	Gebo - This rune means cooperation and the power of harmony. This is shaped into the form of a yellow cone in a Rune Furnace.	Gebo－這個盧恩代表合作與調和的力量。在盧恩熔爐中會塑造成黃色圓錐形。
+say	Algiz - This rune means chance and the power of challenge. This is shaped into the form of an emerald oblique line in a Rune Furnace.	Algiz－這個盧恩代表機會與挑戰的力量。在盧恩熔爐中會塑造成翡翠色斜線。
+say	Arwez - This rune means change, convulsion and the power of movement. This is shaped into the form of a gray diamond in a Rune Furnace.	Arwez－這個盧恩代表變化、動盪與移動的力量。在盧恩熔爐中會塑造成灰色菱形。
+say	Teiwaz - This rune means perfect victory and the power of absolute solution. This is shaped into the form of a gold round in a Rune Furnace.	Teiwaz－這個盧恩代表完全的勝利與絕對解決的力量。在盧恩熔爐中會塑造成金色圓形。
+say	Wunjo - This rune means intelligence and the power of wisdom. This is shaped into the form of an emerald star in a Rune Furnace.	Wunjo－這個盧恩代表智力與智慧的力量。在盧恩熔爐中會塑造成翡翠色星形。
+say	Jera - This rune means comfort and the power of rest. This is shaped into the form of a yellow round in a Rune Furnace.	Jera－這個盧恩代表安適與休息的力量。在盧恩熔爐中會塑造成黃色圓形。
+say	Nosiege - This rune means weakness and the power of attenuating. This is shaped into the form of a yellow fan-shape in a Rune Furnace.	Nosiege－這個盧恩代表衰弱與削弱的力量。在盧恩熔爐中會塑造成黃色扇形。
+say	Ingz - This rune means disruption and the power of separation. This is shaped into the form of a violet diamond in a Rune Furnace.	Ingz－這個盧恩代表瓦解與分離的力量。在盧恩熔爐中會塑造成紫色菱形。
+say	Fehu - This rune means attainment and the power of materialization. This is shaped into the form of a silver round in a Rune Furnace.	Fehu－這個盧恩代表獲得與具現化的力量。在盧恩熔爐中會塑造成銀色圓形。
+say	Urj - This rune means destiny and the power of restriction. This is shaped into the form of a violet spiral line in a Rune Furnace.	Urj－這個盧恩代表命運與束縛的力量。在盧恩熔爐中會塑造成紫色螺旋線。
+say	[Rune Knight Sage Guard]	[賢者的守護盧恩騎士]
+say	The sage Serpeone is the one who has been with us since the beginning of the Rune Knights.	賢者塞爾培奧尼從盧恩騎士創立之初就一直和我們在一起。
+say	[Rune Knight Sage Guard]\nI am very proud as a Rune Knight to serve beside her.	[賢者的守護盧恩騎士]\n身為盧恩騎士，能在她身邊效命，我感到非常驕傲。
+say	You might be walking the way of the sword but you are not a Rune Knight yet. Don't wander around here too much if you know what I mean.	你或許走在劍之道上，但你還不是盧恩騎士。懂我意思的話，就別在這附近亂晃。
+say	Splendide is the land of the Laphine. We are offering a convenience by an agreement between the Rune Knights and the expeditionary team.	史波浪壯麗是守護精靈的土地。根據盧恩騎士與遠征隊之間的協議，我們在這裡提供便利。
+say	[Rune Knight Sage Guard]\nOur agents are opening the way to Splendide only for the trainees who are taking the Rune Knight job change test.	[賢者的守護盧恩騎士]\n我們的幹員只為參加盧恩騎士轉職考試的受訓者開啟通往史波浪壯麗的路。
+say	[Rune Knight Sage Guard]\nBut when you become a Rune Knight, you'll need to make sure that you join the expeditionary team in order to fully explore the Ash-Vacuum.	[賢者的守護盧恩騎士]\n不過等你成為盧恩騎士後，若想完整探索灰燼真空，就一定要加入遠征隊。
+say	Hanging around this man won't be good for you. Keep going the way you were heading.	在這個人身邊晃來晃去對你沒好處。繼續走你原本要走的路吧。
+say	[Dispatched Rune Knight]	[派駐盧恩騎士幹員]
+say	Thanks for your work. We will continue our mission for the Rune Knight testers.	辛苦了。我們會繼續為盧恩騎士應考者執行任務。
+say	I've been waiting for you Rune Knight candidate. I'm helping the candidates as a favor to Ms. Serpeone.	我一直在等你，盧恩騎士候選人。我是受塞爾培奧尼小姐之託在協助候選人的。
+say	Do you want to go out to the Splendide field?	你要前往史波浪壯麗原野嗎？
+menu	Move to Splendide field	前往史波浪壯麗原野
+say	Do you want to go back to the expeditionary team's post?	你要回遠征隊的駐地嗎？
+say	Shh... Our mission is not something to be revealed to the public. Please just move along.	噓……我們的任務不能公開。請繼續走你的路。
+say	- Whispers of the sage Serpeone are delivered to my mind. -	－賢者塞爾培奧尼的低語傳進了我的腦海。－
+say	[Sage Serpeone]\nUntil you become an honorable Rune Knight I cannot help you control your powers in Midgard.	[賢者 塞爾培奧尼]\n在你成為光榮的盧恩騎士之前，我無法在米德加爾特幫你控制你的力量。
+say	[Sage Serpeone]\nPlease understand this and be devoted to this test.	[賢者 塞爾培奧尼]\n請理解這一點，專心投入這場測驗。
+say	[Sage Serpeone]	[賢者 塞爾培奧尼]
+say	Finally you are an honorable Rune Knight. I'm happy to help you.	你終於成為光榮的盧恩騎士了。我很樂意幫助你。
+say	[Sage Serpeone]\nThe power of Runes are not perfect and more research still needs to be done to make it perfectly safe. It is up to me and other Rune Knights like you to make sure to continue that research.	[賢者 塞爾培奧尼]\n盧恩的力量並不完美，要讓它完全安全，還需要更多研究。持續這項研究，就要靠我和像你這樣的盧恩騎士們了。
+say	[Sage Serpeone]\nPlease be devoted to the Runes and hopefully your life will be illuminated by it.	[賢者 塞爾培奧尼]\n請專心鑽研盧恩，願它照亮你的人生。
+say	It must be surprising that I, a Laphine, am here in your people's base.	我一個守護精靈出現在你們人類的據點，一定讓你很驚訝吧。
+say	[Sage Serpeone]\nSome of us have been in contact with humans in special situations since even before the dimensional rift opened up.	[賢者 塞爾培奧尼]\n我們之中有些人，甚至在次元裂縫開啟之前，就因為特殊情況和人類有所接觸。
+say	[Sage Serpeone]\nI have been having correspondences with humans for a number of years now. It was for mutual interests. Anyway, that's how I learned your language.	[賢者 塞爾培奧尼]\n這幾年我一直和人類保持書信往來。這是為了雙方的利益。總之，我就是這樣學會你們語言的。
+say	[Sage Serpeone]\nMaybe there needs to be a machine that can translate the Laphine language to make it easier for humans to understand us.	[賢者 塞爾培奧尼]\n或許需要一台能翻譯守護精靈語言的機器，讓人類更容易理解我們吧。
+say	[Sage Serpeone]\nMore than that... I cannot tell you more. I cannot speak carelessly since I'm speaking for my people here and I am on a special pass to be allowed in your camp.	[賢者 塞爾培奧尼]\n除此之外……我不能再多說了。我在這裡代表我的族人發言，又是拿特別通行證才獲准進入你們的營區，不能隨便亂說話。
+say	Welcome, you are the one taking the job training test of the Rune Knights. I am Serpeone.	歡迎，你就是參加盧恩騎士轉職修練測驗的人吧。我是塞爾培奧尼。
+say	[Sage Serpeone]\nAll Rune Knights that you've met so far are the disciples who were taught by me and Beljeve. Now you are on your way to joining them.	[賢者 塞爾培奧尼]\n你至今見過的盧恩騎士，都是由我和貝爾傑夫教導出來的弟子。現在你也正要加入他們的行列。
+say	[Sage Serpeone]\nI think you've already heard a basic explanation and instructions from Renoa. Now it seems that it's my turn to help you out.	[賢者 塞爾培奧尼]\n我想你已經從雷諾亞那裡聽過基本的說明和指示了。現在似乎輪到我來幫你了。
+say	[Sage Serpeone]\nThe magical power that the Rune Knights use are not technically the same as the magical power made in the human world.	[賢者 塞爾培奧尼]\n盧恩騎士使用的魔力，嚴格來說和人類世界產生的魔力並不相同。
+say	[Sage Serpeone]\nRight this place... our sphere where you call as Ash-Vacuum...it's the magical power made with	[賢者 塞爾培奧尼]\n正是這個地方……你們稱為灰燼真空的我們的世界……是以這裡製造出的魔力
+say	[Sage Serpeone]\nThe living things in this place have been preserving the magical energy in our bodies unlike the living things in the human world.	[賢者 塞爾培奧尼]\n與人類世界的生物不同，這裡的生物一直把魔力保存在我們的體內。
+say	[Sage Serpeone]\nThe power of the rune stones is the way of shaping the magical power in our bodies into runes which take place of our bodies as a medium.	[賢者 塞爾培奧尼]\n盧恩石的力量，就是把我們體內的魔力塑造成盧恩，由盧恩代替我們的身體作為媒介。
+say	[Sage Serpeone]\nSo to use the rune stone you need a direct understanding of the other sphere's living things.	[賢者 塞爾培奧尼]\n所以要使用盧恩石，你必須直接理解另一個世界的生物。
+say	[Sage Serpeone]\nBut, it must be too much for you to extract the magical energy from the living things in this land yet.	[賢者 塞爾培奧尼]\n不過，要你現在就從這片土地的生物身上抽取魔力，應該還太勉強了。
+say	[Sage Serpeone]\nNow I'll cast a magic spell on your body so you can gather magic energy from other living things.	[賢者 塞爾培奧尼]\n現在我要在你身上施加魔法，讓你能從其他生物身上收集魔力。
+say	[Sage Serpeone]\nTemporarily you'll able to extract magic energy from evil creatures in the human world. Of course you won't be able to use the energy directly...	[賢者 塞爾培奧尼]\n暫時你將能從人類世界的邪惡生物身上抽取魔力。當然，你沒辦法直接使用那些魔力……
+say	[Sage Serpeone]\nIf you store up the energy by getting rid of evil creatures in the human world, I'll convert it to the energy that you can use.	[賢者 塞爾培奧尼]\n只要你消滅人類世界的邪惡生物、累積魔力，我就會把它轉換成你能使用的力量。
+say	[Sage Serpeone]\nThe vicious souls that they keep even after being dead is the great source of magical powers.	[賢者 塞爾培奧尼]\n牠們死後仍保留著的兇惡靈魂，是魔力的絕佳來源。
+say	[Sage Serpeone]\nPlease get rid of ^0000FF10 Dullahan^000000, ^0000FF10 Disguise^000000, ^0000FF10 Quve^000000, ^0000FF10 Heirozoist^000000 and gather their energy.	[賢者 塞爾培奧尼]\n請消滅^0000FF10隻無顱武士^000000、^0000FF10隻假面鬼^000000、^0000FF10隻萬聖魔^000000、^0000FF10隻兔斯拉^000000，收集牠們的魔力。
+say	[Sage Serpeone]\nI am telling you beforehand but I don't test or judge your qualification. A Rune Knight will be the judge of that.	[賢者 塞爾培奧尼]\n我先說清楚，我不會測驗或判定你的資格。那是由盧恩騎士來判斷的。
+say	[Sage Serpeone]\nIf you have any problems or any questions, please talk to me.	[賢者 塞爾培奧尼]\n如果有任何問題或疑問，請來跟我說。
+say	Are you gathering enough magical energy? Or do you have any questions?	魔力收集得夠了嗎？還是有什麼問題？
+menu	I've gathered enough energy.	我已經收集到足夠的魔力了。
+menu	To the gathering place.	前往集會所。
+menu	Stop the conversation.	結束對話。
+say	[Sage Serpeone]\nIs it so? Then let's check this out.	[賢者 塞爾培奧尼]\n是嗎？那我們來確認一下吧。
+say	[Sage Serpeone]\nUmm, this is great. Enough amount of living body magical energy has accumulated in your body.	[賢者 塞爾培奧尼]\n嗯，很好。你體內已經累積了足夠的生物魔力。
+say	[Sage Serpeone]\nRune Knight Renoa will tell you the way of using rune stones.	[賢者 塞爾培奧尼]\n盧恩騎士雷諾亞會告訴你盧恩石的使用方法。
+say	[Sage Serpeone]\nNow I think my part is all over. I hope you will become an honorable Rune Knight.	[賢者 塞爾培奧尼]\n我想我的部分到此結束了。希望你能成為光榮的盧恩騎士。
+say	[Sage Serpeone]\nIf you have any business here, I'll send you to the Rune Knight gathering place. If you are ready, please tell me.	[賢者 塞爾培奧尼]\n如果你在這裡的事已經辦完，我會送你到盧恩騎士集會所。準備好了就告訴我。
+say	[Sage Serpeone]\nYou haven't collected enough magical energy yet.	[賢者 塞爾培奧尼]\n你收集的魔力還不夠。
+say	[Sage Serpeone]\nPlease brace yourself and gather enough energy by dispatching those monsters.	[賢者 塞爾培奧尼]\n請振作起來，打倒那些魔物，收集足夠的魔力。
+say	[Sage Serpeone]\nYou want to go back to the gathering place? If you want I'll send you back there immediately. But to continue the test you'll need to come and see me again.	[賢者 塞爾培奧尼]\n你想回集會所嗎？你想的話，我可以馬上送你回去。不過要繼續測驗，就得再來找我。
+say	[Sage Serpeone]\nDo you want to go back the Rune Knight gathering place?	[賢者 塞爾培奧尼]\n你要回盧恩騎士集會所嗎？
+menu	I want to cancel.	我要取消。
+say	Are you ready to go back to the Rune Knight gathering place?	你準備好回盧恩騎士集會所了嗎？
+menu	I want to go back now.	我現在就要回去。
+say	Are the preparations going well?	準備得還順利嗎？
+say	[Sage Serpeone]\nAren't you in the wrong state right now?	[賢者 塞爾培奧尼]\n你現在的狀態不太對吧？
+say	[Sage Serpeone]\nThen I'll send you to the Rune Knight gathering place where you should be.	[賢者 塞爾培奧尼]\n那我就送你到你該待的盧恩騎士集會所。
+menu	I'll go back now.	我現在就回去。
+menu	I'll stay.	我要留下來。
+say	[Rune Knight Velpino]\nYou still smell like a fledging. Bring honor to the Rune Knights and raise your power...	[漆黑盧恩騎士 貝皮諾]\n你身上還有菜鳥的味道。為盧恩騎士帶來榮耀，提升你的力量吧……
+say	A very cold feeling Rune Knight dressed in black from head to toe is scowling at me.	一位從頭到腳一身黑衣、感覺非常冷漠的盧恩騎士正瞪著我。
+say	Why are all of the Rune Knights blabberers or uncommunicative and combative...?	為什麼盧恩騎士不是話多，就是沉默寡言又好戰……？
+say	[Captain Tigris]\nHey... What about me? I'm not like that!	[敢死隊隊長底格里斯]\n喂……那我呢？我才不是那樣！
+say	[Rune Knight Velpino]\nI didn't think that a candidate would make it to me today...	[漆黑盧恩騎士 貝皮諾]\n沒想到今天會有候選人撐到我這裡……
+say	[Rune Knight Velpino]\nCongratulations! You are at the long-waited final test... I think you've mastered the basics now.	[漆黑盧恩騎士 貝皮諾]\n恭喜！你來到了期待已久的最後測驗……我想你現在已經掌握基本功了。
+say	[Rune Knight Velpino]\nThe final test is relatively simple. Everything ends when you get rid of all the magical monsters in this Glast Heim...	[漆黑盧恩騎士 貝皮諾]\n最後的測驗相對簡單。只要消滅這座克雷斯特漢姆古城裡所有的魔法魔物，一切就結束了……
+say	[Rune Knight Velpino]\nThe only condition is that you have to get rid of these monsters by using the rune stones you made at the former test.	[漆黑盧恩騎士 貝皮諾]\n唯一的條件是，你必須使用在先前測驗中製作的盧恩石來消滅這些魔物。
+say	[Rune Knight Velpino]\nFor this test, only a one-hand weapon, a shield or a two-handed weapon can be equipped.	[漆黑盧恩騎士 貝皮諾]\n這項測驗只能裝備單手武器、盾牌，或雙手武器。
+say	[Rune Knight Velpino]\nThe only set of weapons you can use should be within the weight limit of 400. Rune stones to be provided are 30 attack-only rune stones and 30 defense-only rune stones.	[漆黑盧恩騎士 貝皮諾]\n你能使用的武器組合，重量必須在400以內。提供的盧恩石是30個攻擊專用盧恩石和30個防禦專用盧恩石。
+say	[Rune Knight Velpino]\nTo use these runes, I will cast a special buff spell over you.	[漆黑盧恩騎士 貝皮諾]\n為了讓你使用這些盧恩，我會對你施放特殊的輔助魔法。
+say	[Rune Knight Velpino]\nThe magical monsters are the 3 kinds of magic monsters from Glast Heim that you might already know... It won't be an easy fight but if you just undergo this final suffering, you'll walk the path of a Rune Knight.	[漆黑盧恩騎士 貝皮諾]\n魔法魔物是你可能已經知道的3種克雷斯特漢姆古城魔物……這不會是場輕鬆的戰鬥，但只要撐過這最後的磨難，你就能走上盧恩騎士之路。
+say	[Rune Knight Velpino]\nTo help the preparation we've made a contract with the Kafra headquarters in Al De Baran by employing a Kafra Employee especially for this gathering place. So it would be good to visit her.	[漆黑盧恩騎士 貝皮諾]\n為了協助準備，我們和艾爾帕蘭的卡普拉總部簽了約，特地為這個集會所聘請了一位卡普拉職員。去找她會比較好。
+say	[Rune Knight Velpino]\nIf you are ready just talk to me again.	[漆黑盧恩騎士 貝皮諾]\n準備好了就再來跟我說話。
+say	[Rune Knight Velpino]\nIf all of your preparations are done, I'll send you to the final test field.	[漆黑盧恩騎士 貝皮諾]\n如果你都準備好了，我就送你到最後的測驗場。
+menu	Enter the final test field.	進入最後的測驗場。
+menu	I'm not ready yet.	我還沒準備好。
+say	[Rune Knight Velpino]\nFor this test, only a one-hand weapon, a shield or a two-handed weapon can be equipped. Keep your other equipments with the Kafra Employee in the center.	[漆黑盧恩騎士 貝皮諾]\n這項測驗只能裝備單手武器、盾牌，或雙手武器。其他裝備請寄放在中央的卡普拉職員那裡。
+say	[Rune Knight Velpino]\nHaven't you failed at the test... If you fail once, you cannot enter again for 10 minutes.	[漆黑盧恩騎士 貝皮諾]\n你不是在測驗中失敗了嗎……失敗一次的話，10分鐘內不能再進入。
+say	[Rune Knight Velpino]\nIt's a consideration for the other testers who are waiting for the test, just like you, so come back after the designated time.	[漆黑盧恩騎士 貝皮諾]\n這是為了體諒和你一樣在等候測驗的其他應考者，請在指定時間過後再來。
+say	[Rune Knight Velpino]\nThe remaining stuff you are holding should be kept by the Kafra employee in the middle.	[漆黑盧恩騎士 貝皮諾]\n你身上剩下的東西，應該寄放在中間的卡普拉職員那裡。
+say	[Rune Knight Velpino]\nLooks like there is already an applicant in the test room.	[漆黑盧恩騎士 貝皮諾]\n看來測驗室裡已經有應考者了。
+say	[Rune Knight Velpino]\nBe patient and wait your turn.	[漆黑盧恩騎士 貝皮諾]\n耐心等候輪到你吧。
+say	[Rune Knight Velpino]\nWait, I'll collect all the rune stones provided before. There's a certain limit on using the rune stones that's made for the test.	[漆黑盧恩騎士 貝皮諾]\n等等，我要收回之前提供的所有盧恩石。測驗用的盧恩石在使用上有一定的限制。
+say	[Rune Knight Velpino]\nI'll get new rune stones so if your preparation is all done, please talk to me again.	[漆黑盧恩騎士 貝皮諾]\n我會拿新的盧恩石來，如果你都準備好了，請再跟我說話。
+say	[Rune Knight Velpino]\nYou've been very successful up to the last test.	[漆黑盧恩騎士 貝皮諾]\n到最後的測驗為止，你都表現得非常成功。
+say	[Rune Knight Velpino]\nNow all the tests you need to take are over. Go back to Captain Tigris and inform him of this test result, and then feel the deep emotion of being born again as a Rune Knight.	[漆黑盧恩騎士 貝皮諾]\n現在你需要參加的測驗全部結束了。回去向底格里斯隊長報告這次的測驗結果，然後好好感受以盧恩騎士身分重生的深刻感動吧。
+say	[Rune Knight Velpino]\nCongratulations!\nWell I'd better go now for the remaining candidates.	[漆黑盧恩騎士 貝皮諾]\n恭喜！\n那麼，我得去照顧剩下的候選人了。
+say	[Rune Knight Velpino]\nI'll need to re-use these unused rune stones. Talk to me again once I have taken all the test rune stones.	[漆黑盧恩騎士 貝皮諾]\n這些沒用完的盧恩石我得回收再利用。等我把測驗用的盧恩石全部收回後，再來跟我說話。
+say	Enter the Password.	請輸入密碼。
+say	Rune Knight Job Change Managing Module Start	盧恩騎士轉職管理模組啟動
+menu	GlobalVar check	GlobalVar 確認
+menu	GlobalVar Oneshot Modification	GlobalVar 單次修改
+say	Rune Knight Job Change GlobalVar right now is {*}.\nThe number of Rune Knight Test field right now is... {*}.	目前盧恩騎士轉職 GlobalVar 為{*}。\n目前盧恩騎士測驗場的數量是……{*}。
+say	Rune Knight Job Change GlobalVar is modified to 0. The use of the test field is now available.	盧恩騎士轉職 GlobalVar 已修改為0。現在可以使用測驗場了。

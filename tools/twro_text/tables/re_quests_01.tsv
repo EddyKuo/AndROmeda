@@ -1,0 +1,791 @@
+# source: rathena/npc/re/quests/HelpMeShorty.txt
+# source: rathena/npc/re/quests/garden_of_time.txt
+# source: rathena/npc/re/quests/homun_s.txt
+say	[Black Shadow]\nTake me! You have to take responsibility for me for making eye contact!	[可疑的生物]\n帶我走！跟我對上眼了，你就要對我負責！
+say	[Black Shadow]\nIf you take me, ^0000cdI'll help too^000000. I'll really help you in many ways! I'll teach you ^0000cda lot of things^000000!!	[可疑的生物]\n帶我走的話，^0000cd我也會幫忙^000000。我真的會在很多地方幫你！我會教你^0000cd很多事情^000000喔！！
+say	[Shorty Notice]\n^EE0000If you choose to accompany Shorty, the item ^0000cd<Help Me Shorty>^EE0000 will be automatically placed in your inventory.	[宅宅提示]\n^EE0000選擇和宅宅同行的話，道具^0000cd<幫幫我宅宅>^EE0000會自動放進你的背包。
+say	[Shorty Notice]\nIf you use the <Help Me Shorty> item in your ^EE0000inventory, you can summon Shorty and get ^0000cdhelp and advice^EE0000 from it.	[宅宅提示]\n使用^EE0000背包裡的<幫幫我宅宅>道具，就能召喚宅宅，獲得牠的^0000cd協助和建議^EE0000。
+say	[Shorty Notice]\n^EE0000When you reach level 31 or higher, you can receive a quest that takes you to Shorty. Completing this quest will send you away and receive a reward at the same time.	[宅宅提示]\n^EE0000等級達到31以上，就可以接到帶宅宅去找人的任務。完成任務後，宅宅會離開，同時你也會得到獎勵。
+say	[Shorty Notice]\n^EE0000Before reaching level 31, you can send Shorty away at any time via the ^0000cd<Let's Break Up>^EE0000 menu, but you will never be able to make Shorty your ally again after that.	[宅宅提示]\n^EE0000在達到31級之前，你隨時可以透過^0000cd<我們分手吧>^EE0000選單讓宅宅離開，但之後就再也無法讓宅宅成為你的夥伴了。
+menu	Well, let's go together.	好吧，一起走吧。
+menu	I don't want to go together.	我不想一起走。
+say	[Black Shadow]\nCan you do this without my help? You will surely not be able to walk ten steps and think of me. Isn't life about helping each other? It can't be like this.	[可疑的生物]\n沒有我的幫忙你辦得到嗎？你一定走不到十步就會想起我。人生不就是互相幫忙嗎？不可以這樣啦。
+say	[Black Shadow]\nPhew- I'm glad. Are we friends now?	[可疑的生物]\n呼～太好了。那我們現在是朋友了吧？
+say	[Black Shadow]\nBy the way, what's with those eyes...? Are you afraid of me? I was doing this to stand out, wait a minute...	[可疑的生物]\n話說，你那是什麼眼神……？你在怕我嗎？我只是為了引人注意才這樣的，等一下喔……
+say	[Black Shadow]\nIs this enough?	[可疑的生物]\n這樣可以了嗎？
+say	[Shorty]\nMy name is Shorty!!	[宅宅]\n我的名字叫宅宅！！
+say	[Shorty]\nWhat is your name?	[宅宅]\n你叫什麼名字？
+say	[Shorty]\nIt's an easy name to say. Do you have a bag? That's the one you wear around your waist. It's just the right size for me to fit in.	[宅宅]\n這名字很好念嘛。你有包包嗎？就是掛在腰上的那個。大小剛好可以讓我鑽進去。
+menu	You want to go in the bag?	你要進我的包包？
+say	[Shorty]\nI can fit in your bag. What are you so surprised about? It won't be long. I'll be leaving soon.	[宅宅]\n我塞得進你的包包。你在驚訝什麼？不會很久的，我很快就會離開了。
+say	[Shorty]\nPress ^0000cdALT+E^000000 to see the inside of the bag, press the consumption tab and I will be right there.	[宅宅]\n按^0000cdALT+E^000000就能看到包包裡面，點消耗品分頁，我就在那裡。
+say	[Shorty]\nWhen you want to call me, press ^0000cd<Help Me Shorty>^000000 twice quickly and I'll come out of your bag and help you. How about it? Isn't it great?	[宅宅]\n想叫我的時候，快速點兩下^0000cd<幫幫我宅宅>^000000，我就會從包包裡出來幫你。怎麼樣？很棒吧？
+say	[Shorty]\nIf you don't like me in the bag, take me to ^0000cdSalty^000000. That's my destination, so when the time comes, I will leave ^0000cdyour bag^000000.	[宅宅]\n如果你不喜歡我待在包包裡，就帶我去找^0000cd索蒂愛^000000吧。那是我的目的地，時候到了，我就會離開^0000cd你的包包^000000。
+menu	Where is that person?	那個人在哪裡？
+say	[Shorty]\nI'll tell you later. I want to rest for now.	[宅宅]\n之後再告訴你。我現在想休息。
+say	[Shorty]\nGood luck in the future!	[宅宅]\n以後也要加油喔！
+say	[Shorty]\nSalty! Salty~ I'm here~ Did you wait? Did you wait a long time?	[宅宅]\n索蒂愛！索蒂愛～我來了～妳有等我嗎？等很久了嗎？
+say	[In the inn]\n......	[旅館裡]\n……
+say	[Shorty]\nSalty, Salty? Salty? Where have you been Salty?	[宅宅]\n索蒂愛，索蒂愛？索蒂愛？索蒂愛妳跑去哪了？
+say	[Chanmo]\nWho are you talking about?	[廚娘]\n你在說誰？
+say	[Shorty]\nI came to find Salty.. I came, but there is no Salty.	[宅宅]\n我是來找索蒂愛的……可是我來了，索蒂愛卻不在。
+say	[Chanmo]\nSalty? Ah, you're talking about the woman who is staying in the room. I sent her on an errand.	[廚娘]\n索蒂愛？啊，你是說住在房間裡的那個女孩吧。我請她去跑腿了。
+say	[Shorty]\nErrands? Why?	[宅宅]\n跑腿？為什麼？
+say	[Chanmo]\nI'm bored. I sent her to get some jelly and acorns.	[廚娘]\n我太無聊了，就叫她去弄些果凍和橡實回來。
+say	[Shorty]\nHey! Where are you coming from? We came to see Salty, why did you send Salty away~	[宅宅]\n喂！妳是哪裡冒出來的啊？我們是來看索蒂愛的，妳幹嘛把索蒂愛支開啦～
+say	[Chanmo]\nI didn't force anyone to come, and I pulled Zug's head and rolled it over. So I sent him out.	[廚娘]\n我又沒逼誰來，是她自己在那邊抓頭打滾，我才叫她出去的。
+say	[Shorty]\nThen can I wait here?	[宅宅]\n那我可以在這裡等嗎？
+say	[Chanmo]\nIf you're in a hurry, you can help. You can find the\n<NAVI>[Coco's nest]<INFO>prt_fild10,318,191,0,101,0</INFO></NAVI> in the south-southwest of Prontera. You can get a bunch of acorns from Coco.	[廚娘]\n你要是急的話，可以去幫忙。在普隆德拉的南南西方可以找到\n<NAVI>[松鼠窩]<INFO>prt_fild10,318,191,0,101,0</INFO></NAVI>。從松鼠那裡可以拿到一大堆橡實。
+say	[Shorty]\nHm.. Alright. Master, let's go too. To the Coco's nest.	[宅宅]\n嗯……好吧。主人，我們也走吧。去松鼠窩。
+menu	Are you here?	你在這裡嗎？
+say	[Shorty]\nI miss Salty. Let's go see Salty.	[宅宅]\n我好想索蒂愛。我們去找索蒂愛吧。
+menu	Okay then.	那好吧。
+say	[Shorty]\nWell then, let's go!!!	[宅宅]\n那麼，出發吧！！！
+say	[Chanmo]\nI need to pick some acorn and jelly today.	[廚娘]\n今天得去採些橡實和果凍才行。
+say	[Salty]\nAlas! Acorns! Muk-muk, acorn jelly! What do you do with acorns? You eat acorn jelly~	[索蒂愛]\n哎呀！橡實！吃吃吃，橡實果凍！橡實拿來做什麼？當然是做橡實果凍來吃～
+say	[Shorty]\nYou look excited, Salty. Were you happy without me?	[宅宅]\n索蒂愛，妳看起來很開心嘛。沒有我妳也過得很快樂嗎？
+say	[Salty]\nHuh? Uh-huh??? Shorty!!!!!!!!!!	[索蒂愛]\n咦？嗯？？？宅宅！！！！！！！！！
+say	[Shorty]\nDid you have fun without me? Did you have fun without me...	[宅宅]\n沒有我妳玩得很開心嗎？沒有我妳也玩得很開心……
+say	[Salty]\nShorty, why are you here? One day I received a letter saying you were leaving!!!	[索蒂愛]\n宅宅，你怎麼會在這裡？之前我收到一封信，說你要離開了！！！
+say	[Shorty]\nThere are a number of circumstances. This situation will be explained by my master here.	[宅宅]\n這說來話長。詳細情形就讓我這位主人來說明吧。
+say	[Salty]\nWhat? You kidnapped our Shorty??	[索蒂愛]\n什麼？是你綁架了我們家宅宅嗎？？
+menu	No, that's not it...	不是，不是那樣的……
+say	[Salty]\nOh yeah? But Shorty! What's going on here?	[索蒂愛]\n是喔？那宅宅！到底是怎麼回事？
+say	[Shorty]\nI went to Payon and came here because the grandmother who cooks muk said you went here.	[宅宅]\n我去了斐揚，做果凍的奶奶說妳來這裡了，所以我就過來了。
+say	[Salty]\nOkay! I'm on the verge of going too, but let's stop at Prontera for a while and then go to Payon. Let's go pack up some stuff and travel the continent!	[索蒂愛]\n好！我也正準備要走，不過我們先在普隆德拉待一陣子再去斐揚吧。去收拾點東西，一起環遊大陸吧！
+say	[Shorty]\nYeah! Master, the adventures we had together were fun!	[宅宅]\n好啊！主人，和你一起冒險很開心喔！
+say	[Salty]\nI have to say thank you. It looks like you were carrying Shorty in that little bag.	[索蒂愛]\n我得跟你說聲謝謝。看來你一直把宅宅裝在那個小包包裡帶著走呢。
+say	[Shorty]\nMaster, thank you so much.	[宅宅]\n主人，真的很謝謝你。
+menu	Are you leaving?	你要走了嗎？
+say	[Shorty]\nOur relationship will not end here. Remember that you met me. Salty, is there anything else? Something to remember.	[宅宅]\n我們的緣分不會就此結束。要記得你曾經遇見過我喔。索蒂愛，還有其他東西嗎？可以留作紀念的東西。
+say	[Salty]\nUh-huh, something like that.	[索蒂愛]\n嗯嗯，像這樣的東西。
+say	[Shorty]\nIs this all? Penguin? Penguin? Do you like penguins better than me?	[宅宅]\n就這樣？企鵝？企鵝？妳比較喜歡企鵝勝過我嗎？
+say	[Salty]\nNo, it's not... Originally I bought it in Paros to remember you, but now that I think about it, you're not a penguin, so I just kept it. Isn't it cute?	[索蒂愛]\n不是啦……本來是在帕羅斯買來想念你的，可是後來想想你又不是企鵝，就一直留著了。很可愛吧？
+say	[Shorty]\nCute.	[宅宅]\n很可愛。
+say	[Salty]\nI'll give this to you. Thanks for taking care of Shorty! Shorty, let's go!	[索蒂愛]\n這個就送給你。謝謝你照顧宅宅！宅宅，我們走吧！
+say	[Shorty]\nMaster, even if a lot of time passes, don't forget me and become a great adventurer who makes a name for yourself on the continent!	[宅宅]\n主人，就算過了很久很久，也不要忘記我，要成為在大陸上闖出名號的偉大冒險者喔！
+say	[Shorty]\nGood job. If you need my help in the future, you can call me like this.	[宅宅]\n做得好。以後需要我幫忙的話，可以像這樣叫我。
+menu	How can you help me?	你能怎麼幫我？
+say	[Shorty]\nAfter arriving here for the first time you didn't know anything, right? I'll teach you everything I know. ^0000cdAsk me anything!^000000	[宅宅]\n你第一次來到這裡的時候，什麼都不懂對吧？我會把我知道的都教給你。^0000cd儘管問我吧！^000000
+say	[Shorty]\nAnd I'll provide you with various good ^0000cdservices^000000 to help you with hunting.	[宅宅]\n而且我還會提供各種好用的^0000cd服務^000000，幫你打怪。
+say	[Shorty]\nThe only thing I can do is ^0000cdincrease agility^000000 to move quickly, and ^0000cdblessing^000000 to increase strength, dexterity and intelligence, but it will definitely help, right?	[宅宅]\n我能做的只有讓你移動變快的^0000cd加速術^000000，還有提升力量、敏捷、智力的^0000cd天使之賜福^000000，但一定幫得上忙吧？
+say	[Shorty]\nYeah! If you call me and don't say anything for a minute, I'll go back into the bag.	[宅宅]\n對了！叫我出來之後一分鐘都不說話的話，我就會回包包裡去喔。
+say	[Shorty]\nAnd when the business is over, just leave me be. I'll look around for you and go in the bag. I follow along very well.	[宅宅]\n事情辦完就別管我了。我會自己看著辦，回到包包裡。我很會跟的。
+menu	When are you going to find someone named Salty?	你什麼時候要去找那個叫索蒂愛的人？
+say	[Shorty]\nNot now, master. This Shorty, from the Galapagos knows grace. When you can take off your starter tee and start the adventure on your own, Shorty then goes away.	[宅宅]\n不是現在，主人。我宅宅可是來自加拉巴哥、懂得報恩的。等你脫下新手T恤、能獨自冒險的時候，宅宅就會離開。
+say	[Shorty]\nAt that time, even if you hold on to me and cry, I will leave you. Before that, you have to increase your level to about ^0000cdlevel 31^000000. Until then, let's do our best in the future.	[宅宅]\n到時候就算你抱著我哭，我也會離開你。在那之前，你得把等級提升到^0000cd31級^000000左右。在那之前，我們一起努力吧。
+say	[Shorty]\nYou has grown wonderfully. So now I want to meet Salty. She'll be worried about me.	[宅宅]\n你成長得真棒。所以現在我想去見索蒂愛了。她一定很擔心我。
+menu	Now did you get that idea?	你現在才想到這件事？
+say	[Shorty]\nThe last letter from Salty said it was from ^0000cdPayon's inn^000000.	[宅宅]\n索蒂愛最後一封信，說她在^0000cd斐揚的旅館^000000。
+say	[Shorty]\nLet's go\nfind the <NAVI>[Inn]<INFO>payon_in01,193,23,0,101,0</INFO></NAVI> in Payon.	[宅宅]\n我們去\n斐揚找<NAVI>[旅館]<INFO>payon_in01,193,23,0,101,0</INFO></NAVI>吧。
+say	[Shorty]\nWho are you? Who are you talking to me? I don't like people I don't know talking to or touching me.	[宅宅]\n你是誰？你在跟我說話嗎？我不喜歡不認識的人跟我說話或碰我。
+say	[Shorty]\nOpen the item window and you will see ^0000cdfour tabs^000000. Can you see it?	[宅宅]\n打開道具視窗，就會看到^0000cd四個分頁^000000。看到了嗎？
+say	[Shorty]\nIf you drag and drop items that are not used frequently or should not be sold to NPCs, put them in the ^0000cd<Personal tab>, and press the trade lock button^000000 at the bottom, you will not accidentally sell these items.	[宅宅]\n不常用、或不該賣給NPC的道具，可以拖曳到^0000cd<個人分頁>，再按下方的交易鎖定按鈕^000000，就不會不小心把這些道具賣掉了。
+say	[Shorty]\nMaster, have you ever pressed the ^0000cdF12 key^000000? Small white squares will float around.	[宅宅]\n主人，你按過^0000cdF12鍵^000000嗎？會跑出一排白色的小方格喔。
+say	[Shorty]\nDrag the skill icon or item there. If you release it, you can use skills and icons quickly and easily by simply pressing the ^0000cdshortcut button^000000. It's really convenient.	[宅宅]\n把技能圖示或道具拖到那裡放開，之後只要按^0000cd快捷鍵^000000，就能又快又方便地使用技能和道具。真的很方便。
+say	[Shorty]\nHe said that if you don't need the hats or clothes you got at the academy, you can exchange them for useful stuff at the ^0000cdvending machine at the job change office for each job^000000.	[宅宅]\n聽說在學院拿到的帽子或衣服如果不需要，可以拿到^0000cd各職業轉職所的販賣機^000000換成有用的東西。
+say	[Shorty]\nSalty also used it very well. I would like clams if possible.	[宅宅]\n索蒂愛也很會利用這個。可以的話我想要蛤蜊。
+say	[Shorty]\nLet's leave after checking where the hunt was. There may be monster cards left.	[宅宅]\n離開前先檢查一下打怪的地方吧。說不定有魔物卡片掉在那裡。
+say	[Shorty]\nThis is a valuable tip that Salty taught me~ Do you have a monster card?	[宅宅]\n這是索蒂愛教我的寶貴小技巧～你有魔物卡片嗎？
+menu	Give me strength!	給我力量吧！
+menu	Isn't there anything good?	有沒有什麼好東西？
+menu	How do I take skills and stats?	技能和素質要怎麼點？
+menu	Tell me how to operate.	告訴我怎麼操作。
+say	[Shorty]\nMaster, did you know that besides the Midgard continent known to us, you can go to new and mysterious places by boat? Mainly Al... Al... Allegro?	[宅宅]\n主人，你知道嗎？除了我們熟悉的米德加茲大陸之外，還可以搭船去新奇又神秘的地方喔？主要是從艾……艾……艾雷格羅？
+say	[Shorty]\n^0000cdAh! You can go by boat from Alberta^000000! Let's go later! Master! It's a new adventure!	[宅宅]\n^0000cd啊！是從艾爾貝塔搭船^000000！之後去看看吧！主人！這是新的冒險！
+say	[Shorty]\nI heard that there are quite a few dungeons that even a young adventurer like yourself can go too.	[宅宅]\n聽說有不少地城，連你這樣的新手冒險者也能去。
+menu	Why am I so stupid!	我怎麼這麼笨！
+say	[Shorty]\nMaster, what you're saying? Anyway, underground waterways, Payon's caves, ant dungeons, and shipwrecks. Don't you want to become the ruler of the dungeon, master?	[宅宅]\n主人，你在說什麼啊？總之，地下水道、斐揚洞窟、螞蟻地獄，還有沉船。主人，你不想成為地城的霸主嗎？
+menu	If you fight for me.	如果你幫我打的話。
+say	[Shorty]\nMaster, you should save your body because you only have one life.	[宅宅]\n主人，命只有一條，要好好愛惜身體喔。
+say	[Shorty]\nIs master ready? I really want to go!	[宅宅]\n主人準備好了嗎？我好想去喔！
+menu	What is it? Where is it?	那是什麼？在哪裡？
+say	[Shorty]\nYou don't know Ohiso, Boiso, Saiso, ^0000cdParamarket^000000? What would master do without me, really?	[宅宅]\n你不知道歐伊梭、波伊梭、賽伊梭，還有^0000cd伊甸園市集^000000嗎？主人沒有我該怎麼辦啊，真是的。
+say	[Shorty]\nParamarket is a place that sells items that are hard to find in the market or street stalls in limited quantities and for a limited time. It is a very good place to do business.	[宅宅]\n伊甸園市集會限時、限量販售在市場或路邊攤很難找到的道具，是很適合做生意的地方。
+menu	How do I get there?	要怎麼去那裡？
+say	[Shorty]\nTalk to the Paramarket Windman in ^0000cdParadise Corridor^000000 and he will send you there.	[宅宅]\n去跟^0000cd伊甸園走廊^000000的伊甸園市集傳送員說話，他就會送你過去。
+say	[Shorty]\nMaster, sometimes when you want to buy something from a street vendor, you may wonder if they are selling it now and who is selling it.	[宅宅]\n主人，有時候想跟路邊攤買東西，會不知道現在有沒有人在賣、又是誰在賣吧。
+menu	That's right. I can't even look through all the stalls.	沒錯。我又不可能把所有攤位都逛一遍。
+say	[Shorty]\nIn that case, you can use the ^0000cdcatalog^000000. Currently, it is said that ^0000cdvending machines in Paradise or Alberta's merchant^000000 are selling it.	[宅宅]\n這種時候就可以用^0000cd目錄^000000。目前聽說^0000cd伊甸園或艾爾貝塔商人那裡的販賣機^000000有在賣。
+say	[Shorty]\nI want to go shopping today too.	[宅宅]\n我今天也想去逛街。
+menu	Anything good?	有什麼好東西嗎？
+say	[Shorty]\nDo you need more help from me?	[宅宅]\n你還需要我幫什麼忙嗎？
+menu	Information guide	資訊導覽
+menu	I'm curious about what you're talking about.	我很好奇你在說什麼。
+menu	Break up now.	現在就分手。
+say	[Shorty]\nMaster, I'll give you the help I promised you before. Increased agility and blessing.	[宅宅]\n主人，我來給你之前答應過的幫助。加速術和天使之賜福。
+say	[Shorty]\nBut I learned this over the shoulder, and once I do it, my soul gets tired, so I can't give it indefinitely. Although it can take me half an hour to refresh myself.	[宅宅]\n不過這是我偷學來的，用一次靈魂就會很累，沒辦法一直給你。我需要半小時才能恢復精神。
+say	[Shorty]\nIf you want to know when you can get it again, open the quest window with ALT+U and check the time displayed at the bottom.	[宅宅]\n想知道什麼時候能再拿到，就按ALT+U打開任務視窗，看下方顯示的時間。
+say	[Shorty]\nGo! Master!!	[宅宅]\n上吧！主人！！
+say	[Shorty]\nMaster, it hasn't even been 30 minutes yet. I'm still struggling. I'll give you more strength if you get up, so please wait.	[宅宅]\n主人，還不到30分鐘耶。我還在恢復中。等我起來就再給你力量，請稍等一下。
+say	[Shorty]\nWhat would you like to learn about master?	[宅宅]\n主人想了解什麼呢？
+menu	The path of a novice adventurer!	初心冒險者之路！
+menu	I want to help people around me.	我想幫助身邊的人。
+menu	I don't like the set path.	我不喜歡走別人安排好的路。
+menu	There is no place I want to go.	我沒有想去的地方。
+say	[Shorty]\nI think I saw one ^0000cd<Thinking Archer>^000000 teacher near the entrance to Izlude, but he seemed to have a lot of thoughts. Why don't you go and ask what's going on? Let's go, let's go~	[宅宅]\n我好像在依斯魯得島入口附近看到一位^0000cd<沉思的弓箭手>^000000老師，他看起來心事重重的。要不要去問問是怎麼了？走吧，走吧～
+say	[Shorty]\nWhy don't you meet Paul and Anne at the outside ^0000cdProntera's West Gate ^000000? As I was passing by, I heard that they needed help.	[宅宅]\n要不要去^0000cd普隆德拉西門^000000外見見保羅和安妮？我經過的時候，聽說他們需要幫忙。
+say	[Shorty]\nOr why not listen to the anxious middle-aged man in ^0000cdPayon^000000?	[宅宅]\n不然也可以去聽聽^0000cd斐揚^000000那位焦急的中年大叔怎麼說？
+say	[Shorty]\nPressing ^0000cdCtrl+`^000000 will open the map.	[宅宅]\n按^0000cdCtrl+`^000000就會打開地圖。
+say	[Shorty]\nDo you see a box for selecting a region in the upper left corner?	[宅宅]\n有看到左上角選擇地區的方框嗎？
+say	[Shorty]\nAfter selecting the area you want to see, check the ^0000cdmonster tab^000000 in the upper right corner or press the ^0000cdTab key^000000, you will see the name and level of the monster most distributed in that area.	[宅宅]\n選好想看的地區後，查看右上角的^0000cd魔物分頁^000000，或按^0000cdTab鍵^000000，就會看到那個地區分布最多的魔物名稱和等級。
+say	[Shorty]\nIt would be better to go on an adventure to a place that matches the level of master. If there is ^0000cda lot of level difference with monsters^000000, you can't get 100% of the experience. You have to calculate the level difference as well, right?	[宅宅]\n最好去符合主人等級的地方冒險。如果^0000cd跟魔物的等級差太多^000000，就沒辦法拿到100%的經驗值。等級差距也要算進去，對吧？
+say	[Shorty]\nIf you press the town you want to go to, the navigation menu will appear. Press the ^0000cd<Guide to the target> button at the bottom^000000 and exit the map to get guidance.	[宅宅]\n點選想去的城鎮，就會出現導航選單。按^0000cd下方的<導引至目標>按鈕^000000，再關掉地圖，就會開始導引。
+say	[Shorty]\nMaster, are you bored? Then you can chat with the people around you.	[宅宅]\n主人，你很無聊嗎？那可以跟身邊的人聊聊天。
+say	[Shorty]\nOther than that, it would be okay to try ^0000cdParadise's quest^000000. Do you want to go to Paradise? They say they will give you a weapon if you go.	[宅宅]\n除此之外，試試^0000cd伊甸園的任務^000000也不錯喔。要不要去伊甸園？聽說去了會送你武器。
+say	[Shorty]\nWhere do you want to go? Write ^0000cd/place^000000 in the chat window and compare your current location with the map that appears by pressing the ^0000cdCtrl+` keys^000000.	[宅宅]\n你想去哪裡？在聊天視窗輸入^0000cd/place^000000，再跟按^0000cdCtrl+`鍵^000000出現的地圖比對一下目前的位置吧。
+menu	Morroc	夢羅克
+menu	Done	完成
+say	[Shorty]\nClick on <NAVI>[Prontera]<INFO>prontera,124,76,0,101,0</INFO></NAVI> to find it.	[宅宅]\n點<NAVI>[普隆德拉]<INFO>prontera,124,76,0,101,0</INFO></NAVI>就能找到了。
+say	[Shorty]\nClick on <NAVI>[Geffen]<INFO>geffen,132,66,0,101,0</INFO></NAVI> to find it.	[宅宅]\n點<NAVI>[吉芬]<INFO>geffen,132,66,0,101,0</INFO></NAVI>就能找到了。
+say	[Shorty]\nClick on <NAVI>[Payon]<INFO>payon,177,111,0,101,0</INFO></NAVI> to find it.	[宅宅]\n點<NAVI>[斐揚]<INFO>payon,177,111,0,101,0</INFO></NAVI>就能找到了。
+say	[Shorty]\nClick on <NAVI>[Morroc: Paradise Space Traveler]<INFO>morocc,161,97,0,101,0</INFO></NAVI> to find it.	[宅宅]\n點<NAVI>[夢羅克：伊甸園空間移動員]<INFO>morocc,161,97,0,101,0</INFO></NAVI>就能找到了。
+say	[Shorty]\nMorroc is where Paradise is, so wouldn't it be ok to walk around?	[宅宅]\n伊甸園就在夢羅克，走過去應該也還好吧？
+say	[Shorty]\nGo to <NAVI>[Morroc Paradise]<INFO>morocc,206,285,0,101,0</INFO></NAVI>.	[宅宅]\n去<NAVI>[夢羅克伊甸園]<INFO>morocc,206,285,0,101,0</INFO></NAVI>吧。
+say	[Shorty]\nClick on <NAVI>[Alberta]<INFO>alberta,124,67,0,101,0</INFO></NAVI> to find it.	[宅宅]\n點<NAVI>[艾爾貝塔]<INFO>alberta,124,67,0,101,0</INFO></NAVI>就能找到了。
+say	[Shorty]\nOkay? Then I'll look around a bit and get back into the bag.	[宅宅]\n好嗎？那我四處看看，就回包包裡了。
+say	[Shorty]\nGo and register with Lime Ivenor first, then check the bulletin board next to it.	[宅宅]\n先去找萊茵伊貝努勒登記，再看看旁邊的告示板吧。
+say	[Shorty]\nIt would be nice to go around towns and fields to find and help people in need. Those who need help will find it easier to find with a <!> sign above their heads.	[宅宅]\n到各個城鎮和原野走走，找出需要幫助的人幫忙他們也不錯。需要幫助的人頭上會有<!>記號，很好找。
+say	[Shorty]\nYou didn't join the Paradise Club?	[宅宅]\n你還沒加入伊甸園嗎？
+say	[Shorty]\nDo you want to go to ^0000cdParadise^000000? They say that if you go to Paradise, they will give you weapons.	[宅宅]\n要不要去^0000cd伊甸園^000000？聽說去了伊甸園，他們會送你武器。
+say	[Shorty]\nWhere do you want to go? Write /place in the chat window and compare your current location with the map that appears by pressing the ^0000cdCtrl+` keys^^000000. Where is the nearest?	[宅宅]\n你想去哪裡？在聊天視窗輸入/place，再跟按^0000cdCtrl+`鍵^^000000出現的地圖比對一下目前的位置吧。哪裡最近呢？
+say	[Shorty]\n^0000cdGo and register with Lime Ivenor first^000000, and then talk to the Boyana Ur and Paradise Logistics staff on either side.	[宅宅]\n^0000cd先去找萊茵伊貝努勒登記^000000，然後跟兩旁的伊甸園教官保亞和伊甸園物流人員說話吧。
+say	[Shorty]\nAfter some quests and training, they gave me equipment.	[宅宅]\n完成一些任務和訓練之後，他們就送了我裝備。
+say	[Shorty]\nWhat are you curious about with status and skills?	[宅宅]\n你對素質和技能有什麼好奇的地方？
+menu	I'm curious about skills.	我想了解技能。
+menu	I'm curious about statuses.	我想了解素質。
+menu	I'm not interested anymore.	我沒興趣了。
+say	[Shorty]\nPress the ^0000cdAlt+S keys^000000 to bring up the skill list window.	[宅宅]\n按^0000cdAlt+S鍵^000000就會打開技能列表視窗。
+say	[Shorty]\nIf you check the item ^0000cd<View skill description> in the upper right corner^000000, you can view the description of the skill when you hover the mouse over the skill icon.	[宅宅]\n勾選^0000cd右上角的<檢視技能說明>^000000，把滑鼠移到技能圖示上，就能看到技能的說明。
+say	[Shorty]\nYou can learn this skill by consuming ^0000cd<Skill Points>^000000 that can be obtained whenever your job level increases. You can check the skill points you have in the lower left corner of this window.	[宅宅]\n每當職業等級提升，就能獲得^0000cd<技能點數>^000000，用它就能學習技能。你擁有的技能點數可以在這個視窗的左下角查看。
+say	[Shorty]\nMaster currently has {*} skill point {*}.	[宅宅]\n主人目前有{*}點技能點數{*}。
+say	[Shorty]\nDoes master know about the skill tree? If master hovers the mouse over the skill they want to learn, the skills and skill levels to learn first will appear.	[宅宅]\n主人知道技能樹嗎？把滑鼠移到想學的技能上，就會顯示需要先學的技能和技能等級。
+say	[Shorty]\nThat's the skill tree. However, the skill points consumed when learning a skill are limited, so you can't learn all the skills.	[宅宅]\n這就是技能樹。不過學技能時消耗的技能點數有限，沒辦法把所有技能都學起來。
+say	[Shorty]\nThere are a total of 49 skill points that can be used for learning before master changes to a higher job. This condition is called stagnation.	[宅宅]\n主人轉成更高階的職業之前，總共有49點技能點數可以用來學技能。這個狀態叫做停滯。
+say	[Shorty]\n^0000cdIf your job level is 40 you can change your job to a secondary job^000000, but it is recommended that you change jobs when you reach level 50.	[宅宅]\n^0000cd職業等級40就可以轉成二轉職業^000000，但建議等到50級再轉職。
+say	[Shorty]\nBecause it simplifies the transfer process. What greater reason could there be than this?	[宅宅]\n因為這樣轉職的過程會比較簡單。還有什麼理由比這個更好的呢？
+say	[Shorty]\nDon't worry too much if you think you've raised your skills incorrectly.	[宅宅]\n如果覺得技能點錯了，也不用太擔心。
+say	[Shorty]\nYou can reset it at any time until master changes to a higher job.	[宅宅]\n在主人轉成更高階的職業之前，隨時都可以重置。
+say	[Shorty]\nGo to <NAVI>[Izlude: The Hypnotist]<INFO>izlude,127,175,0,101,0</INFO></NAVI> for guidance.	[宅宅]\n去<NAVI>[依斯魯得島：催眠師]<INFO>izlude,127,175,0,101,0</INFO></NAVI>那裡聽聽說明吧。
+say	[Shorty]\nLet's see, master...	[宅宅]\n我看看喔，主人……
+say	[Shorty]\nI heard that for Taekwon, you should raise mainly Str, Agi, and Dex. For more information,\nplease visit <NAVI>[Payon: Ahri]<INFO>payon,245,295,0,101,0</INFO></NAVI>.	[宅宅]\n聽說跆拳要主要提升力量、敏捷和靈巧。想知道更多，\n請去找<NAVI>[斐揚：阿莉]<INFO>payon,245,295,0,101,0</INFO></NAVI>。
+say	[Shorty]\nDon't worry too much if you think you've raised your status incorrectly.	[宅宅]\n如果覺得素質點錯了，也不用太擔心。
+say	[Shorty]\nYou can reset it at any time until master changes to a higher job.\nGo to <NAVI>[Izlude: The Hypnotist]<INFO>izlude,127,175,0,101,0</INFO></NAVI> for guidance.	[宅宅]\n在主人轉成更高階的職業之前，隨時都可以重置。\n去<NAVI>[依斯魯得島：催眠師]<INFO>izlude,127,175,0,101,0</INFO></NAVI>那裡聽聽說明吧。
+say	[Shorty]\nCall me anytime if you have any questions. I'll look around a bit and get back into the bag.	[宅宅]\n有什麼問題隨時叫我。我四處看看，就回包包裡了。
+menu	Basic Operation	基本操作
+menu	Shortcut Guide	快捷鍵說明
+say	[Shorty]\nWhat are you curious about?	[宅宅]\n你想知道什麼？
+menu	Move and Attack	移動與攻擊
+menu	Talk with NPC	與NPC對話
+menu	Check Quest	查看任務
+menu	Check Status and Skills	查看素質與技能
+menu	Unequip Equipment	卸下裝備
+say	[Shorty]\n^0000cd<Move>^000000 - Click the place you want to go ^0000cdwith the mouse^000000.\n^0000cd<Attack>^000000 - Click the target ^0000cdto attack with the mouse^000000.	[宅宅]\n^0000cd<移動>^000000－^0000cd用滑鼠^000000點想去的地方。\n^0000cd<攻擊>^000000－^0000cd用滑鼠^000000點要攻擊的目標。
+say	[Shorty]\nHow is it? Simple, right? You can also move the viewpoint by holding down the right mouse button and rotating it.	[宅宅]\n怎麼樣？很簡單吧？按住滑鼠右鍵拖曳，還可以旋轉視角喔。
+say	[Shorty]\n<Conversation> - Click the target ^0000cdto chat with the mouse^000000.	[宅宅]\n<對話>－^0000cd用滑鼠^000000點要對話的對象。
+say	[Shorty]\nSometimes you have to get close to talk to someone.	[宅宅]\n有時候要靠近一點才能跟對方說話。
+say	[Shorty]\nClick the ^0000cdquest icon in the main menu located in the upper left corner.\nShortcut: ^0000cdAlt+U^000000	[宅宅]\n點^0000cd左上角主選單裡的任務圖示。\n快捷鍵：^0000cdAlt+U^000000
+say	[Shorty]\nWhen master receives a quest, the quest information is briefly displayed on the right side of the screen, so you can check it.	[宅宅]\n主人接到任務時，畫面右側會簡單顯示任務資訊，可以在那裡查看。
+say	[Shorty]\nIf there is a quest you do not want to see in the list of quests, place the mouse pointer over the title and press the right mouse button to send it to the pending tab.	[宅宅]\n任務清單裡如果有不想看到的任務，把滑鼠游標移到標題上按右鍵，就能把它移到保留分頁。
+say	[Shorty]\n<Check status> - Click the ^0000cdstatus icon in the main menu located at the top left corner^000000.\nShortcut: ^0000cdAlt+A^000000	[宅宅]\n<查看素質>－點^0000cd左上角主選單裡的素質圖示^000000。\n快捷鍵：^0000cdAlt+A^000000
+say	[Shorty]\n<Check skill> - Click the ^0000cdskill icon in the main menu located at the top left corner^000000.\nShortcut: ^0000cdAlt+S^000000	[宅宅]\n<查看技能>－點^0000cd左上角主選單裡的技能圖示^000000。\n快捷鍵：^0000cdAlt+S^000000
+say	[Shorty]\nDon't forget! The skill has to be activated by double clicking the icon you want to use and is casted by pressing the left mouse button once!	[宅宅]\n別忘了！技能要先雙擊想用的圖示來啟動，再按一下滑鼠左鍵施放！
+say	[Shorty]\n<Equip and unequip equipment> - Click the ^0000cdequipment icon in the main menu located at the top left corner^000000.\nShortcut: ^0000cdAlt+Q^000000	[宅宅]\n<穿脫裝備>－點^0000cd左上角主選單裡的裝備圖示^000000。\n快捷鍵：^0000cdAlt+Q^000000
+say	[Shorty]\nUsually, you can equip and disarm by double-clicking the left mouse button in the inventory or equipment window.	[宅宅]\n一般來說，在背包或裝備視窗裡雙擊滑鼠左鍵，就能穿上或卸下裝備。
+say	[Shorty]\nArrows and bullets can only be equipped by dragging them from the inventory to the character in the equipment window.	[宅宅]\n箭矢和子彈只能從背包拖曳到裝備視窗的角色身上才能裝備。
+say	[Shorty]\nIf master becomes a Merchant, you can pull a cart, which can be borrowed from the Kafra Staff in each town.	[宅宅]\n主人如果成為商人，就能拉手推車，手推車可以跟各城鎮的卡普拉職員租借。
+say	[Shorty]\n<Store Trade> - Click on the merchant NPC ^0000cdto trade^000000.\n<User Transaction> - Right-click the player you want to trade with and select ^0000cdTrade^000000.	[宅宅]\n<商店交易>－點商人NPC就能^0000cd交易^000000。\n<玩家交易>－在想交易的玩家身上按右鍵，選擇^0000cd交易^000000。
+say	[Shorty]\n<Buy and sell stalls> - Click the mouse on the stalls window.	[宅宅]\n<路邊攤買賣>－用滑鼠點攤位視窗。
+menu	Tip of the Day	今日小技巧
+menu	Command List	指令列表
+menu	Skills and Items Shortcut Window	技能與道具快捷視窗
+menu	Shortcut Key List and Registration	快捷鍵列表與登錄
+menu	Emotion List	表情列表
+say	[Shorty]\nType ^0000cd/tip^000000 in the chat window.	[宅宅]\n在聊天視窗輸入^0000cd/tip^000000。
+say	[Shorty]\nA lot of life information is contained in this. Whenever I'm bored, I read these.	[宅宅]\n這裡面有很多生活小知識。我無聊的時候都會拿來看。
+say	[Shorty]\nType ^0000cd/h^000000 in the chat window.	[宅宅]\n在聊天視窗輸入^0000cd/h^000000。
+say	[Shorty]\nYou can see the necessary information for Novice adventurers.	[宅宅]\n可以看到初心冒險者需要的資訊。
+say	[Shorty]\nPress the ^0000cdF12 key^000000 to register consumption items, skills, and equipment by dragging them to the shortcut window.	[宅宅]\n按^0000cdF12鍵^000000，把消耗品、技能和裝備拖到快捷視窗裡就能登錄。
+say	[Shorty]\nDid you know that quick item use and equipment replacement are essential for effective combat?	[宅宅]\n你知道嗎？要打得好，快速使用道具和換裝是不可或缺的喔。
+say	[Shorty]\nPress the ^0000cdAlt+M keys^000000 to register frequently used shortcut commands~	[宅宅]\n按^0000cdAlt+M鍵^000000，就能登錄常用的快捷指令～
+say	[Shorty]\nI use this function to register frequently used commands.	[宅宅]\n我都用這個功能來登錄常用的指令。
+say	[Shorty]\nPress the ^0000cdAlt+Y keys^000000 to check the command list and turn it ON/OFF.	[宅宅]\n按^0000cdAlt+Y鍵^000000，就能查看指令列表並切換開／關。
+say	[Shorty]\nYou can check and turn on/off various options by master's choice.	[宅宅]\n各種選項都能依主人的喜好查看和開關。
+say	[Shorty]\nPress the ^0000cdAlt+L keys^000000 to view and use the list of emotions and shortcut commands.	[宅宅]\n按^0000cdAlt+L鍵^000000，就能查看並使用表情和快捷指令列表。
+say	[Shorty]\nMaster, do you know that conversation isn't just about words? Appropriate use of emotion makes the conversation richer.	[宅宅]\n主人，你知道對話不只是靠文字嗎？適當地使用表情，對話會更生動喔。
+say	[Shorty]\nYes. Call me again if you need me.	[宅宅]\n好。需要我的時候再叫我吧。
+say	[Shorty]\nMaster doesn't want to succeed? Salty says she's training hard because she wants to succeed.	[宅宅]\n主人不想轉生嗎？索蒂愛說她因為想轉生，正在努力修練呢。
+say	[Shorty]\nThe tradition is ^0000cdbeing born again in Valhalla and returning to Novice^000000. But it's not a normal Novice, it's called a High Novice.	[宅宅]\n轉生就是^0000cd在英靈殿重生，回到初學者^000000。不過不是一般的初學者，而是叫做進階初學者。
+say	[Shorty]\nIn other words, it's evolution. People who have passed down say that there are many advantages to getting the job of the past again.	[宅宅]\n換句話說，就是進化。轉生過的人都說，重新走一次過去的職業有很多好處。
+say	[Shorty]\nThere are many statuses, and above all, if you have a secondary job, you can increase your ^0000cdjob level to 70^000000. You will be able to use more skills.	[宅宅]\n素質點數會多很多，最重要的是，二轉職業的^0000cd職業等級可以提升到70^000000，能使用更多技能。
+say	[Shorty]\nIf you want to succeed, find a person named\n<NAVI>[Metheus Sylph]<INFO>yuno_in02,88,164,0,101,0</INFO></NAVI> ^0000cdat Sage Academy in Yuno^000000, and he will guide you.	[宅宅]\n想轉生的話，就去^0000cd朱諾的賢者學院^000000找一位叫\n<NAVI>[梅泰伍司 詩夫]<INFO>yuno_in02,88,164,0,101,0</INFO></NAVI>的人，他會為你指引。
+say	[Shorty]\nIf you're not interested in transcending, you can just change jobs. But he said that it's better to pass it on when you think about the future.	[宅宅]\n如果對轉生沒興趣，直接轉職也可以。不過他說，為將來著想，還是轉生比較好。
+say	[Shorty]\nIf you are not interested in changing jobs or transcending...	[宅宅]\n如果對轉職和轉生都沒興趣的話……
+say	[Shorty]\nThe continent is full of festivals all year round. How about participating in the festival when master is also free?	[宅宅]\n大陸上一年到頭都有慶典。主人有空的時候，要不要也去參加慶典？
+say	[Shorty]\nNow...	[宅宅]\n現在……
+say	[Shorty]\nI heard that there will be a winter hunting contest hosted by the royal family at the royal palace! I want to do a hunting contest! I want to do it! Fight monsters!!! Let's go to Prontera!!!!	[宅宅]\n聽說王宮要舉辦王室主辦的冬季狩獵大賽！我想參加狩獵大賽！我想參加！打魔物！！！我們去普隆德拉吧！！！！
+say	[Shorty]\nI'll definitely take you with me, okay?	[宅宅]\n我一定會帶你一起去的，好嗎？
+say	[Shorty]\nMaster, I'll tell you the basics, but literally just the basics.	[宅宅]\n主人，我會告訴你基本的東西，但真的就只有基本的而已喔。
+say	[Shorty]\nFor more information\ntry using\n<URL>[Rune Midgarts Library]<INFO>http://ro.gnjoy.com/guide/runemidgarts/,1024,768</INFO></URL>	[宅宅]\n想了解更多，\n可以使用\n<URL>[盧恩-米德加茲圖書館]<INFO>http://ro.gnjoy.com/guide/runemidgarts/,1024,768</INFO></URL>
+say	[Shorty]\nWhat information are you curious about?	[宅宅]\n你想知道什麼資訊？
+menu	Location Information	地區資訊
+menu	Quest Information	任務資訊
+menu	Hunting Field Information	狩獵場資訊
+menu	System Information	系統資訊
+say	[Shorty]\nWhere are you curious?	[宅宅]\n你對哪裡好奇？
+menu	Midgard Continent	米德加茲大陸
+menu	Far-Star Continent	遠星大陸
+menu	Malangdo	綿綿島
+menu	Local Area	地方地區
+menu	Otherworld	異世界
+say	[Shorty]\n^0000cdMidgard Continent^000000 is said to have the greatest influence of the three kingdoms of Arunafelts, Schwaldzwald, and Rune-Midgarts. Each continent has an airship you can readily use.	[宅宅]\n據說在^0000cd米德加茲大陸^000000上，最有影響力的是阿盧納貝茲、秀發茲發德、盧恩-米德加茲這三個國家。每個國家都有隨時可以搭乘的飛空艇。
+say	[Shorty]\n^0000cdRune-Midgarts^000000. A kingdom ruled by seven royal families and the power of magic prevails.	[宅宅]\n^0000cd盧恩-米德加茲^000000。這是由七個王族統治、魔法力量盛行的王國。
+say	[Shorty]\nThe capital is Prontera, the satellite city of Izlude, Geffen where wizards gather, Payon to the east, Alberta where you can go travel to different regions, Aldebaran with the clock tower, and Morroc.	[宅宅]\n首都是普隆德拉，還有衛星都市依斯魯得島、魔法師聚集的吉芬、東邊的斐揚、可以前往各地旅行的艾爾貝塔、有鐘塔的艾爾帕蘭，以及夢羅克。
+say	[Shorty]\nWe met at Izlude in Rune-Midgarts Kingdom. Remember? Also Payon with Salty, and Paros from where I left. They're all in Rune-Midgats.	[宅宅]\n我們是在盧恩-米德加茲王國的依斯魯得島認識的。記得嗎？還有索蒂愛待的斐揚、我出發的帕羅斯，全都在盧恩-米德加茲。
+say	[Shorty]\n^0000cdArunafelz^000000. This is a church that worships a goddess. So, there is a Pope. Of course, you can't meet anyone, but is it possible? Maybe we can meet at least once.	[宅宅]\n^0000cd阿盧納貝茲^000000。這是信奉女神的教國，所以有教皇。當然不是誰都能見到，不過有可能嗎？說不定至少能見上一面。
+say	[Shorty]\nArunafelz has a temple capital, Rachel, and a canyon town, Veins.	[宅宅]\n阿盧納貝茲有神殿首都拉赫，還有峽谷村菲音斯。
+say	[Shorty]\n^0000cdSchwaldzwald^000000 Republic. As the name suggests, there is a president. The capital city, Yuno, is floating in the air, so it's worth a visit. It must be spectacular.	[宅宅]\n^0000cd秀發茲發德^000000共和國。顧名思義，有總統。首都朱諾浮在空中，很值得一去。一定很壯觀。
+say	[Shorty]\nAnd there is Lighthalzen, where the headquarters of Rekenberg is located, there is the mining town of Einbroch, the mines of Einbech, and there is also the rural village of Hugel.	[宅宅]\n還有雷根貝勒總部所在的里希塔樂鎮、礦業都市艾音布羅克、艾音貝赫礦坑，以及田園村落毀葛。
+say	[Shorty]\nThere are other Utan villages such as Umbala, or Niflheim, the land of the dead. It's a place I've always wanted to visit!	[宅宅]\n其他還有雨檀族的村落汶巴拉，或是亡者之地尼芙菲姆。那是我一直很想去的地方！
+say	[Shorty]\nMany people thought that there was only the continent of Midgard on this land, but one day, people appeared in the form of ^0000cdcats^000000. No one knew where they came from.	[宅宅]\n很多人以為這片土地上只有米德加茲大陸，但有一天，出現了外表像^0000cd貓^000000的人。沒有人知道他們是從哪裡來的。
+say	[Shorty]\nThese people, called Doram, are from a place far across the sea, the ^0000cdFar-Star Continent^000000. They said that the road was opened for them only recently.	[宅宅]\n這些被稱為喵族的人，來自遠在大海另一端的^0000cd遠星大陸^000000。聽說通往那裡的航路最近才開通。
+say	[Shorty]\nIn the Far-Star Continent, the port city ^0000cdLasagna^000000 is the most famous. I want to go there too.	[宅宅]\n遠星大陸上最有名的是港口都市^0000cd羅札納^000000。我也好想去。
+say	[Shorty]\nTo get here, take the boat from Malangdo or Izlude. Do you remember where we got off?	[宅宅]\n要去那裡，就從綿綿島或依斯魯得島搭船。你還記得我們是在哪裡下船的嗎？
+say	[Shorty]\nYou've seen people in the form of cats, called Dorams, who come and go. They haven't had their first contact with this Midgard continent, but now they have taken root and established themselves everywhere.	[宅宅]\n你應該看過來來去去、外表像貓的喵族吧。他們和米德加茲大陸本來沒有任何接觸，但現在已經在各地落地生根了。
+say	[Shorty]\nIt turns out that while sailing in a faraway place called the Far-Star continent, they met a storm and fell to a place called Malangdo. Literally, the ship fell from the sky.	[宅宅]\n原來他們在遙遠的遠星大陸航海時遇到暴風雨，掉到了一個叫綿綿島的地方。真的就是船從天上掉下來。
+say	[Shorty]\nDorams have a lot of magical talents, so if you go to ^0000cdMalangdo^000000 you will have a good time.	[宅宅]\n喵族有很多神奇的才能，去^0000cd綿綿島^000000一定會玩得很開心。
+say	[Shorty]\n^0000cdYou can take the boat^000000 from Izlude. If you have Canned Malangdo that can be obtained in a special way, you can use it to travel to there.	[宅宅]\n從依斯魯得島^0000cd可以搭船^000000過去。如果有用特殊方法取得的綿綿島罐頭，也可以用它前往那裡。
+say	[Shorty]\nIf you want to feel the atmosphere of a foreign country, you should go to that ^0000cdlocal region^000000. ^0000cdIf you go to Alberta's dock^000000, you can meet the sailors who send people to each local region.	[宅宅]\n想感受異國風情的話，就該去^0000cd地方地區^000000。^0000cd到艾爾貝塔的碼頭^000000，就能遇到送人前往各地的水手。
+say	[Shorty]\nAmatsu, Kunlun, Moscovia, Brasilis, Ayothaya, Dewata, Port Malaya, Rock Ridge, etc. The unknown world is waiting for you.	[宅宅]\n天津、崑崙、莫斯科、巴西、哎喲泰雅、德瓦他、馬來港、洛克理奇岩嶺等等，未知的世界正等著你。
+say	[Shorty]\nDoesn't it make your heart flutter just by hearing the words? See you later, master.	[宅宅]\n光是聽到這些地名就讓人心跳加速吧？主人，待會見。
+say	[Shorty]\nUh, I know, here. If you go through the eastern part of Morroc or talk to Agent Catson in Paradise, they'll send you there.	[宅宅]\n呃，我知道，這裡。穿過夢羅克東邊，或是跟伊甸園的情報員凱特森說話，他們就會送你過去。
+say	[Shorty]\nYou can meet people you've never seen before.	[宅宅]\n你會遇到從來沒見過的人喔。
+say	[Shorty]\nFrom the base of the Expeditionary Forces of the Three Kingdoms, you can go to Splendid, Eclage, Manuk or El Dicastes.	[宅宅]\n從三國聯合遠征隊的基地，可以前往史波浪壯麗、埃克拉珠、魔怒克或艾爾迪卡斯特。
+say	[Shorty]\nWhat quest are you curious about?	[宅宅]\n你對什麼任務好奇？
+menu	General Quest	一般任務
+menu	Monthly Event	每月活動
+menu	Paradise	伊甸園
+say	[Shorty]\n^0000cdWhy don't you meet Paul and Anne at^000000 the outside Prontera's West Gate? As I was passing by, I heard that they needed help.	[宅宅]\n^0000cd要不要去普隆德拉西門外^000000見見保羅和安妮？我經過的時候，聽說他們需要幫忙。
+say	[Shorty]\nOr why not listen to the anxious middle-aged man from ^0000cdPayon^000000?	[宅宅]\n不然也可以去聽聽^0000cd斐揚^000000那位焦急的中年大叔怎麼說？
+say	[Shorty]\nFor more information on quests\nsee also\n<URL>[Rune Midgarts Library]<INFO>http://ro.gnjoy.com/guide/runemidgarts/questlist.asp,1024,768</INFO></URL>	[宅宅]\n想了解更多任務資訊，\n也可以參考\n<URL>[盧恩-米德加茲圖書館]<INFO>http://ro.gnjoy.com/guide/runemidgarts/questlist.asp,1024,768</INFO></URL>
+say	[Shorty]\nYou will be able to learn about the flow of this world and know what major events are happening.	[宅宅]\n你就能了解這個世界的來龍去脈，知道現在發生了哪些大事。
+say	[Shorty]\nI heard that there will be a winter hunting contest hosted by the royal family at the royal palace! want to do a hunting contest! I want to do it! Fight monsters!!! Let's go to Prontera!!!!	[宅宅]\n聽說王宮要舉辦王室主辦的冬季狩獵大賽！我想參加狩獵大賽！我想參加！打魔物！！！我們去普隆德拉吧！！！！
+say	[Shorty]\n^0000cdHave you been to Paradise^000000?	[宅宅]\n^0000cd你去過伊甸園了嗎^000000？
+say	[Shorty]\nThere are many quests waiting for master. Besides, they also provide equipment for beginners.	[宅宅]\n有很多任務在等著主人喔。而且他們還會提供新手用的裝備。
+say	[Shorty]\nOf course, it's not free, but you have to solve a simple quest from Paradise. Besides, they also rent out shadow equipment.	[宅宅]\n當然不是免費的，得先解決伊甸園的簡單任務才行。而且他們也有出租影子裝備。
+say	[Shorty]\nIf you have any questions, go to the Paradise Office.	[宅宅]\n有什麼問題就去伊甸園辦公室吧。
+say	[Shorty]\nI wonder where..	[宅宅]\n不知道在哪裡呢……
+menu	Field Hunting Guide	原野狩獵指南
+menu	Dungeon Guide	地城指南
+menu	Other Dungeon Guide	其他地城指南
+menu	Enough	夠了
+say	[Shorty]\nPress the ^0000cdCtrl+` keys^000000 to open a map.	[宅宅]\n按^0000cdCtrl+`鍵^000000就會打開地圖。
+say	[Shorty]\nDo you see a box for selecting an area at the top left? After selecting the area you want to see, check the ^0000cdmonster tab^000000 in the upper right corner or press the ^0000cdTab key^000000, you will see the name and level of the monster most distributed in that area.	[宅宅]\n有看到左上角選擇地區的方框嗎？選好想看的地區後，查看右上角的^0000cd魔物分頁^000000，或按^0000cdTab鍵^000000，就會看到那個地區分布最多的魔物名稱和等級。
+say	[Shorty]\nIt would be better to go on an adventure to a place that matches the level of master. ^0000cdIf there is a lot of level difference with monsters, you can't get 100% of the experience^000000. You have to calculate the level difference as well, right?	[宅宅]\n最好去符合主人等級的地方冒險。^0000cd如果跟魔物的等級差太多，就沒辦法拿到100%的經驗值^000000。等級差距也要算進去，對吧？
+say	[Shorty]\n^0000cdDo you see a box where you can select an area^000000 in the upper left? If you select an area you want to check out then you will see it marked with a red box the map with ^0000cdthe name of the main dungeon^000000 written on it.	[宅宅]\n^0000cd有看到左上角可以選擇地區的方框^000000嗎？選好想查看的地區，地圖上就會用紅框標出，並寫上^0000cd主要地城的名稱^000000。
+say	[Shorty]\nThen check the ^0000cdmonster tab in the upper right corner or press the Tab key^000000 to display the level of the dungeon.	[宅宅]\n接著查看^0000cd右上角的魔物分頁，或按Tab鍵^000000，就會顯示地城的等級。
+say	[Shorty]\nSometimes, some dungeons can only be entered through special quests, so you need to gather information as well, alright?	[宅宅]\n有時候，有些地城只能透過特殊任務進入，所以也要多收集情報，知道嗎？
+say	[Shorty]\nWhy don't you try the underground waterway first? The Swordsman Guild is always recruiting, but I heard it's good for beginner adventurers to gain experience.	[宅宅]\n要不要先去地下水道試試？劍士公會一直在招人，聽說很適合新手冒險者累積經驗。
+say	[Shorty]\nThere are a lot of memorial dungeons, nightmare dungeons, illusion dungeons...etc.	[宅宅]\n還有很多副本地城、惡夢地城、幻影地城……等等。
+say	[Shorty]\n^0000cdMemorial Dungeon^000000\nIn addition to the regular dungeons, there are also special dungeons. Usually, they say that it is a special place created by an unknown power in this world.	[宅宅]\n^0000cd副本地城^000000\n除了一般地城之外，還有特殊的地城。聽說通常是這個世界上某種未知力量創造出來的特別地方。
+say	[Shorty]\nA lot of experienced adventurers usually go, but they say there are a few low-level places that can be reached with a little training. Either in Orc Village or Rachel...	[宅宅]\n通常都是經驗豐富的冒險者在去，不過聽說也有幾個稍微修練一下就能去的低等級地方。像是獸人村或拉赫……
+say	[Shorty]\nIt is said to be located in villages and general fields, and there are many places called Dimensional Rifts.	[宅宅]\n據說它們位在村莊和一般原野中，有很多被稱為次元裂縫的地方。
+say	[Shorty]\n^0000cdNightmare Dungeon^000000\nIt is said that it is a dungeon that is much more difficult of a challenge than a normal dungeon. Even the monsters are not like the monsters we know of. When you find the dungeon, if someone suspicious tells you that it will send you to a more difficult place, try it out.	[宅宅]\n^0000cd惡夢地城^000000\n聽說這是比一般地城難上許多的挑戰。連魔物都跟我們熟悉的不一樣。找到地城時，如果有可疑的人說要送你去更困難的地方，就去試試看吧。
+say	[Shorty]\n^0000cdIllusion Dungeon^000000\nNo one knows what kind of dungeon these dungeons are. I guess it's something like a dream or a fantasy. There is a special stone that only comes from here, and everyone says that they aim for the stone and fight for it. They say that the stone can be exchanged for powerful weapons. 	[宅宅]\n^0000cd幻影地城^000000\n沒人知道這些地城到底是什麼樣的地方。我猜大概是夢境或幻想之類的吧。這裡會出一種只有這裡才有的特殊石頭，大家都說是為了那顆石頭在拚命。聽說那顆石頭可以換成強大的武器。
+say	[Shorty]\nSo, what basic info do you want to know?\nRefer to <URL>[guide]<INFO>http://ro.gnjoy.com/guide/systeminfo/,1024,768</INFO></URL> for the Basic.	[宅宅]\n那麼，你想知道什麼基本資訊？\n基本資訊請參考<URL>[指南]<INFO>http://ro.gnjoy.com/guide/systeminfo/,1024,768</INFO></URL>。
+menu	Party	隊伍
+menu	Guilds and Clans	公會與氏族
+menu	Smelt	精煉
+menu	Enchant	附魔
+menu	Family	家族
+menu	Chat	聊天
+say	[Shorty]\nSometimes you would like to be with your friends, if they fight in dungeons, enjoy adventures together, or sometimes just sit and chat.	[宅宅]\n有時候你會想跟朋友在一起，一起在地城戰鬥、一起享受冒險，或只是坐下來聊聊天。
+say	[Shorty]\nIn that case, make a party and do it together.	[宅宅]\n這種時候，就組個隊伍一起行動吧。
+say	[Shorty]\nThe party window can be easily opened and with the ^0000cdAlt+Z keys^000000. When evenly distributing experience for hunting, the difference of ^0000cdlevel between party members^000000 can be equal to or less than 15.	[宅宅]\n按^0000cdAlt+Z鍵^000000就能輕鬆打開隊伍視窗。狩獵經驗值要平均分配的話，^0000cd隊員之間的等級差^000000必須在15以內。
+say	[Shorty]\nIf you click the circle on the left in the chat window at the bottom, you can designate a chat partner, and you can send a message only to party members there, so it's useful.	[宅宅]\n點下方聊天視窗左邊的圓圈，就能指定聊天對象，可以只傳訊息給隊員，很好用喔。
+say	[Shorty]\nSometimes you will want to belong somewhere and feel a bond with someone. In that case, you just need to belong to a ^0000cdguild or clan^000000.	[宅宅]\n有時候你會想要有個歸屬，和別人建立羈絆。這種時候，只要加入^0000cd公會或氏族^000000就行了。
+say	[Shorty]\nThe biggest characteristic of a guild is a battle over a hideout. It is also called a siege.	[宅宅]\n公會最大的特色，就是爭奪據點的戰爭，也叫做攻城戰。
+say	[Shorty]\nYou can enter a guild that has already been formed by invitation, or you can buy Empelium sold at the office to create a guild.	[宅宅]\n你可以受邀加入已經成立的公會，也可以買辦公室販售的華麗金屬來創立公會。
+say	[Shorty]\nIn addition to the sense of belonging, the guild can enjoy various benefits such as the guild's own skills and dedicated warehouse.	[宅宅]\n除了歸屬感之外，公會還能享受公會專屬技能、專用倉庫等各種好處。
+say	[Shorty]\nFor details\nrefer to <URL>[Guild Guide]<INFO>http://ro.gnjoy.com/guide/systeminfo/systemGuild1.asp,1024,768</INFO></URL>	[宅宅]\n詳細內容\n請參考<URL>[公會指南]<INFO>http://ro.gnjoy.com/guide/systeminfo/systemGuild1.asp,1024,768</INFO></URL>
+say	[Shorty]\nIf joining a guild is burdensome, then a ^0000cdclan^000000 would be good. It may be difficult to feel as close to others like in a guild, but the clan also has various benefits.	[宅宅]\n如果加入公會讓你覺得有負擔，那^0000cd氏族^000000也不錯。雖然可能不像公會那樣跟大家那麼親近，但氏族也有各種好處。
+say	[Shorty]\n^0000cdThe building in the lower left corner of Prontera Central Fountain^000000 is the Clan Headquarters, so take a look.	[宅宅]\n^0000cd普隆德拉中央噴水池左下角的建築^000000就是氏族總部，去看看吧。
+say	[Shorty]\nDo you want to make the equipment you have stronger? In that case, you can find the ^0000cdsmelter^000000 in each town.	[宅宅]\n想讓手上的裝備變得更強嗎？這種時候，可以去找各城鎮的^0000cd精煉師^000000。
+say	[Shorty]\nSmelting requires special items and zeny. It depends on the type and level of the equipment.	[宅宅]\n精煉需要特殊道具和Zeny，依裝備的種類和等級而定。
+say	[Shorty]\nOne thing to be aware of is that there is a safe refinement level in smelting, and if you proceed with refining above a certain level, the equipment has a chance to be destroyed. You must have good luck.	[宅宅]\n要注意的是，精煉有安全等級，超過一定等級繼續精煉的話，裝備有可能會損毀。運氣一定要好才行。
+say	[Shorty]\nOh, besides the smelter in each town, I heard that the^0000cd<Item Mall>^000000 offers a higher success chance of smelting.	[宅宅]\n對了，除了各城鎮的精煉師之外，聽說^0000cd<商城>^000000的精煉成功率更高。
+say	[Shorty]\nIf you are curious, go to ^0000cd<cash sales guide>^000000 in each town. They will guide you there.	[宅宅]\n好奇的話，就去找各城鎮的^0000cd<商城販售導覽員>^000000，他們會帶你過去。
+say	[Shorty]\nIf you want to make your equipment stronger or give it a special ability, why not try to ^0000cdenchant^000000 it?	[宅宅]\n想讓裝備變得更強，或賦予它特殊能力的話，要不要試試^0000cd附魔^000000？
+say	[Shorty]\n^0000cd<Malangdo>, <Item Mall>^000000, or ^0000cd<Seyablem> and <Leyablem>^000000 which can be found in major towns, are mainly doing this.	[宅宅]\n主要是^0000cd<綿綿島>、<商城>^000000，或在各大城鎮可以找到的^0000cd<賽亞布倫>和<雷亞布倫>^000000在做這件事。
+say	[Shorty]\nEquipment obtained from a specific dungeon or a specific area can only be ^0000cdenchanted^000000 from in that area.	[宅宅]\n從特定地城或特定地區取得的裝備，只能在那個地區^0000cd附魔^000000。
+say	[Shorty]\nHowever, not all equipment can be enchanted, so you should check the conditions carefully.	[宅宅]\n不過不是所有裝備都能附魔，條件要先看清楚喔。
+say	[Shorty]\nAre you sure you want to be with another person for the rest of your life? Then you can start a ^0000cdfamily^000000.	[宅宅]\n確定想和另一個人共度一生嗎？那就可以組成^0000cd家族^000000。
+say	[Shorty]\n^0000cdYou can marry the person you like^000000, or you can adopt a ^0000cdchild^000000. It is also possible for you to be adopted as the child of another couple.	[宅宅]\n^0000cd你可以和喜歡的人結婚^000000，也可以領養^0000cd孩子^000000，或是被別的夫妻領養成為他們的孩子。
+say	[Shorty]\nThey say that you can gain special marriage skills to use as a family.	[宅宅]\n聽說成為家族後，還能學到特殊的結婚技能。
+say	[Shorty]\nIf you are interested in getting married, go to the Church of Prontera or the Wedding Hall of Lasagna. You will need some supplies before you can marry. The Church of Prontera can only marry humans.	[宅宅]\n如果想結婚，就去普隆德拉大聖堂或羅札納的結婚禮堂。結婚前需要準備一些用品。普隆德拉大聖堂只能為人類舉辦婚禮。
+say	[Shorty]\nAdoption requires a wedded couple's level to be 70 or higher and the child to be adopted is a Novice or a first class.	[宅宅]\n領養的條件是，已婚夫妻的等級都要在70以上，被領養的孩子要是初學者或一轉職業。
+say	[Shorty]\nThe Family Division of the Prontera District Office says that you can purchase items necessary for a wedding or check with family-related matters, so if you need it, go check it out.	[宅宅]\n聽說在普隆德拉區公所的家族課，可以買到婚禮需要的道具，或是辦理家族相關事務，有需要就去看看吧。
+say	[Shorty]\nYou can refer to\n<URL>[Family]<INFO>http://ro.gnjoy.com/guide/systeminfo/systemLovers1.asp,1024,768</INFO></URL> for more details.	[宅宅]\n詳細內容可以參考\n<URL>[家族]<INFO>http://ro.gnjoy.com/guide/systeminfo/systemLovers1.asp,1024,768</INFO></URL>。
+say	[Shorty]\nCan you see the message window at the bottom? You can chat with other people by entering your message there or you can also send other message types there as well.	[宅宅]\n有看到下方的訊息視窗嗎？在那裡輸入訊息就能和其他人聊天，也可以傳送其他種類的訊息。
+say	[Shorty]\nIf you want to chat with a small number of people who are neither party nor guild members, you can open a chat window.	[宅宅]\n如果想和不是隊員也不是公會成員的幾個人聊天，可以開聊天室。
+say	[Shorty]\nYou can simply open the chat window with the ^0000cdAlt+C keys^000000. You can also set the maximum number of participants and and a password.	[宅宅]\n按^0000cdAlt+C鍵^000000就能輕鬆開聊天室，還可以設定人數上限和密碼。
+say	[Shorty]\nAww!!! I'm Shorty! What's my master's name?	[宅宅]\n哇！！！我是宅宅！我主人叫什麼名字？
+menu	Master?	主人？
+say	[Shorty]\nThe first person you meet should be called Master.	[宅宅]\n第一個遇到的人就要叫主人啊。
+menu	Are you talking about a teacher?	你是說老師嗎？
+say	[Shorty]\nYeah. That's it. I'm Galapago Shorty, I'm a good talker.	[宅宅]\n對，就是那樣。我是加拉巴哥宅宅，我很會說話喔。
+say	[Shorty]\nSalty! Salty is my friend. I'm here to meet Salty. So you must take me to Salty.	[宅宅]\n索蒂愛！索蒂愛是我的朋友。我是來見索蒂愛的。所以你一定要帶我去找索蒂愛。
+say	[Shorty]\nWell then, let's go!	[宅宅]\n那麼，出發吧！
+say	[Shorty]\nWhat...? Master...? What? Let's break up? Here? Now? Are you serious?	[宅宅]\n什麼……？主人……？什麼？分手？在這裡？現在？你是認真的嗎？
+say	[Shorty]\nIs there anything you didn't like? Was I not quiet in my bag? Oh, that's what you didn't like, yes... Then there's nothing I can do.	[宅宅]\n有什麼不滿意的嗎？我在包包裡不夠安靜嗎？啊，原來你是不喜歡這個，好吧……那我也沒辦法了。
+say	[Shorty]\nThen you won't take me to ^0000cdSalty^000000? Salty will be grateful of you for taking me there. I'll pay thanks because Salty knows grace.	[宅宅]\n那你不帶我去找^0000cd索蒂愛^000000了嗎？你帶我過去，索蒂愛會很感謝你的。索蒂愛懂得報恩，我也會好好答謝你。
+menu	Let's go our separate ways.	我們就此分道揚鑣吧。
+menu	Let's go together until then.	那就一起走到那時候吧。
+say	[Shorty]\nOkay. Well said, master. Even if I get stuck in the bag, I'll get out of it quickly.	[宅宅]\n好。說得好，主人。就算我卡在包包裡，也會很快爬出來的。
+say	[Shorty]\nLet's help each other a little bit more. Okay?	[宅宅]\n我們再互相幫忙一陣子吧。好嗎？
+say	[Shorty]\nYes. Master has a stone cold heart. Then there is nothing that can be done. I think our relationship ends here.	[宅宅]\n好吧。主人的心真是冷冰冰的。那也沒辦法了。我想我們的緣分就到此為止了。
+say	[Shorty]\nI don't know how it was with you, but I enjoyed our time together.	[宅宅]\n我不知道你覺得怎麼樣，但我很享受和你在一起的時光。
+say	[Shorty]\nStay healthy and I bid you well. I hope master will not forget that Galapago was there.	[宅宅]\n保重身體，祝你一切順利。希望主人不要忘記，曾經有過加拉巴哥的存在。
+say	[Shorty]\nWell then, master, goodbye. Goodbye!	[宅宅]\n那麼，主人，再見了。再見！
+say	^0000ffShe is not paying attention to you because she is explaining something to Oscar.^000007	^0000ff她正在跟奧斯卡解釋事情，沒有注意到你。^000007
+say	^0000ffIt seems like they are focusing on the story of Oscar and Leticia.^000007	^0000ff他們似乎正專心在奧斯卡和雷蒂西亞的談話上。^000007
+say	^0000ffOscar appears to be talking to someone.^000000	^0000ff奧斯卡好像在跟某人說話。^000000
+menu	Quit and step away	不聽了，走開
+menu	Eavesdrop from the side.	在旁邊偷聽。
+say	^0000ffOf course, eavesdropping is a bit like that.^000000	^0000ff雖然偷聽是有點那個啦。^000000
+say	[Oscar]\nSo, is your claim that I happened to find a crack near Lutie and came in and found this garden?	[奧斯卡]\n所以，妳的意思是，妳碰巧在路緹附近發現了裂縫，走進來之後就找到了這座庭園？
+say	[Leticia]\nThat's right!	[雷蒂西亞]\n沒錯！
+say	[Oscar]\nWhy did you do that, Leticia?	[奧斯卡]\n妳為什麼要這麼做，雷蒂西亞？
+say	[Leticia]\nWhy! Doesn't this place look really useful? A nice garden and an unidentifiable mansion! This is perfect, Oscar!	[雷蒂西亞]\n為什麼！你不覺得這個地方真的很有用嗎？漂亮的庭園，還有來路不明的宅邸！這簡直完美啊，奧斯卡！
+say	[Oscar]\nYou don't understand, Leticia. You found a crack, but I'm asking why you called me here without extinguishing it.	[奧斯卡]\n妳沒聽懂，雷蒂西亞。妳發現了裂縫，我是在問妳為什麼不把它消除掉，反而把我叫來這裡。
+say	[Leticia]\nWell... that's right, it would be a waste to destroy it.	[雷蒂西亞]\n這個嘛……就是啊，把它毀掉太可惜了。
+say	[Oscar]\nYou didn't destroy it because it was a waste~ and what?	[奧斯卡]\n因為太可惜所以沒毀掉～然後呢？
+say	[Leticia]\nOscar, you've been wandering around without a proper place to live. No matter how good a person you are, you shouldn't just volunteer like this!	[雷蒂西亞]\n奧斯卡，你一直到處流浪，連個像樣的住處都沒有。就算你人再好，也不能一直這樣做白工啊！
+say	[Oscar]\nHuh?	[奧斯卡]\n嗯？
+say	[Rigel]\nLeticia is begging you to stop acting like a homeless person, buy a decent house, and live like a constellation. It's not good to keep ignoring what others say.	[參宿七]\n雷蒂西亞是在拜託你別再像個流浪漢一樣，買間像樣的房子，過得像個星座該有的樣子。一直把別人的話當耳邊風可不好喔。
+say	[Oscar]\nHomeless..., am I not that bad? Are you looking at me like that, Leticia?	[奧斯卡]\n流浪漢……我沒那麼糟吧？雷蒂西亞，妳是這樣看我的嗎？
+say	[Leticia]\nEven Betelgeuse, who came to this continent a long time ago, already has a decent home of his own! I think it's unreasonable for Oscar to wander around like this without a place to live!	[雷蒂西亞]\n連很久以前就來到這片大陸的貝特爾吉斯都已經有自己像樣的家了！我覺得奧斯卡這樣居無定所地到處流浪實在說不過去！
+say	[Oscar]\nOkay, I understand your intentions. I still have to think about how to handle this in the right way...	[奧斯卡]\n好，我明白妳的用意了。不過我還得想想該怎麼妥善處理這件事……
+say	[Rigel]\nFrom what I've looked at, there are a few unstable dimensional passages, but they don't seem to be very dangerous. Leticia has a point.	[參宿七]\n就我觀察，這裡有幾個不穩定的次元通道，但看起來沒什麼危險。雷蒂西亞說得有道理。
+say	[Rigel]\nI think I and Leticia could find an appropriate use for the unstable dimensional passages. What do you think, Leticia?	[參宿七]\n我想我和雷蒂西亞可以替那些不穩定的次元通道找到合適的用途。妳覺得呢，雷蒂西亞？
+say	[Leticia]\nI agree, Rigel! I think the unstable area near the center of the garden can be stabilized by imposing restrictions in the form of a dungeon. I'll take care of that!	[雷蒂西亞]\n我同意，參宿七！我覺得庭園中央附近的不穩定區域，可以用地城的形式加上限制來穩定下來。那裡就交給我吧！
+say	[Rigel]\nThe flower garden to the north of the garden is unstable and connected to another dimension. I'll do some work there.	[參宿七]\n庭園北邊的花園很不穩定，連接著另一個次元。那邊就由我來處理。
+say	[Oscar]\nWow, I didn't know these two would get along so well. It's not like they planned it in advance or anything, right?	[奧斯卡]\n哇，沒想到你們兩個這麼合得來。該不會是事先串通好的吧？
+say	[Rigel]\nThat's not important, Oscar. Do you feel anything about the central mansion?	[參宿七]\n那不重要，奧斯卡。你對中央的宅邸有什麼感覺嗎？
+say	[Oscar]\nOh, you mean 'that'? I feel it very well.	[奧斯卡]\n喔，你是說「那個」嗎？我感覺得很清楚。
+say	[Rigel]\nIt seems like it's an issue involving ^0000fftime^000000, so I don't think Leticia or me can do anything about it. Oscar, you can do it, right?	[參宿七]\n這似乎是牽涉到^0000ff時間^000000的問題，我和雷蒂西亞應該都無能為力。奧斯卡，你辦得到吧？
+say	[Oscar]\nUgh... that's my responsibility, so it's right for me to go regardless of whether it works or not.	[奧斯卡]\n唉……那是我的責任，不管成不成功，都應該由我去。
+say	[Leticia]\nThen, let's go do some garden maintenance first. There's an adventurer who's eavesdropping nearby, so it would be perfect if we go together!	[雷蒂西亞]\n那我們先去整理庭園吧。附近剛好有個在偷聽的冒險者，一起去的話就太完美了！
+menu	Yes? Me too?	咦？我也要去？
+say	[Leticia]\nYou're saying the obvious. If you've heard the story up to this point, you probably already know what's going on. Don't talk nonsense and just follow me into the garden.	[雷蒂西亞]\n這還用說。都聽到這裡了，你大概也知道是怎麼回事了吧。別說廢話了，跟我進庭園吧。
+say	[Leticia]\nThe flow of time inside that mansion is different from our current time. So, we don't know when Oscar will fully restore the mansion.	[雷蒂西亞]\n那座宅邸裡的時間流動和我們現在的時間不一樣。所以，我們不知道奧斯卡什麼時候才能把宅邸完全修復。
+say	[Leticia]\nBut we can't just bite our fingers. Moreover, from what the spirits who came here say, it seems like there is something else we need to do.	[雷蒂西亞]\n不過我們也不能乾等著。而且，聽來到這裡的精靈們說，似乎還有其他事情要做。
+say	[Leticia]\nAnd I heard that the spirits that originally guarded this space were driven out by their compatriots who became fierce for some reason.	[雷蒂西亞]\n我還聽說，原本守護這個空間的精靈們，被不知為何變得兇暴的同伴趕了出去。
+say	[Leticia]\nPerhaps due to the unstable energy flow, the attributes of nature were twisted and transformed and the spirits became fierce. They were told to rest for a while in the northwest of the garden.	[雷蒂西亞]\n大概是因為能量流動不穩定，自然的屬性被扭曲變質，精靈們才變得兇暴。我已經請牠們先到庭園西北邊休息一陣子了。
+say	[Leticia]\nAccording to their words, it seems that the cause is foreign spirits from the dimension connected to this place, so it would be better to reduce the number of those foreign things.	[雷蒂西亞]\n照牠們的說法，原因似乎是來自和這裡相連的次元的外來精靈，所以最好減少那些外來東西的數量。
+say	[Leticia]\nI'm going to need your help here. I need to gather energy flows to the east and west to create a gate, so let's move.	[雷蒂西亞]\n這裡需要你的幫忙。我得把東邊和西邊的能量流聚集起來做出一道門，我們走吧。
+say	[Leticia]\nNot all exits are activated. Activate both the east and west exits and then come find me.	[雷蒂西亞]\n出口還沒全部啟動。把東邊和西邊的出口都啟動之後再來找我。
+say	[Leticia]\nWe gathered all the spirits that were asking for help around here and concentrated them in the northwest of the central square. They are really noisy.	[雷蒂西亞]\n我們把這附近求助的精靈都集中到中央廣場的西北邊了。牠們真的很吵。
+say	[Leticia]\nThey're probably just waiting for you to arrive. It's up to you whether you help them or not, but it wouldn't be a loss to help the spirits. I recommend going at least once.	[雷蒂西亞]\n牠們大概就在等你過去吧。要不要幫牠們由你決定，不過幫幫精靈也不會吃虧。我建議至少去一次。
+say	[Leticia]\nHave you tried talking to the spirits? There won't be any harm in becoming friends with them.	[雷蒂西亞]\n你跟精靈們說過話了嗎？和牠們做朋友不會有什麼壞處的。
+say	[Leticia]\nOkay, that's enough. It will open a passage to the place where the unholy energy is on the time seal seen there.	[雷蒂西亞]\n好，這樣就夠了。那邊看到的時間封印，會打開一條通往不潔能量所在之處的通道。
+say	[Leticia]\nAre you ready? Then extend your hand forward and keep your eyes on the seal as if you are focusing the power I'm giving you onto the seal.	[雷蒂西亞]\n準備好了嗎？那就把手往前伸，眼睛盯著封印，就像把我給你的力量集中在封印上一樣。
+menu	Reach out hand and watch the seal	伸出手，注視封印
+say	[Leticia]\nNow then, let's open the other one as well. Move to the site opposite this gate.	[雷蒂西亞]\n那麼，另一個也打開吧。移動到這道門對面的地方。
+say	[Leticia]\nIt's simpler than you think, isn't it?. With this, we'll be able to stop strange guys from flooding the garden until Oscar completes the mansion, so it's a relief.	[雷蒂西亞]\n比你想的還簡單吧？這樣一來，在奧斯卡修復好宅邸之前，就能阻止奇怪的傢伙湧進庭園，真是鬆了一口氣。
+say	[Leticia]\nAnd since you've already helped me, from now on you'll have to work with me every day. It's no big deal. Reduce the number of unholy things in the dungeon under the passage created here.	[雷蒂西亞]\n既然你已經幫過我了，從現在起你每天都得跟我一起工作。沒什麼大不了的，就是減少這裡做出來的通道底下那座地城裡不潔東西的數量。
+menu	I think I've heard this before	這話我好像在哪聽過
+say	[Leticia]\nWhy are you muttering? Do you have any complaints?	[雷蒂西亞]\n你在嘀咕什麼？有什麼不滿嗎？
+say	[Leticia]\nI think it's finished. Let's come to the central square for a moment and talk about the next thing.	[雷蒂西亞]\n應該完成了。來中央廣場一下，我們談談下一件事。
+menu	Forgotten memories, Zone 1, 6 o'clock	被遺忘的記憶，1區，6點鐘方向
+menu	Forgotten memories, Zone 1, Center	被遺忘的記憶，1區，中央
+menu	Forgotten memories, Zone 1, 10 o'clock	被遺忘的記憶，1區，10點鐘方向
+menu	Forgotten Memories, Zone 2, 7 o'clock	被遺忘的記憶，2區，7點鐘方向
+menu	Forgotten Memories, Zone 2, 1 o'clock	被遺忘的記憶，2區，1點鐘方向
+menu	Forgotten Memories, Zone 2, 5 o'clock	被遺忘的記憶，2區，5點鐘方向
+say	Would you like to go back to the Garden of Time?	要回到時間庭園嗎？
+menu	Return	返回
+say	[Oscar]\nAh {*}.	[奧斯卡]\n啊，{*}。
+say	[Oscar]\nThis is true. I'm really sorry for unintentionally getting you involved in our work.	[奧斯卡]\n說真的，無意間把你捲進我們的事情裡，真的很抱歉。
+menu	Are you going into the mansion?	你要進宅邸了嗎？
+say	[Oscar]\nI guess that's the way it is. This mansion is a space where multiple timelines are intricately intertwined, so I don't think anyone else can touch it.	[奧斯卡]\n看來只能這樣了。這座宅邸是好幾條時間線錯綜交纏的空間，我想其他人應該碰不得。
+menu	Is there anything I can do to help in the mansion?	在宅邸裡有什麼我能幫忙的嗎？
+say	[Oscar]\n{*} I've worked with you many times, so I'd like to ask you to come with me, but I don't think I can do that this time.	[奧斯卡]\n{*}，我們合作過很多次了，我也很想請你一起來，但這次恐怕不行。
+say	[Oscar]\nIt seems like the speed of time inside this mansion is very different from the outside world. My guess is about... 1/1000? Maybe even more.	[奧斯卡]\n這座宅邸裡的時間流速，似乎和外面的世界差很多。我猜大概是……1000分之1？說不定還更多。
+menu	That means...	意思是……
+say	[Oscar]\nThis means that even if you only spend a few days inside the mansion, years or even decades may pass by in the outside world. It will probably be difficult for a human like {*} to endure it	[奧斯卡]\n意思是，就算在宅邸裡只待幾天，外面的世界可能已經過了好幾年，甚至幾十年。像{*}這樣的人類，大概很難撐得住吧。
+say	[Oscar]\nThere is a high probability that quite a long time will pass by the time the interior of the mansion is cleaned up. It must end quickly...	[奧斯卡]\n等宅邸內部整理完，很可能已經過了相當長的時間。得盡快結束才行……
+say	[Leticia]\nOh, are you going in now?	[雷蒂西亞]\n喔，你現在要進去了嗎？
+say	[Oscar]\nYes, I have to go in. Leticia, I hope you don't cause any trouble and take good care of the garden until I come out after cleaning up the mansion.	[奧斯卡]\n對，我得進去了。雷蒂西亞，在我整理完宅邸出來之前，希望妳別惹麻煩，好好照顧庭園。
+say	[Leticia]\nOh, don't worry about that. I'll make sure you're isolated from the real world.	[雷蒂西亞]\n喔，那個你就別擔心了。我會讓你和現實世界徹底隔絕的。
+say	[Oscar]\nOkay. Then, please take care of me. Oh, and {*}, if you have the time, I would appreciate it if you could help Leticia. She's so lazy...	[奧斯卡]\n好。那就麻煩妳了。對了，{*}，有空的話，能幫幫雷蒂西亞的話我會很感激的。她實在太懶了……
+say	[Leticia]\nI'll take care of the adventurer here, so let's leave it at that and go in.	[雷蒂西亞]\n這裡的冒險者我會照顧好，話就說到這裡，你快進去吧。
+say	[Oscar]\nOkay, I'll finish the work and come out as soon as possible. See you then.	[奧斯卡]\n好，我會盡快把事情辦完出來的。到時見。
+say	[Leticia]\nWell, I'm sure Oscar will take care of it... Don't just stand there and help out with Rigel and my work.	[雷蒂西亞]\n嗯，奧斯卡應該會處理好吧……別光站在那裡，來幫幫參宿七和我的忙。
+say	[Rigel]\nYou're here {*}.\nIt would be very appropriate to be this far away from the mansion without disturbing Oscar, right?	[參宿七]\n你來了，{*}。\n離宅邸這麼遠，就不會打擾到奧斯卡，很恰當吧？
+menu	What are you going to do here?	你們要在這裡做什麼？
+say	[Rigel]\nFrom now on, we will build a prison. A prison to hold very dangerous and unstable prisoners.	[參宿七]\n從現在開始，我們要建一座監獄。一座關押非常危險又不穩定的囚犯的監獄。
+menu	You're making a prison in the flower garden?	你要在花園裡蓋監獄？
+say	[Rigel]\nAnyway, this place will only serve as a passage, and the prison itself is connected to another dimension. I will leave them. I have no intention of ruining the flower garden.	[參宿七]\n反正這裡只會當作通道，監獄本身連接著另一個次元。我會把它們關在那邊。我沒有要破壞花園的意思。
+say	[Rigel]\nWe have created a prison access list a little further north. Only those registered on the list can enter the prison, so let's go and register first.	[參宿七]\n我們在再往北一點的地方設了監獄出入名單。只有登記在名單上的人才能進入監獄，我們先去登記吧。
+say	[Rigel]\nLet's start by looking for the sealing spirit stone I installed a little further north.	[參宿七]\n先去找我設置在再往北一點的封印靈石吧。
+say	[Sealing Spirit Stone]\n^ff0000Unauthenticated user.^000000	[封印靈石]\n^ff0000未認證的使用者。^000000
+say	[Rigel]\nDon't just stare blankly, extend your hand.\nFocus your mind by placing your thumb on the bottom right of the unfolded spirit stone and the rest of your fingers on top. 	[參宿七]\n別在那邊發呆，把手伸出來。\n把大拇指放在展開的靈石右下方，其餘手指放在上方，集中精神。
+menu	Put your hand on the guide.	把手放在指引上。
+say	[Rigel]\nIt looks like it's registered well. Now you've completed the basic preparations to recognize the prison and enter and exit it. For any further questions, please refer to this guide.	[參宿七]\n看來登記得很順利。現在你已經完成了辨識監獄、進出監獄的基本準備。還有其他問題的話，請參考這份指南。
+menu	Who are you going to put in that prison?	你要把誰關進那座監獄？
+say	[Rigel]\n^bb0000Doppelganger.^000000	[參宿七]\n^bb0000分身。^000000
+say	[Rigel]\nWell, you might think it's just a doppelganger and a fuss, but the one you'll be imprisoning here is on a different level than the doppelganger you think of.	[參宿七]\n嗯，你可能會覺得不過是個分身，何必大驚小怪，但你要在這裡關押的，和你所想的分身完全不是同一個層次。
+say	[Rigel]\nIt's the worst kind of being that doesn't just mimic abilities or appearances, but devours the soul of the target being and turns into that being itself.	[參宿七]\n它不只是模仿能力或外表，而是吞噬目標的靈魂，變成那個存在本身，是最惡劣的一種存在。
+menu	Whose image do it take on now?	它現在是誰的樣子？
+say	[Rigel]\nIt's me.	[參宿七]\n是我。
+menu	What does that mean?	這是什麼意思？
+say	[Rigel]\nThis prisoner swallowed me, Rigel, from the 326th dimension and became a being that called itself the Constellation of Life.	[參宿七]\n這個囚犯吞噬了第326次元的我──參宿七，變成了自稱生命星座的存在。
+say	[Rigel]\nWhen I ran to save myself there, it was already too late. I knew as soon as I saw the unconscious person who looked exactly like me. This wasn't me.	[參宿七]\n我趕去那裡救我自己的時候，已經太遲了。一看到那個長得和我一模一樣、失去意識的人，我就知道了。那已經不是我了。
+say	[Rigel]\nAlthough we succeeded in sealing the guy who couldn't use it power properly. It might succeed in breaking the seal someday.	[參宿七]\n雖然我們趁它還無法好好運用力量時成功封印了它，但說不定哪天它會成功破除封印。
+menu	Why don't you take down the criminal yourself?	你為什麼不親自打倒那個罪犯？
+say	[Rigel]\nI don't know what the error is, but the world recognizes it as another constellation of life. If a constellation attacks the same constellation, it violates the rules of the dimension and immediately loses it powers.	[參宿七]\n不知道是哪裡出了錯，世界把它認定為另一個生命星座。星座攻擊同一個星座，就違反了次元的規則，會立刻失去力量。
+say	[Rigel]\nAnd, if by any chance it takes over my existence, then it will be in an irreversible situation.	[參宿七]\n而且，萬一它奪走了我的存在，那就會變成無法挽回的局面了。
+menu	Is there any possibility that the prisoner will take over our bodies?	那個囚犯有沒有可能奪走我們的身體？
+say	[Rigel]\nThis is truly one of the funniest jokes I've heard in hundreds of years.	[參宿七]\n這真是我幾百年來聽過最好笑的笑話之一。
+say	[Rigel]\nWould you ever abandon the immortal body you worked so hard to occupy and return to your mortal body?	[參宿七]\n好不容易才佔據的不朽之軀，它怎麼可能捨棄，回到凡人的身體呢？
+menu	Maybe if your life is threatened.	說不定在性命受到威脅的時候。
+say	[Rigel]\nWell, I don't agree with that opinion at all, but I'll ease your worries. It's surrounded by layers of seals I've placed on it.	[參宿七]\n嗯，我完全不認同這個看法，不過還是讓你安心一點吧。它被我設下的層層封印包圍著。
+say	[Rigel]\nEven if it wanted to take over your and it friends' bodies, it wouldn't be able to exert that kind of power.	[參宿七]\n就算它想奪走你和你同伴的身體，也發揮不出那種力量。
+say	[Rigel]\nIt's a long story. Prison information will be posted separately at the prison entrance, so check it regularly.	[參宿七]\n說來話長。監獄的相關資訊會另外公告在監獄入口，記得定期查看。
+say	[Rigel]\nI look forward to seeing you and your colleagues do a great job here.	[參宿七]\n期待看到你和你的夥伴們在這裡大顯身手。
+say	[Sealing Spirit Stone]\nGuidelines for correct prison management. What would you like to see?	[封印靈石]\n正確的監獄管理指南。你想看什麼？
+menu	Stop viewing	停止查看
+menu	Reissue of the Constellation's protection	重新發放星座的守護
+menu	Information on imprisoned prisoners	被關押囚犯的資訊
+menu	Information on prison entry	監獄入場資訊
+menu	Information on barriers	結界資訊
+menu	Information on traps	陷阱資訊
+menu	Information on sanctuaries	聖域資訊
+menu	Information on the underworld	異界資訊
+menu	Information on dangerous omens	危險徵兆資訊
+menu	Information on the resilience of prisoners	囚犯恢復力資訊
+say	[Sealing Spirit Stone]\nPlease check again whether it is registered in ^ff0000equipment set setting^000000 and whether it is already installed.\n \nEven if you have two or more blessings, the record engraved in the adventurer's ^ff0000soul takes priority^000000, so we recommend that you dispose of any excess blessings at the store.	[封印靈石]\n請再次確認是否已登錄在^ff0000裝備組合設定^000000中，以及是否已經裝備。\n \n即使擁有兩個以上的祝福，也是以銘刻在冒險者^ff0000靈魂中的紀錄為優先^000000，建議把多餘的祝福拿到商店處理掉。
+menu	Reissue	重新發放
+say	[Sealing Spirit Stone]\nBased on the records engraved in the adventurer's soul\nWe have reissued a protection engraved with a barrier ^0000fflevel 1^000000.	[封印靈石]\n根據銘刻在冒險者靈魂中的紀錄，\n已重新發放刻有^0000ff1級^000000結界的守護。
+say	[Sealing Spirit Stone]\nYou have the protection issued in your inventory. Re-issuing it is only possible if you do not have the constellation's protection in your inventory.	[封印靈石]\n你的背包裡已經有發放的守護。只有在背包裡沒有星座的守護時，才能重新發放。
+say	[Prisoner Information Guide]\nBased on this book, on the left is a lava lake where the guards who managed dimensional criminals are imprisoned. On the right is the Hall of Life where dimensional managers are imprisoned.\n \nThe guards were originally meant to monitor dimensional criminals, but at some point, they showed an intention to protect the dimensional criminals.	[囚犯資訊指南]\n根據這本書，左邊是關押過去管理次元罪犯的守衛們的熔岩湖，右邊則是關押次元管理者的生命殿堂。\n \n守衛們原本是負責監視次元罪犯的，但不知從何時起，他們表現出想保護次元罪犯的意圖。
+say	[Prisoner Information Guide]\nAccordingly, the Constellation of Life imprisoned the 4 divine prisoners, who were guards, in a dimension completely separate from the dimensional criminals.\n \nThe main prisoner, a dimensional criminal, is a doppelganger-type monster who stole the appearance and abilities of the 326th dimension's constellation of life. Currently, its level of danger has never been measured, so it is not recorded.	[囚犯資訊指南]\n因此，生命星座把身為守衛的4名神獸囚犯，關進了和次元罪犯完全隔開的次元。\n \n主要囚犯次元罪犯，是奪走了第326次元生命星座外表和能力的分身型魔物。目前從未測量過它的危險程度，所以沒有紀錄。
+say	[Prisoner Information Guide]\nOne thing is certain: the dimensional criminals have hijacked the bodies and powers of the dimensional life constellations.\n \nDue to this series of events, not only the Constellation of Life but also the 4 Divine Beasts are vacant in the 326th dimension. Therefore, the user must manage this prison with two main goals.	[囚犯資訊指南]\n可以確定的是，次元罪犯奪取了次元生命星座的身體和力量。\n \n由於這一連串事件，第326次元不只生命星座，連4神獸的位置也都空了下來。因此，使用者必須以兩個主要目標來管理這座監獄。
+say	-First-\nYou must attack dimension criminals periodically to prevent them from hoarding power.\n \nEven now, it is accumulating vast amounts of life energy, which could pose a serious danger to the dimensional world.	-第一-\n必須定期攻擊次元罪犯，阻止它累積力量。\n \n即使是現在，它也在累積龐大的生命能量，可能會對次元世界造成嚴重的危險。
+say	-Second-\nThe level of power that dimensional criminals exert must be measured and recorded.\n \nRelatedly, when entering a prison, you can equip yourself with the protection touched by the constellation and measure and record the level of risk based on the level of the barrier attached to it.	-第二-\n必須測量並記錄次元罪犯發揮的力量等級。\n \n與此相關，進入監獄時，可以裝備星座加持過的守護，依附在上面的結界等級來測量並記錄危險程度。
+say	-Third-\nIt may be of lesser importance, but it is necessary to visit the jailers' prisons periodically to weaken their power.\n \nThe currently imprisoned guards are a dangerous force potentially sympathizing with the escape of dimensional criminals. Periodically suppress them by force and confiscate the prison keys they are managing/producing.	-第三-\n雖然重要性較低，但也必須定期造訪獄卒們的監獄，削弱他們的力量。\n \n目前被關押的守衛，是可能協助次元罪犯逃獄的危險勢力。請定期以武力壓制他們，並沒收他們管理／製作的監獄鑰匙。
+say	[Prisoner Information Guide]\nThis is information about prisoners held in prison. Do you need any additional information?	[囚犯資訊指南]\n以上是關於被關押在監獄中的囚犯資訊。還需要其他資訊嗎？
+say	[Access information information]\nThe prison is divided into an area where the guards are confined and an area where the dimension criminals are confined.\n \nFirst, you can enter the lava lake where the guards are imprisoned once a day. There is no additional seal, so as long as you stick to the once a day time, there will be no particular restrictions on entry.	[入場資訊指南]\n監獄分為關押守衛的區域，和關押次元罪犯的區域。\n \n首先，關押守衛的熔岩湖每天可以進入一次。沒有額外的封印，只要遵守一天一次的限制，入場就沒有特別的限制。
+say	[Access information information]\nThe Hall of Life where dimensional criminals are imprisoned\nOnly accessible while holding {*}.\n \nRemember that, with the exception of the one-hour dungeon time limit, you can enter as many times as you want as long as you have the key.	[入場資訊指南]\n關押次元罪犯的生命殿堂，\n只有持有{*}時才能進入。\n \n請記住，除了地城1小時的時間限制之外，只要有鑰匙，想進幾次都可以。
+say	[Access information information]\nHowever, if you receive the reward once, you will not be able to receive the reward again in the Hall of Life for ^ff0000one week.^000000 Of course, even in that case, entry is free.\n \nDo you need any additional information?	[入場資訊指南]\n不過，領過一次獎勵後，^ff0000一週^000000內就無法再在生命殿堂領取獎勵。當然，即使如此，還是可以自由入場。\n \n還需要其他資訊嗎？
+say	[Barrier information information]\nThe power of dimensional criminals is sealed by a barrier tightly bound by Rigel, the constellation of life.\n \nTherefore, when you enter to manage the prison, the first dimensional criminal you encounter is the barrier adjusted so that only the lowest level of strength is exerted.	[結界資訊指南]\n次元罪犯的力量，被生命星座參宿七以結界牢牢封住。\n \n因此，進入監獄管理時，最先遇到的次元罪犯，是被結界調整到只能發揮最低等級力量的狀態。
+say	[Barrier information information]\nHowever, if you apply appropriate corrections to the dimensional criminal and make him submit, you will either receive appropriate ^ff0000compensation,^000000, or delay the reward and get a chance to unlock the next ^ff0000barrier ^000000level.	[結界資訊指南]\n不過，只要對次元罪犯施以適當的懲戒、讓它屈服，就可以領取相應的^ff0000報酬，^000000，或是延後領取獎勵，換取解開下一個^ff0000結界^000000等級的機會。
+say	[Barrier information information]\nIf you want a higher reward level, remember that it is advantageous to level up quickly by clearing barriers rather than selecting rewards.	[結界資訊指南]\n如果想要更高的獎勵等級，請記住，與其選擇領取獎勵，不如快速破除結界提升等級比較有利。
+say	[Barrier information information]\nHowever, it is not advantageous to simply raise the level of the barrier.\n \nIf you fail to correct a dimensional criminal, the level of barrier you can handle will be lowered by 1 level the next time you enter prison.^000000	[結界資訊指南]\n不過，一味提高結界等級也不一定有利。\n \n如果懲戒次元罪犯失敗，下次進入監獄時，你能應付的結界等級會降低1級。^000000
+say	[Barrier information information]\nI recommend that you do not pay undue attention to barriers that you cannot handle and that you strive for stable correction.\n \nDo you need any additional information?	[結界資訊指南]\n建議不要過度執著於應付不來的結界，努力穩定地進行懲戒。\n \n還需要其他資訊嗎？
+say	[Trap Information Guide]\nThe dimensional criminal used his power to cause time-moving traps to appear in his space to prevent outside intruders.\n \nThe danger of this trap varies depending on the level of the barrier, and its destructive power becomes more powerful the further away you are from the center of the prison.	[陷阱資訊指南]\n次元罪犯用自己的力量，在自己的空間裡製造出時間移動陷阱，防止外來入侵者。\n \n這種陷阱的危險程度依結界等級而異，離監獄中心越遠，破壞力就越強。
+say	[Trap Information Guide]\nAdditionally, ^ff0000each time you or an ally is damaged by a trap, the Warp Criminal's attack power will become more powerful.^000000	[陷阱資訊指南]\n此外，^ff0000你或同伴每被陷阱傷害一次，次元罪犯的攻擊力就會變得更強。^000000
+say	[Trap Information Guide]\nIf the prison is full of traps, you can reset the traps using the other side of the world. Please refer to the information on the other side of the world for this part.\n \nDo you need any additional information?	[陷阱資訊指南]\n如果監獄裡布滿了陷阱，可以利用異界來重置陷阱。這部分請參考異界的資訊。\n \n還需要其他資訊嗎？
+say	[Sanctuary Information Guide]\nDimensional criminals can periodically establish a sanctuary around themselves that makes them immune to physical and magical attacks.\n \nThis appears to be a duplicate of an ability available to high-ranking constellations and cannot be disarmed by any means.	[聖域資訊指南]\n次元罪犯會定期在自己周圍展開聖域，讓自己免疫物理和魔法攻擊。\n \n這似乎是複製了高階星座才能使用的能力，無論用什麼方法都無法解除。
+say	[Sanctuary Information Guide]\nHowever, if you pull a dimensional criminal who has declared sanctuary out of the sanctuary, the sanctuary will be canceled. If the dimensional criminal uses the sanctuary to go on a rampage, pull him out of the sanctuary.\n \nDo you need any additional information?	[聖域資訊指南]\n不過，只要把展開聖域的次元罪犯拉出聖域，聖域就會解除。如果次元罪犯靠著聖域橫行霸道，就把它拉出聖域吧。\n \n還需要其他資訊嗎？
+say	[Information Guide to the Secret World]\nWhen the number of traps in the prison exceeds a certain number, a portal to the other world will be created on the north side of the prison.\n \nIn the underworld, there are imperfect illusions of dimensional criminals, and those illusions are imperfectly connected to the dimensional criminals.	[異界資訊指南]\n當監獄裡的陷阱數量超過一定數目，監獄北側就會出現通往異界的傳送門。\n \n異界裡有次元罪犯不完整的幻影，這些幻影和次元罪犯之間有著不完整的連結。
+say	[Information Guide to the Secret World]\nThe moment all the illusions of the other world are defeated, the dimensional criminals of the original world will receive a strong blow and fall into a groggy state for a certain period of time.\n \nAt this moment, traps within the prison are reset, all attack power built up by the warp criminal is returned to its original state, and all defenses of the warp criminal are drastically lowered for a brief period of time.	[異界資訊指南]\n打倒異界所有幻影的瞬間，原本世界的次元罪犯會受到重創，在一段時間內陷入暈眩狀態。\n \n此時，監獄內的陷阱會重置，次元罪犯累積的攻擊力也會全部恢復原狀，並且在短時間內，次元罪犯的防禦會大幅降低。
+say	[Information Guide to the Secret World]\nHowever, the portal to the underworld should not be used by too many people.\n \nThis is because each time a person passes through the portal, the dimensional criminal's recovery per second increases by a certain amount, and if this number overlaps, he or she can recover health in an instant.	[異界資訊指南]\n不過，通往異界的傳送門不能讓太多人使用。\n \n因為每有一個人通過傳送門，次元罪犯的每秒恢復量就會增加一定數值，如果疊加起來，它可能會在一瞬間回滿體力。
+say	[Information Guide to the Secret World]\nRemember that in order to kill the illusions of the other world, it is advisable to have a small number of party members with strong attack power and mobility.\n \nDo you need any additional information?	[異界資訊指南]\n請記住，要擊殺異界的幻影，最好由少數攻擊力和機動力強的隊員負責。\n \n還需要其他資訊嗎？
+say	[Guide to dangerous omens]\nIf you see any unusual effects on the ground while correcting dimensional criminals, quickly leave the area.\n \nThis effect is a precursor to the dimensional offender's widespread and powerful influence.	[危險徵兆指南]\n懲戒次元罪犯時，如果看到地面出現異常的效果，請迅速離開該區域。\n \n這個效果是次元罪犯發動大範圍強力影響的前兆。
+say	[Guide to dangerous omens]\nThe influence of a dimensional criminal can result in confinement effects, serious lacerations and frostbite, and sometimes even death.\n \nDo not take your eyes off the ground even for a moment and be alert in all directions.\n \nDo you need any additional information?	[危險徵兆指南]\n次元罪犯的影響可能造成禁錮效果、嚴重撕裂傷和凍傷，有時甚至會致死。\n \n一刻也不要把視線從地面移開，隨時警戒四面八方。\n \n還需要其他資訊嗎？
+say	[Recovery information information]\nDimensional criminals have the ability to regenerate health in real time. Therefore, normal correction may not be possible unless a blow exceeds this recovery ability.\n \nThe moment the inner world is purified, the recovery rate decreases sharply during the time the dimensional criminal is in a groggy state.	[恢復力資訊指南]\n次元罪犯擁有即時恢復體力的能力。因此，除非攻擊超過它的恢復能力，否則可能無法正常懲戒。\n \n淨化異界的瞬間，在次元罪犯陷入暈眩狀態的期間，恢復速度會大幅下降。
+say	[Recovery information information]\nHowever, do not forget that ^ff0000recovery also increases in proportion to the number of people who use the portal^000000 to purify the Underworld.\nIf too many portal users occur, normal correction may fail due to a rapid increase in resilience.\n \nDo you need any additional information?	[恢復力資訊指南]\n不過，別忘了^ff0000使用傳送門淨化異界的人數越多，恢復力也會等比例增加^000000。\n傳送門使用者太多的話，恢復力會急遽上升，可能導致懲戒失敗。\n \n還需要其他資訊嗎？
+say	^ff0000It seems that there are too many types and weights of items. Please organize your inventory.^000000	^ff0000道具的種類和重量似乎太多了。請整理一下背包。^000000
+say	^0000ffPlease organize a party of at least one person and proceed.^000000	^0000ff請組成至少1人的隊伍再繼續。^000000
+say	[Terremotus]\n^777700Oh, the adventurer Leticia sent has finally arrived.	[泰雷莫圖斯]\n^777700喔，雷蒂西亞派來的冒險者總算到了。
+say	[Ardor]\n^aa0000Adventurer! Are you willing to fight? We don't need a weakling!	[阿爾多雷]\n^aa0000冒險者！你有戰鬥的覺悟嗎？我們不需要弱者！
+say	[Diluvio]\n^0000ffArdor! Have you forgotten what Leticia told you to be at least polite?	[迪盧比奧]\n^0000ff阿爾多雷！你忘了雷蒂西亞叫你至少要有禮貌嗎？
+say	[Procella]\n^00cc00Diluvio is right. It would be good to show some courtesy to the humans who come to help us.	[普羅賽拉]\n^00cc00迪盧比奧說得對。對來幫助我們的人類，展現一點禮貌比較好。
+menu	I'm fine, please tell me what to do	我沒關係，請告訴我該做什麼
+say	[Serpens]\n^aa00aaWe are ancient spirits from a world connected to this garden. It is an instinct engraved in our spirit bodies to help each natural element remain harmonious.	[塞爾彭斯]\n^aa00aa我們是來自與這座庭園相連的世界的古老精靈。幫助各種自然元素保持調和，是刻在我們靈體裡的本能。
+say	[Serpens]\n^aa00aaHowever, after being swept away by a strange dimensional storm, the elements of the world connected to this garden began to run wild, and eventually began to turn into spirits.	[塞爾彭斯]\n^aa00aa然而，被一場奇怪的次元風暴席捲之後，與這座庭園相連的世界裡的元素開始失控，最後開始化為精靈。
+say	[Terremotus]\n^777700If the elements continue to become elementals, eventually the material world that makes up this world will collapse. That must be prevented.	[泰雷莫圖斯]\n^777700如果元素繼續變成精靈，構成這個世界的物質界終將崩壞。一定要阻止這件事。
+say	[Diluvio]\n^0000ffAdventurer, you must no longer allow the elements to turn into spirits. Use your power to send them back to nature.	[迪盧比奧]\n^0000ff冒險者，你不能再讓元素化為精靈了。用你的力量把它們送回大自然吧。
+say	[Terremotus]\n^777700This is not an act of destroying nature. It is a matter of returning the disappearing elements that have been transformed into spirits back to their original positions. Will you listen to our request?	[泰雷莫圖斯]\n^777700這不是破壞自然的行為，而是讓化為精靈、逐漸消失的元素回到原本的位置。你願意聽我們的請求嗎？
+menu	I will.	我願意。
+say	[Ardor]\n^aa0000You're a good communicator! Okay then, I'll tell you what to do every day!^000000	[阿爾多雷]\n^aa0000你很好溝通嘛！好，那我每天告訴你該做什麼！^000000
+say	[Ardor]\n^aa0000Let's place the sacred items prepared by the constellations across from us. In human language, it's called a vending machine.^000000	[阿爾多雷]\n^aa0000我們把星座們準備的神聖物品放在對面。用人類的話來說，叫做販賣機。^000000
+say	[Ardor]\n^aa0000The reward for helping us and the constellations' work here will be received through that sacred item.^000000	[阿爾多雷]\n^aa0000幫助我們和星座們在這裡工作的報酬，就透過那個神聖物品來領取。^000000
+say	I am unable to communicate with spirits because I have too many items or weights.	道具數量或重量太多，無法和精靈溝通。
+say	^ff0000Today's request has already been received. You can't receive any more.^000000	^ff0000今天的委託已經接過了。無法再接了。^000000
+say	^0000ffThere are still uncompleted quests. You cannot receive additional requests or reset until all requests are completed at the {*}.^000000	^0000ff還有未完成的任務。在{*}完成所有委託之前，無法接受額外委託或重置。^000000
+say	[Diluvio]\nMy goal is to return the water spirits, who are gradually materializing within forgotten memories, back to their elements. I would like your help.	[迪盧比奧]\n我的目標是讓在被遺忘的記憶中逐漸實體化的水精靈回歸元素。希望你能幫忙。
+menu	I will help you next time.	下次再幫你。
+menu	I will help you	我來幫你
+say	[Diluvio]\nThis is a list of requests for you. Thank you very much.	[迪盧比奧]\n這是給你的委託清單。非常感謝。
+say	[Terremotus]\nThe elements of the earth must remain in their elemental state. If they continue to become elementals, eventually there will not be a single ounce of dirt left. Will you help me?	[泰雷莫圖斯]\n大地的元素必須維持元素的狀態。如果它們繼續變成精靈，最後連一點泥土都不會剩下。你願意幫我嗎？
+say	[Terremotus]\nThat's all I ask of you today. Take your time and take a look.	[泰雷莫圖斯]\n今天我只拜託你這些。慢慢來，仔細看看吧。
+say	[Serpens]\nI can't stand to see healthy elements becoming corrupted as I can't turn them into spirits. I need your power to prevent them from falling into anger and becoming polluted.	[塞爾彭斯]\n我無法把它們變成精靈，看著健康的元素逐漸墮落，我實在受不了。我需要你的力量，阻止它們陷入憤怒、受到污染。
+say	[Serpens]\nI'm sorry to ask you this kind of favor again today. Thank you very much.	[塞爾彭斯]\n很抱歉今天又要拜託你這種事。非常感謝。
+say	[Procella]\nWind means the source of life, the atmosphere. If the elements of wind continue to turn into spirits, all living things in this dimension will eventually die. I need someone's help.	[普羅賽拉]\n風代表生命的泉源──大氣。如果風的元素繼續化為精靈，這個次元的所有生物終將死去。我需要別人的幫助。
+say	[Procella]\nI'm glad there is someone who can solve this problem. Please solve my request well.	[普羅賽拉]\n很高興有人能解決這個問題。請好好完成我的委託。
+say	[Ardor]\nFlame that has become a spirit and moves and thinks on its own is dangerous in itself. Don't you think it's too dangerous to just sit there like this? I don't ask you any favors. Follow my instructions.	[阿爾多雷]\n化為精靈、會自己行動思考的火焰，本身就很危險。你不覺得就這樣放著太危險了嗎？我不是在拜託你。照我的指示去做。
+say	[Ardor]\nIt's something you have to do. You'd better do it as quickly as possible.	[阿爾多雷]\n這是你非做不可的事。最好盡快完成。
+say	I cannot communicate with the barrier because I have too many types or weights of items.	道具的種類或重量太多，無法和結界溝通。
+say	[Spirit Complaint Terminal]\nConversation between spirits and humans. Seamless communication. We will listen to the voices of our customers. This is Kiosk 5000, a comprehensive information terminal that processes spirit complaints and compensation at the same time. How can we help you?	[精靈申訴終端機]\n精靈與人類的對話，無障礙的溝通。我們會傾聽顧客的心聲。這裡是同時處理精靈申訴與補償的綜合資訊終端機Kiosk 5000。有什麼可以為您服務的嗎？
+menu	Exit menu	離開選單
+menu	Spirit complaint processing	處理精靈申訴
+say	[Spirit Complaint Terminal]\nGoodbye.	[精靈申訴終端機]\n再見。
+say	[Spirit Complaint Terminal]\nWe will automatically process all completed spirit requests that you have.	[精靈申訴終端機]\n我們會自動處理您持有的所有已完成精靈委託。
+say	[Spirit Complaint Terminal]	[精靈申訴終端機]
+say	It appears that no special complaints have been handled. If you have handled a complaint related to spirits, please come back at any time. Thank you.	看來沒有處理過任何特別的申訴。如果處理了與精靈有關的申訴，歡迎隨時再來。謝謝。
+say	------------\nThe above {*} complaints have been processed.	------------\n以上{*}件申訴已處理完畢。
+say	^0000ff{*} Completed^000000 - Compensation paid.	^0000ff{*}已完成^000000－已支付補償。
+say	I cannot communicate with the barrier because I have too many types or weights of objects.	道具的種類或重量太多，無法和結界溝通。
+menu	Energy transaction by attribute	屬性能量交易
+menu	Energy transaction by season	季節能量交易
+menu	Various consumable transaction	各種消耗品交易
+menu	Purchase Circulation of Life Accessories	購買生命循環飾品
+menu	Purchase Divine Beast's Cloak	購買神獸披風
+menu	Upgrade Divine Beast's Cloak	強化神獸披風
+menu	We carefully enchant the equipment obtained from the Lake of Fire. Is there a menu you would like?	我們會用心為從火焰湖取得的裝備附魔。有想要的選單嗎？
+menu	Divine Beast's Cloak - Spring	神獸披風－春
+menu	Divine Beast's Cloak - Summer	神獸披風－夏
+menu	Divine Beast's Cloak - Fall	神獸披風－秋
+menu	Divine Beast's Cloak - Winter	神獸披風－冬
+menu	We put great effort into enchanting circulating equipment. Is there a menu you would like?	我們會盡心為循環裝備附魔。有想要的選單嗎？
+menu	Circle of Life Accessories	生命循環飾品
+menu	Circle of Life-Spring	生命循環－春
+menu	Circle of Life-Summer	生命循環－夏
+menu	Circle of Life-Autumn	生命循環－秋
+menu	Circle of Life-Winter	生命循環－冬
+menu	Tool Dealer	道具商人
+menu	Storage 1 (100z)	倉庫1（100z）
+menu	Use savepoint service	使用儲存點服務
+say	[Viorel]\nWhy are you here?\nShouldn't you be at ^005DFFJeyna^000000's house?	[費爾萊]\n你怎麼會在這裡？\n你不是應該在^005DFF潔娜^000000家嗎？
+say	[Viorel]\nI don't know what's going on, but the way I remember it you were supposed to be qualified to research ^FF4800Homunculus^000000.	[費爾萊]\n我不知道發生了什麼事，但我記得你應該是有資格研究^FF4800生命體^000000的。
+say	[Viorel]\nWhatever the reason, you're not able to continue the research on ^FF4800Homunculus^000000.\nCome back after you become a ^005DFFGenetic^000000 and have obtained a ^0000FFBioethics^000000.	[費爾萊]\n不管是什麼原因，你都無法繼續進行^FF4800生命體^000000的研究了。\n等你成為^005DFF基因學者^000000並學會^0000FF生命倫理^000000之後再來吧。
+say	[Viorel]\nWait, that embryo you have seems a little strange.	[費爾萊]\n等等，你身上那個艾普理歐好像有點奇怪。
+say	[Viorel]\nUnless you have a job researching ^FF4800Homunculus^000000....\nIt will be of no help to you what so ever.	[費爾萊]\n除非你的職業能研究^FF4800生命體^000000……\n否則它對你一點幫助也沒有。
+say	[Viorel]\nI'm in charge of managing ^0000FFStrange Embryo^000000 so I'll take care of that for you.\nNo offense, and I'm not doing anything bad here.	[費爾萊]\n^0000FF神奇的艾普理歐^000000是由我負責管理的，我來幫你處理吧。\n別誤會，我不是在做什麼壞事。
+say	[Viorel]\nWeather's great.	[費爾萊]\n天氣真好。
+say	[Viorel]\nReady to go to my house?	[費爾萊]\n準備好去我家了嗎？
+menu	Go to ^005DFFViorel^000000's house.	前往^005DFF費爾萊^000000的家。
+menu	Don't go.	不去。
+say	[Viorel]\nGood choice.\nNow, close your eyes for a second...	[費爾萊]\n好選擇。\n來，閉上眼睛一下……
+say	[Viorel]\nCome back when you're ready.\nYou must come with the ^FF4800Homunculus^000000.	[費爾萊]\n準備好了再來吧。\n一定要帶著^FF4800生命體^000000一起來。
+say	[Viorel]\nNow, ready to go to ^005DFFJeyna^000000?	[費爾萊]\n那麼，準備好去找^005DFF潔娜^000000了嗎？
+menu	Go to ^005DFFJeyna^000000's room.	前往^005DFF潔娜^000000的房間。
+say	[Viorel]\nI used to be a merchant once, just like you.\nI'm researching on ^FF4800Homunculus^000000.	[費爾萊]\n我以前也跟你一樣是個商人。\n現在在研究^FF4800生命體^000000。
+say	[Viorel]\nIf you're interested in ^FF4800Homunculus^000000, become an ^005DFFAlchemist^000000 or a ^005DFFCreator^000000.	[費爾萊]\n如果你對^FF4800生命體^000000有興趣，就成為^005DFF鍊金術師^000000或^005DFF創造者^000000吧。
+say	[Viorel]\nI've spent lots of time and energy on Homunculus.\nIf you feel like you're at a dead end, come back next time with a ^FF4800Homunculus^000000.	[費爾萊]\n我在生命體上花了很多時間和心力。\n如果你覺得走進了死胡同，下次就帶著^FF4800生命體^000000再來吧。
+say	[Viorel]\nOh. Of course you need to have the suitable potentials. You could probably prove yourself once you become a ^FF4800Genetic^000000.	[費爾萊]\n喔，當然，你得具備相應的潛力才行。等你成為^FF4800基因學者^000000，大概就能證明自己了。
+say	[Viorel]\nOh, great~!\nYou have a ^FF4800Homunculus^000000.\nWith passion invested in its research we can make them better.	[費爾萊]\n喔，太好了～！\n你有^FF4800生命體^000000。\n只要對研究投入熱情，我們就能讓牠們變得更好。
+say	[Viorel]\nI must speak to you in private. Would you mind going to my house with me?	[費爾萊]\n我有事要私下跟你談。介意跟我一起去我家嗎？
+menu	Go to ^005DFFViorel^000000's home.	前往^005DFF費爾萊^000000的家。
+say	[Viorel]\nIf you feel like you're at a dead end, come back next time with a ^FF4800Homunculus^000000.	[費爾萊]\n如果你覺得走進了死胡同，下次就帶著^FF4800生命體^000000再來吧。
+say	[Viorel]\nHello again.\nPerhaps you may be interested\nin the newly created ^FF4800Homunculus^000000,\nborn from the new ^006400Homunculus Mutation System^000000?	[費爾萊]\n又見面了。\n你會不會對透過新的^006400生命體突變系統^000000\n誕生的全新^FF4800生命體^000000\n有興趣呢？
+menu	Nope. Good bye.	不了。再見。
+menu	Please, I'm busy.	拜託，我很忙。
+menu	That's exactly what I wanted to hear.	這正是我想聽的。
+menu	Why are you always standing there?	你為什麼老是站在那裡？
+say	[Viorel]\nOkay.\nGood seeing you.\nGood bye then~!	[費爾萊]\n好吧。\n很高興見到你。\n那就再見囉～！
+say	[Viorel]\n!!!!\nI... I see.\nI thought you were here to see me.	[費爾萊]\n！！！！\n我……我知道了。\n我還以為你是來找我的。
+say	[Viorel]\nJust as I thought.\nLet's have a look at the notes my dear friend Jeyna left.	[費爾萊]\n果然不出我所料。\n我們來看看我親愛的朋友潔娜留下的筆記吧。
+say	[Viorel]\nHmm.\nWell, that's all there is to it.\nIt's up to you to find out more.	[費爾萊]\n嗯。\n好吧，大概就是這樣。\n想知道更多，就靠你自己去發掘了。
+say	[Viorel]\nNo, I do not stand here every day.\nBut why do YOU stand there every day?	[費爾萊]\n不，我沒有每天站在這裡。\n倒是你為什麼每天都站在那裡？
+say	[Viorel]\nWhat?\nNo, the way I see it\nyou seem to be here every time I'm here.	[費爾萊]\n什麼？\n不，在我看來，\n好像每次我在這裡的時候你也都在。
+say	[Viorel]\nHmm, you seem to have a special bond with your ^FF4800Homunculus^000000.	[費爾萊]\n嗯，你和你的^FF4800生命體^000000之間似乎有特別的羈絆。
+say	[Viorel]\nCome back to me when that ^FF4800Homunculus^000000 reaches ^0000FFlevel 99^000000.	[費爾萊]\n等那隻^FF4800生命體^000000達到^0000FF99級^000000再來找我吧。
+say	[Viorel]\nYou do not yet possess an evolved ^FF4800Homunculus^000000...\nAs you may well know about evolution:	[費爾萊]\n你還沒有進化過的^FF4800生命體^000000……\n關於進化，你應該很清楚吧：
+say	[Viorel]\nUsing the ^0000FFStone of Sage^000000 when intimacy level is above ^006400Intimate^000000, the ^FF4800Homunculus^000000 goes through ^006400Evolution^000000.	[費爾萊]\n在親密度達到^006400親密^000000以上時使用^0000FF賢者之石^000000，^FF4800生命體^000000就會^006400進化^000000。
+say	[Viorel]\n^FF4800Homunculus^000000 research requires a lot of time and funding.\nHowever, I believe passion is the most important factor.	[費爾萊]\n^FF4800生命體^000000的研究需要大量的時間和資金。\n不過我相信，熱情才是最重要的。
+say	[Viorel]\nSo long~!	[費爾萊]\n再會了～！
+say	[Viorel]\nYou see, ^006400Alchemists^000000 have an inquisitive nature.\nPeople like me, especially, even think of creating life itself.	[費爾萊]\n你也知道，^006400鍊金術師^000000天生就充滿好奇心。\n特別是像我這種人，甚至會想創造生命本身。
+say	[Viorel]\nYou'd have to research ^FF4800Homunculus^000000 to understand.\nNow, if you'll excuse me~!	[費爾萊]\n要了解這些，你得研究^FF4800生命體^000000才行。\n那麼，我先失陪了～！
+say	[Viorel]\nWhat, is it so strange to see an Alchemist in their own lab?\nHow so?	[費爾萊]\n怎麼，看到鍊金術師待在自己的研究室很奇怪嗎？\n哪裡奇怪了？
+say	[Viorel]\nHuh?\nWhere's the ^FF4800Homunculus^000000 you used to have?\nPerhaps I've mistaken it for something else...	[費爾萊]\n咦？\n你以前帶著的那隻^FF4800生命體^000000呢？\n難道是我認錯了……
+say	[Viorel]\n.......\n \n(Seems to be thinking about something.)	[費爾萊]\n……\n \n（似乎在思考著什麼。）
+say	[Viorel]\nHa ha~\nI think I've mistaken you for someone else.\nIf you'll excuse me.	[費爾萊]\n哈哈～\n我好像把你認成別人了。\n失陪了。
+say	[Viorel]\nGood.\nI see that you mean business.	[費爾萊]\n很好。\n看來你是認真的。
+say	[Viorel]\nMaybe you'll agree.\nCurrently, your ^FF4800Homunculus^000000 is not in its perfect state.	[費爾萊]\n你或許也同意吧。\n你的^FF4800生命體^000000目前還不是處在完美的狀態。
+say	[Viorel]\nThese days, studies on the growth of the ^FF4800Homunculus^000000 are actively taking place.\nBut, I do believe that I have found something special.	[費爾萊]\n最近關於^FF4800生命體^000000成長的研究非常熱絡。\n不過，我相信我發現了一些特別的東西。
+say	[Viorel]\nIn order to break the current limitations of the ^FF4800Homunculus^000000, mutations need to happen.	[費爾萊]\n要突破^FF4800生命體^000000目前的極限，就必須讓牠突變。
+menu	Like, biological experiments...?!	像是……生物實驗嗎……？！
+menu	Well, yeah, naturally.	嗯，對啊，理所當然。
+menu	I don't want to hurt my Homunculus!	我不想傷害我的生命體！
+say	[Viorel]\nDon't look so surprised.\nEthics in biology are kind of blurry right now, right?\nI mean...	[費爾萊]\n別那麼驚訝。\n現在生物學的倫理界線本來就有點模糊，對吧？\n我是說……
+say	[Viorel]\nIt's my duty to study the true potential of the ^FF4800Homunculus^000000.	[費爾萊]\n研究^FF4800生命體^000000真正的潛力是我的使命。
+say	[Viorel]\nSo far, Homunculus haven't demonstrated their full potential, but I know that I am close to a breakthrough.	[費爾萊]\n到目前為止，生命體還沒發揮出全部的潛力，但我知道我就快要突破了。
+say	[Viorel]\nYes.\nI'm glad you're not upset.\nMutation,\na word that sparks evil in the minds of the ordinary,\nwhich made my research very difficult to proceed with.	[費爾萊]\n是啊。\n很高興你沒有反感。\n突變，\n這個詞會讓一般人聯想到邪惡，\n害我的研究很難進行下去。
+say	[Viorel]\nDo you remember?\n^005DFFKellasus^000000 of ^8B4513Lighthalzen^000000, the pioneer of ^FF4800Homunculus^000000 research.	[費爾萊]\n你還記得嗎？\n^8B4513里希塔樂鎮^000000的^005DFF凱拉薩斯^000000，^FF4800生命體^000000研究的先驅。
+say	[Viorel]\nI believe that this research fulfills the promise made with ^005DFFKellasus^000000, the giver of knowledge and belief.	[費爾萊]\n我相信這項研究，是在履行與賦予我知識和信念的^005DFF凱拉薩斯^000000之間的約定。
+say	[Viorel]\nI understand your concern.\nBut I want to assure you that this Mutation does not harm or hurt your ^FF4800Homunculus^000000.	[費爾萊]\n我明白你的擔心。\n但我向你保證，這次突變不會傷害你的^FF4800生命體^000000。
+say	[Viorel]\nOn the contrary, the ^FF4800Homunculus^000000 of today are in pain from imperfection, unable to live up to their supposed potentials.\nMoreover, those ^FF4800Homunculus^000000 were often abandoned.	[費爾萊]\n相反地，現在的^FF4800生命體^000000因為不完美而痛苦，無法發揮牠們應有的潛力。\n而且，那些^FF4800生命體^000000常常被拋棄。
+say	[Viorel]\nDon't get me wrong, I study the ^FF4800Homunculus^000000 because I love them.	[費爾萊]\n別誤會，我研究^FF4800生命體^000000，是因為我愛牠們。
+say	[Viorel]\nWell, by the way...\nI have found this new mutation to be quite stable.	[費爾萊]\n嗯，話說回來……\n我發現這種新的突變相當穩定。
+say	[Viorel]\n^006400The technology exists,\nand they will likely have new\nskills when mutated...^000000	[費爾萊]\n^006400技術已經存在了，\n突變之後，牠們很可能會\n獲得新的技能……^000000
+say	[Viorel]\nThe minor side effect...\n^006400Their appearance will change^000000.\nBut I think you'll find that pretty satisfying.	[費爾萊]\n小小的副作用是……\n^006400牠們的外表會改變^000000。\n不過我想你會相當滿意的。
+say	[Viorel]\nI quote from ^005DFFKassibian^000000, an expert in ^FF4800Homunculus^000000 techniques,\n^006400The truth is not in a single form~!^000000\nHa ha.	[費爾萊]\n套用^FF4800生命體^000000技術專家^005DFF卡西比安^000000的話：\n^006400真理不只有一種形態～！^000000\n哈哈。
+say	[Viorel]\nI know it's a little abrupt, but...\nHow about changing your ^FF4800Homunculus^000000 into something incredible with my marvelous achievement, the ^006400Homunculus Mutation System^000000?	[費爾萊]\n我知道有點突然，不過……\n要不要用我的偉大成果──^006400生命體突變系統^000000，把你的^FF4800生命體^000000變成了不起的存在呢？
+menu	Explore the ^006400Homunculus Mutation System^000000.	探索^006400生命體突變系統^000000。
+say	[Viorel]\nGood choice.\nSuccess lurks outside the box of conventional thinking, right?	[費爾萊]\n好選擇。\n成功往往藏在傳統思維的框架之外，對吧？
+say	[Viorel]\nThe first person to help with the research is ^005DFFJeyna^000000.\nI'll send you to ^005DFFJeyna^000000.\nThere, you'll learn more about the new ^0000FFHomunculus^000000.	[費爾萊]\n第一位協助研究的人是^005DFF潔娜^000000。\n我會送你去找^005DFF潔娜^000000。\n在那裡，你可以更了解新的^0000FF生命體^000000。
+say	[Viorel]\nI don't see why you hesitate.\nI am not trying to deceive you.\nMaybe you need some time to think about it?	[費爾萊]\n我不懂你為什麼要猶豫。\n我沒有要騙你。\n也許你需要點時間考慮？
+menu	Think about it.	考慮一下。
+menu	I'm just going to walk away.	我還是走好了。
+say	[Viorel]\nWe'll talk in a bit then.	[費爾萊]\n那我們待會再談。
+say	[Viorel]\nShame.\nHowever, I respect your opinion.\nI'll send you back to the ^8B4513Laboratory^000000.	[費爾萊]\n真可惜。\n不過，我尊重你的意見。\n我送你回^8B4513研究室^000000。
+say	[Viorel]\nThe ^FF4800Homunculus^000000 I saw before has returned to its ^0000FFembryo^000000 state.\nA little strange, but...\nYou don't have to worry about it.	[費爾萊]\n我之前看到的^FF4800生命體^000000已經回到^0000FF艾普理歐^000000的狀態了。\n雖然有點奇怪……\n但你不用擔心。
+say	[Viorel]\nBy the way...\nI forgot to tell you something.\nIn order to stabilize the Mutation process, I need some materials first.	[費爾萊]\n對了……\n我忘了跟你說一件事。\n為了讓突變過程穩定，我得先準備一些材料。
+say	[Viorel]\nFortunately, you don't have to find them yourself because I have them here already..\nBut, I'll need ^FF000050,000 zeny^000000, you know, as a service fee.	[費爾萊]\n幸好你不用自己去找，我這裡已經有了……\n不過，我需要^FF000050,000 Zeny^000000，你知道的，當作手續費。
+say	[Viorel]\nI wish that I could do it for free but I'm not exactly made of money, you know.\nThat and I lack any investors to support my research at the moment.	[費爾萊]\n我也希望能免費幫你做，但我又不是很有錢。\n而且目前也沒有任何贊助者支持我的研究。
+say	[Viorel]\nIn fact, if I had enough zeny to continue my research, then I could solve a lot of my problems...	[費爾萊]\n說真的，要是我有足夠的Zeny繼續研究，很多問題就能解決了……
+say	[Viorel]\nAnyways, you can try to do this with or without the stabilization process. It's all up to you.	[費爾萊]\n總之，要不要經過穩定化程序都可以試試，全看你決定。
+say	[Viorel]\nIf you choose the unstable\nmutation, I can't guarentee what kind of Homunculus you're going to get.\nAnyways, it's up to you.	[費爾萊]\n如果你選擇不穩定的\n突變，我就無法保證你會得到哪一種生命體。\n總之，由你決定。
+menu	Mutation stabilization (50,000 zeny)	突變穩定化（50,000 Zeny）
+menu	Unstable mutation	不穩定突變
+say	[Viorel]\nI don't think you have ^FF000050 thousand Zeny^000000 with you right now.\nPlease bring enough Zeny.\nI'll be waiting.\nWant me to send you back to the ^8B4513Laboratory^000000?	[費爾萊]\n你身上好像沒有^FF000050,000 Zeny^000000。\n請帶足Zeny再來。\n我會等你的。\n要我送你回^8B4513研究室^000000嗎？
+menu	Yes. Send me back to the Lab.	好。送我回研究室。
+say	[Viorel]\nAlright.\nI'll see you in a bit.	[費爾萊]\n好的。\n待會見。
+say	[Viorel]\nAlright.\nI'll be waiting at the ^8B4513Laboratory^000000.	[費爾萊]\n好的。\n我會在^8B4513研究室^000000等你。
+say	[Viorel]\nGood choice.\nChoose from the different types of ^0000FFHomunculus^000000.	[費爾萊]\n好選擇。\n請從不同種類的^0000FF生命體^000000中選擇。
+menu	Eira	艾拉
+menu	Sera	瑟拉
+menu	Dieter	迪特爾
+menu	Bayeri	拜耶利
+menu	Eleanor	艾莉諾
+say	[Viorel]\nAre you sure?	[費爾萊]\n你確定嗎？
+say	[Viorel]\nI see.\nGive it more time to think.	[費爾萊]\n我明白了。\n再多花點時間考慮吧。
+say	[Viorel]\nExcellent!\nLet's get on with it.	[費爾萊]\n太好了！\n我們開始吧。
+say	[Viorel]\nNow focus~!\nYou... need...\n... concentration.	[費爾萊]\n來，集中精神～！\n你……需要……\n……專心。
+say	[Viorel]\nGood. Almost done!	[費爾萊]\n很好。快完成了！
+say	[Viorel]\nSo, your choice is the Unstable Mutation Process.\nYou believe in destiny?\nSeriously...\nDo you really wish to proceed\nwith the process of random outcome?	[費爾萊]\n所以，你選擇了不穩定突變程序。\n你相信命運嗎？\n說真的……\n你真的想進行\n結果隨機的程序嗎？
+menu	Go ahead. (Random Mutation)	進行吧。（隨機突變）
+say	[Viorel]\nHmm...\nThe exploration of knowledge\nis full of surprises.\n.......	[費爾萊]\n嗯……\n探索知識的過程\n總是充滿驚奇。\n……
+say	[Viorel]\nHa ha.\nHey, I feel like a Blacksmith!\nNow let's get on with it.	[費爾萊]\n哈哈。\n嘿，我覺得自己像個鐵匠！\n那我們開始吧。
+say	[Viorel]\nConcentrate a little more!	[費爾萊]\n再專心一點！
+say	[Viorel]\nOkay, Mutation Complete.\nPhew... Didn't skip a heartbeat, did you?	[費爾萊]\n好，突變完成。\n呼……你的心臟沒有漏跳一拍吧？
+say	[Viorel]\nRemember what ^005DFFKellasus^000000 said?\nTo the doorstep of the truth...\nWe must see for ourselves\nthe path that leads to it.	[費爾萊]\n還記得^005DFF凱拉薩斯^000000說過的話嗎？\n要走到真理的門前……\n我們必須親眼看見\n通往那裡的道路。
+say	[Viorel]\n^0000FF{*}^000000,\nI haven't known you\nfor a very long time,\nbut I get the feeling that\nyou'll achieve great things.	[費爾萊]\n^0000FF{*}^000000，\n雖然我認識你\n還不算很久，\n但我有預感，\n你會成就一番大事。
+say	[Viorel]\nGood luck on you adventures.\nI hope that your new ^FF4800Homunculus^000000 will excel under your care.	[費爾萊]\n祝你冒險順利。\n希望你的新^FF4800生命體^000000在你的照顧下大放異彩。
+say	[Viorel]\nAnd don't you forget.\nOur research\nhas only just begun~!	[費爾萊]\n還有，別忘了。\n我們的研究\n才剛剛開始～！
+say	[Viorel]\nNow that all the work is done, I ask you to take your leave.\nI need to recuperate.	[費爾萊]\n既然事情都辦完了，請你先離開吧。\n我需要休息一下。
+say	[Jeyna]\nWelcome.\nI just got word from ^005DFFViorel^000000 that you were coming.	[潔娜]\n歡迎。\n我剛收到^005DFF費爾萊^000000的消息，說你要來。
+say	[Jeyna]\nBy the way...\nDid he convince you to do something...?\nHe does have a way with words.	[潔娜]\n話說……\n他是不是說服你做了什麼……？\n他確實很會說話。
+say	[Jeyna]\nHe needs them because Alchemists are such awkward people.	[潔娜]\n鍊金術師都是些不善交際的人，所以他才需要這種口才。
+say	[Jeyna]\nAnyways~\n^0000FF{*}^000000 and ^005DFFViorel^000000 seem like two peas in a pod.	[潔娜]\n總之～\n^0000FF{*}^000000和^005DFF費爾萊^000000看起來還真是一個樣。
+say	[Jeyna]\nHahaha~ No offense.\nI think it's a good thing.\nOh, yes.\nYou're here for the ^FF4800Homunculus^000000 Mutation.	[潔娜]\n哈哈哈～別介意。\n我覺得這是好事。\n喔，對了。\n你是來做^FF4800生命體^000000突變的吧。
+say	[Jeyna]\nWhile I do some preparation,\nwhy don't you take a look at that board?\nThe ^006400Homunculus Mutation System^000000 has ^0000FF5 different types^000000 of new mutations.	[潔娜]\n我在準備的時候，\n你要不要先看看那塊告示板？\n^006400生命體突變系統^000000有^0000FF5種^000000新的突變。
+say	[Jeyna]\nYour ^FF4800Homunculus^000000 can mutate into any of the 5 different forms.	[潔娜]\n你的^FF4800生命體^000000可以突變成這5種形態中的任何一種。
+say	[Jeyna]\nLet's see...\nThe ^006400Homunculus Mutation System^000000 includes new evolutions of the normal ^0000FFHomunculus^000000.\nAfter they mutate, all previously learned skills will also remain.	[潔娜]\n我看看……\n^006400生命體突變系統^000000包含一般^0000FF生命體^000000的全新進化。\n突變之後，之前學會的技能也都會保留。
+say	[Jeyna]\nIn other words...\nEven if you change the magic wielder ^FF4800Vanilmirth^000000 to a fighter type,\nskills such as Caprice will be\n^006400retained and usable even after Mutation^000000.	[潔娜]\n換句話說……\n就算把魔法型的^FF4800巴尼米樂斯^000000變成戰鬥型，\n善變之類的技能\n^006400在突變後也會保留，並且可以使用^000000。
+say	[Jeyna]\nTake a look at the Magic Board behind me and decide for yourself.	[潔娜]\n看看我身後的魔法告示板，自己決定吧。
+say	[Jeyna]\nTake a look at the board behind me, on the right.	[潔娜]\n看看我身後右邊的告示板。
+say	[Jeyna]\nOkay, I'm ready too.\nIn order to revert the process now, I need the Homunculus in its embryo form.	[潔娜]\n好，我也準備好了。\n為了進行還原程序，我需要生命體處在艾普理歐的形態。
+say	[Jeyna]\nBut,\nYou don't have enough space to carry an ^0000FFembryo^000000.\nPlease come back with enough space in your bag.	[潔娜]\n不過，\n你身上沒有足夠的空間攜帶^0000FF艾普理歐^000000。\n請把包包空出位置再來。
+say	[Jeyna]\nPlease return to the ^8B4513Laboratory^000000.\nYou can find ^005DFFViorel^000000 at the ^8B4513Laboratory^000000 once you empty your bag.	[潔娜]\n請回到^8B4513研究室^000000。\n清空包包後，可以在^8B4513研究室^000000找到^005DFF費爾萊^000000。
+say	[Jeyna]\nWhen you're done with emptying your bag, ask ^005DFFViorel^000000 to send you back here.\nGo on and empty your bag~!	[潔娜]\n清空包包之後，請^005DFF費爾萊^000000送你回這裡。\n快去清空包包吧～！
+say	[Jeyna]\nNow's about time for a decision.\nTo go through the Mutation to the new ^0000FFHomunculus^000000 with the Homunculus Mutation System,\nyou need to go through the process of regression to turn the Homunculus back to its ^0000FFembryo^000000 state.	[潔娜]\n現在該做決定了。\n要用生命體突變系統突變成新的^0000FF生命體^000000，\n必須先經過退化程序，讓生命體變回^0000FF艾普理歐^000000的狀態。
+say	[Jeyna]\nAnd...\n^006400You cannot use the ability Call Homunculus until the process is complete.^000000\nIt won't take long, so don't wander off.	[潔娜]\n還有……\n^006400在程序完成之前，無法使用生命體召喚。^000000\n不會花太久時間，所以別亂跑。
+say	[Jeyna]\nSo, please decide.\nDo you want to proceed with the new ^0000FFHomunculus Mutation System^000000?	[潔娜]\n那麼，請做決定。\n你要進行新的^0000FF生命體突變系統^000000嗎？
+menu	I need to think more.	我需要再想想。
+say	[Jeyna]\nOh, wait a minute.\nTo proceed with the Mutation, you need to wake up the Homunculus from the state of Vaporization.	[潔娜]\n喔，等一下。\n要進行突變，你得先把生命體從安息狀態喚醒。
+say	[Jeyna]\nCome back after you've done that.	[潔娜]\n處理好之後再來吧。
+say	[Jeyna]\nGood thinking.\nIt is unacceptable for Alchemists like us to fear challenge.	[潔娜]\n想得好。\n像我們這樣的鍊金術師，絕對不能害怕挑戰。
+say	[Jeyna]\nNow I need you to focus.	[潔娜]\n現在請你集中精神。
+say	[Jeyna]\nWe need to...\nStabilize a little more.\n.......	[潔娜]\n我們得……\n再稍微穩定一點。\n……
+say	[Jeyna]\nIn a few moments, the ^FF4800Homunculus^000000 will return to its embryo state.	[潔娜]\n再過一會兒，^FF4800生命體^000000就會變回艾普理歐的狀態。
+say	[Jeyna]\nInto a special embryo...	[潔娜]\n變成一個特別的艾普理歐……
+say	[Jeyna]\nPhew~ All done.\nHmm, its state is a little strange.	[潔娜]\n呼～全部完成了。\n嗯，牠的狀態有點奇怪。
+say	[Jeyna]\nI guess it'll be just fine.\nDon't lose that ^0000FFStrange Embryo^000000.\nAlso...	[潔娜]\n應該不會有問題吧。\n別把那個^0000FF神奇的艾普理歐^000000弄丟了。\n還有……
+say	[Jeyna]\nDon't do anything like changing jobs or anything like that before the process is over.\nIf so, you, ^0000FF{*}^000000 might lose all the abilities you have over the Homunculus.	[潔娜]\n程序結束之前，別做轉職之類的事。\n不然^0000FF{*}^000000你可能會失去對生命體的所有能力。
+say	[Jeyna]\nAll that concentration made me tired.\nI'll just take a glass of water.	[潔娜]\n專心那麼久，我都累了。\n我去喝杯水。
+say	[Jeyna]\nMaybe I shouldn't have asked in the first place.	[潔娜]\n也許我一開始就不該問的。
+say	[Jeyna]\n^005DFFViorel^000000 will finish the mutation process.\nNow it's my time to say good bye.	[潔娜]\n^005DFF費爾萊^000000會完成突變程序。\n現在是我該道別的時候了。
+say	[Jeyna]\nIt was short, but it was nice to meet you.\nWe'll see each other again some time.	[潔娜]\n雖然時間很短，但很高興認識你。\n我們總有一天會再見的。
+say	[Jeyna]\nBest of luck~!	[潔娜]\n祝你好運～！
+say	[Jeyna]\nHey, how did you get in here?\nPlease get out. I'm changing~!	[潔娜]\n喂，你怎麼跑進來的？\n快出去。我在換衣服～！
+say	[Jeyna]\nHey, wait.\nThe condition of the ^FF4800Homunculus^000000 is not suitable.\nThat was close.	[潔娜]\n喂，等一下。\n^FF4800生命體^000000的狀態不符合條件。\n好險。
+say	[Jeyna]\nTo use the Homunculus Mutation System\nto change to the new\n^FF4800Homunculus^000000,\nthe ^006400Homunculus must be above level 99 and evolved^000000.	[潔娜]\n要用生命體突變系統\n轉變成新的\n^FF4800生命體^000000，\n^006400生命體必須在99級以上並且已經進化^000000。
+say	[Jeyna]\nCome back to ^005DFFViorel^000000 when you're ready.\nI'll see you later then~!	[潔娜]\n準備好了再去找^005DFF費爾萊^000000吧。\n那就待會見囉～！
+say	[Magic Board Posts]\n:: ^0000FFHomunculus^000000 research is\n:: so much fun.\n:: Be an Alchemist\n:: who always enjoys\n:: one's research.	[魔法告示板留言]\n:: ^0000FF生命體^000000的研究\n:: 真的好有趣。\n:: 當個永遠\n:: 樂在研究中的\n:: 鍊金術師吧。
+say	[Magic Board Posts]\n:: Oh, and Viorel...\n:: About what you said\n::  yesterday...\n::\n::	[魔法告示板留言]\n:: 對了，費爾萊……\n:: 關於你昨天\n:: 說的那件事……\n::\n::
+say	--------------------------\nThe rest is sealed because it seems to be a private message.	--------------------------\n剩下的內容似乎是私人訊息，被封住了。
+say	:: The ability of the mutated\n:: ^0000FFHomunculus^000000 clearly goes\n:: beyond the previous state.\n:: In addition, its appearance\n:: will evolve as well.	:: 突變後的\n:: ^0000FF生命體^000000能力\n:: 明顯超越先前的狀態。\n:: 此外，牠的外表\n:: 也會跟著進化。
+say	:: ^0000FFHomunculus^000000 appearances of the\n:: new types can be classified\n:: based on different species.\n:: Creatures of the same species\n:: generally have a similar\n:: appearance.	:: 新型^0000FF生命體^000000的外表\n:: 可以依照不同的\n:: 種族來分類。\n:: 同一種族的生物\n:: 外表大致上\n:: 都很相似。
+say	:: The category, appearance and\n:: ability of the ^0000FFHomunculus^000000\n:: via the Homunculus Mutation\n:: System are as follows:	:: 經由生命體突變系統\n:: 產生的^0000FF生命體^000000，\n:: 其分類、外表與能力\n:: 如下：
+say	:: The first of the five\n:: is called ^FF4800Eira^000000.\n:: Beautiful and graceful.	:: 五種之中的第一種\n:: 叫做^FF4800艾拉^000000。\n:: 美麗又優雅。
+say	:: ^FF4800Eira^000000 uses\n:: ^006400Wind Element^000000 Magic Attacks and\n:: Support Skills.\n:: It even has the ability\n:: to revive its\n:: fallen master.	:: ^FF4800艾拉^000000會使用\n:: ^006400風屬性^000000魔法攻擊和\n:: 輔助技能。\n:: 甚至還有讓倒下的\n:: 主人復活的\n:: 能力。
+say	:: ^FF4800Eira^000000 eats\n:: ^0000FFSmall Snow Flower^000000.\n:: Surprising how it survives on\n:: such a small amount.\n:: ^0000FFSmall Snow Flower^000000 can be bought\n:: from ^005DFFTaming Merchants^000000.	:: ^FF4800艾拉^000000吃的是\n:: ^0000FF可口雪花^000000。\n:: 真驚訝牠吃這麼少\n:: 就能活下去。\n:: ^0000FF可口雪花^000000可以向\n:: ^005DFF寵物商人^000000購買。
+say	:: The second of the five\n:: is known as ^FF4800Sera^000000.\n:: It looks just like ^FF0000Mistress^000000 but\n:: it doesn't run away.	:: 五種之中的第二種\n:: 叫做^FF4800瑟拉^000000。\n:: 長得跟^FF0000蜂后^000000一模一樣，\n:: 但是不會逃跑。
+say	:: ^FF4800Sera^000000\n:: specializes in ^006400Poison Attacks^000000.\n:: Also, it uses distinct\n:: Support Skills using poisons.	:: ^FF4800瑟拉^000000\n:: 擅長^006400毒屬性攻擊^000000。\n:: 還會使用獨特的\n:: 毒系輔助技能。
+say	:: ^FF4800Sera^000000 eats\n:: ^0000FFApple Pudding^000000.\n:: It prefers sweet food.\n:: ^0000FFApple Pudding^000000 can be bought\n:: from ^005DFFTaming Merchants^000000.	:: ^FF4800瑟拉^000000吃的是\n:: ^0000FF蘋果布丁^000000。\n:: 牠喜歡甜食。\n:: ^0000FF蘋果布丁^000000可以向\n:: ^005DFF寵物商人^000000購買。
+say	:: The third of the five\n:: is ^FF4800Dieter^000000.\n:: It looks unusual but it\n:: has a good demeanor.	:: 五種之中的第三種\n:: 是^FF4800迪特爾^000000。\n:: 長相雖然奇特，\n:: 但個性很好。
+say	:: ^FF4800Dieter^000000 uses\n:: ^FF0000Fire^000000 based Attacks and\n:: Support Skills.\n:: It is just as fragile...\n:: ah, reliable, as it looks.	:: ^FF4800迪特爾^000000會使用\n:: ^FF0000火屬性^000000攻擊和\n:: 輔助技能。\n:: 就跟外表一樣脆弱……\n:: 啊，是可靠。
+say	:: ^FF4800Dieter^000000 eats\n:: ^0000FFBig Cell^000000.\n:: ^0000FFBig Cell^000000 can be bought\n:: from ^005DFFTaming Merchants^000000.	:: ^FF4800迪特爾^000000吃的是\n:: ^0000FF巨大雪勒結晶^000000。\n:: ^0000FF巨大雪勒結晶^000000可以向\n:: ^005DFF寵物商人^000000購買。
+say	:: The fourth of the five\n:: is ^FF4800Bayeri^000000.\n:: Bayeri has the form of a\n:: unicorn.	:: 五種之中的第四種\n:: 是^FF4800拜耶利^000000。\n:: 拜耶利的外形\n:: 是一頭獨角獸。
+say	:: It has a powerful dash skill\n:: and uses ^006400Holy Element^000000 magic.\n:: Unfortunately,\n:: they won't let you ride them.\n:: Not all four-legged creatures\n:: can be ridden.	:: 牠擁有強力的衝刺技能，\n:: 並使用^006400聖屬性^000000魔法。\n:: 可惜的是，\n:: 牠們不讓人騎。\n:: 不是所有四隻腳的生物\n:: 都能騎的。
+say	:: ^FF4800Bayeri^000000 eats\n:: ^0000FFFresh Plant^000000.\n:: No matter how hungry it\n:: never feeds on rotten greens.\n:: ^0000FFFresh Plant^000000 can be bought\n:: from ^005DFFTaming Merchants^000000.	:: ^FF4800拜耶利^000000吃的是\n:: ^0000FF新鮮植物^000000。\n:: 不管再怎麼餓，\n:: 也絕不吃爛掉的蔬菜。\n:: ^0000FF新鮮植物^000000可以向\n:: ^005DFF寵物商人^000000購買。
+say	:: The last of the five\n:: is ^FF4800Eleanor^000000.\n:: It has a feminine appearance\n:: and outstanding physical skill.	:: 五種之中的最後一種\n:: 是^FF4800艾莉諾^000000。\n:: 外表很有女人味，\n:: 身手也十分出色。
+say	:: ^FF4800Eleanor^000000\n:: uses ^006400Strike or Grapple Attacks^000000\n:: sequentially in battle.\n:: Absolutely stunning.	:: ^FF4800艾莉諾^000000\n:: 在戰鬥中會連續使用\n:: ^006400打擊或擒拿攻擊^000000。\n:: 實在令人驚豔。
+say	:: ^FF4800Eleanor^000000 eats\n:: ^0000FFKid's Dumpling^000000.\n:: Don't confuse it with a normal\n:: dumpling.\n:: ^0000FFKid's Dumpling^000000 can be bought\n:: from ^005DFFTaming Merchants^000000.	:: ^FF4800艾莉諾^000000吃的是\n:: ^0000FF兒童包子^000000。\n:: 別跟普通的包子\n:: 搞混了。\n:: ^0000FF兒童包子^000000可以向\n:: ^005DFF寵物商人^000000購買。
+say	[Bookcase Notes]\nInsanity and Genius are the same in concept in that they are both abnormal phenomenon.\nObserving the chemist ^005DFFMorgenstein^000000 of ^8B4513Geffen^000000, I consider them equal.	[書櫃筆記]\n瘋狂與天才都是異常現象，在概念上是一樣的。\n觀察^8B4513吉芬^000000的化學家^005DFF摩肯修塔尹^000000之後，我認為兩者是相同的。
+say	[Bookcase Notes]\nOnce I had to visit...\nthe strange ^005DFFMorgenstein^000000 for research purposes.	[書櫃筆記]\n有一次，為了研究，\n我不得不去拜訪那個古怪的^005DFF摩肯修塔尹^000000。
+say	[Bookcase Notes]\nI had a meat stew before I met ^005DFFMorgenstein^000000,\nsurprisingly enough, he muttered that he smelled meat even before I was close.	[書櫃筆記]\n去見^005DFF摩肯修塔尹^000000之前，我吃了燉肉，\n令人驚訝的是，我還沒靠近，他就嘀咕說聞到了肉味。
+say	[Bookcase Notes]\nI never thought that chemists had a great sense of smell.\nThe next time I give\n^005DFFMorgenstein^000000 a visit,\nI'll eat some other meal.	[書櫃筆記]\n我從沒想過化學家的嗅覺這麼靈敏。\n下次再去拜訪\n^005DFF摩肯修塔尹^000000時，\n我要改吃別的東西。
+say	[Bookcase Notes]\n^005DFFDe Bris^000000 thinks the enthusiasm of Alchemists has lately dropped <Dramatically>...	[書櫃筆記]\n^005DFF德布利斯^000000認為，鍊金術師的熱情最近<大幅>下降了……
+say	[Bookcase Notes]\nHe especially didn't like the fact that I was bound tightly to ^FF4800Homunculus^000000 research.\nHe didn't say such a thing when we studied together in ^8B4513Rune-Midgarts^000000.	[書櫃筆記]\n他特別不喜歡我一頭栽進^FF4800生命體^000000研究這件事。\n以前我們在^8B4513盧恩-米德加茲^000000一起研究時，他可不會說這種話。
+say	[Bookcase Notes]\nOne day, I'll show ^005DFFDe Bris^000000 my ^FF4800Homunculus^000000 research data.\nI love watching him jump out of his skin.... I look forward to the day.	[書櫃筆記]\n總有一天，我要讓^005DFF德布利斯^000000看看我的^FF4800生命體^000000研究資料。\n我最愛看他嚇得跳起來的樣子……真期待那一天。
+say	[Bookcase Notes]\n^005DFFDe Bris^000000' passion for the ^57007FGenetic^000000 arts is amazing.	[書櫃筆記]\n^005DFF德布利斯^000000對^57007F基因學者^000000技藝的熱情真是驚人。
+say	[Bookcase Notes]\nRecently, the Alchemist Union offered me the chance to join the ^57007FGenetic^000000 through a letter.\nI wonder what ^005DFFDe Bris^000000 said to the union...	[書櫃筆記]\n最近，鍊金術師公會寄信給我，邀請我成為^57007F基因學者^000000。\n不知道^005DFF德布利斯^000000跟公會說了什麼……
+say	[Bookcase Notes]\nWell, I appreciate it...\nHowever, for me right now\nmy research is of utmost priority.	[書櫃筆記]\n嗯，我很感激……\n不過，對現在的我來說，\n研究才是最優先的。
+say	[Bookcase Notes]\nThere's something funny ^005DFFDarcia^000000 said to me.\nIt was about when ^005DFFJeyna^000000 first came to learn about potion combination......	[書櫃筆記]\n^005DFF達西亞^000000跟我說了一件好笑的事。\n是關於^005DFF潔娜^000000第一次來學藥水調配的時候……
+say	[Bookcase Notes]\nShe did good up to the stage of pouring water into the mixture.\nShe just had to put it into an empty bottle...	[書櫃筆記]\n她一直到把水倒進混合物的步驟都做得很好。\n接下來只要把它裝進空瓶就行了……
+say	[Bookcase Notes]\n^005DFFDarcia^000000 watched what she would do with the last stage,\nand the confused ^005DFFJeyna^000000 drank the mixture out of the bowl and told her that it healed well.	[書櫃筆記]\n^005DFF達西亞^000000在一旁看她最後一個步驟要怎麼做，\n結果搞不清楚狀況的^005DFF潔娜^000000直接從碗裡把混合物喝掉，還跟她說治療效果很好。
+say	[Bookcase Notes]\nTo think that even ^005DFFJeyna^000000,\nnow a master of potion combination,\nhad her rookie mistakes\nshows how hard it is to imagine\nand forecast one's past and future.	[書櫃筆記]\n想到連現在已是藥水調配大師的\n^005DFF潔娜^000000，\n也曾犯過新手的錯誤，\n就知道一個人的過去和未來\n有多難想像、多難預料。
+say	[Bookcase Notes]\n^005DFFVincent^000000, I think I did it.\nI will never forget your words of courage \nand I am grateful that I now get to pay you back.	[書櫃筆記]\n^005DFF文森特^000000，我想我成功了。\n我永遠不會忘記你那些鼓勵的話，\n很感謝現在終於能夠回報你了。
+say	[Bookcase Notes]\nIt was indeed a long process.\nWhen many of the union\nconsidered my research insignificant\n... Though I did not lose my belief\nit did heart deep inside.	[書櫃筆記]\n這真的是一段漫長的過程。\n當公會裡許多人\n認為我的研究微不足道時……\n雖然我沒有失去信念，\n但內心深處還是很受傷。
+say	[Bookcase Notes]\nThe few friends who believed me\nespecially ^005DFFJeyna^000000\nand you ^005DFFVincent^000000 ...\nI am sincerely thankful with all my soul.	[書櫃筆記]\n那幾位相信我的朋友，\n特別是^005DFF潔娜^000000，\n還有你，^005DFF文森特^000000……\n我打從靈魂深處由衷感謝你們。
+say	[Bookcase Notes]\nThey say that,\nthe end justifies the means.\nAt first,\nI did not know what it meant...	[書櫃筆記]\n人家說，\n結果能證明手段的正當。\n一開始，\n我並不懂這句話的意思……
+say	[Bookcase Notes]\nNow I know.\nI know how important it is\nto follow one's heart.	[書櫃筆記]\n現在我懂了。\n我知道順從自己的心\n有多麼重要。
+say	[Bookcase Notes]\nI'll drop by very soon.\nBe well until then.	[書櫃筆記]\n我很快就會去拜訪你。\n在那之前，請保重。
+say	[Bookcase Notes]\nA game called ^0000FFThe Epic Battle 2^000000, similar to chess, was intriguing.	[書櫃筆記]\n一種類似西洋棋、叫做^0000FF史詩大戰2^000000的遊戲很有意思。
+say	[Bookcase Notes]\nSome time ago, I met a ^0000FFFruit Seller^000000 who excelled in The Epic Battle 2.\nHe even overcame the infamous ^006400Grizzly Shockwave Strategy^000000 and ^006400God of Death Terror^000000 with ease.	[書櫃筆記]\n前陣子，我遇到一位很會玩史詩大戰2的^0000FF水果商人^000000。\n就連惡名昭彰的^006400灰熊衝擊波戰術^000000和^006400死神恐懼^000000，他都輕鬆破解了。
+say	[Bookcase Notes]\nTo overcome those in the early stages of the battle of the ^0000FFPriest Faction^000000...\nIt is difficult for me, since I need to combine the pieces and use some luring skills.	[書櫃筆記]\n要在^0000FF祭司陣營^000000的對戰初期破解那些戰術……\n對我來說很難，因為得把棋子組合起來，還要用上一些誘敵技巧。
+say	[Bookcase Notes]\nI wonder when I'll become a 3 Carat Diamond level player.	[書櫃筆記]\n不知道我什麼時候才能成為3克拉鑽石等級的玩家。
+say	[Bookcase Notes]\nThere are many Alchemists who like the ^FF4800Vanilmirth^000000.	[書櫃筆記]\n很多鍊金術師都喜歡^FF4800巴尼米樂斯^000000。
+say	[Bookcase Notes]\nBut I prefer the ^FF4800Amistr^000000.\nIt's cute when it wags its tale with those shiny eyes.	[書櫃筆記]\n不過我比較喜歡^FF4800艾咪斯可魯^000000。\n牠睜著亮晶晶的眼睛搖尾巴的樣子好可愛。
+say	[Bookcase Notes]\nMy Amistr Jonathan is clever and mellow, making it ever so lovable.\nWe're good friends, aren't we Jonathan?	[書櫃筆記]\n我的艾咪斯可魯喬納森聰明又溫和，真是惹人憐愛。\n我們是好朋友，對吧，喬納森？
+say	[Bookcase Notes]\nWhat should I write to ^005DFFDe Bris^000000.\n:: To my noted \n:: Genetic friend De Bris.\n:: How's Lighthalzen?\n:: Do they have enough of those\n:: cookies you oh so love?	[書櫃筆記]\n該寫些什麼給^005DFF德布利斯^000000呢。\n:: 致我那位鼎鼎大名的\n:: 基因學者朋友德布利斯。\n:: 里希塔樂鎮還好嗎？\n:: 那裡有沒有足夠的\n:: 你最愛的那種餅乾？
+say	[Bookcase Notes]\n:: I'll drop by soon\n:: with some cookies.\n:: When we meet,\n:: I'll introduce you to my\n:: ^006400New Homunculus^000000.	[書櫃筆記]\n:: 我很快就會帶著\n:: 餅乾去拜訪你。\n:: 見面的時候，\n:: 我會介紹我的\n:: ^006400新生命體^000000給你認識。
+say	[Bookcase Notes]\n:: No need to be alert.\n:: Unlike you,\n:: they aren't interested in \n:: what others have to eat.\n:: I'll see you soon~!\n:: Dare close the door on me.	[書櫃筆記]\n:: 不用提防。\n:: 牠們跟你不一樣，\n:: 對別人吃的東西\n:: 沒興趣。\n:: 很快就見囉～！\n:: 你敢把門關上試試看。
+say	[Bookcase Notes]\nThe last time I visited the Alchemist Union, there was an interesting debate on the table.\nI think it was something to do with ^006400Negligence of Homunculus in public places^000000.	[書櫃筆記]\n上次我去鍊金術師公會時，桌上正在進行一場有趣的辯論。\n好像是關於^006400在公共場所疏於看管生命體^000000的問題。
+say	[Bookcase Notes]\nWhile the master dozed off,\none of the ^FF4800Homunculus^000000 off its leash\ncaused some sort of problem.	[書櫃筆記]\n主人打瞌睡的時候，\n有一隻沒拴好的^FF4800生命體^000000\n惹出了一些麻煩。
+say	[Bookcase Notes]\nI will make sure that my Homunculus Jonathan...\nis trained well not to cause trouble around other people.	[書櫃筆記]\n我一定要好好訓練我的生命體喬納森……\n讓牠不會在別人身邊惹麻煩。
+say	[Bookcase Notes]\nThere's a new toy me and ^005DFFJeyna^000000 have grown fond of.\nIt's relatively new,\ncalled... ^0000FF'Helo'^000000, I think?	[書櫃筆記]\n我和^005DFF潔娜^000000最近迷上了一個新玩具。\n是比較新的東西，\n好像叫做……^0000FF「Helo」^000000吧？
+say	[Bookcase Notes]\nThere was a related song to it, sung by some ^57007FMinstrel^000000.\nThe lyrics were something like ^006400'Ahhh~Ahh~Ahhhhhhhh'^000000.	[書櫃筆記]\n有一首相關的歌，是某位^57007F宮廷樂師^000000唱的。\n歌詞大概是^006400「啊啊啊～啊啊～啊啊啊啊啊啊啊」^000000。
+say	[Bookcase Notes]\nThe entertainment itself is fun,\nbut the music is also excellent,\nand when I listen to it\nit feels like my SP is restored significantly.	[書櫃筆記]\n遊戲本身很好玩，\n音樂也非常棒，\n每次聽的時候，\n都覺得SP恢復了不少。
+say	[Bookcase Notes]\nI must say,\nentertainment is crucial when resting\nto boost morale for research.\n^006400For Homunculus~!^000000	[書櫃筆記]\n不得不說，\n休息時的娛樂很重要，\n能提振研究的士氣。\n^006400為了生命體～！^000000
+say	[Bookcase Notes]\nFrom what I heard from the union member\n^005DFFParmy^000000,\n^005DFFRaspuchin^000000 is still his own weird self.	[書櫃筆記]\n聽公會成員\n^005DFF帕米^000000說，\n^005DFF拉斯普欽^000000還是一樣古怪。
+say	[Bookcase Notes]\nIt may not be such a good idea\nto drive those energetic souls\ncoming to change jobs\nwith such enthusiasm.	[書櫃筆記]\n對那些滿懷熱忱\n前來轉職的\n活力十足的人，\n那樣使喚他們\n可能不太好吧。
+say	[Bookcase Notes]\nA friend of mine who was into painting,\nsuggested making a <Graphic Novel> called\n^0000FFMUTATIONER^000000\nafter he heard about my research\nand my works.	[書櫃筆記]\n我一位喜歡畫畫的朋友，\n聽說了我的研究和成果之後，\n提議做一本叫做\n^0000FFMUTATIONER^000000\n的<漫畫>。
+say	[Bookcase Notes]\nThe story begins...\nWith an alien\n^FF4800Homunculus^000000\nvisiting our world.	[書櫃筆記]\n故事是從……\n一隻外星\n^FF4800生命體^000000\n造訪我們的世界開始的。
+say	[Bookcase Notes]\nThe visiting alien\n^FF4800Homunculus^000000 can survive\nwithout a master\nand it could change into\nvarious creatures that\nroam our world.	[書櫃筆記]\n來訪的外星\n^FF4800生命體^000000不需要主人\n也能生存，\n而且能變身成\n在我們世界裡遊蕩的\n各種生物。
+say	[Bookcase Notes]\nThese alien^FF4800Homunculus^000000\nhave two opposing factions\ndivided by political differences.\nIn our world, we call them\n^006400Aut-homun^000000 and \n^006400Decept-homun^000000	[書櫃筆記]\n這些外星^FF4800生命體^000000\n因政治立場不同，\n分成兩個對立的陣營。\n在我們的世界，我們稱他們為\n^006400博派生命體^000000和\n^006400狂派生命體^000000
+say	[Bookcase Notes]\nThe ^006400Aut-homun^000000 are our friends.\nTheir leader,\ncalled ^005DFFOptimus Poring^000000,\nis built and so cool\nfor a poring,\nand it summons a cart at will!	[書櫃筆記]\n^006400博派生命體^000000是我們的朋友。\n他們的領袖\n叫做^005DFF柯博文波利^000000，\n以波利來說身材壯碩又超帥，\n還能隨意召喚手推車！
+say	[Bookcase Notes]\nThe opposing side, the ^006400Decept-homun^000000,\nis led by ^005DFFMegatroll^000000\nand they use all means \nto destroy our world.	[書櫃筆記]\n對立的一方^006400狂派生命體^000000，\n由^005DFF密卡巨魔^000000率領，\n他們不擇手段\n想毀滅我們的世界。
+say	[Bookcase Notes]\nThe hero of this story\nis one from ^8B4513Alberta^000000 called ^005DFFJam Wicky^000000,\nwho meets ^005DFFOptimus Poring^000000\nwhile shopping for a cart,\nas if it was his destiny.	[書櫃筆記]\n這個故事的主角，\n是來自^8B4513艾爾貝塔^000000、名叫^005DFF傑姆威奇^000000的人，\n他在挑選手推車時\n遇見了^005DFF柯博文波利^000000，\n彷彿是命中注定。
+say	[Bookcase Notes]\nAnd so thus\nunfolds an epic battle\nin the ^8B4513Moroc Desert^000000\nwhere the fate of our world\nlies in his hands...	[書櫃筆記]\n就這樣，\n一場史詩般的大戰\n在^8B4513夢羅克沙漠^000000展開，\n我們世界的命運\n就掌握在他手中……
+say	[Bookcase Notes]\nEnough of that~!\nThe rest of the story can be\nchecked in the published copy.\n^0000FFMUTATIONER^000000\nIt's going to be awesome~!	[書櫃筆記]\n就說到這裡吧～！\n剩下的故事\n請看出版的書。\n^0000FFMUTATIONER^000000\n一定會超精彩的～！
+say	[Bookcase Notes]\nThe Union sent a special gift to its members.\nIt's called a ^0000FFHigh Clip 4^000000.	[書櫃筆記]\n公會送了一份特別的禮物給成員。\n叫做^0000FF高級夾子4^000000。
+say	[Bookcase Notes]\nIt is originally used as a tool to allow easy whispering between members, but it also has other useful functions.	[書櫃筆記]\n它原本是讓成員之間方便密語的工具，不過也有其他好用的功能。
+say	[Bookcase Notes]\nA guild invented this. I recall that their emblem had an image of an apple.	[書櫃筆記]\n這是某個公會發明的。我記得他們的徽章上有個蘋果圖案。
+say	[Bookcase Notes]\nHomunculus is indeed worthy.\nHowever, like everyone else, I sometimes question its meaning and future.	[書櫃筆記]\n生命體確實很有價值。\n不過，我也和大家一樣，有時會質疑它的意義和未來。
+say	[Bookcase Notes]\nI believe that life given by nature was supposed to be used for oneself.\nHowever...	[書櫃筆記]\n我相信大自然賦予的生命，本來就該為自己而活。\n然而……
+say	[Bookcase Notes]\nThe research to give the Homunculus life is, in reality, for the benefit of man.\nPerhaps mankind is not ready ethically to create life.	[書櫃筆記]\n賦予生命體生命的研究，實際上是為了人類的利益。\n或許人類在倫理上還沒準備好創造生命。
+say	[Bookcase Notes]\nSome time ago, ^005DFFJeyna^000000 introduced me to someone.\nShe is from ^8B4513Geffen^000000,\nand she introduced herself as a ^005DFFChicken Researcher^000000.	[書櫃筆記]\n前陣子，^005DFF潔娜^000000介紹了一個人給我認識。\n她來自^8B4513吉芬^000000，\n自稱是^005DFF雞研究家^000000。
+say	[Bookcase Notes]\nShe is an expert on something called the ^006400Legendary Bijofnil^000000.\nShe finds it offensive that people think that the Bijofnil is a hawk.	[書櫃筆記]\n她是研究某種叫^006400傳說中的飛鳥普妮^000000的專家。\n要是有人以為飛鳥普妮是老鷹，她會很不高興。
+say	[Bookcase Notes]\nShe said something about somewhere in ^8B4513Hvergilmir's Fountain^000000\nthere exists a ^005DFFtalking chicken^000000 and other stories...\nWell, it went on like that\nand it was interesting.	[書櫃筆記]\n她說在^8B4513禾貝勒開米勒之泉^000000的某處，\n有一隻^005DFF會說話的雞^000000，還有其他故事……\n嗯，就這樣一直說下去，\n還挺有意思的。
+say	[Jonathan]\nHwang~ Hwang!	[喬納森]\n汪～汪！
+say	:: It seems to be Viorel's\n:: Homunculus.\n:: It is wearing a small necklace\n:: with the name Jonathan engraved\n:: on it.	:: 這似乎是費爾萊的\n:: 生命體。\n:: 牠戴著一條小項鍊，\n:: 上面刻著喬納森\n:: 這個名字。
+say	[Jonathan]\nHwang~?!	[喬納森]\n汪～？！
+say	[Jonathan]\n*Sniff* ...	[喬納森]\n＊嗅嗅＊……
+say	:: This Amistr\n:: called Jonathan\n:: seems to be surprised by my\n:: new Homunculus.	:: 這隻叫做\n:: 喬納森的艾咪斯可魯，\n:: 似乎被我的\n:: 新生命體嚇了一跳。

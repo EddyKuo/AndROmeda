@@ -1,0 +1,1465 @@
+{
+  // Eden Group (moc_para01) quests of the renewal scripts (upstream/rathena/npc/re/quests/eden, loaded by
+  // npc/re/scripts_athena.conf:201-217; eden_iro.txt is not loaded). Every walk starts from the crawl character as the
+  // database has it (a novice, base 99, job 50, 10M zeny). The mission boards ask for an Eden Group mark
+  // (F_HasEdenGroupMark, eden_common.txt:436-438: item 6219 or 22508) and a base level band, so each walk gives
+  // @item 22508 and moves the level with @blvl (relative). @str 99 lifts the weight limit the delivery NPCs check
+  // (MaxWeight - Weight >= 3500). Hunting is done with "quests" (hunted: full counters); "expired" ends a cooldown quest.
+  // Answers are the menu entry numbers of the script. Board order checked against https://ro.ntome.com/ (order only).
+  "walks": [
+    {
+      "name": "eden-board-11-25",
+      "sources": ["upstream/rathena/npc/re/quests/eden/11-25.txt:20-166"],
+      "start": ["@str 99", "@blvl -81"],
+      "steps": [
+        // no mark: the board turns you away (11-25.txt:21-26)
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38 },
+        // Spike with nothing to report (11-25.txt:130-136)
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30 },
+        // "Cancel" (case 11), then Hornet Hunting declined, then taken (11-25.txt:64-103)
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "commands": ["@item 22508 1"], "answers": [11] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [1, 2] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [1, 1] },
+        // quest running, not hunted yet: board and Spike say so (11-25.txt:39-45, :123-128)
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38 },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30 },
+        // hunted: the board sends you to Spike (:31-38), Spike rewards and starts cooldown 11124 (:138-165)
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "quests": [{ "id": 11114, "state": 1, "hunted": true }] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30 },
+        // cooldown running for Hornet Hunting (:81-88)
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [1] },
+        // cooldown over: the board erases it (:27-28); Grasshopper's Leg wants 10 Grasshopper's Legs (940)
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "quests": [{ "id": 11124, "state": 1, "expired": true }], "answers": [3, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "quests": [{ "id": 11116, "state": 1, "hunted": true }] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "commands": ["@item 940 10"] },
+        // the other missions, one at a time (Spike's switch, :110-121)
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [2, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "quests": [{ "id": 11115, "state": 1, "hunted": true }] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [4, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "quests": [{ "id": 11117, "state": 1, "hunted": true }] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [5, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "quests": [{ "id": 11118, "state": 1, "hunted": true }] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [6, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "commands": ["@item 915 10"], "quests": [{ "id": 11119, "state": 1, "hunted": true }] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [7, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "quests": [{ "id": 11120, "state": 1, "hunted": true }] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [8, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "quests": [{ "id": 11121, "state": 1, "hunted": true }] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [9, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "quests": [{ "id": 11122, "state": 1, "hunted": true }] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "answers": [10, 1] },
+        { "npc": "Spike", "map": "moc_para01", "x": 32, "y": 30, "commands": ["@item 7033 5"], "quests": [{ "id": 11123, "state": 1, "hunted": true }] },
+        // out of the band, both sides (:47-58)
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "commands": ["@blvl -30"] },
+        { "npc": "Mission [11 - 25]", "map": "moc_para01", "x": 36, "y": 38, "commands": ["@blvl 40"] }
+      ]
+    },
+    {
+      "name": "eden-board-26-40",
+      "sources": ["upstream/rathena/npc/re/quests/eden/26-40.txt:19-676"],
+      "start": ["@str 99", "@blvl -73"],
+      "steps": [
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38 },
+        // base 26: Elder Willow asks for 30 (26-40.txt:77-80); Escort is closed (:68-71)
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "commands": ["@item 22508 1"], "answers": [1, 3] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [4] },
+        // base 38: decline, take, take again (:88-96)
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "commands": ["@blvl 12"], "answers": [1, 1, 1] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [1, 1, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [1, 1, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [1, 2, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [1, 3, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [1, 4, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [1, 5, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [2, 1, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [2, 2, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [2, 3, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [3, 1, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [3, 2, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [3, 3, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [3, 4, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [3, 5, 2] },
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "answers": [3, 6, 2] },
+        // Sponiac in Geffen: leave, not hunted yet, then every hunting mission (:103-182)
+        { "npc": "Sponiac", "map": "geffen", "x": 103, "y": 42, "answers": [1] },
+        { "npc": "Sponiac", "map": "geffen", "x": 103, "y": 42, "answers": [2, 1] },
+        { "npc": "Sponiac", "map": "geffen", "x": 103, "y": 42, "answers": [2, 1], "quests": [
+          { "id": 8266, "state": 1, "hunted": true }, { "id": 8267, "state": 1, "hunted": true }, { "id": 8268, "state": 1, "hunted": true },
+          { "id": 8269, "state": 1, "hunted": true }, { "id": 8270, "state": 1, "hunted": true }] },
+        { "npc": "Sponiac", "map": "geffen", "x": 103, "y": 42, "answers": [2, 2] },
+        { "npc": "Sponiac", "map": "geffen", "x": 103, "y": 42, "answers": [2, 3] },
+        { "npc": "Sponiac", "map": "geffen", "x": 103, "y": 42, "answers": [2, 4] },
+        { "npc": "Sponiac", "map": "geffen", "x": 103, "y": 42, "answers": [2, 5] },
+        { "npc": "Sponiac", "map": "geffen", "x": 103, "y": 42, "answers": [2, 1] },
+        // deliveries: the receiver without the box first, then Dieshin Man's box (:184-461)
+        { "npc": "Zoologist", "map": "pay_fild07", "x": 83, "y": 89, "answers": [1] },
+        { "npc": "Zoologist", "map": "pay_fild07", "x": 83, "y": 89, "answers": [2] },
+        { "npc": "Dieshin Man", "map": "moc_ruins", "x": 173, "y": 55, "answers": [1] },
+        { "npc": "Dieshin Man", "map": "moc_ruins", "x": 173, "y": 55, "answers": [2, 1] },
+        { "npc": "Dieshin Man", "map": "moc_ruins", "x": 173, "y": 55, "answers": [2, 1] },
+        { "npc": "Zoologist", "map": "pay_fild07", "x": 83, "y": 89, "answers": [2] },
+        { "npc": "Zoologist", "map": "pay_fild07", "x": 83, "y": 89, "answers": [2] },
+        { "npc": "Entomologist", "map": "prt_fild03", "x": 30, "y": 254, "answers": [1] },
+        { "npc": "Entomologist", "map": "prt_fild03", "x": 30, "y": 254, "answers": [2] },
+        { "npc": "Dieshin Man", "map": "moc_ruins", "x": 173, "y": 55, "answers": [2, 2] },
+        { "npc": "Entomologist", "map": "prt_fild03", "x": 30, "y": 254, "answers": [2] },
+        { "npc": "Entomologist", "map": "prt_fild03", "x": 30, "y": 254, "answers": [2] },
+        { "npc": "Biologist", "map": "xmas_fild01", "x": 92, "y": 57, "answers": [1] },
+        { "npc": "Biologist", "map": "xmas_fild01", "x": 92, "y": 57, "answers": [2] },
+        { "npc": "Dieshin Man", "map": "moc_ruins", "x": 173, "y": 55, "answers": [2, 3] },
+        { "npc": "Biologist", "map": "xmas_fild01", "x": 92, "y": 57, "answers": [2] },
+        { "npc": "Biologist", "map": "xmas_fild01", "x": 92, "y": 57, "answers": [2] },
+        { "npc": "Dieshin Man", "map": "moc_ruins", "x": 173, "y": 55, "answers": [2, 1] },
+        // Dashia in Payon: without and with the items of each gathering mission (:463-676)
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [1] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 1] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 2] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 3] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 4] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 5] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 6] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 1], "commands": ["@item 932 10"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 2], "commands": ["@item 948 10", "@item 919 5"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 3], "commands": ["@item 955 20", "@item 910 20"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 4], "commands": ["@item 942 10", "@item 1026 10", "@item 945 10"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 5], "commands": ["@item 538 5", "@item 539 1"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 6], "commands": ["@item 1017 5", "@item 1018 3"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 1] },
+        // out of the band (:28-31)
+        { "npc": "Mission [26 - 40]", "map": "moc_para01", "x": 38, "y": 38, "commands": ["@blvl 30"] }
+      ]
+    },
+    {
+      "name": "eden-board-41-55",
+      "sources": ["upstream/rathena/npc/re/quests/eden/41-55.txt:19-91"],
+      "start": ["@str 99", "@blvl -59"],
+      "steps": [
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38 },
+        // base 40 is below the band (41-55.txt:30-33)
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "commands": ["@item 22508 1"] },
+        // base 48: cancel, decline a mission, take Thara Frog Hunting (12088 + 12072, :37-90)
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "commands": ["@blvl 8"], "answers": [2] },
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "answers": [1, 1, 2] },
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "answers": [1, 1, 1] },
+        // not hunted yet (:73-79), then hunted and reported (:61-72)
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38 },
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "quests": [{ "id": 12072, "state": 1, "hunted": true }] },
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "answers": [1, 12, 1] },
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "quests": [{ "id": 12083, "state": 1, "hunted": true }] },
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "answers": [1, 5, 1] },
+        { "npc": "Mission [41 - 55]", "map": "moc_para01", "x": 40, "y": 38, "quests": [{ "id": 12076, "state": 1, "hunted": true }] }
+      ]
+    },
+    {
+      "name": "eden-board-56-70",
+      "sources": ["upstream/rathena/npc/re/quests/eden/56-70.txt:23-366"],
+      "start": ["@str 99", "@blvl -45"],
+      "steps": [
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38 },
+        // base 54: accepting is refused (56-70.txt:65-69)
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "commands": ["@item 22508 1"], "answers": [1, 1, 1] },
+        // base 62: decline once, then take all 13 missions (each shows its L_Details text)
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "commands": ["@blvl 8"], "answers": [1, 1, 2] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 1, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 2, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 3, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 4, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 1, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 2, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 3, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 4, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 5, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [3, 1, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [3, 2, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [3, 3, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [3, 4, 1] },
+        // not done yet: check the details / cancel (:83-88, :129-134)
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 2, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 4, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 4, 2] },
+        // hunted but the Bandage mission still lacks its 30 items (930): incomplete (:123-134)
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 1, 2], "quests": [
+          { "id": 3250, "state": 1, "hunted": true }, { "id": 3251, "state": 1, "hunted": true }, { "id": 3252, "state": 1, "hunted": true },
+          { "id": 3255, "state": 1, "hunted": true }, { "id": 3257, "state": 1, "hunted": true }, { "id": 3259, "state": 1, "hunted": true },
+          { "id": 3260, "state": 1, "hunted": true }, { "id": 3261, "state": 1, "hunted": true }] },
+        // report: "Do not report it yet" once, then each mission (:89-100, :135-146)
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 2, 2] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 1, 1], "commands": ["@item 930 30"] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 2, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 3, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [1, 4, 1], "commands": ["@item 7043 10", "@item 1056 30"] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 1, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 2, 1], "commands": ["@item 918 30"] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 3, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 4, 1], "commands": ["@item 7198 40"] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [2, 5, 1], "commands": ["@item 1060 30"] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [3, 1, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [3, 2, 1] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [3, 3, 1], "commands": ["@item 1032 40"] },
+        { "npc": "Mission [56 - 70]", "map": "moc_para01", "x": 42, "y": 38, "answers": [3, 4, 1], "commands": ["@item 1021 30", "@item 1019 30"] }
+      ]
+    },
+    {
+      "name": "eden-board-71-85",
+      "sources": ["upstream/rathena/npc/re/quests/eden/71-85.txt:20-228"],
+      "start": ["@str 99", "@blvl -29"],
+      "steps": [
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38 },
+        // base 70: below the band; the old slv_quest variable and quests 10102-10106 are cleared first (71-85.txt:28-47)
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "commands": ["@item 22508 1", "@set slv_quest 1", "@setquest 10102"] },
+        // base 78: decline one, then take every mission (:82-148, :215-225)
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "commands": ["@blvl 8"], "answers": [1, 1, 2] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [1, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [1, 2, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [1, 3, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [2, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [2, 2, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [2, 3, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [2, 4, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [3, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [3, 2, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [3, 3, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [3, 4, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [4, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [4, 2, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [4, 3, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [5, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [5, 2, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [5, 3, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [5, 4, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [5, 5, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [5, 6, 1] },
+        // the festival masks mission without its masks (:189-201)
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [5, 6] },
+        // hunted: cancel once, then report from the band (:202-210)
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [1, 1, 2], "quests": [
+          { "id": 10107, "state": 1, "hunted": true }, { "id": 10108, "state": 1, "hunted": true }, { "id": 10109, "state": 1, "hunted": true },
+          { "id": 10110, "state": 1, "hunted": true }, { "id": 10111, "state": 1, "hunted": true }, { "id": 10112, "state": 1, "hunted": true },
+          { "id": 10113, "state": 1, "hunted": true }, { "id": 10114, "state": 1, "hunted": true }, { "id": 10115, "state": 1, "hunted": true },
+          { "id": 10116, "state": 1, "hunted": true }, { "id": 10117, "state": 1, "hunted": true }, { "id": 10118, "state": 1, "hunted": true },
+          { "id": 10119, "state": 1, "hunted": true }, { "id": 10120, "state": 1, "hunted": true }, { "id": 10121, "state": 1, "hunted": true },
+          { "id": 10122, "state": 1, "hunted": true }, { "id": 10123, "state": 1, "hunted": true }, { "id": 5055, "state": 1, "hunted": true },
+          { "id": 5056, "state": 1, "hunted": true }] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [1, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [2, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [5, 6, 1], "commands": ["@item 7187 30"] },
+        // above the band: "No.", then report every finished mission at once (:48-71, :176-187)
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "commands": ["@blvl 10", "@item 7187 30"], "answers": [2] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38, "answers": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+        { "npc": "Mission [71 - 85]", "map": "moc_para01", "x": 44, "y": 38 }
+      ]
+    },
+    {
+      "name": "eden-board-86-90",
+      "sources": ["upstream/rathena/npc/re/quests/eden/86-90.txt:20-201"],
+      "start": ["@str 99"],
+      "steps": [
+        // no mark: the three answers of the newcomer menu (86-90.txt:21-67)
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [2] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [3] },
+        // base 99, nothing running (:68-106)
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "commands": ["@item 22508 1"] },
+        // base 88: decline, take, still hunting (:110-200)
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "commands": ["@blvl -11"], "answers": [1, 1, 2] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 1, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 2, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 3, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [2, 1, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [2, 2, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [3, 1, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [3, 2, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [3, 3, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [3, 4, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [4, 1, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [4, 2, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [4, 3, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [4, 4, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [4, 5, 1] },
+        // hunted: reward and cooldown 4198 (:164-177); cooldown running (:158-163); cooldown over, take again (:185-199)
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 1], "quests": [{ "id": 4167, "state": 1, "hunted": true }] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 1] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 1, 1], "quests": [{ "id": 4198, "state": 1, "expired": true }] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 2], "quests": [{ "id": 4168, "state": 1, "hunted": true }] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "answers": [1, 2] },
+        // above the band: an unfinished mission is dropped, a finished one rewarded (:82-104)
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "commands": ["@blvl 5"] },
+        { "npc": "86-90 Mission Board", "map": "moc_para01", "x": 48, "y": 175, "quests": [{ "id": 4169, "state": 1, "hunted": true }] }
+      ]
+    },
+    {
+      "name": "eden-board-91-99",
+      "sources": ["upstream/rathena/npc/re/quests/eden/91-99.txt:20-218"],
+      "start": ["@str 99"],
+      "steps": [
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [2] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [3] },
+        // base 89: below the band, nothing running (91-99.txt:68-108)
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "commands": ["@item 22508 1", "@blvl -10"] },
+        // base 95, a third job (Rune Knight 4054) so the job experience tiers apply (:186-193)
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "commands": ["@blvl 6", "@job 4054"], "answers": [1, 1, 2] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 1, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 2, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 3, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [2, 1, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [2, 2, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [2, 3, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [3, 1, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [3, 2, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [3, 3, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [4, 1, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [4, 2, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [5, 1, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [5, 2, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [5, 3, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [5, 4, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [5, 5, 1] },
+        // hunted, one per job level tier (51-55, 56-60, 61-65, 66-68, 69)
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 1], "commands": ["@jlvl 52"], "quests": [{ "id": 4181, "state": 1, "hunted": true }] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 1] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 1, 1], "quests": [{ "id": 4212, "state": 1, "expired": true }] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 2], "commands": ["@jlvl -100", "@jlvl 57"], "quests": [{ "id": 4182, "state": 1, "hunted": true }] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [1, 3], "commands": ["@jlvl -100", "@jlvl 62"], "quests": [{ "id": 4183, "state": 1, "hunted": true }] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [2, 1], "commands": ["@jlvl -100", "@jlvl 66"], "quests": [{ "id": 4184, "state": 1, "hunted": true }] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "answers": [2, 2], "commands": ["@jlvl -100", "@jlvl 68"], "quests": [{ "id": 4185, "state": 1, "hunted": true }] },
+        // below the band: an unfinished mission is dropped, a finished one rewarded (:84-106)
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "commands": ["@blvl -30"] },
+        { "npc": "91-99 Mission Board", "map": "moc_para01", "x": 48, "y": 177, "quests": [{ "id": 4187, "state": 1, "hunted": true }] }
+      ]
+    },
+    // Gelkah and Rohtert (base 100-110). Base over 99 needs a third job: @job 4054 (Rune Knight, enum e_job).
+    {
+      "name": "eden-100-110-gelkah-rohtert",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_100_111.txt:18-1233", "https://ro.ntome.com/"],
+      "start": ["@str 99", "@job 4054"],
+      "steps": [
+        // no mark (eden_100_111.txt:32-35), then base 99 (:36-41), Rohtert the same (:1008-1019)
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95 },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95 },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@item 22508 1"] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95 },
+        // base 100: Rohtert before Gelkah's errand (:1031-1036)
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "commands": ["@blvl 1"] },
+        // Gelkah's errand (:43-103): turn down, then 'Who's your master?' and decline, then take it
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 2, 1] },
+        // 50 Brigan (7054) missing, then brought (:104-146)
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95 },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@item 7054 50"] },
+        // para_100lv01 2: go see Rohtert (:148), who moves it to 3 (:1037-1052)
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95 },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95 },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95 },
+        // kindness pass menu without a ticket (:915-918)
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@delitem 6549 10"], "answers": [3] },
+        // hunting 1-1 quest 13003: decline
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 1, 2] },
+        // hunting 1-1 quest 13003: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13003, "state": 1, "expired": true }], "answers": [1, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13003, "state": 1, "hunted": true }], "answers": [1, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 1] },
+        // hunting 1-1 quest 13003: cooldown over, take again
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13004, "state": 1, "expired": true }], "answers": [1, 1, 1, 1] },
+        // hunting 1-2 quest 13005: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13005, "state": 1, "expired": true }], "answers": [1, 1, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13005, "state": 1, "hunted": true }], "answers": [1, 1, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 2] },
+        // hunting 1-3 quest 13007: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 3, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13007, "state": 1, "expired": true }], "answers": [1, 1, 3] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13007, "state": 1, "hunted": true }], "answers": [1, 1, 3] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 3] },
+        // hunting 1-4 quest 13009: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 4, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13009, "state": 1, "expired": true }], "answers": [1, 1, 4] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13009, "state": 1, "hunted": true }], "answers": [1, 1, 4] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 4] },
+        // hunting 1-5 quest 13011: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 5, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13011, "state": 1, "expired": true }], "answers": [1, 1, 5] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13011, "state": 1, "hunted": true }], "answers": [1, 1, 5] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 1, 5] },
+        // hunting 2-1 quest 13013: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 2, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13013, "state": 1, "expired": true }], "answers": [1, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13013, "state": 1, "hunted": true }], "answers": [1, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 2, 1] },
+        // hunting 2-2 quest 13015: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 2, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13015, "state": 1, "expired": true }], "answers": [1, 2, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13015, "state": 1, "hunted": true }], "answers": [1, 2, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 2, 2] },
+        // hunting 3-1 quest 13017: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 3, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13017, "state": 1, "expired": true }], "answers": [1, 3, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13017, "state": 1, "hunted": true }], "answers": [1, 3, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 3, 1] },
+        // hunting 3-2 quest 13019: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 3, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13019, "state": 1, "expired": true }], "answers": [1, 3, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13019, "state": 1, "hunted": true }], "answers": [1, 3, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 3, 2] },
+        // hunting 3-3 quest 13021: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 3, 3, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13021, "state": 1, "expired": true }], "answers": [1, 3, 3] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13021, "state": 1, "hunted": true }], "answers": [1, 3, 3] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 3, 3] },
+        // hunting 4-1 quest 13023: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 4, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13023, "state": 1, "expired": true }], "answers": [1, 4, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13023, "state": 1, "hunted": true }], "answers": [1, 4, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 4, 1] },
+        // hunting 4-2 quest 13025: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 4, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13025, "state": 1, "expired": true }], "answers": [1, 4, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13025, "state": 1, "hunted": true }], "answers": [1, 4, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 4, 2] },
+        // hunting 5-1 quest 13040: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 5, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13040, "state": 1, "expired": true }], "answers": [1, 5, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13040, "state": 1, "hunted": true }], "answers": [1, 5, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 5, 1] },
+        // hunting 5-2 quest 13042: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 5, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13042, "state": 1, "expired": true }], "answers": [1, 5, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13042, "state": 1, "hunted": true }], "answers": [1, 5, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 5, 2] },
+        // hunting 5-3 quest 13044: take, time over, hunted, cooldown
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 5, 3, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13044, "state": 1, "expired": true }], "answers": [1, 5, 3] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13044, "state": 1, "hunted": true }], "answers": [1, 5, 3] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [1, 5, 3] },
+        // Inquire regards, para_100lv02 0-19
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 10"], "answers": [2] },
+        // Inquire regards, para_100lv02 20-39
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 30"], "answers": [2] },
+        // Inquire regards, para_100lv02 40-59, para_100lv01 3 -> 4
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 50"], "answers": [2] },
+        // Inquire regards, para_100lv02 40-59 again
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 50"], "answers": [2] },
+        // Inquire regards, para_100lv02 60-79, -> 5
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 70"], "answers": [2] },
+        // Inquire regards, para_100lv02 60-79 again
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 70"], "answers": [2] },
+        // Inquire regards, para_100lv02 80-100
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 90"], "answers": [2] },
+        // Inquire regards, para_100lv02 over 100, answer 1
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 101"], "answers": [2, 1] },
+        // Inquire regards, para_100lv02 over 100, answer 2
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 101"], "answers": [2, 2] },
+        // Inquire regards, para_100lv02 over 100, answer 3
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@set para_100lv02 101"], "answers": [2, 3] },
+        // kindness pass: what is it (both answers), exchange 1 and 10, the three stories
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@item 6549 70"], "answers": [3, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 1, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 1, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 3] },
+        // not enough passes for each
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@delitem 6549 100", "@item 6549 5"], "answers": [3, 2, 2, 3] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 1, 2] },
+        // the stories again: each rand(1,3) site gives its next value
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@item 6549 150"], "answers": [3, 2, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 2] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 2, 3] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 1, 1] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "answers": [3, 2, 1, 1] },
+        // Arclouse declined (:214-217)
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "quests": [{ "id": 13006, "state": 1, "expired": true }], "answers": [1, 1, 2, 2] },
+        // Rohtert, para_100lv01 4: both answers, 5, then 6 with the Tendrilion request
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "commands": ["@set para_100lv01 4"], "answers": [1] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "commands": ["@set para_100lv01 4"], "answers": [2] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "commands": ["@set para_100lv01 5"] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "commands": ["@set para_100lv01 6"], "answers": [2] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "answers": [1, 1, 1, 1] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "quests": [{ "id": 13046, "state": 1, "expired": true }] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "quests": [{ "id": 13046, "state": 1, "hunted": true }] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95 },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "quests": [{ "id": 13047, "state": 1, "expired": true }], "answers": [2] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "answers": [2] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "answers": [1] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "quests": [{ "id": 13048, "state": 1, "expired": true }] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "quests": [{ "id": 13048, "state": 1, "hunted": true }] },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95 },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "quests": [{ "id": 13049, "state": 1, "expired": true }], "answers": [1] },
+        // base over 110: Gelkah pays the finished requests and drops the rest, Rohtert clears his
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95, "commands": ["@blvl 20"], "quests": [{ "id": 13003, "state": 1, "hunted": true }, { "id": 13005, "state": 1 }, { "id": 13007, "state": 1, "hunted": true }, { "id": 13004, "state": 1, "expired": true }] },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95 },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95 },
+        { "npc": "Gelkah", "map": "moc_para01", "x": 37, "y": 95 },
+        { "npc": "Rohtert", "map": "moc_para01", "x": 41, "y": 95, "quests": [{ "id": 13047, "state": 1, "expired": true }, { "id": 13049, "state": 1, "expired": true }, { "id": 13048, "state": 1 }, { "id": 13046, "state": 1 }] }
+      ]
+    },
+    // Mingmin (base 111-120).
+    {
+      "name": "eden-111-120-mingmin",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_111_120.txt:18-1151"],
+      "start": ["@str 99", "@job 4054"],
+      "steps": [
+        // no mark (eden_111_120.txt:20-24)
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95 },
+        // para_110lv01 0: 'Nothing in particular', then 'Quests!' (:25-80)
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "commands": ["@item 22508 1"], "answers": [1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2] },
+        // para_110lv01 1, 2, 3 (:81-187); 3 with para_100lv02 over 100 and not
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "commands": ["@set para_110lv01 3", "@set para_100lv02 101"], "answers": [1, 1] },
+        // small talk before the contract (:964-1086)
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [2, 1, 2, 3, 4] },
+        // research below 111 (:198-210)
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1] },
+        // base 111: the contract, gestures, then think it over, then sign (:211-307)
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "commands": ["@blvl 12"], "answers": [1, 1, 3, 4, 2, 1, 1, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 1, 1, 1] },
+        // small talk after the contract
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [2, 1, 2, 3, 4] },
+        // research 1-1 quest 13067: decline
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1, 1, 2] },
+        // research 1-1 quest 13067: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1, 1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13067, "state": 1, "expired": true }], "answers": [1, 1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13067, "state": 1, "hunted": true }], "answers": [1, 1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1, 1] },
+        // research 1-1 quest 13067: cooldown over, take again
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13068, "state": 1, "expired": true }], "answers": [1, 1, 1, 1] },
+        // research 1-2 quest 13069: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1, 2, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13069, "state": 1, "expired": true }], "answers": [1, 1, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13069, "state": 1, "hunted": true }], "answers": [1, 1, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1, 2] },
+        // research 1-3 quest 13071: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1, 3, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13071, "state": 1, "expired": true }], "answers": [1, 1, 3] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13071, "state": 1, "hunted": true }], "answers": [1, 1, 3] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 1, 3] },
+        // research 2-1 quest 13073: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13073, "state": 1, "expired": true }], "answers": [1, 2, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13073, "state": 1, "hunted": true }], "answers": [1, 2, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 1] },
+        // research 2-2 quest 13075: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 2, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13075, "state": 1, "expired": true }], "answers": [1, 2, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13075, "state": 1, "hunted": true }], "answers": [1, 2, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 2] },
+        // research 2-3 quest 13077: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 3, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13077, "state": 1, "expired": true }], "answers": [1, 2, 3] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13077, "state": 1, "hunted": true }], "answers": [1, 2, 3] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 3] },
+        // gathering 2-4 quest 13079: quit, take, items missing, items, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 4, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 4, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 4] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "commands": ["@item 7449 20"], "answers": [1, 2, 4] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 2, 4] },
+        // research 3-1 quest 13081: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13081, "state": 1, "expired": true }], "answers": [1, 3, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13081, "state": 1, "hunted": true }], "answers": [1, 3, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 1] },
+        // research 3-2 quest 13083: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 2, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13083, "state": 1, "expired": true }], "answers": [1, 3, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13083, "state": 1, "hunted": true }], "answers": [1, 3, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 2] },
+        // research 3-3 quest 13085: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 3, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13085, "state": 1, "expired": true }], "answers": [1, 3, 3] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13085, "state": 1, "hunted": true }], "answers": [1, 3, 3] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 3] },
+        // research 3-4 quest 13087: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 4, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13087, "state": 1, "expired": true }], "answers": [1, 3, 4] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13087, "state": 1, "hunted": true }], "answers": [1, 3, 4] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 4] },
+        // research 3-5 quest 13089: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 5, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13089, "state": 1, "expired": true }], "answers": [1, 3, 5] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13089, "state": 1, "hunted": true }], "answers": [1, 3, 5] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 5] },
+        // gathering 3-6 quest 13091: quit, take, items missing, items, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 6, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 6, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 6] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "commands": ["@item 6023 20"], "answers": [1, 3, 6] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 3, 6] },
+        // research 4-1 quest 13093: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 1, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13093, "state": 1, "expired": true }], "answers": [1, 4, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13093, "state": 1, "hunted": true }], "answers": [1, 4, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 1] },
+        // research 4-2 quest 13095: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 2, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13095, "state": 1, "expired": true }], "answers": [1, 4, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13095, "state": 1, "hunted": true }], "answers": [1, 4, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 2] },
+        // research 4-3 quest 13097: take, time over, hunted, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 3, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13097, "state": 1, "expired": true }], "answers": [1, 4, 3] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13097, "state": 1, "hunted": true }], "answers": [1, 4, 3] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 3] },
+        // gathering 4-4 quest 13099: quit, take, items missing, items, cooldown
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 4, 2] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 4, 1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 4] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "commands": ["@item 7094 10", "@item 7317 20"], "answers": [1, 4, 4] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [1, 4, 4] },
+        // base over 120: the contract ends, finished research paid, the rest dropped (:923-962)
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "commands": ["@blvl 10", "@item 7449 20", "@item 6023 20", "@item 7094 10", "@item 7317 20"], "quests": [{ "id": 13067, "state": 1, "hunted": true }, { "id": 13069, "state": 1 }, { "id": 13071, "state": 1, "expired": true }, { "id": 13079, "state": 1 }, { "id": 13091, "state": 1 }, { "id": 13099, "state": 1 }, { "id": 13074, "state": 1 }], "answers": [1] },
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "quests": [{ "id": 13079, "state": 1 }, { "id": 13092, "state": 1 }], "answers": [1] },
+        // small talk after the contract ended
+        { "npc": "Mingmin", "map": "moc_para01", "x": 17, "y": 95, "answers": [2, 1, 2, 3, 4] }
+      ]
+    },
+    // Aigu and Melody-Jack (base 121-130); starts at base 120 for the below-the-band answers, 121 from the first request on.
+    {
+      "name": "eden-121-130-aigu-melody",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_121_130.txt:18-809"],
+      "start": ["@str 99", "@job 4054", "@blvl 21"],
+      "steps": [
+        // no mark (eden_121_130.txt:567-570, :20-23)
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77 },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81 },
+        // para_120lv01 0: Melody-Jack waits for Aigu (:24-25)
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "commands": ["@item 22508 1"] },
+        // Aigu: 'not the nice kind', then 'Sure' (:571-592)
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [2] },
+        // Aigu small talk, then requests below 121 (:597-610)
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [2] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1] },
+        // Melody-Jack para_120lv01 1: walking up sets off its OnTouch_ talk (:555-561); the click (:26-53) is made from a
+        // cell outside its 8x8 area ("area"), and it sets para_120lv01 2
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81 },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "area": [8, 8], "answers": [1] },
+        // small talk, then requests below 121
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "commands": ["@set para_120lv01 2"], "answers": [2, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [2, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [2, 3] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [2, 4] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1] },
+        // Melody-Jack 1-1 quest 13119: decline
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "commands": ["@blvl 1"], "answers": [1, 1, 1, 2] },
+        // Melody-Jack 1-1 quest 13119: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 1, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13119, "state": 1, "expired": true }], "answers": [1, 1, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13119, "state": 1, "hunted": true }], "answers": [1, 1, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 1] },
+        // Melody-Jack 1-1 quest 13119: cooldown over, take again
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13120, "state": 1, "expired": true }], "answers": [1, 1, 1, 1] },
+        // Melody-Jack 1-2 quest 13121: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 2, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13121, "state": 1, "expired": true }], "answers": [1, 1, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13121, "state": 1, "hunted": true }], "answers": [1, 1, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 2] },
+        // Melody-Jack 1-3 quest 13123: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 3, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13123, "state": 1, "expired": true }], "answers": [1, 1, 3] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13123, "state": 1, "hunted": true }], "answers": [1, 1, 3] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 3] },
+        // Melody-Jack 1-4 quest 13125: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 4, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13125, "state": 1, "expired": true }], "answers": [1, 1, 4] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13125, "state": 1, "hunted": true }], "answers": [1, 1, 4] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 4] },
+        // Melody-Jack 2-1 quest 13127: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 2, 1, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13127, "state": 1, "expired": true }], "answers": [1, 2, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13127, "state": 1, "hunted": true }], "answers": [1, 2, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 2, 1] },
+        // Melody-Jack 2-2 quest 13129: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 2, 2, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13129, "state": 1, "expired": true }], "answers": [1, 2, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13129, "state": 1, "hunted": true }], "answers": [1, 2, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 2, 2] },
+        // Melody-Jack 2-3 quest 13131: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 2, 3, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13131, "state": 1, "expired": true }], "answers": [1, 2, 3] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13131, "state": 1, "hunted": true }], "answers": [1, 2, 3] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 2, 3] },
+        // Melody-Jack 3-1 quest 13133: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 3, 1, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13133, "state": 1, "expired": true }], "answers": [1, 3, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13133, "state": 1, "hunted": true }], "answers": [1, 3, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 3, 1] },
+        // Melody-Jack 3-2 quest 13135: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 3, 2, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13135, "state": 1, "expired": true }], "answers": [1, 3, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13135, "state": 1, "hunted": true }], "answers": [1, 3, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 3, 2] },
+        // Melody-Jack 3-3 quest 13137: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 3, 3, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13137, "state": 1, "expired": true }], "answers": [1, 3, 3] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13137, "state": 1, "hunted": true }], "answers": [1, 3, 3] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 3, 3] },
+        // Melody-Jack 4-1 quest 13139: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 4, 1, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13139, "state": 1, "expired": true }], "answers": [1, 4, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13139, "state": 1, "hunted": true }], "answers": [1, 4, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 4, 1] },
+        // Melody-Jack 4-2 quest 13141: take, time over, hunted, cooldown
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 4, 2, 1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13141, "state": 1, "expired": true }], "answers": [1, 4, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13141, "state": 1, "hunted": true }], "answers": [1, 4, 2] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 4, 2] },
+        // Aigu search 1: take, trace of an adventurer, report, cooldown
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 1, 2] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 1, 1] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 1] },
+        { "npc": "Trace of an adventurer", "map": "thana_step", "x": 167, "y": 292 },
+        { "npc": "Trace of an adventurer", "map": "thana_step", "x": 167, "y": 292 },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 1] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 1] },
+        // Aigu search 2: take, trace of an adventurer, report, cooldown
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 2, 1] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 2] },
+        { "npc": "Trace of an adventurer", "map": "ra_san05", "x": 265, "y": 69 },
+        { "npc": "Trace of an adventurer", "map": "ra_san05", "x": 265, "y": 69 },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 2] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 2] },
+        // Aigu search 3: take, trace of an adventurer, report, cooldown
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 3, 1] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 3] },
+        { "npc": "Trace of an adventurer", "map": "abbey02", "x": 155, "y": 290 },
+        { "npc": "Trace of an adventurer", "map": "abbey02", "x": 155, "y": 290 },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 3] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 3] },
+        // Aigu search 4: take, trace of an adventurer, report, cooldown
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 4, 1] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 4] },
+        { "npc": "Trace of an adventurer", "map": "abyss_03", "x": 102, "y": 140 },
+        { "npc": "Trace of an adventurer", "map": "abyss_03", "x": 102, "y": 140 },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 4] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "answers": [1, 4] },
+        // Suspicious Monster in Thanatos Tower (:780-800)
+        { "npc": "Suspicious Monster", "map": "tha_t06", "x": 126, "y": 128, "answers": [2] },
+        { "npc": "Suspicious Monster", "map": "tha_t06", "x": 126, "y": 128, "answers": [1, 2] },
+        { "npc": "Suspicious Monster", "map": "tha_t06", "x": 126, "y": 128, "answers": [1, 1] },
+        { "npc": "Suspicious Monster", "map": "tha_t06", "x": 126, "y": 128, "quests": [{ "id": 13107, "state": 1 }], "answers": [1, 1], "expectWarp": true },
+        // base over 130: both drop or pay what is left (:503-521, :710-723)
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "commands": ["@blvl 10"], "quests": [{ "id": 13115, "state": 1, "expired": true }], "answers": [1] },
+        { "npc": "Aigu", "map": "moc_para01", "x": 17, "y": 77, "quests": [{ "id": 13107, "state": 1 }, { "id": 13112, "state": 1 }, { "id": 13118, "state": 1 }], "answers": [1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "quests": [{ "id": 13119, "state": 1, "hunted": true }, { "id": 13121, "state": 1 }, { "id": 13124, "state": 1 }], "answers": [1] },
+        { "npc": "Melody-Jack", "map": "moc_para01", "x": 44, "y": 81, "answers": [1, 1, 1] }
+      ]
+    },
+    // Ragi (base 131-140): base 121 at start, 131 from the first request on.
+    {
+      "name": "eden-131-140-ragi",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_131_140.txt:18-587"],
+      "start": ["@str 99", "@job 4054", "@blvl 22"],
+      "steps": [
+        // no mark (eden_131_140.txt:21-24), then para_130lv01 0 (:25-34)
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76 },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "commands": ["@item 22508 1"] },
+        // conversation (:497-531), then requests below 131
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [2, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [2, 2] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [2, 3] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [2, 4] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1] },
+        // Ragi 1-1 quest 13143: decline
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "commands": ["@blvl 10"], "answers": [1, 1, 1, 2] },
+        // Ragi 1-1 quest 13143: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 1, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13143, "state": 1, "expired": true }], "answers": [1, 1, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13143, "state": 1, "hunted": true }], "answers": [1, 1, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 1] },
+        // Ragi 1-1 quest 13143: cooldown over, take again
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13144, "state": 1, "expired": true }], "answers": [1, 1, 1, 1] },
+        // Ragi 1-2 quest 13145: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 2, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13145, "state": 1, "expired": true }], "answers": [1, 1, 2] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13145, "state": 1, "hunted": true }], "answers": [1, 1, 2] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 2] },
+        // Ragi 1-3 quest 13147: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 3, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13147, "state": 1, "expired": true }], "answers": [1, 1, 3] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13147, "state": 1, "hunted": true }], "answers": [1, 1, 3] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 3] },
+        // Ragi 1-4 quest 13149: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 4, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13149, "state": 1, "expired": true }], "answers": [1, 1, 4] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13149, "state": 1, "hunted": true }], "answers": [1, 1, 4] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 4] },
+        // Ragi 1-5 quest 13151: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 5, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13151, "state": 1, "expired": true }], "answers": [1, 1, 5] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13151, "state": 1, "hunted": true }], "answers": [1, 1, 5] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 5] },
+        // Ragi 1-6 quest 13153: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 6, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13153, "state": 1, "expired": true }], "answers": [1, 1, 6] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13153, "state": 1, "hunted": true }], "answers": [1, 1, 6] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 1, 6] },
+        // Ragi 2-1 quest 13155: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 2, 1, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13155, "state": 1, "expired": true }], "answers": [1, 2, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13155, "state": 1, "hunted": true }], "answers": [1, 2, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 2, 1] },
+        // Ragi 2-2 quest 13157: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 2, 2, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13157, "state": 1, "expired": true }], "answers": [1, 2, 2] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13157, "state": 1, "hunted": true }], "answers": [1, 2, 2] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 2, 2] },
+        // Ragi 2-3 quest 13159: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 2, 3, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13159, "state": 1, "expired": true }], "answers": [1, 2, 3] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13159, "state": 1, "hunted": true }], "answers": [1, 2, 3] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 2, 3] },
+        // Ragi 3-1 quest 13161: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 3, 1, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13161, "state": 1, "expired": true }], "answers": [1, 3, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13161, "state": 1, "hunted": true }], "answers": [1, 3, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 3, 1] },
+        // Ragi 3-2 quest 13163: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 3, 2, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13163, "state": 1, "expired": true }], "answers": [1, 3, 2] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13163, "state": 1, "hunted": true }], "answers": [1, 3, 2] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 3, 2] },
+        // Ragi 3-3 quest 13165: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 3, 3, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13165, "state": 1, "expired": true }], "answers": [1, 3, 3] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13165, "state": 1, "hunted": true }], "answers": [1, 3, 3] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 3, 3] },
+        // Ragi 3-4 quest 13167: take, time over, hunted, cooldown
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 3, 4, 1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13167, "state": 1, "expired": true }], "answers": [1, 3, 4] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "quests": [{ "id": 13167, "state": 1, "hunted": true }], "answers": [1, 3, 4] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1, 3, 4] },
+        // base over 140: finished stories paid, the rest dropped (:476-495)
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "commands": ["@blvl 10"], "quests": [{ "id": 13143, "state": 1, "hunted": true }, { "id": 13145, "state": 1 }, { "id": 13155, "state": 1, "expired": true }, { "id": 13162, "state": 1 }], "answers": [1] },
+        { "npc": "Ragi", "map": "moc_para01", "x": 41, "y": 76, "answers": [1] }
+      ]
+    },
+    // Eden tutorial (moc_para01 north). The quizzes draw one of three question sets with rand(1,3); the answers try
+    // the three sets in turn (nine rounds), and a second talk tries again if all nine missed.
+    {
+      "name": "eden-tutorial",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_tutorial.txt:18-1564"],
+      "start": ["@str 99", "@allskill"],
+      "steps": [
+        // as a Novice (eden_tutorial.txt:19-20); the goal NPC too (:635-639)
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178 },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179 },
+        // a Swordman: busy, then take quest 9167 (:21-91)
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "commands": ["@job 1"], "answers": [2] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [1] },
+        // 9167 wants a mercenary out (:93-108); the walk has none, so @completequest/@setquest move on
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178 },
+        // 9168: where is the quest window, no, then the text answer (always empty here, so wrong: :184-220)
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "commands": ["@completequest 9167", "@setquest 9168"], "answers": [3] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [2] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [1] },
+        // 9169 without and with item 12580 (:244-286)
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "commands": ["@completequest 9168", "@setquest 9169"] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "commands": ["@item 12580 1"] },
+        // 9170 still holding 12580, then without it (:287-325)
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178 },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "commands": ["@delitem 12580 1"] },
+        // 9171: no 10 Jellopy, both answers, then with them (:326-407)
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [1] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [2] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "commands": ["@item 909 10"] },
+        // 9172: a Mattle missing, then 'not yet', then done (:408-444)
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "commands": ["@delitem 15034 1"] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "commands": ["@item 15034 1"], "answers": [2] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [1] },
+        // 9173: the help topics, again too soon, then again after the wait: no, yes (:445-564)
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [2] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [3] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [4] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [5] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [6] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [1] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "quests": [{ "id": 9173, "state": 1, "expired": true }], "answers": [1, 2] },
+        { "npc": "Tutorial Instructor", "map": "moc_para01", "x": 34, "y": 178, "answers": [1, 1, 1] },
+        // Siege Master before the goal's challenge (:808-811)
+        { "npc": "Siege Master", "map": "moc_para01", "x": 24, "y": 175 },
+        // Tutorial Goal: dull, give up, challenge (:640-665)
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179, "answers": [2] },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179, "answers": [1, 2] },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179, "answers": [1, 1] },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179 },
+        // Siege Master (quest 4161): end, give up, then the quiz until a round fits; then the done branch
+        { "npc": "Siege Master", "map": "moc_para01", "x": 24, "y": 175, "answers": [2] },
+        { "npc": "Siege Master", "map": "moc_para01", "x": 24, "y": 175, "answers": [1, 3] },
+        { "npc": "Siege Master", "map": "moc_para01", "x": 24, "y": 175, "answers": [1, 2, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4] },
+        // quiz again (quest reset) for the other two question sets
+        { "npc": "Siege Master", "map": "moc_para01", "x": 24, "y": 175, "commands": ["@erasequest 4162", "@erasequest 4161", "@setquest 4161"], "answers": [1, 2, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4] },
+        { "npc": "Siege Master", "map": "moc_para01", "x": 24, "y": 175, "commands": ["@erasequest 4162", "@erasequest 4161", "@setquest 4161"], "answers": [1, 2, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4, 1, 2, 3, 1, 1, 4, 2, 3, 1, 4, 2, 4] },
+        { "npc": "Siege Master", "map": "moc_para01", "x": 24, "y": 175, "answers": [1] },
+        { "npc": "Siege Master", "map": "moc_para01", "x": 24, "y": 175, "answers": [2] },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179 },
+        // Party Recruiting Expert (quest 4162): end, give up, then the quiz until a round fits; then the done branch
+        { "npc": "Party Recruiting Expert", "map": "moc_para01", "x": 21, "y": 172, "answers": [2] },
+        { "npc": "Party Recruiting Expert", "map": "moc_para01", "x": 21, "y": 172, "answers": [1, 3] },
+        { "npc": "Party Recruiting Expert", "map": "moc_para01", "x": 21, "y": 172, "answers": [1, 2, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3] },
+        // quiz again (quest reset) for the other two question sets
+        { "npc": "Party Recruiting Expert", "map": "moc_para01", "x": 21, "y": 172, "commands": ["@erasequest 4163", "@erasequest 4162", "@setquest 4162"], "answers": [1, 2, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3] },
+        { "npc": "Party Recruiting Expert", "map": "moc_para01", "x": 21, "y": 172, "commands": ["@erasequest 4163", "@erasequest 4162", "@setquest 4162"], "answers": [1, 2, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3, 1, 4, 3, 2, 1, 1, 3, 2, 1, 4, 3, 3] },
+        { "npc": "Party Recruiting Expert", "map": "moc_para01", "x": 21, "y": 172, "answers": [1] },
+        { "npc": "Party Recruiting Expert", "map": "moc_para01", "x": 21, "y": 172, "answers": [2] },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179 },
+        // Battleground Master (quest 4163): end, give up, then the quiz until a round fits; then the done branch
+        { "npc": "Battleground Master", "map": "moc_para01", "x": 12, "y": 179, "answers": [2] },
+        { "npc": "Battleground Master", "map": "moc_para01", "x": 12, "y": 179, "answers": [1, 3] },
+        { "npc": "Battleground Master", "map": "moc_para01", "x": 12, "y": 179, "answers": [1, 2, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3] },
+        // quiz again (quest reset) for the other two question sets
+        { "npc": "Battleground Master", "map": "moc_para01", "x": 12, "y": 179, "commands": ["@erasequest 4164", "@erasequest 4163", "@setquest 4163"], "answers": [1, 2, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3] },
+        { "npc": "Battleground Master", "map": "moc_para01", "x": 12, "y": 179, "commands": ["@erasequest 4164", "@erasequest 4163", "@setquest 4163"], "answers": [1, 2, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 3] },
+        { "npc": "Battleground Master", "map": "moc_para01", "x": 12, "y": 179, "answers": [1] },
+        { "npc": "Battleground Master", "map": "moc_para01", "x": 12, "y": 179, "answers": [2] },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179 },
+        // Memorial Dungeon Expert (quest 4164): end, give up, then the quiz until a round fits; then the done branch
+        { "npc": "Memorial Dungeon Expert", "map": "moc_para01", "x": 28, "y": 167, "answers": [2] },
+        { "npc": "Memorial Dungeon Expert", "map": "moc_para01", "x": 28, "y": 167, "answers": [1, 3] },
+        { "npc": "Memorial Dungeon Expert", "map": "moc_para01", "x": 28, "y": 167, "answers": [1, 2, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3] },
+        // quiz again (quest reset) for the other two question sets
+        { "npc": "Memorial Dungeon Expert", "map": "moc_para01", "x": 28, "y": 167, "commands": ["@erasequest 4165", "@erasequest 4164", "@setquest 4164"], "answers": [1, 2, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3] },
+        { "npc": "Memorial Dungeon Expert", "map": "moc_para01", "x": 28, "y": 167, "commands": ["@erasequest 4165", "@erasequest 4164", "@setquest 4164"], "answers": [1, 2, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3, 1, 1, 3, 3, 1, 3, 1, 4, 1, 4, 1, 3] },
+        { "npc": "Memorial Dungeon Expert", "map": "moc_para01", "x": 28, "y": 167, "answers": [1] },
+        { "npc": "Memorial Dungeon Expert", "map": "moc_para01", "x": 28, "y": 167, "answers": [2] },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179 },
+        // Map Expert (quest 4165): end, give up, then the quiz until a round fits; then the done branch
+        { "npc": "Map Expert", "map": "moc_para01", "x": 14, "y": 168, "answers": [2] },
+        { "npc": "Map Expert", "map": "moc_para01", "x": 14, "y": 168, "answers": [1, 3] },
+        { "npc": "Map Expert", "map": "moc_para01", "x": 14, "y": 168, "answers": [1, 2, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4] },
+        // quiz again (quest reset) for the other two question sets
+        { "npc": "Map Expert", "map": "moc_para01", "x": 14, "y": 168, "commands": ["@erasequest 4166", "@erasequest 4165", "@setquest 4165"], "answers": [1, 2, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4] },
+        { "npc": "Map Expert", "map": "moc_para01", "x": 14, "y": 168, "commands": ["@erasequest 4166", "@erasequest 4165", "@setquest 4165"], "answers": [1, 2, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4, 1, 3, 4, 2, 1, 1, 4, 2, 1, 2, 1, 4] },
+        { "npc": "Map Expert", "map": "moc_para01", "x": 14, "y": 168, "answers": [1] },
+        { "npc": "Map Expert", "map": "moc_para01", "x": 14, "y": 168, "answers": [2] },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179 },
+        { "npc": "Tutorial Goal", "map": "moc_para01", "x": 32, "y": 179 }
+      ]
+    },
+    // Eden newcomer training (para_suv01), first path: Talking Dog (base 12-19), Karl (26-32), Hooksha (40-49), as a Novice.
+    {
+      "name": "eden-newcomer-dog-karl-hooksha",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_quests.txt:23-602, :604-836, :1030-1171, :1363-1630, :1772-2156"],
+      "start": ["@str 99", "@blvl -88"],
+      "steps": [
+        // no mark (eden_quests.txt:25-33)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // ignore, then base 11: too low (:387-398)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "commands": ["@item 22508 1"], "answers": [3] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "answers": [1, 1] },
+        // base 14: 'Ignore.', 'What?!' and refuse, then join: Talking Dog (:34-115, :399-427)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "commands": ["@blvl 3"], "answers": [1, 2] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "answers": [2, 1, 2] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "answers": [2, 1, 1] },
+        // para_suv01 1-4 (:116-124)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Talking Dog: the three answers (:604-652)
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253, "answers": [1] },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253, "answers": [3] },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253, "answers": [2] },
+        // each hunt: not yet (heal), then hunted (:653-793)
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253 },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253, "quests": [{ "id": 7129, "state": 1, "hunted": true }] },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253 },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253, "quests": [{ "id": 7130, "state": 1, "hunted": true }] },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253 },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253, "quests": [{ "id": 7131, "state": 1, "hunted": true }] },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253 },
+        // back to Boya (:125-144), then para 11 (:172-176)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        { "npc": "Talking Dog", "map": "moc_fild11", "x": 180, "y": 253 },
+        // Michael: where is here, upgrade (nothing yet), supplies: check bag, then take (:1772-1816, :1991-2051)
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [3] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1, 1] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1] },
+        // para 12 below 26 (:203-210), then base 28: no way, then Karl (:177-202, :460-494)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "commands": ["@blvl 14"], "answers": [1] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "answers": [2] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Karl (:1030-1171)
+        { "npc": "Eden Member Karl", "map": "pay_arche", "x": 41, "y": 136 },
+        { "npc": "Eden Member Karl", "map": "pay_arche", "x": 41, "y": 136 },
+        { "npc": "Eden Member Karl", "map": "pay_arche", "x": 41, "y": 136, "quests": [{ "id": 7139, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Karl", "map": "pay_arche", "x": 41, "y": 136 },
+        { "npc": "Eden Member Karl", "map": "pay_arche", "x": 41, "y": 136, "quests": [{ "id": 7140, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Karl", "map": "pay_arche", "x": 41, "y": 136 },
+        // Boya: para 16 -> 22 (:217-229), 22 (:247-253)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Michael para 22: the Novice dagger (:1817-1902, :2076-2156)
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1, 1] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1, 2] },
+        // para 23: nothing, then below 40, then base 40: Hooksha (:254-281, :531-556)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "answers": [2] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "answers": [1] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "commands": ["@blvl 12"], "answers": [1] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Hooksha 24-28 (:1363-1522)
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175, "quests": [{ "id": 7148, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175, "quests": [{ "id": 7149, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175, "quests": [{ "id": 7150, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        // Boya 28 -> 37 (:288-301), 37 (:343-354)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Michael para 37: the Novice dagger II (:1903-1980)
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1, 1] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1] },
+        // para 38 (:355-378)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // hat upgrade: never mind, no, yes, then already upgraded (:2005-2075)
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [3, 7] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [3, 1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [3, 1, 1] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [3] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv02 3", "@delitem 5583 5"], "answers": [3] }
+      ]
+    },
+    // Eden newcomer training, second path: Timid Cat (base 20-25), Cloud (33-39), Hooksha (50-59), then a Swordman.
+    {
+      "name": "eden-newcomer-cat-cloud-hooksha",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_quests.txt:23-602, :838-1028, :1173-1361, :1363-1630"],
+      "start": ["@str 99", "@blvl -77"],
+      "steps": [
+        // base 22: Timid Cat (:428-457)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "commands": ["@item 22508 1"], "answers": [1, 1] },
+        // Timid Cat before (:839-845), then the three answers (:846-901)
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262, "commands": ["@set para_suv01 5"] },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262, "commands": ["@set para_suv01 6"], "answers": [1] },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262, "answers": [2] },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262, "answers": [3] },
+        // Boya para 7-9 (:145-151)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262 },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262, "quests": [{ "id": 7134, "state": 1, "hunted": true }] },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262 },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262, "quests": [{ "id": 7135, "state": 1, "hunted": true }] },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262 },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262, "quests": [{ "id": 7136, "state": 1, "hunted": true }] },
+        { "npc": "Timid Cat", "map": "prt_sewb1", "x": 131, "y": 262 },
+        // Boya para 10 -> 11 (:152-171)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1, 2] },
+        // Cloud before para 17, with and without the mark (:1173-1190)
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264 },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264, "commands": ["@delitem 22508 1"] },
+        // Karl before para 13, without and with the mark (:1031-1043)
+        { "npc": "Eden Member Karl", "map": "pay_arche", "x": 41, "y": 136 },
+        { "npc": "Eden Member Karl", "map": "pay_arche", "x": 41, "y": 136, "commands": ["@item 22508 1"] },
+        // base 35: Cloud (:495-529)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "commands": ["@blvl 13"], "answers": [2] },
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Cloud 17-21 (:1191-1360)
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264, "answers": [2] },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264, "answers": [3] },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264, "answers": [1] },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264 },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264, "quests": [{ "id": 7143, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264 },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264, "quests": [{ "id": 7144, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264 },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264, "quests": [{ "id": 7145, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Cloud", "map": "anthell01", "x": 29, "y": 264 },
+        // Boya 21 -> 22 (:237-246)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Michael para 22 as a Swordman: two swords to choose from
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@job 1"], "answers": [1, 2, 1] },
+        // Hooksha before para 24 (:1364-1385)
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        // base 55: Hooksha 29-32 (:557-581)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "commands": ["@blvl 20"], "answers": [1] },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175, "quests": [{ "id": 7153, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175, "quests": [{ "id": 7154, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 },
+        // Boya 29-31 and 32 -> 37 (:302-321)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Michael para 37 as a Swordman
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "answers": [1, 2, 2] },
+        { "npc": "Eden Member Hooksha", "map": "in_orcs01", "x": 38, "y": 175 }
+      ]
+    },
+    // Eden newcomer training, third path: Callandiva (base 60+), Michael's weapon for each first job, and the Chef.
+    {
+      "name": "eden-newcomer-callandiva-michael-chef",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_quests.txt:23-602, :1632-1770, :1772-2460"],
+      "start": ["@str 99", "@blvl -34"],
+      "steps": [
+        // Callandiva before para 33, without and with the mark (:1633-1659)
+        { "npc": "Eden Member Callandiva", "map": "iz_dun04", "x": 43, "y": 46 },
+        { "npc": "Eden Member Callandiva", "map": "iz_dun04", "x": 43, "y": 46, "commands": ["@item 22508 1"] },
+        // base 65, para 23: Callandiva (:582-600)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35, "commands": ["@set para_suv01 23"], "answers": [1] },
+        // Callandiva 33-36 (:1660-1756)
+        { "npc": "Eden Member Callandiva", "map": "iz_dun04", "x": 43, "y": 46 },
+        { "npc": "Eden Member Callandiva", "map": "iz_dun04", "x": 43, "y": 46 },
+        { "npc": "Eden Member Callandiva", "map": "iz_dun04", "x": 43, "y": 46, "quests": [{ "id": 7157, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Callandiva", "map": "iz_dun04", "x": 43, "y": 46 },
+        { "npc": "Eden Member Callandiva", "map": "iz_dun04", "x": 43, "y": 46, "quests": [{ "id": 7158, "state": 1, "hunted": true }] },
+        { "npc": "Eden Member Callandiva", "map": "iz_dun04", "x": 43, "y": 46 },
+        // Boya 33-35 and 36 -> 37 (:322-342)
+        { "npc": "Instructor Boya", "map": "moc_para01", "x": 25, "y": 35 },
+        // Michael para 37 as an Acolyte (mace or staff)
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@job 4"], "answers": [1, 2, 1] },
+        // as a Mage, an Archer, a Merchant, a Thief (one weapon each, or two)
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 37", "@job 2"], "answers": [1, 2, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 37", "@job 3"], "answers": [1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 37", "@job 5"], "answers": [1, 2, 1] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 37", "@job 6"], "answers": [1, 2] },
+        // para 22 as a Mage, an Acolyte, an Archer, a Merchant
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 22", "@job 2"], "answers": [1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 22", "@job 4"], "answers": [1, 2, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 22", "@job 3"], "answers": [1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 22", "@job 5"], "answers": [1, 2, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 22", "@set para_suv02 0", "@job 6"], "answers": [1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 37", "@set para_suv02 0"], "answers": [1, 2] },
+        // Gunslinger and Summoner, both stages
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 22", "@job 24"], "answers": [1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 37"], "answers": [1, 2] }, // still a Gunslinger (@job 24 again fails, pc_jobchange: nothing to change)
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 22", "@job 4218"], "answers": [1, 2] },
+        { "npc": "Administrator Michael", "map": "moc_para01", "x": 112, "y": 96, "commands": ["@set para_suv01 37"], "answers": [1, 2] }, // still a Summoner
+        // Chef: the explanations, the three meals with and without the mark and the money (:2158-2460)
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 1, 1] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 1, 2] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 1, 3] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 1, 4] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 2] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 3] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 4] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 5] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [2, 1] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [2, 2, 1] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "commands": ["@set para_suv01 0"], "answers": [2] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "commands": ["@blvl -40"], "answers": [2] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "commands": ["@zeny -9999000"], "answers": [1, 2] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 3] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 4] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "commands": ["@delitem 22508 1"], "answers": [1, 2] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 3] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 4] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [2] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "commands": ["@zeny 100000"], "answers": [1, 2] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 3] },
+        { "npc": "Chef", "map": "moc_para01", "x": 179, "y": 44, "answers": [1, 4] }
+      ]
+    },
+    // The common Eden NPCs: Lime Evenor's join and register menus, the doors, the teleport officers.
+    {
+      "name": "eden-common",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_common.txt:28-438"],
+      "start": ["@str 99"],
+      "steps": [
+        // Lime Evenor: what is Eden, search without the mark (eden_common.txt:28-214)
+        { "npc": "Secretary Lime Evenor", "map": "moc_para01", "x": 27, "y": 35, "answers": [1, 4, 5] },
+        { "npc": "Secretary Lime Evenor", "map": "moc_para01", "x": 27, "y": 35, "answers": [2, 2, 3, 2, 5] },
+        // join (text answers are empty), then already a member, register, search
+        { "npc": "Secretary Lime Evenor", "map": "moc_para01", "x": 27, "y": 35, "answers": [2, 1, 2, 3, 1, 4, 5] },
+        // an old mark 6219: keep it, then trade it (:37-56)
+        { "npc": "Secretary Lime Evenor", "map": "moc_para01", "x": 27, "y": 35, "commands": ["@delitem 22508 1", "@item 6219 1"], "answers": [2] },
+        { "npc": "Secretary Lime Evenor", "map": "moc_para01", "x": 27, "y": 35, "answers": [1] },
+        // the door behind the boards (:320-342)
+        { "npc": "#warp_2_pass", "map": "moc_para01", "x": 47, "y": 39, "answers": [2] },
+        { "npc": "#warp_2_pass", "map": "moc_para01", "x": 47, "y": 39, "answers": [1] },
+        // the talkers (:344-434)
+        { "npc": "Old Adventurer", "map": "moc_para01", "x": 16, "y": 22 },
+        { "npc": "Eden's Chief", "map": "moc_para01", "x": 182, "y": 48 },
+        { "npc": "Eden's Intern", "map": "moc_para01", "x": 172, "y": 28 },
+        { "npc": "Office Assistant Neede", "map": "moc_para01", "x": 20, "y": 35 },
+        { "npc": "#warp_2_pass", "map": "moc_para01", "x": 47, "y": 39, "commands": ["@delitem 22508 5"] },
+        // a teleport officer, then the way out of Eden (:216-318)
+        { "npc": "Eden Teleport Officer", "map": "morocc", "x": 161, "y": 97, "answers": [2] },
+        { "npc": "Eden Teleport Officer", "map": "morocc", "x": 161, "y": 97, "answers": [1], "expectWarp": true },
+        // too heavy to talk (:29-36)
+        { "npc": "Secretary Lime Evenor", "map": "moc_para01", "x": 27, "y": 35, "commands": ["@item 1002 250"], "answers": [5] }
+      ]
+    },
+    // Eden advanced training with Instructor Ur, base 55-99: Comodo and Romeo, Glast Heim, Einbroch, Ice Dungeon.
+    {
+      "name": "eden-advanced-ur-60-99",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_quests.txt:2462-3486"],
+      "start": ["@str 99", "@blvl -34"],
+      "steps": [
+        // no mark (eden_quests.txt:2464-2477); the dispatched instructors before their turn
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Dispatched Instructor", "map": "comodo", "x": 173, "y": 354 },
+        { "npc": "Instructor Romeo", "map": "um_fild01", "x": 34, "y": 280 },
+        { "npc": "Dispatched Instructor", "map": "glast_01", "x": 195, "y": 131 },
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359 },
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13 },
+        // para_2nd01 0: nothing, not today, below 60, then base 65: Comodo (:2478-2539)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@item 22508 1"], "answers": [2] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "answers": [1, 1] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@blvl -10"], "answers": [1, 2] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@blvl 10"], "answers": [1, 2] },
+        // on the way: directions (:2779-2790, :2803-2807)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        // Romeo before the golems (:2979-2987)
+        { "npc": "Instructor Romeo", "map": "um_fild01", "x": 34, "y": 280 },
+        // Comodo instructor (:2882-2975)
+        { "npc": "Dispatched Instructor", "map": "comodo", "x": 173, "y": 354 },
+        { "npc": "Instructor Romeo", "map": "um_fild01", "x": 34, "y": 280 },
+        { "npc": "Dispatched Instructor", "map": "comodo", "x": 173, "y": 354 },
+        { "npc": "Dispatched Instructor", "map": "comodo", "x": 173, "y": 354, "quests": [{ "id": 7215, "state": 1, "hunted": true }] },
+        { "npc": "Dispatched Instructor", "map": "comodo", "x": 173, "y": 354 },
+        // Romeo (:2988-3059)
+        { "npc": "Instructor Romeo", "map": "um_fild01", "x": 34, "y": 280 },
+        { "npc": "Instructor Romeo", "map": "um_fild01", "x": 34, "y": 280, "quests": [{ "id": 7216, "state": 1, "hunted": true }] },
+        { "npc": "Instructor Romeo", "map": "um_fild01", "x": 34, "y": 280 },
+        { "npc": "Instructor Romeo", "map": "um_fild01", "x": 34, "y": 280, "commands": ["@item 7196 5", "@item 7100 7"] },
+        { "npc": "Instructor Romeo", "map": "um_fild01", "x": 34, "y": 280 },
+        { "npc": "Dispatched Instructor", "map": "comodo", "x": 173, "y": 354 },
+        // Ur 5 -> 6 (:2574-2593), 6 below 70 (:2641-2646), then base 70: visiting, Glast Heim (:2594-2640)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@blvl 5"], "answers": [2] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "answers": [1] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        // Glast Heim instructor (:3065-3191)
+        { "npc": "Dispatched Instructor", "map": "glast_01", "x": 195, "y": 131, "answers": [1] },
+        { "npc": "Dispatched Instructor", "map": "glast_01", "x": 195, "y": 131 },
+        { "npc": "Dispatched Instructor", "map": "glast_01", "x": 195, "y": 131, "quests": [{ "id": 7220, "state": 1, "hunted": true }] },
+        { "npc": "Dispatched Instructor", "map": "glast_01", "x": 195, "y": 131 },
+        { "npc": "Dispatched Instructor", "map": "glast_01", "x": 195, "y": 131, "quests": [{ "id": 7221, "state": 1, "hunted": true }] },
+        { "npc": "Dispatched Instructor", "map": "glast_01", "x": 195, "y": 131 },
+        // Ur 10 -> 11 (:2648-2665), 11 below 80, then base 80: Einbroch (:2666-2694, :2809-2831)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@blvl 10"], "answers": [2] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "answers": [1] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Dispatched Instructor", "map": "glast_01", "x": 195, "y": 131 },
+        // Einbroch instructor (:3195-3335)
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359 },
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359 },
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359, "quests": [{ "id": 7224, "state": 1, "hunted": true }] },
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359 },
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359, "quests": [{ "id": 7226, "state": 1, "hunted": true }] },
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359, "quests": [{ "id": 7227, "state": 1, "hunted": true }] },
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359 },
+        // Ur 15 -> 16 (:2695-2713), 16 below 90, then base 90: Ice Dungeon (:2714-2733, :2833-2844)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@blvl 10"], "answers": [2] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "answers": [1] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Dispatched Instructor", "map": "ein_fild08", "x": 172, "y": 359 },
+        // Ice Dungeon instructor (:3339-3486)
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13 },
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13 },
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13, "quests": [{ "id": 7230, "state": 1, "hunted": true }], "answers": [1] },
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13 },
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13, "quests": [{ "id": 7231, "state": 1, "hunted": true }], "answers": [1] },
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13, "commands": ["@item 7066 30", "@item 7453 1", "@item 519 1"], "answers": [1] },
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13 },
+        // Ur 20 -> 30 (:2734-2749), 30 (:2771-2778)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Dispatched Instructor", "map": "ice_dun01", "x": 154, "y": 13 }
+      ]
+    },
+    // Eden advanced training: the starts at base 75/85/95 and the Ash Vacuum chain for base 100 and over.
+    {
+      "name": "eden-advanced-ur-100",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_quests.txt:2462-2878, :3489-3739"],
+      "start": ["@str 99"],
+      "steps": [
+        // the start at each level: 75 Glast Heim, 85 Einbroch, 95 Ice Dungeon (:2540-2572)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@item 22508 1", "@blvl -24"], "answers": [1, 2] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 0", "@blvl 10"], "answers": [1, 2] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 0", "@blvl 10"], "answers": [1, 2] },
+        // para 6 at base 85 and 95, para 11 at 95, para 16 (:2594-2733)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 6", "@blvl -10"], "answers": [1] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 6", "@blvl 10"], "answers": [1] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 11"], "answers": [1] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 16"], "answers": [2] },
+        // the direction texts for 5-19 (:2779-2786)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 8"] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 13"] },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@set para_2nd01 18"] },
+        // base 100 (a third job): Ash Vacuum (:2845-2876)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35, "commands": ["@job 4054", "@blvl 5", "@set para_2nd01 0"], "answers": [1, 2] },
+        // Margaret's men before their turn
+        { "npc": "Dispatched Instructor", "map": "man_fild01", "x": 43, "y": 234 },
+        { "npc": "Dispatched Instructor", "map": "spl_fild02", "x": 377, "y": 149 },
+        // Ash Vacuum, Margaret (:3489-3562)
+        { "npc": "Dispatched Instructor", "map": "mid_camp", "x": 212, "y": 229, "answers": [2] },
+        { "npc": "Dispatched Instructor", "map": "mid_camp", "x": 212, "y": 229, "answers": [1, 1] },
+        { "npc": "Dispatched Instructor", "map": "mid_camp", "x": 212, "y": 229 },
+        // Ur during Ash Vacuum (:2787-2790)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        // man_fild01 instructor (:3565-3654)
+        { "npc": "Dispatched Instructor", "map": "man_fild01", "x": 43, "y": 234, "answers": [1, 1] },
+        { "npc": "Dispatched Instructor", "map": "man_fild01", "x": 43, "y": 234 },
+        { "npc": "Dispatched Instructor", "map": "man_fild01", "x": 43, "y": 234, "quests": [{ "id": 7235, "state": 1, "hunted": true }] },
+        { "npc": "Dispatched Instructor", "map": "man_fild01", "x": 43, "y": 234 },
+        // spl_fild02 instructor (:3657-3739): both answers
+        { "npc": "Dispatched Instructor", "map": "spl_fild02", "x": 377, "y": 149, "answers": [1] },
+        { "npc": "Dispatched Instructor", "map": "spl_fild02", "x": 377, "y": 149, "commands": ["@set para_2nd01 25"], "answers": [2] },
+        { "npc": "Dispatched Instructor", "map": "spl_fild02", "x": 377, "y": 149 },
+        { "npc": "Dispatched Instructor", "map": "spl_fild02", "x": 377, "y": 149, "quests": [{ "id": 7236, "state": 1, "hunted": true }] },
+        { "npc": "Dispatched Instructor", "map": "spl_fild02", "x": 377, "y": 149 },
+        { "npc": "Dispatched Instructor", "map": "man_fild01", "x": 43, "y": 234 },
+        { "npc": "Dispatched Instructor", "map": "mid_camp", "x": 212, "y": 229 },
+        { "npc": "Dispatched Instructor", "map": "mid_camp", "x": 212, "y": 229 },
+        { "npc": "Dispatched Instructor", "map": "spl_fild02", "x": 377, "y": 149 },
+        // Ur 29 -> 30 (:2750-2770)
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Instructor Ur", "map": "moc_para01", "x": 23, "y": 35 },
+        { "npc": "Dispatched Instructor", "map": "mid_camp", "x": 212, "y": 229 }
+      ]
+    },
+    // Blacksmith Thorn and Weapons Expert BK; the training stage variables are set with @set.
+    // Blacksmith Thorn's new equipment for a Dancer: only a female character can be one (pc_mapid2jobid turns a male
+    // Dancer into a Bard), so this walk is played by the female crawler character ("female", npc_coverage.py).
+    {
+      "name": "eden-thorn-dancer",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_quests.txt:3741-4363"],
+      "female": true,
+      "start": ["@str 99", "@blvl -14", "@item 22508 1", "@job 20"],
+      "steps": [
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@set para_2nd02 1"], "answers": [3, 2, 2] }
+      ]
+    },
+    {
+      "name": "eden-thorn-bk",
+      "sources": ["upstream/rathena/npc/re/quests/eden/eden_quests.txt:3741-4363"],
+      "start": ["@str 99", "@blvl -14", "@job 7"],
+      "steps": [
+        // no mark (eden_quests.txt:3747-3751); then each menu before the training (:3754-3795, :3891-3895)
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83 },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@item 22508 1"], "answers": [1] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [3] },
+        // new equipment as a Knight: organize first, then the three weapons (:3896-3990)
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@set para_2nd02 1"], "answers": [3, 1] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [3, 2, 1] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [3] },
+        // errand at base 85 (hard: Used Iron Plate): no, yes, without and with the plates (:3797-3867)
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [2, 2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [2, 1] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@item 7319 20"], "answers": [2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [2] },
+        // strengthen before the training, then each item: changed mind, then enhance (:3756-3788, :4021-4098)
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [1] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@set para_2nd01 6"], "answers": [1, 1, 1] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [1, 1, 2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [1] },
+        // the errand timer running, then over (:3877-3889)
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "answers": [2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "quests": [{ "id": 7241, "state": 1, "expired": true }], "answers": [2] },
+        // base 75: the easy errand (Iron Ore and Iron)
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@blvl -10"], "answers": [2, 1] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@item 1002 20", "@item 998 10"], "answers": [2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@item 15031 1"], "answers": [1, 2, 2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@set para_2nd04 3", "@item 2473 1"], "answers": [1, 3, 2] },
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@set para_2nd04 3", "@delitem 2473 5"], "answers": [1, 3] },
+        // new equipment as a Assassin
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 12", "@set para_2nd02 1"], "answers": [3, 2, 2] },
+        // new equipment as a Rogue
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 17", "@set para_2nd02 1"], "answers": [3, 2] },
+        // new equipment as a Blacksmith
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 10", "@set para_2nd02 1"], "answers": [3, 2, 3] },
+        // new equipment as a Alchemist
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 18", "@set para_2nd02 1"], "answers": [3, 2, 2] },
+        // new equipment as a Wizard
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 9", "@set para_2nd02 1"], "answers": [3, 2] },
+        // new equipment as a Sage
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 16", "@set para_2nd02 1"], "answers": [3, 2, 2] },
+        // new equipment as a Priest
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 8", "@set para_2nd02 1"], "answers": [3, 2, 3] },
+        // new equipment as a Monk
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 15", "@set para_2nd02 1"], "answers": [3, 2, 1] },
+        // new equipment as a Hunter
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 11", "@set para_2nd02 1"], "answers": [3, 2] },
+        // new equipment as a Bard
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 19", "@set para_2nd02 1"], "answers": [3, 2, 2] },
+        // the Dancer is the walk eden-thorn-dancer: @job 20 makes the male crawler a Bard again (pc_mapid2jobid)
+        // new equipment as a Ninja
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 25", "@set para_2nd02 1"], "answers": [3, 2, 2] },
+        // new equipment as a Star Gladiator
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 4047", "@set para_2nd02 1"], "answers": [3, 2] },
+        // new equipment as a Soul Linker
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 4049", "@set para_2nd02 1"], "answers": [3, 2, 2] },
+        // new equipment as a Gunslinger
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 24", "@set para_2nd02 1"], "answers": [3, 2] },
+        // new equipment as a Summoner
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 4218", "@set para_2nd02 1"], "answers": [3, 2] },
+        // new equipment as a Taekwon (no weapon)
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 4046", "@set para_2nd02 1"], "answers": [3, 2] },
+        // new equipment as a Crusader
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@job 14", "@set para_2nd02 1"], "answers": [3, 2, 3] },
+        // after the weapon (:3998-4005)
+        { "npc": "Blacksmith Thorn", "map": "moc_para01", "x": 111, "y": 83, "commands": ["@set para_2nd02 3"], "answers": [3] },
+        // BK: what?, before the training, before Glast Heim (eden_quests.txt:4101-4169)
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@job 7"], "answers": [2, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 1"], "answers": [1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 2", "@set para_2nd01 5"], "answers": [1] },
+        // a weapon not owned, then the Slayer III: ATK (:4170-4210)
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd01 11"], "answers": [1, 4] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@item 1197 1"], "answers": [1, 1, 1] },
+        // stage 3 before the Ice Dungeon, then each card type with ATK and MATK (:4212-4287)
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "answers": [1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd01 16", "@set para_2nd02 3", "@set para_2nd03 1"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd01 16", "@set para_2nd02 3", "@set para_2nd03 1"], "answers": [1, 2] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd01 16", "@set para_2nd02 3", "@set para_2nd03 1"], "answers": [1, 3] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd01 16", "@set para_2nd02 3", "@set para_2nd03 1"], "answers": [1, 4] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd01 16", "@set para_2nd02 3", "@set para_2nd03 1"], "answers": [1, 5] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd01 16", "@set para_2nd02 3", "@set para_2nd03 1"], "answers": [1, 6] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 3", "@set para_2nd03 2"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 3", "@set para_2nd03 2"], "answers": [1, 2] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 3", "@set para_2nd03 2"], "answers": [1, 3] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 3", "@set para_2nd03 2"], "answers": [1, 4] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 3", "@set para_2nd03 2"], "answers": [1, 5] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 3", "@set para_2nd03 2"], "answers": [1, 6] },
+        // no weapon to enhance
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 3", "@delitem 1197 10"], "answers": [1, 1] },
+        // stage 4 before the end of the training, then each card result (:4288-4348)
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@item 1197 1"], "answers": [1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd01 30"], "answers": [1, 4] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 111"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 121"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 131"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 141"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 151"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 161"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 211"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 221"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 231"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 241"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 251"], "answers": [1, 1] },
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 4", "@set para_2nd03 261"], "answers": [1, 1] },
+        // done (:4349-4361)
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "answers": [1] },
+        // MATK on a weapon
+        { "npc": "Weapons Expert BK", "map": "moc_para01", "x": 112, "y": 79, "commands": ["@set para_2nd02 2", "@set para_2nd01 11"], "answers": [1, 2, 2] }
+      ]
+    }
+  ]
+}

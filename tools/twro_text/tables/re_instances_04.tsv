@@ -1,0 +1,861 @@
+# source: rathena/npc/re/instances/NightmarishJitterbug.txt
+# source: rathena/npc/re/instances/OctopusCave.txt
+# source: rathena/npc/re/instances/OldGlastHeim.txt
+# source: rathena/npc/re/instances/OsOccupation.txt
+# source: rathena/npc/re/instances/PoringVillage.txt
+say	[Roel]\nWe're looking for adventurers that can join us for a brand new adventure. If you're at the Level to accept IGU's quests, then you're qualified.	[羅爾]\n我們正在招募願意一起踏上全新冒險的冒險家。只要你的等級足以接受伊古的委託，就符合資格。
+say	[Roel]\nI'm Roel, new member of the White Wings Guild. Roter had me search everywhere for Newoz, and I've found some clues as to his whereabouts.	[羅爾]\n我是羅爾，白翼公會的新成員。羅特要我到處尋找紐奧茲，而我已經找到一些他下落的線索了。
+say	[Roel]\nRecruiting guild prospects! Join us in our search for our former master Newoz! Are you interested?	[羅爾]\n公會招募新血中！一起來尋找我們的前任會長紐奧茲吧！你有興趣嗎？
+say	[Roel]\nWhat a difficult task. I searched from this end to that end of the world, and could find neither hide nor hair of him.	[羅爾]\n這任務真難。我從世界的這頭找到那頭，連他的影子都沒看到。
+say	[Roel]\nI tried to some trace of him, but to no avail.	[羅爾]\n我試著找出他的蹤跡，但一無所獲。
+say	[Roel]\nNewoz is an avid adventurer who never stays in one place long enough; a lot of people claimed they saw him, yet none of them remembered where he went.	[羅爾]\n紐奧茲是個狂熱的冒險家，從不在一個地方久待。很多人說看過他，卻沒人記得他往哪去了。
+say	[Roel]\nAfter a while, I had to give up on tracing him. I was just wasting time.	[羅爾]\n過了一陣子，我只好放棄追查。根本是在浪費時間。
+say	[Roel]\nI turned my eyes to the Other World, and there I met some eyewitnesses. They led me to the last place Newoz had been seen.	[羅爾]\n後來我把目光轉向異世界，在那裡遇到了一些目擊者。他們帶我到紐奧茲最後出現的地方。
+say	[Roel]\nThe whole process was painful. If it weren't for Runane, we couldn't have Memorized his last location or gotten out of it.	[羅爾]\n整個過程很辛苦。要不是有魯那茵，我們既沒辦法記錄他最後所在的位置，也出不來。
+say	[Roel]\nIf you're interested in joining us, please talk to Runane. We have an exciting adventure ahead of us.	[羅爾]\n如果你想加入我們，請找魯那茵談談。我們眼前有一場刺激的冒險。
+say	[Roel]\nIf you're interested in joining us, please talk to Runane.	[羅爾]\n如果你想加入我們，請找魯那茵談談。
+say	[Roel]\nIt was my first adventure as a member of White Wings. I can't wait for the next one!	[羅爾]\n這是我加入白翼後的第一次冒險。真等不及下一次了！
+say	[Roel]\nWhere do you think Shaloshi is by now? The space where we met Shaloshi is caught in a time loop, repeating the same events again and again.	[羅爾]\n你覺得夏洛許現在在哪裡呢？我們遇見夏洛許的那個空間陷入了時間迴圈，同樣的事件一再重演。
+say	[Roel]\nMingmin thinks the phenomenon has something to do with the Dimensional Crack and Shaloshi's ability.	[羅爾]\n明明認為這個現象跟次元裂縫以及夏洛許的能力有關。
+say	[Roel]\nI didn't quite understand her, but Runane said the portal to the place she Memorized is based on time instead of space.	[羅爾]\n我聽不太懂她的意思，不過魯那茵說，通往她記錄的那個地點的傳送門，是以時間而不是空間為基準。
+say	[Roel]\nIf you want, you can go back in time and experience the same events. Do you want to embark on an adventure again?	[羅爾]\n你想的話，可以回到過去，再經歷一次同樣的事件。要再踏上一次冒險嗎？
+say	[Roel]\nYou might have a different experience this time in this place full of unfathomable mysteries. Please ask Runane to open the portal for you.	[羅爾]\n在這個充滿難解謎團的地方，這次你也許會有不同的經歷。請找魯那茵幫你打開傳送門。
+say	[Roel]\nThis time, maybe you don't have to leave Shaloshi.	[羅爾]\n這一次，也許你不必丟下夏洛許了。
+say	[Roel]\nAre you ready yet? You can give up if you're not confident.	[羅爾]\n準備好了嗎？沒信心的話，放棄也沒關係。
+say	[Roel]\nThat's the spirit!	[羅爾]\n這才對嘛！
+say	[Roel]\nAdventuring is always fun. Be a great adventurer, okay?	[羅爾]\n冒險永遠都很有趣。要成為出色的冒險家喔！
+say	[Runane]\n^ff0000You must be Level 120.^000000	[魯那茵]\n^ff0000等級必須達到120。^000000
+say	[Runane]\n^ff0000If you want to use my dimensional portal, then you first have to talk to Roel. The portal is not open for everyone.^000000	[魯那茵]\n^ff0000想使用我的次元傳送門，得先跟羅爾談過。這扇傳送門可不是誰都能用的。^000000
+say	[Runane]\n^ff0000You first must form/join a party of at least 1 person to enter this dungeon.^000000	[魯那茵]\n^ff0000必須先組成或加入至少1人的隊伍，才能進入這個地城。^000000
+say	[Runane]\n^ff0000This dimensional portal cannot be accessed for 20 hours after your last access.^000000	[魯那茵]\n^ff0000上次進入後20小時內，無法使用這扇次元傳送門。^000000
+say	[Runane]\nThe portal is now available for use.	[魯那茵]\n傳送門現在可以使用了。
+say	[Runane]\n^ff0000Preparing the dimensional portal...^000000\n^ff0000Please wait.^000000	[魯那茵]\n^ff0000正在準備次元傳送門……^000000\n^ff0000請稍候。^000000
+say	[Runane]\nTeleporting...	[魯那茵]\n傳送中……
+say	[Runane]\n^ff0000Please note that this portal cannot be accessed for 23 hours after your last access.^000000	[魯那茵]\n^ff0000請注意，上次進入後23小時內無法使用這扇傳送門。^000000
+say	[Runane]\n^ff0000Your party leader has not yet created a Time Crack.^000000	[魯那茵]\n^ff0000你的隊長還沒有建立時間裂縫。^000000
+say	[Newoz]\nOur adventure hasn't started yet, and I'm already hungry.	[紐奧茲]\n冒險都還沒開始，我就已經餓了。
+menu	Hurry.	快一點。
+say	Try to jog your memory while hurrying.	邊趕路邊努力回想吧。
+say	[Newoz]\nIt seems everyone's here.	[紐奧茲]\n看來大家都到齊了。
+say	[Roter]\nI told you, Newoz. We can't just let this go.	[羅特]\n我說過了，紐奧茲。這件事不能就這樣算了。
+say	[Mingmin]\nConsidering the time and money we wasted on you, you deserve to be fed a basket full of poisonous mushrooms.	[明明]\n想想我們為了你浪費的時間和錢，餵你吃一整籃毒菇都不為過。
+say	[Newoz]\nI'll explain everything. And enough with the poisonous mushrooms. I can't eat mushrooms at all.	[紐奧茲]\n我會把一切解釋清楚。還有別再提毒菇了，我完全不能吃菇類。
+say	[Aigu]\nNewoz, you can't eat anything but meat. Sigh, I'm glad you're safe.	[小可]\n紐奧茲，你除了肉什麼都不吃嘛。唉，你平安就好。
+say	[Gelka]\nYou're the famous Newoz! Nice to meet you. My master told me many great things...	[傑爾卡]\n你就是那位鼎鼎大名的紐奧茲！幸會。我師父跟我說了好多你的事蹟……
+say	[Roter]\nEnough. He's just an idiot with no sense of direction.	[羅特]\n夠了。他不過是個沒方向感的笨蛋。
+say	[Arang]\nWow, Newoz! Your eyes look puffier than ever.	[阿郎]\n哇，紐奧茲！你的眼睛比以前更腫了耶。
+say	[Newoz]\nHello, Arang. How's Arirang? Heh. What brings you here?	[紐奧茲]\n嗨，阿郎。阿里郎還好嗎？嘿。妳怎麼會來這裡？
+say	[Roter]\nNewoz, do you know how long you've been missing? We even recruited new guildsmen to find you, and...	[羅特]\n紐奧茲，你知道你失蹤多久了嗎？我們甚至招募了新的公會成員來找你，還有……
+say	[Runane]\nHi, nice to meet you. I'm honored to meet the famous Newoz in person.	[魯那茵]\n嗨，初次見面。能親眼見到大名鼎鼎的紐奧茲，真是我的榮幸。
+say	[Roel]\nH-hello, my name is Roel. Runane and I've joined the guild together. Nice to meet you.	[羅爾]\n你、你好，我叫羅爾。我和魯那茵是一起加入公會的。請多指教。
+say	[Roter]\nIn accordance with the Guild Policy, Article 8, I'm now the master of this guild, and you're just a member.	[羅特]\n依照公會章程第8條，現在我才是這個公會的會長，你只是一般成員。
+say	[Newoz]\nOh, congratulations, Master.	[紐奧茲]\n喔，恭喜你啊，會長。
+say	[Roter]\n...That wasn't what I expected. Aren't you upset at all?	[羅特]\n……這反應跟我想的不一樣。你一點都不生氣嗎？
+say	[Melody-Jack]\nWhat did you expect? All he thinks about is adventure, monsters, and treasure.	[旋律傑克]\n不然你以為呢？他腦子裡只有冒險、魔物和寶藏。
+say	[Newoz]\nArgh, is there a ghost? Or am I hearing things?	[紐奧茲]\n哇啊，有鬼嗎？還是我聽錯了？
+say	[Melody-Jack]\n...	[旋律傑克]\n……
+say	[Newoz]\nWhew, it's you Jack. Long time, no see, everyone.	[紐奧茲]\n呼，原來是你啊，傑克。各位，好久不見。
+say	[Melody-Jack]\nThis isn't a good time for chit-chat. I'm sensing something from the very floor where you're standing and where I'm hiding.	[旋律傑克]\n現在不是閒聊的時候。我從你站的地方，還有我躲的地方，都感覺到了某種東西。
+say	[Arang]\nJack, is that why you're hiding like a coward?	[阿郎]\n傑克，所以你才像個膽小鬼一樣躲起來嗎？
+say	[Melody-Jack]\nIt comes natural for veteran thieves like me to hide themselves in potential enemy territories.	[旋律傑克]\n像我這種老練的盜賊，在可能有敵人的地方藏身是天經地義的事。
+say	[Melody-Jack]\nI'm not hiding because my sprite is not yet ready!	[旋律傑克]\n我躲起來才不是因為我的精靈還沒準備好！
+say	[Mingmin]\nI agree with Jack. Everything about this place--from the air to the soil--screams unnatural.	[明明]\n我同意傑克的看法。這地方從空氣到土壤，處處都透著不自然。
+say	[Lagi]\nCould it be supernatural?	[拉吉]\n會不會是超自然現象？
+say	[Newoz]\nOr otherworldly.	[紐奧茲]\n或是來自異世界。
+say	[Mingmin]\n...	[明明]\n……
+say	[Newoz]\nYou're Lagi, right? I like the way you think. I'd love to work with you sometime.	[紐奧茲]\n你是拉吉吧？我喜歡你的想法。改天真想跟你合作看看。
+say	[Runane]\nI've joined this guild to meet you, Newoz. Do you have a girlfriend?	[魯那茵]\n我是為了見你才加入這個公會的，紐奧茲。你有女朋友嗎？
+say	[Aigu]\nDon't you dare--I called dibs on him first!	[小可]\n妳敢！是我先看上他的！
+say	[Runane]\nI don't think he knows that. Do you, Newoz?	[魯那茵]\n他好像不知道這件事喔。對吧，紐奧茲？
+say	[Aigu]\nWell, I didn't...	[小可]\n這個嘛，我是沒說過……
+say	[Runane]\n*Snort* Then he's fair game!	[魯那茵]\n噗哧，那大家就公平競爭囉！
+say	[Gelka]\nUm, the conversation seems to have gone...	[傑爾卡]\n呃，話題好像扯到……
+say	[Lagi]\nShe can change subjects more quickly than an Arclouse can cast Increase AGI.	[拉吉]\n她轉換話題的速度，比捲甲蟲施展加速術還快。
+say	[Arang]\nAre they competing over Newoz? I want in, too!	[阿郎]\n她們在搶紐奧茲嗎？我也要加入！
+say	[Mingmin]\n...Sorry to bother you guys, but I think something's over there.	[明明]\n……抱歉打擾各位，不過那邊好像有什麼東西。
+say	[Roel]\nPerhaps it's monsters. Do you want me to go check?	[羅爾]\n說不定是魔物。要我過去看看嗎？
+say	[Runane]\nYou stay here, kiddo. I'll go.	[魯那茵]\n小鬼，你待在這裡。我去。
+say	[Aigu]\nWait, we're not finished here!	[小可]\n等等，我們還沒說完耶！
+say	[Lagi]\nOh, both of them left.	[拉吉]\n喔，兩個都走了。
+say	[Roter]\nNewoz, you're like a magnet for crazy.	[羅特]\n紐奧茲，你簡直是吸引瘋子的磁鐵。
+say	[Gelka]\nI can see what has made you become so irritable, Master.	[傑爾卡]\n師父，我總算明白您為什麼會變得這麼易怒了。
+say	[Mingmin]\nHe's born irritable.	[明明]\n他天生就易怒。
+say	[Arang]\nAgreed. He's violent, dirty...	[阿郎]\n同意。他又暴躁、又邋遢……
+say	[Roter]\nOh, shut it, both of you!	[羅特]\n喂，你們兩個都給我閉嘴！
+say	[Newoz]\nThat reminds me, when Rot was younger...	[紐奧茲]\n說到這個，羅特小時候啊……
+say	[Gelka]\nRot? Is that your pet name, Master? Are you two friends?	[傑爾卡]\n小羅？那是師父的暱稱嗎？你們兩個是朋友？
+say	[Roter]\nThat does it! I'm leaving!	[羅特]\n夠了！我要走了！
+say	[Mingmin]\nThat Crack thing, or the entrance as you might call it, has vanished. If you really want to leave, then follow Aigu.	[明明]\n那個裂縫，或者說入口，已經消失了。你真的想走的話，就跟著小可吧。
+say	[Roter]\nStop pretending you care about me! I can take care of myself!	[羅特]\n別假裝妳關心我！我自己會照顧自己！
+say	[Gelka]\nMaster, come with me!	[傑爾卡]\n師父，跟我來！
+say	[Mingmin]\nOh, we've got new members, huh? Great, I have a few mushrooms that I've wanted to sample...	[明明]\n喔，有新成員啊？太好了，我手上有幾朵一直想拿來試試的菇……
+say	[Lagi]\nRoel, I think we should move too.	[拉吉]\n羅爾，我想我們也該走了。
+say	[Roel]\nLet's go.	[羅爾]\n走吧。
+say	[Newoz]\nArang, let's go. It's time for an adventure!	[紐奧茲]\n阿郎，走吧。冒險的時間到了！
+say	[Arang]\nAll righty!	[阿郎]\n好喔！
+say	[Mingmin]\nI hope there are lots of things to study.	[明明]\n希望這裡有很多可以研究的東西。
+say	[Melody-Jack]\nLet's move before they forget about us.	[旋律傑克]\n趁他們還沒把我們忘了之前，快走吧。
+say	[Roel]\nI'm Roel, new guildsman. Nice to meet you.	[羅爾]\n我是新加入公會的羅爾。請多指教。
+say	[Melody-Jack]\nStop bothering me. Can't you see I'm hiding?!	[旋律傑克]\n別煩我。沒看到我正在躲嗎？！
+say	[Arang]\nHeya!	[阿郎]\n嗨呀！
+say	[Lagi]\nI've followed Aigu all the way here.	[拉吉]\n我一路跟著小可來到這裡。
+say	[Aigu]\nYou look new around here. Nice to meet ya!	[小可]\n你看起來是新面孔呢。很高興認識你！
+say	[Mingmin]\nHe's bad news. Trouble follows him wherever he goes.	[明明]\n他是個麻煩人物。走到哪，麻煩就跟到哪。
+say	[Runane]\nOh, is he the famous Newoz?	[魯那茵]\n喔，他就是那位有名的紐奧茲嗎？
+say	[Gelka]\nThis place gives me the heebie-jeebies.	[傑爾卡]\n這地方讓我渾身起雞皮疙瘩。
+say	[Roter]\n...We finally meet, Newoz!	[羅特]\n……終於見到你了，紐奧茲！
+say	[Runane]\nPlease, let there be no more surprises.	[魯那茵]\n拜託，別再有什麼驚喜了。
+say	[Runane]\nUm, I have a feeling something might spring out of nowhere to attack us.	[魯那茵]\n呃，我有種預感，好像會有東西突然冒出來攻擊我們。
+say	[???]\nWhat is it?	[？？？]\n怎麼了？
+say	[Runane]\n*Shriek*	[魯那茵]\n呀啊！
+say	[Aigu]\nMONSTER-! ...Um, it's just a woman.	[小可]\n魔、魔物！……呃，只是個女人啦。
+say	[Runane]\nThere's something! SOMETHING!	[魯那茵]\n有東西！有東西啊！
+say	[Aigu]\nCalm down. It's just a woman.	[小可]\n冷靜點。只是個女人而已。
+say	[???]\nVoice of a woman...	[？？？]\n女人的聲音……
+say	[Aigu]\nHow did we get in, you asked?	[小可]\n妳問我們怎麼進來的？
+say	[???]\nNo idea. How did you get in?	[？？？]\n不知道。你們怎麼進來的？
+say	[Runane]\nWe got lost and now we're in a rift in spacetime. How did this happen?	[魯那茵]\n我們迷路了，結果現在跑到時空裂縫裡。怎麼會這樣？
+say	[Aigu]\nWe didn't have to be here if it weren't for someone.	[小可]\n要不是某人，我們根本不必來這裡。
+say	[???]\nThe one who sings.	[？？？]\n唱歌的那個人。
+say	[Runane]\nDo you know Newoz? Let's take him out of here.	[魯那茵]\n妳認識紐奧茲？我們帶他離開這裡吧。
+say	[Aigu]\nOkay. Take my hand.	[小可]\n好吧。牽著我的手。
+say	[???]\nYour hand is ... warm.	[？？？]\n妳的手……好溫暖。
+say	[Aigu]\nIt's calloused because I dance. Heh heh.	[小可]\n因為我跳舞，所以手上都是繭。嘿嘿。
+say	[???]\nDance...	[？？？]\n跳舞……
+say	[Runane]\nWhere's everyone? Have they gone somewhere else? Let's go in that direction.	[魯那茵]\n大家都到哪去了？跑去別的地方了嗎？我們往那邊走吧。
+say	[Aigu]\nA place full of mysteries.	[小可]\n真是個充滿謎團的地方。
+say	[Roter]\nThese monsters are boring.	[羅特]\n這些魔物真無聊。
+say	[Gelka]\nI'm detecting electromagnetic waves up ahead. At least Grade E monsters.	[傑爾卡]\n我偵測到前方有電磁波。至少是E級魔物。
+say	[Roter]\nHey, what have you been reading these days?	[羅特]\n喂，你最近都在看什麼書？
+say	[Gelka]\nHeh, Sci-Fi. There's a mechanical tool that works...	[傑爾卡]\n嘿，科幻小說。裡面有一種機械工具可以……
+say	[Roter]\nStop talking and get ready to practice your special skills.	[羅特]\n少廢話，準備演練你的特殊技吧。
+say	[Gelka]\nOoh, this will be like reenacting a scene from the book, where monsters are rampaging.	[傑爾卡]\n喔喔，這就像在重現書裡魔物暴走的那一幕。
+say	[Roter]\nGelka, Ultra Special Skill No. 8: Wild Dance!	[羅特]\n傑爾卡，超特殊技第8號：狂舞！
+say	[Gelka]\n!!	[傑爾卡]\n！！
+say	[Gelka]\nHere we go!	[傑爾卡]\n上吧！
+say	[Roter]\nDelicate Flashlight, Lumiere Dupleix!	[羅特]\n纖細閃光，雙重光芒！
+say	[Gelka]\nRuinous Twelve Heaven's Nets!	[傑爾卡]\n毀滅十二天網！
+say	[Gelka/Roter]\nCROSS!!!	[傑爾卡／羅特]\n交叉！！！
+say	[Gelka/Roter]\nScatter--Thousand Flashlights!	[傑爾卡／羅特]\n散開——千道閃光！
+say	[Gelka]\n...Whew.	[傑爾卡]\n……呼。
+say	[Roter]\nHm, not good enough, Gelka. Don't let the guild business distract you from practice.	[羅特]\n嗯，還不夠好，傑爾卡。別因為公會的事分心而疏於練習。
+say	[Gelka]\nYes, Master!	[傑爾卡]\n是，師父！
+say	[Roter]\nWhere are the others? This is definitely not a run-of-the-mill cave.	[羅特]\n其他人到哪去了？這絕對不是普通的洞窟。
+say	[Gelka]\nSomething might jump us!	[傑爾卡]\n說不定會有東西偷襲我們！
+menu	Did you get lost by yourself again?	你又一個人迷路了嗎？
+say	[???]\nI'm not alone.	[？？？]\n我不是一個人。
+say	[???]\nAigu and Runane are good.	[？？？]\n小可和魯那茵，很好。
+say	[???]\nAsk many questions.	[？？？]\n問很多問題。
+say	[???]\nCan't answer.	[？？？]\n答不出來。
+say	[???]\nCan't remember a thing.	[？？？]\n什麼都想不起來。
+say	[???]\nBut I'm not alone.	[？？？]\n可是我不是一個人。
+menu	Leave him.	丟下他。
+menu	It's too dangerous, so take him with you.	太危險了，帶他一起走吧。
+say	[???]\nI'm okay. Not the first time.	[？？？]\n我沒事。不是第一次了。
+say	[???]\nKind.	[？？？]\n你人真好。
+say	[Newoz]\nI'll sing again later.	[紐奧茲]\n我待會再唱給妳聽。
+say	[Aigu]\nNewoz! Where did you go this time?	[小可]\n紐奧茲！你這次又跑去哪了？
+say	[Newoz]\nSorry.\nThis place is like a maze. There are so many offshoots and clearings that I've lost count.	[紐奧茲]\n抱歉。\n這地方像座迷宮。岔路和空地多到我都數不清了。
+say	[Arang]\n*Snort* You said the same thing about the Prontera Culvert.	[阿郎]\n噗，你上次在普隆德拉下水道也這麼說。
+say	[Aigu]\nWhat are you talking about? Why can't you just follow us? Where's Runane? I saw her next to me a moment ago.	[小可]\n你在說什麼啊？為什麼就不能乖乖跟著我們？魯那茵呢？她剛剛還在我旁邊的。
+say	[???]\nMan with the singing voice.	[？？？]\n有著歌聲的男人。
+say	[Newoz]\nOh, hello. May I ask who you are, little lady?	[紐奧茲]\n喔，妳好。小姑娘，請問妳是誰？
+say	[Shaloshi]\nI'm Shaloshi. Sing for me.	[夏洛許]\n我是夏洛許。唱歌給我聽。
+say	[Newoz]\nHah hah, you're cute. I'll sing for you later.	[紐奧茲]\n哈哈，妳真可愛。我待會再唱給妳聽。
+say	[Shaloshi]\nYou promised. You're kind.	[夏洛許]\n你答應了喔。你人真好。
+say	[Aigu]\nMonsters started appearing, and their number is growing quickly.	[小可]\n魔物開始出現了，而且數量增加得很快。
+say	[Arang]\nYou'll be okay, Aigu, so long as you stick with us... Um, where's everyone?	[阿郎]\n小可，只要跟著我們就不會有事的……呃，大家都到哪去了？
+say	[Newoz]\nHah hah, don't worry, little ladies. I'll protect you.	[紐奧茲]\n哈哈，別擔心，小姑娘們。我會保護妳們的。
+say	[Arang]\nNewoz, I love you!	[阿郎]\n紐奧茲，我愛你！
+say	[Shaloshi]\nYou protect me. You're kind.	[夏洛許]\n你保護我。你人真好。
+say	[Aigu]\nYou'd run before everyone else in here. Well, we can't stay here. Let's move on.	[小可]\n在這裡你一定會比誰都先逃跑。算了，我們不能待在這裡。繼續前進吧。
+say	[Shaloshi]\n...	[夏洛許]\n……
+say	[Arang]\nI'm not scared!	[阿郎]\n我才不怕呢！
+say	[Roel]\nWhat's wrong with me? My heart won't stop pounding.	[羅爾]\n我是怎麼了？心臟一直怦怦跳個不停。
+say	[Runane]\nThe fog cleared up.	[魯那茵]\n霧散了。
+say	[Roel]\nBut it stayed long enough for us to lose each other.	[羅爾]\n可是霧持續的時間，已經久到讓我們走散了。
+say	[Aigu]\nOne moment, I had Shaloshi's hand in my hand, and the next, she's gone.	[小可]\n上一秒我還牽著夏洛許的手，下一秒她就不見了。
+say	[Runane]\nHer name is Shaloshi? I asked her several times, and she didn't tell me.	[魯那茵]\n她叫夏洛許？我問了她好幾次，她都不肯告訴我。
+say	[Aigu]\nThat's strange. She told Newoz straight from the start.	[小可]\n真奇怪。她一開始就告訴紐奧茲了。
+say	[Runane]\nHmpf, I hate girls. I get the feeling we'll be seeing even more monsters.	[魯那茵]\n哼，我討厭女生。我有預感，接下來會遇到更多魔物。
+say	[Roel]\nWorry not--I'll protect you!	[羅爾]\n別擔心——我會保護妳的！
+say	[Aigu]\nYou'd better be more reliable than someone I know.	[小可]\n你最好比我認識的某人可靠一點。
+say	[Runane]\nDon't put too much faith in this kid. I'd better go look for Newoz.	[魯那茵]\n別對這小鬼抱太大期望。我還是去找紐奧茲好了。
+say	[Roel]\n...	[羅爾]\n……
+say	[Roel]\n(She's just my type!)	[羅爾]\n（她完全是我的菜！）
+say	[Runane]\nWhere do you think Newoz is this time?	[魯那茵]\n妳覺得紐奧茲這次又跑到哪去了？
+say	[Aigu]\nI feel great--this is my first adventure in a long time since I was charged with caring for other adventurers. Plus I've met my hero Newoz!	[小可]\n我心情超好——自從負責照顧其他冒險家之後，好久沒出來冒險了。而且還見到了我的偶像紐奧茲！
+say	[Mingmin]\nEverything about her screams suspicious.	[明明]\n她從頭到腳都透著可疑。
+say	[Mingmin]\nNewoz!	[明明]\n紐奧茲！
+say	[Newoz]\nYeah, what's up?	[紐奧茲]\n嗯，怎麼了？
+say	[Mingmin]\nDo you really have to ask? Who's that girl? Is she yours?	[明明]\n你還好意思問？那女孩是誰？是你的人嗎？
+say	[Newoz]\nW-whazza...?! Don't be ridiculous. I just found her now.	[紐奧茲]\n什、什麼啊？！別胡說了。我也是剛剛才遇到她的。
+say	[Mingmin]\nA little girl in this strange place, by herself? Hm, doesn't it sound strange to you?	[明明]\n一個小女孩獨自待在這種怪地方？嗯，你不覺得很奇怪嗎？
+say	[Shaloshi]\nYou're strange.	[夏洛許]\n妳很奇怪。
+say	[Mingmin]\nNo, I'm not! You don't want me to get angry at you, girl.	[明明]\n我才不奇怪！小丫頭，妳最好別惹我生氣。
+say	[Shaloshi]\nHere they come...	[夏洛許]\n它們來了……
+say	[Newoz]\nThese monsters don't stop coming. But where are all the big, rare, beautiful ones?	[紐奧茲]\n這些魔物沒完沒了。可是那些又大、又稀有、又漂亮的跑到哪去了？
+say	[Mingmin]\nI'll have to study you later, girl.	[明明]\n小丫頭，我晚點再來研究妳。
+say	[Shaloshi]\nNewoz's hand... hot.	[夏洛許]\n紐奧茲的手……好燙。
+say	[Newoz]\nI wonder what might wait for us at the end of this passage. The anticipation is killing me!	[紐奧茲]\n不知道這條通道的盡頭有什麼在等著我們。真是期待得要命！
+say	[Newoz]\nI always love singing.	[紐奧茲]\n我一直都很愛唱歌。
+say	[Newoz]\nI keep losing the others. They were right in front of me.	[紐奧茲]\n我又跟其他人走散了。明明他們剛剛就在我前面。
+say	[Lagi]\nWe've met again.	[拉吉]\n我們又見面了。
+say	[Newoz]\nYou have good taste. This just came to my mind. Listen.	[紐奧茲]\n你的品味不錯。我剛想到一段旋律，聽聽看。
+say	[Newoz]\nThe seasons are changing once again~ yet I haven't had a chance to dye my nails with garden balsam~	[紐奧茲]\n季節又要更替了～我卻還沒機會用鳳仙花染指甲～
+say	[Lagi]\nWaiting for snow~	[拉吉]\n等待著初雪～
+say	[Newoz]\nYou're good. You'll make great a Gypsy and Minstrel.	[紐奧茲]\n你真行。以後一定會成為很棒的冷豔舞姬或搞笑藝人。
+say	[Lagi]\nI want to stay as a Bard for a while.	[拉吉]\n我想再當一陣子吟遊詩人。
+say	[Newoz]\nI guess jobs don't matter so long as you can sing and play, huh?	[紐奧茲]\n只要能唱能彈，職業也不重要，對吧？
+say	[Shaloshi]\nLove your song.	[夏洛許]\n喜歡你的歌。
+say	[Newoz]\nShaloshi, do you have a favorite song?	[紐奧茲]\n夏洛許，妳有喜歡的歌嗎？
+say	[Shaloshi]\nRunane sings even whistles good, too.	[夏洛許]\n魯那茵唱歌，口哨也吹得很好。
+say	- Shaloshi puckers her lips to whistle, but fails. -	－ 夏洛許噘起嘴想吹口哨，卻沒吹出聲音。 －
+say	[Lagi]\nUm, are you trying to whistle?	[拉吉]\n呃，妳是想吹口哨嗎？
+say	[Newoz]\nHah hah, I'll teach you how to do it later, Shaloshi.	[紐奧茲]\n哈哈，夏洛許，我晚點再教妳怎麼吹。
+say	[Newoz]\n{*}, do you have a favorite song?	[紐奧茲]\n{*}，你有喜歡的歌嗎？
+menu	Aigu's debut song- Lost Poring	小可出道曲－迷路的波利
+menu	Aigu's single- Only I Didn't Know about the Card Album	小可單曲－只有我不知道收集冊的事
+menu	Newoz's Red Potion (feat. Muka)	紐奧茲－紅色藥水（feat. 摩卡）
+menu	Laggi's Self-composed song- Accidental Moonlight	拉吉自創曲－意外的月光
+say	[Newoz]\nYou know her debut song. You're a fan of her, huh?	[紐奧茲]\n你知道她的出道曲啊。你是她的歌迷吧？
+say	[Newoz]\nAigu is the Rune-Midgarts' hottest singer at this moment!	[紐奧茲]\n小可可是現在盧恩-米德加茲王國最紅的歌手！
+say	[Newoz]\nHah hah, this is embarassing, but thank you.	[紐奧茲]\n哈哈，真不好意思，不過謝謝你。
+say	[Lagi]\nBut how...?! It's not released yet.	[拉吉]\n怎麼會……？！那首歌還沒發表耶。
+say	[Newoz]\nHm, to each his own.	[紐奧茲]\n嗯，各有所好嘛。
+say	[Lagi]\nSomething else is showing up.	[拉吉]\n又有別的東西出現了。
+say	[Newoz]\nAh, I'm getting hungry. The monsters can screw themselves. Shaloshi, let's go!	[紐奧茲]\n啊，我又餓了。魔物什麼的隨便啦。夏洛許，走吧！
+say	[Shaloshi]\nOkay.	[夏洛許]\n好。
+say	[Lagi]\nHey, come with me!	[拉吉]\n喂，跟我來！
+say	[Lagi]\nI'm not experienced in adventuring, but it's quite fun.	[拉吉]\n我冒險的經驗不多，不過還挺好玩的。
+say	[Shaloshi]\n(Trying to whistle) I can't.	[夏洛許]\n（試著吹口哨）吹不出來。
+say	[Newoz]\nThese guys are different. They seem to understand music... or maybe not.	[紐奧茲]\n這些傢伙不一樣。牠們好像聽得懂音樂……也可能聽不懂。
+say	[Newoz]\nDid you take care of them already? I wanted to take part in it!	[紐奧茲]\n你已經解決牠們了？我也想參一腳的說！
+say	[Roel]\nThey look cute, but they're ferocious.	[羅爾]\n牠們看起來很可愛，其實很兇猛。
+say	[Shaloshi]\nSmall friends follow us. Not cute.	[夏洛許]\n小朋友跟著我們。不可愛。
+say	[Runane]\nThey're monsters, not your friends. Be careful.	[魯那茵]\n牠們是魔物，不是妳的朋友。要小心。
+say	[Shaloshi]\nMonsters...	[夏洛許]\n魔物……
+say	[Roel]\nCould she have lost her memory? It seems she doesn't understand danger, it seems.	[羅爾]\n她會不會是失去記憶了？她好像不懂什麼叫危險。
+say	[Shaloshi]\nDanger, no.	[夏洛許]\n危險，沒有。
+say	[Runane]\nI think she has.	[魯那茵]\n我想是吧。
+say	[Shaloshi]\nIt's not dangerous. Don't worry.	[夏洛許]\n不危險。別擔心。
+say	[Roel]\nI've trained enough. I can be useful.	[羅爾]\n我已經訓練得夠多了，可以派上用場的。
+say	[Runane]\nNever let your guard down while exploring, or you can get hurt.	[魯那茵]\n探索時千萬別鬆懈，不然會受傷的。
+say	[Runane]\nArang, why aren't you drinking it?	[魯那茵]\n阿郎，妳怎麼還不喝？
+say	[Runane]\nPush, push~	[魯那茵]\n喝下去，喝下去～
+say	[Mingmin]\nPush, push~	[明明]\n喝下去，喝下去～
+say	[Aigu]\nHow long do I have to shimmy my shoulders~	[小可]\n肩膀要抖到什麼時候～
+say	[Runane]\nPam, pam, pam~	[魯那茵]\n砰、砰、砰～
+say	[Mingmin]\nChica, chica~	[明明]\n恰卡、恰卡～
+say	[Aigu]\nPam, pam, pam, pam~	[小可]\n砰、砰、砰、砰～
+say	[Runane]\n*Blow*	[魯那茵]\n＊吹氣＊
+say	[Arang]\nUgh, I don't want to drink this!	[阿郎]\n嗚，我不想喝這個啦！
+say	[Mingmin]\nJust trust me and drink it!	[明明]\n相信我，喝就對了！
+say	[Roel]\nWhat are you trying to feed this child? What's in this green bottle? ...No...	[羅爾]\n妳們想餵這孩子喝什麼？這綠色瓶子裡裝的是……不會吧……
+say	[Mingmin]\nGreen Potion	[明明]\n綠色藥水
+say	[Roel]\nGreen Potion is such a bitter... Um, Green Potion you said?	[羅爾]\n綠色藥水那麼苦……呃，妳說綠色藥水？
+say	[Aigu]\nGreen Potion!	[小可]\n綠色藥水！
+say	[Roel]\nGreen Potion?	[羅爾]\n綠色藥水？
+say	[Runane]\nI said Green Potion!	[魯那茵]\n我都說是綠色藥水了！
+say	[Roel]\nBut you're singing a strange song, and... Green Potion?	[羅爾]\n可是妳們在唱一首怪歌，然後……綠色藥水？
+say	[Aigu]\nI had an almost expired Green Potion, so we decided to play Rock-paper-scissors and feed it to the loser.	[小可]\n我有一瓶快過期的綠色藥水，所以我們決定猜拳，輸的人要喝掉。
+say	[Mingmin]\nIt doesn't do anything when you're not poisoned. We just didn't want to waste a good potion.	[明明]\n沒中毒的時候喝了也沒效果。我們只是不想浪費一瓶好藥水而已。
+say	[Arang]\nBut it's awfully bitter.	[阿郎]\n可是那真的超級苦的。
+say	[Runane]\nAre you drinking it yet?	[魯那茵]\n喝了沒？
+say	[Aigu]\nDRINK! DRINK!	[小可]\n喝！喝！
+say	[Mingmin]\nDRINK! DRINK!	[明明]\n喝！喝！
+say	[Arang]\nRoel, can't you drink it for your sister?	[阿郎]\n羅爾，你不能替姊姊喝掉嗎？
+say	[Roel]\nLet me go look for possible threats.	[羅爾]\n我去看看附近有沒有危險。
+say	[Roel]\nA stream of water has started flowing.	[羅爾]\n有一道水流開始流動了。
+say	[Arang]\nHate Green Potions~	[阿郎]\n討厭綠色藥水～
+say	[Mingmin]\nHm, getting pretty awkward here.	[明明]\n嗯，氣氛變得挺尷尬的。
+say	[Mingmin]\nSome scholars have proved the drop of rate of Poring card is.. percent.	[明明]\n有學者證明波利卡片的掉落率是……百分之……
+say	[Mingmin]\nI'm glad the mushroom is not poisonous.	[明明]\n幸好這朵菇沒有毒。
+say	[Mingmin]\nIts interior looked like that of a forest, then changed to that of a cave. How strange.	[明明]\n裡面本來像座森林，後來又變成洞窟。真奇怪。
+say	[Mingmin]\nStrange plants growing on stranger terrains. Everything looks out of place.	[明明]\n奇怪的植物長在更奇怪的地形上。所有東西都顯得格格不入。
+say	[Mingmin]\nI've harvested a few mushrooms to taste.	[明明]\n我採了幾朵菇來嚐嚐。
+say	[Mingmin]\nThis mushroom is poisonous, but not life threatening. Do you want to have a bite?	[明明]\n這朵菇有毒，不過不會致命。要咬一口嗎？
+menu	Have a bite.	咬一口。
+say	[Mingmin]\nI won't take no for an answer!	[明明]\n我可不接受拒絕！
+say	- Mingmin shoves a mushroom into your mouth. -	－ 明明把一朵菇塞進你嘴裡。 －
+say	[Mingmin]\nHm?	[明明]\n嗯？
+say	[Mingmin]\nYou're not reacting. Maybe the mushroom is not poisonous after all. Maybe I should try one...	[明明]\n你一點反應都沒有。說不定這朵菇其實沒毒。也許我該吃一朵看看……
+say	[Mingmin]\nHm...	[明明]\n嗯……
+say	[Mingmin]\nIt has almost no taste.	[明明]\n幾乎沒什麼味道。
+say	[Mingmin]\nSheesh, this was a waste of time. You should go first. There's one more thing I want to look at.	[明明]\n唉，真是浪費時間。你先走吧，我還有一樣東西想看看。
+say	[Mingmin]\nYou're braver than I thought.	[明明]\n你比我想的還有膽量。
+say	- You feel good, possibly a side effect of eating the mushroom. -	－ 你覺得心情很好，可能是吃了那朵菇的副作用。 －
+say	[Mingmin]\nI should try one.	[明明]\n我也該吃一朵看看。
+say	[Newoz]\nSuddenly I crave meat. I should have brought a container full of it!	[紐奧茲]\n突然好想吃肉。早知道就帶一整盒來了！
+say	[Newoz]\nYou made it sound so difficult, when you could just say, 'give and take.'	[紐奧茲]\n你講得那麼複雜，其實一句「有來有往」就說完了嘛。
+say	[Newoz]\nUm, how did I manage to lose the others again?	[紐奧茲]\n呃，我怎麼又跟其他人走散了？
+say	[Melody-Jack]\nNewoz.	[旋律傑克]\n紐奧茲。
+say	[Newoz]\nWah! Jeez!	[紐奧茲]\n哇！嚇死人了！
+say	[Melody-Jack]\nAnd I thought you'd have gotten used to having me around invisible.	[旋律傑克]\n我還以為你早就習慣我隱身待在旁邊了。
+say	[Newoz]\nAre we still in danger?	[紐奧茲]\n我們還有危險嗎？
+say	[Melody-Jack]\nGuess so. We've been circling around the same place, by the way.	[旋律傑克]\n應該吧。順帶一提，我們一直在同一個地方繞圈子。
+say	[Newoz]\nSo I was right about this place being maze-like. Ugh, I'm getting hungry again.	[紐奧茲]\n所以我說這裡像迷宮果然沒錯。唉，我又餓了。
+say	[Melody-Jack]\nI've waited for you because I wanted to talk.	[旋律傑克]\n我在等你，是因為有話想跟你說。
+say	[Melody-Jack]\nNewoz, your contract has expired at the time you returned to the guild.	[旋律傑克]\n紐奧茲，你回到公會的那一刻，你的契約就已經到期了。
+say	[Newoz]\nOh, that's right. Since I'm no longer the master, my contract has expired naturally.	[紐奧茲]\n喔，對耶。我已經不是會長了，契約自然也就到期了。
+say	[Melody-Jack]\nBut given the situation, my promise to you still stands.	[旋律傑克]\n不過看現在的情況，我對你的承諾依然有效。
+say	[Newoz]\nThanks. I'm glad my contingency plan is still in place.	[紐奧茲]\n謝啦。真高興我的備案還在。
+say	[Melody-Jack]\nHmpf, just know I'm keeping my promise to you only because you've got what I want.	[旋律傑克]\n哼，你要知道，我會遵守承諾，只是因為你手上有我想要的東西。
+say	[Newoz]\nOh, do you mean this ukulele?	[紐奧茲]\n喔，你是說這把烏克麗麗嗎？
+say	[Melody-Jack]\nYou moron, that's worth nothing. Your contract has expired, but a promise is a promise and I intend to keep it.	[旋律傑克]\n笨蛋，那根本不值錢。契約雖然到期了，但承諾就是承諾，我打算遵守。
+say	[Newoz]\nThanks.	[紐奧茲]\n謝謝。
+say	[Melody-Jack]\nPlease don't talk to me--I'm hiding for a reason.	[旋律傑克]\n拜託別跟我說話——我躲起來是有原因的。
+say	[Newoz]\nIt's possible someone else might be in here.	[紐奧茲]\n這裡說不定還有其他人。
+say	[Shaloshi]\nI remembered a few things.	[夏洛許]\n我想起了一些事。
+say	[Aigu]\nDid you?	[小可]\n真的嗎？
+say	[Lagi]\nShe said she did.	[拉吉]\n她說她想起來了。
+say	[Newoz]\nRight, that's what she said.	[紐奧茲]\n對，她是這麼說的。
+say	[Lagi & Newoz]\n!!!	[拉吉＆紐奧茲]\n！！！
+say	[Lagi & Newoz]\nGimmie five!	[拉吉＆紐奧茲]\n擊個掌！
+say	- *Slap* -	－ ＊啪＊ －
+say	- Before the two give each other a high five, Aigu and Mingmin slap them on their backs. -	－ 兩人還沒擊到掌，小可和明明就一巴掌拍在他們背上。 －
+say	[Aigu]\nStop goofing around. Shaloshi, talk to us.	[小可]\n別鬧了。夏洛許，跟我們說說吧。
+say	[Shaloshi]\nIn the pitch darkness, I heard a voice. It was low, but it was ringing for a while.	[夏洛許]\n在一片漆黑中，我聽到了一個聲音。很低沉，卻迴盪了好一陣子。
+say	[Shaloshi]\nLater I heard Newoz singing while waiting for his friends. His voice warmed me.	[夏洛許]\n後來我聽到紐奧茲一邊等朋友一邊唱歌。他的聲音讓我覺得溫暖。
+say	[Mingmin]\nYou speak like a grown-up now, all smooth and clear.	[明明]\n妳現在說話像個大人了，又流暢又清楚。
+say	[Roel]\nShe could have been terrified.	[羅爾]\n她當時一定很害怕吧。
+say	[Shaloshi]\nI didn't know what friends meant, but it sounded good. I wanted it.	[夏洛許]\n我不知道朋友是什麼意思，但聽起來很好。我想要。
+say	[Shaloshi]\nAigu and Runane showed up.	[夏洛許]\n然後小可和魯那茵出現了。
+say	[Shaloshi]\nI thought someone made my wish come true.	[夏洛許]\n我以為有人實現了我的願望。
+say	[Newoz]\nThe pitch darkness... Don't you remember anything else?	[紐奧茲]\n一片漆黑……妳還記得其他事情嗎？
+say	[Shaloshi]\nNo.	[夏洛許]\n不記得。
+say	[Roel]\nShe could have had her eyes closed. Perhaps she's sleeping.	[羅爾]\n說不定她當時閉著眼睛。也許她在睡覺。
+say	[Newoz]\nThe pitch darkness... The cave is bright throughout, aside from the fog.	[紐奧茲]\n一片漆黑……除了霧以外，這個洞窟到處都很明亮啊。
+say	[Mingmin]\nA dream. A low voice in a dream. What kind of dream?	[明明]\n是夢。夢裡低沉的聲音。會是什麼樣的夢呢？
+menu	She heard her own thoughts.	她聽見了自己的想法。
+menu	She was talking with someone.	她在跟某人說話。
+say	[Aigu]\nShe may have not remembered everything, but this is an improvement. Let's wait until she's ready to talk more.	[小可]\n她可能還沒想起全部，但已經有進步了。等她準備好再多說一點吧。
+say	[Newoz]\nA voice before my singing. It's possible someone else might be in here.	[紐奧茲]\n在我唱歌之前就有的聲音。這裡說不定還有其他人。
+say	[Mingmin]\nWe'll know soon enough.	[明明]\n很快就會知道了。
+say	[Shaloshi]\nI think someone made my wish come true.	[夏洛許]\n我想，是有人實現了我的願望。
+say	[Lagi]\nIf you find my joke funny, don't try to hide it. Just laugh.	[拉吉]\n覺得我的笑話好笑就別忍著，笑出來吧。
+say	[Aigu]\nDon't listen to him. He doesn't need encouragement for his bad jokes.	[小可]\n別理他。他的冷笑話不需要鼓勵。
+say	[Roel]\nI hope Shaloshi will recover her memory soon.	[羅爾]\n希望夏洛許能早點恢復記憶。
+say	[Mingmin]\nUgh, I'm tired. Looking out for these new members all day is work in itself.	[明明]\n唉，好累。整天盯著這些新成員，本身就是一份工作。
+say	[Newoz]\nI miss the delectable combination of beef and acorns called Bifrost Roast Beef.	[紐奧茲]\n好懷念牛肉配橡實的美味組合——彩虹橋烤牛肉。
+say	[Newoz]\nDon't worry. Children grow by fighting.	[紐奧茲]\n別擔心。孩子都是打打鬧鬧長大的。
+say	[Newoz]\nArang! Shaloshi!	[紐奧茲]\n阿郎！夏洛許！
+say	[Arang]\nWhat?	[阿郎]\n幹嘛？
+say	[Newoz]\nWeren't you in danger?	[紐奧茲]\n妳們剛剛不是有危險嗎？
+say	[Arang]\nWhere have you been? We just had an awesome monster here!	[阿郎]\n你跑哪去了？剛剛這裡有一隻超厲害的魔物耶！
+say	[Newoz]\nHeh, my instincts told me to slow down because danger was ahead.	[紐奧茲]\n嘿，我的直覺告訴我前面有危險，要我放慢腳步。
+say	[Gelka]\nOh, the instincts of a great adventurer!	[傑爾卡]\n喔，這就是偉大冒險家的直覺！
+say	[Arang]\nNo, his adventurer instincts have gotten rusty.	[阿郎]\n才不是，是他的冒險直覺生鏽了。
+say	[Roter]\nHe's just being lazy. He's not so weak.	[羅特]\n他只是在偷懶。他沒那麼弱。
+say	[Shaloshi]\nMy instincts just told me Newoz is not strong.	[夏洛許]\n我的直覺剛剛告訴我，紐奧茲不強。
+say	[Shaloshi]\nNewoz, did you just think everyone except Rot is mediocre?	[夏洛許]\n紐奧茲，你剛剛是不是在想，除了小羅以外大家都很普通？
+say	[Mingmin]\nYou can talk and you can hear other people's thoughts. Brilliant.	[明明]\n妳會說話，還聽得見別人在想什麼。了不起。
+say	[Runane]\nEnough! Stop being disrespectful to Newoz!	[魯那茵]\n夠了！不准對紐奧茲沒禮貌！
+say	[Roel]\nComrades should not fight with each other.	[羅爾]\n夥伴之間不該吵架。
+say	[Shaloshi]\nComrades should not fight with each other. Got it.	[夏洛許]\n夥伴之間不該吵架。知道了。
+say	[Runane]\nComrades, who? We're just a bunch of strangers hell-bent on saving a lost girl!	[魯那茵]\n誰跟你夥伴？我們只是一群一心想救迷路女孩的陌生人而已！
+say	[Roel]\n(She's hawt when she's angry!)	[羅爾]\n（她生氣的樣子好辣！）
+say	[Mingmin]\nWe'll talk again the moment we're out of here.	[明明]\n等出去之後我們再好好談。
+say	[Mingmin]\nDon't care.	[明明]\n不在乎。
+say	[Gelka]\nI never slack on my training.	[傑爾卡]\n我從來不會偷懶不練習。
+say	[Shaloshi]\nCan't you hear what others think?	[夏洛許]\n你聽不到別人在想什麼嗎？
+say	[Arang]\nYap! Yap!	[阿郎]\n汪！汪！
+say	[Runane]\nI bake and knit in my spare time. I'm very domestic. Ho ho ho!	[魯那茵]\n我閒暇時會烤點心、織毛線。我可是很顧家的喔。呵呵呵！
+say	[Roter]\nIt's true that I'm the strongest.	[羅特]\n我是最強的，這是事實。
+say	[Roel]\nComrades should be best friends!	[羅爾]\n夥伴就該是最好的朋友！
+say	[Newoz]\nWait, I've collected some Autumn Leaves and Blue Cards to give to other friends as souvenirs. Where are they?	[紐奧茲]\n等等，我收集了一些落葉和藍色卡片，要當紀念品送給其他朋友的。跑到哪去了？
+say	[Newoz]\nHaving you two with me brings back a lot of memories.	[紐奧茲]\n跟你們兩個在一起，勾起了好多回憶。
+say	[Roter]\nI was as stubborn as a mule and busy pretending like I knew what I was doing.	[羅特]\n那時候我固執得像頭驢，整天忙著假裝自己什麼都懂。
+say	[Mingmin]\nDo you remember when you two fought over that florist girl at the southern gate of Prontera? Or when the doll merchant at the eastern gate whupped you for bickering and driving his customers away?	[明明]\n記得你們兩個在普隆德拉南門為了那個賣花女孩打架嗎？還有在東門吵到把客人都趕跑，被人偶商人痛扁的那次？
+say	[Roter]\nDo you not have any good memories of us?	[羅特]\n妳就沒有我們的好回憶嗎？
+say	[Newoz]\nOh, I remember! Ah, good times!	[紐奧茲]\n喔，我記得！啊，那段日子真好！
+say	[Roter]\nAm I the only one not happy about this conversation?	[羅特]\n只有我一個人不喜歡這個話題嗎？
+say	[Mingmin]\nHow about when you played with Dead Branch to death? Or when you and your Sorcerer buddies killed yourselves playing Hocus Pocus?	[明明]\n那你玩枯樹枝玩到掛掉那次呢？還有你跟你那些妖術師朋友玩隨機技能，結果把自己玩死的那次？
+say	[Roter]\nCan't you think of a nice memory?	[羅特]\n妳就不能想點美好的回憶嗎？
+say	[Newoz]\nI can! Mingmin drank the Poison Bottle I found on the street and died; I told you it was expensive, and I didn't say anything about it being good for your health.	[紐奧茲]\n我想到了！明明喝了我在路上撿到的毒藥瓶，結果死掉了。我是說過那很貴，可沒說它對身體好啊。
+say	[Mingmin]\nOh, I remember! That was funny!	[明明]\n喔，我記得！那次超好笑的！
+say	[Roter]\nArgh!	[羅特]\n啊啊啊！
+say	[Mingmin]\nTsk, tsk. I practically raised everyone here, and now they're at each other's throughts over the guild master position.	[明明]\n嘖嘖。這裡的每個人幾乎都是我帶大的，現在卻為了公會會長的位子爭得你死我活。
+say	[Roter]\nDon't let yourself be deluded by rumors! I'm the Stag of the Southern Gate, the most powerful Bishop in exorcist history!	[羅特]\n別被謠言騙了！我可是南門雄鹿，驅魔史上最強的主教！
+say	[Shaloshi]\nFriends... Rivalry... Comrades...	[夏洛許]\n朋友……競爭……夥伴……
+say	[Runane]\nMaybe Newoz is not interested in dating.	[魯那茵]\n說不定紐奧茲對談戀愛沒興趣。
+say	[Aigu]\nTell me something I don't know.	[小可]\n這我早就知道了。
+say	[Runane]\nBut you haven't tried to talk to him. I mean seriously, have you?	[魯那茵]\n可是妳從來沒試著跟他談過吧？說真的，妳有嗎？
+say	[Aigu]\nYou've met him today, but you should know unless you're stupid.	[小可]\n妳今天才認識他，但只要不是笨蛋都該看得出來吧。
+say	[Runane]\nI know--he'll say no if I ask him out.	[魯那茵]\n我知道——要是我約他，他一定會拒絕。
+say	[Aigu]\nThat dimwit is only interested in adventuring.	[小可]\n那個呆頭只對冒險有興趣。
+say	[Runane]\nDon't call my hero that! ...But I agree with you.	[魯那茵]\n不准那樣叫我的偶像！……不過我同意妳說的。
+say	[Aigu]\nYou seem to be fond of Roel.	[小可]\n妳好像挺喜歡羅爾的嘛。
+say	[Runane]\nI'm not interested in that kid.	[魯那茵]\n我對那小鬼沒興趣。
+say	[Aigu]\nHow about you, Adventurer? How are things with your significant other?	[小可]\n冒險家，你呢？跟你的另一半還好嗎？
+menu	You don't even know if I have one.	妳又不知道我有沒有另一半。
+menu	My love is unrequited.	我在單戀。
+menu	We're happy.	我們很幸福。
+say	[Aigu]\nOh, I'm sorry, but I'm on the verge of bursting into tears.	[小可]\n喔，對不起，可是我快哭出來了。
+say	[Aigu]\nUnrequited love is painful. You'd better let it go before it breaks you.	[小可]\n單戀很痛苦的。最好在它把你擊垮之前放下吧。
+say	[Aigu]\nAre you serious? Even people like you have found their love. What about me?!	[小可]\n你說真的？連你這種人都找到真愛了，那我呢？！
+say	[Aigu]\nI don't mind healthy rivalry, but I prefer friendship, however long it lasts.	[小可]\n我不介意良性競爭，不過我更喜歡友情，不管能維持多久。
+say	[Runane]\nLet's make a truce for now. But make no mistake--Newoz is mine the moment I find him vulnerable.	[魯那茵]\n我們暫時休戰吧。不過別搞錯了——只要讓我逮到紐奧茲的破綻，他就是我的。
+say	[Shaloshi]\n(Friends... Rivalry...)	[夏洛許]\n（朋友……競爭……）
+say	[Aigu]\nOver my dead body!	[小可]\n除非我死了！
+say	[Shaloshi]\nFerres don't bite me.	[夏洛許]\n費雷們不會咬我。
+say	[Shaloshi]\nRoel and Runane are hurt.	[夏洛許]\n羅爾和魯那茵受傷了。
+say	[Runane]\nI'm fine. I told you to be careful, kiddo!	[魯那茵]\n我沒事。小鬼，我不是叫你小心點嗎！
+say	[Roel]\nSorry. I won't disappoint you again.	[羅爾]\n對不起。我不會再讓妳失望了。
+say	[Shaloshi]\nShe's not happy with him, but she still treats him really well.	[夏洛許]\n她對他不滿意，但還是對他很好。
+say	[Roel]\n(She's kind!)	[羅爾]\n（她好溫柔！）
+say	[Runane]\nDon't mistake this for anything more than what it is--babysitting!	[魯那茵]\n別誤會，這只是在帶小孩而已！
+say	[Shaloshi]\nShe's blushing.	[夏洛許]\n她臉紅了。
+say	[Runane]\nThere's nothing about you I like.	[魯那茵]\n妳身上沒有一點是我喜歡的。
+say	[Shaloshi]\nBefore Aigu and Runane,	[夏洛許]\n在小可和魯那茵之前，
+say	[Shaloshi]\nThe Ferres showed up first.	[夏洛許]\n最先出現的是費雷們。
+say	[Roel]\nFerre?	[羅爾]\n費雷？
+say	[Shaloshi]\nThey emit 'ferre, ferre,' so I call them Ferres.	[夏洛許]\n牠們會發出「費雷、費雷」的聲音，所以我叫牠們費雷。
+say	[Shaloshi]\nThey did nothing but croaked.	[夏洛許]\n牠們什麼也不做，只會呱呱叫。
+say	[Shaloshi]\nThey're my friends. They don't bite or hurt me.	[夏洛許]\n牠們是我的朋友。不會咬我，也不會傷害我。
+say	[Roel]\nBut now...	[羅爾]\n可是現在……
+say	[Runane]\nListen, humans and monsters can't be friends. At least that's what I think.	[魯那茵]\n聽好，人類和魔物不可能當朋友。至少我是這麼想的。
+say	[Shaloshi]\nCan't be friends.	[夏洛許]\n不能當朋友。
+say	[Runane]\nThat's right. I like you better when you listen to me.	[魯那茵]\n沒錯。妳聽話的時候比較討人喜歡。
+say	[Roel]\nHow about I be your friend?	[羅爾]\n那我來當妳的朋友怎麼樣？
+say	[Runane]\nStop making things awkward! We're about the same age, so we're friends already.	[魯那茵]\n別把氣氛搞得那麼尷尬！我們年紀差不多，本來就是朋友了。
+say	[Shaloshi]\n(Can't be friends.)	[夏洛許]\n（不能當朋友。）
+say	[Runane]\nTrue friends don't need to declare their friendship; they just become friends without knowing.	[魯那茵]\n真正的朋友不需要宣告友情，不知不覺就成為朋友了。
+say	[Roel]\nI'm okay. At least I can protect Shaloshi. Feeling protective of someone is nice.	[羅爾]\n我沒事。至少我能保護夏洛許。想保護一個人的感覺真好。
+say	[Newoz]\nWe should find her.	[紐奧茲]\n我們得找到她。
+say	[Newoz]\nStrange... The atmosphere has changed.	[紐奧茲]\n奇怪……氣氛變了。
+say	[Mingmin]\nThe air smells different, and things look less... perceptible.	[明明]\n空氣的味道不一樣了，東西看起來也變得……模糊。
+say	[Roter]\nIt seems as though we're underwater, yet I don't feel it.	[羅特]\n感覺好像在水裡，可是又沒有那種感覺。
+say	[Melody-Jack]\nI'm telling you, we've been circling around the same place.	[旋律傑克]\n我就說了，我們一直在同一個地方繞圈子。
+say	[Mingmin]\nI agree. And this clearing is neither compact nor spacious.	[明明]\n我同意。而且這片空地說小不小，說大也不大。
+say	[Newoz]\nDo you think it's meaningless for us to go deeper?	[紐奧茲]\n妳覺得我們再往深處走也沒意義嗎？
+say	[Mingmin]\nNo. I'm just saying the environmental changes are too drastic, almost like the mood swings of a bipolar person.	[明明]\n不是。我只是說環境變化太劇烈了，簡直像躁鬱症患者的情緒起伏。
+say	[Mingmin]\nI don't know why, but things are losing their shape as if they're fading away.	[明明]\n不知道為什麼，東西都在失去形體，好像正在消失一樣。
+say	[Melody-Jack]\nAll the while, the foreign energy I've been sensing is growing stronger. This is bad.	[旋律傑克]\n而且我一直感覺到的那股外來能量越來越強了。不妙。
+say	[Mingmin]\nI feel like something's going to appear in front of our eyes with a loud pop.	[明明]\n我覺得好像會有什麼東西「砰」的一聲出現在我們眼前。
+say	[Arang]\nI hope it's a formidable monster!	[阿郎]\n希望是一隻厲害的魔物！
+say	[Aigu]\nI hope you're wrong.	[小可]\n希望妳猜錯。
+say	[Lagi]\nI'm just going to leave you guys to...	[拉吉]\n那我就把這裡交給你們……
+say	[Newoz]\nThe monster?	[紐奧茲]\n交給魔物？
+say	[Roter]\nI'll kill you both before the monster.	[羅特]\n在魔物動手之前，我先宰了你們兩個。
+say	[Gelka]\nMaster, please!	[傑爾卡]\n師父，拜託！
+say	[Arang]\nHave you seen Shaloshi? Where is she?	[阿郎]\n你們有看到夏洛許嗎？她在哪？
+say	[Aigu]\nOh, you're right!	[小可]\n喔，對耶！
+say	[Melody-Jack]\nNewoz is never tactful.	[旋律傑克]\n紐奧茲永遠都不懂得察言觀色。
+say	[Roter]\nI have a feeling Newoz is up to no good.	[羅特]\n我有預感紐奧茲又在打什麼壞主意。
+say	[Mingmin]\nWe'd better look for an exit before things get too crazy.	[明明]\n趁事情還沒變得太瘋狂，我們最好先找出口。
+say	[Aigu]\nNewoz's enthusiasm for adventure went overboard. Again. I can't say I hate that about him, though.	[小可]\n紐奧茲對冒險的熱情又過頭了。不過我也不能說我討厭他這一點。
+say	[Arang]\nI wish these monsters were as cute and helpless as those Porings for the Taekwon mission.	[阿郎]\n真希望這些魔物跟跆拳任務的波利一樣可愛又弱小。
+say	[Lagi]\nThey're bickering all the time, but look like good friends. Don't they?	[拉吉]\n他們老是在拌嘴，不過看起來感情很好，對吧？
+say	[Gelka]\nI practice hard, so I can shine in times of danger.	[傑爾卡]\n我努力練習，就是為了在危急時刻大顯身手。
+say	[Roel]\nOne of my friends once set me up on a blind date in Izlude.	[羅爾]\n有個朋友曾經幫我在依斯魯得島安排過一次相親。
+say	[Roel]\nShe and I exchanged a couple of letters, first to introduce each other, and then the second to set up a date.	[羅爾]\n我和她通了兩封信，第一封互相介紹，第二封約見面。
+say	[Roel]\nShe didn't reply to my second letter. I can't fAigure out why.	[羅爾]\n她一直沒回我的第二封信。我實在想不通為什麼。
+say	[Gelka]\nScene 8: Heroes are surrounded by a horde of enemies. Roel, let's choreograph what we've practiced today, shall we?	[傑爾卡]\n第8幕：英雄們被一大群敵人包圍。羅爾，我們把今天練的招式演一遍吧？
+say	[Roel]\nGelka, get ready!	[羅爾]\n傑爾卡，準備好！
+say	[Gelka]\nGelka-style Mental Strength! Iron Physique!	[傑爾卡]\n傑爾卡流精神力！鋼鐵之軀！
+say	[Roel]\nImpenetrable defense! Roel-style Guard!	[羅爾]\n滴水不漏的防禦！羅爾流防禦！
+say	[Roel & Gelka]\nCROSS!!!	[羅爾＆傑爾卡]\n交叉！！！
+say	[Roel & Gelka]\nLast bastion!	[羅爾＆傑爾卡]\n最後的堡壘！
+say	[Roel]\nBy the gods, Gelka, you're awesome!	[羅爾]\n天啊，傑爾卡，你太厲害了！
+menu	Awesome, indeed!	真的超厲害！
+menu	You just made up those words to look cool!	你們只是隨便編些詞讓自己看起來很帥吧！
+say	[Gelka]\nI've learned from the best.	[傑爾卡]\n我可是跟最厲害的人學的。
+say	[Roel]\nI hope you'll teach me too, Roter.	[羅爾]\n羅特，希望你也能教教我。
+say	[Gelka]\nSpecial skills are all about their names. Shouting impressive names is enough to intimidate your enemies.	[傑爾卡]\n特殊技最重要的就是名字。只要喊出威風的招式名，就足以嚇倒敵人。
+say	[Gelka]\nYou're a spoilsport, you know that?	[傑爾卡]\n你真掃興，知道嗎？
+say	[Roel]\nWe've practiced hard.	[羅爾]\n我們可是很努力練習的。
+say	- They're absorbed in talking about their new special skills. -	－ 他們聊新特殊技聊得渾然忘我。 －
+say	[Gelka]\nFighting is essential to adventurer training. Divide and conquer!	[傑爾卡]\n戰鬥是冒險家訓練的基本功。各個擊破吧！
+say	[Newoz]\nShaloshi...	[紐奧茲]\n夏洛許……
+say	[Melody-Jack]\nI'm afraid this place is falling down around us.	[旋律傑克]\n這地方恐怕要在我們身邊崩塌了。
+say	[Shaloshi]\nThe Ferres are angry.	[夏洛許]\n費雷們生氣了。
+say	[Mingmin]\nWow, you can even hear what monsters think?	[明明]\n哇，妳連魔物在想什麼都聽得到？
+say	[Shaloshi]\nThey're my friends.	[夏洛許]\n牠們是我的朋友。
+say	[Runane]\nNo, they're not. Friends don't attack each other!	[魯那茵]\n才不是。朋友才不會互相攻擊！
+say	[Shaloshi]\nThey're just trying to protect me.	[夏洛許]\n牠們只是想保護我。
+say	[Roter]\nProtect you from what?	[羅特]\n保護妳不受什麼傷害？
+say	[Shaloshi]\nFrom what Rot is thinking.	[夏洛許]\n不受小羅腦中想的事傷害。
+say	[Shaloshi]\nFerre?	[夏洛許]\n費雷？
+say	[Ferre]\nFerre, ferre!	[費雷]\n費雷、費雷！
+say	[Ferre]\nFerre, ferre, ferre!	[費雷]\n費雷、費雷、費雷！
+say	[Newoz]\n!!!	[紐奧茲]\n！！！
+say	[Roter]\nWe're going to be buried in here. Let's find an exit.	[羅特]\n我們會被活埋在這裡。快找出口。
+say	[Newoz]\nWe have to find Shaloshi!	[紐奧茲]\n我們得找到夏洛許！
+say	[Melody-Jack]\nNewoz, I've known you're weird in the head, but she's...	[旋律傑克]\n紐奧茲，我早知道你腦袋怪怪的，可是她……
+say	[Newoz]\nI know. You don't have to remind me.	[紐奧茲]\n我知道。不用你提醒。
+say	[Mingmin]\nThen let's get out of here. We're in serious danger right now.	[明明]\n那就快離開這裡吧。我們現在非常危險。
+say	[Newoz]\nI have to find her. I have to talk to her.	[紐奧茲]\n我得找到她。我得跟她談談。
+say	[Roter]\nNEWOZ!	[羅特]\n紐奧茲！
+say	[Newoz]\nI'm not your master anymore. You don't have to follow me.	[紐奧茲]\n我已經不是你們的會長了。你們不必跟著我。
+say	[Runane]\n!!!	[魯那茵]\n！！！
+say	[Aigu]\nNewoz, I'm coming with you!	[小可]\n紐奧茲，我跟你去！
+say	[Mingmin]\nIt's your call, new master.	[明明]\n新會長，你決定吧。
+say	[Gelka]\nMaster!	[傑爾卡]\n師父！
+say	[Roter]\n...	[羅特]\n……
+say	[Roter]\nWe'll find Newoz and Shaloshi. And when we do, I'm going to kill both of them.	[羅特]\n我們去找紐奧茲和夏洛許。等找到了，我要把他們兩個都宰了。
+say	[Roel]\nNewoz, did you know this would happen? You're lucky to have such good friends.	[羅爾]\n紐奧茲，你早就知道會這樣了嗎？你真幸運，有這麼好的朋友。
+say	[Melody-Jack]\nHe didn't know because he doesn't think, ever.	[旋律傑克]\n他才不知道，因為他從來不用腦袋。
+say	[Arang]\nYippee! Let's go!	[阿郎]\n耶！出發吧！
+say	[Roter]\nWe'll split into two teams. Be careful not to lose your way in the maze-like offshoots.	[羅特]\n我們分成兩隊。小心別在迷宮般的岔路裡迷路。
+menu	Follow Roter and Gelka.	跟著羅特和傑爾卡。
+menu	Search alone.	自己一個人搜索。
+say	[Mingmin]\nAre we ready? Let's go!	[明明]\n準備好了嗎？走吧！
+say	[Melody-Jack]\nI knew this would happen, and Aigu didn't listen to me!	[旋律傑克]\n我就知道會這樣，小可偏偏不聽我的！
+say	[Arang]\nHaap!	[阿郎]\n哈！
+say	[Gelka]\nI believe in you, Master!	[傑爾卡]\n師父，我相信您！
+say	[Mingmin]\n*Grunt* Why did I get myself into this mess?	[明明]\n＊哼＊我怎麼會蹚進這種渾水？
+say	[Runane]\nWe should find Newoz and Shaloshi first.	[魯那茵]\n我們應該先找到紐奧茲和夏洛許。
+say	[Roel]\nI'll follow you guys to the ends of the world.	[羅爾]\n就算到天涯海角，我也會跟著你們。
+say	[Lagi]\nI hope today won't be the last day I play my instrument...	[拉吉]\n希望今天不會是我最後一次演奏……
+say	[Aigu]\nI'm following Newoz.	[小可]\n我要跟著紐奧茲。
+say	[Roter]\nI'll show you my charismatic leadership as the guild master!	[羅特]\n讓你們見識一下我身為公會會長的領袖魅力！
+say	[Newoz]\n*Pant Pant* I'm glad you didn't make it too far.	[紐奧茲]\n＊喘吁吁＊還好妳沒跑太遠。
+say	[Newoz]\n*Pant Pant* I've found you, Shaloshi.	[紐奧茲]\n＊喘吁吁＊找到妳了，夏洛許。
+say	[Shaloshi]\nNewoz...	[夏洛許]\n紐奧茲……
+say	[Ferre]\nFerre, ferre, fe-!	[費雷]\n費雷、費雷、費——！
+say	[Shaloshi]\nFerre is angry.	[夏洛許]\n費雷生氣了。
+say	[Newoz]\nYou don't have to get upset. I'm not here to take your friend away. I just want...	[紐奧茲]\n你不用激動。我不是來搶走你朋友的。我只是想……
+say	[Shaloshi]\nFerre is really angry.	[夏洛許]\n費雷真的很生氣。
+say	[Newoz]\nYeah, you don't have to tell me that.	[紐奧茲]\n嗯，這不用妳說我也知道。
+say	[Shaloshi]\nThis is not good. Ferre...	[夏洛許]\n這樣不好。費雷……
+say	[Shaloshi]\nNo, no!	[夏洛許]\n不要、不要！
+say	[Ferre]\nFerre, ferre, ferre, ferre-!	[費雷]\n費雷、費雷、費雷、費雷——！
+say	[Shaloshi]\nFerre has transformed into its true form!	[夏洛許]\n費雷變回真正的樣子了！
+say	^FF0000A formidable enemy has appeared!^000000	^FF0000強大的敵人出現了！^000000
+say	[Ferre]\nFERRE- FERRE- FERRE- FERRE-!!	[費雷]\n費雷——費雷——費雷——費雷——！！
+say	[Shaloshi]\nFerre, you don't have to do this!	[夏洛許]\n費雷，你不用這樣做！
+say	[Newoz]\nWell, if I can't talk him out of this, then we'll have to duke it out.	[紐奧茲]\n好吧，既然說不動他，那就只好打一場了。
+say	[Newoz]\nWhere are the others? Hey new guys, help me out here. That Ferre looks like he can pack a punch.	[紐奧茲]\n其他人呢？喂，新來的，過來幫我一把。那隻費雷看起來很能打。
+say	[Ferre]\nFERRE, FERRE, FERRE-!	[費雷]\n費雷、費雷、費雷——！
+say	[Newoz]\nLet's begin!	[紐奧茲]\n開始吧！
+say	[Newoz]\nShaloshi..	[紐奧茲]\n夏洛許……
+say	[Newoz]\nI like his spirit, though I can see he's getting exhausted.	[紐奧茲]\n我欣賞他的鬥志，不過看得出來他快撐不住了。
+say	[Ferre]\nFerre...	[費雷]\n費雷……
+say	[Roter]\nNewoz, you're alive! Good, because I'm going to kill...	[羅特]\n紐奧茲，你還活著！很好，因為我要宰了……
+say	[Aigu]\nNewoz, are you all right?	[小可]\n紐奧茲，你沒事吧？
+say	[Newoz]\nI'm all right. Rot, were you worried about me?	[紐奧茲]\n我沒事。小羅，你在擔心我嗎？
+say	[Melody-Jack]\nWow, this place is not going to last long--look how violently the ground is shaking! We really need to get out like yesterday, Newoz.	[旋律傑克]\n哇，這地方撐不了多久了——看地面晃得多厲害！紐奧茲，我們真的得馬上出去。
+say	[Roter]\nHe's not dead. Guys, I understand you're new, but you can't make mistakes like this.	[羅特]\n他沒死。各位，我知道你們是新人，但這種錯誤可不能犯。
+say	[Melody-Jack]\nBetter get rid of him quickly.	[旋律傑克]\n最好快點解決他。
+say	[Shaloshi]\nNO! He's my friend!	[夏洛許]\n不要！他是我的朋友！
+say	[Shaloshi]\nFerre created this space in the Crack for me. If he loses his mind or perishes, this space will disappear with everything in it.	[夏洛許]\n費雷在裂縫裡為我創造了這個空間。要是他失去理智或死掉，這個空間就會連同裡面的一切一起消失。
+say	[Mingmin]\nExcept you, you mean.	[明明]\n妳的意思是，除了妳以外。
+say	[Roter]\nI should have plenty of time before that to get rid of you. I'll show you why I'm called the Bad Boy of the Exorcist World.	[羅特]\n在那之前，我有的是時間解決妳。讓妳見識我為什麼被稱為驅魔界的壞小子。
+say	[Shaloshi]\nIf I take Ferre with me to a different space, then a number of exits will appear in the loosened rift in spacetime.	[夏洛許]\n如果我帶費雷去別的空間，鬆動的時空裂縫就會出現好幾個出口。
+say	[Melody-Jack]\nYou're smart and capable of teleportation. Roter, we can't let her go.	[旋律傑克]\n妳很聰明，還會瞬間移動。羅特，我們不能放她走。
+say	[Shaloshi]\nI shouldn't have led you here, but I really wanted some friends.	[夏洛許]\n我不該把你們帶到這裡來的，可是我真的很想要朋友。
+say	[Newoz]\nAnd you have them. Us.	[紐奧茲]\n妳已經有了。就是我們。
+say	[Shaloshi]\n...Thank you.	[夏洛許]\n……謝謝。
+say	[Shaloshi]\nNow I should be honest with you. I remember everything now. Let me introduce myself again.	[夏洛許]\n現在我該對你們坦白了。我全都想起來了。讓我重新自我介紹。
+say	[Shaloshi]\nI'm Shaloshi, a demon mind reader and the third agent of Morocc's.	[夏洛許]\n我是夏洛許，能讀心的惡魔，魔王夢羅克的第三使徒。
+say	[Roter]\nMOROCC?!	[羅特]\n魔王夢羅克？！
+say	[Shaloshi]\n...I'm free now, but that doesn't change who I am: a demon.	[夏洛許]\n……我現在自由了，但這改變不了我的身分：我是惡魔。
+say	[Shaloshi]\nI enjoyed your company. If we meet again... Will we be enemies?	[夏洛許]\n跟你們在一起很開心。如果我們再見面……會是敵人嗎？
+say	[Newoz]\nNo, Shaloshi. As of today, you're a new member of Newoz's White Wings Guild.	[紐奧茲]\n不，夏洛許。從今天起，妳就是紐奧茲的白翼公會新成員。
+say	[Roter]\nWho says you can invite her? I'm not taking in a demon!	[羅特]\n誰說你可以邀她的？我才不收惡魔！
+say	[Arang]\nGuildsmen can bicker with each other, but they're still family.	[阿郎]\n公會成員可以吵吵鬧鬧，但大家還是一家人。
+say	[Shaloshi]\n...Thank you, Adventurer Newoz. If I find some interesting place, can I invite you over?	[夏洛許]\n……謝謝你，冒險家紐奧茲。如果我發現有趣的地方，可以邀請你過來嗎？
+say	[Shaloshi]\nI think I have the ability to take people with me, wherever I go. Or you wouldn't have followed me this far.	[夏洛許]\n我想我有能力帶著人一起走，不管去哪裡都行。不然你們也不會跟我走到這麼遠。
+say	[Runane]\nDon't you dare take away my Newoz!	[魯那茵]\n妳敢搶走我的紐奧茲試試看！
+say	[Shaloshi]\nYou just thought, 'take me, too!'	[夏洛許]\n妳剛剛在想：「也帶我走吧！」
+say	[Aigu]\nAww, Runane. You're cute!	[小可]\n哎呀，魯那茵，妳好可愛！
+say	[Roel]\nShaloshi, I don't care who you are. You're my friend, and I'm yours.	[羅爾]\n夏洛許，我不在乎妳是誰。妳是我的朋友，我也是妳的朋友。
+say	[Shaloshi]\nThank you. If only I knew how to express my feelings...	[夏洛許]\n謝謝。要是我知道怎麼表達自己的感受就好了……
+say	[Aigu]\nIt's easy. Just smile.	[小可]\n很簡單，笑一個就好。
+say	[Shaloshi]\nBye, friends. I hope we'll meet again soon.	[夏洛許]\n再見了，朋友們。希望很快能再見面。
+say	[Newoz]\nBye.	[紐奧茲]\n再見。
+say	[Roter]\nDon't look at me. Is that an exit?	[羅特]\n別看我。那是出口嗎？
+say	[Newoz]\nIt's been a while since I had so much fun.	[紐奧茲]\n好久沒玩得這麼開心了。
+say	[Newoz]\nThis was my first adventure with my old friends in a long time. I hope we can do this again soon.	[紐奧茲]\n這是我好久以來第一次跟老朋友一起冒險。希望很快能再來一次。
+say	[Roter]\nNewoz. Need I remind you this guild is no longer called Newoz's White Wings?	[羅特]\n紐奧茲，需要我提醒你嗎？這個公會已經不叫紐奧茲的白翼了。
+say	[Newoz]\nWhat? Did you change the guild name?	[紐奧茲]\n什麼？你把公會名稱改了？
+say	[Roter]\nOf course! Now it's called... Um...	[羅特]\n當然！現在叫做……呃……
+say	[Mingmin]\nStop thinking and just keep the old name.	[明明]\n別想了，就用原本的名字吧。
+say	[Roter]\nNope, I'm going to call it Roter's Super Critical Guild!	[羅特]\n不行，我要叫它羅特的超級暴擊公會！
+say	[Aigu]\n...	[小可]\n……
+say	[Aigu]\nThat sounds lame.	[小可]\n聽起來好遜。
+say	[Roel]\nI'm not a fan of it.	[羅爾]\n我不太喜歡。
+say	[Runane]\nDorky.	[魯那茵]\n土死了。
+say	[Roter]\nI'm the guild master! I name it whatever I want!	[羅特]\n我是公會會長！我想取什麼名字就取什麼名字！
+say	[Arang]\nNot cool.	[阿郎]\n不酷。
+say	[Mingmin]\nKeep the name. I'm out.	[明明]\n維持原名吧。不然我退出。
+say	[Roter]\nYou can't do that!	[羅特]\n妳不能這樣！
+say	[Melody-Jack]\nI'm not a member, but if you ask me, that name...	[旋律傑克]\n我不是成員，不過要我說的話，那個名字……
+say	[Lagi]\nI'll never be able to speak that name. Aigu, are you sure you want to stick with these guys?	[拉吉]\n那個名字我這輩子都說不出口。小可，妳確定要繼續跟這些人混在一起嗎？
+say	[Aigu]\nI don't care. I'm staying with Newoz.	[小可]\n我無所謂。我要待在紐奧茲身邊。
+say	[Runane]\nI just don't like the name.	[魯那茵]\n我就是不喜歡那個名字。
+say	[Roter]\nShush! We've had enough for a day. You all are dismissed! This concludes the adventure of Roter's Super Critical Guild!	[羅特]\n安靜！今天就到此為止。全體解散！羅特的超級暴擊公會冒險到此結束！
+say	[Melody-Jack]\nOur deal is done. Let me think about what I want in return...	[旋律傑克]\n我們的交易完成了。讓我想想要什麼當報酬……
+say	[Gelka]\nI will! I'll practice harder, too!	[傑爾卡]\n我會的！我也會更努力練習！
+say	[Runane]\nI want to go home. I really want to take a shower and eat some bread.	[魯那茵]\n我想回家。真想好好洗個澡，吃點麵包。
+say	[Roter]\nYou're a prospect for now. Work hard for the guild, and I might promote you one day.	[羅特]\n你目前還是見習成員。好好為公會努力，說不定哪天我會提拔你。
+say	[Aigu]\nI'll never again let you go, Newoz!	[小可]\n紐奧茲，我再也不會讓你跑掉了！
+say	[Lagi]\nI've found so much inspiration through this adventure. I'm hopeful I can write some good songs.	[拉吉]\n這次冒險給了我好多靈感。希望能寫出幾首好歌。
+say	[Arang]\nRoel and I are friends now. Heh.	[阿郎]\n我跟羅爾現在是朋友了。嘿嘿。
+say	[Roel]\nI want to dance as well as Aigu.	[羅爾]\n我想跳得跟小可一樣好。
+say	[Mingmin]\nI've stolen a few strands of hair from Shaloshi, thinking it'd come in handy someday. I want to analyze them, though I already know the results.	[明明]\n我偷偷拔了幾根夏洛許的頭髮，想說哪天也許用得到。雖然結果我早就知道了，還是想分析看看。
+menu	Strange Pendant	奇怪的墜飾
+menu	Jitterbug Tooth	吉特巴牙齒
+say	[Mingmin]\nHave you seen this pendant?	[明明]\n你看過這個墜飾嗎？
+say	[Mingmin]\nI think I can fit Pendant of Harmony and Pendant of Chaos together.	[明明]\n我想我可以把和諧之墜和混沌之墜組合在一起。
+say	[Mingmin]\nAnd if I do, the results will be incredible!	[明明]\n要是成功了，效果會很驚人！
+say	[Mingmin]\nATK +6%. MATK +6%. All stats +1.\nMagic attacks from enemies cast Level 1 Auto Spell Maelstrom.\nDEF: 0 Weight: 10 Required Level: 130\nSlot: 1	[明明]\nATK +6%，MATK +6%，全能力值 +1。\n受到敵人魔法攻擊時，施展1級自動魔法漩渦。\n防禦：0　重量：10　需求等級：130\n插槽：1
+say	[Mingmin]\nIf my description of the combination results is strangely familiar to you, I wouldn't know. But that's how I picture the results. If you find both the pendants, bring them to me, yeah?	[明明]\n如果你覺得我描述的組合效果莫名眼熟，那我可不知道。不過我想像中的效果就是這樣。要是你找齊了兩個墜飾，就拿來給我吧？
+say	[Mingmin]\nOooh, you've got some nice pendants. Do you want to combine them? It's failproof, I guarantee.	[明明]\n喔喔，你帶來了不錯的墜飾嘛。要組合嗎？我保證絕對不會失敗。
+menu	Combine.	組合。
+say	[Mingmin]\nThe combining process is really simple. I just place the Pendant of Harmony on the ground, then throw the Pendant of Chaos at it... like this!	[明明]\n組合的過程很簡單。我只要把和諧之墜放在地上，再把混沌之墜往它丟過去……就像這樣！
+say	[Mingmin]\nOh, did I fail?	[明明]\n哎呀，失敗了嗎？
+say	[Mingmin]\n*Chuckle* I was messing with you--it worked!	[明明]\n＊呵呵＊騙你的——成功了！
+say	[Mingmin]\nAh, combining items is fun.	[明明]\n啊，組合道具真好玩。
+say	[Mingmin]\nDo you have Jitterbug Teeth?	[明明]\n你有吉特巴牙齒嗎？
+say	[Mingmin]\nI can't tell you just yet, but they're useful to me. Bring them to me, and I'll give you some booty Newoz has hoarded in return.	[明明]\n現在還不能告訴你，不過那對我很有用。拿來給我，我就用紐奧茲囤積的寶物跟你換。
+say	[Mingmin]\nWhat exactly am I offering? Gigantic Bow, Storm Bow, and ^FF0000other valuable things found in this space.^000000 If you want them, bring me at least 50 Jitterbug Teeth.	[明明]\n我到底要給你什麼？巨型弓、暴風之弓，還有^FF0000在這個空間找到的其他貴重物品。^000000想要的話，至少帶50個吉特巴牙齒來。
+say	[Mingmin]\nI'll exchange 50 Jitterbug Teeth with ^FF0000a random item.^000000	[明明]\n我會用^FF0000隨機一樣道具^000000跟你交換50個吉特巴牙齒。
+menu	Exchange 50.	交換50個。
+say	[Mingmin]\nI won't accept anything less than 50 Jitterbug Teeth.	[明明]\n少於50個吉特巴牙齒我可不收。
+say	[Mingmin]\nAll right! Let me think about what I want to give you...	[明明]\n好！讓我想想要給你什麼……
+say	[Mingmin]\nEnjoy your item. Bring more Jitterbug Teeth if you want more items.	[明明]\n好好享用你的道具吧。想要更多道具，就再帶吉特巴牙齒來。
+say	[Mingmin]\nThis place is still full of things to study.	[明明]\n這地方還有好多東西可以研究。
+say	[Starfish]\nYou alone is powerless, hehe!\nBetter get someone to help you out.\nMake a party, and come back later.	[海星]\n你一個人沒力量的啦，嘿嘿！\n最好找人來幫忙。\n組好隊伍再來吧。
+say	[Starfish]\nWhere is your leader, hehe.\nI don't talk to some random people.\nBring your boss to me.	[海星]\n你們的隊長在哪，嘿嘿。\n我不跟隨便的人說話。\n叫你們老大來找我。
+say	[Starfish]\nI am guarding here, hehe!\nIt is just roughly blocked for now.\nBut someday this cave must be sealed forever, hehe!	[海星]\n我在這裡看守，嘿嘿！\n現在只是隨便擋住而已。\n總有一天這個洞窟一定要永遠封起來，嘿嘿！
+menu	Ask what's going on.	問發生了什麼事。
+menu	Ask to open the gate.	請牠打開大門。
+menu	Go to other location.	去別的地方。
+say	[Starfish]\nLately, our Starfish lady is\nsuffering with some issues, ooh ooh.\nSomething bad happen in this\npeaceful place, hehe!	[海星]\n最近我們的海星小姐\n遇到了一些麻煩，嗚嗚。\n這個和平的地方\n發生了壞事，嘿嘿！
+say	[Starfish]\nWeird looking limbs came out\nfrom the hole there,\ntried to kidnap our lady Starfish.\nOoh Ooh.	[海星]\n有奇怪的觸手從那邊的洞裡\n伸出來，\n想要綁架我們的海星小姐。\n嗚嗚。
+say	[Starfish]\nIt seems those limbs belong to\nthat ugly octopus.\nThat monster should be taken care of,\nbut it's hard for ourselves only to make it happen, hehe.	[海星]\n那些觸手好像是\n那隻醜八怪章魚的。\n那隻魔物應該要被收拾掉，\n可是光靠我們辦不到，嘿嘿。
+say	[Starfish]\nI want to find someone special,\nand ask to punish this ugly octopus.\nI hope this octopus won't ever\nharass our lady, hehe.	[海星]\n我想找個特別的人，\n請他懲罰那隻醜八怪章魚。\n希望那隻章魚以後再也不會\n騷擾我們的小姐，嘿嘿。
+say	[Starfish]\nGo catch that octopus and stick it to this pick.\nIf you bring back the pick, I will\nopen this gate for a while.\nYou should challenge if you are interested, hehe.	[海星]\n去抓那隻章魚，把牠插在這根棍子上。\n只要你帶著棍子回來，\n我就暫時打開這扇門。\n有興趣的話就來挑戰吧，嘿嘿。
+say	[Starfish]\nOctopus is not around now, hehe.\nPlease come back later.	[海星]\n章魚現在不在，嘿嘿。\n請晚點再來。
+say	[Starfish]\nParty name is... {*}.\nParty leader is... {*}.\n^0000ff{*}^000000, I cannot open now, hehe.\nNow is not the time, please wait.	[海星]\n隊伍名稱是……{*}。\n隊長是……{*}。\n^0000ff{*}^000000，現在不能開門，嘿嘿。\n現在還不是時候，請稍等。
+say	[Starfish]\nI will open the gate for a while to ^0000ff{*}^000000.\nPlease catch that pervert octopus,\nand come back with it sticked to the pick, hehe.	[海星]\n我會暫時為^0000ff{*}^000000打開大門。\n請抓住那隻變態章魚，\n把牠插在棍子上帶回來，嘿嘿。
+say	[Starfish]\nPrepare a pick first,\nso you can thread that octopus\nwith that pick.\nThen, I will let you in for a while, hehe.	[海星]\n請先準備好捕章魚棍，\n才能用那根棍子\n把章魚串起來。\n到時候我就暫時讓你進去，嘿嘿。
+say	[Starfish]\nThis is not a good location, check someplace else.	[海星]\n這裡不是好位置，去別的地方看看吧。
+say	There is a strange entrance\nblocked roughly with some boards.	有個奇怪的入口，\n被幾塊木板草草封住。
+say	[Starfish]\nAh, now is not the time...\nWould you come back later? Hehe.	[海星]\n啊，現在還不是時候……\n可以晚點再來嗎？嘿嘿。
+say	[Starfish]\nThere is a secret with that entrance.\nSo, please be careful with it, will ya? Hehe.	[海星]\n那個入口藏著秘密。\n所以請小心一點，好嗎？嘿嘿。
+say	[Starfish]\nShhh... Weird aura is\ncoming from that entrance.\nBig trouble is waiting, if you go in now.	[海星]\n噓……那個入口\n傳來奇怪的氣息。\n現在進去的話，會有大麻煩在等著你。
+say	[Starfish]\nYou should definitely prepare\nhunting stick if you want to\npunish the Octopus.\nOr I will not let you in! Hehe.	[海星]\n想懲罰章魚的話，\n一定要準備好\n捕章魚棍。\n不然我不讓你進去！嘿嘿。
+say	[Starfish]\nYes Yes, you better quit.	[海星]\n對對，你還是放棄吧。
+say	Do you want to go out from the octopus dungeon?	要離開章魚密穴嗎？
+say	[Hugin]\nWhy don't you come back after becoming stronger?\nMaybe, level 130.	[福金]\n等你變得更強再來吧？\n大概要130級。
+say	[Hugin]\nA long time ago, this castle did not look like this.	[福金]\n很久以前，這座城堡不是這個樣子的。
+say	[Hugin]\nAh, I'm sorry. I'm muttering in front of a stranger.	[福金]\n啊，抱歉。我竟然在陌生人面前自言自語。
+say	[Hugin]\nMy name is Hugin. I'm studying the dimensional gap between time and space.	[福金]\n我叫福金，正在研究時間與空間之間的次元縫隙。
+menu	There's something like that here?	這裡有那種東西？
+say	[Hugin]\nHave you ever wondered about the history of Glast Heim?	[福金]\n你曾經對克雷斯特漢姆的歷史感到好奇嗎？
+say	[Hugin]\nThere was a King named Shumiche who was known as a tyrant in the history of the Rune-Midgarts Kingdom.	[福金]\n盧恩-米德加茲王國的歷史上，有一位以暴君聞名的國王，名叫修米奇。
+say	[Hugin]\nTime will reveal the true answers if we look in the right places.	[福金]\n只要找對地方，時間會揭曉真正的答案。
+menu	I don't care about history	我對歷史沒興趣
+menu	That is interesting. Did you find anything?	真有意思。你有發現什麼嗎？
+say	[Hugin]\nReally? Hmm, please come back later when you are interested then.	[福金]\n是嗎？嗯，那等你有興趣了再來吧。
+say	[Hugin]\nActually, dimensional time travel is possible but I'm too afraid to go there.	[福金]\n其實穿越次元的時光旅行是可行的，但我太害怕了，不敢去。
+say	[Hugin]\nIt might be possible for you!	[福金]\n說不定你辦得到！
+say	[Hugin]\nDo you want to time travel?	[福金]\n你想進行時光旅行嗎？
+menu	Yes, of course I do!	想，當然想！
+say	[Hugin]\nReally? But, jumping gigawatts, this is such a great opportunity.	[福金]\n真的嗎？天啊，這真是千載難逢的好機會。
+say	[Hugin]\nI knew that you would understand what I said. Well, please tell me what you want to do.	[福金]\n我就知道你能理解我說的話。好，請告訴我你想做什麼。
+say	[Hugin]\nUmm? Did you see me at another place? I don't think so. What about this time?	[福金]\n嗯？你在別的地方見過我？我想沒有吧。這次是什麼事？
+say	[Hugin]\nWhy don't you make a party with more than 1 person and talk to me again?	[福金]\n請組成2人以上的隊伍後再來找我吧？
+say	[Hugin]\nHave we met before? No way. It's my first time seeing you. What do you want?	[福金]\n我們見過嗎？不可能。我是第一次見到你。有什麼事嗎？
+menu	Enter Old Glast Heim	進入過去的克雷斯特漢姆古城
+say	Party Name: {*}\nParty Leader: {*}\n^0000ff{*}^000000 - time gap generation failed.	隊伍名稱：{*}\n隊長：{*}\n^0000ff{*}^000000－時間縫隙產生失敗。
+say	[Hugin]\nAfter the time gap opens, please tell me again.	[福金]\n等時間縫隙開啟後，請再告訴我一次。
+say	[Hugin]\nAn unknown error has occurred.	[福金]\n發生了不明錯誤。
+say	[Hugin]\nThe time gap is not yet open.	[福金]\n時間縫隙還沒開啟。
+say	[Hugin]\nYour body is not fit to enter the time gap. You won't be able to get in if you're not in a party.	[福金]\n你的身體不適合進入時間縫隙。沒有加入隊伍是進不去的。
+say	[Hugin]\nOh, my...\nYou still have after-effects of time travel. You can't travel again with this condition.	[福金]\n哎呀……\n你身上還有時光旅行的後遺症。這種狀況下不能再次旅行。
+say	[Hugin]\nStaying healthy is important, so please take a break and come back again later.	[福金]\n保持健康很重要，請休息一下再來吧。
+say	^0000ffAll traces of access to Old Glast Heim have been removed. Now you can talk with Hugin again.^000000	^0000ff過去的克雷斯特漢姆古城的進入紀錄已全部清除。現在可以再跟福金對話了。^000000
+say	[Varmundt]\nWhere's your leader? I need his help.	[霸肋門德]\n你們的隊長在哪？我需要他幫忙。
+say	You have a previous clear record. You can skip the scenario and proceed accordingly.	你有過去的通關紀錄，可以略過劇情繼續進行。
+menu	Omit moderately.	適度略過。
+menu	Appreciate everything.	完整欣賞。
+say	[Varmundt]\nI've seen you, {*}.\nI'm sure I can trust you. Let's leave right away.	[霸肋門德]\n我見過你，{*}。\n我相信你值得信任。我們馬上出發吧。
+say	[Varmundt]\nAre you the one ^0000ffHerico^000000 sent to help me?	[霸肋門德]\n你就是^0000ff海力克^000000派來幫我的人嗎？
+menu	Oh. Well I...	喔，這個嘛，我……
+say	[{*}]\nAh yes, I am. Herico told me to meet you.	[{*}]\n啊，是的，就是我。海力克要我來找你。
+say	[Varmundt]\nWe don't have much time. We must report to Sir Heinrich about Himelmez's invasion.	[霸肋門德]\n時間不多了。我們必須向哈因理希大人報告希梅爾梅茲入侵的事。
+menu	Himelmez...	希梅爾梅茲……
+say	[{*}]\nWho is Himelmez?	[{*}]\n希梅爾梅茲是誰？
+say	[Varmundt]\nHerico didn't tell you?	[霸肋門德]\n海力克沒告訴你嗎？
+say	[Varmundt]\nShe is the Ruler of Death, Dead man's Valkyrie. Himelmez is looking to take the heart of Ymir from us.	[霸肋門德]\n她是死亡的統治者，亡者的女武神。希梅爾梅茲想從我們手中奪走伊美樂的心臟。
+say	[Varmundt]\nShe might even destroy this whole castle if she wanted to.	[霸肋門德]\n只要她想，甚至能摧毀整座城堡。
+say	[Varmundt]\nHurry! Report to Sir. Heinrich about Himelmez. I must check the defense barrier here!	[霸肋門德]\n快！去向哈因理希大人報告希梅爾梅茲的事。我得檢查這裡的防禦結界！
+say	[Khalitzburg Knightage]\nMy work shift will be over soon, but the next crew is not coming.	[卡利斯格騎士團]\n我的班快結束了，但下一班的人還沒來。
+say	[Khalitzburg Knightage]\nSomething you want to tell me?	[卡利斯格騎士團]\n有什麼事要跟我說嗎？
+say	[White Knight]\nAre you with Varmundt? Commander is waiting for you.	[白騎士]\n你是跟霸肋門德一起的嗎？指揮官在等你。
+say	[Khalitzburg Knightage]\nI had a weird dream last night. My mom was in it... Wonder if she is ok...	[卡利斯格騎士團]\n我昨晚做了個怪夢。夢裡有我媽媽……不知道她還好嗎……
+say	[White Knight]\nPlease do not make a mess here.	[白騎士]\n請不要在這裡搗亂。
+say	[Khalitzburg Knightage]\nOrders please.	[卡利斯格騎士團]\n請下令。
+say	[White Knight]\nHow do you know Varmundt? I heard that he's not really a friendly man...	[白騎士]\n你怎麼會認識霸肋門德？聽說他不是很好相處的人……
+say	[Khalitzburg Knightage]\nDoesn't this castle seem weird all of a sudden? Something's not quite right.	[卡利斯格騎士團]\n你不覺得這座城堡突然變得很怪嗎？好像有哪裡不對勁。
+say	[White Knight]\nI do not like to chat during work.	[白騎士]\n我不喜歡在工作時閒聊。
+say	[Khalitzburg Knightage]\n...	[卡利斯格騎士團]\n……
+say	[White Knight]\nWhat can I do for you?	[白騎士]\n有什麼我能為你效勞的嗎？
+say	[Khalitzburg Knightage]\nIs there something you need?	[卡利斯格騎士團]\n你需要什麼嗎？
+say	[Heinrich]\nWhere is your leader? I must talk to him.	[哈因理希]\n你們的隊長在哪？我必須跟他談談。
+menu	Heinrich, you are in the castle now...	哈因理希，現在城堡裡……
+say	[Heinrich]\nOhh {*}\nI guess I can trust you. Let's leave right away.	[哈因理希]\n喔，{*}。\n我想我可以信任你。我們馬上出發吧。
+menu	Sir Heinrich. Varmundt...	哈因理希大人，霸肋門德他……
+say	[{*}]\nSir Heinrich. Do you know what is happening in the castle now?	[{*}]\n哈因理希大人，您知道城堡裡現在發生了什麼事嗎？
+say	[Heinrich]\nAren't you the adventurer that came along with Varmundt?	[哈因理希]\n你不就是跟霸肋門德一起來的冒險家嗎？
+say	[Heinrich]\nWhat is it? Something wrong with the castle?	[哈因理希]\n什麼事？城堡出了什麼問題嗎？
+menu	Himelmez's invasion...	希梅爾梅茲入侵……
+say	[{*}]\nDead man's Valkyrie, Himelmez is coming to take the Ymir's Heart piece hidden inside this castle!	[{*}]\n亡者的女武神希梅爾梅茲要來奪取藏在這座城堡裡的伊美樂心臟碎片！
+say	[Heinrich]\nHaha. Funny. Do you really think that is possible?	[哈因理希]\n哈哈，真好笑。你真的認為有可能嗎？
+say	[Varmundt]\nI'm not kidding, Sir Heinrich. If I'm correct, then she will be here very soon.	[霸肋門德]\n我不是在開玩笑，哈因理希大人。如果我沒猜錯，她很快就會到了。
+say	[Varmundt]\nWe must hide the heart piece in a safe place before Himelmez's attack starts!	[霸肋門德]\n我們必須在希梅爾梅茲發動攻擊前，把心臟碎片藏到安全的地方！
+menu	Even if you don't believe me...	就算您不相信我……
+say	[{*}]\nI can't make you believe me, but there's no time to argue!	[{*}]\n我沒辦法讓您相信，但現在沒時間爭論了！
+say	[Heinrich]\nThank you for the help. But we don't even have our king with us right now.	[哈因理希]\n謝謝你們的幫忙。但我們的國王現在也不在這裡。
+say	[Heinrich]\nWe cannot risk moving the heart just because some stranger says so.	[哈因理希]\n不能只因為一個陌生人這麼說，就冒險移動心臟。
+say	[Altar boy Domun]\nSave me, save me, please...	[祭壇少年 多蒙]\n救救我，救救我，拜託……
+say	[Altar boy Domun]\nSave me! Save me!!!	[祭壇少年 多蒙]\n救我！救救我！！！
+menu	Hold on! Are you the only survivor?	撐住！你是唯一的倖存者嗎？
+say	[{*}]\nHold on! Are you the only survivor?	[{*}]\n撐住！你是唯一的倖存者嗎？
+say	[Altar boy Domun]\nChamberlains... monks... They all turned into monsters. I couldn't do anything.	[祭壇少年 多蒙]\n侍從們……修士們……全都變成了魔物。我什麼都做不了。
+say	[Altar boy Domun]\nAll I could do was... Just hide in here... Nothing, nothing I could do...	[祭壇少年 多蒙]\n我只能……躲在這裡……什麼、什麼都做不了……
+menu	Pull it together!	振作一點！
+say	[{*}]\nWake up kid! Go east and find the middle passage to the outside! It is safe there!	[{*}]\n醒醒，孩子！往東走，找到通往外面的中央通道！那裡很安全！
+say	[Altar boy Domun]\nTo the east passage? Alone? How?	[祭壇少年 多蒙]\n去東邊的通道？一個人？怎麼去？
+menu	I will give you a weapon.	我給你一把武器。
+say	[{*}]\nHere's a weapon. Just close your eye and swing for those monsters.	[{*}]\n這把武器給你。閉上眼睛對著那些魔物揮就對了。
+say	[Altar boy Domun]\nOk, I... I'll try.	[祭壇少年 多蒙]\n好、好的，我……我試試看。
+say	[Holgren the Destroyer]\nYou human?	[破壞者 霍格倫]\n你是人類？
+say	[Holgren the Destroyer]\nDie!! You shall die!!!	[破壞者 霍格倫]\n去死！！你得死！！！
+menu	Relax! I'm not a monster!	冷靜點！我不是魔物！
+say	[{*}]\nRelax! I am Human. Are you alone? Is anyone else here?	[{*}]\n冷靜點！我是人類。你一個人嗎？這裡還有其他人嗎？
+say	[Holgren the Destroyer]\nIt's only me.	[破壞者 霍格倫]\n只有我。
+menu	It's dangerous here...	這裡很危險……
+say	[{*}]\nIt's dangerous here. You know the way to the middle passage? Can you move?	[{*}]\n這裡很危險。你知道去中央通道的路嗎？還能走嗎？
+say	[Holgren the Destroyer]\nYes, I can move. I need to get out of here.	[破壞者 霍格倫]\n嗯，我還能走。我得離開這裡。
+menu	Be safe...	保重……
+say	[{*}]\nSorry, I can't go with you.	[{*}]\n抱歉，我不能跟你一起走。
+say	[Holgren the Destroyer]\nIt's ok. You've already done enough. I can help myself. Good luck to you too.	[破壞者 霍格倫]\n沒關係。你已經幫了很多忙了。我能照顧自己。你也保重。
+say	[Heinrich]\nHimelmez... I will never forget what you've done to my men.	[哈因理希]\n希梅爾梅茲……我絕不會忘記妳對我部下做的事。
+say	^ff0000It seems like you have too many types or weights of items. Please organize your inventory.^000000	^ff0000你身上的道具種類或重量似乎太多了。請整理一下背包。^000000
+say	[Varmundt]	[霸肋門德]
+say	I guess this is it. Is it impossible to stop the time traveler's will?!\nA portal seems to have appeared to the north.	看來就到此為止了。難道無法阻止時光旅人的意志嗎？！\n北邊似乎出現了一道傳送門。
+say	This item has an extraordinary aura with it. Can be very useful for someone special.	這個道具散發著不尋常的氣息。對某些特別的人來說可能非常有用。
+say	[Himelmez]\nDon't look at me nervous like that. It will be over soon...	[希梅爾梅茲]\n別那麼緊張地看著我。很快就結束了……
+say	^0000ffIt seems that you did not receive a reward for clearing the first floor. Talk to Varmundt and receive your reward.^000000	^0000ff你似乎還沒領取1樓的通關獎勵。請找霸肋門德領取獎勵。^000000
+say	[Heinrich]\nHimelmez's closed space covers everywhere...	[哈因理希]\n希梅爾梅茲的封閉空間籠罩了每個角落……
+say	[Varmundt]\nHow many times have I done this job? In my dream, I did it over and over again...	[霸肋門德]\n這份工作我做過幾次了？在夢裡，我一做再做……
+say	[Heinrich]\nWhat are you putting on Himelmez!	[哈因理希]\n妳對希梅爾梅茲做了什麼！
+say	[Varmundt]\nCan't take off this bridle...	[霸肋門德]\n這副韁繩拿不下來……
+say	[Gerhalt]\nUuuuu... Khhhah! Just run away with the commander.	[葛哈特]\n嗚嗚嗚……咳哈！快帶著指揮官逃走。
+say	[Himelmez]\nThat is amazing ~ you made it all the way here. May I say thank you?	[希梅爾梅茲]\n真了不起～你們竟然一路來到這裡。我該說聲謝謝嗎？
+say	[Hugin]\nHm, you are very well. First of all, let me give you some loot from Amdarais.	[福金]\n嗯，你做得非常好。首先，讓我把闇答萊屍的戰利品分給你。
+say	[Hugin]\nVarmundt's time is stopped by me.\nAnd your time will be distorted soon.	[福金]\n霸肋門德的時間被我停止了。\n而你的時間很快也會被扭曲。
+say	[Hugin]\nMaybe this poor time traveler will try to stop Glast Heim's tragedy from happening.	[福金]\n也許這個可憐的時光旅人，會試圖阻止克雷斯特漢姆的悲劇發生。
+say	[Hugin]\nHowever, we will never overlook his behavior now and forever...	[福金]\n然而，無論現在或將來，我們都絕不會放過他的行為……
+say	[Hugin]\nNow let me remove your memory. If you see me again it will be someone new.	[福金]\n現在讓我消除你的記憶。如果你再見到我，那會是另一個人。
+say	[Hugin]\nOops. I almost distorted the time gap. Come over here. We need to go out!	[福金]\n哎呀，我差點把時間縫隙扭曲了。快過來，我們得出去了！
+menu	You were just with me...	你剛剛還跟我在一起……
+say	[Hugin]\nWhat did you say just before?\nAnyway, that is not important. The gap of time will be closed so we need to get out of here.	[福金]\n你剛才說什麼？\n算了，那不重要。時間縫隙就要關閉了，我們得離開這裡。
+menu	Let me look around more	讓我再看看四周
+menu	Please let me out	請讓我出去
+say	[Hugin]\nReally? This place will be break down soon. Please look around quickly.	[福金]\n真的嗎？這地方很快就會崩塌。請快點看完。
+say	The crack looks suspicious but nothing more to check.	這道裂縫看起來很可疑，但沒什麼好再調查的了。
+say	[Est]\nFocus on the briefing.	[艾絲特]\n專心聽任務簡報。
+say	## Received Message ##\n## Team Alpha's last communication was at Oscar Sierra 52 177 ##	## 收到訊息 ##\n## 阿爾法小隊最後一次通訊位置為 Oscar Sierra 52 177 ##
+say	## Enter Message Input ##	## 輸入訊息 ##
+menu	Engaging with mutants on north.	正在北方與變異體交戰。
+menu	Engaging with small mutants.	正在與小型變異體交戰。
+menu	Ah~! I want to go home!	啊～！我想回家！
+menu	Echo is fighting too. Requesting for support.	回聲小隊也在交戰。請求支援。
+menu	There was an engagement, but it's over.	剛才有過交戰，但已經結束了。
+menu	Save me!	救命啊！
+say	## No Communication Status ##	## 無通訊狀態 ##
+say	## Send Message Input ##	## 輸入發送訊息 ##
+menu	There is no trace of alpha. Only the radio.	沒有阿爾法小隊的蹤跡。只剩下無線電。
+say	## Coordinates Received ##	## 已收到座標 ##
+say	^0000FFI think he stopped breathing.^000000	^0000FF他好像已經沒有呼吸了。^000000
+say	[???]\nKrrr. I guess you're not someone of Regenschirm. Can you move aside, I have something to say to that person.	[？？？]\n咕嚕嚕。看來你不是雷根貝勒的人。可以讓開一下嗎？我有話要對那個人說。
+say	^0000FFThe mutant who's life is running out is trying to say something.^000000	^0000FF生命即將消逝的變異體想要說些什麼。^000000
+say	[Est]\n{*}, I didn't think I'd survive and see you again. You're pretty good.	[艾絲特]\n{*}，沒想到我能活著再見到你。你還挺行的嘛。
+menu	Ask about the fallen mutant.	詢問倒下的變異體的事。
+say	[Est]\nWell, even if you ask me... it's the first time that I'll talk to a mutant.	[艾絲特]\n這個嘛，就算你問我……我也是第一次跟變異體說話。
+say	[???]\n... Est?	[？？？]\n……艾絲特？
+say	[Est]\nHow do you know my name? Who are you! I'll finish you painlessly, so be honest.	[艾絲特]\n你怎麼知道我的名字？你是誰！老實說，我會讓你走得不痛苦。
+say	[???]\nEst... Rebellion Ghost Squad... Do you remember uncle Miguel?	[？？？]\n艾絲特……叛亂者幽靈小隊……妳還記得米格爾叔叔嗎？
+say	[Est]\nHow do you know that name...	[艾絲特]\n你怎麼會知道這個名字……
+say	[???]\nHa... haha... you still remember.	[？？？]\n哈……哈哈……妳還記得。
+say	^0000FFThe identification tag on the mutant's neck stands out.^000000	^0000FF變異體脖子上的識別牌特別顯眼。^000000
+menu	Get the identification tag and hand it to Est.	取下識別牌交給艾絲特。
+say	[Est]\nMi... guel...?	[艾絲特]\n米……格爾……？
+say	[Miguel]\n... Est, the last thing I'll see... is your face... That's a relief.	[米格爾]\n……艾絲特，我最後看到的……是妳的臉……真是太好了。
+say	[Est]\nUncle Miguel!? How did this happen!	[艾絲特]\n米格爾叔叔！？怎麼會變成這樣！
+say	[Miguel]\nBefore I die... I always wanted to see my old colleagues... You fulfilled my wish.	[米格爾]\n在我死前……一直很想見見以前的同伴……妳實現了我的願望。
+say	[Est]\nUncle! What is this! What happened to you?	[艾絲特]\n叔叔！這是怎麼回事！你到底發生了什麼事？
+say	[Miguel]\nUgh... I don't have much time left... Listen carefully, Est.	[米格爾]\n嗚……我的時間不多了……仔細聽好，艾絲特。
+say	[Miguel]\nSomewhere in here... the mad research results of Regenschirm... can be found somewhere in here.	[米格爾]\n這裡的某個地方……雷根貝勒那些瘋狂的研究成果……就在這裡的某處。
+say	[Miguel]\nFind everything... and you'll know what happened to me... you'll see things that can't be explained here.	[米格爾]\n把它們全找出來……妳就會知道我發生了什麼事……妳會看到這裡無法解釋的東西。
+say	[Est]\nUncle! Wake up!! Let's go out. If we go out, we can save you!	[艾絲特]\n叔叔！醒醒！！我們出去吧。只要出去，就能救你！
+say	[Miguel]\nEst... you still have a big heart... that kind of feeling... on the battlefield... I taught you...	[米格爾]\n艾絲特……妳還是這麼心軟……那種感情……在戰場上……是我教妳的……
+say	[Est]\nUncle! Uncle!!	[艾絲特]\n叔叔！叔叔！！
+say	[Miguel]\n...	[米格爾]\n……
+menu	Ask about Miguel	詢問米格爾的事
+say	[Est]\n{*}, I'm sorry but I don't feel like talking about him right now.	[艾絲特]\n{*}，抱歉，我現在不想談他的事。
+menu	Ask about the records.	詢問研究紀錄的事。
+say	[Est]\nI checked the northeast section and saw a place over the railway that seemed to be a research facility.	[艾絲特]\n我調查了東北區，看到鐵軌另一頭有個像是研究設施的地方。
+say	[Est]\nMaybe the research Miguel was talking about... is somewhere in there. I'm going to have to start another operation right away.	[艾絲特]\n米格爾說的研究……也許就在那裡。我得馬上展開另一次作戰。
+say	[Est]\nI don't think there will be anything else to do here.	[艾絲特]\n這裡應該沒有別的事可做了。
+say	[Operation Officer]\nYou've dealt with a CP7 Mutant by yourself... did the battle went well?	[作戰軍官]\n你一個人解決了CP7級變異體……戰鬥還順利嗎？
+say	[Operation Officer]\nHere are the supplies and experience given to the troops that joined the operation. Take it.	[作戰軍官]\n這是發給參與作戰部隊的補給品和經驗值。收下吧。
+say	[Operation Officer]\nEven though it's a CP7 Rated, sorry I couldn't give you more experience.	[作戰軍官]\n雖然是CP7級，很抱歉沒辦法給你更多經驗值。
+say	[Operation Officer]\nLet's go out now. We need to prepare for repairs quickly.	[作戰軍官]\n我們現在出去吧。得趕快準備修復工作。
+menu	Look around more.	再看看四周。
+menu	Go Out	出去
+say	[Operation Officer]\nIs that so? Don't delay it for too long.	[作戰軍官]\n是嗎？別拖太久了。
+say	[Veggie Enchanter]\n50 Jellopies and 20,000 zeny are all you need to get special effect on your green onion or carrot!	[蔬果附魔師]\n只要50個傑勒比結晶和20,000 Zeny，就能讓你的蔥或紅蘿蔔獲得特殊效果！
+say	[Veggie Enchanter]\nEnchant and reset have ^ff000030% of failure.^000000 Invest in your veggie and luck!	[蔬果附魔師]\n附魔和重置都有^ff000030%的失敗率。^000000把你的蔬菜和運氣都賭下去吧！
+menu	How much do I need to enchant?	附魔需要什麼？
+menu	Enchant to Poring Village Veggie	幫波利村蔬菜附魔
+menu	Reset Poring Village Veggie	重置波利村蔬菜
+say	[Veggie Enchanter]\nAs I heard, you can get Poring Village Green Onion or Carrot if you go west a bit more from here.	[蔬果附魔師]\n聽說從這裡再往西走一點，就能拿到波利村的蔥或紅蘿蔔。
+say	[Veggie Enchanter]\nI do enchant to the fresh vegetable.	[蔬果附魔師]\n我專門幫新鮮蔬菜附魔。
+say	[Veggie Enchanter]\nEnchant or Reset requires 20,000z and 50 Jellopy! It's not bad, is it?	[蔬果附魔師]\n附魔或重置需要20,000 Zeny和50個傑勒比結晶！不算貴吧？
+say	[Veggie Enchanter]\nWell... As you know, it's a vegetable any way. So sometimes it can be broken.	[蔬果附魔師]\n這個嘛……你也知道，蔬菜畢竟是蔬菜，所以有時候會壞掉。
+say	[Veggie Enchanter]\nPlease put on the equipment you'd like to enchant first.	[蔬果附魔師]\n請先裝備你想附魔的道具。
+say	[Veggie Enchanter]\nThis is not a vegetable!?	[蔬果附魔師]\n這不是蔬菜啊！？
+say	[Veggie Enchanter]\nThis vegetable cannot be enchanted anymore.	[蔬果附魔師]\n這個蔬菜無法再附魔了。
+say	[Veggie Enchanter]\nThis enchant requires 50 Jellopy and 20,000z..... But... you don't have them.	[蔬果附魔師]\n附魔需要50個傑勒比結晶和20,000 Zeny……可是……你沒有。
+say	[Veggie Enchanter]\nTada! Enchant is done! Check your vegetable.	[蔬果附魔師]\n噹噹！附魔完成了！看看你的蔬菜吧。
+say	[Veggie Enchanter]\nIt must have been a rotten vegetable. It's a shame that I can't stand this level of power...	[蔬果附魔師]\n這一定是爛掉的蔬菜。可惜它承受不了這種程度的力量……
+say	[Veggie Enchanter]\nThis is a vegetable that has never been fortified...	[蔬果附魔師]\n這是從來沒有強化過的蔬菜……
+say	[Veggie Enchanter]\nThe item is complete! Check it out.	[蔬果附魔師]\n道具完成了！看看吧。
+say	[Emily]\nWow~ You look like a novice. I do want to adventure with you someday when you grow up!	[艾蜜莉]\n哇～你看起來是個初學者。等你長大以後，我很想跟你一起去冒險！
+say	[Emily]\nOh, now you are stronger than me. How did you grow so fast?	[艾蜜莉]\n喔，你現在比我還強了。怎麼成長得這麼快？
+say	[Emily]\nI should find another adventurer who is similar with my level. It's been nice knowing you.	[艾蜜莉]\n我該去找跟我等級差不多的冒險家了。很高興認識你。
+say	[Emily]\nMy name is Emily. I was waiting for someone who will go on adventures with me!	[艾蜜莉]\n我叫艾蜜莉。我一直在等一個願意跟我一起去冒險的人！
+menu	Who said I will adventure with you?	誰說我要跟妳去冒險了？
+say	[Emily]\nWell, come one. Don't be stern. Listen, you can decide after listening to my story. Of course, I can give you a proper reward.	[艾蜜莉]\n哎呀，別這麼嚴肅嘛。聽我說，聽完我的故事再決定也不遲。當然，我也會給你相應的報酬。
+menu	Proper Reward?	相應的報酬？
+say	[Emily]\nHow square! It's much better to be together!	[艾蜜莉]\n真是死腦筋！一起行動好多了啦！
+say	[Emily]\nYes! Proper Reward.	[艾蜜莉]\n對！相應的報酬。
+say	[Emily]\nIt seems this Poring Village can be defeated by beginners just like us. It's just a wild guess though...	[艾蜜莉]\n這個波利村，好像連我們這種新手也能攻略。不過這只是我隨便猜的……
+say	[Emily]\nWell, actually I cannot give you the reward officially through adventurer association. But we can separate the income after hunting.	[艾蜜莉]\n這個嘛，其實我沒辦法透過冒險家協會正式給你報酬。不過狩獵完我們可以分收穫。
+menu	But 50-50 sounds fair to me.	不過我覺得對半分才公平。
+say	[Emily]\nNo way. 70-30. And I'm 70 of course.	[艾蜜莉]\n才不要。七三分。當然我拿七。
+menu	It's gotta be 50-50 or it's no good	一定要對半分，不然免談
+say	[Emily]\nHow about 60-40!!	[艾蜜莉]\n那六四分怎麼樣！！
+say	[Emily]\nThis drives me crazy. OK, 50-50. Let's go with this.	[艾蜜莉]\n真是快被你逼瘋了。好啦，對半分。就這樣說定了。
+say	^ff0000Any processing of monsters such as monster taming inside the dungeon will not be considered a normal progress. Please note that.^000000	^ff0000在地城內馴服魔物等處理魔物的行為，都不會被視為正常進度。請留意。^000000
+say	^ff0000In beginner mode, the player transforms into a monster. Please note that the existing transformation effect disappears when entering and proceeding.^000000	^ff0000新手模式中，玩家會變身成魔物。請注意，進入並進行時原有的變身效果會消失。^000000
+say	[Emily]\nSo, are you ready?	[艾蜜莉]\n那麼，準備好了嗎？
+say	[Emily]\nYou look very tired.	[艾蜜莉]\n你看起來很累。
+say	[Emily]\nWhy don't you come back after a while? Take a break for now.	[艾蜜莉]\n要不要過一陣子再來？先休息一下吧。
+say	^ff0000In beginner mode, the player transforms into a monster. Please note that the existing transformation effect disappears when entering and proceeding. ^000000	^ff0000新手模式中，玩家會變身成魔物。請注意，進入並進行時原有的變身效果會消失。^000000
+say	^0000ffAll Traces of the Poring Village quest were removed. Now, talk to Emily again to enter^000000	^0000ff波利村任務的所有紀錄已清除。現在請再跟艾蜜莉對話以進入。^000000
+say	[Emily]\nHmm you should create a party first to start this grand adventure.	[艾蜜莉]\n嗯，要展開這趟偉大的冒險，你得先組隊。
+say	[Emily]\nNow I'm looking for the entrance, please talk to me again after it's totally open.	[艾蜜莉]\n我現在正在找入口，等入口完全打開後再跟我說話吧。
+say	^ff0000Time's crack is not created yet.^000000	^ff0000時間裂縫還沒產生。^000000
+say	[Emily]\nLet's go forward.	[艾蜜莉]\n我們往前走吧。
+say	[Emily]\nI'm going to start slowly now...	[艾蜜莉]\n我要開始慢慢走囉……
+say	[Emily]\nYou can have all of the items you find in this dungeon. I already have some.	[艾蜜莉]\n在這個地城找到的道具都可以給你。我已經有一些了。
+say	[Emily]\nAh, I found some items. Let me give you one of them. Just to celebrate your first visit!	[艾蜜莉]\n啊，我找到了一些道具。給你一個吧。就當作慶祝你第一次來！
+say	[Emily]\nI don't need this novice box. You can take it. Now, let's go out side!	[艾蜜莉]\n我不需要這個初學者箱子，你拿去吧。好了，我們出去吧！

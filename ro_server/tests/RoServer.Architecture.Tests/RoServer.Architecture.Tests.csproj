@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Host/RoServer.Host.csproj" />
+    <ProjectReference Include="../../src/RoServer.Bootstrap/RoServer.Bootstrap.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Gm/RoServer.Modules.Gm.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Mcp/RoServer.Modules.Mcp.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Persistence/RoServer.Modules.Persistence.csproj" />
+  </ItemGroup>
+</Project>

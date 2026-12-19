@@ -1,0 +1,205 @@
+# source: rathena/npc/re/quests/quests_malangdo.txt
+say	[KungKung]\nDo not bother me. I am waiting for my practicing partner.	[猜猜]\n別煩我。我在等我的練習對手。
+say	[KungKung]\nAre you the practice partner? You are late. Let's start right away.	[猜猜]\n你就是練習對手嗎？你遲到了。馬上開始吧。
+say	[KungKung]\n... ... ...	[猜猜]\n…… …… ……
+say	[KungKung]\nWhere is your certificate? You cannot practice with us unless you have that certificate. Go get it.	[猜猜]\n你的證書呢？沒有證書就不能跟我們練習。\n去拿來。
+say	[KungKung]\nYou don't have a watch? Or can't read the time? It's not the time yet.	[猜猜]\n你沒有錶嗎？還是不會看時間？\n時間還沒到。
+menu	Ask current 1st place.	詢問目前的第1名。
+say	[KungKung]\nBefore the game, we will decide the turn by rolling a dice.	[猜猜]\n比賽前，我們先擲骰子決定順序。
+say	[KungKung]\nWhy do you want to know the 1st place? KongNyangKong is a brutal and tough match game. Kuka should know such thing!	[猜猜]\n你幹嘛想知道第1名？\n咚喵咚是殘酷又激烈的比賽。\n庫卡應該懂這種事吧！
+say	[KungKung]\nYou want to learn the game rules?\nYou seem to have a polite way of asking things.\nListen carefully.	[猜猜]\n你想學比賽規則？\n你問得挺有禮貌的嘛。\n仔細聽好。
+say	[KungKung]\nKongNyangKong has different play rules when attacking and defending.	[猜猜]\n咚喵咚在攻擊和防守時的規則不一樣。
+say	[KungKung]\nWhen attacking, you must turn your hand to the same side as your opponent in order to complete the attack.	[猜猜]\n攻擊時，你必須把手翻到和對手同一面，\n才算攻擊完成。
+say	[KungKung]\nIf we turn our hands the same way like this, then your attack is successful.	[猜猜]\n像這樣我們的手翻到同一面，\n你的攻擊就成功了。
+say	[KungKung]\nFor defending, you must turn your hand to the opposite side of your opponent in order to defend yourself.	[猜猜]\n防守時，你必須把手翻到和對手相反的一面，\n才能防住。
+say	[KungKung]\nYes! If you turn your hand opposite to mine like that, you have succeeded defending yourself.	[猜猜]\n對！像那樣把手翻到跟我相反的一面，\n你就防守成功了。
+say	[KungKung]\nIf you are clever enough, you should know that the bottom hand is the attacker's hand.	[猜猜]\n如果你夠聰明，應該知道下面那隻手是攻擊方的手。
+say	[KungKung]\nLast!! Most important rule.\nOnce you succeed attacking, you can continue attacking your opponent.\nWhen you fail, then you are on the defending side.\nDo not forget this!	[猜猜]\n最後！！最重要的規則。\n攻擊成功的話，就可以繼續攻擊對手。\n失敗的話，就換你防守。\n別忘了！
+say	[KungKung]\nYou can ask about the KongNyangKong rules anytime you want!\nOur Manager Cat also knows all about the KongNyangKong rules.\nThat is all!	[猜猜]\n咚喵咚的規則隨時都可以問我！\n我們的貓咪經理也很懂咚喵咚的規則。\n就這樣！
+say	[KungKung]\nYour dice roll number is higher. You can attack first.	[猜猜]\n你擲出的點數比較大。你先攻。
+say	[KungKung]\nMy dice roll number is higher. I will attack first.	[猜猜]\n我擲出的點數比較大。我先攻。
+say	[KungKung]\nWe have even numbers. Let's roll the dice once again.	[猜猜]\n點數一樣。再擲一次骰子吧。
+say	{*} (^FF0000{*}^000000/100)\n--------------------------------\nKungKung (^FF0000{*}^000000/100)	{*}（^FF0000{*}^000000/100）\n--------------------------------\n猜猜（^FF0000{*}^000000/100）
+say	[KungKung & {*}]\nKong!	[猜猜 & {*}]\n咚！
+say	[KungKung & {*}]\nKong! Nyang!	[猜猜 & {*}]\n咚！喵！
+say	[KungKung & {*}]\nKong! Nyang! Kong!	[猜猜 & {*}]\n咚！喵！咚！
+say	How would you like to attack?\n \n�� Tip !!\nChoose back: ^FF0000You win if the cat shows the back of its paw.^000000\nChoose palm: ^FF0000You win if the cat shows the palm of its paw.^000000	要怎麼攻擊？\n \n※ 提示！！\n選「手背」：^FF0000貓咪亮出爪背就是你贏。^000000\n選「手掌」：^FF0000貓咪亮出肉球就是你贏。^000000
+menu	Back	手背
+menu	Palm	手掌
+say	Attack was successful.\nYou have slapped the back of KungKung's paw.	攻擊成功。\n你拍中了猜猜的爪背。
+say	Attack has failed.\nKungKung starts attack now.	攻擊失敗。\n換猜猜攻擊。
+say	How would you like to defend?\n \n�� Tip !!\nChoose back: ^FF0000You win if the cat shows the back of its paw.^000000\nChoose palm: ^FF0000You win if the cat shows the palm of its paw.^000000	要怎麼防守？\n \n※ 提示！！\n選「手背」：^FF0000貓咪亮出爪背就是你贏。^000000\n選「手掌」：^FF0000貓咪亮出肉球就是你贏。^000000
+say	Defending has failed.\nKungKung attacks the back of your hand with its sharp claw.	防守失敗。\n猜猜用尖爪抓了你的手背。
+say	Defending was successful.\nYou can start attack now.	防守成功。\n現在換你攻擊。
+say	[KungKung]\nI lost. It was good game indeed.\nA win would have been better, but I am too busy to look back at the past.	[猜猜]\n我輸了。真是一場好比賽。\n能贏當然更好，但我太忙了，沒空回顧過去。
+say	[KungKung]\nSob...	[猜猜]\n嗚嗚……
+say	[KungKung]\nHmm... That wasn't necessary, I guess.\nThis is for you, Human!	[猜猜]\n嗯……我想那也沒必要吧。\n這個給你，人類！
+say	[KungKung]\nCome again tomorrow. I will beat you next time.	[猜猜]\n明天再來吧。下次我一定會打敗你。
+say	[KungKung]\nI won. It was a boring match.\nYou need to practice more. Maybe some extra work will help.	[猜猜]\n我贏了。真是無聊的比賽。\n你需要多練習。多做點事也許有幫助。
+say	[KungKung]\nCatch the delicious fish Phen.	[猜猜]\n去抓美味的魚——劍魚。
+say	[KungKung]\nGo catch 30 Phens. And also get me 10 Fish Tails. Give them to our Director cat, and he will make a delicious dish with them.	[猜猜]\n去抓30隻劍魚，再拿10個魚尾給我。\n交給我們的隊長貓咪，他會用這些做成美味的料理。
+say	[KungKung]\nI may have worked out too much... I feel powerless and that there's too much weight on me. I should take care of my health.	[猜猜]\n我可能練過頭了……\n覺得全身無力，身體好沉重。\n我該好好照顧身體了。
+say	[KungKung]\nI am already 10 years old, so it's time for some healthy food.	[猜猜]\n我已經10歲了，該吃點健康的食物了。
+say	[KungKung]\nGet 50 Marse and 30 Milk to our Cat Gamers Director. He has excellent knowledge on healthy foods.	[猜猜]\n去抓50隻烏賊，再拿30瓶牛奶給我們的貓咪選手隊長貓咪。\n他對健康食物很有研究。
+say	[KungKung]\nWe have a rival. The 'Dog n Waltz' team... Everything goes wrong when they come around.	[猜猜]\n我們有個對手，「狗狗華爾滋」隊……\n他們一來，什麼事都不順。
+say	[KungKung]\nI want to ask you to bully them, but that's illegal...	[猜猜]\n我很想叫你去欺負他們，但那是違法的……
+say	[KungKung]\nGo harass 30 Kobold Archers instead of 'Dog n Waltz', and report to our Cat Gamers Director.	[猜猜]\n所以你就去騷擾30隻犬妖弓箭手代替「狗狗華爾滋」，\n然後向我們的貓咪選手隊長貓咪回報。
+say	[KungKung]\nQuickness is most important for winning the game. For better quickness...	[猜猜]\n要贏得比賽，最重要的是敏捷。\n要變得更敏捷……
+say	[KungKung]\nCatching mice is best. It's Cramp hunting time.	[猜猜]\n抓老鼠是最好的方法。\n是狩獵藍鼠的時間了。
+say	[KungKung]\nCatch 10 Cramps, and report to our Cat Gamers Director.	[猜猜]\n去抓10隻藍鼠，然後向我們的貓咪選手隊長貓咪回報。
+say	[KungKung]\nI want some bird cuisine. Have you tasted any before?	[猜猜]\n我想吃鳥肉料理。你吃過嗎？
+say	[KungKung]\nPeco Peco sounds delicious to me. I don't like eating alone, so...	[猜猜]\n大嘴鳥聽起來很好吃。\n我不喜歡一個人吃飯，所以……
+say	[KungKung]\nCatch 50 Peco Pecos, and report to our Cat Gamers Director. We all can have a dinner party with Peco Peco cuisine.	[猜猜]\n去抓50隻大嘴鳥，然後向我們的貓咪選手隊長貓咪回報。\n我們大家就能一起辦個大嘴鳥料理晚餐派對。
+say	[KungKung]\nBeing calm is the key to winning important matches.	[猜猜]\n保持冷靜是贏得重要比賽的關鍵。
+say	[KungKung]\nThere's not a single cat who hasn't played with Yarn when they were young.	[猜猜]\n沒有一隻貓小時候沒玩過毛線的。
+say	[KungKung]\nGet 20 Yarns, and report to our Cat Gamers Director. It will help improve our team's ability.	[猜猜]\n去拿20個毛線，然後向我們的貓咪選手隊長貓咪回報。\n這能幫助提升我們隊伍的能力。
+say	[KungKung]\nI have a strong belief that our Manager Cat is taking advantage of our snacks.	[猜猜]\n我堅信我們的貓咪經理在偷吃我們的點心。
+say	[KungKung]\nAll we need is evidence... Get 30 Rat Tails, and report to our Cat Gamers Director.	[猜猜]\n我們只缺證據……\n去拿30個鼠尾，然後向我們的貓咪選手隊長貓咪回報。
+say	[KungKung]\nThen, we shall find out whether or not Manager Cat was doing something wrong.	[猜猜]\n到時候，我們就能查出貓咪經理到底有沒有做壞事。
+say	[KungKung]\nPractice was ok, but I seem to be having a slump these days.	[猜猜]\n練習是還好，但我最近好像陷入低潮了。
+say	[KungKung]\nWe need to have some Lemon in times like this.	[猜猜]\n這種時候就需要來點檸檬。
+say	[KungKung]\nGet 5 Lemons to our Cat Gamers Director. He'll know what to do.	[猜猜]\n去拿5顆檸檬給我們的貓咪選手隊長貓咪。\n他知道該怎麼做。
+say	[KungKung]\nMalangdo is a good place for a cat to live. But, it gets hot easily.	[猜猜]\n綿綿島是很適合貓咪住的地方。\n不過，很容易變熱。
+say	[KungKung]\nOn a hot days like this, we could use some Ice Pieces or Ice Cream.	[猜猜]\n像這樣的大熱天，來點碎冰塊或霜淇淋就好了。
+say	[KungKung]\nGet either 10 Ice Pieces or 10 Ice Creams. Our Cat Gamers Director should know what to do with them.	[猜猜]\n去拿10個碎冰塊或10個霜淇淋。\n我們的貓咪選手隊長貓咪知道該怎麼處理。
+say	[KungKung]\nOur Cat Gamers Director asked this. I should make you do this errand.	[猜猜]\n這是我們的貓咪選手隊長貓咪交代的。\n我得叫你去跑這個腿。
+say	[KungKung]\nFind Eryu the cat from Malangdo, and say 'Come back' loud and clear.	[猜猜]\n去找綿綿島的貓咪伊留，\n大聲清楚地跟牠說「回來吧」。
+say	[KungKung]\nAfterwards, you can report to our Cat Gamers Director. Off you go!!	[猜猜]\n之後，你就可以向我們的貓咪選手隊長貓咪回報了。\n去吧！！
+say	[KungKung]\nFind Stew the cat from Malangdo, and say 'Come back' loud and clear.	[猜猜]\n去找綿綿島的貓咪史都，\n大聲清楚地跟牠說「回來吧」。
+say	[KungKung]\nFind Ketchup the cat from Malangdo, and say 'Come back' loud and clear.	[猜猜]\n去找綿綿島的貓咪凱查，\n大聲清楚地跟牠說「回來吧」。
+say	[KungKung]\nFind Eff the cat from Malangdo, and say 'Come back' loud and clear.	[猜猜]\n去找綿綿島的貓咪伊弗，\n大聲清楚地跟牠說「回來吧」。
+say	[Leader]\nYou cannot challenge this Flag Game unless you are done with your assigned work.	[經紀人]\n你還沒完成指派的工作，不能挑戰這個旗子遊戲。
+say	[Leader]\nNot everyone can challenge just because they have the certificate.	[經紀人]\n不是有證書的人都能挑戰。
+say	[Leader]\nOk, let's practice until a challenger comes!!	[經紀人]\n好，在挑戰者來之前我們繼續練習吧！！
+say	[Leader]\nDo you want to challege?	[經紀人]\n你要挑戰嗎？
+say	[Leader]\n... ... ...	[經紀人]\n…… …… ……
+say	[Leader]\nYou cannot challenge this Flag Game unless you are wearing our certificate item. Please come back later.	[經紀人]\n你沒有戴著我們的證書道具，不能挑戰旗子遊戲。\n請之後再來。
+say	[Leader]\nThe Flag Game is only available once a day.	[經紀人]\n旗子遊戲一天只能玩一次。
+menu	Challenge.	挑戰。
+menu	Ask about the rules.	詢問規則。
+say	[Leader]\nLet's challenge the Flag Game. Please wait while our cats get prepared.	[經紀人]\n來挑戰旗子遊戲吧。\n請稍等，我們的貓咪正在準備。
+say	[Leader]\nOh! I retired from 'Cat Gamers', and am working on a national game referee license. Licenses are the new trend these days.	[經紀人]\n喔！我已經從「貓咪選手」退休了，\n正在考國家比賽裁判證照。\n最近考證照可是新潮流。
+say	[Leader]\nA referee must use standard language... So it was very hard for me to stop crying meow meow~ like other cats.	[經紀人]\n裁判必須說標準語……\n所以要我像其他貓一樣不喵喵叫，真的很難～
+say	[Leader]\nI know the game rules for players for sure, but refereeing the game is a lot harder than it seems.	[經紀人]\n選手的比賽規則我當然很清楚，\n但當裁判比看起來難多了。
+say	[Leader]\nSometimes I do make mistakes, and people go crazy like it's the end of world. What a hard job this is.	[經紀人]\n有時候我難免會出錯，\n大家就像世界末日一樣抓狂。\n這工作真辛苦。
+say	[Leader]\nBut, I want to finish this course, and be the world's best referee ever.	[經紀人]\n不過，我想完成這門課程，\n成為世界上最棒的裁判。
+say	[Leader]\nYou can bet on it!!	[經紀人]\n你等著瞧吧！！
+say	[Leader]\nAllow me to explain the rule for the Flag-Waving Game.	[經紀人]\n讓我來說明揮旗遊戲的規則。
+say	[Leader]\nYou play with 5 other cats.\nWait and wave the flag when no others are waving it.	[經紀人]\n你要和另外5隻貓一起玩。\n在沒有別人揮旗的時候揮旗。
+say	[Leader]\nYou start with 5 Flag Points, and each time you wave the flag 1 point vanishes.\nWhen your points hit 0, the game ends.	[經紀人]\n一開始有5點旗子點數，每揮一次旗就扣1點。\n點數歸0時，遊戲結束。
+say	[Leader]\nThere's a special rule for this Flag Game. For more thrill, we reduce 1 point if you do not wave your flag for 10 games.	[經紀人]\n這個旗子遊戲有個特別規則。\n為了更刺激，如果你連續10局都不揮旗，就會扣1點。
+say	[Leader]\nYou will get bigger presents as you win with less Flag Points used.	[經紀人]\n用越少旗子點數獲勝，獎品就越豐富。
+say	[Leader]\nCome back anytime if you need more help with the game rules. Our Manager Cat is also available for some help with the game rules.	[經紀人]\n如果還需要了解比賽規則，隨時再來。\n我們的貓咪經理也可以幫你解說比賽規則。
+menu	Debong#gamer	澎澎#gamer
+menu	Seichi#gamer	聰明#gamer
+menu	Libs#gamer	皮皮#gamer
+menu	Row#gamer	愛現#gamer
+menu	YongYong#gamer	暖暖#gamer
+menu	Debong	澎澎
+menu	Seichi	聰明
+menu	Annoying Libs	煩人的皮皮
+menu	Row	愛現
+menu	YongYong	暖暖
+menu	who likes to pick hair	（愛拔毛）
+menu	the observer	（觀察家）
+menu	who likes to show off	（愛炫耀）
+menu	who likes to droop	（懶洋洋）
+say	[Leader]\nCats are now all prepared.\nWhat will you do?\n \nTip: ^F86A08{*}^000000	[經紀人]\n貓咪們都準備好了。\n你要怎麼做？\n \n提示：^F86A08{*}^000000
+menu	Observe cats	觀察貓咪
+menu	Wave flag	揮旗
+menu	Wait	等待
+say	Observing cats...	觀察貓咪中……
+say	[------ Observing cats ------]\n{*} ^FF0000{*}^000000.	[------ 觀察貓咪 ------]\n{*}^FF0000{*}^000000。
+say	[Leader]\nGame ^C1653E{*}^000000 results...	[經紀人]\n第^C1653E{*}^000000局結果……
+say	[Leader]\n~ Flag Game challenger {*} ~\n^FF0000{*}^000000 for game ^C1653E{*}^000000.\n{*} Flag Point remaining.	[經紀人]\n～ 旗子遊戲挑戰者 {*} ～\n^FF0000{*}^000000（第^C1653E{*}^000000局）。\n剩餘旗子點數：{*}點。
+say	[Leader]\n~ {*} ~\n^FF0000{*}^000000 the flag for game ^C1653E{*}^000000.\n{*} Flag Point remaining for {*}.	[經紀人]\n～ {*} ～\n^FF0000{*}^000000旗子（第^C1653E{*}^000000局）。\n剩餘旗子點數{*}點（{*}）。
+say	[Leader]\nYou have used all your Flag Points.	[經紀人]\n你的旗子點數用完了。
+say	[Leader]\nYou have failed at flag waving.\n{*} Flag Point remaining.	[經紀人]\n你揮旗失敗了。\n剩餘旗子點數：{*}點。
+say	[Leader]\nLet's move on to the next game.	[經紀人]\n進行下一局吧。
+say	[Leader]\nCongrats {*}. You have succeed on not waving your flag.	[經紀人]\n恭喜{*}，你成功忍住沒有揮旗。
+say	[Leader]\nBut! This is flag waving game, so this doesn't count.	[經紀人]\n但是！這是揮旗遊戲，所以這不算數。
+say	[Leader]\nSince you didn't wave your flag for 10 games, 1 Flag Point will be reduced according to the official Flag Game rules.	[經紀人]\n因為你連續10局都沒揮旗，\n依照旗子遊戲正式規則，扣除1點旗子點數。
+say	[Leader]\n{*} Flag Point remaining.	[經紀人]\n剩餘旗子點數：{*}點。
+say	[Leader]\nGame {*} has ended properly. Point penalty will be given after {*} more.	[經紀人]\n第{*}局順利結束。\n再過{*}局就會扣點。
+say	[Leader]\nThe Flag-Waving Game has ended.	[經紀人]\n揮旗遊戲結束了。
+say	[Leader]\nFinal results!!\nAfter {*} games, {*} has {*} Flag Point left.\n... ... ...	[經紀人]\n最終結果！！\n經過{*}局，{*}剩下{*}點旗子點數。\n…… …… ……
+say	[Leader]\nCongratulations. You have won the Flag-Waving Game.	[經紀人]\n恭喜。你贏得了揮旗遊戲。
+say	[Leader]\nBut, only 3 Canned Foods will be given as the present since you didn't take a big part through the game.	[經紀人]\n不過，你在遊戲中沒什麼表現，\n所以獎品只有3個綿綿島風味罐頭。
+say	[Leader]\nCongratulations. You have won the Flag-Waving Game. {*} Canned Foods will be given as the present.	[經紀人]\n恭喜。你贏得了揮旗遊戲。\n獎品是{*}個綿綿島風味罐頭。
+say	[Leader]\nHope you win some more Canned Foods tomorrow.	[經紀人]\n希望你明天能贏得更多罐頭。
+say	[Leader]\nFlag waving failed...\n... ... ... ...	[經紀人]\n揮旗失敗……\n…… …… …… ……
+say	Leader gives you a note without hesitation. You must follow the order now.	經紀人毫不猶豫地遞給你一張字條。\n你現在必須照著指示做。
+say	[Seichi]\nAh~ I'm hungry. Any rats wandering around?	[聰明]\n啊～好餓。附近有沒有老鼠在晃啊？
+say	[Seichi]\nAh~ I think I could eat 100 cramps at once.	[聰明]\n啊～我覺得我一口氣能吃掉100隻藍鼠。
+say	[Seichi]\nHey, why don't you look around? Who knows? Maybe we can find a delicious canned food~	[聰明]\n喂，你何不到處看看？\n誰知道呢？說不定能找到好吃的罐頭～
+say	[Seichi]\nThen, you can give me one. Hehe~	[聰明]\n到時候分我一個吧。嘿嘿～
+say	[Seichi]\nI am hungry~ Any leftover canned food there?	[聰明]\n我好餓～那邊有沒有剩下的罐頭？
+say	[Row]\nHut! Human, you came to see me, Row the Great? What? No?	[愛現]\n哼！人類，你是來看我這位偉大的愛現嗎？什麼？不是？
+say	[Row]\nWhat do want then? Get lost. Ah...!!	[愛現]\n那你想幹嘛？滾開。啊……！！
+say	[Row]\nYou want to play the Flag Game? I see. Show me what you've got.	[愛現]\n你想玩旗子遊戲？原來如此。\n讓我看看你的本事。
+say	[Row]\nBut, you know you can never beat me, the great Row.	[愛現]\n不過你應該知道，你永遠贏不了偉大的我——愛現。
+say	[Row]\nFlag waving is a serious game. Only special cats like me can compete. Meow~	[愛現]\n揮旗是很嚴肅的比賽。\n只有像我這種特別的貓才能參賽。喵～
+say	[Debong]\nHair picking is my best hobby meow.	[澎澎]\n拔毛是我最大的嗜好喵。
+say	[Debong]\nWhen picking hair meow~\nTime really flies meow~	[澎澎]\n拔毛的時候喵～\n時間過得好快喵～
+say	[Debong]\nCome here, you, meow. I'll pick your hair meow.	[澎澎]\n你過來喵。我幫你拔毛喵。
+say	The cat is picking your hair.	貓咪正在拔你的毛。
+say	[Libs]\nArrgg!! Why should I play this stupid flag waving game here?	[皮皮]\n啊啊啊！！我為什麼要在這裡玩這種愚蠢的揮旗遊戲？
+say	[Libs]\nHey you. What do you think? I know you've hearing me!	[皮皮]\n喂，你。你覺得呢？我知道你有聽到！
+say	[Libs]\n... ... ...	[皮皮]\n…… …… ……
+say	[Libs]\nWell, I'm sure you won't have a clue why this is happening. I forgive you.	[皮皮]\n算了，我想你也搞不懂為什麼會這樣。\n我原諒你。
+say	[Libs]\nHow can a human understand the overwhelming heart of cats.	[皮皮]\n人類怎麼可能懂貓咪澎湃的內心。
+say	[Libs]\nA human? What are you doing here?	[皮皮]\n人類？你在這裡做什麼？
+say	[Libs]\nOh! I see. Our director is looking a practicing partner, why don't you apply?	[皮皮]\n喔！我懂了。我們隊長在找練習對手，\n你何不去報名？
+say	[YongYong]\nMeow~ I'm annoyed meow~	[暖暖]\n喵～我好煩喵～
+say	[YongYong]\nAnnoying meow~	[暖暖]\n好煩喵～
+say	[YongYong]\nYou're annoying meow~	[暖暖]\n你好煩喵～
+say	[YongYong]\nWhat are you, a dog? Meow~!	[暖暖]\n你是什麼，狗嗎？喵～！
+say	[YongYong]\nDo not mess with the drooping cat.\nOr you will regret it.	[暖暖]\n別招惹懶洋洋的貓。\n不然你會後悔。
+say	z..Z..z..Z\nThe cat is sleeping.	z..Z..z..Z\n貓咪在睡覺。
+say	A small sign.	一塊小告示牌。
+say	[Cat Gamers Headquarters]\n- Practicing partner welcome -\n- Recruiting 'Cat Gamers' -\nConsult with our Cat Gamers Director.	[貓咪選手總部]\n－ 歡迎練習對手 －\n－ 招募「貓咪選手」 －\n請洽我們的貓咪選手隊長貓咪。
+say	[Cat Gamers Headquarters 1F]\n- ~ B 1 ~ -\nRock Paper Scissors practice room\nChamChamCham practice room	[貓咪選手總部 1F]\n－ ～ B 1 ～ －\n剪刀石頭布練習室\n嚓嚓嚓練習室
+say	[Cat Gamers Headquarters B1]\n- ~ 1 F ~ -\nConsult with the director...\n-----------------------------\n- ~ B 2 ~ -\nKongNyangKong & Flag Game practice room\n'Cat Gamers' Tech Team lab	[貓咪選手總部 B1]\n－ ～ 1 F ～ －\n找隊長諮詢……\n-----------------------------\n－ ～ B 2 ～ －\n咚喵咚＆旗子遊戲練習室\n「貓咪選手」技術團隊研究室
+say	[Cat Gamers Headquarters B2]\n- ~ B 1 ~ -\nRock Paper Scissors practice room\nChamChamCham practice room	[貓咪選手總部 B2]\n－ ～ B 1 ～ －\n剪刀石頭布練習室\n嚓嚓嚓練習室
+say	[Uneet]\nWow Wot~ What a busy day~\nOh, you are the one who won the honorable certificate?	[優里]\n哇喔～好忙的一天～\n喔，你就是拿到榮譽證書的那位？
+say	[Uneet]\nThere are more orders coming every day. Ahh!! Give me some more manpower!!	[優里]\n每天的訂單都越來越多。\n啊啊！！給我更多人手！！
+say	[Uneet]\nNyah~ Ong~ Certificate complete!!	[優里]\n喵～嗚～證書完成了！！
+say	[Uneet]\nI already gave your certificate to the Cat Gamers Director! Go check it out~	[優里]\n我已經把你的證書交給貓咪選手隊長貓咪了！\n去看看吧～
+say	[Uneet]\nPlease... Keep this wherever you go.	[優里]\n拜託……不管去哪裡都要帶著它。
+say	[Uneet]\nI am a cat. Nyah~ Ong~\nI look like a sheep because I was so busy I didn't have time to shave.\nIt is not my fault...	[優里]\n我是貓。喵～嗚～\n我看起來像綿羊，是因為忙到沒時間剃毛。\n這不是我的錯……
+say	[Uneet]\nNyah~ Ong~ Do not interrupt my resting.\nUsually, I am very busy...\nDon't touch me.	[優里]\n喵～嗚～別打擾我休息。\n平常我可是很忙的……\n別碰我。
+say	[Uneet]\nI'm a bit fat now, but you should look at yourself too. Haha...	[優里]\n我現在是有點胖，不過你也該看看你自己。哈哈……
+say	[Interview Cat]\nI want join 'Cat Gamers'.\nBut it seems the Cat Gamers Director is busy now. Should I just leave?	[面試貓]\n我想加入「貓咪選手」。\n可是貓咪選手隊長貓咪現在好像很忙。\n我是不是該走了？
+say	[Interview Cat]\nWhat? You also want join this group?	[面試貓]\n什麼？你也想加入這個團體？
+say	[Waiting Cat]\nWhy did someone put that vase inside of a glass?\nThe Cat Gamers Director did that?	[入選貓]\n為什麼有人把那個花瓶放在玻璃裡？\n是貓咪選手隊長貓咪做的？
+say	[Waiting Cat]\nWhat strange taste.\nMaybe I should rethink joining 'Cat Gamers', huh?	[入選貓]\n品味真奇怪。\n也許我該重新考慮要不要加入「貓咪選手」，嗯？
+say	^0000FFThere's a hastily written message on this bulletin board.^000000	^0000FF這塊告示板上有一段潦草寫下的訊息。^000000
+say	A fallen angel within will unlock a hidden enchantment to Archangel Wings.	裡面的墮落天使能解開永恆之翼隱藏的附魔。
+say	You are carrying too many items, please reduce them and come back!	你身上攜帶的物品太多了，請減少後再來！
+say	You have overweight, please reduce it and come back!	你超重了，請減輕負重後再來！
+say	[Fallen Angel]\nYou seem like a poor guy!	[墮落天使匠人]\n你看起來真可憐！
+say	[Fallen Angel]\nIf you have an Archangel Wing, I will enchant my capability into the useless 4th slot. Would you like me to do so?	[墮落天使匠人]\n如果你有永恆之翼，\n我可以把我的能力附魔到沒用的第4個洞裡。\n要我幫你附魔嗎？
+menu	Enchant Initialization	附魔初始化
+menu	Stop speaking	別說了
+menu	What are you going to do?	你要做什麼？
+say	[Fallen Angel]\nWhat did you say?	[墮落天使匠人]\n你說什麼？
+say	[Fallen Angel]\nI can enchant my capability into your Archangel Wing if you pay 1,000,000 zeny. But you can't enchant it again without resetting it.	[墮落天使匠人]\n只要付1,000,000 Zeny，我就把我的能力附魔到你的永恆之翼上。\n不過不重置的話，就無法再次附魔。
+say	[Fallen Angel]\nThe enchantment is dangerous, so ^ff0000the wing might be damaged^000000! Nevertheless, my good blessing will retain the ^0000ffcard and refine level^0000ff!	[墮落天使匠人]\n附魔很危險，^ff0000翅膀可能會損壞^000000！\n不過，靠我的祝福可以保留^0000ff卡片與精煉值^0000ff！
+say	[Fallen Angel]\nI can't do it if you can't pay!	[墮落天使匠人]\n付不出錢我就不能幫你！
+say	[Fallen Angel]\nThere are 2 important notices. First, the enchantment requires ^0000ff1,000,000 zeny^000000.	[墮落天使匠人]\n有2件重要的事要注意。\n第一，附魔需要^0000ff1,000,000 Zeny^000000。
+say	[Fallen Angel]\nSecond, ^ff0000although the rate is not high, the Archangel Wing might be damaged^000000! This is very unlucky!\nIf you can accept these conditions, I will enchant the wing for you.	[墮落天使匠人]\n第二，^ff0000雖然機率不高，但永恆之翼可能會損壞^000000！\n那就真的很倒楣了！\n如果你能接受這些條件，我就幫你附魔。
+menu	Let me consider...	讓我考慮一下……
+menu	I accept, let's enchant!	我接受，開始附魔吧！
+say	[Fallen Angel]\nOk! Take your time to consider!	[墮落天使匠人]\n好！慢慢考慮吧！
+say	[Fallen Angel]\nThe Archangel Wing has been taken out!	[墮落天使匠人]\n永恆之翼已經取出了！
+say	[Fallen Angel]\nDon't take off the item!	[墮落天使匠人]\n不要卸下裝備！
+say	[Fallen Angel]\nThis Archangel Wing is enchanted! Please initialize it or bring another Archangel Wing for me!	[墮落天使匠人]\n這個永恆之翼已經附魔過了！\n請先初始化，或帶另一個永恆之翼來給我！
+say	[Fallen Angel]\nBe merciful to the survivor,\nSend flowers to the dead.	[墮落天使匠人]\n對倖存者慈悲，\n為逝者獻花。
+say	[Fallen Angel]\nHelp for justice,\nElimination of evil.	[墮落天使匠人]\n為正義相助，\n將邪惡剷除。
+say	[Fallen Angel]\nBut the important point is... the Archangel Wing is damaged!	[墮落天使匠人]\n不過重點是……永恆之翼損壞了！
+say	[Fallen Angel]\nTake it!\nI believe that you will become the dominator of the new world!	[墮落天使匠人]\n拿去吧！\n我相信你會成為新世界的主宰！
+say	[Fallen Angel]\nInitialization requires ^0000ff3 units of Silvervine Fruit^000000. The wing will not be damaged except for the enchanted capability.	[墮落天使匠人]\n初始化需要^0000ff3個獼猴桃果實^000000。\n除了附魔的能力之外，翅膀不會受損。
+menu	Ok, I want initialize it.	好，我要初始化。
+say	[Fallen Angel]\nOh... you have unequipped the Archangel Wing!	[墮落天使匠人]\n喔……你把永恆之翼卸下了！
+say	[Fallen Angel]\nThis equipment has not been enchanted, please check it again!	[墮落天使匠人]\n這個裝備還沒附魔過，請再確認一下！
+say	[Fallen Angel]\nTake it!	[墮落天使匠人]\n拿去吧！

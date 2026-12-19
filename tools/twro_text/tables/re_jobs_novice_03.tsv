@@ -1,0 +1,853 @@
+# source: rathena/npc/re/jobs/novice/academy.txt
+say	[Salim Hamid]\nI am ^0000ffSalim Hamid^000000 in charge with training the merchant course here at the Criatura Academy.	[哈米德]\n我是^0000ff哈米德^000000，負責克里圖拉學院的商人課程訓練。
+say	[Salim Hamid]\nThis classroom is for Merchant applicants. In fact, this room is mainly for doing the finacial management of the Criatura Academy.	[哈米德]\n這間教室是給想當商人的人用的。\n其實這裡主要是處理克里圖拉學院財務管理的地方。
+say	[Salim Hamid]\nNext time, if you want to observe the merchant course, you can visit me, Salim Hamid and register.	[哈米德]\n下次如果想旁聽商人課程，可以來找我哈米德報名。
+say	[Salim Hamid]\nOh~ You came back. Do you want to experience the Merchant training course? It is a little bit difficult to the average beginner.	[哈米德]\n喔～你回來啦。想體驗商人訓練課程嗎？\n對一般新手來說有點難喔。
+menu	Sign me up!.	請幫我報名！
+say	[Salim Hamid]\nOh~ though it is a bit hard, it is worth learning. Sadly, there's no other way.	[哈米德]\n喔～雖然有點難，但很值得一學。\n可惜沒有別的捷徑。
+say	[Salim Hamid]\nOh, yes... Then, first will you register your name in this student list?	[哈米德]\n喔，好……那麼，先在這份學生名單上寫下你的名字吧？
+menu	Put your name on the list.	在名單上寫下名字。
+say	[Salim Hamid]\nResistance from the beginning? This isn't the way to start training.	[哈米德]\n一開始就反抗？訓練可不是這樣開始的。
+say	[Salim Hamid]\nUmmm~ Your name is...\n^0000ff{*}^000000...... right?	[哈米德]\n嗯～你的名字是……\n^0000ff{*}^000000……對吧？
+say	[Salim Hamid]\nFirst to observe the Merchant course, you need to have the Merchant mindset. A trader with less than 100 zeny could not be called a Merchant.	[哈米德]\n要旁聽商人課程，首先得有商人的心態。\n身上不到100 Zeny的人，可稱不上是商人。
+say	[Salim Hamid]\n{*}^000000 come back to me with 100 Zeny in hand before the next class.	[哈米德]\n{*}^000000，下次上課前帶著100 Zeny回來找我。
+say	[Salim Hamid]\nOf course, that money won't be taken. It is only A test to see your basic mindset to being a Merchant. Good luck.	[哈米德]\n當然，那筆錢不會被收走。\n這只是測試你有沒有當商人的基本心態。祝你好運。
+say	[Salim Hamid]\nWow, you really came back with 100 zeny in hand. I feel your desire to learn clearly.	[哈米德]\n哇，你真的帶著100 Zeny回來了。\n我清楚感受到你想學習的心。
+say	[Salim Hamid]\nNow. I will give you a Merchant's manual. Equipped with it. Press Alt + S key and look at the skill window.	[哈米德]\n那麼，我給你一本商人入門手冊，把它裝備起來。\n然後按Alt + S鍵看看技能視窗。
+say	[Salim Hamid]\nClicking the [MISC] tab on the skill window, you can see the Merchant manual skills.	[哈米德]\n在技能視窗點選[其他]分頁，就能看到商人入門手冊的技能。
+say	[Salim Hamid]\nNow~ as we should go to the next course, equip the guide and see the skill, then speak to me again.	[哈米德]\n好～我們要進入下一堂課了，裝備手冊、看過技能之後再來跟我說話。
+say	[Salim Hamid]\nHohohong.. Test is not easy? Will you give it up now?	[哈米德]\n呵呵呵……考驗不簡單吧？要現在放棄嗎？
+menu	Can't do it.	我辦不到。
+menu	Give it up.	我放棄。
+say	[Salim Hamid]\nWill you? 100 zeny isn't hard to get pal.	[哈米德]\n真的嗎？朋友，100 Zeny並不難賺啊。
+say	[Salim Hamid]\nYes, come back to me when you change your mind.	[哈米德]\n好，等你改變心意再回來找我。
+say	[Salim Hamid]\nNow, how about attending the class concerning various basic skills which merchants should have for making money.	[哈米德]\n那麼，來上一堂商人賺錢必備的各種基本技能課如何？
+say	[Salim Hamid]\nThis might be better for you to learn from the steward working on the field next door. Go to him for the Merchant theory course, then return to me.	[哈米德]\n這部分向在隔壁做事的管家學習可能比較好。\n去找他上商人理論課，上完再回來找我。
+say	[Salim Hamid]\nHaven't you gone to him for the class? Go to the steward next to me and return after completing the Merchant skill theory.	[哈米德]\n你還沒去找他上課嗎？\n去找我旁邊的管家，上完商人技能理論再回來。
+say	[Salim Hamid]\nHave you come after a good lesson from the steward concerning what a Merchant can do?	[哈米德]\n管家已經好好教過你商人能做哪些事了嗎？
+say	[Salim Hamid]\nBy any chance, {*} do you have mind to learn more about Merchants here?	[哈米德]\n{*}，你有沒有興趣在這裡多學一點商人的事？
+menu	I will look around at more jobs.	我想再多看看其他職業。
+menu	Let me do it a little more.	讓我再多學一點。
+say	[Salim Hamid]\nYes, your open mind is good for you. As this academy has many other lecturers besides Merchants.	[哈米德]\n嗯，心胸開放對你有好處。\n這間學院除了商人以外，還有很多其他講師。
+say	[Salim Hamid]\nWhenever you feel like learning again, come back to me {*}.	[哈米德]\n{*}，哪天又想學了，隨時回來找我。
+say	[Salim Hamid]\nIs that so? OK, now how about learning the major effects of Merchant's stats? If you are ready, speak to me.	[哈米德]\n是嗎？好，那來學學商人各項素質的主要效果吧？\n準備好了就跟我說。
+say	[Salim Hamid]\nTrader's stats are classified as two major series. One is for manufacturing, the other is for battle.	[哈米德]\n商人的素質大致分成兩大類。\n一類用於製造，另一類用於戰鬥。
+say	[Salim Hamid]\nOf course, these are for farther down in the future. At this moment, you are even short of stats to invest DEX enabling you to hunt a monster.	[哈米德]\n當然，這些都是很久以後的事了。\n現在的你，連讓你能打倒魔物的DEX都還不夠點。
+say	[Salim Hamid]\nBut, there is a big difference between your knowledge of the basic rules and being ignorant of it.\nLet's learn about it one by one.	[哈米德]\n不過，懂得基本規則和一無所知，可是天差地遠。\n我們一項一項來學吧。
+say	[Salim Hamid]\nNow, what series do we start with?	[哈米德]\n那麼，要從哪一類開始呢？
+menu	Already know it.	我已經知道了。
+menu	Battle Stats.	戰鬥素質。
+menu	Crafting Stats.	製造素質。
+say	[Salim Hamid]\nIt will be OK as it is, won't it?	[哈米德]\n這樣就可以了，對吧？
+menu	I already know all of them.	我全都知道了。
+menu	Please make another explanation.	請再說明一次。
+say	[Salim Hamid]\nYes, you are {*} I am pleased to meet a quick-to-learn student like you. It also saves my time.	[哈米德]\n好，{*}，很高興遇到你這麼學得快的學生。\n也省了我不少時間。
+say	[Salim Hamid]\nAha~ I think I got you wrong. Let's start the lecture again.	[哈米德]\n啊哈～看來我誤會你了。我們重新開始上課吧。
+say	[Salim Hamid]\nBeing in a trader role, the stats affecting the figure of battle power are two ^4d4fffSTR & DEX^000000.	[哈米德]\n身為商人，影響戰鬥力數值的素質有兩項：^4d4fffSTR與DEX^000000。
+say	[Salim Hamid]\nSTR is related to the basic attacking power, DEX is to hit ratio and recovery from damage.	[哈米德]\nSTR跟基本攻擊力有關，DEX則跟命中率和受傷後的恢復有關。
+say	[Salim Hamid]\nIn you future, according to the 2nd and 3rd jobs you choose, you can learn additional attacking stats such ^4d4fffINT or AGI^000000.	[哈米德]\n將來依照你選擇的二轉、三轉職業，還能另外學習^4d4fffINT或AGI^000000等攻擊相關素質。
+say	[Salim Hamid]\nTo back up your shortage, you can increase LUK a little.	[哈米德]\n為了彌補不足，也可以稍微點一些LUK。
+say	[Salim Hamid]\nRather than worry yourself, it may be a good idea to learn from other Merchants. You know ask others for advice.	[哈米德]\n與其自己煩惱，不如向其他商人請教，也是個好主意。\n你懂的，問問別人的意見。
+say	[Salim Hamid]\nAny other questions?	[哈米德]\n還有其他問題嗎？
+say	[Salim Hamid]\nThe stats concerning crafting is simpler than that concerning battle. Only difficulty is how to cultivate it.	[哈米德]\n製造相關的素質比戰鬥相關的簡單。\n唯一的難處在於怎麼培養。
+say	[Salim Hamid]\nIt is common that you increase ^4d4fffDEX & LUK^000000 as the base and, if you have surplus, you invest the rest in ^4d4fffINT^000000.	[哈米德]\n一般是以^4d4fffDEX與LUK^000000為基礎，如果還有剩餘，再把其餘點數投資在^4d4fffINT^000000。
+say	[Salim Hamid]\nOf course, the allocation of the portion should be properly adjusted in accordance with your equipments and the status you are in.	[哈米德]\n當然，點數的分配比例要依照你的裝備和目前的狀態適當調整。
+say	[Salim Hamid]\nOne thing you should keep in mind is it may be a very boring and ascetic way to grow alone as Merchant specializing in crafting.	[哈米德]\n要記住一件事：專攻製造的商人獨自成長，可能會是一條非常枯燥又刻苦的路。
+say	[Salim Hamid]\nIf possible, make use of your friends and their items if you can.\nThis is my personal opinion only.\nIt is absolutely not the official standpoint of the Criatura Academy.	[哈米德]\n可以的話，多借助朋友和他們的物品吧。\n這純粹是我的個人意見。\n絕對不是克里圖拉學院的官方立場。
+say	[Salim Hamid]\nThen, it is the end of this class.\nIf you have more questions about Merchants, please make other visits.	[哈米德]\n那麼，這堂課就到這裡。\n如果對商人還有其他問題，歡迎再來找我。
+say	[Salim Hamid]\nYou came back again. {*} this time, shall we have a practical training by doing a simple errand?	[哈米德]\n你又回來了。{*}，這次我們來做個簡單的跑腿當作實習，如何？
+say	[Salim Hamid]\nCan you see the noisy vending machine at the corner of this classroom? It was originally a soft drink vending machine but swallows coin very much...	[哈米德]\n看到教室角落那台吵鬧的自動販賣機了嗎？\n它原本是賣飲料的，可是超會吃錢……
+say	[Salim Hamid]\nAnyway, due to this reason, it is now being used for the trainees' practice of skills. Please check the prices for Garlet and Zargon.	[哈米德]\n總之因為這個原因，它現在被拿來給學員練習技能。\n請去查一下加勒結晶和剎勒空結晶的價格。
+say	[Salim Hamid]\nBut! You should come back wit the information about ^4d4fffthe discounted prices equipped with the merchant's manual and applied with the discount rate^000000.	[哈米德]\n但是！你要帶回來的是^4d4fff裝備商人入門手冊、套用折扣率之後的折扣價格^000000。
+say	[Salim Hamid]\nDon't buy them. Just come back with the checked prices only. Can you do it?	[哈米德]\n不要買，只要帶著查到的價格回來就好。\n辦得到嗎？
+menu	I will do it next time.	下次再做。
+say	[Salim Hamid]\nOK. Then you challenge it next time.	[哈米德]\n好，那你下次再挑戰吧。
+say	[Salim Hamid]\nGood~ I will see you later.	[哈米德]\n很好～待會見。
+say	[Salim Hamid]\nYes. Let's see the prices you checked.	[哈米德]\n好，來看看你查到的價格。
+menu	I will come back after rechecking them.	我再確認一次後回來。
+menu	Garlet 39z Zargon 450z	加勒結晶 39z 剎勒空結晶 450z
+menu	Garlet 37z Zargon 448z	加勒結晶 37z 剎勒空結晶 448z
+menu	Garlet 37z Zargon 446z	加勒結晶 37z 剎勒空結晶 446z
+menu	Garlet 37z Zargon 444z	加勒結晶 37z 剎勒空結晶 444z
+say	[Salim Hamid]\nOK. You come back after rechecking them in detail.	[哈米德]\n好，你仔細重新確認之後再回來。
+say	[Salim Hamid]\nOK~ You correctly checked the prices equipped with Merchant's Manual.	[哈米德]\n好～你正確查出了裝備商人入門手冊後的價格。
+say	[Salim Hamid]\nPerhaps, if you become a Merchant and use the high level of discount skill, you can buy what you want at much cheaper prices.	[哈米德]\n也許等你成為商人、使用高等級的低價買進技能，就能用便宜得多的價格買到想要的東西。
+say	[Salim Hamid]\nThe practice of overcharge will be the same.	[哈米德]\n高價賣出的練習也是一樣。
+say	[Salim Hamid]\nYou don't need to practice the overcharge as well. You experience it while selling items earned during the other courses.	[哈米德]\n高價賣出你也不用特地練習。\n在其他課程中賣掉賺到的物品時，自然就會體驗到。
+say	[Salim Hamid]\nNow the Merchant training at the Academy is finished.	[哈米德]\n那麼，學院的商人訓練就此結束。
+say	[Salim Hamid]\nDid you correctly check them?	[哈米德]\n你有正確查到價格嗎？
+say	[Salim Hamid]\nHahaha. {*} you have completed the Merchant theory course at the Criatura Academy.	[哈米德]\n哈哈哈。{*}，你已經完成克里圖拉學院的商人理論課程了。
+say	[Salim Hamid]\nWhen you want to test the other battle skills in the Merchant's Manual,\nvisit <NAVI>[Battle Trainer Subino]<INFO>iz_ac01,59,83</INFO></NAVI> on the 1st floor.	[哈米德]\n想測試商人入門手冊裡的其他戰鬥技能，\n就去1樓找<NAVI>[戰鬥教官 史必奴]<INFO>iz_ac01,59,83</INFO></NAVI>。
+say	[Salim Hamid]\nYou can fully experience the battle related practice through him.	[哈米德]\n透過他，你可以充分體驗戰鬥相關的實習。
+say	[Salim Hamid]\nThe guide for the next course {*} will be serviced when you reach job level 10. Good luck.	[哈米德]\n{*}，等你的職業等級到達10，就會提供下一堂課的指引。祝你好運。
+say	- As you are overloaded with so many items, quest can't be proceeded.	- 你身上的物品太多，負重過重，無法繼續進行任務。
+say	[Steward Aydin]\nMr. Hamid sent you here. Nice to meet you. Being busy in organizing the account book, I will make time for you.	[管家 老丁]\n是哈米德先生叫你來的吧。很高興認識你。\n我正忙著整理帳本，不過會抽空陪你。
+say	[Steward Aydin]\nThere are many ways to make margin on trading.. A threat, a concillation, black-market dealings, etc.	[管家 老丁]\n做買賣賺差價的方法很多……\n威脅、安撫、黑市交易等等。
+say	[Steward Aydin]\nIf necessary, even various violent and bloody shortcuts (wow this guy is serious!)	[管家 老丁]\n必要的話，甚至還有各種暴力又血腥的捷徑。\n（哇，這傢伙是認真的！）
+say	[Steward Aydin]\nOH wait, what did I tell you?\nThese are legally prohibited behaviors. So, Merchants will be given two skills. Those are ^4d4fffOvercharge and Discount^000000..	[管家 老丁]\n喔，等等，我剛剛跟你說了什麼？\n那些都是法律禁止的行為。\n所以，商人會有兩項技能，就是^4d4fff高價賣出與低價買進^000000。
+say	[Steward Aydin]\nBesides, there are some other helpful skills such as ^4d4fffPush Cart Vending, Item Appraisal^000000 etc.. Which are not related directly to them though.	[管家 老丁]\n此外還有一些實用技能，像是^4d4fff手推車使用、露天商店、物品鑑定^000000等等。\n雖然跟前面兩項沒有直接關係。
+say	[Steward Aydin]\nAny questions among them?	[管家 老丁]\n其中有什麼想問的嗎？
+menu	Overcharge & Discount	高價賣出與低價買進
+menu	Other skills	其他技能
+say	[Steward Aydin]\nReally are you OK with it?	[管家 老丁]\n真的這樣就好嗎？
+menu	Wait I know it all.	等等，我全都知道。
+menu	No, please explain them again.	不，請再說明一次。
+say	[Steward Aydin]\nHo O~ You don't have any questions?\nOK. You are a person of practice rather than of theory.	[管家 老丁]\n呵喔～沒有問題嗎？\n好，看來你是重實作勝過理論的人。
+say	[Steward Aydin]\nThe additional lecture will be provided by Mr. Salim Hamid. Ah. I have something to give you.	[管家 老丁]\n補充的課程會由哈米德先生來上。\n啊，我有東西要給你。
+say	[Steward Aydin]\nThis is a box containing the defective equipments leaving from the inventory organization here.\nPlease practice the Item Appraisal skill in the Merchant Manual with it.	[管家 老丁]\n這是整理這裡的庫存時清出來的瑕疵裝備，整箱裝著。\n請用它來練習商人入門手冊裡的物品鑑定技能。
+say	[Steward Aydin]\nI anticipate to see you next time in a good shape.	[管家 老丁]\n期待下次見到你時，你已經有模有樣了。
+say	[Steward Aydin]\nHo O~ Sorry but I got you wrong.\nLet's start the class.	[管家 老丁]\n呵喔～抱歉，我誤會你了。\n我們開始上課吧。
+say	[Steward Aydin]\nIt is simple to use Overcharge and Discount.	[管家 老丁]\n高價賣出和低價買進用起來很簡單。
+say	[Steward Aydin]\nThese two skills are passive skills. If you become familiar with these, {*} these will automatically perform in trading with merchant NPC without your operation.	[管家 老丁]\n這兩項都是被動技能。\n{*}，只要學會了，和商人NPC交易時就會自動發揮效果，不需要你操作。
+say	[Steward Aydin]\nOnce you've learned Overcharge, when selling commodities to a merchant NPC, you can gain the sales money composed of the regular sales price plus additional money as per the Overcharge skill level.	[管家 老丁]\n學會高價賣出之後，把商品賣給商人NPC時，可以拿到一般售價再加上依技能等級增加的金額。
+say	[Steward Aydin]\nOppositely, Discount is the skill, on your buying commodities from a merchant NPC, you can purchase it at the price discounted on the regular selling price as per the skill level.	[管家 老丁]\n相反地，低價買進則是向商人NPC購買商品時，能依技能等級以低於一般售價的折扣價買到。
+say	[Steward Aydin]\nBe carefult that these two skills are to be used only in trading with usual merchant's NPC, not with other manufacturing NPC or among adventurers.	[管家 老丁]\n要注意，這兩項技能只能用在和一般商人NPC的交易，對製造類NPC或冒險家之間的交易都無效。
+say	[Steward Aydin]\nDo you have more questions?	[管家 老丁]\n還有其他問題嗎？
+say	[Steward Aydin]\nEnlarge Weight Limit, Push Cart, Vending. These three skills have close relationships.	[管家 老丁]\n負重量上升、手推車使用、露天商店，這三項技能關係密切。
+say	[Steward Aydin]\nFirst talking about ^4d4fffEnlarge Weight Limit^000000 skill, is the skill to increase th character's basic earned points. It is an automatic operational passive skill when you learn it.	[管家 老丁]\n先說^4d4fff負重量上升^000000技能，它可以提高角色的基本負重量。\n這是學會後就會自動生效的被動技能。
+say	[Steward Aydin]\nThis earned point skill reaching a certain level, you can use the skill called ^4d4fffPush Cart^000000	[管家 老丁]\n這項負重技能達到一定等級後，就能使用名叫^4d4fff手推車使用^000000的技能。
+say	[Steward Aydin]\nBut this Push Cart skill has the disadvantage of the slowdown of moving speed, though the advantage of high loading capacity.	[管家 老丁]\n不過手推車使用雖然有載貨量大的優點，卻有移動速度變慢的缺點。
+say	[Steward Aydin]\nWhen this Push Cart skill reaches at a certain level, you can use the skill called ^4d4fffVending^000000. This is used to sell your own items to other players.	[管家 老丁]\n手推車使用達到一定等級後，就能使用名叫^4d4fff露天商店^000000的技能。\n這是用來把自己的物品賣給其他玩家的技能。
+say	[Steward Aydin]\nBesides these, is there any more questions?	[管家 老丁]\n除了這些，還有其他問題嗎？
+say	[Steward Aydin]\nItem Appraisal skill is a supplementary skill rather than the essential one.	[管家 老丁]\n物品鑑定與其說是必備技能，不如說是輔助技能。
+say	[Steward Aydin]\nIf you learn this skill you can identify items without having to use a Magnifying Glass Item.	[管家 老丁]\n學會這項技能，就不必使用放大鏡也能鑑定物品。
+say	[Steward Aydin]\nI am very busy clearing an account book, so how about talking next time?	[管家 老丁]\n我正忙著結算帳本，下次再聊好嗎？
+say	[Lumin]\n.......... Then	[魯米]\n…………那就這樣。
+say	[Mayssel]\nI see, Lu make it as you want.	[梅雪]\n我知道了，魯，就照你的意思吧。
+menu	Uh, hi...	呃，你好……
+say	[Mayssel]\nI am sorry...\nAre you a student of Criatura Academy?\nI didn't intend to ignore you.\nHe is also one of the students in this class.	[梅雪]\n不好意思……\n你是克里圖拉學院的學生嗎？\n我不是故意不理你的。\n他也是這堂課的學生之一。
+say	[Mayssel]\nHello {*}\nI am Mayssel  the section chief of the Veins section of the Assassin Guild.\nI came here to give you some information about the Thief class.	[梅雪]\n你好，{*}。\n我是刺客公會菲音斯分部的部長梅雪。\n我來這裡是要介紹盜賊系職業給你。
+say	[Mayssel]\nDo you want to know about the Thief class?	[梅雪]\n你想了解盜賊系職業嗎？
+menu	No, I won't be a Thief.	不，我不會當盜賊。
+say	[Mayssel]\nIf you want it....	[梅雪]\n如果你想知道的話……
+say	[Mayssel]\nWell a thief is commonly thought of as a criminal.\nBut our guild is not about taking from those that are in need of it.	[梅雪]\n嗯，一般人總以為盜賊就是罪犯。\n但我們公會可不會去搶那些有需要的人。
+say	[Mayssel]\nFirst, we should make it clear.\nWe don't steal other's belongings.	[梅雪]\n首先我們得說清楚：\n我們不偷別人的東西。
+say	[Lumin]\nHow about monsters?	[魯米]\n那魔物呢？
+say	[Mayssel]\nNow monsters...	[梅雪]\n魔物嘛……
+say	[Verkhasel]\nHey, take it easy.\nYou said it was a mission for something important. But only a place like this...	[貝爾卡塞]\n喂，放輕鬆點。\n你說這是很重要的任務，結果只是來這種地方……
+say	[Mayssel]\nI was upset...\nLet me continue.\nA Thief uses techniques that common thieves use to be fast and nimble.	[梅雪]\n我剛才有點激動……\n我繼續說。\n盜賊運用一般小偷的技巧，讓自己快速又靈活。
+say	[Mayssel]\nWe use stealth to blend into our surroundings and strike our foes.	[梅雪]\n我們利用潛行融入周遭環境，再出手攻擊敵人。
+say	[Mayssel]\nOur primary weapon is a dagger and we compensate their attack strength by adding poison property to our attacks.	[梅雪]\n我們的主要武器是短劍，並在攻擊中加入毒屬性來彌補攻擊力的不足。
+say	[Mayssel]\nThe higher class jobs in Thief class are Assassin and Rogue.\nVerkhasel is a Guillotine Cross which is the third class of the Assassin Job.\nand......	[梅雪]\n盜賊系的進階職業是刺客和流氓。\n貝爾卡塞是十字斬首者，也就是刺客系的三轉職業。\n還有……
+say	[Mayssel]\nMr. Vicente... I called Dumk..	[梅雪]\n維森特先生……我叫了杜姆克……
+say	[Vicente]\nAh, that is... Mayssel..\nAs you know well about Master.\nI can explain about Rogues to you.	[維森特]\n啊，那個……梅雪……\n你也很清楚老大的事。\n流氓的部分我可以跟你說明。
+say	[Mayssel]\nI see...\n{*} Sorry but you can learn about the Shadow Chaser class from them.	[梅雪]\n我知道了……\n{*}，不好意思，魅影追蹤者的事你可以向他們學。
+say	[Mayssel]\nAnyway, these two gentlemen will help you.\n^4d4dffCome back to me after speaking to Verkhasel and Vicente.^000000	[梅雪]\n總之，這兩位先生會幫助你。\n^4d4dff跟貝爾卡塞和維森特談過之後再回來找我。^000000
+say	[Mayssel]\nHave you learned something about Thief, Assassin and Rogue?\nYou don't need to understand everything right now.	[梅雪]\n你對盜賊、刺客和流氓有些了解了嗎？\n現在不必全部都懂。
+say	[Mayssel]\nI only play the role to inform you of there is this one that one...\nThe next course is how to use the experience guide... Let's skim it over.	[梅雪]\n我只是負責告訴你有這個、有那個……\n下一堂課是體驗指南的用法……我們大概帶過吧。
+say	[Mayssel]\nThe guide for skill experience provided by the academy can be used up to level 12.\nRegretfully, only the explanation is available for you.	[梅雪]\n學院提供的技能體驗指南可以用到等級12。\n很遺憾，你只能聽說明。
+say	[Mayssel]\nIf you want to be a Thief, you just come back here.\nI can help you with the 1st step of the job change.	[梅雪]\n想當盜賊的話，回來這裡就好。\n我可以幫你踏出轉職的第一步。
+say	[Mayssel]\nThank you for your hard work.	[梅雪]\n辛苦你了。
+say	[Mayssel]\nI only play the role to inform you of there is this one that one...\nThen, let's talk about the Thief's skills.	[梅雪]\n我只是負責告訴你有這個、有那個……\n那麼，我們來談談盜賊的技能吧。
+say	[Mayssel]\nI will give you the guide to borrow the thief's skill temporarily.\nOrganize the guide items, you can see the useful skills on the 'ETC' skill window.	[梅雪]\n我會給你暫時借用盜賊技能的指南。\n把指南物品準備好，就能在「其他」技能視窗看到實用的技能。
+say	[Mayssel]\nBy making use of the guide, you may take the missions being asked by Verkhasel and Vicente.	[梅雪]\n善用這份指南，你就能接下貝爾卡塞和維森特委託的任務。
+say	[Mayssel]\nVerkhasel and Vicente will give you various information related to the higher class jobs.\nSo, come back to me after listening to them.	[梅雪]\n貝爾卡塞和維森特會告訴你各種進階職業的相關資訊。\n聽完他們說的再回來找我。
+say	[Mayssel]\nPreparation for real battle is next.	[梅雪]\n接下來是實戰準備。
+menu	I won't do it.	我不做。
+say	[Mayssel]\nI will compensate for you when your mission is completed.\nCome back to me after speaking to Verkhasel and Vicente.	[梅雪]\n任務完成後我會給你報酬。\n跟貝爾卡塞和維森特談過之後再回來找我。
+say	[Mayssel]\nI see..\nThis course is now cancelled.	[梅雪]\n我知道了……\n這堂課就此取消。
+say	[Mayssel]\nI only play the role to inform you of there is this one that one...?\nThe next course is how to use the experience guide... Let's skim it over.	[梅雪]\n我只是負責告訴你有這個、有那個……？\n下一堂課是體驗指南的用法……我們大概帶過吧。
+say	[Mayssel]\nThe  guide for skill experience provided by the academy can be used up to level 12.\nRegretfully, only the explanation is available for you.	[梅雪]\n學院提供的技能體驗指南可以用到等級12。\n很遺憾，你只能聽說明。
+say	[Mayssel]\nYou've worked hard.	[梅雪]\n你辛苦了。
+say	[Mayssel]\nHave you got a sense what it is to be a Thief?\nIf you want to use the skill like double attack, visit ^4d4dffMr. Subino on the 1st floor^000000.	[梅雪]\n你大概了解當盜賊是怎麼回事了嗎？\n想用二刀連擊之類的技能，就去找^4d4dff1樓的史必奴先生^000000。
+say	[Mayssel]\n<NAVI>[Battle Trainer Subino]<INFO>iz_ac01,59,83</INFO></NAVI> will give you several battle missions.	[梅雪]\n<NAVI>[戰鬥教官 史必奴]<INFO>iz_ac01,59,83</INFO></NAVI>會給你幾個戰鬥任務。
+say	[Mayssel]\nI hope you experience other skills with battle Quests.\nDouble attack is somewhat an exciting skill.	[梅雪]\n希望你透過戰鬥任務體驗其他技能。\n二刀連擊是相當刺激的技能。
+say	[Mayssel]\nMake a decision after you've at least experienced it.\nYou still have a long way and enough time before you make a decision... Think of it deeply.	[梅雪]\n至少體驗過再做決定吧。\n離你做決定還有很長的路、很充裕的時間……好好想清楚。
+say	[Mayssel]\nThank you for you hard work.	[梅雪]\n辛苦你了。
+say	[Mayssel]\nIn the battle training, the actual fighting is more important than theory.\nTo use the skill once is better than all this talking.	[梅雪]\n戰鬥訓練中，實戰比理論更重要。\n用一次技能勝過說這一大堆話。
+say	[Mayssel]\nIf you carry out the mission asked by Verkhasel and Vicente, I will go to the next class.	[梅雪]\n只要你完成貝爾卡塞和維森特委託的任務，我就會進行下一堂課。
+say	[Mayssel]\nI will compensate for you when your mission is complete.\nCome back to me after listening to Verkhasel and Vicente.	[梅雪]\n任務完成後我會給你報酬。\n聽完貝爾卡塞和維森特說的再回來找我。
+say	[Mayssel]\nI see.\nThis course is now cancelled.\nThe ongoing lower courses are cancelled.	[梅雪]\n我知道了。\n這堂課就此取消。\n進行中的下級課程也一併取消。
+menu	Yes, cancel the course.	是，取消課程。
+say	[Mayssel]\nFortunately...\nGood to see you have patience.	[梅雪]\n還好……\n很高興看到你有耐心。
+say	[Mayssel]\nAll the ongoing courses are cancelled.\nThese are not your aptitude.	[梅雪]\n所有進行中的課程都已取消。\n這些不適合你。
+say	[Mayssel]\nWhat are you curious about?\nIf you want to know about battle, visit <NAVI>[Battle Trainer Subino]<INFO>iz_ac01_c,59,83</INFO></NAVI>.	[梅雪]\n你對什麼感到好奇？\n想了解戰鬥的話，去找<NAVI>[戰鬥教官 史必奴]<INFO>iz_ac01_c,59,83</INFO></NAVI>。
+menu	Change job to Thief.	轉職為盜賊。
+menu	Thief Stat Explanation	盜賊素質說明
+menu	Thief Skill Explanation	盜賊技能說明
+menu	Not curious about it.	沒什麼好奇的。
+say	[Mayssel]\nYou made up your mind.\nWelcome to the world of shadows.	[梅雪]\n你下定決心了。\n歡迎來到暗影的世界。
+say	[Mayssel]\nIf you are ready, I will send you to the deserts of Morocc to embrace the shadows.\nThe journey will be both strange and challenging.	[梅雪]\n準備好的話，我會送你到夢羅克的沙漠去擁抱暗影。\n這趟旅程會既奇特又充滿挑戰。
+menu	At once please.	請馬上幫我轉職。
+say	[Mayssel]\nYes, after a sufficient survey of other jobs, you may make a decision.	[梅雪]\n好，等你充分了解其他職業之後再做決定吧。
+say	[Mayssel]\n^4d4dffFind the Pyramid^000000 in the ^4d4dffNorthwest^000000 of Morocc.	[梅雪]\n去^4d4dff夢羅克西北方^000000^4d4dff找金字塔^000000。
+say	[Mayssel]\nI'm sorry but you are short of job levels to change your job.	[梅雪]\n很抱歉，你的職業等級還不夠，無法轉職。
+say	[Mayssel]\nLevel composes of Base level and Job level.\nJob level is what determines your current job.	[梅雪]\n等級分為基本等級和職業等級。\n職業等級決定你目前職業的程度。
+say	[Mayssel]\n^4d4dffThe 1st job condition condition is job level 10.^000000\nYou need more experience so fight more and level up first.	[梅雪]\n^4d4dff一轉的條件是職業等級10。^000000\n你需要更多經驗，先多戰鬥、把等級練上來吧。
+say	[Mayssel]\nYou want to know more about stats?\nAs Vicente already told you, stats don't have a fixed answer.	[梅雪]\n你想多了解素質？\n就像維森特跟你說過的，素質沒有標準答案。
+say	[Mayssel]\nIf I choose one among them,\n^4d4dffAGI is related to flee ability^000000,\n^4d4dffDex is related with hit ratio\nSTR raises physical attacking power^000000	[梅雪]\n硬要說的話，\n^4d4dffAGI和迴避能力有關^000000，\n^4d4dffDEX和命中率有關，\nSTR提升物理攻擊力^000000。
+say	[Mayssel]\nVit, Luk, Int are valued according your target chosen.\nFor your reference, Verkhasel has high level of Luk.\nA weapon called Katar is good for Critical.	[梅雪]\nVIT、LUK、INT的重要性則看你選擇的目標而定。\n順帶一提，貝爾卡塞的LUK很高。\n拳刃這種武器很適合打爆擊。
+say	[Mayssel]\nBut thief's primary weapon is a dagger.\nIn the end, you have only to supplement your weak point, after evaluating you and your enemy.	[梅雪]\n不過盜賊的主要武器是短劍。\n說到底，只要在衡量過自己和敵人之後，補強自己的弱點就好。
+say	[Mayssel]\nIf your attack doesn't hit the enemy, you come to think of the hit ratio.\nHope you find the right stats that are suitable to your fighting style.	[梅雪]\n攻擊打不中敵人時，你自然會想到命中率。\n希望你能找到適合自己戰鬥風格的素質。
+say	[Mayssel]\nWhich skill are you curious about?	[梅雪]\n你對哪個技能感到好奇？
+menu	Improve Dodge	殘影
+menu	Double attack	二刀連擊
+menu	Hiding and Steal	隱匿與偷竊
+menu	Envenom and Detoxify	施毒與解毒
+say	[Mayssel]\nAs the name implies, ^4d4dffthis skill increases a certain amount of evasion ratio^000000\nYou want to avoid taking damage from enemy attack, don't you?	[梅雪]\n正如其名，^4d4dff這個技能能提升一定程度的迴避率^000000。\n你也不想被敵人的攻擊打中吧？
+say	[Mayssel]\n^4d4dffThis skill allows you to deal two damages with only one attack.^000000\nEven though this dagger looks poor, it can damage your enemy severely by the fast two attacks.	[梅雪]\n^4d4dff這個技能能讓你一次攻擊造成兩次傷害。^000000\n這把短劍看起來雖然寒酸，但快速的兩連擊能重創敵人。
+say	[Mayssel]\n^4d4dffHiding means exactly that... to hide.^000000	[梅雪]\n^4d4dff隱匿就如字面意思……躲起來。^000000
+say	[Mayssel]\n^4d4dffSteal is the skill of stealing enemy's items^000000.\nYou can steal one item from one enemy.	[梅雪]\n^4d4dff偷竊是偷取敵人物品的技能^000000。\n每個敵人可以偷到一樣物品。
+say	[Mayssel]\n^4d4dffEnvenom is used to poison your enemy.^000000\nIf poisoned, it can make a physical attacks slowly eat away at your foe.	[梅雪]\n^4d4dff施毒是用來讓敵人中毒的技能。^000000\n中毒之後，敵人會被慢慢侵蝕，就像持續受到物理攻擊一樣。
+say	[Mayssel]\nOppositely, the name implies, Detoxify removes poison status.	[梅雪]\n相反地，解毒正如其名，可以解除中毒狀態。
+say	[Mayssel]\nIt is good you have enough knowledge.\nSupplementary the field experiences will make you perfect.	[梅雪]\n你懂得夠多，這很好。\n再加上實地經驗，你就會很完美了。
+say	[Mayssel]\nIs that so?\nLike other job guilds, there is a limit learned through theory.\nI would like to recommend you to experience battle first-hand.	[梅雪]\n是嗎？\n跟其他職業公會一樣，靠理論能學到的有限。\n我建議你親身體驗戰鬥。
+say	[Mayssel]\nYou are a stranger.\nExcuse me but I was invited to explain about the jobs for the students,\nI have no words to tell you.	[梅雪]\n你是生面孔。\n不好意思，我是受邀來為學生介紹職業的，\n對你沒什麼好說的。
+say	[Mayssel]\nIt is almost miracle to meet you and me living far away from the light of ground.\nWe should abide by the regulations.	[梅雪]\n活在遠離地面光明之處的我們能和你相遇，幾乎是奇蹟。\n我們應該遵守規定。
+say	[Mayssel]\nAttending the class, first you may be a student of Criatura Academy.	[梅雪]\n要上課的話，你得先成為克里圖拉學院的學生。
+say	[Mayssel]\nHowever, if you want the information about the thief job itself, I will let you know.	[梅雪]\n不過，如果你想知道盜賊這個職業本身的資訊，我可以告訴你。
+menu	About the useful stats for a Thief	盜賊適合的素質
+menu	About Thief's primary skills	盜賊的主要技能
+say	[Mayssel]\nAfter you register as a student, you can take lessons and gain more experience.	[梅雪]\n登記成為學生之後，就能上課、累積更多經驗。
+say	[Mayssel]\nYou are on the way of thief.\nThief is the 1st job.	[梅雪]\n你正走在盜賊之路上。\n盜賊是一轉職業。
+say	[Mayssel]\nSomeday, you would transfer to the 2nd job.\nIt would be better to think of whether becoming  a Log or an Assassin now.	[梅雪]\n總有一天你會轉成二轉職業。\n現在就想想要當流氓還是刺客，會比較好。
+say	[Mayssel]\nYou don't look familiar.\nIn order to attend this class, you must first become a student of Criatura Academy.	[梅雪]\n你看起來很面生。\n想上這堂課，必須先成為克里圖拉學院的學生。
+say	[Mayssel]\nWhat information would you like to know about the Thief job?	[梅雪]\n關於盜賊這個職業，你想知道什麼？
+say	[Mayssel]\nYou want to know more about stats?\nThere are no perfect answers for useful stats.	[梅雪]\n你想多了解素質？\n實用的素質並沒有完美的答案。
+say	[Mayssel]\nIt is good you have enough knwledge.\nSupplementary the field experiences will make you perfect.	[梅雪]\n你懂得夠多，這很好。\n再加上實地經驗，你就會很完美了。
+say	[Vicente]\nAre you curious about the thief job?\nMayssel will give you the details about it.\nBut, you must be a student of Criatura Academy.	[維森特]\n你對盜賊職業有興趣嗎？\n梅雪會告訴你詳細內容。\n不過你必須是克里圖拉學院的學生。
+say	[Vicente]\nHmmm. Thief.... Then, I need to explain to you about stats, too.	[維森特]\n嗯……盜賊啊……那我也得跟你說明一下素質。
+say	[Vicente]\nFirst, ^4d4dffStr power, Agi agility, Dex hit,^000000 these theree elements are all good for a Thief.\nSupplementary elements are Int intelligence, Vit vitality, Luk luck.	[維森特]\n首先，^4d4dffSTR力量、AGI敏捷、DEX命中^000000，這三項對盜賊都很有用。\n輔助的則是INT智力、VIT體力、LUK幸運。
+say	[Vicente]\nAs ^4d4dffStr raises the physical attacking power, it will be your tool to raises your attacking power against a Thief and Rogue who primarily use daggers^000000.\nAnd, I will raise your limit of carrying items, which means you can load more items.	[維森特]\n^4d4dffSTR能提升物理攻擊力，對主要使用短劍的盜賊和流氓來說，是提升攻擊力的手段^000000。\n而且它還能提高負重上限，也就是能帶更多物品。
+say	[Vicente]\n^4d4dffAgi is to raise your evasion ratio and Aspd attacking speed.^000000 Simply speaking, you become nimble.	[維森特]\n^4d4dffAGI能提升迴避率和ASPD攻擊速度。^000000\n簡單說，就是讓你變得靈活。
+say	[Vicente]\nAgi is one of the very important figures as you- a thief wearing a light armor have to evade the enemy's attack rather than facing it head on.	[維森特]\n你們盜賊穿的是輕裝，與其硬接敵人的攻擊，不如閃開，所以AGI是非常重要的數值之一。
+say	[Vicente]\nAnd ^4d4dffDex to hit your attack^000000 is unforgettable.\nYou can do anything once your attack succeeds.	[維森特]\n還有，讓攻擊命中的^4d4dffDEX^000000也不能忘。\n只要攻擊打得中，什麼事都辦得到。
+say	[Vicente]\nIn addition, there are those who are fighting in the War of Emperium with ^4d4dffthe raised VIT energy level to increase their HP vitality^000000.	[維森特]\n另外，也有人^4d4dff提高VIT來增加HP^000000，在攻城戰中奮戰。
+say	[Vicente]\nAmong the Rogue skills, there is a skill called 'Intimidate' with which you can learn and use other's skills,\nthere are some who^4d4dffinvest to Intelligence to use the learned magic from this spell^000000.	[維森特]\n流氓的技能中，有一個叫「抄襲」的技能，可以學會並使用別人的技能，\n所以也有人^4d4dff投資INT，好使用透過這招學來的魔法^000000。
+say	[Vicente]\nWe I can tell which one is the right choice.\nAccording to the individual tastes and purposes, you have to split your ability.\nBut...	[維森特]\n我沒辦法告訴你哪個才是正確選擇。\n要依個人喜好和目的分配能力值。\n不過……
+say	[Vicente]\nRogues are for ^4d4dffdisarming the enemy's armor^000000 or ^4d4dffstealing better than a thief^000000.\nor ^4d4dfffall back after suddenly being attacked^000000	[維森特]\n流氓能^4d4dff卸除敵人的裝備^000000、\n^4d4dff偷東西比盜賊更厲害^000000，\n或是^4d4dff突然被攻擊後撤退^000000。
+say	[Vicente]\nHmmhmmm. It may look cowardish but it is upgraded from a thief.\nAs it can have a better eyesight and do the art.	[維森特]\n嗯哼哼。看起來或許有點卑鄙，但這可是盜賊的進階職業。\n眼光更好，手法也更高明。
+menu	Haaaaam...	哈啊啊啊……
+menu	Is that so?	是這樣嗎？
+say	[Vicente]\n.........you were boring.\nAmong the thief's skills, there is an item called 'Improve Dodge'.\nThe stats related to evasion ratio is..	[維森特]\n…………你很無聊吧。\n盜賊的技能裡有一個叫「殘影」的。\n跟迴避率有關的素質是……
+menu	Dex !!	DEX！！
+menu	Agi !!	AGI！！
+say	[Lumin]\nDon't mess around with me too much.\nIt's Agi.	[魯米]\n別太捉弄我。\n是AGI。
+menu	Ah, yes...	啊，對……
+say	[Lumin]\nCompensation is?	[魯米]\n報酬呢？
+say	[Vicente]\nAhhh, yes...\nI will give a gift for Lumin.	[維森特]\n啊，好啦……\n我會送魯米一份禮物。
+say	[Vicente]\nNow I will finish my class.\nImportant thing is not theory like what we are talking about.\nActual fighting!! Actual fighting is key!!	[維森特]\n那麼我的課就到此結束。\n重要的不是我們剛才說的這種理論。\n是實戰！！實戰才是關鍵！！
+say	[Vicente]\nOh, fortunately you have been in the class.\nI didn't feel easy as your face look very boring.\nNow, shall we keep going on?	[維森特]\n喔，還好你有在聽課。\n看你一臉很無聊的樣子，我還有點不安。\n那我們繼續吧？
+say	[Lumin]\n...... Compensation is?	[魯米]\n……報酬呢？
+say	[Vicente]\nAh,,, thank you for your pointout.\nBe successful!	[維森特]\n啊……謝謝你提醒。\n祝你成功！
+say	[Vicente]\nImportant thing is not theory but actual fighting.\nDo you agree?	[維森特]\n重要的不是理論，而是實戰。\n你同意嗎？
+say	[Vicente]\nTalking about Rogue,\nIt is not a cowardish job as the others complain.	[維森特]\n說到流氓，\n它可不是別人抱怨的那種卑鄙職業。
+say	[Lumin]\n.....Don't you have a strange hobby?\nTaking off other's clothings.	[魯米]\n……你是不是有奇怪的嗜好？\n脫別人的衣服。
+say	[Vicente]\nWhat.. What a thing to say!\nLu, you shouldn't say such things!\nRogue is the upper level to a thief.	[維森特]\n妳……妳在說什麼！\n魯，不可以說這種話！\n流氓是盜賊的進階職業。
+say	[Lumin]\nEummm. I won't be a Log.\nHow about you?	[魯米]\n嗯……我不會當流氓。\n你呢？
+menu	Eh? Me? I don't want to be.	咦？我？我不想當。
+menu	Me.. I like... Rogue...	我……我喜歡……流氓……
+say	[Lumin]\nOk. Then you take the bloody way with me.\nBecoming a shadow in the dark....	[魯米]\n好，那你就跟我一起走上血腥之路吧。\n成為黑暗中的影子……
+menu	I don't want to be a thief.	我不想當盜賊。
+menu	.... I'm scared!	……好可怕！
+say	[Lumin]\n... a headache.	[魯米]\n……頭好痛。
+say	[Vicente]\nHahahaha.  Stop talking about the scary story.	[維森特]\n哈哈哈哈。別再講恐怖故事了。
+say	[Lumin]\n.. Hng..	[魯米]\n……哼……
+say	[Lumin]\nIs that so?\nIt is an astonishing fighting skill to make the enemy disarmed and disabled.\nI thumb up the skill.	[魯米]\n是嗎？\n能讓敵人被卸除裝備、無法戰鬥，是很驚人的戰鬥技巧。\n我給這技能按個讚。
+say	[Vicente]\nWill you say a different story from what you told before?\nHaha.. To me, Master is good enough, doing the same thing to me.	[維森特]\n妳要說的跟之前不一樣了嗎？\n哈哈……對我來說，老大就夠好了，她也對我做一樣的事。
+say	[Vicente]\nKeung....\nI am losing my excitement.	[維森特]\n唔……\n我的興致都沒了。
+say	[Vicente]\nIf you wish to continue along the path of the Thief, speak to Mayssel.\nHer information should be helpful.	[維森特]\n如果你想繼續走盜賊之路，就去找梅雪談談。\n她的資訊應該對你有幫助。
+say	[Vicente]\nHmmm. It is about the thief's skill using the manual.\nBy the way, this manual is only available for experience up to level 12.	[維森特]\n嗯，這是用手冊體驗盜賊技能的部分。\n對了，這本手冊只能體驗到等級12。
+say	[Vicente]\nThe actual exercise of ^4d4dffstealing from monster's items^000000 skill was planned but\nyou may need to know what it is... No need to do the actual exercise.	[維森特]\n本來安排了^4d4dff偷竊魔物物品^000000技能的實際練習，\n不過你只要知道它是什麼就好……不必實際練習。
+say	[Vicente]\nI will regard my course as completed.\nBy the way, what is stealing all about?	[維森特]\n我的課就算完成了。\n對了，偷竊到底是什麼？
+menu	Stealing other's items!	偷別人的物品！
+menu	Stealing monster's items!	偷魔物的物品！
+menu	Stealing other's enemy!	偷別人的敵人！
+menu	Don't know.	不知道。
+say	[Vicente]\nWrong! That would be a terrible thing to do.\nYou can't go around stealing people's things.	[維森特]\n錯！那樣做太過分了。\n你不能到處偷別人的東西。
+say	[Vicente]\nCorrect!\nYou have a good memory.	[維森特]\n正確！\n你的記性很好。
+say	[Vicente]\nYou like doing that?\nThat is a terrible thing to do.	[維森特]\n你喜歡那樣做？\n那樣做太過分了。
+say	[Vicente]\nYes, we steal monster items.\nthe higher your skill level and the higher your hit ratio is, the success ratio also becomes higher.	[維森特]\n沒錯，我們偷的是魔物的物品。\n技能等級越高、命中率越高，成功率也會越高。
+say	[Vicente]\nAnyway, here I will finish my class.\nIf you want to continue, there is no way as your level is too high.	[維森特]\n總之，我的課就到這裡。\n你的等級太高了，想繼續也沒辦法。
+say	[Vicente]\nOh, excellent!\nKeep the stone as a souvenir.	[維森特]\n喔，太棒了！\n石頭就留著當紀念吧。
+say	[Vicente]\nAnyway, you seem to be skilled enough to continue.\nGo speak to Mayssel.	[維森特]\n總之，你的本事看來足以繼續下去了。\n去找梅雪談談吧。
+say	[Vicente]\nHmmm. What?\nYou are talking about the use of thief skills by using the manual?\nFirst, equip the Thief Manual.	[維森特]\n嗯？什麼？\n你是說用手冊來使用盜賊技能？\n首先，把盜賊入門手冊裝備起來。
+say	[Vicente]\nYou can either double click ^4d4dffthe items to be equipped^000000 or drag it to the equipment window.	[維森特]\n可以雙擊^4d4dff要裝備的物品^000000，或是把它拖到裝備視窗。
+say	[Vicente]\nThen, open the skill window, you can find the added skills in the 'Misc' tab.\nYou can even set the skills in the shortcut bar.	[維森特]\n接著打開技能視窗，就能在「其他」分頁找到新增的技能。\n也可以把技能放到快捷列上。
+say	[Vicente]\nNow, out of them, there is a skill called ^4d4dffSteal^000000.	[維森特]\n那麼，其中有一個技能叫^4d4dff偷竊^000000。
+say	[Vicente]\nHere is an assignment.\nCan you see the ornamental Poring cage?\nSteal ^4d4dffone Stone from Poring by using the Steal skill.^000000	[維森特]\n給你一個作業。\n看到那個觀賞用的波利籠子了嗎？\n^4d4dff用偷竊技能從波利身上偷一顆石頭。^000000
+say	[Vicente]\nSteal has a possibility to fail so don't quit.\nGood luck.	[維森特]\n偷竊有可能失敗，所以別放棄。\n祝你好運。
+say	[Vicente]\nAnyway, it is good enough for your skill experience purpose, let's finish the class here.\nIf you haven't finished Mr. Verkhasel's assignment, keep going with it.	[維森特]\n總之，就體驗技能來說這樣已經夠了，課就上到這裡吧。\n如果貝爾卡塞先生的作業還沒做完，就繼續做吧。
+say	[Vicente]\nSteal one Stone from a Poring.\nWasn't it fun?	[維森特]\n從波利身上偷一顆石頭。\n很好玩吧？
+menu	It didn't give me a stone.	它沒給我石頭。
+say	[Vicente]\nHmmm? All porings were stolen of their stones?\nI will summon Porings again, and you, try it once again.	[維森特]\n嗯？所有波利的石頭都被偷光了？\n我再召喚一次波利，你再試一次。
+say	[Vicente]\nHmmm. Is that so?\nThis is not your aptitude.\nI see. This mission is now cancelled.	[維森特]\n嗯，是這樣嗎？\n這不適合你。\n我知道了，這個任務就此取消。
+say	[Vicente]\nAhhh. Boring, Boring...\nNow I can understand why Master ran away.\nI want to go home.	[維森特]\n啊……好無聊、好無聊……\n現在我懂老大為什麼要跑掉了。\n好想回家。
+say	[Verkhasel]\nSo do I.\nMayssel... what did she think of...	[貝爾卡塞]\n我也是。\n梅雪……她到底在想什麼……
+say	[Lumin]\nHmmm. Did she go AWOL?	[魯米]\n嗯，她擅離職守了嗎？
+say	[Verkhasel]\nAre you kidding me?!\nWould you rather be carrying out a fatal mission!?!	[貝爾卡塞]\n你在開玩笑嗎？！\n你寧願去執行要命的任務嗎！？！
+say	[Vicente]\nAh... I don't like it.\nI would rather evaluate jewelry sitting at the workshop as usual...	[維森特]\n啊……我不喜歡那樣。\n我寧願像平常一樣坐在工作室鑑定珠寶……
+say	[Mayssel]\n.... .. ..\nI will accept Verkhassel's wish.\nDon't worry hohoho...	[梅雪]\n…………\n我會接受貝爾卡塞的心願。\n別擔心，呵呵呵……
+say	The mood is becoming gloomy.\nShould I get out of here?	氣氛越來越陰沉了。\n是不是該離開這裡？
+say	[Vicente]\nYou are doing well.\nI hope to see you again someday.	[維森特]\n你做得很好。\n希望哪天還能再見到你。
+say	[Vicente]\nAh, for your reference, I am operating a small workshop in Lighthalzen.\nVisit me there someday.	[維森特]\n啊，順帶一提，我在里希塔樂鎮經營一間小工作室。\n哪天來找我吧。
+say	[Vicente]\nPerhaps, I won't forget you...\nHaha...	[維森特]\n說不定，我不會忘記你的……\n哈哈……
+say	[Vicente]\nYou are not a student of Criatura Academy.\nIf you want more explanation about this job, you better register as a student of the Academy.	[維森特]\n你不是克里圖拉學院的學生。\n想進一步了解這個職業的話，最好先登記成為學院的學生。
+say	[Vicente]\nThough only novices can register...	[維森特]\n不過只有初學者能登記就是了……
+say	[Vicente]\nOh, you became a good thief.\nDon't you want to be a shadow chaser in your future?	[維森特]\n喔，你成了一個好盜賊。\n將來不想當魅影追蹤者嗎？
+say	[Vicente]\nThis is the higher class applied by the elite Rogues of good artistry.	[維森特]\n那是手法高明的菁英流氓才能晉升的進階職業。
+say	[Vicente]\nAbove job level 40, any Thief can be transferred to a Rogue anytime.\nFortunately, the sailing service from Izlude wharf to Pharos lighthouse is available!!	[維森特]\n職業等級40以上的盜賊，隨時都能轉職成流氓。\n而且幸好，從依斯魯得島碼頭到發樂斯燈塔島的航班已經開通了！！
+say	[Verkhasel]\nFirst, is it courteous to ask whether you can be a Rogue or not?\nIf it is an application for an Assassin, what happens to you?	[貝爾卡塞]\n先問人家能不能當流氓，這樣有禮貌嗎？\n如果他想報考刺客，你要怎麼辦？
+say	[Vicente]\nHaha. You like a bloody job?	[維森特]\n哈哈，你喜歡血腥的職業嗎？
+say	[Vicente]\nHaha... Calm down...\nDon't respond to every tiny matter..	[維森特]\n哈哈……冷靜點……\n別每件小事都要回嘴嘛……
+say	The atmosphere became very tense.	氣氛變得非常緊繃。
+say	[Vicente]\nWelcome to the Criatura Academy.\nHere, I am teaching the basics to the people wishing to be a Thief.	[維森特]\n歡迎來到克里圖拉學院。\n我在這裡教導想成為盜賊的人一些基礎。
+say	[Vicente]\nSo, in other words, I am handling the Novices wanting to be thieves.\nHaha...	[維森特]\n所以，換句話說，我負責想當盜賊的初學者。\n哈哈……
+say	[Verkhasel]\nWhat? It interrupts me.	[貝爾卡塞]\n什麼？真礙事。
+say	[Verkhasel]\nEheee, Eheee, It can't be a joke.\nMayssel's class...\nDid you call upon me for this kind of nasty thing?	[貝爾卡塞]\n咿嘿、咿嘿，這不可能是開玩笑吧。\n梅雪的課……\n妳就為了這種爛事把我叫來？
+menu	...Let's keep working?	……我們繼續吧？
+say	[Lumin]\nIt's a pity. That man is scary.\nBut as long as I am with you, don't be afraid of him.	[魯米]\n真可惜。那個男人很可怕。\n不過只要有我在，就不用怕他。
+say	[Verkhasel]\nWhat are you talking about this time?\nIn the beginning, Lue.. You should not be here...	[貝爾卡塞]\n妳這次又在說什麼？\n說起來，魯……妳根本不該在這裡……
+say	[Lumin]\n.........Who am I?\nAssistant.... Trainer?	[魯米]\n…………我是誰？\n助理……教官？
+say	[Verkhasel]\nZt...\nWell, which one are you curious about?	[貝爾卡塞]\n嘖……\n好吧，你對哪個感到好奇？
+menu	Improve Dodge and Hide	殘影與隱匿
+menu	About you	關於你
+menu	That's enough.	這樣就夠了。
+say	[Verkhasel]\nYou  may already know the primary weapon of a Thief is a dagger.\nA Thief's specialty is the ^4d4dffDouble Attack^000000 by a dagger.	[貝爾卡塞]\n你也許已經知道盜賊的主要武器是短劍。\n盜賊的專長就是用短劍施展^4d4dff二刀連擊^000000。
+say	[Verkhasel]\nIf you are short of attacking power, it can be covered at a certain degree.\nAny other questions?	[貝爾卡塞]\n就算攻擊力不足，也能彌補到一定程度。\n還有其他問題嗎？
+say	[Verkhasel]\nThere is a skill called ^4d4dffEnvenom^000000 to intoxicate your enemy with poison and\nthe other skill called ^4d4dffDetoxify^000000 to remove the poisoned status.	[貝爾卡塞]\n有個叫^4d4dff施毒^000000的技能可以讓敵人中毒，\n還有個叫^4d4dff解毒^000000的技能可以解除中毒狀態。
+say	[Verkhasel]\nYou can tell the poisoned status by its very pretty purple color.	[貝爾卡塞]\n中毒狀態可以從那漂亮的紫色看出來。
+say	[Verkhasel]\nIn case, you are poisoned, venom will decrease your vitality rapidly,\nyou either detoxify right away or take the antidote potion.	[貝爾卡塞]\n萬一你中毒了，毒液會迅速削減你的體力，\n要馬上解毒，或是喝解毒藥水。
+say	[Verkhasel]\nIf you have more interest in poison, you may be an assassin.\nThey officially use poison.\nThen next!	[貝爾卡塞]\n如果你對毒更有興趣，或許可以當刺客。\n他們可是正式使用毒的。\n那麼，下一個！
+say	[Verkhasel]\nThiefs train the skill called ^4d4dffImprove Dodge^000000.\nThis makes the enemy powerless by evading its attack.	[貝爾卡塞]\n盜賊會修練一個叫^4d4dff殘影^000000的技能。\n它能閃開敵人的攻擊，讓敵人無計可施。
+say	[Verkhasel]\nRather than being patient after being hit, it is more suitable for a less defensive thief to avoid from it fast.\nBeing this reason, agility [AGI] can't be neglected.	[貝爾卡塞]\n防禦力低的盜賊與其挨打硬撐，不如快速閃開比較合適。\n因為這樣，敏捷[AGI]不能忽視。
+say	[Verkhasel]\n^4d4dffHiding^000000 is the skill for refuge.\nIf successful, others can't see you.	[貝爾卡塞]\n^4d4dff隱匿^000000是用來避難的技能。\n成功的話，別人就看不到你。
+say	[Verkhasel]\nAh, as it is said you can't cheat a ghost.... You would be found by evil.\nAlso sensitive insects recognize it...	[貝爾卡塞]\n啊，俗話說騙不過鬼……你會被邪惡的東西發現。\n還有，感覺敏銳的昆蟲也認得出來……
+say	[Verkhasel]\nOther than these, it will be useful for avoiding emergency situations.\nWhen you become higher jobs like Rogue or Assassin, you can learn more useful skills like Refuge.	[貝爾卡塞]\n除此之外，它在躲避緊急狀況時很有用。\n等你轉成流氓或刺客這種進階職業，還能學到更多像避難這樣實用的技能。
+say	[Verkhasel]\nMe? I am a chief of the Guillotine Cross.\n......	[貝爾卡塞]\n我？我是十字斬首者的首領。\n……
+say	[Lumin]\nAs one of the assassins, I am in charge of punishing the law violators, as the member of the execution group.\nFor your reference, the primary weapon of Verkhasel is Katar.	[魯米]\n他是刺客之一，身為行刑隊的成員，負責懲罰違法的人。\n順帶一提，貝爾卡塞的主要武器是拳刃。
+menu	How do you know that?	妳怎麼知道？
+say	[Lumin]\nThat's my hope.	[魯米]\n這是我的希望。
+say	[Verkhasel]\nOh.. Smart funk~~\nThat's enough, Lu.\nAny more questions?	[貝爾卡塞]\n喔……真聰明啊～～\n夠了，魯。\n還有其他問題嗎？
+say	[Verkhasel]\nYou can steal one item from one enemy.\nI feel mortified at stopping here, but it's worse to be neglected...	[貝爾卡塞]\n每個敵人可以偷到一樣物品。\n在這裡停下來讓我很不甘心，但被冷落更糟……
+say	[Verkhasel]\nOK.\nConsidering your favor not to ignore me, let's finish it now.	[貝爾卡塞]\n好。\n看在你沒有無視我的份上，現在就結束吧。
+say	[Verkhasel]\nHonestly, I don't think you need to know the details about the thief's skills.\nThen, just be aware there is something like that..	[貝爾卡塞]\n老實說，我不覺得你需要知道盜賊技能的細節。\n那麼，就知道有這麼回事就好……
+say	[Verkhasel]\nI mean it is good enough now.	[貝爾卡塞]\n我是說，現在這樣就夠了。
+say	[Verkhasel]\nAnything else you're curious about?\nI will give you an answer after you finish Mayssel's class.	[貝爾卡塞]\n還有其他好奇的嗎？\n等你上完梅雪的課，我再回答你。
+say	[Verkhasel]\nI mean that she knows it.\nMayssel will do it for you.	[貝爾卡塞]\n我是說她知道答案。\n梅雪會幫你的。
+say	[Lumin]\nLazy boy.\nTell me the truth... You are annoying..	[魯米]\n懶惰鬼。\n說實話吧……你很煩耶……
+say	[Verkhasel]\n.......You........\nZt.. I don't know the enemy..	[貝爾卡塞]\n……妳……\n嘖……我不知道敵人是誰……
+say	[Verkhasel]\nActual experience assignments about the skill?\nTo do it, your level is too high.\nI can't use the guide.	[貝爾卡塞]\n技能的實際體驗作業？\n要做的話，你的等級太高了。\n沒辦法使用指南。
+say	[Verkhasel]\nOriginally, I will let you hunt porings with envenom.\nNo way, if I can't use the skill....	[貝爾卡塞]\n原本我要讓你用施毒去打波利。\n既然不能用技能，那也沒辦法……
+say	[Verkhasel]\nEnvenom is the skill to poison.\nIf not poison him, you can damage to him due to the characteristic of venom.	[貝爾卡塞]\n施毒是讓敵人中毒的技能。\n就算沒讓他中毒，毒液的特性也能對他造成傷害。
+say	[Verkhasel]\nKeep in mind of these. That might be good enough for you.\nAs it is the class to let you know what you can do.\nLet's finish the skill experience.\nCheck with Mayssel.	[貝爾卡塞]\n記住這些，對你來說應該就夠了。\n畢竟這堂課是讓你知道自己能做什麼。\n技能體驗就到這裡。\n去跟梅雪確認吧。
+say	[Verkhasel]\nYou are doing well.\nEnvenom has the poison effect and can damage from venom itself.	[貝爾卡塞]\n你做得很好。\n施毒有讓敵人中毒的效果，毒液本身也能造成傷害。
+say	[Verkhasel]\nThe skill experience is now enough.\nCheck it with Mayssel.	[貝爾卡塞]\n技能體驗已經夠了。\n去跟梅雪確認吧。
+say	[Verkhasel]\nYou can't equip the Thief Manual?\nYour level is too high.\nThere is no other way.	[貝爾卡塞]\n你沒辦法裝備盜賊入門手冊？\n你的等級太高了。\n那就沒辦法了。
+say	[Verkhasel]\nThis is about the use of skill.\nNow if you were an assassin, shall I let you test the skills related to venom which you may continue to use?	[貝爾卡塞]\n這是技能的使用方法。\n假設你是刺客，要不要讓你試試以後可能一直會用到的毒系技能？
+say	[Verkhasel]\nLoad the thief guide receved by Mayssel and open the skill window by pressing Alt+S key,\nRegister Envenom regisstered on the ETC compartment,  by pressing shortcut key^000000	[貝爾卡塞]\n裝上從梅雪那裡拿到的盜賊指南，按Alt+S鍵打開技能視窗，\n把「其他」分頁裡的施毒登錄到快捷鍵上^000000。
+say	[Verkhasel]\nThen, approach the Poring's cage in the center of this room and\nAim at Poring, and ^4d4dff' hunt one poring by using	[貝爾卡塞]\n然後走近房間中央的波利籠子，\n瞄準波利，^4d4dff用
+say	[Verkhasel]\nThat's my assignment to you.\nYou definitely use envenom to Poring in this room.\ndon't go out faraway to find Porings.	[貝爾卡塞]\n這就是給你的作業。\n一定要對這個房間裡的波利使用施毒。\n不要跑到遠處去找波利。
+say	[Lumin]\nEummm.\nIt's sad..\nPlease accept my condolence in advance, as you can't experience envenom... hehehe...	[魯米]\n嗯……\n真令人難過……\n你沒辦法體驗施毒，先向你致哀……嘿嘿嘿……
+say	[Lumin]\nFrom now, I am going to hunt Poring..\n...Don't misunderstand me for challenging you, as such I  want to make a bet with you.	[魯米]\n從現在起，我要去打波利了……\n……別誤會我是在挑戰你，我只是想跟你打個賭。
+say	Lumin is betting win or loose.	魯米在賭輸贏。
+say	[Verkhasel]\nCome close to a poring cage and use envenom to poring.\nYou must do it only to porings in this room.	[貝爾卡塞]\n走近波利籠子，對波利使用施毒。\n只能對這個房間裡的波利使用。
+menu	I see..	我知道了……
+say	[Verkhasel]\nOK. Until you kill all the porings in the cage, attack them with venom.	[貝爾卡塞]\n好。在把籠子裡的波利全部打倒之前，都用毒攻擊牠們。
+say	[Verkhasel]\nThese are not your aptitude.\nI will cancel my assignment, and the other assignments from Mayssel to be cancelled by her.	[貝爾卡塞]\n這些不適合你。\n我會取消我的作業，梅雪給的其他作業由她來取消。
+menu	I will continue..	我會繼續……
+say	[Verkhasel]\nCancel the mission to hunt poring with envenom.	[貝爾卡塞]\n取消用施毒獵捕波利的任務。
+say	[Verkhasel]\nHave you changed your mind?\nThen, until you kill all the poring in the cage, keep attacking them with envenom.	[貝爾卡塞]\n你改變心意了嗎？\n那麼在把籠子裡的波利全部打倒之前，繼續用施毒攻擊牠們。
+say	[Verkhasel]\nNow you fully understand what skill venom is..\nAs you completed my assignment, go and check it with Mayssel.	[貝爾卡塞]\n現在你完全了解毒系技能是怎麼回事了……\n既然你完成了我的作業，就去跟梅雪確認吧。
+say	[Verkhasel]\nYou are the bung finished Mayssel's class complete.\nAny more questions, ask Mayssel.\nIt is the end of my class.	[貝爾卡塞]\n你已經上完梅雪的課了。\n還有問題就問梅雪吧。\n我的課到此結束。
+say	[Verkhasel]\nIf you become a thief, we may meet together in far future..\nIf you become an assassin.	[貝爾卡塞]\n如果你成為盜賊，很久以後我們或許會再見……\n如果你成為刺客的話。
+say	[Verkhasel]\nThere is no words to tell you guy not belonging to our academy.\nIn fact, I pulled out here unwillingly, I don't have mind to be kind of you...	[貝爾卡塞]\n對不是我們學院的傢伙，我沒什麼好說的。\n其實我是被硬拉來這裡的，沒心情對你客氣……
+say	[Mayssel]\nWait, Verkhasel.....\nDon't get even with other innocent....\nHow about helping my class for me?	[梅雪]\n等等，貝爾卡塞……\n別把氣出在無辜的人身上……\n幫我上課如何？
+say	... everyone seems tense..	……大家好像都很緊繃……
+say	[Verkhasel]\nYo~ You...\nWhat do you want to be?	[貝爾卡塞]\n喂～你……\n你想當什麼？
+menu	An Assassin!	刺客！
+menu	A Rogue!	流氓！
+say	[Lumin]\nWelcome to your joining in the way of bloody darness.\nMy comrad.	[魯米]\n歡迎你踏上血腥黑暗之路。\n我的同伴。
+say	[Verkhasel]\n..............\n(Verkhasel glancing at sky)\n...\n... Ha...!	[貝爾卡塞]\n…………\n（貝爾卡塞望向天空）\n……\n……哈……！
+say	The mood is becoming strange.	氣氛變得很奇怪。
+say	[Verkhasel]\nGo over there.	[貝爾卡塞]\n到那邊去。
+say	[Vicente]\nOh... Mr. Verkhasel...\nDon't play like this among a family.\nWhy are you dividing us into teams?	[維森特]\n喔……貝爾卡塞先生……\n自家人別這樣嘛。\n幹嘛把我們分成兩隊？
+say	[Verkhasel]\nI've never been in your family.\nOriginally, you are not a Rogue.\nYou were only a merchant.	[貝爾卡塞]\n我從來就不是你的家人。\n你本來就不是流氓，\n只不過是個商人。
+say	[Vicente]\nOh.. No.. What a dirty word.\nHave I asked you for buying something from me?	[維森特]\n喔……不……這話真難聽。\n我有叫你跟我買東西嗎？
+say	[Mayssel]\n..........You look friendly.. Two of you...	[梅雪]\n…………你們兩個……感情看起來真好……
+say	The mood has become tense.	氣氛變得很緊繃。
+say	[Verkhasel]\nYou are the guy knows everything you need.\nAre you coming to watch only? Emmm?\nWhy don't you help the juniors without watch only?	[貝爾卡塞]\n你明明什麼都懂。\n只是來看熱鬧的？嗯？\n別光看，幫幫學弟妹怎麼樣？
+say	[Lumin]\nYour eagerness and efforst to complete mission moved me to offer something.	[魯米]\n你完成任務的熱忱和努力打動了我，我想給你點東西。
+say	[Lumin]\n^4d4dff It is to hunt all 4 Porings here within 30 seconds^000000.\nIf you do, I will yield to you all the earned item in my hand.	[魯米]\n^4d4dff在30秒內打倒這裡全部4隻波利^000000。\n辦到的話，我就把手上拿到的物品全部讓給你。
+menu	If I fail?	如果失敗呢？
+say	[Lumin]\nIt is our bet. You have to give up yours as you lost.\nEmmm. As I am generous, I will receive ^4d4dff10 beginner's red potions^000000.	[魯米]\n這是我們的賭注。輸了就得交出你的東西。\n嗯，我很大方，就收下^4d4dff10瓶初心者紅色藥水^000000吧。
+menu	Give Up.	放棄。
+menu	I Accept.	我接受。
+say	[Lumin]\n.... Eh...\nCoward!	[魯米]\n……呃……\n膽小鬼！
+say	[Lumin]\n.... Good!\nNow, ^4d4dffspeak to me once you finish hunting 4 porings in 30 seconds.^000000	[魯米]\n……很好！\n那麼，^4d4dff在30秒內打倒4隻波利後再來跟我說話。^000000
+say	[Lumin]\nThe intoxicated enemies won't die only from poisoning.\nThey only come close to death.	[魯米]\n中毒的敵人光靠中毒是死不了的。\n只會瀕臨死亡而已。
+say	[Lumin]\n.. Why do Porings turn their back?	[魯米]\n……波利為什麼背對著你？
+say	[Lumin]\n... 30 seconds have passed and you have not yet hunted 4 porings.\nThen, it is not interesting.	[魯米]\n……30秒已經過了，你還沒打倒4隻波利。\n那就沒意思了。
+say	[Lumin]\nIf you don't like do it... no way.\nAs I am generous, I disregard the bet this time.	[魯米]\n不想做的話……那也沒辦法。\n我很大方，這次的賭注就不算了。
+say	[Lumin]\nYou may be too busy in^4d4dff hunting 4 porings in 30 seconds.^000000\nHey, time passes now...	[魯米]\n你大概正忙著^4d4dff在30秒內打倒4隻波利^000000吧。\n喂，時間在走喔……
+say	[Lumin]\nOh... You are very powerful!\nNow then, as agreed I will give you everything I have.	[魯米]\n喔……你好厲害！\n那麼，照約定我把身上所有東西都給你。
+say	[Lumin]\nI've had a lot of fun because of you!	[魯米]\n託你的福，我玩得很開心！
+say	[Lumin]\nRegretfully, 30 seconds has passed.	[魯米]\n很遺憾，30秒已經過了。
+say	[Lumin]\nI will give them to you anyways.\nCome on, take it.	[魯米]\n不過我還是給你吧。\n來，拿去。
+menu	Why are you treating me like this?	妳為什麼對我這麼好？
+menu	Didn't I loose?	我不是輸了嗎？
+say	[Lumin]\nYou spent time with me.\nGet it free. I stole them from Porings.	[魯米]\n你陪我打發了時間。\n免費給你。這是我從波利身上偷來的。
+say	[Lumin]\nWe may meet again.\nBecoming familiar with others is pleasrue and sad.	[魯米]\n我們也許會再見。\n跟別人變熟既開心又難過。
+say	[Lumin]\n... It may be in trouble if it dies upfront...	[魯米]\n……要是一開始就死掉，可能會有麻煩……
+say	[Lumin]\nAt last, the day comes.	[魯米]\n這一天終於來了。
+say	Lumin changing clothes piece by piece.	魯米一件一件地換衣服。
+say	[Lumin]\nI was carrying out my mission.	[魯米]\n我是在執行任務。
+menu	No need to make an excuse....	不用找藉口……
+say	[Lumin]\nAt least to you, I don't want to be a stranger.\nForget what you saw today, as I have to introduce to the way of Thief Guild as many people as possible.	[魯米]\n至少對你，我不想當陌生人。\n忘了你今天看到的吧，因為我得盡量把更多人引導到盜賊公會之路。
+say	[Alice Yisha]\nDid you ^ff0000register with the Criatura Academy^000000?\nYou can register at ^ff0000information center of Criatura Academy^000000.	[艾莉絲 伊夏]\n你^ff0000在克里圖拉學院登記^000000了嗎？\n可以到^ff0000克里圖拉學院服務中心^000000登記。
+say	[Alice Yisha]\nIt is annoying... but you need to register so you can receive ^ff0000lots of education and service of Criatura Academy^000000.	[艾莉絲 伊夏]\n雖然很麻煩……但要登記才能享受^ff0000克里圖拉學院的各種教育與服務^000000。
+say	[Alice Yisha]\noh Odin!\nNice to meet you.\nI am Alice Yisha ^ff0000in charge of Acolytes^000000.	[艾莉絲 伊夏]\n喔，奧丁啊！\n很高興認識你。\n我是^ff0000負責服事的^000000艾莉絲 伊夏。
+say	[Alice Yisha]\nWelcome~\nGlad to meet you again.	[艾莉絲 伊夏]\n歡迎～\n很高興再見到你。
+say	[Alice Yisha]\nIf you did not select Acolyte as a job, why don't you study more about it?	[艾莉絲 伊夏]\n如果你沒有選擇服事當職業，要不要多了解一下呢？
+say	[Alice Yisha]\nI guess you do not need my help any more.\nDo you have any questions about Acolytes?	[艾莉絲 伊夏]\n看來你已經不需要我的幫忙了。\n對服事有什麼問題嗎？
+say	[Alice Yisha]\nAn acolyte serves ^ff0000Odin^000000 so it can use ^ff0000Holy skills^000000 according to the will of Odin.	[艾莉絲 伊夏]\n服事侍奉^ff0000奧丁^000000，所以能依奧丁的旨意使用^ff0000神聖技能^000000。
+say	[Alice Yisha]\nMost skills are based on ^ff0000the purpose of treatment or aid^000000 so it is a very important job for ^ff0000party hunting^000000.	[艾莉絲 伊夏]\n大部分技能都是以^ff0000治療或輔助為目的^000000，所以在^ff0000組隊狩獵^000000中是非常重要的職業。
+say	[Alice Yisha]\nIt is a ^ff0000hybrid job^000000 which can change ^ff0000attack type^000000 depends on increased status, but the range of weapon is narrow because they don't use fatal killing weapons for religious reason.	[艾莉絲 伊夏]\n這是一種^ff0000混合型職業^000000，能依提升的素質改變^ff0000攻擊方式^000000。\n不過由於宗教因素不使用致命的殺傷武器，所以能用的武器範圍很窄。
+say	[Alice Yisha]\nAn acolyte is categorized as ^ff0000support type^000000 and ^ff0000physical attack type^000000.	[艾莉絲 伊夏]\n服事分為^ff0000輔助型^000000與^ff0000物理攻擊型^000000。
+menu	Support type	輔助型
+menu	Attack type	攻擊型
+say	[Alice Yisha]\n^ff0000INT^000000 is important status for ^ff0000support type Acolytes^000000.\n^ff0000INT^000000 enhances ^ff0000treatment function^000000 and increases ^ff0000SP^000000 which is necessary for using skills.\nIt also helps ^ff0000SP recovery^000000.	[艾莉絲 伊夏]\n對^ff0000輔助型服事^000000來說，^ff0000INT^000000是重要的素質。\n^ff0000INT^000000能強化^ff0000治療效果^000000，並增加使用技能所需的^ff0000SP^000000。\n也有助於^ff0000SP恢復^000000。
+say	[Alice Yisha]\nBut  aid type acolyte has a weakness point such as ^ff0000It is difficult to hunt alone^000000.\nSo it goes huning with ^ff0000party^000000 or use ^ff0000heal^000000 skill to monsters with ^ff0000fire-attribute^000000.	[艾莉絲 伊夏]\n不過輔助型服事有個弱點，就是^ff0000很難單獨狩獵^000000。\n所以會跟^ff0000隊伍^000000一起狩獵，或是對^ff0000火屬性^000000魔物使用^ff0000治癒術^000000。
+say	[Alice Yisha]\nIt is like ^ff0000heal skill with holly power is fatal to undead with fire-attribute^000000.	[艾莉絲 伊夏]\n就像是^ff0000帶有神聖力量的治癒術，對火屬性不死系魔物是致命的^000000。
+say	[Alice Yisha]\nThe important status FOR ^ff0000physical attack type^000000 acolyte is ^ff0000STR, VIT, AGI, DEX^000000.\nThe status seem to be complicated compare to support type but it is simple indeed.	[艾莉絲 伊夏]\n對^ff0000物理攻擊型^000000服事來說，重要的素質是^ff0000STR、VIT、AGI、DEX^000000。\n跟輔助型比起來看似複雜，其實很簡單。
+say	[Alice Yisha]\n^ff0000STR is the power, increases attack power, VIT is physical power, AGI is attack , speed and dodge, DEX increases hitting rate and skill casting speed.	[艾莉絲 伊夏]\n^ff0000STR是力量，能提升攻擊力；VIT是體力；AGI關係到攻擊速度與迴避；DEX能提升命中率和技能詠唱速度。
+say	[Alice Yisha]\nFor the character of ^ff0000Attack type^000000, ^ff0000DEX^000000 will be most important status...no?\nIf the attack does not hit the enemy, the attack is meaningless.\nYou may increase STR, VIT, AGI according to your style.	[艾莉絲 伊夏]\n對^ff0000攻擊型^000000角色來說，^ff0000DEX^000000應該是最重要的素質……不是嗎？\n攻擊打不中敵人就沒有意義了。\nSTR、VIT、AGI可以依自己的風格提升。
+say	[Alice Yisha]\nYou might think an Acolyte is not strong enough because it has no attack type skill, it enables use of sub essential skills which enhance the powers as much as you want. It helps your stable hunting.	[艾莉絲 伊夏]\n你也許會覺得服事沒有攻擊型技能，不夠強。\n但它能使用各種輔助技能，隨你所需強化能力，讓你狩獵更穩定。
+say	[Alice Yisha]\nAsk me anything if you have more questions.	[艾莉絲 伊夏]\n還有問題的話，儘管問我。
+say	[Alice Yisha]\nAn acolyte has lots of skills.\nAll those skills are useful.	[艾莉絲 伊夏]\n服事有很多技能。\n每一個都很實用。
+say	[Alice Yisha]\n^ff0000Heal^000000 is for the wounds, It is also used to attack undead with opposite attribute.\nIncrease the power related to ^ff0000speed^000000 and ^ff0000[Increase Agi]^000000 to increase  ^ff0000movement speed^000000\n^ff0000[Blessing]^000000 can ^ff0000enhance^000000 ^ff0000STR, INT, DEX^000000 at the same time.	[艾莉絲 伊夏]\n^ff0000治癒術^000000能治療傷口，也能用來攻擊屬性相反的不死系魔物。\n^ff0000[加速術]^000000能提升與^ff0000速度^000000相關的能力，增加^ff0000移動速度^000000。\n^ff0000[天使之賜福]^000000能同時^ff0000強化^000000^ff0000STR、INT、DEX^000000。
+say	[Alice Yisha]\n^ff0000[Teleport]^000000 is to ^ff0000move^000000 to other places.\n^ff0000[Warp Portal]^000000 can open a gate to the ^ff0000Places saved in memory^000000.\nThere are still more skills as well.	[艾莉絲 伊夏]\n^ff0000[瞬間移動]^000000能^ff0000移動^000000到其他地方。\n^ff0000[傳送之陣]^000000能開啟通往^ff0000記憶中儲存的地點^000000的傳送門。\n此外還有更多技能。
+say	[Alice Yisha]\nAsk ^ff0000if you want to experience skills of an Acolyte, ask the sister next to you^000000.\nNow I am reading an introductory skill.	[艾莉絲 伊夏]\n^ff0000想體驗服事技能的話，去問旁邊的修女^000000。\n我現在正在讀入門技能。
+say	[Alice Yisha]\noh my!\nSo.. you decided to be an Acolyte?\nOdin welcomes you.	[艾莉絲 伊夏]\n哎呀！\n所以……你決定成為服事了？\n奧丁歡迎你。
+say	[Alice Yisha]\nDo you truly wish to become a servant of God?\nLet's see whether you are ready for it or not... Hmm...	[艾莉絲 伊夏]\n你真心希望成為神的僕人嗎？\n讓我看看你準備好了沒有……嗯……
+say	[Alice Yisha]\nPlease visit ^ff0000Father Mareusis^000000 at the church in the ^ff0000northeast corner^000000 of ^ff0000Prontera.^000000\nAt ^ff0000Job Level 10^000000 you can join the ministry.	[艾莉絲 伊夏]\n請到^ff0000普隆德拉^000000^ff0000東北角^000000的教堂拜訪^ff0000馬勒西斯神父^000000。\n^ff0000職業等級10^000000就能加入神職行列。
+say	[Alice Yisha]\nOh my?! You haven't accomplished the basic practice yet?! You have long way to go! Come again after increasing your job level!	[艾莉絲 伊夏]\n哎呀？！你還沒完成基本修練？！\n你的路還很長呢！\n把職業等級練高再來吧！
+say	[Alice Yisha]\nWonderful! I'll transfer you to the local ministry at Prontera.\n^ff0000Please visit Father Mareusis at the church in the northeast corner of Prontera.^000000\nAt ^ff0000Job Level 10^000000 you can join the ministry.	[艾莉絲 伊夏]\n太好了！我會把你轉介到普隆德拉當地的教會。\n^ff0000請到普隆德拉東北角的教堂拜訪馬勒西斯神父。^000000\n^ff0000職業等級10^000000就能加入神職行列。
+menu	Go to the field south of Prontera	前往普隆德拉南方原野
+say	[Alice Yisha]\nGood, I wish you luck~\nLet's go~	[艾莉絲 伊夏]\n好，祝你好運～\n走吧～
+say	[A nun]\nWow... this academy is amazing?\nIt was not like this when I used to train in the past.	[修女]\n哇……這間學院真了不起？\n以前我在受訓的時候可不是這樣的。
+say	- You have too many items. Clear inventory and try again. -	- 你的物品太多了。請清理物品欄後再試一次。 -
+say	[A nun]\nYou can ^ff0000register^000000 at the ^ff0000information center of the Criatura Academy^000000, it will be a great help.	[修女]\n可以到^ff0000克里圖拉學院服務中心^000000^ff0000登記^000000，會有很大的幫助。
+say	[A nun]\nAhem..~\nWho are you?\nAre you interested in this ^ff0000introductory course^000000?	[修女]\n咳咳……～\n你是誰？\n你對這個^ff0000入門課程^000000有興趣嗎？
+say	[A nun]\nThis introductory manual is mysterious! It enables the ^ff0000use a couple of an Acolyte's skill^000000.\nWill you borrow it?	[修女]\n這本入門手冊很神奇喔！\n能讓你^ff0000使用幾個服事的技能^000000。\n要借嗎？
+menu	Take the Acolyte Course.	參加服事課程。
+say	[A nun]\nWell.. if you are not interested.. fine.\nmurmuring	[修女]\n嗯……沒興趣的話……也罷。\n（嘀嘀咕咕）
+say	[A nun]\nYou already have one.\nWe do not give two.	[修女]\n你已經有一本了。\n不能給你兩本。
+say	[A nun]\nThen, use it for good.\n^ff0000Equip (double click or drag to equipment window)^000000 and open the ^ff0000skill window(Alt+S)^000000 to see the skills in manual.	[修女]\n那麼，好好使用吧。\n^ff0000裝備起來（雙擊或拖到裝備視窗）^000000，再打開^ff0000技能視窗（Alt+S）^000000，就能看到手冊裡的技能。
+say	[Ninja Guide]\nI do not wish to speak to you. Leave now...	[忍者導遊]\n我不想跟你說話。快離開……
+say	[Ninja Guide]\nIf you want to be trained as a Ninja, just visit Hono O, who is at the room next to where you upgraded.	[忍者導遊]\n如果想接受忍者訓練，就去找穗乃尾，他就在你升級那個地方的隔壁房間。
+say	[Ko Ori]\nIf you want to be trained as a Ninja, just visit Hono O, who is at the room next to where you upgraded.	[小織]\n如果想接受忍者訓練，就去找穗乃尾，他就在你升級那個地方的隔壁房間。
+say	[Ko Ori]\nHow was it?\nAlthough he is very blunt, he does care very deeply about newcomers.	[小織]\n怎麼樣？\n雖然他講話很直，但其實非常關心新人。
+say	[Ninja Guide]\nI am the guide to the way of the Ninja for newcomers.	[忍者導遊]\n我是為新人指引忍者之道的導遊。
+say	[Ninja Guide]\nI am not interested in the people who are already on their path.\nTake your leave now...	[忍者導遊]\n我對已經走上自己道路的人沒興趣。\n請回吧……
+say	[Ninja Guide]\nA child cannot accept the life of the Ninja.\nIt is not easy to qualify for such a life, so do not feel sorry...	[忍者導遊]\n小孩子無法接受忍者的生活。\n要有資格過這種生活並不容易，所以別難過……
+say	[Ninja Guide]\nFirst of all, you must enroll in the Academy and visit me again.\nEverything has to follow the correct procedures and being clumsy is no excuse.	[忍者導遊]\n首先，你必須先入學再來找我。\n凡事都要照正確程序來，笨手笨腳不是藉口。
+say	[Ninja Guide]\nHmmm. So a new beginner has come eh?\nWhy are you here?	[忍者導遊]\n嗯，又來了一個新手啊？\n你為什麼來這裡？
+menu	Explanation about the Ninja.	關於忍者的說明。
+menu	I decided to be a Ninja.	我決定成為忍者。
+menu	I don't have any business here.	我在這裡沒事。
+say	[Ninja Guide]\nA beginner wishing to be a Ninja....\nAsk me what you are curious about.	[忍者導遊]\n想成為忍者的新手……\n有什麼好奇的就問我吧。
+menu	What can I do if I become a Ninja?	成為忍者後能做什麼？
+menu	What is required to become a Ninja?	成為忍者需要什麼條件？
+menu	I want to experience Ninja skills.	我想體驗忍者技能。
+menu	I don't have any worries about Ninjas.	我對忍者沒什麼疑問。
+say	[Ninja Guide]\nNinja is a profession that allows you to attack while sneaking for maximum damage.\nAs Ninja has various kinds of deception skills, which is good for soloing.	[忍者導遊]\n忍者是一種能潛行攻擊、造成最大傷害的職業。\n忍者有各種欺敵技能，很適合單獨行動。
+say	[Ninja Guide]\nNot only can you learn Ninja technique similarly as magic, you can also make direct attacks, deal critical damage or throw knives at enemies.	[忍者導遊]\n你不只能學習類似魔法的忍術，還能直接攻擊、造成爆擊傷害，或對敵人投擲飛刀。
+say	[Ninja Guide]\nBut you can't do all of these things perfectly without sufficient equipment.\nYou will take more damage than others if you are hit.	[忍者導遊]\n但如果裝備不夠，這些事都沒辦法做到完美。\n被打中的時候，你受到的傷害也會比別人多。
+say	[Ninja Guide]\nTherefore, if the person who is not completely weary of this world chooses this job, with no discretion, they will not fail.	[忍者導遊]\n因此，只要不是對這個世界完全厭倦的人，在毫無顧忌下選擇這個職業，就不會失敗。
+say	[Ninja Guide]\nNinja can be trained in a variety of courses.\nEverything has both one merit and one demerit.\nYou would better make your own decision after profound consideration.	[忍者導遊]\n忍者可以朝各種方向修練。\n每種方向都有一個優點和一個缺點。\n你最好深思熟慮後再自己做決定。
+say	[Ninja Guide]\nThere are two major status which affect the degree of damages.\nOne is ^ff0000Power^000000, the other is ^ff0000Intelligence^000000,\nPower affects the damages by^8E2323 physical attacks^000000 and^8E2323 throwing attacks^000000.\nIntelligence affects the damage by ^8E2323Ninja's skill ^000000	[忍者導遊]\n影響傷害程度的素質主要有兩項。\n一項是^ff0000力量^000000，另一項是^ff0000智力^000000。\n力量影響^8E2323物理攻擊^000000和^8E2323投擲攻擊^000000的傷害。\n智力影響^8E2323忍者技能^000000的傷害。
+say	[Ninja Guide]\nIn addition to these, you can learn\nother statuses not from the professional trainers like us\nbut from the trainers teaching the basic skills for battle.	[忍者導遊]\n除此之外的其他素質，\n不必向我們這種職業教官學，\n可以向教戰鬥基本技能的教官學。
+say	[Ninja Guide]\nFor example, to raise up the hit rate,\nWhat should you do?\nTo raise the defense, what do you wear? Etc...	[忍者導遊]\n例如，要提升命中率，\n該怎麼做？\n要提升防禦力，該穿什麼？等等……
+say	[Ninja Guide]\nYou can equip this manual to experience some skills.\nOpen up your skill window by pressing <Alt+S> and find the skills in the Misc TAB.	[忍者導遊]\n裝備這本手冊就能體驗一些技能。\n按<Alt+S>打開技能視窗，在「其他」分頁找到這些技能。
+say	[Ninja Guide]\nThe Academy has a trainer downstairs who will give you battle field training. Meet him and train your skills.	[忍者導遊]\n學院樓下有一位教官會給你實戰訓練。\n去見他，練練你的技能。
+say	[Ninja Guide]\nHe will give you some quests to complete. Use the Manual to help you in battle.	[忍者導遊]\n他會給你一些任務。\n戰鬥時就用手冊來幫忙吧。
+say	[Ninja Guide]\nMake every useful moment count.\nYou can equip this manual to experience some skills.\nOpen up your skill window by pressing <Alt+S> and find the skills in the Misc TAB.	[忍者導遊]\n把握每個有用的時刻。\n裝備這本手冊就能體驗一些技能。\n按<Alt+S>打開技能視窗，在「其他」分頁找到這些技能。
+say	[Ninja Guide]\nDo you understand everything I told you?\nThat's all... You don't have any questions?	[忍者導遊]\n我跟你說的都懂了嗎？\n就這些……你沒有問題嗎？
+say	[Ninja Guide]\nI appreciate your braveness but, first of all, you have to be familiar with the current profession.	[忍者導遊]\n我欣賞你的勇氣，但首先你得熟悉目前的職業。
+say	[Ninja Guide]\nBefore you decide to become a Ninja,\nyou need to come back after reaching the novice's job level 9. Then, I will accept you.	[忍者導遊]\n在決定成為忍者之前，\n先把初學者的職業等級練到9再回來。到時我就會接納你。
+say	[Ninja Guide]\nThis may be your last warning.\nBecoming a Ninja means leading a difficult life.	[忍者導遊]\n這可能是最後一次警告。\n成為忍者，就是要過艱辛的生活。
+say	[Ninja Guide]\nAs Ninja don't belong to a guild, it is easily obtainable to Novices.\nMake sure your decision is final!	[忍者導遊]\n忍者不屬於任何公會，所以初學者很容易就能轉職。\n確定你的決定不會再改了！
+menu	I will reconsider.	我會再考慮看看。
+menu	I already made up my mind.	我已經下定決心了。
+say	[Ninja Guide]\nWell thought actions can often bring good results.	[忍者導遊]\n深思熟慮的行動往往能帶來好結果。
+say	[Ninja Guide]\nIf you're so assertive, I have no choice but to guide you there.	[忍者導遊]\n既然你這麼堅決，我只好帶你過去了。
+say	[Ninja Guide]\nI will send you close to where you can change your job.	[忍者導遊]\n我會把你送到能轉職的地方附近。
+say	[Ninja Guide]\nI will give you a special hint.\nAmatsu town is where you are going to arrive. Find the hidden tunnel in a vacant house.	[忍者導遊]\n給你一個特別的提示。\n你要抵達的是天津。\n在一間空屋裡找出隱藏的地道。
+say	[Ninja Guide]\nThere you will meet a person who will guide you to becoming a Ninja.	[忍者導遊]\n在那裡，你會遇見引導你成為忍者的人。
+say	[Ninja Guide]\nIf you get lost in the town, well there is no way... Being ninja requires a level of observation power.	[忍者導遊]\n如果你在鎮上迷路，那也沒辦法……\n當忍者需要一定的觀察力。
+say	-Select ^ff0000Confirm^000000 to go to Amatsu.	-選擇^ff0000確認^000000前往天津。
+menu	Confirm	確認
+say	[Ninja Guide]\n............	[忍者導遊]\n…………
+say	[Ninja Guide]\n......	[忍者導遊]\n……
+say	[Ninja Guide]\nI have no words to say, if you don't have any business with me.	[忍者導遊]\n如果你找我沒事，我就沒什麼好說的了。
+say	- Cannot progress with the dialogue because you have too many items. -	- 你身上的物品太多，無法繼續對話。 -
+say	[Refinery Owner Han]\nHello? My name is Han to lead the next generation of refining culture in Rune-Midgarts.	[精煉所老闆 韓]\n你好？我叫阿韓，要帶領盧恩-米德加茲王國下一代的精煉文化。
+say	[Refinery Owner Han]\nEntering this market lately, if I don't have old customers, it is not easy to operate. So, I do the advertising by myself.	[精煉所老闆 韓]\n我最近才進入這個市場，沒有老客戶，生意不好做。\n所以我親自打廣告。
+say	[Refinery Owner Han]\nAre you interested in ^3E86C3refining^000000 to make your items strong?	[精煉所老闆 韓]\n你對讓物品變強的^3E86C3精煉^000000有興趣嗎？
+menu	I have no interest.	我沒興趣。
+menu	refining? Is it edible?	精煉？能吃嗎？
+say	[Refinery Owner Han]\nAh, I am sorry. I caught a busy man.	[精煉所老闆 韓]\n啊，抱歉，耽誤你這個大忙人了。
+say	[Refinery Owner Han]\nRefining means to strenghthen your equipments with  ^3E86C3rare metal^000000 obtainable from monsters and so on.	[精煉所老闆 韓]\n精煉就是用從魔物等處取得的^3E86C3稀有金屬^000000來強化你的裝備。
+say	[Refinery Owner Han]\nIf weapons are refined, their attacking power increases. If shields are refined, their defensive power increasesand helps to reduce pain against monster's hits on you.	[精煉所老闆 韓]\n武器精煉後攻擊力會提升。\n盾牌精煉後防禦力會提升，能減輕被魔物攻擊時的痛楚。
+say	[Refinery Owner Han]\nSo you kind of get the jist of it right?	[精煉所老闆 韓]\n所以你大概懂了吧？
+menu	Oh... refining...	喔……精煉啊……
+say	[Refinery Owner Han]\nYes, that's it. Refining is good but it can get addicting.	[精煉所老闆 韓]\n對，就是那樣。\n精煉很好，但也很容易上癮。
+say	[Refinery Owner Han]\nI don't usually do it, but will give you a special chance to experience refining.	[精煉所老闆 韓]\n我平常是不這麼做的，不過特別給你一個體驗精煉的機會。
+say	[Refinery Owner Han]\nWhatever 1st level weapon level can be used it doesn't matter! If you use the ^3E86C3refining machine Wagjak^000000 over there!!	[精煉所老闆 韓]\n只要是1級武器，什麼都可以！\n只要使用那邊的^3E86C3精煉機 瓦嘉克^000000！！
+say	[Refinery Owner Han]\n^I will give you ^FD4F02just! one refining service free of charge.^000000.	[精煉所老闆 韓]\n^我會免費為你提供^FD4F02僅僅！一次精煉服務。^000000。
+menu	Only once?	只有一次？
+say	[Refinery Owner Han]\nHey I need to make a living you know! Don't go telling everyone I'm doing this for free ok?	[精煉所老闆 韓]\n喂，我也要過活的好嗎！\n別到處跟人說我免費幫人精煉喔？
+say	[Refinery Owner Han]\nYou haven't used the refining machine Wagjak.	[精煉所老闆 韓]\n你還沒用過精煉機 瓦嘉克。
+menu	Refining Machine Wagjak	精煉機器瓦克查
+menu	Why is it called Wagjak?	為什麼叫瓦嘉克？
+menu	Anything else I should know?	還有什麼該知道的嗎？
+say	[Refinery Owner Han]\nThe refining machine Wagjak is a machine I made after 8 years of research.	[精煉所老闆 韓]\n精煉機 瓦嘉克是我花了8年研究做出來的機器。
+say	[Refinery Owner Han]\nI made it for more precious refining. It is my personal refining machine. Well, thanks to it, I have made several contracts.	[精煉所老闆 韓]\n我是為了更精密的精煉才做的，這是我個人的精煉機。\n嗯，託它的福，我談成了好幾筆合約。
+say	[Refinery Owner Han]\nThe name doesn't mean anything it's just a name. Wagjak! What a weird name right?	[精煉所老闆 韓]\n這名字沒什麼意思，就只是個名字。\n瓦嘉克！很怪的名字對吧？
+say	[Refinery Owner Han]\nAbsolutely!	[精煉所老闆 韓]\n當然有！
+say	[Refinery Owner Han]\nBut I subscribe to the idea that seeing is believing... You know what I mean? Try it out yourself instead of asking questions.	[精煉所老闆 韓]\n不過我信奉百聞不如一見……懂我意思吧？\n與其發問，不如自己試試看。
+say	[Refinery Owner Han]\nOhoh... as you don't have a service coupon.. You may have already used Wagjak...	[精煉所老闆 韓]\n喔喔……你沒有服務券……\n大概已經用過瓦嘉克了吧……
+say	[Refinery Owner Han]\nI hope you have a brief understanding of refining.	[精煉所老闆 韓]\n希望你對精煉有了大致的了解。
+say	[Refinery Owner Han]\nYes, yes, we have... Safety refining indications and refining price... such small things...	[精煉所老闆 韓]\n是是，當然有……\n安全精煉的標示和精煉價格……之類的小事……
+say	[Refinery Owner Han]\nFor an explanation ^3E86C3weapon levels^000000 & ^3E86C3safety refining^000000...	[精煉所老闆 韓]\n關於^3E86C3武器等級^000000與^3E86C3安全精煉^000000的說明……
+say	[Refinery Owner Han]\nYou can learn from ^3E86C3Mr. Taddae^000000 selling Phracon and Emveteracon	[精煉所老闆 韓]\n你可以向賣強化武器金屬的^3E86C3塔德先生^000000學習。
+say	[Refinery Owner Han]\nI recommend you visit and listen to Mr. Tadde about weapon levels and safe refining.	[精煉所老闆 韓]\n我建議你去找塔德先生，聽聽武器等級和安全精煉的事。
+say	[Refinery Owner Han]\nDid you get a good lesson? Did he explain it well enough?	[精煉所老闆 韓]\n課上得好嗎？他解釋得夠清楚嗎？
+say	[Refinery Owner Han]\nJust between us, there is a rumor that lots of employees complain about me.	[精煉所老闆 韓]\n我們私下說，有傳言說很多員工在抱怨我。
+say	[Refinery Owner Han]\nI sent you there to monitor the situation.	[精煉所老闆 韓]\n我派你過去是為了觀察狀況。
+menu	So?	所以呢？
+say	[Refinery Owner Han]\nI will adopt it in the performance rating. By the way, how was Mr. Tadde's lesson?	[精煉所老闆 韓]\n我會把它列入考績。\n對了，塔德先生的課怎麼樣？
+menu	It was excellent.	非常棒。
+menu	It was just OK.	還可以。
+menu	It was so-so.	普普通通。
+say	[Refinery Owner Han]\nHe did a good job...	[精煉所老闆 韓]\n他做得不錯……
+say	[Refinery Owner Han]\nHmm. Is that so? I see... I'll have to jot this down...	[精煉所老闆 韓]\n嗯，是嗎？我知道了……\n得把這記下來……
+say	[Refinery Owner Han]\nHmm.. It was like that... I see.	[精煉所老闆 韓]\n嗯……原來是那樣……我知道了。
+say	[Refinery Owner Han]\nNow! I'm done organizing..	[精煉所老闆 韓]\n好！我整理完了……
+say	[Refinery Owner Han]\nNext is the explanation about ^3E86C3refining effect^000000 and ^3E86C3refining price^000000.	[精煉所老闆 韓]\n接下來是關於^3E86C3精煉效果^000000和^3E86C3精煉價格^000000的說明。
+say	[Refinery Owner Han]\n^3E86C3Mr. Locas^000000 is in charge with refinement with Oridecon gemstones.	[精煉所老闆 韓]\n^3E86C3盧卡斯先生^000000負責用神之金屬原石進行精煉。
+say	[Refinery Owner Han]\nGo speak with Mr. Locas's about the refining effect and refining price.	[精煉所老闆 韓]\n去找盧卡斯先生，聽聽精煉效果和精煉價格的事。
+say	[Refinery Owner Han]\nAh!! I ask for your favor this time, either.	[精煉所老闆 韓]\n啊！！這次也拜託你了。
+say	[Refinery Owner Han]\nGo and see ^3E86C3Mr. Locas^000000 in charge with refining Oridecon stone for the refining effect and refining price.	[精煉所老闆 韓]\n去找負責用神之金屬原石精煉的^3E86C3盧卡斯先生^000000，聽聽精煉效果和精煉價格。
+menu	He was good great.	他講得非常好。
+menu	So-so..	普普通通……
+say	[Refinery Owner Han]\nMr. Locas explained it to you well.	[精煉所老闆 韓]\n盧卡斯先生跟你解釋得很清楚。
+say	[Refinery Owner Han]\nJust OK? Hmmm.	[精煉所老闆 韓]\n只是還好？嗯……
+say	[Refinery Owner Han]\nOh no.. You were not satisfied with his explanations...	[精煉所老闆 韓]\n喔不……你對他的說明不滿意啊……
+say	[Refinery Owner Han]\nI see. I will jot that down.	[精煉所老闆 韓]\n我知道了。我會記下來。
+say	[Refinery Owner Han]\nBy the way, I have finished all the explanations about refining. Any further questions?	[精煉所老闆 韓]\n對了，關於精煉的說明我都講完了。\n還有其他問題嗎？
+menu	No questions at all.	完全沒有問題。
+menu	I have some questions...	我有些問題……
+say	[Refinery Owner Han]\nI see.. But just in case...	[精煉所老闆 韓]\n我知道了……不過以防萬一……
+say	[Refinery Owner Han]\nAh, is that so? Don't worry.	[精煉所老闆 韓]\n啊，是嗎？別擔心。
+say	[Refinery Owner Han]\nIf you have any further questions, come and see me. I will give you full explanations again.	[精煉所老闆 韓]\n如果還有問題，就來找我。\n我會再完整說明一次。
+say	[Refinery Owner Han]\nAnd this is a compensation for your lesson. I hope to see you frequently in the future.	[精煉所老闆 韓]\n這是你上課的報酬。\n希望以後常常見到你。
+say	Got a lesson about the refining and Kafra storage free coupon.	上了一堂精煉課，並得到卡普拉倉庫免費券。
+say	[Refinery Owner Han]\nHow are you doing?	[精煉所老闆 韓]\n你好嗎？
+menu	Hi!!	嗨！！
+menu	How is the morale of the employees?	員工的士氣如何？
+menu	Question is....	問題是……
+say	[Refinery Owner Han]\nHow are you? Haven't seen you long time.. Please pay more frequent visits and do refining.	[精煉所老闆 韓]\n你好嗎？好久不見……\n請常來光顧、多多精煉喔。
+say	[Refinery Owner Han]\nJust as before, labor-management consensus have achieved.	[精煉所老闆 韓]\n跟之前一樣，勞資雙方已經達成共識了。
+say	[Refinery Owner Han]\nWe understand the employees' complaints and prepared the resolutions.	[精煉所老闆 韓]\n我們了解員工的不滿，也準備好了解決方案。
+say	[Refinery Owner Han]\nPerhaps from that reason, I can hear any other complaints from them.	[精煉所老闆 韓]\n或許因為這樣，我才聽得到他們其他的抱怨。
+say	[Refinery Owner Han]\nYou have a question..	[精煉所老闆 韓]\n你有問題啊……
+say	[Refinery Owner Han]\nBut I haven't told you anything in the beginning.	[精煉所老闆 韓]\n可是我一開始什麼都沒跟你說啊。
+say	[Refinery Owner Han]\nIt might be better for you to ask questions of the staff you met before.	[精煉所老闆 韓]\n你去問之前見過的員工可能比較好。
+say	[Refinery Owner Han]\nYou can ask the explanations concerning ^FD4F02weapon levels^000000 and ^FD4F02saftey refining ^000000, to ^142CEBMr. Tadde^000000, concerning ^FD4F02refining price^000000 and ^FD4F02refining effect^000000, ^142CEBto Mr. Locas^000000.	[精煉所老闆 韓]\n關於^FD4F02武器等級^000000和^FD4F02安全精煉^000000的說明可以問^142CEB塔德先生^000000，\n關於^FD4F02精煉價格^000000和^FD4F02精煉效果^000000則可以^142CEB問盧卡斯先生^000000。
+say	[Refinery Owner Han]\nHe will give you kind answers.	[精煉所老闆 韓]\n他們會親切地回答你。
+say	[Refinery Owner Han]\nSomething strange must've happened. If this continues, please contact customer service.	[精煉所老闆 韓]\n一定是發生了什麼怪事。\n如果一直這樣，請聯絡客服。
+say	[Refining Machine Wagjak]\n-Ddarritt!-\nWagjak Starting... completed..\nChecking the user.. Completed.\nSelect the refining equipment.	[精煉機器瓦克查]\n-嗶哩哩！-\n瓦嘉克啟動中……完成……\n確認使用者中……完成。\n請選擇要精煉的裝備。
+say	[Refining Machine Wagjak]\n^ff0000- Error number 000{*} -^000000\nItem is not equipped.	[精煉機器瓦克查]\n^ff0000- 錯誤代碼 000{*} -^000000\n沒有裝備物品。
+say	[Refining Machine Wagjak]\nSearching for the equipment information - completed.	[精煉機器瓦克查]\n搜尋裝備資訊——完成。
+say	[Refining Machine Wagjak]\n^FF0000- error number 4444 -^000000\nThis item cannot be refined.	[精煉機器瓦克查]\n^FF0000- 錯誤代碼 4444 -^000000\n這個物品無法精煉。
+say	[Refining Machine Wagjak]\n^FF0000- error number 1010 -^000000\nAt the current version, you can do refining up to level 10.	[精煉機器瓦克查]\n^FF0000- 錯誤代碼 1010 -^000000\n目前版本最多只能精煉到10級。
+say	[Refining Machine Wagjak]\nType : Level 1 weapon\nCharge : Phracon, 1000 zeny\nService usage coupon sensed. No charge to be requested. Will you refine?	[精煉機器瓦克查]\n類型：1級武器\n費用：強化武器金屬-級數一、1000 Zeny\n偵測到服務券，不收取費用。\n要精煉嗎？
+menu	Refine.	精煉。
+menu	Don't Refine.	不精煉。
+say	[Refining Machine Wagjak]\nCancel the refining.	[精煉機器瓦克查]\n取消精煉。
+say	[Refining Machine Wagjak]\n-Ddarritt!-\nThe user's confirmation required.\nYou are attempting unsafe refining. If refining fails, the equipment will be destroyed. Will you continue?	[精煉機器瓦克查]\n-嗶哩哩！-\n需要使用者確認。\n你正在進行非安全精煉。\n精煉失敗的話，裝備會損毀。\n要繼續嗎？
+say	[Refining Machine Wagjak]\nRefining has been cancelled as per the user's request.	[精煉機器瓦克查]\n已依使用者要求取消精煉。
+say	[Refining Machine Wagjak]\nResult : Fail\nrefining failed. The equipment was destroyed.	[精煉機器瓦克查]\n結果：失敗\n精煉失敗，裝備已損毀。
+say	[Refining Machine Wagjak]\nResult : Success\nCongratulations!! You succeeded in refining.	[精煉機器瓦克查]\n結果：成功\n恭喜！！精煉成功。
+say	[Refining Machine Wagjak]\nService usage coupon was used.	[精煉機器瓦克查]\n已使用服務券。
+say	[Refining Machine Wagjak]\nType : {*}\nCharge : {*}, {*} zeny\nAbove money will be charged. Will you refine?	[精煉機器瓦克查]\n類型：{*}\n費用：{*}、{*} Zeny\n將收取以上費用。\n要精煉嗎？
+say	[Refining Machine Wagjak]	[精煉機器瓦克查]
+say	[Refining Machine Wagjak]\n^FF0000- error number 8282 -^000000\nYou are short of refining price.	[精煉機器瓦克查]\n^FF0000- 錯誤代碼 8282 -^000000\n精煉費用不足。
+say	- As you have too many items in your inventory, Quest can't be continued -	- 你的物品欄裡物品太多，無法繼續任務 -
+say	[Tadde]\nWelcome. The owner told me to explain to you about ^3E86C3the weapon levels^000000 and ^3E86C3safety refining.^000000.	[精煉愛好者 塔德]\n歡迎。老闆要我跟你說明^3E86C3武器等級^000000和^3E86C3安全精煉。^000000。
+say	[Tadde]\nIn fact, it is better to get to know while questing yourself. But anyway if you have any questions, please ask to me.	[精煉愛好者 塔德]\n其實自己邊解任務邊摸索會比較好。\n不過總之，有問題就問我吧。
+menu	Weapon level	武器等級
+menu	Safety refining.	安全精煉
+menu	Finish the question.	結束提問。
+say	[Tadde]\nWeapons have level, whereas Armors don't. The more ^3E86C3upscaled a weapon^000000 is, the higher the weapon level is.	[精煉愛好者 塔德]\n武器有等級，防具則沒有。\n武器越^3E86C3高級^000000，武器等級就越高。
+say	[Tadde]\nThat means ^A20B09the upscaled weapons are more difficult to obtain.^000000.	[精煉愛好者 塔德]\n也就是說，^A20B09越高級的武器越難取得。^000000。
+say	[Tadde]\nConsidering the customers coming to refine, the ones for refining level 1,2 weapons are more than those for level 3,4 weapons.	[精煉愛好者 塔德]\n從來精煉的客人來看，精煉1、2級武器的人比3、4級武器的多。
+say	[Tadde]\nSafety refining differs from the levels of Armor or weapon, so basically each level has a ^3E86C3different safe upgrade level.^000000	[精煉愛好者 塔德]\n安全精煉依防具或武器的等級而不同，基本上每個等級都有^3E86C3不同的安全精煉值。^000000
+menu	Level 1 Weapon	1級武器
+menu	Level 2 Weapon	2級武器
+menu	Level 3 Weapon	3級武器
+menu	Level 4 Weapon	4級武器
+menu	Question finished	提問結束
+say	[Tadde]\nLevel 1 weapons are safe when refined up to ^A20B09+7^000000. The lower the level of weapon is, the higher the figure of the refining is possible.	[精煉愛好者 塔德]\n1級武器精煉到^A20B09+7^000000都是安全的。\n武器等級越低，能安全精煉的數值就越高。
+say	[Tadde]\nOf course, it has stronger effect than level 1 weapon.	[精煉愛好者 塔德]\n當然，它的效果比1級武器更強。
+say	[Tadde]\nLevel 2 weapons are safe when refined up to ^A20B09+6^000000, even though refining figure is lower than level 1 weapon.	[精煉愛好者 塔德]\n2級武器精煉到^A20B09+6^000000都是安全的，雖然精煉數值比1級武器低。
+say	[Tadde]\nLevel 3 weapons are safe when refined up to ^A20B09+5^000000. Simply speaking, it looks like the safety refining goes down by 1 according to each weapon level.	[精煉愛好者 塔德]\n3級武器精煉到^A20B09+5^000000都是安全的。\n簡單說，武器等級每升一級，安全精煉值就降1。
+say	[Tadde]\nThe higher the weapon is, the increasing effect of +1 becomes higher as well.	[精煉愛好者 塔德]\n武器等級越高，每+1增加的效果也越高。
+say	[Tadde]\nLevel 4 weapons are safe up to ^A20B09+4^000000. Numbers of level 4 weapons are so rare that not so many customers bring them here.	[精煉愛好者 塔德]\n4級武器精煉到^A20B09+4^000000都是安全的。\n4級武器非常稀少，拿來這裡的客人不多。
+say	[Tadde]\nAs it is one of the most luxurious weapons, the effect of refining is the strongest.	[精煉愛好者 塔德]\n因為它是最高級的武器之一，精煉的效果也最強。
+say	[Tadde]\nArmors are safe when refined up to^A20B09+4^000000, just like a level 4 weapon.	[精煉愛好者 塔德]\n防具跟4級武器一樣，精煉到^A20B09+4^000000都是安全的。
+say	[Tadde]\nAs most refiners are used to making weapons it's hard for them to safely upgrade armors.	[精煉愛好者 塔德]\n大部分精煉師都習慣處理武器，所以很難安全地精煉防具。
+say	[Tadde]\nYou look like you've had enough explanations about the safety refining.	[精煉愛好者 塔德]\n看來你對安全精煉的說明已經聽得夠多了。
+say	[Tadde]\nYour questions end. If you have more questions later, come to me any time.	[精煉愛好者 塔德]\n提問結束。\n以後還有問題，隨時來找我。
+say	[Tadde]\nWe sell metals for refining iron or steel weapons here!\nWe have ^007777Phracons^000000 for level 1 weapons, and ^007777Emveretarcons^000000 for level 2 weapons.	[精煉愛好者 塔德]\n這裡販售用來精煉鐵製或鋼製武器的金屬！\n有給1級武器用的^007777強化武器金屬-級數一^000000，\n和給2級武器用的^007777強化武器金屬-級數二^000000。
+menu	Phracon - 200 zeny.	強化武器金屬-級數一 - 200 Zeny
+menu	Emveretarcon - 1000 zeny.	強化武器金屬-級數二 - 1000 Zeny
+menu	Ask for other metals.	詢問其他金屬
+say	[Tadde]\nHow many would you like? Enter '0' if you want to end.	[精煉愛好者 塔德]\n你要幾個？輸入「0」就結束。
+say	[Tadde]\nTrade ended.	[精煉愛好者 塔德]\n交易結束。
+say	[Tadde]\nPlease reduce your quantity to 500 or less.	[精煉愛好者 塔德]\n請把數量減到500以下。
+say	[Tadde]\nOh dear...my apologies, but you don't have enough money.\nI'm sorry we can't give it to you cheaper...we're only a small business.	[精煉愛好者 塔德]\n哎呀……很抱歉，你的錢不夠。\n對不起，我們沒辦法算你更便宜……我們只是小本生意。
+say	[Tadde]\nEr...please sorts your inventory before you take these...	[精煉愛好者 塔德]\n呃……拿這些之前，請先整理一下物品欄……
+say	[Tadde]\nThis is what you wanted. Thank you very much!	[精煉愛好者 塔德]\n這是你要的東西。非常感謝！
+say	[Tadde]\nAny questions about the weapon level and safety refining?	[精煉愛好者 塔德]\n對武器等級和安全精煉有什麼問題嗎？
+say	[Tadde]\nThis is all I can explain to you.	[精煉愛好者 塔德]\n我能說明的就這些了。
+say	[Tadde]\nThe explanations about the charge and effect of the safe refining will be covered by Mr. Locas.	[精煉愛好者 塔德]\n安全精煉的費用和效果，會由盧卡斯先生來說明。
+say	- As you have too many items in your inventory, Quest can't be continued. -	- 你的物品欄裡物品太多，無法繼續任務。 -
+say	[Locas]\nYou are the one sent by the owner. What did he order me to do?	[盧卡斯]\n你就是老闆派來的人吧。他要我做什麼？
+menu	You have a lot of complaints, don't you?	你的不滿很多，對吧？
+say	[Locas]\nYes, I do. Absolutely, the owner will threaten me with his stupid performance ratings.	[盧卡斯]\n對，沒錯。\n老闆一定又會拿他那愚蠢的考績來威脅我。
+say	[Locas]\nHe isn't the man he used to be.	[盧卡斯]\n他已經不是以前那個人了。
+say	[Locas]\nHe thinks if somebody leaves, a replacement will show up immediately.	[盧卡斯]\n他以為有人走了，馬上就會有人補上。
+say	[Locas]\nAnyway, the employee should do what the owner wants him to do... Ask me your questions.	[盧卡斯]\n總之，員工就該照老闆的意思做事……\n有什麼問題就問吧。
+menu	Refining Price	精煉價格
+menu	Refining Effect	精煉效果
+menu	End the Conversation.	結束對話。
+say	[Locas]\nPerhaps the most important thing my owner thinks is this...	[盧卡斯]\n大概是我們老闆最重視的東西吧……
+say	[Locas]\nFrom the word itself, refining price is ^3E86C3the charge to refine once^000000.	[盧卡斯]\n顧名思義，精煉價格就是^3E86C3精煉一次的費用^000000。
+say	[Locas]\nBut, there are ^3E86C3differences in the essential material according the zeny and weapon level.^000000.	[盧卡斯]\n不過，^3E86C3需要的Zeny和材料會依武器等級而不同。^000000。
+menu	level 4 Weapon	4級武器
+menu	Questions Finished	提問結束
+say	[Locas]\nRefining of level 1 weapons requires ^3E86C3Phracon and 1000 zeny^000000.	[盧卡斯]\n精煉1級武器需要^3E86C3強化武器金屬-級數一和1000 Zeny^000000。
+say	[Locas]\nAs Phracon is the most popular metal, you can get it from monsters but also from Tadde at 200 zeny.	[盧卡斯]\n強化武器金屬-級數一是最常見的金屬，可以從魔物身上取得，也可以花200 Zeny向塔德買。
+say	[Locas]\nRefining level 2 weapons requires ^3E86C3Emveretarcon and 2,000 zeny^000000.	[盧卡斯]\n精煉2級武器需要^3E86C3強化武器金屬-級數二和2,000 Zeny^000000。
+say	[Locas]\nEmveretarcon is also a relatively popular metal. You can get it either from monsters or from Tadde at 1000 zeny.	[盧卡斯]\n強化武器金屬-級數二也是比較常見的金屬。\n可以從魔物身上取得，也可以花1000 Zeny向塔德買。
+say	[Locas]\nRefining of level 3 weapons requires ^3E86C3Oridecon and 10,000 zeny.^000000.	[盧卡斯]\n精煉3級武器需要^3E86C3神之金屬和10,000 Zeny。^000000。
+say	[Locas]\nOridecon is such a rare metal that I don't sell it... But,	[盧卡斯]\n神之金屬是很稀有的金屬，我這裡不賣……不過，
+say	[Locas]\nIf you have 5 Rough Oridecon obtainable from some monsters, you can refine them to make one Oridecon.	[盧卡斯]\n只要帶來5個從某些魔物身上取得的神之金屬原石，就能把它們精煉成1個神之金屬。
+say	[Locas]\nRefining level 4 weapons requires ^3E86C3Oridecon and 20,000 zeny.^000000.	[盧卡斯]\n精煉4級武器需要^3E86C3神之金屬和20,000 Zeny。^000000。
+say	[Locas]\nElunium is as rare a metal as Oridecon, like Oridecon, if you bring me 5 Rough Elunium obtainable from some monsters, I will refine them to make a Elunium for you.	[盧卡斯]\n鋁跟神之金屬一樣是稀有金屬。\n同樣地，只要帶5個從某些魔物身上取得的鋁原石來，我就幫你精煉成1個鋁。
+say	[Locas]\nRefining the Armor requires ^3E86C3Elunium and 20000 zeny.^000000.	[盧卡斯]\n精煉防具需要^3E86C3鋁和20000 Zeny。^000000。
+say	[Locas]\nYou look like you've had enough explanations about the refining prices.	[盧卡斯]\n看來你對精煉價格的說明已經聽得夠多了。
+say	[Locas]\nI think you are now knowledgeable enough about refining.	[盧卡斯]\n我想你現在對精煉已經相當了解了。
+say	[Locas]\nNow I will explain to you about ^3E86C3the effect of refining^000000.	[盧卡斯]\n接下來我來說明^3E86C3精煉的效果^000000。
+say	[Locas]\nThis time I won't give you explanations about individual items. It is better you do the physical experiences by yourself instead of verbal explanations.	[盧卡斯]\n這次我不會一個一個物品說明。\n與其聽我口頭解釋，不如你自己親身體驗。
+say	[Locas]\nAnyway, here are the explanations. From level 1 weapon,	[盧卡斯]\n總之，說明如下。從1級武器開始，
+say	[Locas]\n1 level weapon has ^A20B09the attacking power increased 2^000000 by each +1 refining. Do you understand?	[盧卡斯]\n1級武器每精煉+1，^A20B09攻擊力增加2^000000。\n懂嗎？
+menu	Well???	呃？？？
+say	[Locas]\nI thought my explanations to you were easy, but it wasn't...	[盧卡斯]\n我以為我說得很簡單，看來並不是……
+say	[Locas]\nSo, if you refine a knife with 17 attacking power and by +1, it will become 19 attacking power.. Like this.	[盧卡斯]\n所以，如果把攻擊力17的短劍精煉+1，攻擊力就會變成19……就像這樣。
+say	[Locas]\nIn fact, there is no need to talk too much here. You just experience it later.	[盧卡斯]\n其實在這裡不用講太多，你之後體驗就知道了。
+say	[Locas]\nLevel 2 weapon will add ^A20B093^000000 to the attacking power per each refining level.	[盧卡斯]\n2級武器每一級精煉，攻擊力增加^A20B093^000000。
+say	[Locas]\nLevel 3 weapon will add ^A20B095^000000 to the attacking power per each refining level.	[盧卡斯]\n3級武器每一級精煉，攻擊力增加^A20B095^000000。
+say	[Locas]\nLastly, level 4 weapon will add ^A20B097^000000 to the attacking power per each refining level.	[盧卡斯]\n最後，4級武器每一級精煉，攻擊力增加^A20B097^000000。
+say	[Locas]\nAh, I missed the Armor. The Armor can be add ^A20B091^000000 to the defense power per each refining level.	[盧卡斯]\n啊，我漏了防具。\n防具每一級精煉，防禦力增加^A20B091^000000。
+say	[Locas]\nWell, by now the explanations were only for the effect of the safe refining....	[盧卡斯]\n嗯，到目前為止說明的都只是安全精煉的效果……
+say	[Locas]\nYou would better learn yourself ^A20B09the effect of over refining^000000 regardless of potential risk.	[盧卡斯]\n不管有什麼風險，^A20B09過度精煉的效果^000000你最好自己去體會。
+say	[Locas]\nIf I tell you all the details, it is likely you start reading an epic novel of 10,000 pages, I'll tell you the ending of it.	[盧卡斯]\n要是把細節全告訴你，就像你才剛開始讀一萬頁的史詩小說，我就把結局告訴你一樣。
+say	[Locas]\nOne thing to be clear is you should be careful about destroying your equipment if you get over-eager.	[盧卡斯]\n有一點要說清楚：太過貪心的話，要小心裝備損毀。
+say	[Locas]\nSeems like, you don't have any further questions. Thank you for listening to a long story.	[盧卡斯]\n看來你沒有其他問題了。\n謝謝你聽我說了這麼久。
+say	[Locas]\nYou can say anything to my owner. The performance rating doesn't mean much to our technicians.	[盧卡斯]\n你想跟老闆說什麼都可以。\n考績對我們技術人員來說沒多大意義。
+say	[Locas]\nIf you bring me 5 Rough Oridecon or Elunium, I will immediately make them to Oridecon or Elunium.	[盧卡斯]\n只要帶5個神之金屬原石或鋁原石來，我馬上就幫你做成神之金屬或鋁。
+menu	Refining Oridecon	精煉神之金屬
+menu	Refining Elunium	精煉鋁
+menu	Other questions.	其他問題
+say	[Locas]\nWill you refine 5 Rough Oridecon to one Oridecon?	[盧卡斯]\n要把5個神之金屬原石精煉成1個神之金屬嗎？
+menu	Exchange 5 for 1	5個換1個
+menu	Exchange all.	全部兌換
+say	[Locas]\nRefined Rough Oridecon to Oridecon.	[盧卡斯]\n已將神之金屬原石精煉成神之金屬。
+say	[Locas]\nAre you kidding me?\nYou should bring me 5 Rough Oridecon to refine for one Oridecon.	[盧卡斯]\n你在開玩笑嗎？\n要帶5個神之金屬原石來，才能精煉出1個神之金屬。
+say	[Locas]\nRefined {*} Rough Oridecon into {*} Oridecon. Thank you for your business.	[盧卡斯]\n已將{*}個神之金屬原石精煉成{*}個神之金屬。\n謝謝惠顧。
+say	[Locas]\nWill you refine 5 Rough Elunium to one Elunium?	[盧卡斯]\n要把5個鋁原石精煉成1個鋁嗎？
+say	[Locas]\nRefined Rough Elunium to Elunium.	[盧卡斯]\n已將鋁原石精煉成鋁。
+say	[Locas]\nAre you kidding me?\nYou should bring me 5 Rough Elunium to refine for one Elunium.	[盧卡斯]\n你在開玩笑嗎？\n要帶5個鋁原石來，才能精煉出1個鋁。
+say	[Locas]\nRefined {*} Rough Elunium into {*} Elunium. Thank you for your business.	[盧卡斯]\n已將{*}個鋁原石精煉成{*}個鋁。\n謝謝惠顧。
+say	[Locas]\nDo you have any questions about refining?	[盧卡斯]\n對精煉有什麼問題嗎？
+say	[Locas]\nThough I can't explain a lot.... What's your question?	[盧卡斯]\n雖然我沒辦法說明太多……\n你的問題是什麼？
+menu	Refining price	精煉價格
+menu	Refining effect	精煉效果
+menu	Finish the explanation.	結束說明。
+say	[Locas]\nFrom the word itself, refining price is ^3E86C3the price for refining once^000000.	[盧卡斯]\n顧名思義，精煉價格就是^3E86C3精煉一次的價格^000000。
+say	[Locas]\nBut, there are differences in the essential material according the (zeny) and weapon level.	[盧卡斯]\n不過，需要的材料（Zeny）會依武器等級而不同。
+menu	Question Finished	提問結束
+say	[Locas]\nRefining level 2 weapons requires ^3E86C3Emveretarcon and 20,000 zeny^000000.	[盧卡斯]\n精煉2級武器需要^3E86C3強化武器金屬-級數二和20,000 Zeny^000000。
+say	[Locas]\nAs I think it would be better for you to experience the effect of refining rather than explantion, I really give you a brief explanation about it.	[盧卡斯]\n我覺得精煉的效果與其聽說明，不如親身體驗，所以只簡單說明一下。
+say	[Locas]\nLet's start from level 1 weapon.	[盧卡斯]\n從1級武器開始吧。
+say	[Locas]\nThank you for your listening to a long story. This is all I can explain you.	[盧卡斯]\n謝謝你聽我說了這麼久。\n我能說明的就這些了。
+say	[Locas]\nRegarding the levels of weapons and safety refining, consult with Mr. Tadde. He will kindly answer to you.	[盧卡斯]\n武器等級和安全精煉的事，去問塔德先生吧。\n他會親切地回答你。
+say	[Mounds]\nWelcome. Welcome to the enchant association. I am ^142CEBMounds^000000- head of Izlude branch of the Enchant association.	[蒙茲]\n歡迎，歡迎來到附魔協會。\n我是附魔協會依斯魯得島分會的會長^142CEB蒙茲^000000。
+menu	Oh... a cat can speak???	喔……貓會說話？？？
+say	[Mounds]\nHave you never seen a talking cat?	[蒙茲]\n你沒看過會說話的貓嗎？
+say	[Mounds]\nThere is an island called ^FD4F02Malangdo^000000 where only cats live and I am from there.	[蒙茲]\n有座只住著貓的島，叫做^FD4F02綿綿島^000000，我就是從那裡來的。
+say	[Mounds]\nThere are cats like me who can speak the human language very well, but some cats speaking human and cat language are a mess.	[蒙茲]\n有像我這樣人話說得很好的貓，\n也有人話和貓話混在一起亂七八糟的貓。
+say	[Mounds]\nWell, that can be checked in Malangdo later are you interested in ^FD4F02Enchantments^000000?	[蒙茲]\n嗯，那個以後到綿綿島再去確認吧。\n你對^FD4F02附魔^000000有興趣嗎？
+menu	Enchant Association?	強化協會？
+say	[Mounds]\nThe Enchant Association is the group made by those of us who can enchant.	[蒙茲]\n強化協會是我們這些會附魔的人組成的團體。
+say	[Mounds]\nThis association is composed of two divisions of ^FD4F02the socket enchant division^000000 and ^FD4F02the hidden enchant division^000000.	[蒙茲]\n這個協會由^FD4F02插槽附魔部^000000和^FD4F02隱藏附魔部^000000兩個部門組成。
+say	[Mounds]\nMaybe, are you curious about each division?	[蒙茲]\n你是不是對各個部門感到好奇？
+menu	Socket Enchant?	插槽附魔？
+menu	Hidden Enchant	隱藏附魔
+say	[Mounds]\nYou are curious about the socket enchant.. Here is the explantion.	[蒙茲]\n你對插槽附魔有興趣啊……說明如下。
+say	[Mounds]\nFrom unknown reason, There has been existing ^FD4F02card slots^000000 on the equipments obtainable from monsters.	[蒙茲]\n不知道為什麼，從魔物身上取得的裝備上一直都有^FD4F02卡片插槽^000000。
+say	[Mounds]\nPeople started to question, 'Can we make a device to insert cards to these?'	[蒙茲]\n於是人們開始思考：「能不能做出一種裝置，把卡片插進這些裝備裡？」
+say	[Mounds]\nAt last, one day a man called ^142CEBSeyablem^000000 showed up with the technology of socket enchant.	[蒙茲]\n終於有一天，一個叫^142CEB世亞布連^000000的男人帶著插槽附魔的技術出現了。
+say	[Mounds]\nNobody knew how he got the technology....	[蒙茲]\n沒人知道他是從哪裡得到這項技術的……
+say	[Mounds]\nSomeday later, a younger brother of Seyablem called ^142CEBLeyablem^000000 introduced a different device from his brother to socket enchant other equipments.	[蒙茲]\n後來，世亞布連的弟弟^142CEB雷亞布連^000000推出了跟哥哥不同的裝置，能為其他裝備進行插槽附魔。
+say	[Mounds]\nMany people using the brothers' socket enchanting services, they stole the technology	[蒙茲]\n很多人在使用這對兄弟的插槽附魔服務時，偷走了這項技術。
+menu	Ok seems simple enough...	好，看起來挺簡單的……
+say	[Mounds]\nThe brothers happened to join the enchant association. And from time to time, they teach the technology to us in Malangdo.	[蒙茲]\n這對兄弟後來加入了附魔協會。\n他們不時會在綿綿島把技術教給我們。
+say	[Mounds]\nLearning the technology diligently, some day will come when others can do socket enchants.	[蒙茲]\n只要勤奮學習這項技術，總有一天其他人也能進行插槽附魔。
+say	[Mounds]\nAh, my story went off topic.	[蒙茲]\n啊，我的話題扯遠了。
+say	[Mounds]\nWell, conclusion is this, socket enchant means to add a card socket to the common equipment being sold at any shops.	[蒙茲]\n嗯，結論就是：插槽附魔是指為商店裡賣的普通裝備加上卡片插槽。
+say	[Mounds]\nIt is called socket enchant. Are you curious about the other division?	[蒙茲]\n這就叫插槽附魔。\n你對另一個部門有興趣嗎？
+say	[Mounds]\nAh ! Are you curious about the hidden enchant?	[蒙茲]\n啊！你對隱藏附魔有興趣？
+say	[Mounds]\nOK. First, I have to let you know how the hidden enchnat skill was born.	[蒙茲]\n好。首先，我得讓你知道隱藏附魔技術是怎麼誕生的。
+say	[Mounds]\nThe original inventor was looking for a way to unlock the 4th slot of a 3 slotted weapon.	[蒙茲]\n最初的發明者原本在找方法，想解開3洞武器的第4個插槽。
+say	[Mounds]\nSo he studied the technology to make use of the remaining slot.	[蒙茲]\n所以他研究了能利用剩下那個插槽的技術。
+say	[Mounds]\nWhen the study was finally successful he taught it to his apprentices and was never heard from again.	[蒙茲]\n研究終於成功後，他把技術傳給了徒弟，之後就再也沒有他的消息了。
+say	[Mounds]\nHis technology reinforced the equipment with a gem that had special properties similar to monster cards.	[蒙茲]\n他的技術是用一種具有類似魔物卡片特殊屬性的寶石來強化裝備。
+say	[Mounds]\nThat technology has been developed and improved to make the current ^FD4F02Enchant association ^000000	[蒙茲]\n這項技術經過不斷發展改良，才有了現在的^FD4F02附魔協會^000000。
+say	[Mounds]\nBriefly speaking, to make a stronger equipment with a special enchantment is the hidden enchant.	[蒙茲]\n簡單說，用特殊的附魔讓裝備變得更強，就是隱藏附魔。
+say	[Mounds]\nAre you curious about the other division?	[蒙茲]\n你對另一個部門有興趣嗎？
+say	[Mounds]\nYou don't have any further questions.	[蒙茲]\n你沒有其他問題了。
+say	[Mounds]\nLater, if you want to experience the hidden enchant or socket enchant, I will give you a hand.	[蒙茲]\n以後如果想體驗隱藏附魔或插槽附魔，我會幫你一把。
+say	[Mounds]\nCome to me anytime.	[蒙茲]\n隨時來找我。
+say	[Mounds]\nWelcome.. Ah, we've met before right?	[蒙茲]\n歡迎……啊，我們之前見過吧？
+say	[Mounds]\nAre you coming to experience the hidden enchant or the socket enchant?	[蒙茲]\n你是來體驗隱藏附魔還是插槽附魔的？
+menu	I am just passing by.	我只是路過。
+menu	Came to experience it.	我來體驗的。
+say	[Mounds]\nYou may be on the way to Prontera. Be careful and come back.	[蒙茲]\n你大概是要去普隆德拉吧。\n路上小心，再回來喔。
+say	[Mounds]\nYou want an experience.	[蒙茲]\n你想體驗啊。
+say	[Mounds]\nThe experience course starts from the experience of the simple socket enchant.	[蒙茲]\n體驗課程從簡單的插槽附魔開始。
+say	[Mounds]\nFor this, you need material. Will you buy a cotton shirt at Izlude Armor shop?	[蒙茲]\n為此你需要材料。\n去依斯魯得島的防具店買一件棉襯衫好嗎？
+say	[Mounds]\nWhen you bring the cotton shirt, we will immediately start ^FD4F02the socket enchnat experience^000000 course.	[蒙茲]\n等你把棉襯衫帶來，我們馬上開始^FD4F02插槽附魔體驗^000000課程。
+say	[Mounds]	[蒙茲]
+say	Oh this is a socketed shirt already!	喔，這件襯衫已經有插槽了！
+say	[Mounds]\nBring us the normal shirt without holes.	[蒙茲]\n請帶沒有洞的普通襯衫來。
+say	It must be a plain cotton shirt.	必須是普通的棉襯衫。
+say	When you bring the plain cotton shirt from the Armor shop, we will start the socket enchant experience.	等你把防具店買的普通棉襯衫帶來，我們就開始插槽附魔體驗。
+say	[Mounds]\nNot like all other enchants, the socket enchant is being worked without items installed.	[蒙茲]\n跟其他附魔不同，插槽附魔是在沒有穿著裝備的狀態下進行的。
+say	[Mounds]\nThen, let's start the socket enchant.	[蒙茲]\n那麼，開始插槽附魔吧。
+say	[Mounds]\nOne!	[蒙茲]\n一！
+say	[Mounds]\nOne! Two!	[蒙茲]\n一！二！
+say	[Mounds]\nOne! Two! Three!	[蒙茲]\n一！二！三！
+say	[Mounds]\nYou have suceeded in socket enchant.	[蒙茲]\n插槽附魔成功了。
+say	[Mounds]\nHave you checked the equipment? It now has an empty slot in it.	[蒙茲]\n檢查過裝備了嗎？\n它現在多了一個空插槽。
+say	[Mounds]\nBut, like this time the success rate is not always ^FD4F02100%^000000 as you are still in the studying phase.	[蒙茲]\n不過，因為還在研究階段，成功率不會每次都像這次一樣是^FD4F02100%^000000。
+say	[Mounds]\nPlease keep in mind that there always risks of failure and if failed, the equipment will be broken.	[蒙茲]\n請記住，失敗的風險一直都在，失敗的話裝備會損毀。
+say	[Mounds]\nIf you want to know more about the socket enchant, go and consult with Leyablem or Seyablem who are working at Prontera or Payon.	[蒙茲]\n如果想進一步了解插槽附魔，就去找在普隆德拉或斐揚工作的雷亞布連或世亞布連諮詢吧。
+say	[Mounds]\nNow it's time for your experiencing the hidden enchant.	[蒙茲]\n接下來輪到你體驗隱藏附魔了。
+say	[Mounds]\nEquipped with the just socket enchanted cotton shirt, get the hidden enchant from	[蒙茲]\n穿上剛完成插槽附魔的棉襯衫，去找
+say	[Mounds]\nAlmond J, the cat in charge with the hidden enchant over there.	[蒙茲]\n那邊負責隱藏附魔的貓——阿蒙德J，進行隱藏附魔。
+say	[Mounds]\nGet the hidden enchant from Almond J with wearing the cotton shirt socket enchanted.	[蒙茲]\n穿著插槽附魔過的棉襯衫，去找阿蒙德J進行隱藏附魔。
+say	[Mounds]\nEh? You came earlier than expected? I though it might take time after listening to all the explanations.	[蒙茲]\n咦？比預期的還早回來？\n我以為你聽完所有說明會花點時間。
+menu	Explain about the situation.	說明一下狀況。
+say	[Mounds]\nKeuh~~ It happened....	[蒙茲]\n唔～～果然發生了……
+say	[Mounds]\nI should beware of you, when you were making a big noise to do the hidden enchant.	[蒙茲]\n你在那邊大吵大鬧要做隱藏附魔的時候，我就該提防你的。
+say	[Mounds]\nAnyway, I am sorry.. Though it is short, I will make the explanation for you.	[蒙茲]\n總之，很抱歉……\n雖然很簡短，我還是幫你說明一下。
+say	[Mounds]\nHave you checked the hidden enchant?	[蒙茲]\n你確認過隱藏附魔了嗎？
+menu	No. I haven't.	不，還沒有。
+say	[Mounds]\nAs you have checked it already, my explanation became easy.	[蒙茲]\n既然你已經確認過了，我說明起來就簡單多了。
+say	[Mounds]\nHmmm. Recommend you examine the condition of your cotton shirt, opening item window.	[蒙茲]\n嗯，建議你打開物品視窗，檢查一下棉襯衫的狀態。
+say	[Mounds]\nAs I explained you just before, the hidden enchant is the work to insert to weapoon or Armor a gem with a special option into the equipment.	[蒙茲]\n就像我剛才說明的，隱藏附魔是把帶有特殊效果的寶石鑲進武器或防具的工作。
+say	[Mounds]\nAs you know it, if you checked, you may notice something new was at the no. 3 and 4 slots at the bottom of item information window.	[蒙茲]\n你也知道，如果檢查過的話，應該會注意到物品資訊視窗下方的第3、第4插槽多了新東西。
+say	[Mounds]\nHidden enchant is being proceeded with the similar equipment worn as Almond J's.	[蒙茲]\n隱藏附魔要穿著類似阿蒙德J那裡的裝備來進行。
+say	[Mounds]\nOf course, there are some other places to do the hidden enchants.	[蒙茲]\n當然，也有其他地方可以做隱藏附魔。
+menu	Satisfied.	很滿意。
+menu	A little short.	有點不夠。
+say	[Mounds]\nIt is fortunate. Do you have any experience to be added? If so, please write it to me.	[蒙茲]\n那太好了。\n還有什麼想補充的體驗心得嗎？\n有的話請寫給我。
+say	[Mounds]\nExperience seems not be satisfactory with you. Can you write me what was it?	[蒙茲]\n看來這次體驗沒能讓你滿意。\n可以寫給我是哪裡不好嗎？
+say	[Mounds]\nI will refer it for planning the next experience.	[蒙茲]\n我會拿來當作下次規劃體驗的參考。
+say	[Mounds]\nThank you for your valuable advice.	[蒙茲]\n謝謝你寶貴的建議。
+say	[Mounds]\nThank you for your patience listening to my boring explanation.	[蒙茲]\n謝謝你耐心聽完我無聊的說明。
+say	[Mounds]\nThis is a small gift hoping your continuous support for our enchant association.	[蒙茲]\n這是一點小禮物，希望你繼續支持我們附魔協會。
+say	Received the explanation about the enchants, some experience and Kafra storage free coupon.	聽了附魔的說明，獲得一些經驗值與卡普拉倉庫免費券。
+say	Received the explanation and Kafra free storage coupon.	聽了說明，獲得卡普拉倉庫免費券。
+say	[Mounds]\nThen, I will see you later.	[蒙茲]\n那麼，下次見。
+say	[Mounds]\nWelcome to the enchant association. I am Mounds - head of Izlude branch of Enchant association.	[蒙茲]\n歡迎來到附魔協會。\n我是附魔協會依斯魯得島分會的會長蒙茲。
+say	[Mounds]\nEh? Your appreance is familiar. Have we met before?	[蒙茲]\n咦？你看起來很眼熟。\n我們之前見過嗎？
+say	[Mounds]\nAs I can't remember all the people I met as they are too many, strangely you have a face not to forget.	[蒙茲]\n我見過的人太多，沒辦法全部記住，但奇怪的是，你的臉讓人忘不了。
+say	[Mounds]\nPerhaps, are you here to learn about enchanting? I will kindly explain you about it.	[蒙茲]\n你是來學附魔的嗎？\n我會好好跟你說明。
+menu	Socket enchant	插槽附魔
+menu	Hidden enchant	隱藏附魔
+menu	Give regards	問候一下
+say	[Mounds]\nSocket enchant is the skill to make card slots appear in Weapon or Armor.	[蒙茲]\n插槽附魔是讓武器或防具出現卡片插槽的技術。
+say	[Mounds]\nWhen you meet the Seyablem and Leyablem brothers around the towns of Rune-Midgarts they can help you with this service.	[蒙茲]\n在盧恩-米德加茲王國各城鎮遇到世亞布連和雷亞布連兄弟的話，他們可以為你提供這項服務。
+say	[Mounds]\nIf they fail to put a new slot in your item say farewell to it...	[蒙茲]\n如果他們沒能幫你的物品加上新插槽，那就跟它說再見吧……
+say	[Mounds]\nIt's usually a good idea to have more than 1 item to add a slot to because it can fail a lot sometimes.	[蒙茲]\n要加插槽的物品，最好準備1件以上，因為有時候會失敗很多次。
+say	[Mounds]\nHidden enchant means to put enchanted gems into the hidden slots of an item.	[蒙茲]\n隱藏附魔是指把附魔寶石鑲進物品的隱藏插槽。
+say	[Mounds]\nYou have to be wearing the item that is being enchanted as it uses the wearers fortune as the success rate.	[蒙茲]\n進行附魔時必須穿著那件物品，因為成功率取決於穿戴者的運氣。
+say	[Mounds]\nMany places are providing the various hidden enchant service in different ways, if you have time, please visit one of them.	[蒙茲]\n很多地方都以各種方式提供隱藏附魔服務，有空的話不妨去看看。
+say	[Mounds]\nNews? Enchant association doesn't have a big issue going on.	[蒙茲]\n消息？附魔協會最近沒什麼大事。
+say	[Mounds]\nAh!! I remember that Almond J sent with me from Izlude branch wanted to do advertising...	[蒙茲]\n啊！！我想起來了，跟我一起從依斯魯得島分會派來的阿蒙德J說想打廣告……
+say	[Mounds]\nHe drafted the initiative for the free service of hidden enchant to the beginner's weapons. I approved it as it looked a good idea.	[蒙茲]\n他提了一個企劃，要免費為新手武器做隱藏附魔。\n我覺得是個好主意，就批准了。
+say	[Mounds]\nWhat? If you have a beginners weapon, it may not hurt to try it.	[蒙茲]\n怎麼樣？如果你有新手武器，試試看也無妨。
+say	[Mounds]\nCome to me whenever you have a question about the enchant association.	[蒙茲]\n對附魔協會有任何問題，隨時來找我。
+say	[Mounds]\nAny other questions?	[蒙茲]\n還有其他問題嗎？
+say	[Mounds]\nSomething strange must've happened. If this continues, please contact customer service.	[蒙茲]\n一定是發生了什麼怪事。\n如果一直這樣，請聯絡客服。
+say	[Almond J]\nHello, I am Almon J of the enchant association.~	[阿蒙德J]\n你好，我是附魔協會的阿蒙德J喵～
+say	[Almond J]\nIf you have anything to do with the enchant association, please consult with Mounds inside.	[阿蒙德J]\n如果有附魔協會的事，請找裡面的蒙茲諮詢。
+say	[Almond J]\nWelcome.. I have been waiting for you. Are you coming for the hidden enchant service on your cotton shirt?	[阿蒙德J]\n歡迎……我一直在等你。\n你是來為棉襯衫做隱藏附魔的嗎？
+menu	Ench? Whatis?	附……附什麼？
+say	[Almond J]\nEummm?	[阿蒙德J]\n嗯？
+say	[Almond J]\nWhat happened?	[阿蒙德J]\n怎麼了？
+say	[Almond J]\nOh... finally you came...	[阿蒙德J]\n喔……你終於來了……
+say	[Almond J]\nHas your ^142cebCotton Shirt[1]^000000 been equipped? Shall we start now? Ready?	[阿蒙德J]\n你的^142ceb棉襯衫[1]^000000穿上了嗎？\n我們現在開始吧？準備好了嗎？
+menu	You look excited.	你看起來很興奮。
+say	[Almond J]\nHeh... is that so? Frankly, it is my first time... I am really excited.	[阿蒙德J]\n嘿……是嗎？\n老實說，這是我第一次……我真的好興奮。
+say	[Almond J]\nAre you ready? Yes? Do it now. Now!!	[阿蒙德J]\n準備好了嗎？好了？那就現在。快點！！
+menu	Hidden enchant start!!	隱藏附魔開始！！
+menu	Wait for a while.	等一下。
+say	[Almond J]\nHeh? Eh? Hik?! Come here quick.	[阿蒙德J]\n嘿？咦？嗝？！快過來。
+say	[Almond J]\nPlease come back after you have equipped the Cotton Shirt.	[阿蒙德J]\n請穿上棉襯衫再回來。
+say	[Almond J]\nHing, it is not a normal Cotton Shirt.	[阿蒙德J]\n哼，這不是普通的棉襯衫。
+say	[Almond J]\nNow!! Start the first hidden enchant!! Start!!!!!	[阿蒙德J]\n現在！！開始第一次隱藏附魔！！開始！！！！！
+say	[Almond J]\nZzazanzn!! Completed!!	[阿蒙德J]\n鏘鏘鏘！！完成了！！
+menu	Wow, that was quick.	哇，好快。
+say	[Almond J]\nHow about it? Don't you think the hidden enchant is great? Any chance to do another hidden enchant?	[阿蒙德J]\n怎麼樣？不覺得隱藏附魔很棒嗎？\n有沒有機會再做一次隱藏附魔？
+say	[Almond J]\nIt's fun. I want to do it again. Hey, another trial Ok? Aaaaa!!! I want to do the hidden enchant again.	[阿蒙德J]\n好好玩，我還想再做。\n欸，再試一次好不好？\n啊啊啊啊！！！我還想再做隱藏附魔。
+say	Gradually you are getting into your own world. You better go back to Mounds.	他漸漸沉浸在自己的世界裡了。\n你最好回去找蒙茲。
+say	[Almond J]\nHeh heh... how are you? I am doing a ^142CEBservice of free hidden enchant for the beginner's weapon to advertise the enchant association.^000000.	[阿蒙德J]\n嘿嘿……你好嗎？\n我正在進行^142CEB新手武器免費隱藏附魔服務，幫附魔協會打廣告。^000000。
+say	[Almond J]\nSomething strange must've happened. If this continues, please contact customer service.	[阿蒙德J]\n一定是發生了什麼怪事。\n如果一直這樣，請聯絡客服。
+say	[Almond J]\nAs you are still a beginner, you don't have a very, very, very functional jewelry, but soon you will have.	[阿蒙德J]\n你還是新手，所以還沒有非常、非常、非常實用的寶石，不過很快就會有了。
+say	[Almond J]\nHow about it? Will you try the hidden enchant for the beginner's weapon free of charge?	[阿蒙德J]\n怎麼樣？要不要免費試試新手武器的隱藏附魔？
+menu	What weapons are you enchanting?	你們幫哪些武器附魔？
+say	[Almond J]\nAh!! Weapons? Hehehe.. I didn't explain it to you enough.	[阿蒙德J]\n啊！！武器？嘿嘿嘿……我沒跟你說清楚。
+say	[Almond J]\nThe weapon to be serviced with the free hidden enchant has the ^FD4F02Novice^000000 name in front of the weapon.	[阿蒙德J]\n可以接受免費隱藏附魔服務的，是名稱前面有^FD4F02新手^000000字樣的武器。
+say	[Almond J]\n^FD4F02For Novices-\nCutter, Mace, Rod, Axe, Etc.	[阿蒙德J]\n^FD4F02新手專用的——\n卡特短劍、鐵錘、手杖、斧頭等等。
+say	[Almond J]\nYe?!?!?!?!?!\nWhere are you going? You should do the hidden enchant before going.	[阿蒙德J]\n咦？！？！？！？！？！\n你要去哪裡？走之前先做隱藏附魔啊。
+say	[Almond J]\nHehehe... hidden enchant makes me excited. But you should come back with your weapon armed.	[阿蒙德J]\n嘿嘿嘿……隱藏附魔讓我好興奮。\n不過你得裝備好武器再回來。
+say	[Almond J]	[阿蒙德J]
+say	It is!! ^142cebthe Novice Knife^000000.	是！！^142ceb新手專用短劍^000000。
+say	[Almond J]\nBut this weapon might be strange to add a hidden enchant? Sorry.	[阿蒙德J]\n不過這把武器做隱藏附魔可能有點奇怪？抱歉。
+say	It is!! The ^142ceb{*}^000000.	是！！^142ceb{*}^000000。
+say	Ehee.. It is not a Novice Weapon. Leaving this expensive weapon to us and if broken... I'm not taking that chance.	咿嘿……這不是新手武器。\n把這麼貴的武器交給我們，萬一壞了……我可不想冒這個險。
+say	[Almond J]\nIt is a good weapon Then!! Let's start the hidden enchant!!	[阿蒙德J]\n是把好武器呢！那麼！！開始隱藏附魔吧！！
+say	[Almond J]\nZzazanzn!! Completed!!\nAs I'm too excited, I can't check the options. Please check it yourself.	[阿蒙德J]\n鏘鏘鏘！！完成了！！\n我太興奮了，沒辦法確認效果。\n請你自己檢查一下。
+say	[Repair Man]\nRepairing broken equipment!! If you have broken equipment, bring it to me anytime.	[修理工]\n修理損壞的裝備！！\n有損壞的裝備，隨時拿來給我。
+menu	Repair it.	請幫我修理。
+menu	Nothing to be repaired now.	現在沒有要修理的。
+menu	What is repairing?	修理是什麼？
+say	[Repair Man]\nYou must treat your equipment carefully... as you don't have anything to be repaired.	[修理工]\n你一定很愛惜裝備吧……\n居然沒有東西要修。
+say	[Repair Man]\nHmmm... let's see... oh.. hmm...	[修理工]\n嗯……我看看……喔……嗯……
+say	[Repair Man]\n------------------------\nDamaged Equipment Estimate\nDamaged Equipment: ^FF0000{*}^000000\nFee: ^0000FF{*} Zeny^000000\n------------------------\nWould you like to proceed with the repair?	[修理工]\n------------------------\n損壞裝備估價單\n損壞裝備：^FF0000{*}^000000\n費用：^0000FF{*} Zeny^000000\n------------------------\n要進行修理嗎？
+say	[Repair Man]\nWell, I don't care. After all, it's not my equipment. However, leaving equipment unchecked is not a wise choice.	[修理工]\n嗯，我是無所謂啦，反正又不是我的裝備。\n不過放著裝備不管可不是明智的選擇。
+say	[Repair Man]\nThe repair cost is 5000 Zeny per damaged equipment. You do not have enough money.	[修理工]\n每件損壞裝備的修理費是5000 Zeny。\n你的錢不夠。
+say	[Repair Man]\nThe repair has been completed. Be sure to take good care of your equipment.	[修理工]\n修理完成了。\n一定要好好愛惜你的裝備。
+say	[Repair Man]\nIf you don't have any equipment to be repaired, you may not have something to talk with me about.	[修理工]\n如果你沒有要修理的裝備，大概也沒什麼事要找我吧。
+say	[Repair Man]\nA specific skill or boss monster could break your equipment frequently.	[修理工]\n某些特定技能或頭目魔物常常會弄壞你的裝備。
+say	[Repair Man]\nThis doesn't mean that your equipment is gone forever like what happens during refining.	[修理工]\n不過這不像精煉失敗那樣，裝備就永遠沒了。
+say	[Repair Man]\nWhen your item breaks this way, they won't perform normally...	[修理工]\n物品這樣損壞的時候，就無法正常發揮效果……
+say	[Repair Man]\nIn this case, bring it to me, and I will repair it back to new at the cost of 5000 zeny for each equipment.	[修理工]\n這種時候就拿來給我，每件裝備5000 Zeny，我幫你修得跟新的一樣。
+say	[Training Instructor]\nThe training grounds have been revised.\nI will send you to Izlude.	[訓練教官]\n訓練場已經改版了。\n我會送你到依斯魯得島。

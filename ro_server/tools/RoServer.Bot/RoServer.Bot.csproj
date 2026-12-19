@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ApplicationIcon>ro_bot.ico</ApplicationIcon>
+    <AssemblyName>ro_bot</AssemblyName>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Protocol/RoServer.Protocol.csproj" />
+    <ProjectReference Include="../RoServer.Tooling/RoServer.Tooling.csproj" />
+  </ItemGroup>
+</Project>

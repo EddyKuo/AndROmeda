@@ -1,0 +1,18 @@
+# ro_server's own items (docs/2-dev/22-server/227-csharp-server-prd.md §3.2 #30). rAthena's db/item_db.yml
+# imports db/import/item_db.yml last; ro_server reads this file in its place, so an entry here adds
+# an item or changes one of rAthena's (same Id). Format: upstream/rathena/doc/yaml/db/item_db.yml.
+#
+# 990001: the gift of the sample content NPC (src/RoServer.Content/Npcs/PronteraGreeter.cs).
+# The client has no name or sprite for it (twRO's itemInfo does not list it).
+Header:
+  Type: ITEM_DB
+  Version: 3
+
+Body:
+  - Id: 990001
+    AegisName: Content_Welcome_Apple
+    Name: Welcome Apple
+    Type: Healing
+    Weight: 20
+    Script: |
+      itemheal rand(16,22),0;

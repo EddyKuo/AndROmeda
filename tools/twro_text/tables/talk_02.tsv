@@ -1,0 +1,741 @@
+# twro-text-all: npctalk / unittalk / mapannounce / announce / areaannounce / dispbottom / message / showscript / waitingroom text (tools/twro_text_prepare.py)
+# source: upstream/rathena/npc/guild/agit_main.txt
+# source: upstream/rathena/npc/guild2/agit_main_se.txt
+# source: upstream/rathena/npc/jobs/2-1/assassin.txt
+# source: upstream/rathena/npc/jobs/2-1/blacksmith.txt
+# source: upstream/rathena/npc/jobs/2-1/hunter.txt
+# source: upstream/rathena/npc/jobs/2-1/wizard.txt
+# source: upstream/rathena/npc/jobs/2-2/dancer.txt
+# source: upstream/rathena/npc/jobs/2-2/monk.txt
+# source: upstream/rathena/npc/jobs/2-2/rogue.txt
+# source: upstream/rathena/npc/jobs/2-2/sage.txt
+# source: upstream/rathena/npc/quests/kiel_hyre_quest.txt
+# source: upstream/rathena/npc/quests/okolnir.txt
+# source: upstream/rathena/npc/quests/quests_13_1.txt
+# source: upstream/rathena/npc/quests/quests_13_2.txt
+# source: upstream/rathena/npc/quests/quests_airship.txt
+# source: upstream/rathena/npc/quests/quests_amatsu.txt
+# source: upstream/rathena/npc/quests/quests_ein.txt
+# source: upstream/rathena/npc/quests/quests_hugel.txt
+# source: upstream/rathena/npc/quests/quests_juperos.txt
+# source: upstream/rathena/npc/quests/quests_lighthalzen.txt
+# source: upstream/rathena/npc/quests/quests_louyang.txt
+# source: upstream/rathena/npc/quests/quests_morocc.txt
+# source: upstream/rathena/npc/quests/quests_moscovia.txt
+# source: upstream/rathena/npc/quests/quests_nameless.txt
+# source: upstream/rathena/npc/quests/quests_rachel.txt
+# source: upstream/rathena/npc/quests/quests_veins.txt
+# source: upstream/rathena/npc/quests/seals/brisingamen_seal.txt
+# source: upstream/rathena/npc/quests/seals/god_weapon_creation.txt
+# source: upstream/rathena/npc/quests/seals/megingard_seal.txt
+# source: upstream/rathena/npc/quests/seals/mjolnir_seal.txt
+# source: upstream/rathena/npc/quests/seals/sleipnir_seal.txt
+# source: upstream/rathena/npc/quests/skills/rogue_skills.txt
+# source: upstream/rathena/npc/quests/thana_quest.txt
+# source: upstream/rathena/npc/quests/the_sign_quest.txt
+# source: upstream/rathena/npc/re/cities/izlude.txt
+# source: upstream/rathena/npc/re/instances/AirshipAssault.txt
+# source: upstream/rathena/npc/re/instances/BakonawaLake.txt
+# source: upstream/rathena/npc/re/instances/BangungotHospital.txt
+# source: upstream/rathena/npc/re/instances/BuwayaCave.txt
+# source: upstream/rathena/npc/re/instances/CentralLaboratory.txt
+talk	Piamette mumblings : ..There were six birds, Teo. But one is....	匹阿漫特喃喃自語：……原本有六隻鳥，提歐。可是有一隻……
+talk	Piamette mumblings : ...Shh.. Teo. The birds have returned..Are they birds that ran away before...? Or breakers who disguises themselves as good adventurers?	匹阿漫特喃喃自語：……噓，提歐。鳥兒們回來了……是以前逃走的鳥嗎……？還是假扮成善良冒險家的破壞者？
+talk	Piamette mumblings : Ha! They are caged in.	匹阿漫特喃喃自語：哈！被關進籠子裡了。
+talk	Piamette : Teo, Catch the birds! Put the cage away from here!	匹阿漫特：提歐，快抓住那些鳥！把籠子從這裡拿走！
+talk	Piamette : Silly birds! Silly Teo! Why can't you put away the cage at once?!	匹阿漫特：笨鳥！笨提歐！為什麼不能馬上把籠子拿走？！
+talk	Piamette : All of them are caught!	匹阿漫特：全部都抓到了！
+talk	Piamette : Let's call out the keeper of the key not to let the birds go far away.	匹阿漫特：叫鑰匙守護者出來吧，別讓鳥兒們跑遠了。
+talk	Piamette : The keeper of the key is protecting my cage.	匹阿漫特：鑰匙守護者正在守護我的籠子。
+talk	Piamette : Whooping fun times are back! Now, Go! I'll get back to!!	匹阿漫特：歡樂的時光回來了！好，去吧！我要回去了！！
+talk	Piamette : All the keeper of keys are dead now? Who freed my birds? Teo, who did it?	匹阿漫特：鑰匙守護者全都死光了？是誰放走了我的鳥？提歐，是誰幹的？
+talk	Piamette : I'm pissed off now!	匹阿漫特：我現在超火大！
+talk	Piamette has been released, so the warp gate toward the South is working now.	匹阿漫特已經被解放，通往南方的傳送門現在可以使用了。
+talk	Wish Maiden: Did you have a good time with Piamette?	祈願女神：你和匹阿漫特玩得開心嗎？
+talk	Wish Maiden: But it's the end. There will be summoned monsters coming soon...	祈願女神：不過到此為止了。召喚出來的魔物馬上就要出現了……
+talk	Wish Maiden: So come here to me safely...	祈願女神：所以，請平安地來到我這裡……
+talk	The Western magic formation is working to summon Guard of Shadow.	西方的魔法陣正在運作，即將召喚皮影魔。
+talk	The Eastern magic formation is working to summon Bloody Hunter.	東方的魔法陣正在運作，即將召喚彩色皮影魔。
+talk	The Northern magic formation is working to summon Keeper of the Temple.	北方的魔法陣正在運作，即將召喚庭園監視者。
+talk	Wish Maiden : You guys reached here.. Are your guardians dead...?	祈願女神：你們來到了這裡……你們的守護者已經死了嗎……？
+talk	Wish Maiden : I sincerely welcome all your best efforts!	祈願女神：我由衷歡迎你們所付出的一切努力！
+talk	Wish Maiden : ..Good, you deserve the Goddess' shine.	祈願女神：……很好，你們配得上女神的光輝。
+talk	[{*}], of guild [{*}] has brought a {*} into this world.	[{*}]（[{*}] 公會）將 {*} 帶到了這個世界上。
+talk	Wish Maiden : ... Okolnir will soon disappear... I will send you back to where you originally came from.	祈願女神：……奧克尼勒即將消失……我會把你們送回原本來的地方。
+talk	The 3rd Seal of [Brisingamen] has appeared.	[女神頸鍊] 的第 3 道封印出現了。
+talk	Four seals have been released at the same time with the seal of [Brisingamen].	[女神頸鍊] 的封印解除的同時，四道封印也一併解除了。
+talk	The 3rd seal of [Brisingamen] has been released.	[女神頸鍊] 的第 3 道封印已經被解除。
+talk	Lowen's spirit is beginning to weaken...	羅溫的靈魂開始衰弱了……
+talk	Your presense in her past can't be maintained for much longer...	你們存在於她過去的時間，已經無法再維持太久了……
+talk	Lowen's spirit can't keep you in the past any longer.	羅溫的靈魂已經無法再把你們留在過去了。
+talk	D...Doppelganger!!!	死……死靈！！！
+talk	Everyone, stay calm! Get into your positions!	大家保持冷靜！各就各位！
+talk	Mwahaha! Mortals are such fools...	哇哈哈！凡人真是愚蠢……
+talk	What happened?! L-Lowen's gone!!	發生什麼事了？！羅……羅溫不見了！！
+talk	If you wish, continue your battle. I promise you the winner will become an Einherjar...	你們若願意，就繼續戰鬥吧。我保證，勝者將成為英靈戰士……
+talk	Grer: Hurry and show that I can trust you!	葛雷樂：快點讓我看到我可以信任你們！
+talk	Grer: Grrr, I won't wait much longer!	葛雷樂：吼……我不會再等太久了！
+talk	Grer: Farewell, human!	葛雷樂：再會了，人類！
+talk	Laboratory Entrance	研究所入口
+talk	[Brisingamen] has come into the hands of [{*}], master of the [{*}] guild.	[女神頸鍊] 已落入 [{*}] 手中（[{*}] 公會會長）。
+talk	[Megingjard] the godly item has been given to [{*}], the master of the guild [{*}].	神器 [雷神腰帶] 已授予 [{*}]（[{*}] 公會會長）。
+talk	[Sleipnir] the godly item has been given to [{*}], the master of the guild [{*}].	神器 [史雷普尼爾之靴] 已授予 [{*}]（[{*}] 公會會長）。
+talk	[Mjolnir] has been bestowed to [{*}], the master of the [{*}] guild.	[雷神之錘] 已授予 [{*}]（[{*}] 公會會長）。
+talk	Remember that you only have 10 minutes for this! Hurry up!	記住，你們只有 10 分鐘！快點！
+talk	You're too slow! I'm going to give another human a chance! Next!	你們太慢了！我要把機會給別的人類！下一位！
+talk	The 2nd seal of [Megingjard] has appeared.	[雷神腰帶] 的第 2 道封印出現了。
+talk	Four seals have been released at the same time with the seal of [Megingjard].	[雷神腰帶] 的封印解除的同時，四道封印也一併解除了。
+talk	The 2nd seal of [Megingjard] has been released.	[雷神腰帶] 的第 2 道封印已經被解除。
+talk	The 4th seal of [Mjolnir] has appeared.	[雷神之錘] 的第 4 道封印出現了。
+talk	Four seals have been released at the same time with the seal of [Mjolnir].	[雷神之錘] 的封印解除的同時，四道封印也一併解除了。
+talk	The 4th seal of [Mjolnir] has been released.	[雷神之錘] 的第 4 道封印已經被解除。
+talk	The 1st seal of [Sleipnir] has appeared.	[史雷普尼爾之靴] 的第 1 道封印出現了。
+talk	our seals have been released at the same time with the seal of [Sleipnir].	[史雷普尼爾之靴] 的封印解除的同時，四道封印也一併解除了。
+talk	The 1st seal of [Sleipnir] has been released.	[史雷普尼爾之靴] 的第 1 道封印已經被解除。
+talk	*Jeeeezzzgggg~ Geezzz~ Grrrr~ Clank~*	*嘰——嘶嘶～嘎嘎～咯咯咯～喀啷～*
+talk	*Gzzzz~ Gzzzz~*	*嘶嘶嘶～嘶嘶嘶～*
+talk	Beeeeeeeeeeeeep~	嗶————————～
+talk	1 second remaining until detonation	距離引爆還剩 1 秒
+talk	2 seconds remaining until detonation	距離引爆還剩 2 秒
+talk	3 seconds remaining until detonation	距離引爆還剩 3 秒
+talk	4 seconds remaining until detonation	距離引爆還剩 4 秒
+talk	5 seconds remaining until detonation	距離引爆還剩 5 秒
+talk	10 seconds remaining until detonation	距離引爆還剩 10 秒
+talk	20 seconds remaining until detonation	距離引爆還剩 20 秒
+talk	30 seconds remaining until detonation	距離引爆還剩 30 秒
+talk	1 minute remaining until detonation.	距離引爆還剩 1 分鐘。
+talk	2 minutes remaining until detonation.	距離引爆還剩 2 分鐘。
+talk	3 minutes remaining until detonation.	距離引爆還剩 3 分鐘。
+talk	Head of the Alliance: I command that all soldiers attack the adventurers around here for 15 minutes. This is an order!	聯盟首領：我命令所有士兵，在 15 分鐘內攻擊這附近的冒險家。這是命令！
+talk	Head of the Alliance: All alliance members. All of you should stop your attacks and return to work. That's all.	聯盟首領：所有聯盟成員聽令，全都停止攻擊，回去工作。就這樣。
+talk	Breeder Taab: Attention adventurers in the camp! I'm recruiting 5 part-timers for my breeding farm. Only the first to arrive here will be hired!	飼養員塔佛：營地裡的冒險家請注意！我的飼養場要招募 5 名打工人員，只錄取最先到的人！
+talk	Breeder Taab: I'm looking for a part-timer who can work for my breeding farm. If you're interested, please visit me at the farm.	飼養員塔佛：我正在找可以到我的飼養場工作的打工人員。有興趣的話，請到飼養場來找我。
+talk	Breeder Taab: The recruitment for my breeding farm has ended. I'll see you next time. Thanks!	飼養員塔佛：我的飼養場招募已經結束了。下次見，謝謝！
+talk	Breeder Taab: Argh! My Tatacho ran away!	飼養員塔佛：啊！我的塔塔丘跑掉了！
+talk	Breeder Taab: Argh! My Hillsrion ran away!	飼養員塔佛：啊！我的三角幼獅獸跑掉了！
+talk	Breeder Taab: Argh! My Cornus ran away!	飼養員塔佛：啊！我的獨角飛馬跑掉了！
+talk	Breeder Taab: I've captured an escaped creature safely. Sorry for yelling so loud.	飼養員塔佛：我已經平安抓回逃走的生物了。剛剛大吼大叫，不好意思。
+talk	{*} has caught a Messy File!!	{*} 釣到了凌亂的卷宗！！
+talk	{*} has caught a Gift Box!!	{*} 釣到了禮物箱！！
+talk	{*} has caught an Old Blue Box!!	{*} 釣到了神秘箱子！！
+talk	{*} has caught an Old Purple Box!!	{*} 釣到了神秘紫箱！！
+talk	You will now enter the Master Zone, Area 1.	你即將進入主人區域第 1 區。
+talk	The security magic in the Master Zone, Area 1 is deactivated.	主人區域第 1 區的警備魔法已解除。
+talk	The security magic Master Zone, Area 1 is now activated.	主人區域第 1 區的警備魔法已啟動。
+talk	Master Zone 2 is now under surveillance.	主人區域第 2 區現在處於監視之中。
+talk	The magic shield of Master Zone 2 has been reset.	主人區域第 2 區的魔法護盾已重新設定。
+talk	Master Zone 2 has been released from surveillance.	主人區域第 2 區已解除監視。
+talk	...Hey-!!... Where are you?!!.... Hey-!	……喂——！！……你在哪裡？！！……喂——！
+talk	...Isn't this voice...? ...Kidd?	……這個聲音……？……奇德？
+talk	Female Voice: Checkmate! You can't run away any longer!	女聲：將軍！你再也逃不掉了！
+talk	Male Voice: *Giggle Giggle* If you thought I was alone, you're mistaken! Argh!	男聲：*嘻嘻嘻* 你以為我只有一個人嗎？你想錯了！啊！
+talk	Rin: When.. When did you...!?!	霖：什……什麼時候……你……！？！
+talk	Rayan: Follow me as soon as you take care of her. Our next meeting place is the usual place. I'm leaving.	雷伊安：解決她之後馬上跟上來。下次碰面的地點還是老地方。我先走了。
+talk	...Hey!... Where are you?!... Where did you go?!!!	……喂！……你在哪裡？！……你跑去哪了？！！！
+talk	{*} has caught a Loose File.	{*} 釣到了凌亂的卷宗。
+talk	{*} has caught a Gift Box.	{*} 釣到了禮物箱。
+talk	{*} has caught an Old Blue Box.	{*} 釣到了神秘箱子。
+talk	{*} has caught an Old Purple Box.	{*} 釣到了神秘紫箱。
+talk	Captain: Attention, all passengers.	船長：各位乘客請注意。
+talk	Captain: We are being approached by a group of unidentified creatures.	船長：有一群不明生物正在接近我們。
+talk	Captain: All passengers on deck, please find shelter inside the ship!	船長：甲板上的乘客請立刻到船艙內避難！
+talk	Attendant: Captain Tarlock, we're in trouble! The monsters are heading to the propellers!	服務員：裴陸船長，不好了！魔物們正朝著螺旋槳過去！
+talk	Captain Tarlock: What?! I've got to stop them!	裴陸船長：什麼？！我得阻止牠們！
+talk	Captain Tarlock: You ugly, godforsaken creatures... Get off my ship!	裴陸船長：你們這些醜陋又該死的東西……給我離開我的船！
+talk	*Kzzz...Drrrr...Boom! CRASH!*	*嘰嘰……轟轟轟……砰！轟隆！*
+talk	Engineer: Oh no! We've got a problem with the Number One Rear Engine!	輪機師：糟了！一號後引擎出問題了！
+talk	Pilot: Hurry! Get the women, old people and children somewhere safe first! Hurry!	舵手：快！先讓婦女、老人和小孩到安全的地方！快！
+talk	Captain Tarlock: You dirty monsters are dealing with this ship's captain...	裴陸船長：你們這些髒東西，面對的是這艘船的船長……
+talk	Captain Tarlock: I'll protect this ship and my crew with my life!	裴陸船長：我會用生命保護這艘船和我的船員！
+talk	Captain Tarlock: Here goes! Special Exodus Joker XIII Doom Rifle!	裴陸船長：來吧！特製出埃及小丑十三世末日步槍！
+talk	*Bang! Bang Bang! Bang Bang! Bang Bang Bang!*	*砰！砰砰！砰砰！砰砰砰！*
+talk	Captain Tarlock: Filthy animals! Stop ruining my ship!	裴陸船長：骯髒的畜生！別再破壞我的船了！
+talk	*Boom! Boom Boom! Boom Boom! Boom!*	*轟！轟轟！轟轟！轟！*
+talk	Captain Tarlock: There's... Too many to handle!	裴陸船長：數量……太多了，應付不來！
+talk	Pilot: Captain, sir, the situation is getting critical!	舵手：船長，情況越來越危急了！
+talk	Captain Tarlock: We'll need all the help we can get!	裴陸船長：我們需要所有人的幫忙！
+talk	Captain Tarlock: All hands and any passenger who can fight! We've got to drive away these monsters!	裴陸船長：全體船員，還有所有能戰鬥的乘客！我們要把這些魔物趕走！
+talk	Monster threat eliminated. The Airship is now returning to normal operation.	魔物的威脅已經解除。飛空艇即將恢復正常運行。
+talk	Waiting Exhibit.	展示品等候室
+talk	I...I will be baaaack~~~~!!!	我……我還會回來的啦～～～！！！
+talk	!!IT'S A RAID!!!! RUN!!	！！有人突襲啦！！！！快跑！！
+talk	 Ow, Ouch!!! 	哎、哎喲！！！
+talk	 But I didn't even do anything Baaad~!!	可是我什麼壞事都沒做啊～！！
+talk	 I'm sorry~~ Waaaaah~~ 	對不起～～哇啊啊啊～～
+talk	 I will be baaaack~~~~!!!	我還會回來的啦～～～！！！
+talk	!! IT'S A RAID!!!! RUN!!	！！有人突襲啦！！！！快跑！！
+talk	 But I didn't even do anything Baaaaad~!	可是我什麼壞事都沒做啊～！
+talk	 I'm sorry~~! Waaaaah~~ 	對不起～～！哇啊啊啊～～
+talk	 Augh!! I, I made mistake...!	啊！！我、我犯了錯……！
+talk	 Ugh...How could I lose?!... 	唔……我怎麼會輸？！……
+talk	 Mommmmy~~!!!	媽媽～～～！！！
+talk	 The Timer has been activated. You have 6 minutes. Annihilate the monsters in time! 	計時器已啟動。你們有 6 分鐘。請在時間內殲滅魔物！
+talk	 3 minutes left. 	剩下 3 分鐘。
+talk	 1 minute left. 	剩下 1 分鐘。
+talk	Beep- Beep- Beep- Time over.	嗶——嗶——嗶——時間到。
+talk	This is a state of emercency! Harmful smog is reaching high levels of saturation. Residents of Einbroch must find shelter immediately.	現在進入緊急狀態！有害煙霧的濃度已達到高標。艾音布羅克的居民請立即前往避難！
+talk	Emergency status is now cancelled. Air pollution levels are now within the safety zone.	緊急狀態已解除。空氣污染程度已回到安全範圍。
+talk	Intruder alert! Protect the research documents!	有入侵者！保護研究文件！
+talk	Intruder alert! Intruder alert!	有入侵者！有入侵者！
+talk	Beep------------------ 	嗶——————
+talk	Who are you to come here?	你是誰？竟敢來到這裡？
+talk	Have you come seeking Juperos?! It no longer exists...	你是來尋找優配擂斯的嗎？！它已經不存在了……
+talk	Have you come to see me? Fine! Find me first!	你是來見我的嗎？好！那就先找到我吧！
+talk	Vroom! Vroom!	轟隆！轟隆！
+talk	Attention, visitors.	各位訪客請注意。
+talk	You are allowed to enter the next zone for a short period of time. Please use the portal in the center of the map.	你們可以在短時間內進入下一個區域。請使用地圖中央的傳送門。
+talk	Attention, visitors. The gate to the next zone will close shortly.	各位訪客請注意。通往下一個區域的大門即將關閉。
+talk	1 minute remaining until Gate Closure. 	距離大門關閉還剩 1 分鐘。
+talk	The gate is being closed...	大門正在關閉……
+talk	 Switches will reactivate shortly.	開關即將重新啟動。
+talk	Those of you who have come here...	來到這裡的各位……
+talk	I do not intend to stop you.	我並不打算阻止你。
+talk	But I assume you are prepared for a few obstacles...	不過，我想你已經做好面對一些障礙的準備了……
+talk	After all, you are venturing through a forbidden area!	畢竟，你正在闖入禁區！
+talk	Do you realize this is a hallucination?	你知道這是幻覺嗎？
+talk	How about now?	那現在呢？
+talk	Let me see...	讓我瞧瞧……
+talk	Just how strong you are!	看看你到底有多強！
+talk	Bwahaha! You're only good at running away!	哇哈哈！你就只會逃跑！
+talk	Zzzzt. Zzzzt..... 	滋滋——滋滋——……
+talk	Come on, come on!	來啊，來啊！
+talk	Yes. Run... Right into my hands!	沒錯，跑吧……直接跑進我的手心！
+talk	You will know, once you defeat all of my minions!	等你打倒我所有的手下，你就會明白！
+talk	I can't believe how cowardly you really are...	真不敢相信你竟然這麼膽小……
+talk	I was the head of this underground laboratory.	我曾是這座地下研究所的負責人。
+talk	But that was a long time ago, back when I was merely a human.	不過那是很久以前的事了，當時我還只是個凡人。
+talk	I was called Vesper Newton. Hahah, they called me a mad man back then.	我叫做貝思波．牛頓。哈哈哈，當年他們都叫我瘋子。
+talk	...Not yet.	……還沒。
+talk	Not yet!	還沒！
+talk	These security systems...	這些警備系統……
+talk	They're not really for protection.	並不是真的用來防護的。
+talk	It's sort of just a hobby to pass the time...	算是打發時間的嗜好吧……
+talk	Being immortal, I have a lot of time on my hands...	身為不死之身，我有的是時間……
+talk	Zzzzt...Zzzzt....	滋滋——滋滋——……
+talk	Why have you come?	你為什麼要來？
+talk	Were you hoping to find something wonderful? Something miraculous?	你是希望找到什麼美好的東西嗎？奇蹟之類的？
+talk	You're wrong! Welcome to Hell!	你錯了！歡迎來到地獄！
+talk	Do you still have your courage? Come. Prove it.	你還有勇氣嗎？來吧，證明給我看。
+talk	I've been waiting for someone strong enough to compete with me.	我一直在等一個強到足以和我較量的人。
+talk	If you hear this, I wish you will be the one...	如果你聽得到這段話，我希望那個人就是你……
+talk	Perhaps, a mere shadow of my former self...	或許，只剩下昔日的一抹殘影……
+talk	Is somewhere down here, wandering...	就在這下面的某處徘徊著……
+talk	I can never rest in peace...	我永遠無法安息……
+talk	I'll wait forever or until someone can put me out of my misery...	我會永遠等下去，或是等到有人能讓我解脫為止……
+talk	I will be waiting for you!	我會在這裡等你！
+talk	It's funny... Isn't it?	很可笑……不是嗎？
+talk	My descendents...	我的子孫們……
+talk	Do you want to know why this city was buried beneath the earth...?	你想知道這座城市為什麼被埋在地底下嗎……？
+talk	If so, follow my voice...	想知道的話，就跟著我的聲音走……
+talk	I shall let you see for yourself what you desire to know...	我會讓你親眼看見你想知道的事……
+talk	Overcome all the hallucinations.	克服所有的幻覺。
+talk	Open your eyes and see past all of the lies.	睜開你的雙眼，看穿所有的謊言。
+talk	I can only maintain this vision for you for 20 minutes.	這個幻象，我只能為你維持 20 分鐘。
+talk	Look! And remember!	看吧！然後記住！
+talk	It is disappointing to see that you are too weak to even defeat a hallucination...	真讓人失望，你竟然弱到連一個幻覺都打不倒……
+talk	Those of you who have defeated the hallucination, step forward.	打倒幻覺的人，請上前來。
+talk	In the end, you can't even overcome your inner fear...	到頭來，你連自己內心的恐懼都克服不了……
+talk	You have never encountered your inner fears, have you?	你從來沒有面對過自己內心的恐懼，對吧？
+talk	Did you expect this would be the end of the hallucination?	你以為幻覺到這裡就結束了嗎？
+talk	What if the voice you're hearing is also a hallucination?	如果你聽到的這個聲音也是幻覺呢？
+talk	What if you're just dreaming all of this?	如果你只是在做夢呢？
+talk	What if the existence of this city is a lie?	如果這座城市的存在是個謊言呢？
+talk	Are you even real?	你真的存在嗎？
+talk	I admire your patience.	我佩服你的耐心。
+talk	Let's see if everything you have experienced	來看看你所經歷的一切，
+talk	were traps for intruders...	是否都是給入侵者設下的陷阱……
+talk	This city was not	這座城市並不像
+talk	as magnificient as you thought.	你想像的那麼壯麗。
+talk	This is a place where all the fears of humans flourish.	這裡是人類所有恐懼滋長的地方。
+talk	Yes. Nobody leaves alive!	沒錯。沒有人能活著離開！
+talk	What do you see?	你看到了什麼？
+talk	Are your eyes actually seeing something?	你的眼睛真的看見了什麼嗎？
+talk	Or do you just believe you are seeing?	還是你只是相信自己看見了？
+talk	Do not forget. That which limits you is nothing but yourself.	不要忘記，限制你的，不過就是你自己。
+talk	Nothing is what you fear and you have nothing to fear...	你所恐懼的什麼都不是，你也沒有什麼好怕的……
+talk	I am not going to tell you anything.	我什麼都不會告訴你。
+talk	My city, my people are now but a memory.	我的城市、我的子民，如今都只剩下回憶。
+talk	Everything was a mistake. We were not supposed to be here.	一切都是個錯誤。我們不該來到這裡。
+talk	Is this a place where humans are forbidden?	這裡是禁止人類踏入的地方嗎？
+talk	You want to know, don't you? Go ahead... Go deeper.	你想知道，對吧？去吧……再往深處走。
+talk	It's not real anyway. All of it's safe, it can't hurt you...	反正都不是真的。一切都很安全，傷不了你……
+talk	Attention, citizens. Our security has been breached and the city is in Gangster Alert status. Please find shelter immediately!	市民請注意。本市的警備已被突破，目前進入幫派警戒狀態。請立即前往避難！
+talk	Attention, citizens. Our law enforcement department has successfully contained the situation. Alert status has been canceled.	市民請注意。本市執法部門已成功控制情勢，警戒狀態已解除。
+talk	'{*}' shouts : {*}	「{*}」大喊：{*}
+talk	Satan Morocc: I'm very impressed by you weaklings.	魔王夢羅克：你們這些弱者，還真讓我刮目相看。
+talk	Satan Morocc: You may as well deal with all your regrets now. I shall snuff out your life soon!	魔王夢羅克：趁現在把你們的悔恨都了結吧！我很快就會讓你們的生命熄滅！
+talk	Satan Morocc: It's only a matter of time until I get you, you worthless insects. Just a little while longer...	魔王夢羅克：我抓到你們只是時間問題，你們這些一文不值的蟲子。再等一下下……
+talk	I'll let live just a little longer. You'll never find me through this time-space gap!	我再讓你們多活一會兒。你們絕對找不到穿過這道時空縫隙的我！
+talk	You weaklings can't even scratch me!	你們這些弱者連我一根寒毛都碰不到！
+talk	I don't have time for this! Go away!	我沒空陪你們玩！滾開！
+talk	Koshei, the Immortal : Keeeek, you, cursed human.. I'll never give up!!! We'll see who's smiling in the end!!!	不死之神科雪伊：嘎嘎嘎，你這該死的人類……我絕不會放棄！！！看最後是誰在笑！！！
+talk	Koshei, the Immortal : I will kill all who disturb me!! Cry in terror weak humans!!!	不死之神科雪伊：我要殺光所有打擾我的人！！給我嚇得大哭吧，弱小的人類！！！
+talk	Koshei, the Immortal : You worms, you mere monsters... I will curse all who are in my way!!	不死之神科雪伊：你們這些蟲子，區區魔物……我要詛咒所有擋我路的人！！
+talk	Koshei, the Immortal : Mankind! Cry in terror!! Hahahahahahahhahahah!!!	不死之神科雪伊：人類！嚇得大哭吧！！哈哈哈哈哈哈哈哈！！！
+talk	Marozka's Guard : Invader! Search the whole cave!!	馬羅茲卡的守衛：有入侵者！搜遍整個洞窟！！
+talk	Mazroka : You are truly brave. When you get the cookies and apples, come to see me.	馬羅茲卡：你真勇敢。等你拿到餅乾和蘋果，再來找我。
+talk	Pope: Citizens of Arunafeltz. High Priests and Priestesses.	教皇：阿盧納貝茲的子民們，大神官們。
+talk	Pope: I appreciate you all for coming to the Sky Garden as I've asked.	教皇：感謝各位依我的要求來到空中庭園。
+talk	Pope: As the chosen vessel of Goddess Freya, I hereby announce the words I received from her yesterday.	教皇：身為女神菲依雅所選定的容器，我在此宣布昨日從她那裡領受的話語。
+talk	Pope: I have observed all that is happening in Arunafeltz.	教皇：我已經看見阿盧納貝茲所發生的一切。
+talk	Pope: I am aware of the factioning between the High Priests, their selfish fighting, their failure to achieve solidarity.	教皇：我知道大神官們之間分裂成派系，只顧著自私的爭鬥，無法團結一致。
+talk	Pope: However, I did not intervene for the sake of those that still pray for peace in Arunafeltz.	教皇：然而，為了那些仍在祈求阿盧納貝茲和平的人，我沒有出手干預。
+talk	Pope: High Priest Zhed and High Priestess Niren, both of you must do your best to assist my vessel until the day of my arrival.	教皇：傑德大神官與尼樂研大神官，兩位須竭盡全力輔佐我的容器，直到我降臨之日。
+talk	Pope: As for the other high priests, you have forgotten your duty to serve me, to enlighten my followers with my teachings. For pursuing your selfish desires, you will be all under Zhed and Niren's command.	教皇：至於其他的大神官，你們忘了侍奉我、以我的教誨啟迪信徒的職責。因為追求私慾，你們全部都將受傑德與尼樂研的指揮。
+talk	Pope: My followers in Arunafeltz, keep your faith in me, and keep your country strong.	教皇：阿盧納貝茲的信徒們，請對我保持信仰，守護你們國家的強盛。
+talk	Pope: Then, paradise will surely be yours.	教皇：如此一來，樂園必將屬於你們。
+talk	Citizens: Hail Freya! Hail to the Pope!	民眾：菲依雅萬歲！教皇萬歲！
+talk	Catfoii: Err? I heard something, meow! We must be under attack, meow!	凱特佛伊：呃？我聽到什麼聲音了，喵！我們一定是被攻擊了，喵！
+talk	Louis: Hey, Martha! Are you the one who just got in?	路易：喂，瑪莎！剛進來的是妳嗎？
+talk	Martha: Louis, are you blind? I've been next to you this whole time! We'd better hide first.	瑪莎：路易，你瞎了嗎？我一直都站在你旁邊啊！我們最好先躲起來。
+talk	Louis: We have an intruder! Hey, Catfoii, what happened? Did you leave the entrance open?	路易：有入侵者！喂，凱特佛伊，怎麼回事？是你沒關入口嗎？
+talk	Catfoii: No, impossible, meow~! I have a photographic memory!	凱特佛伊：不，不可能，喵～！我可是有過目不忘的本事！
+talk	Martha: Shut up, both of you! I don't know who you are, but you must have a lot of guts to mess with the Z Gang!	瑪莎：你們兩個都閉嘴！我不知道你是誰，不過敢來招惹 Z 團，膽子可真不小！
+talk	Louis: Catfoii, summon the soldiers! This is an emergency! Stop the intruder!	路易：凱特佛伊，召集士兵！這是緊急狀況！阻止入侵者！
+talk	Catfoii: I haven't seen how strong they are, but... Meowkay. Guys, go out and fight!	凱特佛伊：我不知道他們有多強，不過……喵～好。大家，出去戰鬥吧！
+talk	Go away, you animals! I'll burn you to death once I get free!	走開，你們這些畜生！等我脫困，就把你們燒死！
+talk	Hello? Can anyone hear me? I'm... I'm kind of stuck!	喂？有人聽得到嗎？我……我好像卡住了！
+talk	Please! I can't move! Hello? I think I might need help!	拜託！我動不了！喂？我可能需要幫忙！
+talk	Someone has put out Thor's flames... Infidel!	有人熄滅了索爾的火焰……異教徒！
+talk	I, Ktullanux, must protect and preserve Thor's fierce flames...	我，水晶龍，必須守護並保存索爾的猛烈火焰……
+talk	As the master of this cave, I vow vengeance!	身為這座洞窟的主人，我發誓要報仇！
+talk	Only a human would be so foolhardy....	只有人類才會這麼魯莽……
+talk	Your curiosity will cost you, human.	你的好奇心會讓你付出代價，人類。
+talk	Prepare yourself for a freezing realm of pain which you cannot possibly imagine!	準備好迎接你無法想像的、冰凍的痛苦世界吧！
+talk	Oh, Odin! Please protect this place from Thor's fierce fire!	喔，奧丁啊！請保護這個地方，不受索爾猛烈火焰的侵襲！
+talk	Pzzzzz...Pzzzz...	嘶嘶嘶嘶……嘶嘶嘶……
+talk	Guard Karlum: Lamir! It's Karlum! Your love is here!	守衛卡爾姆：拉米爾！我是卡爾姆！妳的愛人來了！
+talk	Lamir: Karlum? What are you doing here?	拉米爾：卡爾姆？你在這裡做什麼？
+talk	Guard Karlum: Lamir, you can stop pretending now. I've come to realize that your coldness masks your love~	守衛卡爾姆：拉米爾，妳不用再假裝了。我已經明白，妳的冷淡是在掩飾妳的愛～
+talk	Lamir: What are you talking about? Sorry, Karlum, but I don't have any special feelings for you.	拉米爾：你在說什麼？抱歉，卡爾姆，我對你沒有任何特別的感覺。
+talk	Guard Karlum: I know, it's embarrassing to confess your true feelings~	守衛卡爾姆：我知道，要說出真心話是很難為情的～
+talk	Guard Karlum: However, I can't deny that your shyness is breaking my heart.	守衛卡爾姆：不過，我不能否認，妳的害羞讓我心都碎了。
+talk	Lamir: Karlum, when will you realize that I haven't, and won't ever fall in love with you?	拉米爾：卡爾姆，你什麼時候才會明白，我沒有、也永遠不會愛上你？
+talk	Guard Karlum: .............	守衛卡爾姆：…………
+talk	Guard Karlum: Wha--? But I thought...? Huh, sorry. I should get going...	守衛卡爾姆：什、什麼？可是我以為……？咦，抱歉。我該走了……
+talk	Guard Krodger: Phew~, now I'm done cleaning up this mess.	守衛克羅傑：呼～，總算把這團亂清理完了。
+talk	The golden magic power has released part of the seal.	金色的魔力解除了一部分封印。
+talk	The green magic power has released part of the seal.	綠色的魔力解除了一部分封印。
+talk	The blue magic power has released part of the seal.	藍色的魔力解除了一部分封印。
+talk	The red magic power has released part of the seal.	紅色的魔力解除了一部分封印。
+talk	The Black Charm Stone's magic power has released the final seal.	黑色魔法石的魔力解除了最後的封印。
+talk	Thanatos : RAWWWWWWWWWWWWWWWWR!	達納托斯：吼啊啊啊啊啊啊啊啊啊啊！
+talk	Thanatos : ... crashed... broken... spread... and come back as tears...	達納托斯：……墜落了……破碎了……散落四方……化為淚水回來……
+talk	Thanatos : I live again to fulfill my ambition!	達納托斯：我為了實現野心而再次復活！
+talk	Thanatos : ... gives off a strong bloody scent... soaked in sorrow...	達納托斯：……散發出濃烈的血腥味……浸滿了悲傷……
+talk	Thanatos : I will remove all people who invade this continent again!	達納托斯：我要再次剷除所有入侵這塊大陸的人！
+talk	Thanatos : Come, be the first to fall before my might!	達納托斯：來吧，成為第一個倒在我力量之下的人！
+talk	RAWWWWWWWWWWR........ This can't be.........................	吼啊啊啊啊啊啊……這不可能……………………
+talk	Warning!!	警告！！
+talk	The seal will re-activate in 30 seconds.	封印將在 30 秒後重新啟動。
+talk	20 seconds left...	剩下 20 秒……
+talk	10 seconds left...	剩下 10 秒……
+talk	5 seconds.	5 秒。
+talk	4 seconds.	4 秒。
+talk	3 seconds.	3 秒。
+talk	2 seconds.	2 秒。
+talk	DANCE~ DANCE~	跳舞～跳舞～
+talk	The test will be begin shortly. Please do your best~	測驗即將開始。請盡力表現～
+talk	 UP LEFT	左上
+talk	 DOWN RIGHT	右下
+talk	 DOWN LEFT & UP RIGHT	左下、右上
+talk	 DOWN LEFT & UP RIGHT & UP LEFT & STAY CENTER	左下、右上、左上、停在中央
+talk	 DOWN LEFT & DOWN RIGHT & DOWN LEFT	左下、右下、左下
+talk	 DOWN RIGHT & CENTER & DOWN RIGHT	右下、中央、右下
+talk	 DOWN LEFT & UP LEFT & UP RIGHT & DOWN RIGHT & CENTER	左下、左上、右上、右下、中央
+talk	 DOWN LEFT & UP RIGHT & UP LEFT & DOWN RIGHT	左下、右上、左上、右下
+talk	 UP RIGHT & DOWN RIGHT & UP RIGHT & DOWN RIGHT	右上、右下、右上、右下
+talk	 UP LEFT & UP RIGHT & CENTER & UP RIGHT & DOWN LEFT & DOWN RIGHT	左上、右上、中央、右上、左下、右下
+talk	Well done.	做得好。
+talk	The portal to Geffenia is now closed.	通往葛帔尼亞的傳送門已經關閉。
+talk	With a flash of light from Geffen Fountain, the door to Geffenia has opened.	隨著吉芬噴水池閃出一道光芒，通往葛帔尼亞的大門開啟了。
+talk	The emperium has been destroyed.	華麗金屬已被摧毀。
+talk	The [{*}] castle has been conquered by the [{*}] guild.	[{*}] 城已被 [{*}] 公會占領。
+talk	Guild Base [{*}] has been abandoned.	公會據點 [{*}] 已被放棄。
+talk	The [{*}] guild conquered the [{*} {*}] stronghold of {*}!	[{*}] 公會攻下了 [{*} {*}] 要塞（{*}）！
+talk	The emperium has been shattered!	華麗金屬已被粉碎！
+talk	Rebuild this stronghold's Guardian Stones and Fortress Gates to secure your guild's new aquisition!	重建這座要塞的守護石與要塞城門，以鞏固公會新得到的領地！
+talk	Both Guardian Stones have been erected, bolstering this stronghold's defenses!	兩顆守護石都已立起，要塞的防禦得到強化！
+talk	The {*} has been repaired successfully.	{*} 已修復完成。
+talk	The {*} Fortress Gate has been reconstructed!	{*} 要塞城門已重建完成！
+talk	The {*} Guardian has been summoned from the Gate House.	{*} 守衛已從城門管理室被召喚出來。
+talk	All of the Guardian Stones have been destroyed!	所有的守護石都已被摧毀！
+talk	The {*} Guardian Stone has been destroyed!	{*} 守護石已被摧毀！
+talk	The {*} Fortress Gate is destroyed.	{*} 要塞城門已被摧毀。
+talk	Standby Room	等候室
+talk	You seem to be doing quite well. Keep it up!	你做得相當不錯。繼續保持！
+talk	Okay, you're doing good! Hang in there, you're almost there!	好，你做得很好！再撐一下，快到了！
+talk	{*}! You made a mistake! I'm bringing you back!	{*}！你犯錯了！我要送你回去！
+talk	 Okay, let the test begin!	好，測驗開始！
+talk	As you've been told before, find and only kill monsters named 'Job change target!'	如同先前所說，只能找出並擊殺名為「轉職目標！」的魔物。
+talk	The purpose of this test is to examine your ability to quickly distinguish enemies from other people!	這個測驗的目的，是檢驗你能否迅速分辨敵人與其他人！
+talk	You will have 3 minutes for the test! We will inform you of every minute passed.	測驗時間為 3 分鐘！每過一分鐘會通知你。
+talk	Ok, now you've got exactly 3 minutes. Move! Move!	好，現在你剛好有 3 分鐘。動作快！動作快！
+talk	2 minutes left. As I've told you, get the 'Job change target' monsters!	剩下 2 分鐘。我說過了，要擊殺「轉職目標」魔物！
+talk	1 minute left.	剩下 1 分鐘。
+talk	5 seconds left...	剩下 5 秒……
+talk	4 seconds left...	剩下 4 秒……
+talk	3 seconds left...	剩下 3 秒……
+talk	2 seconds left...	剩下 2 秒……
+talk	1 second left.	剩下 1 秒。
+talk	Well, good job... If you wanted to waste your time. You'll have to try again!	嗯，幹得好……如果你是想浪費時間的話。你得再試一次！
+talk	{*}, you're trapped. You will be sent back.	{*}，你中陷阱了。你會被送回去。
+talk	The door to the next room, at coordinates 87 137, has opened.	通往下一個房間、位於座標 87 137 的門已經開啟。
+talk	Hey, what the hell was that?! I told you: No killing monsters!	喂，剛剛那是怎麼回事？！我說過了，不准殺魔物！
+talk	I'm bringing you back... *Sigh...*	我要送你回去……*嘆氣*
+talk	{*} got scared and quit the test...Who's Next?!	{*} 嚇得放棄了測驗……下一位是誰？！
+talk	{*} has entered 'Guildmaster's room.'	{*} 進入了「公會會長的房間」。
+talk	...Next volunteer, please come in.	……下一位志願者，請進來。
+talk	Those involved with the testing of {*}, please gather before me.	與 {*} 的測驗有關的人員，請到我面前集合。
+talk	Hey, {*}, thank you so much for the delivery~	喂，{*}，真的很謝謝你幫我送來～
+talk	Thanks for delivering, {*}~!	謝謝你幫我送來，{*}～！
+talk	{*}... Thank you for the delivery.	{*}……謝謝你幫我送來。
+talk	Thanks, {*}, you really delivered. Everytime I look at this, I love it even more~	謝謝你，{*}，你真的幫了大忙。每次看到這個，我就更喜歡了～
+talk	Thanks, {*}, for the delivery. You saved my life...	謝謝你幫我送來，{*}。你救了我一命……
+talk	{*} has resigned. Next person, please enter.	{*} 已經放棄。下一位，請進。
+talk	Waiting Room	等候室
+talk	Okay, good job... Now, find the switch in the center of the map!! Be careful of the traps!!	好，幹得好……現在，去找地圖中央的開關！！小心陷阱！！
+talk	Okay~ You're almost there!!	好～快到了！！
+talk	{*}!! You made a mistake...Please try again.	{*}！！你犯錯了……請再試一次。
+talk	The test shall now begin.	測驗現在開始。
+talk	As mentioned before, only hunt the monsters labeled 'Job change monster'.	如同先前所說，只能狩獵標示為「轉職用魔物」的魔物。
+talk	***** Be careful of the traps when hunting. *****	***** 狩獵時請小心陷阱。 *****
+talk	Once you hunt 4 'Job change monster' the switch in the center will begin to operate.	只要狩獵 4 隻「轉職用魔物」，中央的開關就會開始運作。
+talk	When you activate the escape switch, exit the testing area through the warp portal in the 12 o'clock direction.	啟動逃脫開關後，請從 12 點鐘方向的傳送門離開測驗區域。
+talk	Everything must be completed within 3 minutes.	所有事情都必須在 3 分鐘內完成。
+talk	You will have 3 minutes from now on. You will be notified after each minute passes.	從現在起你有 3 分鐘。每過一分鐘會通知你。
+talk	 ****** 3 minutes remaining. ****** 	****** 剩下 3 分鐘。 ******
+talk	 ****** 2 minutes remaining. ****** 	****** 剩下 2 分鐘。 ******
+talk	 ****** 1 minute remaining. ****** 	****** 剩下 1 分鐘。 ******
+talk	 ****** 30 seconds remaining. ****** 	****** 剩下 30 秒。 ******
+talk	 Test ends in 5 seconds...	測驗將在 5 秒後結束……
+talk	 Test ends in 4 seconds...	測驗將在 4 秒後結束……
+talk	 Test ends in 3 seconds...	測驗將在 3 秒後結束……
+talk	 Test ends in 2 seconds...	測驗將在 2 秒後結束……
+talk	 Test ends in 1 second.	測驗將在 1 秒後結束。
+talk	 Time's up. Please try again.	時間到。請再試一次。
+talk	 !! Escape Warp Portal activation complete. !! 	！！逃脫傳送門已啟動完成。！！
+talk	 !! Operation has been cancelled. !! 	！！操作已取消。！！
+talk	 !! Cancellation warp activating... !! 	！！取消傳送啟動中……！！
+talk	{*}, you have fallen into a trap. You will be returned to the starting point.	{*}，你掉進陷阱了。你會被送回起點。
+talk	{*}, yes you! Go back and start over!	{*}，就是你！回去重新開始！
+talk	{*} has failed!...well...you will if you don't start over...	{*} 失敗了！……嗯……如果你不重來的話，就會失敗……
+talk	{*}, has failed me! Go back to where you started!	{*}，你讓我失望了！回到你出發的地方！
+talk	{*}, you have blundered into a trap. I'm sorry, but for now, YOU LOSE.	{*}，你誤闖了陷阱。很抱歉，現在，你輸了。
+talk	{*}, what are you doing!? Go back and do it again!	{*}，你在做什麼！？回去重做！
+talk	{*}, come on! You can do better than this!! Try again!	{*}，加油啦！你可以做得更好的！！再試一次！
+talk	{*}, has fallen into a trap...again. But don't worry, you're getting better.	{*} 又掉進陷阱了……不過別擔心，你有進步了。
+talk	{*}, fail, fail, fail... Go back to where you started!	{*}，失敗、失敗、再失敗……回到你出發的地方！
+talk	{*}... aww~ Try again! You can do it!	{*}……唉～再試一次！你可以的！
+talk	{*}, @#$%#^!@ and you wanna be a what? Hunter? Get back there!	{*}，@#$%#^!@，你還想當什麼？獵人？回去重來！
+talk	{*} was defeated by the forces of evil. Don't give up, hero!	{*} 被邪惡勢力擊敗了。別放棄，英雄！
+talk	I put a spell on you {*} and now you're mine! Go start over now.	我對你下了咒語，{*}，現在你是我的了！現在回去重新開始。
+talk	{*}. G'day mate, welcome to the land down under. As a present, I'll send you to the starting point...	{*}。嗨，老兄，歡迎來到南半球。送你一份禮物，我把你送回起點……
+talk	That's my nest {*}! dont step there, squawk~ Start over.	那是我的巢，{*}！不要踩在那裡，嘎～重新開始。
+talk	{*}, another archer down. 3 more to go!	{*}，又一個弓箭手倒下了。還剩 3 個！
+talk	{*}, have you got what it takes? Then try again.	{*}，你有那個本事嗎？那就再試一次。
+talk	Alas, {*}, you have fallen prey to the most feared of traps. The dreaded stink bomb! Run run run awaaaaaay!	哎呀，{*}，你中了最可怕的陷阱。可怕的臭氣彈！快跑快跑快逃啊！
+talk	{*} had too much prune juice to drink today. Back to the starting point~	{*} 今天梅子汁喝太多了。回到起點～
+talk	No.... {*}, you have fallen into a trap. You will be returned to the starting point.	不……{*}，你掉進陷阱了。你會被送回起點。
+talk	Meow *pounce* look my kitties we'll have some{*}stew. Back to the starting point if you don't want to become stew!	喵～*撲* 看啊，我的小貓咪們，我們晚上有{*}燉湯可以喝了。不想變成燉湯的話，就回到起點！
+talk	Sorry {*}, but you've actually found a BAD secret. You will be returned to the starting point.	抱歉，{*}，你發現的是個「壞」祕密。你會被送回起點。
+talk	{*}, silly Archer...your tenacity is touching. But it's back to the start for you...	{*}，傻弓箭手……你的毅力真讓人感動。不過你還是得回到起點……
+talk	{*}, you've fallen and you can't get up. You'll be carried back to the starting point.	{*}，你跌倒了，爬不起來。你會被送回起點。
+talk	Skip a turn {*}, go back to start.	{*}，跳過一回合，回到起點。
+talk	{*}, nya nya, heh heh heh. You will be returned to the starting point.	{*}，略略略，嘿嘿嘿。你會被送回起點。
+talk	Practice is over {*}. This time show me for real.	練習結束了，{*}。這次認真給我看。
+talk	{*}, this is a Poring jellopy raid...Get out! Start from the beginning if you wish to continue.	{*}，這裡正在進行波利的傑勒比結晶突襲……滾出去！想繼續的話，就從頭開始。
+talk	Disconnected from server. {*}, you have to start over.	與伺服器的連線中斷了。{*}，你得重新開始。
+talk	{*}, what does this button do...oops! I'm afraid you have to start over.	{*}，這個按鈕是做什麼的……哎呀！恐怕你得重新開始了。
+talk	{*}, you have entered the bonus round! Aaaand, you lost. You will be returned to the starting point.	{*}，你進入了獎勵關卡！然後……你輸了。你會被送回起點。
+talk	Oh, no {*}, you've stepped on a hive of bees. You narrowly escaped, all the way back to the beginning.	哎呀，{*}，你踩到蜂窩了。你死裡逃生，一路逃回了起點。
+talk	{*}, wait wait. That's a trap! Oh wait, that's dog. . . .	{*}，等等等等。那是陷阱！喔等等，那是狗……
+talk	Stop {*}! For stepping on that trap, I shall punish you!	站住，{*}！踩到那個陷阱，我要懲罰你！
+talk	{*}, I'll be back. . . I hope you will too.	{*}，我會回來的……希望你也是。
+talk	{*}, Come with me if you want to live. . to the starting point.	{*}，想活命就跟我來……到起點去。
+talk	{*}, my... precious! Go back to the starting point.	{*}，我的……寶貝！回到起點。
+talk	Follow the yellow brick road... No wait, {*}!! Not that way...Back to the starting point it is.	沿著黃磚路走……不對等等，{*}！！不是那邊……還是回到起點吧。
+talk	{*}, you've really go to get the hang of this 'in tune with nature' thing. Now, you're lost!	{*}，你真的要抓到「與大自然合而為一」的訣竅啊。現在，你迷路了！
+talk	{*}, it's only a story...not real. But you will be returned to the starting point.	{*}，那只是故事……不是真的。不過你會被送回起點。
+talk	{*}, you have fallen into a trap. And the trap...has fallen into you. Returning you to the starting point.	{*}，你掉進陷阱了。而陷阱……也掉進了你。送你回到起點。
+talk	Fear not {*}, for you too, shall learn the powers of the dark side. You will now be returned to the starting point.	別怕，{*}，你也將學會黑暗面的力量。現在送你回到起點。
+talk	{*}, fell into a trap. Quite easily too, I'm afraid. But this hero won't be beaten that easily!	{*} 掉進陷阱了，而且還挺輕易的。不過這位英雄可沒那麼容易被打敗！
+talk	 Tip of the day: Do not step on the traps. You will be returned to the starting point.	今日小提醒：不要踩到陷阱。你會被送回起點。
+talk	{*} fell into a trap. Once again, for clarity's sake, the name is {*}.	{*} 掉進陷阱了。再說一次，為了讓大家聽清楚，名字是 {*}。
+talk	Oy oy, {*}.. I've seen blind Porings get further! Go back to the starting point.	喂喂，{*}……我看過瞎眼的波利都走得比你遠！回到起點。
+talk	MY EYES!! {*}, you... you.. stepped on them. Go try again...I'd cry for you if I could even shed tears...	我的眼睛！！{*}，你……你……踩到它們了。再去試一次吧……如果我流得出眼淚，我會為你哭的……
+talk	{*}, where are you? Right...NOT at the place where'd you be if you passed the test.	{*}，你在哪裡？沒錯……不在通過測驗後該在的地方。
+talk	 Wow, they actually paid a guy to think of these comments. {*}, you can go back to the starting point.	哇，居然真的有人拿錢請人想這些台詞。{*}，你可以回到起點了。
+talk	 My word, {*}! You've precariously fallen into a trap! You will be returned back to the start. Cheerio~!	天哪，{*}！你驚險地掉進陷阱了！你會被送回起點。再見啦～！
+talk	{*}, do you have any idea where you're going? Start over *sigh*.	{*}，你知道自己要去哪裡嗎？重新開始吧，*嘆氣*。
+talk	{*}, do you like green tea ice cream? No? Go back to the starting point...*hmph*	{*}，你喜歡綠茶冰淇淋嗎？不喜歡？回到起點……*哼*
+talk	Oh, no.. {*}, are you hurt? Come now, let's go back to the starting point.	哎呀……{*}，你受傷了嗎？來，我們回到起點吧。
+talk	Hi {*}, how are you? Here's a present~ a free warp! Back to the starting point.	嗨，{*}，你好嗎？送你一份禮物～免費傳送！回到起點。
+talk	{*}.......... did you know that that was a trap? I hope so, otherwise, I guess you'd be pretty embarassed.	{*}……你知道那是陷阱嗎？希望你知道，不然你一定會很丟臉。
+talk	{*}, what do you think of the interior design? I worked very hard on it... and this lovely feature that sends you back to the starting point.	{*}，你覺得這裡的室內設計怎麼樣？我花了很多心思……還有這個把你送回起點的可愛功能。
+talk	BOOM BAM BOOM! {*}, you have fallen into my trap! But I won't kill you...just...humiliate you...	碰碰碰！{*}，你掉進我的陷阱了！不過我不會殺你……只是……讓你出出糗……
+talk	Oh, {*}.. You can do better. Try again!	喔，{*}……你可以做得更好的。再試一次！
+talk	Hello, this is your local Kafra worker... {*}, your mommy is waiting for you at the checkout line.	大家好，這裡是您身邊的卡普拉職員……{*}，您的媽媽正在結帳櫃台等您。
+talk	{*}, if you do well. I'll have a nice present waiting for you... What is it? You'll see if you pass~ Go try again now!	{*}，如果你表現得好，我會準備一份很棒的禮物等你……是什麼？通過就知道了～現在去再試一次！
+talk	{*} faaaaaaaaaaaaaaaaailed.. Hehe, just kidding. You will be returned to the starting point so try again!	{*} 失～～～～～～敗～～了……嘿嘿，開玩笑的。你會被送回起點，再試一次吧！
+talk	{*}, you fell into a trap. You should watch your feet more. What? Invisible? That's baby talk! Now go try again!	{*}，你掉進陷阱了。你應該多看看腳下。什麼？看不見？那是小孩子才會說的話！現在去再試一次！
+talk	 Sorry, {*}, you have fallen into a trap. But I'll be nice and send you to the starting point.	抱歉，{*}，你掉進陷阱了。不過我人很好，會把你送回起點。
+talk	{*}, HAHAHAHAHAHA!!!! I can't believe you fell for that one!	{*}，哈哈哈哈哈哈哈！！！我不敢相信你竟然中了那招！
+talk	{*}, I was just about to tell you about that one...but, I didn't? Back to start.	{*}，我正要告訴你那個陷阱的事……可是，我沒說嗎？回到起點。
+talk	{*}...I'm sorry my friend, but you lose. But don't worry, its not like this message is broadcast or anything.	{*}……抱歉啦朋友，你輸了。不過別擔心，這則訊息又不會被廣播出去。
+talk	{*}, I'm not so sure that you qualify for this anymore... Try again and prove me wrong.	{*}，我不太確定你還夠不夠資格……再試一次，證明我錯了。
+talk	{*}, OW...now that's gotta hurt. Back to the start~	{*}，哎喲……那一定很痛。回到起點～
+talk	{*}, I find your lack of faith disturbing... Let's start over.	{*}，你缺乏信念，讓我很不安……重新開始吧。
+talk	{*}, your eyes can deceive you. Don't trust them. Stretch out with your feelings. Try again now.	{*}，你的眼睛會欺騙你。不要相信它們。用你的感覺去延伸。現在再試一次。
+talk	{*}, if you once start down the dark path, forever it will dominate your destiny. You shall be returned to the starting point.	{*}，一旦踏上黑暗之路，它將永遠主宰你的命運。你會被送回起點。
+talk	{*}, size doesn't matter. But, the number of traps that caught you do. Try again and win this time!	{*}，大小不重要。但是，抓到你的陷阱數量就重要了。再試一次，這次要贏！
+talk	{*}, try not. Do or do not. There is no try.	{*}，要做就做，不然就別做，沒有試試看這回事。
+talk	{*}, that is why you fail. Now try again!	{*}，這就是你失敗的原因。現在再試一次！
+talk	{*}, look. If its made of metal and looks like it has teeth, you shouldn't put your foot in it. So simple, really...	{*}，聽好。如果是金屬做的，又長得像有牙齒，就不要把腳伸進去。很簡單吧……
+talk	{*}, you are beaten. It is useless to resist.	{*}，你敗了。抵抗是沒有用的。
+talk	{*}, I'm looking forward to completing your training. In time you will call me Master.	{*}，我很期待完成你的訓練。總有一天，你會叫我師父。
+talk	{*}, your overconfidence is your weakness.	{*}，你的過度自信就是你的弱點。
+talk	{*}, watch your step. This place can be a little rough.	{*}，小心腳下。這個地方有點不好走。
+talk	{*}, oh I told you it was dangerous here.	{*}，喔，我就跟你說過這裡很危險。
+talk	{*}, everything is proceeding as I have foreseen.	{*}，一切都如我所料。
+talk	{*}, you should have not come back.	{*}，你不該回來的。
+talk	{*}, there are alternatives to fighting. But not to losing to this test. Now try again!	{*}，除了戰鬥，還有別的選擇。但這場測驗沒有輸的選項。現在再試一次！
+talk	{*}, now that's a name I haven't heard in a while...let's hope I don't hear it again~!	{*}，這個名字我好久沒聽到了……希望不要再聽到～！
+talk	{*}, we do not train to be merciful here, mercy is for the weak!	{*}，我們在這裡可不是訓練你心慈手軟，仁慈是弱者才有的東西！
+talk	{*}, defeat does not exist here, does it?!	{*}，這裡沒有「失敗」這個詞，對吧？！
+talk	{*}, concentrate. Focus your powers!	{*}，專心。集中你的力量！
+talk	{*}, am I going mad, or did the word -think- escape your lips?	{*}，是我瘋了，還是你剛剛說出了「思考」這個詞？
+talk	{*}, you're just stalling now.	{*}，你現在只是在拖時間。
+talk	{*}, life isn't always fair.	{*}，人生並不總是公平的。
+talk	{*}.... Uhhh...it's not OUR fault....	{*}……呃……這不是「我們」的錯……
+talk	{*}, survivability takes priority.	{*}，生存能力才是第一優先。
+talk	{*}, people have the strength to overcome their obstacles...everyone can.	{*}，人都有克服障礙的力量……每個人都可以。
+talk	{*}, there is happiness for those who accept their fate, and there is glory for those who resist their fate.	{*}，接受命運的人有幸福，抗拒命運的人有榮耀。
+talk	{*}, some things are real and some things are false. Can't you tell the difference?	{*}，有些事物是真的，有些是假的。你分辨不出來嗎？
+talk	{*}, we are having fun aren't we? Everyday here is like a dream. I really hope it's going to be like this forever.	{*}，我們玩得很開心，不是嗎？在這裡的每一天都像一場夢。我真希望能永遠這樣下去。
+talk	{*}, I'll give you just one piece of advice... dying hurts like hell.	{*}，我只給你一個忠告……死了真的痛得要命。
+talk	{*}, don't give up the ghost! Just be more careful...	{*}，不要斷氣啊！只要更小心一點……
+talk	{*}, death is a gift given at birth. But...these traps won't kill you, don't worry.	{*}，死亡是出生時就賜予的禮物。不過……這些陷阱不會殺死你，別擔心。
+talk	{*}, I was counting on you from the beginning. But I guess you're gonna make me wait longer...	{*}，我一開始就很指望你。不過，看來你要讓我再多等一陣子了……
+talk	{*}, always with the end comes hope and rebirth. But it's back to the beginning for you~	{*}，結束總是伴隨著希望與重生。不過對你來說，是回到起點～
+talk	{*}, have I ever told you about the power held in a single tear? Its okay to shed one now, I know its hard...	{*}，我有跟你說過一滴眼淚所蘊含的力量嗎？現在流一滴也沒關係，我知道這很難受……
+talk	{*}, happiness often sneaks in through a door you didn't know you left open. Sort of like...hidden traps!	{*}，幸福常常從你不知道自己沒關的門溜進來。就像……隱藏的陷阱一樣！
+talk	{*}, ....Chii?	{*}，……奇伊？
+talk	{*}, Mine! Mine! Mine! Mine!	{*}，我的！我的！我的！我的！
+talk	{*}, it's time to duel!	{*}，決鬥的時間到了！
+talk	{*}, I choose you!...wait... uagh...not you!...	{*}，我選你了！……等等……啊……不是你！……
+talk	{*}, this isn't the time to be complimenting it!	{*}，現在不是稱讚它的時候！
+talk	{*}...Oh great, what else could go wrong today?	{*}……喔太好了，今天還有什麼事會出錯？
+talk	{*}, don't worry, I always keep a spare. We're not running out of traps anytime soon...	{*}，別擔心，我總是留著備用的。我們的陷阱短時間內是不會用完的……
+talk	{*}, when bad things happen, don't give up. The day will come when you will look back and laugh at them. But not today.	{*}，壞事發生時，不要放棄。總有一天，你會回頭笑著談起它們。但不是今天。
+talk	{*}, don't worry about it. We're good at fighting losing battles, remember?	{*}，別擔心。我們很擅長打必輸的仗，記得嗎？
+talk	{*}, you remember how it was like when you felt really slick? That feeling won't come back for a while...	{*}，你還記得自己覺得超帥的那種感覺嗎？那種感覺暫時不會回來了……
+talk	{*}, you must forget about your past for the sake of your own happiness.	{*}，為了你自己的幸福，你必須忘掉過去。
+talk	{*}, if you can fool your friends, you can fool your enemies.	{*}，如果你能騙過朋友，就能騙過敵人。
+talk	{*}, this world is made up of love and peace!	{*}，這個世界是由愛與和平組成的！
+talk	{*}, if you fail, you must drink this.....*evil grin*	{*}，如果你失敗了，就必須喝下這個……*邪惡的笑*
+talk	{*}, don't say we didn't warn you!	{*}，別說我們沒警告過你！
+talk	{*}, curiosity killed the cat. Lucky for me I'm not a cat. Oh, and um, you too of course.	{*}，好奇心殺死貓。幸好我不是貓。喔，當然，你也不是。
+talk	{*}, STUDY!STUDY!STUDY!STUDY!STUDY!STUDY!STUDY!STUDY!STUDY!STUDY!	{*}，讀書！讀書！讀書！讀書！讀書！讀書！讀書！讀書！讀書！讀書！
+talk	{*}, how you like me now? That's right, that was MY trap!	{*}，現在覺得我怎麼樣？沒錯，那是「我」的陷阱！
+talk	{*}...brilliant...just absolutely...genius. Sorry, I was talking about all these crazy traps.	{*}……太棒了……簡直是……天才。抱歉，我是在說這些瘋狂的陷阱。
+talk	{*}, it's time to bust out of that trap, Houdini-style! Hey, wait...come back!	{*}，該用胡迪尼的方式從陷阱裡脫逃了！喂，等等……回來！
+talk	{*}, it looks like you could really be in trouble this time...no worries, just try this again!	{*}，看來你這次真的有麻煩了……別擔心，再試一次就好！
+talk	{*}...not smooth, dude. Go for it again, one more time!	{*}……不太順喔，老兄。再來一次，衝啊！
+talk	{*},it looks like you could really be in a pickle. Back to the starting point...	{*}，看來你真的陷入困境了。回到起點……
+talk	{*}, just think of it as Karma. Someday, you'll be setting hundreds of traps of your own...	{*}，就當作是因果報應吧。總有一天，你會自己設下成百上千個陷阱……
+talk	{*}, bad news dude...its another trap. You'll get the hang of this, I believe in you!	{*}，壞消息，老兄……又是一個陷阱。你會抓到訣竅的，我相信你！
+talk	{*}, don't give up! The world still needs you!	{*}，不要放棄！這個世界還需要你！
+talk	{*}, it's okay to cry. Just not too loudly.	{*}，哭也沒關係。只是不要太大聲。
+talk	{*}...oh man. It's tiring setting up all these traps. You guys have got to stop falling into them!	{*}……唉，設置這些陷阱真累人。你們這些人別再掉進去了！
+talk	{*} has succeeded in eliminating the monsters.	{*} 成功消滅了魔物。
+talk	Water Room; The job change test will now proceed.	水之房間；轉職測驗現在開始。
+talk	Time limit is 3 minutes. We will now start the test.	時間限制為 3 分鐘。測驗現在開始。
+talk	Please eliminate all monsters within the time limit.	請在時間限制內消滅所有魔物。
+talk	2 minutes and 30 seconds remaining.	剩下 2 分 30 秒。
+talk	2 minutes remaining.	剩下 2 分鐘。
+talk	1 minute and 30 seconds remaining.	剩下 1 分 30 秒。
+talk	1 minute remaining.	剩下 1 分鐘。
+talk	Time is up.	時間到。
+talk	Next candidate, please enter.	下一位應試者，請進入。
+talk	The guard monster has appeared. You have 1 minute.	守衛魔物出現了。你有 1 分鐘。
+talk	{*} has not succeeded.	{*} 沒有成功。
+talk	Earth Room; The job change test will now proceed.	大地之房間；轉職測驗現在開始。
+talk	The time limit is 3 minutes.	時間限制為 3 分鐘。
+talk	Eliminate all monster within the time limit.	請在時間限制內消滅所有魔物。
+talk	{*} has succeeded in eliminating the monster.	{*} 成功消滅了魔物。
+talk	End time.	時間結束。
+talk	Fire Room; The job change test shall now proceed.	火之房間；轉職測驗現在開始。
+talk	Congratulations, {*}. You have passed the job change test.	恭喜你，{*}。你已通過轉職測驗。
+talk	The guard monster has appeared. You have 2 minutes.	守衛魔物出現了。你有 2 分鐘。
+talk	Please return and complete the rest of the job change processes.	請回去完成其餘的轉職程序。
+talk	This is the end of the test. Next candidate, please stand by.	測驗到此結束。下一位應試者，請準備。
+talk	Okay, let's begin. Now relax, the test is 1 minute~	好，開始吧。放輕鬆，測驗時間是 1 分鐘～
+talk	 Up!	上！
+talk	 Down!	下！
+talk	 Left~!	左～！
+talk	 Left, then Right~!	先左，再右～！
+talk	 Back to the Center~ !	回到中央～！
+talk	 Hold in place... 	原地不動……
+talk	 Hold then 'Improve Concentration!'	不動，然後使用「心神凝聚！」
+talk	 Pay attention! 	專心！
+talk	 Left!	左！
+talk	 Down, then Right~ 	先下，再右～
+talk	 Hold it~	保持住～
+talk	 Left, Center, Right, Up!	左、中、右、上！
+talk	 Right!	右！
+talk	 Left, Center, Down, Up~! 	左、中、下、上～！
+talk	 Once again~ Left, Center, Down, Up~ ! 	再一次～左、中、下、上～！
+talk	 Down~!	下～！
+talk	 Center!	中央！
+talk	 Okay, Finish~ 'Arrow Shower!'	好，結束～「箭雨！」
+talk	Good! Well done! Go back to Bijou!	很好！做得好！回去找保羅瓦朱！
+talk	 {*}, you lack rhythm... Your timing was too late!	{*}，你缺乏節奏感……你的時機太晚了！
+talk	 Good! Well done! 	很好！做得好！
+talk	{*}...q.q..q. .quit! ...the marathon!! Y...you do not have what it takes to be a m... monk!	{*}……放、放棄馬拉松吧！！你、你沒有當僧侶的資質！
+talk	Now! This is the last lap!! If you make it you need to go visit Tomoon for the next test!	現在！這是最後一圈！！如果你跑完了，就去找道文進行下一項測驗！
+talk	Congratulations!{*}!! You completed the marathon!	恭喜！{*}！！你完成馬拉松了！
+talk	{*}, you're trapped. You will be returned.	{*}，你中陷阱了。你會被送回去。
+talk	{*}, has quit his testing to become a monk.	{*} 放棄了成為僧侶的測驗。
+talk	{*}, has quit his training to become a monk.	{*} 放棄了成為僧侶的訓練。
+talk	That god damn guild master assigned me to this shitty job! That Bastard!	那個該死的公會會長竟然把這種爛差事派給我！那個混蛋！
+talk	That bastard should go to F$@king hell, I'm gonna kick that mother F$@kers ass! F#%k F#%k F#%k !!!	那個混蛋該下地獄啦，我要踹爛那個王八蛋的屁股！幹幹幹！！！
+talk	That dipshit who just tried to change his job, the one before you...	剛剛想轉職的那個白痴，就在你前面的那個……
+talk	You know what the f#@k he talked to me about?!?	你知道他跟我講了什麼鬼東西嗎？！？
+talk	F#$@%#$*#$%@#$!!	幹#$@%#$*#$%@#$！！
+talk	What the--?! What's with this chat filter?! Stop #*!@$ing me! you stupid F#$%*! Let me talk!!!	什麼鬼——？！這個聊天過濾是怎樣？！別再給我#*!@$了！你這個笨蛋#$%*！讓我說話啊！！！
+talk	What the f#@k you looking at...? {*}? That's your name!?	你他#@的在看什麼……？{*}？那是你的名字！？
+talk	Holy shit on a stick, what the f#$k was I just f!#king talking about, you moron!	我的老天爺，我剛剛到底他媽的在講什麼，你這個笨蛋！
+talk	Just leave me alone! Just leave alone! Just leave me alone!	不要管我！不要管我！不要管我！
+talk	Do whatever you want, okay? Just do whatever the F$!!K you want...!!	隨便你啦，好嗎？你他媽想幹嘛就幹嘛……！！
+talk	F%$#*&#@$%#@$@#$%@$%&*k! Haven't you ever thought about how hard it would be to be an NPC!?!	F%$#*&#@$%#@$@#$%@$%&*k！你有沒有想過當 NPC 有多辛苦！？！
+talk	 {*}, successfully defeat all the monsters.	{*}，成功擊敗所有魔物。
+talk	The practical examination has started.	實技考試開始了。
+talk	1st test - time limit 3 minutes.	第 1 項測驗──時間限制 3 分鐘。
+talk	Please defeat all the monsters within the time limit.	請在時間限制內擊敗所有魔物。
+talk	2 minutes 30 seconds remaining.	剩下 2 分 30 秒。
+talk	1 minute 30 seconds remaining.	剩下 1 分 30 秒。
+talk	1 min remaining.	剩下 1 分鐘。
+talk	Time over.	時間結束。
+talk	Next candidate, enter.	下一位應試者，請進入。
+talk	Second test - time limit 3 minutes.	第 2 項測驗──時間限制 3 分鐘。
+talk	Congratulations, {*}. You passed the test.	恭喜你，{*}。你通過測驗了。
+talk	3rd test - Time limit 1 minute.	第 3 項測驗──時間限制 1 分鐘。
+talk	Please go back to where you came from and finish the rest of your job change quest.	請回到你原來的地方，完成其餘的轉職任務。
+talk	This is the end of practical examination. Next candidate, please get ready.	實技考試到此結束。下一位應試者，請準備。
+talk	Welcome to the Close Confine Training Ground. You will be automatically teleported outside in 5 minutes.	歡迎來到緊密的約束訓練場。你將在 5 分鐘後被自動傳送到外面。
+talk	You will be teleported outside in 20 seconds.	你將在 20 秒後被傳送到外面。
+talk	You will be teleported outside in 5 seconds.	你將在 5 秒後被傳送到外面。
+talk	You are now being teleported outside.	你現在正被傳送到外面。
+talk	Kienna will appear in 1 second. Please approach her as closely as possible.	琪安娜將在 1 秒後出現。請盡可能靠近她。
+talk	Training Ground	訓練場
+talk	Talkative Kid : I used all my Novice Red Potions. What should I do?	雞婆冒險家：我的初學者專用藥水都用完了。該怎麼辦？
+talk	Talkative Kid : Where is the shop?	雞婆冒險家：商店在哪裡？
+talk	Talkative Kid : Idiot! You do not know about the 'shortcut window'?	雞婆冒險家：笨蛋！你不知道「快捷視窗」嗎？
+talk	Talkative Kid : The items in your inventory can be dragged and put in the shortcut window.	雞婆冒險家：道具欄裡的道具可以拖曳到快捷視窗裡。
+talk	Talkative Kid : I got so many beginner's items in the Academy!	雞婆冒險家：我在學院裡拿到好多新手道具！
+talk	Talkative Kid : They even gave me weapons and a shield!	雞婆冒險家：他們還送了我武器和盾牌！
+talk	Talkative Kid : Just press  <Ctrl+~key> to open the map you have.	雞婆冒險家：只要按 <Ctrl+~鍵> 就能打開你身上的地圖。
+talk	Talkative Kid : Then do you want to go Criatura Academy with me? I'm learning how to battle from Instructor Subino!	雞婆冒險家：那你要不要跟我一起去克里圖拉學院？我正在向教官史必奴學習戰鬥！
+talk	Talkative Kid : The Academy is in North side of Izlude. Let's go~!	雞婆冒險家：學院在依斯魯得的北邊。走吧～！
+talk	Talkative Kid : It's a system to guide you to a destination.	雞婆冒險家：那是一個引導你前往目的地的系統。
+talk	Talkative Kid : In the basic menu, please click the [Navigation] button.	雞婆冒險家：在基本選單裡，請點選 [導航] 按鈕。
+talk	Talkative Kid : Whee, Ain't gonna use your brain? Please type /where in the chat window now!	雞婆冒險家：哎呀，你不動動腦嗎？現在請在聊天視窗輸入 /where！
+talk	Talkative Kid : In this case, you can push the <Enter> key.	雞婆冒險家：這種時候，你可以按 <Enter> 鍵。
+talk	Talkative Kid : We are just repeating the same dialog. HaHaha.	雞婆冒險家：我們一直在重複同樣的對話。哈哈哈。
+talk	Talkative Adventurer : You can buy potion from Merchants.	菜鳥冒險家：你可以向商人買藥水。
+talk	Talkative Adventurer : It's the Potion image in the mini map.	菜鳥冒險家：就是小地圖上的藥水圖示。
+talk	Talkative Adventurer : Is there any way to use items easily?	菜鳥冒險家：有沒有辦法可以輕鬆使用道具？
+talk	Talkative Adventurer : Shortcut window? The slots at the top of the screen? How can I use it?	菜鳥冒險家：快捷視窗？畫面上方的那些格子嗎？要怎麼用？
+talk	Talkative Adventurer : For inventory, do you mean 'item' menu? Oh, it is!	菜鳥冒險家：道具欄，你是說「道具」選單嗎？喔，真的是耶！
+talk	Talkative Adventurer : I have a bunch of potions?	菜鳥冒險家：我有一堆藥水？
+talk	Talkative Adventurer : What?! I should go to the Academy now!	菜鳥冒險家：什麼？！我現在就該去學院！
+talk	Talkative Adventurer : Where is Izlude? In the center?	菜鳥冒險家：依斯魯得在哪裡？在中間嗎？
+talk	Talkative Adventurer : I do not know what to do.	菜鳥冒險家：我不知道該怎麼辦。
+talk	Talkative Adventurer : Oh yea? I want to know so many things~ I will go with you!	菜鳥冒險家：喔是喔？我想知道好多事情～我跟你一起去！
+talk	Talkative Adventurer : Navigation, What is that?	菜鳥冒險家：導航，那是什麼？
+talk	Talkative Adventurer : Oh-! Should I search for a Kafra Employee?	菜鳥冒險家：喔——！我該去找卡普拉職員嗎？
+talk	Talkative Adventurer : What is the town name?	菜鳥冒險家：這個城鎮叫什麼名字？
+talk	Talkative Adventurer : I cannot see the part where I can write something in the chat window?	菜鳥冒險家：我在聊天視窗裡看不到可以輸入文字的地方？
+talk	Talkative Adventurer : Oh you smarty...	菜鳥冒險家：喔，你真聰明……
+talk	Talkative Adventurer : A while ago, one Novice talked to me like hey 'Talkative Adventurer'?. HaHaha.	菜鳥冒險家：剛剛有個初學者跟我說「喂，菜鳥冒險家？」哈哈哈。
+talk	Resting Adventurer : You know what? If you are sitting, HP and SP recovery is faster.	休息中的冒險家：你知道嗎？坐著的時候，HP 和 SP 恢復得比較快。
+talk	Resting Adventurer : Sitting is possible if your basic job skill level is more than 3. Shortcut is pressing the <INSERT> key.	休息中的冒險家：基本技能等級 3 以上就可以坐下。快捷鍵是 <INSERT> 鍵。
+talk	{*}, member of the party {*} entered the instance {*}.	{*}（隊伍 {*} 的成員）進入了副本 {*}。
+talk	Enemies have suddenly appeared and are attempting to destroy the Airship.	敵人突然出現，企圖破壞飛空艇。
+talk	Go to the bottom of the Airship and defeat the enemy.	前往飛空艇的底層，擊退敵人。
+talk	All the enemies on one floor have to be defeated in order to progress.	必須擊敗同一層樓的所有敵人，才能繼續前進。
+talk	All the enemies on this floor have been defeated. Go down to the next floor.	這一層的敵人已全數擊敗。請前往下一層。
+talk	All the enemies on this floor have been defeated. Head to the engine room entrance.	這一層的敵人已全數擊敗。請前往引擎室入口。
+talk	You must go up to the deck of the airship while defeating the enemy.	你必須一邊擊退敵人，一邊前往飛空艇的甲板。
+talk	All the enemies on this floor have been defeated. Go up to the deck.	這一層的敵人已全數擊敗。請前往甲板。
+talk	A party member, {*} of the party {*} is entering the dungeon, {*}.	{*}（隊伍 {*} 的隊員）正在進入地城 {*}。
+talk	Taho: I can see him there on the surface! ATTACK!!!	紹紹：我看到牠在水面上了！攻擊！！！
+talk	Time Limit: 30 seconds	時間限制：30 秒
+talk	Bakonawa has escaped deep into the lake.	食月暴龍逃到湖的深處去了。
+talk	Time Limit: {*}	時間限制：{*}
+talk	Taho: Good! Bakonawa is hidden under water. He will now try to swallow the moon.	紹紹：很好！食月暴龍躲到水裡去了。牠接下來要試著吞掉月亮。
+talk	Taho: We must make loud noises with caldron and gong so he can never concentrate on the moon!	紹紹：我們必須用大鍋和銅鑼製造巨大的聲響，讓牠無法專心對付月亮！
+talk	Taho: Do not engage on him even if he come above the surface. Just make loud noises!	紹紹：就算牠浮出水面，也不要跟牠交戰。只要製造聲響就好！
+talk	Mission - Destroy 2 caldrons and 2 gongs on left and right sides of the lake.	任務──摧毀湖泊左右兩側的 2 個大鍋與 2 面銅鑼。
+talk	Taho: Good! {*} left to go!	紹紹：很好！還剩 {*} 個！
+talk	Taho: He is back into the lake again. Is it over?	紹紹：牠又回到湖裡了。結束了嗎？
+talk	Taho: UHM! Something is moving up rapidly under the water! Ba... Bakonawa is coming!!	紹紹：嗯！有東西正從水下快速浮上來！食……食月暴龍來了！！
+talk	Mission - Eliminate Bakonawa who became more fierce.	任務──消滅變得更加兇猛的食月暴龍。
+talk	Taho: We got him! I can see he has threw up something that looks like a box.	紹紹：我們成功了！我看到牠吐出了一個像箱子的東西。
+talk	Taho: After opening the treasure box, please visit me at the top of the hill. I've got something to give to you.	紹紹：打開寶箱之後，請到山丘頂上來找我。我有東西要給你。
+talk	{*} party's {*} member entered {*}.	{*} 隊伍的隊員 {*} 進入了 {*}。
+talk	Bangungot: You silly {*} ....	噩夢死神：你這個傻瓜 {*}……
+talk	Bangungot: Get out before you die...	噩夢死神：趁還沒死，趕快滾出去……
+talk	Bangungot: This is where your NIGHTMARE starts...	噩夢死神：你的「惡夢」從這裡開始……
+talk	Bangungot: You cannot help.... you can't defeat me.	噩夢死神：你無能為力……你打不倒我。
+talk	Bangungot: HAHAHAHAHAHAHAHA!!!!	噩夢死神：哈哈哈哈哈哈哈哈！！！！
+talk	Bangungot: You had the choice to enter here, but you have no choice to get out as you want...	噩夢死神：你可以選擇要不要進來，卻沒有選擇能不能隨心所欲地離開……
+talk	Bangungot: I....cannot.....finish...like.......this.	噩夢死神：我……不能……就這樣……結束。
+talk	Bangungot: HAHAHAH... That's not enough, I will be even stronger....	噩夢死神：哈哈哈……這還不夠，我會變得更強……
+talk	Bangungot: You poor little things. I will invite you to the world of infectious disease...	噩夢死神：你們這些可憐的小東西。我要邀請你們進入傳染病的世界……
+talk	Bangungot: You will know what it is...	噩夢死神：你們會明白那是什麼……
+talk	Bangungot: Real pain! You will know!!	噩夢死神：真正的痛苦！你們會明白的！！
+talk	Bangungot: Have you ever heard the patients screaming?	噩夢死神：你們聽過病患的慘叫聲嗎？
+talk	Bangungot: If you haven't, I will let you!!	噩夢死神：如果沒聽過，我就讓你們聽個夠！！
+talk	Bangungot: Delight coming from agony is my nutrient.	噩夢死神：從痛苦中湧現的喜悅，就是我的養分。
+talk	Bangungot: Remain here, cursed disease.....	噩夢死神：留在這裡吧，受詛咒的疾病……
+talk	Bangungot: You wanna hang out with me ......?	噩夢死神：你想跟我一起玩嗎……？
+talk	Bangungot: You are pretty powerful...	噩夢死神：你們相當強大……
+talk	Bangungot: But can you...	噩夢死神：不過，你們能夠……
+talk	Bangungot: ...defeat me again...?	噩夢死神：……再次打倒我嗎……？
+talk	Bangungot: You stupid persoon....	噩夢死神：你這個愚蠢的傢伙……
+talk	Bangungot: My spirit will be with your cursed body...	噩夢死神：我的靈魂將與你受詛咒的身體同在……
+talk	Bangungot: My inferiors...!! Go!! Go torment the patients in the wards!!	噩夢死神：我的手下們……！！去！！去折磨病房裡的病患！！
+talk	- Bangungot's inferiors are bothering patients!! If you don't slay them all, Bangungot will be stronger. -	- 噩夢死神的手下正在騷擾病患！！如果不把牠們全部消滅，噩夢死神會變得更強。 -
+talk	Bangungot: Oh....cannot believe that I lost...	噩夢死神：喔……真不敢相信我竟然輸了……
+talk	Bangungot: But don't think this is the end!!	噩夢死神：不過別以為這樣就結束了！！
+talk	Bangungot: I WILL BE BACK!!!!!	噩夢死神：我一定會回來的！！！！！
+talk	- Bangungot's Pillar of Spirit is curing Bangungot. If you don't hunt it now, he will fully recover!! -	- 噩夢死神的靈魂之柱正在治療噩夢死神。如果現在不獵殺它，牠就會完全恢復！！ -
+talk	Bangungot: I never die!!!!	噩夢死神：我是不會死的！！！！
+talk	Bangungot: If you dare, kill me!! I will revive soon!!!	噩夢死神：有種就殺了我！！我很快就會復活！！！
+talk	Bangungot: I cannot die this way...!!!!	噩夢死神：我不能就這樣死去……！！！！
+talk	Bangungot: Hahahahaha!! I'm back with the power from the pillar of spirit!!!	噩夢死神：哈哈哈哈哈！！我靠著靈魂之柱的力量回來了！！！
+talk	Moaning Patient: aaawwww....	呻吟的病患：啊啊啊啊……
+talk	{*} party's {*} member began hunting Buwaya in Buwaya Cave.	{*} 隊伍的隊員 {*} 在寶箱巨鱷洞穴開始狩獵寶箱巨鱷。
+talk	Buwaya : I will put you in my treasure box!	寶箱巨鱷：我要把你關進我的寶箱裡！
+talk	Buwaya : I had enough with this, let's go till the end!	寶箱巨鱷：我受夠了，我們戰到最後吧！
+talk	Buwaya : This is!	寶箱巨鱷：這是！
+talk	Buwaya : This is...MY!	寶箱巨鱷：這是……我的！
+talk	Buwaya : This is...MY...Deadly!	寶箱巨鱷：這是……我的……致命的……
+talk	Buwaya : This is...MY...Deadly... ATTACK!	寶箱巨鱷：這是……我的……致命的……攻擊！
+talk	Buwaya : Are you scared?	寶箱巨鱷：你怕了嗎？
+talk	Guard : You did great work. Please hurry up and escape to the way you came in!	警衛：你們幹得很好。請趕快從來時的路逃出去！
+talk	{*} of the party, {*}, is entering Central Laboratory.	{*}（隊伍 {*}）正在進入中央實驗室。
+talk	Probationary researcher : The access code matches. I will open the door.	實習研究員：通行密碼相符。我來開門。
+talk	Probationary researcher : You may now enter. Please note that you cannot open the door from the other side.	實習研究員：你現在可以進去了。請注意，從另一側是無法開門的。
+talk	Today's access code {*}, currently entered code {*}.	今日的通行密碼為 {*}，目前輸入的密碼為 {*}。
+talk	The door is already open.	門已經是開啟的。
+talk	The code is incorrect. Please try again.	密碼不正確。請再試一次。
+talk	The code is correct. Opening door.	密碼正確。正在開門。
+talk	Federico : Let us get started. Hm... Are you ready Dr. Fresa?	費德里科：我們開始吧。嗯……準備好了嗎，普蕾莎博士？
+talk	Artemia : Probably making final confirmation checks. An experiment of this scope needs such caution.	阿爾忒米亞：大概正在做最後確認吧。這種規模的實驗需要這麼謹慎。
+talk	Silvia : Care is needed for operating a finished product for the first experiment.	希爾維亞：第一次實驗就要操作完成品，必須格外小心。
+talk	Vincent : Ah, I hope we can finish quickly so I can go eat chicken.	文森特：啊，希望能快點結束，我好去吃炸雞。
+talk	Silvia : Ah! I like that too! Call me when you go.	希爾維亞：啊！我也喜歡！你要去的時候叫我。
+talk	?????: Ah, ah, one two one two, mic test.	？？？？？：啊、啊，一二一二，麥克風測試。

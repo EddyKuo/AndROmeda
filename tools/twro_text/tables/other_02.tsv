@@ -1,0 +1,842 @@
+# source: rathena/npc/other/fortune.txt
+# source: rathena/npc/other/guildpvp.txt
+# source: rathena/npc/other/gympass.txt
+# source: rathena/npc/other/hugel_bingo.txt
+# source: rathena/npc/other/mail.txt
+say	[Lhimetorra]\nYou're an adventurer of this world... {*}, right? So, what can an old person like me do for you?	[麗美托拉]\n你是這個世界的冒險家……{*}，對吧？\n那麼，我這個老人家能為你做些什麼呢？
+menu	I would like a tarot card reading.	我想請你用塔羅牌占卜。
+menu	What's a tarot card reading?	塔羅牌占卜是什麼？
+say	[Lhimetorra]\n Monster card reading uses the cards of familiar monsters around us to get advice about our future, love, and many other things. \n A fortuneteller like me takes a question from a person and asks the card. The card answers and I tell the person. 	[麗美托拉]\n魔物卡片占卜，是用我們身邊熟悉的魔物卡片，\n來詢問未來、愛情等各種事情的建議。\n像我這樣的占卜師會聽取對方的問題，再去詢問卡片。\n卡片回答之後，我再轉告給對方。
+say	[Lhimetorra]\n You should not get more than one card reading a day, and don't get one often since the card can get angry or confused. \n Also, it can have a bad influence on your life, too! 	[麗美托拉]\n一天不要占卜超過一次，也別太常來占卜，\n因為卡片會生氣，也會混亂。\n而且還可能對你的人生帶來不好的影響！
+say	[Lhimetorra]\n And... one more thing. \n A card reading is only a reading... No matter how extraordinary the result may be, don't get too caught up with it. Bear that in mind. 	[麗美托拉]\n還有……一件事。\n占卜終究只是占卜……\n不管結果多麼驚人，都不要太過執著。\n要記住這一點。
+say	[Lhimetorra]\nIs that so...?\nWell, if you want a monster card reading, you must first show me your faith. Otherwise, the monster spirits will grow angry and place a curse on you.	[麗美托拉]\n是嗎……？\n如果你想進行魔物卡片占卜，得先讓我看看你的誠意。\n不然魔物的靈魂會發怒，對你降下詛咒。
+say	[Lhimetorra]\nSo, would you like a monster card reading? 	[麗美托拉]\n那麼，你要進行魔物卡片占卜嗎？
+menu	I would like to think it over once more.	我再考慮一下。
+say	[Lhimetorra]\n Ok then. Young adventurer, may luck be with you... 	[麗美托拉]\n好吧。年輕的冒險家，願好運與你同在……
+say	[Lhimetorra]\nThen...\nPlease pay your fee with all of your sincerity.	[麗美托拉]\n那麼……\n請誠心誠意地支付占卜費用吧。
+say	[Lhimetorra]\nAh...?!\nYou have angered the monster spirits!	[麗美托拉]\n啊……？！\n你觸怒魔物的靈魂了！
+say	[Lhimetorra]\nThere's no need to overdo it. Just give with all your heart... *Tsk tsk*	[麗美托拉]\n不用給那麼多。只要用心就好了……嘖嘖。
+say	[Lhimetorra]\nI accept your heart and your devotion with my gratitude. Thoughts are more important than the amount when paying a fortune teller.	[麗美托拉]\n我滿懷感謝地收下你的心意與誠意。\n付給占卜師的錢，心意比金額更重要。
+say	[Lhimetorra]\nThen, I will begin to tell the fortune of your wish. Concentrate on yourself...	[麗美托拉]\n那麼，我要開始占卜你的心願了。\n請專注在自己身上……
+say	[Lhimetorra]\n...\nClear your mind... 	[麗美托拉]\n……\n放空你的心……
+say	[Lhimetorra]\n...\nOnce you have emptied your mind, think of the thing you most wish to know.	[麗美托拉]\n……\n心靜下來之後，想著你最想知道的事情。
+menu	(I would like to know my love fortune.)	（我想知道我的愛情運。）
+menu	(How rich will I be?)	（我會變得多有錢？）
+menu	(I need advice about my future.)	（我需要關於未來的建議。）
+menu	(Can I get a warning of any dangers awaiting?)	（能告訴我有什麼危險在等著我嗎？）
+say	[Lhimetorra]\n I see it... I see a sign of love... 	[麗美托拉]\n我看見了……我看見愛情的徵兆……
+say	[Lhimetorra]	[麗美托拉]
+say	 You are afraid to show yourself working, to your loved one.. \n But that is not love. Do not be afraid to show different sides of yourself to your loved one.. 	你害怕讓心愛的人看到自己工作的樣子……\n但那不是愛。不要害怕讓心愛的人看見你不同的一面……
+say	[Lhimetorra]\n So do not worry and move on. 	[麗美托拉]\n所以別擔心，往前走吧。
+say	 Maybe you are using love as an excuse to work? The card is saying to try observing love from a different perspective. 	你是不是拿愛情當作工作的藉口呢？\n卡片在說，試著從不同的角度來看待愛情吧。
+say	[Lhimetorra]\n Shoveling requires skills as well. 	[麗美托拉]\n挖土也是需要技術的。
+say	 How about taking a break from love and giving yourself time to relax.. I agree with what the card is saying. 	要不要暫時放下愛情，給自己一點時間放鬆呢……\n我也同意卡片的說法。
+say	[Lhimetorra]\n Love is not meant to be so hard. 	[麗美托拉]\n愛情不該是這麼辛苦的。
+say	 A shovel..? 	鏟子……？
+say	[Lhimetorra]\n Strange that this would come up about love.. bizarre.. You aren't using this shovel to take revenge on someone, are you?? \n Don't get malicious thoughts. Keep a kind heart. 	[麗美托拉]\n問愛情卻出現這個，真奇怪……太奇妙了……\n你該不會想用這把鏟子向誰報仇吧？？\n別起壞念頭，要保持善良的心。
+say	[Lhimetorra]\n How about taking a break from love and giving yourself time to relax.. I agree with this card. 	[麗美托拉]\n要不要暫時放下愛情，給自己一點時間放鬆呢……\n我也同意這張卡片的說法。
+say	 Its pure eyes look at a loved one but cannot recognize them, the wings flutter towards the loved one, but it helplessly stays in one place, \n it calls its loved one, but they cannot hear.. 	純真的雙眼望著心愛的人，卻認不出對方；\n翅膀朝著心愛的人拍動，卻只能無助地停在原地；\n呼喚著心愛的人，對方卻聽不見……
+say	[Lhimetorra]\n What a sad fortune.. \n Indeed, it is sad love... it might be hard to overcome. 	[麗美托拉]\n真是令人難過的運勢……\n這的確是段悲傷的愛情……也許很難跨越。
+say	 The passion of love like a raging wave... You can't even hide it. \n With such passionate love, isn't there only one way..? 	愛情的熱情就像洶湧的浪濤……藏都藏不住。\n這麼熱烈的愛，不就只剩一條路了嗎……？
+say	[Lhimetorra]\n Passionate love is nearby. It is a good sign. 	[麗美托拉]\n熱烈的愛情就在附近。這是好兆頭。
+say	 The teeth of dustiness are very strong. This means.. use your teeth for victory?! 	獵蠅的牙齒非常堅硬。意思是……用牙齒贏得勝利？！
+say	 The card is telling me, 'Fly to your loved one as you were a butterfly and shoot at it as you were a star.' \n..even though it doesn't sound like something a moth would say. 	卡片告訴我：「像蝴蝶一樣飛向心愛的人，像星星一樣射向對方。」\n……雖然這聽起來不像是飛蛾會說的話。
+say	[Lhimetorra]\n The passion of love like a raging wave.. You can't even hide it. 	[麗美托拉]\n愛情的熱情就像洶湧的浪濤……藏都藏不住。
+say	 Perhaps the person you believe to be a butterfly is actually a moth. This fortune is awaiting a prudent judgement. 	也許你以為是蝴蝶的那個人，其實是隻飛蛾。\n這個運勢需要謹慎判斷。
+say	[Lhimetorra]\n Love is indeed a subject to be dealt with prudence. Keep that in mind young one. 	[麗美托拉]\n愛情的確是需要謹慎面對的事。\n年輕人，要記住啊。
+say	 The one you love will give you a kiss of death. \n The irresistable kiss.. It is up to you to decide whether to avoid it or not. 	你愛的人會給你死亡之吻。\n那無法抗拒的吻……要不要躲開，由你自己決定。
+say	[Lhimetorra]\n Charisma... is the sweetest poison. 	[麗美托拉]\n魅力……是最甜美的毒藥。
+say	 You are looking at a wonderful person, but their eyes are fixed in darkness. \n How about trying to grab their attention? 	你望著一個很棒的人，但對方的視線卻停在黑暗之中。\n要不要試著吸引對方的注意呢？
+say	[Lhimetorra]\n so, you need to try something other than charisma. 	[麗美托拉]\n所以，你得試試魅力以外的方法。
+say	 Your love needs fresh blood. Healthy exercises and eating habits are necessary! \n You must change your living pattern first. 	你的愛情需要新鮮的血液。健康的運動和飲食習慣是必要的！\n你得先改變生活方式。
+say	[Lhimetorra]\n Health is the best. 	[麗美托拉]\n健康最重要。
+say	 Don't you think you are infatuated by outer appearance and gambling with love? You might have to be more careful about it this time. 	你是不是被外表迷住，拿愛情當賭注了呢？\n這次可能要更小心一點。
+say	[Lhimetorra]\n Beauty is only skin deep. 	[麗美托拉]\n美麗只是表面而已。
+say	 Become a pirate of love! It is a simple, yet strong fortune! 	成為愛情的海盜吧！這是個簡單卻強烈的運勢！
+say	 No matter how romantic and beautiful love is, it is not rightful, it is undesirable.. \n is what this card means. 	不管愛情多麼浪漫美好，若是不正當的，就不值得追求……\n這就是這張卡片的意思。
+say	[Lhimetorra]\n I hope you are not disappointed by the moral of this fortune. 	[麗美托拉]\n希望這個運勢的寓意不會讓你失望。
+say	 In the rough sea called the world, only pirates, the outlaws of love, are the law. \n This card supports strong love. 	在名為世界的狂暴大海上，只有海盜這種愛情的亡命之徒才是法律。\n這張卡片支持強烈的愛。
+say	[Lhimetorra]\n You must overcome it - no matter how strong the wave is. 	[麗美托拉]\n不管浪有多大，你都必須跨越它。
+say	 It is a warning not to get involved in false love like pirated editions! \n You may have to reconsider your love right now. 	這是在警告你，別陷入像盜版一樣虛假的愛情！\n你現在可能得重新審視自己的感情。
+say	[Lhimetorra]\n Illegal copying is not love! 	[麗美托拉]\n非法拷貝不是愛！
+say	 This is praising the type of love that is always there, yet barely has a form as it does not exist. \n Are you involved this type of love? 	這是在讚美一種愛：它一直都在，卻幾乎沒有形體，彷彿不存在一般。\n你是否正身處這種愛情之中？
+say	[Lhimetorra]\n Love's form is obscure. 	[麗美托拉]\n愛的形體是模糊的。
+say	 You must be careful. Love is quietly approaching and spreading poison. Be careful of the poison of love. 	你要小心。愛情正悄悄接近，散播著毒素。\n小心愛情的毒。
+say	[Lhimetorra]\n There is no cure for this poison! 	[麗美托拉]\n這種毒是沒有解藥的！
+say	 Aren't you already caught in love that you cannot run away from? Look around you. \n You might be captured inside invisible walls. 	你是不是已經陷入一段無法逃離的愛情了呢？看看四周吧。\n你可能被困在看不見的牆裡了。
+say	[Lhimetorra]\n You have been blinded by love and became a prisoner! Shouldn't you escape? 	[麗美托拉]\n你被愛情蒙蔽了雙眼，成了囚犯！\n不是該逃出來了嗎？
+say	 This fortune is saying that love is.. approaching wobbly and softly~ and then bam~ embracing it. \n Very romantic. Hehe. 	這個運勢說，愛情會……搖搖晃晃、輕輕柔柔地靠近～然後砰～地擁抱住它。\n非常浪漫。呵呵。
+say	[Lhimetorra]\n Romance is the best part of love~ 	[麗美托拉]\n浪漫是愛情中最美好的部分～
+say	 This card is warning you to not treat your loved one like a puppet. \n You're not doing this, are you? 	這張卡片警告你，不要把心愛的人當成傀儡。\n你沒有這樣做吧？
+say	[Lhimetorra]\n Love is not supposed to be about controlling and restraining~ mm~ 	[麗美托拉]\n愛情不應該是控制和束縛～嗯～
+say	 Dolls understand a human's heart more than a human. Try treating your loved one as they were a doll. 	人偶比人類更懂人心。\n試著把心愛的人當成人偶一樣對待吧。
+say	[Lhimetorra]\n Your loved one can't be worse than a doll, can they? 	[麗美托拉]\n你心愛的人總不會比人偶還差吧？
+say	 you are afraid to look into a doll's eyes, that is because there is a dark shadow covering your love. \n Rid yourselves of that shadow. Then the doll will smile as well. 	你不敢直視人偶的雙眼，是因為有一道黑暗的陰影籠罩著你的愛情。\n擺脫那道陰影吧。這樣人偶也會露出微笑。
+say	[Lhimetorra]\n That is what love is. 	[麗美托拉]\n這就是愛情。
+say	 Dolls become accustomed to the owner the more they are handled. Give your doll more attention. \n The doll is craving attention. A lot of attention. 	人偶被主人摸得越多，就越親近主人。多關心你的人偶吧。\n人偶渴望被關心。非常多的關心。
+say	[Lhimetorra]\n Delicate treatment and attention is the best in love. 	[麗美托拉]\n細心對待與關心，是愛情中最好的東西。
+say	 Do you fear the snake hair of a Medusa? However, love cannot be achieved with fear. \n You must move forward! 	你害怕米杜沙的蛇髮嗎？但是，害怕是無法成就愛情的。\n你必須向前邁進！
+say	[Lhimetorra]\n Love must be pushed forward! 	[麗美托拉]\n愛情就是要往前推進！
+say	 Warriors that hastily attacked the Medusa all failed, but the one hero that used a mirror succeeded. \n You cannot succeed in love with brute force. You must use wisdom. 	貿然攻擊米杜沙的戰士全都失敗了，只有用鏡子的那位英雄成功了。\n愛情不能光靠蠻力，你必須運用智慧。
+say	[Lhimetorra]\n Do you understand what I mean young one? 	[麗美托拉]\n年輕人，你懂我的意思嗎？
+say	 Must you love the one that has hair of snakes? Reconsider this love and think about it earnestly. 	你非得愛上那個有一頭蛇髮的人不可嗎？\n重新考慮這段愛情，認真想一想吧。
+say	[Lhimetorra]\n What do you think? Isn't this a great opportunity to ponder about the relationship. 	[麗美托拉]\n你覺得呢？這不正是思考這段關係的好機會嗎？
+say	 It is a hint saying that a strong hairstyle is the key to turning over the situation. Change your hairstyle! 	這是個提示：強勢的髮型是扭轉局面的關鍵。\n換個髮型吧！
+say	[Lhimetorra]\n Fashion is in the hands of those who are ahead! 	[麗美托拉]\n時尚掌握在領先者的手中！
+say	 Love must have two things: great strength and the will to live. Have you thought about whether or not you can overcome this with your current self? 	愛情必須具備兩樣東西：強大的力量與求生的意志。\n你想過以現在的自己能不能克服這一切嗎？
+say	[Lhimetorra]\n Know love and know thyself! 	[麗美托拉]\n了解愛情，也要了解自己！
+say	 A scythe may seem burdensome but a strong Baphomet can freely use it. \n It is the same concept. you are ready, any type of love is possible. There is no such thing as impossible. 	鐮刀看似累贅，但強大的巴風特卻能運用自如。\n道理是一樣的。只要你準備好了，任何愛情都有可能。\n沒有什麼是不可能的。
+say	[Lhimetorra]\n Love requires preparation as well! 	[麗美托拉]\n愛情也需要做好準備！
+say	 There are those who are born, destined to run into this wall, an obstacle. Your love seems to have reached that wall.. It must be hard. 	有些人天生注定會撞上這道牆、這個障礙。\n你的愛情似乎已經碰到那道牆了……一定很辛苦吧。
+say	[Lhimetorra]\n What a pity. 	[麗美托拉]\n真是可惜。
+say	 This Baphomet looks as it is having a hard time. The person must be exhausted even it may not seem so. 	這隻巴風特看起來很辛苦。\n那個人一定也很疲憊，即使表面上看不出來。
+say	[Lhimetorra]\n Approach then with affection. 	[麗美托拉]\n帶著愛意去接近對方吧。
+say	 Can't you hear the cry of the card? It is suffering. Love is like that.. 	你聽不見卡片的哭泣嗎？它正在受苦。愛情就是這樣……
+say	[Lhimetorra]\n So don't be upset about it! 	[麗美托拉]\n所以別為此難過！
+say	 Your love right now is so bored that it is yawning. How about trying something fresh and new? 	你現在的愛情無聊到在打哈欠了。\n要不要試試新鮮的事物呢？
+say	[Lhimetorra]\n Try changing your dating style. 	[麗美托拉]\n試著改變一下約會的方式吧。
+say	 Deep sleep brings happiness and dreams. I think what you need right now is sleep. 	沉睡會帶來幸福與夢想。\n我想你現在需要的是睡眠。
+say	[Lhimetorra]\n Get some sleep. 	[麗美托拉]\n好好睡一覺吧。
+say	 I feel some sort of emptiness.. Maybe there is a gap in your love? 	我感覺到某種空虛……\n也許你的愛情之中有一道縫隙？
+say	[Lhimetorra]\n Take a close look. 	[麗美托拉]\n仔細看一看吧。
+say	 Even a traditional beauty can seem cold to others. Try looking at your loved one from a different point of view. 	就算是傳統美人，在別人眼中也可能顯得冷淡。\n試著從不同的角度看看你心愛的人吧。
+say	[Lhimetorra]\n Look at love from a different perspective. You never know when you'll be able to discover something. 	[麗美托拉]\n從不同的角度看待愛情吧。\n說不定什麼時候就會有新發現。
+say	 They may seem dreary and ominous but their attire is spotless. They show devotion to the other. \n Even though you are not satisfied with your love right now, take a look at their attire. 	他們看起來陰沉不祥，衣著卻一塵不染，代表他們對另一半的奉獻。\n即使你現在對這段愛情不滿意，也看看對方的衣著吧。
+say	[Lhimetorra]\n it is carefully worn, their heart for you can be seen in it as well.. 	[麗美托拉]\n如果穿得很用心，從中也能看出對方對你的心意……
+say	 There is a person you must not deal with thoughtlessly nearby. Don't say or do anything carelessly. You must be careful when dealing with this person. 	附近有個你不能輕率對待的人。\n不要隨便說話或行動。和這個人相處時一定要小心。
+say	[Lhimetorra]\n Bear that in mind. 	[麗美托拉]\n要記住這一點。
+say	 Even the wind blows and the trail of her clothes flutter, her posture never changes. Loving a person with that type of heart will bring goodwill and happiness. 	即使風吹動她的衣襬，她的姿態也從不改變。\n用那樣的心去愛一個人，會帶來善意與幸福。
+say	[Lhimetorra]\n Keep a righteous heart and mind. 	[麗美托拉]\n保持正直的心與想法吧。
+say	 That lightens and attacks with a pickaxe! You must aggressively move forward. What do you think? Your fortune is a good one. 	閃現光芒並揮著鶴嘴鋤攻擊！你必須積極地向前邁進。\n你覺得呢？你的運勢很好。
+say	[Lhimetorra]\n Is your heart ready young one? 	[麗美托拉]\n年輕人，你的心準備好了嗎？
+say	 The card only shows gaunt bones, but notice how it has all the necessary tools?\n Even though your love right now may seem as there is nothing to it, it has everything you need. 	卡片上只有瘦骨嶙峋的骨頭，但你注意到它把需要的工具都帶齊了嗎？\n即使你現在的愛情看似空無一物，其實你需要的一切都在。
+say	[Lhimetorra]\n Don't get too greedy about things. 	[麗美托拉]\n凡事別太貪心。
+say	 It has a lantern on its back and even in its hand.. it believes one light is insufficient. \n you are only shining one type of light to your loved one, shining another might help. 	它背上有燈籠，連手上也拿著……它認為一盞燈不夠。\n如果你只對心愛的人照出一種光，再多照一種也許會有幫助。
+say	[Lhimetorra]\n They might be feeling that one is not enough. 	[麗美托拉]\n對方可能覺得一種還不夠。
+say	 You know the smile of Mona Lisa.. Perhaps the person you are looking at has the same expression? 	你知道蒙娜麗莎的微笑吧……\n也許你注視的那個人也有同樣的表情？
+say	[Lhimetorra]\n Don't try to gaze straight them. Make an effort to approach them. 	[麗美托拉]\n別一直盯著對方看，努力去接近對方吧。
+say	 A knight on a horse is a fantasy in every person's heart. Make it so that this fantasy becomes real. 	騎在馬上的騎士是每個人心中的幻想。\n讓這個幻想成真吧。
+say	[Lhimetorra]\n Then there will surely be progress. 	[麗美托拉]\n那樣一定會有進展。
+say	 Is that soldier waiting to attack? I can feel great tension between the horse and knight. \n Don't run forward carelessly. Raise your sword and wait for your chance. 	那位士兵在等待出擊嗎？我能感受到馬與騎士之間強烈的緊張感。\n不要冒冒失失地往前衝。舉起劍，等待時機吧。
+say	[Lhimetorra]\n This means now is a time to wait. How about it, would you like to wait a while? 	[麗美托拉]\n意思是現在是等待的時候。\n怎麼樣，要不要等一陣子？
+say	 He is falling asleep awaiting a battle. Is it because he is laid back, or simply pathetic? Depends on the situation I suppose. \n But you've got to give him credit for his boldness. 	他在等待戰鬥時睡著了。是因為從容，還是單純很遜呢？我想要看情況吧。\n不過，他的膽量倒是值得肯定。
+say	[Lhimetorra]\n How about becoming a brave warrior in the battle of love? 	[麗美托拉]\n要不要在愛情的戰場上當個勇敢的戰士？
+say	 Very favorable. It's to a point that I can feel strong energy from the card. I will give some of this energy to you. 	非常吉利。好到我能從卡片上感受到強大的能量。\n我分一些能量給你吧。
+say	[Lhimetorra]\n Devote that energy to love..! 	[麗美托拉]\n把那股能量投注在愛情上吧……！
+say	 What does the god of death have to say about love? It is something ominous for sure. 	死神對愛情有什麼話要說呢？\n一定是不祥的事。
+say	[Lhimetorra]\n I think it is trying to give a warning. Be careful. 	[麗美托拉]\n我想它是在給你警告。要小心。
+say	 Hmm. How about giving a cute puppy as a gift? One with a round nose. Then they will surely be happy. 	嗯。要不要送一隻可愛的小狗當禮物？鼻子圓圓的那種。\n那對方一定會很高興。
+say	[Lhimetorra]\n But can't help it they don't like puppies. 	[麗美托拉]\n不過如果對方不喜歡小狗，那也沒辦法。
+say	 I can tell what it was doing from the way it is crying while holding an axe with blood. It is deeply wounded by love. 	看它拿著沾血的斧頭哭泣的樣子，就知道它做了什麼。\n它被愛情深深傷害了。
+say	[Lhimetorra]\n that wound isn't cured soon, it will become as Anubis wanted. 	[麗美托拉]\n如果那道傷口沒有盡快治好，就會如胡狼頭神所願了。
+say	 The pattern of the clothes symbolizes a warning. It is saying to be careful of love. 	衣服的花紋象徵著警告。\n它在說要小心愛情。
+say	[Lhimetorra]\nBe cautious. 	[麗美托拉]\n要謹慎。
+say	 He is a warning you not to drool over someone else. 	他在警告你，不要對別人流口水。
+say	[Lhimetorra]\n That's bad! You will be punished! 	[麗美托拉]\n那樣不行！你會受到懲罰的！
+say	 Who is he so fiercly gazing at with those grand muscles? He is looking at someone else for sure. 	他用那身壯碩的肌肉，這麼兇狠地瞪著誰呢？\n他一定是在看別人。
+say	[Lhimetorra]\n Don't get sidetracked and look elsewhere! You will be cursed! 	[麗美托拉]\n不要分心去看別的地方！你會被詛咒的！
+say	 Strengthen your body and observe the target. That is the step to success. 	鍛鍊身體，觀察目標。\n這就是邁向成功的步驟。
+say	[Lhimetorra]\n you want love as well, why don't you take the card's advice and prepare yourself first? 	[麗美托拉]\n如果你也想要愛情，何不聽從卡片的建議，先做好準備呢？
+say	 His navel is very pretty. You have to meet someone with that type of navel to be happy. 	他的肚臍非常漂亮。\n你得遇到擁有那種肚臍的人才會幸福。
+say	[Lhimetorra]\n Ok? Keep that in mind~ 	[麗美托拉]\n知道嗎？要記住喔～
+say	 You'll get hurt you mess around. This card is giving you a piece of advice. 	如果你亂來，就會受傷。\n這張卡片在給你一個忠告。
+say	[Lhimetorra]\n You did something wrong to your loved one, didn't you? Make an effort to make up for it~! 	[麗美托拉]\n你對心愛的人做了什麼錯事，對吧？\n努力去彌補吧～！
+say	 From the way he is massaging its back because of a shoulder cramp, maybe your love is seeking someone to massage them. Love starts from little thoughts.	看他因為肩膀抽筋而在按摩背部的樣子，也許你的另一半正在找人幫忙按摩。\n愛情是從小小的心意開始的。
+say	[Lhimetorra]\n Next time you meet them, give them a massage. Start with the little things. 	[麗美托拉]\n下次見面時，幫對方按摩吧。\n從小事做起。
+say	 His expression is in awe. When encountering an absurd incident, his face and expression becomes peculiarly distorted. \n I think the one you are looking towards has that type of expression. 	他的表情充滿驚愕。遇到荒唐的事時，他的臉和表情會變得異常扭曲。\n我想你注視的那個人就是那種表情。
+say	[Lhimetorra]\n Did you do something absurd to that person? Are you sure? Think about it~ 	[麗美托拉]\n你是不是對那個人做了什麼荒唐的事？\n你確定沒有嗎？好好想想吧～
+say	 the lover does something wrong he pokes them with a needle. How scary.. 	如果戀人做錯事，他就會用針去戳。真可怕……
+say	 A person's heart is like this card. you flip it over nobody can tell what is behind it. Try turning the person's card over. 	人心就像這張卡片。不翻過來，誰也不知道背面是什麼。\n試著把那個人的卡片翻過來吧。
+say	[Lhimetorra]\n You must approach their true heart. Understand? 	[麗美托拉]\n你必須接近對方的真心。懂嗎？
+say	 Jokers are sly, but that is just because it is their habit. \n The reason the person may seem capricious or cunning is partially because they are born like that. 	裘卡很狡猾，但那只是他的習慣。\n那個人之所以顯得反覆無常或狡詐，有一部分是天生的。
+say	[Lhimetorra]\n Will you be able to approach them regardless? To do so, you must prepare you heart.. mm.. 	[麗美托拉]\n即使如此，你還能接近對方嗎？\n要做到這一點，你得先做好心理準備……嗯……
+say	 The joker can't use any of his strength because he is tied to a card. Perhaps the person is caught in something and can't show their true merit? 	裘卡被綁在卡片上，一點力氣都使不出來。\n也許那個人被什麼東西困住，無法發揮真正的長處？
+say	[Lhimetorra]\n you love them, free them from the chains tying them down.. That is consideration.. and love 	[麗美托拉]\n如果你愛對方，就幫他解開束縛他的鎖鏈……\n那就是體貼……也是愛
+say	 Don't get fooled by tricks. They are a person, too. They know how to lie once in a while. Search for the trick calmly and carefully. 	別被把戲騙了。對方也是人，偶爾也會說謊。\n冷靜、仔細地找出其中的把戲吧。
+say	[Lhimetorra]\n And then search for a different route. That is the wise decision. 	[麗美托拉]\n然後再找另一條路。這才是明智的決定。
+say	 It is saying that daring action is necessary, such as that of the Hode that strikes up from the sand. 	它在說，你需要大膽的行動，就像從沙中竄出攻擊的蚯蚓一樣。
+say	[Lhimetorra]\n Maybe you are discouraged a little too much right now. Be brave and daring young one. 	[麗美托拉]\n也許你現在有點太灰心了。\n年輕人，勇敢大膽一點吧。
+say	 Seeing that the Hode spits out sand to those who bother them, you must have done something to bother the person somehow. 	蚯蚓會對打擾牠的人吐沙，所以你一定是做了什麼打擾到對方的事。
+say	[Lhimetorra]\n Maybe you are being troublesome? Make an effort to relax a little more. 	[麗美托拉]\n也許你給人添麻煩了？\n試著再放輕鬆一點吧。
+say	 The Hode has a very strong will to live. It is to survive in the forest. It is suggesting dating with that kind of will.	蚯蚓有非常強烈的求生意志，那是為了在森林裡活下去。\n它建議你用那樣的意志去談戀愛。
+say	[Lhimetorra]\n Hmm, try love with more spirit. You will get good results. 	[麗美托拉]\n嗯，用更有活力的方式去愛吧。\n你會得到好結果的。
+say	 Ah.. there is a noble person up north. North it is. This direction will never change. 	啊……北方有一位貴人。就是北方。\n這個方向絕對不會改變。
+say	[Lhimetorra]\n Trust me and go for it. 	[麗美托拉]\n相信我，去吧。
+say	 A walking bull is rare. The person you are looking towards is that rare. Don't let go of them. You may never see them again.. 	會走路的公牛很少見。你注視的那個人就是那麼難得。\n別放手。你可能再也見不到對方了……
+say	[Lhimetorra]\n The card is saying this. 	[麗美托拉]\n卡片是這麼說的。
+say	 Can you see the strong muscles that even arrows cannot pierce? The person is like that, too. 	你看得見那連箭都射不穿的強壯肌肉嗎？\n那個人也是那樣。
+say	[Lhimetorra]\n To attack with love.. you will need a stronger attack.. Mmm.. 	[麗美托拉]\n要用愛情進攻……你需要更強的攻勢……嗯……
+say	 The scariest thing is not the hammer nor horn. It is the massive legs that support its heavy weight. Nobody can survive a hit by those legs. The person is also probably hiding the most dangerous part. 	最可怕的不是鎚子也不是角，而是支撐沉重身軀的粗壯雙腿。\n被那雙腿踢中，沒有人能活下來。\n那個人大概也把最危險的部分藏起來了。
+say	[Lhimetorra]\n You must love but be careful at the same time. You never know when you will be hit by the hind legs. 	[麗美托拉]\n你要去愛，同時也要小心。\n誰也不知道什麼時候會被後腿踢到。
+say	 No matter how fearful the bull may be, it has a nose ring, it has already been tamed by humans. No matter how astonishing that person may be, taming is your responsibility. 	不管公牛有多可怕，只要戴著鼻環，就代表牠已經被人類馴服了。\n不管那個人多麼驚人，馴服對方是你的責任。
+say	[Lhimetorra]\n Approach them with more sincerity and consideration. 	[麗美托拉]\n用更多的誠意與體貼去接近對方吧。
+say	[Lhimetorra]\n You seeked advice about love. \n Even if you may not pleased with it, consider it calmly and make an effort to find true happiness. 	[麗美托拉]\n你詢問了關於愛情的建議。\n即使結果不如你意，也請冷靜想一想，努力去找到真正的幸福。
+say	[Lhimetorra]\n Then... 	[麗美托拉]\n那麼……
+say	[Lhimetorra]\n Ooh... something about your fortune is starting to show... 	[麗美托拉]\n喔喔……你的運勢開始浮現了……
+say	 You must work hard to become wealthy. Don't think of other things.. Focus on and put effort into achieving your goals. 	想變有錢就得努力工作。別想其他事情……\n專心努力，達成你的目標。
+say	[Lhimetorra]\n Then good luck and try your best. 	[麗美托拉]\n那就祝你好運，加油吧。
+say	 Something very rare may come your way. A gold mine has been the dream of many since ancient times. You have a gold mine right in front of you. 	非常稀有的東西可能會找上你。\n金礦自古以來就是許多人的夢想。你的眼前就有一座金礦。
+say	[Lhimetorra]\n All in all, a big fortune is right in front of your eyes. I'll be looking forward to it. 	[麗美托拉]\n總之，一大筆財富就在你眼前。我很期待喔。
+say	 In the stomach pocket, there must be a secret treasure. There may be something in your pocket as well. 	肚子的口袋裡一定有祕密寶物。\n你的口袋裡說不定也有什麼東西。
+say	[Lhimetorra]\n Are you hiding things from other people? You should get rid of them. They may bring bad luck. 	[麗美托拉]\n你是不是有東西瞞著別人？最好把它處理掉。\n那可能會帶來厄運。
+say	 The card says that you should not be too greedy, for that may cause you to dig your own grave. 	卡片說你不該太貪心，因為那可能讓你自掘墳墓。
+say	[Lhimetorra]\n You may not feel good about it, but you should accept the card's advice..! 	[麗美托拉]\n也許你聽了不舒服，但還是接受卡片的建議吧……！
+say	 Did you know that a moth's wings has infinite amounts of powder on it? A moth symbolizes wealth in the sense that it can gather wealth just as the powder on its wings. 	你知道飛蛾的翅膀上有數不清的鱗粉嗎？\n飛蛾象徵財富，因為牠能像翅膀上的鱗粉一樣聚集財富。
+say	[Lhimetorra]\n Young one, you will gather much wealth. 	[麗美托拉]\n年輕人，你會累積很多財富。
+say	 You must work hard to become wealthy. Don't think of other things. Simply focusing on your goals putting effort into it will help. 	想變有錢就得努力工作。別想其他事情。\n只要專注在目標上並付出努力，就會有幫助。
+say	[Lhimetorra]\n Good luck and try your best. 	[麗美托拉]\n祝你好運，加油吧。
+say	 There is a common saying that when a moth flaps its wings, wealth will fly away as well. It's not a very good sign. 	俗話說，飛蛾一拍翅膀，財富也會跟著飛走。\n這不是什麼好兆頭。
+say	[Lhimetorra]\n Be careful not to lose your assets. Take good care of your wallet. 	[麗美托拉]\n小心別讓財產流失了。好好看緊你的錢包。
+say	 Dustiness teeth are very strong. This means.. 	獵蠅的牙齒非常堅硬。意思是……
+say	[Lhimetorra]\n Your tooth will become a gold tooth?! 	[麗美托拉]\n你的牙齒會變成金牙？！
+say	 When a dustiness flies around, a big expense comes up. You may need to spend some money soon. 	獵蠅到處亂飛的時候，就會有一筆大開銷。\n你可能很快就得花一筆錢了。
+say	[Lhimetorra]\n You might want to set up a budget to prepare for this expense. 	[麗美托拉]\n你最好先編好預算，為這筆開銷做準備。
+say	 Dracula brings in money. Maybe it is the moral influence from when it was a count. It is expensive to be a vampire, but I've never seen a poor one before. 	德古拉男爵會帶來金錢。也許是他當伯爵時留下的影響吧。\n當吸血鬼很花錢，但我從沒見過窮吸血鬼。
+say	[Lhimetorra]\n You don't need to worry about money. 	[麗美托拉]\n你不用擔心錢的問題。
+say	 To Dracula, money is not important. Blood is more valuable. To you, money must not be that important. You don't need to be concerned about money. 	對德古拉男爵來說，錢並不重要，血才更珍貴。\n對你來說，錢應該也沒那麼重要。你不用為錢煩惱。
+say	[Lhimetorra]\n How about it? Try being a little more casual about money. 	[麗美托拉]\n怎麼樣？試著對錢看開一點吧。
+say	 Dracula mocks human's money. To him it is worthless. 	德古拉男爵嘲笑人類的錢。\n對他來說，錢一文不值。
+say	[Lhimetorra]\n You should not be so concerned about money and assets, too. 	[麗美托拉]\n你也不該太在意金錢和財產。
+say	 No matter what, stealing is wrong! Even a Drake blesses you in the name of pirates! Stealing is forbidden! 	無論如何，偷竊就是不對！\n連海盜之王都以海盜之名祝福你！禁止偷竊！
+say	[Lhimetorra]\n Noooooooo stealing! 	[麗美托拉]\n不～～～准～～～偷～～～！
+say	 You will gather good fortune in a secretive and peculiar way.. Although, there seems to be shadows over some parts of your life. 	你會以隱密又奇特的方式聚集好運……\n不過，你的人生似乎有些地方蒙上了陰影。
+say	[Lhimetorra]\n It's an uneasy fortune. Are you ready? 	[麗美托拉]\n這是令人不安的運勢。你準備好了嗎？
+say	 The reason pirates indulge in others assets in the vast rough ocean, is because it is the only way to let the people of the land know of their existence. 	海盜之所以在廣闊狂暴的大海上掠奪別人的財物，\n是因為那是讓陸地上的人知道他們存在的唯一方法。
+say	[Lhimetorra]\n But those who live on land do not need to do so. Don't look over other people's belongings. It is the advice of a pirate. 	[麗美托拉]\n但住在陸地上的人不需要那樣做。\n別覬覦別人的東西。這是海盜的忠告。
+say	 Marina prefers clean funds. It hates suspicious money. Your possessions should be clean as well. 	水母喜歡乾淨的錢，討厭來路不明的錢。\n你的財物也應該是乾淨的。
+say	[Lhimetorra]\n Why? The Marina might get rid of it all. 	[麗美托拉]\n為什麼？因為水母可能會把它們全部清掉。
+say	 The Marina gathers money quietly, little by little, and freely roaming at the same time. That's the real way to make money. The Marina is suggesting this method to you. 	水母會一點一點地安靜存錢，同時又自由自在地四處漂流。\n這才是真正賺錢的方法。水母建議你用這個方法。
+say	[Lhimetorra]\n You should take a shot at it. You've got nothing to lose. 	[麗美托拉]\n你應該試試看。反正也沒什麼損失。
+say	 The Marina is not interested in money. The card suggests that you will resemble these traits as well. You will enjoy life apart from money. 	水母對錢沒興趣。卡片暗示你也會變得像牠一樣。\n你會享受與金錢無關的人生。
+say	[Lhimetorra]\n That's the fortune from a Marina card. 	[麗美托拉]\n這就是水母卡片的運勢。
+say	 You will gather money swiftly and quietly, then boom~ blow it all at once. 	你會又快又安靜地存下錢，然後砰～一口氣全花光。
+say	[Lhimetorra]\n Very witty, hoho. 	[麗美托拉]\n真是幽默，呵呵。
+say	 The Marionette treasures art over wealth. Bear that in mind. Honor over assets. 	傀儡娃娃重視藝術勝過財富。要記住這一點。\n名譽重於財產。
+say	[Lhimetorra]\n What an important lesson.. Mmm... 	[麗美托拉]\n真是重要的一課……嗯……
+say	 The Marionette likes shiny money. Not dull money, but the shiny kind. 	傀儡娃娃喜歡閃亮的錢。不是暗淡的錢，而是閃閃發亮的那種。
+say	[Lhimetorra]\n Anyways, search for that type of money. 	[麗美托拉]\n總之，去找那種錢吧。
+say	 The Marionette requires lots of money. Its expenditures are enormous. You must have many expenditures ahead of you. 	傀儡娃娃需要很多錢，牠的開銷大得驚人。\n你接下來一定會有很多開銷。
+say	[Lhimetorra]\n A gloomy fortune. How about being cautious? 	[麗美托拉]\n真是令人沮喪的運勢。要不要小心一點？
+say	 The Marionette uses a lot of money. There is someone around you that is like that, too. 	傀儡娃娃很會花錢。你身邊也有一個那樣的人。
+say	[Lhimetorra]\n There is a person like that for sure. You should watch out. 	[麗美托拉]\n一定有那樣的人。你要小心。
+say	 The hair of the Medusa symbolizes the amount of wealth. Seems as something good will happen to you, young one. 	米杜沙的頭髮象徵財富的多寡。\n年輕人，看來你會遇到好事。
+say	[Lhimetorra]\n You can look forward to it. 	[麗美托拉]\n你可以好好期待。
+say	 The hair of the Medusa are all snakes. Snakes symbolize greed and slyness. When gathering things, it seems as a cunning force will join you. It's not exactly a bright sign.. 	米杜沙的頭髮全是蛇，而蛇象徵貪婪與狡猾。\n在你累積財物時，似乎會有狡詐的勢力加入你。\n這不完全是好兆頭……
+say	[Lhimetorra]\n But you surely will get money. Hmm.. 	[麗美托拉]\n不過你一定會得到錢的。嗯……
+say	 The Medusa is strongly recommending saving. This card is telling you to save. It says to put many savings accounts in your hair and make yourself resemble its head shape. 	米杜沙強烈建議你存錢。這張卡片叫你要儲蓄。\n它說要在頭髮上掛滿存摺，讓自己看起來像它的頭一樣。
+say	[Lhimetorra]\n That is what it believes to be wealth. Oooh! 	[麗美托拉]\n這就是它心目中的財富。喔喔！
+say	 The Medusa does not enjoy playing with money. you are attempting to use money other than the way it should be used, you should stop. Why? 	米杜沙不喜歡拿錢來玩。\n如果你想把錢用在不正當的地方，最好住手。為什麼？
+say	[Lhimetorra]\n Because there can be a curse of the Medusa. 	[麗美托拉]\n因為可能會遭到米杜沙的詛咒。
+say	 The great strength of the Baphomet brings in fortune. It seems as you will be able to gather much wealth with the aid of the Baphomet's force! 	巴風特的強大力量會帶來財運。\n看來在巴風特之力的幫助下，你能累積大量財富！
+say	[Lhimetorra]\n It's a good sign! Congratulations! 	[麗美托拉]\n這是好兆頭！恭喜你！
+say	 The scythe of the Baphomet means a strong tool to gather wealth. you have a strong tool like his, it should be easy to gather wealth. 	巴風特的鐮刀，代表能聚集財富的強大工具。\n如果你也有像他那樣強大的工具，累積財富應該很容易。
+say	[Lhimetorra]\n What the Baphomet is trying to say is, find a mean that can help you like his tool. 	[麗美托拉]\n巴風特想說的是，找到像他的工具一樣能幫助你的手段。
+say	 How about getting involved in raising cattle? It seems like you can gather much wealth through it. 	要不要試試看養牛呢？\n你似乎能從中賺到很多錢。
+say	 The Baphomet would like a tribute. He is saying that you do, he will return great benefits. 	巴風特想要貢品。他說只要你獻上貢品，他就會回報你很大的好處。
+say	[Lhimetorra]\n So try offering a part of your assets to the Baphomet. 	[麗美托拉]\n所以試著把一部分財產獻給巴風特吧。
+say	 The Sandman cries with sadness when money comes up. It is sad because money does not possess love or affection. 	一提到錢，泥人就悲傷地哭泣。\n因為錢沒有愛，也沒有感情，所以它很難過。
+say	[Lhimetorra]\n I wonder the meaning of money will slowly disappear from your life as well. 	[麗美托拉]\n不知道錢的意義是否也會慢慢從你的人生中消失呢。
+say	 The Sandman is screaming because it saw too much money. It saw the money in the hands of your future. I wonder what all that money is? 	泥人在尖叫，因為它看到太多錢了。\n它看到了你未來手中的錢。那些錢到底是什麼呢？
+say	[Lhimetorra]\n I wonder.. Aren't you curious? 	[麗美托拉]\n真好奇……你不好奇嗎？
+say	 The Sandman's body is empty inside. Your wallet seems to be emtpy, too. You should save up some money. 	泥人的身體裡面是空的。你的錢包似乎也是空的。\n你該存點錢了。
+say	[Lhimetorra]\n The Sandman likes to save, too. Even a monster likes to save, but when a human doesn't... 	[麗美托拉]\n泥人也喜歡存錢。\n連魔物都喜歡存錢，人類卻不存……
+say	 Money is like sand. Even you save it, once the wind blows, it disappears. This card shows the emptiness of money. 	錢就像沙子。就算存下來，風一吹就不見了。\n這張卡片顯示了金錢的空虛。
+say	[Lhimetorra]\n Indeed, money is futile. 	[麗美托拉]\n的確，錢是一場空。
+say	 Sohee is wearing a fine article. To wear something like that, you would need plenty of money. Do you know what the secret is? Sohee saved very much when she was once alive. 	鬼女穿著華麗的衣服。要穿那樣的衣服，得要有很多錢。\n你知道祕訣是什麼嗎？鬼女生前存了很多錢。
+say	[Lhimetorra]\n So you should start saving, too. 	[麗美托拉]\n所以你也該開始存錢了。
+say	 Sohee hates misers. She believes she has become like that because of a miser. Don't be stingy in front of Sohee! 	鬼女討厭吝嗇鬼。她認為自己會變成這樣，都是因為某個吝嗇鬼。\n在鬼女面前不要小氣！
+say	[Lhimetorra]\n That type of stinginess will spite other people. Use money when it is necessary. 	[麗美托拉]\n那種小氣會招來別人的怨恨。\n該花錢的時候就要花。
+say	 Sohee dislikes the wealthy. They try to gather money, but never use it for others. you don't want to be cursed by Sohee, you need to learn how to be generous with money. 	鬼女討厭有錢人。他們只顧著存錢，卻從不為別人花錢。\n如果你不想被鬼女詛咒，就得學會大方用錢。
+say	[Lhimetorra]\n So you have malicious desires, forget them. An ill heart easily gathers misfortune. 	[麗美托拉]\n如果你有不好的慾望，就把它忘掉吧。\n心術不正，很容易招來不幸。
+say	 Sohee likes foreign money. They are cute and pretty. you have foreign currency, Sohee will love you. 	鬼女喜歡外國的錢，因為又可愛又漂亮。\n如果你有外國貨幣，鬼女會喜歡你的。
+say	[Lhimetorra]\n Keep an eye out for foreign currency. It will bring you luck. 	[麗美托拉]\n留意一下外國貨幣吧。它會為你帶來好運。
+say	 Those who work hard will gather great fortune. The Skeleton says diligent work will help greatly in gathering wealth. 	努力工作的人會累積大筆財富。\n邪骸戰士說，勤奮工作對累積財富有很大的幫助。
+say	[Lhimetorra]\n Hmm~ a ghost is saying strange things. 	[麗美托拉]\n嗯～鬼魂說了奇怪的話呢。
+say	 Its youth is gone after a lifetime of chasing after gold. It became a monster with only bones left. No matter how much you like money and your work, look after your life as well. 	它一輩子追逐黃金，青春就這樣逝去，最後變成只剩骨頭的魔物。\n不管你多喜歡錢和工作，也要顧好自己的人生。
+say	[Lhimetorra]\n There is much more to life than wealth. 	[麗美托拉]\n人生中有比財富更重要的東西。
+say	 To become rich, you must work hard as you became a skeleton. The Skeleton is saying to work hard until you become a skeleton. 	想變有錢，就得拚命工作到變成骷髏一樣。\n邪骸戰士說要努力工作，直到變成骷髏為止。
+say	[Lhimetorra]\n Then not only the Skeleton, but many people will repay you greatly. 	[麗美托拉]\n這樣一來，不只邪骸戰士，很多人都會大大回報你。
+say	 The Skeleton says that you can make money by going north. Go north. 	邪骸戰士說往北走就能賺到錢。往北走吧。
+say	[Lhimetorra]\n There must be great fortune in that direction. 	[麗美托拉]\n那個方向一定有很大的財運。
+say	 A knight is a job that requires a lot of money. A hint of a big expense. You might want to tighten your belt. 	騎士是需要很多錢的職業。這暗示有一大筆開銷。\n你最好勒緊褲帶。
+say	[Lhimetorra]\n That is, you don't want go to bankrupt. 	[麗美托拉]\n也就是說，你可不想破產吧。
+say	 Knights do not fight for money. they did, they would be a mercenary. A knight reaches for something higher. What the knight wants to tell you is the way to live. 	騎士不是為了錢而戰。如果是，那就成了傭兵。\n騎士追求的是更崇高的東西。騎士想告訴你的是生存之道。
+say	[Lhimetorra]\n Set a goal higher than money and wealth. Do you understand, young one? 	[麗美托拉]\n設定一個比金錢財富更高的目標吧。\n年輕人，你明白嗎？
+say	 A knight values honor more than fortune. They consider discussing wealth itself dirty not worthy. How would you be able to ask such a knight a fortune about wealth? 	騎士重視榮譽勝過財富，認為談論財富本身就是骯髒、不值一提的事。\n你怎麼能向這樣的騎士詢問財運呢？
+say	[Lhimetorra]\n The knight says that a new road of life will open once you look away from fortune. 	[麗美托拉]\n騎士說，只要你不再盯著財富，人生的新道路就會展開。
+say	 You need to think of an ideal more noble than money. The fortune the knight suggests is this: Knights never speak of ways to make money. 	你需要一個比金錢更崇高的理想。\n騎士給的運勢是：騎士從不談論賺錢的方法。
+say	[Lhimetorra]\n Compared to life, they believe money is foolish. The knight would like to understand these ideas of life. 	[麗美托拉]\n他們認為和人生相比，錢是愚蠢的。\n騎士希望你能理解這種人生觀。
+say	 Working hard is the only way to gather wealth; don't get sidetracked and put effort into working will help your fortune. 	努力工作是累積財富的唯一方法。\n別分心，專注工作就能提升你的財運。
+say	[Lhimetorra]\n So do your best. 	[麗美托拉]\n所以盡力而為吧。
+say	 What does the god of death have to say about wealth? It is surely a bad omen. It is trying to warn something. 	死神對財運有什麼話要說呢？一定是凶兆。\n它想警告你某件事。
+say	[Lhimetorra]\n Be careful. It is the word of the god of death. 	[麗美托拉]\n要小心。這是死神的話。
+say	 The Anubis is very interested in the sacrifices offered. The offerings he likes are youth and effort. 	胡狼頭神對獻上的祭品很有興趣。\n他喜歡的供品是青春與努力。
+say	[Lhimetorra]\n you offer these two things, the Anubis says he will bring you wealth. 	[麗美托拉]\n胡狼頭神說，只要你獻上這兩樣東西，他就會帶給你財富。
+say	 The Anubis is giving a warning of the west. There is a being there that can break away your wealth. 	胡狼頭神在警告你注意西方。\n那裡有個能毀掉你財富的存在。
+say	[Lhimetorra]\n you want to protect your assets, beware of the west. 	[麗美托拉]\n如果想保住財產，就要提防西方。
+say	 The Anubis hates those who try to gather money for his death. He believes it's a waste of money. Don't make the mistake of gathering money for death. 	胡狼頭神討厭為了自己的死後而存錢的人，他認為那是浪費。\n不要犯下為死亡存錢的錯誤。
+say	[Lhimetorra]\n This is the true advice of a Anubis. 	[麗美托拉]\n這是胡狼頭神真心的忠告。
+say	 The Orc Lord possesses much wealth. It's because of greed. Greed is essential in collecting money. The desire and greediness to make money is not something to be ashamed about. Be diligent and go make money. 	獸人酋長擁有大量財富，那是因為貪婪。貪婪是累積金錢不可或缺的。\n想賺錢的慾望和貪心不是什麼丟臉的事。勤奮地去賺錢吧。
+say	[Lhimetorra]\n But, too much greed is forbidden. 	[麗美托拉]\n不過，過度貪婪是不行的。
+say	 The Orc Lord starts drooling about anything involving money. He targets anybody with money. 	只要和錢有關，獸人酋長就會開始流口水。\n他會盯上任何有錢的人。
+say	[Lhimetorra]\n Therefore, don't speak of money to the Orc Lord. 	[麗美托拉]\n所以，別在獸人酋長面前談錢。
+say	[Lhimetorra]\n Same goes for humans. Be wary of those who are avaricious like the Orc Lord. 	[麗美托拉]\n人也一樣。要提防像獸人酋長那樣貪得無厭的人。
+say	 There should be great wealth awaiting in the direction the Orc Lord's horn is pointing. The card is directing towards.. 	獸人酋長的角所指的方向，應該有大筆財富在等著你。\n卡片指著的方向是……
+say	[Lhimetorra]\n The northwest? Would you like to try your luck in that direction? 	[麗美托拉]\n西北方？要不要往那個方向試試運氣？
+say	 The Orc Lord likes gold. Of all the treasures, gold is the best. Closely watch gold. 	獸人酋長喜歡黃金。所有寶物之中，黃金最好。\n密切留意黃金吧。
+say	[Lhimetorra]\n Gold is rather peculiar compared to other assets. 	[麗美托拉]\n和其他財產比起來，黃金是很特別的。
+say	 Jack makes money through jokes. Others' happiness is the key to his wealth. 	南瓜先生靠開玩笑賺錢。\n別人的快樂就是他致富的關鍵。
+say	[Lhimetorra]\n Why don't you learn how to make others happy? It should be of great help. 	[麗美托拉]\n何不學學怎麼讓別人快樂呢？\n應該會很有幫助。
+say	 Jack likes fun money. He detests sad and burdensome money. \n He always says this. Light-hearted and easy money isn't dangerous even it piles up. 	南瓜先生喜歡快樂的錢，討厭悲傷又沉重的錢。\n他總是這麼說：輕鬆好賺的錢，就算越堆越多也不危險。
+say	[Lhimetorra]\n As Jack's advice says, stay closer to light money. It is safer and better. 	[麗美托拉]\n就像南瓜先生的建議，多接近輕鬆的錢吧。\n那樣比較安全，也比較好。
+say	 Jack thinks of money as a foolish item. But somehow he makes that kind of money. \n That's why those who are controlled by fools consider the other a fool, too. 	南瓜先生認為錢是愚蠢的東西，但他卻不知怎麼地賺到了那種錢。\n所以被傻瓜操控的人，也會被別人當成傻瓜。
+say	[Lhimetorra]\n you don't want to be considered a fool by Jack, don't be controlled by money. \n Or else, Jack will attack. 	[麗美托拉]\n如果不想被南瓜先生當成傻瓜，就別被錢操控。\n不然，南瓜先生會發動攻擊。
+say	 Jack is asking for money. Don't be stingy about paying those who bring entertainment and fun. 	南瓜先生在要錢。\n對帶來娛樂和樂趣的人，付錢時別小氣。
+say	[Lhimetorra]\n Then, Jack will reward you in return. 	[麗美托拉]\n這樣一來，南瓜先生也會回報你。
+say	 Do you know what a joker's specialty is? It is tricking others and making money. Be wary of the joker. 	你知道裘卡的專長是什麼嗎？就是騙人賺錢。\n要提防裘卡。
+say	[Lhimetorra]\n Jokers do not exist in one form. They will aim for your money in several different ways. 	[麗美托拉]\n裘卡不只有一種樣子。\n他們會用各種不同的方式打你錢的主意。
+say	 The Joker says you let him borrow money, he will repay you with more. You're going to refuse, right? But the Joker's temptation does not end after one try. \n He will linger around you as a neighbor, or a rare item and ask for money. 	裘卡說，只要你借他錢，他就會還你更多。你會拒絕，對吧？\n但裘卡的誘惑不會只有一次。\n他會扮成鄰居，或是稀有道具，在你身邊打轉向你要錢。
+say	[Lhimetorra]\n Act wisely! You'll be in trouble you are tricked easily! 	[麗美托拉]\n要聰明行事！如果輕易被騙，你就麻煩了！
+say	 Even a joker asks for change, never give any to him. He will ask for change, then end up ask for a big sum of money. \n Jokers are like that. They have the ability to turn a small mistake into a big calamity. 	就算裘卡只要一點零錢，也絕對不要給他。\n他先要零錢，最後就會要一大筆錢。\n裘卡就是那樣，他們有本事把小錯變成大災難。
+say	[Lhimetorra]\n That's why you should be more careful about it. 	[麗美托拉]\n所以你要更小心才行。
+say	 There is only one reason a Joker requests money.. to take yours. \n His goal is not to become rich. A real foul playful one. 	裘卡要錢只有一個理由……就是拿走你的錢。\n他的目的不是變有錢。真是惡劣又愛作弄人的傢伙。
+say	[Lhimetorra]\n But losing money isn't a joke now, is it? You should be careful. 	[麗美托拉]\n不過丟了錢可不是開玩笑的，對吧？\n你要小心。
+say	 Hodes do not know about money. They just gobble everything up. But that might be the shortcut to gaining great wealth. 	蚯蚓不懂錢，牠們只會把所有東西吞下去。\n不過，那也許正是累積大筆財富的捷徑。
+say	[Lhimetorra]\n Don't focus too much on money. Just work at it. It's saying that it is the best method. 	[麗美托拉]\n別太在意錢，只管努力做事。\n它說那就是最好的方法。
+say	 Hodes do not know anything about money. But they do not forgive those who have an eye on their things. \n Not being greedy and taking care of your share is the wisest way to manage your wealth. 	蚯蚓對錢一無所知，但牠們絕不放過覬覦牠們東西的人。\n不貪心、顧好自己的那一份，就是最聰明的理財方式。
+say	[Lhimetorra]\n Indeed, the Hode is right. Do you understand as well? 	[麗美托拉]\n的確，蚯蚓說得沒錯。你也明白了嗎？
+say	 The Hode knows nothing about money. But a very rare item drops from a Hode's body. \n It has a treasure in it without knowing. 	蚯蚓對錢一無所知，但牠的身上會掉出非常稀有的道具。\n牠身上有寶物，自己卻不知道。
+say	[Lhimetorra]\n Take a careful look around you. Treasures are hidden all over. 	[麗美托拉]\n仔細看看你的周遭。寶物藏在各個地方。
+say	 Hodes are strong even though they live in the desert. Just because the environment is poor, doesn't mean that you can't gather wealth. 	蚯蚓雖然住在沙漠，卻很強壯。\n環境不好，並不代表你就無法累積財富。
+say	[Lhimetorra]\n Don't blame the environment. That excuse is only for whiners. 	[麗美托拉]\n別怪環境。那種藉口只有愛抱怨的人才會用。
+say	 Do you know the saying that says those who work like bulls become rich? Working hard is the best way. 	你知道「像牛一樣工作的人會變有錢」這句話嗎？\n努力工作是最好的方法。
+say	[Lhimetorra]\n Just like a bull. 	[麗美托拉]\n就像牛一樣。
+say	 Bulls only know how to work, but the bull itself has a lot to offer. Meat, leather, horn.. 	牛只知道工作，但牛本身就有很多價值。\n牛肉、牛皮、牛角……
+say	[Lhimetorra]\n You, too, should look after yourself and not just work. You have many hidden values. 	[麗美托拉]\n你也一樣，別只顧著工作，也要照顧自己。\n你有很多隱藏的價值。
+say	 Bulls continue to work even on gloomy days. Then they can gather a lot of things. 	牛就算在陰天也會繼續工作。\n這樣才能累積很多東西。
+say	[Lhimetorra]\n Don't be picky about the days you work. You will be able to make more money. 	[麗美托拉]\n工作別挑日子。你就能賺到更多錢。
+say	 Bulls do not like working for money. They are disgruntled when others consider labor as money. \n Shouldn't you reconsider working against your will just for money? 	牛不喜歡為了錢工作。別人把勞動當成金錢時，牠們會很不高興。\n你是不是該重新想想，只為了錢而違背自己的意願工作？
+say	[Lhimetorra]\n It is a serious problem. It is your life, so ponder about it young one. 	[麗美托拉]\n這是個嚴肅的問題。這是你的人生，年輕人，好好想想吧。
+say	[Lhimetorra]\n Most people are curious about money. \n It is a very humanly and common curiosity. Cards are very stingy about fortunes regarding wealth. 	[麗美托拉]\n大多數人都對錢很好奇。\n這是非常人性又普遍的好奇心。卡片對財運是很吝嗇的。
+say	[Lhimetorra]\n Therefore, getting a fortune like this is considered being lucky. Use this fortune to prosper. 	[麗美托拉]\n所以能得到這樣的運勢，算是很幸運了。\n好好利用這個運勢，興旺發達吧。
+say	[Lhimetorra]\n Future... the card that sees the future is beginning to speak...... Prepare yourself... 	[麗美托拉]\n未來……能看見未來的卡片開始說話了……\n請做好準備……
+say	 Youth is not eternal. At one point when you wake up, you realize you are already a middle-aged worker. \n Even reminiscing about the past over a cup of coffee can't bring back time. 	青春不是永恆的。某天醒來，你會發現自己已經是個中年礦工了。\n即使喝著咖啡回憶過去，時光也回不來了。
+say	[Lhimetorra]\n Treasure the present.. is what the card is saying. 	[麗美托拉]\n珍惜現在……卡片是這麼說的。
+say	 This fortune is foreshadowing that you will become a strong and healthy worker in the future. \n Not a normal worker, but one that has great strength and might.. 	這個運勢預示你將來會成為一名強壯健康的礦工。\n而且不是普通的礦工，是擁有強大力量的礦工……
+say	[Lhimetorra]\n You should prepare for your future. 	[麗美托拉]\n你該為自己的未來做準備了。
+say	 Smoking in a mine is an imprudent, life-threatening thing to do. You are wasting your precious life with that kind of behavior. 	在礦坑裡抽菸，是輕率又危及性命的行為。\n你那樣做，是在浪費寶貴的生命。
+say	[Lhimetorra]\n Act with a little more wisdom for your future. 	[麗美托拉]\n為了你的未來，做事明智一點吧。
+say	 You may be shoveling in the future. In a dark dark place, shoveling that requires great strength. You must be careful young one. 	你將來可能會在挖土。在黑漆漆的地方，做需要很大力氣的挖掘工作。\n年輕人，你要小心。
+say	[Lhimetorra]\n This type of fortune is never wrong. 	[麗美托拉]\n這種運勢從來不會錯。
+say	 The moth is used when it is a caterpillar and ignored after it becomes a moth, by humans. \n Which is better? 	飛蛾在幼蟲時被人類利用，變成飛蛾後就被人類冷落。\n哪一種比較好呢？
+say	[Lhimetorra]\n Check to see if there is an aspect of your life that is like the moth. 	[麗美托拉]\n看看你的人生中有沒有哪一部分像飛蛾一樣。
+say	 The moth flies around without worrying about the future. It is telling you to fly freely rather than getting anxious about the future.. 	飛蛾四處飛舞，不擔心未來。\n它要你自由飛翔，不要為未來焦慮……
+say	[Lhimetorra]\n This is the fortune from this card. 	[麗美托拉]\n這就是這張卡片的運勢。
+say	 Dustiness' teeth are very strong. This means... 	獵蠅的牙齒非常堅硬。意思是……
+say	[Lhimetorra]\n To live the future with strong teeth?! 	[麗美托拉]\n要用堅固的牙齒迎向未來？！
+say	 The moth says that this is not a time to think about wealth and prosperity. It says that someone important has appeared near you. 	飛蛾說，現在不是想財富和成功的時候。\n它說你身邊出現了一個重要的人。
+say	[Lhimetorra]\n Any ideas who that may be? 	[麗美托拉]\n你知道那可能是誰嗎？
+say	 Dustiness symbolizes a hazy future. It is similar to your mind right now. It says it is obvious. \n It says that there is no set path in the future. Isn't a relief in a way? 	獵蠅象徵模糊的未來，就和你現在的心境一樣。它說這很明顯。\n它說未來沒有既定的道路。某方面來說，這不也讓人鬆一口氣嗎？
+say	[Lhimetorra]\n It is not good nor bad, so there is always room for new possibilities. 	[麗美托拉]\n不好也不壞，所以永遠有新的可能。
+say	 Sometime in your future, a future like Dracula awaits you. 	在你未來的某個時候，有個像德古拉男爵那樣的未來在等著你。
+say	[Lhimetorra]\n If you hope for that type of future, it is no problem, but you should be careful nonetheless. 	[麗美托拉]\n如果你期望那樣的未來，那倒沒問題，但還是要小心。
+say	 If the condition is just right, vampires can live forever. But, when that perfect condition is disrupted, they meet a tragic end. 	只要條件剛好，吸血鬼就能永生。\n但是，一旦完美的條件被打破，他們就會迎來悲慘的結局。
+say	[Lhimetorra]\n This means that if you go after fame and eternal life, tragedy awaits you in the end. They are not the important things in life. 	[麗美托拉]\n意思是，如果你追求名聲和永生，最後等著你的會是悲劇。\n那些不是人生中重要的東西。
+say	 The Dracula says to be true to the present. Indeed, thinking and being true to the present is much more important than trying to figure out your future. 	德古拉男爵說，要忠於當下。\n的確，思考並忠於當下，比試圖弄清楚未來重要得多。
+say	[Lhimetorra]\n Unfortunately, I agree with it young one. 	[麗美托拉]\n很遺憾，年輕人，我同意它的說法。
+say	 Pirates do not have a future. That doesn't mean you do not have one. But.. you simply need to make more prudent decisions. 	海盜沒有未來。那不代表你也沒有未來。\n只是……你需要做出更謹慎的決定。
+say	[Lhimetorra]\n How about changing your lifestyle? That's what this means. 	[麗美托拉]\n要不要改變一下生活方式？就是這個意思。
+say	 In this world, being a pirate out in the rough seas is very dangerous. But, they do not regret their decisions. 	在這個世界上，在狂暴的大海上當海盜非常危險。\n但是，他們並不後悔自己的決定。
+say	[Lhimetorra]\n Because they find their meaning of life in the process. Young one, how about searching for the meaning of your life? 	[麗美托拉]\n因為他們在過程中找到了人生的意義。\n年輕人，要不要找找你人生的意義呢？
+say	 Pirates are remembered as pirates even after they pass away. A person's name is beyond the matter of life and death. 	海盜死後，人們依然記得他們是海盜。\n一個人的名字，超越了生死。
+say	[Lhimetorra]\n You should live with that aspect in mind.	[麗美托拉]\n你應該把這一點放在心上生活。
+say	 The Marina does not think of its future.. But I can tell you one thing. Survival. The Marina only thinks about survival and life. 	水母不會思考自己的未來……但我可以告訴你一件事：生存。\n水母只想著生存與生命。
+say	[Lhimetorra]\n You.. no, all of us should learn and do the same. 	[麗美托拉]\n你……不，我們所有人都該學習，也那樣做。
+say	 The Marina doesn't think of its future.. but I can tell you one thing. Freedom. The Marina swims freely. 	水母不會思考自己的未來……但我可以告訴你一件事：自由。\n水母自由自在地游著。
+say	[Lhimetorra]\n How about living like that, too? 	[麗美托拉]\n你要不要也那樣生活呢？
+say	 Leave your future to the Marina. The Marina treasures its precious ocean. The sea will be of great significance in your future, too. 	把你的未來交給水母吧。水母珍惜牠寶貴的海洋。\n大海在你的未來中也會有重大的意義。
+say	[Lhimetorra]\n A fisherman? Oceanographer? Pirate? Although I do not know which job it is... 	[麗美托拉]\n漁夫？海洋學家？海盜？\n雖然我不知道是哪一種職業……
+say	 A Marionette is a Marionette forever. Its past and future never changes. Its present is its future. Don't you think it is rather sad? 	傀儡娃娃永遠是傀儡娃娃。它的過去和未來永遠不變，現在就是它的未來。\n你不覺得這有點悲哀嗎？
+say	[Lhimetorra]\n But that could also be a good thing. This is the meaning of a Marionette. 	[麗美托拉]\n但那也可能是件好事。這就是傀儡娃娃的意義。
+say	 A Marionette is restrained but it has hope that it will be freed one day. 	傀儡娃娃雖然受到束縛，卻懷抱著總有一天會被解放的希望。
+say	[Lhimetorra]\n Very nice. This fortune signifies 'hope'. 	[麗美托拉]\n非常好。這個運勢代表「希望」。
+say	 The eyes of a Marionette symbolize 'challenge.' Challenge will mean a lot in your future. 	傀儡娃娃的雙眼象徵「挑戰」。\n挑戰在你的未來會有很大的意義。
+say	[Lhimetorra]\n ...to the point where that challenge will change your life. 	[麗美托拉]\n……甚至大到那個挑戰會改變你的人生。
+say	 The Marionette believes the present is more important than the future. Basically, asking about the future is pointless. 	傀儡娃娃認為現在比未來更重要。\n說穿了，問未來是沒有意義的。
+say	[Lhimetorra]\n The Marionette devotes everything into the present. It suggests that type of attitude to you, too. 	[麗美托拉]\n傀儡娃娃把一切都投注在當下。\n它也建議你抱持那樣的態度。
+say	 The Medusa symbolizes the absolute one who accepts everyone's challenge. Your future will be in a position that is challenged by many. 	米杜沙象徵接受所有人挑戰的絕對者。\n你的未來將處在被許多人挑戰的位置。
+say	[Lhimetorra]\n It could be good and bad. It is also a very tiring position. 	[麗美托拉]\n這可能是好事，也可能是壞事。\n那也是個非常累人的位置。
+say	 The Medusa symbolizes the absolute one who accepts everyone's challenge. Your future must be filled with challenges! 	米杜沙象徵接受所有人挑戰的絕對者。\n你的未來一定充滿挑戰！
+say	[Lhimetorra]\n Always challenge others! It is alright to fail, since challenge itself will become life. 	[麗美托拉]\n要不斷挑戰別人！失敗也沒關係，因為挑戰本身就會成為人生。
+say	 The Medusa says that there will be great chaos in the future. Chaos... I'm not sure what type of chaos it means, but it is definitely something that has never happened before. 	米杜沙說未來會有一場大混亂。混亂……\n我不確定是哪種混亂，但一定是前所未有的事。
+say	[Lhimetorra]\n There is something that you must fight.. and win, in your future. 	[麗美托拉]\n在你的未來，有某樣東西是你必須去對抗……並且戰勝的。
+say	 The hair of the Medusa are sticking up. It is nervous about the big change that is going to happen. A change that even makes the scary Medusa worried. 	米杜沙的頭髮都豎起來了。它對即將發生的巨變感到緊張。\n那是連可怕的米杜沙都會擔心的變化。
+say	[Lhimetorra]\n How about preparing yourself as well? 	[麗美托拉]\n你要不要也做好準備？
+say	 The Baphomet doesn't care about a human's future. They simply observe quietly. Hmm... It seems like it has nothing to say about your future as well... 	巴風特不在乎人類的未來，只是靜靜地觀察。\n嗯……看來它對你的未來也沒什麼話要說……
+say	[Lhimetorra]\n It has an unconcerned expression. 	[麗美托拉]\n它一臉事不關己的表情。
+say	 The scythe the Baphomet is holding signifies the strong will to conquer the future. \n What you need is not someone else's help or wisdom, but strong willpower. 	巴風特手中的鐮刀，代表征服未來的強大意志。\n你需要的不是別人的幫助或智慧，而是堅強的意志力。
+say	[Lhimetorra]\n Once you have that type of willpower, the road to the future will be very broad and promising. 	[麗美托拉]\n只要擁有那樣的意志力，通往未來的道路就會非常寬廣、充滿希望。
+say	 The Baphomet says that humans have no future. It says that their greed and selfishness shows no hope. \n The future will only open to those that go beyond human's greed. 	巴風特說人類沒有未來。它說人類的貪婪與自私看不到希望。\n未來只會為超越人類貪婪的人敞開。
+say	[Lhimetorra]\n The card expects something like that from you. 	[麗美托拉]\n卡片對你有那樣的期待。
+say	 The Baphomet is facing the future. No matter how much effort you put in, without an eye that looks towards the future, it is pointless. \n The Baphomet is telling you to look towards the future. 	巴風特面向著未來。不管你付出多少努力，沒有望向未來的眼光就毫無意義。\n巴風特要你望向未來。
+say	[Lhimetorra]\n To know your position right now and where to aim in the future. 	[麗美托拉]\n要知道自己現在的位置，以及未來該瞄準哪裡。
+say	 A sand's future is simply sand. Not a rock, nor mud. Some things just don't change young one. 	沙子的未來就只是沙子。不是岩石，也不是泥土。\n年輕人，有些事就是不會改變。
+say	[Lhimetorra]\n What the Sandman card is trying to say is to treasure your present self. 	[麗美托拉]\n泥人卡片想說的，是要珍惜現在的自己。
+say	 A sand dune changes its shape even after a day. The Sandman card is speaking of a future with many changes. 	沙丘過了一天就會改變形狀。\n泥人卡片說的是一個充滿變化的未來。
+say	[Lhimetorra]\n It says not to be too caught up with the present, because the future is always changing. 	[麗美托拉]\n它說不要太執著於現在，因為未來總是在變。
+say	 You will have a son in the future. Hmm? What'd you say? No plans for a baby? 	你將來會有一個兒子。嗯？你說什麼？沒打算生小孩？
+say	[Lhimetorra]\n That's why it is the future. Unexpected things happen every once in a while in the future. Lala~ 	[麗美托拉]\n所以才叫未來啊。\n未來偶爾就是會發生意想不到的事。啦啦～
+say	 There are rare and precious treasures in the sand. The Sandman says that in the vast sand of the world, a treasure, will be discovered. That treasure is you young one.	沙子裡有稀有珍貴的寶物。\n泥人說，在世界這片廣大的沙海中，會有一個寶物被發現。\n年輕人，那個寶物就是你。
+say	[Lhimetorra]\n Hmm... Expecting a lot. Hehe~ 	[麗美托拉]\n嗯……很期待喔。嘿嘿～
+say	 Do you know what a Sohee thinks the most pitiful thing is? The future. It is because she was not able to live her future. \n That is why you cannot bring up the subject of future in front of Sohee. I'm very sorry I cannot help. 	你知道鬼女覺得最可憐的是什麼嗎？就是未來。因為她沒能活到自己的未來。\n所以在鬼女面前不能提起未來的話題。很抱歉，我幫不上忙。
+say	[Lhimetorra]\n But isn't it better than a curse. Just think of it as that and forget about it. 	[麗美托拉]\n不過總比被詛咒好吧。就這樣想，然後忘了它吧。
+say	 Even in darkness you will shine for your goal. \n The Skeleton is encouraging you to not lose your light even in a life in dark and damp places. 	即使在黑暗中，你也會為了目標而閃耀。\n邪骸戰士鼓勵你，即使活在陰暗潮濕的地方，也不要失去光芒。
+say	[Lhimetorra]\n You must feel good, getting a word of encouragement from the Skeleton. Lala~ 	[麗美托拉]\n能得到邪骸戰士的鼓勵，你一定很開心吧。啦啦～
+say	 The story I heard from the skeleton goes like this. I am the king of the future. What in the world is that supposed to mean? 	邪骸戰士跟我說的話是這樣的：「我是未來之王。」\n這到底是什麼意思啊？
+say	[Lhimetorra]\n I don't know. Maybe it is saying that a scrawny person will do something great in the future? 	[麗美托拉]\n我也不知道。\n也許是在說，瘦巴巴的人將來會做出什麼了不起的事？
+say	 If you want to do something great in the future, you must express your thankfulness to the Skeleton. \n Then the Skeleton will help you. How do you express your thankfulness? 	如果你將來想做大事，就必須向邪骸戰士表達感謝。\n這樣邪骸戰士就會幫助你。那要怎麼表達感謝呢？
+say	[Lhimetorra]\n If you see someone that resembles the Skeleton, help them. \n Then the Skeleton will think that you helped itself and be happy. What a silly monster. Haha. 	[麗美托拉]\n如果看到長得像邪骸戰士的人，就幫幫他吧。\n這樣邪骸戰士會以為你幫的是它自己而高興。真是個傻魔物。哈哈。
+say	 The Skeleton has the ability to dig where it feels the future, rather than looking into it. \n It is digging in the east right now. How about it, won't you try going there? 	邪骸戰士有一種能力，不是去看未來，而是在感覺到未來的地方挖掘。\n它現在正在東方挖。怎麼樣，要不要去那裡看看？
+say	[Lhimetorra]\n Who knows, the key to the future may be lying in the east. 	[麗美托拉]\n誰知道呢，通往未來的鑰匙也許就在東方。
+say	 A knight's future leads to death. An honorable death on the battlefield. \n One cannot live as a knight without being proud of that type of future. 	騎士的未來通往死亡，在戰場上光榮戰死。\n不以那樣的未來為榮，就無法以騎士的身分活下去。
+say	[Lhimetorra]\n The knight wants you to be proud of yourself. \n It says what you need is pride. Not honor, wealth, or love.. but pride. 	[麗美托拉]\n騎士希望你以自己為榮。\n它說你需要的是自尊。不是榮譽、財富或愛情……而是自尊。
+say	 A knight commenting about a person's future is very rare. \n It says nothing for you in particular. Nothing ominous. 	騎士對一個人的未來發表意見，是非常罕見的。\n它對你沒有特別說什麼，也沒有不祥之兆。
+say	[Lhimetorra]\n It is a very good thing. Means a bright and clear future. Hohoho~ 	[麗美托拉]\n這是非常好的事，代表光明清朗的未來。呵呵呵～
+say	 A knight commenting about a person's future is very rare. \n It says it will say one thing for you. Dark clouds can be seen beyond the clear skies. 	騎士對一個人的未來發表意見，是非常罕見的。\n它說要告訴你一件事：晴朗的天空另一端，可以看見烏雲。
+say	[Lhimetorra]\n You must find out for yourself what those clouds mean. Anyways, you must be careful. 	[麗美托拉]\n那些烏雲代表什麼，你得自己去找出來。\n總之，你一定要小心。
+say	 It is necessary to reflect upon the past and present in order to look into the future. This card says to look carefully into your past. 	想看清未來，就必須反省過去與現在。\n這張卡片說要仔細回顧你的過去。
+say	[Lhimetorra]\n ..with the attitude of reflecting upon yourself. What do you think? Don't you think you lived too much looking into the future? 	[麗美托拉]\n……以反省自己的態度。\n你覺得呢？你不覺得自己太過只看著未來而活嗎？
+say	 What does the god of death want to say about the future? It is definitely an ominous sign. 	死神對未來有什麼話要說呢？\n這肯定是不祥的徵兆。
+say	[Lhimetorra]\n It is trying to warn something about the future. Be careful. 	[麗美托拉]\n它想對未來的某件事提出警告。要小心。
+say	 The Anubis likes comedy despite people's expectations. It looks forward to comedy. Comedy must be important in the future. 	出乎大家意料，胡狼頭神喜歡喜劇，也很期待喜劇。\n喜劇在未來一定很重要。
+say	[Lhimetorra]\n In your case, it would be wise to grow your sense of humor. 	[麗美托拉]\n以你來說，培養幽默感會是明智之舉。
+say	 The Anubis is the god of death, but it expresses more interest in the future than death. 	胡狼頭神雖然是死神，對未來卻比對死亡更有興趣。
+say	[Lhimetorra]\n Even the Anubis doesn't think about death, so why should you be thinking about it? Expect a good future young one. 	[麗美托拉]\n連胡狼頭神都不去想死亡了，你又何必去想呢？\n年輕人，期待美好的未來吧。
+say	 The Anubis says it has no interest in you. It is a good sign. 	胡狼頭神說它對你沒興趣。這是好兆頭。
+say	[Lhimetorra]\n What can be better than being ignored by the god of death? 	[麗美托拉]\n還有什麼比被死神無視更好的事呢？
+say	 The Orc Lord says that dairy farming will develop in the future. Why don't you invest in it as well? 	獸人酋長說，酪農業將來會蓬勃發展。\n你何不也投資看看？
+say	[Lhimetorra]\n A business looking into the future? 	[麗美托拉]\n放眼未來的事業嗎？
+say	 The Orc Lord says you need great strength in the future. Strength that is three, four times greater than now. 	獸人酋長說，你將來需要強大的力量。\n比現在強上三、四倍的力量。
+say	[Lhimetorra]\n Make yourself stronger in any form. In the future, you will need it. 	[麗美托拉]\n不管用什麼方式，讓自己變得更強吧。\n將來你會需要的。
+say	 The Orc Lord says that love for your companions will become great strength in the future. \n Your strength is not enough. 	獸人酋長說，對夥伴的愛，將來會成為強大的力量。\n光靠你自己的力量是不夠的。
+say	[Lhimetorra]\n To become a Lord, you will need colleagues. You should take the Orc Lord's advice! 	[麗美托拉]\n要成為酋長，你需要同伴。\n你應該聽從獸人酋長的建議！
+say	 The Orc Lord is expressing opposition in being too curious about the future. \n Pay a little more attention to the present. 	獸人酋長反對你對未來太過好奇。\n多關注一下現在吧。
+say	[Lhimetorra]\n Respect his opinion young one. You have nothing to lose. 	[麗美托拉]\n年輕人，尊重他的意見吧。反正你也沒什麼損失。
+say	 Jack says something interesting will happen in the future. According to him, the future will be more fun than the present. 	南瓜先生說將來會發生有趣的事。\n照他的說法，未來會比現在更好玩。
+say	[Lhimetorra]\n Are you looking forward to it? 	[麗美托拉]\n你期待嗎？
+say	 Jack says, in order to prepare for the future, a delightful preparation is necessary. \n Delightful preparation? I don't understand.. I suppose I am too old. Maybe young ones get it.. 	南瓜先生說，為了迎接未來，需要做愉快的準備。\n愉快的準備？我不懂……大概是我太老了吧。年輕人也許懂……
+say	[Lhimetorra]\n What do you think? Any assumptions? 	[麗美托拉]\n你覺得呢？有什麼想法嗎？
+say	 Jack is jealous because a splendid person is headed your way in the future. \n I wonder what type of person it is to make that Jack jealous! 	南瓜先生在嫉妒，因為將來會有一位出色的人朝你而來。\n真想知道是什麼樣的人，能讓南瓜先生嫉妒！
+say	[Lhimetorra]\n One thing for sure is that you will be very happy! Congratulations young one! 	[麗美托拉]\n可以確定的是，你會非常幸福！\n恭喜你，年輕人！
+say	 Jack says you may be frustrated in the future. \n He says to overcome the frustration, it is necessary to think of happy thoughts. 	南瓜先生說你將來可能會遭遇挫折。\n他說要克服挫折，就要想些快樂的事。
+say	[Lhimetorra]\n Meaning your future will become a battle between happiness and frustration.. 	[麗美托拉]\n也就是說，你的未來會是快樂與挫折之間的戰鬥……
+say	 The Joker is trying to trick you. This card has all different types of ominous fortunes. \n He wants to enjoy watching you tremble with anxiety. 	裘卡想捉弄你。這張卡片包含了各式各樣的不祥運勢。\n他想欣賞你焦慮發抖的樣子。
+say	[Lhimetorra]\n Sadness, failure, darkness, loneliness.. you may feel all of these emotions, but they are not fatal. Don't worry. 	[麗美托拉]\n悲傷、失敗、黑暗、孤獨……\n你也許會感受到這些情緒，但都不致命。別擔心。
+say	 Jokers don't just appear and go away. They come back in the future. \n They will seduce you numerous times. 	裘卡不會出現一次就消失，他們將來還會回來。\n他們會一再誘惑你。
+say	[Lhimetorra]\n So train yourself not to be tempted. \n Or else you will face frustration or commit a blunder. 	[麗美托拉]\n所以要鍛鍊自己不受誘惑。\n不然你會遭遇挫折，或是犯下大錯。
+say	 Do you see the thing that looks like a leaf flying around the Joker? That is the spade mark. \n Spades means death. Jokers leave those kinds of marks on purpose. 	你看到裘卡身邊飛舞的那個像葉子的東西了嗎？那是黑桃記號。\n黑桃代表死亡。裘卡是故意留下那種記號的。
+say	[Lhimetorra]\n Don't get disturbed by the mark of death. It's merely a Joker's joke. 	[麗美托拉]\n別被死亡的記號嚇到。那只是裘卡的玩笑。
+say	 Joker offers a nice insurance and says to prepare for the future, but most of it is a waste of time. 	裘卡推銷不錯的保險，說要為未來做準備，但大部分都是浪費時間。
+say	[Lhimetorra]\n Don't prepare for the future carelessly. A loose measure is worse than a prepared adventure. 	[麗美托拉]\n不要隨便為未來做準備。\n草率的防備比有準備的冒險還糟。
+say	 Hodes do not know about tomorrow. But though they are quiet, they endanger other living things. \n Effort into oneself puts great power into the mere existence of one. 	蚯蚓不知道明天的事。但牠們雖然安靜，卻會威脅其他生物。\n為自己付出努力，光是存在本身就能擁有強大的力量。
+say	[Lhimetorra]\n Don't forget that you must think about yorsrelf the most. 	[麗美托拉]\n別忘了，你最該為自己著想。
+say	 Hodes do not know about tomorrow, but they still know about death. \n Even though you may be honest and simple, in a time of a crisis, you must be alert. 	蚯蚓不知道明天的事，卻還是懂得死亡。\n即使你為人老實單純，遇到危機時也必須保持警覺。
+say	[Lhimetorra]\n Or else you will really be a simple and honest fool. That may be troublesome. 	[麗美托拉]\n不然你就真的會變成老實單純的傻瓜了。那可能會很麻煩。
+say	[Lhimetorra]\n Hodes do not ponder about life, but their will to live is very strong.\n You can gain a lot simply through the will to hold on to life. 	[麗美托拉]\n蚯蚓不會思考人生，但牠們的求生意志非常強。\n光是抓住生命的意志，你就能得到很多。
+say	[Lhimetorra]\n Be thankful that you are alive. Thankfullness itself should help greatly. 	[麗美托拉]\n感謝自己還活著吧。光是感恩就會有很大的幫助。
+say	 Hodes are afraid of crises. You should try not to be afraid of crises either. 	蚯蚓害怕危機。你也試著不要害怕危機吧。
+say	[Lhimetorra]\n Don't think of them too much. A crisis is simply a crisis. 	[麗美托拉]\n別想太多。危機就只是危機而已。
+say	 Before, bulls used to be thought of as foolishly honest workers, but these days bulls are great strong fighters. 	以前人們覺得牛是傻乎乎的老實工人，但現在的牛是強大的戰士。
+say	[Lhimetorra]\n Finding different sides of oneself is the way to improve. Study about yourself. 	[麗美托拉]\n發現自己的不同面向，就是進步的方法。\n好好研究自己吧。
+say	 Do bulls leave leather when they pass away? Or was it the tiger? \n Anyways, he is jealous of the humans that leave their name in history. 	牛死後會留下皮嗎？還是那是老虎？\n總之，他很羨慕能在歷史上留名的人類。
+say	[Lhimetorra]\n If you don't leave your name, he may bear hatred against you for wasting your life. \n So, to not be cursed, make an effort to leave your name in history. 	[麗美托拉]\n如果你沒有留下名字，他可能會怨恨你浪費了生命。\n所以，為了不被詛咒，努力在歷史上留名吧。
+say	 It might seem funny that a bull will look into the future, but the bull is looking into your future right now. \n He says your future is mixed with storms and fall weather. 	牛會看未來，聽起來也許很好笑，但這頭牛此刻正在看你的未來。\n他說你的未來夾雜著暴風雨和秋天的天氣。
+say	[Lhimetorra]\n It may be difficult if you are caught up with one situation. In good times, prepare for the bad, and in bad times look forward to good luck. 	[麗美托拉]\n如果只困在一種情況裡，可能會很辛苦。\n順境時要為逆境做準備，逆境時要期待好運到來。
+say	 The bull thinks of the happiness awaiting in the future, but it doesn't like reduced efficiency because of that happiness. 	牛想著未來等待著的幸福，但不希望因為那份幸福而降低效率。
+say	[Lhimetorra]\n Even though happiness may be on its way, don't let it affect your work right now. \n This is the bull's thought and your fortune. 	[麗美托拉]\n即使幸福正在路上，也別讓它影響現在的工作。\n這就是牛的想法，也是你的運勢。
+say	[Lhimetorra]\n Speaking of the future is as dangerous act. \n Humans may face disaster if speaking of the future carelessly. That's why we ask cards about the future. 	[麗美托拉]\n談論未來是很危險的行為。\n人類隨便談論未來，可能會招來災禍。所以我們才向卡片詢問未來。
+say	[Lhimetorra]\n Your fortune is a rather good one. There are some in this world who get more horrible fortunes. \n Use this fortune as a support in your life. Ok? 	[麗美托拉]\n你的運勢算是相當好的。這世上有些人得到的運勢可糟多了。\n把這個運勢當作人生的支柱吧。好嗎？
+say	[Lhimetorra]\n Someone that knows of the dangers you do not, will warn you in the form of cards... so listen carefully-! 	[麗美托拉]\n知道你所不知道的危險的存在，會透過卡片來警告你……\n所以要仔細聽喔！
+say	 Do you see the forbidden mark on its shoulder? It is telling you to not do something. 	你看到它肩膀上的禁止記號了嗎？\n它在告訴你不要做某件事。
+say	[Lhimetorra]\n If you are thinking of something right now, stop your movement. Or else disaster may be headed your way. 	[麗美托拉]\n如果你現在正在打什麼主意，就停下來吧。\n不然災禍可能會找上你。
+say	 Someone is after you. The person is very strong like the picture. They might be holding grudges against you. 	有人在追你。那個人就像圖上畫的一樣非常強壯。\n對方可能對你懷恨在心。
+say	[Lhimetorra]\n Look around you. Of course, look for anyone you might have spited.. 	[麗美托拉]\n看看你的周遭。當然，要找的是你可能得罪過的人……
+say	 It is saying to be careful not to burn your mustache with a cigarette. When you do something, something is always at risk.. It is probably warning about that. 	它在說，小心別讓香菸燒到鬍子。\n做任何事總會伴隨著風險……它大概是在警告這個吧。
+say	 'Be careful of shoveling'.. You might get hit by a shovel. Should you be careful around a construction site? 	「小心鏟子」……你可能會被鏟子打到。\n在工地附近是不是該小心一點呢？
+say	 The sound of a moth's wings fluttering means chaos. A chaotic event may occur around you. 	飛蛾拍動翅膀的聲音代表混亂。\n你身邊可能會發生混亂的事件。
+say	[Lhimetorra]\n The moth is warning you of this. You should be careful. 	[麗美托拉]\n飛蛾在警告你這件事。你要小心。
+say	 Be aware of the wings. Wings symbolize flight, adventure, and fickleness of a player. 	要注意翅膀。翅膀象徵飛翔、冒險，還有花花公子的善變。
+say	[Lhimetorra]\n If a word strikes you, be wary of that. Maybe.. a player? 	[麗美托拉]\n如果哪個詞讓你心頭一震，就要小心那個。\n也許是……花花公子？
+say	 The teeth of Dustiness are very strong. This means.. Someone may attempt to bite you with their teeth?! 	獵蠅的牙齒非常堅硬。意思是……\n有人可能想用牙齒咬你？！
+say	 The moth's warning: 'Dangerous!'. A very simple, yet obvious warning. 	飛蛾的警告：「危險！」\n非常簡單，卻再明白不過的警告。
+say	 Dracula says, 'Be careful in the streets at night.' 	德古拉男爵說：「晚上走在街上要小心。」
+say	 Dracula says, 'Don't be too picky.' 	德古拉男爵說：「不要太挑剔。」
+say	 Dracula says, 'Brush your teeth 3 times a day.' Make sure you brush your teeth! 	德古拉男爵說：「一天刷三次牙。」\n一定要刷牙喔！
+say	 Dracula says, 'Study the important points first.' Cramming will not work! 	德古拉男爵說：「先讀重點。」\n臨時抱佛腳是沒用的！
+say	 If you see the flag of a pirate, either run or do as they say. Pirates do not give more than one warning. 	如果看到海盜旗，不是快逃，就是照他們說的做。\n海盜只會警告一次。
+say	[Lhimetorra]\n It is the same in life. 	[麗美托拉]\n人生也是一樣的。
+say	 Pirates give warnings about many things. But right now, this card is speaking of betrayal. 	海盜會對很多事情提出警告。\n但現在，這張卡片說的是背叛。
+say	[Lhimetorra]\n To pirates, betrayal means tragic death. Be careful of betrayals. 	[麗美托拉]\n對海盜來說，背叛意味著悲慘的死亡。\n要小心背叛。
+say	 The pirate is warning you of your beauty. Don't show off your beauty too much. Pirates are very jealous of appearance, as well. 	海盜在警告你的美貌。別太炫耀自己的美貌。\n海盜對外表也是很會嫉妒的。
+say	 The Marina is warning of a hot stinging poison. Be cautious of poison. 	水母在警告一種會燒灼刺痛的毒。要小心毒。
+say	 The Marina is warning about a lazy lifestyle. It says such a lifestyle will lead to something like itself. 	水母在警告懶散的生活方式。\n它說那種生活會讓你變得跟它一樣。
+say	 The Marina doesn't really think about anything else.. But it will say one thing. Food. The Marina loves food. 	水母其實不太想別的事……但它會說一件事：食物。\n水母最愛食物了。
+say	[Lhimetorra]\n Eating is happiness. Same goes for humans as well. Value food and enjoy eating. 	[麗美托拉]\n吃就是幸福。人類也一樣。\n珍惜食物，好好享受吃東西吧。
+say	 The Marina is warning about a big belly. It's not happy because it resembles itself.. How about losing some weight? 	水母在警告大肚子。因為那跟它很像，所以它不太高興……\n要不要減點肥呢？
+say	 The Marionette says that you must not rely on violence and to use a different method. \n I'm not quite sure, but it may become an important word of advice to you..? 	傀儡娃娃說，你不能依賴暴力，要用別的方法。\n我不太確定，但這也許會成為你重要的忠告……？
+say	 The Marionette is warning about ominous activities. If you did something recently, you should settle it soon. 	傀儡娃娃在警告不祥的行動。\n如果你最近做了什麼事，最好盡快解決。
+say	[Lhimetorra]\n A bad result may come your way. 	[麗美托拉]\n可能會有不好的結果找上你。
+say	 The Marionette's eyes are warning about your falsehood. Lies, deceit, fake calculations and actions.. The Marionette is warning about all of them. 	傀儡娃娃的雙眼在警告你的虛偽。\n謊言、欺騙、虛假的算計與行為……傀儡娃娃全都在警告。
+say	[Lhimetorra]\n This is all for you young one. Therefore, follow this fortune and rid yourself of falsehood. 	[麗美托拉]\n年輕人，這全是為了你好。\n所以，照著這個運勢，擺脫虛偽吧。
+say	 The Marionette is emphasizing a proper diet. Don't rely too much on meat. 	傀儡娃娃強調要飲食均衡。別太依賴肉類。
+say	[Lhimetorra]\n Take the Marionette's advice. She never says anything wrong. Hoho... 	[麗美托拉]\n聽傀儡娃娃的建議吧。她從不說錯話。呵呵……
+say	 The Medusa punishes those who challenge it without warning. Unexpected punishment. 	米杜沙會毫無預警地懲罰挑戰它的人。\n意想不到的懲罰。
+say	[Lhimetorra]\n That is a Medusa. You should be careful. The warning ended a long time ago. 	[麗美托拉]\n這就是米杜沙。你要小心。\n警告早就結束了。
+say	 The Medusa is warning you to be nice to others, or else it will turn you into stone.	米杜沙警告你要善待別人，不然它就會把你變成石頭。
+say	[Lhimetorra]\n What a rightful Medusa. Hmm... 	[麗美托拉]\n真是正直的米杜沙。嗯……
+say	 The Medusa is warning you to return anything you borrow on time. \n Saying it will not forgive those who use other's things like a black hole.. borrowing and never returning 	米杜沙警告你，借來的東西要準時歸還。\n它說絕不原諒像黑洞一樣使用別人東西的人……借了就永遠不還
+say	[Lhimetorra]\n Are you sure you returned everything you have borrowed? Better take care of everything before you get punished. 	[麗美托拉]\n你確定借來的東西都還了嗎？\n最好在受到懲罰之前全部處理好。
+say	 The Medusa is warning about a person near you. Of their existence.. and the relationship, 	米杜沙在警告你身邊的某個人。關於那個人的存在……以及你們的關係，
+say	[Lhimetorra]\n The Medusa's warning is very stern. Take a close look around you. 	[麗美托拉]\n米杜沙的警告非常嚴厲。仔細看看你的周遭吧。
+say	 The Baphomet says to beware when intervening with others' issues. 	巴風特說，插手別人的事情時要小心。
+say	[Lhimetorra]\n He is very angry about intruding in others' spaces. Accept the Baphomet's warning. 	[麗美托拉]\n他對侵入別人的領域非常憤怒。\n接受巴風特的警告吧。
+say	 The Baphomet is warning about arrogance. Even a strong and wise warrior must show respect to a Baphomet, \n Arrogance takes away that respect. The Baphomet hates that type of arrogance. 	巴風特在警告傲慢。即使是強大又睿智的戰士，也必須對巴風特表示敬意，\n傲慢會奪走那份敬意。巴風特討厭那種傲慢。
+say	[Lhimetorra]\n Maybe it means he sees that type of arrogance in you? Since the Baphomet is warning you.. 	[麗美托拉]\n也許意思是他在你身上看到了那種傲慢？\n既然巴風特在警告你……
+say	 The Baphomet is warning about the laziness that stops one from sharpening the scythe. \n That laziness will cause you to lose your life in an instant. 	巴風特在警告那種讓人懶得磨鐮刀的怠惰。\n那種怠惰會讓你在一瞬間丟掉性命。
+say	[Lhimetorra]\n Laziness is more dangerous than the monster in front of you. Don't forget about this warning. 	[麗美托拉]\n怠惰比眼前的魔物更危險。\n別忘了這個警告。
+say	 The Baphomet says it has nothing to say. I wonder why? Isn't it a very good sign?!! 	巴風特說它沒什麼話要說。為什麼呢？\n這不是非常好的兆頭嗎？！！
+say	 Sand is an instant cure of athlete's foot. He says to beware of athlete's foot and that he hates those rubbing their infected feet into his body. 	沙子能立刻治好香港腳。\n他說要小心香港腳，他也討厭有人把感染的腳往他身上磨。
+say	[Lhimetorra]\n A Sandman's warning is very stern. Wash your feet regularly, young one. 	[麗美托拉]\n泥人的警告非常嚴厲。\n年輕人，要常常洗腳喔。
+say	 A chicken puts sand in its mouth to aid its insufficient digestion system. \n The Sandman says to watch out before you become like a chicken. 	雞會把沙子吞進嘴裡，幫助不夠好的消化系統。\n泥人說要小心，別變得跟雞一樣。
+say	[Lhimetorra]\n And don't eat too much spicy and salty food, alcohol, etc. What a thoughtful Sandman. 	[麗美托拉]\n還有別吃太多辛辣、太鹹的食物，也別喝太多酒等等。\n真是體貼的泥人。
+say	 The Sandman says over-sleepers will be punished by society! 	泥人說，貪睡的人會受到社會的懲罰！
+say	[Lhimetorra]\n Oooh, a stern warning about the future! Young one, bear this in mind. 	[麗美托拉]\n喔喔，對未來的嚴厲警告！年輕人，要記住啊。
+say	 One warning from the Sandman, respect your parents. 	泥人的一個警告：要孝順父母。
+say	[Lhimetorra]\n If you don't, you will end up like him. Listen to the Sandman. 	[麗美托拉]\n不然你最後會變得跟他一樣。聽泥人的話吧。
+say	 Sohee dislikes stinky feet. Don't forget to wash your feet. 	鬼女討厭臭腳。別忘了洗腳。
+say	[Lhimetorra]\n Bah, don't laugh about it! This is a solemn warning. 	[麗美托拉]\n哼，別笑！這是很嚴肅的警告。
+say	 Sohee stands on the tip of her toes. It is because her toes are very strong. \n No matter what a person does, physical strength is the most important. Exercise and get stronger. 	鬼女是踮著腳尖站的，因為她的腳趾非常有力。\n不管做什麼，體力都是最重要的。多運動，變得更強壯吧。
+say	[Lhimetorra]\n If you sit around all day, even the things that were going to work won't. Got it? Exercise, exercise! 	[麗美托拉]\n如果整天坐著不動，連本來會順利的事都會不順。\n懂了嗎？運動、運動！
+say	 Look at Sohee's hairstyle. Isn't it splendid. \n Sohee likes to take care of her appearance. If you don't, Sohee will get mad at you. 	看看鬼女的髮型。很漂亮吧？\n鬼女喜歡打理自己的外表。如果你不打理，鬼女會生你的氣。
+say	[Lhimetorra]\n Making yourself look presentable is just as important as keeping a good heart. \n Take care of your appearance. And get that pepper out from between your teeth! 	[麗美托拉]\n讓自己看起來體面，就和保持善良的心一樣重要。\n好好打理外表吧。還有，把牙縫裡的辣椒弄掉！
+say	 Once, Sohee didn't get her change back when she asked a baby ghost to run an errand. \n No can do! Always return the change. 	有一次，鬼女叫小鬼去跑腿，結果小鬼沒把找的錢還給她。\n那可不行！找的零錢一定要還。
+say	[Lhimetorra]\n No matter how little the amount, you must not just keep it. Sohee greatly dislikes it. 	[麗美托拉]\n不管金額多小，都不能自己留著。\n鬼女非常討厭那樣。
+say	 Even though it is a skeleton with only bones, it has all the safety gear needed. 	雖然只是一具只剩骨頭的骷髏，該有的安全裝備卻一應俱全。
+say	[Lhimetorra]\n What the skeleton wants to say is, be aware of 'safety'. Being ignorant about safety is dangerous. 	[麗美托拉]\n骷髏想說的是，要注意「安全」。\n忽視安全是很危險的。
+say	 The skeleton card has a gray tone. If you read the grey, you can see the darkness. \n It seems like darkness is on its way. Be careful, this darkness isn't ordinary. 	骷髏卡片帶著灰色的色調。解讀這片灰色，就能看見黑暗。\n看來黑暗正在逼近。要小心，這不是普通的黑暗。
+say	[Lhimetorra]\n Hmm.. would you like an amulet? 	[麗美托拉]\n嗯……你要不要買個護身符？
+say	 The skeleton is warning you about an irregular eating pattern. \n It says it became like that because of a bad eating habit. 	骷髏在警告你飲食不規律。\n它說自己就是因為飲食習慣不好才變成這樣的。
+say	[Lhimetorra]\n Eat the right food at the right time. That's the only way your body will survive. You can't afford to become like a skeleton. 	[麗美托拉]\n在對的時間吃對的食物，身體才撐得下去。\n你可不能變得跟骷髏一樣。
+say	 The skeleton's pickaxe is very strong. Even though its body seems weak, with the right tools, it can do great things. 	骷髏的鶴嘴鋤非常堅固。\n即使身體看起來很虛弱，只要有對的工具，也能成就大事。
+say	[Lhimetorra]\n So don't blame your body right now and go search for the right tools. Then you will have a good result. 	[麗美托拉]\n所以現在別怪自己的身體，去找對的工具吧。\n這樣你就會有好結果。
+say	 The knight is warning you of reckless driving. Do you ride a Pecopeco by any chance? \n Anyhow, you should avoid reckless driving.. If a knight is saying that, it is a big problem. 	騎士在警告你魯莽駕駛。你該不會有騎大嘴鳥吧？\n總之，你該避免魯莽駕駛……既然騎士都這麼說了，問題可大了。
+say	 The knight is warning you of cruelty. It could be yours or that of someone around you. 	騎士在警告殘忍。可能是你的，也可能是你身邊某個人的。
+say	[Lhimetorra]\n Anyhow, cruelty will harm you for sure. Be cautious of it. 	[麗美托拉]\n總之，殘忍一定會傷害到你。要小心。
+say	 The misfortune shown in the knight card is hastiness. That is also what takes away a knight's life, too. 	騎士卡片顯示的厄運是急躁。\n那也是奪走騎士性命的東西。
+say	[Lhimetorra]\n This knight is warning you from the bottom of his heart, \n so that you don't repeat his mistake. Be ware of hastiness. 	[麗美托拉]\n這位騎士打從心底警告你，\n為了不讓你重蹈他的覆轍。要小心急躁。
+say	 This knight is warning you of loneliness. He doesn't have a person to help his horse, \n nor a lover awaiting him, so loneliness hits him in the heart. 	這位騎士在警告你孤獨。他沒有人幫忙照顧他的馬，\n也沒有等待他的戀人，所以孤獨直擊他的內心。
+say	[Lhimetorra]\n Loneliness is not simply sadness. It is a formless devil eating your life. Stay away from loneliness. 	[麗美托拉]\n孤獨不只是悲傷。它是吞噬你生命的無形惡魔。\n遠離孤獨吧。
+say	 The warning of the god of death is death itself. 	死神的警告就是死亡本身。
+say	[Lhimetorra]\n Be cautious of death.. death that can be your turn, or maybe someone else. 	[麗美托拉]\n要小心死亡……也許輪到你，也許是別人。
+say	 The Anubis says to be careful of darkness. In darkness, death lingers in the dark. 	胡狼頭神說要小心黑暗。在黑暗之中，死亡就在暗處徘徊。
+say	[Lhimetorra]\n Take the Anubis's advice and avoid the dark. That is the wisest choice. 	[麗美托拉]\n聽從胡狼頭神的建議，避開黑暗吧。\n這是最明智的選擇。
+say	 The Anubis doesn't like foul language. You don't have a foul mouth, do you? \n Watch your mouth. The Anubis is after those that say foul language.	胡狼頭神不喜歡髒話。你沒有滿口髒話吧？\n注意你的嘴巴。胡狼頭神會找上說髒話的人。
+say	[Lhimetorra]\n Humans have a problem with their mouths. Mmm~ Agh. Me, too?! 	[麗美托拉]\n人類的嘴巴就是有問題。嗯～啊。我也是嗎？！
+say	 The Anubis is warning you of hatred. Hatred only brings upon death. \n The Anubis must not like being busy these days. 	胡狼頭神在警告你仇恨。仇恨只會帶來死亡。\n胡狼頭神最近一定不喜歡太忙吧。
+say	[Lhimetorra]\n Seeing that he is warning about hatred. Don't you think it's a good idea to avoid his eyes at a time like this? 	[麗美托拉]\n看他在警告仇恨的樣子……\n你不覺得這時候避開他的視線比較好嗎？
+say	 The Orc Lord is warning you of self-righteousness. It is the most dangerous noxious bug that will feed on you. 	獸人酋長在警告你自以為是。\n那是會啃食你的最危險的害蟲。
+say	[Lhimetorra]\n Learn how to accept others' opinions. How about starting from accepting the Orc Lord's? 	[麗美托拉]\n學著接受別人的意見吧。\n要不要先從接受獸人酋長的意見開始？
+say	 The Orc Lord is warning you about freedom. Isn't freedom a good thing? \n Not always! Too much freedom can lead to self-indulgence! 	獸人酋長在警告你自由的事。自由不是好事嗎？\n不一定！太多自由會讓人放縱！
+say	[Lhimetorra]\n He knows about the danger of freedom as a lord. 	[麗美托拉]\n他身為酋長，很清楚自由的危險。
+say	 The Orc Lord warning you of the opposite sex. Yes. They are poisonous. Keep your distance. 	獸人酋長在警告你異性的事。沒錯，他們是有毒的。\n保持距離吧。
+say	[Lhimetorra]\n Especially a young one like you... You are too close to one. Cough. 	[麗美托拉]\n尤其是像你這樣的年輕人……你離某個人太近了。咳咳。
+say	 The Orc Lord is warning about destruction. He knows destruction very well because he is a master of destruction. 	獸人酋長在警告破壞。\n他是破壞的高手，所以非常了解破壞。
+say	[Lhimetorra]\n That's why he knows about the danger and misfortune destruction brings. Don't destroy thoughtlessly. You will end up destroying yourself as well. 	[麗美托拉]\n所以他知道破壞會帶來的危險與不幸。\n不要隨意破壞。你最後也會毀了自己。
+say	 Jack is warning you of lame jokes. When he finds one saying them, he tends to hit them with his stick. 	南瓜先生在警告你別說冷笑話。\n他一發現有人說冷笑話，就會拿棍子打對方。
+say	[Lhimetorra]\n If you don't want to be hit, stop your lame jokes! 	[麗美托拉]\n如果不想被打，就別再說冷笑話了！
+say	 Jack is warning you about others' anger and that anger takes away happiness and kills a joke. 	南瓜先生在警告你別人的怒氣，憤怒會奪走快樂，也會扼殺玩笑。
+say	[Lhimetorra]\n Anger only exhausts you. Keep your distance from anger and befriend jokes. Jack's word. 	[麗美托拉]\n憤怒只會讓你疲憊。遠離憤怒，和玩笑做朋友吧。\n這是南瓜先生說的。
+say	 It seems like Jack is worried about excessive jokes. \n Jokes are fun, but too much will turn you into a ghost like him. 	南瓜先生似乎在擔心過度的玩笑。\n開玩笑很有趣，但太過頭的話，你會變成像他一樣的鬼魂。
+say	[Lhimetorra]\n Be careful. When Jack speaks like this, he playfulness is gone. 	[麗美托拉]\n要小心。南瓜先生這樣說話的時候，就一點也不愛玩了。
+say	 Jokers enjoy giving opposite warnings. He says to enjoy sleeping in.	裘卡喜歡給相反的警告。他說要好好享受賴床。
+say	[Lhimetorra]\n I think you should wake up early. 	[麗美托拉]\n我想你應該早點起床。
+say	 Jokers enjoy giving opposite warnings. He says to enjoy a midnight snack. 	裘卡喜歡給相反的警告。他說要好好享受宵夜。
+say	[Lhimetorra]\n Don't eat anything at night. Your stomach will hurt. 	[麗美托拉]\n晚上什麼都別吃。你的胃會痛的。
+say	 Jokers enjoy giving opposite warnings. \n He says if someone has something you want, make it yours. 	裘卡喜歡給相反的警告。\n他說如果別人有你想要的東西，就把它變成你的。
+say	[Lhimetorra]\n Need I say more? That's a dangerous thought!! 	[麗美托拉]\n還需要我多說嗎？那是很危險的想法！！
+say	 Joker enjoys giving opposite warnings. \n What he is telling you is to not fear death. 	裘卡喜歡給相反的警告。\n他告訴你的是不要害怕死亡。
+say	[Lhimetorra]\n If a Joker is saying this, be careful. There is no cure for thoughtless fools. 	[麗美托拉]\n如果裘卡這麼說，就要小心了。\n不經大腦的傻瓜是沒藥醫的。
+say	 The Hode can forgive others, but not those who hurt it. \n You should also only not forgive those who hurt you. 	蚯蚓能原諒別人，但不原諒傷害牠的人。\n你也只要不原諒傷害你的人就好。
+say	[Lhimetorra]\n A small territory will ensure great happiness. 	[麗美托拉]\n小小的地盤，就能保證大大的幸福。
+say	 The Hode is warning you of voracious eating that made it sluggish. \n Eating is good, but the wild is a dangerous place. Leave your stomach partially empty. 	蚯蚓在警告你暴飲暴食，牠就是因此變得遲鈍的。\n吃東西是好事，但野外是很危險的地方。肚子留點空間吧。
+say	[Lhimetorra]\n So you can quickly respond to crises. 	[麗美托拉]\n這樣才能迅速應付危機。
+say	 The Hode is warning you of voracious eating that made it sluggish. \n Eating is good, but the wild is a dangerous place. Leave your stomach partially empty.	蚯蚓在警告你暴飲暴食，牠就是因此變得遲鈍的。\n吃東西是好事，但野外是很危險的地方。肚子留點空間吧。
+say	 If you are to the point of being warned by a Hode.. you must be one considerable person. 	如果到了會被蚯蚓警告的地步……你一定是個相當了不起的人。
+say	[Lhimetorra]\n It says to do better.. I have no idea what it means. 	[麗美托拉]\n它說要做得更好……我完全不懂這是什麼意思。
+say	 The Bull warns of corruption. A lazy hedonist that is not diligent. \n He believes that is like a cancer cell that can't be removed. 	牛在警告墮落。不勤奮、懶散的享樂主義者。\n他認為那就像無法切除的癌細胞。
+say	[Lhimetorra]\n Be careful to not have that kind of cell stuck on you. 	[麗美托拉]\n小心別讓那種細胞黏在你身上。
+say	 The bull is warning about ignorance about a crisis. \n Not knowing that a crisis is a crisis is the most dangerous of all. 	牛在警告對危機的無知。\n不知道危機就是危機，才是最危險的。
+say	[Lhimetorra]\n You will need to learn how to read danger. Accept the bull's advice. 	[麗美托拉]\n你得學會察覺危險。接受牛的建議吧。
+say	 The bull is warning of something that will make life sad. \n Sadness is a natural feeling, but don't let that put you down. 	牛在警告某件會讓人生變得悲傷的事。\n悲傷是自然的情緒，但別讓它把你擊倒。
+say	[Lhimetorra]\n A bull is an honest worker that cries even while it works. It knows that it must not be lazy about what it needs to do, even when expressing sadness. \n It seems like he wants to tell you this. 	[麗美托拉]\n牛是即使一邊哭也會一邊工作的老實工人。\n牠知道就算在表達悲傷，該做的事也不能偷懶。\n看來他想告訴你這一點。
+say	 The bull is warning about meat from watered cows. \n Saying that, that type of behavior will surely bring upon monsters' curses. 	牛在警告灌水牛肉的事。\n他說那種行為一定會招來魔物的詛咒。
+say	[Lhimetorra]\n I don't know why he would warn you about it.. Do you raise cattle by any chance? 	[麗美托拉]\n我不知道他為什麼要警告你這個……\n你該不會有在養牛吧？
+say	[Lhimetorra]\n A warning is always a useful fortune. You can never lose anything. 	[麗美托拉]\n警告永遠是有用的運勢。你絕對不會吃虧。
+say	[Lhimetorra]\n I hope you will be able to avoid misfortune with this warning. Then... 	[麗美托拉]\n希望這個警告能讓你避開厄運。那麼……
+say	[Chocarle]\n Welcome, welcome~!! {*}~!\n What brings you here today!? 	[秋卡兒]\n歡迎、歡迎～！！{*}～！\n今天有什麼事呢！？
+menu	I would like a Poring card reading.	我想請你用波利卡片占卜。
+menu	What is a Poring card reading?	波利卡片占卜是什麼？
+say	[Chocarle]\n Poring card readings focus on cards with cute Porings..! \n Poke~poke~ they tell you your fortune! It is not traditional, but the liveliness is the best! 	[秋卡兒]\n波利卡片占卜用的是畫著可愛波利的卡片……！\n戳戳～戳戳～它們會告訴你你的運勢！\n雖然不是傳統的占卜，但活潑是最棒的！
+say	[Chocarle]\n The fortunes are simple and refreshing. It is perfect when you would like your fortune told with a light heart and not be burdensome! 	[秋卡兒]\n運勢簡單又清爽。\n想輕鬆、沒負擔地算個運勢時，最適合了！
+say	[Chocarle]\n Ah~ is that so! \n Solving the wonders of the future with these cute and adorable Poring cards! \n It is 1000z for each fortune! Shall we begin? 	[秋卡兒]\n啊～原來如此！\n用這些可愛又討喜的波利卡片，解開未來的奧祕！\n每次占卜1000z！要開始了嗎？
+menu	I would like to think about it once more.	我再考慮一下。
+say	[Chocarle]\n Ok then! Come again next time! We'll do a good job! Bye-bye~! 	[秋卡兒]\n好吧！下次再來喔！我們會好好幫你算的！掰掰～！
+say	[Chocarle]\nYou don't even have 1000 zeny!\nNope, I can read cards for you!\nNope!	[秋卡兒]\n你連1000 Zeny都沒有！\n不行，我不能幫你占卜！\n不行！
+say	[Chocarle]\n Thank you~! Then we shall look into your fortune! \n First, clear your mind! Just like washing when you wash dishes! 	[秋卡兒]\n謝謝～！那我們來看看你的運勢吧！\n首先，把心清乾淨！就像洗碗一樣！
+say	[Chocarle]\n Then~ gently think of your wish! 	[秋卡兒]\n然後～輕輕地想著你的心願！
+menu	(I'm curious about love!)	（我想知道愛情！）
+menu	(I would like to do well in school!)	（我想要學業順利！）
+menu	(Will my friendship be intact?)	（我的友情會一直好好的嗎？）
+menu	(I want to know about my future self!)	（我想知道未來的自己！）
+menu	(Will I make a lot of money?)	（我會賺很多錢嗎？）
+say	[Chocarle]\n Ohh! Cute love fortune! Heh! Lets look at the cards! 	[秋卡兒]\n喔喔！可愛的愛情運！嘿！我們來看看卡片吧！
+say	[Chocarle]	[秋卡兒]
+say	 Oh! Your lover is about to leave your side! Hold on tight! 	喔！你的戀人快要離開你身邊了！抓緊喔！
+say	 Agh! You're about to give your soul to your loved one! Take it down a notch! 	啊！你快要把靈魂交給心愛的人了！稍微收斂一點！
+say	 No! Your heart is about to leave your love! Catch it! 	不行！你的心快要離開你的愛人了！快抓住它！
+say	 Love is like juice in the forest! It is refreshing! Take care of your loved one! 	愛情就像森林裡的果汁！很清爽！\n好好珍惜心愛的人吧！
+say	 Uh! You didn't share your juice with your loved one! What a shame! Take care of your loved one! 	呃！你沒有跟心愛的人分享果汁！好可惜！\n好好珍惜心愛的人吧！
+say	 Why not share with your loved one? Don't be too greedy and try to keep it all! 	何不跟心愛的人分享呢？\n別太貪心想全部留給自己！
+say	 Your love is going to have a crisis! Protect your love! 	你的愛情即將面臨危機！保護好你的愛情！
+say	 Hee! Go after your love like a mole! Puhahaha! 	嘻！像鼴鼠一樣去追求你的愛吧！噗哈哈哈！
+say	 Oh no! Your love is in danger! Run away from the menace! 	糟糕！你的愛情有危險！快逃離威脅！
+say	 Oh no! You lost your loved one. And, nobody similar around you. Cheer up! 	糟糕！你失去心愛的人了。而且身邊也沒有相似的人。打起精神來！
+say	 Ah! A sexy rival has appeared! Don't get sidetracked! 	啊！出現一個性感的情敵了！別分心喔！
+say	 You are desperately searching for love! If you go beyond this desert, you can find love! 	你正拚命尋找愛情！只要越過這片沙漠，就能找到愛情！
+say	 Prepare an event of love! They will be flying with happiness! 	準備一場愛的驚喜吧！對方會幸福到飛起來！
+say	 Love is sweet! Be careful not to get cavities! 	愛情是甜的！小心別蛀牙！
+say	 Prepare a present for your love! They might get a heart attack because they will be overwhelmed with happiness! 	為你的愛人準備禮物吧！\n對方可能會因為幸福過頭而心臟病發！
+say	 Don't be shy in front of your loved one! Love transcends everything! 	在心愛的人面前別害羞！愛能超越一切！
+say	 Embrace every aspect of your loved one! That is true love! 	接納心愛的人的每一面！那才是真愛！
+say	 Love will blossom with a totally different person! Wow, so cool! 	你會和一個完全不同的人擦出愛的火花！哇，好酷！
+say	 No matter what other people say, run towards your loved one! One-track love! 	不管別人怎麼說，都朝心愛的人奔去吧！一心一意的愛！
+say	 Go to your loved one with a present! They will be very happy! 	帶著禮物去找心愛的人吧！對方會很開心的！
+say	 Love requires health and strength! Exercise to become stronger! Power and love! 	愛情需要健康和力量！運動讓自己變強吧！力量與愛！
+say	 Even if you wish to approach your loved one, your body is discomforted! Take a break and rest! 	就算想接近心愛的人，身體卻不舒服！休息一下吧！
+say	 Love is bending yourself for someone! Service! Sacrifice! 	愛就是為了某人放低身段！服務！犧牲！
+say	 You will be meeting your lover's parents! Prepare well! 	你會見到戀人的父母！好好準備吧！
+say	 Your relationship must be very happy as it seems you two are flying amongst the clouds! Very jealous! 	你們兩個看起來像在雲端飛翔，感情一定很幸福！好羨慕！
+say	 Make an opportunity to be alone with each other! It will bring much happiness! 	製造兩人獨處的機會吧！會帶來很多幸福喔！
+say	 Uh oh! Someone is peeping at your love! Go scold them! 	糟了！有人在偷看你們的愛情！去罵他們！
+say	 Love blossoms from the foundation! Be true to the basics! 	愛情是從根基開始開花的！要忠於基本！
+say	 When your loved one is hurt, be by them! They will be very happy! 	心愛的人受傷時，要陪在對方身邊！對方會很開心的！
+say	 One day, when you wake up, your loved one will leave a present! Be happy! 	某天醒來，心愛的人會留下一份禮物！好好開心吧！
+say	 Give lots~~ of presents to your loved one! Then you will experience many~ many good things! 	送很多～～禮物給心愛的人！\n這樣你就會遇到很多～很多好事！
+say	 Lean against a wall and await your love! *Boom* Love will appear! 	靠著牆等待你的愛吧！砰！愛情就會出現！
+say	 You must be lonely! It's ok, cheer up! 	你一定很寂寞吧！沒關係，打起精神來！
+say	[Chocarle]\n A fortune of love was told! What do you think! Do you like it? \n Even if you did not get the fortune you wished for, don't be do upset and simply go for your love! 	[秋卡兒]\n愛情運算好了！你覺得怎麼樣！喜歡嗎？\n就算沒得到想要的運勢，也別太難過，勇敢追求你的愛吧！
+say	[Chocarle]\n Then, see you next time~~~~~ 	[秋卡兒]\n那麼，下次見～～～～～
+say	[Chocarle]\n Issues about studying is a serious matter! Lets take a look! Yap! 	[秋卡兒]\n學業的問題可是很嚴肅的！我們來看看吧！呀！
+say	 Agh! Don't die from studying! Take breaks while you're at it! You need some rest! 	啊！別讀書讀到死掉了！讀書時要記得休息！你需要休息一下！
+say	 Oh, no! You're missing the main points! Figure out the essentials! 	糟糕！你沒抓到重點！把要點搞清楚吧！
+say	 Mmph! You're dying not to study! At times like this, a break is the best! 	嗯嗯！你想不讀書想得要命！這種時候休息一下最好！
+say	 Studying is just like hunting a monster in the desert. Resting for a little is the best. Understand? 	讀書就像在沙漠裡獵魔物一樣。稍微休息一下最好。懂嗎？
+say	 A nice cup of cold juice under the hot sun! Studying should be done like that, too! 	在炎熱的太陽下喝一杯冰涼的果汁！讀書也應該像那樣！
+say	 Even though it is the desert, you seem to have a relaxed smile! Maybe you need to relax like this when studying as well! 	明明在沙漠裡，你卻露出輕鬆的笑容！\n也許讀書時也需要像這樣放輕鬆！
+say	 Your grades are in danger! You must study harder! 	你的成績有危險了！你得更用功才行！
+say	 There may be a big crisis! Don't get too stressed just because you can't study! 	可能會有大危機！別因為讀不下書就壓力太大！
+say	 It is saying studying in the dark night can be dangerous! Careful when studying at night! 	它說在漆黑的夜裡讀書可能很危險！晚上讀書要小心！
+say	 Studying came to a strange place! It needs to find its original path! You can do it! 	讀書讀到奇怪的地方去了！得找回原本的方向！你做得到的！
+say	 You're gazing at a smart friend with the eyes of a Poring! Heehee! Doing good! 	你正用波利的眼神凝視著聰明的朋友！嘻嘻！做得好！
+say	 Eh? You're too smart! You're at a much higher level than your friends! Take a break! 	咦？你太聰明了！你的程度比朋友高很多！休息一下吧！
+say	 You will be rewarded for your accomplishments! It was worth the effort! 	你的成果會得到回報！努力是值得的！
+say	 Forget about studying for a moment and enjoy the party! It should be refreshing~! 	暫時忘掉讀書，好好享受派對吧！應該會很清爽喔～！
+say	 Study something that will make people happy! Future set! 	去學能讓大家開心的東西吧！未來就決定了！
+say	 If you're not sure of something, ask a friend! It's not something to be ashamed about! You can do it! 	有不確定的地方就問朋友吧！這沒什麼好丟臉的！你做得到的！
+say	 Don't think that your head is empty! Because, you are smart! You can do it! 	別以為自己的腦袋空空！因為你很聰明！你做得到的！
+say	 There's a phenomenon you don't understand! Do a little more research! You'll be able to figure it out soon! 	有個你搞不懂的現象！再多研究一下吧！你很快就能弄懂的！
+say	 Don't get lazy about studying wherever you go! Seek the road of truth and go down it to find the answer! 	不管到哪裡都別偷懶讀書！尋找真理之路，沿著它走下去找到答案吧！
+say	 You need strength to study! Get stronger! Running is a start! 	讀書需要體力！讓自己變強吧！先從跑步開始！
+say	 You will become an admirable person because of all the effort put into studying! You must feel very worth while! 	因為你在讀書上付出的努力，你會成為令人敬佩的人！\n一定覺得很值得吧！
+say	 Try studying the history of our country! From when the tiger started smoking! 	試著研究我們國家的歷史吧！從老虎開始抽菸的時候說起！
+say	 You must be having a hard time studying because of all the pressure! Go out and get some fresh air! 	壓力這麼大，讀書一定很辛苦吧！出去透透氣吧！
+say	 Your head seems to be heavy because of studying! You need a diversion! Put studying aside for a moment! 	讀書讀到腦袋好像很沉重！你需要轉換一下心情！暫時把書放一邊吧！
+say	 Try studying aerospace or meteorology! Don't you think it would be fun? 	試著研究航太或氣象學吧！你不覺得會很有趣嗎？
+say	 How about studying theology? You even get to study about angels! 	要不要研究神學？還可以研究天使喔！
+say	 Study little by little and make yourself feel lighter! You can't study if you're overloaded with words! 	一點一點地讀，讓自己輕鬆一點！\n塞了一堆字在腦袋裡是讀不下書的！
+say	 When studying, you should have a snack! It may seem trivial, but it is rather important! 	讀書時要吃點心！看似小事，其實相當重要！
+say	 Even when you are sick, don't forget about studying! Where there is effort, there is bound to be good results! 	就算生病了，也別忘了讀書！只要努力，一定會有好結果！
+say	 Newton discovered gravity through a falling apple! Be wary of even the little things in your surroundings! 	牛頓從掉落的蘋果發現了萬有引力！\n連身邊的小事也要多留意！
+say	 Green is good for studying! Color your walls green or get a green drink! The lucky color! Green! 	綠色對讀書很好！把牆壁漆成綠色，或是喝杯綠色飲料吧！\n幸運色！綠色！
+say	 There is a jewel in your mind! You need to bring all the wisdom to life! Don't study bad things! 	你的心中有一顆寶石！你需要讓所有的智慧活起來！\n別學壞東西喔！
+say	 You will receive good results from studying! You can focus on your current studies! 	你讀書會有好成果！可以專心在目前的學業上！
+say	[Chocarle]\n You've been told your study fortune! Was it a good one? \n But in studying, effort is more important than any type of fortune! 	[秋卡兒]\n你的學業運算好了！是好運勢嗎？\n不過讀書這件事，努力比任何運勢都重要！
+say	[Chocarle]\n Try your best. Then, see you again! Byyyyyyyyyyyyyyyyeeeee~~byyyyeeee~ 	[秋卡兒]\n加油喔。那麼，下次見！掰～～～～～～～～～～掰～～
+say	[Chocarle]\n Relationships among friends is more difficult than people think! Let's use the cards to try and solve this complicated puzzle of friendship! 	[秋卡兒]\n朋友之間的關係比大家想的還要難！\n我們用卡片來試著解開友情這道複雜的謎題吧！
+say	 Ah! Your friend has gone crazy! They need the heal of friendship! 	啊！你的朋友抓狂了！他需要友情的治癒！
+say	 Mmm! You both have gone crazy. You must overcome it through conversations! 	嗯！你們兩個都抓狂了。得靠聊天來克服！
+say	 Agh! You are suffering because of your friend! Try opening your heart and be more lenient! 	啊！你因為朋友而受苦！試著敞開心胸，寬容一點吧！
+say	 You even split a pea between friends! Don't be so cruel. Reflect upon yourself and apologize! 	你連一顆豆子都要跟朋友分得清清楚楚！別那麼無情。\n反省一下，去道歉吧！
+say	 Oh no! Your friend is ignoring you! Offer a bottle of juice to your friend! Your friendship may come back? 	糟糕！你的朋友不理你了！送朋友一瓶果汁吧！\n友情也許會回來？
+say	 Eh!? What kind of friendship is this?! Hurry up and make up! 	咦！？這算什麼友情？！快點和好啦！
+say	Oh no?! This person is not your friend, but an enemy! You must be careful! 	糟糕？！這個人不是你的朋友，是敵人！你一定要小心！
+say	 Your friend is in danger! You must help your friend! 	你的朋友有危險！你一定要幫助朋友！
+say	 Your friendship is on the verge of falling apart! Cast a shield around your friendship! 	你們的友情快要破裂了！在友情周圍施放一道護盾吧！
+say	 One person is left out amongst your friends! Be more friendly! 	朋友之中有一個人被冷落了！再友善一點吧！
+say	 Your friend hit you! Don't cry even if it may hurt! Hurry and make up! 	你的朋友打了你！就算痛也別哭！快點和好！
+say	 You must be alone! It must be hard to make friends! Try putting on a brighter face! 	你一定很孤單吧！交朋友一定很難！\n試著讓表情開朗一點吧！
+say	 Give your friends a present! Your friendship will become deeper! 	送朋友禮物吧！你們的友情會變得更深厚！
+say	 Prepare a hat to cover your friend's large head! They will be moved by your care! 	準備一頂帽子蓋住朋友的大頭吧！他會被你的貼心感動的！
+say	 A friend is waiting for you! Be nice to your friend! 	有個朋友在等你！要對朋友好一點！
+say	 Being close friends despite differences is true friendship! Shelter each other's differences! 	儘管彼此不同，卻依然是好朋友，這才是真正的友情！\n包容彼此的不同吧！
+say	 Your misunderstandings will be removed if you take the time to talk! Go have a conversation with your friend! 	只要花時間好好談，誤會就會解開！去跟朋友聊聊吧！
+say	 When a friend is sick, visit them! They will be happy! For sure! 	朋友生病時，去探望他吧！他會很開心的！一定會！
+say	 Go out and have some fun with your friend! Your friendship will surely get stronger! 	和朋友出去好好玩吧！你們的友情一定會更堅定！
+say	 Give your friend a present! They'll go bragging around town?! 	送朋友禮物吧！他會到處跟全鎮的人炫耀？！
+say	 Share your bone with your friend! Sacrifices in friendship are beautiful! 	把你的骨頭分給朋友吧！為友情犧牲是很美的！
+say	 Do anything for your friend! With all your heart and soul! Your friend will be delighted! 	為朋友做任何事吧！全心全意地！朋友會很高興的！
+say	 No smoking, even with a friend! Stop smoking for your health! 	就算和朋友在一起也不能抽菸！為了健康戒菸吧！
+say	 You and your friend will encounter hardships! Combine your powers and overcome it! 	你和朋友會遇到困難！同心協力克服它吧！
+say	 Go on a trip with your friend! Friendship can get stronger in new environments! 	和朋友去旅行吧！在新的環境裡，友情會變得更堅定！
+say	 Give your friend a ride in a plane! They'll probably fly with joy!? 	讓朋友搭飛機吧！他大概會高興得飛起來！？
+say	 Don't forget your friend in heaven! Friendship is eternal! 	別忘了天上的朋友！友情是永恆的！
+say	 Help your friend's scar. Your friend would greatly appreciate it! 	幫朋友照顧他的傷疤吧。朋友會非常感激的！
+say	 You even split a slice of an apple among friends! Share more things with your friend! Something good will happen! 	你連一片蘋果都會和朋友分！和朋友分享更多東西吧！\n會有好事發生喔！
+say	 When your friend is sleeping, think of them! Then there will be progress in your friendship! What do you think~ it means~?! 	朋友睡覺時，想想他吧！這樣你們的友情就會有進展！\n你覺得～這是什麼意思～呢？！
+say	 Don't measure friendship with money! If you do, be careful for there will be a crack in your friendship! 	別用金錢衡量友情！如果這樣做，小心友情會出現裂痕！
+say	 It seems as if your friend will give you many presents! Look forward to it! 	看來朋友會送你很多禮物！好好期待吧！
+say	 You must be lonely without a friend! A good friend will come along soon! 	沒有朋友一定很寂寞吧！很快就會有好朋友出現的！
+say	[Chocarle]\n Poring fortunetelling works very well when it is about friendship! \n It is the heart of the poring card that earnestly hopes for good friendships! 	[秋卡兒]\n波利占卜在算友情的時候特別準！\n這是波利卡片衷心期盼美好友情的心意！
+say	[Chocarle]\n Did you like it? Next time invite your friend! Then byebye!! 	[秋卡兒]\n喜歡嗎？下次帶朋友一起來吧！那就掰掰！！
+say	[Chocarle]\n If you say fortunetelling! Of course it is about the future! Let's try to figure this out! 	[秋卡兒]\n說到占卜！當然就是問未來！我們來算算看吧！
+say	 Oh no! You are not confident about the future! Trust yourself a little more! Hope! 	糟糕！你對未來沒有信心！再多相信自己一點吧！希望！
+say	 Oh! Do you keep on thinking about your death in the future! First, forget about death and live your life! 	喔！你一直在想自己將來的死亡嗎！\n先忘了死亡，好好過生活吧！
+say	 Cut! You are filled with uncertainty about the future! Let's get rid of this! Wee! It's gone! 	卡！你對未來充滿不安！我們把它趕走吧！咻！不見了！
+say	 Life may seem like a hot and dry desert, but in the future, delicious juice and rest awaits you! 	人生也許像炎熱乾燥的沙漠，\n但在未來，美味的果汁和休息正等著你！
+say	 Even in a hot and dry desert, isn't the future happier since you can encounter sweet juice? Put forth your strength! 	就算在炎熱乾燥的沙漠裡，因為能遇到甜甜的果汁，未來不是更快樂嗎？\n拿出你的力量吧！
+say	 Don't your troubles disappear watching a poring smile? Your future must be filled with good things! 	看著波利的笑容，煩惱是不是都消失了呢？\n你的未來一定充滿好事！
+say	 There is danger waiting ahead! You should avoid it for now! Take care of yourself! 	前方有危險在等著！現在先避開吧！照顧好自己！
+say	 You must be fearing your future!? Don't worry too much! Think of happy thoughts! 	你一定在害怕未來吧！？別太擔心！想些快樂的事吧！
+say	 You may endanger someone in the future! Don't become a bad person~! 	你將來可能會害到某個人！別變成壞人喔～！
+say	 You may have to stand alone in the future! Prepare yourself right now! 	你將來可能得獨自面對！現在就做好準備吧！
+say	 Many hardships await you in the future! But you can overcome them! 	未來有很多困難在等著你！但你能克服它們！
+say	 You might not even be able to buy summer clothes in the future! Don't waste your money! 	你將來可能連夏天的衣服都買不起！別浪費錢！
+say	 Something exciting may happen! What can it be? Fun! Fun! 	可能會發生令人興奮的事！會是什麼呢？好玩！好玩！
+say	 Something good might happen on this nice day! You can look forward to it! Yay! 	在這樣美好的日子裡，可能會有好事發生！可以好好期待喔！耶！
+say	 A splendid event will be held! Go get ready! Look forward to it! 	將會舉辦一場盛大的活動！去做好準備吧！好好期待！
+say	 You will meet someone new! It will be very interesting! 	你會遇見新的人！會非常有趣喔！
+say	 If you go little by little, something good will happen! Sit and take a look around you! 	只要一步一步來，就會有好事發生！坐下來看看你的周遭吧！
+say	 You get a headache from thinking about the future? Empty your mind! You will feel refreshed! 	想到未來就頭痛嗎？放空你的腦袋吧！你會覺得神清氣爽！
+say	 You will become a respectable person in the future! Good job! 	你將來會成為受人尊敬的人！做得好！
+say	 I can see you working hard in the future! What a lively future! 	我看見你將來努力工作的樣子！真是充滿活力的未來！
+say	 You have a very busy future! Take care of your health! 	你的未來非常忙碌！要注意身體健康！
+say	 Pick a job where you can work with other people! It will be very rewarding, right? 	選一個能和別人一起工作的職業吧！會很有成就感的，對吧？
+say	 Try doing some volunteer work! It is worthwhile and you will feel good about it, too! 	試著去當志工吧！很有意義，你自己也會覺得很開心！
+say	 You may become a commander! Mmm~! Kind of scary! 	你可能會成為指揮官！嗯～！有點可怕！
+say	 Choose a job that involves flying! You show potential! 	選一個跟飛行有關的工作吧！你很有潛力！
+say	 Scrumptious ice cream that could even be eaten in heaven! Challenge yourself and get involved in a job making things of that sort! 	連天堂都吃得到的美味冰淇淋！\n挑戰自己，去做那一類東西的工作吧！
+say	 In the future, things that cannot be done right now will be accomplished! You can look forward to it! 	現在做不到的事，將來都會實現！可以好好期待！
+say	 Little things in life will bring you happiness and joy in the future! Even more than now! 	將來生活中的小事會帶給你幸福和快樂！甚至比現在更多！
+say	 Do what you have to do. Live life to the fullest, even though the world may end tomorrow! 	做你該做的事。就算世界明天就要毀滅，也要活得精彩！
+say	 You will deal with fruits in the future! How about preparing yourself? 	你將來會跟水果打交道！要不要先做好準備？
+say	 Your future self will encounter a high wall! Although, I'm not sure what type of building it may be! 	未來的你會遇到一道高牆！\n不過我也不確定那會是什麼樣的建築物！
+say	 Green symbolizes peace! Your future seems as if it will be very peaceful! It's a good thing, right? 	綠色象徵和平！你的未來似乎會非常平靜！這是好事，對吧？
+say	 Romance lays ahead in your future! Relax yourself and prepare yourself! 	你的未來有浪漫在等著！放輕鬆，做好準備吧！
+say	[Chocarle]\n What do you think? Has your anxiety been relieved after hearing your fortune? \n This is only a small part of your future! You must discover the rest! 	[秋卡兒]\n你覺得怎麼樣？聽完運勢之後，不安有沒有減輕一點？\n這只是你未來的一小部分！剩下的要靠你自己去發現！
+say	[Chocarle]\n Am I cheesy? I'm just like that! Then, bye~~~~ye~~~ye~~~~!! 	[秋卡兒]\n我很肉麻嗎？我就是這樣！那麼，掰～～～掰～～～掰～～～～！！
+say	[Chocarle]\n Mmm! The long awaited time has come! Asking a question about money to the cute Poring! \n Ok! Let's try it! 	[秋卡兒]\n嗯！期待已久的時刻來了！向可愛的波利問錢的事！\n好！我們來試試看吧！
+say	 Uh oh! You're about to be robbed! You must save a little first! 	糟了！你快要被搶了！得先存一點錢才行！
+say	 Kek! Your mind goes blank when you think about money! Think of other thoughts! Forget about money for a while! 	呃！你一想到錢，腦袋就一片空白！想想別的事吧！\n暫時忘了錢吧！
+say	 Bah! This isn't a time to think about money. Calm down and put your mind at ease! 	哼！現在不是想錢的時候。冷靜下來，放寬心吧！
+say	 If you look carefully, it is not drinking juice, but underground water through a straw in the ground! Money is hidden where nobody expects! Good luck searching! 	仔細一看，它喝的不是果汁，而是用插在地上的吸管在喝地下水！\n錢就藏在沒人想得到的地方！祝你找得順利！
+say	 As you can quench your thirst in the dry desert, you can gather money even in this difficult world! 	就像在乾燥的沙漠裡也能解渴一樣，\n在這個艱困的世界裡，你也能存到錢！
+say	 Just like the juice inside the needles of a cactus, you can still gather wealth though you may be in anguish. You can do it! 	就像仙人掌的刺裡面藏著汁液，即使你身處痛苦，也還是能累積財富。\n你做得到的！
+say	Agh! Someone is after your possessions! Be careful! 	啊！有人在打你財物的主意！要小心！
+say	 Uh oh! Someone is after your money! Take good care of it! 	糟了！有人在打你錢的主意！好好保管吧！
+say	 It says you might be tempted to do something bad to gather money! Don't forget about a kind heart! 	它說你可能會受到誘惑，為了賺錢做壞事！\n別忘了善良的心！
+say	 You have hidden money in your clothes! Hidden rich one! Be careful not to be caught! 	你把錢藏在衣服裡！深藏不露的有錢人！小心別被發現！
+say	 In the future, it seems like you will be kicking money around with your feet like those Porings! Congratulations! 	將來你好像會像那些波利一樣用腳踢著錢玩！恭喜你！
+say	 You must be exhausted! Making money is not the easiest thing to do! But it will be that much more valuable! 	你一定累壞了吧！賺錢可不是件容易的事！\n但正因如此，錢才更有價值！
+say	 Your tendency to spend money is growing! Be careful! Don't be left empty-handed! 	你花錢的傾向越來越嚴重了！要小心！別落得兩手空空！
+say	 Use your money to buy something fun! Then good luck will be headed your way! 	用你的錢買些好玩的東西吧！這樣好運就會找上你！
+say	 Use your money on something exciting! It looks as if good luck will be headed your way! 	把錢用在令人興奮的事情上吧！看起來好運會找上你！
+say	 It seems like you will have two lucky offerings! Don't miss these two opportunities! 	看來你會有兩個幸運的機會！別錯過這兩次機會！
+say	 Doesn't it seem like there should be money in the small wallet? You will have some small income! Save money wisely! 	小錢包裡好像應該有錢對吧？你會有一筆小收入！\n要聰明地存錢喔！
+say	 So~ empty. Upsetting, but don't worry too much about money! Something better ought to happen! 	好～空喔。雖然很難過，但別太為錢煩惱！\n應該會有更好的事發生！
+say	 Someone will return something you lost! What a relief! 	有人會把你弄丟的東西還給你！真是鬆了一口氣！
+say	 No need to worry about osteoporosis! Wasn't it a good thing to eat so much calcium? Oops! This isn't about money?! 	不用擔心骨質疏鬆！吃了那麼多鈣不是很好嗎？\n哎呀！這跟錢無關？！
+say	 Seeing that you work so hard, seems like you will make lots of money! Congratz~! 	看你這麼努力工作，好像會賺很多錢！恭喜～！
+say	 Even if you save money, it disappears like smoke. Don't get too caught up with it! 	就算存了錢，也會像煙一樣消失。別太執著於錢！
+say	 It's hard to make money, isn't it? But don't forget the good deeds in life! 	賺錢很辛苦，對吧？但別忘了人生中的善行！
+say	 Going around to collect money might lead you to a scary person! Be very careful! 	到處去收錢，可能會讓你碰上可怕的人！要非常小心！
+say	 Forget about money and fly~fly! You will feel very refreshed! 	忘了錢，飛呀～飛呀！你會覺得非常清爽！
+say	 Money is like clouds! Instead of money, think about a happy life! 	錢就像雲一樣！與其想錢，不如想想幸福的人生！
+say	 Even if it may seem pointless, if you persist, you will be able to make lots of money! You can do it! 	即使看起來沒有意義，只要堅持下去，就能賺很多錢！你做得到的！
+say	 Don't neglect the trivial things on the floor! If you keep an open heart like that, you will be able to collect money! 	別忽視地上的小東西！只要保持那樣開放的心，就能存到錢！
+say	 If you work with something that is related to mushrooms or apples, a good fortune awaits you! What kind of work would that be? 	如果做跟蘑菇或蘋果有關的工作，就會有好運在等著你！\n那會是什麼樣的工作呢？
+say	 How can you think of money looking at such a peaceful card! That's not nice! Sniff..sniffles! Anyhow, it seems like you will gather much fortune! 	看著這麼平和的卡片，你怎麼還能想到錢！太過分了！嗚……嗚嗚！\n總之，你好像會累積很多財富！
+say	 You have many fine stones! You will prosper if you are involved in this industry! 	你有很多上好的石頭！如果投入這一行，你會興旺發達的！
+say	 It is an indication that you will prosper! No need to worry now! 	這是你會興旺發達的徵兆！現在不用擔心了！
+say	 You will collect many treasures! But the problem is protecting all of it! 	你會收集到很多寶物！但問題是要怎麼守住全部！
+say	[Chocarle]\n There is something you need to keep in mind after being told a fortune about wealth! \n Money does not automatically come to one without effort! No matter how good the fortune, you must work diligently! 	[秋卡兒]\n聽完財運之後，有件事要記住！\n錢不會不勞而獲自己跑來！不管運勢多好，都要勤奮工作！
+say	[Chocarle]\n Bear that in mind! Then, until we meet again.. *poof*! 	[秋卡兒]\n要記住喔！那麼，下次再見……砰！
+say	[Kissy-Kissy]\nNyangNyangNyang~\nNyaNyangNyaNyag~	[啾啾]\n喵喵喵～\n喵喵喵喵～
+say	[Kissy-Kissy]\nI decided to become a fortune teller\nwhen I was young and came to the city\nand devoted myself to training.\nI was in agony because of my slow progress.	[啾啾]\n我小時候就決定要當占卜師，\n來到城市專心修行。\n可是進步得好慢，讓我好痛苦。
+say	[Kissy-Kissy]\nI came because I heard many \nfortunetellers gather here in Payon,\nbut nobody will tell me anything~\nWaaah~ so sad~	[啾啾]\n我聽說斐揚這裡聚集了很多占卜師才來的，\n可是都沒有人肯教我～\n嗚哇～好難過～
+say	[Kissy-Kissy]\nNyangNyangNyang~\nNyaNyangNyaNyang~	[啾啾]\n喵喵喵～\n喵喵喵喵～
+say	[Kissy-Kissy]\nKiss me~~	[啾啾]\n親我～～
+say	[Kissy-Kissy]\nNyangNyangNyang~\nNyaNyangNyaNyang~\nKissy me~	[啾啾]\n喵喵喵～\n喵喵喵喵～\n親親我～
+say	[Guild Battle Guide]\nHow are you doing?\nI'm the Guild Battle Guide\nfor the new PvP maps.\nLet me know to which map\nyou want me to move you.	[公會戰嚮導]\n你好嗎？\n我是新PvP地圖的公會戰嚮導。\n請告訴我你想被傳送到哪一張地圖。
+menu	Map 1	地圖1
+menu	Map 2	地圖2
+menu	Map 3	地圖3
+menu	Map 4	地圖4
+menu	Map 5	地圖5
+say	[Guild Battle Guide]\nYou've chosen Map {*}.\nNow, which team are\nyou on? You can choose\neither Team 1 or Team 2.	[公會戰嚮導]\n你選擇了地圖{*}。\n那麼，你是哪一隊的？\n可以選擇第1隊或第2隊。
+menu	Team 1	第1隊
+menu	Team 2	第2隊
+say	[Guild Battle Guide]\nAlright, I'll move you\nto Map {*} as a member\nof Team {*}. Are you ready\nto be transported there now?	[公會戰嚮導]\n好的，我會把你送到地圖{*}，\n身分是第{*}隊的成員。\n準備好現在傳送過去了嗎？
+say	[Guild Battle Guide]\nAlright, I hope to\nsee you again on\nthe PvP fields!	[公會戰嚮導]\n好的，希望能在PvP戰場上再見到你！
+say	[Guild Battle Guide]\nGreat! Have a good time~	[公會戰嚮導]\n太好了！祝你玩得愉快～
+say	[Ripped]\nHey, there. People aren't\nas physically active as they\nused to be. Even if you fight\nfor a living, your body might\nbe weak and flabby in some\nareas. Know what I mean?	[肌肉猛男]\n嘿。現在的人不像以前那麼常活動身體了。\n就算你靠戰鬥維生，身體某些地方可能還是又虛又鬆。\n懂我的意思嗎？
+say	[Ripped]\nHey, train with me, and I can\nguarantee that you'll be able\nto lift and carry more of your\nstuff. Just gimme your\n^FF0000Gym Pass^000000 each time,\nand we'll be good to go.	[肌肉猛男]\n嘿，跟我一起訓練，我保證你能拿得動、帶得走更多東西。\n只要每次把^FF0000健身房會員券^000000交給我，\n我們就可以開始了。
+say	[Ripped]\nBut don't get too excited:\nno matter how much training\nI take you through, you can\noverdo it. You ever hear of\nanyone that got too buff?\nThat's cuz they're dead. See?	[肌肉猛男]\n不過別太興奮：不管我帶你練多少次，都還是可能練過頭。\n你聽說過有誰練得太壯嗎？\n那是因為他們都掛了。懂嗎？
+say	[Ripped]\nI'd say that it'd be safe\nfor you to seriously train\nwith me and increase your\nitem carrying capacity ^FF000010 times^000000.\nSo... Are you ready to sweat?	[肌肉猛男]\n我覺得你跟我認真訓練，\n安全地把負重量提升^FF000010次^000000應該沒問題。\n那麼……準備好流汗了嗎？
+menu	Um, my workouts wore off.	呃，我練的效果消失了。
+say	[Ripped]\nOh, awesome, I see you\nbrought your Gym Pass.\nAlright, just do what I do,\nand try to feel the burn.\nReady? Let's do this.	[肌肉猛男]\n喔，太棒了，我看到你帶了健身房會員券。\n好，照著我做，試著感受肌肉燃燒。\n準備好了嗎？開始吧。
+say	[Ripped]\nThere, you should be able\nto carry more stuff with you.\nLet's see, we can increase\nyour item carrying capacity\n^FF00000{*}^000000 more times if we continue\ntraining together like this.	[肌肉猛男]\n好了，你應該能帶更多東西了。\n我看看，如果繼續像這樣一起訓練，\n還能再提升你的負重量^FF00000{*}^000000次。
+say	[Ripped]\nDude, what'd I tell you?\nYou gotta bring me your\n^FF0000Gym Pass^000000 if you wanna\nwork out, and build up your\nitem carrying muscles.	[肌肉猛男]\n老兄，我剛剛怎麼說的？\n想健身、練出搬東西的肌肉，\n就得把^FF0000健身房會員券^000000帶來給我。
+say	[Ripped]\nDude, I don't think we can\nbuild up your item carrying\nmuscles anymore than that.\nIt's too dangerous for your\nbody if we even tried! C'mon,\nI told you about the limits.	[肌肉猛男]\n老兄，我想你搬東西的肌肉已經不能再練了。\n就算只是試試看，對你的身體都太危險了！\n拜託，我跟你說過有上限的。
+say	[Ripped]\nAw, that's too bad.\nWell, come back if you\nchange your mind. Tell\nyour friends about me:\nif they're flabby, I'll help\nget them in shape.	[肌肉猛男]\n噢，真可惜。\n如果改變主意就再來吧。\n幫我跟朋友宣傳一下：\n如果他們身材鬆垮垮，我會幫他們練回來。
+say	[Ripped]\nWhat happened?\nYou let your item carrying\nmuscles just atrophy? Lucky\nfor you, there's such a thing\nas muscle memory. It's won't take\nas long to build 'em back up...	[肌肉猛男]\n怎麼回事？\n你讓搬東西的肌肉就這樣萎縮了？\n還好有肌肉記憶這種東西。\n要練回來不用花那麼久……
+say	[Ripped]\nHow about that?\nYour item carrying\nmuscles grew back,\njust like that! Try not to\nwimp out again, okay?	[肌肉猛男]\n怎麼樣？\n你搬東西的肌肉一下子就長回來了！\n別再變成軟腳蝦了，好嗎？
+say	[Ripped]\nUhh...\nWe didn't work out\ntogether before.\nI'm sure about that.	[肌肉猛男]\n呃……\n我們以前沒有一起練過。\n這點我很確定。
+say	The numbers you have entered\nexceed the limit, or you have\nalready entered these numbers.\nPlease enter your numbers again.	你輸入的數字超出範圍，或是已經輸入過了。\n請重新輸入數字。
+say	[ {*}st Number - {*} ]	[ 第{*}個數字 - {*} ]
+say	[ {*}nd Number - {*} ]	[ 第{*}個數字 - {*} ]
+say	[ {*}rd Number - {*} ]	[ 第{*}個數字 - {*} ]
+say	[ {*}th Number - {*} ]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[Currently Finished Lines - {*} ]	[ 第{*}個數字 - {*} ]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[{*}] [{*}] [{*}] [{*}] [{*}]\n[目前完成的連線 - {*} ]
+say	We just have made 5 lines!\nSay ^ff0000Bingo^000000!\nW-we just matched\n5 numbers in a row!\nQuickly, say ''^FF0000Bingo^000000!''\nRemember, you'll only\nhave one chance to say it!	我們剛剛連成5條線了！\n快喊^ff0000Bingo^000000！\n我、我們剛剛連成一排5個數字了！\n快點喊「^FF0000Bingo^000000！」（請用英文輸入Bingo）\n記住，你只有一次機會！
+say	Oh no! I'm sorry, but\nsomeone already yelled\n''bingo'' before you did.\nI'm sorry, but you missed\nyour chance! Better luck,\nnext time, alright?	糟糕！很抱歉，已經有人比你先喊「Bingo」了。\n很抱歉，你錯過機會了！\n下次祝你好運，好嗎？
+say	I'm sorry, but you\nsaid it wrong. Next time,\nmake sure that you yell\nout the word, ''^FF0000Bingo^000000,'' okay?	很抱歉，你喊錯了。\n下次記得要喊出「^FF0000Bingo^000000」這個字喔，好嗎？
+say	^ff0000[__]^000000 [   ] [   ] [   ] [   ]	^ff0000[__]^000000 [   ] [   ] [   ] [   ]
+say	[   ] [   ] [   ] [   ] [   ]	[   ] [   ] [   ] [   ] [   ]
+say	[Helper]\nIf you'd like to play\na game of bingo, then\nplease proceed this way.	[小幫手]\n如果想玩賓果遊戲，請往這邊走。
+say	[Arcade Owner]\nWelcome to the\nBingo Game Arcade.\nCare to play a game of\nbingo? If you have any\nquestions, feel free to ask.	[遊樂場老闆]\n歡迎來到賓果遊樂場。\n要不要玩一場賓果呢？\n有任何問題都可以問我。
+menu	Rules for Bingo	賓果規則
+menu	Bingo Room	賓果室
+menu	Marvelous Medals	神奇的獎牌
+say	[Arcade Owner]\nThe rules for playing bingo\nare simple. First, take a board\nwith 25 boxes organized so that\nthere are five rows and five\ncolumns. Then, number the\nboxes in any order you like.	[遊樂場老闆]\n賓果的規則很簡單。\n首先，拿一張有25個格子、排成五行五列的賓果板。\n然後依你喜歡的順序，在格子裡填上數字。
+say	[Arcade Owner]\nOf course, you must use\nthe numbers 1 through 25.\nWhen everyone's bingo board\nis ready, the game will begin.\nOur game coordinator will call out a number from 1 to 25 at random.	[遊樂場老闆]\n當然，必須使用1到25的數字。\n大家的賓果板都準備好之後，遊戲就會開始。\n我們的主持人會隨機喊出1到25之間的數字。
+say	[Arcade Owner]\nEach time the coordinator\ncalls out a number, make sure\nthat you mark the corresponding\nnumbered square on your bingo\nboard. Now, these are the\nconditions for winning...	[遊樂場老闆]\n主持人每喊出一個數字，\n就要在賓果板上標記對應數字的格子。\n接下來是獲勝的條件……
+say	[Arcade Owner]\nIf you can make a line of\n5 squares in a row, horizontally, vertically, or diagonally, using\nthe numbers called out by the\ncoordinator, you quickly yell\nthe word, ''Bingo.''	[遊樂場老闆]\n如果你能用主持人喊出的數字，\n連成橫、直或斜的一排5格，\n就要趕快喊出「Bingo」。
+say	[Arcade Owner]\nIf you are the first to yell\nthe word, ''Bingo,'' you'll\nwin! But if someone beats you\nto it, then it can't be helped.\nAnyway, it costs 1,000 zeny\nto play each bingo game~	[遊樂場老闆]\n如果你是第一個喊出「Bingo」的人，你就贏了！\n但如果被別人搶先，那也沒辦法。\n對了，每玩一場賓果要1,000 Zeny～
+say	[Arcade Owner]\nAh, if you want to join a\nbingo game, enter the right\ndoor. There must be at least\n5 people to play a game, so\nyou may need to wait until\nthat requirement is fulfilled.	[遊樂場老闆]\n啊，如果想參加賓果遊戲，請進右邊的門。\n至少要5個人才能開始一場遊戲，\n所以你可能得等到人數湊齊。
+say	[Arcade Owner]\nIf you just want to\nwatch the bingo game,\nthen you may enter the\nleft door as a spectator\nin the Bingo Room.	[遊樂場老闆]\n如果只想觀看賓果遊戲，\n可以從左邊的門進入賓果室觀戰。
+say	[Arcade Owner]\nWhen you win a bingo\ngame, you will be rewarded\nwith ''Marvelous Medals,''\nwhich can only be used within\nthis arcade. You also can't trade medals with other players.	[遊樂場老闆]\n贏得賓果遊戲時，你會得到「神奇的獎牌」，\n它只能在這座遊樂場裡使用。\n獎牌也不能和其他玩家交易。
+say	[Arcade Owner]\nYou usually get 1 Marvelous\nMedal for winning a bingo game,\nbut you can win 50 at one time\nunder special conditions. You\ncan also play Monster Racing\ngames to win more medals.	[遊樂場老闆]\n贏一場賓果通常能得到1個神奇的獎牌，\n但在特殊條件下，一次能贏到50個。\n你也可以玩魔物賽跑來贏得更多獎牌。
+say	[Arcade Owner]\nCollect as many Marvelous\nMedals as you can, and trade\nthem for products in the Monster Racing Arena. I hear there's also\na place in Einbroch where you can use them, but I wouldn't know.	[遊樂場老闆]\n盡量收集神奇的獎牌，\n然後到魔物賽跑場換取商品吧。\n聽說艾音布羅克也有地方可以使用，不過我不太清楚。
+say	[Mailbox]\nTo use the mailbox service,\nyou are required to pay 130 zeny.\nWould you like to use the service?	[郵筒]\n使用郵筒服務需要支付130 Zeny。\n要使用這項服務嗎？
+say	[Mailbox]	[郵筒]
+say	I am sorry, but you do not have enough money.\nTo use the mailbox service,\nyou are required to pay 130 zeny.	很抱歉，你的錢不夠。\n使用郵筒服務需要支付130 Zeny。
+say	[Mailbox]\nThank you, please come again.	[郵筒]\n謝謝光臨，歡迎再來。

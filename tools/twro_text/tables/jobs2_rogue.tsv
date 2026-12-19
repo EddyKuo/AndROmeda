@@ -1,0 +1,414 @@
+# source: rathena/npc/jobs/2-2/rogue.txt
+say	[Thug]\n*Sigh...*\nWhat is life?\nAnd what use\nis money? ...Damn.\nDamn this worthless life!	[地痞]\n唉……\n人生是什麼？錢又有什麼用？\n……可惡。\n這該死的爛人生！
+say	[Thug]\nHey, kid.\nWhat the hell\nare you lookin' at?	[地痞]\n喂，小鬼。\n你看三小啊？
+menu	Me? N-nothing!'	我？沒、沒什麼！
+say	[Thug]\nThen get the\nhell out of my face!\nDidn't you hear me?\nGet lost!	[地痞]\n那就給我滾遠一點！\n沒聽到嗎？快滾！
+say	[Thug]\nHmmm...\nMaybe I'll swing by the ^0000FFRogue Guild^000000 in ^0000FFParos Lighthouse^000000...	[地痞]\n嗯……\n也許我該去^0000FF發樂斯燈塔島^000000的^0000FF流氓公會^000000晃一晃……
+say	[Thug]\nI needz my money,\nand they best have it...	[地痞]\n我要我的錢，\n他們最好給我準備好……
+say	[Markie]\nEh? You...you...?!\nHey, haven't we met before?	[馬基]\n咦？你……你……？！\n喂，我們是不是見過？
+say	[Markie]\n..............\nAwww, ^FF0000I am sorry^000000! I think I misunderstood you from someone I know.	[馬基]\n……………\n啊，^FF0000抱歉^000000！我好像把你認成我認識的人了。
+say	[Markie]\n.......\n........It is strange though. Umm.	[馬基]\n……\n……不過還真奇怪。嗯……
+say	[Markie]\nI never misunderstand people...oh well, be safe anyway!	[馬基]\n我從來不會認錯人的……算了，總之你自己小心點！
+say	[Rogue Guildsman]\nYo, what are you doin'?!\nYou can't change your job if you got unused skill points, so use 'em all up. You bettah check yo-self before you wreck yo-self.	[流氓 工會員]\n喂，你在幹嘛？！\n技能點數沒用完是不能轉職的，全部點掉再來。\n做事之前先檢查一下自己吧。
+say	[Rogue Guildsman]\nSo what's a kid\nlike you doin' here?	[流氓 工會員]\n像你這樣的小鬼來這裡幹嘛？
+say	Oh, I get it now...\nThe widdle boy wants	喔，我懂了……\n小弟弟想要
+say	Oh, I see...\nLil' cutie wants 	喔，原來如此……\n小可愛想要
+say	to be a ^800000Rogue^000000.	當^800000流氓^000000啊。
+say	[Rogue Guildsman]\nEh, nice meetin' you, I guess. I'm Markie, and I do work for the Rogue Guild, a philanthro-- *ahem* a ^800000feelanthropist^000000 group, as you can see. So what's your name?	[流氓 工會員]\n呃，大概算是很高興認識你吧。我叫馬基，在流氓公會工作。\n我們是個慈善──咳咳，是個^800000「詐善」^000000團體，你看就知道。\n你叫什麼名字？
+say	[Markie]\n...{*}?\nHeh heh! Cool name.\nIf it was dorky, we'd\nmake you change it,\nso you're in luck.	[馬基]\n……{*}？\n嘿嘿！名字不錯嘛。\n要是名字很遜，我們會叫你改掉，算你走運。
+say	[Markie]\nSo why you wanna join up with the Rogues? I guess you gave me your real name, so you'd be an honest Rogue. Not many of those around, heh heh~	[馬基]\n所以你為什麼想加入流氓？\n我猜你報的是真名，那你大概是個老實的流氓。\n這種人可不多見，嘿嘿～
+say	[Markie]\nRule number 1 for Rogues...\nNever give out your real identity to most people, most of the time. It's just a little backup measure we like to use.	[馬基]\n流氓守則第1條……\n大部分時候，別對大部分人透露真實身分。\n這只是我們喜歡留的一點後路。
+say	[Markie]\nRight. I'm officially accepting your application, so now you gotta take a test. Don't sweat it, this first one is real simple.	[馬基]\n好，我正式受理你的申請，現在你得接受測驗。\n別緊張，第一關超簡單的。
+say	[Markie]\nAlright...\nLet's get started!	[馬基]\n好啦……\n我們開始吧！
+say	[Markie]\nYou again?\nOkay, you probably screwed up last time 'cuz you were way too nervous. So just chill and pass\nthis test, okay?	[馬基]\n又是你？\n好吧，你上次大概是太緊張才搞砸的。\n放輕鬆，把這次測驗過了吧？
+say	[Markie]\nGo talk to Smith. His test might be pretty hard. He's one of the guys who makes sure that people pay up their debts to us. So yeah, he might be a bit of a hard case.	[馬基]\n去找司馬斯拉托談談吧。他的測驗可能滿難的。\n他是負責確保別人把欠我們的債還清的人之一，所以可能有點難搞。
+say	[Markie]\nYeah...\nThat guy can be pretty anal, but we need a guy like him in our guild. Anyway, be careful. Lots of luck to you, pal.	[馬基]\n是啊……\n那傢伙有時很龜毛，但我們公會就是需要他這種人。\n總之小心點，祝你好運啦，兄弟。
+say	[Markie]\nHey yo...\nDo your best.	[馬基]\n嘿呦……\n加油啊。
+say	[Markie]\nHeh heh...\nFresh meat. This'll be\na cinch to--Wait! Er, I wasn't talkin' about you! I meant the other fresh meat~	[馬基]\n嘿嘿……\n新來的肥羊，這下輕鬆搞定──等等！\n呃，我不是在說你！我是說別的肥羊啦～
+say	[Markie]	[馬基]
+say	Oh hey, it's you!\nYou did a good job, guy.\nNow, lemme change your\njob to Rogue. You earned it!	喔，是你啊！\n幹得好，老兄。\n來，我幫你轉職成流氓，這是你應得的！
+say	[Markie]\nCongrats~!\nYou look\nsooo dope!	[馬基]\n恭喜～！\n你看起來超～帥的！
+say	Oh! It's you!\nYou were actually able to put up with that guy? Good stuff! Must've had a rough time collect all those items, eh?	喔！是你！\n你竟然受得了那傢伙？不錯嘛！\n收集那些道具一定很辛苦吧？
+say	[Markie]\nHey hey~\nCongrats!\nYou've been\ndoin' a great job~	[馬基]\n嘿嘿～\n恭喜！\n你一直表現得很棒～
+say	[Markie]\nNow...\nIt's time\nfor me to make\na speech~ *Ahem*	[馬基]\n那麼……\n該我來致詞啦～\n咳咳。
+say	[Markie]\nEnjoy your freedom as a Rogue. Just remember that you gotta be free and responsible at the same time. So treat other guys the way you wanna be treated, kay? Alright, seeya round.	[馬基]\n好好享受當流氓的自由吧。\n只是要記得，自由的同時也要負責任。\n你希望別人怎麼對你，就怎麼對別人，懂嗎？\n好啦，下次見。
+menu	I'm ready.	我準備好了。
+menu	Hold on, I need to get ready!	等一下，我還要準備！
+say	[Markie]\nGet ready...?\nFine, fine.\nTake your sweet\ntime, why don't you?\nBut hurry up and\ncome back, got it?	[馬基]\n準備……？\n好啦好啦，你慢慢來吧。\n不過快點回來，聽到沒？
+say	[Markie]\nListen carefully, and\npick the right answer.\nCapish? Now, lemme\nread these questions...	[馬基]\n仔細聽，選出正確答案。\n懂嗎？來，我念題目給你聽……
+say	[Markie]\n1. Choose the skill necessary for learning ^880000Stalk^000000.	[馬基]\n1. 請選出學習^880000潛遁^000000所需要的技能。
+menu	^880000Hiding^000000	^880000隱匿^000000
+menu	^880000Steal^000000	^880000偷竊^000000
+menu	^880000Improve Dodge^000000	^880000殘影^000000
+menu	^880000Bash^000000	^880000狂擊^000000
+say	[Markie]\n2. In comparison to the Merchant's Level 10 ^880000Discount^000000 skill, how much more of a discount, in terms of percent, can a Rogue get with Level 10 ^880000Haggle^000000 skill?	[馬基]\n2. 商人10級的^880000低價買進^000000技能，與流氓10級的^880000強制減價^000000技能相比，流氓能多打幾%的折扣？
+say	[Markie]\n3. What is the correct description for the skill, ^880000Mug^000000?	[馬基]\n3. 下列何者是^880000偷錢^000000技能的正確說明？
+menu	Steal items from players	從玩家身上偷道具
+menu	Steal items from monsters	從魔物身上偷道具
+menu	Steal Zeny from monsters	從魔物身上偷Zeny
+menu	Steal Zeny from players	從玩家身上偷Zeny
+say	[Markie]\n4. How many Rogues does it require to activate the skill, ^880000Slyness^000000?	[馬基]\n4. 發動^880000流氓天國^000000技能需要幾名流氓？
+menu	1 Rogues + 2 Assassin	1名流氓＋2名刺客
+menu	1 Thief + 2 Rogue	1名盜賊＋2名流氓
+menu	4 Thieves	4名盜賊
+menu	2 Rogues	2名流氓
+say	[Markie]\n5. Choose the skill that you can learn at Level 5 ^880000Divest Helm^000000.	[馬基]\n5. 請選出^880000卸除頭盔^0000005級後可以學習的技能。
+menu	^880000Envenom^000000	^880000施毒^000000
+menu	^880000Strip Tease^000000	^880000脫衣秀^000000
+menu	^880000Venom Splasher^000000	^880000毒性感染^000000
+menu	^880000Divest Shield^000000	^880000卸除盾牌^000000
+say	[Markie]\n6. Choose the skill which allows its user to move while hiding.	[馬基]\n6. 請選出可以讓使用者在隱匿狀態下移動的技能。
+menu	^880000Back Slide^000000	^880000後退迴避^000000
+menu	^880000Stalk^000000	^880000潛遁^000000
+menu	^880000Sand Attack^000000	^880000噴砂^000000
+say	[Markie]\n7. Choose the card that increases the accuracy rate of its owner.	[馬基]\n7. 請選出可以提高持有者命中率的卡片。
+menu	Andre Card.	白蟻卡片。
+menu	Familiar Card.	吸血蝙蝠卡片。
+menu	Mummy Card.	木乃伊卡片。
+menu	Marina Card.	水母卡片。
+say	[Markie]\n8. Choose the monster that receives more damage when it's attacked by a weapon with the Vadon card (20 % more damage on Fire property).	[馬基]\n8. 用插了螃蟹卡片（對火屬性傷害增加20%）的武器攻擊時，哪一種魔物受到的傷害會比較高？
+menu	Vadon	螃蟹
+menu	Deviruchi	小惡魔
+menu	Elder Willow	長老樹精
+menu	Baphomet	巴風特
+say	[Markie]\n9. How much SP does the skill ^880000Double Attack^000000 require when used with a Dagger?	[馬基]\n9. 使用短劍時，^880000二刀連擊^000000需要消耗多少SP？
+menu	Passive skill, no SP required.	被動技能，不消耗SP。
+menu	Passive skill, 10 SP	被動技能，10 SP
+say	[Markie]\n10. Choose the most efficient dagger to use in the Byalan Dungeon.	[馬基]\n10. 請選出在拜蘭島地下城最有效率的短劍。
+menu	Wind Main-Gauche	風屬性笨拙短劍
+menu	Ice Main-Gauche	水屬性笨拙短劍
+menu	Earth Main-Gauche	地屬性笨拙短劍
+menu	Fire Main-Gauche	火屬性笨拙短劍
+say	[Markie]\n1. Which monster drops a slotted Gladius?	[馬基]\n1. 哪一種魔物會掉落有洞的長柄短劍？
+menu	Thief Bug	盜蟲
+menu	Peco Peco	大嘴鳥
+menu	Desert Wolf	沙漠之狼
+menu	Kobold	犬妖
+say	[Markie]\n2. Which monster drops a slotted Main-Gauche?	[馬基]\n2. 哪一種魔物會掉落有洞的笨拙短劍？
+menu	Hornet	蜂兵
+menu	Marionette	傀儡娃娃
+menu	Myst	麥斯特
+say	[Markie]\n3. Choose the class that is able to create unique potions.	[馬基]\n3. 請選出能製作特殊藥水的職業。
+menu	Merchant	商人
+menu	Alchemist	鍊金術師
+menu	Blacksmith	鐵匠
+menu	Priest	祭司
+say	[Markie]\n4. Choose the weapon that Rogues aren't allowed to use.	[馬基]\n4. 請選出流氓不能使用的武器。
+menu	Gakkung	角弓
+menu	Crossbow	十字弓
+menu	Gladius	長柄短劍
+menu	Katar	卡塔勒拳刃
+say	[Markie]\n5. Choose the property that the monster Hode possesses.	[馬基]\n5. 請選出魔物蚯蚓的屬性。
+menu	Water	水
+menu	Fire	火
+menu	Wind	風
+menu	Earth	地
+say	[Markie]\n6. Choose the monster that is unable to be tamed for as a Cute Pet.	[馬基]\n6. 請選出無法馴服成可愛寵物的魔物。
+menu	Poporing	波波利
+menu	Creamy	克瑞米
+menu	Orc	獸人戰士
+menu	Poison Spore	毒魔菇
+say	[Markie]\n7. Choose the monster that receives more damage from a Dagger with the Fire property.	[馬基]\n7. 請選出被火屬性短劍攻擊時，受到傷害較高的魔物。
+menu	Dagger Goblin	刺刀哥布靈
+menu	Mace Goblin	鏈鎚哥布靈
+menu	Morning Star Goblin	刺錘哥布靈
+menu	Hammer Goblin	榔頭哥布靈
+say	[Markie]\n8. Choose the town that doesn't have any guild castles.	[馬基]\n8. 請選出沒有公會城堡的城鎮。
+menu	Prontera	普隆德拉
+menu	Al De Baran	艾爾帕蘭
+menu	Alberta	艾爾貝塔
+menu	Payon	斐揚
+say	[Markie]\n9. Choose the plant that drops Blue Herbs.	[馬基]\n9. 請選出會掉落藍色藥草的植物。
+menu	Green Plant	綠草
+menu	Yellow Plant	黃草
+menu	Blue Plant	藍草
+menu	Shining Plant	光芒草
+say	[Markie]\n10. Choose the monster that does not have the Undead property.	[馬基]\n10. 請選出不是不死屬性的魔物。
+menu	Zombie	腐屍
+menu	Megalodon	邪骸食人魚
+menu	Familiar	吸血蝙蝠
+menu	Khalitzburg	卡利斯格
+say	[Markie]\n1. By what percentage is the flee rate increased when a Thief masters the ^880000Improve Dodge^000000?	[馬基]\n1. 盜賊把^880000殘影^000000練到滿級時，迴避率會提高多少%？
+say	[Markie]\n2. Choose the monster that detects a characters using the Hiding or Cloaking skill.	[馬基]\n2. 請選出能識破使用隱匿或偽裝技能角色的魔物。
+menu	Worm Tail	森靈
+menu	Argos	艾斯蜘蛛
+menu	Mummy	木乃伊
+menu	Soldier Skeleton	邪骸士兵
+say	[Markie]\n3. Choose the location where Thieves can change their jobs to Rogues.	[馬基]\n3. 請選出盜賊轉職成流氓的地點。
+menu	Comodo	克魔島
+menu	Kokomo Beach	克克魔海邊
+menu	Paros Lighthouse	發樂斯燈塔島
+menu	Morocc	夢羅克
+say	[Markie]\n4. In which town can Novices change their jobs to Thieves?	[馬基]\n4. 初學者要在哪個城鎮轉職成盜賊？
+menu	Lutie	薑餅城
+say	[Markie]\n5. Choose the card that does not affect the DEX stat.	[馬基]\n5. 請選出不會影響DEX能力值的卡片。
+menu	Rocker Card	搖滾蝗蟲卡片
+menu	Mummy Card	木乃伊卡片
+menu	Zerom Card	傑洛米卡片
+menu	Drops Card	土波利卡片
+say	[Markie]\n6. So what's cool about being a Rogue?	[馬基]\n6. 那麼，當流氓到底酷在哪裡？
+menu	Being totally badass.	超級屌啊。
+menu	The clothes, the style.	衣服跟造型。
+menu	Getting to call other people, 'foo''	可以叫別人「蠢蛋」。
+menu	Excellent attack strength	攻擊力超強。
+say	[Markie]\n7. When is it possible to change jobs from Thief to Rogue?	[馬基]\n7. 盜賊什麼時候可以轉職成流氓？
+menu	At job Level 30	職業等級30時
+menu	At job Level 35	職業等級35時
+menu	At Job Level 40	職業等級40時
+menu	At Job Level 50	職業等級50時
+say	[Markie]\n8. You want to dye your hair blue. What town do you go to, and in which direction, with 12 o' clock being North.	[馬基]\n8. 你想把頭髮染成藍色，要去哪個城鎮的哪個方向？以12點鐘方向為北方。
+menu	Morocc, 7 o'clock	夢羅克，7點鐘方向
+menu	Prontera, 7 o'clock	普隆德拉，7點鐘方向
+menu	Morocc, 5 o'clock	夢羅克，5點鐘方向
+menu	Prontera, 1 o'clock	普隆德拉，1點鐘方向
+say	[Markie]\n9. Choose the mushroom that is required on the Thief job change quest.	[馬基]\n9. 請選出盜賊轉職任務需要的香菇。
+menu	Orange Gooey Mushroom	惡臭香菇
+menu	Red Hairy Mushroom	紅毛香菇
+menu	Orange Net Mushroom	毒香菇
+menu	Orange Sticky Mushroom	黏黏香菇
+say	[Markie]\n10. Choose the card that least benefits the Rogue class.	[馬基]\n10. 請選出對流氓最沒幫助的卡片。
+menu	Whisper Card	白幽靈卡片
+menu	Elder Willow Card	長老樹精卡片
+menu	Matyr Card	黑狐卡片
+say	[Markie]\n*Whew~*\nFinally.\nWe're done.	[馬基]\n呼～\n總算結束了。
+say	[Markie]\nLet's see.\nYou got...\n{*} points.	[馬基]\n我看看。\n你拿了……\n{*}分。
+say	Good. You passed.\nWe don't gotta\ndo that again.	很好，你過了。\n我們不用再來一次了。
+say	[Markie]\nBut don't get too comfortable just yet, you got more o' these tests. Your next one will be from Smith.	[馬基]\n不過先別得意，你還有其他測驗。\n下一關是司馬斯拉托出的。
+say	[Markie]\nSo...\nGo find Smith and finish up this test, yeah? Be careful though, Smith's a pretty anal guy.	[馬基]\n所以……\n去找司馬斯拉托把測驗做完吧？\n不過小心點，司馬斯拉托那傢伙很龜毛。
+say	Aw crud... You failed!	哎呀糟糕……你沒過！
+say	[Markie]\nMan, you shoulda learned more when you had the chance. Thanks for wasting my time.	[馬基]\n老兄，你早該趁有機會時多學一點。\n謝謝你浪費我的時間。
+say	[Markie]\n*Sigh...* Lemme give you some tips, yeah? I'm supposed to tell you about some kind of ^990000iro.ragnarokonline.com^000000 to help you learn what you need to know.	[馬基]\n唉……我給你一點提示吧？\n上面要我跟你講一個叫^990000iro.ragnarokonline.com^000000的東西，可以幫你學到需要知道的事。
+say	[Markie]\nOf course, I don't know what the heck it means, but if you understand it, it'll probably help you out a lot.	[馬基]\n當然，我完全不知道那是什麼鬼，不過如果你看得懂，大概會很有幫助。
+say	[Rogue Guildsman]\nWhoa, slow down newbie. We only accept people who are at least Thief Job Level 40. I ain't risking myself by letting you in before you're ready. Got it?	[流氓 工會員]\n喂，別急啊菜鳥。\n我們只收職業等級40以上的盜賊。\n我可不想在你還沒準備好時就讓你進來，害到自己。懂嗎？
+say	[Rogue Guildsman]\nHuh...?\nWhat's an Assassin doin' here? Uh, you haven't been assigned to kill someone in the Rogue Guild, are you?	[流氓 工會員]\n嗯……？\n刺客跑來這裡幹嘛？\n呃，你該不會是接到任務要殺流氓公會的人吧？
+say	[Rogue Guildsman]\nIn any case, don't mess with us! You can't catch me... I'm a smooth criminal!	[流氓 工會員]\n總之別惹我們！\n你抓不到我的……我可是個滑頭罪犯！
+say	[Rogue Guildsman]\nDon't get it, huh? It's something I always used to say to Huey. If you're in the Assassin Guild, you oughta have met him...	[流氓 工會員]\n聽不懂喔？這是我以前常對修伊說的話。\n你如果是刺客公會的人，應該見過他吧……
+say	[Markie]\nHey hey~\nLong time no see.\nEh, right now we don't\nany requests from the\nguild for you, so just\ncheck back again later.	[馬基]\n嘿嘿～\n好久不見。\n呃，目前公會沒有要交給你的委託，晚點再來看看吧。
+say	[Rogue Guildsman]\nHey you...\nGet your ugly\nass out of here\nbefore I redecorate\nthat face of yours!	[流氓 工會員]\n喂，你……\n快把你的醜屁股挪出去，\n不然我就幫你的臉重新裝潢！
+say	[Mr. Smith]\nWelcome to\nthe Rogue guild.\nFrom here on, I will\nverify your qualification.	[司馬斯拉托]\n歡迎來到流氓公會。\n接下來由我來審核你的資格。
+say	[Mr. Smith]\nBefore we get started,\nI want you to know\nabout something...	[司馬斯拉托]\n開始之前，有件事我要先讓你知道……
+say	[Mr. Smith]\nAll new Rogues are required to pay an application fee, so I hope you take care of that first.	[司馬斯拉托]\n所有新進流氓都必須繳交申請費，希望你先把這件事處理好。
+say	[Mr. Smith]\nWhat you have to understand is that the Rogue Guild does a lot of business, ^666666sometimes illegally^000000, that needs financial backup.	[司馬斯拉托]\n你要明白，流氓公會做很多生意，\n^666666有時候是非法的^000000，所以需要資金支援。
+say	[Mr. Smith]\nI will let you know...	[司馬斯拉托]\n我跟你說……
+say	[Mr. Smith]\nI will let you know......	[司馬斯拉托]\n我跟你說……………
+say	[Mr. Smith]\nI will let you know........\nBy the way.....	[司馬斯拉托]\n我跟你說………………\n對了……
+say	[Mr. Smith]\nOh man...\nThis is...\nDamn...\nAnnoying!	[司馬斯拉托]\n喔老天……\n這真是……\n可惡……\n煩死了！
+say	[Mr. Smith]\n...	[司馬斯拉托]\n……
+say	[Mr. Smith]\n...\n......	[司馬斯拉托]\n……\n…………
+say	[Mr. Smith]\n...\n......\n.........	[司馬斯拉托]\n……\n…………\n………………
+say	[Mr. Smith]\nToday, I'm in a pissed off mood, ya' know why?! I haven't collected any bills! God! Idiot Thieves coming at me all the time, wanting to become Rogues!	[司馬斯拉托]\n我今天心情超X的，你知道為什麼嗎？！\n我一張帳都還沒收到！天啊！\n一堆白痴盜賊一直跑來找我，吵著要當流氓！
+say	[Mr. Smith]\nJesus! Now I understand why our leader told us that working as customer support sucks.	[司馬斯拉托]\n老天！我終於懂老大為什麼說做客服很爛了。
+say	[Mr. Smith]\nThat god damn guild master assigned me to this shitty job. I'm better than this F$@king job!	[司馬斯拉托]\n那個該死的公會會長把這個爛差事丟給我。\n我才不該做這種X他X的工作！
+say	That bastard should go to F$@king hell, I'm gonna kick that mother F$@kers ass! F#%k F#%k F#%k !!!	那混蛋給我下X他X的地獄去，我要踹爆那個X八蛋的屁股！\nX！X！X！！
+say	[Mr. Smith]\nThat dipshit who just tried to change his job, the one before you...	[司馬斯拉托]\n就是那個剛剛想轉職的蠢蛋，在你前面那個……
+say	You know what the f#@k he talked to me about?!?	你知道他X的跟我說了什麼嗎？！
+say	F#$@%#$*#$%@#$!!	X＃＠％＃＄＊＃＄％＠＃＄！！
+say	[Mr. Smith]\nWhat the--?! What's with this chat filter?! Stop #*!@$ing me! you stupid F#$%*! Let me talk!!!	[司馬斯拉托]\n搞什麼──？！這髒話過濾器是怎樣？！\n不要再＃＊！＠我了！你這個蠢X！讓我說話啦！！！
+say	[Mr. Smith]\nWhat the f#@k you looking at...? {*}? That's your name!?	[司馬斯拉托]\n你X的在看什麼……？\n{*}？你叫這名字！？
+say	 \n[{*}]\nUmm...\nSir...?\nI didn't mean to make you upset. I just came here to so I could become a Rogue.	\n[{*}]\n呃……\n先生……？\n我不是故意惹您生氣的。\n我只是來這裡想成為流氓。
+say	[Mr. Smith]\nHoly shit on a stick, what the f#$k was I just f!#king talking about, you moron!	[司馬斯拉托]\n真是見鬼了，我X的剛剛到底在講什麼啊，你這白痴！
+say	[Mr. Smith]\nJust leave me alone! Just leave alone! Just leave me alone!	[司馬斯拉托]\n別煩我！別煩我！別煩我！
+say	[Mr. Smith]\nDo whatever you want, okay? Just do whatever the F$!!K you want...!!	[司馬斯拉托]\n你想怎樣就怎樣，好嗎？\n你X的愛怎樣就怎樣……！！
+say	[Mr. Smith]\nYour application fee... ^FF000010,000 zeny^000000!!	[司馬斯拉托]\n你的申請費……^FF000010,000 Zeny^000000！！
+say	[Mr. Smith]\n^FF00005 Crysalis^000000!\n^FF00005 Empty Bottle^000000!\n^FF00005 Iron Ore^000000!\n^FF00005 Stone Heart^000000!!	[司馬斯拉托]\n^FF0000蛹殼5個^000000！\n^FF0000空瓶5個^000000！\n^FF0000鐵礦石5個^000000！\n^FF0000石心5個^000000！！
+say	[Mr. Smith]\n^FF00005 Red Herb^000000!\n^FF00005 Animal Skin^000000!!\n^FF00005 Yellow Gemstone^000000!!	[司馬斯拉托]\n^FF0000紅色藥草5個^000000！\n^FF0000動物外皮5個^000000！！\n^FF0000黃色魔力礦石5個^000000！！
+say	[Mr. Smith]\n^FF00005 Tooth of Bat^000000!\n^FF00005 Scorpion Tail^000000!!\n^FF00005 Yoyo Tail^000000!!	[司馬斯拉托]\n^FF0000蝙蝠牙5個^000000！\n^FF0000蠍子尾巴5個^000000！！\n^FF0000猴子尾巴5個^000000！！
+say	[Mr. Smith]\n^FF00005 Monster's Feed^000000!\n^FF00005 Fluff^000000!!\n^FF00005 Clover^000000!!	[司馬斯拉托]\n^FF0000魔物飼料5個^000000！\n^FF0000毛5個^000000！！\n^FF0000三葉幸運草5個^000000！！
+say	[Mr. Smith]\n^FF00005 Feather of Birds^000000!\n^FF00005 Talon^000000!!\n^FF00005 Spawn^000000!!	[司馬斯拉托]\n^FF0000羽毛5個^000000！\n^FF0000鳥指甲5個^000000！！\n^FF0000青蛙蛋5個^000000！！
+say	[Mr. Smith]\nDon't even think about coming back until you've got all those or I'll kill you where you stand.	[司馬斯拉托]\n沒湊齊就別想回來，不然我當場宰了你。
+say	[Mr. Smith]\nWhat the F$@k? Did you just say I'm annoying you? Shut up, you ungrateful prick!	[司馬斯拉托]\n搞X啊？你剛剛是說我很煩嗎？\n閉嘴，你這忘恩負義的混蛋！
+say	[Mr. Smith]\nI just added ^FF000010 Raccoon Leaf^000000 to the list. You better get it!	[司馬斯拉托]\n我剛剛在清單上多加了^FF0000變身葉子10個^000000。你最好給我拿來！
+say	[Mr. Smith]\nF%$#*&#@$%#@$@#$%@$%&*k! Haven't you ever thought about how hard it would be to be an NPC!?!	[司馬斯拉托]\nX％＄＃＊＆＃＠＄％＃＠＄＠＃＄％＠＄％＆＊！\n你有沒有想過當NPC有多辛苦啊！？！
+say	[Mr. Smith]\nThree thousand, two hundred seventy two. Three thousand, two hundred seventy three. Three thousand, two hundred seventy four...	[司馬斯拉托]\n三千兩百七十二、三千兩百七十三、三千兩百七十四……
+say	[Mr. Smith]\nUhh...\nHeadache...\nThis is too much\nzeny to count.	[司馬斯拉托]\n呃……\n頭好痛……\n這麼多Zeny數不完啊。
+say	[Mr. Smith]\nUh...?\nWhat are you doing here? If you're going to talk about the job change, you need to speak to the other guy first.	[司馬斯拉托]\n呃……？\n你來這裡幹嘛？\n要談轉職的話，要先去跟另一個傢伙說。
+say	[Mr. Smith]\n...Shit!\nI lost count!	[司馬斯拉托]\n……可惡！\n數到哪忘了！
+say	[Mr. Smith]\nUmmm...let's see...	[司馬斯拉托]\n嗯……我看看……
+say	[Mr. Smith]\nWow, you've brought each and every single thing I asked you to. Good work... I salute you.	[司馬斯拉托]\n哇，我要的東西你每一樣都帶來了。\n幹得好……我向你致敬。
+say	^CCCCCC- Middle Finger -^000000'\n*Grins*	^CCCCCC－比中指－^000000\n＊咧嘴笑＊
+say	[Mr. Smith]\nSince you showed such great effort, I'm going to write a recommendation letter for you. I usually don't do that, you know.	[司馬斯拉托]\n看你這麼努力，我就幫你寫封推薦信。\n我平常可不幹這種事的，你知道吧。
+say	[Mr. Smith]\nBut I'm sure you'll be a great asset to the Rogue Guild. Hmm, I don't have a blank piece of paper right now, so take this instead...	[司馬斯拉托]\n不過我相信你會成為流氓公會的一大助力。\n嗯，我現在手邊沒有白紙，就拿這個代替吧……
+say	[Mr. Smith]\n*Sigh...*\nI know, I know. I'm supposed to control myself in the work place. Getting enraged is a bad habit...	[司馬斯拉托]\n唉……\n我知道，我知道。我在工作場合應該控制自己。\n動不動就發火是壞習慣……
+say	[Mr. Smith]\n*Mumble mumble...*\nHow was I... *Mumble...*\nHow did... I remember...\n*Sigh* It was all because of my bad temper!	[司馬斯拉托]\n＊嘀嘀咕咕……＊\n我怎麼會……＊嘀咕……＊\n我怎麼……記得……\n唉，全都是我的壞脾氣害的！
+say	[Mr. Smith]\nWah....!!!	[司馬斯拉托]\n哇……！！！
+say	^3355FFIt might be a better\nidea to come back later.^000000	^3355FF也許晚點再來比較好。^000000
+say	[Mr. Smith]\nListen this time!\nApplication fee:\n^FF000010000 zeny^000000,\n^FF00005 Crysalis^000000!\n^FF00005 Empty Bottle^000000!\n^FF00005 Iron Ore^000000!	[司馬斯拉托]\n這次給我聽好！\n申請費：^FF000010000 Zeny^000000，\n^FF0000蛹殼5個^000000！\n^FF0000空瓶5個^000000！\n^FF0000鐵礦石5個^000000！
+say	[Mr. Smith]\n^FF00005 Stone Heart^000000!!\n^FF00005 Red Herb^000000!\n^FF00005 Animal Skin^000000!!\n^FF00005 Yellow Gemstone^000000!!	[司馬斯拉托]\n^FF0000石心5個^000000！！\n^FF0000紅色藥草5個^000000！\n^FF0000動物外皮5個^000000！！\n^FF0000黃色魔力礦石5個^000000！！
+say	[Mr. Smith]\n^FF00005 Feather of Birds^000000!\n^FF00005 Talon^000000!!\n^FF00005 Spawn^000000!!\n^FF000010 Raccoon Leaf^000000!!	[司馬斯拉托]\n^FF0000羽毛5個^000000！\n^FF0000鳥指甲5個^000000！！\n^FF0000青蛙蛋5個^000000！！\n^FF0000變身葉子10個^000000！！
+say	[Mr. Smith]\nDon't even think\nof coming back\nwithout them!	[司馬斯拉托]\n沒帶齊就別想回來！
+say	[Mr. Smith]\nLet me see...\nWho would should\nI send you to...?	[司馬斯拉托]\n我看看……\n該把你派去找誰呢……？
+say	[Mr. Smith]\nRight! I know\njust the guy~!	[司馬斯拉托]\n對了！我知道有個人很適合～！
+say	[Mr. Smith]\nGo visit Aragham Junior who lives South of the Sandarman Fortress. That area is located one field east from here.	[司馬斯拉托]\n去找住在山特樂曼要塞南邊的阿拉缸 Jr.。\n那一帶就在這裡往東一張地圖。
+say	[Mr. Smith]\nHe's a pretty nice guy, you know. He works hard and is really good at bill collecting.	[司馬斯拉托]\n他人很不錯喔。\n做事認真，收帳也很有一套。
+say	[Mr. Smith]\nBefore he joined the Rogue Guild, people have been trying to kill him for something his father did in the past. So, he became a runaway.	[司馬斯拉托]\n他加入流氓公會之前，因為他老爸過去做的事，一直有人想殺他。\n所以他就逃亡了。
+say	[Mr. Smith]\nWell anyway, that's why he's been with us. We've been helping him hide from his enemies.	[司馬斯拉托]\n總之，他就是因為這樣才跟著我們。\n我們一直幫他躲避仇家。
+say	[Mr. Smith]\nAh, you might want to remember the password if you want to meet him. He doesn't let anybody in his house without the password.	[司馬斯拉托]\n啊，想見他的話最好記住暗號。\n沒有暗號，他不會讓任何人進他家。
+say	[Mr. Smith]\nThe password is ^0000FFAragham never hoarded upgrade items^000000.	[司馬斯拉托]\n暗號是^0000FF「阿拉缸從未囤積過升級道具」^000000。\n（Aragham never hoarded upgrade items）
+say	[Mr. Smith]\nWell, I will wish you luck. His place isn't that far from here, so come back as soon as possible. Being swift... That is the spirit of the Rogue.	[司馬斯拉托]\n好，祝你好運。\n他家離這裡不遠，盡快回來吧。\n迅速……這就是流氓的精神。
+say	[Mr. Smith]\nHmm...\nThis guy might be\ngood for you, but...\nHe's a little dangerous.	[司馬斯拉托]\n嗯……\n這傢伙也許適合你，不過……\n他有點危險。
+say	[Mr. Smith]\nI want you to meet Antonio Junior, son of Antonio the first. For some reason people have been trying to kill him because of something his father did in the past.	[司馬斯拉托]\n我要你去見安東尼奧 Jr.，他是安東尼奧一世的兒子。\n不知道為什麼，因為他老爸以前做的事，一直有人想殺他。
+say	[Mr. Smith]\nHe was brought up in Payon, but he's staying in an empty house near the Kokomo beach at the moment.	[司馬斯拉托]\n他在斐揚長大，不過現在住在克克魔海邊附近的一間空屋。
+say	[Mr. Smith]\nI've heard lately that he's been complaining a lot about the noise outside of his house, and he fears an assassination attempt. Anyway...	[司馬斯拉托]\n我最近聽說他一直在抱怨家外面很吵，\n還擔心有人要暗殺他。總之……
+say	[Mr. Smith]\nHe's kind of tense, so he throws a dagger at anyone who approaches his house. He has a violent personality.	[司馬斯拉托]\n他神經有點緊繃，誰靠近他家就朝誰丟短劍。\n個性很暴力。
+say	[Mr. Smith]\nHowever, he does have magnificent business skills. And he also loves gambling. Once you get to know him, he'll take care of your Rogue training really well.	[司馬斯拉托]\n不過他的生意手腕非常厲害，也很愛賭博。\n跟他熟了以後，他會好好負責你的流氓訓練。
+say	[Mr. Smith]\nAh, you might want to remember the password to meet him in person. The password is ^0000FFAntonio doesn't enjoy destroying upgrade items^000000.	[司馬斯拉托]\n啊，想見他本人的話最好記住暗號。\n暗號是^0000FF「安東尼奧不喜歡破壞升級道具」^000000。\n（Antonio doesn't enjoy destroying upgrade items）
+say	[Mr. Smith]\nHis name is\nHollgrehenn Junior,\na genius at manipulation.	[司馬斯拉托]\n他叫忽克連 Jr.，\n是操弄人心的天才。
+say	[Mr. Smith]\nHowever, because of something his father did long ago, people have been trying to kill him. Because of this, he is very high strung and will throw daggers at people he doesn't trust.	[司馬斯拉托]\n不過因為他老爸很久以前做的事，一直有人想殺他。\n所以他非常神經質，會朝不信任的人丟短劍。
+say	[Mr. Smith]\nOur leader has been able to get him to join our guild, and his brilliant mind has been an asset to us. Once you get to know him, he'll take care of your Rogue training really well.	[司馬斯拉托]\n我們老大成功讓他加入了公會，他聰明的頭腦幫了我們很多。\n跟他熟了以後，他會好好負責你的流氓訓練。
+say	[Mr. Smith]\nAh, you might want to remember the password to meet him in person. The password is ^0000FFMy father never hoarded upgrade items^000000.	[司馬斯拉托]\n啊，想見他本人的話最好記住暗號。\n暗號是^0000FF「我父親從未囤積過升級道具」^000000。\n（My father never hoarded upgrade items）
+say	[Mr. Smith]\nAlright... Now that I've calmed down, I can inform you of your next destination. *Whew*	[司馬斯拉托]\n好了……我現在冷靜下來了，可以告訴你下一個目的地。\n呼……
+say	[Mr. Smith]\nGo and find Hermanthorn Junior, who is living near the ^0000FFthe checkpoint of Paros Lighthouse^000000, which is at the border between Morocc and Comodo.	[司馬斯拉托]\n去找海勒曼梭 Jr.，他住在^0000FF發樂斯燈塔島的檢查哨^000000附近，\n也就是夢羅克和克魔島的交界。
+say	[Mr. Smith]\nAh...almost forgot, keep in mind not to mention anything about upgrading items. This is very important.	[司馬斯拉托]\n啊……差點忘了，記住千萬別提到任何跟升級道具有關的事。\n這非常重要。
+say	[Mr. Smith]\nWhat...?\nDid you just\nsay that you\nforgot where to go?	[司馬斯拉托]\n什麼……？\n你剛剛是說你忘了要去哪？
+say	[Mr. Smith]\nHead one field East and enter the building that is South of the Sandarman Fortress to meet Aragham Junior.	[司馬斯拉托]\n往東走一張地圖，進入山特樂曼要塞南邊的建築物，去見阿拉缸 Jr.。
+say	[Mr. Smith]\nGo to the building\nat Kokomo Beach,\nwhich is on the way\nto Comodo, to meet\nAntonio Junior.	[司馬斯拉托]\n去克克魔海邊那棟建築物，就在往克魔島的路上，\n去見安東尼奧 Jr.。
+say	[Mr. Smith]\nThe password is ^0000FF'Antonio doesn't enjoy destroying upgrade items'^000000.	[司馬斯拉托]\n暗號是^0000FF「安東尼奧不喜歡破壞升級道具」^000000。\n（Antonio doesn't enjoy destroying upgrade items）
+say	[Mr. Smith]\nGo to the field South of Sandarman Fortress, which is on the way to Morocc from here, to meet Hollgrehenn Junior.	[司馬斯拉托]\n去山特樂曼要塞南邊的原野，就在從這裡往夢羅克的路上，\n去見忽克連 Jr.。
+say	[Mr. Smith]\nThe password is ^0000FFMy father never hoarded upgrade items^000000.	[司馬斯拉托]\n暗號是^0000FF「我父親從未囤積過升級道具」^000000。\n（My father never hoarded upgrade items）
+say	[Mr. Smith]\nHmmm...?\nDon't you have\nto go somewhere\nelse to complete\nyour Rogue training?	[司馬斯拉托]\n嗯……？\n你不是還得去別的地方完成流氓訓練嗎？
+say	[Mr. Smith]\nFirst, the\napplication fee:\n^FF000010,000 zeny^000000.	[司馬斯拉托]\n首先是申請費：\n^FF000010,000 Zeny^000000。
+say	[Mr. Smith]\nWe also need\nyou to bring\n^FF0000{*}^000000,\n^FF0000{*}^000000,\n^FF0000{*}^000000 and\n^FF0000{*}^000000.	[司馬斯拉托]\n我們還需要你帶來\n^FF0000{*}^000000、\n^FF0000{*}^000000、\n^FF0000{*}^000000和\n^FF0000{*}^000000。
+say	[Mr. Smith]\nHmm...?\nWhat was that?\nDid you just say that\nyou're willing to donate\nmore for the guild?	[司馬斯拉托]\n嗯……？\n你說什麼？\n你剛剛是說你願意捐更多給公會嗎？
+say	[Mr. Smith]\nThat sounds sweet,\nI appreciate that.\nBut come back when\nyou're ready.	[司馬斯拉托]\n聽起來不錯，我很感激。\n不過等你準備好再來吧。
+say	[Mr. Smith]\nOkay, we've got the application fee, ^FF000010,000 zeny^000000, {*} {*}, {*} {*}, {*} {*} and {*} {*}...	[司馬斯拉托]\n好，申請費^FF000010,000 Zeny^000000、{*}個{*}、{*}個{*}、{*}個{*}和{*}個{*}都收到了……
+say	[Mr. Smith]\nGreat, great...\nI think you\nbrought everything.	[司馬斯拉托]\n很好，很好……\n東西好像都帶齊了。
+say	[Mr. Smith]\nAlright, wait just a moment while\nI prepare these things. Let's see... Your next test is...	[司馬斯拉托]\n好，等我一下，我準備一下這些東西。\n我看看……你的下一個測驗是……
+say	[Mr. Smith]\nWhat the f$@k!? You didn't bring all the required items?! Are you telling me that you need to check the requirements again!?	[司馬斯拉托]\n搞X啊！？你沒帶齊需要的道具？！\n你是要跟我說你得再確認一次條件嗎！？
+say	[Mr. Smith]\nNow listen...!\nBring ^FF000010,000 zeny^000000,\nand the following items...	[司馬斯拉托]\n給我聽好……！\n帶^FF000010,000 Zeny^000000和以下道具來……
+say	[Mr. Smith]\n^FF0000 {*} {*}^000000,\n^FF0000 {*} {*}^000000,\n^FF0000 {*} {*}^000000,\n^FF0000 {*} {*}^000000,\nYou got it this time?	[司馬斯拉托]\n^FF0000{*}個{*}^000000，\n^FF0000{*}個{*}^000000，\n^FF0000{*}個{*}^000000，\n^FF0000{*}個{*}^000000，\n這次聽懂了吧？
+say	[???]\nWho's there?!\nWho would dare\nintrude my territory?	[？？？]\n是誰？！\n誰敢闖進我的地盤？
+menu	My father	我父親（My father）
+menu	Aragham	阿拉缸（Aragham）
+menu	Aragon	亞拉岡（Aragon）
+menu	Legolas	勒苟拉斯（Legolas）
+say	[{*}]\nMy father	[{*}]\n我父親（My father）
+say	[{*}]\nAragham	[{*}]\n阿拉缸（Aragham）
+say	[{*}]\nAragon	[{*}]\n亞拉岡（Aragon）
+say	[{*}]\nLegolas	[{*}]\n勒苟拉斯（Legolas）
+menu	did not	沒有（did not）
+menu	didn't	沒（didn't）
+menu	never	從未（never）
+menu	ever	曾經（ever）
+say	did not	沒有（did not）
+say	didn't	沒（didn't）
+say	never	從未（never）
+say	ever	曾經（ever）
+menu	hoard	囤積（hoard）
+menu	hoarded	囤積過（hoarded）
+menu	hide	藏匿（hide）
+menu	took	拿走過（took）
+menu	take	拿走（take）
+say	hoard	囤積（hoard）
+say	hoarded	囤積過（hoarded）
+say	hide	藏匿（hide）
+say	took	拿走過（took）
+say	take	拿走（take）
+menu	upgrade items.	升級道具。（upgrade items.）
+menu	forging items.	製造道具。（forging items.）
+menu	refining item.	精煉道具。（refining item.）
+menu	upgrade item.	升級道具。（upgrade item.）
+say	upgrade items.	升級道具。（upgrade items.）
+say	forging items.	製造道具。（forging items.）
+say	refining item.	精煉道具。（refining item.）
+say	upgrade item.	升級道具。（upgrade item.）
+say	^3355FF*Creeeeak*\nThe door slowly opens.^000000	^3355FF＊嘎吱──＊\n門緩緩打開了。^000000
+say	[???]\nWhat the...?\nGet lost!	[？？？]\n搞什麼……？\n滾開！
+menu	takes	拿走（takes）
+say	takes	拿走（takes）
+menu	Anntonio	安安東尼奧（Anntonio）
+menu	Antonio	安東尼奧（Antonio）
+menu	Hollgrehenn	忽克連（Hollgrehenn）
+say	[{*}]\nAnntonio	[{*}]\n安安東尼奧（Anntonio）
+say	[{*}]\nAntonio	[{*}]\n安東尼奧（Antonio）
+say	[{*}]\nHollgrehenn	[{*}]\n忽克連（Hollgrehenn）
+menu	enjoys	喜歡（enjoys）
+menu	doesn't enjoy	不喜歡（doesn't enjoy）
+menu	likes	愛（likes）
+menu	doesn't like	不愛（doesn't like）
+say	enjoys	喜歡（enjoys）
+say	doesn't enjoy	不喜歡（doesn't enjoy）
+say	likes	愛（likes）
+say	doesn't like	不愛（doesn't like）
+menu	damaging	損壞（damaging）
+menu	destroying	破壞（destroying）
+menu	fixing	修理（fixing）
+menu	forging	製造（forging）
+say	damaging	損壞（damaging）
+say	destroying	破壞（destroying）
+say	fixing	修理（fixing）
+say	forging	製造（forging）
+menu	forging item.	製造道具。（forging item.）
+menu	refining items.	精煉道具。（refining items.）
+menu	refined items.	精煉過的道具。（refined items.）
+menu	upgraded items.	升級過的道具。（upgraded items.）
+menu	forged items.	製造出的道具。（forged items.）
+say	forging item.	製造道具。（forging item.）
+say	refining items.	精煉道具。（refining items.）
+say	refined items.	精煉過的道具。（refined items.）
+say	upgraded items.	升級過的道具。（upgraded items.）
+say	forged items.	製造出的道具。（forged items.）
+say	[???]\n.....Get lost!	[？？？]\n……滾開！
+say	[HermanthornJr.]\nI see...\nYou must be from\nthe Rogue guild.\nYou must be one of the\nones Mr. Smith wasn't\ntoo happy with...	[海勒曼梭 Jr.]\n原來如此……\n你是流氓公會派來的吧。\n你一定是司馬斯拉托看不順眼的那種人……
+say	[HermanthornJr.]\nHe threw a fit and you brought him all the items he asked for, didn't you? Well, I can see that you're still pretty naive. Hahaha~	[海勒曼梭 Jr.]\n他大發脾氣，然後你就把他要的道具全都帶去了，對吧？\n看來你還真是單純啊，哈哈哈～
+say	[HermanthornJr.]\nI suppose he suckered you into gathering those items, and then passed you on to me. Sad, really.	[海勒曼梭 Jr.]\n我猜他是騙你去收集那些道具，再把你丟給我。\n真可憐。
+say	[HermanthornJr.]\nWell, since you were tortured by him, I'll try to be especially generous to you. My test for you will be simple, so simple.	[海勒曼梭 Jr.]\n既然你被他折磨過，我就對你特別大方一點。\n我的測驗很簡單，非常簡單。
+say	[HermanthornJr.]\nAll you have to do is go through an underground tunnel, and walk all the way back to the Rogue Guild.	[海勒曼梭 Jr.]\n你只要穿過一條地下通道，一路走回流氓公會就好。
+say	[HermanthornJr.]\nThere is one thing I should tell you, though. You might want to be careful inside, alright?	[海勒曼梭 Jr.]\n不過有件事我得提醒你。\n在裡面最好小心點，懂嗎？
+say	[HermanthornJr.]\nA bunch of pricks have been throwing Dead Branches and casting Hocus Pocus all over the place...	[海勒曼梭 Jr.]\n有一群混蛋到處丟枯樹枝，還亂施展魔術方塊……
+say	[HermanthornJr.]\nWell...\nJust make it back to the Rogue Guild alive. That's all you have to do!	[海勒曼梭 Jr.]\n總之……\n活著回到流氓公會就行了。\n你要做的就只有這樣！
+say	[HermanthornJr.]\nOh right. This is really important. You need a password to enter the tunnel. To unlock the door, the four number combination is ^0000FF3019^000000.	[海勒曼梭 Jr.]\n對了，這很重要。\n進入通道需要密碼。\n開門的4位數密碼是^0000FF3019^000000。
+say	[HermanthornJr.]\nHuh...?\nWhat the hell\nare you doing here.\nScram, why don't you?	[海勒曼梭 Jr.]\n嗯……？\n你在這裡幹嘛？\n快滾吧你。
+say	^3355FFThe door is locked. You'll need to enter the four number combination to open it.^000000	^3355FF門鎖著。\n要輸入4位數密碼才能打開。^000000
+say	^3355FFIt didn't work. Please re-enter the four number combination.^000000	^3355FF密碼不對。\n請重新輸入4位數密碼。^000000
+say	^3355FFPlease enter a combination of four numbers.^000000	^3355FF請輸入4位數的密碼。^000000
+say	^3355FFThe door\nhas opened.^000000	^3355FF門打開了。^000000
+say	[HermanthornJr.]\nWell...\nDidn't I tell you\nthat I changed the\npassword? *Wink Wink*	[海勒曼梭 Jr.]\n哎呀……\n我不是說過我換密碼了嗎？\n＊眨眼眨眼＊
+say	^3355FFThe door\nis still locked.^000000	^3355FF門還是鎖著。^000000
+say	[Aragham Jr.]\nOh, you must be\nfrom the Rogue Guild...	[亞拉甘Jr.]\n喔，你一定是流氓公會派來的……
+say	[Aragham Jr.]\nMy name is\nAragham Junior,\nRogue of the Desert.\nAre you ready to learn\nhow to be a Rogue?	[亞拉甘Jr.]\n我叫亞拉甘Jr.，\n沙漠的流氓。\n準備好學習怎麼當個流氓了嗎？
+say	[Aragham Jr.]\nSee, as a Rogue, our motto is, '^0000FFAvoid the strong! Be malicious to the weak!^000000' That rule especially goes true for monsters.	[亞拉甘Jr.]\n身為流氓，我們的座右銘是\n「^0000FF避開強者！欺負弱者！^000000」\n這條規則對魔物尤其適用。
+say	[Aragham Jr.]\nAvoid the strong!\nBe malicious to the weak!\nIt's a simple rule...	[亞拉甘Jr.]\n避開強者！\n欺負弱者！\n很簡單的規則……
+say	[Aragham Jr.]\nNow, remember it as you go through ^0000FFthe Underground Tunnel^000000. Try to walk all the way to the Rogue Guild.	[亞拉甘Jr.]\n穿過^0000FF地下通道^000000時記住這句話。\n試著一路走到流氓公會。
+say	[Aragham Jr.]\nThere will be a few monsters, but don't worry. I know you're strong. Alright, are you ready to go or what?	[亞拉甘Jr.]\n裡面會有一些魔物，不過別擔心，我知道你很強。\n好，你準備好出發了沒？
+menu	Yes, let's go.	好，出發吧。
+menu	Nah~	不要～
+say	[Aragham Jr.]\nAlright...\nGood luck, then.	[亞拉甘Jr.]\n好吧……\n那就祝你好運。
+say	[Aragham Jr.]\nFine, fine.\nTake your time\nand come back\nwhen you're ready.	[亞拉甘Jr.]\n好啦好啦，\n慢慢來，準備好再來。
+say	[Aragham Jr.]\nOh, you're back.\nI think you'll do well this time. Another motto Rogues have is '^0000FFFailure teaches success^000000.' Well, then again...	[亞拉甘Jr.]\n喔，你回來啦。\n我想這次你會表現得不錯。\n流氓還有另一句座右銘是「^0000FF失敗為成功之母^000000」。\n不過話說回來……
+menu	Re-Test	重新測驗
+menu	Cancel	取消
+say	[Aragham Jr.]\nGood luck.	[亞拉甘Jr.]\n祝你好運。
+say	[Aragham Jr.]\nHuh...?\nWho are you?!\nYou're not from\nthe Rogue Guild!!	[亞拉甘Jr.]\n嗯……？\n你是誰？！\n你不是流氓公會的人！！
+say	[Aragham Jr.]\nYou've come here to kill me, haven't you? N-no! I'm can't die yet! Get lost! Otherwise, I'll kill you first!	[亞拉甘Jr.]\n你是來殺我的吧？\n不、不！我還不能死！滾開！\n不然我先殺了你！
+say	[Aragham Jr.]\nHey...\nwhat brings\nyou back here?\nWhy don't you\ntake a rest\nbefore you leave?	[亞拉甘Jr.]\n嘿……\n什麼風把你吹回來了？\n要不要休息一下再走？
+say	[Hollgrehenn Jr.]\nHuh...\nFrom the\nRogue guild, huh?	[忽克連 Jr.]\n嗯……\n流氓公會來的啊？
+say	[Hollgrehenn Jr.]\nI'm Hollgrehenn Junior. I tend to a lot of our underground business. So are you ready to take on my test?	[忽克連 Jr.]\n我是忽克連 Jr.，\n負責我們不少地下生意。\n那麼，準備好接受我的測驗了嗎？
+say	[Hollgrehenn Jr.]\nWe Rogues share this motto: ^0000FFAvoid the strong! Be malicious to the weak!^000000 This rule applies to any threat, especially monsters.	[忽克連 Jr.]\n我們流氓都有一句座右銘：\n^0000FF避開強者！欺負弱者！^000000\n這條規則適用於任何威脅，尤其是魔物。
+say	[Hollgrehenn Jr.]\nIt's easy to remember.\nJust don't forget to put it into practice. You got it?	[忽克連 Jr.]\n很好記吧。\n只是別忘了實際做到。懂了嗎？
+say	[Hollgrehenn Jr.]\nFor my test, you'll go through the ^0000FFUnderground Tunnel^000000. Follow it all the way back to the Rogue Guild.	[忽克連 Jr.]\n我的測驗是要你穿過^0000FF地下通道^000000，\n沿著它一路走回流氓公會。
+say	[Hollgrehenn Jr.]\nThere are some monsters there, but that'll be part of your training. Now, are you ready to go or not?	[忽克連 Jr.]\n那裡有些魔物，不過那也是訓練的一部分。\n那麼，你準備好出發了沒？
+menu	Yes, I am.	是，我準備好了。
+say	[Hollgrehenn Jr.]\nGood luck.	[忽克連 Jr.]\n祝你好運。
+say	[Hollgrehenn Jr.]\nTake your time.\nCome back here\nwhen you're ready.	[忽克連 Jr.]\n慢慢來。\n準備好再回來這裡。
+say	[Hollgrehenn Jr.]\nHuh.\nYou failed.\nGonna try again?	[忽克連 Jr.]\n嗯。\n你失敗了。\n要再試一次嗎？
+menu	Cancel.	取消。
+say	[Hollgrehenn Jr.]\nHuh...?\nYou're not from\nthe Rogue Guild...	[忽克連 Jr.]\n嗯……？\n你不是流氓公會的人……
+say	[Hollgrehenn Jr.]\nYou better get out\nof here right now\nif you know what's\ngood for you...	[忽克連 Jr.]\n識相的話，最好現在就離開這裡……
+say	[Hollgrehenn Jr.]\nNow...\nBeat it before\nI change my mind\nabout killing you.	[忽克連 Jr.]\n好了……\n趁我改變主意殺掉你之前，快滾。
+say	[Hollgrehenn Jr.]\nHey...\nCome to visit?\nWe Rogues gotta\nstick together, huh?	[忽克連 Jr.]\n嘿……\n來看我啊？\n我們流氓得團結一點，對吧？
+say	[Antonio Jr.]\nYou're from\nthe Rogue guild?\nIf you wanna learn\nabout becoming a Rogue,\nthen shut up and stay put.	[安東尼奧 Jr.]\n你是流氓公會來的？\n想學怎麼當流氓的話，就閉嘴乖乖待著。
+say	[Antonio Jr.]\n^0000FFAvoid the strong! Be malicious to the weak!^000000 That's our motto for battling monsters.	[安東尼奧 Jr.]\n^0000FF避開強者！欺負弱者！^000000\n這是我們對付魔物的座右銘。
+say	[Antonio Jr.]\nShow no mercy when you fight weaker monsters, and try to keep away from stronger monsters.	[安東尼奧 Jr.]\n對付較弱的魔物時別手下留情，\n遇到較強的魔物就盡量避開。
+say	[Antonio Jr.]\nNow, I want you to walk all the way to the Rogue Guild through this ^0000FFUnderground Tunnel^000000.	[安東尼奧 Jr.]\n現在，我要你穿過這條^0000FF地下通道^000000，一路走到流氓公會。
+say	[Antonio Jr.]\nThere are monsters there, but if you avoid the strong and be malicious to the weak, you'll be fine.	[安東尼奧 Jr.]\n裡面有魔物，不過只要避開強者、欺負弱者，你就不會有事。
+menu	Let's go!	出發吧！
+menu	W-wait~	等、等一下～
+say	[Antonio Jr.]\nI hope you do\nnot fail this test\nYou can only become\na Rogue if you pass...	[安東尼奧 Jr.]\n希望你別搞砸這個測驗。\n只有通過才能成為流氓……
+say	[Antonio Jr.]\nI don't have time\nto fool around with\nyou. Hurry up, get\nready, then take\nthe test.	[安東尼奧 Jr.]\n我沒時間陪你瞎混。\n快點準備好，然後來接受測驗。
+say	[Antonio Jr.]\nYou failed...?\nI guess that's life.\nAre you gonna try\nagain or what?	[安東尼奧 Jr.]\n失敗了……？\n人生就是這樣吧。\n你要再試一次，還是怎樣？
+menu	Re-test	重新測驗
+say	[Antonio Jr.]\nRemember, I'm doing\nyou a favor here...\nNow, don't come back\nuntil you're a Rogue.	[安東尼奧 Jr.]\n記住，我這是在幫你忙……\n現在，沒當上流氓之前別回來。
+say	Huh...?\nWho are you?!\nYou're not from\nthe Rogue Guild!!	嗯……？\n你是誰？！\n你不是流氓公會的人！！
+say	[Antonio Jr.]\nYou've come here to kill me?! I won't let you!! Come on, give me your best shot! You can't fight if I rip out your eyes!	[安東尼奧 Jr.]\n你是來殺我的？！我不會讓你得逞的！！\n來啊，使出你的全力！\n把你的眼睛挖出來，看你還怎麼打！
+say	[Antonio Jr.]\nHey, how's it goin'?\nTake it easy, and just\nrelax before you leave.	[安東尼奧 Jr.]\n嘿，最近怎麼樣？\n放輕鬆，休息一下再走吧。
+say	^F08080Tah dah~\nMonsters for the\nRogue Job Change\nhave been reset^000000.	^F08080噹噹～\n流氓轉職用的魔物已經重置了^000000。

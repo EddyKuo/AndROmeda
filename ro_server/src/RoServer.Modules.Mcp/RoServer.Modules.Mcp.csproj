@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The server MCP (PRD §11.1) over HTTP on loopback: the only project with Microsoft.AspNetCore.App. RoServer.Host
+       references it unless built with -p:EnableMcp=false (code review §6.2 Wave 1 Step 3). -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Bootstrap/RoServer.Bootstrap.csproj" />
+    <ProjectReference Include="../../src/RoServer.Core/RoServer.Core.csproj" />
+    <ProjectReference Include="../../src/RoServer.GameApi/RoServer.GameApi.csproj" />
+    <ProjectReference Include="../../src/RoServer.Protocol/RoServer.Protocol.csproj" />
+    <ProjectReference Include="../../src/RoServer.Scripting/RoServer.Scripting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

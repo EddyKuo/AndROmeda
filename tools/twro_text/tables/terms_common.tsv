@@ -1,0 +1,38 @@
+# Words rathena scripts put into a sentence at run time (filling a {*}), mostly by the player's sex:
+# e.g. (Sex ? "lad" : "lass"). ro_client translates a {*} fill through these term rows.
+term	lad	小伙子
+term	lass	姑娘
+term	man	先生
+term	lady	小姐
+term	gentleman	先生
+term	sir	先生
+term	madam	女士
+term	ma'am	女士
+term	boy	小伙子
+term	girl	小姑娘
+term	he	他
+term	she	她
+term	him	他
+term	her	她
+term	his	他的
+term	brother	兄弟
+term	sister	姊妹
+term	son	孩子
+term	daughter	孩子
+term	Mr.	先生
+term	Ms.	小姐
+term	guy	傢伙
+term	gal	姑娘
+term	young man	年輕人
+term	young lady	小姐
+# {empty}: filler words the Chinese sentence does without (agreement "is"/"are", articles, plural "s").
+term	is	{empty}
+term	are	{empty}
+term	the	{empty}
+term	The	{empty}
+term	a	{empty}
+term	an	{empty}
+term	s	{empty}
+term	es	{empty}
+# rathena/npc/re/cities/malangdo.txt:32 .@s$, put before each town's line.
+term	Why don't you go to ^A2314BMalangdo^000000?	要不要去^A2314B綿綿島^000000看看呢？

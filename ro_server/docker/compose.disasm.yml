@@ -1,0 +1,39 @@
+# V2 reference run (docs/2-dev/22-server/227-csharp-server-prd.md §9.4, M0-9). Starts a throw-away
+# MariaDB and rathena's map-server built with DEBUG_DISASM; the map-server loads
+# npc/re/scripts_main.conf as shipped and prints every compiled script. No ports are
+# published. Steps: docs/4-status/42-coverage/427-script-disassembly.md.
+name: ro-disasm
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: ragnarok-root
+      MARIADB_DATABASE: ragnarok
+      MARIADB_USER: ragnarok
+      MARIADB_PASSWORD: ragnarok
+    volumes:
+      - ../../upstream/rathena/sql-files/main.sql:/docker-entrypoint-initdb.d/01-main.sql:ro
+      - ../../upstream/rathena/sql-files/logs.sql:/docker-entrypoint-initdb.d/02-logs.sql:ro
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  map:
+    image: ro-disasm-rathena:1c33058
+    build:
+      context: ../../upstream/rathena
+      dockerfile: ../../ro_server/docker/rathena-disasm.Dockerfile
+      additional_contexts:
+        patches: ../tests/RoServer.Scripting.Tests/Fixtures
+    depends_on:
+      db:
+        condition: service_healthy
+    # stdout goes to a file inside the container, not docker logs: the json log driver
+    # would replace non-UTF-8 bytes in script strings, and a line-buffered bind mount on
+    # Windows is too slow. Copy it out with `docker cp ro-disasm-map-1:/tmp/map-server.log`.
+    command: ["/bin/sh", "-c", "exec stdbuf -oL ./map-server > /tmp/map-server.log 2>&1"]
+    volumes:
+      - ./disasm/inter_conf.txt:/rathena/conf/import/inter_conf.txt:ro

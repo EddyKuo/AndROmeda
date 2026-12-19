@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_15_1.txt
+say	[Spokesperson]\nGood day.\nRekenber is recruiting adventurers for an excavation project that takes place in Phantasmagorika, the newly discovered ruins in Juperos.	[工作人員]\n您好。\n雷根貝勒正在招募冒險者，參與優配擂斯新發現的遺跡「夢幻祕境」的挖掘計畫。
+say	[Spokesperson]\nIf you're interested, just come as you are.\nEverything you need for the excavation will be provided by Rekenber.	[工作人員]\n有興趣的話，直接過來就行了。\n挖掘需要的東西，雷根貝勒都會提供。
+say	[Spokesperson]\nJoin us for adventure at the newly discovered ruins in Juperos,\nan ancient city whose scientific knowledge has fueled the development of modern civilization.	[工作人員]\n優配擂斯是一座古代都市，它的科學知識推動了現代文明的發展。\n一起來這座新發現的遺跡冒險吧！
+say	[Spokesperson]\nIf you'd like to join, then form an excavation team and fill out your application.	[工作人員]\n想參加的話，請組成考古隊並填寫申請書。
+menu	Excavation team? Application?	考古隊？申請書？
+menu	Phantasmagorika?	夢幻祕境？
+menu	Bye.	再見。
+say	[Spokesperson]\nWe're recruiting teams of excavators for the research of Phantasmagorika, the newly discovered ruins.\nThis project requires expertise in various fields, so we've decided to recruit\nteams of excavators instead of individuals.	[工作人員]\n我們正在招募考古隊來研究新發現的遺跡「夢幻祕境」。\n這項計畫需要各領域的專業，所以我們決定以考古隊為單位招募，而不是招募個人。
+say	[Spokesperson]\nYou can register for the excavation project,\nand help us however you can.\nRegistered excavators receive special benefits and commodities	[工作人員]\n您可以登記參加挖掘計畫，盡您所能協助我們。\n登記的考古隊員可以獲得特別的福利與物資，
+say	[Spokesperson]\nin exchange for information that they discover in the ruins. We'll use the information to research the ruins.\nEven if you fail to find useful information, we'll reward you just for your participation.	[工作人員]\n用來交換他們在遺跡中發現的情報。我們會用這些情報研究遺跡。\n就算沒找到有用的情報，光是參與也會有獎勵。
+say	[Spokesperson]\nIf you want to join the project, please go submit your application to the Eden Group.	[工作人員]\n想參加計畫的話，請到伊甸園提交申請。
+say	[Spokesperson]\nAn ancient site was just discovered in Juperos.\nIt was hidden at the end of a long tunnel.	[工作人員]\n優配擂斯剛發現了一座古代遺跡。\n它藏在一條長長隧道的盡頭。
+say	[Spokesperson]\nRekenber has named the site ^4d4dffPhantasmagorika^000000\nand commenced an excavation.	[工作人員]\n雷根貝勒將這座遺跡命名為^4d4dff夢幻祕境^000000，\n並開始了挖掘工作。
+say	[Spokesperson]\nWe're hoping to find more advanced mado gears and a higher level of scientific knowledge than what was ever discovered in the Juperos region.	[工作人員]\n我們希望能找到比優配擂斯地區至今發現的更先進的魔導戰甲，以及更高等的科學知識。
+say	[Spokesperson]\nRekenber is looking for talented adventurers for the excavation of Phantasmagorika.\nFeel free to join us anytime!\nWe need you!	[工作人員]\n雷根貝勒正在尋找有才能的冒險者參與夢幻祕境的挖掘。\n隨時歡迎加入！\n我們需要您！
+say	[Secretary Lime Evenor]\nWelcome back,\n{*}. I don't know how we can survive without you.	[秘書萊茵 伊貝努勒]\n歡迎回來，{*}。\n真不知道沒有你我們要怎麼撐下去。
+say	[Secretary Lime Evenor]\nHave you heard?\nAn ancient site was just discovered in Juperos.\nRekenber is recruiting adventurers for the excavation of the place,	[秘書萊茵 伊貝努勒]\n你聽說了嗎？\n優配擂斯剛發現了一座古代遺跡。\n雷根貝勒正在招募冒險者去挖掘那個地方，
+say	[Secretary Lime Evenor]\nand we've decided to join it.\nThe Captain wants to see you about that.	[秘書萊茵 伊貝努勒]\n我們也決定參加了。\n隊長想找你談這件事。
+menu	I didn't know you had a captain.	我都不知道你們有隊長。
+say	[Secretary Lime Evenor]\nWhat, did you think I was running this gig alone?\nThe Mistre--I mean, the Captain is rarely excited about anything, and this is one of those rare occasions. You should meet her.	[秘書萊茵 伊貝努勒]\n怎麼，你以為這裡都是我一個人在撐嗎？\n女主──我是說隊長，很少對什麼事感到興奮，這次就是難得的一次。你該去見見她。
+say	[Secretary Lime Evenor]\nHer office is to the far left on the second floor.	[秘書萊茵 伊貝努勒]\n她的辦公室在二樓最左邊。
+say	[Secretary Lime Evenor]	[秘書萊茵 伊貝努勒]
+say	You need to Join the Eden Group first.	你得先加入伊甸園才行。
+say	I also come up here sometimes to attend some business.\nActually the central room is mine.	我有時也會上來這裡處理一些事務。\n其實中間那個房間是我的。
+say	Welcome back,\n{*}. I don't know how we can survive without you.	歡迎回來，{*}。\n真不知道沒有你我們要怎麼撐下去。
+say	The Captain is waiting for you.\nHer office is to the far left from here.\nI'll see you again later.	隊長在等你。\n她的辦公室在這裡最左邊。\n我們待會見。
+say	It seems everything went smoothly with the Captain.\nLet's move to the central room, shall we?\nWe have a guest waiting\nto talk us about something.	看來跟隊長談得很順利。\n我們到中間的房間去吧？\n有位客人在等著跟我們談事情。
+say	I'll be here rooting for you.\nDon't worry about support.\nI'll see that you get everything you need.	我會在這裡替你加油。\n補給的事不用擔心，\n你需要的一切我都會幫你準備好。
+say	The excavation seems to be going well so far.\nThe item Dr. Atnad was interested in is also on Rekenber's radar; it should be appraised highly.	到目前為止挖掘似乎很順利。\n亞奈德博士感興趣的那件東西，雷根貝勒也注意到了，應該會得到很高的評價。
+say	[Secretary Lime Evenor]\nThank you for helping the doctors focus on their work.\nKeep up the good work.	[秘書萊茵 伊貝努勒]\n謝謝你幫忙，讓博士們能專心工作。\n繼續加油。
+say	[Lime]	[萊茵]
+say	This room is for employees only.\nIf you need a place to rest, please use the next room.	這個房間只限員工進入。\n想休息的話，請使用隔壁的房間。
+say	The Captain is in the next room.\nIt's to the left.\nPlease talk to the Captain first.	隊長在隔壁房間，\n就在左邊。\n請先跟隊長談談。
+say	{*}. Please come this way.\nLet me introduce you to\nArchaeologist Aures of the Atnad Excavation Team.	{*}，請往這邊走。\n我來介紹亞奈德考古隊的考古學家奧蘭斯給你認識。
+say	[Lime]\nDr. Aures, this is {*}, who will assist you in Phantasmagorika.	[萊茵]\n奧蘭斯博士，這位是{*}，會在夢幻祕境協助您。
+say	[Aures]\nNice to meet you. My name is Aures.\nEvery member of my team is old and feeble. We really can use some young blood like you.\nWelcome to the team.	[奧蘭斯]\n很高興認識你，我叫奧蘭斯。\n我們隊上每個人都又老又弱，真的很需要像你這樣的年輕人。\n歡迎加入。
+say	[Lime]\nIt seems everything went smoothly with the Captain.\nYour job is simple:\njust help Dr. Aures and his Atnad Excavation Team.	[萊茵]\n看來跟隊長談得很順利。\n你的工作很簡單：\n就是協助奧蘭斯博士和他的亞奈德考古隊。
+say	[Lime]\nI expect you'll spend most of your time running errands\nand doing things that require physical stamina since all the members of the team are past their prime.	[萊茵]\n隊員們都已經過了壯年，\n所以我想你大部分時間都會在跑腿，做些需要體力的事。
+say	[Aures]\nThat's right. All of us retired a long time ago.\nThis excavation will probably be the last excavation we do before we die.	[奧蘭斯]\n沒錯。我們都退休很久了。\n這次挖掘大概是我們死前最後一次了吧。
+say	[Aures]\nIf Lime didn't help us, we would have changed our minds at the entrance to that place.	[奧蘭斯]\n要不是萊茵幫忙，我們走到那地方入口就打退堂鼓了。
+say	[Lime]\nPlease don't say that.\nYou're the most experienced archaeologists I've met.\nBy the way, how's Dr. Atnad?	[萊茵]\n別這麼說。\n各位是我見過最有經驗的考古學家。\n對了，亞奈德博士還好嗎？
+say	[Aures]\nAtnad? Don't get me started.\nHe's as stubborn as his daughter, if not more.\nShe liquidated her inheritance and left when she couldn't hear from her father.	[奧蘭斯]\n亞奈德？別提了。\n他跟他女兒一樣固執，搞不好更固執。\n他女兒一直聯絡不到父親，就把遺產變賣掉離開了。
+say	[Aures]\nHe didn't keep touch with his family for years. When he found out his house was sold,\nhe lashed out and went off the grid,\nand he's still angry at her.	[奧蘭斯]\n他好幾年都沒跟家人聯絡。發現房子被賣掉之後，\n他大發雷霆，從此音訊全無，\n到現在還在生女兒的氣。
+say	[Lime]\nAnd we're stuck in the middle of their mind game.	[萊茵]\n結果我們就被夾在他們父女倆的心結中間。
+menu	Who are they?	他們是誰？
+menu	Cut to the chase, please.	請說重點。
+say	[Aures]\nLet me tell you. When Lime came to us,\nwe all wondered why a famous company like Eden Group would support a ragtag bunch of old men like us.\nThen we found out they're father and daughter.	[奧蘭斯]\n聽我說。萊茵來找我們的時候，\n我們都很納悶，像伊甸園這麼有名的組織，為什麼要支援我們這群雜牌老頭子。\n後來才知道他們是父女。
+menu	Father and daughter? Who?	父女？誰跟誰？
+say	[Lime]\nOh, didn't the Captain tell you?\nHer father is the leader of the Atnad Excavation Team.	[萊茵]\n咦，隊長沒告訴你嗎？\n她的父親就是亞奈德考古隊的隊長。
+say	[Lime]\nWhen I first suggested we should join the project,\nshe wanted to support the Atnad Excavation Team.\nAt first I was thinking more along the lines of merging the team.	[萊茵]\n我第一次提議參加這個計畫時，\n她說想支援亞奈德考古隊。\n起初我比較想的是把那支隊伍併進來。
+say	[Lime]\nRekenber takes care of the financial aspects of the project, while we handle the manpower.\nThen I realized the leader of the team is the father of my boss's.	[萊茵]\n雷根貝勒負責計畫的資金，我們負責人力。\n後來我才發現，那支隊伍的隊長是我老闆的父親。
+say	[Lime]\nI want to support the team to the best of my ability,\nbut their rocky relationship is getting in the way.	[萊茵]\n我想盡全力支援那支隊伍，\n但他們父女倆關係不好，實在很礙事。
+say	[Aures]\nIan, I mean the old Atnad, welcomed your proposal with open arms.\nThen he hit the roof when he realized your captain was his daughter.	[奧蘭斯]\n利安，我是說老亞奈德，本來張開雙臂歡迎你們的提案。\n後來發現你們隊長是他女兒，就氣炸了。
+say	[Aures]\nI don't understand the hangup.\nI mean she's his daughter, for the goodness's sake.\nI think you should mediate between the two.	[奧蘭斯]\n我真不懂他在彆扭什麼。\n我是說，那可是他女兒啊，拜託。\n我看你們應該在兩人之間調解一下。
+say	[Lime]\nI hope this collaboration will be a chance for them to reconcile with each other.\nWell, we should move to the site now.	[萊茵]\n希望這次合作能成為他們和好的契機。\n好了，我們該前往現場了。
+say	[Lime]\nIndeed. Before we go, let's talk about what we can expect at the site.	[萊茵]\n是啊。出發前，先談談到了現場會遇到什麼吧。
+say	[Lime]\nAures, Luke will come with you.\n{*}, you can go to Phantasmagorika whenever you're ready.	[萊茵]\n奧蘭斯，路克會跟您一起去。\n{*}，你準備好了隨時都可以前往夢幻祕境。
+say	[Lime]\nIt's accessible through Juperos,\nso move to Juno first, then get to the entrance to Juperos from there.	[萊茵]\n要從優配擂斯過去，\n所以先移動到朱諾，再從那裡前往優配擂斯的入口。
+say	[Aures]\nRekenber has been promoting this project across the continent,\nand has succeeded in bringing in more people than you can imagine.\nJust look for a big crowd, and you won't miss the place. See you when you get there.	[奧蘭斯]\n雷根貝勒在整片大陸上宣傳這個計畫，\n吸引來的人多到你無法想像。\n找人最多的地方就對了，絕對不會錯過。到了那邊再見。
+say	[Lime]\nEverything should be easy enough for you,\nthough you'll have to register with Rekenber for the excavation.\nYou can register as an individual excavator, but I'd prefer if you do it as a member of the Atnad Excavation Team instead.	[萊茵]\n對你來說應該都很簡單，\n不過你得先向雷根貝勒登記參加挖掘。\n你可以用個人考古隊員的身分登記，但我希望你以亞奈德考古隊成員的身分登記。
+say	[Lime]\nOnce your registration goes through, you can start working for the Atnad Excavation Team,\nand everything else will take care of itself.\nThank you for doing this.	[萊茵]\n登記通過之後，你就能開始替亞奈德考古隊工作，\n其他的事自然會水到渠成。\n謝謝你幫這個忙。
+say	The excavation site is connected to Juperos,\nso you should move to Juperos first.\nThe excavation project has been promoted widely, so you won't have a problem finding the representative.	挖掘現場跟優配擂斯相連，\n所以你要先前往優配擂斯。\n挖掘計畫宣傳得很廣，要找到負責人應該不成問題。
+say	How's the situation at the excavation site?\nSigh, why can't Ian just forgive his daughter?	挖掘現場的狀況怎麼樣？\n唉，利安為什麼就是不肯原諒他女兒呢？
+say	[Lime]\nI'm sorry, but he's our guest.\nAnd this office is for Eden Group employees only.\nThe dormitory is the next room.	[萊茵]\n抱歉，他是我們的客人。\n而且這間辦公室只限伊甸園的員工進入。\n宿舍在隔壁房間。
+say	[Aures]\nI'll see you again at the excavation site, yeah?\nThe Eden Group has hired an escort for me, so I'll be traveling with him.\nSee you at the site.	[奧蘭斯]\n我們在挖掘現場再見吧？\n伊甸園幫我請了一位護衛，我會跟他一起上路。\n現場見。
+say	[Aures]\nOh, you came.\nI came here often.\nI feel sorry for Luke, for he has to travel so often because of me.	[奧蘭斯]\n喔，你來啦。\n我常來這裡。\n路克因為我得常常跑來跑去，真是辛苦他了。
+say	[Aures]\nIt's great to have a place where I can come anytime I want. It's been years since I had a place I could call home.\nHah hah hah!\nI'll see you at the excavation site.	[奧蘭斯]\n有個隨時都能來的地方真好。我已經好多年沒有一個能稱為家的地方了。\n哈哈哈！\n挖掘現場見。
+say	[Luke]	[路克]
+say	Hey, Lime.\nWe have a guest.\n...	嘿，萊茵。\n有客人來了。\n……
+say	...\nI've got nothing to say to you.	……\n我跟你沒什麼好說的。
+say	[Manager Michelle]	[管理員米歇爾]
+say	Wait. Which excavation team are you from?\n...You're independent.\nDid you register independently? Do you have a referral?	等等。你是哪支考古隊的？\n……你是獨立的啊。\n你是個人登記的嗎？有推薦函嗎？
+say	[Manager Michelle]\nI didn't think so.\nI'm sorry, but you have to have a referral or belong to an excavation team.\nAll sorts of people came looking for a job at the excavation site.	[管理員米歇爾]\n我想也是。\n抱歉，你必須要有推薦函或是隸屬於某支考古隊才行。\n來挖掘現場找工作的人形形色色，什麼人都有。
+say	[Manager Michelle]\nOh, yes. The ^4d4dffEden Group^000000 is the easiest place to get a referral.\nIf you're qualified, then the Group will recommend you to us for the excavation project.	[管理員米歇爾]\n喔對了，從^4d4dff伊甸園^000000拿推薦函是最簡單的。\n如果你符合資格，伊甸園就會推薦你參加挖掘計畫。
+say	[Manager Michelle]\nNow, please step back for your safety.	[管理員米歇爾]\n好了，為了安全請往後退。
+say	Wait.\nAre you a participant of the Phantasmagorika excavation project?	等一下。\n你是夢幻祕境挖掘計畫的參加者嗎？
+say	[Manager Michelle]\nLet me check the roster.\nYour name is... {*}. Ah, there you are.\nYou're from the Eden Group, all right.	[管理員米歇爾]\n我查一下名單。\n你的名字是……{*}。啊，有了。\n你確實是伊甸園的人。
+say	[Manager Michelle]\nThe excavation site is at the other end of this tunnel.\nOnce you're in, you're required to formally register yourself at the Central Command Center.	[管理員米歇爾]\n挖掘現場就在這條隧道的另一頭。\n進去之後，你必須到中央指揮所正式登記。
+say	[Manager Michelle]\nOh, and do me a favor.\nMonsters from Juperos Ruins have migrated into the tunnel,\nand they're getting out of hand.	[管理員米歇爾]\n喔，還有，幫我個忙。\n優配擂斯廢墟的魔物跑進隧道裡，\n數量多到快控制不住了。
+say	[Manager Michelle]\nCould you help us take care of them? Including the ones around here.\nI'll write a letter of recommendation for you, so you can claim your rewards at the Central Command Center.	[管理員米歇爾]\n你能幫我們處理掉嗎？包括這附近的。\n我會幫你寫推薦函，你可以拿去中央指揮所領取獎勵。
+say	Just clear the tunnel of monsters,\nand report to the Central Command Center.\nThank you for your help.	只要清除隧道裡的魔物，\n然後向中央指揮所回報就行了。\n謝謝你的幫忙。
+say	[Manager Michelle]\nAre you looking for a new job?\nIf you prefer physical labor,\nyou can always exterminate monsters for me.	[管理員米歇爾]\n你在找新工作嗎？\n如果你偏好體力活，\n隨時可以幫我消滅魔物。
+say	Can you help me again?\nYou know, exterminate monsters in the tunnel and around this area.\nThis time, you can just report back to me instead of making a trip to the Central Command Center.\nThank you for your help.	能再幫我一次嗎？\n就是消滅隧道裡和這附近的魔物。\n這次你直接回來向我回報就好，不用跑一趟中央指揮所。\n謝謝你的幫忙。
+say	Just get rid of some in the tunnel and around here.\nI'm glad you like the job.	只要清掉隧道裡和這附近的一些魔物就好。\n很高興你喜歡這份工作。
+say	[Manager Michelle]\nWhen you're done, you can report back to me,\nor go to Louis at the Central Command Center.\nThank you for your help.	[管理員米歇爾]\n完成之後，你可以回來向我回報，\n或去找中央指揮所的路易斯。\n謝謝你的幫忙。
+say	Oh, good job wiping out monsters.\nOur soldiers will be grateful for your help.\nPlease take this small token of appreciation.\nI hope it'll be useful for you.	喔，魔物清得真好。\n我們的士兵會很感謝你的幫忙。\n請收下這份小小的謝禮，\n希望對你有用。
+say	Thank you for clearing the tunnel of monsters.\nI'll appreciate it if you can keep doing it.	謝謝你清除隧道裡的魔物。\n如果你能繼續幫忙，我會很感激的。
+say	Are you looking for a new job?\nIf you prefer physical labor,\nyou can always exterminate monsters for me.	你在找新工作嗎？\n如果你偏好體力活，\n隨時可以幫我消滅魔物。
+say	[Nara]	[娜拉]
+say	Hello.\nThank you for using the Phantasmagorika excavation reception desk.\nDo you have a referral? Or are you a member of an excavation team?	您好。\n感謝您使用夢幻祕境挖掘受理處。\n您有推薦函嗎？還是您是某支考古隊的成員？
+say	[Nara]\nOh, neither.\nI'm sorry, but I can't let you register.\nWe do need excavators, but we have standards.	[娜拉]\n喔，兩者都不是啊。\n很抱歉，我不能讓您登記。\n我們確實需要考古隊員，但我們有標準。
+menu	I want to register now.	我現在就想登記。
+say	[Nara]\nEither you have a referral, or you have to be a member of an excavation team.\nI'm sorry.\nHm...	[娜拉]\n您必須有推薦函，或是某支考古隊的成員才行。\n很抱歉。\n嗯……
+say	[Nara]\nIf you don't know a place to get a referral or an excavation team,\nyou can always join the ^4d4dffEden Group^000000.	[娜拉]\n如果您不知道哪裡能拿到推薦函或加入考古隊，\n可以去加入^4d4dff伊甸園^000000。
+say	[Nara]\nIf you've worked for the Group before, then you won't have a problem getting its referral.	[娜拉]\n如果您以前替伊甸園工作過，要拿到他們的推薦函應該不成問題。
+say	[Nara]\nHm...\nI'm sorry, but my hands are tied.\nThis place is too dangerous for you at this moment.	[娜拉]\n嗯……\n很抱歉，我也無能為力。\n這個地方現在對您來說太危險了。
+say	[Nara]\nPlease come back when you become more experienced.\nYou must be at least Level 140 to register with us.\nThis is necessary, or we'll just have a ragtag bunch of novices for the excavators.\nSorry.	[娜拉]\n等您更有經驗再來吧。\n至少要等級140才能登記。\n這是必要的條件，不然考古隊就會變成一群初出茅廬的雜牌軍了。\n抱歉。
+say	[Nara]\nCome back with an official excavation team, or bring a referral.	[娜拉]\n請跟正式的考古隊一起來，或是帶推薦函來。
+menu	I'm from the Eden Group.	我是伊甸園的人。
+say	[Nara]\nFrom the Eden Group, got it.\nMay I have your name? {*}...\nAh, there you are.	[娜拉]\n伊甸園的，了解。\n請問您的名字是？{*}……\n啊，找到了。
+say	[Nara]\nYou're a member of a separate excavation team.\nWhich excavation team do you belong?	[娜拉]\n您是另一支考古隊的成員。\n請問您隸屬於哪支考古隊？
+say	...{*}...?\nAre you sure that's correct?\nBecause I can't find that name on the list.	……{*}……？\n您確定沒錯嗎？\n名單上找不到這個名字。
+say	[Nara]\nPlease check again.	[娜拉]\n請再確認一次。
+say	Atnad... Atnad...\nOh, I've found it.\nWith you {*}, the team barely passed the minimum member requirement.\nOh, we don't discriminate against small groups. Don't worry.	亞奈德……亞奈德……\n喔，找到了。\n加上您{*}，這支隊伍勉強達到最低人數要求。\n喔，我們不會歧視小隊伍的，請別擔心。
+say	[Nara]\nWhile following the command of your excavation team leader,\nyou can also take on tasks available at the Central Command Center.	[娜拉]\n在聽從考古隊隊長指揮的同時，\n您也可以接中央指揮所提供的任務。
+say	[Nara]\nWe'll inform you in case of special events.\nIf you're wounded or exhausted, you can always use healers on standby at the Command Center.	[娜拉]\n有特別活動的時候我們會通知您。\n如果受傷或疲憊，隨時可以找指揮所待命的治療師。
+say	[Nara]\nRekenber provides you with everything you need while working at the excavation site.\nIn return, we expect you to focus on uncovering secrets buried within Phantasmagorika.\nGood luck with your excavation.	[娜拉]\n在挖掘現場工作期間，雷根貝勒會提供您需要的一切。\n相對地，我們希望您專心揭開埋藏在夢幻祕境裡的祕密。\n祝您挖掘順利。
+say	Now you have unlimited access to this area.\nFeel free to let us know if you experience problems excavating or exploring.	現在您可以自由出入這個區域了。\n挖掘或探索時遇到任何問題，請儘管告訴我們。
+say	[Nara]\nYour registration has been processed. If you need help or instructions, please talk to Commander Louis.\nHe'll also have some monster subjugation tasks available for you.	[娜拉]\n您的登記已經處理完畢。需要協助或說明的話，請找路易斯總指揮。\n他那邊也有一些討伐魔物的任務可以給您。
+say	[Nara]\nGood luck!	[娜拉]\n祝您好運！
+say	How are you today?\nKeep up the good work.	今天過得好嗎？\n繼續加油。
+say	[Louis]	[路易斯]
+say	Register yourself as an official excavator, or you'll be escorted off the premises.\nYou can register at the Reception Desk.	請登記成為正式考古隊員，否則你會被請出這個區域。\n登記可以到受理處辦理。
+say	You're in the Atnad Excavation Team.\nHow may I help you?	你是亞奈德考古隊的。\n有什麼需要幫忙的嗎？
+menu	Report excavation results.	回報挖掘成果。
+menu	About cleaning the tunnel.	關於清理隧道。
+menu	About monster subjugation.	關於討伐魔物。
+say	Do you want to report results?\n...There must be a seal of the head of the Atnad Archaeological Mission on the report!	要回報成果嗎？\n……報告上必須有亞奈德考古隊隊長的印章才行！
+say	[Louis]\nInformation like this will basically be made into a file.\nSorry to trouble you.\nThe content of the Atnad archaeological group Pick it up. must be very interesting, we are looking forward to it!	[路易斯]\n這類情報基本上都會整理成檔案。\n麻煩你了。\n亞奈德考古隊發掘到的內容一定很有趣，我們很期待！
+say	Ah, the excavation results of your team.\nI can see your team has been focusing on the Core.	啊，你們隊的挖掘成果。\n看得出來你們隊一直專注在核心上。
+say	[Louis]\nThe Chairman has taken a special interest in your team.\nKeep up the good work, and you'll hear from him.	[路易斯]\n會長對你們隊特別感興趣。\n繼續加油，他會跟你們聯絡的。
+say	[Louis]\nThank you for your hard work today.\nSee you tomorrow.	[路易斯]\n今天辛苦了。\n明天見。
+say	[Louis]\nOh, wait.\nYour team is on the radio.\nLet me put you on the line.	[路易斯]\n喔，等一下。\n你們隊在無線電上。\n我幫你接通。
+say	[Ian Atnad's Voice]\n*Crackle* Hey... *Crackle* rookie...\n*Crackle* What's wrong... with this...\n*Crackle* I can't hear...\nRookie... *Crackle* Get your butt over here... *Crackle*\nHmpf! *Beep*	[利安 亞奈德的聲音]\n*沙沙* 喂……*沙沙* 菜鳥……\n*沙沙* 這東西……怎麼回事……\n*沙沙* 聽不到……\n菜鳥……*沙沙* 給我滾過來……*沙沙*\n哼！*嗶*
+say	[Louis]\nI'm sorry, the signals aren't usually so bad.\nI guess the doctor is looking for you.\nYou should go.	[路易斯]\n抱歉，平常訊號沒這麼差。\n看來博士在找你。\n你快去吧。
+say	It was a brief investigation, yet your team has accomplished so much.	雖然只是短暫的調查，你們隊卻有這麼多成果。
+say	[Louis]\nWhile other scholars and excavators were only able to make superficial observations,\nyour team made some technical discoveries.	[路易斯]\n其他學者和考古隊員都只做了表面的觀察，\n你們隊卻有一些技術性的發現。
+say	[Louis]\nI'll report this to the Chairman, and see that your team will receive special benefits.\nI'll look forward to your next report.	[路易斯]\n我會向會長報告，讓你們隊得到特別的福利。\n期待你們下一次的報告。
+say	The upper management is interested in\nhearing more about your findings.\nI hope you'll continue to surprise us.	高層很想多聽聽你們的發現。\n希望你們繼續帶給我們驚喜。
+say	Are you here to report your daily results?\nPlease bring me a report with your leader's signature on it.	你是來回報今天的成果嗎？\n請帶有你們隊長簽名的報告過來。
+say	[Louis]\nIt's always safe to leave a record.\nBring your report as soon as it's ready.\nIt always excites me to read your report.	[路易斯]\n留下紀錄總是比較保險。\n報告準備好了就儘快拿來。\n讀你們的報告總是讓我很興奮。
+say	Ah, you came at the right time.\nMonsters are growing more numerous in the tunnel and the ruins.\nThe mercenaries have requested reinforcements.	啊，你來得正好。\n隧道和遺跡裡的魔物越來越多。\n傭兵們要求增援。
+menu	I'll go.	我去。
+say	[Louis]\nOf course, your priority is the excavation.\nI'll look for someone else.	[路易斯]\n當然，你的首要任務是挖掘。\n我找別人吧。
+say	[Louis]\nGood.\nThank you in advance.\nWhen you're done, you can report the results to Manager Michell in the eastern ruins.\nHappy hunting.	[路易斯]\n很好。\n先謝謝你了。\n完成之後，可以向東邊遺跡的管理員米歇爾回報結果。\n狩獵愉快。
+say	Thank you.\nMove through the tunnel and get rid of monsters in there.\nWhen you're done, please report the results to Manager Michell in the eastern ruins.	謝謝。\n穿過隧道，把裡面的魔物清掉。\n完成之後，請向東邊遺跡的管理員米歇爾回報結果。
+say	Did you take care of monsters in the tunnel and the ruins?\nOur mercenaries will be happy.\nThey've been demanding reinforcements for a while now. Hah hah!	隧道和遺跡的魔物都處理好了嗎？\n傭兵們會很高興的。\n他們要求增援已經好一陣子了。哈哈！
+say	[Louis]\nThank you for your hard work.\nPlease go rest, so that you can get back on the excavation task.	[路易斯]\n辛苦了。\n請去休息，好繼續挖掘工作。
+say	Our mercenaries can take care of monsters in the tunnel and the ruins.\nBut thank you for your concern for the safety of the site.	隧道和遺跡的魔物，我們的傭兵就能處理。\n不過謝謝你關心現場的安全。
+say	Are you concerned about monsters in the tunnel and the ruins?\nIf you're fully rested, then I can put you on the subjugation task.	你在擔心隧道和遺跡裡的魔物嗎？\n如果你已經休息夠了，我可以讓你接討伐任務。
+say	[Louis]\nIf you're planning to go outside, you might as well take the task, killing two birds with one stone.\nAnd you can report the results to Manager Michell in the eastern ruins.	[路易斯]\n如果你打算出去，不如順便接下任務，一舉兩得。\n結果可以向東邊遺跡的管理員米歇爾回報。
+say	Ah, you came at the right time.\nThreatening machines have appeared at the Plaza.\nThe workers have requested a combat unit.	啊，你來得正好。\n廣場出現了具威脅性的機械。\n工人們要求派戰鬥部隊過去。
+say	[Louis]\nGood.\nThank you in advance.\nPlease be careful!	[路易斯]\n很好。\n先謝謝你了。\n請小心！
+say	Thank you.\nThe Plaza is where most of the excavation work is being done.\nIt'll be great if you can find something from machines you destroy.	謝謝。\n廣場是大部分挖掘工作進行的地方。\n如果能從你摧毀的機械上找到什麼就太好了。
+say	Things seems to have settled.\nThe workers will resume their work soon.\nThey're not fighters, so they're usually passive in times like this.	事情似乎平息下來了。\n工人們很快就會恢復工作。\n他們不是戰士，所以這種時候通常比較被動。
+say	[Louis]\nThank you for your hard work.\nOur workers will be grateful to you for keeping them safe.	[路易斯]\n辛苦了。\n工人們會很感謝你保護他們的安全。
+say	I have other volunteers to take care of monsters at the Plaza, the main excavation point.\nYou should rest.	主要挖掘點廣場的魔物，已經有其他志願者在處理了。\n你該休息一下。
+say	Are you concerned about the machines at the main excavation point?\nIt's true that some of them are hypersensitive and aggressive,\nand I agree they are threatening to our work.	你在擔心主要挖掘點的機械嗎？\n確實有些機械過度敏感又具攻擊性，\n我也同意它們對我們的工作是個威脅。
+say	[Louis]\nIf you can take care of them, then I can officially put you on the task,\nso you'll be rewarded accordingly. Rekenber never takes your service for granted.	[路易斯]\n如果你能處理它們，我可以正式把你排進任務，\n讓你得到相應的報酬。雷根貝勒絕不會把你的付出視為理所當然。
+say	[Louis]\nIs that so?\nLet me know if you notice anything peculiar.	[路易斯]\n是嗎？\n如果發現什麼奇怪的地方再告訴我。
+say	[Miyo]\nPlease come in.\nWhere do you hurt?	[美美]\n請進。\n哪裡不舒服呢？
+menu	HP/SP full recovery 5,000 z	HP/SP 完全恢復 5,000 z
+menu	HP/SP half recovery 2,000 z	HP/SP 恢復一半 2,000 z
+say	[Miyo]\n...Look at you and you\ncan't pay for the treatment fee?	[美美]\n……看看你，\n連治療費都付不起嗎？
+say	[Miyo]\nOh, you're exhausted.\nLet me restore {*} energy.\nI'm offering a 10% discount to the official excavators.\nSmile, and you'll feel better.	[美美]\n哎呀，你累壞了。\n讓我幫你恢復{*}體力吧。\n正式考古隊員可以打九折喔。\n笑一個，你會覺得好一點的。
+say	The old archaeologist has his back toward you, working on something.\nYou shouldn't disturb him.	老考古學家背對著你，正專心做著什麼。\n你最好不要打擾他。
+say	[Aures]\nAh, welcome.\nI've been waiting for you.\nFirst things first: you should go register with the Central Command Center.	[奧蘭斯]\n啊，歡迎。\n我一直在等你。\n首先，你要先去中央指揮所登記。
+say	[Aures]\nYour name is already on the list. Just go check in with the center.\nOr you won't have full access to this area.	[奧蘭斯]\n你的名字已經在名單上了，只要去指揮所報到就好。\n不然你沒辦法自由出入這個區域。
+say	[Aures]\nCome back when you're done. I'll introduce you to the other members.\nGo on.	[奧蘭斯]\n辦完再回來，我介紹其他成員給你認識。\n去吧。
+say	[Aures]\nAh, you're back.\nSay hello to our leader, Ian Atnad.	[奧蘭斯]\n啊，你回來了。\n跟我們的隊長利安 亞奈德打個招呼吧。
+say	[Ian Atnad]\n...Rookie.\nI don't have time for rookies. Send them back!	[利安 亞奈德]\n……菜鳥。\n我沒空理菜鳥。把他們送回去！
+say	[Aures]\nYou're doing it again.\nWe're old now. We need help!\nStop being so stubborn.	[奧蘭斯]\n你又來了。\n我們都老了，需要幫手啊！\n別再這麼固執了。
+say	[Ian Atnad]\n...Hey, rookie.\nDid my daughter send you to spy on me?\nTell me!	[利安 亞奈德]\n……喂，菜鳥。\n是我女兒派你來監視我的嗎？\n說！
+menu	I came to help.	我是來幫忙的。
+menu	I don't know what you're talking about.	我不知道你在說什麼。
+say	[Ian Atnad]\nHm? Don't you know who my daughter is?\nWell, we should leave it that way.	[利安 亞奈德]\n嗯？你不知道我女兒是誰？\n哼，那就保持這樣吧。
+say	[Ian Atnad]\nThat means you know who my daughter is.\nDo you really think you can work with me?\nKnowing who I am?	[利安 亞奈德]\n那表示你知道我女兒是誰。\n你真的覺得你能跟我共事嗎？\n知道我是誰還敢來？
+say	[Ian Atnad]\nWell, fine.\nLet's get to work.\nI want to know if you can follow my orders.	[利安 亞奈德]\n哼，算了。\n開始工作吧。\n我要看看你能不能聽我的命令。
+say	[Aures]\nIan, you're helpless.\nWell, welcome to the team, young adventurer.\nSome of the things we're planning are physically challenging, not to mention dangerous.	[奧蘭斯]\n利安，你真是沒救了。\n總之，歡迎加入，年輕的冒險者。\n我們計畫要做的事有些很耗體力，更別說還很危險。
+say	[Ian Atnad]\nEnough. Rookie, come over here.	[利安 亞奈德]\n夠了。菜鳥，過來。
+say	[Aures]\nI'm sorry.\nYou'd better go.\nDon't let him get on your nerves.	[奧蘭斯]\n抱歉了。\n你最好過去吧。\n別讓他惹你心煩。
+say	[Aures]\nThank you for your patience with Ian.\nHe wasn't always like that.\nHe's doing it on purpose.	[奧蘭斯]\n謝謝你對利安這麼有耐心。\n他以前不是這樣的。\n他是故意的。
+say	[Aures]\nIf you're done with him, I can use your help.\nWe have one more member in the team.	[奧蘭斯]\n你跟他談完的話，我這邊需要你幫忙。\n我們隊上還有一位成員。
+say	[Aures]\nHe went to the Plaza to investigate the remains.\nHe's a young fellow named ^4d4dffLloyd^000000.\nI sent Luke with him to keep him safe,	[奧蘭斯]\n他去廣場調查遺跡了。\n是個叫^4d4dff洛伊特^000000的年輕人。\n我讓路克跟著他保護他的安全，
+say	[Aures]\nbut I want to know how much progress Lloyd has made with his investigation.\nCould you go check up on him?\nThank you.	[奧蘭斯]\n不過我想知道洛伊特的調查有多少進展。\n你能去看看他嗎？\n謝謝。
+say	[Aures]\nLloyd must be somewhere in the Verus Central Plaza.\nLook for Luke. He should be near Lloyd.	[奧蘭斯]\n洛伊特應該在貝魯茲中央廣場的某處。\n找找路克，他應該就在洛伊特附近。
+say	[Aures]\nHe's the only young member aside from you.\nThe rest of the members of our team are as old as me, and couldn't make the trip.	[奧蘭斯]\n除了你之外，他是唯一的年輕成員。\n我們隊上其他成員都跟我一樣老，沒辦法跑這一趟。
+say	[Aures]\nPlease take good care of\nLloyd.	[奧蘭斯]\n請好好照顧洛伊特。
+say	[Aures]\nHow's Lloyd doing?\nAh, so you're helping him.	[奧蘭斯]\n洛伊特還好嗎？\n啊，原來你在幫他。
+say	[Aures]\nThank you\nfor your hard work.	[奧蘭斯]\n謝謝你這麼辛苦。
+say	[Ian Atnad]\nThey're here to work for us.\nStop thanking them.\nThey're spoiled as it is.	[利安 亞奈德]\n他們是來替我們工作的。\n別再謝他們了。\n他們已經夠被寵壞了。
+say	[Aures]\nSigh, would you stop?\n*Shaking his head*	[奧蘭斯]\n唉，你可以停了嗎？\n*搖頭*
+say	[Aures]\nAh, you're back.\nHow's Lloyd doing?\nHe wants to camp there.\nWouldn't it be too dangerous? I guess Luke can keep him safe.	[奧蘭斯]\n啊，你回來了。\n洛伊特還好嗎？\n他想在那裡紮營。\n不會太危險嗎？我想路克應該能保護他吧。
+say	[Aures]\nPlease come this way.\nI wrote a report while waiting for you.\nI want you to take it to Commander Louis at the Central Command Center.	[奧蘭斯]\n請往這邊來。\n我在等你的時候寫了一份報告。\n希望你拿去給中央指揮所的路易斯總指揮。
+say	[Aures]\nThis may be a simple errand,\nbut it gives you an opportunity to get acquainted with the Commander.	[奧蘭斯]\n這也許只是個簡單的差事，\n但能讓你有機會跟總指揮混熟。
+say	[Aures]\nWe're old, so we don't care about fame. You're different.\nWinning favor with Rekenber\ncan go a long way.	[奧蘭斯]\n我們老了，不在乎名聲，你就不一樣了。\n得到雷根貝勒的賞識，\n對你會大有幫助。
+say	[Aures]\nPlease take that report to Commander Louis.\nWriting a report every day is a chore, but an important chore nonetheless.	[奧蘭斯]\n請把那份報告交給路易斯總指揮。\n每天寫報告很麻煩，但終究是件重要的麻煩事。
+say	[Aures]\nI've noticed Louis has been watching us. I hope that's a good sign.	[奧蘭斯]\n我注意到路易斯一直在留意我們。希望這是個好兆頭。
+say	[Aures]\nDid you deliver the report?\nGood.\nYou can take a break now.	[奧蘭斯]\n報告送到了嗎？\n很好。\n你現在可以休息一下了。
+say	[Ian Atnad]\nNo, you can't!\nYou've got work to do!\nCome over here, now!	[利安 亞奈德]\n不，不行！\n你還有工作要做！\n現在就給我過來！
+say	[Aures]\nI don't understand him sometimes.\nI feel sorry for you.\nI wish I could help.	[奧蘭斯]\n我有時真搞不懂他。\n真是難為你了。\n我也希望能幫上忙。
+say	[Aures]\nMaybe the other youngsters can give you better advice.\n^4d4dffWhy don't you consult Lloyd or Luke?^000000	[奧蘭斯]\n也許其他年輕人能給你更好的建議。\n^4d4dff何不去問問洛伊特或路克呢？^000000
+say	[Aures]\nSigh, he's as stubborn as a mule.	[奧蘭斯]\n唉，他真是固執得像頭驢。
+say	[Ian Atnad]\nI heard that.	[利安 亞奈德]\n我聽到了。
+say	[Aures]\nThen stop it\nand stop harassing them.\nThe Eden Group won't be happy if it knows about this.	[奧蘭斯]\n那就別鬧了，\n也別再找他們麻煩。\n伊甸園要是知道了，可不會高興的。
+say	[Ian Atnad]\nThe Eden Group? *Snort* Who cares?	[利安 亞奈德]\n伊甸園？*哼* 誰在乎？
+say	[Aures]\nYou're helpless.\nI'm really, really sorry about him.\nYou really should talk to those two.	[奧蘭斯]\n你真是沒救了。\n我真的、真的很抱歉。\n你真的該去跟那兩個人談談。
+say	[Aures]\nSo you've found some clues, eh?\nHm, even I'm excited.	[奧蘭斯]\n所以你找到了一些線索，是吧？\n嗯，連我都興奮起來了。
+say	[Aures]\nYou came back at the right time.\nI've made some progress with my research with the Power Control Devices you brought.	[奧蘭斯]\n你回來得正好。\n我用你帶回來的啟動控制裝置，在研究上有了些進展。
+say	[Aures]\nI just finished writing a report about it\nalong with the energy source that Lloyd is studying.	[奧蘭斯]\n我剛寫完一份關於它的報告，\n連同洛伊特正在研究的能量來源也寫進去了。
+say	[Aures]\nHere's the report.\nPlease ^4d4dffbring it to Louis\nat the Command Center^000000.	[奧蘭斯]\n這是報告。\n請^4d4dff拿去指揮所\n交給路易斯^000000。
+say	[Aures]\nIan is working on Power Control Devices.\nLloyd is working on the power supply for the devices.	[奧蘭斯]\n利安在研究啟動控制裝置，\n洛伊特在研究這些裝置的能量供應。
+say	[Aures]\nWell, that leaves me with the menial task of organizing documents.\nCould you help those two?	[奧蘭斯]\n嗯，剩下整理文件的雜事就落到我頭上了。\n你能去幫幫那兩個人嗎？
+say	[Aures]\nThe quicker we gather research materials, the quicker we can report.	[奧蘭斯]\n研究資料收集得越快，我們就能越快回報。
+say	[Aures]\nDid you deliver the report?\nIt may be a simple errand,\nbut it gives you an opportunity to get acquainted with the Commander.	[奧蘭斯]\n報告送到了嗎？\n這也許只是個簡單的差事，\n但能讓你有機會跟總指揮混熟。
+say	[Aures]\nWe're old, so we don't care about fame. You're different.\nWinning favor with Rekenber can go a long way.	[奧蘭斯]\n我們老了，不在乎名聲，你就不一樣了。\n得到雷根貝勒的賞識，對你會大有幫助。
+say	[Aures]\nSo let's have you submit reports from now on.	[奧蘭斯]\n所以從現在起，就由你來交報告吧。
+say	[Aures]\nIt's time we write another report.\nI'll do it after I'm done studying Power Control Devices.	[奧蘭斯]\n又到了寫報告的時候了。\n等我研究完啟動控制裝置就來寫。
+say	- Cannot progress quest because you have too many items in your possession. -	－身上的物品太多，無法進行任務。－
+say	[Ian Atnad]	[利安 亞奈德]
+say	... that's distracting.	……真是礙事。
+say	What have you been loafing around for?\nWho the hell is this?	你們在那裡摸什麼魚？\n這傢伙到底是誰？
+say	[Aures]\nIan, why are you like this?\nThis young adventurer was dispatched here from the Eden Group.\nHe is here to help us.	[奧蘭斯]\n利安，你怎麼這樣？\n這位年輕冒險者是伊甸園派來的，\n是來幫我們的。
+say	[Ian Atnad]\n..Hm... Rookie.\nI do not need such favors, send them back!	[利安 亞奈德]\n……哼……菜鳥。\n我不需要這種人情，把他們送回去！
+say	[Aures]\nI see he is acting like this again..\nDo you think a bunch of old men can do this task easily?\nStop being so stubborn for a change.	[奧蘭斯]\n看來他又來了……\n你以為一群老頭子做這工作很輕鬆嗎？\n偶爾也別那麼固執好嗎。
+say	[Ian Atnad]\n..Hey, Rookie.\nAre you here to monitor me on my daughter's orders?\nIs that it?	[利安 亞奈德]\n……喂，菜鳥。\n你是奉我女兒的命令來監視我的嗎？\n是不是？
+menu	Just here to help.	只是來幫忙的。
+menu	That is news to me.	這我倒是第一次聽說。
+say	[Ian Atnad]\nHum? You did not hear about my daughter?\nThen I don't need to bring up such idle talk.	[利安 亞奈德]\n嗯？你沒聽說過我女兒的事？\n那我也不必提這些閒話了。
+say	[Ian Atnad]\n...so you know about my relationship with my daughter?\nSo are you trying to stay silent and just do your work?\nYou are trying not to involve yourself?	[利安 亞奈德]\n……所以你知道我跟我女兒的關係？\n所以你打算閉上嘴，只做你的工作？\n打算置身事外是吧？
+say	[Ian Atnad]\nGood.\nThen I will order you to do something you really need right away.\nLet's see how well you can follow my instructions.	[利安 亞奈德]\n很好。\n那我就命令你馬上去做一件真正需要的事。\n看看你多會聽我的指示。
+say	[Aures]\nThis fellow.. He is like this to the end.\nAnyway, since we are here, I am at your service as well.\nI'm afraid the work we want to do is a bit dangerous.	[奧蘭斯]\n這傢伙……真是死性不改。\n總之，既然來了，我也會盡力協助你。\n只是我們想做的工作恐怕有點危險。
+say	[Ian Atnad]\nStop talking nonsense and come here, Rookie.	[利安 亞奈德]\n少說廢話，過來，菜鳥。
+say	[Aures]\nSorry for this.\nLet's us go first.\nI have your back.	[奧蘭斯]\n不好意思。\n我們先過去吧。\n有我挺你。
+say	So, you said you will help us with our work?\nThen let's see how well you do.\nThere is a plaza if you leave this area and go further inside.	所以，你說你要幫我們工作？\n那就看看你做得如何。\n離開這區再往裡面走，有一座廣場。
+say	[Ian Atnad]\nThere will be machines from a highly advanced civilization.\nThere is an essential device to make the machines run.	[利安 亞奈德]\n那裡會有來自高度先進文明的機械。\n有個讓那些機械運轉不可或缺的裝置。
+say	[Ian Atnad]\nFor now, there is something temporarily called the ^4d4dffOperation Control Device^000000 because it is still under investigation.\nInvestigate the machine and collect 20 of the Operation Control Devices.	[利安 亞奈德]\n因為還在調查中，那東西暫時叫做^4d4dff啟動控制裝置^000000。\n去調查那些機械，收集20個啟動控制裝置。
+say	[Ian Atnad]\nI will see how well you work.	[利安 亞奈德]\n我會看看你做得怎麼樣。
+say	20 Power Control Devices.\nShould be no problem for one who is recommended by that supposedly great person, should it?\nHm.	20個啟動控制裝置。\n對那位據說很了不起的人物推薦來的人來說，應該不成問題吧？\n哼。
+say	.. Hm..\nDon't get smug because of this!\nWe will use that for research.\nHand over everything you have.	……哼……\n別因為這樣就得意起來！\n我們要拿去研究。\n把你身上的全部交出來。
+say	[Aures]\nHaha.. This guy is stiff as always.\nIs it that hard to say one word of thanks for a job well done?	[奧蘭斯]\n哈哈……這傢伙還是一樣死板。\n對做得好的人說一聲謝謝有那麼難嗎？
+say	[Ian Atnad]\nAway with you!\nWhy do you keep interfering.	[利安 亞奈德]\n走開啦！\n你幹嘛一直插嘴。
+say	[Aures]\nIt is one of the few joys this old man has, so what can you do.\nI will thank you instead.\nAnyway, thanks for your trouble.	[奧蘭斯]\n這是我這個老頭子少數的樂趣之一，有什麼辦法。\n就由我來代他道謝吧。\n總之，辛苦你了。
+say	[Aures]\nYou will probably focus on this kind of work in the future.\nWe wanted to study these operation devices butwe didn't know how terrifying those machines were.	[奧蘭斯]\n以後你大概會專心做這類工作。\n我們本來想研究這些啟動裝置，卻不知道那些機械有多可怕。
+say	[Aures]\nI will write the report soon so I will ask for you help then as well.	[奧蘭斯]\n我很快就會寫好報告，到時候也要麻煩你幫忙了。
+say	[Ian Atnad]\nYou two are getting along well.\nGo away!	[利安 亞奈德]\n你們兩個倒是處得很好嘛。\n走開！
+say	...I still don't trust you.\nThere's a thing called a contract so I'd like it you just quietly keep working.	……我還是不信任你。\n既然有合約在，我希望你就安安靜靜地繼續工作。
+say	[Ian Atnad]\nYou're expecting a word of thanks to come out of me...	[利安 亞奈德]\n你還期待我開口跟你道謝……
+say	[Aures]\nHey. Leave that stubborn fellow and come here for a minute!	[奧蘭斯]\n喂，別理那個死腦筋，過來一下！
+say	[Ian Atnad]\n...... huh.. what are you doing? Go!	[利安 亞奈德]\n……哼……你在幹什麼？去啊！
+say	....you..\nWhy don't you go find something to work on instead of playing around?	……你這傢伙……\n與其到處閒晃，不如去找點事做吧？
+say	[Ian Atnad]\nI am saying this once more,\nI don't think you are here just to help us.\nI am sure Arquien is up to something.	[利安 亞奈德]\n我再說一次，\n我不認為你只是來幫我們的。\n艾昆妮一定在打什麼主意。
+say	[Ian Atnad]\n.....hm.\nQuickly come back to me after you are done with what you are doing.	[利安 亞奈德]\n……哼。\n你手邊的事做完了就馬上回來找我。
+say	Are you coming back from sending the report?\nGood timing.\nBring me something to snack on.	你送完報告回來了？\n來得正好。\n給我弄點吃的來。
+say	[Ian Atnad]\nNot the rations supplies here.. what is that?\nFind some delicacy to stimulate my appetite since it's hot and stuffy.	[利安 亞奈德]\n不要這裡的配給品……那是什麼東西？\n這裡又熱又悶，去找點能刺激我食慾的美食來。
+say	[Aures]\nHey buddy. What kind of delicacy are you looking for here?\nJust take what Louis brought.	[奧蘭斯]\n喂，老兄。你想在這種地方找什麼美食啊？\n路易斯送來什麼就吃什麼吧。
+say	[Ian Atnad]\nAh, you stay out of this.\nThis is for the rookie to handle by themself.\nFind me a ^4d4dffdelicacy that is simple to eat yet juicy and refreshing and has a neat finish^000000!	[利安 亞奈德]\n啊，你別插手。\n這是菜鳥自己要處理的事。\n給我找一樣^4d4dff吃起來簡單，又多汁清爽、尾韻乾淨^000000的美食來！
+say	[Ian Atnad]\nIf you find what I want then I will listen to one wish of yours.\nAre you not here in hopes of getting something?	[利安 亞奈德]\n如果你找到我想要的東西，我就聽你一個願望。\n你不就是想得到些什麼才來的嗎？
+say	In order to ask Ian Atnad about the ^4d4dffLast Exploration^000000\nit seems a ^4d4dffdelicacy that is simple to eat yet juicy and refreshing and has a neat finish^000000 has to be found.	為了向利安 亞奈德打聽^4d4dff最後的勘查^000000，\n似乎得找到一樣^4d4dff吃起來簡單，又多汁清爽、尾韻乾淨^000000的美食。
+say	Are you going to make me repeat myself?\nFind me a ^4d4dffdelicacy that is simple to eat yet juicy and refreshing and has a neat finish^000000\nand I will grant you what you want.	要我再說一遍嗎？\n給我找一樣^4d4dff吃起來簡單，又多汁清爽、尾韻乾淨^000000的美食來，\n我就答應你想要的。
+say	[Ian Atnad]\nIf it's hard for you find it with that dimwitted head of yours then try to ask others at least!\nSomething that will suit my taste.	[利安 亞奈德]\n如果你那顆笨腦袋找不到，至少也去問問別人吧！\n要合我胃口的東西。
+say	..Hm.\nGiving up?\nAre you really?\nI didn't see you as someone who would give up so easily..?	……哼。\n要放棄了？\n真的嗎？\n我還以為你不是會這麼輕易放棄的人……？
+say	[Ian Atnad]\nIf what I requested is that difficult I will take it back.\nHowever, you must leave this excavation team.	[利安 亞奈德]\n如果我要的東西真那麼難找，我可以收回。\n不過，你得離開這支考古隊。
+say	I must find the lost Beef Toast somewhere.	我得去某個地方找到那份遺失的雙層牛肉堡。
+say	Hm.. is this it?\n......Can I indeed eat this conveniently during work without separate silverware.\n..Smells of freshly cooked meat.	嗯……就是這個？\n……這東西真的能在工作中不用餐具就方便地吃嗎？\n……有剛烤好的肉香味。
+say	Ian wipes his hands and slowly starts to eat the Beef Toast.	利安擦了擦手，慢慢地開始吃起雙層牛肉堡。
+say	[Ian Atnad]\nUm...\n.....!\nThis... this flavor!\nPacked with the juiciness of finely ground beef!\nI can taste the flavor of direct fire..!	[利安 亞奈德]\n嗯……\n……！\n這……這個味道！\n滿滿都是細絞牛肉的肉汁！\n吃得出直火燒烤的風味……！
+say	[Ian Atnad]\nExotic fruit and vegetables reel in the subtle greasiness of the oil!\n...!	[利安 亞奈德]\n異國的水果和蔬菜，壓住了油脂淡淡的油膩感！\n……！
+menu	Try the leaves that are wrapped around the outside.	試試包在外面的葉子。
+say	[Ian Atnad]\nIndeed.. this can be consumed as well.\nRich juiciness and fresh salad.. sweet fruit..\nA fresh finishing flavor to wrap all of it up..!	[利安 亞奈德]\n原來……這個也能吃啊。\n豐富的肉汁、新鮮的沙拉……甜美的水果……\n還有一股清爽的尾韻把這一切包起來……！
+say	[Ian Atnad]\n...Kid..\nNot bad.\nYou have satisfied all the conditions I have laid out.	[利安 亞奈德]\n……小子……\n還不賴。\n你滿足了我提出的所有條件。
+say	[Ian Atnad]\nI have no choice.\nAlright. I predicted there was something you wanted.\nA promise is a promise. What do you want from me?	[利安 亞奈德]\n我沒得選了。\n好吧。我早料到你有想要的東西。\n說話算話。你想從我這裡得到什麼？
+menu	To know about the Last Exploration	想知道最後的勘查
+say	[Ian Atnad]\n... so that was it.\nI see....\nTo talk about that..give me some time to think.\n....	[利安 亞奈德]\n……原來是這個啊。\n這樣啊……\n要談那件事……給我點時間想想。\n……
+say	[Ian Atnad]\nI need time to organize it as well.\n.......\nCome back later.\nPlease.	[利安 亞奈德]\n我也需要時間整理一下。\n……\n晚點再來吧。\n拜託了。
+say	Have you arrived?\nHave you adjusted to the excavation site?\nSo what is it this time.	你來了？\n習慣挖掘現場了嗎？\n這次又是什麼事？
+menu	About the excavation project	關於挖掘計畫
+say	It's good that you're here.\nThe access permit for the Laboratories and Research facilities dropped apparently.\nSo we plan to expand the investigation area..	你來得正好。\n實驗洞和研究洞的通行許可好像下來了。\n所以我們打算擴大調查範圍……
+menu	What about the Last Exploration!	那最後的勘查呢！
+say	[Ian Atnad]\n..the Last Exploration, it wasn't much.\nThe exploration site was Juperos.\nThere were various goals but..	[利安 亞奈德]\n……最後的勘查，其實沒什麼。\n探索地點是優配擂斯。\n目標有很多個，不過……
+say	[Ian Atnad]\nI know well that it was a major turning point for my life.\nI feel like there is fog in my head.\nAnd I think I will find another turning point here.	[利安 亞奈德]\n我很清楚那是我人生的一大轉折點。\n我覺得腦袋裡像是罩著一層霧。\n而且我覺得在這裡會找到另一個轉折點。
+say	[Ian Atnad]\nIt is just a feeling though.\nI don't think the place I've been looking for and this place are related.	[利安 亞奈德]\n不過這只是種感覺。\n我不認為我一直在找的地方跟這裡有關。
+say	[Ian Atnad]\nSo won't you help me for the time being?\n....	[利安 亞奈德]\n所以，你暫時先幫幫我好嗎？\n……
+menu	I have no choice.	我沒得選了。
+say	[Ian Atnad]\nYes, this is the last task.\nArquien has to know, too.\nWe will start soon so come back when you're ready.	[利安 亞奈德]\n對，這是最後的任務。\n艾昆妮也得知道才行。\n我們很快就要開始，準備好了就回來。
+say	The position of our excavation team has improved quite a bit due to your actions.\nThanks to you we received permission to explore closed areas.	多虧你的行動，我們考古隊的地位提升了不少。\n託你的福，我們拿到了探索封鎖區域的許可。
+say	[Ian Atnad]\nSo we are trying to expand the investigating area.\nBut it seems there was a reason it was shut down.	[利安 亞奈德]\n所以我們想擴大調查範圍。\n不過那裡被封鎖似乎是有原因的。
+say	[Ian Atnad]\nIt seems there are a lot of machines in that area that react sensitively to organisms.\nFurthermore there was a veil of peculiar energy..	[利安 亞奈德]\n那一帶好像有很多對生物反應很敏感的機械。\n而且還有一層奇特的能量帷幕……
+say	[Ian Atnad]\nCheck out the Research facilities area first.\nLet me know if there is anything peculiar.	[利安 亞奈德]\n先去研究洞那一帶看看。\n有什麼奇怪的地方就告訴我。
+say	They say the Research facilities area is connected to the road going up from the right side of the plaza.\nWell, if you get up there the corporate bastards will be there restricting access.	聽說研究洞那一帶跟廣場右側往上走的路相連。\n反正你上去之後，那些公司的混帳會在那裡管制出入。
+say	[Ian Atnad]\nIf you find something worth risking danger for come back right away and tell me!	[利安 亞奈德]\n如果找到值得冒險的東西，馬上回來告訴我！
+say	[Ian Atnad]\nLet's look around as well instead of just working.\nThese kind of opportunities are rare.	[利安 亞奈德]\n別光是工作，我們也四處看看吧。\n這種機會可不多。
+say	You're finally here.\nSo, did you get any results?	你總算來了。\n怎麼樣，有成果嗎？
+say	[Ian Atnad]\nHm...? Wh..what. What is that in your hand?!\nHow...can this be.\nI didn't imagine I would see this here...?	[利安 亞奈德]\n嗯……？什……什麼？你手上拿的那是什麼？！\n怎麼……會這樣。\n我沒想到會在這裡看到這個……？
+say	[Aures]\nHuh? What is it?\nIt looks like your eyes are going to pop out.\nLet me share in the surprise.	[奧蘭斯]\n咦？是什麼？\n你的眼珠子都快掉出來了。\n也讓我一起驚訝一下嘛。
+say	[Ian Atnad]\nThis..this is.\nIs a Memory Record.. Didn't you talk about this to me once?	[利安 亞奈德]\n這……這是。\n記憶音盤……你不是跟我提過一次嗎？
+say	[Ian Atnad]\nMy great-grandparents had something that looked like this...\nIt is a type of recording medium that records voices and sounds.	[利安 亞奈德]\n我曾祖父母有個長得很像這個的東西……\n那是一種能錄下人聲和聲音的記錄媒介。
+say	[Aures]\nOoh... Is it magic?\nI know a bit of picture magic that can preserve images seen by the eye..\nIs it something similar?	[奧蘭斯]\n喔……是魔法嗎？\n我懂一點能保存眼睛所見影像的影像魔法……\n是類似的東西嗎？
+say	[Ian Atnad]\nNo. This is not an application of magic.\nThis is purely a product of science. I've seen my great-grandparents use this to listen to songs or record voices.	[利安 亞奈德]\n不。這不是魔法的應用。\n這純粹是科學的產物。我看過曾祖父母用它來聽歌或錄音。
+say	[Ian Atnad]\nIn my youth I thought it was merely a toy-like invention of my great-grandparents....\nNow I wonder why they did not announce that technology.	[利安 亞奈德]\n年輕時我以為那只是曾祖父母做的玩具般的發明……\n現在我才在想，他們為什麼沒有公開那項技術。
+say	[Ian Atnad]\nIt is a memory when I was very young but it looks just like this.\n..can we know the contents of the Memory Record with that.	[利安 亞奈德]\n那是我很小時候的記憶，但看起來跟這個一模一樣。\n……用那個或許就能知道記憶音盤的內容。
+say	[Ian Atnad]\nI need that! I see!\nThat..\n...Ah....	[利安 亞奈德]\n我需要那個！原來如此！\n那個……\n……啊……
+say	[Aures]\nHey, there. Are you okay?\nIsn't the device that can decipher it in your house?	[奧蘭斯]\n喂，你沒事吧？\n能解讀這東西的裝置，不就在你家嗎？
+say	[Aures]\nYou.. ah...\nI see. Ahahahahaha..\nThis guy. You don't know where your house is?\nAhahahahaha!	[奧蘭斯]\n你……啊……\n原來如此。啊哈哈哈哈哈……\n這傢伙。你連自己家在哪都不知道？\n啊哈哈哈哈哈！
+say	[Ian Atnad]\n.... Didn't you say Arquien disposed of the house..?\nWe can easily figure it out if only we had the record player.	[利安 亞奈德]\n……你不是說艾昆妮把房子處理掉了嗎……？\n只要有唱機，我們很快就能搞清楚了。
+menu	..What? Why are you looking at me?	……什麼？幹嘛看我？
+say	[Ian Atnad]\nYou're that child's informant!\nSo go there and bring back the ^4d4dffrecord player^000000.	[利安 亞奈德]\n你是那孩子的眼線吧！\n那就去那邊把^4d4dff唱機^000000帶回來。
+say	[Aures]\nI see. The one who can easily talk to her right now is you.\nIf it's okay we would like to ask you to do so.	[奧蘭斯]\n原來如此。現在能輕鬆跟她說上話的人就是你。\n可以的話，想拜託你跑一趟。
+say	Find that child Arquien, and bring back the record player.\nShe must give me at least that much.	去找艾昆妮那孩子，把唱機帶回來。\n至少這點東西她總該給我吧。
+say	I cannot tell what that child is up to.\nIf she has a problem with me tell her to come and say it to me directly!	我搞不懂那孩子在想什麼。\n如果她對我有意見，叫她自己來跟我說！
+say	[Ian Atnad]\n...Why in the world is she not going to give it!\nThen are you going to go and listen to it every time?	[利安 亞奈德]\n……她到底為什麼不肯給！\n難道你要每次都跑去那邊聽嗎？
+say	[Aures]\nWell, that's not bad either.	[奧蘭斯]\n嗯，那樣也不壞啊。
+say	[Ian Atnad]\nYeah, not bad.\nNot!\nAnyway.. Since it turned out like this you make sure to bring it. Okay?	[利安 亞奈德]\n是啊，不壞。\n才怪！\n總之……既然變成這樣，你一定要把它帶回來。知道嗎？
+say	Did you see some results this time?	這次有看到什麼成果嗎？
+menu	Tell him the contents of the Memory Record.	告訴他記憶音盤的內容。
+say	[Ian Atnad]\n...Any chance you misheard it?\nWhy is Atnad mentioned there?	[利安 亞奈德]\n……你該不會聽錯了吧？\n為什麼裡面會提到亞奈德？
+say	[Aures]\nYou never know.\nSince you had the record thing in your house, could it be you are a descendant of this city?	[奧蘭斯]\n很難說喔。\n既然你家有那個唱片的東西，你會不會是這座城市的後代？
+say	[Ian Atnad]\nI am... a descendant of this city..Verus?\nThen why has this place been uncovered now?\nShouldn't we have known of this place much sooner?	[利安 亞奈德]\n我是……這座城市……貝魯茲的後代？\n那為什麼這裡到現在才被發現？\n我們不是應該更早就知道這個地方嗎？
+say	[Ian Atnad]\nNo no. It was strange.\nThat's why Juperos.. That's why Juperos wasn't unfamiliar to me so I latched on.	[利安 亞奈德]\n不不。這太奇怪了。\n所以優配擂斯……所以我才對優配擂斯不覺得陌生，才會一頭栽進去。
+say	[Ian Atnad]\nIf my ancestors are of this city.. why did they keep it a secret?	[利安 亞奈德]\n如果我的祖先是這座城市的人……他們為什麼要保密？
+menu	That we don't know.	這我們也不知道。
+say	[Ian Atnad]\nYes.. yes. Of course we do not know.\nIt seems we will have to find more of those Memory Records to know more.	[利安 亞奈德]\n是啊……是啊。我們當然不知道。\n看來得找到更多記憶音盤，才能知道更多。
+say	[Ian Atnad]\nI am sorry, but.. you went to the Research facilities, right?\nDo you know of the enormous underground facility discovered near the laboratories?	[利安 亞奈德]\n不好意思……你去過研究洞了吧？\n你知道實驗洞附近發現了一座巨大的地下設施嗎？
+say	[Ian Atnad]\nFirst time hearing of it?\n.. It seems things like Memory Records are being found in that underground facility as well.	[利安 亞奈德]\n第一次聽說？\n……那座地下設施裡好像也找得到記憶音盤之類的東西。
+say	[Ian Atnad]\nLet's take the initiative before the others start to get interested.\nThe others can't decipher the messages anyway.	[利安 亞奈德]\n趁其他人開始感興趣之前，我們先搶先一步吧。\n反正其他人也解讀不了那些訊息。
+say	[Ian Atnad]\nAnd, if we gather enough Memory Records.....\nGo to Arquien and find out the... ugh... contents.\nDo you understand?	[利安 亞奈德]\n然後，如果收集到足夠的記憶音盤……\n就去找艾昆妮，查出……唉……內容。\n懂了嗎？
+say	You will find the restricted area if you go to the connected path North-west of the plaza area.\nWe have an excavation permit so you can enter.	從廣場西北邊相連的路走過去，就會找到管制區域。\n我們有挖掘許可，所以你可以進去。
+say	[Ian Atnad]\nBut I hear there are strange robots that are acting aggressively so be careful.	[利安 亞奈德]\n不過聽說那裡有攻擊性很強的奇怪機器人，要小心。
+say	[Ian Atnad]\nCome back after you find the entry path to the underground facility there.\nRemember ^4d4dffcollecting Memory Records from the laboratories is the goal^000000.	[利安 亞奈德]\n找到通往那裡地下設施的入口後再回來。\n記住，^4d4dff目標是從實驗洞收集記憶音盤^000000。
+say	[Ian Atnad]\nAt least five? We need five to decipher it right?\nCollect them and go to Arquien.	[利安 亞奈德]\n至少要五個？要解讀需要五個對吧？\n收集好就去找艾昆妮。
+say	This time too!\nWhy.. why is that child acting like this!	這次也是！\n為什麼……那孩子為什麼要這樣！
+say	[Ian Atnad]\nWhat? She wants to participate in this project too?\nShe will regularly decipher the Memory Records and send the results..?	[利安 亞奈德]\n什麼？她也想參加這個計畫？\n她會定期解讀記憶音盤，再把結果送過來……？
+say	[Ian Atnad]\n...Why is she doing this. And so suddenly..?	[利安 亞奈德]\n……她為什麼要這麼做。而且這麼突然……？
+say	[Aures]\nIt seems she's become aware of something as well.\nIs this not a good thing?\nFather and daughter can get along and figure out their ancestors' past.	[奧蘭斯]\n看來她也察覺到什麼了。\n這不是件好事嗎？\n父女倆可以和好，一起查清祖先的過去。
+say	[Ian Atnad]\n...Is it?. Is there no other way?\nAnyway, you go and see the results.\nYou have to check if Arquien is doing it correctly.	[利安 亞奈德]\n……是嗎？沒有其他辦法了嗎？\n總之，你去看看結果。\n你得確認艾昆妮有沒有好好做。
+say	[Aures]\nWe need somebody to collect the Memory Records as well?\nAhahahahaha	[奧蘭斯]\n我們也需要有人去收集記憶音盤吧？\n啊哈哈哈哈哈
+say	[Ian Atnad]\nWell, that's not untrue...\nAnyway go along.	[利安 亞奈德]\n嗯，這倒也沒錯……\n總之你去吧。
+say	Have you arrived?\nIn fact I have been waiting.	你來了？\n其實我一直在等你。
+menu	Is there something wrong?	有什麼問題嗎？
+say	[Ian Atnad]\nSomething wrong? Something is wrong.\nSomething is very wrong.	[利安 亞奈德]\n有什麼問題？當然有問題。\n問題可大了。
+say	[Rekenber Chief Secretary]\nHello?\nI am the Chief Secretary of Rekenber's Secretariat, W.H.\nI have been waiting.	[雷根貝勒 主任秘書]\n您好？\n我是雷根貝勒秘書室的主任秘書，W.H.。\n我一直在等各位。
+menu	Chairman Rekenber's secretary?	雷根貝勒會長的秘書？
+say	[Rekenber Chief Secretary]\nThat is right.\nI serve Chairman Rekenber.	[雷根貝勒 主任秘書]\n沒錯。\n我是侍奉雷根貝勒會長的人。
+say	[Ian Atnad]\nSo, what's the mighty Chairman's secretary doing in a place like this?\nI thought there were reports on the excavation being separately sent?	[利安 亞奈德]\n那麼，了不起的會長大人的秘書跑來這種地方做什麼？\n挖掘的報告不是另外送過去了嗎？
+say	[Rekenber Chief Secretary]\nThe chairman wants to meet all of you.\nCome and visit the headquarters in Rihrtarzen anytime.	[雷根貝勒 主任秘書]\n會長想見各位一面。\n請隨時到里希塔樂鎮的總部來訪。
+say	[Rekenber Chief Secretary]\nIt would be better if you could visit as soon as possible..\nWe request the Memory Record content be left undisclosed for the time being.	[雷根貝勒 主任秘書]\n能盡快來訪的話更好……\n另外，記憶音盤的內容請暫時不要公開。
+say	[Ian Atnad]\nWhy is that?\nWhy should we do that?	[利安 亞奈德]\n為什麼？\n我們為什麼要這麼做？
+say	[Rekenber Chief Secretary]\nHm.. I think I know what you are going to say but...\nLet's just say the time is not right yet.	[雷根貝勒 主任秘書]\n嗯……我大概知道您想說什麼，不過……\n就當作現在時機還不對吧。
+say	[Rekenber Chief Secretary]\nWe invited you to discuss the details of that issue as well.\nSo it would better to visit soon, would it not?\nWe will be waiting.	[雷根貝勒 主任秘書]\n我們邀請各位，也是為了詳談這件事。\n所以盡早來訪比較好，不是嗎？\n我們會恭候大駕。
+say	[Aures]\nWhat..is.. going on here..\nHey Ian, did you get on the wrong side of the corporation?	[奧蘭斯]\n這……是……怎麼回事……\n喂，利安，你是不是得罪了那家公司？
+say	[Ian Atnad]\nI don't know!\nWe should go anyway since they told us to.\nHey you.	[利安 亞奈德]\n我哪知道！\n反正人家叫我們去，我們就去吧。\n喂，你。
+say	[Ian Atnad]\nYes. You.\nThey say you have to accompany us.\nLet's meet at the Rekenber Corporation Headquarters.\nIt's better to take care of things like this at once.	[利安 亞奈德]\n對，就是你。\n他們說你也得一起去。\n我們在雷根貝勒公司總部會合吧。\n這種事最好一次解決。
+say	I will leave deciphering the Memory Records up to you and Arquien for the time being.\nSince you say you won't ask about the Last Exploration any more..\nWhat is it today?	解讀記憶音盤的事，暫時就交給你和艾昆妮了。\n既然你說不會再問最後的勘查的事……\n今天又有什麼事？
+menu	About the Memory Records	關於記憶音盤
+say	If I think about it this kind of structure isn't bad either.\nThe content recorded in the Memory Records is what is important.	想想看，這種分工也不壞。\n重要的是記憶音盤裡記錄的內容。
+say	[Ian Atnad]\nSince I am getting results without moving a finger..\n......Good.. I will think positively. Yeah.	[利安 亞奈德]\n反正我一根手指都不用動就有成果……\n……好吧……我就往好處想。嗯。
+say	I cannot figure out what Arquien is thinking.\nIt would be so much better for me to bring back the Record player.	我搞不懂艾昆妮在想什麼。\n要是我能把唱機帶回來就好多了。
+say	[Ian Atnad]\nIt's odd she's like this now when she used to hate even dreaming of working.	[利安 亞奈德]\n她以前連作夢都討厭工作，現在卻變成這樣，真奇怪。
+say	[Ian Atnad]\n...Is that so? Is there no other way?\nAnyway, it seems we need your help.\nYou have to check if Arquien is doing it correctly.	[利安 亞奈德]\n……是嗎？沒有其他辦法了嗎？\n總之，看來需要你幫忙。\n你得確認艾昆妮有沒有好好做。
+say	[Ian Atnad]\nWell, that's not untrue...\n^4d4dffWork with Arquien for the time being.^000000	[利安 亞奈德]\n嗯，這倒也沒錯……\n^4d4dff暫時就跟艾昆妮合作吧。^000000
+say	What are you doing? Hurry up.\n^4d4dffRekenber Headquarters is in Lighthalzen^000000.\nYou go on ahead. Let's meet there.	你在幹什麼？快點。\n^4d4dff雷根貝勒總部在里希塔樂鎮^000000。\n你先過去，我們在那裡會合。
+say	You can never know what will happen.\nI guess I should be happy with exclusive rights to the Memory Records.\nWhat is it today?	世事難料啊。\n能拿到記憶音盤的獨家權利，我想我該滿足了。\n今天又有什麼事？
+say	[Ian Atnad]\nThe excavation project?\n.. do you mean the Power Control Device?	[利安 亞奈德]\n挖掘計畫？\n……你是說啟動控制裝置嗎？
+say	Are you talking about today's work?\nIt may be obvious but it is to look for Power Control Devices.\n...\n..You don't have to do it if you don't want to.	你是說今天的工作嗎？\n說了也是廢話，就是找啟動控制裝置。\n……\n……不想做的話可以不用做。
+menu	I will look for Power Control Devices.	我去找啟動控制裝置。
+menu	It is too hard.	太難了。
+say	[Ian Atnad]\nYou? You definitely said you will find them yourself?\nI have no reason to reject this offer.\nSince you said you will do it yourself.	[利安 亞奈德]\n你？你剛剛確實說你要自己去找吧？\n我沒理由拒絕這個提議。\n畢竟是你自己說要做的。
+say	[Ian Atnad]\nCollect 20 Power Control Devices this time as well.\nIf we can unravel the secret of Power Control Devices...\nWe should be able to fix the broken ones and use them ourselves, right?\nIt will be fun.	[利安 亞奈德]\n這次也收集20個啟動控制裝置。\n要是能解開啟動控制裝置的祕密……\n我們應該就能修好壞掉的，自己拿來用了，對吧？\n一定會很有趣。
+say	[Ian Atnad]\n... And.. I feel like I've seen it.. feels like I will know it.\nLike I will remember. If I research and research until it is stuck in my brain I am sure something will come of it.	[利安 亞奈德]\n……而且……我總覺得見過它……好像會知道些什麼。\n好像會想起來。只要研究到它刻進我腦子裡為止，我相信一定會有收穫。
+say	[Ian Atnad]\nIf you aren't here to work then go away.\nYou're distracting me.	[利安 亞奈德]\n不是來工作的就走開。\n你讓我分心了。
+say	It's always the same.\nIt's ^4d4dff20 Power Control Devices^000000.\nSince we're already here, I want to do this right so try not to mess up.	還是老樣子。\n就是^4d4dff20個啟動控制裝置^000000。\n既然都來了，我想把事情做好，你可別搞砸了。
+say	You got it right again.\n....\nWhat are you looking at?\nDrop what you brought and leave.	你又做對了。\n……\n看什麼看？\n把東西放下就走吧。
+say	[Ian Atnad]\n......This time I will use it well without breaking it.\nLet's slowly get into restoration as well.	[利安 亞奈德]\n……這次我會好好使用，不會弄壞。\n也慢慢開始著手修復吧。
+say	We are researching it now.\nIt's possible we will render it useless from the experiments.\nAnyway I am busy now so leave me alone.	我們現在正在研究。\n說不定做完實驗它就報廢了。\n總之我現在很忙，別煩我。
+say	The Power Control Devices we recovered in the past are all broken.\nThey couldn't withstand all the experiments.\nJust like the ones now.	我們以前回收的啟動控制裝置全都壞了。\n它們撐不住那麼多實驗。\n就跟現在這些一樣。
+say	[Ian Atnad]\nArquien is like that too.\n......Because she couldn't withstand it... ..\n...Hoo..	[利安 亞奈德]\n艾昆妮也是那樣。\n……因為她撐不住……\n……呼……
+say	[Wandering Bard]\nThis is very dangerous,\nIt is best to leave here,\nThe front is about to face\nthe danger of extreme death.	[浪跡吟遊詩人]\n此地危機四伏，\n最好快快離去，\n前方即將面臨\n致命的險境。
+say	[Wandering Bard]	[浪跡吟遊詩人]
+say	I've told you\neverything I wanted to tell you.\nI hope we'll meet again someplace else.	我想告訴你的，\n都已經說完了。\n願我們在他方再相逢。
+say	[Wandering Bard]\nUntil then,\nstay safe.\nI'm leaving for someplace else\nin search of new stories to tell.\nYou'll be on your way, I'll be on my.	[浪跡吟遊詩人]\n在那之前，\n請多保重。\n我將前往他方，\n尋找新的故事傳唱。\n你走你的路，我走我的路。
+say	I don't have a story to tell you at this moment.\nI'm trying to rest my mind.\nWhy don't you go\nrest for a while?	此刻我沒有故事能說給你聽。\n我正在讓心靈休息。\n你何不也去\n休息一會兒呢？
+say	Adventurer,\nwhat story\ndid you bring me?	冒險者啊，\n你為我帶來了\n什麼樣的故事？
+say	^ff0000You have not yet met the requirements to complete the quest.^000000	^ff0000你尚未達成完成任務的條件。^000000
+menu	Return the quest.	放棄任務。
+say	[Wandering Bard]\nPlease be safe.	[浪跡吟遊詩人]\n請多保重。
+say	[Wandering Bard]\nMaybe you're not ready\nfor that task just yet.	[浪跡吟遊詩人]\n也許你還沒準備好\n接下那份任務。
+say	[Wandering Bard]\nCome back later,\nand I'll have a new story ready for you.\nBye for now.	[浪跡吟遊詩人]\n晚點再來吧，\n我會準備好新的故事等你。\n暫且道別了。
+say	- Tell your story. -	－說出你的故事。－
+say	Maybe there's\nmore to it than that,\nbut we wouldn't know\nbecause it's too late.	或許其中\n另有隱情，\n但已經太遲，\n我們無從得知了。
+say	[Wandering Bard]\nYour story dampens my mood,\nand I wasn't in a good mood to begin with.\nWell, at least I'm glad to see you back in one piece.	[浪跡吟遊詩人]\n你的故事讓我心情低落，\n雖然我本來心情就不好。\n不過，至少很高興看到你平安歸來。
+say	Schwarzwald seems to be\nsplit into\nvarious political factions.\nPolitical intrigues don't mean much\nto wandering artists like me.	秀發茲發德似乎\n分裂成\n許多政治派系。\n對我這種浪跡四方的藝人來說，\n政治陰謀沒什麼意義。
+say	[Wandering Bard]\nI'm proud of you, though:\nyou've become acquainted with the president\nand carried out a secret mission for him.\nAnd I'm also glad to see you back in one piece.	[浪跡吟遊詩人]\n不過我以你為榮：\n你結識了總統，\n還替他完成了祕密任務。\n我也很高興看到你平安歸來。
+say	Scholars are such a strange kind.\nI can't fathom what joy they'd feel\nin studying such a thing.	學者真是奇怪的一群人。\n我實在想不通，\n研究那種東西能有什麼樂趣。
+say	[Wandering Bard]\nOf course, to some people\nmy search for new stories\nsounds meaningless.\nI don't care, so long as I have\ncurious adventurers like you with whom to pass the time.	[浪跡吟遊詩人]\n當然，對某些人來說，\n我尋找新故事這件事\n聽起來也毫無意義。\n我不在乎，只要有\n像你這樣好奇的冒險者陪我打發時間就好。
+say	[Wandering Bard]\nWelcome back.\nI really enjoyed this story of yours.	[浪跡吟遊詩人]\n歡迎回來。\n我真的很喜歡你這個故事。
+say	Only the gods know\nwho's right\nand who's wrong.\nI believe that applies to those scientists as well.	誰對誰錯，\n只有眾神\n才知道。\n我相信那些科學家也是一樣。
+say	[Wandering Bard]\nIf you ask me,\nI can't say which side is right or wrong.\nCan you?	[浪跡吟遊詩人]\n要我說的話，\n我也說不出哪一方是對是錯。\n你說得出來嗎？
+say	The advancement of technology doesn't always mean\nthe destruction of the old.\nTechnology cannot advance by itself.\nNeither can medical science\nand life research.	科技的進步，不一定意味著\n舊事物的毀滅。\n科技無法獨自進步，\n醫學\n和生命研究也是。
+say	[Wandering Bard]\nUm,\nat least that's what I've heard.\n...Just forget I said that.	[浪跡吟遊詩人]\n呃，\n至少我是這麼聽說的。\n……剛才那句就當我沒說吧。
+say	[Wandering Bard]\nThe general populace\nonly likes to hear about happy endings,\nso let's focus on\nthe positive aspects of the story,	[浪跡吟遊詩人]\n一般大眾\n只喜歡聽圓滿的結局，\n所以我們就著重在\n故事中光明的一面吧，
+say	[Wandering Bard]\nWelcome back.\ninstead of\nthe dark,\ndepressing ones.	[浪跡吟遊詩人]\n歡迎回來。\n而不是那些\n黑暗、\n令人沮喪的部分。
+say	I'm not sure if the same thing\nwon't happen\nin this excavation site\nbecause even I can sense a dangerous shadow looming over it.	我不確定同樣的事\n會不會\n在這個挖掘現場重演，\n因為連我都感覺得到一道危險的陰影籠罩著這裡。
+say	[Wandering Bard]\nAnd about the last person you've met,\num...	[浪跡吟遊詩人]\n至於你最後遇到的那個人，\n呃……
+say	[Wandering Bard]\nNever mind. I shouldn't even have said that.	[浪跡吟遊詩人]\n算了。我根本不該提起的。
+say	[Wandering Bard]\nWe can only watch\nthe factions conspire against each other\nand hope for\nthe best.\nAs a bard, my duty is simply to spread the word to the public.	[浪跡吟遊詩人]\n我們只能看著\n各個派系互相算計，\n並祈求\n最好的結果。\n身為吟遊詩人，我的職責只是把消息傳給大眾。
+say	[Wandering Bard]\nI'm glad to see you back in one piece.\nAnd thank you\nfor such a valuable story.	[浪跡吟遊詩人]\n很高興看到你平安歸來。\n也謝謝你\n帶來這麼珍貴的故事。
+say	Sigh, I hate to say this,\nbut this will have to be the last time\nwe share stories with each other.\nThank you for telling me all those interesting tales.	唉，我實在不想這麼說，\n但這恐怕是我們\n最後一次互相分享故事了。\n謝謝你告訴我那些有趣的故事。
+say	[Wandering Bard]\nPlease take this.\nI hope\nit'll be useful for you.\nI hope we'll meet again someplace else.	[浪跡吟遊詩人]\n請收下這個。\n希望\n對你有用。\n願我們在他方再相逢。
+say	[Wandering Bard]\nI have to leave\nin search of new stories.\nYou'll be on your way, I'll be on my.\nBe safe.	[浪跡吟遊詩人]\n我得離開，\n去尋找新的故事了。\n你走你的路，我走我的路。\n多保重。
+say	Please give me some time.\nI want to make a new song\nbased on the story you've just told me.	請給我一點時間。\n我想根據你剛才說的故事\n寫一首新歌。
+say	[Wandering Bard]\nYou should rest and regroup in the meantime.	[浪跡吟遊詩人]\n這段時間你也該休息一下，重整旗鼓。
+say	Listen to my story.	聽聽我的故事吧。
+say	In the Republic of Schwarzwald,\nwhere science prevails over magic,\na giant corporation of men	在科學凌駕魔法的\n秀發茲發德共和國，\n有一家由人類組成的巨大企業，
+say	[Wandering Bard]\nis rumored to conduct research\nwhose purpose is noble and questionable at the same time.\nDo you know\nwhat's going on behind the closed doors of the corporation?	[浪跡吟遊詩人]\n傳聞他們正在進行某種研究，\n目的既崇高又令人存疑。\n你知道在那家企業\n緊閉的門後發生了什麼事嗎？
+say	[Wandering Bard]\nYou should\nlook further into what that corporation is doing.\nPlease be careful.	[浪跡吟遊詩人]\n你應該\n深入調查那家企業在做什麼。\n請務必小心。
+say	Do you know the president of\nthe Republic of Schwarzwald?\nUsually, commoners like you and me\ncould never dream of meeting such a prominent figure,	你知道\n秀發茲發德共和國的總統嗎？\n通常像你我這樣的平民，\n連作夢都見不到那樣的大人物，
+say	[Wandering Bard]\nbut rumor has it you can\nif you can find his contact in Lighthalzen.\nNot only can you meet the president,\nbut you can unlock some new adventure.	[浪跡吟遊詩人]\n但傳聞只要你能在里希塔樂鎮\n找到他的聯絡人，就能見到他。\n不只能見到總統，\n還能展開新的冒險。
+say	[Wandering Bard]\nLook for his contact,\nand everything else will take care of itself.\nWho knows?\nThe adventure of your life might await you.	[浪跡吟遊詩人]\n去找他的聯絡人吧，\n其他的事自然會水到渠成。\n誰知道呢？\n說不定人生中最大的冒險正等著你。
+say	I wonder where all these researchers\nhave come from.\nThey must be\nfrom all over the globe,\nseeking the thrills of discovering the unknown.	我很好奇這些研究者\n都是從哪裡來的。\n他們一定是\n來自世界各地，\n追尋發現未知的刺激。
+say	[Wandering Bard]\nI think the most daring kind of people are\nscholars and researchers,\nlike those at the Juno Library...	[浪跡吟遊詩人]\n我覺得最大膽的一群人，\n就是學者和研究者了，\n像朱諾圖書館的那些人……
+say	[Wandering Bard]\nOh, speaking of the Juno Library,\nI know there's a scholar\nwho does the same kind of research,\nyou know,\nlooking at odd-looking things all day.	[浪跡吟遊詩人]\n喔，說到朱諾圖書館，\n我知道有位學者\n也在做同樣的研究，\n你知道的，\n整天盯著奇形怪狀的東西看。
+say	[Wandering Bard]\nYou should\ntalk to that scholar.\nHe may open your eyes to a whole new world.	[浪跡吟遊詩人]\n你應該\n去跟那位學者談談。\n他也許會為你打開一個全新的世界。
+say	Are these people\nhelping each other?	這些人\n是在互相幫助嗎？
+say	[Wandering Bard]\nRumor has it there's a mad scientist\nin Juno, and a group of people are\ntrying to thwart his dangerous research.	[浪跡吟遊詩人]\n傳聞朱諾有一位瘋狂科學家，\n而有一群人\n正試圖阻止他危險的研究。
+say	[Wandering Bard]\nI'd say the statement is biased.\nMaybe the scientist is sound,\nand those people are dangerous.\nWho knows? I would steer clear of both of them, though, if I were you.	[浪跡吟遊詩人]\n我覺得這種說法有失偏頗。\n也許科學家是正常的，\n那些人才危險。\n誰知道呢？不過換作是我，兩邊都會離得遠遠的。
+say	Scholars. Where do they draw the line at their research?\nDrifters like you and me\nhave no care for the world, and I'm glad for that.	學者啊。他們的研究究竟要做到什麼地步？\n像你我這樣的流浪者\n對世事毫不在意，我倒覺得慶幸。
+say	[Wandering Bard]\nIn Hugel, there's a scholar\nwho's rumored to be obsessed with a dangerous experiment.\nI want you to go find out\nwhat it is he's after:\nhappiness or hollow ambition.	[浪跡吟遊詩人]\n在毀葛有位學者，\n傳聞他沉迷於一項危險的實驗。\n我希望你去查查看\n他追求的究竟是什麼：\n是幸福，還是空虛的野心。
+say	I've seen the same scenery\na long time ago,\nwhen Odin Temple\nwas first discovered.	很久以前，\n奧丁神殿\n剛被發現的時候，\n我也看過同樣的景象。
+say	[Wandering Bard]\nOh, that reminds me\nof the story about\nthe two--no, three people related to Odin Temple.	[浪跡吟遊詩人]\n喔，這讓我想起\n跟奧丁神殿有關的\n兩個──不，三個人的故事。
+say	[Wandering Bard]\nI wonder if Hugel still has the signboard\nto recruit excavators.\nWould you go check it out?\nI want to hear the story behind those excavators when you get back.	[浪跡吟遊詩人]\n不知道毀葛是否還留著\n招募考古隊員的告示牌。\n你能去看看嗎？\n等你回來，我想聽聽那些考古隊員背後的故事。
+say	- You are carrying too many items to continue. -	－身上的物品太多，無法繼續。－
+say	[Police Chief Kesler]\nNice to meet you. I'm Kesler, chief of the Phantasmagorika Police.	[保安隊長 凱斯洛]\n很高興認識你。我是凱斯洛，夢幻祕境保安隊的隊長。
+say	[Police Chief Kesler]\nWelcome to the Phantasmagorika Police.	[保安隊長 凱斯洛]\n歡迎來到夢幻祕境保安隊。
+menu	The Phantasmagorika Police?	夢幻祕境保安隊？
+menu	Is there anything I can do to help?	有什麼我能幫忙的嗎？
+say	[Police Chief Kesler]\nOh, do you want to know about us at the ^4E9867Phantasmagorika Police^000000? Why, thank you. Not many people are interested in what we do.	[保安隊長 凱斯洛]\n喔，你想了解我們^4E9867夢幻祕境保安隊^000000嗎？哎呀，謝謝你。對我們的工作感興趣的人可不多。
+say	[Police Chief Kesler]\nYou may wonder why such a fresh site needs a policing unit. Well, there's a valid reason.	[保安隊長 凱斯洛]\n你也許會納悶，這麼新的遺跡為什麼需要保安隊。這是有正當理由的。
+say	[Police Chief Kesler]\nHave you heard of the ^F8081EDoom Prayers^000000?	[保安隊長 凱斯洛]\n你聽說過^F8081E滅亡祈福會^000000嗎？
+say	[Police Chief Kesler]\nThey're a cult group propagating the end of the world. They vandalize in the name of their god.	[保安隊長 凱斯洛]\n那是個宣揚世界末日的邪教團體。他們以神之名到處搞破壞。
+say	[Police Chief Kesler]\nIt's only recent that they appeared in Phantasmagorika, but they've done so much damage already that scholars and mercenaries have organized this policing unit.	[保安隊長 凱斯洛]\n他們是最近才出現在夢幻祕境的，卻已經造成了很大的損害，所以學者和傭兵們才組成了這支保安隊。
+say	[Police Chief Kesler]\nThe ^F8081EDoom Prayers^000000 are mainly sighted around the ^82ABE9Verus Central Plaza^000000. If you encounter them, feel free to teach them a lesson or two.	[保安隊長 凱斯洛]\n^F8081E滅亡祈福會^000000主要出沒在^82ABE9貝魯茲中央廣場^000000一帶。要是遇到他們，儘管給他們點教訓。
+say	[Police Chief Kesler]\nHah hah, we're short-staffed.	[保安隊長 凱斯洛]\n哈哈，我們人手不足啊。
+say	[Police Chief Kesler]	[保安隊長 凱斯洛]
+say	I understand your enthusiasm, but you should focus on your training for now.	我明白你的熱忱，但你現在應該先專心修練。
+say	[Police Chief Kesler]\nPhantasmagorika is more dangerous than you think.	[保安隊長 凱斯洛]\n夢幻祕境比你想的還要危險。
+say	Thank you for offering to help, but we can manage on our own.	謝謝你願意幫忙，不過我們自己應付得來。
+say	I'm sorry, what did you say?	不好意思，你剛剛說什麼？
+say	[Police Chief Kesler]\nWow, you're the first person to ever offer help. We're spread thin, dealing with the Doom Prayers and everything else at the same time.	[保安隊長 凱斯洛]\n哇，你是第一個主動說要幫忙的人。我們同時要對付滅亡祈福會和其他一大堆事，人手根本不夠。
+say	[Police Chief Kesler]\nI haven't had time to hear about the work-related difficulties trat the members of my unit may be experiencing.	[保安隊長 凱斯洛]\n我一直沒時間聽隊員們說說他們工作上可能遇到的困難。
+say	[Police Chief Kesler]\nCould you make a tour around Phantasmagorika and talk to the police officers?	[保安隊長 凱斯洛]\n你能在夢幻祕境繞一圈，跟保安隊員們聊聊嗎？
+say	[Police Chief Kesler]\nOh, I thought you wanted to help.	[保安隊長 凱斯洛]\n喔，我還以為你想幫忙呢。
+say	[Police Chief Kesler]\nThank you.	[保安隊長 凱斯洛]\n謝謝你。
+say	You haven't met with all the members.	你還沒見過所有隊員。
+say	[Police Chief Kesler]\nPlease come back when you have.	[保安隊長 凱斯洛]\n全部見過之後再回來吧。
+say	You've met with all my members. Thank you.	你見過我所有的隊員了。謝謝你。
+say	[Police Chief Kesler]\nI'm glad none of them--Salgran, Gerev, Seiden, and Piffs--are having problems.	[保安隊長 凱斯洛]\n很高興沙克列、卡內夫、西坦和畢福斯都沒遇到什麼問題。
+say	[Police Chief Kesler]\nPlease take this small token of my appreciation.	[保安隊長 凱斯洛]\n請收下這份小小的謝禮。
+say	[Police Chief Kesler]\nIf you are not busy tomorrow, could you come back and help me again?	[保安隊長 凱斯洛]\n如果你明天不忙，能再回來幫我嗎？
+say	[Police Chief Kesler]\nOh, is this your first time in Phantasmagorika?	[保安隊長 凱斯洛]\n喔，你是第一次來夢幻祕境嗎？
+say	[Police Chief Kesler]\nThis site was only recently discovered, and therefore fairly safe. I can't think of anything you should be worried about...	[保安隊長 凱斯洛]\n這座遺跡才剛發現不久，所以還算安全。我想不出有什麼需要你擔心的……
+say	[Police Chief Kesler]\nOh, strike that--there's one thing.	[保安隊長 凱斯洛]\n喔，收回前言──有一件事。
+say	[Police Chief Kesler]\nThis ^82ABE9Verus Excavation Site^000000 is safe, but if you're planning to move to the ^82ABE9Verus Central Plaza^000000, then make sure you're prepared for the worst.	[保安隊長 凱斯洛]\n這裡^82ABE9貝魯茲考古地^000000很安全，但如果你打算前往^82ABE9貝魯茲中央廣場^000000，就要做好最壞的打算。
+say	[Police Chief Kesler]\nBy the way the excavation of this site just has begun, and everything in it must be kept in place until the excavation is over.	[保安隊長 凱斯洛]\n還有，這座遺跡的挖掘才剛開始，在挖掘結束之前，裡面的一切都必須保持原狀。
+say	[Police Chief Kesler]\nBut those Doom Payers are making it impossible. Bah! %$#@#$#@	[保安隊長 凱斯洛]\n可是那些滅亡祈福會讓這件事變得不可能。可惡！%$#@#$#@
+say	[Police Chief Kesler]\nI'm going bald, worrying over them so much. I didn't have much hair to begin with.	[保安隊長 凱斯洛]\n為了他們操心成這樣，我都快禿頭了。我本來頭髮就不多。
+say	[Police Chief Kesler]\n...	[保安隊長 凱斯洛]\n……
+say	[Police Chief Kesler]\nUm, didn't mean to rant about my hair.	[保安隊長 凱斯洛]\n呃，我不是故意要抱怨我的頭髮的。
+say	[Police Chief Kesler]\nJust be careful not to break anything that has been discovered in this site.	[保安隊長 凱斯洛]\n總之，小心別弄壞這座遺跡裡發現的任何東西。
+say	[Police Chief Kesler]\nOh, didn't you bring some Doom Tokens a while ago?	[保安隊長 凱斯洛]\n喔，你之前不是帶了一些滅亡信物過來嗎？
+say	[Police Chief Kesler]\nI guess you haven't left? You must like being here. So do I. Hah hah hah!	[保安隊長 凱斯洛]\n你還沒離開啊？你一定很喜歡這裡吧。我也是。哈哈哈！
+menu	What can I get in exchange for Doom	滅亡信物能換什麼
+menu	Give Doom Tokens.	交出滅亡信物。
+say	[Police Chief Kesler]\nI remember telling you this when you first brought Doom Tokens, but all right, I don't mind telling you again.	[保安隊長 凱斯洛]\n記得你第一次帶滅亡信物來時我就說過了，不過沒關係，我不介意再說一次。
+say	[Police Chief Kesler]\nDoom Tokens are exchangeable with Packing Envelope that is often found in the excavation site.	[保安隊長 凱斯洛]\n滅亡信物可以換成挖掘現場常找到的神秘袋裝物。
+say	[Police Chief Kesler]\nScholars have found out the envelop activates various effects when opened.	[保安隊長 凱斯洛]\n學者們發現，那種袋子打開時會發揮各種效果。
+say	[Police Chief Kesler]\nThe duration of the effects is short, but it's still better than nothing.	[保安隊長 凱斯洛]\n效果的持續時間很短，不過總比沒有好。
+say	[Police Chief Kesler]\nYou've brought {*} Doom Tokens. I can give you {*} Packing Envelopes.	[保安隊長 凱斯洛]\n你帶來了{*}個滅亡信物。我可以給你{*}個神秘袋裝物。
+say	[Police Chief Kesler]\nThank you, and keep up the good work.	[保安隊長 凱斯洛]\n謝謝你，繼續加油。
+say	[Police Chief Kesler]\nUm, didn't you say you had Doom Tokens?	[保安隊長 凱斯洛]\n呃，你不是說你有滅亡信物嗎？
+say	[Police Chief Kesler]\nOh, the Doom Prayers carry this ^F8081EDoom Token^000000.	[保安隊長 凱斯洛]\n喔，滅亡祈福會的人身上會帶著這個^F8081E滅亡信物^000000。
+say	[Police Chief Kesler]\nWhere did you find this?	[保安隊長 凱斯洛]\n你是在哪裡找到的？
+menu	Tell him where you found it.	告訴他在哪裡找到的。
+say	[Police Chief Kesler]\nThank you so much for helping us to maintain public peace.	[保安隊長 凱斯洛]\n非常感謝你協助我們維持治安。
+say	[Police Chief Kesler]\nYou deserve a reward, but I can't think of anything good.	[保安隊長 凱斯洛]\n你應該得到獎勵，但我一時想不到什麼好東西。
+say	[Police Chief Kesler]\nHm...	[保安隊長 凱斯洛]\n嗯……
+say	[Police Chief Kesler]\nOh, I've got an idea! Bring me ^F8081EDoom Tokens^000000, and I'll exchange them with ^4E9867Packing Envelope^000000.	[保安隊長 凱斯洛]\n喔，我想到了！把^F8081E滅亡信物^000000帶來給我，我就跟你換^4E9867神秘袋裝物^000000。
+menu	Packing Envelope?	神秘袋裝物？
+say	[Police Chief Kesler]\nIt's an envelope often discovered in the excavation site.	[保安隊長 凱斯洛]\n那是挖掘現場常找到的一種袋子。
+say	[Police Chief Kesler]\nScholars have found out the envelope activates various effects when opened.	[保安隊長 凱斯洛]\n學者們發現，那種袋子打開時會發揮各種效果。
+say	[Police Chief Kesler]\nWould you like to exchange your Doom Tokens with Packing Envelope now? Or you can do it later.	[保安隊長 凱斯洛]\n你想現在就把滅亡信物換成神秘袋裝物嗎？還是之後再換也可以。
+menu	Exchange now.	現在交換。
+menu	Do it later.	之後再說。
+say	[Police Chief Kesler]\nSure, no problem. It's not like Doom Tokens have an expiration date.	[保安隊長 凱斯洛]\n好，沒問題。反正滅亡信物又沒有期限。
+say	[Police Chief Kesler]\nIn exchange for your {*} Doom Tokens, I've given you {*} Packing Envelopes.	[保安隊長 凱斯洛]\n你的{*}個滅亡信物，我已經換成{*}個神秘袋裝物給你了。
+say	[Police Chief Kesler]\nThank you for your continue support in the subjugation of the Doom Prayers.	[保安隊長 凱斯洛]\n謝謝你持續協助討伐滅亡祈福會。
+say	[Police Chief Kesler]\nThis is the first thing I tell every new visitor: if you see the ^F8081EDoom Prayers^000000, don't hesitate to report to the nearest police station.	[保安隊長 凱斯洛]\n這是我對每位新來的人說的第一件事：看到^F8081E滅亡祈福會^000000的話，別猶豫，馬上向最近的保安站通報。
+say	[Police Chief Kesler]\nAn error has occurred. If it is the same after retrying, please take a screenshot and ask for the operation.	[保安隊長 凱斯洛]\n發生錯誤。如果重試後仍然一樣，請截圖並洽詢營運單位。
+say	[Police Officer Salgran]\nZzz... Zzz...	[保安隊員 沙克列]\nZzz……Zzz……
+say	[Police Officer Salgran]\nCh-Chief, I'm sorry!	[保安隊員 沙克列]\n隊、隊長，對不起！
+say	He's talking in his sleep.	他在說夢話。
+say	[Police Officer Salgran]\nIs it right? Is there nothing here, are you nothing?	[保安隊員 沙克列]\n對嗎？這裡什麼都沒有，你什麼都不是嗎？
+say	[Police Officer Salgran]\nYou're working a different sector at this moment. Come back when you're done there.	[保安隊員 沙克列]\n你現在負責的是別的區域。那邊忙完再來吧。
+say	[Police Officer Salgran]\nAre you helping on other things in other areas?...	[保安隊員 沙克列]\n你在其他區域幫忙別的事嗎？……
+say	[Police Officer Salgran]\nHaven't you reported to the Captain yet? I told you everything's fine in my sector.	[保安隊員 沙克列]\n你還沒向隊長回報嗎？我說過我這區一切正常了。
+say	[Police Officer Salgran]\nCh-Chief Kesler! I-I wasn't dozing off!	[保安隊員 沙克列]\n凱、凱斯洛隊長！我、我沒在打瞌睡！
+say	[Police Officer Salgran]\n...	[保安隊員 沙克列]\n……
+say	[Police Officer Salgran]\nWhew, you're not the Chief. Who are you?	[保安隊員 沙克列]\n呼，原來不是隊長。你是誰？
+say	[{*}]\nYour chief in the middle of Phantasmagorika sent me.	[{*}]\n是在夢幻祕境中央的你們隊長派我來的。
+say	[Police Officer Salgran]\nThank goodness, he didn't come himself. He must be busy, eh? Welcome. Could you help me out with something?	[保安隊員 沙克列]\n謝天謝地，他沒親自過來。他一定很忙吧？歡迎。可以幫我一個忙嗎？
+say	[Police Officer Salgran]\nYou must be busy. All right, then tell the Chief that everything's good in my sector.	[保安隊員 沙克列]\n你一定很忙吧。好吧，那就跟隊長說我這區一切正常。
+say	[Police Officer Salgran]\nThanks! I've been saddled with some tiresome duties, and I could use your help.	[保安隊員 沙克列]\n謝啦！我被丟了一些煩人的差事，正需要你幫忙。
+say	[Police Officer Salgran]\nYou know the Doom Prayers are in our midst, don't you?	[保安隊員 沙克列]\n你知道滅亡祈福會混在我們之中吧？
+say	[Police Officer Salgran]\nThey've been leaving illegal promotional leaflets all over the place, and whatever paper they used, it sticks to the ground like gum.	[保安隊員 沙克列]\n他們到處亂貼非法傳單，也不知道用了什麼紙，黏在地上就像口香糖一樣。
+say	[Police Officer Salgran]\nI need to get rid of the leaflets before they permanently glue themselves.	[保安隊員 沙克列]\n我得趁那些傳單永遠黏死之前把它們清掉。
+say	[Police Officer Salgran]\nCould you get rid of them if you see them in the site? They're giving me a headache.	[保安隊員 沙克列]\n你在遺跡裡看到的話，能幫忙清掉嗎？那些傳單搞得我頭好痛。
+menu	OK	好
+say	[Police Officer Salgran]\nThank you. Come back when you get rid of 10 Illegal Leaflets.	[保安隊員 沙克列]\n謝謝。清掉10張非法傳單之後再回來。
+say	[Police Officer Salgran]\nWelcome back. Did the Chief send you again?	[保安隊員 沙克列]\n歡迎回來。隊長又派你來了嗎？
+say	[Police Officer Salgran]\nGreat, can you help me again to get rid of those illegal leaflets?	[保安隊員 沙克列]\n太好了，能再幫我清掉那些非法傳單嗎？
+say	[Police Officer Salgran]\nWow, I thought you left a minute ago, and you're already back. Did you get rid of the Illegal Leaflets?	[保安隊員 沙克列]\n哇，我以為你才剛走，結果已經回來了。非法傳單清掉了嗎？
+menu	I did.	清掉了。
+menu	Can I not do this?	可以不做嗎？
+say	[Police Officer Salgran]	[保安隊員 沙克列]
+say	Oh, good job! The Chief never forgets a favor. He might reward you more handsomely depending on his mood.	喔，做得好！隊長從不會忘記別人的恩情。看他心情，說不定會給你更豐厚的獎勵。
+say	Hmpf, of course no one can be so quick. I asked you to get rid of at least 10 Illegal Leaflets.	哼，當然沒人能那麼快。我請你至少清掉10張非法傳單。
+say	[Police Officer Salgran]\nThey're everywhere in Phantasmagorika. You can't not see them.	[保安隊員 沙克列]\n夢幻祕境到處都是，你不可能沒看到。
+say	[Police Officer Salgran]\nDo you have some sort of vision problem? There's no way you can miss them.	[保安隊員 沙克列]\n你視力有問題嗎？不可能看漏的啊。
+say	[Police Officer Salgran]\nI want to say no, but I can't force you. Just go tell the Chief that everything's good in my sector.	[保安隊員 沙克列]\n我很想說不行，但我也不能逼你。就去跟隊長說我這區一切正常吧。
+say	[Police Officer Salgran]\nYou're silly.	[保安隊員 沙克列]\n你真傻。
+say	[Police Officer Gerev]	[保安隊員 卡內夫]
+say	Ugh, I can feel the stress building up inside... Argh, this place is giving me an ulcer!	唉，我感覺壓力一直往上累積……啊啊，這地方害我都快胃潰瘍了！
+say	He's pulling his hair in agony.	他痛苦地抓著頭髮。
+say	I feel much better now. Please tell Chief Kesler that everything's good in my sector.	我覺得好多了。請轉告凱斯洛隊長，我這區一切正常。
+say	Ugh, I'm having stomach cramps. Come back when you're done with your current assignment.	唉，我胃在絞痛。你手上的任務做完再來吧。
+say	[Police Officer Gerev]\nAre you helping in other areas? It's amazing... I just ask for no pressure...	[保安隊員 卡內夫]\n你在其他區域幫忙嗎？真了不起……我只求別給我壓力……
+say	Argh, where's my pen? I had it when I left the station. Did those robots steal it from me?	啊，我的筆呢？離開保安站的時候明明還在。是那些機器人偷走的嗎？
+say	[{*}]\nCheck behind your ear.	[{*}]\n看看你耳朵後面。
+say	[Police Officer Gerev]\nErr? I don't remember putting it there.	[保安隊員 卡內夫]\n咦？我不記得有夾在那裡啊。
+say	[Police Officer Gerev]\nOops, sorry. How may I help you?	[保安隊員 卡內夫]\n哎呀，抱歉。有什麼需要幫忙的嗎？
+say	[Police Officer Gerev]\nAh, Chief Kesler sent you. If I didn't know him, I'd have thought he was too busy to come see me. I bet I'm busier than him, though.	[保安隊員 卡內夫]\n啊，是凱斯洛隊長派你來的。要不是了解他，我還以為他是忙到沒空來看我。不過我敢說我比他還忙。
+menu	Sorry I can't be of help.	抱歉，我幫不上忙。
+say	[Police Officer Gerev]\nYou're willing to help the Chief, but not me. Why not because I'm not a chief?	[保安隊員 卡內夫]\n你願意幫隊長，卻不願意幫我。為什麼？因為我不是隊長嗎？
+say	[Police Officer Gerev]\n*Snort* Just go tell Chief Kesler everything's quiet in my sector.	[保安隊員 卡內夫]\n*哼* 去跟凱斯洛隊長說我這區很平靜就好。
+say	[Police Officer Gerev]\nAre you sure? Because I really hate to be disappointed.	[保安隊員 卡內夫]\n你確定嗎？因為我真的很討厭失望。
+say	[Police Officer Gerev]\nAs you know, the Doom Prayers are among us. Grr, just thinking about them makes me grind me teeth.	[保安隊員 卡內夫]\n你也知道，滅亡祈福會就混在我們之中。可惡，光想到他們我就氣得牙癢癢。
+say	[Police Officer Gerev]\nYesterday I walked over one of their traps and sprained my ankle,	[保安隊員 卡內夫]\n昨天我踩到他們的陷阱，扭傷了腳踝，
+say	[Police Officer Gerev]\non top of everything else that's happened to me.	[保安隊員 卡內夫]\n還有一堆其他倒楣事也落到我頭上。
+say	[Police Officer Gerev]\nSigh, could you disarm their traps?	[保安隊員 卡內夫]\n唉，你能幫忙拆除他們的陷阱嗎？
+say	[Police Officer Gerev]\n*Snort* I knew it. Just go tell Chief Kesler everything's quiet in my sector.	[保安隊員 卡內夫]\n*哼* 我就知道。去跟凱斯洛隊長說我這區很平靜就好。
+say	[Police Officer Gerev]\nThank you. Please disarm 10 traps installed in Phantasmagorika.	[保安隊員 卡內夫]\n謝謝。請拆除設在夢幻祕境的10個陷阱。
+say	[Police Officer Gerev]\nI appreciate it if you can get rid of those in my vicinity first.	[保安隊員 卡內夫]\n如果能先清掉我附近的，我會很感激。
+say	Hello again. Did the Chief send you?	又見面了。隊長派你來的嗎？
+say	[Police Officer Gerev]\nIf you're not busy, could you disarm the Doom Prayers' traps scattered across Phantasmagorika?	[保安隊員 卡內夫]\n如果你不忙，能幫忙拆除散布在夢幻祕境各處的滅亡祈福會陷阱嗎？
+say	[Police Officer Gerev]\nYou're just as busy, eh? No worries. I have other adventurers helping me. Please tell Chief Kesler everything's good in my sector.	[保安隊員 卡內夫]\n你也一樣忙啊？沒關係，有其他冒險者在幫我。請轉告凱斯洛隊長，我這區一切正常。
+say	Wow, did you already disarm all the traps?	哇，你已經把陷阱都拆完了嗎？
+menu	Where are the traps?	陷阱在哪裡？
+menu	I have a more pressing matter at hand.	我手上有更急的事。
+say	[Police Officer Gerev]\nThank you. I feel much better, knowing there are fewer traps around me. Please tell Chief Kesler that everything's well in my sector.	[保安隊員 卡內夫]\n謝謝你。知道身邊的陷阱變少了，我覺得好多了。請轉告凱斯洛隊長，我這區一切安好。
+say	[Police Officer Gerev]\nI'm already on the verge of a breakdown. You don't have to push.	[保安隊員 卡內夫]\n我已經快崩潰了，你不用再逼我了。
+say	[Police Officer Gerev]\nYou haven't finished disarming 10 traps. I can see one in front of me. Why don't you start with that?	[保安隊員 卡內夫]\n你還沒拆完10個陷阱。我眼前就看得到一個，何不從那個開始？
+say	[Police Officer Gerev]\nOh no, haven't you seen any trap at all?	[保安隊員 卡內夫]\n不會吧，你一個陷阱都沒看到嗎？
+say	[Police Officer Gerev]\nLook for ??? written on the ground. That's the Doom Prayers' signature.	[保安隊員 卡內夫]\n找找看地上寫著???的地方。那是滅亡祈福會的記號。
+say	[Police Officer Gerev]\nI can see one right in front of me. Ugh, my stomach...	[保安隊員 卡內夫]\n我眼前就看得到一個。唉，我的胃……
+say	[Police Officer Gerev]\nI must be stressed out again. I feel my stomach tightening...	[保安隊員 卡內夫]\n我一定又壓力太大了。感覺胃在揪緊……
+say	[Police Officer Gerev]\n...W-what? Ugh... M-my stomach...	[保安隊員 卡內夫]\n……什、什麼？唉……我、我的胃……
+say	[Police Officer Seiden]\n*Chuckle* I know who you are, but I don't want to talk to you.	[保安隊員 西坦]\n*嘻嘻* 我知道你是誰，但我不想跟你說話。
+say	He's creepy.	他陰森森的。
+say	[Police Officer Seiden]\n*Chuckle* Be careful not to incur anyone's wrath.	[保安隊員 西坦]\n*嘻嘻* 小心別招惹任何人的怒氣。
+say	[Police Officer Seiden]\n*Chuckle*...One heart can't be used, otherwise it will be annoying.*Chuckle*...	[保安隊員 西坦]\n*嘻嘻*……一顆心不能三心二意，不然會很麻煩的。*嘻嘻*……
+say	[Police Officer Seiden]\n*Chuckle* Try one thing at a time, or Phantasmagorika's curse will be upon you.	[保安隊員 西坦]\n*嘻嘻* 一次只做一件事，不然夢幻祕境的詛咒就會降臨在你身上。
+say	[Police Officer Seiden]\n*Chuckle* The Chief sent you. I know because I've been waiting.	[保安隊員 西坦]\n*嘻嘻* 是隊長派你來的。我知道，因為我一直在等你。
+say	[Police Officer Seiden]\nDon't ask me how--I have my sources. Let's cut to the chase.	[保安隊員 西坦]\n別問我怎麼知道的──我自有消息來源。直接說重點吧。
+say	[Police Officer Seiden]\nI could use your help, if you're willing and not busy.	[保安隊員 西坦]\n如果你願意又不忙的話，我需要你幫忙。
+say	[Police Officer Seiden]\nI don't understand. My friend swore this never failed on people, hm... Oh well, tell Chief Kesler everything's good on my end.	[保安隊員 西坦]\n我不懂。我朋友發誓這招對人從來沒失靈過，嗯……算了，去跟凱斯洛隊長說我這邊一切正常吧。
+say	[Police Officer Seiden]\n*Chuckle* I knew it. Ah, just forget I said that.	[保安隊員 西坦]\n*嘻嘻* 我就知道。啊，剛才那句就當我沒說。
+say	[Police Officer Seiden]\nI'm having a bit of difficulty doing my job.	[保安隊員 西坦]\n我的工作遇到了一點困難。
+say	[Police Officer Seiden]\nThe Doom Prayers throw stones at us, and I'm worried they might hurt innocent people.	[保安隊員 西坦]\n滅亡祈福會朝我們丟石頭，我擔心他們會傷到無辜的人。
+say	[Police Officer Seiden]\nCould you pick up the stones you see in Phantasmagorika? 10 stones should suffice for now. Keep doing that and we'll get to all of them one day.	[保安隊員 西坦]\n你能把在夢幻祕境看到的石頭撿起來嗎？目前先撿10顆就夠了。持續撿下去，總有一天能全部撿完。
+menu	I'll be back.	我會回來的。
+say	[Police Officer Seiden]\n*Chuckles* Pebbles don't count. Please bring 10 stones big enough to fit your hand.	[保安隊員 西坦]\n*嘻嘻* 小石子不算。請帶10顆跟手掌差不多大的石頭來。
+say	[Police Officer Seiden]\n*Chuckle* I thought it's about time.	[保安隊員 西坦]\n*嘻嘻* 我就想差不多是時候了。
+say	[Police Officer Seiden]\n*Chuckle* Please clear Phantasmagorika of stones, just like the last time.	[保安隊員 西坦]\n*嘻嘻* 請跟上次一樣，把夢幻祕境的石頭清乾淨。
+say	[Police Officer Seiden]\nPebbles don't count. Please bring 10 stones big enough to fit your hand.	[保安隊員 西坦]\n小石子不算。請帶10顆跟手掌差不多大的石頭來。
+say	[Police Officer Seiden]\nYou're still busy, huh? No worries. Just tell Chief Kesler that everything's quiet in my sector.	[保安隊員 西坦]\n你還在忙啊？沒關係。就跟凱斯洛隊長說我這區很平靜吧。
+say	[Police Officer Seiden]\n*Chuckle* Did you pick up all the stones?	[保安隊員 西坦]\n*嘻嘻* 石頭都撿好了嗎？
+menu	I don't have time for them.	我沒空管那些。
+say	[Police Officer Seiden]	[保安隊員 西坦]
+say	*Chuckle* Where are they? Pick them up, or the spirits of the victims will haunt you forever.	*嘻嘻* 石頭在哪裡？快撿起來，不然受害者的亡魂會永遠纏著你。
+say	*Chuckle* Look around--there are stones everywhere. Where did you find this stone, then?	*嘻嘻* 看看四周──到處都是石頭。那你這顆石頭是在哪裡找到的？
+say	*Chuckle* Where are the stones? Please bring them to me.	*嘻嘻* 石頭呢？請拿來給我。
+say	[Police Officer Seiden]\n*Chuckle* Thank you. The spirits of the victims are appeased for now.	[保安隊員 西坦]\n*嘻嘻* 謝謝你。受害者的亡魂暫時平息了。
+say	[Police Officer Seiden]\n*Chuckle* Stones are everywhere.	[保安隊員 西坦]\n*嘻嘻* 石頭到處都是。
+say	[Police Officer Seiden]\nSearch the ground. *Chuckle* Do I really have to tell you that?	[保安隊員 西坦]\n找找地上。*嘻嘻* 這種事還要我告訴你嗎？
+say	[Police Officer Seiden]\n*Chuckle* Please leave your stones somewhere away from traffic. Beware the spirits of the victims!	[保安隊員 西坦]\n*嘻嘻* 請把你的石頭放在沒人經過的地方。小心受害者的亡魂！
+say	[Police Officer Seiden]\n*Chuckle* Got it. Keep up the good work.	[保安隊員 西坦]\n*嘻嘻* 收到了。繼續加油。
+say	You disarmed all the traps you had to.	你已經拆除了所有該拆的陷阱。
+say	The ??? on the ground looks suspicious. What do you want to do?	地上的???看起來很可疑。要怎麼做？
+menu	Examine.	調查。
+say	You've decided not to touch the suspicious object.	你決定不去碰那個可疑的東西。
+say	You've decided it's nothing.	你判斷那沒什麼。
+say	You disarmed all the traps of the Doom Prayers.	你拆除了滅亡祈福會所有的陷阱。
+say	You picked up 10 large stones. Take them to the police officer.	你撿起了10顆大石頭。拿去給保安隊員吧。
+say	You found a stone half-buried in the ground. Do you want to pick it up?	你發現一顆半埋在地裡的石頭。要撿起來嗎？
+say	You've decided to leave the pebble.	你決定不撿那顆小石子。
+say	This pebble is too small to inflict serious damage when thrown.	這顆小石子太小了，丟出去也造成不了什麼嚴重的傷害。
+say	You picked up a dangerously large stone.	你撿起了一顆大得很危險的石頭。
+say	[Police Officer Piffs]	[保安隊員 畢福斯]
+say	*Yum Yum*\nUm, this meat is delicious!	*嚼嚼*\n嗯，這肉真好吃！
+say	He's chewing on meat.	他正在啃肉。
+say	[Police Officer Piffs]\nDon't you worry. I'll keep this area safe.	[保安隊員 畢福斯]\n別擔心，這一帶由我來守護。
+say	[Police Officer Piffs]\nAre you also helping other areas? Then come help me when you aren't busy!	[保安隊員 畢福斯]\n你也在幫其他區域嗎？那等你不忙的時候再來幫我吧！
+say	Geez, are you working multiple sectors at the same time? You're superhuman.	天啊，你同時在幫好幾個區域？你是超人吧。
+say	Rest assured, I am here.	放心吧，有我在。
+say	*Yum Yum* Delish!	*嚼嚼* 好好吃！
+say	[Police Officer Piffs]\nOops.\nMy apologies; I shouldn't have been snacking in public.	[保安隊員 畢福斯]\n哎呀。\n真抱歉，我不該在大家面前吃零食的。
+say	[Police Officer Piffs]\nHello. My name is Piffs, and I'm a Sage. I came to study Phantasmagorika.	[保安隊員 畢福斯]\n你好。我叫畢福斯，是一名賢者。我是來研究夢幻祕境的。
+say	[Police Officer Piffs]\nDid the Chief send you? This is great.	[保安隊員 畢福斯]\n是隊長派你來的嗎？太好了。
+say	[Police Officer Piffs]\nI'm running short on some supplies, but I can't leave my post unattended. Can you help me?	[保安隊員 畢福斯]\n我有些補給品快用完了，可是我不能擅離崗位。你能幫幫我嗎？
+say	[Police Officer Piffs]\nI understand. If you change your mind, though, come back to me.	[保安隊員 畢福斯]\n我明白。不過如果你改變主意，再回來找我吧。
+say	[Police Officer Piffs]\nHah hah hah, thank you.	[保安隊員 畢福斯]\n哈哈哈，謝謝你。
+say	[Police Officer Piffs]\nThis area is fairly safe, but my colleagues stationed at the Plaza are prone to injury caused by the Doom Prayers.	[保安隊員 畢福斯]\n這一帶還算安全，但駐守在廣場的同事很容易被滅亡祈福會弄傷。
+say	[Police Officer Piffs]\nI need to gather herbs for them, but like I said I can't leave my post unattended.	[保安隊員 畢福斯]\n我得幫他們採藥草，可是就像我說的，我不能擅離崗位。
+say	[Police Officer Piffs]\nI know where some good herbs grow in this place. Could you gather them for me?	[保安隊員 畢福斯]\n我知道這裡哪邊長了好藥草。你能幫我採一些嗎？
+say	Hah hah! Hello again. Did the Chief send you?	哈哈！又見面了。是隊長派你來的嗎？
+say	[Police Officer Piffs]\nIf you're not busy, I'd like to ask you to gather some more herbs. Is that okay?	[保安隊員 畢福斯]\n如果你不忙，想請你再幫我採一些藥草。可以嗎？
+say	[Police Officer Piffs]\nThank you. Look around thickets, and you'll see some herbs. I won't need more than 10.	[保安隊員 畢福斯]\n謝謝。在草叢附近找找，就會看到藥草。我只需要10株就夠了。
+say	Welcome back. Did you find all the herbs?	歡迎回來。藥草都找到了嗎？
+say	Thank you for helping me stock up on herbs.	謝謝你幫我補充藥草。
+say	[Police Officer Piffs]\nThis herb smells good. I think it'll make good garnish for meat... *Ahem* I'm not saying I want to eat it.	[保安隊員 畢福斯]\n這藥草好香。我想拿來配肉一定很棒……*咳咳* 我可不是說我想吃。
+say	Where are the herbs you said you gathered?	你說你採到的藥草在哪裡？
+say	[Police Officer Piffs]\nNo, I don't eat herbs. I just want to keep them in stock for my colleagues.	[保安隊員 畢福斯]\n不，我才不吃藥草。我只是想幫同事們準備存貨。
+say	[Police Officer Piffs]\nWhere can you find herbs?	[保安隊員 畢福斯]\n哪裡找得到藥草？
+say	[Police Officer Piffs]\nLook around thickets, and you'll see some herbs.	[保安隊員 畢福斯]\n在草叢附近找找，就會看到藥草。
+say	[Police Officer Piffs]\nI have taken away the herbs of your Gather the herb. So far, you have to leave first in a hurry!	[保安隊員 畢福斯]\n你採的藥草我先收走了。總之，你得先趕快離開！
+say	[Police Officer Piffs]\nYou can leave now. I'll send word to the Chief.	[保安隊員 畢福斯]\n你可以走了。我會通知隊長的。
+say	[Police Officer Piffs]\nDon't forget I need 10 herbs.	[保安隊員 畢福斯]\n別忘了我需要10株藥草。
+say	This kind of thicket grows everywhere in Phantasmagorika.	這種草叢在夢幻祕境到處都有。
+say	This thicket looks like it's hiding some herbs. What do you want to do?	這片草叢裡好像藏著藥草。要怎麼做？
+menu	Gather the herb.	採集藥草。
+say	You've decided to forget about it.	你決定不管它。
+say	No herbs were found in the thicket.	草叢裡沒有找到藥草。
+say	Gathered the herb.	採到了藥草。
+say	Don't worry about him.\nHe knows what he's doing.	別擔心他。\n他知道自己在做什麼。
+say	...?\nInteresting.\nHe wants something ready to eat, juicy, refreshing, and clean-tasting?	……？\n真有意思。\n他想要一樣方便吃、多汁、清爽又口味乾淨的東西？
+say	[Luke]\nWell, I've got an idea. Bring me some ingredients, and I'll cook something for you.\nI'm pretty sure it'll fit the bill.	[路克]\n嗯，我有個主意。把材料帶來給我，我幫你煮點東西。\n我很確定一定符合要求。
+say	[Luke]\nThe problem is\nthe ingredients are difficult to find.\nI've learned this recipe while traveling across dimensions.	[路克]\n問題是，\n材料很難找。\n這道食譜是我在穿越次元旅行時學到的。
+say	[Luke]\nWell, it'll be you who has to find the ingredients:\n2 Meats, 1 Mora Mandarin, and 1 Banana. Can you get them?	[路克]\n嗯，材料得由你去找：\n2個肉、1個穆拉柑橘和1根香蕉。你弄得到嗎？
+say	[Luke]\nSome of the fruits grow near the ^4d4dffMisty Forest Labyrinth^000000.\nYou'll have to look hard for them.	[路克]\n有些水果長在^4d4dff霧林迷宮^000000附近。\n你得仔細找找。
+say	Did you forget the ingredients?\n2 Meats, 1 Mora Mandarin, and 1 Banana.	你忘了材料嗎？\n2個肉、1個穆拉柑橘和1根香蕉。
+say	[Luke]\nSome of the fruits grow near the ^4d4dffMisty Forest Labyrinth^000000.\n...	[路克]\n有些水果長在^4d4dff霧林迷宮^000000附近。\n……
+say	This should suffice.\nI haven't cooked it in a while, but the recipe is in my head.	這樣應該夠了。\n我很久沒做了，不過食譜都在我腦子裡。
+say	[Luke]\nDone.\nThis food should fit all the conditions you told me.	[路克]\n好了。\n這道菜應該符合你說的所有條件。
+say	Luke gave you Mora's specialty food, Beef Toast.\nIt perfectly fits everything Ian said he wanted.	路克給了你穆拉的特產料理──雙層牛肉堡。\n它完全符合利安說他想要的一切。
+say	*Chuckle*\nIf you need more, it'll be easier to buy it from the Mora Village.\nDo whatever it takes to win favor with that old man.	*呵呵*\n如果你還需要，直接去穆拉村買比較方便。\n想盡辦法討那個老頭子歡心吧。
+say	[Luke]\nOr you won't find the answer the Captain wanted.\nGood luck.	[路克]\n不然你就找不到隊長想要的答案了。\n祝你好運。
+say	This place is boring, just like everywhere else.\nAren't there stronger monsters?	這地方跟其他地方一樣無聊。\n沒有更強的魔物嗎？
+say	[Lloyd]\nDon't say that.\nYou'll jinx us.\nI'm a brave Cat, but my claws can't even scratch those.	[洛伊特]\n別這麼說。\n會觸霉頭的。\n我是隻勇敢的貓，但我的爪子連那些東西都抓不傷。
+say	[Luke]\nAlright, alright.\nBut don't worry.\nI'm not stupid.\nI'll never put my charges in danger.	[路克]\n好啦好啦。\n不過別擔心。\n我又不笨。\n我絕不會讓我保護的人陷入危險。
+say	[Lloyd]	[洛伊特]
+say	You're\nlooking down your nose at me because I'm a Cat.\nTsk, tsk.\nYou Humans are so superficial.	你\n因為我是隻貓就瞧不起我。\n嘖嘖。\n你們人類真是膚淺。
+say	[Lloyd]\nJust keep your distance and mind your own business.\nYou and I will be fine so long as you don't steal my hard work.	[洛伊特]\n保持距離，管好你自己的事就好。\n只要你別偷走我辛苦的成果，我們就相安無事。
+say	You're looking down your nose at me because I'm a Cat.	你因為我是隻貓就瞧不起我。
+menu	Are you Lloyd?	你是洛伊特嗎？
+say	[Lloyd]\nYeah. What's up?\nHuh? Aures sent you?\nTo check up on my progress?	[洛伊特]\n對。有什麼事？\n咦？奧蘭斯派你來的？\n來確認我的進度？
+say	[Lloyd]\nOh, I'm in trouble.\nI must live up to his expectations,\nbut my research has been stagnant.	[洛伊特]\n喔，這下糟了。\n我得達到他的期望才行，\n可是我的研究一直停滯不前。
+say	[Lloyd]\nHey, could you help\nme with something?	[洛伊特]\n喂，你能幫我\n一個忙嗎？
+menu	What is a Cat doing here?	貓怎麼會在這裡？
+say	[Lloyd]\nUnlike many from Malangdo Island, I've always been interested in new technologies and cultures.\nI worked at companies, and I've learned alchemy.	[洛伊特]\n跟很多綿綿島出身的貓不同，我一直對新技術和新文化很感興趣。\n我在公司工作過，也學過鍊金術。
+say	[Lloyd]\nI came to Verus City when I heard the news of its discovery. I was told that I must be in an excavation team to be in the city.	[洛伊特]\n聽說貝魯茲市被發現的消息，我就來了。人家告訴我，要進這座城市就得加入考古隊。
+say	[Lloyd]\nAures helped me to get in.\nI'm also a member of the Atnad Excavation Team.	[洛伊特]\n是奧蘭斯幫我進來的。\n我也是亞奈德考古隊的成員。
+say	[Luke]\nSorry to interrupt,\nbut you're from the Eden Group to help the excavation team.	[路克]\n抱歉打個岔，\n你是伊甸園派來協助考古隊的吧。
+say	[Luke]\nYour job is to help Lloyd.\nYou can't say no.	[路克]\n你的工作就是幫洛伊特。\n你不能拒絕。
+say	[Lloyd]\nHe's right!\nYou're obligated to help me with my research!	[洛伊特]\n他說得對！\n你有義務幫我做研究！
+say	[Lloyd]\nLet's cut to the chase.\nHey, Human help.\nGet 10 empty glass bottles,\nand collect condensed energy found around the remnants of robots.	[洛伊特]\n直接說重點吧。\n喂，人類幫手。\n去拿10個空瓶，\n收集機器人殘骸附近的凝聚的能量。
+say	[Lloyd]\nThis place is littered with broken robots and machines.\nClouds of physical energy are discovered near them.	[洛伊特]\n這地方到處都是壞掉的機器人和機械。\n它們附近會出現一團團實體化的能量。
+say	[Lloyd]\nJust bring empty bottles close to the energy, and it'll enter the bottles.\nBring me 10 bottles.	[洛伊特]\n只要把空瓶靠近能量，能量就會跑進瓶子裡。\n帶10瓶來給我。
+say	[Lloyd]\nI'll be waiting.	[洛伊特]\n我等你。
+say	This place is littered with broken robots and machines.\nClouds of physical energy are discovered near them.	這地方到處都是壞掉的機器人和機械。\n它們附近會出現一團團實體化的能量。
+say	[Lloyd]\nYou must be dumber than you look if you have to ask twice.	[洛伊特]\n同樣的事要問兩次，你一定比外表看起來還笨。
+say	Oh, this is enough.\nYou're good.\nMy estimation of you went up a notch.	喔，這樣就夠了。\n你很行嘛。\n我對你的評價提升了一級。
+say	[Lloyd]\nYou've made my job easier.\nFinally, I can be useful to Aures.\nIf I find the cause of the condensation of energy and its possible applications, maybe	[洛伊特]\n你讓我的工作輕鬆多了。\n我終於能幫上奧蘭斯的忙了。\n如果能找出能量凝聚的原因和可能的應用，說不定
+say	[Lloyd]\nIan and I can reactivate the robots in this place.\nThat's what we've wanted all along.	[洛伊特]\n利安和我就能讓這裡的機器人重新啟動。\n那正是我們一直以來想做的。
+say	[Lloyd]\nTell Aures I'm making progress.\nGood job, Human.\nI'll look forward to using your service again.	[洛伊特]\n告訴奧蘭斯我有進展了。\n做得好，人類。\n期待下次再讓你效勞。
+say	Soon I'll need your service on a daily basis.\nDon't fret and take one for the team.	很快我就會每天都需要你效勞了。\n別抱怨，為了團隊忍一忍吧。
+say	You know the drill: collect condensed energy.\nYou'll do that for me, won't you?	老規矩：收集凝聚的能量。\n你會幫我做吧？
+say	[Lloyd]\nWhy, do you have something else to do?\nAll right then,\nI'll ask Luke to take me around.	[洛伊特]\n怎麼，你有別的事要做？\n好吧，\n那我請路克帶我到處走走。
+say	[Luke]\nI thought you'd never ask!\nI've been itching for some action.	[路克]\n我還以為你永遠不會開口呢！\n我早就手癢想活動一下了。
+say	[Lloyd]\nAll you have to do is collect energy that naturally gathers around the remnants of robots and machines.\nI need 10 bottles every day.	[洛伊特]\n你只要收集自然聚集在機器人和機械殘骸周圍的能量就好。\n我每天需要10瓶。
+say	All you have to do is collect energy that naturally gathers around the remnants of robots and machines.\nI need 10 bottles every day.	你只要收集自然聚集在機器人和機械殘骸周圍的能量就好。\n我每天需要10瓶。
+say	I think I like you!\nNot as much as Aures and Luke, though.\nAll right, I'll make good use of this energy.	我想我開始喜歡你了！\n不過還比不上奧蘭斯和路克就是了。\n好，我會好好利用這些能量的。
+say	[Lloyd]\nCome back tomorrow.\nWell, you might as well come back every day at this time.\nYou can't say no.\nI need you.	[洛伊特]\n明天再來吧。\n嗯，你乾脆每天這個時候都來好了。\n你不能拒絕。\n我需要你。
+say	I'm analyzing the collected energy.\n...	我正在分析收集到的能量。\n……
+say	[Lloyd]\nAre you dense?\nThat means I want to be left alone!	[洛伊特]\n你很遲鈍耶？\n意思就是我想一個人靜一靜！
+say	Hm, maybe I need to find a special storage method.\nThe energy dissipates so easily.	嗯，也許我得找個特別的保存方法。\n這種能量太容易散掉了。
+say	[Lloyd]\nI'll need more bottles of the energy.\nHow are you?\nAre you ready to take one for the team?	[洛伊特]\n我還需要更多瓶能量。\n你怎麼樣？\n準備好為了團隊犧牲一下了嗎？
+say	You don't have to collect more energy at this moment.	你現在不需要再收集能量了。
+say	You have enough ^4d4dffCondensed Energy^000000.	你已經有足夠的^4d4dff凝聚的能量^000000。
+say	^4d4dffEmpty Bottle^000000 is required to collect Condensed Energy.	收集凝聚的能量需要^4d4dff空瓶^000000。
+say	A thick cloud of energy is visible between the broken pieces of metal.\nBring an empty bottle close to the waving edges of the cloud to collect the energy.	破碎的金屬片之間可以看到一團濃厚的能量。\n把空瓶靠近那團能量搖曳的邊緣，就能收集能量。
+say	Collected Condensed Energy!	收集到了凝聚的能量！
+say	[Rekenber Guard]\nAre you heading for Phantasmagorika?\nIt may be difficult to find. Let me give you some directions.	[雷根貝勒 守衛]\n你要前往夢幻祕境嗎？\n那裡可能不太好找，我來告訴你怎麼走。
+say	[Rekenber Guard]\nFollow the road all the way up, and then head southwest.\nLet me mark the location on your mini-map.	[雷根貝勒 守衛]\n沿著這條路一直往上走，然後往西南方前進。\n我在你的小地圖上標出位置。
+say	[Rekenber Guard]\nThis place is fraught with formidable monsters, just like the other parts of the old Juperos.\nBe safe in your travels.	[雷根貝勒 守衛]\n這裡跟舊優配擂斯的其他地方一樣，到處都是強大的魔物。\n路上小心。
+say	[Rekenber Guard]\nGo straight east, then follow the road south. You'll see a giant status at a corner.\nLet me mark the location on your mini-map.	[雷根貝勒 守衛]\n一直往東走，然後沿著路往南。你會在轉角看到一座巨大的雕像。\n我在你的小地圖上標出位置。
+say	[Rekenber Guard]\nWho knew there's a hidden place behind a statue? It was pure luck that we found it.\nThe road to the place is dangerous. Please have safe travel.	[雷根貝勒 守衛]\n誰想得到雕像後面藏著一個地方呢？我們能找到它完全是運氣。\n前往那裡的路很危險，請一路小心。
+say	[Rekenber Guard]\nAre you a participant of the Phantasmagorika project?\nThis is the entrance to the newly discovered ruins in the east.	[雷根貝勒 守衛]\n你是夢幻祕境計畫的參加者嗎？\n這裡是通往東邊新發現遺跡的入口。
+say	[Rekenber Guard]\nThere's a guide on the other side of the entrance to guide you to the excavation site.\nPlease get in before some monsters pounce on you.	[雷根貝勒 守衛]\n入口另一頭有導引人員會帶你前往挖掘現場。\n趁魔物撲上來之前快進去吧。
+say	[Rekenber Guard]\nOh, the other side of the entrance is teeming with aggressive robots.\nYou'd better brace yourself.	[雷根貝勒 守衛]\n喔，入口另一頭到處都是具攻擊性的機器人。\n你最好做好心理準備。
+say	[Excavator Guide]\nAre you a participant of the Phantasmagorika project?\nAs you know, you're at the entrance to Juperos.	[考古場地導引人員]\n你是夢幻祕境計畫的參加者嗎？\n如你所知，這裡是優配擂斯的入口。
+say	[Excavator Guide]\nI'm here to guide you to the excavation site connected to the inside of Juperos.	[考古場地導引人員]\n我在這裡為你帶路，前往跟優配擂斯內部相連的挖掘現場。
+say	[Excavator Guide]\nThere are more guides spread across the inside,\nso you can find them easily in case you get lost.	[考古場地導引人員]\n內部各處還有其他導引人員，\n萬一迷路了也很容易找到他們。
+say	[Excavator Guide]\nThank you for your contribution to the development of mankind. Good luck.	[考古場地導引人員]\n感謝你對人類發展的貢獻。祝你好運。
+say	[Rekenber Guard]\nAre you a member of the Excavation Group?\nOur chairman has personally ordered us to see to your safety so that you can focus on your excavation work.	[雷根貝勒 守衛]\n你是考古團的成員嗎？\n會長親自命令我們確保各位的安全，讓各位能專心挖掘。
+say	[Rekenber Guard]\nWe're here to support your excavation of Verus City.\nLet us know if you experience any problems.	[雷根貝勒 守衛]\n我們在這裡支援各位挖掘貝魯茲市。\n遇到任何問題請告訴我們。
+say	[Rekenber Guard]	[雷根貝勒 守衛]
+say	I hate using portable johns, but my bladder can't seem to hold very much. What about you?	我很討厭用流動廁所，可是我的膀胱好像撐不了多久。你呢？
+say	Ack! Shoo! Don't come close! I'm saving myself for my future bride!	哇！走開！別靠近我！我要為未來的新娘守身如玉！
+say	[Geologist]\nHm, the building was crushed by the stone wall.\nThe rest is almost pulverized to dust.	[地質學家]\n嗯，這棟建築被石牆壓垮了。\n其餘的部分幾乎都碎成粉末了。
+say	[Assistant]\nYes, Professor.	[助手]\n是的，教授。
+say	[Geologist]\nThe terrain on which the village stands was formed in a different period, compared to this stone wall. At least that's my initial assessment.	[地質學家]\n村子所在的地形跟這面石牆是在不同時期形成的。至少這是我初步的判斷。
+say	[Geologist]\nThe underground village doesn't seem to be artificial, though I can't imagine how it can be formed naturally. What do you think?	[地質學家]\n這座地下村落看起來不像人工的，但我也想像不出它要怎麼自然形成。你覺得呢？
+say	[Geologist]\n...Are you even listening to me?	[地質學家]\n……你到底有沒有在聽我說話？
+say	[Geologist]\nSigh.\nLet's go have lunch.	[地質學家]\n唉。\n我們去吃午餐吧。
+say	[Assistant]\nYes, Professor!	[助手]\n是的，教授！
+say	[Scholar]\nSchwarzwald may be the most scientifically advanced among the three states of Midgard, but it still doesn't hold a candle to this place.	[學者]\n秀發茲發德也許是米德加爾特三國中科學最先進的國家，但跟這裡比起來還是差得遠了。
+say	[Scholar]\nThe same goes for Juperos. If the scientific knowledge of this place passed down to Schwarzwald, it could have been much more powerful.	[學者]\n優配擂斯也一樣。如果這裡的科學知識有傳到秀發茲發德，它可能會強大得多。
+say	[Scholar]\nOf course, that's based on my theory that the residents of this place were also Schwarzwaldians.	[學者]\n當然，這是建立在我的推論上：這裡的居民也是秀發茲發德人。
+say	[Pierrot]\nI feel like I'm going insane, stuck in this confined space.\nHey, how about I read your fortune for the day with my juggling balls?	[小丑]\n被關在這麼狹窄的地方，我覺得自己快瘋了。\n嘿，我用雜耍球幫你占卜今天的運勢如何？
+say	[Pierrot]\nGood, choose a color you like.\nThe color you choose will tell me your fortune.	[小丑]\n好，選一個你喜歡的顏色。\n你選的顏色會告訴我你的運勢。
+say	[Pierrot]\nDum, dum, dum! Your fortune for the day!\nLet's me get the fortune paper inside the ball...	[小丑]\n噹、噹、噹！你今天的運勢是！\n讓我拿出球裡的籤紙……
+say	[Pierrot]\nToday is...	[小丑]\n今天是……
+say	[Pierrot]	[小丑]
+say	The same boring day, like yesterday and the day before.\nOnly positive thinking will get you out of this funk. Smile and be nice to others, and maybe Lady Luck will brighten your day.	跟昨天、前天一樣無聊的一天。\n只有正面思考才能擺脫低潮。保持笑容、善待別人，說不定幸運女神會讓你的一天亮起來。
+say	Ack, you shouldn't have gotten out of bed. Wherever you go, trouble follows.\nI strongly recommend you stay at the Shelter for the day. Sleep off bad luck.	哎呀，你今天就不該下床的。不管走到哪，麻煩都會跟著你。\n強烈建議你今天待在避難所，把霉運睡掉吧。
+say	Not a bad day, but you'll have to work to enjoy some good luck.\nGo to the Excavation Site and dig up some dirt. You may find some treasure.	不壞的一天，不過得努力才能享受好運。\n去挖掘現場挖挖土吧，說不定會挖到寶。
+say	The luckiest day of your life! Wherever you go, you'll find wealth and friends.\nMaybe you'll find some historic artifacts buried in this place. That'll be awesome, huh?	你人生中最幸運的一天！不管走到哪，都會遇到財富和朋友。\n說不定你會挖到埋在這裡的歷史文物。那就太棒了，對吧？
+say	[Pierrot]\nDo you like my reading? Or do you hate it?\nYour future is pliable--you can shape it however you want.\nDon't get too excited or depressed. Just stay focused on your goal.	[小丑]\n喜歡我的占卜嗎？還是討厭呢？\n你的未來是可以改變的──你想怎麼塑造都可以。\n別太興奮，也別太沮喪。專注在你的目標上就好。
+say	[Pierrot]\nAll right, come back if you want another reading.	[小丑]\n好啦，想再占卜一次就回來吧。
+say	[Excavator]\nThe owner of this house must have been an important figure in Verus City.\nPiles of official documents are discovered in this room.	[考古隊員]\n這棟房子的主人一定是貝魯茲市的重要人物。\n這個房間裡發現了成堆的公文。
+say	[Excavator]\nMost of the documents contain petty civil complaints, like water problems and neighbor disputes.\nAll the documents, however, contain the initials, OX. I don't know if they're of a name or an abbreviation of some sort.	[考古隊員]\n大部分文件都是瑣碎的民怨，像是用水問題和鄰居糾紛。\n不過所有文件上都有OX這兩個縮寫字母。不知道是人名，還是某種縮寫。
+say	- The building entrance shows distinctive wear and tear, indicating abuse by a steady stream of traffic. YHT and DO NOT YELL are written on the door. -	－建築入口有明顯的磨損，看得出經常有大量人潮進出。門上寫著YHT和DO NOT YELL。－
+say	[Excavator]\nThis building is fully furnished, yet there is no sign of habitation.\nMaybe the owner lived somewhere else, like in a summer house or something.	[考古隊員]\n這棟建築家具齊全，卻沒有人住過的跡象。\n也許主人住在別的地方，像是避暑別墅之類的。
+say	- ZERT... is written on the door. The rest of the writing looks like it was scratched off with a stone.-	－門上寫著ZERT……後面的字看起來像是被人用石頭刮掉了。－
+say	- +1 is written on the door. What could it mean? -	－門上寫著+1。這是什麼意思呢？－
+say	[Excavator]\nThe owner of this house must have been a dancer. Her wardrobe is full of glittery stage clothes.\nJudging by their size, she must have been very tall for a woman. I wonder how she looked like.	[考古隊員]\n這棟房子的主人一定是位舞者。她的衣櫃裡塞滿了閃亮亮的舞台服裝。\n從尺寸看來，以女性來說她一定非常高。不知道她長什麼樣子。
+say	- KDY is written on the door. Sooty streaks that spread outward from the inside to the entrance indicate frequent explosions. -	－門上寫著KDY。從屋內往入口擴散的煤灰痕跡，顯示這裡經常發生爆炸。－
+say	- KJH is written on the door. The entrance wall is dotted with tiny squares of paper containing time and numbers. -	－門上寫著KJH。入口的牆上貼滿了寫著時間和數字的小紙片。－
+say	- PKY is written on the door. Empty liquor bottles are littered around the house. -	－門上寫著PKY。房子周圍散落著空酒瓶。－
+say	- DGDG'S BOARD is written on the door. What does that mean? -	－門上寫著DGDG'S BOARD。這是什麼意思？－
+say	- THE SUNS is written on the door. -	－門上寫著THE SUNS。－
+say	[Excavator]\n*Cough Cough* The owner of this house was a hoarder.\nLots of books. Lots of cat furballs. Lots of Assassin pictures. *Cough Cough*	[考古隊員]\n*咳咳* 這棟房子的主人是個囤積狂。\n一大堆書、一大堆貓毛球、一大堆刺客的畫像。*咳咳*
+say	[Excavator]\nThis house is full of red mushrooms. Are they edible? Why are they only found inside this house? Was the owner farming them?	[考古隊員]\n這棟房子裡長滿了紅色的蘑菇。能吃嗎？為什麼只有這棟房子裡有？是主人種的嗎？
+say	- MARES is written on the door, along with various drawings that seem to symbolize pirates. -	－門上寫著MARES，還有各種看起來象徵海盜的塗鴉。－
+say	- LMH is written on the door, along with a flurry of hearts drawn on an edge. -	－門上寫著LMH，邊緣還畫了一大堆愛心。－
+say	- MISA is written on the door. Various toy weapons are littered around the building. -	－門上寫著MISA。建築周圍散落著各式各樣的玩具武器。－
+say	[Excavator]\n...	[考古隊員]\n……
+say	[Excavator]\nVarious pictures are found in this house, all of them featuring the owner with different men.\nI find that curious.	[考古隊員]\n這棟房子裡找到了各式各樣的照片，每一張都是屋主跟不同的男人合照。\n我覺得很耐人尋味。
+say	- ELTOHC is written on the door. In the center of the door is a W drawn in a circle. It could have been the owner's favorite letter. -	－門上寫著ELTOHC。門的正中央畫著一個圈起來的W，也許是屋主最喜歡的字母。－
+say	- LEONA'S BIRD HEAVEN is written on the door. Unsurprisingly, bird feathers are littered around the house. -	－門上寫著LEONA'S BIRD HEAVEN。不出所料，房子周圍散落著鳥的羽毛。－
+say	- KURAT is written on the door. The building wall is littered with hand-drawn skulls. -	－門上寫著KURAT。建築的牆上畫滿了手繪的骷髏頭。－
+say	- KSY is written on the door. A poster with The Performance of the Century! boldly printed across it is hung on the entrance wall. -	－門上寫著KSY。入口的牆上掛著一張海報，上面用粗體大大印著「世紀大公演！」。－
+say	- BIBIC & MORZIP'S LOVE HOUSE is written on the door. A couple must have lived in this house. -	－門上寫著BIBIC & MORZIP'S LOVE HOUSE。這棟房子裡一定住過一對情侶。－
+say	[Excavator]\nThe owner of this house must have been a collector of some sort. There are many pictures of women in strange-looking dresses.	[考古隊員]\n這棟房子的主人一定是某種收藏家。這裡有很多女性穿著奇特服裝的照片。
+say	[Excavator]\nDid you see the SKM drawn on the door? That reminds me of the other house with hearts drawn on its door.\nI hope it's not one of those childish customs. You know, to mark someone as theirs.	[考古隊員]\n你有看到門上畫的SKM嗎？這讓我想起另一棟門上畫著愛心的房子。\n希望不是那種幼稚的習俗，你知道的，用來標記某人是自己的。
+say	- HDY is written on the door. -	－門上寫著HDY。－
+say	- BRAN is written on the door. Rows of empty bottles are standing on a side of the house. -	－門上寫著BRAN。房子的一側擺著一排排空瓶。－
+say	- KYH is written on the door. This building is in better condition than the rest in the neighborhood.-	－門上寫著KYH。這棟建築的狀況比附近其他建築都好。－
+say	- YAOB is written on the door, along with drawings of round, furry animals. -	－門上寫著YAOB，還畫著圓滾滾、毛茸茸的動物。－
+say	[Excavator]\nThis house is suspected to belong to a couple named SSUL and SINYC.\nThe house is filled with incredible things. Everything in it is just gorgeous.	[考古隊員]\n這棟房子推測屬於一對名叫SSUL和SINYC的夫婦。\n房子裡塞滿了不可思議的東西，每一樣都美極了。
+say	- LMS is written on the door, along with Composition Specialist on an edge. -	－門上寫著LMS，邊緣還寫著「作曲專家」。－
+say	- KJK is written on the door. -	－門上寫著KJK。－
+say	- LJH is written on the door. The building wall is covered with numerous grocery store stickers. -	－門上寫著LJH。建築的牆上貼滿了雜貨店的貼紙。－
+say	- YG is written on the door. A large picture of a smiling baby is visible through a window. -	－門上寫著YG。從窗戶可以看到一張嬰兒笑臉的大照片。－
+say	- CHJ is written on the door. -	－門上寫著CHJ。－
+say	[Archaeologist]\nSometimes, we gather around to talk.\nSharing information is a part of the job.	[考古學家]\n我們有時會聚在一起聊聊。\n分享情報也是工作的一部分。
+say	[Historian]\nWhat's the hardest thing about my job?\nWhen I'm forced to eat a terrible lunch provided by my sponsor.	[歷史學家]\n我的工作最辛苦的是什麼？\n就是被迫吃贊助商提供的難吃午餐。
+say	[Historian]\nIn fact, it's been that way since I arrived in Verus City.\nToday was not an exception.	[歷史學家]\n其實從我來到貝魯茲市以來就一直是這樣。\n今天也不例外。
+say	[New Excavator]\nI have a lot to learn, and I'm a fast learner.\nFor now, I'm doing mostly physical tasks.	[菜鳥考古隊員]\n我要學的東西還很多，不過我學得很快。\n目前我做的大多是體力活。
+say	[New Excavator]\nI'm given free food, a place to sleep, and money. What else can I ask for?	[菜鳥考古隊員]\n有免費的食物、睡覺的地方，還有錢可以拿。還能要求什麼呢？
+say	[Civilization Researcher]\nI thought this was a part of Juperos.\nI'm now reconsidering that theory.	[文明學者]\n我原本以為這裡是優配擂斯的一部分。\n現在我正在重新思考這個理論。
+say	[Civilization Researcher]\nVerus is similar to Juperos, yet different.\nEverything about it is more refined and sophisticated somehow.	[文明學者]\n貝魯茲跟優配擂斯很像，卻又不同。\n這裡的一切不知為何都更精緻、更複雜。
+say	[Scientist]\nThis city's level of mechanical engineering is astonishing.\nThere's no trace of magic.	[科學家]\n這座城市的機械工程水準令人驚嘆。\n完全沒有魔法的痕跡。
+say	[Scientist]\nBut I'm concerned:\nrapid development and sudden introduction of advanced technology could do more harm than good.	[科學家]\n不過我很擔心：\n快速的發展和突然引進先進技術，可能弊多於利。
+say	^FF0000- Caution -\n- For your safety, -\n- avoid running -\n- or jumping -\n- while inside. -^000000	^FF0000－注意－\n－為了您的安全，－\n－在室內請勿奔跑－\n－或跳躍。－^000000
+say	[Merchant]\nHo ho ho!\nI came first, so I took the best spot!	[商人]\n呵呵呵！\n我先來的，所以佔到了最好的位置！
+say	[Adventurer ?]\n*Stomach rumbles*\nAww, I'm hungry...	[冒險者？]\n*肚子咕嚕咕嚕叫*\n唉，好餓……
+say	[Adventurer]\nBut I have no money to buy food...	[冒險者]\n可是我沒錢買食物……
+say	[Jean Baljean]\nUgh, I was struck 19 times for a piece of bread.	[尚巴強]\n唉，為了一塊麵包被打了19下。
+say	[Adventurer]\nMushrooms growing out of rocks.\nHow resilient!	[冒險者]\n蘑菇從石頭裡長出來。\n生命力真強！
+say	[Adventurer]\nArgh!\nSo many paths are blocked!	[冒險者]\n啊啊！\n好多路都被擋住了！
+say	[Cow]\n*Moo*	[牛]\n*哞*
+say	[Adventurer]\nHeh. *Drool*\nThis place is incredible!	[冒險者]\n嘿嘿。*流口水*\n這地方太不可思議了！
+say	[Adventurer]\nThis site is amazing.\nNo wonder why Rekenber called dibs on it.	[冒險者]\n這座遺跡太驚人了。\n難怪雷根貝勒搶先把它佔下來。
+say	[Adventurer]\nI want to find something awesome!	[冒險者]\n我想找到超厲害的東西！
+say	[Adventurer]\nThe coming era will be yours.	[冒險者]\n未來的時代屬於你們。
+say	[Warning]\nAttention visitors of Phantasmagorika,	[警告]\n夢幻祕境的訪客請注意，
+say	[Warning]\na cult group called the Doom Prayers has been frequently sighted in this area.	[警告]\n有個名叫滅亡祈福會的邪教團體經常在這一帶出沒。
+say	[Warning]\nIf you're a victim or a witness to the group's harassment, please report to the Phantasmagorika Police.\n- Phantasmagorika Police Chief -	[警告]\n如果您遭到該團體騷擾或目擊騷擾行為，請向夢幻祕境保安隊通報。\n－夢幻祕境保安隊長－
+say	[Adventurer Cat]\nI must investi... ga... te...\nZzz... Zzz...	[冒險喵]\n我得調……查……\nZzz……Zzz……
+say	[Adventurer Cat]\n*Purr*\n*Meow*	[冒險喵]\n*呼嚕*\n*喵*
+say	[Adventurer Cat]\nFor some reason, I can't stand up.\n*Meow*	[冒險喵]\n不知道為什麼，我站不起來。\n*喵*
+say	[Adventurer Cat]\nI've got a good spot.\n*Purr*	[冒險喵]\n我找到一個好位置了。\n*呼嚕*
+say	[Adventurer]\nAh!\nI want to see!\nWhy can't I go in?!	[冒險者]\n啊！\n我想看！\n為什麼我不能進去？！
+say	[Adventurer]\nAll right!\nThis time, I'm going to write a report on a field trip to Phantasmagorika.	[冒險者]\n好！\n這次我要寫一份夢幻祕境的校外考察報告。
+say	[Adventurer]\nProfessor Jones will be so impressed he'll give me A+. *Chuckle*	[冒險者]\n瓊斯教授一定會很驚豔，給我A+。*嘻嘻*
+say	[Adventurer]\nToh!\nSound mind, sound body!	[冒險者]\n嘿！\n健全的心靈寓於健全的身體！
+say	[Adventurer]\nI'd better pack enough potions for the trip to Phantasmagorika.	[冒險者]\n去夢幻祕境之前，最好帶足藥水。
+say	[Adventurer]\nI'm impressed by Rekenber's support.\nUm...	[冒險者]\n雷根貝勒的支援真讓我佩服。\n嗯……
+say	[Merchant]\nOoooh!\nI've found a perfect spot for my business!	[商人]\n喔喔喔！\n我找到做生意的絕佳位置了！
+say	[Adventurer]\nElevator? The scientific advancement of Schwarzwald is astonishing!	[冒險者]\n電梯？秀發茲發德的科學進步真是驚人！
+say	[Adventurer]\nAn ancient civilization. Doesn't that sound incredible?\nI feel like I can hear ancient machines moving with loud clanking noises.	[冒險者]\n古代文明。聽起來是不是很不可思議？\n我好像聽得到古代機械哐啷哐啷運轉的聲音。
+say	[Adventurer]\n*Dreamy eyes*\n*Gaping mouth*	[冒險者]\n*眼神陶醉*\n*嘴巴張大*
+say	[Adventurer]\nGeez, this place is already crammed!\nJust looking at these people makes me tired.	[冒險者]\n天啊，這裡已經擠滿人了！\n光看這些人我就累了。
+say	[Elisha]\nIt was working fine just a moment ago.\nI'm sorry.\nI'll have to call in a technician. Please use the stairs instead.	[愛莉莎]\n剛剛明明還好好的。\n很抱歉，\n我得叫技術人員來。請改走樓梯。
+say	[Elisha]\n^0000FFPhantasmagorika is past the tunnel to the south from the southeast gate outside Juperos Ruins.^000000	[愛莉莎]\n^0000FF從優配擂斯廢墟外的東南門往南穿過隧道，就是夢幻祕境。^000000
+say	[Elisha]\nThere are elevator doors near the fountain in the center of the place. Could you check what happened to the elevator?	[愛莉莎]\n這裡正中央的噴水池附近有電梯門。能幫我看看電梯怎麼了嗎？
+say	- You are carrying too many items to proceed with the quest -	－身上的物品太多，無法進行任務－
+say	- Someone died! -	－有人死了！－
+say	- Unfortunately, the person who died stuck in the elevator door, and the elevator that opened and closed constantly stuck to him.. -	－很不幸，死者卡在電梯門上，不斷開開關關的電梯門一直夾著他……－
+say	[Fallen Man]\n......	[倒臥的男子]\n……
+say	[{*}]\nCan you hear me?	[{*}]\n聽得到我說話嗎？
+say	[Fallen Man]\n...Leave me alone...	[倒臥的男子]\n……別管我……
+say	[Fallen Man]\nI am fine, let me go..	[倒臥的男子]\n我沒事，讓我走……
+say	[{*}]\nBut you don't look like it's nothing...\nWait here,\nI will help you.	[{*}]\n可是你看起來不像沒事……\n在這裡等著，\n我來幫你。
+say	[Fallen Man]\nJust telling you that I dont... Hey! My waist!!!	[倒臥的男子]\n就跟你說我沒……喂！我的腰！！！
+say	[{*}]\nI will help you find a doctor!	[{*}]\n我幫你找醫生！
+say	[Fallen Man]\nExcuse me, thank you.	[倒臥的男子]\n不好意思，謝謝你。
+say	later, the boys lying on the stretcher were embarrassed and suddenly grabbed my hand..	後來，躺在擔架上的男孩們一臉難為情，突然抓住我的手……
+say	Later, the boy lying on the stretcher looked embarrassed and suddenly put a small fruit in my hand..	後來，躺在擔架上的男孩一臉難為情，突然把一顆小果實塞進我手裡……
+say	[Elisha]\nWeird!! How can the elevator suddenly move again?\nmaybe the following people have something to do?	[愛莉莎]\n奇怪！！電梯怎麼突然又能動了？\n難道跟下面這些人有關？
+say	[Elisha]\nMy company Rekenber is in partnership with the Eden Group\nfor the ^0000FFPhantasmagorika excavation project^000000.	[愛莉莎]\n我任職的雷根貝勒公司與伊甸園合作，\n推動^0000FF夢幻祕境挖掘計畫^000000。
+say	[Elisha]\nThe newly discovered legacy of the ancients: Phantasmagorika!\nContact the ^0000FFEden Group^000000 to join its Phantasmagorika excavation project!	[愛莉莎]\n新發現的古代遺產：夢幻祕境！\n想參加夢幻祕境挖掘計畫，請洽^0000FF伊甸園^000000！
+say	[Elisha]\nGood day.\nPlease say your name, so I can check your registration.	[愛莉莎]\n您好。\n請告訴我您的名字，我來確認您的登記資料。
+menu	Say your name.	說出名字。
+menu	Ask about the registration.	詢問登記的事。
+say	[Elisha]	[愛莉莎]
+say	Um, let's see...\nI'm sorry, but you're not on the list. Could you check your registration status?	嗯，我看看……\n很抱歉，名單上沒有您。能請您確認一下登記狀態嗎？
+say	You're back already.	您已經回來啦。
+say	[Elisha]\nLet's see...\nAh, I've found your name.\nWould you like to ^0000FFmove to Phantasmagorika^000000 now?	[愛莉莎]\n我看看……\n啊，找到您的名字了。\n您現在要^0000FF前往夢幻祕境^000000嗎？
+say	[Elisha]\nHave a good day.	[愛莉莎]\n祝您有美好的一天。
+say	[Elisha]\nLet me send you to Phantasmagorika.	[愛莉莎]\n我送您前往夢幻祕境。
+say	[Elisha]\nFor your safety, please avoid running or jumping while inside.	[愛莉莎]\n為了您的安全，在室內請勿奔跑或跳躍。
+say	[Elisha]\nReady?\nHave a safe exploration!	[愛莉莎]\n準備好了嗎？\n祝您探索平安！
+say	^FF0000- BEEP-! -\n- Service temporarily unavailable. -^000000	^FF0000－嗶──！－\n－服務暫時停止。－^000000
+say	[Elisha]\nUm?\nCould you hold on a moment?	[愛莉莎]\n咦？\n能請您稍等一下嗎？
+say	[Elisha]\nUm...\nWhat's wrong with it?\nPlease give me a moment.	[愛莉莎]\n嗯……\n這是怎麼了？\n請稍等一下。
+say	[Elisha]\nUh-oh.\nIs it out of order?\nIt can't be!	[愛莉莎]\n糟了。\n故障了嗎？\n怎麼會！
+say	[Elisha]\nI'm sorry, {*}.\nI know you're registered for the service, but it's out of order at this moment.\nI'm sorry for this inconvenience.	[愛莉莎]\n{*}，很抱歉。\n我知道您已經登記使用這項服務，但它現在故障了。\n造成您的不便，真的很抱歉。
+say	[Elisha]\nThere are elevator doors near the fountain in the center of the place. Could you check what happened to the elevator?\nI'm so sorry for all this.	[愛莉莎]\n這裡正中央的噴水池附近有電梯門。能幫我看看電梯怎麼了嗎？\n真的很抱歉麻煩您。
+say	It was working fine just a moment ago.\nI'm sorry.\nI'll have to call in a technician. Please use the stairs instead.	剛剛明明還好好的。\n很抱歉，\n我得叫技術人員來。請改走樓梯。
+say	I'm sorry.\nThe elevator is currently out of order.	很抱歉。\n電梯目前故障中。
+say	God! How come again!!!\nThis bad elevator is always broken! Everyday!!!	天啊！怎麼又來了！！！\n這台爛電梯老是壞！每天都壞！！！
+say	Let's see...\nA... B... C... D... E... F... Ah, there it is!	我看看……\nA……B……C……D……E……F……啊，在這裡！
+say	[Elisha]\n{*}, your registration has been confirmed.\nWould you like to move to Phantasmagorika?	[愛莉莎]\n{*}，您的登記已經確認。\n要前往夢幻祕境嗎？
+say	[Elisha]\n*Clears her throat*\nThis facility is provided by ^0000FFRekenber^000000	[愛莉莎]\n*清了清喉嚨*\n本設施由^0000FF雷根貝勒^000000提供，
+say	[Elisha]\nto ^0000FFthe members of the Eden Group^000000 for their safe transportation to ^0000FFPhantasmagorika^000000.	[愛莉莎]\n讓^0000FF伊甸園成員^000000能安全前往^0000FF夢幻祕境^000000。
+say	[Elisha]\nTo use this facility, you must be ^0000FFa member of the Eden Group who is registered for the Phantasmagorika excavation project^000000.	[愛莉莎]\n要使用本設施，您必須是^0000FF已登記夢幻祕境挖掘計畫的伊甸園成員^000000。
+say	[Elisha]\nYou can register for the use of the facility at ^0000FFRekenber Corporation Headquarters^000000, so long as you're a registered excavator of the Eden Group.	[愛莉莎]\n只要您是伊甸園已登記的考古隊員，就可以到^0000FF雷根貝勒公司總部^000000登記使用本設施。
+menu	Ask for directions.	詢問怎麼走。
+say	[Elisha]\nTo register for the use of the facility, please visit ^0000FFRekenber Corporation Headquarters in Lighthalzen and talk to Leitner at the information desk to the west from the main entrance on the first floor^000000.	[愛莉莎]\n要登記使用本設施，請前往^0000FF里希塔樂鎮的雷根貝勒公司總部，找一樓正門往西的服務台的萊特諾^000000。
+say	[Elisha]\nThe whole registration process may sound cumbersome, but using the elevator is worth the trouble.	[愛莉莎]\n整個登記流程聽起來也許很麻煩，但搭電梯絕對值得。
+say	[Leitner]	[萊特諾]
+say	Heya!\nWhat brings you here, sweetheart?\nIf you're looking for a shoulder to cry on, I'm here.	嗨！\n親愛的，什麼風把你吹來了？\n如果你需要一個肩膀依靠，我就在這裡。
+menu	Ask about the registration process.	詢問登記流程。
+say	[Leitner]\nOh.\nI should have known.\nYou mean the elevator to Phantasmagorika, eh?	[萊特諾]\n喔。\n我早該想到的。\n你是說通往夢幻祕境的電梯吧？
+say	[Leitner]\nWhen I first got this job, the elevator was private and I did diddly-squat.	[萊特諾]\n我剛接下這份工作的時候，電梯是私人專用的，我什麼事都不用做。
+say	[Leitner]\nThen, the management opened it to the public and my life went straight to hell.	[萊特諾]\n後來管理層把它開放給大眾，我的人生就直接掉進地獄了。
+say	[Leitner]\nAh, why me?!\nGoodbye, peaceful days!\nI'm so busy that I barely have time for the ladies.	[萊特諾]\n啊，為什麼是我？！\n再見了，平靜的日子！\n我忙到幾乎沒時間陪女士們了。
+say	[Leitner]\nAnyway, let's get you registered. I want to get back to my break.\nErr... Write down your name here, and put your fingerprint next to it.\nDone. Easy, huh?	[萊特諾]\n總之，先幫你登記吧。我想回去休息了。\n呃……在這裡寫上你的名字，然後在旁邊按個指印。\n好了。很簡單吧？
+say	[Leitner]\nI know, I know; why the extra step when the elevator is open to the public?	[萊特諾]\n我知道、我知道，電梯都開放給大眾了，幹嘛還要多這道手續？
+say	^0000FF- BEEP-! -\n- The following users -\n- have been registered. -^000000	^0000FF－嗶──！－\n－以下使用者－\n－已完成登記。－^000000
+say	[Leitner]\nAlright,\nyou're good to go.\nNow you can use the elevator.	[萊特諾]\n好了，\n你可以走了。\n現在你可以使用電梯了。
+say	I know, I know; why the extra step when the elevator is open to the public?	我知道、我知道，電梯都開放給大眾了，幹嘛還要多這道手續？
+say	[Leitner]\nNow you can use the elevator.	[萊特諾]\n現在你可以使用電梯了。
+say	The elevator breaks almost every day, probably from carrying too many people.\nAh, I need rest. Sigh.	電梯幾乎每天都壞，大概是載太多人了吧。\n啊，我需要休息。唉。
+say	[Scarlet]\nHey! That has been solved!\nHey... sorry, I shouldn't laugh, but it's really funny... oh...	[史嘉莉]\n喂！那個已經解決了！\n喂……抱歉，我不該笑的，可是真的太好笑了……喔……
+say	[Scarlet]	[史嘉莉]
+say	*Clears her throat*\nThis facility is provided by ^0000FFRekenber^000000	*清了清喉嚨*\n本設施由^0000FF雷根貝勒^000000提供，
+say	[Scarlet]\nto ^0000FFthe members of the Eden Group^000000 for their safe transportation to ^0000FFPhantasmagorika^000000.	[史嘉莉]\n讓^0000FF伊甸園成員^000000能安全前往^0000FF夢幻祕境^000000。
+say	[Scarlet]\nTo use this facility, you must be ^0000FFa member of the Eden Group who is registered for the Phantasmagorika excavation project^000000.	[史嘉莉]\n要使用本設施，您必須是^0000FF已登記夢幻祕境挖掘計畫的伊甸園成員^000000。
+say	[Scarlet]\nYou can register for the use of the facility at ^0000FFRekenber Corporation Headquarters^000000, so long as you're a registered excavator of the Eden Group.	[史嘉莉]\n只要您是伊甸園已登記的考古隊員，就可以到^0000FF雷根貝勒公司總部^000000登記使用本設施。
+say	[Scarlet]\nOnce you are registered, please double-check your registration status before using the facility.	[史嘉莉]\n登記完成後，使用本設施前請再次確認您的登記狀態。
+say	What did you do in the elevator?	你們在電梯裡做了什麼？
+say	[Scarlet]\nI told you not to run or jump inside the elevator!	[史嘉莉]\n我說過在電梯裡不要奔跑或跳躍！
+say	[Scarlet]\nI can't believe you crushed the doors!	[史嘉莉]\n真不敢相信你們把門都壓壞了！
+say	[Mark]\nIt's my fault.\nI should have kept a tight rein on him.	[馬克]\n是我的錯。\n我應該好好管住他的。
+say	[Du]\nHow do you expect me to trust myself to such a shoddy machine?	[杜爾]\n這麼爛的機器，要我怎麼放心把自己交給它？
+say	[Mark]\nEnough!\nApologize to the lady!	[馬克]\n夠了！\n跟小姐道歉！
+say	[Du]\nBut he started it...	[杜爾]\n可是是他先開始的……
+say	[Mark]\n......	[馬克]\n……
+say	[Tamarin]\nI told you stop jumping!	[塔莫琳]\n我就叫你別再跳了！
+say	[Alph]\nYou guys,\nstop fighting.\nThe floor feels dangerously unstable.	[艾芙]\n你們幾個，\n別吵了。\n地板感覺搖搖晃晃的，很危險。
+say	[Scarlet]\nWe all should get off and call in a techni...	[史嘉莉]\n大家都先出去，叫技術人……
+say	^FF0000- THUD -^000000	^FF0000－咚－^000000
+say	[Maggi]\nKyaaaaah-!	[米奇]\n呀啊啊啊啊──！
+say	[Du]\nWah!\nThe floor rattled!	[杜爾]\n哇！\n地板在晃！
+say	[Scarlet]\nStop!\nEveryone, stay still!\nOr we might plummet to the bottom!	[史嘉莉]\n住手！\n大家都別動！\n不然我們可能會直接摔到底！
+say	[Scarlet]\nHey,\nyou!\nHelp!	[史嘉莉]\n喂，\n你！\n救命！
+say	[Scarlet]\nThis elevator is so unstable that none of us can move.\nCould you bring us something to ^0000FFsupport the floor^000000?	[史嘉莉]\n這台電梯太不穩了，我們誰都不敢動。\n能幫我們拿點東西來^0000FF撐住地板^000000嗎？
+say	[Scarlet]\nWe don't have time to wait for a technician!\nWe just need ^FF000030 Used Iron Plates from Dimiks^000000 in Juperos!	[史嘉莉]\n我們沒時間等技術人員了！\n只要^FF0000優配擂斯迪靡克身上的30個老舊的鐵板^000000就好！
+say	[Scarlet]\nPlease help us!	[史嘉莉]\n請救救我們！
+say	Careful!\nEveryone, stop moving!	小心！\n大家都別動！
+say	[Du]\nWAH-!\nWe're going to crash to the ground!	[杜爾]\n哇──！\n我們要摔到地上了！
+say	[Tamarin]\nDon't say that!\nThis is your fault!	[塔莫琳]\n別亂說！\n都是你害的！
+say	[Scarlet]\nQuiet, both of you!\nIf you move an inch, we are all going to die!	[史嘉莉]\n你們兩個都安靜！\n只要動一下，我們全都會死！
+say	[Scarlet]\nDid you bring Used Iron Plates?\nPlease push them in here carefully, one by one.	[史嘉莉]\n你帶老舊的鐵板來了嗎？\n請小心地一片一片推進來。
+say	[Scarlet]\nThey might not hold for long, but that should still be enough us to get out.	[史嘉莉]\n也許撐不了多久，但應該足夠讓我們出去了。
+menu	Push in Used Iron Plates.	推入老舊的鐵板。
+say	[Scarlet]\nNow, get off!\nThe plates won't hold for long!	[史嘉莉]\n快，出去！\n鐵板撐不了多久！
+say	[Du]\nThank the gods!\nHere, Maggi!\nTake my hand and get down.	[杜爾]\n謝天謝地！\n來，米奇！\n抓住我的手下來。

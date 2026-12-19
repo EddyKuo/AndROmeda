@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The login, char and map ports (code review §5 Wave 4, docs/9-archive/91-plans/917-plugin-platform-architecture.md §6.1): the TCP
+       listeners, the framing, the login and char servers and the map server with its packet handlers. GameServer gets it
+       from a factory (ServerNetwork.Create) like the storage and the GM commands. Microsoft.NETCore.App only. -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Bootstrap/RoServer.Bootstrap.csproj" />
+    <ProjectReference Include="../../src/RoServer.Core/RoServer.Core.csproj" />
+    <ProjectReference Include="../../src/RoServer.GameApi/RoServer.GameApi.csproj" />
+    <ProjectReference Include="../../src/RoServer.Protocol/RoServer.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- MapPacketRouterTests pins MapServer's routing table -->
+    <InternalsVisibleTo Include="RoServer.Integration.Tests" />
+  </ItemGroup>
+</Project>

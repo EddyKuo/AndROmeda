@@ -1,0 +1,232 @@
+{
+  // NPC coverage round 7 (2026-12-17): six-town NPCs whose branches the crawler and the other walk files left, each
+  // read out of the rathena script (file:line in the comments). Every walk starts from the crawl character (a novice,
+  // base 99, job 50, 10M zeny, npc_coverage.py prepare). "rand" queues the numbers the next rand(...) calls return
+  // (the server MCP's rand_next, test tooling); the other rand(...) calls follow RO_SCRIPT_RAND=cycle and the order of
+  // this file, so keep it.
+  "walks": [
+    // ---- Nia#yagu, geffen 122,77 (upstream/rathena/npc/quests/quests_geffen.txt:169-427) ----
+    // The three digits come from three rand(1,9) calls that must differ (:272-281); under cycle the three call sites
+    // always return the same digit and the loop never ends, so the digits are queued: 1, 2, 3 (the number 123).
+    // input(.@input,100,999) != 0 cancels (:292-297); 112 repeats a digit and 102 has a 0 (:301-311); 456 has none
+    // of the digits, 321 one strike and two balls, 213 the
+    // middle digit first (:322-337).
+    {
+      "name": "nia-number-match-practice",
+      "sources": ["upstream/rathena/npc/quests/quests_geffen.txt:225-232", "upstream/rathena/npc/quests/quests_geffen.txt:268-403"],
+      "steps": [
+        { "npc": "Nia#yagu", "map": "geffen", "x": 122, "y": 77, "rand": [1, 2, 3], "answers": [2, 112, 102, 456, 321, 213, 123] }
+      ]
+    },
+    // The real game: five misses (:404-425, "case 5" closes), a cancel, a first win that sets the record
+    // ($050908_minus1_yagu is 0: "!.@score_record", :366-383), the record holder's line, and a win that does not
+    // beat a record of -1 seconds (:385-399; any time is above it).
+    {
+      "name": "nia-number-match-five-misses",
+      "sources": ["upstream/rathena/npc/quests/quests_geffen.txt:240-246", "upstream/rathena/npc/quests/quests_geffen.txt:404-425"],
+      "steps": [
+        { "npc": "Nia#yagu", "map": "geffen", "x": 122, "y": 77, "rand": [1, 2, 3], "answers": [3, 456, 789, 456, 789, 456] },
+        { "npc": "Nia#yagu", "map": "geffen", "x": 122, "y": 77, "rand": [1, 2, 3], "answers": [3, 1000] }
+      ]
+    },
+    {
+      "name": "nia-number-match-record",
+      "sources": ["upstream/rathena/npc/quests/quests_geffen.txt:247-259", "upstream/rathena/npc/quests/quests_geffen.txt:349-399"],
+      "start": ["@set $050908_minus1_yagu 0"],
+      "steps": [
+        { "npc": "Nia#yagu", "map": "geffen", "x": 122, "y": 77, "rand": [4, 5, 6], "answers": [3, 456] },
+        { "npc": "Nia#yagu", "map": "geffen", "x": 122, "y": 77, "answers": [4] },
+        { "npc": "Nia#yagu", "map": "geffen", "x": 122, "y": 77, "commands": ["@set $050908_minus1_yagu -1"], "rand": [7, 8, 9], "answers": [3, 789] }
+      ]
+    },
+    // ---- Ledrion#payon::RelayLedrion, payon 103,113 (upstream/rathena/npc/quests/partyrelay.txt:18-380) ----
+    // The relay's start and its three tickets want the party leader, a guild (getcharid(2) > 0) and more than 5
+    // party members (getpartymember counts offline members too, :19-21): the walk starts from "crawl_party" (the
+    // crawler leads the --party characters, npc_coverage.py runs 5) and founds a guild with an Emperium (!guild).
+    // Start (:348-352), first ticket 7730 (:204-207), the relay stages 2, a later one, 12 and 23 (:196, :256, :155,
+    // :105), the tickets 7733 and 7737 (:163-172, :114-122) and the last one 7741 with each gift of rand(1,7) (:39-78).
+    {
+      "name": "party-relay-ledrion-leader",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:18-380"],
+      "party": true,
+      "start": ["!guild crawlers"],
+      "steps": [
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "answers": [1] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113 },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113 },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@set party_relay 5"] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@item 7733 1"] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113 },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@item 7737 1"] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113 },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@item 7741 1"], "rand": [2] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@item 7741 1"], "rand": [4] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@item 7741 1"], "rand": [6] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@item 7741 1"], "rand": [1] }
+      ]
+    },
+    // Without the leader's party: a guild member who leads no party (:265-273), and the tickets 7733, 7737 and 7741
+    // carried by someone the relay does not accept (:96-98, :146-153, :187-194).
+    {
+      "name": "party-relay-ledrion-no-party",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:146-153", "upstream/rathena/npc/quests/partyrelay.txt:187-194", "upstream/rathena/npc/quests/partyrelay.txt:265-273"],
+      "steps": [
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@item 7737 1"] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@itemreset", "@item 7733 1"] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@itemreset", "@item 7741 1"] },
+        { "npc": "Ledrion", "map": "payon", "x": 103, "y": 113, "commands": ["@itemreset", "!guild loners"] }
+      ]
+    },
+    // ---- Gatan#payon::RelayGatan, payon 83,327 (upstream/rathena/npc/quests/partyrelay.txt:386-1810) ----
+    // The relay stages 17..13 (:870-1010) at the hours they want (.@relaytime = gettime(DT_HOUR), :397): 15 at 8-10
+    // and another hour, 14 at 8 or later and before 8, 13 at 8-10, 21-23 and another hour. party_relay_lv 1 meets
+    // "BaseLevel > party_relay_lv + n". The else if at :909 (21 or later and before 1) and :948 (21 or later after
+    // 8 or later) never hold (tools/gate/npc_gaps.json).
+    {
+      "name": "party-relay-gatan-stages",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:866-1010"],
+      "start": ["@set party_relay_lv 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 17"], "hour": 12 },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 16"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 15"], "hour": 9 },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 15"], "hour": 12 },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 14"], "hour": 9 },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 14"], "hour": 3 },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 13"], "hour": 9 },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 13"], "hour": 22 },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 13"], "hour": 3 }
+      ]
+    },
+    // Ledrion's ticket (7738) below base level 40 (:550-696, none of the bands :678-695), and the Swordman's first
+    // ticket (7730) at 0-2 o'clock in the bands above 79, 69, 59 and 49 (:1638-1782) and at another hour (:1784).
+    {
+      "name": "party-relay-gatan-low-and-bands",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:550-696", "upstream/rathena/npc/quests/partyrelay.txt:1638-1800"],
+      "start": ["@job 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@blvl -70", "@item 7738 1"] },
+        { "commands": ["@blvl 70", "@itemreset", "@set party_relay 0"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 0", "@blvl -14", "@item 7730 1"], "hour": 1 },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 0", "@blvl -10", "@item 7730 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 0", "@blvl -10", "@item 7730 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 0", "@blvl -10", "@item 7730 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "commands": ["@set party_relay 0", "@item 7730 1"], "hour": 5 }
+      ]
+    },
+    // ---- Bard#2, geffen 132,38 (upstream/rathena/npc/quests/bard_quest.txt:32-1365) ----
+    // Stages 25 and 5 roll rand(1,50) and want 28..36 for the beggar's story (:405-412, :745-751): queued, then both
+    // answers. S_StorySong (:1000) with "Would you play a song?" and "Play an upbeat song~!" (:1150-1163): .@num 4
+    // (gef_bard_q 1) and 3 (gef_bard_q 21) roll rand(1,5) and want 3..5 for the quest offer (:1250-1320), taken and
+    // refused. The paid song without 500 zeny (:1128). The female side of stages 23 and 3 (:518, :852) and of the
+    // offer (:1253) in the walk after this one.
+    {
+      "name": "bard-geffen-rolls",
+      "sources": ["upstream/rathena/npc/quests/bard_quest.txt:387-443", "upstream/rathena/npc/quests/bard_quest.txt:733-780", "upstream/rathena/npc/quests/bard_quest.txt:1000-1365"],
+      "steps": [
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 25"], "rand": [30], "answers": [1] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 25"], "rand": [30], "answers": [2] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 5"], "rand": [30], "answers": [1] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 5"], "rand": [30], "answers": [2] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 1"], "rand": [3], "answers": [2, 2, 1] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 1"], "rand": [4], "answers": [2, 2, 2] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 21"], "rand": [5], "answers": [2, 2, 1] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 21"], "rand": [3], "answers": [2, 2, 2] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 1", "@zeny -100000000"], "answers": [2, 1] }
+      ]
+    },
+    {
+      "name": "bard-geffen-female",
+      "sources": ["upstream/rathena/npc/quests/bard_quest.txt:485-560", "upstream/rathena/npc/quests/bard_quest.txt:818-900", "upstream/rathena/npc/quests/bard_quest.txt:1250-1260"],
+      "female": true,
+      "steps": [
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 23"] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 3"] },
+        { "npc": "Bard#2", "map": "geffen", "x": 132, "y": 38, "commands": ["@set gef_bard_q 1"], "rand": [3], "answers": [2, 2, 1] }
+      ]
+    },
+    // ---- Reward Coordinator, morocc 54,190 (upstream/rathena/npc/re/quests/quests_15_1.txt:6177-6240) ----
+    // The click first erases the even quests 5252..5264 one has (:6178-6181; the loop's variable hides the ids from
+    // npc_seeds.py). Its reward part counts quests no quest database has (tools/gate/npc_gaps.json).
+    {
+      "name": "reward-coordinator-erase",
+      "sources": ["upstream/rathena/npc/re/quests/quests_15_1.txt:6177-6186"],
+      "steps": [
+        { "npc": "Reward Coordinator", "map": "morocc", "x": 54, "y": 190, "commands": ["@setquest 5252", "@setquest 5264"], "answers": [1] }
+      ]
+    },
+    // ---- Shorty#fgtg01, izlude 1,1 (upstream/rathena/npc/re/quests/HelpMeShorty.txt:274-1215) ----
+    // Past the Salty intro (quest 14689 begun, :275-300) and below base level 31 the menu offers "Give me strength!"
+    // (:322-363), whose answer depends on checkquest(14695,PLAYTIME): none, running, run out (:422-450). "Break up
+    // now" (:1170-1215) with isbegin_quest(14693) 0 (below level 31), 1 and 2 (14694 begun makes .@state 1,
+    // :303-304). Every click first rolls rand(4) for a line of chat (:324, :365): queued 0, the one without a menu.
+    // The NPC stands at 1,1: "move" brings it near (@npcmove).
+    {
+      "name": "shorty-strength-and-break-up",
+      "sources": ["upstream/rathena/npc/re/quests/HelpMeShorty.txt:274-450", "upstream/rathena/npc/re/quests/HelpMeShorty.txt:1170-1215"],
+      "start": ["@setquest 14689", "@blvl -70"],
+      "steps": [
+        { "npc": "Shorty#fgtg01", "map": "izlude", "x": 1, "y": 1, "move": "Shorty#fgtg01", "rand": [0], "answers": [1] },
+        { "npc": "Shorty#fgtg01", "map": "izlude", "x": 1, "y": 1, "move": "Shorty#fgtg01", "rand": [0], "answers": [1] },
+        { "npc": "Shorty#fgtg01", "map": "izlude", "x": 1, "y": 1, "move": "Shorty#fgtg01", "quests": [{"id": 14695, "state": 1, "expired": true}], "rand": [0], "answers": [1] },
+        { "npc": "Shorty#fgtg01", "map": "izlude", "x": 1, "y": 1, "move": "Shorty#fgtg01", "rand": [0], "answers": [8, 1] },
+        { "npc": "Shorty#fgtg01", "map": "izlude", "x": 1, "y": 1, "move": "Shorty#fgtg01", "commands": ["@blvl 70", "@erasequest 14693", "@setquest 14693"], "rand": [0], "answers": [4, 1] },
+        { "npc": "Shorty#fgtg01", "map": "izlude", "x": 1, "y": 1, "move": "Shorty#fgtg01", "commands": ["@completequest 14693", "@setquest 14694"], "rand": [0], "answers": [4, 1] }
+      ]
+    },
+    // ---- Pet Trader#1, prontera 210,209 (upstream/rathena/npc/re/merchants/pet_trader.txt:10-160) ----
+    // The tickets are read in a loop over an array (:126), which npc_seeds.py does not follow. Two tickets: the menu
+    // lists them, the second is traded; "No" on the question; a full bag (:149).
+    {
+      "name": "pet-trader-tickets",
+      "sources": ["upstream/rathena/npc/re/merchants/pet_trader.txt:10-160"],
+      "steps": [
+        { "npc": "Pet Trader#1", "map": "prontera", "x": 210, "y": 209, "commands": ["@item 6116 1", "@item 6157 1"], "answers": [1, 2, 1] },
+        { "npc": "Pet Trader#1", "map": "prontera", "x": 210, "y": 209, "commands": ["@item 6157 1"], "answers": [1, 1, 2] },
+        { "npc": "Pet Trader#1", "map": "prontera", "x": 210, "y": 209, "commands": ["@item 6157 1", "!fill"], "answers": [1, 1, 1] }
+      ]
+    },
+    // ---- Hypnotist#novice, izlude 127,175 (upstream/rathena/npc/re/other/resetskill.txt:20-140) ----
+    // The reset wants an empty bag (Weight == 0, :95): !unequip and @itemreset first (@itemreset leaves worn items). A Taekwon at base level 50 or more is sent
+    // away (:111); a Swordman below 50 gets the skill reset (:125 false side).
+    {
+      "name": "hypnotist-resets",
+      "sources": ["upstream/rathena/npc/re/other/resetskill.txt:40-135"],
+      "steps": [
+        { "npc": "Hypnotist#novice", "map": "izlude", "x": 127, "y": 175, "commands": ["@job 1", "!unequip", "@itemreset"], "answers": [2, 1] },
+        { "npc": "Hypnotist#novice", "map": "izlude", "x": 127, "y": 175, "commands": ["@job 4046", "!unequip", "@itemreset"], "answers": [2, 1] },
+        { "npc": "Hypnotist#novice", "map": "izlude", "x": 127, "y": 175, "commands": ["@job 1", "@blvl -60", "!unequip", "@itemreset"], "answers": [3, 1] }
+      ]
+    },
+    // ---- Dequ'ee, geffen 154,143 (upstream/rathena/npc/quests/first_class/tu_sword.txt:1002-1935) ----
+    // A Knight (second class) and a Mage are sent away (:1008-1020). Stage 18 (:1105). Stage 15 asks for four
+    // passwords in turn (:1856-1915): all four, then each one wrong after the ones before it. A walk keeps its
+    // state from step to step: the character is a Swordman from step 3 on.
+    {
+      "name": "dequee-passwords",
+      "sources": ["upstream/rathena/npc/quests/first_class/tu_sword.txt:1002-1935"],
+      "steps": [
+        { "npc": "Dequ'ee", "map": "geffen", "x": 154, "y": 143, "commands": ["@job 7"] },
+        { "npc": "Dequ'ee", "map": "geffen", "x": 154, "y": 143, "commands": ["@job 2"] },
+        { "npc": "Dequ'ee", "map": "geffen", "x": 154, "y": 143, "commands": ["@job 1", "@set tu_swordman 18"] },
+        { "npc": "Dequ'ee", "map": "geffen", "x": 154, "y": 143, "commands": ["@set tu_swordman 15"], "texts": ["victkleyundncem", "hekdlfiDrindkelsd", "ConBanfoevidehi", "TheisWesomeof"] },
+        { "npc": "Dequ'ee", "map": "geffen", "x": 154, "y": 143, "commands": ["@set tu_swordman 15"], "texts": ["victkleyundncem", "x"] },
+        { "npc": "Dequ'ee", "map": "geffen", "x": 154, "y": 143, "commands": ["@set tu_swordman 15"], "texts": ["victkleyundncem", "hekdlfiDrindkelsd", "x"] },
+        { "npc": "Dequ'ee", "map": "geffen", "x": 154, "y": 143, "commands": ["@set tu_swordman 15"], "texts": ["victkleyundncem", "hekdlfiDrindkelsd", "ConBanfoevidehi", "x"] }
+      ]
+    },
+    // ---- Young Man#magum1, morocc 248,159 (upstream/rathena/npc/quests/doomed_swords_quest.txt:796-1100) ----
+    // Stage 40 without the exact items (:879). At stage 41 rand(1,10) picks the sword (:977-990): queued 6 and 9 for
+    // the two swords the cycle did not give, and a full bag at the sword (S_GetSword, :1049).
+    {
+      "name": "doomed-swords-young-man",
+      "sources": ["upstream/rathena/npc/quests/doomed_swords_quest.txt:865-1100"],
+      "steps": [
+        { "npc": "Young Man#magum1", "map": "morocc", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 40"] },
+        { "npc": "Young Man#magum1", "map": "morocc", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 41"], "rand": [6] },
+        { "npc": "Young Man#magum1", "map": "morocc", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 41"], "rand": [9] },
+        { "npc": "Young Man#magum1", "map": "morocc", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 41", "!fill"], "rand": [1] }
+      ]
+    }
+  ]
+}

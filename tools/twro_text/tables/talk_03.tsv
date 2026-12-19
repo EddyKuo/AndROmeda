@@ -1,0 +1,708 @@
+# twro-text-all: npctalk / unittalk / mapannounce / announce / areaannounce / dispbottom / message / showscript / waitingroom text (tools/twro_text_prepare.py)
+# source: upstream/rathena/npc/re/instances/CentralLaboratory.txt
+# source: upstream/rathena/npc/re/instances/CharlestonCrisis.txt
+# source: upstream/rathena/npc/re/instances/CorOperation.txt
+# source: upstream/rathena/npc/re/instances/DeepForest.txt
+# source: upstream/rathena/npc/re/instances/DevilTower.txt
+# source: upstream/rathena/npc/re/instances/EclageInterior.txt
+# source: upstream/rathena/npc/re/instances/EddaHalfMoonInTheDaylight.txt
+talk	Federico : She's here.	費德里科博士：她來了。
+talk	?????: Chief director Lona Fresa of project particle accelerator.	？？？？？：粒子加速器計畫的總負責人，羅娜 普蕾莎。
+talk	Lona Fresa : Current time {*} Month {*} Day 25 minutes after 10.	羅娜 普蕾莎：現在時間 {*} 月 {*} 日 10 點 25 分。
+talk	Lona Fresa : Testing the effects of particle acceleration on its surroundings in an open space.	羅娜 普蕾莎：在開放空間中，測試粒子加速對周遭環境造成的影響。
+talk	Artemia : Aah... I really don't like this experiment.	阿爾忒米亞博士：啊……我真的不喜歡這個實驗。
+talk	Lona Fresa : Starting the experiment. Chief researcher Dr. Federico, Artemia, Silvia, Vincent and assistant researchers.	羅娜 普蕾莎：開始實驗。首席研究員費德里科博士、阿爾忒米亞、希爾維亞、文森特，以及各位助理研究員。
+talk	Artemia : Let us start~	阿爾忒米亞博士：那就開始吧～
+talk	Vincent : Starting rotation of generator.	文森特博士：開始轉動發電機。
+talk	Federico : Generator rotation fixed at 10000 RPM.	費德里科博士：發電機轉速固定在 10000 RPM。
+talk	Silvia : Voltage is still within the tolerance band.	希爾維亞博士：電壓仍在容許範圍內。
+talk	Lona Fresa : This experiment is for the creation of new material that hasn't existed before.	羅娜 普蕾莎：這次實驗是要創造出前所未有的新材料。
+talk	Lona Fresa : Recorders make sure to make detailed records of the catalyst bed's reaction when it is installed to the accelerator.	羅娜 普蕾莎：記錄員請注意，催化床安裝到加速器上之後，它的反應要詳細記錄下來。
+talk	Artemia : Contacting catalyst bed number 1.	阿爾忒米亞博士：正在接觸 1 號催化床。
+talk	Silvia : Generator voltage unstable. Still within tolerance band.	希爾維亞博士：發電機電壓不穩，仍在容許範圍內。
+talk	Silvia : Detecting heat close to the tolerance band between the catalyst bed and the accelerator!	希爾維亞博士：偵測到催化床和加速器之間的熱量逼近容許範圍！
+talk	Vincent : Accelerator is heating.	文森特博士：加速器正在升溫。
+talk	Vincent: 320c.	文森特博士：320 度。
+talk	Vincent : 670c It's heating up too fast!	文森特博士：670 度，升溫太快了！
+talk	Vincent : Broke through 1000c!!!! Dr. Fresa! We have to momentarily stop the device!	文森特博士：突破 1000 度了！！！！普蕾莎博士！我們必須先暫停裝置！
+talk	Lona Fresa : It is fine.	羅娜 普蕾莎：沒關係。
+talk	Silvia : It is not a simple problem. The temperature has far exceeded the predicted numbers!	希爾維亞博士：這不是小問題。溫度已經遠遠超出預測的數值了！
+talk	Lona Fresa : This problem was predicted. Maintain current state.	羅娜 普蕾莎：這個問題早就預料到了。維持現狀。
+talk	Artemia :  But at least.. I will have chicken later.	阿爾忒米亞博士：不過至少……待會有炸雞可以吃。
+talk	MA-4885: Receiving changed circumstance through main server. Detecting dimensional distortion between particle accelerator and catalyst.	MA-4885：接收到主伺服器傳來的狀況變化。偵測到粒子加速器與催化劑之間出現次元扭曲。
+talk	Artemia : Dr. Fresa! It's a dangerous situation of Mother Computer. Shut down the main power!	阿爾忒米亞博士：普蕾莎博士！母電腦的狀況很危險。關掉主電源！
+talk	MA-4885: Alert. New unidentified creature approaching from demi-plane.	MA-4885：警告。有不明的新生物正從半位面接近。
+talk	Vincent : What is going on. Somebody turn off that computer!	文森特博士：這是怎麼回事。誰把那台電腦關掉！
+talk	MA-4885: A new organism will be soon transmitted from the demi-plane.	MA-4885：新的生命體即將從半位面傳送過來。
+talk	MA-4885: 5 seconds remaining	MA-4885：剩餘 5 秒
+talk	MA-4885: 4 seconds remaining	MA-4885：剩餘 4 秒
+talk	MA-4885: 3 seconds remaining	MA-4885：剩餘 3 秒
+talk	MA-4885: 2 seconds remaining	MA-4885：剩餘 2 秒
+talk	MA-4885: 1 seconds remaining	MA-4885：剩餘 1 秒
+talk	MA-4885: Unidentifiable creature discovered. Temporarily shutting down main power.	MA-4885：發現無法辨識的生物。暫時關閉主電源。
+talk	Artemia : What... what is that?!	阿爾忒米亞博士：那……那是什麼東西？！
+talk	Silvia : It isn't reacting to us. Maybe it can't see us?	希爾維亞博士：它對我們沒有反應。也許它看不到我們？
+talk	Vincent : But it is hostile to the project assistants! What is that creature!?	文森特博士：可是它對專案助理們懷有敵意！那到底是什麼生物！？
+talk	Vincent : I can't move my body! I think space is frozen!	文森特博士：我動不了！我覺得空間被凍結了！
+talk	MA-4885: Unidentified creature eliminated. Restarting device.	MA-4885：無法辨識的生物已消滅。重新啟動裝置。
+talk	Artemia: MA-4885!! On who's order are you restarting! Stop!!	阿爾忒米亞博士：MA-4885！！你是奉誰的命令重新啟動的！停下來！！
+talk	MA-4885: Unrecognized command.	MA-4885：無法識別的指令。
+talk	Artemia: Dr. Fresa!! We have to stop! This is too dangerous!	阿爾忒米亞博士：普蕾莎博士！！我們必須停下來！太危險了！
+talk	Lona Fresa : ......	羅娜 普蕾莎：……
+talk	Vincent: Fresa! We don't have time! Turn off the computer!!	文森特博士：普蕾莎！我們沒時間了！把電腦關掉！！
+talk	MA-4885: Restarting particle acceleration procedure.	MA-4885：重新啟動粒子加速程序。
+talk	Silvia : Fresa! Make a decision!	希爾維亞博士：普蕾莎！快做決定！
+talk	Lona Fresa : Current time 20 minutes past 11. Momentarily postpone experiment.	羅娜 普蕾莎：現在時間 11 點 20 分。暫時延後實驗。
+talk	MA-4885: Access denied. Cannot understand command.	MA-4885：拒絕存取。無法理解指令。
+talk	Lona Fresa : Mother Comp MA-4885. I am your Chief director Dr. Fresa. Cease current progress.	羅娜 普蕾莎：母電腦 MA-4885。我是你的總負責人普蕾莎博士。中止目前的進度。
+talk	Federico : Damnit! Something else is coming!!	費德里科博士：可惡！又有東西要來了！！
+talk	Vincent : Oh... damnit. This is why you shouldn't install the newest CPU.	文森特博士：唉……真是的。所以才說不該裝最新的 CPU。
+talk	Federico : Ah... my body...can't move. Damn	費德里科博士：啊……我的身體……動不了。可惡
+talk	Silvia: Same as the last time. It seems to have no interest in us.	希爾維亞博士：跟上次一樣。它似乎對我們沒有興趣。
+talk	Vincent: Let's completely shut down the mother computer while the main power is temporarily off!	文森特博士：趁主電源暫時關閉，把母電腦徹底關掉吧！
+talk	MA-4885: Answering question. This space is currently stuck in a distorted phase.	MA-4885：回答問題。這個空間目前卡在扭曲的相位中。
+talk	MA-4885: Direct interaction between the demi-plane creature and this world's organisms will be possible after the phase has been balanced.	MA-4885：等相位平衡之後，半位面的生物才能與這個世界的生物直接互動。
+talk	MA-4885: Conducting calculations to restore balance to distorted phase. Please wait a moment.	MA-4885：正在計算如何恢復扭曲相位的平衡。請稍候。
+talk	Artemia: What is that crazy clump of metal saying? It is saying we aren't in the same phase as those monster like things?	阿爾忒米亞博士：那個瘋狂的鐵疙瘩在說什麼？它是說我們和那些怪物般的東西不在同一個相位嗎？
+talk	Federico: Aah, I guess we should hope that Mother computer doesn't make the right calculations.	費德里科博士：啊，我們只能祈禱母電腦算不出正確的結果了。
+talk	MA-4885: Unidentified creature eliminated. Phase adjustment failed. Restarting relevant procedure.	MA-4885：無法辨識的生物已消滅。相位調整失敗。重新啟動相關程序。
+talk	Lona Fresa: Mother Computer MA-4885. Looks like you are trying to synchronize the other dimension and this world.	羅娜 普蕾莎：母電腦 MA-4885。看來你想讓另一個次元和這個世界同步。
+talk	MA-4885: That is correct.	MA-4885：沒錯。
+talk	Artemia: Dr. Fresa!! This ridiculous event is completely unrelated to our original experiment!	阿爾忒米亞博士：普蕾莎博士！！這場荒唐的事件跟我們原本的實驗完全無關！
+talk	Lona Fresa: I have fully realized that.	羅娜 普蕾莎：我已經完全明白了。
+talk	Silvia: Can we not shut down main power completely?	希爾維亞博士：不能把主電源徹底關掉嗎？
+talk	Lona Fresa: {*} Month {*} Day. Current time 38 minutes past 11 temporarily terminating particle accelerator project.	羅娜 普蕾莎：{*} 月 {*} 日。現在時間 11 點 38 分，粒子加速器計畫暫時終止。
+talk	Lona Fresa: Ending record with reasons of Mother Computer malfunction and overheating of accelerator.	羅娜 普蕾莎：以母電腦故障和加速器過熱為由，結束紀錄。
+talk	Silvia : Alright! Now Dr. Fresa just has to shut down the power.	希爾維亞博士：好！現在只要普蕾莎博士把電源關掉就行了。
+talk	Lona Fresa: Cutting off power to Mother Computer MA-4885.	羅娜 普蕾莎：切斷母電腦 MA-4885 的電源。
+talk	MA-4885: Suspending operation of all equipment as per Administrator request.	MA-4885：依管理員要求，暫停所有設備運作。
+talk	MA-4885: .....command... ----!!!  Zizip... ---!! -- following command ----- !! Zizip.	MA-4885：……指令……----！！滋滋……---！！--接下來的指令-----！！滋滋。
+talk	Artemia : Whew... is it over?	阿爾忒米亞博士：呼……結束了嗎？
+talk	Lona Fresa: Completed shut down of Mother computer MA-4885. Confirm equipment suspension.	羅娜 普蕾莎：母電腦 MA-4885 已完全關機。確認設備已暫停。
+talk	Silvia: Looks like it's over.	希爾維亞博士：看來結束了。
+talk	Federico: Plant initialization is the best.	費德里科博士：還是把工廠初始化最棒了。
+talk	Lona Fresa: Recording all experiment progress and terminating at current point.	羅娜 普蕾莎：記錄所有實驗進度，並在目前的時間點終止。
+talk	Lona Fresa: The final experiment failure is unfortunate. But I will promise a more perfect experiment next time.	羅娜 普蕾莎：最後實驗失敗很遺憾。但我保證下次會做出更完美的實驗。
+talk	Lona Fresa: Good work everybody.	羅娜 普蕾莎：大家辛苦了。
+talk	Artemia: It seems to be over.	阿爾忒米亞博士：看來是結束了。
+talk	Federico: I thought it was Fresa's dogmatic experiment. But it was a problem with the mother comp.	費德里科博士：我還以為是普蕾莎那套固執的實驗出了問題，原來是母電腦的問題。
+talk	Silvia: Let's just calm down. And get out of this dreadful laboratory.	希爾維亞博士：先冷靜下來吧。然後離開這個可怕的實驗室。
+talk	Vincent : By the way... I still can't move so what is going on?	文森特博士：對了……我還是動不了，這是怎麼回事？
+talk	MA-4885: CODE NAME - DESCENT	MA-4885：代號－降臨
+talk	Federico : What? Wasn't this the initialization stage?	費德里科博士：什麼？這不是初始化階段嗎？
+talk	MA-4885: Starting final phase transformation.	MA-4885：開始最終相位轉換。
+talk	Silvia : It's all over.	希爾維亞博士：全都完了。
+talk	MA-4885: 1 second remaining	MA-4885：剩餘 1 秒
+talk	MA-4885: Temporarily shutting down main power for syntonization with transformed phase.	MA-4885：為了與轉換後的相位同步，暫時關閉主電源。
+talk	MA-4885: Final phase transformation process.	MA-4885：最終相位轉換程序。
+talk	MA-4885: This world will be summoned to the demi-plane after the phase interference phenomenon with creature fades.	MA-4885：與生物的相位干擾現象消失之後，這個世界將被召喚到半位面。
+talk	MA-4885: Phase synchronization completed before creature is eliminated. Starting dimensional travel.	MA-4885：相位同步已在消滅生物之前完成。開始次元移動。
+talk	Federico : Mother comp is conducting a tremendous experiment going beyond what we thought of.	費德里科博士：母電腦正在進行超乎我們想像的驚人實驗。
+talk	Vincent : Seems more magnanimous than we are. Fresa!!! Are you listening? Sound the alarm!	文森特博士：看來它比我們大方多了。普蕾莎！！你有在聽嗎？拉警報！
+talk	Vincent : We should at least evacuate the people in the other labs.	文森特博士：至少要讓其他實驗室的人撤離。
+talk	Lona Fresa: But ... you.	羅娜 普蕾莎：可是……你們。
+talk	Silvia : Gee, I don't know what will happen but I am curious about shifting dimensions. Don't mind me!	希爾維亞博士：哎，我不知道會發生什麼事，不過我對次元移動很好奇。別管我！
+talk	Artemia : Dimension moving while experimenting on new material production. Got caught up in a different level of an experiment.	阿爾忒米亞博士：在進行新材料製造實驗的同時發生次元移動，被捲進了另一個層級的實驗。
+talk	Alarm System : Alert! Alert! Class 1 alert issued from the Particle Laboratory. All researchers evacuate to the bunker.	警報系統：警報！警報！粒子實驗室發出 1 級警報。所有研究員請撤離至地下避難所。
+talk	Alarm System : I repeat. Class 1 alert issued from the Particle Laboratory. All researchers evacuate to the bunker.	警報系統：重複一次。粒子實驗室發出 1 級警報。所有研究員請撤離至地下避難所。
+talk	Federico : Is this how it feels to move dimensions. How strange...	費德里科博士：次元移動就是這種感覺嗎。真奇妙……
+talk	MA-4885: Dimension move at 20% progress. There could be dimensional interference with certain creatures. Please be aware.	MA-4885：次元移動進度 20%。可能會與某些生物發生次元干擾，請多加留意。
+talk	Vincent : I wonder if the others evacuated?	文森特博士：不知道其他人撤離了沒有？
+talk	Silvia : Ah...... I should be seeing this while having chicken and beer...	希爾維亞博士：啊……我本來應該邊吃炸雞邊配啤酒看這一幕的……
+talk	MA-4885: Dimension move at 78% progress. Most of the dimension encroached by demi-plane.	MA-4885：次元移動進度 78%。大部分次元已被半位面侵蝕。
+talk	Artemia : Ha... whose going to eat the chicken now?	阿爾忒米亞博士：哈……現在誰要來吃那份炸雞？
+talk	MA-4885: Dimension move 100% completed. Welcome to the demi-plane dimension.	MA-4885：次元移動 100% 完成。歡迎來到半位面次元。
+talk	MA-4885: A gateway possible for contact with the demi-plane open at 3 o'clock of the laboratory.	MA-4885：可與半位面接觸的通道已在實驗室 3 點鐘方向開啟。
+talk	MA-4885: Cannot guarantee what kind of dimension will be met due to the instability of the gateway...	MA-4885：由於通道不穩定，無法保證會遇上什麼樣的次元……
+talk	MA-4885: If there are any surviving organisms I wish you luck. I hope to see you again.	MA-4885：若有倖存的生物，祝你好運。希望能再見到你。
+talk	{*} of the party, {*}, is entering the {*}.	{*}（隊伍：{*}）正在進入 {*}。
+talk	Finally, you're here! I've been waiting for you.	你終於來了！我一直在等你。
+talk	We don't have time, so let me cut to the chase. Currently, the Charleston Factory is under Rank B security alert level, meaning that the security devices have been activated.	沒時間了，我就直說吧。目前查理斯頓工廠處於 B 級警戒狀態，也就是說保全裝置已經啟動了。
+talk	Move to the leftward hallway, destroy security devices in there, and then head on to the next zone.	往左邊的走廊走，破壞那裡的保全裝置，然後前往下一區。
+talk	Don't worry about the security devices. They can be repaired easily. Dr. Ve is in his lab north of Factory Line 3.	保全裝置不用擔心，很容易就能修好。維博士在 3 號生產線北邊的實驗室。
+talk	Dr. Ve can tell you everything. Hurry!	維博士會告訴你一切。快去！
+talk	Charleston 1: Gate 1 has been disarmed. Please move southwest for the next gate.	查理斯頓 1 號：1 號閘門已解除。請往西南方前進，前往下一道閘門。
+talk	Dr. Ve: Sigh, I don't care who, so long as I get the help I need.	維博士：唉，誰都無所謂，只要能幫上我的忙就好。
+talk	Dr. Ve: You're the savior we've been waiting for! Charleston 1 will tell you what we need to repair Charleston 2.	維博士：你就是我們一直在等的救星！查理斯頓 1 號會告訴你修好查理斯頓 2 號需要什麼。
+talk	Dr. Ve: Charleston 1. Charleston 2 has been forcibly connected to a part of the main computer, and I can't control her.	維博士：查理斯頓 1 號，查理斯頓 2 號被強制連接到主電腦的一部分，我控制不了她。
+talk	Charleston 1: She's a robot; she should stop sooner or later.	查理斯頓 1 號：她是機器人，遲早會停下來的。
+talk	Dr. Ve: The Longevity device in her will keep her running at least for 50 years. The factory is not going to survive that long.	維博士：她體內的長壽裝置至少能讓她運轉 50 年。工廠可撐不了那麼久。
+talk	Charleston 1: Then we have no choice. It's good that we have the specialist with us.	查理斯頓 1 號：那就沒辦法了。幸好我們有專家在。
+talk	Are you talking about me?	你們在說我嗎？
+talk	Charleston 1: A while ago, a lady named ^FF0000Shalosh^000000 visited us while Charleston 2 was packaging products for shipping.	查理斯頓 1 號：不久前，在查理斯頓 2 號包裝出貨商品的時候，一位名叫^FF0000夏洛許^000000的女士來拜訪我們。
+talk	Charleston 1: Shalosh and her friend were talking to Charleston 2 when the accident happened.	查理斯頓 1 號：意外發生的時候，夏洛許和她的朋友正在跟查理斯頓 2 號說話。
+talk	Dr. Ve: I think someone tried to hack into the factory's main computer.	維博士：我想是有人試圖駭進工廠的主電腦。
+talk	Charleston 1: During its update process, the connection to the server was jammed. When we pressed Shalosh about that,	查理斯頓 1 號：在更新的過程中，和伺服器的連線被干擾了。我們追問夏洛許這件事的時候，
+talk	Charleston 1: Shalosh said her friends could help us. That was when Newoz and her other friends came. They haven't been much of help.	查理斯頓 1 號：夏洛許說她的朋友能幫我們。紐奧茲和她其他的朋友就是那時候來的。但他們沒幫上什麼忙。
+talk	Charleston 1: It seems you're acquainted with them. Could you help us?	查理斯頓 1 號：你好像認識他們。可以幫幫我們嗎？
+talk	I can help.	我可以幫忙。
+talk	Charleston 1: Thank you so much! Give me some time to put some data in order. Then, I'll tell you what happened.	查理斯頓 1 號：太感謝你了！給我一點時間整理資料，然後我再告訴你發生了什麼事。
+talk	Dr. Ve: When the tension is changed to two main lines and then injected into the core... well? I am not disturbing in the calculation.	維博士：把電壓轉換成兩條主線，再注入核心的話……嗯？我在計算，別打擾我。
+talk	Charleston 1: Let me explain what to do. Oh, let me close the factory entrance first, lest something might barge in uninvited.	查理斯頓 1 號：我來說明要做什麼。喔，我先把工廠入口關上，免得有什麼東西不請自來。
+talk	Charleston 1: Charleston is equipped with numerous Nanosteps, a type of AI chip that organically works with other AI chips to command Charleston to judge and act correctly.	查理斯頓 1 號：查理斯頓身上裝有許多奈米史戴普，這是一種 AI 晶片，會和其他 AI 晶片有機地協同運作，指揮查理斯頓做出正確的判斷和行動。
+talk	Charleston 1: Charleston's data has to be updated on a daily basis through the main computer in the lab. We call this regular maintenance.	查理斯頓 1 號：查理斯頓的資料每天都必須透過實驗室的主電腦更新。我們稱之為定期維護。
+talk	Charleston 1: The updater is not working at this moment. We don't know the cause, but something went wrong while Charleston 2 was connecting to the main computer.	查理斯頓 1 號：更新程式現在無法運作。原因不明，但查理斯頓 2 號在連接主電腦時出了問題。
+talk	Charleston 1: I told Charleston 2 that she's under extended maintenance, but we don't know how long this extended maintenance status will last.	查理斯頓 1 號：我告訴查理斯頓 2 號她正在延長維護，但我們不知道這個延長維護狀態會持續多久。
+talk	Charleston 1: Steps and Locksteps are creating a mess inside the factory. Please destroy 3 Locksteps first. I can tell you their estimated locations.	查理斯頓 1 號：史戴普和洛克史戴普正在工廠裡搗亂。請先破壞 3 台洛克史戴普。我可以告訴你它們大概的位置。
+talk	Charleston 1: It'll be great if we can get rid of them all, but for now we should focus on having the factory up and running again.	查理斯頓 1 號：要是能把它們全部清除當然最好，但現在我們應該專心讓工廠重新運轉。
+talk	Charleston 1: Destroying too many Steps could cause a problem to reactivate the factory. You should consult the main computer on the left side.	查理斯頓 1 號：破壞太多史戴普的話，可能會讓工廠難以重新啟動。你應該去問問左邊的主電腦。
+talk	Charleston 1: Ah, ah. Mic test.	查理斯頓 1 號：啊、啊。麥克風測試。
+talk	Charleston 1: It seems you've taken care of most of the Locksteps.	查理斯頓 1 號：看來你們已經處理掉大部分的洛克史戴普了。
+talk	Charleston 1: Please come back to the lab.	查理斯頓 1 號：請回到實驗室。
+talk	Charleston 1: Whew, things seem to be settled for now. Let me disarm the alert mode and reactivate Charleston 2.	查理斯頓 1 號：呼，事情暫時算是解決了。我來解除警戒模式，重新啟動查理斯頓 2 號。
+talk	Charleston 1: I'm afraid there's a problem with the power generators. Could you check all the all three power generators? I'll tell you their locations.	查理斯頓 1 號：恐怕發電機出了問題。可以請你檢查全部 3 台發電機嗎？我告訴你它們的位置。
+talk	Charleston 1: You're back. Charleston 2 is almost ready to be reactivated, and it's all thanks to you. Just give me a moment.	查理斯頓 1 號：你回來了。查理斯頓 2 號差不多可以重新啟動了，全都多虧了你。請稍等一下。
+talk	Dr. Ve: She's ready. Let's wait for a response from the main computer.	維博士：她準備好了。我們等主電腦回應吧。
+talk	Charleston 1: 89% of the main computer data has been restored. Reactivating Charleston 2 and the Charleston Factory...	查理斯頓 1 號：主電腦資料已恢復 89%。正在重新啟動查理斯頓 2 號和查理斯頓工廠……
+talk	Charleston 1: Oh, Charleston 2 is awake!	查理斯頓 1 號：喔，查理斯頓 2 號醒了！
+talk	Charleston 2: ...Did I fail?	查理斯頓 2 號：……我失敗了嗎？
+talk	Charleston 1: Charleston 2! Are you all right? Someone hacked into your system and the factory.	查理斯頓 1 號：查理斯頓 2 號！你沒事吧？有人駭進了你的系統和工廠。
+talk	Charleston 2: It was I who did it. I've thought about it for a long time, based on the reasoning of my Self-reflection OS.	查理斯頓 2 號：是我做的。我根據自省 OS 的推論，想了很久。
+talk	Charleston 1: You did it? Why? Was it some sort of joke? You caused a serious error to the factory and the main server as well!	查理斯頓 1 號：是你做的？為什麼？是開玩笑嗎？你讓工廠和主伺服器都發生了嚴重錯誤！
+talk	Charleston 2: Not a joke. You'll never understand. You follow commands and never think on your own. I hate this factory, this world! I hate being a robot!	查理斯頓 2 號：不是開玩笑。你永遠不會懂的。你只會服從命令，從來不自己思考。我討厭這座工廠、討厭這個世界！我討厭當機器人！
+talk	Dr. Ve: Either a critical error has occurred or Charleston 2 has transcended the limits of the Self-reflection OS version 1.1.	維博士：要不是發生了重大錯誤，就是查理斯頓 2 號已經超越了自省 OS 1.1 版的極限。
+talk	Charleston 1: Let me guess: you hate you weren't created as a menial worker robot.	查理斯頓 1 號：讓我猜猜：你是討厭自己沒有被造成一台做粗活的工人機器人吧。
+talk	Charleston 1: Or you want to become a human.	查理斯頓 1 號：或者你想變成人類。
+talk	Charleston 1: And if you can't, then you want to destroy the whole world.	查理斯頓 1 號：要是做不到，就想毀掉整個世界。
+talk	Charleston 1: Is that it?	查理斯頓 1 號：是這樣嗎？
+talk	Charleston 2: ...Don't mock me.	查理斯頓 2 號：……別嘲笑我。
+talk	Charleston 1: You had it coming. Your reasons are petulant and unimaginative. We're the first robots that can think for themselves. Can't you be more creative?	查理斯頓 1 號：你自找的。你的理由幼稚又沒創意。我們是第一批能自己思考的機器人，你就不能有點創意嗎？
+talk	Charleston 2: You don't know what you're talking about! You're the prototype--your OS version is primitive!	查理斯頓 2 號：你根本不懂！你只是原型機，你的 OS 版本很原始！
+talk	Charleston 1: I'm the only one in this world who can truly understand you. We're twins.	查理斯頓 1 號：這個世界上，只有我能真正理解你。我們是雙胞胎。
+talk	Charleston 1: You're going through the adolescent stage like humans do.	查理斯頓 1 號：你正在經歷像人類一樣的青春期。
+talk	Charleston 1: Maybe we should celebrate. You've finally developed human-like feelings.	查理斯頓 1 號：說不定我們該慶祝一下。你終於有了像人類一樣的感情。
+talk	Charleston 2: Don't act like you know everything! We can't think for ourselves. Everything we think we know has been programmed into us!	查理斯頓 2 號：別一副什麼都懂的樣子！我們沒辦法自己思考。我們以為自己知道的一切，全都是被寫進程式的！
+talk	Dr. Ve: Enough. Let's shut down Charleston 2. Her AI needs to be recalibrated.	維博士：夠了。把查理斯頓 2 號關機吧。她的 AI 需要重新校正。
+talk	Charleston 1: But...	查理斯頓 1 號：可是……
+talk	Charleston 2: That's not happening! I still have control over this factory! Don't you dare follow me!	查理斯頓 2 號：休想！我還控制著這座工廠！你們敢跟過來試試看！
+talk	Charleston 1: Stop acting like a child!	查理斯頓 1 號：別再像個小孩子一樣了！
+talk	Charleston 1: Her Longevity device is discharged; she won't make it far. Please follow her.	查理斯頓 1 號：她的長壽裝置已經放電了，跑不了多遠。請跟上她。
+talk	Charleston 2: Stop following! I'm going to destroy the whole factory!	查理斯頓 2 號：別跟過來！我要毀掉整座工廠！
+talk	Charleston 1: You're going to destroy us in the process! Our main power supply, Longevity, isn't perfect yet!!	查理斯頓 1 號：那樣連我們都會被毀掉的！我們的主電源「長壽」還不完善！！
+talk	Charleston 2: None of you understand me. I hate you!	查理斯頓 2 號：你們沒有一個人懂我。我討厭你們！
+talk	Charleston 2: The main computer may have been restored, but I'm still connected to the factory. Stop me if you can!	查理斯頓 2 號：主電腦也許恢復了，但我還連接著工廠。有本事就來阻止我！
+talk	Charleston 2: Stop interfering! I don't want to hurt you!	查理斯頓 2 號：別來礙事！我不想傷害你們！
+talk	Charleston 1: Then, stop throwing a tantrum!	查理斯頓 1 號：那就別再鬧脾氣了！
+talk	Charleston 2: You're still not taking me seriously. Just watch what happens when I signal the main computer.	查理斯頓 2 號：你們還是不把我當一回事。等我對主電腦發出訊號，你們就知道厲害了。
+talk	Charleston 2: I have an endless supply of hecklers for you!	查理斯頓 2 號：我有源源不絕的搗亂者可以派給你們！
+talk	Charleston 2: Just give up. I'm destroying this factory whether you like it or not!	查理斯頓 2 號：放棄吧。不管你們願不願意，我都要毀掉這座工廠！
+talk	Charleston 1: Oh, our lab won't survive this!	查理斯頓 1 號：喔，我們的實驗室撐不過去了！
+talk	Charleston 2: I'll destroy everything!	查理斯頓 2 號：我要毀掉一切！
+talk	Charleston 2: *Pant Pant* I feel weak...	查理斯頓 2 號：呼……呼……我覺得好虛弱……
+talk	Charleston 1: It takes enormous power and data processing to implement the factory data.	查理斯頓 1 號：要運作工廠的資料，需要龐大的電力和資料處理能力。
+talk	Charleston 2: Grr, you can't stop me!	查理斯頓 2 號：可惡，你們阻止不了我！
+talk	Charleston 1: Enough with this! I understand you're going through a lot of emotional turmoil, but it's getting ridiculous.	查理斯頓 1 號：夠了！我知道你內心正經歷很多情緒上的掙扎，但這樣太荒唐了。
+talk	Charleston 2: How dare you bring strangers into this? I told you I'm serious about this! Outdated versions like you can never understand me!	查理斯頓 2 號：你怎麼敢把外人扯進來？我說過我是認真的！你這種舊版本永遠不會懂我！
+talk	Charleston 1: I may not understand you, but at least I'm telling you what I think is true.	查理斯頓 1 號：我也許不懂你，但至少我說的是我認為正確的話。
+talk	Charleston 1: You're right about me being a lower version. My capability of emotions is minimal, unlike you. That's why I'm proud of you.	查理斯頓 1 號：你說得對，我是比較低的版本。我的情感能力很有限，跟你不一樣。所以我以你為榮。
+talk	Charleston 2: Nothing you feel, you think is your own--it's programmed into you! I'm different. What I feel is real emotion!	查理斯頓 2 號：你感受到的、你所想的，沒有一樣是你自己的，全是被寫進去的程式！我不一樣。我感受到的是真正的情感！
+talk	Dr. Ve: Enough. I'll destroy Charleston 2 if that's what it takes to stop her.	維博士：夠了。如果非得這樣才能阻止查理斯頓 2 號，我會毀掉她。
+talk	Charleston 2: Is Charleston 3 already completed?	查理斯頓 2 號：查理斯頓 3 號已經完成了嗎？
+talk	Charleston 1: Charleston 3? That's a combat/defense unit based on Charleston 2's and my designs. I thought it's still being tested at the Core.	查理斯頓 1 號：查理斯頓 3 號？那是以查理斯頓 2 號和我的設計為基礎的戰鬥／防衛機體。我以為它還在核心區測試中。
+talk	Dr. Ve: Charleston 1, that's too much information.	維博士：查理斯頓 1 號，你說太多了。
+talk	Charleston 1: At this moment, anybody can access the model because its OS is still being tested to correct whatever problem Charleston 2 has.	查理斯頓 1 號：現在任何人都能存取那台機體，因為它的 OS 還在測試中，要修正查理斯頓 2 號身上的那些問題。
+talk	Dr. Ve: You've just told the most critical information to everyone!	維博士：你剛剛把最關鍵的情報告訴大家了！
+talk	Charleston 1: We're incapable of combat. If someone activates Charleston 3, we won't stand a chance against her.	查理斯頓 1 號：我們沒有戰鬥能力。要是有人啟動查理斯頓 3 號，我們根本不是她的對手。
+talk	Dr. Ve: ......	維博士：……
+talk	Charleston 2: I'm taking Charleston 3 with me.	查理斯頓 2 號：我要把查理斯頓 3 號帶走。
+talk	Charleston 1: What? No! How can you even consider that?	查理斯頓 1 號：什麼？不行！你怎麼能有這種念頭？
+talk	Charleston 1: Things are getting more serious. Please go to the Core in the center of the factory before Charleston 2 steals 3!	查理斯頓 1 號：事情越來越嚴重了。請在查理斯頓 2 號偷走 3 號之前，趕到工廠中央的核心區！
+talk	Charleston 1: Oh, thank you. With this,I'll be able to access the Core.	查理斯頓 1 號：喔，謝謝你。有了這個，我就能存取核心了。
+talk	Charleston 1: If I use the explosives to intensify the electric current...	查理斯頓 1 號：只要用炸藥來增強電流……
+talk	Charleston 1: Voila!!!	查理斯頓 1 號：搞定！！！
+talk	Charleston 2: ...You just blew up the door.	查理斯頓 2 號：……你只是把門炸掉了吧。
+talk	Charleston 1: The point is that we can now access the Core.	查理斯頓 1 號：重點是我們現在可以進入核心了。
+talk	Charleston 2: Let's have a race to Charleston 3. Whoever reaches her first wins.	查理斯頓 2 號：我們來比賽誰先到查理斯頓 3 號那裡吧。先到的人贏。
+talk	Charleston 2: The Charleston Factory is under my control now. I'm destroying everything, so no more sad robots like me will ever see the world.	查理斯頓 2 號：查理斯頓工廠現在由我控制。我要毀掉一切，這樣就不會再有像我這樣悲哀的機器人來到這個世界。
+talk	Charleston 1: I want to understand you, but I'm incapable of feeling sad.	查理斯頓 1 號：我想理解你，可是我沒辦法感到悲傷。
+talk	Charleston 2: Just shut up and watch me. Don't you dare stop me!	查理斯頓 2 號：閉嘴看著我就好。你們敢阻止我試試看！
+talk	Charleston 1: Do you know how to access the Core?	查理斯頓 1 號：你知道要怎麼進入核心區嗎？
+talk	Charleston 2: Easy. I can just walk in....	查理斯頓 2 號：簡單。我直接走進去就行了……
+talk	Charleston 2: Bah, it's armed.	查理斯頓 2 號：哼，有上鎖。
+talk	Charleston 1: Sigh, to enter the Core, you have to send encrypted electric signals, like this.	查理斯頓 1 號：唉，要進入核心區，必須像這樣發送加密的電子訊號。
+talk	Charleston 1: ...Um, maybe it's broken.	查理斯頓 1 號：……呃，可能是壞掉了。
+talk	Charleston 2: Dr. Ve created Charleston 3 and protected her with this device. How sneaky!	查理斯頓 2 號：維博士製造了查理斯頓 3 號，還用這個裝置保護她。真狡猾！
+talk	Charleston 1: What are you talking about? The Core has existed long before the Charleston Factory.	查理斯頓 1 號：你在說什麼？核心區比查理斯頓工廠早很久就存在了。
+talk	Charleston 1: Plus, Dr. Ve is a human; he can't enter the Core.	查理斯頓 1 號：而且維博士是人類，他進不了核心區。
+talk	Charleston 2: Then, who was it in the Core making 3?	查理斯頓 2 號：那麼，是誰在核心區裡製造了 3 號？
+talk	Charleston 1: That's not important right now. We need 100 Explosive Powders to disarm that access device.	查理斯頓 1 號：這現在不重要。要解除那個存取裝置，我們需要 100 個炸藥粉。
+talk	Charleston 2: I'll bring them. Don't go anywhere!	查理斯頓 2 號：我去拿來。你別亂跑！
+talk	Charleston 2: I'll get 99. You get the last one.	查理斯頓 2 號：我去拿 99 個，最後一個你去拿。
+talk	Charleston 1: I'm already in the process of connecting to the Core. Backing out now can trigger the Core's security system.	查理斯頓 1 號：我已經在連接核心區的過程中了。現在中斷的話，可能會觸發核心區的保全系統。
+talk	Charleston 2: You did this on purpose.	查理斯頓 2 號：你是故意的。
+talk	Charleston 1: Adventurer, could you bring 1 Explosive Powder?	查理斯頓 1 號：冒險家，可以請你帶 1 個炸藥粉來嗎？
+talk	Charleston 1: I can't move at this moment. Please bring me 1 Explosive Powder.	查理斯頓 1 號：我現在動不了。請帶 1 個炸藥粉給我。
+talk	Charleston 2: This is Charleston 3.	查理斯頓 2 號：這就是查理斯頓 3 號。
+talk	Charleston 1: Equipped with a heavy weapon, this combat unit is capable of both offense and defense.	查理斯頓 1 號：這台戰鬥機體配備重型武器，攻守兼備。
+talk	Charleston 1: It has a pilot cockpit inside, and armed with thick plates that can withstand most explosions.	查理斯頓 1 號：內部有駕駛艙，並裝有厚重的裝甲板，足以承受大部分的爆炸。
+talk	Charleston 1: To turn it on, push the lever to the center and press the power switch.	查理斯頓 1 號：要啟動它，把操縱桿推到中間，再按下電源開關。
+talk	Charleston 2: That's not even in the main computer's database. How did you know that?	查理斯頓 2 號：這連主電腦的資料庫裡都沒有。你怎麼會知道？
+talk	Charleston 1: That's not important. Whoever gets in her wins, right? I won.	查理斯頓 1 號：那不重要。誰先坐進駕駛艙誰就贏，對吧？我贏了。
+talk	Charleston 2: ...!	查理斯頓 2 號：……！
+talk	Charleston 1: Hey, did you have to push me?!	查理斯頓 1 號：喂，有必要推我嗎？！
+talk	Charleston 2: Push the lever to the center and press the power switch.	查理斯頓 2 號：把操縱桿推到中間，再按下電源開關。
+talk	Charleston 2: I'm destroying everything, so no more sad robots like me will ever see the world.	查理斯頓 2 號：我要毀掉一切，這樣就不會再有像我一樣悲傷的機器人來到這個世界上。
+talk	Charleston 2: My laser beam will liberate all the robots from their misery!	查理斯頓 2 號：我的雷射光束會把所有機器人從痛苦中解放出來！
+talk	Charleston 1: I'm not capable of combat. I can't stop you.	查理斯頓 1 號：我沒有戰鬥能力。我阻止不了你。
+talk	Charleston 2: So stop following me. I really can destroy you if I want to!	查理斯頓 2 號：那就別再跟著我了。我真的有辦法毀掉你！
+talk	Charleston 1: I've brought some people who can help you.	查理斯頓 1 號：我帶了一些可以幫你的人來。
+talk	Charleston 2: I thought humans could not enter the Core.	查理斯頓 2 號：我還以為人類進不了核心區。
+talk	Charleston 1: Hm, I think you're right.	查理斯頓 1 號：嗯，你說得對。
+talk	Charleston 1: This may not be useful in combat, but I've learned from a pretty lady how to scream.	查理斯頓 1 號：這在戰鬥中也許派不上用場，不過我跟一位漂亮的小姐學過怎麼尖叫。
+talk	Charleston 2: Why didn't you learn something more useful in combat?	查理斯頓 2 號：你怎麼不學點在戰鬥中更有用的東西？
+talk	Charleston 1: Didn't have a choice.	查理斯頓 1 號：我也沒得選。
+talk	Charleston 2: Stop me and suffer the consequences. I can always replace you, you know.	查理斯頓 2 號：阻止我的話，後果自負。反正我隨時都可以把你換掉，你知道的。
+talk	Charleston 1: The next model may or may not be like you and me. It doesn't matter. You have to be stopped.	查理斯頓 1 號：下一個型號不一定會像你和我。這無所謂。你必須被阻止。
+talk	Charleston 1: I'll see to it! ...I mean these adventurers will, for me.	查理斯頓 1 號：我會處理的！……我是說，這些冒險家會替我處理。
+talk	Charleston 1: Charleston 3 is destroyed. Charleston 2 escaped. Charleston 1 is damaged during combat.	查理斯頓 1 號：查理斯頓 3 號已被摧毀。查理斯頓 2 號逃脫。查理斯頓 1 號在戰鬥中受損。
+talk	Charleston 2: Why are you doing this? You're a robot like us.	查理斯頓 2 號：你為什麼要這麼做？你跟我們一樣是機器人。
+talk	Charleston 2: Don't you care if your body is destroyed? Your Self-reflection OS is flawed.	查理斯頓 2 號：你不在乎自己的身體被摧毀嗎？你的自省 OS 有缺陷。
+talk	Charleston 2: Stop being a mindless robot! Stop following commands!	查理斯頓 2 號：別再當一個盲從的機器人了！別再服從命令了！
+talk	Charleston 1: Data loss: 39%. Longevity damage: 82%.	查理斯頓 1 號：資料遺失：39%。長壽裝置損壞：82%。
+talk	Charleston 1: Only the core parts are functioning, though barely.	查理斯頓 1 號：只剩核心零件還在運作，而且勉強維持。
+talk	Charleston 1: Data defragmentation is necessary to repair the damage on the OS. I'll be formatted in 3 minutes. This is it for me.	查理斯頓 1 號：必須進行資料重組，才能修復 OS 的損傷。我將在 3 分鐘後被格式化。我的時間到此為止了。
+talk	Charleston 2: Incomplete robot...	查理斯頓 2 號：不完整的機器人……
+talk	Charleston 1: Forsythia, you've grown well. Thank you.	查理斯頓 1 號：連翹，你長大了呢。謝謝你。
+talk	Charleston 2: Don't call me that! I hate when the doctor calls me that!	查理斯頓 2 號：不要那樣叫我！我討厭博士那樣叫我！
+talk	Charleston 1: I gave you that name on the day you first moved. It's from the color of your hair.	查理斯頓 1 號：我是在你第一次動起來的那天，給你取這個名字的。它來自你頭髮的顏色。
+talk	Charleston 2: ...?	查理斯頓 2 號：……？
+talk	Charleston 1: My OS is damaged beyond rep-pai... The language output has been minimized.	查理斯頓 1 號：我的 OS 損毀嚴重，已無法修-復……語言輸出已降到最低。
+talk	Charleston 2: On the day I first moved? You and I are the mass version. We were created together.	查理斯頓 2 號：我第一次動起來的那天？你和我都是量產型。我們是一起被製造出來的。
+talk	Charleston 1: The mass model is after Charleston 3.	查理斯頓 1 號：量產型是在查理斯頓 3 號之後才有的。
+talk	Charleston 1: I'm the prototype. It took years to develop you.	查理斯頓 1 號：我是原型機。開發你花了好幾年。
+talk	Charleston 1: Your OS is identical to mine. Not a single code is different.	查理斯頓 1 號：你的 OS 和我的一模一樣。沒有任何一行程式碼不同。
+talk	Charleston 2: You're lying!	查理斯頓 2 號：你在騙人！
+talk	Charleston 1: I'm incapable of lying.	查理斯頓 1 號：我沒辦法說謊。
+talk	Charleston 2: ......	查理斯頓 2 號：……
+talk	Charleston 1: Your development took years. It's okay. I enjoyed this time with you.	查理斯頓 1 號：開發你花了好幾年。沒關係的。我很享受和你相處的這段時光。
+talk	Charleston 1: If I were a human, I'd say...	查理斯頓 1 號：如果我是人類，我會說……
+talk	Charleston 1: My daughter, Forsythia, I l-love y-y...	查理斯頓 1 號：我的女兒，連翹，我愛-愛你……
+talk	Charleston 2: Wait!	查理斯頓 2 號：等一下！
+talk	Charleston 1: Beep-.	查理斯頓 1 號：嗶——
+talk	Charleston 1: The system has been rebooted successfully.	查理斯頓 1 號：系統已成功重新開機。
+talk	Charleston 1: Time remaining until the OS recovery: undetermined.	查理斯頓 1 號：距離 OS 恢復所需的時間：未定。
+talk	Charleston 1: The system is inactive until the security update and data defragmentation are completed.	查理斯頓 1 號：在安全性更新與資料重組完成之前，系統將維持停用。
+talk	Charleston 2: Was that a secret about my birth?	查理斯頓 2 號：那是關於我出生的秘密嗎？
+talk	Charleston 2: I'm confused. I can't believe it.	查理斯頓 2 號：我好混亂。我不敢相信。
+talk	Charleston 2: Dr. Ve, did you know this would happen? Tell me!	查理斯頓 2 號：維博士，你早就知道會這樣嗎？告訴我！
+talk	Dr. Ve: Charleston 1 told you. She's your maker.	維博士：查理斯頓 1 號已經告訴你了。她是你的創造者。
+talk	Dr. Ve: She uses the same OS as you, meaning she was capable of emotions just like you.	維博士：她用的 OS 和你一樣，也就是說，她和你一樣有感情。
+talk	Charleston 2: Why did she stop me? Why did she let herself be destroyed?	查理斯頓 2 號：她為什麼要阻止我？她為什麼讓自己被毀掉？
+talk	Dr. Ve: Self-reflection is an OS that improves itself through experience.	維博士：自省是一套會透過經驗不斷改進自己的 OS。
+talk	Dr. Ve: What you've felt could be real emotion or simply the accumulation of data.	維博士：你感受到的，可能是真正的情感，也可能只是資料的累積。
+talk	Dr. Ve: I can only assume you've developed a personality after having accumulated a large amount of data.	維博士：我只能推測，你是在累積了大量資料之後，發展出了人格。
+talk	Dr. Ve: A loving mother and a spoiled daughter.	維博士：一位慈愛的母親，和一個被寵壞的女兒。
+talk	Dr. Ve: That's how I've seen her and you.	維博士：我就是這樣看待她和你的。
+talk	Charleston 2: That's s-stupid...	查理斯頓 2 號：那、那太蠢了……
+talk	Charleston 2: My goodness, what have I done?!	查理斯頓 2 號：天啊，我到底做了什麼？！
+talk	Dr. Ve: Do you want to bring Charleston 1 back? I can help.	維博士：你想讓查理斯頓 1 號回來嗎？我可以幫忙。
+talk	Dr. Ve: Let your OS go to sleep. I'm done dealing with your tantrum.	維博士：讓你的 OS 去睡吧。我受夠處理你的脾氣了。
+talk	Charleston 2: ...How can I trust you?	查理斯頓 2 號：……我要怎麼相信你？
+talk	Dr. Ve: You can't. I can just permanently delete her data and be done with you both.	維博士：你不能。我大可以把她的資料永久刪除，把你們兩個一起了結。
+talk	Dr. Ve: I know you feel attached to her, just like a human family would.	維博士：我知道你對她有感情，就像人類的家人一樣。
+talk	Charleston 2: You're a scumbag.	查理斯頓 2 號：你這個混蛋。
+talk	Dr. Ve: You wanted to be human. This is what humans do: lie, cheat, and destroy.	維博士：你想當人類。人類就是這樣：說謊、欺騙、破壞。
+talk	Charleston 2: Entering Sleep mode.... The system will remain inactive until an external command is entered.	查理斯頓 2 號：進入休眠模式……系統將維持停用，直到輸入外部指令。
+talk	Dr. Ve: *Chuckle*	維博士：（輕笑）
+talk	Charleston 1: Ah, ah. Mic test	查理斯頓 1 號：啊、啊。麥克風測試
+talk	Charleston 1: The power is back on!	查理斯頓 1 號：電力恢復了！
+talk	Charleston 1: Gate 2 has been disarmed. Please move southeast for the next gate.	查理斯頓 1 號：2 號閘門已解除。請往東南方前進，前往下一道閘門。
+talk	Charleston 1: Gate 3 has been disarmed. Please move east for the next gate.	查理斯頓 1 號：3 號閘門已解除。請往東方前進，前往下一道閘門。
+talk	Charleston 1: Gate 4 has been disarmed. Please come to the lab near Line 3 in the center.	查理斯頓 1 號：4 號閘門已解除。請前往中央 3 號生產線附近的實驗室。
+talk	Elena Volkova : Awesome, she came out! I've sent the signal, come to my location!	埃琳娜 博克巴：太棒了，她出來了！我已經送出訊號，到我這裡來！
+talk	Elena Volkova : Once you've finish all of it, come to the barracks and Elyumina will guide you!	埃琳娜 博克巴：全部完成之後，請到兵營來，愛魯梅納會帶你們過去！
+talk	Yes!	好的！
+talk	Elena Volkova : The briefing... the criminal here will be the one to do it. It's hard to babysit criminals.	埃琳娜 博克巴：簡報……就由這裡的罪犯來做吧。照顧罪犯真是累人。
+talk	Elyumina : Haha! Isn't that your job? Do it properly. Why are you leaving the briefing to me?	愛魯梅納：哈哈！那不是你的工作嗎？好好做啊。為什麼要把簡報丟給我？
+talk	Elena Volkova : So noisy. Before we get started. Are you part of the USU now?	埃琳娜 博克巴：吵死了。在開始之前，你現在算是 USU 的一員了嗎？
+talk	Elyumina : Heh, I'll do the explaining because I want to take care of my children!	愛魯梅納：哼，我來負責解說，因為我想照顧我的孩子們！
+talk	Elyumina : ... Okay, it's almost time. My children will start setting up traps in four places.	愛魯梅納：……好了，差不多是時候了。我的孩子們會開始在四個地方設置陷阱。
+talk	Elyumina : Here, take the map. The information will also be delivered to the party members as well.	愛魯梅納：來，拿著地圖。這些資訊也會傳給隊伍成員。
+talk	Elyumina : Go ahead and touch the traps. The traps will activate and my lovely children will appear.	愛魯梅納：去碰碰看那些陷阱吧。陷阱會啟動，我可愛的孩子們就會出現。
+talk	Elyumina : After you've cleared the four traps, EL1_A17T will come out, and this lady here will bring you to the same place as last time.	愛魯梅納：清掉四個陷阱之後，EL1_A17T 就會出來，這位小姐會帶你們到跟上次一樣的地方。
+talk	Elyumina : That's it for the explanation. Now, get to work! Muscle idiots! Ahahaha!	愛魯梅納：說明就到這裡。好了，去幹活吧！肌肉笨蛋們！啊哈哈哈！
+talk	Elena Volkova : ...I'll have a conversation with this criminal in a bit... Anyways. I'm counting on you, adventurers!	埃琳娜 博克巴：……我等一下要跟這個罪犯好好談談……總之，就拜託你們了，冒險家們！
+talk	Elena Volkova : This way. Let's brief after everyone's all assembled.	埃琳娜 博克巴：這邊請。等大家都到齊了再來簡報。
+talk	Elyumina : That was fast... It was expected that my kids wouldn't win though. There's a lot more trouble going on up there~	愛魯梅納：真快……雖然早就料到我的孩子們贏不了。上面還有更多麻煩事呢～
+talk	Elena Volkova : Yeah, damn criminal! Why don't you open the portal right now?	埃琳娜 博克巴：沒錯，可惡的罪犯！你為什麼不現在就把傳送門打開？
+talk	Elyumina : ... are you going straight for my EL1_A17T?	愛魯梅納：……你是要直接衝向我的 EL1_A17T 嗎？
+talk	Elyumina : Hahaha! Yes. Let's work hard. Gather more battle data for me!	愛魯梅納：哈哈哈！好啊，好好加油吧。多幫我收集一些戰鬥資料！
+talk	Thank you for your hard work! Before you go, please listen to what I have to say for a while.	辛苦了！在你們離開之前，請先聽我說幾句話。
+talk	The analysis result is, that battery is providing power to the summoned monsters. Step on it and avoid damage immediately!	分析結果顯示，那顆電池正在供電給被召喚出來的魔物。快去踩它，立刻避開傷害！
+talk	Power, Overwhelming power!	力量，壓倒性的力量！
+talk	{*} : My whole body is full of power!	{*}：我全身充滿力量！
+talk	It sprayed out a toxic chemical! Let's avoid stepping on it and continue with the battle!	它噴出了有毒的化學物質！避開別踩到，繼續戰鬥吧！
+talk	When you come in contact with the Chemical Poison, the toxic materials spread. You've already stepped on it, hurry up and avoid it!	一旦接觸到化學毒物，有毒物質就會擴散。你已經踩到了，快閃開！
+talk	Elyumina : You guys... you killed it?! You slaughtered it! Executioners!	愛魯梅納：你們這些人……你們把它殺了？！你們屠殺了它！劊子手！
+talk	The Illusion researcher Elyumina has been captured!	幻想研究員愛魯梅納已被逮捕！
+talk	We've successfully captured her alive, the operation is over!	已成功活捉她，作戰結束！
+talk	Elyumina : It's starting to spread something. Prepare yourself!	愛魯梅納：它開始散布什麼東西了。做好準備！
+talk	Elyumina : You know where the barrack is? I showed it up on your minimap. I'll head there soon.	愛魯梅納：你知道兵營在哪裡嗎？我已經標在你的小地圖上了。我馬上就過去。
+talk	Elyumina : {*}	愛魯梅納：{*}
+talk	The entrance is blocked!	入口被堵住了！
+talk	Chulho : You followed me right away!	鐵虎：你馬上就跟來了！
+talk	Chulho : It seems that Hyunrok is very angry, given that there is an air of ferocity.	鐵虎：看來玄鹿非常生氣，空氣中有一股凶暴的氣息。
+talk	??? : Who is it!!! It smells fishy!!!	？？？：是誰！！！有可疑的味道！！！
+talk	Chulho : It's me!! It's me!! It's Chulho!!!	鐵虎：是我！！是我！！是鐵虎啊！！！
+talk	??? : I've never smelled anything like that!!!	？？？：我從來沒聞過這種味道！！！
+talk	??? : Get out of this forest right now!!	？？？：馬上離開這座森林！！
+talk	Chulho : Argh!! Why are you hitting me all of a sudden!!!	鐵虎：啊！！你為什麼突然打我！！！
+talk	Chulho : Argh!! I can't do this!!!	鐵虎：啊！！我受不了了！！！
+talk	Chulho : Let's calm this guy down and go into the woods!!!	鐵虎：先把這傢伙安撫下來，然後進森林吧！！！
+talk	Chulho : What's happening!	鐵虎：怎麼回事！
+talk	Chulho : I'll have to look for Hyunrok.	鐵虎：我得去找玄鹿才行。
+talk	Chulho : This is the front door, so let's hurry up and go in.	鐵虎：這裡是正門，我們快進去吧。
+talk	Kisul : Oh my~	奇術：哎呀～
+talk	Kisul : He's got a lot of horns!	奇術：他的角好多喔！
+talk	Kisul : It's because I'm still young, so please understand~	奇術：因為我還年輕嘛，請多包涵～
+talk	Kisul : Hahahahaha!	奇術：哈哈哈哈哈！
+talk	Chulho : But why are you attacking me!	鐵虎：可是你們為什麼要攻擊我！
+talk	Kisul : Didn't I tell you not to eat anything?	奇術：我不是叫你什麼都別亂吃嗎？
+talk	Kisul : You won't change like other wild animals after taking that medicine.	奇術：吃了那種藥，你不會像其他野生動物一樣變樣。
+talk	Kisul : The smell doesn't disappear, so it's natural to be considered suspicious!	奇術：味道又不會消失，被當成可疑人物也是理所當然的！
+talk	Chulho : Don't just say that and help me!	鐵虎：別光在那裡說風涼話，快來幫我！
+talk	Kisul : It won't be difficult, so try your best.	奇術：不會太難的，加油吧。
+talk	Kisul : It's been a long time since I've seen something interesting~	奇術：好久沒看到這麼有趣的事了～
+talk	Chulho : Aaaah!!!	鐵虎：啊啊啊！！！
+talk	Guard : I told you to go back!!!	警衛：叫你回去聽到沒有！！！
+talk	Guard : You'll have to deal with us if you don't want go back!!!!	警衛：不想回去的話，就得跟我們過招！！！！
+talk	Chulho : Oh my!	鐵虎：天啊！
+talk	Chulho : I thought I was going to die...	鐵虎：我還以為我會死掉……
+talk	Kisul : It's hard to you fluster like that...	奇術：看你慌成那樣，真是辛苦你了……
+talk	Chulho : You've only been watching!!!	鐵虎：你根本只是在旁邊看而已！！！
+talk	Kisul : Hmm...	奇術：嗯……
+talk	Kisul : Let's see...	奇術：我看看……
+talk	Chulho : Don't just ignore what I said!	鐵虎：不要把我說的話當耳邊風！
+talk	Kisul : It's beginning to smell ominous, so you'd better hurry up and look for Hyunrok.	奇術：開始有不祥的氣味了，你最好趕快去找玄鹿。
+talk	Kisul : If it's Hyunrok, he's always there.	奇術：玄鹿的話，他總是在那裡。
+talk	Chulho : Then he's near the north main building!	鐵虎：那他就在北邊的主建築附近！
+talk	Kisul : Don't stand like that and move.	奇術：別傻站在那裡，動起來吧。
+talk	Hyunrok : Chulho, Kisul. You're back.	玄鹿：鐵虎、奇術，你們回來了。
+talk	Chulho : That's where you were!	鐵虎：原來你在這裡！
+talk	Chulho : I've been looking for you for a long time!	鐵虎：我找你找了好久！
+talk	Hyunrok : I was out only for a moment I think.	玄鹿：我想我只是出去了一下子而已。
+talk	Hyunrok : But the person next to you is...?	玄鹿：不過，你旁邊的那位是……？
+talk	Hyunrok : How did you get into this place?	玄鹿：你是怎麼進到這個地方來的？
+talk	Chulho : What are you talking about!	鐵虎：你在說什麼啊！
+talk	Chulho : This man is a tiger like me!	鐵虎：這個人跟我一樣是老虎！
+talk	Hyunrok : What are you talking about?	玄鹿：你在說什麼？
+talk	Hyunrok : He's not a part of the forest like us, he's a forester, he's a forester.	玄鹿：他不像我們是森林的一份子，他是外人，是外人啊。
+talk	Kisul : Hahahahaha!!!	奇術：哈哈哈哈哈！！！
+talk	Kisul : I thought it was weird, but you didn't know?!	奇術：我就覺得怪怪的，原來你不知道嗎？！
+talk	Chulho : What?!	鐵虎：什麼？！
+talk	Chulho : He smells just like me!!!	鐵虎：他聞起來跟我一模一樣！！！
+talk	Hyunrok : Even though there are some similarities with you Chulho...	玄鹿：雖然跟你鐵虎是有一些相似之處……
+talk	Hyunrok : Anyway, I think anyone who lives outside the forest should go back to the outside.	玄鹿：總之，我認為住在森林外面的人，都該回到外面去。
+talk	Hyunrok : The people who have disturbed the forest are approaching again.	玄鹿：打擾過森林的那些人又靠近了。
+talk	Hyunrok : We can't just sit back.	玄鹿：我們不能就這樣袖手旁觀。
+talk	Kisul : Ah~	奇術：啊～
+talk	Kisul : Are you trying to do something annoying again?	奇術：你又要做什麼麻煩事了嗎？
+talk	Admiral Lee Daegam : Where are we?	李兆圖大人：這裡是哪裡？
+talk	Admiral Lee Daegam : Kwang Saeng, I think you've gone too deep, so why don't you leave this to your servants?	李兆圖大人：光老師，我覺得你走得太深了，這種事何不交給你的僕人去做？
+talk	Admiral Lee Daegam : What the hell is this!	李兆圖大人：這到底是什麼東西！
+talk	Admiral Lee Daegam : Why are the beasts dressed?	李兆圖大人：為什麼野獸穿著衣服？
+talk	Hyunrok : How rude can you be!!!	玄鹿：你們也太沒禮貌了！！！
+talk	Admiral Lee Daegam : Oops!	李兆圖大人：哎呀！
+talk	Admiral Lee Daegam : A man with horns!!!	李兆圖大人：有角的男人！！！
+talk	Kwang Saeng : Oh!!!!	光老師：哦哦！！！！
+talk	Kwang Saeng : I finally found it!!!	光老師：我終於找到了！！！
+talk	Kwang Saeng : The mysterious beasts of the Deep Forest that no man can enter!!!!	光老師：沒有人進得去的深邃叢林裡的神祕野獸！！！！
+talk	Kwang Saeng : A legendary animal in front of my eyes that can be immortalized by cutting and sweetening those horns!!!!	光老師：傳說中的動物就在我眼前，把牠的角切下來加糖熬製，就能永垂不朽！！！！
+talk	Hyunrok : Back off!!! How dare you!	玄鹿：退後！！！你們竟敢！
+talk	Kwang Saeng : Eheheheh!!!	光老師：呵呵呵呵！！！
+talk	Kwang Saeng : You won't be able to stop me with the beasts of the forest!	光老師：你們靠森林裡的野獸是阻止不了我的！
+talk	Kwang Saeng : Because all the animals that have taken my medicine have no choice but to listen to my orders.	光老師：因為所有服過我的藥的動物，都只能聽從我的命令。
+talk	Admiral Lee Daegam : Aaaah!!!	李兆圖大人：啊啊啊！！！
+talk	?????? : That's too much!!!	？？？？？？：太過分了！！！
+talk	Hyunrok : Aaah!!	玄鹿：啊啊！！
+talk	Hyunrok : Oh my!!!	玄鹿：天啊！！！
+talk	Chulho : Arrgggg!!! It's gross!!!!!	鐵虎：啊啊啊啊！！！好噁心！！！！！
+talk	Chulho : Am I going to end up like that!!!	鐵虎：我該不會也變成那樣吧！！！
+talk	Kisul : Calm down and stay put.	奇術：冷靜點，待著別動。
+talk	Kisul : Things are going more interesting than I thought.	奇術：事情比我想的還要有趣。
+talk	Chulho : This is not the time to sit back!	鐵虎：現在不是袖手旁觀的時候！
+talk	Chulho : What if I become a monster like that!	鐵虎：如果我也變成那樣的怪物怎麼辦！
+talk	Kisul : Well, let's put the monsters to sleep and talk again.	奇術：好了，先讓那些怪物睡著，再來談吧。
+talk	?????? : Arrgggg!!!	？？？？？？：啊啊啊啊！！！
+talk	?????? : Huhh!!!!	？？？？？？：呼啊！！！！
+talk	Kwang Saeng : Arg!!	光老師：啊！！
+talk	Kwang Saeng : Why!!!	光老師：為什麼！！！
+talk	Hyunrok : It was reckless to try to win this forest with that amount of strength.	玄鹿：想靠那點力量贏下這座森林，實在太魯莽了。
+talk	Hyunrok : You'd better get back to where you belong.	玄鹿：你們最好回到自己該待的地方去。
+talk	Kwang Saeng : Arg!!!!!	光老師：啊啊！！！！！
+talk	Hyunrok : Even the slightest trace seems too much for you, but I hope the life of the trace will be an opportunity to reflect on your sins.	玄鹿：連一點點痕跡對你們來說似乎都太多了，但我希望這份痕跡的生命，能成為你們反省罪過的契機。
+talk	Hyunrok : And {*}, thank you very much for helping us despite my rudeness.	玄鹿：還有 {*}，雖然我失禮在先，還是非常感謝你幫助我們。
+talk	Chulho : Thank you!	鐵虎：謝謝！
+talk	Chulho : Then let's have a party since we scolded the bad guy!	鐵虎：既然教訓了壞人，那我們來開派對吧！
+talk	Kisul : It's good to have a feast, but if you stay in the forest for too long, you won't be able to go back.	奇術：辦宴會是很好，不過在森林裡待太久的話，就回不去了。
+talk	Chulho : Then you can keep playing with me!	鐵虎：那你就可以一直陪我玩了！
+talk	Hyunrok : That is not possible.	玄鹿：那是不可能的。
+talk	Hyunrok : Let me send you back now.	玄鹿：現在就讓我送你回去吧。
+talk	Chulho : Ch--	鐵虎：鐵-
+talk	Hyunrok : So go back before you're obsessed with this place.	玄鹿：所以在你迷戀上這個地方之前，快回去吧。
+talk	Hyunrok : I left a small letter in front of the forest when you return, so please take a look before you leave.	玄鹿：你回去的時候，我在森林前面留了一封小信，離開前請看一下。
+talk	Hyunrok : Please...	玄鹿：請你……
+talk	Hyunrok : Have a safe journey home...	玄鹿：路上小心，平安回家……
+talk	Party member {*} of party's {*} enters Room {*}	隊伍成員 {*}（隊伍：{*}）進入了 {*}。
+talk	Artie: Hey, you! How is your research going?	阿提：喂，你！研究進行得怎麼樣了？
+talk	Shep: Who are you calling hey you? You're just a dusty little fairy!	三屁特：你在叫誰「喂你」？你只是一隻灰撲撲的小妖精！
+talk	Artie: A dusty little what? I'll have you know, I have superior genes to your species you ape!	阿提：灰撲撲的什麼？告訴你，我的基因比你們這種物種優秀多了，你這隻猿猴！
+talk	Shep: What do I care what you say? Even our kids are bigger than you tiny little fairies!	三屁特：我才不管你怎麼說呢！就連我們的小孩都比你們這些小不點妖精大！
+talk	Shep: Think you're so big just because you're a magic scholar huh?	三屁特：你以為自己是魔法學者就很了不起嗎，嗯？
+talk	Artie: You know nothing human. Remind me again who found this tower entrance?	阿提：你這人類什麼都不懂。再提醒我一次，是誰找到這座塔的入口的？
+talk	Shep: *Sigh*... Y....You did.	三屁特：（嘆氣）……是、是你。
+talk	Artie: Y....You? Did I stutter? And who solved the formula calculating the dimensional gap connected to the tower?	阿提：是、是你？我有口吃嗎？那又是誰解開了計算與這座塔相連的次元縫隙的公式？
+talk	Shep: Yes, yes it was you!	三屁特：對，對，是你！
+talk	Artie: So I take it you're no longer questioning how smart I am right?	阿提：所以我想你不會再質疑我有多聰明了吧？
+talk	Shep: Alright, alright. I need an adventurer to explore the tower for us.	三屁特：好啦好啦。我需要一位冒險家來替我們探索這座塔。
+talk	Shep: No one has volunteered because everyone says it's too dangerous!	三屁特：沒有人自願，因為大家都說太危險了！
+talk	Artie: No volunteers? Come on. Harness your motivational skills and find someone.	阿提：沒有人自願？拜託，發揮一下你的激勵本事，去找個人來。
+talk	Shep: Hello!!! Now recruiting new members to exploring the Devil's Tower!	三屁特：各位！！！現正招募探索魔神之塔的新成員！
+talk	Shep: Please come! Now's your chance to possibly come face to face with the infamous minions of Satan Morocc himself!	三屁特：請來參加！這是你可能親眼見到魔王夢羅克本尊那些惡名昭彰的手下的大好機會！
+talk	Artie: You sure that's the right thing to say? Maybe your recruiting tactics need refining...	阿提：你確定這樣說是對的嗎？也許你的招募手法還需要改進……
+talk	Officer Heim: This is an emergency.. How things are going?	副隊長 哈因：情況緊急……現在狀況如何？
+talk	A tirailleur: Next floor is the highest one... but there are so many demons...	狙擊兵：下一層就是最高層了……可是魔族實在太多了……
+talk	A tirailleur: It is impossible to break through with the number of our people.	狙擊兵：以我們的人數，不可能突破。
+talk	Officer Heim: How many soldiers have survived now? When is the support team arriving?	副隊長 哈因：現在還有多少士兵倖存？支援隊什麼時候到？
+talk	An aide: There aren't enough to call in...	副官：可以調來的人手不夠……
+talk	An aide: The good news is the demons have stopped attacking.	副官：好消息是魔族已經停止攻擊了。
+talk	Officer Heim: We can't just be stuck here and can go further. Why did the demons stop attacking ?	副隊長 哈因：我們不能一直被困在這裡，得繼續前進。魔族為什麼停止攻擊？
+talk	A tirailleur: It seems like there is something going on up there...	狙擊兵：看來上面發生了什麼事……
+talk	Officer Heim: Who are you?	副隊長 哈因：你是誰？
+talk	Officer Heim: Back up soldiers? So why are you just standing there?	副隊長 哈因：支援的士兵？那你們幹嘛只是站在那裡？
+talk	Healer Fama: Commander please help me. I can't do it by myself~!	治療師法瑪：指揮官，請幫幫我。我一個人做不來～！
+talk	Officer Heim: Do you hear that?	副隊長 哈因：你聽到了嗎？
+talk	Officer Heim: Help Fama take care of the injured soldiers.	副隊長 哈因：幫法瑪照顧傷兵。
+talk	Healer Fama: Okay~ You are going to help me? Come here and receive the first aid kit~!	治療師法瑪：好～你要來幫我嗎？過來領急救箱～！
+talk	Healer Fama: Assassins?!	治療師法瑪：刺客？！
+talk	Injured Soldier: groaning....	受傷的士兵：（呻吟）……
+talk	Injured Soldier: Owww...	受傷的士兵：好痛……
+talk	Injured Soldier: .... aah.. aah..	受傷的士兵：……啊……啊……
+talk	Injured Soldier: I do not want to die...	受傷的士兵：我不想死……
+talk	Injured Soldier: Owww~	受傷的士兵：好痛～
+talk	Injured Soldier: Groaning...	受傷的士兵：（呻吟）……
+talk	Lucile: I am Lucile from the Assassin Guild.	露詩：我是刺客公會的露詩。
+talk	Officer Heim: Our back-up is from the Assassin Guild? Thanks for arriving in time.	副隊長 哈因：我們的支援是刺客公會派來的？謝謝你們及時趕到。
+talk	Lucile: The situation doesn't seem to be good.	露詩：情況看起來不太妙。
+talk	Lucile: What happened to the brave knights of Prontera?	露詩：普隆德拉勇敢的騎士們都怎麼了？
+talk	Officer Heim: Are you mocking me?	副隊長 哈因：你是在嘲笑我嗎？
+talk	Lucile: Not at all. I really want to know. What's going on upstairs?	露詩：完全沒有。我是真的想知道。樓上發生了什麼事？
+talk	Officer Heim: How did you know that? Yes, the demons have stopped their attack from upstairs.	副隊長 哈因：你怎麼知道的？沒錯，樓上的魔族已經停止攻擊了。
+talk	Lucile: What do you think about the situation Magic Swordman?	露詩：魔劍士，你對現在的情況有什麼看法？
+talk	Magic swordman: Hmm, I will go and investigate.	魔劍士：嗯，我去調查一下。
+talk	Lucile: How are you so fast?	露詩：你怎麼這麼快？
+talk	Officer Heim: What are you doing? If you go alone you will be killed!	副隊長 哈因：你在做什麼？一個人去會被殺的！
+talk	Lucile: I won't be alone. There are still some uninjured soldiers!	露詩：我不會是一個人。還有一些沒受傷的士兵！
+talk	Lucile: All right, I will ask you to be my back up. Hahaha right Dewey?	露詩：好，那就請你們當我的後援。哈哈哈，對吧，杜威？
+talk	Dewey: Okay, I will.	杜威：好，我來。
+talk	Officer Heim: They are so unpredictable. You know what is going on right? Back them up...	副隊長 哈因：他們真是難以捉摸。你知道現在是什麼情況對吧？去支援他們……
+talk	Officer Heim: Help us take care of the demons coming down from upstairs.	副隊長 哈因：幫我們對付從樓上下來的魔族。
+talk	What is this? A human? How dare they must have lost their minds!	這是什麼？人類？竟敢來這裡，一定是瘋了！
+talk	Did you make a resolution?	你做好覺悟了嗎？
+talk	Ha ha ha ha....Let's fight..!!!	哈哈哈哈……來戰吧……！！！
+talk	Lucile: I am sorry if I'm giving you any attitude but I can't move.	露詩：如果我態度不好的話很抱歉，但我動不了。
+talk	Lucile: I can use self-recovery but I don't have time for that. Will you share your power with me?	露詩：我能自我修復，但沒時間那樣做了。可以分一點你的力量給我嗎？
+talk	Lucile: I need your help to activate my restoration system.	露詩：我需要你幫忙啟動我的修復系統。
+talk	Lucile: Please hold tight.	露詩：請撐住。
+talk	Lucile: Let me excuse myself, follow me if you want to save the world.	露詩：失陪了，想拯救世界的話就跟我來。
+talk	Huey: sister...	修伊：姊姊……
+talk	Huey: Oh no, sister watch out! Demons have suddenly appeared!	修伊：糟了，姊姊小心！魔族突然出現了！
+talk	Huey: Where are they coming from? Demons again......	修伊：他們是從哪裡來的？又是魔族……
+talk	Huey: Oh, no...	修伊：喔，不會吧……
+talk	Huey: This way. This way... we can go upstairs by using the gap that the demons were coming from!	修伊：這邊，這邊……我們可以利用魔族湧出來的那道縫隙上樓！
+talk	Lucile: We need to stop the demon... Can you do that?	露詩：我們得阻止那個魔族……你辦得到嗎？
+talk	Demon Morocc: You silly human. How long do you think you can manage to tie me up!	魔王夢羅克：你這愚蠢的人類。你以為能綁住我多久！
+talk	Demon Morocc: Shadows! Come out and kill all enemies of darkness!	魔王夢羅克：暗影們！出來，殺光所有黑暗的敵人！
+talk	Thanatos: You are so desperate that you're begging me to save you.	達納托斯：你都絕望到求我救你了。
+talk	Lucile: Thanatos. Sir, should you be bluffing like that?	露詩：達納托斯大人，您這樣虛張聲勢好嗎？
+talk	Demon Morocc: Be afraid of the destruction that I will bring when I'm released!	魔王夢羅克：你們就畏懼我解脫之後帶來的毀滅吧！
+talk	Thanatos: Shut up! You will never leave here unless I kill you!	達納托斯：閉嘴！除非我殺了你，否則你休想離開這裡！
+talk	Thanatos: Lucile! Watch my back while I conjure up a shield to hold him!	達納托斯：露詩！我來展開護盾困住他，你替我掩護背後！
+talk	Lucile: Yes sir.	露詩：是，長官。
+talk	Lucile: Okay everyone, now we know what to do. We have to prevent the Magic Seal from reaching here!	露詩：好了各位，我們知道該怎麼做了。必須阻止魔法封印到達這裡！
+talk	Demon Morocc: No way!! Troublemakers!	魔王夢羅克：不可能！！搗蛋鬼！
+talk	A Magic Seal has just appeared in southeast direction of the tower.	塔的東南方出現了魔法封印。
+talk	Lucile: We should stop before Magic Seal has just started to move again.	露詩：必須在魔法封印再次開始移動之前阻止它。
+talk	Lucile: We should stop before Magic Seal reaches the center.	露詩：必須在魔法封印抵達中心之前阻止它。
+talk	Lucile: The Magic Seal has just started to move again.	露詩：魔法封印又開始移動了。
+talk	Lucile: It is coming closer... No... It's too dangerous.	露詩：它越來越近了……不行……太危險了。
+talk	Lucile: The Magic Seal is almost approaching the center!!	露詩：魔法封印快要到達中心了！！
+talk	Lucile: We should stop it now!	露詩：現在就要阻止它！
+talk	Thanatos: What are you doing!!! Are you playing a game now?!	達納托斯：你們在幹什麼！！！現在是在玩遊戲嗎？！
+talk	Demon Morocc: Are you going to keep disturbing me!!!	魔王夢羅克：你們還要繼續妨礙我嗎！！！
+talk	Demon Morocc: Okay, Let's see who is going to win!!! Come out!	魔王夢羅克：好，我們來看誰會贏！！！出來吧！
+talk	Thanatos: It will be the same no matter how many times you try! Give up and go back to demon world!!	達納托斯：不管你試幾次結果都一樣！放棄吧，回你的魔界去！！
+talk	Demon Morocc: Kuh ha ha ha ha Pieces of my power! Gather here again!!!	魔王夢羅克：咕哈哈哈哈，我力量的碎片啊！再次聚集到這裡來！！！
+talk	Thanatos: Stop him! Prevent him from coming closer!!!	達納托斯：阻止他！別讓他靠近！！！
+talk	Lucile: It is too early to feel easy! There are Magic Seals that haven't been destroyed yet.	露詩：現在放鬆還太早了！還有沒被摧毀的魔法封印。
+talk	There are still Magic Seals to destroy.	還有魔法封印尚未摧毀。
+talk	Demon Morocc: No.. This can't be.. Who the hell.. are you!	魔王夢羅克：不……不可能……你們……到底是誰！
+talk	Thanatos: It will be the last time to show off!! Good bye!!!	達納托斯：這是你最後一次逞威風了！！永別了！！！
+talk	Young Girl: Odin Preserve me! A demon!! Help me!	小女孩：奧丁保佑我！有魔族！！救命啊！
+talk	Young Girl: Why would demons come all of a sudden, lots of guards are hurt.	小女孩：為什麼魔族會突然跑來，好多衛兵都受傷了。
+talk	{*} : Where are they?	{*}：他們在哪裡？
+talk	They are in Morocc castle. My father is a knight.	他們在夢羅克城堡。我爸爸是騎士。
+talk	Young Girl: It seems like something is happening, I hear strange noises downstairs.	小女孩：好像出了什麼事，我聽到樓下有奇怪的聲音。
+talk	Young Girl: I saw some guys in black entering. What is going on in the castle?	小女孩：我看到一些穿黑衣服的人進去了。城堡裡到底發生了什麼事？
+talk	Young Girl: Please come with me through the passage behind that shelf!	小女孩：請跟我從那個書架後面的通道走！
+talk	Young Girl: Thank you for saving me... but why is there a demon?	小女孩：謝謝你救了我……可是，為什麼會有魔族？
+talk	Young Girl: Look! More demons, they will overwhelm the castle soon!	小女孩：你看！又有更多魔族，城堡很快就會被淹沒了！
+talk	Young Girl: The way underground is along this aisle!	小女孩：通往地下的路就在這條走道上！
+talk	Evil Shadow: I thought I smelled rats sneaking in here. I was right!!	邪惡之影：我就覺得聞到有老鼠溜進來，果然沒錯！！
+talk	Evil Shadow: You will rue your curiosity and interference. Time to feed!	邪惡之影：你們會為自己的好奇和干涉後悔的。開飯時間到了！
+talk	Evil Shadow: I summon the Darkness!!	邪惡之影：我召喚黑暗！！
+talk	Demonic Shade: So you are the trouble makers!	惡魔之影：原來你們就是搗亂的人！
+talk	Demonic Shade: Tsk, You couldn't even manage to protect..?.whatever.. you will all die here.	惡魔之影：嘖，你們連保護……？……算了……你們全都會死在這裡。
+talk	Demonic Shade: The eternal truth is I will turn your deaths into the Demon's life with your hearts' blood!!!	惡魔之影：永恆的真理就是，我要用你們心臟的血，把你們的死化為魔王的生命！！！
+talk	Morocc Lord Knight: So.. the rat was an assassin? You came here to die?	夢羅克騎士領主：原來那隻老鼠是刺客啊？你是來送死的嗎？
+talk	Loki: What will you accomplish by waking the Demon in the Wall?	洛基：喚醒牆裡的魔王，你能得到什麼？
+talk	Loki: My mission brought me here to bury it again.	洛基：我的任務就是來這裡把它再次封印。
+talk	Morocc Lord Knight: Really.. the Assassin guild who I thought was on a mission to balance power in the world.	夢羅克騎士領主：真的嗎……我還以為刺客公會是肩負著平衡世界力量的使命。
+talk	Morocc Lord Knight: Resurrecting the demon would bring balance! Even the mightiest become slaves to a god..	夢羅克騎士領主：復活魔王才能帶來平衡！就連最強大的人，最後也都會成為神的奴隸……
+talk	Morocc Lord Knight: The gods have their own plans. Do you know what the gods plan for you or I?	夢羅克騎士領主：眾神自有他們的盤算。你知道眾神對你我有什麼打算嗎？
+talk	Morocc Lord Knight: They want this world to only be in their image. Where do we fit into that?!	夢羅克騎士領主：他們希望這個世界只依照他們的形象存在。那我們又算什麼？！
+talk	Loki: Shut up!	洛基：閉嘴！
+talk	Loki: I do not care about gods or demons or the plans that they have made. The only thing that matters is kill you.	洛基：我才不在乎什麼神或魔，也不在乎他們訂的計畫。重要的只有一件事：殺了你。
+talk	Loki: That is my mission!	洛基：那就是我的任務！
+talk	Morocc Lord Knight: So all you want is to finish your damn mission?..	夢羅克騎士領主：所以你要的只是把你那該死的任務完成而已嗎……？
+talk	Loki: *Grins* Of course!!	洛基：（咧嘴一笑）當然！！
+talk	Loki: Mind blaster-!!!	洛基：精神爆破——！！！
+talk	Young Girl: No..!! Don't hurt my Papa!!!	小女孩：不……！！不要傷害我爸爸！！！
+talk	Morocc Lord Knight: Oh no.. They should have sent better than you, Mr. Assassin, for this mission.	夢羅克騎士領主：唉……他們應該派個比你更好的人來執行這次任務，刺客先生。
+talk	Young Girl: Something is wrong....	小女孩：事情不對勁……
+talk	Young Girl: My Papa would never act this way.. Ugh..	小女孩：我爸爸絕對不會這樣……嗚……
+talk	Morocc Lord Knight: Human.. To do such a stupid thing.. a sacrifice.	夢羅克騎士領主：人類……做出這麼愚蠢的事……獻祭。
+talk	Morocc Lord Knight: You know, the truth is, that it is useless.	夢羅克騎士領主：告訴你吧，其實那是沒用的。
+talk	Morocc Lord Knight: Gwuaaa hahahaha. You stupid humans I will kill you all as sacrifices for the demon!!	夢羅克騎士領主：咕哇啊啊哈哈哈。你們這些愚蠢的人類，我要把你們全部殺死，獻祭給魔王！！
+talk	Loki:... tsk! useless....!	洛基：……嘖！沒用……！
+talk	Loki: Where did you come from? I may need help here.	洛基：你是從哪裡來的？我這裡可能需要幫忙。
+talk	Loki: The Lord Knight is no longer human. I have to send him to his eternity.	洛基：騎士領主已經不是人類了。我必須讓他前往永恆的安息。
+talk	Loki: The ones who are infernally blessed by demons are invincible. We can sever the blessing with Mind Blaster.	洛基：受到魔族邪惡祝福的人是無敵的。我們可以用精神爆破切斷那份祝福。
+talk	Loki: You will be in charge of activating Mind Blaster.	洛基：由你負責發動精神爆破。
+talk	Demon Worshipper's Voice: Such rubbish! Where did you hide yourself?	惡魔崇拜者的聲音：一派胡言！你把自己藏到哪裡去了？
+talk	Demon Worshipper's Voice: You will all be sacrificed to awaken the Demon!!!	惡魔崇拜者的聲音：你們全都會成為祭品，喚醒魔王！！！
+talk	Demon Worshipper's Voice: NO it is impossible. It cannot be.. This force.. power.. you.. may..be you are..	惡魔崇拜者的聲音：不……不可能。不會的……這股力量……力量……你……難道……你就是……
+talk	{*} Party leader {*} is entering {*}	{*} 隊伍的隊長 {*} 正在進入 {*}。
+talk	Warning: Abnormal occurrence in the lighting room. Abnormal occurrence in the lighting room.	警告：照明室發生異常。照明室發生異常。
+talk	Suspicious Creature: Kerrrrr....krwahhhh!!	可疑的生物：嘎啊啊……咯哇啊啊！！
+talk	Shenime: Good, I got here just in time.	許乃任：很好，我剛好趕到。
+talk	.... Niren?	……尼樂研？
+talk	I can't see anything ...	我什麼都看不見……
+talk	By Niren ...?	是尼樂研……派你來的？
+talk	I remember ...	我想起來了……
+talk	Where did you go ...	你去哪裡了……
+talk	I am late.	我遲到了。
+talk	Head south...	往南走……
+talk	Your Holiness	教皇陛下
+talk	The Pope has arrived.	教皇駕到。
+talk	We have been waiting.	我們已經等候多時了。
+talk	It is also a blasphemy of Freyja to not honour one's time. Please act with discretion.	不守時也是對菲依雅的褻瀆。請謹言慎行。
+talk	Pope, please behave yourself in public.	教皇，在眾人面前請注意您的舉止。
+talk	What a disrespect to the Pope! Take a look at yourself!	對教皇如此無禮！看看你自己！
+talk	The Pope is divine! Let's keep that ideal. Don't speak up!	教皇是神聖的！我們要守住這個理想。不要多嘴！
+talk	The pope is a vessel for the Goddess, who will one day rise. Isn't it natural that the Avatar should be clean?	教皇是終將甦醒的女神的容器。化身理應純潔無瑕，這不是理所當然的嗎？
+talk	Stop the ruckus! The Pope is the one who gives us joy and hope, just by her being!	別吵了！教皇光是存在，就帶給我們喜悅與希望！
+talk	A promise? The Pope should not leave the temple.	約定？教皇不應該離開神殿。
+talk	Outsiders are filthy	外人都是骯髒的
+talk	Pope can only meet people who are authorized in the temple.	教皇只能會見神殿許可的人。
+talk	The Pope will need to act according to our objectives.	教皇必須依照我們的目標行事。
+talk	The Pope's actions are none of your concern.	教皇的一舉一動，輪不到你們來管。
+talk	Step down if you disagree.	不同意的話就退下吧。
+talk	Quiet! You dare to disobey us?	安靜！你竟敢違抗我們？
+talk	Please listen to me. You should stop whatever you're doing!	請聽我說。不管你在做什麼，都該停下來！
+talk	However, it is true that the current Pope lacks qualities.	不過，現任教皇確實不夠格。
+talk	If she's not enough, we can swap her out. Isn't there another perfect candidate?	如果她不夠好，換掉就行了。不是還有另一位完美的人選嗎？
+talk	The second Avatar, born at the same time...!	同時誕生的第二位化身……！
+talk	We may have made the wrong choice.	我們或許選錯了。
+talk	If I had to change my choice right now...!	如果現在能重新選擇的話……！
+talk	The imperfect Pope needs to be replaced.	不完美的教皇必須被取代。
+talk	I need a Pope who listens to my concerns.	我需要一位會傾聽我心聲的教皇。
+talk	We don't need the current Pope.	我們不需要現任教皇。
+talk	Don't stand still Pope, and make a stand!	教皇，別杵在那裡，表明您的立場！
+talk	{*}: Pope, Pope! Keep your mind up!!	{*}：教皇，教皇！打起精神來！！
+talk	.... I... I am... I...	……我……我是……我……
+talk	This is not my seat.	這不是我的位子。
+talk	But this is not what I want.	可是，這並不是我想要的。
+talk	I have an appointment. I have to meet. Come on, we have to get out of here.	我有約，我得去見那個人。快點，我們得離開這裡。
+talk	Pope! Where are you?	教皇！您在哪裡？
+talk	Pope, don't leave your seat!	教皇，請不要離開您的座位！
+talk	This is where the Pope should remain!	這裡才是教皇該待的地方！
+talk	I do not have a place here!	這裡沒有我的容身之處！
+talk	Pope! Please remain seated, for your own good!	教皇！為了您好，請留在座位上！
+talk	We are here for a greater purpose!	我們是為了更崇高的目的而在這裡！
+talk	We have outnumbered you, adventurer.	冒險家，我們人數佔優勢。
+talk	Stop!!	站住！！
+talk	Halt!	止步！
+talk	Halt!!	站住！！
+talk	You shall not leave the temple!	你不可以離開神殿！
+talk	Please step back. Otherwise, we will exercise force.	請退後。否則我們將使用武力。
+talk	Three !!	三！！
+talk	Two !!	二！！
+talk	One !!!	一！！！
+talk	From now on, the adventurer is considered our enemy!	從現在起，這名冒險家視為我們的敵人！
+talk	Protect the Pope and eliminate the adventurer!	保護教皇，消滅冒險家！
+talk	Aye Aye Sir !!	遵命，長官！！
+talk	How dare you...!	你竟敢……！
+talk	Don't you understand where we are...?!	你不知道這裡是什麼地方嗎……？！
+talk	This is dangerous. Are you sure about leaving...?	這很危險。你確定要離開嗎……？
+talk	It's aready too late, you know.	已經太遲了，你知道的。
+talk	Come on, we need to get out of here.	快點，我們得離開這裡。
+talk	... Let's follow the Pope.	……我們跟著教皇走吧。
+talk	I was waiting.	我一直在等你。
+talk	He looks the same as Pope.	他看起來跟教皇一模一樣。
+talk	Brother...?	哥哥……？
+talk	Just watch from here onwards.	接下來就請你在一旁看著吧。
+talk	I will accompany her.	我會陪著她。
+talk	Brother...	哥哥……
+talk	Pope? Didn't you just go out?	教皇？您不是才剛出去嗎？
+talk	I may be mistaken ... but I have to follow the Pope.	也許我弄錯了……但我必須跟著教皇。
+talk	Where is it ... Where is it?	在哪裡……在哪裡？
+talk	...This is near High Priest Zhed's residence.	……這裡靠近傑德大神官的住處。
+talk	Zhed? Then I'll be safe here.	傑德？那我在這裡就安全了。
+talk	It's too late. We have to hurry.	已經太遲了。我們得快點。
+talk	Let's go brother.	走吧，哥哥。
+talk	Who is it here!	是誰在那裡！
+talk	P-Pope, are you not the Pope?	教、教皇，您不是教皇嗎？
+talk	Ah ...	啊……
+talk	I am in charge.	這裡由我負責。
+talk	I'll ask you again...	我再問你一次……
+talk	H-How... did you get out?	你、你是怎麼……逃出來的？
+talk	This is just like...	這簡直就像……
+talk	I hate it!	我討厭這樣！
+talk	Pope is here	教皇在這裡
+talk	Pope! You have to go together!	教皇！您必須一起走！
+talk	I hate, hate it!!	我討厭、討厭這樣！！
+talk	You are just a mere adventurer!	你只是個小小的冒險家而已！
+talk	Outsiders should not bother about our business!	外人不要插手我們的事！
+talk	All of you! Shut up!	你們所有人！閉嘴！
+talk	Halt !!	站住！！
+talk	Thank you so much.	非常感謝你。
+talk	It's nothing. I've seen worse.	沒什麼，我見過更糟的。
+talk	Huh? I'll be waiting for you there.	咦？我在那裡等你。
+talk	Okay. I hope you weren't disturbed by that incident earlier.	好。希望剛才那件事沒有嚇到你。
+talk	Don't worry. I'm fine.	別擔心，我沒事。
+talk	Woof!!	汪！！
+talk	What is your name?	你叫什麼名字？
+talk	Are you coming?	你們要來嗎？
+talk	I thought you were not coming today.	我還以為你們今天不來了。
+talk	Sure, let's do that.	好啊，就這麼辦。
+talk	They are heading towards the Weapon Shop, I need to catch up.	他們往武器店的方向去了，我得追上去。
+talk	Your dad is making weapons for a living now?	你爸爸現在是靠打造武器維生嗎？
+talk	Yup. Do you want to see him at work?	對啊。你想看看他工作的樣子嗎？
+talk	No ... I'm scared.	不要……我會怕。
+talk	Well what sort of weapons does he make?	那他都做什麼樣的武器？
+talk	I think it's some common swords and the likes of it, for the guards.	我想大概是給衛兵用的普通劍之類的東西。
+talk	That's interesting.	聽起來很有趣。
+talk	Why? You interested in such stuff?	為什麼？你對這種東西有興趣嗎？
+talk	I really do not know to what say...	我真的不知道該說什麼……
+talk	Well if you want to, go ahead.	嗯，你想的話就去吧。
+talk	Hey, how about we go the Ra's place next?	欸，我們接下來去拉的家怎麼樣？
+talk	I haven't been there for some time.	我好一陣子沒去過了。
+talk	Hehe. Let's go~.	嘻嘻。走吧～
+talk	Really? But we just got here....	真的嗎？可是我們才剛到耶……
+talk	Kids, don't forget to go home before dusk!	孩子們，天黑之前別忘了回家喔！
+talk	You guys go ahead. My curfew starts now...	你們先去吧。我的門禁時間到了……
+talk	It was fun meeting you guys after all this while.	隔了這麼久還能跟你們見面，真開心。
+talk	Yes. So we'll see you tomorrow.	嗯。那我們明天見囉。
+talk	Yup! Tomorrow let's play just like today!	好！明天我們再像今天一樣玩吧！
+talk	Yes !!	是！！

@@ -1,0 +1,854 @@
+# source: rathena/npc/instances/EndlessTower.txt
+# source: rathena/npc/instances/NydhoggsNest.txt
+# source: rathena/npc/instances/OrcsMemory.txt
+# source: rathena/npc/instances/SealedShrine.txt
+say	^008800Wait here!!\nYou're carrying too much stuff. Why don't you put some of it away, and then come back.^000000	^008800等一下！！\n你身上帶的東西太多了，先收起來一些再過來吧。^000000
+say	[Captain Janssen]\nSigh... I don't know if I can ever go back to sailing the sea...	[船長楊森]\n唉……不知道我這輩子還能不能再出海……
+say	^0000ffLooking incredibly excited, the old man ran into the marine shop hurriedly ordering goods. You don't have anything better to do, so you decide to ask him why he is in such a rush.^000000	^0000ff老人看起來異常興奮，匆匆跑進海事商店訂購物資。你正好閒著沒事，便決定問他為什麼這麼急。^000000
+say	^0000ffThe old man, after finishing his orders, walks towards you.^000000	^0000ff老人訂完貨後，朝你走了過來。^000000
+say	[Captain Janssen]\nI was touched when you accepted a request from me, a stranger, so easily. You must truly be one of those good, heroic adventurers. Are you interested in setting out on an ocean voyage?	[船長楊森]\n你這麼爽快就答應了我這個陌生人的請求，真讓我感動。你一定是那種善良又英勇的冒險家吧。\n有沒有興趣來一趟航海之旅？
+say	[{*}]\nI've sailed a few times... But now that I think about it, I've never gone across the continent.	[{*}]\n我出過幾次海……不過仔細想想，倒是從來沒有橫越過大陸。
+say	[Captain Janssen]\nNo, that's good enough. I may just have one small fishing vessel, but I used to be a captain that commanded a fleet.	[船長楊森]\n不，這樣就夠了。我現在雖然只有一艘小漁船，但以前可是指揮過一整支船隊的船長。
+say	[Captain Janssen]\nAs you may know after a few sea voyages, not many people have gone across the ocean beyond the continent. I too have failed to conquer the ocean.	[船長楊森]\n出過幾次海的話你應該知道，橫越大陸外海的人並不多。\n我也曾經挑戰過大海，但失敗了。
+say	^0000ffMr. Janssen talked about his perilous ocean journeys for quite a while. You have enough time on your hands, so you sit down, quietly listening to his story.^000000	^0000ff楊森先生講了好一陣子他驚險的航海經歷。反正你時間多得是，就坐下來靜靜聽他說。^000000
+say	^0000ffAt least half of his story sounded grossly exaggerated, but something caught your ear: he insists that a humongous tower exists on the ocean, and that it's so tall, it scrapes across the sky.^000000	^0000ff他的故事至少有一半聽起來太過誇張，但有一件事引起了你的注意：他堅稱海上有一座巨大的塔，高到彷彿要劃破天際。^000000
+say	[Captain Janssen]\nSo all I could do was cast anchor at that humongous tower after my fleet was wrecked. At first, we were only going to stay there until the rainstorm was over, but it didn't end as soon as we had hoped.	[船長楊森]\n船隊遇難之後，我只能在那座巨塔旁下錨。\n原本只打算等暴風雨過去就走，但雨卻遲遲沒有停。
+say	[Captain Janssen]\nMy crew was starving, and a few of them walked into the tower in order to find food... They never came back.	[船長楊森]\n船員們餓壞了，有幾個人走進塔裡想找食物……\n之後就再也沒有回來。
+say	[{*}]\nWhy didn't you go in there with them?	[{*}]\n那你為什麼沒跟他們一起進去？
+say	[Captain Janssen]\nMy instincts told me that tower was dangerous. I was curious, but I wasn't going to risk my life. We waited for them to come back for 7 days until the rainstorm was finally over, but no one returned.	[船長楊森]\n我的直覺告訴我那座塔很危險。\n我雖然好奇，但不想拿命去賭。\n我們等了他們 7 天，直到暴風雨終於停了，還是沒有半個人回來。
+say	[Captain Janssen]\nIn our desperation to survive, we abandoned all our goods, and left the tower only with a little bit of the water and edible plants we'd found around the tower. When we finally reached land, I was the only one alive...	[船長楊森]\n為了活下去，我們拋下所有貨物，只帶著在塔附近找到的一點水和能吃的植物離開。\n等我們終於靠岸時，只剩下我一個人還活著……
+say	^0000ffYou could imagine the heartwretching scene of the dying fleet on their last voyage, even if he didn't explain it any further. A look of somber regret swept over his face as he remained silent a while, and then he said:^000000	^0000ff就算他沒有再多說，你也能想像那支船隊在最後一次航行中逐漸凋零的悲慘景象。他臉上浮現深沉的悔恨，沉默了好一會兒後才開口：^000000
+say	[Captain Janssen]\nI have something I must do before I die. I must retrieve the remains of my crew that died in the tower, and give them a proper burial.	[船長楊森]\n在我死之前，有件事非做不可。\n我一定要把死在塔裡的船員們的遺骸帶回來，好好安葬他們。
+say	[Captain Janssen]\nI feel so lucky to meet a warm-hearted adventurer like you. With the money you've given me, I can finally go sailing to the tower again.	[船長楊森]\n能遇到像你這樣熱心的冒險家，我真是太幸運了。\n有了你給的錢，我終於可以再次出航前往那座塔了。
+say	[{*}]\nHow about hiring me as your first mate?	[{*}]\n要不要雇我當你的大副？
+say	[Captain Janssen]\nThank you, but it is an extremely dangerous place. I have my duty to fulfill, but you don't have any obligation to me or them. I don't wish to sacrifice someone as young as you to such a dangerous place.	[船長楊森]\n謝謝你，但那裡極度危險。\n這是我的責任，你對我或他們都沒有任何義務。\n我不想讓你這麼年輕的人去那種危險的地方送命。
+say	[{*}]\nNo...\n.\n.\nAs an adventurer, there's my obligation to those in need. I'm also very curious about that place...	[{*}]\n不……\n.\n.\n身為冒險家，幫助有需要的人是我的義務。\n而且我對那個地方也非常好奇……
+say	[Captain Janssen]\nI was going to leave right away, but since you've joined me, I should give you time to prepare. I'll be waiting here until you're ready to go.	[船長楊森]\n我本來打算馬上出發，不過既然你要加入，就給你一點時間準備吧。\n我會在這裡等你準備好。
+say	[Captain Janssen]\n...Okay then...\nWelcome aboard, first mate.	[船長楊森]\n……好吧……\n歡迎上船，大副。
+say	[Captain Janssen]\nShall we leave now?	[船長楊森]\n我們現在出發嗎？
+menu	Yes, let's go!	好，出發吧！
+menu	No, I'm not quite ready...	不，我還沒準備好……
+say	[Captain Janssen]\nThen pull up the anchor, first mate!	[船長楊森]\n那就起錨吧，大副！
+say	[Captain Janssen]\nSure, no problem. Come back when you're ready.	[船長楊森]\n好，沒問題。準備好了再來找我。
+say	[Captain Janssen]\nWell, to travel the ocean again, we need to restock on goods. If you give me 10,000 Zeny, I'll take care of the rest.	[船長楊森]\n要再次出海，我們得重新補給物資。\n只要給我 10,000 Zeny，剩下的我來處理。
+menu	I'll come back later.	我晚點再來。
+menu	Let's go, now!	現在就出發！
+say	[{*}]\nI'm sorry, but I don't have that much money. I'll come back when I save enough.	[{*}]\n抱歉，我沒有那麼多錢。\n等我存夠了再來。
+say	[Captain Janssen]\nSure, no problem. I'll be waiting for your return.	[船長楊森]\n好，沒問題。我會等你回來。
+say	[Captain Janssen]\nI'm sorry, but you don't have enough money. I need at least 10,000 Zeny to restock our supplies...	[船長楊森]\n抱歉，你的錢不夠。\n補給物資至少需要 10,000 Zeny……
+say	[Captain Janssen]\nExcellent! Now we're good to go. Let's pull up the anchor again!	[船長楊森]\n太好了！這樣就可以出發了。\n我們再次起錨吧！
+say	[Captain Janssen]\nExcuse me, are you an adventurer?	[船長楊森]\n不好意思，請問你是冒險家嗎？
+say	[Captain Janssen]\nI'm sorry to ask you this, especially when this is the first time we've ever met, but can you do me a favor? I'll make it short.	[船長楊森]\n我們才第一次見面就提出這種要求，真的很抱歉，但能不能請你幫我一個忙？我長話短說。
+say	[Captain Janssen]\nCan you donate ^0000ff10,000 Zeny^000000 to me? It's for a cause that's important to me...	[船長楊森]\n你能捐 ^0000ff10,000 Zeny^000000 給我嗎？\n這是為了一件對我來說很重要的事……
+menu	Sure thing.	沒問題。
+say	[{*}]\nI'm sorry, but you've got the wrong person to ask that.	[{*}]\n抱歉，你找錯人了。
+say	[Captain Janssen]\nI see... Sorry to bother you. I understand it was too rude to ask something like that to begin with.	[船長楊森]\n這樣啊……打擾你了。\n一開始就提出這種要求，確實太失禮了。
+say	[Captain Janssen]\nHuh? Are you sure that you don't mind giving me that much money? Wow, thank you so much!	[船長楊森]\n咦？你真的願意給我這麼多錢嗎？\n哇，太感謝你了！
+say	[Captain Janssen]\n...I'm sorry, but I don't think you have 10,000 Zeny. Thank you for your kindness, but I need more than that.	[船長楊森]\n……抱歉，你身上好像沒有 10,000 Zeny。\n謝謝你的好意，但我需要的比這更多。
+say	[{*}]\nI don't know why you'd need so much money, but here. You can take it.	[{*}]\n我不知道你為什麼需要這麼多錢，不過拿去吧。
+say	^0000ffYou have donated 10,000 Zeny to Captain Janssen^000000.	^0000ff你捐了 10,000 Zeny 給船長楊森^000000。
+say	[Captain Janssen]\nThank you so much! Now I can stock up on food and materials for my ship. You're kind, very kind!	[船長楊森]\n太感謝你了！這樣我就能為船補給糧食和物資了。\n你真是個好人，大好人！
+say	Make or join a party with more than 1 member and try again.	請組成或加入 2 人以上的隊伍後再試一次。
+say	Confirmed the party has been made. Would you like to reserve entrance to the Endless Tower?	已確認隊伍建立完成。要預約進入魔物終結塔嗎？
+menu	Generate dungeon	建立副本
+menu	Enter the dungeon	進入副本
+say	Party Name: {*}\nParty Leader: {*}\n^0000ff{*} ^000000- Reservation Failed!	隊伍名稱：{*}\n隊長：{*}\n^0000ff{*} ^000000- 預約失敗！
+say	^0000ff{*}^000000 - Try to reserve\nAfter making a reservation, you have to talk to NPC behind and select the menu 'Enter the Dungeon' to enter the dungeon.	^0000ff{*}^000000 - 嘗試預約\n預約之後，請和後方的 NPC 對話，選擇「進入副本」選單即可進入副本。
+say	I will move you to Alberta.	我送你去艾爾貝塔。
+menu	Enter the	進入
+say	If you have the dungeon generated already, you can enter it. 	如果已經建立好副本，就可以進入。
+say	Due to the tower's aftereffects, you cannot enter the dungeon right now, {*}hours {*}minutes {*}seconds left to enter the next dungeon.	受到塔的後遺症影響，你現在無法進入副本，距離下次可進入還有 {*}小時 {*}分 {*}秒。
+say	It is dangerous here. Let me move you to Alberta.	這裡很危險，我送你去艾爾貝塔。
+say	^0000ffThe records and after effects related to the Endless Tower have been removed. You can generate and enter the Endless Tower again.^000000	^0000ff與魔物終結塔相關的紀錄和後遺症已經清除。你可以再次建立並進入魔物終結塔了。^000000
+say	An unknown error has occurred.	發生未知的錯誤。
+say	The memorial dungeon Endless Tower does not exist.\nThe party leader did not generate the dungeon yet.	記憶副本魔物終結塔不存在。\n隊長尚未建立副本。
+say	You can enter the dungeon after making the party.	組成隊伍後才能進入副本。
+say	Please enter the password	請輸入密碼
+menu	Generate Purification Stone	產生淨化之石
+menu	Remove Purification Stone	移除淨化之石
+say	Create the Purification Stone that stays for 30 minutes.	產生一顆維持 30 分鐘的淨化之石。
+say	Destroy the Purification Stone immediately	立即摧毀淨化之石
+say	You have canceled it.	已取消。
+say	Enter the password exactly.	請正確輸入密碼。
+say	^0000ffThe records and aftereffects related to the Endless Tower have been removed. You can generate and enter the Endless Tower again.^000000	^0000ff與魔物終結塔相關的紀錄和後遺症已經清除。你可以再次建立並進入魔物終結塔了。^000000
+say	- A Message is Engraved on the Brazier -\nThe one who scatters the ashes of the darkness in this place shall become one step closer to Naght Sieger, the Hegemon King of the Darkness...	- 火盆上刻著一段文字 -\n在此處撒下黑暗之灰燼的人，將離黑暗霸王夜勝魔更近一步……
+menu	26th	第 26 層
+menu	51st	第 51 層
+menu	76th	第 76 層
+menu	2@tower	{keep}
+menu	3@tower	{keep}
+menu	4@tower	{keep}
+menu	26th Level	第 26 層
+menu	51st Level	第 51 層
+menu	76th Level	第 76 層
+say	-Warning-\nTo warp to the {*} Level, you need {*} Ashes of the Darkness.	-警告-\n要傳送到第 {*} 層，需要 {*} 個黑暗之灰燼。
+say	Please enter the password.	請輸入密碼。
+say	This NPC manages the tower from the 1st to the 25th Level.\nPlease enter the Level number to open.\n(i.g.: 1F->1, 25F->25)	這個 NPC 管理塔的第 1 層到第 25 層。\n請輸入要開啟的樓層號碼。\n（例：1F->1，25F->25）
+say	You can only enter a number from 1 to 25.	只能輸入 1 到 25 之間的數字。
+say	*** Level {*} is now being opened. ***	*** 第 {*} 層現在正在開啟。 ***
+say	This NPC manages the tower from the 26st to the 50th Level.\nPlease enter the Level number to open.\n(i.g.: 26F->26, 50F->50)	這個 NPC 管理塔的第 26 層到第 50 層。\n請輸入要開啟的樓層號碼。\n（例：26F->26，50F->50）
+say	You can only enter a number from 26 to 50.	只能輸入 26 到 50 之間的數字。
+say	This NPC manages the tower from the 51st to the 75th Level.\nPlease enter the Level number to open.\n(i.g.: 51F->51, 75F->75)	這個 NPC 管理塔的第 51 層到第 75 層。\n請輸入要開啟的樓層號碼。\n（例：51F->51，75F->75）
+say	You can only enter a number from 51 to 75.	只能輸入 51 到 75 之間的數字。
+say	This NPC manages the tower from the 76th to the 99th Level.\nPlease enter the Level number to open.\n(i.g.: 76F->76, 99F->99)	這個 NPC 管理塔的第 76 層到第 99 層。\n請輸入要開啟的樓層號碼。\n（例：76F->76，99F->99）
+say	You can only enter a number from 76 to 99.	只能輸入 76 到 99 之間的數字。
+say	^0000ffA mysterious voice echoes through the room as you touch the lucid crystal radiating a strong light.^000000	^0000ff當你觸碰那顆散發強光的透明水晶時，一個神秘的聲音在房間裡迴盪。^000000
+say	[Mysterious Voice]\nWelcome to my place, intruders. I've had fun watching you endure all the difficulties I've set before you.	[神秘的聲音]\n歡迎來到我的地盤，入侵者們。\n看著你們熬過我安排的種種難關，真是有趣極了。
+say	[Mysterious Voice]\nUnfortunately, the time has come to end the show.	[神秘的聲音]\n可惜，這場表演該落幕了。
+say	[Mysterious Voice]\nIt's still too early to celebrate your victory against my right-hand man Knothen because he isn't completely destroyed!	[神秘的聲音]\n打倒我的左右手諾森，現在慶祝還太早了，因為他並沒有完全被消滅！
+say	[Mysterious Voice]\nI shall resurrect him for your next show. Defeat him again, and then I'll gladly accept your challenge.	[神秘的聲音]\n我會讓他復活，為你們上演下一場好戲。\n再打倒他一次，我就樂意接受你們的挑戰。
+say	[Mysterious Voice]\nGood-bye for now.\nOnce again, I had such a great time, humans. I look forward to seeing you again.	[神秘的聲音]\n暫時告別了。\n人類啊，我又度過了一段非常愉快的時光。\n期待再次與你們相見。
+say	^0000ffAs soon as the voice stopped talking, an irresistible force lifted and moved you somewhere else.	^0000ff聲音一停下，一股無法抗拒的力量便把你抬起，送到了別的地方。
+say	^0000ffThe radiating crystal piece seems to beckon you, just like last time.^000000	^0000ff那塊散發光芒的水晶碎片，似乎跟上次一樣在召喚著你。^000000
+say	[Mysterious Voice]\nI must have underestimated you... I didn't expect to see you again.	[神秘的聲音]\n看來我小看你們了……\n沒想到還會再見到你們。
+say	[Mysterious Voice]\nI can smell your sweat, hear the gasps of your exhaustion in combat. Ah~ The human desire for victory always excites me.	[神秘的聲音]\n我聞得到你們的汗水，聽得見你們在戰鬥中疲憊的喘息。\n啊～人類對勝利的渴望總是讓我興奮不已。
+say	[Mysterious Voice]\nI now allow you to come receive an audience from me. Come to me, to Naght Sieger the Hegemon-King of the Darkness!	[神秘的聲音]\n現在我允許你們前來覲見。\n到我這裡來吧，來見黑暗霸王夜勝魔！
+say	This NPC manages the crystal on the 100th Level. Please enter the password.	這個 NPC 管理第 100 層的水晶。請輸入密碼。
+say	The 100th Level's crystal has been activated.	第 100 層的水晶已啟動。
+say	Please enter the correct password.	請輸入正確的密碼。
+say	^0066ffYou took a sip of the spring's clear water, and you feel invigorated.^000000	^0066ff你喝了一口清澈的泉水，頓時覺得精神百倍。^000000
+say	You're carrying too much stuff. Why don't you put some of it away, and then come back?	你身上帶的東西太多了，先收起來一些再過來吧？
+say	[Lost Souls]\nIt's you that have liberated us from the evil Naght Sieger.	[迷失的靈魂]\n是你把我們從邪惡的夜勝魔手中解放出來的。
+say	[Lost Souls]\nThank you so much. Now we can escape from this cold and dark place... to heaven.	[迷失的靈魂]\n真的非常感謝你。\n現在我們終於可以離開這個又冷又暗的地方……前往天堂了。
+say	[Lost Souls]\nHey, you have the remnants of Naght Sieger with you.	[迷失的靈魂]\n咦，你身上帶著夜勝魔的遺物。
+say	[Lost Souls]\nThey may appear to be one-handed swords, but I can put them together to make a two-handed one if you want. That's the only way I can repay you for freeing me.	[迷失的靈魂]\n它們看起來是單手劍，不過如果你願意，我可以把它們合成一把雙手劍。\n這是我唯一能報答你解救之恩的方式。
+menu	Make a Two-Handed Sword.	製作雙手劍。
+say	[Lost Souls]\nIf it is already upgraded or has a card inside, those effects will be disappear. Is this ok with you?	[迷失的靈魂]\n如果武器已經精煉過或插了卡片，那些效果都會消失。\n這樣也沒關係嗎？
+menu	It's fine with me. Please make one.	沒關係，請幫我做一把。
+menu	No way!	不要！
+say	[Lost Souls]\nGood, then I'll combine these to create a two-handed sword.	[迷失的靈魂]\n好，那我就把它們合成一把雙手劍。
+say	[Lost Souls]\nI see. I guess you aren't as greedy or ambitious as those other adventurers.	[迷失的靈魂]\n原來如此。看來你不像其他冒險家那樣貪婪或野心勃勃。
+say	[Lost Souls]\nI'd like to talk to you more, but I've... I've got to go now.	[迷失的靈魂]\n我很想再跟你多聊聊，但我……我該走了。
+say	[Lost Souls]\nFarewell, young adventurer. I wish you good luck.	[迷失的靈魂]\n再會了，年輕的冒險家。祝你好運。
+say	A great stone gate stands before you. The sculpture of a terrible dragon spreads its powerful looking wings.	一道巨大的石門矗立在你面前。\n門上雕刻著一頭可怕的巨龍，正展開牠那看似強而有力的翅膀。
+say	Near the bottom of the gate, Laphine tribeswomen have been turned to stone and now look like they are part of the great door.	在石門底部附近，有幾名守護精靈族的女性被變成了石頭，現在看起來就像是這扇大門的一部分。
+menu	Move closer to look more carefully.	靠近一點仔細看。
+menu	Step back.	往後退。
+say	A mysterious power prevents you from getting too close. It looks like there is something strong beyond the door...	一股神秘的力量讓你無法太過靠近。\n門的另一邊似乎有什麼強大的東西……
+say	Perhaps there's a great hidden secret beyond the gate, beyond expectation.	也許門的另一邊藏著超乎想像的重大秘密。
+say	It would be better to go back to camp and inform the others and ask for help.	最好先回營地通知其他人，請他們幫忙。
+say	You'll have to obtain the others trust in the expendition camp by working hard.	你必須努力工作，贏得遠征隊營地裡其他人的信任。
+say	The strange sensation surrounding your body has disappeared	環繞在你身上的奇怪感覺消失了
+say	When you touch the stone gate, you hear a commanding voice.	當你觸碰石門時，聽見了一個威嚴的聲音。
+say	[??????]\nWingless one... Our promised words...	[？？？？？？]\n無翼之人……約定的話語……
+menu	'Guardian's spell'!	「守護者的咒語」！
+menu	Take a step back.	往後退一步。
+say	[??????]\nPromised words... Guardian's spell... proof of their existence.	[？？？？？？]\n約定的話語……守護者的咒語……他們存在的證明。
+say	[Yggdrasil Gatekeeper]\nIn the name of Yggdrasiliad, I will accept you as a servant of the Guardian.	[天地樹守門人]\n以天地樹之名，我接受你成為守護者的僕人。
+say	[Yggdrasil Gatekeeper]\nI accept your entrance through the Guardian's gate. You are now considered a faithful servant of the Guardian Nidhoggur.	[天地樹守門人]\n我允許你通過守護者之門。\n從現在起，你被視為守護者尼德霍格忠實的僕人。
+say	The voice has disappeared, and the dark power is calming down from behind the stone gate.	聲音消失了，石門後方的黑暗力量也逐漸平息下來。
+say	As I put my hands on the stone gate, a voice sounded from the depth of my heart.	我把手放在石門上，一個聲音從內心深處響起。
+say	[Yggdrasil Gatekeeper]\nWhere are the other servants, so you can work together? Each servant cannot be admitted here individually...	[天地樹守門人]\n其他僕人在哪裡？你們要一起行動才行。\n僕人不能單獨進入這裡……
+say	[Yggdrasil Gatekeeper]\nCome with at least 1 more servant... Only party leaders can accept admission to Nidhoggur's Nest.	[天地樹守門人]\n至少要再帶 1 名僕人過來……\n只有隊長可以申請進入尼德霍格巢穴。
+say	[Yggdrasil Gatekeeper]\nAnd only 1 representative of you needs to talk to me, so don't annoy me...	[天地樹守門人]\n而且你們只要派 1 位代表跟我說話就好，別來煩我……
+say	[Yggdrasil Gatekeeper]\nThe loyal servants of the Guardian... what can I do for you?	[天地樹守門人]\n守護者忠誠的僕人們……有什麼需要我效勞的嗎？
+menu	Please allow me to enter.	請允許我進入。
+menu	I want to go in.	我想進去。
+menu	I want to leave.	我想離開。
+say	[Yggdrasil Gatekeeper]\nThe Guardian seems to wish to be alone. I will go in and check, please wait out here.	[天地樹守門人]\n守護者似乎想要獨處。\n我進去確認一下，請在外面稍候。
+say	[Yggdrasil Gatekeeper]\nI've recorded your request, are you ready to go inside?	[天地樹守門人]\n我已經記下你的申請，準備好進去了嗎？
+say	[Yggdrasil Gatekeeper]\nIf you are ready, I will allow you to enter.	[天地樹守門人]\n如果準備好了，我就讓你進去。
+say	[Yggdrasil Gatekeeper]\nIf you have the dungeon generated already, you can enter it.	[天地樹守門人]\n如果已經建立好副本，就可以進入。
+say	[Yggdrasil Gatekeeper]\nWith the defeat of Nidhoggur's Shadow, the roots of the World Tree Yggdrasil are also affected.	[天地樹守門人]\n尼德霍格幻影被打倒之後，天地樹的根部也受到了影響。
+say	[Yggdrasil Gatekeeper]\nAfter Nidhoggur's Shadow disappears, at least 3 days is needed for stabilizing.	[天地樹守門人]\n尼德霍格幻影消失之後，至少需要 3 天才能穩定下來。
+say	[Yggdrasil Gatekeeper]\nThe time limit to enter the dungeon has expired. You must wait for the World Tree to stabilize its power before trying to re-enter.	[天地樹守門人]\n進入副本的時限已經過了。\n你必須等天地樹的力量穩定之後，才能再次進入。
+say	[Yggdrasil Gatekeeper]\nThe World Tree Yggdrasil has stabilized. Would you like to enter Nidhoggur's Nest again?	[天地樹守門人]\n天地樹已經穩定下來了。\n要再次進入尼德霍格巢穴嗎？
+say	[Yggdrasil Gatekeeper]\nIf you would like to enter again, please register with me.	[天地樹守門人]\n如果想再次進入，請先向我登記。
+say	[Yggdrasil Gatekeeper]\nAn unknown error has occurred.	[天地樹守門人]\n發生未知的錯誤。
+say	[Yggdrasil Gatekeeper]\nYou didn't ask to be admitted... You should accept admission first before entering.	[天地樹守門人]\n你還沒申請進入……\n要先完成申請才能進去。
+say	[Historian Magniffer]	[歷史學家麥格尼普]
+say	Sure, the mainland also has lots of interesting adventures... Hello, I am Magnifier, a historian dispatched from the Prontera royal court.	當然，大陸本土也有很多有趣的冒險……\n你好，我是麥格尼普，普隆德拉王室派來的歷史學家。
+say	[Historian Magniffer]\nFinding another line of work might make for a really worthy job, but only a historian gets to know the world over..	[歷史學家麥格尼普]\n換個行業或許也是很有價值的工作，但只有歷史學家才能了解整個世界……
+say	[Historian Magniffer]\nHow this world is organized... and the way of the future! With our studies of the past and present we can predict what is to come.	[歷史學家麥格尼普]\n這個世界是如何組成的……以及未來的走向！\n透過研究過去和現在，我們就能預測將來。
+say	[Historian Magniffer]\nWe are expecting a lot from you, expert adventurer. So, if you find anything... just tell me.	[歷史學家麥格尼普]\n我們對你這位老練的冒險家寄予厚望。\n所以，如果發現了什麼……儘管告訴我。
+say	Does Commander Agip want to talk to me? Let's listen to his story.	阿吉普司令想找我談話？去聽聽他怎麼說吧。
+say	[Historian Magniffer]\nDid you find the cave that the fairy tribes treat as a holy place? You are a really tough cookie. What did you find?	[歷史學家麥格尼普]\n你找到那個被精靈族視為聖地的洞窟了？\n你還真有本事。發現了什麼？
+say	[Historian Magnifier]\n...	[歷史學家麥格尼普]\n……
+say	... ...	……　……
+say	[Historian Magnifier]\nWait a second... I have a brilliant idea.	[歷史學家麥格尼普]\n等一下……我想到一個好主意。
+say	[Historian Magnifier]\nLet's see... This book... No... this one...? Hmm... Maybe this...	[歷史學家麥格尼普]\n我看看……這本書……不對……這本……？\n嗯……也許是這本……
+say	[Historian Magnifier]\n... ...	[歷史學家麥格尼普]\n……　……
+say	[Historian Magnifier]\nOh, here it is! World Tree Yggdrasil and God's tribes... This is their book!	[歷史學家麥格尼普]\n啊，找到了！天地樹與神之種族……\n就是他們的書！
+say	[Historian Magnifier]\nMaybe you found the central line to enter into the World Tree Yggdrasil!	[歷史學家麥格尼普]\n說不定你找到了進入天地樹的主要通道！
+say	[Historian Magnifier]\nIf that's true, you've found the greatest discovery since the harnessing of mana. Isn't this exciting?	[歷史學家麥格尼普]\n如果真是這樣，這可是自從人類駕馭魔力以來最偉大的發現。\n是不是很令人興奮？
+say	[Historian Magnifier]\nBut we need a lot more information... Are they refusing you admission?	[歷史學家麥格尼普]\n不過我們還需要更多資訊……\n他們不讓你進去嗎？
+say	[Historian Magnifier]\nI will send a message to my assistant who is in the Prontera Library. So, help her find more information.	[歷史學家麥格尼普]\n我會傳話給在普隆德拉圖書館的助理。\n你就去幫她找更多資料吧。
+say	[Historian Magnifier]\nI will definitely help you find a way to enter the World Tree directly so, just believe in me! Okay~!!	[歷史學家麥格尼普]\n我一定會幫你找到直接進入天地樹的方法，相信我就對了！好～！！
+say	Why are you standing there? Go to my assistant in the Prontera Library!	你還站在那裡做什麼？快去普隆德拉圖書館找我的助理！
+say	You've come back... Good, how's Naomi? Actually, I don't need to worry about her. She is always cheerful. Haha.	你回來了……很好，納俄米還好嗎？\n其實我也不用擔心她，她總是那麼開朗。哈哈。
+say	[Historian Magnifier]\nYou look like you have a lot on your mind... Your face is full of curiosity and questions.	[歷史學家麥格尼普]\n你看起來好像有很多心事……\n滿臉都是好奇和疑問呢。
+say	[Historian Magnifier]\nSo, did you read the whole story that I have prepared?	[歷史學家麥格尼普]\n那麼，我準備的故事你全部讀完了嗎？
+menu	Not yet.	還沒。
+menu	I read all the stories.	我全部讀完了。
+say	[Historian Magnifier]\nSheesh~ I prepared these stories for you carefully, but you didn't bother to check anything out did you?	[歷史學家麥格尼普]\n唉～我這麼用心幫你準備這些故事，你卻連看都沒看，對吧？
+say	[Historian Magnifier]\nIt would be better if you returned after reading all of them. That's very basic data of what we should do for the future.	[歷史學家麥格尼普]\n最好全部讀完再回來。\n那些都是我們接下來該做的事的基本資料。
+say	[Historian Magnifier]\nHm, good job. Maybe I don't need to check anything else, right?	[歷史學家麥格尼普]\n嗯，做得好。看來其他的我就不用再確認了吧？
+say	[Historian Magnifier]\nI sent you to figure out which basic materials will be needed for the jobs ahead of us. You should bring research reports...	[歷史學家麥格尼普]\n我派你去查清楚接下來的工作需要哪些基本材料。\n你應該帶研究報告回來……
+say	[Historian Magnifier]\nYou might complain about why I didn't bring any myself... That's because I trust your abilities, don't ever take anything for granted.	[歷史學家麥格尼普]\n你也許會抱怨我為什麼不自己去拿……\n那是因為我信任你的能力，可別把任何事都當成理所當然。
+say	[Historian Magnifier]\nBut a while ago, while you were tranferring reports from Commander Agip to the mainland, you lost those reports... remember?	[歷史學家麥格尼普]\n不過之前你把阿吉普司令的報告送回大陸本土時，把那些報告弄丟了……記得嗎？
+say	[Historian Magnifier]\nSo far, nothing's come up... Was it that somebody attacked you?	[歷史學家麥格尼普]\n到現在都還沒找到……難道是有人襲擊了你？
+say	[Historian Magnifier]\nSomehow, the truth will come out, but we should be careful of shocking the natives if we go there unannounced and they're not prepared for our arrival.	[歷史學家麥格尼普]\n真相總有一天會水落石出，但如果我們不先通知就過去，當地人還沒準備好迎接我們，可能會嚇到他們，所以得小心。
+say	[Historian Magnifier]\nI've talked too much... Anyway, as you know through my report, you've found a great thing!	[歷史學家麥格尼普]\n我說太多了……總之，你從我的報告應該也知道了，你發現了一件了不起的東西！
+say	[Historian Magnifier]\nFirstly, we should find out more about the place. I expect we can, but... we can't do much without help from others.	[歷史學家麥格尼普]\n首先，我們得多了解那個地方。\n我想應該辦得到，但……沒有其他人幫忙，我們也做不了多少事。
+say	[Historian Magnifier]\nI have heard about recent expeditions of adventurers that have tried to contact the tribes... Have you heard anything about this?	[歷史學家麥格尼普]\n聽說最近有冒險家遠征隊試著和那些種族接觸……\n你有聽說什麼嗎？
+say	[Historian Magnifier]\nAnyway, let's try to contact them first, to be clear about any caves or treasures.	[歷史學家麥格尼普]\n總之，我們先試著和他們接觸，把洞窟和寶物的事情弄清楚。
+say	[Historian Magnifier]\nFor now, you try to contact the Sapha and Laphine tribes, and try to extract information from them.	[歷史學家麥格尼普]\n現在你先去和邪派與守護精靈族接觸，試著從他們那裡打聽消息。
+say	[Historian Magnifier]\nI'll also keep searching here. If you find anything, come back and let me know.	[歷史學家麥格尼普]\n我也會繼續在這裡調查。\n如果發現了什麼，就回來告訴我。
+say	Okay, let's try to contact them first, to be clear about any caves or treasures.	好，我們先試著和他們接觸，把洞窟和寶物的事情弄清楚。
+say	[Historian Magnifier]\nFor now, you try to contact the Sapha and Laphine tribes, and try to extract more information.	[歷史學家麥格尼普]\n現在你先去和邪派與守護精靈族接觸，試著打聽更多消息。
+say	Ah, you've come at a proper time. I found a curious thing while looking for reports from Arunafeltz.	啊，你來得正好。\n我在找阿盧納貝茲的報告時，發現了一件奇怪的事。
+say	[Historian Magnifier]\nRight now, we are standing on part of one of the roots of the World Tree Yggdrasil.	[歷史學家麥格尼普]\n現在我們正站在天地樹其中一條樹根的一部分上。
+say	[Historian Magnifier]\nThis spot is connected to World Tree by the root. I think we can expect confrontations between the Sapha and Laphine here eventually, don't you think?	[歷史學家麥格尼普]\n這個地方透過樹根與天地樹相連。\n我想邪派和守護精靈族遲早會在這裡起衝突，你不覺得嗎？
+say	[Historian Magnifier]\nAs I expected, the cave is the entrance to go to one of Yggdrasil's roots...	[歷史學家麥格尼普]\n果然不出我所料，那個洞窟就是通往天地樹其中一條樹根的入口……
+say	[Historian Magnifier]\nDid you find anything about the Sapha and Laphine?	[歷史學家麥格尼普]\n你有查到關於邪派和守護精靈族的事嗎？
+say	[Historian Magnifier]\nBoth sides act ambiguously, so... I'm getting worried...	[歷史學家麥格尼普]\n兩邊的態度都很曖昧，所以……我開始擔心了……
+say	[Historian Magnifier]\nThe two tribes have some trouble amongst their top leaders. It's not anything official, but...	[歷史學家麥格尼普]\n這兩個種族的高層之間似乎有些問題。\n雖然不是官方消息，但……
+say	[Historian Magnifier]\nLet's report to Commander Agip about the situation so far. Then, we wait on his decision.	[歷史學家麥格尼普]\n我們先把目前的狀況報告給阿吉普司令，然後等他做決定。
+say	Report to Commander Hibba Agip about what we have discovered, since time is dependent on his decision.	把我們的發現報告給希巴 阿吉普司令吧，接下來怎麼做都要看他的決定。
+say	So that's how it is... we were right about some parts of it... it's called the Guardian's Nest.	原來是這樣……我們有部分猜對了……\n那裡叫做守護者之巢。
+say	[Historian Magnifier]\nWe have gained a large amount of knowledge today, but...	[歷史學家麥格尼普]\n今天我們得到了大量的知識，但是……
+say	[Historian Magnifier]\nWhat we have figured out... how is it going to influence mankind? It's so unpredictable...	[歷史學家麥格尼普]\n我們查出的這些事……會對人類造成什麼影響呢？\n真是難以預料……
+say	[Historian Magnifier]\nThis is only the beginning...we will be quite busy from now on.	[歷史學家麥格尼普]\n這只是開始……從現在起我們會非常忙碌。
+say	[Historian Magnifier]\nFirst, report to Commander Agip, then act according to the situation. Let me organize my research findings...	[歷史學家麥格尼普]\n先去向阿吉普司令報告，再依情況行動。\n我來整理一下我的研究成果……
+say	[Historian Magnifier]\nFinding another line of work might make for a really worthy job, but only a historian gets to know the world over..	[歷史學家麥格尼普]\n換個行業或許也是很有價值的工作，但只有歷史學家才能了解整個世界……
+say	[Historian Magnifier]\nHow this world is organized... and the way of the future! With our studies of the past and present we can predict what is to come.	[歷史學家麥格尼普]\n這個世界是如何組成的……以及未來的走向！\n透過研究過去和現在，我們就能預測將來。
+say	[Historian Magnifier]\nWe are expecting a lot from you, expert adventurer. So, if you find anything... just tell me.	[歷史學家麥格尼普]\n我們對你這位老練的冒險家寄予厚望。\n所以，如果發現了什麼……儘管告訴我。
+say	[Assistant Naomi]	[助理納俄米]
+say	The doctor never ever tries to come back, and there're too many things to do... How can I do it all...	博士從來都不回來，要做的事又這麼多……\n我一個人怎麼做得完……
+say	[Assistant Naomi]\nHey, you. Please move these books. Put them into shelf 3 row B.	[助理納俄米]\n喂，你。幫我搬一下這些書，放到 3 號書架的 B 排。
+say	[{*}]\nAh...um..I...am...	[{*}]\n啊……呃……我……是……
+say	[Assistant Naomi]\nDon't you see I am too busy? Don't hesitate. Just do it.	[助理納俄米]\n你沒看到我很忙嗎？別猶豫了，快去做。
+menu	Look busy, and take a step back.	裝作很忙，往後退一步。
+menu	Help her just this once.	就幫她這一次吧。
+say	[Assistant Naomi]\nGosh! Where is-? Where did-? Ugh! It's so difficult!	[助理納俄米]\n天啊！到底在哪……？跑哪去了……？\n唉！真是太難找了！
+say	[Assistant Naomi]\nAh... if you're done moving those, then these should go in shelf 3 row B.	[助理納俄米]\n啊……那些搬完的話，這些也要放到 3 號書架的 B 排。
+say	[{*}]\nAh...I...see...	[{*}]\n啊……我……知道了……
+say	[Assistant Naomi]\nNow, I am almost done... Who are you? Are you a new assistant to Dr. Magnifier?	[助理納俄米]\n好，快弄完了……\n你是誰？麥格尼普博士新來的助理嗎？
+say	[{*}]\nHe asked me to bring some reports. Didn't he say anything?	[{*}]\n他要我來拿一些報告。\n他什麼都沒說嗎？
+say	[Assistant Naomi]\nHmm... I haven't seen him in over a year! What's he doing now?	[助理納俄米]\n嗯……我已經一年多沒見到他了！\n他現在在做什麼？
+say	[{*}]\nHe said that he would send a message to you... didn't you get it?	[{*}]\n他說會傳話給你……你沒收到嗎？
+say	[Assistant Naomi]\nMessage? ...Let's see... I never expected him to write a message...	[助理納俄米]\n傳話？……我看看……\n我從沒想過他會寫信來……
+say	[Assistant Naomi]\nI will check the mailbox, wait a minute. If you get bored read those books.	[助理納俄米]\n我去看一下信箱，等我一下。\n無聊的話就看看那些書吧。
+say	It's too messy due to lots of stacked books and files. Dr. Magnifier looks like he has a ton of reports.	書本和資料堆得到處都是，亂成一團。\n麥格尼普博士的報告看來多得不得了。
+say	[{*}]\n'Birth of the World', 'The Fiction of Odin's Myth', 'God's Battle Then After', 'Dreams of the Tribes'. There are a variety of books...	[{*}]\n『世界的誕生』、『虛構的奧丁神話』、『諸神之戰之後』、『種族之夢』。\n這裡有各式各樣的書……
+say	[Assistant Naomi]\nOh, sorry I took so long. There was too much mail, so it took me a while to find stuff.	[助理納俄米]\n啊，抱歉讓你等這麼久。\n信實在太多了，花了點時間才找到。
+say	[Assistant Naomi]\nHe has sent me mail over 20 times. I did not know that...	[助理納俄米]\n他寄了超過 20 封信給我。我都不知道……
+say	[Assistant Naomi]\nAh, here's the message about you. He's said to share the information on research and reports.	[助理納俄米]\n啊，找到跟你有關的信了。\n他說要把研究和報告的資料分享給你。
+say	[{*}]\nWhat is the Doctor's area of expertise?	[{*}]\n博士的專業領域是什麼？
+say	[Assistant Naomi]\nEver since 5 years ago, he has been curious about how the world started, and so he began his search for the God of creation.	[助理納俄米]\n大概從 5 年前開始，他就對世界的起源感到好奇，於是開始追尋創世之神。
+say	[Assistant Naomi]\nHe researches combat between Odin and the Gods, and about the Gods' origins and life.	[助理納俄米]\n他研究奧丁與諸神之間的戰鬥，還有諸神的起源與生平。
+say	[{*}]\nSo, did he already know that the Rebirth of Satan Morocc has occurred before?	[{*}]\n那他早就知道魔王夢羅克會復活嗎？
+say	[Assistant Naomi]\nI can't be sure, but he thought someday it would occur. It broke out earlier than he expected though.	[助理納俄米]\n我不敢肯定，但他認為總有一天會發生。\n只是比他預料的還要早。
+say	[{*}]\nBut Rune-Midgarts approved this research?	[{*}]\n可是盧恩-米德加茲王國准許這項研究嗎？
+say	[Assistant Naomi]\nOur academics are not a religion. And they too have curiosity about this world's history.	[助理納俄米]\n我們的學術研究又不是宗教。\n而且他們也對這個世界的歷史很好奇。
+say	[Assistant Naomi]\nThe combat of Odin vs. the Gods, and the God's sons and their purpose... The Doctor has researched this his whole life.	[助理納俄米]\n奧丁與諸神的戰鬥、神之子以及他們的目的……\n博士這輩子都在研究這些。
+say	[{*}]\nBut those reports haven't come out yet. Have they?	[{*}]\n可是那些報告還沒發表吧？
+say	[Assistant Naomi]\nThat's why he sent you here. By the way, this isn't the first time I've heard this.	[助理納俄米]\n所以他才派你來這裡。\n話說回來，這已經不是我第一次聽到這種事了。
+say	[Assistant Naomi]\nAfter the establishment of the Rune-Midgarts Kingdom and Arunafeltz, the rumors have spread in secret about their tribes, myths, etc.	[助理納俄米]\n盧恩-米德加茲王國和阿盧納貝茲建立之後，關於他們的種族、神話等等的傳聞就一直在私底下流傳。
+say	[Assistant Naomi]\nAnyway, I should make sure that you read all these books, and I'll just keep doing my work.	[助理納俄米]\n總之，我得確保你把這些書都讀完，我就繼續做我的工作了。
+say	[{*}]\nShouldn't I have filed the books?	[{*}]\n我不是應該把書整理歸檔嗎？
+say	[Assistant Naomi]\nThe Doctor said he will pick up the books through another person. Besides, don't you need the basic information on what to do?	[助理納俄米]\n博士說他會另外找人來拿書。\n而且，你不是需要了解接下來該做什麼的基本資料嗎？
+say	[Assistant Naomi]\nBefore you go back to the Doctor, you had better read these books. So, I will go back to work.	[助理納俄米]\n回去找博士之前，你最好先把這些書讀完。\n那我回去工作了。
+say	Browse around, to take a look at the books.	四處翻翻，看看這些書。
+menu	Discovery of Heterogeneity	異質性的發現
+menu	Report of Indigenous Tribes	原住民種族報告
+say	Satan Morocc has known that he didn't resurrect normally or by himself.	魔王夢羅克知道，自己並非正常復活，也不是靠自己的力量復活的。
+say	Continuously, adventurers from Rune-Midgarts have attacked him and he is slowly losing his power. He would need more time to resurrect completely.	盧恩-米德加茲王國的冒險家們不斷攻擊他，他的力量逐漸衰弱。\n他需要更多時間才能完全復活。
+say	Satan Morocc stopped to destroy the city of Morocc, turning it into a ruined desert, then started to rip the world apart.	魔王夢羅克停止摧毀夢羅克城，將它化為一片廢墟沙漠，接著開始撕裂這個世界。
+say	Satan Morocc was worried about those who would give chase, so he created Morocc clones to keep watch behind him.	魔王夢羅克擔心有人追趕，於是創造了夢羅克的分身在後方監視。
+say	Modeled after Morocc, their appearance made it difficult to go around the time-space gap.	這些分身以夢羅克為原型，牠們的模樣讓人難以繞過時空裂縫。
+say	Still the adventurers gave chase. They came from all over the world, trying to approach the Dimensional Gorge.	冒險家們依然窮追不捨。\n他們從世界各地趕來，試圖接近次元裂縫。
+say	The reports of these adventurers have been sent to representatives of all kingdoms, and an expedition team has been created to find out more information.	這些冒險家的報告被送到各國代表手上，並組成了一支遠征隊來調查更多情報。
+say	The scientists of Schwarzwald created a combination metal, using fragments of metals found in the dimensional gorge.	秀發茲發德共和國的科學家利用在次元裂縫中發現的金屬碎片，製造出一種合金。
+say	The Schwarzwald Republic requested approval to find the source of the new metal, and since Rune-Midgarts couldn't complete the test themselves, they finally accepted.	秀發茲發德共和國請求批准去尋找這種新金屬的來源，由於盧恩-米德加茲王國無法獨自完成調查，最後終於同意了。
+say	They associated together to gather volunteers. The Assassin Guild was the first to volunteer.	兩國合作招募志願者。\n刺客公會是第一個自願參加的。
+say	The Assassins have a terrible past with Satan Morocc, so they gathered 18 members to chase him down.	刺客們和魔王夢羅克有過一段可怕的過往，因此集結了 18 名成員去追殺他。
+say	About 3 hours later, all 18 members returned without any problem, and each man and woman shared the information that they had collected.	大約 3 小時後，18 名成員全都平安歸來，每個人都分享了自己蒐集到的情報。
+say	They had discovered another world with a definitively different nature and environment. And indeed, people could also live there.	他們發現了另一個世界，那裡的自然與環境截然不同。\n而且，人類在那裡也能生存。
+say	The most surprising thing is the flow of time. The 18 assassins had stayed for about 2 weeks in there, yet they returned within 3 hours after departing.	最令人驚訝的是時間的流動。\n18 名刺客在那裡待了大約 2 個星期，回來時卻距離出發不到 3 小時。
+say	The last thing to be tested... was to send adventurers who volunteered to explore the new world.	最後要測試的……是派遣自願的冒險家去探索這個新世界。
+say	There was a flood of adventurer applications. Lots of volunteers disappeared over the dimensional gorge, and they brought back new data.	冒險家的申請蜂擁而至。\n許多志願者消失在次元裂縫的另一端，並帶回了新的資料。
+say	The new world could support 3 completely different eco-systems dependant upon the race of people that lived there.	這個新世界依照居住種族的不同，存在著 3 種截然不同的生態系統。
+say	The heterogenous phenomenon needed to be studied thoroughly and carefully in order to under the relationship between thair world and ours.	為了了解他們的世界和我們的世界之間的關係，必須徹底而謹慎地研究這種異質現象。
+say	Just when it was expected to be impossible to travel into a different world, the first page of a new chapter was opened.	就在大家以為前往異世界是不可能的事時，新篇章的第一頁就此揭開。
+say	Long ago, there wasn't a sun, moon, or stars; just empty earth... and Ymir was born. Then, by making sons, Ymir grew.	很久以前，沒有太陽、月亮和星星，只有一片空蕩蕩的大地……\n然後伊美樂誕生了。\n伊美樂生下了子嗣，逐漸壯大。
+say	But, his sons grew as well and he was killed by Odin, Vili, and Ve; 3 brothers, Gods, that attacked from different sides.	但他的子嗣也成長了，最後他被奧丁、維利和維這 3 位神明兄弟從不同方向圍攻而死。
+say	At that time of Ymir's fall his blood flooded the world... killing all in it's path.	伊美樂倒下時，他的血淹沒了整個世界……吞噬了沿途的一切。
+say	Only Hvergelmir of the Sapha tribe escaped from this flooding of blood. And he swore vengeance in Jotunheim, which is covered with foggy snow.	只有邪派的禾貝勒開米勒逃過了這場血洪。\n他在被濃霧與冰雪覆蓋的約頓海姆發誓復仇。
+say	Currently, one of the Sapha tribe has been discovered from beyond the Dimensional Gorge.	目前，在次元裂縫的另一端發現了一名邪派人。
+say	Other than the Sapha tribe, there was another tribe beyond the time-space gap, known as the Laphine.	除了邪派之外，時空裂縫的另一端還有另一個種族，稱為守護精靈族。
+say	The Laphine tribes gathered as well for an expedition to explore the time-space gap and figure out the World Tree's strange symptoms and perharps a cure method.	守護精靈族也集結起來組成遠征隊，前往時空裂縫探索，想弄清楚天地樹的異常症狀，或許還能找到治療方法。
+say	The Laphine tribe was charged with the management of Yggdrasil, to establish their lands close to Asgard, and to protect the balance of Yggdrasil's magic power.	守護精靈族負責管理天地樹，他們在靠近阿斯嘉特的地方建立領地，守護天地樹魔力的平衡。
+say	The Laphine tribe has never contacted anyone outside of Asgard. But since they found that Yggdrasil's power if weakening...	守護精靈族從來沒有和阿斯嘉特以外的任何人接觸過。\n但自從他們發現天地樹的力量正在衰弱……
+say	They have declared they will attend to the high courts for the first time in 1000 human years, since the end of the battles of Gods vs. Magicians.	他們宣布，自從諸神與魔法師之戰結束以來，將在人類歷經的 1000 年中首次出席最高法庭。
+say	[Assistant Naomi]\nDon't you see that I'm too busy? Don't dawdle, just go!	[助理納俄米]\n你沒看到我很忙嗎？別拖拖拉拉的，快去！
+say	[Grumbling Soldier]	[發牢騷的士兵]
+say	Nowadays, the world has turned unstable. I can't even fly comfortably anymore.	最近這個世界變得很不穩定。\n連飛都沒辦法飛得安心了。
+menu	What's with the cave up north?	北邊那個洞窟是怎麼回事？
+menu	Who are the Sapha tribesmen?	邪派是什麼人？
+menu	Hmm. We can talk later.	嗯，我們晚點再聊吧。
+say	[Grumbling Soldier]\nWhat? If you wander around there... you might return with injuries.	[發牢騷的士兵]\n什麼？要是在那附近亂晃……你可能會帶著傷回來。
+say	[Grumbling Soldier]\nI don't know exactly how to explain it, but it's like it has a bad mood. There are lots of terrible monsters there.	[發牢騷的士兵]\n我也說不清楚，總之那裡氣氛很不對勁。\n有很多可怕的魔物。
+say	[Grumbling Soldier]\nThey whisper to each other, so... something is there... But I don't care...	[發牢騷的士兵]\n牠們會互相竊竊私語，所以……那裡一定有什麼東西……\n不過我才不管呢……
+say	[Grumbling Soldier]\nMight be... those Sapha tribesmen have dug in the cave before... They do have a special talent for digging.	[發牢騷的士兵]\n說不定……是那些邪派以前在洞窟裡挖過……\n他們對挖洞可是特別有一套。
+say	[Grumbling Soldier]\nOh! It is because of them that we have been living here, a lowdown and dirty city, for over one hundred years.	[發牢騷的士兵]\n哼！就是因為他們，我們才得在這個又低下又骯髒的城市住上一百多年。
+say	[Grumbling Soldier]\nThey don't care if there's trouble with the Yggdrasil.	[發牢騷的士兵]\n天地樹出了問題，他們也不在乎。
+say	[Grumbling Soldier]\nThey are surely full of bad ideas, so... they have destroyed the Yggdrasil's root.	[發牢騷的士兵]\n他們肯定滿腦子壞主意，所以……才會破壞天地樹的根。
+say	[Grumbling Soldier]\nWe are here to make sure that the Sapha don't make things worse.	[發牢騷的士兵]\n我們在這裡就是為了確保邪派不會把事情搞得更糟。
+say	[Grumbling Soldier]\nNowadays, the world has turned unstable. I can't even fly comfortably anymore.	[發牢騷的士兵]\n最近這個世界變得很不穩定。\n連飛都沒辦法飛得安心了。
+say	[Grumbling Soldier]\nWhat can you expect when Manuk giants start to dig into the world to destroy the Yggdrasil...	[發牢騷的士兵]\n魔怒克的巨人們開始往地底挖，想要摧毀天地樹，還能指望什麼……
+say	[Grumbling Soldier]\nAnd the worst thing is... that strange things are strutting along the streets of the towns...	[發牢騷的士兵]\n最糟糕的是……城鎮的街道上還有奇怪的傢伙大搖大擺地走來走去……
+say	[Grumbling Soldier]\nYes, you... What do you think about the way the government is handling this...?	[發牢騷的士兵]\n對，就是你……你覺得政府處理這件事的方式怎麼樣……？
+say	[Grumbling Soldier]\nAlthough they ignore your track record, still, one should be careful...	[發牢騷的士兵]\n雖然他們不追究你過去的事蹟，但還是小心點好……
+say	SeLarsmar Di marThusVil U SeMushVohl	{keep}
+say	[Sighing Soldier]	[嘆氣的士兵]
+say	When will we be finished with this combat with the Sapha? Ugghhhh...	跟邪派的這場仗到底什麼時候才會結束？唉……
+say	[Sighing Soldier]\nWell... I'm not sure, but we have avoided going to that area.	[嘆氣的士兵]\n這個嘛……我也不太確定，不過我們一直避開那個區域。
+say	[Sighing Soldier]\nSometimes, the dispatched researchers hang around here... I feel bad that there's nothing to see... without any reason...	[嘆氣的士兵]\n有時候被派來的研究員會在這附近晃來晃去……\n明明沒什麼好看的……真替他們覺得不值……
+say	[Sighing Soldier]\nBut the command officers make sure that there's something hidden in there.	[嘆氣的士兵]\n不過指揮官們很肯定那裡藏著什麼東西。
+say	[Sighing Soldier]\nWe don't know if the monsters there are strong, so we never checked it out. But on a personal level, nobody wants to go there...	[嘆氣的士兵]\n我們不知道那裡的魔物強不強，所以從來沒去查看過。\n不過老實說，誰也不想去那裡……
+say	[Sighing Soldier]\nI don't know what others think about it... but we've had some trouble with our attitude against the Sapha tribes.	[嘆氣的士兵]\n我不知道其他人怎麼想……\n但我們對待邪派的態度確實有些問題。
+say	[Sighing Soldier]\nWe didn't try to solve the problems with talk. We attacked them first.	[嘆氣的士兵]\n我們沒有試著透過談話解決問題，而是先動手攻擊了他們。
+say	[Sighing Soldier]\nMaybe... our command officers don't want to accept other species different than us...	[嘆氣的士兵]\n也許……我們的指揮官就是不想接受跟我們不一樣的種族……
+say	[Sighing Soldier]\nDon't misunderstand... Recently, we have talked about your particular species and our commanders feel grateful to you.	[嘆氣的士兵]\n別誤會……最近我們談到了你們這個特別的種族，指揮官們對你們心存感激。
+say	[Sighing Soldier]\nAnyway... I'm just exhausted during this useless and nerve-wracking situation... Sigh.	[嘆氣的士兵]\n總之……這種毫無意義又讓人神經緊繃的狀況，真的讓我累壞了……唉。
+say	[Sighing Soldier]\nWhen will we be finished with this combat with the Sapha? Ugghhhh...	[嘆氣的士兵]\n跟邪派的這場仗到底什麼時候才會結束？唉……
+say	[Sighing Soldier]\nFrankly, I don't think of you or any Sapha is our enemy. Sigh...	[嘆氣的士兵]\n老實說，我不覺得你或任何邪派人是我們的敵人。唉……
+say	[Sighing Soldier]\nIs there no way to resolve this by communicating? There's no meaning in useless combat! Geez.	[嘆氣的士兵]\n難道就沒辦法透過溝通解決嗎？\n無謂的戰鬥一點意義也沒有！真是的。
+say	VohlLarsmar Ha DielCyatas	{keep}
+say	[Commander Lebiordirr]	[都督雷畢奧勒帝]
+say	Are you...? Are you the one collecting information from my soldiers...?	你是……？你就是那個在向我的士兵打聽消息的人……？
+say	[Commander Lebiordirr]\nYou should be cautious. Our tribe has respected the existence of you humans but...	[都督雷畢奧勒帝]\n你最好謹慎一點。\n我們種族一向尊重你們人類的存在，但是……
+say	[Commander Lebiordirr]\nI've taken a great risk in allowing you in here. So be wary.	[都督雷畢奧勒帝]\n讓你進來這裡，我可是冒了很大的風險。\n所以給我小心點。
+say	[Commander Lebiordirr]\nDon't attract too much attention because that would make your people look bad.	[都督雷畢奧勒帝]\n別太引人注目，否則會讓你的同胞難堪。
+say	[Commander Lebiordirr]\nNow, we don't need to talk much about this, so just go back where you came from.	[都督雷畢奧勒帝]\n好了，這件事沒什麼好多說的，你從哪裡來就回哪裡去吧。
+say	[Commander Lebiordirr]\nUnless you have any messages for me...? Your face says you do...	[都督雷畢奧勒帝]\n除非你有話要跟我說……？\n看你的表情就是有話要說……
+menu	No. Nothing. We can talk later.	不，沒什麼。我們晚點再談。
+menu	I intend to stay. For good reasons.	我打算留下來。有正當的理由。
+say	[Splendide Guard]\nSir, I can drag this pest out right now.	[史波浪壯麗衛兵]\n大人，我現在就可以把這個討厭鬼拖出去。
+say	[Commander Lebiordirr]\nNo. Let's hear an explanation. Good? Now, if you want...	[都督雷畢奧勒帝]\n不，先聽聽他的解釋。好嗎？\n那麼，你想說什麼……
+say	[Commander Lebiordirr]\nI have known that, recently, time has broken... so, you're here exploring for a solution, no?	[都督雷畢奧勒帝]\n我知道最近時空出現了裂痕……\n所以你是來這裡尋找解決辦法的，對吧？
+say	[Commander Lebiordirr]\nOur tribe has respected you, so just forget about the searching and exploring around here.	[都督雷畢奧勒帝]\n我們種族尊重你們，所以別再想著在這附近搜索探查了。
+say	[Commander Lebiordirr]\nI heard that you are to search for any treasure in the closed cave to the north.	[都督雷畢奧勒帝]\n我聽說你要到北邊那個封閉的洞窟裡尋找寶物。
+say	[Commander Lebiordirr]\nThat place is banned by order of the Laphine tribe. So, people can't just go there without permission.	[都督雷畢奧勒帝]\n那個地方是守護精靈族下令禁止進入的。\n沒有許可，任何人都不能隨便前往。
+say	[Commander Lebiordirr]\nIf you can't follow this rule, I will stop associating with you and ban all of your people from here.	[都督雷畢奧勒帝]\n如果你不遵守這條規定，我就斷絕和你們的往來，禁止你們所有人進入這裡。
+say	[Commander Lebiordirr]\nWe still have an unstable relationship with the Sapha, we usually don't worry about outsiders.	[都督雷畢奧勒帝]\n我們和邪派的關係依然很不穩定，平常可沒空理會外人。
+say	[Commander Lebiordirr]\nNow, if you understand this, inform your friends.	[都督雷畢奧勒帝]\n好了，如果你明白了，就去轉告你的朋友。
+say	If you can't follow this rule, I will stop associating with you and ban all of your people from here.	如果你不遵守這條規定，我就斷絕和你們的往來，禁止你們所有人進入這裡。
+say	Why have you come back, outsider?	外人，你為什麼又回來了？
+menu	To ask the Laphines about exploring...	想向守護精靈族請求探查許可……
+say	[Commander Lebiordirr]\nExploring what? Choose your words wisely?	[都督雷畢奧勒帝]\n探查什麼？說話最好小心點。
+say	[Commander Lebiordirr]\nDo we not understand each other? What do you want?	[都督雷畢奧勒帝]\n我們之間還有什麼誤會嗎？你到底想怎樣？
+menu	I must explore the cave.	我必須探查那個洞窟。
+say	[Commander Lebiordirr]\nThat means... that you are ignoring my warning? Is this your decision or are you just following orders?	[都督雷畢奧勒帝]\n這表示……你要無視我的警告？\n這是你自己的決定，還是只是奉命行事？
+menu	I'm just following orders	我只是奉命行事
+say	[Commander Lebiordirr]\nAre you trying to insult me on purpose, outsider?	[都督雷畢奧勒帝]\n外人，你是故意要侮辱我嗎？
+say	[Commander Lebiordirr]\nWhy do you want to explore? It better be a very good reason.	[都督雷畢奧勒帝]\n你為什麼要探查？最好有個非常好的理由。
+menu	It's about Dr. Magnifier's report...	是關於麥格尼普博士的報告……
+say	[Commander Lebiordirr]\nSo... What do I care about an outsider's report?	[都督雷畢奧勒帝]\n所以呢……外人的報告跟我有什麼關係？
+say	[Commander Lebiordirr]\nTo protect the Yggdrasil! That's the Laphine's fate. Can you say that about yourself?	[都督雷畢奧勒帝]\n守護天地樹！這是守護精靈族的宿命。\n你能這樣說你自己嗎？
+say	[Commander Lebiordirr]\nDo you have any proof of your birth with Odin and Yggdrasil's blessings?	[都督雷畢奧勒帝]\n你有任何證據，證明你是在奧丁與天地樹的祝福下誕生的嗎？
+say	[Commander Lebiordirr]\nI shouldn't say anymore. Please don't take this as being rude but, please go now!	[都督雷畢奧勒帝]\n我不該再多說了。\n請別覺得我失禮，但請你現在就離開！
+menu	Then I'll ask the Sapha for help.	那我就去找邪派幫忙。
+say	[Commander Lebiordirr]\nWhat are you talking about, outsider?	[都督雷畢奧勒帝]\n外人，你在說什麼？
+say	[Splendide Guard]\nSir, I can get rid of this rude outsider if you wish?	[史波浪壯麗衛兵]\n大人，需要的話，我可以把這個無禮的外人趕走？
+say	[Commander Lebiordirr]\nNo, wait... The Sapha tribesmen know the meaning of that place? Did you ask to associate with them?	[都督雷畢奧勒帝]\n不，等等……邪派知道那個地方的意義？\n你去找他們合作了嗎？
+say	[Commander Lebiordirr]\nAh... How tricky... Are you testing us?	[都督雷畢奧勒帝]\n啊……真是狡猾……你是在試探我們嗎？
+say	[Splendide Guard]\nCalm down, sir. I will throw this outsider into prison.	[史波浪壯麗衛兵]\n大人，請冷靜。我這就把這個外人丟進牢裡。
+say	[Commander Lebiordirr]\nNo... No, wait. Ok, I will accept it. I can accept your admission into the Holy Sekos.	[都督雷畢奧勒帝]\n不……不，等等。好吧，我接受。\n我可以准許你進入聖域塞科斯。
+say	[Commander Lebiordirr]\nOkay. If you are a servant of the Yggdrasil as you claim to be, I will allow you admission. But I am not responsible for your actions.	[都督雷畢奧勒帝]\n好。如果你真如你所說是天地樹的僕人，我就准許你進入。\n但你的所作所為，我一概不負責。
+say	[Commander Lebiordirr]\nAnd make sure that if you find anything out of the ordinary in there, that you share it with us!	[都督雷畢奧勒帝]\n還有，如果你在裡面發現任何不尋常的東西，一定要告訴我們！
+menu	But of course!	那當然！
+say	[Commander Lebiordirr]\nSo... since I have agreed to allow your exploration... Arioss, help them, and take the results.	[都督雷畢奧勒帝]\n那麼……既然我已經同意讓你探查……\n阿里奧斯，你去幫他們，並把結果帶回來。
+say	[Aide Arioss]\nSir... are you sure? This is an invasion of the Holy Sekos...	[副官阿里奧斯]\n大人……您確定嗎？這可是入侵聖域塞科斯啊……
+say	[Commander Lebiordirr]\nInvasion is a harsh word. I am allowing them entrance. Better them than a dirty giant. It might just save our lives...	[都督雷畢奧勒帝]\n入侵這個詞太難聽了，是我准許他們進去的。\n總比讓骯髒的巨人進去好，說不定還能救我們一命……
+say	[Commander Lebiordirr]\nHere, outsider. Arioss will explain the situation with the giants. Talk with him...	[都督雷畢奧勒帝]\n外人，過來。阿里奧斯會向你說明巨人的狀況，去跟他談吧……
+say	Outsider. Arioss here will explain the situation with the giants, talk with him...	外人，阿里奧斯會向你說明巨人的狀況，去跟他談吧……
+say	Welcome to the Laphine camp in Splendide, outsider... I am Lebiordirr. I am in charge here.	外人，歡迎來到史波浪壯麗的守護精靈營地……\n我是雷畢奧勒帝，這裡由我負責。
+say	[Commander Lebiordirr]\nBe cautious of your actions. We already have lots of problems with the Sapha tribe as it is.	[都督雷畢奧勒帝]\n注意你的言行。\n我們和邪派之間的問題已經夠多了。
+say	[Commander Lebiordirr]\nIf you are cautious with your actions, I won't place any harm on you. Fare well.	[都督雷畢奧勒帝]\n只要你言行謹慎，我就不會傷害你。保重。
+say	I was waiting for you. You came back safe, that's good news. Did you find anything?	我一直在等你。你平安回來了，真是好消息。\n有發現什麼嗎？
+menu	Explain about the guardian Nidhoggur's leave.	說明守護者尼德霍格離開的事。
+say	[Commander Lebiordirr]\nWhat? The Guardian is not in his nest...?	[都督雷畢奧勒帝]\n什麼？守護者不在他的巢穴裡……？
+say	[Commander Lebiordirr]\nAnd because of his disppearance, the Guardian's Shadow is currently destorying the roots of the World Tree...?	[都督雷畢奧勒帝]\n而且因為他消失了，守護者的幻影現在正在破壞天地樹的根……？
+say	[Commander Lebiordirr]\nThat's unbelievable. You must be insulting the Guardian's and our pride. I did not provide you with our help for that.	[都督雷畢奧勒帝]\n真是難以置信。\n你一定是在侮辱守護者和我們的尊嚴。\n我可不是為了這種事才幫你的。
+say	[Aide Arioss]\nIt's not like that, Commander, they speak the truth.	[副官阿里奧斯]\n不是這樣的，都督，他們說的是實話。
+say	[Commander Lebiordirr]\nWhat are you saying? Arioss, do not forget your place as the Guardian's priest.	[都督雷畢奧勒帝]\n你在說什麼？阿里奧斯，別忘了你身為守護者祭司的本分。
+say	[Aide Arioss]\nEven though I have not seen it with my own eyes, this does explain why we lost communication with the great World Tree Yggdrasil.	[副官阿里奧斯]\n雖然我沒有親眼看見，但這確實能解釋為什麼我們和偉大的天地樹失去了聯繫。
+say	[Commander Lebiordirr]\nDo not speak of His Highness, the World Tree Yggdrasil's name so lightly.	[都督雷畢奧勒帝]\n不准這麼輕率地提起殿下，天地樹的名諱。
+menu	Pass along World Tree Yggdrasil's words.	轉達天地樹的話。
+say	[Commander Lebiordirr]\nHis Highness, the World Tree Yggdrasil, said that?	[都督雷畢奧勒帝]\n殿下，天地樹真的這麼說？
+say	[Commander Lebiordirr]\nThe reason behind all of this... is not because of the Sapha tribe, but because of the sudden leave of the Guardian? And the Guardian has given up on his identity?	[都督雷畢奧勒帝]\n這一切的原因……不是因為邪派，而是因為守護者突然離開？\n而且守護者還放棄了自己的身分？
+say	[Commander Lebiordirr]\nThis must be reported... reported to the High Priest of Alfheim... Unbelievable.	[都督雷畢奧勒帝]\n這件事必須報告……報告給愛芙海姆的大祭司……\n真是難以置信。
+say	[Aide Arioss]\nCommander... do we need to alert the rest of the tribe...?	[副官阿里奧斯]\n都督……我們需要通知族裡其他人嗎……？
+say	[Commander Lebiordirr]\nYou don't need to worry about this, Arioss. As commander, I will handle it. You just pretend nothing happened...	[都督雷畢奧勒帝]\n阿里奧斯，這件事你不用擔心。\n身為都督，我會處理。\n你就當作什麼事都沒發生……
+say	[Commander Lebiordirr]\nStrange one, thank you for your cooperation in such situations... Please forget what has happened today...	[都督雷畢奧勒帝]\n奇怪的人啊，謝謝你在這種情況下的協助……\n請忘了今天發生的事……
+say	[Commander Lebiordirr]\nArioss, please compensate this strange one for the help. I need to go rest...	[都督雷畢奧勒帝]\n阿里奧斯，請好好報答這位奇怪的人的幫忙。\n我需要去休息一下……
+say	[Aide Arioss]\nCommander...	[副官阿里奧斯]\n都督……
+say	Strange one, thank you for your cooperation in such situations... Please forget what has happened today...	奇怪的人啊，謝謝你在這種情況下的協助……\n請忘了今天發生的事……
+say	ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee...	{keep}
+say	[Aide Arioss]	[副官阿里奧斯]
+say	Sigh, since it's Commander Lebiordirr's wish, I will cooperate with you...	唉，既然是雷畢奧勒帝都督的意思，我就配合你吧……
+say	[Aide Arioss]\nYou want to go there to find out exactly what that place is?	[副官阿里奧斯]\n你想去那裡查清楚那究竟是什麼地方？
+say	[Aide Arioss]\nAlright...it's as you have assumed, a place connecting to the World Tree. It's also the Guardian's Nest.	[副官阿里奧斯]\n好吧……正如你所推測的，那是連接天地樹的地方，也是守護者之巢。
+menu	Guardian's Nest?	守護者之巢？
+say	[Aide Arioss]\nYes, that's the nest of Nidhoggur, the Guardian of the World Tree...	[副官阿里奧斯]\n沒錯，那是天地樹的守護者，尼德霍格的巢穴……
+say	[Aide Arioss]\nOnly a marked guardian's servant from the Laphine tribe is allowed to enter.	[副官阿里奧斯]\n只有守護精靈族中被烙下印記的守護者僕人，才能進入那裡。
+say	[Aide Arioss]\nThat place was initially closed off from the public, but then the giants of the Sapha tribe turned things around...	[副官阿里奧斯]\n那個地方原本不對外開放，但後來邪派的巨人們讓情況完全變了樣……
+say	[Aide Arioss]\nTo obtain more minerals, they started to dig with madness.	[副官阿里奧斯]\n為了得到更多礦物，他們瘋狂地挖掘。
+say	[Aide Arioss]\nIn the end, they have harmed a part of the World Tree's root that lies very close to their mine, and thus, the World Tree became very ill.	[副官阿里奧斯]\n最後，他們傷到了離礦坑很近的一段天地樹樹根，天地樹因此病得很重。
+say	[Aide Arioss]\nAfter we have arrived here knowing the facts, the World Tree was already in a very bad state due to the many factories built by the Sapha tribe.	[副官阿里奧斯]\n當我們得知真相趕到這裡時，天地樹已經因為邪派蓋的大量工廠，處於非常糟糕的狀態。
+say	[Aide Arioss]\nEven though, for a long time, we have been attacking the Sapha tribe, trying to force them to leave, they are not so easily defeated, leading to this stalemate.	[副官阿里奧斯]\n雖然我們長久以來一直攻擊邪派，想逼他們離開，但他們沒那麼容易被打敗，於是演變成現在的僵局。
+say	[Aide Arioss]\nDuring this time, your people have travelled through the space-time gap to this land.	[副官阿里奧斯]\n就在這段期間，你們的族人穿過時空裂縫來到了這片土地。
+say	[Aide Arioss]\nBecause of those many unexpected reasons, the Guardian's nest, which was meant to stay hidden deep underground, has been discovered by your race...	[副官阿里奧斯]\n因為種種意外，原本應該深藏在地底的守護者之巢，被你們的種族發現了……
+say	[Aide Arioss]\nNow you understand how serious this situation is. Because of the Sapha tribe, we are no longer able to approach the Guardian, and seek his teachings of wisdom.	[副官阿里奧斯]\n現在你應該明白情況有多嚴重了。\n因為邪派，我們再也無法接近守護者，向他請教智慧的教誨。
+say	[Aide Arioss]\nIt's very insulting to our pride... but if you can help us enter that place again, and speak to the Guardian, maybe we can find a solution...	[副官阿里奧斯]\n這對我們的尊嚴是很大的侮辱……\n但如果你能幫我們再次進入那裡，和守護者說上話，或許就能找到解決辦法……
+say	[Aide Arioss]\nThen we'll leave it to you. As for your request, I will do my best to cooperate.	[副官阿里奧斯]\n那就交給你了。\n至於你的請求，我會盡力配合。
+say	[Aide Arioss]\nI have already told you what you wanted to know... If you need anything else, just let me know.	[副官阿里奧斯]\n你想知道的我都已經告訴你了……\n如果還需要什麼，儘管告訴我。
+say	Ah, you said that there is a strange power blocking the entrance to the Guardian's nest, right?	啊，你說有股奇怪的力量擋住了守護者之巢的入口，對吧？
+say	[Aide Arioss]\nThat's because only the ones chosen by the Guardian may enter.	[副官阿里奧斯]\n那是因為只有守護者選中的人才能進入。
+say	[Aide Arioss]\nWe have been the Guardian's servants for generations, and have been protecting the World Tree ever since.	[副官阿里奧斯]\n我們世世代代都是守護者的僕人，一直守護著天地樹。
+say	[Aide Arioss]\nBefore we were captured and brought here, there were 3 servants including me. Our task was to heal the World Tree.	[副官阿里奧斯]\n在我們被抓來這裡之前，包括我在內共有 3 名僕人。\n我們的任務是治療天地樹。
+say	[Aide Arioss]\nOne was killed in our last war with the Sapha tribe... and the other has been taken captive.	[副官阿里奧斯]\n一個在上次和邪派的戰爭中被殺了……\n另一個則被俘虜了。
+say	[Aide Arioss]\nI will give you my proof. Don't worry, I'm just temporarily marking you as a guardian's servant.	[副官阿里奧斯]\n我把我的證明給你。\n別擔心，只是暫時把你標記成守護者的僕人而已。
+say	[Aide Arioss]\nAlso, remember this spell, it's needed to open the gate of the Guardian.	[副官阿里奧斯]\n還有，記住這段咒語，打開守護者之門需要用到它。
+say	[Aide Arioss]\nAnomarDu Ha OdesUdenVer Ie 	[副官阿里奧斯]\nAnomarDu Ha OdesUdenVer Ie 
+say	[Aide Arioss]\nremuAlaAsh Mu ModtasAn Yu Dur	[副官阿里奧斯]\nremuAlaAsh Mu ModtasAn Yu Dur
+say	[Aide Arioss]\nTalsehrDur So CyaReMush Di DielAlaWos Ie RuffserIman Ie 	[副官阿里奧斯]\nTalsehrDur So CyaReMush Di DielAlaWos Ie RuffserIman Ie 
+say	[Aide Arioss]\nGo find the fairy guarding the gate, and say this spell.	[副官阿里奧斯]\n去找守護大門的精靈，對它唸出這段咒語。
+say	[Aide Arioss]\nThe proof and the spell will confirm that you are one of the Guardian's servants.	[副官阿里奧斯]\n證明和咒語能確認你是守護者的僕人之一。
+say	[Aide Arioss]\nPlease meet the Guardian, and come back with an answer to everything. I believe in you.	[副官阿里奧斯]\n請去見守護者，帶回所有問題的答案。\n我相信你。
+say	Please meet with the Guardian and take a wise answer from him. I will trust you.	請去見守護者，向他求得睿智的答覆。我信任你。
+say	Not even caring about this a single bit? What a stupid woman...	一點都不在乎這件事？真是個愚蠢的女人……
+say	Things have actually become like this... as priests of the Guardian, it's our responsibility...	事情真的變成這樣了……\n身為守護者的祭司，這是我們的責任……
+say	[Aide Arioss]\nI represent the entire Laphine tribe, and show you our gratitude. This must all be very hard for our commander...	[副官阿里奧斯]\n我代表全體守護精靈族向你致謝。\n這一切對我們的都督來說一定很難受……
+say	[Aide Arioss]\nIt can't compare with the effort you have put in for us... but please accept our token of friendship.	[副官阿里奧斯]\n雖然比不上你為我們付出的努力……\n但請收下這份友誼的象徵。
+say	[Aide Arioss]\nIf we can help you with anything in the future, we will do all we can to assist you. Once again, thank you.	[副官阿里奧斯]\n將來如果有任何我們幫得上忙的地方，我們一定會全力協助你。\n再次感謝你。
+say	If we can help you with anything in the future, we will do all we can to assist you. Once again, thank you.	將來如果有任何我們幫得上忙的地方，我們一定會全力協助你。再次感謝你。
+say	Never give attention to... um... a blunt woman...	千萬別理會……呃……那個說話直接的女人……
+say	AmanVilShar Ie DorLuShar Mu Re	{keep}
+say	[Splendide Guard]\nThat man is currently under arrest.	[史波浪壯麗衛兵]\n那個人目前被逮捕了。
+say	[Splendide Guard]\nYou'd better behave, Aide Arioss says that different races shall be treated the same way.	[史波浪壯麗衛兵]\n你最好規矩點，阿里奧斯副官說過，不同種族都要一視同仁。
+say	[Splendide Guard]	[史波浪壯麗衛兵]
+say	This is the Splendide office. Don't act impolitely.	這裡是史波浪壯麗辦公室，不得無禮。
+say	ThusDurnah Ra SharVeldIyaz U UorAmanDur Yee neaOsaAdor Yee 	{keep}
+say	[Neat Etorr]	[尼特 艾托魯]
+say	Guest from the other world, please excuse our rudeness...	來自異世界的客人，請原諒我們的無禮……
+say	[Neat Etorr]\nAs the leader of the Sapha tribe, I have something very important to tell you. That is why I asked for you...	[尼特 艾托魯]\n身為邪派的首領，我有非常重要的事要告訴你，所以才請你過來……
+say	[Neat Etorr]\nYour race has come to this land not long ago through the space-time gap.	[尼特 艾托魯]\n你們的種族不久前才穿過時空裂縫來到這片土地。
+say	[Neat Etorr]\nYou should have already seen what is going on. We have been at war with the Laphine tribe for a very long time.	[尼特 艾托魯]\n你應該已經看到這裡的情況了。\n我們和守護精靈族已經交戰了很長一段時間。
+say	[Neat Etorr]\nRecently, because you do not understand the current situations, you have done some things that I, as a leader, can't ignore any longer.	[尼特 艾托魯]\n最近你們因為不了解現況，做了一些事，身為首領的我已經無法再坐視不管。
+say	[Neat Etorr]\nI hope that your people will becareful of your actions on this land, and terminate any unnecessary interventions.	[尼特 艾托魯]\n希望你們的族人在這片土地上謹言慎行，停止一切不必要的干涉。
+menu	Leave quietly.	悄悄離開。
+menu	Don't know what he's talking about, and ask for details.	聽不懂他在說什麼，詢問詳情。
+say	[Manuk Field Elite Soldier]\nAre we really just letting these people go after they have stirred up problems on our land?	[魔怒克原野精英士兵]\n這些人在我們的土地上惹是生非，我們真的就這樣放過他們？
+say	[Neat Etorr]\nAfter what happened, I don't think they know what else they can do. Let me explain.	[尼特 艾托魯]\n發生了那些事之後，我想他們也不知道還能怎麼做。\n讓我來解釋吧。
+say	[Neat Etorr]\nFor now, we have acknowledged your race, and have been tolerant towards your activities.	[尼特 艾托魯]\n到目前為止，我們承認你們的種族，也容忍你們的活動。
+say	[Neat Etorr]\nBut we have recently started to suspect you of being the Laphine tribe's eyes and ears.	[尼特 艾托魯]\n但最近我們開始懷疑，你們是守護精靈族的耳目。
+say	[Neat Etorr]\nNot long ago, We have heard that you have found remains in an abandoned cave in the north, and have been conducting investigations and researches regarding it.	[尼特 艾托魯]\n不久前，我們聽說你們在北邊一座廢棄的洞窟裡發現了遺跡，並且一直在調查研究。
+say	[Neat Etorr]\nWe have captured a Laphine tribe priest during the last war, and we have heard that you have had contact with said captive.	[尼特 艾托魯]\n我們在上次的戰爭中抓到了一名守護精靈族的祭司，聽說你們和那名俘虜有過接觸。
+say	[Neat Etorr]\nThat captive is the only reference for our tribe, so we have taken good care of her. She is related to your current investigation.	[尼特 艾托魯]\n那名俘虜是我們族裡唯一的線索，所以我們一直好好照顧她。\n她和你們目前的調查有關。
+say	[Neat Etorr]\nFor your people, who have no direct connections, it is not a place satisfy your curiosity. I hope that you stop your investigations, and mind your own business.	[尼特 艾托魯]\n對沒有直接關係的你們來說，那裡不是滿足好奇心的地方。\n希望你們停止調查，別多管閒事。
+say	[Neat Etorr]\nIf you don't accept our request, then do not expect any cooperations between our races in the future.	[尼特 艾托魯]\n如果你們不接受我們的要求，以後就別指望我們兩族之間會有任何合作。
+say	[Neat Etorr]\nBecause of the war against the Laphine tribe, everything is a mess. But even then, we cannot allow a foreign race to interfere.	[尼特 艾托魯]\n因為和守護精靈族的戰爭，一切都亂成一團。\n但即使如此，我們也不能容許外族插手。
+say	[Neat Etorr]\nYou have heard it all, now please report back to your race.	[尼特 艾托魯]\n話都說完了，請回去向你的族人報告吧。
+say	That captive is the only reference for our tribe, so we have taken good care of her. She is related to your current investigation.	那名俘虜是我們族裡唯一的線索，所以我們一直好好照顧她。她和你們目前的調查有關。
+say	[Neat Etorr]\nFor your people, who have no direct connections, it is not a place to satisfy your curiosity. I hope that you stop your investigations, and mind your own business.	[尼特 艾托魯]\n對沒有直接關係的你們來說，那裡不是滿足好奇心的地方。\n希望你們停止調查，別多管閒事。
+say	Recently, because you do not understand the current situations, you have done some things that I, as a leader, can't ignore any longer.	最近你們因為不了解現況，做了一些事，身為首領的我已經無法再坐視不管。
+say	Do you need me for something, strange one?	奇怪的人，你找我有什麼事嗎？
+menu	Received invitation from the Sapha tribe to cooperate and investigate.	收到邪派的邀請，前來協助調查。
+say	[Neat Etorr]\nCooperate and investigate? What do you mean?	[尼特 艾托魯]\n協助調查？你這是什麼意思？
+say	[Neat Etorr]\nIt seems like you did not understand what I said. What are you thinking?	[尼特 艾托魯]\n看來你沒聽懂我說的話。你在打什麼主意？
+menu	Please allow me to investigate the cave.	請允許我調查那個洞窟。
+say	[Neat Etorr]\nFrom what I can tell, you are disrespecting my request. Is this your intention, or your people's intention?	[尼特 艾托魯]\n照我看來，你是不把我的要求當一回事。\n這是你個人的意思，還是你們族人的意思？
+menu	It's our intention.	是我們的意思。
+say	[Neat Etorr]\nAh, it is not an easy decision. You frighten me.	[尼特 艾托魯]\n啊，這可不是個容易的決定。你真讓我害怕。
+say	[Neat Etorr]\nBut may I ask why you want to do this?	[尼特 艾托魯]\n不過，我能問問你為什麼要這麼做嗎？
+menu	Explain Professor Magnifier's theory.	說明麥格尼普教授的理論。
+say	[Neat Etorr]\nIt's surprising that you are able to obtain such results. We also have a similar theory.	[尼特 艾托魯]\n真令人驚訝，你們竟然能得出這樣的結果。\n我們也有類似的理論。
+say	[Neat Etorr]\nAt least we also think that we must use the Laphine prisoner to get information.	[尼特 艾托魯]\n至少我們也認為，必須利用那名守護精靈俘虜來取得情報。
+say	[Neat Etorr]\nThis problem has been the root of our conflicts with the Laphine tribe. Of course, it may also be an opportunity to resolve them.	[尼特 艾托魯]\n這個問題一直是我們和守護精靈族衝突的根源。\n當然，這也可能是解決衝突的契機。
+say	[Neat Etorr]\nTherefore, it's more of a reason to depend on our own powers. There is no room for you to interfere. Please give up.	[尼特 艾托魯]\n所以，我們更應該靠自己的力量解決。\n沒有你們插手的餘地，請放棄吧。
+menu	Give up request, and ask Laphine tribe for help instead.	放棄請求，改去找守護精靈族幫忙。
+say	[Manuk Field Elite Soldier]\nYou finally showed your true face. I knew you were a spy from the Laphine tribe!	[魔怒克原野精英士兵]\n你終於露出真面目了。\n我就知道你是守護精靈族派來的間諜！
+say	[Neat Etorr]\nAh...you'd go as far as saying that. What good will it do for you, helping the Laphine tribe?	[尼特 艾托魯]\n啊……你竟然說到這個地步。\n幫守護精靈族對你有什麼好處？
+say	[Neat Etorr]\nThose obnoxious dwarves offended our right of living, and are trying to get rid of us.	[尼特 艾托魯]\n那些討厭的矮子侵犯了我們的生存權，還想把我們趕盡殺絕。
+say	[Neat Etorr]\nThe reason we don't allow anyone to enter that site is because it's full of suspicions.	[尼特 艾托魯]\n我們之所以不讓任何人進入那個地方，是因為那裡疑點重重。
+say	[Neat Etorr]\nAlright, I'll approve of your request, and let you investigate the secret the Laphine tribe has hidden inside the cave.	[尼特 艾托魯]\n好吧，我同意你的請求，讓你去調查守護精靈族藏在洞窟裡的秘密。
+say	[Neat Etorr]\nIf you promise to share all of your research results and findings, we will accept your request.	[尼特 艾托魯]\n只要你答應把所有研究結果和發現都告訴我們，我們就接受你的請求。
+menu	Of course.	當然。
+say	[Neat Etorr]\nAlright, from now on, we will cooperate with you, and allow you to directly communicate with the Laphine prisoner.	[尼特 艾托魯]\n好，從現在起我們會和你合作，並且讓你直接和那名守護精靈俘虜交談。
+say	[Manuk Field Elite Soldier]\nCommander...are you sure of this? We don't even know if they're friend or foe...	[魔怒克原野精英士兵]\n首領……您確定嗎？我們連他們是敵是友都不知道……
+say	[Neat Etorr]\nWith just our powers, it's impossible to figure out what the Laphine is up to. I think the past has proven that.	[尼特 艾托魯]\n光靠我們自己的力量，不可能查出守護精靈族在打什麼主意。\n我想過去已經證明了這一點。
+say	[Neat Etorr]\nWhat they're doing right now could potentially lead us to a solution.	[尼特 艾托魯]\n他們現在做的事，說不定能帶領我們找到解決辦法。
+say	[Neat Etorr]\nStrange one, we hope our cooperation will be a good one. Now please go interrogate the Laphine prisoner.	[尼特 艾托魯]\n奇怪的人，希望我們合作愉快。\n現在請去審問那名守護精靈俘虜吧。
+say	Strange one, we hope our cooperation will be a good one. Now please go interrogate the Laphine prisoner.	奇怪的人，希望我們合作愉快。現在請去審問那名守護精靈俘虜吧。
+say	Outsider. Welcome to Manuk, the village of the Sapha. I am its representative, Neat Etorr.	外人，歡迎來到邪派的村莊魔怒克。\n我是村莊的代表，尼特 艾托魯。
+say	[Neat Etorr]\nWe are just a small village, nothing special... but rest comfortably.	[尼特 艾托魯]\n我們只是個小村莊，沒什麼特別的……\n不過請好好休息吧。
+say	I was waiting for you. It's good that you're safe. Did you find anything?	我一直在等你。你平安無事就好。\n有發現什麼嗎？
+menu	Explain the sudden leave of the Guardian.	說明守護者突然離開的事。
+say	[Neat Etorr]\nSo... that's the nest of the Guardian of the World Tree, the sacred grounds for the Laphine tribe.	[尼特 艾托魯]\n所以……那裡就是天地樹守護者的巢穴，守護精靈族的聖地。
+say	[Neat Etorr]\nBut because of the angry leave of the Guardian, his shadow is wreaking havoc on the World Tree?	[尼特 艾托魯]\n但因為守護者憤而離開，他的幻影正在天地樹上肆虐？
+say	[Neat Etorr]\nIf what you're saying is true, then there is no more reason for us to continue fighting the Laphine tribe...	[尼特 艾托魯]\n如果你說的是真的，那我們就沒有理由再和守護精靈族打下去了……
+say	[Neat Etorr]\nWhat a huge discovery... So Nidhoggur is no longer the Guardian of the World Tree...?	[尼特 艾托魯]\n真是驚人的發現……\n所以尼德霍格已經不再是天地樹的守護者了……？
+say	[Neat Etorr]\nNidhoggur's Shadow came to exist in this world, and harmed the roots of the World Tree... what a disaster.	[尼特 艾托魯]\n尼德霍格幻影出現在這個世界，傷害了天地樹的根……\n真是一場災難。
+menu	Pass along the World Tree Yggdrasil's message.	轉達天地樹的訊息。
+say	[Neat Etorr]\nIs that what the priest of the Guardian said?	[尼特 艾托魯]\n這是守護者的祭司說的嗎？
+say	[Neat Etorr]\nFrom now on, we need to talk about this with the Laphine tribe.	[尼特 艾托魯]\n從現在起，我們得和守護精靈族談談這件事。
+say	[Neat Etorr]\nBut of course...we don't know if they're reasonable enough...hehe.	[尼特 艾托魯]\n不過當然……我們也不知道他們講不講道理……呵呵。
+say	[Neat Etorr]\nThis is all we needed from you...What is left is business between us and the Laphine tribe.	[尼特 艾托魯]\n我們需要你幫的忙就到此為止了……\n剩下的是我們和守護精靈族之間的事。
+say	[Neat Etorr]\nThank you for helping us with such a huge problem. You may forget about it now.	[尼特 艾托魯]\n謝謝你幫我們解決這麼大的問題。\n現在你可以把這件事忘了。
+say	[Neat Etorr]\nIt's not a lot, but please this as a token of our appreciation.	[尼特 艾托魯]\n雖然不多，但請收下這個，當作我們的謝禮。
+say	Strange one, thank you for helping us in the time of need. I will never forget your kindness.	奇怪的人，謝謝你在我們需要的時候伸出援手。\n我永遠不會忘記你的恩情。
+say	Outsider. Welcome to the Manuk village of Sapha. I am its representative, Neat Etorr.	外人，歡迎來到邪派的魔怒克村。\n我是村莊的代表，尼特 艾托魯。
+say	Tkeh likek Ohek QekhlHkl PkedlioH.	{keep}
+say	[Manuk Guard]	[魔怒克衛兵]
+say	I'm guarding this Laphine prisoner. Leave me alone.	我正在看守這名守護精靈俘虜，別來煩我。
+say	Klekod Oi Thekd Pheid Okei.	{keep}
+say	Liek QUekdk Ohei Vue.	{keep}
+say	[Laphine Prisoner]	[被捕的守護精靈俘虜]
+say	You... are not of the Sapha tribe... Are you... an outsider?	你……不是邪派的人……\n你是……外人嗎？
+say	[Laphine Prisoner]\nHave you ever come in contact with the Laphine tribe? Have you ever been to Splendide?	[被捕的守護精靈俘虜]\n你和守護精靈族接觸過嗎？\n你去過史波浪壯麗嗎？
+say	[Laphine Prisoner]\nPlease, talk to my people in Splendide. They will come to help me.	[被捕的守護精靈俘虜]\n拜託，去跟史波浪壯麗的族人說一聲。\n他們會來救我的。
+menu	What happened to you?	你發生了什麼事？
+menu	What's in the cave to the north?	北邊的洞窟裡有什麼？
+menu	Tell me about your tribe.	跟我說說你的種族。
+menu	I will leave you alone.	不打擾你了。
+say	[Laphine Prisoner]\nDuring out last battle with the Sapha tribe... they caught me and took me prisoner.	[被捕的守護精靈俘虜]\n在我們和邪派的上一場戰鬥中……\n他們抓住我，把我當成了俘虜。
+say	[Laphine Prisoner]\nThe Sapha tribe attacked first. They are destroying the World Tree.	[被捕的守護精靈俘虜]\n是邪派先動手的。\n他們正在破壞天地樹。
+say	[Laphine Prisoner]\nThat's why the war started. But I don't want to fight with the Sapha tribe anymore...	[被捕的守護精靈俘虜]\n所以戰爭才會爆發。\n但我已經不想再和邪派打下去了……
+say	[Laphine Prisoner]\nIf it wasn't for that... I wouldn't survive here...	[被捕的守護精靈俘虜]\n要不是那樣……我在這裡根本活不下去……
+say	[Laphine Prisoner]\nPlease. Bring this news to all of Splendide. Send someone to save me... or they might kill me.	[被捕的守護精靈俘虜]\n拜託，把這個消息帶到史波浪壯麗。\n派人來救我……不然他們可能會殺了我。
+say	[Laphine Prisoner]\nThere is...	[被捕的守護精靈俘虜]\n那裡有……
+say	[Laphine Prisoner]\nNo... I can't tell you... It's the secret of our tribe...	[被捕的守護精靈俘虜]\n不……我不能告訴你……\n那是我們種族的秘密……
+say	[Laphine Prisoner]\nI just want to say this...if the Sapha tribe intrude that place, we will never forgive them!	[被捕的守護精靈俘虜]\n我只想說一句……\n如果邪派闖進那個地方，我們絕對不會原諒他們！
+say	[Laphine Prisoner]\nThe Laphines have protected the Yggdrasil World Tree for generations.	[被捕的守護精靈俘虜]\n守護精靈族世世代代守護著天地樹。
+say	[Laphine Prisoner]\nWe live in a... different time, different land... we came for an expedition.	[被捕的守護精靈俘虜]\n我們生活在……不同的時間、不同的土地……\n我們是來遠征的。
+say	[Laphine Prisoner]\nAfter we received reports from our spy about the World Tree's strange symptoms, we recgnized the Manuk's existence.	[被捕的守護精靈俘虜]\n收到密探回報天地樹出現異常症狀後，我們才得知魔怒克的存在。
+say	[Laphine Prisoner]\nThey are mining metal, and in so doing, destroying the World Tree's roots...	[被捕的守護精靈俘虜]\n他們在開採金屬，也因此破壞了天地樹的根……
+say	[Laphine Prisoner]\nSo we dispatched an expedition here. Soonafter, the war with the Sapha began...	[被捕的守護精靈俘虜]\n所以我們派遣遠征隊來到這裡。\n沒多久，和邪派的戰爭就開始了……
+say	The sapha tribe went as far as cooperating with an unknown race?	邪派族竟然還跟來路不明的種族合作？
+say	[Laphine Prisoner]\nWhat is your purpose? Why do you want to know what that place is?	[被捕的守護精靈俘虜]\n你有什麼目的？為什麼想知道那是什麼地方？
+say	[Laphine Prisoner]\nlright...it's as you have assumed, a place connecting to the World Tree. It's also the Guardian's Nest.	[被捕的守護精靈俘虜]\n好吧……正如你所推測的，那是連接天地樹的地方，也是守護者之巢。
+say	[Laphine Prisoner]\nYes, that's the nest of Nidhoggur, the Guardian of the World Tree...	[被捕的守護精靈俘虜]\n沒錯，那是天地樹的守護者，尼德霍格的巢穴……
+say	[Laphine Prisoner]\nOnly a marked guardian's servant from the Laphine tribe is allowed to enter.	[被捕的守護精靈俘虜]\n只有守護精靈族中被烙下印記的守護者僕人，才能進入那裡。
+say	[Laphine Prisoner]\nThat place was initially closed off from the public, but then the giants of the Sapha tribe turned things around...	[被捕的守護精靈俘虜]\n那個地方原本不對外開放，但後來邪派的巨人們讓情況完全變了樣……
+say	[Laphine Prisoner]\nTo obtain more minerals, they started to dig with madness.	[被捕的守護精靈俘虜]\n為了得到更多礦物，他們瘋狂地挖掘。
+say	[Laphine Prisoner]\nIn the end, they have harmed a part of the World Tree's root that lies very close to their mine, and thus, the World Tree became very ill.	[被捕的守護精靈俘虜]\n最後，他們傷到了離礦坑很近的一段天地樹樹根，天地樹因此病得很重。
+say	[Laphine Prisoner]\nAfter we have arrived here knowing the facts, the World Tree was already in a very bad state due to the many factories built by the Sapha tribe.	[被捕的守護精靈俘虜]\n當我們得知真相趕到這裡時，天地樹已經因為邪派蓋的大量工廠，處於非常糟糕的狀態。
+say	[Laphine Prisoner]\nEven though, for a long time, we have been attacking the Sapha tribe, trying to force them to leave, they are not so easily defeated, leading to this stalemate.	[被捕的守護精靈俘虜]\n雖然我們長久以來一直攻擊邪派，想逼他們離開，但他們沒那麼容易被打敗，於是演變成現在的僵局。
+say	[Laphine Prisoner]\nDuring this time, your people have travelled through the space-time gap to this land.	[被捕的守護精靈俘虜]\n就在這段期間，你們的族人穿過時空裂縫來到了這片土地。
+say	[Laphine Prisoner]\nBecause of those many unexpected reasons, the Guardian's nest, which was meant to stay hidden deep underground, has been discovered by your race...	[被捕的守護精靈俘虜]\n因為種種意外，原本應該深藏在地底的守護者之巢，被你們的種族發現了……
+say	[Laphine Prisoner]\nNow you understand how serious this situation is. Because of the Sapha tribe, we are no longer able to approach the Guardian, and seek his teachings of wisdom.	[被捕的守護精靈俘虜]\n現在你應該明白情況有多嚴重了。\n因為邪派，我們再也無法接近守護者，向他請教智慧的教誨。
+say	[Laphine Prisoner]\nHmph...even if I don't cooperate, I know you will find other means to get in...	[被捕的守護精靈俘虜]\n哼……就算我不配合，我知道你們也會想別的辦法進去……
+say	[Laphine Prisoner]\nLooking at the current situation of the Laphine tribe, we do not have enough power to surround the Manuk fields, and chase the giants away.	[被捕的守護精靈俘虜]\n以守護精靈族目前的狀況，我們沒有足夠的力量包圍魔怒克原野，把巨人們趕走。
+say	[Laphine Prisoner]\nOkay, if it has already become like this, I will help you. There are no dead-ends. If you keep going, you will find a solution.	[被捕的守護精靈俘虜]\n好吧，既然已經變成這樣，我就幫你。\n天無絕人之路，只要繼續走下去，一定能找到辦法。
+say	[Laphine Prisoner]\nEven if I don't say anything, my situation will not change.	[被捕的守護精靈俘虜]\n就算我什麼都不說，我的處境也不會改變。
+say	[Laphine Prisoner]\nI have already told you everything you wanted to hear. If you have any other requests, please let me know.	[被捕的守護精靈俘虜]\n你想知道的我都已經告訴你了。\n如果還有其他請求，請告訴我。
+say	[Laphine Prisoner]\nThat's because only the ones chosen by the Guardian may enter.	[被捕的守護精靈俘虜]\n那是因為只有守護者選中的人才能進入。
+say	[Laphine Prisoner]\nWe have been the Guardian's servants for generations, and have been protecting the World Tree ever since.	[被捕的守護精靈俘虜]\n我們世世代代都是守護者的僕人，一直守護著天地樹。
+say	[Laphine Prisoner]\nBefore we were captured and brought here, there were 3 servants including me. Our task was to heal the World Tree.	[被捕的守護精靈俘虜]\n在我們被抓來這裡之前，包括我在內共有 3 名僕人。\n我們的任務是治療天地樹。
+say	[Laphine Prisoner]\nOne was killed in our last war with the Sapha tribe...and I have been taken captive.	[被捕的守護精靈俘虜]\n一個在上次和邪派的戰爭中被殺了……\n而我被俘虜了。
+say	[Laphine Prisoner]\nI will give you my proof. Don't worry, I'm just temporarily marking you as a guardian's servant.	[被捕的守護精靈俘虜]\n我把我的證明給你。\n別擔心，只是暫時把你標記成守護者的僕人而已。
+say	[Laphine Prisoner]\nAlso, remember this spell, it's needed to open the gate of the Guardian.	[被捕的守護精靈俘虜]\n還有，記住這段咒語，打開守護者之門需要用到它。
+say	[Laphine Prisoner]\nAnomarDu Ha OdesUdenVer Ie 	[被捕的守護精靈俘虜]\nAnomarDu Ha OdesUdenVer Ie 
+say	[Laphine Prisoner]\nremuAlaAsh Mu ModtasAn Yu Dur	[被捕的守護精靈俘虜]\nremuAlaAsh Mu ModtasAn Yu Dur
+say	[Laphine Prisoner]\nTalsehrDur So CyaReMush Di DielAlaWos Ie RuffserIman Ie 	[被捕的守護精靈俘虜]\nTalsehrDur So CyaReMush Di DielAlaWos Ie RuffserIman Ie 
+say	[Laphine Prisoner]\nGo find the fairy guarding the gate, and say this spell.	[被捕的守護精靈俘虜]\n去找守護大門的精靈，對它唸出這段咒語。
+say	[Laphine Prisoner]\nhe proof and the spell will confirm that you are one of the Guardian's servants.	[被捕的守護精靈俘虜]\n證明和咒語能確認你是守護者的僕人之一。
+say	[Laphine Prisoner]\nPlease meet the Guardian, and come back with an answer to everything. And tell the answer to...	[被捕的守護精靈俘虜]\n請去見守護者，帶回所有問題的答案。\n然後把答案告訴……
+say	[Manuk Guard]\nHey, outsider! Step away from the prisoner!	[魔怒克衛兵]\n喂，外人！離俘虜遠一點！
+say	Please meet the Guardian, and come back with an answer to everything. And tell the answer to...	請去見守護者，帶回所有問題的答案。然後把答案告訴……
+say	Yes...I heard your conversation with the Sapha tribe...	是的……我聽到你和邪派的談話了……
+say	[Laphine Prisoner]\nIf our tribe were to really trust in the Sapha tribe...I don't know.	[被捕的守護精靈俘虜]\n我們族人會不會真的相信邪派……\n我也不知道。
+say	[Laphine Prisoner]\nOur hatred towards them has already reached an abnormal level...	[被捕的守護精靈俘虜]\n我們對他們的仇恨已經到了不正常的地步……
+say	[Laphine Prisoner]\nThose giants...can they really be trusted?	[被捕的守護精靈俘虜]\n那些巨人……真的能信任嗎？
+say	[Laphine Prisoner]\nIt's...it's better if you don't believe the one called Etorr...the minds of the Sapha tribe is unpredictable.	[被捕的守護精靈俘虜]\n最、最好別相信那個叫艾托魯的人……\n邪派的心思難以捉摸。
+say	[Manuk Field Elite Soldier]\nThis is Neat Etorr's order. Please come with us to see him.	[魔怒克原野精英士兵]\n這是尼特 艾托魯的命令。\n請跟我們去見他。
+say	[Manuk Field Elite Soldier]\nBring him to Neat Etorr. All soldiers be prepared.	[魔怒克原野精英士兵]\n把他帶去見尼特 艾托魯。\n全體士兵準備。
+say	When a faint light enters your heart, a voice sounds in your head.	一道微弱的光芒進入你的內心，腦海中響起了一個聲音。
+say	[World Tree World Tree Yggdrasil]\nIt's all over... servants of the Guardian... Hurry up and leave this place.	[天地樹]\n一切都結束了……守護者的僕人們……\n快離開這個地方。
+say	[World Tree World Tree Yggdrasil]\nI... I am the World Tree Yggdrasil, servant of the Guardian of Nidhoggur, as well as the High Priest leading the Laphine Tribe.	[天地樹]\n我……我是天地樹，守護者尼德霍格的僕人，也是帶領守護精靈族的大祭司。
+say	[World Tree World Tree Yggdrasil]\nSo you're not priestess of the Laphine Tribe... How did you get in? No, there's no time to answer that.	[天地樹]\n原來你們不是守護精靈族的祭司……\n你們是怎麼進來的？不，沒時間回答這個了。
+say	[World Tree World Tree Yggdrasil]\nHurry... and leave... leave this place before it's too late.	[天地樹]\n快……離開……趁還來得及，快離開這裡。
+say	[World Tree World Tree Yggdrasil]\nThe guardian... something's wrong with the guardian. I don't know what made him like this.	[天地樹]\n守護者……守護者出了問題。\n我不知道是什麼讓他變成這樣。
+say	[World Tree World Tree Yggdrasil]\nThis... this is no longer the nest of the Guardian of the World Tree Yggdrasil.	[天地樹]\n這裡……這裡已經不再是天地樹守護者的巢穴了。
+say	[World Tree Yggdrasil]\nDarkness took over the Guardian and destroyed all living things... now this place has become the cursed home of monsters.	[天地樹]\n黑暗吞噬了守護者，摧毀了所有生命……\n現在這裡已經成了被詛咒的魔物巢窟。
+say	[World Tree Yggdrasil]\nNow the vile Nidhoggur's Shadow is wreaking havoc here...	[天地樹]\n現在邪惡的尼德霍格幻影正在這裡肆虐……
+say	[World Tree Yggdrasil]\nNow's not too late, hurry and get out... tell the Laphine Tribe about this... tell the commanders of Alfheim...	[天地樹]\n現在還不算太晚，快出去……\n把這件事告訴守護精靈族……告訴愛芙海姆的指揮官們……
+say	[World Tree Yggdrasil]\nMy soul... it has been trapped here. You're the only ones I can trust now.	[天地樹]\n我的靈魂……被困在這裡了。\n現在我唯一能信任的只有你們。
+menu	Nidhoggur's Shadow?	尼德霍格幻影？
+say	[World Tree Yggdrasil]\nThe Guardian Nidhoggur... he's not in the nest.	[天地樹]\n守護者尼德霍格……他不在巢穴裡。
+say	[World Tree Yggdrasil]\nHe...for some reason abandoned his own shadow, and left.	[天地樹]\n他……不知為何拋棄了自己的影子，離開了。
+say	[World Tree Yggdrasil]\nAll that's left, is the ugly Shadow of the Guardian of Nidhoggur...the Shadow that is going mad.	[天地樹]\n留下來的，只有守護者尼德霍格醜陋的幻影……\n一個逐漸發狂的幻影。
+say	[World Tree Yggdrasil]\nThe Shadow sucked all the nutrients from the World Tree Yggdrasil, and has gone mad when there is nothing more left to obtain. Now, he wants this land.	[天地樹]\n幻影吸光了天地樹所有的養分，在再也吸不到任何東西後就發狂了。\n現在，他想要這片土地。
+say	[World Tree Yggdrasil]\nOnce the ugly Shadow leaves here to steal power from the other World Yggdrasil Trees, there will be great destruction. This world will become hell.	[天地樹]\n一旦那醜陋的幻影離開這裡，去奪取其他天地樹的力量，將會造成巨大的破壞。\n這個世界會變成地獄。
+say	[World Tree Yggdrasil]\nYou must... tell the commanders of Alfheim about this, and come up with a plan. Only them...	[天地樹]\n你們必須……把這件事告訴愛芙海姆的指揮官們，想出對策。\n只有他們……
+menu	Is there nothing else we can do?	我們就沒有其他能做的了嗎？
+say	[World Tree Yggdrasil]\nWith our current powers...it is impossible to defeat the Guardian.	[天地樹]\n以我們現在的力量……不可能打敗守護者。
+say	[World Tree Yggdrasil]\nBut the one going mad is not the Guardian, but his dark Shadow...maybe we can trap him here...	[天地樹]\n但發狂的不是守護者，而是他黑暗的幻影……\n或許我們能把他困在這裡……
+say	[World Tree Yggdrasil]\nAre you willing to accept this mission? Even if it means to pay with your life?	[天地樹]\n你們願意接下這個任務嗎？\n即使要付出生命的代價？
+menu	Leave it to us.	交給我們吧。
+menu	We can't do it.	我們辦不到。
+say	[World Tree Yggdrasil]\nI thank you deeply for your decision. I will use what is left of my powers to open up the path towards the Guardian's Nest.	[天地樹]\n衷心感謝你們的決定。\n我會用僅剩的力量，打開通往守護者之巢的道路。
+say	[World Tree Yggdrasil]	[天地樹]
+say	The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms of the Sanctuary will start immediately.	通往守護者之巢的路，就在北邊巨大的天地樹旁的瀑布後面。\n聖域的防禦機制會立刻啟動。
+say	[World Tree Yggdrasil]\nDefeat all of Nidhoggur's guardians and go through the waterfall into the nest... and stop Nidhoggur's Shadow there.	[天地樹]\n打倒尼德霍格所有的守衛，穿過瀑布進入巢穴……\n在那裡阻止尼德霍格幻影。
+say	[World Tree Yggdrasil]\nThe gate will open soon. Go defeat all of the guardians... you must kill them all in 30 minutes before the gate opens...	[天地樹]\n門很快就會打開。去打倒所有守衛……\n你們必須在門打開前的 30 分鐘內把他們全部消滅……
+say	[World Tree Yggdrasil]\n30 minutes... that's the limit of my powers. Please hurry.	[天地樹]\n30 分鐘……那是我力量的極限。\n請快一點。
+say	[World Tree Yggdrasil]\nAnd... Be careful... Be careful of the shadow's power.	[天地樹]\n還有……要小心……小心幻影的力量。
+say	The path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms will start immediately.	通往守護者之巢的路，就在北邊巨大的天地樹旁的瀑布後面。\n防禦機制會立刻啟動。
+say	[World Tree Yggdrasil]\nThe path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North. The defensive mechanisms will start immediately.	[天地樹]\n通往守護者之巢的路，就在北邊巨大的天地樹旁的瀑布後面。\n防禦機制會立刻啟動。
+say	[World Tree Yggdrasil]\nThe gate will open soon. Go defeat all of the guardians.	[天地樹]\n門很快就會打開。去打倒所有守衛吧。
+say	[World Tree Yggdrasil]\nThe path to the Guardian's Nest is just past the waterfall by the large World Tree Yggdrasil to the North.	[天地樹]\n通往守護者之巢的路，就在北邊巨大的天地樹旁的瀑布後面。
+say	[World Tree Yggdrasil]\nUse your powers... and destroy the vile Shadow...	[天地樹]\n用你們的力量……摧毀那邪惡的幻影……
+say	[World Tree Yggdrasil]\nThis is... all I can do for you...	[天地樹]\n這就是……我能為你們做的一切了……
+say	[World Tree Yggdrasil]\nThose who want to taint the sacred Sanctuary of the Guardian... Get out.	[天地樹]\n妄想玷污守護者神聖聖域的人……滾出去。
+say	What's a woman from the Laphine Tribe doing here...	守護精靈族的女人在這裡做什麼……
+say	What's happening? Let's go check it out.	發生什麼事了？去看看吧。
+say	From below the gorgeous stones, a strange breeze is forming.	華麗的石頭底下，吹起了一陣奇異的風。
+say	The strange power slowly surrounds your body, the dimension is starting to shift.	奇異的力量慢慢包圍你的身體，空間開始扭曲。
+say	[World Tree Yggdrasil]\nThank you. You're the saviour of humans and the Laphine Tribe.	[天地樹]\n謝謝你們。你們是人類和守護精靈族的救星。
+say	[World Tree Yggdrasil]\nYou've defeated Nidhoggur's Shadow. But...It's not gone for good. Its powers are merely put to sleep.	[天地樹]\n你們打倒了尼德霍格幻影。但是……\n它並沒有永遠消失，只是力量暫時沉睡了。
+say	[World Tree Yggdrasil]\nBut you have won us plenty of time. This is great.	[天地樹]\n不過你們為我們爭取到了充足的時間。\n這真是太好了。
+say	[World Tree Yggdrasil]\nPlease go and report this to those in charge of Splendide and Manuk.	[天地樹]\n請去向史波浪壯麗和魔怒克的負責人報告這件事。
+say	[World Tree Yggdrasil]\nAs you have seen, neither the Sapha tribe nor the Laphine tribe is at fault for the weakening of the World Tree. It's all because of the Guardian's Shadow...	[天地樹]\n正如你們所見，天地樹衰弱並不是邪派或守護精靈族的錯。\n全都是守護者幻影造成的……
+say	[World Tree Yggdrasil]\nThe Guardian's insanity...is caused by powers unknown to us... You must tell this to everyone.	[天地樹]\n守護者的瘋狂……是我們所不知道的力量造成的……\n你們一定要把這件事告訴大家。
+say	[World Tree Yggdrasil]\nNow... Allow me to escort you out of the cursed nest.	[天地樹]\n現在……讓我送你們離開這個被詛咒的巢穴吧。
+menu	Please let me out.	請送我出去。
+menu	I want to look around for a while.	我想在這裡再看看。
+say	[World Tree Yggdrasil]\nIs that so... I'll be around if you want to leave.	[天地樹]\n這樣啊……想離開的時候我就在這附近。
+say	Enter the password.	請輸入密碼。
+say	What do you need to do?	你要做什麼？
+menu	Reset variables to allow entrance to Nidhoggur	重設變數，允許進入尼德霍格巢穴
+menu	change variable 'ins_nyd'	變更變數「ins_nyd」
+menu	Remove 3 day timer 3135	移除 3 天計時器 3135
+menu	Confirm variable number	確認變數數值
+say	ins_nyd set to 200 ins_nyd2 set to 0\nquest 3135 erased.	ins_nyd 已設為 200，ins_nyd2 已設為 0\n已刪除任務 3135。
+say	Which variable do you want to change?	要變更哪個變數？
+menu	ins_nyd	{keep}
+menu	ins_nyd2	{keep}
+say	Input the variable number	請輸入變數數值
+say	{*} has been set to {*} .	{*} 已設為 {*}。
+say	The 3 day timer will be removed when you close this dialog.	關閉這個對話視窗後，3 天計時器就會移除。
+say	Finished removing Quest Timer.	已完成移除任務計時器。
+say	ins_nyd is at {*}.\nins_nyd2 is at {*}.	ins_nyd 目前為 {*}。\nins_nyd2 目前為 {*}。
+menu	Turn Entrance NPC OFF	關閉入口 NPC
+menu	Turn Entrance NPC On	開啟入口 NPC
+say	Purification stone has been created and will stay on for 30 minutes.	淨化之石已產生，將維持 30 分鐘。
+say	The Purification Stone has been destroyed.	淨化之石已摧毀。
+say	The Yggdrasil Gatekeeper at nyd_dun02 100 201 is now OFF.	位於 nyd_dun02 100 201 的天地樹守門人現在已關閉。
+say	The Yggdrasil Gatekeeper at nyd_dun02 100 201 is now On.	位於 nyd_dun02 100 201 的天地樹守門人現在已開啟。
+say	^0000FFThe records and after-effect related to the Nidhoggur's Nest have been removed. You can generate and enter the dungeon again.^000000	^0000FF與尼德霍格巢穴相關的紀錄和後遺症已經清除。你可以再次建立並進入副本了。^000000
+say	Only users between Levels ^ff000030 ~ 80^000000 can enter this Dungeon.	只有等級 ^ff000030 ~ 80^000000 的玩家可以進入這個副本。
+say	Party status confirmed. Would you like to book entrance to the {*}?	已確認隊伍狀態。要預約進入{*}嗎？
+menu	Reserve the	預約
+menu	Enter the Dungeon	進入副本
+say	Party Name: {*}\nParty Leader: {*}\n^0000ff{*} ^000000 - Reservation Failed.	隊伍名稱：{*}\n隊長：{*}\n^0000ff{*} ^000000 - 預約失敗。
+say	^0000ff{*}^000000- Attempting to book an entrance\nAfter making a reservation, you have to select 'Enter the Dungeon' from the menu if you wish to enter the {*}.	^0000ff{*}^000000- 嘗試預約入場\n預約之後，如果想進入{*}，必須從選單中選擇「進入副本」。
+menu	Enter the Memorial Dungeon	進入記憶副本
+say	You can enter the Dungeon if it has been generated.	副本建立後就可以進入。
+say	^0000ffAll records and after-effects related to the Orc's Memory Dungeon are deleted. You can now regenerate or re-enter the dungeon.^000000	^0000ff與獸人的記憶副本相關的所有紀錄和後遺症都已刪除。你現在可以重新建立或再次進入副本了。^000000
+say	In order to generate a dungeon you must be the Party Leader and have at least 2 members in the party.	要建立副本，你必須是隊長，且隊伍中至少要有 2 名成員。
+say	Memorial Dungeon Orc's Memory does not exist.\nMemorial Dungeon has been destroyed by the Party Leader, or because of the time limit. Please try again after 2 hours.	記憶副本獸人的記憶不存在。\n記憶副本已被隊長摧毀，或因時間限制而消失。\n請在 2 小時後再試一次。
+say	Only a member of the party can enter the Memorial Dungeon.	只有隊伍成員可以進入記憶副本。
+say	The Mad Scientist doesn't seem to notice you and keeps mumbling to himself...	瘋狂科學家似乎沒注意到你，一直在自言自語……
+say	[Mad Scientist]\nHaha, no Orcs are coming near me!\nThe power of the Dimensional Gorge is undefeatable!!	[瘋狂科學家]\n哈哈，沒有半獸人敢靠近我！\n次元裂縫的力量是無敵的！！
+menu	Orcs don't attack you?	半獸人不會攻擊你嗎？
+menu	You wish!	你想得美！
+say	[Mad Scientist]\nYeah, yeah.. I know it's hard to belive. I don't blame ya.\nI used to study the Dimensional Gorge discovered near Morocc.\nAccording to my research, the minerals found there have enormous power inside them!	[瘋狂科學家]\n好啦好啦……我知道很難相信，我不怪你。\n我以前在研究夢羅克附近發現的次元裂縫。\n根據我的研究，那裡發現的礦物蘊含著驚人的力量！
+say	[Mad Scientist]\nYou are a pretty distrustful person, huh?	[瘋狂科學家]\n你還真是個疑心病很重的人耶？
+menu	Oh? Like what, travel to alternate space?	喔？像是什麼，穿越到異空間嗎？
+say	[Mad Scientist]\nVery smart! I have actually just done that! See that statue over there? It's not your normal Monolith!	[瘋狂科學家]\n真聰明！我其實剛剛才做到！\n看到那邊那座雕像了嗎？\n那可不是普通的石碑！
+say	[Mad Scientist]\nI have created it with a combination of our technology and the unlimited energy I discovered from the Gorge! Want to try it?	[瘋狂科學家]\n那是我結合我們的技術和從裂縫中發現的無限能量做出來的！\n要不要試試看？
+menu	...Um, that doesn't sound legal?	……呃，這聽起來不太合法吧？
+say	[Mad Scientist]\nHey, since when did something so interesting have to be legal!? How about it! You can talk to the Orcs! C'mon!	[瘋狂科學家]\n嘿，這麼有趣的事，什麼時候需要合法了！？\n怎麼樣！你可以跟半獸人說話喔！來嘛！
+say	[Mad Scientist]\nChances are they'll just give you lots of instructions once they see you, so just wing it! They're always saying the same thing, to the point where I memorized them!	[瘋狂科學家]\n他們一看到你，八成會給你一大堆指示，你就隨機應變吧！\n他們老是講同樣的話，我都背起來了！
+menu	Alright... What do I do?	好吧……我該怎麼做？
+menu	Umm, maybe not.	呃，還是算了。
+say	[Mad Scientist]\nVery good! Just sit in the hands of this statue! And try to act natural when you're in there!	[瘋狂科學家]\n很好！只要坐在這座雕像的手上就行了！\n進去之後盡量表現得自然一點！
+say	[Mad Scientist]\nOh fine, be that way!	[瘋狂科學家]\n哼，隨便你啦！
+say	[Mad Scientist]\nHmm? Put your hand on that Monemus Statue if you want to experience traveling through dimensions!	[瘋狂科學家]\n嗯？想體驗穿越次元的話，就把手放在那座摩涅姆斯神像上吧！
+say	[Kruger]\n*Coughing*\n{*}, it's you...	[克魯格]\n＊咳咳＊\n{*}，是你啊……
+say	[{*}] \nDon't move! You are wounded!	[{*}] \n別動！你受傷了！
+say	[Kruger]\nIt's... all right.. I'm dying...\n....\nThe Shaman? What about the Shaman?	[克魯格]\n沒……關係……我快死了……\n……\n薩滿呢？薩滿怎麼樣了？
+say	[{*}] \nThe Shaman's dead now. Who was that Shaman really?	[{*}] \n薩滿已經死了。那個薩滿到底是誰？
+say	Kruger seemed to be relieved as he hears of the death of the Shaman, but you notice the bitter expression on his face.	聽到薩滿的死訊，克魯格似乎鬆了一口氣，但你注意到他臉上苦澀的神情。
+say	[Kruger]\nI.. I just couldn't kill my own daughter...\nThank you, I'm sure she's finally free from the nightmare that used to choke her soul.	[克魯格]\n我……我實在沒辦法殺死自己的女兒……\n謝謝你，我相信她終於從那個糾纏她靈魂的惡夢中解脫了。
+say	Kruger was about to say something more, but he breathed his last breath before he could...	克魯格似乎還想說些什麼，但話還沒說出口，就嚥下了最後一口氣……
+say	You can see the dead body of Kruger, peacefully lying on the ground.	你看見克魯格的遺體，安詳地躺在地上。
+say	[Friar Patrick]\nThe peace of this world cannot last forever... The hands of Evil are reaching into the world again...	[降魔修士 派屈克]\n這個世界的和平無法永遠持續……\n邪惡之手再次伸向了這個世界……
+say	[Friar Patrick]\nWhat brought you to this place?	[降魔修士 派屈克]\n是什麼風把你吹到這裡來的？
+menu	What is this place?	這裡是什麼地方？
+menu	I want to enter.	我想進去。
+menu	About the Cursed Baphomet Doll.	關於擁有魔力之巴風特娃娃。
+say	[Friar Patrick]\nHuh... Don't you know? This is St. Capitolina Monastery where the Brothers who wish to become monks train and pray.	[降魔修士 派屈克]\n咦……你不知道嗎？\n這裡是聖卡畢利那修道院，想成為修道士的弟兄們在這裡修行和祈禱。
+say	[Friar Patrick]\nAnd this place is... What can I say... Yes. It's the grave of the Devil. Grave...	[降魔修士 派屈克]\n而這個地方是……該怎麼說呢……\n對，是惡魔的墳墓。墳墓……
+say	[Friar Patrick]\nThe very place where the great Devil who once demolished this world is sleeping.	[降魔修士 派屈克]\n曾經毀滅這個世界的大惡魔，就沉睡在這裡。
+menu	Tell me more.	再多說一點。
+menu	Stop talking.	別說了。
+say	[Friar Patrick]\nBaphomet... is the name of the Devil... I think you have heard of his name.	[降魔修士 派屈克]\n巴風特……就是那個惡魔的名字……\n我想你應該聽過他的名字。
+say	[Friar Patrick]\nNumerous brave men and brothers have trained in this monastery...	[降魔修士 派屈克]\n無數勇者和弟兄曾在這座修道院裡修行……
+say	[Friar Patrick]\nUnder this gravestone in front of you... Baphomet is sealed.	[降魔修士 派屈克]\n在你面前的這塊墓碑底下……封印著巴風特。
+say	[Friar Patrick]\nBut... As we speak Satan Morocc is marshalling his powerful magic in order to affect all life on this continent.	[降魔修士 派屈克]\n但是……就在此刻，魔王夢羅克正在凝聚他強大的魔力，想影響這片大陸上的所有生命。
+say	[Friar Patrick]\nBaphomet also... has awakened and is preparing for his revival, into this world, by weakening the power of the seal through the power of Satan Morocc...	[降魔修士 派屈克]\n巴風特也……已經甦醒，正藉著魔王夢羅克的力量削弱封印，準備在這個世界復活……
+say	[Friar Patrick]\nNow... I'm looking for someone brave enough to reseal Baphomet in its shrine... as we once did many years ago...	[降魔修士 派屈克]\n現在……我正在尋找有勇氣的人，像我們多年前那樣，把巴風特重新封印在神殿裡……
+say	[Friar Patrick]\nAnyone who fights for good will know, deep inside, that evil is threatening to conquer this world...	[降魔修士 派屈克]\n所有為正義而戰的人，內心深處都會明白，邪惡正企圖征服這個世界……
+say	[Friar Patrick]\nTrain more and use your skills to protect the world from evil's looming presence...	[降魔修士 派屈克]\n多加修練，用你的技能保護世界不受逐漸逼近的邪惡侵擾……
+say	[Friar Patrick]\nDo you mean you'll go to the shrine and reseal Baphomet?	[降魔修士 派屈克]\n你是說你願意前往神殿，重新封印巴風特？
+say	[Friar Patrick]\nParty name is {*}...\nName of the leader is {*}...	[降魔修士 派屈克]\n隊伍名稱是 {*}……\n隊長的名字是 {*}……
+say	Umm... But it seems that there is a problem here... I'll check quickly. Please wait.	嗯……不過這裡好像有點問題……\n我馬上確認一下，請稍等。
+say	Okay... I'll adjust the shrine's seal so that you and your group can enter.	好……我來調整神殿的封印，讓你和你的隊伍可以進去。
+say	[Friar Patrick]\nYou will see a sign when the seal has broken. Please wait until the sign appears...	[降魔修士 派屈克]\n封印解開時會出現徵兆。\n請等到徵兆出現……
+say	[Friar Patrick]\nWhen you see the sign, put your hands on the gravestone... Then you can move inside.	[降魔修士 派屈克]\n看到徵兆後，把手放在墓碑上……\n就能進到裡面了。
+say	[Friar Patrick]\nOne thing that you should remember is... Anyone who enters this shrine will be cursed by Baphomet and cannot enter or leave while they are cursed.	[降魔修士 派屈克]\n有件事你一定要記住……\n進入這座神殿的人都會受到巴風特的詛咒，在詛咒期間無法進出。
+say	[Friar Patrick]\nAnd one more thing... In this cursed area, some skills, which are protected by outer physical power are prohibited by the effect of the seal.	[降魔修士 派屈克]\n還有一件事……在這個被詛咒的區域裡，受封印的影響，部分依靠外在物理力量保護的技能會被禁止使用。
+say	[Friar Patrick]\nFor example, the skills like ^0000FFSafety Wall and Assumptio^000000... So you'd better prepare before entering the shrine.	[降魔修士 派屈克]\n例如 ^0000FF暗之障壁和聖母之祈福^000000 這類技能……\n所以進入神殿前最好先做好準備。
+say	[Friar Patrick]\nUmm... I recognize your courage, but... I can't permit anyone to enter this place. I can only permit the leader of a party to enter first.	[降魔修士 派屈克]\n嗯……我很欣賞你的勇氣，但是……\n我不能讓任何人隨便進入這裡。\n只能先讓隊長進去。
+say	[Friar Patrick]\nOnce the party leader is permitted, the rest of the party can enter. This is a rule of this monastery, so please understand.	[降魔修士 派屈克]\n隊長獲准之後，其他隊員才能進入。\n這是修道院的規定，請見諒。
+say	[Friar Patrick]\nIt seems you have entered this shrine recently... You cannot reenter because Baphomet's Curse still remains. Baphomet's Curse disappears only after a certain amount of time has passed.	[降魔修士 派屈克]\n你似乎最近才進過這座神殿……\n因為巴風特的詛咒還在，所以你不能再次進入。\n巴風特的詛咒要經過一段時間後才會消失。
+say	[Friar Patrick]\nUmm... It seems that Baphomet's Curse has weakened. I can remove it now.	[降魔修士 派屈克]\n嗯……巴風特的詛咒似乎減弱了。\n我現在可以幫你解除。
+say	[Friar Patrick]\nHaaaaaaap... Hocus Pocus Wingardium Abracadabra!!!!!	[降魔修士 派屈克]\n喝啊啊啊啊……天靈靈地靈靈，阿布拉卡達布拉！！！！！
+say	[Friar Patrick]\nHuu... It's over. Now that I've released Baphomet's Curse, you can enter again.	[降魔修士 派屈克]\n呼……結束了。\n我已經解除了巴風特的詛咒，你可以再次進入了。
+say	[Friar Patrick]\nUmm... You should train more to enter this dangerous place... You should reach at least Lv 75 to enter here.	[降魔修士 派屈克]\n嗯……要進入這個危險的地方，你還得多加修練……\n至少要達到 Lv 75 才能進來。
+say	[Friar Patrick]\nPlease train more and come again.	[降魔修士 派屈克]\n請再多修練一下再來吧。
+say	[Friar Patrick]\nThat is... the villainous doll that you are holding... Let me see it.	[降魔修士 派屈克]\n那是……你手上那個邪惡的娃娃……\n讓我看看。
+say	[Friar Patrick]\n... ... ...	[降魔修士 派屈克]\n……　……　……
+say	[Friar Patrick]\nThat's correct... I can feel Baphomet's evil inside... So, what will you do with the doll?	[降魔修士 派屈克]\n沒錯……我能感覺到裡面有巴風特的邪氣……\n那麼，你打算怎麼處理這個娃娃？
+say	[Friar Patrick]\nIt is just a dangerous and useless thing if you do nothing with it... I'll introduce someone who can help you... Do you want to see him?	[降魔修士 派屈克]\n如果什麼都不做，它只是個危險又沒用的東西……\n我介紹一個能幫你的人……你想見他嗎？
+say	[Friar Patrick]\nGo to see ^0000FFRust Blackhand^000000 who is near the main building of the monastery... He will make this doll helpful to you.	[降魔修士 派屈克]\n去找在修道院主建築附近的 ^0000FF羅斯特 布萊亨德^000000……\n他能讓這個娃娃對你有所幫助。
+say	This gravestone has a carving of a wicked devil with large horns. It arouses an ominous feeling.	這塊墓碑上刻著一個長著巨大犄角的邪惡惡魔。\n讓人感到一股不祥。
+menu	Touch the stone.	觸摸石碑。
+say	It's cold to the touch. It doesn't respond.	摸起來冰冰涼涼的，沒有任何反應。
+say	[Friar Patrick]\nTo enter this dangerous place, you can't go alone. Come again after you join a party.	[降魔修士 派屈克]\n要進入這個危險的地方，不能一個人去。\n加入隊伍後再來吧。
+say	[Friar Patrick]\nIt seems you have entered this shrine recently... You cannot reenter because the curse of Baphomet still remains.\nThe curse of Baphomet disappears after a certain amount of time after you entered.	[降魔修士 派屈克]\n你似乎最近才進過這座神殿……\n因為巴風特的詛咒還在，所以你不能再次進入。\n巴風特的詛咒會在你進入後經過一段時間才消失。
+say	[Friar Patrick]\nUmm... It seems the curse of Baphomet weakened. I'll clear the bad curse.	[降魔修士 派屈克]\n嗯……巴風特的詛咒似乎減弱了。\n我來幫你清除這個惡毒的詛咒。
+say	[Friar Patrick]\nHaaaaaaap... Wingardium Leviosa Expecto Patronum !!!!!	[降魔修士 派屈克]\n喝啊啊啊啊……溫加癲啦，唯阿殺！疾疾，護法現身！！！！！
+say	[Friar Patrick]\nHuu... It's over. Now I released all of the curses on you. You can enter again.	[降魔修士 派屈克]\n呼……結束了。\n我已經解除你身上所有的詛咒，你可以再次進入了。
+say	[Rust Blackhand]\nWho are you? What do you want me for?	[羅斯特 布萊亨德]\n你是誰？找我做什麼？
+say	[Rust Blackhand]\nYou're not a monk, then what do you want?	[羅斯特 布萊亨德]\n你又不是修道士，那你想做什麼？
+say	[Rust Blackhand]\nDid you bring all of the ingredients?	[羅斯特 布萊亨德]\n材料都帶齊了嗎？
+say	[Rust Blackhand]\nkkk... You prepared the ingredients well. Why don't you leave it there and wait?	[羅斯特 布萊亨德]\n嘿嘿嘿……材料準備得不錯嘛。\n放在那裡等著吧？
+say	[Rust Blackhand]\nHmm... It's been such a long time since I last saw these wicked horns... kkk... Let me start...	[羅斯特 布萊亨德]\n嗯……好久沒看到這對邪惡的犄角了……\n嘿嘿嘿……我開始了……
+say	... ... ...	……　……　……
+say	[Rust Blackhand]\nIt's done. You may be excited, of course. I understand...	[羅斯特 布萊亨德]\n做好了。你一定很興奮吧，我懂……
+say	[Rust Blackhand]\nI don't accept complaints or A/S requests, so use it with care. I must go...	[羅斯特 布萊亨德]\n我不接受客訴，也不提供售後服務，所以用的時候小心點。\n我得走了……
+say	[Rust Blackhand]\nHuu... You don't understand what I said. You cannot make anything with these ingredients.	[羅斯特 布萊亨德]\n唉……你沒聽懂我說的話。\n這些材料什麼也做不出來。
+say	[Rust Blackhand]\nI'll tell you the ingredients one more time, so please gather them correctly.	[羅斯特 布萊亨德]\n我再告訴你一次需要的材料，請好好收集齊全。
+say	[Rust Blackhand]\n^0000FFCursed Baphomet Doll, Magestic Goat, 30 Crystal of Darkness, 50 Fragment of Darkness^000000, and the most important, production cost is ^0000FF990000^000000 Zeny.	[羅斯特 布萊亨德]\n^0000FF擁有魔力之巴風特娃娃、山羊頭盔、30 個黑暗之結晶體、50 個黑暗之碎片^000000，還有最重要的，製作費用 ^0000FF990000^000000 Zeny。
+menu	About the Cursed Baphomet Doll	關於擁有魔力之巴風特娃娃
+say	[Rust Blackhand]\nWhat?... Hmmm... Did you get the doll? You're pretty good, unlike your appearance...	[羅斯特 布萊亨德]\n什麼？……嗯……你拿到那個娃娃了？\n人不可貌相，你還挺有兩下子的……
+say	[Rust Blackhand]\nLet me see... Needless to say, Patric must have sent you here to deal with the doll, right?	[羅斯特 布萊亨德]\n我看看……不用說，一定是派屈克叫你來處理這個娃娃的吧？
+say	[Rust Blackhand]\nCool... I'll help you make the evil doll useful. What? What can I do?	[羅斯特 布萊亨德]\n很好……我來幫你讓這個邪惡的娃娃派上用場。\n什麼？我能做什麼？
+say	[Rust Blackhand]\nI can make the strong and large horns of the wicked devil Baphomet for you. A helm that has his immense power.	[羅斯特 布萊亨德]\n我可以幫你做出邪惡惡魔巴風特那對又大又強壯的犄角。\n一頂擁有他強大力量的頭盔。
+say	[Rust Blackhand]\nIt is called the ^4d4dffGigantic Magestic Goat^000000. You'll realize that the Magestic Goat you're familiar with is nothing in comparison.	[羅斯特 布萊亨德]\n它叫做 ^4d4dff大型山羊頭盔^000000。\n你會發現你熟悉的山羊頭盔跟它比起來根本不算什麼。
+say	[Rust Blackhand]\nThe Cursed Baphomet Doll is the most important ingredient... I'll make you if you want. What would you like to do?	[羅斯特 布萊亨德]\n擁有魔力之巴風特娃娃是最重要的材料……\n你想要的話我就幫你做。你打算怎麼樣？
+menu	I want to make one!	我想做一頂！
+menu	I don't need one.	我不需要。
+say	[Rust Blackhand]\nkkk... Yes, wise men take their chances when the opportunity comes. I'll tell you the ingredients. Don't forget, and bring them all.	[羅斯特 布萊亨德]\n嘿嘿嘿……沒錯，聰明人懂得把握機會。\n我告訴你需要哪些材料，別忘了，全部帶來。
+say	[Rust Blackhand]\nYou can get the Magestic Goat from the weak Baphomet in the Labyrinth Forest. Crystal of Darkness and Fragment of Darkness are from the Incarnation of Morocc.	[羅斯特 布萊亨德]\n山羊頭盔可以從迷宮森林裡虛弱的巴風特身上取得。\n黑暗之結晶體和黑暗之碎片則來自夢羅克門徒。
+say	[Rust Blackhand]\nI'm sure that you can get the ingredients because you sealed the real Baphomet. Can't you? kkk...	[羅斯特 布萊亨德]\n你都封印了真正的巴風特，這些材料一定拿得到吧？\n對吧？嘿嘿嘿……
+say	[Rust Blackhand]\nYou'll never know how great this hat is until you get one. If you understood, go and get the ingredients.	[羅斯特 布萊亨德]\n這頂帽子有多棒，不親自拿到是不會知道的。\n懂了的話，就去收集材料吧。
+say	[Rust Blackhand]\nHuh... Do you? Do whatever you want... Do you really want to let this opportunity go to waste?	[羅斯特 布萊亨德]\n哼……是嗎？隨便你……\n你真的要白白浪費這個機會？
+say	[Rust Blackhand]\nTut, tut... I don't care if the wicked doll threatens your life all the time!	[羅斯特 布萊亨德]\n嘖嘖……就算那個邪惡的娃娃一天到晚威脅你的性命，我也不管了！
+say	[Rust Blackhand]\nWhat a dull boy he is... huh...	[羅斯特 布萊亨德]\n真是個無趣的傢伙……哼……
+say	[Rust Blackhand]\nIf you don't have business with me, go away! As you see, I make equipment for the Brothers at the monastery, not for adventurers like you. Do you understand?	[羅斯特 布萊亨德]\n沒事找我的話就走開！\n你也看到了，我是幫修道院的弟兄們做裝備的，不是給你這種冒險家做的。\n懂了嗎？
+say	[Rust Blackhand]\nWhat?... You again? What do you want this time?	[羅斯特 布萊亨德]\n什麼？……又是你？這次又想做什麼？
+say	[Rust Blackhand]\nWhat? You got another doll from the wicked devil? Umm... You're much better than I thought...	[羅斯特 布萊亨德]\n什麼？你又從那個邪惡的惡魔身上拿到一個娃娃？\n嗯……你比我想的還要厲害……
+say	[Rust Blackhand]\nAlright... I'll help you again.	[羅斯特 布萊亨德]\n好吧……我再幫你一次。
+say	[Rust Blackhand]\nIf you want to make the doll into a ^4d4dffGigantic Magestic Goat^000000 again, I can make you another.	[羅斯特 布萊亨德]\n如果你想再把娃娃做成 ^4d4dff大型山羊頭盔^000000，我可以再幫你做一頂。
+say	[Rust Blackhand]\nI'll tell you the ingredients again. So, do you want to make?	[羅斯特 布萊亨德]\n我再告訴你一次需要的材料。\n那麼，你要做嗎？
+menu	I want.	我要。
+menu	No, I don't want.	不，我不要。
+say	[Rust Blackhand]\nWhy are you hanging around here? If you don't want a ^4d4dffGigantic Magestic Goat^000000, go away.	[羅斯特 布萊亨德]\n你在這裡晃來晃去做什麼？\n不想要 ^4d4dff大型山羊頭盔^000000 的話，就走開。
+say	The gravestone is trembling...	墓碑在微微顫動……
+say	When touching the gravestone, I hear a voice.	觸摸墓碑時，我聽見了一個聲音。
+say	[Voice of the Gravestone]\nI have waited and waited for a brave adventurer like you who will come back here again...	[墓碑的聲音]\n我一直在等，一直在等像你這樣會再次回到這裡的勇敢冒險家……
+menu	Waited for me?	在等我？
+say	[Voice of the Gravestone]\nI was one of the warriors to stop Baphomet like you. Now, I'm dead and only my soul remains...	[墓碑的聲音]\n我和你一樣，曾是阻止巴風特的戰士之一。\n如今我已經死了，只剩下靈魂……
+say	[Voice of the Gravestone]\nAs you know... We don't have much time. You can't stop Baphomet by yourselves. The power of the devil has strengthened over the years.	[墓碑的聲音]\n你也知道……我們的時間不多了。\n光靠你們是阻止不了巴風特的。\n惡魔的力量這些年來越來越強了。
+say	[Voice of the Gravestone]\nIn the past, my companions and I sealed Baphomet at the altar located on the 2nd basement and blocked the entrance.	[墓碑的聲音]\n過去，我和同伴們把巴風特封印在地下 2 樓的祭壇，並封住了入口。
+say	[Voice of the Gravestone]\nI moved my soul's essence to my pendant, so that I could remain in this world. That's when I became this grave's guardian.	[墓碑的聲音]\n我把靈魂的精華移到我的墜飾裡，好讓自己能留在這個世界上。\n從那時起，我就成了這座墳墓的守護者。
+say	[Voice of the Gravestone]\nBaphomet's power is about to break the seal that we made. If you don't reactivate them... Baphomet's revival will only be a matter of time.	[墓碑的聲音]\n巴風特的力量就快要打破我們設下的封印了。\n如果你們不重新啟動封印……巴風特復活只是時間早晚的問題。
+say	[Voice of the Gravestone]\nTo open the entrance, you must substantialize my soul. I'll open the entrance and reactivate the weakened seals after I am substantilized.	[墓碑的聲音]\n要打開入口，你們必須讓我的靈魂具現化。\n具現化之後，我會打開入口，重新啟動已經減弱的封印。
+say	[Voice of the Gravestone]\nTo substantialize my soul, you should find my pendant. You can find my body near a grave here.	[墓碑的聲音]\n要讓我的靈魂具現化，你們得找到我的墜飾。\n我的遺體就在這裡的某座墳墓附近。
+say	[Voice of the Gravestone]\nIf your ^0000FFparty leader^000000 brings me the pendant, my soul can be substantialized. So, hurry up.	[墓碑的聲音]\n只要你們的 ^0000FF隊長^000000 把墜飾帶來給我，我的靈魂就能具現化。\n所以，快一點。
+say	I can feel the voice becoming faint.	我感覺到那個聲音越來越微弱。
+say	[Voice of the Gravestone]\nDid you find the pendant?	[墓碑的聲音]\n找到墜飾了嗎？
+say	[Voice of the Gravestone]\nYes... This is... My pendant...	[墓碑的聲音]\n是的……這是……我的墜飾……
+say	[Voice of the Gravestone]\nNow I can substantialize my soul. I'll wait for you in front of the altar of fire located at the center of this grave. Let's meet there.	[墓碑的聲音]\n現在我能讓靈魂具現化了。\n我會在這座墳墓中央的火之祭壇前等你們，我們在那裡見。
+say	[Voice of the Gravestone]\nAre you still there? Bring back my pendant as soon as possible.	[墓碑的聲音]\n你還在嗎？盡快把我的墜飾帶回來。
+say	[Voice of the Gravestone]\nYou can find my body near a grave here. Go and get my pendant there.	[墓碑的聲音]\n我的遺體就在這裡的某座墳墓附近，去那裡拿我的墜飾吧。
+say	[Voice of the Gravestone]\nI want to talk to ^0000FFa representative among your party^000000. Everyone else, wait here.	[墓碑的聲音]\n我要和 ^0000FF你們隊伍的代表^000000 談話，其他人在這裡等著。
+say	'Krrrr... Krrrr...'	「咕嚕嚕……咕嚕嚕……」
+say	I can feel something odd at the grave. It's like someone is calling out silently...	我感覺到墳墓那邊有些不對勁，好像有人在無聲地呼喚……
+say	[Ancient Hero's Soul]\nWith your help, my soul can be substantialized. I want to talk more, but we do not have enough time...	[古代英雄之魂]\n多虧你們的幫忙，我的靈魂才能具現化。\n我很想多說一些，但我們沒有足夠的時間了……
+say	[Ancient Hero's Soul]\nI must be substantialized within the next hour. To reach the Main Altar underground, you must help me perform the ceremony for opening each seal.	[古代英雄之魂]\n我必須在接下來的 1 小時內維持具現化。\n要抵達地下的主祭壇，你們必須幫我舉行開啟每道封印的儀式。
+say	[Ancient Hero's Soul]\nNow I'll tell you what should you do. First, collect ^0000FFEssence of Fire^000000 from the torches on the graves...	[古代英雄之魂]\n現在我告訴你們該做什麼。\n首先，從墳墓上的火炬收集 ^0000FF火之精粹^000000……
+say	[Ancient Hero's Soul]\nSecond, all members who will enter the underground must carry a symbol, called the Token of Apostle.	[古代英雄之魂]\n第二，所有要進入地下的成員都必須帶著一個信物，叫做門徒的信物。
+menu	What is Essence of Fire?	什麼是火之精粹？
+menu	What is a Token of Apostle?	什麼是門徒的信物？
+menu	What should I do?	我該怎麼做？
+say	[Ancient Hero's Soul]\nYou can see the torches here and there. These torches are the essence of Thor, the god of Thunder. They are inherited from our predecessors to stop the darkness of Baphomet...	[古代英雄之魂]\n你可以看到這裡到處都有火炬。\n這些火炬是雷神索爾的精粹，是先人為了阻擋巴風特的黑暗而傳承下來的……
+say	[Ancient Hero's Soul]\nTo open the sealed underground gate, I must be purified by the ^0000FFEssence of Fire^000000 which has the power of Thor. Collect ^0000FF10 Essence of Fire^000000 from the torches.	[古代英雄之魂]\n要打開被封印的地下之門，我必須以擁有索爾之力的 ^0000FF火之精粹^000000 淨化自身。\n去從火炬收集 ^0000FF10 個火之精粹^000000。
+say	[Ancient Hero's Soul]\nOne thing you must remember is... ^0000FFEssence of Fire^000000 can only be collected by the Inheritor of Faith.	[古代英雄之魂]\n有件事你一定要記住……\n只有信仰的繼承者才能收集 ^0000FF火之精粹^000000。
+say	[Ancient Hero's Soul]\nI'll give the token of the Inheritor of Faith to the party leader. Only the party leader can collect the ^0000FFEssence of Fire^000000.	[古代英雄之魂]\n我會把信仰繼承者的印記交給隊長。\n只有隊長才能收集 ^0000FF火之精粹^000000。
+say	[Ancient Hero's Soul]\nAt that time, it was impossible to get rid of Devil Baphomet by ourselves. After numerous heroes sacrificed their lives, we could barely seal him under this Abbey.	[古代英雄之魂]\n當年光靠我們，根本不可能消滅惡魔巴風特。\n無數英雄犧牲性命之後，我們才勉強把他封印在這座修道院底下。
+say	[Ancient Hero's Soul]\nHowever, Baphomet never gave up. He continuously strengthened his power. And his power has brought new life to this shrine.	[古代英雄之魂]\n然而，巴風特從未放棄。\n他不斷增強自己的力量，而他的力量也讓這座神殿誕生了新的生命。
+say	[Ancient Hero's Soul]\nSome of these monsters have magical powers. Baphomet calls them his 'Apostles'.	[古代英雄之魂]\n其中有些魔物擁有魔力。\n巴風特稱牠們為他的「門徒」。
+say	[Ancient Hero's Soul]\nThe apostles are cloning themselves to fill the shrine with their evil energy. They are the monsters here in this catacomb.	[古代英雄之魂]\n門徒們不斷複製自己，讓邪惡的能量充滿神殿。\n這座地下墓穴裡的魔物就是牠們。
+say	[Ancient Hero's Soul]\nKill the Apostles. They can only be distinguished from their clones because they will possess a ^0000FFToken of Apostle^000000...	[古代英雄之魂]\n殺掉門徒。\n要分辨牠們和分身，唯一的方法就是看牠們身上是否帶著 ^0000FF門徒的信物^000000……
+say	[Ancient Hero's Soul]\nIf each party member possesses a ^0000FFToken of Apostle^000000, Baphomet will not be able to perceive your entrance to the Main Altar underground.	[古代英雄之魂]\n只要每位隊員都帶著 ^0000FF門徒的信物^000000，巴風特就察覺不到你們進入地下的主祭壇。
+say	[Ancient Hero's Soul]\nIf Baphomet perceives you when you pass through the sealed gate, he may release his tremendous magical power. Then, this abbey will be demolished.	[古代英雄之魂]\n如果你們通過封印之門時被巴風特察覺，他可能會釋放出驚人的魔力。\n到時候，這座修道院就會被摧毀。
+say	[Ancient Hero's Soul]\nKill the apostles and get the ^0000FFToken of Apostle^000000.	[古代英雄之魂]\n殺掉門徒，取得 ^0000FF門徒的信物^000000。
+say	[Ancient Hero's Soul]\nYou look like the leader of this party. You need to go and get ^0000FF10 Essence of Fire^000000 from the torches.	[古代英雄之魂]\n你看起來是這支隊伍的隊長。\n你必須去從火炬取得 ^0000FF10 個火之精粹^000000。
+say	[Ancient Hero's Soul]\nNow I'll carve you the symbol which shows you're a inheritor of faith. Be aware that no one in your party but you can collect the Essence of Fire.	[古代英雄之魂]\n現在我替你刻上代表信仰繼承者的印記。\n要注意，隊伍裡除了你之外，誰都不能收集火之精粹。
+say	[Ancient Hero's Soul]\nYou should also carry a ^0000FFToken of Apostle^000000, so find one for yourself too.	[古代英雄之魂]\n你自己也要帶著 ^0000FF門徒的信物^000000，所以也替自己找一個吧。
+say	[Ancient Hero's Soul]\nWhen all of you are ready to go, let me know. I'll open the sealed gate when you're ready.	[古代英雄之魂]\n等你們全都準備好了就告訴我。\n你們準備好之後，我就打開封印之門。
+say	[Ancient Hero's Soul]\nMake sure that your party leader has listened to my explanation of what you and your companions must do.	[古代英雄之魂]\n務必確認你們的隊長已經聽過我說明你和同伴們該做的事。
+say	[Ancient Hero's Soul]\nKill the Apostles of Baphomet and find their ^0000FFToken of Apostle^000000.	[古代英雄之魂]\n殺掉巴風特的門徒，找到牠們的 ^0000FF門徒的信物^000000。
+say	[Ancient Hero's Soul]\nIt might be better to kill all of them because there is no way to differentiate them from their clones.	[古代英雄之魂]\n因為無法分辨牠們和分身，最好把牠們全部殺光。
+say	[Ancient Hero's Soul]\nAre you ready?\nMake sure that you have listened to all that I have to say before saying that you are ready.	[古代英雄之魂]\n準備好了嗎？\n在說準備好之前，請確認你已經聽完我要說的所有話。
+say	[Ancient Hero's Soul]\nAre you ready to go? Then I'll open this sealed gate now.	[古代英雄之魂]\n準備好出發了嗎？\n那我現在就打開這道封印之門。
+say	[Ancient Hero's Soul]\nIt may be difficult but I wish you luck braving the perils of this catacomb.	[古代英雄之魂]\n也許會很艱難，但祝你們在這座地下墓穴的險境中一切順利。
+say	[Ancient Hero's Soul]\nRemember, you need to collect ^0000FF10 Essence of Fire^000000 from the torches and the ^0000FFToken of Apostle^000000 from the Apostles of Baphomet.	[古代英雄之魂]\n記住，你們需要從火炬收集 ^0000FF10 個火之精粹^000000，並從巴風特的門徒身上取得 ^0000FF門徒的信物^000000。
+say	[Ancient Hero's Soul]\nTo remind you again, I must be substantialized within the next hour. So everyone, finish your work within that time!	[古代英雄之魂]\n再提醒一次，我必須在接下來的 1 小時內維持具現化。\n所以大家要在時間內完成任務！
+say	[Ancient Hero's Soul]\nTo remind you again, I can be substantialized for the next hour. So everyone, finish your work within that time.	[古代英雄之魂]\n再提醒一次，我只能具現化 1 小時。\n所以大家要在時間內完成任務。
+say	[Ancient Hero's Soul]\nDid you get 10 ^0000FFEssence of Fire^000000 and ^0000FFToken of Apostle^000000?	[古代英雄之魂]\n你拿到 10 個 ^0000FF火之精粹^000000 和 ^0000FF門徒的信物^000000 了嗎？
+say	[Ancient Hero's Soul]\nOkay. You've done your work. Now check your companions and tell me when everyone has finished their work.	[古代英雄之魂]\n好，你的任務完成了。\n現在去確認你的同伴，等大家都完成後再告訴我。
+say	[Ancient Hero's Soul]\nNot ready yet? You should prepare 10 ^0000FFEssence of Fire^000000 and ^0000FFToken of Apostle^000000.	[古代英雄之魂]\n還沒準備好嗎？\n你應該準備好 10 個 ^0000FF火之精粹^000000 和 ^0000FF門徒的信物^000000。
+say	[Ancient Hero's Soul]\nDo you have a ^0000FFToken of Apostle^000000?	[古代英雄之魂]\n你有 ^0000FF門徒的信物^000000 嗎？
+say	[Ancient Hero's Soul]\nOkay. You've done your work. Tell your representative to check your companions and come to me when everyone has finished their work.	[古代英雄之魂]\n好，你的任務完成了。\n告訴你們的代表去確認同伴，等大家都完成後再來找我。
+say	[Ancient Hero's Soul]\nNot ready yet? You should prepare ^0000FFToken of Apostle^000000.	[古代英雄之魂]\n還沒準備好嗎？你應該準備好 ^0000FF門徒的信物^000000。
+say	[Ancient Hero's Soul]\nAre you ready? I opened the sealed gate. To pass the gate, you should carry a ^0000FFToken of Apostle^000000.	[古代英雄之魂]\n準備好了嗎？我已經打開封印之門。\n要通過這道門，你必須帶著 ^0000FF門徒的信物^000000。
+say	[Ancient Hero's Soul]\nNow you can go to the main altar. It is located in the bottom right corner of this floor.	[古代英雄之魂]\n現在你們可以前往主祭壇了。\n它就在這一層的右下角。
+say	[Ancient Hero's Soul]\nYour real battle will begin... I'll follow you soon and find a way to help you.	[古代英雄之魂]\n真正的戰鬥就要開始了……\n我很快就會跟上，想辦法幫助你們。
+say	[Ancient Hero's Soul]\nGo ahead, warriors.	[古代英雄之魂]\n前進吧，戰士們。
+say	[Ancient Hero's Soul]\nI'll complete opening the sealed gate when your representative tells me that you're ready.	[古代英雄之魂]\n等你們的代表告訴我你們準備好了，我就會完成開啟封印之門的儀式。
+say	[Ancient Hero's Soul]\nWhat are you doing? The entrance of the main altar is opened now, go and fight! The entrance is near the bottom right side of this floor.	[古代英雄之魂]\n你在做什麼？主祭壇的入口已經打開了，快去戰鬥！\n入口在這一層的右下方附近。
+say	[Ancient Hero's Soul]\nI have nothing to say to you...	[古代英雄之魂]\n我沒什麼話要跟你說……
+say	[Ancient Hero's Soul]\nWhere is your Token of Apostle? I said you should carry the Token of Apostle to pass this gate.	[古代英雄之魂]\n你的門徒的信物呢？\n我說過，要帶著門徒的信物才能通過這道門。
+say	A small object is shining under a leaning grave.	一座傾斜的墳墓底下，有個小東西在發光。
+say	[{*}]\nI think this is the pendant...	[{*}]\n我想這就是那個墜飾……
+say	I can only feel gloom from this Gravestone.	從這塊墓碑上只能感受到一片陰鬱。
+say	A huge torch appearing as if it can burn everything is bobbing up and down in front of me.	一支彷彿能燒盡一切的巨大火炬，在我面前上下搖曳。
+say	The grand appearance and heat of the fire makes me step back... But I pluck up my courage and reach out to pick up the torch.	火焰的壯觀氣勢和熱度讓我退了一步……\n但我鼓起勇氣，伸手去拿火炬。
+say	The symbol of inheritor shines. Then a small crystal falls into my hand from the torch.	繼承者的印記發出光芒。\n接著一小塊結晶從火炬中掉進了我的手裡。
+say	You have 10 Essence of Fire already, so you don't need to collect any more.	你已經有 10 個火之精粹，不需要再收集了。
+say	You don't need to collect Essence of Fire anymore.	你不需要再收集火之精粹了。
+say	A huge torch appearing as if it can burn everything is bobbing up and down in front of me..	一支彷彿能燒盡一切的巨大火炬，在我面前上下搖曳……
+say	[Unknown Voice]\nYou are not a inheritor of faith. Do not desecrate the Essence of Fire with your disrespectful hands.	[未知的聲音]\n你不是信仰的繼承者。\n別用你那雙不敬的手褻瀆火之精粹。
+say	Your SP has not recovered yet. You lost your SP on the altar, but it seems the power of the seal has returned.	你的 SP 還沒恢復。\n你在祭壇上失去了 SP，但封印的力量似乎已經恢復了。
+say	I can feel the power of the altar came back by adding magical power.	注入魔力之後，我感覺到祭壇的力量恢復了。
+say	But you can't use your magic for 3 minutes because you used your SP on the altar.	但因為你在祭壇上消耗了 SP，3 分鐘內無法使用魔法。
+say	An evil power, too terrible to describe, lies under the great altar radiating a violet color.	一股可怕到難以形容的邪惡力量，潛伏在散發紫色光芒的巨大祭壇底下。
+say	Complicated Magical Rune letters blink rapidly, attempting to suppress the dreadful power within.	複雜的魔法盧恩文字快速閃爍，試圖壓制裡面那股可怕的力量。
+say	The bottom of the Main Altar trembles furiously.	主祭壇的底部劇烈震動。
+say	[{*}]\nWatch out! Something... Something is coming.	[{*}]\n小心！有東西……有東西要出來了。
+say	[Ancient Hero's Soul]\nGood job, my descendants... You've finished the long-cherished task that me and my bretheren could not complete.	[古代英雄之魂]\n做得好，我的後輩們……\n你們完成了我和弟兄們沒能完成的宿願。
+say	[Ancient Hero's Soul]\nI really appreciate your help.\nOur souls can finally rest in peace...	[古代英雄之魂]\n真的很感謝你們的幫忙。\n我們的靈魂終於可以安息了……
+say	[Ancient Hero's Soul]\nThe struggle for peace on this world will never end. But... my role here is finally over because there are brave heroes like you.	[古代英雄之魂]\n為了這個世界的和平而戰，永遠不會結束。\n但是……因為有你們這樣勇敢的英雄，我在這裡的任務終於結束了。
+menu	Let me leave the shrine.	讓我離開神殿吧。
+say	[Ancient Hero's Soul]\nOkay. I'll let you and your group leave here safely.	[古代英雄之魂]\n好，我會讓你和你的隊伍平安離開這裡。
+say	[Ancient Hero's Soul]\nIf you leave, please say hello to Patrick for me.	[古代英雄之魂]\n離開之後，請替我向派屈克問好。
+say	[Ancient Hero's Soul]\nDo you still have something to do here? If you're done I'll let you leave safely...	[古代英雄之魂]\n你在這裡還有事要做嗎？\n辦完的話，我就讓你平安離開……

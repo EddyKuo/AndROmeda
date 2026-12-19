@@ -1,0 +1,165 @@
+# source: rathena/npc/re/jobs/doram/spirit_handler.txt
+say	- This request has already been completed. -	- 這個委託已經完成了。 -
+say	[Urgent Firewood Request]\nA request to capture a wild beast.\n^123456Requirement:^000000\nGood with animals.\nAdventurer of ^dd5555Base LV200/Job LV60^000000 or higher.\nPrefer <FONT SIZE = 14>^dd5555<B>Summoner</B>^000000</FONT> class.	[緊急木柴委託]\n捕捉野獸的委託。\n^123456條件：^000000\n擅長和動物相處。\n^dd5555基本等級200／職業等級60^000000以上的冒險者。\n優先考慮<FONT SIZE = 14>^dd5555<B>召喚師</B>^000000</FONT>職業。
+say	- It seems like a difficult request to carry out with my current job. -	- 以我現在的職業，這個委託似乎很難完成。 -
+say	- Your level is too low for this request board. -	- 等級太低，無法接這個告示板的委託。 -
+say	[Urgent Firewood Request]\n^123456Special note:^000000\nThose who still smell like a carnivore,\nsuch as a wolf or hawk,\ncannot complete the quest.	[緊急木柴委託]\n^123456特別注意：^000000\n身上還帶著狼或鷹這類肉食動物氣味的人，\n無法完成這個任務。
+say	[Urgent Firewood Request]\nFor other details, please contact the <NAVI>[Woodworker]<INFO>payon,252,297,0,101,0</INFO></NAVI> near the firewood factory.	[緊急木柴委託]\n其他詳情，請洽木柴工廠附近的<NAVI>[木工廠職員]<INFO>payon,252,297,0,101,0</INFO></NAVI>。
+say	- There are no more requests. -	- 已經沒有其他委託了。 -
+say	[Woodworker]\n<FONT SIZE = 14>Welcome~ Customer~!</FONT>\nThis is a woodworking shop for firewood~	[木工廠職員]\n<FONT SIZE = 14>歡迎光臨～客人～！</FONT>\n這裡是做木柴的木工廠～
+say	[Woodworker]\nIs there anything~ you're looking for~?	[木工廠職員]\n請問～您在找什麼嗎～？
+menu	About the request.	關於委託。
+say	[Woodworker]\nAre you talking about a request~ customer~?\nCould you wait a moment, please~?	[木工廠職員]\n您是說委託嗎～客人～？\n請稍等一下好嗎～？
+say	[Woodworker]\nThe carpentry request...\nHm...	[木工廠職員]\n木工委託……\n嗯……
+say	[Woodworker]\nI'm sorry, but it's confirmed that there's no request from our woodwork.\nMay I know what kind of request you've received? Customer~	[木工廠職員]\n很抱歉，我們木工廠確定沒有發出任何委託。\n請問您接到的是什麼樣的委託呢？客人～
+menu	Request for firewood.	木柴的委託。
+say	[Woodworker]\nAaah!!!\nI'm sorry!\nI don't think it's from the woodworking shop, but it's a personal request from the owner~	[木工廠職員]\n啊啊啊！！！\n對不起！\n這好像不是木工廠的委託，而是老闆私人的委託～
+say	[Woodworker]\n<FONT SIZE = 10>If the boss asked you to do it, you should've told me!</FONT>\nMay I have a moment, please? Customer?\nI'll call the boss...	[木工廠職員]\n<FONT SIZE = 10>老闆請人幫忙的話，應該先跟我說一聲嘛！</FONT>\n可以稍等一下嗎？客人？\n我去叫老闆……
+say	[Woodworker]\n<FONT SIZE = 14>This gentleman is out and gone again!!</FONT>\n<FONT SIZE = 10>Did he go to the forest again!</FONT>\nThis can't be happening!!!	[木工廠職員]\n<FONT SIZE = 14>這位先生又跑出去了！！</FONT>\n<FONT SIZE = 10>是不是又跑去森林了啦！</FONT>\n怎麼會這樣！！！
+say	[Woodworker]\nI'm sorry~ Customer.\nThe boss is out of the office right now.	[木工廠職員]\n很抱歉～客人。\n老闆現在不在店裡。
+say	[Woodworker]\nI don't know when he'll be back.\nIf you're in a hurry, why don't you go to ^dd5555Payon Forest^000000?\nYou go <NAVI>[there]<INFO>pay_fild08,157,129,0,101,0</INFO></NAVI>.	[木工廠職員]\n我也不知道他什麼時候會回來。\n如果您趕時間，要不要去^dd5555斐揚森林^000000看看？\n從<NAVI>[這裡]<INFO>pay_fild08,157,129,0,101,0</INFO></NAVI>過去就可以了。
+say	[Woodworker]\nDo you have any other business?	[木工廠職員]\n還有其他事情嗎？
+say	[Carpenter Firewood]\nAaaah~~\nI'm completely blown away today! I messed up!!!	[木匠張木柴]\n啊啊啊～～\n今天真的是氣死我了！我搞砸了！！！
+say	[Carpenter Firewood]\nWho?\n...\nDid Lee Daegam send you?	[木匠張木柴]\n誰啊？\n……\n是李大人派你來的嗎？
+say	[Carpenter Firewood]\nHow long has it been since you roasted it? Are you sending someone here again?!\nJust pushing doesn't mean it's going to work!	[木匠張木柴]\n才催過多久啊？又派人來了？！\n光是一直催，事情也不會因此辦好啊！
+menu	I came for the request.	我是來接委託的。
+say	[Carpenter Firewood]\nHuh...\n<FONT SIZE = 14>Huh...</FONT>\n<FONT SIZE = 18><B>Ah!!!!!!!!!</B></FONT>	[木匠張木柴]\n咦……\n<FONT SIZE = 14>咦……</FONT>\n<FONT SIZE = 18><B>啊！！！！！！！！</B></FONT>
+say	[Carpenter Firewood]\nEheh~~!!\nAaaah!!!\n<FONT SIZE = 16>That's right!!!!!</FONT>	[木匠張木柴]\n嘿嘿～～！！\n啊啊啊！！！\n<FONT SIZE = 16>對啦！！！！！</FONT>
+say	[Carpenter Firewood]\n<FONT SIZE = 14>Sorry!</FONT>\nI came out for a while because I didn't have any progress on my work and I was so frustrated, but I didn't expect a customer to visit me.\nWhat a shame!\nEheheh!	[木匠張木柴]\n<FONT SIZE = 14>抱歉！</FONT>\n工作一直沒進展，我悶得慌就出來走走，沒想到會有客人來找我。\n真是失禮了！\n嘿嘿嘿！
+say	[Carpenter Firewood]\nIt's the perfect timing!\nNow that you've come all the way here, don't go back to the woodwork, come here and look at what the nasty beasts have done.	[木匠張木柴]\n來得正好！\n既然你都特地跑來了，就別回木工廠了，過來看看那些可惡的野獸幹的好事。
+say	[Carpenter Firewood]\nIt looks like they're hoofed guys like deer and wild boars, but...\nWhy are they so fierce when they're grazing in the woods!	[木匠張木柴]\n看起來像是鹿或山豬這類有蹄的傢伙……\n平常在林子裡吃草的動物，怎麼會這麼兇啊！
+say	[Carpenter Firewood]\nSo, how is your investigation going?\nHave you found those wild animals yet?	[木匠張木柴]\n那麼，調查得怎麼樣了？\n找到那些野獸了嗎？
+say	[Carpenter Firewood]\nWhat have you found, adventurer?\nWhat have you got?	[木匠張木柴]\n冒險者，你發現了什麼？\n查到什麼了？
+menu	About the food that fell on the street.	關於掉在路上的食物。
+say	[Carpenter Firewood]\nHow could someone throw food on the street? Food is precious, it's such a waste!!	[木匠張木柴]\n怎麼會有人把食物丟在路上？食物很珍貴的，太浪費了吧！！
+menu	About wild animals.	關於野獸。
+say	[Carpenter Firewood]\nI'm glad it fed some wild animals, but...	[木匠張木柴]\n能讓野獸吃飽是好事啦，可是……
+say	[Carpenter Firewood]\nThen didn't the wild animals come all the way here while picking up the food?	[木匠張木柴]\n這麼說來，那些野獸是一路撿食物吃，才跑到這裡來的？
+say	[Carpenter Firewood]\nWho could have done such a strange thing...	[木匠張木柴]\n到底是誰做了這麼奇怪的事……
+say	[Carpenter Firewood]\nAnyway, the adventurer took over the job, so I can see some clues!\nWith this momentum, we'll solve this before Lee Daegam goes crazy again...	[木匠張木柴]\n總之，冒險者接手之後，總算看到一點線索了！\n照這個氣勢，趁李大人又抓狂之前把事情解決吧……
+say	[???]\n<FONT SIZE = 16>Ahem!</FONT>\n<FONT SIZE = 14>Do you have a factory~</FONT>	[？？？]\n<FONT SIZE = 16>咳咳！</FONT>\n<FONT SIZE = 14>工廠有人在嗎～</FONT>
+say	[Carpenter Firewood]\nUgh....\nEddga told me he was coming...	[木匠張木柴]\n呃……\n難怪，我就覺得他差不多要來了……
+say	[Carpenter Firewood]\nLee Daegam, what brings you here?	[木匠張木柴]\n李大人，您怎麼來了？
+say	[Lee Daegam]\nOh~~ Eheh~ It's nothing special~\nI'm here to see if everything is going well~	[李大人]\n哎呀～～嘿嘿～沒什麼特別的事～\n只是來看看事情進行得順不順利～
+say	[Carpenter Firewood]\nIt won't work if you come all the time like this...	[木匠張木柴]\n您這樣三天兩頭跑來，工作怎麼做得下去……
+say	[Lee Daegam]\nOh my~\nIt doesn't look much different from yesterday.\nYou didn't even start working on it, but I hear loud noises~	[李大人]\n哎呀～\n看起來跟昨天也沒什麼兩樣嘛。\n工作都還沒開始，倒是吵吵鬧鬧的～
+say	[Carpenter Firewood]\n<FONT SIZE = 14>Oh... I... I...!!!</FONT>\n<FONT SIZE = 14>I can't work because the tools keep breaking down!!!</FONT>\n<FONT SIZE = 14>If you're here to tease me, you're just disturbing me, so go back!</FONT>	[木匠張木柴]\n<FONT SIZE = 14>我……我……我……！！！</FONT>\n<FONT SIZE = 14>工具一直壞掉，我根本沒辦法工作啊！！！</FONT>\n<FONT SIZE = 14>您要是來找碴的，只會妨礙我，請回吧！</FONT>
+say	[Lee Daegam]\nOh my!\nYou don't have to yell that much. I'm going!\n<FONT SIZE = 18>Hmph!</FONT>	[李大人]\n哎呀！\n用不著吼這麼大聲嘛。我走就是了！\n<FONT SIZE = 18>哼！</FONT>
+say	[Carpenter Firewood]\n<FONT SIZE = 14>Oh, that old man!</FONT>\nAre you asking me to work or not? You're just increasing my temper again!	[木匠張木柴]\n<FONT SIZE = 14>唉，那個老頭！</FONT>\n到底要不要我工作啊？只會一直惹我生氣！
+say	[Carpenter Firewood]\nHe's only disturbing me, let alone helping me with what I've entrusted with you.\n<FONT SIZE = 14>Oh my!</FONT>	[木匠張木柴]\n別說幫忙我託付給你的事了，他根本只會礙事。\n<FONT SIZE = 14>真是的！</FONT>
+menu	About Lee Daegam.	關於李大人。
+say	[Carpenter Firewood]\nAs you've heard before, he is a great leader, ^123456Lee Daegam^000000, who left this job to me.	[木匠張木柴]\n你剛剛也聽到了，把這份工作交給我的，就是那位了不起的大人物^123456李大人^000000。
+say	[Carpenter Firewood]\nI'll be making a vacation spot for young people around here! What do you say!	[木匠張木柴]\n他說要在這一帶蓋一個給年輕人度假的地方！你說怎麼樣！
+say	[Carpenter Firewood]\nI told you that construction would be difficult because it was an area full of monsters, but who knew that even wild animals would be such a problem?	[木匠張木柴]\n我跟他說過這一帶到處都是魔物，施工會很困難，但誰知道連野獸都這麼麻煩？
+say	[Carpenter Firewood]\nIn the meantime, he came to me a today and teased me like that...\nIf you can't solve this problem again, I think I should quit...	[木匠張木柴]\n結果他今天又跑來那樣挖苦我……\n要是這個問題再解決不了，我看我乾脆不幹了……
+say	[Carpenter Firewood]\nThen I'll be organizing my luggage in the cart.\nTake a closer look at ^dd5555Broken Tools^000000.	[木匠張木柴]\n那我去推車那邊整理行李。\n你仔細看看^dd5555壞掉的工具^000000吧。
+say	[Carpenter Firewood]\nOh my... Oh my...\nHow in the world could that happen...	[木匠張木柴]\n天啊……天啊……\n怎麼會發生這種事……
+say	[Carpenter Firewood]\nHe was a grumpy gentleman, but he wasn't that bad of a person, so what happened...\nOh my...	[木匠張木柴]\n他雖然是個脾氣暴躁的老先生，但人也沒那麼壞，到底是怎麼了……\n天啊……
+say	- It contains broken tools. -	- 裡面裝著壞掉的工具。 -
+say	- Around the box, animal footprints are imprinted in disorder, and as the Carpenter Firewood said, they appear to be herbivorous footprints. -	- 箱子周圍凌亂地印著動物的腳印，就像木匠張木柴說的，看起來是草食動物的腳印。 -
+say	[Carpenter Firewood]\nWhat do you say, adventurer?\nYou think you know something?	[木匠張木柴]\n冒險者，你怎麼看？\n有發現什麼嗎？
+menu	I think I need to look around a little more.	我想我得再四處看看。
+say	[Carpenter Firewood]\nThen look around carefully.\nWe have to start construction as soon as possible, so don't take too long.	[木匠張木柴]\n那就仔細看看吧。\n我們得盡快開工，別拖太久喔。
+say	[Carpenter Firewood]\nLet me know if you find out anything while you take a look.	[木匠張木柴]\n看的時候有發現什麼就告訴我。
+say	- A closer look at the broken tools shows a blurry stain. -	- 仔細查看壞掉的工具，上面有模糊的污漬。 -
+say	[Chulho]\n<FONT SIZE = 16>Oh no!!</FONT>\n<FONT SIZE = 14>You can't eat that!</FONT>	[鐵虎]\n<FONT SIZE = 16>不行啦！！</FONT>\n<FONT SIZE = 14>那個不能吃！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>It smells delicious, but it makes you sick.</FONT>	[鐵虎]\n<FONT SIZE = 14>聞起來很香，可是吃了會肚子痛。</FONT>
+say	[Chulho]\n<FONT SIZE = 14>The things I ate in the forest were sweet and delicious, but the snake strawberries I picked up earlier were bitter!</FONT>\n<FONT SIZE = 16>I'm angry!</FONT>\n<FONT SIZE = 18>My stomach hurts!</FONT>	[鐵虎]\n<FONT SIZE = 14>在森林裡吃的東西又甜又好吃，可是剛剛撿到的蛇莓好苦！</FONT>\n<FONT SIZE = 16>我生氣了！</FONT>\n<FONT SIZE = 18>肚子好痛！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>Even the friends who followed the food here went home angry!</FONT>	[鐵虎]\n<FONT SIZE = 14>連跟著食物來到這裡的朋友們，也都氣呼呼地回家了！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>The road over there smells delicious, but that road is on the way to the village, so we, the mountain animals, will be in trouble if we go that way!</FONT>	[鐵虎]\n<FONT SIZE = 14>那邊的路聞起來好香，可是那條路是通往村子的，我們山裡的動物走那邊會出事的！</FONT>
+menu	About the delicious smell.	關於香味。
+say	[Chulho]\n<FONT SIZE = 14>The smell from the front of the forest is connected to the road to the village.</FONT>\n<FONT SIZE = 14>But it doesn't matter if it smells good and it's bitter, angry, and gives a stomachache.</FONT>	[鐵虎]\n<FONT SIZE = 14>香味是從森林前面飄過來的，一路連到通往村子的路。</FONT>\n<FONT SIZE = 14>可是聞起來再香，吃了又苦、又生氣、又肚子痛，一點用也沒有。</FONT>
+menu	Give him a strawberry.	給他一顆草莓。
+say	[Chulho]\n<FONT SIZE = 14>Huh?</FONT>\n<FONT SIZE = 14>What are you giving me?</FONT>	[鐵虎]\n<FONT SIZE = 14>咦？</FONT>\n<FONT SIZE = 14>你要給我什麼？</FONT>
+say	[Chulho]\n<FONT SIZE = 14>Are you really giving it to me?!</FONT>\n<FONT SIZE = 14>It's delicious! Delicious!</FONT>\n<FONT SIZE = 14>It's much better than the strawberries I ate in the forest!</FONT>	[鐵虎]\n<FONT SIZE = 14>真的要給我嗎？！</FONT>\n<FONT SIZE = 14>好好吃！好好吃！</FONT>\n<FONT SIZE = 14>比我在森林裡吃的草莓好吃多了！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>You gave me delicious food, so I'll take you to the place you're curious about, with the delicious smell!</FONT>\n<FONT SIZE = 14>Follow me.</FONT>	[鐵虎]\n<FONT SIZE = 14>你給了我好吃的東西，我就帶你去你好奇的那個香香的地方！</FONT>\n<FONT SIZE = 14>跟我來。</FONT>
+say	- I found another trace.\nFootprints similar to those found next to the toolbox are stamped. -	- 又發現了一處痕跡。\n印著和工具箱旁邊相似的腳印。 -
+say	- Footprints are showing the way.\nIt seems to keep going.\nLet's follow the footsteps. -	- 腳印指出了方向。\n看起來還會繼續延伸下去。\n跟著腳印走吧。 -
+say	- There is a trace of something messy. -	- 這裡有凌亂的痕跡。 -
+say	- I found another trace.\nGiven the large and deep footprints, it seems to be a huge herbivore. -	- 又發現了一處痕跡。\n從又大又深的腳印看來，似乎是體型巨大的草食動物。 -
+say	- I found another trace.\nLooking at the closely footprints, it doesn't look like one or two. -	- 又發現了一處痕跡。\n仔細看腳印，好像不只一兩隻。 -
+say	[???]\nWhat are you doing, enjoying watching?	[？？？]\n你在幹嘛？看得很開心嗎？
+say	- I looked around at the sudden voice, but I couldn't see anyone. -	- 聽到突然傳來的聲音，四處張望，卻什麼人都沒看到。 -
+say	- I found another trace.\nIt is a neat footprint unlike what I saw in the firewood workshop. -	- 又發現了一處痕跡。\n和在木柴工坊看到的不同，是很整齊的腳印。 -
+say	- The animals seem to have moved straight down the road to the firewood workshop. -	- 動物們似乎是順著這條路，直直走到了木柴工坊。 -
+say	[???]\nIs it fun to see footprints?	[？？？]\n看腳印很好玩嗎？
+say	- I heard a voice again, but I couldn't see anything. -	- 又聽到了聲音，卻什麼都看不到。 -
+say	- I found another trace. -	- 又發現了一處痕跡。 -
+say	[???]\nIf it's a footprint, it extends all the way to that deep forest.	[？？？]\n腳印的話，一路延伸到那片深林裡喔。
+menu	Who's speaking?	是誰在說話？
+say	[Chulho]\n<FONT SIZE = 14>I am Chulho.</FONT>\n<FONT SIZE = 14>I~~ I'm a spirit from the forest.</FONT>	[鐵虎]\n<FONT SIZE = 14>我是鐵虎。</FONT>\n<FONT SIZE = 14>我～～我是森林裡的精靈。</FONT>
+say	[Chulho]\n<FONT SIZE = 14>There are many friends in the forest!</FONT>	[鐵虎]\n<FONT SIZE = 14>森林裡有好多朋友喔！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>Today, I'm playing in the forest waving branches, and other friends are flocking along the road.</FONT>	[鐵虎]\n<FONT SIZE = 14>今天我在森林裡揮著樹枝玩，其他朋友都成群結隊往路上跑。</FONT>
+say	[Chulho]\n<FONT SIZE = 14>I followed you because I thought something interesting happened and you were walking so excitedly.</FONT>	[鐵虎]\n<FONT SIZE = 14>我看你走得那麼興奮，以為發生了什麼好玩的事，就跟過來了。</FONT>
+say	[Chulho]\n<FONT SIZE = 14>Walking with everyone, it was quite fun because there were ^dd5555fruits and grains^000000. Things that were hard to see in the forest on the floor!</FONT>	[鐵虎]\n<FONT SIZE = 14>跟大家一起走很好玩，因為地上有^dd5555水果和穀物^000000，都是在森林裡很難看到的東西！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>Then I saw an unusually ripe fruit on the floor, so I looked away for a moment and everyone left.</FONT>	[鐵虎]\n<FONT SIZE = 14>後來我看到地上有一顆特別熟的水果，才轉頭一下，大家就都走掉了。</FONT>
+say	[Chulho]\n<FONT SIZE = 14>After everyone left, there were no delicious fruits left, but there were footprints everywhere. So... I followed them here.</FONT>	[鐵虎]\n<FONT SIZE = 14>大家走了以後，好吃的水果一顆也不剩，只剩下滿地的腳印。所以……我就跟著腳印來到這裡了。</FONT>
+say	[Chulho]\n<FONT SIZE = 14>How delicious was it to eat it without a trace?</FONT>	[鐵虎]\n<FONT SIZE = 14>到底是有多好吃，才會吃得一點都不剩啊？</FONT>
+say	[Chulho]\n<FONT SIZE = 17>Oh!!!</FONT>\n<FONT SIZE = 14>There's another great snake strawberry!!!</FONT>	[鐵虎]\n<FONT SIZE = 17>哇！！！</FONT>\n<FONT SIZE = 14>又有一顆好棒的蛇莓！！！</FONT>
+say	- I got information that there was something to eat on the way the wild animals passed by.\nLet's go back to firewood. -	- 得知野獸經過的路上有可以吃的東西。\n回去找張木柴吧。 -
+say	- The food seems to be piled up.\nLet's get closer and check. -	- 食物好像堆在那裡。\n靠近一點確認看看吧。 -
+say	- The food seems to be piled up.\nWho would do something like this in a place like this??? -	- 食物好像堆在那裡。\n是誰會在這種地方做這種事？？？ -
+say	[Chulho]\n<FONT SIZE = 14>Here it is!</FONT>\n<FONT SIZE = 14>It smells so bad here!</FONT>\n<FONT SIZE = 16>Churup...</FONT>	[鐵虎]\n<FONT SIZE = 14>就是這裡！</FONT>\n<FONT SIZE = 14>這裡好香喔！</FONT>\n<FONT SIZE = 16>吸溜……</FONT>
+say	[???]\n<FONT SIZE = 14>Cute!</FONT>\nYou punk!\nWhat if you covet someone else's in the village?	[？？？]\n<FONT SIZE = 14>可愛是可愛！</FONT>\n你這小鬼！\n怎麼可以覬覦村子裡別人的東西？
+say	[Chulho]\n<FONT SIZE = 14>I didn't want it!</FONT>\n<FONT SIZE = 14>I just drooled!</FONT>	[鐵虎]\n<FONT SIZE = 14>我才沒有想要！</FONT>\n<FONT SIZE = 14>我只是流口水而已！</FONT>
+say	[???]\nBesides, those are things you shouldn't eat!	[？？？]\n而且那些東西根本不能吃！
+say	[Chulho]\n<FONT SIZE = 18><B>Why?</B></FONT>	[鐵虎]\n<FONT SIZE = 18><B>為什麼？</B></FONT>
+say	[???]\nThese days, ^dd5555mountain animals who are sick after eating what they fell on the road^000000 keep coming to me, and it's all because of them.	[？？？]\n最近一直有^dd5555吃了路上掉的東西而生病的山中動物^000000跑來找我，全都是那些東西害的。
+say	[Chulho]\n<FONT SIZE = 14>Kisul is nice!</FONT>\n<FONT SIZE = 14>Are you worried about your stomachache?</FONT>	[鐵虎]\n<FONT SIZE = 14>奇術好善良！</FONT>\n<FONT SIZE = 14>你在擔心大家肚子痛嗎？</FONT>
+say	[Kisul]\nI came to scold those who sprayed strange things because it was <FONT SIZE = 14><B>annoying</B></FONT> to keep coming.	[奇術]\n我是因為牠們一直跑來，實在太<FONT SIZE = 14><B>煩</B></FONT>了，才來教訓那些亂撒怪東西的傢伙。
+say	[Chulho]\n...	[鐵虎]\n……
+say	[Chulho]\n<FONT SIZE = 18>Good boy!</FONT>	[鐵虎]\n<FONT SIZE = 18>真是好孩子！</FONT>
+say	[Kisul]\nShh!\nSeeing that you can hear the running sound, you must have finally discovered it.	[奇術]\n噓！\n聽得到跑步聲，看來他們終於發現了。
+say	[Chulho]\n<FONT SIZE = 10>What?</FONT>	[鐵虎]\n<FONT SIZE = 10>什麼？</FONT>
+say	[Kisul]\nI've been playing a little trick on you to see the faces of the old white guys who bothered me.\nStay still.	[奇術]\n為了看看那些來煩我的白臉老傢伙長什麼樣子，我稍微耍了點小把戲。\n別亂動。
+say	[???]\n<FONT SIZE = 16>Sir!</FONT>	[？？？]\n<FONT SIZE = 16>大人！</FONT>
+say	[???]\n<FONT SIZE = 16>Sir!!!</FONT>\n<FONT SIZE = 16>We're in trouble!!!</FONT>	[？？？]\n<FONT SIZE = 16>大人！！！</FONT>\n<FONT SIZE = 16>不好了！！！</FONT>
+say	[Admiral Lee Daegam]\nWhat's the matter?\nPlease explain quickly.	[李兆圖大人]\n怎麼回事？\n快說清楚。
+say	[Lee Daegam's Subordinate]\nI put it in the barn... The...the food is all gone!	[李大人的手下]\n放在穀倉裡的……食……食物全都不見了！
+say	[Admiral Lee Daegam]\n<FONT SIZE = 14>What!?</FONT>\nWhere did all the food go!	[李兆圖大人]\n<FONT SIZE = 14>什麼！？</FONT>\n食物都跑到哪去了！
+say	[Lee Daegam's Subordinate]\nThe barn door was locked well, I was in the yard the whole time and no one passed by.	[李大人的手下]\n穀倉的門鎖得好好的，我一直待在院子裡，也沒有人經過。
+say	[Admiral Lee Daegam]\nSo you're saying the food walked out on its own?!	[李兆圖大人]\n所以你是說，食物自己長腳走掉了？！
+say	[Admiral Lee Daegam]\nWell...\nFirst of all, call a person to investigate the barn quietly. Next, tell them to go to the kitchen and prepare a meal quickly because they need food for immediate use.	[李兆圖大人]\n唉……\n首先，找個人悄悄去調查穀倉。然後吩咐廚房趕快準備飯菜，馬上就要用到糧食。
+say	[Admiral Lee Daegam]\nThen go to the men's quarters and tell them to come to Kwang Saeng.	[李兆圖大人]\n接著去廂房，請光老師過來一趟。
+say	[Lee Daegam's Subordinate]\nYes, sir.	[李大人的手下]\n是，大人。
+say	[Admiral Lee Daegam]\nSigh~\nWhat a ghost!	[李兆圖大人]\n唉～\n真是見鬼了！
+say	[Admiral Lee Daegam]\n<FONT SIZE = 14>I don't know who it is, but I better not catch you stealing in my barn!!!</FONT>	[李兆圖大人]\n<FONT SIZE = 14>不管是誰，最好別讓我抓到你在我的穀倉偷東西！！！</FONT>
+say	[Kwang Saeng]\nLee Daegam, you're looking for me?	[光老師]\n李大人，您找我嗎？
+say	[Admiral Lee Daegam]\n<FONT SIZE = 16>Aaah~~!</FONT>\n<FONT SIZE = 16>Kwang Saeng!!!</FONT>\nHow did you get here so soon?!	[李兆圖大人]\n<FONT SIZE = 16>啊啊～～！</FONT>\n<FONT SIZE = 16>光老師！！！</FONT>\n您怎麼這麼快就到了？！
+say	[Kwang Saeng]\nI came quickly because you said you were looking for me in a hurry.	[光老師]\n聽說您急著找我，我就趕快過來了。
+say	[Admiral Lee Daegam]\nIt's not much, but there was a thief in the barn, and all the food disappeared.	[李兆圖大人]\n也不是什麼大事，只是穀倉遭了小偷，糧食全都不見了。
+say	[Kwang Saeng]\nOh no!	[光老師]\n哎呀！
+say	[Admiral Lee Daegam]\nThat's why we're trying to catch the criminals, but we need to make new food for the people right now...	[李兆圖大人]\n所以我們正在抓犯人，但現在得馬上幫大家準備新的糧食……
+say	[Kwang Saeng]\nAll right.\nI'll get you some medicines.	[光老師]\n好的。\n我去幫您準備些藥材。
+say	[Kwang Saeng]\nBy the way...\nI'm preparing medicine ^123456because^000000 Lee Daegam asked me to, but isn't the construction of the forest done by Lee Daegam himself?\nWhy don't you let me handle that?	[光老師]\n話說……\n我^123456是因為^000000李大人吩咐才準備藥材的，不過森林的工程不是李大人親自主導的嗎？\n要不要交給我來處理？
+say	[Admiral Lee Daegam]\nIt takes effort to buy good land for cheap.	[李兆圖大人]\n想用便宜的價錢買到好地，總得花點工夫。
+say	[Kwang Saeng]\nHaha.\nLee Daegam.	[光老師]\n哈哈。\n李大人真是的。
+say	[Kisul]\nOh, my~\nWhat was that.\nI wondered if there was a big reason, but it was a boring reason.	[奇術]\n哎呀～\n那是怎樣。\n還以為有什麼大不了的理由，原來這麼無聊。
+say	[Kisul]\nThen I'll go home since my interest has cooled down.	[奇術]\n沒興趣了，那我回家囉。
+say	[Chulho]\nOh!\nAre you not going to stop me?	[鐵虎]\n咦！\n你不阻止嗎？
+say	[Kisul]\nNo, well.\nHe's already in over his head, so wouldn't he take care of it?	[奇術]\n不了吧。\n他都已經惹上大麻煩了，自然會有人收拾他吧？
+say	[Kisul]\nIt's gonna be fun to watch.\nHehehe.	[奇術]\n等著看好戲吧。\n嘿嘿嘿。
+say	[Chulho]\n<FONT SIZE = 14>Gasp!</FONT>\n<FONT SIZE = 14>That's right!</FONT>\n<FONT SIZE = 14>I'm in trouble!</FONT>	[鐵虎]\n<FONT SIZE = 14>糟了！</FONT>\n<FONT SIZE = 14>對喔！</FONT>\n<FONT SIZE = 14>我慘了！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>Hyunrok will be in big trouble if he finds out that he gave strange medicine to his friends as well as digging through the forest to make something weird!!</FONT>	[鐵虎]\n<FONT SIZE = 14>要是玄鹿知道他們不但在森林裡亂挖、蓋奇怪的東西，還給朋友們吃了奇怪的藥，事情就大條了！！</FONT>
+say	[Chulho]\n<FONT SIZE = 16>Let's go!</FONT>\n<FONT SIZE = 16>Hurry up!!</FONT>	[鐵虎]\n<FONT SIZE = 16>走吧！</FONT>\n<FONT SIZE = 16>快點！！</FONT>
+say	- A suspicious ripple is visible. -	- 看得到可疑的波紋。 -
+say	[Chulho]\n<FONT SIZE = 14>Oh no!</FONT>\n<FONT SIZE = 14>What's this hideous atmosphere!</FONT>\n<FONT SIZE = 14>As expected, Hyunrok seems to have noticed!</FONT>	[鐵虎]\n<FONT SIZE = 14>糟糕！</FONT>\n<FONT SIZE = 14>這可怕的氣氛是怎麼回事！</FONT>\n<FONT SIZE = 14>果然，玄鹿好像已經發現了！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>What if we're in big trouble?</FONT>\n<FONT SIZE = 14>Let's hurry up, go in and stop Hyunrok.</FONT>	[鐵虎]\n<FONT SIZE = 14>要是出大事了怎麼辦？</FONT>\n<FONT SIZE = 14>我們快進去阻止玄鹿吧。</FONT>
+say	- A suspicious ripple appears where Chulho disappeared. -	- 鐵虎消失的地方出現了可疑的波紋。 -
+say	- The swaying looks unsettling.\nLet's wait a bit and then go in. -	- 晃動的樣子讓人很不安。\n稍等一下再進去吧。 -
+say	[Chulho]\nPlease use all your skill points before proceeding.	[鐵虎]\n請先把技能點數全部用完再繼續。
+say	[Chulho]\n<FONT SIZE = 14>I've been waiting!</FONT>\n<FONT SIZE = 14>It's hard to come to the Deep Forest now, but come to think of it, I just have to come out to play!</FONT>\n<FONT SIZE = 14>Although Hyunrok won't come out!</FONT>	[鐵虎]\n<FONT SIZE = 14>我等你好久了！</FONT>\n<FONT SIZE = 14>現在要進深林很難，不過仔細想想，我出來玩就好啦！</FONT>\n<FONT SIZE = 14>雖然玄鹿不會出來就是了！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>Oh, and this is a letter from Hyunrok!</FONT>\n<FONT SIZE = 14>Go ahead and read it!</FONT>	[鐵虎]\n<FONT SIZE = 14>對了，這是玄鹿給你的信！</FONT>\n<FONT SIZE = 14>快打開來看看！</FONT>
+menu	Read the letter.	閱讀信件。
+say	[Hyunrok's Letter]\nDear {*}.	[玄鹿的信]\n致{*}。
+say	[Hyunrok's Letter]\nIt's a relationship just by touching your clothes...\nThe reason you entered this forest and the reason we met must be all fate that the heavens decided.	[玄鹿的信]\n衣袖相觸也是緣分……\n你走進這座森林、我們得以相遇，想必都是上天註定的緣分。
+say	[Hyunrok's Letter]\nI will never forget the grace that helped us in danger even though we did not see the relationship properly and were disrespectful in the immediate event.	[玄鹿的信]\n當時我們沒能好好看清這段緣分，倉促之間多有失禮，你卻仍在危難中出手相助，這份恩情我永遠不會忘記。
+say	[Hyunrok's Letter]\nAs Chulho said, I wanted to at least hold a feast to repay you, but staying in this Deep Forest for a long time is dangerous to those outside the forest, so I feel heavy to send them back in a hurry without even telling them a proper goodbye.	[玄鹿的信]\n我本想如鐵虎所說，至少辦一場宴席報答你，但森林外的人在這片深林待太久會有危險，只好連一聲像樣的道別都沒說，就匆匆送你回去，心裡實在過意不去。
+say	[Hyunrok's Letter]\nI'm sure you'll understand because I did it for you.	[玄鹿的信]\n我這麼做是為了你好，相信你能明白。
+say	[Hyunrok's Letter]\nAnd it's not a small reward for your help, but it's engraved in our souls so that we can call out our strength whenever we need help.	[玄鹿的信]\n作為你相助的回禮，或許微不足道，但我們已將力量銘刻在你的靈魂中，讓你在需要幫助時，隨時都能喚出我們的力量。
+say	[Hyunrok's Letter]\nThen, let's look forward to seeing each other again...	[玄鹿的信]\n那麼，期待我們再次相見……
+say	[Chulho]\n<FONT SIZE = 14>Have you finished reading the letter?</FONT>\n<FONT SIZE = 14>What did it say?</FONT>	[鐵虎]\n<FONT SIZE = 14>信看完了嗎？</FONT>\n<FONT SIZE = 14>上面寫了什麼？</FONT>
+menu	Show the letter.	給他看信。
+say	[Chulho]\n<FONT SIZE = 14>Hyunrok always says things that are hard to understand!</FONT>\n<FONT SIZE = 14>And take this, too!</FONT>\n<FONT SIZE = 14>I saved it because it was a fun item, but I'll give it to you!</FONT>	[鐵虎]\n<FONT SIZE = 14>玄鹿老是說些很難懂的話！</FONT>\n<FONT SIZE = 14>還有這個也給你！</FONT>\n<FONT SIZE = 14>這是我覺得好玩才留著的東西，送給你！</FONT>
+say	[Chulho]\n<FONT SIZE = 14>See you again</FONT>\n<FONT SIZE = 14>I was just out playing.</FONT>	[鐵虎]\n<FONT SIZE = 14>下次見</FONT>\n<FONT SIZE = 14>我只是出來玩一下而已。</FONT>
+say	[Chulho]\n<FONT SIZE = 14>There's so much fun outside the forest!</FONT>\n<FONT SIZE = 14>Of course the forest is fun too!</FONT>	[鐵虎]\n<FONT SIZE = 14>森林外面好多好玩的東西！</FONT>\n<FONT SIZE = 14>當然森林裡也很好玩！</FONT>

@@ -1,0 +1,4 @@
+// Conformance rathena only (compose.conformance.yml): every connection comes from the docker gateway, and the
+// G6 reference run (tools/gate/g6_rathena.py) opens hundreds of them at once. rathena's DDoS protection
+// (conf/packet_athena.conf ddos_count 5 per 3000 ms) would refuse them; "allow" accepts a range even if flagged.
+allow: all

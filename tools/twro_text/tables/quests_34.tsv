@@ -1,0 +1,901 @@
+# source: rathena/npc/quests/the_sign_quest.txt
+say	^3355FFNext^000000	^3355FF繼續^000000
+say	^3355FFClose^000000	^3355FF關閉^000000
+say	[Metz]	[梅茲]
+say	Although you need everlasting patience in an archaeological excavation, the feeling you get when you find something makes\nall those long hours of study and research worth it.	考古挖掘需要無止盡的耐心，\n可是一旦有所發現，\n那漫長的研究與調查就全都值得了。
+say	Hm...?\nCan I help you?	嗯……？\n有什麼事嗎？
+menu	I've been following these signs and...	我是跟著這些標示來的……
+menu	I was just passing by...	我只是路過……
+say	[Metz]\nGreat...!\nWelcome to my\nhumble lodgings.\nHmm, let me see...	[梅茲]\n太好了……！\n歡迎來到我簡陋的住處。\n嗯，我看看……
+say	[Metz]\nUh, it pains me to say this, but I don't think you qualified to help me out. Once you gain enough experience though, I'll be happy to have you on board~	[梅茲]\n呃，雖然很不想這麼說，但我覺得你還沒有資格幫我的忙。\n等你累積了足夠的經驗，我很樂意讓你加入～
+say	[Metz]\nHey, I think you might\nbe well suited for the job!\nBut do you think you could come back later? I've got my hands full with some other business.	[梅茲]\n嘿，我覺得你很適合這份工作！\n不過你能晚點再來嗎？\n我現在正忙著處理別的事。
+say	[Metz]\nOh right, would you tell\nme your name? {*}?\nOkay then, I'll remember that.\nTalk to you later, alright?	[梅茲]\n對了，能告訴我你的名字嗎？\n{*}？\n好，我記住了。\n晚點再聊吧？
+say	[Metz]\nOh really?\nI see, I thought you\nwere an applicant for\nthe position I'm offering\nto brave adventurers.	[梅茲]\n喔，是嗎？\n我還以為你是來應徵\n我要給勇敢冒險家的那份工作呢。
+say	I'm sorry I made you wait,\nbut I had some research to finish and it took longer than I expected. Now, before I tell you more about the job, I want to test your competency.	抱歉讓你久等了，\n我有些研究要完成，結果花的時間比預期還久。\n在告訴你工作內容之前，我想先測試一下你的能力。
+say	[Metz]\nThe job I'm offering is\npretty risky and not just\nanybody can handle it.\nYou'll actually go through\na series of tests conducted\nby my trusted friends.	[梅茲]\n我要委託的工作相當危險，\n不是誰都能勝任的。\n你得先通過我信任的朋友們\n所主持的一連串考驗。
+say	[Metz]\nNow, the first person\nyou must visit is ^FF0000Arian^000000\nin Morocc. Please speak\nto him and he'll give you\nall the details about his\nexamination... I hope.	[梅茲]\n首先，你要去找夢羅克的^FF0000阿利安^000000。\n跟他談談，他會把考驗的細節\n全部告訴你……我希望啦。
+say	[Metz]\nOnce you're finished with\nthe test, Arian will tell you\nwhat to do next. Afterwards,\ncome back to me so that we\ncan finally talk business.	[梅茲]\n通過考驗之後，\n阿利安會告訴你下一步該怎麼做。\n之後再回來找我，\n我們就能好好談正事了。
+say	[Metz]\nAh, almost forgot.\nArian won't talk to anybody\nunless he knows them or\nreceives a message from me.\nSo if he's snubbed you in the past, just understand that's his way.	[梅茲]\n啊，差點忘了。\n阿利安除了熟人或是收到我的口信之外，\n誰都不理。\n所以如果他以前對你很冷淡，\n請諒解，他就是那樣的人。
+say	Hm...?\nShouldn't you leave\nfor Morocc to see Arian?\nYou better hurry in case\nsomebody else applies\nfor this little job.	嗯……？\n你不是該去夢羅克找阿利安了嗎？\n最好快一點，\n免得這份工作被別人搶先應徵了。
+say	I don't know if you realize\nit, but I'm offering a golden\nopportunity for the adventurer\nwho works for me. So don't\nhesitate to see Arian.	不知道你有沒有發現，\n替我工作的冒險家可是能得到千載難逢的機會。\n所以別猶豫了，快去找阿利安吧。
+say	[Metz]\nAnd just so you know,\nit's not a good idea to\njudge Arian by his looks.\nHe's more than meets\nthe eye, you know.	[梅茲]\n順帶一提，\n最好別用外表來判斷阿利安。\n他可不像表面上看起來那麼簡單。
+say	I'm impressed that\nyou managed to get\nArian's approval! Oh,\nand how's Daewoon?\nHe's a character, isn't he?	真佩服你能得到阿利安的認可！\n喔，大運還好嗎？\n他是個怪人吧？
+say	I'm not surprised\nthat Daewoon likes\nyou. Ah, but Jore is\nalways busy. Still, if you\nknow his schedule, you\nshould be alright.	大運會喜歡你，我一點也不意外。\n啊，不過約洛寧總是很忙。\n不過只要掌握他的行程，\n應該就沒問題了。
+say	Jesqurienne is\na brilliant woman.\nAlthough I worry a\nlittle bit about her\noverconfidence, she's\na good friend of mine.	吉斯克莉茵是個很聰明的女人。\n雖然我有點擔心她太過自信，\n但她是我的好朋友。
+say	Dearles...?\nAh yes, he's one\nof my shadier friends.\nHe's difficult to find\nand he's only truly kind\nto a select few, so...	迪爾勒斯……？\n啊，對，他是我朋友裡比較見不得光的一個。\n他很難找，\n而且只對少數人真心友善，所以……
+say	[Metz]\nIt certainly doesn't\nhelp that he's hopelessly\naddicted to gambling...	[梅茲]\n更糟的是，\n他還無可救藥地沉迷賭博……
+say	Ah, Bakerlan~\nI've heard that he's\nbeen quite busy lately.\nBut that's how all big\nbusinessmen are, I suppose.	啊，貝克蘭～\n聽說他最近相當忙碌。\n不過大商人大概都是這樣吧。
+say	Congratulations~\nYou managed to pass\nall of the tests! You seem\nto be the perfect person\nto carry out this special\nassignment!	恭喜～\n你通過了所有的考驗！\n看來你就是執行這項特別任務\n最合適的人選！
+say	[Metz]\nBy now, you must have\nsix Sobbing Starlight pieces.\nI'm sure that you want to know\nmore about these fragments.	[梅茲]\n現在你手上應該有\n6 塊星淚石的碎片。\n我想你一定很想多了解這些碎片吧。
+say	[Metz]\nI remember last summer,\nI found the wholly formed\nSobbing Starlight north\nof Mount Mjolnir during\none of my expeditions...	[梅茲]\n我記得去年夏天，\n我在某次探險中，\n於妙勒尼山脈北邊\n找到了一顆完整的星淚石……
+say	[Metz]\nAlthough it was in perfect\nshape, once it was exposed\nto the air, it began to crack\nand shattered into the pieces\nyou now hold in your hand.	[梅茲]\n雖然它的外形完好無缺，\n但一接觸到空氣就開始龜裂，\n最後碎成了你現在手上的這些碎片。
+say	[Metz]\nNow, an ordinary artisan\ncan't put the Sobbing Starlight\nback together. This mysterious stone has some strange properties. But it's imperative for me to get this stone reassembled.	[梅茲]\n一般的工匠沒辦法把星淚石拼回原狀。\n這塊神祕的石頭有些奇特的性質。\n可是我無論如何都得把它復原。
+say	[Metz]\nOnce restored, a strange\npattern can be seen within\nthe Sobbing Starlight. I guess\nthat the pattern is a message\nwritten in an ancient language.	[梅茲]\n復原之後，\n星淚石裡面會浮現奇特的紋路。\n我猜那些紋路是用古代語言寫成的訊息。
+say	[Metz]\nWould you let me borrow\nthe pieces for a second?\nI'll show you something\nquite interesting...	[梅茲]\n能把碎片借我一下嗎？\n我讓你看個很有趣的東西……
+say	^3355FFOnce you hand the pieces\nof the Sobbing Starlight to\nMetz, he pulls out a seventh\npiece. Once gathered, they\nbegin to emit a strange light.^000000	^3355FF你把星淚石的碎片交給梅茲後，\n他拿出了第 7 塊碎片。\n碎片聚在一起，\n開始發出奇異的光芒。^000000
+say	[Metz]\nSince the pieces still\nrespond to each other,\nI believe that it's possible\nfor the Sobbing Starlight\nto be restored to its\noriginal form.	[梅茲]\n既然這些碎片之間還會互相感應，\n我相信星淚石\n是有可能恢復原狀的。
+say	[Metz]\nWe're still seeking\nan artisan of great\nskill for this task. Once\nknow right away. For now,\nplease hold on to these pieces.	[梅茲]\n我們還在尋找手藝高超的工匠來處理這件事。\n一有消息我會馬上通知你。\n這些碎片就先請你保管吧。
+say	Ah, you've come\njust in the nick of time!\nI just found someone who\nmay be capable of restoring\nthe Sobbing Starlight.	啊，你來得正是時候！\n我剛找到一個\n或許能修復星淚石的人。
+say	[Metz]\nHis name is\n^FF0000Engel Howard^000000,\na legendary Blacksmith\nin Midgard. I don't\nknow where he is, but maybe\nhis family in Geffen may know.	[梅茲]\n他叫做^FF0000恩格爾．哈沃德^000000，\n是米德加爾特的傳奇鐵匠。\n我不知道他人在哪裡，\n不過他在吉芬的家人或許知道。
+say	[Metz]\nUnfortunately, that's all\nthe information that I have\nto give you for now. You'll\nhave to investigate this lead\non your own, {*}.	[梅茲]\n很遺憾，我目前能給你的消息就只有這些了。\n{*}，接下來的線索就得靠你自己去追查了。
+say	Although I've made\nsome progress, I still\nhaven't found an artisan\ncapable of restoring the\nSobbing Starlight. Please\ngive me a little more time.	雖然有些進展，\n但我還是沒找到能修復星淚石的工匠。\n請再給我一點時間。
+say	Keep up the good work.\nI'm sorry that I don't have\nhave much information for\nyou to follow, but someone\nwith your abilities should\nbe able to find a way.	繼續加油。\n很抱歉我沒有太多線索能給你，\n不過以你的能力，\n應該找得到辦法。
+say	[Metz]\nWhile you work things\nout with Engel Howard\nand his family in Geffen,\nI'll continue my research\non the Sobbing Starlight.	[梅茲]\n你去跟恩格爾．哈沃德\n和他在吉芬的家人交涉的時候，\n我會繼續研究星淚石。
+say	Amazing...! You've\nmanaged to restore\nthe Sobbing Starlight!\nNow, I recently learned that\nthis stone can lead you to\nan ancient place...	太驚人了……！\n你竟然修復了星淚石！\n我最近得知，\n這塊石頭能引領人前往某個古老的地方……
+say	[Metz]\nThat's why we need to\nknow what the message in\nthe Sobbing Starlight means.\nFirst, we need a Wizard that\nis skilled in unlocking the\nmessages stored in gems...	[梅茲]\n所以我們必須弄清楚\n星淚石裡的訊息是什麼意思。\n首先，我們需要一位\n擅長解讀寶石內訊息的巫師……
+say	[Metz]\nHmm. It would probably\nbe best to visit the Wizards\non the top floor of the Geffen\nTower. There's someone I know\nthere who might just be up for\nthis task...	[梅茲]\n嗯，最好是去拜訪\n吉芬中央塔頂樓的巫師們。\n那裡有個我認識的人，\n說不定願意接下這件事……
+say	Now that the\nSobbing Starlight\nis restored, we need\nto find someone who can\nbreak the seal on the\ngem's message...	既然星淚石已經修復了，\n我們得找個能解開\n寶石訊息封印的人……
+say	[Metz]\nFor now, please visit\nthe Wizards at the top\nfloor of the Geffen Tower.\nI know that one of them is\ncapable of getting the gem's\ntext on to paper...	[梅茲]\n現在請先去拜訪\n吉芬中央塔頂樓的巫師們。\n我知道其中有一位\n能把寶石裡的文字抄寫到紙上……
+say	The Wizard we're looking\nfor isn't in Geffen? Hm, at least we know he's near Comodo. Now,\nwhile you investigate that lead, I'll continue to gather more\ninformation on this gem...	我們要找的巫師不在吉芬？\n嗯，至少知道他在克魔島附近。\n你去追查這條線索的時候，\n我會繼續蒐集這顆寶石的情報……
+say	Great...!\nYou were able to get the\ntext in the gem printed on a\nRecord of Ancient Language?	太好了……！\n你把寶石裡的文字\n印到古代語言的文書上了？
+say	[Metz]\nJust as I thought.\nThis language isn't\none I recognize. It's\nprobably ^333333too^000000 ancient.	[梅茲]\n果然不出我所料。\n這種語言我看不懂，\n大概是^333333太^000000古老了。
+say	[Metz]\nFortunately, I know\none person who may\nbe able to translate this.\nIf he's not able to do it...\nWe'll have to give up.	[梅茲]\n幸好我認識一個人，\n他或許能翻譯這段文字。\n如果連他都沒辦法……\n那我們只好放棄了。
+say	[Metz]\nBring this Record\nof Ancient Language\nto a man named Frank.\nI hope he'll be able to\nunderstand what it says...	[梅茲]\n請把這份古代語言的文書\n帶去給一位叫法蘭克的人。\n希望他看得懂上面寫了什麼……
+menu	Who is Frank?	法蘭克是誰？
+say	[Metz]\nFrank Franklin has lived\nin seclusion and only a few\npeople are aware of his skill.\nBut I can assure you that his\nknowledge of ancient languages\nis unrivaled by any mortal.	[梅茲]\n法蘭克．富蘭克林一直過著隱居生活，\n知道他本事的人沒幾個。\n但我敢保證，\n他對古代語言的知識無人能及。
+say	[Metz]\nI suppose his interest\nin history is what drives\nhim in work. Still, I've\nheard that he doesn't like\nmeeting people. I hope you\ncan convince him to help us...	[梅茲]\n我想是他對歷史的熱愛\n推動著他的研究。\n不過聽說他不喜歡跟人見面。\n希望你能說服他幫我們……
+say	[Metz]\nIt's said that\nFrank Franklin lives\non the Alberta Sunken Ship\nwhere he devotes his time\nto his research. He may not\nalways be home though...	[梅茲]\n據說法蘭克．富蘭克林\n住在艾爾貝塔的沉船上，\n專心埋首研究。\n不過他不見得一直都在家……
+say	[Metz]\nGood luck, then.\nI hope that you can\nfind a way to get Frank\nFranklin to help us...	[梅茲]\n那就祝你好運了。\n希望你能想辦法\n讓法蘭克．富蘭克林幫我們……
+say	Frank Franklin has lived\nin seclusion and only a few\npeople are aware of his skill.\nBut I can assure you that his\nknowledge of ancient languages\nis unrivaled by any mortal.	法蘭克．富蘭克林一直過著隱居生活，\n知道他本事的人沒幾個。\n但我敢保證，\n他對古代語言的知識無人能及。
+say	So far, I've learned\nfrom my research that\nthe gem's message has\ndetails about a certain\nlocation and an item that\nserves as some kind of key...	根據我目前的研究，\n寶石裡的訊息記載著\n某個地點，以及一件類似鑰匙的物品……
+say	[Metz]\nWhile I investigate,\nplease try to have Frank\nFranklin translate the\nmessage in the Record of\nAncient Language. Keep up\nthe good work, {*}.	[梅茲]\n我調查的同時，\n請你設法讓法蘭克．富蘭克林\n翻譯古代語言的文書裡的訊息。\n{*}，繼續加油。
+say	I get it now!\nThe 'skyscraper'\nin this text refers to\nthe Geffen Tower!\nAlright, let's see...	我懂了！\n這段文字裡的「摩天高塔」\n指的就是吉芬中央塔！\n好，我看看……
+say	[Metz]\nHmm...\n''The town where the\nrejected are left behind.''\nWhat does that mean\nand where could it be...?	[梅茲]\n嗯……\n「被遺棄之人所留下的城鎮。」\n這是什麼意思？\n會是在哪裡呢……？
+say	I'm sure the town\nwhere the rejected\nlive means something,\nbut I'm unable to figure\nout the answer to this\nlittle riddle...	我確定「被遺棄之人居住的城鎮」\n一定有什麼含意，\n可是我就是解不開這個小謎題……
+say	Angrboda...?!\nAccording to legend,\nher soul was split into\npieces and placed behind\nseals created by the gods!	安格爾伯達……？！\n根據傳說，\n她的靈魂被分成好幾塊，\n封印在眾神設下的封印之後！
+say	[Metz]\nYou'll need a stout,\nheavy or really sharp\nweapon. Of course, I'm\ntold that such weapons\nare truly rare...	[梅茲]\n你需要一把堅固、沉重\n或是非常銳利的武器。\n當然，聽說那種武器\n真的非常稀有……
+say	[Metz]\nSupposedly, normal\nBlacksmiths can't even\nforge those kinds of rare\nweapons. But if you manage\nto get one, you might have a\nchance of breaking the seals.	[梅茲]\n據說一般的鐵匠\n根本打造不出那種稀有武器。\n不過要是你能弄到一把，\n或許就有機會打破封印。
+say	[Metz]\nOf course, I'm worried\nthat may be violating the\nwill of the gods by releasing\nAngrboda, but we've already\ngone this far...	[梅茲]\n當然，我也擔心\n解放安格爾伯達會違背眾神的旨意，\n可是我們都已經走到這一步了……
+say	I think you're\nalmost there. All\nof our efforts will\nsoon come to fruition!	我想你就快成功了。\n我們的努力很快就會開花結果！
+say	This is it...!\nYou've brought me,\n'The Sign!' I've finally\nproven its existence!\nPlease let me handle\nthis and come back later~	就是這個……！\n你帶來了「標示」！\n我終於證明它確實存在了！\n請交給我處理，晚點再來吧～
+say	Fascinating...\nThis was made with\na material outside of\nMidgard! See this\nblue lens? That must be\nits incredible power source!	太神奇了……\n這是用米德加爾特以外的材料做成的！\n看到這片藍色的鏡片了嗎？\n那一定就是它驚人力量的來源！
+say	[Metz]\nI've found that the runes\naround the lens control some\nkind of seals placed at the Geffen Tower and Geffen Fountain. But with this in your hands, the seals should be broken...	[梅茲]\n我發現鏡片周圍的符文\n控制著吉芬中央塔與吉芬噴水池的某種封印。\n不過只要有這個在你手上，\n封印應該就會被打破……
+say	[Metz]\nI... I think\nyou can even use this\nto enter Valhalla. There\nmay be even other applications\nusing the power of this item...	[梅茲]\n我……我想你甚至能用它\n進入英靈殿。\n說不定這件物品的力量\n還有其他用途……
+say	[Metz]\nI can only think of\none person who can\nhandle working with\nthis: Engel Howard,\nMidgard's best\nBlacksmith.	[梅茲]\n我只想得到一個人\n能處理這件東西：\n米德加爾特最好的鐵匠，\n恩格爾．哈沃德。
+say	I'm sorry, but I'm\nstill examining the\nartifact you've lent to\nme. Would you please\ngive me some more time?	抱歉，\n你借我的古物我還在檢查。\n能再給我一點時間嗎？
+say	Have you visited\nEngel Howard yet?\nHe's the only one\nwho can unlock the\nSign's power for you...	你去找過恩格爾．哈沃德了嗎？\n只有他能替你解放「標示」的力量……
+say	Ah, you're finally\nhere. I've been waiting\nto speak with you. First,\nlet me thank you again\nfor all of your help.	啊，你終於來了。\n我一直在等你。\n首先，讓我再次謝謝你的幫忙。
+say	[Metz]\nThanks to you, my wish\nof proving the existence\nof the Sign has finally been\nfulfilled. Its power is now\nyours to do as you wish.	[梅茲]\n多虧了你，\n我證明「標示」存在的心願終於實現了。\n現在它的力量是你的了，\n隨你怎麼運用。
+say	[Metz]\nYou may have had your doubts,\nbut I'm happy enough to confirm that the Sign really exists. Thanks again, and I hope you stop by and chat from time to time.	[梅茲]\n你或許曾經懷疑過，\n但我很高興能證實「標示」真的存在。\n再次謝謝你，\n希望你有空常來聊聊。
+say	Have you visited\nEngel Howard yet?\nHe's the only one\nwho can unlock the\nthe Sign's power for you...	你去找過恩格爾．哈沃德了嗎？\n只有他能替你解放「標示」的力量……
+say	You failed?\nIt's disappointing,\nbut I know that you\ndid your best. Let\nme thank you for\nall your work.	你失敗了？\n雖然很遺憾，\n但我知道你已經盡力了。\n謝謝你付出的一切。
+say	[Metz]\nAlthough I need to\ntake back the Sobbing\nStarlight, I hope you\naccept this as a token\nof my gratitude. Good luck\non your travels, adventurer.	[梅茲]\n雖然我得收回星淚石，\n但希望你收下這個，\n當作我的一點謝意。\n冒險家，祝你旅途順利。
+say	^3355FFWait a second! Right now,\nyou have too many items in your inventory. Please come back after you've freed up more inventory space.^000000	^3355FF等一下！\n你身上的道具太多了。\n請先空出一些道具欄位再來。^000000
+say	I'm sorry...\nBut I'm taking\nback the Sobbing\nStarlight from you.\nApparently, you weren't\nworthy of the task...	很抱歉……\n但我要收回你手上的星淚石。\n看來你並不適合這項任務……
+say	[Metz]\n......\nFarewell.	[梅茲]\n……\n再見了。
+say	I guess I can't\nreally blame you\nsince I didn't provide\nyou with that much help...	我想我也不能怪你，\n畢竟我沒給你多少幫助……
+say	Thank you so much\nfor helping me make\nmy dream come true.\ncan work on another\nproject together.	非常謝謝你幫我實現夢想。\n希望以後我們\n還能一起進行別的計畫。
+say	[Metz]\nWell then...\nGood luck on\nyour journeys,\nbrave {*}.	[梅茲]\n那麼……\n勇敢的{*}，\n祝你旅途順利。
+say	[Vandez]	[范德茲]
+say	Welcome to the\nBrayde Estate. How\nmay I be of service?	歡迎來到布雷德宅邸。\n有什麼能為您效勞的嗎？
+menu	I'm here to see Metz.	我是來找梅茲的。
+menu	Gimmie your cash!	把錢交出來！
+say	[Vandez]\nIf you do not have\nany business to conduct\nwith Master Metz, please\nleave immediately.	[范德茲]\n如果您找梅茲少爺沒有正事，\n請立刻離開。
+say	[Vandez]\nVery good, {*}\nPlease wait a moment\nwhile I consult with\nthe master in his study.	[范德茲]\n好的，{*}。\n請稍候，\n我去書房請示少爺。
+say	[Vandez]\nMy apologies,\nbut I insist that\nyou leave the premises\n^FF0000immediately^000000.	[范德茲]\n非常抱歉，\n但我堅持請您\n^FF0000立刻^000000離開本宅。
+say	Ah, Master {*}.\nWelcome. How may I be\nof service today?	啊，{*}閣下。\n歡迎您。\n今天有什麼能為您效勞的嗎？
+menu	Who is Arian?	阿利安是誰？
+menu	What is Metz doing?	梅茲在做什麼？
+menu	How is Elle?	艾樂還好嗎？
+say	[Vandez]\nAh yes, Arian.\nI consider him to be\na man of few words. The\nwords he does choose to\nuse are rather harsh and\nbrutish, you might say.	[范德茲]\n啊，阿利安先生。\n我認為他是個沉默寡言的人。\n他說出口的話，\n可以說是相當粗魯又難聽。
+say	[Vandez]\nAlthough I've served\nthe Brayde family for years,\nI'm unfamiliar with Master\nMetz's work. My apologies, but\nI simply cannot even begin to fathom his research...	[范德茲]\n雖然我服侍布雷德家多年，\n但對梅茲少爺的工作並不熟悉。\n很抱歉，少爺的研究\n我實在是一點也摸不著頭緒……
+say	[Vandez]\nAh, Mistress Elle\nhas been working here\nsince she was a very young\ngirl. She is almost like\na granddaughter to me.\nHa ha-^333333*Ahem*^000000	[范德茲]\n啊，艾樂小姐\n從很小的時候就在這裡工作了。\n她對我來說幾乎就像孫女一樣。\n哈哈──^333333咳咳^000000
+say	I recall that\nMaster Arian visited\nthe master a while ago.\nThey spent all night\ndiscussing something\nrelated to the master's work.	我記得阿利安先生\n不久前來拜訪過少爺。\n他們整晚都在討論\n跟少爺工作有關的事。
+say	[Vandez]\nGoodness, it sounded\ndreadfully serious. The\nterm, 'ancient power' is\nusually not mentioned\nquite often in conversation.	[范德茲]\n天啊，聽起來可嚴肅了。\n「古代力量」這種字眼，\n平常聊天可不常聽到。
+say	Sometimes I worry\nabout Mistress Elle.\nShe's one of the most\nbeautiful girls in Prontera,\nbut does not have a boyfriend.	有時候我很擔心艾樂小姐。\n她是普隆德拉數一數二的美女，\n卻沒有男朋友。
+say	[Vandez]\nMany men have given her\na great deal of attention, but\nshe always manages to reject\nevery single suitor...	[范德茲]\n有很多男士對她獻殷勤，\n但她總是把每個追求者都拒絕了……
+say	Many travellers have\nbegun to visit the master\nlastly. Apparently, they've\nbeen led here by the sign\nboards we've posted.	最近有許多旅人來拜訪少爺。\n看來他們都是循著\n我們立的告示牌找來的。
+say	[Vandez]\nTake heed and\ndo not let anyone\nelse take the opportunity\nthe master has presented\naway from you.	[范德茲]\n請多加留意，\n別讓其他人搶走\n少爺給您的這個機會。
+say	It's most curious,\nbut Elle seems to\nconsider that unrefined\nJesqurienne as her rival.\nWomen are truly difficult\nfor me to understand...	說來奇怪，\n艾樂似乎把那個沒教養的吉斯克莉茵\n當成了對手。\n女人的心思我實在很難懂……
+say	Avarice knows no bounds.\nThe pastime of gambling\nseems to best represent\nmankind's greed.	貪婪永無止境。\n賭博這種消遣，\n最能代表人類的貪念。
+say	[Vandez]\nWinning or losing, some\ngamblers always seem to find\nsome reason to continue when\nit's smarter to stop. Then again, the mind usually doesn't take precedence over the heart...	[范德茲]\n不論輸贏，有些賭徒總能找到理由繼續下去，\n明明停手才是聰明的做法。\n話說回來，理智通常也敵不過內心……
+say	Bakerlan is a young,\nbrilliant man. Although\nhe inherited his company,\nit takes talent to continue\nhis father's successes.	貝克蘭是個年輕又聰明的人。\n雖然公司是繼承來的，\n但要延續父親的成就，\n還是得靠真本事。
+say	[Vandez]\nIt's amazing that Bakerlan\nis also managing to expand\nhis business even further.\nOf course, Master Metz has\nhad a role in Bakerlan's\nsuccess...	[范德茲]\n了不起的是，貝克蘭\n還能把事業擴展得更大。\n當然，梅茲少爺在貝克蘭的成功裡\n也出了一份力……
+say	Oh, congratulations~\nYou finally passed all\nof the tests. I know they\nmust have been incredibly\ntaxing and challenging.	喔，恭喜您～\n您終於通過所有的考驗了。\n我知道那些考驗\n一定非常累人又艱難。
+say	[Vandez]\nMaster Metz has informed\nme that he wishes for you\nto restore find someone\nto restore the Sobbing\nStarlight. I wish you luck\nin that endeavor.	[范德茲]\n梅茲少爺告訴我，\n他希望您去找人修復星淚石。\n祝您順利完成。
+say	Although humans make\nmistakes, there are those\ntimes when failing cannot\nbe an option.	人難免會犯錯，\n但有些時候，\n失敗是不被允許的。
+say	[Vandez]\nThere will always\nbe situations where\nyou won't be getting\nany second chances.\nAnyways remember that.	[范德茲]\n總會有些情況，\n是不會給您第二次機會的。\n總之，請記住這一點。
+say	There will always\nbe situations where\nyou won't be getting\nany second chances.\nAnyways remember that.	總會有些情況，\n是不會給您第二次機會的。\n總之，請記住這一點。
+say	[Elle]	[艾樂]
+say	Wh-what are you\ndoing in Master Metz's\nroom? Please leave\nimmediately!	你、你在梅茲少爺的房間裡做什麼？\n請立刻出去！
+say	Oh...?\n{*}?\nIs there anything that\nI can help you with?	喔……？\n{*}？\n有什麼需要我幫忙的嗎？
+menu	You wanna have coffee sometime?	要不要找個時間一起喝咖啡？
+menu	Tell me about Metz.	跟我說說梅茲的事。
+say	[Elle]\n...?\n*Blush~*\nOh~ A-are you\nasking me out\non a date?	[艾樂]\n……？\n＊臉紅～＊\n喔～你、你是在\n約我出去嗎？
+say	[Elle]\nWeeeell~\nDo I have the time\nto go out with you or\nnot? Hm, maybe if\nyou're really nice\nto me, , {*}.	[艾樂]\n這～個嘛～\n我到底有沒有空跟你出去呢？\n嗯，如果你對我很好的話，\n說不定喔，{*}。
+say	[Elle]\nUmm....\nI don't know\nwhat to say?	[艾樂]\n嗯……\n我不知道該說什麼耶？
+say	[Elle]\nHe's my employer and\nI have an opinion of him,\nbut if I told you, it might\nlook unprofessional. But\nif you have time later, I just\nmight tell you. Ho ho~	[艾樂]\n他是我的雇主，我對他當然有些看法，\n可是說出來好像不太專業。\n不過如果你之後有空，\n說不定我會告訴你喔。呵呵～
+menu	You have nice skin, Miss Elle.	艾樂小姐，妳的皮膚真好。
+say	[Elle]\nEh...?\nWhy, thank you!\nMaybe it's because\nI don't go out too\noften. You have nice\nI don't go out too, {*}~	[艾樂]\n欸……？\n哎呀，謝謝你！\n大概是因為我不常出門吧。\n{*}，你的皮膚也很好呢～
+say	[Elle]\nHe's my employer and\nI have an opinion of him,\nbut if I told you, it might\nlook unprofessional. But\nif you have time later, I just\nmight tell you.	[艾樂]\n他是我的雇主，我對他當然有些看法，\n可是說出來好像不太專業。\n不過如果你之後有空，\n說不定我會告訴你喔。
+say	I'm not so busy\nnowadays, but I was\nworking hard for a while\nso my body aches. Oh, what\nam I saying? Please ignore\nthat--! Ho ho ho~	我最近沒那麼忙了，\n不過之前一直拚命工作，\n全身痠痛。\n喔，我在說什麼啊？\n請當作沒聽到──！呵呵呵～
+say	Guys never understand\nwhat a girl really wants!\nThey're always too afraid\nof showing their interest~	男生永遠不懂女生真正想要什麼！\n他們總是不敢表現出自己的心意～
+say	[Elle]\nWell, even when they\ndo ask me on dates, I never\naccept their proposals that\neasily. Hmph, there's not\ntoo many boys I like out\nthere, anyway.	[艾樂]\n嗯，就算他們約我出去，\n我也從來不會輕易答應。\n哼，反正外面也沒幾個\n我喜歡的男生。
+say	^333333*Phew....*^000000\nI'm so tired, even\nthough I didn't work\nthat much today. Some\ndays I feel exhausted\nfor no reason at all...	^333333＊呼……＊^000000\n今天明明沒做多少事，\n卻好累喔。\n有時候就是會莫名其妙\n覺得筋疲力盡……
+say	[Elle]\nI should take\nthe day off and\nrest. If I had some\nrefreshment, that\nwould be perfect...	[艾樂]\n我應該請一天假休息一下。\n要是能來點提神的東西，\n那就太完美了……
+menu	Why don't you take this?	這個給妳吧？
+say	[Elle]\nOh, you didn't\nneed to do this,\nbut that you soooo\nmuch! Ahhhhhhh~	[艾樂]\n喔，你不用這樣啦，\n不過真的好～謝謝你！\n啊啊啊啊～
+say	Jesqurienne?\nWell, she's beautiful\nand talented. She's actually\nreally great. That's why...	吉斯克莉茵？\n嗯，她又漂亮又有才華。\n她真的很厲害。\n所以……
+say	[Elle]\nI consider her\nmy rival! She might\nbe smarter than me,\nbut maybe I can become\nmore beautiful than her...	[艾樂]\n我把她當成對手！\n她或許比我聰明，\n但說不定我能變得比她更漂亮……
+say	Have you been\nin Comodo before?\nIt's such a beautiful\nplace with so many\nthings to do!	你去過克魔島嗎？\n那裡很漂亮，\n還有好多好玩的東西！
+say	[Elle]\nI like gambling in\nComodo, but I think\nit's a little addictive.\nI've even seen people\nwho seem to live for it...	[艾樂]\n我喜歡在克魔島賭博，\n不過好像有點容易上癮。\n我甚至看過有人\n好像就是為了賭博而活的……
+say	I remember that\nthere was a lady\nworking for Master\nBakerlan named Seylin.\nI hear she's from some\ndistant country...	我記得貝克蘭少爺手下\n有一位叫賽琳的小姐。\n聽說她來自遙遠的國度……
+say	[Elle]\nI've seen her\nonce and I think\nshe has a unique\nstyle of beauty. Well,\ndifferent than mine or\nJesquienne's anyway...	[艾樂]\n我見過她一次，\n覺得她有種獨特的美。\n嗯，總之跟我或吉斯克莉茵\n是不一樣的類型啦……
+say	La la la~~\nOh, hello.\nLong time no see.\nLa la la~~	啦啦啦～～\n喔，你好。\n好久不見。\n啦啦啦～～
+menu	What's up?	怎麼了？
+say	[Elle]\nOh...?\nOops...!\nDo I really\nlook that excited?	[艾樂]\n喔……？\n哎呀……！\n我看起來真的那麼興奮嗎？
+say	[Elle]\nI just started\ngoing out with someone!\nHe's a tall handsome boy\nand I'm so in love with\nhim and he's so....	[艾樂]\n我剛開始跟一個人交往！\n他是個又高又帥的男生，\n我好愛他，而且他好……
+say	^3355FFElle continued\ntalking about how\nmuch she loves her\nnew boyfriend, even\nafter you leave the room.^000000	^3355FF就算你離開了房間，\n艾樂還是繼續說著\n她有多愛新男友。^000000
+say	[Elle]\nUmm....\nYes, something\nvery good happened\nto me. Ho ho ho ho!\nBut it's a secret~	[艾樂]\n嗯……\n對啊，我遇到了\n一件很棒的事。呵呵呵呵！\n不過這是祕密～
+say	Ah~ Hello!\nNice to see\nyou again~	啊～你好！\n很高興又見到你～
+say	[Elle]\nEr, I'm sorry, but I heard that something bad happened to you. But don't worry, maybe you'll have better luck next time~	[艾樂]\n呃，不好意思，聽說你遇到了不好的事。\n不過別擔心，\n下次說不定運氣會比較好～
+say	^333333*Sigh...*^000000\nLately, there've\nbeen too many guests\nvisiting Master Metz.\nWhy can't they leave their\ndirt outside of the manor?	^333333＊唉……＊^000000\n最近來拜訪梅茲少爺的客人太多了。\n他們就不能把髒東西\n留在宅邸外面嗎？
+say	[Arian]\n...\nWho the hell\nare you, jerkface?	[阿利安]\n……\n你他X的是誰啊，\n臭臉鬼？
+menu	Metz sent me here.	是梅茲叫我來的。
+menu	^0000FF	^0000FF
+menu	Who are you then?	那你又是誰？
+say	[Arian]\nOh yeah...?\nWell, I'm sending you\nback! No way I'm fallin'\nfor that trick, chump!	[阿利安]\n喔，是嗎……？\n那我就把你送回去！\n我才不會上這種當，\n蠢蛋！
+say	[Arian]\nWha...?\n^0000FF{*}^000000?\nYeah, okay. Metz did\nmention something about\nabout you. You're here\nfor the test, right?	[阿利安]\n啥……？\n^0000FF{*}^000000？\n喔，好啦。\n梅茲有提過你。\n你是來接受考驗的，對吧？
+say	[Arian]\nAlright, this\ntest is simple.\nI tell you to bring me\na bunch of items and\nyou go get them.	[阿利安]\n好，這個考驗很簡單。\n我叫你帶一堆東西來，\n你就去弄來。
+say	[Arian]\nI know you jerkward adventurers\nare always talking and you share the answers for any test some dude is givin' out. 'Course, it doesn't help that I use the same test\nevery frickin' time...	[阿利安]\n我知道你們這些混帳冒險家整天在講，\n誰出了考驗，答案就互相分享。\n當然，我每次都用同一套考驗，\n也是幫了倒忙……
+say	[Arian]\nNow, you gotta bring and only\nhave the item I ask you for when you come to me. If you know that I'll be asking for something later and you happen to have it, I'll straight up ^FF0000jack it^000000.	[阿利安]\n聽好，來找我的時候，\n身上只能帶我要的那樣東西。\n如果你知道我之後會要什麼，剛好又帶在身上，\n我會直接^FF0000把它沒收^000000。
+say	[Arian]\nThe first item?\nGimme ^FF0000100 Fluff^000000.\nBring that and I'll\ntell you what to\nbring next.	[阿利安]\n第一樣東西？\n給我^FF0000100 個毛^000000。\n帶來了我再告訴你\n下一樣要什麼。
+say	[Arian]\n...\n......	[阿利安]\n……\n…………
+say	[Arian]\n...\n......\nYour mom.\nNow get the\nhell outta here!	[阿利安]\n……\n…………\n你媽啦。\n現在給我滾出去！
+say	[Arian]\n...	[阿利安]\n……
+say	Hey. What the hell's wrong\nwith you? Hurry and get me\n^FF0000100 Fluff^000000, ya slacker.	喂，你是哪裡有毛病？\n快去給我弄^FF0000100 個毛^000000來，\n你這懶鬼。
+say	Alright, that looks like\nenough Fluff. Now, go and\nget me ^FF000050 Poison Spores^000000.	好，毛看起來夠了。\n現在去給我弄\n^FF000050 個毒魔菇芽孢^000000來。
+say	Hey. What part of 'Get me\n^FF000050 Poison Spores^000000 or I'll\nkick your ass,' don't\nyou understand?	喂，「給我弄^FF000050 個毒魔菇芽孢^000000來，\n不然踹死你」\n這句話你是哪裡聽不懂？
+say	It's about time you\ngot here with those\nPoison Spores. Now, go\nand get ^FF000030 Scorpion Tails^000000.	總算帶著毒魔菇芽孢來啦。\n現在去弄\n^FF000030 個蠍子尾巴^000000來。
+say	What, your mom drop you on the\nhead right after you were born?\nStop bein' stupid and get me\n^FF000030 Scorpion Tails^000000, nimrod.	怎樣，你一出生就被你媽摔到頭喔？\n別再耍笨了，\n快去給我弄^FF000030 個蠍子尾巴^000000來，白痴。
+say	Damn, you sure took your\nsweet time bringing over this\nover this crap. Okay, now bring\n^FF000020 Rotten Bandages^000000.	靠，你帶這堆破爛來\n還真是慢慢來啊。\n好，現在去帶\n^FF000020 個腐爛繃帶^000000來。
+say	Is it really that hard to get\n^FF000020 Rotten Bandages^000000? Cuz if it\nis, then you must really blow.\nNow hustle it up, punk!	弄^FF000020 個腐爛繃帶^000000有那麼難嗎？\n如果是的話，你還真是遜斃了。\n快點動起來，小鬼！
+say	You brought the bandages.\nOkay short stuff, go and get\nme ^FF000015 Little Evil Horn^000000. What\nare you waiting for, a memo?\nGet outta here~!	繃帶你帶來了。\n好，小不點，\n去給我弄^FF000015 個小惡魔角^000000來。\n還在等什麼，等我寫備忘錄給你？\n滾吧～！
+say	I don't get it.\nYou don't have the\n^FF000015 Little Evil Horn^000000\nI told you to get.	我搞不懂。\n你身上沒有我叫你弄的\n^FF000015 個小惡魔角^000000。
+say	[Arian]\nI see, so it's my\nfault for not telling you\nnot to bring your crap face\nback without 'em. ^333333*A-hem*^000000\nDon't bring your crap face here without 15 Little Evil Horns!!	[阿利安]\n原來如此，是我的錯，\n沒跟你說沒帶齊就別把你那張爛臉帶回來。\n^333333咳咳^000000\n沒有 15 個小惡魔角就別把爛臉帶來這裡！！
+say	My grandma coulda grown\nout her beard in the time\nit tookyou to come back.\nNow hurry it up and get\nme ^FF000010 Coral Reefs^000000!	你回來這段時間，\n我阿嬤都能留出一把鬍子了。\n快點給我弄^FF000010 個珊瑚^000000來！
+say	[Arian]	[阿利安]
+say	I don't care how pretty\nthey are or if you're ruining\nthe ecosystem! When I say\n''bring ^FF000010 Coral Reefs^000000,'' you\nbetter have them! All the\nfish can die for all I care.	我才不管它們有多漂亮，\n也不管你是不是在破壞生態！\n我說「帶^FF000010 個珊瑚^000000來」，\n你就最好給我帶來！\n魚全死光我也不在乎。
+say	Finally you're back.\nGimme a sec to count\nall this stuff so I can make\nsure you're not trying to\ncheat. God help you if you\ntry to pull a fast one on me...!	總算回來了。\n給我一點時間數一數這些東西，\n確定你沒在耍詐。\n你要是敢跟我玩花樣，\n就自求多福吧……！
+say	[Arian]\n...\nAlright. Go talk\nto the guy to my left.\nThe dude at the counter.\nWhat's-his-face, Ganaan.	[阿利安]\n……\n好啦。去跟我左邊那個傢伙談。\n櫃檯那個傢伙，\n叫什麼來著，加納恩。
+say	[Arian]\nYou wanna leave me\nalone now and gimme\na little personal space?!\nI need a break from looking\nat your ugly mug, you know?	[阿利安]\n你可不可以放過我，\n給我一點私人空間啊？！\n我需要休息一下，\n不想再看你那張醜臉了，懂嗎？
+say	[Arian]\nLet's see...\nI'm looking at your\nanswers and they totally\nsuck. Take the test again\nand do it right this time!	[阿利安]\n我看看……\n你的答案爛透了。\n重考一次，這次給我好好答！
+say	[Arian]\nGeez...\nYou're givin' Ganaan\na hard time. You hear\nme? That's my job!	[阿利安]\n真是的……\n你在找加納恩的麻煩喔。\n聽到沒？那是我的工作！
+say	[Arian]\nAlright. The answers\nyou gave Ganaan tell me\nyou're not a total dumbass.\nNow you're supposed to go see Daewoon in Payon. And don't forget to show him this Star thingee.	[阿利安]\n好吧。從你給加納恩的答案看來，\n你還不算是個徹底的蠢蛋。\n接下來你要去斐揚找大運。\n別忘了把這個星星什麼的拿給他看。
+say	[Arian]\n...........\nPayon...?\nDaewoon?\nAny of it ring a bell?\nCuz it really oughtta!	[阿利安]\n…………\n斐揚……？\n大運？\n有沒有印象啊？\n應該要有吧！
+say	[Arian]\n...\nShaddup and\nlemme alone!\nI'm thinking about\nsolving world hunger\nhere! Or somethin' like that.	[阿利安]\n……\n閉嘴，別煩我！\n我正在想辦法解決世界飢荒！\n大概是那類的事啦。
+say	[Gaanan]	[加納恩]
+say	The weather here in\nMorocc is too hot for me.\nI'm having a hard time just\ntrying to live here. Do you\nknow a nice and cool place\nwhere I can work?	夢羅克的天氣對我來說太熱了。\n光是住在這裡就很辛苦。\n你知道哪裡有涼快又舒服、\n可以工作的地方嗎？
+say	Oh, Arian sent you to me,\nright? I'm sorry, but he takes\na little getting used to. Even\nthough I still have to get used\nto his... mannerisms.	喔，是阿利安叫你來找我的吧？\n不好意思，他那個人要相處一陣子才會習慣。\n其實我到現在也還在適應他的……作風。
+say	[Gaanan]\nAnyway, since he thinks it's\nboring, Arian put me in charge\nof the quiz portion of your test. Please carefully choose an\nanswer when I ask you a\nquestion. Are you ready?	[加納恩]\n總之，阿利安覺得很無聊，\n所以把考驗裡的問答部分交給我負責。\n我問問題的時候，請仔細選擇答案。\n準備好了嗎？
+say	[Gaanan]\nNow, the first question.\nLet's say that you just\nfound yourself on a deserted\nisland. What is the very first\nthing that you should do?	[加納恩]\n那麼，第一題。\n假設你發現自己流落到一座無人島，\n你最先應該做什麼？
+menu	Look for fresh water.	尋找淡水。
+menu	Just wait for rescue.	就等人來救。
+menu	Forage for food.	去找食物。
+menu	Explore the island.	探索這座島。
+say	[Gaanan]\nThe second question is...\nYou happen to be stuck in\na narrow place inside some\ncollapsed building. What\ndo you plan to do first?	[加納恩]\n第二題是……\n你剛好被困在倒塌建築物裡\n一個狹窄的地方。\n你打算先做什麼？
+menu	Scream for help.	大聲呼救。
+menu	Stay quiet.	保持安靜。
+menu	Wait for death to come.	等死。
+menu	Find a way out.	找出路。
+say	[Gaanan]\nNow, the third question.\nYou're on some dungeon\nexpedition with your friends,\nbut you got lost somehow.\nHow do you handle it?	[加納恩]\n接下來，第三題。\n你跟朋友一起探索地城，\n不知怎麼的迷路了。\n你會怎麼處理？
+menu	Try to find my friends.	想辦法找到朋友。
+menu	Continue exploring the dungeon.	繼續探索地城。
+say	[Ganaan]\nHere's the fourth question.\nYou're with your friends inside\na mansion with no exit. What do\nyou do first when a murder happens inside the mansion?	[加納恩]\n第四題來了。\n你跟朋友待在一棟沒有出口的宅邸裡。\n宅邸裡發生命案時，你第一件事會做什麼？
+menu	Wait for the case to get solved.	等案子被破解。
+menu	Try to find my friends first.	先想辦法找到朋友。
+menu	Solve the murder case on my own.	自己破解命案。
+menu	Kill the others before they kill me.	在別人殺我之前先殺了他們。
+say	[Gaanan]\nThe fifth question is...\nYou hear that the end of\nthe world is in one week.\nSo what do you do during\nthis final week?	[加納恩]\n第五題是……\n你聽說一週後就是世界末日。\n那這最後一週你要做什麼？
+menu	Wait to see the end.	等著看末日到來。
+menu	Plant an apple tree.	種一棵蘋果樹。
+menu	Look to move to a different world.	想辦法搬到別的世界。
+menu	What else? Save the world.	還用說？當然是拯救世界。
+menu	What else? Go on a crime spree.	還用說？當然是大肆犯罪。
+say	[Gaanan]\nOh! We're done!\nOkay, let me give\nthese answers to Arian.\nSooo... Talk to him and\nhe'll let you know how\nyou did.	[加納恩]\n喔！答完了！\n好，我把這些答案交給阿利安。\n所以……去跟他談，\n他會告訴你考得怎麼樣。
+say	Hm...?\nArian is the one\nwho's grading your\ntest. But I understand.\nIf you failed, I'd want\nto avoid him too...	嗯……？\n替你的考卷打分數的是阿利安。\n不過我懂。\n要是沒考過，\n我也會想躲著他……
+say	^333333*Sigh...*^000000\nI wish the weather'd\ncool down, even just a little.\nWhile I'm asking for miracles,\nI may as well wish for a billion kajillion zeny. And maybe a yacht.	^333333＊唉……＊^000000\n真希望天氣能涼一點，\n一點點也好。\n反正都在祈求奇蹟了，\n乾脆再許願要個幾兆億 Zeny 好了。\n說不定再來艘遊艇。
+say	[Hagin]\nHave you heard?\nPayon's most eligible\nbachelor is back home!	[夏珍]\n你聽說了嗎？\n斐揚最搶手的單身漢回家了！
+say	[Hagin]\nHe was a little brat\nback when he was a kid,\nbut now he's grown up to\nbe the manliest of men!\nNo wonder all the ladies\njust can't resist him!	[夏珍]\n他小時候是個小屁孩，\n現在卻長成了最有男子氣概的男人！\n難怪女生們都無法抗拒他！
+say	[Hagin]\nHeh heh...\nWith this beautiful\nface and charming figure...\nI'm gonna seduce him.	[夏珍]\n嘿嘿……\n憑我這張美麗的臉蛋和迷人的身材……\n我一定要把他追到手。
+menu	Who are you talking about?	妳在說誰？
+menu	You're freaking me out!	妳嚇到我了！
+say	[Hagin]\nYou don't know\nDaewoon, the most\nbeautiful man in all\nof Payon and maybe\neven the world?	[夏珍]\n你不知道大運嗎？\n他可是全斐揚，\n說不定是全世界\n最美的男人耶？
+say	[Hagin]\nHe left home to become stronger\nwhen he was just a boy. I had no idea he would come back as such \na fine specimen of a man...	[夏珍]\n他還是個小男孩的時候，就離家去鍛鍊變強了。\n我完全沒想到他回來時，\n會變成這麼出色的男人……
+menu	I'd like to meet this Daewoon.	我想見見這位大運。
+say	[Hagin]\nOh, I see~	[夏珍]\n喔，這樣啊～
+say	You plan to ask him\nto show you some fighting\npointers, do you? You men\nare all the same: not as\ncool or tough as Daewoon!	你打算請他教你幾招打架的訣竅吧？\n你們男人都一個樣，\n沒有一個像大運那麼帥、那麼強！
+say	Interested, are you?\nWell, you'll have to get\nin line. So many women\nand only one Daewoon...\n^333333*Sigh*^000000	妳有興趣嗎？\n那妳得排隊了。\n女人那麼多，大運卻只有一個……\n^333333＊唉＊^000000
+say	[Hagin]\nAnyway, Daewoon\nis staying in the annex\nto the Payon Castle. If you\nwant to see him for yourself,\nwhy don't you go there?	[夏珍]\n總之，大運住在斐揚城的別館。\n想親眼看看他的話，\n何不去那裡呢？
+say	[Hagin]\nFreaking you out?\nExcuuuuse me~!\nI'll have you know that\na flower's life is brief.\nI better snag Daewoon\nwhile I still can~	[夏珍]\n嚇到你？\n不～好～意～思～喔！\n告訴你，花的生命是很短暫的。\n我得趁還來得及的時候\n把大運追到手～
+say	[Maid]\nWelcome to the\nPayon Castle annex\nwhere Master Daewoon\nis staying.	[侍女]\n歡迎來到大運少爺下榻的\n斐揚城別館。
+say	[Maid]\nWelcome.\nAre you another\nvisitor for Master\nDaewoon?	[侍女]\n歡迎光臨。\n您也是來拜訪大運少爺的嗎？
+say	[Maid]\nGreetings.\nWelcome to the\nAnnex to Payon Castle.\nHave you come here to\nsee Master Daewoon?	[侍女]\n您好。\n歡迎來到斐揚城別館。\n您是來見大運少爺的嗎？
+say	[Maid]\nWelcome to the\nPayon Castle Annex.\nMaster Daewoon is\ncurrently lodging here.\nHave you come to see him?	[侍女]\n歡迎來到斐揚城別館。\n大運少爺目前住在這裡。\n您是來見他的嗎？
+say	[Chamberlain]\nPlease refrain\nfrom attacking\nthe servants.	[侍從]\n請勿攻擊僕人。
+say	[Chamberlain]\nAlthough you may recognize\nus as monsters, we have\nall been properly hired and\nfaithfully serve our master,\nDaewoon. So there's no\nneed to feel uneasy.	[侍從]\n雖然在您眼中我們是魔物，\n但我們都是正式受雇，\n忠心服侍我們的主人大運少爺。\n所以您不必感到不安。
+say	[Chamberlain]\nMaster Daewoon~!\nPlease try this too!\nIt's Tiger Foot Skin soup,\nboiled with nine kinds of\nexotic, potent herbs.	[侍從]\n大運少爺～！\n這個也請嚐嚐看！\n這是用九種珍奇強效藥草\n燉煮的虎掌湯。
+say	[Chamberlain]\nIt's famous for easing\nsores and fatigure, preventing\ncold and ^333333*Ahem*^000000 enhancing male vigor. Now, open wide, master~	[侍從]\n它出了名的能消除痠痛與疲勞、預防感冒，\n還能^333333咳咳^000000增強男性的精力。\n來，請張開嘴，少爺～
+say	[Daewoon]\nMwah ah hah!\nFeasting and merriment,\nwine, women and song!\nI could ask for nothing more!	[大運]\n哇哈哈哈！\n大吃大喝，盡情狂歡，\n美酒、美人與歌聲！\n我已經別無所求了！
+say	[Daewoon]\nThe most scrumptious\ndelicacies are all mine to\ntaste! And I'm not just talking about the food. Mwah ah hah!\nI'm the king of the world!	[大運]\n最美味的佳餚，\n全都任我品嚐！\n我說的可不只是食物喔。哇哈哈哈！\n我就是世界之王！
+say	[Daewoon]\nOh, a visitor?\nI'm sorry, but I believe\nyou're an uninvited guest~	[大運]\n喔，有客人？\n不好意思，\n我想你是不速之客吧～
+say	You'll have to forgive me\nif I wish to spend my time with maidens as opposed to men.	請原諒我，\n比起男人，我更想跟姑娘們一起度過時光。
+say	No matter, a beauty is a beauty, whether or not I know her name.\nCome and drink with me~	沒關係，美人就是美人，\n知不知道名字都一樣。\n來陪我喝一杯吧～
+say	[{*}]\nSure...\nBut first, would you\ntake a look at this?	[{*}]\n好啊……\n不過可以先請你\n看看這個嗎？
+say	^3355FFYou carefully take\nout the small, lucid\njewel that Arian gave\nyou and reveal it to\nDaewoon's roving eyes.^000000	^3355FF你小心地拿出阿利安給你的\n那顆清澈的小寶石，\n亮在大運四處打量的眼前。^000000
+say	[Daewoon]\nEh? Why that's...\nI see now, Arian must\nhave sent you! Oh you\nshould have said so\nat the very beginning~	[大運]\n咦？這不是……\n原來如此，是阿利安派你來的！\n喔，你一開始就該說嘛～
+say	[Daewoon]\nMy apologies~\nLately I've been attracting\nall sorts of strange attention like some kind of teen celebrity. I've gotten used to being too careful in screening out the dangerous sort.	[大運]\n真是抱歉～\n最近我像個少年偶像一樣，\n引來各式各樣奇怪的關注。\n所以我已經習慣小心過濾危險人物了。
+say	[Daewoon]\nNow then.\nDo you have any\nidea what that jewel\nyou're holding actually is?	[大運]\n那麼，\n你知道你手上那顆寶石\n究竟是什麼嗎？
+menu	Kind of?	算是知道吧？
+menu	How the hell would I know?	我他X的怎麼會知道？
+menu	No, but would you tell me?	不知道，可以告訴我嗎？
+say	[Daewoon]\nOh...!\nYou must be much\nsmarter than I expected.\nSo tell me, what do you\nunderstand about this jewel?	[大運]\n喔……！\n你比我想像的聰明多了。\n那麼告訴我，\n你對這顆寶石了解多少？
+menu	It's handy.	它很好用。
+menu	I actually don't know...	其實我不知道……
+say	[Daewoon]	[大運]
+say	Mmm...?\nHandy? If you truly\nunderstood, I don't\nthink you'd describe this\njewel as merely 'handy.'	嗯……？\n好用？\n如果你真的了解它，\n我想你不會只用「好用」\n來形容這顆寶石。
+say	[Daewoon]\nReally?\nMm. At least you\nadmit it. *Sigh*	[大運]\n真的嗎？\n嗯，至少你肯承認。＊唉＊
+say	...\nA rather crass way\nof speaking, but perhaps\nyou picked it up from Arian.\nIn any case, let me explain.	……\n說話還真粗俗，\n大概是跟阿利安學的吧。\n總之，讓我來解釋。
+say	[Daewoon]\nDidn't Arian tell you\nanything? I appreciate\nyour honesty. And I don't\nmind chatting a while, I much\nprefer speaking to honest people rather than foolish know-it-alls.	[大運]\n阿利安什麼都沒跟你說嗎？\n我很欣賞你的誠實。\n我也不介意多聊一會兒，\n比起自以為無所不知的蠢蛋，\n我更喜歡跟誠實的人說話。
+say	[Daewoon]\nThat ^31009CSobbing Starlight^000000\nis no mere jewel. It is a key\nitem for unlocking some incredible power. I believe Metz happened to obtain a piece, though I am\nunsure how...	[大運]\n那顆^31009C星淚石^000000\n可不只是普通的寶石。\n它是解放某種驚人力量的關鍵物品。\n我相信梅茲碰巧拿到了一塊，\n不過我不清楚他是怎麼弄到的……
+say	[Daewoon]\nMetz has asked me and\nsome other friends who\nhold the fragments of the\nSobbing Starlight to entrust\nthem to someone worthy of\nfinding the power it leads to.	[大運]\n梅茲拜託我和其他幾個\n持有星淚石碎片的朋友，\n把碎片託付給有資格\n去尋找它所指引的力量的人。
+say	[Daewoon]\nOf course, we all agreed\nand now you're here for me\nto judge whether or not you're\nqualified for this task. Now,\nare you ready for my test?	[大運]\n當然，我們都答應了。\n現在你來了，我要判斷\n你是否有資格接下這項任務。\n那麼，準備好接受我的考驗了嗎？
+menu	I'M READY! YEEAH!	我準備好了！耶～！
+menu	I'll do my best!	我會盡力的！
+menu	To hell with this!	去你的考驗！
+menu	Fine. Let's get it over with.	好啦，趕快弄完吧。
+say	[Daewoon]\nOoh~\nSuch unbridled\nenthusiasm usually\ndoes more good than harm.	[大運]\n喔～\n這種無拘無束的熱情，\n通常是利大於弊。
+say	[Daewoon]\nMwah ah hah!\nThat's exactly what\nI wanted to hear! That\nkind of quiet and careful\nconfidence will help you\nin the future, you'll see~	[大運]\n哇哈哈哈！\n這正是我想聽的！\n這種沉穩謹慎的自信，\n以後會幫上你的忙，你等著瞧吧～
+say	[Daewoon]\nE...\nExcuse me?	[大運]\n什……\n你說什麼？
+say	[Daewoon]\nHow can you be\nso ridiculous at\nat time like this?\nEither mind your manners\nor don't take this test at\nall! ^333333*SLAP--!!*^000000	[大運]\n這種時候你怎麼能這麼荒唐？\n要嘛注意你的禮貌，\n要嘛乾脆別接受考驗！\n^333333＊啪──！！＊^000000
+say	[Daewoon]\nHmm. That kind of half-hearted\nattitude won't get you very far on your adventures. Still, so long as you don't get overly negative, you should have a decent chance of surviving your challenges.	[大運]\n嗯。這種半調子的態度，\n在冒險路上可走不遠。\n不過只要別太過消極，\n要撐過各種挑戰應該還是很有機會。
+say	[Daewoon]\nNow, Metz expects me to ask\nsome rather serious questions,\nbut that really isn't my style. For this test, why don't we just talk?\nJust answer me honestly and\nlight heartedly, alright?	[大運]\n梅茲希望我問一些相當嚴肅的問題，\n不過那實在不是我的風格。\n這次考驗，我們就聊聊天吧？\n你只要誠實又輕鬆地回答就好，好嗎？
+say	[Daewoon]\nSo...\nDo you have a lot\nof friends that you can\nconstantly party with?	[大運]\n那麼……\n你有很多可以常常\n一起組隊的朋友嗎？
+menu	I prefer soloing.	我比較喜歡單練。
+menu	I am lonely.	我很孤單。
+say	[Daewoon]\nOh, that's great~!\nTo have many friends\nis a priceless blessing.\nFriends bring us joy and\naid when we find ourselves\nsuffering from difficulties.	[大運]\n喔，那太好了～！\n擁有很多朋友是無價的福氣。\n朋友會帶給我們歡樂，\n也會在我們陷入困境時伸出援手。
+say	[Daewoon]\nWouldn't you\nagree that being\nreally close friends\nwith someone can be\na life long benefit?	[大運]\n你不覺得\n能跟某個人成為知心好友，\n是一輩子受用的事嗎？
+say	[Daewoon]\nWell, everybody\nneeds to be alone once\nin a while. And there are\nsome battles you must\nfight all on your own.	[大運]\n嗯，每個人偶爾都需要獨處。\n而且有些仗，\n本來就得靠自己一個人去打。
+say	[Daewoon]\nAlso, if you never\ndeal with other people,\nyou may grow selfish or\nneedy. It's better to go\nout and meet people,\ndon't you think?	[大運]\n不過，如果你從來不跟別人往來，\n可能會變得自私或是過度依賴。\n還是出去多認識些人比較好，\n你不覺得嗎？
+say	[Daewoon]\nYou don't have any\nfriends at all? Well,\nyou better learn how\nto get along with others\nas soon as you can...!	[大運]\n你一個朋友都沒有？\n那你最好趕快學會\n怎麼跟別人相處……！
+say	[Daewoon]\nNow, what's your opinion\non purposely getting lots\nof monsters to follow you\naround. I believe this is\ncalled ''Mob Training...''	[大運]\n那麼，你對故意引一大堆魔物\n跟著自己跑有什麼看法？\n我記得這叫做「拖怪」……
+menu	Awesome~!	超讚的～！
+menu	I hate people who do that.	我討厭那樣做的人。
+menu	I do it sometimes...	我有時候會這樣做……
+say	[Daewoon]\nBut...\nWouldn't that be really\nrude to anyone else hunting\non that same map? I think\nit would even interfere with\nsomeone else's gameplay...	[大運]\n可是……\n這樣對同一張地圖上打怪的其他人\n不是很沒禮貌嗎？\n我覺得這甚至會妨礙別人玩遊戲……
+say	[Daewoon]\nPerhaps you should try\nto consider other people's\nfeelings. Mob Training seems\nto only be good at getting other\npeople angry with you...	[大運]\n或許你應該試著\n多為別人的感受著想。\n拖怪好像只會惹別人生氣而已……
+say	[Daewoon]\nReally?\nI do too!	[大運]\n真的嗎？\n我也是！
+say	[Daewoon]\nJust the other day, I've\nheard some ruffians boasting\nof their mob training activities. But personally, I feel they were compensating for their own shortcomings. 	[大運]\n前幾天，我聽到幾個流氓\n在炫耀自己拖怪的事蹟。\n不過我個人覺得，\n他們只是在掩飾自己的不足。
+say	[Daewoon]\nSuch behavior truly\nbothers me. Although I have\nspent years in developing an\nunflappable personality, I find\nmyself irked when encountering\nsuch troublemakers.	[大運]\n那種行為真的讓我很困擾。\n雖然我花了好幾年\n修練出處變不驚的個性，\n但碰到那種惹事生非的人，\n還是會覺得很火大。
+say	[Daewoon]\nWhen you face obstacles\nin your own training, never give in to weakness. Assert yourself and find the determination to overcome your tribulations with honor!	[大運]\n在修練中遇到阻礙時，\n千萬別向軟弱屈服。\n堅持自我，下定決心，\n光明正大地克服困難！
+say	[Daewoon]\nAt least you're honest.\nBut let me say that I cannot\ncondone that sort of weak willed behavior. True strength can only\nbe found through honor.\nRemember that.	[大運]\n至少你很誠實。\n不過我得說，\n我無法容忍那種意志薄弱的行為。\n真正的強大，只能從榮譽中獲得。\n記住這一點。
+say	[Daewoon]\nIn the face of overwhelming\nodds, do not despair. After all, what is achievement if it is not earned without difficulty? The greater the challenge, the\ngreater the glory.	[大運]\n面對壓倒性的劣勢也別絕望。\n畢竟，不經歷困難就得到的成就，\n又算什麼成就呢？\n挑戰越大，榮耀就越大。
+say	[Daewoon]\nEven if you are having hard time,\ntry to take a firm stand.\nOne day, you will realise how strong you have become.	[大運]\n就算過得很辛苦，\n也要試著站穩腳步。\n總有一天，你會發現自己變得有多強。
+say	[Daewoon]\nAnd...\nDon't ever partake in\nmob training again, okay?	[大運]\n還有……\n以後別再拖怪了，好嗎？
+say	[Daewoon]\nAnyway, I'm sure you're\naware of the War of Emperium\nin which mighty guilds all across Midgard battle for guild castle dominion. It's actually quite popular, really.	[大運]\n總之，我想你一定知道攻城戰吧，\n米德加爾特各地強大的公會\n為了爭奪公會城堡而戰。\n其實還滿受歡迎的。
+say	[Daewoon]\nNow imagine that both of us\nare in the midst of a heated guild war. The sounds of explosions and earth shaking magic spells are all we can hear. At any time, we can\nbe lost in that mindless chaos.	[大運]\n現在想像一下，我們兩個\n正身處激烈的攻城戰之中。\n耳邊只聽得到爆炸聲，\n和天搖地動的魔法。\n我們隨時都可能迷失在那片混亂裡。
+say	[Daewoon]\nFinally, through incredible\ngood fortune, we manage to\ninfiltrate the enemy guild castle and reach their Emperium. If we destroy that Emperium, that castle will belong to our guild.	[大運]\n最後，靠著難以置信的好運，\n我們成功潛入敵方公會的城堡，\n來到他們的華麗金屬前。\n只要破壞那個華麗金屬，\n城堡就歸我們公會所有。
+say	[Daewoon]\nHowever...! This is\nno ordinary Emperium!\nIt is a masterful sculpture\nof a gorgeous Priestess!\nAnswer me, adventurer!\nWould you still destroy it?!	[大運]\n可是……！\n那可不是普通的華麗金屬！\n而是一座精雕細琢、\n美麗動人的女祭司雕像！\n回答我，冒險家！\n你還會破壞它嗎？！
+menu	Destroy it!	破壞它！
+menu	I can't destroy such beauty...	我無法破壞這麼美的東西……
+menu	I'd close my eyes, then destroy it.	我會閉上眼睛，然後破壞它。
+say	[Daewoon]\nHmm. You have a truly\nstrong will. Then again,	[大運]\n嗯，你的意志真的很堅定。\n不過話說回來，
+say	perhaps you lack a true\nappreciation for beauty.\nEven in Emperium form, how\ncould you harm a Priestess?	你或許不太懂得欣賞美。\n就算變成了華麗金屬，\n你怎麼忍心傷害一位女祭司呢？
+say	perhaps you cannot appreciate\na Priestess's beauty in the\nway that a man would.	或許妳無法像男人那樣\n欣賞女祭司的美吧。
+say	[Daewoon]\nAh yes! I felt you would answer that way! We must cherish and protect what is beautiful in this world. I would never be able to harm a Priestess, even in\nstatue form...	[大運]\n啊，沒錯！\n我就覺得你會這麼回答！\n我們必須珍惜並守護這世上美麗的事物。\n就算是雕像，我也絕對不會傷害女祭司……
+say	[Daewoon]\nInteresting...!\nAlthough you cherish\nthe beauty of the Priestess,\nyour loyalty to your guild\nproves stronger. A most\nadmirable attitude!	[大運]\n有意思……！\n雖然你珍惜女祭司的美，\n但你對公會的忠誠更勝一籌。\n真是令人欽佩的態度！
+say	[Daewoon]\nBut yes, if it were\nme, I would protect that\nPriestess shaped Emperium\nuntil the end of the guild war.\nMwah ah hah~!	[大運]\n不過，如果是我的話，\n我會一直守護那座女祭司造型的華麗金屬，\n直到攻城戰結束。\n哇哈哈哈～！
+say	[Daewoon]\nWhile we're on the topic\nof guilds, let me present\nanother guild related scenario. Let's say that you joined a very popular guild with many allies,\nas well as formidable enemies.	[大運]\n既然講到公會，\n我再出一個跟公會有關的情境。\n假設你加入了一個很有名的公會，\n有很多同盟，也有難纏的敵人。
+say	[Daewoon]\nNow, during one of your.\nhunts, you happen to meet\na member of one of your enemy guilds. The two of you are the only people on that map. Suddenly, he finds himself in mortal danger!	[大運]\n有一次你在打怪時，\n碰巧遇到敵對公會的成員。\n那張地圖上只有你們兩個人。\n突然間，他陷入了生死關頭！
+say	[Daewoon]\nThis enemy guild member\nbegins to yell for help. Now,\nwould you give your enemy\nthe help that he needs?	[大運]\n這位敵對公會的成員\n開始大聲呼救。\n那麼，你會給你的敵人\n他需要的幫助嗎？
+menu	I'd pretend not to hear anything.	我會假裝什麼都沒聽到。
+menu	I'd make fun of him, then run off.	我會嘲笑他一番，然後跑掉。
+say	[Daewoon]\nAh, you would help him!\nGood, good. I'm glad to see\nthat you understand that such pettiness should not get in the way of doing what is good and right.	[大運]\n啊，你會幫他！\n很好，很好。\n很高興看到你明白，\n不該讓那種小心眼妨礙自己行善、做正確的事。
+say	[Daewoon]\nTrue, you're not really\nobligated to help your\nenemy. Besides, you may\nhurt his feelings once he\nrealizes that he's had to\ndepend on his rival for help.	[大運]\n確實，你沒有義務幫助敵人。\n而且等他發現自己\n得靠對手幫忙，\n說不定還會傷了他的自尊。
+say	[Daewoon]\nEven though he is\nyour enemy, I still\nbelieve it's important\nthat you treat him with\nrespect. Where is your honor?	[大運]\n就算他是你的敵人，\n我還是認為\n以尊重待他是很重要的。\n你的榮譽到哪裡去了？
+say	[Daewoon]\nWell, there's one\nlast thing I want to\nknow about you. It's the\nmost important question\nin the world once you\nthink about it.	[大運]\n好，最後還有一件事\n我想了解你。\n仔細想想，\n這是世上最重要的問題。
+say	[Daewoon]\n...\n......\nDo you enjoy life?	[大運]\n……\n…………\n你享受人生嗎？
+say	I'm glad.\nWhen you don't live\nwith zeal, it's easy to\nforget your goals and your\npurpose for living. Don't have\nany? Then make some up.	那就好。\n不帶熱情過日子的話，\n很容易就忘了自己的目標\n和活著的意義。\n沒有嗎？那就自己訂一個吧。
+say	[Daewoon]\nI hope you always enjoy\nlife as much as you can.\nAs for me, I'm always happy\nwith my wine, women and song~\nMwah ah hah~!	[大運]\n希望你永遠盡情享受人生。\n至於我嘛，\n只要有美酒、美人和歌聲，\n我就永遠很快樂～\n哇哈哈哈～！
+say	[Daewoon]\nI understand.\nPeople cannot be happy\nall the time. Sometimes\nit's easy to forget your\ngoals and purpose in life.	[大運]\n我懂。\n人不可能一直都很快樂。\n有時候很容易就忘了\n人生的目標與意義。
+say	[Daewoon]\nBut you know what? If you\nhave just one dream, one goal\nto strive towards, things shall get better. If you think you don't have dreams, look back to your past. What you remember may surprise you.	[大運]\n不過你知道嗎？\n只要有一個夢想、一個努力的目標，\n事情就會好轉。\n如果你覺得自己沒有夢想，\n就回頭看看過去吧。\n你想起的事，說不定會讓你嚇一跳。
+say	[Daewoon]\nIt's important to look forward,\nbut first you must find what is truly precious to you before you can define your happiness. That's why I think it's good to experience new things as well as reflect.	[大運]\n向前看很重要，\n但要定義自己的幸福之前，\n得先找到對自己真正珍貴的東西。\n所以我覺得體驗新事物、\n同時反省自己，都是好事。
+say	[Daewoon]\nNow, what's precious to me?\nThree things, actually...\nWine. Women. And song!\nThough, if I had to rank them,\nwomen would top that list.\nMwah ah hah~!	[大運]\n那麼，對我來說珍貴的是什麼？\n其實有三樣……\n美酒、美人，還有歌聲！\n不過要排名的話，\n美人一定是第一名。\n哇哈哈哈～！
+say	[Daewoon]\nWell, I must say that I've\ngrown quite fond of you. Of\ncourse, it helps that we have so much in common. Mwah ah hah~!\nIt was an honor to meet you~	[大運]\n嗯，我得說我已經相當欣賞你了。\n當然，我們有那麼多共同點也有幫助。\n哇哈哈哈～！\n能認識你是我的榮幸～
+say	[Daewoon]\nOh yes! Your next test\nexaminer is ^CE0000Sir Jore^000000, also\nknown as the Ghost of Al de Baran. Although he's always sick, he has great passion for his research.	[大運]\n喔，對了！\n你下一位考官是^CE0000約洛寧^000000，\n人稱艾爾帕蘭的幽靈。\n雖然他總是病懨懨的，\n但對研究充滿熱忱。
+say	[Daewoon]\nAlright, then.\nGood luck in\nAl de Baran~!	[大運]\n那麼，\n祝你在艾爾帕蘭一切順利～！
+say	[Daewoon]\nIt pains me to say this,\nbut I do not think you're\nworthy of holding my fragment\nof the Sobbing Starlight. But\nI am willing to give you\nanother chance~	[大運]\n雖然很難過，\n但我不認為你有資格\n持有我的星淚石碎片。\n不過我願意再給你一次機會～
+say	[Daewoon]\nYou know, after talking with\nyou for a while, I now feel fairly comfortable with leaving you this piece of the Sobbing Starlight. Somehow, I think you're strong enough to get all the pieces.	[大運]\n跟你聊了一會兒之後，\n我現在很放心把這塊星淚石的碎片交給你。\n不知怎麼的，\n我覺得你有能力集齊所有碎片。
+say	[Daewoon]\nI hope you will pass the rest of the test\nand acquire the power.	[大運]\n希望你能通過剩下的考驗，\n得到那股力量。
+say	[Daewoon]\nI wonder...\nSomeone should have\npassed Arian's test by now.\nI can't wait to see who was\nactually able to impress him...	[大運]\n真好奇……\n現在應該已經有人\n通過阿利安的考驗了吧。\n真想看看到底是誰\n能讓他刮目相看……
+say	[Daewoon]\nMwah ah hah~!\nI couldn't be happier!\nWhat more do I need?\nGourmet food, fine wine,\nnubile women...!	[大運]\n哇哈哈哈～！\n我真是再快樂不過了！\n我還需要什麼呢？\n美食、美酒、\n青春美麗的女子……！
+say	[Daewoon]\nI'm sorry, but \nno price can make\nme change my mind.\nYou... You've failed.\nI'm sorry, friend.	[大運]\n很抱歉，\n不管開什麼價碼，\n我都不會改變心意。\n你……你失敗了。\n抱歉了，朋友。
+say	[Daewoon]\nOh~! It's you!\nIt has been a while since\nwe last conversed. Now that\nyou've accessed the power\nbehind the Sobbing Starlight,\ndo you like it?	[大運]\n喔～！是你啊！\n我們好久沒聊天了。\n你已經得到星淚石背後的力量，\n喜歡嗎？
+say	[Daewoon]\nAh, how great~!\nJust remember that\npower can be addictive.\nEven if you don't agree,\nit's still wise to avoid\ngreedy tendencies, yes?	[大運]\n啊，太好了～！\n只是要記住，力量是會讓人上癮的。\n就算你不認同，\n避免貪婪還是比較明智的，對吧？
+say	[Daewoon]\nPlease make good use of\nthe power you have obtained.\nI am counting on you to be\nresponsbile and to never lose\nthat smile on your face, okay?\nMwah ah hah~!	[大運]\n請好好運用你得到的力量。\n我相信你會負起責任，\n永遠別失去臉上的笑容，好嗎？\n哇哈哈哈～！
+say	[Daewoon]\nEh...?\nThat's quite a surprise.\nPerhaps Metz didn't know\nenough about it? Still, I'm\nsorry to hear you don't like it.	[大運]\n咦……？\n這真讓人意外。\n或許梅茲對它了解得不夠多？\n不過聽到你不喜歡，我很遺憾。
+say	[Daewoon]\nBut in the end, keep in mind\nthat you must have learned some great lesson from this experience. Anyway, please do your best to use the power responsibly, okay?\nMwah ah hah~!	[大運]\n不過說到底，請記住，\n你一定從這次經驗中學到了寶貴的一課。\n總之，請盡力負責任地使用這股力量，好嗎？\n哇哈哈哈～！
+say	[Daewoon]\nHm...?\nWeren't you on\nyour way to find\n^CE0000Sir Jore^000000 in Al de Baran?	[大運]\n嗯……？\n你不是正要去艾爾帕蘭\n找^CE0000約洛寧^000000嗎？
+say	[Daewoon]\nOh, having trouble\nfinding him, are you?\nWell, he's fairly shy, but\nI'm sure he's hiding some\nplace in that town.	[大運]\n喔，找不到他嗎？\n嗯，他很害羞，\n不過我確定他就躲在\n那個城鎮的某個地方。
+say	[Daewoon]\nAh, I feel so...\nSatiated. The food was \nstupendous and the women\nhave been even more so.\nServants! Fan me please~	[大運]\n啊，我覺得好……\n滿足啊。\n食物棒極了，\n女人們更是棒得沒話說。\n僕人們！幫我搧搧風～
+say	[Daewoon]\n^333333*Yawn...*\n...z...z...Z....ZZzZZ^000000	[大運]\n^333333＊呵欠……＊\n……z……z……Z……ZZzZZ^000000
+say	[Sir Jore]\nUwah~!\nStop reading my\nresearch monograph!\nPut that back now!	[約洛寧]\n哇啊～！\n不要看我的研究論文！\n快放回去！
+say	^313FFF*Clink*^000000	^313FFF＊鏗＊^000000
+say	[Sir Jore]\n...\n......	[約洛寧]\n……\n…………
+say	[Sir Jore]\n...\n......\n...No!\nLook what\nyou made me do!	[約洛寧]\n……\n…………\n……不！\n看看你害我做了什麼！
+say	[Sir Jore]\nI've been fiddling\nwith this sample for\nfive hours. And now\nit's ruined! ^333333*Sob*^000000	[約洛寧]\n這個樣本我弄了 5 個小時，\n現在全毀了！^333333＊嗚嗚＊^000000
+say	[Sir Jore]\n^333333*Sob*^000000\nI came to this town\nso I could focus on\nmy research without\nany interruptions. So\nwhy are you here?	[約洛寧]\n^333333＊嗚嗚＊^000000\n我來這個城鎮，\n就是為了不受打擾專心研究。\n那你為什麼會在這裡？
+menu	Daewoon sent me.	是大運叫我來的。
+menu	Oops, sorry. Later~	喔，抱歉，再見～
+say	[Sir Jore]\nO-oh!\nThat's right.\nYou're here to be\ntested for the piece\nof the Sobbing Starlight.	[約洛寧]\n喔、喔！\n對了。\n你是來接受考驗，\n爭取星淚石碎片的。
+say	[Sir Jore]\nSo...\nEr. Then, what...\nW-what's your name?	[約洛寧]\n那……\n呃，那個……\n你、你叫什麼名字？
+menu	, thanks.	，謝謝。
+say	[Sir Jore]\nN-nice to meet you.\nMy name is Jore. Just\na normal person who loves\nresearch. S-sorry if I seem\na little nervous! I'm actually\nquite... shy around people.	[約洛寧]\n很、很高興認識你。\n我叫約洛寧，\n只是個熱愛研究的普通人。\n抱、抱歉我好像有點緊張！\n其實我在人前……很害羞。
+say	[Sir Jore]\nOh no...!\nIf you were able to\nfind me, there will be\nothers! When would I get\nthe time to do my research?!\nN-no! I h-h-hate people!!	[約洛寧]\n糟了……！\n既然你找得到我，\n其他人也會找來！\n那我什麼時候才有時間做研究？！\n不、不要！我討、討、討厭人！！
+say	[Sir Jore]\nStill, I did promise\nM-M-Metz and he is my\nfriend. So I must accept\nsome guests. Even if hundreds\nof them knock on my door...	[約洛寧]\n不過，我確實答應過梅、梅、梅茲，\n他是我的朋友。\n所以我必須接待一些客人。\n就算有好幾百個人來敲門也一樣……
+say	[Sir Jore]\nBut first of all,\nI'm going to need\na new research sample.\nI think it's only fair that\nyou get it for me since you\nmade me ruin the last one.	[約洛寧]\n不過首先，\n我需要一個新的研究樣本。\n上一個是你害我毀掉的，\n所以由你幫我弄來才公平。
+say	[Sir Jore]\nN-now, d-don't worry.\nThe items are actually\nquite easy to get. It's\nfive hours part that's\nhard. Now, let's see...	[約洛寧]\n別、別擔心。\n那些東西其實很容易弄到。\n難的是那 5 個小時的部分。\n我看看……
+say	[Sir Jore]\nJust bring me\n10 Empty Test Tubes,\n10 Green Herbs and\n2 Yggdrasil Leafs.	[約洛寧]\n只要帶給我\n10 個空試管、\n10 個綠色藥草\n和 2 個天地樹葉子就好。
+say	[Sir Jore]\nYou see, l-lately I've\nbeen studying Biology. \nI think the secret to life\ncan be found in the Leaf of\nYggdrasil. They can be used\nto revive the dead, after all.	[約洛寧]\n你知道嗎，我、我最近在研究生物學。\n我覺得生命的祕密\n就藏在天地樹葉子裡。\n畢竟它能讓死者復活嘛。
+say	[Sir Jore]\nOh, and make sure to\nbring those things to me\nme before I go to bed at\nprecisely 10:00 PM PST.\nI do have a regular sleeping\nschedule, you know.	[約洛寧]\n喔，還有，記得在我\n晚上 10:00（PST）準時上床睡覺之前，\n把那些東西帶來給我。\n我的作息可是很規律的。
+say	[Sir Jore]\nI spent five hours\nobserving the changes\nin that research sample.\nAll of that hard work lost!\n^333333*Wah~!*^000000	[約洛寧]\n我花了 5 個小時\n觀察那個研究樣本的變化，\n辛苦全都白費了！\n^333333＊哇～！＊^000000
+say	[Sir Jore]\nAh! Th-thank you for\nbringing what I need.\nNow I can continue my\nresearch. Oh, and see if\nyou're worthy of obtaining\nthe Sobbing Starlight.	[約洛寧]\n啊！謝、謝謝你\n帶來我需要的東西。\n現在我可以繼續研究了。\n喔，也順便看看\n你有沒有資格得到星淚石。
+say	[Sir Jore]\nNow, for your assignment.\nHave you ever heard about\nthe ^CE3131Stone of Sage^000000? Rumors about\nit have been spreading around, but no one has confirmed the truth about it, {*}.	[約洛寧]\n那麼，交代你的任務。\n你聽說過^CE3131賢者之石^000000嗎？\n{*}，關於它的傳聞到處流傳，\n但沒有人證實過真相。
+say	[Sir Jore]\nAlthough I have no clue\nwhat the Stone of S-S-age\nmay actually be, I have a gut\nfeeling that I need it to bring\nmy Biology research to the next step. This is how you'll help me.	[約洛寧]\n雖然我完全不知道\n賢、賢、賢者之石到底是什麼，\n但我直覺認為，要讓我的生物學研究\n更進一步，就需要它。\n這就是你要幫我的事。
+say	[Sir Jore]\nI need you to investigate\nthis Stone of Sage by finding\na father and daughter who were\nfamous for being great Alchemists. They vanished deep into a forest, but I believe they know something.	[約洛寧]\n我要你去調查賢者之石，\n找出一對以偉大鍊金術師聞名的父女。\n他們消失在森林深處，\n但我相信他們知道些什麼。
+say	[Sir Jore]\nPlease bring m-me\n10 Empty Test Tube,\n10 Green Herb and\n2 Leaf of Yggdrasil\nso that I can make a\nnew research sample.	[約洛寧]\n請帶給我\n10 個空試管、\n10 個綠色藥草\n和 2 個天地樹葉子，\n讓我做一個新的研究樣本。
+say	[Sir Jore]\nI want you to find two\nAlchemists, a father and\ndaughter, who have gone into\nseclusion deep in some forest\nso that I can learn more about\nthe Stone of Sage.	[約洛寧]\n我要你去找兩位鍊金術師，\n是一對隱居在某座森林深處的父女，\n好讓我更了解賢者之石。
+say	[Sir Jore]\nOf course, this will\npossibly further my\nresearch, but it's also\nhow I'll judge whether or\nnot you're qualified for my\npiece of the Sobbing Starlight.	[約洛寧]\n當然，這或許能推進我的研究，\n但同時我也會藉此判斷\n你有沒有資格\n得到我那塊星淚石的碎片。
+say	[Sir Jore]\nThe mystery of life.\nThe desire to discover its\nsecrets drives me through\nall the research and sacrifice.	[約洛寧]\n生命之謎。\n想揭開它祕密的渴望，\n支撐我走過所有的研究與犧牲。
+say	[Sir Jore]\nI-I'm not that confident in\nmy abilities, but I do believe that everything in this world is created by certain rules. Still, would I be punished by God for trying to create life he did not intend?	[約洛寧]\n我、我對自己的能力沒那麼有自信，\n但我相信這世上的一切\n都是依照某些法則創造出來的。\n可是，如果我試圖創造神不打算創造的生命，\n會不會受到神的懲罰呢？
+say	[Sir Jore]\nBut I can't stop now.\nOne of these days, someone\nwill reveal the secret of life.\nWhy not me? That knowledge\nwould make humans greater\nthan any other race...	[約洛寧]\n但我現在不能停下來。\n總有一天，會有人揭開生命的祕密。\n為什麼不能是我呢？\n那份知識能讓人類\n凌駕於其他所有種族……
+say	[Sir Jore]\nAh, you've returned.\nSo, did you learn what\nexactly is the Stone of Sage?	[約洛寧]\n啊，你回來了。\n那麼，你查出\n賢者之石到底是什麼了嗎？
+say	[{*}]\nWell, I'm not sure,\nbut I was told that it's\nred and can cure people.\nBut it might be something\nwe're already familiar with.	[{*}]\n嗯，我也不太確定，\n不過聽說它是紅色的，\n還能治療人。\n說不定是我們早就很熟悉的東西。
+say	[Sir Jore]\nThat's all...?\nMaybe it was nothing\nbut a rumor after all.\nA-anyway, please tell me\nwhat you think it might be.	[約洛寧]\n就這樣……？\n說不定那終究只是個傳聞。\n總、總之，\n請告訴我你覺得它可能是什麼。
+say	[Sir Jore]\nWhat...! Huh.\nPerhaps I should just\nforget about the Stone of\nSage and just research.\nStill, I'm so ashamed of\nrelying on a rumor...	[約洛寧]\n什麼……！咦。\n或許我該忘了賢者之石，\n專心研究就好。\n不過，竟然依賴傳聞，\n我真是太丟臉了……
+say	[Sir Jore]\nThank you very much\nfor helping me. Now I can\ngo back to my studies and\nhope that nobody bothers me.\nBut that'll never happen.\n^333333*Sigh...*^000000	[約洛寧]\n非常謝謝你幫我。\n現在我可以回去研究，\n希望不會再有人來打擾我。\n不過那是不可能的。\n^333333＊唉……＊^000000
+say	[Sir Jore]\nW-well, you've earned this\npiece of the Sobbing Starlight.\nFor the next piece, you must visit ^0063FFLady Jesqurienne^000000 in Geffen, the city of magic. Since she travels often, she's probably in the Inn.	[約洛寧]\n嗯、嗯，這塊星淚石的碎片\n是你應得的。\n下一塊碎片，你得去魔法之都吉芬\n找^0063FF吉斯克莉茵小姐^000000。\n她常常旅行，大概在旅館裡。
+say	[Sir Jore]\nO-o-okay then.\nGood luck getting\nall the pieces of \nSobbing Starlight,\n{*}. Farewell~	[約洛寧]\n那、那、那就這樣。\n{*}，\n祝你順利集齊星淚石的碎片。\n再見～
+say	[Sir Jore]\nErr...?\nI don't think\nI quite understood\nyou. What did you say?	[約洛寧]\n呃……？\n我好像沒聽懂你的意思。\n你剛剛說什麼？
+say	[Sir Jore]\nNow you must visit\n^0063FFLady Jesqurienne^000000 in\nGeffen. Good luck\npassing her test.	[約洛寧]\n現在你得去吉芬\n找^0063FF吉斯克莉茵小姐^000000。\n祝你通過她的考驗。
+say	[Sir Jore]\nH-how is this supposed\nto work? Like this? No!\nNo, that's not right!\nThink, Jore, think...\nWhat's the answer?!	[約洛寧]\n這、這到底要怎麼弄？\n這樣嗎？不對！\n不對，不是這樣！\n想啊，約洛寧，快想……\n答案是什麼？！
+say	^3355FFYou find a tense man\nholding test tubes between\nhis fingers, standing in a pile\nof books. He seems to be in\nagony for some reason.	^3355FF你看到一個神情緊繃的男人，\n指間夾著試管，站在一堆書裡。\n他似乎不知為何非常苦惱。
+menu	Speak to him.	跟他說話。
+say	^3355FFToo preoccupied with\nhis thoughts, this strange\nman is unable to hear you.^000000	^3355FF這個怪人想事情想得太入神，\n根本聽不到你說話。^000000
+menu	Try again.	再試一次。
+say	[{*}]\nEXCUSE ME!	[{*}]\n不好意思！
+say	[Sir Jore]\n...!\nOh, h-h-hello.\nSorry, but I'm kind of\nbusy right now. Yes, yes,\nwould you come back at\nprecisely 5:00 PM PST?	[約洛寧]\n……！\n喔，你、你、你好。\n抱歉，我現在有點忙。\n對、對，\n可以請你下午 5:00（PST）準時再來嗎？
+say	[Sir Jore]\nLet's see...\nNow if I recalibrated\nthe faust exhaust, then\nthe bioneutron analyzer\nwould need to be adjusted\nfor cytoplasmic balance...	[約洛寧]\n我看看……\n如果重新校準浮士德排氣裝置，\n那生物中子分析儀\n就得調整細胞質的平衡……
+say	^3355FFYou decide to leave\nhim alone and let him\ncontinue mumbling to\nhimself and playing\nwith his test tubes.^000000	^3355FF你決定不打擾他，\n讓他繼續自言自語，\n擺弄他的試管。^000000
+say	[Sir Jore]\n...z...z...Z	[約洛寧]\n……z……z……Z
+say	[Piru Piru]	[皮洛皮勒]
+say	Oh, I'm sooo tired~\nBut we can't sleep yet.\n*Sob* Master, can't we\njust call it a day already?	喔，好～累喔～\n可是還不能睡。\n＊嗚嗚＊主人，\n今天就到此為止好不好？
+menu	What do you do in here?	你們在這裡做什麼？
+menu	About vanished Alchemists	關於消失的鍊金術師
+menu	What is the Stone of Sage?	賢者之石是什麼？
+say	[Piru Piru]\nMy master, Sir Jore,\nis researching a way to\ncreate artificial life! Still,\nit's not easy and we haven't\naccomplished anything yet...	[皮洛皮勒]\n我的主人約洛寧\n在研究製造人工生命的方法！\n不過這不容易，\n我們到現在還沒有任何成果……
+say	[Piru Piru]\nIt doesn't help that my\nmaster spends all of his\ntime on research. He hasn't\nbeen taking care of himself\nand is losing a lot of weight.\nI'm really worried about him.	[皮洛皮勒]\n而且主人把所有時間都花在研究上，\n完全不照顧自己，\n瘦了好多。\n我真的很擔心他。
+say	[Piru Piru]\nOh, the father and daughter\nwho were both Alchemists, right? Did you know they vanished because they invented the monster potion summoning skill?	[皮洛皮勒]\n喔，那對都是鍊金術師的父女對吧？\n你知道嗎，他們會消失，\n是因為發明了用藥水召喚魔物的技能。
+say	[Piru Piru]\nTheir discovery caused\nsuch great hysteria in the\nscientific community. In the\nend they had no choice but\nto live in seclusion deep\nin the ^CE3131forest to the south^000000.	[皮洛皮勒]\n他們的發現在學術界\n引起了極大的騷動。\n最後他們不得不\n隱居在^CE3131南方的森林^000000深處。
+say	[Piru Piru]\nThey devoted their lives\nto their research, just like\nmy master. If he makes a major\nbreakthrough, we'll have to\ndisappear like they did...	[皮洛皮勒]\n他們跟我的主人一樣，\n把一生都奉獻給研究。\n要是主人有了重大突破，\n我們也得像他們一樣消失……
+say	[Piru Piru]\nHmm? Well, I wouldn't\nknow anything about that.\nIn fact, I'm always staying\nin this lab, so I never hear\nany rumors or news outside.	[皮洛皮勒]\n嗯？那個我就不知道了。\n其實我一直待在這間研究室裡，\n從來沒聽過外面的傳聞或消息。
+say	Everyday we study and\ntake notes and test and\nexperiment and record\nresults and... Horrible!	每天都在研究、做筆記、\n測試、做實驗、記錄結果……\n好可怕！
+say	[Piru Piru]\nAlthough my master and I are the only ones who use this lab, we do have a set working schedule. We work from 10 AM to 5 PM and have our free time from 5 PM to 10 PM, which is when Master goes to bed.	[皮洛皮勒]\n雖然這間研究室只有主人和我在用，\n但我們有固定的作息。\n早上 10 點到下午 5 點工作，\n下午 5 點到晚上 10 點是自由時間，\n晚上 10 點主人就上床睡覺。
+say	[Piru Piru]\nOf course, Master\nis happy if he can\njust do more research.\nIn any case, please visit\nus after 5 PM if you have\nany business with us.	[皮洛皮勒]\n當然，只要能多做點研究，\n主人就很開心了。\n總之，有事找我們的話，\n請在下午 5 點以後再來。
+say	....Zzz...Zzz...\nZzz....Zzz......	……Zzz……Zzz……\nZzz……Zzz……
+menu	Wake her up	叫醒她
+menu	Leave her sleep	讓她繼續睡
+say	[Piru Piru]\nWh-wha...?\nWhy do you gotta\nwake me up? Come back\nafter 10:00 AM tomorrow, kay?	[皮洛皮勒]\n什、什麼……？\n幹嘛叫醒我啦？\n明天早上 10:00 以後再來，好嗎？
+say	[Piru Piru]\nZzzz.....Zzzzz...	[皮洛皮勒]\nZzzz……Zzzzz……
+say	^3355FFYou catch a glimpse\nof a girl heading directly\ninto a deep forest. You decide\nto follow her and see if you can\nlearn more.^000000	^3355FF你瞥見一個女孩\n直直走進森林深處。\n你決定跟上去，\n看看能不能查到更多事。^000000
+say	[Pleur]	[波露]
+say	La la la~\nLa la la~	啦啦啦～\n啦啦啦～
+say	Hmmm...?\nThe Stone of Sage...	嗯……？\n賢者之石……
+say	[Gordon]	[嘉頓]
+say	Hello darling.\nWhat did you do today?	寶貝，\n今天做了些什麼呀？
+say	[Pleur]\nI played Hide-and-Seek\nwith a white bear and a\nblue bear, father.	[波露]\n爸爸，我跟白熊和藍熊\n玩捉迷藏。
+say	[Gordon]\nDarling...\nAren't you tired\nof playing with the\nanimals? We've lived\nin this forest for so long...	[嘉頓]\n寶貝……\n妳不會玩動物玩膩了嗎？\n我們在這座森林住了好久了……
+say	[Pleur]\nDon't worry father, I understand. For now, this is the only place where we can relax and live inpeace. I think we deserve to rest after accomplishing our goals...	[波露]\n別擔心，爸爸，我明白的。\n現在這裡是唯一能讓我們\n安心平靜生活的地方。\n我們完成了目標，\n也該好好休息了……
+say	[Gordon]\nThank you, Pluer.\nI have no regrets about\nour work, but sometimes\nI do wish for a more\ncarefree life for you...	[嘉頓]\n謝謝妳，波露。\n我對我們的研究毫不後悔，\n但有時我真希望\n妳能過得更無憂無慮……
+menu	Roar~!	吼～！
+say	[Pleur]\nNo no no!\nSummon Flora!	[波露]\n不要不要不要！\n生物調撥！
+say	[Gordon]\nGreat Schott!\nSummon... Marine Sphere!	[嘉頓]\n天哪！\n召喚……氣泡蟲！
+say	[Gordon]\nEh?! Don't you know\nhow dangerous this place\nis? What are you doing\nhere in the middle of\nthis forest?	[嘉頓]\n咦？！你不知道這裡有多危險嗎？\n你跑到這片森林中央來做什麼？
+say	[{*}]\nActually, I think\nI've been looking for\nyou. I've been sent on\nan errand to find these\ntwo famous Alchemists.	[{*}]\n其實，我想我一直在找你們。\n有人託我\n來找兩位有名的鍊金術師。
+say	[Gordon]\nMm...?\nWell, we're retired\nnow, but I suppose it'd\ndo no harm if you had\nsomething to ask us...	[嘉頓]\n嗯……？\n我們已經退休了，\n不過你如果有事想問，\n應該也無妨……
+menu	Ask about Stone of Sage	詢問賢者之石的事
+menu	Ask about Alchemy	詢問鍊金術的事
+say	[Gordon]\nStone of Sage?\nHuh. To be honest,\nI don't know anything\nabout it at all. I guess\nits existence is pretty\nmuch just a rumor, really.	[嘉頓]\n賢者之石？\n嗯，老實說，\n我對它完全不了解。\n我想它的存在\n其實就只是傳聞而已。
+say	[Gordon]\nAll I've heard is that\nthe Stone of Sage might\nbe a catylst to transmute\nmaterials into gold. If it\nreally existed, it would be\nthe ultimate alchemic item.	[嘉頓]\n我只聽說，賢者之石\n可能是把物質變成黃金的催化劑。\n如果它真的存在，\n那就是終極的鍊金道具了。
+say	[Pleur]\nHowever, I've also heard\nit's red, can make humans\nimmortal and can cure any\nsort of disease or ailment.\nJust where do these rumors\ncome from? It's crazy...	[波露]\n不過，我也聽說它是紅色的，\n能讓人長生不老，\n還能治好任何疾病或病痛。\n這些傳聞到底是從哪來的？\n太扯了……
+say	[Gordon]\nNow, I even hear that some\npeople are working on trying\nto create the stone themselves.\nIf they succeed, it'll have a huge effect on the entire world!	[嘉頓]\n我甚至聽說，\n有些人正試著自己製造賢者之石。\n要是他們成功了，\n會對整個世界造成巨大的影響！
+say	[Gordon]\nI'm sorry that you've gone\nthrough the trouble of finding\nus for this kind of information. We're retired after all, so we\nmay be out of the loop.	[嘉頓]\n很抱歉，你費了這麼大的工夫找到我們，\n卻只得到這樣的消息。\n畢竟我們已經退休了，\n可能跟不上外面的消息。
+say	[Pleur]\nAlthough we're retired, we\nwould be much interested in\nknowing if someone does manage\nto create such a stone. If that\nhappens, would you tell us?	[波露]\n雖然我們退休了，\n但如果真的有人造出那種石頭，\n我們會很想知道。\n如果真的有，你會告訴我們嗎？
+say	[Gordon]\nNow let me guide you\non a safe path back out\nof this maze. I've lived here\nquite a while, so I can find\nthe exit with my eyes closed.\nFarewell, adventurer~	[嘉頓]\n那麼，讓我帶你\n走一條安全的路離開這座迷宮。\n我在這裡住了很久，\n閉著眼睛都找得到出口。\n再見了，冒險家～
+say	[Pleur]\nI hope you understand that\nmy father and I devoted and sacrificed so much for our work. Finally, we discovered a way to summon monsters using potions.	[波露]\n希望你能理解，\n爸爸和我為了研究奉獻並犧牲了好多。\n最後，我們終於發現了\n用藥水召喚魔物的方法。
+say	[Pleur]\nHowever, too many Alchemists\nhounded us for our information\nonce we announced the results\nof our research. It was more\nthan we could handle...	[波露]\n可是我們一公布研究成果，\n就有太多鍊金術師糾纏著我們\n想打聽消息。\n那實在超出我們能應付的範圍……
+say	[Gordon]\nI'm sorry, but if you have any\nquestions about Alchemy, there\nare many qualified researchers and practitioners out there. We came to this forest to find peace...	[嘉頓]\n很抱歉，如果你有鍊金術方面的問題，\n外面有很多合格的研究者和專家。\n我們是為了尋求平靜\n才來到這座森林的……
+say	[Gordon]\nHah hah hah~\nDid you forget\nwhat you were\ngoing to ask me?	[嘉頓]\n哈哈哈～\n你是不是忘了\n要問我什麼啦？
+say	Oh...!\nYou scared us!\nRoaring like some\nanimal! What do you\nthink you were doing?	喔……！\n你嚇到我們了！\n像野獸一樣吼叫！\n你到底在幹嘛？
+say	Sometimes I miss\nbeing an alchemist.\nBut then again, a man\nof my brilliance and genius\nwould put all those newbie\nscientists to shame~	有時候我會懷念當鍊金術師的日子。\n不過話說回來，\n像我這樣才華洋溢的天才，\n會讓那些菜鳥科學家無地自容的～
+say	[Pleur]\nD...\nD...Daddy!!	[波露]\n爸……\n爸……爸爸！！
+say	[Gordon]\nHeh heh~\nAm I being\ntoo arrogant?	[嘉頓]\n嘿嘿～\n我是不是太自大了？
+say	[Jesqurienne]	[吉斯克莉茵]
+say	Bartender~?\nGive me another drink.	酒保～？\n再給我一杯。
+say	[Jesqurienne]\nAhhhhhh~\nHm? Why hello there,	[吉斯克莉茵]\n啊～～～\n嗯？哎呀，你好啊，
+say	you fine speciman of a man~	英俊瀟灑的帥哥～
+say	you precious, adorable girl~\nI'm Jesqurienne. You've heard\nof me, haven't you? Aren't you surprised to see me?	可愛又惹人疼的小姑娘～\n我是吉斯克莉茵。\n你聽說過我吧？\n看到我不驚訝嗎？
+menu	Oh gosh, it's Jesqurienne!	天啊，是吉斯克莉茵！
+say	Ho ho ho~!\nSurely you\nmust be joking~	呵呵呵～！\n你一定是在開玩笑吧～
+menu	You got me, you got me.	被妳識破了，被妳識破了。
+menu	Nope. Doesn't ring a bell.	沒有，沒聽過。
+say	[Jesqurienne]\nOhohohohoho~!\nI knew it! I knew it!\nThen again, there's little\nthat a famous genius like\nmyself does ^333333not^000000 know!	[吉斯克莉茵]\n喔呵呵呵呵呵～！\n我就知道！我就知道！\n話說回來，像我這種知名天才，\n^333333不^000000知道的事可是少之又少！
+say	[Jesqurienne]\nGah--!\nMy glass is\nalready empty?\nBartender, another\ndrink please~	[吉斯克莉茵]\n嘎──！\n我的杯子已經空了？\n酒保，再來一杯～
+say	[Jesqurienne]\n...\n......\nNow I understand.\nYou've been living\nunder a rock for all\nthis time, haven't you?	[吉斯克莉茵]\n……\n…………\n我懂了。\n你這段時間一直都與世隔絕，\n對吧？
+say	[Jesqurienne]\nBut I guess someone\nas simple minded as you\nwouldn't recognize a famous,\nbrilliant genius once you\nsaw her, wouldn't you?	[吉斯克莉茵]\n不過我想，像你這麼單純的人，\n就算看到知名的天才，\n也認不出來吧？
+say	[Jesqurienne]\nAnyway, I'm so proud\nof my supreme intelligence!\nI may be somewhat obsessive\nabout studying, but that's just another reason to admire me~	[吉斯克莉茵]\n總之，我對自己過人的智慧\n感到非常驕傲！\n我或許有點太執著於讀書，\n但那也只是你該崇拜我的另一個理由～
+say	[Jesqurienne]\nThe Wizard and Sage\nexams? No problem~\nEven the Alchemist test\nwas fairly simple. So far\nI haven't met anyone\nsmarter than me~	[吉斯克莉茵]\n巫師和賢者的考試？\n小意思～\n就連鍊金術師的考試\n也相當簡單。\n到目前為止，我還沒遇過\n比我聰明的人～
+menu	^333333Stuck-up chick.^000000	^333333驕傲的女人。^000000
+menu	Take it easy on the drinks...	酒少喝一點吧……
+say	[Jesqurienne]\nWhat...?\nWhat did you say?\nNo one has ever\nsaid anything like\nthat to me before!\nH-how dare you...	[吉斯克莉茵]\n什麼……？\n你說什麼？\n從來沒有人\n對我說過這種話！\n你、你好大的膽子……
+say	[Jesqurienne]\nProve that you can\nhold a candle to my\nsuperior intellect and\nI'll be willing to accept\nyour little insult! It's time\nfor a Quiz Challenge!	[吉斯克莉茵]\n證明你的智慧\n比得上我的過人才智，\n我就願意接受你的小小侮辱！\n來比問答挑戰吧！
+say	[{*}]\nQuiz... Challenge?\nLike a trivia game?\nBut who's going to\nask us the questions?	[{*}]\n問答……挑戰？\n像是益智遊戲那樣？\n可是要由誰來出題呢？
+say	[Aaron]\nDid someone say\n''Quiz Challenge?''\nI believe I can be\nof assistance.	[艾倫]\n是不是有人說\n「問答挑戰」？\n我想我能幫上忙。
+say	[Jesqurienne]\nProfessor Aaron?\nHo ho~ If he's asking\nthe questions, it looks\nlike your chances of\nbeating me are zero!	[吉斯克莉茵]\n艾倫教授？\n呵呵～如果由他出題，\n看來你贏我的機會是零了！
+say	[Jesqurienne]\nHo ho ho~\nPlenty of people have\ntold me not to drink so\nmuch. But once I start\nI can't stop. I love to\ndrink that much!	[吉斯克莉茵]\n呵呵呵～\n很多人都叫我別喝那麼多。\n可是我一喝就停不下來。\n我就是那麼愛喝！
+say	[Jesqurienne]\nAnd...\nSometimes I'd rather\nlook at the world through\nthese hazy eyes. See things\nthe way I want to see them...	[吉斯克莉茵]\n而且……\n有時候我寧願用這雙朦朧的醉眼\n看這個世界。\n只看見我想看的樣子……
+say	It amuses me that\nyou think that you'd\nstand a chance against\nme in a Quiz Challenge.\nHo ho ho ho ho~!	你以為在問答挑戰上\n有機會贏我，\n真是太好笑了。\n呵呵呵呵呵～！
+say	[Jesqurienne]\nProfessor Aaron\nis waiting for you\nto ask him to begin.\nAnd I'm waiting for the\nmoment when you realize\nyou have no hope of winning!	[吉斯克莉茵]\n艾倫教授在等你\n請他開始。\n而我在等你發現\n自己根本沒希望贏的那一刻！
+say	Bwahahahaha!\nYou should have known\nfrom the beginning that you\nnever had a chance! Of course,\nI did, but you know, I guess you had to learn for yourself.	哇哈哈哈哈！\n你一開始就該知道\n自己根本沒機會！\n當然，我早就知道了，\n不過你嘛，大概得親自體會才懂。
+say	[Jesqurienne]\nI'd insult you if it weren't for the fact that you embarassed yourself enough during the Quiz Challenge. As a matter of fact, I'll even forgive you for wounding my pride earlier.	[吉斯克莉茵]\n要不是你在問答挑戰中已經夠丟臉了，\n我早就開口罵你了。\n其實，我甚至願意原諒你\n剛才傷了我的自尊。
+say	[Jesqurienne]\nCan you believe it?\nEven drunk I can beat\nyou in a test of intelligence!\nBwahaha! I can't believe how\nsimple minded you are...!	[吉斯克莉茵]\n你相信嗎？\n就算喝醉了，\n比智力我也能贏你！\n哇哈哈！真不敢相信\n你頭腦這麼簡單……！
+menu	I can't let you win!	我不能讓妳贏！
+menu	Darn it...	可惡……
+say	[Jesqurienne]\nYou're a slow learner,\naren't you? Well, I welcome\nyour ''challenge'' anytime!\nBwah hah hah hah hah~!	[吉斯克莉茵]\n你還真是學不乖啊？\n好吧，隨時歡迎你來「挑戰」！\n哇哈哈哈哈哈～！
+say	[Jesqurienne]\nJust now you realize\nhow pitiful your intellect\nis compared to mine? Ho ho ho!\nThere's hope for every fool!	[吉斯克莉茵]\n現在才發現\n你的智力跟我比起來有多可憐？\n呵呵呵！\n笨蛋也是有希望的嘛！
+say	What...?\nI... I...\nI don't b-believe it.	什麼……？\n我……我……\n我不、不敢相信。
+say	[Jesqurienne]\nI lost...\nM-maybe you were right.\nI am arrogant after all...\nI should stop drinking so\nmuch. Travel around and\nbroaden my knowledge...	[吉斯克莉茵]\n我輸了……\n或、或許你說得對。\n我果然很自大……\n我應該少喝一點，\n到處旅行，增廣見聞……
+say	[Jesqurienne]\nYou're the only\none who has been\nable to beat me in\na battle of minds.\nW-who are you...?	[吉斯克莉茵]\n你是唯一一個\n在鬥智中贏過我的人。\n你、你是誰……？
+say	[Jesqurienne]\n{*}...\nI will remember that.	[吉斯克莉茵]\n{*}……\n我會記住的。
+say	Here...\nMy old friend, Metz, told\nme to give this to someone\nwho is worthy. I was going\nto keep it, but I suppose\nyou're its true owner...	給你……\n我的老朋友梅茲叫我\n把這個交給有資格的人。\n我本來想自己留著，\n不過我想你才是它真正的主人……
+say	[Jesqurienne]\nIf you want to know more about the Sobbing Starlight, find a man named ^3131CEDearles^000000. It may be hard to find him since he wanders from place to place, but it might help to know that he loves gambling...	[吉斯克莉茵]\n如果你想多了解星淚石，\n就去找一個叫^3131CE迪爾勒斯^000000的男人。\n他到處流浪，可能很難找，\n不過告訴你，他很愛賭博，\n這或許有幫助……
+say	[Jesqurienne]\nGood luck finding\nDearles. I'm taking\nthis loss pretty badly,\nso I think I'll stay here\nand have another drink.\nFarewell, {*}.	[吉斯克莉茵]\n祝你順利找到迪爾勒斯。\n這次輸得我很難受，\n我想我就留在這裡再喝一杯。\n再見了，{*}。
+say	Ooooh...\nMy head...\nOh...! It's you...!\nSo did you find Dearles?	喔喔喔……\n我的頭……\n喔……！是你……！\n那你找到迪爾勒斯了嗎？
+say	[Jesqurienne]\nHmm...\nHe's addicted to\ngambling, so maybe you\ncan find him some place\nwhere you can do that...	[吉斯克莉茵]\n嗯……\n他沉迷賭博，\n說不定你能在可以賭博的地方\n找到他……
+say	OoOooOhh~\nSooooo dizzy.\nMaybe I drank\ntoo much again~	喔喔喔喔～\n好～暈喔。\n我大概又喝太多了～
+say	[Aaron]	[艾倫]
+say	Alright, before\nwe begin, let me\ntell you the rules...	好，開始之前，\n我先告訴你們規則……
+say	[Aaron]\nI'm going to give you\nten multiple choice questions.\nSince this is an impromptu\nexhibition bout, I'm going to\nuse questions that I use\nin teaching my class.	[艾倫]\n我會出 10 道選擇題。\n因為這是臨時的表演賽，\n我會用我上課時\n用的題目。
+say	[Aaron]\nAlright...\nI'm almost finished\ncompiling the questions.\nWe're ready to go when\nyou're ready to begin!	[艾倫]\n好……\n題目我快整理好了。\n你準備好就可以開始！
+say	1. Which NPC is\nnot relevant to the\nBlacksmith Job Quest?	1. 下列哪一位 NPC\n跟鐵匠轉職任務無關？
+menu	Wickebine	修咖巴殷
+menu	Barcardi	巴爾卡帝
+menu	Krongast	哥倫卡史特
+say	1. Which item is not\nrelevant to the creation\nof a Counteragent?	1. 下列哪一項道具\n跟製作中和劑無關？
+say	1. Choose the\nmonster that is\na different size\nthan the others.	1. 請選出體型\n跟其他魔物不同的魔物。
+menu	Giant Whisper	巨大白幽靈
+menu	Marine	氣泡蟲
+menu	Kobold Archer	犬妖弓箭手
+say	[Jesqurienne]\nHeh heh...\nThe first question\nis always too easy!	[吉斯克莉茵]\n嘿嘿……\n第一題永遠都太簡單了！
+say	[Jesqurienne]\nHuh...?\nHow can I not know\nthe answer to this?!	[吉斯克莉茵]\n咦……？\n這題我怎麼會不知道？！
+say	[Aaron]\n2. Choose the skill\nrelated to the Priest's\nB.S. Sacramenti from the\nones displayed in the list.	[艾倫]\n2. 請從列出的技能中，\n選出跟祭司的聖之祈福\n有關的技能。
+menu	Lex Divina	沉默之術
+menu	Gloria	幸運之頌歌
+menu	Recovery	痊癒術
+menu	Sanctuary	光耀之堂
+say	[Aaron]\n2. Choose the material that\nis not related to the creation\nof a Condensed White Potion.	[艾倫]\n2. 請選出跟製作白色纖細藥水\n無關的材料。
+menu	Medicine Bowl	藥缽
+menu	Witch Starsand	魔女之星沙
+menu	Empty Bottle	空瓶
+menu	Empty Potion Bottle	空藥瓶
+say	[Aaron]\n2. Choose the item that is\nnecessary for a Blacksmith\nto create a Gladius.	[艾倫]\n2. 請選出鐵匠製作長柄短劍時\n必須用到的道具。
+menu	Zircon	青綠寶石
+menu	Cursed Ruby	詛咒紅寶石
+say	[Jesqurienne]\nHo ho ho ho~!\nI know the answer.\nAny fool should know\nthis. But do you?	[吉斯克莉茵]\n呵呵呵呵～！\n我知道答案。\n笨蛋都該知道這題。\n可是你知道嗎？
+say	[Jesqurienne]\nOh...\nI knew the answer\nto this just yesterday!\nWhy can't I think of it now?!	[吉斯克莉茵]\n喔……\n這題的答案我昨天還知道的！\n為什麼現在想不起來？！
+say	[Aaron]\n3. Choose the\nproperty that is\nunrelated to the\nMage's Bolt type skills.	[艾倫]\n3. 請選出跟魔法師的箭矢類技能\n無關的屬性。
+say	[Aaron]\n3. What is the\nBunny Band's DEF\nand its added ability?	[艾倫]\n3. 兔耳髮圈的防禦力\n與附加能力是什麼？
+say	[Aaron]\n3. Choose the prefix or\nsuffix that is incorrectly\nmatched with its Monster\nCard name.	[艾倫]\n3. 請選出魔物卡片名稱\n與其前綴或後綴\n配對錯誤的選項。
+menu	Hornet Card - Martyr	蜂兵卡片－殉教者的
+menu	Requiem - Chaos	諾可伊卡片－混沌的
+menu	Wormtail - Clever	森靈卡片－聰明的
+menu	Golem - Immortal	巨石怪卡片－不朽的
+say	[Jesqurienne]\nAh...\nThat's another\npoint for me!	[吉斯克莉茵]\n啊……\n我又得一分了！
+say	[Jesqurienne]\nz...z...Z\nW-what? Oh!\nWell, I won't need\nthat point anyway...	[吉斯克莉茵]\nz……z……Z\n什、什麼？喔！\n反正那一分我也不需要……
+say	[Jesqurienne]\nLet's check our\nscores, shall we?\n.................	[吉斯克莉茵]\n來看看我們的分數吧？\n………………
+say	[Jesqurienne]\nHeh heh...\nIt looks like\nI'm beating you!\nBut you shouldn't\nbe surprised...	[吉斯克莉茵]\n嘿嘿……\n看來我領先你喔！\n不過你也不必驚訝……
+say	[Jesqurienne]\nStill, you're\nsmarter than\nI thought you'd be...	[吉斯克莉茵]\n不過，你比我想的還聰明……
+say	[Jesqurienne]\nW-wait a minute!\nH-how could you\nhave more points\nthan me?! I better\nget serious!	[吉斯克莉茵]\n等、等一下！\n你、你怎麼可能\n分數比我高？！\n我得認真一點了！
+say	[Aaron]\n^333333*Ahem!*^000000\nQuestion\nnumber four!	[艾倫]\n^333333＊咳咳！＊^000000\n第 4 題！
+say	[Aaron]\n4. Choose the correct\nname of the ruler of the\nRune-Midgarts Kingdom.	[艾倫]\n4. 請選出\n盧恩-米德加茲王國國王\n正確的名字。
+menu	Tristan lll	特里斯丹3世
+menu	Tristram lll	特里斯坦3世
+menu	Tristar lll	特里斯塔3世
+menu	Trust lll	特拉斯特3世
+say	[Aaron]\n4. Choose the monster\nthat is a different type\nthan the others.	[艾倫]\n4. 請選出種族\n跟其他魔物不同的魔物。
+menu	Hatii	卡崙
+menu	Explosion	爆炎蝙蝠
+say	[Jesqurienne]\nThat counts as\na question? You're\nbeing too easy!	[吉斯克莉茵]\n這也算題目？\n你出得太簡單了吧！
+say	[Jesqurienne]\nI know the\nanswer! W-why\ncan't I think of\nit right now?!	[吉斯克莉茵]\n我知道答案！\n為、為什麼現在\n想不起來？！
+say	[Jesqurienne]\nHeh heh~ It looks\nlike I have the lead.\nBut that's only natural for\nsomeone as brilliant as me~	[吉斯克莉茵]\n嘿嘿～看來我領先了。\n不過對我這麼聰明的人來說，\n這是理所當然的～
+say	[Jesqurienne]\nUp till now\nyou've managed\nto keep up with\nme. Huh. So you're\nnot a total idiot...	[吉斯克莉茵]\n到目前為止，\n你都還跟得上我。\n嗯，看來你也不是個徹底的笨蛋嘛……
+say	[Jesqurienne]\nHeh heh~ It looks\nlike I have the lead.\nBut that's only natural for\nsomeone as brilliant a--\nWait. How do you have\nmore points than me?!	[吉斯克莉茵]\n嘿嘿～看來我領先了。\n不過對我這麼聰明的人來說，\n這是理所當──\n等等，你的分數怎麼比我高？！
+say	[Aaron]\n5. Choose the monster\nwhich does not drop the\n'Yggdrasil Leaf' item.	[艾倫]\n5. 請選出不會掉落\n「天地樹葉子」的魔物。
+say	[Aaron]\n5. Choose the job class\nthat cannot equip Silk Robe.	[艾倫]\n5. 請選出無法裝備\n絲質外袍的職業。
+menu	Hunter	獵人
+say	[Aaron]\n5. Choose the level\nrequirement for entering\nthe PvP Room.	[艾倫]\n5. 請選出進入 PvP 房間\n需要的等級。
+say	[Jesqurienne]\nI didn't have\nto think very hard\nto know the answer.\nAre you still thinking?\nI wouldn't think you'd know!	[吉斯克莉茵]\n這題我根本不用想就知道答案。\n你還在想嗎？\n我就知道你不會！
+say	[Jesqurienne]\nI...\nHold on,\nI know this one...\n(Oh craaaaaap!)	[吉斯克莉茵]\n我……\n等一下，\n這題我知道……\n（慘了慘了慘了！）
+say	[Jesqurienne]\nOh? What a surprise.\nI'm in the lead. I know\nthe suspense must be\nkilling you, but I'm pretty\nsure who the winner will\nbe. Me me me meee~	[吉斯克莉茵]\n喔？真意外。\n我領先耶。\n我知道你一定緊張得要命，\n不過贏家是誰我很清楚。\n是我我我我～
+say	[Jesqurienne]\nAre you copying\nmy answers? Because\nthere's no way we can\nbe tied right now...	[吉斯克莉茵]\n你是不是在抄我的答案？\n我們現在不可能同分啊……
+say	[Jesqurienne]\nI...\nI must be more\ndrunk than I thought\nif I'm losing right now...	[吉斯克莉茵]\n我……\n現在居然輸了，\n看來我比自己以為的還醉……
+say	[Aaron]\n6. What is the\ncorrect weight\nfor 1 Empty Bottle?	[艾倫]\n6. 1 個空瓶的\n正確重量是多少？
+say	[Aaron]\n6. Choose the\ncorrect DEF for\nthe Indian Filet item.	[艾倫]\n6. 請選出\n印地安髮箍的\n正確防禦力。
+say	[Aaron]\n6. What is the\ncity closest to\nTurtle Island?	[艾倫]\n6. 離烏龜島\n最近的城市是哪一個？
+say	[Jesqurienne]\n^333333*Sigh...*^000000\nSimple questions,\nsimple answers.\nDid you get it?	[吉斯克莉茵]\n^333333＊唉……＊^000000\n簡單的問題，簡單的答案。\n你答對了嗎？
+say	[Jesqurienne]\nW-wait...!\nI know the\nanswer to this\none! Just let me\nth-think...!	[吉斯克莉茵]\n等、等一下……！\n這題我知道答案！\n讓我想、想一下……！
+say	[Jesqurienne]\nOh, look at that.\nI have more points\nthan you. I know, it\nmust be frustrating\ntrying to keep up.	[吉斯克莉茵]\n喔，你看。\n我的分數比你高。\n我知道，想跟上我\n一定很挫折吧。
+say	[Jesqurienne]\nMmm...?\nHow are you cheating?!\nYou having the same score\nas me must be impossible!	[吉斯克莉茵]\n嗯……？\n你是怎麼作弊的？！\n你跟我同分，\n這根本不可能！
+say	[Jesqurienne]\nI don't understand.\nYou have a higher sco--\nI don't-- How can yo--\nWhy is this happening?	[吉斯克莉茵]\n我不懂。\n你的分數比我高──\n我不──你怎麼會──\n為什麼會這樣？
+say	[Aaron]\n7. Fifty-one multiplied\nby fifteen, divided by three,\nplus five is equal to...?	[艾倫]\n7. 五十一乘以十五，\n除以三，再加五，\n等於……？
+say	[Aaron]\n7. Four thousand five hundred sixty divided by four, divided by two, plus three is equal to...?	[艾倫]\n7. 四千五百六十除以四，\n再除以二，再加三，\n等於……？
+say	[Aaron]\n7. Three thousand one hundred\ntwo added to five hundred, plus four, divided by six equals...	[艾倫]\n7. 三千一百零二加五百，\n再加四，除以六，\n等於……
+say	[Jesqurienne]\nMath?\nMy mind is\na veritable\ncalculator!\nHo ho ho~!	[吉斯克莉茵]\n數學？\n我的腦袋\n根本就是一台計算機！\n呵呵呵～！
+say	[Jesqurienne]\nWhat the--?!\nWhy is all the math\nwritten out in words\ninstead of the traditional\nnumerics and symbols?!\nA-answer me--!!	[吉斯克莉茵]\n搞什麼──？！\n為什麼數學題要用國字寫，\n不用一般的數字和符號？！\n回、回答我──！！
+say	[Jesqurienne]\nAh. Did I tell you\nI was in the lead\nright now? Well, let\nme remind you, in case\nI forget. Ho ho ho ho~!	[吉斯克莉茵]\n啊。我跟你說過\n我現在領先了嗎？\n那我再提醒你一次，\n免得我忘了。\n呵呵呵呵～！
+say	[Jesqurienne]\nThat's it.\nI don't understand\nhow your score is\nequal to mine. Are\nyou getting bonus\npoints somehow?!	[吉斯克莉茵]\n夠了。\n我不懂你的分數\n怎麼會跟我一樣。\n你是不是偷偷拿了\n加分？！
+say	[Jesqurienne]\nThere's no other\nexplanation! You've\ngot to be using some\nsort of crib sheet! But\nwhere are you hiding it?	[吉斯克莉茵]\n沒有其他解釋了！\n你一定是用了小抄！\n可是你藏在哪裡？
+say	[Aaron]\n8. Choose the building\nthat is the closest to the\nItem Upgrade Place in Juno.	[艾倫]\n8. 請選出離朱諾的\n道具精煉所最近的建築物。
+menu	Monster Library	魔物圖書館
+say	[Aaron]\n8. Choose the Hunter's\nTrap skill which does not\ninflict Property Damage.	[艾倫]\n8. 請選出不會造成屬性傷害的\n獵人陷阱技能。
+menu	Claymore Trap	爆散陷阱
+menu	Freezing Trap	霜凍陷阱
+menu	Shockwave Trap	魔耗陷阱
+say	[Jesqurienne]\nHah hah~!\nThat was a\npiece of cake!	[吉斯克莉茵]\n哈哈～！\n這題簡直是小菜一碟！
+say	[Jesqurienne]\nGrrr...\nWhy don't\nI know this one?!	[吉斯克莉茵]\n咕嚕嚕……\n這題我怎麼會不知道？！
+say	[Jesqurienne]\nI know, you're wondering\nhow such an intelligent\nperson can exist. Well,\nI guess my intellect sort\nof balances the stupidity\nof the rest of the world...	[吉斯克莉茵]\n我知道，你在想\n世上怎麼會有這麼聰明的人。\n嗯，我想我的智慧\n大概是用來平衡\n這世上其他人的愚蠢吧……
+say	[Jesqurienne]\nHow can our scores\nbe equal? No... No...\nThink, Jesqurienne...\nTime travel isn't possible.\nBut why would you time travel\nfor the answers to a quiz?	[吉斯克莉茵]\n我們的分數怎麼會一樣？\n不……不……\n想想看，吉斯克莉茵……\n時光旅行是不可能的。\n而且誰會為了問答題的答案\n去時光旅行啊？
+say	[Jesqurienne]\nI... I don't\nget it. H-how are\nyou w-winning? M-my\nwhole perception of\nreality is starting t-to...	[吉斯克莉茵]\n我……我不懂。\n你、你怎麼會贏？\n我、我對現實的認知\n開、開始……
+say	[Aaron]\n9. Which monster would\nreceive the most damage\nfrom a Fire Property Dagger?	[艾倫]\n9. 用火屬性短劍攻擊時，\n哪一隻魔物受到的傷害最大？
+say	[Aaron]\n9. Choose the monster\non which the Mage skill,\n''Stone Curse,'' is ineffective. ^FFFFFFaaaaaa aaaaaaa aaaaaa aaaaaaa aaaaaaaaa^000000	[艾倫]\n9. 請選出魔法師技能\n「石化術」無效的魔物。^FFFFFFaaaaaa aaaaaaa aaaaaa aaaaaaa aaaaaaaaa^000000
+say	[Jesqurienne]\nAhhh...\nI'm just breezing\nthrough this Quiz Challenge!\nAren't you having a hard time?	[吉斯克莉茵]\n啊……\n這場問答挑戰我輕鬆過關！\n你是不是很吃力啊？
+say	[Jesqurienne]\nHuh...?\nI don't understand\nwhy I don't know this...	[吉斯克莉茵]\n咦……？\n我不懂這題我怎麼會不知道……
+say	[Jesqurienne]\nBwahahaha!\nOnly one question\nleft! You have to get\nthis one right or I'll\ncall you stupid forever!	[吉斯克莉茵]\n哇哈哈哈！\n只剩一題了！\n這題你一定要答對，\n不然我就叫你一輩子笨蛋！
+say	[Jesqurienne]\nWe're tied?!\nOh no... I better\nget this last question\nright. (And I hope that\nyou get it wrong!)	[吉斯克莉茵]\n我們同分？！\n糟了……最後這題我得答對才行。\n（希望你答錯！）
+say	[Jesqurienne]\nI'm losing?!\nAnd we're at the\nlast question already?!	[吉斯克莉茵]\n我輸了？！\n而且已經到最後一題了？！
+say	[Aaron]\n10. Choose the NPC\nthat looks different\nthan all the others.	[艾倫]\n10. 請選出外觀\n跟其他人不一樣的 NPC。
+menu	Prontera Hollgrehenn	普隆德拉的忽克連
+menu	Prontera Doll Merchant	普隆德拉的娃娃商人
+menu	Izlude Meat Merchant	依斯魯得島的肉商
+menu	Morocc Meat Merchant	夢羅克的肉商
+say	[Aaron]\n10. Choose the item\nthat cannot be equipped\nby Novice class characters.	[艾倫]\n10. 請選出初學者系職業\n無法裝備的道具。
+menu	Funeral Hat	葬禮帽
+menu	Shackles	腳鍊
+say	[Jesqurienne]\nAs usual, I got\nthe last question\nabsolutely right~	[吉斯克莉茵]\n一如往常，\n最後一題我完全答對了～
+say	[Jesqurienne]\nHuh...\nWh-what was\nthe question again?\nNooo, I missed it!	[吉斯克莉茵]\n咦……\n剛、剛剛題目是什麼？\n不～我漏聽了！
+say	[Aaron]\nOkay, the quiz\nis over! Now, I'll\nreveal the results\nof the competitors...	[艾倫]\n好，問答結束！\n現在我來公布\n參賽者的成績……
+say	[Aaron]\nUmm...\n{*}:\n{*} points!	[艾倫]\n嗯……\n{*}：\n{*} 分！
+say	[Aaron]\nJesqurienne...\n{*} points!	[艾倫]\n吉斯克莉茵……\n{*} 分！
+say	[Jesqurienne]\nBwahahaha!\nI win! I knew it!\nHo ho ho ho ho ho~	[吉斯克莉茵]\n哇哈哈哈！\n我贏了！我就知道！\n呵呵呵呵呵呵～
+say	[Jesqurienne]\nTied?! \nAlright, I'm impressed.\nI'll admit, you're much\nsmarter than I thought...	[吉斯克莉茵]\n同分？！\n好吧，我很佩服。\n我承認，你比我想的聰明多了……
+say	[Jesqurienne]\nNo...!\nI can't...\nBelieve this...	[吉斯克莉茵]\n不……！\n我不敢……\n相信……
+say	[Aaron]\nThank you\nfor playing!\n.......................\n...........................\nAlright, back to drinking!	[艾倫]\n謝謝參加！\n…………………………\n……………………………\n好，回去喝酒吧！
+say	Goodness...!\nEither these beer\ngoggles are on too tight,\nor you're the most gorgeous\nwoman I've seen in my life!	天啊……！\n要不是我喝茫了眼花，\n就是妳是我這輩子見過\n最美的女人！
+menu	Um, I'm a dude...	呃，我是男的……
+say	[Aaron]\nN-no...!\nM-maybe I should\ntake it easy on the\nalcohol. I do have classes\nto teach tomorrow anyway...	[艾倫]\n不、不會吧……！\n我、我大概該少喝點酒了。\n反正明天還有課要上……
+menu	Why, thank you~	哎呀，謝謝你～
+say	[Aaron]\nAh, yes. Your\nsense of style, your\nmagnificent body. Everything\nabout you is beautiful! Not just that, but you're also intelligent!	[艾倫]\n啊，沒錯。\n妳的品味、妳迷人的身材，\n妳的一切都好美！\n不只這樣，妳還很聰明！
+say	[Aaron]\nI should know!\nNot only do I teach\nclasses, but I'm also\na Quiz Challenge moderater\nmaster in my spare time~\nYou're truly a jewel...	[艾倫]\n我最清楚了！\n我不只教書，\n閒暇時還是問答挑戰的主持高手～\n妳真是一顆珍寶……
+say	[Dearles]	[迪爾勒斯]
+say	No...! Damn it,\nnot again! When's\nmy lucky streak\ngonna start?	不……！可惡，\n又來了！\n我的好運什麼時候\n才會開始啊？
+say	[Dearles]\nHey, you've got that look\nlike you want something from	[迪爾勒斯]\n嘿，你那副表情，\n好像想跟
+say	me. Hah! You are poor!	我要什麼東西。哈！你這個窮鬼！
+say	It also looks like you're low on cash~! Well, this is what guys like me to do to shameless\nmoochers like you!	看起來你也沒什麼錢嘛～！\n哼，對付你這種厚臉皮的伸手牌，\n我這種人就是這樣做的！
+say	me. It also looks like you got zeny to spare! I think I'll help myself and borrow some of your cash!\n^FF0000Yoink!^000000	我要什麼東西。看起來你還有閒錢嘛！\n那我就不客氣，跟你借點錢啦！\n^FF0000拿來吧！^000000
+menu	Just pass by.	路過而已。
+say	[Dearles]\nWhat is it?!\nI'm not in the mood\nfor chatting with complete\nand total strangers, so\nget to the point~!	[迪爾勒斯]\n什麼事？！\n我沒心情跟陌生人聊天，\n有話快說～！
+menu	I'm here for Metz...?	我是為了梅茲來的……？
+say	[Dearles]\nWha...? You bother\nme and make lose this\ngame for nothing? For that,\nI'll freakin' beat you to near\nfreakin' death! Bam bam bam!	[迪爾勒斯]\n啥……？\n你來煩我害我輸了這一局，\n結果什麼事都沒有？\n看我把你揍個半死！\n砰砰砰！
+say	[Dearles]\nOh. You're here for\nthe Sobbing Starlight, huh? If you wanna take my test, there's *ahem* a fee of 30,000 zeny. So take it or leave it, capish?	[迪爾勒斯]\n喔，你是為了星淚石來的啊？\n想接受我的考驗，\n＊咳咳＊要付 30,000 Zeny 的手續費。\n要不要隨你，懂嗎？
+say	[Dearles]\nI'll have nothing\nto do with you if you\ncan't pay up. Just think\nof the fee as a preliminary\nfor my test. You know, to\nweed out the riffraff.	[迪爾勒斯]\n付不出錢，我就不跟你打交道。\n就把手續費當成我考驗的預賽吧。\n你懂的，用來篩掉那些雜魚。
+say	[Dearles]\nCrap...!\nI'm almost broke!\nBut I gotta win all\nmy cash back! How can\nI raise more money fast\nwithout actually working...	[迪爾勒斯]\n可惡……！\n我快破產了！\n可是我一定要把錢全贏回來！\n有沒有不用工作\n就能快速籌到錢的辦法……
+say	Eh heh heh~\nSoooooo, did you\nbring the money?	嘿嘿嘿～\n所～以～你把錢\n帶來了嗎？
+menu	Here you are...	拿去……
+say	[Dearles]\nUmmm.......	[迪爾勒斯]\n嗯……
+say	When I say 30,000 zeny,\nI mean 30,000 zeny! I'll let\nyou off on account of you looking like you're not smart enough to know how to count. But pull this\non me again and I'll...!	我說 30,000 Zeny，\n就是 30,000 Zeny！\n看你一副連數數都不會的樣子，\n這次就放過你。\n下次再敢這樣，我就……！
+say	Heh heh~\nThat's thirty grand,\nalright! Okay, come back\nto me tomorrow night and\nwe'll start your test...	嘿嘿～\n3 萬元沒錯！\n好，明天晚上再來找我，\n我們就開始你的考驗……
+say	[Dearles]\nHuh...?\nAlright, but you\nbetter hurry. I can\nchange my mind at\nany time, you know!	[迪爾勒斯]\n嗯……？\n好啊，不過你最好快一點。\n我隨時都可能改變主意喔！
+say	Nice, you're here\njust in time. Well,\nall that matters is that\nyou come during the night.	不錯，你來得正是時候。\n反正只要晚上來就好。
+say	[Dearles]\nYou're wondering how\na guy like me is pals with\nMetz, but that's none of your\nbusiness. I guess I gotta keep\nthis promise to him, so when\nyou're ready, say the word.	[迪爾勒斯]\n你一定在想，\n像我這種人怎麼會跟梅茲是朋友，\n不過那不關你的事。\n我想我得遵守跟他的約定，\n所以你準備好了就說一聲。
+say	Hey... When I say\n''tomorrow night,'' I mean,\ncome and talk to me at nighttime! Don't you know anything about shady dealings?! Pfft! Adventurers...	喂……我說「明天晚上」，\n意思是晚上再來找我說話！\n你連見不得光的交易\n都一點概念也沒有嗎？！\n嘖！冒險家……
+say	Alright! I want you to\nbring me a bunch of items!\nYeah, I know, you're a real\npro at this, but let me set\nyou straight before you blow\nthis off as a piece of cake...	好啦！我要你帶一堆東西來給我！\n對啦，我知道你是這方面的老手，\n不過在你把它當成小菜一碟之前，\n我先把話說清楚……
+say	[Dearles]\nI'm not gonna give you an\nexact list of items I want. Oh\nno, what you gotta do is bring\nme artsy crafts. This test is\ngonna judge your appreciation\nfor... Craftsmanship~	[迪爾勒斯]\n我不會給你確切的物品清單。\n喔不，你要帶來的是工藝品。\n這個考驗要評估你對……\n工藝的鑑賞力～
+say	[Dearles]\nSince I'm seeing whether\nor not you got good taste,\nvariety is the important thing\nhere. So don't bring freakin'\na hundred of the same object.\nJust one of each kind'll do.	[迪爾勒斯]\n既然我要看你品味好不好，\n重點就在於種類多樣。\n所以別給我帶一百個一樣的東西來。\n每種一個就夠了。
+say	[Dearles]\nWhat are you\nstandin' around\nwaiting for? Bring\nthose collection items!	[迪爾勒斯]\n你還站在那裡等什麼？\n快去把收集品帶來！
+say	Ah, so is this\nthe stuff you brought?\nLemme take a look-see...	啊，這就是你帶來的東西？\n讓我瞧瞧……
+say	[Dearles]\nNice, nice~\nThese'll sell for--\nEr, I'm glad to say\nthat you pass for now.	[迪爾勒斯]\n不錯不錯～\n這些可以賣到──\n呃，很高興告訴你，\n你暫時過關了。
+say	[Dearles]\nI think you're ready\nfor the next step. Now,\nI'm gonna send you to\nLamadin for Part Two\nof my test. Yeah, I know...	[迪爾勒斯]\n我想你可以進行下一步了。\n現在我要派你去找拉瑪丁，\n進行我考驗的第二部分。\n對，我知道……
+say	[Dearles]\nHmm... Some of this\nstuff looks good, but\nthere isn't enough variety\nhere that proves your eye for\ncraftsmanship. Come back\nwith more stuff, alright?	[迪爾勒斯]\n嗯……有些東西看起來不錯，\n可是種類不夠多，\n不足以證明你懂工藝。\n多帶點東西再來，好嗎？
+say	[Dearles]\nHmm...\nAll the stuff you're\ncarrying? Worthless junk!\nGo and find stuff that was\nskillfully crafted, okay?	[迪爾勒斯]\n嗯……\n你身上帶的這些東西？\n全是沒用的垃圾！\n去找些手藝精巧的東西來，好嗎？
+say	[Dearles]\nAnd by crafts I don't mean\npotions, weapons, equipment,\nnone of that. Just think of, well, stuff you'd show off in your rooom and you'll be on the right track. Remember, variety!	[迪爾勒斯]\n還有，我說的工藝品\n不是藥水、武器、裝備那些東西。\n就想想看，會拿來擺在房間裡炫耀的東西，\n這樣方向就對了。\n記住，種類要多！
+say	Hey, you gotta\nfinish Part Two of\nmy test. I'm gonna send\nyou to Lamadin now...	喂，你得完成\n我考驗的第二部分。\n我現在就派你去找拉瑪丁……
+say	You failed Part Two,\nthe rhythm portion of\nmy freakin' test?! If you\nwanna try again, you're\nwelcome to another chance...	你沒通過第二部分，\n就是我那該死考驗的節奏測驗？！\n想再試的話，\n我可以再給你一次機會……
+say	[Dearles]\nOkay...\nJust keep in mind\nthat Part Two was \nsupposed to be\nthe easy part...	[迪爾勒斯]\n好吧……\n只是你要記住，\n第二部分本來應該是\n最簡單的部分……
+say	[Dearles]\nWhat...?\nAlright, but you\nreally shouldn't give\nup. I mean, Part Two is\nsupposed to be ridiculously\neasy. I made it that way...	[迪爾勒斯]\n什麼……？\n好吧，可是你真的不該放棄。\n我是說，第二部分應該簡單到很扯才對。\n我是故意設計成那樣的……
+say	Alright, Lamadin\ntells me you passed.\nNot the best performance,\nbut it's good enough.	好，拉瑪丁跟我說你過關了。\n表現不算最好，\n不過夠了。
+say	[Dearles]\nAlright, take this chunk\nof Sobbing Starlight and\ngo find someone named,\num, ''Bakerlan'' in Alberta.	[迪爾勒斯]\n好，拿著這塊星淚石，\n去艾爾貝塔找一個叫，\n呃，「貝克蘭」的人。
+say	[Dearles]\nWell, that's it.\nThere's no reason\nfor you to ever see\nme again. But yeah,\ngood luck with that\nSobbing Starlight business.	[迪爾勒斯]\n好，就這樣。\n你以後也沒理由再來見我了。\n不過嘛，\n祝你星淚石的事一切順利。
+say	Lamadin tells me\nyou passed. Since you\ndid so good, I'm gonna\ngive you ^333333some^000000 of your money\nback. Not all, but most of it.\nIsn't that reward enough?	拉瑪丁跟我說你過關了。\n既然你表現得這麼好，\n我就還你^333333一些^000000錢。\n不是全部，不過大部分。\n這樣的獎勵夠了吧？
+say	me. It also looks like you're low on cash~! Well, this is what guys like me to do to shameless\nmoochers like you!	我要什麼東西。看起來你也沒什麼錢嘛～！\n哼，對付你這種厚臉皮的伸手牌，\n我這種人就是這樣做的！
+say	me. It also looks like you got zeny to spare! I think I'll help myself and borrow some of your cash!\n^FF0000Yoink!^000000\nGiggle giggle..	我要什麼東西。看起來你還有閒錢嘛！\n那我就不客氣，跟你借點錢啦！\n^FF0000拿來吧！^000000\n嘻嘻嘻……
+say	Whaaaaaaaaaat are\nyou doing back here?	你～～～回來\n這裡幹嘛？
+say	Fine, since we know each\nother, I'm borrowing some\ncash. You know, for old\ntime's sake. ^FF0000Yoink!^000000	好吧，既然我們認識，\n我就跟你借點錢。\n你懂的，看在老交情的份上。\n^FF0000拿來吧！^000000
+say	I got nothin' for you and\nyou obviously have nothing\nfor me! Now lemme gamble!	我沒什麼好給你的，\n你顯然也沒什麼能給我的！\n讓我賭博啦！
+say	Hey, why are you\nstill talkin' to me?\nYou finished my test.\nIt's over. Not get outta\nhere before I jack some\nmore of your cash!	喂，你幹嘛還在跟我說話？\n我的考驗你已經完成了。\n結束了。\n趁我還沒再A你的錢之前，\n快滾吧！
+menu	I want to take Part Two again.	我想再挑戰一次第二部分。
+say	[Dearles]\nFine, fine.\nGeez, why do\nthese guys always\ncome and bother me?	[迪爾勒斯]\n好啦，好啦。\n真是的，這些傢伙\n為什麼老是來煩我？
+say	[Dearles]\nWha...?\nPart Two\nwas really\nthat fun? Fine,\nknock yourself out.	[迪爾勒斯]\n啥……？\n第二部分真的那麼好玩？\n好吧，你就盡情玩吧。
+say	[Lamadin]	[拉瑪丁]
+say	Welcome to\nPart Two of Dearles'\nexam where your sense\nof rhythm will be tested~	歡迎來到迪爾勒斯考驗的第二部分，\n這裡要測試你的節奏感～
+say	[Lamadin]\nPlease click on the\nChat Room to enter the\nStandby Room. When it's\nyour turn, the test will begin!	[拉瑪丁]\n請點擊聊天室進入等候室。\n輪到你的時候，\n考驗就會開始！
+say	[Lamadin]\nThe top left pole\nmeans 'Up,' and there\nare a total of four marks\ndesignated as Upper, Lower\nLeft and Right. Hitting each\nmark will produce a sound.	[拉瑪丁]\n左上的柱子代表「上」，\n總共有上、下、左、右\n4 個記號。\n敲打每個記號\n都會發出聲音。
+say	[Lamadin]\nDuring the test,\nyou must hit the marks\naccording to the given\ninstructions in order to\nplay music. Nifty, huh?	[拉瑪丁]\n考驗時，\n你必須照著指示敲打記號，\n演奏出音樂。\n很有趣吧？
+say	[Lamadin]\nI'm in charge of grading\nyour performance and determining your qualification. Please do your best and come back to me when\nyou finish the test. Good luck~\nPlease do your best.	[拉瑪丁]\n我負責替你的表現打分數，\n判斷你是否合格。\n請盡力而為，\n考完再回來找我。祝你好運～\n請好好加油。
+say	Please click on the\nChat Room to enter the\nStandby Room. When it's\nyour turn, the test will begin!	請點擊聊天室進入等候室。\n輪到你的時候，\n考驗就會開始！
+say	Let's see...\nYou're {*}?\nOh, what a shame!\nYou failed this time.\nBut don't you worry...	我看看……\n你是{*}？\n喔，真可惜！\n你這次沒有通過。\n不過別擔心……
+say	[Lamadin]\nYou're welcome to\ntry again whenever\nyou want, alright?\nThank you~	[拉瑪丁]\n你隨時都可以再挑戰，\n好嗎？\n謝謝你～
+say	Let's see...\nYou're {*}?\nCongratulations!\nYou passed the test!	我看看……\n你是{*}？\n恭喜！\n你通過考驗了！
+say	[Lamadin]\nI'll send a message to\nMister Dearles right away,\nso please go speak to him\nagain. Once again, great job~ 	[拉瑪丁]\n我會馬上通知迪爾勒斯先生，\n請再去找他談談。\n再說一次，做得好～
+say	Let's see...\nYou're {*}?\nCongratulations!\nYou got a perfect\nscore on this test!	我看看……\n你是{*}？\n恭喜！\n你在這次考驗拿到了滿分！
+say	[Lamadin]\nI'll send a message to\nMister Dearles right away,\nso please go speak to him\nagain. He may even give\nyou a reward since you\ndid such a great job~	[拉瑪丁]\n我會馬上通知迪爾勒斯先生，\n請再去找他談談。\n你表現得這麼好，\n說不定他還會給你獎勵喔～
+say	H-how did you\nfind your way here?\nThis is private property,\nowned by Mister Dearles.\nPlease leave immediately!	你、你是怎麼找到這裡的？\n這裡是迪爾勒斯先生的私人土地。\n請立刻離開！
+say	[Exit]\nWould you like to go out?	[出口]\n要出去嗎？
+say	[Exit]\nFarewell.	[出口]\n再見。
+say	[Exit]\n..........	[出口]\n……
+say	[Bakerlan]	[貝克蘭]
+say	Umm...well then...\nI shall take the action for Prontera...\nAnd for Juno...\nAwww....\nGosh, this is such a pain in the ass...\nMumble mumble...	嗯……那麼……\n普隆德拉那邊就這樣處理……\n至於朱諾……\n唉……\n天啊，這真是麻煩死了……\n嘀嘀咕咕……
+say	Gosh.....\nI do not know what I should do about Juno...\n?\nWho are you?	天啊……\n朱諾那邊我真不知道該怎麼辦……\n？\n你是誰？
+menu	Mr. Metz sent me.	梅茲先生叫我來的。
+say	[Bakerlan]\nHmm...\nI am pretty busy at this moment. So please do not interrupt me any further.\nIf you are looking for a job,\nplease inquire of my steward.	[貝克蘭]\n嗯……\n我現在很忙，\n請別再打擾我了。\n如果你是來找工作的，\n請去問我的管家。
+say	[Bakerlan]\nAh....\nHe did?....Hmmm..\nUnfortunately I am kind of busy...\nwill you please come back later?\nThank you.	[貝克蘭]\n啊……\n他叫你來的？……嗯……\n可惜我現在有點忙……\n能請你晚點再來嗎？\n謝謝。
+say	Hmm...? You've\nfinished all of the\ntests up until Dearle's\nchallenge? Prove it to me\nwith your pieces of the\nSobbing Starlight...	嗯……？\n你已經完成了迪爾勒斯的挑戰\n之前的所有考驗？\n拿星淚石的碎片\n證明給我看吧……
+menu	Give me a minute...	等我一下……
+say	[Bakerlan]\nWell, you better\ncome back soon. I'm\na busy businessman, so\nmy time is quite precious.	[貝克蘭]\n那你最好快點回來。\n我是個忙碌的生意人，\n我的時間很寶貴。
+say	[Bakerlan]\nHmm, I suppose you\nstill haven't completed\nall the tests. These aren't\nenough pieces of the Sobbing\nStarlight, you know...	[貝克蘭]\n嗯，看來你還沒完成所有考驗。\n星淚石的碎片\n數量還不夠呢……
+say	[Bakerlan]\nAh, now I see that\nyou speak the truth.\nAlright, we can begin my test.	[貝克蘭]\n啊，看來你說的是實話。\n好，我們可以開始我的考驗了。
+say	[Bakerlan]\nFirst, I wish for you to make\na delivery. The object I want you to deliver is expensive and must be handled with care. Don't lose it or you will fail. Now, speak to my steward for more information.	[貝克蘭]\n首先，我要你幫我送一件貨。\n要送的東西很貴重，必須小心處理。\n弄丟了就算失敗。\n詳細內容請去問我的管家。
+say	[Bakerlan]\nHm? It's not possible for\nyou to have this many pieces\nof the Sobbing Starlight!\nThese must be fakes. How\ndare you! Leave me!	[貝克蘭]\n嗯？你不可能有\n這麼多塊星淚石的碎片！\n這些一定是假的。\n好大的膽子！給我出去！
+say	Please speak to my\nsteward for all matters\nrelated to the delivery\nthat you must complete\nfor my test.	我考驗中的送貨事宜，\n請全部去問我的管家。
+say	Ah yes, Mahatra tells\nme that you've completed\nthe delivery. Well, um, he now\nhas another assignment for\nfor you to complete. So\nplease talk to him again.	啊，對了，瑪哈特拉跟我說\n你已經完成送貨了。\n嗯，呃，他現在\n還有另一項任務要交給你。\n請再去找他談談。
+say	You have not finished yet.\nWhy don't you go finish them first?\nI am a busy businessman.	你還沒完成。\n何不先去把事情做完呢？\n我是個忙碌的生意人。
+say	Ah, I was informed about you.\nWell, although you have your goal,\nthat does not necessarily mean to help that kid.\nMetz must have an eye for a right person, I assume.	啊，我聽說過你的事了。\n嗯，雖然你有自己的目標，\n但那不代表你一定得幫那孩子。\n我想梅茲看人的眼光應該不錯。
+say	[Bakerlan]\nWell, I wanted to assign you some various tasks\non my own plan, but recently I am very busy\nto take care of tradings with Kunlun and Amatsu.	[貝克蘭]\n嗯，我本來想照我的計畫\n交代你各種任務，\n不過我最近忙著處理\n跟崑崙和天津的貿易。
+say	[Bakerlan]\nI found Seyling while I was trading with Amatsu few years ago.\nI introduced her brother to the royal family of Prontera, too.\nBut anyways,	[貝克蘭]\n幾年前跟天津做生意時，\n我找到了賽琳。\n我也把她弟弟介紹給普隆德拉的王室了。\n不過總之，
+say	[Bakerlan]\nI want to test you longer, but\nI am too busy for that. Also I don't think it is good for you.\nLet's finish the test now.\nYou are qualified enough already.	[貝克蘭]\n我是想再多考驗你一陣子，\n可是我太忙了。\n而且我覺得那對你也沒好處。\n考驗就到此為止吧。\n你已經夠資格了。
+say	[Bakerlan]\nThere you go.\nI am the last one who tested your qualification.\nNow bring all of the stone pieces to Metz.\nHe will tell you what you need to do next.	[貝克蘭]\n拿去吧。\n我是最後一位考驗你資格的人。\n現在把所有石頭碎片帶去給梅茲，\n他會告訴你下一步該做什麼。
+say	Umm....\nDid I see you wrong? Or did Metz do?\n...I do not have any more business with you.\nTake care now.	嗯……\n是我看走眼了？還是梅茲看走眼了？\n……我跟你沒什麼事了。\n保重吧。
+say	How is it going?\nIn fact, we want to do it on our own...\nbut we are too preoccupied with our works...\nI hope you will keep up the good work.\nI am also curious what that stone is.	進行得怎麼樣？\n其實我們也想自己來……\n但工作實在太忙了……\n希望你繼續加油。\n我也很好奇那顆石頭是什麼。
+say	[Seylin]	[賽琳]
+say	I'm sorry, but I'm\nbusy cleaning the manor\nright now so I don't have\ntime to talk. Oh, and would\nyou please wipe your shoes\non the mat before coming in?	不好意思，我正在打掃宅邸，\n沒時間聊天。\n喔，還有，進來之前\n可以請你在腳踏墊上擦擦鞋嗎？
+say	Leibech...?\nI remember that he's\na regular customer who\norders the strangest things.\nLast I heard, he was traveling\nnear Mount Mjolnir.	萊貝克……？\n我記得他是個老顧客，\n總是訂一些很奇怪的東西。\n我最後聽說，\n他在妙勒尼山脈附近旅行。
+say	[Seylin]\nYes, that was where\nhis last order was sent\nto. Hm, I wonder. Do you\nthink he could have been\nheading towards the\nSchwarzwald Republic?	[賽琳]\n對，他上一次訂的貨\n就是送到那裡去的。\n嗯，我在想，\n你覺得他會不會是\n要前往秀發茲發德共和國呢？
+say	Ooooh...\nWhat am I going\nto do?! Oh-- You\nstartled me!	喔喔喔……\n我該怎麼辦才好？！\n喔──你嚇了我一跳！
+say	[Seylin]\nI'm sorry, but\nI was just thinking\nabout something. I hope\nI didn't bother you. ^333333*Sigh*^000000	[賽琳]\n不好意思，\n我剛剛在想事情。\n希望沒打擾到你。\n^333333＊唉＊^000000
+say	^333333*Sigh...*^000000\nOh dear...\nWhat can I do\nabout this...?	^333333＊唉……＊^000000\n天啊……\n這件事該怎麼辦才好……？
+menu	Excuse me, but Mahatra sent me...	不好意思，是瑪哈特拉叫我來的……
+say	[Seylin]\nOh, it's no use\nworrying about\nsomething I can do\nnothing about. I better\nget back to work...	[賽琳]\n喔，為自己無能為力的事煩惱\n也沒用。\n我還是回去工作吧……
+say	[Seylin]\nMister Mahatra\nsent you to me?\nHm? Does he need\nme for anything?	[賽琳]\n瑪哈特拉先生\n叫你來找我？\n嗯？他找我有事嗎？
+menu	Actually, he wants me to help you.	其實，他要我來幫妳。
+say	[Seylin]\nOh, how very kind!\nYes, yes, I could use\nsome help right now!\nYou see, it'll be my brother's\nbirthday, but I'm so busy with\nwork that I can't see him.	[賽琳]\n喔，你人真好！\n對對，我現在正需要幫忙！\n是這樣的，快到我弟弟的生日了，\n可是我工作太忙，沒辦法去看他。
+say	[Seylin]\nThe last time I saw him,\nhe looked so tired and weak\nso it's worrying me. Now, I've\nheard there's some new medicine\ncalled ^FF0000Vigorgra^000000. I don't know much about it, but it should help him!	[賽琳]\n上次見到他的時候，\n他看起來又累又虛弱，\n讓我好擔心。\n我聽說有一種新藥叫^FF0000加油藥水^000000。\n我不太了解，不過應該對他有幫助！
+say	[Seylin]\nDo you think you could\nfind that medicine and\nbring it to me? If you don't\nwant to, I understand. Plus,\nI don't know if the master\nwould approve of this...	[賽琳]\n你能幫我找到那種藥，\n帶來給我嗎？\n如果你不願意，我能理解。\n而且我也不知道\n主人會不會同意這件事……
+menu	I can't do it.	我沒辦法。
+say	[Seylin]\nOh, really?\nAlright, I can\nunderstand. I'm\nvery sorry to bother\nyou with my problems.	[賽琳]\n喔，這樣啊？\n好吧，我能理解。\n很抱歉拿我的事來麻煩你。
+say	[Seylin]\nOh okay.\nTake your time.\nIf you can help\nme, I'd really\nappreciate it~	[賽琳]\n喔，好的。\n慢慢來。\n如果你能幫我，\n我會非常感激的～
+say	[Seylin]\nOh, thank you so much!\nNow, I remember hearing\nthat you can find Vigorgra\nsomewhere in Al de Baran.\nSomebody in the Alchemist\nGuild makes it, I think.	[賽琳]\n喔，太謝謝你了！\n我記得聽說過，\n加油藥水在艾爾帕蘭的某個地方找得到。\n好像是鍊金術師公會的某個人做的。
+say	[Seylin]\nI'm sorry, but I don't\nknow much about the medicine.\nWell, aside from the fact that\nit makes men feel young again.\nSo that must be good, right?\nThanks again for your help~	[賽琳]\n不好意思，\n我對那種藥不太了解。\n嗯，只知道它能讓男人重拾青春。\n所以應該是好東西吧？\n再次謝謝你的幫忙～
+say	Hello there~\nOh, have you\nchanged your mind\nabout helping me?\nI'll repay you,\nof course.	你好～\n喔，你改變心意\n願意幫我了嗎？\n我當然會報答你的。
+say	[Seylin]\nOh really?\nI'm sorry, I...\nI just thought\nthat maybe...	[賽琳]\n喔，這樣啊？\n抱歉，我……\n我只是以為\n說不定……
+say	Hello there~\nSo have you decided\nyet? If you help me,\nI'll be sure to pay\nyou back somehow.	你好～\n那你決定了嗎？\n如果你幫我，\n我一定會想辦法報答你的。
+menu	Um, I'm still thinking.	呃，我還在考慮。
+say	[Seylin]\nOh okay.\nBut please hurry~\nMy brother's birthday\nis coming up soon!	[賽琳]\n喔，好的。\n不過請快一點～\n我弟弟的生日快到了！
+say	I know that you might\nbe able to find Vigorgra\nin the Alchemist's Guild\nin Al de Baran. Aside from\nthat, I don't know much...	我只知道在艾爾帕蘭的鍊金術師公會\n也許找得到加油藥水。\n除此之外，我就不太清楚了……
+say	[Seylin]\nOnce you get it,\nwould you bring\nthe Vigorgra to me?	[賽琳]\n拿到之後，\n可以把加油藥水帶來給我嗎？
+say	Oh, you know where\nyou can get Vigorgra?\nThat's great news!\nOh, when you have it,\nbring to me, okay?	喔，你知道哪裡有加油藥水？\n真是好消息！\n喔，拿到之後要帶來給我喔，好嗎？
+say	Hurray~!\nYou brought the\nVigorgra! I hope\nmy brother will\nbe happy with this!	太好了～！\n你把加油藥水帶來了！\n希望我弟弟會喜歡！
+say	[Seylin]\nOh! Would you please\nbring this Vigorgra to my\nbrother? His name is Maruin\nand he's working over at\nthe Prontera Castle.	[賽琳]\n喔！可以請你把這瓶加油藥水\n帶去給我弟弟嗎？\n他叫瑪魯因，\n在普隆德拉城裡工作。
+say	[Seylin]\nAh, I almost forgot!\nI just finished writing\nhim this letter, so would\nyou also make sure he gets\nthis? Thank you so much!	[賽琳]\n啊，我差點忘了！\n我剛寫好這封信給他，\n可以也幫我交給他嗎？\n真是太謝謝你了！
+say	Would you please\ndeliver the Vigorgra\nand my letter to my brother\nMaruin in the Prontera Castle?\nAnd wish him 'Happy Birthday~'	可以請你把加油藥水和我的信，\n交給在普隆德拉城的弟弟瑪魯因嗎？\n再幫我跟他說聲「生日快樂～」
+say	Thanks so much\nfor your help again!\nI want you to have this\nas a token of my gratitude.\nYou really are a kind person~	再次謝謝你的幫忙！\n這個送給你，\n當作我的謝禮。\n你真是個好人～
+say	Oh no~!\nPlease don't\ndrag your muddy\nfeet over the carpet!\nWould you please leave?	喔不～！\n請不要穿著沾滿泥巴的鞋子\n在地毯上走來走去！\n可以請你出去嗎？
+say	Although the master isn't\na messy person, he's pretty\nunorganized. I wish he'd make\nit easier for me to tell which\npapers are documents and \nwhich ones are trash...	主人雖然不邋遢，\n但挺沒條理的。\n真希望他能讓我比較容易分辨\n哪些紙是文件、哪些是垃圾……
+say	[Seylin]\nSo how have you been?\nIs everything okay with you?\nI hope you have a lot of good\nexperiences in your adventures~	[賽琳]\n你最近過得好嗎？\n一切都還順利吧？\n希望你在冒險途中有許多美好的經歷～
+say	[Maruin]	[瑪魯因]
+say	Welcome to\nProntera Castle.\nPlease be careful\nand avoid getting lost.	歡迎來到普隆德拉城。\n請小心，別迷路了。
+say	[Maruin]\nOh man...\nI'm so tired~!\nEnervated, even~\nIf I only had some\nkind of refreshment...	[瑪魯因]\n唉呀……\n好累喔～！\n簡直精疲力盡～\n要是有什麼能提神的東西就好了……
+say	Welcome to\nProntera Castle.\nPlease be careful\nand avoid getting los--	歡迎來到普隆德拉城。\n請小心，別迷──
+say	[Maruin]\nWhat's that?\nYou're here for\nmy sister? Um, did\nsomething happen...?	[瑪魯因]\n什麼？\n你是為了我姊姊來的？\n呃，發生什麼事了嗎……？
+menu	Oh no, she sent you a birthday gift.	喔不，她要送你生日禮物。
+say	[Maruin]\nBirthday...?\nWhat are you sm--\nOH. It is my birthday.\nHa! I completely forgot!	[瑪魯因]\n生日……？\n你在說什──\n喔。今天是我生日。\n哈！我完全忘了！
+say	[Maruin]\nThanks for coming\nall the way out here\nto deliver my present!\nWow, I wonder what she\ngot for me this year?	[瑪魯因]\n謝謝你大老遠跑來送禮物給我！\n哇，不知道她今年送我什麼？
+say	[Maruin]\nTh-this is--!\nOh. Snap. That's right.\nShe's been worried about\nme being tired lately. But\ndoes she even know what\nVigorgra is supposed to...?	[瑪魯因]\n這、這是──！\n喔。糟了。對喔。\n她最近一直擔心我太累。\n可是她到底知不知道\n加油藥水是用來……？
+say	[Maruin]\nNever mind. It's the\nthought that counts.\nBut for the record, it's\nnot like I need this stuff.\nI mean, I have, you know,\na girlfr--you know what I mean.	[瑪魯因]\n算了。心意最重要。\n不過先說清楚，\n我可不需要這種東西。\n我是說，我有，你懂的，\n女朋──你懂我的意思吧。
+say	[Maruin]\nI'd like to pay you\nback, but since I'm\non duty, all I can do\nis replenish your health.\nI'm not really supposed to,\nbut no one will say anything.	[瑪魯因]\n我很想報答你，\n但我在值勤，\n能做的只有幫你恢復體力。\n照規定是不行的，\n不過不會有人說什麼。
+say	[Maruin]\nWell, thanks for\nthe letter and the\nmale supplement, I guess.\nI'll send a message to my\nsister. Good luck on your\ntravels, alright?	[瑪魯因]\n嗯，大概要謝謝你送來的信，\n還有那個男性補品吧。\n我會傳話給我姊姊的。\n旅途順利，好嗎？
+say	Oh hey, how's\nit going? Thanks\nagain for helping\nout my sister, we\nreally appreciate it.	喔，嘿，最近好嗎？\n再次謝謝你幫我姊姊，\n我們真的很感激。
+say	[Maruin]\nOh...\nAnd just between you\nand me, that Vigorgra\nreally came in handy!\nThat stuff's amazing!	[瑪魯因]\n喔……\n還有，這是我們之間的祕密，\n那瓶加油藥水真的派上用場了！\n那東西太厲害了！
+say	[Melkaba]	[梅卡巴]
+say	Most Alchemists seek out the\nStone of Sage, but in my opinion, their goals are too short sighted. There are more important studies\nto be conducted in the name of science for the good of mankind...	大多數鍊金術師都在追求賢者之石，\n但在我看來，他們的目標太短視了。\n為了科學、為了人類的福祉，\n還有更重要的研究要做……
+menu	So what are you studying?	那你在研究什麼？
+say	[Melkaba]\nIn the end, the \nStone of Sage may\njust be a simple rumor.\nAfter all, thousands of\nAlchemists have already\nfailed to create it.	[梅卡巴]\n說到底，賢者之石\n可能只是個傳聞而已。\n畢竟已經有成千上萬的鍊金術師\n嘗試製作，結果都失敗了。
+say	[Melkaba]\nWhat am I studying?\nWell, my expertise is...\nDifferent. If you must\nknow, it's a secret~\nIf any man found out\nabout my research...	[梅卡巴]\n我在研究什麼？\n嗯，我的專業領域……\n比較特別。\n如果你非知道不可，那是祕密～\n要是讓男人知道我的研究……
+say	Eh...?\nWhat do you need?\nIf it's not important,\nplease leave my\nlaboratory!	嗯……？\n你要做什麼？\n如果不是什麼重要的事，\n請離開我的實驗室！
+menu	Vigorgra?	加油藥水？
+menu	Oh, I'm sorry.	喔，抱歉。
+say	[Melkaba]\nWhat?! Who told you\nthat I could make that?!\nOh, no matter. I suppose\nyou want me to get some\nready for you. Now tell me...\nWhy do you want it?	[梅卡巴]\n什麼？！是誰告訴你我會做那個的？！\n喔，算了。\n我想你是要我幫你做一些吧。\n那告訴我……\n你為什麼想要？
+menu	No, I don't want it!	不，我才不要！
+menu	I need Vigorgra for... a friend.	我需要加油藥水是為了……一個朋友。
+say	[Melkaba]\nYou immature--!\nYou come all this\nway to bother me?\nDon't bring your\nshame into my lab!	[梅卡巴]\n你這不成熟的──！\n大老遠跑來就為了煩我？\n別把你的醜事帶進我的實驗室！
+say	[Melkaba]\nOh right.\nYour friend.\nI understand you.\nCrystal clear.	[梅卡巴]\n喔，對。\n你朋友嘛。\n我懂。\n非常清楚。
+say	[Melkaba]\nWell, since you know\nabout my secret research,\nI'll do you a favor so long as\nyou don't tell anyone else!\nOf course, I can't just give\nyou Vigorgra for free...	[梅卡巴]\n好吧，既然你知道了我的祕密研究，\n只要你不告訴別人，我就幫你這個忙！\n當然，我可不能白白把加油藥水給你……
+say	[Melkaba]\nNow, write this\ndown. These are the\ningredients I need to\nmake a bottle of Vigorgra.	[梅卡巴]\n好，把這些記下來。\n這是做一瓶加油藥水需要的材料。
+say	[Melkaba]\n^ff00001 Ment\n20 Honey\n10 Royal Jelly\n30 Bear's Footskin\n1 Hinalle Leaflet\n1 Empty Bottle.^000000	[梅卡巴]\n^ff00001個曼特花\n20個蜂蜜\n10個蜂膠\n30個熊掌\n1個西納雷葉子\n1個空瓶。^000000
+say	[Melkaba]\nAlright.\nNow go and\nbring all those\nitems to me. I'll\nbe seeing you later.	[梅卡巴]\n好。\n去把這些東西全部帶來給我。\n待會見。
+say	[Melkaba]\nThere's no need\nto apologize. But\nI'd appreciate it if\nyou'd let me work\nin peace.	[梅卡巴]\n不用道歉。\n不過如果你能讓我安靜工作，\n我會很感激的。
+say	Hmmm...\nSo did you\nbring everything\nyou need for the\nVigorgra...?	嗯……\n做加油藥水需要的東西\n你都帶來了嗎……？
+say	[Melkaba]\nWell, let me\nremind you of\nwhat you need to\nbring to me in case\nyou forgot already...	[梅卡巴]\n好吧，以防你已經忘了，\n我再提醒你一次要帶什麼來……
+say	[Melkaba]\nTake your time...\nIn the end, you're\nthe one who's got\nthe need for it, anyway.	[梅卡巴]\n慢慢來……\n反正說到底，\n需要它的人是你。
+say	[Melkaba]\nGreat...!\nNow let me check\nto see if you have\neverything ready...	[梅卡巴]\n很好……！\n讓我檢查一下東西有沒有準備齊全……
+say	Hmm, you're still\nmissing some of the\ningredients. Now, listen\ncarefully. I need you to get...	嗯，你還缺一些材料。\n仔細聽好，\n我需要你帶來……
+say	Good work.\nEverything's here.\nAlright, just this once\nI'll make you a bottle\nof Vigorgra.	做得好。\n東西都齊了。\n好吧，就這麼一次，\n我幫你做一瓶加油藥水。
+say	[Melkaba]\nIf you ask me again,\nI won't speak to you!\nAnd I'll need to charge\nyou 10,000 zeny.	[梅卡巴]\n你要是再叫我做，我就不理你了！\n還有，我要收你10,000 Zeny。
+say	Huh...\nIt doesn't look like\nyou have enough zeny\nright now. No matter,\nI can wait until you\nbring it all to me.	嗯……\n你現在身上的Zeny好像不夠。\n沒關係，我可以等你把錢帶來。
+say	Alright, I'll be\ntaking my fee from\nyou now. It's not that\nexpensive when you\nconsider Vigorgra's\nnumerous benefits.	好，我現在就收費了。\n想想加油藥水的種種好處，\n這價錢其實不算貴。
+say	^3355FFMelkaba placed\nall the ingredients\ninto a test tube and\nbegan processing it\nthrough some strange\nelectronic equipment.^000000	^3355FF梅卡巴把所有材料放進試管，\n開始用一台奇怪的電子儀器處理。^000000
+say	Ah! Success!\nA lifetime's supply\nof Vigorgra! I know it's\njust one bottle, but this\nstuff is extremely potent!	啊！成功了！\n一輩子份量的加油藥水！\n我知道只有一瓶，\n但這東西效力超強的！
+say	[Melkaba]\nUm, just remember\nnot to take too much\nat one time. Can't have\nyou getting crazy high\nblood pressure~	[梅卡巴]\n呃，記得一次別喝太多。\n可不能讓你血壓飆高～
+say	It failed?!\nOf course, the mixture\nwas too vigorous, even\nfor the machinery! I'm sorry,\nbut would you bring the things\nwe need to make Vigorgra again?	失敗了？！\n當然，這混合物太猛了，\n連機器都承受不住！\n抱歉，能不能請你再把做加油藥水\n需要的東西帶來一次？
+say	[Melkaba]\nIn the end, the\nStone of Sage may\njust be a simple rumor.\nAfter all, thousands of\nAlchemists have already\nfailed to create it.	[梅卡巴]\n說到底，賢者之石\n可能只是個傳聞而已。\n畢竟已經有成千上萬的鍊金術師\n嘗試製作，結果都失敗了。
+say	Vigorgra is\na miracle of\nmodern science,\nbut it can do more\nharm than good if\nyou're not careful!	加油藥水是現代科學的奇蹟，\n但如果不小心，\n可能弊大於利！
+say	[Mahatra]	[瑪哈特拉]
+say	Welcome to the\nAlchesh Estate.\nThe Alcheshs are the\nmost esteemed family\nin all of Alberta.	歡迎來到阿爾克許宅邸。\n阿爾克許家族是\n全艾爾貝塔最受敬重的家族。
+say	[Mahatra]\nI am Mahatra Mornen,\nsteward of this family.\nFeel free to ask me if\nyou need anything and\nI shall do my best\nto assist you.	[瑪哈特拉]\n我是這個家族的管家，\n瑪哈特拉．莫能。\n有任何需要都可以問我，\n我會盡力協助您。
+say	Ah yes, the master informed\nme that you would be taking\ncare of an urgent delivery for\nhim. Please take this to a\nman named ^3355FFLeibech^000000.	啊，是的，主人告訴我，\n您會幫他處理一件緊急的送貨。\n請把這個交給一位叫\n^3355FF萊貝克^000000的人。
+say	[Mahatra]\nIt may be difficult\nto find him since he\ntravels around the world.\nAh yes, I have heard that\nhe was in some other country...	[瑪哈特拉]\n他可能不太好找，\n因為他到處周遊世界。\n啊，對了，我聽說他在其他國家……
+say	[Mahatra]\nNow, the item I am\nabout to give you is\none of a kind. Don't lose\nit or you will fall out of favor with the master...	[瑪哈特拉]\n我要交給您的這件物品\n是獨一無二的。\n千萬別弄丟，否則主人會對您失望……
+say	^3355FFMahatra gives you\na unique stone that has\nyour name attached to it.^000000	^3355FF瑪哈特拉交給你一塊\n附有你名字的獨特石頭。^000000
+say	You haven't delivered\nthe Stone yet? Please take\ngood care of it since it's very\nrare. Don't use it or lose it.\nbefore it's delivered!\nTake care, now...	您還沒把石頭送到嗎？\n它非常稀有，請好好保管。\n在送到之前，別使用也別弄丟！\n請保重……
+say	Ah, you've returned.\nAnd I see you already\ndelivered the Stone. Great,\nwell done. Let me send a\nmessage to the master, so\nplease visit him later.	啊，您回來了。\n看來您已經把石頭送到了。\n很好，做得好。\n我會通知主人，\n請您之後再去見他。
+say	Thank you very\nmuch for the trouble\nyou've gone through\non our behalf.	非常感謝您\n為我們費了這麼多心力。
+say	Greetings. Hm?\nDid the master ask\nyou to perform another\ntask for him already?	您好。嗯？\n主人已經又交代您\n其他任務了嗎？
+menu	You have another assignment for me.	你有別的任務要給我。
+say	[Mahatra]\nVery well.\nThen we shall\nconverse later~	[瑪哈特拉]\n好的。\n那我們晚點再談～
+say	[Mahatra]\nI... I do...?\nThe master didn't\nleave me any instructions.\nHmmm. Oh, I know what you can\ndo! Why don't you help ^FF0000Seylin^000000? She seems bothered by something...	[瑪哈特拉]\n我……我有嗎……？\n主人沒有留下任何指示給我。\n嗯。喔，我知道您能做什麼了！\n您何不去幫幫^FF0000賽琳^000000？\n她好像有什麼煩惱……
+say	Although you may only\nbe doing it for the Sobbing\nStarlight, I really appreciate\nall your help. Seylin's a very\nnice girl and doesn't deserve\nto feel down...	雖然您可能只是為了星淚石才這麼做，\n我還是很感謝您的幫忙。\n賽琳是個很好的女孩，\n不該這麼消沉……
+say	Yes.\nI heard from Seylin.\nI did not know she was worried about her brother.\nAhem ahem...\nThank you for helping her.\nI will send a message to my master.	是的。\n我聽賽琳說了。\n我不知道她在擔心她弟弟。\n咳咳……\n謝謝您幫助她。\n我會向主人報告的。
+say	Mahatra]\nIf there is anything else, he will let you pass the test.\nGood luck.	瑪哈特拉]\n如果還有其他事，他會讓您通過考驗的。\n祝您好運。
+say	I'm very disappointed\nin you. We put our trust\nin you and you really\nlet us down.	我對您非常失望。\n我們信任您，\n您卻讓我們大失所望。
+say	[Mahatra]\nWell, I suppose\nthat's the nature\nof the testing. They're\ndesigned so that only\nthe best of the best\ncan pass them.	[瑪哈特拉]\n嗯，我想這就是考驗的本質。\n考驗的設計，\n就是只讓最頂尖的人才通過。
+say	I hope the master listens\nto me and dresses more like\na man in his position. Even if\nhe thinks he's just a merchant,\nhe's the master of this estate!\nBut please don't tell him that~	真希望主人能聽我的話，\n穿得更符合他的身分。\n就算他覺得自己只是個商人，\n他也是這座宅邸的主人啊！\n不過請別告訴他我這麼說～
+say	[Hurubu]\nWelcome to the\nAlchesh Estate.	[胡魯布]\n歡迎來到阿爾克許宅邸。
+say	If you have any business\nwith the master, please\nlet me know.	如果您有事要找主人，\n請告訴我。
+menu	I'd like to see Mr. Bakerlan.	我想見貝克蘭先生。
+menu	Have a nice day.	祝你有美好的一天。
+say	[Hurubu]\nAh, you've\ncome to speak\nto the master?\nHe's not out on\nbusiness, so you\ncan probably see him.	[胡魯布]\n啊，您是來找主人談話的？\n他沒有外出洽公，\n您應該可以見到他。
+say	[Hurubu]\nAh...\nGood day.	[胡魯布]\n啊……\n祝您有美好的一天。
+say	Please leave if\nyou do not have\nany business here.	如果您在這裡沒事，\n請離開。
+say	Lately, it seems that\nthe master is in a good\nmood. I believe that we\nhave you to thank for that.	最近主人的心情似乎很好。\n我想這都要感謝您。
+say	[Machen]	[馬琛]
+say	Why...?\nHow did my\nfamily's wealth\nand prestige just\ngo down the drain?	為什麼……？\n我們家族的財富和名望\n怎麼就這樣付諸流水了？
+say	[Machen]\nEver since the\nAlcheshs came to Alberta,\nthey quickly took our place\nas the biggest business owners\nhere. It's our biggest shame...	[馬琛]\n自從阿爾克許家族來到艾爾貝塔，\n他們很快就取代我們，\n成了這裡最大的商家。\n這是我們最大的恥辱……
+say	^333333*Sigh...*^000000\nHow did it happen?\nHow did the Alcheshs\nbecome so rich so quickly?	^333333＊唉……＊^000000\n怎麼會這樣？\n阿爾克許家族怎麼能這麼快就變得這麼有錢？
+menu	Alchesh family?	阿爾克許家族？
+menu	Do you know where Mr. Bakerlan is?	你知道貝克蘭先生在哪裡嗎？
+say	[Machen]\nMy family, the Tudas,\nused to run the biggest\ntrading company in Alberta.\nBut when the Alcheshs came\nfifty years ago, they started\nto outdo us in everything...	[馬琛]\n我們圖達家族，\n以前經營艾爾貝塔最大的貿易公司。\n可是50年前阿爾克許家族來了以後，\n他們樣樣都勝過我們……
+say	[Machen]\nIt's like they're financial\ngeniuses or something!\nUnder Bakerlan's guidance,\ntheir estate has grown to be\none of the richest in Alberta,\nif not all of Rune-Midgarts...	[馬琛]\n他們簡直是理財天才！\n在貝克蘭的帶領下，\n他們家已經成為艾爾貝塔數一數二的富豪，\n說不定還是全盧恩-米德加茲王國最有錢的……
+say	[Machen]\nBakerlan...?\nOh, he's probably\nin his ten story money\nvault, swimming in his\nmoney by now. You\nknow rich people.	[馬琛]\n貝克蘭……？\n喔，他現在大概在他那10層樓高的金庫裡，\n泡在錢堆裡游泳吧。\n有錢人嘛，你懂的。
+say	[Machen]\nIt-was-a-joke!\nYou see that big\nmansion to the north?\nThat's the Alchesh Estate.\nHe should be home now.	[馬琛]\n我．開．玩．笑．的！\n看到北邊那棟大宅子了嗎？\n那就是阿爾克許宅邸。\n他現在應該在家。
+say	[Machen]\nHe usually travels\na lot on business,\nbut if you're lucky you\nshould be able to catch him.	[馬琛]\n他通常常為了生意到處跑，\n不過運氣好的話，\n你應該能見到他。
+say	You know, if the Alcheshs\nwere greedy, they actually\nwouldn't be as big as they\nare today. They've contributed\nto a lot of social causes and\nthat won them a lot of support.	其實啊，如果阿爾克許家族很貪婪，\n他們反而不會有今天的規模。\n他們捐助了很多公益活動，\n因此贏得了很多人的支持。
+say	[Machen]\nI gotta admit...\nThe whole family\nis a bunch of financial\ngeniuses, alright.	[馬琛]\n我得承認……\n他們全家人確實都是理財天才。
+say	[Leibech]	[萊貝克]
+say	I have a great\ninterest in collecting\nunique and uncommon\ngoods. You know, things\nthat most people see just\nonce in their lifetimes.	我對收集獨特、罕見的物品很有興趣。\n你知道的，就是大多數人一輩子只會看到一次的東西。
+say	[Leibech]\nI usually use the\nAlchesh Trading Company\nto help add to my collection.\nTheir prices aren't the cheapest, but their service is very reliable.	[萊貝克]\n我通常會透過阿爾克許貿易公司\n來充實我的收藏。\n他們的價格不是最便宜的，\n但服務非常可靠。
+say	Excuse me...\nAre you from the Alchesh\nTrading Company? I've been\nwaiting for my order and they	不好意思……\n你是阿爾克許貿易公司的人嗎？\n我一直在等我訂的貨，他們
+menu	No, I'm not.	不，我不是。
+menu	They must be busy.	他們一定很忙。
+menu	Yes, I have your order.	是的，我帶了你訂的貨。
+say	[Leibech]\nOh, I'm sorry.\nMy mistake. Well\nthen, be safe in\nyour travels.	[萊貝克]\n喔，抱歉。\n是我搞錯了。\n那麼，旅途平安。
+say	[Leibech]\nI suppose you're\nright. I mean, Juno\nis pretty far from\nAlberta. Maybe I'm\njust overly excited\nabout my delivery...	[萊貝克]\n你說得對。\n我是說，朱諾離艾爾貝塔挺遠的。\n也許我只是太期待我的貨了……
+say	[Leibech]\nReally?!\nThat's great!\nDo you have the\nitem I ordered?\nWhere is it?	[萊貝克]\n真的嗎？！\n太好了！\n我訂的東西你帶來了嗎？\n在哪裡？
+menu	I put it somewhere.	我放在某個地方了。
+menu	Sorry, I lost it.	抱歉，我弄丟了。
+say	[Leibech]\nOh, alright. \nSo long as you didn't\nlose it, that's fine. I'll wait\nhere, so would you bring it\nto me as soon as you can?	[萊貝克]\n喔，好吧。\n只要沒弄丟就好。\n我在這裡等，\n可以請你盡快帶來給我嗎？
+say	[Leibech]\nWhat...?\nHey, man.\nThat's not funny!\nYou're joking, right?	[萊貝克]\n什麼……？\n喂，老兄。\n這一點都不好笑！\n你在開玩笑吧？
+menu	No. I'm not joking.	不，我沒開玩笑。
+menu	Okay, you got me~	好啦，被你識破了～
+say	[Leibech]\nI don't believe it!\nI think I'm going to\nwrite a letter to your\nboss, Mister Bakerlan.\nWhat do you think \nabout that?	[萊貝克]\n真不敢相信！\n我要寫信給你的老闆貝克蘭先生。\n你覺得如何？
+say	[Leibech]\nOh, thank goodness!\nI thought you might have\nreally lost it! Say, would you\nbring it to me as soon as\ncan? I'll wait for you here.	[萊貝克]\n喔，謝天謝地！\n我還以為你真的弄丟了！\n對了，可以請你盡快帶來給我嗎？\n我在這裡等你。
+say	Hm...?\nThere must be some\nmistake. This isn't what\nI ordered. Well, I can wait... 	嗯……？\n一定是哪裡搞錯了。\n這不是我訂的東西。\n算了，我可以等……
+say	[Leibech]\nJust come back and\nbring me what I actually\nordered, alright? And this\ntime, don't make any mistakes.\nThanks, I appreciate it~	[萊貝克]\n請把我真正訂的東西帶來，好嗎？\n這次可別再出錯了。\n謝謝，感激不盡～
+say	Finally, it's here!\nYes, this is what I ordered.\nThanks for the delivery!	終於到了！\n對，這就是我訂的東西。\n謝謝你送貨過來！
+say	[Leibech]\nWell, here's your\nreceipt. Please take\nthis to Mister Bakerlan\nso he knows you did\na good job for me.\nThanks again!	[萊貝克]\n好，這是你的收據。\n請把它交給貝克蘭先生，\n讓他知道你幫我把事情辦得很好。\n再次謝謝你！
+say	I am interested in collecting uncommon stuffs.\nFor that, I need to find something that I cannot see around here.	我對收集罕見的東西很有興趣。\n所以，我得找一些在這附近看不到的東西。
+say	[Leibech]\nUsually, I am using Alchesh Trading Company for that.\nAlthough the price is little bit higher than I wish,\nthey are very reliable.	[萊貝克]\n我通常都透過阿爾克許貿易公司來找。\n雖然價格比我希望的高了一點，\n但他們非常可靠。
+say	Hey, thanks for\ndelivering my order\nfor me. It was a great\naddition to my collection!	嘿，謝謝你幫我送貨。\n那件東西讓我的收藏增色不少！
+say	[Leibech]\nIt's really tough to\nfind unique and oddball\nitems, but I find great pride\nin expanding my collection~	[萊貝克]\n要找到獨特又古怪的物品真的很難，\n不過擴充收藏讓我很自豪～
+say	[Brenda Howard]	[布蘭達．哈沃德]
+say	Hmm...\nWhat should I make for\ndinner today? Pickled cabbage?\nI learned how to make it a while ago, but I've never gotten the chance to make it yet...	嗯……\n今天晚餐要煮什麼呢？醃白菜？\n我前陣子學會怎麼做了，\n可是一直沒機會做……
+say	Hey, who are you anyhow?\nDon't you know it's rude to\nenter someone's house without\nbeing invited? Besides, I don't have the time to help strangers while I'm busy making dinner...	喂，你到底是誰？\n你不知道沒被邀請就闖進別人家很沒禮貌嗎？\n而且我正忙著煮晚餐，\n沒空幫陌生人……
+say	[{*}]\nW-wait!\nI'm here to see...	[{*}]\n等、等等！\n我是來找……
+say	[Brenda Howard]\nHuh?\nWhat are you\ntalking about?	[布蘭達．哈沃德]\n嗯？\n你在說什麼？
+say	[Brenda Howard]\nHmm...\nI wonder\nhow my pickled\ncabbage will turn out?	[布蘭達．哈沃德]\n嗯……\n不知道我的醃白菜會做成什麼樣子？
+say	[Brenda Howard]\nAh... I see.\nYou're looking for my husband.\nMy husband, my daughter and\nI just moved to Geffen from\nProntera a while ago.	[布蘭達．哈沃德]\n啊……原來如此。\n你在找我先生。\n我先生、我女兒和我\n前陣子才從普隆德拉搬到吉芬。
+say	[Brenda Howard]\nWe moved to Geffen for the sake of my husband's business. Apparently, this town is closest to something he really seems to need. Whatever it is, it must be really important to his smithing work.	[布蘭達．哈沃德]\n我們是為了我先生的工作才搬到吉芬的。\n聽說這個城鎮離他非常需要的某樣東西最近。\n不管那是什麼，\n對他的鍛造工作一定非常重要。
+say	[Brenda Howard]\nOh, and if you're going to look\nfor my husband, please talk to my daughter before you go. I think she has something that she wants to give to her father...	[布蘭達．哈沃德]\n喔，如果你要去找我先生，\n出發前請先跟我女兒說說話。\n我想她有東西想交給她爸爸……
+say	Ho-ho~!\nCrisp and delicious pickled\ncabbage~ My kid loves this stuff and finished it all by herself the last time I made it.	呵呵～！\n又脆又好吃的醃白菜～\n上次我做的時候，\n我家孩子一個人就吃光了。
+say	Ah...\nSo you've seen my husband.\nHow is he doing? I worry about\nwhether or not he's taking care\nof himself enough...	啊……\n所以你見到我先生了。\n他還好嗎？\n我一直擔心他有沒有好好照顧自己……
+say	[Brenda Howard]\nOh, I can't help but worry!\nThank you for letting me know\nhow he's doing. Still, he should\nbe doing a better job of keeping\nin touch with us. ^333333*Sigh*^000000	[布蘭達．哈沃德]\n喔，我就是忍不住擔心！\n謝謝你告訴我他的近況。\n不過，他真該多跟我們聯絡才對。^333333＊唉＊^000000
+say	Thank you so much for bringing\nthis to me. I'm so happy to hear that he's fine and doing well.\nAlthough he's not here often enough, it's good to know\nthat he loves his job.	非常謝謝你把這個帶來給我。\n聽到他一切安好，我真的好開心。\n雖然他不常在家，\n但知道他熱愛自己的工作就好。
+say	[Brenda Howard]\nEven so, I should start letting\nhim know that I want him to spend\na little more time at home. Oh, and why don't you talk to Liana? She's been waiting to tell you something.	[布蘭達．哈沃德]\n即使如此，\n我也該開始讓他知道，\n我希望他多花點時間待在家裡。\n喔，你何不去跟莉安娜說說話？\n她一直在等著告訴你一件事。
+say	Liana's daddy needs to come home more often. ^333333*Sigh*^000000 Even though he's away for long periods of time, I suppose it's for the best...	莉安娜的爸爸應該多回家。^333333＊唉＊^000000\n雖然他常常一走就是好久，\n但我想這樣也好……
+say	So how have you been?\nSo how have you been?\nAs usual, Liana misses\nher daddy, but I suppose\nit can't be helped...	你最近過得好嗎？\n你最近過得好嗎？\n莉安娜還是一樣想爸爸，\n不過我想這也沒辦法……
+say	I may be no expert, but I'm\ncertain that my husband is\nthe best blacksmith in the world! Did you know Hollgrehenn and Aragham used to be his apprentices? Ho ho ho~	我雖然不是專家，\n但我確定我先生是世界上最厲害的鐵匠！\n你知道嗎？忽克連和阿拉缸以前都是他的徒弟喔。\n呵呵呵～
+say	Try to cherish your\nfamily, especially through the\nhard times. Even when you're angry with them, try to be more understanding. I know it's hard...	要好好珍惜你的家人，\n尤其是在艱難的時候。\n就算生他們的氣，也要試著多體諒。\n我知道這很難……
+say	^3355FFWait a second! Right now,\nyou have too many items in your inventory. Please come back after you've made more available inventory space.^000000	^3355FF等一下！\n你現在身上的物品太多了。\n請先空出一些物品欄的空間再來。^000000
+say	[Liana]	[莉安娜]
+say	*Pout*\nWhen's my daddy\ncoming home?!\nI... I miss him so much~\n*Cries*	＊嘟嘴＊\n爸爸什麼時候才回家？！\n我……我好想他喔～\n＊哭＊
+say	Oh, my mom said she's gonna cook me something good today.\nI wonder what she's gonna make?\nI hope it's pickled cabbage again!	喔，媽媽說她今天要煮好吃的給我。\n不知道她會煮什麼？\n希望又是醃白菜！
+say	Everyone says that daddy is the best blacksmith in the whole world! But now he lets his apprentices do\nthe work so he can go around the world to find a rare ore~ Isn't that amazing?	大家都說爸爸是全世界最厲害的鐵匠！\n可是現在他讓徒弟做工作，\n自己到世界各地去找一種稀有的礦石～\n很厲害吧？
+menu	What are you drawing by the way?	對了，你在畫什麼？
+menu	Apprentices?	徒弟？
+say	[Liana]\nOh, this?\nIt's a letter for my daddy.\nMom said that some {*} is gonna try to find my dad, so I'm making this so {*}he can take it him~	[莉安娜]\n喔，這個嗎？\n這是給我爸爸的信。\n媽媽說有個{*}要去找我爸爸，\n所以我在寫這個，讓{*}對方幫我帶給爸爸～
+say	[Liana]\nYeah, Uncle Hollegrehenn and Aragham come to visit sometimes and we all play. But, it's more fun to see my dad, even though he's not back yet. ^333333*Pout*^000000	[莉安娜]\n對啊，忽克連叔叔和阿拉缸叔叔有時候會來，\n大家一起玩。\n可是，還是見到爸爸比較開心，\n雖然他還沒回來。^333333＊嘟嘴＊^000000
+menu	Don't you miss your dad?	你不想你爸爸嗎？
+menu	He also misses you a lot.	他也很想你喔。
+say	[Liana]\nI miss him sooo much!\n^333333*Cries*^000000 But Mom always\nsays that he's too busy.\n^333333*Pouts*^000000	[莉安娜]\n我超～想他的！\n^333333＊哭＊^000000可是媽媽總是說他太忙了。\n^333333＊嘟嘴＊^000000
+say	[Liana]\nI hope so...\nBut I hate it when\nhe doesn't have enough\ntime to come home and\nsee me. Sooooooooo~\nI wrote this letter!	[莉安娜]\n希望是這樣……\n可是我好討厭他忙到\n沒時間回家看我。\n所～以～\n我寫了這封信！
+menu	I'll bring this to him.	我會把這個交給他。
+say	[Brenda Howard]\nLiana~\nThis nice {*} is going to look for your dad. Why don't you ask {*} to take your letter to him for you?	[布蘭達．哈沃德]\n莉安娜～\n這位好心的{*}要去找你爸爸。\n你何不請{*}幫你把信帶給爸爸呢？
+say	[Liana]\nYou are...?\nReally, really?\nH-hooray!	[莉安娜]\n你要幫我帶嗎……？\n真的、真的嗎？\n太、太好了！
+say	[Liana]\nOkay then, don't\nforget to give this to\nmy dad, okay? Promise?	[莉安娜]\n那，別忘了把這個交給我爸爸喔，好嗎？\n說好了喔？
+say	[Liana]\nMmmm...\nBut I don't know you!\nMom says I should never\nask for anything from strangers.	[莉安娜]\n嗯……\n可是我又不認識你！\n媽媽說絕對不可以跟陌生人要東西。
+say	My dad never broke anything\nhis customers gave him. And my uncle Hollgrehenn and Aragham wouldn't let anything like that\nhappen, would they?	我爸爸從來沒弄壞過客人交給他的東西。\n而且忽克連叔叔和阿拉缸叔叔\n也不會讓那種事發生，對吧？
+say	Would you please bring my letter over to my dad? Heh heh, he'll be\nso happy to hear from me!	可以請你把我的信帶去給我爸爸嗎？\n嘿嘿，他收到我的信一定會很開心！
+say	Yay~!\nThank you for bringing my letter to my dad. Here, here!\nYou have to share my treasure with me, 'kay?	耶～！\n謝謝你把我的信帶給爸爸。\n來，給你，給你！\n我的寶貝要分你一點，好不好？
+say	I never saw my dad fail to upgrade a weapon or armor. Mmm? But maybe if he had something really really old and rare and special...	我從來沒看過爸爸精煉武器或防具失敗過。\n嗯？不過如果是很老很老、\n又稀有又特別的東西，也許就……
+say	[Engel]	[恩格爾]
+say	Just as I suspected...\nI didn't bring enough of them.\nHmm, this is serious. What\nam I going to do about this?	果然不出我所料……\n我帶的量不夠。\n嗯，這下嚴重了。\n我該怎麼辦才好？
+say	[Engel]\nOh great! I see that you're\ncarrying some Iron Ores with you. Would you be so kind as to lend me 1 Iron Ore? Please, I beg of you...	[恩格爾]\n喔，太好了！\n我看到你身上帶著鐵礦石。\n能不能好心借我1個鐵礦石？\n拜託你了……
+say	[Engel]\nThank you so much!\nIf it weren't for your help,\nI'd be in big trouble. I really appreciate you stepping in and volunteering your materials like this.	[恩格爾]\n真是太謝謝你了！\n要不是你幫忙，我就麻煩大了。\n很感謝你像這樣挺身而出，\n把材料借給我。
+say	[Engel]\nI suppose I understand.\nHowever, you're lucky that I don't kick you out of my forge right here and right now~	[恩格爾]\n我想我能理解。\n不過，我沒當場把你趕出我的鍛造場，\n算你運氣好～
+say	I hope you understand that\nthis forge isn't really open to the public. I'm doing some intensive training,so I'd appreciate it if you would just leave now.	希望你明白，\n這個鍛造場其實不對外開放。\n我正在進行密集的修練，\n如果你現在就離開，我會很感激。
+say	^333333*Sigh*^000000\nIt's been a long\ntime since I've seen\nmy family. I really should let them know how I'm doing sooner or later. Hmmm....	^333333＊唉＊^000000\n好久沒見到家人了。\n我真該找個時間讓他們知道我的近況。\n嗯……
+say	[Engel]\n...?\nWere you looking for me?\nI'm sorry, but I'm busy at the moment. Please don't disturb me while I try to get my work done.	[恩格爾]\n……？\n你在找我嗎？\n抱歉，我現在很忙。\n請別在我工作的時候打擾我。
+menu	I need your help.	我需要你幫忙。
+menu	Here is a letter for you.	這是給你的信。
+menu	I am leaving, leaving.	我走了，走了。
+say	[Engel]\nWell, I'd like to help you,\nbut now isn't a good for me.\nplenty of other good smiths out there who can help you with the work that you want done. Farewell.	[恩格爾]\n嗯，我很想幫你，\n但現在不是時候。\n外面還有很多優秀的鐵匠，\n能幫你完成你要做的工作。\n再會。
+say	[Engel]\nOh, are you serious?\nLet me read it first.	[恩格爾]\n喔，你是說真的嗎？\n讓我先看看。
+say	[Engel]\nYes, yes.\n...Hahaha!\nIt's so good to hear from\nmy darling daughter.	[恩格爾]\n對，對。\n……哈哈哈！\n能收到我親愛女兒的信真好。
+say	[Engel]\nThanks, I really appreciate that you've delivered this letter for me. Now, is there anything you'd like to ask of me? If it's not a big favor, I can probably help you.	[恩格爾]\n謝謝，真的很感謝你幫我送這封信來。\n那麼，你有什麼想拜託我的嗎？\n只要不是太大的忙，我應該都能幫你。

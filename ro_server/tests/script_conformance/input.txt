@@ -1,0 +1,12 @@
+//! command: input
+//! forms: input of a number with min 1 and max 10: in range (7), above max (50), below min (0); the return value and the variable
+//! npc: c_input
+//! choices: 7 | 50 | 0
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena). Ends with close (or close2 and end) so the dialog is closed with its own button.
+prontera,166,199,4	script	c_input	86,{
+	mes "[c_input]";
+	.@r = input(.@n, 1, 10);
+	mes "n " + .@n + " r " + .@r;
+	close;
+}

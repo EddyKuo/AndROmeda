@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Scripting/RoServer.Scripting.csproj" />
+    <!-- ContentHostTests load the sample content and copy its DLL for the hot-reload test -->
+    <ProjectReference Include="../../src/RoServer.Content/RoServer.Content.csproj" />
+    <!-- PluginHostTests copy its DLL into a plugin folder; the tests never use its types (it must not load here) -->
+    <ProjectReference Include="../RoServer.SamplePlugin/RoServer.SamplePlugin.csproj" />
+  </ItemGroup>
+</Project>

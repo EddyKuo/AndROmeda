@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- PostgreSQL storage (Npgsql, Dapper, DbUp; PRD §3.2 #9): IPersistence for RoServer.Bootstrap's GameServer
+       (code review §6.2 Wave 1 Step 4). -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Bootstrap/RoServer.Bootstrap.csproj" />
+    <ProjectReference Include="../../src/RoServer.Core/RoServer.Core.csproj" />
+    <ProjectReference Include="../../src/RoServer.Scripting/RoServer.Scripting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Dapper" />
+    <PackageReference Include="dbup-postgresql" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The resource names are DbUp's journal (table schemaversions): they keep the names the scripts had in
+         ro_server.exe, so a database migrated before Wave 1 does not run them again. -->
+    <EmbeddedResource Include="../../db/migrations/*.sql" LogicalName="RoServer.Host.Migrations.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

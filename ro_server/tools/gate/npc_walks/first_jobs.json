@@ -1,0 +1,160 @@
+{
+  // The six first-job changes of the renewal scripts (upstream/rathena/npc/re/jobs/1-1). Every walk starts from the
+  // crawl character as the database has it (a novice, base 99, job 50): @allskill gives Basic Skill 9, which
+  // F_CanChangeJob asks for (npc/other/Global_Functions.txt:626-628). Answers are the menu entry numbers of the script.
+  // The "-high" walks are the rebirth branch: @job 4001 (Novice High) and the ADVJOB the rebirth NPC would have set
+  // (4008 Lord Knight ... 4019 Creator, Job_* in src/map/mmo.hpp enum e_job).
+  // The step order comes from the scripts; job guide pages are listed where they were read (order only, no text copied).
+  "walks": [
+    {
+      "name": "swordman",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/swordman.txt:15-126", "https://ro.ntome.com/guide/job/sm.html"],
+      "start": ["@allskill"],
+      "steps": [
+        // "I want to be a Swordman." then "Yes, I do." (swordman.txt:65, :107)
+        { "npc": "Swordman", "map": "izlude_in", "x": 74, "y": 172, "answers": [2, 1] },
+        // now a Swordman: the same NPC answers the BaseJob == Job_Swordman branch
+        { "npc": "Swordman", "map": "izlude_in", "x": 74, "y": 172, "answers": [2] }
+      ]
+    },
+    {
+      "name": "archer",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/archer.txt:15-129"],
+      "start": ["@allskill"],
+      "steps": [
+        { "npc": "Archer Guildsman", "map": "payon_in02", "x": 64, "y": 71, "answers": [1] },
+        { "npc": "Archer Guildsman", "map": "payon_in02", "x": 64, "y": 71, "answers": [1] }
+      ]
+    },
+    {
+      "name": "mage",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/mage.txt:15-130"],
+      "start": ["@allskill"],
+      "steps": [
+        { "npc": "Mage Guildsman", "map": "geffen_in", "x": 164, "y": 124, "answers": [1, 1] },
+        { "npc": "Mage Guildsman", "map": "geffen_in", "x": 164, "y": 124, "answers": [] }
+      ]
+    },
+    {
+      "name": "merchant",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/merchant.txt:15-125"],
+      "start": ["@allskill"],
+      "steps": [
+        { "npc": "Merchant", "map": "alberta_in", "x": 53, "y": 43, "answers": [1] },
+        { "npc": "Merchant", "map": "alberta_in", "x": 53, "y": 43, "answers": [1] }
+      ]
+    },
+    {
+      "name": "thief",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/thief.txt:15-202", "https://ro.ntome.com/guide/job/tf.html"],
+      "start": ["@allskill"],
+      "steps": [
+        // "I want to be a Thief.", "Yes.", "Yes, I do." set q_job_thief 1 (thief.txt:92-153)
+        { "npc": "Thief Guide", "map": "moc_prydb1", "x": 39, "y": 129, "answers": [1, 1, 1] },
+        // the Guildsman next to it changes the job (thief.txt:157-170)
+        { "npc": "Thief Guildsman", "map": "moc_prydb1", "x": 42, "y": 133 },
+        { "npc": "Thief Guide", "map": "moc_prydb1", "x": 39, "y": 129 }
+      ]
+    },
+    {
+      "name": "acolyte",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/acolyte.txt:16-111"],
+      "start": ["@allskill"],
+      "steps": [
+        { "npc": "Cleric", "map": "prt_church", "x": 184, "y": 41, "answers": [1] },
+        { "npc": "Cleric", "map": "prt_church", "x": 184, "y": 41, "answers": [1] }
+      ]
+    },
+    // After a rebirth (Novice High, Upper 1) each guild changes the job only for the transcendent class kept in ADVJOB
+    {
+      "name": "swordman-high",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/swordman.txt:16-60"],
+      "start": ["@job 4001", "@set ADVJOB 4008", "@allskill"],
+      "steps": [
+        { "npc": "Swordman", "map": "izlude_in", "x": 74, "y": 172 },
+        { "npc": "Swordman", "map": "izlude_in", "x": 74, "y": 172 }
+      ]
+    },
+    {
+      "name": "swordman-high-other",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/swordman.txt:16-60"],
+      "start": ["@job 4001", "@set ADVJOB 4010"],
+      "steps": [{ "npc": "Swordman", "map": "izlude_in", "x": 74, "y": 172 }]
+    },
+    {
+      "name": "archer-high",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/archer.txt:16-61"],
+      "start": ["@job 4001", "@set ADVJOB 4012", "@allskill"],
+      "steps": [
+        { "npc": "Archer Guildsman", "map": "payon_in02", "x": 64, "y": 71 },
+        { "npc": "Archer Guildsman", "map": "payon_in02", "x": 64, "y": 71 }
+      ]
+    },
+    {
+      "name": "archer-high-other",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/archer.txt:16-61"],
+      "start": ["@job 4001", "@set ADVJOB 4008"],
+      "steps": [{ "npc": "Archer Guildsman", "map": "payon_in02", "x": 64, "y": 71 }]
+    },
+    {
+      "name": "mage-high",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/mage.txt:16-55"],
+      "start": ["@job 4001", "@set ADVJOB 4010", "@allskill"],
+      "steps": [
+        { "npc": "Mage Guildsman", "map": "geffen_in", "x": 164, "y": 124 },
+        { "npc": "Mage Guildsman", "map": "geffen_in", "x": 164, "y": 124 }
+      ]
+    },
+    {
+      "name": "mage-high-other",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/mage.txt:16-55"],
+      "start": ["@job 4001", "@set ADVJOB 4008"],
+      "steps": [{ "npc": "Mage Guildsman", "map": "geffen_in", "x": 164, "y": 124 }]
+    },
+    {
+      "name": "merchant-high",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/merchant.txt:16-55"],
+      "start": ["@job 4001", "@set ADVJOB 4011", "@allskill"],
+      "steps": [
+        { "npc": "Merchant", "map": "alberta_in", "x": 53, "y": 43 },
+        { "npc": "Merchant", "map": "alberta_in", "x": 53, "y": 43 }
+      ]
+    },
+    {
+      "name": "merchant-high-other",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/merchant.txt:16-55"],
+      "start": ["@job 4001", "@set ADVJOB 4008"],
+      "steps": [{ "npc": "Merchant", "map": "alberta_in", "x": 53, "y": 43 }]
+    },
+    {
+      "name": "thief-high",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/thief.txt:16-59"],
+      "start": ["@job 4001", "@set ADVJOB 4013", "@allskill"],
+      "steps": [
+        { "npc": "Thief Guide", "map": "moc_prydb1", "x": 39, "y": 129 },
+        { "npc": "Thief Guide", "map": "moc_prydb1", "x": 39, "y": 129 }
+      ]
+    },
+    {
+      "name": "thief-high-other",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/thief.txt:16-59"],
+      "start": ["@job 4001", "@set ADVJOB 4008"],
+      "steps": [{ "npc": "Thief Guide", "map": "moc_prydb1", "x": 39, "y": 129 }]
+    },
+    {
+      "name": "acolyte-high",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/acolyte.txt:17-61"],
+      "start": ["@job 4001", "@set ADVJOB 4009", "@allskill"],
+      "steps": [
+        { "npc": "Cleric", "map": "prt_church", "x": 184, "y": 41 },
+        { "npc": "Cleric", "map": "prt_church", "x": 184, "y": 41 }
+      ]
+    },
+    {
+      "name": "acolyte-high-other",
+      "sources": ["upstream/rathena/npc/re/jobs/1-1/acolyte.txt:17-61"],
+      "start": ["@job 4001", "@set ADVJOB 4008"],
+      "steps": [{ "npc": "Cleric", "map": "prt_church", "x": 184, "y": 41 }]
+    }
+  ]
+}

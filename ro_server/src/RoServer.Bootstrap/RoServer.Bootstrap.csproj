@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The server platform (code review §6.2 Wave 1 Step 3, §5 Wave 4): GameServer, the configuration, the NPC and content
+       setup and the interfaces of the modules (storage, GM commands, network). Microsoft.NETCore.App only: no database
+       driver, no ASP.NET Core, no sockets (the ports are RoServer.Modules.Network). -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Core/RoServer.Core.csproj" />
+    <ProjectReference Include="../../src/RoServer.GameApi/RoServer.GameApi.csproj" />
+    <ProjectReference Include="../../src/RoServer.Protocol/RoServer.Protocol.csproj" />
+    <ProjectReference Include="../../src/RoServer.Scripting/RoServer.Scripting.csproj" />
+    <ProjectReference Include="../../src/RoServer.Content/RoServer.Content.csproj" />
+  </ItemGroup>
+</Project>

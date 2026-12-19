@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- An L2 plugin built only for the tests (RoServer.Scripting.Tests PluginHostTests): the tests copy its DLL into a
+       plugins/<id>/ folder and load it into a collectible context. Like any plugin it references only RoServer.GameApi. -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.GameApi/RoServer.GameApi.csproj" />
+  </ItemGroup>
+</Project>

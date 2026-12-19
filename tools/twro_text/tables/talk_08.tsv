@@ -1,0 +1,724 @@
+# twro-text-all: npctalk / unittalk / mapannounce / announce / areaannounce / dispbottom / message / showscript / waitingroom text (tools/twro_text_prepare.py)
+# source: upstream/rathena/npc/re/instances/WolfchevLaboratory.txt
+# source: upstream/rathena/npc/re/instances/Wolves.txt
+# source: upstream/rathena/npc/re/merchants/3rd_trader.txt
+# source: upstream/rathena/npc/re/merchants/eden_market.txt
+# source: upstream/rathena/npc/re/merchants/enchan_edda_half_moon.txt
+# source: upstream/rathena/npc/re/merchants/enchan_illusion_17_1.txt
+# source: upstream/rathena/npc/re/merchants/enchan_illusion_dungeons.txt
+# source: upstream/rathena/npc/re/merchants/enchan_verus.txt
+# source: upstream/rathena/npc/re/merchants/new_insurance.txt
+# source: upstream/rathena/npc/re/merchants/nightmare_biolab.txt
+# source: upstream/rathena/npc/re/merchants/quests_exp_175.txt
+# source: upstream/rathena/npc/re/merchants/rgsr_in.txt
+# source: upstream/rathena/npc/re/other/TrainingZone123.txt
+# source: upstream/rathena/npc/re/other/dimensional_gap.txt
+# source: upstream/rathena/npc/re/other/kachua_key.txt
+# source: upstream/rathena/npc/re/other/pvp.txt
+# source: upstream/rathena/npc/re/quests/HelpMeShorty.txt
+# source: upstream/rathena/npc/re/quests/garden_of_time.txt
+# source: upstream/rathena/npc/re/quests/juno_monster_society.txt
+# source: upstream/rathena/npc/re/quests/quests_14_3.txt
+# source: upstream/rathena/npc/re/quests/quests_14_3_bis.txt
+# source: upstream/rathena/npc/re/quests/quests_15_1.txt
+# source: upstream/rathena/npc/re/quests/quests_15_2.txt
+talk	Oldman's whisper: Kirk...hel...help......	老人的低語：呃……救……救命……
+talk	Laboratory entrance system [{*}] member [{*}] access granted..	實驗室出入系統：[{*}] 隊的成員 [{*}]，已獲准進入……
+talk	[Security System] the persons concerned, access with the emergency access method.	[保全系統] 相關人員請以緊急通行方式進入。
+talk	[Security System] This is a warning notice! Warning notice! Intruder Detected.	[保全系統] 這是警告通知！警告通知！偵測到入侵者。
+talk	[Security System] In 5 seconds, The Lab No.1's security system will be activated.	[保全系統] 5 秒後，第 1 實驗室的保全系統將啟動。
+talk	[Security System] Security system Activated !! Experimental animals are released. The persons concerned have to evacuate.	[保全系統] 保全系統已啟動！！實驗動物已被釋放。相關人員請立即撤離。
+talk	[Security System] The Lab No.1's security system has been stopped.	[保全系統] 第 1 實驗室的保全系統已停止。
+talk	[Management System] The door which connects to the Lab No.2 is now open.	[管理系統] 通往第 2 實驗室的門已開啟。
+talk	[Security System] This is a warning notice! Warning notice! Intruder Detected in The Lab No.2!!	[保全系統] 這是警告通知！警告通知！第 2 實驗室偵測到入侵者！！
+talk	[Security System] In 5 seconds, The Lab No.2 Security system will start working.	[保全系統] 5 秒後，第 2 實驗室的保全系統將開始運作。
+talk	[Management System] Warning! The pipe pressure in the Lab No.2 is too high.	[管理系統] 警告！第 2 實驗室的管線壓力過高。
+talk	[Security System] First security system activated !! The persons concerned have to evacuate.	[保全系統] 第一道保全系統已啟動！！相關人員請立即撤離。
+talk	[Management System] Warning! The pipe pressure is too high. Open the valve.	[管理系統] 警告！管線壓力過高。請打開閥門。
+talk	[Security System] In 5 seconds, Second Security system will start working.	[保全系統] 5 秒後，第二道保全系統將開始運作。
+talk	[Security System] Second security system activated !! The persons concerned have to evacuate.	[保全系統] 第二道保全系統已啟動！！相關人員請立即撤離。
+talk	[Security System] In 5 seconds, Third Security system will start working.	[保全系統] 5 秒後，第三道保全系統將開始運作。
+talk	[Security System] Third security system activated !! The persons concerned have to evacuate.	[保全系統] 第三道保全系統已啟動！！相關人員請立即撤離。
+talk	[Security System] In 5 seconds, Fourth Security system will start working.	[保全系統] 5 秒後，第四道保全系統將開始運作。
+talk	[Security System] Fourth security system activated !! The persons concerned have to evacuate.	[保全系統] 第四道保全系統已啟動！！相關人員請立即撤離。
+talk	[Security System] In 5 seconds, Fifth Security system will start working.	[保全系統] 5 秒後，第五道保全系統將開始運作。
+talk	[Security System] Fifth security system activated !! The persons concerned have to evacuate.	[保全系統] 第五道保全系統已啟動！！相關人員請立即撤離。
+talk	[Management System] Pipe explosion detected! When {*} more break, the system will stop.	[管理系統] 偵測到管線爆裂！再有 {*} 處破裂，系統就會停止。
+talk	[Management System] System Freezes! System Freezes! Evacuate from the Lab in 10 seconds.	[管理系統] 系統凍結！系統凍結！請在 10 秒內撤離實驗室。
+talk	[Management System] Evacuate!!	[管理系統] 撤離！！
+talk	[Security System] The Security system of The Lab No.2 has been stopped.	[保全系統] 第 2 實驗室的保全系統已停止。
+talk	[Management System] The door which connects to the Lab No.3 is now open.	[管理系統] 通往第 3 實驗室的門已開啟。
+talk	[Security System] This is a warning notice! Warning notice!	[保全系統] 這是警告通知！警告通知！
+talk	[Security System] Intruder Detected in The Lab No.3!!	[保全系統] 第 3 實驗室偵測到入侵者！！
+talk	[Security System] In 5 seconds, The Security system of The Lab No.3 will start working.	[保全系統] 5 秒後，第 3 實驗室的保全系統將開始運作。
+talk	[Security System] First security system of The Lab No.3 activated !! The persons concerned have to evacuate.	[保全系統] 第 3 實驗室的第一道保全系統已啟動！！相關人員請立即撤離。
+talk	[Security System] Second security system of The Lab No.3 activated !! The persons concerned have to evacuate.	[保全系統] 第 3 實驗室的第二道保全系統已啟動！！相關人員請立即撤離。
+talk	[Security System] Third security system of The Lab No.3 activated !! The persons concerned have to evacuate.	[保全系統] 第 3 實驗室的第三道保全系統已啟動！！相關人員請立即撤離。
+talk	[Security System] Fourth security system of The Lab No.3activated !! The persons concerned have to evacuate.	[保全系統] 第 3 實驗室的第四道保全系統已啟動！！相關人員請立即撤離。
+talk	[Security System] Fifth security system of The Lab No.3 activated !! The persons concerned have to evacuate.	[保全系統] 第 3 實驗室的第五道保全系統已啟動！！相關人員請立即撤離。
+talk	[Security System] The Security system of The Lab No.3 has been stopped.	[保全系統] 第 3 實驗室的保全系統已停止。
+talk	[Management System] The door which connects to the Lab No.4 is now open.	[管理系統] 通往第 4 實驗室的門已開啟。
+talk	Whisper: Who are you....	低語：你是誰……
+talk	Whisper: Do not approach more...	低語：不要再靠近了……
+talk	Whisper: This is a very dangerous place..	低語：這裡是很危險的地方……
+talk	Whisper: You won't go out alive....	低語：你不可能活著出去……
+talk	Whisper: If you don't want to be a part of us....	低語：如果你不想成為我們的一部分……
+talk	Whisper: Leave now....	低語：現在就離開吧……
+talk	Whisper: Before this place is thoroughly filled with sorrow and pain....	低語：在這個地方被悲傷與痛苦徹底淹沒之前……
+talk	Whisper: Ah....it....it's too late......	低語：啊……已經……太遲了……
+talk	Awww... Where are all my fellows....	嗚嗚……我的夥伴們都到哪裡去了……
+talk	Any..one, please help.. please.....	誰……誰都好，求求你幫幫我……拜託……
+talk	.. did I act too.. rashly...?	……我是不是……太輕率了……？
+talk	Ah..... I am absolutely defeated....	啊……我完全輸了……
+talk	ah.. If I.. ever can ... dance and.... sing...happily....	啊……如果我……還能……開心地跳舞……唱歌……
+talk	I.... am so .. sorry....	我……真的……很抱歉……
+talk	...the new song......was ....for.....her....	……那首新歌……是為了……她……
+talk	Ha...I wanted to show.... the new potion....	哈……我本來想讓你看……新的藥水……
+talk	Wooooo.. everyone got defeated.....??	嗚喔喔……大家都被打倒了……？？
+talk	No..... this experiment is.....dang...	不……這個實驗……糟……糕……
+talk	awww.. is everyone Ok....?	嗚……大家還好嗎……？
+talk	My good boy.. Don't cry... ah.... our Great Odin.. please save us...	我的乖孩子……別哭……啊……偉大的奧丁啊……請拯救我們……
+talk	oh...no.... can't breath.... and my sister...?? sister!!	哦……不……喘不過氣……我的姊姊……？？姊姊！！
+talk	Adventurer {*} of the {*} party will enter {*} first. All wolves, gather sequentially.	冒險者 {*}（{*} 隊伍）將率先進入 {*}。所有狼族依序集合。
+talk	Adventurer, welcome.	冒險者，歡迎。
+talk	Adventurer!	冒險者！
+talk	Up ahead is the rallying point.	前面就是集合地點。
+talk	This way, please.	請往這邊走。
+talk	It's right in front of me.	就在我面前了。
+talk	Suad, what is the situation?	蘇亞德，情況如何？
+talk	No further entry is allowed!	禁止再往前進！
+talk	Miriam, Adventurer. A little further over here.	米麗安，冒險者。再往這邊走一點。
+talk	That's too much! They're treating us like criminals!	太過分了！他們把我們當成罪犯！
+talk	Are we in the place we're not supposed to be?	難道我們來到了不該來的地方嗎？
+talk	Hey, that place was my great-great-grandmother's land!	喂，那塊地是我曾曾祖母的土地！
+talk	We have every right to be here!	我們有權待在這裡！
+talk	Yeah!! Get out of our way!	沒錯！！讓開！
+talk	You pushed us away!	你們把我們推開了！
+talk	Is it because we don't look human?	是因為我們看起來不像人類嗎？
+talk	Is it because we look so easy?	是因為我們看起來好欺負嗎？
+talk	We're claiming our rightful place!	我們要討回屬於我們的位置！
+talk	What the hell!! Give our land back!!	搞什麼！！把我們的土地還來！！
+talk	We are the longtime owners of this land and have been displaced by the settlers.	我們是這片土地世世代代的主人，卻被定居者趕出了家園。
+talk	Who is holding us back?!	是誰在阻擋我們？！
+talk	We have come to claim our rightful place as the longtime inhabitants of this land.	我們是這片土地的長久居民，我們是來討回屬於我們的位置！
+talk	Those who are illegally occupying our land should leave!	非法占據我們土地的人，滾出去！
+talk	No illegal protests! Disband now!	禁止非法抗議！立刻解散！
+talk	Who said our protest was illegal?	誰說我們的抗議是非法的？
+talk	You're just making up that it's illegal?	你們是隨便編個理由說我們非法吧？
+talk	Our demands are as follows!	我們的訴求如下！
+talk	One! We are the owners of this land! Those who have illegally occupied it must leave!	第一！我們是這片土地的主人！非法占據的人必須離開！
+talk	Back off!	退後！
+talk	Two! Abolish unfair discriminatory policies and acknowledge our rights!	第二！廢除不公平的歧視政策，承認我們的權利！
+talk	Acknowledge it!	承認吧！
+talk	Now is the time. Follow me quietly.	就是現在。安靜地跟我來。
+talk	{*} : Let me catch up.	{*}：等我一下，我馬上跟上。
+talk	Adventurer?	冒險者？
+talk	Adventurer? Why are you here?	冒險者？你怎麼會在這裡？
+talk	I was sent by Suad. Don't worry too much about it.	我是蘇亞德派來的，別想太多。
+talk	Halt! Identify Yourself.	站住！報上名來。
+talk	... It's hard to go by quietly, it seems.	……看來很難悄悄過去了。
+talk	Who is the leader of the party?	隊長是哪一位？
+talk	Slowly.	慢慢來。
+talk	I heard a fight somewhere?	我好像聽到哪裡有打鬥聲？
+talk	You've come to the right place. Shhh - do you see those people over there?	你來對地方了。噓——看到那邊那些人了嗎？
+talk	The smell of books makes me sleepy.	書的味道讓我好想睡。
+talk	Think about it. What if we got our hands on all of this?	想想看，要是這些全都落到我們手上會怎樣？
+talk	We can take advantage of their weaknesses!	我們可以利用他們的弱點！
+talk	Who are you to tell us what to do?	你憑什麼叫我們做事？
+talk	I feel a chill down my spine... Like someone's watching...?	我背脊一陣發涼……好像有人在看著我……？
+talk	There's a sound coming from this side.	這邊有聲音傳來。
+talk	The... heart....	那顆……心臟……
+talk	Why do you keep following me? Why do you keep interrupting me?	你為什麼一直跟著我？為什麼一直打擾我？
+talk	Are you setting us up?	你是在陷害我們嗎？
+talk	What did they say to us?	他們對我們說了什麼？
+talk	Here we go!!! Good luck! Let's go, boys!	上吧！！！祝我們好運！兄弟們，衝啊！
+talk	I'll track them down, and you, Adventurer, take care of these guys!	我去追蹤他們，冒險者，這些傢伙就交給你了！
+talk	It's ominous. I feel as though it's still following us.	真不吉利。我覺得好像還有東西跟著我們。
+talk	Didn't the party leader decide to come?	隊長不是決定要來嗎？
+talk	See that shelf over there?	看到那邊的書架了嗎？
+talk	I'm going to burn out my fingers.	我的手指都要燒壞了。
+talk	Oops, that was a waste.	哎呀，白費力氣了。
+talk	You're not going to hold me responsible for failing, are you?	你不會把失敗的責任算到我頭上吧？
+talk	This is Wolf.	這裡是狼。
+talk	???: Did you find the item?	???：找到東西了嗎？
+talk	This is the last library, but I don't think it's here.	這是最後一間圖書館了，不過我想東西不在這裡。
+talk	???: Wait.	???：等一下。
+talk	You're persistent. I'm surprised you beat all the guards.	你還真是不屈不撓。居然能打倒所有守衛，我很驚訝。
+talk	I'm a bit of a believer.	我算是有點信仰的人。
+talk	We don't betray, ever.	我們絕不背叛。
+talk	Over here!	這邊！
+talk	Hey! There you are!!	喂！你在這裡啊！！
+talk	You've arrived!	你來了！
+talk	{*} : Who's the intruder?	{*}：入侵者是誰？
+talk	{*} : Leave these people to me.	{*}：這些人就交給我。
+talk	Beep - Vault unlock protocol activated	嗶——金庫解鎖程序已啟動
+talk	I don't think the party has arrived yet.	我想隊伍還沒到。
+talk	This way! Hurry up and chase him!	這邊！快追上去！
+talk	Jing- Clap-	鏘——啪——
+talk	Hey, there are other people over there, what do they say?	喂，那邊有其他人，他們說了什麼？
+talk	It's frustrating.	真讓人煩躁。
+talk	I thought it was killing me!	我還以為會被它害死！
+talk	Oh, those people? They've been after us so relentlessly that we've surprised ourselves. We didn't realize we were in debt.	哦，那些人嗎？他們追得實在太緊，連我們自己都嚇了一跳。我們根本沒發現自己欠了債。
+talk	Who cares, it's going to be gone anyway.	管他的，反正本來就要沒了。
+talk	Now that you've been praised, you can go home, wash off your feet, and sleep..	既然你受到稱讚了，就可以回家洗洗腳睡覺了……
+talk	You should always live your life doing whatever you want. Otherwise, you're going to be sick.	人生就該照自己想做的活，不然會生病的。
+talk	Hehe - did you like your impersonation? Give us a pat on the back.	嘿嘿——我們的偽裝演得怎麼樣？給我們拍拍手吧。
+talk	Not just any heart hunter. He's a really, really good Heart Hunter.	可不是普通的邪心獵人喔。他是非常、非常厲害的邪心獵人。
+talk	What's this all about?	這是怎麼回事？
+talk	Everyone is gathered over there.	大家都聚集在那邊。
+talk	We're alive! Please notice us!	我們還活著！請注意我們！
+talk	I don't think this is a good situation. I need to get closer.	我覺得情況不太妙。我得靠近一點。
+talk	We're alive! We're alive!!	我們還活著！我們還活著！！
+talk	We exist!! Exist!!	我們是存在的！！存在的！！
+talk	Give the right back to the owner of this land! Give it back!!	把權利還給這片土地的主人！還給我們！！
+talk	Give it back!	還給我們！
+talk	We too are alive! Alive!	我們也活著！活著！
+talk	We're alive!	我們活著！
+talk	We too are exist! Exist!!	我們也是存在的！存在的！！
+talk	We exist!	我們存在！
+talk	Give this land back to its rightful owner! Give it back!!	把這片土地還給它真正的主人！還給我們！！
+talk	Isn't the party leader arrived yet?	隊長還沒到嗎？
+talk	Somebody get Suad, it's urgent!	誰去找蘇亞德來，很緊急！
+talk	What's going on? You said you found it in a hurry?	怎麼了？你說你急著找到了東西？
+talk	What's going on? You said it's something urgent.	怎麼了？你說有緊急的事。
+talk	Adventurer, please be safe.	冒險者，請務必平安。
+talk	I wish the leader would tell me as a representative.	我真希望隊長能以代表的身分告訴我。
+talk	Pii-	嗶——
+talk	Is it now?	是現在嗎？
+talk	Now!	就是現在！
+talk	Sorry. Nothing personal.	抱歉。這不是針對你。
+talk	I still don't understand. What's going on?	我還是不明白。到底是怎麼回事？
+talk	What kind of a goddess is she? You should trust me!	那算什麼女神？你應該相信我才對！
+talk	How's that for a taste of repression?	壓制的滋味如何？
+talk	Adventurer, are you safe?	冒險者，你沒事吧？
+talk	Adventurer, welcome. Thank you for joining us on this cleansing operation.	冒險者，歡迎。感謝你參加這次的肅清行動。
+talk	Is everyone assembled?	大家都集合了嗎？
+talk	Yes, sir!	是，長官！
+talk	Renegades who have forsaken a life of serving the goddess and broken their oath are disturbing this place!	背棄侍奉女神的生活、違背誓言的叛徒正在擾亂這個地方！
+talk	It is also our duty to enact the will of the goddess upon them!	對他們執行女神的旨意，也是我們的職責！
+talk	We have blocked off four areas from this point onwards: three garden zones and one entrance to the temple. Let us purify them sequentially.	從這裡開始，我們已封鎖了四個區域：三個庭園區和一個神殿入口。讓我們依序淨化它們。
+talk	Beware, allies may not be distinguishable from foes in the darkness! Exercise caution to avoid attacking our own!	小心，在黑暗中可能分不清敵友！務必謹慎，避免誤傷自己人！
+talk	To your respective positions!	各就各位！
+talk	All zones cleared! Gather at the entrance of the temple!	所有區域已清除完畢！到神殿入口集合！
+talk	Yes, sir!!	是，長官！！
+talk	Inspect all the facilities and ensure security. Anyone attempting to breach and gain power must be dealt with!	檢查所有設施，確保安全。凡是想闖入並奪取力量的人，一律處理掉！
+talk	Adventurer, thank you for participating in the cleansing operation!	冒險者，感謝你參與肅清行動！
+talk	In addition to dealing with intruders, I have another task for you.	除了對付入侵者之外，我還有另一項任務要交給你。
+talk	Temporarily, I'll grant administrator privileges to the leader of the party. Please reset the security code for the changing security facilities daily.	暫時授予隊長管理者權限。請每天重新設定會變動的保全設施的安全碼。
+talk	Today's security code is {*}. Make sure the storage and warehouse are empty before setting it!	今天的安全碼是 {*}。設定之前，請確認倉庫和儲藏室都已清空！
+talk	Now, let's begin the mission!	那麼，開始執行任務吧！
+talk	Have you forgotten the security code? Today's security code is {*}! Hurry! I'll join you shortly!	忘記安全碼了嗎？今天的安全碼是 {*}！快！我馬上就過去！
+talk	Vault Security Code Reset in Progress!	金庫安全碼重設中！
+talk	Ah, it seems like something is coming~	啊，好像有什麼東西要來了～
+talk	Thrilling!!! Incredible!!!	刺激！！！太棒了！！！
+talk	I recall seeing this last time, but how did we deal with it again...	我記得上次看過這個，可是當時是怎麼處理的來著……
+talk	That's not how you do it.	不是這樣做的。
+talk	If you can't do it, step aside. I'll handle it.	做不到就讓開，我來。
+talk	Oh, I'm afraid of heights.	哦，我怕高。
+talk	There's something here!	這裡有東西！
+talk	Hey! This is exhilarating~	嘿！這感覺真暢快～
+talk	When will this be over...	到底什麼時候才會結束……
+talk	What is it? Probably just your mood.	怎麼了？大概只是你的心情吧。
+talk	What's this? An uninvited guest?	這是什麼？不速之客嗎？
+talk	What were you all doing that you didn't notice someone entering? Snap out of it!	你們剛剛都在幹什麼，居然沒發現有人進來？清醒一點！
+talk	Ah~ I'm intoxicated~ Intoxicated by the magic of the heart~	啊～我陶醉了～陶醉在心臟的魔力之中～
+talk	Isn't this the only magic permitted by the kingdom?	這不就是王國唯一允許的魔法嗎？
+talk	What are you talking about? This isn't permitted by the kingdom either. Have you forgotten?	你在說什麼？這也不是王國允許的。你忘了嗎？
+talk	Oh, right. We were trespassing illegally, weren't we?	哦，對喔。我們是非法闖入的，不是嗎？
+talk	Perhaps the thrill comes from it being illegal?	說不定這份刺激感，就是因為它是非法的？
+talk	Hey! This is strange. No matter how I manipulate it, the magic of the heart isn't emitting.	喂！怪了。不管我怎麼操作，心臟的魔力就是不釋放。
+talk	Then step aside! Let me try!!	那你讓開！讓我來試試！！
+talk	What? So, what's this exhilaration flowing through my body right now?	什麼？那現在流遍我全身的這股暢快感是怎麼回事？
+talk	Hmm, my mood feels exhilarating for once.	嗯，我的心情難得這麼暢快。
+talk	Examine it carefully. It could be tampered with.	仔細檢查。有可能被動過手腳。
+talk	You claimed to have seen the manipulation technique before? And you want us to believe only you?	你說以前看過這種操作手法？還想叫我們只相信你一個人？
+talk	That... wait a moment, it's showing a mismatch in security code?	那個……等一下，它顯示安全碼不符？
+talk	Security code mismatch? Hmm... I think it might be related to the adventurer here? Right?	安全碼不符？嗯……我想可能跟這位冒險者有關？對吧？
+talk	Could you input the changed security code? Then we'll all be truly happy.	可以輸入更換後的安全碼嗎？這樣大家就真的開心了。
+talk	Step aside. Sometimes machines need to be hit to listen!	讓開。有時候機器要敲一敲才肯聽話！
+talk	Hey! Who's handling the machine like that?	喂！誰這樣對待機器的？
+talk	Oops!!! Suddenly it got more exhilarating!! Is this also because of my mood?	哎呀！！！突然變得更暢快了！！這也是因為我的心情嗎？
+talk	Looks like it's short-circuiting! It's emitting light from it!	好像短路了！它在發光！
+talk	Aaahhh!!!	啊啊啊啊！！！
+talk	Hey!! This one's amazing!!!	喂！！這個太厲害了！！！
+talk	Why only that...? Something's odd here?	為什麼只有那個……？這裡有點奇怪？
+talk	Huh...?	咦……？
+talk	What's this?	這是什麼？
+talk	As expected, you have to smack a malfunctioning machine!	果然，故障的機器就是要敲一敲！
+talk	Am I also getting shocked? Is there something wrong with my body too?	我也被電到了嗎？我的身體也出了什麼問題嗎？
+talk	That's not it, I succeeded. Look, we're all resonating with the heart, aren't we?	不是那樣，我成功了。你看，我們都和心臟產生共鳴了，不是嗎？
+talk	Ah...	啊……
+talk	Whatever. Although we couldn't extract the magic of the heart, our resonance is working well. Shall we test this power then?	算了。雖然沒能取出心臟的魔力，不過我們的共鳴運作得很好。那就來測試一下這股力量吧？
+talk	Luckily, there's an adventurer here. Perfect timing.	還好這裡有冒險者。時機剛剛好。
+talk	Good. It's fortunate. Otherwise, we might have quarreled among ourselves, right?	很好。真是幸運。不然我們說不定會自己人吵起來，對吧？
+talk	Ah! I saw something like that in Prontera. Everyone was hitting eggs there, right?	啊！我在普隆德拉看過類似的場面。大家都在打雞蛋，對吧？
+talk	There are no personal feelings involved, but if we let this pass as it is, we'll be in trouble.	我們沒有私人恩怨，不過要是就這樣放過你，我們會有麻煩。
+talk	It would've been better if you just pretended not to know and passed by. Oh well, goodbye.	你要是假裝不知道就這樣走過去就好了。唉，算了，再見。
+talk	Awaiting security code reset	等待安全碼重設中
+talk	Security code reset completed.	安全碼重設完成。
+talk	Do you think we'll give up just like that? We've already tasted it. Just watch!	你以為我們會就這樣放棄嗎？我們已經嘗過甜頭了。走著瞧！
+talk	Do you think the crowd will give up because of the delay? The taste of baboons dried up? Leave it!	你以為拖延一下，那群人就會放棄嗎？到嘴的肥肉都要飛了？別管了！
+talk	All sectors cleared! Gather at the exit!	所有區域已清除完畢！到出口集合！
+talk	Vault Security Code Reset in Progress	金庫安全碼重設中
+talk	Vault security code has been reset.	金庫安全碼已重設完成。
+talk	Thank you all for your hard work!	各位辛苦了！
+talk	We will need to cleanse the temple daily for a while!	我們暫時必須每天淨化神殿！
+talk	Four!!	四！！
+talk	Everyone, you may now disperse!	各位，現在可以解散了！
+talk	Adventurers, thank you for your hard work as well! Until we meet again!	各位冒險者，也謝謝你們的辛勞！後會有期！
+talk	Do you need poison?	你需要毒藥嗎？
+talk	There are several types of runes.	符石有好幾種。
+talk	Do you have an element for each property?	每種屬性的元素你都有嗎？
+talk	Reduce your weight please.	請減輕你的負重。
+talk	This necklace of yours already has an enchantment.	你的這條項鍊已經附過魔了。
+talk	What kind of place is this?	這裡是什麼地方？
+talk	Illusion Enchanter: Come talk to me if you're interested in the Illusion equipment!	幻影附魔師：如果你對幻影裝備有興趣，就來找我談談吧！
+talk	Elena Volkova: Ah, I've been looking for you, Adventurer.	埃琳娜 博克巴：啊，我一直在找你，冒險者。
+talk	Rebellion: Hey, criminal. You're wanted.	叛亂者：喂，罪犯。有人要找你。
+talk	Elyumina: Alright, alright! I'm coming! You're so pathetic that without me, you'll have to fight with bean bags.	愛魯梅納：好啦好啦！我來了！你們這麼沒用，沒有我就只能拿沙包去打了。
+talk	Elyumina: What? If you were just going to keep me standing here like a statue, why did you even call me? You jerks!	愛魯梅納：什麼？既然只打算讓我像雕像一樣站在這裡，為什麼還要叫我來？你們這些混蛋！
+talk	Elyumina: What? If you were just going to keep me standing here like a statue, why did you even call me? You brutes!	愛魯梅納：什麼？既然只打算讓我像雕像一樣站在這裡，為什麼還要叫我來？你們這些粗人！
+talk	Rebellion : Oh, that machine is useless without a module.	叛亂者：哦，那台機器沒有模組就派不上用場。
+talk	Whoa, whoa?! It moves!!!	哇、哇？！它動了！！！
+talk	Energy response confirmed. It's working.	已確認能量反應。運作正常。
+talk	You have something good. Would you like to replace your {*} with a better one?	你有好東西。要不要把你的 {*} 換成更好的？
+talk	I will never forgive you...!	我絕對不會原諒你們……！
+talk	Somebody please help me...	誰來幫幫我……
+talk	Stop it... It hurts...	住手……好痛……
+talk	It's so cold in here...	這裡好冷……
+talk	Please... Stay with me...	拜託……留在我身邊……
+talk	Stay... here with me...	留在……這裡陪我……
+talk	You shouldn't have come here...	你不該來這裡的……
+talk	Hello... Is anyone there...?	哈囉……有人在嗎……？
+talk	I am so scared....scared....	我好害怕……害怕……
+talk	Dear Odin...	親愛的奧丁……
+talk	Wake up!	醒醒！
+talk	I am sorry... I will leave now... thank you...	對不起……我這就離開……謝謝你……
+talk	I would like to exchange 1 Will of Warrior for 200 energy pieces.	我想用 200 個能量碎片換 1 個勇士的意志。
+talk	I would like to exchange 1 Ghost Chill with 300 energy pieces.	我想用 300 個能量碎片換 1 個亡者的寒氣。
+talk	I would like to exchange 1 Blood Thirst with 200 energy pieces.	我想用 200 個能量碎片換 1 個血的飢渴。
+talk	Oh!... Why is it so difficult to find pieces?	哦！……為什麼碎片這麼難找？
+talk	Kkk... I can... sense...	嘰嘰……我能……感覺到……
+talk	Who... am... I?...	我……是……誰？……
+talk	Hand over... grudge... grudge...	交出來……怨恨……怨恨……
+talk	Destroy it... Destroy it...	毀了它……毀了它……
+talk	You are... very calm...	你……很冷靜……
+talk	Krr... hehe... I will eat... well... today...	咕……嘿嘿……我今天……要……好好吃一頓……
+talk	Forever...	永遠……
+talk	K... kk...	咕……嘰嘰……
+talk	You... are the ones... who turned... me... into a monster...	是你們……把我……變成……怪物的……
+talk	Please save me... I'll... do whatever... you order...	求求你救我……你下什麼令……我都……照辦……
+talk	My beloved... wife and daughter... are waiting for... me... at home...	我心愛的……妻子和女兒……在家裡……等我……
+talk	After such... a terrible thing.. you... did	你們做了……那麼可怕的事……之後……
+talk	My...leg...my...arm...	我的……腿……我的……手臂……
+talk	Even after I die... or in my dream...	就算我死了……或是在夢裡……
+talk	Please... save me... Please put away... that knife... It scares me...	求求你……救我……把那把刀……收起來……我好怕……
+talk	Please... just... let me go... I'll give you money... as much as you want...	拜託……放我走……我給你錢……你要多少都給……
+talk	Aren't... you afraid of... God's... wrath?...	你們不怕……神的……怒火嗎？……
+talk	Aargh... Ah... Urgh...	啊啊……啊……嗚……
+talk	I'll munch you... into pieces...	我要把你……咬成碎片……
+talk	Please... Aaargh...	拜託……啊啊啊……
+talk	Please...	拜託……
+talk	God... will protect... you... if you... repent... your sin... just now...	你要是……為剛才的……罪孽……懺悔……神會……保佑……你……
+talk	...shrieking...	……尖叫……
+talk	Mom...It hurts...	媽媽……好痛……
+talk	Go to hell...all of you...	你們全都……下地獄吧……
+talk	I don't get it. Why...me?...	我不懂。為什麼……是我？……
+talk	Ughhh...I don't... deserve this...	唔啊啊……我……不該受到這種對待……
+talk	You guys are all...demons...	你們全都是……惡魔……
+talk	My heart... is too painful...	我的心……好痛……
+talk	I... will... send you there...	我要……把你們……送到那裡去……
+talk	I... don't have much time left... to stay here.	我……能待在這裡的……時間……不多了。
+talk	You thought... you would stay alive... after everything you've done?...	你以為……做了那麼多事……還能活著嗎？……
+talk	I'm innocent... I... don't deserve this...	我是無辜的……我……不該受到這種對待……
+talk	I want to... go... home...	我想……回……家……
+talk	I'll... curse you... even after... I die...	我要……詛咒你們……就算……我死了……
+talk	I have...nothing...	我……什麼都……沒有了……
+talk	What are you... thinking?...	你們……在想什麼？……
+talk	You... don't even... have... a family?...	你……連……家人……都沒有嗎？……
+talk	All personnel should act in accordance with the emergency rules.	所有人員請依照緊急規定行動。
+talk	... Current... Required... Cool.. Down..Time..	……目前……需要……冷卻……時間……
+talk	Emergency Protocol... Activated.. to.. RT..017... Cooldown... 1 hour......	緊急程序……已啟動……至……RT……017……冷卻……1 小時……
+talk	Elmen: You can refine up to 100 Dynite at a time. The machine is small.	艾曼：超神力礦石一次最多只能精煉 100 個。機器很小。
+talk	Grimace.	（扮鬼臉）
+talk	Assistant: Don't touch it... It's dangerous...	助手：別碰它……很危險……
+talk	Assistant: ...Oh..............	助手：……哦……………
+talk	Assistant: Don't worry, it's nothing...	助手：別擔心，沒什麼……
+talk	Assistant: ...Paycheck... Give it to me...? Then ask unnecessary questions...	助手：……薪水……你會給我嗎……？那就再問些多餘的問題吧……
+talk	Assistant: Of course...	助手：當然……
+talk	Assistant: No, not that.... That's it. That's it...	助手：不，不是那個……就是那個。就是那個……
+talk	Assistant: Hick... It was almost a big day... You didn't see him, did you?	助手：嗝……差點就出大事了……你沒看到他吧？
+talk	Grid: ?	格里德：？
+talk	Assistant: Quiet... I'm...	助手：安靜……我……
+talk	Assistant: Our leader is a great guy. I'm still young...	助手：我們的組長人很好。我還年輕……
+talk	Assistant: Hey, this data was really cool. I was wise to follow you.	助手：喂，這份資料真的很棒。跟著你果然是明智的選擇。
+talk	Assistant: Can we move to a larger lab one day after we do more research?	助手：我們再多做些研究之後，哪天能搬到更大的實驗室嗎？
+talk	Assistant: ....Hang.	助手：……撐著……
+talk	Assistant: ....I'm.	助手：……我是……
+talk	Assistant: Adventurer, please walk carefully. The building is old and the floor is a little creaky.	助手：冒險者，請小心走路。這棟建築很老舊，地板有點會吱吱作響。
+talk	Assistant: Ask our lead about any questions you have.	助手：有任何問題，請去問我們組長。
+talk	Assistant: Isn't it a little noisy outside?	助手：外面是不是有點吵？
+talk	Assistant: I wish I could move to a good soundproofed place.	助手：真希望能搬到隔音良好的地方。
+talk	Welcome. This is the Eden Market Group.	歡迎光臨，這裡是伊甸園市集。
+talk	Welcome.	歡迎光臨。
+talk	Welcome to the Eden Market Group.	歡迎光臨伊甸園市集。
+talk	How are you? This is the Eden Market Group.	您好，這裡是伊甸園市集。
+talk	Thank you for shopping at the Eden Market Group.	感謝您在伊甸園市集購物。
+talk	Welcome. The Eden Market Group welcomes you.	歡迎光臨，伊甸園市集歡迎您。
+talk	I am waiting for the weapon that will be sold on the weekends. I heard that if I come by on the right day, both the red version and the blue version would be offered.	我在等週末要販售的武器。聽說只要挑對日子來，紅色和藍色兩種版本都會販售。
+talk	So spicy! I don't care if this is the 'taste of our homeland' or whatever, it's far too spicy! Aaaaaaahh!	好辣！我才不管這是不是什麼「家鄉的味道」，這也太辣了吧！啊啊啊啊——！
+talk	I come here when I need a break. I love this place. Comfortable, and lots of interesting items around.	我需要休息的時候就會來這裡。我很喜歡這個地方。舒適，而且周圍有很多有趣的東西。
+talk	I wonder if it's really okay for me to window-shop all day without buying anything...	我在想，一整天只逛不買，真的沒關係嗎……
+talk	Welcome to the Eden Market Group~ You want a fancy drink?	歡迎來到伊甸園市集～想來杯特調飲料嗎？
+talk	Welcome to the Eden Market Group. Do you want a fancy drink?	歡迎來到伊甸園市集。想來杯特調飲料嗎？
+talk	Let me make this clear! I am not the cook! Don't wait around to be served! I am NOT making any more dishes!	我說清楚！我不是廚師！別在那邊等著上菜！我才不要再做任何菜了！
+talk	Take orders, don't just stand there in the kitchen! Please!	去接單啊，別只站在廚房裡！拜託！
+talk	Who cares if I am served late. All that matters is how delicious the food is.	上菜晚一點又怎樣。重要的是菜好不好吃。
+talk	Why aren't you taking orders? This place is not really consumer-friendly...	你們為什麼不接單？這地方對顧客真不友善……
+talk	This is the limit! I can't wait any more. Five minutes, and I'm going home.	受不了了！我再也等不下去了。再給五分鐘，然後我就要回家了。
+talk	The new cook seems to have a foul temper. I find that attractive, really.	新來的廚師好像脾氣很差。說真的，我還覺得挺有魅力的。
+talk	Did my order go through? I am starving here!	我的餐點送出去了嗎？我快餓死了！
+talk	Huh. I wonder how long they would make me wait...	哼。不知道他們還要讓我等多久……
+talk	Ehhhh.... Wine.......	欸欸欸……葡萄酒……
+talk	I wish I could do something about the employees.	真希望我能想辦法處理那些員工。
+talk	Such ruckus! If they are not taking orders because there's something wrong in the kitchen, it's only understandable.	吵死了！如果是因為廚房出了問題才沒接單，那也情有可原。
+talk	Attention!!!	注意！！！
+talk	Here, here. Everybody be quiet and line up!	來來來，大家安靜，排好隊！
+talk	We have now entered the inside of the Dimensional Crack. Where should be go first?	我們現在已經進入次元裂縫內部了。要先去哪裡？
+talk	Anyone have an opinion?	大家有意見嗎？
+talk	I heard rumors about some magic swordman. Let's go find him.	我聽說有個會魔法的劍士，我們去找他吧。
+talk	We heard about a magic competition being held here!	我們聽說這裡在舉辦魔法大賽！
+talk	Where is it?!	在哪裡？！
+talk	Uh, I'm a little bit hungry... I wonder if anybody is selling some warm sweet potatoes or even dumplings...	呃，我有點餓了……不知道有沒有人在賣熱騰騰的地瓜，或是水餃之類的……
+talk	You want to eat again?	你又想吃東西了？
+talk	I am just wondering about the tournament..	我只是在想比賽的事……
+talk	I need to eat something before doing anything.	做任何事之前我都得先吃點東西。
+talk	By the way, I also heard about something called the Devil's Tower.	對了，我還聽說過一個叫魔神之塔的地方。
+talk	I just saw a street trader passing by... Where is he?	我剛剛看到有個流動攤販經過……他在哪裡？
+talk	Huh? What is this? You still haven't entered?	咦？這是什麼？你還沒進去嗎？
+talk	I am curious about the Faceworms I heard about from a Laphine.	我很好奇從守護精靈那邊聽來的驚駭森靈。
+talk	Can I come back after having a meal?	我吃完飯可以再回來嗎？
+talk	Can you even catch that?	你追得上嗎？
+talk	Are you awake?	你醒著嗎？
+talk	Why are you still here?	你怎麼還在這裡？
+talk	Hang on a bit. The merchant is going to pass by soon.	稍等一下。商人很快就會經過了。
+talk	That is your wish....	那就是你的願望啊……
+talk	I want to buy cold grape juice~	我想買冰涼的葡萄汁～
+talk	I have no idea. There might be an accident up front.	我不知道。前面可能發生意外了。
+talk	What? How dare you?!	什麼？你竟敢這樣？！
+talk	Give me a sip of juice.	給我喝一口果汁。
+talk	Cough~ Cough~	咳～咳～
+talk	Damn! I am pissed off! I came here because I heard only a party is allowed to get in!	可惡！我氣死了！我是聽說只有組隊才能進來才來的！
+talk	Are you going to hit me? Do it!	你要打我嗎？來啊！
+talk	You pay for your food.	你的食物你自己付錢。
+talk	Whatever, I'm not eating.	隨便，我不吃了。
+talk	So mean.. I won't eat then.	這麼小氣……那我就不吃了。
+talk	Right.. I should have entered with another group!	對……我應該跟別的隊伍一起進來才對！
+talk	Hey. Are you pissed off?	喂。你在生氣嗎？
+talk	Not at all.	一點也沒有。
+talk	Look at him snoozing. Hehe.	看他睡得多香。呵呵。
+talk	Bah, I don't care. I'm gonna take a nap, so wake me up when we're ready.	哼，我不在乎。我要小睡一下，準備好了再叫醒我。
+talk	You are upset!!	你生氣了！！
+talk	Can I get back before I die...	我能在死之前回去嗎……
+talk	What? You, we gotta talk! I've been too nice to you!	什麼？你，我們得談談！我對你已經夠客氣了！
+talk	Excuse me..... everyone.............?	不好意思……各位……？
+talk	No!!!!!!!!!	不要！！！！！！！！！
+talk	Whatever~	隨便啦～
+talk	Please listen to me....	請聽我說……
+talk	He's angry all right....	他真的生氣了……
+talk	Take a nap. I am sleepy too, so we'll take shifts.	去睡一下吧。我也想睡了，我們輪流來。
+talk	LV 50 ~ LV 69	等級 50 ～ 69
+talk	LV 70 ~ LV 89	等級 70 ～ 89
+talk	LV 90 ~ LV 99	等級 90 ～ 99
+talk	Free for all	不限
+talk	Normal Jobs Only	僅限一般職業
+talk	Trans Jobs Only	僅限轉生職業
+talk	{*} was opened {*} times. Another one is being opened.	{*} 已開啟 {*} 次。正在開啟下一個。
+talk	Meow-	喵～
+talk	Gororong-	咕嚕嚕～
+talk	Everything you want is here. What deal do you want?	你要的這裡都有。想談什麼交易？
+talk	This place specializes in equipment. What kind of deal do you want?	這裡專門處理裝備。想談什麼交易？
+talk	We carefully enchant the equipment obtained from the Lake of Fire. Is there a menu you would like?	從火焰湖取得的裝備，我們都會用心附魔。有想要的選單嗎？
+talk	We put great effort into enchanting circulating equipment. Is there a menu you would like?	流通裝備的附魔，我們也下了很大的功夫。有想要的選單嗎？
+talk	{*} your location has been safely saved.	{*}，您的所在位置已安全儲存。
+talk	To use the Storage, please insert 100 zeny.	要使用倉庫，請投入 100 Zeny。
+talk	I will open storage number {*}. Thank you for using it.	我來為您開啟第 {*} 號倉庫。謝謝您的使用。
+talk	Save me! Hug me quickly! Save me!	救救我！快抱住我！救救我！
+talk	gulp-gulp-	咕嚕咕嚕～
+talk	Gulp- ??- Kyaa~	咕嚕～？？～呀～
+talk	Ugh~ Exciting..	唔～好刺激……
+talk	Wow- oh! It's quite tasty..	哇～哦！挺好喝的……
+talk	Wow.. it's thrilling.	哇……好刺激。
+talk	I feel engulfed in a sense of freshness.	我覺得整個人被清新的感覺包圍了。
+talk	Wow, it tasted like this.	哇，原來是這個味道。
+talk	Commander: Soldiers, finally it's time to put your training to use!	指揮官：士兵們，終於到了讓你們把訓練派上用場的時候了！
+talk	Argh!	啊啊！
+talk	Ah!	啊！
+talk	Commander: Did someone just whimper?	指揮官：剛才是不是有人在哀嚎？
+talk	Commander: Don't disappoint your comrades at the Splendide advance base!	指揮官：不要辜負史波浪壯麗前哨基地的同袍們！
+talk	Commander: Stay focused! We're going to finish off the Demon God!	指揮官：集中精神！我們要解決魔神了！
+talk	Yeah, yeah.	是是是。
+talk	Commander: Ah, suddenly I can't see...	指揮官：啊，突然什麼都看不見了……
+talk	Nidhogg: May Yggdrasil bless the Demon God slayers {*} and others.	尼德霍格：願天地樹祝福擊退魔神的 {*} 等人。
+talk	For defeating Morocc, you have been rewarded with an extra 10% Server EXP reward for 1 hour.	由於擊敗了夢羅克，您獲得了持續 1 小時、額外 10% 的伺服器經驗值獎勵。
+talk	Commander: WE ARE!	指揮官：我們是！
+talk	WE ARE!	我們是！
+talk	THE PROUD!	驕傲的！
+talk	LAPHNES!	守護精靈！
+talk	Commander: We fight evil!	指揮官：我們對抗邪惡！
+talk	Fight evil!	對抗邪惡！
+talk	...Freeze them all! Freeze!	……全部凍結！凍結！
+talk	(Exhaling through his mouth)	（用嘴巴吐氣）
+talk	The Guardian is watching. I can't make any mistakes.	守護者正看著我們。我不能出任何差錯。
+talk	Shush.	噓。
+talk	Those Humans behind us are bothering me.	我們後面那些人類讓我很煩。
+talk	I shouldn't have volunteered to come here. I miss my yai...	我不該自願來這裡的。我好想念我的外婆……
+talk	How long do we have to wait?	還要等多久？
+talk	Sigh.	唉。
+talk	I'm nervous.	我好緊張。
+talk	The Sapphas aren't enemies... The Sapphas aren't enemies... Argh, but I want to beat them senseless!	邪派族不是敵人……邪派族不是敵人……啊啊，可是我好想把他們打個半死！
+talk	I'm trying to remember to fire the moment I see the enemy.	我正努力記住：一看到敵人就開火。
+talk	I like tension--it keeps me on edge. Heh heh.	我喜歡緊張的感覺，讓我一直保持警覺。嘿嘿。
+talk	Yeah, yeah~	是是是～
+talk	Watch out!	小心！
+talk	*Yawn*	*哈欠*
+talk	Back off--it's dangerous!	退後，這裡很危險！
+talk	You're in a war zone. Don't let your guard down.	你正處於戰區。不要鬆懈。
+talk	I'm worried for the guys at the front lines.	我很擔心前線的弟兄們。
+talk	The Sapphas had better not flank us.	邪派族最好別從側面包抄我們。
+talk	Too quiet.	太安靜了。
+talk	I really need to let off some steam.	我真的需要發洩一下。
+talk	I'm here to protect important personnel.	我是來保護重要人員的。
+talk	Ryoson, don't panic--fear spreads like wildfire.	廖森，不要慌，恐懼會像野火一樣蔓延。
+talk	I really hope I can accomplish my mission.	我真的希望能完成我的任務。
+talk	So far, so good.	目前為止還算順利。
+talk	Ryoson, no one's going to bite ya. Don't be so afraid.	廖森，沒有人會咬你啦。別這麼害怕。
+talk	Fighting the Demon God is like every knight's wet dream has come true.	對上魔神，簡直是每個騎士夢寐以求的事。
+talk	Hmm...	嗯……
+talk	Tension in the battlefield always thrills me.	戰場上的緊張感總是讓我熱血沸騰。
+talk	For the glory of Schwarzwald!	為了秀發茲發德的榮耀！
+talk	I thought Einbroch had bad air, and this place is no better.	我本來以為艾音布羅克的空氣已經夠糟了，這裡也好不到哪去。
+talk	We're going to win!	我們會贏的！
+talk	For Midgard!	為了米德加爾特！
+talk	Which one would you prefer: fighting the Demon God or standing watch in Einbroch?	你比較想要哪一個：對抗魔神，還是在艾音布羅克站崗？
+talk	My eyes are suddenly misty... I'd better chin up... *Inhale*	我的眼睛突然濕濕的……還是抬起頭來吧……*吸氣*
+talk	We're going to win, though.	不過，我們一定會贏的。
+talk	I wish I trained harder.	真希望我當初訓練得更努力一點。
+talk	Everything is Her will.	一切都是她的旨意。
+talk	Having to coexist with heretics...	還得跟異端共存……
+talk	I've never seen so many different groups of heretics congregating in one place.	我從沒見過這麼多不同派系的異端聚集在同一個地方。
+talk	May the Goddess bless you.	願女神保佑你。
+talk	Goddess is watching over us.	女神正守護著我們。
+talk	Jakken: Soldiers, we're from different countries, but we've gathered here for one goal!	札坎：士兵們，我們來自不同的國家，卻為了同一個目標聚集在這裡！
+talk	Jakken: Let's show the enemy the power of our union!	札坎：讓敵人見識我們團結的力量吧！
+talk	Jakken: Commence your march to glory!	札坎：展開你們的榮耀之路吧！
+talk	At dawn~	黎明時分～
+talk	I had a dream~	我做了一個夢～
+talk	Of my home~	夢見我的家鄉～
+talk	I put on my jacket~	我穿上外套～
+talk	Put on my helm~	戴上頭盔～
+talk	Getting ready for a new day~	準備迎接嶄新的一天～
+talk	I'm ready~	我準備好了～
+talk	I wear my sword~	我佩上我的劍～
+talk	Step out under the morning sun~	走進晨光之下～
+talk	I look up~	我抬起頭～
+talk	Look forward~	我向前看～
+talk	Water's pure~	河水純淨～
+talk	Mountains are green~	山巒翠綠～
+talk	For my home~	為了我的家鄉～
+talk	I won't stop~	我不會停下腳步～
+talk	Until I defeat	直到我擊敗
+talk	The Demon God!	魔神為止！
+talk	Waaaah-!	哇啊啊啊——！
+talk	Haaaaah-!	哈啊啊啊——！
+talk	It is dangerous past this point. Please move back.	前面很危險，請退後。
+talk	All clear.	安全。
+talk	Those Continentals are damn good fighters.	那些大陸人真是出色的戰士。
+talk	Those Arunafeltz knuckleheads, why don't they come forward?	那些阿盧納貝茲的笨蛋，怎麼不往前衝？
+talk	I can take down any of you!	你們隨便哪一個，我都能打倒！
+talk	They don't stop coming.	他們源源不絕地湧上來。
+talk	The Guardians are making things easier, but...	守護者讓局勢輕鬆了不少，不過……
+talk	Step back.	退後。
+talk	Sigh...	唉……
+talk	Please step back.	請退後。
+talk	Wh-where's the next relief?!	下、下一班換班的人在哪裡？！
+talk	Why are we the only ones on the front line?	為什麼只有我們在前線？
+talk	D-don't come closer!	別、別靠近！
+talk	Stop acting like a hero and move back!	別再逞英雄了，退後！
+talk	I'm always on guard duty wherever I go.	不管到哪裡，我都在站崗。
+talk	I can get through the night. I must.	我撐得過今晚的。我一定要撐過去。
+talk	I think I've chosen the wrong team...	我想我選錯隊伍了……
+talk	I'm tired of hearing them yelling heretics.	我聽膩了他們一直喊異端。
+talk	Ugh, how did I get myself into this mess?	唉，我怎麼會陷進這種處境？
+talk	...Loud.	……好吵。
+talk	The front lines are most dangerous.	前線最危險了。
+talk	I'll protect this defense line.	我會守住這條防線。
+talk	I wasn't napping!	我才沒有打瞌睡！
+talk	...Yeah, yeah... Everything's clear, sir!	……是是是……一切正常，長官！
+talk	Yeah, yeah, of course.	是是是，當然。
+talk	I can't believe I'm fighting beside heretics.	真不敢相信我居然跟異端並肩作戰。
+talk	*Yawn* Where's the next relief?	*哈欠* 下一班換班的人在哪裡？
+talk	Hey, stop loitering. You're going to get yourself killed.	喂，別在那裡閒晃。你會害死自己的。
+talk	...This is tiring.	……真累人。
+talk	Our defense line is intact.	我們的防線完好無損。
+talk	Keep your eyes forward! Everything's clear!	眼睛看前方！一切正常！
+talk	All clear!	安全！
+talk	Back off, Humanling!	退後，人類小子！
+talk	Do you hear some bugs buzzing?	你有沒有聽到有蟲子在嗡嗡叫？
+talk	Don't compare us to those winged jerks!	別把我們跟那些長翅膀的傢伙相提並論！
+talk	Why does it have to be the Laphines?	為什麼偏偏是守護精靈？
+talk	We're superior to the Laphines.	我們比守護精靈優秀。
+talk	Too loud.	太吵了。
+talk	We Gartens never retreat!	我們高爾頓絕不後退！
+talk	I have to go back to my position, this is his order.!	我得回到我的崗位了，這是他的命令！
+talk	Advance Base Defender: Creature of Depravity, I command you to return to the Netherworld.	前哨基地守衛：墮落的生物啊，我命令你回到冥界去。
+talk	Advance Base Defender: Not a step closer to my base, monsters!	前哨基地守衛：怪物，不准再靠近我的基地一步！
+talk	Advance Base Defender: Stop right there, monsters! Don't you dare get close to our sanctuary!	前哨基地守衛：站住，怪物們！休想靠近我們的聖地！
+talk	Advance Base Defender: Begone, monsters! This land belongs to the Army of Holy Light!	前哨基地守衛：滾開，怪物們！這片土地屬於聖光軍！
+talk	Spokesperson: Recruiting adventurers for the excavation of Phantasmagorika.	工作人員：正在招募參與夢幻祕境挖掘的冒險者。
+talk	Where are reinforcements?	援軍在哪裡？
+talk	Ugh, I really need a break.	唉，我真的需要休息一下。
+talk	Grr, these abominations!	哼，這些可憎的東西！
+talk	This is boring.	真無聊。
+talk	If you're an excavator, move through the tunnel.	如果你是挖掘人員，就從隧道通過吧。
+talk	You'd better watch out.	你最好小心點。
+talk	I suspect this Verus City serves a special purpose.	我懷疑這座貝魯茲城有什麼特殊的用途。
+talk	How did you know this place is called Verus?	你怎麼知道這個地方叫貝魯茲？
+talk	Oh, the name was found written on various milestones and walls at the Plaza.	哦，廣場上各處的里程碑和牆壁上都寫著這個名字。
+talk	Verus City, Verus Town, Verus Plaza...	貝魯茲城、貝魯茲鎮、貝魯茲廣場……
+talk	There are two districts that remain unaccessible.	有兩個區域還無法進入。
+talk	Oh, those two that require permission. You know a lot.	哦，就是那兩個需要許可的區域。你知道得真多。
+talk	I've just figured that out from on a map I've found in a house in the Town.	我是從鎮上一間屋子裡找到的地圖推測出來的。
+talk	This place consists of four districts, and only the Town and the Plaza are explorable at this point.	這裡由四個區域組成，目前只有城鎮和廣場可以探索。
+talk	We'd better work harder, or our exploration might become limited to this very area.	我們最好更努力一點，不然我們的探索範圍可能就只剩這一帶了。
+talk	If it really was a planned city, then what was the plan?	如果這真的是一座規劃出來的城市，那規劃的目的是什麼？
+talk	Einbech is built purely for mining purposes. This city probably served a special purpose like that.	艾音貝赫純粹是為了採礦而建。這座城市大概也有類似的特殊用途。
+talk	It must have something to do with technological research and experimentation.	這一定跟技術研究與實驗有關。
+talk	I've deduced it from journals and diaries found in the Town.	我是從鎮上找到的日誌和日記推論出來的。
+talk	Most of these journals and diaries belonged to scholars and scientists.	這些日誌和日記大多屬於學者和科學家。
+talk	The point is this ancient civilization had some really advanced science.	重點是，這個古代文明擁有相當先進的科學。
+talk	It may not be ancient at all. It could be something unfathomable.	說不定根本不是古代的產物。可能是某種難以想像的東西。
+talk	We're here to solve the mystery for a better future for mankind!	我們來這裡，是為了解開謎團，替人類打造更好的未來！
+talk	*Snort* In the end Rekenber takes all.	*哼* 最後還是雷根貝勒拿走一切。
+talk	But the core discoveries and the excavation efforts are shared by all the organizations involved.	不過核心發現和挖掘成果，是由所有參與的組織共享的。
+talk	What we can do is just do what we can do best in the moment.	我們能做的，就是在當下做好自己最拿手的事。
+talk	But I can't help but think Rekenber has a hidden agenda. I'm not trying to be unappreciative, but...	可是我忍不住覺得雷根貝勒另有圖謀。我不是不知感恩，只是……
+talk	Let's focus on the present for now.	我們先專注在眼前的事吧。
+talk	Why don't we share all the information we find except for our individual research subjects?	除了各自的研究主題之外，我們把找到的所有資訊都共享，怎麼樣？
+talk	I agree.	我同意。
+talk	All right.	好啊。
+talk	Um, do you know what's for lunch today?	呃，你知道今天午餐吃什麼嗎？
+talk	Um...	呃……
+talk	Some frozen food. I'm just going to eat the bread I saved yesterday.	冷凍食品。我還是吃昨天留下來的麵包好了。
+talk	Sigh, Rekenber can be stingy if it wants to.	唉，雷根貝勒要小氣起來還真小氣。
+talk	Why? What's wrong with frozen food?	為什麼？冷凍食品有什麼不好？
+talk	Here, try mine.	來，吃吃看我的。
+talk	You can take mine, too.	我的也給你吃。
+talk	Or mine.	或是我的。
+talk	Um, aren't you guys hungry?	呃，你們都不餓嗎？
+talk	Is it possible it's frozen because it tastes bad otherwise?	該不會是因為不冷凍的話會很難吃，所以才冷凍的吧？
+talk	Police Officer Piffs: The Doom Prayers have stricken!	保安隊員 畢福斯：滅亡祈福會發動攻擊了！
+talk	Police Chief Kesler: Attention all police officers, stop the Doom Prayers before they destroy the excavation site!	保安隊長 凱斯洛：全體保安隊員注意，在滅亡祈福會破壞挖掘現場之前阻止他們！
+talk	Doom Prayers Executive: Destroy and bring the end of the world! Destroy and be saved!	滅亡祈福會幹部：毀滅，帶來世界末日！毀滅，才能得救！
+talk	Police Officer Piffs: Argh, Doom Prayers! Where do they keep coming from?!	保安隊員 畢福斯：啊，又是滅亡祈福會！他們到底是從哪裡冒出來的？！
+talk	Police Chief Kesler: Everyone, do not retreat! Don't let them destroy the excavation site!	保安隊長 凱斯洛：大家不准撤退！別讓他們破壞挖掘現場！
+talk	Police Officer Piffs: Those Doom Prayers underestimate us.	保安隊員 畢福斯：滅亡祈福會那些人太小看我們了。
+talk	Police Chief Kesler: The guys who died in the attack thought we were bullied!	保安隊長 凱斯洛：在攻擊中送命的那些傢伙，還以為我們好欺負！
+talk	Police Chief Kesler: Adventurers, the Doom Prayers have been driven out of Phantasmagorika. They're no longer a threat to your safety.	保安隊長 凱斯洛：各位冒險者，滅亡祈福會已被逐出夢幻祕境，不會再威脅到你們的安全了。
+talk	Doom Prayers Executive: Damn! This time can only be a temporarily retreat!!!	滅亡祈福會幹部：可惡！這次只能暫時撤退了！！！
+talk	So much for the damn escort...	護送個鬼啦……
+talk	What?!	什麼？！
+talk	Whirr------ Zizip---	嗡————滋滋——
+talk	Zizip-- Hey! What are you doing? Hey, are you listening?	滋滋——喂！你在幹什麼？喂，有在聽嗎？
+talk	I'm listening. Zerter. .. Ah! You. Your voice got in this!	我在聽。傑特。……啊！你。你的聲音被錄進去了！
+talk	What? You were recording? For what?	什麼？你在錄音？錄這個要幹嘛？
+talk	For.. Zizizip--- Installing. Ah.. It's going to -zizizip.	為了……滋滋滋——安裝。啊……它就要——滋滋滋。
+talk	Hahahahaha that's what you are thinking? No one is like you Atnad. Aren't you --zizzip.	哈哈哈哈哈，你就是這樣想的嗎？沒有人像你一樣，亞奈德。你不是——滋滋。
+talk	..Atnad?	……亞奈德？
+talk	Zizizip-- zizip..It's going to..criing---.. Bzz----	滋滋滋——滋滋……它就要……哭——……嗡——
+talk	I am Dorothy Florence. I picked up a Memory Record in the Monitoring room today.	我是桃樂絲 佛羅倫斯。今天我在監控室撿到了一張記憶音盤。
+talk	It could be a black box recorded on the day of the experiment. I will play it!	這可能是實驗當天錄下來的黑盒子。我來播放看看！
+talk	Zizip-- Ah.. static noise first... Ah. There it is.	滋滋——啊……一開始是雜音……啊，出來了。
+talk	Goodluck..	祝你好運……
+talk	(Female Voice) Ha.. I regret never having dated.	（女聲）哈……我後悔沒談過戀愛。
+talk	(Another Female Voice) Ah...... I should be seeing this while having chicken and beer.... zizizip--	（另一個女聲）啊……我現在應該一邊吃炸雞配啤酒一邊看這個才對……滋滋滋——
+talk	Huh? Is this all? But this voice. Ahhhhhh Artemia who checked her laundry!	咦？就這樣嗎？不過這個聲音。啊啊啊啊，是那個檢查自己衣服的阿爾忒米亞！
+talk	..Hum.. I see. That day. This is what happened.....	……嗯……原來如此。那天，是這樣發生的啊……
+talk	Click	喀嚓
+talk	printf(Hello, World!)	{keep}
+talk	return 0	{keep}
+talk	Finished coding up to this point and shot 10 arrows.	程式寫到這裡就完成了，射了 10 支箭。
+talk	Ferdinando	費迪南多
+talk	Hello, Tatio	你好，拓堤奧
+talk	I don't know how many years it has been.	不知道已經過了幾年。
+talk	I guess I did a good thing by giving you eternal life.	我想我給你永恆的生命，應該是做了件好事。
+talk	I guess you know the results of the outside exploration team? I am going to live outside.	你應該知道外部探索隊的結果了吧？我打算住到外面去。
+talk	In this land where scientific civilization is a myth, I am going to live like primal man.	在這片科學文明只是神話的土地上，我要像原始人一樣生活。
+talk	Should I quit science and learn this thing called magic? Hahahahaha	我是不是該放棄科學，去學這個叫魔法的東西？哈哈哈哈哈
+talk	Smack! Stop saying stupid stuff!	啪！別再說這種蠢話了！
+talk	Ah.. Got hit again. My..zizizip.. hurts... zizizip	啊……又被打了。我的……滋滋滋……好痛……滋滋滋
+talk	Hello, Tatio. Can you collect these and pick them up?	你好，拓堤奧。你可以把這些蒐集起來帶走嗎？
+talk	I am playing around for you left alone in the city.	我是為了獨自留在城市裡的你，才在這裡玩的。
+talk	Sorry for dumping all our hope and despair on you.	抱歉，把我們所有的希望和絕望都丟給了你。
+talk	How long do you have to stay in this grave of a city in solitude?	你還得在這座如同墳墓的城市裡孤獨地待多久呢？
+talk	I've decided to hide Memory Records for you.	我決定為你藏起記憶音盤。
+talk	Of course I didn't even forget about the tiny parcels~!	當然，連小小的包裹我也沒有忘記～！
+talk	I was hoping to find the luxury to find and listen to these.	我希望你能有餘裕去找出來、聽一聽。
+talk	...Your companion forever. Lasse Atnad.	……永遠陪著你的夥伴，拉瑟 亞奈德。
+talk	Ah test test.. oh.. it works?	啊，測試測試……哦……有聲音耶？
+talk	Hello I am software engineer Sukurita.	大家好，我是軟體工程師斯庫莉塔。
+talk	Today I am here to inform you of the points to note on Sukuta language used in the Sukuta engine.	今天我要來說明斯庫塔引擎所使用的斯庫塔語的注意事項。
+talk	Skuta language can use both global and local variables..	斯庫塔語可以使用全域變數和區域變數……
+talk	The global variable is like the devil and if you fall for the sweet allurement of	全域變數就像惡魔，如果你被
+talk	the global variable you will suffer a heart palpitating and	全域變數的甜蜜誘惑所迷惑，
+talk	cold sweat inducing epilepsy over 1 byte of space or special syntax.	就會為了 1 位元組的空間或特殊語法，飽受心悸和冷汗直流的痙攣之苦。
+talk	Next time I will explain the alternative to Skuta language mhm mhm	下次我會說明斯庫塔語的替代方案，嗯哼嗯哼
+talk	Sukurita language invented by I, Sukurita. Heeheeheehee	斯庫莉塔語是由我，斯庫莉塔，發明的。嘻嘻嘻嘻
+talk	Click-zizip don't stop me Puhahaha I will leave this on record!	喀嚓——滋滋，別阻止我，噗哈哈哈，我要把這段留在紀錄裡！
+talk	Puhahahahahahahahaha	噗哈哈哈哈哈哈哈哈哈
+talk	I am not crazy, this is funny! It's because it's funny.	我沒瘋，這真的很好笑！因為很好笑啊。
+talk	This is a time to be laughing?	這種時候是該笑的時候嗎？
+talk	Ah, of course not. It's not but hehehehe	啊，當然不是。不是啦，可是呵呵呵呵
+talk	...Then should I cry? Huh? Hasn't this given you hope?	……那我該哭嗎？嗯？這難道沒有給你帶來希望嗎？
+talk	Our hope!	我們的希望！
+talk	Clack-! Ah... this.. this smashing is Ze..Zerte.....	哐啷——！啊……這個……這個砸東西的聲音是傑……傑特…………
+talk	Ugh. Blimey. You're a lot to handle.	唔。天哪。你真是個麻煩精。
+talk	Huh? This was still recording?	咦？這個還在錄音嗎？
+talk	Today is the last experiment and 4885th project of Verus city.	今天是貝魯茲城最後一次實驗，也是第 4885 個專案。
+talk	Everybody wished to see the experiment succeed and went to the laboratories to observe.	大家都希望看到實驗成功，紛紛前往實驗室觀察。
+talk	Except for me who is on shift in the Research facilities. Hahahaha	只有我一個人在研究設施值班。哈哈哈哈
+talk	Aha. Now I think Tatio is also not a member of the main project so is here with me in the Research facilities.	啊哈。現在想想，拓堤奧也不是主要專案的成員，所以才跟我一起待在研究設施。
+talk	It is lonely work.... Only if something good happened..	這是份孤單的工作……要是能發生點好事就好了……
+talk	Didn't something just flash? Hey!	剛剛是不是有什麼東西閃了一下？喂！
+talk	Booom! Zizizizip	轟——！滋滋滋滋
+talk	Measurements for the survivors in the panic room are no longer being shown on the disaster system screen.	避難室裡倖存者的測量數據，已不再顯示於災害系統螢幕上。
+talk	What in the world happened?	到底發生了什麼事？
+talk	What is going on? Is it a system error?	怎麼回事？是系統錯誤嗎？
+talk	Tatio says Dr. Fresa is still alive.	拓堤奧說普蕾莎博士還活著。
+talk	I pray that his heart is okay...	我祈禱他的心臟沒事……
+talk	Hello, I am Lasse Atnad. I am on Research facility night duty again today.	你好，我是拉瑟 亞奈德。今天我又在研究設施值夜班。
+talk	Huh? What is this? What are you doing now Atnad?	咦？這是什麼？亞奈德，你現在在做什麼？
+talk	Ey, can't you tell? I am voice recording!	欸，看不出來嗎？我在錄音！
+talk	You're using an outdated recorder in this day and age? Record video. Video.	這年頭你還在用過時的錄音機？錄影啦。錄影。
+talk	That's my choice! Please don't disrupt me. Argh You attacked my weak spot Ahahaha	那是我的選擇！請別打擾我。啊啊，你打到我的弱點了，啊哈哈哈
+talk	...Zizip..click	……滋滋……喀嚓
+talk	Hey, Lasse. I am curious about something. Can you answer?	欸，拉瑟。我有點好奇一件事。你可以回答嗎？
+talk	What is it? What is it that you're pushing my recorder into my face?	什麼事？你為什麼把錄音機推到我臉上？
+talk	Since this is an interview. I am Zete, striving to reach the pinnacle of bioengineering..	因為這是訪談嘛。我是傑特，致力於攀登生物工程頂峰的人……
+talk	Enough with bragging. What are you curious about? What is it?	別吹噓了。你到底好奇什麼？是什麼事？
+talk	It's just about Tatio, but he is mostly metameres. I heard that is Dr. Fresa's work, right?	只是關於拓堤奧，他身體大半都是機械義體對吧。聽說那是普蕾莎博士的作品，是嗎？
+talk	Yes. Dr. Fresa did research on mechanical substitution for the nervous system before coming to Verus city...	對。普蕾莎博士來到貝魯茲城之前，研究的是用機械取代神經系統……
+talk	Oh lala, then that couple came to meet because of that work?	哎呀呀，那這對夫妻是因為那項研究才認識的嗎？
+talk	That's probably right? Tatio himself agreed to the human experiment without hesitation, so it was meant to be.	大概是吧？拓堤奧本人毫不猶豫就同意接受人體實驗，這是命中注定的。
+talk	Mhm.. So was it the fruit of an one-sided crush?	嗯……所以這是單戀的結晶囉？
+talk	Eh? What are you talking about? How did you conclude that? Others' personal life at that...	欸？你在說什麼？你是怎麼得出這個結論的？而且還是別人的私生活……
+talk	Noo look. Fresa who distinguishes people into those useful for research, and to those useless..	不是啦，你看。那個把人分成對研究有用和沒用兩種的普蕾莎……
+talk	Then one day brings a husband so you know how surprised I was?!?!?!	結果有一天帶了一個丈夫來，你知道我有多震驚嗎？！？！？！
+talk	So, what you were interested in wasn't biotechnology but Dr. Fresa's love life. Ugh..	所以，你感興趣的不是生物科技，而是普蕾莎博士的感情生活啊。唉……
+talk	Right! The Fresa! That stone of a woman has a lover..!! Can you believe it?	沒錯！那個普蕾莎！那個石頭一般的女人居然有愛人……！！你敢相信嗎？
+talk	I am sorry but. Isn't that enough?	很抱歉，不過，這樣還不夠嗎？
+talk	Heeek! Tatio, when. Did. You come hahahahaha !!! This. This isn't anything!	嘿咿！拓堤奧，你、什麼、時候、來的，哈哈哈哈哈！！！這、這沒什麼啦！
+talk	Crash---! Click!	砰——！喀嚓！
+talk	Explosion Day 32, voice record Lasse Atnad.	爆炸第 32 天，語音紀錄，拉瑟 亞奈德。
+talk	The explosions inside the laboratories are not stopping.	實驗室內的爆炸沒有停止。
+talk	The condition of the researchers participating or observing the experiment is unknown	參與或觀察實驗的研究人員，狀況不明

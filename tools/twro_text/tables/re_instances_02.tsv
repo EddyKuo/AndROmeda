@@ -1,0 +1,904 @@
+# source: rathena/npc/re/instances/EddaHalfMoonInTheDaylight.txt
+# source: rathena/npc/re/instances/FacewormsNest.txt
+# source: rathena/npc/re/instances/FridayDungeon.txt
+# source: rathena/npc/re/instances/GhostPalace.txt
+# source: rathena/npc/re/instances/HazyForest.txt
+say	[Niren]\nSorry. I am busy at the moment.	[尼樂研]\n抱歉，我現在正忙。
+say	[Niren]\nMay Freyja's blessing be with you.	[尼樂研]\n願菲依雅的祝福與你同在。
+say	[Niren]\nAdventurer, you came. Thank you so much for taking the time while you are busy.	[尼樂研]\n冒險家，你來了。百忙之中還抽空前來，真是太感謝了。
+say	[Niren]\nI asked to meet you like this because I have something to ask of the adventurer.	[尼樂研]\n之所以這樣約你見面，是因為有件事想拜託冒險家。
+say	[{*}]\nIf it's a long request...did anything happen to the Pope?	[{*}]\n既然是要長談的委託……教皇出了什麼事嗎？
+say	[Niren]\nFirst of all, forgive me for giving you the request.	[尼樂研]\n首先，請原諒我向你提出這樣的委託。
+say	[Niren]\nRegarding the Pope, it is strictly forbidden to make any public announcement except that it is permitted to be revealed in the temple. It is a felony punishment for anyone who speaks or hears.	[尼樂研]\n有關教皇的事，除了允許在神殿內公開的內容之外，嚴禁對外發表任何消息。\n無論說出口的人或聽到的人，都會被處以重罪。
+say	[Niren]\nHowever, even if this is the situation and the adventurer sees me as a reliable person, listen to what I have to say from now on, and whether you accept the request or not, you must keep today's dialogue absolutely confidential.	[尼樂研]\n儘管如此，如果冒險家願意把我當成可信賴的人，就請聽我接下來要說的話。\n不論你接不接受委託，今天的談話都必須絕對保密。
+say	[Niren]\nDo you understand?	[尼樂研]\n你明白了嗎？
+menu	I don't really know.	我不太明白。
+say	[Niren]\nAfter all, I think you are trustworthy, so I will trust you and tell you.	[尼樂研]\n總之，我認為你值得信賴，所以我就相信你，把事情告訴你。
+say	[Niren]\nAs the adventurer speculates, a small problem recently occurred with the Pope.	[尼樂研]\n正如冒險家所猜測的，最近教皇身上發生了一點小問題。
+say	[Niren]\n^0000cdPope's sleeping time^000000 is abnormal, and it is increasing more and more.	[尼樂研]\n^0000cd教皇的睡眠時間^000000很不正常，而且越來越長。
+say	[Niren]\nAt first, she started to go to bed early in the evening, then she started to get up much later in the morning, and now she goes to bed more often.	[尼樂研]\n一開始，她只是傍晚就早早上床，後來早上越起越晚，現在則是越來越常入睡。
+say	[Niren]\nRight now, she's still asleep.	[尼樂研]\n此刻她也還在睡。
+say	[{*}]\nIs there something wrong with her health?	[{*}]\n她的身體是不是出了什麼狀況？
+say	[Niren]\nIt's not like that. We also tried all kinds of tests, thinking that the Pope's health might have been abnormal, but the physical condition was extremely good except for falling asleep all the time.	[尼樂研]\n並不是那樣。我們也懷疑教皇的健康有異，做了各式各樣的檢查，但除了一直睡著之外，她的身體狀況非常好。
+say	[Niren]\nBut...	[尼樂研]\n但是……
+say	[{*}]\nBut?	[{*}]\n但是？
+say	[Niren]\nAfter waking up, she has a sad expression, often immersed in other thoughts, and shows a loss of concentration. And she just goes back to sleep.	[尼樂研]\n她醒來之後總是一臉悲傷，常常陷入沉思，注意力也變得渙散。\n然後就又睡著了。
+say	[Niren]\nAs the situation continues like this, words of mouth are starting to spread out little by little even inside the temple.	[尼樂研]\n情況一直這樣持續下去，就連神殿內部也開始一點一點地傳出流言。
+say	[{*}]\nIf it's not her health, what is the problem?	[{*}]\n如果不是健康問題，那到底是什麼問題？
+say	[Niren]\nIt must be a psychological issue. In my opinion, it seems to be connected to what she sees in her ^0000cdDreams^000000.	[尼樂研]\n一定是心理上的問題。依我看，似乎和她在^0000cd夢^000000裡看到的東西有關。
+say	[Niren]\nJust once, she woke up and asked about her ^0000cdbrother Luwmin^000000.	[尼樂研]\n有一次，她醒來後問起了她的^0000cd哥哥魯明^000000。
+say	[{*}]\nSo the Pope has a family...?	[{*}]\n所以教皇是有家人的……？
+say	[Niren]\nYes. However, it is a matter of our religion that before coming to the temple and becoming a Pope, everything must be washed away and forgotten.	[尼樂研]\n是的。但是依照我們的教義，進入神殿成為教皇之前，必須洗去並遺忘一切過往。
+say	[Niren]\nThis includes any connection to families.	[尼樂研]\n這也包括與家人的一切牽絆。
+say	[Niren]\nIt is a once in a life chance: born as a child of choice and entering the temple to be reborn as a body to enshrine the goddess.	[尼樂研]\n以天選之子的身分誕生，進入神殿，重生為供奉女神的身軀，這是一生只有一次的機會。
+say	[Niren]\nSo, officially, the Pope has no secular family.	[尼樂研]\n所以在名義上，教皇並沒有俗世的家人。
+say	[Niren]\nWhen the Pope, who knows that fact, asks about her family's affairs after dreaming, it means she's seeing something in her dreams.	[尼樂研]\n明知這件事的教皇，卻在做夢之後問起家人的事，這代表她在夢裡看到了什麼。
+say	[{*}]\nBut it's just a dream, isn't it?	[{*}]\n可是那只是一場夢，不是嗎？
+say	[Niren]\nYes, it's just a dream, of course, but I don't see it that way. And that's why we enlisted adventurers.	[尼樂研]\n是的，當然只是夢，但我不這麼認為。\n這也是我們找上冒險家的原因。
+say	[Niren]\nThe Pope is not allowed to touch anyone in the temple, and if someone had to approach the Pope, this person would have to bribe someone within the temple or use another method.	[尼樂研]\n神殿裡的任何人都不得觸碰教皇，若有人想接近教皇，就得收買神殿裡的人，或是用其他手段。
+say	[Niren]\nHowever, that method is rather unlikely due to the high probability of getting caught.	[尼樂研]\n不過那種方法很容易被抓到，可能性相當低。
+say	[Niren]\nThe only way to get in touch without getting anyone else's suspicions is to dream. It seems that someone is breaking through the surveillance and interfering with the Pope's dream.	[尼樂研]\n能在不被任何人懷疑的情況下接觸教皇，唯一的方法就是夢。\n看來有人突破了監視，正在干擾教皇的夢境。
+say	[{*}]\nIs that possible?	[{*}]\n這種事做得到嗎？
+say	[Niren]\nIt cannot be confirmed, but it is possible.	[尼樂研]\n雖然無法證實，但是有可能。
+say	[Niren]\nAnd there is one, someone who has doubts.	[尼樂研]\n而且，有一個人讓我起疑。
+say	[Niren]\nThe Pope's ^0000cdtwin brother^000000, who was sealed in ice by ^0000ffKthullanax^000000 in the depths of the ^0000ffIce Cave^000000.	[尼樂研]\n就是在^0000ff冰穴^000000深處，被^0000ff水晶龍^000000封印在冰中的教皇的^0000cd雙胞胎哥哥^000000。
+say	[Niren]\nAccording to a recent investigation report, it was due to the influence of Kthullanax that it was given a weak magical power.	[尼樂研]\n根據最近的調查報告，受到水晶龍的影響，他獲得了微弱的魔力。
+say	[Niren]\nIn one instance, there must be a special connection as the twins born at one day and at one o'clock.	[尼樂研]\n畢竟是同年同月同日同時出生的雙胞胎，兩人之間一定有特殊的聯繫。
+say	[Niren]\nIf somehow, through a dream, consciousness came into contact with the Pope, it would be possible to intervene in everything about the Pope through a dream.	[尼樂研]\n如果他的意識透過夢境接觸到教皇，就有可能透過夢干涉教皇的一切。
+say	[Niren]\nIn the unconscious way.	[尼樂研]\n在無意識之中。
+say	[Niren]\nAs the current Pope's sleep time is getting slower, it is speculated that someone is trying to hold onto her or that the Pope does not want to wake herself up.	[尼樂研]\n教皇最近越睡越久，我們推測是有人想把她留在夢裡，或是教皇自己不想醒來。
+say	[Niren]\nSo I hope you can get into the Pope's dream and see what's going on, and if you find any problems, you can solve them.	[尼樂研]\n所以我希望你能進入教皇的夢，看看到底發生了什麼事。\n如果發現任何問題，也請你設法解決。
+say	[{*}]\nBut how do you get into someone else's dream?	[{*}]\n但是，要怎麼進入別人的夢裡？
+say	[Niren]\nIt is possible through a ^0000cdspecial device^000000 that crosses the dreams.	[尼樂研]\n可以透過穿越夢境的^0000cd特殊裝置^000000進去。
+say	[{*}]\nBut why do I have to go, not the temple officials?	[{*}]\n可是為什麼是我去，而不是神殿的人員？
+say	[Niren]\nI can't give you more details, but the situation in Arunafelz is not very good, especially inside the temple.	[尼樂研]\n詳細情形我不能多說，但阿盧納貝茲的局勢並不太好，尤其是神殿內部。
+say	[Niren]\nIt is a situation in which the current state of the Pope may be politically exploited.	[尼樂研]\n教皇目前的狀態，很可能被拿來當作政治操作的工具。
+say	[Niren]\nThat's why the Pope secretly enlisted the adventurer after trying to find someone who was open to both sides and was reliable.	[尼樂研]\n所以教皇才想找一位不偏向任何一方又值得信賴的人，暗中委託了冒險家。
+say	[Niren]\nI was inevitably asked to do this because I had to keep my position and take care of the Pope.	[尼樂研]\n因為我必須守住自己的職位、照顧教皇，這件事才不得不由我來拜託你。
+say	[Niren]\nThe Pope is Arunafelz's hope and dream.	[尼樂研]\n教皇是阿盧納貝茲的希望與夢想。
+say	[Niren]\nIf her dreaming duration continually increase, then one day she won't wake up and sleep forever...	[尼樂研]\n如果她做夢的時間一直增加下去，總有一天她會再也醒不過來，永遠沉睡……
+say	[Niren]\nProtect the Pope in your dreams and go as far as possible to find out what's going on.	[尼樂研]\n請在夢中保護教皇，盡可能查清楚到底發生了什麼事。
+say	[Niren]\nHowever, as it is a dream, I do not know what there might be. No one knows what the Pope will show or how she will react.	[尼樂研]\n不過，既然是夢，我也不知道裡面會有什麼。\n沒有人知道教皇會展現出什麼，又會有什麼反應。
+say	[Niren]\nMaybe it's really dangerous. So please be careful.	[尼樂研]\n或許真的很危險。所以請務必小心。
+say	[{*}]\nOkay.	[{*}]\n好的。
+say	[{*}]\nWould you like to enter her dream right now? Or do you need time to prepare?	[{*}]\n你想現在就進入她的夢嗎？還是需要時間準備？
+menu	Let me do some preparations.	讓我準備一下。
+say	[Niren]\nOkay. Then, please prepare yourself and speak to me again when you are ready to walk your dream path.	[尼樂研]\n好的。那麼請做好準備，準備走上夢之路時再來找我。
+say	[Niren]\nAdventurer, what was the Pope's dream state like?	[尼樂研]\n冒險家，教皇的夢境是什麼樣子？
+say	- You describe the dream of the Pope and Luwmin in detail -	－你詳細描述了教皇與魯明的夢境－
+say	[Niren]\nThat's bizzare. So you found out that her dream was due to her anxiety in daily life?	[尼樂研]\n真是奇怪。所以你發現她的夢，是源自日常生活中的不安？
+say	[Niren]\nI'm sure she came to her senses.	[尼樂研]\n我相信她已經清醒過來了。
+say	[Niren]\nAdventurer, do you mind if I were to ask for another favour?	[尼樂研]\n冒險家，我可以再拜託你一件事嗎？
+say	[Niren]\nCould you accompany the Pope in her dream again? She...needs company.	[尼樂研]\n你能再一次到夢中陪伴教皇嗎？\n她……需要有人陪。
+say	[{*}]\nSure. I've also promised that to the Pope herself.	[{*}]\n當然。我也已經這樣答應過教皇本人了。
+say	[Niren]\nThank you very much. She is haunted by her inner demons...	[尼樂研]\n真的非常感謝你。她一直被內心的惡魔所困擾……
+say	[Niren]\nAs for today, it's time for you to relax comfortably.	[尼樂研]\n今天就請你好好放鬆休息吧。
+say	[Niren]\n...I don't think that this is right.	[尼樂研]\n……我覺得這樣不太對。
+say	[Niren]\nYou should form a party first before we proceed any further.	[尼樂研]\n在繼續之前，你應該先組成隊伍。
+say	[Niren]\nI need your help.\nRecently, the Pope began to have long dreams. And they got longer as days went by.	[尼樂研]\n我需要你的幫助。\n最近教皇開始做很長的夢，而且一天比一天長。
+say	[Niren]\nMaybe by entering her dream, we could identify the cause behind it and resolve it safely.	[尼樂研]\n或許進入她的夢中，就能找出背後的原因，並平安解決。
+menu	I will enter the Pope's dreams.	我要進入教皇的夢。
+say	[Niren]\nThe Pope has yet to fall into slumber.	[尼樂研]\n教皇還沒有入睡。
+say	^0000ffThe trace of dimensional space travelling has disappeared. You can now move between dimensions.^000000	^0000ff次元空間移動的痕跡已經消失。現在可以在次元之間移動了。^000000
+say	[Dream Path]\nThe crack in time is not safe enough to pass back and forth. Please come back again when the after effect timer has passed.	[夢之路]\n時間的裂縫還不夠安全，無法來回通過。\n請等後遺症的計時結束後再來。
+say	[Dream Path]\nOnly party leaders may enter.	[夢之路]\n只有隊長可以進入。
+say	[Dream Path]\nHello, I am a pathway to dreams. How can I help you?	[夢之路]\n你好，我是通往夢境的道路。\n有什麼需要幫忙的嗎？
+menu	Let me enter your dreams.	讓我進入你的夢。
+say	[Dream Path]\nOkay, I got it. Please come back again if you change your mind.	[夢之路]\n好的，我知道了。\n如果改變心意，請再來找我。
+say	The passage is not activated yet.	通道尚未啟動。
+say	[Dream Path]\nI will open my dreams.\nI hope you have a pleasant dream.	[夢之路]\n我將打開我的夢。\n祝你有個美夢。
+say	[Pope]\n.... Niren?	[教皇]\n……尼樂研？
+say	[Pope]\nNiren ...?	[教皇]\n尼樂研……？
+say	[Pope]\nI can't find Tilibi.\nIt is too ... dark here ...	[教皇]\n我找不到提利比。\n這裡太……暗了……
+say	[Pope]\n.... Where are you ...?	[教皇]\n……你在哪裡……？
+say	[{*}]\nPope, I'm here for you.	[{*}]\n教皇，我來找妳了。
+say	[Pope]\n...........\n...........	[教皇]\n…………\n…………
+say	[{*}]\nPope, please calm down. I have been sent by Niren.	[{*}]\n教皇，請冷靜。我是尼樂研派來的。
+say	[Pope]\nWho ...?	[教皇]\n是誰……？
+say	[{*}]\nI am the adventurer, {*}.	[{*}]\n我是冒險家{*}。
+say	[Pope]\n{*}?	[教皇]\n{*}？
+say	[Pope]\nNiren ... did she send you?	[教皇]\n尼樂研……是她派你來的嗎？
+say	[Pope]\nWhere is Niren?	[教皇]\n尼樂研在哪裡？
+say	[{*}]\nNiren has been busy for a while and sent me instead.	[{*}]\n尼樂研有一陣子很忙，所以派我代替她來。
+say	[Pope]\nYeah ... I remember now. Adventurer ...	[教皇]\n嗯……我想起來了。冒險家……
+say	[{*}]\nWhat were you doing?	[{*}]\n妳剛才在做什麼？
+say	[Pope]\nTilibi ... is gone. No matter how much I searched...	[教皇]\n提利比……不見了。不管我怎麼找……
+say	[{*}]\nWho is Tilibi?	[{*}]\n提利比是誰？
+say	[Pope]\nNiren gave the doll to me. I had it just a little while ago.	[教皇]\n那是尼樂研送我的娃娃。剛剛還在我身邊的。
+say	[Pope]\nI think I lost the doll here.	[教皇]\n我想我是在這裡把娃娃弄丟了。
+say	[{*}]\nLet's find it.	[{*}]\n我們一起找吧。
+say	[Pope]\nNo, it's too late now..	[教皇]\n不，現在已經太遲了……
+say	[{*}]\nIt's okay. You'll be able to find it.	[{*}]\n沒關係，一定找得到的。
+say	[Pope]\nNo ... I have a promise.\nI have someone to meet.	[教皇]\n不……我有約。\n我要去見一個人。
+say	[{*}]\nPromise? Is it here?	[{*}]\n約定？在這裡嗎？
+say	[Pope]\nIt's outside of the temple ... But it does not look like Tilibi.	[教皇]\n在神殿外面……可是那裡好像沒有提利比。
+say	[Pope]\nIt's too late to find Tilibi.	[教皇]\n現在要找提利比已經太遲了。
+say	[{*}]\nTilbi does not seem to be here, so how about looking for it elsewhere?	[{*}]\n提利比好像不在這裡，不如去別的地方找找看？
+say	[{*}]\nLet's find it together.	[{*}]\n我們一起找吧。
+say	[Pope]\n... okay.	[教皇]\n……好。
+say	[Pope]\nYour name, what was it again?	[教皇]\n你的名字，是叫什麼來著？
+say	[Pope]\nCome on, let us go together.	[教皇]\n來吧，我們一起走。
+say	[Priest]\nYour Holiness.	[祭司]\n教皇陛下。
+say	[Priest]\nThe Pope has arrived.	[祭司]\n教皇駕到。
+say	[Devotee]\nWe have been waiting.	[信徒]\n我們已經等候多時了。
+say	[Devotee]\nIt is also a blasphemy of Freyja to not honour one's time. Please act with discretion.	[信徒]\n不守時也是對菲依雅的褻瀆。請謹言慎行。
+say	[Devotee]\nPope, please behave yourself in public.	[信徒]\n教皇，在眾人面前請注意您的舉止。
+say	[Devotee]\nWhat a disrespect to the Pope! Take a look at yourself!	[信徒]\n對教皇如此無禮！看看你自己！
+say	[Devotee]\nThe Pope is divine! Let's keep that ideal. Don't speak up!	[信徒]\n教皇是神聖的！我們要守住這個理想。不要多嘴！
+say	[Devotee]\nThe pope is a vessel for the Goddess, who will one day rise. Isn't it natural that the Avatar should be clean?	[信徒]\n教皇是終將甦醒的女神的容器。\n化身理應純潔無瑕，這不是理所當然的嗎？
+say	[Priest]\nStop the ruckus! The Pope is the one who gives us joy and hope, just by her being!	[祭司]\n別吵了！教皇光是存在，就帶給我們喜悅與希望！
+say	[Pope]\n..... I, I am.... the Pope...	[教皇]\n……我、我是……教皇……
+say	[Pope]\n..... I have to go....	[教皇]\n……我得走了……
+say	[Pope]\n........ got promise...\nto keep............	[教皇]\n……有約定……\n要遵守…………
+say	[Devotee]\nA promise? The Pope should not leave the temple.	[信徒]\n約定？教皇不應該離開神殿。
+say	[Devotee]\nShe should not be in contact with outsiders!	[信徒]\n她不應該與外人接觸！
+say	[Devotee]\nPope can only meet people who are authorized in the temple.	[信徒]\n教皇只能會見神殿許可的人。
+say	[Devotee]\nThe Pope will need to act according to our objectives.	[信徒]\n教皇必須依照我們的目標行事。
+say	[Priest]\nThe Pope's actions are none of your concern.	[祭司]\n教皇的一舉一動，輪不到你們來管。
+say	[Devotee]\nStep down if you disagree.	[信徒]\n不同意的話就下台吧。
+say	[Devotee]\nQuiet! You dare to disobey us?	[信徒]\n安靜！你竟敢違抗我們？
+say	[Devotee]\nPlease listen to me. You should stop whatever you're doing!	[信徒]\n請聽我說。不管你在做什麼，都該停下來！
+say	[Devotee]\nHowever, it is true that the current Pope lacks qualities.	[信徒]\n不過，現任教皇確實不夠格。
+say	[Devotee]\nIf she's not enough, we can swap her out. Isn't there another perfect candidate?	[信徒]\n如果她不夠好，換掉就行了。\n不是還有另一位完美的人選嗎？
+say	[Devotee]\nThe second Avatar, born at the same time...!	[信徒]\n同時誕生的第二位化身……！
+say	[Devotee]\nWe may have made the wrong choice.	[信徒]\n我們或許選錯了。
+say	[Devotee]\nIf I had to change my choice right now...!	[信徒]\n如果現在能重新選擇的話……！
+say	[Priest]\nThe imperfect Pope needs to be replaced.	[祭司]\n不完美的教皇必須被取代。
+say	[Devotee]\nI need a Pope who listens to my concerns.	[信徒]\n我需要一位會傾聽我心聲的教皇。
+say	[Priest]\nWe don't need the current Pope.	[祭司]\n我們不需要現任教皇。
+say	[Devotee]\nDon't stand still Pope, and make a stand!	[信徒]\n教皇，別杵在那裡，表明您的立場！
+say	[{*}]\nPope, Pope! Get the hang of it!!	[{*}]\n教皇、教皇！振作一點！！
+say	[Pope]\n.... I... I am... I...	[教皇]\n……我……我是……我……
+say	[Pope]\n.......... I am not needed....?	[教皇]\n…………沒有人需要我……？
+say	[Pope]\nWhat am I... to these people?	[教皇]\n對這些人來說……我到底是什麼？
+say	[Pope]\nA sacred vessel of the Goddess.	[教皇]\n女神神聖的容器。
+say	[Pope]\nAn imperfect being.	[教皇]\n不完美的存在。
+say	[Pope]\nI am incomplete.	[教皇]\n我是不完整的。
+say	[Pope]\nI was the result of a wrong decision.	[教皇]\n我是錯誤決定的產物。
+say	[Pope]\nI didn't have any qualifications from the beginning.	[教皇]\n我從一開始就沒有任何資格。
+say	[Pope]\nThis is not my seat.	[教皇]\n這不是我的位子。
+say	[Pope]\nBut this is not what I want.	[教皇]\n可是，這並不是我想要的。
+say	[{*}]\nPope, calm down. This is all a dream.\nYour anxiety distorts the dream. Outside the dream, everyone awaits you as the Pope!	[{*}]\n教皇，冷靜下來。這一切都是夢。\n是妳的不安扭曲了夢境。夢的外面，大家都在等著妳這位教皇！
+say	[Pope]\nDream...?	[教皇]\n夢……？
+say	[Pope]\nBut... I... I've made a promise.	[教皇]\n可是……我……我有約定。
+say	[{*}]\nThis is a dream!	[{*}]\n這是夢啊！
+say	[Pope]\nI have an appointment. I have to meet.\nCome on, we have to get out of here.	[教皇]\n我有約，我得去見那個人。\n快點，我們得離開這裡。
+say	[Devotee]\nPope! Where are you?	[信徒]\n教皇！您在哪裡？
+say	[Devotee]\nPope, don't leave your seat!	[信徒]\n教皇，請不要離開您的座位！
+say	[Devotee]\nThis is where the Pope should remain!	[信徒]\n這裡才是教皇該待的地方！
+say	[Pope]\nNobody actually needs me!	[教皇]\n其實根本沒有人需要我！
+say	[Pope]\nNobody treats me properly!	[教皇]\n沒有人好好對待我！
+say	[Pope]\nI do not have a place here!	[教皇]\n這裡沒有我的容身之處！
+say	[Devotee]\nPope! Please remain seated, for your own good!	[信徒]\n教皇！為了您好，請留在座位上！
+say	[Pope]\nI really have to go...	[教皇]\n我真的得走了……
+say	[Devotee]\nAll of you, restrain the Pope!	[信徒]\n所有人，攔住教皇！
+say	[Pope]\nAdventurer, please....help me.	[教皇]\n冒險家，拜託……幫幫我。
+say	[{*}]\nCertainly, Pope. Please stand behind me.	[{*}]\n當然，教皇。請站到我身後。
+say	[???]\nOh, now is my chance.	[？？？]\n喔，機會來了。
+say	[{*}]\nHe has white hair...\nA boy with white hair and a pale complexion appeared.	[{*}]\n白色的頭髮……\n一名白髮、膚色蒼白的少年出現了。
+say	[Pope]\nBrother.	[教皇]\n哥哥。
+say	[This boy seems to be Luwmin that High Priestess Niren mentioned.]	[這名少年似乎就是尼樂研大神官提到的魯明。]
+say	[Luwmin]\nI heard you crying, hence I came here to check on you.	[魯明]\n我聽到妳在哭，所以過來看看妳。
+say	[Pope]\nI couldn't sneak out.	[教皇]\n我沒辦法偷偷溜出去。
+say	[Luwmin]\nAre you okay? What happened?	[魯明]\n妳還好嗎？發生什麼事了？
+say	[Pope]\nYes. I'm okay now. The adventurers helped me.	[教皇]\n嗯，我現在沒事了。冒險家們幫了我。
+say	[Luwmin]\nThank you for helping my sister. I'll take it from here.	[魯明]\n謝謝你們幫助我妹妹。接下來交給我吧。
+say	[{*}]\nI'm in charge of the Pope's welfare until she returns back here safely.\nI will accompany her.	[{*}]\n在教皇平安回到這裡之前，她的安危由我負責。\n我會陪著她。
+say	[Luwmin]\n......	[魯明]\n……
+say	[Pope]\nLet's go.	[教皇]\n我們走吧。
+say	[Luwmin]\nThese clothes attract attention. Lets get you a change of attire.	[魯明]\n這身衣服太引人注目了。我們幫妳換件衣服吧。
+say	[Pope]\nChanging clothes ...?	[教皇]\n換衣服……？
+say	[Luwmin]\nIt's what normal children usually...wear	[魯明]\n就是一般小孩平常……穿的那種。
+say	[Pope]\nOrdinary clothes?	[教皇]\n普通的衣服？
+say	[Pope]\nOkay.	[教皇]\n好。
+say	[Pope]\nFuzzy ...	[教皇]\n毛茸茸的……
+say	[Pope]\nThis seems rather strange...	[教皇]\n這樣好像有點奇怪……
+say	[{*}]\nNo, not the least.	[{*}]\n不會，一點也不奇怪。
+say	[Luwmin]\nIt's really pretty.	[魯明]\n真的很漂亮。
+say	[Pope]\nThat is fortunate.	[教皇]\n那就太好了。
+say	[Luwmin]\nLet's go now. Mom and Dad are waiting.	[魯明]\n我們走吧。爸爸媽媽在等我們。
+say	[Pope]\nYes.	[教皇]\n嗯。
+say	[Luwmin]\nThis is the residence of the Priest right?	[魯明]\n這裡是那個祭司的宅邸對吧？
+say	[{*}]\nI will survey the parameter of this guy's residence.	[{*}]\n我去探查一下這傢伙宅邸的周圍。
+say	[Guards]\nHalt! Who goes there?	[守衛]\n站住！是誰在那裡？
+say	[{*}]\nWe do not mean harm.	[{*}]\n我們沒有惡意。
+say	[Guards]\nOh yeah? Identify yourself!	[守衛]\n是嗎？報上名來！
+say	[Guards]\nWe have intruders spotted in the garden!	[守衛]\n庭院發現入侵者！
+say	[High Priest Zhed]\nD-amn, what's this noise here. What's going on..?	[傑德 大神官]\n可、可惡，這是什麼吵鬧聲？發生什麼事了……？
+say	[Guards]\nHigh Priest, your enemes have sent children assassins to harm you!	[守衛]\n大神官，您的敵人派了小孩刺客來加害您！
+say	[Guards]\nIntuders have broken into the mansion compound!!	[守衛]\n入侵者闖進宅邸了！！
+say	[Guards]\nWe will handle this situation.	[守衛]\n這裡就交給我們處理。
+say	[High Priest Zhed]\nP-Pope, are you not the Pope?	[傑德 大神官]\n教、教皇，您不是教皇嗎？
+say	[Pope]\nAh ...	[教皇]\n啊……
+say	[High Priest Zhed]\nWhere did you come from? The temple? What did you do to the Pope?	[傑德 大神官]\n你們是從哪裡來的？神殿嗎？你們對教皇做了什麼？
+say	[{*}]\nI am escorting the Pope.	[{*}]\n我正在護送教皇。
+say	[High Priest Zhed]\nYou are an... adventurer?	[傑德 大神官]\n你是……冒險家？
+say	[High Priest Zhed]\nStill, the Pope should not have left the temple. We have strict protocols.	[傑德 大神官]\n即使如此，教皇也不該離開神殿。我們有嚴格的規定。
+say	[High Priest Zhed]\nIn many cases, the fanatical worshippers takes things into their hands... Now before it is too late, please return to the temple.	[傑德 大神官]\n很多時候，狂熱的信徒會擅自採取行動……\n趁現在還來得及，請回神殿去吧。
+say	[High Priest Zhed]\nNiren would not have wanted this..	[傑德 大神官]\n尼樂研也不會希望這樣的……
+say	[High Priest Zhed]\nIf something were to happen to the Pope, it won't just be her problem as an individual. It will be a problem of all citizens of Arunafeltz!	[傑德 大神官]\n萬一教皇出了什麼事，那就不只是她個人的問題，\n而是全阿盧納貝茲人民的問題！
+say	[Pope]\nAm I just a vessel of the Goddess?	[教皇]\n我只是女神的容器嗎？
+say	[Pope]\nAre you treating me as a mere vessel?	[教皇]\n你也只把我當成一個容器嗎？
+say	[High Priest Zhed]\nCitizens of Arunafeltz find comfort, inspiration and hope in the Pope.	[傑德 大神官]\n阿盧納貝茲的人民在教皇身上找到慰藉、啟發與希望。
+say	[High Priest Zhed]\nIt is the duty of us priests to ensure the safety of the Pope.	[傑德 大神官]\n確保教皇的安全，是我們祭司的職責。
+say	[Pope]\nBut Zhed ... For a while, even for a while.	[教皇]\n可是傑德……一下子就好，就算只有一下子也好。
+say	[Pope]\nPlease help me. Please understand...	[教皇]\n請幫幫我。請你諒解……
+say	[High Priest Zhed]\nI shall not put your safety at any risk. Allow me to escort you back to the temple.	[傑德 大神官]\n我不能讓您的安全冒任何風險。請讓我護送您回神殿。
+say	[Luwmin]\nYou are the real danger here... Imprisoning a little girl to some scary temple..!	[魯明]\n你才是真正的危險……把一個小女孩關在那種可怕的神殿裡……！
+say	[High Priest Zhed]\nThis face...and eyes. Are you Luwmin?	[傑德 大神官]\n這張臉……還有這雙眼睛。你是魯明嗎？
+say	[High Priest Zhed]\nH-How... did you get out?	[傑德 大神官]\n你、你是怎麼……逃出來的？
+say	[Luwmin]\nI ...	[魯明]\n我……
+say	[High Priest Zhed]\nGuards, sieze that boy!	[傑德 大神官]\n守衛，抓住那個男孩！
+say	[Luwmin]\nIt's best for us to scatter here to lose them. Let's regroup at the village.	[魯明]\n我們最好在這裡分頭甩掉他們。到村子會合吧。
+say	[Pope]\nThis is just like...	[教皇]\n這簡直就像……
+say	[High Priest Zhed]\nPope, was that boy there..?	[傑德 大神官]\n教皇，剛才那個男孩……？
+say	[Pope]\nThe person...	[教皇]\n那個人……
+say	[High Priest Zhed]\nPope, did Niren approve of you sneaking out of the temple?	[傑德 大神官]\n教皇，尼樂研允許您偷偷溜出神殿了嗎？
+say	[Pope]\nZhed! I am not relinquishing my duties. It's just that for a short while... Please! just for a short while...	[教皇]\n傑德！我並不是要拋下我的職責。\n只是一下子……拜託！就一下子……
+say	[High Priest Zhed]\nWe cannot waste any more time being outside the temple compounds. I will take you on personally.	[傑德 大神官]\n我們不能再浪費時間待在神殿外了。我親自送您回去。
+say	[Pope]\nI hate it.	[教皇]\n我討厭這樣。
+say	[High Priest Zhed]\nPope, you should go.	[傑德 大神官]\n教皇，您該走了。
+say	[Pope]\nI hate it! I will not go !!!	[教皇]\n我討厭這樣！我不要走！！！
+say	[Guards]\nThe Pope is over here!	[守衛]\n教皇在這裡！
+say	[Guards]\nPope, please do not resist. We're just doing our job.	[守衛]\n教皇，請不要抵抗。我們只是在執行任務。
+say	[Pope]\nNo, I will not go now!	[教皇]\n不要，我現在不走！
+say	[Guards]\nPope! You must go together!	[守衛]\n教皇！您必須跟我們一起走！
+say	[Pope]\nI hate, hate it!!	[教皇]\n我討厭、討厭這樣！！
+say	[{*}]\nLet the Pope leave peacefully. Otherwise, I will exercise force.	[{*}]\n讓教皇平安離開。否則，我就要動武了。
+say	[Guards]\nSubmit! You are just a mere adventurer!	[守衛]\n乖乖投降！你不過是個冒險家！
+say	[Guards]\nOutsiders should not bother about our business!	[守衛]\n外人不要插手我們的事！
+say	[Guards]\nThe adventurer is a hostle target. Eliminate him with prejudice!	[守衛]\n冒險家是敵對目標，格殺勿論！
+say	[Guards]\nRemember, don't hurt the Pope!	[守衛]\n記住，別傷到教皇！
+say	[Guards]\nReady?	[守衛]\n準備好了嗎？
+say	[Guards]\nHalt !!	[守衛]\n站住！！
+say	[{*}]\nPope, come here.	[{*}]\n教皇，到這裡來。
+say	[Luwmin]\nWhy were you so late?	[魯明]\n妳怎麼這麼晚才來？
+say	[Pope]\nPuppy?	[教皇]\n小狗？
+say	[Luwmin]\nYea, I found it wandering without an owner...	[魯明]\n對啊，我看到牠沒有主人，到處亂晃……
+say	[Pope]\nCute!	[教皇]\n好可愛！
+say	[Luwmin]\nI thought that perhaps you might be interested in raising one?	[魯明]\n我想說妳或許會想養一隻？
+say	[Pope]\nCertainly! Shall we raise him together as our pet?	[教皇]\n當然想！我們一起把牠當寵物養好不好？
+say	[Luwmin]\nLet's get mom and dad to approve.	[魯明]\n我們去請爸爸媽媽答應吧。
+say	[Pope]\nRight!	[教皇]\n嗯！
+say	[Friend]\nAre you coming?	[朋友]\n你們要來嗎？
+say	[Friend]\nI thought you were not coming today.	[朋友]\n我還以為你們今天不來了。
+say	[Luwmin]\nWe... were in the middle of something.	[魯明]\n我們……剛剛在忙一點事。
+say	[Friend]\nSince this is a rare opporutnity, let's play together. Then we will visit each other's home~	[朋友]\n難得有這個機會，一起玩吧。\n然後再去彼此家裡玩～
+say	[Friend]\nSure, let's do that.	[朋友]\n好啊，就這麼辦。
+say	[Friend]\nHow about we head home first?	[朋友]\n不如我們先回家一趟吧？
+say	[Pope]\nYes !!!	[教皇]\n好！！！
+say	[Luwmin]\nI have to hurry. Mom and dad should be expecting us..	[魯明]\n我得快點了。爸爸媽媽應該在等我們了……
+say	[Pope]\nMom!	[教皇]\n媽媽！
+say	[Mom]\nWhere did you go? I told you to come back before the meal time.	[媽媽]\n你們跑去哪裡了？不是叫你們吃飯前要回來嗎？
+say	[Luwmin]\nI'm sorry. We will come home earlier next time.	[魯明]\n對不起。下次我們會早點回家。
+say	[Pope]\nMom, we brought this little doggy back!	[教皇]\n媽媽，我們帶這隻小狗回來了！
+say	[Mom]\nCute puppy.	[媽媽]\n好可愛的小狗。
+say	[Pope]\nCould I raise it?	[教皇]\n我可以養牠嗎？
+say	[Dad]\nI'm not sure if that's a good idea...	[爸爸]\n這我就不確定是不是好主意了……
+say	[Luwmin]\nYeah.	[魯明]\n是啊。
+say	[{*}]\nI wonder if this is the Pope's fantasy - to live a normal life.	[{*}]\n過著普通的生活，或許就是教皇的幻想吧。
+say	[{*}]\nIt's a far cry from her daily routines as the Pope.	[{*}]\n這和她身為教皇的日常生活天差地遠。
+say	[???]\nThere She is.	[？？？]\n她在那裡。
+say	[???]\nYou are right. That is indeed her..	[？？？]\n你說得沒錯，的確是她……
+say	[Mom]\nWhat's with this noise...?	[媽媽]\n外面怎麼這麼吵……？
+say	[High Priest]\nThis search has been fruitful after all.	[大神官]\n這次的搜尋總算有了成果。
+say	[High Priest]\nThis is the home of our new Pope.	[大神官]\n這裡就是我們新任教皇的家。
+say	[Devotee]\nBehold, the birth of our new Pope!	[信徒]\n看哪，我們新任教皇的誕生！
+say	[Villager]\nDid you just heard?	[村民]\n你剛才聽到了嗎？
+say	[Villager]\nTo think that the Pope would have been born within our neighborhood!	[村民]\n沒想到教皇竟然就誕生在我們附近！
+say	[Villager]\nWhat? Pope?	[村民]\n什麼？教皇？
+say	[Villager]\nWe were blessed with such a gift...!	[村民]\n我們竟然蒙受這樣的恩賜……！
+say	[Villager]\nIt seems to be a kid living next to our home. I had some close encounters with her before.... Ahem!	[村民]\n好像是住在我家隔壁的小孩。\n我以前跟她還滿熟的……咳咳！
+say	[Villager]\nPope? Am I dreaming...?	[村民]\n教皇？我是在做夢嗎……？
+say	[Mom]\nWhat is this about?	[媽媽]\n這是怎麼一回事？
+say	[High Priest]\nI came to find a child who meets the criteria for a new Pope.	[大神官]\n我是來尋找符合新任教皇條件的孩子。
+say	[High Priest]\nFair skin, white hair, eyes of different colours. There is no doubt.	[大神官]\n白皙的皮膚、白色的頭髮、兩眼顏色不同。錯不了。
+say	[High Priest]\nWe have waited for this special moment!!	[大神官]\n我們一直在等待這個特別的時刻！！
+say	[Dad]\nPope? Our kids are just kids.	[爸爸]\n教皇？我們的孩子就只是普通的孩子。
+say	[High Priest]\nWhether or not she would be the vessel for the Goddess, it shall be determined in the temple.	[大神官]\n她是否為女神的容器，會在神殿裡判定。
+say	[High Priest]\nIf she fails, we shall send her back here.	[大神官]\n如果她不合格，我們會把她送回來。
+say	[Mom]\nThese are just ordinary children.	[媽媽]\n他們只是普通的孩子。
+say	[High Priest]\nThese children have the same signs?	[大神官]\n這兩個孩子身上有相同的徵兆？
+say	[High Priest]\nThere wasn't such a precedent before..!	[大神官]\n以前從來沒有這樣的先例……！
+say	[Pope]\nNiren? Is that you, Niren? Don't separate me from my family!	[教皇]\n尼樂研？是妳嗎，尼樂研？\n不要把我和家人分開！
+say	[High Priest]\nHow do you know my...name? Is this Freyja's will?	[大神官]\n妳怎麼會知道我的……名字？\n這是菲依雅的旨意嗎？
+say	[High Priest]\nThis girl is undoubtly the true Pope.	[大神官]\n這個女孩無疑就是真正的教皇。
+say	[High Priest]\nIt is Freyja's will, to be reincarnated in such a vessel.	[大神官]\n轉生於這樣的容器之中，正是菲依雅的旨意。
+say	[Devotee]\nOh, praise the birth of a new Pope!	[信徒]\n喔，讚頌新任教皇的誕生！
+say	[Devotee]\nPraise the goddess!	[信徒]\n讚頌女神！
+say	[Mom]\nOur child is the Pope...? Is that really true?	[媽媽]\n我們的孩子是教皇……？這是真的嗎？
+say	[High Priest]\nWithout a doubt. I shall take the girl.	[大神官]\n毫無疑問。我要帶走這個女孩。
+say	[High Priest]\nLife in the temple will be safe and comfortable.	[大神官]\n在神殿裡的生活會既安全又舒適。
+say	[Dad]\nWhat about our son then?	[爸爸]\n那我們的兒子呢？
+say	[High Priest]\nA boy with the same citeria but knows nothing is useless...	[大神官]\n一個條件相同卻一無所知的男孩，是沒有用的……
+say	[High Priest]\nThe Pope was only one minute apart from generations. And not a single boy was selected.	[大神官]\n教皇與他出生時只相差一分鐘。\n而且歷代從來沒有選過男孩。
+say	[High Priest]\nWhat does that mean? Or does Freyja want to have her words communicated through this boy?.	[大神官]\n這代表什麼？還是說，菲依雅想藉由這個男孩傳達她的話語？
+say	[High Priest]\nWe need to study this further. The experts should be the ones determining on this issue.	[大神官]\n我們需要進一步研究。這件事應該交由專家來判斷。
+say	[High Priest]\n...We must make a decision soon.	[大神官]\n……我們必須盡快做出決定。
+say	[Pope]\nI don't want to go. I hate it. Please! Mom...? Dad...? Adventurer...? Save me...!!	[教皇]\n我不想去。我討厭這樣。拜託！\n媽媽……？爸爸……？冒險家……？救救我……！！
+say	[Luwmin]\nListen to me. We will never be apart from one another.	[魯明]\n聽我說。我們永遠都不會分開。
+say	[Pope]\nYes!	[教皇]\n嗯！
+say	[Luwmin]\nRemember the dreamland that the two of us often talked about?	[魯明]\n還記得我們兩個常常聊起的夢之國度嗎？
+say	[Pope]\nYes, the 'Secret Garden'! I remember that.	[教皇]\n記得，是「秘密花園」！我記得。
+say	[Luwmin]\nYou can reach there via the south gate. I'll meet you there. We shall be protected from any threats over there.	[魯明]\n從南門可以到那裡。我們在那裡碰面。\n在那裡，我們不會受到任何威脅。
+say	[Pope]\nYou're going to leave me now?	[教皇]\n你現在就要丟下我了嗎？
+say	[Luwmin]\nIt's best for us to part ways here. I'll meet you at the south gate.	[魯明]\n我們最好在這裡分開。我們在南門碰面。
+say	[Pope]\nDon't go! Don't leave me just like that...	[教皇]\n不要走！不要就這樣丟下我……
+say	[{*}]\nPope, Pope! Relax! This is a dream! It's just a dream, just wake up!	[{*}]\n教皇、教皇！放輕鬆！這是夢！\n只是一場夢，快醒醒！
+say	[Pope]\nMom! Dad!! ...Don't call me Pope!	[教皇]\n媽媽！爸爸！！……不要叫我教皇！
+say	[Dad]\nI am very pleased to have such a child!	[爸爸]\n能有這樣的孩子，我非常高興！
+say	[Mom]\nIt is our honor to have our child as the Pope, vessel of the Goddess!	[媽媽]\n我們的孩子成為女神的容器、成為教皇，是我們的榮幸！
+say	[Pope]\nMom...? Dad...? Are you abandoning me?	[教皇]\n媽媽……？爸爸……？你們要拋棄我嗎？
+say	[Dad]\nPope, come on. Follow them.	[爸爸]\n教皇，來吧。跟他們走。
+say	[Pope]\nI hate separations, no!	[教皇]\n我討厭分開，不要！
+say	[Mom]\nIsn't it a great honor, my child...?	[媽媽]\n這不是很光榮的事嗎，我的孩子……？
+say	[High Priest]\nWe will ensure the safety of our Pope.	[大神官]\n我們會確保教皇的安全。
+say	[Pope]\nNo !!	[教皇]\n不要！！
+say	[High Priest]\nWe have no choice but to use force.	[大神官]\n我們別無選擇，只能動用武力了。
+say	[Pope]\nI hate it! I will not go !!	[教皇]\n我討厭這樣！我不要走！！
+say	[High Priest]\nIt is not up for you to decide. It's been determined.	[大神官]\n這由不得妳決定。已經決定好了。
+say	[{*}]\nIt's pointless to use force!	[{*}]\n用武力是沒有意義的！
+say	[Devotee]\nHow dare you interfere with this...!	[信徒]\n你竟敢妨礙……！
+say	[Devotee]\nIt is unforgivable to defy the will of the Goddess!	[信徒]\n違抗女神的旨意，是不可饒恕的！
+say	[Pope]\nBrother, this is the place...?	[教皇]\n哥哥，就是這裡……？
+say	[Luwmin]\nIt's okay now. We are safe.	[魯明]\n現在沒事了。我們安全了。
+say	[Pope]\nThe place of dreams that we always talked about? How?	[教皇]\n就是我們一直聊起的夢之國度？怎麼會？
+say	[Luwmin]\nI wish, I wished. I wanted to make my dream into reality.	[魯明]\n我一直許願、一直期盼，想把我的夢變成現實。
+say	[Pope]\nI thought this was a place that existed only in dreams.	[教皇]\n我還以為這是只存在於夢中的地方。
+say	[Pope]\nThis fountain is the same as I imagined. That tree too. And... that doll!	[教皇]\n這座噴泉跟我想像的一模一樣。那棵樹也是。\n還有……那個娃娃！
+say	[Luwmin]\nIf we're hiding in here. Nobody can find us.	[魯明]\n只要躲在這裡，就沒有人找得到我們。
+say	[Pope]\nNo one can ever find us?	[教皇]\n永遠都沒有人能找到我們？
+say	[Luwmin]\nYes, you can send that adventurer back now.	[魯明]\n對，妳現在可以讓那個冒險家回去了。
+say	[Luwmin]\nThey are no longer needed as we are now safe.	[魯明]\n我們現在安全了，已經不需要他們了。
+say	[Pope]\nAdventurer? But ...	[教皇]\n冒險家？可是……
+say	[{*}]\nI will stay with the Pope until the end.	[{*}]\n我會陪在教皇身邊直到最後。
+say	[Luwmin]\nKeep her safe from what? We were fine until you came!	[魯明]\n保護她不受什麼傷害？你來之前我們都好好的！
+say	[Luwmin]\nAfter you appeared, we had high priests and guards coming for us.... We even got separated from our parents!!	[魯明]\n你出現之後，大神官和守衛就找上門來……\n我們甚至還跟爸媽分開了！！
+say	[Luwmin]\nYou are a risk to us!	[魯明]\n你對我們來說是個威脅！
+say	[Pope]\nBrother, don't say that. The Adventurer has been a trustful companion.	[教皇]\n哥哥，別這樣說。冒險家一直是值得信賴的夥伴。
+say	[Luwmin]\nReally? Are you for real? Even though everyone out there betrayed us?	[魯明]\n真的嗎？妳是認真的嗎？\n就算外面的每個人都背叛了我們？
+say	[Pope]\nYes. I believe in the adventurer.	[教皇]\n嗯。我相信冒險家。
+say	[Luwmin]\nI thought this place was just for the two of us...now this?	[魯明]\n我以為這個地方只屬於我們兩個人……結果現在是怎樣？
+say	[Luwmin]\nYou think that this adventurer could protect you better than I could?	[魯明]\n妳覺得這個冒險家比我更能保護妳嗎？
+say	[Pope]\nBut ...	[教皇]\n可是……
+say	[Luwmin]\nWe will be hidden here forever. Free from the priests, guards... even mom and dad.	[魯明]\n我們會永遠躲在這裡。\n遠離祭司、守衛……甚至是爸爸媽媽。
+say	[Pope]\n... Nobody will ever find us! I would bet my life on that..!	[教皇]\n……沒有人能找到我們！我敢拿性命打賭……！
+say	[{*}]\nPope! You cannot stay here forever, you need to wake up eventually!	[{*}]\n教皇！妳不能永遠待在這裡，妳終究得醒過來！
+say	[Pope]\nDream ...?	[教皇]\n夢……？
+say	[{*}]\nIn reality, many people are awaiting your presence. This is just a dream which may not reflect what have happened in the past.	[{*}]\n在現實中，有很多人在等著妳。\n這只是一場夢，不一定是過去真正發生過的事。
+say	[Luwmin]\nDo not listen to him! It's all a lie!	[魯明]\n別聽他的！全都是謊話！
+say	[Pope]\nThis is a dream ...?	[教皇]\n這是夢……？
+say	[{*}]\nYes, that's right. This is just a dream. It's a manifestation of all of your anxiety and Luwmin's. Not everything you saw was real.	[{*}]\n沒錯，這只是一場夢。是妳和魯明所有不安的化身。\n妳看到的並不全是真的。
+say	[Luwmin]\nA lie! It's all a lie!!	[魯明]\n騙人！全都是騙人的！！
+say	[Pope]\nI lost Tilibi in the darkness, and...then, I met the adventurer.	[教皇]\n我在黑暗中弄丟了提利比，然後……我遇見了冒險家。
+say	[{*}]\nYour anxiety has been terribly distorted in this dream.	[{*}]\n妳的不安在這場夢中被嚴重扭曲了。
+say	[Luwmin]\nDon't listen to that. Don't even think about that!	[魯明]\n別聽那些話。連想都不要想！
+say	[Pope]\nMom and dad abandoned me...	[教皇]\n爸爸媽媽拋棄了我……
+say	[{*}]\nThose people weren't your real parents...	[{*}]\n那些人並不是妳真正的父母……
+say	[Pope]\nI... I need to go back there...	[教皇]\n我……我得回到那裡去……
+say	[Luwmin]\nYou want to go back? You can stay here forever without the interference from others. You told me life outside is...suffocating.	[魯明]\n妳想回去？在這裡妳可以永遠不受別人干擾。\n妳跟我說過，外面的生活……讓人喘不過氣。
+say	[Pope]\nI can withstand it brother. I can withstand it.	[教皇]\n我撐得住的，哥哥。我撐得住。
+say	[{*}]\nDon't do that. Luwmin is frozen and can not move.	[{*}]\n別這樣。魯明被冰封住了，動彈不得。
+say	[Pope]\nHe's frozen?	[教皇]\n他被冰封住了？
+say	[{*}]\nBefore coming here, I was told by Niren.	[{*}]\n來這裡之前，尼樂研告訴我的。
+say	[{*}]\nThat the Pope's twin brother, Luwmin, was sealed in the depths of the Ice Cave.	[{*}]\n教皇的雙胞胎哥哥魯明，被封印在冰穴深處。
+say	[Luwmin]\nWhat do you know...! People are evil to the core! We never had a choice!	[魯明]\n你懂什麼……！人類根本壞透了！\n我們從來就沒得選擇！
+say	[Luwmin]\nJust because we were born with this appearance, we were snatched to the temple. I was imprisoned in ice for this very reason!	[魯明]\n就因為我們生來是這副模樣，就被強行帶進神殿。\n我也是因為這樣，才被囚禁在冰裡！
+say	[Luwmin]\nWe didn't even receive a proper explanation!	[魯明]\n我們甚至連一句像樣的解釋都沒得到！
+say	[Luwmin]\nWhy was I even born into such a fate in the first place...	[魯明]\n我到底為什麼要背負這樣的命運出生……
+say	[Pope]\nSealed? My brother...sealed?	[教皇]\n封印？我的哥哥……被封印了？
+say	[Luwmin]\nIt doesn't matter now. We will always be together from now on.	[魯明]\n那些都無所謂了。從現在起，我們會永遠在一起。
+say	[Pope]\nThat was a long time ago...	[教皇]\n那是很久以前的事了……
+say	[Pope]\nMy brother suddenly disappeared.	[教皇]\n哥哥突然就不見了。
+say	[Pope]\nSeal ... Ice Cave ... It's cold now.	[教皇]\n封印……冰穴……現在好冷。
+say	[Pope]\nWhat do you dream of now, brother?	[教皇]\n哥哥，你現在夢見的是什麼？
+say	[Pope]\nIs that why my brother wants to share a dream with me?	[教皇]\n所以哥哥才想和我共享一場夢嗎？
+say	[Pope]\nWhat do you want to dream about?	[教皇]\n你想夢見什麼？
+say	[Luwmin]\nTo be together as before.	[魯明]\n像以前一樣在一起。
+say	[Luwmin]\nHere.	[魯明]\n在這裡。
+say	[Luwmin]\nForever.	[魯明]\n永遠。
+say	[{*}]\nThis isn't right.	[{*}]\n這樣是不對的。
+say	[Luwmin]\nDon't you dare interfere!	[魯明]\n你敢插手試試看！
+say	[Luwmin]\nThe annoying adventurer will soon be gone!!!!	[魯明]\n礙事的冒險家馬上就會消失！！！！
+say	[Luwmin]\nBegone!	[魯明]\n滾開！
+say	[Pope]\nBrother...?	[教皇]\n哥哥……？
+say	[{*}]\nPope, it's dangerous!\nCome closer to me...!!!	[{*}]\n教皇，危險！\n快靠近我……！！！
+say	[?????]\nIt's a trivial human.	[？？？？？]\n不過是個渺小的人類。
+say	[Pope]\nWho are you?	[教皇]\n你是誰？
+say	[Ktullanux]\nThis here is the owner of the Ice Cave.	[水晶龍]\n吾乃冰穴之主。
+say	[{*}]\nThe owner of the Ice Cave? Was this not the dream of the Pope and Luwmin?	[{*}]\n冰穴之主？這不是教皇和魯明的夢嗎？
+say	[Ktullanux]\nSiblings can share a dream, through sheer determination.	[水晶龍]\n只要意志夠堅定，兄妹就能共享同一個夢。
+say	[Ktullanux]\nA mere child who became the Pope and her twin sibling Luwmin who was sealed?	[水晶龍]\n成為教皇的區區孩童，與被封印的雙胞胎兄長魯明？
+say	[Pope]\nWhy was my brother...	[教皇]\n為什麼我哥哥會……
+say	[Ktullanux]\nWhy? Why you ask?	[水晶龍]\n為什麼？妳問為什麼？
+say	[Ktullanux]\nLuwmin, the younger sibling, was forcefully pushed deep into the cave and became frozen.	[水晶龍]\n魯明被硬生生推進洞穴深處，就此凍結。
+say	[Ktullanux]\nHumans carrying the fire of Odin threatening me to keep this child frozen here...	[水晶龍]\n帶著奧丁之火的人類威脅吾，要吾把這孩子冰封在此……
+say	[Ktullanux]\nI am still capable of some compassion to humans.	[水晶龍]\n吾對人類尚存幾分憐憫。
+say	[Ktullanux]\nHence I looked into the consciousness of Luwmin.	[水晶龍]\n所以吾窺探了魯明的意識。
+say	[Ktullanux]\nI could see what transpired back then...	[水晶龍]\n吾看見了當年發生的事……
+say	[Ktullanux]\nThe memories were mainly related to his twin.	[水晶龍]\n那些記憶大多與他的雙胞胎有關。
+say	[Ktullanux]\nRemember that you used to play together with your brother, share conversations in bed, and to cry and laugh together.	[水晶龍]\n想起來吧，妳曾和哥哥一起玩耍，在床上聊天，\n一起哭、一起笑。
+say	[Pope]\nBrother ...	[教皇]\n哥哥……
+say	[Ktullanux]\nI decided to help Luwmin. It was a way to help him.	[水晶龍]\n吾決定幫助魯明。那是幫助他的一種方式。
+say	[Ktullanux]\nWe have found a way to be liberated. And it was not difficult.	[水晶龍]\n吾等找到了獲得解放的方法，而且並不困難。
+say	[Ktullanux]\nLuwmin had the power to share a dream with his sibling.	[水晶龍]\n魯明擁有與妹妹共享夢境的力量。
+say	[Ktullanux]\nTo make his sister, sitting on the throne of the Pope, to be trapped forever in a dream.	[水晶龍]\n讓坐在教皇寶座上的妹妹，永遠被困在夢中。
+say	[{*}]\nHow did it help you?	[{*}]\n這對你有什麼好處？
+say	[Ktullanux]\nThe men who threatened the Pope had me stuck in eternal slumber must be worried right now. Both of us have a common enemy.	[水晶龍]\n威脅教皇、讓吾陷入永眠的那些人，現在一定很擔心吧。\n吾與他有共同的敵人。
+say	[Ktullanux]\nHow upsetting it must be having their leader in slumber... deep slumber.	[水晶龍]\n自己的領袖陷入沉睡……深深的沉睡，他們該有多焦急啊。
+say	[Pope]\nSo you could share this revenge with Luwmin?	[教皇]\n所以你才能和魯明一起分享這場復仇？
+say	[{*}]\nWhat a dream you have...	[{*}]\n你做的是什麼樣的夢……
+say	[Ktullanux]\nIf you did not interfere !!!	[水晶龍]\n要不是你來插手！！！
+say	[Ktullanux]\nI will get rid of both the Pope and Luwmin.	[水晶龍]\n吾要把教皇和魯明一起除掉。
+say	[Ktullanux]\nPope, come here!	[水晶龍]\n教皇，過來！
+say	[{*}]\nPope, are you all right?	[{*}]\n教皇，妳沒事吧？
+say	[Pope]\nBrother...was frozen in the Ice Cave.	[教皇]\n哥哥……被冰封在冰穴裡了。
+say	[{*}]\nLuwmin's consciousness is no longer in this dream.	[{*}]\n魯明的意識已經不在這場夢裡了。
+say	[{*}]\nThis was a dream realm created by Luwmin, shared by the Pope. The fate of twins simultaneously made this dream possible.	[{*}]\n這是魯明創造、與教皇共享的夢境。\n是雙胞胎的宿命讓這場夢得以成真。
+say	[Pope]\nI wish to save my brother. I want to accompany him here..	[教皇]\n我想救哥哥。我想在這裡陪著他……
+say	[{*}]\nIf the Pope does not return, many will be upset.	[{*}]\n如果教皇不回去，很多人會難過的。
+say	[Pope]\nI don't wanna go back. This is where I belong.	[教皇]\n我不想回去。這裡才是我的歸宿。
+say	[Pope]\nGo back.	[教皇]\n回去吧。
+say	[Pope]\nThe place of dreams whose passage opens at night...	[教皇]\n在夜晚開啟通道的夢之國度……
+say	[Pope]\nI cannot hide.	[教皇]\n我無法躲藏。
+say	[Pope]\nWho are you, who are you?	[教皇]\n妳是誰，妳是誰？
+say	[Pope]\nDo you know who you are?	[教皇]\n妳知道自己是誰嗎？
+say	[Pope]\nI ... I ...	[教皇]\n我……我……
+say	[Pope]\nYou already know the answer.	[教皇]\n妳早就知道答案了。
+say	[Pope]\nI do not know the answer ... I'll be with my brother, here.	[教皇]\n我不知道答案……我要和哥哥一起待在這裡。
+say	[Pope]\nI always wanted to be with my brother.	[教皇]\n我一直都想和哥哥在一起。
+say	[Pope]\nMom and dad would not have wanted this...	[教皇]\n爸爸媽媽也不會希望這樣的……
+say	[Pope]\nOur mom, our dad. They were 'honored' to offer us.	[教皇]\n我們的媽媽、我們的爸爸。\n他們把獻出我們當成一種「榮耀」。
+say	[Pope]\nNobody wanted me in the first place.	[教皇]\n打從一開始，就沒有人想要我。
+say	[Pope]\nThen what about the people waiting for you in reality?	[教皇]\n那在現實中等著妳的人們又怎麼辦？
+say	[Pope]\n...I'm nobody's replacement, I did not want anything like this to happen in the first place!	[教皇]\n……我不是任何人的替代品，\n我從一開始就不希望發生這種事！
+say	[Pope]\nLife is a blessing. Sometimes, you don't get to choose what you want in life.	[教皇]\n生命是一種祝福。\n有時候，人生並不能選擇自己想要的。
+say	[Pope]\nEven so, that would...make me very happy.	[教皇]\n即使如此，那也會……讓我非常幸福。
+say	[Pope]\nYou are the one who can give yourself a chance by giving others a chance. You are of a special existence, such as being a moon in the darkness.	[教皇]\n給別人機會，也就是給自己機會，而能做到這件事的只有妳。\n妳是特別的存在，就像黑暗中的月亮。
+say	[Pope]\nI, I ...	[教皇]\n我、我……
+say	[Pope]\nI am the Pope of Arunafeltz.	[教皇]\n我是阿盧納貝茲的教皇。
+say	[Pope]\nYou are me.	[教皇]\n妳就是我。
+say	[Pope]\nI am you.	[教皇]\n我就是妳。
+say	[{*}]\nAre you okay?	[{*}]\n妳還好嗎？
+say	[Pope]\nI finally understood...	[教皇]\n我終於明白了……
+say	[Pope]\nPeople love me. To do my best...is to be myself.	[教皇]\n大家都愛著我。做好我自己……就是盡我所能。
+say	[Pope]\nIt's time to wake up from this dream.	[教皇]\n是時候從這場夢中醒來了。
+say	[{*}]\nHow was your dream?	[{*}]\n這場夢怎麼樣？
+say	[Pope]\nIt was fun, I would never want to forget it. I was so happy. Still, it was a happy dream and it can also be terrible nightmare.	[教皇]\n很開心，我永遠都不想忘記。我好幸福。\n不過，美夢也可能變成可怕的惡夢。
+say	[Pope]\n... But I was happy to meet my brother like this.	[教皇]\n……但是能像這樣見到哥哥，我很開心。
+say	[Pope]\nIt's been a long time	[教皇]\n已經好久不見了。
+say	[Pope]\nIf I can have this dream again, I want to save my brother.	[教皇]\n如果還能再做這個夢，我想救出哥哥。
+say	[{*}]\nHowever...	[{*}]\n可是……
+say	[Pope]\nDon't worry, it's not as if I will be sleeping forever.	[教皇]\n別擔心，我又不會永遠睡下去。
+say	[Pope]\nI still ... Perhaps I'll have this dream again.	[教皇]\n我還是……或許還會再做這個夢吧。
+say	[Pope]\n...and a dream of having my brother by my side...	[教皇]\n……一個哥哥陪在我身邊的夢……
+say	[{*}]\nWe will face this together.	[{*}]\n我們會一起面對的。
+say	[Pope]\nThank...you.	[教皇]\n謝……謝你。
+say	[Pope]\nTo wait for a Half Moon in the Daylight.	[教皇]\n等待白晝中的半月。
+say	[{*}]\nBy the way, I found this doll.	[{*}]\n對了，我找到了這個娃娃。
+say	[Pope]\nTilibi!	[教皇]\n提利比！
+say	[{*}]\nThe lost doll.. does it have a special significance to you?	[{*}]\n這個弄丟的娃娃……對妳有什麼特別的意義嗎？
+say	[Pope]\nMy brother gave me the doll to comfort me.	[教皇]\n這個娃娃是哥哥為了安慰我送給我的。
+say	[Pope]\nNow I no longer need it, as long as I have my brother. I am not lonely.	[教皇]\n現在我已經不需要它了，只要有哥哥在，我就不寂寞。
+say	[Pope]\nI will go back to where I belong.	[教皇]\n我要回到屬於我的地方了。
+say	[{*}]\nWell, I'll see you tomorrow.	[{*}]\n那麼，明天見。
+say	[Pope]\nThank you for helping me.	[教皇]\n謝謝你幫助我。
+say	You have too many kind of belongings. Let's try again after reducing the kind of items.	你身上的物品種類太多了。請減少物品種類後再試一次。
+say	Your belongings are too heavy to continue. Let's try again after reducing the weight.	你身上的物品太重，無法繼續。請減輕負重後再試一次。
+say	[Jeum-sun]\nI am still living in the memory. Make more memories...	[點順]\n我還活在回憶裡。多創造一些回憶吧……
+say	[Jeum-sun]\nOh are you level 140 yet? I won't talk to any weak adventurers.	[點順]\n喔，你到140級了嗎？我可不跟弱小的冒險家說話。
+say	[Jeum-sun]\nWhen I was a young girl many years ago there was a man who I had crush on. I didn't know to tell him how I felt...	[點順]\n很多年前，我還是個年輕姑娘的時候，曾經暗戀過一個男人。\n我不知道該怎麼告訴他我的心意……
+say	[Jeum-sun]\nI used to tease his Peco Peco and wanted him to notice that I was interested. This went on and on for a while.	[點順]\n我老是去逗他的大嘴鳥，想讓他注意到我對他有意思。\n就這樣持續了好一陣子。
+say	[Jeum-sun]\nThen we started dating somehow. It's still embarrasing to talk about it.	[點順]\n後來我們不知怎麼就交往了。\n現在說起來還是很難為情呢。
+say	[Jeum-sun]\nAnyway, we got married when we became old enough to marry. He used to say sorry for not being able to afford to buy a ring for me.	[點順]\n總之，等到了適婚年齡我們就結婚了。\n他常說很抱歉買不起戒指給我。
+say	[Jeum-sun]\nIt has been 40 years since we were married and he still says ^0000ff'Darling~ Do you want to have a ring?'^000000.	[點順]\n結婚都40年了，他還是會說^0000ff「老伴～妳想要戒指嗎？」^000000。
+say	[Jeum-sun]\nI told him.. What good is a ring for an old lady?	[點順]\n我就跟他說……老太婆要戒指做什麼？
+say	[Jeum-sun]\nI should have stopped him. I still remember his face early.	[點順]\n我當初應該攔住他的。\n我到現在還記得他那天一早的臉。
+menu	What happened to him?	他後來怎麼了？
+say	[Jeum-sun]\nHe had not came back since he left home to buy a ring.	[點順]\n他出門去買戒指之後，就再也沒有回來了。
+say	^0000ffThe old lady turned her face down with reddened eyes.^000000	^0000ff老太太紅著眼眶，低下了頭。^000000
+menu	Show the ring from the Faceworm's Nest.	拿出在驚駭森靈巢穴找到的戒指。
+say	[Jeum-sun]\nWhat about this ring?	[點順]\n這枚戒指怎麼了？
+say	[Jeum-sun]\nOh... Darling~	[點順]\n喔……老伴～
+say	^0000ffThe lady read an inscription inside the ring and started weeping.\n[Jeum-sun, my darling flower]^000000	^0000ff老太太讀了戒指內側刻的字，開始啜泣。\n【點順，我心愛的花】^000000
+say	^0000ffYou sense a warm energy emanating. Maybe this is the wish of the man who made this ring.^000000	^0000ff你感覺到一股溫暖的力量散發出來。\n這或許是打造這枚戒指的那個男人的心願。^000000
+say	The warm energy has inspired you with strength.	這股溫暖的力量為你帶來了力量。
+say	The lady keeps crying over and over holding a ring. It seems to be no use talking to her right now.	老太太握著戒指哭個不停。現在跟她說什麼似乎都沒用。
+say	Sadly, this woman does not seem to remember the past because of abrupt emotional changes. Let's talk carefully and listen to her story.	很遺憾，這位老太太似乎因為情緒起伏太大，想不起過去的事。\n小心地跟她聊聊，聽聽她的故事吧。
+say	You have too many types of belongings. Let's try again after reducing the types of items.	你身上的物品種類太多了。請減少物品種類後再試一次。
+say	[Sergio]\nFortune or fame is not important. The most important thing is family.	[塞吉歐]\n財富或名聲都不重要。最重要的是家人。
+say	[Sergio]\nAre you at least level 140 yet?	[塞吉歐]\n你至少到140級了嗎？
+say	[Sergio]\nI have a blurry memory of when I used to travel with my father's armed-merchant group.	[塞吉歐]\n我依稀記得，以前曾跟著父親的武裝商團一起旅行。
+say	[Sergio]\nI vaguely remember everyone of the group were scattered after being attacked by a giant snake-like creature.	[塞吉歐]\n我隱約記得，商團遭到一隻像大蛇的巨大生物襲擊，大家都失散了。
+say	[Sergio]\nI had lost my family at that time. I do not clearly remember even their faces.	[塞吉歐]\n那時我失去了家人。連他們的臉我都記不清楚了。
+say	[Sergio]\nNow I've made my own armed-merchant group and got my life back. But the memory of my past keeps haunting me.	[塞吉歐]\n現在我組了自己的武裝商團，也重新找回了生活。\n但過去的記憶始終纏著我不放。
+say	[Sergio]\nI just stopped by this town to possibly find a record of my family and the armed-merchant group but so far I've found nothing.	[塞吉歐]\n我順道來這個城鎮，想看看能不能找到關於家人和商團的紀錄，\n但到現在什麼也沒找到。
+menu	Show him the Old Photo Album	拿出老舊相簿給他看
+say	[Sergio]\nYes! I remembered. This is the one who used to work for my father's armed-merchant group.	[塞吉歐]\n對！我想起來了。這個人以前在我父親的武裝商團工作。
+say	[Sergio]\nOh my... There are other pictures here too...	[塞吉歐]\n天啊……這裡還有其他照片……
+say	^0000ffA smile of lonely satisfaction spreads over the face of Sergio while looking at a photo album.^000000	^0000ff塞吉歐看著相簿，臉上浮現一抹寂寥卻滿足的微笑。^000000
+say	^0000ffA gentle energy surrounds Sergio.^000000	^0000ff一股柔和的力量包圍著塞吉歐。^000000
+say	You are touched by seeing the satisfaction on Sergio's face.	看到塞吉歐滿足的表情，你也深受感動。
+say	Sergio keeps looking at the photo album. Let's leave him alone.	塞吉歐一直盯著相簿看。讓他一個人靜一靜吧。
+say	You can talk to Sergio again when you pick up a new photo album from the Faceworm's Nest.	從驚駭森靈巢穴拿到新的相簿後，可以再來找塞吉歐說話。
+say	[Dol-Seoi]\nWhat can I do for you?	[小明]\n有什麼我能為你做的嗎？
+say	[Dol-Seoi]\nAre you at least level 140 yet?	[小明]\n你至少到140級了嗎？
+say	[Dol-Seoi]\nI used to be a servant to a very wealthy lady. She was always kind to me but she suffered from a severe cough that wouldn't go away unless she took a special pill.	[小明]\n我以前是一位富家夫人的僕人。\n她一直待我很好，但她患有嚴重的咳嗽，不吃一種特別的藥丸就好不了。
+say	[Dol-Seoi]\nI used to get the pill from a group of armed-merchants but I heard that they were attacked by a snake and that's when I couldn't get any more pills.	[小明]\n我以前都是向一支武裝商團買那種藥丸，\n但聽說他們遭到大蛇襲擊，從那之後我就再也買不到了。
+say	[Dol-Seoi]\nI searched everywhere but no one could get that pill for me so eventually my lady passed away. If it wasn't for that slithering...	[小明]\n我到處尋找，卻沒人能幫我弄到那種藥丸，最後夫人就過世了。\n要不是那條爬來爬去的……
+menu	Do you want to revenge?	你想報仇嗎？
+say	[Dol-Seoi]\nWell...	[小明]\n這個嘛……
+say	[Dol-Seoi]\nYes... But, I have nothing to do with that snake. I am just a worthless servant who once served for my lady.	[小明]\n是的……可是我跟那條蛇扯不上關係。\n我只是個曾經服侍夫人的卑微僕人。
+say	^0000ffYou catch a glimpse of complicated rage and sorrow in his eyes.^000000	^0000ff你從他眼中瞥見了複雜的憤怒與悲傷。^000000
+menu	Show him the Old Pill.	拿出過期藥丸給他看。
+say	[Dol-Seoi]\nWait! Where did you get this?	[小明]\n等等！你是從哪裡拿到這個的？
+menu	I killed a snake...	我殺了一條蛇……
+say	[Dol-Seoi]\nThis pill... My lady, if I had this pill...	[小明]\n這藥丸……夫人，要是我當時有這藥丸……
+say	^0000ffHe begins to weep like a wounded Muka. She must have meant a lot to him...^000000	^0000ff他像受了傷的摩卡一樣哭了起來。\n那位夫人對他來說一定意義非凡……^000000
+say	^0000ffI feel gentle energy around Dol-Seoi.^000000	^0000ff我感覺到小明周圍有一股柔和的力量。^000000
+say	Dol-Seoi is standing absent-mindedly clutching the Old Pill. Let's leave him alone now.	小明緊握著過期藥丸，失神地站著。現在讓他一個人靜一靜吧。
+say	You can talk to Dol-Seoi again if you get another Old Pill from the Faceworm's Nest.	如果你從驚駭森靈巢穴再拿到過期藥丸，可以再來找小明說話。
+say	[Keaton]\n...	[基頓]\n……
+say	[Keaton]\nUnless you're level 140, I won't have a real conversation with you.	[基頓]\n除非你到140級，否則我不會跟你好好說話。
+say	^0000ffIt looks like a dead soul but you don't feel maliciousness from it. His thoughts have been delivered piece by piece so it isn't easy to understand.^000000	^0000ff看起來是個亡魂，但你感覺不到他的惡意。\n他的想法斷斷續續地傳來，不太容易理解。^000000
+say	^999999[Keaton]\nKeaton... Not good at speaking.^000000	^999999[基頓]\n基頓……不會說話。^000000
+say	^999999[Keaton]\nKeaton has died long time ago. Keaton is not bad.^000000	^999999[基頓]\n基頓很久以前死了。基頓不是壞人。^000000
+say	^999999[Keaton]\nKeaton... Need bracelet, that is important. Keaton's friend gave the bracelet.^000000	^999999[基頓]\n基頓……需要手環，很重要。基頓的朋友送的手環。^000000
+say	^999999[Keaton]\nKeaton, will go after a snake to find a bracelet. The bad snake killed keaton.^000000	^999999[基頓]\n基頓，去追蛇找手環。壞蛇殺了基頓。^000000
+menu	Show him the Rusty Bracelet.	拿出生鏽手環給他看。
+say	^999999[Keaton]\nIt is the bracelet of Keaton!!^000000	^999999[基頓]\n是基頓的手環！！^000000
+say	^999999[Keaton]\nKeaton...glad. Defeat bad snake!!^000000	^999999[基頓]\n基頓……高興。打倒壞蛇！！^000000
+say	^0000ffKeaton seems to shine brighter.^000000	^0000ff基頓似乎變得更加明亮了。^000000
+say	Keaton's soul seems to be smiling. Best to give him whatever peace he can have for now.	基頓的靈魂似乎在微笑。現在就盡量讓他得到安寧吧。
+say	Keaton is very sad maybe it is because the bracelet was broken. Bring him any other Rusty Bracelets found in the Faceworm's Nest.	基頓非常難過，或許是因為手環壞了。\n把在驚駭森靈巢穴找到的其他生鏽手環帶來給他吧。
+say	There's no sign because no one updates the record.	因為沒有人更新紀錄，所以這裡什麼也沒寫。
+say	-- Faceworm's Nest Records --\nBest time belongs to adventurer ^ff0044{*}^000000{*}.\nCurrent record time is ^0000ff{*}^000000.	-- 驚駭森靈巢穴紀錄 --\n最佳時間屬於冒險家^ff0044{*}^000000{*}。\n目前紀錄時間為^0000ff{*}^000000。
+say	[Magic Scholar]\nYou are not qualified enough to enter here. How about visiting other places until you become level 140.	[魔法學者]\n你的資格還不足以進入這裡。\n在達到140級之前，不如先去別的地方看看吧。
+say	[Magic Scholar]\nYou don't have a party? Please come back again after creating a party even if you've come alone.	[魔法學者]\n你沒有隊伍嗎？就算是一個人來，也請先建立隊伍再來。
+say	[Magic Scholar]\nWhat can I do for you?	[魔法學者]\n有什麼我能為你做的嗎？
+menu	Reserve Faceworm's Nest	預約驚駭森靈巢穴
+menu	Stop Talking.	不說了。
+say	[Magic Scholar]\nOops, my hands are slip off. It is required to activate the craks again.	[魔法學者]\n哎呀，我的手滑了。需要重新啟動裂縫。
+say	[Magic Scholar]\nThe spaces are under control.\nPlease wait for a minute.	[魔法學者]\n空間正在控制中。\n請稍等一下。
+say	[Magic Scholar]\nOkay, I got it. Please come back again if you change your mind.	[魔法學者]\n好的，我知道了。如果改變心意，請再來找我。
+say	[Magic Scholar]\nI am researching the dimensional cracks in space here.	[魔法學者]\n我正在研究這裡的次元空間裂縫。
+say	[Magic Scholar]\nMy research is to stabilize the space here with magic to utilize it for dimensional travel.	[魔法學者]\n我的研究是用魔法穩定這裡的空間，以便用於次元旅行。
+say	[Magic Scholar]\nThis particular crack in space goes to a memory of the past. Many adventurers have been in there but no one will tell me what is in there...	[魔法學者]\n這道空間裂縫通往過去的記憶。\n很多冒險家進去過，卻沒有人肯告訴我裡面有什麼……
+say	[Magic Scholar]\nAnd there's this strange sign here that records names and times on it which I can only assume belongs to those adventurers.	[魔法學者]\n而且這裡有個奇怪的告示牌，上面記錄著名字和時間，\n我只能猜想那是那些冒險家的。
+say	[Magic Scholar]\nAnyways, I can activate the passage for you if you're a party leader.	[魔法學者]\n總之，如果你是隊長，我可以幫你啟動通道。
+say	[Magic Scholar]\nThe crack in time is not safe enough to pass back and forth. Please come back again if the after effect timer has passed.	[魔法學者]\n時間的裂縫還不夠安全，無法來回通過。\n請等後遺症的計時結束後再來。
+say	[Interdimensional Device]\nYour power level is not high enough to travel the space. Please come back again when you reach at least level 140.	[次元移動機]\n你的力量還不足以進行空間移動。\n請至少達到140級後再來。
+say	[Interdimensional Device]\nNo party? Please come back again after creating a party even if you've come alone.	[次元移動機]\n沒有隊伍？就算是一個人來，也請先建立隊伍再來。
+say	[Interdimensional Device]\nAn unknown error has occurred.	[次元移動機]\n發生了未知的錯誤。
+say	[Interdimensional Device]\nThe passage for space travel is not activated yet.	[次元移動機]\n空間移動的通道尚未啟動。
+say	[Interdimensional Device]\nYou are not allowed to access the device.	[次元移動機]\n你沒有使用這台裝置的權限。
+say	[Interdimensional Device]\nTraces of recent space travel have been detected. Access is denied.	[次元移動機]\n偵測到最近的空間移動痕跡。拒絕進入。
+say	[Chaos]\nI do not know what this is about, but I'm talking to your leader so please wait for a while ok?	[凱斯]\n我不知道這是怎麼回事，但我正在跟你們的隊長說話，\n請稍等一下好嗎？
+say	[Chaos]\nReally? I didn't know that a bounty hunter was coming here.	[凱斯]\n真的嗎？我不知道有賞金獵人要來這裡。
+menu	Wait! It's a misunderstanding.	等等！這是誤會。
+say	[{*}]\nNo! I think you're mistaken! We are not bounty hunters...	[{*}]\n不！我想你誤會了！我們不是賞金獵人……
+say	[Chaos]\nNo, No need to make an excuse... The faceworm belongs to nobody.	[凱斯]\n不，不需要找藉口……驚駭森靈又不屬於任何人。
+menu	Faceworm?	驚駭森靈？
+say	[{*}]\nFaceworm? I've never heard about it.	[{*}]\n驚駭森靈？我從來沒聽說過。
+say	[Iris]\nSorry~ I enjoy a gentle breeze so talk to me next time.	[伊莉絲]\n抱歉～我正在享受微風，下次再跟我說話吧。
+say	[Chaos]\nWow, you're fast enough to follow me.	[凱斯]\n哇，你的速度還真快，跟得上我。
+menu	The big one, just right before...	剛才那個大傢伙……
+say	[{*}]\nThe big one just right before we saw is a boss here?	[{*}]\n我們剛才看到的那個大傢伙，是這裡的頭目嗎？
+say	[Chaos]\nNo~~ It can't be the faceworm queen.	[凱斯]\n不～～那不可能是驚駭森靈皇后。
+say	[Iris]\nChaos is a good friend even though he's only able to use Magnum Break...	[伊莉絲]\n卡歐斯雖然只會用怒爆，但他是個好朋友……
+say	[Chaos]\nYou're pretty good! But you have to be careful from now on. This narrow canyon seems to be full of dangers.	[凱斯]\n你還挺厲害的！不過接下來要小心。\n這條狹窄的峽谷似乎充滿了危險。
+say	[Iris]\nThis canyon. I am not feeling good here. I don't want to stay anymore.	[伊莉絲]\n這座峽谷讓我很不舒服。我不想再待下去了。
+say	[Chaos]\nHew. This puddle is weird.	[凱斯]\n呼。這個水窪好奇怪。
+say	[Iris]\nSomething seems fishy around here. It's dangerous.	[伊莉絲]\n這附近好像有點不對勁。很危險。
+say	[Chaos]\nHmm.. You are pretty good, I am impressed.	[凱斯]\n嗯……你還挺厲害的，我很佩服。
+say	[Iris]\nThat was dangerous. Hehehe...	[伊莉絲]\n剛才好危險。嘿嘿嘿……
+say	[Dimensional Device]\nYour time is finished here. You may look arround or go leave. What do you want to do?	[次元移動機]\n你在這裡的時間結束了。\n你可以四處看看，或是離開。你想怎麼做？
+menu	Stop	停止
+menu	Return to Dimensional Gap	返回次元裂縫
+say	[Time Manager]\nWhat time would you like to return?	[時間管理者]\n你想回到哪個時間點？
+menu	1st Stage Start	第1階段開始
+menu	2nd Stage Start	第2階段開始
+menu	3rd Stage Start	第3階段開始
+menu	4th Stage Start	第4階段開始
+menu	Boss Start	頭目戰開始
+menu	Treasures	寶物
+say	{*} people.	{*}人。
+say	[Boss Manager]\nWhat time would you like to return?	[頭目管理者]\n你想回到哪個時間點？
+menu	1st Boss	第1隻頭目
+menu	2nd Boss	第2隻頭目
+menu	3rd Boss	第3隻頭目
+menu	4th Boss	第4隻頭目
+menu	Final Boss	最終頭目
+say	[Marry Jay]\nYour base level is too low, come back when you hit level 130.	[瑪利亞久]\n你的基本等級太低了，到130級再來吧。
+say	^ff0000If you do any monster processing, such as monster taming within the dungeon, it won't count towards your progress. Please take note.^000000	^ff0000如果你在副本裡對魔物進行任何處置，例如馴服魔物，都不會計入你的進度。請特別注意。^000000
+say	[Marry Jay]\nOh, a curious onlooker? I'm Marry Jay, the person in charge of Fridays among the days of the week.	[瑪利亞久]\n喔，是好奇來看看的人嗎？\n我是瑪利亞久，一週之中負責星期五的人。
+menu	When is the opening time?	開放時間是什麼時候？
+say	[Marry Jay]\nThe dungeon will be open during:\n^0000FFFriday 00:00 ~ Friday 23:59^000000	[瑪利亞久]\n副本開放時間為：\n^0000FF星期五 00:00 ～ 星期五 23:59^000000
+say	[Marry Jay]\nI hope to see you when Friday arrives~	[瑪利亞久]\n希望星期五到了能見到你～
+say	[Marry Jay]\nSorry, but the entry period to the {*} has expired.\nTake a rest while waiting for the dungeon to be available again.	[瑪利亞久]\n抱歉，{*}的進入時間已經過了。\n等副本再次開放之前，先休息一下吧。
+say	[Marry Jay]\nThe cooldown has expired.\nYou may re-enter the Memorial Dungeon.	[瑪利亞久]\n冷卻時間已經結束。\n你可以再次進入記憶副本了。
+say	[Marry Jay]\nYou came just in time.\nThe memorial dungeon is just ready to be opened.\nWould you like to enter now?	[瑪利亞久]\n你來得正好。\n記憶副本剛好準備開啟。\n要現在進去嗎？
+menu	Enter Friday Memorial	進入星期五記憶副本
+say	[Marry Jay]\nThe Memorial Dungeon has been created.\nYou may now enter.	[瑪利亞久]\n記憶副本已經建立。\n現在可以進入了。
+say	Only party members can enter this Memorial dungeon.	只有隊伍成員可以進入這個記憶副本。
+say	There is no Memorial Dungeon registered.	沒有已登記的記憶副本。
+say	The Friday Memorial Dungeon does not exist.\nYour party leader has not yet created the Memorial dungeon.	星期五記憶副本不存在。\n你的隊長尚未建立記憶副本。
+say	[Marry Jay]\nOff you go!	[瑪利亞久]\n出發吧！
+say	[Marry Jay]\nYou have not prepared?\nCan't really help it I guess	[瑪利亞久]\n你還沒準備好？\n那也沒辦法囉。
+say	[Marry Jay]\nBefore we start setting up the environment here, we'll give you the chance to choose an appropriate difficulty level.\nI could make my own choice, but each person handles it differently based on their abilities.	[瑪利亞久]\n在我們開始設定這裡的環境之前，先讓你選擇合適的難度。\n我是可以自己決定，但每個人依能力不同，應付的方式也不一樣。
+menu	LV130 ~ 199	LV130 ～ 199
+menu	LV200 +	LV200 以上
+say	[Marry Jay]\nYou can't choose this difficulty, because your base level is below 200.	[瑪利亞久]\n你的基本等級不到200，不能選擇這個難度。
+say	[Marry Jay]\nYour base level is too low to select this, you need to be level {*} or above.	[瑪利亞久]\n你的基本等級太低，無法選擇這個難度，\n需要達到{*}級以上。
+say	It is a stranger's corpse.\nPerhaps he died while wandering in this place on the search for treasure.	這是一具陌生人的屍體。\n或許他是在這裡尋找寶物時死去的。
+menu	Calm down	冷靜下來
+menu	Investigate the body	調查屍體
+say	You respect the dead and decided to leave the body alone.	你尊重死者，決定不去動那具屍體。
+say	Looking at a hastily scribbled note in his pocket, perhaps the adventurer's name was Walter.	看了他口袋裡一張潦草的字條，這名冒險家似乎叫做沃特。
+say	[Adventurer's Log]\nMy name is Walter. For the adventurers who will visit this place in the future, I'm leaving this so that you don't make the same mistake again.	[冒險家日誌]\n我的名字是沃特。\n為了將來會來到這裡的冒險家，我留下這份紀錄，希望你們不要重蹈覆轍。
+say	[Adventurer's Log]\nOn the first day, I curiously put my hand on the slab of a strange Sculpture nearby.\n...and I awokened something that I should not have.	[冒險家日誌]\n第一天，我好奇地把手放在附近一座奇怪雕像的石板上。\n……然後我喚醒了不該喚醒的東西。
+say	[Adventurer's Log]\nRight now the revived ancient king is wandering in front of me.\nPerhaps he has no memories of his previous life.\nOne thing is certain, he will kill me.	[冒險家日誌]\n現在，那位復活的古代國王正在我面前徘徊。\n或許他已經沒有前世的記憶了。\n但有一件事是確定的：他會殺了我。
+say	[Adventurer's Log]\nTo the adventurers who will visit this place in the future, I hope you do not make the same mistake as me.\nIf you do see a suspicious slab, do not show any interest and pass by it.	[冒險家日誌]\n給將來會來到這裡的冒險家：希望你們不要犯下跟我一樣的錯。\n如果看到可疑的石板，不要產生任何興趣，直接走過去。
+say	[Adventurer's Log]\nAgain, never touch the slab. Whatever temptation you may have.	[冒險家日誌]\n再說一次，絕對不要碰那塊石板。\n無論你受到多大的誘惑。
+say	Several craft stones fall from his body. They were probably collected while exploring this place.	他的身上掉出了幾顆工藝石。\n大概是他在探索這裡時收集的。
+say	It is a strange sculpture with a lot of dust piled up. I don't see anything suspicious.	這是一座積滿灰塵的奇怪雕像。\n看不出有什麼可疑的地方。
+say	Craft Stones have been melted by a powerful force into the sockets.\nSeems like the sockets can't be used for a while.	工藝石被一股強大的力量熔進了凹槽裡。\n這些凹槽似乎暫時無法使用。
+say	At some point, the accumulated dust scatters, and 10 hollow holes are visible on the slab under the sculpture.	不知何時，積聚的灰塵散開了，\n雕像下方的石板上露出了10個空洞。
+say	Each of the 10 hollow sockets seem to perfectly fit a craft stone.	這10個空洞，每一個似乎都剛好能放進一顆工藝石。
+menu	Try inserting craft stones	試著放入工藝石
+say	When you insert a craft stone into a hole, it emits a bright light and melts.	把工藝石放進洞裡，它發出耀眼的光芒並熔化了。
+say	Something seems to have changed in the air around me.	周圍的空氣似乎起了某種變化。
+say	But nothing else happened.	但除此之外什麼也沒發生。
+say	You have too many kinds of objects. Clear your inventory.	你身上的物品種類太多了。請整理物品欄。
+say	Can't continue because you have too many heavy objects. Reduce your total weight by clearing your inventory.	你身上的物品太重，無法繼續。請整理物品欄以減輕總負重。
+say	[Amateur Collector]\nIf you bring me a {*}, I can enchant a wonderful effect on your accessory!	[菜鳥收藏家]\n如果你帶{*}來給我，我可以幫你的飾品附加很棒的效果！
+menu	What can you do with the Crafting Stone?	工藝石可以用來做什麼？
+menu	Accessory Enchantment	飾品附魔
+menu	Reset Enchant	重置附魔
+say	[Amateur Collector]\nI trade expensive stones from the dungeon in exchange for my craftsmanship. I'm still a beginner, but my skills are passable.\nPlease take care of me.	[菜鳥收藏家]\n我用我的手藝，換取副本裡的昂貴石頭。\n我雖然還是新手，但技術還過得去。\n請多多指教。
+menu	I've heard this before.	這我聽過了。
+menu	I'm listening.	我在聽。
+say	[Amateur Collector]\nIs that so?	[菜鳥收藏家]\n是嗎？
+say	[Amateur Collector]\nBy using the Craft Stone, I can enchant one of your accessories with abilities.	[菜鳥收藏家]\n使用工藝石，我可以為你的一件飾品附加能力。
+say	[Amateur Collector]\nI need 10 x {*} and 100,000 Zeny.\nThere is no failure in the enchantment process.	[菜鳥收藏家]\n我需要10個{*}和100,000 Zeny。\n附魔過程不會失敗。
+say	[Amateur Collector]\nHowever ^0000FFif the accessory has a random option, the random option will be removed after enchantment.^000000	[菜鳥收藏家]\n不過，^0000FF如果飾品有隨機選項，附魔後隨機選項會被移除。^000000
+menu	Anything else?	還有別的嗎？
+say	[Amateur Collector]\nCards slotted to the accessory will remain after the enchantement.	[菜鳥收藏家]\n附魔後，飾品上鑲嵌的卡片會保留下來。
+say	[Amateur Collector]\nA reset is possible, but I can't say that I'm experienced.\nMy success rate is:\nRoyal Ring: 80%\nOther Accessory: 20%	[菜鳥收藏家]\n重置是可以的，但我不敢說自己很有經驗。\n我的成功率是：\n皇家戒指：80%\n其他飾品：20%
+say	[Amateur Collector]\n^0000FFIf the accessory has a random option, the random option will be removed after initialization.^000000	[菜鳥收藏家]\n^0000FF如果飾品有隨機選項，重置後隨機選項會被移除。^000000
+say	[Amateur Collector]\nPlease equip your accessory.	[菜鳥收藏家]\n請先裝備你的飾品。
+say	[Amateur Collector]\nI cannot {*} this {*} accessory.	[菜鳥收藏家]\n我沒辦法{*}這件{*}飾品。
+say	[Amateur Collector]\nThe {*} already has maximum enchantment.\nI cannot work on this any further.	[菜鳥收藏家]\n{*}的附魔已經到上限了。\n我沒辦法再處理了。
+say	[Amateur Collector]\nPlease select an enchantment type~	[菜鳥收藏家]\n請選擇附魔種類～
+menu	Physical	物理
+menu	Magical	魔法
+menu	Ranged	遠距離
+say	[Amateur Collector]\nAre you sure to enhance the {*}?\n^0000FFThere is a no chance of failure^000000.	[菜鳥收藏家]\n確定要強化{*}嗎？\n^0000FF不會失敗^000000。
+menu	Yes, please proceed	好，請開始
+say	[Amateur Collector]\nPlease bring me 10 x {*}.	[菜鳥收藏家]\n請帶10個{*}來給我。
+say	[Amateur Collector]\nI need 100,000 zeny!	[菜鳥收藏家]\n我需要100,000 Zeny！
+say	[Amateur Collector]\nThe {*} has been enchanted!!	[菜鳥收藏家]\n{*}附魔完成了！！
+say	[Amateur Collector]\nThe {*} already has an enchant.\nI cannot work on this any further.	[菜鳥收藏家]\n{*}已經有附魔了。\n我沒辦法再處理了。
+say	[Amateur Collector]\nAre you sure you want to enhance the {*}?\n^0000FFThere is a no chance of failure^000000.	[菜鳥收藏家]\n你確定要強化{*}嗎？\n^0000FF不會失敗^000000。
+say	[Amateur Collector]\nThe {*} has been enchanted with {*}.	[菜鳥收藏家]\n{*}已經附加了{*}。
+say	[Amateur Collector]\nThe {*} is not at its maximum enchantment.\nI cannot reset this accessory.	[菜鳥收藏家]\n{*}的附魔還沒到上限。\n我沒辦法重置這件飾品。
+say	[Amateur Collector]\nAll enchanted effects will be removed from the {*}?\n^FF0000There is a {*}% chance of success. The accessory will be destroyed if the reset fails!^000000	[菜鳥收藏家]\n要移除{*}上的所有附魔效果嗎？\n^FF0000成功機率為{*}%。重置失敗的話，飾品會損毀！^000000
+menu	I'll be back later	我晚點再來
+menu	Please proceed	請開始
+say	[Amateur Collector]\nPlease bring me 10 x {*}	[菜鳥收藏家]\n請帶10個{*}來給我
+say	[Amateur Collector]\nDarn it...\nI have failed and the accessory has been destroyed. I'm so sorry.	[菜鳥收藏家]\n可惡……\n我失敗了，飾品已經損毀。真的很抱歉。
+say	[Amateur Collector]\nI have succeeded.\nThe {*} has been initialized.	[菜鳥收藏家]\n成功了。\n{*}已經重置。
+say	[Unpleasant Royal Guard]\nAlthough I need help with a task, you are not strong enough to assist me, noob~!	[黃土皇家禁衛軍]\n我雖然需要人幫忙，但你太弱了，幫不上我的忙，菜鳥～！
+say	[Unpleasant Royal Guard]\nCome back later when you have done some training and are at least level 120!	[黃土皇家禁衛軍]\n等你修練一番、至少到120級再來吧！
+say	[Unpleasant Royal Guard]\nI can only open the secret passage for party leaders. Please have your party leader talk to me.	[黃土皇家禁衛軍]\n我只能替隊長開啟密道。請讓你們的隊長來跟我說話。
+say	[Unpleasant Royal Guard]\nHave you found the princess yet?! Is she safe?	[黃土皇家禁衛軍]\n你找到公主了嗎？！她平安嗎？
+say	[Unpleasant Royal Guard]\nThe monsters around the secret passage have disappeared. Now is our chance to save the princess!	[黃土皇家禁衛軍]\n密道周圍的魔物消失了。\n現在正是救出公主的好機會！
+say	[Unpleasant Royal Guard]\nI need help, even from the likes of you.	[黃土皇家禁衛軍]\n我需要幫忙，就算是你這種人也好。
+say	[Unpleasant Royal Guard]\nIn the middle of battle the princess disappeared while I was guarding the palace.	[黃土皇家禁衛軍]\n戰鬥中，我在守衛王宮時，公主不見了。
+say	[Unpleasant Royal Guard]\nYou run ahead and I will catch up. We must save her.	[黃土皇家禁衛軍]\n你先跑過去，我隨後就到。我們一定要救出她。
+menu	I will help.	我來幫忙。
+menu	This is not a good time.	現在不是時候。
+say	[Unpleasant Royal Guard]\nEven now all the royal guards are fighting and dying from the monsters.	[黃土皇家禁衛軍]\n即使是現在，所有的皇家禁衛軍都在與魔物奮戰，一個個倒下。
+say	[Unpleasant Royal Guard]\nWe must, no matter how much fear grips our hearts, save the princess!	[黃土皇家禁衛軍]\n無論內心有多恐懼，我們都必須救出公主！
+say	[Unpleasant Royal Guard]\nThank you..\nI will open the secret passage to the ^0000ffGhost Palace^000000.\nPlease be ready!	[黃土皇家禁衛軍]\n謝謝你……\n我會打開通往^0000ff幽靈皇宮^000000的密道。\n請做好準備！
+say	[Unpleasant Royal Guard]\nAlthought I need help with a task, you are not strong enough to assist me, noob~!	[黃土皇家禁衛軍]\n我雖然需要人幫忙，但你太弱了，幫不上我的忙，菜鳥～！
+say	[Unpleasant Royal Guard]\nI can see the secret passage into the palace. Are you ready to save the princess?!	[黃土皇家禁衛軍]\n我看得到通往王宮的密道了。\n準備好去救公主了嗎？！
+say	[Unpleasant Royal Guard]\nThe monsters that attacked the palace are wandering around the secret entrance. It would be very bad if they spotted us... Please wait.	[黃土皇家禁衛軍]\n襲擊王宮的魔物還在秘密入口附近徘徊。\n要是被牠們發現就糟了……請稍等。
+say	When the time limit for the entrance is up\nlet's try to re-enter.	等入口的時間限制結束後，\n再試著重新進入吧。
+say	^0000ffThe time limit for entering to the Curse of the Swordsman is finished. Please try to talk to the Unpleasent Royal Guard again..^000000	^0000ff進入劍士詛咒的時間限制已經結束。\n請再去和黃土皇家禁衛軍說話。^000000
+say	^ff0000Inside the devices you see a dark hole. If you wish to enter you must to talk to the Unpleasent Royal Guard first.^000000	^ff0000你看到裝置裡有一個黑洞。\n如果想進去，必須先和黃土皇家禁衛軍說話。^000000
+say	Only registered members can enter the {*} instance.	只有已登記的成員才能進入{*}副本。
+say	[King]\nYou are hereby appointed as the personal guard to Princess Tiara. I trust your loyalty above all else.	[國王]\n朕在此任命你為緹亞拉公主的貼身護衛。\n朕最信任的就是你的忠誠。
+say	[Lurid Royal Guard]\nI will protect the princess with my life.	[陰森的皇家禁衛軍]\n我會以性命守護公主。
+say	[King]\nThe marriage arrangements are going as planned. The prince is here to meet with the princess.	[國王]\n婚事正依計畫進行。王子已經來到這裡要與公主見面。
+say	[Lurid Royal Guard]\n...Yes, Your Majesty.	[陰森的皇家禁衛軍]\n……是，陛下。
+say	[King]\nMy gods, there are monsters in the castle! Get rid of them now!	[國王]\n天啊，城堡裡有魔物！立刻把牠們除掉！
+say	[Lurid Royal Guard]\nYour Highness, the King has invited a prince from a neighboring country to be your betrothed. Be ready to meet him...	[陰森的皇家禁衛軍]\n殿下，國王邀請了鄰國的王子來當您的未婚夫。\n請準備與他見面……
+say	[Princess Tiara]\nIf...If a marriage is arranged what should I do?	[緹亞拉公主]\n如果……如果婚事定下來了，我該怎麼辦？
+say	[Lurid Royal Guard]\nThe only thing I can do is protect you from physical harm.	[陰森的皇家禁衛軍]\n我唯一能做的，就是保護您不受傷害。
+say	[Princess Tiara]\nThen, what can I do?	[緹亞拉公主]\n那麼，我能做什麼呢？
+say	[Lurid Royal Guard]\nYou must decide that for yourself Your Highness...	[陰森的皇家禁衛軍]\n那必須由殿下您自己決定……
+say	[Princess Tiara]\nWould it be easier for you if I were married and sent off to another country?	[緹亞拉公主]\n如果我嫁到別的國家去，你會不會比較輕鬆？
+say	[Lurid Royal Guard]\nI will always stand by you and protect you forever.	[陰森的皇家禁衛軍]\n我會永遠陪在您身邊，永遠守護您。
+say	[Princess Tiara]\nMonsters have gotten inside the castle? Please, protect me!	[緹亞拉公主]\n魔物闖進城堡裡了？拜託，保護我！
+say	[Lurid Royal Guard]\nStay behind me. Let's go!	[陰森的皇家禁衛軍]\n請待在我身後。走吧！
+say	[King]\nIt was you who brought the monsters here! You want to get rid of me and have the princess for yourself?	[國王]\n是你把魔物引來的！\n你想除掉朕，把公主據為己有嗎？
+say	[Lurid Royal Guard]\nIt is a trap Your Majesty! You must trust me!	[陰森的皇家禁衛軍]\n這是陷阱，陛下！請相信我！
+say	[King]\nShut up! You've betrayed me! I trusted you... you must pay for your disgrace.	[國王]\n住口！你背叛了朕！朕那麼信任你……\n你必須為你的恥辱付出代價。
+say	[King]\nYou will suffer for the rest of your life.	[國王]\n你將痛苦一輩子。
+say	[Lurid Royal Guard]\nWhere is Princess Tiara?	[陰森的皇家禁衛軍]\n緹亞拉公主在哪裡？
+say	[Visiting Prince]\nYou are too late... but you brought what I was looking for. Thanks for your help.	[來訪的王子]\n你來得太遲了……\n不過你帶來了我一直在找的東西。謝謝你的幫忙。
+say	[Visiting Prince]\nCursed Magic Sword Tartanos! Are you ready to have a new master?	[來訪的王子]\n被詛咒的魔劍塔爾塔諾斯！\n你準備好迎接新的主人了嗎？
+say	[Magic Sword Tartanos]\nHow dare you!	[魔劍塔爾塔諾斯]\n好大的膽子！
+say	[Visiting Prince]\naah, aah !!!	[來訪的王子]\n啊、啊啊！！！
+say	[Princess Tiara]\nYou kept your promise.	[緹亞拉公主]\n你遵守了約定。
+say	[Lurid Royal Guard]\nprincess!	[陰森的皇家禁衛軍]\n公主！
+say	[Princess Tiara]\nThank you... now I can rest beside you...	[緹亞拉公主]\n謝謝你……現在我可以在你身邊安息了……
+say	[Lurid Royal Guard]\nNo..No!!!!!	[陰森的皇家禁衛軍]\n不……不！！！！！
+say	[The voice of Princess Tiara]\nI want to be with you forever in peace...forever...	[緹亞拉公主的聲音]\n我想和你永遠在一起，平平靜靜地……永遠……
+say	[Lurid Royal Guard]\nno.....Ahh ahh ahh!!!!~!	[陰森的皇家禁衛軍]\n不……啊啊啊啊！！！！～！
+say	[The voice of Princess Tiara]\nI love you...	[緹亞拉公主的聲音]\n我愛你……
+say	[Lurid Royal Guard]\nAre you satisfied..? Magic Sword Tartanos?	[陰森的皇家禁衛軍]\n你滿意了嗎……？魔劍塔爾塔諾斯？
+say	[Magic Sword Tartanos]\nI need more blood..Sakray, offer me his blood.	[魔劍塔爾塔諾斯]\n我需要更多的血……\n薩克雷，把他的血獻給我。
+say	[Sakray]\nOkay, that is good. A traveller. Did you see?	[薩克雷]\n好了，這樣就好。旅人。你看到了嗎？
+say	[{*}]\nSakray, what do you want? Sympathy? Or is it a trap?	[{*}]\n薩克雷，你想要什麼？同情？還是說這是陷阱？
+say	[Sakray]\nNo... I do not need to make any effort to catch a novice.	[薩克雷]\n不……要抓一個菜鳥，我根本不需要費什麼力氣。
+say	[{*}]\nIf so... then why...?	[{*}]\n如果是這樣……那為什麼……？
+say	[Sakray]\nI wanted to get rid of a piece of humanity inside of me through you.	[薩克雷]\n我想透過你，除掉我內心殘存的一絲人性。
+say	[Sakray]\nI am quite satisfied with the result.	[薩克雷]\n我對這個結果相當滿意。
+say	[Magic Sword Tartanos]\nSakray, offer the blood to me now!	[魔劍塔爾塔諾斯]\n薩克雷，現在就把血獻給我！
+say	[Sakray]\nIf you were me, what would you do?	[薩克雷]\n如果你是我，你會怎麼做？
+say	[Sakray]\nCan you set yourself free from this curse?	[薩克雷]\n你能讓自己從這個詛咒中解脫嗎？
+say	[Sakray]\nHeh heh... I will keep watching you until the day comes when you are old enough.	[薩克雷]\n嘿嘿……在你成熟之前，我會一直看著你。
+say	[Sakray]\nI am willing to hunt you later for Tartanos.	[薩克雷]\n日後，我很樂意為了塔爾塔諾斯來獵殺你。
+say	[Sakray]\nFarewell then.	[薩克雷]\n那麼，再會了。
+say	[King]\nHey there, are you alive?\nI did not expect to meet someone who is still alive.	[國王]\n喂，你還活著嗎？\n沒想到還會遇到活著的人。
+say	[King]\nDo you possibly have the ^006400{*}^000000?\nCan you give it to me?\nThe memories of the faithful royal guard\nand the memories of everyone he loved\nare contained inside of these shards.	[國王]\n你身上是不是有^006400{*}^000000？\n可以給我嗎？\n那位忠誠的皇家禁衛軍的記憶，\n還有他所愛之人的記憶，\n都封存在這些碎片之中。
+say	[King]\nWill you give the ^006400{*}^000000 to me?\nThe guilt is eating my soul.\nMy soul is trapped inside the Ghost Palace.	[國王]\n你願意把^006400{*}^000000給我嗎？\n罪惡感正啃噬著我的靈魂。\n我的靈魂被困在幽靈皇宮裡。
+say	[King]\nI am collecting Sakray's abandoned memories from these shards.	[國王]\n我正從這些碎片中，收集薩克雷拋棄的記憶。
+say	[King]\nIf you give any ^006400{*}^000000s to me, I can make equipment for you.	[國王]\n如果你把^006400{*}^000000給我，我可以為你打造裝備。
+say	[King]\nThe cursed knight...\nPlease help me save the soul of Sakray.	[國王]\n被詛咒的騎士……\n請幫助我拯救薩克雷的靈魂。
+menu	Thanos Sword	塔諾斯寶劍
+menu	Thanos Broadsword	塔諾斯大刀
+menu	Thanos Spear	塔諾斯長矛
+menu	Thanos Two-Handed Spear	塔諾斯雙手槍
+menu	Thanos Staff	塔諾斯魔杖
+menu	Thanos Two-handed Staff	塔諾斯雙手杖
+menu	Thanos Bow	塔諾斯戰弓
+menu	Thanos Dagger	塔諾斯短劍
+menu	Thanos Katar	塔諾斯拳刃
+menu	Thanos Knuckle	塔諾斯拳套
+menu	Thanos Hammer	塔諾斯鐵鎚
+menu	Thanos Axe	塔諾斯戰斧
+menu	Thanos Violin	塔諾斯小提琴
+menu	Thanos Whip	塔諾斯鞭刃
+menu	Gray Shield	黃土盾牌
+menu	Gray Armor	黃土鎧甲
+menu	Gray Robe	黃土長袍
+menu	Gray Cloak	黃土斗篷
+menu	Gray Shoes	黃土戰靴
+menu	Gray Helmet	黃土頭盔
+say	[King]\nSomeday, Sakray will\nget out of this curse for sure.\nI believe\n^006400{*}^000000s are the only method\nto save him....	[國王]\n總有一天，薩克雷\n一定能擺脫這個詛咒。\n我相信\n^006400{*}^000000是拯救他\n唯一的方法……
+say	[King]\nTo make a ^FF0000{*}^000000\nI need {*} ^006400{*}^000000.	[國王]\n要打造^FF0000{*}^000000，\n需要{*}個^006400{*}^000000。
+menu	Hand over	交出去
+say	[King]\nSomeday, Sakray will\nget out of this curse for sure.	[國王]\n總有一天，薩克雷\n一定能擺脫這個詛咒。
+say	[King]\nYou do not have enough ^006400{*}^000000\nto make a ^FF0000{*}^000000.\nI need {*} ^006400{*}^000000.	[國王]\n你的^006400{*}^000000不夠，\n無法打造^FF0000{*}^000000。\n需要{*}個^006400{*}^000000。
+say	[King]\nI will make a ^FF0000{*}^000000\nwith {*} ^006400{*}^000000.	[國王]\n我會打造^FF0000{*}^000000，\n用掉{*}個^006400{*}^000000。
+say	You see a light through the folded hands of the king and it gradually takes on a shape.	你看到國王合起的雙手間透出光芒，漸漸成形。
+say	[King]\nAll right, it is done.\nTake this ^FF0000{*}^000000\nto confront Sakray and Tartanos.	[國王]\n好了，完成了。\n帶著這把^FF0000{*}^000000，\n去面對薩克雷和塔爾塔諾斯吧。
+say	[King]\nThe power requires a sacrifice.\nPlease be careful...	[國王]\n力量需要犧牲。\n請務必小心……
+say	It is time to leave the Ghost Palace.\nEverything is now complete\nand will vanish..	該離開幽靈皇宮了。\n一切都已經結束，\n即將消逝……
+say	[Laphine Soldier]\nAre you going into the forest?	[守護精靈士兵]\n你要進森林嗎？
+say	[Laphine Soldier]\nWell, well, well, aren't you being too rash?\nWhy don't you at least organize a party?	[守護精靈士兵]\n哎呀哎呀，你是不是太魯莽了？\n至少也組個隊伍吧？
+say	[Laphine Soldier]\n...Are you sure you're not doing too much?\nI think you'd better get some rest.\nYou'll only wear yourself out by trying to do too much	[守護精靈士兵]\n……你確定你沒有太勉強自己嗎？\n我想你最好休息一下。\n太過逞強只會把自己累垮。
+say	[Laphine Soldier]\nI don't think the authority will give you permission, either.\n...Even a Sapha would be stopped from entering the forest.	[守護精靈士兵]\n我想上頭也不會允許你進去的。\n……就算是邪派也會被擋在森林外面。
+menu	You speak our language quite well, don't you?	你的人類語言說得很好嘛？
+say	[Laphine Soldier]\n...Do I?\nActually I'm not speaking your language.\nI'm speaking Laphine language.	[守護精靈士兵]\n……是嗎？\n其實我說的並不是你們的語言。\n我說的是守護精靈語。
+say	[Laphine Soldier]\nBut it's one of the mysteries of Bifrost.\nThat we can understand each other even if we speak different languages.	[守護精靈士兵]\n不過這是彩虹橋的奧秘之一。\n就算說的是不同的語言，我們也能理解彼此。
+say	[Laphine Soldier]\nTo be able to talk with everybody...\nPerhaps that's the power of Bifrost.	[守護精靈士兵]\n能和任何人交談……\n或許這就是彩虹橋的力量。
+say	[Laphine Soldier]\nGreat, great.\nNow the forest won't reject you.\nWhat are you going to do now?	[守護精靈士兵]\n很好，很好。\n這樣森林就不會排斥你了。\n你接下來打算怎麼做？
+say	[Laphine Soldier]\nYou human adventurers are incredible.\nYou're always going into the forest, where no one else dares to go.	[守護精靈士兵]\n你們這些人類冒險家真是了不起。\n總是跑進沒有人敢去的森林。
+say	[Laphine Soldier]\nPhew. But I have to report to the authority\neveryone who goes into the forest, just in case.	[守護精靈士兵]\n呼。不過，為了以防萬一，\n每個進入森林的人我都得向上頭報告。
+say	[Laphine Soldier]\nYou'll get permission\nafter you register.\nAre you going to venture into the Hazy Forest?	[守護精靈士兵]\n登記之後\n就能得到許可。\n你要進入霧林探險嗎？
+menu	Venture into the Hazy Forest.	進入霧林探險。
+say	[Laphine Soldier]\nParty Name {*}...\nParty Leader {*}...	[守護精靈士兵]\n隊伍名稱{*}……\n隊長{*}……
+say	[Laphine Soldier]	[守護精靈士兵]
+say	It's dangerous in the forest.	森林裡很危險。
+say	The atmosphere is somewhat tense in the forest.\n...Why don't you just go back today?	森林裡的氣氛有點緊張。\n……今天要不要先回去？
+say	I've got it. I've written them down on the report here.	我知道了。我已經把他們寫進這份報告裡了。
+say	[Laphine Soldier]\nYou'll get permission soon.\nNow go to the log tunnel, the only way to get into the Hazy Forest.\nYou understand?	[守護精靈士兵]\n你很快就會得到許可。\n現在到樹洞隧道去，那是進入霧林的唯一通道。\n明白了嗎？
+say	[Laphine Soldier]\nWe can't go against the forest,\nbut maybe you humans can.\nGood luck!	[守護精靈士兵]\n我們無法違抗森林，\n但你們人類或許可以。\n祝你好運！
+say	[Laphine Soldier]\nWell, you've made the right decision.	[守護精靈士兵]\n嗯，你做了正確的決定。
+say	That's what's good for you.	這樣對你比較好。
+say	[Laphine Soldier]\nWhere's your party leader?\nIt's dangerous in there.	[守護精靈士兵]\n你們的隊長呢？\n裡面很危險的。
+say	[Laphine Soldier]\nI see you've been into the forest before.\nOkay, at least the forest won't reject you.\nHowever...	[守護精靈士兵]\n看來你以前進過森林。\n好吧，至少森林不會排斥你。\n不過……
+say	[Laphine Soldier]\nPut yourself in my shoes, the entrance guard, and let me meet the representative of your party.\nI have to discuss some things with him/her.	[守護精靈士兵]\n請體諒一下我這個入口守衛的立場，\n讓我和你們隊伍的代表見個面。\n我有些事情得跟他談談。
+say	I see the forest through the log tunnel.\nIt looks like I can enter the forest through the log tunnel.	透過樹洞隧道可以看到森林。\n似乎可以從樹洞隧道進入森林。
+menu	Enter the tunnel.	進入隧道。
+say	[Laphine Soldier]\nSomething doesn't feel right. Looks like something dangerous is going on, so you'd better turn back today.	[守護精靈士兵]\n感覺不太對勁。\n好像發生了什麼危險的事，你今天最好先回去。
+say	You try to crawl into the log, but some mysterious power pushes you back with a gush of wind.\nIt seems like you can't force your way into the forest.	你試著爬進樹洞，但一股神秘的力量隨著一陣強風把你推了回來。\n看來無法強行進入森林。
+say	[Laphine Soldier]\nHey, look!\nAre you going alone?\nThat's impossible. Too rash.\nTeam up with some friends and go together!	[守護精靈士兵]\n喂，你看！\n你要一個人去嗎？\n那是不可能的。太魯莽了。\n找些朋友組隊一起去吧！
+say	The world beyond the log tunnel looks dark and suffocating.\nYour instinct is screaming that this forest is dangerous.	樹洞隧道另一頭的世界看起來陰暗又令人窒息。\n你的直覺在尖叫：這座森林很危險。
+say	Obviously no one is taking care of it.\nIt seems like you can chop down the garden tree.	顯然沒有人在照顧這裡。\n看來可以砍倒這棵庭園樹。
+menu	Chop down the garden tree.	砍倒庭園樹。
+say	You chop down the tree, which was blocking the path of the maze, {*}	你砍倒了擋住迷宮通道的樹，{*}
+say	[Mysterious Young Man]\nHuh? Do you plan to pass through here?\n.....I'm afraid it's beyond your ability, but I won't meddle in your affairs.\nWe'll meet again, if you survive.	[神秘的年輕人]\n嗯？你打算從這裡過去嗎？\n……恐怕這超出你的能力了，不過我不會多管閒事。\n如果你活下來，我們會再見的。
+say	[Mysterious Young Man]\nYou... I remember seeing you at the camp.\nThe information you gave on Ahat was useful.\nThanks!	[神秘的年輕人]\n你……我記得在營地見過你。\n你提供的阿哈特的情報很有用。\n謝了！
+say	[Mysterious Young Man]\nBut do you plan to pass through here?\nWhat good is it to go across Bifrost?	[神秘的年輕人]\n不過，你打算從這裡過去嗎？\n越過彩虹橋有什麼好處？
+say	[Mysterious Young Man]\nDo you plan to pass through here?\nI will advise against it if you're just curious.\nIt will only bring about your untimely death...	[神秘的年輕人]\n你打算從這裡過去嗎？\n如果只是出於好奇，我勸你別去。\n那只會讓你白白送命……
+say	[Mysterious Young Man]\nIf you are determined to pass through here,\nI will ask for your help with something.	[神秘的年輕人]\n如果你決心要從這裡過去，\n我有件事想請你幫忙。
+say	[Loki]\nLoki... from the Assassin's Guild.\nThat's my name.\nAnd yours?	[洛基]\n洛基……來自刺客公會。\n這是我的名字。\n你呢？
+say	[{*}]\n....\n....{*} sir.	[{*}]\n……\n……我是{*}。
+say	[Loki]\nI see. {*}.\nI'm asking you again.\nDo you plan to pass through this forest?	[洛基]\n原來如此，{*}。\n我再問你一次。\n你打算穿越這座森林嗎？
+say	[Loki]\nThen I'll ask you a question.\nHave you ever seen a guard... a girl with purple hair?	[洛基]\n那我問你一個問題。\n你有沒有見過一名守衛……一個紫色頭髮的女孩？
+menu	No, I haven't.	不，我沒見過。
+menu	Yes, I might have...	有，我可能見過……
+say	[Loki]\nSo you haven't.\nYou're telling the truth.	[洛基]\n所以你沒見過。\n你說的是實話。
+say	[Loki]\nWait.\n(Loki comes closer.)\n... No.\nYou're telling the truth.	[洛基]\n等等。\n（洛基靠了過來。）\n……不。\n你說的是實話。
+say	[Loki]\nNow we have to say goodbye here.\nIf you survive this forest, of course.	[洛基]\n那我們就在這裡道別吧。\n當然，前提是你能活著走出這座森林。
+say	[Loki]\nI understand.\nStep back if you aren't ready.\nThis forest doesn't like strangers.	[洛基]\n我明白了。\n如果還沒準備好，就退回去吧。\n這座森林不歡迎陌生人。
+say	[Loki]\nI told you - step back if you don't want to die.\nIt's not easy going through the forest.\nIt may cost you your life.	[洛基]\n我說過了，不想死就退回去。\n要穿越這座森林並不容易。\n可能會賠上你的性命。
+menu	What do you want?	你想要什麼？
+say	- When you step back,\nLoki nods slightly and then looks away. -	－你往後退了一步，\n洛基微微點頭，然後把視線移開。－
+say	[Loki]\nI'm looking for somebody.\nHave you ever seen a guard... a girl with purple hair?	[洛基]\n我在找一個人。\n你有沒有見過一名守衛……一個紫色頭髮的女孩？
+say	[Loki]\nNow we have to say goodbye here.\nHopefully, we will see each other again in Mora.	[洛基]\n那我們就在這裡道別吧。\n希望能在穆拉村再見。
+say	[Loki]\nI don't want to go with you.\nHopefully, we will see each other again in Mora.	[洛基]\n我不想跟你同行。\n希望能在穆拉村再見。
+say	[Loki]\nSo we meet again.\nAre you used to this place?\nCome to the inn in Mora.\nI have something to give to you.	[洛基]\n我們又見面了。\n你習慣這個地方了嗎？\n到穆拉村的旅館來吧。\n我有東西要給你。
+say	[Loki]\nWe're seeing a lot of each other these days.\nIt seems you are completely comfortable with the place.\nYou'd better not be too proud of yourself.	[洛基]\n最近我們還真常碰面。\n看來你對這個地方已經完全熟悉了。\n最好別太得意忘形。
+say	[Loki]\nAn adventurer in the forest.\n.....\nYou can go to Mora through this forest.	[洛基]\n森林裡的冒險家。\n……\n穿過這座森林就能到穆拉村。
+say	[Loki]\nIs it you that took care of this unruly girl?\nI guess I have to thank you.\nYou've calmed her down.	[洛基]\n是你照顧了這個不受控制的女孩嗎？\n看來我得謝謝你。\n你讓她平靜下來了。
+menu	What's happening?	發生什麼事了？
+menu	This girl...?	這個女孩……？
+say	[Loki]\nYou might be able to change your appearance, but you cannot change your unique, innate light.\nA scent strong enough to burn your nose.	[洛基]\n你或許能改變外貌，但改變不了與生俱來、獨一無二的光芒。\n那股香氣濃烈得足以燒灼鼻子。
+say	[Loki]\nThis is Nydhogg, the Guardian of Yggdrasil,\nwhom I was looking for.\nNow she won't wander around crazy any more.	[洛基]\n她就是我一直在找的，\n天地樹的守護者尼德霍格。\n現在她不會再發狂四處遊蕩了。
+menu	What are you going to do now?	你現在打算怎麼做？
+say	[Loki]\nI'll wait for her to wake up and get out of this forest.\nI can manage it on my own.\nI'll see you in Mora.	[洛基]\n我會等她醒來，然後離開這座森林。\n我一個人應付得來。\n穆拉村見。
+say	[Loki]\nI don't want to go with you.\nI can manage her on my own.\nIf you have something to say, say it after we get out of the forest.	[洛基]\n我不想跟你同行。\n她我一個人應付得來。\n有話要說的話，等出了森林再說。
+say	[Loki]\nI don't want to go with you.\nIf you have something to say, say it after we get out of the forest.	[洛基]\n我不想跟你同行。\n有話要說的話，等出了森林再說。
+say	You see a girl with mysterious hair collapsed on the ground.\nAs you approach her, you smell the scent of flowers so strong that it makes you dizzy.	你看到一個有著神秘髮色的女孩倒在地上。\n你一靠近，就聞到一股濃烈得令人頭暈的花香。
+say	[Flower Smell Lady]\nI need rest.\nI'm too tired to talk to you.\nI'm sorry.	[花香女孩]\n我需要休息。\n我太累了，沒辦法跟你說話。\n對不起。
+say	[Nydhogg the Guardian]\nI've been waiting for you.\nI'm still confused, but I know what I did wrong.	[守護者尼德霍格]\n我一直在等你。\n我雖然還有些混亂，但我知道自己做錯了什麼。
+say	[Nydhogg the Guardian]\nIf it weren't for you, I would still be wandering in the abyssal darkness.\nI thank you, from the bottom of my heart.	[守護者尼德霍格]\n要不是你，我現在還在無盡的黑暗中徘徊。\n我打從心底感謝你。
+say	[Nydhogg the Guardian]\nI'm ashamed of myself, falling for the sweet but empty words that came to me in my loneliness.\n....	[守護者尼德霍格]\n在寂寞中聽信了甜美卻空洞的話語，我為自己感到羞恥。\n……
+say	[Nydhogg the Guardian]\nI don't deserve to be a guardian any more.\nA dragon gone crazy is not a guardian any more.	[守護者尼德霍格]\n我已經不配當守護者了。\n發了狂的龍，已經不再是守護者。
+say	[Loki]\nYggdrasil doesn't think so.\nNidi, don't forget your duties.	[洛基]\n天地樹可不這麼想。\n尼迪，別忘了妳的職責。
+say	[Nydhogg the Guardian]\nAre you...?\nI see...\nI thought I was forsaken...	[守護者尼德霍格]\n你是……？\n原來如此……\n我還以為自己被拋棄了……
+say	The Guardian slowly looked away as if deep in thought.	守護者陷入沉思，緩緩地把視線移開。
+say	- He seems to be deep in thought. -	－他似乎陷入了沉思。－
+say	[Nydhogg the Guardian]\nI haven't gotten all of my powers back.\nI'm sorry I can't protect you.	[守護者尼德霍格]\n我還沒有完全恢復力量。\n很抱歉，我沒辦法保護你。
+say	[Nydhogg the Guardian]\nLoki said...\nthat I won't cry from loneliness again,\nthat I will always have new friends like you...	[守護者尼德霍格]\n洛基說……\n我再也不會因為寂寞而哭泣，\n我身邊總會有像你這樣的新朋友……
+say	[Nydhogg the Guardian]\n...I've lost everything, but I'm happy now.	[守護者尼德霍格]\n……我失去了一切，但我現在很幸福。
+say	- You have too many items to do this quest. -	－你身上的物品太多，無法進行這個任務。－
+say	He won't look at you. It's like he's not interested at all.	他不肯看你。好像對你完全沒有興趣。
+say	[Loki]\nSo you've passed through the forest.\nIt seems Niddy has something to say to you.	[洛基]\n看來你穿過森林了。\n尼迪似乎有話要對你說。
+say	[Loki]\nNydhogg was one of the guardians of the World Tree.\nBut he abandoned his duties as a guardian when he gave in to Morocc's temptation.	[洛基]\n尼德霍格曾是天地樹的守護者之一。\n但當牠屈服於夢羅克的誘惑時，就拋棄了守護者的職責。
+say	[Loki]\nSome fools performed a ritual to break the seal that held Morocc.\nBut the ritual didn't work right. The servant of Morocc failed to break the seal.	[洛基]\n有一群蠢蛋舉行儀式，想打破封印夢羅克的封印。\n但儀式並不順利，夢羅克的僕人沒能打破封印。
+say	[Loki]\nBut the seal is so weak that it can break open any time.\nIt's Yggdrasil the World Tree's will that has kept the seal from breaking.	[洛基]\n不過封印已經非常脆弱，隨時都可能破裂。\n是天地樹的意志，讓封印至今沒有破裂。
+say	[Nydhogg the Guardian]\nThat's right. The power of the World Tree is linked to the whole world.\nWhen the bond between the guardians and Yggdrasil broke, Yggdrasil became unstable.	[守護者尼德霍格]\n沒錯。天地樹的力量與整個世界相連。\n當守護者與天地樹之間的連結斷裂，天地樹就變得不穩定。
+say	[Nydhogg the Guardian]\nThat's why all those disasters happened to Yggdrasil.\nAs the World Tree became unstable, the influence it had on the seal grew weak.	[守護者尼德霍格]\n所以天地樹才會發生那麼多災難。\n天地樹變得不穩定，它對封印的影響力也隨之減弱。
+say	[Loki]\nAnd Morocc broke himself free from the seal.\nAlthough it seems like he used most of his powers just to break the seal...	[洛基]\n於是夢羅克掙脫了封印。\n不過，他似乎光是打破封印就用掉了大部分的力量……
+say	[Nydhogg the Guardian]\nIt's all my fault.\nI couldn't break free from Morocc's temptation.\nFor too... too long...	[守護者尼德霍格]\n這全都是我的錯。\n我無法擺脫夢羅克的誘惑。\n太久……太久了……
+say	[Nydhogg the Guardian]\n...I wanted to be relieved of my thousands of years of loneliness.\nI wasn't in my right mind then.\nIt was none other than I that broke my bond with Yggdrasil.	[守護者尼德霍格]\n……我想從數千年的寂寞中解脫。\n那時的我失去了理智。\n斬斷我與天地樹之間連結的，不是別人，正是我自己。
+say	[Nydhogg the Guardian]\nI lost control of myself, and did what I shouldn't have done.\nThe other side of me became a shadow and a reckless tyrant.	[守護者尼德霍格]\n我失去了自制，做了不該做的事。\n我的另一面化為了影子，成為魯莽的暴君。
+say	[Nydhogg the Guardian]\nFacing the world, I realized...\nI felt too great a sense of loss... it was much more painful than the loneliness I had endured for thousands of years.	[守護者尼德霍格]\n面對這個世界，我才明白……\n那股失落感太過巨大……遠比我忍受了數千年的寂寞還要痛苦。
+say	[Nydhogg the Guardian]\nThat's how I was left alone.\nI felt too great a sense of loss... it was much more painful than the loneliness I had endured for thousands of years.	[守護者尼德霍格]\n我就這樣被孤零零地留下。\n那股失落感太過巨大……遠比我忍受了數千年的寂寞還要痛苦。
+say	[Nydhogg the Guardian]\nSo I became a sinner, forgotten to the world.	[守護者尼德霍格]\n於是我成了被世界遺忘的罪人。
+say	[Loki]\nIt's not too late.\nYou're still a guardian.\nYou still have things to do.	[洛基]\n現在還不遲。\n妳仍然是守護者。\n妳還有該做的事。
+say	[Nydhogg the Guardian]\n...Oh, yes. It's late, but I have to fulfill my duties as a guardian.\nNow I know. I'll destroy Morocc with my own hands.\nI will fulfill my duties as a guardian.	[守護者尼德霍格]\n……啊，是啊。雖然遲了，但我必須履行守護者的職責。\n我明白了。我要親手消滅夢羅克。\n我會履行守護者的職責。
+menu	You're not alone.	你並不孤單。
+menu	Those are very important duties.	那是非常重要的職責。
+say	[Nydhogg the Guardian]\nYou're right.\nIt may be why I haven't been forsaken - to realize that I'm not alone.\nYou are a kind soul.	[守護者尼德霍格]\n你說得對。\n我之所以沒有被拋棄，或許就是為了讓我明白自己並不孤單。\n你的心地真善良。
+say	[Nydhogg the Guardian]\nBut this is my atonement.\nI'm happy, though.\nI don't have to fight the loneliness any more.	[守護者尼德霍格]\n但這是我的贖罪。\n不過我很幸福。\n我再也不必和寂寞奮戰了。
+say	[Nydhogg the Guardian]\n{*}...\nThanks for listening to my long story.	[守護者尼德霍格]\n{*}……\n謝謝你聽我說了這麼長的故事。
+say	[Nydhogg the Guardian]\nIt's what I always have with me.\nI'm sure it will protect you someday.	[守護者尼德霍格]\n這是我一直帶在身上的東西。\n我相信有一天它會保護你。
+say	[Loki]\n(Removes his scarf from around his neck and hands it to you.)	[洛基]\n（他解下脖子上的圍巾，遞給了你。）
+say	[Nydhogg the Guardian]\nMay the blessing of Mother Yggdrasil be with you...	[守護者尼德霍格]\n願天地樹之母的祝福與你同在……
+say	[Loki]\nI'll be staying here for a while.\nWe may meet again.	[洛基]\n我會在這裡待一陣子。\n我們或許會再見面。
+say	[Loki]\nThe day when Morocc reveals his despicable nature...\nI will be waiting for him.	[洛基]\n等到夢羅克露出他卑劣本性的那一天……\n我會等著他。
+say	It's a giant flower with mysterious energy.	這是一朵帶有神秘力量的巨大花朵。
+say	It's reacting to the Mysterious Flower Seeds you have with you.	它對你身上的神秘花朵種子起了反應。
+menu	Observe the reaction.	觀察反應。
+menu	Stop the reaction.	阻止反應。
+say	The flower started to shake violently\nand swing forward as if trying to send the seeds as far away as possible!!!	花朵開始劇烈搖晃，\n並向前甩動，彷彿要把種子送得越遠越好！！！
+say	As you hold onto the Mysterious Flower Seeds tightly,\nthe flower shook violently and then became calm again.	你緊緊握住神秘花朵種子，\n花朵劇烈搖晃了一陣，然後又恢復平靜。
+say	It looks like it has some special use, but you're not sure what.	看起來似乎有什麼特別的用途，但你不確定是什麼。

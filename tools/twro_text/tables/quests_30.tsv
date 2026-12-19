@@ -1,0 +1,898 @@
+# source: rathena/npc/quests/quests_rachel.txt
+say	[Vincent]\nYou're inside Sir Zhed's\nlooking for new employees,\nI don't think you're suited\nfor this kind of domestic\nwork, brave adventurer.	[文森特]\n這裡是傑德大人的宅邸，\n你是來應徵新僕人的嗎？\n勇敢的冒險家，我想你恐怕不適合做這種家務事。
+say	[Vincent]\nI am Vincert, steward of\nthis mansion and faithful\nservant to its master, Sir\nZhed, the most powerful\nman in all of Arunafeltz.	[文森特]\n我是文森特，這座宅邸的管家，\n也是忠心侍奉主人傑德大人的僕人。\n傑德大人可是阿盧納貝茲最有權勢的人。
+say	[Vincent]\nMy master is currently out\nto attend the High Priest\nassembly, and has been gone\nfor a few days. I would like to\nask you for your help with\na problem on his behalf.	[文森特]\n主人去參加大神官會議，\n已經離開好幾天了。\n我想代替主人，請你幫忙解決一個問題。
+menu	I'm too busy.	我太忙了。
+say	[Vincent]\nI understand.\nI'm sorry that you're\ntoo busy at the moment...\nIf you should be available\nlater, then I'd like to ask for\nyour assistance once again.	[文森特]\n我明白了。\n真可惜你現在這麼忙……\n如果之後有空，\n我還想再請你幫忙。
+say	[Vincent]\nThank you. You see,\nthe pope awarded Sir Zhed\nfor his great contributions to\nArunafeltz with a precious gem.\nHowever, this jewel is missing\nand I need your help to find it.	[文森特]\n謝謝你。是這樣的，\n教皇為了表彰傑德大人對阿盧納貝茲的卓越貢獻，\n賜給他一顆珍貴的寶石。\n但是這顆寶石不見了，我需要你幫我找回來。
+say	[Vincent]\nI don't have any proof, but\nI suspect it was stolen by\nPhobe, a servant that\ndisappeared about the same\ntime the gem disappeared.	[文森特]\n我沒有證據，\n但我懷疑是一個叫佛比的僕人偷的。\n寶石不見的那段時間，他也跟著失蹤了。
+say	[Vincent]\nPlease retrieve this gem\nand find who stole it before\nSir Zhed returns and finds\nout what happened. If you\ncan keep this secret, I'd\nvery much appreciate it.	[文森特]\n請在傑德大人回來發現之前，\n把寶石找回來，並查出是誰偷的。\n如果你能替我保守這個祕密，\n我會非常感激。
+say	[Vincent]\nI believe that you'd want\nto interrogate Phobe, but\nhe has run away somewhere.\nYou might want to question the\nother servants of his whereabouts. Thanks again for your help.	[文森特]\n我想你會想審問波畢，\n可是他不知道跑去哪裡了。\n你可以問問其他僕人他的下落。\n再次謝謝你的幫忙。
+say	[Vincent]\nI suggest looking around\nthe mansion and asking the\nservants for any clues about\nPhobe's current location.	[文森特]\n建議你在宅邸附近看看，\n問問僕人們有沒有佛比下落的線索。
+say	[Vincent]\nWe're running out\nof time... Please find\nthe gem and Phobe\nas soon as you can.	[文森特]\n時間不多了……\n請盡快找到寶石和波畢。
+say	[Vincent]\nAh...!\nH-hello! How are\nyou still, er... That\nlook on your face? Did\nyou happen to find Logan?	[文森特]\n啊……！\n你、你好！你怎麼還，呃……\n你那是什麼表情？\n你找到羅甘了嗎？
+say	[{*}]\nNo! I actually got\nstabbed by Mogan, and\nthen we had a talk. What's\nthe big idea? I come to help\nyou, and you try to have me\nkilled! I want an explanation!	[{*}]\n才沒有！我被莫根捅了一刀，\n然後我們聊了一下。\n這是什麼意思？我好心來幫你，\n你卻想找人殺了我！\n給我解釋清楚！
+say	[Vincent]\nI... Yes, you deserve\nthe truth after wh-what\nI tried to do to you. First\nof all, Phobe is my son, but\nplease don't tell anybody!	[文森特]\n我……是的，在我、我對你做了那種事之後，\n你有權知道真相。\n首先，波畢是我的兒子，\n但請千萬別告訴任何人！
+say	[{*}]\nWhat?\nWhy, what's\nthe big deal?	[{*}]\n什麼？\n這有什麼大不了的？
+say	[Vincent]\nThere's something of\na class system here in\nArunafeltz. No one talks\nabout it, but those that\nimmigrated here and built this\ncity are the dominant class.	[文森特]\n阿盧納貝茲有一種類似階級制度的東西。\n雖然沒人會說出口，\n但當初移民到這裡建立這座城市的人，\n就是統治階級。
+say	[Vincent]\nThe native people are\nsecond class citizens that\nare looked down upon by the\ndescendents of the settlers\nthat developed this city. It\nis a sad, undeniable truth.	[文森特]\n原住民是二等公民，\n被開發這座城市的移民後代看不起。\n這是令人難過、卻無法否認的事實。
+say	[Vincent]\nThe native people typically\nsuffer from lower class status,\nand usually do the hard, blue\ncollar work in the city. Jenny,\nPhobe's mother, is one of them.	[文森特]\n原住民通常地位低下，\n多半在城裡做粗重的勞力工作。\n佛比的母親傑尼就是其中之一。
+say	[Vincent]\nIt's taboo for me to love her,\nespecially since Sir Zhed has\ntaken me under his wing and\nbeen like a father to me. If\nI married her, it'd greatly\ndamage his reputation.	[文森特]\n我愛上她是禁忌，\n尤其傑德大人一直提拔我，\n待我就像父親一樣。\n如果我娶了她，會嚴重損害他的名聲。
+say	[Vincent]\nI tried to control my\nfeelings but... Well,\nPhobe was born. And there's\nno going back now. We did\nget secretly married though,\nand I don't regret that.	[文森特]\n我試著壓抑自己的感情，但是……\n唉，佛比還是出生了。\n事到如今已經回不了頭。\n不過我們還是祕密結了婚，\n我並不後悔。
+say	[Vincent]\nPhobe must resent me...\nI've had to treat him and\nhis mother like slaves\nin front of other people.\nI know it's horrible... To be\nso cold to those you love.	[文森特]\n佛比一定很恨我……\n在別人面前，我不得不把他和他母親當奴僕使喚。\n我知道這很可怕……\n要對自己所愛的人那麼冷漠。
+say	[Vincent]\nWhen he ran off with the\njewel, I was actually more\nworried about Phobe than\nmy master's treasure. So...\nI did what I could to try to\nget him back: I hired you.	[文森特]\n他帶著寶石跑掉的時候，\n比起主人的寶物，我其實更擔心波畢。\n所以……我盡我所能想把他找回來，\n就是雇用你。
+say	[Vincent]\nHowever, once you found\nPhobe, I planned to have\nyou killed so that we could\nblame you for the theft. I'm\nsorry, I know it's wrong, but\nI was so worried about my boy!	[文森特]\n可是，我打算等你找到佛比之後，\n就派人殺了你，好把竊案嫁禍給你。\n對不起，我知道這是錯的，\n但我實在太擔心我的孩子了！
+say	[Vincent]\nI hope you forgive me...\nI'll do what I should've\ndone from the beginning...\nI'll take full responsibility\nfor the gem's theft, and Sir\nZhed can do to me what he will.	[文森特]\n希望你能原諒我……\n我會做我一開始就該做的事……\n寶石失竊的責任由我一肩扛起，\n傑德大人要怎麼處置我都可以。
+say	[Vincent]\nThe gem is very special...\nOur pope commanded my\nmaster to keep the jewel\nsafely, as it has the power\nto save Arunafeltz and Rachel\nwhen the time comes.	[文森特]\n那顆寶石非常特別……\n教皇命令主人好好保管它，\n因為時候到了，\n它擁有拯救阿盧納貝茲和拉赫的力量。
+say	[{*}]\nThe gem is really that\nimportant, huh? Well, you\nalmost had me killed, but\nsince I'm still alive, I guess\nI can overlook it, you know?	[{*}]\n那顆寶石真的那麼重要啊？\n好吧，你差點害死我，\n不過既然我還活著，\n這件事我就不跟你計較了。
+say	[{*}]\nYou won't get in trouble\nif I can find the jewel and\nPhobe before Sir Zhed\nreturns, so I'll try to find\nthem for you as soon as I can.	[{*}]\n只要我能在傑德大人回來前\n找到寶石和佛比，你就不會有麻煩，\n所以我會盡快幫你找到他們。
+say	[Vincent]\nYou're willing to\ndo that for me? ^333333*Sob*^000000\nEven after what I've put\nyou through? ^333333*Sniff*^000000	[文森特]\n你願意為我這麼做？^333333＊啜泣＊^000000\n就算我對你做了那種事？^333333＊吸鼻子＊^000000
+say	[{*}]\nEh, I went through all\nthis trouble already, so\nI might as well finish the\njob. Besides, Phobe is\njust a kid, so he's probably\nhiding somewhere in town.	[{*}]\n唉，都已經麻煩到這種地步了，\n乾脆把事情做完吧。\n而且波畢只是個孩子，\n大概躲在城裡的某個地方。
+say	[{*}]\nEh, I went through all\nthis trouble already, so\nI might as well finish the\njob. Besides, Phobe is\njust a kid, so he's probably\nhiding somewhere in town...	[{*}]\n唉，都已經麻煩到這種地步了，\n乾脆把事情做完吧。\n而且波畢只是個孩子，\n大概躲在城裡的某個地方……
+say	[Vincent]\nYou came back!\nWere you able to\nfind Phobe?! H-how\nis he? Is he alright?	[文森特]\n你回來了！\n找到波畢了嗎？！\n他、他怎麼樣？他還好嗎？
+say	[{*}]\nHuh? Oh yeah, he's\njust fine. I found Phobe\nloitering around Freya's\nSpring. Er, he's not willing\nto come home yet, but he did\ngive me the gem he stole.	[{*}]\n嗯？喔，他很好。\n我在菲依雅之泉附近找到波畢，\n他在那裡閒晃。呃，他還不想回家，\n不過他把偷走的寶石交給我了。
+say	[{*}]\nSo... I earned my\nreward now, right?\nAnd no one has to die?	[{*}]\n所以……我該拿到報酬了吧？\n而且也不用有人送命了吧？
+say	[Vincent]\nYes, yes, thank you so\nmuch! I'll never forget\nwhat you've done for me.\nOh, my boy is alright!	[文森特]\n是的，是的，真的太謝謝你了！\n你為我做的事我永遠不會忘記。\n喔，我的孩子平安無事！
+say	[{*}]\nH-hey! Um, take\nthis jewel! You need\nto return it to wherever\nit's supposed to go, right?	[{*}]\n喂、喂！呃，這顆寶石拿去！\n你得把它放回原本的地方吧？
+say	[Vincent]\nOh, yes, I'd better do\nthat. While I return this\njewel, would you please\ntell my wife Jenny that our\nboy is okay? She's been\nvery worried about him, so...	[文森特]\n喔，對，我得趕快放回去。\n我去歸還寶石的時候，\n能不能請你告訴我太太傑尼，孩子平安無事？\n她一直很擔心他……
+say	[{*}]\nYou want me to tell\nJenny about Phobe?\nSure, sure, I'll do that.	[{*}]\n要我把波畢的事告訴傑尼？\n好，好，沒問題。
+say	[Vincent]\nOh! While I return this\njewel, would you please\ntell my wife Jenny that our\nboy is okay? She's been\nvery worried about him, so...	[文森特]\n喔！我去歸還寶石的時候，\n能不能請你告訴我太太傑尼，孩子平安無事？\n她一直很擔心他……
+say	[{*}]\nI told Jenny that\nabout Phobe, and that\nthe gem was returned...\nShe seemed pretty relieved...	[{*}]\n我已經把波畢的事告訴傑尼了，\n也說寶石已經歸還……\n她看起來鬆了一大口氣……
+say	[Vincent]\nThank you so much,\nadventurer. She's such\na kind, loving woman, and\nI hate to see her go through\nall that torment. I don't deserve\nsuch a beautiful woman...	[文森特]\n冒險家，真的很謝謝你。\n她是那麼善良、充滿愛心的女人，\n我實在不忍心看她受那種折磨。\n我配不上這麼美好的女人……
+say	[Vincent]\nIt's very fortunate that\nyou've come to save us...\nPlease drop by the next\ntime that you're in Rachel,\nand I'll try to help you if I can.	[文森特]\n幸好有你來救了我們……\n下次來拉赫的時候請過來坐坐，\n我會盡力幫你的忙。
+say	[Vincent]\nAh, actually, I have\none last favor to ask\nof you. Would you please\nbring this note and package\nto my master? He should still\nbe in the temple right now.	[文森特]\n啊，其實我還有最後一件事想拜託你。\n能不能請你把這封信和這個包裹交給我的主人？\n他現在應該還在神殿裡。
+say	[Vincent]\nIf you ask for High\nPriest Zhed and mention\nthat I sent you, then he\nwill meet with you.	[文森特]\n只要你說要找傑德大神官，\n並提到是我派你去的，\n他就會見你。
+say	[Vincent]\nNow is the time for\nme to give you your\nreward. How about that?\nI don't know what's inside,\nbut I know these items are\nquite valuable nowadays...	[文森特]\n現在該給你報酬了。\n這些如何？\n我不知道裡面裝了什麼，\n但我知道這些東西現在可是相當值錢……
+say	[Vincent]\nAh, and this note is a\nletter of recommendation\nthat I have written for you.\nPlease deliver it to Sir Zhed\nas soon as possible. Good bye,\nand thank you for everything.	[文森特]\n啊，還有這封信，\n是我替你寫的推薦信。\n請盡快交給傑德大人。\n再見了，謝謝你所做的一切。
+say	^3355FFYou received a letter\nof recommendation\nfrom Vincent.^000000	^3355FF你從文森特那裡收到了一封推薦信。^000000
+say	[Vincent]\nThank you for everything\nthat you've done for me\nand my family. If you ever\nneed help, please don't\nhesitate to ask me, alright?	[文森特]\n謝謝你為我和我的家人所做的一切。\n如果你需要幫忙，\n請別客氣，儘管來找我，好嗎？
+say	[Logan]\nI'm just Logan, one\nof the many servants\nworking here in Sir Zhed's\nglorious mansion. I've got\na lot of work to do, so don't\ndon't distract me, please.	[羅甘]\n我只是羅甘，\n在傑德大人氣派宅邸工作的眾多僕人之一。\n我還有一堆工作要做，\n請別、別打擾我。
+say	[{*}]\nExcuse me, but do\nyou know man named\nPhobe by any chance?\nI heard that he used\nto work around here.	[{*}]\n不好意思，請問你認識一個叫佛比的人嗎？\n聽說他以前在這附近工作。
+say	[Logan]\nEr, may I ask\nyou are? Why are\nyou looking for him?	[羅甘]\n呃，請問你是哪位？\n為什麼要找他？
+say	[{*}]\nWell, I've just been\nhired to look for him,\nand I was told that asking\nthe servants around here\nwas a good starting point.	[{*}]\n嗯，我剛受雇來找他，\n有人告訴我，\n先問問這裡的僕人是個好的開始。
+say	[Logan]\nOh, okay. Yeah, Phobe's\nbeen missing ever since\nhe left to buy stuff from\nthe market a few days ago.\nI hope the kid is alright.	[羅甘]\n喔，這樣啊。對，\n波畢幾天前出門去市場買東西，\n之後就失蹤了。\n希望那孩子沒事。
+say	[{*}]\nEr, kid? Just\nhow old is Phobe?	[{*}]\n呃，孩子？\n波畢到底幾歲？
+say	[Logan]\nHe just turned fifteen.\nThat's all I know about\nhim. Truth be told, I don't\nknow much since I just\nstarted working here. Why don't\nyou ask the senior employees?	[羅甘]\n他剛滿十五歲。\n我只知道這麼多。\n老實說我才剛來這裡工作，不太清楚。\n你何不去問問資深的僕人？
+say	[Logan]\nLet's see...\nYou could ask Mr. Manson\ninside the mansion. He's\nbeen working here for a while.	[羅甘]\n我想想……\n你可以去問宅邸裡的曼森先生。\n他在這裡工作有一段時間了。
+say	[Logan]\nIf you want to learn\nmore about Phobe, you'd\nbetter ask one of the senior\nemployees since I just started\nworking here. Mr. Manson in\nthe mansion is a good bet.	[羅甘]\n想多了解波畢的話，\n最好去問資深的僕人，因為我才剛來。\n宅邸裡的曼森先生是不錯的人選。
+say	[Manson]\nI am Manson, one of the\nmany servants working here\nin Sir Zhed's mansion. Er,\nwould you be more careful\nwalking around here? I hate\ncleaning up after visitors.	[曼森]\n我是曼森，\n在傑德大人宅邸工作的眾多僕人之一。\n呃，你在這裡走動能不能小心點？\n我最討厭替訪客收拾善後了。
+say	[Manson]\nYou know, considering\nthat natives like me are\nlooked down upon and\nare kinda of lower class,\nI'm really lucky to work for\nSir Zhed here in the mansion.	[曼森]\n你知道嗎，像我這樣的原住民\n被人看不起，算是下層階級，\n能在傑德大人的宅邸工作，\n我真的很幸運。
+say	[{*}]\nExcuse me, but do you\nknow a man named Phobe?\nHe's gone missing, so I've\nbeen hired to look for him.	[{*}]\n不好意思，請問你認識一個叫波畢的人嗎？\n他失蹤了，我受雇來找他。
+say	[Manson]\nAh, so you're the one\nthat Vincent hired, huh?\nThat's good, that's good.\nI'm pretty sure Phobe is\nhiding somewhere and\njust goofing around.	[曼森]\n啊，原來你就是文森特雇的人啊？\n很好，很好。\n我很確定波畢只是躲在哪裡\n到處鬼混而已。
+say	[Manson]\nI'm sure he can take care\nof himself, so we won't have\nto worry too much. Let's see,\nhe asked me if I had any\nerrands to for him to do,\nso I sent him to the market.	[曼森]\n我相信他照顧得了自己，\n所以不用太擔心。我想想，\n他問我有沒有差事可以讓他跑腿，\n所以我就叫他去市場了。
+say	[Manson]\nThat's the last time I saw\nhim. I guess he's using the\nmoney I gave him to feed himself\nwhile he's run away. He's young,\nso I can't really blame him.\nWe've all done crazy things~	[曼森]\n那是我最後一次看到他。\n我猜他離家出走後，\n就是用我給他的錢在填飽肚子。\n他還年輕，我也不好怪他。\n我們都做過瘋狂的事嘛～
+say	[Manson]\nAh, our gardener Jenny\nwas the one that introduced\nme to him. She's worked for\nSir Zhed for a long time, and\nshe loves kids. I guess she's\ngot a soft spot for Phobe.	[曼森]\n啊，是我們的園丁傑尼\n把他介紹給我的。\n她替傑德大人工作很久了，\n又很喜歡小孩。\n我想她大概特別疼波畢吧。
+say	[Manson]\nNo one knows who his\nparents are, so I guess\nhe's an orphan. That's\nprobably why she has him.\nworking with us in the mansion.	[曼森]\n沒人知道他的父母是誰，\n所以我猜他是孤兒。\n大概就是因為這樣，\n她才讓他跟我們一起在宅邸工作。
+say	[Manson]\nJenny has done a lot for\nthat boy. We skipped our\nusual employment process\njust for her, you know? And\nnow Jenny and even Vincent\nare worried about him missing.	[曼森]\n傑尼為那孩子做了很多。\n為了她，我們甚至跳過了平常的雇用程序，\n你知道嗎？\n現在傑尼，甚至連文森特都在擔心他失蹤的事。
+say	[Manson]\nYou know, if you want to\nknow more about that kid,\nyou should talk to Jenny.\nShe's working in the garden\nnow, and she'd appreciate\nyour help in finding Phobe.	[曼森]\n如果你想多了解那孩子，\n應該去找傑尼談談。\n她現在在花園工作，\n你願意幫忙找波畢，她一定會很感激。
+say	[Manson]\nNuts, there's so much\nwork to do! I never seem\nto get it all done until\nthe very end of the day.\nAh well, it's a living.	[曼森]\n可惡，工作多到做不完！\n好像每天都要忙到最後一刻才做得完。\n唉，混口飯吃嘛。
+say	[Jenny]\nThese grounds are owned by\nSir Zhed and are considered\nprivate property. Please\nleave immediately if you\nhaven't been invited!	[傑尼]\n這片土地屬於傑德大人，\n是私人產業。\n如果你沒有受到邀請，\n請立刻離開！
+say	[{*}]\nExcuse me, but are\nyou Jenny? I've been\ntold by Manson to speak\nto you if I wanted to learn\nmore about Phobe. You see,\nVincent hired me to find him.	[{*}]\n不好意思，請問你是傑尼嗎？\n曼森跟我說，\n想多了解波畢的話可以來找你。\n是這樣的，文森特雇我來找他。
+say	[Jenny]\nOh! That's wonderful\nnews! Y-yes, I'm Jenny.\nWhat did you need to know?	[傑尼]\n喔！這真是太好了！\n是、是的，我就是傑尼。\n你想知道什麼？
+say	[{*}]\nEr, anything you could\ntell me would be fine.\nThings like his favorite\nhangouts might also be\nhelpful for me to investigate.	[{*}]\n呃，你能告訴我什麼都好。\n像是他常去的地方，\n對我的調查應該也會有幫助。
+say	[Jenny]\nPhobe is such a good\nboy. I don't know what\nkind of trouble he's gotten\ninto this time, but he's\nreally a great kid if you\njust give him a chance.	[傑尼]\n佛比是個很乖的孩子。\n我不知道他這次惹上了什麼麻煩，\n但只要給他機會，\n他真的是個很棒的孩子。
+say	[Jenny]\nOh... Vincent must\nalso be--I'm-I'm very\nglad that he's hired\nyou. But as for places\nhe might be found, I'm\nnot sure if I know.	[傑尼]\n喔……文森特一定也——\n我、我很高興他雇用了你。\n不過說到可能找到他的地方，\n我也不太確定。
+say	[Jenny]\nHave you tried the\nmarket? That's where\nhe was last seen, wasn't it?\nMaybe they have some idea\nof where he was going?	[傑尼]\n你去市場找過了嗎？\n他最後被人看到的地方就是那裡，對吧？\n也許那裡的人知道他要去哪裡？
+say	[{*}]\nOh... That's a good idea.\nAlright, I guess I can go\nto the market and ask around.	[{*}]\n喔……這是個好主意。\n好，我就去市場打聽看看吧。
+say	[Jenny]\nPlease find Phobe,\nand bring him back\nsafely as soon as you\ncan! I can't help but worry\nabout that boy, you know?	[傑尼]\n請找到波畢，\n盡快把他平安帶回來！\n我實在忍不住擔心那孩子，你懂嗎？
+say	[{*}]\nI'll do my best\nFirst, I guess I should ask\naround the market where\nPhobe was last seen.	[{*}]\n我會盡力的。\n首先，我想我該去佛比最後出現的市場\n附近打聽看看。
+say	[Jenny]\nOh! You're back!\nDid you find Phobe?	[傑尼]\n喔！你回來了！\n找到波畢了嗎？
+say	[{*}]\nActually... Uh...\nI have something very\nimportant to discuss\nwith Vincent first.	[{*}]\n其實……呃……\n我有很重要的事\n得先跟文森特談談。
+say	[{*}]\nActually... Uh...\nNot just yet. But I'm\nfollowing a really good\nlead! Don't worry, I'll\nfind him soon, I promise.	[{*}]\n其實……呃……\n還沒有。不過我正在追一條很有希望的線索！\n別擔心，我保證很快就會找到他。
+say	[{*}]\nActually... Uh...\nI should report to\nVincent first and return\nthis jewel, but I'll deliver\nsome good news soon,\nI promise. Se eyou later~	[{*}]\n其實……呃……\n我得先去向文森特報告，把這顆寶石還給他，\n不過我保證很快就會帶好消息來。\n待會見～
+say	[{*}]\nYes, he's fine, just\nhanging around the south\nside of town. He's safe,\nbut he's not willing to\ncome home just right now.	[{*}]\n對，他很好，\n就在城南附近閒晃。\n他很安全，只是現在還不想回家。
+say	[{*}]\nThe jewel's been returned,\nso everything should be fine\nnow. Also, Vincent explained\neverything to me. You know,\nhow you, him, and Phobe\nare all related, so...	[{*}]\n寶石已經歸還了，\n所以現在應該都沒事了。\n還有，文森特把一切都告訴我了。\n就是你、他和波畢之間的關係，所以……
+say	[Jenny]\nOh! Oh, I see. He told\nyou our secret? Well,\nI guess we can trust you.\nMostly, I'm just relieved\nthat my son is alright, and\nthat he won't get in trouble.	[傑尼]\n喔！喔，原來如此。\n他把我們的祕密告訴你了？\n嗯，我想我們可以信任你。\n最重要的是，我很慶幸兒子平安無事，\n也不會惹上麻煩。
+say	[Jenny]\nAnyway, even though Phobe\nis being pretty stubborn,\nI'm sure he'll come back\nsoon. As he grows up, I think\nhe'll understand his father's\nposition a little bit better.	[傑尼]\n總之，雖然波畢很倔強，\n但我相信他很快就會回來。\n等他長大一點，\n我想他會更能體諒父親的處境。
+say	[Jenny]\nI hope so. Although\nit's been very hard for\nall three of us to live\nthis way, I couldn't be\nhappier. Thank you for\nall of your help, adventurer~	[傑尼]\n希望如此。\n雖然我們三個這樣過日子非常辛苦，\n但我現在真的很幸福。\n冒險家，謝謝你的幫忙～
+say	[Jenny]\nThank you so much for\nfinding my son. If there's\nanything I can ever do for\nyou, please let me know.\nYou don't know how grateful\nI am to you as a mother...	[傑尼]\n真的很謝謝你找到我的兒子。\n如果有什麼我能為你做的，\n請告訴我。\n身為母親，你不知道我有多感激你……
+say	[Idle Merchant]\nMan! Business is going\nsooo slooow right now!\nWell, no point standing\naround this dump much\nlonger. Maybe I should\npack it up and go home.	[悠閒的市場商人]\n唉！最近生意\n實～在～太～冷～清～了！\n算了，再待在這破地方也沒意思。\n乾脆收攤回家好了。
+say	[{*}]\nExcuse me?\nHello? Sir?	[{*}]\n不好意思？\n哈囉？先生？
+say	[Idle Merchant]\nFinally! A customer!\nI knew someone would come\neventually! So whaddya want\nto buy? I got all sorts of\nhandy little knickknacks~	[悠閒的市場商人]\n終於！有客人了！\n我就知道總會有人上門！\n那麼你想買什麼？\n我這裡有各式各樣好用的小玩意～
+say	[{*}]\nSorry, not interested.\nI just wanted to ask if\nyou've seen a boy around\nhere that's about fifteen\nyears old. He supposedly\nran away from home, so.	[{*}]\n抱歉，我沒興趣。\n我只是想問你，\n有沒有在附近看到一個大約十五歲的男孩？\n聽說他離家出走了。
+say	[Idle Merchant]\nFifteen? My own son is\nthat age... I'm sorry, but\nI haven't seen any lads that\nage around here in the past\nfew days. Though, you might\nwant to ask the other merchants.	[悠閒的市場商人]\n十五歲？我兒子也是這個年紀……\n抱歉，這幾天我沒在附近看到那個年紀的小伙子。\n不過你可以問問其他商人。
+say	[{*}]\nCool. Thanks a lot.	[{*}]\n好，多謝啦。
+say	[Idle Merchant]\nAlright, then!\nGood luck bringing that\nboy home! Oh, and are you\nsure that you don't want\nto take a look around?	[悠閒的市場商人]\n好啦！\n祝你順利把那孩子帶回家！\n喔，對了，你確定不看看我的商品嗎？
+say	[{*}]\nEr, what exactly do\nyou sell here? I can't\nrecognize any of these\ngoods that you're selling.	[{*}]\n呃，你這裡到底在賣什麼？\n你賣的東西我一樣都認不出來。
+say	[Idle Merchant]\nYou know how some restaurants\noffer dishes with mock meat\nmade out of vegetables and\nstuff like wheat gluten, right?	[悠閒的市場商人]\n你知道有些餐廳\n會用蔬菜和麵筋之類的東西\n做成素肉料理吧？
+say	[Idle Merchant]\nGet this: mock vegetables\nmade out of pure meat! Now\nhow's that for the best of both\nworlds? Yeah? Yeah? Here,\nwhy don't you try a sample?	[悠閒的市場商人]\n聽好了：用純肉做的仿蔬菜！\n這樣是不是兩全其美？\n是吧？是吧？\n來，要不要試吃看看？
+say	[{*}]\nWhat the?!\nNo way in hell am\nI putting that in my\nmouth! What the heck\nis that supposed to be?	[{*}]\n搞什麼？！\n我死都不要把那東西放進嘴裡！\n那到底是什麼鬼東西？
+say	[Idle Merchant]\nIt's the world's\nfirst zucchini...\nMade completely out\nof Grade A Sirloin Steak!	[悠閒的市場商人]\n這可是世界第一條……\n完全用頂級沙朗牛排做成的\n櫛瓜喔！
+say	[{*}]\nNo no no! I've got to\ngo and ask those other\nmerchants about that\nmissing boy. Er, but\ngood luck selling that.	[{*}]\n不不不！我得去問其他商人\n那個失蹤男孩的事。\n呃，不過祝你賣得出去。
+say	[{*}]\n(^333333I better ask the other\nmerchants around here if\nthey've seen that boy. I'm\nwasting my time talking to\nthis crazy merchant and his\nridiculous mock vegetables.^000000)	[{*}]\n（^333333我還是去問問附近其他商人\n有沒有看到那個男孩吧。\n跟這個瘋狂商人和他那可笑的仿蔬菜講話，\n根本是在浪費時間。^000000）
+say	[Idle Merchant]\nI'm thinking of quitting\nthis business... No one\nto seems to want whatever\nI'm selling! I definitely can't\nmake a living like this.	[悠閒的市場商人]\n我在考慮收掉這門生意……\n好像沒人想買我賣的東西！\n這樣下去我絕對活不下去。
+say	[{*}]\nExcuse me,\num... Hello?	[{*}]\n不好意思，\n呃……哈囉？
+say	[Idle Merchant]\nOh! Welcome to my shop!\nHow can I help you today?	[悠閒的市場商人]\n喔！歡迎光臨！\n今天有什麼需要嗎？
+say	[{*}]\nActually, I'm not\nhere to buy anything...\nI'm looking for a boy\nnamed Phobe that was\nhere a few days ago.\nHave you seen him?	[{*}]\n其實我不是來買東西的……\n我在找一個叫波畢的男孩，\n他幾天前來過這裡。\n你有看到他嗎？
+say	[Idle Merchant]\nOh! Yeah, last night,\nsome guy asked me to tell\nanyone looking for this guy\nnamed Phobe to give you\na message. Basically, he wants\nyou to come to the ''ice cave.''	[悠閒的市場商人]\n喔！對了，昨晚有個傢伙拜託我，\n如果有人來找一個叫波畢的人，\n就幫他傳個話。\n簡單說，他要你去「冰洞」一趟。
+say	[{*}]\nWho asked you to tell\nme that? How did he know\nthat I'd come over here?\nDoes he know where Phobe\nis? I-Is Phobe alright?	[{*}]\n是誰要你轉告我的？\n他怎麼知道我會來這裡？\n他知道波畢在哪裡嗎？\n佛、波畢沒事吧？
+say	[Idle Merchant]\nNo clue. I told you all\nI know. Let's see, his\nname was... Nogan?\nRogan? Something\nlike that. That's\nall I know, honest.	[悠閒的市場商人]\n不知道。我知道的都告訴你了。\n我想想，他的名字好像是……\n諾甘？羅甘？差不多是那樣。\n我只知道這些，真的。
+say	[Idle Merchant]\nSo the kid's missing,\nhuh? Good luck finding\nhim. Oh, and be careful\nin that ice cave. That place\ncan be plenty dangerous.	[悠閒的市場商人]\n那孩子失蹤了啊？\n祝你找到他。\n喔，還有在冰洞裡要小心。\n那地方可是相當危險。
+say	[Idle Merchant]\nSo yeah, last night,\nsome guy asked me to tell\nanyone looking for this guy\nnamed Phobe to give you\na message. Basically, he wants\nyou to come to the ''ice cave.''	[悠閒的市場商人]\n對了，昨晚有個傢伙拜託我，\n如果有人來找一個叫波畢的人，\n就幫他傳個話。\n簡單說，他要你去「冰洞」一趟。
+say	[Suspicious Man]\nTh-there's not enough\nair here, it's so stuffy!\nHey, get away! You're\nwasting all of my\nprecious oxygen!	[可疑的男子]\n這、這裡空氣不夠，好悶！\n喂，走開！\n你在浪費我寶貴的氧氣！
+say	[{*}]\nExcuse me, but do you\nknow a man named\nRogan? I'm here to--	[{*}]\n不好意思，請問你認識一個叫羅甘的人嗎？\n我是來——
+say	[Suspicious Man]\nHah! I had no idea\nit'd be this simple!\nEasiest money I've\never made! Bwahahaha!\nTime for you to die, kid!	[可疑的男子]\n哈！沒想到這麼簡單！\n這是我賺過最輕鬆的錢！\n哇哈哈哈！\n小子，受死吧！
+say	[Suspicious Man]\nHyah!	[可疑的男子]\n喝！
+say	^3355FFThis suspicious man\nwounded you with a throwing\ndagger, and then threw another\none that you managed to dodge.\nYou quickly retaliate to keep\nhim from further harming you.^000000	^3355FF這名可疑的男子用飛刀傷了你，\n接著又射出一把，被你及時閃過。\n你迅速反擊，不讓他再傷害你。^000000
+say	[Suspicious Man]\nArgh! I...\nI guess I underestimated\nyou! You're a lot stronger\nthan when you're taken by\nsurprise, adventurer!	[可疑的男子]\n啊！我……\n看來我太小看你了！\n冒險家，你比被偷襲時強多了！
+say	[{*}]\nHey, who the hell are\nyou?! Are you Rogan?\nAre you the one that\nkidnapped Phobe?	[{*}]\n喂，你到底是誰？！\n你是羅甘嗎？\n是你綁架了波畢嗎？
+say	[Suspicious Man]\nWhat th--? I didn't\nkidnap nobody! I don't\nknow any Phobe! I was\njust hired to kill you and\nbring your body to my client.\nThis wasn't what I expected.	[可疑的男子]\n什麼——？我沒有綁架任何人！\n我不認識什麼波畢！\n我只是受雇殺了你，\n再把你的屍體交給委託人。\n跟我想的完全不一樣啊。
+say	[Suspicious Man]\nVincent's instructions\nwere to kill anyone that\nasked about Rogan, some\nname he made up. My name\nis Mogan. Gosh... I thought\nyou were a really bad guy.	[可疑的男子]\n文森特的指示是，\n殺掉任何打聽羅甘的人，\n那是他編出來的名字。\n我叫莫根。天啊……\n我還以為你是個大壞蛋。
+say	[Mogan]\nHey, set me straight\nhere. Did you steal\nsomething really\nvaluable, like some\nred jewel or something?	[莫根]\n喂，跟我說清楚。\n你是不是偷了什麼很值錢的東西，\n像是一顆紅寶石之類的？
+say	[{*}]\nHuh? No! Vincent actually\nsent me to look for the guy\nthat stole that jewel, and\nto retrieve it for him!	[{*}]\n嗄？才沒有！\n其實是文森特派我去找偷寶石的人，\n還要我幫他把寶石拿回來！
+say	[Mogan]\nIt looks like he set\nus up, dude. That's...\nThat's really low. Sorry,\nif I had known, I wouldn't\nhave done it. Why would\nhe manipulate us like that?	[莫根]\n老兄，看來他設計了我們。\n這……這也太卑鄙了。\n抱歉，早知道的話我就不會接這個工作了。\n他為什麼要這樣利用我們？
+say	[{*}]\nI don't know...\nI'm going to talk\nto Vincent and make\nhim explain everything.	[{*}]\n我不知道……\n我要去找文森特，\n叫他把一切解釋清楚。
+say	[Kid]\nLeave me alone!	[小孩]\n別管我！
+say	^3355FFYou catch a shining\nglint from this boy's\nback pocket. Perhaps he\nhas the jewel that Vincent\nwants you to retrieve.^000000	^3355FF你瞥見這男孩的後口袋閃了一下。\n也許文森特要你找回的寶石就在他身上。^000000
+say	[{*}]\nHey, you.\nYou must be\nPhobe, right?	[{*}]\n喂，你。\n你就是佛比吧？
+say	[Kid]\nYeah?\nSo what?	[小孩]\n是又怎樣？
+say	[{*}]\nYour father sent\nme here to find you.	[{*}]\n你父親派我來找你。
+say	[Phobe]\nNo! Don't touch me!\nI have no father!\nH-he's dead to me!	[波畢]\n不要！別碰我！\n我沒有父親！\n對、對我來說他已經死了！
+say	[{*}]\nWell, in any case, I need\nto return the jewel that\nyou're hiding in your pocket.\nI know that it really belongs\nto Sir Zhed.  If I don't, then\nyour father will be in trouble.	[{*}]\n不管怎樣，\n我得把你藏在口袋裡的寶石還回去。\n我知道那其實是傑德大人的東西。\n不然的話，你父親會有麻煩的。
+say	[Phobe]\nHah! You mean ''Mister\nVincent!'' That's fine\nby me! That's exactly\nwhy I took this thing!	[波畢]\n哈！你是說「文森特先生」吧！\n那正合我意！\n我拿走這東西就是為了這個！
+say	[{*}]\nOh, yeah? How do you\nthink Ms. Jenny will\nfeel? Do you think\nthat she'll be happy\nhearing about this?	[{*}]\n喔，是嗎？\n那你覺得傑尼女士會怎麼想？\n你認為她聽到這件事會高興嗎？
+say	[Phobe]\n..............................\n...So you know about\nour family secret, huh?\nAlright, I'll give this to\nyou. But I'm doing this for\nmy mom, and not for him!	[波畢]\n……………………\n……所以你知道我們家的祕密了？\n好吧，這個給你。\n不過我是為了我媽才這麼做，不是為了他！
+say	^3355FFPhobe gingerly pulls\nthe shining red jewel\nfrom his pocket and\nreluctantly hands it to you.^000000	^3355FF波畢小心翼翼地從口袋掏出那顆閃亮的紅寶石，\n不情願地交給你。^000000
+say	[Phobe]\nJust so you know,\nI don't plan on going\nback home! Well, just\nnot this second anyway.\nBut let my mom know that\nI'm fine and not to worry.	[波畢]\n先說好，我可不打算回家！\n嗯，至少現在不想。\n不過幫我跟我媽說我很好，\n叫她別擔心。
+say	[{*}]\nAlright, I'll tell your mom\nBut you should be getting\nback to them soon. Your\nfather took a really big\nrisk covering up for you.	[{*}]\n好，我會告訴你媽。\n不過你應該早點回到他們身邊。\n你父親為了替你掩護，\n冒了很大的風險。
+say	[Phobe]\nHmpf! I...\nI don't care!	[波畢]\n哼！我……\n我才不在乎！
+say	^3355FFIt doesn't look like\nyou can force Phobe to\nreturn home for now, so\nyou should bring this red\njewel back to Vincent.^000000	^3355FF看來現在沒辦法強迫波畢回家，\n你應該先把這顆紅寶石拿回去給文森特。^000000
+say	[Phobe]\nI... I'm not ready\nto go back home just\nfine, and let Mister Vincent\nknow that I'm not sorry\nfor what I did, okay?!	[波畢]\n我……我還沒準備好回家，\n而且你去跟文森特先生說，\n我對自己做的事一點也不後悔，聽到沒？！
+say	[{*}]\nYou know, you should\nquit making trouble and\nlisten to your parents.	[{*}]\n我說啊，你別再惹麻煩了，\n聽你爸媽的話吧。
+say	[Phobe]\nYou're not the boss\nof me! Mind your own\nbusiness! Jeez louise!	[波畢]\n你又不是我的誰！\n少管閒事！真是的！
+say	[{*}]\nI can't mind my own\nbusiness if your actions\nare causing this much trouble\nto so many other people! You\nneed to act more responsibly!	[{*}]\n你的所作所為給這麼多人添了麻煩，\n我怎麼可能不管！\n你做事要更負責任一點！
+say	[Phobe]\nMmmrrrr...\nGosh... Fine.	[波畢]\n唔唔唔……\n真是的……好啦。
+say	[Katinshuell]\nIf I had only turned\nmyself in... Maybe if I had\nmade an effort to pay for\nmy crime, me and Bruspetti\ncould have had a chance...	[卡汀休爾]\n要是當初我去自首……\n要是我努力為自己的罪贖罪，\n我和布魯也許還有機會……
+say	[Katinshuell]\nPlease... Please just\nleave me alone. I've lost\nthe woman I love because\nof something stupid I did\nin the past. If you want to\nturn me in, go ahead...	[卡汀休爾]\n拜託……拜託別管我。\n因為我過去做的蠢事，\n我失去了心愛的女人。\n你想舉發我的話，就去吧……
+say	[Katinshuell]\nI suppose it's my\nfate to bear this guilt.\nIt's already destroyed my\nbest chance of ever being\ntruly happy. Bruspetti...	[卡汀休爾]\n我想背負這份罪惡感\n大概就是我的命吧。\n它已經毀了我得到真正幸福的最好機會。\n布魯……
+say	[Katinshuell]\nI suppose there's\nno reason to hide\nanything anymore...\nYou've probably figured\nthe important stuff by now...	[卡汀休爾]\n我想已經沒必要再隱瞞什麼了……\n重要的部分你大概也都猜到了……
+say	[Katinshuell]\nI used to work as one\nof the security guards in\nLighthalzen. We basically\nwatched the border between\nthe rich area and the slums.	[卡汀休爾]\n我以前是里希塔樂鎮的警衛之一。\n基本上就是看守富人區和貧民窟之間的邊界。
+say	[Katinshuell]\nI actually was ordered\nto kill someone that was\nrepeatedly moving between\nthe slums and the rich area.\nHe was a wealthy kid...\nDidn't really deserve it.	[卡汀休爾]\n其實我曾經奉命殺了一個人，\n他經常在貧民窟和富人區之間來回。\n他是個有錢人家的孩子……\n根本罪不至死。
+say	[Katinshuell]\nI was paid a lot of money\nto do it. At first, I thought\nI was just doing my job. You\nknow, I mean, the law was on\nmy side. But the boy's blood\nwouldn't wash off my hands...	[卡汀休爾]\n我收了很多錢去做這件事。\n一開始我以為自己只是在執行任務。\n我是說，法律站在我這邊。\n但那孩子的血怎麼也洗不掉……
+say	[Katinshuell]\nI was scared to kill him,\nbut once I did it, the guilt\nand the torment has been\nunbearable! I haven't been\nable to sleep... That's why\nI had to leave Lighthalzen.	[卡汀休爾]\n殺他的時候我很害怕，\n但動手之後，\n那份罪惡感和折磨讓我無法承受！\n我一直睡不著……\n所以我才不得不離開里希塔樂鎮。
+say	[Katinshuell]\nBruspetti shocked me when\nshe had learned about what\nI did back then. My one true\nlove... She couldn't bear the\ntruth. When she heard it from\nmy own lips, she went mad...	[卡汀休爾]\n布魯知道我當年做的事之後，\n她的反應讓我很震驚。\n我唯一的真愛……她無法承受真相。\n聽我親口說出來後，她就瘋了……
+say	[Katinshuell]\nI couldn't stop her...\nI struggled, and tried to\nsave her, but she managed\nto drown herself in Freya's\nSpring. She's gone from my\nlife. Just like that. Forever.	[卡汀休爾]\n我阻止不了她……\n我拚命想救她，\n但她還是在菲依雅之泉投水自盡了。\n她就這樣離開了我的人生。永遠離開了。
+say	[Katinshuell]\nI came here after\nkilling a man to start\na new life, maybe get\na clean slate, but I end up\nindirectly killing the woman\nI love. Why God?! Why?!	[卡汀休爾]\n殺了人之後，我來到這裡想重新開始，\n也許能洗清一切，\n結果卻間接害死了我心愛的女人。\n神啊，為什麼？！為什麼？！
+say	[Katinshuell]\nAre you happy now?\nAre you happy now that?\nI've told you the truth?\nDoesn't that make me and\nyou feel so much better?!	[卡汀休爾]\n你現在滿意了嗎？\n我把真相告訴你，\n你滿意了嗎？\n這樣我們兩個是不是都好過多了？！
+say	[Katinshuell]\n...............................\nGod! My life sucks!	[卡汀休爾]\n……………………\n天啊！我的人生真是爛透了！
+say	[Katinshuell]\n^333333*Pant pant*^000000\nAfter all this\ntime... I thought\nI could run away...\nBut the voices still\nh-haunt me... Ha ha ha...	[卡汀休爾]\n^333333＊喘氣＊^000000\n過了這麼久……\n我以為自己逃得掉……\n可是那些聲音還、還纏著我……\n哈哈哈……
+say	[Katinshuell]\nI...\nI don't deserve this!\nWhy do you keep hounding\nme with these questions?	[卡汀休爾]\n我……\n我不該受這種罪！\n你為什麼一直拿這些問題逼問我？
+say	[{*}]\nDid... Did something\nhappen when Bruspetti\nconfronted you at Freya's\nSpring? What did exactly\ndid she learn about\nyou in Lighthalzen?	[{*}]\n布、布魯在菲依雅之泉\n質問你的時候，發生了什麼事？\n她到底知道了你在里希塔樂鎮的什麼事？
+say	[Katinshuell]\nI... I don't have\nto tell you anything!	[卡汀休爾]\n我……我沒必要告訴你任何事！
+say	[{*}]\nHow can you say that?!\nI just read in Bruspetti's\ndiary that she learned\nsomething horrible about\nyou, and it involved a\nKnife... just like this one.	[{*}]\n你怎麼能這麼說？！\n我剛在布魯的日記裡看到，\n她知道了一件關於你的可怕的事，\n而且跟一把短劍有關……\n就像這把一樣。
+say	[Katinshuell]\n.........!\n.............\nNOoo! I'm sorry, it's\nmy fault! I was desperate!\nYou don't understand how\nI used to live, you d-don't--!	[卡汀休爾]\n………！\n…………\n不～！對不起，是我的錯！\n我當時走投無路！\n你不懂我以前是怎麼過日子的，\n你、你不懂——！
+say	[{*}]\nHuh...?\nMr. Katinshuell?	[{*}]\n咦……？\n卡汀休爾先生？
+say	[{*}]\n(^333333He's still resisting\nme... How can I get\nhim to reveal the truth?^000000)	[{*}]\n（^333333他還在抗拒……\n要怎樣才能讓他說出真相呢？^000000）
+say	[{*}]\nLet's see...\nOh this entry looks\ninteresting. It's all\nabout you, Katinshuell.	[{*}]\n我看看……\n喔，這篇看起來很有意思。\n寫的全是你喔，卡汀休爾。
+say	- Date: OOXX -\nI'm so in love with him,\nbut he always changes the\nsubject whenever I ask him\npersonal questions about his\npast. Could it be that he's\nhiding something from me?	－日期：OOXX－\n我好愛他，\n可是每次問起他過去的私事，\n他總是轉移話題。\n難道他有什麼事瞞著我嗎？
+say	- Date: OOXX -\nIs it another woman?\nI can't help but feel\njealous! I need to know.\nThat's why I've decided to\ngo to Lighthalzen and see\nwhat I can find out.	－日期：OOXX－\n是別的女人嗎？\n我忍不住吃醋！我一定要知道。\n所以我決定去里希塔樂鎮，\n看看能查到什麼。
+say	- Date: OOXO -\nDear Diary,\nToday I just learned\nthe horrible truth... I need\nto make him confess it to\nme. I hope we can still be\ntogether after all of this...	－日期：OOXO－\n親愛的日記：\n今天我知道了可怕的真相……\n我一定要讓他親口向我坦白。\n希望經歷這一切之後，\n我們還能在一起……
+say	- Date: OOXO -\nBut I don't know if\nI can live with this!\nThe man I love... It's\nunthinkable that he'd\nuse a Knife t-to... I just\nwant to throw up.	－日期：OOXO－\n可是我不知道自己能不能接受！\n我愛的男人……\n真不敢相信他會用短劍去、去……\n我好想吐。
+say	- Date: OOXO -\nI'm planning to meet him\ntomorrow at Freya's Spring.\nI can't help but look at him\ndifferently now, but still...\nHe's the man I truly love.	－日期：OOXO－\n我打算明天在菲依雅之泉跟他見面。\n雖然我已經無法用以前的眼光看他，\n但是……\n他仍是我真心愛著的男人。
+say	- Date: OOXO -\nI hope that I have\ngood news the next\ntime I write in this diary...\nWell, here's hoping.	－日期：OOXO－\n希望下次寫日記的時候，\n會是好消息……\n嗯，但願如此。
+say	[{*}]\nWell, that was\nthe very last page...\nWhat happened when\nBruspetti confronted\nyou at Freya's Spring?	[{*}]\n嗯，這就是最後一頁了……\n布魯在菲依雅之泉質問你的時候，\n到底發生了什麼事？
+say	[Katinshuell]\n.........\nI... I...\n.........	[卡汀休爾]\n………\n我……我……\n………
+say	[Katinshuell]\nDamn it! I don't want to\nthink about her anymore!\nGet away from me, and take\nBruspetti's diary with you!	[卡汀休爾]\n可惡！我不想再想起她了！\n離我遠一點，\n把布魯的日記也帶走！
+say	[{*}]\nWhat?! No way, not after\nthat little outburst about\nkilling or not killing Bruspetti!\nFine, if you're not going to\ntalk, then I'm going to flip\nthrough this diary for answers.	[{*}]\n什麼？！才不要，\n你剛才都激動地說什麼殺不殺布魯了！\n好吧，既然你不說，\n我就翻這本日記找答案。
+say	[Katinshuell]\nHa ha ha...\nIs this some sort\nof interrogation?\nI-I've done nothing\nwrong! Go ahead,\nask me anything!	[卡汀休爾]\n哈哈哈……\n這是在審問我嗎？\n我、我什麼壞事都沒做！\n儘管問吧，想問什麼都行！
+say	[{*}]\nAlright then, why\ndon't you explain this?	[{*}]\n好啊，那你解釋一下這個吧？
+menu	Mr. Shendar's House	孫達魯先生的家
+menu	Freya's Spring	菲依雅之泉
+menu	Bruspetti	布魯
+say	[{*}]\nMr. Shendar, Bruspetti's\nfather, says that someone\nhas been sneaking into his\nhouse for some reason.\nNow, why would you do that?	[{*}]\n布魯的父親孫達魯先生說，\n有人不知為何一直偷偷溜進他家。\n說吧，你為什麼要這麼做？
+say	[{*}]\nYou recognized\nBruspetti's diary\npretty quickly...\nAnd you did mention\nyou were looking for it.	[{*}]\n你一眼就認出布魯的日記了……\n而且你還說過你一直在找它。
+say	[Katinshuell]\nHmpf! S-stop\ntalking crazy talk!\nI don't know what\nyou're talking about!	[卡汀休爾]\n哼！別、別說瘋話了！\n我不知道你在說什麼！
+say	[{*}]\nYou know, I found out\nthat Bruspetti was planning\non going to Lighthalzen.\nIt seems that she needed\nto learn something really\nimportant over there...	[{*}]\n我查到布魯原本打算去里希塔樂鎮。\n她似乎是要去那裡\n查一件非常重要的事……
+say	[Katinshuell]\nNo...!\nShe couldn't have...!	[卡汀休爾]\n不……！\n她不可能……！
+say	[{*}]\nAlright. It's no use\npretending that you don't\nknow her. You were her\nboyfriend, weren't you?\nWhat would she be trying\nto find in Lighthalzen?	[{*}]\n好了，再假裝不認識她也沒用。\n你是她的男朋友，對吧？\n她想在里希塔樂鎮查什麼？
+say	[Katinshuell]\nNo! No no no!\nShut up! Shut up!\nPlease! Just leave\nme alone! Get away\nfrom me right now!	[卡汀休爾]\n不！不不不！\n閉嘴！閉嘴！\n拜託！別管我！\n馬上離我遠一點！
+menu	Recent Break-up	最近分手的事
+say	[{*}]\nSo while she was away\nin Lighthalzen, you snuck\nin Mr. Shendar's house and--	[{*}]\n所以趁她去里希塔樂鎮的時候，\n你偷偷溜進孫達魯先生的家，然後——
+say	[Katinshuell]\nY-yes! Yes, that's right!\nIt's because I was so worried\nabout her! I had no idea that\nshe went all the way over to\nLighthalzen! Ha ha! Ha ha!	[卡汀休爾]\n對、對！沒錯，就是這樣！\n因為我太擔心她了！\n我完全不知道她跑去那麼遠的里希塔樂鎮！\n哈哈！哈哈！
+say	[{*}]\n...............................\n(^333333Nuts! I think that\nbackfired, so I'm going\nto have to try this again.)^000000	[{*}]\n……………………\n（^333333糟了！好像弄巧成拙了，\n只好再試一次。）^000000
+say	[{*}]\nSo while she was away\nin Lighthalzen, you went\nto Freya's Spring, all\nby yourself, didn't you?!	[{*}]\n所以趁她去里希塔樂鎮的時候，\n你一個人跑去菲依雅之泉，對吧？！
+say	[Katinshuell]\n......\n.........\nUm? ...Yes.	[卡汀休爾]\n……\n………\n嗯？……對。
+say	[{*}]\nWait a second! Your break-up\nand Bruspetti's sudden need\nto investigate something in\nLighthalzen... They're related\nsomehow, aren't they?	[{*}]\n等一下！你們分手的事，\n還有布魯突然要去里希塔樂鎮調查……\n這兩件事有關聯，對吧？
+say	[Katinshuell]\n......\n.........\nNo! It's not true!	[卡汀休爾]\n……\n………\n不！不是那樣的！
+menu	Mr. Shendar's house	孫達魯先生的家
+say	[{*}]\nHmm... Why are you\nalways hanging out at\nFreya's Spring alone?\nAnd why has Bruspetti\nnot returned home yet?	[{*}]\n嗯……你為什麼老是\n一個人待在菲依雅之泉？\n還有，布魯為什麼到現在還沒回家？
+say	[Katinshuell]\n...Will you stop talking nonsense?\nWhat is your evidence to convict me with the crime?\nI don't wish to hear you any longer.	[卡汀休爾]\n……你能不能別再胡說八道了？\n你有什麼證據能定我的罪？\n我不想再聽你說話了。
+say	[{*}]\nEven after you killed Bruspetti,\nyou became worried about another possibility.\nSo you were plotting to get rid of the possibility, too.	[{*}]\n就算殺了布魯之後，\n你還是擔心另一種可能。\n所以你也打算把那個可能除掉。
+say	[Katinshuell]\nNo! Stop it! Stop!\nAre you implying that\nI killed her?! I didn't!\nQuit this nonsense\nbefore I get really angry!	[卡汀休爾]\n不！住口！住口！\n你是說我殺了她嗎？！我沒有！\n別再胡說了，不然我真的要生氣了！
+say	[{*}]\nFreya's Spring.\nWhy are you always\nhanging around there\nby yourself, eh?	[{*}]\n菲依雅之泉。\n你為什麼老是一個人待在那裡，嗯？
+say	[Katinshuell]\n...............................\nIt's because I really\nmiss my ex-girlfriend.	[卡汀休爾]\n……………………\n因為我很想念我的前女友。
+say	[{*}]\nOh. Right.\nThat's a pretty\ngood reason.	[{*}]\n喔，對喔。\n這理由還挺合理的。
+say	[{*}]\nIf Bruspetti is not\nyour girlfriend, then...\nWho is?! Answer that!	[{*}]\n如果布魯不是你的女朋友，\n那……是誰？！回答我！
+say	[Katinshuell]\n...............................\nFine, fine. You win.\nShe was my ex-girlfriend.\nI just don't like talking\nabout Bruspetti, that's all.\nNow will you leave me alone?	[卡汀休爾]\n……………………\n好啦，好啦。你贏了。\n她是我的前女友。\n我只是不喜歡談布魯而已。\n這樣你可以不要煩我了吧？
+say	[{*}]\n(^333333Nuts! He wasn't supposed\nto cave in like that! I need\nto question him again until\nmy gut feeling is satisfied!^000000)	[{*}]\n（^333333糟了！他不該這麼快就認了！\n我得再問他一次，\n直到我的直覺滿意為止！^000000）
+say	[Katinshuell]\nOh, it's you again.\nWhat do you want now?\nI just told you that I'm not\nin the mood for talking with\nanyone. I'm still coping with\nbreaking up with my girlfriend.	[卡汀休爾]\n喔，又是你。\n你又想怎樣？\n我剛說過我沒心情跟任何人講話。\n我還在調適跟女朋友分手的事。
+say	[{*}]\nKatinshuell... I get the\nfeeling that you're hiding\nsomething. By any chance,\nwas Bruspetti your girlfriend?	[{*}]\n卡汀休爾……\n我總覺得你在隱瞞什麼。\n布魯該不會是你的女朋友吧？
+say	[Katinshuell]\nHuh?! Er, wh-wh-what?\nWhat makes you think that?\nThat's none of your business!\nBesides, don't you think that\na girl like her is too good\nfor some guy like me?!	[卡汀休爾]\n嗄？！呃，什、什、什麼？\n你怎麼會這麼想？\n這不關你的事！\n再說，你不覺得像她那樣的女孩，\n對我這種人來說太高攀了嗎？！
+say	[{*}]\nI don't have any real\nreason to suspect you of\nanything, but my gut feeling\nand the way you reacted isn't\nvery reassuring. Well, I guess\nI can flip through this book...	[{*}]\n我沒有真正的理由懷疑你，\n但我的直覺和你的反應\n實在不怎麼讓人放心。\n嗯，我想我可以翻翻這本書……
+say	[Katinshuell]\nHey! Hey that's...\nThat's Bruspetti's diary!\nI-I've been looking for-- um...	[卡汀休爾]\n喂！喂，那是……\n那是布魯的日記！\n我、我一直在找——呃……
+say	[{*}]\nHey! How would you\nknow about that?!\nTell me the truth!\nActually, you know what?\nWhy don't we look at the\ntruth together? How's that?	[{*}]\n喂！你怎麼會知道這個？！\n說實話！\n其實，你知道嗎？\n我們何不一起來看看真相？如何？
+say	^3355FFYou nonchalantly\ntoss the diary at\nKatinshuell's feet,\nand it opens to one of\nthe pages in the middle.^000000	^3355FF你若無其事地把日記丟到卡汀休爾腳邊，\n日記剛好翻開在中間的某一頁。^000000
+say	[Katinshuell]\n......!	[卡汀休爾]\n………！
+say	[Katinshuell]\nArgh! I'm so depressed.\nHonestly, I just want to\nbe left by myself for a really\nlong time. What the heck do you\nwant to ask me about, anyway?	[卡汀休爾]\n唉！我好沮喪。\n說真的，我只想一個人靜一靜，\n靜很久很久。\n你到底想問我什麼？
+say	[Katinshuell]\nLighthalzen...?\na city in the Schwarzwald\nRepublic. That, and it's\na tough place to live in.\nThat's all I really know...	[卡汀休爾]\n里希塔樂鎮……？\n秀發茲發德共和國的一座城市。\n另外，那是個很難生活的地方。\n我知道的就這麼多……
+say	[Katinshuell]\n...It's been a while\nsince I heard that name.\nBruspetti... She's pretty\npopular around this town...\nEveryone liked her. Is that\nall you wanted to know?	[卡汀休爾]\n……好久沒聽到這個名字了。\n布魯……她在這鎮上很受歡迎……\n大家都喜歡她。\n你想知道的就這些？
+say	[Katinshuell]\nFreya's Spring...\nThat's just a park\nwhere old people and\ncouples sort of hang out.\nI don't like going there,\nthough. You shouldn't, either.	[卡汀休爾]\n菲依雅之泉……\n那只是老人家和情侶\n常去閒晃的公園。\n不過我不喜歡去那裡，\n你最好也別去。
+say	[Katinshuell]\n...{*}?\nWhat? I don't understand you...	[卡汀休爾]\n……{*}？\n什麼？我聽不懂你在說什麼……
+say	[Katinshuell]\nYou happy, now?\nQuit trying to pry into\nmy personal business,\nand just enjoy touring this\nlittle town. That's what\nyou came to do, right?	[卡汀休爾]\n這樣你滿意了吧？\n別再打探我的私事了，\n好好逛逛這座小鎮吧。\n你本來就是來觀光的，對吧？
+say	[Katinshuell]\nUh... \nI just told you that I broke\nup with my girlfriend. You\nknow, I kinda sorta wanna\nbe left alone. Go away...	[卡汀休爾]\n呃……\n我剛說過我跟女朋友分手了。\n所以我有點想一個人靜一靜。\n走開吧……
+say	[Katinshuell]\nEh? Oh, it's one of you\nguys, those do-gooder\nadventurers. You must not\nhave anything else to do...\nOtherwise, why talk to me?	[卡汀休爾]\n嗯？喔，是你們這種\n愛管閒事的冒險家啊。\n你一定是閒到沒事做了……\n不然幹嘛跟我說話？
+say	[Katinshuell]\nGeez... I know you guys go\naround solving problems,\nbut this is one thing you\ncan't handle. Me and my\ngirlfriend are history now.\nIt's over between us.	[卡汀休爾]\n唉……我知道你們到處幫人解決問題，\n但這件事你們可處理不了。\n我和女朋友已經結束了。\n我們之間完了。
+say	[Katinshuell]\nYou're an adventurer,\nso I don't think you'd \nunderstand how difficult\nit is to live a quiet, peaceful\nlife. When you've lived through\ncertain things, it's tough.	[卡汀休爾]\n你是冒險家，\n我想你不會懂\n要過安靜平穩的日子有多難。\n一旦經歷過某些事，就很難了。
+say	[Katinshuell]\nWhen you're busy, you're\ndistracted. But even if I'm\nleft all alone, these thoughts\nof mine never cease to haunt me...	[卡汀休爾]\n忙的時候還能分心。\n可是就算我一個人待著，\n那些念頭還是一直糾纏著我……
+say	[Katinshuell]\nWhen you're busy, you're\ndistracted. But even if I'm\nleft all alone, these thoughts of mine never cease to haunt me...	[卡汀休爾]\n忙的時候還能分心。\n可是就算我一個人待著，\n那些念頭還是一直糾纏著我……
+say	[Katinshuell]\nI don't need any more\nexcitement in my life.\nI just want to live quietly,\naway from other people,\nand to be left all alone for\nsome semblance of peace.	[卡汀休爾]\n我的人生不需要再多什麼刺激了。\n我只想遠離人群，安安靜靜地生活，\n一個人待著，求得一點平靜。
+say	[Katinshuell]\nDo you believe in karma?\nI do... No matter what you\ndo, even if you don't get\ncaught, somehow it just\ncatches up to you.	[卡汀休爾]\n你相信因果報應嗎？\n我相信……不管你做了什麼，\n就算沒被抓到，\n報應總會找上門來。
+say	[Katinshuell]\nHave you ever felt\nguilty about something,\nbut hid from the truth?\nLet me tell you that it must\nbe a painful experience. It's\nbetter to confess when you can.	[卡汀休爾]\n你有沒有對某件事感到內疚，\n卻選擇逃避真相？\n我告訴你，那一定很痛苦。\n能坦白的時候，還是坦白比較好。
+say	[Mr. Shendar]\nWhen will my precious\ndaughter Bruspetti be\ncoming home? I'm sure that\nshe can take care of herself,\nbut a father can't help but\nworry himself to death.	[孫達魯]\n我的寶貝女兒布魯\n什麼時候才會回家呢？\n我相信她照顧得了自己，\n但做父親的就是忍不住擔心得要命。
+say	[Mr. Shendar]\nAh, if you happen to\nsee my daughter in your\ntravels, please tell her\nthat her daddy is waiting\nfor her to come home.\nThanks, adventurer.	[孫達魯]\n啊，如果你在旅途中碰巧遇見我女兒，\n請告訴她爸爸在等她回家。\n謝謝你，冒險家。
+say	[Mr. Shendar]\nSo you have a pretty\ngood idea of who was\nsneaking around my house?	[孫達魯]\n所以你大概知道\n是誰在我家附近鬼鬼祟祟了？
+say	[{*}]\nWell, I suspect this guy\nnamed Katinshuell because\nhe might have been Bruspetti's\nboyfriend and he's been acting\nfunny. Still, I don't have any\nreal evidence of that.	[{*}]\n嗯，我懷疑一個叫卡汀休爾的人，\n因為他可能是布魯的男朋友，\n而且舉止很奇怪。\n不過我還沒有任何真正的證據。
+say	[Mr. Shendar]\nBruspetti's boyfriend?!\nHmpf! I don't like that\nboy already. I haven't\nmet him yet, but its my\nsolemn duty as a father\nto hate and distrust him!	[孫達魯]\n布魯的男朋友？！\n哼！我已經開始討厭那小子了。\n雖然還沒見過他，\n但身為父親，\n討厭他、不信任他是我神聖的義務！
+say	[Mr. Shendar]\nHey! Hey! Are you\nthe pervert that's been\nsneaking into my house\nto prey on my daughter?!	[孫達魯]\n喂！喂！\n你就是那個一直溜進我家、\n想對我女兒下手的變態嗎？！
+say	[{*}]\nWha--?\nNo, I'm just a--	[{*}]\n什——？\n不是，我只是——
+say	[{*}]\nOw! What did\nyou do that for?	[{*}]\n好痛！\n你幹嘛打我？
+say	[Mr. Shendar]\nStill alive, eh? Hmpf!\nI'll finish you off! I'll...\nEr, huh?! Wait, I think\nI know you. You're that\nadventurer that's been\nhere before, right?	[孫達魯]\n還活著啊？哼！\n我來解決你！我要……\n呃，嗯？！等等，我好像認得你。\n你是之前來過這裡的那個冒險家，對吧？
+say	[Mr. Shendar]\nOh... I think I've made\na mistake. I thought you\nwere that person that's\nbeen prowling around my\nhouse. I don't know who he,\nbut I'm sure it's not you...	[孫達魯]\n喔……我好像搞錯了。\n我還以為你就是\n那個在我家附近鬼鬼祟祟的人。\n我不知道他是誰，\n但我確定不是你……
+say	[{*}]\nWait, wait...\nSo someone has been\nsneaking around here?\nThat's weird. Wait, that\nguy, the one that might\nbe Bruspetti's boyfriend...	[{*}]\n等等，等等……\n所以有人一直在這附近鬼鬼祟祟？\n真奇怪。等等，那傢伙，\n那個可能是布魯男朋友的人……
+say	[{*}]\nRight, his name was\nKatinshuell. That guy's\nbeen acting really funny.\nMaybe he was the one sneaking\naround here? I'd better go\nand ask him about this...	[{*}]\n對了，他叫卡汀休爾。\n那傢伙的舉止一直很奇怪。\n也許在這附近鬼鬼祟祟的就是他？\n我最好去問問他……
+say	[Mr. Shendar]\nWait, where are\nyou going? I... I'm\nsorry for hitting you?	[孫達魯]\n等等，你要去哪裡？\n我……打了你，對不起？
+say	[Mr. Shendar]\nCurses! If that guy is my\ndaughter's boyfriend, and he's\ntrespassing into my home, then\nhe could be really dangerous.\nIt's too bad that I can't ask\nBruspetti anything about him...	[孫達魯]\n可惡！如果那傢伙是我女兒的男朋友，\n還擅自闖進我家，\n那他可能非常危險。\n可惜我沒辦法問布魯他的事……
+say	[Mr. Shendar]\nHm... Alright, adventurer.\nIf you can find it, I'll allow\nyou to take and read my\ndaughter's diary. We need\nto learn more about this guy\nKatinshuell. If he's dangerous...	[孫達魯]\n嗯……好吧，冒險家。\n如果你找得到，\n我允許你拿走我女兒的日記來看。\n我們得多了解卡汀休爾這傢伙。\n萬一他很危險……
+say	[Mr. Shendar]\nI'm sorry... I'm asking you\nfor your help... But there's\nnothing else I can do as her\nfather. Besides, adventurers\nlike you can offer her the\nbest protection...	[孫達魯]\n對不起……還要拜託你幫忙……\n但身為她的父親，我也無能為力。\n而且像你這樣的冒險家，\n最能保護她了……
+say	[Mr. Shendar]\nCurses! I should have never\nmentioned my daughter's\ndiary to an adventurer like\nyou! I know that your kind\nis naturally too curious...!	[孫達魯]\n可惡！我真不該跟你這種冒險家\n提起我女兒的日記！\n我就知道你們這種人天生好奇心太重……！
+say	[Mr. Shendar]\nWhat? My daughter went\nto Lighthalzen? She doesn't\nknow anyone there. Hmm, maybe\nthat's the place where she was\nplanning to go to learn more\nabout what was bothering her.	[孫達魯]\n什麼？我女兒去了里希塔樂鎮？\n她在那裡誰也不認識啊。\n嗯，也許她就是打算去那裡，\n弄清楚讓她煩心的事。
+say	[Mr. Shendar]\nYes, she was very generic:\n''Dad, I need to go somewhere.''\nand ''There's something I need\nto make sure of.'' Leaving out\nall the details does not put\na doting father at ease!	[孫達魯]\n對，她說得很籠統：\n「爸，我得出門一趟。」\n還有「有件事我得確認一下。」\n細節全都不說，\n叫疼女兒的老爸怎麼放心得下！
+say	[Mr. Shendar]\nWell, thank you for letting\nme know where she might be.\nNow, I wish I knew what she\nwas planning on doing. Maybe\nshe wrote something about it\nin her diary? Yes, perhaps...	[孫達魯]\n嗯，謝謝你告訴我她可能在哪裡。\n真希望我知道她打算做什麼。\n也許她在日記裡寫了些什麼？\n對，說不定……
+say	[Mr. Shendar]\nNo! I can't do it!\nAs a loving father, I can't\nallow myself to invade my\nprecious daughter's privacy.\nEven if she did carelessly leave\nher diary on top of her drawer.	[孫達魯]\n不！我不能這麼做！\n身為慈愛的父親，\n我不能侵犯寶貝女兒的隱私。\n就算她隨手把日記放在抽屜上面也一樣。
+say	[Mr. Shendar]\nOh, but how a father\nworries. Will my sweet,\ndarling Bruspetti be alright?	[孫達魯]\n喔，做父親的就是會擔心。\n我那可愛的寶貝布魯會沒事吧？
+say	[Mr. Shendar]\nI miss my daughter. Yes,\nthe house smells different\nwithout her around. It's a little\nweird to be talking about this,\nbut Bruspetti always did smell\nnice, just like her mother.	[孫達魯]\n我好想女兒。是啊，\n她不在，家裡的味道都不一樣了。\n說這個有點怪，\n不過布魯身上總是香香的，\n就跟她母親一樣。
+say	[Mr. Shendar]\nEven if they didn't wear\nperfume, they had this\ndistinctively pleasant\nscent about them. I guess\nit must be pheremonal?	[孫達魯]\n就算不擦香水，\n她們身上也有一種獨特的好聞香氣。\n我想大概是費洛蒙吧？
+say	[Mr. Shendar]\nTake my advice: never\nhave a daughter! You worry\ntoo much about them, and they\nneglect their parents once\nthey grow up! I bet she's\nhaving a grand old time...	[孫達魯]\n聽我的勸：千萬別生女兒！\n你會為她們操太多心，\n等她們長大了又不理爸媽！\n我敢說她現在一定玩得很開心……
+say	[Mr. Shendar]\nConfound it...!\nWhoever that guy is,\nhe better not try any funny\nbusiness! As her father, I have\nthe legal right to wring his\nlittle neck! At least, I should...	[孫達魯]\n氣死我了……！\n不管那傢伙是誰，\n最好別給我亂來！\n身為她的父親，\n我有權依法扭斷他的脖子！\n至少，我應該有……
+say	[Mr. Shendar]\nI just found out that\nmy precious daughter has\nbeen going out with someone.\nShe went to some other town\nfor this boy, and I haven't\nheard a word from her since!	[孫達魯]\n我剛發現我的寶貝女兒\n在跟某個人交往。\n她為了那小子跑去別的城鎮，\n之後就音訊全無！
+say	[Mr. Shendar]\nProbably on some lovey\ndovey trip with whoever that\nboy is. She's been gone an\nawful long time, but she's\nalso an adult now. I... I guess\nshe should be just fine.	[孫達魯]\n大概是跟那小子去甜蜜旅行了吧。\n她離家很久了，\n不過她也已經是大人了。\n我……我想她應該沒事吧。
+say	[Mr. Shendar]\nI just found out that\nmy precious daughter has\nbeen going out with someone.\nShe went to some other town\nto see this boy, and I haven't\nheard a word from her since!	[孫達魯]\n我剛發現我的寶貝女兒\n在跟某個人交往。\n她跑去別的城鎮見那小子，\n之後就音訊全無！
+say	[Lachellen]\nIf you happen to see\nBruspetti, tell her to\ncome talk to me. I need\nto know whether I figured\nout who her boyfriend is!\nI can't wait to see her~	[羅雪蓮]\n如果你碰巧遇到布魯，\n叫她來找我聊聊。\n我想知道我有沒有猜中她男朋友是誰！\n好想見她喔～
+say	[Lachellen]\nOh, hello again~\nIs there any way I can\nhelp you this time? I know\nyou're looking for Bruspetti,\nso I'll help you if you have\nany questions for me~	[羅雪蓮]\n喔，又見面了～\n這次有什麼我能幫忙的嗎？\n我知道你在找布魯，\n有什麼問題儘管問我喔～
+say	[Lachellen]\nLighthalzen? Oh, that's\nright! Bruspetti did ask\nme about Lighthalzen a while\nago. Yes, she seemed really\ninterested in learning more\nabout that place recently.	[羅雪蓮]\n里希塔樂鎮？喔，對了！\n布魯前陣子確實問過我里希塔樂鎮的事。\n對，她最近好像\n很想多了解那個地方。
+say	[Lachellen]\nFreya's Spring?\nOh, I like that place!\nSpeaking of which, I know\nsomeone named Katinshuell\nthat went there pretty often.\nUsually men don't go alone...	[羅雪蓮]\n菲依雅之泉？\n喔，我喜歡那裡！\n說到這個，我認識一個叫卡汀休爾的人，\n他很常去那裡。\n男生通常不會一個人去的……
+say	[Lachellen]\nWait, that's the place\nI told you about, where\nBruspetti and her boyfriend\nusually met. Do you think\nshe and Katinshuell...?\nOoh, maybe I figured it out!	[羅雪蓮]\n等等，那就是我跟你說過的地方，\n布魯和她男朋友常在那裡約會。\n你覺得她跟卡汀休爾……？\n喔～說不定被我猜中了！
+say	[Lachellen]\nBut yeah, that place is\nusually filled with couples,\nso you look like a real loser\nif you go there alone. That's\nwhy I want a boyfriend now...	[羅雪蓮]\n不過那裡通常都是情侶，\n一個人去會看起來很魯。\n所以我現在好想要男朋友……
+say	[Lachellen]\nOh, I'm sorry...\nI don't know anything\nabout {*}.	[羅雪蓮]\n喔，抱歉……\n我對{*}一無所知。
+say	[Lachellen]\nWell, I don't know if\nyou learned anything\nimportant from me,\nbut I hope I helped\nyou, even if it was\njust a little bit.	[羅雪蓮]\n嗯，我不知道你從我這裡\n有沒有問到什麼重要的事，\n但希望我有幫上忙，\n就算只有一點點也好。
+say	[Lachellen]\nLet's see... Bruspetti\nand her guy would usually\nmeet at... Um, I know where\nit is by feel, but I can't really\ngive you good directions\nto get there. Er, sorry!	[羅雪蓮]\n我想想……布魯和她男朋友\n通常會在……\n呃，我憑感覺知道在哪裡，\n可是實在說不清楚怎麼走。\n呃，抱歉！
+say	[Lachellen]\nLuckily, this town\nisn't that big, so I'm\nsure you'll find something\nif you just keep looking.\nOh, and if you find her,\ntell her I said ''hi,'' okay?	[羅雪蓮]\n還好這個鎮不大，\n只要一直找，一定會找到什麼的。\n喔，如果你找到她，\n幫我跟她說聲「嗨」，好嗎？
+say	[Lachellen]\nOh, Bruspetti's dad\nwas talking about how\ngood she smells? Yeah,\nshe's kinda famous for\nthat around here, so he's\nnot creepy or anything.	[羅雪蓮]\n喔，布魯的爸爸說她身上很香？\n對啊，她在這附近\n就是以這個出名，\n所以他不是什麼變態啦。
+say	[Lachellen]\nI see, so you think you\ncaught wind of her in some\nother town. Yeah, I heard\nthat she went traveling to see\nif she could learn something,\nand she hasn't returned yet.	[羅雪蓮]\n原來如此，你覺得在別的城鎮\n聽到了她的消息。\n對，我聽說她出門旅行，\n想去查些什麼，到現在還沒回來。
+say	[Lachellen]\nOh, you know what?\nIf she's in Lighthalzen,\nshe's probably gone there to\nlearn more about her boyfriend.\nBruspetti mentioned something\nabout that when I last saw her.	[羅雪蓮]\n喔，你知道嗎？\n如果她在里希塔樂鎮，\n大概是去多了解她男朋友的事。\n我上次見到布魯時，她有提到一點。
+say	[Lachellen]\nI don't know anything\nelse. Hmm, maybe if you\ncheck the place where she\nand her boyfriend usually\nwent on dates, you might\nbe able to find something.	[羅雪蓮]\n其他的我就不知道了。\n嗯，也許你去她和男朋友\n常約會的地方看看，\n會找到些什麼。
+say	[Lachellen]\nOoh, I'm so jealous\nof Bruspetti! She's been\nspending so much time with\nher new boyfriend recently...\nBut she still refuses to tell\nme what his name is.	[羅雪蓮]\n喔～我好羨慕布魯！\n她最近一直跟新男朋友在一起……\n可是她還是不肯告訴我他叫什麼名字。
+say	[Lachellen]\nShe told me that she's\nserious about him, but\nshe's also admitted that\nshe doesn't know much about\nhim. Let's see... He grew up in Lighthalzen? That's all she knows.	[羅雪蓮]\n她說她對他是認真的，\n但她也承認自己不太了解他。\n我想想……他好像是在里希塔樂鎮長大的？\n她知道的就只有這樣。
+say	[Lachellen]\nMy friend Bruspetti\nis a really nice girl~\nEveryone loves her, and\nshe's sooo beautiful. All\nthe guys are jealous of\nher new boyfriend!	[羅雪蓮]\n我的朋友布魯是個很好的女孩～\n大家都喜歡她，\n而且她超～漂亮的。\n所有男生都好嫉妒她的新男朋友！
+say	[Lachellen]\nStill, she's really\nshy, and won't tell me\nwho he is. There's a lot\nI don't know about him, but\nI'm sure they're happy together.	[羅雪蓮]\n不過她很害羞，\n不肯告訴我他是誰。\n我對他了解不多，\n但我相信他們在一起很幸福。
+say	[Kid]\nHey, have you seen\nBruspetti? She's really\nnice and always buys me\nlots and lots of cookies!	[小孩]\n喂，你有看到布魯嗎？\n她人很好，\n每次都買好多好多餅乾給我！
+say	[Kid]\nHmm, I haven't seen\nher in a while, though.\nI heard she went traveling\nsomewhere. How long do\nyou think she'll be gone, huh?	[小孩]\n嗯，不過我好久沒看到她了。\n聽說她出門旅行了。\n你覺得她會去多久啊？
+say	[Kid]\nOh wow! I wanna be an\nadventurer like you when\nI grow up! Go to all sorts\nof places, visit different\ntowns. It sounds so fun!	[小孩]\n哇！我長大以後\n也要當像你一樣的冒險家！\n去各種地方，\n逛不同的城鎮。\n聽起來好好玩！
+say	[Kid]\nMaybe if I find a really\nnice place, maybe I'll just\nstay and then move there.\nThere's somewhere here\nthat did that, and moved\nfrom Lighthalzen to here~	[小孩]\n如果找到很棒的地方，\n說不定我就留下來搬過去住。\n這裡就有人這樣做喔，\n從里希塔樂鎮搬來這裡～
+say	[Kid]\nYeah, as soon as I get\na chance, I'm gonna ditch\nthis town and see as much\nof the world as I can! I need\nto grow up faster than this!	[小孩]\n對啊，一有機會，\n我就要離開這個鎮，\n盡量去看看這個世界！\n我要趕快長大才行！
+say	[Grandma]\nWhen you get to be my\nage, you'll cherish all\nof your memories, even if\nthe experience was hurtful\nwhen it actually happened.	[老太太]\n等你到了我這個年紀，\n就會珍惜所有的回憶，\n就算那些經歷在當時讓你很受傷。
+say	[Grandma]\nYour memories are part\nof who you are and what\nmakes you unique. I can\nappreciate living the life\nthat I have, even if it's\nnot particularly special.	[老太太]\n回憶是你的一部分，\n讓你成為獨一無二的自己。\n我很珍惜自己走過的人生，\n雖然它並不特別。
+say	[Grandma]\nWhen you get to be my\nage, you appreciate life\nmore and can release your\nregrets more easily. I wasted\nmuch of my youth in needless\nworry when I could've relaxed.	[老太太]\n到了我這個年紀，\n會更懂得珍惜生命，\n也更容易放下遺憾。\n年輕時我白白浪費了好多時間\n去煩惱不必要的事，\n其實大可輕鬆一點。
+say	[Grandma]\nOh, back again, eh?\nI guess you must really\nlike coming to this place\ntoo. Hm, that reminds me...	[老太太]\n喔，又來啦？\n看來你也很喜歡來這裡呢。\n嗯，這讓我想起……
+say	[Grandma]\nSee the edge of the spring?\nThe same young man frequently\ncomes to that spot, and stares\ninto the water, just dripping with sadness. Someone so young\nshouldn't be feeling like that.	[老太太]\n看到泉水邊了嗎？\n常常有個年輕人到那裡，\n盯著水面看，滿臉悲傷。\n那麼年輕的人不該有那種心情的。
+say	[Grandma]\nYou're supposed to come\nhere to relax and enjoy\nthe surrounding beauty,\nnot wallow in your sorrow.\nI guess that boy doesn't\nagree with me on that.	[老太太]\n來這裡應該是放鬆心情、\n欣賞周圍美景的，\n不是沉溺在悲傷裡。\n看來那孩子不這麼想。
+say	[Grandma]\nYou should be able\nto let go of whatever's\nbothering you, and just\nenjoy life as it is now.	[老太太]\n不管有什麼煩心事，\n都應該放下，\n好好享受當下的人生。
+say	[Grandma]\nI love this place,\nits beautiful scenary\nand serene atmosphere.\nIt's so heavenly peaceful.	[老太太]\n我好喜歡這裡，\n風景優美，氣氛寧靜，\n平和得像天堂一樣。
+say	[Grandma]\nIt brings my heart joy to see\nyoung couples can coming\nhere and relaxing together.\nIsn't love a grand thing?	[老太太]\n看到年輕情侶來這裡一起放鬆，\n我心裡就很開心。\n愛情真是美好，不是嗎？
+say	[{*}]\nThis...\nThis smell...\nIt smells so nice!\nLike rose petals riding\non a gentle breeze...	[{*}]\n這……\n這個味道……\n好香！\n就像玫瑰花瓣乘著微風飄來……
+say	[{*}]\nWait, could this be\nthe scent that Bruspetti's\nfather mentioned earlier?	[{*}]\n等等，這該不會就是\n布魯的父親剛才說的香味吧？
+say	[{*}]\nJust looking at this\nspring makes me think\nof Bruspetti. What really\nhappened to her? I get\nthe feeling that she\ncaved in to despair.	[{*}]\n光是看著這座泉水，\n就讓我想起布魯。\n她到底發生了什麼事？\n我總覺得她是被絕望擊垮了。
+say	[{*}]\nThe water's not that\ncold, or very deep...\nAnd Katinshuell mentioned\nthat her body went limp...\nBut she was still looking\nat him. It's haunting...	[{*}]\n水不怎麼冷，也不太深……\n卡汀休爾說她的身體癱軟無力……\n但她仍然看著他。\n真教人難以忘懷……
+say	[{*}]\nI suppose she was torn...\nShe loved him, but couldn't\nbear to live with his secret.\nIn the end, it's all so very\ntragic. Katinshuell isn't\nreally a bad person...	[{*}]\n我想她內心很掙扎……\n她愛他，卻無法背負他的祕密活下去。\n說到底，這一切都太悲慘了。\n卡汀休爾其實不是壞人……
+say	[{*}]\nHe was forced to\ncommit a heinous crime,\nand kept making mistakes,\nrunning from his guilt. Is\nanyone accountable for this?\nWho would be to blame?	[{*}]\n他被迫犯下滔天大罪，\n又不斷犯錯，逃避自己的罪惡感。\n這件事該由誰負責？\n又該怪誰呢？
+say	[{*}]\nSomehow, I wish that\nKatinshuell had the\nstrength to face his\nguilt, and then to\nforgive himself.	[{*}]\n真希望卡汀休爾\n有勇氣面對自己的罪過，\n然後原諒自己。
+say	[{*}]\nThis must be where\nBruspetti drowned...	[{*}]\n這裡一定就是布魯溺水的地方……
+say	[Grandma]\nOh! Excuse me,\nyoung adventurer,\nbut you mustn't stand\nthere! It's very slippery.\nWhat if you fall into the\nspring? It's dangerous.	[老太太]\n喔！不好意思，年輕的冒險家，\n你不能站在那裡！那裡很滑。\n萬一掉進泉水裡怎麼辦？很危險的。
+say	[{*}]\nOh... Er, thank you.\nYes, I wouldn't want\nto get myself drowned.	[{*}]\n喔……呃，謝謝。\n對，我可不想淹死。
+say	[Grandma]\nDrowned...? I just\nwouldn't want you to\nget your clothes wet.\nThe water isn't that deep...\nEven if you can't swim, you\ncan climb out, you know.	[老太太]\n淹死……？\n我只是不想讓你弄濕衣服。\n水沒那麼深……\n就算你不會游泳，也爬得上來啊。
+say	[{*}]\n...What?	[{*}]\n……什麼？
+say	[{*}]\nThat old woman told\nbe to be careful not to\nslip and fall into the water\naround here, so I'd better\nmake sure I tread carefully.	[{*}]\n那位老太太叫我小心，\n別在這附近滑倒掉進水裡，\n我最好小心腳步。
+say	[???]\nOh, be very careful!\nYou don't want to get\ntoo close to the water.\nWhat if you slip and fall?	[？？？]\n喔，要非常小心喔！\n別太靠近水邊。\n萬一滑倒掉下去怎麼辦？
+say	[Grandma]\nOh, I'm sorry if\nI startled you, but the\nground that you're standing\non is very slippery, you know.	[老太太]\n喔，嚇到你了，真抱歉，\n不過你站的地方很滑喔。
+say	[{*}]\nAh, I see.	[{*}]\n啊，原來如此。
+say	^3355FFThis is where you\nfound Bruspetti's diary.\nPerhaps you should take\nit with you the next time\nyou talk to Katinshuell.^000000	^3355FF這裡是你找到布魯日記的地方。\n下次跟卡汀休爾談話時，\n或許該把日記帶在身上。^000000
+say	^3355FFThis must be\nBruspetti's diary!\nYou now have permission\nto take it with you so that\nyou can figure out if she and\nKatinshuell are connected...^000000	^3355FF這一定是布魯的日記！\n你已經得到允許可以帶走它，\n好弄清楚她和卡汀休爾之間有沒有關聯……^000000
+say	^3355FFThis must be\nBruspetti's diary!\nBut... reading it\nwould make you feel\nlike a real creep.\nSo don't touch it.^000000	^3355FF這一定是布魯的日記！\n可是……偷看的話，\n會讓你覺得自己是個變態。\n所以別碰它。^000000
+say	[Urstialla]\nOh, are you an adventurer\nfrom the outside? Praise be\nto Freya! Her love and grace\nreaches all over the world,\ntouching even the hearts of\nforeigners, leading them here!	[烏絲提亞拉]\n喔，你是外地來的冒險家嗎？\n讚美菲依雅！\n祂的愛與恩典遍及全世界，\n連異鄉人的心都受到感召，\n被引領到這裡來！
+menu	Freya? I'd like to know more.	菲依雅？我想多了解一些。
+menu	That's crazy talk!	這根本是胡言亂語！
+say	[Urstialla]\nThe day is coming when\nFreya will resurrect and\nlead all of her faithful to\nValhalla. Now she is in a\ndeep sleep, but even then,\nshe watches over all of us.	[烏絲提亞拉]\n菲依雅復活的日子即將到來，\n祂將帶領所有忠實信徒前往英靈殿。\n雖然祂現在正在沉睡，\n但即使如此，祂仍守護著我們每一個人。
+say	[Urstialla]\nYou see, Freya used up\nall of her power fighting the\nmost fearsome of demons\nin the Thousand Year War.\nNow she rests and recovers\nin a pure and sacred place.	[烏絲提亞拉]\n你知道嗎，菲依雅在千年戰爭中\n與最可怕的惡魔戰鬥，\n耗盡了所有力量。\n現在祂正在純淨神聖的地方\n休息恢復。
+say	[{*}]\nWait...\nHow do you\nknow that all of\nthis happened?	[{*}]\n等等……\n你怎麼知道這些事情發生過？
+say	[Urstialla]\nThese are truths that all\nof Freya's worshippers know.\nFreya delivers her messages to\nus through her mortal vessel,\nour beautiful pope that shines\nwith brilliant white light.	[烏絲提亞拉]\n這些是所有菲依雅信徒都知道的真理。\n菲依雅透過祂在凡間的化身，\n也就是閃耀著燦爛白光的美麗教皇，\n將祂的訊息傳達給我們。
+say	[Urstialla]\nUnfortunately, even the most\nfaithful experience lapses in\njudgment. It shames me to\nadmit that my son Egapeo\nis... is guilty of sin.	[烏絲提亞拉]\n可惜，即使是最虔誠的信徒\n也會有判斷失誤的時候。\n說來慚愧，我的兒子艾加佩歐\n他……他犯了罪。
+say	[{*}]\nSin? What did he\ndo, if you don't\nmind me asking?	[{*}]\n罪？如果你不介意的話，\n能告訴我他做了什麼嗎？
+say	[Urstialla]\nI don't know, but Egapeo\nhas been sick for a while\nnow. I'm convinced that he\ndid something to anger Freya\nAlthough he may deserve it,\nI'm doing my best to help him.	[烏絲提亞拉]\n我不知道，\n但艾加佩歐已經病了好一陣子。\n我確信他做了什麼觸怒菲依雅的事。\n雖然他可能是罪有應得，\n我還是盡力想幫他。
+say	[{*}]\n...Wait. What?!	[{*}]\n……等等。什麼？！
+say	[Urstialla]\nI know that if I pray hard\nenough and please Freya,\nshe will forgive my son and\nheal him of his illness.\nBut sometimes prayer isn't\nenough... I need to pay tribute.	[烏絲提亞拉]\n我知道只要我虔誠祈禱，讓菲依雅歡喜，\n祂就會原諒我的兒子，治好他的病。\n但有時光靠祈禱是不夠的……\n我得獻上供品。
+say	[Urstialla]\nI managed to acquire a\nnecklace of incomparable\nbeauty from the dwarves.\nHowever, the gems have dulled\nwith age and need to be shined\nbefore I can offer them to Freya.	[烏絲提亞拉]\n我好不容易從矮人那裡\n得到一條美麗無比的項鍊。\n可是上面的寶石年代久遠，已經失去光澤，\n得先擦亮才能獻給菲依雅。
+say	[Urstialla]\nHowever, not just anyone can\nshine this special necklace\nforged by the Dwarves. I need\nsomeone that knows arcane magic\nto help me. I think there's only\none mage that can polish this...	[烏絲提亞拉]\n可是這條矮人打造的特殊項鍊，\n不是隨便誰都能擦亮的。\n我需要精通秘術的人幫忙。\n我想只有一位魔法師能擦亮它……
+say	[Urstialla]\nMaheo, the renown mage with\naccess to the most powerful\nmagic spells in the world,\nmust be able to clean this\nnecklace's gems! However\nThere's no way I can reach him.	[烏絲提亞拉]\n那就是馬海歐，\n能施展世上最強大魔法的知名魔法師，\n他一定能清理這條項鍊的寶石！\n可是我根本沒辦法見到他。
+say	[Urstialla]\nYou see, Maheo left on a\njourney to subjugate the\nice monsters in the ice cave\nto the north, and he hasn't\nreturned yet. That place is too\ndangerous for people like me.	[烏絲提亞拉]\n你知道嗎，馬西歐出發去討伐\n北方冰洞裡的冰之魔物，\n到現在還沒回來。\n那地方對我這種人來說太危險了。
+say	[Urstialla]\nI know that you adventurers\nregularly travel through those\nkinds of areas, so would you\nplease look for Maheo and ask\nhim to clean this necklace on\nmy behalf? Please, for my son...	[烏絲提亞拉]\n我知道你們冒險家常常在那種地方來去，\n能不能請你去找馬西歐，\n請他代我清理這條項鍊？\n拜託了，為了我的兒子……
+menu	But that's none of my business!	可是這不關我的事！
+say	[Urstialla]\nI... I see.\nI thought that Freya\nhad led you to me, but\nmaybe my prayers haven't\nbeen answered yet. Perhaps\nI need to pray more fervently?.	[烏絲提亞拉]\n我……我明白了。\n我還以為是菲依雅引領你來找我，\n看來我的祈禱還沒得到回應。\n或許我得更虔誠地祈禱？
+say	[Urstialla]\nThank you so much!\nPlease, take care of this\nnecklace and ask Maheo\nto restore its luster. Then,\nit'll be a fitting tribute to\nour loving goddess Freya.	[烏絲提亞拉]\n真是太謝謝你了！\n請好好保管這條項鍊，\n並請馬西歐讓它恢復光澤。\n這樣它就能成為獻給\n我們慈愛的女神菲依雅的供品了。
+say	[Urstialla]\n...............................\nAre you telling me\nthat you don't believe?\nRepent, and may your\nheart be opened to Freya!	[烏絲提亞拉]\n……………………\n你是說你不信嗎？\n懺悔吧，願你的心向菲依雅敞開！
+say	[Urstialla]\nPlease find Maheo the\nMage and ask him to restore\nthe beauty of the necklace\nI gave you. He should be\nfighting monsters in the\nice cave to the north.	[烏絲提亞拉]\n請去找魔法師馬西歐，\n請他讓我給你的項鍊恢復美麗。\n他應該正在北方的冰洞裡跟魔物戰鬥。
+say	[Urstialla]\nOh! My necklace! Thank you!\nIt's so beautiful! It will\nmake a wonderful tribute to\nFreya! I am certain with this,\nmy son will get better!	[烏絲提亞拉]\n喔！我的項鍊！謝謝你！\n好美啊！\n這一定會是獻給菲依雅的絕佳供品！\n有了它，我的兒子一定會好起來！
+say	[Urstialla]\nHere, I know it's not much,\nbut please accept this as a\ntoken of my appreication for\n what you have done for me.	[烏絲提亞拉]\n來，雖然不是什麼貴重的東西，\n但請收下，\n聊表我對你所做一切的感謝。
+say	[{*}]\nOh, let's just say it was\na worthwhile experience\nfor me.	[{*}]\n喔，就當作是\n一次值得的經驗吧。
+say	[Urstialla]\n.........\n............\nMay Freya always protect and\nguide you and forgive you for\nthat horrible joke.	[烏絲提亞拉]\n………\n…………\n願菲依雅永遠保護你、引導你，\n並原諒你那個可怕的玩笑。
+say	[{*}]\nOh, no! The necklace has disappeared!	[{*}]\n喔，糟了！項鍊不見了！
+say	[Urstialla]\nMay Freya always\nprotect and guide you\nwith her everflowing\ngrace and wisdom..	[烏絲提亞拉]\n願菲依雅以祂永不止息的恩典與智慧，\n永遠保護你、引導你。
+say	[Man Stuck in Ice]\nH-hello?\nHey! Hey, you!\nHelp me break this\nice! I need to get\nout of here!	[冰裡的男子]\n哈、哈囉？\n喂！喂，就是你！\n幫我把冰打破！\n我得從這裡出去！
+say	[{*}]\nHow did you get\nstuck in there?	[{*}]\n你怎麼會被困在裡面？
+say	[Man Stuck in Ice]\nI'll explain everything\nlater! Just... Just get\nthis ice off of me!.	[冰裡的男子]\n我晚點再解釋！\n先……先把我身上的冰弄掉！
+say	^3355FFYou cast Fire Bolt at\nthe ice..^000000	^3355FF你對著冰施放了火箭術……^000000
+say	^3355FFYou hammer at the\nice with all your might.^000000	^3355FF你使盡全力敲打冰塊。^000000
+say	[{*}]\nI can't...\nI can't even scratch it\nDo you have any ideas?	[{*}]\n我沒辦法……\n連一點刮痕都弄不出來。\n你有什麼辦法嗎？
+say	[Man Stuck in Ice]\nThis is so humiliating...\nMe, the greatest mage\nof our age, Maheo, stuck\nin this pillar of ice.	[冰裡的男子]\n真是太丟臉了……\n我，當代最偉大的魔法師馬西歐，\n竟然被困在這根冰柱裡。
+say	[{*}]\nWait...\nYou're Maheo?	[{*}]\n等等……\n你就是馬西歐？
+say	[Maheo]\nIt's true. You're speaking to\nMaheo, the greatest mage,\nand master of arcane spells.\nI know magic that even High\nWizards can never hope to\nlearn in their lifetimes!	[馬西歐]\n沒錯。站在你面前的\n正是最偉大的魔法師、秘術大師馬西歐。\n我會的魔法，\n連超魔導士窮盡一生都學不來！
+say	[Maheo]\nDespite my greatness,\nI'm a humble man. See?\nThat's why I always wear\nthis Mage uniform...\nTo remind myself of\nthe value of humility.	[馬西歐]\n雖然我如此偉大，\n卻是個謙虛的人。看到沒？\n所以我總是穿著這身魔法師制服……\n提醒自己謙虛的可貴。
+say	[{*}]\nSo how did you get\nstuck in all of this ice?	[{*}]\n那你怎麼會被困在這麼多冰裡？
+say	[Maheo]\nActually, this happened\nbecause I was too humble\nYou see, I underestimated\nmyself, and the devastating\nforce of my own magic.	[馬西歐]\n其實，這是因為我太謙虛了。\n你看，我低估了自己，\n也低估了我魔法的毀滅性威力。
+say	[{*}]\n...Huh?	[{*}]\n……嗄？
+say	[Maheo]\nYes, this wouldn't have\nhappened if I wasn't so\nhumble... Humble and kind.\nIt all started when I thought\nof this cave and how people\nsometimes come here to get ice.	[馬西歐]\n對，要不是我太謙虛……\n謙虛又善良，這件事就不會發生了。\n一切都是從我想到這個洞窟開始的，\n人們有時會來這裡取冰。
+say	[Maheo]\nI then decided that\nI would exterminate these\nevil monsters for the good\nof the people! The citizens\nwould feel protected, and\nI'd be recognized as a hero!	[馬西歐]\n於是我決定為了大家，\n消滅這些邪惡的魔物！\n市民會覺得受到保護，\n我也會被當成英雄！
+say	[{*}]\nOkay... I suppose\nthat sounds normal\nenough. Go on.	[{*}]\n好吧……\n聽起來還算正常。\n繼續說。
+say	[Maheo]\nI valiantly battled\nthe Snowiers. They were\nno match for my magic!\nAnd so, I decided to just\ndestroy all of them with\none cast of a magic spell.	[馬西歐]\n我英勇地和雪獸戰鬥。\n牠們根本不是我魔法的對手！\n所以我決定用一招魔法\n把牠們全部消滅。
+say	[Maheo]\nYou know Meteor Storm?\nI know another spell like\nthat... But it's two hundred\ntimes more powerful! Yes...\nIt has the power of a million\nexploding suns! But then...	[馬西歐]\n你知道隕石術吧？\n我會另一招類似的魔法……\n但威力強上兩百倍！對……\n有一百萬顆太陽爆炸的威力！\n可是後來……
+say	[Maheo]\nIt was too powerful!\nThere were tremors, and\nflying shards of ice, and\nall the flame caused my\nclothes to catch on fire!	[馬西歐]\n威力太強了！\n地面震動，冰塊碎片四處飛散，\n火焰還把我的衣服給燒了起來！
+say	[{*}]\nYou...\nyou set fire\nto your clothes	[{*}]\n你……\n你把自己的衣服燒起來了？
+say	[Maheo]\nYes, but not to worry.\nI quickly extinguished\nthose flames with my\npowerful Frost Diver spell!	[馬西歐]\n對，不過不用擔心。\n我立刻用強大的冰凍術\n把火熄滅了！
+say	[Maheo]\nIn hindsight...\nThat may have\nbeen a mistake...	[馬西歐]\n現在回想起來……\n那可能是個錯誤……
+say	[Maheo]\nEnough about myself.\nWhat noble pursuit brings\nyou to this place, adventurer?	[馬西歐]\n我的事就說到這裡。\n冒險家，是什麼崇高的目標\n讓你來到這裡？
+say	[{*}]\nI heard that you can\npolish the gems on this\nnecklace with your magic,\nso I came here to find you.	[{*}]\n我聽說你能用魔法\n擦亮這條項鍊上的寶石，\n所以來這裡找你。
+say	[Maheo]\nVerily, I can shine\nthose gems so that they\nshine as brightly as a\nmillion exploding suns!	[馬西歐]\n確實，我能讓那些寶石\n亮得像一百萬顆爆炸的太陽一樣！
+say	[Maheo]\nThat is, as soon\nas I can get out\nof this ice. Hmm...\nBut I doubt normal\nmagic will be able\nto melt all of this.	[馬西歐]\n前提是，\n我得先從這塊冰裡出去。\n嗯……不過我想一般的魔法\n大概融化不了這麼多冰。
+say	[{*}]\nThen how are we\nsupposed to get\nyou out of there?	[{*}]\n那我們要怎麼\n把你弄出來？
+say	[Maheo]\nFear not. I'm sure\nthat my master will know\nof a way to free me from\nthis prison of ice. He can\nbe found near Freya's Spring:\nbeseech him on my behalf!	[馬西歐]\n別怕。我相信我師父\n一定知道怎麼把我從這座冰牢裡救出來。\n他應該在菲依雅之泉附近：\n請代我去拜託他！
+say	[Maheo]\nMy master may not have\nmy sheer talent, but he\nis very knowledgable in\nthe ways of magic. Please...\nAsk him for help. He should\nbe reading near Freya's Spring.	[馬西歐]\n我師父也許沒有我這麼有天分，\n但他對魔法之道非常博學。\n拜託……去請他幫忙。\n他應該在菲依雅之泉附近看書。
+say	[Maheo]\nOh, you're back!\nSo did my master have\nany ideas on breaking\nthis cold prison of ice?	[馬西歐]\n喔，你回來了！\n我師父有沒有想到\n打破這座冰牢的辦法？
+say	[{*}]\nOh, shoot! I left the necklace in the city! I will be right back!	[{*}]\n喔，糟糕！我把項鍊忘在城裡了！我馬上回來！
+say	[Maheo]\nHey, hey! Can't you just release me first?	[馬西歐]\n喂，喂！你就不能先把我放出來嗎？
+say	[{*}]\nWell, he made this\nmagic hammer which is\nsupposed to be able to\nbreak this magic ice.	[{*}]\n嗯，他做了這把魔法鎚，\n據說可以打破這種魔法冰。
+say	[Maheo]\nOf course!\nWhy didn't I think of\nthat? Great, now get\nme out of here please!	[馬西歐]\n當然！\n我怎麼沒想到呢？\n太好了，快把我弄出去！
+say	^3355FFYou tightly gripped\nthe Wind Hammer, and\nswung it down at the ice\nwith all of your strength.^000000	^3355FF你緊緊握住風靈鐵鎚，\n使盡全力朝冰塊揮下。^000000
+say	^3355FF*Pzzzzz*\n*CRASH!*^000000	^3355FF＊滋滋滋滋＊\n＊匡啷！＊^000000
+say	[Maheo]\nFinally...!\nAfter all of this\ntime! I'm free!	[馬西歐]\n終於……！\n過了這麼久！我自由了！
+say	[Maheo]\nNow, all of the monsters\nin this cave will taste the\nwrath of the greatest mage in\nthe world! I'll have my revenge,\nand give those beasts double\nthe pain that they gave me!	[馬西歐]\n現在，這洞窟裡所有的魔物\n都要嘗嘗世上最偉大魔法師的怒火！\n我要報仇，\n讓那些野獸加倍奉還我受的苦！
+say	[Maheo]\nMuhahahahahahahaha!	[馬西歐]\n姆哈哈哈哈哈哈哈！
+say	[Maheo]\nEr, but first, I need to\nuse my magic to clean\nthat necklace of yours.	[馬西歐]\n呃，不過我得先用魔法\n清理你那條項鍊。
+say	[{*}]\nHere...	[{*}]\n給你……
+say	[Maheo]\nOh! This was made by\nthe Dwarves, wasn't it?\nIt looks like they've made\nyet another masterpiece.\nShame that this is so\ntarnished, though.	[馬西歐]\n喔！這是矮人做的吧？\n看來他們又做出了一件傑作。\n可惜已經這麼黯淡了。
+say	[Maheo]\nLet's see, now...	[馬西歐]\n我來看看……
+say	^3355FF*Ting*^000000	^3355FF＊叮＊^000000
+say	[Maheo]\nWell, I suppose this\nis where we part ways.\nHere, take this as a gift...\nAnd please don't mention\nthe fact that I trapped myself\nin ice to anyone else, okay?	[馬西歐]\n嗯，看來我們就在這裡分別吧。\n來，這個送你當禮物……\n還有，拜託別跟任何人說\n我把自己困在冰裡的事，好嗎？
+say	[Hamion]\nHm? Did you need\nsomething? If it's not too\nimportant, then I'd like to\nget back to reading my book.	[哈米溫]\n嗯？你有什麼事嗎？\n如果不是很重要的事，\n我想回去繼續看書。
+say	[{*}]\nUm, would you know\na mage by the name\nof Maheo? I'm supposed\nto go look for his master\naround this area.	[{*}]\n呃，請問你認識一位\n叫馬西歐的魔法師嗎？\n我要在這附近找他的師父。
+say	[Hamion]\nWell, you've found him\nbecause that would be me.\nWhat happened to Maheo?	[哈米溫]\n嗯，你找到了，\n因為那就是我。\n馬西歐怎麼了？
+say	[Hamion]\nHe froze himself?!\nHahahaha! Some genius!\nOh, well, I suppose he still\nhas plenty to learn about\ncharacter, if not magic.	[哈米溫]\n他把自己凍住了？！\n哈哈哈哈！真是個天才！\n唉，就算魔法學夠了，\n他在品格方面還有很多要學的。
+say	[Hamion]\nLet's see, let's see...\nThis book ought to have\nthe answer. Mmm... Ah!\nPage 42! I need to construct\nan artifact in order to break\nthat mystical ice. Mmm.	[哈米溫]\n我看看，我看看……\n這本書裡應該有答案。\n嗯……啊！第42頁！\n要打破那種神祕的冰，\n得製作一件魔法道具才行。嗯。
+say	[Hamion]\nWould you help\nme? I need to get\n^4D4DFF5 Rough Winds^000000,\n^4D4DFF1 Hammer^000000, and\n^4D4DFF1 Blank Scroll^000000	[哈米溫]\n你願意幫我嗎？\n我需要\n^4D4DFF5個風靈原石^000000、\n^4D4DFF1把鋼斧^000000和\n^4D4DFF1張大卷軸^000000
+say	[Hamion]\nYou can get Blank Scrolls\nin the Sage Academy in Juno.\nAh, and the Hammer is a weapon,\nnot one of those smithing tools.\nI'd help you if I could, but...\nI'm just smart, not strong.	[哈米溫]\n大卷軸可以在朱諾的賢者學院取得。\n啊，還有鋼斧指的是武器，\n不是那種打鐵用的工具。\n我也很想幫你，但是……\n我只是頭腦好，力氣可不大。
+say	[Hamion]\nI need to create\na magical artifact\nto break the ice that's\ntrapping Maheo. Would you\nplease help me? There's no\nway I can get the items myself!	[哈米溫]\n我得製作一件魔法道具，\n才能打破困住馬西歐的冰。\n你願意幫我嗎？\n我自己根本沒辦法弄到那些東西！
+say	[Hamion]\nI need to get\n^4D4DFF5 Rough Winds^000000,\n^4D4DFF1 Hammer^000000, and\n^4D4DFF1 Blank Scroll^000000	[哈米溫]\n我需要\n^4D4DFF5個風靈原石^000000、\n^4D4DFF1把鋼斧^000000和\n^4D4DFF1張大卷軸^000000
+say	[Hamion]\nGreat, you have everything\nI need! But first, would you\nmake sure that you only have\n1 Hammer in your inventory?\nIf you have more than one,\nI might take the wrong Hammer.	[哈米溫]\n太好了，我要的東西你都帶來了！\n不過能不能先確認，\n你的物品欄裡只有1把鋼斧？\n如果不只一把，\n我可能會拿錯。
+menu	Let me check.	我檢查一下。
+menu	Don't worry, I checked.	別擔心，我檢查過了。
+say	[Hamion]\nAlright, it's always\nbetter to be safe than\nsorry! If only Maheo was\na little more careful, more\nlike you are, then maybe this\nwouldn't have happened.	[哈米溫]\n好，小心駛得萬年船！\n要是馬西歐能像你一樣\n稍微小心一點，\n或許就不會發生這種事了。
+say	[Hamion]\nOkay, I'll take your\nword for it. Now, let's\nbring the artifact forging\nprocess. Hmmm... Let me\nreview it here on page 45.	[哈米溫]\n好，那我就相信你。\n現在開始製作道具吧。\n嗯……我再看一下第45頁。
+say	[Hamion]\nHere we go...!	[哈米溫]\n開始囉……！
+say	^3355FF*Pzzzz*^000000	^3355FF＊滋滋滋滋＊^000000
+say	[Hamion]\n...Aaaand now it's done.\nHere, take this Wind Hammer\nand use it to free Maheo.\nThis hammer will only work\nonce, so make sure that you\nsmash that ice properly!	[哈米溫]\n……好～了，完成了。\n來，拿這把風靈鐵鎚去救馬西歐。\n這把鎚子只能用一次，\n所以一定要好好把冰敲碎！
+say	[Hamion]\nThere are always\nsinging birds and\nflitting butterflies\nall over this place\nIt's so relaxing, and\nsuch a great place to read.	[哈米溫]\n這裡總是有鳥兒歌唱、\n蝴蝶飛舞，\n讓人好放鬆，\n是個看書的好地方。
+say	[Mohadian]\nI work at the bar around\nhere, and I've heard good\nthings about you. Some of\nthe customers've heard that\nyou helped Urstialla by going\ninto that dangerous Ice Cave.	[莫哈迪安]\n我在這附近的酒館工作，\n聽過不少關於你的好評。\n有些客人聽說，\n你去了那個危險的冰洞\n幫了烏絲提亞拉的忙。
+say	[Mohadian]\nNow, are you really capable\nof regularly defeating the\nsnow monsters inside there?\nIf you are, I've got a bit of a\nbusiness proposition for you.	[莫哈迪安]\n那麼，你真的有本事\n經常打倒裡面的雪地魔物嗎？\n如果可以，\n我有一筆生意想跟你談。
+say	[Mohadian]\nThe weather around here\nis naturally hot and humid,\nso we need ice to make cold,\nrefreshing drinks at the pub.\nAnd the Ice Cave is the best\nplace to get that ice, right?	[莫哈迪安]\n這一帶天氣本來就又熱又潮濕，\n所以酒館需要冰塊\n來做冰涼爽口的飲料。\n而取冰最好的地方就是冰洞，對吧？
+say	[Mohadian]\nIf you bring me Ice Pieces\nfrom the Ice Cave, I'll buy\nthem from you at 375 zeny\neach. Think of it as kind of a\nfreelance job. I mean, if you\ncan bring me ice, I'll buy it!.	[莫哈迪安]\n如果你從冰洞帶碎冰塊給我，\n我一個用375 Zeny跟你買。\n就當作是接案的工作吧。\n我是說，只要你帶冰來，我就買！
+say	[Mohadian]\nYou can make some good\nmoney, my customers can\nenjoy ice cold drinks, and\nmy business will definitely\nbenefit. We'd kill three birds\nwith one stone! What do you say?	[莫哈迪安]\n你可以賺不少錢，\n我的客人能享受冰涼的飲料，\n我的生意也一定會更好。\n一石三鳥！你覺得怎麼樣？
+say	[Mohadian]\nAww, how disappointing.\nI was really sure that this\nwould be a great deal for\nboth of us. Well, if you're\nwilling to change your mind\nthen we can be partners!	[莫哈迪安]\n唉，真可惜。\n我本來很確定這對我們雙方\n都是筆好交易。\n嗯，如果你改變心意，\n我們隨時可以合作！
+say	[Mohadian]\nGreat! Now, the ice that\nI need comes from Glacial\nHearts. You can obtain those\nby hunting the snow monsters\nin the Ice Cave. Remember, I'll\npay you 375 zeny for each one!	[莫哈迪安]\n太好了！我需要的冰\n來自冰心臟。\n你可以在冰洞獵殺雪地魔物取得。\n記住，每個我付你375 Zeny！
+say	[Mohadian]\nBring me some Glacial\nHearts from the Ice Cave,\nand I'll be sure to compensate\nyou with some zeny. This is a\nreally good deal for the two\nof us when you think about it.	[莫哈迪安]\n從冰洞帶些冰心臟給我，\n我一定會付你Zeny作為報酬。\n仔細想想，\n這對我們兩個來說都是筆好交易。
+say	[Mohadian]\nPerfect, you brought me\nsome Glacial Hearts! I can\nnever get used to the beauty\nand purity of these ice crystals.	[莫哈迪安]\n太棒了，你帶冰心臟來了！\n這些冰晶的美麗與純淨，\n我怎麼看都看不膩。
+say	[Mohadian]\nYes, I think I might\neven be able to use these\nto make Arunafeltz Glacial\nWine. Anyway, let me see\nhow many you've brought me.	[莫哈迪安]\n對，我想我甚至可以用這些\n來釀阿盧納貝茲冰河酒。\n總之，我來看看你帶了多少。
+say	[Mohadian]\n{*} Glacial Hearts\nat 375 zeny each...\nLooks like I owe you\n{*} zeny. Here you are!\nIt's always a pleasure\ndoing business with you~	[莫哈迪安]\n{*}個冰心臟，\n一個375 Zeny……\n看來我該付你{*} Zeny。\n拿去吧！\n跟你做生意總是很愉快～
+say	[Mohadian]\nWelcome to--\nEr? Hello?\nExcuse me?	[莫哈迪安]\n歡迎光——\n呃？哈囉？\n不好意思？
+say	^3355FFThe flames in this fire\nbarrier crackle with magic\npower. There's no way that\nyou can put this fire out\nwith conventional means.^000000	^3355FF這道火焰屏障裡的火焰\n劈啪作響，充滿魔力。\n用一般的方法\n根本不可能把火撲滅。^000000
+menu	Use Freezing Snow Powder.	使用冰粉末。
+say	^3355FFYou sprinkle the Freezing Snow\nPowder onto the flame. It\nflickers before extinguising.^000000	^3355FF你把冰粉末撒在火焰上。\n火焰閃了閃，熄滅了。^000000
+menu	Use Ice Scale.	使用冰鱗片。
+say	^3355FFYou throw the Ice Scale into\nthe flame, it crackles before\nextinguising.^000000	^3355FF你把冰鱗片丟進火焰裡，\n火焰劈啪作響後熄滅了。^000000
+say	^3355FFThe temple's\nentrance is locked.^000000	^3355FF神殿的入口鎖住了。^000000
+menu	Kick Door.	踹門。
+menu	Smash Door with Weapon.	用武器砸門。
+say	[Priestess Nemma]\nPlease don't do that!	[內麻祭司]\n請不要這樣！
+say	[Priestess Nemma]\nGood day, adventurer.\nMay I ask what brings\nyou to the temple today?	[內麻祭司]\n冒險家，你好。\n請問你今天來神殿有什麼事嗎？
+menu	Just sight-seeing.	只是來觀光。
+menu	I came to pray.	我來祈禱。
+say	[Priestess Nemma]\nI guess most foreigners\naren't familiar with our\nfaith, so I suppose they\nwouldn't come here to pray...\nWell, I hope you enjoy your\ntime here, adventurer.	[內麻祭司]\n我想大部分外國人\n都不熟悉我們的信仰，\n所以應該不會來這裡祈禱……\n嗯，冒險家，\n祝你在這裡玩得愉快。
+say	[Priestess Nemma]\nOh! I'm glad to see that\nour kind of spirituality is\npracticed in other countries~\nYou know, we at the Temple of\nCheshrumnir will be hosting a\nfestival here at the temple.	[內麻祭司]\n喔！真高興看到\n其他國家也有人奉行我們的信仰～\n告訴你喔，我們瑟斯隆尼勒神殿\n即將在神殿舉辦一場慶典。
+say	[Priestess Nemma]\nWe're accepting donations\nfor the festival, so we'd be\ngrateful if you could make\na contribution. Regardless,\nwe invite you to celebrate the\ngrace of the goddess with us.	[內麻祭司]\n我們正在為慶典募款，\n如果你願意捐款，我們會很感激。\n不管捐不捐，\n都歡迎你和我們一起\n慶祝女神的恩典。
+say	[Priestess Nemma]\nThere's one High Priest that\ndisagrees with collecting money\nfrom the temple's patrons, but\nit's up to you if you want to\ngive or not. If you donate, you\nmight be able to win a prize!	[內麻祭司]\n有一位大神官\n不贊成向神殿的信眾收錢，\n不過捐不捐由你決定。\n如果你捐款，\n說不定能贏得獎品喔！
+say	[Priestess Nemma]\nYou can use our Lottery Tickets\nto win something nice from our\nTemple Storage. However, you\ndonate the 50,000 zeny for each\nLottery Ticket, which also happens to be the minimum donation amount.	[內麻祭司]\n你可以用我們的神殿摸彩券，\n從神殿倉庫抽中好東西。\n不過，每張摸彩券要捐50,000 Zeny，\n這也剛好是最低的捐款金額。
+say	[Priestess Nemma]\nThe prizes that are given to\ndonators are also randomly\nchosen, so I have no way of\ntelling you what you'd get.\nWould you be interested\nin making a donation?	[內麻祭司]\n送給捐款者的獎品也是隨機挑選的，\n所以我沒辦法告訴你會拿到什麼。\n你有興趣捐款嗎？
+say	[Priestess Nemma]\nI understand. Well,\nmaybe some other time.\nMay Freya bless you on\nall your journeys. May the\ngrace of the goddess always\nsupport us in all that we do~	[內麻祭司]\n我明白了。\n嗯，也許下次吧。\n願菲依雅在你的旅途中祝福你。\n願女神的恩典\n永遠支持我們所做的一切～
+say	[Priestess Nemma]\nGreat! How much would you\nlike to donate? We can only\naccept donations in increments\nof 50,000 zeny, and we can only\naccept up to 150,000 zeny at once. It's a bit complicated, I know...	[內麻祭司]\n太好了！你想捐多少呢？\n我們只接受以50,000 Zeny為單位的捐款，\n而且一次最多只能收150,000 Zeny。\n我知道有點複雜……
+menu	50,000z - 1 Lottery Ticket	50,000z－1張摸彩券
+menu	100,000z - 2 Lottery Ticket	100,000z－2張摸彩券
+menu	150,000z - 3 Lottery Ticket	150,000z－3張摸彩券
+say	[Priestess Nemma]\nI understand that it takes\nsome thought to part with an\namount of money like 50,000\nzeny. Even so, Freya is always\nprotecting you, wherever you go~	[內麻祭司]\n我明白，要拿出50,000 Zeny\n這樣一筆錢得考慮一下。\n即使如此，無論你走到哪裡，\n菲依雅都會一直守護著你～
+say	[Priestess Nemma]\nOh, you're {*}!\nWelcome back! I remember\nthat you donated just a little\nwhile ago. So what brings you\nto the temple today, hmm?	[內麻祭司]\n喔，是{*}！\n歡迎回來！我記得\n你不久前才捐過款。\n那你今天來神殿有什麼事呢？
+menu	I've come to donate again.	我又來捐款了。
+menu	I came to attend the service.	我來參加禮拜。
+menu	I just wanted to see you again.	我只是想再見你一面。
+say	[Priestess Nemma]\nYou've come to make another\ndonation? Splendid! How much\nwould you like to donate this\ntime? Remember that we can only\naccept donations in increments of\n50,000 zeny up to 150,000 zeny.	[內麻祭司]\n你又要來捐款？太好了！\n這次你想捐多少呢？\n記得我們只接受以50,000 Zeny為單位、\n最多150,000 Zeny的捐款。
+say	[Priestess Nemma]\nOh! If you'd like some\ninformation about our temple,\nwhy don't you ask Priestess\nPano at the Help Desk inside?	[內麻祭司]\n喔！如果你想了解我們神殿的事，\n何不去問問裡面服務台的帕諾祭司？
+say	[Priestess Nemma]\nPenno will also redeem\nyour Lottery Tickets for\nprizes, although she doesn't\nreally seem to enjoy that job.\nWell, anyway, she'll help\nyou out. See you later!	[內麻祭司]\n帕諾也會幫你把摸彩券兌換成獎品，\n雖然她好像不太喜歡這份工作。\n嗯，總之，她會幫你的。\n待會見！
+say	[Priestess Nemma]\nYou're here for the\nservice? That's great~\nI hope you find the sense\nof calm that you can only\nget from goddess Freya~	[內麻祭司]\n你是來參加禮拜的？太好了～\n希望你能感受到\n只有菲依雅女神才能帶來的平靜～
+say	[Priestess Nemma]\nOh, how sweet of you~	[內麻祭司]\n喔，你真貼心～
+say	[Priestess Nemma]\nWelcome to our temple!	[內麻祭司]\n歡迎來到我們的神殿！
+say	[Priestess Nemma]\nHello, there!\n...............................\nUm, for some reason, the\ntemple gate hasn't opened yet\nBut it should be open now. Well\nthis happens sometimes so...	[內麻祭司]\n你好！\n……………………\n呃，不知道為什麼，\n神殿的大門還沒開。\n照理說現在應該開了。\n嗯，這種事偶爾會發生……
+say	[Priestess Nemma]\nSee, there's this auto locking\nsystem that was added to the\ngate when this temple was\nbuilt, but now it's more of\nan annoyance than security.	[內麻祭司]\n是這樣的，\n神殿建造時大門裝了自動上鎖系統，\n可是現在比起保全，\n它更像是個麻煩。
+say	[Priestess Nemma]\nEvery time someone messes\nwith the lock, or if it breaks,\nwe have to wait until it auto\nresets itself before it works\nagain. No one can fix it\nreally quickly, you know...	[內麻祭司]\n每次有人亂動鎖，或是鎖壞了，\n我們都得等它自動重置才能再用。\n你知道的，\n沒人能很快修好它……
+say	[Priestess Nemma]\n^333333*Sniff*^000000 What should I do?\nThe auto reset never takes\nthis long, and I really need\nto go inside. ^333333*Sob*^000000 P-Panno!\nPanno, I neeeed heeeeelp~!	[內麻祭司]\n^333333＊吸鼻子＊^000000我該怎麼辦？\n自動重置從來不會這麼久，\n我真的得進去才行。^333333＊啜泣＊^000000\n帕、帕諾！\n帕諾，我需～要～幫～忙～！
+say	[Priestess Nemma]\nIf the gate's locked, then\nI've just got to find that\nsecret entrance. Some kids\nsupposedly use it to enter\nand play pranks in the temple,\nbut I don't know who they are...	[內麻祭司]\n如果大門鎖住了，\n我就只好去找那個祕密入口了。\n聽說有些小孩會從那裡溜進神殿惡作劇，\n可是我不知道是哪些小孩……
+say	[Priestess Nemma]\nPanno would know\nwhat to do... I think.\nOoh, Panno, help me!	[內麻祭司]\n帕諾應該知道怎麼辦……\n我想啦。\n喔～帕諾，救救我！
+say	[Priestess Nemma]\nOh, {*}!\nThe gate just opened and\nI was able to get inside\nthe temple! ^333333*Whew*^000000 I was\ngetting really worried\nabout it for awhile.	[內麻祭司]\n喔，{*}！\n大門剛剛開了，\n我終於進得了神殿了！^333333＊呼＊^000000\n我剛剛還一直很擔心呢。
+say	[Priestess Nemma]\nThis is the first time that the\ngate locked up since Panno\nwas assigned to her post in\nthe temple. I thought maybe\nsomething happened and\nshe got in trouble, you know?	[內麻祭司]\n自從帕諾被派到神殿任職以來，\n這是大門第一次鎖住。\n我還以為是不是發生了什麼事，\n她惹上麻煩了呢，你懂嗎？
+say	[Priestess Nemma]\nWait, wait...\nI'm outside. What if\nthe gate locks up again?\nOooh, what should I do?!	[內麻祭司]\n等等，等等……\n我在外面。\n萬一大門又鎖住怎麼辦？\n喔～我該怎麼辦？！
+say	[Priestess Nemma]\nHey, {*}~!\nWe reached our target!\nIsn't that great? We're no\nlonger asking for donations,\nbut you can still redeem your\nLottery Tickets inside, okay?	[內麻祭司]\n嘿，{*}～！\n我們達成目標了！\n很棒吧？我們不再募款了，\n不過你還是可以到裡面\n兌換摸彩券喔，好嗎？
+say	[Priestess Nemma]\nMmm... I know what\nI can do! I can ask for\nFirecrackers! Yes, that'll\nbe fun for the festival.\nHey, do you know where\nthose things are sold?	[內麻祭司]\n嗯……我知道了！\n我可以請人幫我找鞭炮！\n對，這樣慶典一定很好玩。\n嘿，你知道哪裡有賣那種東西嗎？
+say	[Priestess Nemma]\nI, uh, can't give you\nmuch... But if you would\nbring me some Firecrackers,\nthen I'll pray for your good\nfortune. Sorry, but that's\nall I can really offer.	[內麻祭司]\n我，呃，給不了你什麼……\n不過如果你帶鞭炮給我，\n我就為你的好運祈禱。\n抱歉，我能給的就只有這樣。
+say	[Priestess Nemma]\nHey, bring me\na lot of Firecrackers,\nlike, ^FF000020 of them^000000! Thank\nyou thank you thank you!	[內麻祭司]\n嘿，帶很多鞭炮給我，\n大概^FF000020個^000000！\n謝謝謝謝謝謝你！
+say	[Priestess Nemma]\nHey, did you bring me\n^FF000020 Firecrackers^000000? Mmm?	[內麻祭司]\n嘿，你帶了^FF000020個鞭炮^000000來嗎？\n嗯？
+say	[Priestess Nemma]\nLet's see...	[內麻祭司]\n我看看……
+say	[Priestess Nemma]\nYay!\nFirecrackers!\nOh, let me pray\nfor your good fortune!	[內麻祭司]\n耶！\n是鞭炮！\n喔，讓我為你的好運祈禱！
+say	^3355FFPriestess Nemma prayed\nfervently for your good\nfortune. It feels like\nit's actually working...^000000	^3355FF內麻祭司虔誠地為你的好運祈禱。\n感覺好像真的有效……^000000
+say	[Priestess Nemma]\nI'm done!\nNow it's time\nto play! Hm, maybe\nour pope would like\nto see these too?	[內麻祭司]\n好了！\n現在來玩吧！\n嗯，說不定教皇大人\n也會想看看這些？
+say	[Priestess Nemma]\nAwww...\nThis isn't enough\nFirecrackers. I mean,\nI know it's like a donation,\nbut still. How much fun are\nfireworks if there isn't a lot?	[內麻祭司]\n唉……\n鞭炮不夠啦。\n我是說，我知道這就像捐款一樣，\n可是還是不夠。\n煙火不多的話，哪會好玩？
+say	[Priestess Nemma]\nAwww...\nWell, I don't really\nhave much to pay you\nback with, anyway~	[內麻祭司]\n唉……\n嗯，反正我也沒什麼\n能回報你的～
+say	[Priestess Nemma]\nSo, {*}...\nI just want to make sure:\nYou want to donate {*}\nzeny, and receive {*} Lottery	[內麻祭司]\n那麼，{*}……\n我想確認一下：\n你要捐{*} Zeny，\n並換取{*}張
+say	Ticket. Is that correct?	神殿摸彩券，對嗎？
+say	Tickets. Is that correct?	神殿摸彩券，對嗎？
+say	[Priestess Nemma]\nOh, I see. Well, if you\ndon't have enough zeny with\nyou, then you can just come\nback and donate later. Our\ngoddess Freya smiles on the\ngenerous and rewards the patient!	[內麻祭司]\n喔，我明白了。\n如果你身上的Zeny不夠，\n可以晚點再回來捐款。\n菲依雅女神會對慷慨的人微笑，\n也會獎賞有耐心的人！
+say	[Priestess Nemma]\nI can scarcely believe it...\nYou're carrying so much stuff,\nyou don't even have enough\nroom for a Lottery Ticket.\nYou'd better put some of\nyour things in Storage, yes?	[內麻祭司]\n真不敢相信……\n你帶了那麼多東西，\n連放一張摸彩券的空間都沒有。\n最好把一些東西放進倉庫，好嗎？
+say	[Priestess Nemma]\nDon't worry, I'll still be\nhere after you make more\nspace available in your\nInventory. Hurry back, and\ndonate if you can, okay?	[內麻祭司]\n別擔心，等你空出物品欄的空間，\n我還會在這裡。\n快點回來，能捐的話就捐吧，好嗎？
+say	[Priestess Nemma]\nThere you are~\nThanks so much for\nyour donation! I'm sure\nthat Freya is smiling down\nupon you, and will reward\nyou for your generosity~	[內麻祭司]\n給你～\n真的很謝謝你的捐款！\n我相信菲依雅正對你微笑，\n也會獎賞你的慷慨～
+say	[Priestess Nemma]\nThank you so much! We'll be\ncontinuing to accept donations\nuntil we reach our target. Once\nwe receive {*} more donations\nin increments of 50,000 zeny,\nour fundraiser will finish.	[內麻祭司]\n真的很謝謝你！\n在達成目標之前，\n我們會繼續接受捐款。\n只要再收到{*}筆50,000 Zeny的捐款，\n募款活動就結束了。
+say	[Priestess Nemma]\nIf you're feeling so\ninclined, come back later\nand make another contribution.\nThanks again, and may Freya\nalways watch over you.	[內麻祭司]\n如果你願意的話，\n晚點再來捐一次吧。\n再次謝謝你，\n願菲依雅永遠守護著你。
+say	[Priestess Nemma]\nI'm sorry, but you have\nless than {*} zeny...\nI know it's asking a lot,\nbut those are the rules that\nI've been told to follow, so...\nWell, maybe another time, yes?	[內麻祭司]\n抱歉，你身上的錢不到{*} Zeny……\n我知道這樣要求很多，\n但這是上面交代我要遵守的規定，所以……\n嗯，下次再來吧？
+say	[Kid]\nHey! What's that\nsmile for? You're not\ngonna come pat my head,\nare you? No! I hate that!	[小孩]\n喂！你笑什麼？\n你該不會要來摸我的頭吧？\n不要！我最討厭那樣了！
+say	[Kid]\nDon't come here!\nI don't want you to\npat my head! Grrr...\nI-I'm warning you!	[小孩]\n不要過來！\n我不要你摸我的頭！\n吼……\n我、我警告你喔！
+say	[Kid]\nHey, look at your\nclothes! Where did\nyou come from, huh?	[小孩]\n喂，看看你的衣服！\n你是從哪裡來的啊？
+say	[Kid]\nAre you from a\ndifferent country?	[小孩]\n你是從別的國家來的嗎？
+say	[Kid]\nHuh, huh?\nWhat country\nare you from?	[小孩]\n嗯？嗯？\n你是哪個國家來的？
+say	[Kid]\nEh, whatever.	[小孩]\n唉，算了。
+say	[Kid]\nOh hey, do\nyou like candy?	[小孩]\n喔，對了，\n你喜歡糖果嗎？
+menu	Not at all.	一點也不喜歡。
+menu	Sure, I love the stuff~	當然，我超愛的～
+menu	Not much.	不太喜歡。
+say	[Kid]\nHmpf! Okay.	[小孩]\n哼！好吧。
+say	[Kid]\nOh. It's 'cause you're\na grown-up. Why don't\nyou like candies, anyway?	[小孩]\n喔，因為你是大人嘛。\n你為什麼不喜歡糖果啊？
+say	[Kid]\nWhy, huh?\nTell me, tell\nme, how come?	[小孩]\n為什麼？嗯？\n告訴我嘛，告訴我嘛，為什麼？
+say	[Kid]\nOh yeah...?	[小孩]\n喔，是喔……？
+say	[Kid]\nBut you're a grown-up,\naren't you? Heh heh heh!	[小孩]\n可是你是大人，\n對吧？嘿嘿嘿！
+say	[Kid]\nCandy is only for\nkids! Hahahahaah!	[小孩]\n糖果是小孩子吃的！\n哈哈哈哈哈！
+say	[Kid]\nI tricked you!\nYou big big dummy!	[小孩]\n被我騙了吧！\n你這個大笨蛋！
+say	[Kid]\nOh, you do?\nDoes that mean\nthat you have\nany candy, then?	[小孩]\n喔，你喜歡？\n那你身上有糖果囉？
+say	[Kid]\nI want one!	[小孩]\n我要一個！
+say	[Kid]\nHurry, give me one!\nGimmie gimmie~!	[小孩]\n快點，給我一個！\n給我給我～！
+say	[Kid]\nMmm...\nIf you give me\nsome Candy, then I'll\ntell you something\nreally cool, yeah?	[小孩]\n嗯……\n如果你給我糖果，\n我就告訴你一件很酷的事，好不好？
+say	[Kid]\nYay~	[小孩]\n耶～
+say	[Kid]\nHah! Got you!\nI didn't want any\ncandy anyway! Nyeh!\nBut I like you, so\nI can tell you a secret!	[小孩]\n哈！上當了吧！\n我本來就不想要糖果！略略略！\n不過我喜歡你，\n所以可以告訴你一個祕密！
+say	[Kid]\nDid you know that\nthey always leave one\nof the windows to the temple\nunlocked? You spy on the\npriests inside. They're always\nfighting! Isn't that bad?	[小孩]\n你知道嗎？\n神殿有一扇窗戶一直都沒鎖喔。\n你可以偷看裡面的祭司。\n他們老是在吵架！\n很糟糕對不對？
+say	[Kid]\nOh well, they're adults,\nso I dunno. Maybe they...\nMm. Well, I remember that\nfighting is supposed to be bad.	[小孩]\n算了，他們是大人，\n我也不知道。也許他們……\n嗯。不過我記得吵架是不好的。
+say	[Kid]\nAwww, nuts!\nI just remembered!\nIf you have candy, it\nmust be from another\ncountry! I should have\ntaken it from you. Dang it!	[小孩]\n唉唷，可惡！\n我剛想起來！\n你有糖果的話，\n一定是外國的糖果！\n我應該跟你拿的。可惡！
+say	[Kid]\nOooh, I hate you\nnow! Leave me alone!	[小孩]\n喔～我現在討厭你了！\n別管我！
+say	[Kid]\nYou don't wanna\nshare your candy?\nHmpf! I guess you\nmust really love it.\n...You big greedy.	[小孩]\n你不想分我糖果？\n哼！我看你一定很愛吃吧。\n……大小氣鬼。
+say	[Kid]\nWait, you don't have\nany Candy, huh? How can\nyou tell me you like Candy\nwhen you don't carry any?\nLook at this! My pockets\nare full of candy!	[小孩]\n等等，你身上沒有糖果嘛？\n身上一顆都沒有，\n怎麼好意思說你喜歡糖果？\n你看！我的口袋裝滿了糖果！
+say	[Kid]\nSee?\nLook at all\nthis candy!	[小孩]\n看到沒？\n你看這些糖果！
+say	[Kid]\nYeah, you have to\nhave at least this\nmuch candy to say\nthat you like them.\nHee hee hee hee!	[小孩]\n對啊，你至少要有這麼多糖果，\n才能說你喜歡糖果。\n嘻嘻嘻嘻！
+say	[Kid]\nOh hey...\nWould you like to\nhave some candy?	[小孩]\n喔，對了……\n你想吃糖果嗎？
+say	[Kid]\nHaha! I tricked you!\nI'm not gonna share\nall this candy with you!\nAll of it is for me!	[小孩]\n哈哈！被我騙了吧！\n這些糖果我才不分你！\n全部都是我的！
+say	[Kid]\n...............................\nUm... Are you mad?	[小孩]\n……………………\n呃……你生氣了嗎？
+say	[Kid]\nOh...\nYou are mad\nat me, aren't you?	[小孩]\n喔……\n你在生我的氣，對不對？
+say	[Kid]\nOkay, okay.\nI'll tell you a really\ncool secret, so promise\nthat you won't be mad anymore.	[小孩]\n好啦，好啦。\n我告訴你一個很酷的祕密，\n你要答應我不再生氣喔。
+say	[Kid]\nPlease~	[小孩]\n拜託嘛～
+say	[Kid]\nOh well, they're adults,\nso I dunno. Maybe they...\nMm. Well, I remember that\nfighting is supposed to be bad...	[小孩]\n算了，他們是大人，\n我也不知道。也許他們……\n嗯。不過我記得吵架是不好的……
+say	[Kid]\nNow, I hope you\nwon't be mad at\nme anymore...\nIf you're not,\nthen I'm gonna\nbe madder at you!	[小孩]\n好了，希望你\n不要再生我的氣了……\n如果你還生氣，\n我就要比你更生氣！
+say	[Kid]\nYou're leaving?\nDon't you want to\nwatch me play Rock,\nPaper, Scissors?	[小孩]\n你要走了？\n你不想看我玩剪刀石頭布嗎？
+say	[Kid]\nHey! I don't like\nthe way you're looking\nat me. I don't like you\nwatching me like that!\nWhy don't you go away?	[小孩]\n喂！我不喜歡你看我的樣子。\n我不喜歡你那樣盯著我看！\n你怎麼不走開？
+say	[Kid]\nGosh, I said, go away!	[小孩]\n唉唷，我說，走開啦！
+say	[Kid]\nIf you're that bored,\nwhy don't you peep through\nthe windows in the temple,\nhuh? Gosh! Some people!	[小孩]\n你那麼無聊的話，\n怎麼不去偷看神殿的窗戶啊？\n真是的！有些人喔！
+say	^3355FFYou notice a slightly\nopen window that\nyou can easily enter.^000000	^3355FF你發現一扇微微開著的窗戶，\n很容易就能爬進去。^000000
+menu	Stay	留下
+menu	Enter Through Window	從窗戶進去
+say	^3355FFYou pull the window,\nand it smoothly opens.\nThis is probably what\nthose mischevious hits\nhave been using to enter\nunnoticed into this temple.^000000	^3355FF你拉了一下窗戶，\n窗戶順利地打開了。\n那些調皮的小孩\n大概就是從這裡\n神不知鬼不覺地溜進神殿的。^000000
+say	^3355FFYou decide that it's\nwrong to sneak into\na place. But what if\nyou don't get caught?^000000	^3355FF你覺得偷偷溜進去是不對的。\n不過，萬一沒被抓到呢？^000000
+say	^3355FFWould you like to\nenter the temple\nthrough this window?^000000	^3355FF要從這扇窗戶進入神殿嗎？^000000
+say	^3355FFUsing this window is\nprobably the only way\nthat you can enter.^000000	^3355FF這扇窗戶大概是\n唯一能進去的路了。^000000
+say	^3355FFThis window is open.^000000	^3355FF這扇窗戶是開著的。^000000
+menu	Exit Through Window	從窗戶出去
+say	^3355FFIt's strangely\ndark in here.^000000	^3355FF裡面暗得出奇。^000000
+say	^3355FFYou hear some\nnoise from the hallway\ntowards the chapel. It\nsounds like there are\nseveral other people here.^000000	^3355FF你聽到往禮拜堂的走廊\n傳來一些聲響。\n聽起來這裡還有其他好幾個人。^000000
+say	^3355FFYou hear noises of some\ncommotion from the stairs.^000000	^3355FF你聽到樓梯那邊傳來一陣騷動。^000000
+say	 \n \n^ff0000Crash!^000000	 \n \n^ff0000匡啷！^000000
+say	^3355FFYou hear something\nfall from the stairs,\nfollowed by noises that\nsound like a scuffle.^000000	^3355FF你聽到有東西從樓梯上掉下來，\n接著傳來像是扭打的聲音。^000000
+say	^3355FFThere's a spot on the\nground that's darker than\nthe rest of the floor...^000000	^3355FF地上有一塊地方\n顏色比其他地板還深……^000000
+say	^3355FFIt's too dark to\nreally see the spot^000000	^3355FF太暗了，看不清楚那塊痕跡^000000
+say	^3355FFIt smells a little bit\nlike copper or iron. Blood\nhas probably been spilled here.^000000	^3355FF聞起來有點像銅或鐵的味道。\n這裡大概流過血。^000000
+say	^3355FFYou decide that your\ntime would be better spent\ninvestigating something else.^000000	^3355FF你決定把時間花在\n調查其他東西上比較好。^000000
+say	^3355FFThis dark spot on the\nground is really creepy,\nno matter how many\ntimes you look at it.^000000.	^3355FF地上這塊深色痕跡\n不管看幾次都讓人毛骨悚然。^000000
+menu	Investigate Again	再調查一次
+say	^3355FFThe blood on the ground\nhasn't dried up yet, but\nit's probably cold by now.^000000	^3355FF地上的血還沒乾，\n不過現在大概已經冷了。^000000
+say	^3355FFThe amount of blood\non the ground is more\nthan can be contained in just\none person. You'd better get\nout of here before it's too late.^000000	^3355FF地上的血量\n比一個人身上的血還多。\n最好趁還來得及，趕快離開這裡。^000000
+say	^3355FFThis blood stain on the\nground is a pretty bad\nsign. You might have to\nescape this place before\nwhatever caused this much\nbleeding does the same to you.^000000	^3355FF地上這攤血跡是個很糟的徵兆。\n在造成這麼多出血的東西\n對你下手之前，\n你最好逃離這個地方。^000000
+say	[???]\nOnly the goddess exists.	[？？？]\n只有女神是存在的。
+say	[???]\nEveryone must be\nready for her coming.	[？？？]\n所有人都必須\n為祂的降臨做好準備。
+say	[???]\nIzlude, my hometown,\nI have come to this\nplace to build.	[？？？]\n我的故鄉依斯魯得島，\n我來到這個地方，是為了建設。
+say	[{*}]\nTh-that's Priestess\nPanno's voice! But isn't\nshe just outside the door?\nWhat exactly was she saying?	[{*}]\n那、那是帕諾祭司的聲音！\n可是她不是就在門外嗎？\n她到底在說什麼？
+say	^3355FFThe gate is closed.^000000	^3355FF大門是關著的。^000000
+menu	Push Gate	推門
+menu	Examine Gate	檢查大門
+menu	Kick Gate	踹門
+menu	Smash Gate with Weapon	用武器砸門
+say	^3355FFYou push the gate\nwith all of your might...	^3355FF你使盡全力推門……
+say	But it won't even budge.^000000	但門紋風不動。^000000
+say	^3355FFThere's some strange\nmachinery installed on\nthe gate, and a slot where\nit looks you you can insert\na card or permit. The lights\nare on, so it must be working.^000000	^3355FF大門上裝著奇怪的機關，\n還有一個看起來\n可以插入卡片或通行證的插槽。\n燈是亮的，所以應該在運作中。^000000
+say	^3355FFYou angrily kick the gate...	^3355FF你氣沖沖地踹了大門一腳……
+say	But no matter how much rage\nyou put into your kick, the\ngate refuses to open for you.\nOh, and your foot hurts too.^000000.	可是不管你踹得多用力，\n大門就是不肯為你打開。\n喔，而且你的腳也很痛。^000000
+say	^3355FFWait! That's not\na good idea. You can't\nsmash down the gate to\na holy place: heroes don't\nspecialize in desecration.^000000	^3355FF等等！這可不是好主意。\n你不能砸壞聖地的大門：\n英雄可不幹褻瀆神明的事。^000000
+say	[High Priest Zhed]\nFor some reason, you look\nfamiliar to me. Are you supposed\nto be here? Otherwise, you should\nleave this place if you don't have\nthe proper authorization.	[傑德 大神官]\n不知為何，你看起來很眼熟。\n你可以待在這裡嗎？\n如果沒有適當的許可，\n你應該離開這裡。
+menu	I'm here on Vincent's behalf	我是代表文森特來的
+say	[High Priest Zhed]\nVincent sent you? I see.\nYou must have been looking\nfor me. I am High Priest Zhed,\nand I understand that you\nhave a package for me.	[傑德 大神官]\n文森特派你來的？原來如此。\n你一定在找我吧。\n我是傑德大神官，\n聽說你有個包裹要交給我。
+say	[High Priest Zhed]\nUsually, Vincent doesn't\ntrust strangers to deliver\nthese packages, but perhaps\nthis was necessitated by some\nstrange circumstance. Anyway,\nlet's see what he sent me...	[傑德 大神官]\n平常文森特不會\n把這些包裹交給陌生人送，\n也許是有什麼特殊狀況吧。\n總之，我來看看他寄了什麼……
+say	[High Priest Zhed]\nHm? What's this?\nVincent sent a note?\nI suppose this must be\nimportant. Give me just a\nmoment to read this, please...	[傑德 大神官]\n嗯？這是什麼？\n文森特附了一封信？\n想必是很重要的事。\n請稍等，讓我看一下……
+say	[High Priest Zhed]\n...............................\n...Hrrrmm. Vincent. Now\nI understand. So he was being\nintentionally cold towards Jenny\nand Phoebe so other people\nwouldn't get suspicious...	[傑德 大神官]\n……………………\n……嗯。文森特啊。\n我明白了。\n原來他是故意對傑尼和佛比那麼冷淡，\n好讓別人不起疑……
+say	[High Priest Zhed]\nStill, I don't think he\nhad to do that--it might\nhave been a little too\nmuch. Well, I really\nappreciate your help\nin this matter, adventurer.	[傑德 大神官]\n不過，我認為他沒必要那樣做，\n也許有點過頭了。\n嗯，冒險家，\n這件事真的很感謝你的幫忙。
+say	[High Priest Zhed]\nBut tell me, did you only\nhelp Vincent and risk your\nlife because you were being\npaid? Were you only being\nmotivated by the money?	[傑德 大神官]\n不過告訴我，\n你幫文森特、冒著生命危險，\n只是因為有報酬嗎？\n你只是為了錢才這麼做的嗎？
+menu	Actually... I was just curious.	其實……我只是好奇。
+say	[High Priest Zhed]\nYou were doing this just to\nsatisfy your curiosity? Heh\nheh, that's very interesting.\nThat's also the best attitude\nfor a brave adventurer. I like\nthat. May I have your name?	[傑德 大神官]\n你這麼做只是為了滿足好奇心？\n呵呵，真有意思。\n這也是勇敢的冒險家最好的態度。\n我喜歡。能告訴我你的名字嗎？
+menu	Tell him your name.	告訴他你的名字。
+say	[High Priest Zhed]\n{*}...\nYes, that's a fine name.\nIt suits you well. I'll be sure\nto remember that. Again, let\nme thank you for risking your\nlife to retrive my belongings.	[傑德 大神官]\n{*}……\n嗯，好名字，\n很適合你。我一定會記住的。\n再次感謝你冒著生命危險\n替我找回東西。
+say	[High Priest Zhed]\nI shall be praying for\nFreya to guide and protect\nyou in your travels. Peace\nbe with you, {*}.	[傑德 大神官]\n我會祈求菲依雅\n在旅途中引導並保護你。\n願你平安，{*}。
+say	[High Priest Zhed]\nAh, {*}...\nI appreciate that you've\nmanaged to retrieve my\nbelongings for me. You are\na truly talented adventurer.\nMay Freya protect you...	[傑德 大神官]\n啊，{*}……\n感謝你替我找回了東西。\n你真是位有才幹的冒險家。\n願菲依雅保佑你……
+say	[High Priest Zhed]\nAh, good, I was hoping you'd\nshow up here sooner or later.\nI have a favor to ask of you\nsince I'm too busy to do it\nmyself, and I trust you more\nthan any other adventurer.	[傑德 大神官]\n啊，太好了，我正希望你\n遲早會來這裡。\n我有件事想拜託你，\n因為我太忙沒辦法親自去做，\n而且我比其他冒險家更信任你。
+say	[High Priest Zhed]\nHowever, before I give you\nthe details, you must know\nthat this favor must be kept\nsecret. In other words, once\nI explain the task, you must\naccept my request.	[傑德 大神官]\n不過，在告訴你細節之前，\n你必須知道這件事得保密。\n換句話說，\n一旦我說明了任務內容，\n你就必須接受我的請求。
+say	[High Priest Zhed]\nI understand, but if you\nchange your mind, please\ncome back and let me know.\nIt's very hard for me to find\nsomeone that I can really\nrely on to do this for me...	[傑德 大神官]\n我明白，不過如果你改變心意，\n請回來告訴我。\n要找到能真正信賴、\n替我辦這件事的人非常困難……
+say	[High Priest Zhed]\nAh, I'm relieved to see\nthat you accept. Don't worry,\nthis task isn't complicated,\nnor will it require much\nin the way of sacrifice.	[傑德 大神官]\n啊，很高興你願意接受。\n別擔心，這個任務並不複雜，\n也不需要你付出太多犧牲。
+say	[High Priest Zhed]\nAs you may already know,\nour country of Arunafeltz\nworships the goddess Freya.\nThere's almost no separation\nbetween politics, society,\nand our religion, really.	[傑德 大神官]\n你也許已經知道，\n我們阿盧納貝茲信奉菲依雅女神。\n說實話，政治、社會和宗教\n在這裡幾乎是分不開的。
+say	[High Priest Zhed]\nNow, the leader of our\nnational religion, our pope,\nis a direct servant of Freya\nand delivers her messages\nto us. As such, she must live\nby very strict guidelines.	[傑德 大神官]\n我們國教的領袖，也就是教皇，\n是直接侍奉菲依雅的人，\n負責向我們傳達祂的訊息。\n因此，她必須遵守非常嚴格的規範。
+say	[High Priest Zhed]\nOur pope is curious about\nthe outside world and wishes\nto learn more about what lies\nbeyond Arunafeltz, but she\ncannot come easily by this\nsort of knowledge.	[傑德 大神官]\n教皇對外面的世界很好奇，\n想多了解阿盧納貝茲以外的地方，\n但她很難取得這類知識。
+say	[High Priest Zhed]\nFirstly, she cannot leave\nRachel, the place where the\nspirit of goddess Freya dwells.\nSecondly, all citizens and priests are forbidden to leave the city in\norder to preserve our sanctity.	[傑德 大神官]\n第一，她不能離開\n菲依雅女神之靈所在的拉赫。\n第二，為了維護神聖，\n所有市民和神職人員\n都不得離開這座城市。
+say	[High Priest Zhed]\nThese are implicit rules that\nnormally aren't discussed openly,\nbut everyone follows them to\nprevent from being stigmatized.\nFrankly, I think it's somewhat shameful, but we're working on it.	[傑德 大神官]\n這些是平常不公開談論的潛規則，\n但為了不被人說閒話，大家都會遵守。\n坦白說，我覺得這有點可恥，\n不過我們正在努力改善。
+say	[High Priest Zhed]\nFurthermore, our pope must\nmaintain her image of aloof\npiety, so it'd be inappropriate of her to openly question outside\nworld affairs. Although, such\nknowledge would benefit her...	[傑德 大神官]\n此外，教皇必須維持\n超然虔誠的形象，\n公開詢問外界的事並不恰當。\n雖然那些知識對她會有幫助……
+say	[High Priest Zhed]\nThat is why the high priests\ndecided to enlist a trustworthy\nadventurer to inform our pope\nabout the outside world. Now\nyou understand why I've asked\nyou to keep all of this secret.	[傑德 大神官]\n所以大神官們決定\n請一位值得信賴的冒險家\n告訴教皇外面世界的事。\n現在你明白我為什麼要你\n保守這一切祕密了吧。
+say	[High Priest Zhed]\nYou won't need to divulge\noutrageous secrets or anything\nlike that. I presume mundane\ndetails would be enough to\nplease her. Just let her be\nable to envision your homeland.	[傑德 大神官]\n你不需要透露什麼驚人的祕密。\n我想一些平凡的小事\n就足以讓她開心了。\n只要讓她能想像出\n你的故鄉是什麼樣子就好。
+say	[High Priest Zhed]\nPersonally, I think it would\nbe refreshing for our pope to\nhear a few of your stories as\nshe is always worshipping\nour goddess on the behalf of\neveryone in our glorious city.	[傑德 大神官]\n我個人認為，\n教皇總是代替我們光榮城市的所有人\n敬拜女神，\n聽聽你的故事，\n對她來說應該會是不錯的調劑。
+say	[High Priest Zhed]\nUnfortunately, I cannot escort\nyou to the priestess, but I will\nrelate the means to which you\ncan gain an audience with her.\nFirst, you will need a ^FF0000High\nPriest's Recommendation^000000.	[傑德 大神官]\n可惜我無法親自帶你去見教皇，\n不過我會告訴你謁見她的方法。\n首先，你需要一封\n^FF0000大神官的推薦書^000000。
+say	[High Priest Zhed]\nI will write that for you, so\nthere's no need to concern\nyourself with that. Next, you\nwill need to gather ^FF000040 Glacial\nHearts^000000 as symbolic proof of\nyour strength and purity.	[傑德 大神官]\n推薦書我會幫你寫，\n這點你不用操心。\n接著，你需要收集\n^FF000040個冰心臟^000000，\n象徵你的力量與純潔。
+say	[High Priest Zhed]\nWhile I finish writing this\nrecommendation, let me tell\nyou how to get to the pope's\noffice where you must go once\nyou gather 40 Glacial Hearts.	[傑德 大神官]\n趁我寫完推薦書的時候，\n我告訴你怎麼去教皇執勤室。\n等你收集到40個冰心臟，\n就要到那裡去。
+say	[High Priest Zhed]\nHead west from the chapel\nin the center of the temple,\nand then enter a door guarded\nby two soldiers. Show them your\nrecommendation and Glacial Hearts, and they should grant you passage.	[傑德 大神官]\n從神殿中央的禮拜堂往西走，\n進入一扇由兩名士兵看守的門。\n讓他們看你的推薦書和冰心臟，\n他們就會讓你通過。
+say	[High Priest Zhed]\nAh, here you are.\nI've finished writing\nyour recommendation.\nWell then, I guess I'll\nsee you after you've\ncompleted this task.	[傑德 大神官]\n啊，給你。\n推薦書寫好了。\n那麼，等你完成這個任務，\n我們再見吧。
+say	^3355FFYou received a High\nPriest's recommendation.^000000	^3355FF你收到了大神官的推薦書。^000000
+say	[High Priest Zhed]\nOnce you gather\n^FF000040 Glacial Hearts^000000,\nyou can show them, along\nwith the recommendation I've\nwritten for you, to the soldiers\nguarding the pope's office.	[傑德 大神官]\n等你收集到^FF000040個冰心臟^000000，\n就連同我替你寫的推薦書，\n一起拿給看守教皇執勤室的士兵看。
+say	[High Priest Zhed]\nWhen you're ready to go\nto the pope's office, just\nhead west from the chapel\nto the center of the temple:\nthis is where the entrance is.	[傑德 大神官]\n準備好去教皇執勤室的話，\n就從禮拜堂往西\n走到神殿中央：\n入口就在那裡。
+say	[High Priest Zhed]\nAh, thank you so much\nfor spending some time\nwith the pope for me.\nI can tell that she really\nenjoyed speaking to you.	[傑德 大神官]\n啊，真的很感謝你\n替我陪教皇聊了一會兒。\n看得出來她跟你聊得很開心。
+say	[High Priest Zhed]\nI am curious, though...\nOur pope is unaccustomed\nto speaking with outsiders,\nso I assume that you have\nyour own questions after\nyour conversation with her...	[傑德 大神官]\n不過我很好奇……\n教皇不習慣跟外人說話，\n所以我想跟她聊過之後，\n你應該也有些自己的疑問吧……
+menu	Well, she did mention some Holy Ground...	嗯，她提到了一個叫聖域的地方……
+say	[High Priest Zhed]\nWhat...?!\nShe mentioned\nthe Holy Ground...?!	[傑德 大神官]\n什麼……？！\n她提到了聖域……？！
+say	[High Priest Zhed]\nThe Holy Ground is a place\nwhere all humans, including\nthe pope, have been forbidden.\nWe used to allow people to\nvisit in the past, but... 	[傑德 大神官]\n聖域是包括教皇在內，\n所有人類都被禁止進入的地方。\n過去我們曾經允許人們進去參拜，\n可是……
+say	[High Priest Zhed]\nOnly the gods can access\nthat place now. Listen, if\nthe other priests ask about\nyour conversation with the\npope, please do not make any\nmention of the Holy Ground.	[傑德 大神官]\n現在只有神才能進入那裡。\n聽著，如果其他神官\n問起你和教皇聊了什麼，\n請千萬別提到聖域。
+say	[High Priest Zhed]\nPlease don't ask me\nwhy, but believe me that\nit's very important that\nyou feign ignorance of the\nHoly Ground's existence!	[傑德 大神官]\n請別問我為什麼，\n但相信我，\n假裝不知道聖域的存在\n非常重要！
+say	[????]\nExcuse me, Zhed?\nMay I speak with you\nfor a moment? I need\nto talk to you about\na private matter...	[？？？？]\n不好意思，傑德？\n能跟你談一下嗎？\n我有件私事要跟你談……
+say	[High Priest Zhed]\nEr, yes, of course!\nExcuse me for a moment...\nWhile you're waiting for me,\nwhy don't you relax in the\nnext room? Don't forget:\nthere is no Holy Ground.	[傑德 大神官]\n呃，好，當然！\n失陪一下……\n等我的時候，\n你何不到隔壁房間休息一下？\n別忘了：根本沒有什麼聖域。
+say	[High Priest Zhed]\nI'm sorry, but we're not\nquite finished with our\ndiscussion. Why don't you\nwait and relax in the next room\nover there in the meantime?	[傑德 大神官]\n抱歉，我們還沒談完。\n這段時間你何不\n到那邊的隔壁房間\n等一下、休息一下？
+say	[High Priest Zhed]\nI apologize for making\nyou wait for so long: I had\nsome crucial matters to\ndiscuss. Now, that look\non your face tells me that\nyou have a pressing question.	[傑德 大神官]\n抱歉讓你等這麼久：\n我有些重要的事要談。\n好了，看你的表情，\n你似乎有很急的問題想問。
+menu	Ask about Bekento	詢問貝肯托的事
+say	[High Priest Zhed]\nBekento? Ah, you must\nhave been speaking to\nHigh Priestess Niren.\nShe's the only one that\ncalls me that. You see, my\nfull name is Zhed Bekento.	[傑德 大神官]\n貝肯托？啊，你一定是\n跟尼樂研大神官談過了。\n只有她會那樣叫我。\n其實我的全名是傑德・貝肯托。
+say	[High Priest Zhed]\nSpeaking of which...\nDid Niren ask you anything\nor tell you something that\nwas out of the ordinary?	[傑德 大神官]\n說到這個……\n尼樂研有沒有問你什麼，\n或是告訴你什麼不尋常的事？
+say	^3355FFAfter a little hesitation,\nyou tell High Priest Zhed\nabout your conversation\nwith High Priestess Niren.^000000	^3355FF你猶豫了一下，\n把你和尼樂研大神官的談話\n告訴了傑德大神官。^000000
+say	[High Priest Zhed]\nHmm, I see.\nYes. That sounds\nlike something she'd do.\nI'll explain it all later, but\nright now, I need to rest.\nI'm getting old, you know.	[傑德 大神官]\n嗯，原來如此。\n對，聽起來像是她會做的事。\n我之後會全部解釋給你聽，\n不過現在我得休息了。\n我年紀大了，你知道的。
+say	[High Priest Zhed]\nAh, but before you go, let\nme warn you not to ^FF0000go near\nthe Holy Ground^000000. I repeat,\nstay away from the Holy Ground.	[傑德 大神官]\n啊，不過在你走之前，\n我要警告你\n^FF0000別靠近聖域^000000。\n我再說一次，離聖域遠一點。
+say	^3355FFThe Holy Ground...\nWhy is High Priest Zhed\nso adamant about protecting\nthe Holy Ground? Regardless...\nIf you want to go there, then\njust go there. Who'll stop you?^000000	^3355FF聖域……\n傑德大神官為什麼\n這麼堅決要保護聖域？\n不管怎樣……\n想去的話，去就是了。\n誰攔得住你？^000000
+say	[High Priest Zhed]\nWhatever you do, whatever\njourneys you take, please\nmake sure that you stay\naway from the Holy Ground!	[傑德 大神官]\n不管你做什麼、\n踏上什麼樣的旅程，\n請一定要遠離聖域！
+say	^3355FFNow, more than ever,\nyou feel compelled to\nenter the Holy Ground.^000000	^3355FF你現在比以往任何時候\n都更想進入聖域。^000000
+say	[High Priest Zhed]\nOh, it's you.\nLet me guess...\nAfter everything I said,\nyou still went ahead and\nvisited the Holy Ground,\ndidn't you? Oh, well...	[傑德 大神官]\n喔，是你啊。\n讓我猜猜……\n我說了那麼多，\n你還是跑去聖域了，對吧？\n唉，算了……
+menu	Did something happen?	發生了什麼事嗎？
+say	[High Priest Zhed]\nWell, honestly, I've been\ntemporarily suspended from\nwork, but no need to worry.\nIt's not your fault. I've been\nin conflict with the other High\nPriests for a while, anyway.	[傑德 大神官]\n嗯，老實說，我被暫時停職了，\n不過不用擔心。\n這不是你的錯。\n反正我跟其他大神官\n已經不和一段時間了。
+say	[High Priest Zhed]\nPlease don't worry about it.\nIf not this, they would have\nfound some other way to attack\nme. It would only be a matter\nof time. They're exaggerating\nyour intrusion for their benefit.	[傑德 大神官]\n請別放在心上。\n就算不是這件事，\n他們也會找別的方法攻擊我。\n這只是遲早的問題。\n他們是為了自己的利益\n誇大你闖入的事。
+say	[High Priest Zhed]\nAll I want is for\nArunafeltz to be safe\nand at peace. I hope this\nland is not twisted by the\ngreedy humans. I hope all will\nwork according to Freya's will.	[傑德 大神官]\n我只希望阿盧納貝茲\n安全又和平。\n希望這片土地不會被\n貪婪的人類扭曲。\n希望一切都能依照菲依雅的旨意。
+say	[High Priest Zhed]\nAh, and please do not\nblame Niren. She must have\nher own reasons for her own\nactions. She has changed\nmuch but in the end, I think\nthat we are still friends.	[傑德 大神官]\n啊，還有請別怪尼樂研。\n她做事一定有她自己的理由。\n她變了很多，\n但說到底，我想我們還是朋友。
+say	[High Priest Zhed]\nOne last thing:\ntry not to let the\nother priests catch you\ndoing anything forbidden.\nIt'd be a little embarassing\nfor me, you understand.	[傑德 大神官]\n最後一件事：\n盡量別讓其他神官\n抓到你做被禁止的事。\n那會讓我有點難堪，你懂的。
+say	[High Priest Zhed]\nStill, you were secretly\ninvited here, so I'm sure\nthat only a very few of them\nwould be able to recognize\nyou. In the end, you'll do\nwhat you will, right?	[傑德 大神官]\n不過你是被祕密邀請來的，\n我想他們之中\n只有極少數人認得出你。\n說到底，你還是會照自己的意思做，對吧？
+say	[High Priest Zhed]\n...I think I know what\nyou saw in the Holy Ground.\nI'm sure that you have much\nto ask, but now isn't the time\nto seek for answers. Please,\nyou must be patient.	[傑德 大神官]\n……我想我知道\n你在聖域看到了什麼。\n我相信你有很多想問的，\n但現在還不是尋找答案的時候。\n拜託，你一定要有耐心。
+say	[High Priest Zhed]\nUntil the right time\ncomes, I want you not\nto tell anyone else what\nyou saw in the Holy Ground.	[傑德 大神官]\n在時機到來之前，\n我希望你別把\n在聖域看到的事告訴任何人。
+say	[High Priest Zhed]\nWell then, adventurer,\nthank you for coming by.\nI need to go lay down now,\nso if you'll let me rest...	[傑德 大神官]\n好了，冒險家，\n謝謝你來看我。\n我現在得去躺一下，\n所以如果你不介意，讓我休息吧……
+say	[High Priest Zhed]\nAh, it's been a while,\nhasn't it? You look well,\nand I'm doing fine as you\ncan see. What can I do\nfor you today, {*}?	[傑德 大神官]\n啊，好久不見了，對吧？\n你看起來氣色不錯，\n我也如你所見，過得很好。\n今天有什麼事嗎，{*}？
+menu	I just wanted to say hi.	我只是來打聲招呼。
+menu	Ask About Veins Incident	詢問菲音斯事件
+say	[High Priest Zhed]\nAs you well know, I'm only\na High Priest in title, and\nlost much of my influence\namongst many of the other\npriests for my views.	[傑德 大神官]\n你也知道，\n我現在只是掛名的大神官，\n因為我的理念，\n在許多神官之間失去了大部分的影響力。
+say	[High Priest Zhed]\nStill, I have faith that\njustice and good will\nprevail over the corruption\nthat plagues our priests,\nso long as good people\nare willing to act.	[傑德 大神官]\n不過我相信，\n只要好人願意行動，\n正義與善意終將戰勝\n侵蝕神官們的腐敗。
+say	[High Priest Zhed]\nVeins incident?\nI haven't heard of\nanything... Well, perhaps\nif you'd elaborate, then\nI'd understand a bit more.	[傑德 大神官]\n菲音斯事件？\n我沒聽說過……\n嗯，如果你說詳細一點，\n我也許能多了解一些。
+say	^3355FFYou told High Priest\nZhed about the group of\nsmugglers arrested in Veins.^000000	^3355FF你把在菲音斯被捕的走私集團的事\n告訴了傑德大神官。^000000
+say	[High Priest Zhed]\nOh, I think I did hear\nsomething about that earlier.\nLet's see now... Ah, right.\nNiren mentioned something\nstrange about them...	[傑德 大神官]\n喔，我想我之前好像有聽說過。\n我想想……啊，對了。\n尼樂研提過他們有些奇怪的地方……
+say	[High Priest Zhed]\nThe smugglers were with\na high ranking official from\nthe Rune-Midgarts Kingdom,\nwhich is why Niren was so\nhesitant to take any action\nagainst them for a while.	[傑德 大神官]\n那些走私者跟盧恩-米德加茲王國的\n一名高層官員有關係，\n所以尼樂研有一段時間\n遲遲不敢對他們採取行動。
+say	[High Priest Zhed]\nI was too preoccupied with\nother matters, and I didn't\nthink much of it at the time.\nWhy don't you speak to Niren?\nI'm sure that she can tell you\nmore about what happened.	[傑德 大神官]\n我那時忙著處理其他事，\n沒怎麼放在心上。\n你何不去問問尼樂研？\n我相信她能告訴你更多細節。
+say	[High Priest Zhed]\nIf you do decide to\nvisit Niren, please\nsend her my regards.	[傑德 大神官]\n如果你決定去找尼樂研，\n請替我向她問好。
+say	[High Priest Zhed]\nAh, it does my heart to\ngood to see you again.\nAdventurers willing to work\nso hard for the sake of world\npeace like yourself are fairly\nuncommon. I hope you know that.	[傑德 大神官]\n啊，能再見到你真讓我高興。\n像你這樣願意為了世界和平\n如此努力的冒險家可不多。\n希望你明白這一點。
+say	[{*}]\nHuh...?\nPlease don't flatter\nme like that! Saying\nit like that is kind of\noverdoing it, isn't it?	[{*}]\n嗄……？\n請別這樣捧我！\n這樣說有點太誇張了吧？
+say	[High Priest Zhed]\nNot at all. In fact, I'm\nsure that a place in\nValhalla has already\nbeen secured for you\nby the Valkyries. Now, how\nmay I help you, my friend?	[傑德 大神官]\n一點也不。事實上，\n我相信女武神\n早已在英靈殿為你保留了一席之地。\n那麼，我的朋友，有什麼能幫你的？
+menu	Mysterious Building in the Volcano	火山裡的神祕建築
+say	[{*}]\nActually, I was wondering\nif you knew of anything about\nthis facility inside Thor\nVolcano near Veins. There\nmight be something big\ngoing on over there.	[{*}]\n其實，我想問你\n知不知道菲音斯附近\n托爾火山裡那座設施的事。\n那裡可能正在進行什麼大事。
+say	^3131FFYou told High Priest\nZhed about the shackled\nchild in Thor Volcano, and\nhow you found the building\nhidden there. High Priest Zhed\nseemed disturbed by your words.^000000	^3131FF你把托爾火山裡那個戴著鐐銬的孩子，\n以及你發現藏在那裡的建築\n告訴了傑德大神官。\n傑德大神官聽了似乎很不安。^000000
+say	[High Priest Zhed]\nI see. I have my suspicions\nabout what is happening. Now,\nyou're aware that Arunafeltz\nis governed by our church,\nand that our entire nation\nworships the goddess Freya.	[傑德 大神官]\n原來如此。\n我對正在發生的事有些猜測。\n你應該知道，\n阿盧納貝茲由我們的教會治理，\n全國都信奉菲依雅女神。
+say	[High Priest Zhed]\nThe priests that lead this\nnation are split into two main\nfactions: I am considered part\nof the moderate faction, which\nusually butts heads with the\njingoistic hard-liner faction.	[傑德 大神官]\n領導這個國家的神官\n分成兩大派系：\n我被視為溫和派的一員，\n而溫和派一向和好戰的強硬派\n針鋒相對。
+say	[High Priest Zhed]\nThese hard-liner priests\nare more than willing to use\nviolent methods if they believe\nit to be the will of Freya, and\nare the ones that established\nthe military camp  at Thor Volcano.	[傑德 大神官]\n強硬派的神官只要認為\n那是菲依雅的旨意，\n就不惜使用暴力手段，\n在托爾火山建立軍營的\n就是他們。
+say	[High Priest Zhed]\nOf course, it's also\nconsidered a geology camp\nsince they're always monitoring\nthat place for volcanic activity,\nbut for all intents and purposes,\nthey are training men to fight.	[傑德 大神官]\n當然，那裡也被當作地質營地，\n因為他們一直在監測那裡的火山活動，\n但說穿了，\n他們就是在訓練士兵作戰。
+say	[High Priest Zhed]\nIt scares me to think\nabout it, but I'm sure that\nthey have many military supplies\nand machines of mass destruction\nhidden over there in the camp.	[傑德 大神官]\n光是想到就讓我害怕，\n但我確信他們在那座營地裡\n藏了大量軍需品\n和大規模毀滅性的機械。
+say	[{*}]\nWait, what exactly do\nthey hope to accomplish\nby fighting? How do they\nintend to help the goddess\nFreya by using violence?	[{*}]\n等等，他們打仗到底想達成什麼？\n他們打算怎麼用暴力\n去幫助菲依雅女神？
+say	[High Priest Zhed]\nAll the priests agree that\nreassembling Ymir's Heart will\nrevive Freya. As you know, the\npieces are scattered all over\nthe world. Some are possessed\nby the Rune-Midgarts Kingdom.	[傑德 大神官]\n所有神官都同意，\n只要把伊美樂心臟重新拼湊起來，\n菲依雅就會復活。\n你也知道，碎片散落在世界各地。\n有些在盧恩-米德加茲王國手上。
+say	[High Priest Zhed]\nIn the interest of avoiding\nconflict, the moderate faction\nof priests decided to hire\nscientists to reproduce Ymir's\nHeart, resulting in an\nimitation of that artifact.	[傑德 大神官]\n為了避免衝突，\n溫和派神官決定雇用科學家\n重現伊美樂心臟，\n結果做出了那件神器的仿製品。
+say	[{*}]\nAn imitation of Ymir's\nHeart? I think I know of\na famous scientist from the\nSchwarzwald Republic that\nwas working on that! Let's\nsee, his name was...	[{*}]\n伊美樂心臟的仿製品？\n我好像聽說過\n秀發茲發德共和國有位著名的科學家\n在研究這個！\n我想想，他的名字是……
+say	[{*}]\nIsn't the scientist's name...	[{*}]\n那位科學家的名字\n是不是……
+say	[High Priest Zhed]\nOh, you've heard of him?\nYes, his name was Varmunt.\nUnfortunately, he deliberately\ndestroyed the Imitation of\nYmir's Heart into pieces,\nand then disappeared.	[傑德 大神官]\n喔，你聽說過他？\n對，他叫巴洛門特。\n可惜，他故意把伊美樂心臟的仿製品\n毀成碎片，然後就失蹤了。
+say	[High Priest Zhed]\n{*}?\nNo, that wasn't him.\nThe man that created the\nimitation of Ymir's Heart\nwas named Varmunt.\nHe was truly a genius.	[傑德 大神官]\n{*}？\n不，不是他。\n做出伊美樂心臟仿製品的人\n叫巴洛門特。\n他真是個天才。
+say	[High Priest Zhed]\nI'm not sure what happened\nto Varmunt. All I know was that\nsomething serious happened\nin the Schwarzwald Republic,\nand that he disappeared in\nthe fiasco. It's strange...	[傑德 大神官]\n我不清楚巴洛門特發生了什麼事。\n我只知道秀發茲發德共和國\n出了大事，\n他就在那場混亂中失蹤了。\n真是奇怪……
+say	[High Priest Zhed]\nAlthough the working\nYmir's Heart imitation that\nVarmunt had created was broken\ninto pieces, other scientists\nmanaged to mostly reproduce\nhis work with unstable Ymir Hearts.	[傑德 大神官]\n雖然巴洛門特做出的那個\n能運作的伊美樂心臟仿製品\n已經碎成好幾塊，\n但其他科學家用不穩定的伊美樂心臟\n大致重現了他的成果。
+say	[High Priest Zhed]\nSince our moderate faction,\nwas only able to provide\nunstable Ymir Heart imitations,\nthe hard-liner faction quickly\ngained more respectability than\nus in the eyes of the people.	[傑德 大神官]\n由於我們溫和派\n只能拿出不穩定的伊美樂心臟仿製品，\n強硬派很快就在人民眼中\n比我們更有威信。
+say	[High Priest Zhed]\nDespite our advanced weaponry\nand armor, I'm afraid that our\ncountry of Arunafeltz is not as\ncivilized and peaceful as I'd\nlike it to be, and the hard-liners\ncontrol our government now.	[傑德 大神官]\n雖然我們有先進的武器和防具，\n但恐怕我們阿盧納貝茲\n並不像我期望的那樣文明和平，\n如今政府已經被強硬派掌控了。
+say	[High Priest Zhed]\nAlthough the hard-liners\nallowed us to continue\nour research in faithfully\nreproducing Ymir's Heart,\nthey've been developing their\nmilitary might unopposed.	[傑德 大神官]\n雖然強硬派允許我們\n繼續研究如何忠實重現伊美樂心臟，\n但他們自己卻在毫無阻礙地\n發展軍事力量。
+say	[High Priest Zhed]\nSo basically, the moderates\nare trying to recreate Ymir's\nHeart at research centers\nin the Holy Ground and the\nSchwarzwald Republic.	[傑德 大神官]\n簡單來說，\n溫和派正在聖域和秀發茲發德共和國的\n研究中心，\n試圖重現伊美樂心臟。
+say	[High Priest Zhed]\nThe hard-liners are\ntraining soldiers and\nstoring up military supplies\nand weapons in their camp\nin Thor Volcano. However,\nI don't know any more details.	[傑德 大神官]\n強硬派則在托爾火山的營地\n訓練士兵、囤積軍需品和武器。\n不過，更詳細的情況我就不清楚了。
+say	[{*}]\nThis doesn't look good.\nI mean, if they're gearing\nup to take the Ymir Heart\nPieces by force, it'll be war\nagainst the Schwalzvalt Republic\nand the Rune-Midgarts Kingdom!	[{*}]\n這情況不妙。\n我是說，如果他們準備\n用武力奪取伊美樂心臟碎片，\n那就是要和秀發茲發德共和國\n以及盧恩-米德加茲王國開戰了！
+say	[High Priest Zhed]\nSeeing as I'm part of the\nmoderate faction, as well as\nrecently demoted, I just don't\nhave access to much information\nabout the hard-liners. However,\nthere may still be hope yet...	[傑德 大神官]\n我是溫和派的人，\n最近又被降職，\n實在拿不到多少強硬派的情報。\n不過，或許還有希望……
+say	[High Priest Zhed]\nWar would be bad for all\nparties involved. That is\nwhy I'd like to ask you to\nsneak into the camp at\nThor Volcano for the sake of\nprotecting international peace.	[傑德 大神官]\n戰爭對各方都沒有好處。\n所以為了維護國際和平，\n我想請你潛入托爾火山的營地。
+say	[{*}]\nI really want to know\nmore about what they're\nplanning to do, but that\nplace is heavily guarded!\nHow am I going to sneak in?	[{*}]\n我也很想多了解他們在計畫什麼，\n可是那裡戒備森嚴！\n我要怎麼潛進去？
+say	[High Priest Zhed]\nYou're right.\nWe'll have to think\nof a really good way\nfor you to infiltrate\nthat place. Hmmmm...	[傑德 大神官]\n你說得對。\n我們得想個好辦法\n讓你潛入那裡。嗯……
+say	[High Priest Zhed]\nHmm...	[傑德 大神官]\n嗯……
+menu	How to Sneak into the Camp	如何潛入營地
+menu	The Moderates	溫和派
+menu	The Hard-Liners	強硬派
+say	[High Priest Zhed]\nI still don't have any\nideas for sneaking into\nthe camp at Thor Volcano.\nGive me a little more time,\nand hopefully we can figure\nsomething out together.	[傑德 大神官]\n我還沒想到\n潛入托爾火山營地的辦法。\n再給我一點時間，\n希望我們能一起想出辦法。
+say	[High Priest Zhed]\nWe priests of the moderate\nfaction are opposed to war,\nso we've been trying to\ndevelop imitations of Ymir's\nHeart for a long time. We've\nyet to succeed, unfortunately.	[傑德 大神官]\n我們溫和派的神官反對戰爭，\n所以長久以來一直試圖\n開發伊美樂心臟的仿製品。\n可惜到現在還沒成功。
+say	[High Priest Zhed]\nThe hard-liners actually\nopposed our efforts, but\nthey've let us continue since\nthey think they can eventually\nuse imitation Ymir Hearts for\nmilitary purposes.	[傑德 大神官]\n強硬派其實反對我們的做法，\n但他們還是讓我們繼續，\n因為他們認為\n最後可以把伊美樂心臟仿製品\n拿來用於軍事。
+say	[High Priest Zhed]\nThe Ymir Heart reproduction\nproject has been frustrating\nthe best minds in the world,\nand some scientists have even\nresorted to using forbidden\nmethods. It's a shame, really.	[傑德 大神官]\n伊美樂心臟重製計畫\n讓世上最頂尖的頭腦都束手無策，\n有些科學家甚至動用了禁忌的方法。\n真的很可惜。
+say	[High Priest Zhed]\nVarmunt actually succeeded\nin recreating Ymir's Heart,\nbut then he destroyed it and\nhe disappeared. He did it to\nprevent war, but we could\nreally use his help now.	[傑德 大神官]\n巴洛門特其實已經成功重現了伊美樂心臟，\n但後來他把它毀了，然後失蹤。\n他是為了阻止戰爭才這麼做的，\n可是我們現在真的很需要他的幫助。
+say	[High Priest Zhed]\nThe hard-liners are especially\nfanatical in their devotion to\nFreya, and will use any means\nto further what they interpret\nas her will. They're willing to\ngo to war for their beliefs.	[傑德 大神官]\n強硬派對菲依雅的信仰特別狂熱，\n會不擇手段去實現\n他們所理解的祂的旨意。\n他們願意為了信念發動戰爭。
+say	[High Priest Zhed]\nThe fact that they've even\nbuilt a military camp in Thor\nVolcano disturbs me greatly.\nIt's almost certain that they\nintend to wage war against any\nnation with a Ymir's Heart piece.	[傑德 大神官]\n他們竟然在托爾火山建了軍營，\n這讓我非常不安。\n幾乎可以確定，\n他們打算對任何持有\n伊美樂心臟碎片的國家開戰。
+say	[{*}]\nWho is in charge of that\ncamp at Thor's Volcano?	[{*}]\n托爾火山那座營地\n是誰在負責？
+say	[High Priest Zhed]\nHigh Priest Vildt.\nHe's in charge of all\nimportant buildings in\nArunafeltz. His room is at\nthe other side of the building,\nbut it's always heavily guarded.	[傑德 大神官]\n維爾德大神官。\n他負責阿盧納貝茲所有重要的建築。\n他的房間在建築物的另一側，\n但總是戒備森嚴。
+say	[High Priest Zhed]\nVildt is one of the\nhighest ranking members\nof the hard-liner priest\nfaction. He rarely makes it\nhis business to see anybody\nthat he sees as beneath him.	[傑德 大神官]\n維爾德是強硬派神官中\n地位最高的成員之一。\n他很少會去見\n他認為地位比他低的人。
+say	[{*}]\nWould you please\ntake a look at this\nfile, High Priest Zhed?	[{*}]\n傑德大神官，\n能請你看看這份文件嗎？
+say	[High Priest Zhed]\nOf course.\nLet's see, what's\nin this File Folder?	[傑德 大神官]\n當然。\n我看看，這個薄的檔案夾裡\n有什麼？
+say	[High Priest Zhed]\n.............\n.................\n....................!	[傑德 大神官]\n………\n…………\n……………！
+say	[High Priest Zhed]\nThis is a geological\nreport about Thor Volcano?\nAh, I see. They must have\nsomeone regularly check\nto see if it will erupt.	[傑德 大神官]\n這是托爾火山的地質報告？\n啊，原來如此。\n他們一定派了人定期檢查\n火山會不會爆發。
+say	[High Priest Zhed]\nAlthough it's fairly dangerous\nto build a military camp there,\nsome weapon materials can\nonly be forged from the heat\ncoming from Thor's Volcano.	[傑德 大神官]\n雖然在那裡建軍營相當危險，\n但有些武器材料\n只有靠托爾火山的熱度才能鍛造。
+say	[High Priest Zhed]\nYes, I think it's also\nlikely that there are special\nweapon crafting metals and\nmaterials that can only be\nfound on the volcano. That\nmakes perfect sense.	[傑德 大神官]\n對，我想那座火山上\n很可能也有只在那裡才找得到的\n特殊武器鍛造金屬和材料。\n這就說得通了。
+say	[High Priest Zhed]\nAlthough the volcano is\ndormant now, these reports\nclaim that the volcano is\neither safe or ready to erupt\nat any time. The data here\ndoesn't make any sense.	[傑德 大神官]\n雖然火山現在處於休眠狀態，\n這些報告卻一下說火山很安全，\n一下又說隨時可能爆發。\n這些數據根本說不通。
+say	[High Priest Zhed]\nHm. This is just a hunch,\nbut seeing these discrepancies\nin his reports, I really think this geologist has an agenda against\nthe camp at Thor Volcano.	[傑德 大神官]\n嗯，這只是直覺，\n但從他報告裡的這些矛盾來看，\n我真的認為這位地質學家\n對托爾火山的營地別有用心。
+say	[High Priest Zhed]\nYou know, if that's true,\nhe might be able to help\nyou sneak into the camp.\nDon't you think it's worth\nchecking out for now?	[傑德 大神官]\n如果真是這樣，\n他也許能幫你潛入營地。\n你不覺得現在值得去查查看嗎？
+say	[High Priest Zhed]\nWell, you never know\nuntil you ask. Besides,\nI don't know if there's\nany other way to sneak\ninto the Thor Volcano Camp...	[傑德 大神官]\n嗯，不問問看怎麼知道。\n而且，我也不知道\n還有沒有其他方法\n能潛入托爾火山營地……
+say	[High Priest Zhed]\nI hope you'll go and talk\nto the geologist. He should\nbe in Veins, the desert city\nsouth of Rachel. He's your\nbest chance of entering the Thor\nVolcano camp without suspicion.	[傑德 大神官]\n希望你能去找那位地質學家談談。\n他應該在拉赫南方的沙漠城市菲音斯。\n要不引人懷疑地進入托爾火山營地，\n他是你最好的機會。
+say	[{*}]\nHuh...?\nWhere did I put\nthat File Folder?	[{*}]\n嗯……？\n我把那個薄的檔案夾放到哪去了？
+say	[High Priest Zhed]\nOh! You're back!\nWas that geologist able\nto help you sneak into\nthe Thor Volcano camp?	[傑德 大神官]\n喔！你回來了！\n那位地質學家有沒有幫你\n潛入托爾火山營地？
+say	[{*}]\nMore than that. We've\nconvinced the camp that the\nvolcano is going to explode,\nso they're scrambling to\nevacuate. They're really\npanicking over there!	[{*}]\n不只這樣。\n我們讓營地的人相信火山就要爆發了，\n所以他們正手忙腳亂地撤離。\n那邊真的是一片恐慌！
+say	[High Priest Zhed]\nHahaha! That's great!\nEven if they do figure\nout that they've been\nfooled, it will take them\nsome time to realize it\nin all that confusion.	[傑德 大神官]\n哈哈哈！太好了！\n就算他們發現自己被騙了，\n在那片混亂中\n也得花上一段時間才會察覺。
+say	[High Priest Zhed]\nYes, it might not be the\nperfect time to bring down\nthe hard-liner faction right\nnow, but the opportunity\nshould present itself soon.\nThank you for all your help.	[傑德 大神官]\n對，現在也許還不是\n扳倒強硬派的最佳時機，\n但機會應該很快就會出現。\n謝謝你的幫忙。
+say	[High Priest Zhed]\nPlease relax for a while,\nand I'll take care of the rest.\nWhen the time to strike comes,\nI will be contacting you again.\nTogether, we can protect\npeace between our nations.	[傑德 大神官]\n請先休息一陣子吧，\n剩下的交給我。\n等出手的時機到了，\n我會再聯絡你。\n讓我們一起守護各國之間的和平。
+say	[High Priest Zhed]\nI'll be sure to contact\nyou again for your help\nwhen the time is right.\nI'm sure there are others\nthat may need you now...	[傑德 大神官]\n等時機成熟，\n我一定會再聯絡你請你幫忙。\n我相信現在一定還有其他人\n需要你……
+say	[{*}]\nWelcome, adventurer.\nI'm glad to see that you're\nhere. I think... I think an\nopportunity has arisen in\nwhich I could use your\nexpert assistance.	[{*}]\n歡迎，冒險家。\n很高興看到你來了。\n我想……我想有個機會出現了，\n正好可以借助你的專業。
+say	[High Priest Zhed]\nThough, I fear that I may be\nmaking the wrong decision.\nAfter all, I no longer have\nmuch influence among the\nother priests... I can't help\nbut think I'm in the wrong.	[傑德 大神官]\n不過，我擔心自己\n可能做了錯誤的決定。\n畢竟，我在其他神官之間\n已經沒有多少影響力了……\n我忍不住覺得自己是錯的。
+say	[{*}]\nDon't lose heart,\nHigh Priest Zhed.\nI... I believe in you!	[{*}]\n別灰心，傑德大神官。\n我……我相信你！
+say	[High Priest Zhed]\nI guess you're right.	[傑德 大神官]\n我想你說得對。
+say	[High Priest Zhed]\nAs you well know, the\nhighest authority in\nArunafeltz is our Pope,\nthe reincarnation of\nour goddess Freya.	[傑德 大神官]\n你也很清楚，\n阿盧納貝茲的最高權威\n是我們的教皇，\n也就是菲依雅女神的轉世。
+say	[High Priest Zhed]\nUnfortunately, she is too\nyoung and innocent, and she\ndoesn't yet have the experience\nto assert control, and stamp\nout the in-fighting and\ncorruption among the priests.	[傑德 大神官]\n可惜她太年輕、太天真，\n還沒有足夠的經驗\n掌控大局，\n平息神官之間的內鬥和腐敗。
+say	[High Priest Zhed]\nIn these desperate times,\nwe will need someone to\nprovide strong and confident\nleadership to the people\nof Arunafeltz before all\nis lost to war and violence.	[傑德 大神官]\n在這種危急的時刻，\n我們需要有人\n為阿盧納貝茲的人民\n提供堅定而自信的領導，\n免得一切毀於戰爭和暴力。
+say	[High Priest Zhed]\n^333333*Sigh...*^000000\nI know it may not be\nright, but someone\nmust do something\nbefore the other High\nPriests ruin our nation.	[傑德 大神官]\n^333333＊嘆氣……＊^000000\n我知道這也許不對，\n但在其他大神官毀掉我們的國家之前，\n總得有人做點什麼。
+say	[{*}]\nY-you're not thinking\nof overthrowing the\npope are you? I-isn't\nthat a bit extreme?	[{*}]\n你、你該不會是\n想推翻教皇吧？\n這、這不會太極端了嗎？
+say	[High Priest Zhed]\nWhat? No, no!\nDon't jump to conclusions\nlike that! Don't misunderstand\nme: I'm loyal to our pope.	[傑德 大神官]\n什麼？不，不是！\n別這麼快下結論！\n別誤會我：我效忠教皇。
+say	[High Priest Zhed]\nI actually want to work\nvery closely with the pope,\nin essense, rule together with\nher by combining my experience\nand her wisdom. It's ambitious,\nbut what else can I do?	[傑德 大神官]\n我其實是想和教皇密切合作，\n基本上就是結合我的經驗和她的智慧，\n與她共同治理國家。\n這個想法很有野心，\n但我還能怎麼辦呢？
+say	[High Priest Zhed]\nYou remember how you\nstopped the hard-liner\npriests from carrying out\ntheir plans for war in the\nThor Volcano camp? That will\nonly stop them temporarily.	[傑德 大神官]\n你還記得你是怎麼\n阻止強硬派神官\n在托爾火山營地執行開戰計畫的吧？\n那只能暫時阻止他們。
+say	[High Priest Zhed]\nThey'll eventually prepare\nto act out in violence again.\nWe need a permanent solution\nto ensure that this sort of\nthing doesn't happen again.	[傑德 大神官]\n他們遲早會再準備訴諸暴力。\n我們需要一個永久的解決辦法，\n確保這種事不再發生。
+say	[High Priest Zhed]\nWe need to convince the\npope to finally act, and\ngive my policy of peace\nher full support. Will\nyou help me to do this?	[傑德 大神官]\n我們必須說服教皇採取行動，\n全力支持我的和平政策。\n你願意幫我嗎？
+say	Well... Asking for the\npope's support is the only\nsolution I've been able to\nfind. Do you have any ideas\nfor protecting peace here\nin Arunafeltz?	嗯……請求教皇支持\n是我唯一想得到的辦法。\n你有什麼辦法\n能維護阿盧納貝茲的和平嗎？
+say	[High Priest Zhed]\nWell, I don't know.\nIt's a good idea, but\nI fear that it will only\nbe effective in the short\nterm. Why don't we just\ntry what I've proposed first?	[傑德 大神官]\n嗯，我不確定。\n這是個好主意，\n但我擔心它只能短期奏效。\n我們何不先試試我提的辦法？
+say	[High Priest Zhed]\nHmm, now how can\nwe convince the pope to\nsupport us? Even as Freya's\nreincarnation... She's just\na young girl. She probably\nknows nothing of politics.	[傑德 大神官]\n嗯，那我們要怎麼說服教皇支持我們呢？\n就算她是菲依雅的轉世……\n她也只是個年輕女孩。\n她大概對政治一無所知。
+say	[High Priest Zhed]\nIt'd probably be best to\ntell her exactly what is\nhappening. The full truth.\nIn my heart, I know that\nwould be best.	[傑德 大神官]\n最好的做法大概是\n把正在發生的事原原本本告訴她。\n全部的真相。\n我打從心底知道\n這樣做才是最好的。
+say	[High Priest Zhed]\nBut... Maybe it would\nbe better if we sugar\ncoated it a little bit.\nShe might not be too\nreceptive to us if we\ntotally shock her.	[傑德 大神官]\n可是……也許我們稍微\n說得委婉一點會比較好。\n如果把她嚇壞了，\n她可能不太願意接受我們。
+say	[High Priest Zhed]\nHmm... What do you\nthink? Should we stick\nwith the truth, or do you\nthink it'd be better if we\nexaggerate and... lie when\nwe feel it's necessary?	[傑德 大神官]\n嗯……你覺得呢？\n我們該堅持說實話，\n還是在必要的時候\n誇大一點，然後……說謊比較好？
+menu	Truth	說實話
+menu	Lies	說謊
+say	[High Priest Zhed]\nThat's what I think too.\nAlthough I'm worried about\nhow the pope will react at\nour message, I should have\nfaith. I should have faith.	[傑德 大神官]\n我也是這麼想。\n雖然我擔心教皇聽到我們的話\n會有什麼反應，\n但我應該要有信心。\n我應該要有信心。
+say	[High Priest Zhed]\nI suppose that you may\nhave a point. It might not\nbe a good idea to totally\nexpose her to the ugly\ntruth. I'll try to be as\nhonest as I can...	[傑德 大神官]\n我想你說的也有道理。\n讓她完全面對醜陋的真相\n也許不是好主意。\n我會盡量誠實的……
+say	[High Priest Zhed]\nWell, there's no time\nto waste. The two of us may\nnot be enough to convince\nthe pope to act for peace.\nI already have someone in\nmind that might help us.	[傑德 大神官]\n好了，沒時間浪費了。\n光靠我們兩個，\n也許不足以說服教皇為和平採取行動。\n我已經想到一個可能幫得上忙的人。
+say	[{*}]\nThat sounds good.\nWho is he?	[{*}]\n聽起來不錯。\n是誰？
+say	[High Priest Zhed]\nMy old friend, High Priest\nNiren. I'm not sure if she'll\nhelp me after all that's\nhappened between us. She\nmay even think I deserve\nto be excommunicated...	[傑德 大神官]\n我的老朋友，尼樂研大神官。\n經過我們之間發生的那些事，\n我不確定她會不會幫我。\n她甚至可能認為\n我活該被逐出教會……
+say	[{*}]\nCome on, it wouldn't\nhurt to try! Besides,\nNiren isn't a bad person.\nMaybe she'll understand\nthe way you see things\nif you explain them?	[{*}]\n別這樣，試試看又不會怎樣！\n而且尼樂研不是壞人。\n如果你好好解釋，\n說不定她能理解你的想法？
+say	[High Priest Zhed]\nYou're right, of course.\nI'm just grasping at straws\nhere, but she and I both used\nto believe that peace was\npossible. I don't know why\nshe joined the hard-liners...	[傑德 大神官]\n當然，你說得對。\n我這只是死馬當活馬醫，\n但她和我以前都相信和平是可能的。\n我不知道她為什麼會加入強硬派……
+say	[High Priest Zhed]\n{*}...\nWould you please talk to\nher, and just see how she's\ndoing? It might not be a good\ntime to mention our plan\nright away, though...	[傑德 大神官]\n{*}……\n能請你去跟她談談，\n看看她過得怎麼樣嗎？\n不過現在馬上提起我們的計畫，\n可能不是好時機……
+say	[High Priest Zhed]\nIf you think that you\nhave a chance of convincing\nher, then feel free and offer\nmy proposal. Her office is\nlocated across from here,\nbut she's always very busy...	[傑德 大神官]\n如果你覺得有機會說服她，\n就儘管把我的提議告訴她。\n她的辦公室就在這裡的對面，\n不過她總是很忙……
+say	[High Priest Zhed]\nThere's actually\na good chance that\nshe is away somewhere\non business. She is highly\nloved by the people, you know.	[傑德 大神官]\n其實她很有可能\n因公外出了。\n你知道的，\n她非常受人民愛戴。
+say	[High Priest Zhed]\nPlease speak to Niren,\nand she if she'd be willing\nto help us convince the pope\nto enforce peace in our nation.	[傑德 大神官]\n請去找尼樂研談談，\n看她願不願意幫我們\n說服教皇在國內推行和平。
+say	[High Priest Zhed]\nWelcome back.\nSo did you get a chance\nto speak to Niren? How did\nshe respond to my proposal?	[傑德 大神官]\n歡迎回來。\n你有機會跟尼樂研談了嗎？\n她對我的提議有什麼反應？
+say	^3355FFYou explain Niren's reasons\nfor her disappointment in\nthe Moderate priest faction,\nand tell Zhed that she intends\nto carry out the plans for war.	^3355FF你說明了尼樂研對溫和派神官\n感到失望的原因，\n並告訴傑德她打算執行開戰計畫。
+say	[High Priest Zhed]\n....................\n....................\n....................	[傑德 大神官]\n……………………\n……………………\n……………………
+say	[High Priest Zhed]\nHmm... This explains why\nshe and some other high\npriests started being absent\nfrom their offices. Many of\nthem were invited over to\nthe Schwarzwald Republic...	[傑德 大神官]\n嗯……難怪她和其他幾位大神官\n開始不在辦公室。\n他們之中很多人\n都受邀去了秀發茲發德共和國……
+say	[High Priest Zhed]\nRegardless, I know for\na fact that war is never\na solution. It only brings\ndeath and destruction.	[傑德 大神官]\n不管怎樣，\n我很清楚戰爭從來不是解決之道。\n它只會帶來死亡和毀滅。
+say	[High Priest Zhed]\nGive me a moment.\nI'm going to write\na letter that I want\nyou to give to Niren.	[傑德 大神官]\n給我一點時間。\n我要寫一封信，\n請你轉交給尼樂研。
+say	[High Priest Zhed]\nPlease bring this letter\nto Niren. I hope what\nI have to say will help\nher understand how I feel\nabout these plans for war.	[傑德 大神官]\n請把這封信交給尼樂研。\n希望我說的話\n能幫助她理解\n我對這些開戰計畫的感受。
+say	^3355FFYou received a letter for\nNiren from High Priest Zhed.^000000	^3355FF你從傑德大神官那裡\n收到一封要給尼樂研的信。^000000
+say	[High Priest Zhed]\nPlease deliver my\nletter to Niren as\nsoon as you can.\nI really appreciate\nyou helping me on this.	[傑德 大神官]\n請盡快把我的信\n交給尼樂研。\n真的很感謝你幫我這個忙。
+say	[High Priest Zhed]\nGreat news! Niren just\nsent me a reply: I can't\nbelieve that she's willing\nto help me! Would you please\ngive her any help that she\nmay need from now on?	[傑德 大神官]\n好消息！尼樂研剛剛回信給我：\n真不敢相信她願意幫我！\n從現在起，\n她需要什麼幫助，\n能請你盡量協助她嗎？
+say	[High Priest Zhed]\nAh, I've been\nwaiting for you.	[傑德 大神官]\n啊，我一直在等你。
+say	[{*}]\nHigh Priest Zhed,\neverything's ready!\nHigh Priest Niren managed\nto send away all of those\nfollowers that were near the\npope. You won't be interrupted.	[{*}]\n傑德大神官，\n一切都準備好了！\n尼樂研大神官已經把\n教皇身邊的信徒全部支開了。\n不會有人打擾你們的。
+say	[High Priest Zhed]\nI hope we can get the pope\nto understand the situation\nof our nation. I only...\nOh, Freya help us...	[傑德 大神官]\n希望我們能讓教皇\n了解我國的處境。\n我只是……\n喔，菲依雅保佑我們……
+say	[High Priest Zhed]\n..............\n..............\n..............	[傑德 大神官]\n…………\n…………\n…………
+say	[High Priest Zhed]\nAlright, I'm ready.\nLet's receive an\naudience with the\npope, shall we?	[傑德 大神官]\n好，我準備好了。\n我們去謁見教皇吧？
+say	[High Priest Zhed]\nI'm a little nervous\nabout talking so brazenly\nto the pope, but I'm\nready to go meet her.	[傑德 大神官]\n要這麼直接地跟教皇說話，\n我有點緊張，\n但我已經準備好去見她了。
+say	[High Priest Zhed]\nI believe that Niren\nhas something important\nto tell you. Why don't\nyou speak to her before\ncoming back to me?	[傑德 大神官]\n我想尼樂研\n有重要的事要告訴你。\n你何不先去找她談談，\n再回來找我？
+say	[High Priest Zhed]\nI'm glad that everything\nturned out great. Your\nhelp was truly a blessing.\nAlthough Schwarzwald will\ncontinue their plans without\nus, we've slowed them down.	[傑德 大神官]\n很高興一切都順利解決了。\n你的幫助真是一大福氣。\n雖然秀發茲發德沒有我們\n還是會繼續他們的計畫，\n但我們已經拖慢了他們的腳步。
+say	[High Priest Zhed]\nYes, without our support,\nSchwarzwald won't have\nany excuse to continue\ntheir dangerous research\nfor a little while, at least.	[傑德 大神官]\n對，沒有我們的支持，\n秀發茲發德至少在一段時間內，\n沒有任何藉口\n繼續他們那危險的研究。
+say	[High Priest Zhed]\nThor Volcano Camp\nshould close down soon,\nnow that we no longer\nhave any use for it.	[傑德 大神官]\n既然我們已經用不到了，\n托爾火山營地應該很快就會關閉。
+say	[High Priest Zhed]\nI also underestimated our\npope. She is more dignified,\nwilled that I believed.\nI owe her my apologies.	[傑德 大神官]\n我也低估了我們的教皇。\n她比我想像的更有威嚴、更有主見。\n我得向她道歉。
+say	[High Priest Zhed]\nWe won't give up on\nreviving our goddess Freya,\nbut we will retrieve Ymir's\nHeart through diplomacy\nrather than violence.\nIt won't be easy...	[傑德 大神官]\n我們不會放棄復活菲依雅女神，\n但我們會透過外交而非暴力\n取回伊美樂心臟。\n這不會很容易……
+say	[High Priest Zhed]\nYou've been instrumental\nin returning peace here in\nArunafeltz. I've even been\nreinstated, and will be very\nbusy from now on, working\nclosely with the pope...	[傑德 大神官]\n你在恢復阿盧納貝茲的和平這件事上\n功不可沒。\n我甚至已經復職了，\n從現在起會非常忙，\n要和教皇密切合作……
+say	[High Priest Zhed]\nI know that the life of\nadventuring beckons you.\nI know she'd like to see\nyou before you leave, but\nshe's sleeping deeply after\nthat exhausting speech...	[傑德 大神官]\n我知道冒險的人生在召喚你。\n我知道她很想在你離開前見你一面，\n但發表完那場累人的演說後，\n她正在熟睡……
+say	[High Priest Zhed]\nOn behalf of our pope\nand all the citizens of\nArunafeltz, I'd like to\nthank you for your heroism.\nYour place in Valhalla is\nalready assured, I'm sure.	[傑德 大神官]\n我代表教皇和阿盧納貝茲全體市民，\n感謝你的英勇。\n我相信英靈殿裡\n早已有你的一席之地。
+say	[High Priest Zhed]\nMay Freya bless you\non all your journeys,\nmy good friend.	[傑德 大神官]\n我的好朋友，\n願菲依雅在你的旅途中祝福你。
+say	[High Priest Zhed]\nUgh...!\nI've got such\na horrible headache!	[傑德 大神官]\n唉……！\n我頭痛得要命！
+say	[High Priest Zhed]\nI should rest for now.\nPlease travel in safety.	[傑德 大神官]\n我現在該休息了。\n旅途平安。
+say	[High Priest Zhed]\nMay Freya be with you.	[傑德 大神官]\n願菲依雅與你同在。
+say	[Priestess Panno]\nGood day.\nHave you come to\nredeem Lottery Tickets?	[帕諾祭司]\n你好。\n你是來兌換摸彩券的嗎？
+say	[Priestess Panno]\nI already told you\neverything I know.\nRemember to keep\nquiet about what I said.	[帕諾祭司]\n我知道的都已經告訴你了。\n記得別把我說的話說出去。
+say	[Priestess Panno]\nGreetings.\nMay Freya fill\nyour days with joy.\nLaughter. And prosperity.	[帕諾祭司]\n你好。\n願菲依雅讓你的每一天\n充滿喜悅、歡笑與富足。
+menu	Redeem Lottery Tickets	兌換摸彩券
+menu	Temple Information	神殿介紹
+menu	Hey, what's happening?	喂，發生什麼事了？
+say	[Priestess Panno]\nFine. You really\nwant to exchange your\nLottery Tickets? It's my job\nto ask and make sure, you\nknow, in case you were saving\nthem for some weird reason.	[帕諾祭司]\n好。你真的要兌換摸彩券嗎？\n我的工作就是問清楚、確認好，\n以免你因為什麼奇怪的理由\n想把它們留著。
+say	[Priestess Panno]\nYou can redeem your\nLottery Tickets at any\ntime, so please visit\nme at your leisure.\nGo with Freya.	[帕諾祭司]\n你隨時都可以兌換摸彩券，\n所以請有空再來找我。\n願菲依雅與你同行。
+say	[Priestess Panno]\nThe Chapel is located\nover the wall behind me.\nOur pope's office and chambers\nare upstairs. You can only go\nthere if you have special\nauthorization.	[帕諾祭司]\n禮拜堂就在我身後的牆另一邊。\n教皇的執勤室和寢室在樓上。\n只有獲得特別許可的人\n才能上去。
+say	[Priestess Panno]\n............\n.........\n......	[帕諾祭司]\n…………\n………\n……
+say	[Priestess Panno]\nYou come to a temple\nto pray, not to look\naround. Or chit-chat\nwith the priestesses\nlike me. Don't forget it.	[帕諾祭司]\n來神殿是要祈禱，\n不是來東張西望的，\n也不是來跟我這樣的祭司閒聊的。\n別忘了。
+say	[Priestess Panno]\nThe offices for the High\nPriests are located on each\nside of the hallway. However,\nyou can only enter if you've\nbeen permitted beforehand.	[帕諾祭司]\n大神官的辦公室\n位於走廊兩側。\n不過，只有事先獲得許可的人\n才能進去。
+say	[Priestess Panno]\n......................\nNo chit-chat\ninside the temple.	[帕諾祭司]\n……………………\n神殿內禁止閒聊。
+say	[Priestess Panno]\nGood day.	[帕諾祭司]\n你好。
+menu	Hey, did you open the gate?	喂，是你打開大門的嗎？
+say	[Priestess Panno]\nYou... still have\nLottery Tickets from\nmaking donations for\nthe festival? Look up the\nword ''punctuality'' in the\ndictionary. It might help you.	[帕諾祭司]\n你……慶典捐款換來的摸彩券\n到現在還留著？\n去字典查查「守時」這個詞吧。\n說不定對你有幫助。
+say	[Priestess Panno]\nThe Chapel is located\nover the wall behind me\nOur pope's office and chambers\nare upstairs. You can only go\nthere if you have special\nauthorization.	[帕諾祭司]\n禮拜堂就在我身後的牆另一邊。\n教皇的執勤室和寢室在樓上。\n只有獲得特別許可的人\n才能上去。
+say	[Priestess Panno]\nGate...?	[帕諾祭司]\n大門……？
+menu	The locked gate to the temple!	神殿那扇鎖住的大門啊！
+say	[Priestess Panno]\nI don't know\nwhat you mean.	[帕諾祭司]\n我不懂你在說什麼。
+menu	Explain	解釋
+say	[{*}]\nI think that Priestess Nemma\nhas been worried about the\ngate being broken, though\nit hasn't been like that since\nyou've started your position\nhere at the temple.	[{*}]\n內麻祭司好像一直在擔心\n大門壞掉的事，\n可是自從你到神殿任職以來，\n大門從沒出過這種狀況。
+say	[Priestess Panno]\nWorried...?\nYes, my twin sister\nhas been known to\ndo a lot of that, and cry\nfor my help. Am I right?	[帕諾祭司]\n擔心……？\n對，我那個雙胞胎妹妹\n出了名的愛操心，\n還老是哭著找我幫忙。\n我說得對吧？
+say	[{*}]\nIt's weird\n...She said that the gate\nshould automatically fix\nitself, but it hasn't been\ndoing it lately. She was\nacting really funny..	[{*}]\n真奇怪……\n她說大門應該會自動修復，\n可是最近一直沒有。\n她的樣子很不對勁……
+say	[{*}]\nShe was talking about\nthe temple's history and\nhow the security system was\nbuilt. Then she mentioned you,\nso I get the feeling you might\nknow something about this.	[{*}]\n她說起神殿的歷史，\n還有保全系統是怎麼建造的。\n然後她提到了你，\n所以我覺得你可能\n知道些什麼。
+say	[Priestess Panno]\n.........	[帕諾祭司]\n………
+say	[{*}]\nI remember now...!\nI was there when the gate\nclosed, and I heard someone\nwith your exact voice whisper\nsomething to magically open\nthe gate! What's that all about?	[{*}]\n我想起來了……！\n大門關上的時候我就在那裡，\n我聽到有個跟你一模一樣的聲音\n低聲說了些什麼，\n大門就神奇地打開了！\n那到底是怎麼回事？
+say	[Priestess Panno]\n......\n.........\n............	[帕諾祭司]\n……\n………\n…………
+say	[Priestess Panno]\n......\n.........\n............\nWe... I mean....	[帕諾祭司]\n……\n………\n…………\n我們……我是說……
+say	[Priestess Panno]\nNemma and I are descended\nfrom a family of great alchemists.\nThey went on a long, religious\npilgrimage and ended up here.\nThey are the ones that built\nthis temple and security system.	[帕諾祭司]\n內麻和我是偉大鍊金術師家族的後代。\n他們踏上漫長的宗教朝聖之旅，\n最後來到這裡。\n這座神殿和保全系統\n就是他們建造的。
+say	[Priestess Panno]\nIn a sense, this temple\nis the tomb of our ancestors,\nwho left Rune-Midgarts and\nbuilt this city of Rachel about\na thousand years ago.	[帕諾祭司]\n就某種意義來說，\n這座神殿是我們祖先的墳墓。\n他們大約一千年前離開盧恩-米德加茲，\n建立了拉赫這座城市。
+say	[Priestess Panno]\nOver the generations, many\nAlchemists left Rune-Midgarts\nand settled here, converting\nthe desert into green fields.\nThis temple was supposed\nbe a shelter from intruders.	[帕諾祭司]\n世世代代以來，\n許多鍊金術師離開盧恩-米德加茲\n在這裡定居，把沙漠變成綠地。\n這座神殿原本是用來躲避入侵者的避難所。
+say	[Priestess Panno]\nMy ancestor designed the\ntemple security system to\nrequire a special permit in\norder to access the temple\nBut the invaders never came,\nand we didn't need the permits.	[帕諾祭司]\n我的祖先設計了神殿的保全系統，\n必須有特別的通行證才能進入神殿。\n但入侵者始終沒有出現，\n我們也就不需要通行證了。
+say	[Priestess Panno]\nThe special permits were\ndisposed, but the automatic\nsecurity system was left on\nthe gate, just in case. Now,\nI've heard that the security\nsystem has been malfunctioning.	[帕諾祭司]\n特別通行證已經銷毀了，\n但為了以防萬一，\n大門上的自動保全系統還留著。\n現在我聽說\n保全系統一直出問題。
+say	[Priestess Panno]\nHowever, that's not possible.\nEven by today's standards, the\nsystem is perfectly designed.\nWhile I was praying in the\nChapel some time ago, I found\nwhat is causing the gate problems.	[帕諾祭司]\n可是，那是不可能的。\n就算以現在的標準來看，\n這套系統也設計得完美無缺。\n前陣子我在禮拜堂祈禱時，\n發現了大門出問題的原因。
+say	[Priestess Panno]\nSuddenly, the lights went\nout, and I could only barely\nsee distinguish my surroundings.\nI was about to go outside when\nI heard a noise from the stairs.	[帕諾祭司]\n燈突然熄了，\n我幾乎看不清周圍。\n我正要出去時，\n聽到樓梯那邊傳來聲音。
+say	[Priestess Panno]\nFrom what I can tell,\nsomeone is transporting\nsomething out of the Holy\nGrounds. I don't know what\nthey keep there, though.\nI'm not a high rank Priestess.	[帕諾祭司]\n據我判斷，\n有人正在把某樣東西運出聖域。\n不過我不知道他們在那裡放了什麼。\n我不是高階祭司。
+say	[Priestess Panno]\nI'm not sure if I want\nto find out what's there\nI heard something that\nsounded like a horrible\nmonster's howl. It was\nincredibly frightening.	[帕諾祭司]\n我不確定自己想不想知道那裡有什麼。\n我聽到一種聲音，\n像是可怕魔物的咆哮。\n那真的非常嚇人。
+say	[Priestess Panno]\nI panicked, ran to\nmy desk at the front,\nand just recited the secret\npassword passed down from my\nancestors to open the gate.	[帕諾祭司]\n我嚇壞了，\n跑回前面的櫃台，\n念出祖先傳下來的祕密口令\n把大門打開。
+say	[Priestess Panno]\nYou see, my ancestors\nincluded the secret password\nand voice recognition feature\ninto the gate in case something\nafter they disposed of the\ntemple permits--just in case.	[帕諾祭司]\n是這樣的，我的祖先\n在銷毀神殿通行證之後，\n為了以防萬一，\n在大門上加裝了祕密口令和聲音辨識功能。
+say	[Priestess Panno]\nThe real reason why the gate\nis acting strangely is not\nbecause the gate is broken,\nbut because someone is sneaking\nin and out of the Holy Ground.	[帕諾祭司]\n大門運作異常的真正原因\n不是大門壞了，\n而是有人偷偷進出聖域。
+say	[Priestess Panno]\nWhoever they are, they\nmust be using one of the\nold temple permits in order\nto cover their tracks. Now,\nyou know everything.	[帕諾祭司]\n不管他們是誰，\n一定是用了舊的神殿通行證\n來掩蓋行蹤。\n好了，你什麼都知道了。
+say	[Priestess Panno]\nYou'd better not\nreveal what you learned\nfrom me. Otherwise, I'm\nsure we'll end up dead.\nExcuse me now, I need\nto get back to work.	[帕諾祭司]\n你最好別把從我這裡聽到的事說出去。\n不然的話，\n我確定我們都會沒命。\n失陪了，我得回去工作了。
+say	[Priestess Panno]\nThis is a holy place\nBehave yourself, and\nrespect those who have\ncome here just to worship.	[帕諾祭司]\n這裡是神聖的地方。\n請注意言行，\n尊重來這裡參拜的人。
+say	[Priestess Panno]\nYou're carrying too much\nright now. What are you\ngoing to do if I give you\nsomething large, unwieldy\nand heavy? Put your junk\naway in Storage first.	[帕諾祭司]\n你現在帶太多東西了。\n要是我給你什麼又大、又難拿、又重的東西，\n你打算怎麼辦？\n先把你的雜物放進倉庫吧。
+say	[Priestess Panno]\nHere we go\nExcited? Mm\nI can redeem only\n1 Lottery Ticket at\na time. Your reward\nfor this ticket is...	[帕諾祭司]\n來吧。\n興奮嗎？嗯。\n我一次只能兌換1張摸彩券。\n這張彩券的獎品是……
+say	[Priestess Panno]\n^FF0000This^000000. It's been in our\nstorage for a while, but\nI hope this is acceptable\nas a token of the temple's\ngratitude. May Freya smile\nupon you for your generosity...	[帕諾祭司]\n^FF0000這個^000000。\n它在我們倉庫放了一段時間了，\n希望你能接受，\n當作神殿的謝禮。\n願菲依雅因你的慷慨對你微笑……
+say	[Priestess Panno]\nYou...\nDon't have any Lottery\nTickets to redeem.	[帕諾祭司]\n你……\n沒有可以兌換的摸彩券。
+say	We're not distributing\nthem now, but maybe you\ncan ask your friends for one.	我們現在沒有在發放，\n也許你可以向朋友要一張。
+say	You can obtain them from\nPriestess Nemma at the temple\nentrance after you donate zeny.	捐獻Zeny後，\n可以向神殿入口的內麻祭司領取。
+say	[Priestess Panno]\nMay Freya be with you.	[帕諾祭司]\n願菲依雅與你同在。
+say	[Pope's Office Guard]\nHm? What's that you have\nthere? Oh, you've gathered\n40 Glacial Hearts and brought\na recommendation letter from\na High Priest? Most impressive.	[教皇房 守門人]\n嗯？你手上拿的是什麼？\n喔，你收集了40個冰心臟，\n還帶了大神官的推薦書？\n真了不起。
+say	[Pope's Office Guard]\nI think I know why you're\nhere. Thanks for bringing\nthose to me, and I'll let you\nenter and see the pope\nWelcome, brave {*}.	[教皇房 守門人]\n我想我知道你為什麼來這裡。\n謝謝你把這些帶來，\n我讓你進去見教皇。\n歡迎，勇敢的{*}。
+say	[Pope's Office Guard]\nThe pope is inside\nexpecting you, so please\ndon't keep her waiting long.	[教皇房 守門人]\n教皇在裡面等你，\n請別讓她等太久。
+say	- Niren told me to pay a visit to the Pope in her office... -	－尼樂研要我去教皇的執勤室拜訪教皇……－
+say	[Pope's Office Guard]\nI'm sorry, but outsiders\ntypically aren't allowed\nto visit the pope without\nspecial authorization.	[教皇房 守門人]\n抱歉，外人通常\n沒有特別許可\n是不能謁見教皇的。
+say	[Pope's Office Guard]\nI'm sorry, but the pope\nis officiating a service\nnow. Please come back\nafter the service is ended.	[教皇房 守門人]\n抱歉，教皇現在正在主持禮拜。\n請等禮拜結束後再來。
+say	[Priest]\nMay Freya be with you.	[男子神官]\n願菲依雅與你同在。
+say	[Male Follower]\nMay Freya be with you.	[男子 神徒]\n願菲依雅與你同在。
+say	[Priestess]\nMay Freya be with you.	[女子 神官]\n願菲依雅與你同在。
+say	[Female Follower]\nMay Freya be with you.	[女子信徒]\n願菲依雅與你同在。
+say	^3355FFTh-this little\ngirl is the pope...?!^000000	^3355FF這、這個小女孩就是教皇……？！^000000
+say	[Pope]\n...............................\n..........................Um...\nW-welcome. Is something\nwrong? Oh, I know, it's my\neyes. I'm sorry if they\nscare you a little bit.	[教皇]\n……………………\n……………………呃……\n歡、歡迎。有什麼不對嗎？\n喔，我知道，是我的眼睛。\n如果嚇到你了，對不起。
+menu	No, not at all...!	不，一點也不……！
+say	[Pope]\n......\n......\n......You know, my appearance...	[教皇]\n……\n……\n……你知道的，我的外表……
+say	[Pope]\nIt's alright. Actually,\nI'm used to it. People\nare usually a little shocked\nthe first time they see me.\nSo... Um... Where do you\ncome from, {*}?	[教皇]\n沒關係。其實我已經習慣了。\n大家第一次見到我時\n通常都會有點嚇到。\n那……呃……\n{*}，你是從哪裡來的？
+say	[Pope]\n{*}...?\nI think I might have heard\nabout that place before.\nWow... What did you do\nwhen you lived there?	[教皇]\n{*}……？\n我好像聽說過那個地方。\n哇……你住在那裡的時候\n都在做什麼？
+say	[Pope]\n{*}...?\nWow, that sounds quite\nextraordinary. Ooh, ooh!\nTell me, how have you come\nhere to Rachel? I'm interested\nin knowing more about you~	[教皇]\n{*}……？\n哇，聽起來好特別。\n喔，喔！告訴我，\n你是怎麼來到拉赫的？\n我想多了解你一點～
+say	^3355FFYou and the pope\ncontinued to comfortably\nconverse. As she spoke, she\nseemed more like a young,\nlonely girl than a solemn\nreligious figure for a nation.^000000	^3355FF你和教皇繼續自在地聊著。\n聽她說話，\n她看起來與其說是一國莊嚴的宗教領袖，\n更像是個寂寞的年輕女孩。^000000
+say	[Pope]\n...Wow, sometimes, I really\nwish I could live like you.\nYou'd think being pope would\nbe great, but they make me work\nall the time. And there are all\nsorts of things I can't do.	[教皇]\n……哇，有時候\n我真希望能像你一樣生活。\n你可能以為當教皇很棒，\n可是他們一直要我工作。\n還有好多事情我都不能做。
+say	[Pope]\nYou know what's weird?\nI think I'm the head of this\nreligion, but there's a sacred\nplace that even I'm not allowed\nto visit. Isn't that so weird?	[教皇]\n你知道有什麼奇怪的嗎？\n我應該是這個宗教的領袖，\n可是有個聖地連我都不准去。\n是不是很奇怪？
+menu	R-really...?	真、真的嗎……？
+say	[Pope]\n...Yeah. I don't know\nmuch about, and I'm not\nreally supposed to talk\nabout it. We just call this\nplace the ''Holy Ground...''	[教皇]\n……嗯。我不太清楚，\n而且我本來不該提起它的。\n我們就叫那個地方「聖域」……
+menu	Holy Ground?	聖域？
+say	[Pope]\nI'm sorry... I want\nto tell you more, but...\nThat's all I know. I wonder...\nI wonder what they could\nbe hiding over there...	[教皇]\n對不起……我很想多告訴你一些，\n可是……我只知道這麼多。\n我很好奇……\n他們到底在那裡藏了什麼……
+say	[Priest]\nI'm sorry to interrupt\nyour Excellency, but it's\ntime to officiate services.\nPardon me.	[男子神官]\n抱歉打擾了，教皇陛下，\n主持禮拜的時間到了。\n失禮了。
+say	[Pope]\nAlready?! Hmpf...\nOh, before I forget,\nI needed to tell you that\nHigh Priest Zhed wanted\nto talk to you, {*}.	[教皇]\n已經到了？！哼……\n喔，在我忘記之前，\n我得告訴你，\n傑德大神官想跟你談談，{*}。
+say	[Pope]\nI really want to thank\nyou for coming to speak\nto me. I had a great time\nlearning. Now I have to\ngo officiate services, so...\nThis is goodbye for now...	[教皇]\n真的很謝謝你來跟我聊天。\n我學到好多，很開心。\n現在我得去主持禮拜了，所以……\n就先說再見了……
+say	[Pope]\nOh, that's right...\nZhed... Er, High Priest\nZhed wanted to speak to you!	[教皇]\n喔，對了……\n傑德……呃，傑德大神官想跟你談談！
+say	[Pope]\nOh, hello! It's you again!\nHave you come to tell me\ninteresting stories about\nthe outside world again?	[教皇]\n喔，你好！又是你！\n你又來跟我講外面世界的\n有趣故事了嗎？
+say	[Pope]\nMm. That sounds pretty\nstrange to me. Well, it's\ngood to hear it from you.	[教皇]\n嗯，我聽起來覺得挺奇怪的。\n不過，能聽你說真好。
+say	[{*}]\n(^333333I can't just leave\nnow. I should try to see\nif I can learn anything\nuseful from the pope...^000000)	[{*}]\n（^333333我現在不能就這樣離開。\n應該試著從教皇那裡\n問出些有用的事……^000000）
+menu	Aren't you lonely?	你不寂寞嗎？
+menu	Do you ever take a break?	你有休息的時候嗎？
+say	[Pope]\nWell, there are always\nsome priests with me all\nthe time. Some of them\neven watch me when I sleep.\nI don't think I have time\nto feel lonely, actually.	[教皇]\n嗯，我身邊一直都有神官陪著。\n有些甚至在我睡覺時也看著我。\n其實我好像沒時間覺得寂寞。
+say	[Pope]\nThank you for asking.\nSometimes... Sometimes\nI wonder if I have a real\nfamily. I don't even know\nwho'd they be or if they\nexist. I don't know...	[教皇]\n謝謝你問我。\n有時候……有時候\n我會想自己有沒有真正的家人。\n我連他們是誰、是不是存在都不知道。\n我不知道……
+say	[Pope]\nI... I'm sorry.\nI guess you didn't\nexpect to hear something\nlike that. ^666666*Sigh*^000000 I'm feeling\npretty exhausted. I better...\nI better get some rest...	[教皇]\n我……對不起。\n你大概沒想到會聽到這種話吧。\n^666666＊嘆氣＊^000000我覺得好累。\n我最好……\n我最好去休息一下……
+say	[Pope]\nWell, even if I wanted\nto, I can't just go out\nand play. As pope... Well...\nEveryone and everything\nsort of needs my attention.	[教皇]\n嗯，就算我想，\n也不能就這樣出去玩。\n身為教皇……嗯……\n所有人、所有事\n好像都需要我關心。
+say	[Follower]\nThe pope said that she's\nexhausted. Please come\nback when she's feeling\nbetter, and she will have\nan audience with you.	[信徒]\n教皇說她累了。\n請等她身體好一點再來，\n她會接見你的。
+say	^3355FFIt sounds like they're\nstill talking. It'd be\nbest to patient and wait\njust a little while longer.\nStill... It's awfully boring.^000000	^3355FF他們好像還在談。\n最好耐心再等一下。\n不過……真的好無聊。^000000
+say	^3355FFA little eavesdropping\nnever hurt anyone. Maybe\nyou can hear them a little\nbetter if you listen from\nthe left side of the wall.^000000	^3355FF偷聽一下又不會怎樣。\n也許從牆的左邊聽，\n能聽得更清楚一點。^000000
+say	^3355FFAt this distance you\ncan cleartly hear the\nvoices from the other\nside of the wall...^000000	^3355FF在這個距離，\n你可以清楚聽到牆另一邊的聲音……^000000
+say	[????]\n...Was it really\nnecessary to involve\nan outsider in this\nsituation? Answer me!	[？？？？]\n……真的有必要\n讓外人牽扯進這件事嗎？\n回答我！
+say	[High Priest Zhed]\nIs this about the\naccident? You know that\nI've disagreed with the\nactions that have led to\nthe mana leakage.	[傑德 大神官]\n你是說那起意外嗎？\n你知道我一直反對\n那些導致魔力外洩的行動。
+say	[High Priest Zhed]\nEven though I thought\nit was a reckless decision,\nI've closed the shrine and\ndid my best to cover up this\nunfortunate accident.	[傑德 大神官]\n雖然我認為那是個魯莽的決定，\n但我還是封閉了聖殿，\n盡力掩蓋這起不幸的意外。
+say	[????]\nI'm not blaming you. In\nfact, I'll admit it: that was\nour mistake. We caused\nthe monster infestation by\nletting the mana leak.	[？？？？]\n我不是在怪你。\n事實上，我承認：\n那是我們的錯。\n是我們讓魔力外洩，\n才導致魔物大量出沒。
+say	[????]\nBut that's not related\nto what I'm asking you!\nDo you really think it's\nalright to allow an outsider\nto speak to our pope during\nsuch a tumultuous time?!	[？？？？]\n可是那跟我要問你的事無關！\n你真的認為在這種動盪的時期，\n讓外人跟我們的教皇說話\n沒關係嗎？！
+say	[High Priest Zhed]\nWhy not? I thought it'd\nbring her great comfort.\nShe is very confused as to\nwhy the Holy Ground has been\nclosed, and she cannot know\nwhat is happening there.	[傑德 大神官]\n有何不可？\n我以為這能帶給她很大的安慰。\n她一直很困惑聖域為什麼被封閉，\n而她又不能知道那裡發生了什麼事。
+say	[High Priest Zhed]\nAgain... I strongly\ndisagree with what is\nsecretly going on over\nthere. I know that I can't\nofficially oppose this\ncourse of action, but...	[傑德 大神官]\n我再說一次……\n我強烈反對那裡私下進行的事。\n我知道我沒辦法正式反對這個做法，\n但是……
+say	[????]\nThere's nothing to worry\nabout! It'll all be over before\nyou know it. Besides, it's\ntoo late to turn back now,\nso I warn you: don't you\ndare do anything foolish.	[？？？？]\n沒什麼好擔心的！\n一切很快就會結束。\n而且現在要回頭已經太遲了，\n所以我警告你：\n別給我做什麼蠢事。
+say	^3355FFSomeone's coming!\nYou'd better step away\nfrom the wall and feign\nignorance as best you can!^000000	^3355FF有人來了！\n你最好離開牆邊，\n盡量裝作什麼都不知道！^000000
+say	[High Priestess Niren]\nOh! You must be the one\nHigh Priest Be- er, Zhed,\ntold me about. It's very nice\nto meet you. High Priestess\nNiren, at your service.	[尼樂研大神官]\n喔！你一定就是\n貝……呃，傑德大神官跟我提過的人。\n很高興認識你。\n我是尼樂研大神官，請多指教。
+say	[High Priestess Niren]\nI hear that you had the\nprivilege of speaking with\nour pope, and that she had\na wonderful time. What did\nyou think of her, hm?	[尼樂研大神官]\n聽說你有幸跟我們的教皇談話，\n而且她聊得很開心。\n你覺得她怎麼樣呢？
+menu	She's different than what I expected...	她跟我想像的不一樣……
+say	[High Priestess Niren]\nAh, I know what you mean...\nUsually, most outsiders tell\nme that they expect our pope\nto be a wizened old man.\nBut that's not the case\nhere in Arunafeltz.	[尼樂研大神官]\n啊，我懂你的意思……\n大部分外人都跟我說，\n他們以為教皇是個滿臉皺紋的老人。\n但在阿盧納貝茲可不是這樣。
+say	[High Priestess Niren]\nUsually, our pope is chosen\nby her resemblance to our\ngoddess Freya. She must\nhave silvery blond hair, snowy\nskin, and divinely colored\neyes. You saw, didn't you?	[尼樂研大神官]\n我們的教皇通常是\n依照和菲依雅女神的相似程度選出來的。\n她必須有銀金色的頭髮、\n雪白的肌膚和神聖色彩的眼睛。\n你看到了吧？
+say	[High Priestess Niren]\nI'm curious: what kinds\nof things did you and the\npope talk about? As you know,\nwe priests are forbidden from\nleaving Arunafeltz, so...	[尼樂研大神官]\n我很好奇：\n你和教皇都聊了些什麼？\n你也知道，\n我們神官被禁止離開阿盧納貝茲，所以……
+say	^3355FFYou relate the details of\nyour talk with the pope, but\nyou make sure not to mention\nanything about the Holy Ground\nas High Priest Zhed had asked.^000000	^3355FF你把和教皇談話的細節說了出來，\n但依照傑德大神官的吩咐，\n絕口不提聖域的事。^000000
+say	[High Priestess Niren]\nAh, that's fairly\ninteresting, your land.\nTell me, how did you come\nto know Bekento, er, I mean,\nHigh Priest Zhed?	[尼樂研大神官]\n啊，你的家鄉還真有趣。\n告訴我，你是怎麼認識貝肯托，\n呃，我是說，傑德大神官的？
+say	[{*}]\n(^666666Bekento?^000000)	[{*}]\n（^666666貝肯托？^000000）
+menu	Explain how You Met High Priest Zhed	說明你是怎麼認識傑德大神官的
+say	[High Priestess Niren]\n.........................\nThat's all? Hm? That's\npretty funny. ^333333*Sigh*^000000 I believe\nhe trusts people too much...\nBut that's only my opinion.	[尼樂研大神官]\n……………………\n就這樣？嗯？還真好笑。\n^333333＊嘆氣＊^000000我覺得他太容易相信別人了……\n不過這只是我的看法。
+say	[High Priestess Niren]\nIf you don't mind...\nI want to give you a bit of\nadvice. Don't get too close\nto High Priest Zhed. If you\ndo, you might end up getting\nyourself in trouble.	[尼樂研大神官]\n如果你不介意……\n我想給你一點忠告。\n別跟傑德大神官走得太近。\n不然的話，\n你可能會給自己惹上麻煩。
+say	^3355FFHigh Priestess Niren left\nas soon as she said those words.\nWhat could she possibly mean?\nFor now, you may as well\ntalk to High Priest Zhed.^000000	^3355FF尼樂研大神官說完這些話就離開了。\n她到底是什麼意思？\n現在還是先去找傑德大神官談談吧。^000000
+say	^3355FFYou find a small\nshining object laid\non the floor.^000000	^3355FF你發現地上\n有個閃閃發亮的小東西。^000000
+menu	Pick It Up	撿起來
+say	^3355FFYou decided to ignore\nthe small shining object,\nno matter how important it\nmay be to you in the future.^000000	^3355FF不管它將來對你有多重要，\n你決定不理會那個閃閃發亮的小東西。^000000
+say	^3355FFUpon picking up the\nobject, you are able to\nidentify it as a small key.\nPerhaps you can use it to\nopen some kind of lock.	^3355FF撿起來一看，\n你發現那是一把小鑰匙。\n也許可以用它打開某個鎖。
+say	^3355FFThis must be the\nentrance to the Holy\nGround. However, the\ndoor in your way is locked.^000000.	^3355FF這裡一定是聖域的入口。\n可是擋在你面前的門是鎖著的。^000000
+menu	Use Small Key	使用小鑰匙
+say	^3355FFYou insert the Small\nKey that you found in\nHigh Priest Zhed's room,\nand find that it is able\nto unlock this door.^000000	^3355FF你插入在傑德大神官房間找到的小鑰匙，\n發現它能打開這扇門。^000000
+say	^3355FFThis large area looks\nlike it was artificially build\nfor some reason-- it doesn't\nseem like an area naturally\ninfested by monsters.^000000	^3355FF這片廣大的區域看起來\n是為了某種目的人工建造的——\n不像是魔物自然盤據的地方。^000000
+say	^3355FFPerhaps if you explore\nthis place, you'll be able\nto find something interesting.^000000	^3355FF也許探索這個地方，\n能找到什麼有趣的東西。^000000
+say	^3355FFThere's something here\nbeneath the water. This\nmay warrant a closer look.^000000	^3355FF水底下有東西。\n或許值得仔細看看。^000000
+say	^3355FFNo wonder this object\nin the water seems so\nfamiliar: it's a Ymir's\nHeart Piece! In fact, there's\ndozens of them just lying here.^000000	^3355FF難怪水裡的東西看起來這麼眼熟：\n那是伊美樂心臟的碎片！\n而且這裡就散落著好幾十個。^000000
+say	^3355FFWhy would so many of these\npowerful artifacts be here\nin the Holy Ground? Perhaps\nthis is the secret that the\npriests are trying to keep.^000000	^3355FF為什麼聖域裡會有這麼多\n強大的神器？\n也許這就是神官們\n極力想隱藏的祕密。^000000
+say	[High Priestess Niren]\nHow dare you intrude\nthe Holy Ground! Identify\nyourself! I'll have you tried!	[尼樂研大神官]\n竟敢擅闖聖域！\n報上名來！我要審判你！
+say	[High Priestess Niren]\nO-oh! It's you, the\nadventurer recommended\nby Bekento. Hm. I apologize\nfor snapping at you like\nthat. Didn't you know that\nno one's allowed here?	[尼樂研大神官]\n喔、喔！是你，\n貝肯托推薦的那位冒險家。\n嗯。抱歉剛才那樣兇你。\n你不知道這裡禁止任何人進入嗎？
+say	[High Priestess Niren]\nHmm. Well, you Rune-Midgarts\nadventurers are famous for your\nskills and abilities, but this\nwas not expected. I mean, we\nmade sure this place was\nabsolutely secure.	[尼樂研大神官]\n嗯。你們盧恩-米德加茲的冒險家\n以技術和能力聞名，\n但這實在出乎意料。\n我是說，我們已經確保這裡\n絕對安全了。
+say	[High Priestess Niren]\nWhat's done is done...\nI warned Bekento that he\nmight cause trouble for you,\nbut it seems that you've\ncaused trouble for him.	[尼樂研大神官]\n事已至此……\n我警告過貝肯托他可能會給你惹麻煩，\n結果看來是你給他惹了麻煩。
+say	[High Priestess Niren]\nUnderstand this:\nmost intruders are\nseverely punished, but\nbecause of my friendship\nwith Bekento, I'm letting\nyou off easy. Remember that.	[尼樂研大神官]\n你要明白：\n大部分的入侵者都會受到嚴懲，\n但看在我和貝肯托的交情上，\n我就放你一馬。記住這一點。
+say	^3355FFNiren began to chant\nin a low voice, and your\neyelids grow heavier as you\ngrow drowsier and sleepier...^000000	^3355FF尼樂研開始低聲吟唱，\n你的眼皮越來越重，\n越來越睏……^000000
+say	^3355FFYou feel a slight headache\nafter you recollect your senses.\nSomehow, you're been brought\nback to Rachel Town. How long\nhave you been unconscious?^000000	^3355FF恢復意識後，你覺得有點頭痛。\n不知怎麼地，你被帶回了拉赫鎮。\n你昏迷了多久呢？^000000
+say	^3355FFIt would be best to\nask High Priest Zhed\nabout what had happened.^000000	^3355FF最好去問問傑德大神官\n發生了什麼事。^000000
+say	[Arunafeltz Follower]\nExcuse me, but\nare you {*}?	[阿盧納貝茲信徒]\n不好意思，\n請問你是{*}嗎？
+say	[Arunafeltz Follower]\nHigh Priest Zhed\nwould like to see\nyou right away, {*}.	[阿盧納貝茲信徒]\n傑德大神官\n想馬上見你，{*}。
+menu	May ask why?	請問為什麼？
+say	[Arunafeltz Follower]\nWell, I actually have no\nidea. I'm only supposed to\ninform you that he's looking\nfor you. Please visit High\nPriest Zhed in the second\nright room of the temple.	[阿盧納貝茲信徒]\n嗯，其實我也不知道。\n我只負責通知你他在找你。\n請到神殿右邊第二個房間\n去找傑德大神官。
+say	[Arunafeltz Follower]\nMay Freya bless you\non your journeys...	[阿盧納貝茲信徒]\n願菲依雅在你的旅途中\n祝福你……

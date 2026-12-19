@@ -1,0 +1,93 @@
+# source: rathena/npc/kafras/functions_kafras.txt
+# source: rathena/npc/kafras/kafras.txt
+# source: rathena/npc/re/kafras/kafras.txt
+say	[Kafra Employee]\nWelcome to the\nKafra Corporation.\nThe Kafra services\nare always on your side.\nHow may I assist you?	[卡普拉職員]\n歡迎光臨卡普拉公司。\n卡普拉服務永遠與您同在。\n請問有什麼需要為您服務的嗎？
+say	[Kafra Employee]\n^666666W-weeeelc-c-come\nto th-the K-kaaafrrrra\nC-coorpoor-r-ratioooonn...^000000	[卡普拉職員]\n^666666歡、歡歡迎…\n光、光臨卡…卡普普拉…\n公、公公司…^000000
+say	[Kafra Employee]\nWelcome. ^ff0000{*}^000000 Member.\nThe Kafra Coporation will stay with you wherever you go.	[卡普拉職員]\n歡迎，^ff0000{*}^000000 的成員。\n不論您走到哪裡，卡普拉公司都會與您同在。
+say	[Kafra Employee]\nSo, have you come from a faraway land to study our culture, or are you just sightseeing?\nIn either case, why not stay awhile?\nThe air is eternally heavy with the\nscent of pleasant wildflowers.	[卡普拉職員]\n您是從遠方來研究我們的文化，還是單純來觀光的呢？\n不管是哪一種，都歡迎您多待一陣子。\n這裡的空氣中，總是飄著宜人的野花香。
+say	[Kafra Employee]\nWith our many Kafra\nservice locations, you're never\nfar from home.	[卡普拉職員]\n卡普拉的服務據點遍布各地，\n讓您無論身在何處都像在家一樣。
+menu	Use Storage	使用倉庫
+menu	Use Guild Storage	使用公會倉庫
+menu	Rent a Pushcart	租用手推車
+menu	Use Teleport Service	使用傳送服務
+menu	Cancel	取消
+menu	Save	儲存記錄點
+menu	Check Other Information	查看其他資訊
+say	[Kafra Employee]\nBecause of the ^FF0000Limited\nTransport Agreement^000000, the\nKafra Corporation cannot\nprovide Teleport Services\nin the Schwarzwald Republic.	[卡普拉職員]\n由於^FF0000有限運輸協定^000000的關係，\n卡普拉公司無法在秀發茲發德共和國境內提供傳送服務。
+say	[Kafra Employee]\nWe ask that you please\nuse the Airship Service\ninstead. Thank you for your\nunderstanding and cooperation.	[卡普拉職員]\n請您改搭飛空艇。\n感謝您的體諒與配合。
+say	[Kafra Employee]\nI'm sorry but another guild member is using the guild storage\nright now.  Please wait until that person is finished.	[卡普拉職員]\n很抱歉，目前有其他公會成員正在使用公會倉庫。\n請等對方使用完畢後再來。
+say	[Kafra Employee]	[卡普拉職員]
+say	^666666S-s-ssoooorry,\ny-you're a-a-aaaa\nNooviiice... N-neeeds\nB-basic sssskill l-level 6...^000000	^666666對、對對不起…\n您、您還是初、初心者…\n需、需要基本技能…6、6級…^000000
+say	I'm sorry, but you\nneed the Novice's\nBasic Skill Level 6 to\nuse the Storage Service.	很抱歉，初學者需要基本技能等級 6\n才能使用倉庫服務。
+say	^666666Zeeeeeny...\nM-more z-zeny...!\nN-neeed 150... zeny...\nErgh! T-taking bl-blood~!^000000	^666666Zeny…\n更、更多Zeny…！\n需、需要150…Zeny…\n呃！要、要吸血了～！^000000
+say	I'm sorry, but you don't\nhave enough zeny to use\nthe Storage Service. Our\nStorage access fee is {*} zeny.	很抱歉，您的 Zeny 不足，無法使用倉庫服務。\n倉庫使用費為 {*} Zeny。
+say	^666666Thank you.. for... using...^000000	^666666謝謝…您的…使用…^000000
+say	[Kafra Employee]\nHere, let me open\nyour Storage for you.\nThank you for using\nthe Kafra Service.	[卡普拉職員]\n我這就為您打開倉庫。\n感謝您使用卡普拉服務。
+say	[Kafra Employee]\nPlease choose\nyour destination.	[卡普拉職員]\n請選擇您的目的地。
+say	[Kafra Employee]\nI'm sorry, but you don't have\nenough zeny for the Teleport\nService. The fee to teleport\nto {*} is {*} zeny.	[卡普拉職員]\n很抱歉，您的 Zeny 不足以使用傳送服務。\n傳送到{*}的費用是 {*} Zeny。
+say	[Kafra Employee]\nI'm sorry, but the\nPushcart rental service	[卡普拉職員]\n很抱歉，手推車租用服務
+say	is only available to Merchant classes.	只提供給商人系職業使用。
+say	is only available to Merchants,\nBlacksmiths, Master Smiths,\nAlchemists and Biochemists.	只提供給商人、鐵匠、神工匠、\n鍊金術師與創造者使用。
+say	[Kafra Employee]\nYou already have\na Pushcart equipped.\nUnfortunately, we can't\nrent more than one to\neach customer at a time.	[卡普拉職員]\n您已經裝備著手推車了。\n很抱歉，每位顧客同一時間只能租用一台。
+say	[Kafra Employee]\nYou can only rent a cart after learning the "Push Cart" skill.	[卡普拉職員]\n您必須先學會「手推車」技能才能租用手推車。
+say	[Kafra Employee]\nThe Pushcart rental\nfee is {*} zeny. Would\nyou like to rent a Pushcart?	[卡普拉職員]\n手推車租用費為 {*} Zeny。\n請問您要租用手推車嗎？
+menu	Rent a Pushcart.	租用手推車。
+say	[Kafra Employee]\nI'm sorry, but you\ndon't have enough\nzeny to pay the Pushcart\nrental fee of {*} zeny.	[卡普拉職員]\n很抱歉，您的 Zeny 不足，\n無法支付 {*} Zeny 的手推車租用費。
+menu	Check Special Reserve Points.	查看卡普拉點數。
+menu	Kafra Employee Locations	卡普拉職員所在位置
+menu	Storage Password Service	倉庫密碼服務
+say	[Kafra Employee]\nLet's see...\n{*}...\nAh, you have a total of\n{*} Special Reserve Points.	[卡普拉職員]\n我看看…\n{*}…\n啊，您目前共有 {*} 點卡普拉點數。
+say	[Kafra Employee]\nYou can exchange your\nSpecial Reserve Points for\nrewards at the Kafra Main Office in Al De Baran. Please use our\nconvenient services to see the benefits of our rewards program.	[卡普拉職員]\n卡普拉點數可以到艾爾帕蘭的卡普拉總公司兌換獎品。\n歡迎多多利用我們便利的服務，享受回饋方案的好處。
+say	Your Respawn Point\nhas been saved here\n{*}.\nThank you for using\nthe Kafra Services.	您的記錄點已儲存在\n{*}。\n感謝您使用卡普拉服務。
+say	We, here at Kafra Corporation,\nare always endeavoring to provide you with the best services. We hope that we meet your adventuring needs and standards of excellence.	卡普拉公司一向致力於為您提供最好的服務。\n希望我們的服務能滿足您冒險的需求與期待。
+say	^666666Kaffffra n-never\ndiiiiiiiiiiiiiies. On...\nOn y-yooour siiiiide~^000000	^666666卡…卡普拉…永、永遠不…不會…消失…\n永、永遠…與您…同在～^000000
+say	Saved.\nThank you for your patronage.	已儲存。\n感謝您的惠顧。
+say	Enter your storage password:	請輸入您的倉庫密碼：
+say	{*} proudly presents you a new service:\nAdditional storage protection with a password.	{*} 隆重推出全新服務：\n為您的倉庫加上密碼保護。
+menu	Set new password -> 5000z	設定新密碼 -> 5000z
+say	Your storage is protected with a password. What would you do now?	您的倉庫已設有密碼保護。請問您要做什麼呢？
+menu	Change old password -> 5000z	變更舊密碼 -> 5000z
+menu	Remove storage password -> 1000z	移除倉庫密碼 -> 1000z
+say	At first, please enter your ^0000FFold password^000000.	首先，請輸入您的^0000FF舊密碼^000000。
+say	Wrong password. You can't set a new password.	密碼錯誤，無法設定新密碼。
+say	Please, enter your password before its removal.	移除密碼前，請先輸入您的密碼。
+say	The password hasn't been removed.	密碼尚未移除。
+say	You don't have enough zeny.	您的 Zeny 不足。
+say	You've successfully cleared your storage password.\nThank you for using {*}.	您的倉庫密碼已成功清除。\n感謝您使用{*}。
+say	Wrong password. We won't return your 1000z.\nPlease, next time enter correct password.	密碼錯誤，1000z 恕不退還。\n下次請輸入正確的密碼。
+say	Now enter your ^FF0000new password^000000 to protect your storage from thieves.	現在請輸入您的^FF0000新密碼^000000，保護倉庫不被小偷覬覦。
+say	The password hasn't been changed.	密碼尚未變更。
+say	You've protected your storage with a secret password.\nThank you for using {*}.	您已為倉庫設定了密碼。\n感謝您使用{*}。
+say	Enter a number 1000~10000000:	請輸入 1000~10000000 之間的數字：
+say	You can't use such big password.	這個密碼太大了，無法使用。
+say	You shouldn't use such short password.	這個密碼太短了，不建議使用。
+menu	Izlude	依斯魯得島
+menu	Geffen	吉芬
+menu	Payon	斐揚
+menu	Morocc	夢羅克
+menu	Orc Dungeon	獸人地下洞穴
+menu	Alberta	艾爾貝塔
+menu	Prontera	普隆德拉
+menu	Juno	朱諾
+menu	Mjolnir Dead Pit	妙勒尼廢礦
+menu	Comodo Pharos Beacon	發樂斯燈塔
+menu	Umbala	汶巴拉
+menu	Comodo	克魔島
+menu	Al De Baran	艾爾帕蘭
+say	[Kafra Leilah]\nHm...?\nOh, welcome to\nthe Kafra Corporation\nHeadquarters. Did you\nneed something?	[卡普拉 萊拉]\n嗯…？\n喔，歡迎來到卡普拉公司總部。\n請問有什麼事嗎？
+say	[Kafra Leilah]\nYour Respawn Point has\nbeen saved here, inside\nof the Kafra Corporation\nHeadquarters. Thank you.	[卡普拉 萊拉]\n您的記錄點已儲存在卡普拉公司總部內。\n謝謝您。
+say	[Kafra Leilah]\nPlease make use of\nthe Kafra Services that are\navailable throughout all of\nMidgard. Thank you for\nvisiting the Kafra Headquarters.	[卡普拉 萊拉]\n米德加茲各地都有卡普拉服務，歡迎多加利用。\n感謝您造訪卡普拉總部。
+say	[Kafra Leilah]\nExcuse me, but it\nseems that you don't\nhave the 20 zeny to pay\nthe Storage access fee...	[卡普拉 萊拉]\n不好意思，您好像連\n20 Zeny 的倉庫使用費都沒有…
+say	[Kafra Leilah]\nAlthough this facility is\nexclusively intended for\nthe training of Kafra Employee\nand administrative functions,\nI'll access your Storage for you.	[卡普拉 萊拉]\n雖然這裡是專門用來訓練卡普拉職員和處理行政事務的地方，\n不過我還是幫您打開倉庫吧。
+say	[Kafra Leilah]\nIn the future, please\nask the Kafra Employee on\nduty if you wish to use\nany of the Kafra Services.\nThank you for your patronage.	[卡普拉 萊拉]\n以後如果要使用卡普拉服務，\n請找值班中的卡普拉職員。\n感謝您的惠顧。
+say	[Kafra Leilah]\nMy apologies, but I'm\nnot on duty. I'd assist you\nif I could, but actually don't\nhave any available Pushcarts.\nWhy don't you ask another Kafra\nEmployee for assistance?	[卡普拉 萊拉]\n很抱歉，我現在不是值班時間。\n能幫的話我也想幫，可是我手邊其實沒有手推車。\n要不要找其他卡普拉職員幫忙呢？
+say	[Kafra Leilah]\nKafra Employees are\nstationed all over the\nMidgard continent,\nand you should be able to find\nplenty outside in Al De Baran.	[卡普拉 萊拉]\n卡普拉職員駐守在米德加茲大陸各地，\n到外面的艾爾帕蘭應該就能找到很多位。
+say	[Kafra Leilah]\n^666666*Whew...*^000000\nGreat, because I'm\nactually on my break\nright now. Choosing\n''Cancel'' was a good\nmove on your part.	[卡普拉 萊拉]\n^666666*呼…*^000000\n太好了，因為我現在其實在休息。\n選「取消」真是明智的決定。
+say	[Kafra Employee]\nThe Kafra Corporation\nis always working to provide\nyou with convenient services.\nHow may I be of assistance?	[卡普拉職員]\n卡普拉公司一直致力於為您提供便利的服務。\n請問有什麼需要為您服務的嗎？
+say	[Kafra Employee]\nWelcome~!\nThe Kafra Services\nare always on your side.\nSo how can I help you?	[卡普拉職員]\n歡迎光臨～！\n卡普拉服務永遠與您同在。\n請問需要什麼服務呢？
+say	[Kafra Employee]\nWelcome!\nThe Kafra Corporation\nwill always support the\nadventurers of Rune-Midgarts\nwith its excellent service. So\nwhat can I do for you today?	[卡普拉職員]\n歡迎光臨！\n卡普拉公司將以優質的服務，\n永遠支持盧恩-米德加茲王國的冒險者。\n請問今天有什麼需要為您服務的嗎？
+say	[Kafra Employee]\nWelcome to the\nKafra Corporation.\nThe Kafra services are\nalways on your side.\nHow may I assist you?	[卡普拉職員]\n歡迎光臨卡普拉公司。\n卡普拉服務永遠與您同在。\n請問有什麼需要為您服務的嗎？
+say	[Kafra Employee]\nWelcome to the\nKafra Corporation~\nThe Kafra Services are\nalways here to support\nyou. So how can I be\nof service today?	[卡普拉職員]\n歡迎光臨卡普拉公司～\n卡普拉服務隨時在這裡支援您。\n請問今天需要什麼服務呢？
+say	[Kafra Employee]\nWelcome to the\nKafra Corporation.\nKafra's Employees are\nalways ready to serve you.\nHow can I help you today?	[卡普拉職員]\n歡迎光臨卡普拉公司。\n卡普拉職員隨時樂意為您服務。\n請問今天有什麼需要嗎？
+say	[Kafra Employee]\nWelcome to the\nKafra Corporation.\nYou know that our\nservice is always\non your side~	[卡普拉職員]\n歡迎光臨卡普拉公司。\n您知道的，我們的服務永遠與您同在～
+say	[Kafra Employee]\nWelcome to the\nKafra Corporation.\nI only offer Storage!	[卡普拉職員]\n歡迎光臨卡普拉公司。\n我這裡只提供倉庫服務！

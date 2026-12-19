@@ -1,0 +1,1110 @@
+{
+  // The novice line of the renewal scripts: the Criatura Academy (upstream/rathena/npc/re/jobs/novice/academy.txt; the
+  // conf loads academy.txt, novice.txt is commented out in npc/re/scripts_jobs.conf:36-37) and the old main quests the
+  // twRO "novice main line" (新手主線) strings together. The step order of a line comes from the guides in "sources"
+  // (read for the order only, no text copied); every answer, variable, quest id and item comes from the rathena script.
+  // The walk character is the crawl character (a Novice, base 99, job 50, 10M zeny, npc_coverage.py prepare()). The
+  // academy asks for BaseLevel < 15, so those walks start with @blvl -98 (base 1).
+  //
+  // NPCs with an OnTouch area (Captain Carocc, the Academy Staff, the three signs, ...) answer the walk-in with an
+  // `end`, and rathena's buildin_end sends ZC_CLOSE_DIALOG (script.cpp:10500-10515); Crawl.TalkAsync takes that close
+  // for the NPC's own dialog and does not click. So those steps first @warp to a cell 2 away inside the area (the
+  // OnTouch runs during the command), and the talk then finds the character already next to the NPC and clicks.
+  //
+  // The first lines of the twRO guide (Prontera with Renault, Payon, the shipwreck instance, Comodo) are a 2019 kRO
+  // rework that rathena does not have (no NPC near the guide's coordinates, e.g. prt_fild08 180,358 or comodo 192,140);
+  // only the older quests the later lines reuse are scripted: the Geoborg family curse (prt_curse, quests_prontera.txt),
+  // the Eye of Hellion (eye_of_hellion.txt) and the Kiel Hyre quest (kiel_hyre_quest.txt).
+  // Lines 6-8 (Schwarzwald airship and president, Hugel/Odin temple, the finale with Renault in geffen, glast_01 and
+  // rachel) have no NPC in the six gate towns apart from the secret bar door in morocc (que_job01#01, below); the
+  // finale NPCs are not in rathena either.
+  "walks": [
+    // ---- Criatura Academy, izlude part --------------------------------------------------------------------------
+    // Quest chain (academy.txt questinfo lines): 7472 Captain Carocc -> 7473 Academy Staff -> 7474 Information Staff
+    // -> 7475/7476/7477 Airship, Arena, Bulletin Board (each sign branches on how many of the three are done: 0, 1, 2+).
+    {
+      "name": "academy-izlude-signs-1",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:388-1121", "upstream/rathena/npc/re/jobs/novice/academy.txt:1128-2060",
+                  "https://forum.gamer.com.tw/C.php?bsn=4212&snA=439612", "https://irowiki.org/wiki/Criatura_Academy"],
+      "start": ["@blvl -98"],
+      "steps": [
+        // Novice under 15, no 4269/7471: "I don't know what to do." sets 7472 (academy.txt:572-604)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [3], "commands": ["@warp izlude 198 211"] },
+        // 7472 active (academy.txt:673)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "commands": ["@warp izlude 198 211"] },
+        // completes 7472, sets 7473, gives Apple Juice (academy.txt:816-864)
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "commands": ["@warp izlude 122 209"] },
+        // juice still in the bag (academy.txt:904)
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "commands": ["@warp izlude 122 209"] },
+        // juice drunk, no 4269: completes 7473 and asks (academy.txt:929-968)
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "answers": [1], "commands": ["@delitem 531 1", "@warp izlude 122 209"] },
+        // 7473 done, no 4269 (academy.txt:1015-1066)
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "answers": [2], "commands": ["@warp izlude 122 209"] },
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "answers": [1], "commands": ["@warp izlude 122 209"] },
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "answers": [3], "commands": ["@warp izlude 122 209"] },
+        // the other two answers of the 7473 turn-in (academy.txt:969-1010)
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "answers": [2], "commands": ["@erasequest 7473", "@setquest 7473", "@warp izlude 122 209"] },
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "answers": [3], "commands": ["@erasequest 7473", "@setquest 7473", "@warp izlude 122 209"] },
+        // "Sure, let's play!" sets 7474, then the help loop: Main facilities, every entry, back, Guide & Helper, every entry, back, end
+        { "npc": "Information Staff", "map": "izlude", "x": 120, "y": 207,
+          "answers": [1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 1, 2, 3, 4, 5, 6, 7, 3, 4] },
+        // 7474 active, signs not done (academy.txt:1434-1443)
+        { "npc": "Information Staff", "map": "izlude", "x": 120, "y": 207, "commands": ["@warp izlude 118 207"] },
+        // order Airship (0 done), Arena (1 done), Bulletin Board (2 done, "Are you kidding me?!")
+        { "npc": "Airship", "map": "izlude", "x": 179, "y": 75, "answers": [1, 1], "commands": ["@warp izlude 179 73"] },
+        { "npc": "Airship", "map": "izlude", "x": 179, "y": 75, "commands": ["@warp izlude 179 73"] },
+        { "npc": "Arena", "map": "izlude", "x": 207, "y": 167, "answers": [1], "commands": ["@warp izlude 207 165"] },
+        { "npc": "Bulletin Board", "map": "izlude", "x": 45, "y": 94, "answers": [1, 1], "commands": ["@warp izlude 45 92"] },
+        // all three signs: completes 7474 (academy.txt:1361-1433), "I don't need your sympathy."
+        { "npc": "Information Staff", "map": "izlude", "x": 120, "y": 207, "answers": [1, 1], "commands": ["@warp izlude 118 207"] },
+        // 7474 done: help loop of a finished novice (academy.txt:1444-1626), the marking removal entry
+        { "npc": "Information Staff", "map": "izlude", "x": 120, "y": 207, "answers": [3, 4], "commands": ["@warp izlude 118 207"] },
+        { "npc": "Airship", "map": "izlude", "x": 179, "y": 75, "commands": ["@warp izlude 179 73"] },
+        { "npc": "Arena", "map": "izlude", "x": 207, "y": 167, "commands": ["@warp izlude 207 165"] },
+        { "npc": "Bulletin Board", "map": "izlude", "x": 45, "y": 94, "commands": ["@warp izlude 45 92"] },
+        // 7472 done, still under 15 (academy.txt:700-706)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "commands": ["@warp izlude 198 211"] },
+        // base 99: the ferry menu (academy.txt:709-758), "Take me to Pharos Lighthouse" then "Cancel", then "To Alberta", "Talk"
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [1, 2], "commands": ["@blvl 98", "@warp izlude 198 211"] },
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [2], "commands": ["@warp izlude 198 211"] },
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [3], "commands": ["@warp izlude 198 211"] },
+        // the Academy Staff to a character over 14 (academy.txt:1099-1105)
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "commands": ["@warp izlude 122 209"] },
+        // ferry to Pharos for 2800z (academy.txt:721-728)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [1, 1], "expectWarp": true, "commands": ["@warp izlude 198 211"] }
+      ]
+    },
+    {
+      "name": "academy-izlude-signs-2",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:1641-2060"],
+      "start": ["@blvl -98", "@completequest 7473"],
+      "steps": [
+        // "Sure, let's play!", then end the loop
+        { "npc": "Information Staff", "map": "izlude", "x": 120, "y": 207, "answers": [1, 4], "commands": ["@warp izlude 118 207"] },
+        // order Arena (0), Bulletin Board (1), Airship (2+, "Where's the treasure?")
+        { "npc": "Arena", "map": "izlude", "x": 207, "y": 167, "answers": [1, 1], "commands": ["@warp izlude 207 165"] },
+        { "npc": "Arena", "map": "izlude", "x": 207, "y": 167, "commands": ["@warp izlude 207 165"] },
+        { "npc": "Bulletin Board", "map": "izlude", "x": 45, "y": 94, "answers": [1], "commands": ["@warp izlude 45 92"] },
+        { "npc": "Bulletin Board", "map": "izlude", "x": 45, "y": 94, "commands": ["@warp izlude 45 92"] },
+        { "npc": "Airship", "map": "izlude", "x": 179, "y": 75, "answers": [2], "commands": ["@warp izlude 179 73"] },
+        // "!!!!!" (academy.txt:1379-1398)
+        { "npc": "Information Staff", "map": "izlude", "x": 120, "y": 207, "answers": [1, 2], "commands": ["@warp izlude 118 207"] }
+      ]
+    },
+    {
+      "name": "academy-izlude-signs-3",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:1641-2060"],
+      "start": ["@blvl -98", "@completequest 7473"],
+      "steps": [
+        // "I already know them all." (academy.txt:1141) skips the quest; then "Sure, let's play!"
+        { "npc": "Information Staff", "map": "izlude", "x": 120, "y": 207, "answers": [2, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 1, 2, 3, 4, 5, 6, 7, 3, 4], "commands": ["@warp izlude 118 207"] },
+        { "npc": "Information Staff", "map": "izlude", "x": 120, "y": 207, "answers": [1, 4], "commands": ["@warp izlude 118 207"] },
+        // order Bulletin Board (0), Airship (1), Arena (2+, "Where's the treasure?")
+        { "npc": "Bulletin Board", "map": "izlude", "x": 45, "y": 94, "answers": [1, 1], "commands": ["@warp izlude 45 92"] },
+        { "npc": "Airship", "map": "izlude", "x": 179, "y": 75, "answers": [1], "commands": ["@warp izlude 179 73"] },
+        { "npc": "Airship", "map": "izlude", "x": 179, "y": 75, "commands": ["@warp izlude 179 73"] },
+        { "npc": "Arena", "map": "izlude", "x": 207, "y": 167, "answers": [2], "commands": ["@warp izlude 207 165"] }
+      ]
+    },
+    {
+      "name": "academy-izlude-signs-4",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:1641-2060"],
+      "start": ["@blvl -98", "@completequest 7473", "@setquest 7474", "@setquest 7475", "@setquest 7477"],
+      "steps": [
+        // Arena as the last sign, "Are you kidding me?!"; Bulletin Board with 2 done and "Where's the treasure?"
+        { "npc": "Arena", "map": "izlude", "x": 207, "y": 167, "answers": [1, 1], "commands": ["@warp izlude 207 165"] },
+        { "commands": ["@erasequest 7477", "@erasequest 7476", "@setquest 7476"] },
+        { "npc": "Bulletin Board", "map": "izlude", "x": 45, "y": 94, "answers": [2], "commands": ["@warp izlude 45 92"] },
+        { "commands": ["@erasequest 7475"] },
+        { "npc": "Airship", "map": "izlude", "x": 179, "y": 75, "answers": [1, 1], "commands": ["@warp izlude 179 73"] }
+      ]
+    },
+    {
+      "name": "academy-carocc-branches",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:388-800", "upstream/rathena/npc/re/jobs/novice/academy.txt:808-1120"],
+      "start": ["@blvl -98", "@completequest 7471"],
+      "steps": [
+        // 7471 done, 7472 and 7473 not begun (academy.txt:418-485)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [1], "commands": ["@warp izlude 198 211"] },
+        // 7472 active (academy.txt:521-553)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "commands": ["@warp izlude 198 211"] },
+        // the other menu entries of the no-7471 branch need 7471 erased: "Hello?", "Let me get on the ship!"
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [1], "commands": ["@erasequest 7471", "@erasequest 7472", "@warp izlude 198 211"] },
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [2], "commands": ["@warp izlude 198 211"] },
+        // 7473 already begun: "I know who you're talking about." (academy.txt:637-670)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [3, 1], "commands": ["@setquest 7473", "@warp izlude 198 211"] },
+        // Academy Staff with no quest at all: sets 7473 directly (academy.txt:866-902)
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "commands": ["@erasequest 7473", "@warp izlude 122 209"] },
+        // 7471 done, 7473 begun (academy.txt:486-519)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [1, 1], "commands": ["@completequest 7471", "@warp izlude 198 211"] },
+        // 7471 done, 7472 done (academy.txt:554-565)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "commands": ["@completequest 7472", "@warp izlude 198 211"] },
+        // academy finished (4269 done): academy.txt:391-415; the staff with 4269 and juice drunk (academy.txt:910-928)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "commands": ["@completequest 4269", "@warp izlude 198 211"] },
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "commands": ["@delitem 531 1", "@warp izlude 122 209"] },
+        { "npc": "Criatura Academy Staff", "map": "izlude", "x": 122, "y": 207, "commands": ["@warp izlude 122 209"] },
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "commands": ["@erasequest 7472", "@erasequest 7471", "@warp izlude 198 211"] },
+        // base 99 without 7471/7472: the short ferry menu, too little zeny, then cancel (academy.txt:759-782)
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [1], "commands": ["@blvl 98", "@zeny -10000000", "@warp izlude 198 211"] },
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [2], "commands": ["@warp izlude 198 211"] },
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [1, 1], "commands": ["@setquest 7472", "@warp izlude 198 211"] },
+        { "npc": "Captain Carocc", "map": "izlude", "x": 198, "y": 213, "answers": [1, 1], "commands": ["@zeny 10000", "@warp izlude 198 211"], "expectWarp": true }
+      ]
+    },
+    // ---- Academy side quests in izlude --------------------------------------------------------------------------
+    {
+      "name": "academy-shop-helper",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:3436-3642"],
+      "start": [],
+      "steps": [
+        // novice, no 1237: "Ok I'll listen!" sets 1237 and closes (academy.txt:3443-3459)
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [2] },
+        // the lesson menu: the three topics (they complete 1237), then "Experience training." -> "I will do it." sets 1238
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [1, 2, 3, 4, 2] },
+        // 1238 active without a Red Potion (academy.txt:3482): "Question about the shop.", then "No, I know enough."
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [2, 4] },
+        // with a Red Potion: completes 1238, sets 1239
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "commands": ["@item 501 1"] },
+        // 1239: "I don't want to do it.", "Question about the shop.", then "I will do it." (Bad_Can)
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [1] },
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [3, 4] },
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [2] },
+        // 1240 with the can still in the bag: both answers
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [1] },
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [2, 4] },
+        // can thrown away: completes 1240
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "commands": ["@delitem 6426 1"] },
+        // done: "No" / "Yes, there are lot." then the menu
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [1, 4] },
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [2, 1, 2, 3, 4] }
+      ]
+    },
+    {
+      "name": "academy-shop-helper-decline",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:3436-3642"],
+      "start": [],
+      "steps": [
+        // "I'm doing fine myself!", then "Ok I'll listen!", then the menu with "That's too tedious."
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [1] },
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [2] },
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [4, 1] },
+        // not a novice (academy.txt:3548)
+        { "npc": "Shop Helper", "map": "izlude", "x": 115, "y": 181, "answers": [2, 4], "commands": ["@job 1"] }
+      ]
+    },
+    {
+      "name": "academy-red-herb-and-trick-dead",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:2271-2580", "upstream/rathena/npc/re/jobs/novice/academy.txt:2064-2268"],
+      "start": [],
+      "steps": [
+        // novice without 7478 (academy.txt:2380-2384), then with it (Therapist's quest): the herb thief
+        { "npc": "Academy Student", "map": "izlude", "x": 140, "y": 249, "commands": ["@warp izlude 140 247"] },
+        // the plant has only an OnTouch (it hides itself for 30 s once touched): walk into it, no talk
+        { "commands": ["@setquest 7478", "@warp izlude 141 250"] },
+        { "npc": "Academy Student", "map": "izlude", "x": 140, "y": 249, "answers": [1, 1, 1], "commands": ["@warp izlude 140 247"] },
+        // "Who're you?" without and with the academy quests begun (academy.txt:2327-2343)
+        { "npc": "Academy Student", "map": "izlude", "x": 140, "y": 249, "answers": [2, 1, 1], "commands": ["@erasequest 7479", "@warp izlude 140 247"] },
+        { "npc": "Academy Student", "map": "izlude", "x": 140, "y": 249, "answers": [2, 1, 1], "commands": ["@erasequest 7479", "@setquest 7472", "@warp izlude 140 247"] },
+        // 7478 still active, 7479 done (academy.txt:2374-2379)
+        { "npc": "Academy Student", "map": "izlude", "x": 140, "y": 249, "commands": ["@warp izlude 140 247"] },
+        // Trick Dead: "I want to learn it!" sets 15001 (academy.txt:2425-2537)
+        { "npc": "Instructor Argos", "map": "izlude", "x": 140, "y": 260, "answers": [1, 1, 2] },
+        // too early (academy.txt:2538-2549)
+        { "npc": "Instructor Argos", "map": "izlude", "x": 140, "y": 260 },
+        // time up: learns NV_TRICKDEAD (academy.txt:2550-2569)
+        { "npc": "Instructor Argos", "map": "izlude", "x": 140, "y": 260, "quests": [{ "id": 15001, "state": 1, "expired": true }] },
+        { "npc": "Instructor Argos", "map": "izlude", "x": 140, "y": 260 },
+        // a first job: the Student's non-novice branches (academy.txt:2385-2397)
+        { "npc": "Academy Student", "map": "izlude", "x": 140, "y": 249, "commands": ["@job 1", "@warp izlude 140 247"] },
+        { "npc": "Academy Student", "map": "izlude", "x": 140, "y": 249, "commands": ["@erasequest 7479", "@warp izlude 140 247"] }
+      ]
+    },
+    {
+      "name": "academy-argos-decline",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:2414-2580"],
+      "start": [],
+      "steps": [
+        { "npc": "Instructor Argos", "map": "izlude", "x": 140, "y": 260, "answers": [1, 1, 1] },
+        { "npc": "Instructor Argos", "map": "izlude", "x": 140, "y": 260, "commands": ["@completequest 15001"] }
+      ]
+    },
+    // ---- Academy: refining and enchanting tutorials in izlude ----------------------------------------------------
+    // Refinery Owner Han sums isbegin_quest(5153..5156) (academy.txt:12536); Tadde and Locas hand out the middle steps,
+    // here the quest log is set directly with @setquest / @completequest.
+    {
+      "name": "academy-refine-tutorial",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:12531-12777", "https://irowiki.org/wiki/Criatura_Academy"],
+      "start": ["@blvl -90"],
+      "steps": [
+        // 0: "I have no interest.", then "refining? Is it edible?" sets 5153
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [1] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [2, 1, 1] },
+        // 1: the four entries of the Wagjak menu
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [1] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [2] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [3] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [4] },
+        // 2: sets 5154; 3: waiting for Tadde
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [1], "commands": ["@completequest 5153"] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126 },
+        // 4: the three opinions of Tadde, each sets 5155
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [1, 1], "commands": ["@completequest 5154"] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [1, 2], "commands": ["@erasequest 5155"] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [1, 3], "commands": ["@erasequest 5155"] },
+        // 5: waiting for Locas
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126 },
+        // 6: the three opinions of Locas and the two answers, each sets and completes 5156
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [1, 1], "commands": ["@completequest 5155"] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [2, 2], "commands": ["@erasequest 5156"] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [3, 1], "commands": ["@erasequest 5156"] },
+        // 8: the menu of a finished tutorial
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [1] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [2] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [3] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "answers": [4] },
+        // any other sum (5156 only active: 7)
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126, "commands": ["@erasequest 5156", "@setquest 5156"] }
+      ]
+    },
+    {
+      "name": "academy-enchant-tutorial",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:13596-14233"],
+      "start": ["@blvl -90"],
+      "steps": [
+        // Almond before the tutorial (academy.txt:13967-13973)
+        { "npc": "Enchanter Almond J", "map": "izlude", "x": 108, "y": 139 },
+        // Mounds 0: "Socket Enchant?" (and its "Ok seems simple enough..."), "Hidden Enchant", "Question finished": sets 5157
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "answers": [1, 1, 1, 1, 2, 3] },
+        // 1: "I am just passing by.", then "Came to experience it." sets 5158
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "answers": [1] },
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "answers": [2] },
+        // 2: no shirt, then a Cotton Shirt: completes 5158 and swaps it for a slotted one
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125 },
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "commands": ["@item 2301 1"] },
+        // 3: sets 5159; 4: go to Almond
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "answers": [1] },
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125 },
+        // Almond 4: "Ench? Whatis?", then "Yes." / "Wait for a while.", then "Hidden enchant start!!" with nothing worn
+        // (no GM command equips the shirt, so the enchant itself at academy.txt:14010-14043 is not reached)
+        { "npc": "Enchanter Almond J", "map": "izlude", "x": 108, "y": 139, "answers": [1] },
+        { "npc": "Enchanter Almond J", "map": "izlude", "x": 108, "y": 139, "answers": [2, 1, 2] },
+        { "npc": "Enchanter Almond J", "map": "izlude", "x": 108, "y": 139, "answers": [2, 1, 1] },
+        // 5: Almond after the enchant, then Mounds: "Yes, I have.", "Satisfied.", an empty advice (completes 5157)
+        { "npc": "Enchanter Almond J", "map": "izlude", "x": 108, "y": 139, "commands": ["@completequest 5159"] },
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "answers": [1, 1, 1] },
+        // 6: the question loop, every entry
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "answers": [1, 2, 3, 4] },
+        { "npc": "Enchanter Almond J", "map": "izlude", "x": 108, "y": 139 },
+        // the other answers of step 5
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "answers": [1, 2, 2], "commands": ["@erasequest 5157", "@setquest 5157"] },
+        // a sum Mounds does not know (5157 erased: 4 with 5158 and 5159 done)
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "commands": ["@erasequest 5157", "@erasequest 5158"] }
+      ]
+    },
+    {
+      "name": "academy-mage-guild-guide",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:9493-9589"],
+      "start": [],
+      "steps": [
+        { "npc": "Magician's Guild Guide", "map": "geffen", "x": 43, "y": 123 },
+        // 9265 active (Mage Chuck's errand): completes it, sets 9266; then 9266
+        { "npc": "Magician's Guild Guide", "map": "geffen", "x": 43, "y": 123, "commands": ["@setquest 9265"] },
+        { "npc": "Magician's Guild Guide", "map": "geffen", "x": 43, "y": 123 }
+      ]
+    },
+    // ---- Line 5: the curse of the Geoborg family (twRO: Kiel Hyre's curse part 1) ------------------------------
+    // prt_curse 0..61 (quests_prontera.txt:15-16). The Busy Boy's OnTouch (3x3) talks first when prt_curse is 0 or 3;
+    // other states end the OnTouch at once, so those clicks @warp in first (see the note at the top).
+    {
+      "name": "curse-busy-boy-1",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:249-581", "https://forum.gamer.com.tw/C.php?bsn=4212&snA=439612"],
+      "start": [],
+      "steps": [
+        // walking in at prt_curse 0: "Leave" sets 1 (quests_prontera.txt:446-485)
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "answers": [1] },
+        // prt_curse 1: "Ignore him" (:293-302), then "Speak with him", "Well, I, um...", "Are these all yours?", "Don't help him" (prt_curse 2)
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "answers": [2], "commands": ["@warp prontera 248 210"] },
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "answers": [1, 1, 1, 2], "commands": ["@warp prontera 248 210"] },
+        // prt_curse 2: "Help him" gives the books, prt_curse 3 (:400-419, :547-568)
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "answers": [1], "commands": ["@warp prontera 248 210"] },
+        // prt_curse 3 click (:420-429); later states (:430-437)
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "commands": ["@warp prontera 248 210"] },
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "commands": ["@set prt_curse 4", "@warp prontera 248 210"] },
+        // base 59 and lower (:438-444)
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "commands": ["@blvl -50", "@warp prontera 248 210"] },
+        // prt_curse 0 clicked from inside the area (:254-262): no @warp, the character is still next to him
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "commands": ["@blvl 50", "@set prt_curse 0"] },
+        // walking in at prt_curse 3 (:534-543)
+        { "commands": ["@set prt_curse 3", "@warp prontera 156 191"] },
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212 }
+      ]
+    },
+    {
+      "name": "curse-busy-boy-2",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:446-568"],
+      "start": [],
+      "steps": [
+        // walking in: "Help him pile the books", "Are these all yours?", "Help him" (:486-533)
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "answers": [2, 1, 1] },
+        { "commands": ["@set prt_curse 0", "@warp prontera 156 191"] },
+        // the same with "Don't help him"
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "answers": [2, 1, 2] }
+      ]
+    },
+    {
+      "name": "curse-morocc-trap",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:3541-3605", "upstream/rathena/npc/quests/quests_13_1.txt:11957-11994"],
+      "start": [],
+      "steps": [
+        // the Sharp-Looking Boy next to the trap (quests_13_1.txt:11957-11973), from a cell outside the que_job01#01 area
+        { "npc": "Sharp-Looking Boy", "map": "morocc", "x": 43, "y": 108, "commands": ["@warp morocc 41 108"] },
+        { "npc": "Sharp-Looking Boy", "map": "morocc", "x": 43, "y": 108, "commands": ["@job 12", "@warp morocc 41 108"] },
+        // que_job01#01 has no OnTouch label (OnTouch_), so walking in runs its main script: an Assassin is warped at once
+        { "npc": "que_job01", "map": "morocc", "x": 45, "y": 110, "touch": true, "expectWarp": true },
+        { "npc": "que_job01", "map": "morocc", "x": 45, "y": 110, "touch": true, "expectWarp": true, "commands": ["@job 0"] },
+        // #prtcurse (invisible, OnTouch 2x2 at morocc 45,103) at prt_curse 25: the dialog runs during the @warp; its
+        // menu is not answered (a command step has no answers), so it ends there; last step of the walk
+        { "commands": ["@set prt_curse 25", "@warp morocc 45 103"] }
+      ]
+    },
+    // ---- Line 5: the Eye of Hellion (HELLIONQ, eye_of_hellion.txt) -- Sage Welshyun in geffen ------------------
+    // His 3x3 area has the label OnTouch_ (not OnTouch), so walking in runs his main script like a click.
+    {
+      "name": "hellion-sage-welshyun-1",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:1894-2261", "https://forum.gamer.com.tw/C.php?bsn=4212&snA=439612"],
+      "start": [],
+      "steps": [
+        // HELLIONQ < 58 (:1900-1909)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200 },
+        // 58: "Shut up, I know you have it, so give it!" sets 60 (:1910-1940)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "answers": [1], "commands": ["@set HELLIONQ 58"] },
+        // 60 -> 61 (:1975-1984); 61 without and with a White Potion (:1985-2027)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200 },
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200 },
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "commands": ["@item 504 1"] },
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200 },
+        // 63 -> 64, 64 (:2038-2076)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "commands": ["@set HELLIONQ 63"] },
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200 },
+        // 65 without a Blue Gemstone, then with one: the text input gets an empty text, not "Valaskjalf" (:2077-2130)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "commands": ["@set HELLIONQ 65"] },
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "commands": ["@item 717 1"] },
+        // 66; 67 without the four slate pieces (:2131-2229)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "commands": ["@set HELLIONQ 66"] },
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "commands": ["@set HELLIONQ 67"] },
+        // 67 with Piece_Of_Slate_1..4: the Slate, "I better get this tablet to Chilias..." (stays in geffen)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "answers": [2], "commands": ["@item 7333 1", "@item 7334 1", "@item 7335 1", "@item 7336 1"] },
+        // 68..70 (:2230-2238), past the quest (:2239-2248)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200 },
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "commands": ["@set HELLIONQ 71"] }
+      ]
+    },
+    {
+      "name": "hellion-sage-welshyun-2",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:1910-2213"],
+      "start": ["@set HELLIONQ 58"],
+      "steps": [
+        // "Yes, please help me." sets 59 (:1941-1962), then 59 (:1965-1974)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "answers": [2] },
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200 },
+        // 62 (:2028-2037)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "commands": ["@set HELLIONQ 62"] },
+        // 67 with the slates, "Alright, I'll do it!": warp to gef_fild09 (:2203-2212)
+        { "npc": "Sage Welshyun", "map": "geffen", "x": 110, "y": 200, "answers": [1], "expectWarp": true,
+          "commands": ["@set HELLIONQ 67", "@item 7333 1", "@item 7334 1", "@item 7335 1", "@item 7336 1"] }
+      ]
+    },
+    // ---- State sweeps of the line-5 quests (Geoborg curse, Eye of Hellion, Kiel Hyre) ---------------------------
+    // Not a play-through: for every visible NPC of the file, one talk per value of the quest variable it tests
+    // (each `var == N`, N-1 for `< N`, N+1 for `> N`), set with @set, every menu answered with its first entry. That
+    // reaches the opening of each state (and its "item missing" else) without playing the many field and dungeon
+    // steps in between; one walk per map, so an NPC that cannot be reached stops only its own map. The Busy Boy,
+    // Sage Welshyun, Clanux Heffron and Grout'he Tuccok have their own walks or are covered by the crawler.
+    {
+      "name": "sweep-prt_curse-yuno",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:583-934"],
+      "start": [],
+      "steps": [
+        // Historian#prt01
+        { "npc": "Historian", "map": "yuno", "x": 311, "y": 195, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 2"] },
+        { "npc": "Historian", "map": "yuno", "x": 311, "y": 195, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 3"] },
+        { "npc": "Historian", "map": "yuno", "x": 311, "y": 195, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 4"] },
+        { "npc": "Historian", "map": "yuno", "x": 311, "y": 195, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 5"] },
+        { "npc": "Historian", "map": "yuno", "x": 311, "y": 195, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 6"] },
+        { "npc": "Historian", "map": "yuno", "x": 311, "y": 195, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 56"] }
+      ]
+    },
+    {
+      "name": "sweep-prt_curse-morocc_in",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:935-1368"],
+      "start": [],
+      "steps": [
+        // Historian#prt02
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 6"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 7"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 8"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 29"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 30"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 31"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 40"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 55"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 56"] },
+        { "npc": "Historian", "map": "morocc_in", "x": 45, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 60"] }
+      ]
+    },
+    {
+      "name": "sweep-prt_curse-mjolnir_01",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:1369-1556", "upstream/rathena/npc/quests/quests_prontera.txt:1612-1759", "upstream/rathena/npc/quests/quests_prontera.txt:1760-2176"],
+      "start": [],
+      "steps": [
+        // Historian#prt03
+        { "npc": "Historian", "map": "mjolnir_01", "x": 135, "y": 168, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 8"] },
+        { "npc": "Historian", "map": "mjolnir_01", "x": 135, "y": 168, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 9"] },
+        { "npc": "Historian", "map": "mjolnir_01", "x": 135, "y": 168, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 10"] },
+        // Dazed Boy#prt
+        { "npc": "Dazed Boy", "map": "mjolnir_01", "x": 313, "y": 269, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 11"] },
+        { "npc": "Dazed Boy", "map": "mjolnir_01", "x": 313, "y": 269, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 36"] },
+        { "npc": "Dazed Boy", "map": "mjolnir_01", "x": 313, "y": 269, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 45"] },
+        { "npc": "Dazed Boy", "map": "mjolnir_01", "x": 313, "y": 269, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 55"] },
+        // Exhausted-Looking Woman
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 11"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 12"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 13"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 15"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 16"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 17"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 35"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 36"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 44"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 45"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 54"] },
+        { "npc": "Exhausted-Looking Woman", "map": "mjolnir_01", "x": 316, "y": 268, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 55"] }
+      ]
+    },
+    {
+      "name": "sweep-prt_curse-prt_church",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:2177-2962", "upstream/rathena/npc/quests/quests_prontera.txt:2963-3043", "upstream/rathena/npc/quests/quests_prontera.txt:3071-3155"],
+      "start": [],
+      "steps": [
+        // Father Bamph
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 13"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 14"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 15"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 16"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 17"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 18"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 21"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 22"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 23"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 31"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 32"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 33"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 34"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 35"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 36"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 39"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 40"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 41"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 42"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 43"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 44"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 45"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 49"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 50"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 51"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 52"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 53"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 56"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 60"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 185, "y": 106, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 61"] },
+        // Father Biscuss
+        { "npc": "Father Biscuss", "map": "prt_church", "x": 184, "y": 110, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 35"] },
+        { "npc": "Father Biscuss", "map": "prt_church", "x": 184, "y": 110, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 36"] },
+        { "npc": "Father Biscuss", "map": "prt_church", "x": 184, "y": 110, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 54"] },
+        // Father Bamph#tomb
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 18"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 19"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 20"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 21"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 22"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 32"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 33"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 41"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 42"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 43"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 51"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 52"] },
+        { "npc": "Father Bamph", "map": "prt_church", "x": 16, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 53"] }
+      ]
+    },
+    {
+      "name": "sweep-prt_curse-moc_fild16",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:3373-3426"],
+      "start": [],
+      "steps": [
+        // Assassin Guildsman#poiso
+        { "npc": "Assassin Guildsman", "map": "moc_fild16", "x": 201, "y": 295, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 23"] }
+      ]
+    },
+    {
+      "name": "sweep-prt_curse-que_job01",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:3427-3540"],
+      "start": [],
+      "steps": [
+        // Marjana#poison is disabled (OnInit) until que_job01#room_1 (51,55, OnTouch_) sees prt_curse 24: it enables her
+        // and warps the character to 11,7 (quests_13_1.txt:12406-12420); she goes away again after 245 s
+        { "npc": "que_job01", "map": "que_job01", "x": 51, "y": 55, "touch": true, "commands": ["@set prt_curse 24"] },
+        { "npc": "Marjana", "map": "que_job01", "x": 10, "y": 16, "answers": [1, 1, 1, 1, 1, 1] }
+      ]
+    },
+    {
+      "name": "sweep-prt_curse-prt_in",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:3607-3696"],
+      "start": [],
+      "steps": [
+        // Librarian#curse
+        { "npc": "Librarian", "map": "prt_in", "x": 162, "y": 99, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set prt_curse 3"] }
+      ]
+    },
+    {
+      "name": "sweep-HELLIONQ-morocc_in",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:28-676"],
+      "start": [],
+      "steps": [
+        // Old Scholar Tyus#hellion
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 35"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 36"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 37"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 38"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 44"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 45"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 46"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 47"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 48"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 56"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 57"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 58"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 65"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 66"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 67"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 68"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 69"] },
+        { "npc": "Old Scholar Tyus", "map": "morocc_in", "x": 116, "y": 101, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 70"] }
+      ]
+    },
+    {
+      "name": "sweep-HELLIONQ-prt_in",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:1158-1288"],
+      "start": [],
+      "steps": [
+        // Unknown Machine#prt_key
+        { "npc": "Unknown Machine", "map": "prt_in", "x": 128, "y": 79, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 43"] },
+        { "npc": "Unknown Machine", "map": "prt_in", "x": 128, "y": 79, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 44"] }
+      ]
+    },
+    {
+      "name": "sweep-HELLIONQ-payon",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:1628-1647", "upstream/rathena/npc/quests/eye_of_hellion.txt:1648-1668", "upstream/rathena/npc/quests/eye_of_hellion.txt:1669-1694", "upstream/rathena/npc/quests/eye_of_hellion.txt:1695-1794"],
+      "start": [],
+      "steps": [
+        // Pile of Stone#paypuzz2
+        { "npc": "Pile of Stone", "map": "payon", "x": 82, "y": 109, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 49"] },
+        // Dried Fish#paypuzz3
+        { "npc": "Dried Fish", "map": "payon", "x": 239, "y": 56, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 50"] },
+        // Vat#paypuzz4
+        { "npc": "Vat", "map": "payon", "x": 240, "y": 160, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 51"] },
+        // Wooden Floor#paypuzz5
+        { "npc": "Wooden Floor", "map": "payon", "x": 159, "y": 129, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 53"] },
+        { "npc": "Wooden Floor", "map": "payon", "x": 159, "y": 129, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 54"] },
+        { "npc": "Wooden Floor", "map": "payon", "x": 159, "y": 129, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 55"] }
+      ]
+    },
+    {
+      "name": "sweep-HELLIONQ-pay_arche",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:1795-1893"],
+      "start": [],
+      "steps": [
+        // Buddha Statue#paypuzz6
+        { "npc": "Buddha Statue", "map": "pay_arche", "x": 142, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 56"] }
+      ]
+    },
+    {
+      "name": "sweep-HELLIONQ-gef_tower",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:2263-2372"],
+      "start": [],
+      "steps": [
+        // Enoz#hellion
+        { "npc": "Enoz", "map": "gef_tower", "x": 116, "y": 37, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 59"] },
+        { "npc": "Enoz", "map": "gef_tower", "x": 116, "y": 37, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 62"] },
+        { "npc": "Enoz", "map": "gef_tower", "x": 116, "y": 37, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 63"] },
+        { "npc": "Enoz", "map": "gef_tower", "x": 116, "y": 37, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 64"] }
+      ]
+    },
+    {
+      "name": "sweep-HELLIONQ-gef_fild09",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:2373-2451"],
+      "start": [],
+      "steps": [
+        // Hidden Cave#hellion
+        { "npc": "Hidden Cave", "map": "gef_fild09", "x": 296, "y": 59, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set HELLIONQ 68"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-yuno_in01",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:221-456"],
+      "start": [],
+      "steps": [
+        // Pub Master#kh
+        { "npc": "Pub Master", "map": "yuno_in01", "x": 35, "y": 179, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 0"] },
+        { "npc": "Pub Master", "map": "yuno_in01", "x": 35, "y": 179, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 1"] },
+        { "npc": "Pub Master", "map": "yuno_in01", "x": 35, "y": 179, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 2"] },
+        { "npc": "Pub Master", "map": "yuno_in01", "x": 35, "y": 179, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 5"] },
+        { "npc": "Pub Master", "map": "yuno_in01", "x": 35, "y": 179, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 6"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-yuno",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:457-547", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:5183-5272", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:5273-5440"],
+      "start": [],
+      "steps": [
+        // Little Kid#kh
+        { "npc": "Little Kid", "map": "yuno", "x": 217, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 5"] },
+        { "npc": "Little Kid", "map": "yuno", "x": 217, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 6"] },
+        { "npc": "Little Kid", "map": "yuno", "x": 217, "y": 114, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 7"] },
+        // Odd Grandma
+        { "npc": "Odd Grandma", "map": "yuno", "x": 257, "y": 140, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 53"] },
+        { "npc": "Odd Grandma", "map": "yuno", "x": 257, "y": 140, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 54"] },
+        { "npc": "Odd Grandma", "map": "yuno", "x": 257, "y": 140, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 56"] },
+        { "npc": "Odd Grandma", "map": "yuno", "x": 257, "y": 140, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 59"] },
+        { "npc": "Odd Grandma", "map": "yuno", "x": 257, "y": 140, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 60"] },
+        // Old Lady#kh
+        { "npc": "Old Lady", "map": "yuno", "x": 250, "y": 132, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 55"] },
+        { "npc": "Old Lady", "map": "yuno", "x": 250, "y": 132, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 56"] },
+        { "npc": "Old Lady", "map": "yuno", "x": 250, "y": 132, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 58"] },
+        { "npc": "Old Lady", "map": "yuno", "x": 250, "y": 132, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 60"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-yuno_fild08",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:687-796", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:1479-1544", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:1842-1967"],
+      "start": [],
+      "steps": [
+        // Security Guard#1::KHAGuard
+        { "npc": "Security Guard", "map": "yuno_fild08", "x": 158, "y": 194, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 1"] },
+        { "npc": "Security Guard", "map": "yuno_fild08", "x": 158, "y": 194, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 2"] },
+        { "npc": "Security Guard", "map": "yuno_fild08", "x": 158, "y": 194, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 31"] },
+        { "npc": "Security Guard", "map": "yuno_fild08", "x": 158, "y": 194, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 32"] },
+        // Window#kh
+        { "npc": "Window", "map": "yuno_fild08", "x": 69, "y": 185, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 28"] },
+        { "npc": "Window", "map": "yuno_fild08", "x": 69, "y": 185, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 29"] },
+        { "npc": "Window", "map": "yuno_fild08", "x": 69, "y": 185, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 30"] },
+        { "npc": "Window", "map": "yuno_fild08", "x": 69, "y": 185, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 45"] },
+        // Grave#kh
+        { "npc": "Grave", "map": "yuno_fild08", "x": 71, "y": 170, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 35"] },
+        { "npc": "Grave", "map": "yuno_fild08", "x": 71, "y": 170, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 36"] },
+        { "npc": "Grave", "map": "yuno_fild08", "x": 71, "y": 170, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 38"] },
+        { "npc": "Grave", "map": "yuno_fild08", "x": 71, "y": 170, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 105"] },
+        { "npc": "Grave", "map": "yuno_fild08", "x": 71, "y": 170, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 106"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-kh_school",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:851-931", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:932-1478", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:1545-1723", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:1724-1833", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:3355-3433", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:3444-3619"],
+      "start": [],
+      "steps": [
+        // Lady#kh
+        { "npc": "Lady", "map": "kh_school", "x": 176, "y": 60, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 1"] },
+        { "npc": "Lady", "map": "kh_school", "x": 176, "y": 60, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 2"] },
+        { "npc": "Lady", "map": "kh_school", "x": 176, "y": 60, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 4"] },
+        // Cute Student#kh
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 3"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 4"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 6"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 8"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 10"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 12"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 14"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 19"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 20"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 22"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 24"] },
+        { "npc": "Cute Student", "map": "kh_school", "x": 179, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 26"] },
+        // Elly
+        { "npc": "Elly", "map": "kh_school", "x": 178, "y": 180, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 29"] },
+        { "npc": "Elly", "map": "kh_school", "x": 178, "y": 180, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 31"] },
+        { "npc": "Elly", "map": "kh_school", "x": 178, "y": 180, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 32"] },
+        { "npc": "Elly", "map": "kh_school", "x": 178, "y": 180, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 34"] },
+        { "npc": "Elly", "map": "kh_school", "x": 178, "y": 180, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 36"] },
+        // Cookie Basket#kh
+        { "npc": "Cookie Basket", "map": "kh_school", "x": 175, "y": 176, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 29"] },
+        { "npc": "Cookie Basket", "map": "kh_school", "x": 175, "y": 176, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 30"] },
+        { "npc": "Cookie Basket", "map": "kh_school", "x": 175, "y": 176, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 107"] },
+        { "npc": "Cookie Basket", "map": "kh_school", "x": 175, "y": 176, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 108"] },
+        // Beautiful Lady#kh1::BeatifulLadyKHQ1
+        { "npc": "Beautiful Lady", "map": "kh_school", "x": 119, "y": 149, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 39"] },
+        { "npc": "Beautiful Lady", "map": "kh_school", "x": 119, "y": 149, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 40"] },
+        // Beautiful Lady#kh6
+        { "npc": "Beautiful Lady", "map": "kh_school", "x": 122, "y": 186, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 37"] },
+        { "npc": "Beautiful Lady", "map": "kh_school", "x": 122, "y": 186, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 38"] },
+        { "npc": "Beautiful Lady", "map": "kh_school", "x": 122, "y": 186, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 40"] },
+        { "npc": "Beautiful Lady", "map": "kh_school", "x": 122, "y": 186, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 42"] },
+        { "npc": "Beautiful Lady", "map": "kh_school", "x": 122, "y": 186, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 44"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-yuno_fild02",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:1968-2018", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2019-2072", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2073-2105"],
+      "start": [],
+      "steps": [
+        // Cottage Keeper#kh
+        { "npc": "Cottage Keeper", "map": "yuno_fild02", "x": 93, "y": 210, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 11"] },
+        { "npc": "Cottage Keeper", "map": "yuno_fild02", "x": 93, "y": 210, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 12"] },
+        { "npc": "Cottage Keeper", "map": "yuno_fild02", "x": 93, "y": 210, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 13"] },
+        // Door#kh2
+        { "npc": "Door", "map": "yuno_fild02", "x": 75, "y": 218, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 15"] },
+        { "npc": "Door", "map": "yuno_fild02", "x": 75, "y": 218, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 16"] },
+        // Door#kh1
+        { "npc": "Door", "map": "yuno_fild02", "x": 109, "y": 218, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 16"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-kh_vila",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:2106-2130", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2131-2159", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2271-2384", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2385-2426", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2427-2480", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2481-2562", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2627-2670", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2671-2717", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:2863-3008", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:3009-3149", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:3164-3251"],
+      "start": [],
+      "steps": [
+        // Wall#kh
+        { "npc": "Wall", "map": "kh_vila", "x": 191, "y": 14, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 27"] },
+        { "npc": "Wall", "map": "kh_vila", "x": 191, "y": 14, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 28"] },
+        // Book#kh1::BookKHQ1
+        { "npc": "Book", "map": "kh_vila", "x": 184, "y": 20, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 26"] },
+        // Map#khp1
+        { "npc": "Map", "map": "kh_vila", "x": 44, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 29"] },
+        { "npc": "Map", "map": "kh_vila", "x": 44, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 30"] },
+        // Pot#khp1
+        { "npc": "Pot", "map": "kh_vila", "x": 33, "y": 184, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 30"] },
+        // Calabash#khp1
+        { "npc": "Calabash", "map": "kh_vila", "x": 14, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 37"] },
+        // Pool#khp1
+        { "npc": "Pool", "map": "kh_vila", "x": 39, "y": 41, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 29"] },
+        { "npc": "Pool", "map": "kh_vila", "x": 39, "y": 41, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 30"] },
+        // Drawer#khp1
+        { "npc": "Drawer", "map": "kh_vila", "x": 115, "y": 186, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 36"] },
+        // Box#khp2
+        { "npc": "Box", "map": "kh_vila", "x": 107, "y": 126, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 37"] },
+        // Medicine Chest#khp1
+        { "npc": "Medicine Chest", "map": "kh_vila", "x": 123, "y": 170, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 29"] },
+        { "npc": "Medicine Chest", "map": "kh_vila", "x": 123, "y": 170, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 30"] },
+        // Sword Hilt#kh
+        { "npc": "Sword Hilt", "map": "kh_vila", "x": 136, "y": 68, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 29"] },
+        { "npc": "Sword Hilt", "map": "kh_vila", "x": 136, "y": 68, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 30"] },
+        // Test Tube::TestTubeKHQ2
+        { "npc": "Test Tube", "map": "kh_vila", "x": 185, "y": 68, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 28"] },
+        { "npc": "Test Tube", "map": "kh_vila", "x": 185, "y": 68, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 29"] },
+        { "npc": "Test Tube", "map": "kh_vila", "x": 185, "y": 68, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 30"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-kh_dun01",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:3252-3313", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:3314-3341", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:3633-3663"],
+      "start": [],
+      "steps": [
+        // Heavy Door#kh1::HeavyDoorKHQ1
+        { "npc": "Heavy Door", "map": "kh_dun01", "x": 235, "y": 48, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 37"] },
+        { "npc": "Heavy Door", "map": "kh_dun01", "x": 235, "y": 48, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 38"] },
+        { "npc": "Heavy Door", "map": "kh_dun01", "x": 235, "y": 48, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 45"] },
+        // Heavy Door::HeavyDoorKHQ2
+        { "npc": "Heavy Door", "map": "kh_dun01", "x": 76, "y": 233, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 38"] },
+        { "npc": "Heavy Door", "map": "kh_dun01", "x": 76, "y": 233, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 45"] },
+        // Mechanical Device#kh::KHKeyardReader
+        { "npc": "Mechanical Device", "map": "kh_dun01", "x": 166, "y": 223, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 38"] },
+        { "npc": "Mechanical Device", "map": "kh_dun01", "x": 166, "y": 223, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 40"] },
+        { "npc": "Mechanical Device", "map": "kh_dun01", "x": 166, "y": 223, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 44"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-kh_mansion",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:3811-3912", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:3913-4684", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:4685-4851", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:4870-5154"],
+      "start": [],
+      "steps": [
+        // Steward#kh
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 45"] },
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 46"] },
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 49"] },
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 50"] },
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 52"] },
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 54"] },
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 63"] },
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 64"] },
+        { "npc": "Steward", "map": "kh_mansion", "x": 78, "y": 55, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 70"] },
+        // Kiel Hyre#kh
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 45"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 46"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 48"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 50"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 63"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 64"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 68"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 70"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 74"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 104"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 106"] },
+        { "npc": "Kiel Hyre", "map": "kh_mansion", "x": 22, "y": 28, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 108"] },
+        // Allysia
+        { "npc": "Allysia", "map": "kh_mansion", "x": 18, "y": 30, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 45"] },
+        { "npc": "Allysia", "map": "kh_mansion", "x": 18, "y": 30, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 69"] },
+        // Mysterious Woman#kh
+        { "npc": "Mysterious Woman", "map": "kh_mansion", "x": 25, "y": 79, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 50"] },
+        { "npc": "Mysterious Woman", "map": "kh_mansion", "x": 25, "y": 79, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 52"] },
+        { "npc": "Mysterious Woman", "map": "kh_mansion", "x": 25, "y": 79, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 54"] },
+        { "npc": "Mysterious Woman", "map": "kh_mansion", "x": 25, "y": 79, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 64"] },
+        { "npc": "Mysterious Woman", "map": "kh_mansion", "x": 25, "y": 79, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 68"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-kh_rossi",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:5460-5502", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:5503-5575", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:5576-5640", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:5641-5684", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:5685-5723"],
+      "start": [],
+      "steps": [
+        // Table#khr2
+        { "npc": "Table", "map": "kh_rossi", "x": 23, "y": 23, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 57"] },
+        { "npc": "Table", "map": "kh_rossi", "x": 23, "y": 23, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 59"] },
+        // Shelf#khr
+        { "npc": "Shelf", "map": "kh_rossi", "x": 92, "y": 40, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 57"] },
+        { "npc": "Shelf", "map": "kh_rossi", "x": 92, "y": 40, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 59"] },
+        // Desk#khr3
+        { "npc": "Desk", "map": "kh_rossi", "x": 144, "y": 286, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 57"] },
+        { "npc": "Desk", "map": "kh_rossi", "x": 144, "y": 286, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 59"] },
+        // Bookshelf#khr
+        { "npc": "Bookshelf", "map": "kh_rossi", "x": 148, "y": 288, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 57"] },
+        { "npc": "Bookshelf", "map": "kh_rossi", "x": 148, "y": 288, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 59"] },
+        // Bed#khr
+        { "npc": "Bed", "map": "kh_rossi", "x": 154, "y": 286, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 57"] },
+        { "npc": "Bed", "map": "kh_rossi", "x": 154, "y": 286, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 59"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-yuno_fild12",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:5724-5831"],
+      "start": [],
+      "steps": [
+        // Old Fisherman
+        { "npc": "Old Fisherman", "map": "yuno_fild12", "x": 232, "y": 222, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 59"] },
+        { "npc": "Old Fisherman", "map": "yuno_fild12", "x": 232, "y": 222, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 60"] },
+        { "npc": "Old Fisherman", "map": "yuno_fild12", "x": 232, "y": 222, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 62"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-yuno_fild09",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:5832-5886"],
+      "start": [],
+      "steps": [
+        // Wooden Board#kh
+        { "npc": "Wooden Board", "map": "yuno_fild09", "x": 158, "y": 217, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 61"] },
+        { "npc": "Wooden Board", "map": "yuno_fild09", "x": 158, "y": 217, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 62"] },
+        { "npc": "Wooden Board", "map": "yuno_fild09", "x": 158, "y": 217, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 64"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-kh_kiehl01",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:5887-5920", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:5921-5973", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:5974-6033", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:6128-6157", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:6191-6220", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:6254-6281", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:6324-6465", "upstream/rathena/npc/quests/kiel_hyre_quest.txt:6466-6495"],
+      "start": [],
+      "steps": [
+        // Receiver#kh
+        { "npc": "Receiver", "map": "kh_kiehl01", "x": 17, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 74"] },
+        // Flower Vase#kh1
+        { "npc": "Flower Vase", "map": "kh_kiehl01", "x": 13, "y": 40, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 73"] },
+        { "npc": "Flower Vase", "map": "kh_kiehl01", "x": 13, "y": 40, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 74"] },
+        // Box#kh1
+        { "npc": "Box", "map": "kh_kiehl01", "x": 19, "y": 25, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 73"] },
+        { "npc": "Box", "map": "kh_kiehl01", "x": 19, "y": 25, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 74"] },
+        // Big_Door_2_Warp
+        { "npc": "Big_Door_2_Warp", "map": "kh_kiehl01", "x": 173, "y": 39, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 48"] },
+        // Big_Door_3_Warp
+        { "npc": "Big_Door_3_Warp", "map": "kh_kiehl01", "x": 78, "y": 107, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 49"] },
+        // Big_Door_4_Warp
+        { "npc": "Big_Door_4_Warp", "map": "kh_kiehl01", "x": 41, "y": 178, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 50"] },
+        // Big Door#BigDoorKHQ5
+        { "npc": "Big Door", "map": "kh_kiehl01", "x": 166, "y": 187, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 74"] },
+        { "npc": "Big Door", "map": "kh_kiehl01", "x": 166, "y": 187, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 85"] },
+        { "npc": "Big Door", "map": "kh_kiehl01", "x": 166, "y": 187, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 91"] },
+        { "npc": "Big Door", "map": "kh_kiehl01", "x": 166, "y": 187, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 92"] },
+        { "npc": "Big Door", "map": "kh_kiehl01", "x": 166, "y": 187, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 93"] },
+        { "npc": "Big Door", "map": "kh_kiehl01", "x": 166, "y": 187, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 94"] },
+        { "npc": "Big Door", "map": "kh_kiehl01", "x": 166, "y": 187, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 104"] },
+        { "npc": "Big Door", "map": "kh_kiehl01", "x": 166, "y": 187, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 106"] },
+        // Big_Door_5_Warp
+        { "npc": "Big_Door_5_Warp", "map": "kh_kiehl01", "x": 166, "y": 186, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 46"] }
+      ]
+    },
+    {
+      "name": "sweep-KielHyreQuest-kh_kiehl02",
+      "sources": ["upstream/rathena/npc/quests/kiel_hyre_quest.txt:6536-7037"],
+      "start": [],
+      "steps": [
+        // Kiehl#Original
+        { "npc": "Kiehl", "map": "kh_kiehl02", "x": 50, "y": 52, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 93"] },
+        { "npc": "Kiehl", "map": "kh_kiehl02", "x": 50, "y": 52, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 94"] },
+        { "npc": "Kiehl", "map": "kh_kiehl02", "x": 50, "y": 52, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 100"] },
+        { "npc": "Kiehl", "map": "kh_kiehl02", "x": 50, "y": 52, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 104"] },
+        { "npc": "Kiehl", "map": "kh_kiehl02", "x": 50, "y": 52, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set KielHyreQuest 106"] }
+      ]
+    },
+    // ---- Stretch: EP13.1 "Onward to the New World" (ep13_ryu, quests_13_1.txt:34-1966) -------------------------
+    // The recruiting staff in prontera and geffen share the function Promotional_Staff (quests_13_1.txt:36-84):
+    // "Yes." and "No, thanks.". The rest is a state sweep like the ones above.
+    {
+      "name": "ep13-promotional-staff",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:34-90", "upstream/rathena/npc/quests/quests_13_1.txt:457-705",
+                  "https://forum.gamer.com.tw/C.php?bsn=4212&snA=439612"],
+      "start": [],
+      "steps": [
+        { "npc": "Promotional Staff", "map": "prontera", "x": 163, "y": 53, "answers": [1] },
+        { "npc": "Promotional Staff", "map": "prontera", "x": 163, "y": 53, "answers": [2] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-prontera",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:86-356"],
+      "start": [],
+      "steps": [
+        // Promotional Staff#prt
+        { "npc": "Promotional Staff", "map": "prontera", "x": 163, "y": 53, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 1"] },
+        { "npc": "Promotional Staff", "map": "prontera", "x": 163, "y": 53, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 8"] },
+        { "npc": "Promotional Staff", "map": "prontera", "x": 163, "y": 53, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 9"] },
+        { "npc": "Promotional Staff", "map": "prontera", "x": 163, "y": 53, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 12"] },
+        { "npc": "Promotional Staff", "map": "prontera", "x": 163, "y": 53, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 13"] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-aldebaran",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:357-456"],
+      "start": [],
+      "steps": [
+        // Promotional Staff#alde
+        { "npc": "Promotional Staff", "map": "aldebaran", "x": 127, "y": 138, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 1"] },
+        { "npc": "Promotional Staff", "map": "aldebaran", "x": 127, "y": 138, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 2"] },
+        { "npc": "Promotional Staff", "map": "aldebaran", "x": 127, "y": 138, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 3"] },
+        { "npc": "Promotional Staff", "map": "aldebaran", "x": 127, "y": 138, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 4"] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-geffen",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:457-705"],
+      "start": [],
+      "steps": [
+        // Promotional Staff#gef
+        { "npc": "Promotional Staff", "map": "geffen", "x": 90, "y": 67, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 3"] },
+        { "npc": "Promotional Staff", "map": "geffen", "x": 90, "y": 67, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 4"] },
+        { "npc": "Promotional Staff", "map": "geffen", "x": 90, "y": 67, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 5"] },
+        { "npc": "Promotional Staff", "map": "geffen", "x": 90, "y": 67, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 6"] },
+        { "npc": "Promotional Staff", "map": "geffen", "x": 90, "y": 67, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 7"] },
+        { "npc": "Promotional Staff", "map": "geffen", "x": 90, "y": 67, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 8"] },
+        { "npc": "Promotional Staff", "map": "geffen", "x": 90, "y": 67, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 9"] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-lighthalzen",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:706-722"],
+      "start": [],
+      "steps": [
+        // Guide#ep13_1
+        { "npc": "Guide", "map": "lighthalzen", "x": 220, "y": 292, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 9"] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-lhz_in01",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:723-793", "upstream/rathena/npc/quests/quests_13_1.txt:794-1134", "upstream/rathena/npc/quests/quests_13_1.txt:1163-1212", "upstream/rathena/npc/quests/quests_13_1.txt:1213-1223", "upstream/rathena/npc/quests/quests_13_1.txt:1224-1240", "upstream/rathena/npc/quests/quests_13_1.txt:1241-1257", "upstream/rathena/npc/quests/quests_13_1.txt:1258-1277", "upstream/rathena/npc/quests/quests_13_1.txt:1278-1294", "upstream/rathena/npc/quests/quests_13_1.txt:1295-1310", "upstream/rathena/npc/quests/quests_13_1.txt:1311-1321", "upstream/rathena/npc/quests/quests_13_1.txt:1322-1337", "upstream/rathena/npc/quests/quests_13_1.txt:1378-1486", "upstream/rathena/npc/quests/quests_13_1.txt:1487-1594"],
+      "start": [],
+      "steps": [
+        // Munkenro#1
+        { "npc": "Munkenro", "map": "lhz_in01", "x": 136, "y": 260, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 14"] },
+        { "npc": "Munkenro", "map": "lhz_in01", "x": 136, "y": 260, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 15"] },
+        { "npc": "Munkenro", "map": "lhz_in01", "x": 136, "y": 260, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 16"] },
+        { "npc": "Munkenro", "map": "lhz_in01", "x": 136, "y": 260, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 17"] },
+        { "npc": "Munkenro", "map": "lhz_in01", "x": 136, "y": 260, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 18"] },
+        { "npc": "Munkenro", "map": "lhz_in01", "x": 136, "y": 260, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 19"] },
+        { "npc": "Munkenro", "map": "lhz_in01", "x": 136, "y": 260, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Sikaiz#1
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 9"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 10"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 11"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 12"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 13"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 14"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 15"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 16"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 17"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 18"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 19"] },
+        { "npc": "Sikaiz", "map": "lhz_in01", "x": 132, "y": 259, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Guard#ep13_1-9
+        { "npc": "Guard", "map": "lhz_in01", "x": 130, "y": 232, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 9"] },
+        { "npc": "Guard", "map": "lhz_in01", "x": 130, "y": 232, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Member of Alliance#1
+        { "npc": "Member of Alliance", "map": "lhz_in01", "x": 128, "y": 249, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Member of Alliance#2
+        { "npc": "Member of Alliance", "map": "lhz_in01", "x": 136, "y": 245, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Member of Alliance#3
+        { "npc": "Member of Alliance", "map": "lhz_in01", "x": 140, "y": 245, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Member of Alliance#4
+        { "npc": "Member of Alliance", "map": "lhz_in01", "x": 136, "y": 249, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Member of Alliance#5
+        { "npc": "Member of Alliance", "map": "lhz_in01", "x": 124, "y": 245, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Member of Alliance#6
+        { "npc": "Member of Alliance", "map": "lhz_in01", "x": 136, "y": 241, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Member of Alliance#7
+        { "npc": "Member of Alliance", "map": "lhz_in01", "x": 126, "y": 249, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Member of Alliance#8
+        { "npc": "Member of Alliance", "map": "lhz_in01", "x": 122, "y": 245, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Officer A
+        { "npc": "Officer A", "map": "lhz_in01", "x": 32, "y": 22, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 18"] },
+        { "npc": "Officer A", "map": "lhz_in01", "x": 32, "y": 22, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 19"] },
+        { "npc": "Officer A", "map": "lhz_in01", "x": 32, "y": 22, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        // Officer B
+        { "npc": "Officer B", "map": "lhz_in01", "x": 30, "y": 24, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 18"] },
+        { "npc": "Officer B", "map": "lhz_in01", "x": 30, "y": 24, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 19"] },
+        { "npc": "Officer B", "map": "lhz_in01", "x": 30, "y": 24, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-ra_temple",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:1338-1377"],
+      "start": [],
+      "steps": [
+        // Alliance Manager#ra
+        { "npc": "Alliance Manager", "map": "ra_temple", "x": 119, "y": 113, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 15"] },
+        { "npc": "Alliance Manager", "map": "ra_temple", "x": 119, "y": 113, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 16"] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-moc_fild20",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:1595-1625"],
+      "start": [],
+      "steps": [
+        // Rift Guard#1
+        { "npc": "Rift Guard", "map": "moc_fild20", "x": 349, "y": 179, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-moc_fild22b",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:1664-1801"],
+      "start": [],
+      "steps": [
+        // Munkenro#2
+        { "npc": "Munkenro", "map": "moc_fild22b", "x": 230, "y": 197, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 20"] },
+        { "npc": "Munkenro", "map": "moc_fild22b", "x": 230, "y": 197, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 21"] },
+        { "npc": "Munkenro", "map": "moc_fild22b", "x": 230, "y": 197, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 22"] },
+        { "npc": "Munkenro", "map": "moc_fild22b", "x": 230, "y": 197, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 100"] }
+      ]
+    },
+    {
+      "name": "ep13-sweep-moc_ruins",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:1867-1927"],
+      "start": [],
+      "steps": [
+        // Time-Space Gap Guard
+        { "npc": "Time-Space Gap Guard", "map": "moc_ruins", "x": 137, "y": 89, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 100"] }
+      ]
+    }
+  ]
+}

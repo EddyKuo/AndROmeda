@@ -1,0 +1,18 @@
+//! command: cutin, emotion, npctalk
+//! forms: cutin at the right and cleared with 255; emotion from the NPC and on the player (target GID); npctalk to the area and to the player (bc_self)
+//! npc: c_show
+//! choices: 
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena). Ends with close (or close2 and end) so the dialog is closed with its own button.
+prontera,156,199,4	script	c_show	86,{
+	mes "[c_show]";
+	cutin "kafra_01", 2;
+	emotion ET_SMILE;
+	emotion ET_THINK, getcharid(3);
+	npctalk "c_show area";
+	npctalk "c_show self", "", bc_self;
+	next;
+	cutin "", 255;
+	mes "done";
+	close;
+}

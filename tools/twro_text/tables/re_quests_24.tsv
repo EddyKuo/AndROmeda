@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_dicastes.txt
+say	[Average Galten]\n�����? �� ����...\n���� �� ?\n���..?	[一般的高爾頓]\n�����? �� ����...\n���� �� ?\n���..?
+say	[Entrance Manager]\nAre you visiting the capital city, El Dicastes?	[入口管理員]\n您是要去首都艾爾迪卡斯特嗎？
+say	[Entrance Manager]\nThen use the tunnel next time.	[入口管理員]\n那下次請走隧道吧。
+say	[Entrance Manager]\nBe careful.	[入口管理員]\n請小心。
+say	[Entrance Manager]\nSorry.\nI cannot let you pass because you are not a Sapha.	[入口管理員]\n抱歉。\n您不是邪派，我不能讓您通過。
+say	[Curious Sapha]\n����� �� ��?	[不安分的邪派]\n����� �� ��?
+say	- Cannot understand a word. -	－一個字也聽不懂。－
+say	[Curious Sapha]\nHello?	[不安分的邪派]\n你好？
+menu	Buy research items.	購買研究用品。
+menu	I want to help your research.	我想幫忙你的研究。
+say	[Curious Sapha]\nDo you see that dirty vigilante over there?	[不安分的邪派]\n你有看到那邊那個狼狽的巡守隊員嗎？
+say	[Curious Sapha]\nHe was attacked by Scarabas after falling into Scaraba Hall.\nAnd he was the only one attacked even with others around him.	[不安分的邪派]\n他掉進甲蟲洞窟後被甲蟲攻擊了。\n而且周圍明明還有其他人，卻只有他被攻擊。
+say	[Curious Sapha]\nI think he slipped and fell on some secretion of the Queen Scaraba. I thought it was an accident was looking into it.	[不安分的邪派]\n我想他是滑倒，沾到了女王甲蟲的分泌物。原本以為只是意外，就調查了一下。
+say	[Curious Sapha]\nIf the research results are correct, the Scarabas are very sensitive to the smell.\nOr else say they go crazy over it. Almost as if they were losing it...	[不安分的邪派]\n如果研究結果正確，甲蟲對這種氣味非常敏感。\n或者該說，牠們聞到就會發狂，簡直像失去理智一樣……
+say	[Curious Sapha]\nI came to research the relationship between the Queen secretion component and the Scarabas.\nSo I created this into a perfume to carry it easily.	[不安分的邪派]\n我來這裡是為了研究女王分泌物的成分和甲蟲之間的關係。\n所以把它做成香水，方便攜帶。
+say	[Curious Sapha]\nI might be able to use this perfume's reaction to Scarabas and make progress in research.	[不安分的邪派]\n說不定能利用甲蟲對這種香水的反應，讓研究有所進展。
+say	[Curious Sapha]\nYou don't seem to have enough space.	[不安分的邪派]\n你的背包好像沒有空位了。
+say	[Curious Sapha]\nYour bags already seem too heavy.	[不安分的邪派]\n你的背包好像已經太重了。
+say	[Curious Sapha]\nYou want to buy the Scaraba Perfume? A gift for home?\nWell, it has become a rare perfume.	[不安分的邪派]\n你要買甲蟲香水？當作伴手禮嗎？\n嗯，這可是已經變得很稀有的香水呢。
+say	[Curious Sapha]\nI'll give you a deal and sell it by 500 Zeny each. But, try not to carry it with you into Scaraba Hall.\nHow many do you want? You can buy up to 100.	[不安分的邪派]\n算你便宜一點，一瓶 500 Zeny。不過盡量別把它帶進甲蟲洞窟。\n你要買幾瓶？最多可以買 100 瓶。
+say	[Curious Sapha]\nYou changed your mind?	[不安分的邪派]\n你改變主意了嗎？
+say	[Curious Sapha]\nYou don't have enough money.	[不安分的邪派]\n你的錢不夠。
+say	[Curious Sapha]\nWill you buy {*}?	[不安分的邪派]\n要買 {*} 瓶嗎？
+say	[Curious Sapha]\nHere you go. Scaraba might flock around you so don't use it near Scaraba Hall.	[不安分的邪派]\n拿去吧。甲蟲可能會圍到你身邊，所以別在甲蟲洞窟附近使用。
+say	[Curious Sapha]\nHello? You must be a traveler. This place is dangerous so please find your way out of this tunnel.	[不安分的邪派]\n你好？你一定是旅行者吧。這裡很危險，請想辦法離開這條隧道。
+say	[Curious Sapha]\nDo you have any useful information?\nPlease let me know!	[不安分的邪派]\n你有什麼有用的情報嗎？\n請告訴我吧！
+say	[Curious Sapha]\nIt says ^0000FF{*}^000000.	[不安分的邪派]\n上面寫著 ^0000FF{*}^000000。
+say	[Curious Sapha]\nThat is great information!\nI must start on the research.	[不安分的邪派]\n這真是很棒的情報！\n我得馬上開始研究。
+say	[Curious Sapha]\nI already know about that information but I'm really grateful for you to come all the way here to tell me.	[不安分的邪派]\n這個情報我已經知道了，不過你特地跑來告訴我，我真的很感激。
+say	[Curious Sapha]\nHmm... do you think so?\nI have some doubts about your information. I'll think it over.	[不安分的邪派]\n嗯……你這麼認為嗎？\n我對你的情報有點懷疑。我再考慮看看。
+say	Setting you for dungeon entry.\nYou will be able to go through if the password is correct.	設定進入地城中。\n密碼正確就能通過。
+say	Setting Complete	設定完成
+say	Wrong Password	密碼錯誤
+say	[Vigilante]\n����� �� ������?\n������ �� ������ �� �С���...	[巡守隊員]\n����� �� ������?\n������ �� ������ �� �С���...
+say	The Vigilante says something and then shakes his head.\nLooks like a negative reaction from the looks of his firm pose holding his shield in front of him.	巡守隊員說了些什麼，接著搖了搖頭。\n看他把盾牌舉在身前、站得直挺挺的樣子，似乎是拒絕的意思。
+say	[Vigilante]\nManuk is just before us.\nAre you heading to Manuk?	[巡守隊員]\n前面就是魔怒克了。\n你要去魔怒克嗎？
+say	[Vigilante]\nI will send you to Manuk.	[巡守隊員]\n我送你去魔怒克。
+say	[Vigilante]\nGood luck.	[巡守隊員]\n祝你好運。
+say	[Vigilante]\n����� �� ������?\n������ �� ������ �� �С���...\n����� �� ����� ��..! 	[巡守隊員]\n����� �� ������?\n������ �� ������ �� �С���...\n����� �� ����� ��..! 
+say	Cannot communicate with him.	無法和他溝通。
+say	The area below is restricted because it is dangerous.\nI cannot let you pass because you are here as guests.\nPlease follow the tunnel to get to the capital city.	下面的區域很危險，禁止進入。\n你們是客人，我不能讓你們通過。\n請沿著隧道前往首都。
+say	[Vigilante]\nDo you need something from the cave?	[巡守隊員]\n你在洞窟裡有什麼事嗎？
+say	[Vigilante]\nBe careful.	[巡守隊員]\n請小心。
+say	[Vigilante]\nPlease step aside because it is dangerous.\nYou won't know when those Scarabas will start rampaging..	[巡守隊員]\n這裡很危險，請站開一點。\n不知道那些甲蟲什麼時候會開始暴走……
+say	[Vigilante]\n����� �� �����󢤡��� �� ������ �� �С���.\n����� �� ����� ��..! 	[巡守隊員]\n����� �� �����󢤡��� �� ������ �� �С���.\n����� �� ����� ��..! 
+say	Cannot understand a word.	一個字也聽不懂。
+say	[Vigilante]\nHey! This is no place for a rookie like you.\nThose Scaraba can snatch you away!	[巡守隊員]\n喂！這裡不是你這種菜鳥該來的地方。\n小心被那些甲蟲抓走！
+say	[Vigilante]\nEwww, what's this smell?\nBe careful. The smell from the Scaraba Secretion was picked up by other Scarabas.	[巡守隊員]\n噁，這是什麼味道？\n小心點，甲蟲分泌物的氣味已經被其他甲蟲聞到了。
+menu	Enter after spraying perfume.	噴上香水後進入。
+menu	Do not enter because it's dangerous.	太危險了，不進去。
+say	- Your Scaraba Perfume disappeared. -	－你的甲蟲香水不見了。－
+say	[Vigilante]\nOkay. Then good luck to you. Be careful.	[巡守隊員]\n好吧，那祝你好運。小心點。
+say	[Vigilante]\nPlease step aside because it is dangerous.\nYou won't know when those Scarabas will start to rampage.	[巡守隊員]\n這裡很危險，請站開一點。\n不知道那些甲蟲什麼時候會開始暴走。
+say	[Vigilante]\nPhew, what happened?! Why are they all over me?	[巡守隊員]\n呼，這是怎麼回事？！牠們怎麼全都衝著我來？
+say	[Vigilante]\nI already had bad luck in falling into Scaraba Hall and being drenched with this awful ^FF0000stench^000000 my head is starting to ache!	[巡守隊員]\n我已經夠倒楣了，掉進甲蟲洞窟，還被淋了一身這種噁心的^FF0000臭味^000000，頭都開始痛了！
+say	- The vigilante complained while brushing off the traces of the Scarabas.	－巡守隊員一邊拍掉身上甲蟲留下的痕跡，一邊抱怨。
+say	[Low Voice]\nHey.\nAre you the human that met the newly appointed minister of Dicastes?\nWhat does he look like?	[低沉的聲音]\n喂。\n你就是見過迪卡斯特新任大臣的那個人類吧？\n他長什麼樣子？
+say	You feel yourself pressured by this\nsuspicious guy and starts to talk about Ahat voluntarily.	你感受到這個可疑傢伙的壓迫感，\n不由自主地說起了阿哈特的事。
+say	[Black Clothed Guy]\n...Really?\nYou've found it at last.	[一身黑衣的男子]\n……真的嗎？\n終於找到了。
+say	The guy in all black disappeared suddenly.\nWho was that?	一身黑衣的男子突然消失了。\n那是誰啊？
+say	[Suspicious Guy]\n.....	[可疑的男子]\n……
+say	[Capital City Guard]\n����� �� ������?\n����� �� ����� ��..!	[首都警備兵]\n����� �� ������?\n����� �� ����� ��..!
+say	- Cannot communicate with him. -	－無法和他溝通。－
+say	[Capital City Guard]\nAccess to the city is restricted from other races without permits.\nPlease go back.	[首都警備兵]\n沒有許可證的其他種族禁止進入首都。\n請回去吧。
+say	[Capital City Guard]\nHmmm? You are human.\nIf you went through that tunnel, you are here by Ravail's invitation?	[首都警備兵]\n嗯？你是人類。\n你是穿過那條隧道過來的，是受拉貝爾邀請來的嗎？
+say	[Capital City Guard]\nNo wonder Vyhannus approved you.\nUnderstood.\nI approve your entrance and will guide you on what you should first do in El Dicastes.	[首都警備兵]\n難怪皮夏努斯會批准你。\n明白了。\n我批准你進入，並告訴你在艾爾迪卡斯特首先該做什麼。
+say	[Capital City Guard]\nFirst enter the fortress,\nand register yourself at Dicastes Diel located at the highest location in the north.\nYou must first register to b able to move freely.	[首都警備兵]\n請先進入要塞，\n到位於北邊最高處的迪卡斯特狄奧登記。\n必須先登記才能自由行動。
+say	[Capital City Guard]\nYou'll see Diel if you follow here towards the north.\nYou won't get lost.\nYou need to find the register window at the Diel public service center.	[首都警備兵]\n從這裡往北走就會看到狄奧，\n不會迷路的。\n你要在狄奧行政中心找到登記窗口。
+say	[Capital City Guard]\nAre you returning to El Dicastes?	[首都警備兵]\n你要回艾爾迪卡斯特嗎？
+menu	Yes. Going to the castle.	是的，我要去城堡。
+say	[Capital City Guard]\nGood luck.	[首都警備兵]\n祝你好運。
+say	[Capital City Guard]\nUnknown situation occurred. Case {*}\nPlease inquiry with a GM.	[首都警備兵]\n發生了未知的狀況。代碼 {*}\n請洽詢 GM。
+say	This is the item storage.\nThere is some writing on the paper.	這是物品保管箱。\n紙上寫著一些字。
+say	+ Shay's precious safe +\nFor those you want to use this safe!\n1. Is my cooking delicious?\n2. You have enough basic skills, right?\n3. It will be ^0000FF500 Zeny^000000, please!	＋夏伊的寶貝保險箱＋\n給想使用這個保險箱的人！\n1. 我做的菜好吃嗎？\n2. 你的基本技能夠用了吧？\n3. 使用一次^0000FF500 Zeny^000000，麻煩了！
+say	You'll have to put in some coins to use it.\nInsert Coins: Will you\nput in 500 Zeny?	要投幣才能使用。\n投入硬幣：\n要投入 500 Zeny 嗎？
+menu	Use safe	使用保險箱
+say	[{*}]\nI will use it later.	[{*}]\n之後再用吧。
+say	Not enough Zeny.	Zeny 不足。
+say	[Reset]\nResets all quest windows including daily and map quests for 13.3.	[重置]\n重置 13.3 版的所有任務視窗，包括每日任務與地圖任務。
+say	It looks like you are short on the amount.	看來你的金額不夠。
+say	You have too many kinds of items. Let's try again after you reduce the number of items.	你身上的物品種類太多了。請減少物品種類後再試一次。
+say	Cannot proceed because the weight of your items is too heavy. Let's try again after you get rid of some weight.	你身上的物品太重，無法繼續。請減輕一些重量後再試一次。
+say	������\n������ �� ����� �� �𢲢�	������\n������ �� ����� �� �𢲢�
+say	I don't feel confident in talking since you wouldn't understand anything.	反正說了你也聽不懂，我不太想跟你說話。
+say	Sapha keeps a distance from you even when you try to talk. Looks like he called on Guard Galten. Time to go.	你想搭話，邪派卻一直跟你保持距離。看來他叫了警衛高爾頓過來。該走了。
+say	[Hunting Dept. 1 Manager]\nUmm...What are you up to? Anything to do with me?	[狩獵1課負責人]\n嗯……你想做什麼？跟我有關嗎？
+say	[Hunting Dept. 1 Manager]\nSo you didn't get\nany requests yet.\nLaponte will have piles\nof requests and might give\nyou one. Try meeting him.	[狩獵1課負責人]\n原來你還沒有接任何委託。\n拉朋特那裡有一大堆委託，\n說不定會給你一個。去找他看看吧。
+say	[Hunting Dept. 1 Manager]\nTime limit has expired for the existing request.	[狩獵1課負責人]\n現有委託的期限已經過了。
+say	[Hunting Dept. 1 Manager]\nIf any incomplete request is found, it will be consider that you failed it and the request will be deleted.	[狩獵1課負責人]\n只要發現有未完成的委託，就會視為委託失敗並刪除。
+say	[Hunting Dept. 1 Manager]\nYou can get a new request after the existing request record being removed, go to see Laponte.	[狩獵1課負責人]\n現有的委託紀錄刪除後就能接新的委託，去找拉馮泰吧。
+say	[Hunting Dept. 1 Manager]\nWelcome.\nHow can I help you?	[狩獵1課負責人]\n歡迎。\n有什麼需要幫忙的嗎？
+menu	I completed the request.	我完成委託了。
+say	[Hunting Dept. 1 Manager]\nAh...\nYou are done with the request?\nLet me check your records first.	[狩獵1課負責人]\n啊……\n委託完成了嗎？\n我先查一下你的紀錄。
+say	[Hunting Dept. 1 Manager]	[狩獵1課負責人]
+say	Um.....{*}\nYou will be in trouble if you lie about the request...	嗯……{*}\n要是謊報委託，你可是會惹上麻煩的……
+say	[Hunting Dept. 2 Manager]\nHa ha, you will need to train a little more to work with me.	[狩獵2課負責人]\n哈哈，想跟我共事，你還得再多練練。
+say	[Hunting Dept. 2 Manager]\nSo you didn't get\nany requests yet.\nKalipo will have piles\nof requests and might give\nyou one. Try to find him.	[狩獵2課負責人]\n原來你還沒有接任何委託。\n卡利佛那裡有一大堆委託，\n說不定會給你一個。去找他看看吧。
+say	[Hunting Dept. 2 Manager]\nKalipo seems to have another request for you.	[狩獵2課負責人]\n卡利佛好像又有委託要給你。
+say	[Hunting Dept. 2 Manager]\nI will erase any other records including previous requests from Kalipo that you haven't completed yet.	[狩獵2課負責人]\n我會刪除其他所有紀錄，包括你還沒完成的卡利佛委託。
+say	[Hunting Dept. 2 Manager]\nYour request history is cleared now. Please visit Kalipo.	[狩獵2課負責人]\n你的委託紀錄已經清除了。請去找卡利佛。
+say	[Hunting Dept. 2 Manager]\nWelcome.\nHow can I help you?	[狩獵2課負責人]\n歡迎。\n有什麼需要幫忙的嗎？
+say	[Hunting Dept. 2 Manager]\nAh...\nYou are done with the request?\nLet me check your records first.	[狩獵2課負責人]\n啊……\n委託完成了嗎？\n我先查一下你的紀錄。
+say	[Hunting Dept. 2 Manager]	[狩獵2課負責人]
+say	Umm..{*}\nPlease check your request history again. There is a discrepancy with our documents.	嗯……{*}\n請再確認一次你的委託紀錄。跟我們的文件對不上。
+say	[Supply Dept. 1 Manager]\nYou gotta be strong enough to deal with Supply Dept. 1.	[補給1課負責人]\n要跟補給1課打交道，你得夠強才行。
+say	[Supply Dept. 1 Manager]\nSo you didn't get\nany requests yet.\nPura will have piles\nof requests and might give\nyou one. Try meeting him.	[補給1課負責人]\n原來你還沒有接任何委託。\n弗拉那裡有一大堆委託，\n說不定會給你一個。去找他看看吧。
+say	[Supply Dept. 1 Manager]\nPura is looking for you.	[補給1課負責人]\n弗拉在找你。
+say	[Supply Dept. 1 Manager]\nI erased all records related with the previous request. Go to meet Pura.	[補給1課負責人]\n我已經刪除先前委託的所有相關紀錄。去找弗拉吧。
+say	[Supply Dept. 1 Manager]\nWelcome.\nHow can I help you?	[補給1課負責人]\n歡迎。\n有什麼需要幫忙的嗎？
+say	[Supply Dept. 1 Manager]\nAh...\nYou are done with the request?\nLet me check your records first.	[補給1課負責人]\n啊……\n委託完成了嗎？\n我先查一下你的紀錄。
+say	[Supply Dept. 1 Manager]	[補給1課負責人]
+say	Cannot find any record...\nNothing... There is nothing that I can say ^990000Request completed!^000000.	找不到任何紀錄……\n沒有……我沒辦法跟你說^990000委託完成！^000000。
+say	[Supply Dept. 2 Manager]\nNo way, You can't stand the job of Supply Dept. 2 with that weak body.	[補給2課負責人]\n不行不行，你這麼弱的身子撐不住補給2課的工作。
+say	[Supply Dept. 2 Manager]\nSo you didn't get\nany requests yet.\nTragis will have piles\nof requests and might give\nyou one. Try meeting him.	[補給2課負責人]\n原來你還沒有接任何委託。\n德拉契斯那裡有一大堆委託，\n說不定會給你一個。去找他看看吧。
+say	[Supply Dept. 2 Manager]\nI erased all records related with the previous request. Tragis is looking for you so hurry up to meet him.	[補給2課負責人]\n我已經刪除先前委託的所有相關紀錄。德拉契斯在找你，快去見他吧。
+say	[Supply Dept. 2 Manager]\nWelcome.\nHow can I help you?	[補給2課負責人]\n歡迎。\n有什麼需要幫忙的嗎？
+say	[Supply Dept. 2 Manager]\nAh...\nYou are done with the request?\nLet me check your records first.	[補給2課負責人]\n啊……\n委託完成了嗎？\n我先查一下你的紀錄。
+say	[Supply Dept. 2 Manager]	[補給2課負責人]
+say	I would like to complete a request for you but you have none going on now.	我是很想幫你完成委託，可是你現在根本沒有進行中的委託。
+say	[Transport Dept. 1 Manager]\nYou're not qualified. You won't last a day with your strength working here at Transport Dept. 1.	[運輸1課負責人]\n你不夠格。以你的體力，在運輸1課撐不過一天。
+say	[Transport Dept. 1 Manager]\nSo you didn't get\nany requests yet.\nCalyon will have piles\nof requests and might give\nyou one. Try meeting him.	[運輸1課負責人]\n原來你還沒有接任何委託。\n卡里溫那裡有一大堆委託，\n說不定會給你一個。去找他看看吧。
+say	[Transport Dept. 1 Manager]\nI erased all records related with the previous request. Calyon is looking for you so hurry up to meet him.	[運輸1課負責人]\n我已經刪除先前委託的所有相關紀錄。卡里溫在找你，快去見他吧。
+say	[Transport Dept. 1 Manager]\nWelcome.\nHow can I help you?	[運輸1課負責人]\n歡迎。\n有什麼需要幫忙的嗎？
+say	[Transport Dept. 1 Manager]\nAh...\nYou are done with the request?\nLet me check your records first.	[運輸1課負責人]\n啊……\n委託完成了嗎？\n我先查一下你的紀錄。
+say	[Transport Dept. 1 Manager]	[運輸1課負責人]
+say	Um...... What do you want me to do?	嗯……你要我做什麼？
+say	[Transport Dept. 1 Manager]\n....	[運輸1課負責人]\n……
+say	[Transport Dept. 1 Manager]\nYou've got nothing that I can handle...	[運輸1課負責人]\n你身上沒有我能處理的東西……
+say	[Transport Dept. 2 Manager]\nYou're not qualified. You won't last a day with your strength working here at Transport Dept. 2.	[運輸2課負責人]\n你不夠格。以你的體力，在運輸2課撐不過一天。
+say	[Transport Dept. 2 Manager]\nSo you didn't get\nany requests yet.\nMoltuka will have piles\nof requests and might give\nyou one. Try meeting him.	[運輸2課負責人]\n原來你還沒有接任何委託。\n摩特卡那裡有一大堆委託，\n說不定會給你一個。去找他看看吧。
+say	[Transport Dept. 2 Manager]\nI erased all records related with the previous request. Moltuka is looking for you so hurry up to meet him.	[運輸2課負責人]\n我已經刪除先前委託的所有相關紀錄。摩特卡在找你，快去見他吧。
+say	[Transport Dept. 2 Manager]\nWelcome.\nHow can I help you?	[運輸2課負責人]\n歡迎。\n有什麼需要幫忙的嗎？
+say	[Transport Dept. 2 Manager]\nAh...\nYou are done with the request?\nLet me check your records first.	[運輸2課負責人]\n啊……\n委託完成了嗎？\n我先查一下你的紀錄。
+say	[Transport Dept. 2 Manager.]	[運輸2課負責人]
+say	This is the first time in my 200 years of working at this department that a person comes back to complete a request without starting any.	我在這個部門工作 200 年了，第一次遇到有人連委託都沒接就跑來說要完成委託。
+say	You have too many items in your inventory.	你的背包裡物品太多了。
+say	Your inventory is too heavy.	你的背包太重了。
+say	Sapha keeps a distance from you even when you try to talk. Looks like he called on Guard Galten. Time to go...	你想搭話，邪派卻一直跟你保持距離。看來他叫了警衛高爾頓過來。該走了……
+say	You won't need those documents even if you could read them. Looks like you haven't gotten enough training	就算你看得懂，也用不著這些文件。看來你的修練還不夠。
+say	[Papyrus]	[波必羅斯]
+say	Welcome, I am Papyrus, the manager of the Archive room here.	歡迎，我是這間資料室的管理員波必羅斯。
+say	The number of adventurers visiting the Archive room has increased	來資料室的冒險家越來越多了。
+say	This is the very place where Ancient Sapha forefathers created history	這裡正是古代邪派祖先們創造歷史的地方。
+say	The Archive room holds transcendent knowledge beyond that of Midgard and Asgard	資料室收藏著超越米德加爾特與阿斯嘉特的知識。
+say	[Papyrus]\nOh... You've brought back plenty of unknown relics	[波必羅斯]\n喔……你帶回了好多未知的遺物呢。
+say	[Papyrus]\nWe exchange 11 Sapha Certifications for 30 Unknown Relics. Do you want to exchange?	[波必羅斯]\n30 個未知遺物可以換 11 個邪派認證書。要交換嗎？
+menu	Next time	下次吧
+menu	Exchange now	現在交換
+say	[Papyrus]\nOk, have it your way. I'm here if you change your mind	[波必羅斯]\n好，就照你的意思。改變主意的話，我都在這裡。
+say	[Papyrus]\nOk here's your 11 Sapha Certifications.	[波必羅斯]\n好，這是你的 11 個邪派認證書。
+say	[Papyrus]\nWow~ \nYou've found an Unknown Relic.\nDo you want to exchange it with for 1 Sapha Certification?	[波必羅斯]\n哇～\n你找到未知遺物了。\n要換 1 個邪派功勳證嗎？
+say	[Papyrus]\nOk here's your 1 Sapha Certifications.	[波必羅斯]\n好，這是你的 1 個邪派認證書。
+say	[Papyrus]\nHow can I help you? 	[波必羅斯]\n有什麼需要幫忙的嗎？
+menu	How do I view documents?	要怎麼閱覽文件？
+menu	What is an Unknown Relic?	未知遺物是什麼？
+say	[Papyrus]\nThis is an important place where data of various relics collected, since our ancient forefathers, are kept.	[波必羅斯]\n這裡保存了從古代祖先以來蒐集的各種遺物資料，是很重要的地方。
+say	[Papyrus]\nYou can say it's something similar to the human's museum. Take your time to look through our ancient records.	[波必羅斯]\n可以說和人類的博物館差不多吧。慢慢看看我們的古代紀錄吧。
+say	[Papyrus]\nYou'll never know if you'll find something that catches your adventurous eye.	[波必羅斯]\n說不定會找到讓你這個冒險家眼睛一亮的東西喔。
+say	[Papyrus]\nSome documents are written in Ancient Sapha Language so humans have trouble viewing all of the documents.	[波必羅斯]\n有些文件是用古代邪派語寫的，人類很難全部看懂。
+say	[Papyrus]\nYou can find recent documents on the left where I am standing.\nYou can also take notes on documents you found interesting.	[波必羅斯]\n最近的文件在我站的位置左邊。\n你也可以把感興趣的文件抄寫下來。
+say	[Papyrus]\nI would appreciate it if you bring back any Unknown Relics you happen to find while exploring using your notes from here to me.	[波必羅斯]\n要是你用在這裡抄的筆記去探險時，剛好找到未知遺物，希望你能帶回來給我。
+say	[Papyrus]\nUnknown Relics are relics that have not yet been verified and they are valuable research material for us.	[波必羅斯]\n未知遺物是還沒經過鑑定的遺物，對我們來說是很珍貴的研究材料。
+say	[Papyrus]\nMany of us researchers are studying life and death, the birth and extinction of the universe through the ancient relics	[波必羅斯]\n我們有很多研究者，正透過古代遺物研究生與死，以及宇宙的誕生與毀滅。
+say	[Papyrus]\nIf you find and bring an unknown relic to me, in exchange I will give you ^9900991 Sapha Certification^000000s for every ^9900993 Unknown Relic^000000s you bring.	[波必羅斯]\n如果你找到未知遺物帶來給我，每帶來^9900993 個未知遺物^000000，我就給你^9900991 個邪派認證書^000000。
+say	[Papyrus]\nIf you bring ^99009930 relics^000000, I will exchange it for ^99009911 Sapha Certification^000000s.	[波必羅斯]\n如果你帶來^99009930 個遺物^000000，我就換給你^99009911 個邪派認證書^000000。
+say	You can't make sense of the writing.	你看不懂上面寫的字。
+say	This document archive doesn't look like it has any value to anyone with enough adventurer experience.	對冒險經驗豐富的人來說，這座文件庫似乎沒什麼價值。
+say	When you try to open and read a document, a Sapha manager motions to call Guard Galten. Let's get out of here quickly.	你一打開文件想看，邪派管理員就作勢要叫警衛高爾頓。快點離開這裡吧。
+say	Feeling a bit better	感覺好一點了。
+say	Ugh... feel dizzy from simply staring at the document. Will come back after cooling down	呃……光是盯著文件看就頭昏眼花。先冷靜一下再回來吧。
+say	No documents look out of the ordinary.	沒有什麼特別的文件。
+say	You suddenly feel nauseated. You feel like this won't go away any time soon. Finding the documents will have to wait.	你突然覺得一陣噁心，看來短時間內不會好轉。找文件的事只好先緩一緩。
+say	You've found a document you already have.	你找到一份已經有的文件。
+say	You've found a document about ^990099{*}^000000. Check for details in the ^800080Quest Window^000000.	你找到一份關於^990099{*}^000000的文件。詳細內容請查看^800080任務視窗^000000。
+say	You see some traces of digging.	你看到一些挖掘過的痕跡。
+say	You were able to find information on the {*}.	你找到了關於{*}的資料。
+say	In addition, you've obtained an unknown relic to report back to the Saphas.	另外，你還得到一個可以回報給邪派族的未知遺物。
+say	[Diel Guard]\n����� �� ������?\n������ �� ������ �� �С���...\n����� �� ����� ��..!	[狄奧保鏢]\n����� �� ������?\n������ �� ������ �� �С���...\n����� �� ����� ��..!
+say	[Diel Guard]\nYou cannot go further.\nThis is the highest minister's office.\nOnly those with permission are allowed in.\nPlease go back.	[狄奧保鏢]\n不能再往前了。\n這裡是最高大臣的辦公室。\n只有獲得許可的人才能進入。\n請回去吧。
+say	[Diel Guard]\nPlease stop.\nOnly those with permission are allowed to enter.	[狄奧保鏢]\n請止步。\n只有獲得許可的人才能進入。
+menu	I have permission.	我有許可。
+say	[Diel Guard]\nWait...\n{*}......ah... I see your name on the list.\nI'm sorry.\nPlease go through.	[狄奧保鏢]\n請稍等……\n{*}……啊……名單上有你的名字。\n失禮了。\n請通過。
+say	[Diel Guard]\nSigh...\nPlease understand.\nThere are many that try to meet the minister.\nThat is why security is heavy.	[狄奧保鏢]\n唉……\n請見諒。\n想見大臣的人很多，\n所以警備才這麼森嚴。
+say	[Diel Guard]\nAh, you are {*}..\nI received an order from Ahat to let you through anytime.\nPlease go up.	[狄奧保鏢]\n啊，你是{*}……\n阿哈特下令隨時都要讓你通過。\n請上去吧。
+menu	Administrative Office	行政辦公室
+say	[Diel Guard]\nPlease stop.\nYou cannot go further.	[狄奧保鏢]\n請止步。\n不能再往前了。
+say	[Diel Guard]\nAre you here to meet Ahat?\nYou are on the list.	[狄奧保鏢]\n你是來見阿哈特的嗎？\n名單上有你。
+say	[Diel Guard]\nYou just came back from Ahat's errand?\nHe is waiting inside.\nPlease go in.	[狄奧保鏢]\n你剛幫阿哈特辦完事回來嗎？\n他在裡面等你。\n請進。
+say	[Diel Guard]\nAre you here to meet Ahat?\nYou are on the list.\nPlease go in.	[狄奧保鏢]\n你是來見阿哈特的嗎？\n名單上有你。\n請進。
+say	[Diel Guard]\nYou need 1 exploit certification to meet Ahat.\nAt least this is a special treatment for you.	[狄奧保鏢]\n要見阿哈特需要 1 個功績認證書。\n這已經算是對你特別通融了。
+say	[Diel Guard]\nThis is a restricted area.\nYou need permission to go any further.	[狄奧保鏢]\n這裡是禁區。\n沒有許可不能再往前。
+say	As soon as you enter the room, someone\npushes down your head to force you to bow.	你一走進房間，就有人\n按下你的頭，逼你行禮。
+say	[Ringing Voice]\nThat is fine, Cheshire.\nAre you here to see me?	[響亮的聲音]\n沒關係，契休。\n你是來見我的嗎？
+say	[Ringing Voice]\nHold up your head and come closer.\nConversations are meant to have with eye contact.	[響亮的聲音]\n抬起頭，走近一點。\n說話就是要看著對方的眼睛。
+say	You hold up your head at the sound of Ahat's voice\nBut you see a human in high-ranking Sapha clothing in front of you.	聽到阿哈特的聲音，你抬起頭來，\n卻看到眼前站著一個穿著高階邪派服裝的人類。
+say	- You can too many items to proceed with the quest. -	－你身上的物品太多，無法繼續任務。－
+say	[Cheshire]\n........\n........Humph.	[契休]\n……\n……哼。
+say	- Cheshire stands quietly next to Ahat with his head and face covered with a bandana.\nYou see a tail behind Cheshire's hip for a split second. -	－契休用頭巾包住頭和臉，靜靜站在阿哈特身旁。\n一瞬間，你看到契休的屁股後面露出一條尾巴。－
+say	[Cheshire]\nWhat are you looking at?!\nWhat tail are you talking about.	[契休]\n你在看什麼？！\n什麼尾巴，你在說什麼。
+menu	Have you ever been near the triangle?	你去過三角地帶附近嗎？
+say	[Cheshire]\n.. Hey, what are you talking about?\nWhat do you want to say?	[契休]\n……喂，你在說什麼？\n你到底想說什麼？
+say	[Ahat]\n{*}....\nAll you need to do is follow Cheshire's orders.\nDon't ask stupid questions. This is an order.\nCheshire. continue.	[阿哈特]\n{*}……\n你只要聽從契休的命令就好。\n別問蠢問題，這是命令。\n契休，繼續。
+say	[Cheshire]\nHmm..here is what you need to do.\nThere is a huge crack south from the city.\nThere are many..\naccidents happening near the crack.	[契休]\n嗯……你要做的事是這樣的。\n城市南邊有一道巨大的裂縫。\n裂縫附近……\n發生了很多意外。
+say	[Cheshire]\nI need you to go and clear out any traces.\nYou'll find ^4d4dffclotted bloodstains, remnants of spells, and pieces of skin^000000.	[契休]\n我要你去清除所有痕跡。\n你會找到^4d4dff凝固的血跡、咒術殘留物和皮膚碎片^000000。
+say	[Cheshire]\nClear them out without anyone knowing.\nAnd bring them here instead of throwing them away anywhere.\nBring back at least 10 of each.	[契休]\n不要讓任何人發現，把它們清掉。\n也別隨便亂丟，全部帶來這裡。\n每樣至少帶 10 個回來。
+say	[Cheshire]\nYou mustn't be seen by anyone.\nYou mustn't tell the Saphas.\nWork in absolute secrecy!	[契休]\n絕對不能被任何人看到。\n也不能告訴邪派族。\n要絕對保密行動！
+say	[Cheshire]\n..... ..you\nAre useful, aren't you?\nThat will be all for today.\nWe will need to work little by little so we don't draw attention.	[契休]\n……你……\n還挺有用的嘛？\n今天就到這裡。\n為了不引人注意，我們得一點一點來。
+say	[Cheshire]\nErase the various traces nearby the crack.\nYour job is to collect and bring back clotted bloodstains, remnants of magic spells, and pieces of skin.	[契休]\n去清除裂縫附近的各種痕跡。\n你的工作是蒐集凝固的血跡、魔法咒術殘留物和皮膚碎片帶回來。
+say	[Cheshire]\nThis cannot be done in a day so please bring back at least 10 of each.\nGot it?	[契休]\n這不是一天能做完的事，所以每樣至少帶 10 個回來。\n懂了嗎？
+say	[Cheshire]\nYour work is done with me.\nDo you have something for Ahat?	[契休]\n我這邊的工作完成了。\n你有東西要交給阿哈特嗎？
+say	[Cheshire]\nOk. Confirmed.\nGood.\nYou used an exploit certification to get here, didn't you?\nI'll return it to you.	[契休]\n好，確認了。\n很好。\n你是用功績認證書進來的吧？\n我還給你。
+say	[Cheshire]\nWe will do this again tomorrow.\nAhat seems to trust you very much.\nLet's do are best.	[契休]\n明天再繼續。\n阿哈特好像非常信任你。\n我們一起努力吧。
+say	[Cheshire]\nAs always, go and collect traces nearby the crack north from here.\nClotted Bloodstain, Piece of Frozen Skin, Strange Magic Stone..\n10 of each.	[契休]\n跟平常一樣，去北邊裂縫附近蒐集痕跡。\n凝固的血跡、冰凍的皮膚碎片、奇怪的魔石……\n每樣 10 個。
+say	[Cheshire]\nNot just yet.\nWe must plan the cleanup near the crack carefully.\nCome back later.	[契休]\n現在還不行。\n裂縫附近的清理得仔細規劃才行。\n晚點再來。
+say	[Cheshire]\nBack to work today.\nClotted Bloodstain, Piece of Frozen Skin, Strange Magic Stone..\nBring them back quietly.	[契休]\n今天繼續工作。\n凝固的血跡、冰凍的皮膚碎片、奇怪的魔石……\n悄悄地帶回來。
+say	[Cheshire]\nCollect 10 of each as always.\nGot it?	[契休]\n跟平常一樣，每樣蒐集 10 個。\n懂了嗎？
+say	You've received a request from Cheshire to clean up the crack area.\nAhat and Cheshire still have no clue.	你接到契休的委託，要去清理裂縫一帶。\n阿哈特和契休似乎還沒察覺。
+say	This mustn't happen.Case4\nRequest help from GM.	不應該發生這種情況。Case4\n請向 GM 求助。
+say	This mustn't happen.Case5\nRequest help from GM.	不應該發生這種情況。Case5\n請向 GM 求助。
+say	[Minister Ahat]\nWho?\nI don't remember giving you permission to enter.	[大臣 阿哈特]\n是誰？\n我不記得有准許你進來。
+say	As soon as you try to approach Ahat, someone\npushes down your head to force you to bow.	你一想靠近阿哈特，就有人\n按下你的頭，逼你行禮。
+say	[Ahat]\nSurprised?\nBecause I look like a human just like you?	[阿哈特]\n嚇到了嗎？\n因為我看起來跟你一樣是人類？
+menu	You aren't a Sapha?	你不是邪派嗎？
+menu	Human?!!!!!	人類？！！！！！
+menu	Pretty..!!	好美……！！
+menu	So handsome..!	好帥……！
+say	[Ahat]\nHahaha... that's fine.\nI understand you can't help being surprised at my appearance.\nHow do I look to you?	[阿哈特]\n哈哈哈……沒關係。\n我明白你看到我的樣子會忍不住吃驚。\n我在你眼中是什麼模樣？
+say	[Ahat]\nA perfect male?\nA perfect female?\nDoesn't matter.	[阿哈特]\n完美的男人？\n完美的女人？\n都無所謂。
+say	[Ahat]\nWho you see in front of you is not me.\nLie to a lie.\nA vision in a wavering reflection.	[阿哈特]\n你眼前看到的並不是我。\n謊言之上的謊言。\n搖曳倒影中的幻象。
+say	[Ahat]\nJust an image from a memory in your fixed concept..\nLook deep into your depths.	[阿哈特]\n不過是你固有觀念中，某段記憶的影像罷了……\n看向你內心的深處吧。
+say	Ahat's voice rings pleasantly in your ears.\nEach syllable he says takes effect on your body.	阿哈特的聲音悅耳地在你耳邊迴盪。\n他說出的每一個音節都在影響你的身體。
+say	You see someone smiling peaceful at you from afar...	你看到遠處有人平靜地對你微笑……
+say	[Soft Voice]\nWho is the master?	[輕柔的聲音]\n誰是主人？
+say	- Ahat seems to be casting a powerful spell.\nThis might be his real ability. -	－阿哈特似乎正在施展強大的咒術。\n這或許才是他真正的能力。－
+menu	Stop that!	住手！
+menu	Demon go away!	惡魔退散！
+say	[Ahat]\n.. useless resistance...\nBut this is fun from time to time.\nI can always cast a spell on you anytime.	[阿哈特]\n……無謂的抵抗……\n不過偶爾這樣也挺有趣的。\n我隨時都能對你施咒。
+say	[Ahat]\nNow.. hold up your head and look into my eyes..\n....	[阿哈特]\n來……抬起頭，看著我的眼睛……\n……
+say	- Ahat tries to hypnotize you again.\nHe must have erased himself by doing this over and over again.-	－阿哈特又想催眠你。\n他一定是這樣一次又一次地抹去自己的存在。－
+menu	Overcome with willpower.	用意志力克服。
+say	[Ahat]\nAmusing.\nDon't you think, Cheshire?\nHahaha. Playing hard to get.. this will be fun..	[阿哈特]\n真有意思。\n你不覺得嗎，契休？\n哈哈哈。欲擒故縱啊……這下有趣了……
+menu	You close your eyes..	你閉上眼睛……
+say	[Ahat]\nNo, no.. you mustn't close them.\nCheshire.	[阿哈特]\n不行不行……不可以閉上眼睛。\n契休。
+say	- As soon as the order was made\nAhat's aide comes to make you stare at Ahat.-	－命令一下，\n阿哈特的隨從就過來逼你盯著阿哈特。－
+menu	Try to sing a song.	試著唱歌。
+say	[Ahat]\nHumans are funny.\nBut you need to listen to me so I will make you quiet for awhile.	[阿哈特]\n人類真有趣。\n不過你得聽我說話，所以我讓你安靜一會兒吧。
+say	[Ahat]\nNo use on resisting.\nJust leave everything to me.	[阿哈特]\n抵抗是沒用的。\n一切都交給我就好。
+menu	Try to twist your body.	試著扭動身體。
+say	[Ahat]\nStop that because you look pathetic.\nJust relax and let loose for my spell.	[阿哈特]\n別掙扎了，看起來很可悲。\n放輕鬆，接受我的咒術吧。
+say	[Ahat]\nYou are resisting.\nSo you didn't just come here.\nLet's see how much you can stand.	[阿哈特]\n你在抵抗啊。\n看來你不是單純來這裡的。\n讓我看看你能撐多久。
+say	[Ahat]\nWho is your master?	[阿哈特]\n誰是你的主人？
+menu	Pretend to be under the spell.	假裝中了咒術。
+menu	Well, you tell me	不如你告訴我吧
+say	- You start acting like you are hypnotized.\nAhat looks satisfied. -	－你開始裝作被催眠的樣子。\n阿哈特看起來很滿意。－
+say	[{*}]\nYou!!!\nI'm in love!\nI will die for you!	[{*}]\n您！！！\n我愛上您了！\n我願意為您而死！
+say	- You start acting like you are hypnotized.-	－你開始裝作被催眠的樣子。－
+say	[Ahat]\n........ ah, no.\nNo need to kill yourself\nNow you are under my spell.\n....	[阿哈特]\n……啊，不。\n不需要尋死。\n現在你已經在我的咒術之下了。\n……
+say	[Ahat]\nWho are you to me?	[阿哈特]\n我是你的什麼人？
+menu	A foot stool!	一張腳凳！
+menu	Loyal servant.	忠誠的僕人。
+say	[Ahat]\nI don't need a foot stool.\nLet's talk after a minute.	[阿哈特]\n我不需要腳凳。\n等一下再談吧。
+say	[Ahat]\nI see.\nYou are my loyal servant.\nMy hands and feet.	[阿哈特]\n原來如此。\n你是我忠誠的僕人，\n是我的手腳。
+say	[Ahat]\nMy loyal evil servant.\nCome closer.	[阿哈特]\n我忠誠又邪惡的僕人。\n過來一點。
+menu	What am I doing?	我在做什麼？
+menu	Your wish is my command.	遵命，主人。
+say	[Ahat]\nAren't you stubborn.\nMy spell doesn't work on you?\nOr it was broken..\nOr because you don't have your strength back.	[阿哈特]\n你還真頑固。\n我的咒術對你沒用嗎？\n還是被破解了……\n或者是因為我的力量還沒恢復。
+say	- Ahat casts another powerful spell.-	－阿哈特又施展了強大的咒術。－
+menu	My master is Ahat.	我的主人是阿哈特。
+say	[Ahat]\nGood. You are now allowed to come and go freely.\nYou will work for me starting now.	[阿哈特]\n很好。現在准許你自由進出。\n從現在起你要為我工作。
+say	[Ahat]\nHere is your first mission.\nA crack of dimension occurred south from El Dicastes. Do you know about it?	[阿哈特]\n這是你的第一個任務。\n艾爾迪卡斯特南邊出現了一道次元裂縫，你知道嗎？
+say	[Ahat]\nThere are many traces around the crack.\nYou're mission is to go find these tracks and erase them.	[阿哈特]\n裂縫周圍留下了許多痕跡。\n你的任務是去找出這些痕跡並抹除它們。
+say	[Ahat]\nCheshire, let him know the details of this mission.\n^4d4dffI'm very tired from casting a spell because I'm not fully awaken.^000000	[阿哈特]\n契休，把這個任務的細節告訴他。\n^4d4dff我還沒完全甦醒，施咒讓我很疲憊。^000000
+say	[Ahat]\nYou will now talk about us meeting to the Naga people.\nTell them that I look like a Sapha and always work alone in my office.	[阿哈特]\n之後你要跟其他人說說我們見面的事。\n告訴他們我看起來是個邪派，總是一個人在辦公室裡工作。
+say	[Ahat]\nNever talk about Cheshire.\nCheshire is never here.\nYou must follow Cheshire's orders from now on.\nGo now.	[阿哈特]\n絕對不准提起契休。\n契休從來不在這裡。\n從現在起你必須聽從契休的命令。\n去吧。
+say	- Ahat doesn't suspect a thing yet.\nHe seems to believe that his spell was complete. -	－阿哈特還沒起疑。\n他似乎相信自己的咒術已經生效了。－
+say	[Ahat]\nYou must follow Cheshire's orders from now on.\nGo now.	[阿哈特]\n從現在起你必須聽從契休的命令。\n去吧。
+say	[Ahat]\nCheshire's orders are important for future plans.\nMake no mistakes and never leave traces that may lead to me.\nThis is your master's orders.	[阿哈特]\n契休的命令對今後的計畫很重要。\n不准出錯，也絕對不能留下會追查到我的痕跡。\n這是你主人的命令。
+say	[Ahat]\nDo you have something to say?\nYou've done well in the crack area.	[阿哈特]\n你有話要說嗎？\n你在裂縫那一帶做得很好。
+menu	What are those?	那些是什麼？
+say	[Ahat]\nWell...\nYou don't need to know now.\nOr probably never need to know.\nHo ho.	[阿哈特]\n這個嘛……\n你現在不需要知道。\n或許永遠都不需要知道。\n呵呵。
+say	[Ahat]\nWhere will your sword point at..\nthe day you get to know..\nNow leave me since I'm tired.	[阿哈特]\n等你知道的那一天……\n你的劍會指向哪裡呢……\n好了，退下吧，我累了。
+say	[Ahat]\nI'm still the Jarute of Dicastes and have piles of work to do.\nBecause it is difficult to satisfy everyone with only one loaf of bread.	[阿哈特]\n我好歹還是迪卡斯特的傑盧拓，有一堆工作要做。\n畢竟光靠一條麵包，很難讓所有人都滿意。
+say	[Ahat]\nAnd this is something to reward you for your deeds.\nNothing much but I hope you like it.	[阿哈特]\n還有，這是給你的獎賞。\n不是什麼了不起的東西，希望你會喜歡。
+say	[Ahat]\nFollow Cheshire's orders for the time being and clear the area nearby the crack.	[阿哈特]\n暫時聽從契休的命令，清理裂縫附近的區域。
+say	-Ahat still thinks you are under her spell.\nLet's follow along with Cheshire's orders and act normal. -	－阿哈特還以為你中了她的咒術。\n先照契休的命令行動，表現得自然一點吧。－
+say	[Quiet Voice]\n������ ������....\n����� ������ �� �С���...	[安靜的聲音]\n������ ������....\n����� ������ �� �С���...
+say	[Quiet Voice]\nSorry.\nJust a moment.	[安靜的聲音]\n抱歉。\n請稍等一下。
+say	[Jarute HesLanta]\n����� �� ������?\n������ �� ������ �� �С���...\n����� �� ����� ��..!	[傑盧拓 海斯藍特]\n����� �� ������?\n������ �� ������ �� �С���...\n����� �� ����� ��..!
+say	Cannot communicate with him.\nSapha's minister looks hopeless.\nGestures with an expression of abandonment.	無法和他溝通。\n邪派族的大臣看起來很無奈，\n露出放棄的表情比著手勢。
+menu	Is he asking me to leave?	他是要我離開嗎？
+menu	Or doesn't have a clue on something?	還是他對什麼事毫無頭緒？
+say	I follow the gesture the minister did and then the minister sighs and nods her head.	我學大臣比了同樣的手勢，大臣嘆了口氣，點點頭。
+say	[HesLanta]\nYou are from the Midgard expedition.\nI heard many stories of you being active around here.	[海斯藍特]\n你是米德加爾特遠征隊的人吧。\n我聽說了很多你在這一帶活躍的事蹟。
+say	[HesLanta]\nAh, it is a bit far, isn't it?\nThere is an invisible wall between this room and the corridor.\nBut of course I can move around freely.	[海斯藍特]\n啊，有點遠對吧？\n這個房間和走廊之間有一道看不見的牆。\n當然，我可以自由進出。
+say	[HesLanta]\nThere is nothing threatening Diel but we've put this wall up just in case.\nBy the way this isn't magical but is made by a magnetic field.	[海斯藍特]\n狄奧並沒有受到什麼威脅，只是以防萬一才設了這道牆。\n順帶一提，這不是魔法，而是用磁場做成的。
+say	[HesLanta]\nOh no, I'm talking too much.\nSorry. There aren't many people that come here. I got excited.	[海斯藍特]\n哎呀，我話太多了。\n抱歉，很少有人來這裡，我太興奮了。
+say	[HesLanta]\nYou've come to help Ahat?\nHaha.. good luck.	[海斯藍特]\n你是來幫阿哈特的嗎？\n哈哈……祝你好運。
+say	[HesLanta]\nI'm sorry to bring you here suddenly.\nBut I wanted to check someone.	[海斯藍特]\n很抱歉突然把你帶來這裡。\n不過我想確認一個人的事。
+say	[HesLanta]\nJarute.. What did Ahat look like to you?	[海斯藍特]\n傑盧拓……阿哈特在你眼中是什麼樣子？
+menu	I don't understand your question.	我不懂你的問題。
+menu	My master.	我的主人。
+say	[HesLanta]\n....huh....?\nYou do? I guess I made a mistake.\nSorry.	[海斯藍特]\n……咦……？\n是嗎？看來是我搞錯了。\n抱歉。
+say	HesLanta is upset with my reply.\nHis expression is complex and dark.	海斯藍特對我的回答很不滿。\n他的表情複雜又陰沉。
+say	[HesLanta]\nI'll rephrase my question.\nHave you found anything strange about Ahat?	[海斯藍特]\n我換個問法。\n你有沒有發現阿哈特有什麼奇怪的地方？
+say	[HesLanta]\nWell, because I don't trust Ahat.\nThere are too many odd things about Ahat.	[海斯藍特]\n因為我不信任阿哈特。\n阿哈特身上有太多古怪的地方了。
+menu	Are you allowed to say that?	你可以說這種話嗎？
+say	[HesLanta]\nAh, sorry.\nYou can't get out?\nIt was designed that way.\nI will send you out	[海斯藍特]\n啊，抱歉。\n你出不去嗎？\n這裡就是這樣設計的。\n我送你出去吧。
+menu	I was joking before.	我剛才是開玩笑的。
+say	[{*}]\nI want to know about Ahat too.\nI want to talk about him with you.\nBut aren't you too defenseless while I'm talking like this?	[{*}]\n我也想知道阿哈特的事。\n我想跟你談談他。\n不過我這樣跟你說話，你不會太沒有防備了嗎？
+say	[HesLanta]\nWell. Are you Ahat's servant?\nThen that is strange too.\nWhy would Ahat use a non-Sapha as a servant?\nWhy are you serving Ahat?	[海斯藍特]\n這個嘛。你是阿哈特的僕人嗎？\n那也很奇怪。\n阿哈特為什麼要讓一個不是邪派的人當僕人？\n你又為什麼要服侍阿哈特？
+menu	What if I hurt you?	要是我傷害你呢？
+say	[HesLanta]\nTry it if you can.\nMy office is special and you won't be able to leave here.\nAnd nobody can come in to help you either.	[海斯藍特]\n有本事就試試看。\n我的辦公室很特別，你是出不去的。\n也沒有人能進來幫你。
+say	[HesLanta]\nBut this room is open to anyone.\nIf you have any bad intentions in hurting me then brave Galtens will come\nand teach you a lesson.	[海斯藍特]\n不過這個房間對任何人開放。\n要是你有傷害我的念頭，勇敢的高爾頓們就會過來\n好好教訓你一頓。
+say	[HesLanta]\nAnother thing. If things flow like that then you and Ahat won't stand a chance.	[海斯藍特]\n還有，事情要是演變成那樣，你和阿哈特都不會有好下場。
+say	[HesLanta]\nI'm now risking my life\nto unveil Ahat's identity.\nSapha's don't fear death.	[海斯藍特]\n我現在是賭上性命，\n要揭開阿哈特的真面目。\n邪派族是不怕死的。
+say	[HesLanta]\nIf I were to die at your hands\nI will have no regrets as long as I reveal the truth.	[海斯藍特]\n就算死在你手上，\n只要能揭露真相，我也毫無遺憾。
+menu	Okay. Stop it.	好了，別說了。
+say	[HesLanta]\nNow you understand.\nI'll ask you again.\nHave you found anything suspicious about Ahat?	[海斯藍特]\n你總算明白了。\n我再問一次。\n你有沒有發現阿哈特有什麼可疑之處？
+say	[HesLanta]\nAhat almost never meets anyone else except for Ravail.\nBut he allowed you to visit him means there is something going on.	[海斯藍特]\n除了拉貝爾以外，阿哈特幾乎不見任何人。\n他卻允許你去見他，這代表一定有什麼內情。
+menu	He casted a spell on me.	他對我施了咒術。
+say	[HesLanta]\nHypnotize? Why would he?\nWait, that means you are under Ahat's spell...!!\nOh no!	[海斯藍特]\n催眠？他為什麼要這麼做？\n等等，這表示你中了阿哈特的咒術……！！\n糟了！
+menu	That's not it!	不是那樣的！
+say	[{*}]\nI'm not under the spell!\nI only pretend that I am. I'm also investigating Ahat!	[{*}]\n我沒有中咒術！\n我只是假裝而已。我也在調查阿哈特！
+say	[HesLanta]\nHuh? What does that mean?\nAre you acting right now?	[海斯藍特]\n咦？這是什麼意思？\n你現在是在演戲嗎？
+say	You take out the traces you've found near the crack.\nAnd start to explain what Ahat ordered you to do.	你拿出在裂縫附近找到的痕跡，\n開始說明阿哈特命令你做的事。
+say	[HesLanta]\n... you went through that..\nHe is strange.\nI only thought he was a Sapha colleague that avoided the curse.\nSo everything started from the crack.	[海斯藍特]\n……原來你經歷了這些……\n他真奇怪。\n我一直以為他只是個躲過詛咒的邪派同胞。\n原來一切都是從裂縫開始的。
+menu	He is human.	他是人類。
+say	[{*}]\nEl Dicastes only recently allowed humans to visit.\nWhy would a human take the place of a Sapha Jarute?	[{*}]\n艾爾迪卡斯特最近才開放人類來訪。\n人類為什麼會取代邪派成為傑盧拓？
+say	[HesLanta]\nHuman?\nHe is a Sapha. And a very beautiful and noble one.\nWhen we first found him at the crack. We all thought the same thing.	[海斯藍特]\n人類？\n他是邪派啊，而且是非常美麗又高貴的邪派。\n我們第一次在裂縫發現他的時候，大家都是這麼想的。
+say	[HesLanta]\nThe only Sapha that avoided the curse.\nBecause Ahat doesn't use Bradium.\nOur race will get stiff and die by this curse\nbut he is delicate, elegant and beautiful.	[海斯藍特]\n唯一躲過詛咒的邪派。\n因為阿哈特不使用鈽鐳。\n我們這個種族會因為這個詛咒逐漸僵硬而死，\n他卻纖細、優雅又美麗。
+say	[HesLanta]\nThere was a bright light when the earth split with a huge roaring sound north from here.\nAnd this beautiful Sapha was found next to the crack.	[海斯藍特]\n這裡北邊的大地伴隨著巨大的轟鳴裂開時，出現了一道耀眼的光芒。\n接著就在裂縫旁邊發現了這位美麗的邪派。
+say	[HesLanta]\nHe was not a Sapha from Dicastes.\nWe took him to Ravail and wise Ravail concluded.	[海斯藍特]\n他不是迪卡斯特的邪派。\n我們把他帶去見拉貝爾，睿智的拉貝爾下了結論。
+say	[HesLanta]\nWhen we came here to avoid the god's curse,\nwe have found a friend that was lucky enough to not be cursed.	[海斯藍特]\n我們為了躲避神的詛咒來到這裡，\n卻找到了一位幸運沒被詛咒的同胞。
+say	[HesLanta]\nAhat climbed the ladder up to where he is now after gaining Ravail's trust.\nHis working abilities is amazing.\nHe is the perfect Sapha.	[海斯藍特]\n阿哈特得到拉貝爾的信任後，一步步爬到現在的地位。\n他的工作能力很驚人，\n是完美的邪派。
+say	HesLanta starts to think deeply after saying this.	說完這些，海斯藍特陷入了沉思。
+say	[HesLanta]\nAh, sorry.\nI was thinking.\nCrack.. hypnotism.. and the evidence you showed me.	[海斯藍特]\n啊，抱歉。\n我在想事情。\n裂縫……催眠……還有你給我看的證據。
+say	[HesLanta]\nI don't know why you think Ahat is human but\nthat can also be part of his spell.	[海斯藍特]\n我不知道你為什麼覺得阿哈特是人類，\n不過那也可能是他咒術的一部分。
+say	[HesLanta]\nThe reason he casted a spell..\nwas to clean up the traces near the crack.\nand he chose a non-Sapha, you..	[海斯藍特]\n他施咒的原因……\n是為了清理裂縫附近的痕跡，\n而且選了不是邪派的你……
+say	[HesLanta]\nBecause we Saphas mustn't know about the crack traces.\nThat means, Ahat is..\n^4d4dffcleaning up his traces that started from the crack^000000.	[海斯藍特]\n因為我們邪派族絕對不能知道裂縫的痕跡。\n也就是說，阿哈特是在……\n^4d4dff清理從裂縫開始的、屬於他自己的痕跡^000000。
+menu	Erasing his own traces from the crack!!	他在抹除自己從裂縫留下的痕跡！！
+say	[HesLanta]\nYes.\nHe is trying to cover up something related to the crack.\nBut what is it?	[海斯藍特]\n沒錯。\n他想掩蓋某件跟裂縫有關的事。\n但那到底是什麼？
+say	[HesLanta]\nWhen Ahat was first found near the crack, he had ^4d4dffno memory^000000.\nIsn't that strange?	[海斯藍特]\n阿哈特剛在裂縫附近被發現時，他^4d4dff沒有任何記憶^000000。\n不覺得很奇怪嗎？
+say	[HesLanta]\nI only get suspicious more and more when I hear your story.\nBut why I can't agree with this story is...	[海斯藍特]\n聽了你的話，我越來越懷疑。\n但我之所以無法認同這個說法……
+say	[HesLanta]\nAhat is pure.\nHe is truly working for Sapha and Dicastes.	[海斯藍特]\n是因為阿哈特很純粹。\n他是真心在為邪派和迪卡斯特工作。
+menu	Then why are you investigating Ahat?	那你為什麼要調查阿哈特？
+say	[HesLanta]\nAhat is loyal and is working wonders for the Sapha community but.	[海斯藍特]\n阿哈特很忠誠，也為邪派社會做出了驚人的貢獻，但是……
+say	[HesLanta]\nRavail's trust and popularity from other Saphas is\nis concentrating Dicastes's power to one place.	[海斯藍特]\n拉貝爾的信任和其他邪派族的愛戴，\n正讓迪卡斯特的權力集中到同一個地方。
+say	[HesLanta]\nThe power is focused on Ahat.\nWhen power should be spread out evenly throughout departments.	[海斯藍特]\n權力都集中在阿哈特身上。\n權力本來應該平均分散到各個部門才對。
+say	[HesLanta]\nThat is how everyone can monitor and check each other...\nand try their best and not stray to the wrong side of the road\nthat is how we can live together.	[海斯藍特]\n這樣大家才能互相監督、互相制衡……\n各自盡力，不走上歪路，\n我們才能一起生活下去。
+say	[HesLanta]\nBut if power is concentrated to one place and used wrongly?\nAll administrative are decided upon Ahat. Then what can he do with just a nod or shake of his head	[海斯藍特]\n可是權力要是集中在一處，又被濫用呢？\n所有行政都由阿哈特決定。那麼他只要點頭或搖頭，就能做出任何事。
+say	[HesLanta]\nI'm scared of that.\nHe is beautiful. But beauty comes with thorns.	[海斯藍特]\n我害怕的就是這個。\n他很美，但美麗的東西總是帶刺。
+say	[HesLanta]\nAhat has slowly become the center.\nIf what he was holding in his was not bread but a sword..\n.......	[海斯藍特]\n阿哈特漸漸成了中心。\n要是他手中握著的不是麵包而是劍……\n……
+say	[HesLanta]\nI've gone too emotional.\nSorry.\nMy mind is so complicated now after hearing your story.	[海斯藍特]\n我太激動了。\n抱歉。\n聽了你的話，我現在心裡很亂。
+menu	Do you know about Cheshire?	你知道契休嗎？
+say	[HesLanta]\nYou mean the aide?\nYes I do but most Sapha's don't.\nEveryone near Ahat knows Cheshire.	[海斯藍特]\n你是說那個隨從嗎？\n我知道，不過大部分邪派都不知道。\n阿哈特身邊的人都認識契休。
+say	[HesLanta]\n^4d4dffCheshire is a feline Ahat brought with him^000000.\nAhat took care of injured Cheshire and brought him with him.\nWe have cats around so we didn't think much of him.	[海斯藍特]\n^4d4dff契休是阿哈特帶在身邊的貓族^000000。\n阿哈特照顧了受傷的契休，之後就一直帶著他。\n這裡本來就有貓，所以我們也沒多想。
+say	[HesLanta]\nBecause this land is their second homeland.\nThere may be other felines living elsewhere.\nBut he always covers his face with a bandana because he looks different from Saphas.	[海斯藍特]\n因為這片土地是他們的第二故鄉。\n別的地方或許也住著其他貓族。\n不過他長得跟邪派族不一樣，所以總是用頭巾遮住臉。
+say	[HesLanta]\nBut why are you asking?	[海斯藍特]\n不過你為什麼要問這個？
+say	[{*}]\nNothing.\nI was only curious personally.\nWhat are you going to do now?	[{*}]\n沒什麼。\n只是我個人好奇而已。\n你接下來打算怎麼做？
+say	[HesLanta]\nI will continue to keep an eye on Ahat.\nUntil I know the truth that is.	[海斯藍特]\n我會繼續盯著阿哈特，\n直到查出真相為止。
+say	You try to summarize what you talked about with HesLanta while he thinks things through.	趁海斯藍特在思考時，你試著整理和他談過的內容。
+say	[{*}]\nTo summarize.\nThe report robber is Cheshire.\nCheshire is Ahat's servant and they are related to the crack.\nThey are trying to hide something or someone at the crack\nand the crack was created by the evil lord Morocc!	[{*}]\n整理一下。\n搶走報告書的是契休。\n契休是阿哈特的僕人，他們跟裂縫有關。\n他們想在裂縫藏起什麼東西或什麼人，\n而裂縫是魔王夢羅克造成的！
+say	[{*}]\nAhat is the evil lord?\nNo...\nThis is unbelievable.	[{*}]\n阿哈特就是魔王？\n不……\n真令人難以置信。
+say	[{*}]\nI must go back to the expedition camp to report to Doha!	[{*}]\n我得回遠征隊營區向都夏報告！
+say	[{*}]\nFirst the report culprit was..	[{*}]\n首先，搶報告書的犯人是……
+menu	Cheshire	契休
+menu	Ahat	阿哈特
+menu	BK	皮凱伊
+say	[{*}]\nIt was Cheshire\nCheshire is a feline.\nand the bandana was to hid his ears.	[{*}]\n是契休。\n契休是貓族，\n頭巾是用來遮住他的耳朵。
+say	[{*}]\nAhat? It can't be him.\nAhat doesn't fit the witness information.\nLet's rethink this.	[{*}]\n阿哈特？不可能是他。\n阿哈特跟目擊情報不符。\n再想想看吧。
+say	[{*}]\nBK?\nNonsense\nLet's rethink this.	[{*}]\n皮凱伊？\n胡說八道。\n再想想看吧。
+say	[{*}]\nWhy would Cheshire try to steal the report?	[{*}]\n契休為什麼要搶報告書？
+menu	No idea.	不知道。
+menu	To make the conflict between 3 countries worse	為了讓三國之間的衝突惡化
+say	[{*}]\nWe don't know the actual reason at this point.\nBut what will Cheshire gain out of this?	[{*}]\n目前還不知道真正的原因。\n不過契休這麼做能得到什麼？
+say	[{*}]\nTo bring conflict between the three countries?\nWhat will Cheshire gain out of this?	[{*}]\n為了挑起三國之間的衝突？\n契休這麼做能得到什麼？
+say	[{*}]\nCheshire's master is Ahat.\nSo all his actions are to..	[{*}]\n契休的主人是阿哈特。\n所以他的一切行動都是為了……
+menu	Cheshire is plotting on his own.	契休是自己在策畫。
+menu	Ahat must be ordering him.	一定是阿哈特在指使他。
+say	[{*}]\nCheshire arbitrary?\nAre you sure?	[{*}]\n契休擅自行動？\n你確定嗎？
+say	[{*}]\nYes. Ahat must have order him.\nBut why would Ahat do that?\nConflict between three countries? Or the report content?	[{*}]\n沒錯，一定是阿哈特命令他的。\n可是阿哈特為什麼要這麼做？\n為了三國之間的衝突？還是為了報告書的內容？
+say	[{*}]\nLet's think Ahat over.\nAhat came from the crack.\nand has no records before that.	[{*}]\n來好好想想阿哈特的事。\n阿哈特是從裂縫來的，\n在那之前沒有任何紀錄。
+say	[{*}]\nAnd tries to erase all traces found near the crack.\nAnd Ahat wants to eliminate...	[{*}]\n而且他想抹除裂縫附近找到的所有痕跡。\n阿哈特想除掉的是……
+menu	Ahat himself.	阿哈特自己。
+menu	Morocc because of the crack?	因為裂縫，所以是夢羅克？
+say	[{*}]\nYes, Ahat might be a trace of himself.\nSaphas want to hide something that is why they hired me\nthat doesn't belong to any influence can be used as a puppet to do his dirty work.	[{*}]\n沒錯，阿哈特自己可能就是一道痕跡。\n邪派族想隱瞞某些事，所以他才雇用我。\n不屬於任何勢力的人，正好可以當傀儡幫他做骯髒事。
+say	[{*}]\nA bit dramatic but we cannot rule out the evil lord Morocc.\nBecause the crack was created by the evil lord Morocc himself.	[{*}]\n雖然有點誇張，但也不能排除魔王夢羅克的可能。\n因為裂縫就是魔王夢羅克本人造成的。
+say	[{*}]\nAhat and the crack and then Morocc..\nI can tell there is a relationship between them but I can't pinpoint it.\nAnd in the expedition's report...	[{*}]\n阿哈特、裂縫，還有夢羅克……\n感覺它們之間有關聯，卻又說不出個所以然。\n還有遠征隊的報告書裡……
+menu	Content of conflict between three countries..	三國衝突的內容……
+menu	Content about evil lord Morocc..	魔王夢羅克的內容……
+say	[{*}]\nThere was something about the conflict between three countries..\nBut.. I don't think it all adds up?\nLet's think it over.	[{*}]\n裡面是有寫到三國之間的衝突……\n不過……好像兜不起來？\n再想想看吧。
+say	[{*}]\nYes. There is a report from the tracking team led by Echinacea.\nIt was about the evil lord Morocc.	[{*}]\n沒錯，有一份愛琪娜希雅帶領的追蹤隊寫的報告書，\n內容跟魔王夢羅克有關。
+say	[{*}]\nOh no. I don't know.\nLet's think it over.	[{*}]\n糟糕，我不知道。\n再想想看吧。
+say	[HesLanta]\nYou made a decision.\nWhat are you going to do now?\nIf possible, please help Ahat and keep a close eye on him.	[海斯藍特]\n你下定決心了。\n接下來你打算怎麼做？\n可以的話，請你協助阿哈特，同時密切注意他。
+say	[HesLanta]\nI will prepare myself to confront him whenever he becomes a threat.\nThis is the best I can do now.	[海斯藍特]\n我會做好準備，一旦他成為威脅就和他對抗。\n這是我現在能做的極限了。
+say	[HesLanta]\nI only hope nothing sad will happen.\n........	[海斯藍特]\n我只希望不會發生什麼令人難過的事。\n……
+say	[HesLanta]\nI'm sorry to take your time. I will send you out now.\nIt was great to talk with you today.	[海斯藍特]\n抱歉占用你的時間。我現在送你出去。\n今天能和你聊天真是太好了。
+menu	Me too.	我也是。
+say	[HesLanta]\nLet's keep our meeting a secret, alright?\nHahaha.	[海斯藍特]\n我們見面的事要保密喔，好嗎？\n哈哈哈。
+say	[HesLanta]\nI'm very tired because I had too much work today.\nRavail can only favor Ahat because he does this all by himself.	[海斯藍特]\n今天工作太多，我好累。\n阿哈特什麼事都自己一手包辦，難怪拉貝爾只偏愛他。
+say	[HesLanta]\nI must do my best too.\nI don't want to do less than Ahat.\nI meant in many aspects.	[海斯藍特]\n我也得努力才行。\n我不想輸給阿哈特。\n我是指在各方面。
+say	[HesLanta]\nAhat takes a walk with Cheshire sometimes.\nThey don't go far but often to the Jorhi Forest around dawn.	[海斯藍特]\n阿哈特有時會和契休去散步。\n他們不會走太遠，常常在黎明時分去姚樂希森林。
+say	[HesLanta]\nYou get to see him walking if you are lucky.\nCheshire wears convenient clothes when walking, if that satisfies your curiosity.	[海斯藍特]\n運氣好的話，你就能看到他在散步。\n如果能滿足你的好奇心的話，契休散步時會穿輕便的衣服。
+say	[HesLanta]\nYou are always up and about.\nI'm always watching Ahat.\nDo you think I'm overdoing it?	[海斯藍特]\n你總是四處奔走呢。\n我則是一直盯著阿哈特。\n你覺得我太過頭了嗎？
+say	[HesLanta]\nNo, I wish I was wrong.\nBut this unknown anxiety makes me more suspicious about Ahat.	[海斯藍特]\n不，我倒希望是我想錯了。\n可是這股說不上來的不安，讓我越來越懷疑阿哈特。
+say	[HesLanta]\nIt is very tragic and sad to become suspicious of someone.\nIt is more worse if you can never share the sadness with anyone.	[海斯藍特]\n懷疑一個人是很悲哀、很難過的事。\n要是這份難過永遠無法跟任何人分擔，就更糟了。
+menu	You are fine.	你沒做錯。
+menu	Then give up now.	那就現在放棄吧。
+say	[HesLanta]\nReally?\nI feel a lot better.\nThis is called pampering, right?	[海斯藍特]\n真的嗎？\n我覺得好多了。\n這就叫做撒嬌，對吧？
+say	[HesLanta]\nSorry.\nI must have taken much of your time.\nI must become more stronger.	[海斯藍特]\n抱歉。\n我一定占用了你很多時間。\n我得變得更堅強才行。
+say	[Calyon]	[卡里溫]
+say	Ha ha, come back again after you are trained more. I have no request that fits you.	哈哈，等你再多修練一點再來吧。我這裡沒有適合你的委託。
+say	Calculate your request activities with the ^800080Transport Dept. 1 Manager^000000 at Operations and then come back.	請先到業務處找^800080運輸1課負責人^000000結算你的委託，再回來找我。
+say	We're done for the day. You can report back to the ^800080Transport Dept. 1 Manager^000000 at Operations. Good luck.	今天的工作到此為止。你可以去業務處向^800080運輸1課負責人^000000回報了。祝你好運。
+say	Welcome.\nWhat brings you here?	歡迎。\n有什麼事嗎？
+menu	Please explain the request to me.	請跟我說明委託的內容。
+menu	Please give me a request.	請給我委託。
+say	[Calyon]\nThe Transport Dept. 1 and 2\nbrings in rare items\nthat are not available\nhere.	[卡里溫]\n運輸1課和2課\n負責運進這裡\n沒有的\n稀有物品。
+say	[Calyon]\nIt is one of the\nkey departments that\nobtains the rich supplies\nmostly from the Midgard Continent.	[卡里溫]\n這是主要從米德加爾特大陸\n取得豐富物資的\n重要部門之一。
+say	[Calyon]\nPlease see me any time\nonce you are ready.	[卡里溫]\n準備好的話，\n隨時來找我。
+say	[Calyon]\nFinally, I have a request for you. It is an important one so I need you to be focused.	[卡里溫]\n終於有委託可以給你了。這是很重要的委託，需要你專心處理。
+say	The high minister is looking for the Midgard product, Witherless Roses these days.\nNot sure if it's a good gift but some have seen him with it on his head and showing it off.	最高大臣最近在找米德加爾特的特產「永恆玫瑰」。\n不知道拿來送禮好不好，不過有人看到他把它戴在頭上炫耀。
+say	[Calyon]\nSo... I know this is difficult to ask for but please bring me 1 Witherless Rose. This is just between you and me.	[卡里溫]\n所以……我知道這很難開口，不過請幫我帶 1 朵永恆玫瑰來。這件事只有你知我知。
+say	You have received a request named ^800080Respect for Taste^000000.	你接到了名為^800080尊重品味^000000的委託。
+say	The industrial research center researches ways of refining Bradium efficiently but they are always short on test materials.	產業研究中心在研究有效率地精煉鈽鐳的方法，可是試驗材料總是不夠。
+say	[Calyon]\nI heard there is a merchant in the adventurer's city who sells Glass Tubes. I will need 4 of them.	[卡里溫]\n聽說冒險家之城有商人在賣生化試管。我需要 4 個。
+say	You have received a request named ^800080Tools for Experiment^000000.	你接到了名為^800080實驗用具^000000的委託。
+say	The pub owner said he wants to give a gift to all his regular Sapha customers.	酒館老闆說想送禮物給所有邪派常客。
+say	[Calyon]\nBut doesn't know what to give. If you see any interesting gifts in Midgard, can bring back 5 of them?	[卡里溫]\n可是他不知道該送什麼。你在米德加爾特看到什麼有趣的禮物，可以帶 5 個回來嗎？
+say	You have received a request named ^800080Fine Gift Samples^000000.	你接到了名為^800080精美禮物樣品^000000的委託。
+say	A request from the pub owner. He says he can't use disposable leaf plates for regular customers.	這是酒館老闆的委託。他說不能用免洗的葉子盤子招待常客。
+say	[Calyon]\nHe is asking for 15 solid, white chinas from Midgard.	[卡里溫]\n他想要 15 個米德加爾特產的堅固白瓷盤。
+say	You have received a request named ^800080Courtesy for Regular^000000.	你接到了名為^800080對常客的禮遇^000000的委託。
+say	I have a personal request. I heard there is a round transparent handicraft in Midgard.\nI think they are called Glass Beads.	我有個私人委託。聽說米德加爾特有一種圓形透明的手工藝品，\n好像叫做玻璃珠。
+say	[Calyon]\nWe have similar manufactured items here but nothing compared to the elaborate sphere there.\nPlease get me 10 of them.	[卡里溫]\n這裡也有類似的製品，但完全比不上那邊精緻的球體。\n請幫我拿 10 個來。
+say	You have received a request named ^800080Special Package^000000.	你接到了名為^800080特別包裹^000000的委託。
+say	Hmm... I don't know how to start. The high minister is requesting for puppets from Midgard.\nI don't know what it is but since the high minister is asking for it, it must be used for a very important purpose.	嗯……不知道該從何說起。最高大臣想要米德加爾特的瘋兔娃娃。\n我不知道那是什麼，不過既然是最高大臣要的，一定有非常重要的用途。
+say	[Calyon]\nPlease bring 15 of them.	[卡里溫]\n請帶 15 個來。
+say	You have received a request named ^800080Dangerous Request^000000.	你接到了名為^800080危險的委託^000000的委託。
+say	I heard there is a trend among many of my colleagues here about a musical accessory made from a Bill of Birds from Midgard.	聽說我這裡很多同事之間，正流行一種用米德加爾特的鳥嘴做成的樂器飾品。
+say	[Calyon]\nI'm thinking of distributing them within the Operations building.\nCan you buy and bring back 50 of them?	[卡里溫]\n我打算在業務處大樓裡發給大家。\n你可以買 50 個回來嗎？
+say	You have received a request named ^800080Strange Trend^000000.	你接到了名為^800080奇怪的流行^000000的委託。
+say	The pub owner said he wanted to decorate the pub with something called Clam Shells.\nPlease bring back about 50 of them.	酒館老闆說想用一種叫蛤蜊外殼的東西裝飾酒館。\n請帶大約 50 個回來。
+say	[Calyon]\nI have no idea how he will use them but I think he has a very unique taste after being acquainted with many adventurers.	[卡里溫]\n我完全不知道他要怎麼用，不過認識了很多冒險家之後，他的品味好像變得很獨特。
+say	You have received a request named ^800080Unknown Usage^000000.	你接到了名為^800080不明用途^000000的委託。
+say	We don't have cuisine for ourselves but many adventurers seem to enjoy the art of eating.\nSo the pub owner needs a plate for his new cuisine.	我們自己沒有料理文化，不過很多冒險家似乎很享受吃東西這門藝術。\n所以酒館老闆的新料理需要盤子。
+say	[Calyon]\nHe asked for 20 Crab Shells.\nI have no idea where you can get them but... good luck.	[卡里溫]\n他要 20 個螃蟹外殼。\n我完全不知道哪裡拿得到……祝你好運。
+say	You have received a request named ^800080Other World Cuisine^000000.	你接到了名為^800080異世界料理^000000的委託。
+say	I think the most useful Midgard item is Scells.	我覺得米德加爾特最有用的東西就是雪勒結晶。
+say	[Calyon]\nUse Scells to fill any crack or holes in a building and then mix and plaster grinded Garlet to it and the building is maintained quick and simple.\nCan you bring back 30 of them?	[卡里溫]\n用雪勒結晶填補建築物的裂縫或破洞，再把磨碎的加勒結晶拌一拌抹上去，建築物的維修就又快又簡單。\n可以帶 30 個回來嗎？
+say	You have received a request named ^800080Filling in Cracks^000000.	你接到了名為^800080填補裂縫^000000的委託。
+say	Garlets are an element in building maintenance.\nIt is one of the most important materials in buildings.	加勒結晶是建築維修的要素，\n也是建築物最重要的材料之一。
+say	[Calyon]\nBefore Garlets were available, we crushed and used Zargons but they have become difficult to come by.\nPlease bring back 40 of them.	[卡里溫]\n在有加勒結晶之前，我們都是把剎勒空結晶磨碎來用，但現在很難弄到了。\n請帶 40 個回來。
+say	You have received a request named ^800080Adhesive Material^000000.	你接到了名為^800080黏著材料^000000的委託。
+say	You can check details of the request and who to report back to by opening the ^800080Quest Window^000000.	打開^800080任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nHa ha, come back again after you are trained more. I have no request that fits you.	[摩特卡]\n哈哈，等你再多修練一點再來吧。我這裡沒有適合你的委託。
+say	[Moltuka]\nHave you met the ^990099Transport Dept. 2 Manager^000000 at Operations? I will give you a new request after you clear your request history.	[摩特卡]\n你去業務處見過^990099運輸2課負責人^000000了嗎？等你清除委託紀錄後，我再給你新的委託。
+say	[Moltuka]\nI don't have any requests for you now. Report back to the ^990099Transport Dept. 2 Manager^000000 at Operations after you complete all requests.	[摩特卡]\n我現在沒有委託可以給你。完成所有委託後，請去業務處向^990099運輸2課負責人^000000回報。
+say	[Moltuka]\nWelcome.\nWhat brings you here?	[摩特卡]\n歡迎。\n有什麼事嗎？
+say	[Moltuka]\nYou'd rather go to see Calyon for him to explain you about Transport 1,2 Department.	[摩特卡]\n運輸1課和2課的事，你最好去找卡里溫，讓他跟你說明。
+say	[Moltuka]\nSince I am not good at speaking.	[摩特卡]\n因為我不太會講話。
+say	[Moltuka]\nRequest...Yeah, there is some. Wait a second.	[摩特卡]\n委託……嗯，是有一些。等一下。
+say	[Moltuka]\n........ (rummaging)	[摩特卡]\n……（翻找）
+say	[Moltuka]\n..............(rustling sound)	[摩特卡]\n……（窸窸窣窣）
+say	[Moltuka]\nThose Tatachos are so quick if we want to catch them which is pretty hard.	[摩特卡]\n那些塔塔丘動作超快，想抓牠們可難了。
+say	[Moltuka]\nSo the galtens here lure them with Monster's Feed. It's said that there is an expert who does that job, please get 100 Monster's feed.	[摩特卡]\n所以這裡的高爾頓會用魔物飼料引誘牠們。聽說有專門做這件事的專家，請幫我拿 100 個魔物飼料。
+say	I got you a request named ^880088Bait for Tatacho Hunting^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088獵捕塔塔丘的誘餌^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nThe pub owner wants some apple to learn how to cook well.	[摩特卡]\n酒館老闆為了學好廚藝，想要一些蘋果。
+say	[Moltuka]\nBut I never heard of any adventurers from Midgard who were fond of his food. Anyway he says that he will try, so get 100 apples for him.	[摩特卡]\n可是我從來沒聽過有哪個米德加爾特的冒險家喜歡他做的菜。總之他說要試試看，就幫他拿 100 個蘋果吧。
+say	I got you a request named ^880088Swordmanship Practice^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088劍術練習^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nThis is a request from the pub owner. He wants some reddish vegetable in order to have a colorful dish.	[摩特卡]\n這是酒館老闆的委託。他想要一些紅色的蔬菜，讓菜色更繽紛。
+say	[Moltuka]\nWell..... Carrot, is it? Anyway it's being called with that name in your land... I don't really have any expectation. Sorry. I just was talking myself before. Please do prepare 100 of them.	[摩特卡]\n嗯……叫紅蘿蔔是吧？反正在你們那裡是這麼叫的……我其實不抱什麼期待。抱歉，剛剛是在自言自語。請準備 100 個。
+say	I got you a request named ^880088Pretty reddish vegetable^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088漂亮的紅色蔬菜^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nIt's said that there had been an explosion in the pub. People say it was because of some vegetable named Pumpkin which was being thoroughly roasted on the fire.	[摩特卡]\n聽說酒館發生了爆炸。大家說是因為有一種叫南瓜的蔬菜放在火上烤過頭了。
+say	[Moltuka]\nfor this incident, no pumpkin left. So it will be appreciated if you can find 100 pumpkins.	[摩特卡]\n因為這起事件，南瓜一個也不剩了。如果你能找到 100 個南瓜，那就太感謝了。
+say	I got you a request named ^880088Tenacity of the pub owner^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088酒館老闆的執著^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nThe pub owner has requested that.... He misses sweet potato which he used to eat when he was young. He wants 50 sweet potatos.	[摩特卡]\n酒館老闆的委託是……他很懷念小時候吃過的番薯。他想要 50 個魔物番薯。
+say	[Moltuka]\nI can understand him since he is away from home for long time. By chance you visit Midgard, please try to get them.	[摩特卡]\n他離家很久了，我能理解他的心情。如果你剛好去米德加爾特，請試著弄到手。
+say	I got you a request named ^880088Taste like home cooking^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088家鄉的味道^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nThe pub owner wants to cook something strange. He said it will be Roasted Banana but I reckon he's cooked something similar before... 	[摩特卡]\n酒館老闆想做一道奇怪的料理。他說是烤香蕉，不過我記得他以前好像做過類似的東西……
+say	[Moltuka]\nWell, I can't remember much. Anyway... You need to get 100 Bananas.	[摩特卡]\n嗯，我記不太清楚了。總之……你要拿 100 根香蕉來。
+say	I got you a request named ^880088Harzardous plant when burnt^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088燒焦就危險的植物^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nThis request is from the pub owner. He wants some meat.	[摩特卡]\n這是酒館老闆的委託。他想要一些肉。
+say	[Moltuka]\nNothing else in his request direction. It will be enough with 50 chunks. I wonder if he really is running his business...	[摩特卡]\n委託上沒有其他指示。50 塊應該就夠了。真懷疑他到底有沒有在好好做生意……
+say	I got you a request named ^880088Unexpectedly Normal^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088出乎意料地普通^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nI'd like to give a present to the pub owner. This is a personal request so you don't have to get stressed for this. Few days ago, I saw the pub owner frustrated with all broken ladles.	[摩特卡]\n我想送酒館老闆一份禮物。這是私人委託，你不用有壓力。前幾天，我看到酒館老闆對著一堆壞掉的杓子發愁。
+say	[Moltuka]\nIt seemed that he made it himself by I felt pitiful for him, so I want you to get 20 black ladles which can be purchased in Midgard.	[摩特卡]\n那些好像是他自己做的，我覺得他很可憐，所以想請你幫我拿 20 個在米德加爾特買得到的黑色杓子。
+say	I got you a request named ^880088Gift with heart^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088用心的禮物^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nThe high minister wanted mirrors made from Midgard crystal. There are many Manukan mirrors but he seems to prefer to Midgard ones.	[摩特卡]\n最高大臣想要用米德加爾特水晶做的鏡子。魔怒克的鏡子明明很多，他卻好像比較喜歡米德加爾特的。
+say	[Moltuka]\nI am actually a bit worried but there must be a reason for our 'wise' high minister.	[摩特卡]\n其實我有點擔心，不過我們「睿智的」最高大臣一定有他的理由吧。
+say	I got you a request named ^880088Respect for Taste 2^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088尊重品味 2^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nThe pub owner is requesting something this time. He wants 2 Pineapples and wants you to know that...	[摩特卡]\n這次是酒館老闆的委託。他想要 2 個鳳梨，還要我轉告你……
+say	[Moltuka]\nI might try to make a special cocktail. I am confident of doing it since I did make good poison.	[摩特卡]\n「我想試著調一杯特製雞尾酒。我連毒藥都做得很成功了，所以很有信心。」
+say	I got you a request named ^880088Resolution of the pub owner^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088酒館老闆的決心^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Moltuka]\nAgain....The pub owner's request. He wants 2 Melons and wants you to know that...	[摩特卡]\n又是……酒館老闆的委託。他想要 2 個哈密瓜，還要我轉告你……
+say	I got you a request named ^880088Rage of the pub owner^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088酒館老闆的憤怒^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Kalipo]\nHa ha ha, many other adventurers are giving a helping hand. I'll see you next time.	[卡利佛]\n哈哈哈，有很多其他冒險家在幫忙。下次再見吧。
+say	[Kalipo]\nPlease come back after checking\nprevious requests with the ^990099Hunting Dept. 2 Manager^000000.	[卡利佛]\n請先到^990099狩獵2課負責人^000000那裡確認之前的委託，再回來找我。
+say	[Kalipo]\nI do not have any additional requests. Please report to the ^990099Hunting Dept. 2 Manager^000000 at Operations to report request completion.	[卡利佛]\n我沒有其他委託了。要回報委託完成，請去業務處找^990099狩獵2課負責人^000000。
+say	[Kalipo]\nWelcome.\nAre you here for a request?	[卡利佛]\n歡迎。\n你是來接委託的嗎？
+say	[Kalipo]\nAs you know better\nand Laponte explained to you\nalready\nI just can offer you\none single request a day.	[卡利佛]\n你應該很清楚，\n拉馮泰也已經跟你說明過了，\n我一天\n只能給你\n一個委託。
+say	[Kalipo]\nFor sure\nyou will get more interesting\nrequest, after\nyou raise your levels\ndon't feel bad with\nthe simple request at first	[卡利佛]\n等你等級提升以後，\n一定會接到更有趣的\n委託，\n一開始是簡單的委託，\n別覺得失望。
+say	[Kalipo]\nI will check the list of\nrequests that came in today.	[卡利佛]\n我來查一下\n今天進來的委託清單。
+say	[Kalipo]\nHmm..\nI actually have something\njust right for you.	[卡利佛]\n嗯……\n其實我剛好有\n適合你的委託。
+say	[Kalipo]\nOur scout who went to Rapine is being attacked by cute child looking monsters.	[卡利佛]\n我們派去守護精靈那邊的偵察兵，被長得像可愛小孩的魔物攻擊了。
+say	[Kalipo]\nSo we need to hunt them inevitably, and you are the one for hunting them since you are not from Rapine.	[卡利佛]\n所以我們不得不獵殺牠們，而你不是守護精靈那邊的人，正適合去獵捕。
+say	I got you a request named ^990099A child on the flower^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^990099花上的孩子^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Kalipo]\nAre you aware of the child looking flower, Pinguicula? People say there has been a mutant of that flower.	[卡利佛]\n你知道長得像小孩的花「捕蟲堇妖」嗎？聽說出現了那種花的變種。
+say	[Kalipo]\nThey are very violent and aggressive so the troops from Rapine have been sent to slay them. Please go to check up and treat it before they are spread all over the area.	[卡利佛]\n牠們非常兇暴又有攻擊性，所以守護精靈那邊已經派部隊去討伐了。請在牠們擴散到整個地區之前，去查看並處理掉。
+say	I got you a request named ^990099Twisted Love^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^990099扭曲的愛^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Kalipo]\nSome mineral collectors are missing, and it seems to be done by nepenthes for sure.	[卡利佛]\n有些礦物採集者失蹤了，看來一定是豬籠草幹的。
+say	[Kalipo]\nNepenthes is similar to Mandragora. We gotta do something in order to protect people from more damage.	[卡利佛]\n豬籠草跟曼陀羅魔花很像。為了保護大家不再受害，我們得想想辦法。
+say	I got you a request named ^990099Dangerous Plant Removal^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^990099清除危險植物^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Kalipo]\nThey've discovered the centipede larva habitat. We can remove them now so there will be less mom centipedes.	[卡利佛]\n發現了變異蜈蚣幼蟲的棲息地。現在就把牠們清除掉，母蜈蚣就會變少。
+say	[Kalipo]\nWould you find them and kill them? You will have to be careful with the mom centipedes around them.	[卡利佛]\n你可以找到牠們並消滅嗎？要小心周圍的母蜈蚣。
+say	I got you a request named ^990099Larva Extermination^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^990099消滅幼蟲^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Kalipo]\nMiners heading to Nidhogg's nest, it's been reported that the miners were attacked by a strange thing.	[卡利佛]\n有報告指出，前往尼德霍格巢穴的礦工被奇怪的東西攻擊了。
+say	[Kalipo]\nIt's said that it was human looking water, but it must be an evil thing which is not water spirit. Perhaps the Nidhogg Dungeon is the origin so please visit there to check up.	[卡利佛]\n據說是長得像人的水，但那一定不是水精靈，而是邪惡的東西。源頭可能在尼德霍格地城，請去那裡查看。
+say	I got you a request named ^990099Demon of Water^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^990099水之惡魔^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Kalipo]\nTatachos were originally beautiful birds, and they could fly. But since they settled here where there is no natural enemy, they started to be fat and lazy,	[卡利佛]\n塔塔丘原本是會飛的美麗鳥兒。可是自從牠們在這個沒有天敵的地方定居後，就變得又胖又懶，
+say	[Kalipo]\nAnd finally they became like now, so ugly birds. You will be a good natural enemy for them.	[卡利佛]\n最後就變成現在這副醜樣子了。你會是牠們很好的天敵。
+say	I got you a request named ^990099Bird with ugly face^000000 You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^990099長相醜陋的鳥^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Laponte]\nHa ha ha, many other adventurers are giving a helping hand. I'll see you next time.	[拉馮泰]\n哈哈哈，有很多其他冒險家在幫忙。下次再見吧。
+say	[Laponte]\nI do not have any additional requests. Please report to the ^990099Hunting Dept. 1 Manager^000000 at Operations to report request completion.	[拉馮泰]\n我沒有其他委託了。要回報委託完成，請去業務處找^990099狩獵1課負責人^000000。
+say	[Laponte]\nPlease come back after checking\nprevious requests with the ^990099Hunting Dept. 1 Manager^000000.	[拉馮泰]\n請先到^990099狩獵1課負責人^000000那裡確認之前的委託，再回來找我。
+say	[Laponte]\nWelcome.\nAre you here for a request?	[拉馮泰]\n歡迎。\n你是來接委託的嗎？
+say	[Laponte]\nI'm responsible of allocating\nrequests from other departments\nrelated to hunting\nmonsters to\nadventurers.	[拉馮泰]\n我負責把其他部門\n跟獵捕魔物有關的委託\n分配給\n冒險家們。
+say	[Laponte]\nEach adventurer is randomly assigned\nto one request each day\nand the range of the request\nassigned is limited to\nthe adventurer's training level.	[拉馮泰]\n每位冒險家每天會隨機分配到\n一個委託，\n分配到的委託範圍\n會依冒險家的修練程度\n而有所限制。
+say	[Laponte]\nAdvanced jobs are assigned\nto adventurers who\nadvance in their battle skills\nso no need to be upset if\nyour first few requests are small.	[拉馮泰]\n戰鬥能力越強的冒險家，\n分配到的工作就越高級，\n所以一開始的委託規模小，\n也不用失望。
+say	[Laponte]\nI will check the list of\nrequests that came in today.	[拉馮泰]\n我來查一下\n今天進來的委託清單。
+say	[Laponte]\nHmm..\nI actually have something\njust right for you.	[拉馮泰]\n嗯……\n其實我剛好有\n適合你的委託。
+say	[Laponte]\nThis is a very small request. Baby dragons that hatch near Yggdrasilberry roots are reported to be hatching nearby.	[拉馮泰]\n這是個很小的委託。有報告說，在天地樹果實根部附近孵化的小龍，正在附近陸續孵出來。
+say	[Laponte]\nEliminating the baby dragon is important but we mustn't ignore that removing the root cause will prevent this request from coming up again in the future.	[拉馮泰]\n消滅小龍很重要，不過也別忘了，只要除掉根本原因，以後就不會再有這種委託了。
+say	I got you a request named ^880088Remove Root Cause^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088根除原因^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Laponte]\nReceived reports of sightings of an unknown huge winged insect near the Rapine camp recently.	[拉馮泰]\n最近接到報告，在守護精靈營地附近目擊到不明的巨大有翅昆蟲。
+say	[Laponte]\nWe don't know how far the infestation of this insect may spread so please exterminate as many as you spot.	[拉馮泰]\n不知道這種昆蟲會擴散到多遠，所以看到多少就請消滅多少。
+say	I got you a request named ^880088Violent Winged Insect^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088兇暴的有翅昆蟲^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Laponte]\nThis just came in from colleagues working in the mine.	[拉馮泰]\n這是剛從在礦場工作的同事那裡傳來的。
+say	[Laponte]\nThe baby dragons living near Yggdrasilberry roots are destroying the grounds near the mines. It will get dangerous if we don't take care of it.	[拉馮泰]\n住在天地樹果實根部附近的小龍正在破壞礦場附近的地面。不處理的話會很危險。
+say	[Laponte]\nPlease wipe out the baby dragons near Yggdrasilberry.	[拉馮泰]\n請消滅天地樹果實附近的小龍。
+say	I got you a request named ^880088Work Interference^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088妨礙工作^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Laponte]\nA new race called Naga was found inhabiting the swamp near the Rapine camp.	[拉馮泰]\n在守護精靈營地附近的沼澤，發現有一個叫那迦的新種族棲息。
+say	[Laponte]\nThe problem is that they are primitive intellectuals and are violent.	[拉馮泰]\n問題是，牠們具有原始的智慧，而且很兇暴。
+say	[Laponte]\nWe will have many conflicts with them in the future if they expand their colony. Please go eliminate the adult Nagas.	[拉馮泰]\n要是牠們擴大聚落，以後跟牠們的衝突會越來越多。請去消滅成年的那迦。
+say	I got you a request named ^880088Intelligent Snakes^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088聰明的蛇^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Laponte]\nWe get continuous reports of sightings of a legendary winged white horse near by the Rapine base.	[拉馮泰]\n不斷有人回報，在守護精靈基地附近目擊到傳說中有翅膀的白馬。
+say	[Laponte]\nCan you go there in person and take a look? ... 	[拉馮泰]\n你可以親自去看看嗎？……
+say	[Laponte]\nIt could be a hallucination so please make sure to touch it with your bare hand to make sure it is a living creature.	[拉馮泰]\n說不定是幻覺，所以請務必親手摸摸看，確定那是活生生的生物。
+say	I got you a request named ^880088Legendary Creature^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088傳說中的生物^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Laponte]\nCentipede's reproduction is another problem but also their appetite is threatening own survival.	[拉馮泰]\n變異蜈蚣的繁殖是個問題，牠們的食量更是威脅到我們的生存。
+say	[Laponte]\nThey absorb Bradium minerals and damage our mining grounds	[拉馮泰]\n牠們會吸收鈽鐳礦物，破壞我們的採礦場。
+say	[Laponte]\nMany of our Sapha colleagues have lost their lives to the Centipedes. Please exterminate them.	[拉馮泰]\n我們有很多邪派同胞都死在變異蜈蚣手上。請消滅牠們。
+say	I got you a request named ^880088Insects with an Appetite^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088食量驚人的昆蟲^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Laponte]\nGot a report that Bradium raw minerals in the mines are alive.	[拉馮泰]\n接到報告說礦場裡的鈽鐳原礦活過來了。
+say	[Laponte]\nLooks like Bradium raw minerals were turned into Golems by an ancient spell and now we may need to close down our mines because of them. Can you please go and eliminate them? 	[拉馮泰]\n看來鈽鐳原礦被古代咒術變成了巨人，我們可能得因為牠們關閉礦場。可以請你去消滅牠們嗎？
+say	I got you a request named ^880088Moving Rocks^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088會動的岩石^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nThat's okay.\nWe are not that unfortunate to receive help from you.	[弗拉]\n不用了。\n我們還沒落魄到需要你幫忙。
+say	[Pura]\nHave you already met the ^990099Supply Dept. 1 Manager^000000 at Operations? I will give you a new request after you clear your request history.	[弗拉]\n你已經去業務處見過^990099補給1課負責人^000000了嗎？等你清除委託紀錄後，我再給你新的委託。
+say	[Pura]\nI don't have any requests for you now. Report back to the ^990099Supply Dept. 1 Manager^000000 at Operations after you complete all requests.	[弗拉]\n我現在沒有委託可以給你。完成所有委託後，請去業務處向^990099補給1課負責人^000000回報。
+say	[Pura]\nWelcome.\nWhat brings you here?	[弗拉]\n歡迎。\n有什麼事嗎？
+say	[Pura]\nAdventurers help me\ndeliver various items\nproduced here to\nother parts of the\narea.	[弗拉]\n冒險家們幫我把\n這裡生產的各種物品\n運送到\n這一帶的其他地方。
+say	[Pura]\nThere is no restrictions\nto the job but\nsome jobs are difficult than others.	[弗拉]\n工作沒有什麼限制，\n不過有些工作比較困難。
+say	[Pura]\nPlease see me any time\nonce you are ready.	[弗拉]\n準備好的話，\n隨時來找我。
+say	[Pura]\nI will check the list of\nrequests that came in today.	[弗拉]\n我來查一下\n今天進來的委託清單。
+say	[Pura]\nHmm..\nI actually have something\njust right for you.	[弗拉]\n嗯……\n其實我剛好有\n適合你的委託。
+say	[Pura]\nThey say that this area was a wetland very long ago. But for some reason the environment has changed gradually over the years.	[弗拉]\n聽說這一帶很久以前是濕地。不過不知道為什麼，環境這些年來漸漸改變了。
+say	[Pura]\nThere is a patch of land nearby the Rapine camp that is still preserved. Can you bring back a Withered Flower sample? It will be a good sample to research on environmental changes.	[弗拉]\n守護精靈營地附近還有一塊保存下來的土地。你可以帶枯花的樣本回來嗎？那會是研究環境變化的好樣本。
+say	I got you a request named ^880088Withered Flower^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088枯花^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nThe Bradium refine machinery is broken and now we are short supplying refined Bradium to our colleagues working at the mine.	[弗拉]\n鈽鐳精煉機器故障了，現在供應給礦場同事的精製鈽鐳不夠。
+say	[Pura]\nSo we are using all our adventurers to help collect refined Bradium. Please bring back 3 refined Bradiums from the Bradium Golem.	[弗拉]\n所以我們動員所有冒險家幫忙蒐集精製鈽鐳。請從鈽鐳巨人身上帶 3 個精製鈽鐳回來。
+say	I got you a request named ^880088Welcomed Mineral^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088受歡迎的礦物^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nI have a request to bring in 16 Dragon's Manes.	[弗拉]\n有個委託要帶 16 個龍的鬃毛來。
+say	[Pura]\nDragon's Mane is only dropped in small volumes by the Dracos and is very valuable. It is used in our indigenous designs in our flags, clothes and field equipment.	[弗拉]\n龍的鬃毛只有暴躁龍會少量掉落，非常珍貴。我們的旗幟、衣服和野外裝備上的傳統圖樣都會用到它。
+say	I got you a request named ^880088Valuable Textile^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088珍貴的布料^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nThis is a request from the pub for the food of people from other worlds. They want Dragon Tails to use as a cooking ingredient for field food that can be stored extensively.	[弗拉]\n這是酒館為了異世界人的食物提出的委託。他們想要龍尾，當作可以長期保存的野外食物的料理食材。
+say	[Pura]\nSo humans like this. Please bring back 6 of them.	[弗拉]\n原來人類喜歡這種東西啊。請帶 6 個回來。
+say	I got you a request named ^880088Curious Meat^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088令人好奇的肉^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nThe path that goes out of the city is now a hazardous icy road because of the snow we've been getting.	[弗拉]\n因為一直在下雪，通往城外的路變成了危險的結冰路面。
+say	[Pura]\nSpreading Pieces of Egg Shells will help and we need a lot of them. Around 26 or so will do.	[弗拉]\n撒上蛋殼碎片會有幫助，我們需要很多。大概 26 個左右就夠了。
+say	I got you a request named ^880088Materials to Clear Snow^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088除雪材料^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nThe Bradium Processing Machinery emits tremendous heat when used and cannot be stabilized with any kind of water.	[弗拉]\n鈽鐳加工機器運轉時會產生驚人的高熱，用什麼水都無法讓它穩定下來。
+say	[Pura]\nSo we mix Crystalized Teardrops obtained from Aqua Elementals from melted snow. This is a material we need daily so please bring back 6 of them.	[弗拉]\n所以我們會把從水精靈身上取得的眼淚結晶，混進融化的雪水裡。這是每天都需要的材料，請帶 6 個回來。
+say	I got you a request named ^880088Best Cooler Material^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088最佳冷卻材料^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nThe Supply Manager has urgently requested paint to use on building maintenance throughout the city.	[弗拉]\n補給負責人緊急要求油漆，要用在全城的建築維修上。
+say	[Pura]\nHe can make enough paint by using the Fluorescent Liquid obtained from Aqua Elementals. Please bring back 26 containers of it.	[弗拉]\n只要用從水精靈身上取得的螢光色的液體，他就能做出足夠的油漆。請帶 26 瓶回來。
+say	I got you a request named ^880088Best Paint^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088最好的油漆^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nThe valuable interior water bottle in the minister's room is broken. They won't be able to find who did it because there are so many visitors every day.	[弗拉]\n大臣房間裡那個珍貴的室內水瓶破了。每天訪客那麼多，根本找不到是誰弄的。
+say	[Pura]\nCan you please bring me this valuable item from Aqua Elemental? I only need 1.	[弗拉]\n可以請你從水精靈身上幫我取得這個珍貴的物品嗎？我只需要 1 個。
+say	I got you a request named ^880088Rare Valuable^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088稀有珍品^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nLining supplies for armor for the Guards are all out.	[弗拉]\n警衛盔甲的內襯材料全用完了。
+say	[Pura]\nThe scale shell from Naga are perfect lining material. Please bring back 18 of them.	[弗拉]\n那迦的鱗片皮膚是完美的內襯材料。請帶 18 個回來。
+say	I got you a request named ^880088Armory Material^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088盔甲材料^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Pura]\nI got you a request named lining material for armor supplied to the guard commanders. They are different from ordinary lining.	[弗拉]\n我接到一個委託，是要供應給警衛隊長們的盔甲內襯材料。跟一般的內襯不一樣。
+say	[Pura]\nPlease bring me 11 shining scales of Naga. I don't think it will be much trouble for you.	[弗拉]\n請帶 11 個那迦的發亮鱗片給我。我想對你來說應該不會太麻煩。
+say	I got you a request named ^880088Advanced Armory Material^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088高級盔甲材料^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nIt is pretty embarassing that you are looking for a request with your level, you know that?	[德拉契斯]\n以你的等級來找委託，你不覺得有點丟臉嗎？
+say	[Tragis]\nCalculate your request activities with the ^990099Supply Dept. 2 Manager^000000 at Operations and then come back.	[德拉契斯]\n請先到業務處找^990099補給2課負責人^000000結算你的委託，再回來找我。
+say	[Tragis]\nI don't have any requests for you now. Report back to the ^990099Supply Dept. 2 Manager^000000 at Operations after you complete all requests.	[德拉契斯]\n我現在沒有委託可以給你。完成所有委託後，請去業務處向^990099補給2課負責人^000000回報。
+say	[Tragis]\nWelcome.\nWhat brings you here?	[德拉契斯]\n歡迎。\n有什麼事嗎？
+say	[Tragis]\nPura will explain the detail about the supply job. I'm soooo busy as you can see.	[德拉契斯]\n補給工作的細節弗拉會跟你說明。你也看到了，我超～級忙的。
+say	[Tragis]\nI just got a request. It's good that none of us wasted time.	[德拉契斯]\n我剛好接到一個委託。我們都沒浪費時間，真是太好了。
+say	[Tragis]\nIt's time to repair the trumpets for Mine supervisors.	[德拉契斯]\n該修理礦場監工的號角了。
+say	[Tragis]\nBecause those trumpets are necessary to control the miners. The mystic horn from Cornus is the perfect trumpet material, please get 5 pieces of them.	[德拉契斯]\n因為要指揮礦工就需要那些號角。獨角飛馬的魔力長角是最好的號角材料，請拿 5 個來。
+say	I got you a request named ^880088Supervisor's Tool^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088監工的工具^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nIt seems that there isn't enough amount of fur which is for the adventurers.	[德拉契斯]\n給冒險家用的毛皮好像不太夠。
+say	[Tragis]\nIt will be necessary to get some fur from Tatacho. 21 lumps will be enough.	[德拉契斯]\n得從塔塔丘身上取得一些毛皮才行。21 塊就夠了。
+say	I got you a request named ^880088Preparation for Heating^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088準備暖氣^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nThere was a request from the pub to collect 27 bug legs.	[德拉契斯]\n酒館來了一個委託，要蒐集 27 個昆蟲後腳。
+say	[Tragis]\nThey don't wanna reveal the reason why they need them. Anyway, thank you.	[德拉契斯]\n他們不想透露為什麼需要這些。總之，謝謝你了。
+say	I got you a request named ^880088Suspicious Food^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088可疑的食物^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nZargon is very popular among the residents here. It's a beautiful, round shaped ball and can be used as a adhesive when its powder is mixed with water.	[德拉契斯]\n剎勒空結晶在這裡的居民之間很受歡迎。它是漂亮的圓球，把粉末和水混合後還能當黏著劑用。
+say	[Tragis]\nHeard that it's very common material from the adventurers' land. Would you get some? It will be enough with 26 Zargons.	[德拉契斯]\n聽說在冒險家的國度，那是很常見的材料。你可以幫忙拿一些來嗎？26 個剎勒空結晶就夠了。
+say	I got you a request named ^880088Useful Material^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088實用的材料^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nThere is a request which is to find a material to be used for every quarter's building repair work.	[德拉契斯]\n有個委託是要找每季建築維修工程要用的材料。
+say	[Tragis]\nPlease get 13 Solid shells which can be obtained from Centipede and Centipede Larva. It will be very useful for the repair work.	[德拉契斯]\n請拿 13 個堅硬外皮來，可以從變異蜈蚣和變異蜈蚣幼蟲身上取得。這對維修工程很有用。
+say	I got you a request named ^880088Essential Material for Construction^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088建築必需材料^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nYou need to get 16 Strong vines which can be got from nepenthes. It's a vital material for building repair work.	[德拉契斯]\n你要去拿 16 個堅韌的藤蔓，可以從豬籠草身上取得。那是建築維修不可或缺的材料。
+say	I got you a request named ^880088Essential Material for Construction 2^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088建築必需材料 2^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nThe guard need many sharp leaves for a decoration reason. Some other adventurers started searching them.	[德拉契斯]\n警衛為了裝飾需要很多尖銳的葉子。已經有其他冒險家開始在找了。
+say	[Tragis]\nThey need pretty many quantity of the leaves so they want 26 sharp leaves from you. I know it's hard. Wish you good luck!	[德拉契斯]\n他們需要的葉子數量很多，所以想請你拿 26 個尖銳的葉子。我知道很辛苦，祝你好運！
+say	I got you a request named ^880088Decoration arrangement^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088裝飾布置^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nThe pub owner is in trouble due to many adventurers from outside.	[德拉契斯]\n外地來的冒險家太多，酒館老闆正傷腦筋。
+say	[Tragis]\nHe wishes to have an utensil which can be used simply and instantly, something like a wide leaf.	[德拉契斯]\n他希望有一種簡單、隨手就能用的器皿，像是寬大的葉子那樣。
+say	I got you a request named ^880088Instant Receptacle^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088即用容器^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nThere have been couple of attacks in mine. It must be those Nepenthes that were trying to attack miners.	[德拉契斯]\n礦場發生了好幾起襲擊事件。一定是那些想攻擊礦工的豬籠草幹的。
+say	[Tragis]\nIn order to make the medicine, we need 16 brown roots. Find and bring them.	[德拉契斯]\n為了做藥，我們需要 16 個褐色樹根。去找來帶給我。
+say	I got you a request named ^880088Not enough medicine^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088藥品不足^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Tragis]\nThe pub owner came by and blamed and blamed about the big appetite of you guys.	[德拉契斯]\n酒館老闆跑來一直抱怨你們這些人食量太大。
+say	[Tragis]\nHe said he has no more stock of honey and fruits. 2 jugs of honey will be enough to soothe him.	[德拉契斯]\n他說蜂蜜和水果都沒有存貨了。2 罐蜂蜜應該就能安撫他了。
+say	I got you a request named ^880088Honey robber^000000. You can check details of the request and who to report back to by opening the ^990099Quest Window^000000.	我給了你名為^880088蜂蜜小偷^000000的委託。打開^990099任務視窗^000000就能查看委託的詳細內容和回報對象。
+say	[Doha]\nWhat is it?\nYou don't look like you have any business with me.\nIf you don't, please leave now.	[都夏]\n什麼事？\n你看起來不像跟我有什麼事要辦。\n沒事的話，請馬上離開。
+say	[Doha]\nWho is asking?\nIf you are in the wrong room, please leave now.	[都夏]\n是誰？\n如果你走錯房間了，請馬上離開。
+menu	Came to meet the inspector.	我是來見督察的。
+say	[Doha]\nMe?\nAre you the person the captain was speaking of?\nWhat was the name...\n{*}?	[都夏]\n我？\n你就是隊長說的那個人嗎？\n名字是什麼來著……\n{*}？
+say	[Doha]\nHmm.. I don't know why you were chosen but I guess they trusted you enough.\nI heard you were chosen to visit El Dicastes, the capital city of Sapha.	[都夏]\n嗯……我不知道為什麼會選上你，不過看來他們很信任你。\n聽說你被選中前往邪派的首都艾爾迪卡斯特。
+say	[Doha]\nI have a secret mission for you regarding this visit.\nMore like an order.	[都夏]\n關於這次的拜訪，我有個秘密任務要交給你。\n應該說是命令。
+say	[Doha]\nI'm the inspector dispatched from the home country because of the report case.\nWe are working on investigating the truth behind the reported case.	[都夏]\n我是因為報告書事件，從本國派來的督察。\n我們正在調查這起事件背後的真相。
+menu	Report case?	報告書事件？
+say	[Doha]\nYou haven't heard of it?\nI thought you already knew..\nSo you're not the one that collected the report back then?	[都夏]\n你沒聽說嗎？\n我還以為你已經知道了……\n所以當時把報告書找回來的人不是你？
+say	[Doha]\nWhen the expedition was dispatched before\nthere was a general report on our research results on various categories\nand the messenger that was carrying this report back to home country was attacked.	[都夏]\n之前派遣遠征隊時，\n有一份統整我們各領域研究成果的總報告書，\n負責把報告書送回本國的信差遭到了襲擊。
+say	[Doha]\nLuckily the report wasn't stolen completely\nand we did get the report after painstakingly restoring it.\nThe important thing is who did this.	[都夏]\n幸好報告書沒有被整份搶走，\n我們費了好大的工夫才把它修復回來。\n重要的是，這是誰幹的。
+say	[Doha]\nAs you already know the expedition here is an alliance of 3 countries.\nAnd we aren't all in good terms.\nThat is why Hibba Agip was put in charge by the captain and upper management because he isn't attached to any of the countries.	[都夏]\n你也知道，這裡的遠征隊是 3 個國家的聯盟。\n而我們彼此的關係並不融洽。\n所以隊長和上層才讓不屬於任何一國的希巴 阿吉普負責。
+say	[Doha]\nBut the important thing is which country was behind this\nand why would they do such a thing when we must promote peace and cooperation.	[都夏]\n重要的是，到底是哪個國家在背後主使，\n明明大家該促進和平與合作，為什麼要做這種事。
+say	[Doha]\nThat is why I was dispatched here to investigate on.\nI've come across an unexpected information during my investigation.	[都夏]\n所以我才被派來這裡調查。\n調查過程中，我得到了意想不到的情報。
+say	[Doha]\nDo you know the Cat Merchant?\nThey are also doing business nearby.\nOne of the Cat Merchants\nspilled this information to me.	[都夏]\n你知道貓咪手商人嗎？\n他們也在這附近做生意。\n其中一位貓咪手商人\n向我透露了這個情報。
+say	[Doha]\nI was investigating at the location assumed to be where the attack took place\nwhen I met a cat. Well.. I don't know what else I'm supposed to call them.	[都夏]\n我在推測是襲擊發生地點的地方調查時，\n遇到了一隻貓。嗯……我也不知道還能怎麼稱呼他們。
+say	[Doha]\nBut it turns out, I was lucky to meet this cat.\nBecause he turned out to be a witness to the case.	[都夏]\n不過結果證明，能遇到那隻貓是我運氣好。\n因為他正是這起事件的目擊者。
+menu	Witness!	目擊者！
+menu	Who did it?	是誰幹的？
+say	[Doha]\nSigh...\nHe did witness the case but the description I got was...\nsuspicious at first.	[都夏]\n唉……\n他是目擊了事件，可是我聽到的描述……\n一開始讓人很懷疑。
+say	[Doha]\nWell... the cat said in his own words.\nhe might be one of us because he was very agile and quick.	[都夏]\n嗯……照那隻貓自己的說法，\n對方動作非常敏捷又快，說不定是他們的同類。
+menu	Same race? Cat?	同類？貓？
+say	[Doha]\nYes.\nI heard the cat say that with my own ears.\nHe said he went back to the place to see if it was a lost friend of his.	[都夏]\n沒錯。\n我親耳聽到那隻貓這麼說的。\n他說他還回到現場，想看看是不是他走失的朋友。
+say	[Doha]\nHmm... my throat is soar from talking too much.\nLet's continue later after I get some rest.\nI think I need a cup of water.	[都夏]\n嗯……話說太多，喉嚨好痛。\n等我休息一下再繼續吧。\n我想我需要一杯水。
+say	[Doha]\nThank you.\nI'm a little tired now.\nI hope to see you next time.	[都夏]\n謝謝你。\n我現在有點累了。\n希望下次再見。
+say	[Doha]\nWow.... they say this is the water melted from the snow from the snowy fields.\nVery refreshing, don't you agree?\n....	[都夏]\n哇……聽說這是雪原的雪融化而成的水。\n真清爽，你不覺得嗎？\n……
+say	[Doha]\nThen back to the story.\nSo I asked why the cat thought it was his own kind.	[都夏]\n那麼回到正題。\n我問那隻貓，為什麼會覺得對方是他的同類。
+say	[Doha]\nHe said the attacker had a wonderful tail and attractive ears.\nHard to believe.	[都夏]\n他說襲擊者有一條漂亮的尾巴和迷人的耳朵。\n真令人難以置信。
+menu	It was a cat?	是貓嗎？
+say	[Doha]\nNo. I asked the same question.\nAnd he said the attacker looked more like me.\nMeaning humanlike to be precise.	[都夏]\n不。我也問了同樣的問題。\n他說襲擊者長得比較像我。\n準確地說，就是像人類。
+say	[Doha]\nYes. A human male.\nHe said ^4d4dff the attacker had attractive ears and a sleek and glossary tail^000000!	[都夏]\n沒錯，一個人類男性。\n他說^4d4dff襲擊者有迷人的耳朵和一條光滑亮麗的尾巴^000000！
+menu	Could it be a hobby?	會不會是個人嗜好？
+say	[Doha]\nAre you talking about the Kitty Band that was popular in Prontera?\nIf a full grown male was wearing one of those... and also a tail?	[都夏]\n你是說在普隆德拉很流行的貓耳髮圈嗎？\n一個成年男人戴著那種東西……還加上尾巴？
+menu	Was he in disguise?	他是不是變裝了？
+menu	Taste should be respected.	個人品味應該被尊重。
+say	[Doha]\nI agree.\nI think one of the countries is behind this.\nI honestly think both the Sapha and Rapine won't get anything out of this.	[都夏]\n我同意。\n我認為是某個國家在背後主使。\n老實說，我覺得邪派和守護精靈都不會從中得到任何好處。
+say	[Doha]\nI guess it will only be a way of hiding you are from.\nDisguised as a cat, that is!	[都夏]\n我想那只是為了隱藏自己的來歷。\n也就是變裝成貓！
+say	[Doha]\n....................\n............Of course\ndifferent tastes should be respected.	[都夏]\n……\n……當然，\n不同的品味是應該被尊重的。
+say	[Doha]\n....Ahem.\nMy conclusion is\nSomeone disguised themselves ridiculously in order to hide where they came from!	[都夏]\n……咳咳。\n我的結論是，\n有人為了隱藏自己的來歷，做了荒唐的變裝！
+say	[Doha]\nSo what we need to do now is\nFinding a guy with cat ears.\nBut I'm not so sure he will have them on him now.	[都夏]\n所以我們現在要做的，\n就是找出戴貓耳的傢伙。\n不過我不確定他現在還會戴著。
+say	[Doha]\nBut as the Cat Merchant mentioned, we shouldn't rule out the possibility that he might be from a third party.\nThen what could his motives be.	[都夏]\n不過就像貓咪手商人說的，也不能排除他是第三方勢力的可能。\n那他的動機會是什麼呢。
+say	[Doha]\nLet's start simple before it gets too complicated.\nI heard you are visiting El Dicastes, the capital city of Sapha.	[都夏]\n在事情變得太複雜之前，先從簡單的開始吧。\n聽說你要前往邪派的首都艾爾迪卡斯特。
+say	[Doha]\nWhether it is a cat or dog\nPlease try to collect information on a guy with animal ears.	[都夏]\n不管是貓還是狗，\n請試著蒐集有動物耳朵的傢伙的情報。
+say	[Doha]\nI will continue on searching and investigating Manuk and Splendide from here.\nI need you to investigate during your journey and also at El Dicastes.	[都夏]\n我會從這裡繼續搜索調查魔怒克和史波浪壯麗。\n我需要你在旅途中和艾爾迪卡斯特進行調查。
+say	[Doha]\nThis is a very important mission.\nThere is a delicate conflict between the three countries\nand there might be a possibility of an unknown third party.	[都夏]\n這是非常重要的任務。\n三國之間存在微妙的衝突，\n也可能有我們不知道的第三方勢力。
+say	[Doha]\nAnd why did the attacker only interfered instead of stealing the whole report.\nwe need to the purpose.	[都夏]\n還有，襲擊者為什麼只是妨礙，而沒有把整份報告書搶走？\n我們必須查出他的目的。
+say	[Doha]\nPlease bring back some clues. Anything you come by during your journey\nPlease report back to me if you have anything leads.	[都夏]\n請帶些線索回來。旅途中遇到的任何事都行，\n有什麼頭緒的話，請向我回報。
+say	[Doha]\nI will investigate Manuk and Splendide.\nSo you will have to look for clues in El Dicastes.	[都夏]\n我會調查魔怒克和史波浪壯麗。\n所以你要在艾爾迪卡斯特尋找線索。
+say	[Doha]\nAbout the guy with animal ears.\nIt will be a tough mission but I know you will do well.	[都夏]\n關於那個有動物耳朵的傢伙。\n這會是艱難的任務，不過我知道你一定能辦好。
+say	[Doha]\nHow is the investigation going?\nPlease try your best.\nnot to break the parallel relationship between countries.	[都夏]\n調查進行得怎麼樣？\n請盡力而為，\n別破壞了各國之間的平衡關係。
+say	[Doha]\nHow is the investigation going?\nDo you have any significant status?	[都夏]\n調查進行得怎麼樣？\n有什麼重大進展嗎？
+say	You share the details regarding Diel, Cheshire, Ahat and the crack of dimension.\nYou give him a clot of blood, shells and a magical stone as evidence.	你把狄奧、契休、阿哈特和次元裂縫的詳細情形告訴他。\n並交給他一塊血塊、外皮和魔石作為證據。
+say	[Doha]\nHmm..\nI actually gave the same mission to all other people heading for El Dicastes.	[都夏]\n嗯……\n其實我把同樣的任務交給了所有前往艾爾迪卡斯特的人。
+say	[Doha]\nThey have all brought information based on assumptions.\nMeaning your evidences are not much different from the others.	[都夏]\n他們帶回來的都是根據推測得出的情報。\n也就是說，你的證據跟其他人的差不了多少。
+say	[Doha]\nAt least we found out one thing.\nAt least we now know that the attacker is not from the three countries of Midgard.\nBut this is only an assumption.	[都夏]\n至少我們弄清楚了一件事。\n至少現在知道襲擊者不是來自米德加爾特的三個國家。\n不過這也只是推測。
+say	[Doha]\nDetails of the report will be verified by a superior authority and a schedule for the next step will be given.\nThank you.	[都夏]\n報告的詳細內容會由上級機關確認，並安排下一步的時程。\n謝謝你。
+say	[Doha]\nPlease have this.\nThis is a reward for your services up to now.\nYou deserve this for the hardship you are going through in another world.	[都夏]\n請收下這個。\n這是你到目前為止的辛勞報酬。\n你在異世界吃了這麼多苦，這是你應得的。
+say	[Doha]\n....\nSapha and Rapine, which ever.\nI have something more urgent.	[都夏]\n……\n邪派族也好，守護精靈也罷，都無所謂。\n我還有更緊急的事。
+menu	Can you repeat that?	你可以再說一次嗎？
+say	[Doha]\n..? \nI didn't say a thing.\nI guess you heard wrong.\nWill you leave now? Because I have to organize a report.	[都夏]\n……？\n我什麼也沒說啊。\n大概是你聽錯了吧。\n你可以離開了嗎？我得整理報告書。
+say	You are missing evidence to submit with your report:\nClotted Bloodstain, Piece of Frozen Skin, Strange Magic Stone.\nYou will have to collect the items again.	你缺少要和報告一起提交的證據：\n凝固的血跡、冰凍的皮膚碎片、奇怪的魔石。\n你得重新蒐集這些物品。
+say	[Doha]\nThere won't be any changes to the current policy.\nHome land will continue to review the contents of your reports.\n[Doha]\nAll we can do for now is\ndo our best, right?\nHe says its kindly but his eyes have a get out and do your work kind of look.	[都夏]\n目前的方針不會有任何改變。\n本國會繼續審查你的報告內容。\n[都夏]\n我們現在能做的，\n就是盡力而為，對吧？\n他說得很客氣，眼神卻寫著「快出去做你的事」。
+say	[Shay]	[夏伊]
+say	.. Burman Flone.	……Burman Flone。
+say	Boring. What is it?	好無聊。什麼事？
+say	Sigh... Ready to order?	唉……要點餐了嗎？
+say	Another failure?.\nI'm talking to myself. Don't bother.\nWhat do you want?	又失敗了？\n我在自言自語，別理我。\n你要什麼？
+menu	Order.	點餐。
+say	[Shay]\nWhat will it be?\nI have Tropical Sograt and Vermilion on the Beach flown in from Morocc.\nA bit on the expensive side though.	[夏伊]\n要點什麼？\n我這裡有從夢羅克空運來的熱帶蘇格拉特飲料和朱紅色海灘飲料。\n不過價格有點貴就是了。
+menu	Tropical Sorgrat - 2000z	熱帶蘇格拉特飲料 - 2000z
+menu	Vermilion on the Beach - 2000z	朱紅色海灘飲料 - 2000z
+say	[Shay]\nHere.. \n......Hmmm...\nNah.	[夏伊]\n給你……\n……嗯……\n算了。
+menu	Tropical Sorgrat	熱帶蘇格拉特飲料
+menu	Vermillion on the Beach.	朱紅色海灘飲料
+say	[Shay]\nHere is your {*}.	[夏伊]\n這是你的{*}。
+say	[Shay]\n{*} is 2000 Zeny.\nWhat is it so expensive?\nThen you try to bring it all the way here.	[夏伊]\n{*}要 2000 Zeny。\n你說為什麼這麼貴？\n那你自己試試看大老遠把它運來這裡啊。
+say	[Shay]\nIf you haven't registered at Diel yet, you better do it soon.\nThat is the only way to start receiving requests and guarantee your safety here.	[夏伊]\n如果你還沒去狄奧登記，最好快點去。\n只有這樣才能開始接委託，也才能保障你在這裡的安全。
+say	[Shay]\nTo avoid conflicts apart from diplomatic trouble\nit is always better to respect each sides agreement.\nDon't you agree?	[夏伊]\n除了外交上的麻煩，為了避免衝突，\n尊重雙方的協議總是比較好的。\n你不覺得嗎？
+say	[Shay]\nNot that busy but I don't want to do it.	[夏伊]\n也不是很忙，就是不想做。
+say	[Shay]\nI don't want to talk about personal stuff.\nBut do you have any questions?	[夏伊]\n我不想聊私事。\n不過你有什麼問題嗎？
+menu	Tell me about yourself	說說你自己吧
+menu	About Sapha	關於邪派
+menu	About other races	關於其他種族
+menu	....Hmm..	……嗯……
+say	[Shay]\nMe?\n.If you are asking about my name, it is written on my badge here.\nIt's Shay.	[夏伊]\n我？\n如果你問的是我的名字，就寫在我這裡的名牌上。\n我叫夏伊。
+menu	Not that	不是那個
+say	[Shay]\nHmm. Then should I tell you the story on how I settled here?\nThe first to apply to expedite here\nwhere the Assassins.	[夏伊]\n嗯。那要我說說我是怎麼在這裡定居的嗎？\n最先申請遠征到這裡的，\n是刺客。
+say	[Shay]\nI was one of them.\nThat is how I got to reach this place before anyone else did\nAnd that is how the base of the expedition camp was built.	[夏伊]\n我就是其中之一。\n所以我才比任何人都早抵達這裡，\n遠征隊營區的基礎也是這樣建立起來的。
+say	[Shay]\nBut you know.\nI thought I'd return to my hometown and retire.\nBut El Dicastes contacted me.	[夏伊]\n不過啊，\n我本來想回老家退休的，\n結果艾爾迪卡斯特跟我聯絡了。
+say	[Shay]\nThey requested if I could open a place for us outsides to feel comfortable with.\nThey also were considerate enough to build it in Midgard style.	[夏伊]\n他們問我能不能開一間讓我們這些外地人待得舒服的店。\n還很貼心地蓋成了米德加爾特風格。
+say	[Shay]\nSo the framework and style,\narchitect was brought in..\nand then I found myself managing the whole project?	[夏伊]\n於是從結構到風格，\n連建築師都請來了……\n然後我就發現整個案子都變成我在管了？
+say	[Shay]\nAnd...\nthat is how I got here.\nI've been here ever since!	[夏伊]\n然後……\n我就這樣來到這裡，\n從此一直待在這裡了！
+say	[Shay]\nI don't remember what my original job was.\nLittle rusty on the Katar, I guess...	[夏伊]\n我都不記得我原本的職業是什麼了。\n拳刃大概都生疏了吧……
+say	Shay suddenly has a lonely expression and sighs deeply about his situation.\nLooks very tired.	夏伊突然露出寂寞的表情，對自己的處境深深嘆了口氣。\n看起來非常疲憊。
+say	[Shay]\nSapha?\nYou are surrounded by Saphas.\n......	[夏伊]\n邪派族？\n你身邊全都是邪派族啊。\n……
+say	[Shay]\nWhat are you asking me?\nJust ask any Sapha passing by.\nAsk 'what are you'.	[夏伊]\n你在問我什麼啊？\n隨便找個路過的邪派問就好了。\n問他「你是什麼」。
+say	[Shay]\nOther races?\nTalking about Sapha?	[夏伊]\n其他種族？\n你是說邪派以外的？
+menu	With cat ears.	有貓耳朵的。
+menu	With butterfly wings.	有蝴蝶翅膀的。
+say	[Shay]\nCat?\nAre you talking about the Cat Merchant?\nThey are camped outside of the capital gate.	[夏伊]\n貓？\n你是說貓咪手商人嗎？\n他們在首都城門外紮營。
+say	[Shay]\nThey even mined and fished near the expedition camp.\nThey are currently trying to expand their business	[夏伊]\n他們甚至在遠征隊營區附近採礦、釣魚。\n目前正想擴大生意。
+say	[Shay]\nWell.. bigger then them?\nNot sure. Haven't heard of it.\nWhy don't you ^4d4dffask Sapha's around here?^000000	[夏伊]\n嗯……比他們更大的？\n不清楚，沒聽說過。\n你何不^4d4dff問問這附近的邪派？^000000
+say	[Shay]\nButterfly wings? Are you talking about Rapine?\nDon't know them?\nYou really no nothing.	[夏伊]\n蝴蝶翅膀？你是說守護精靈嗎？\n不認識他們？\n你還真是什麼都不知道。
+say	[Shay]\nIf you want to know about Rapine, go to Splendide.\nThey are rough and tough.	[夏伊]\n想了解守護精靈的話，就去史波浪壯麗。\n他們很粗獷，很強悍。
+say	[Shay]\nWhat...\nI'm not that busy but don't bother me too much.	[夏伊]\n什麼……\n我也不是很忙，不過別太煩我。
+say	[Shay]\nWhat is it now?\nAny luck?	[夏伊]\n這次又怎麼了？\n有收穫嗎？
+menu	The Knits at the square are interested in Ahat.	廣場的尼特們對阿哈特很感興趣。
+menu	I heard from Pioms that most of the Saphas are interested in the minister.	我聽皮溫說大部分邪派族都對大臣很感興趣。
+menu	Galtens are interested in the Cat Merchant for their cat ears.	高爾頓們因為貓耳朵而對貓咪手商人很感興趣。
+say	[{*}]\nI'm trying to organize the information I've collected.	[{*}]\n我想整理一下蒐集到的情報。
+say	But what should I do with the collected information?	可是蒐集到的情報該怎麼處理呢？
+say	[{*}]\nMoan...\n[Shay]\nYou look lost like as if nothing makes sense anymore.\nThey solution is simply to ask around.	[{*}]\n唉……\n[夏伊]\n你一臉茫然，好像什麼都想不通了。\n解決辦法很簡單，到處問問就好。
+say	[Shay]\nThere are many Saphas working at the factory, drill hall, square and anywhere else.\nThere are the Cat Merchants outside of the castle, too.	[夏伊]\n工廠、訓練場、廣場，到處都有很多工作中的邪派族。\n城外還有貓咪手商人。
+say	[{*}]\nEverybody\nis talking about the minister these days!\nWhat is with this Ahat anyway.	[{*}]\n最近大家\n都在談論大臣！\n這個阿哈特到底是怎麼回事。
+say	[Shay]\nI haven't even seen the minister.\nI heard many say that he is beautiful.	[夏伊]\n我連大臣都沒見過。\n不過聽很多人說他很美。
+say	[Shay]\nAnyway........\nTry this.\nI've been working on this for some time and hope that this can go on the menu.	[夏伊]\n總之……\n試試這個。\n這是我研究了好一陣子的料理，希望能放進菜單。
+say	- Shay places a baked pie with the base made out of carrots.\nTopped with something that looks like apples or bananas.\nYou immediate think it is too risky to try. ?	－夏伊端出一個用紅蘿蔔做底的烤派。\n上面鋪著像是蘋果或香蕉的東西。\n你立刻覺得吃下去太冒險了。？
+menu	The minced ingredient is...	這個切碎的材料是……
+say	[Shay]\nAn apple pie.\nI garnished it with bananas.\nDoesn't look like it but this is an apple pie.	[夏伊]\n是蘋果派。\n我用香蕉裝飾了一下。\n雖然看起來不像，但這是蘋果派。
+say	[{*}]\nBut why is there a carrot in a pie.\nAnd there is no hint of apples.	[{*}]\n可是派裡為什麼會有紅蘿蔔？\n而且一點蘋果的味道都沒有。
+say	[Shay]\nStop!!!!!!!!!!!!!	[夏伊]\n住口！！！！！！！！！！！！！
+say	-Shay got all upset and threw something sticky and smelly.\nThe pie left Shay's palm and landed square in your face. -	－夏伊氣得把一個黏呼呼又臭烘烘的東西丟了過來。\n派從夏伊的手掌飛出，正中你的臉。－
+say	[Shay]\nOops.. umph.. hmph...\nPhew... sigh...\n...........	[夏伊]\n啊……噗……哼……\n呼……唉……\n……
+say	[Shay]\nS..Sorry. Aello told me to help you but..\n.......\nI couldn't help myself.	[夏伊]\n對、對不起。阿耶羅要我幫你，可是……\n……\n我忍不住。
+say	[Shay]\nHa.. there is a cat named BK among the Cat Merchants.\nHe might have the information you want.\n... Go.. meet BK.	[夏伊]\n哈……貓咪手商人裡有一隻叫皮凱伊的貓。\n他可能有你想要的情報。\n……去……找皮凱伊吧。
+say	[Shay]\nAnd if he ignores you, tell him that ^4d4dffShay's special drink will be delivered^000000.	[夏伊]\n如果他不理你，就跟他說^4d4dff夏伊的特製飲料會送過去^000000。
+say	[Shay]\nYou can find the Cat Merchants outside of the gate.\nThey seem like a small group of wanders.\nYou'll see their tent southeast from the gate.	[夏伊]\n貓咪手商人在城門外。\n他們看起來像是一小群流浪者。\n他們的帳篷在城門東南邊。
+say	[Shay]\nBK is the one that holds information around there.\nHe will be able to help you.	[夏伊]\n皮凱伊是掌握那一帶情報的人。\n他應該幫得上你。
+say	[Shay]\nYou say BK said that?\nSo it is...\nI did think Ahat was beautiful than normal.	[夏伊]\n你說皮凱伊這麼說？\n原來如此……\n我也覺得阿哈特美得不太尋常。
+say	[Shay]\nBut according to the Saphas' stories I hear in this pub\nthey all have a different version of Ahat.	[夏伊]\n不過根據我在酒館聽到的邪派族說法，\n每個人口中的阿哈特都不一樣。
+say	[Shay]\nBut BK said Ahat isn't a Sapha?\nThat only means that its not the looks that is different but may be completely a different race.	[夏伊]\n可是皮凱伊說阿哈特不是邪派？\n那就表示不只是長相不同，很可能根本是完全不同的種族。
+say	[Shay]\nWe can only investigate.\nThey say he came from the crack so let's investigate the crack.	[夏伊]\n我們只能調查了。\n聽說他是從裂縫來的，那就去調查裂縫吧。
+say	[Shay]\nBut there is a crack here too?\n..Too many ill-fates.\nBit sorrowful.	[夏伊]\n不過這裡也有裂縫嗎？\n……真是多災多難。\n有點感傷。
+say	[Shay]\nIt is always better to go to the site.\nBecause it is difficult to meet the minister.	[夏伊]\n親自去現場總是比較好。\n因為要見大臣很困難。
+say	[Shay]\nThe crack here must have been created when the crack in Morocc appeared.\nIf he did it.	[夏伊]\n這裡的裂縫一定是夢羅克的裂縫出現時一起形成的。\n如果是他幹的話。
+say	[Shay]\nYou'll find a crack northeast from El Dicastes.\nTry investigating there.	[夏伊]\n艾爾迪卡斯特的東北邊有一道裂縫。\n去那裡調查看看吧。
+say	[Shay]\nAny luck?	[夏伊]\n有收穫嗎？
+menu	bloodstain	血跡
+menu	frozen piece of skin	冰凍的皮膚碎片
+menu	strange magical stone fragment	奇怪的魔石碎片
+say	- You show the {*} you collected from near the crack.-	－你拿出在裂縫附近蒐集到的{*}。－
+say	- You do not have the item needed for the quest. Case3\nIf your quest item was destroyed, request help from GM.-	－你沒有任務需要的物品。Case3\n如果任務物品被銷毀了，請向 GM 求助。－
+say	[Shay]\n.. I didn't expect this.\nThen who is Ahat..?\n...I smell something fishy.	[夏伊]\n……真沒想到。\n那阿哈特到底是誰……？\n……我嗅到了可疑的味道。
+say	[Shay]\nI don't know since I haven't seen Ahat in person but\nwe must find out what all this means.	[夏伊]\n我沒親眼見過阿哈特，所以不清楚，\n不過我們一定要查出這一切是怎麼回事。
+menu	Do you trust BK?	你相信皮凱伊嗎？
+say	[Shay]\nAt least BK doesn't lie.\nThe BK I know never lies.\nWhy are these found near the crack?\nWhy was Ahat near the crack..	[夏伊]\n至少皮凱伊不會說謊。\n我認識的皮凱伊從來不說謊。\n為什麼這些東西會在裂縫附近被發現？\n阿哈特為什麼會在裂縫附近……
+menu	Do you want to meet in person?	你想親自去見他嗎？
+say	[Shay]\nYou can't just waltz in him.\nIt's even harder for outsiders like us to meet him.\nHm...	[夏伊]\n不是說見就能見的。\n像我們這種外地人要見他更難。\n嗯……
+say	[Shay]\nWe can try collected exploit certifications.\nThose who did great deeds get the opportunity to meet the minister.	[夏伊]\n我們可以試著蒐集功績認證書。\n立下大功的人才有機會見到大臣。
+say	[Shay]\nThe Cat Merchants are also collected exploit certifications. They want to meet the minister in person so they can negotiate business.	[夏伊]\n貓咪手商人也在蒐集功績認證書。他們想親自見大臣，好談生意。
+say	[Shay]\nYou can receive exploit certifications from handling requests throughout the city.\nIf you want to meet the minister Ahat...	[夏伊]\n處理城裡的各種委託就能拿到功績認證書。\n如果你想見大臣阿哈特……
+say	[Shay]\nYou'll need at least ^4d4dff3 exploit certifications^000000.\nGo ^4d4dffask around in Diel^000000 for more information.	[夏伊]\n至少需要^4d4dff3 個功績認證書^000000。\n詳細情形就^4d4dff去狄奧問問看^000000吧。
+say	[Shay]\nSapha that registers adventurers in Diel.\nWas his name ^4d4dffRhawyne^000000. Ask him.	[夏伊]\n在狄奧負責登記冒險家的邪派族，\n名字好像是^4d4dff拉威恩^000000吧。去問他。
+menu	Don't you have any exploit certification of Sapha?	你沒有邪派的功績認證書嗎？
+say	[Shay]\n................\nDo you think I'm that free?\nI'm not the one receiving request, I'm the one that makes the requests!!	[夏伊]\n……\n你以為我很閒嗎？\n我不是接委託的人，我是發委託的人！！
+say	[Shay]\nTsk.\nFirst, think of what you have to do.\nMeet Ahat by collecting exploit certifications.\nAnd then find doubt what is the relationship between him and the crack.	[夏伊]\n嘖。\n先想想你該做什麼。\n蒐集功績認證書去見阿哈特，\n然後查出他和裂縫之間有什麼關係。
+say	[Shay]\nStart with collecting exploit certifications.\nYou'll need at least 3 certifications to meet the minister.	[夏伊]\n先從蒐集功績認證書開始。\n至少要有 3 個認證書才能見大臣。
+say	[Shay]\nOnce you have your certifications, go make a request to meet the minister at the Adventurer's reception desk in Diel.\nRhawyne will help you.	[夏伊]\n拿到認證書後，就去狄奧的冒險家接待處申請見大臣。\n拉威恩會幫你的。
+say	[Shay]\nSo.. you got permitted?\nI'm also curious who this Ahat character is.	[夏伊]\n所以……你拿到許可了？\n我也很好奇這個阿哈特到底是何方神聖。
+say	[Shay]\nGood. I'll prepare some food until you come back.\nI just found this amazing chocolate recipe a few days ago.	[夏伊]\n很好。在你回來之前，我會準備些吃的。\n我前幾天剛找到一個超棒的巧克力食譜。
+menu	Oh..no..	喔……不……
+say	[Shay]\nWhen I was in Morocc.\nA colleague from the guild used to make chocolate stuff you see?\nI thought it would be simple since he was making it.	[夏伊]\n我在夢羅克的時候，\n公會有個同事常常做巧克力點心，你懂吧？\n我想既然他做得出來，應該很簡單。
+menu	So.....	所以……
+say	[Shay]\nWait till you taste it.\nNow, get going.	[夏伊]\n等你嚐了就知道。\n好了，快出發吧。
+say	[Shay]\nHow was the minister?	[夏伊]\n大臣怎麼樣？
+menu	Strange.	很奇怪。
+menu	..Beautiful...	……很美……
+say	[Shay]\nSo.. how strange.\n..was it bad or good?\nNo, that isn't important. Try to remember what you were there for.	[夏伊]\n是喔……多奇怪？\n……是好是壞？\n不，那不重要。想想你是為了什麼去的。
+say	[Shay]\nHuh? Really?\nYou can tell the beauty even if the race is different.\nDo you job instead of dreaming about his appearance.	[夏伊]\n咦？真的嗎？\n就算種族不同，也看得出美醜啊。\n別再幻想他的長相了，做好你的工作。
+say	[Shay]\nHmm...\nClearing the crack area?\nSounds weird.\nSomething smells fishy.	[夏伊]\n嗯……\n清理裂縫一帶？\n聽起來很怪。\n總覺得有什麼可疑。
+say	[Shay]\nDon't forget to bring back evidence.\nAnd to pretend you are hypnotized.\nGood. This is our secret.	[夏伊]\n別忘了把證據帶回來。\n還有要假裝被催眠。\n很好，這是我們的秘密。
+say	[Shay]\nFunny how things come about.\nBut you really are talkative.\nYou are telling me everything. Tsk.	[夏伊]\n事情的發展真有趣。\n不過你還真多話。\n什麼都跟我說。嘖。
+say	[Shay]\nDid you know?\nThere is another skillful Jarute.\nName is HesLanta.	[夏伊]\n你知道嗎？\n還有另一位很能幹的傑盧拓，\n名字叫海斯藍特。
+say	[Shay]\nHe sometimes come back and shares his stories.\nBut I think he also has a story to tell.	[夏伊]\n他偶爾會來店裡聊聊他的事。\n不過我覺得他也有話想說。
+say	[Shay]\nIt's only a thought but\nIt might be good to talk to those near Ahat too.	[夏伊]\n這只是我的想法，\n不過跟阿哈特身邊的人談談，說不定也不錯。
+say	[Shay]\nHow about talking to the Jarute named HesLanta?\nYou don't have nothing to lose, anyway.	[夏伊]\n去跟那位叫海斯藍特的傑盧拓談談如何？\n反正你也沒什麼損失。
+say	[Shay]\nWhy are you here again?\nAre you working?	[夏伊]\n你怎麼又來了？\n有在工作嗎？
+menu	Mission completed!	任務完成！
+menu	Came to thank you.	我是來道謝的。
+say	[Shay]\nReally?\nGood for you.\n.....\nMission. Haven't heard that word for ages.	[夏伊]\n真的嗎？\n恭喜你。\n……\n任務啊。好久沒聽到這個詞了。
+say	[Shay]\nNow go.\nI'm busy.\nNew ingredients are coming in today.\nGo now.	[夏伊]\n好了，走吧。\n我很忙。\n今天有新食材要進貨。\n快走吧。
+say	[Shay]\nIf you are that grateful, each all my new cuisines till the last bite.	[夏伊]\n要是你那麼感激，就把我的新料理全部吃光，一口都不准剩。
+menu	Ah, that is um...	啊，那個嘛……
+say	[Shay]\nHuh? Get lost.\nUngrateful....	[夏伊]\n嗯？滾吧。\n忘恩負義的傢伙……
+say	[Shay]\nWhat do you want?	[夏伊]\n你要做什麼？
+say	[Shay]\nMe?\nDidn't I tell you before?	[夏伊]\n我？\n我之前不是跟你說過了嗎？
+menu	Nope..	沒有……
+say	[Shay]\nNo, I told you my story before.\nBut since you have bad memory, I'll tell you again.	[夏伊]\n不，我之前跟你說過我的故事了。\n不過既然你記性這麼差，我就再說一次。
+say	[Shay]\nWhat did you bring here now?\n.........\nWhat? No?	[夏伊]\n你這次又帶了什麼來？\n……\n什麼？沒有？
+say	[Shay]\nTsk.... boring.	[夏伊]\n嘖……真無聊。
+say	[Shay]\nWhy is strawberry chocolate so difficult to make?\nWhy is my chocolate falling apart?	[夏伊]\n草莓巧克力為什麼這麼難做？\n我的巧克力為什麼會散掉？
+say	[Shay]\nAlso this chocolate pie.\nHow do I bake it just the right golden color?\nWhy can't it be white or black?\nIt isn't the pie that is important. It's the chocolate that is.	[夏伊]\n還有這個巧克力派。\n要怎麼烤出剛剛好的金黃色？\n為什麼不能是白色或黑色？\n重要的不是派，是巧克力啊。
+say	[Shay]\nHow did my colleague make this?!\n............\n...Do girls like this?	[夏伊]\n我那個同事到底是怎麼做出來的？！\n……\n……女生喜歡這種東西嗎？
+menu	They normally do like homemade chocolate.	一般來說，女生都喜歡手作巧克力。
+menu	No. only aliens.	不，只有外星人才喜歡。
+say	[Shay]\nI see.\nSo...\nAre you married?	[夏伊]\n原來如此。\n那……\n你結婚了嗎？
+say	[Shay]\nYou're alone, right?\n....\nSorry.\nWe're in the same boat.	[夏伊]\n你也是單身吧？\n……\n抱歉。\n我們同病相憐。
+say	[Shay]\nSuit yourself.	[夏伊]\n隨便你吧。
+say	[Knit]\n������\n������ �� ����� �� �𢲢�	[尼特]\n������\n������ �� ����� �� �𢲢�
+say	[Knit]\nWelcome, human.\nI'm finally used to meeting other races like you.	[尼特]\n歡迎，人類。\n我終於習慣跟你們這樣的其他種族見面了。
+menu	Are there races other than humans?	除了人類還有其他種族嗎？
+say	[Knit]\nThere were Rapine before you came.\nAnd of course there are still.\nBut they are over the Kamidal mountains.	[尼特]\n在你們來之前就有守護精靈了。\n當然現在也還在，\n不過他們在卡米達山的另一邊。
+say	[Knit]\nAnd then the cats..\nAh, did you see the group of cats in front of the castle?\nThey are really soft and cuddly unlike us.	[尼特]\n然後還有貓……\n啊，你有看到城堡前面那群貓嗎？\n他們跟我們不一樣，軟綿綿的好想抱抱。
+say	[Knit]\nAnd especially their ear and tail!!	[尼特]\n尤其是他們的耳朵和尾巴！！
+menu	Have you seen this man?	你見過這個男人嗎？
+say	[Knit]\nEh? Huh?\nMan? Human male?\nA human male with cat ears?\nNever heard such thing..	[尼特]\n咦？什麼？\n男人？人類男性？\n有貓耳朵的人類男性？\n從來沒聽過這種事……
+say	[Knit]\nHumans are amazing!\nDidn't even think of that...!\n.....	[尼特]\n人類真厲害！\n我連想都沒想過……！\n……
+say	[Knit]\nBut they are really lovely.\nThose cute cats..	[尼特]\n不過他們真的好可愛。\n那些可愛的貓……
+say	[Knit]\nBut Ahat is also loveable even for a Sapha.\n....if my hair is like a dry winter tree..\nAhat's hair is like new sprouts in early spring.....	[尼特]\n不過阿哈特就算是邪派，也一樣惹人憐愛。\n……如果我的頭髮像冬天乾枯的樹……\n阿哈特的頭髮就像早春的新芽……
+say	[Knit]\nI can't believe how he does his work for Dicastes\nand still maintain such great hair.\nI can almost see a glow.	[尼特]\n真不敢相信他為迪卡斯特工作，\n還能保持那麼漂亮的頭髮。\n我幾乎能看到它在發光。
+say	[Knit]\nAh.....his skin is divine.\nBut he never comes out from his office high up in Dicastes Diel.	[尼特]\n啊……他的皮膚真是完美無瑕。\n可是他從來不離開位在迪卡斯特狄奧高處的辦公室。
+say	[Knit]\nBut I guess it would be better for Ahat's complexion...\nto stay warm and safe like a crystal bird in Diel instead of being out in the winter weather!	[尼特]\n不過我想，為了阿哈特的氣色著想……\n像水晶鳥一樣待在狄奧裡又溫暖又安全，總比在冬天的寒風裡好！
+say	- Continues to talk about Ahat.\nDon't think I'll get any more information. -	－他繼續滔滔不絕地講著阿哈特。\n看來問不出更多情報了。－
+say	[Knit]\nThey are really lovely.\nThose cute cats..	[尼特]\n他們真的好可愛。\n那些可愛的貓……
+say	[Knit]\nAh.. I'm so jealous, envious..	[尼特]\n啊……好嫉妒，好羨慕……
+say	[Knit]\nAs you can see, I'm taking a walk.\nI should walk from time to time to prevent myself from getting stiff.\nI really don't like to get stiff.	[尼特]\n你也看到了，我在散步。\n我得時常走動，免得身體變僵硬。\n我真的很討厭變僵硬。
+say	[Knit]\nDon't you think cats are amazing.\nI heard from where you came from, you have pets..	[尼特]\n你不覺得貓很神奇嗎？\n聽說在你們那裡會養寵物……
+say	[Knit]\nIs it okay to raise other creatures?\nDo they want that?\nIt's a difficult issue..	[尼特]\n飼養其他生物沒關係嗎？\n牠們願意嗎？\n這真是個難題……
+say	[Piom]\n����� �� �����?\n��~!\n�Т��� �� ����� �� �� !!!	[皮溫]\n����� �� �����?\n��~!\n�Т��� �� ����� �� �� !!!
+say	[Piom]\nPhew.. I need to rest.\nHuh? You're... human!\nWhy are you here?	[皮溫]\n呼……我得休息一下。\n咦？你是……人類！\n你怎麼會在這裡？
+menu	About a human with cat ears..	關於有貓耳朵的人類……
+say	[Piom]\nHAHAHAHA!!!\nHAHAHAHA!!!\nThere are so many asking about that recently.\nIs there any conflict with the Cat Merchants?	[皮溫]\n哈哈哈哈！！！\n哈哈哈哈！！！\n最近好多人在問這件事。\n是跟貓咪手商人起了什麼衝突嗎？
+say	[Piom]\nHaha.. ... funny.\nHuman with cat ears. Never heard of such thing.\nBut you seem to be new around here.	[皮溫]\n哈哈……真好笑。\n有貓耳朵的人類，從來沒聽說過。\n不過你好像是剛來這裡的吧。
+say	[Piom]\nDon't waste your time on something ridiculous as that\nThat's it! I think you are the right person.	[皮溫]\n別把時間浪費在那種荒唐的事情上，\n對了！我覺得你正是合適的人選。
+say	[Piom]\nThe minister stays at the top of Diel\nTry meeting the minister.\nHe is a wonderful person.\nA role model to all Saphas!	[皮溫]\n大臣待在狄奧的最頂層，\n去見見大臣吧。\n他是個很了不起的人，\n是所有邪派族的榜樣！
+say	[Piom]\nYou need to know about Saphas if you are staying in El Dicastes, right?\nDon't spend time with a dusty Piom like me, and go meet Ahat.\nYou will love him.	[皮溫]\n既然你要待在艾爾迪卡斯特，就得了解邪派族吧？\n別跟我這種灰頭土臉的皮溫耗時間了，去見阿哈特吧。\n你一定會喜歡他的。
+say	[Piom]\nDon't follow cats around\nGo and meet Ahat.\nHe is really beautiful.	[皮溫]\n別跟著貓到處跑了，\n去見阿哈特吧。\n他真的好美。
+say	[Piom]\nAs you can see, I'm taking a rest.\nI like my job but it is so tiresome.\nBut I'm happier than when I was a Knit.	[皮溫]\n你也看到了，我在休息。\n我喜歡我的工作，可是真的好累。\n不過比當尼特的時候快樂多了。
+say	[Piom]\nI can't think straight.\nI didn't like working through documents the Knits do.\nBut then Galtens have to carry heavy weapons.	[皮溫]\n我腦袋都轉不過來了。\n我不喜歡尼特那種處理文件的工作。\n可是高爾頓又得扛著沉重的武器。
+say	[Piom]\nThe last thing I did was mine and refine Bradium\nand I loved it!\nAnd to think that my work keeps everyone healthy\nis rewarding.	[皮溫]\n我最後做的是開採和精煉鈽鐳，\n我超愛這份工作！\n而且一想到我的工作能讓大家保持健康，\n就覺得很有成就感。
+say	[Galten]\n������ �� ������\n������	[高爾頓]\n������ �� ������\n������
+say	[Galten]\nHmm...another peaceful day.\nHmm? Aren't you the outsider that came here awhile ago?\nHave you come to see the training grounds?	[高爾頓]\n嗯……又是和平的一天。\n嗯？你不就是前陣子來的那個外地人嗎？\n你是來參觀訓練場的嗎？
+say	[Galten]\nCat ears?\nIs there someone like that?\nHumans are like that?	[高爾頓]\n貓耳朵？\n有那種人嗎？\n人類都是那樣的嗎？
+say	[Galten]\nWhat? No?\nThen why are you looking him..\nWhy don't you go meet Ahat instead of wasting your time.	[高爾頓]\n什麼？不是？\n那你幹嘛找他……\n與其浪費時間，不如去見阿哈特吧。
+say	[Galten]\nAnyone that wants to be strong\nshould meet Ahat.\nHe is a very strong Sapha.	[高爾頓]\n想變強的人\n都應該去見阿哈特。\n他是非常強大的邪派。
+say	[Galten]\nHe may be a Jarute working through piles of documents\nbut he must be hiding his power!	[高爾頓]\n他雖然是個埋首於成堆文件的傑盧拓，\n但他一定隱藏了實力！
+say	[Galten]\nEveryone says Ahat is like a delicate spring sprout\nbut I don't agree!\nI've never seen a stronger Sapha before.\nBut I don't quite understand why he didn't become a Galten...	[高爾頓]\n大家都說阿哈特像春天嬌嫩的新芽，\n但我不這麼認為！\n我從沒見過比他更強的邪派。\n不過我實在不懂他為什麼沒當上高爾頓……
+say	[Galten]\nAhat...\nHe is a strong Sapha.\nHe may be a minister working through piles of documents\nbut he must be hiding his power!	[高爾頓]\n阿哈特……\n他是很強的邪派。\n他雖然是個埋首於成堆文件的大臣，\n但他一定隱藏了實力！
+say	[Galten]\nMaybe he is physically strong but has a warm heart..\nbut you never know...	[高爾頓]\n也許他身體強壯，內心卻很溫暖……\n不過這種事誰知道呢……
+say	[Galten]\nYou seem to be an experienced adventurer.\nI would like to try you out\n.. Hahahah\nJust joking. I cannot fight a guest to our land.	[高爾頓]\n你看起來是個經驗豐富的冒險家。\n真想跟你過過招……\n哈哈哈哈。\n開玩笑的。我不能跟來我們這裡的客人打。
+say	[BK]\nHa. I'm the information collector of the Cat Merchants.\nAsk me anything...but..\nMeow.. I'm not an easy cat you see.	[皮凱伊]\n哈。我是貓咪手商人的情報蒐集員。\n儘管問吧……不過……\n喵……我可不是那麼好打發的貓喔。
+say	[BK]\nGo away, Ha	[皮凱伊]\n走開啦，哈。
+say	[BK]\nHmph...\nWhat is it?\n... Oh, a human in the capital city of Sapha.\nMeow...	[皮凱伊]\n哼……\n什麼事？\n……喔，在邪派首都的人類啊。\n喵……
+menu	About a man with cat ears	關於有貓耳朵的男人
+say	[BK]\nHa, I'm BK. The Cat Merchants' infamous information collector.\nBut I have no information to share with you.	[皮凱伊]\n哈，我是皮凱伊，貓咪手商人裡惡名昭彰的情報蒐集員。\n不過我沒有情報可以分享給你。
+say	[BK]\nI'm not an easy cat you see.\nMeow... meow\nMeow.. cat ears. Hahaha.. I heard of some.. meow..	[皮凱伊]\n我可不是那麼好打發的貓喔。\n喵……喵\n喵……貓耳朵。哈哈哈……我是有聽說一些啦……喵……
+say	[BK]\nI'm not telling you~!	[皮凱伊]\n我才不告訴你～！
+say	[BK]\nHa. I'm the information collector of the Cat Merchants.\n..............\nI don't give out information just to anyone.\nMeow...	[皮凱伊]\n哈。我是貓咪手商人的情報蒐集員。\n……\n我可不會隨便把情報給任何人。\n喵……
+say	- BK of the Cat Merchant group is being difficult.\nWhat did Shay tell you to do?-	－貓咪手商人的皮凱伊在刁難你。\n夏伊是怎麼跟你說的？－
+say	[{*}]\nHmm. If you don't cooperate,\nShay's special drink will be delivered.\nBy Shay himself!	[{*}]\n嗯。如果你不配合的話，\n夏伊的特製飲料就會送過來喔。\n由夏伊親自送來！
+say	[BK]\nWhat?!\nWhat do you want.\nWhy are you harassing me.\nBully... sob	[皮凱伊]\n什麼？！\n你想怎樣。\n為什麼要欺負我。\n惡霸……嗚嗚
+say	[BK]\nOkay. I will cooperate.\nBut with some conditions.\nFirst, you must tell Shay that I cooperated with you.	[皮凱伊]\n好啦，我配合。\n不過有條件。\n第一，你要告訴夏伊我有配合你。
+say	[BK]\nSecond, we must meet the minister to expand our business.\nBut need exploit certifications to meet him.	[皮凱伊]\n第二，為了擴大生意，我們必須見到大臣。\n可是要見他需要功績認證書。
+say	[BK]\nSo I'll sell my information for exploit certifications.\nTell me when you are ready.	[皮凱伊]\n所以我要用情報換功績認證書。\n準備好了就跟我說。
+say	[{*}]\n{*}.....?\nHmm.. I think you are wrong?\nWhat was it..	[{*}]\n{*}……？\n嗯……好像不對吧？\n是什麼來著……
+say	[BK]\nWhat. Are you threatening me with that?\nMeow.. You don't know my well enough~!!	[皮凱伊]\n什麼。你想用那個威脅我？\n喵……你太不了解我了～！！
+say	[BK]\n... So what do you want to know?	[皮凱伊]\n……那你想知道什麼？
+menu	About other feline races	關於其他貓族
+say	[BK]\nFeline? Are you asking about us cats?\nWell~\nDon't know about races..but.. hahah..	[皮凱伊]\n貓族？你是在問我們貓嗎？\n這個嘛～\n種族什麼的我不清楚……不過……哈哈……
+say	- BK asks for an exploit certification. -	－皮凱伊向你索取功績認證書。－
+menu	Give.	給他。
+say	[BK]\nHumph\nWe made a deal.\nGive an Exploit certification of Sapha to BK.	[皮凱伊]\n哼。\n我們說好了。\n把邪派的功績認證書交給皮凱伊吧。
+say	[BK]\nHaha.. good, good.\nI don't know anything outside of our race\nbut I did see ^4d4dffsomeone with cute ears that has been visiting the Dicastes Diel^000000.	[皮凱伊]\n哈哈……很好，很好。\n我們種族以外的事我不清楚，\n不過我確實看到^4d4dff有個長著可愛耳朵的人常常出入迪卡斯特狄奧^000000。
+say	[BK]\nI even saw him meet the ^4d4dffnew minister^000000 alone.\nHu hu...\nSatisfied?	[皮凱伊]\n我甚至看到他單獨跟^4d4dff新任大臣^000000見面。\n呼呼……\n滿意了嗎？
+say	- BK says this and takes the exploit certification out of your hand.\nInformation on the person with animal ears Doha mentioned!-	－皮凱伊說完，就從你手中拿走了功績認證書。\n這是都夏提到的那個有動物耳朵的人的情報！－
+say	[BK]\nI will give you information\nand you give me an exploit certification\ngreat teamwork, don't you agree?	[皮凱伊]\n我給你情報，\n你給我功績認證書，\n真是絕佳的合作，你不覺得嗎？
+say	[BK]\nIf you want to know my information, you have to give me an exploit certification.	[皮凱伊]\n想知道我的情報，就得給我功績認證書。
+say	[BK]\n...Didn't I just tell you about the man with cat ears?\nI've seen him with the minister in Diel.	[皮凱伊]\n……我不是剛告訴過你有貓耳朵的男人的事了嗎？\n我在狄奧看到他和大臣在一起。
+menu	About Ravail?	關於拉貝爾？
+menu	Who is the minister?	大臣是誰？

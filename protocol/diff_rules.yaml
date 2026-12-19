@@ -1,0 +1,165 @@
+# Cross-server diff rules (docs/2-dev/22-server/227-csharp-server-prd.md §9.2; R6 §2.5).
+#
+# Used by ro_server/tools/RoServer.Diff/diff_run.py (gate G5). Both traces are in
+# the recording proxy's JSONL format (ro_server/tools/RoServer.Proxy/TraceFormat.cs).
+#
+# L1: a trace is cut into batches at every client packet (c2s); a batch is the
+#     client packet plus every server packet up to the next client packet. The
+#     client packets must be the same sequence on both sides; inside a batch the
+#     server packets are compared as a multiset of names, after the rules below.
+# L2: (report only, not gating yet) packets with the same name and position in a
+#     matched batch are compared field by field, ids replaced with tokens.
+#
+# Every rule says why it is there. Differences that are known and accepted go to
+# `accepted` with a source; nothing else is excused.
+
+version: 1
+
+# Dropped from both traces before anything is compared.
+ignore:
+  - packet: ZC_NOTIFY_TIME
+    reason: answer to CZ_REQUEST_TIME2 carries the server tick only; compared by the "enter" scenario's batch, not by value
+    only_fields: true          # the packet stays for L1, its fields are not compared
+  - packet: PING
+    reason: keep-alive on the char connection, timing dependent
+
+# Packets about a unit. Kept only when the unit is the player itself or a unit
+# the player acted on in this scenario (CZ_CONTACTNPC npc_id, CZ_REQUEST_ACT2
+# target_gid, a monster it spawned); every other one is "ambient": other players
+# and monsters walking around, which depends on timing and on random spawns.
+# Ambient NPC entries are compared separately as a set (see aoi).
+# The value is the field holding the unit id, or @N for a u32 at byte N when the
+# codecs do not decode the packet.
+ambient:
+  ZC_NOTIFY_STANDENTRY: aid        # the unit id; gid is the character id of players, 0 for others
+  ZC_NOTIFY_NEWENTRY: aid
+  ZC_NOTIFY_MOVEENTRY: aid
+  ZC_NOTIFY_MOVE: "@2"          # 0x0086, gid first (rathena packets_struct.hpp PACKET_ZC_NOTIFY_MOVE)
+  ZC_NOTIFY_VANISH: gid
+  ZC_STOPMOVE: aid
+  ZC_ACK_REQNAMEALL_NPC: gid
+  ZC_ACK_REQNAMEALL: "@2"
+  ZC_SPRITE_CHANGE2: aid
+  ZC_NOTIFY_ACT: src_id         # src or target: see ambient_also
+  ZC_CHANGE_DIRECTION: src_id
+  ZC_EFST_SET_ENTER: target_id
+  ZC_MSG_STATE_CHANGE: aid
+  ZC_STATE_CHANGE: aid
+  ZC_HP_INFO: gid
+  ZC_NOTIFY_CHAT: gid
+  ZC_NOTIFY_EFFECT: aid
+  ZC_NOTIFY_EFFECT2: aid
+  ZC_ITEM_ENTRY: "@-"            # floor items are never the player's own unit
+  ZC_ITEM_DISAPPEAR: "@-"
+  ZC_ITEM_FALL_ENTRY: "@-"
+# A second unit field that also makes the packet relevant (an act where the
+# player or its target is hit).
+ambient_also:
+  ZC_NOTIFY_ACT: target_id
+
+# Ambient NPC entries (objecttype 6) seen on entering a map are compared as a set
+# of (job, x, y): a missing NPC is an NPC the other server does not place. This
+# is L1 "batch content" for the map-entry batch, reported in its own section.
+aoi:
+  npc_objecttype: 6
+  # Warps and invisible NPCs are compared too: the client draws warps as portals.
+  accepted:
+    - {job: 109, x: 153, y: 188, side: ro_server,
+       reason: "new content NPC 迎賓員 (ro_server/src/RoServer.Content/Npcs/PronteraGreeter.cs), PRD §6.6; not in rathena on purpose"}
+
+# Batches joined before comparing: a batch whose client packet is in `packets`
+# joins the batch before it when that one started with `into`.
+merge:
+  - into: CH_ENTER
+    packets: [CH_CHARLIST_REQ]
+    reason: >-
+      the client sends max(HC_CHARLIST_NOTIFY total, 1) CH_CHARLIST_REQ at once, without waiting
+      (ro_core/src/char_select.cpp; roBrowserLegacy CharEngine.js onCharListNotify), so whether
+      HC_SECOND_PASSWD_LOGIN or a page lands before or after one of them is timing
+  - into: CZ_REQUEST_ACT2
+    packets: [CZ_REQUEST_MOVE2, CZ_REQUEST_ACT2]
+    scenarios: [attack_poring]
+    reason: >-
+      out of reach the client walks closer and asks again (ro_client online_units.cpp
+      on_zc_attack_failure_for_distance); how often depends on where @monster put the Poring
+      (random free cell, rathena mob_once_spawn / map_search_freecell)
+
+# Compared by presence in a batch, not by count.
+count_free:
+  - packet: ZC_NOTIFY_ACT
+    scenarios: [attack_poring]
+    reason: how many swings it takes depends on hit/miss and damage rolls (rathena battle.cpp battle_calc_weapon_attack uses rnd())
+  - packet: ZC_HP_INFO
+    scenarios: [attack_poring]
+    reason: one per hit
+  - packet: ZC_NOTIFY_PLAYERMOVE
+    scenarios: [attack_poring]
+    reason: chasing a monster that moved re-paths a random number of times
+  - packet: ZC_STOPMOVE
+    scenarios: [attack_poring]
+    reason: same
+  - packet: ZC_NOTIFY_HP_TO_GROUPM
+    scenarios: [attack_poring]
+    reason: one per Poring hit that lands, like the SP_HP ZC_PAR_CHANGE below (clif_update_hp, rathena clif.cpp:3537-3545)
+  - packet: ZC_PAR_CHANGE
+    scenarios: [attack_poring]
+    reason: >-
+      one SP_HP update per hit the Poring lands on the player (pc_damage -> clif_updatestatus(SP_HP),
+      rathena pc.cpp:9686); whether it hits or misses is rolled (battle.cpp battle_calc_weapon_attack, rnd())
+
+# May appear on one side only.
+optional:
+  - packet: ZC_ITEM_FALL_ENTRY
+    scenarios: [attack_poring]
+    reason: drops are rolled (rathena mob.cpp mob_dead, rnd() against the drop rate)
+  - packet: ZC_NOTIFY_PLAYERMOVE
+    scenarios: [attack_poring]
+    reason: the chase above happens only when the Poring was spawned out of reach
+  - packet: ZC_NOTIFY_HP_TO_GROUPM
+    scenarios: [attack_poring]
+    reason: >-
+      clif_update_hp -> clif_hpmeter (rathena clif.cpp:3510-3541) to view_hpmeter players only when the
+      player's HP changed, i.e. only when a rolled Poring attack hit (see ZC_PAR_CHANGE above)
+  - packet: ZC_ATTACK_FAILURE_FOR_DISTANCE
+    scenarios: [attack_poring]
+    reason: whether the spawned Poring starts within attack range depends on the random spawn cell next to the player
+  - packet: ZC_NOTIFY_MOVEENTRY
+    scenarios: [attack_poring]
+    reason: >-
+      the Poring may start an idle random walk between being hit and reacting: the reaction waits for the
+      walk delay (rathena mob.cpp:2302-2316 mob_attacked timer), damage does not stop moving with
+      damage_walk_delay 0 (conf/battle/battle.conf:40, unit.cpp:2003-2030), and the walk fires when the
+      random next_walktime has passed (mob.cpp:1190, 2057-2067 mob_randomwalk). clif_move sends a moving
+      monster as ZC_NOTIFY_MOVEENTRY. Seen 2026-12-11 (gate 20261211-233405, attack batch, rathena only).
+  - packet: ZC_PAR_CHANGE
+    scenarios: [attack_poring]
+    reason: >-
+      after the Poring hits, natural HP regen (status_natural_heal_timer, NATURAL_HEAL_INTERVAL 500 ms,
+      natural_healhp_interval 6000; rathena status.cpp:15444-15664) sends SP_HP when the player's own
+      regen tick comes due, which may fall in any batch on either side (ro_server: Status/NaturalHeal.cs).
+      Seen 2026-12-11 (gate 20261211-233405, CZ_REQ_DISCONNECT batch, rathena only).
+
+# L2: fields that differ by nature and are not compared.
+fields_ignore:
+  all: [server_tick, move_start_time, start_time, client_time, time, tick, token, login_id1, login_id2, auth_code, last_login, last_ip, ip, port]
+  ZC_NOTIFY_PLAYERMOVE: [move_start_time]
+  AC_ACCEPT_LOGIN: [char_servers]      # server name and port are deployment settings
+  HC_NOTIFY_ZONESVR: [ip, port, domain]
+
+# L2: fields holding unit/character/account ids; replaced by tokens (SELF, NPC1, MOB1, ...) in order of appearance.
+id_fields: [aid, gid, cid, char_id, account_id, npc_id, target_gid, target_id, src_id, target_aid, src_aid, itaid, item_aid, guid, gdid]
+
+# Reviewed differences that are not failures. Each one needs a source.
+# scenario: name or "*"; batch: the c2s packet name of the batch or "*";
+# packet: the s2c packet name; side: rathena | ro_server (where it appears).
+accepted:
+  - scenario: "*"
+    batch: CZ_NOTIFY_ACTORINIT
+    packet: ZC_CLOSE_DIALOG
+    side: rathena
+    reason: >-
+      the docker rathena loads the local test script server/npc/ro_client_test.txt ("No Gemstone",
+      lines 61-69, server/conf/map_conf.txt:5): its OnPCLoginEvent ends with `end`, and BUILDIN end sends
+      clif_scriptclose (rathena script.cpp:10512-10518). That script is a test-server setting, not rathena
+      content, and ro_server does not load it. ro_server's `end` sends the same packet
+      (RoServer.Scripting Commands/End.cs, NpcCommandTests.Close2KeepsTheSessionForCutin).

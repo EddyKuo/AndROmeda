@@ -1,0 +1,27 @@
+//! command: goto, jump_zero, callsub, getarg, return, end, close2
+//! forms: label loop with goto and if (jump_zero); callsub as a function with getarg and a value return; callsub as a statement with a plain return; end after close2 (choice 2)
+//! npc: c_flow
+//! choices: 1 | 2
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena). Ends with close (or close2 and end) so the dialog is closed with its own button.
+prontera,150,199,4	script	c_flow	86,{
+	mes "[c_flow]";
+	.@i = 0;
+L_Loop:
+	.@i += 1;
+	if (.@i < 3) goto L_Loop;
+	mes "loop " + .@i;
+	if (select("sub:end") == 2) {
+		mes "ending";
+		close2;
+		end;
+	}
+	mes "sub " + callsub(S_Twice, 21);
+	callsub S_Say, "plain";
+	close;
+S_Twice:
+	return getarg(0) * 2;
+S_Say:
+	mes "said " + getarg(0);
+	return;
+}

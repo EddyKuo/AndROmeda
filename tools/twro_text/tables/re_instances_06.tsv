@@ -1,0 +1,641 @@
+# source: rathena/npc/re/instances/WernerLaboratoryCentralRoom.txt
+# source: rathena/npc/re/instances/WolfchevLaboratory.txt
+# source: rathena/npc/re/instances/Wolves.txt
+say	[Rookie]\nTake a look at this.\nAccording to the design drawing, this part is connected to the central room... But I only see a suspicious gate.	[小蟲]\n你看看這個。\n根據設計圖，這部分跟中央室相連……\n但我只看到一道可疑的門。
+say	[Rookie]\nNo wonder it looked like they had something to back them up.\nShall we use an explosive and blow it up?	[小蟲]\n難怪他們看起來一副有靠山的樣子。\n要不要用炸藥把它炸開？
+say	[Skia]\nNot in such a crude way!\nWell, I made a great decision when I came here.\nTell him to open this.	[斯基亞]\n別用那麼粗暴的方法！\n嗯，我來這裡真是做了個好決定。\n叫他把這個打開。
+say	[Skia]\nI asked him whether he knows the paths here, and his answer was yes. So I brought him here.\nHe will activate the gate to the central room.	[斯基亞]\n我問他知不知道這裡的路，他說知道，\n所以我就把他帶來了。\n他會啟動通往中央室的門。
+say	[Rookie]\nHmm, I see. That's the way to operate it.\nGreat, now I got it.\nAnd we don't need him anymore.	[小蟲]\n嗯，原來如此，是這樣操作的啊。\n太好了，我學會了。\n那就不需要他了。
+say	[Skia]\nReally? Then I will bring this researcher to the squadron outside.\nAbout the central room, {*} I am counting on you!	[斯基亞]\n真的嗎？那我把這位研究員帶去外面的部隊。\n中央室那邊，{*}，就拜託你了！
+say	[Rookie]\nHaha, they let us open the gate of the central room!\nPlease speak to me again once you are ready to go in here.	[小蟲]\n哈哈，他們讓我們打開中央室的門了！\n準備好進去的時候，請再跟我說話。
+say	[Rookie]\nAfter activating the gate, we have to guard it from outside.\nSo I cannot go in there with you.	[小蟲]\n啟動門之後，我們得在外面守著。\n所以我沒辦法跟你一起進去。
+say	^4d4dffThis event is proceeded to the Memorial.\nPlease try again after organizing a party.^000000	^4d4dff這個事件會在副本中進行。\n請組成隊伍後再試一次。^000000
+say	[Rookie]\nAre you ready?\nIf you are entering now, I will activate the gate.	[小蟲]\n準備好了嗎？\n如果你現在要進去，我就啟動門。
+say	[Rookie]\nWe both know that we don't have time for this, don't we?	[小蟲]\n我們都知道沒時間耗在這上面了，對吧？
+say	[Rookie]\nWow! This is it! I always learn things quickly!\nWell, please go in now!	[小蟲]\n哇！就是這樣！我學東西一向很快！\n好了，請進去吧！
+say	[Rookie]\nHave you reclaimed the stuff?	[小蟲]\n東西拿回來了嗎？
+say	[Rookie]\nWe have found a strange phenomenon in the central room. We are not investigating it.\nPerhaps there was a strong experimental subject left inside.	[小蟲]\n我們在中央室發現了奇怪的現象，\n目前沒有在調查。\n說不定裡面還留著強大的實驗體。
+say	[Rookie]\nWhat kind of facility is this?\nSsss.\nOnce it is identified appropriately, I might ask you for a settlement ...\nI will have to guard the gate of the central room again.	[小蟲]\n這到底是什麼設施啊？\n嘶——\n等確認清楚之後，說不定會再請你去處理……\n我得再去守中央室的門了。
+say	[Rookie]\nIf there is a gate that has already been activated, you can see it.	[小蟲]\n如果有已經啟動的門，你就看得到。
+say	[Rookie]\nOtherwise, please ask your party leader for entrance.	[小蟲]\n不然的話，請找你的隊長幫你開門進去。
+say	[Rookie]\nWe are not sure how many more experimental subjects are there that were made and abandoned by that Eisen Werner guy.	[小蟲]\n不知道那個阿伊建 維爾納做出來又丟掉的實驗體，\n到底還有多少。
+say	[Rookie]\nBut let's call it a day.	[小蟲]\n不過今天就到此為止吧。
+say	^4d4dffMD Only the party leader can enter [Central room] now.^000000	^4d4dff現在只有隊長能進入副本[中央室]。^000000
+say	You can move to the central room.	你可以前往中央室。
+menu	Do not go in.	不進去。
+say	[Rookie]\nOh ... I have to turn it on every time. It's so inconvenient!	[小蟲]\n唉……每次都要我開，真是麻煩死了！
+say	[Rookie]\nThe gate is malfunctioning now. It's dangerous like this ...\nPlease wait for a while.	[小蟲]\n門現在故障了，這樣很危險……\n請稍等一下。
+menu	^ff0000Purity^000000	^ff0000純潔^000000
+menu	MT-Wxx0s57b	{keep}
+menu	^4d4dffRose^000000	^4d4dff玫瑰^000000
+menu	MT-Wxx00b21	{keep}
+menu	^4d4dffContradiction^000000	^4d4dff矛盾^000000
+menu	MT-Wxx023-f1	{keep}
+menu	^4d4dffJoy^000000	^4d4dff喜悅^000000
+menu	OT-Wxx01-c	{keep}
+menu	^4d4dffSea^000000	^4d4dff大海^000000
+menu	MT-Wxc1c1b	{keep}
+menu	^ff0000Eternity^000000	^ff0000永恆^000000
+menu	MT-Wx267b	MT-Wx267b
+menu	^4d4dffWay back home^000000	^4d4dff歸途^000000
+menu	OTM-Wxff01	{keep}
+menu	^4d4dffLoneliness^000000	^4d4dff孤獨^000000
+menu	MT-Wxx00c46	{keep}
+menu	^4d4dffGlow^000000	^4d4dff光輝^000000
+menu	OT-Wxx4d4dff	{keep}
+menu	^ff0000Dawn^000000	^ff0000黎明^000000
+menu	MT-Wff_01v	{keep}
+menu	^4d4dffTwilight^000000	^4d4dff黃昏^000000
+menu	OT-Wxx00c3b	{keep}
+menu	^4d4dffGirl^000000's ^ff0000dream^000000	^4d4dff少女^000000的^ff0000夢^000000
+menu	MT-Wxx0ax2-1	{keep}
+say	[{*}]\nExperiment_number: {*}	[{*}]\n實驗編號：{*}
+say	[Eisen Werner]\nHere comes the main character.\nHonestly, I'm impressed. I never expected you would come all the way here.	[阿伊建 維爾納]\n主角登場了。\n老實說，我很佩服。\n沒想到你竟然一路來到這裡。
+say	[Eisen Werner]\nWell, whatever.\nWelcome.\nWelcome to Eisen Werner's world.	[阿伊建 維爾納]\n算了，無所謂。\n歡迎。\n歡迎來到阿伊建 維爾納的世界。
+say	[Eisen Werner]\nI never imagined that it would be done all of a sudden like this.\nWhatever. Who cares?	[阿伊建 維爾納]\n沒想到會這麼突然就被攻破了。\n算了，誰在乎？
+say	[Eisen Werner]\nI've given up saving this laboratory anyway.\nWould you like to take a look?	[阿伊建 維爾納]\n反正我已經放棄保住這間研究所了。\n要不要參觀一下？
+say	[Eisen Werner]\nThere were many things, including cracks in dimensions, etc.\nIn some worlds, the flow of time is twisted.	[阿伊建 維爾納]\n有很多東西，像是次元的裂縫之類的。\n在某些世界裡，時間的流動是扭曲的。
+say	[Eisen Werner]\nIs it a parallel world?\nOr has someone been to a certain point in the past?	[阿伊建 維爾納]\n那是平行世界嗎？\n還是有人回到了過去的某個時間點？
+say	[Eisen Werner]\nWhat does time mean? Have you ever thought about it?\nIts flow is relative.	[阿伊建 維爾納]\n時間代表什麼？你有想過嗎？\n它的流動是相對的。
+say	[Eisen Werner]\nThat guy has stopped now.\nIf time goes biologically, it means someone gets older.	[阿伊建 維爾納]\n那傢伙現在停住了。\n如果時間在生物學上流動，就代表有人會變老。
+say	[Eisen Werner]\nThat was stopped by force.\nIn that case, we use an expression such as this.	[阿伊建 維爾納]\n那是被強行停住的。\n這種情況，我們會這樣形容。
+say	[Eisen Werner]\nThe time has stopped.	[阿伊建 維爾納]\n時間停止了。
+say	[Eisen Werner]\n....	[阿伊建 維爾納]\n……
+say	[Eisen Werner]\nWould you like to take a look inside?\nTake your time and look through the corridor.	[阿伊建 維爾納]\n要不要進去看看？\n慢慢來，好好逛逛這條走廊。
+say	[Eisen Werner]\nI will guide you.	[阿伊建 維爾納]\n我來帶路。
+say	[Eisen Werner]\nDid you enjoy my work?\nI sent the silly guys back to start over.	[阿伊建 維爾納]\n喜歡我的作品嗎？\n我把那些蠢傢伙送回去重來了。
+say	[Eisen Werner]\nWell, it wasn't easy at all.\n......	[阿伊建 維爾納]\n嗯，這可一點都不容易。\n……
+say	[Eisen Werner]\nIf only that kid had gone back, he would not have ended that way...	[阿伊建 維爾納]\n要是那孩子有回去，就不會落得那種下場……
+say	[Eisen Werner]\nI mean, if only he stopped...	[阿伊建 維爾納]\n我是說，要是他肯停下來……
+say	[Eisen Werner]\nThe chairman... I mean, that person is obsessed with the past.\nThanks to the chairman, I can do my research as I want.	[阿伊建 維爾納]\n會長……我是說，那個人執著於過去。\n托會長的福，我才能隨心所欲地做研究。
+say	[Eisen Werner]\nAren't you curious about it?\nWhy is he so obsessed with the past?	[阿伊建 維爾納]\n你不好奇嗎？\n他為什麼那麼執著於過去？
+say	[Eisen Werner]\nBy the way, you have to operate the instruments on the right and left if you want to go beyond this.... Can you do it?	[阿伊建 維爾納]\n對了，想再往前走，就得操作左右兩邊的儀器……\n你辦得到嗎？
+say	[Eisen Werner]\nSince it's a simple device, I guess you can.\nChange ^ff0000red^000000 to ^4d4dffblue^000000.\nAnd change ^4d4dffblue^000000 to ^ff0000red^000000. That's it.	[阿伊建 維爾納]\n那是很簡單的裝置，我想你應該辦得到。\n把^ff0000紅色^000000換成^4d4dff藍色^000000，\n再把^4d4dff藍色^000000換成^ff0000紅色^000000。就這樣。
+say	[Eisen Werner]\nIf you looked at my work properly, you'll understand what I am saying.\nThen I'll see you in the next zone.	[阿伊建 維爾納]\n只要你有好好看過我的作品，就會明白我在說什麼。\n那我們下一區見。
+say	It is already activated.	已經啟動了。
+say	There are security codes written down.\n[{*}]\nWhat will you input?	上面寫著安全密碼。\n[{*}]\n你要輸入什麼？
+menu	^ff0000	^ff0000
+menu	^4d4dff	{keep}
+say	The device has been initialized.	裝置已重設。
+say	Operated the security device.\nSeems like there is one more security device.	安全裝置已操作。\n似乎還有另一個安全裝置。
+say	Operated the security device.\nThe gate is now activated.	安全裝置已操作。\n門已經啟動了。
+menu	Purity	純潔
+menu	Eternity	永恆
+menu	Dawn	黎明
+menu	Rose	玫瑰
+menu	Contradiction	矛盾
+menu	Joy	喜悅
+menu	Way back home	歸途
+menu	Loneliness	孤獨
+menu	Glow	光輝
+menu	Twilight	黃昏
+say	[Eisen Werner]\nEasier than you thought?\nThe next security devices are similar, so I won't have to explain again.	[阿伊建 維爾納]\n比你想的簡單吧？\n接下來的安全裝置都差不多，我就不再解釋了。
+say	[Eisen Werner]\nAfter looking around here, what do you think?\nIsn't it amazing?\nHave you been to ^4d4dffVerus^000000?	[阿伊建 維爾納]\n看過這裡之後，你覺得如何？\n很驚人吧？\n你去過^4d4dff貝魯茲^000000嗎？
+say	[Eisen Werner]\nThat is the laboratory I built by referring to it.\nIt was my type.\n......	[阿伊建 維爾納]\n這間研究所就是參考那裡建造的。\n那正是我喜歡的風格。\n……
+say	[Eisen Werner]\nThe technology was completely different from what we'd had until then.\nWe've used everything available.	[阿伊建 維爾納]\n那裡的技術跟我們至今擁有的完全不同。\n我們用上了所有能用的東西。
+say	[Eisen Werner]\nWhat do you say?\nDoes it look good?	[阿伊建 維爾納]\n你覺得呢？\n看起來不錯吧？
+menu	Do you wonder why I'm saying these things?	你好奇我為什麼跟你說這些嗎？
+say	[Eisen Werner]\nHmm, that's because you're going to die here anyway.\nSo I would like to promote my achievements.	[阿伊建 維爾納]\n嗯，因為反正你會死在這裡。\n所以我想宣傳一下我的成就。
+menu	Die here? Me?	在這裡死？我嗎？
+say	[Eisen Werner]\nCertainly. You'll die here.\nDo you think I am just stupid enough to be left here alone?	[阿伊建 維爾納]\n當然。你會死在這裡。\n你以為我笨到會一個人被留在這裡嗎？
+say	[Eisen Werner]\nI know you've come here for the affair of Rune-Midgarts kingdom.\nSo I've prepared something.	[阿伊建 維爾納]\n我知道你是為了盧恩-米德加茲王國的事而來的。\n所以我準備了點東西。
+say	[Eisen Werner]\nWith a huge sensation.\nYou shall die. Right here.	[阿伊建 維爾納]\n保證轟動。\n你會死，就在這裡。
+say	[Eisen Werner]\nTherefore, just be my guest.\nLet's move to the next zone.	[阿伊建 維爾納]\n所以，請別客氣。\n我們移動到下一區吧。
+say	[Eisen Werner]\nBeyond this wall, there will be something you have come to obtain.	[阿伊建 維爾納]\n這面牆的另一頭，有你來這裡要拿的東西。
+say	[Eisen Werner]\nRight. That thing you carved into a gem and used as a decoration on the crown.\nDo you even know what it is?	[阿伊建 維爾納]\n沒錯，就是被你們雕成寶石、拿來裝飾王冠的那個東西。\n你們真的知道那是什麼嗎？
+say	[Eisen Werner]\nAlthough it is a scrap, it's the heart fragment of Ymir.\nIt cannot be compared to an imitation.	[阿伊建 維爾納]\n雖然只是碎屑，但那可是伊美樂心臟的碎片。\n仿造品根本無法相比。
+say	[Eisen Werner]\n... The fools in the kingdom cannot even utilize the power they already have.\nWhat a pity.\nSo I decided to use it...	[阿伊建 維爾納]\n……王國那些蠢蛋，連自己手上的力量都不會用。\n真可惜。\n所以我決定拿來用……
+say	[Eisen Werner]\nYou want to reclaim it? It's all up to your capability.\nI haven't been waiting with empty hands.	[阿伊建 維爾納]\n你想拿回去？那就看你的本事了。\n我可不是兩手空空在這裡等你。
+say	[Eisen Werner]\nLet me tell you once again. Don't be surprised.\nNo, I'd be glad if you were surprised.\nHuhuhuhuhu....	[阿伊建 維爾納]\n我再說一次，別嚇到了。\n不，你嚇到的話我反而會很開心。\n呼呼呼呼呼……
+say	[Eisen Werner]\nNow, take a look at the gift I've prepared.	[阿伊建 維爾納]\n來，看看我準備的禮物吧。
+say	Replaying the story.	重播劇情。
+say	You have two choices in the next zone.\nIf you want to replay the story of Seyren Windsor, please select ^4d4dffProceed with the story^000000. If you want to see the masterpiece of Eisen Werner, please select ^4d4dffProceed with the battle^000000.	下一區有兩個選擇。\n如果想重看賽依連 溫莎的故事，請選擇^4d4dff進行劇情^000000。\n如果想看阿伊建 維爾納的傑作，請選擇^4d4dff進行戰鬥^000000。
+menu	Proceed with the story.	進行劇情。
+menu	Proceed with the battle.	進行戰鬥。
+say	You've selected the story.	你選擇了劇情。
+say	You've selected the battle.	你選擇了戰鬥。
+say	^4d4dffOnly the party leader can proceed with this event.^000000	^4d4dff只有隊長能進行這個事件。^000000
+say	- Cannot progress with quest because you have too many items in your possession. -	- 你身上的物品太多，無法進行任務。 -
+say	[Eisen Werner]\nThis place is the core of the laboratory, and contains everything of my research.	[阿伊建 維爾納]\n這裡是研究所的核心，\n我所有的研究都在這裡。
+say	[Eisen Werner]\nIt is the heart fragment of Ymir that holds the fundamental power to constitute the world. It also holds the origin of life.	[阿伊建 維爾納]\n伊美樂心臟的碎片，擁有構成世界的根源力量，\n也蘊含著生命的起源。
+say	[Eisen Werner]\nLook at this carefully.\nWhat you've come to reclaim is doing something marvelous!	[阿伊建 維爾納]\n仔細看清楚。\n你來要拿回去的東西，正在做著了不起的事！
+say	[Eisen Werner]\nThe energy extracted from this flows into the magic circle on the ground... Ha ha ha. Of course, this magic circle has been reinterpreted magically.	[阿伊建 維爾納]\n從這裡抽出的能量流進地上的魔法陣……哈哈哈。\n當然，這個魔法陣已經用魔法重新詮釋過了。
+say	[Eisen Werner]\nIn any case, the energy goes into the experimental subject... Using that power, I've adjusted their time.	[阿伊建 維爾納]\n總之，能量會流進實驗體裡……\n我就是用那股力量調整了他們的時間。
+say	[Eisen Werner]\n... Certainly, some of them get killed due to chapped cells. Ha ha!	[阿伊建 維爾納]\n……當然，有些會因為細胞龜裂而死掉。哈哈！
+menu	Is that all you want to say?	你想說的就這些？
+say	[Eisen Werner]\nNo! Never!\nHave you already forgotten what I told you earlier?\nI told you I'd prepared a gift.	[阿伊建 維爾納]\n不！當然不是！\n你已經忘了我剛才說的話嗎？\n我說過我準備了禮物。
+say	[Eisen Werner]\nSomething...\nthat will surprise you.	[阿伊建 維爾納]\n一個……\n會讓你大吃一驚的東西。
+say	[Eisen Werner]\nHow do you like the gift I've prepared?!\nAre you satisfied?	[阿伊建 維爾納]\n我準備的禮物，你喜歡嗎？！\n滿意了嗎？
+say	[Eisen Werner]\nThis fellow was among the delegation of that silly royal family.\nThanks to the experiment of some brave guy, I have obtained this great stuff.	[阿伊建 維爾納]\n這傢伙曾是那個愚蠢王室派出的使節團成員。\n多虧某個勇敢傢伙的實驗，我才得到這麼棒的東西。
+menu	Are you talking about the In Vivo Experiment?	你是說活體實驗嗎？
+say	[Eisen Werner]\nYeah, exactly.\nWell, there are plenty guys who do In Vivo Experiments apart from that fellow, but he was the first one brave enough to enhance a living creature.	[阿伊建 維爾納]\n對，正是如此。\n嗯，除了那傢伙，做活體實驗的人多得是，\n但他是第一個敢強化活體生物的人。
+say	[Eisen Werner]\nusing the imitated heart fragment of Ymir\nIt was a great turning point for the In Vivo Experiments.	[阿伊建 維爾納]\n用的是仿造的伊美樂心臟碎片。\n那是活體實驗的一大轉捩點。
+say	[Eisen Werner]\nI was trying to apply it to many kinds of stuff.	[阿伊建 維爾納]\n我本來想把它應用在各種東西上。
+say	[Eisen Werner]\nBy the way....\nYou should say hello to it. Right?	[阿伊建 維爾納]\n對了……\n你應該跟它打聲招呼吧？
+say	[Eisen Werner]\nAh~. That's right.\nYou don't need to say hello, because both of you are going to die!	[阿伊建 維爾納]\n啊～對喔。\n你們不用打招呼了，因為你們兩個都要死了！
+say	[Eisen Werner]\nSeyren, escort these guests to hell.\nDo you understand what I am saying?	[阿伊建 維爾納]\n賽依連，把這些客人送下地獄。\n聽懂我的話了嗎？
+say	[Seyren]\n.......	[賽依連]\n……
+say	[Eisen Werner]\nHmm?\nWhat is this, Seyren? Is it a negative phase now?	[阿伊建 維爾納]\n嗯？\n怎麼了，賽依連？現在是負面狀態嗎？
+say	[Seyren]\nI feel like I've woken up from a long sleep.\nMaybe it was for this day.	[賽依連]\n我覺得自己好像從漫長的沉睡中醒來了。\n或許就是為了今天。
+say	[Eisen Werner]\nDo not forget your duty, Seyren.\nYou are a weapon. You are nothing more than a puppet with the outfit of a knight called Seyren Windsor.	[阿伊建 維爾納]\n別忘了你的職責，賽依連。\n你是武器。你只不過是個穿著騎士外衣、\n名叫賽依連 溫莎的傀儡。
+say	[Eisen Werner]\nDo you need me to explain step by step?\nAfter transplanting the dummy of Ymir's Heart, the body could not endure the power and eventually collapsed.	[阿伊建 維爾納]\n要我一步一步解釋給你聽嗎？\n移植了伊美樂心臟的仿製品後，\n身體承受不住那股力量，最後崩潰了。
+say	[Eisen Werner]\nThen its spirit duplicated the main body and kept dividing over and over.\nDuring that process, its memory, consciousness, soul, mind and ego were all scattered like sand. They became meaningless.	[阿伊建 維爾納]\n接著它的靈魂複製了本體，不斷地分裂再分裂。\n過程中，它的記憶、意識、靈魂、心智和自我，\n全都像沙子一樣散去，變得毫無意義。
+say	[Eisen Werner]\nWhen we transplanted the dummy of Ymir's Heart into someone with a strong mind and body, we expected that person would become a stronger biological weapon.	[阿伊建 維爾納]\n把伊美樂心臟的仿製品移植到身心強健的人身上時，\n我們原本期待那個人會成為更強的生物兵器。
+say	[Eisen Werner]\nWe never expected that it would duplicate itself and divide endlessly. As a result, that experiment was regarded as a failure.	[阿伊建 維爾納]\n沒想到它竟然會自我複製、無止盡地分裂。\n結果，那次實驗被視為失敗。
+say	[Eisen Werner]\nTo make things worse, it was an uncontrollable creature that was filled only with fury.	[阿伊建 維爾納]\n更糟的是，它是只充滿憤怒、無法控制的生物。
+say	[Seyren]\nI am here.	[賽依連]\n我在這裡。
+say	[Eisen Werner]\nYou know what? They are still dividing now.\nJust imitating the main body, they are even growing inside it.	[阿伊建 維爾納]\n你知道嗎？它們現在還在分裂。\n只是模仿著本體，甚至還在本體裡面成長。
+say	[Eisen Werner]\nSince they are imperfect beings now, they want to become perfect.\nThey are imperfect beings now, so they want to become perfect, rather than just imitating the main body and living as a virtual image.	[阿伊建 維爾納]\n它們現在是不完整的存在，所以想變得完整。\n它們不想只是模仿本體、以虛像活下去，\n而是想成為完整的存在。
+say	[Eisen Werner]\nThey wish to exist as a singular entity.	[阿伊建 維爾納]\n它們希望以單一個體存在。
+say	[Eisen Werner]\nAnd the only successful experiment is you. We call you Seyren now.	[阿伊建 維爾納]\n而唯一成功的實驗品就是你。\n我們現在叫你賽依連。
+say	[Seyren]\n...... Is it the end of your will?	[賽依連]\n……你的意志就到此為止了嗎？
+say	[Eisen Werner]\nHey, baby? You can't do this to me.\nYou must obey me!	[阿伊建 維爾納]\n喂，寶貝？你不能這樣對我。\n你必須服從我！
+say	[Eisen Werner]\nDon't you remember how much I struggled to bring you here out of that hell?\nDo not be swayed by the consciousness of someone who's already dead.	[阿伊建 維爾納]\n你不記得我費了多大工夫，\n才把你從那個地獄帶到這裡來的嗎？\n別被一個早就死掉的人的意識給動搖了。
+say	[Seyren]\n... Eisen Werner.\nLet me ask you again. Is it the end of your will?	[賽依連]\n……阿伊建 維爾納。\n我再問你一次。你的意志就到此為止了嗎？
+say	[Eisen Werner]\nDamn!\nI never expected this!\nIsn't this world a funny place? Ha ha ha ha ha	[阿伊建 維爾納]\n可惡！\n我完全沒料到會這樣！\n這世界還真是有趣啊？哈哈哈哈哈
+say	[Eisen Werner]\nNever think that I'm finished here.\nI don't need a loser either.	[阿伊建 維爾納]\n別以為我就這樣完了。\n我也不需要失敗品。
+say	[Seyren]\n... Eisen. You have abandoned everything like this.	[賽依連]\n……阿伊建，你就這樣拋棄了一切。
+say	[Seyren]\n.. Ah...	[賽依連]\n……啊……
+say	[Seyren]\nThe solidity is weakening again.\nNow, I have a much more urgent message for you rather than for Eisen.	[賽依連]\n形體又開始變弱了。\n現在，比起阿伊建，我有更緊急的話要告訴你。
+say	[Seyren]\nI've been waiting for you for a long time.\nAs Eisen said, it's no longer important whether I'm Seyren or not.	[賽依連]\n我等你很久了。\n就像阿伊建說的，我是不是賽依連，已經不重要了。
+say	[Seyren]\nSince I had the ability to think, I didn't know who I was nor why I existed.	[賽依連]\n從我有思考能力開始，\n我就不知道自己是誰，也不知道自己為何存在。
+say	[Seyren]\nThe continuous division created countless copies of myself.	[賽依連]\n不斷的分裂，創造出無數個我的複製品。
+say	[Seyren]\nThe power entwined with the dummy of Ymir's Heart, which responded to my will and that of my companions. They wanted to unite, but kept dividing themselves over and over.	[賽依連]\n與伊美樂心臟仿製品糾纏在一起的力量，\n回應著我和同伴們的意志。\n他們想要合而為一，卻一次又一次地分裂。
+say	[Seyren]\nHow many copies of myself have been created so far?	[賽依連]\n到現在為止，究竟產生了多少個我的複製品？
+say	[Seyren]\nI lost the ego after continuous division, but was regenerated as the previous shape. I don't think it was a coincidence.	[賽依連]\n不斷分裂之後我失去了自我，\n卻又以先前的模樣重生。\n我不認為這是巧合。
+say	[Seyren]\nI thought there must have been a reason.	[賽依連]\n我想，這其中一定有原因。
+say	[Seyren]\nAnd I realized it after looking at ^4d4dffTerra Gloria^000000.\nThe reason why the god gave me this opportunity.	[賽依連]\n看到^4d4dff泰拉格洛利亞^000000之後，我明白了。\n神給我這個機會的理由。
+say	[Seyren]\nHave you come to reclaim this?\n... The land is gone and only the star remains.	[賽依連]\n你是來拿回這個的嗎？\n……大地已逝，唯有星辰留存。
+say	[Seyren]\nEisen is right. ^4d4dffSeyren Windsor is no longer in this world.^000000\nAll I have now is the strong will to transfer something on and on.	[賽依連]\n阿伊建說得對。^4d4dff賽依連 溫莎已經不在這世上了。^000000\n我現在擁有的，只有想把某樣東西一直傳承下去的強烈意志。
+say	[Seyren]\nMaybe that bit of will made me exist.\nBut it's over now.	[賽依連]\n或許就是那一點點意志，讓我得以存在。\n但現在一切都結束了。
+say	[Seyren]\n.....	[賽依連]\n……
+say	[Seyren]\nI really don't have more time.\nAfter this moment, ^4d4dffI will be divided and scattered.^000000 again.	[賽依連]\n我真的沒有時間了。\n過了這一刻，^4d4dff我又會分裂、散去。^000000
+say	[Seyren]\nWhile I still have my will now, I have one message to give you.	[賽依連]\n趁我現在還保有意志，有一句話要告訴你。
+say	[Seyren]\nPlease, go ahead.\nSeyren Windsor, the knight of Prontera failed in the task.	[賽依連]\n請繼續前進吧。\n普隆德拉的騎士賽依連 溫莎，沒能完成任務。
+say	[Seyren]\n^4d4dffMe and all my companions died long ago.\nPlease don't waste your affections on the bodies that are already dead.^000000	[賽依連]\n^4d4dff我和所有同伴早就死了。\n請不要把感情浪費在早已死去的軀體上。^000000
+say	[Seyren]\nThey are just like ghosts covered with peels.\nI was lucky to show my last will in front of you.	[賽依連]\n他們就像披著外皮的亡靈。\n能在你面前留下最後的遺言，我很幸運。
+say	[Seyren]\nThey are ^4d4dffrelics^000000 of me and my companions.\nPlease give them to our families.	[賽依連]\n這些是我和同伴們的^4d4dff遺物^000000。\n請交給我們的家人。
+say	[Seyren]\nIt was great to see you at the end.\nThank you... Bye.	[賽依連]\n最後能見到你真好。\n謝謝你……再見。
+say	^FF0000 Check up your inventory. You got too many items to carry out the quest. ^000000	^FF0000 請檢查你的物品欄。你身上的物品太多，無法進行任務。 ^000000
+say	[Giacomo Girolamo]\n....a guy....?	[賈科莫 吉洛拉莫]\n……有個傢伙……？
+say	[Giacomo Girolamo]\nAh! Hey! Man!	[賈科莫 吉洛拉莫]\n啊！喂！老兄！
+say	[Giacomo Girolamo]\nHave you ever heard of horrific human experimentation committed in Rekenber Corporation whose head office is here in Lighthalzen?	[賈科莫 吉洛拉莫]\n你有沒有聽說過，總部就設在里希塔樂鎮的雷根貝勒公司，\n做了很可怕的人體實驗？
+menu	Whaaat?! human experimentation?	什麼？！人體實驗？
+say	[Giacomo Girolamo]\nYea! human experimentation!!\nThere are a lot of rumors that horrible human experimentation is actually performed, but these people in the slum....don't want to believe that due to the welfare movement from Rekenber.	[賈科莫 吉洛拉莫]\n對！人體實驗！！\n很多傳言說真的有在進行可怕的人體實驗，\n但貧民區那些人……因為雷根貝勒的福利活動，都不想相信。
+say	[Giacomo Girolamo]\nWell! and those rich people, seem to know something but they never mention that...	[賈科莫 吉洛拉莫]\n還有！那些有錢人，好像知道些什麼，卻從來不提……
+say	[Giacomo Girolamo]\nAhh!! And this is a secret that just SOME PEOPLE know. I heard that from Rekenber Lab.,.. a person named...um...Wol....	[賈科莫 吉洛拉莫]\n啊！！這是只有「某些人」才知道的祕密。\n我是從雷根貝勒研究所那邊聽來的……\n有個人叫……嗯……沃……
+say	[Giacomo Girolamo]\nAnyway!! A scientist named Wolf.. something suddenly got sacked. and he must be related with this rumor, I think...	[賈科莫 吉洛拉莫]\n總之！！有個叫沃爾夫什麼的科學家突然被開除了。\n我覺得他一定跟這個傳言有關……
+menu	You mean... Wolfchev?	你是說……保羅協夫？
+say	[Giacomo Girolamo]\nOhhhh?! yeah Wolfchev!! That's right, the name was Wolfchev.. The mad scientist..	[賈科莫 吉洛拉莫]\n喔喔喔？！對，保羅協夫！！\n沒錯，就是叫保羅協夫……那個瘋狂科學家……
+say	[Giacomo Girolamo]\nI suppose you can then understand the story faster... I am sure that he's involved in the rumor. I swear.	[賈科莫 吉洛拉莫]\n那我想你應該能更快聽懂了……\n我很確定他跟這個傳言有關。我發誓。
+say	[Giacomo Girolamo]\nBy the way..what about you? Is there anything that you know about him?	[賈科莫 吉洛拉莫]\n話說……你呢？\n你知道他什麼事嗎？
+menu	Pretend you know nothing.	假裝什麼都不知道。
+menu	Tell him what you know.	把你知道的告訴他。
+say	[{*}]\nNot really. I've ever heard of his name, but I don't know anything about him..	[{*}]\n沒有耶。我聽過他的名字，但對他一無所知……
+say	[Giacomo Girolamo]\nHm.... You sound suspicious, dude! huh?	[賈科莫 吉洛拉莫]\n嗯……你聽起來很可疑喔，老兄！嗯？
+say	[{*}]\nHe happens to research into Human 'Homunculus' without telling that to Rekenber Corp., and there was a whistle-blower who reported to the corp. so he was fired.	[{*}]\n他瞞著雷根貝勒公司研究人類「生命體」，\n結果有人向公司告發，所以他就被開除了。
+say	[Giacomo Girolamo]\nOh! Man..! You seem to know pretty much! By any chance, are you concerned with Rekenber??	[賈科莫 吉洛拉莫]\n喔！老兄……！你好像知道不少嘛！\n你該不會跟雷根貝勒有關係吧？？
+say	[Giacomo Girolamo]\nDon't worry. I didn't mean anything.	[賈科莫 吉洛拉莫]\n別擔心，我沒別的意思。
+say	[Giacomo Girolamo]\nWell! I am just curious only because some people in the slum and some adventurers were missing,\nand I heard that Rekenber was doing human experimentation with those missing people. Hope you don't get me wrong.	[賈科莫 吉洛拉莫]\n嗯！我只是好奇，因為貧民區有些人和一些冒險者失蹤了，\n我聽說雷根貝勒拿那些失蹤的人做人體實驗。\n希望你別誤會。
+say	Actually, it is not a funny rumor.\nShould investigate the lab where the experiment was carried out.	其實這可不是什麼好笑的傳言。\n應該去調查進行實驗的研究所。
+say	[Giacomo Girolamo]\nOh! What a beautiful lady!!	[賈科莫 吉洛拉莫]\n喔！好美的小姐啊！！
+say	[Giacomo Girolamo]\nHow come a beauty is here, in a place with dangerous rumor?	[賈科莫 吉洛拉莫]\n這麼美的人，怎麼會跑來這種有危險傳言的地方？
+menu	Walking...	散步……
+menu	To hang out...	隨便逛逛……
+menu	Shopping...	購物……
+say	[Giacomo Girolamo]\nAhh.. Lady, you are so graceful even when you are just walking.....	[賈科莫 吉洛拉莫]\n啊……小姐，你連散步都這麼優雅……
+say	[Giacomo Girolamo]\nLady. You are a dignified lady even if you hang out in this poor town...	[賈科莫 吉洛拉莫]\n小姐，就算在這種窮鎮上閒晃，你依然是位高貴的淑女……
+say	[Giacomo Girolamo]\nAhh.. Lady.. Shopping in the slum!!.. Are you a type who needs to look around every single shop?	[賈科莫 吉洛拉莫]\n啊……小姐……在貧民區購物！！\n你是那種每家店都要逛過一遍的類型嗎？
+say	[Giacomo Girolamo]\nWell, how dare I ask you and be interested in what the lady does...	[賈科莫 吉洛拉莫]\n唉，我怎麼敢過問、打探小姐在做什麼呢……
+say	[Giacomo Girolamo]\nI just hope that the lady gets out of this town with dangerous rumors..	[賈科莫 吉洛拉莫]\n我只希望小姐能離開這個傳言危險的城鎮……
+menu	Dangerous rumors?	危險的傳言？
+say	[Giacomo Girolamo]\nAh... Lady may not have heard of the rumor.	[賈科莫 吉洛拉莫]\n啊……小姐可能還沒聽說那個傳言。
+say	[Giacomo Girolamo]\nRecently, some people from this town, actually from the slum...and some adventurers are missing...	[賈科莫 吉洛拉莫]\n最近這個鎮上，其實是貧民區的一些人……\n還有一些冒險者失蹤了……
+say	[Giacomo Girolamo]\nand then the rumor came up, since disappearance cases happen pretty often, that Rekenber is committing a horrible human experimentation in their secret lab.	[賈科莫 吉洛拉莫]\n因為失蹤案發生得太頻繁，就傳出了謠言，\n說雷根貝勒在他們的祕密研究所裡進行可怕的人體實驗。
+menu	Excuse me?! human experimentation?	什麼？！人體實驗？
+say	[Giacomo Girolamo]\nWell! the rich people either want to believe..I think.. Ah!! And couple of weeks ago. um. what's his name? Wolfchev??	[賈科莫 吉洛拉莫]\n嗯！有錢人大概也寧可相信……我想……\n啊！！還有幾個星期前，呃，那人叫什麼來著？保羅協夫？？
+say	[Giacomo Girolamo]\nAnyway!! that research got fired from the lab. I think he must be involved with this rumor.	[賈科莫 吉洛拉莫]\n總之！！那個研究員被研究所開除了。\n我覺得他一定跟這個傳言有關。
+say	[Giacomo Girolamo]\nSo, please, lady. Please don't be in a place like this and stay in safe ways.	[賈科莫 吉洛拉莫]\n所以，拜託你，小姐。\n請別待在這種地方，走安全的路吧。
+say	............ It seems a pretty serious matter.\nShould investigate the lab where the experiment was carried out.	…………看來事情相當嚴重。\n應該去調查進行實驗的研究所。
+say	[Giacomo Girolamo]	[賈科莫 吉洛拉莫]
+say	Take care yourself and don't disappear!	照顧好自己，可別失蹤了！
+say	Be careful, Lady.	小姐，請小心。
+say	[Giacomo Girolamo]\nOnly those beautiful ladies are the reason of my life~!\nI, Giacomo Girolamo Casanova de Seingalt am never interested in guys like you though!!	[賈科莫 吉洛拉莫]\n美麗的小姐們是我活著的唯一理由～！\n我，賈科莫．吉洛拉莫．卡薩諾瓦．德．桑加爾，\n對你這種男人可是一點興趣都沒有！！
+say	[Giacomo Girolamo]\nbut I can listen to you...you wanna say anything to me?	[賈科莫 吉洛拉莫]\n不過我可以聽你說……你有什麼話想跟我說嗎？
+menu	No..?	沒有……？
+menu	About ladies..	關於女士們……
+menu	You Womanizer!!	你這個花花公子！！
+menu	Envy you...	好羨慕你……
+menu	What's the rumor lately?	最近有什麼傳言？
+say	[Giacomo Girolamo]\nHey you, get out of my way then..	[賈科莫 吉洛拉莫]\n喂，那你就別擋路……
+say	[Giacomo Girolamo]\nI don't feel like talking about my precious ladies making fun of them. You do it with your friends.	[賈科莫 吉洛拉莫]\n我可不想拿我珍貴的女士們開玩笑。\n要聊去跟你朋友聊。
+say	[Giacomo Girolamo]\nHey.. Excuse me!!! but I'm not a 'Womanizer', I am just a person who adores ladies.	[賈科莫 吉洛拉莫]\n喂……不好意思喔！！！\n我可不是「花花公子」，我只是個愛慕女士們的人。
+say	[Giacomo Girolamo]\nOf course..... Yea... If I'm a womanizer, all the men on earth are too! I'm just Casanova. umhahahaha.	[賈科莫 吉洛拉莫]\n當然……對……如果我是花花公子，\n那全世界的男人都是！\n我只是卡薩諾瓦而已。嗯哈哈哈哈。
+say	[Giacomo Girolamo]\nHaa.. Do you....? not have any woman but your sister and mother around you?	[賈科莫 吉洛拉莫]\n哈……難道你……？\n身邊除了姊妹和媽媽以外，一個女人都沒有？
+say	[Giacomo Girolamo]\n... .... ...	[賈科莫 吉洛拉莫]\n……………
+say	[Giacomo Girolamo]\nOh...... sorry.. I got your point....	[賈科莫 吉洛拉莫]\n喔……抱歉……我懂了……
+say	[Giacomo Girolamo]\nYou.. are not like how you seem? Interesting..	[賈科莫 吉洛拉莫]\n你……跟外表看起來不一樣嘛？有意思……
+say	[Giacomo Girolamo]\nYea, actually recently a lot of people from the slum and some wandering adventurers got disappeared. and I don't know why.	[賈科莫 吉洛拉莫]\n對，其實最近貧民區有很多人，\n還有一些四處流浪的冒險者失蹤了。\n我也不知道為什麼。
+say	[Giacomo Girolamo]\nYou gotta be careful too..	[賈科莫 吉洛拉莫]\n你也要小心點……
+say	[Giacomo Girolamo]\nHey, lady?	[賈科莫 吉洛拉莫]\n嘿，小姐？
+say	Wasn't it painful when you fell down from Heaven, my Angel?	我的天使，你從天堂掉下來的時候，不會痛嗎？
+say	You must be tired. Because you are always wandering my mind.	你一定很累吧。因為你一直在我腦海裡跑來跑去。
+say	Are you not tired of walking around in my dream last night?	昨晚在我夢裡走了一整夜，你不累嗎？
+say	Excuse me. But I think I lost my heart. Could you please borrow me yours?	不好意思，我的心好像弄丟了。\n可以把你的借我嗎？
+say	Do you believe in love at first sight?? Or can we start again..?	你相信一見鍾情嗎？？\n還是我們重新再見一次面……？
+say	I am so sorry but, can you kiss with a person who just met?? Noo? Ok then let me introduce myself.	真不好意思，你願意跟剛認識的人接吻嗎？？\n不行？好，那我先自我介紹一下。
+say	I'm so lost here since it's the first time. Can you let me know which is the way to your heart?	我第一次來這裡，完全迷路了。\n可以告訴我，通往你心裡的路怎麼走嗎？
+say	Give me a map please.. To get a way....I'm fallen in your eyes.	請給我一張地圖……\n好讓我找到出路……我已經掉進你的眼眸裡了。
+say	Your eyes....I wanna be forever there.	你的眼睛……我想永遠待在那裡面。
+say	I promise that I will be your everything in any case, in any difficult situation.	我保證，無論任何情況、多艱難的處境，\n我都會是你的一切。
+say	[Giacomo Girolamo]\nToday is the first day we met, but I love you, Lady <3 	[賈科莫 吉洛拉莫]\n雖然今天是我們第一次見面，\n但我愛你，小姐 <3
+say	[Giacomo Girolamo]\nAnd I am telling you this because I'm just worried about you. You need to get out of this town which is full of disappearance cases.	[賈科莫 吉洛拉莫]\n我跟你說這些，只是因為擔心你。\n你得離開這個充滿失蹤案的城鎮。
+say	In order to investigate human experimentation, I had to go down whilst I didn't want to because of gruesome sound.	為了調查人體實驗，雖然那陰森的聲音讓我很不想下去，\n還是不得不往下走。
+say	- Whistling sound -\nFrom below, there comes a gruesome sound mingling with the wind.	- 呼嘯聲 -\n下方傳來夾雜在風中的陰森聲響。
+say	I arrived at a research facility which seems it has been used till these days.	我來到一座直到最近似乎都還在使用的研究設施。
+say	There are some destroyed part, but the basic facility seem fine.	雖然有些地方被破壞了，但基本設施似乎還完好。
+say	Get around a little more...	再四處看看……
+say	[{*}]\nYou!!!! are Wolfchev?	[{*}]\n你！！！是保羅協夫嗎？
+say	[Wolfchev]\nA Human! kaahaha. People tend to hate this place, why are you here?	[保羅協夫]\n人類！咔哈哈。\n大家都很討厭這個地方，你怎麼會來這裡？
+say	[{*}]\nYou!!! I heard that you were committing human experimentation. Wolfchev!!	[{*}]\n你！！！我聽說你在進行人體實驗。\n保羅協夫！！
+say	[{*}]\nAnd I see that you are still committing that!!!	[{*}]\n看來你到現在還在做！！！
+say	[Wolfchev]\nKihihihi. I can see that you know something about me. Is that you who accused me?\nHow dare you come back to me after you did that. Kihihih	[保羅協夫]\n嘰嘻嘻嘻。看來你知道我的一些事。\n告發我的就是你嗎？\n做了那種事還敢回來找我。嘰嘻嘻
+say	[Wolfchev]\nI feel good to see a human\nin a long time, but I gotta go. Kihihihi.	[保羅協夫]\n好久沒看到人類了，\n心情真不錯，但我得走了。嘰嘻嘻嘻。
+say	- Wolfchev ran away giving a awkward laughing sound. -	- 保羅協夫發出詭異的笑聲逃走了。 -
+say	[{*}]\nWhoa! Wolfchev, stop!	[{*}]\n喂！保羅協夫，站住！
+say	[Wolfchev]\n(Gasping) Pshaw... you are still following me. Hey, why do you keep following me?	[保羅協夫]\n（喘氣）呸……你還跟著我。\n喂，你為什麼一直跟著我？
+say	[{*}]\nWolfchev.. You said before. that you are doing research for everybody.	[{*}]\n沃夫切夫……你以前說過，\n你做研究是為了所有人。
+say	[Wolfchev]\nI might have said that.... so what?	[保羅協夫]\n我可能說過吧……那又怎樣？
+say	[{*}]\nBut, your experiment seem really dangerous. How come this is what everybody wants?	[{*}]\n可是你的實驗看起來非常危險。\n這怎麼會是大家想要的？
+say	[Wolfchev]\nEveryone has a desire to be stronger and wants to dominate others so those other people obey and admire you. Do you not have that desire?	[保羅協夫]\n每個人都想變得更強，想支配別人，\n讓別人服從、崇拜自己。\n你難道沒有這種慾望嗎？
+say	[Wolfchev]\nIf you want to save yourself, should stop following me. Bugger off.	[保羅協夫]\n想保住小命的話，就別再跟著我。\n滾開。
+say	Wolfchev is again running away with a strange sound.	保羅協夫又發出怪聲逃走了。
+say	[{*}]\nAwwww!! You!! running away again..... Stop!	[{*}]\n啊啊啊！！你！！又跑了……站住！
+say	[Wolfchev]\nYou are pretty persistent, aren't you? Or I think.......that you like me, huh? Kihihii.	[保羅協夫]\n你還真是難纏啊？\n還是說……你喜歡我，是吧？嘰嘻嘻。
+say	Wolfchev mocked you at your silence and pressed a button in his hand. Then guinea pigs woken up around him.	保羅協夫嘲笑沉默的你，按下手中的按鈕。\n他周圍的實驗品紛紛醒了過來。
+say	[Wolfchev]\nAgain.. it's time to say goodbye.	[保羅協夫]\n又到了說再見的時候了。
+say	[Wolfchev]\nWell! May be....	[保羅協夫]\n嗯！說不定……
+say	[Wolfchev]\nIf you come to me for the experimentation, I can treat you better.	[保羅協夫]\n如果你自願來當實驗品，我可以對你好一點。
+say	[Wolfchev]\nOh my,... What happened?	[保羅協夫]\n哎呀……怎麼回事？
+say	[Wolfchev]\nNo! Don't come to me! Don't!!	[保羅協夫]\n不！別過來！別過來！！
+say	First of all, I gotta handle those guinea pigs!	首先，得先解決那些實驗品！
+say	Wolfchev is confused and has no idea now since those monsters are attacking him too.	那些魔物連他也一起攻擊，\n保羅協夫陷入混亂，完全不知所措。
+say	- Hit him to wake him up -	- 打他一下讓他清醒 -
+say	[{*}]\nHey Dude! Anyway let's get out of here first! Isn't there any place where they cannot reach?	[{*}]\n喂，老兄！總之我們先離開這裡！\n有沒有牠們到不了的地方？
+say	[Wolfchev]\nOooops.. then my....my lab....to my lab...	[保羅協夫]\n哎呀……那就去我的……我的研究室……去我的研究室……
+say	[{*}]\nYour lab?? Okay, where's that?	[{*}]\n你的研究室？？好，在哪裡？
+say	[Wolfchev]\nto the north....... . Not so far from here..	[保羅協夫]\n往北……離這裡不遠……
+say	Go to '^0000FFWolfchev's Lab^000000' at the 12 o'clock direction...	前往12點鐘方向的「^0000FF保羅協夫研究室^000000」……
+say	I arrived at '^0000FFWolfchev's Lab^000000'.	我抵達了「^0000FF保羅協夫研究室^000000」。
+say	I still have something to do with Wolfchev.	我跟保羅協夫之間還有事沒了結。
+say	^FF0000You cannot continue the process due to possessing too many belongings.^000000	^FF0000你身上的物品太多，無法繼續進行。^000000
+say	[Researcher]\nWhat! Do you have any business here?	[研究員]\n什麼！你在這裡有什麼事嗎？
+menu	Yes I do!!	有啊！！
+menu	Umm.. No..	呃……沒有……
+say	[Researcher]\nWhy don't stop staring at other's laboratory, and be on your way?	[研究員]\n別一直盯著別人的研究室看，快走吧？
+say	[Researcher]\nStop wondering here, and be on your way. Will you? Khh Khh.	[研究員]\n別在這裡閒晃，快走吧，好嗎？咳咳。
+say	It seems experimental creatures cannot come near the laboratory, just like Wolfchev said.	就像保羅協夫說的，實驗生物似乎無法靠近研究室。
+say	[{*}]\nHey, is there any way to stop those creatures? You should know something, you made those things!	[{*}]\n喂，有沒有辦法阻止那些生物？\n那些東西是你做出來的，你應該知道些什麼吧！
+say	[Wolfchev]\nUrrgg.. I didn't expect them to loose control like that...	[保羅協夫]\n呃啊……我沒想到牠們會那樣失控……
+say	[Wolfchev]\nWhat is wrong with this whole thing?	[保羅協夫]\n這整件事到底是哪裡出了問題？
+say	[Wolfchev]\nUrr.. I think they will ruin my whole laboratory!	[保羅協夫]\n呃……我看牠們會把我整個研究室都毀掉！
+say	[{*}]\nHey! Wolfchev!!	[{*}]\n喂！保羅協夫！！
+say	[Wolfchev]\nYou!? Hey, please stop them!\nCreatures are ^9f6077organically connected with same job field^000000.	[保羅協夫]\n你！？喂，拜託阻止牠們！\n這些生物是^9f6077依同一個職能領域有機地連結在一起的^000000。
+say	[Wolfchev]\nThere is one special creature being their ^46B951boss position^000000...\nIf you could deactivate that creature, all ^A1BB44slave creatures^000000 walking around here will stop moving right away.	[保羅協夫]\n有一隻特別的生物處於牠們的^46B951首領地位^000000……\n只要能讓那隻生物停止運作，\n在這裡走來走去的^A1BB44從屬生物^000000就會立刻停下來。
+say	[{*}]\nBoss creature?\nHey! Wolfchev! Where is that ^46B951Boss creature^000000?	[{*}]\n首領生物？\n喂！保羅協夫！那隻^46B951首領生物^000000在哪裡？
+say	[Wolfchev]\nInside.. of laboratory.. It should be waken up now. It's sad to destroy my life of work, but I can't take this any more.. ...	[保羅協夫]\n在研究室……裡面……\n牠現在應該已經醒了。\n要毀掉我畢生的心血很難過，但我再也受不了了……
+say	[{*}]\nHow can I get into the Wolfchev's laboratory?	[{*}]\n要怎麼進去保羅協夫的研究室？
+say	[Wolfchev]\nOh.. Wait!\nI will help you get in there.	[保羅協夫]\n喔……等等！\n我來幫你進去。
+say	[Wolfchev]\nGood news is that boss creatures are not set up to wake up all at once, even though slaves are.	[保羅協夫]\n好消息是，從屬生物雖然會一起醒來，\n但首領生物並沒有設定成同時甦醒。
+say	[Wolfchev]\nBut still, it is really dangerous since we don't know when they will escape from there.\nSo, please prepare your party members, and take care of those boss creatures. I'm not sure how long this place can hold.	[保羅協夫]\n不過還是非常危險，因為不知道牠們什麼時候會從那裡逃出來。\n所以請準備好你的隊員，去解決那些首領生物。\n我不確定這裡還撐得了多久。
+say	[Wolfchev]\nAre you all set there? I will prepare the entrance if you are the leader of that party.	[保羅協夫]\n你們都準備好了嗎？\n如果你是隊長，我就幫你們準備入口。
+menu	Going into the laboratory	進入研究室
+menu	Do not enter	不進去
+say	[Wolfchev]\nI didn't know pressing the emergency alarm would cause such problem. The management system seems to be changed to emergency mode.	[保羅協夫]\n我不知道按下緊急警報會造成這種問題。\n管理系統好像切換成緊急模式了。
+say	[Wolfchev]\nThere are so many systems set up inside of the laboratory, so eve I cannot be sure how systems are twisted by now.	[保羅協夫]\n研究室裡設置了太多系統，\n連我都不確定現在系統亂成什麼樣子了。
+say	[Wolfchev]\nAh! If the emergency system is activating, only the leader of party should control everything. It is a lot of pressure I understand.	[保羅協夫]\n啊！如果緊急系統正在運作，\n就只有隊長能操控一切。\n我知道壓力很大。
+say	[Wolfchev]\nAnd just so you know, please do not touch random things out of curiosity. I don't want you to get hurt.	[保羅協夫]\n還有，先跟你說，請不要出於好奇亂碰東西。\n我不希望你受傷。
+say	[Wolfchev]\nI'm sorry, but it seems you still cannot enter to the laboratory yet. Will you come back later? The system is kind of tricky you know.	[保羅協夫]\n抱歉，看來你暫時還不能進入研究室。\n可以晚點再來嗎？你知道的，這系統有點難搞。
+say	[Wolfchev]\nYou came back, Ka Ha Ha.	[保羅協夫]\n你回來啦，咔哈哈。
+say	[Wolfchev]\nAfter you left, I was fixing some system parts. And then suddenly strange thing happened.	[保羅協夫]\n你走了之後，我在修理一些系統零件。\n然後突然發生了怪事。
+say	[{*}]\nWhat was that?	[{*}]\n什麼事？
+say	[Wolfchev]\nAll those boss creatures you took care of started to regenerate themselves..	[保羅協夫]\n被你解決的那些首領生物，全都開始自我再生了……
+say	[{*}]\nWhat.. How is that possible...?!	[{*}]\n什麼……怎麼可能……？！
+say	[Wolfchev]\nI am also completely lost here.. But, this should not be happening..	[保羅協夫]\n我也完全搞不懂……\n但這種事不應該發生的……
+say	[Wolfchev]\nAs you can see, you are the only one I can trust. Would you and your party help me once again deactivating those creatures?	[保羅協夫]\n你也看到了，你是我唯一能信任的人。\n你和你的隊伍可以再幫我一次，讓那些生物停止運作嗎？
+menu	I am not sure	我不確定
+menu	Why not	當然好
+say	[Wolfchev]\nI see. I understand why you are hesitating, and don't want to press you any more. But, still I'm not sure why you want go there anyways,	[保羅協夫]\n這樣啊。我明白你為什麼猶豫，也不想再逼你了。\n不過，我還是不確定你為什麼想去那裡，
+say	[Wolfchev]\nThank you very much. {*}\nI will help you get in the laboratory right away.	[保羅協夫]\n非常感謝你，{*}。\n我馬上幫你進入研究室。
+say	[Wolfchev]\nHmm.. Those boss creatures regenerating once again..	[保羅協夫]\n嗯……那些首領生物又再生了……
+say	[Wolfchev]\nCan you help me just one more time?	[保羅協夫]\n你可以再幫我一次就好嗎？
+say	[Wolfchev]\nThank you. {*}\nYou want to get in there fast, right?	[保羅協夫]\n謝謝你，{*}。\n你想趕快進去，對吧？
+say	[Wolfchev]\nHmm.. Lab entering system is a bit weird. Would wait for me to check the system?	[保羅協夫]\n嗯……研究室的進入系統有點怪。\n可以等我檢查一下系統嗎？
+say	[Wolfchev]\nPlease hold on...	[保羅協夫]\n請稍等……
+say	Wolfchev starts to control certain gear.	保羅協夫開始操作某個裝置。
+say	[Wolfchev]\nAlright! I have marked lan entering system code as\n^0000ff{*}^000000 party leader's name ^0000ff{*}^000000!!.	[保羅協夫]\n好了！我已經把研究室進入系統的代碼登錄為\n隊伍^0000ff{*}^000000的隊長名字^0000ff{*}^000000！！
+say	[Wolfchev]\nNow, your party is free to pass the entrance.	[保羅協夫]\n現在你的隊伍可以自由通過入口了。
+say	[Wolfchev]\nYou are not the ^0000ffLeader of the party^000000, are you? Please go get the leader.	[保羅協夫]\n你不是^0000ff隊長^000000吧？\n請去找隊長來。
+say	[Wolfchev]\nNeed more preparation? Please, we don't have all day.	[保羅協夫]\n還需要準備嗎？拜託，我們可沒那麼多時間。
+say	[Wolfchev]\nAre you trying to go there along? That is a suicide! Our lab entering system is not as easy as you thinkz`.	[保羅協夫]\n你想一個人去嗎？那是自殺！\n我們研究室的進入系統可沒你想的那麼簡單。
+say	[Wolfchev]\nWoot! Something weird just happen. If this keep happening, maybe we should try other way..	[保羅協夫]\n哇！剛剛發生了怪事。\n如果一直這樣，我們或許得試試別的方法……
+say	It says,\n'^0000FF****'s laboratory member only^000000'	上面寫著：\n「^0000FF****研究室成員專用^000000」
+say	This is an entrance towards Wolfchev's laboratory. Something is howling over the entrance.	這是通往保羅協夫研究室的入口。\n入口上方有什麼東西在嚎叫。
+menu	Go inside	進去
+menu	Think one more time	再考慮一下
+say	You have stopped entering to Wolfchev's laboratory.	你停止進入保羅協夫的研究室。
+say	^FF0000Warning^000000\n{*}. . .\n^FF0000Unregistered personnel^000000	^FF0000警告^000000\n{*}……\n^FF0000未登錄人員^000000
+say	You have been wounded by laboratory entrance system attack.	你受到研究室入口系統的攻擊而受傷了。
+say	Di Rit- Di- Di- Dit-	嘀哩——嘀——嘀——嘀——
+say	{*}. . .\n^FF0000Forbidden personnel^000000	{*}……\n^FF0000禁止進入人員^000000
+say	The system denied your entrance.	系統拒絕你進入。
+say	{*}. . .\n^FF0000Access denial has been deactivated.^000000	{*}……\n^FF0000已解除拒絕進入。^000000
+say	^FF0000Error! Error!^000000\n^FF0000Please try again.^000000	^FF0000錯誤！錯誤！^000000\n^FF0000請再試一次。^000000
+say	There are valve manual sheets littered on the floor.	地上散落著閥門操作說明書。
+say	You the party leader, started to read the manual.	身為隊長的你，開始閱讀說明書。
+say	[Emergency Access Valve Manual]	[緊急通道閥門操作說明書]
+say	Turn the left valve Clockwise twice, Counterclockwise once, Clockwise once	左側閥門：順時針轉2次、逆時針轉1次、順時針轉1次
+say	Turn the left valve Clockwise once, Counterclockwise twice, Clockwise once	左側閥門：順時針轉1次、逆時針轉2次、順時針轉1次
+say	Turn the left valve Clockwise once, Counterclockwise once, Clockwise twice	左側閥門：順時針轉1次、逆時針轉1次、順時針轉2次
+say	Turn the right valve Counterclockwise twice, Clockwise once, Counterclockwise once	右側閥門：逆時針轉2次、順時針轉1次、逆時針轉1次
+say	Turn the right valve Counterclockwise once, Clockwise twice, Counterclockwise once	右側閥門：逆時針轉1次、順時針轉2次、逆時針轉1次
+say	Turn the right valve Counterclockwise once, Clockwise once, Counterclockwise twice	右側閥門：逆時針轉1次、順時針轉1次、逆時針轉2次
+say	This is a unknown Error. If you get the same problem after trying one more time, contact GM.	發生未知的錯誤。如果再試一次後仍有同樣的問題，請聯絡GM。
+say	This is an unknown error. If you get the same problem after trying one more time, contact a GM.	發生未知的錯誤。如果再試一次後仍有同樣的問題，請聯絡GM。
+say	Let your party leader handle the valve.	請讓隊長來操作閥門。
+say	This is the left valve for the emergency access.	這是緊急通道的左側閥門。
+say	To which direction do you wish to turn?	要往哪個方向轉？
+menu	Clockwise	順時針
+menu	Counterclockwise	逆時針
+say	-A metal sound-	- 金屬聲響 -
+say	and, to which direction then?	然後，要往哪個方向轉？
+say	-Door opened-	- 門開了 -
+say	The door which connects to the Lab No.2 is now open.	通往2號研究室的門已經打開了。
+say	You need to review the manual.	你需要重新看一遍說明書。
+say	[Wolfchev]\nYou finally defeated my Boss creature.	[保羅協夫]\n你終於打倒我的首領生物了。
+say	[Wolfchev]\nFinally. is this the result?? For whom did I experiment? Did they cheat me?	[保羅協夫]\n終於……這就是結果嗎？？\n我到底是為了誰在做實驗？他們騙了我嗎？
+say	[Wolfchev]\nThe button was supposed to be pressed for an emergency case...but..	[保羅協夫]\n那個按鈕本來是緊急情況才要按的……但是……
+say	[Wolfchev]\nHey... You and I met by a bad connection....	[保羅協夫]\n喂……你和我是因為一段孽緣才認識的……
+say	[Wolfchev]\nBut...., you helped me... How could you do that?	[保羅協夫]\n但是……你卻幫了我……你怎麼做得到？
+say	[{*}]\nWhen I met you for the first time, you seemed mad but sad, even if you could commit those cruel and horrific experiments.	[{*}]\n第一次見到你時，雖然你做得出那些殘忍可怕的實驗，\n但你看起來既瘋狂又悲傷。
+say	[{*}]\nBut actually, you did that because you was lonely,.. you just concentrated on that for this reason, huh?	[{*}]\n其實，你那麼做是因為寂寞吧……\n所以才會全心投入在實驗上，對吧？
+say	[Wolfchev]\nHAHAHAHA. Loneliness... you say?	[保羅協夫]\n哈哈哈哈哈。寂寞……你說？
+say	[Wolfchev]\nIt might be seen like that to you. But, it isn't. Loneliness is just a good and easy excuse of the losers.	[保羅協夫]\n在你看來或許是那樣，但並不是。\n寂寞只是失敗者方便又好用的藉口。
+say	[Wolfchev]\nI'm so happy doing experiments pursuing for a perfection, I never feel lonely.	[保羅協夫]\n追求完美、做著實驗的我非常快樂，\n從來不覺得寂寞。
+say	[Wolfchev]\nAnyway, since I realized that Rekenber betrayed me, I cannot just let them do what they want.	[保羅協夫]\n總之，既然我知道雷根貝勒背叛了我，\n就不能任由他們為所欲為。
+say	[Wolfchev]\nFor now, I will leave them alone, but I will make them cry and regret for trying to remove Wolfchev.	[保羅協夫]\n現在我先放過他們，\n但我會讓他們為了想除掉保羅協夫而痛哭後悔。
+say	[Wolfchev]\naaaaaah, {*} Thank you so much to remove my boys who had gone mad. Not a big gift but I wish you don't deny, I don't need this anymore.	[保羅協夫]\n啊啊啊，{*}，真的很謝謝你除掉我那些發瘋的孩子們。\n不是什麼大禮，但希望你別拒絕，\n這東西我已經用不到了。
+say	[Wolfchev]\nAnd, if you can...hope you to come back often, especially with your friends. I want the place to be with human heart again so the sadness in here gets disappear.	[保羅協夫]\n還有，如果可以的話……\n希望你常回來，尤其是帶著朋友一起來。\n我希望這裡能再次充滿人情味，讓這裡的悲傷消失。
+say	I looked at Wolfchev again before leaving his lab. and I could feel that he was not obsessed anymore..	離開研究室前，我又看了保羅協夫一眼，\n感覺得到他已經不再那麼執著了……
+say	[Wolfchev]\nYou did defeat all of the Boss creatures. Thank you again.	[保羅協夫]\n你打倒了所有的首領生物。\n再次感謝你。
+say	[Wolfchev]\nI say again, {*} Thank you so much to remove my boys who had gone mad. Not a big gift but I wish you don't deny, I don't need this anymore.	[保羅協夫]\n我再說一次，{*}，真的很謝謝你除掉我那些發瘋的孩子們。\n不是什麼大禮，但希望你別拒絕，\n這東西我已經用不到了。
+say	[Wolfchev]\nKhahaha, See you again. Do you want to get out of here now?	[保羅協夫]\n咔哈哈哈，後會有期。\n你現在想離開這裡嗎？
+say	[Wolfchev]\nThen tell me when you want to.	[保羅協夫]\n那你想走的時候再跟我說。
+say	[Wolfchev]\nThen I will send you out.	[保羅協夫]\n那我送你出去。
+say	[Wolfchev]\nI was looking at the system.... don't know who made this..... but it's so complicated to get..no idea...	[保羅協夫]\n我在看這個系統……不知道是誰做的……\n但複雜得要命……完全搞不懂……
+say	[Wolfchev]\nkakakaah.. Thank you. You handled those Boss creatures well...	[保羅協夫]\n咔咔咔啊……謝謝你。\n那些首領生物你處理得很好……
+say	[Wolfchev]\nWhile you were struggling...	[保羅協夫]\n在你奮戰的時候……
+say	[Wolfchev]\nI figured something out... and there's a system error which doesn't let us come and go freely, so you could help me in 72 hours... Go somewhere to rest before you come back.	[保羅協夫]\n我發現了一件事……系統出了錯，\n讓我們無法自由進出，所以要72小時後你才能再幫我……\n回來之前先去哪裡休息一下吧。
+say	[Wolfchev]\nAh... and I can send you out of my laboratory. Do you want?	[保羅協夫]\n啊……還有，我可以送你離開我的研究室。\n你要嗎？
+say	[Wolfchev]\nDo you want to get out of here now?	[保羅協夫]\n你現在想離開這裡嗎？
+say	[Wolf]\nAre you here to join the protest? But you don't seem like an experienced protester.	[狼群成員]\n你是來參加抗議的嗎？\n不過你看起來不像是有經驗的抗議者。
+say	- This quest is available from level 170 onward. -	- 本任務限170級以上才能進行。 -
+say	[Ordinary Person]\nThis area is under maintenance and access is prohibited. It's dangerous. Please step back.	[普通人]\n這個區域正在維修，禁止進入。\n很危險，請退後。
+say	[Ordinary Person]\nThis area is under maintenance and access is prohibited.	[普通人]\n這個區域正在維修，禁止進入。
+say	[Suad]\nYou don't need to be cautious. This person is an adventurer who is with us.	[蘇亞德]\n不用那麼小心，這位是跟我們一起的冒險家。
+say	[Miriam]\nAre we all gathered now?	[米麗安]\n大家都到齊了嗎？
+say	[Suad]\nYeah, everyone's ready. We just need to signal our people scattered around and enter the temple.	[蘇亞德]\n嗯，大家都準備好了。\n只要對分散在各處的人發出信號，就能進入神殿。
+say	[Miriam]\nWe need to move quickly.	[米麗安]\n我們得快點行動。
+say	[Suad]\nWhen we enter here, we can go towards the side entrance of the temple. We'll enter when we receive a response after sending the signal over there. Adventure, can you send the signal?	[蘇亞德]\n從這裡進去，就能前往神殿的側門。\n往那邊發出信號，收到回應後我們就進去。\n冒險家，你可以幫忙發信號嗎？
+menu	We need to be prepared.	我們得做好準備。
+say	Beep-	嗶——
+say	[Suad]\nSince we've sent the signal, the emergency passage will open soon. Let us know when you're ready. We'll enter immediately.	[蘇亞德]\n信號已經發出，緊急通道很快就會打開。\n準備好了就告訴我們，我們馬上進去。
+say	[Suad]\n^ff0000An unknown error occurred.^000000	[蘇亞德]\n^ff0000發生未知的錯誤。^000000
+say	[Suad]\nWe haven't sent the signal yet. Once everyone is ready, we'll send the signal immediately.	[蘇亞德]\n我們還沒發出信號。\n等大家都準備好，我們就立刻發信號。
+say	[Suad]\n^ff0000Only a member of the party can enter the Memorial Dungeon.^000000	[蘇亞德]\n^ff0000只有隊伍成員才能進入副本。^000000
+say	[Suad]\nThe signal has come, so let's move. Let's enter right away.	[蘇亞德]\n信號來了，我們走吧。馬上進去。
+say	[Suad]\nRight. Adventurers are also essential forces, so let's wait until they're ready.	[蘇亞德]\n對，冒險家也是不可或缺的戰力，\n我們等他們準備好吧。
+say	[Ordinary Person]\nHello, adventurer. An agent from a temple has been waiting for you.	[普通人]\n你好，冒險家。神殿派來的人一直在等你。
+say	[Priest]\nYou must be at least BaseLevel 170 for this instance.	[祭司]\n要進入這個副本，基本等級至少要170。
+say	[Priest]\nWelcome, adventurer. You've been through a lot.	[祭司]\n歡迎，冒險家。你辛苦了。
+say	[Priest]\nPlease take a rest from your journey now! See you again!	[祭司]\n現在請好好休息吧！下次見！
+say	[Priest]\nThe plan for the next operation hasn't been completed yet. Since it's conducted only once a day, we need to be cautious. Please rest until then, adventurer.	[祭司]\n下一次行動的計畫還沒擬定好。\n因為一天只進行一次，我們必須謹慎。\n在那之前請好好休息，冒險家。
+say	[Priest]\nHello! Did you get a good rest? I would be grateful if you could help me today. Please note that the operation can be done once a day.	[祭司]\n你好！休息得還好嗎？\n今天如果能幫我的忙，我會很感激的。\n請注意，行動一天只能進行一次。
+say	[Priest]\nAre you ready? I will send the join signal.	[祭司]\n準備好了嗎？我會發出會合信號。
+menu	Alright. I'll send the signal.	好，我來發信號。
+menu	I'll proceed.	我要繼續進行。
+menu	I still have a mission pending!	我還有任務沒完成！
+menu	More preparation is needed.	還需要多做準備。
+say	[Priest]\nI've received the rendezvous point. You can join immediately through this emergency exit. When you're ready, proceed to enter.	[祭司]\n我已經收到會合地點了。\n你可以直接從這個緊急出口去會合。\n準備好了就進去吧。
+say	The memorial dungeon does not exist.\nThe party leader did not generate the dungeon yet.	副本不存在。\n隊長還沒有建立副本。
+say	[Priest]\nThe signal has arrived, so let's move. Let's enter the rendezvous point right away.	[祭司]\n信號來了，我們走吧。馬上前往會合地點。
+say	[Priest]\nUnderstood. I'll wait.	[祭司]\n了解，我會等你。
+say	[Priest]\nThe main forces that infiltrated the temple have escaped, but we still have trouble with the temple guards who defected to the Heart Hunters and remnants of the Heart Hunters themselves who are after the heart.	[祭司]\n潛入神殿的主力部隊雖然已經逃走了，\n但投靠邪心獵人的神殿守衛，\n以及覬覦心臟的邪心獵人殘黨，還是讓我們很頭痛。
+say	[Priest]\nWe are conducting raids independently, but we would appreciate your assistance, adventurer. Please note that raids are conducted once a day.	[祭司]\n我們正獨立進行掃蕩，\n但如果冒險家能協助，我們會非常感激。\n請注意，掃蕩一天只進行一次。
+say	[Priest]\nIs that so? What mission did you miss?	[祭司]\n是嗎？你漏掉了什麼任務？
+say	[Priest]\nUnderstood.	[祭司]\n了解。
+say	[Priest]\nThen please let me know when you're ready.	[祭司]\n那準備好了請告訴我。
+say	[Priest]\nRaid on the defected temple guards.Is that so? Understood.	[祭司]\n掃蕩叛變的神殿守衛。是嗎？了解。
+say	[Priest]\nIt seems you're already engaged in a mission. Very well, please take care of it.	[祭司]\n看來你已經在執行任務了。\n好的，請你去處理吧。
+say	[Priest]\nThank you for your cooperation. Let me know when you're ready.	[祭司]\n謝謝你的合作。準備好了請告訴我。
+say	[Priest]\nIf that's the case, then there's nothing we can do. I'll see you next time!	[祭司]\n既然這樣，那也沒辦法了。下次見！
+say	[Suad]\nWhere's the party leader?	[蘇亞德]\n隊長在哪裡？
+say	[Suad]\nIt's not looking good right now. I think... The armed guards increasing their security..	[蘇亞德]\n現在情況不太妙。\n我想……武裝守衛正在加強戒備……
+menu	Looks like the issue with the riot on top is a big one.	看來上面暴動的事鬧得很大。
+say	[Miriam]\nOr the information was leaked. Otherwise, we wouldn't have been prepared.	[米麗安]\n或是消息走漏了。\n不然他們不可能早有準備。
+say	[Temple Guard]\nNo further entry is permitted. Surrender to your arrest.	[神殿守衛]\n禁止再往前進。乖乖束手就擒吧。
+say	[Natives]\nWhat have we done? We're not supposed to be in here!	[原住民]\n我們做了什麼？我們本來就不該被關在這裡！
+say	[Natives]\nThis is our land! If the owner wants to enter into their own land, why should anyone be stopping them?	[原住民]\n這是我們的土地！\n主人想進入自己的土地，憑什麼有人要阻止？
+say	[Natives]\nYou're the ones who are illegally occupying it!	[原住民]\n你們才是非法占據的人！
+say	[Natives]\nWhat the hell, give it back!! Our land!!	[原住民]\n搞什麼，還來！！我們的土地！！
+say	[Native Leader]\nWe are the longtime owners of this land and have been displaced from our homes by the settlers.	[原住民領袖]\n我們是這片土地世世代代的主人，\n卻被定居者趕出了家園。
+say	[Native Leader]\nWe have come to claim our rightful place as the longtime inhabitants of this land.	[原住民領袖]\n我們是來討回身為這片土地世居者應有的地位。
+say	[Native Leader]\nOur demands are as follows.	[原住民領袖]\n我們的要求如下。
+say	[Native Leader]\nOne! We have...	[原住民領袖]\n第一！我們……
+say	[Miriam]\nSuad, did you give any specific instructions to the people who were rioting at the top?	[米麗安]\n蘇亞德，你有對在上面暴動的人下過什麼具體指示嗎？
+say	[Suad]\nNo? Why?	[蘇亞德]\n沒有啊？怎麼了？
+say	[Miriam]\nSee those guys over there? They're moving cautiously. That's the group that did the attack on the top.	[米麗安]\n看到那邊那些人了嗎？他們行動很謹慎。\n就是那群在上面發動攻擊的人。
+say	[Suad]\nI didn't give you any instructions. Are you trying to act on your own?	[蘇亞德]\n我沒下過任何指示啊。\n他們想自己擅自行動嗎？
+menu	Looks like they're heading for the temple.	看來他們正往神殿去。
+say	[Miriam]\nIt's an action that's not discussed beforehand. I already have a history, and that's not a good thing, is it? I'm going to have to tread quietly, I don't know what else I'm going to do..	[米麗安]\n這是事先沒商量過的行動。\n我已經有前科了，這可不是好事，對吧？\n我得悄悄跟上去，也不知道還能怎麼辦……
+say	[Suad]\nAre you going alone?	[蘇亞德]\n你要一個人去嗎？
+say	[Miriam]\nI'm just following behind, why do I need a group? I'm good enough on my own. You stay here, I'll signal if anything happens.	[米麗安]\n我只是跟在後面，帶一群人幹嘛？\n我一個人就夠了。\n你留在這裡，有什麼狀況我會發信號。
+say	[Suad]\nThey say that they're only following, but there's no telling what they might be doing. Even if they're unarmed, they might be hiding something...	[蘇亞德]\n說是只跟在後面，但誰知道他們會做什麼。\n就算他們沒帶武器，也可能藏了什麼……
+say	[Suad]\nWell, that's a relief. I can't make any hasty moves here. Miriam left a trace. Now do me a favor and just follow the trace.	[蘇亞德]\n嗯，那就放心了。\n我在這裡不能輕舉妄動。米麗安留下了痕跡。\n現在幫我個忙，跟著痕跡走就好。
+say	[Suad]\nBe careful.	[蘇亞德]\n小心點。
+say	[Temple Guard]\nThis place is off-limits.	[神殿守衛]\n這裡禁止進入。
+say	[Miriam]\nI'm Miriam, the daughter of High Priest Amal. We've been following a suspicious group of people into this area..	[米麗安]\n我是米麗安，阿瑪爾大神官的女兒。\n我們一路跟蹤一群可疑的人到這一帶……
+say	[Temple Guard]\nAre you here to help the High Priest with his work?	[神殿守衛]\n你是來幫大神官做事的嗎？
+say	[Miriam]\nWork... help...? Is my father here?	[米麗安]\n做事……幫忙……？我父親在這裡嗎？
+say	[Temple Guard]\nAh...	[神殿守衛]\n啊……
+say	[Temple Guard]\nNo one here is suspicious. You may leave now.	[神殿守衛]\n這裡沒有可疑的人。你可以走了。
+say	[Miriam]\nAre you sure there aren't any suspicious people coming in? They've obviously gotten into this place, give me a second and I'll check it out quickly.	[米麗安]\n你確定沒有可疑的人進來？\n他們明明就跑進這裡了，給我一點時間，我很快就查清楚。
+say	[Temple Guard]\nIf you get any closer, we will take action.	[神殿守衛]\n你再靠近，我們就要採取行動了。
+say	[Miriam]\n...Can't help it, then. Can you, Adventurer?	[米麗安]\n……沒辦法了。冒險家，你可以嗎？
+menu	Yes. I'll handle it, you go after them.	好，這裡交給我，你去追他們。
+say	[Miriam]\nThen do me a favor, I'll leave a trail so you can find me..	[米麗安]\n那就拜託你了，我會留下痕跡讓你找到我……
+say	[Temple Guard]\nIntruder...! Argh!!!	[神殿守衛]\n入侵者……！啊啊啊！！！
+say	[Miriam]\nWhat are you doing here?	[米麗安]\n你們在這裡做什麼？
+say	[Lamacus]\nWhoa! What the hell are you doing here, with an Adventurer?	[拉瑪庫斯]\n哇！你跟冒險家跑來這裡幹嘛？
+say	[Miriam]\nYou shouldn't be here right now. If the Temple finds out, it will only make things more difficult for us.	[米麗安]\n你們現在不該在這裡。\n要是被神殿發現，只會讓我們的處境更艱難。
+say	[Lamacus]\nDon't you see? We're breaking into a library. There must be a lot of secrets of the settlers in here.	[拉瑪庫斯]\n你看不出來嗎？我們在闖圖書館。\n這裡面一定有很多定居者的祕密。
+say	[Miriam]\nWe can think about that later. For now. Go back. Your actions now could put us in more danger..	[米麗安]\n那個以後再說。現在先回去。\n你們現在的行動會讓我們陷入更大的危險……
+say	[Yopi]\nGo home, Miriam. I'm not going to cooperate with your stuffy behavior anymore.	[約丕]\n回家吧，米麗安。\n我不會再配合你那套死板的作風了。
+say	[Temple Guard]\nThere, intruder!	[神殿守衛]\n在那裡，入侵者！
+say	[Temple Guard]\nEveryone lay down your weapons and raise your hands!	[神殿守衛]\n全部放下武器，舉起手來！
+menu	How do I do this?	這要怎麼辦？
+say	[Miriam]\nWe're outnumbered, let's deal with it.	[米麗安]\n我們寡不敵眾，先應付再說。
+say	[Kun]\nGood timing. Then we'll say goodbye!	[昆恩]\n來得正好。那我們就先告辭啦！
+say	[Miriam]\nHold on, Adventurer!	[米麗安]\n等等，冒險家！
+menu	Leave this one to me!	這個交給我！
+say	[Lamacus]\nDid you find it? What kind of a place is this?	[拉瑪庫斯]\n找到了嗎？這裡是什麼地方？
+say	[Kun]\nNot yet. I don't think it's on this side. Oh, wait... The High Priest's...?	[昆恩]\n還沒。好像不在這邊。\n喔，等等……大神官的……？
+say	[Yopi]\nLeave the irrelevant books alone. That's not what we're looking for.	[約丕]\n無關的書就別管了。那不是我們要找的。
+say	[Miriam]\nYou guys...!	[米麗安]\n你們……！
+menu	Shhh-hold on a second.	噓——等一下。
+say	[Lamacus]\nEven the most secretive of libraries wouldn't just leave a book like that lying around.	[拉瑪庫斯]\n就算是最隱密的圖書館，\n也不會把那種書隨便亂放。
+say	[Kun]\nSo is there another secret library within the secret library?	[昆恩]\n所以祕密圖書館裡還有另一個祕密圖書館？
+say	[Yopi]\nI don't know. Let's just find it.	[約丕]\n我不知道。找就對了。
+say	[Kun]\nIt would be nice to know the book title.	[昆恩]\n要是知道書名就好了。
+say	[Lamacus]\nIf I knew that, I wouldn't be here. I'd be like, 'Bring me anything that looks like that.' Go find it.	[拉瑪庫斯]\n要是知道的話，我就不用來這裡了。\n我會直接說「把看起來像那樣的東西都拿來」。\n快去找。
+menu	Doesn't it look like they're looking for a specific book?	他們看起來是不是在找某一本特定的書？
+say	[Miriam]\nA specific book...? Not just a book to exploit weaknesses?	[米麗安]\n特定的書……？不是隨便找本能抓人把柄的書？
+say	[Miriam]\nNo, you mean this? Hey! What are you looking for? For what purpose?	[米麗安]\n不，你是說這個？\n喂！你們在找什麼？目的是什麼？
+say	[Yopi]\nOh, there you go again! Why are you eavesdropping? As if you have something shady to share.	[約丕]\n喔，你又來了！幹嘛偷聽？\n好像你有什麼見不得人的事要說似的。
+say	[Miriam]\nYou're the ones who sneaked in with the shady stuff, remember? What's the book you're looking for?	[米麗安]\n帶著見不得人的東西偷溜進來的是你們吧？\n你們在找的是什麼書？
+say	[Lamacus]\nThat really hurts, man. Don't you realize that we're trying to make a good thing out of this? Can't you understand that we're trying to make a better life for everyone?	[拉瑪庫斯]\n這話真傷人啊，老兄。\n你沒發現我們是想做件好事嗎？\n你難道不明白我們是想讓大家過更好的生活嗎？
+say	[Lamacus]\nThey'll never know how much we care. It's about time you showed up, by the way...	[拉瑪庫斯]\n他們永遠不會知道我們有多用心。\n話說，你也差不多該現身了……
+say	[Miriam]\nYou have to catch them and make them open their mouths...!	[米麗安]\n得抓住他們，讓他們開口才行……！
+say	[Temple Guard]\nHere we go! The intruder is here!!!	[神殿守衛]\n來了！入侵者在這裡！！！
+say	[Temple Guard]\nDrop your weapon!!	[神殿守衛]\n放下武器！！
+say	[Yopi]\nIsn't this the end of the line?	[約丕]\n這裡不就是盡頭了嗎？
+say	[Lamacus]\nI know. They must have a real secret library.	[拉瑪庫斯]\n我知道。他們一定有個真正的祕密圖書館。
+say	[Lamacus]\nI told you to find it in the first place, not just come to me because it's there.	[拉瑪庫斯]\n我一開始就叫你去找了，\n不是叫你因為它在那裡就跑來找我。
+say	[Kun]\nAsk if it's okay to back out.	[昆恩]\n問問看能不能撤退吧。
+say	[Kun]\nWait, am I seeing things? That's Miriam and the Adventurer.	[昆恩]\n等等，我眼花了嗎？那是米麗安和冒險家。
+say	[Miriam]\nWho are you guys talking to?	[米麗安]\n你們在跟誰說話？
+menu	Are you guys paid to do this?	你們是收錢做這種事的嗎？
+say	[Lamacus]\nPayment? We don't get that, do we?	[拉瑪庫斯]\n報酬？我們哪有那種東西，對吧？
+say	[??]\nIs this the end of the library?	[？？]\n這裡就是圖書館的盡頭嗎？
+say	[Lamacus]\nYes, it is.	[拉瑪庫斯]\n是的，沒錯。
+say	[??]\nI wish I could have found the book, but I can't. They've done their work, so we're out of here.	[？？]\n真希望能找到那本書，但找不到也沒辦法。\n他們的工作已經做完了，我們撤吧。
+say	[Miriam]\nWho are you? What do you have to do with these people?	[米麗安]\n你是誰？你跟這些人有什麼關係？
+say	[??]\nWhat is it? Is there something else?	[？？]\n怎麼了？還有別的事嗎？
+say	[Yopi]\nSomeone sniffed out the wolf and decided to follow us. We'll take care of it soon.	[約丕]\n有人嗅到了狼的氣味，決定跟蹤我們。\n我們很快就會處理掉。
+say	[??]\nThat's not necessary. You guys should get out of here and let the new guys take over.	[？？]\n不必了。你們離開這裡，交給新來的人處理。
+say	[Lamacus]\nYes!!	[拉瑪庫斯]\n是！！
+say	[Miriam]\nWait!!!	[米麗安]\n等等！！！
+say	[Temple Guard]\nTake care of all intruders!	[神殿守衛]\n把入侵者全部解決掉！
+say	[Miriam]\nIt seems like a weird twist of fate, huh? The Temple Guards have been bought off. We need to find out what's going on...	[米麗安]\n真是命運的奇妙捉弄，對吧？\n神殿守衛被收買了。\n我們得查清楚到底是怎麼回事……
+say	[Temple Guard]\nAll hands in formation!	[神殿守衛]\n全員列隊！
+say	[Yopi]\nOh, no~ I'm sorry we've crossed paths, we got dirty, so let's not meet again?	[約丕]\n喔，不～很抱歉跟你們撞個正著，\n我們都弄髒了，以後別再見面了吧？
+say	[Miriam]\nWhat are you doing? How many people are there? I can't see much from here.	[米麗安]\n你在做什麼？那裡有多少人？\n我從這裡看不太清楚。
+menu	There are a few people I don't recognize.	有幾個我不認識的人。
+say	[???]\nHow far are we from there?	[？？？]\n離那裡還有多遠？
+say	[Lamacus]\nWe're almost there now.	[拉瑪庫斯]\n我們快到了。
+say	[???]\nIt's really, really, really secure. I'm just saying.	[？？？]\n這裡戒備真的、真的、真的很森嚴。\n我只是說說而已。
+say	[???]\n... Aren't you at least this secure?	[？？？]\n……你至少也要這麼嚴密吧？
+say	[???]\nHey, Mr. Genius, don't you know how to make an irony?! Tight security is not synonymous with cumbersome and demanding procedures, right?	[？？？]\n喂，天才先生，你不懂什麼叫反諷嗎？！\n戒備森嚴可不等於程序繁瑣又刁難人，對吧？
+say	[Miriam]\nThis voice is...	[米麗安]\n這個聲音是……
+menu	Do you know them?	你認識他們嗎？
+say	[Miriam]\nIt's obscured, so I'm not sure...	[米麗安]\n被擋住了，我不確定……
+say	[???]\nEnter.	[？？？]\n進來吧。
+say	[Miriam]\nLet's go in too.	[米麗安]\n我們也進去吧。
+say	[???]\nSchulang, have you secured it yet? This Bagot is about to lose patience.	[？？？]\n舒朗，你拿到了沒？\n我巴格特快要沒耐心了。
+say	[Lamacus]\nBut do we have to keep this on?	[拉瑪庫斯]\n可是我們一定要一直穿著這個嗎？
+say	[Schulang]\nWho cares? You came this far. Do as you please.	[舒朗]\n誰管你？都走到這裡了，隨你高興吧。
+say	[Yopi]\nHah- now that's a life saver.	[約丕]\n哈——這下得救了。
+menu	The Heart Hunters were undercover.	邪心獵人一直在臥底。
+say	[Miriam]\nHearthunter... you're working with those mad scientists you were talking about... from the very beginning...!	[米麗安]\n邪心獵人……你們從一開始……\n就跟你們說的那些瘋狂科學家是一夥的……！
+say	[{*}]\nThere are still a lot of Heart Hunters remodeled with Ymir's heart left, right?	[{*}]\n用伊美樂心臟改造的邪心獵人，還剩下很多吧？
+say	[Schulang]\nWas it our old face? Ah, those are the small fries that are said to be tracking you. I heard the news.	[舒朗]\n是說我們以前的同伴嗎？\n啊，就是聽說在追蹤你們的那些小嘍囉。\n我有聽說消息。
+menu	That would be Illusion.	那是你們的錯覺吧。
+say	[Bagot]\nOh, my God, I don't want to embarrass you.	[巴格特]\n哎呀，天啊，我可不想讓你難堪。
+say	[???]\nYou're all good to go.	[？？？]\n你們都可以走了。
+say	[Miriam]\n...Father??	[米麗安]\n……父親？？
+say	[Amal]\nMiriam, You've come this far. You've done your part, now go home.	[阿瑪爾]\n米麗安，你竟然走到這一步了。\n你已經盡了你的本分，現在回家去吧。
+say	[Miriam]\nWhat do you mean? What are you doing...?	[米麗安]\n你在說什麼？你在做什麼……？
+say	[Bagot]\nWow, you got praised by your dad. That's great. Compliments for good parenting, it's important.\nI don't even remember getting my praise. Um... Ah! I don't remember because I never got it.!	[巴格特]\n哇，被爸爸稱讚了耶，真好。\n好的教養就是要稱讚，這很重要。\n我都不記得自己被稱讚過。嗯……啊！\n不記得是因為我從來沒被稱讚過嘛！
+say	[Miriam]\nWhat, what's going on? Why did my dad... What did you do?	[米麗安]\n怎、怎麼回事？為什麼我爸爸……\n你們做了什麼？
+say	[Amal]\n... Once you've got what you need, let's move on.	[阿瑪爾]\n……拿到需要的東西後，我們就走吧。
+say	[Miriam]\nFather! Father!!!	[米麗安]\n父親！父親！！！
+say	[Bagot]\nA father who praises you but never loves you?	[巴格特]\n會稱讚你、卻從來不愛你的父親？
+say	[Miriam]\nWhat are you doing to my father?	[米麗安]\n你們對我父親做了什麼？
+say	[Bagot]\nOh, you don't know, do you? His wish is to drive all the natives out of Arunafeltz. We helped a little with that, but not for free.	[巴格特]\n喔，你不知道啊？\n他的願望是把原住民全部趕出阿盧納貝茲。\n我們只是稍微幫了一點忙，不過可不是免費的。
+say	[Heart Hunter]\nMiriam, you and your friends have helped me complete this picture of the riot. Thank you so much!	[邪心獵人]\n米麗安，多虧你和你的朋友，\n這場暴動的劇本才得以完成。真是太感謝了！
+say	[Miriam]\nDo you think that makes sense?	[米麗安]\n你覺得這樣說得通嗎？
+say	[Bagot]\nWhat are you talking about, a handful of impulsive protests to the temple?	[巴格特]\n你在說什麼？\n就那一小撮人對神殿的衝動抗議？
+say	[Bagot]\nSoon the protest outside will turn into a riot, and then your wish will be granted, and then you'll make another wish, and then we'll get paid again?	[巴格特]\n外面的抗議很快就會變成暴動，\n然後你的願望就會實現，接著你又會許下另一個願望，\n然後我們又能再拿到報酬了？
+say	[Schulang]\nI'm not going to talk forever. Let's go.\nClean up your mess.	[舒朗]\n我可不打算一直說下去。走吧。\n自己的爛攤子自己收拾。
+say	[Lamacus]\nFour!	[拉瑪庫斯]\n是！
+say	[Heart Hunter]\nI wish I had Suad here with me. I wish I could've helped him out sometime.	[邪心獵人]\n真希望蘇亞德也在這裡。\n真希望哪天能幫他一把。
+say	[Heart Hunter]\nHi, let me formally introduce ourselves. We're the Heart Hunters, and we're about to bury you here.	[邪心獵人]\n嗨，讓我們正式自我介紹一下。\n我們是邪心獵人，現在就要把你們埋葬在這裡。
+menu	Watch out, they're modified.	小心，他們被改造過了。
+say	[Miriam]\nHe's always been like that... Is there something ominous about that?	[米麗安]\n他一直都是那樣……\n那有什麼不祥的地方嗎？
+menu	It seems to resonate with the heart of Ymir here.	這裡似乎跟伊美樂心臟產生了共鳴。
+say	[Miriam]\nThat's basically a quick count, right? Okay, let's make it quick and get on with it.	[米麗安]\n意思就是要速戰速決吧？\n好，我們快點解決，然後繼續前進。
+say	[Miriam]\nHa... Hah... Adventurer, are you all right?	[米麗安]\n哈……哈……冒險家，你沒事吧？
+menu	But where did they all go?	可是他們都跑去哪裡了？
+say	[Niren]\nWhat, what's all the fuss about?\nAdventurer...? Why are you here, Adventurer?	[尼樂研]\n怎、怎麼這麼吵？\n冒險家……？冒險家，你怎麼會在這裡？
+menu	Here's what...	事情是這樣的……
+say	[Niren]\nYou've been tracking a colleague who's been acting suspiciously, and it turns out they're actually a mole.	[尼樂研]\n你們一路跟蹤一個行跡可疑的同伴，\n結果發現對方其實是內奸。
+say	[Miriam]\nYou're in the same league as my father.?	[米麗安]\n你跟我父親是一夥的嗎？
+say	[Niren]\nHigh Priest?? What does that even mean?	[尼樂研]\n大神官？？這到底是什麼意思？
+say	[Miriam]\nI think my father is involved in this.	[米麗安]\n我覺得我父親跟這件事有關。
+say	[Niren]\nHow is that... High Priest...? We'll have to investigate.\nI'm sure there are instigators lurking in the crowd outside, planted by the bad guys...	[尼樂研]\n這怎麼會……大神官……？我們得調查才行。\n我確定外面的群眾裡，\n潛伏著壞人安插的煽動者……
+menu	It's also among the Temple Guard.	神殿守衛裡也有。
+say	[Niren]\nWe're going to need to do a major overhaul...first we need to figure out what we've been doing here, making sure there's nothing dangerous, and nothing is lost... even among the Temple Guards.	[尼樂研]\n我們得來場大整頓了……\n首先要搞清楚他們在這裡做了什麼，\n確認沒有危險、也沒有東西遺失……\n連神殿守衛裡也要查。
+say	[Niren]\n...!!\nNo need to investigate, Ymir's heart shard is missing. It's supposed to be there.	[尼樂研]\n……！！\n不用調查了，伊美樂心臟的碎片不見了。\n它本來應該在那裡的。
+menu	I know...	我知道……
+say	[Niren]\nWhat the heck they're going to do with it... I can't even imagine.\nThis is not what we should be doing, we need to tell the truth and track them down...!!	[尼樂研]\n他們到底要拿它做什麼……我連想都不敢想。\n現在不是做這種事的時候，\n我們得說出真相，追查他們的下落……！！
+say	[Niren]\nAh...! You said there would be enemies among the Temple Guards, so we'll have to pick out the ones we trust first.	[尼樂研]\n啊……！你說過神殿守衛裡也有敵人，\n所以我們得先挑出信得過的人。
+say	[Miriam]\nI'll go. That's probably my father's, because I have a pretty good idea of where it might have gone.	[米麗安]\n我去。那大概是我父親幹的，\n我大概猜得到它被帶到哪裡去了。
+say	[Niren]\nWe'll talk about that when we get outside, because it's not looking good out there.	[尼樂研]\n這件事出去再談，因為外面的情況看起來不太妙。
+say	[Crowd]\nAcknowledge us!	[群眾]\n承認我們！
+say	[Crowd]\nWe're alive! We are here!!	[群眾]\n我們還活著！我們就在這裡！！
+say	[Crowd]\nThis is Our Land!	[群眾]\n這是我們的土地！
+say	[Crowd]\nReturn the land to the rightful owners of the land!	[群眾]\n把土地還給它真正的主人！
+say	[Temple Guard]\nIf you dismiss now, we will not charge you for trespassing on the temple!	[神殿守衛]\n如果你們現在解散，\n我們就不追究擅闖神殿的罪責！
+say	[Temple Guard]\nI'll give you exactly 30 minutes! Go back within the time limit!	[神殿守衛]\n我只給你們30分鐘！時限內回去！
+say	[Crowd]\nAre you threatening us now?	[群眾]\n你們現在是在威脅我們嗎？
+say	[Crowd]\nWhat are you going to do?	[群眾]\n你們想怎樣？
+say	[Crowd]\nYou're going to arrest everyone and put them in jail, right?	[群眾]\n你們要把所有人抓起來關進牢裡，對吧？
+say	[Crowd]\nAt this point, let's go in first!!!	[群眾]\n事到如今，我們先衝進去再說！！！
+say	[Miriam]\nSomething's not right. People are getting too aggressive.	[米麗安]\n不太對勁。大家變得太激動了。
+say	[Miriam]\nThis doesn't look good. I need to get Suad, but where's the deputy?	[米麗安]\n情況不妙。我得去找蘇亞德，副手跑哪去了？
+say	[Niren]\nThere you are. I brought along Priest Zhed.	[尼樂研]\n你在這裡啊。我把傑德神官帶來了。
+say	[Zhed]\nWhat's going on here? Does it have something to do with the people who have flocked here? Or, is there something inside the temple that's causing this...	[傑德]\n這裡發生了什麼事？\n跟聚集在這裡的人們有關嗎？\n還是神殿裡面有什麼東西導致了這一切……
+say	[Suad]\nWhat's going on? You said it's something urgent.	[蘇亞德]\n怎麼了？你說有急事。
+say	[Miriam]\nOnce you've got it covered, move fast. They're waiting for you at the safe house.	[米麗安]\n處理好之後就快點行動。\n他們在安全屋等你。
+say	[Suad]\nWhat's going on?	[蘇亞德]\n發生什麼事了？
+say	[Miriam]\nWe have a mole among us.	[米麗安]\n我們之中有內奸。
+say	[Suad]\nA mole? Where?	[蘇亞德]\n內奸？在哪裡？
+say	[Miriam]\nSuad, first of all, give us an overview of the situation here. It sounds like we're on the verge of a riot, is that right? Oh, hello, Priest Zhed.	[米麗安]\n蘇亞德，先跟我們說明一下這裡的狀況。\n聽起來就快要暴動了，對嗎？\n喔，你好，傑德神官。
+say	[Suad]\nWhy is the High Priest here?	[蘇亞德]\n大神官怎麼會在這裡？
+say	[Zhed]\nMiriam? Did Miriam have anything to do with this?	[傑德]\n米麗安？米麗安跟這件事有關嗎？
+say	[Miriam]\nThere's a reason for that, but first, let's talk about the situation, Suad?	[米麗安]\n這是有原因的，\n不過我們先談談現在的狀況吧，蘇亞德？
+say	[Suad]\nIt's not good. It's spiraling out of control. The temple is coming down hard on us. They're recommending we disband. We're running out of time. We're preparing to evacuate.	[蘇亞德]\n不太好。情況快失控了。\n神殿對我們施壓得很兇，要我們解散。\n我們的時間不多了，正準備撤離。
+say	[Suad]\nWhat happened to the people you followed?	[蘇亞德]\n你跟蹤的那些人後來怎麼了？
+menu	Let me explain.	我來說明。
+say	- The events inside the temple. -	- 神殿內發生的事。 -
+say	[Miriam]\nMy father and a foreign power conspired to divide Arunafeltz and oppress the natives...	[米麗安]\n我父親和外國勢力勾結，\n想分裂阿盧納貝茲、打壓原住民……
+say	[Suad]\nThere's a mole among us... but who's the impostor?	[蘇亞德]\n我們之中有內奸……\n但冒牌貨到底是誰？
+say	[Miriam]\nIt's more accurate to say they're gone into hiding than traitorous. They were never on our side to begin with.	[米麗安]\n與其說他們背叛，不如說他們躲起來了。\n他們從一開始就不是我們這邊的人。
+say	[Suad]\nSo we were almost in the middle of an organized riot from the start?	[蘇亞德]\n所以我們從一開始，\n就差點捲入一場有組織的暴動？
+say	[Niren]\nThis is not the time. They've infiltrated the temple as well, so we have to take on both sides..	[尼樂研]\n現在不是說這個的時候。\n他們也滲透進神殿了，所以我們得兩邊同時應付……
+say	[Suad]\nWhat's that whistle? It's not our signal.	[蘇亞德]\n那是什麼哨聲？不是我們的信號。
+say	[Crowd]\nWhy you're taking clothes off??	[群眾]\n你為什麼要脫衣服？？
+say	[Temple Guard]\nKeep your guard up!	[神殿守衛]\n保持警戒！
+say	[Crowd]\nWhat the hell are you doing??	[群眾]\n你到底在幹什麼？？
+say	[Crowd]\nArgh!!!! Argh!!! The temple guard grabs a man!!!	[群眾]\n啊啊！！！啊啊！！！神殿守衛抓住了一個男人！！！
+say	[Temple Guard]\nIt's a riot! Put it down!	[神殿守衛]\n是暴動！鎮壓下去！
+say	[Miriam]\nOh... I'm late...!	[米麗安]\n啊……我來晚了……！
+say	[Suad]\nWe need to stop the brute-force attackers.	[蘇亞德]\n我們得阻止那些使用暴力的攻擊者。
+say	[Niren]\nI'll evacuate the people.	[尼樂研]\n我去疏散民眾。
+say	[Temple Guard Captain]\nWell done, everyone! The cleansing will continue daily! Let's disband for today and take a rest!	[神殿守衛隊長]\n大家做得好！淨化行動每天都會繼續！\n今天就先解散，好好休息吧！
+say	[Temple Guard Captain]\nAdventurer, thank you for your assistance.	[神殿守衛隊長]\n冒險家，謝謝你的協助。
+say	[Temple Guard Captain]\nI've heard that you'll also be joining us for a separate cleansing operation inside the temple. We'll be counting on you!	[神殿守衛隊長]\n聽說你也會加入神殿內部另外的淨化行動。\n就拜託你了！
+say	Awaiting security code reset. Please input the new security code.	等待重設安全密碼。請輸入新的安全密碼。
+say	Cancel input	取消輸入
+say	Security code reset in progress. Please enter the new security code.	正在重設安全密碼。請輸入新的安全密碼。
+say	Vault security code has been reset.	金庫的安全密碼已經重設。

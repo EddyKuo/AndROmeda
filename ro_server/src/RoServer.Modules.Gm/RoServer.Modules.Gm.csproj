@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The built-in GM commands and the @ / # part of chat (IGmCommands for RoServer.Bootstrap's GameServer, code review
+       §6.2 Wave 1 Step 4). The parser talks to the Game API; the chat dispatcher reads groups.yml and map flags. -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Bootstrap/RoServer.Bootstrap.csproj" />
+    <ProjectReference Include="../../src/RoServer.Core/RoServer.Core.csproj" />
+    <ProjectReference Include="../../src/RoServer.GameApi/RoServer.GameApi.csproj" />
+    <ProjectReference Include="../../src/RoServer.Protocol/RoServer.Protocol.csproj" />
+  </ItemGroup>
+</Project>

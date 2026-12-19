@@ -1,0 +1,1657 @@
+{
+  // Third-job change quests (upstream/rathena/npc/re/jobs/3-1, jobs/3-2). Every walk starts from the crawl character
+  // (a novice, base 99, job 50, 10M zeny, npc_coverage.py prepare): "@job N" to the second job (or the transcendent
+  // one), "@jlvl 49" and "@allskill", which leaves SkillPoint at 0 as the third-job NPCs require, and "@str 99" for
+  // the weight checks (MaxWeight - Weight < 1000). Answers, items and variables come from the rathena scripts
+  // (file:line in comments). Steps that need a text input (the walker always sends an empty text) or a waiting room
+  // are skipped by setting the variable the script would set (@set, @setquest, @changequest-like @erasequest pairs).
+  // rand() branches rely on RO_SCRIPT_RAND=cycle and the walk order in this file; keep the order.
+  // Walks that visit a field or dungeon "@hide" first: a monster that hits the character cancels a progressbar
+  // (ScriptUnits.AbortProgress, rathena clif_progressbar_abort) or kills it, and a dead character cannot click an NPC.
+  "walks": [
+    // ---- Sorcerer (upstream/rathena/npc/re/jobs/3-2/sorcerer.txt) ----
+    // job_soc 0..5: Merito (gef_tower) 0->2, Karacas 2->5 and the job change, the four Spirit Detecting Staffs make
+    // the reagents at job_soc 4.
+    {
+      "name": "sorcerer",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/sorcerer.txt:19-427"],
+      "start": ["@job 16", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // job_soc 0: wrong spirit (the 4th) closes (sorcerer.txt:47-51)
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34, "answers": [1, 4] },
+        // job_soc 0: refuse to write the name (sorcerer.txt:59-63)
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34, "answers": [1, 1, 2] },
+        // job_soc 0 -> 1 (sorcerer.txt:37-71)
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34, "answers": [1, 1, 1] },
+        // Karacas before job_soc 2 (sorcerer.txt:155-157)
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161 },
+        // job_soc 1: "No, I'm not really good at it." (sorcerer.txt:78-83), then the wrong quiz answers 1 and 2
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34, "answers": [2] },
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34, "answers": [1, 1] },
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34, "answers": [1, 2] },
+        // "I'll do it later." (sorcerer.txt:126-129), then the test: job_soc 2, quest 12096 (sorcerer.txt:112-125)
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34, "answers": [1, 3, 2] },
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34, "answers": [1, 3, 1] },
+        // job_soc 2 at Merito: the else branch (sorcerer.txt:131-133)
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34 },
+        // job_soc 2: "No, I'm not!" closes (sorcerer.txt:181-185), then -> 3, quest 12097 (sorcerer.txt:158-238)
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161, "answers": [1, 1, 1, 2] },
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161, "answers": [1, 1, 1, 1, 1, 1] },
+        // job_soc 3 without three of each property stone (sorcerer.txt:311-321)
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161 },
+        // with the stones: "Please explain it again." once, then "No." -> job_soc 4, quest 12098 (sorcerer.txt:240-309)
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161, "answers": [1, 1, 1, 1, 2, 1],
+          "commands": ["@item 990 9", "@item 991 3", "@item 992 3", "@item 993 3"] },
+        // job_soc 4 without the three reagents (sorcerer.txt:337-341)
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161 },
+        // the staffs: three stones each, rand(1,70) (cycle: 1, 70, 2, 69, ...) (sorcerer.txt:381-423)
+        { "npc": "Spirit Detecting Staff", "map": "thor_v01", "x": 64, "y": 252, "commands": ["@warp thor_v01 64 250"] },
+        { "npc": "Spirit Detecting Staff", "map": "ice_dun01", "x": 274, "y": 274, "commands": ["@warp ice_dun01 274 272"] },
+        { "npc": "Spirit Detecting Staff", "map": "mjo_dun03", "x": 200, "y": 141, "commands": ["@warp mjo_dun03 200 139"] },
+        { "npc": "Spirit Detecting Staff", "map": "gon_dun02", "x": 195, "y": 190, "commands": ["@warp gon_dun02 195 188"] },
+        { "npc": "Spirit Detecting Staff", "map": "thor_v01", "x": 64, "y": 252, "commands": ["@warp thor_v01 64 250"] },
+        // the staff without three stones (sorcerer.txt:418-421)
+        { "npc": "Spirit Detecting Staff", "map": "gon_dun02", "x": 195, "y": 190, "commands": ["@warp gon_dun02 195 188"] },
+        // the three reagents -> job_soc 5 (sorcerer.txt:322-335)
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161, "answers": [1], "commands": ["@item 6276 1", "@item 6277 1", "@item 6278 1"] },
+        // job_soc 5: the job change (sorcerer.txt:342-378)
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161 },
+        // already a Sorcerer (sorcerer.txt:25-28, :143-146)
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161 },
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34 }
+      ]
+    },
+    {
+      // a Wizard (BaseJob != Job_Sage) and a Sage below job 50 (sorcerer.txt:29-36, :147-154)
+      "name": "sorcerer-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/sorcerer.txt:19-36", "upstream/rathena/npc/re/jobs/3-2/sorcerer.txt:137-154"],
+      "start": ["@job 9", "@jlvl 49", "@allskill", "@str 99"],
+      "steps": [
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34 },
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161 },
+        { "commands": ["@job 16"] },
+        { "npc": "Merito", "map": "gef_tower", "x": 102, "y": 34 },
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161 },
+        // a Professor at job_soc 5 changes to Sorcerer_T; mounted check first (sorcerer.txt:356-372)
+        { "commands": ["@job 4017", "@jlvl 69", "@allskill", "@set job_soc 5"] },
+        { "npc": "Karacas", "map": "gef_tower", "x": 113, "y": 161 }
+      ]
+    },
+
+    // ---- Royal Guard (upstream/rathena/npc/re/jobs/3-2/royal_guard.txt) ----
+    // job_royal 0..5 at the Middle-aged Gentleman (prt_cas), the Saint Cloth Piece from a Delicate trace in
+    // gl_church, the change at the Memory of King Schmidtz (glast_01).
+    {
+      "name": "royal-guard",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/royal_guard.txt:21-508"],
+      "start": ["@job 14", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // job_royal 0: "Sorry, I won't hurt your feelings." (royal_guard.txt:73-80), "Stop talking." (:129-135)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "answers": [1, 1, 1, 2] },
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "answers": [1, 1, 2, 1, 1, 1, 1, 2] },
+        // job_royal 0 -> 1, quest 12090 (royal_guard.txt:50-128)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "answers": [1, 1, 3, 1, 1, 1, 1, 1] },
+        // job_royal 1: "That's an unfair demand." (royal_guard.txt:188-192), then -> 2 (:139-203)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "answers": [1, 1, 2, 1, 1] },
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "answers": [1, 1, 1, 1, 2] },
+        // job_royal 2 without 100 Burning Hearts, then with them -> 3 (royal_guard.txt:204-217)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275 },
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "commands": ["@item 7097 100"] },
+        // job_royal 3: "Seems really dangerous." (royal_guard.txt:272-276), then -> 4 (:218-291)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "answers": [1, 1, 1, 1, 1, 2] },
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "answers": [1, 1, 1, 1, 1, 1, 1] },
+        // job_royal 4 without the Saint Cloth Piece (royal_guard.txt:293-295)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275 },
+        // the clue marks the traces (royal_guard.txt:489-507); a trace: rand(1,70) (cycle: 1 -> the piece) (:448-464)
+        { "npc": "#Clue of traces", "map": "gl_church", "x": 158, "y": 100, "touch": true, "commands": ["@warp gl_church 158 96"] },
+        { "npc": "Delicate trace", "map": "gl_church", "x": 173, "y": 88 },
+        // with the piece a trace only closes; without it the next rand (70) hides the trace (royal_guard.txt:456-460)
+        { "npc": "Delicate trace", "map": "gl_church", "x": 158, "y": 103 },
+        { "npc": "Delicate trace", "map": "gl_church", "x": 139, "y": 90, "commands": ["@delitem 6274 1"] },
+        { "npc": "Delicate trace", "map": "gl_church", "x": 126, "y": 62 },
+        // job_royal 4 -> 5 and the King's Shield (royal_guard.txt:292-335)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "answers": [1, 1] },
+        // job_royal 5 with and without the shield (royal_guard.txt:336-343)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275 },
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275, "commands": ["@delitem 6275 1"] },
+        // the memory: "Not yet" twice, then the job change (royal_guard.txt:358-443)
+        { "npc": "Memory of King Schmidtz", "map": "glast_01", "x": 240, "y": 366, "answers": [1, 1, 1, 1, 1, 2] },
+        { "npc": "Memory of King Schmidtz", "map": "glast_01", "x": 240, "y": 366, "answers": [1, 1, 1, 1, 1, 1, 2] },
+        { "npc": "Memory of King Schmidtz", "map": "glast_01", "x": 240, "y": 366, "answers": [1, 1, 1, 1, 1, 1, 1] },
+        // a Royal Guard: the gentleman's first branch; the memory ends (royal_guard.txt:28-34, :445)
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275 },
+        { "npc": "Memory of King Schmidtz", "map": "glast_01", "x": 240, "y": 366 }
+      ]
+    },
+    {
+      // not a Crusader, below job 50, the memory without the shield (royal_guard.txt:35-49, :358-362)
+      "name": "royal-guard-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/royal_guard.txt:21-49", "upstream/rathena/npc/re/jobs/3-2/royal_guard.txt:347-446"],
+      "start": ["@job 7", "@jlvl 49", "@allskill", "@str 99"],
+      "steps": [
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275 },
+        { "commands": ["@job 14"] },
+        { "npc": "Middle-aged Gentleman", "map": "prt_cas", "x": 172, "y": 275 },
+        { "commands": ["@jlvl 49", "@allskill", "@set job_royal 5"] },
+        { "npc": "Memory of King Schmidtz", "map": "glast_01", "x": 240, "y": 366 },
+        // a Paladin with the shield: the memory changes it to Royal Guard_T; first below job 50 (royal_guard.txt:424-431)
+        { "commands": ["@job 4015", "@item 6275 1"] },
+        { "npc": "Memory of King Schmidtz", "map": "glast_01", "x": 240, "y": 366, "answers": [1, 1, 1, 1, 1, 1, 1] },
+        { "commands": ["@jlvl 69", "@allskill"] },
+        { "npc": "Memory of King Schmidtz", "map": "glast_01", "x": 240, "y": 366, "answers": [1, 1, 1, 1, 1, 1, 1] }
+      ]
+    },
+    {
+      // the GM helper in sec_in02 (F_GM_NPC needs GM level 99): out-of-range and valid inputs (royal_guard.txt:510-550)
+      "name": "royal-guard-gm-helper",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/royal_guard.txt:510-550"],
+      "start": [],
+      "steps": [
+        { "npc": "sorcereryal", "map": "sec_in02", "x": 12, "y": 43, "answers": [1, 0] },
+        { "npc": "sorcereryal", "map": "sec_in02", "x": 12, "y": 43, "answers": [1, 3] },
+        { "npc": "sorcereryal", "map": "sec_in02", "x": 12, "y": 43, "answers": [2, 0] },
+        { "npc": "sorcereryal", "map": "sec_in02", "x": 12, "y": 43, "answers": [2, 10] },
+        { "npc": "sorcereryal", "map": "sec_in02", "x": 12, "y": 43, "answers": [3, 0] },
+        { "npc": "sorcereryal", "map": "sec_in02", "x": 12, "y": 43, "answers": [3, 2] }
+      ]
+    },
+    // ---- Mechanic (upstream/rathena/npc/re/jobs/3-1/mechanic.txt) ----
+    // job__mechanic 0..12: Chainheart (yuno) 0->3, the Scholar (jupe_cave) 3->4 and into jupe_core2, three Ghostfires
+    // 4->7, two footholds, the door and the knowledge cells 7->10, Ghostfire#1 10->11, Chainheart's job change.
+    {
+      "name": "mechanic",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/mechanic.txt:19-738"],
+      "start": ["@job 10", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // job 0 -> 1, quest 10090 (mechanic.txt:219-261); 1 -> 2 (:171-217)
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 },
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 },
+        // job 2: "Nothing." (mechanic.txt:165-169), then -> 3 (:115-164)
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156, "answers": [2] },
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156, "answers": [1] },
+        // job >= 3 (mechanic.txt:99-111)
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 },
+        // the Scholar: job 3 -> 4 (mechanic.txt:359-393); "Not yet", then "I am ready!" into jupe_core2 (:318-357)
+        { "npc": "Scholar", "map": "jupe_cave", "x": 37, "y": 55 },
+        { "npc": "Scholar", "map": "jupe_cave", "x": 37, "y": 55, "answers": [2] },
+        { "npc": "Scholar", "map": "jupe_cave", "x": 37, "y": 55, "answers": [1], "expectWarp": true },
+        // Ghostfire#1 at job 4: "Well then, later." closes, "Focus." -> 5, quest 10094 (mechanic.txt:437-477)
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 149, "y": 273, "answers": [1] },
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 149, "y": 273, "answers": [2] },
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 149, "y": 273 },
+        // Ghostfire#2: 5 -> 6 (mechanic.txt:490-539), then job > 5
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 53, "y": 75, "answers": [1] },
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 53, "y": 75, "answers": [2] },
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 53, "y": 75 },
+        // Ghostfire#3: 6 -> 7 (mechanic.txt:552-580), then job > 6
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 242, "y": 62, "answers": [1] },
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 242, "y": 62, "answers": [2] },
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 242, "y": 62 },
+        // the second foothold at job 7 (job > 2, mechanic.txt:649-654); the first: 7 -> 8 (:597-613), then at 8 (:587-596)
+        { "npc": "#Foothold2", "map": "jupe_core2", "x": 272, "y": 149, "touch": true },
+        { "npc": "#Foothold", "map": "jupe_core2", "x": 29, "y": 150, "touch": true },
+        { "npc": "#Foothold", "map": "jupe_core2", "x": 29, "y": 150, "touch": true },
+        // the second foothold at job 8 opens the door (mechanic.txt:635-648); the door: -> 9 (:673-710)
+        { "npc": "#Foothold2", "map": "jupe_core2", "x": 272, "y": 149, "touch": true, "commands": ["@heal"] },
+        { "npc": "#Door", "map": "jupe_core2", "x": 288, "y": 142, "touch": true },
+        // job 9 at the second foothold (mechanic.txt:626-634), the knowledge cell: -> 10 (:713-735)
+        { "npc": "#Foothold2", "map": "jupe_core2", "x": 272, "y": 149, "touch": true },
+        { "npc": "#Foothold", "map": "jupe_core2", "x": 29, "y": 150, "touch": true },
+        { "npc": "#Acquiring Knowledge", "map": "jupe_core2", "x": 149, "y": 34, "touch": true },
+        // Ghostfire#1 at job 10: -> 11 and out to yuno (mechanic.txt:402-432); at 11 (:398-401)
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 149, "y": 273, "expectWarp": true },
+        { "npc": "Ghostfire", "map": "jupe_core2", "x": 149, "y": 273 },
+        // the Scholar at job > 10 (mechanic.txt:313-317)
+        { "npc": "Scholar", "map": "jupe_cave", "x": 37, "y": 55 },
+        // Chainheart at job 11: the job change (mechanic.txt:34-96), then a third job (:21-26)
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 },
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 },
+        // job 12 as a Blacksmith again (mechanic.txt:27-33)
+        { "commands": ["@job 10"] },
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 }
+      ]
+    },
+    {
+      // not a Blacksmith, a Blacksmith below job 50, job 11 below job 50, the Scholar before job 3 (mechanic.txt:219-302, :35-98, :359-369)
+      "name": "mechanic-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/mechanic.txt:19-303", "upstream/rathena/npc/re/jobs/3-1/mechanic.txt:305-394"],
+      "start": ["@job 11", "@jlvl 49", "@allskill", "@str 99"],
+      "steps": [
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 },
+        { "npc": "Scholar", "map": "jupe_cave", "x": 37, "y": 55 },
+        { "commands": ["@job 10"] },
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 },
+        { "commands": ["@set job__mechanic 11"] },
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 },
+        // a Whitesmith at job 11 changes to Mechanic_T (roclass(eaclass()|EAJL_THIRD))
+        { "commands": ["@job 4011", "@jlvl 69", "@allskill"] },
+        { "npc": "Chainheart", "map": "yuno", "x": 129, "y": 156 }
+      ]
+    },
+
+    // ---- Sura (upstream/rathena/npc/re/jobs/3-2/sura.txt) ----
+    // job_shu 0..5, 100: King Crab (ve_in) 0->1, the inn touch 1->2, the Fighter 2->4 (a hunting quest), Buddy
+    // (yuno_fild07) 4->5 into sword_1-1, the Master's job change. The living room (sword_2-1) starts from a waiting
+    // room and is skipped.
+    {
+      "name": "sura",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/sura.txt:21-842"],
+      "start": ["@job 15", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // before the quest: the Waitress, the Fighter, Buddy (sura.txt:175-179, :286-290, :448-454)
+        { "npc": "Waitress", "map": "ve_in", "x": 244, "y": 126 },
+        { "npc": "Fighter", "map": "ve_in", "x": 98, "y": 159 },
+        { "npc": "Buddy", "map": "yuno_fild07", "x": 254, "y": 176 },
+        // Bruno and the Master before job 5 send the character out (sura.txt:749-755, :837-841)
+        { "npc": "Bruno", "map": "sword_1-1", "x": 222, "y": 169, "expectWarp": true },
+        { "npc": "Master", "map": "sword_1-1", "x": 223, "y": 167, "expectWarp": true },
+        // King Crab: job_shu 0 -> 1, quest 11155 (sura.txt:22-158); then King Crab and Sludge Worm at 1 (:159-168)
+        { "npc": "King Crab", "map": "ve_in", "x": 237, "y": 125 },
+        { "npc": "King Crab", "map": "ve_in", "x": 237, "y": 125 },
+        { "npc": "Sludge Worm", "map": "ve_in", "x": 241, "y": 128 },
+        // the Waitress at 1 (sura.txt:180-201); the inn: -> 2 (:227-281)
+        { "npc": "Waitress", "map": "ve_in", "x": 244, "y": 126 },
+        { "npc": "#Suraryokan", "map": "ve_in", "x": 97, "y": 149, "touch": true },
+        // the Fighter at 2: "Well, I quit then.", then -> 3, quest 11156 (sura.txt:291-391)
+        { "npc": "Fighter", "map": "ve_in", "x": 98, "y": 159, "answers": [2] },
+        { "npc": "Fighter", "map": "ve_in", "x": 98, "y": 159, "answers": [1] },
+        // job_shu 3 before and after the hunt (sura.txt:392-419)
+        { "npc": "Fighter", "map": "ve_in", "x": 98, "y": 159 },
+        { "npc": "Fighter", "map": "ve_in", "x": 98, "y": 159, "quests": [{ "id": 11156, "state": 1, "hunted": true }] },
+        { "npc": "Fighter", "map": "ve_in", "x": 98, "y": 159 },
+        // Buddy at 4: -> 5 into sword_1-1 (sura.txt:455-488)
+        { "npc": "Buddy", "map": "yuno_fild07", "x": 254, "y": 176, "expectWarp": true },
+        // Buddy#job_shu_Salong (sura.txt:540-556) shares its cell with the Drawing Room's waiting room NPC, and the walker
+        // clicks the cell, not the name, so the salon Buddy is not walked.
+        // Buddy at 5 sends the character in (sura.txt:508-518)
+        { "npc": "Buddy", "map": "yuno_fild07", "x": 254, "y": 176, "expectWarp": true },
+        // Bruno at 5: talk, then "Go outside." (sura.txt:694-747)
+        { "npc": "Bruno", "map": "sword_1-1", "x": 222, "y": 169, "answers": [1] },
+        { "npc": "Bruno", "map": "sword_1-1", "x": 222, "y": 169, "answers": [2], "expectWarp": true },
+        // the Master: the job change, job_shu 100 (sura.txt:760-823), then job > 5 (:824-835)
+        { "npc": "Master", "map": "sword_1-1", "x": 223, "y": 167 },
+        { "npc": "Master", "map": "sword_1-1", "x": 223, "y": 167 },
+        { "npc": "Bruno", "map": "sword_1-1", "x": 222, "y": 169, "answers": [1] },
+        { "npc": "Fighter", "map": "ve_in", "x": 98, "y": 159 },
+        { "npc": "King Crab", "map": "ve_in", "x": 237, "y": 125 },
+        // Buddy at 100: "No", then "Yes" into sword_1-1 (sura.txt:489-506)
+        { "npc": "Buddy", "map": "yuno_fild07", "x": 254, "y": 176, "answers": [2] },
+        { "npc": "Buddy", "map": "yuno_fild07", "x": 254, "y": 176, "answers": [1], "expectWarp": true }
+      ]
+    },
+    {
+      // King Crab for a non-Monk, the Waitress at 1 for a non-Monk, the Master's checks at job_shu 5 (sura.txt:40-48, :180-201, :760-780)
+      "name": "sura-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/sura.txt:21-206", "upstream/rathena/npc/re/jobs/3-2/sura.txt:758-842"],
+      "start": ["@job 9", "@jlvl 49", "@allskill", "@str 99"],
+      "steps": [
+        { "npc": "King Crab", "map": "ve_in", "x": 237, "y": 125 },
+        { "commands": ["@set job_shu 1"] },
+        { "npc": "Waitress", "map": "ve_in", "x": 244, "y": 126 },
+        // job_shu 5: a Wizard (BaseJob != Job_Monk), a Monk with skill points left, a Monk below job 50
+        { "commands": ["@set job_shu 5"] },
+        { "npc": "Master", "map": "sword_1-1", "x": 223, "y": 167 },
+        { "commands": ["@job 15", "@jlvl 49"] },
+        { "npc": "Master", "map": "sword_1-1", "x": 223, "y": 167 },
+        { "commands": ["@job 9", "@job 15"] },
+        { "npc": "Master", "map": "sword_1-1", "x": 223, "y": 167 },
+        // a Champion: Sura_T
+        { "commands": ["@job 4016", "@jlvl 69", "@allskill"] },
+        { "npc": "Master", "map": "sword_1-1", "x": 223, "y": 167 }
+      ]
+    },
+    // ---- Warlock (upstream/rathena/npc/re/jobs/3-1/warlock.txt) ----
+    // job_wl 0..10: the distorted space (morocc, splendide) leads into spl_in02; F_Warlock (any assistant at 0) or
+    // the Guild Master give 2, Assistant#Warlock1 4 and the Magical Stones, Yoop 5, the Guild Master 6,
+    // Assistant#Warlock2 7 and job3_war01. The chamber of magic and the Hollow Stone start from a waiting room
+    // (warlock.txt:760-1025); the walk goes through the GM Button Girl's menu and sets job_wl 8 with @set.
+    {
+      "name": "warlock",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/warlock.txt:26-758"],
+      "start": ["@job 9", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // the distorted space at job_wl 0: "Ignore it.", "Search the area." then "Leave it alone.", then in (warlock.txt:48-69)
+        { "npc": "#distorted_space_1", "map": "morocc", "x": 95, "y": 132, "touch": true, "answers": [2] },
+        { "npc": "#distorted_space_1", "map": "morocc", "x": 95, "y": 132, "touch": true, "answers": [1, 2] },
+        { "npc": "#distorted_space_1", "map": "morocc", "x": 95, "y": 132, "touch": true, "answers": [1, 1], "expectWarp": true },
+        // F_Warlock: "Cancel." sets job_wl 1 and sends the character out (warlock.txt:76-213)
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107, "answers": [1, 1, 1, 2], "expectWarp": true },
+        // job_wl 1: back in from splendide (warlock.txt:48-69)
+        { "npc": "#distorted_space_2", "map": "splendide", "x": 141, "y": 284, "touch": true, "answers": [1, 1], "expectWarp": true },
+        // job_wl 1: Assistant#Warlock1 "Stay.", "Leave." (warlock.txt:219-238)
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107, "answers": [2] },
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107, "answers": [1], "expectWarp": true },
+        // Assistant#Warlock3 "Stay", Assistant#Warlock2 at 1 (warlock.txt:553-578, :466-469)
+        { "npc": "Assistant", "map": "spl_in02", "x": 78, "y": 110, "answers": [2] },
+        { "npc": "Assistant", "map": "spl_in02", "x": 84, "y": 103 },
+        // the Guild Master at 1: "Cancel." (out), then "How can I be a Warlock?" -> 2, quest 11106 (warlock.txt:584-628)
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108, "answers": [2], "expectWarp": true },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108, "answers": [1] },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 },
+        // the distorted space at job_wl > 1: "Ignore it.", then "Extend your hand." (warlock.txt:28-47)
+        { "npc": "#distorted_space_2", "map": "splendide", "x": 141, "y": 284, "touch": true, "answers": [2] },
+        { "npc": "#distorted_space_2", "map": "splendide", "x": 141, "y": 284, "touch": true, "answers": [1], "expectWarp": true },
+        { "npc": "Assistant", "map": "spl_in02", "x": 78, "y": 110, "answers": [2] },
+        // Assistant#Warlock1 at 2 with a skill point left -> 3 (warlock.txt:239-264); at 3 without: -> 4 and the stones (:275, :307-330)
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107, "commands": ["@skpoint 1"] },
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107, "commands": ["@skpoint -1"] },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 },
+        // Assistant#Warlock1 at 4 without the crystal and bradium (warlock.txt:277-279)
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107 },
+        // Yoop at 4: "Nothing.", "I brought the materials." without them, "I've lost..." "I found it." (warlock.txt:339-443)
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231, "answers": [3] },
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231, "answers": [1] },
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231, "answers": [2, 1] },
+        // "Nah." with both stones (warlock.txt:430-436), without one and no 3 carat diamond (:422-427)
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231, "answers": [2, 2] },
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231, "answers": [2, 2], "commands": ["@delitem 2796 1"] },
+        // with a 3 carat diamond: "Just quit it.", then "Give 3 carat diamond." (warlock.txt:405-421)
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231, "answers": [2, 2, 2], "commands": ["@item 732 1"] },
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231, "answers": [2, 2, 1] },
+        // Assistant#Warlock1 at 4 with the crystal and bradium (warlock.txt:280-284); Yoop: -> 5 (:365-388)
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107, "commands": ["@item 6152 1", "@item 6151 1"] },
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231, "answers": [1] },
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231 },
+        // job_wl 5: Assistant#Warlock1 (warlock.txt:286-290), Assistant#Warlock2 (< 6), the Guild Master -> 6 (:643-665)
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107 },
+        { "npc": "Assistant", "map": "spl_in02", "x": 84, "y": 103 },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 },
+        // Assistant#Warlock2 at 6: -> 7, the rubies, job3_war01 (warlock.txt:474-499)
+        { "npc": "Assistant", "map": "spl_in02", "x": 84, "y": 103, "expectWarp": true },
+        // job3_war01: Yoop, Ebein "Go to the waiting room.", "Go outside." (warlock.txt:728-758)
+        { "npc": "Yoop", "map": "job3_war01", "x": 22, "y": 22 },
+        { "npc": "Ebein", "map": "job3_war01", "x": 29, "y": 25, "answers": [1] },
+        { "npc": "Ebein", "map": "job3_war01", "x": 29, "y": 25, "answers": [2], "expectWarp": true },
+        // job_wl 7: new rubies and back in (warlock.txt:500-520)
+        { "npc": "Assistant", "map": "spl_in02", "x": 84, "y": 103, "expectWarp": true },
+        // the chamber of magic and the Hollow Stone (warlock.txt:760-1071) start from a waiting room; the GM Button Girl
+        // (job3_war01 1,2, F_GM_NPC; brought near with @npcmove) switches them too, and the walk goes through her menu.
+        // The test itself is not played: the stone has 200,500 HP and its label sets job_wl, so the character would
+        // have to kill it (rAthena runs a @killmonster death's label with no player attached), and ro_server runs the
+        // labels of a @killmonster only after the whole loop, so every death of a wave sees mobcount 0 and starts the
+        // next wave (8, 64, 512 monsters). The Hollow Stone's job_wl 8 and quest 11111 are set with @set (:968-978).
+        { "npc": "Button Girl", "map": "job3_war01", "x": 1, "y": 2, "move": "Button Girl#wl", "answers": [7] },
+        { "npc": "Button Girl", "map": "job3_war01", "x": 1, "y": 2, "move": "Button Girl#wl", "answers": [2] },
+        { "npc": "Button Girl", "map": "job3_war01", "x": 1, "y": 2, "move": "Button Girl#wl", "answers": [1] },
+        { "npc": "Button Girl", "map": "job3_war01", "x": 1, "y": 2, "move": "Button Girl#wl", "answers": [3] },
+        { "npc": "Button Girl", "map": "job3_war01", "x": 1, "y": 2, "move": "Button Girl#wl", "answers": [4] },
+        { "npc": "Button Girl", "map": "job3_war01", "x": 1, "y": 2, "move": "Button Girl#wl", "answers": [5] },
+        { "npc": "Button Girl", "map": "job3_war01", "x": 1, "y": 2, "move": "Button Girl#wl", "answers": [6] },
+        { "commands": ["@set job_wl 8", "@erasequest 11110", "@setquest 11111"] },
+        // job_wl 8 -> 9 (warlock.txt:521-535), then 9 (:536-540)
+        { "npc": "Assistant", "map": "spl_in02", "x": 84, "y": 103 },
+        { "npc": "Assistant", "map": "spl_in02", "x": 84, "y": 103 },
+        // the Guild Master at 9 with a skill point left (warlock.txt:686-689), then the job change -> 10 (:673-719)
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108, "commands": ["@skpoint 1"] },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108, "commands": ["@skpoint -1"] },
+        // a Warlock: the Guild Master (warlock.txt:720-724), the assistants' other branches (:291-304, :541-549, :563)
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 },
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107 },
+        { "npc": "Assistant", "map": "spl_in02", "x": 84, "y": 103 },
+        { "npc": "Assistant", "map": "spl_in02", "x": 78, "y": 110, "answers": [1], "expectWarp": true },
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231 },
+        // a Warlock at morocc's distorted space: without, then with the item 6153 (warlock.txt:30-35). OnTouch_ runs
+        // again only after the character has left the area (sd->areanpc), so the walk goes elsewhere in between
+        { "npc": "#distorted_space_1", "map": "morocc", "x": 95, "y": 132, "touch": true },
+        { "npc": "#distorted_space_1", "map": "morocc", "x": 95, "y": 132, "touch": true, "commands": ["@warp prontera 150 150", "@item 6153 1"], "expectWarp": true }
+      ]
+    },
+    {
+      // F_Warlock for a non-Wizard and a Wizard below job 50; Yoop before 4; the Guild Master at 9 for a non-Wizard,
+      // then High Wizards at job 55, 60 and 70 (job_wl 11, 12, 13) (warlock.txt:76-213, :333-338, :673-719)
+      "name": "warlock-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/warlock.txt:76-213", "upstream/rathena/npc/re/jobs/3-1/warlock.txt:580-726"],
+      "start": ["@job 16", "@jlvl 49", "@allskill", "@str 99"],
+      "steps": [
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107, "expectWarp": true },
+        { "npc": "Yoop", "map": "spl_in02", "x": 60, "y": 231 },
+        { "commands": ["@job 9"] },
+        { "npc": "Assistant", "map": "spl_in02", "x": 77, "y": 107, "expectWarp": true },
+        { "commands": ["@job 16", "@set job_wl 9"] },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 },
+        { "commands": ["@job 4010", "@jlvl 54", "@allskill"] },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 },
+        { "commands": ["@set job_wl 9", "@job 4010", "@jlvl 59", "@allskill"] },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 },
+        { "commands": ["@set job_wl 9", "@job 4010", "@jlvl 69", "@allskill"] },
+        { "npc": "Guild Master", "map": "spl_in02", "x": 80, "y": 108 }
+      ]
+    },
+    // ---- Genetic (upstream/rathena/npc/re/jobs/3-2/genetic.txt) ----
+    // job_gen 0..77: the Alchemist Union Member (alde_alche) 0->1, Devries (job3_gen01) 1->6 with the Delivery Box,
+    // the Plant Guide 6->7, the plants (quests 2209-2214) and the Testing Table 7->60/61, Devries 60->62, Demi
+    // Calberine and the Scattered Stuff 62->75, the spore hunt (quest 2223) and Devries' job change.
+    {
+      "name": "genetic",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/genetic.txt:21-1035"],
+      "start": ["@job 18", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // before the quest: Devries, Demi Calberine, the box, the table (genetic.txt:580-582, :789-791, :611, :780)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        { "npc": "Demi Calberine", "map": "job3_gen01", "x": 91, "y": 48 },
+        { "npc": "Delivery Box", "map": "job3_gen01", "x": 83, "y": 72 },
+        { "npc": "Testing Table", "map": "job3_gen01", "x": 7, "y": 50 },
+        { "npc": "Warning", "map": "job3_gen01", "x": 18, "y": 39 },
+        // the Union Member: "I don't want to meet a Geneticist.", then -> 1, quest 2215, then at 1 (genetic.txt:29-79)
+        { "npc": "Alchemist Union Member", "map": "alde_alche", "x": 35, "y": 186, "answers": [2] },
+        { "npc": "Alchemist Union Member", "map": "alde_alche", "x": 35, "y": 186, "answers": [1] },
+        { "npc": "Alchemist Union Member", "map": "alde_alche", "x": 35, "y": 186 },
+        // Devries with a skill point left (genetic.txt:96-99); at 1: -> 2 (:100-200)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "commands": ["@skpoint 1"] },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "answers": [1, 2, 1], "commands": ["@skpoint -1"] },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        // the Delivery Box at 2: "Do nothing.", "Check the address.", the bag left, then taken -> 3 (genetic.txt:585-612)
+        { "npc": "Delivery Box", "map": "job3_gen01", "x": 83, "y": 72, "answers": [3] },
+        { "npc": "Delivery Box", "map": "job3_gen01", "x": 83, "y": 72, "answers": [2] },
+        { "npc": "Delivery Box", "map": "job3_gen01", "x": 83, "y": 72, "answers": [1, 2] },
+        { "npc": "Delivery Box", "map": "job3_gen01", "x": 83, "y": 72, "answers": [1, 1] },
+        // Devries at 3: "I'll try later." -> 4; at 4: "No.", then "Yes!" -> 5 (genetic.txt:210-318)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "answers": [1, 1, 1, 2, 1] },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "answers": [1] },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "answers": [2] },
+        // 5 -> 6 (genetic.txt:319-378), then 6 (:379-387)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        // a plant at 6 (genetic.txt:670-672); the Plant Guide: Animals, Minerals, Etc, Plants -> 7 (:614-649)
+        { "npc": "Bigibigi Grass", "map": "job3_gen01", "x": 36, "y": 55 },
+        { "npc": "Plant Guide", "map": "job3_gen01", "x": 12, "y": 56, "answers": [1] },
+        { "npc": "Plant Guide", "map": "job3_gen01", "x": 12, "y": 56, "answers": [3] },
+        { "npc": "Plant Guide", "map": "job3_gen01", "x": 12, "y": 56, "answers": [4] },
+        { "npc": "Plant Guide", "map": "job3_gen01", "x": 12, "y": 56, "answers": [2] },
+        // the Testing Table at 7: "Do not conduct...", then without a plant quest (genetic.txt:704-720)
+        { "npc": "Testing Table", "map": "job3_gen01", "x": 7, "y": 50, "answers": [2] },
+        { "npc": "Testing Table", "map": "job3_gen01", "x": 7, "y": 50, "answers": [1] },
+        // the plants: "Do not use.", then each one's quest (genetic.txt:652-701)
+        { "npc": "Bigibigi Grass", "map": "job3_gen01", "x": 36, "y": 55, "answers": [2] },
+        { "npc": "Bigibigi Grass", "map": "job3_gen01", "x": 36, "y": 55, "answers": [1] },
+        { "npc": "Bigibigi Grass", "map": "job3_gen01", "x": 36, "y": 55 },
+        { "npc": "Muka Tree", "map": "job3_gen01", "x": 36, "y": 45, "answers": [1] },
+        { "npc": "Bogi Vine", "map": "job3_gen01", "x": 42, "y": 55, "answers": [1] },
+        { "npc": "Aolatura", "map": "job3_gen01", "x": 30, "y": 58, "answers": [1] },
+        { "npc": "Congra", "map": "job3_gen01", "x": 30, "y": 63, "answers": [1] },
+        { "npc": "Sticky Grass", "map": "job3_gen01", "x": 32, "y": 38, "answers": [1] },
+        // Devries at 7: "Nothing.", then "The experiment failed." erases the plant quests (genetic.txt:388-409)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "answers": [1] },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "answers": [2] },
+        // only Aolatura: the table gives the Experiment Seed, job_gen 61 (genetic.txt:721-749)
+        { "npc": "Aolatura", "map": "job3_gen01", "x": 30, "y": 58, "answers": [1] },
+        { "npc": "Testing Table", "map": "job3_gen01", "x": 7, "y": 50, "answers": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+        // the table at 61 (genetic.txt:775-777); Devries at 61 with the seed -> 7 (:410-491)
+        { "npc": "Testing Table", "map": "job3_gen01", "x": 7, "y": 50 },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        // the table between 8 and 59 starts over (genetic.txt:763-774)
+        { "npc": "Testing Table", "map": "job3_gen01", "x": 7, "y": 50, "commands": ["@set job_gen 20", "@item 6272 1"] },
+        // Devries at 61 without a seed (genetic.txt:423-428)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "commands": ["@set job_gen 61"] },
+        // three plants: the score rand(1,100) < job_gen + JobLevel - 20 gives the Altered Seed, 60 (genetic.txt:750-757)
+        { "npc": "Bigibigi Grass", "map": "job3_gen01", "x": 36, "y": 55, "answers": [1] },
+        { "npc": "Muka Tree", "map": "job3_gen01", "x": 36, "y": 45, "answers": [1] },
+        { "npc": "Bogi Vine", "map": "job3_gen01", "x": 42, "y": 55, "answers": [1] },
+        { "npc": "Testing Table", "map": "job3_gen01", "x": 7, "y": 50, "answers": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+        // Devries at 60 with the Altered Seed: -> 62, quest 2216 (genetic.txt:440-473)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58, "commands": ["@set job_gen 60", "@item 6273 1"] },
+        // Devries between 62 and 75 without the spore hunt (genetic.txt:492-503)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        // Demi Calberine at 62: -> 63, quest 2217 (genetic.txt:792-819), then 63..73 (:820-823)
+        { "npc": "Demi Calberine", "map": "job3_gen01", "x": 91, "y": 48, "answers": [1] },
+        { "npc": "Demi Calberine", "map": "job3_gen01", "x": 91, "y": 48 },
+        // the Scattered Stuff: one more part each (genetic.txt:959-978)
+        { "npc": "Scattered Stuff", "map": "job3_gen01", "x": 84, "y": 45 },
+        { "npc": "Scattered Stuff", "map": "job3_gen01", "x": 77, "y": 41 },
+        { "npc": "Scattered Stuff", "map": "job3_gen01", "x": 78, "y": 57 },
+        { "npc": "Scattered Stuff", "map": "job3_gen01", "x": 89, "y": 59 },
+        { "npc": "Scattered Stuff", "map": "job3_gen01", "x": 90, "y": 51 },
+        { "npc": "Scattered Stuff", "map": "job3_gen01", "x": 83, "y": 27 },
+        { "npc": "Scattered Stuff", "map": "job3_gen01", "x": 74, "y": 45 },
+        // each part hides for 7 seconds after it is picked (genetic.txt:966-977); the walk sets the last count
+        // Demi Calberine at 74: -> 75, quest 2223, into the spore pen (genetic.txt:824-930)
+        { "npc": "Demi Calberine", "map": "job3_gen01", "x": 91, "y": 48, "answers": [1, 1, 1], "commands": ["@set job_gen 74"] },
+        // the pen's sign at 75: "Stay still.", "Get out of the pen." (genetic.txt:987-1002)
+        { "npc": "Warning", "map": "job3_gen01", "x": 18, "y": 39, "answers": [2] },
+        { "npc": "Warning", "map": "job3_gen01", "x": 18, "y": 39, "answers": [1] },
+        // Demi Calberine at 75 before the hunt: "No.", "Yes." (genetic.txt:931-951)
+        { "npc": "Demi Calberine", "map": "job3_gen01", "x": 91, "y": 48, "answers": [2] },
+        { "npc": "Demi Calberine", "map": "job3_gen01", "x": 91, "y": 48, "answers": [1] },
+        // the hunt done: Demi Calberine, the gaze's touch, Devries -> 76 (genetic.txt:932-935, :1027-1035, :493-499)
+        { "npc": "Demi Calberine", "map": "job3_gen01", "x": 91, "y": 48, "quests": [{ "id": 2223, "state": 1, "hunted": true }] },
+        { "npc": "The gaze of Devries", "map": "job3_gen01", "x": 24, "y": 32, "touch": true },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        // job_gen 76: the job change -> 77 (genetic.txt:504-574), then 77 (:575-578)
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        { "npc": "Demi Calberine", "map": "job3_gen01", "x": 91, "y": 48 },
+        { "npc": "Alchemist Union Member", "map": "alde_alche", "x": 35, "y": 186 },
+        // the lab's objects (genetic.txt:1004-1025)
+        { "npc": "Stacked Magazines", "map": "job3_gen01", "x": 80, "y": 12 },
+        { "npc": "Bed", "map": "job3_gen01", "x": 83, "y": 20 },
+        { "npc": "Opened Book", "map": "job3_gen01", "x": 85, "y": 25 },
+        { "npc": "#dbroom", "map": "job3_gen01", "x": 81, "y": 81, "touch": true }
+      ]
+    },
+    {
+      // the Union Member below job 50 and with a skill point left; Devries at 76: not an Alchemist, a cart, then a
+      // Creator's change to Genetic_T (genetic.txt:21-28, :504-566)
+      "name": "genetic-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/genetic.txt:21-93", "upstream/rathena/npc/re/jobs/3-2/genetic.txt:504-579"],
+      "start": ["@job 18", "@str 99"],
+      "steps": [
+        // the Scattered Stuff at 74 (genetic.txt:969-971)
+        { "npc": "Scattered Stuff", "map": "job3_gen01", "x": 84, "y": 45, "commands": ["@set job_gen 74"] },
+        { "commands": ["@set job_gen 0"] },
+        { "npc": "Alchemist Union Member", "map": "alde_alche", "x": 35, "y": 186 },
+        { "commands": ["@jlvl 49"] },
+        { "npc": "Alchemist Union Member", "map": "alde_alche", "x": 35, "y": 186 },
+        { "commands": ["@allskill", "@set job_gen 76", "@job 9", "@jlvl 49", "@allskill"] },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        { "commands": ["@job 4019", "@jlvl 69", "@allskill", "@option 0 0 8"] },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 },
+        { "commands": ["@option 0 0 0"] },
+        { "npc": "Devries", "map": "job3_gen01", "x": 25, "y": 58 }
+      ]
+    },
+    // ---- Rune Knight (upstream/rathena/npc/re/jobs/3-1/rune_knight.txt) ----
+    // job_rune_edq 0..24: the Splendid-Looking Knight (prt_in) 0->1, Jungberg (glast_01) 1->2, the Captain
+    // (job3_rune01) 2->3, Lunarea's first test 3->6, the Captain 6->7, Renoa and the three books 7->12, Sage Serpeone
+    // (mid_camp, four hunting quests) 12->14, Renoa and the Rune Furnace 14->16, the Captain 16->17, Velpino's final
+    // test 17->22, the Captain's job change 22->23 and the reward 23->24. The tests in job3_rune02 are timed monster
+    // waves (rune_knight.txt:1566-2144); the walk sets the variables they would set. Every NPC here except the books,
+    // the furnace and Velpino talks on touch too (a 2x2 area without OnTouch), so arriving next to one opens its talk.
+    {
+      "name": "rune-knight",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/rune_knight.txt:23-1564"],
+      "start": ["@job 7", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // before the quest (rune_knight.txt:281-305, :713-721, :989-995, :1048-1054, :1095-1101, :917-920, :1439-1446, :1203-1205, :1281-1295)
+        { "npc": "Rune Knight Staff", "map": "gl_knt02", "x": 150, "y": 55 },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50 },
+        { "npc": "Runes and Rune Knights", "map": "job3_rune01", "x": 40, "y": 54 },
+        { "npc": "The Principles of Runes", "map": "job3_rune01", "x": 43, "y": 44 },
+        { "npc": "Runes, Make & Use", "map": "job3_rune01", "x": 50, "y": 36 },
+        { "npc": "Rune Furnace", "map": "job3_rune01", "x": 58, "y": 51 },
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50 },
+        { "npc": "Rune Knight Sage Guard", "map": "mid_camp", "x": 238, "y": 250 },
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250 },
+        // Jungberg at 0: the three entries (rune_knight.txt:173-203)
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363, "answers": [1] },
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363, "answers": [2] },
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363, "answers": [3] },
+        // the Splendid-Looking Knight: "I refuse.", "I am not ready yet.", then -> 1, quest 3200, then at 1 (rune_knight.txt:35-128)
+        { "npc": "Splendid-Looking Knight", "map": "prt_in", "x": 162, "y": 24, "answers": [2] },
+        { "npc": "Splendid-Looking Knight", "map": "prt_in", "x": 162, "y": 24, "answers": [1, 1] },
+        { "npc": "Splendid-Looking Knight", "map": "prt_in", "x": 162, "y": 24, "answers": [1, 2] },
+        { "npc": "Splendid-Looking Knight", "map": "prt_in", "x": 162, "y": 24 },
+        // the staff at 1 (rune_knight.txt:282-290); the barricade's touch (:1250-1265)
+        { "npc": "Rune Knight Staff", "map": "gl_knt02", "x": 150, "y": 55 },
+        { "npc": "#Barricade1", "map": "spl_fild02", "x": 13, "y": 241, "touch": true },
+        // Jungberg at 1: "Cancel.", then -> 2, quest 3201 (rune_knight.txt:204-233); at 2 (:234-245)
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363, "answers": [2] },
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363, "answers": [1] },
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363 },
+        { "npc": "Splendid-Looking Knight", "map": "prt_in", "x": 162, "y": 24 },
+        // the staff at > 1 takes the character to job3_rune01 (rune_knight.txt:291-301)
+        { "npc": "Rune Knight Staff", "map": "gl_knt02", "x": 150, "y": 55, "expectWarp": true },
+        // the Captain at 2 -> 3, quest 3202 (rune_knight.txt:346-387), then at 3 (:388-397)
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        // Lunarea at 3: "Give me time to get ready.", then the test field -> 4, quests 3203/3220 (rune_knight.txt:594-618, :669-684)
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50, "answers": [2] },
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50, "answers": [1], "expectWarp": true },
+        // the Captain at 4 (rune_knight.txt:398-418); Lunarea at 4: "Please give me time...", the 3220 wait (:619-646)
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50, "answers": [2] },
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50, "answers": [1] },
+        // the wait over, but the field still taken ($@job_rune_test1, rune_knight.txt:685-697)
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50, "answers": [1], "quests": [{ "id": 3220, "state": 1, "expired": true }] },
+        // the first test passed would set job_rune_edq 5 (rune_knight.txt:1749-1763); Lunarea 5 -> 6 (:647-657), then > 5
+        { "commands": ["@set job_rune_edq 5", "@erasequest 3220"] },
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50 },
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50 },
+        // the hidden portal (rune_knight.txt:1566-1598) hid itself when the character arrived at job 4 and comes back
+        // with the test timers 305 seconds later, so it is not touched again here
+        // the Captain at 6 -> 7, quest 3205 (rune_knight.txt:419-442), then 7..15
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        // Renoa at 7 -> 8, quest 3206 (rune_knight.txt:722-747), then 8..10
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50 },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50 },
+        // the books: both chapters each, then stop -> 9, 10, 11 (rune_knight.txt:988-1191)
+        { "npc": "Runes and Rune Knights", "map": "job3_rune01", "x": 40, "y": 54, "answers": [3] },
+        { "npc": "Runes and Rune Knights", "map": "job3_rune01", "x": 40, "y": 54, "answers": [1, 2, 3] },
+        { "npc": "The Principles of Runes", "map": "job3_rune01", "x": 43, "y": 44, "answers": [1, 2, 3] },
+        { "npc": "Runes, Make & Use", "map": "job3_rune01", "x": 50, "y": 36, "answers": [2, 5] },
+        { "npc": "Runes, Make & Use", "map": "job3_rune01", "x": 50, "y": 36, "answers": [2, 1, 2, 2, 2, 3, 2, 4, 1, 3] },
+        // Renoa at 11 -> 12, quest 3207 (rune_knight.txt:760-795); at 12: "Not yet.", then to mid_camp (:796-825)
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50 },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50, "answers": [2] },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50, "answers": [1], "expectWarp": true },
+        // Serpeone at 12 -> 13 and the four hunting quests 3209-3212 (rune_knight.txt:1296-1349); the guard at >= 11
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250 },
+        { "npc": "Rune Knight Sage Guard", "map": "mid_camp", "x": 238, "y": 250 },
+        // Serpeone at 13: stop, not enough energy, "To the gathering place." twice (rune_knight.txt:1350-1396)
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250, "answers": [3] },
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250, "answers": [1] },
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250, "answers": [2, 2] },
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250, "answers": [2, 1], "expectWarp": true },
+        // the dispatched knights at > 10 (rune_knight.txt:1220-1248)
+        { "npc": "Dispatched Rune Knight", "map": "mid_camp", "x": 13, "y": 138, "answers": [2] },
+        { "npc": "Dispatched Rune Knight", "map": "mid_camp", "x": 13, "y": 138, "answers": [1], "expectWarp": true },
+        { "npc": "Dispatched Rune Knight", "map": "spl_fild01", "x": 361, "y": 327, "answers": [2] },
+        { "npc": "Dispatched Rune Knight", "map": "spl_fild01", "x": 361, "y": 327, "answers": [1], "expectWarp": true },
+        // the hunts done: -> 14, quest 3213 (rune_knight.txt:1354-1376); at 14 "I am not ready yet.", then back (:1397-1403)
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250, "answers": [1],
+          "quests": [{ "id": 3209, "state": 1, "hunted": true }, { "id": 3210, "state": 1, "hunted": true }, { "id": 3211, "state": 1, "hunted": true }, { "id": 3212, "state": 1, "hunted": true }] },
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250, "answers": [2] },
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250, "answers": [1], "expectWarp": true },
+        // Renoa at 14 -> 15, quest 3214 (rune_knight.txt:826-852); at 15 "Check number...", too few runes (:853-875)
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50 },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50, "answers": [1] },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50, "answers": [2] },
+        // the furnace: "Stop.", then five tries; the rune name is a text input (always wrong here), so a rune is made
+        // only when rand(1, 6 + job_rune_edq3) == 3 (rune_knight.txt:921-982)
+        { "npc": "Rune Furnace", "map": "job3_rune01", "x": 58, "y": 51, "answers": [2] },
+        { "npc": "Rune Furnace", "map": "job3_rune01", "x": 58, "y": 51, "answers": [1] },
+        { "npc": "Rune Furnace", "map": "job3_rune01", "x": 58, "y": 51, "answers": [1] },
+        { "npc": "Rune Furnace", "map": "job3_rune01", "x": 58, "y": 51, "answers": [1] },
+        { "npc": "Rune Furnace", "map": "job3_rune01", "x": 58, "y": 51, "answers": [1] },
+        { "npc": "Rune Furnace", "map": "job3_rune01", "x": 58, "y": 51, "answers": [1] },
+        // twenty runes: Renoa -> 16, quest 3215 (rune_knight.txt:876-897)
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50, "answers": [2], "commands": ["@set job_rune_edq2 20"] },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50 },
+        // the Captain at 16 -> 17, quest 3216 (rune_knight.txt:459-480), then 17..21
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        // Velpino at 17 -> 18, quest 3217 (rune_knight.txt:1447-1479); at 18: "I'm not ready yet." (:1480-1486)
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50 },
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50, "answers": [2] },
+        // the final test field: the rune stones and job3_rune02 (rune_knight.txt:1501-1510); the portal starts the waves
+        // (the field takes a character under 400 weight with nothing worn, and only while $@job_rune_test1 is 0: the
+        // job 4 test above set it and clears it 305 seconds later, so the walk clears it, empties the inventory and takes the
+        // crawler's cotton shirt off)
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50, "answers": [1], "commands": ["@itemreset", "@delitem 2301 1", "@set $@job_rune_test1 0"], "expectWarp": true },
+        // Velpino at 18 with rune stones takes them back (rune_knight.txt:1527-1535)
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50 },
+        // field taken (rune_knight.txt:1519-1525), the 3220 wait (:1493-1500)
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50, "answers": [1] },
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50, "answers": [1], "quests": [{ "id": 3220, "state": 1 }] },
+        // the three bosses would set 21 (rune_knight.txt:2123-2141); Velpino at 21 with and without stones -> 22 (:1536-1560)
+        { "commands": ["@set job_rune_edq 21", "@erasequest 3217", "@setquest 3218", "@erasequest 3220", "@item 12388 1"] },
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50 },
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50 },
+        // the Captain at 22: "I need more time...", a skill point left, then the job change -> 23 (rune_knight.txt:488-559)
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60, "answers": [2] },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60, "answers": [1], "commands": ["@skpoint 1"] },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60, "answers": [1], "commands": ["@skpoint -1"] },
+        // a Rune Knight: the reward at 23 (job_rune_edq3 3..5: the ring) -> 24, then 24 (rune_knight.txt:313-344)
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60, "commands": ["@set job_rune_edq3 4"] },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        // every NPC's Rune Knight branch
+        { "npc": "Splendid-Looking Knight", "map": "prt_in", "x": 162, "y": 24 },
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363, "answers": [2] },
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363, "answers": [1], "expectWarp": true },
+        { "npc": "Rune Knight Staff", "map": "gl_knt02", "x": 150, "y": 55, "answers": [3] },
+        { "npc": "Rune Knight Staff", "map": "gl_knt02", "x": 150, "y": 55, "answers": [2] },
+        { "npc": "Rune Knight Staff", "map": "gl_knt02", "x": 150, "y": 55, "answers": [1], "expectWarp": true },
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50 },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50 },
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50 },
+        { "npc": "Rune Knight Sage Guard", "map": "mid_camp", "x": 238, "y": 250 },
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250 },
+        { "npc": "Dispatched Rune Knight", "map": "mid_camp", "x": 13, "y": 138 }
+      ]
+    },
+    {
+      // not a Knight (rune_knight.txt:113-118, :160-166, :305, :561-568, :668, :913, :1217, :1246, :1429, :1563), a Knight
+      // below job 50 (:55-112), the Captain at 22 below job 50 (:525-528); a Lord Knight's change to Rune Knight_T and
+      // the Energy Rune Guard (job_rune_edq3 0), a Rune Plate (job_rune_edq3 7)
+      "name": "rune-knight-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/rune_knight.txt:23-1564"],
+      "start": ["@job 14", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        { "npc": "Splendid-Looking Knight", "map": "prt_in", "x": 162, "y": 24, "answers": [1] },
+        { "npc": "Rune Leader Jungberg", "map": "glast_01", "x": 44, "y": 363 },
+        { "npc": "Rune Knight Staff", "map": "gl_knt02", "x": 150, "y": 55 },
+        { "npc": "Rune Knight Lunarea", "map": "job3_rune01", "x": 90, "y": 50 },
+        { "npc": "Rune Knight, Renoa", "map": "job3_rune01", "x": 55, "y": 50 },
+        { "npc": "Rune Knight Velpino", "map": "job3_rune01", "x": 114, "y": 50 },
+        { "npc": "Rune Knight Sage Guard", "map": "mid_camp", "x": 238, "y": 250 },
+        { "npc": "Sage Serpeone", "map": "mid_camp", "x": 235, "y": 250 },
+        { "npc": "Dispatched Rune Knight", "map": "mid_camp", "x": 13, "y": 138 },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60, "expectWarp": true },
+        { "commands": ["@job 7"] },
+        { "npc": "Splendid-Looking Knight", "map": "prt_in", "x": 162, "y": 24, "answers": [1] },
+        { "commands": ["@set job_rune_edq 22"] },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60, "answers": [1] },
+        { "commands": ["@job 4008", "@jlvl 69", "@allskill", "@set job_rune_edq3 0"] },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60, "answers": [1] },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 },
+        { "commands": ["@set job_rune_edq 23", "@set job_rune_edq3 7"] },
+        { "npc": "Rune Knight Captain", "map": "job3_rune01", "x": 80, "y": 60 }
+      ]
+    },
+    {
+      // the GM helper in sec_in02 and its duplicate (password 1854) (rune_knight.txt:2146-2166)
+      "name": "rune-knight-gm-helper",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/rune_knight.txt:2146-2166"],
+      "start": [],
+      "steps": [
+        { "npc": "R.Knight Job Manager", "map": "sec_in02", "x": 34, "y": 167, "answers": [0] },
+        { "npc": "R.Knight Job Manager", "map": "sec_in02", "x": 34, "y": 167, "answers": [1854, 1] },
+        { "npc": "R.Knight Job Manager", "map": "sec_in02", "x": 34, "y": 167, "answers": [1854, 2] }
+      ]
+    },
+    // ---- Arch Bishop (upstream/rathena/npc/re/jobs/3-1/archbishop.txt) ----
+    // job_arch 0..7, 100: the Praying Minister (prt_church) 0->1, the Priest in umbala 1->2 (a text password,
+    // "texts"), the pilgrimage touch in yggdrasil01 2->3, the Priest 3->4, the Praying Nun (hu_in01) 4->5, the
+    // Valkyrie Illusion (odin_tem02) and the Valkyrie (job3_arch01) 5->7 into job3_arch02. This walk stops at the
+    // trial's first checkpoints without a mercenary (sent out); "arch-bishop-trial" below plays the trial with the
+    // Valkyrie mercenaries the scrolls summon (getmercinfo(1) == 2037/2038, archbishop.txt:992-1314).
+    {
+      "name": "arch-bishop",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/archbishop.txt:30-1046", "upstream/rathena/npc/re/jobs/3-1/archbishop.txt:1683-1695"],
+      "start": ["@job 8", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // before the quest: the umbala Priest, the Nun, the Valkyrie below job_arch 5 (archbishop.txt:181-184, :727-731, :792-794)
+        { "npc": "Priest", "map": "umbala", "x": 139, "y": 227 },
+        { "npc": "Utan Boy", "map": "umbala", "x": 137, "y": 227 },
+        { "npc": "Praying Nun", "map": "hu_in01", "x": 205, "y": 204 },
+        { "npc": "Valkyrie", "map": "job3_arch01", "x": 29, "y": 34, "expectWarp": true },
+        // the Minister: a skill point left (archbishop.txt:60-63), "I'll think about it.", then -> 1, quest 2187 (:98-136)
+        { "npc": "Praying Minister", "map": "prt_church", "x": 103, "y": 88, "commands": ["@skpoint 1"] },
+        { "npc": "Praying Minister", "map": "prt_church", "x": 103, "y": 88, "answers": [1, 2], "commands": ["@skpoint -1"] },
+        { "npc": "Praying Minister", "map": "prt_church", "x": 103, "y": 88, "answers": [1, 1] },
+        { "npc": "Praying Minister", "map": "prt_church", "x": 103, "y": 88 },
+        // the umbala Priest at 1: the pilgrim's words are a text input, first wrong, then right -> 2, quest 2188
+        // (archbishop.txt:185-275)
+        { "npc": "Priest", "map": "umbala", "x": 139, "y": 227 },
+        { "npc": "Priest", "map": "umbala", "x": 139, "y": 227, "texts": ["I'm here for the Holy Pilgrimage"] },
+        // at 2: "Cancel.", "How should I pray?" (archbishop.txt:323-376)
+        { "npc": "Priest", "map": "umbala", "x": 139, "y": 227, "answers": [2] },
+        { "npc": "Priest", "map": "umbala", "x": 139, "y": 227, "answers": [1] },
+        // the pilgrimage at 2: silence, confession, then meditation without and with Holy Water -> 3 (archbishop.txt:426-574)
+        { "npc": "#arch_pilgrimage", "map": "yggdrasil01", "x": 220, "y": 47, "touch": true, "answers": [1] },
+        { "npc": "#arch_pilgrimage", "map": "yggdrasil01", "x": 220, "y": 47, "touch": true, "answers": [2] },
+        { "npc": "#arch_pilgrimage", "map": "yggdrasil01", "x": 220, "y": 47, "touch": true, "answers": [3] },
+        { "npc": "#arch_pilgrimage", "map": "yggdrasil01", "x": 220, "y": 47, "touch": true, "answers": [3], "commands": ["@item 523 1"], "expectWarp": true },
+        // at 3 the pilgrimage only sends the character back after close2 (archbishop.txt:575-580); the walker closes
+        // that window as a touch that ran "end" and clicks on, before the new map is loaded, so it is not walked
+        // the Priest at 3 -> 4, quest 2189 (archbishop.txt:377-419)
+        { "npc": "Priest", "map": "umbala", "x": 139, "y": 227 },
+        { "npc": "Priest", "map": "umbala", "x": 139, "y": 227 },
+        // the Nun at 4: "Stay Quiet.", the two other refusals, then -> 5, quest 2190 (archbishop.txt:585-721); at 5
+        { "npc": "Praying Nun", "map": "hu_in01", "x": 205, "y": 204, "answers": [2] },
+        { "npc": "Praying Nun", "map": "hu_in01", "x": 205, "y": 204, "answers": [1, 2] },
+        { "npc": "Praying Nun", "map": "hu_in01", "x": 205, "y": 204, "answers": [1, 1, 2] },
+        { "npc": "Praying Nun", "map": "hu_in01", "x": 205, "y": 204, "answers": [1, 1, 1] },
+        { "npc": "Praying Nun", "map": "hu_in01", "x": 205, "y": 204 },
+        // odin_tem02 at 5: the two direction marks, the spot that shows the Valkyrie Illusion (archbishop.txt:734-739, :1683-1695)
+        { "npc": "#wherearch01", "map": "odin_tem02", "x": 30, "y": 181, "touch": true },
+        { "npc": "#wherearch02", "map": "odin_tem02", "x": 30, "y": 335, "touch": true },
+        { "npc": "#find_val", "map": "odin_tem02", "x": 282, "y": 263, "touch": true },
+        // the Illusion: "Turn away.", then shown again and touched into job3_arch01 (archbishop.txt:741-760)
+        { "npc": "Valkyrie Illusion", "map": "odin_tem02", "x": 281, "y": 275, "answers": [2] },
+        { "npc": "#find_val", "map": "odin_tem02", "x": 282, "y": 263, "touch": true },
+        { "npc": "Valkyrie Illusion", "map": "odin_tem02", "x": 281, "y": 275, "answers": [1], "expectWarp": true },
+        // the Valkyrie at 5: "No" (out), then "Yes" -> 6 (archbishop.txt:795-914)
+        { "npc": "Valkyrie", "map": "job3_arch01", "x": 29, "y": 34, "answers": [2], "expectWarp": true },
+        { "npc": "Valkyrie", "map": "job3_arch01", "x": 29, "y": 34, "answers": [1, 1] },
+        // at 6 with the trial taken ($@archbs, archbishop.txt:943-945), then free: -> 7, quest 2191, job3_arch02 (:916-941)
+        { "npc": "Valkyrie", "map": "job3_arch01", "x": 29, "y": 34, "commands": ["@set $@archbs 1"] },
+        { "npc": "Valkyrie", "map": "job3_arch01", "x": 29, "y": 34, "commands": ["@set $@archbs 0"], "expectWarp": true },
+        // the trial: the start area (a 6x6 touch around the arrival cell) gives Valkyrie scroll A on arrival and hides
+        // itself; a checkpoint takes it and, without the mercenary, sends the character out; the next one without a
+        // scroll the same (archbishop.txt:992-1046)
+        { "npc": "#arch_1_01", "map": "job3_arch02", "x": 112, "y": 73, "touch": true, "expectWarp": true },
+        { "npc": "#arch_1_boss", "map": "job3_arch02", "x": 203, "y": 286, "touch": true, "expectWarp": true },
+        // the Minister and the Nun past 4 (archbishop.txt:148-152, :722-726)
+        { "npc": "Praying Minister", "map": "prt_church", "x": 103, "y": 88 },
+        { "npc": "Praying Nun", "map": "hu_in01", "x": 205, "y": 204 }
+      ]
+    },
+    {
+      // not a Priest (archbishop.txt:31-57), a Priest below job 50 (:153-171), the Valkyrie for a non-Priest and with a
+      // skill point left (:775-787), an Arch Bishop at the Minister (:32-38)
+      // (the Valkyrie hid herself when the "arch-bishop" walk went in, archbishop.txt:940: @shownpc shows her again)
+      "name": "arch-bishop-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/archbishop.txt:30-172", "upstream/rathena/npc/re/jobs/3-1/archbishop.txt:766-790"],
+      "start": ["@job 15", "@jlvl 49", "@allskill", "@str 99", "@shownpc Valkyrie#arch"],
+      "steps": [
+        { "npc": "Praying Minister", "map": "prt_church", "x": 103, "y": 88 },
+        { "npc": "Valkyrie", "map": "job3_arch01", "x": 29, "y": 34, "expectWarp": true },
+        { "commands": ["@job 8"] },
+        { "npc": "Praying Minister", "map": "prt_church", "x": 103, "y": 88 },
+        { "commands": ["@jlvl 49"] },
+        { "npc": "Valkyrie", "map": "job3_arch01", "x": 29, "y": 34 },
+        { "commands": ["@job 4057"] },
+        { "npc": "Praying Minister", "map": "prt_church", "x": 103, "y": 88 }
+      ]
+    },
+    {
+      // the trial in job3_arch02 (archbishop.txt:943-1314, :1342-1650): the Valkyrie at 7 sends the character in, the
+      // start area gives Valkyrie scroll A; used, it summons the mercenary 2037 the checkpoints of part 1 want. The
+      // invaders and Valkyrie's Nightmare die by @killmonster (their OnMyMobDead labels run, as in mob_dead without a
+      // killer); with the mercenary's contract cancelled the Valkyrie at 113,327 gives scroll B (mercenary 2038) for
+      // part 2; the Valkyrie at 244,46 the Broken Horn Pipes; part 3's touches spawn its monsters, and #arch_end (a
+      // 7x7 touch) makes the Arch Bishop. The Valkyrie of the heavens then sends the new Arch Bishop out.
+      "name": "arch-bishop-trial",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/archbishop.txt:943-1314", "upstream/rathena/npc/re/jobs/3-1/archbishop.txt:1342-1650"],
+      "start": ["@job 8", "@jlvl 49", "@allskill", "@str 99", "@hide", "@set job_arch 7", "@setquest 2191"],
+      "steps": [
+        // the Valkyrie hides herself when she sends someone in (hideonnpc, archbishop.txt:940): @shownpc (npc_enable)
+        // shows her again for a walk that comes after the "arch-bishop" one
+        { "npc": "Valkyrie", "map": "job3_arch01", "x": 29, "y": 34, "commands": ["@set $@archbs 0", "@shownpc Valkyrie#arch"], "expectWarp": true },
+        // part 1: scroll A from the start area, used: mercenary 2037; the checkpoints only announce then
+        { "commands": ["!use 12381"] },
+        { "npc": "#arch_1_01", "map": "job3_arch02", "x": 112, "y": 73, "touch": true },
+        { "npc": "#arch_1_10", "map": "job3_arch02", "x": 255, "y": 268, "touch": true },
+        { "npc": "#arch_1_boss", "map": "job3_arch02", "x": 203, "y": 286, "touch": true },
+        // Valkyrie's Nightmare (#arch_val01) dies: the red cells open, the Valkyrie at 113,327 shows
+        { "commands": ["@killmonster"] },
+        // with a mercenary she says only one line; without: scroll B, part 2 starts (archbishop.txt:1112-1145)
+        { "npc": "Valkyrie", "map": "job3_arch02", "x": 113, "y": 327 },
+        { "commands": ["!merdelete"] },
+        { "npc": "Valkyrie", "map": "job3_arch02", "x": 113, "y": 327 },
+        { "commands": ["!use 12382"] },
+        { "npc": "#arch_2_01", "map": "job3_arch02", "x": 132, "y": 323, "touch": true },
+        { "npc": "#arch_2_02", "map": "job3_arch02", "x": 167, "y": 313, "touch": true },
+        { "npc": "#arch_2_boss", "map": "job3_arch02", "x": 206, "y": 113, "touch": true },
+        { "commands": ["@killmonster"] },
+        // the Valkyrie at 244,46: the pipes and the Will of the Exhausted Angel, part 3 starts (archbishop.txt:1147-1182)
+        { "npc": "Valkyrie", "map": "job3_arch02", "x": 244, "y": 46 },
+        { "npc": "#arch_3_02", "map": "job3_arch02", "x": 307, "y": 200, "touch": true },
+        { "npc": "#arch_3_03", "map": "job3_arch02", "x": 296, "y": 216, "touch": true },
+        { "npc": "#arch_3_01", "map": "job3_arch02", "x": 284, "y": 159, "touch": true },
+        { "npc": "#arch_end_eff", "map": "job3_arch02", "x": 290, "y": 221, "touch": true },
+        // the end: the job change (archbishop.txt:1184-1314), then the Valkyrie of the heavens (:1323-1334)
+        { "npc": "#arch_end", "map": "job3_arch02", "x": 279, "y": 234, "touch": true },
+        { "npc": "Valkyrie of the heavens", "map": "job3_arch02", "x": 273, "y": 235, "expectWarp": true }
+      ]
+    },
+    // ---- Ranger (upstream/rathena/npc/re/jobs/3-1/ranger.txt) ----
+    // job_ranger01 0..8: the Survival Instructor (tur_dun01) 0->3 (an empty inventory, Weight < 1), the Test
+    // Instructor 3->6 (a hunting quest and a Dragon Fly Wing) into job3_rang01, the three tests in job3_rang02 (a
+    // waiting room; the second and third need the GM Worker, which the walker cannot reach), the Ranger Master 6->8.
+    {
+      "name": "ranger",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/ranger.txt:27-1766"],
+      // the Survival Instructor wants an empty-handed character (Weight < 1): the crawler's knife and shirt go first
+      "start": ["@job 11", "@jlvl 49", "@allskill", "@str 99", "@hide", "@delitem 1201 1", "@delitem 2301 1"],
+      "steps": [
+        // before the quest (ranger.txt:319-331, :1632-1644)
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169 },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "expectWarp": true },
+        // job 0: "I just came to look around.", "I'll think about it more.", then -> 1, quest 8254, alberta (ranger.txt:30-126)
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [2] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [1, 1] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [1, 2], "expectWarp": true },
+        // job 1 with and without items (ranger.txt:127-165)
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "commands": ["@item 909 1"] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "commands": ["@itemreset"] },
+        // job 2: carrying something; "I'll think about it more", "Wait a second", then -> 3 and the test bow (ranger.txt:166-220)
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "commands": ["@item 909 1"] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [1], "commands": ["@itemreset"] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [2, 1] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [2, 2] },
+        // job 3: "I just wanted to talk.", "Wait a minute", "I will start" (ranger.txt:221-259)
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [2] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [1, 1] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [1, 2] },
+        // the Test Instructor at 3: the building, too heavy (back to the entrance), then -> 4, quest 8257 (ranger.txt:332-394)
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [1] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [2] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [2], "commands": ["@itemreset"] },
+        // job 4: no hunt; hunt done without, then with a Dragon Fly Wing -> 5 (ranger.txt:395-432)
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169 },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "quests": [{ "id": 8257, "state": 1, "hunted": true }] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "commands": ["@item 7064 1"] },
+        // job 5: both answers, "Please wait a little", then the field -> 6, quest 8259, job3_rang01 (ranger.txt:433-507, :609-681)
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [1, 1] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [2, 1] },
+        // (the field takes a character carrying at most 50 weight: the walk keeps only the test bow)
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [1, 2], "commands": ["@itemreset", "@item 1703 1"], "expectWarp": true },
+        // the Survival Instructor between 4 and 6 (ranger.txt:260-265)
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36 },
+        // the waiting room NPC: "Cancel", the explanation of every test, "I give up..." then "No" (ranger.txt:684-792)
+        { "npc": "Test Waiting Room", "map": "job3_rang01", "x": 30, "y": 44, "answers": [2] },
+        { "npc": "Test Waiting Room", "map": "job3_rang01", "x": 30, "y": 44, "answers": [1, 1, 2, 3, 4] },
+        { "npc": "Test Waiting Room", "map": "job3_rang01", "x": 30, "y": 44, "answers": [3, 1] },
+        // the Test Instructor at 6: "Wait a minute", give up then "No", then the field again with the test items (ranger.txt:508-573, :621-646)
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [1] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [3, 1] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [2], "commands": ["@item 12380 1", "@item 12258 1", "@item 6156 1"], "expectWarp": true },
+        // the second and third tests (Staff Rust, the supervisors, ranger.txt:1178-1524) are switched on by the GM Worker
+        // at job3_rang01 58,1 (:1768-1813): the walk "ranger-tests" below brings it near with @npcmove
+        // the Ranger Master at 6: -> 7, quest 8262, "Wait a minute" (ranger.txt:1645-1673)
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [1] },
+        // job 7 at both instructors: "Don't go", "Go" (ranger.txt:266-285, :574-593)
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [1] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [2], "expectWarp": true },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [1] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [2], "expectWarp": true },
+        // the Master: a skill point left, "No", without the test bow, then the job change -> 8 (ranger.txt:1674-1744)
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [2], "commands": ["@skpoint 1"] },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [2, 1], "commands": ["@skpoint -1"] },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [2, 2], "commands": ["@itemreset"] },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [2, 2], "commands": ["@item 1703 1"] },
+        // a Ranger: the instructors and the Master (ranger.txt:296-313, :603-608, :1746-1765)
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36 },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169 },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [1] },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [2], "expectWarp": true }
+      ]
+    },
+    {
+      // the second and third tests in job3_rang02 at job_ranger01 6. The GM Worker (job3_rang01 58,1, F_GM_NPC: GM level
+      // 99) stands on a cell nobody reaches; "move" brings it near with @npcmove. Its menu toggles the tests; the
+      // waiting room is left enabled and the first test is not started (its timers warp everyone out). The second
+      // test: Staff Rust shows 26 s after the timer starts and hands out the Approval Reports and Bombring Boxes; with
+      // the boxes gone the supervisor's touch takes the reports and sends the character to the third test. There the
+      // supervisor gives the Desert Wolf Babe scroll; used (mercenary 2034), she starts the Egg Bombs, one every 5 s for
+      // 10 s each; @killmonster every 5 s kills them (each death a point, their OnMyMobDead runs), and with more than 9
+      // points the timer sends the character back to job3_rang01 (ranger.txt:1178-1632, :1768-1813).
+      "name": "ranger-tests",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/ranger.txt:1063-1632", "upstream/rathena/npc/re/jobs/3-1/ranger.txt:1768-1813"],
+      "start": ["@job 11", "@jlvl 49", "@allskill", "@str 99", "@hide", "@set job_ranger01 6", "@setquest 8259"],
+      "steps": [
+        { "npc": "Worker", "map": "job3_rang01", "x": 58, "y": 1, "move": "Worker#job_ranger", "answers": [9] },
+        { "npc": "Worker", "map": "job3_rang01", "x": 58, "y": 1, "move": "Worker#job_ranger", "answers": [2] },
+        { "npc": "Worker", "map": "job3_rang01", "x": 58, "y": 1, "move": "Worker#job_ranger", "answers": [1] },
+        { "npc": "Worker", "map": "job3_rang01", "x": 58, "y": 1, "move": "Worker#job_ranger", "answers": [4] },
+        { "npc": "Worker", "map": "job3_rang01", "x": 58, "y": 1, "move": "Worker#job_ranger", "answers": [8] },
+        { "npc": "Worker", "map": "job3_rang01", "x": 58, "y": 1, "move": "Worker#job_ranger", "answers": [5] },
+        { "npc": "Worker", "map": "job3_rang01", "x": 58, "y": 1, "move": "Worker#job_ranger", "answers": [6] },
+        { "npc": "Worker", "map": "job3_rang01", "x": 58, "y": 1, "move": "Worker#job_ranger", "answers": [5] },
+        // the second test (ranger.txt:1063-1356)
+        { "commands": ["@warp job3_rang02 111 58"], "wait": 28 },
+        { "npc": "Staff Rust", "map": "job3_rang02", "x": 111, "y": 56 },
+        { "npc": "Staff Rust", "map": "job3_rang02", "x": 111, "y": 56 },
+        { "npc": "Summon Monster", "map": "job3_rang02", "x": 136, "y": 21, "touch": true },
+        { "npc": "Test Supervisor", "map": "job3_rang02", "x": 180, "y": 78, "touch": true, "commands": ["@delitem 12258 10"], "answers": [1], "expectWarp": true },
+        // the third test (ranger.txt:1357-1632)
+        { "npc": "Test Supervisor", "map": "job3_rang02", "x": 251, "y": 49 },
+        { "commands": ["!use 12380"] },
+        { "npc": "Test Supervisor", "map": "job3_rang02", "x": 251, "y": 49 },
+        { "wait": 16 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        { "commands": ["@killmonster"], "wait": 5 },
+        // the result at 121 s: more than 9 points, out to job3_rang01 89,38
+        { "wait": 8 },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [1] }
+      ]
+    },
+    {
+      // not a Hunter (ranger.txt:306-313), a Hunter below job 50 (:56-64), giving up with and without the test bow at
+      // the Test Instructor and the waiting room (:535-571, :702-735), the Master below job 50 and for a non-Hunter
+      // (:1646-1655, :1710-1723), a Sniper's change to Ranger_T (:111-118)
+      "name": "ranger-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/ranger.txt:27-314", "upstream/rathena/npc/re/jobs/3-1/ranger.txt:508-736", "upstream/rathena/npc/re/jobs/3-1/ranger.txt:1630-1766"],
+      "start": ["@job 12", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36 },
+        { "commands": ["@job 11"] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [1] },
+        { "commands": ["@set job_ranger01 6", "@jlvl 49", "@allskill", "@item 1703 2"] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [3, 2] },
+        { "npc": "Test Instructor", "map": "tur_dun01", "x": 91, "y": 169, "answers": [3, 2] },
+        { "commands": ["@set job_ranger01 6"] },
+        { "npc": "Test Waiting Room", "map": "job3_rang01", "x": 30, "y": 44, "answers": [3, 2] },
+        { "npc": "Test Waiting Room", "map": "job3_rang01", "x": 30, "y": 44, "answers": [3, 2] },
+        { "commands": ["@set job_ranger01 6", "@job 12"] },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "expectWarp": true },
+        { "commands": ["@jlvl 49", "@allskill", "@set job_ranger01 7"] },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [2, 2], "expectWarp": true },
+        { "commands": ["@job 4012", "@jlvl 69", "@allskill", "@set job_ranger01 0", "@itemreset"] },
+        { "npc": "Survival Instructor", "map": "tur_dun01", "x": 156, "y": 36, "answers": [1], "expectWarp": true },
+        { "commands": ["@set job_ranger01 7", "@item 1703 1"] },
+        { "npc": "Ranger Master", "map": "job3_rang01", "x": 90, "y": 43, "answers": [2, 2] }
+      ]
+    },
+    // ---- Guillotine Cross (upstream/rathena/npc/re/jobs/3-1/guillotine_cross.txt) ----
+    // job_3rd_gc 0..28: the Guild Member (que_job01) 0->3, Daora (job3_guil01) 3->4, Mayshell 4->5, Daora 5->6, the
+    // witnesses in ve_in and veins (quests 7112-7116, func_3rdgc) 6->7/8, the Girl in veins 8->9, Estillda's ghost
+    // touch 9->10, Daora 10->11, Estillda 11->12, the storage room in job3_guil02 12->13 (the Dandelion fight), Oresa
+    // Rava (ra_in01) 13->14, Mayshell 14->15, the Girl in ve_fild02 15->17 into the mansion (job3_guil03), Renzak
+    // 17->18/19, Mayshell 18/19->20 (the wine quests 7091-7095 pick the result quest), Bercasell's job change.
+    // Daora's "Give me 1 glass." at each step gives one of the wine quests.
+    {
+      "name": "guillotine-cross",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/guillotine_cross.txt:25-3849"],
+      "start": ["@job 12", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // before the quest: Daora's drinks (Tropical Sograt, Vermilion, "No thanks!"), "......" below 3 (guillotine_cross.txt:244-310)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [3] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [4] },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108 },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303 },
+        { "npc": "Vigilante", "map": "veins", "x": 291, "y": 215 },
+        { "npc": "Peddler", "map": "veins", "x": 187, "y": 143 },
+        { "npc": "Old Man", "map": "veins", "x": 235, "y": 126 },
+        { "npc": "Girl", "map": "veins", "x": 223, "y": 180 },
+        { "npc": "Oresa Rava", "map": "ra_in01", "x": 175, "y": 196 },
+        { "npc": "Girl", "map": "ve_fild02", "x": 330, "y": 384 },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [2] },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [1] },
+        // the gates: below 4 (guillotine_cross.txt:3807-3849)
+        { "npc": "#gate_to_guil05", "map": "job3_guil01", "x": 80, "y": 77, "touch": true },
+        { "npc": "#gate_to_guil07", "map": "job3_guil01", "x": 51, "y": 55, "touch": true },
+        { "npc": "#gate_to_guil09", "map": "job3_guil01", "x": 51, "y": 44, "touch": true },
+        // the Guild Member: "....." and "Give me time to think." -> 2; at 2 "I'm not ready.", then -> 3, quest 7101 (guillotine_cross.txt:26-157)
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96, "answers": [2, 1, 2] },
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96, "answers": [2] },
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96, "answers": [1] },
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96 },
+        // Daora at 3: "......" -> 4, quest 7102 (guillotine_cross.txt:284-305)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [4] },
+        // Daora at 4: the three entries (guillotine_cross.txt:311-339); the gates at 4
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [3] },
+        { "npc": "#gate_to_guil05", "map": "job3_guil01", "x": 80, "y": 77, "touch": true, "expectWarp": true },
+        { "npc": "#gate_to_guil07", "map": "job3_guil01", "x": 51, "y": 55, "touch": true },
+        // Mayshell at 4 -> 5, quest 7103 (guillotine_cross.txt:850-895), then at 5
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20, "answers": [2] },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        // Daora at 5: "....", milk, "barefaced robber", "Give me 1 glass." -> 6 (guillotine_cross.txt:391-415, :705-729)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [3, 1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [3, 2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        // Daora at 6: "Handle it by yourself.", then "Ask for help." -> quest 7091, then with it (guillotine_cross.txt:416-464)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        // with 7091: the Waitress ("Water, please.", "Your name is..?", the talk -> 7112, "Stop it."), then with 7112
+        // (guillotine_cross.txt:1122-1211)
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108, "answers": [3] },
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108, "answers": [2] },
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108, "answers": [1, 1, 1, 1, 2] },
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108, "answers": [2] },
+        // the Young Merchant: "Give me a potion.", the talk -> 7113 (guillotine_cross.txt:1356-1430)
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303, "answers": [2] },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303, "answers": [1, 1, 2] },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303, "answers": [2] },
+        // the Peddler and the Old Man with 7091 (guillotine_cross.txt:1717-1720, :1818-1820)
+        { "npc": "Peddler", "map": "veins", "x": 187, "y": 143 },
+        { "npc": "Old Man", "map": "veins", "x": 235, "y": 126 },
+        // the Vigilante: "No thanks.", the talk -> 7114 and "They are unfamiliar" -> 7 (guillotine_cross.txt:1552-1633, :170-239)
+        { "npc": "Vigilante", "map": "veins", "x": 291, "y": 215, "answers": [2] },
+        { "npc": "Vigilante", "map": "veins", "x": 291, "y": 215, "answers": [1, 1, 1] },
+        { "npc": "Vigilante", "map": "veins", "x": 291, "y": 215, "answers": [2] },
+        // Daora at 7: "Stop the stage.", then "The residence is unclear" "Madelle witnessed 2..." -> 8 (guillotine_cross.txt:465-478)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 1, 2, 1] },
+        // the Old Man at 8 (guillotine_cross.txt:1902-1911); Daora at 8: "It's a secret.", "That's impossible.", -> 7092 (:479-548)
+        { "npc": "Old Man", "map": "veins", "x": 235, "y": 126 },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 1, 2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 1, 1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        // the Girl at 8: "No...", "You are joking.", wrong answers, then a girl, light yellowish, young -> 9, quest 7104 (guillotine_cross.txt:1921-2075)
+        { "npc": "Girl", "map": "veins", "x": 223, "y": 180, "answers": [2] },
+        { "npc": "Girl", "map": "veins", "x": 223, "y": 180, "answers": [1, 1] },
+        { "npc": "Girl", "map": "veins", "x": 223, "y": 180, "answers": [1, 2, 1, 1, 1] },
+        { "npc": "Girl", "map": "veins", "x": 223, "y": 180, "answers": [1, 2, 2, 3, 2, 1] },
+        { "npc": "Girl", "map": "veins", "x": 223, "y": 180 },
+        // Daora at 9: "It's okay.", "Where is the blind alley?" -> 7093 (guillotine_cross.txt:549-589)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        // the ghost spot before the wait (guillotine_cross.txt:2094-2098), after it: the surprise attack -> 10, quest 7106 (:2099-2183)
+        { "npc": "#ghostestilla_3rdgc", "map": "veins", "x": 337, "y": 284, "touch": true },
+        { "npc": "#ghostestilla_3rdgc", "map": "veins", "x": 337, "y": 284, "touch": true, "answers": [1, 2, 1, 1],
+          "quests": [{ "id": 7104, "state": 1, "expired": true }] },
+        // Daora at 10 -> 11 (guillotine_cross.txt:340-372), at 11
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [1, 1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95 },
+        { "npc": "#gate_to_guil09", "map": "job3_guil01", "x": 51, "y": 44, "touch": true, "expectWarp": true },
+        // Estillda at 11: "Intimidate her.", then the talk -> 12, quest 7107 (guillotine_cross.txt:2213-2321), at 12
+        { "npc": "Estillda", "map": "job3_guil01", "x": 79, "y": 15, "answers": [2] },
+        { "npc": "Estillda", "map": "job3_guil01", "x": 79, "y": 15, "answers": [1, 1, 2, 2, 1, 1] },
+        { "npc": "Estillda", "map": "job3_guil01", "x": 79, "y": 15 },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95 },
+        // the storage room: before the wait, "Observe the situation.", then inside (guillotine_cross.txt:2332-2369)
+        { "npc": "#3rdgc_battleroom01", "map": "veins", "x": 206, "y": 56, "touch": true },
+        { "npc": "#3rdgc_battleroom01", "map": "veins", "x": 206, "y": 56, "touch": true, "answers": [2],
+          "quests": [{ "id": 7107, "state": 1, "expired": true }] },
+        { "npc": "#3rdgc_battleroom01", "map": "veins", "x": 206, "y": 56, "touch": true, "answers": [1], "expectWarp": true },
+        // the man in black (a 4x4 touch) turns into the Dandelion monster; its death shows the Dandelion NPC (guillotine_cross.txt:2416-2489)
+        // the script's warp lands on the room's entrance touch (34,44), which shows him and hides itself once the door's
+        // dialog is closed (the touch waits in the event queue behind it, npc_event_sub)
+        { "npc": "A man with black clothes", "map": "job3_guil02", "x": 51, "y": 43, "touch": true, "answers": [1, 1] },
+        { "commands": ["@killmonster"] },
+        // (the Dandelion NPC shows a second after the fight; the walk talks to Daora in the meantime)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95 },
+        // Dandelion at 12 -> 13 and the mansion key, quest 7108 (guillotine_cross.txt:2491-2516)
+        { "npc": "Dandelion", "map": "job3_guil02", "x": 49, "y": 43 },
+        // Daora at 13: "It progress satisfactorily.", "Show the key." -> 7094 (guillotine_cross.txt:590-656)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        // Oresa Rava at 13 -> 14 (guillotine_cross.txt:2583-2665); Girke
+        { "npc": "Oresa Rava", "map": "ra_in01", "x": 175, "y": 196, "answers": [1, 1, 1, 1] },
+        { "npc": "Oresa Rava", "map": "ra_in01", "x": 175, "y": 196 },
+        { "npc": "Girke", "map": "rachel", "x": 115, "y": 77 },
+        // Daora at 14; Mayshell at 14 with the key -> 15, quest 7109 (guillotine_cross.txt:916-961)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95 },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20, "answers": [1] },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        // Daora at 15: "I'm going to go.", "Do you know a mansion...?" -> 7095 (guillotine_cross.txt:657-700)
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2, 2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        // the Girl in ve_fild02 at 15: "I'll be ready." -> 16; "I got it." -> 17, quest 7110, the mansion (guillotine_cross.txt:2668-2745)
+        { "npc": "Girl", "map": "ve_fild02", "x": 330, "y": 384, "answers": [2] },
+        { "npc": "Girl", "map": "ve_fild02", "x": 330, "y": 384, "answers": [1], "expectWarp": true },
+        // Renzak is shown when the priest dies (guillotine_cross.txt:3504-3555); the walk sets what he would set (:3557-3579)
+        { "commands": ["@set job_3rd_gc 18", "@erasequest 7110", "@setquest 7111"] },
+        { "npc": "#gate_to_guil07", "map": "job3_guil01", "x": 51, "y": 55, "touch": true, "expectWarp": true },
+        // Mayshell at 18 with all five wine quests: quest 7097 -> 20 (guillotine_cross.txt:962-1081), then at 20
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        { "npc": "#gate_to_guil09", "map": "job3_guil01", "x": 51, "y": 44, "touch": true, "expectWarp": true },
+        // Bercasell at 20 with a skill point left (guillotine_cross.txt:3711-3733)
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [2], "commands": ["@skpoint 1"] },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [1] },
+        // "Nothing.", "What is...?" twice, "I need to rethink it.", then the change -> 26 (guillotine_cross.txt:3600-3710)
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [3], "commands": ["@skpoint -1"] },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [1, 1] },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [1, 2, 2] },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [2, 2] },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [2, 1] },
+        // a Guillotine Cross: Bercasell, Daora's three drinks, Mayshell, the Guild Member (guillotine_cross.txt:3758-3768, :741-798, :1093-1109, :163-166)
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53 },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [3] },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96 }
+      ]
+    },
+    {
+      // job_3rd_gc 6 without Daora's help (no quest 7091): every witness and func_3rdgc without it; Mayshell at 19 with
+      // two wine quests; an Assassin Cross at Bercasell; the poor and the not-Assassin branches
+      // (guillotine_cross.txt:118-128, :731-740, :799-841, :1212-1337, :1431-1536, :1634-1701, :1716-1804, :1817-1901, :962-1081)
+      "name": "guillotine-cross-witnesses",
+      "sources": ["upstream/rathena/npc/re/jobs/3-1/guillotine_cross.txt:25-1917", "upstream/rathena/npc/re/jobs/3-1/guillotine_cross.txt:3594-3803"],
+      "start": ["@job 12", "@jlvl 49", "@allskill", "@str 99", "@hide", "@set job_3rd_gc 6"],
+      "steps": [
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108, "answers": [1] },
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108, "answers": [2, 2] },
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108, "answers": [2, 1, 1, 1, 1, 2] },
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108, "answers": [2] },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303, "answers": [1] },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303, "answers": [2, 2] },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303, "answers": [2, 1, 1] },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303, "answers": [2, 1, 2, 1, 2] },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303, "answers": [2] },
+        { "npc": "Vigilante", "map": "veins", "x": 291, "y": 215, "answers": [2] },
+        { "npc": "Vigilante", "map": "veins", "x": 291, "y": 215, "answers": [1, 2] },
+        { "npc": "Vigilante", "map": "veins", "x": 291, "y": 215, "answers": [2] },
+        { "npc": "Peddler", "map": "veins", "x": 187, "y": 143, "answers": [1] },
+        { "npc": "Peddler", "map": "veins", "x": 187, "y": 143, "answers": [2, 1, 2] },
+        { "npc": "Peddler", "map": "veins", "x": 187, "y": 143, "answers": [2] },
+        { "npc": "Old Man", "map": "veins", "x": 235, "y": 126, "answers": [1] },
+        { "npc": "Old Man", "map": "veins", "x": 235, "y": 126, "answers": [2, 1, 1, 2, 1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [3] },
+        // job_3rd_gc 7 at other NPCs (the else branches)
+        { "npc": "Waitress", "map": "ve_in", "x": 228, "y": 108 },
+        { "npc": "Young Merchant", "map": "ve_in", "x": 246, "y": 303 },
+        { "npc": "Vigilante", "map": "veins", "x": 291, "y": 215 },
+        { "npc": "Peddler", "map": "veins", "x": 187, "y": 143 },
+        { "npc": "Old Man", "map": "veins", "x": 235, "y": 126 },
+        // Mayshell at 19 with two wine quests (7096) and with one (7098, via 18)
+        { "commands": ["@set job_3rd_gc 19", "@setquest 7091", "@setquest 7092", "@setquest 7111"] },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        { "commands": ["@set job_3rd_gc 19", "@setquest 7091", "@setquest 7111"] },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        { "commands": ["@set job_3rd_gc 18", "@setquest 7091", "@setquest 7092", "@setquest 7093", "@setquest 7111"] },
+        { "npc": "Mayshell", "map": "job3_guil01", "x": 16, "y": 20 },
+        // an Assassin Cross at 20 (quest 7096 from Mayshell above) changes to Guillotine Cross_T -> 25
+        { "commands": ["@job 4013", "@jlvl 69", "@allskill", "@set job_3rd_gc 20"] },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53, "answers": [2, 1] },
+        // not an Assassin: Daora, Bercasell, the Guild Member; poor: the Sograt (guillotine_cross.txt:799-841, :3769-3772, :118-122)
+        { "commands": ["@job 7", "@zeny -100000000"] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [3] },
+        { "npc": "Bercasell", "map": "job3_guil01", "x": 148, "y": 53 },
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96 },
+        { "commands": ["@job 12", "@set job_3rd_gc 0"] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [1] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [2] },
+        { "commands": ["@set job_3rd_gc 5"] },
+        { "npc": "Daora", "map": "job3_guil01", "x": 82, "y": 95, "answers": [3, 1] },
+        // an Assassin below base 99 (job_3rd_gc 1), then at 1 again at 99 (guillotine_cross.txt:106-128)
+        { "commands": ["@set job_3rd_gc 0", "@blvl -1"] },
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96 },
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96 },
+        { "commands": ["@blvl 1"] },
+        { "npc": "Guild Member", "map": "que_job01", "x": 75, "y": 96, "answers": [1, 1, 1] }
+      ]
+    },
+    // ---- Shadow Chaser (upstream/rathena/npc/re/jobs/3-2/shadow_chaser.txt) ----
+    // job_sha 0..32: the Girl (morocc) or the Scary Man (in_rogue) 0->1, the Scary Man 1->2, the four atelier
+    // managers in s_atelier, the flames (tur_dun03, ice_dun02, niflheim) with hunting quests, the four key boxes in
+    // job3_sha01, the Master Brush and Dumk's job change. The codes the managers, the Blue Flame and key boxes 1 and 3
+    // ask for are text inputs (always empty here), so the walk sets the step they would give with @set.
+    {
+      "name": "shadow-chaser",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/shadow_chaser.txt:20-2505"],
+      "start": ["@job 17", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // before the quest (shadow_chaser.txt:1766-1768, :1830-1834, :1131-1136, :1326-1329, :1378-1388, :624-633, :896-901)
+        { "npc": "Red Flame", "map": "ice_dun02", "x": 206, "y": 223 },
+        { "npc": "Red Flame", "map": "niflheim", "x": 230, "y": 276 },
+        { "npc": "Manager", "map": "s_atelier", "x": 25, "y": 75 },
+        { "npc": "Vicente", "map": "s_atelier", "x": 73, "y": 65 },
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66 },
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65 },
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129 },
+        { "npc": "Max", "map": "s_atelier", "x": 29, "y": 119, "answers": [1] },
+        { "npc": "Max", "map": "s_atelier", "x": 29, "y": 119, "answers": [2] },
+        { "npc": "Titika", "map": "s_atelier", "x": 136, "y": 70, "answers": [1] },
+        { "npc": "Titika", "map": "s_atelier", "x": 136, "y": 70, "answers": [2] },
+        { "npc": "RimiGX", "map": "s_atelier", "x": 124, "y": 128, "answers": [1] },
+        { "npc": "RimiGX", "map": "s_atelier", "x": 124, "y": 128, "answers": [2] },
+        { "npc": "Vito", "map": "s_atelier", "x": 26, "y": 68, "answers": [1] },
+        { "npc": "Vito", "map": "s_atelier", "x": 26, "y": 68, "answers": [2] },
+        { "npc": "????", "map": "job3_sha01", "x": 22, "y": 78, "answers": [2] },
+        { "npc": "????", "map": "job3_sha01", "x": 25, "y": 28, "expectWarp": true },
+        { "npc": "????", "map": "job3_sha01", "x": 73, "y": 80, "expectWarp": true },
+        { "npc": "????", "map": "job3_sha01", "x": 71, "y": 27 },
+        // the Girl: her 3x3 touch talk, then the click -> 1 (shadow_chaser.txt:20-77), then at 1
+        { "npc": "Girl", "map": "morocc", "x": 156, "y": 70 },
+        { "npc": "Girl", "map": "morocc", "x": 156, "y": 70, "answers": [1] },
+        { "npc": "Girl", "map": "morocc", "x": 156, "y": 70 },
+        // the guild members at 1: "Sorry, I am busy...", "Me?" (shadow_chaser.txt:79-177)
+        { "npc": "Guild Member", "map": "in_rogue", "x": 376, "y": 100, "answers": [2] },
+        { "npc": "Guild Member", "map": "in_rogue", "x": 376, "y": 100, "answers": [1] },
+        { "npc": "Guild Member", "map": "in_rogue", "x": 379, "y": 99, "answers": [1] },
+        // the Scary Man at 1 -> 2, quest 7160 (shadow_chaser.txt:197-231); at 2 both entries (:232-250)
+        { "npc": "Scary Man", "map": "in_rogue", "x": 379, "y": 101 },
+        { "npc": "Scary Man", "map": "in_rogue", "x": 379, "y": 101, "answers": [1] },
+        { "npc": "Scary Man", "map": "in_rogue", "x": 379, "y": 101, "answers": [2] },
+        { "npc": "Girl", "map": "morocc", "x": 156, "y": 70 },
+        { "npc": "Guild Member", "map": "in_rogue", "x": 376, "y": 100 },
+        // the Prontera manager at 2: "...", then the code (a text input, wrong) (shadow_chaser.txt:305-340)
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [2] },
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [1] },
+        // at 3: "No way!" -> 4; at 4: "Not at all.", "Hmm, I'll take it." and the code -> 5 (shadow_chaser.txt:341-411, :550-620)
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [1, 1], "commands": ["@set job_sha 3"] },
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [1] },
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [2, 1] },
+        // at 5: both entries (shadow_chaser.txt:412-431); the Scary Man between 3 and 30 (:251-255)
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [1, 1] },
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [2] },
+        { "npc": "Scary Man", "map": "in_rogue", "x": 379, "y": 101 },
+        // the Blue Flame at 5: the place is a text input, wrong (shadow_chaser.txt:1681-1693)
+        { "npc": "Blue Flame", "map": "tur_dun03", "x": 38, "y": 209 },
+        // at 6 (quest 7164) before and after the hunt -> 7, job3_sha01 (shadow_chaser.txt:1735-1750); at 7 (:1751-1760)
+        { "npc": "Blue Flame", "map": "tur_dun03", "x": 38, "y": 209, "commands": ["@set job_sha 6", "@setquest 7164"] },
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123 },
+        { "npc": "Blue Flame", "map": "tur_dun03", "x": 38, "y": 209, "answers": [1], "quests": [{ "id": 7164, "state": 1, "hunted": true }], "expectWarp": true },
+        { "npc": "Blue Flame", "map": "tur_dun03", "x": 38, "y": 209, "answers": [1], "expectWarp": true },
+        // key box 1 at 7: the code is a text input, wrong (shadow_chaser.txt:1937-1991)
+        { "npc": "????", "map": "job3_sha01", "x": 22, "y": 78, "answers": [1, 1, 1] },
+        // the box would give the Cheat Key, 8, quest 7165; the Prontera manager at 8 -> 9, quest 7166 (shadow_chaser.txt:441-481), at 9
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [1], "commands": ["@set job_sha 8", "@item 6266 1", "@setquest 7165"] },
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123, "answers": [1] },
+        // the Rachel manager at 9: the password, "I was sent by Graham." then "I have no clue." -> 10 (shadow_chaser.txt:635-721)
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65, "answers": [1] },
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65, "answers": [2, 1, 1, 2] },
+        // at 10: "No, I don't think so.", then "Yes!" and the place code: rand(3) picks 11..13 (shadow_chaser.txt:723-741, :852-892)
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65, "answers": [2, 1] },
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65, "answers": [1, 1, 1] },
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65 },
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123 },
+        // the ice cave flame between 11 and 13 -> +3, quest 7171 (shadow_chaser.txt:1769-1797); not yet hunted; hunted -> job3_sha01
+        { "npc": "Red Flame", "map": "ice_dun02", "x": 206, "y": 223 },
+        { "npc": "Red Flame", "map": "ice_dun02", "x": 206, "y": 223 },
+        { "npc": "Red Flame", "map": "ice_dun02", "x": 206, "y": 223, "quests": [{ "id": 7171, "state": 1, "hunted": true }], "expectWarp": true },
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65, "answers": [1] },
+        // key box 2 at 14 (rand gave 11, the word SEED, 24): "I can't get it.", a wrong number, then 24 -> 17, quest
+        // 7168 -> 7172 (shadow_chaser.txt:2000-2077)
+        { "npc": "????", "map": "job3_sha01", "x": 25, "y": 28, "answers": [1, 2] },
+        { "npc": "????", "map": "job3_sha01", "x": 25, "y": 28, "answers": [1, 1, 23] },
+        { "npc": "????", "map": "job3_sha01", "x": 25, "y": 28, "answers": [1, 1, 24], "expectWarp": true },
+        // the Rachel manager at 17 -> 18, quest 7173 (shadow_chaser.txt:779-820), at 18
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65, "answers": [1] },
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65 },
+        // the Juno manager at 18 and 19: the phrase is a text input, wrong (shadow_chaser.txt:896-954, :1104-1127)
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129, "answers": [1] },
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129 },
+        // at 20 -> 21, quest 7174 (shadow_chaser.txt:955-988), at 21
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129, "commands": ["@set job_sha 20"] },
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129 },
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65 },
+        // the niflheim flame at 21 -> 22, quest 7175 (shadow_chaser.txt:1836-1904); not hunted; hunted -> 23, job3_sha01
+        { "npc": "Red Flame", "map": "niflheim", "x": 230, "y": 276, "answers": [1] },
+        { "npc": "Red Flame", "map": "niflheim", "x": 230, "y": 276 },
+        { "npc": "Red Flame", "map": "niflheim", "x": 230, "y": 276, "quests": [{ "id": 7175, "state": 1, "hunted": true }], "expectWarp": true },
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129 },
+        // key box 3 at 23 and 24: the words are a text input, wrong (shadow_chaser.txt:2084-2208)
+        { "npc": "????", "map": "job3_sha01", "x": 73, "y": 80 },
+        { "npc": "????", "map": "job3_sha01", "x": 73, "y": 80 },
+        { "npc": "Red Flame", "map": "niflheim", "x": 230, "y": 276, "commands": ["@set job_sha 23"], "expectWarp": true },
+        // the box would give the Mirth Key, 25, quest 7176; the Juno manager at 25 without, then with the key -> 26 (shadow_chaser.txt:1011-1066)
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129, "answers": [1], "commands": ["@set job_sha 25", "@setquest 7176"] },
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129, "answers": [1], "commands": ["@item 6268 1"] },
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129 },
+        // the Lighthalzen manager at 26 -> 27, quest 7178 (shadow_chaser.txt:1137-1237), at 27
+        { "npc": "Manager", "map": "s_atelier", "x": 25, "y": 75, "answers": [1, 1, 1, 2] },
+        { "npc": "Manager", "map": "s_atelier", "x": 25, "y": 75 },
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129 },
+        // the Thanatos portal at 27 (shadow_chaser.txt:2493-2505); key box 4 with the three keys -> 28, the Master Brush (:2216-2273)
+        // (the portal closes its window with close2 and then warps; the walker does not follow a warp sent after a touch
+        // window, so the walk goes to the box directly)
+        { "npc": "????", "map": "job3_sha01", "x": 71, "y": 27, "answers": [1, 1], "commands": ["@item 6267 1"] },
+        { "npc": "????", "map": "job3_sha01", "x": 71, "y": 27 },
+        // the Lighthalzen manager at 28: "Drop the brush." -> 29 (shadow_chaser.txt:1253-1311), at 29
+        { "npc": "Manager", "map": "s_atelier", "x": 25, "y": 75, "answers": [3, 1] },
+        { "npc": "Manager", "map": "s_atelier", "x": 25, "y": 75 },
+        { "npc": "Vicente", "map": "s_atelier", "x": 73, "y": 65 },
+        // Dumk at 29 with a skill point left, then the brush -> 30 (shadow_chaser.txt:1390-1510)
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66, "commands": ["@skpoint 1"] },
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66, "answers": [1, 2, 1, 1, 1, 1], "commands": ["@skpoint -1"] },
+        { "npc": "Vicente", "map": "s_atelier", "x": 73, "y": 65 },
+        { "npc": "Manager", "map": "s_atelier", "x": 65, "y": 123 },
+        { "npc": "Manager", "map": "s_atelier", "x": 168, "y": 65 },
+        { "npc": "Manager", "map": "s_atelier", "x": 167, "y": 129 },
+        { "npc": "Manager", "map": "s_atelier", "x": 25, "y": 75 },
+        // Dumk at 30: "I'll come back later.", "What is a Shadow Chaser?", then the change -> 32 (shadow_chaser.txt:1522-1663)
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66, "answers": [3] },
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66, "answers": [1, 1] },
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66, "answers": [2, 1] },
+        // a Shadow Chaser: Dumk, the guild members, the brush shops (shadow_chaser.txt:1351-1364, :131-141, :163-172, :2277-2489)
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66 },
+        { "npc": "Guild Member", "map": "in_rogue", "x": 376, "y": 100 },
+        { "npc": "Guild Member", "map": "in_rogue", "x": 379, "y": 99 },
+        { "npc": "Vicente", "map": "s_atelier", "x": 73, "y": 65 },
+        { "npc": "Max", "map": "s_atelier", "x": 29, "y": 119, "answers": [3] },
+        { "npc": "Max", "map": "s_atelier", "x": 29, "y": 119, "answers": [1] },
+        { "npc": "Max", "map": "s_atelier", "x": 29, "y": 119, "answers": [2], "commands": ["@delitem 6122 1"] },
+        { "npc": "Max", "map": "s_atelier", "x": 29, "y": 119, "answers": [2], "commands": ["@item 7150 2", "@item 949 30"] },
+        { "npc": "Titika", "map": "s_atelier", "x": 136, "y": 70, "answers": [3] },
+        { "npc": "Titika", "map": "s_atelier", "x": 136, "y": 70, "answers": [1] },
+        { "npc": "Titika", "map": "s_atelier", "x": 136, "y": 70, "answers": [2], "commands": ["@delitem 6122 1"] },
+        { "npc": "Titika", "map": "s_atelier", "x": 136, "y": 70, "answers": [2], "commands": ["@item 7150 2", "@item 949 30"] },
+        { "npc": "RimiGX", "map": "s_atelier", "x": 124, "y": 128, "answers": [3] },
+        { "npc": "RimiGX", "map": "s_atelier", "x": 124, "y": 128, "answers": [1] },
+        { "npc": "RimiGX", "map": "s_atelier", "x": 124, "y": 128, "answers": [2], "commands": ["@delitem 6122 1"] },
+        { "npc": "RimiGX", "map": "s_atelier", "x": 124, "y": 128, "answers": [2], "commands": ["@item 7150 2", "@item 949 30"] },
+        { "npc": "Vito", "map": "s_atelier", "x": 26, "y": 68, "answers": [3] },
+        { "npc": "Vito", "map": "s_atelier", "x": 26, "y": 68, "answers": [1] },
+        { "npc": "Vito", "map": "s_atelier", "x": 26, "y": 68, "answers": [2], "commands": ["@delitem 6122 1"] },
+        { "npc": "Vito", "map": "s_atelier", "x": 26, "y": 68, "answers": [2], "commands": ["@item 7150 2", "@item 949 30"] }
+      ]
+    },
+    {
+      // not a Rogue (shadow_chaser.txt:66-68, :143-146, :174-176, :1666-1675), a Rogue below job 50 (:24-27, :1390-1413,
+      // :180-196), the Scary Man at 0 (:181-190) and at 31 (:256-260), key box 4 at 27 without the keys (:2266-2269),
+      // Vicente at 30 and 31, a Stalker's change to Shadow Chaser_T
+      "name": "shadow-chaser-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/shadow_chaser.txt:20-302", "upstream/rathena/npc/re/jobs/3-2/shadow_chaser.txt:1324-1676"],
+      "start": ["@job 12", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        { "npc": "Girl", "map": "morocc", "x": 156, "y": 70 },
+        { "npc": "Guild Member", "map": "in_rogue", "x": 376, "y": 100 },
+        { "npc": "Guild Member", "map": "in_rogue", "x": 379, "y": 99 },
+        { "npc": "Scary Man", "map": "in_rogue", "x": 379, "y": 101 },
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66 },
+        { "commands": ["@job 17"] },
+        { "npc": "Girl", "map": "morocc", "x": 156, "y": 70 },
+        { "npc": "Girl", "map": "morocc", "x": 156, "y": 70 },
+        { "npc": "Guild Member", "map": "in_rogue", "x": 376, "y": 100 },
+        { "npc": "Scary Man", "map": "in_rogue", "x": 379, "y": 101 },
+        { "commands": ["@set job_sha 29"] },
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66 },
+        { "commands": ["@jlvl 49", "@allskill", "@set job_sha 0"] },
+        { "npc": "Scary Man", "map": "in_rogue", "x": 379, "y": 101 },
+        { "commands": ["@set job_sha 31"] },
+        { "npc": "Scary Man", "map": "in_rogue", "x": 379, "y": 101 },
+        { "npc": "Vicente", "map": "s_atelier", "x": 73, "y": 65 },
+        { "commands": ["@set job_sha 30"] },
+        { "npc": "Vicente", "map": "s_atelier", "x": 73, "y": 65 },
+        { "commands": ["@set job_sha 27"] },
+        { "npc": "????", "map": "job3_sha01", "x": 71, "y": 27, "answers": [1] },
+        { "commands": ["@job 4018", "@jlvl 69", "@allskill", "@set job_sha 30"] },
+        { "npc": "Dumk", "map": "s_atelier", "x": 70, "y": 66, "answers": [2, 1] }
+      ]
+    },
+    // ---- Minstrel (upstream/rathena/npc/re/jobs/3-2/minstrel.txt) ----
+    // job_min 0..27, 100: the Bard in Alberta 0->1, three people in Prontera 1->4, the Bard 4->5, Karian on the
+    // airship 5->6 (hu_in01), Karian and the tone-deaf singer 6->10, the receipt in tha_scene01 10->11, Mr. Click in
+    // Juno 11->12, the girl in Lighthalzen (hunting quest 11145) 12->13, the ice cave touches 13->14 (ra_in01), the Old
+    // Woman 14->16, the kayak notice 16->17 (comodo), the Kayak Master and the meat roaster 17->20, the touches in
+    // moc_fild16, Aldebaran and Prontera 20->27, Karian's job change in prt_in -> 100. The Wanderer quest needs a
+    // Dancer (female only) and is skipped; its NPCs are only clicked as a not-eligible character below.
+    // The kayak notice has ten switch(rand(3)) callsites; with RO_SCRIPT_RAND=cycle each first gives 0 ("Throw the
+    // water out." is the third choice), the first one's second call gives 2 (the second choice).
+    {
+      "name": "minstrel",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/minstrel.txt:20-1926"],
+      "start": ["@job 19", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        // before the quest (minstrel.txt:249-350, :372-715, :839-961, :1243-1338, :1519-1586, :1833-1926)
+        { "npc": "Warmhearted woman", "map": "prontera", "x": 141, "y": 97 },
+        { "npc": "Glasses-wearing Man", "map": "prontera", "x": 140, "y": 331 },
+        { "npc": "Woman", "map": "prontera", "x": 146, "y": 218 },
+        { "npc": "Karian", "map": "hu_in01", "x": 267, "y": 5 },
+        { "npc": "Tone-deaf person", "map": "hu_in01", "x": 361, "y": 103 },
+        { "npc": "Mr. Click", "map": "yuno", "x": 143, "y": 170 },
+        { "npc": "Old Woman", "map": "ra_in01", "x": 358, "y": 130 },
+        { "npc": "Kayak Master", "map": "comodo", "x": 192, "y": 119 },
+        { "npc": "Woman Roasting Meat", "map": "comodo", "x": 159, "y": 316 },
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172 },
+        { "npc": "=Notice=", "map": "ve_fild07", "x": 131, "y": 132 },
+        // the Bard at 0: "No.", then "Ok." -> 1, quest 11135 (minstrel.txt:21-149), at 1
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133, "answers": [2] },
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133, "answers": [1] },
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133 },
+        // Prontera: the woman 1->2, the man 2->3, the woman by the fountain 3->4 (minstrel.txt:249-350)
+        { "npc": "Warmhearted woman", "map": "prontera", "x": 141, "y": 97 },
+        { "npc": "Warmhearted woman", "map": "prontera", "x": 141, "y": 97 },
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133 },
+        { "npc": "Glasses-wearing Man", "map": "prontera", "x": 140, "y": 331 },
+        { "npc": "Glasses-wearing Man", "map": "prontera", "x": 140, "y": 331 },
+        { "npc": "Woman", "map": "prontera", "x": 146, "y": 218 },
+        { "npc": "Woman", "map": "prontera", "x": 146, "y": 218 },
+        // the Bard at 4 -> 5 (minstrel.txt:170-195); Karian on the airship -> 6, hu_in01 (:352-370)
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133 },
+        { "npc": "Karian", "map": "airplane", "x": 222, "y": 67, "expectWarp": true },
+        // Karian at 6 -> 7, at 7 (minstrel.txt:374-404); the singer at 7: "You move to other side.", then -> 8 (:498-618)
+        { "npc": "Karian", "map": "hu_in01", "x": 267, "y": 5 },
+        { "npc": "Karian", "map": "hu_in01", "x": 267, "y": 5 },
+        { "npc": "Tone-deaf person", "map": "hu_in01", "x": 361, "y": 103, "answers": [1] },
+        { "npc": "Tone-deaf person", "map": "hu_in01", "x": 361, "y": 103, "answers": [2] },
+        // Karian at 8; the singer at 8 -> 9 (minstrel.txt:405-413, :619-680); both at 9; Karian -> 10; both at 10
+        { "npc": "Karian", "map": "hu_in01", "x": 267, "y": 5 },
+        { "npc": "Tone-deaf person", "map": "hu_in01", "x": 361, "y": 103 },
+        { "npc": "Tone-deaf person", "map": "hu_in01", "x": 361, "y": 103 },
+        { "npc": "Karian", "map": "hu_in01", "x": 267, "y": 5 },
+        { "npc": "Karian", "map": "hu_in01", "x": 267, "y": 5 },
+        { "npc": "Tone-deaf person", "map": "hu_in01", "x": 361, "y": 103 },
+        // the receipt in tha_scene01 at 10 -> 11 and the item 6271; again without the item (minstrel.txt:717-756)
+        { "npc": "#min_receipt", "map": "tha_scene01", "x": 140, "y": 200, "touch": true },
+        { "npc": "#min_receipt", "map": "tha_scene01", "x": 140, "y": 200, "touch": true, "commands": ["@delitem 6271 1"] },
+        // Mr. Click at 11 -> 12, the picture, quest 11145; at 12 (minstrel.txt:839-961)
+        { "npc": "Mr. Click", "map": "yuno", "x": 143, "y": 170 },
+        { "npc": "Mr. Click", "map": "yuno", "x": 143, "y": 170 },
+        // the Lighthalzen girl before and after the hunt -> 13; at 13 (minstrel.txt:963-1091)
+        { "npc": "Little girl", "map": "lighthalzen", "x": 155, "y": 119, "touch": true },
+        { "npc": "Little girl", "map": "lighthalzen", "x": 155, "y": 119, "touch": true, "quests": [{ "id": 11145, "state": 1, "hunted": true }] },
+        { "npc": "Little girl", "map": "lighthalzen", "x": 155, "y": 119, "touch": true },
+        // the ice cave touches (minstrel.txt:1093-1226) talk, close2 and warp; the walker does not follow a warp sent
+        // after a touch window, so the walk sets what the last one gives (14, quest 11146 -> 11147) and goes to the
+        // hotel touch in ra_in01 (-> 15) itself
+        { "commands": ["@set job_min 14", "@erasequest 11146", "@setquest 11147"] },
+        { "npc": "#jmRachelHotel", "map": "ra_in01", "x": 361, "y": 129, "touch": true },
+        // the Old Woman at 15 -> 16, quest 11148; at 16 (minstrel.txt:1253-1329)
+        { "npc": "Old Woman", "map": "ra_in01", "x": 358, "y": 130 },
+        { "npc": "Old Woman", "map": "ra_in01", "x": 358, "y": 130 },
+        // the kayak notice at 16: "I don't like this.", a wrong order, then the right one -> 17, comodo, whose touch
+        // -> 18 (minstrel.txt:1340-1517)
+        { "npc": "=Notice=", "map": "ve_fild07", "x": 131, "y": 132, "answers": [1] },
+        { "npc": "=Notice=", "map": "ve_fild07", "x": 131, "y": 132, "answers": [2, 1] },
+        { "npc": "=Notice=", "map": "ve_fild07", "x": 131, "y": 132, "answers": [2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3], "expectWarp": true },
+        // the Kayak Master at 18 -> 19; the meat roaster at 19 -> 20, at 20 (minstrel.txt:1519-1586)
+        { "npc": "Kayak Master", "map": "comodo", "x": 192, "y": 119 },
+        { "npc": "Woman Roasting Meat", "map": "comodo", "x": 159, "y": 316 },
+        { "npc": "Woman Roasting Meat", "map": "comodo", "x": 159, "y": 316 },
+        // moc_fild16 at 20: "Refuse." -> 21; Aldebaran at 21 -> 22, at 22 (minstrel.txt:1588-1727)
+        { "npc": "#jmTransfer news", "map": "moc_fild16", "x": 206, "y": 232, "touch": true, "answers": [1] },
+        { "npc": "#jmAldebaran Clock Tower", "map": "aldebaran", "x": 140, "y": 130, "touch": true },
+        { "npc": "#jmAldebaran Clock Tower", "map": "aldebaran", "x": 140, "y": 130, "touch": true },
+        // Prontera's south gate at 22 -> 23 (minstrel.txt:1729-1745); the three steps after it and the last gate
+        // (:1747-1831) close2 and warp, which the walker does not follow after a touch window: with a skill point left
+        // the last gate only talks, then the walk sets 27
+        { "npc": "#jmprt1", "map": "prontera", "x": 155, "y": 40, "touch": true },
+        { "npc": "#prtjm4", "map": "prontera", "x": 155, "y": 48, "touch": true, "commands": ["@set job_min 26", "@skpoint 1"] },
+        { "commands": ["@skpoint -1", "@set job_min 27"] },
+        // Karian in prt_in at 27 with a skill point left, then the change -> 100 (minstrel.txt:1833-1890)
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172, "commands": ["@skpoint 1"] },
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172, "commands": ["@skpoint -1"] },
+        // a Minstrel: Karian "Talk.", "Leave."; the Bard "Refuse.", "Accept."; the singer (minstrel.txt:1891-1921, :196-233, :695-700)
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172, "answers": [1] },
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172, "answers": [2], "expectWarp": true },
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133, "answers": [2] },
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133, "answers": [1], "expectWarp": true },
+        { "npc": "Tone-deaf person", "map": "hu_in01", "x": 361, "y": 103 }
+      ]
+    },
+    {
+      // not a Bard, a Bard below job 50, a Bard at 27 who is not eligible at the last gate and at Karian, a Clown's
+      // change to Minstrel_T (minstrel.txt:21-149, :1783-1831, :1833-1890)
+      "name": "minstrel-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/minstrel.txt:20-247", "upstream/rathena/npc/re/jobs/3-2/minstrel.txt:1783-1926"],
+      "start": ["@job 7", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133 },
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172 },
+        { "commands": ["@set job_min 27"] },
+        { "npc": "#prtjm4", "map": "prontera", "x": 155, "y": 48, "touch": true },
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172 },
+        { "commands": ["@job 19", "@set job_min 0"] },
+        { "npc": "Bard", "map": "alberta", "x": 196, "y": 133 },
+        { "commands": ["@set job_min 27"] },
+        { "npc": "#prtjm4", "map": "prontera", "x": 155, "y": 48, "touch": true },
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172 },
+        { "commands": ["@job 4020", "@jlvl 69", "@allskill"] },
+        { "npc": "Karian", "map": "prt_in", "x": 94, "y": 172 }
+      ]
+    },
+    {
+      // the Wanderer quest as a Dancer: only a female character can be one (pc_mapid2jobid turns a male Dancer into a
+      // Bard), so the walk is played by the female crawler character ("female", npc_coverage.py). job_wan 0..10: Soy
+      // in xmas 0->1, the Performance Manager 1->2 (three loops of questions and a text answer), the Cheerless Maestro
+      // in comodo 2->3->4 (Dazzler without the skill: out to comodo 117,98; Lullaby and Lucky Luck without it; then
+      // with Lucky Luck), the lady in hu_in01 4->5->6 (each single-entry menu takes an answer too), Dancer Kim in hu_fild05 6->7, the hunt and the time limit at 7
+      // (expired: back to 6), the Maestro 8->9, the touch in xmas that brings the performers, Dancer Kim's job change
+      // 9->10 (wanderer.txt:21-1044).
+      "name": "wanderer",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/wanderer.txt:21-1044"],
+      "female": true,
+      "start": ["@job 20", "@jlvl 49", "@str 99", "@hide"],
+      "steps": [
+        // before the quest (wanderer.txt:22-45, :119-121, :302-311, :571-574, :855-868)
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143 },
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86 },
+        { "npc": "Vacant Looking Lady", "map": "hu_in01", "x": 305, "y": 251 },
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130 },
+        // Soy at 0: "End the conversation.", then "Where is the performance?" -> 1; Soy and Mimi at 1 (wanderer.txt:22-99)
+        { "npc": "Aspiring Wanderer, Soy", "map": "xmas", "x": 162, "y": 209, "answers": [1, 2] },
+        { "npc": "Aspiring Wanderer, Soy", "map": "xmas", "x": 162, "y": 209, "answers": [2, 1] },
+        { "npc": "Aspiring Wanderer, Soy", "map": "xmas", "x": 162, "y": 209 },
+        { "npc": "Aspiring Wanderer, Mimi", "map": "xmas", "x": 163, "y": 209 },
+        // the Performance Manager at 1: each loop's way out, the text answer, "I won't!", then "Ah, okay." -> 2,
+        // quest 2218 (wanderer.txt:122-284)
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143, "answers": [1] },
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143, "answers": [3, 2, 3] },
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143, "answers": [2, 2, 1, 1, 3] },
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143, "answers": [2, 1, 2, 3], "texts": ["Dancer Kim"] },
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143, "answers": [2, 1, 2, 2], "texts": ["Dancer Kim"] },
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143 },
+        { "npc": "Aspiring Wanderer, Soy", "map": "xmas", "x": 162, "y": 209 },
+        // the Maestro at 2: "Ignore it.", then the story -> 3 (wanderer.txt:312-371)
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86, "answers": [2] },
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86, "answers": [1, 1, 1, 1, 1] },
+        // at 3: Lullaby and Lucky Luck without the skills, Dazzler without it (rand: the walk's deterministic rand
+        // keeps it below 80) -> comodo 117,98, then Lucky Luck with the skill -> 4, quest 2219 (wanderer.txt:372-541)
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86, "answers": [2] },
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86, "answers": [3] },
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86, "answers": [1], "expectWarp": true },
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86, "answers": [3], "commands": ["@allskill"] },
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86 },
+        // the lady at 4 -> 5; at 5 "I feel sorry for you.", "there's no other way.", then -> 6, quest 2220 (wanderer.txt:575-746)
+        { "npc": "Vacant Looking Lady", "map": "hu_in01", "x": 305, "y": 251, "answers": [1, 1, 1, 1, 1, 1, 1] },
+        { "npc": "Vacant Looking Lady", "map": "hu_in01", "x": 305, "y": 251, "answers": [2] },
+        { "npc": "Vacant Looking Lady", "map": "hu_in01", "x": 305, "y": 251, "answers": [1, 1, 1] },
+        { "npc": "Vacant Looking Lady", "map": "hu_in01", "x": 305, "y": 251, "answers": [1, 1, 2, 1] },
+        { "npc": "Vacant Looking Lady", "map": "hu_in01", "x": 305, "y": 251 },
+        // Dancer Kim at 6: "No.", "Yes." -> 7, quest 2221; the field's shouts; not hunted; out of time -> 6; again ->
+        // 7; hunted -> 8, quest 2222; at 8 (wanderer.txt:759-879)
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130, "answers": [1] },
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130, "answers": [2] },
+        { "npc": "#fildshout04", "map": "hu_fild05", "x": 323, "y": 175, "touch": true },
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130 },
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130, "quests": [{ "id": 2221, "state": 1, "expired": true }] },
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130, "answers": [2] },
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130, "quests": [{ "id": 2221, "state": 1, "hunted": true }], "answers": [1, 1] },
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130 },
+        { "npc": "Vacant Looking Lady", "map": "hu_in01", "x": 305, "y": 251 },
+        // the Maestro at 8 -> 9, at 9 (wanderer.txt:547-569); the touch in xmas brings the performers; Dancer Kim with
+        // a skill point left, then the change -> 10 (wanderer.txt:881-1036)
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86 },
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86 },
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143 },
+        { "npc": "#wandergogo", "map": "xmas", "x": 148, "y": 131, "touch": true, "commands": ["@skpoint 1"] },
+        { "npc": "Dancer Kim", "map": "xmas", "x": 147, "y": 135 },
+        { "npc": "Dancer Kim", "map": "xmas", "x": 147, "y": 135, "commands": ["@skpoint -1"] },
+        // a Wanderer at Soy, Mimi and the Performance Manager (wanderer.txt:100-104, :291-299)
+        { "npc": "Aspiring Wanderer, Soy", "map": "xmas", "x": 162, "y": 209 },
+        { "npc": "Aspiring Wanderer, Mimi", "map": "xmas", "x": 163, "y": 209 },
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143 }
+      ]
+    },
+    {
+      // the Wanderer NPCs as a male character who is not a Dancer (upstream/rathena/npc/re/jobs/3-2/wanderer.txt)
+      "name": "wanderer-not-eligible",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/wanderer.txt:21-1044"],
+      "start": ["@job 19", "@jlvl 49", "@allskill", "@str 99", "@hide"],
+      "steps": [
+        { "npc": "Aspiring Wanderer, Soy", "map": "xmas", "x": 162, "y": 209 },
+        { "npc": "Performance Manager", "map": "xmas", "x": 132, "y": 143 },
+        { "npc": "Cheerless Maestro", "map": "comodo", "x": 140, "y": 86 },
+        { "npc": "Vacant Looking Lady", "map": "hu_in01", "x": 305, "y": 251 },
+        { "npc": "Dancer Kim", "map": "hu_fild05", "x": 342, "y": 130 },
+        { "npc": "Dancer Kim", "map": "xmas", "x": 147, "y": 135 },
+        { "npc": "Guitar Song", "map": "xmas", "x": 149, "y": 135 },
+        { "commands": ["@blvl -1"] },
+        { "npc": "Aspiring Wanderer, Soy", "map": "xmas", "x": 162, "y": 209 },
+        { "npc": "Dancer Kim", "map": "xmas", "x": 147, "y": 135 },
+        { "commands": ["@blvl 1"] }
+      ]
+    }
+  ]
+}

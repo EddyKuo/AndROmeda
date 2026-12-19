@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_malangdo.txt
+say	[Investment Cat Helper]\nYou have a heavy load. Maybe you're a peddler? No peddlers in this area.	[投資諮詢貓]\n你背的東西好多喔，該不會是行商吧？這裡禁止行商喔。
+say	[Investment Cat Helper]\nOhh!\nYou've come here to ask about investing?\nYou've come to the right place.	[投資諮詢貓]\n喔喔！\n你是來詢問投資的嗎？\n那你來對地方了。
+say	[Investment Cat Helper]\nI am here to invest in the Cat Paw Merchant Association.\nErr-- I mean I'm here to help honest people like you.\nHehehe~	[投資諮詢貓]\n我是來投資貓咪手商隊的。\n呃……我是說，我是來幫助像你這樣老實的人的。\n嘿嘿嘿～
+say	[Investment Cat Helper]\nI can't remember everything because I've been here talking to you humans.\nBut I want to know first... Hold on.	[投資諮詢貓]\n我一直在這裡跟你們人類說話，所以記不得每個人。\n不過我想先確認一下……等等。
+say	smell... smell...	嗅嗅……嗅嗅……
+say	[Investment Cat Helper]\nAh?!\nYou don't know much about the Cat Paw Merchant Association, do you?\nHmm, you do not really smell like a cat.	[投資諮詢貓]\n啊？！\n你對貓咪手商隊不太了解吧？\n嗯，你身上聞起來不太有貓的味道。
+say	[Investment Cat Helper]\nGood!!\nYou made the right decision to be here to invest in the Cat Paw Merchant Association~	[投資諮詢貓]\n很好！！\n來這裡投資貓咪手商隊，是你做出的正確決定～
+say	[Investment Cat Helper]\nFirst, you need to have ten pieces of Malangdo cans if you want to open an account.	[投資諮詢貓]\n首先，想開戶的話，你需要10個綿綿島的罐頭。
+menu	Open an account	開戶
+menu	Ask about benefits	詢問投資好處
+say	[Investment Cat Helper]\nHmm!\nI'd love to give you account for\nfree but as you know, this is for\nadvertising investers of the trader group, sorry.	[投資諮詢貓]\n嗯！\n我也很想免費幫你開戶，\n但你也知道，這是為了替商隊宣傳招攬投資人，抱歉啦。
+say	[Investment Cat Helper]\nGood!\nWrite down here~ and\nprint your palm there,\nah!~ what's your name?	[投資諮詢貓]\n很好！\n在這裡寫一下～然後在那邊按個掌印，\n啊！～你叫什麼名字？
+say	[Investment Cat Helper]\n{*} you are~	[投資諮詢貓]\n原來你是{*}啊～
+say	[Investment Cat Helper]\nName: {*}\nNumber of accounts: 10\nOK! Registered!	[投資諮詢貓]\n姓名：{*}\n戶頭數：10\n好！登記完成！
+say	[Investment Cat Helper]\nYou have an account now.\nWill get an investment of a certain nunber of cans next time.	[投資諮詢貓]\n你現在有戶頭了。\n下次再來投資一定數量的罐頭吧。
+say	[Investment Cat Helper]\nI wish to get lots of investments\nso you can have many services as well.\nAnd, I also hope that we, the Cat Paw Merchant Association, will make much money.	[投資諮詢貓]\n希望能拿到很多投資，\n這樣你也能享受更多服務。\n還有，也希望我們貓咪手商隊能賺大錢。
+say	[Investment Cat Helper]\nSee you next investment~	[投資諮詢貓]\n下次投資再見囉～
+say	[Investment Cat Helper]\nYou want to know the benefits of investing?\nActually, we are a small group of cats and we don't think like humans.	[投資諮詢貓]\n你想知道投資的好處？\n其實我們只是一小群貓，想法跟人類不太一樣。
+say	[Investment Cat Helper]\nThere are lots of benefits based on how much you've invested in our services.\nThese include more warps, extra storage locations and price reductions of goods and services.	[投資諮詢貓]\n依照你投資的多寡，可以享受很多好處。\n像是更多的傳送地點、額外的倉庫地點，還有商品與服務的折扣。
+say	[Investment Cat Helper]\nI promise that if our trade is growing you will benefit from it as well.	[投資諮詢貓]\n我保證，只要我們的生意越做越大，你也一定會跟著受惠。
+say	[Investment Cat Helper]\nAhh~ You're just going to leave?\nT_T~ Please open an account.	[投資諮詢貓]\n啊～你就這樣要走了？\nT_T～拜託開個戶嘛。
+say	[Investment Cat Helper]\nI can't remember everyone since I meet so many people...\nBut I want to check first... Hold on.\nExcuse me!	[投資諮詢貓]\n我見過的人太多了，記不得每一個……\n不過我想先確認一下……等等。\n不好意思！
+say	[Investment Cat Helper]\nThis is a familiar smell!!\nIf it's so...!!	[投資諮詢貓]\n這是熟悉的味道！！\n如果是這樣的話……！！
+say	[Investment Cat Helper]\nYou are here to invest!!\nGood!~~ Good to see you~	[投資諮詢貓]\n你是來投資的吧！！\n很好！～～很高興見到你～
+say	[Investment Cat Helper]\nFrom your smell~ you are below 10,000 accounts.\nUntil then, you can get an account by investing ten cans.	[投資諮詢貓]\n從你的味道聞起來～你的戶頭還不到10,000個。\n在那之前，每投資10個罐頭就能開1個戶頭。
+say	[Investment Cat Helper]\nSuch a stong smell!!\nThen it must be!!	[投資諮詢貓]\n好濃的味道！！\n那一定是！！
+say	[Investment Cat Helper]\nA VIP invester!!!!!!\nYou're here to invest? Welcome!	[投資諮詢貓]\n是VIP投資人！！！！！！\n你是來投資的嗎？歡迎！
+say	[Investment Cat Helper]\nA VIP invester with over 10,000 accounts\ncan get another account with 20 cans.\nA good investment!	[投資諮詢貓]\n戶頭超過10,000個的VIP投資人，\n每20個罐頭可以再開1個戶頭。\n真是好投資！
+say	[Investment Cat Helper]\nWhat will you do?	[投資諮詢貓]\n你要做什麼呢？
+menu	Check the number of accounts	確認戶頭數
+say	[Investment Cat Helper]\nOhh~ thank you for investing~\nYou can get a maximum of 10 accounts at one time.\nIsn't it lovely?\nHow many will you invest in? Enter 0 to cancel.	[投資諮詢貓]\n喔喔～謝謝你的投資～\n一次最多可以開10個戶頭。\n很棒吧？\n你要投資幾個呢？輸入0取消。
+say	[Investment Cat Helper]\nPlease invest next time~	[投資諮詢貓]\n下次請再來投資喔～
+say	[Investment Cat Helper]\nYou can get a maximum of 10 accounts~	[投資諮詢貓]\n一次最多只能開10個戶頭喔～
+say	[Investment Cat Helper]\nTotal {*} accounts, right?\nThe number of cans you need is {*} pieces.\nDo you want to go through with this?	[投資諮詢貓]\n總共{*}個戶頭對吧？\n需要的罐頭數量是{*}個。\n確定要投資嗎？
+say	[Investment Cat Helper]\nOh? Is that wrong? Weird.\nPlease check again~	[投資諮詢貓]\n咦？不對嗎？好奇怪。\n請再確認一次～
+say	[Investment Cat Helper]\nAhhh!\nYou don't have enough cans.\nI'm a busy cat, you know.	[投資諮詢貓]\n啊啊啊！\n你的罐頭不夠啦。\n我可是很忙的貓耶。
+say	[Investment Cat Helper]\n{*} accounts were invested in.\nThank you for your help~	[投資諮詢貓]\n已投資{*}個戶頭。\n謝謝你的幫忙～
+say	[Investment Cat Helper]\nOnce we get more investments of cans,\nour trader group will grow even more.\nAnd you can get services as well~\nA win-win strategy?	[投資諮詢貓]\n只要收到更多罐頭投資，\n我們商隊就會更加壯大，\n你也能享受到服務～\n這就是雙贏策略吧？
+say	[Investment Cat Helper]\nYou can have 20,000 accounts max\naccording to the trader policy...\n{*}'s accounts increase to 20,000.\nThank you so much for your investment~	[投資諮詢貓]\n根據商隊規定，戶頭最多只能有20,000個……\n{*}的戶頭已增加到20,000個。\n非常感謝你的投資～
+say	[Investment Cat Helper]\nNow, {*}, you can't invest further\nbut you can still donate some of your cans to the trader group.\nThank you so much~	[投資諮詢貓]\n{*}，你現在已經不能再投資了，\n不過還是可以把罐頭捐給商隊喔。\n非常感謝～
+say	[Investment Cat Helper]\n{*} accounts have been invested in.\nThank you for your help~	[投資諮詢貓]\n已投資{*}個戶頭。\n謝謝你的幫忙～
+say	[Investment Cat Helper]\nWith your big investment in cans,\nthis will help us meet our goals earlier.\nThank you again.	[投資諮詢貓]\n有了你的大筆罐頭投資，\n我們就能更早達成目標。\n再次感謝你。
+say	[Investment Cat Helper]\nYou want to check the number of accounts? Hmm, let's see~	[投資諮詢貓]\n你想確認戶頭數？嗯，我看看～
+say	[Investment Cat Helper]\nName: {*}\nNumber of accounts: {*}	[投資諮詢貓]\n姓名：{*}\n戶頭數：{*}
+say	[Investment Cat Helper]	[投資諮詢貓]
+say	Got it?	懂了嗎？
+say	You've made many investments. Thank you.	你已經投資很多了，謝謝你。
+say	[Investment Cat Helper]\n{*}, welcome~\n{*}~ I felt something upon your arrival.	[投資諮詢貓]\n{*}，歡迎～\n{*}～你一來我就感覺到了。
+say	[Investment Cat Helper]\nWant to donate?	[投資諮詢貓]\n要捐贈嗎？
+menu	Donate	捐贈
+say	[Investment Cat Helper]\nHehe~ then have fun in here~	[投資諮詢貓]\n嘿嘿～那就在這裡好好玩吧～
+say	[Investment Cat Helper]\nWow, thank you, {*}~!	[投資諮詢貓]\n哇，謝謝你，{*}～！
+say	[Investment Cat Helper]\n{*}~ with your help\nthe cans will be distributed to cats\nin the Midgard area with honor~	[投資諮詢貓]\n{*}～託你的福，\n這些罐頭會光榮地分送給米德加德各地的貓咪～
+say	[Investment Cat Helper]\nThe can donation can range from a minimum of 20 to a maximum of 10,000.	[投資諮詢貓]\n罐頭捐贈最少20個，最多10,000個。
+say	[Investment Cat Helper]\nHmm? You don't have enough cans.	[投資諮詢貓]\n嗯？你的罐頭不夠喔。
+say	[Investment Cat Helper]\nOhh! Thank you~	[投資諮詢貓]\n喔喔！謝謝你～
+say	[Investment Cat Helper]\nDear {*} ~\nI have only Increase AGI\nand Blessing to give you.\nThank you.	[投資諮詢貓]\n親愛的{*}～\n我能給你的只有加速術和天使之賜福。\n謝謝你。
+say	[Storekeeper]\nHey, looks like you might be looking to unload some of your stuff from your pack.\nWant to open storage? For free?	[守倉員]\n嘿，看你好像想把背包裡的東西卸下來。\n要開倉庫嗎？免費的喔？
+say	[Storekeeper]\nHahaha~ Just kidding, of course it isn't free.\nWhat do you take me for?	[守倉員]\n哈哈哈～開玩笑的，當然不是免費的。\n你把我當成什麼了？
+menu	Pay with Can ----- 1 unit	用罐頭支付 ----- 1個
+menu	Pay with Zeny ------- 1,500z	用Zeny支付 ------- 1,500z
+menu	Pay with Can ----- 2units	用罐頭支付 ----- 2個
+menu	Pay with Zeny ------- 3,000z	用Zeny支付 ------- 3,000z
+say	[Storekeeper]\nAh, hold on!!\nYou need to have ^FF0000Basic Skill level 6^000000 to use the storage service!!	[守倉員]\n啊，等一下！！\n要使用倉庫服務，必須有^FF0000基本技能等級6^000000！！
+say	[Storekeeper]\nYou don't have enough cans...	[守倉員]\n你的罐頭不夠……
+say	[Storekeeper]\nYou don't have enough zeny...	[守倉員]\n你的Zeny不夠……
+say	[Storekeeper]\nThank you.	[守倉員]\n謝謝。
+say	[Samuel]\nAh, you mean the ad... well, you mean our village chief?\nYou'd better not bother him, since he's always busy.	[夏穆耶]\n啊，你是說艦……呃，你是說我們村長嗎？\n最好別去打擾他，他總是很忙。
+say	[Samuel]\n^0000FFBut it'd be impossible to talk without bothering him anyway......^000000\nHe is simply always busy.	[夏穆耶]\n^0000FF不過不打擾他的話，根本不可能跟他說上話……^000000\n他就是一直都很忙。
+menu	Ad...?	艦……？
+menu	Village chief?	村長？
+say	[Samuel]\nAh, there was an admiral of this ship before settling in here~\nShining golden eyes like the sun!!!\nSilvery beard fluttering with a rough sea breeze!!!	[夏穆耶]\n啊，在這裡定居之前，他是這艘船的艦長～\n像太陽一樣閃耀的金色眼睛！！！\n在狂暴海風中飄揚的銀色鬍鬚！！！
+say	[Samuel]\nKha~ It was nice!!!!\nI was fascinated by that attraction and took the ship, Navi!\nThis thing is called the romance of a guy. Hoo hoo~	[夏穆耶]\n咳～真是帥呆了！！！！\n我就是被那股魅力吸引才上船的，水手啊！\n這就叫男人的浪漫。呵呵～
+say	[Samuel]\nWell... His cuticle seems to have gone bad a bit with his village chief duty, since he settled in Malangdo. But his eyes are still the same.	[夏穆耶]\n這個嘛……自從在綿綿島定居當上村長後，他的皮膚好像變差了一點。不過他的眼神還是一樣。
+say	[Samuel]\nUmm, since it is Malangdo, will it be the Malangdo chief...?!\nNo, though it will be funny...\nMalangdo village... umm... this... this is also not......\nWell, this stuff is not that important.	[夏穆耶]\n嗯，既然是綿綿島，那該叫綿綿島村長……？！\n不，雖然這樣很好笑……\n綿綿村……嗯……這……這也不對……\n算了，這不重要。
+say	[Samuel]\nAlthough there are many differences between admiral and village chief for sure, it feels like it won't be without Admiral Tomas anyhow.	[夏穆耶]\n雖然艦長和村長確實差很多，但總覺得少了湯瑪斯艦長就是不行。
+say	[Samuel]\nAll would think the same, not just me.\nHe's having a hard time thanks to this.	[夏穆耶]\n不只是我，大家都這麼想。\n也因為這樣，他現在過得很辛苦。
+say	[Tomas, Village Chief]\nUmmm... Who are you?\nDon't you think it's too early to come here?	[村長 湯瑪斯]\n嗯……你是誰？\n你不覺得來這裡還太早了嗎？
+say	[Tomas, Village Chief]\nSamuel!\nAre you coming to an end there?	[村長 湯瑪斯]\n夏穆耶！\n你那邊快結束了嗎？
+say	[Samuel]\nYes, Admiral!\nMoved all 3 thousand boxes, including the one I just received, to the storage. The next boxes are expected to be delivered in 5 hours!	[夏穆耶]\n是，艦長！\n包含剛收到的那箱，3千箱已經全部搬進倉庫了。下一批箱子預計5小時後送達！
+say	[Tomas, Village Chief]\nSamuel!\nHow many times should I tell you to call me Village Chief, not Admiral!	[村長 湯瑪斯]\n夏穆耶！\n要我說幾次，叫我村長，不要叫艦長！
+say	[Samuel]\nSorry! Village Chief!\nI will correct myself!	[夏穆耶]\n對不起！村長！\n我會改的！
+say	[Tomas, Village Chief]\nHmm, hmm!\nGet them sorted out and arrange them over there. Before the next boxes are here you must finish the work there!	[村長 湯瑪斯]\n嗯哼！\n把那些分類好，排到那邊去。下一批箱子到之前，那邊的工作一定要做完！
+say	[Tomas, Village Chief]\nSea cucumbers, sea squirts, sea anemones to the right! Seaweed and kelp downstairs, and send anchovies and drums to the gathering place. Let the rest stack assortatively in the corner!	[村長 湯瑪斯]\n海參、海鞘、海葵放右邊！海帶和昆布放樓下，鯷魚和黃魚送去集會所。剩下的分類堆在角落！
+say	[Samuel]\nYes! Village Chief!\nSeaweed, Sea cucumbers, sea squirts, sea anemones to the right! Seaweed and glasses downstairs! Send anchovies and drums to the gathering place! Let the rest stack assortatively in the corner!	[夏穆耶]\n是！村長！\n海帶、海參、海鞘、海葵放右邊！海帶和眼鏡放樓下！鯷魚和黃魚送去集會所！剩下的分類堆在角落！
+say	[Tomas, Village Chief]\nIt it not.\nSea cucumbers, sea squirts, sea anemones to the right. Seaweed and kelp downstairs. Anchovies and drums to the gathering place. Let the rest stack assortatively in the corner.	[村長 湯瑪斯]\n不對。\n海參、海鞘、海葵放右邊。海帶和昆布放樓下。鯷魚和黃魚送去集會所。剩下的分類堆在角落。
+say	[Samuel]\nYes!!	[夏穆耶]\n是！！
+say	[Tomas, Village Chief]\nHuuu...\nIt doesn't seem to end.\nThere are still piles of paperwork to do... I will be in trouble unless I finish them up before the next boxes arrive.	[村長 湯瑪斯]\n呼……\n好像永遠做不完。\n還有一堆文件要處理……下一批箱子到之前沒做完的話就麻煩了。
+say	[Tomas, Village Chief]\nSo, the amount of the next boxes is 1300....\nAnd the next, the 700 boxes downstairs to load up the ship...	[村長 湯瑪斯]\n所以，下一批箱子的數量是1300……\n然後還有樓下要裝上船的700箱……
+menu	Try to talk to him.	試著跟他說話。
+menu	Stop since he seems busy.	他好像很忙，還是算了。
+say	[Tomas, Village Chief]\nHmm, who are you?\nYou are not familiar. Sorry, but will you come again if it is not that urgent?	[村長 湯瑪斯]\n嗯，你是誰？\n沒見過你。不好意思，如果不是很急的事，可以改天再來嗎？
+menu	It's my first time to Malangdo.	我是第一次來綿綿島。
+menu	Another cat told me to come over here.	是別的貓叫我過來的。
+menu	I will come around again later.	我晚點再來。
+say	[Tomas, Village Chief]\n...So I told you your face was not familiar.	[村長 湯瑪斯]\n……難怪我說沒見過你。
+say	[Tomas, Village Chief]\nHmm... Sorry, but as I told you before, would you talk to the other cats if it's not that urgent, since I have plenty of work left undone and no time to talk with you.	[村長 湯瑪斯]\n嗯……不好意思，就像我剛才說的，如果不是很急的事，可以去找其他貓說嗎？我還有一大堆工作沒做完，沒空跟你聊。
+say	[Tomas, Village Chief]\n...Anyway all are always good to leave me with the work.\nPitiless ones...	[村長 湯瑪斯]\n……反正大家總是很擅長把工作丟給我。\n一群沒良心的……
+say	[Tomas, Village Chief]\nUmm... Having said that, would you talk to the other cats if it's not that urgent, since I got plenty of work to do left undone and no time to talk with you?	[村長 湯瑪斯]\n嗯……話是這麼說，如果不是很急的事，可以去找其他貓說嗎？我還有一大堆工作沒做完，沒空跟你聊。
+say	[Tomas, Village Chief]\nSorry for that.\nPlease come back to me again, though I don't know when I could be free.	[村長 湯瑪斯]\n真抱歉。\n雖然不知道我什麼時候才有空，請你之後再來找我吧。
+say	[Tomas, Village Chief]\nThese days I feel I'm pressed with work, although it's good to trust and rely on me as a village chief...	[村長 湯瑪斯]\n大家信任我、依賴我這個村長是很好啦，但最近總覺得被工作壓得喘不過氣……
+say	[Tomas, Village Chief]\nIt is too much, since they send all visitors to me.	[村長 湯瑪斯]\n連訪客都全部丟給我，實在太過分了。
+say	[Tomas, Village Chief]\nYou're just in time. Go to the ^0000FFregular meeting^000000 being held now.\nThe meeting place is ^0000FFat the end of the corridor^000000.	[村長 湯瑪斯]\n你來得正好。去參加現在正在舉行的^0000FF例行會議^000000吧。\n會議地點在^0000FF走廊盡頭^000000。
+say	[Tomas, Village Chief]\nSorry for that.\nPlease come back to me again though I don't know when I could be free.	[村長 湯瑪斯]\n真抱歉。\n雖然不知道我什麼時候才有空，請你之後再來找我吧。
+say	[Tomas, Village Chief]\nSo, the next 1000 boxes to move to the upper side...	[村長 湯瑪斯]\n所以，下一批要搬到上面的1000箱……
+say	[Tomas, Village Chief]\n400 boxes to give out as supplies....\nAnd also...	[村長 湯瑪斯]\n要當補給品發出去的400箱……\n還有……
+say	[Samuel]\nAdmiral!\nSea bass, sea jelly, sea sponge are well arranged on the right!\nSeaweed and kiwi downstairs! Anchovies and cod to the gathering place! Let the rest stack assortatively in the corner?	[夏穆耶]\n艦長！\n海鱸、海蜇、海綿都在右邊排好了！\n海帶和奇異果放樓下！鯷魚和鱈魚送去集會所！剩下的分類堆在角落對吧？
+say	[Tomas, Village Chief]\n....	[村長 湯瑪斯]\n……
+say	[Tomas, Village Chief]\n....\n.....	[村長 湯瑪斯]\n……\n……
+say	[Tomas, Village Chief]\n....\n.....\n......	[村長 湯瑪斯]\n……\n……\n……
+say	[Tomas, Village Chief]\nYou!!\nHow many times did I tell you! Mew~\nHuh?!	[村長 湯瑪斯]\n你這傢伙！！\n我到底要說幾次！喵～\n嗯？！
+say	[Tomas, Village Chief]\nSea cucumbers, sea squirts, sea anemones to the right. Seaweed and kelp downstairs. Anchovies and drums to the gathering place. Let the rest stack assortatively in the corner.	[村長 湯瑪斯]\n海參、海鞘、海葵放右邊。海帶和昆布放樓下。鯷魚和黃魚送去集會所。剩下的分類堆在角落。
+say	[Tomas, Village Chief]\nHuh?! If you really want to put Sea bass to the right that much, let yourself stand there all day long! Mew~	[村長 湯瑪斯]\n啊？！你那麼想把海鱸放右邊的話，你就自己整天站在那裡吧！喵～
+say	[Tomas, Village Chief]\nI'm busy enough without you. You're getting on my nerves! Mew~\nWhat about getting on the ship over there? Mew!	[村長 湯瑪斯]\n沒有你我就已經夠忙了。你真是讓我火大！喵～\n乾脆去搭那邊的船算了！喵！
+say	[Tomas, Village Chief]\nOoops!!!\n!!!!!!	[村長 湯瑪斯]\n糟了！！！\n！！！！！！
+say	[Tomas, Village Chief]\nHmm, hmm...\nWell... what are you still doing here?\nGo to the regular meeting being held now at the end of the corridor.\nAhem....	[村長 湯瑪斯]\n咳、咳……\n那個……你怎麼還在這裡？\n快去走廊盡頭參加正在舉行的例行會議吧。\n咳咳……
+say	[Tomas, Village Chief]\nHow is the meeting going on?\nIt's been a long time since I visited, since I'm busy... Tsk...	[村長 湯瑪斯]\n會議進行得怎麼樣？\n我太忙了，好久沒去了……嘖……
+say	[Tomas, Village Chief]\nHoh!\nThere have been such issues!	[村長 湯瑪斯]\n喔！\n原來發生過這種事！
+say	[Tomas, Village Chief]\nI felt uneasy since I couldn't take care of you, being so busy.\nYou already got used to Malangdo well enough by yourself.	[村長 湯瑪斯]\n我一直太忙沒能照顧你，心裡很過意不去。\n沒想到你已經自己適應綿綿島了。
+say	[Tomas, Village Chief]\nThen, as village chief and the admiral of the cat association, I'd like you to get along with me as well!	[村長 湯瑪斯]\n那麼，以村長兼貓咪手商隊艦長的身分，希望你今後也跟我好好相處！
+say	[Tomas, Village Chief]\nHa ha ha!\nHow are you doing?\nCome to me if anything difficult happens.	[村長 湯瑪斯]\n哈哈哈！\n最近過得好嗎？\n有什麼困難就來找我吧。
+say	[President of Meeting]\nPlease be silent, the regular meeting is getting started a moment later~	[集會主席]\n請安靜，例行會議馬上就要開始了～
+say	[President of Meeting]\nWow~ wow~ Now we're having an incredible sale... well, no, but a meeting.\nPlease be silent.	[集會主席]\n來～來～現在開始驚爆大拍賣……啊，不對，是開會。\n請安靜。
+say	[President of Meeting]\nToday's main agenda is as always ^ff99ccStar Candy^000000.\nThough I have traveled through numerous areas by now, it's my first time hearing ^0000FFsuch a difficult language to learn^000000.	[集會主席]\n今天的主要議題一如往常，是^ff99cc星星糖^000000。\n我到現在走過無數地方，還是第一次聽到^0000FF這麼難學的語言^000000。
+say	[President of Meeting]\nWhat she cannot communicate with at all is becoming a highly growing issue.	[集會主席]\n完全無法跟她溝通這件事，已經變成越來越嚴重的問題。
+say	[President of Meeting]\nPlease speak if there's any opinion on the next agenda.	[集會主席]\n對下一個議題有任何意見的，請發言。
+say	[President of Meeting]\nUmm... Yes. Then, please say first, ^6666ccScottfold^000000.	[集會主席]\n嗯……好。那就請^6666cc史高弗德^000000先說。
+say	[President of Meeting]\nUmm... Yes. Please speak first, ^6666ccScottfold^000000.	[集會主席]\n嗯……好。請^6666cc史高弗德^000000先發言。
+say	[President of Meeting]\nPlease speak, Koon.... next.	[集會主席]\n請昆恩……接著發言。
+say	[President of Meeting]\nThere will be a presentation by Dr. Devore on his study continuously.	[集會主席]\n接下來由德伯拉博士繼續報告他的研究。
+say	[President of Meeting]\nPlease speak next, Dr. Mali.	[集會主席]\n接下來請馬力博士發言。
+say	[President of Meeting]\nBrie!! I understand the situation, but please be calm and tell us, since it is a meeting after all.	[集會主席]\n弗瑞！！我了解狀況，但這畢竟是會議，請冷靜地說。
+say	[President of Meeting]\nWell, let's have a break for a while now.\nIn time, Samuel brought Seaweed and tuna here.	[集會主席]\n好，現在先休息一下吧。\n剛好夏穆耶把海帶和鮪魚送來了。
+say	[President of Meeting]\nHuew... It gets you so tired to conduct a meeting.\nI used to be called a tireless merchant who ranked 1st in sales...	[集會主席]\n呼……主持會議真是累死人了。\n我以前可是被稱為不知疲倦、業績第一的商人耶……
+say	[President of Meeting]\nI feel really sick sometimes when the meeting is prolonged.	[集會主席]\n會議拖太久的時候，有時真的會覺得很不舒服。
+say	[Scottfold]\nAttending the meeting is an important thing to do.\nIt is absolutely right that all responsible cats should attend.	[史高弗德]\n出席會議是很重要的事。\n所有負責任的貓都應該出席，這是絕對正確的。
+say	[Scottfold]\nThe meeting is starting soon.\nSo, shh~~	[史高弗德]\n會議快開始了。\n所以，噓～～
+say	[Scottfold]\nYes, honorable president.\nAs for the communication with Star Candy, we have Biscuit, don't we?	[史高弗德]\n是的，尊敬的主席。\n說到跟星星糖溝通，我們不是有海星小子嗎？
+say	[President of Meeting]\nOf course, though she is always with ^0000FFBiscuit, who speaks the official language a bit^000000, it seems to be difficult to have a conversation in depth.	[集會主席]\n當然，雖然她總是跟^0000FF會說一點官方語言的海星小子^000000在一起，但好像還是很難深入交談。
+say	[President of Meeting]\nBesides, Star Candy is in a very important position that our Malangdo's existance depends upon. Many others think it's necessary to talk about our future direction directly.	[集會主席]\n而且，星星糖的地位非常重要，攸關我們綿綿島的存亡。很多人都認為有必要直接跟她談談我們未來的方向。
+say	[President of Meeting]\nThen for the next... yes, Koon please speak now.	[集會主席]\n那下一位……好，請昆恩發言。
+say	[Scottfold]\nLet's quietly listen to the other's presentation.	[史高弗德]\n我們安靜聽別人報告吧。
+say	[Scottfold]\n...Though I say so, I also feel like saying something, somehow.\nSo, I always put my hand up first!	[史高弗德]\n……雖然這麼說，但不知怎麼的，我也很想說點什麼。\n所以我總是第一個舉手！
+say	[Koon]\nThough I'm busy, I always attend this meeting.\nI'd like this to be held at times that don't disturb my work.	[昆恩]\n雖然很忙，我每次都會參加這個會議。\n希望會議能在不妨礙我工作的時間舉行。
+say	[Koon]\nI expect what comes up today.	[昆恩]\n我很期待今天會提出什麼。
+say	[Koon]\nScottfold is the one who participates enthusiastically.\nThey say that he'll be the next president of this meeting.	[昆恩]\n史高弗德是參與最積極的一位。\n聽說他會是下一任集會主席。
+say	[Koon]\nThen, how's the study of Dr. Devore going?	[昆恩]\n那麼，德伯拉博士的研究進行得怎麼樣了？
+say	[President of Meeting]\nThe language of Starfish is not undertandable even for the linguist, Dr. Devore...	[集會主席]\n海星的語言，連語言學家德伯拉博士都聽不懂……
+say	[Linguist Devore]\nPresident! As for that matter, I'd like to speak for myself about the study.	[語言學家 德伯拉]\n主席！關於這件事，我想親自說明一下研究狀況。
+say	[President of Meeting]\nYes. Carry on please.	[集會主席]\n好，請繼續。
+say	[Koon]\nI hope the study of Dr. Devore comes out soon.\nI am very interested in the language as well!	[昆恩]\n希望德伯拉博士的研究能早點有成果。\n我對語言也非常有興趣！
+say	[Linguist Devore]\nMost of our cats are especially talented in language.\nThis has a great effect on the prosperity of our merchants.	[語言學家 德伯拉]\n我們貓族大多特別有語言天分。\n這對我們商人的繁榮有很大的影響。
+say	[Linguist Devore]\nBecause... it means you can do business in more areas if you know more foreign languages.	[語言學家 德伯拉]\n因為……懂越多外語，就能在越多地方做生意。
+say	[Linguist Devore]\nHello everyone.\nI am a linguist, Dr. Devore, in charge of the study on the Starfish language.	[語言學家 德伯拉]\n大家好。\n我是負責研究海星語的語言學家，德伯拉博士。
+say	[Linguist Devore]\nLet me say the definite conclusion first. Since ^0000FFthe study on the Starfish language^000000 started from the time we settled in Malangdo, there's been no remarkable outcome yet.	[語言學家 德伯拉]\n先說結論。從我們定居綿綿島開始進行^0000FF海星語研究^000000到現在，還沒有任何顯著的成果。
+say	[Linguist Devore]\nOf course it is possible to talk with ^6666ccBiscuit^000000 somehow, but this is not close to the result we expected to solve the situation.	[語言學家 德伯拉]\n當然，跟^6666cc海星小子^000000多少還能溝通，但這離我們期待能解決現況的成果還差得遠。
+say	[Koon]\nThen, how's the study on the book we found last time?	[昆恩]\n那上次找到的那本書，研究得怎麼樣了？
+say	[Linguist Devore]\nThis book we assumed to be written in the Starfish language. But when I asked Biscuit, it turns out that it's a textbook to learn the Starfish language...	[語言學家 德伯拉]\n我們本來以為這本書是用海星語寫的。但問了海星小子之後，才發現那是學海星語用的課本……
+say	[Koon]\nIsn't it very helpful for studying the Starfish language, then?	[昆恩]\n那這樣對學海星語不是很有幫助嗎？
+say	[Linguist Devore]\nI surely thought that, but when I tried the conversation as it teaches, we ended up finding they couldn't understand it at all.	[語言學家 德伯拉]\n我原本也是這麼想，但照著書上教的方式對話之後，才發現對方完全聽不懂。
+say	[Linguist Devore]\nIf you see the words on the first page of this book, there's a sentence seeming like short conversation.	[語言學家 德伯拉]\n看這本書第一頁上的字，有一段像是簡短對話的句子。
+say	[Linguist Devore]\nIt's like this, for the question, ���Ѭ� ���?, it says, ���� ���� �լ�Ҭ��, �ҬݬѬԬ�լѬ��. �� ���ڬ�?	[語言學家 德伯拉]\n像這樣，對於「���Ѭ� ���？」這個問題，書上的回答是「���� ���� �լ�Ҭ��, �ҬݬѬԬ�լѬ��. �� ���ڬ�?」
+say	[Linguist Devore]\nThough I tried talking to Biscuit like this, there was no feedback.	[語言學家 德伯拉]\n我試著這樣跟海星小子說話，卻完全沒有反應。
+say	[Linguist Devore]\nAfter that, as for this book, the existence of the book itself has been studied on the other side.	[語言學家 德伯拉]\n之後這本書就改從另一個方向，研究這本書本身的來歷。
+say	[President of Meeting]\nOk, we listened well to what Dr. Devore said.\nThen, let's wrap up the progress of the language study, and listen to Geologist, Dr. Mali.	[集會主席]\n好，德伯拉博士的報告我們都聽清楚了。\n那語言研究的進度就到這裡，接下來請地質學家馬力博士發言。
+say	[Linguist Devore]\nHoo...\nThe Starfish language is the hardest matter in my studying life.	[語言學家 德伯拉]\n呼……\n海星語是我研究生涯中最難的課題。
+say	[Linguist Devore]\nI should solve the puzzling Starfish language soon.\nI'm ashamed to see you all like this as a result.	[語言學家 德伯拉]\n我得快點解開這謎一般的海星語才行。\n結果變成這樣，真沒臉見大家。
+say	[Linguist Devore]\nRight...\nThis language world is so beautiful and mysterious.	[語言學家 德伯拉]\n沒錯……\n語言的世界是如此美麗又神秘。
+say	[Linguist Devore]\nThere are mysteries like why the same beings use totally different languages, or why very far kinds use similar languages.	[語言學家 德伯拉]\n為什麼同樣的種族會使用完全不同的語言，為什麼相隔遙遠的種族反而使用相似的語言，有很多這樣的謎團。
+say	[Linguist Devore]\nI joined this group because I thought that traveling all around the world was much more helpful to study, not just reading a book at a desk.	[語言學家 德伯拉]\n我加入這個商隊，是因為覺得周遊世界比坐在書桌前讀書更有助於研究。
+say	[Linguist Devore]\nBut this Starfish is just mysterious.\nI cannot understand it at all.\nI am rather doubtful to say it's actual 'language'.	[語言學家 德伯拉]\n可是這海星實在太神秘了。\n我完全無法理解。\n我甚至懷疑那到底能不能算是「語言」。
+say	[Linguist Devore]\nI have no clue, though I study it in various ways.\nBiscuit got used to our language, rather, and short talk is possible, but we cannot say it is conversation yet.	[語言學家 德伯拉]\n我用了各種方法研究，還是毫無頭緒。\n反倒是海星小子習慣了我們的語言，可以簡短交談，但還稱不上是對話。
+say	[Linguist Devore]\nI feel frustrated and more to study like this, but it should be solved to deal with the other matters.	[語言學家 德伯拉]\n研究成這樣讓我很挫折，但這件事不解決，其他問題也無法處理。
+say	[Linguist Devore]\nI don't see what's wrong here!\nMyself, who used to be called a master of language!\nI've never expected to come across this untouchable stuff!	[語言學家 德伯拉]\n到底是哪裡出了問題！\n我可是曾被稱為語言大師的人！\n真沒想到會碰上這種完全無從下手的東西！
+say	[Linguist Devore]\nWooaaa wooaaa ahhh!!!!\nI don't see what's wrong here!	[語言學家 德伯拉]\n嗚啊啊啊啊啊！！！！\n到底是哪裡出了問題！
+say	[Linguist Devore]\nWhy are they here and what do they want!\nI'd be good enough if I could just know it!	[語言學家 德伯拉]\n他們為什麼在這裡、想要什麼！\n只要能知道這些就夠了！
+say	[Linguist Devore]\nWhat?! What did you say?!\nFluently said!\nHow come!	[語言學家 德伯拉]\n什麼？！你說什麼？！\n說得很流利！\n怎麼會！
+say	[Linguist Devore]\nI can't believe it unless I see it with my own eyes.\nIt's not right if he spoke only to me like that, isn't it?	[語言學家 德伯拉]\n不親眼看到我是不會相信的。\n他只對你那樣說話，這說不過去吧？
+say	[Linguist Devore]\nLet's go and hear it together!!	[語言學家 德伯拉]\n我們一起去聽聽看吧！！
+say	[Linguist Devore]\nThe study by this time was just making a totally wrong guess!\nBut before you're disappointed, I'd rather be happy enough to get the answer.	[語言學家 德伯拉]\n原來到目前為止的研究，全都是完全猜錯方向！\n不過與其失望，我更高興終於找到了答案。
+say	[Linguist Devore]\nOnce we get the answer, it's only a matter of time before understanding the Starfish language.	[語言學家 德伯拉]\n只要找到答案，理解海星語就只是時間問題了。
+say	[Linguist Devore]\nIs it true?!\nDid Biscuit say so?!	[語言學家 德伯拉]\n真的嗎？！\n海星小子真的這麼說？！
+say	[Linguist Devore]\nAh, ah! Thanks to you, {*}!\nI feel so grateful.	[語言學家 德伯拉]\n啊、啊！多虧了你，{*}！\n我真是太感激了。
+say	[Linguist Devore]\nI have to meet Biscuit right now and say thank you.\nIt'd be possible to express my grateful mind, though we cannot understand each other.	[語言學家 德伯拉]\n我得馬上去見海星小子，跟他道謝。\n雖然語言不通，應該還是能表達我的感謝吧。
+say	[Linguist Devore]\nAh, and I really want to tell this happy news to our chief, Tomas.\nPlease!!	[語言學家 德伯拉]\n啊，我真想把這個好消息告訴我們的村長湯瑪斯。\n拜託你了！！
+say	[Linguist Devore]\nAh, ah!!\nThe study on Starfish is going well.\nIt could've really been a disaster, if you, {*}, didn't help us.	[語言學家 德伯拉]\n啊、啊！！\n海星的研究進行得很順利。\n要是沒有{*}你的幫忙，真的可能會是一場災難。
+say	[Geologist Mali]\nMalangdo is named because the ground here is so soft, mew~\nIt gets hard when you touch it, mew~	[地質學家 馬力]\n綿綿島之所以叫這個名字，是因為這裡的地面非常柔軟，喵～\n用力碰的話就會變硬，喵～
+say	[Geologist Mali]\nMali, mew~\nAs you all know, there are many places with cracks in the ground, mew~	[地質學家 馬力]\n我是馬力，喵～\n大家都知道，地面上有很多地方出現了裂縫，喵～
+say	[Geologist Mali]\nIt's not that serious or risky a problem yet, mew~\nAs we cannot predict when Star Candy will move, it's best to repair these first for now, mew~	[地質學家 馬力]\n目前還不是什麼嚴重或危險的問題，喵～\n因為無法預測星星糖什麼時候會移動，現在最好先把這些修好，喵～
+say	[Geologist Mali]\nBut, as always, there is a shortage of labor, mew~\nWe need many more participants, I think, mew~	[地質學家 馬力]\n不過，跟往常一樣，人手不足，喵～\n我覺得需要更多人參與才行，喵～
+say	[Geologist Mali]\nAs everyone has their own work to do, I understand that we all must be busy. But I'd like to participate in this repairing, since it's related to our life.	[地質學家 馬力]\n大家都有自己的工作要做，我知道大家都很忙。但這件事關係到我們的生活，希望大家都能來參與修補。
+say	[Brie]\nWait!\nIt's not something to be done only with instant repairs!\nMy father was seriously injured from the earthquake some time ago!	[弗瑞]\n等一下！\n這不是光靠臨時修補就能解決的事！\n我爸爸前陣子就因為地震受了重傷！
+say	[President of Meeting]\nMr. Brie!! I understand what your situation is, but please clam dowm, since we're having a meeting.	[集會主席]\n弗瑞先生！！我了解你的處境，但現在在開會，請冷靜一點。
+say	[Geologist Mali]\nYou attended to the meeting instead of your father today, Brie.\nHe's quite unfriendly but devoted to his parents, mew~	[地質學家 馬力]\n弗瑞今天是代替他爸爸來參加會議的。\n他雖然不太親切，卻很孝順，喵～
+say	[Geologist Mali]\nMr. Brie was not a member of our group at first, but he joined in after getting the news that his father, Rican, joined in with the new trade course development, mew~	[地質學家 馬力]\n弗瑞先生一開始並不是我們商隊的成員，是聽說他爸爸李坎參與了新貿易航線的開發，才跟著加入的，喵～
+say	[Geologist Mali]\nBut Brie seems to have been shocked when Rican was hurt last time, mew~\nI should study more to not let this kind of thing happen again, mew~	[地質學家 馬力]\n可是上次李坎受傷，弗瑞好像受到很大的打擊，喵～\n我得更努力研究，不讓這種事再發生，喵～
+say	[Geologist Mali]\nMalangdo is a really special island, mew~\nLiterally, it's soft.	[地質學家 馬力]\n綿綿島真的是座很特別的島，喵～\n就跟名字一樣，軟綿綿的。
+say	[Geologist Mali]\nAlthough I visited so many places following the group, I've never seen ground as soft as Malangdo.\nIf you press the ground by mistake...\nit has magic so that you end up continously doing it over and over.	[地質學家 馬力]\n雖然我跟著商隊去過很多地方，卻從沒見過像綿綿島這麼軟的地面。\n要是不小心按了一下地面……\n就會像中了魔法一樣，一直按個不停。
+say	[Geologist Mali]\nSoft and sticky feeling like this...\nHaha~ it gets you addicted to it...	[地質學家 馬力]\n這種軟軟黏黏的觸感……\n哈哈～真的會上癮……
+say	[Geologist Mali]\nOops!!\nI was about to be sunk into this softness, mew~!!!	[地質學家 馬力]\n糟糕！！\n差點就陷進這片柔軟裡了，喵～！！！
+say	[Geologist Mali]\nThough it's got the risk of making you lose your mind, it helped the ship Navi not to break, mew~	[地質學家 馬力]\n雖然有讓人失去理智的風險，但也多虧這樣，納比號才沒有撞壞，喵～
+say	[Geologist Mali]\nBy the way, it doesn't have a special element in it, but is made up of common soil, mew~	[地質學家 馬力]\n對了，這裡面並沒有特別的成分，只是普通的土壤，喵～
+say	[Geologist Mali]\nMoreover!!\nHow come it's been ^0000FFcracked with this softness^000000, mew~!	[地質學家 馬力]\n而且！！\n這麼軟的地面，怎麼會^0000FF出現裂縫^000000呢，喵～！
+say	[Geologist Mali]\nIf this ^0000FFcrack goes on, the underground support may collapse^000000, mew...	[地質學家 馬力]\n這些^0000FF裂縫要是持續擴大，地底的支撐可能會崩塌^000000，喵……
+say	[Geologist Mali]\nThere are many forces in for the repairing of the cracks, it feels like it's not enough, mew~	[地質學家 馬力]\n雖然有很多人投入修補裂縫，還是覺得不夠，喵～
+say	[Geologist Mali]\nSo we receive applications for voluntary service, mew~\nThough it's voluntary service, it's not free. So, please visit me at any time you want, mew~	[地質學家 馬力]\n所以我們正在招募志工，喵～\n雖說是志工，但不會讓你白做。所以隨時都歡迎來找我，喵～
+menu	Help repairing.	幫忙修補。
+menu	Finish the talk.	結束對話。
+say	[Geologist Mali]\nKhhh!!!\nWhat a beatiful young person in this hard world!!!\nWhenever I come across a person like you, I feel this life is still good to live, mew~	[地質學家 馬力]\n嗚嗚！！！\n在這艱難的世界裡，竟然有這麼美好的年輕人！！！\n每次遇到像你這樣的人，我就覺得這世界還是值得活下去，喵～
+say	[Geologist Mali]\nPlease listen to ^6666ccmy assistant, Bob^000000 in detail, mew~\nGet out of here and visit the ^6666cca room on your right^000000, mew~	[地質學家 馬力]\n詳細情形請聽^6666cc我的助手包勃^000000說明，喵～\n出去之後到^6666cc右邊的房間^000000找他，喵～
+say	[Geologist Mali]\nWoohoohoo.\nI~will~be~waiting~for~you~~	[地質學家 馬力]\n嗚呼呼。\n我～會～等～你～的～～
+say	[Geologist Mali]\nIs the repairing of the cracks going well, mew?\nDon't overdo yourself, mew~\nIt'd be bad if your health gets worse, mew~	[地質學家 馬力]\n修補裂縫還順利嗎，喵？\n別太勉強自己，喵～\n要是把身體搞壞就不好了，喵～
+say	[Geologist Mali]\nAh! Bob complimented you so much on your great job, mew~\nPlease help us next time again when you can, mew~	[地質學家 馬力]\n啊！包勃一直誇你做得很好呢，喵～\n下次有空的時候再來幫我們吧，喵～
+say	[Linguist Devore]\nI made this, since the Starfish study was well finished and you didn't need to do such hard work like this!\nSob sob!!!	[語言學家 德伯拉]\n都怪我沒把海星研究做好，才害你得做這麼辛苦的工作！\n嗚嗚！！！
+say	[Geologist Mali]\nOhhh! What are you talking about Dr. Devore, mew~!!!!\nI don't think that way at~~all, mew~!!!	[地質學家 馬力]\n喔喔！德伯拉博士你在說什麼啊，喵～！！！！\n我完～全～不這麼覺得，喵～！！！
+say	[Geologist Mali]\nEveryone knows how you, Dr. Devore, are studying hard, mew~!!!\nYou do your best, so be more confident, mew~!	[地質學家 馬力]\n大家都知道德伯拉博士你有多努力在研究，喵～！！！\n你已經盡力了，要更有自信一點，喵～！
+say	[Geologist Mali]\nPlease listen to ^6666ccmy assistant, Bob^000000 in detail, mew~.\nGet out of here and visit the ^6666cca room on your right^000000, mew~	[地質學家 馬力]\n詳細情形請聽^6666cc我的助手包勃^000000說明，喵～\n出去之後到^6666cc右邊的房間^000000找他，喵～
+say	[Geologist Mali]\nDon't overdo yourself, mew~\nIt'd be bad if your health gets worse, mew~	[地質學家 馬力]\n別太勉強自己，喵～\n要是把身體搞壞就不好了，喵～
+say	[Geologist Mali]\nThere is a lot more repairing left to do for today!\nIt doesn't seem to be an easy thing to solve, mew~	[地質學家 馬力]\n今天還有很多地方要修補！\n看來不是那麼容易解決的事，喵～
+menu	I will stop.	我不做了。
+say	[Geologist Mali]\nThen please take a rest, mew~\nI will see you next chance then, mew~	[地質學家 馬力]\n那就好好休息吧，喵～\n下次有機會再見，喵～
+say	[Bob]\nYou bow-wow! bow! wow! I mew! mew! mew!\nI'm into juice from delicious fish, mew~	[包勃]\n你汪汪！汪！汪！我喵！喵！喵！\n我最愛美味魚汁了，喵～
+say	[Bob]\nAh ahhh!!!!!!!!!!!\nAre you here for voluntary service?!	[包勃]\n啊啊啊！！！！！！！！！！！\n你是來當志工的嗎？！
+say	[Bob]\nUmmm... be lightened with your mind and body when doing voluntary service!\nYou seem to have too much stuff, so get yourself lightened~	[包勃]\n嗯……當志工的時候，身心都要輕鬆！\n你身上的東西好像太多了，先減輕一點吧～
+say	[Bob]\nUmmm... be lightened with your mind and body when doing voluntary service!\nYou seem to have a lot of heavy stuff, so get yourself lightened~	[包勃]\n嗯……當志工的時候，身心都要輕鬆！\n你好像帶了很多重東西，先減輕一點吧～
+say	[Bob]\nKhhh...\nImpressed!!!\nI am impressed!!!\nThe impressive mind is dancing in my heart!!!	[包勃]\n嗚嗚……\n好感動！！！\n我好感動！！！\n感動的心在我胸口跳舞！！！
+say	[Bob]\nI treated the people like I looked down on them and had a prejudice against human beings!!!\nI feel like crying with scales!!!!\nImpressed!!!\nImpression Pegasus Hurricane!!!	[包勃]\n我以前看不起人類，對人類抱有偏見！！！\n感動得連魚鱗都要哭掉了！！！！\n好感動！！！\n感動天馬颶風！！！
+menu	Stop it! Tell me how to repair the cracks.	夠了！快告訴我怎麼修補裂縫。
+say	[Bob]\nAh!	[包勃]\n啊！
+say	[Bob]\nHooo...\nI was so impressed that I was rude to someone I met for the first time.	[包勃]\n呼……\n我太感動了，對第一次見面的人失禮了。
+say	[Bob]\nRepairing the cracks is rather simple.\nAnyone can do it easily with just this ^0000FFFix Kit^000000!	[包勃]\n修補裂縫其實很簡單。\n只要用這個^0000FF修繕工具^000000，誰都能輕鬆搞定！
+say	[Bob]\nFill in the part with this mixture of gray and white clay, and fix the cracks with a stapler.\nAnd I'll skip explaining how to use the other tools, since you know already.	[包勃]\n把灰色和白色黏土調成的這個混合物填進去，再用釘書機把裂縫釘起來。\n其他工具的用法你應該都知道，我就不多說了。
+say	[Bob]\nAh, right...\n^0000ffYou may fall into the gap of the crack, unfortunately, so please watch out.^000000	[包勃]\n啊，對了……\n^0000ff運氣不好的話，可能會掉進裂縫裡，請小心。^000000
+say	[Bob]\nAh, right...\nI see...\nDisappointed...\nHoohoot shh shh~	[包勃]\n啊，是喔……\n原來如此……\n好失望……\n呼呼，噓噓～
+say	 - Notice !! -\n - Since you have too many items - \n - you cannot get the item. - \n - Let your body lighten - \n - and try this again. - 	 - 注意！！ -\n - 你的物品太多了， - \n - 無法取得物品。 - \n - 請減輕身上的負擔 - \n - 再試一次。 - 
+say	 - Notice !! -\n - Since your items are too heavy - \n - you cannot get the item. - \n - Let your body lighten - \n - and try this again. - 	 - 注意！！ -\n - 你的物品太重了， - \n - 無法取得物品。 - \n - 請減輕身上的負擔 - \n - 再試一次。 - 
+say	[Bob]\nKhhh~~~~~~~~~~~~~~~~~~~~~~\nThat was perfect!	[包勃]\n嗚嗚～～～～～～～～～～～～～～～～～～～～～～\n太完美了！
+say	[Bob]\nThe adhesive filled in just right!!\nThe perfect stapler job!!\nThe speechless and marvelous finishing skill!!	[包勃]\n黏著劑填得剛剛好！！\n完美的釘書機技術！！\n令人說不出話的絕妙收尾技巧！！
+say	[Bob]\nImpressed!\nMysterious!\nShocked!	[包勃]\n感動！\n神奇！\n震撼！
+say	[Bob]\nYou did a great job indeed!!!\nI will tell Dr. Mali!	[包勃]\n你真的做得太好了！！！\n我會告訴馬力博士的！
+say	- To repair the crack -\n- you need a Fix Kit. -	- 要修補裂縫 -\n- 需要修繕工具。 -
+say	- Ground is a bit cracked. -\n- Used a stapler. -	- 地面有點裂開。 -\n- 用了釘書機。 -
+say	- With the crack opening -\n- at the center, -\n- the ground gets soft -\n- and you are instantly -\n- sucked into the ground. -	- 裂縫從中央裂開， -\n- 地面變得鬆軟， -\n- 你一下子就被 -\n- 吸進地底了。 -
+menu	Repair the gap.	填補縫隙。
+menu	Use the stapler.	使用釘書機。
+say	- Mix the two colors of -\n- adhesives and put it on -\n- the crack meticulously. -	- 把兩種顏色的黏著劑 -\n- 混合後，仔細地 -\n- 塗在裂縫上。 -
+say	- Use a plump sea squirt -\n- for the cracked gap.-	- 用胖嘟嘟的海鞘 -\n- 塞住裂開的縫隙。 -
+say	- Use a slithery sea cucumber -\n- for the cracked gap.-	- 用滑溜溜的海參 -\n- 塞住裂開的縫隙。 -
+say	- Used the stapler for the crack -\n- and fixed it well. -	- 用釘書機把裂縫 -\n- 釘得好好的。 -
+say	- It seems the crack -\n- is well filled. -	- 裂縫好像 -\n- 填得很好。 -
+say	- Let's get back to report this. -	- 回去報告吧。 -
+say	- Let's find -\n- the other cracks. -	- 去找找 -\n- 其他裂縫吧。 -
+say	- I can see the crack. -\n- It seems there's still -\n- not enough supporters yet. -	- 看得到裂縫。 -\n- 看來幫忙的人 -\n- 還是不夠。 -
+say	[Brie]\nSorry, but I don't feel like talking with you. Please leave me alone.	[弗瑞]\n抱歉，我現在不想跟你說話。請讓我一個人靜一靜。
+say	[Brie]\nSorry, President.	[弗瑞]\n對不起，主席。
+say	[Brie]\nThough Star Candy is supporting the ground of Malangdo,\nwe don't understand its purpose or reason at all.\nShould we just expect not to find anything?	[弗瑞]\n雖然星星糖撐著綿綿島的地面，\n我們卻完全不知道她的目的和理由。\n難道我們只能期待什麼都不會發生嗎？
+say	[President of Meeting]\nAs Dr. Devore said, it's better to wait for the results, since he's still studying...	[集會主席]\n就像德伯拉博士說的，他還在研究，最好還是等結果出來……
+say	[Brie]\nWhat would you do if Star Candy left, and you had only waited?\nMalangdo may go under. I cannot just wait here like this.	[弗瑞]\n要是只顧著等，結果星星糖離開了，你們打算怎麼辦？\n綿綿島可能會沉下去。我沒辦法就這樣乾等。
+say	[President of Meeting]\nBut, Brie, we know there's nothing but waiting.\nAn enormous crack was made when Star Candy tried to make the support stand last time, as she seemed to be shocked and moved too much.	[集會主席]\n可是弗瑞，我們都知道現在除了等待別無他法。\n上次想替星星糖立支柱的時候，她好像受到驚嚇，動得太厲害，結果造成了巨大的裂縫。
+say	[Geologist Mali]\nBesides, since ^0000FFStar Candy's location plays the role of pillar for this island, it seems the center would go down as you even set up pillars around her^000000, mew~	[地質學家 馬力]\n而且，^0000FF星星糖所在的位置扮演著這座島支柱的角色，就算在她周圍立起支柱，中央似乎還是會往下陷^000000，喵～
+say	[Geologist Mali]\nDue to the nature of this large basement space, if the center were to collapse, we can't expect what comes next. Our researchers therefore think we should treat it as carefully as we can, mew~	[地質學家 馬力]\n由於這個巨大地下空間的特性，一旦中央崩塌，後果難以預料。所以我們研究人員認為要盡可能小心處理，喵～
+say	[Brie]\n...	[弗瑞]\n……
+say	[President of Meeting]\nWe know that Rican's injury may affect the trade of Yggdrasil Berry, so don't worry too much.	[集會主席]\n我們知道李坎受傷可能會影響天地樹果實的交易，你別太擔心。
+say	[President of Meeting]\nAs for that matter, we're going to plan for it by discussing it with our chief, Tomas.	[集會主席]\n這件事，我們會和村長湯瑪斯商量後再擬定對策。
+say	[Brie]\nYes...	[弗瑞]\n是……
+say	[President of Meeting]\nWell, let's have a break for now.\nIn time, Samuel brought Seaweed and tuna here.	[集會主席]\n好，現在先休息一下吧。\n剛好夏穆耶把海帶和鮪魚送來了。
+say	[Brie]\nWhat?!\nI won't listen if you are nagging.	[弗瑞]\n什麼？！\n要是來嘮叨的，我可不想聽。
+menu	About Rican.	關於李坎。
+say	[Brie]\nAs for my father?\nHe's the master of Yggdrasil Berry in this island.	[弗瑞]\n你說我爸爸？\n他是這座島上天地樹果實的專家。
+say	[Brie]\nHe can only do little things, like pushing the button of the dry machine, until his legs recover from the earthquake.\nThe amount of Yggdrasil Berry dramatically decreased.	[弗瑞]\n在他的腿從地震的傷中復原之前，他只能做些按乾燥機按鈕之類的小事。\n天地樹果實的產量也大幅減少了。
+say	[Brie]\nI've been harvesting them instead of him, but...	[弗瑞]\n雖然我代替他去採收，可是……
+say	[Brie]\nAnyhow, I don't know very much about it, since I've just started this. If you want to ask about the Yggdrasil Berry, go to my house in the ^6666ccwest of Malangdo^000000.	[弗瑞]\n總之，我才剛開始做，懂得不多。想問天地樹果實的事，就去^6666cc綿綿島西邊^000000的我家吧。
+say	[Brie]\nMy father will be staying there saying he's really bored today again...	[弗瑞]\n我爸爸今天應該又待在家裡喊無聊吧……
+say	[Brie]\nHoo...	[弗瑞]\n呼……
+say	[Brie]\nDr. Mali, please let me help to repair the cracks!\nYou called me more often long ago, but why do you say you can't give me the work now?	[弗瑞]\n馬力博士，請讓我幫忙修補裂縫！\n以前你常常找我幫忙，為什麼現在說不能給我工作？
+say	[Geologist Mali]\nNo, mew~\nBrie, you have to help your father, mew~	[地質學家 馬力]\n不行，喵～\n弗瑞，你得去幫你爸爸，喵～
+say	[Brie]\nBut if this island goes down, all the fuss isn't useful at all!	[弗瑞]\n可是這座島要是沉了，忙這些根本一點用都沒有啊！
+say	[Geologist Mali]\nIt's the same as the chicken and egg situation, mew~\nIf we have any problems selling Yggdrasil Berry, we cannot buy the tools to repair the cracks, mew~	[地質學家 馬力]\n這就跟先有雞還是先有蛋一樣，喵～\n天地樹果實賣不出去的話，我們就買不起修補裂縫的工具，喵～
+say	[Geologist Mali]\nSo, go back home and help your father, mew~	[地質學家 馬力]\n所以，回家去幫你爸爸吧，喵～
+say	[Brie]\nOk, then I'll come back again if his legs have recovered.	[弗瑞]\n好吧，那等他的腿好了我再來。
+say	[Geologist Mali]\nGood.\nI'll wait for you, mew~	[地質學家 馬力]\n很好。\n我等你，喵～
+say	[Geologist Mali]\nNow as I get him back home, I'm going to find the participants, mew~\nCheers!	[地質學家 馬力]\n既然把他勸回家了，我得去找其他參加的人了，喵～\n加油！
+say	[Brie]\nHew... I think I changed from being fussy, as I felt nervous.\nNow I will think of only the harvest of fussy.	[弗瑞]\n呼……我太焦慮了，好像變得很浮躁。\n現在我只要專心想著收成就好。
+say	[Rican]\nWoo waa hoohoo...\nWoowaa ahhh ahh ahh...\nI'm impatient... to stay home like this!!	[李坎]\n嗚哇呼呼……\n嗚哇啊啊啊啊……\n這樣一直待在家裡……我快悶死了！！
+say	[Rican]\nWhen will my legs recover, when?!\nThey should be better soon, so that I can work like before...\nBut I can hardly move.	[李坎]\n我的腿什麼時候才會好，到底什麼時候？！\n應該快好了吧，好讓我能像以前那樣工作……\n可是我現在幾乎動不了。
+say	[Rican]\nAll I can do is press the button all day long~\nThis is not exciting at all~\nI'm not willing to do anything more and more~ Doobie dooba~	[李坎]\n我能做的就只有整天按按鈕～\n一點都不刺激～\n越來越什麼都不想做了～嘟比嘟巴～
+menu	Excuse me. Is this Rican's house?	不好意思，請問這裡是李坎的家嗎？
+say	[Rican]\nHuh?\nWho are you!\nI am Rican!\nIt's good to see you, since I'm so bored now...\nTell me what's happening right now! Now!	[李坎]\n嗯？\n你是誰！\n我就是李坎！\n我正無聊得要命，你來得正好……\n快告訴我外面發生了什麼事！快！
+menu	Ask about Yggdrasil Berry.	詢問天地樹果實的事。
+say	[Rican]\nYggdrasil Berry?\nYou... you know something!\nUmm, hahaha!\nOnly a few cats know about Yggdrasil Berry!	[李坎]\n天地樹果實？\n你……你很懂嘛！\n嗯，哈哈哈！\n知道天地樹果實的貓可沒幾隻！
+say	[Rican]\nWell, before I traded them with human beings like you, Yggdrasil Berry was not thought to be a very remarkable fruit.	[李坎]\n這個嘛，在我跟你們這樣的人類交易之前，天地樹果實並不被當成什麼了不起的果實。
+say	[Rican]\nIt used to be spread out here and there in my old town. It doesn't have a good taste and causes indigestion, mew~\nCats need to eat fishes, naturally.	[李坎]\n在我的老家，這東西到處都是。味道不好，吃了還會消化不良，喵～\n貓本來就該吃魚嘛。
+say	[Rican]\nBut if human beings eat this, it gets you fully recharged.	[李坎]\n可是人類吃了這個，就能完全恢復元氣。
+say	[Rican]\nAt first, I'd never thought it could be sold at all!	[李坎]\n一開始，我從沒想過這東西竟然賣得出去！
+say	[Rican]\nKhhh~\nIt was just awesome at that time...	[李坎]\n嗚嗚～\n那時候真是太棒了……
+say	[Rican]\nVery long ago...\nOur group left the town for a new course to trade.	[李坎]\n很久很久以前……\n我們商隊為了開拓新的貿易航線，離開了家鄉。
+say	[Rican]\nActually, we dominated the areas around our town, and it was like a challenge to find unexplored areas.	[李坎]\n其實家鄉附近的地區都已經被我們佔領了，所以尋找未開拓的地區就像一種挑戰。
+say	[Rican]\nBut discovering the unknown is the romance of a man, isn't it?	[李坎]\n不過探索未知可是男人的浪漫，不是嗎？
+say	[Rican]\nWell, the beginning was quite nice, anyway.\nAfter a month or two floating on the sea...	[李坎]\n總之，一開始還挺順利的。\n在海上漂了一兩個月之後……
+say	[Rican]\nThe sea has enough fishes in it, but it made me bored. I wanted to eat seasoning, like radish with chicken the most.	[李坎]\n海裡的魚是夠吃，但我也吃膩了。最想吃的是有調味的東西，像是蘿蔔燉雞之類的。
+say	[Rican]\nThough we drifted for a very long time, we couldn't land on any island. Rather, we met storms.	[李坎]\n雖然我們漂流了很久，卻始終沒能登上任何島嶼，反而遇上了暴風雨。
+say	[Rican]\nIt was my first time seeing such a harsh tornado.\nAt that time I was out of my mind and thought I would die.	[李坎]\n那是我第一次看到那麼兇猛的龍捲風。\n當時我嚇得魂都飛了，以為自己要死了。
+say	[Rican]\nI don't know the about the other ships, but this ship Navi luckily landed here in this island.	[李坎]\n我不知道其他船怎麼樣了，但這艘納比號很幸運地登陸了這座島。
+say	[Rican]\nKhhh khhh!\nCan you believe it?\n^0000FFThat enormous ship just flied, vroom~~ like an airship and was dropped here in the middle of this island!^000000	[李坎]\n嗚嗚嗚！\n你相信嗎？\n^0000FF那麼大一艘船，居然像飛空艇一樣咻～～地飛起來，掉在這座島的正中央！^000000
+say	[Rican]\nAnyhow, I survived, but most of the goods in the ship were swept and we were left with only Yggdrasil Berry.	[李坎]\n總之我活下來了，但船上的貨物大多被沖走，只剩下天地樹果實。
+say	[Rican]\nHuh? Why did we load them, if we don't eat them?\nIt... it's the secret...	[李坎]\n嗯？我們又不吃，為什麼要帶上船？\n那……那是秘密……
+say	[Rican]\nWell, it's not important. As we sent reconnaissance groups there, we found out that there's a land where the other kind lives, not like us.\nThat was the land of you, human beings.	[李坎]\n這個嘛，不重要。我們派了偵察隊出去，發現那裡有片土地住著跟我們不一樣的種族。\n那就是你們人類的土地。
+say	[Rican]\nRegardless of the process, we found the new area to trade as we had first intended... we still have a small problem of not knowing how to get back to our howmetown yet...	[李坎]\n雖然過程曲折，我們還是如當初所願找到了新的貿易地區……只是還有個小問題，就是到現在還不知道怎麼回家鄉……
+say	[Rican]\nWe cats started selling with powerful viability.\nBut we had only Yggdrasil Berry, right?\nWe sold it with no high expectations, but could sell like hot cakes.	[李坎]\n我們貓族以強大的生命力開始做生意。\n可是我們只有天地樹果實，對吧？\n本來不抱什麼期待，沒想到竟然賣得超好。
+say	[Rican]\nAs rumors went, it was sold at very high prices among human beings and had a remarkable effect on them.\nSo we finally settled down to sell Yggdrasil Berry with growing profits.	[李坎]\n傳聞一傳開，這東西在人類之間賣得非常貴，效果也非常顯著。\n於是我們就定居下來賣天地樹果實，利潤越來越高。
+say	[Rican]\nBut we are selling the dried kind, which is ^0000FFa bit different from what human being originally know, and less effective, and hard to eat raw^000000.	[李坎]\n不過我們賣的是乾燥過的，^0000FF跟人類原本知道的有點不一樣，效果比較差，而且很難直接生吃^000000。
+say	[Rican]\nSince it disappears as we prepare, it's definitely the best for our group.	[李坎]\n一準備好就馬上賣光，對我們商隊來說絕對是最好的商品。
+say	[Rican]\nBy the way, as I got injured in this important season, it harms my credibility if I don't meet the deadline to deliver the amount ordered!\nTrading is credibility!!!	[李坎]\n可是，在這麼重要的季節我卻受傷了，要是沒能在期限內交出訂單的數量，我的信用就毀了！\n做生意就是講信用！！！
+say	[Rican]\nFor this reason, would you like to help me?\nThough my son is helping me, the amount we can prepare is not enough.	[李坎]\n所以，你願意幫我嗎？\n雖然我兒子在幫我，但能準備的數量還是不夠。
+menu	I'll help him.	我來幫他。
+say	[Rican]\nKhhh!\nI had a good impression of you from the first time!	[李坎]\n嗚嗚！\n我第一眼就覺得你是個好人！
+say	[Rican]\nHarvesting Yggdrasil Berry is very easy.\nYou can get it when you just dig the ground, mew~	[李坎]\n採收天地樹果實非常簡單。\n只要挖地就能挖到，喵～
+say	[Rican]\nHuh?\nDoesn't it originally come from the ground?	[李坎]\n嗯？\n它不是本來就長在土裡的嗎？
+menu	Doesn't it grow on trees?	不是長在樹上的嗎？
+say	[Rican]\nWell, the Yggdrasil Berry in Midgard could do so.\nBut ^6666ccwe dig our Yggdrasil Berry here from the ground^000000.	[李坎]\n嗯，米德加德的天地樹果實也許是那樣。\n不過^6666cc我們這裡的天地樹果實是從土裡挖出來的^000000。
+say	[Rican]\nYou can get it on Malangdo Island easily. Bring me about 30.\nAh! Keep the secret to my son for sure~\nThen please^ff99cc!!!^000000 please^ff99cc!!!^000000 please~~~	[李坎]\n在綿綿島很容易就能找到。幫我帶30個左右來吧。\n啊！一定要對我兒子保密喔～\n那就拜託^ff99cc！！！^000000拜託^ff99cc！！！^000000拜託了～～～
+say	[Rican]\nOh? Then it's okay, if you can't help it.\nMy injured leg feels so bad... -groaning-	[李坎]\n喔？既然沒辦法，那也沒關係。\n我受傷的腳好痛啊……－呻吟－
+say	[Rican]\nOh, oh!!\nThis fresh smell!!!\nHaaa~ How fresh, good job!\nYou're good at harvesting Yggdrasil Berry?	[李坎]\n喔喔！！\n這新鮮的味道！！！\n哈啊～好新鮮，做得好！\n你很會採天地樹果實嘛？
+say	[Rican]\nThen would you put it in the machine in front of me?	[李坎]\n那可以幫我把它放進我面前的機器裡嗎？
+say	[Rican]\nHoo hoo~ I feel at ease thanks to your help.\nI had doubted if it was too much suddenly, but it turned out just right!	[李坎]\n呼呼～多虧有你幫忙，我放心多了。\n本來還擔心一下子要這麼多會不會太勉強，結果剛剛好！
+say	[Rican]\nBy the way, no news from my son yet, as he said he went to a meeting.\nI hope he's not bothering Dr. Mali again...	[李坎]\n對了，我兒子說去開會，到現在還沒消息。\n希望他別又去煩馬力博士了……
+say	[Rican]\nHe seems to have visited Dr. Mali more often since my legs got injured.\nThe study will get longer if he does so...	[李坎]\n自從我的腿受傷之後，他好像更常去找馬力博士。\n他這樣下去，研究只會拖得更久……
+say	[Rican]\nIf you see my son, please tell him to get back soon~\nAnd this is for you to buy something delicious with, since you did hard work.	[李坎]\n如果你看到我兒子，請叫他早點回來～\n還有這個給你，你辛苦了，拿去買點好吃的吧。
+say	[Rican]\nHe seems to have visited Dr. Mali more often since my legs got injured.\nThe study will get longer if he does so...\nIf you see my son, please tell him to get back soon~	[李坎]\n自從我的腿受傷之後，他好像更常去找馬力博士。\n他這樣下去，研究只會拖得更久……\n如果你看到我兒子，請叫他早點回來～
+say	[Rican]\nYou need exactly 30 to get a set!	[李坎]\n剛好要30個才算一組喔！
+say	[Rican]\nVery reliable!\nDon't you want to do your business with Yggdrasil Berry?	[李坎]\n真可靠！\n你不想做天地樹果實的生意嗎？
+say	[Rican]\nWould you like to take a rest for a while?\nIt hasn't been a day yet since you last worked~	[李坎]\n要不要先休息一下？\n距離你上次幫忙還不到一天呢～
+say	[Rican]\nHehe~\nYou came here to help me again?\nYou're so faithful!	[李坎]\n嘿嘿～\n你又來幫我了？\n你真是講義氣！
+say	[Rican]\nIt's the same task to do as before.\n30 Yggdrasil Berry. You can easily find it in Malangdo!!\nAh! Keep the secret to my son for sure~\nThen please^ff99cc!!!^000000 please^ff99cc!!!^000000 please~~~	[李坎]\n要做的事跟上次一樣。\n30個天地樹果實。在綿綿島很容易就能找到！！\n啊！一定要對我兒子保密喔～\n那就拜託^ff99cc！！！^000000拜託^ff99cc！！！^000000拜託了～～～
+say	[Rican]\nYeah? Then play around here, since you are visiting~	[李坎]\n是嗎？那既然來了，就在這裡逛逛吧～
+menu	Put the fruits in.	放入果實。
+menu	Don't.	不要。
+say	[Rican]\nI'll press the button by myself!!!	[李坎]\n我自己按按鈕！！！
+say	- The machine starts operating -\n- when he presses the button. -	- 他一按下按鈕， -\n- 機器就開始運轉。 -
+say	[Rican]\nAh... you won't put it in?	[李坎]\n啊……你不放進去嗎？
+say	- Drrrk Drrrk -	- 喀啦喀啦 -
+say	Your inventory is too heavy to proceed. Come back after lightening your load.	你的物品太重，無法繼續。請減輕負重後再來。
+say	Your inventory is too full to proceed. Come back after reducing your load.	你的物品太多，無法繼續。請減少物品後再來。
+say	- As I put my hand in the sand -\n- a fresh smell comes out. -	- 把手伸進沙裡， -\n- 傳來一股新鮮的味道。 -
+say	- As I put my hand in the sand -\n- I feel like I'm touching -\n- something bad. -\n- Ah, ah! Feels bad... -	- 把手伸進沙裡， -\n- 感覺好像摸到了 -\n- 什麼噁心的東西。 -\n- 啊、啊！好噁心…… -
+say	- Seeems suspicious. -\n- But it's just sand... -	- 好像很可疑。 -\n- 不過只是沙子…… -
+say	- There's something strange. -\n- It feels like somehow - \n- you shouldn't make eye contact. -	- 有種奇怪的東西。 -\n- 總覺得 - \n- 不應該跟它對上眼。 -
+say	[Biscuit]\nStar Candy sacrifices herself like this, but those fellows are setting the pillars around her for themselves only.\nHewww!!!	[海星小子]\n星星糖這樣犧牲自己，那些傢伙卻只為了自己在她周圍立柱子。\n哼！！！
+say	[Biscuit]\nThey talk to her, but ignore me when I talk to her.\nI don't like them at all!!!	[海星小子]\n他們會跟她說話，我跟她說話時卻不理我。\n我一點都不喜歡他們！！！
+say	- Unlike the words of Dr. Devore, Biscuit appears fluent in speaking. -	- 跟德伯拉博士說的不一樣，海星小子似乎說得很流利。 -
+say	- I think it's better to let Dr. Devore know this soon. -	- 最好盡快告訴德伯拉博士這件事。 -
+say	[Biscuit]\nUmm?\nWhat's this?\nDo you have anything to tell me?	[海星小子]\n嗯？\n這是怎樣？\n你有話要跟我說嗎？
+say	[Biscuit]\nWell, that fellow is often the one ignoring my words.\nHe wavers with words to say and makes me uncomfortable.	[海星小子]\n哼，那傢伙就是常常無視我說話的那個。\n他說話吞吞吐吐的，讓我很不舒服。
+say	[{*}]\nDid you hear? Dr. Devore?	[{*}]\n你聽到了嗎？德伯拉博士？
+say	[Linguist Devore]\nUmmm? What do you mean?\nI cannot hear anything.	[語言學家 德伯拉]\n嗯？你在說什麼？\n我什麼都沒聽到啊。
+say	[{*}]\nHuh? Biscuit said 'Well, that fellow is often the one ignoring my words. He wavers with words to say and makes me uncomfortable.'?	[{*}]\n咦？海星小子剛才說「哼，那傢伙就是常常無視我說話的那個。他說話吞吞吐吐的，讓我很不舒服。」耶？
+say	[Linguist Devore]\nWhat? What are you taling about?\nI cannot hear anything.	[語言學家 德伯拉]\n什麼？你在說什麼？\n我什麼都沒聽到啊。
+say	[Linguist Devore]\nAh?!\nAh?!?!?!?!?!?\nAh!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!	[語言學家 德伯拉]\n啊？！\n啊？！？！？！？！？！？\n啊！！！！！！！！！！！！！！！！！！！！！！！！！！！！！！
+say	[Linguist Devore]\nIf... if that's the cause!\nWe may have totally misunderstood!	[語言學家 德伯拉]\n如……如果原因是這個的話！\n我們可能完全誤會了！
+say	[Linguist Devore]\nOh my, we couldn't have known, since we live here only with ourselves.	[語言學家 德伯拉]\n天哪，我們一直只跟自己人生活在這裡，難怪不會知道。
+say	[Linguist Devore]\nEach living thing has its own area for audibility and vocalization. But we and Biscuit were in slightly different areas!	[語言學家 德伯拉]\n每種生物都有自己能聽到和發出的音域。而我們和海星小子的音域稍微不同！
+say	[Linguist Devore]\nIn such conditions, we cannot hear any language properly!\nThis was a matter of sound rather than language...	[語言學家 德伯拉]\n在這種情況下，不管什麼語言都不可能聽得清楚！\n這與其說是語言問題，不如說是聲音的問題……
+say	[Linguist Devore]\nHu~hu... Despite of many years of study, we couldn't discover this reason...	[語言學家 德伯拉]\n嗚～嗚……研究了這麼多年，竟然沒發現這個原因……
+say	[Linguist Devore]\nIt's not the time to do this!\nI should change the way of studying right now.	[語言學家 德伯拉]\n現在不是做這種事的時候！\n我得馬上改變研究方法。
+say	[Linguist Devore]\nI'll get back to the meeting and report this.\nThen please take care of the next things!	[語言學家 德伯拉]\n我要回會議去報告這件事。\n接下來的事就拜託你了！
+say	[{*}]\nWait, Dr. Devore, what on earth is next...?\nWhat should I do...?	[{*}]\n等等，德伯拉博士，接下來到底是……？\n我該做什麼……？
+say	[Linguist Devore]\nHahaha~ You are the kind who can have conversations with Biscuit. Please try to talk with him.\nIt'll be helpful for my study, no matter what you talk about with him.	[語言學家 德伯拉]\n哈哈哈～你是能跟海星小子對話的人。請試著跟他聊聊吧。\n不管你跟他聊什麼，對我的研究都會有幫助。
+say	[Biscuit]\nHey... Don't look down on me!	[海星小子]\n喂……別小看我！
+say	[Biscuit]\n...What are you looking at...	[海星小子]\n……你在看什麼……
+menu	Ask about Star Candy.	詢問星星糖的事。
+menu	Ask about Biscuit.	詢問海星小子的事。
+menu	Ask about Malangdo.	詢問綿綿島的事。
+say	[Biscuit]\nStar Candy?\nTsk tsk!\nIt's no go, the lowly fellows.	[海星小子]\n星星糖？\n嘖嘖！\n不行啦，你們這些低等的傢伙。
+say	[Biscuit]\nYou shouldn've recognized the previous and mysterious feeling from Star Candy!\nShe's the one who's really gorgeous.	[海星小子]\n你應該早就感受到星星糖那股珍貴又神秘的氣息吧！\n她才是真正的華麗。
+say	[Biscuit]\nHow gorgeous she is that... umm...\nJust gorgeous.\nShe is so gorgeous... but I don't know how to explaing it...	[海星小子]\n她有多華麗呢……嗯……\n就是很華麗。\n她真的好華麗……可是我不知道該怎麼解釋……
+say	[Biscuit]\nKhummm...\nThat's why the kinds speaking with sound are irritating.	[海星小子]\n哼嗯……\n所以我才討厭用聲音說話的種族。
+menu	Speaking with sound?	用聲音說話？
+say	[Biscuit]\nThe kind who got highly evolved like us talk using our minds, not sound.\nAs you think in your mind, it goes to the others right away, something like this?	[海星小子]\n像我們這樣高度進化的種族，是用心靈說話，不是用聲音。\n心裡一想，就馬上傳給對方，大概是這樣吧？
+say	[Biscuit]\nIn other places, it used to be called ultrasonic waves, or telepathy.	[海星小子]\n在別的地方，好像被叫做超音波或心電感應。
+say	[Biscuit]\nSo we haven't needed any more explanation or flowery words...\nWoo, it's bothering me so much!	[海星小子]\n所以我們從來不需要多餘的解釋或華麗的詞藻……\n嗚，真是煩死我了！
+say	[Biscuit]\nMe?\nI'm an assistant to Star Candy, a new star in the Starfish race with multi-faceted talents!	[海星小子]\n我？\n我是多才多藝的海星族新星──星星糖的助手！
+say	[Biscuit]\nAh, ah...\nWhen I was her assistant at first, I used to be called a genius, handsome assistant, and so on...\nI felt like a shining road of light had come up to me...	[海星小子]\n啊、啊……\n剛開始當她助手的時候，大家都叫我天才、帥氣助手什麼的……\n感覺就像一條閃耀的光明大道出現在我面前……
+say	[Biscuit]\nBut if the elderly see this, they'll dry me out in the sun...\nIt was a life like a flame... Sob sob sob sob	[海星小子]\n可是要是被長輩們看到這樣，一定會把我拿去曬乾……\n那是像火焰一般的人生啊……嗚嗚嗚嗚
+say	[Biscuit]\nThis island is where the gorgeous Star Candy can take a rest.\nThe surface is soft and with the high moisture inside, it's the best place for Starfishes.	[海星小子]\n這座島是華麗的星星糖休息的地方。\n地表柔軟、內部濕度又高，是最適合海星的地方。
+say	[Biscuit]\nNow, those cats already occupied it as they wanted.\nIt's a problem because Star Candy is too kind...	[海星小子]\n結果現在被那些貓為所欲為地佔據了。\n都怪星星糖太善良了……
+say	[Biscuit]\nHey, you haven't gone back?\nGet some jellies for Star Candy to eat if you have time.	[海星小子]\n喂，你還沒回去啊？\n有空的話就去弄點果凍給星星糖吃吧。
+say	[Biscuit]\nYou can get the jellies around here.\nIt's not that difficult, and you should come back before Star Candy's meal time!\nAbout 30 jellies would be okay for a meal.	[海星小子]\n果凍在這附近就弄得到。\n不是很難，而且你要在星星糖吃飯時間之前回來！\n一餐大概30個果凍就夠了。
+say	[Biscuit]\nWhy you?\nI'm busy enough to assist her and the cat fellows who can't hear my voice, that's why I should ask you.	[海星小子]\n為什麼是你？\n我光是當她的助手、應付那些聽不到我聲音的貓就夠忙了，所以才要拜託你啊。
+say	[Biscuit]\nHow rude...	[海星小子]\n真沒禮貌……
+say	[Biscuit]\nYou're not my subordinate, so I can't order you by force. But if Star Candy can't have her meal on time, you have to remember that this island will collapse completely.	[海星小子]\n你又不是我的手下，我沒辦法強迫你。不過要是星星糖沒能按時吃飯，你可要記住，這座島會整個崩塌的。
+say	[{*}]\n...It's not a request, but a threat...	[{*}]\n……這不是請求，是威脅吧……
+say	[Biscuit]\nIt's not enough at all~\nI need at least 30 Delicious Jelly.	[海星小子]\n根本不夠啦～\n至少要30個可口果凍。
+say	[Biscuit]\nYou got them well.\nThere won't be any problem to prepare her meal.	[海星小子]\n你弄得很好嘛。\n準備她的餐點應該沒問題了。
+say	[Biscuit]\nThough the jelly looks strange, it tastes good...\nStar Candy seems to like it a lot as well.	[海星小子]\n這果凍雖然長得怪怪的，味道還不錯……\n星星糖好像也很喜歡。
+say	[Biscuit]\nHave your meal, Star Candy~\nUhhh, why don't you eat it?\nYou have no appetite?	[海星小子]\n星星糖，請用餐～\n咦，你怎麼不吃？\n沒有胃口嗎？
+say	[Biscuit]\nHooo.. it's natural that you have no appetite...	[海星小子]\n唉……沒有胃口也是當然的……
+say	[Biscuit]\nHow come precious Star Candy supports the ground in the basement like this, and it's so dry, though it's in a subterranean cave of an island!	[海星小子]\n珍貴的星星糖怎麼會在地底下撐著地面，而且明明是島上的地下洞窟，卻這麼乾燥！
+say	[Biscuit]\nMoreover, the slithery thing is bothering Star Candy.\nYou cannot avoid the stress.	[海星小子]\n而且，那個滑溜溜的東西還一直騷擾星星糖。\n壓力一定很大。
+menu	Slithery thing?	滑溜溜的東西？
+say	[Biscuit]\nHmm? What is such a thing like that.\nThe slithery thing.\nWith its ugly looks, it bothers Star Candy continuously.	[海星小子]\n嗯？就是那種東西啊。\n滑溜溜的那個。\n長得又醜，一直來騷擾星星糖。
+say	[Biscuit]\nIt tries to come up to the island especially when it's storming like today. I hid here a while. Those cats came and made her bad like this.	[海星小子]\n尤其是像今天這種暴風雨的日子，牠就想爬上島來。我在這裡躲了一陣子。結果那些貓跑來，把她害成這樣。
+say	[Biscuit]\nThanks to Star Candy, her skin is...\n......	[海星小子]\n托星星糖的福，她的皮膚……\n……
+say	[Biscuit]\nWoooaaappp!\nWhat's this!!!\nHer skin is!!!!\nShe got an abscess on her skin that used to shine like a jewel!!!!	[海星小子]\n哇啊啊啊！\n這是什麼！！！\n她的皮膚！！！！\n她那曾經像寶石一樣閃亮的皮膚，居然長了膿包！！！！
+say	[Biscuit]\nShe got in trouble with her dried skin, since she's here!\nFor our Starfishes, the lack of water means horrible things that lead to death!	[海星小子]\n都是因為待在這裡，她的皮膚才乾成這樣！\n對我們海星來說，缺水是會致命的可怕事情！
+say	[Biscuit]\nAh, ah! She's so kind that she sacrifices herself to save such things. Sob sob.	[海星小子]\n啊、啊！她真是太善良了，竟然為了救那種傢伙犧牲自己。嗚嗚。
+say	[Biscuit]\nAh, ah...\nI can't leave to take care of her, isn't there anybody to help~	[海星小子]\n啊、啊……\n我得留下來照顧她走不開，有沒有人能幫忙啊～
+say	[Biscuit]\nIsn't there anybody to helpppppp~	[海星小子]\n有沒有人能幫幫忙啊啊啊啊～
+say	[Biscuit]\nHey, you there...\nEven as I ask like this, will you just ignore me and stand there?	[海星小子]\n喂，那邊那個……\n我都這樣拜託了，你還要假裝沒看到站在那裡嗎？
+menu	It's unavoidable, so I'll help.	沒辦法，我來幫忙吧。
+menu	I'll admit this is my destiny, so I'll and help.	我就認了這是我的命，我來幫忙。
+menu	I'll do anything I can for Star Candy.	為了星星糖，我什麼都願意做。
+say	[Biscuit]\nGood attitude!\nHoo hoo~	[海星小子]\n態度不錯！\n呼呼～
+say	[Biscuit]\nThen please find the brush to wash her and get a basket to move water here.\nMaybe they're stacked in the storage.	[海星小子]\n那就去找幫她洗澡用的刷子，再拿個裝水用的桶子來。\n應該堆在倉庫裡吧。
+say	[Biscuit]\nOh!\nYou brought the tools successfully.\nNow you can wash the dry skin in the counter-clockwise direction!\nRight, then from her left leg...!	[海星小子]\n喔！\n你順利把工具拿來了。\n現在可以逆時針方向刷洗乾燥的皮膚了！\n對，那就從她的左腳開始……！
+say	[Biscuit]\nOh!\nYou brought the tools successfully.\nNow you can fetch sea water from outside.	[海星小子]\n喔！\n你順利把工具拿來了。\n現在可以去外面取海水了。
+say	[Biscuit]\nThere's a spot I remember as first rate, in the east of Malangdo.\nIt's not right to wash her with the water collected in this cave!	[海星小子]\n綿綿島東邊有個我記得是一流的地點。\n用這個洞窟裡收集的水幫她洗可不行！
+say	[Biscuit]\nBe careful not to spill the water, as it's heavy to carry.	[海星小子]\n水很重，搬的時候小心別灑出來。
+say	[Biscuit]\nUmmm... It will be hard if you don't have the proper tools...\nThough it doesn't matter for someone small like me.	[海星小子]\n嗯……沒有適當的工具會很辛苦喔……\n雖然對我這種小個子來說是無所謂啦。
+say	[Biscuit]\nFor such enormous skin as Star Candy's, it's full of barnacles, oysters, and mussels!!!	[海星小子]\n像星星糖這麼巨大的皮膚，上面長滿了藤壺、牡蠣和淡菜！！！
+say	[Biscuit]\nWell done!\nNow I see that her beautiful face has recovered.	[海星小子]\n做得好！\n我看到她美麗的臉蛋恢復了。
+say	[Biscuit]\nThe skin will go bad if you don't clean it every day.\nThere's a saying... cleansing your skin is much more important than using makeup.	[海星小子]\n皮膚不每天清潔就會變差。\n俗話說……卸妝比化妝更重要。
+say	[Biscuit]\nYou did a good job.\nYou helped me even though I asked suddenly like this...\nTo be honest, I thought you'd just leave.	[海星小子]\n你做得很好。\n我這樣突然拜託你，你還是幫了我……\n老實說，我還以為你會直接走掉。
+say	[Biscuit]\nIt's a kind of reward. Say my words to Dr. Dvor... or Devore, whatever the cat's name is.	[海星小子]\n這算是一種謝禮。把我的話轉告給德伯……還是德伯拉，隨便那隻貓叫什麼名字啦。
+say	[Biscuit]\nThere's no need to wait until the study finishes. We can talk through you, and it's better to talk about the current situation...	[海星小子]\n不用等研究結束。我們可以透過你來對話，而且最好現在就談談目前的狀況……
+say	[Biscuit]\nThis is not for you... and all of you, either. It's rather for Star Candy to get rest as soon as possible, you know!	[海星小子]\n這不是為了你……也不是為了你們大家。是為了讓星星糖能早點休息，懂嗎！
+say	[Biscuit]\nI'll call you when I need you, so don't worry!	[海星小子]\n需要你的時候我會叫你，別擔心！
+say	[Biscuit]\nIt's the time for Star Candy to have a meal.\nGet some jellies.	[海星小子]\n星星糖吃飯的時間到了。\n去弄點果凍來。
+menu	I'll stop.	我不做了。
+say	[Biscuit]\nYou can get the jellies around here.\nIt's not that difficult, and you should come back before Star Candy's meal time!\nAbout 30 jellies would be ok for a meal.	[海星小子]\n果凍在這附近就弄得到。\n不是很難，而且你要在星星糖吃飯時間之前回來！\n一餐大概30個果凍就夠了。
+say	[Biscuit]\nWhat, are you talking about you let our Star Candy feel hungry?!	[海星小子]\n什麼，你是說要讓我們的星星糖餓肚子嗎？！
+say	[Biscuit]\nStar Candy is really good.\nShe never loses her smile, even though it's so hard to stand...	[海星小子]\n星星糖真的很好。\n就算撐得這麼辛苦，她也從不失去笑容……
+say	[Cleaning Staff]\nAll yours. There are various cleaning tools here.	[清潔用品負責人]\n請便。這裡有各種清潔工具。
+menu	Bucket	水桶
+menu	Cleaning Brush	洗刷刷
+say	[Cleaning Staff]\nYou mean the Bucket!\nHere we go~	[清潔用品負責人]\n你要水桶啊！\n來，給你～
+say	[Cleaning Staff]\nPlease give the cleaning tool back to any merchant.\nThanks for coming~	[清潔用品負責人]\n清潔工具用完請還給任何一位商人。\n謝謝光臨～
+say	[Cleaning Staff]\nYou mean the Cleaning Brush!\nHere we go~	[清潔用品負責人]\n你要洗刷刷啊！\n來，給你～
+say	[Cleaning Staff]\nThanks for coming~	[清潔用品負責人]\n謝謝光臨～
+say	- To get water -\n- you need a ^0000FFBucket^000000. -	- 要取水的話 -\n- 需要^0000FF水桶^000000。 -
+say	- The water seems so pure. -	- 水看起來非常清澈。 -
+menu	Get water.	取水。
+say	- The bucket gets remarkably -\n- heavy as water fills it up. -	- 裝滿水之後， -\n- 水桶變得非常重。 -
+say	- Didn't get water. -	- 沒有取水。 -
+say	[Star Candy]\n....\n.....\n......	[星星糖]\n……\n……\n……
+say	[Biscuit]\nRude! How come you talk to precious Star Candy!	[海星小子]\n無禮！你怎麼可以跟珍貴的星星糖說話！
+say	[Biscuit]\nYou look different from the fellows that usually comes...\nYou also look strange, though.	[海星小子]\n你看起來跟平常來的那些傢伙不一樣……\n不過你也長得怪怪的就是了。
+say	[{*}]\n?!\nYou can talk!	[{*}]\n？！\n你會說話！
+say	[Biscuit]\nWhat?\nYou've never seen me talking?\nWhat's the matter with you?	[海星小子]\n什麼？\n你沒看過我說話？\n你是怎麼了？
+say	[Biscuit]\nSince I can talk with you, you seem better than those other foolish ones.\nThough I learned to speak in their language, they don't understand.	[海星小子]\n既然能跟你說話，你好像比那些蠢傢伙好一點。\n雖然我學會用他們的語言說話了，他們卻聽不懂。
+say	[Biscuit]\nOur precious Star Candy humbly supports them, and they treat her like this.\nThey don't know how to express thanks!	[海星小子]\n我們珍貴的星星糖默默地撐著他們，他們卻這樣對待她。\n真是不懂得感恩！
+menu	Support?	撐著？
+say	[Biscuit]\nAnyway!\nIt's no use to treat them well.\nThey don't know how hard Star Candy is trying.	[海星小子]\n總之！\n對他們好也沒用。\n他們根本不知道星星糖有多努力。
+say	[Biscuit]\nThis island used to be hers, but for the short time while she avoided storms and got here, those cats were suddenly dropped on the island.	[海星小子]\n這座島本來是她的，只是她為了躲避暴風雨來到這裡的那一小段時間，那些貓突然掉到了島上。
+say	[Biscuit]\nSince the ground here is so soft, Star Candy was stuck in between, and the situation is now like this.	[海星小子]\n因為這裡的地面很軟，星星糖就被夾在中間，結果變成現在這樣。
+say	[Biscuit]\nActually, she can get out regardless of those bad things, but she supports the ground worrying that someone will get hurt.	[海星小子]\n其實就算有那些麻煩，她還是可以脫身，但她擔心有人會受傷，所以一直撐著地面。
+say	[Biscuit]\nAh, ah...\nWhat a beatiful mind...	[海星小子]\n啊、啊……\n多麼美麗的心靈啊……
+say	[Biscuit]\nOnce she moved a bit when she felt uncomfortable, and saw them in panic. She hasn't moved at all since then. I'm worried if she's not well.	[海星小子]\n有一次她覺得不舒服稍微動了一下，看到他們驚慌失措，從那之後她就再也沒動過了。我好擔心她身體不好。
+say	- I feel sorry for the skin -\n- to be so {*}. -	- 皮膚變得這麼{*}， -\n- 真令人心疼。 -
+say	- You need -\n- a cleaning brush -\n- and a full bucket. -	- 需要 -\n- 洗刷刷 -\n- 和裝滿水的水桶。 -
+say	- Poured water on the {*} skin. -	- 把水倒在{*}的皮膚上。 -
+say	- Poured water on -\n- the {*} skin -\n- and brushed it hard. -	- 把水倒在 -\n- {*}的皮膚上， -\n- 用力刷洗。 -
+say	- The {*} skin turned -\n- soft and moisturized. -	- {*}的皮膚變得 -\n- 柔軟又滋潤。 -
+say	[Star Candy]\nHoo hoo hoot~\nThat tickles.	[星星糖]\n呵呵呵～\n好癢喔。
+say	[Star Candy]\nYou're a really good human being.	[星星糖]\n你真是個好人類。
+say	[Star Candy]\nSince I couldn't move, it was the most difficult thing to stand.	[星星糖]\n因為不能動，這是最難忍受的事。
+say	[Star Candy]\nAh~ Feels good~\nI felt itchy for so long.	[星星糖]\n啊～好舒服～\n癢了好久了。
+say	[Star Candy]\nThanks so much.	[星星糖]\n真的很謝謝你。
+say	- All the water -\n- sank into the ground. -	- 水全部 -\n- 滲進地底了。 -
+say	[Portali]\nI have no business for an immature fellow!	[波特力]\n我跟乳臭未乾的傢伙沒什麼好談的！
+say	[Portali]\nHmmm...\nYou smell like cats even though you're a human being...	[波特力]\n嗯……\n你明明是人類，身上卻有貓的味道……
+say	[Portali]\nBut... Would you like to go back to my hometown?\nI'll let you go to the land of Midgard with the new skill I found!\nIt's not free. I'll need canned food!	[波特力]\n不過……要不要回我的家鄉看看？\n我可以用我發現的新技術，送你到米德加德大陸！\n不是免費的喔。我要罐頭！
+menu	Prices?	價格是？
+say	[Portali]\nWhere are you going without canned food...?	[波特力]\n沒有罐頭你要去哪裡……？
+menu	Rune-Midgarts	盧恩-米德加茲王國
+menu	Schwarzwald Republic	秀發茲發德共和國
+menu	Arunafeltz Kingdom	阿盧納貝茲王國
+say	[Portali]\nOkay...	[波特力]\n好吧……
+say	[Portali]\n3 for Rune-Midgarts!\n6 for Schwarzwald, 5 for Arunafeltz.\nSchwarzwald is the nation of prohibited magic, and Arunafeltz seems to have a curse!	[波特力]\n盧恩-米德加茲要3個！\n秀發茲發德要6個，阿盧納貝茲要5個。\n秀發茲發德是禁忌魔法之國，阿盧納貝茲好像有詛咒！
+say	[Portali]\nThen to {*}~	[波特力]\n那就前往{*}～
+say	[Pipielle]\nWow, this is nice weather. Do you like this kind of weather, too? But I need to do my work now.	[皮皮葉兒]\n哇，天氣真好。你也喜歡這種天氣嗎？不過我現在得工作了。
+say	[Pipielle]\nI would ask for your help, if you were a stronger advanturer...	[皮皮葉兒]\n如果你是更強一點的冒險家，我就會請你幫忙了……
+say	^770099This cat is working on something, but she asks for help above level 60.^000000	^770099這隻貓正在做些什麼，不過她只找60級以上的人幫忙。^000000
+say	[Pipielle]\nWould you come here and open your bag for me?	[皮皮葉兒]\n可以過來把你的包包打開給我看看嗎？
+say	[Pipielle]\nThere are many beautiful fish around here. So I feel my heart beating standing here.	[皮皮葉兒]\n這附近有好多漂亮的魚。所以我站在這裡就覺得心跳加速。
+menu	I think my heart is beating faster...	我好像也心跳加速了……
+say	[Pipielle]\nHow come you only know about eating! My heart doesn't only beat for food.	[皮皮葉兒]\n你怎麼只知道吃！我的心跳可不是只為了食物。
+say	[Pipielle]\nI've studied at a human university before and I learned to speak there so don't treat me like some animal.	[皮皮葉兒]\n我以前在人類的大學唸過書，在那裡學會說話的，所以別把我當成一般動物。
+say	[Pipielle]\nI am a scholar of fish research.\nIt's important for cats to research fish.	[皮皮葉兒]\n我是研究魚類的學者。\n對貓來說，研究魚是很重要的。
+menu	How's your research going?	研究進行得怎麼樣？
+say	[Pipielle]\nI was a good friend of admiral Thomas but our ship hasn't gone back to sea since we arrived here.	[皮皮葉兒]\n我跟湯瑪斯艦長是好朋友，可是自從來到這裡，我們的船就再也沒出過海了。
+say	[Pipielle]\nThe shipmates seem to be pretty lonely.	[皮皮葉兒]\n船員們好像都很寂寞。
+say	[Pipielle]\nA scholar from the university came here to research us and thought it was amazing to find a cat that speaks his language already.\nSo he's been helping me teach the others.	[皮皮葉兒]\n大學裡有位學者來這裡研究我們，發現竟然有貓已經會說他的語言，覺得很驚奇。\n所以他一直在幫我教其他貓。
+menu	Is that why I understand all the cats?	所以我才聽得懂所有貓說的話？
+say	[Pipielle]\nYes, exactly!\nI was one of the few cats who could talk to humans before that scholar arrived.	[皮皮葉兒]\n對，沒錯！\n在那位學者來之前，我是少數能跟人類說話的貓之一。
+say	[Pipielle]\nAnyways, now I'm collecting specimens to study the monsters here. I hope you can help me.	[皮皮葉兒]\n總之，我現在正在收集標本，研究這裡的魔物。希望你能幫我。
+menu	I have to decline.	我只好拒絕了。
+say	[Pipielle]\nOh, okay. If you change your mind, please come again.	[皮皮葉兒]\n喔，好吧。如果你改變主意，請再來找我。
+say	[Pipielle]\nThere is a monster called a Pouring who's eating all fish in the Octopus and Culvert dungeon.	[皮皮葉兒]\n章魚洞窟和地下水道裡，有一種叫波淋的魔物把魚都吃光了。
+say	[Pipielle]\nIt suddenly appeared during the winter, so could you collect the specimens of Unidentified Fish after getting rid of it?	[皮皮葉兒]\n牠是冬天突然出現的，可以請你消滅牠之後，幫我收集不明魚類的標本嗎？
+say	[Pipielle]\nYou can get Unidentified Fish from the Pouring monsters, so please collect 30 of them.	[皮皮葉兒]\n打倒波淋就能得到不明魚類，請收集30個。
+say	[Pipielle]\nOh, thank you! I will take these specimens.	[皮皮葉兒]\n喔，謝謝你！這些標本我收下了。
+say	[Pipielle]\nI want to give you something, but the last one is out of stock now so I will just write your name here.	[皮皮葉兒]\n我很想送你點東西，可是最後一個剛好沒貨了，我就先把你的名字寫在這裡吧。
+say	[Pipielle]\nI can give you good news even from a distance, but it's only possible if I am really lucky...	[皮皮葉兒]\n就算隔得很遠，我也能把好消息帶給你，只是要運氣真的很好才行……
+say	[Pipielle]\nI'm sorry, but please collect 30 Unidentified Fish specimens.	[皮皮葉兒]\n不好意思，請幫我收集30個不明魚類的標本。
+say	[Pipielle]\nOh, you met admiral Tomas... how was it?	[皮皮葉兒]\n喔，你見到湯瑪斯艦長了……覺得怎麼樣？
+menu	He looks gentle	他看起來很溫和
+menu	He looks terrible	他看起來很可怕
+say	[Pipielle]\nHmm...\nFrankly speaking, I was a real fan of Admiral Tomas. Can you take responsibility for your word?	[皮皮葉兒]\n嗯……\n老實說，我可是湯瑪斯艦長的忠實粉絲。你說這種話要負責喔？
+menu	Just kidding!	開玩笑的啦！
+menu	Oh yes, he was really terrible!	喔對，他真的很可怕！
+say	[Pipielle]\nIs he?\nOkay, it really depends on personal taste...	[皮皮葉兒]\n是嗎？\n好吧，這真的是看個人喜好……
+say	[Pipielle]\nIs he?\nI knew you would say so.	[皮皮葉兒]\n是嗎？\n我就知道你會這麼說。
+say	[Pipielle]\nAdmiral Tomas is a legendary figure who has led all of us in voyaging to this island. I think it was the happiest moment in my life.	[皮皮葉兒]\n湯瑪斯艦長是帶領我們所有人航行到這座島的傳奇人物。我覺得那是我這輩子最幸福的時光。
+say	[Pipielle]\nPlease help him a lot. There are not many people to trust. This is my personal request.	[皮皮葉兒]\n請多多幫助他。值得信任的人不多。這是我個人的請求。
+say	[Pipielle]\nAnd this is a small gift for looking after admiral Tomas.	[皮皮葉兒]\n還有，這是謝謝你照顧湯瑪斯艦長的小禮物。
+say	^0000ffReceived 200 E Class Coins.^000000	^0000ff獲得了200個E級代幣。^000000
+say	- Can't go next step due to having too many items. -	- 物品太多，無法進行下一步。 -
+say	[Gobonge]\nHmm, investigation is not enough.\nWe need go back to basic point.\nCome again tomorrow.\nI might be in pain of stomach\nlike usual.	[貓小空]\n嗯，調查還不夠。\n得回到原點才行。\n明天再來吧。\n我大概又會\n跟平常一樣肚子痛。
+say	[Gobonge]\nAre you here to help\nor to get help?\nYou look so weak, haha...\nGo and hunt more Porings!	[貓小空]\n你是來幫忙的，\n還是來討救兵的？\n看你弱成這樣，哈哈……\n去多打幾隻波利吧！
+say	[Gobonge]\nWill you listen my sorrow?	[貓小空]\n你願意聽聽我的傷心事嗎？
+menu	Sure I will.	當然願意。
+say	[Gobonge]\nThis is a sad story.\nAs usual, I unpacked the bag\nto see strange cats\nto show them.	[貓小空]\n這是個悲傷的故事。\n跟往常一樣，我把搶來的包袱打開，\n要給那些奇怪的貓瞧瞧。
+say	[Gobonge]\nThere were lots of cans.\nI thougt it was new due to different shape\nbut it was bad cans!\nI ate too much and\ngot in bed right away\nso I can't do anything...	[貓小空]\n裡面有好多罐頭。\n形狀不一樣，我還以為是新貨，\n結果是壞掉的罐頭！\n我吃太多，\n馬上就躺平在床上，\n什麼事都做不了……
+say	[Gobonge]\nAnd by the way, you have...\nnice colthes.\nI can't let you go,\nthat hurts me so badly!	[貓小空]\n對了，你身上……\n穿得挺不錯的嘛。\n本來不能放你走的，\n可是我肚子痛得要命！
+menu	You deserve the pain!	你活該痛死！
+menu	Need help?	需要幫忙嗎？
+say	[Gobonge]\nYes you are!	[貓小空]\n你說對了！
+say	[Gobonge]\nYou know what care is.\nPlease find the bad provider\nand revenge our enemy!	[貓小空]\n你懂得關心別人嘛。\n去把那個賣壞罐頭的傢伙找出來，\n替我們報仇！
+menu	No, I don't want to!	不，我才不要！
+say	[{*}]\nFor the peace in Malangdo,\njust lay in bed forever.	[{*}]\n為了綿綿島的和平，\n你就永遠躺在床上吧。
+say	[Gobonge]\nI will!\nI will have your peace first once I get well!	[貓小空]\n好啊！\n等我病好了，\n第一個就先搶走你的和平！
+say	[Gobonge]\nOkay, you can do it?\nThe enemy must be near the dock\nwhere we got the bundle.\nWe should get them to help\nour cats' well-being!	[貓小空]\n好，你辦得到吧？\n仇人一定就在\n我們拿到那包東西的碼頭附近。\n為了我們貓咪的安康，\n一定要抓到他們！
+say	[Gobonge]\nWhy are you here!\nIf I am usual, I will engrave something\nwith your tear...\nLet your bag be here instead!	[貓小空]\n你來幹嘛！\n要是平常，我早就讓你\n哭著留下點什麼了……\n把你的包包留下來代替吧！
+say	[Gobonge]\nThe enemy must be near the dock\nwhere we got the bundle.\nWe should get them to help\nour cats' well-being!	[貓小空]\n仇人一定就在\n我們拿到那包東西的碼頭附近。\n為了我們貓咪的安康，\n一定要抓到他們！
+say	[Gobonge]\nI am so tired due to\nlack of forbidden bad activity.	[貓小空]\n沒辦法幹壞事，\n我渾身都不對勁。
+say	[Gobonge]\nWas it from raccoon that made us pain in stomach?\nOh bad raccoon!\nI feel stomachache again from this anger!\nAll right, I will show my power once\nI can get out of bed.	[貓小空]\n害我們肚子痛的是狸貓嗎？\n可惡的狸貓！\n氣得我肚子又痛起來了！\n好，等我能下床，\n就讓他們見識見識我的厲害。
+say	[Gobonge]\nI need time to concentrate on my stomachache.\nYou can go now!	[貓小空]\n我得專心對付我的肚子痛。\n你可以走了！
+say	[Gobonge]\nHow do you know the source of bad can?\nDo you have time to do slow at the moment?	[貓小空]\n你怎麼知道壞罐頭是從哪來的？\n你現在有空在這裡慢慢來嗎？
+say	[Gobonge]\nThe Patrol Leader wants to go back to\nbad world as soon as possible.\nI want you to go first to soothe him instead.\nHow about it?	[貓小空]\n巡守隊長想盡快\n重回壞蛋的世界。\n我想請你代替我們先去安撫他。\n怎麼樣？
+menu	It's troublsome, I quit.	好麻煩，我不幹了。
+menu	Sure I will!	好啊，我去！
+say	[Gobonge]\nHaha, you think it is a bad word.\nI want you to be one of our staffs.	[貓小空]\n哈哈，你以為我在說壞話。\n我是想讓你當我們的一員。
+say	[Gobonge]\nSorry, but you should go now\nso that I can concentrate on my stomachache.	[貓小空]\n抱歉，你現在該走了，\n我得專心對付我的肚子痛。
+say	[Gobonge]\nAll right, then I will have time\nto concentrate on my stomachache.	[貓小空]\n好，那我就有時間\n專心對付我的肚子痛了。
+say	[Gobonge]\nGo and have fun with the Patrol Leader!	[貓小空]\n去跟巡守隊長好好玩吧！
+say	[Gobonge]\nInstead of us, you did bad behavior.\nGood to hear that?\nThis is what teacher see best pupil?	[貓小空]\n你代替我們幹了壞事。\n聽到這個很開心吧？\n這就是老師看到得意門生的心情嗎？
+say	[Gobonge]\nYou deserve a reward!\nI need to get some more rest,\nso let's investigate tomorrow!	[貓小空]\n你應該得到獎勵！\n我還得再多休息一下，\n我們明天再調查吧！
+say	[Gobonge]\nCome again tomorrow.\nI might be in pain of stomach\nlike usual.	[貓小空]\n明天再來吧。\n我大概又會\n跟平常一樣肚子痛。
+say	[Gobulee]\nWhat a time to show up!\nYou should come around when we're healthy.	[貓小巽]\n怎麼偏偏這時候來！\n你應該趁我們身體健康的時候來才對。
+say	[Gobyungee]\nI can't even look another cat in the eye since I'm too sick to be doin' crimes properly.	[貓皮皮]\n我病得連壞事都幹不好，根本不敢正眼看其他貓。
+say	[Gosigee]\nI wish I had some peppy bistmuth pills...\nMeanwhile the Captain only thinks about catching the bad guys and getting revenge!\n...	[貓球球]\n要是有能提振精神的胃腸藥就好了……\n老大卻只想著抓壞人報仇！\n……
+say	[Gosigee]\nHow can we follow someone so single-minded!	[貓球球]\n這麼死腦筋的老大，叫我們怎麼跟啊！
+say	[Gonanee]\nWe are the only violent gang in Malangdo and we are very proud.\nI don't feel right just lying in bed.	[貓元元]\n我們是綿綿島唯一的暴力幫派，我們非常自豪。\n光躺在床上讓我渾身不對勁。
+say	[Godoree]\nI saw unfamiliar cats around\nthe dock recently.\nAre they tourists?\nI should -inspect- their pockets\nonce I'm better...	[貓酷比]\n最近我在碼頭附近\n看到一些陌生的貓。\n是觀光客嗎？\n等我好了，得去「檢查」\n一下他們的口袋……
+say	He appears to be listening intently.\nUpon hearing you approach, he pretends to be completely oblivious.	他似乎正專心地偷聽著什麼。\n一察覺你靠近，就假裝什麼都不知道。
+say	[Suspious Dealer]\nOh the pain, oh the pain of it all...	[可疑的商人]\n哎喲好痛，真是痛死了……
+say	On listening to the story for\na while, he pretends to be indifferent once hearing someone's noise.	他偷聽了一陣子，\n一聽到有人的動靜，就裝作漠不關心。
+say	[Suspious Dealer]\nCould it BE any smoggier today?	[可疑的商人]\n今天的霧霾還能再更重一點嗎？
+say	[A Foolish Cat]\nIf you stay here, you\ncan hear all they're saying.\nDon't know exactly what, but\nyou do hear everything.\nHehehe...	[傻貓]\n待在這裡的話，\n就能聽到他們說的話。\n雖然不知道在說什麼，\n但全都聽得到。\n嘿嘿嘿……
+say	You hear a conversation between the Suspious Dealers.	你聽到了可疑商人之間的對話。
+say	[Suspious Dealer]\nBecause unexpected robbery at that moment...\nour great work has delayed.	[可疑的商人]\n都怪那時候突然被搶……\n我們的大事才會延誤。
+say	[Very Suspious Dealer]\nDo not worry about the thing, I placed it near balloon bag where\nShip Navi is in the north, and I hid it perfectly.	[非常可疑的商人]\n那東西不用擔心，我放在北邊\n納比號的氣囊附近，\n藏得很完美。
+say	You need to check a place near north of balloon bag in ship Navi.	得去納比號北邊的氣囊附近查看一下。
+say	You still hear a suspicious conversation.	你還是聽得到可疑的對話。
+say	[Suspious Dealer]\nBut near the balloon bag is still\nworrying so much!	[可疑的商人]\n可是放在氣囊附近\n還是讓人很擔心啊！
+say	[Very Suspious Dealer]\nOh how cowardly you are!\nI hid it in ship Navi perfectly.\nRelax!	[非常可疑的商人]\n哎呀，你真是膽小！\n我把它藏在納比號上，藏得很完美。\n放輕鬆！
+say	[Suspious Dealer]\nThe rest of part is in staffs.\nWe should believe.	[可疑的商人]\n剩下的就交給手下了。\n我們只能相信他們。
+say	We need to investigate Navi first.\nLet's see other guys in ship Navi.	得先調查納比號。\n去看看納比號上的其他傢伙吧。
+say	[Suspious Dealer]\nStar candy is still healthy,\nwhat happens?	[可疑的商人]\n星星糖到現在還好好的，\n這是怎麼回事？
+say	[Very Suspious Dealer]\nNo way...\nWe should get more bad cans.	[非常可疑的商人]\n不會吧……\n我們得再多弄點壞罐頭。
+say	There's a memo.	有一張紙條。
+say	[Memo]\nHere is not what we wanted, huh!	[紙條]\n這裡不是我們要的地方嘛！
+say	...do listen the conversation of merchant.	……仔細聽聽商人們的對話吧。
+say	[Awfully Suspious Dealer]\nWe quit selling them, find another merchant!	[超級可疑的商人]\n我們不賣那些了，去找別的商人吧！
+say	[Awfully Suspious Dealer]\nBad cans?\nDue to lots of work in here\ncan't have a short time to talk?	[超級可疑的商人]\n壞罐頭？\n我在這裡工作很多，\n沒空跟你聊天啦？
+menu	Look suspicious?	你看起來很可疑喔？
+menu	I knew all things here!	這裡的事我全都知道了！
+say	[Awfully Suspious Dealer]\nI have a same boat with you!	[超級可疑的商人]\n我跟你是同一條船上的啦！
+say	[Awfully Suspious Dealer]\n...\nYou searched the lounge of ship Navi?\n...	[超級可疑的商人]\n……\n你搜過納比號的休息室了？\n……
+say	[Awfully Suspious Dealer]\nIt looks wrong place~\nGo and do other things~!	[超級可疑的商人]\n看來你找錯地方了～\n去做別的事吧～！
+say	You need to search lounge of ship Navi?	要去搜查納比號的休息室嗎？
+say	[Awfully Suspious Dealer]\nA thought to search Gozangee around ship Navi\nis like to ride a skill\nwith frying pan, it is idiot things.\nI do not recommend.	[超級可疑的商人]\n想在納比號附近搜查貓奇奇，\n就像拿平底鍋去學技能一樣，\n是白癡才會做的事。\n我不建議。
+say	[Awfully Suspious Dealer]\nYou searched the lounge of ship Navi?\nBut still nothing in hand.\nI told you there's nothing.\n...	[超級可疑的商人]\n你搜過納比號的休息室了？\n可是手上還是什麼都沒有。\n我就說那裡什麼都沒有吧。\n……
+say	[Awfully Suspious Dealer]\n...there must be something...	[超級可疑的商人]\n……一定有什麼東西……
+say	[Awfully Suspious Dealer]\nOh! That's ^0000FFa sack of bad cans^000000, isn't it?\nWhere did you get it? Amazing!	[超級可疑的商人]\n喔！那不是^0000FF一袋壞罐頭^000000嗎？\n你從哪裡弄來的？太厲害了！
+menu	Do not pretend not to know!	別再裝傻了！
+menu	Need to show them our general!	得讓他們見識一下我們老大的厲害！
+say	[Awfully Suspious Dealer]\nIt just looks wonderful.\nThere's nothing more to have?	[超級可疑的商人]\n看起來真不錯。\n沒有別的了嗎？
+say	[Awfully Suspious Dealer]\nRelax!\nLet's have smile and fun with only ours.	[超級可疑的商人]\n放輕鬆！\n就我們自己人，開開心心笑一笑嘛。
+say	[Awfully Suspious Dealer]\nTo be honest, I am a member of raccoon hurray team.\nA homeless community of raccoons\nbecame a black market group.\nI will make headquater of raccoon hurray team here\nafter kick out group of cats.	[超級可疑的商人]\n老實說，我是狸貓萬歲隊的成員。\n一群無家可歸的狸貓\n組成了黑市集團。\n等把那群貓趕出去之後，\n我要在這裡建立狸貓萬歲隊的總部。
+menu	Are you the leader?	你是首領嗎？
+menu	Let me clear the usage of bad can.	說清楚壞罐頭的用途。
+menu	Can it be worked as you want?	事情會照你想的那樣發展嗎？
+say	[Awfully Suspious Dealer]\nThis is thankful misunderstanding,\nI am just little staff.\nI don't know who the leader is.	[超級可疑的商人]\n這真是令人感激的誤會，\n我只是個小嘍囉。\n我也不知道首領是誰。
+say	[Awfully Suspious Dealer]\nThat is...\nfor food...\nDon't ask me more, please!	[超級可疑的商人]\n那是……\n拿來吃的……\n拜託別再問了！
+say	[Awfully Suspious Dealer]\nYou look down out raccoon hurray team?\nLook more! To my star candy who stands island\nI will make them have stomachache\nwith lots of bad cans.\nAren't you expecting?	[超級可疑的商人]\n你小看我們狸貓萬歲隊嗎？\n再看清楚點！我要用一大堆壞罐頭，\n讓撐著這座島的星星糖\n吃到肚子痛。\n你不期待嗎？
+say	[Awfully Suspious Dealer]\nI can't make him eat with my hand,\nto creature in shining coral area that is basic food of star candy\nI am still feeding them with bad cans.\nYou must see amazing reaction, just wait!	[超級可疑的商人]\n我沒辦法親手餵她吃，\n所以就拿壞罐頭\n餵給星光珊瑚地區裡\n那些星星糖的主食生物。\n你一定會看到驚人的反應，等著瞧吧！
+say	The situation is serious.\nOnce the cats figure out,\nyou might be confused.\nLet's withdraw the bad cans first,\nlocated in the shining coral area.	事態很嚴重。\n要是被貓咪們發現，\n你可能會被誤會。\n先去星光珊瑚地區\n把壞罐頭收回來吧。
+say	[Awfully Suspious Dealer]\nPlese forget what I have told you.\nPlease...\nAfter you got 30 pcs of bad cans\nin shining coral area\ndo not tell the cats\nor report this fact!	[超級可疑的商人]\n請忘了我剛才說的話。\n拜託……\n你在星光珊瑚地區\n收集到30個壞罐頭之後，\n千萬別告訴貓咪們，\n也別去報告這件事！
+say	[Awfully Suspious Dealer]\nSo you reported all things?\n...\nNow it's time to live a new life\nof group for hair tufts...	[超級可疑的商人]\n所以你全都報告了？\n……\n看來是時候加入毛球幫\n重新做人了……
+say	[Gozangee]\nI have too much pain in my stomach...\nShould endure myself!\n...do bad activity...	[貓奇奇]\n我的肚子痛死了……\n得忍住才行！\n……去幹壞事……
+say	- You have too many items. -	- 你的物品太多了。 -
+say	I came to...\nknow a thing that shouldn't be\nappeared to anyone.\nJust pretend that I didn't see this.	我好像……\n知道了一件\n不該讓任何人知道的事。\n就當作沒看到吧。
+say	This is...!\n...	這是……！\n……
+say	A sack that carrying bad cans.	一個裝著壞罐頭的袋子。
+say	Let's bring this to a guy who\nis in Awfully Suspious Dealer in deck.	把這個拿去給\n甲板上那個超級可疑的商人吧。
+say	I saw a sack of bad cans.\nlocated on the deck.\nLet's bring this to a guy who\nis in Awfully Suspious Dealer in deck.	我看到了一袋壞罐頭，\n就放在甲板上。\n把這個拿去給\n甲板上那個超級可疑的商人吧。
+say	[Patrol Leader]\nBe careful of distribution for\nbad cans recently in here\nso should be noticed.	[巡守隊長]\n最近這裡有壞罐頭在流通，\n要多加注意，\n應該要公告一下。
+say	[Patrol Leader]\nSo you are going to do bad activity instead of\ngroup of hair tufts lying in bed?\nIt's gonna be exciting!\nSo excited...	[巡守隊長]\n所以你要代替躺在床上的毛球幫\n去幹壞事？\n一定會很刺激！\n好興奮……
+say	[Patrol Leader]\nGobonge and his friends\nliked to torment ^0000FFRed Eruma^000000 in shining\ncoral area more than anything.	[巡守隊長]\n貓小空和他的朋友們\n最喜歡欺負星光珊瑚地區的\n^0000FF紅海星^000000了。
+say	[Patrol Leader]\nReport to me after tormenting 20 ^0000FFRed Eruma^000000\nfor a while.\nI will scold you as Patrol Leader!	[巡守隊長]\n去欺負20隻^0000FF紅海星^000000\n一陣子之後再來向我報告。\n我會以巡守隊長的身分罵你一頓！
+menu	What Patrol Leader do like this?	巡守隊長怎麼會做這種事？
+menu	Cheer up!!	加油！！
+say	[Patrol Leader]\nThis is what my flavor to do this!	[巡守隊長]\n這就是我的興趣啊！
+say	[Patrol Leader]\nI will expect various bad activities.	[巡守隊長]\n我很期待各種壞事喔。
+say	[Patrol Leader]\nWow, you did to ^0000FFRed Eruma^000000 so badly!\nI am impressed at your work.	[巡守隊長]\n哇，你把^0000FF紅海星^000000欺負得好慘！\n你的表現讓我佩服。
+say	[Crime Prevention Staff]\nCaptain, we have work again, right?	[巡查隊員]\n隊長，我們又有工作了，對吧？
+say	[Patrol Leader]\nHide your tears and save your tears!\nYou should cry when having a clue for bad activity\nat crime spot!	[巡守隊長]\n把眼淚藏起來，留著吧！\n等在犯罪現場找到壞事的線索時\n再哭！
+say	[Patrol Leader]\nI will scold you once the investigation is over!\nVisit Gobonge now.	[巡守隊長]\n調查結束後我再罵你！\n現在去找貓小空吧。
+say	[Patrol Leader]\nInside of starry coral area,\nreport to me after tormenting 20 ^0000FFRed Eruma^000000\nfor a while.\nI will scold you as Patrol Leader!	[巡守隊長]\n去星光珊瑚地區裡\n欺負20隻^0000FF紅海星^000000\n一陣子之後再來向我報告。\n我會以巡守隊長的身分罵你一頓！
+say	[Patrol Leader]\nI will scold you once the investigation\nis over!\nvisit Gobonge now.	[巡守隊長]\n調查結束後\n我再罵你！\n現在去找貓小空吧。
+say	[Crime Prevention Staff]\nA work to do means happy things!\nI ask you to do various bad activities!	[巡查隊員]\n有工作做就是幸福！\n拜託你多幹點各種壞事！
+say	[Crime Prevention Staff]\nA group of cats that\nate bad cans got\npain in stomache.\nThey are lying at the north\nof place but still rolling with anger.	[巡查隊員]\n有一群貓\n吃了壞罐頭\n肚子痛。\n他們躺在這地方的北邊，\n但還是氣得在床上打滾。
+say	[Crime Prevention Staff]\nHaha... the village is becoming\npeaceful and calm, but feels\nsomewhat empty. This is not\nusual scene that we can have.\nLet's see there?	[巡查隊員]\n哈哈……村子變得\n平靜又安寧，但總覺得\n有點空虛。這可不是\n平常看得到的景象。\n要不要去那邊看看？
+say	[Helper]\nWhat is this security code?\nGo away!	[小幫手]\n這是什麼安全碼？\n走開！
+say	[Helper]\nChoose now, hurry!	[小幫手]\n快選，快點！
+menu	NPC appear!	NPC出現！
+menu	NPC walkout!	NPC退場！
+menu	Reset setitem	重設setitem
+menu	30 pcs of bad cans	30個壞罐頭
+menu	Just before collecting cans	收集罐頭之前
+menu	Start quest for Patrol Leader	開始巡守隊長的任務
+say	[Helper]\nFirst appearance!	[小幫手]\n第一次出現！
+say	[Helper]\nWalk out!	[小幫手]\n退場！
+say	[Helper]\nYap!	[小幫手]\n呀！
+say	[Helper]\nOwing?	[小幫手]\n欠著？
+say	- You have too many items so you can't continue the quest. -	- 你的物品太多，無法繼續任務。 -
+say	Sailor cat is crying sadly.	水手貓正在傷心地哭泣。
+say	[Cleanyang]\nMeow neow meoow\nWhat... Meow .. Something... going... Heuheung~\nYou don't have to know. Meow heuheuheuk... 	[貓可莉]\n喵嗚喵～喵嗚\n什麼……喵……有什麼……在……嗚嗚～\n你不需要知道。喵嗚嗚嗚……
+say	He does not continue to talk.\nHe might say like that with shaking his head.\n'You are still young. That is why you don't understand my anguish and sadness...'	他說不下去了。\n他大概正搖著頭，想說：\n「你還年輕，所以不懂我的苦惱和悲傷……」
+say	It is much better to do not know.	還是不知道比較好。
+say	[Cleanyang]\nMeow meow meoooow~\nWhat is going on... Heu... heuk...\nYou don't have to know. Heu... heuk...	[貓可莉]\n喵喵喵嗚～\n到底是怎麼回事……嗚……嗚嗚……\n你不需要知道。嗚……嗚嗚……
+say	Could not continue talk.	沒辦法繼續交談。
+menu	Cheer him up.	安慰他。
+say	I comforted his wounded heart just standing by him.	我只是靜靜站在他身邊，安慰他受傷的心。
+say	[Cleanyang]\nThis is unjust... Heuheuk...\nThe chef... He always gives me scolding.	[貓可莉]\n太冤枉了……嗚嗚……\n主廚……他老是罵我。
+say	[Cleanyang]\nI always clean up diligently.\nI have no idea where they are from... Heuheuk...\nThey penetrated into the ingredients...	[貓可莉]\n我明明每次都很認真打掃。\n根本不知道牠們是從哪來的……嗚嗚……\n牠們鑽進食材裡了……
+say	[Cleanyang]\nYes, they are fast, small, hard and shiny black.\nMeow... Also, white and wriggled...\nMy chef is so clean.	[貓可莉]\n對，牠們又快、又小、又硬，黑得發亮。\n喵……還有白白的、會扭來扭去的……\n我們主廚超愛乾淨的。
+say	[Cleanyang]\nIt's ok. Clean, vermin and\nwhatever... the unfair thing is\nthat I really killed vermin as well, meow.\nIn addition, I clean up diligently.	[貓可莉]\n沒關係。打掃、害蟲什麼的……\n不公平的是，\n我真的也有消滅害蟲啊，喵。\n而且我打掃得很認真。
+say	[Cleanyang]\nBy the way, they are coming over and over again.\nI don't know where they are from.	[貓可莉]\n可是牠們還是一而再、再而三地跑出來。\n我真的不知道牠們是從哪來的。
+menu	Don't ask anymore.	別再問了。
+menu	Asking for the place of vermin came.	詢問害蟲是從哪裡來的。
+say	[Cleanyang]\n...what's wrong with your face?\nAre you afraid of sending on an errand?\nWhat are you thinking about me... meow, meow...?\nIt's not fair... meow, meow...	[貓可莉]\n……你那是什麼表情？\n怕被我叫去跑腿嗎？\n你到底把我想成什麼了……喵、喵……？\n太不公平了……喵、喵……
+say	Poor sailor cat Cleanyang begins to cry.\nLeave him alone.	可憐的水手貓貓可莉哭了起來。\n讓他靜一靜吧。
+say	[Cleanyang]\nDoes someone will go there and check it?\nPlease, search everywhere of the ship Navi?\nI can't live like this! Meow, meow!	[貓可莉]\n有沒有人能去那邊查看一下？\n拜託，把納比號上上下下都搜一遍好嗎？\n我不能再這樣下去了！喵、喵！
+say	[Cleanyang]\nThere is definitely something I do not know. Meow.\nMeow... I'll clean this place up. Please find something instead of me.	[貓可莉]\n一定有什麼我不知道的事。喵。\n喵……我來打掃這裡。請你代替我去找找看。
+say	You leave the crying cat and move back.	你留下哭泣的貓，往回走。
+say	[Cleanyang]\nUh. What is that? Meow.\nThis is cat's ship biscuit... It might be left for a long time...\nNo way...!	[貓可莉]\n咦。那是什麼？喵。\n這是貓咪船用硬餅乾……好像放了很久……\n不會吧……！
+menu	Yeah, this is it.	對，就是這個。
+say	[Cleanyang]\nThere were infested with insects because sailors hided and left the cat's ship biscuit..\nI got a scolding cause of just teeth grinder?\nMeow!	[貓可莉]\n原來是水手們把貓咪船用硬餅乾藏起來丟著不管，才長滿了蟲……\n我竟然因為區區一塊磨牙餅被罵？\n喵！
+menu	Teeth Grinder?	磨牙餅？
+say	[Cleanyang]\nThat is right, meow.\nThis is stiff-baked bread for preserve easily during sailing, meow.\nIt is too hard, so if you just bite this, probably your canine will be broken, meow.	[貓可莉]\n沒錯，喵。\n這是烤得硬梆梆、方便在航海時保存的麵包，喵。\n它硬到你隨便咬一口，犬齒大概就會斷掉，喵。
+say	[Cleanyang]\nIt is baked with just salt and flour for preserve long time that is why it does not have any taste.\nMore than all..... look at this.	[貓可莉]\n為了能保存很久，只用鹽和麵粉烤成，所以一點味道都沒有。\n最重要的是……你看這個。
+say	Cleanyang breaks cat's ship biscuit with hammer and chisel\nand hit on the floor. Then...	貓可莉用鐵鎚和鑿子敲開貓咪船用硬餅乾，\n往地上一敲。結果……
+say	[Cleanyang]\n........can you see something coming out from here?\nThis is Weevil Bug..........\nIt is such a castle of insects.	[貓可莉]\n……你看到有東西從這裡跑出來了嗎？\n這是象鼻蟲……\n根本就是蟲的城堡。
+say	[Cleanyang]\nMaybe someone really does not want to eat this.\nThese insects are left before we are settled on island and change the menu.	[貓可莉]\n大概是有誰真的很不想吃這個吧。\n這些蟲是在我們定居這座島、換菜單之前就留下來的。
+say	[Cleanyang]\nAfter settled on this island, we did not make cat's ship biscuit due to fresh ingredients.\n........	[貓可莉]\n定居這座島之後，因為有新鮮食材，我們就沒再做貓咪船用硬餅乾了。\n……
+say	[Cleanyang]\nPlease show this to chef and tell him that Cleanyang really cleaned up very well.\nWell... I'm still afraid of chef...\n...please! Meow!	[貓可莉]\n請把這個拿給主廚看，告訴他貓可莉真的有好好打掃。\n那個……我還是很怕主廚……\n……拜託了！喵！
+say	[Cleanyang]\nAh, that cat's ship biscuit is still fine, so just try to eat.\nDo you wonder what is that? It was a great food even though it's not look good...	[貓可莉]\n啊，那塊貓咪船用硬餅乾還能吃，你就吃吃看吧。\n你好奇那是什麼？雖然長得不好看，但它可是很棒的食物……
+say	[Cleanyang]\nPlease search the ship Navi and find the place of origin.\nI just believe you.	[貓可莉]\n請搜一搜納比號，找出蟲是從哪來的。\n我就只能相信你了。
+say	[Cleanyang]\nIf you show cat's ship biscuit to chef and those insects were from there,\nmy misunderstanding will be resolved.	[貓可莉]\n只要把貓咪船用硬餅乾拿給主廚看，證明那些蟲是從那裡來的，\n我的誤會就能解開了。
+menu	Why don't you go by yourself?	你怎麼不自己去？
+say	[Cleanyang]\nUm... I still have to clean up...\nI'm still scared of my chef, so please.	[貓可莉]\n嗯……我還得打掃……\n而且我還是很怕主廚，拜託你了。
+say	[Cleanyang]\nChef gets angry.\nJust beg for mercy!	[貓可莉]\n主廚生氣了。\n快求他饒命啊！
+say	[Cleanyang]\nDid you say that chef was more upset about cat's ship biscuit?\nFrom now, I don't have to crying?	[貓可莉]\n你是說主廚對貓咪船用硬餅乾更生氣？\n那我從今以後就不用再哭了？
+say	[Cleanyang]\nIf chef needs something, Just bring it for him~\nIs that good for each other?	[貓可莉]\n如果主廚需要什麼，你就幫他帶來吧～\n這樣對大家都好吧？
+say	[Cleanyang]\nWhen chef is satisfied and pleased, just come at that time.\nI may not able to clean up until that time because I'm nervous. Meow....	[貓可莉]\n等主廚滿意又高興的時候，你再過來吧。\n在那之前我緊張得大概沒辦法打掃。喵……
+say	[Cleanyang]\nDid you finish work what chef wanted?\nBy the way, why do you make cat's ship biscuit suddenly?	[貓可莉]\n主廚要的東西你弄好了嗎？\n話說回來，為什麼突然要做貓咪船用硬餅乾？
+menu	New menu for you.	要給你們的新菜單。
+say	[Cleanyang]\nMeoooow----!!\nKeemeoooow!!\nNyahuhuh... Kmeoooow!	[貓可莉]\n喵嗚嗚嗚────！！\n嘰喵嗚嗚嗚！！\n喵呼呼……嘰喵嗚嗚！
+say	[Cleanyang]\nNooo!!!!!!!!!!!\nWithout cat's ship biscuit was a heaven. I don't want to go hell again!!!!\nKmeoooow... Kmeoooow... Kmeoooow~	[貓可莉]\n不要啊！！！！！！！！！！！\n沒有貓咪船用硬餅乾的日子是天堂。我不要再回到地獄了！！！！\n嘰喵嗚……嘰喵嗚……嘰喵嗚～
+menu	Tickling under the chin.	搔他的下巴。
+menu	Hit the end of nose.	彈他的鼻頭。
+menu	Tap on butt.	拍他的屁股。
+say	[Cleanyang]\nMeoow... Koleung koleung...\nKyarreung...\nHuahhuah... Golgolgol...	[貓可莉]\n喵嗚……呼嚕呼嚕……\n喵啊嗚……\n哈啊哈啊……咕嚕咕嚕……
+say	[Cleanyang]\nEung Kya-!\nUh nyanyanyanaynyan!\nWhat the heck are you doing!	[貓可莉]\n嗯嘰呀！\n呃喵喵喵喵喵！\n你到底在幹嘛！
+say	[Cleanyang]\nHeu keeyangyang\nHeunyang... Euhnyang-!\nWhat are you doing!	[貓可莉]\n嘿嘰呀呀\n嘿喵……呃喵──！\n你在幹什麼！
+say	[Cleanyang]\nPlease stop...\nNow, be calm.\nI understand that chef's saying and huge plan.	[貓可莉]\n請住手……\n好，我冷靜下來了。\n我明白主廚說的話和他的偉大計畫了。
+say	[Cleanyang]\nHey, human who helped me, you, you!\nCould you do me favor.\nIf the menu will be changed and provide cat's ship biscuit, definitely they appear...	[貓可莉]\n喂，幫過我的人類，就是你，你！\n能再幫我一個忙嗎？\n如果菜單改了，開始供應貓咪船用硬餅乾，他們一定會出現……
+say	[Cleanyang]\nCat the Cat!\nCats who hide cat's ship biscuit secretly.\nNo one says that do not want to eat and throw away because they are scare chef.	[貓可莉]\n就是那些貓！\n偷偷把貓咪船用硬餅乾藏起來的貓。\n大家都怕主廚，沒有人敢說不想吃就拿去丟。
+say	[Cleanyang]\nAbsolutely, they begin to hide cat's ship biscuit...\nAnd it will be infested by insects!\nChef will give a scolding again!	[貓可莉]\n他們一定會開始偷藏貓咪船用硬餅乾……\n然後又會長滿蟲！\n主廚又要罵人了！
+say	[Cleanyang]\nSo let me see you everyday from provided cat's ship biscuit tomorrow.\nYou did good job. This is a token of thanks.	[貓可莉]\n所以從明天開始供應貓咪船用硬餅乾後，請每天都來找我。\n你做得很好。這是謝禮。
+say	[Cleanyang]\nOhohohong...\nEuhohohohong...\nIt's horrible... I got cat's ship biscuit but I don't know when It was made.\nIt's really hard. I almost lost my teeth.	[貓可莉]\n嗚喔喔喔……\n嗚嗚喔喔喔……\n好可怕……我拿到一塊貓咪船用硬餅乾，卻不知道是什麼時候做的。\n好硬啊。我的牙齒差點就沒了。
+say	[Cleanyang]\nChef might forget everything that he gave me a scolding cause of insects.\nHe got a shock by cat's ship biscuit. Is this bigger case than the clean up?	[貓可莉]\n主廚大概已經忘了他因為蟲罵我的事了。\n他被貓咪船用硬餅乾嚇到了。這件事比打掃還嚴重嗎？
+say	[Cleanyang]\nI'm a cleaning cat Cleanyang~\nMeow~\nMake a scratch others' door of house Meow~\nMeow~ Uh? Did you hear it?\nThis is my cleaning song.	[貓可莉]\n我是打掃貓貓可莉～\n喵～\n去抓別人家的門喵～\n喵～咦？你聽到了嗎？\n這是我的打掃之歌。
+say	[Cleanyang]\nBy the way, what is going on?	[貓可莉]\n話說回來，怎麼了嗎？
+menu	It's time to promise~	約定的時間到了～
+menu	I'm here to see the result~	我來看結果了～
+menu	Shake your butt~	扭扭屁股～
+say	[Cleanyang]\nUh? Not yet.\nToday's cat's ship biscuit is not provided yet, so I will know that after wait little bit more.\nIt might be after chef's distribution of cat's ship biscuit.	[貓可莉]\n咦？還沒啦。\n今天的貓咪船用硬餅乾還沒發，再等一下才會知道。\n大概要等主廚發完貓咪船用硬餅乾之後吧。
+say	[Cleanyang]\nMy service to you today.\nRecently, there are 9 spot that hided cat's ship biscuit as well.	[貓可莉]\n今天就告訴你吧。\n最近還有9個地方被藏了貓咪船用硬餅乾。
+say	[Cleanyang]\nSomeone think that good angel took them all as I collected and threw away.\nHe still hide them that place.	[貓可莉]\n有人以為是好心的天使把它們都拿走了，其實是我收起來丟掉的。\n他到現在還藏在那些地方。
+say	[Cleanyang]\nIt is so easy because I don't have to search everywhere, but...\nPlease search the 9 spot where hiding frequently.	[貓可莉]\n不用到處找是很輕鬆啦，不過……\n請去搜一搜那9個常被拿來藏東西的地方。
+say	[Cleanyang]\nIs there guy who hide cat's ship biscuit today?\nProbably there he is?	[貓可莉]\n今天有傢伙藏貓咪船用硬餅乾嗎？\n應該有吧？
+menu	Try to search today.	今天試著找找看。
+menu	Maybe not today.	今天應該沒有吧。
+say	[Cleanyang]\nMy service to you today.\nThe inside of ship Navi, home and cat tower too. Don't even miss a blade of grass.\nSearch everywhere.	[貓可莉]\n今天就告訴你吧。\n納比號裡面、房子裡和貓塔也要找。一根草都不要放過。\n到處都找找看。
+say	[Cleanyang]\nDo you think so?\nIf so, It's good thing.\nAnyway, It is not infested of insects due to we find them and remove right away.\nThat's enough.	[貓可莉]\n你這麼覺得嗎？\n真是這樣的話就太好了。\n總之，只要我們一發現就馬上清掉，就不會長蟲。\n這樣就夠了。
+say	[Cleanyang]\nUm? Nobody request for collecting cat's ship biscuit today.\nBy the way, what is the result report?\nAre you sick?	[貓可莉]\n嗯？今天沒人拜託你收集貓咪船用硬餅乾啊。\n話說回來，結果報告是什麼？\n你生病了嗎？
+say	[Cleanyang]\nUm, the rising cat's ship biscuit spot!\nDid you collect all fully?\nI guess this is pretty enough.	[貓可莉]\n嗯，冒出貓咪船用硬餅乾的地方！\n你全都收齊了嗎？\n我想這樣應該夠了。
+say	[Cleanyang]\nJust take all finding cat's ship biscuit.\nTaste is not bad and have a resilient too...	[貓可莉]\n找到的貓咪船用硬餅乾你就全部拿走吧。\n味道不差，而且很有嚼勁……
+say	[Cleanyang]\nOk today's work is enough. Please come tomorrow!\nThere will be tomorrow's cat's ship biscuit!\nNya hahahong~	[貓可莉]\n好，今天的工作就到這裡。明天再來吧！\n明天也會有明天的貓咪船用硬餅乾！\n喵哈哈哈～
+say	[Cleanyang]\nDid you find all of them?	[貓可莉]\n你全都找到了嗎？
+say	[Cleanyang]\nIt is so easy because I don't have to search everywhere, but\nplease search the 9 spot where hiding frequently.	[貓可莉]\n不用到處找是很輕鬆啦，不過\n請去搜一搜那9個常被拿來藏東西的地方。
+say	[Cleanyang]\nMeooow-!\nWhat are you doing? Meow!\nGoreureureung...	[貓可莉]\n喵嗚嗚──！\n你在幹嘛？喵！\n咕嚕嚕嚕……
+say	[Cleanyang]\nHmhm.\nHey, don't do that.\n...isn't it a crime? Meow.	[貓可莉]\n嗯哼。\n喂，別這樣。\n……這不是犯罪嗎？喵。
+say	Lots of junk are piled up in a corner of captain's room.\nCleanyang might not clean in a corner because it is not within his hand.	船長室的角落堆了一大堆雜物。\n那個角落大概是貓可莉的手搆不到，所以沒打掃到吧。
+say	[Admiral Thomas]\nUh? What are you doing over there?\nDo not touch that!	[湯瑪斯艦長]\n嗯？你在那邊做什麼？\n別碰那個！
+menu	I'll clean up!	我來打掃！
+say	[Admiral Thomas]\nWe have a common interest to talk.\nThere is no reason to search there like you.\nPlease leave me alone.	[湯瑪斯艦長]\n我們有共同的話題可以聊。\n沒有理由讓你那樣翻找那裡。\n請別管我。
+say	Ignoring Thomas and search under the junk.\nAnd at that time...	不理會湯瑪斯，往雜物底下翻找。\n就在這時……
+say	The place where the black shadow just passed, I don't how long been it is left.\nFind a cat's ship biscuit.	在黑影剛剛竄過的地方，找到了一塊不知道放了多久的貓咪船用硬餅乾。
+say	I guess I searched pretty enough.\nLet's tell Cleanyang that is infested of insects due to cat's ship biscuit is left long time.	看來找得差不多了。\n去告訴貓可莉，是因為貓咪船用硬餅乾放太久才長蟲的吧。
+say	It was one of reason that the insects are appeared.	這是長蟲的原因之一。
+say	It used to be habitat of insects because someone left cat's ship biscuit.\nI think it's ok now due to we removed all of them.	這裡曾因為有人丟著貓咪船用硬餅乾，成了蟲的窩。\n現在都清掉了，應該沒問題了。
+say	Lots of junk are piled up in a corner of captain's room.\nCleanyng might not clean in a corner because it is not within his hand.\nHe reached out and search under the junk.	船長室的角落堆了一大堆雜物。\n那個角落大概是貓可莉的手搆不到，所以沒打掃到吧。\n伸手往雜物底下翻找。
+say	And at that time...\nThe place where the dark shadow just passed, find a cat's ship biscuit that is hided recently.	就在這時……\n在黑影剛剛竄過的地方，找到了一塊最近才被藏起來的貓咪船用硬餅乾。
+say	I don't have any business here.	我在這裡沒什麼事。
+say	This is ventilation window on the floor. It is really close to Cooking table\nI'm trying to ignore that but it is on my mind. What should I do?	這是地板上的通風口，就在料理台旁邊。\n想不理它，卻又一直很在意。該怎麼辦？
+menu	Just look roughly.	隨便看一下就好。
+say	I looked at the ventilation window well, but did not find any problem.	仔細看了通風口，沒發現什麼問題。
+say	It looks good from the top... I took it off because it's on my mind.\nI can see something the bottom of way of ventilation.\nAnd at that time...	從上面看是沒問題……但實在很在意，就把蓋子拆了下來。\n看到通風管底部好像有什麼東西。\n就在這時……
+say	The place where the dark shadow just passed, I don't how long been it is left.\nFind a cat's ship biscuit.	在黑影剛剛竄過的地方，找到了一塊不知道放了多久的貓咪船用硬餅乾。
+say	This is bed for sailors. There is too much hair and so messy.\nAt the corner of under the bed is does not reached hand so I'm thinking too much about that.	這是水手們的床。毛好多，亂七八糟的。\n床底下的角落手搆不到，讓人很在意。
+menu	Raise the matress slightly.	稍微掀起床墊。
+menu	Search under the bed.	搜查床底下。
+say	I slightly push and raise the part that touched edge of wall.\nAnd at that time...	把靠牆邊的那一側稍微推起來。\n就在這時……
+say	I searched under the bed, but I didn't find any problem.\nMaybe Cleanyang cleaned up. It's pretty good condition.	搜了床底下，沒發現什麼問題。\n大概是貓可莉打掃過了吧，狀況還挺好的。
+say	The bed for sailors.\nLots of cat's hair are attached.	水手們的床。\n沾滿了貓毛。
+say	Many weeds are growing in rest area near cat tower.\nIt's easily ignored, so it's on my mind.	貓塔旁的休息區長了很多雜草。\n這種地方很容易被忽略，讓人很在意。
+menu	Search through the weeds.	在雜草堆裡翻找。
+menu	Search under the chair.	搜查椅子底下。
+say	I decide to search the forest that out of people's eye.\nAnd at that time...	決定搜查一下沒人注意的草叢。\n就在這時……
+say	From the place where Dark shadow just passed and someone hided recently.\nFind a cat's ship biscuit.	在黑影剛剛竄過、有人最近藏東西的地方，\n找到了一塊貓咪船用硬餅乾。
+say	I searched under the chair in rest area, but I didn't find any problem.\nIt's pretty good condition even though it's outside.	搜了休息區的椅子底下，沒發現什麼問題。\n雖然在戶外，狀況還挺好的。
+say	Many weeds are growing in rest area near cat tower.\nWe already collected hiding cat's ship biscuit here.	貓塔旁的休息區長了很多雜草。\n這裡藏的貓咪船用硬餅乾已經收走了。
+say	Many weeds are growing under the cat tower.\nIt seems to be hard to clean.	貓塔底下長了很多雜草。\n好像很難清理。
+say	The pile of sand is billowed like a grave. Should be something in there.\nAccording to rumors, cats have a habit to bury with sand after stool...	沙堆像墳墓一樣隆起。裡面應該有什麼東西。\n聽說貓有上完廁所用沙子埋起來的習慣……
+menu	Avoid this dirty place.	避開這個髒地方。
+menu	Darn it-!	豁出去了──！
+say	[{*}]\nRight!\nIt may be cat's grave... Do not touch them!\nAvoid, avoid~	[{*}]\n對！\n這可能是貓的墳墓……別碰！\n避開、避開～
+say	Close eyes and start to dig that pile of sand!\nTherefore, something came out quickly from there and disappeared.\nAnd...	閉上眼睛，開始挖那堆沙子！\n結果有個東西迅速竄出來消失了。\n然後……
+say	From the place where Dark shadow just passed and someone hided recently.\nFind a some chips of cat's ship biscuit.	在黑影剛剛竄過、有人最近藏東西的地方，\n找到了幾塊貓咪船用硬餅乾的碎片。
+say	We already collected buried cat's ship biscuit.	這裡埋的貓咪船用硬餅乾已經收走了。
+say	- Looks so strange. -\n- That's it... -	- 看起來好奇怪。 -\n- 就是這個…… -
+say	Some weeds are growing under the low stairs.\nIt's really hard to find something fell under the stairs..	矮樓梯底下長了一些雜草。\n掉到樓梯底下的東西真的很難找。
+say	To lie flat and look under the stairs carefully.\nAnd at that time...	趴在地上，仔細往樓梯底下看。\n就在這時……
+say	Sometimes, someone played with pulling people's ankle under the stairs\nNow, I can't see mischievous boys or any strange thing.	以前偶爾有人躲在樓梯底下拉別人的腳踝惡作劇。\n現在看不到調皮的小鬼，也沒有什麼奇怪的東西。
+say	Out of people's hand under the stairs.\nSometimes, I look around there when I search for lost toys.	樓梯底下是手搆不到的地方。\n有時候找遺失的玩具，我會去那裡看看。
+say	This cat tower is for playing and resting.\nDust is piled up because there is gap between the foothold and ground.	這座貓塔是用來玩耍和休息的。\n踏板和地面之間有縫隙，所以積了灰塵。
+say	Push the thin and long rod in the gap and search something.\nAnd at that time...	把細長的棍子伸進縫隙裡翻找。\n就在這時……
+say	There are cat's bed near cat tower.\nSpecially, some cats love an out of the way place.	貓塔旁邊有貓的床。\n有些貓特別喜歡偏僻的地方。
+say	In the corner of the gap between the wall and locker that is used by cat's gamers,\nI can see something there. It's really hard to find object if drop there.	在貓咪玩家用的置物櫃和牆壁之間的縫隙角落，\n好像看得到什麼東西。東西掉進去的話真的很難找。
+say	The corner of gap is between locker that is used by cat's gamers and wall.\nIf drop kind of small toys there, never find them at all.	這是貓咪玩家用的置物櫃和牆壁之間的縫隙角落。\n小玩具之類的掉進去，就再也找不到了。
+say	This cat tower is for playing and resting in Malangdo.\nDust is piled up because there is gap between the foothold and ground.	這是綿綿島用來玩耍和休息的貓塔。\n踏板和地面之間有縫隙，所以積了灰塵。
+say	There is mark that shows something used to be jammed in gap of foothold in very bottom of cat tower.\nWe already collected buried cat's ship biscuit.	貓塔最底層的踏板縫隙裡，有曾經卡著東西的痕跡。\n這裡埋的貓咪船用硬餅乾已經收走了。
+say	This cat tower is for playing and resting in Malangdo.\nWhen I look cats on the cat tower, It looks like a tree landen with cats...	這是綿綿島用來玩耍和休息的貓塔。\n看著貓塔上的貓，就像一棵結滿貓的樹……
+say	[Chef Nyas]\nWhat is going on boy?\nI don't want to talk to you. Get away from me!	[主廚 貓樂司]\n怎麼了，小子？\n我不想跟你說話。走開！
+say	I'm ignored by uncomfortable cat.\nMay not ignored if I'm getting stronger...	被一隻心情不好的貓無視了。\n也許變強一點就不會被無視了……
+say	[Chef Nyas]\nI'm a unique chef in entire fleet.\nDo you want something from me?	[主廚 貓樂司]\n我是整個船隊裡獨一無二的主廚。\n你找我有事嗎？
+say	[Chef Nyas]\nEven though I have no time to spare, I usually serve a plate of soup gladly, but now!\nThe ingredient is infested with worms cause of one stupid's carelessness!	[主廚 貓樂司]\n平常就算再忙，我也很樂意端一盤湯給你，可是現在！\n就因為某個笨蛋的粗心，食材全都長蟲了！
+say	[Chef Nyas]\nTherefore, when my blaze of anger becomes quiet like a calm sea, come back again!\nBy the way, where is that stupid!	[主廚 貓樂司]\n所以，等我的怒火像平靜的大海一樣平息下來，你再來吧！\n話說回來，那個笨蛋跑哪去了！
+menu	Show the cat's ship biscuit.	拿出貓咪船用硬餅乾。
+menu	Talk about story of Cleanyang.	說出貓可莉的事。
+say	[Chef Nyas]\nHm? is this cat's ship biscuit?\nSpecially, I can feel the flow of time from this biscuit.\nBy the way, how can you have this?	[主廚 貓樂司]\n嗯？這是貓咪船用硬餅乾？\n從這塊餅乾上特別能感受到歲月的流逝。\n話說回來，你怎麼會有這個？
+say	He is telling the story that place where he found cat's ship biscuit and\nExplain the Cleanyang's story.	說明在哪裡找到貓咪船用硬餅乾，\n並轉述貓可莉的事。
+say	[Chef Nyas]\nWhy that stupid?\nAre you trying to make a thunder storm in the calm sea?!	[主廚 貓樂司]\n為什麼提那個笨蛋？\n你是想在平靜的大海上掀起雷雨嗎？！
+say	Pacify an angry chef\nExplain a misunderstanding about Cleanyang and tell whole story of cat's ship biscuit.	安撫生氣的主廚，\n解釋對貓可莉的誤會，並把貓咪船用硬餅乾的事一五一十說出來。
+say	[Chef Nyas]\nSo this is happening because of cat buscuit?\nYes, is this story about that?	[主廚 貓樂司]\n所以這一切都是因為貓咪餅乾？\n對，你是要說這件事吧？
+menu	You are quick understand.	你理解得真快。
+say	[Chef Nyas]\n..........He is such a jerk!\nIn addition, What? Find another one in captain's room?!	[主廚 貓樂司]\n……那傢伙真是個混蛋！\n而且，什麼？在船長室又找到一塊？！
+say	[Chef Nyas]\nThomas......\nHe has position that should take the lead to sailors, but he got a wrong?\nUduduk.	[主廚 貓樂司]\n湯瑪斯……\n他應該是帶領水手的人，結果他也搞錯了？\n（咬牙切齒）
+say	[Chef Nyas]\nThis cat's ship biscuit was! Always thankful food to help our starvation during a long sailing!\nNo matter what taste, It always saves us at crossroads of life and death!	[主廚 貓樂司]\n這貓咪船用硬餅乾！一直都是在漫長航海中幫我們擺脫飢餓、令人感恩的食物！\n不管味道如何，它總是在生死關頭救了我們！
+say	[Chef Nyas]\nAlthough the situation is not able to use fire for a month, two month even 1000 days!\nThis is blessed food to guarantee on open sea!	[主廚 貓樂司]\n就算一個月、兩個月，甚至1000天都不能生火！\n這也是在大海上保證活命的神聖食物！
+say	[Chef Nyas]\nHow many chef cats have difficult time to make a cat's ship biscuit!\nThe military discipline has been relaxed because we settled down on island! Already forget the dangerous situation?!	[主廚 貓樂司]\n有多少主廚貓辛辛苦苦地做貓咪船用硬餅乾啊！\n定居在島上之後軍紀就鬆懈了！難道已經忘了那些危險的處境嗎？！
+say	Chef is outraged and very upset.\nHe mumbled and made a threatening sound with grind his teeth.\nCome back later when he calms down.	主廚怒不可遏，非常生氣。\n他嘴裡唸唸有詞，還咬牙發出威脅的聲音。\n等他冷靜下來再來吧。
+say	[Chef Nyas]\nThere you are? I made a bad break.\nI made a big decision when you are out for me.	[主廚 貓樂司]\n你來了？剛才是我失態了。\n你出去的時候，我做了一個重大的決定。
+say	[Chef Nyas]\nAfter settled down on Island, depraved mindset cause of plentiful foods.\nTherefore, I'll change the menu that cat's ship biscuit is provided for one meal a day!.	[主廚 貓樂司]\n定居島上之後，因為食物充足，大家的心態都墮落了。\n所以，我要改菜單，每天有一餐供應貓咪船用硬餅乾！
+say	[Chef Nyas]\nThat ingredient is needed to make cat's ship biscuit.\nThere is no wheat on this island, so I need to get your help.	[主廚 貓樂司]\n做貓咪船用硬餅乾需要那些材料。\n這座島上沒有小麥，所以需要你的幫忙。
+say	[Chef Nyas]\nAnything is possible to grind flour and knead dough.\nPlease bring that kind of ^4d4dff10 Grain^000000 and ^4d4dff 1 Plain Sauce^000000.\nReplace salt with seawater..	[主廚 貓樂司]\n只要能磨成粉、揉成麵團，什麼都可以。\n請帶^4d4dff10個穀物^000000和^4d4dff1個純調味料^000000來。\n鹽就用海水代替……
+say	[Chef Nyas]\nCould we get them easily on land?\nI'll get the rest what I need.	[主廚 貓樂司]\n在陸地上應該很容易弄到吧？\n其他需要的東西我自己準備。
+say	[Chef Nyas]\nI'll fix their taste that is crazy for canned food.\nHe approached like a calm sea that has horrible thunder storm\nI'll give a pain like a god of sea's anger! Kmeow~~!!	[主廚 貓樂司]\n我要治治他們那愛吃罐頭的瘋狂口味。\n就像平靜大海突然掀起可怕的雷雨，\n我要讓他們嘗嘗海神之怒般的痛苦！嘰喵～～！！
+say	A look of chef is quite serious.\nLet me tell Cleanyang about the result first.	主廚的表情相當嚴肅。\n先去把結果告訴貓可莉吧。
+say	Chef is still trying to soothe his anger.\nMaybe need more time.	主廚還在努力平息怒氣。\n大概需要再等一下。
+say	[Chef Nyas]\nFinally here. Wow, this land is pretty different.\nThat is enough to process.	[主廚 貓樂司]\n終於來了。哇，陸地的東西果然不一樣。\n這些就夠加工了。
+say	[Chef Nyas]\nIf you are ok, I want to get these food everyday.\nIf you don't mind, just come back tomorrow.	[主廚 貓樂司]\n可以的話，我希望每天都能拿到這些食材。\n你不介意的話，明天再來吧。
+say	[Chef Nyas]\nAnything is possible to grind flour and knead dough.\nPlease bring that kind of ^4d4dff10 Grain^000000 and ^4d4dff 1 Plain Sauce^000000.\nReplace salt with seawater...	[主廚 貓樂司]\n只要能磨成粉、揉成麵團，什麼都可以。\n請帶^4d4dff10個穀物^000000和^4d4dff1個純調味料^000000來。\n鹽就用海水代替……
+say	[Chef Nyas]\nThere you are.\nIt's not mealtime... Why are you here?	[主廚 貓樂司]\n你來了。\n還沒到吃飯時間……你來幹嘛？
+menu	What's today's work?	今天要做什麼？
+menu	Food Delivery	送食材
+menu	Just bored...	只是很無聊……
+say	[Chef Nyas]\nNow, cat's ship biscuit is being baked in this oven.\nIt's all for your delivery food.	[主廚 貓樂司]\n現在這個烤箱裡正在烤貓咪船用硬餅乾。\n全都是用你送來的食材做的。
+say	[Chef Nyas]\nQuiet wave with a little salty and savory smell.\nThe food of sea is coming to make sailor's heart flutter.	[主廚 貓樂司]\n帶著淡淡鹹味和香氣的平靜海浪。\n讓水手們心動的海洋美食就要來了。
+say	[Chef Nyas]\nI've got enough ingredients of cat's ship biscuit today.\nLet me order next time.	[主廚 貓樂司]\n今天做貓咪船用硬餅乾的材料已經夠了。\n下次再拜託你吧。
+say	[Chef Nyas]\nUm? You are dull.\nYou already took my order list?\nJust take care of them.	[主廚 貓樂司]\n嗯？你真遲鈍。\n你不是已經拿了我的訂單清單嗎？\n去把那些弄好吧。
+say	[Chef Nyas]\nHere you are.\nI need ingredients for cat's ship biscuit now. Fortunately, you are here at the right moment.	[主廚 貓樂司]\n你來啦。\n我現在正需要做貓咪船用硬餅乾的材料。幸好你來得正是時候。
+say	[Chef Nyas]\nCould you bring some ingrediednts for cat's ship biscuit from land?\nIf you say so, I have one more thing to request...	[主廚 貓樂司]\n可以幫我從陸地上帶些做貓咪船用硬餅乾的材料來嗎？\n如果你願意，我還有一件事想拜託你……
+menu	I'm busy today.	我今天很忙。
+menu	Sure, what are you need?	好啊，你需要什麼？
+say	[Chef Nyas]\nThat is sad news.\nHowever, it's ok. Cat's ship biscuit is originally prepared food.\nAnyway, today's biscuit wll be provided when the second moon is full.	[主廚 貓樂司]\n真遺憾。\n不過沒關係，貓咪船用硬餅乾本來就是儲備糧食。\n總之，今天的餅乾會在第二個月亮圓的時候發放。
+menu	So teeth grinder?	所以是磨牙餅？
+menu	Worm castle...	蟲的城堡……
+menu	Do not throw away?	不能丟掉嗎？
+say	[Chef Nyas]\nWhat do you want to hear from me?!\nKmeow!!\nThe hardness of cat's ship biscuit is like a noble endurance in the sea!\nDo not ignore this!!	[主廚 貓樂司]\n你到底想聽我說什麼？！\n嘰喵！！\n貓咪船用硬餅乾的硬度，就像在海上高貴的忍耐！\n不准小看它！！
+say	[Chef Nyas]\nOnly idiot who does not take care of preserving says like that.\nDry enough and seal it in cool dry place. Tut-tut.	[主廚 貓樂司]\n只有不懂得保存的笨蛋才會那樣說。\n充分乾燥後，密封放在陰涼乾燥的地方。嘖嘖。
+say	[Chef Nyas]\nAnyway Is that all about protein?\nWhy don't you eat at night if it's on your mind!	[主廚 貓樂司]\n總之，你是在說蛋白質的事嗎？\n這麼在意的話，晚上拿來吃不就好了！
+say	[Chef Nyas]\nNever throw food!\nWhen you are hit by cat's ship biscuit, you will get bruise or bleeding but\nIt is not that reason!!!\nDo not play with food!	[主廚 貓樂司]\n絕對不准丟食物！\n被貓咪船用硬餅乾砸到是會瘀青或流血沒錯，\n但不是因為這個！！！\n不准玩食物！
+say	[Chef Nyas]\nThe ingredients of cat's ship biscuit are 10 Grain and 1 Plain Sauce as usual.\nAnd I'd like to study food of human, so bring one of them.	[主廚 貓樂司]\n貓咪船用硬餅乾的材料跟平常一樣，10個穀物和1個純調味料。\n還有，我想研究人類的食物，所以帶一道來吧。
+say	[Chef Nyas]\nMy curious food is...	[主廚 貓樂司]\n我好奇的食物是……
+say	Just one dish is enough, so please do it together.	只要一道就夠了，請一起帶來。
+say	[Chef Nyas]\nYou have to bring the dish that made from fresh ingredients.\n^ff0000I will refuse the instant food.^000000	[主廚 貓樂司]\n你要帶用新鮮食材做的料理來。\n^ff0000即食食品我可不收。^000000
+say	[Chef Nyas]\nHey my friend, you have a bad memory.\nDid you already take my order list?	[主廚 貓樂司]\n朋友，你的記性真差。\n你不是已經拿了我的訂單清單嗎？
+say	[Chef Nyas]\nDo you remember what I ask to bring?\nI have no idea.	[主廚 貓樂司]\n你記得我要你帶什麼來嗎？\n我可不知道。
+say	[Chef Nyas]\nWhat did I say to bring?\nI don't remember?\nDid you get something wrong to come here?	[主廚 貓樂司]\n我叫你帶什麼來？\n我不記得了？\n你是不是搞錯什麼才跑來的？
+say	[Chef Nyas]\nIs that ingredients of cat's ship biscuit and the food of human?\nLet me check what you brought...	[主廚 貓樂司]\n是貓咪船用硬餅乾的材料和人類的食物嗎？\n我看看你帶了什麼……
+say	[Chef Nyas]\nGreat.\nThis is that food!\nIt will be good reference. Well done.	[主廚 貓樂司]\n很好。\n就是這道菜！\n這會是很好的參考。做得好。
+say	[Chef Nyas]\nAlright, could you come tomorrow?\nWhen the time to you coming, I'm very excited.\nNyahuh Nyahuh	[主廚 貓樂司]\n好，明天可以再來嗎？\n一想到你要來的時間，我就好興奮。\n喵呼喵呼
+say	[Chef Nyas]\nYummm...\nDid I overestimate your ability?\nDouble check what is short and bring them properly.	[主廚 貓樂司]\n嗯……\n是我高估你的能力了嗎？\n再確認一次少了什麼，把東西備齊再帶來。
+say	[Chef Nyas]\nThere is not different from undiscerning young cat.	[主廚 貓樂司]\n簡直跟不懂事的小貓沒兩樣。
+say	[Chef Nyas]\nYou are quite bold like a killer whale.\nIf you don't have any business, don't touch vegetable and go away.	[主廚 貓樂司]\n你膽子真大，像頭殺人鯨一樣。\n沒事的話，別碰蔬菜，走開。
+say	- You have too many items to proceed in this quest. -	- 你的物品太多，無法繼續這個任務。 -
+say	[Rato]\nSeems like a visitor.\nHow does this island look?\nIt is hard to believe, but this ground is very soft, so we named this island Malangdo.	[拉托]\n好像是訪客呢。\n你覺得這座島怎麼樣？\n雖然很難相信，但這裡的地面非常柔軟，所以我們把這座島命名為綿綿島。
+say	[Rato]\nIf you were a more professional adventurer, I'd ask you one thing...\nWell, I won't do it.	[拉托]\n如果你是更有經驗的冒險家，我就會拜託你一件事……\n算了，還是不要好了。
+say	[Rato]\nHey there.\nI am Rato, do you have a moment?	[拉托]\n嘿，你好。\n我是拉托，你有空嗎？
+menu	Yeah, sure I do.	嗯，當然有。
+menu	I'm sorry, but I'm busy right now.	抱歉，我現在很忙。
+say	[Rato]\nWell, nothing special, but could you do me a favor?\nDid you see the kids gathered on your way here?	[拉托]\n嗯，沒什麼特別的，不過能幫我個忙嗎？\n你來這裡的路上有看到一群小孩聚在一起嗎？
+menu	Kids?	小孩？
+say	[Rato]\nYes yes, baby kids.\nThey are the youngest kids among the merchants and crews.\nThey feel anxious that they might not be able to go back home.	[拉托]\n對對，小貓咪們。\n他們是商人和船員當中年紀最小的孩子。\n他們很擔心可能再也回不了家。
+say	[Rato]\nAnd they are getting bored of living on this small island.\nThey already tasted sea and adventure...	[拉托]\n而且他們在這座小島上也待膩了。\n他們已經嘗過大海和冒險的滋味了……
+say	[Rato]\nThey used to play with making things, but seem tired of that also...\nIf it's okay, would you play with them for a while?	[拉托]\n他們以前都在玩做東西的遊戲，但好像也玩膩了……\n可以的話，能陪他們玩一會兒嗎？
+menu	Uh, sure...	呃，好啊……
+menu	I don't have enough time for that.	我沒那麼多時間。
+say	[Rato]\nOh, thank you!\nThen, where are they?\nMaybe near Beginning Compass...?	[拉托]\n喔，謝謝你！\n那他們在哪裡呢？\n大概在起點羅盤附近吧……？
+say	[Rato]\nThey are so active that I am not sure where they are now.	[拉托]\n他們太活潑了，我也不確定他們現在在哪裡。
+say	[Rato]\nOh, really?\nIt's okay even though you cannot do this right now.	[拉托]\n喔，是嗎？\n就算現在沒辦法也沒關係。
+say	If you meet them, please spend time with them.	如果遇到他們，請陪陪他們。
+say	[Rato]\nThe youngest one is Charo, with gold fur.\nRoku has black fur, and Rosy has white fur.\nPlease take care of them.	[拉托]\n年紀最小的是查洛，有一身金色的毛。\n羅庫是黑毛，羅熙是白毛。\n請好好照顧他們。
+say	[Rato]\nOh, really?\nI am sorry for disturbing you.	[拉托]\n喔，是嗎？\n抱歉打擾你了。
+say	[Rato]\nThe youngest one is Charo, with gold fur.\nRoku has black fur, and Rosy has white fur.	[拉托]\n年紀最小的是查洛，有一身金色的毛。\n羅庫是黑毛，羅熙是白毛。
+say	[Rato]\nWe can look forward to the moment we can go back home if these children grow up nicely.\nFor that reason, please take care of them.	[拉托]\n只要這些孩子好好長大，我們就能期待回家的那一刻。\n所以，請好好照顧他們。
+say	[Rato]\nDo kids disturb you too much?\nWhat... adventurer group? Did you play with toys from the adventurer group?	[拉托]\n孩子們很吵吧？\n什麼……探險隊？你玩了探險隊的玩具嗎？
+say	[Rato]\nI really worried about them the first time we were shipwrecked to this island...\nThey thought the first voyage was huge adventure...	[拉托]\n我們剛漂流到這座島的時候，我真的很擔心他們……\n他們以為第一次航海是一場大冒險……
+say	[Rato]\nThey look excited, like they got a fever.\nIt seems like yesterday that I made toys for them and soothed them...	[拉托]\n他們興奮得像發燒了一樣。\n我幫他們做玩具、安撫他們，好像是昨天的事……
+say	Rato seems to be in brown study.	拉托似乎陷入了沉思。
+say	You didn't bring the pieces of the painting.\nPlease take it with you.	你沒帶畫的碎片來。\n請帶在身上。
+say	[Rato]\nWhat's going on?\nIt should be very hard to take care of the kids even though I asked you, isn't it?\nI am sorry, I should take care of them...	[拉托]\n怎麼了？\n雖然是我拜託你的，照顧孩子一定很辛苦吧？\n抱歉，本來應該由我照顧他們的……
+say	You hand Rato a piece of painting.	你把一片畫交給拉托。
+say	[Rato]\nOh, this is a piece of painting?\nAh!!!\nHas this painting been torn up already?	[拉托]\n喔，這是畫的碎片？\n啊！！！\n這幅畫已經被撕破了嗎？
+say	[Rato]\nDid they say this is a gift for me?\nHuhhuh, a piece of painting?\nHAHAHAHAHA!	[拉托]\n他們說這是送給我的禮物？\n呵呵，一片畫？\n哈哈哈哈哈！
+say	[Rato]\nOkay, I will patch up this painting by myself.\nThey are still the same.\nI think I should worry about myself first...	[拉托]\n好，這幅畫我自己來拼好吧。\n他們還是老樣子。\n我看我應該先擔心我自己……
+say	[Rato]\nIt's very kind of you to play with the kids.\nThis is for you.	[拉托]\n謝謝你陪孩子們玩。\n這個給你。
+say	[Rato]\nI owe you a big favor!\nLet's drink today!\nMiaow~	[拉托]\n我欠你一個大人情！\n今天一起喝一杯吧！\n喵嗚～
+say	[Rato]\nHey, how's it going? If you have time please look at it.	[拉托]\n嘿，最近好嗎？有空的話請看看這個。
+menu	Look at a picture.	看畫。
+menu	Don't look at a picture.	不看畫。
+say	[Rato]\nYes, they drew this picture full of happiness.	[拉托]\n對，這是他們畫的，充滿了幸福。
+say	Appreciate the picture in the frame.	欣賞畫框裡的畫。
+say	[Rato]\nWhy don't you look at such a nice picture?\nI'm disapointed.	[拉托]\n這麼棒的畫你怎麼不看呢？\n真讓我失望。
+say	There are cats who seem younger than the other crew.\nThey are having a serious conversation about the weird machine in front of them.	有幾隻看起來比其他船員年輕的貓。\n他們正針對眼前的一台奇怪機器認真地討論著。
+say	There are cats who seem younger than the other crew.\nThey are having a serious conversation about the weird machine in front of them.\nThey look like the kids that Rato told me about.	有幾隻看起來比其他船員年輕的貓。\n他們正針對眼前的一台奇怪機器認真地討論著。\n看來就是拉托說的那些孩子。
+menu	Just watch them without a word.	默默看著他們。
+menu	Busy right now.	現在很忙。
+say	You try to listen to the conversation without disturbing them.	你試著在不打擾他們的情況下聽他們說話。
+say	[Charo]\nWhen will it be fixed? When it will be done?\nIsn't this the last one?	[查洛]\n什麼時候會修好？什麼時候會完成？\n這不是最後一個嗎？
+say	[Rosy]\nUm... you don't even get tried of it?\nAnyway, we are in trouble.\nThe glass bead is broken.	[羅熙]\n嗯……你都不會膩嗎？\n總之，我們麻煩大了。\n玻璃珠破掉了。
+say	[Roku]\nDon't we have an extra glass bead?	[羅庫]\n我們沒有備用的玻璃珠嗎？
+say	[Rosy]\nNo, we don't have any.\nWe can't fix this without it, right?	[羅熙]\n沒有，一個都沒有。\n沒有它就修不好了，對吧？
+say	The cats look your way at the same time.	貓咪們同時看向你。
+menu	I have a spare Glass Bead!	我有多的玻璃珠！
+menu	Why are you guys staring at me?	你們幹嘛一直盯著我？
+say	[Roku]\nThere is no glass bead.\nDon't lie to us.	[羅庫]\n沒有玻璃珠。\n別騙我們。
+say	[Charo]\nReally? Oh, really?\nIt's a bead! And a shining glass bead as well!	[查洛]\n真的嗎？喔，真的嗎？\n是珠子！而且還是閃閃發亮的玻璃珠！
+say	[Rosy]\nHmm. This is enough to replace it.\nLike this...	[羅熙]\n嗯。這個拿來替換就夠了。\n像這樣……
+say	[Roku]\nAnd then here, this?\nDone.	[羅庫]\n然後這裡，這樣？\n完成。
+say	[Charo]\nExciting!!!\nOkay, adventurer! We'll give you the right to use this machine!\nTry this whenever you want to!!	[查洛]\n好興奮！！！\n好，冒險家！我們把這台機器的使用權給你！\n隨時想玩都可以來！！
+say	[Charo]\nAdvanturer! This is a delicious can.\nYou can get whatever you want with cans in this island. It is tradable.\nRosy, Roku and I collected them.	[查洛]\n冒險家！這是好吃的罐頭。\n在這座島上，用罐頭可以換到任何你想要的東西。可以拿來交易喔。\n是羅熙、羅庫和我一起收集的。
+say	[Charo]\nAnd adventurer!\nIf you were a real adventurer,\nyou would clear all Nyadventures\nmade by the Meow Bravery Team!\nChallenge it whenever you want to!	[查洛]\n還有，冒險家！\n如果你是真正的冒險家，\n就把喵喵勇者團做的\n所有喵險關卡都破關吧！\n隨時都可以來挑戰！
+say	[Rosy]\nWe are just looking at you as you stand there.	[羅熙]\n我們只是看著站在那裡的你而已。
+say	I'll come again later.	我晚點再來。
+say	[Charo]\nWe fixed the Duruduru compass, we only need a visitor now...\nHey, do you want to be a visitor?	[查洛]\n我們修好嘟嚕嘟嚕羅盤了，現在只差一個訪客……\n嘿，你想當訪客嗎？
+menu	A visitor?	訪客？
+say	[Charo]\nThis is an adventure course made by the Meow adventure team.\nEspecially we have added studying course this time.\nIt's simple to solve, you only need to find compass in this island according to order.	[查洛]\n這是喵喵探險隊做的冒險路線。\n這次還特別加了學習路線。\n很簡單就能破解，只要照順序在這座島上找到羅盤就行了。
+say	[Charo]\nHere is your Adventure Card.\nThis is the Duruduru Compass which we fixed with the glass bead you gave us.\nAnd this is the Beginning Compass.	[查洛]\n這是你的冒險卡。\n這是用你給的玻璃珠修好的嘟嚕嘟嚕羅盤。\n還有這個是起點羅盤。
+say	[Charo]\nThe game will start if you put the Adventure Card in here!\nThis machine is for testing essential ingredients of adventure.	[查洛]\n把冒險卡放進這裡，遊戲就會開始！\n這台機器是用來測試冒險必備要素的。
+say	[Charo]\nDon't forget the destination for successful adventure.\nAnd you should find a way to get to your destination as fast as possible.	[查洛]\n為了冒險成功，別忘了目的地。\n還有，你要想辦法用最快的速度抵達目的地。
+say	[Charo]\nYou will be good, as you are a good person for giving us the glass bead.	[查洛]\n你給了我們玻璃珠，是個好人，一定沒問題的。
+say	Got Adventure Card from the yellow cat Charo.\nIt seems to work if I put this card in the slot in the Beginning Compass.	從黃色的貓查洛那裡拿到了冒險卡。\n把這張卡插進起點羅盤的卡槽，應該就能啟動。
+say	[Charo]\nThe game will start if you scratch Adventure Card to the Beginning Compass!\nThe Beginning Compass will let you know where you should go.	[查洛]\n把冒險卡刷過起點羅盤，遊戲就會開始！\n起點羅盤會告訴你該去哪裡。
+say	[Charo]\n^4d4dffIf you go through all the compasses, you will see Meowbell from the ship Navi at last!\nRing the New bell!^000000	[查洛]\n^4d4dff只要走完所有羅盤，最後就會看到納比號的喵喵鈴！\n敲響新的鈴鐺吧！^000000

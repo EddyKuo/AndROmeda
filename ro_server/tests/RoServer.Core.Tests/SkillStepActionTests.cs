@@ -1,0 +1,154 @@
+// The stepaction of a skill request (rathena src/map/unit.cpp:2341-2351, 2677-2690, unit_step_timer 474-492,
+// commit 1c33058): the client starts walking toward an out-of-range target and sends the skill at once; the
+// player remembers it and casts it on the step that brings the target into range.
+using RoServer.Core.Skills;
+using RoServer.Protocol;
+
+namespace RoServer.Core.Tests;
+
+public sealed class SkillStepActionTests
+{
+    [Fact]
+    public void ASkillAskedForWhileWalkingIsCastOnceInRange()
+    {
+        var env = new SkillEnv();
+        var p = KnightSkillTests.Knight(env, 10, 10, out var client);
+        var golem = env.AddMob("GOLEM", 20, 10);
+        var sp = p.Character.Sp;
+        Assert.True(env.Run(() => env.Map.WalkTo(p, 19, 10)));
+        Assert.False(env.Run(() => UnitSkill.UseId(env.Map, p, golem.Id, SkillIds.SM_BASH, 5))); // remembered, not cast
+        Assert.DoesNotContain(client.Of<ZcNotifySkill>(), n => n.SkillId == SkillIds.SM_BASH);
+
+        env.Advance(3000);
+        Assert.Contains(client.Of<ZcNotifySkill>(), n => n.SkillId == SkillIds.SM_BASH && n.TargetId == (uint)golem.Id);
+        Assert.True(p.Character.Sp < sp);
+        Assert.True(Math.Abs(p.X - golem.X) <= 1); // the walk stopped in range (unit_stop_walking on cast)
+    }
+
+    [Fact]
+    public void AnAttackRequestReplacesARememberedSkill()
+    {
+        var env = new SkillEnv();
+        var p = KnightSkillTests.Knight(env, 10, 10, out var client);
+        var golem = env.AddMob("GOLEM", 20, 10);
+        Assert.True(env.Run(() => env.Map.WalkTo(p, 19, 10)));
+        Assert.False(env.Run(() => UnitSkill.UseId(env.Map, p, golem.Id, SkillIds.SM_BASH, 5)));
+        env.Run(() => RoServer.Core.Battle.Combat.UnitAttack(env.Map, p, golem.Id, 0)); // the latest request counts
+        env.Advance(3000);
+        Assert.DoesNotContain(client.Of<ZcNotifySkill>(), n => n.SkillId == SkillIds.SM_BASH);
+    }
+
+    [Fact]
+    public void ABoltIsCastWhenTheTargetComesWithinRange()
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out var client, job: 2 /* JOB_MAGE */, baseLv: 60, intStat: 50, dex: 50);
+        env.Learn(p, SkillIds.MG_COLDBOLT, 5);
+        var golem = env.AddMob("GOLEM", 23, 10); // 13 cells: in sight (AREA_SIZE 14), out of range 9
+        Assert.True(env.Run(() => env.Map.WalkTo(p, 22, 10)));
+        Assert.False(env.Run(() => UnitSkill.UseId(env.Map, p, golem.Id, SkillIds.MG_COLDBOLT, 5)));
+        for (var i = 0; i < 40 && !client.Of<ZcUseskillAck>().Any(); i++) env.Advance(200);
+        Assert.Contains(client.Of<ZcUseskillAck>(), a => a.SkillId == SkillIds.MG_COLDBOLT); // casting began
+        Assert.InRange(golem.X - p.X, 8, 9); // stopped there, not at the end of the walk (cast while walking)
+    }
+    private const int LgPiety = 2322; // LG_PIETY: Support, no Range in skill_db (range 0), only an SP cost
+    private const int JobRoyalGuard = 4066;
+
+    /// <summary>
+    /// skill_get_range2 is 0 for a skill without Range (LG_PIETY, WM_LULLABY_DEEPSLEEP) and battle_check_range checks a
+    /// player with the client's circular distance (battle.cpp:8225-8227, path.cpp:510-521: sqrt(dx*dx+dy*dy)-0.1):
+    /// a side neighbour is 0 away, a corner neighbour 1. So the corner one is out of range and the request is dropped
+    /// without an answer (unit.cpp:2353-2364) - on rathena as on ro_server.
+    /// </summary>
+    [Fact]
+    public void ARangeZeroSkillReachesASideNeighbourButNotACornerOne()
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out var client, job: JobRoyalGuard, baseLv: 99, intStat: 50);
+        env.Learn(p, LgPiety, 5);
+        Assert.Equal(0, SkillTree.Range2(p, env.Data.Skills.Get(LgPiety)!, 5, env.Data));
+        var corner = env.AddPlayer(11, 11, out _);
+        var side = env.AddPlayer(11, 10, out _);
+        Assert.False(env.Run(() => UnitSkill.UseId(env.Map, p, corner.Id, LgPiety, 5)));
+        Assert.Empty(client.Of<ZcUseskillAck>());
+        Assert.Empty(client.Of<ZcAckTouseskill>()); // no answer at all
+        Assert.True(env.Run(() => UnitSkill.UseId(env.Map, p, side.Id, LgPiety, 5)));
+        Assert.Contains(client.Of<ZcUseskillAck>(), a => a.SkillId == LgPiety && a.DstId == (uint)side.Id);
+    }
+
+    /// <summary>
+    /// The sweep's WM_LULLABY_DEEPSLEEP on a versus map: CZ_REQUEST_MOVE2 then CZ_USE_SKILL2 at once. The request is
+    /// remembered while walking (unit.cpp:2341-2351) and tried on each step; a walk that ends beside the target casts,
+    /// one that ends on a corner of it is dropped by the last range check, as rathena does.
+    /// </summary>
+    [Theory]
+    [InlineData(14, 10, true)]  // ends beside the target (15,10)
+    [InlineData(14, 11, false)] // ends on its corner
+    public void ARangeZeroSkillSentWithAWalkCastsOnlyFromASideNeighbour(int toX, int toY, bool casts)
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out var client, job: JobRoyalGuard, baseLv: 99, intStat: 50);
+        env.Learn(p, LgPiety, 5);
+        var mate = env.AddPlayer(15, 10, out _);
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, toX, toY)));
+        Assert.False(env.Run(() => UnitSkill.UseId(env.Map, p, mate.Id, LgPiety, 5))); // remembered
+        env.Advance(3000);
+        Assert.Equal(casts, client.Of<ZcUseskillAck>().Any(a => a.SkillId == LgPiety));
+        Assert.Equal((toX, toY), (p.X, p.Y));
+    }
+
+    /// <summary>unit.cpp:2677-2690 and 474-479: a ground skill asked for while walking is cast at the remembered cell once in range.</summary>
+    [Fact]
+    public void AGroundSkillAskedForWhileWalkingIsCastOnceInRange()
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(5, 10, out var client, job: 2 /* JOB_MAGE */, baseLv: 60, intStat: 50, dex: 50);
+        env.Learn(p, SkillIds.MG_THUNDERSTORM, 5);
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, 20, 10)));
+        Assert.False(env.Run(() => UnitSkill.UsePos(env.Map, p, 25, 10, SkillIds.MG_THUNDERSTORM, 5))); // 20 cells: remembered
+        for (var i = 0; i < 40 && !client.Of<ZcUseskillAck>().Any(); i++) env.Advance(200);
+        Assert.Contains(client.Of<ZcUseskillAck>(), a => a.SkillId == SkillIds.MG_THUNDERSTORM && a.X == 25 && a.Y == 10);
+        Assert.InRange(25 - p.X, 8, 9); // range 9: cast on the way, the walk stopped there
+    }
+
+    /// <summary>
+    /// unit.cpp:2691-2697 with battle.cpp:8224-8227 and path.cpp:485-521: a player's ground skill is in range by the
+    /// client's circular distance, not by the square one. Thunderstorm (range 9) reaches 10 cells straight
+    /// (10 - 0.1 rounds down to 9) but not 8 across and 7 up (10.6). Found by the M6-3 Ranger trap comparison:
+    /// rAthena drops Magenta Trap (range 3) at 3,3 cells away without an answer.
+    /// </summary>
+    [Fact]
+    public void AGroundSkillIsInRangeByTheCircularClientDistance()
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out var client, job: 2 /* JOB_MAGE */, baseLv: 60, intStat: 50, dex: 50);
+        env.Learn(p, SkillIds.MG_THUNDERSTORM, 5);
+        Assert.False(env.Run(() => UnitSkill.UsePos(env.Map, p, 18, 17, SkillIds.MG_THUNDERSTORM, 5)));
+        Assert.Empty(client.Of<ZcUseskillAck>()); // no answer, as unit_skilluse_pos2's "return 0"
+        Assert.True(env.Run(() => UnitSkill.UsePos(env.Map, p, 20, 10, SkillIds.MG_THUNDERSTORM, 5)));
+        Assert.Contains(client.Of<ZcUseskillAck>(), a => a.SkillId == SkillIds.MG_THUNDERSTORM && a.X == 20);
+    }
+
+    /// <summary>
+    /// clif_parse_WalkToXY -> unit_walktoxy flag 4 (unit.cpp:871-878, 882): a walk asked for inside a walk delay under
+    /// 2 s starts when the delay ends (unit_delay_walktoxy_timer); a longer delay drops it.
+    /// </summary>
+    [Fact]
+    public void AWalkRequestInsideTheWalkDelayWaitsForIt()
+    {
+        var env = new SkillEnv();
+        var p = env.AddPlayer(10, 10, out _);
+        env.Run(() => RoServer.Core.Battle.Combat.SetWalkDelay(env.Map, p, env.Map.Now, 500, 1));
+        Assert.True(env.Run(() => env.Map.RequestWalk(p, 15, 10)));
+        Assert.False(p.IsWalking); // delayed
+        env.Advance(400);
+        Assert.Equal(10, p.X);
+        env.Advance(2000);
+        Assert.Equal(15, p.X);
+
+        env.Run(() => RoServer.Core.Battle.Combat.SetWalkDelay(env.Map, p, env.Map.Now, 3000, 1));
+        Assert.False(env.Run(() => env.Map.RequestWalk(p, 20, 10))); // 3 s: unit_can_move fails
+        env.Advance(5000);
+        Assert.Equal(15, p.X);
+    }
+}

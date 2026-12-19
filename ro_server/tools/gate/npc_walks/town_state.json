@@ -1,0 +1,841 @@
+{
+  // NPC coverage round 8 (2026-12-17): six-town branches that want a state the crawler's variants do not make (a job
+  // with a low job level, a skill already learned, a quest variable past the end of an else-if chain, a partly loaded
+  // character, a broken item, a crowd next to the NPC), each read out of the rathena script (file:line in the
+  // comments). Every walk starts from the crawl character (a novice, base 99, job 50, 10M zeny, npc_coverage.py
+  // prepare). @job resets the job level to 1 (pc_jobchange). "!fill <n>" loads Jellopy until less than n (tenths, as
+  // the script's MaxWeight - Weight) is free; "crowd" keeps that many more characters online next to the NPC
+  // (getareausers). "rand" queues what the next rand(...) calls return (the server MCP's rand_next, test tooling).
+  "walks": [
+    // ---- Illusion Enchanter#0, prontera 90,115 (upstream/rathena/npc/re/merchants/enchan_illusion_dungeons.txt:182-723)
+    // Ghoul_Leg_IL (28023, the one level 3 Illusion weapon, worn in both hands) chosen at the shield slot (EQI_HAND_L,
+    // :373-381); the Magic enchant in slots 3 and 2, a reset (rand(100) < 90, :482), then Ranged in slot 3 and Melee in
+    // slot 2 (:498-617). Every enchant gives the item back unworn (delequip / getitem2), so it is worn again.
+    {
+      "name": "illusion-enchanter-ghoul-leg",
+      "sources": ["upstream/rathena/npc/re/merchants/enchan_illusion_dungeons.txt:182-723"],
+      "start": ["@setquest 12415", "@completequest 12415", "@job 4254", "@blvl 31", "@item 25271 100", "@item 28023 1", "!equip 28023"],
+      "steps": [
+        { "npc": "Illusion Enchanter", "map": "prontera", "x": 90, "y": 115, "area": [3, 3], "answers": [2, 8, 3, 2] },
+        { "npc": "Illusion Enchanter", "map": "prontera", "x": 90, "y": 115, "area": [3, 3], "commands": ["!equip 28023"], "answers": [2, 1, 3, 2] },
+        { "npc": "Illusion Enchanter", "map": "prontera", "x": 90, "y": 115, "area": [3, 3], "commands": ["!equip 28023"], "rand": [0], "answers": [3, 1, 6] },
+        { "npc": "Illusion Enchanter", "map": "prontera", "x": 90, "y": 115, "area": [3, 3], "commands": ["!equip 28023"], "answers": [2, 1, 2, 2] },
+        { "npc": "Illusion Enchanter", "map": "prontera", "x": 90, "y": 115, "area": [3, 3], "commands": ["!equip 28023"], "answers": [2, 1, 1, 2] }
+      ]
+    },
+    // ---- Akkie#qsk_bs, geffen 178,72 (upstream/rathena/npc/quests/skills/blacksmith_skills.txt:16-468) ----
+    // A Blacksmith below job level 30 (:63-75), the quest steps without their items or zeny (:216-243, :316, :366),
+    // then a Master Smith and a Blacksmith who know Dubious Salesmanship already (:26-61, :435-467).
+    {
+      "name": "akkie-blacksmith-steps",
+      "sources": ["upstream/rathena/npc/quests/skills/blacksmith_skills.txt:16-468"],
+      "start": ["@job 10"],
+      "steps": [
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72 },
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72, "commands": ["@jlvl 49", "@set BLACK_SK 1"] },
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72, "commands": ["@item 999 1", "@item 1003 5", "@item 971 1", "@item 613 1", "@zeny -10000000"] },
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72, "commands": ["@itemreset", "@set BLACK_SK 3"] },
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72, "commands": ["@set BLACK_SK 5"] },
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72, "commands": ["@set BLACK_SK 7", "@questskill 1012"], "rand": [1] },
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72, "rand": [2] }
+      ]
+    },
+    {
+      "name": "akkie-master-smith",
+      "sources": ["upstream/rathena/npc/quests/skills/blacksmith_skills.txt:26-61"],
+      "start": ["@job 4011", "@jlvl 49", "@questskill 1012"],
+      "steps": [
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72, "commands": ["@set BLACK_SK 7"] },
+        { "npc": "Akkie", "map": "geffen", "x": 178, "y": 72 }
+      ]
+    },
+    // ---- Goodman#qsk_bs, geffen 172,52 (blacksmith_skills.txt:471-640): a Blacksmith who comes back with less than
+    // 500 weight free (:574-590) learns Greed; the Blacksmith side of the Upper == 1 lines (:605-636).
+    {
+      "name": "goodman-blacksmith-greed",
+      "sources": ["upstream/rathena/npc/quests/skills/blacksmith_skills.txt:471-640"],
+      "start": ["@job 10", "@jlvl 49", "@set BLACK_SK2 1"],
+      "steps": [
+        { "npc": "Goodman", "map": "geffen", "x": 172, "y": 52, "commands": ["!fill 5000"] }
+      ]
+    },
+    // ---- Lospii#payon::RelayLospii, payon 168,314 (upstream/rathena/npc/quests/partyrelay.txt:2448-2930) ----
+    // .@juwi = getareausers within 8 cells (:2467-2469): 14 or more players for stage 31, 12 for 21, 10 for 10, each
+    // at two hours (:2479, :2516, :2678, :2714, :2875, :2911). The merchant with ticket 7736 (:2842).
+    {
+      "name": "party-relay-lospii-crowd",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:2448-2930"],
+      "steps": [
+        { "npc": "Lospii", "map": "payon", "x": 168, "y": 314, "commands": ["@set party_relay 31"], "hour": 9, "crowd": 13 },
+        { "npc": "Lospii", "map": "payon", "x": 168, "y": 314, "commands": ["@itemreset", "@set party_relay 31"], "hour": 22, "crowd": 13 },
+        { "npc": "Lospii", "map": "payon", "x": 168, "y": 314, "commands": ["@itemreset", "@set party_relay 21"], "hour": 12, "crowd": 13 },
+        { "npc": "Lospii", "map": "payon", "x": 168, "y": 314, "commands": ["@itemreset", "@set party_relay 21"], "hour": 1, "crowd": 13 },
+        { "npc": "Lospii", "map": "payon", "x": 168, "y": 314, "commands": ["@itemreset", "@set party_relay 10"], "hour": 15, "crowd": 13 },
+        { "npc": "Lospii", "map": "payon", "x": 168, "y": 314, "commands": ["@itemreset", "@set party_relay 10"], "hour": 19, "crowd": 13 },
+        { "npc": "Lospii", "map": "payon", "x": 168, "y": 314, "commands": ["@itemreset", "@set party_relay 0", "@job 5", "@item 7736 1"] }
+      ]
+    },
+    // ---- Bafhail#payon::RelayBafhail, payon (partyrelay.txt:1968): a thief with ticket 7739 ----
+    {
+      "name": "party-relay-bafhail-thief",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:1968"],
+      "start": ["@job 6", "@item 7739 1"],
+      "steps": [
+        { "npc": "Bafhail", "map": "payon", "x": 204, "y": 221 }
+      ]
+    },
+    // ---- Moonho Ahn, payon 244,62 (upstream/rathena/npc/quests/quests_nameless.txt:7282-7760) ----
+    // 500 zeny or less (:7384); Coin Shake: round one won (two right), round two lost (two wrong), round three with a
+    // text that is neither Odd nor Even, then won (:7394-7740). number_right / number_false are character variables
+    // the script tests by mistake (:7416): 2 leaves out the "Shake Shake" line.
+    {
+      "name": "moonho-ahn-coin-shake",
+      "sources": ["upstream/rathena/npc/quests/quests_nameless.txt:7376-7760"],
+      "start": ["@set zdan_edq 6"],
+      "steps": [
+        { "npc": "Moonho Ahn", "map": "payon", "x": 244, "y": 62, "commands": ["@zeny -10000000"], "answers": [1] },
+        { "npc": "Moonho Ahn", "map": "payon", "x": 244, "y": 62, "commands": ["@zeny 10000", "@set number_right 2"],
+          "rand": [1, 2, 1, 1, 1, 1, 1, 1], "answers": [1, 1, 1], "texts": ["Odd", "Odd", "Odd", "x", "Odd", "Odd"] }
+      ]
+    },
+    // ---- Request Board#JQ_SH, payon 165,116 and Woodworker#JQ_SH, payon 252,297
+    // (upstream/rathena/npc/re/jobs/doram/spirit_handler.txt:13-160): a base 200, job 60 Summoner, then each state of
+    // quests 11770 and 11771.
+    {
+      "name": "spirit-handler-request-board",
+      "sources": ["upstream/rathena/npc/re/jobs/doram/spirit_handler.txt:13-160"],
+      "start": ["@job 4218", "@blvl 101", "@jlvl 59"],
+      "steps": [
+        { "npc": "Request Board", "map": "payon", "x": 165, "y": 116 },
+        { "npc": "Request Board", "map": "payon", "x": 165, "y": 116 },
+        { "npc": "Woodworker", "map": "payon", "x": 252, "y": 297, "answers": [1, 1] },
+        { "npc": "Request Board", "map": "payon", "x": 165, "y": 116 },
+        { "npc": "Woodworker", "map": "payon", "x": 252, "y": 297 },
+        { "npc": "Woodworker", "map": "payon", "x": 252, "y": 297, "commands": ["@completequest 11771"] },
+        { "npc": "Request Board", "map": "payon", "x": 165, "y": 116, "commands": ["@completequest 11770"] }
+      ]
+    },
+    // ---- New Mage Manager#M, geffen 67,180 (upstream/rathena/npc/quests/first_class/tu_magician01.txt:30-500) ----
+    // A Swordman (:40), a Wizard who never did the tutorial (:49), a Mage reading one book before going on (:363-371),
+    // and steps 3 and 4 without Chrysalis (:456-491).
+    {
+      "name": "new-mage-manager-states",
+      "sources": ["upstream/rathena/npc/quests/first_class/tu_magician01.txt:30-500"],
+      "start": ["@job 1"],
+      "steps": [
+        { "npc": "New Mage Manager", "map": "geffen", "x": 67, "y": 180 },
+        { "npc": "New Mage Manager", "map": "geffen", "x": 67, "y": 180, "commands": ["@job 9"] },
+        { "npc": "New Mage Manager", "map": "geffen", "x": 67, "y": 180, "commands": ["@job 2", "@set tu_magician01 1"], "answers": [1, 6, 2] },
+        { "npc": "New Mage Manager", "map": "geffen", "x": 67, "y": 180, "commands": ["@set tu_magician01 3"] },
+        { "npc": "New Mage Manager", "map": "geffen", "x": 67, "y": 180 }
+      ]
+    },
+    // ---- Tourist#thai, alberta 43,244 (upstream/rathena/npc/quests/obb_quest.txt:25-520): step 3 with the 10 Meat
+    // rand(1,100) < 10 asks for and no cookies (:210-317), step 5 with no room (:460).
+    {
+      "name": "tourist-thai-states",
+      "sources": ["upstream/rathena/npc/quests/obb_quest.txt:197-470"],
+      "start": ["@set thai_head 3", "@item 517 10"],
+      "steps": [
+        { "npc": "Tourist", "map": "alberta", "x": 43, "y": 244, "rand": [5] },
+        // step 3 with the 20 and the 40 Meat that rand(1,100) in 12..79 and in 80..100 ask for (:246-251, :281-286; the step before reaches the 10):
+        // town_quests.json's "tourist-thai" reaches them only when the cycle of that rand site happens to be there
+        // (round 9 missed the 20), so the roll is fixed here
+        { "npc": "Tourist", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 20"], "rand": [50] },
+        { "npc": "Tourist", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 40"], "rand": [90] },
+        { "npc": "Tourist", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 5", "!fill 500"] }
+      ]
+    },
+    // ---- Repair Man#iz, izlude 158,130 (upstream/rathena/npc/re/jobs/novice/academy.txt:14166-14210): a broken Knife
+    // (@item2 attribute 1): no, then no zeny, then a repair.
+    {
+      "name": "repair-man-broken-knife",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:14166-14210"],
+      "start": ["@item2 1201 1 1 0 1 0 0 0 0"],
+      "steps": [
+        { "npc": "Repair Man", "map": "izlude", "x": 158, "y": 130, "answers": [1, 2] },
+        { "npc": "Repair Man", "map": "izlude", "x": 158, "y": 130, "commands": ["@zeny -10000000"], "answers": [1, 1] },
+        { "npc": "Repair Man", "map": "izlude", "x": 158, "y": 130, "commands": ["@zeny 10000"], "answers": [1, 1] }
+      ]
+    },
+    // ---- Sign Post#god, prontera 113,294 (upstream/rathena/npc/quests/seals/seal_status.txt:18-31): the four seals
+    // at each status ($@god_check1 / 2 are 25 / 50 or 50 / 100, god_global.txt:106-110). The $ variables go back to 0.
+    {
+      "name": "sign-post-god-seals",
+      "sources": ["upstream/rathena/npc/quests/seals/seal_status.txt:18-31", "upstream/rathena/npc/quests/seals/god_global.txt:106-110"],
+      "steps": [
+        { "npc": "Sign Post", "map": "prontera", "x": 113, "y": 294, "commands": ["@set $God1 1", "@set $God2 30", "@set $God3 75", "@set $God4 200"] },
+        { "commands": ["@set $God1 0", "@set $God2 0", "@set $God3 0", "@set $God4 0"] }
+      ]
+    },
+    // ---- Wanderer#rus24, prontera 228,279 and Morocc Villager#rus25, morocc 165,82
+    // (upstream/rathena/npc/quests/quests_moscovia.txt:8718-8900): wearing the Moscovia shoes (2429), the name asked
+    // for and a wrong one, and later stages. Iron Boots are not for novices: a Swordman wears them.
+    {
+      "name": "moscovia-hair-wanderer",
+      "sources": ["upstream/rathena/npc/quests/quests_moscovia.txt:8718-8900"],
+      "start": ["@job 1", "@set rhea_rus_main 8", "@set rhea_rus_hair 3", "@item 2429 1", "!equip 2429"],
+      "steps": [
+        { "npc": "Wanderer", "map": "prontera", "x": 228, "y": 279, "texts": ["x"] },
+        { "npc": "Wanderer", "map": "prontera", "x": 228, "y": 279, "texts": ["Igor"] },
+        { "npc": "Morocc Villager", "map": "morocc", "x": 165, "y": 82, "texts": ["x"] },
+        { "npc": "Morocc Villager", "map": "morocc", "x": 165, "y": 82, "commands": ["@set rhea_rus_hair 4"], "texts": ["Igor"] },
+        { "npc": "Wanderer", "map": "prontera", "x": 228, "y": 279, "commands": ["@set rhea_rus_hair 7"] },
+        { "npc": "Morocc Villager", "map": "morocc", "x": 165, "y": 82 },
+        { "npc": "Wanderer", "map": "prontera", "x": 228, "y": 279, "commands": ["@set rhea_rus_main 9"] },
+        { "npc": "Morocc Villager", "map": "morocc", "x": 165, "y": 82 }
+      ]
+    },
+    // ---- Moohyun#job_star, payon 215,102 (upstream/rathena/npc/jobs/2-1e/StarGladiator.txt:22-312): a Taekwon below
+    // job level 40 (:69-70), stage 8 (:247) and a stage with no answer of its own (3, :246 false), a Swordman of each
+    // sex (:275-312). Moohyun talks on touch too (:330), so every step clicks from outside the 3x3 span ("area").
+    {
+      "name": "moohyun-states",
+      "sources": ["upstream/rathena/npc/jobs/2-1e/StarGladiator.txt:22-312"],
+      "start": ["@job 4046"],
+      "steps": [
+        { "npc": "Moohyun", "map": "payon", "x": 215, "y": 102, "area": [3, 3], "answers": [1, 1] },
+        { "npc": "Moohyun", "map": "payon", "x": 215, "y": 102, "area": [3, 3], "commands": ["@set STGL_Q 8"] },
+        { "npc": "Moohyun", "map": "payon", "x": 215, "y": 102, "area": [3, 3], "commands": ["@set STGL_Q 3"] },
+        { "npc": "Moohyun", "map": "payon", "x": 215, "y": 102, "area": [3, 3], "commands": ["@job 1"] }
+      ]
+    },
+    {
+      "name": "moohyun-female-swordman",
+      "sources": ["upstream/rathena/npc/jobs/2-1e/StarGladiator.txt:298-312"],
+      "female": true,
+      "start": ["@job 1"],
+      "steps": [
+        { "npc": "Moohyun", "map": "payon", "x": 215, "y": 102, "area": [3, 3] }
+      ]
+    },
+    // ---- Cart Remodel Expert, alberta 47,37 (upstream/rathena/npc/re/quests/skills/merchant_skills.txt:10-125) ----
+    // A merchant without the coupon (:42), and cart_remodel above the skill's top level (:93-109).
+    {
+      "name": "cart-remodel-states",
+      "sources": ["upstream/rathena/npc/re/quests/skills/merchant_skills.txt:10-125"],
+      "start": ["@job 5"],
+      "steps": [
+        { "npc": "Cart Remodel Expert", "map": "alberta", "x": 47, "y": 37, "answers": [2] },
+        { "npc": "Cart Remodel Expert", "map": "alberta", "x": 47, "y": 37, "commands": ["@set cart_remodel 2"], "answers": [1, 2] },
+        { "npc": "Cart Remodel Expert", "map": "alberta", "x": 47, "y": 37, "answers": [1, 1] }
+      ]
+    },
+    // ---- Phelix, alberta 190,173 (upstream/rathena/npc/cities/alberta.txt:281-400): @event_zelopy is a temporary
+    // character variable, so the first talk of a login only introduces him; then each trade without enough Jellopy.
+    {
+      "name": "phelix-jellopy",
+      "sources": ["upstream/rathena/npc/cities/alberta.txt:281-400"],
+      "steps": [
+        { "npc": "Phelix", "map": "alberta", "x": 190, "y": 173 },
+        { "npc": "Phelix", "map": "alberta", "x": 190, "y": 173, "answers": [1] },
+        { "npc": "Phelix", "map": "alberta", "x": 190, "y": 173, "answers": [2] },
+        { "npc": "Phelix", "map": "alberta", "x": 190, "y": 173, "commands": ["@item 909 15"], "answers": [1, 2, 5] },
+        { "npc": "Phelix", "map": "alberta", "x": 190, "y": 173, "commands": ["@delitem 909 10"], "answers": [2, 2, 5] }
+      ]
+    },
+    // ---- Bard#3, morocc 134,111 (upstream/rathena/npc/quests/bard_quest.txt:1367-1940): .@random == 2 of the two
+    // rand(1,3) stories, at gef_bard_q 31 (:1369-1443) and 30 (:1518-1570). The Assassin and Blacksmith lines (:1927,
+    // :1929) compare BaseClass, which is a first job, so they are listed in npc_gaps.json.
+    {
+      "name": "bard3-states",
+      "sources": ["upstream/rathena/npc/quests/bard_quest.txt:1367-1940"],
+      "steps": [
+        { "npc": "Bard", "map": "morocc", "x": 134, "y": 111, "commands": ["@set gef_bard_q 31"], "rand": [2], "answers": [1] },
+        { "npc": "Bard", "map": "morocc", "x": 134, "y": 111, "commands": ["@set gef_bard_q 30"], "rand": [2], "answers": [1] }
+      ]
+    },
+    // ---- Elin, alberta 117,135 (upstream/rathena/npc/quests/quests_alberta.txt:40-125): less than 100 weight free
+    // (:65-70) for each sex, and the female side of the doll menu (:122).
+    {
+      "name": "elin-states",
+      "sources": ["upstream/rathena/npc/quests/quests_alberta.txt:40-125"],
+      "steps": [
+        { "npc": "Elin", "map": "alberta", "x": 117, "y": 135, "commands": ["!fill 1000"], "answers": [2] }
+      ]
+    },
+    {
+      "name": "elin-female",
+      "sources": ["upstream/rathena/npc/quests/quests_alberta.txt:40-125"],
+      "female": true,
+      "steps": [
+        { "npc": "Elin", "map": "alberta", "x": 117, "y": 135, "answers": [2, 1] },
+        { "npc": "Elin", "map": "alberta", "x": 117, "y": 135, "answers": [2, 10] },
+        { "npc": "Elin", "map": "alberta", "x": 117, "y": 135, "commands": ["!fill 1000"], "answers": [2] }
+      ]
+    },
+    // ---- Zaka#cmd, morocc 201,30 (upstream/rathena/npc/quests/quests_comodo.txt:2166-2310): stages 18-21 with the
+    // items (:2209, :2238, :2266, :2295), and each stage again without them.
+    {
+      "name": "zaka-items",
+      "sources": ["upstream/rathena/npc/quests/quests_comodo.txt:2166-2310"],
+      "start": ["@set dmdswrd_Q 18", "@item 926 2", "@item 936 1", "@item 954 1", "@item 959 1"],
+      "steps": [
+        { "npc": "Zaka", "map": "morocc", "x": 201, "y": 30 },
+        { "npc": "Zaka", "map": "morocc", "x": 201, "y": 30, "commands": ["@set dmdswrd_Q 19"] },
+        { "npc": "Zaka", "map": "morocc", "x": 201, "y": 30, "commands": ["@set dmdswrd_Q 20"] },
+        { "npc": "Zaka", "map": "morocc", "x": 201, "y": 30, "commands": ["@set dmdswrd_Q 21"] }
+      ]
+    },
+    {
+      "name": "zaka-no-items",
+      "sources": ["upstream/rathena/npc/quests/quests_comodo.txt:2208-2300"],
+      "steps": [
+        { "npc": "Zaka", "map": "morocc", "x": 201, "y": 30, "commands": ["@set dmdswrd_Q 18"] },
+        { "npc": "Zaka", "map": "morocc", "x": 201, "y": 30, "commands": ["@set dmdswrd_Q 19"] },
+        { "npc": "Zaka", "map": "morocc", "x": 201, "y": 30, "commands": ["@set dmdswrd_Q 20"] },
+        { "npc": "Zaka", "map": "morocc", "x": 201, "y": 30, "commands": ["@set dmdswrd_Q 21"] }
+      ]
+    },
+    // ---- Fastidious Old Man, alberta 165,83 (upstream/rathena/npc/quests/the_sign_quest.txt:8015-8130) ----
+    {
+      "name": "fastidious-old-man",
+      "sources": ["upstream/rathena/npc/quests/the_sign_quest.txt:8015-8130"],
+      "steps": [
+        { "npc": "Fastidious Old Man", "map": "alberta", "x": 165, "y": 83, "commands": ["@set sign_q 77"] },
+        { "npc": "Fastidious Old Man", "map": "alberta", "x": 165, "y": 83, "commands": ["@set sign_q 79"], "rand": [9] },
+        { "npc": "Fastidious Old Man", "map": "alberta", "x": 165, "y": 83, "commands": ["@set sign_q 79"], "rand": [10] }
+      ]
+    },
+    // ---- Riding Creature Master, prontera 130,213 (upstream/rathena/npc/re/merchants/renters.txt:52-110) and the Peco
+    // Peco Breeders, prontera 55,350 / 232,318 (upstream/rathena/npc/merchants/renters.txt:31-140): without the riding
+    // skill, then with it while on a @mount2 mount (ismounting), and a Knight / Crusader without zeny.
+    {
+      "name": "riding-creature-master",
+      "sources": ["upstream/rathena/npc/re/merchants/renters.txt:52-110"],
+      "start": ["@job 4054"],
+      "steps": [
+        { "npc": "Riding Creature Master", "map": "prontera", "x": 130, "y": 213, "answers": [1] },
+        { "npc": "Riding Creature Master", "map": "prontera", "x": 130, "y": 213, "commands": ["@allskill", "@mount2"], "answers": [1] },
+        { "npc": "Riding Creature Master", "map": "prontera", "x": 130, "y": 213, "commands": ["@mount2"], "answers": [1] }
+      ]
+    },
+    {
+      "name": "riding-creature-master-royal-guard",
+      "sources": ["upstream/rathena/npc/re/merchants/renters.txt:83-110"],
+      "start": ["@job 4066"],
+      "steps": [
+        { "npc": "Riding Creature Master", "map": "prontera", "x": 130, "y": 213, "answers": [1] },
+        { "npc": "Riding Creature Master", "map": "prontera", "x": 130, "y": 213, "commands": ["@allskill", "@mount2"], "answers": [1] }
+      ]
+    },
+    {
+      "name": "peco-breeders",
+      "sources": ["upstream/rathena/npc/merchants/renters.txt:31-140"],
+      "start": ["@job 7", "@zeny -10000000"],
+      "steps": [
+        { "npc": "Peco Peco Breeder", "map": "prontera", "x": 55, "y": 350, "answers": [1] },
+        { "npc": "Peco Peco Breeder", "map": "prontera", "x": 55, "y": 350, "commands": ["@zeny 10000"], "answers": [1] },
+        { "npc": "Peco Peco Breeder", "map": "prontera", "x": 55, "y": 350, "commands": ["@allskill", "@mount2"], "answers": [1] }
+      ]
+    },
+    {
+      "name": "peco-breeder-crusader",
+      "sources": ["upstream/rathena/npc/merchants/renters.txt:95-140"],
+      "start": ["@job 14", "@zeny -10000000"],
+      "steps": [
+        { "npc": "Peco Peco Breeder", "map": "prontera", "x": 232, "y": 318, "answers": [1] },
+        { "npc": "Peco Peco Breeder", "map": "prontera", "x": 232, "y": 318, "commands": ["@zeny 10000"], "answers": [1] },
+        { "npc": "Peco Peco Breeder", "map": "prontera", "x": 232, "y": 318, "commands": ["@allskill", "@mount2"], "answers": [1] }
+      ]
+    },
+    // ---- Alonie#Solo_Play_Box, alberta 120,206 (upstream/rathena/npc/re/quests/newgears/2010_headgears.txt:838-1110)
+    // Stage 4 loaded, then with both hunts done in the afternoon (:1040-1088), and a stage past 5 (:1097).
+    {
+      "name": "alonie-states",
+      "sources": ["upstream/rathena/npc/re/quests/newgears/2010_headgears.txt:838-1110"],
+      "start": ["@set hat_1_2009 4"],
+      "steps": [
+        { "npc": "Alonie", "map": "alberta", "x": 120, "y": 206, "commands": ["!fill"] },
+        { "npc": "Alonie", "map": "alberta", "x": 120, "y": 206, "commands": ["@itemreset"], "hour": 14,
+          "quests": [{ "id": 1106, "state": 1, "hunted": true }, { "id": 1107, "state": 1, "hunted": true }] },
+        { "npc": "Alonie", "map": "alberta", "x": 120, "y": 206, "commands": ["@set hat_1_2009 6"] }
+      ]
+    },
+    // ---- Strife#pront, prontera 216,70 (upstream/rathena/npc/cities/prontera.txt:111-180): a Swordman who promised
+    // to get strong (event_prt_nov_dreamtalk 1, then 2).
+    {
+      "name": "strife-swordman",
+      "sources": ["upstream/rathena/npc/cities/prontera.txt:111-180"],
+      "start": ["@job 1", "@set event_prt_nov_dreamtalk 1"],
+      "steps": [
+        { "npc": "Strife", "map": "prontera", "x": 216, "y": 70 },
+        { "npc": "Strife", "map": "prontera", "x": 216, "y": 70 }
+      ]
+    },
+    // ---- Nephia#1, prontera 165,232 (upstream/rathena/npc/quests/newgears/2004_headgears.txt:396-480): the female
+    // side with the three items (:406-476).
+    {
+      "name": "nephia-female",
+      "sources": ["upstream/rathena/npc/quests/newgears/2004_headgears.txt:396-480"],
+      "female": true,
+      "start": ["@item 2244 1", "@item 2209 1", "@item 10007 1"],
+      "steps": [
+        { "npc": "Nephia", "map": "prontera", "x": 165, "y": 232 },
+        { "npc": "Nephia", "map": "prontera", "x": 165, "y": 232, "answers": [2] },
+        { "npc": "Nephia", "map": "prontera", "x": 165, "y": 232, "answers": [1] }
+      ]
+    },
+    // ---- Tialfi, prontera 124,297 (upstream/rathena/npc/quests/seals/mjolnir_seal.txt:27-290): the gift of a job not
+    // in the list (.@gift 0, :52-170) and god_mjo_0 past the chain (:267-275). $God3 at or above $@god_check1.
+    {
+      "name": "tialfi-states",
+      "sources": ["upstream/rathena/npc/quests/seals/mjolnir_seal.txt:27-290"],
+      "start": ["@set $God3 100", "@set god_mjo_0 10", "@set god_mjo_1 2", "@set god_mjo_2 2", "@set god_mjo_3 2", "@set god_mjo_4 2", "@item 756 50", "@item 757 50"],
+      "steps": [
+        { "npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "answers": [1, 1, 1] },
+        { "npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set $God3 100", "@set god_mjo_0 5", "@set god_mjo_1 0", "@set god_mjo_2 2", "@set god_mjo_3 2", "@set god_mjo_4 2"] },
+        { "commands": ["@set $God3 0"] }
+      ]
+    },
+    // ---- Stylish Merchant#new30, alberta 120,53 (upstream/rathena/npc/quests/quests_alberta.txt:516-580) ----
+    {
+      "name": "stylish-merchant-items",
+      "sources": ["upstream/rathena/npc/quests/quests_alberta.txt:516-580"],
+      "steps": [
+        { "npc": "Stylish Merchant", "map": "alberta", "x": 120, "y": 53, "commands": ["@item 5041 1", "@item 999 10"], "answers": [1, 1, 1] },
+        { "npc": "Stylish Merchant", "map": "alberta", "x": 120, "y": 53, "commands": ["@itemreset", "@item 2271 1", "@item 975 1"], "answers": [1, 1, 1] },
+        { "npc": "Stylish Merchant", "map": "alberta", "x": 120, "y": 53, "commands": ["@itemreset", "@item 7013 1200"], "answers": [1, 1, 1] }
+      ]
+    },
+    // ---- Busy Boy#prt, prontera 248,212 (upstream/rathena/npc/quests/quests_prontera.txt:251-460): a woman (:280,
+    // :306, which a woman below base level 60 reaches) and below base level 60 (:448), on touch.
+    {
+      "name": "busy-boy-female",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:251-460"],
+      "female": true,
+      "start": ["@set prt_curse 1"],
+      "steps": [
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "touch": true, "answers": [1] },
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "touch": true, "answers": [2] },
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "touch": true, "commands": ["@blvl -60"], "answers": [1] }
+      ]
+    },
+    {
+      "name": "busy-boy-low-level",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:446-460"],
+      "start": ["@blvl -49"],
+      "steps": [
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "touch": true }
+      ]
+    },
+    // ---- Young Man#bard_q1, prontera 174,328 (upstream/rathena/npc/quests/skills/bard_skills.txt:30-300): a Clown
+    // (:36) and a Bard below job level 40 who brings the drink (12112, :74-81) and answers either way (:125-293).
+    {
+      "name": "young-man-bard-states",
+      "sources": ["upstream/rathena/npc/quests/skills/bard_skills.txt:30-300"],
+      "start": ["@job 4020"],
+      "steps": [
+        { "npc": "Young Man", "map": "prontera", "x": 174, "y": 328, "area": [3, 3], "answers": [1] },
+        { "npc": "Young Man", "map": "prontera", "x": 174, "y": 328, "area": [3, 3], "commands": ["@job 19", "@item 12112 1"], "answers": [2, 1, 1] },
+        { "npc": "Young Man", "map": "prontera", "x": 174, "y": 328, "area": [3, 3], "commands": ["@item 12112 1"], "answers": [2, 1, 2] }
+      ]
+    },
+    // ---- Bebete#Baby_Angel, alberta 151,78 (upstream/rathena/npc/re/quests/newgears/2010_headgears.txt:360-500): an
+    // angel item worn (Ear_Of_Angel's_Wing 5074, :361) with the Baby Angel hat already on (:371), and no room for the
+    // hat (:498).
+    {
+      "name": "bebete-states",
+      "sources": ["upstream/rathena/npc/re/quests/newgears/2010_headgears.txt:360-500"],
+      "start": ["@item 5074 1", "!equip 5074", "@item 5443 1", "!equip 5443"],
+      "steps": [
+        { "npc": "Bebete", "map": "alberta", "x": 151, "y": 78 },
+        { "npc": "Bebete", "map": "alberta", "x": 151, "y": 78, "commands": ["!unequip", "!equip 5074", "@item 523 1", "@item 916 500", "@item 7292 10", "@item 2282 1", "@item 640 1", "@item 5909 200"], "answers": [1, 2] }
+      ]
+    },
+    // Bebete's second material check (2010_headgears.txt:404) after "Yes, I want it now." (:389) and two next: true for
+    // whoever still has everything. Its false side wants a material gone between :376 and :404; the GM drops the
+    // Shining Stone at the first next after the answer (a GM's commands work in a dialog, atcommand.cpp:11961,
+    // script.cpp:4364). Local batch 35.
+    {
+      "name": "bebete-material-gone",
+      "sources": ["upstream/rathena/npc/re/quests/newgears/2010_headgears.txt:360-430"],
+      "start": ["@item 5074 1", "!equip 5074", "@item 523 1", "@item 916 500", "@item 7292 10", "@item 2282 1", "@item 640 1"],
+      "steps": [
+        { "npc": "Bebete", "map": "alberta", "x": 151, "y": 78, "answers": [1, 2], "during": { "after": 2, "commands": ["@delitem 640 1"] } }
+      ]
+    },
+    // ---- Kiddo#ep16lug01 / 02 / 03, prontera 271,70 / 271,68 / 269,69 (upstream/rathena/npc/re/quests/quests_16_1.txt:8276-8490)
+    // Kiddo#ep16lug02 has a 5,5 span (:8348) and no OnTouch label: walking into 266-276 x 63-73 clicks it
+    // (npc_touch_areanpc falls back to npc_click). #01 and #03 stand inside that span, so they are clicked from more
+    // than 8 cells away, outside it; at "area": [5, 5] #02 talked first and moved ep16_lug on (round 8; local batch 35).
+    {
+      "name": "kiddo-roegenburg",
+      "sources": ["upstream/rathena/npc/re/quests/quests_16_1.txt:8276-8490"],
+      "steps": [
+        { "npc": "Kiddo", "map": "prontera", "x": 271, "y": 70, "area": [8, 8], "commands": ["@set ep16_lug 4"], "answers": [1, 1, 1] },
+        { "npc": "Kiddo", "map": "prontera", "x": 269, "y": 69, "area": [8, 8], "commands": ["@set ep16_lug 4"], "answers": [1, 1, 1] },
+        { "npc": "Kiddo", "map": "prontera", "x": 271, "y": 68, "area": [5, 5], "commands": ["@set ep16_lug 4"], "answers": [1, 1, 1] },
+        { "npc": "Kiddo", "map": "prontera", "x": 271, "y": 70, "area": [8, 8], "commands": ["@set ep16_lug 5", "@item 6926 1", "@item 7166 12"],
+          "quests": [{ "id": 14499, "state": 1, "hunted": true }], "answers": [1, 1, 1] },
+        { "npc": "Kiddo", "map": "prontera", "x": 271, "y": 68, "area": [5, 5], "commands": ["@set ep16_lug 5", "@item 6926 1", "@item 7166 12"],
+          "quests": [{ "id": 14499, "state": 1, "hunted": true }], "answers": [1, 1, 1] },
+        { "npc": "Kiddo", "map": "prontera", "x": 269, "y": 69, "area": [8, 8], "commands": ["@set ep16_lug 5", "@item 6926 1", "@item 7166 12"],
+          "quests": [{ "id": 14499, "state": 1, "hunted": true }], "answers": [1, 1, 1] },
+        { "npc": "Kiddo", "map": "prontera", "x": 271, "y": 70, "area": [8, 8], "commands": ["@set ep16_lug 11"], "answers": [1, 1, 1] },
+        { "npc": "Kiddo", "map": "prontera", "x": 269, "y": 69, "area": [8, 8], "commands": ["@set ep16_lug 11"], "answers": [1, 1, 1] },
+        { "npc": "Kiddo", "map": "prontera", "x": 271, "y": 68, "area": [5, 5], "commands": ["@set ep16_lug 11"], "answers": [1, 1, 1] }
+      ]
+    },
+    // ---- Enchanter Mounds#iz, izlude 96,125 and Refinery Owner Han#iz, izlude 153,126
+    // (upstream/rathena/npc/re/jobs/novice/academy.txt:12531-12730, 13596-13880): the tutorial sums
+    // (isbegin_quest of three or four quests) with no cotton shirt (:13740-13751), and their last step done by a Swordman
+    // (:12723, :13867).
+    {
+      "name": "academy-tutorials-swordman",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:12531-12730", "upstream/rathena/npc/re/jobs/novice/academy.txt:13596-13880"],
+      "start": ["@setquest 5157", "@setquest 5158"],
+      "steps": [
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125 },
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "commands": ["@job 1", "@completequest 5158", "@setquest 5159", "@completequest 5159"],
+          "answers": [1, 1], "texts": ["fine"] },
+        { "npc": "Refinery Owner Han", "map": "izlude", "x": 153, "y": 126,
+          "commands": ["@setquest 5153", "@completequest 5153", "@setquest 5154", "@completequest 5154", "@setquest 5155", "@completequest 5155"], "answers": [1, 1] }
+      ]
+    },
+    // ---- Stacey, geffen 111,48 (upstream/rathena/npc/cities/geffen.txt:127-160): a woman wearing each hat (a
+    // Swordman: novices cannot wear either) ----
+    {
+      "name": "stacey-female-hats",
+      "sources": ["upstream/rathena/npc/cities/geffen.txt:127-160"],
+      "female": true,
+      "start": ["@job 1"],
+      "steps": [
+        { "npc": "Stacey", "map": "geffen", "x": 111, "y": 48, "commands": ["@item 2299 1", "!equip 2299"], "answers": [1, 1] },
+        { "npc": "Stacey", "map": "geffen", "x": 111, "y": 48, "commands": ["!unequip", "@item 5094 1", "!equip 5094"], "answers": [1, 1] }
+      ]
+    },
+    // ---- the First Merchant tutorial sellers Sagle / Kellion / Jayon (upstream/rathena/npc/quests/first_class/tu_merchant.txt:596-840)
+    // without zeny, then with less than 7.1 weight free.
+    {
+      "name": "tu-merchant-sellers",
+      "sources": ["upstream/rathena/npc/quests/first_class/tu_merchant.txt:596-840"],
+      // each sells only at its stage of the merchant tutorial (tu_merchant 6, 7, 8: :597-602 and the like)
+      "start": ["@job 5", "@zeny -10000000"],
+      "steps": [
+        { "npc": "Sagle", "map": "prontera", "x": 66, "y": 111, "commands": ["@set tu_merchant 6"], "answers": [1] },
+        { "npc": "Kellion", "map": "prontera", "x": 93, "y": 330, "commands": ["@set tu_merchant 7"], "answers": [1] },
+        { "npc": "Jayon", "map": "prontera", "x": 247, "y": 129, "commands": ["@set tu_merchant 8"], "answers": [1] },
+        { "npc": "Sagle", "map": "prontera", "x": 66, "y": 111, "commands": ["@set tu_merchant 6", "@zeny 100000", "!fill 71"], "answers": [1] },
+        { "npc": "Kellion", "map": "prontera", "x": 93, "y": 330, "commands": ["@set tu_merchant 7"], "answers": [1] },
+        { "npc": "Jayon", "map": "prontera", "x": 247, "y": 129, "commands": ["@set tu_merchant 8"], "answers": [1] }
+      ]
+    },
+    // ---- Grout'he Tuccok#hellion, payon 182,132 (upstream/rathena/npc/quests/eye_of_hellion.txt:1289-1360): at stage
+    // 47, buying the clues without the zeny (:1349-1350).
+    {
+      "name": "grouthe-tuccok-states",
+      "sources": ["upstream/rathena/npc/quests/eye_of_hellion.txt:1289-1360"],
+      "steps": [
+        { "npc": "Grout'he Tuccok", "map": "payon", "x": 182, "y": 132, "commands": ["@set HELLIONQ 47", "@zeny -10000000"], "answers": [1] }
+      ]
+    },
+    // ---- Old Soldier, prontera 140,304 (upstream/rathena/npc/quests/quests_nameless.txt:10748-10990): the reward's
+    // level bands end with BaseLevel < MAX_LEVEL (275, src/map/map.hpp:78); a Dragon Knight at 275 (db/re/job_exp.yml)
+    // takes the last else, both from stage 29 (:10832-10929) and stage 30 (:10971-10984).
+    {
+      "name": "old-soldier-max-level",
+      "sources": ["upstream/rathena/npc/quests/quests_nameless.txt:10748-10990"],
+      "start": ["@job 4252", "@blvl 176"],
+      "steps": [
+        { "npc": "Old Soldier", "map": "prontera", "x": 140, "y": 304, "commands": ["@set jewel_nd 29", "@item 7725 1"], "answers": [2, 2] },
+        { "npc": "Old Soldier", "map": "prontera", "x": 140, "y": 304, "commands": ["@set jewel_nd 30", "@item 7725 1"] }
+      ]
+    },
+    // ---- Jason, payon 103,63 (upstream/rathena/npc/quests/skills/archer_skills.txt:144-160): an Archer who knows
+    // Arrow Repel already, and one below job level 35. Both clicked from outside the 3x3 OnTouch_ area (:263-266), or
+    // the touch talks first (round 8 left :155 false unseen; fixed in local batch 35).
+    {
+      "name": "jason-archer",
+      "sources": ["upstream/rathena/npc/quests/skills/archer_skills.txt:144-160"],
+      "start": ["@job 3"],
+      "steps": [
+        { "npc": "Jason", "map": "payon", "x": 103, "y": 63, "area": [3, 3] },
+        { "npc": "Jason", "map": "payon", "x": 103, "y": 63, "area": [3, 3], "commands": ["@questskill 148"] }
+      ]
+    },
+    // ---- Ford#11, geffen 110,117 (upstream/rathena/npc/quests/skills/crusader_skills.txt:16-260): stage 8 with Shrink learned
+    // already (:18, :223) and stage 11 (:247) ----
+    {
+      "name": "ford-crusader-stages",
+      "sources": ["upstream/rathena/npc/quests/skills/crusader_skills.txt:16-260"],
+      "start": ["@job 14"],
+      "steps": [
+        { "npc": "Ford", "map": "geffen", "x": 110, "y": 117, "commands": ["@set CRUS_SK 8", "@questskill 1002"], "answers": [1, 1] },
+        { "npc": "Ford", "map": "geffen", "x": 110, "y": 117, "commands": ["@set CRUS_SK 11"] }
+      ]
+    },
+    // ---- Bag Seller, payon 91,77 (upstream/rathena/npc/quests/skills/thief_skills.txt:434-500) ----
+    {
+      "name": "bag-seller-states",
+      "sources": ["upstream/rathena/npc/quests/skills/thief_skills.txt:434-500"],
+      "steps": [
+        { "npc": "Bag Seller", "map": "payon", "x": 91, "y": 77, "commands": ["@set skill_thief_1 1"] },
+        { "npc": "Bag Seller", "map": "payon", "x": 91, "y": 77, "commands": ["@set skill_thief_1 3"] }
+      ]
+    },
+    // ---- Enchanter Mounds#iz, izlude 96,125 (upstream/rathena/npc/re/jobs/novice/academy.txt:13600-13880): the tutorial
+    // count .@in_tutorial is isbegin_quest(5157) + (5158) + (5159) (:13602). At 2 with neither shirt (:13739-13746;
+    // countitem counts worn items, so everything is taken off and dropped first), and at 5 as a Swordman (:13867).
+    {
+      "name": "enchanter-mounds-stages",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:13600-13880"],
+      "steps": [
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "commands": ["!unequip", "@itemreset", "@setquest 5157", "@setquest 5158"] },
+        { "npc": "Enchanter Mounds", "map": "izlude", "x": 96, "y": 125, "commands": ["@job 1", "@completequest 5157", "@completequest 5158", "@setquest 5159"],
+          "answers": [1, 1, 1], "texts": ["good"] }
+      ]
+    },
+    // ---- Faceworm's Nest NPCs, payon (upstream/rathena/npc/re/instances/FacewormsNest.txt:14-290): each quest's 4-hour
+    // limit run out (checkquest PLAYTIME 2, src/map/quest.cpp:911; db/re/quest_db.yml 12326-12329), at base level 140.
+    {
+      "name": "faceworm-nest-expired",
+      "sources": ["upstream/rathena/npc/re/instances/FacewormsNest.txt:14-290"],
+      "start": ["@job 4054", "@blvl 41"],
+      "steps": [
+        { "npc": "An Old Woman", "map": "payon", "x": 157, "y": 54, "commands": ["@setquest 12326"], "quests": [{ "id": 12326, "state": 1, "expired": true }] },
+        { "npc": "Exotic Merchant", "map": "payon", "x": 161, "y": 54, "commands": ["@setquest 12327"], "quests": [{ "id": 12327, "state": 1, "expired": true }] },
+        { "npc": "Strong Looking Man", "map": "payon", "x": 161, "y": 50, "commands": ["@setquest 12328"], "quests": [{ "id": 12328, "state": 1, "expired": true }] },
+        { "npc": "A dreary man", "map": "payon", "x": 139, "y": 68, "commands": ["@setquest 12329"], "quests": [{ "id": 12329, "state": 1, "expired": true }] }
+      ]
+    },
+    // ---- Faceworm's Nest NPCs, payon (upstream/rathena/npc/re/instances/FacewormsNest.txt:14-290): room for a Knife
+    // but less than 100 weight free (:19, :99, :166, :235), and quest 11396 (? see :85) done.
+    {
+      "name": "faceworm-nest-weight",
+      "sources": ["upstream/rathena/npc/re/instances/FacewormsNest.txt:14-290"],
+      "start": ["!fill 1000"],
+      "steps": [
+        { "npc": "An Old Woman", "map": "payon", "x": 157, "y": 54 },
+        { "npc": "Exotic Merchant", "map": "payon", "x": 161, "y": 54 },
+        { "npc": "Strong Looking Man", "map": "payon", "x": 161, "y": 50 },
+        { "npc": "A dreary man", "map": "payon", "x": 139, "y": 68 }
+      ]
+    },
+    // ---- Black Shadow#fgtg01, izlude 173,210 (upstream/rathena/npc/re/quests/HelpMeShorty.txt:12-110): it starts cloaked
+    // (:91) and #fgtg01 uncloaks it for a character below base level 31 without quest 14688 (:99-104); a cloaked NPC
+    // ignores touch (src/map/npc.cpp:1901-1902). Then touched below base level 31 and above it.
+    {
+      "name": "black-shadow-touch",
+      "sources": ["upstream/rathena/npc/re/quests/HelpMeShorty.txt:12-90"],
+      "steps": [
+        { "npc": "#fgtg01", "map": "izlude", "x": 161, "y": 199, "touch": true, "commands": ["@blvl -70"] },
+        { "npc": "Black Shadow", "map": "izlude", "x": 173, "y": 210, "touch": true },
+        { "npc": "Black Shadow", "map": "izlude", "x": 173, "y": 210, "touch": true, "commands": ["@blvl 70"] }
+      ]
+    },
+    // ---- Piled Rags#ep14bs, morocc 138,238 (upstream/rathena/npc/re/quests/quests_14_3_bis.txt:2064-2260): stage 6 at
+    // base level 140 (a Rune Knight).
+    {
+      "name": "piled-rags-late",
+      "sources": ["upstream/rathena/npc/re/quests/quests_14_3_bis.txt:2064-2260"],
+      "start": ["@job 4054", "@blvl 41", "@set ep14_3_newerabs 6"],
+      "steps": [
+        { "npc": "Piled Rags", "map": "morocc", "x": 138, "y": 238 }
+      ]
+    },
+    // ---- Royal Messenger#e16_pr, prontera 121,72 (upstream/rathena/npc/re/quests/quests_16_1.txt:13-100) ----
+    {
+      "name": "royal-messenger-states",
+      "sources": ["upstream/rathena/npc/re/quests/quests_16_1.txt:13-100"],
+      "steps": [
+        { "npc": "Royal Messenger", "map": "prontera", "x": 121, "y": 72, "area": [5, 5], "commands": ["@set ep16_royal 1"], "answers": [2] },
+        { "npc": "Royal Messenger", "map": "prontera", "x": 121, "y": 72, "area": [5, 5], "commands": ["@set ep16_royal 2"], "answers": [2] }
+      ]
+    },
+    // ---- Karam Pucci#alberta, alberta 240,103 (upstream/rathena/npc/re/quests/quests_rockridge.txt:11-160): base 100
+    // (a Rune Knight) who began quest 7790 but never got to rock_main_quest 1 (:122-147), with no zeny (:149).
+    {
+      "name": "karam-pucci-states",
+      "sources": ["upstream/rathena/npc/re/quests/quests_rockridge.txt:11-160"],
+      "start": ["@job 4054", "@blvl 1", "@setquest 7790", "@zeny -10000000"],
+      "steps": [
+        { "npc": "Karam Pucci", "map": "alberta", "x": 240, "y": 103, "area": [3, 3], "answers": [1] }
+      ]
+    },
+    // ---- #prtjm4, prontera 155,48 (upstream/rathena/npc/re/jobs/3-2/minstrel.txt:1783-1820): at job_min 26, with no
+    // skill points left (@allskill spends them, src/map/pc.cpp pc_allskillup) and job level 50, touched loaded and by a
+    // non-Bard (a Knight).
+    {
+      "name": "minstrel-prtjm4",
+      "sources": ["upstream/rathena/npc/re/jobs/3-2/minstrel.txt:1783-1820"],
+      "start": ["@job 19", "@jlvl 49", "@allskill", "@set job_min 26"],
+      "steps": [
+        { "npc": "#prtjm4", "map": "prontera", "x": 155, "y": 48, "touch": true, "commands": ["!fill"] },
+        { "npc": "#prtjm4", "map": "prontera", "x": 155, "y": 48, "touch": true, "commands": ["@itemreset"] },
+        { "npc": "#prtjm4", "map": "prontera", "x": 155, "y": 48, "touch": true, "commands": ["@job 7", "@jlvl 49", "@allskill"] }
+      ]
+    },
+    // ---- Elder Sanyul / Elder Jagyeom#illusion_moonlight, payon 164,229 / 167,229
+    // (upstream/rathena/npc/re/quests/quests_illusion_dungeons.txt:23-140): base level 100 past the first stage ----
+    {
+      "name": "illusion-moonlight-elders",
+      "sources": ["upstream/rathena/npc/re/quests/quests_illusion_dungeons.txt:23-140"],
+      "start": ["@job 4054", "@blvl 1", "@set illusion_moonlight 3"],
+      "steps": [
+        { "npc": "Elder Sanyul", "map": "payon", "x": 164, "y": 229 },
+        { "npc": "Elder Jagyeom", "map": "payon", "x": 167, "y": 229 }
+      ]
+    },
+    // ---- single-state talks: zeny (Captain Janssen past stage 3 :130-149, Ragged Man#nd :9173, Kid#sch
+    // :703), quest stages past an else-if chain, jobs ----
+    {
+      "name": "single-states-zeny",
+      "sources": ["upstream/rathena/npc/instances/EndlessTower.txt:41-160",
+        "upstream/rathena/npc/quests/quests_nameless.txt:9019-9180", "upstream/rathena/npc/quests/quests_veins.txt:643-710"],
+      "start": ["@zeny -10000000"],
+      "steps": [
+        { "npc": "Captain Janssen", "map": "alberta", "x": 214, "y": 77, "commands": ["@set in_102tower 4"], "answers": [2] },
+        { "npc": "Ragged Man", "map": "morocc", "x": 143, "y": 63, "commands": ["@set treasure_nd 1"], "answers": [1] },
+        { "npc": "Kid", "map": "prontera", "x": 202, "y": 122, "commands": ["@set que_sch 2"] }
+      ]
+    },
+    {
+      "name": "single-states-chains",
+      "sources": ["upstream/rathena/npc/quests/quests_nameless.txt:5182-5320", "upstream/rathena/npc/quests/quests_nameless.txt:5343-5450",
+        "upstream/rathena/npc/quests/quests_nameless.txt:5476-5665", "upstream/rathena/npc/quests/quests_nameless.txt:9260-9640",
+        "upstream/rathena/npc/quests/quests_nameless.txt:11409-11460", "upstream/rathena/npc/quests/quests_nameless.txt:11810-12170",
+        "upstream/rathena/npc/quests/quests_nameless.txt:12187-12650", "upstream/rathena/npc/quests/quests_morocc.txt:1278-1832",
+        "upstream/rathena/npc/re/jobs/3-2/shadow_chaser.txt:20-50", "upstream/rathena/npc/quests/quests_veins.txt:990-1095",
+        "upstream/rathena/npc/quests/seals/megingard_seal.txt:2269-2390", "upstream/rathena/npc/quests/skills/knight_skills.txt:311-320"],
+      "steps": [
+        { "npc": "Jhonnita", "map": "alberta", "x": 102, "y": 80, "commands": ["@set diamond_edq 26", "@set jewel_nd 3"] },
+        { "npc": "Kimeunbang", "map": "payon", "x": 69, "y": 65 },
+        { "npc": "Leblo", "map": "geffen", "x": 128, "y": 153 },
+        { "npc": "Man", "map": "morocc", "x": 102, "y": 298, "commands": ["@set treasure_nd 11"] },
+        { "npc": "Man from Morocc", "map": "prontera", "x": 163, "y": 204, "commands": ["@set rumour_nd -1"] },
+        { "npc": "Rogue Guild Agent", "map": "geffen", "x": 91, "y": 36, "commands": ["@set rumour_nd 30"] },
+        { "npc": "Rogue Guild Agent", "map": "payon", "x": 209, "y": 44 },
+        { "npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 9"] },
+        { "npc": "Prison Ward", "map": "morocc", "x": 53, "y": 87, "commands": ["@set que_sch 15"] },
+        { "npc": "Girl", "map": "morocc", "x": 156, "y": 70, "area": [3, 3], "commands": ["@job 17", "@set job_sha 2"] },
+        { "npc": "Crusader", "map": "alberta", "x": 196, "y": 146, "commands": ["@set $God1 50", "@set god_eremes 19", "@set god_megin_3 3"] },
+        { "commands": ["@set $God1 0"] },
+        { "npc": "#tour", "map": "prontera", "x": 69, "y": 351, "touch": true, "commands": ["@set KNGT_SK 1"] }
+      ]
+    },
+    // ---- jobs: an Assassin (Sharp-Looking Boy#dan_07 / que_job01#01, quests_13_1.txt:11957-11980), a Swordman
+    // (Seth#1, 2004_headgears.txt:1346-1384), a Merchant with a cart (Hypnotist#novice, resetskill.txt:86-87: "Reset
+    // stats", "Yes", :44, :77; round 8 answered "Stat/Skill Reset?", which closes at :66, fixed in local batch 35) ----
+    {
+      "name": "single-states-jobs",
+      "sources": ["upstream/rathena/npc/quests/quests_13_1.txt:11957-11980", "upstream/rathena/npc/quests/newgears/2004_headgears.txt:1329-1390",
+        "upstream/rathena/npc/re/other/resetskill.txt:20-100"],
+      "start": ["@job 12"],
+      "steps": [
+        { "npc": "Sharp-Looking Boy", "map": "morocc", "x": 43, "y": 108 },
+        { "npc": "que_job01", "map": "morocc", "x": 45, "y": 110, "touch": true, "expectWarp": true },
+        { "npc": "Seth", "map": "geffen", "x": 83, "y": 189, "commands": ["@job 1", "@item 2278 1", "@item 975 1"], "answers": [1] },
+        { "npc": "Hypnotist", "map": "izlude", "x": 127, "y": 175, "commands": ["@job 5", "@allskill", "@cart 1"], "answers": [2, 1] }
+      ]
+    },
+    // ---- rand(...) outcomes: Geffenia Warp's fourth map (the_sign_quest.txt:12241-12246), Akagi's warp 1
+    // (a novice at job level 10, ninja.txt:21-48) ----
+    {
+      "name": "single-states-rand",
+      "sources": ["upstream/rathena/npc/quests/the_sign_quest.txt:12236-12250", "upstream/rathena/npc/jobs/1-1e/ninja.txt:21-60"],
+      "steps": [
+        { "npc": "Geffenia Warp", "map": "geffen", "x": 119, "y": 55, "commands": ["@shownpc Geffenia Warp"], "touch": true, "rand": [4], "expectWarp": true },
+        { "npc": "Akagi", "map": "alberta", "x": 30, "y": 65, "commands": ["@jlvl -40"], "rand": [1], "answers": [2], "expectWarp": true }
+      ]
+    },
+    // ---- Shorty#fgtg01, izlude 1,1 (upstream/rathena/npc/re/quests/HelpMeShorty.txt:422-450): "Give me strength!"
+    // while quest 14695 is complete and its time not run out: checkquest(14695,PLAYTIME) is 1 (quest.cpp:911-912) ----
+    {
+      "name": "shorty-strength-complete",
+      "sources": ["upstream/rathena/npc/re/quests/HelpMeShorty.txt:422-450"],
+      "start": ["@setquest 14689", "@blvl -70", "@setquest 14695", "@completequest 14695"],
+      "steps": [
+        { "npc": "Shorty#fgtg01", "map": "izlude", "x": 1, "y": 1, "move": "Shorty#fgtg01", "rand": [0], "answers": [1] }
+      ]
+    },
+    // ---- morocc: the announcement with a rank above the record (quests_15_1.txt:6257-6260), and Cash Sales Guide#morocc, a duplicate of the prontera one: the shared script
+    // remembers the town to come back to only when it is not prontera (re/merchants/cashmall.txt:36-47) ----
+    {
+      "name": "morocc-ep14-board-and-cash-guide",
+      "sources": ["upstream/rathena/npc/re/quests/quests_15_1.txt:6257-6400", "upstream/rathena/npc/re/merchants/cashmall.txt:10-52"],
+      "steps": [
+        { "npc": "Announcement", "map": "morocc", "x": 43, "y": 191, "commands": ["@set ep14_3_mocrank 5"] },
+        { "npc": "Cash Sales Guide", "map": "morocc", "x": 164, "y": 39, "answers": [1], "expectWarp": true }
+      ]
+    },
+    // ---- Phantasmagorika Spokesperson#prt, prontera 121,77 (quests_15_1.txt:18-80): touched twice, the NPC variable
+    // set by the first touch ends the second (:74-78) ----
+    {
+      "name": "spokesperson-touch-twice",
+      "sources": ["upstream/rathena/npc/re/quests/quests_15_1.txt:18-80"],
+      "steps": [
+        { "npc": "Phantasmagorika Spokesperson", "map": "prontera", "x": 121, "y": 77, "touch": true },
+        { "npc": "Phantasmagorika Spokesperson", "map": "prontera", "x": 121, "y": 77, "touch": true }
+      ]
+    },
+    // ---- a bag with every slot taken (200 of a costume hat that weighs nothing, 5909: equipment does not stack, so each
+    // takes a slot): checkweight(id, 1) fails on the slot count (pc_inventoryblank, src/map/script.cpp:7497) with weight
+    // to spare, so the scripts' own weight checks before it (checkweight(1201,1) and the like) still pass. Pet Trader#1's
+    // egg (pet_trader.txt:149), Knight Aylvar#illtur's reward at base level 150 (quests_illusion_dungeons.txt:5515-5610),
+    // Alonie's box in the afternoon (2010_headgears.txt:1051-1072) ----
+    {
+      "name": "full-bag-slots",
+      "sources": ["upstream/rathena/npc/re/merchants/pet_trader.txt:120-160", "upstream/rathena/npc/re/quests/quests_illusion_dungeons.txt:5515-5610",
+        "upstream/rathena/npc/re/quests/newgears/2010_headgears.txt:1040-1088"],
+      "start": ["@item 6157 1", "@item 5909 200"],
+      "steps": [
+        { "npc": "Pet Trader#1", "map": "prontera", "x": 210, "y": 209, "answers": [1, 1, 1] },
+        { "npc": "Alonie", "map": "alberta", "x": 120, "y": 206, "commands": ["@set hat_1_2009 4"], "hour": 14,
+          "quests": [{ "id": 1106, "state": 1, "hunted": true }, { "id": 1107, "state": 1, "hunted": true }] },
+        { "npc": "Knight Aylvar", "map": "alberta", "x": 211, "y": 28, "commands": ["@job 4054", "@blvl 51"], "answers": [1, 1, 1, 1, 1] }
+      ]
+    },
+    // ---- loads: Milk Vendor (milk_trader.txt:22-70), Tadde#iz (academy.txt:12983-13145), Kafra Employee#bunny's
+    // missing items (bunnyband.txt:19-60), Heart Merchant#life01 (new_insurance.txt:9-90) ----
+    {
+      "name": "single-states-loads",
+      "sources": ["upstream/rathena/npc/merchants/milk_trader.txt:22-70", "upstream/rathena/npc/re/jobs/novice/academy.txt:12983-13145",
+        "upstream/rathena/npc/quests/bunnyband.txt:19-60", "upstream/rathena/npc/re/merchants/new_insurance.txt:9-90"],
+      "steps": [
+        { "npc": "Milk Vendor", "map": "prontera", "x": 73, "y": 140, "commands": ["@item 713 10", "!fill 500"], "answers": [1, 10] },
+        // the Milk Vendor's !fill leaves Tadde's checkweight(1301,1) (academy.txt:12984) failing: empty the bag first
+        // (round 8 never got past it; fixed in local batch 35)
+        { "npc": "Tadde", "map": "izlude", "x": 145, "y": 122, "commands": ["@itemreset"], "answers": [1, 500] },
+        { "npc": "Tadde", "map": "izlude", "x": 145, "y": 122, "answers": [2, 500] },
+        { "npc": "Kafra Employee", "map": "alberta", "x": 26, "y": 229, "commands": ["@itemreset", "@set BUNYBND 1", "@item 949 100", "@item 706 1", "@item 722 1"], "answers": [1] },
+        { "npc": "Kafra Employee", "map": "alberta", "x": 26, "y": 229, "answers": [2] },
+        { "npc": "Heart Merchant", "map": "prontera", "x": 82, "y": 108, "area": [5, 5], "commands": ["@item 12209 10"], "answers": [2, 1, 2] }
+      ]
+    },
+    // ---- local batch 35: the round 8 branches left (docs/4-status/43-testing/439-ro-server-local-gates.md 〈第八輪補充〉) ----
+    // Busy Boy#prt (quests_prontera.txt:251-306): a woman above base 59 at prt_curse 1, "Speak with him" and
+    // "Well, I, um..." (:270, :303), for the female side of :306. prt_curse 1 ends the OnTouch at once, so @warp in.
+    {
+      "name": "busy-boy-female-click",
+      "sources": ["upstream/rathena/npc/quests/quests_prontera.txt:251-330"],
+      "female": true,
+      "start": [],
+      "steps": [
+        { "npc": "Busy Boy", "map": "prontera", "x": 248, "y": 212, "commands": ["@set prt_curse 1", "@warp prontera 248 210"], "answers": [1, 1] }
+      ]
+    },
+    // Illusion Enchanter#0 (enchan_illusion_dungeons.txt:363-368): an Illusion armor (Puente_Robe_IL 15195) that has a
+    // random option is refused. The option goes on with the server MCP's item_option (setrandomoption; test tooling,
+    // rAthena has no GM command for it): EQI_ARMOR (7), slot 0, option 1 (VAR_MAXHPAMOUNT, db/re/item_randomopt_db.yml).
+    {
+      "name": "illusion-enchanter-random-option",
+      "sources": ["upstream/rathena/npc/re/merchants/enchan_illusion_dungeons.txt:182-368"],
+      "start": ["@setquest 12415", "@completequest 12415", "@job 4252", "@blvl 31", "@str 99", "@item 15195 1", "!equip 15195"],
+      "steps": [
+        { "npc": "Illusion Enchanter", "map": "prontera", "x": 90, "y": 115, "options": [[7, 0, 1, 10, 0]], "answers": [2, 2] }
+      ]
+    },
+    // Enchanter Almond J#iz (academy.txt:13960-14095): with the tutorial done (5157 + 5158 + 5159 complete, :13966,
+    // :14053) and no weapon worn, "Hidden enchant start!!" (:14068) gets "come back with your weapon armed" (:14091).
+    // Round 8 thought the weapon had to come off in the dialog; taking it off before the talk is enough.
+    {
+      "name": "almond-no-weapon",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:13960-14095"],
+      "start": ["@setquest 5157", "@completequest 5157", "@setquest 5158", "@completequest 5158", "@setquest 5159", "@completequest 5159", "!unequip"],
+      "steps": [
+        { "npc": "Enchanter Almond J", "map": "izlude", "x": 108, "y": 139, "answers": [1] }
+      ]
+    }
+  ]
+}

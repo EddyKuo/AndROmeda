@@ -1,0 +1,14 @@
+//! command: getitem, countitem
+//! forms: getitem <id>,<amount> twice; countitem(<id>)
+//! npc: c_getitem
+//! choices: 
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena); ends with close so the dialog is closed with its own button.
+prontera,154,196,4	script	c_getitem	86,{
+	mes "[c_getitem]";
+	getitem 501,3;
+	mes "red potion " + countitem(501);
+	getitem 909,1;
+	mes "jellopy " + countitem(909);
+	close;
+}

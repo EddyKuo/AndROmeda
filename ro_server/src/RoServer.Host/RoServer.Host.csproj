@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The entry program (code review §6.2 Wave 1): RoServer.Bootstrap's GameServer with the PostgreSQL storage, the GM
+       commands and, unless built with -p:EnableMcp=false, the server MCP (then no Microsoft.AspNetCore.App). Program.cs
+       does not name the MCP module: Bootstrap's ModuleLoader finds it in the build output when the configuration turns it on. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ApplicationIcon>ro_server.ico</ApplicationIcon>
+    <AssemblyName>ro_server</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Bootstrap/RoServer.Bootstrap.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Gm/RoServer.Modules.Gm.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Network/RoServer.Modules.Network.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Persistence/RoServer.Modules.Persistence.csproj" />
+    <ProjectReference Include="../../src/RoServer.Core/RoServer.Core.csproj" />
+    <ProjectReference Include="../../src/RoServer.GameApi/RoServer.GameApi.csproj" />
+    <ProjectReference Include="../../src/RoServer.Protocol/RoServer.Protocol.csproj" />
+    <ProjectReference Include="../../src/RoServer.Scripting/RoServer.Scripting.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(EnableMcp)' != 'false'">
+    <ProjectReference Include="../../src/RoServer.Modules.Mcp/RoServer.Modules.Mcp.csproj" />
+  </ItemGroup>
+</Project>

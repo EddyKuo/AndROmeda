@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RoServer.Bootstrap/RoServer.Bootstrap.csproj" />
+    <Project Path="src/RoServer.Content/RoServer.Content.csproj" />
+    <Project Path="src/RoServer.Core/RoServer.Core.csproj" />
+    <Project Path="src/RoServer.GameApi/RoServer.GameApi.csproj" />
+    <Project Path="src/RoServer.Host/RoServer.Host.csproj" />
+    <Project Path="src/RoServer.Modules.Gm/RoServer.Modules.Gm.csproj" />
+    <Project Path="src/RoServer.Modules.Mcp/RoServer.Modules.Mcp.csproj" />
+    <Project Path="src/RoServer.Modules.Network/RoServer.Modules.Network.csproj" />
+    <Project Path="src/RoServer.Modules.Persistence/RoServer.Modules.Persistence.csproj" />
+    <Project Path="src/RoServer.Protocol/RoServer.Protocol.csproj" />
+    <Project Path="src/RoServer.Scripting/RoServer.Scripting.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RoServer.Architecture.Tests/RoServer.Architecture.Tests.csproj" />
+    <Project Path="tests/RoServer.Core.Tests/RoServer.Core.Tests.csproj" />
+    <Project Path="tests/RoServer.GameApi.Tests/RoServer.GameApi.Tests.csproj" />
+    <Project Path="tests/RoServer.Integration.Tests/RoServer.Integration.Tests.csproj" />
+    <Project Path="tests/RoServer.Protocol.Tests/RoServer.Protocol.Tests.csproj" />
+    <Project Path="tests/RoServer.Proxy.Tests/RoServer.Proxy.Tests.csproj" />
+    <Project Path="tests/RoServer.SamplePlugin/RoServer.SamplePlugin.csproj" />
+    <Project Path="tests/RoServer.Scripting.Tests/RoServer.Scripting.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/RoServer.Bot/RoServer.Bot.csproj" />
+    <Project Path="tools/RoServer.Diff/RoServer.Diff.csproj" />
+    <Project Path="tools/RoServer.Proxy/RoServer.Proxy.csproj" />
+    <Project Path="tools/RoServer.Tooling/RoServer.Tooling.csproj" />
+  </Folder>
+</Solution>

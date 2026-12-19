@@ -1,0 +1,819 @@
+# source: rathena/npc/quests/lvl4_weapon_quest.txt
+# source: rathena/npc/quests/mage_solution.txt
+# source: rathena/npc/quests/monstertamers.txt
+# source: rathena/npc/quests/mrsmile.txt
+# source: rathena/npc/quests/ninja_quests.txt
+say	[Bazo]\nHello...\nNot from around\nhere, are you?	[貝依州]\n你好……\n你不是這裡的人吧？
+say	[Bazo]\nMy name is Bazo Heburiech. I'm pleased to make your acquaintance. As you can see, I'm also not from around here either. I feel as if... We were meant to meet.	[貝依州]\n我叫貝依州．赫布里耶克，很高興認識你。\n你也看得出來，我也不是本地人。\n總覺得……我們注定會相遇。
+say	[Bazo]\nIf you don't mind, let me tell you a little about this place. When I first got here, I could tell there was something different about\nthis village.	[貝依州]\n不介意的話，讓我跟你說說這個地方吧。\n我剛來的時候，就感覺到這個村子有些與眾不同。
+say	[Bazo]\nFor one thing, Umbala is close\nto Niflheim, realm of the dead. Because it's so near, some of the people here can actually draw evil power from that realm.	[貝依州]\n首先，汶巴拉離死者的國度尼芙菲姆很近。\n正因為這麼近，這裡有些人\n真的能從那個國度汲取邪惡的力量。
+say	[Bazo]\nDon't worry, the locals here only use this power to produce specialty items. During my stay here, I too have learned some of those crafting methods.	[貝依州]\n別擔心，這裡的居民只用這股力量來製作特產。\n住在這裡的期間，我也學會了一些製作方法。
+say	[Bazo]\nIf you like, I'd be willing to show you my skills. Now how does that sound?	[貝依州]\n如果你願意，我可以讓你見識一下我的手藝。\n你覺得如何？
+menu	Sounds good~	聽起來不錯～
+say	[Bazo]\nHmm. For now, you should level\nup and get stronger first. Please understand that I mean well when I say that I don't think you're quite ready for my goods.	[貝依州]\n嗯，現在你應該先提升等級、變得更強才對。\n我說你還沒準備好使用我的東西，\n是出自一番好意，請你諒解。
+say	[Bazo]\nLike I said before, these\ngoods have some evil power. If you're not strong or experienced enough, you'd be driven insane.	[貝依州]\n就像我剛才說的，這些東西帶有邪惡的力量。\n如果你不夠強、經驗不夠，會被逼瘋的。
+say	[Bazo]\nOnce you're ready,\nI'll gladly make you\nsomething great~	[貝依州]\n等你準備好了，\n我很樂意幫你做出好東西～
+say	[Bazo]\nExcellent! Let me tell you what materials I'll need. There's not that many, but you might want to write them down.	[貝依州]\n太好了！我來告訴你需要哪些材料。\n數量不多，不過你最好還是記下來。
+say	[Bazo]\nFirst, I'll need\nsome basic materials.\n10 Gold,\n50 Steel and\n10 Emperium.	[貝依州]\n首先需要一些基本材料：\n黃金10個、\n鋼鐵50個，\n以及華麗金屬10個。
+say	[Bazo]\nThen, I'll need some rare ore to enchant this product. The product's trait will depend on the ore that you use.	[貝依州]\n接著需要一些稀有礦石來為成品附魔。\n成品的特性會依你用的礦石而定。
+say	[Bazo]\nPlease bring me 30 of either Citrin, Turquoise or Agate. Well then, I wish you luck in finding those things and I'll be waiting for you~	[貝依州]\n請帶黃水晶、綠松石或瑪瑙其中一種30個來。\n那麼，祝你順利找到，我會在這裡等你～
+say	[Bazo]\nOh, okay.\nThat's fine with me.\nBut I'll be right here if you\never change your mind.	[貝依州]\n喔，好吧。\n我沒關係。\n如果你改變主意，我隨時都在這裡。
+say	[Bazo]\nHmm...\nI sense something different about you. I can't quite describe it, but I get the distince feeling that there's nothing I can do for you.	[貝依州]\n嗯……\n我感覺到你身上有些不同。\n我說不上來，但我清楚感覺到，\n我沒辦法為你做些什麼。
+say	[Bazo]\nIn any case, I wish you safety in your travels, adventurer.	[貝依州]\n總之，冒險者，祝你旅途平安。
+say	[Bazo]\nGreat...!\nNow, let's do this!\nOh, and you should know\nnow that I can't tell what kind of thing we might get. But let's hope that it'll be good.	[貝依州]\n太好了……！\n來，開始吧！\n喔，先跟你說清楚，\n我也不知道會做出什麼東西。\n不過我們就期待會是好東西吧。
+say	^3355FFYou feel a mysterious energy gathering around the materials\nand the air around them begins to crackle. It seems as if the materials were absorbing\nall of the ambient energy.^000000	^3355FF你感覺到一股神秘的能量在材料周圍聚集，\n周圍的空氣開始劈啪作響。\n材料彷彿正在吸收四周所有的能量。^000000
+say	^3355FFWithout any discernable action from Bazo, the materials began to fuse into each other.^000000	^3355FF貝依州明明什麼也沒做，材料卻開始彼此融合。^000000
+say	[Bazo]\nCan you feel that? The materials are now gathering power on their own. It's out of my hands now. All we can do now is wait and pray.	[貝依州]\n感覺到了嗎？材料現在正自己聚集力量。\n接下來已經不是我能控制的了。\n我們只能等待和祈禱。
+say	^3355FFThe materials finish melding\nand the air grows calm.^000000	^3355FF材料融合完畢，\n空氣也平靜了下來。^000000
+say	[Bazo]\nOoooooh! It's done!\nWe've succeeded! Ah,\nthis is amazing! Our prayers\nmust have been answered!	[貝依州]\n喔喔喔喔！完成了！\n我們成功了！啊，太驚人了！\n我們的祈禱一定應驗了！
+say	[Bazo]\nIt looks like all those materials turned into some kind of weapon. That ought to be quite useful to you. Now let's see...	[貝依州]\n看來那些材料全都變成了某種武器。\n對你應該相當有用。我看看……
+say	[Bazo]	[貝依州]
+say	Immaterial Sword!\nThis sword was born to be yours!\nCongratulations and hopefully it will be useful to you.	聖劍 渾沌！\n這把劍注定是屬於你的！\n恭喜你，希望它對你有所幫助。
+say	Slash!\nThis mace was born to be yours!\nCongratulations and hopefully it will be useful to you.	魔錘 安魂曲！\n這把鈍器注定是屬於你的！\n恭喜你，希望它對你有所幫助。
+say	Quadrille!\nThis mace was born to be yours!\nCongratulations and hopefully it will be useful to you.	秘錘 冷月！\n這把鈍器注定是屬於你的！\n恭喜你，希望它對你有所幫助。
+say	[Bazo]\nAh, I'm very satisfied with these results. If you wish to have another one, please feel free to visit me anytime. Alright then, enjoy your travels~	[貝依州]\n啊，我對這個成果非常滿意。\n如果還想要一個，隨時歡迎來找我。\n好了，祝你旅途愉快～
+say	[Bazo]\nOkay, it seems like you're\nready so let's get started. Now, my favorite monsters are Poring, Hode, Obeaune and Minorous.	[貝依州]\n好，看來你準備好了，我們開始吧。\n我最喜歡的魔物是波利、蚯蚓、人魚和米洛斯。
+say	Here's the first question.\nWhat monster am I thinking\nof right now?	第一題。\n我現在心裡想的是哪隻魔物？
+say	Alright...\nNow guess which monster\nI'm thinking about right... Now!	好……\n猜猜看我現在……\n想的是哪隻魔物！
+say	Now what monster\nam I thinking about?	那我現在想的是哪隻魔物？
+say	Which monster am\nI thinking about right now?	我現在心裡想的是哪隻魔物？
+say	Okay, one last time.\nGuess which monster I'm\nthinking about right now.	好，最後一次。\n猜猜看我現在想的是哪隻魔物。
+menu	Hode	蚯蚓
+menu	Obeaune	人魚
+menu	Minorous	米洛斯
+say	[Bazo]\nOkay, let me give you the answers for the questions in the order I was thinking. Now, it might seem like I'm making them up right now, but I'm not. We gotta trust each other on this.	[貝依州]\n好，我照剛才想的順序告訴你答案。\n看起來也許像是我現在才編的，但我可沒有。\n這件事我們得互相信任。
+say	Poring	波利
+say	Hode	蚯蚓
+say	Obeaune	人魚
+say	Minorous	米洛斯
+say	[Bazo]\nYou got the right answer {*} times! Incredible! As promised, I shall create a specialty Umbala item for you. Give me a little time to get ready, and then we'll get started.	[貝依州]\n你答對了{*}次！太厲害了！\n我會照約定幫你做一件汶巴拉的特產。\n給我一點時間準備，然後就開始吧。
+say	[Bazo]\nHuh. You must not be able to\nread minds, or you've got really bad luck. Either way, we can't try this until we drive away the ill fortune around you.	[貝依州]\n唉，你要嘛不會讀心，要嘛運氣真的很差。\n不管怎樣，得先趕走你身邊的厄運，\n才能做這件事。
+say	[Bazo]\nHm, we need at least\n10 {*} to try this\nagain, so go ahead\nand give me that.	[貝依州]\n嗯，要再試一次的話，\n至少需要10個{*}，\n就交給我吧。
+say	[Bazo]\nWell, if you want to try this mind reading game again, just come\nback with the materials. I'll be waiting to gauge your luck.	[貝依州]\n好啦，如果想再玩一次讀心遊戲，\n就帶著材料回來吧。\n我會等著測你的運氣。
+say	[Bazo]\nHmm. Something doesn't\nfeel right. We must be missing\nsomething. Would you check the\nmaterials you've brought again?	[貝依州]\n嗯，好像不太對勁。\n一定少了什麼東西。\n可以再檢查一下你帶來的材料嗎？
+say	[Bazo]\nOh, you've brought all the basic materials. Now, let me check to see if you brought any of the rare ores I asked for...	[貝依州]\n喔，基本材料都帶齊了。\n那我看看，你有沒有帶我要的稀有礦石……
+say	[Bazo]\nHahaha, I asked you to\nbring one kind of ore, not all of them. So which one would you\nlike to use?	[貝依州]\n哈哈哈，我是請你帶一種礦石，\n不是全部都帶來。\n那你想用哪一種？
+menu	Citrin	黃水晶
+menu	Turquoise	綠松石
+menu	Agate	瑪瑙
+say	Hahaha, I asked you to\nbring one kind of ore, not\ntwo. So which one would\nyou like to use?	哈哈哈，我是請你帶一種礦石，\n不是兩種。\n那你想用哪一種？
+say	[Bazo]\n{*}, huh?\nAlright then. Before we start, we must first test your luck. As you may have guessed, item crafting in Umbala is a very delicate process.	[貝依州]\n{*}嗎？\n好吧。開始之前，得先測測你的運氣。\n你大概也猜到了，\n汶巴拉的道具製作是非常講究的過程。
+say	[Bazo]\nBut if we do this during a time when your luck is high, we'll have a good chance of succeeding in creating something great. That makes sense, right?	[貝依州]\n不過若在你運氣好的時候做，\n就很有機會做出好東西。\n很合理吧？
+say	[Bazo]\nNow, we'll test your luck by playing a simple mind reading\ngame. I'll think of a specific monster, and you'll have to\nguess what it is from among\nmy favorites.	[貝依州]\n我們用簡單的讀心遊戲來測你的運氣。\n我會想一隻特定的魔物，\n你要從我最喜歡的魔物中猜出是哪一隻。
+say	[Bazo]\nI'll give you five different chances, and if you can guess right once, we'll go ahead and craft the item. But if you get all of them wrong, we've got to drive away all the bad luck!	[貝依州]\n我會給你五次機會，只要猜中一次，\n我們就開始製作。\n但如果全部猜錯，就得把厄運通通趕走！
+say	[Bazo]\nIn order to drive away ill fortune, I'll be taking 10 of the special ore you've brought along. I know it sounds bad, but it's a lot better than losing 30 ores if we failed to create the item, right?	[貝依州]\n為了趕走厄運，\n我會收下你帶來的特殊礦石10個。\n聽起來不太好，\n但總比製作失敗損失30個礦石好吧？
+say	[Bazo]\nOkay, now I need\nsome time to preprare...\nTalk to you later!	[貝依州]\n好，我需要一點時間準備……\n待會再聊！
+say	[Bazo]\nPlease bring me 30 Citrin, Turquoise or Agate. You must\nhave forgotten to bring any of those, so please go back and get them so we can begin.	[貝依州]\n請帶黃水晶、綠松石或瑪瑙30個來。\n你一定是忘了帶，\n請回去拿來，我們才能開始。
+say	[Bazo]\nIf you'd like me to make you one of Umbala's specialty items, I'll need you to bring me some stuff so I can craft it for you.	[貝依州]\n如果想要我幫你做汶巴拉的特產，\n得請你帶些材料來，我才能幫你製作。
+say	[Hibilaithan]\nUmba! Umbaba...umum! Baumba!\nUmumumbababaumumbabaumba!\nUmbaumbaumbaumbaumhah!\nUmumumumumbababababab!	[希必拉伊坦]\nUmba! Umbaba...umum! Baumba!\nUmumumbababaumumbabaumba!\nUmbaumbaumbaumbaumhah!\nUmumumumumbababababab!
+say	[Hibilaithan]\nEh heh heh...\nAt long last, this\nday has come. Finally,\nI've earned recognition as\nUmbala's greatest artisan!	[希必拉伊坦]\n嘿嘿嘿……\n這一天終於來了。\n我終於被公認為汶巴拉最偉大的工匠了！
+say	[Hibilaithan]\nYes yes, I'm ^802A2Athat^000000 Hibilaithan.\nAnd if you bring me the materials, I shall deign to craft one of my masterpieces for you. Bwahahaha~!	[希必拉伊坦]\n沒錯沒錯，我就是^802A2A那位^000000希必拉伊坦。\n只要你帶材料來，\n我就屈尊為你打造一件傑作。哇哈哈哈～！
+say	[Hibilaithan]\nHm? What was that?\nNever heard of me?\nPlease, enough jesting!\nI mean, even though I may be a maestro at my craft, there's no need to feel intimidated.	[希必拉伊坦]\n嗯？你說什麼？\n沒聽過我？\n拜託，別開玩笑了！\n雖然我是這門手藝的大師，\n你也不必這麼緊張嘛。
+say	[Hibilaithan]\nNow be honest...\nDo you want to be\nthe recipient of my\ninspired and oft imitated\nhandiwork or not?	[希必拉伊坦]\n老實說吧……\n你想不想得到我那充滿靈感、\n人人爭相模仿的作品？
+menu	Yes. Yes, I do.	想，我非常想。
+menu	Sorry, I don't need it!	抱歉，我不需要！
+say	[Hibilaithan]\nOoh...\nYour mind is too weak to handle the power of my creations. I'm sorry, but you need more training.	[希必拉伊坦]\n喔……\n你的心志太薄弱，承受不了我作品的力量。\n抱歉，你還需要多加修練。
+say	[Hibilaithan]\nI know it must be unbearable, waiting to own one of my creations. But for your own sake, get stronger first and then come back to me.	[希必拉伊坦]\n我知道等著擁有我的作品一定很難熬。\n但為了你自己好，\n先變強再回來找我吧。
+say	[Hibilaithan]\nHahahaha!\nOf course you do!\nThat was a rhetorical question!\nBut I like your attitude. Now I'm going to tell you what you need\nto bring me, so don't forget.	[希必拉伊坦]\n哈哈哈哈！\n當然想啦！\n那只是反問句而已！\n不過我喜歡你的態度。\n現在告訴你要帶什麼來，可別忘了。
+say	[Hibilaithan]\nNow, I'll need\n10 Gold,\n50 Steel and\n10 Emperium\nfor the basic materials.	[希必拉伊坦]\n基本材料需要：\n黃金10個、\n鋼鐵50個，\n以及華麗金屬10個。
+say	[Hibilaithan]\nI'll also need some rare ore to endow my creation with power. Muscovite, Biotite or Pyroxene. Just bring me 30 of one of those kinds of ores.	[希必拉伊坦]\n還需要一些稀有礦石來賦予作品力量。\n白雲母、黑雲母或輝石，\n其中一種帶30個來就行。
+say	[Hibilaithan]\nOkay, I wish you good luck! In the meantime, I shall relax here and wait for your return.	[希必拉伊坦]\n好，祝你好運！\n這段時間我就在這裡悠閒地等你回來。
+say	[Hibilaithan]\nHahahahaha~!\nThere's no need\nto be modest!\nOh, you adventurers\ncan be so silly sometimes.	[希必拉伊坦]\n哈哈哈哈哈～！\n不用客氣啦！\n唉，你們冒險者有時候真傻。
+say	[Hibilaithan]\nWell, if you ever muster up the courage to ask me of this favor, come back anytime. Give me the chance to show you my genius!	[希必拉伊坦]\n好吧，哪天你鼓起勇氣來拜託我，\n隨時歡迎回來。\n給我機會展現我的天才吧！
+say	[Hibilaithan]\n...\nAh... I don't feel\nlike doing ^820A2Aanything^000000\nright now. Come back later, alright?	[希必拉伊坦]\n……\n啊……我現在\n什麼^820A2A都不想做^000000。\n晚點再來，好嗎？
+say	[Hibilaithan]\nAh, I sense that all is in readiness. Good, good,\nI can begin! Now, don't peek.\nI can't risk sharing my\nawesome secrets!	[希必拉伊坦]\n啊，我感覺到一切都準備就緒了。\n很好很好，可以開始了！\n不准偷看喔，\n我可不能冒險洩漏我厲害的秘訣！
+say	^3355FFHibilaithan picked up all the materials and turned his back to you. Although you couldn't get a clear look at what he was doing, his motions were deceptively simple and clumsy looking as you feel a strange energy gather around him.^000000	^3355FF希必拉伊坦拿起所有材料，轉身背對著你。\n雖然看不清他在做什麼，\n他的動作看起來簡單又笨拙，\n你卻感覺到一股奇異的能量在他身邊聚集。^000000
+say	[Hibilaithan]\nUmm~ umm~ umm~\nAww~ aww~ aww~\nPhew~ phew~ phew~\nWoo~ woo~ woo~\nHo~ ho~ ho~	[希必拉伊坦]\n嗯～嗯～嗯～\n啊～啊～啊～\n呼～呼～呼～\n嗚～嗚～嗚～\n吼～吼～吼～
+say	[Hibilaithan]\nHaha, it's done!\n^333333*Phew*^000000 That was pretty tough, but I'm sure you can't wait to see what we've made. Okay, let's take a look...	[希必拉伊坦]\n哈哈，完成了！\n^333333*呼*^000000 還真累人，\n不過你一定等不及想看做出了什麼吧。\n好，來看看……
+say	[Hibilaithan]	[希必拉伊坦]
+say	Ooh, this is a huge success! But of course, since it's my handiwork, that goes without saying. Hey, this is a weapon... Some sort of... Mailbreaker!	喔，大成功！不過既然是我的作品，\n這也不用說了。\n嘿，這是一把武器……\n是……破甲短劍！
+say	Ooh, this is a huge success! But of course, since it's my handiwork, that goes without saying. Hey, this is a weapon... Some sort of... Swordbreaker!	喔，大成功！不過既然是我的作品，\n這也不用說了。\n嘿，這是一把武器……\n是……削刃短劍！
+say	Ooh, this is a huge success! But of course, since it's my handiwork, that goes without saying. Hey, this is a weapon... Some sort of... Slaughter!	喔，大成功！不過既然是我的作品，\n這也不用說了。\n嘿，這是一把武器……\n是……斯勒特斧！
+say	[Hibilaithan]\nAh, yet another creation that's a testament to my awesome skills! Come back to me whenever you want me to make something truly great for you. See you around~	[希必拉伊坦]\n啊，又一件證明我高超手藝的作品！\n想要我幫你做真正的好東西，\n隨時回來找我。再見啦～
+say	[Hibilaithan]\nOkay, let's get started!\nFirst, we're going to see how\nlucky you are today. We'll play this simple game where you guess\nwhich monster I'm thinking of.	[希必拉伊坦]\n好，開始吧！\n首先，來看看你今天運氣如何。\n我們來玩個簡單的遊戲，\n猜猜我在想哪隻魔物。
+say	[Hibilaithan]\nDon't worry, I'll tell you which monsters are my favorite, so this game isn't impossible. If you can guess just one of them right, we'll know your luck is good today!	[希必拉伊坦]\n別擔心，我會告訴你我最喜歡哪些魔物，\n所以並不是不可能猜中。\n只要猜中一次，就知道你今天運氣不錯！
+say	Alright...\nMy favorite monsters are\nZealotus, Alice, Munak and\nIsis. Now... Guess which one\nI'm thinking about right now!	好……\n我最喜歡的魔物是艾斯恩魔女、愛麗絲女僕、\n僵屍和蛇女伊絲。\n那麼……猜猜我現在想的是哪一隻！
+say	Okay...\nNow I'm thinking about a different monster. Or am I? Guess which one!	好……\n現在我在想另一隻魔物。\n還是沒有呢？猜猜是哪一隻！
+say	Now...\nWhich monster am\nI thinking about?	那……\n我現在想的是哪隻魔物？
+say	Can you guess which\nmonster is on my mind now?	猜得到我現在心裡想的是哪隻魔物嗎？
+say	One more time!\nWhat monster\nam I thinking of?	再一次！\n我想的是哪隻魔物？
+menu	Zealotus	艾斯恩魔女
+menu	Alice	愛麗絲女僕
+say	[Hibilaithan]\nAlright, that's it!\nNow, this is the order\nof the monsters that\nI was thinking about...	[希必拉伊坦]\n好，結束了！\n我剛才想的魔物順序是……
+say	Zealotus	艾斯恩魔女
+say	Alice	愛麗絲女僕
+say	Munak	僵屍
+say	Isis	蛇女伊絲
+say	Amazing...\nYou must have mental powers or something. You answered correctly\n{*} times! Wow, you must have really good luck today!	太驚人了……\n你一定有什麼超能力。\n你答對了{*}次！\n哇，你今天運氣真的很好！
+say	[Hibilaithan]\nIn that case, there's no reason\nto delay. Give me a little time to prepare, and then we'll get started on making you something, okay?	[希必拉伊坦]\n既然如此，就沒理由再拖了。\n給我一點時間準備，\n然後就開始幫你做東西，好嗎？
+say	Oooh...\nThis isn't good.\nYou got all of them ^660000wrong^000000.\nWe better drive away all of your bad luck with 10 {*}.	喔喔……\n這可不妙。\n你全部都^660000猜錯^000000了。\n最好用10個{*}趕走你的厄運。
+say	[Hibilaithan]\nWe can't get started until your luck is strong enough, so we'll need to play this game again. If you don't have enough ores, just get some more before coming back.	[希必拉伊坦]\n你的運氣不夠旺就沒辦法開始，\n所以得再玩一次這個遊戲。\n礦石不夠的話，就再去弄一些來。
+say	[Hibilaithan]\nI'm not going anywhere,\nso there's no rush. Take\nyour time, I'll be waiting!	[希必拉伊坦]\n我哪裡也不會去，不用急。\n慢慢來，我會等你的！
+say	[Hibilaithan]\nHmm. Something doesn't\nfeel right. We must be missing\nsomething. Would you check the\nmaterials you've brought again?	[希必拉伊坦]\n嗯，好像不太對勁。\n一定少了什麼東西。\n可以再檢查一下你帶來的材料嗎？
+say	[Hibilaithan]\nOoh, you're back earlier than I expected. I see that you have all the basic materials, but did you bring the most important thing...?	[希必拉伊坦]\n喔，你比我預期的早回來了。\n基本材料看來都帶齊了，\n不過最重要的東西帶了嗎……？
+say	[Hibilaithan]\nWhoa, you brought all three kinds of those ores I asked for? Haha, we can only use one of them, so go ahead and choose.	[希必拉伊坦]\n哇，我說的三種礦石你全帶來了？\n哈哈，我們只能用其中一種，你選吧。
+menu	Muscovite	白雲母
+menu	Biotite	黑雲母
+menu	Pyroxene	輝石
+say	[Hibilaithan]\nHahaha, you only needed to bring one kind of ore, not two. Now, which ore would you like to use?	[希必拉伊坦]\n哈哈哈，你只要帶一種礦石就好，\n不用兩種。\n那麼，你想用哪一種？
+say	[Hibilaithan]\n{*}, eh?\nAlright, before we start, we need to minimize as much of your negative fortune as we can.	[希必拉伊坦]\n{*}是吧？\n好，開始之前，\n得盡量把你的霉運降到最低。
+say	[Hibilaithan]\nWe're investing a lot of material and energy into this, so it'd be a pity if we fail, right?	[希必拉伊坦]\n我們在這上面投入了大量材料和精力，\n要是失敗就太可惜了，對吧？
+say	[Hibilaithan]\nNow, if I can craft you something on a day on which your fortune is strong, it should be okay. In order to measure your luck, we'll play a mind reading game.	[希必拉伊坦]\n只要在你運勢旺的日子幫你製作，\n應該就沒問題。\n為了測你的運氣，我們來玩讀心遊戲。
+say	[Hibilaithan]\nIt's simple. You simply guess the name of the monster I'm thinking about among four choices. If you guess correctly once, then we can get started!	[希必拉伊坦]\n很簡單，你只要從四個選項中\n猜出我心裡想的魔物名字。\n猜中一次，我們就可以開始了！
+say	[Hibilaithan]\nI'll be giving you five chances. However, if you get all five wrong, I need to take 10 of the special ore that you brought in order to drive away your misfortune.	[希必拉伊坦]\n我會給你五次機會。\n不過，如果五次全錯，\n我得收下你帶來的特殊礦石10個\n來驅除你的霉運。
+say	[Hibilaithan]\nSure, that might sound bad,\nbut it's a small price to pay for insuring success in crafting your special item, right?	[希必拉伊坦]\n是啦，聽起來不太好，\n但為了確保你的特殊道具製作成功，\n這點代價很小吧？
+say	[Hibilaithan]\nOkay, I'll need some time to get ready. Come back to me a little later so that I can judge your\nluck today~	[希必拉伊坦]\n好，我需要一點時間準備。\n晚點再來找我，\n我好判斷你今天的運氣～
+say	[Hibilaithan]\nHm...?\nIt looks like you didn't\nbring any of that special\nore I asked for.	[希必拉伊坦]\n嗯……？\n看來你沒帶我要的特殊礦石。
+say	[Hibilaithan]\nPlease bring 30 of\neither, Biotite, Muscovite\nor Pyroxene since we need\none of those kinds of ores\nfor me to start crafting.	[希必拉伊坦]\n請帶黑雲母、白雲母或輝石\n其中一種30個來，\n我需要其中一種礦石才能開始製作。
+say	[Tabezthan]\nUmba! Umbaba...umum! Baumba!\nUmumumbababaumumbabaumba!\nUmbaumbaumbaumbaumhah!\nUmumumumumbababababab!	[鐵波茲坦]\nUmba! Umbaba...umum! Baumba!\nUmumumbababaumumbabaumba!\nUmbaumbaumbaumbaumhah!\nUmumumumumbababababab!
+say	[Tabezthan]\nHmm...\nI feel something different from you. You are a stranger around here, are you not?	[鐵波茲坦]\n嗯……\n我感覺你有些不同。\n你不是這一帶的人，對吧？
+say	[Tabezthan]\nAllow me to introduce myself. I am Tabezthan, a veritable fountain of knowledge and a renown genius in Umbala. Ha ha ha!	[鐵波茲坦]\n請容我自我介紹。我是鐵波茲坦，\n汶巴拉知識的泉源、遠近馳名的天才。\n哈哈哈！
+say	[Tabezthan]\nI have two disciples: Hibilaithan, who is a fool, and Bazo, who is quite intelligent and shows potential.	[鐵波茲坦]\n我有兩個弟子：\n一個是傻瓜希必拉伊坦，\n另一個是相當聰明、很有潛力的貝依州。
+say	[Tabezthan]\nOf course, both are very talented and skilled, but I worry about Hibilaithan. He makes many stupid mistakes but he is fairly shameless about his errors.	[鐵波茲坦]\n當然，兩人都很有天分、手藝也好，\n但我很擔心希必拉伊坦。\n他老是犯蠢，卻對自己的錯誤毫不在乎。
+say	[Tabezthan]\nI have taught them how to manipulate the ambient energy\nhere in Umbala in order to create objects. I hear that there is a similar skill in the outside world known to you as alchemy.	[鐵波茲坦]\n我教他們如何操控汶巴拉這裡的能量來製作物品。\n聽說外面的世界也有類似的技術，\n你們稱之為鍊金術。
+say	[Tabezthan]\nIn any case, do have any use\nfor my skills? If so, please bring me the materials that I need so that I may be of service to you.	[鐵波茲坦]\n總之，你用得上我的技術嗎？\n若是如此，請把我需要的材料帶來，\n我就能為你效勞。
+say	[Tabezthan]\nI regret to say that you are not yet capable of handling my crafts. Please train and acquire greater strength before returning to me. I wish you safety in your travels.	[鐵波茲坦]\n很遺憾，你還無法駕馭我的作品。\n請先修練、變得更強再回來找我。\n祝你旅途平安。
+say	[Tabezthan]\nGood. I ask that you\nremember what you need\nto bring me so that I may craft something for you. I shall need...	[鐵波茲坦]\n很好。請記住要帶哪些東西來，\n我才能為你製作。我需要……
+say	[Tabezthan]\n10 Gold,\n50 Steel\nand 10 Emperium\nfor the basic materials.\nI'll also need a rare ore to enchant my creation.	[鐵波茲坦]\n基本材料是\n黃金10個、\n鋼鐵50個\n以及華麗金屬10個。\n另外還需要稀有礦石來為作品附魔。
+say	[Tabezthan]\nIn addition, please bring me 30 of either Phlogopite, Peridot or Rose Quartz. Depending on the ore that you choose, my creation will possess a different trait.	[鐵波茲坦]\n此外，請帶金雲母、橄欖石或玫瑰石英\n其中一種30個來。\n依你選的礦石不同，我的作品會擁有不同的特性。
+say	[Tabezthan]\nPlease be aware that I do not know exactly what item will be produced. There are too many factors in alchemy and there is a limit to anyone's knowledge.	[鐵波茲坦]\n請注意，我也不確定會做出什麼道具。\n鍊金術的變數太多，任何人的知識都有極限。
+say	[Tabezthan]\nIn other words, we will have to trust to luck. However, we'll have time to talk about that later. For now, please go and gather the necessary materials. I shall be waiting here.	[鐵波茲坦]\n換句話說，只能靠運氣了。\n不過這件事之後再談。\n現在請先去收集必要的材料，我會在這裡等你。
+say	[Tabezthan]\nOh... I see.\nIt is a little disappointing to hear that, but please return\nif you believe that I can be\nof service to you.	[鐵波茲坦]\n喔……這樣啊。\n聽你這麼說有點失望，\n但如果你覺得我幫得上忙，請再回來。
+say	[Tabezthan]\nHm...?\nYou don't have any\nbusiness with me, do you?	[鐵波茲坦]\n嗯……？\n你找我沒什麼事吧？
+say	[Tabezthan]\nPlease do not disregard me as merely an old fool. When a man gets older, he can see more clearly into the hearts of others. Please continue what you have been doing, and I wish you good fortune on your journeys.	[鐵波茲坦]\n請別把我當成只是個老糊塗。\n人老了，反而更能看清他人的內心。\n請繼續做你正在做的事，祝你旅途好運。
+say	[Tabezthan]\nGreat, I'm ready to begin. Give me a minute to arrange these materials into a mystic circle.	[鐵波茲坦]\n很好，我準備好了。\n給我一點時間，把這些材料排成神秘的法陣。
+say	^3355FFHe arranged the materials in a strange circle and began chanting. The air around Tabezthan grew ominously heavy and the materials seemed to surge with newfound energy.^000000	^3355FF他把材料排成奇特的圓陣，開始吟唱。\n鐵波茲坦周圍的空氣變得沉重而不祥，\n材料彷彿湧出了全新的能量。^000000
+say	[Tabezthan]\nPlease understand that this power is not coming from me. I am merely using my skills to gather power from the realm of the dead and infusing them into these materials.	[鐵波茲坦]\n請你明白，這股力量並非來自我。\n我只是用我的技術從死者的國度匯聚力量，\n再注入這些材料裡。
+say	[Tabezthan]\nLet us pray for good results.\nAll we can do now is leave the\nfinal result to fate.	[鐵波茲坦]\n讓我們祈求有好結果吧。\n現在我們能做的，\n只有把最後的結果交給命運。
+say	^3355FFThe materials slowly melded\ninto each other, combining into a completely new object. It is only\na matter of time before we learn whether you and Tabezthan have succeeded or failed.^000000	^3355FF材料慢慢地相互融合，結合成一件全新的物品。\n你和鐵波茲坦究竟成功還是失敗，\n很快就會揭曉。^000000
+say	[Tabezthan]	[鐵波茲坦]
+say	I don't believe it!\nThis is such an incredibly rare weapon! Yes, I remember its name from what my late father told me. This is... Caesar's Sword!	真不敢相信！\n這是極其罕見的武器！\n沒錯，我記得先父告訴過我它的名字。\n這是……利剪劍！
+say	I don't believe it!\nThis is such an incredibly rare weapon! Yes, I remember its name from what my late father told me. This is... Tirfing!	真不敢相信！\n這是極其罕見的武器！\n沒錯，我記得先父告訴過我它的名字。\n這是……魔刀 吞神！
+say	I don't believe it!\nThis is such an incredibly rare weapon! Yes, I remember its name from what my late father told me. This is... Sabbath!	真不敢相信！\n這是極其罕見的武器！\n沒錯，我記得先父告訴過我它的名字。\n這是……暗靈之斧！
+say	[Tabezthan]\nThis mighty weapon is yours to keep. Feel free to come back to me\nif you think that I can be of service to you once again.\nFarewell for now, brave adventurer.	[鐵波茲坦]\n這把強大的武器就歸你了。\n如果覺得我還能為你效勞，歡迎再來找我。\n暫時告別了，勇敢的冒險者。
+say	[Tabezthan]\nShall we begin?\nI will tell you the names of 4 different monsters. You will be given five chances to predict which monster I am thinking about.	[鐵波茲坦]\n我們開始吧？\n我會告訴你4種魔物的名字。\n你有五次機會，猜出我心裡想的是哪一隻。
+say	[Tabezthan]\nThis mind reading game is an effective method of determining whether your fortune is good or bad. Get ready now...	[鐵波茲坦]\n這個讀心遊戲能有效判斷你的運勢好壞。\n準備好了……
+say	My favorite monsters are\nBaphomet, Dark Lord, Bloody\nKnight and Stormy Knight. Now,\ntry to guess which one I am\nthinking about.	我最喜歡的魔物是巴風特、黑暗之王、\n血腥騎士和冰暴騎士。\n那麼，試著猜猜我在想哪一隻。
+say	Please try to determine\nwhich monster I'm thinking\nof right this moment.	請試著判斷\n我此刻心裡想的是哪隻魔物。
+say	Now, try to sense\nwhich monster I am\nvisualizing in my mind.	現在，試著感應\n我腦海中浮現的是哪隻魔物。
+say	Once again, try\nand guess what monster\nI'm thinking about right now.	再一次，\n猜猜我現在想的是哪隻魔物。
+say	Alright, this is\nyour last chance to\ncorrectly guess which\nmonster I'm thinking of.	好，這是你最後一次機會，\n猜出我心裡想的魔物。
+menu	Bloody Knight	血腥騎士
+say	[Tabezthan]\nThat's the end of the game. Now, this is the order of the monsters that I had in mind...	[鐵波茲坦]\n遊戲結束了。\n那麼，我心裡想的魔物順序是……
+say	Baphomet	巴風特
+say	Dark Lord	黑暗之王
+say	Bloody Knight	血腥騎士
+say	Stormy Knight	冰暴騎士
+say	You have answered {*} times correctly. It appears that your luck is at a high point, and it is an ideal time for me to craft something for you. Give me a little time to prepare, and return to me.	你答對了{*}次。\n看來你的運勢正旺，正是我為你製作的好時機。\n給我一點時間準備，再回來找我。
+say	Unfortunately, you weren't able to guess any of them correctly. It seems that your luck is charged with negative energy. We'll need to expel this bad luck with 10 of your Phologopite.	很遺憾，你一次也沒猜中。\n看來你的運勢充滿了負面能量。\n我們得用你的10個金雲母驅除這份厄運。
+say	[Tabezthan]\nDo not be disheartened. Losing 10 {*} is much better than losing 30 on a failed crafting attempt.	[鐵波茲坦]\n別氣餒。\n損失10個{*}，總比製作失敗損失30個好得多。
+say	[Tabezthan]\nPlease come back with 30 Phologopite, and we shall try this mind reading game once again. I shall be waiting for you right here.	[鐵波茲坦]\n請帶30個金雲母回來，\n我們再玩一次讀心遊戲。\n我會在這裡等你。
+say	[Tabezthan]\nUmm...\nYou do not seem to\nhave enough Rose Quartz.\nPlease try to gather at\nleast 30 of them and then\nreturn to me.	[鐵波茲坦]\n嗯……\n你的玫瑰石英似乎不夠。\n請至少收集30個再回來找我。
+say	[Tabezthan]\nYou've returned to me earlier than I've expected. I sense that you've brought all the basic materials, but did you bring enough special ore as well?	[鐵波茲坦]\n你比我預期的早回來了。\n我感覺到你帶齊了基本材料，\n不過特殊礦石也帶夠了嗎？
+say	[Tabezthan]\nAh, you've brought all three. However, we can only use one kind of ore at a time, so please choose just one.	[鐵波茲坦]\n啊，三種你都帶來了。\n不過一次只能用一種礦石，請只選一種。
+menu	Phlogopite	金雲母
+menu	Peridot	橄欖石
+menu	Rose Quartz	玫瑰石英
+say	[Tabezthan]\nHahaha, you didn't need\nto bring more than one kind\nof ore. Now, which one would\nyou like to use?	[鐵波茲坦]\n哈哈哈，你不需要帶超過一種礦石。\n那麼，你想用哪一種？
+say	[Tabezthan]\nGood, {*}.\nNow, before I can begin crafting,\nI must first determine whether or not you have enough luck for me\nto proceed.	[鐵波茲坦]\n很好，{*}。\n在開始製作之前，\n我必須先判斷你的運氣是否足夠讓我進行。
+say	[Tabezthan]\nWe will play a mind reading game\nso that I can measure your luck and see if it is high enough to avoid the possibility of crafting failure.	[鐵波茲坦]\n我們來玩讀心遊戲，\n讓我測量你的運氣，\n看看是否旺到足以避免製作失敗。
+say	[Tabezthan]\nYou will have 5 chances to guess which one of my four favorite monsters that I am thinking of. If you can answer correctly even just once, I can begin crafting.	[鐵波茲坦]\n你有5次機會，猜我在想我最喜歡的四隻魔物中的哪一隻。\n只要答對一次，我就能開始製作。
+say	[Tabezthan]\nHowever, if you answer incorrectly all five times, I must take 10 of your special ore in order to expel your misfortune.	[鐵波茲坦]\n不過，如果五次全部答錯，\n我必須收下你的特殊礦石10個來驅除厄運。
+say	[Tabezthan]\nNow, please give me a little time to finish my preparations. I shall speak to you later.	[鐵波茲坦]\n那麼，請給我一點時間完成準備。\n稍後再和你談。
+say	[Tabezthan]\nHmmm...\nIt doesn't look like it. Remember, I need 30 of either Phlogopite, Peridot or Rose Quartz before I can begin crafting.	[鐵波茲坦]\n嗯……\n看來沒有。記住，\n我需要金雲母、橄欖石或玫瑰石英其中一種30個，\n才能開始製作。
+say	[Tabezthan]\n[Tabezthan]\nBring me...\n10 Gold,\n50 Steel\nand 10 Emperium.\nI'll also need a rare ore to enchant my creation.	[鐵波茲坦]\n[鐵波茲坦]\n請帶來……\n黃金10個、\n鋼鐵50個\n以及華麗金屬10個。\n另外還需要稀有礦石來為作品附魔。
+say	[Bill Thayer]\nHmm...\nYou'll need 30 Pyroxene, Turquoise and Phlogopite. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...	[比協伊歐]\n嗯……\n你需要輝石、綠松石和金雲母各30個。\n我確定材料是這些，\n但完全不知道最後會做出什麼……
+say	[Bill Thayer]\n^333333*Sniff*^000000\nAll of my sons passed away\nbefore they could finish their research. I should have been the one to have died. They were still so young...	[比協伊歐]\n^333333*啜泣*^000000\n我的兒子們全都在完成研究前就過世了。\n該死的應該是我才對。\n他們還那麼年輕……
+say	[Bill Thayer]\nHmm...\nYou'll need 30 Citrin, Agate\nand Muscovite. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...	[比協伊歐]\n嗯……\n你需要黃水晶、瑪瑙和白雲母各30個。\n我確定材料是這些，\n但完全不知道最後會做出什麼……
+say	[Bill Thayer]\nWhat...?\nWaltboughst's research?	[比協伊歐]\n什麼……？\n勃特伯司特的研究？
+say	[Bill Thayer]\nHow do you know him?\nWere you a friend of his while\nhe was still alive? This must be\nan act of providence...	[比協伊歐]\n你怎麼會認識他？\n他生前你是他的朋友嗎？\n這一定是天意……
+say	[Bill Thayer]\nDon't you have anything better to do? Quit bothering me and do your best to reach your own goals.	[比協伊歐]\n你沒有更重要的事要做嗎？\n別來煩我，去努力達成你自己的目標吧。
+say	[Bill Thayer]\n^333333*Sigh...*^000000\nStill, trying your\nbest won't always result\nin success though.	[比協伊歐]\n^333333*唉……*^000000\n不過，盡力了\n也不一定會成功就是了。
+say	[Bill Thayer]\n^660000But that's no excuse!^000000\nEvery successful man in\nhistory has tried his best!	[比協伊歐]\n^660000但那不是藉口！^000000\n歷史上每個成功的人都是盡了全力的！
+say	[Bill Thayer]\nI hope you remember that. It's something I used to tell my sons when they were alive. Ha ha ha~	[比協伊歐]\n希望你記住這句話。\n這是我兒子們還在世時我常對他們說的。\n哈哈哈～
+say	[Bill Thayer]\nHmm...\nYou'll need 30 Turquoise,\nBiotite and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...	[比協伊歐]\n嗯……\n你需要綠松石、黑雲母和玫瑰石英各30個。\n我確定材料是這些，\n但完全不知道最後會做出什麼……
+say	[Bill Thayer]\nHmm...\nYou'll need 30 Phlogopite,\nCitrine and Pyroxene. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...	[比協伊歐]\n嗯……\n你需要金雲母、黃水晶和輝石各30個。\n我確定材料是這些，\n但完全不知道最後會做出什麼……
+say	[Bill Thayer]\nWhat...?\nHein's research?	[比協伊歐]\n什麼……？\n黑英的研究？
+say	[Bill Thayer]\nNo matter how much you're willing to pay me, I'm not going to forge you any weapons.	[比協伊歐]\n不管你願意付多少錢，\n我都不會幫你打造任何武器。
+say	[Bill Thayer]\nEven during my weapon making days,\nI never accepted money from any of\nmy clients. Do you know why?	[比協伊歐]\n就算是我還在打造武器的那段日子，\n我也從沒收過任何委託人的錢。\n你知道為什麼嗎？
+say	[Bill Thayer]\nI always told my sons: 'Never accept payment to forge a good weapon. ^333333It brings bad luck.^000000' Don't ask me how that works. It just is.	[比協伊歐]\n我總是告訴兒子們：\n「打造好武器絕不能收錢。^333333會帶來厄運。^000000」\n別問我為什麼，就是這樣。
+say	[Bill Thayer]\nEven if you offer me something more precious than money, I won't do any weapon smithing for you. Although I might have back when my sons were still alive...	[比協伊歐]\n就算你給我比錢更珍貴的東西，\n我也不會幫你打造武器。\n雖然兒子們還在世時，我或許會答應……
+say	[Bill Thayer]\nHmm...\nYou'll need 30 Biotite,\nAgate and Citrin. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...	[比協伊歐]\n嗯……\n你需要黑雲母、瑪瑙和黃水晶各30個。\n我確定材料是這些，\n但完全不知道最後會做出什麼……
+say	[Bill Thayer]\nHmm...\nYou'll need 30 Muscovite,\nPeridot and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...	[比協伊歐]\n嗯……\n你需要白雲母、橄欖石和玫瑰石英各30個。\n我確定材料是這些，\n但完全不知道最後會做出什麼……
+say	[Bill Thayer]\nWhat...?\nReyghema's research?	[比協伊歐]\n什麼……？\n雷伊克麻的研究？
+say	[Bill Thayer]\nAll of my sons broke my heart by dying too young. I remember that I always used to tell them: 'Enjoy your youth. ^333333Live without regret.^000000'	[比協伊歐]\n我的兒子們都英年早逝，讓我心碎。\n我記得我總是對他們說：\n「享受青春吧。^333333活得無怨無悔。^000000」
+say	[Bill Thayer]\nBut I never suspected that their lives would be cut so short. Please remember to live life in such a way that regret won't haunt you later. That's the best advice I can give to you.	[比協伊歐]\n但我從沒想到他們的生命會這麼短暫。\n請記得，好好過日子，別讓悔恨日後糾纏你。\n這是我能給你最好的忠告。
+say	[Bill Thayer]\nHmm...\nYou'll need 30 Turquoise,\nPeridot and Agate. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...	[比協伊歐]\n嗯……\n你需要綠松石、橄欖石和瑪瑙各30個。\n我確定材料是這些，\n但完全不知道最後會做出什麼……
+say	[Bill Thayer]\nHmm...\nYou'll need 30 Phlogopite,\nPyroxene and Rose Quartz. I'm sure those are the materials you need, but I have no idea what the end product is supposed to be...	[比協伊歐]\n嗯……\n你需要金雲母、輝石和玫瑰石英各30個。\n我確定材料是這些，\n但完全不知道最後會做出什麼……
+say	[Bill Thayer]\nWhat...?\nKayron's research?	[比協伊歐]\n什麼……？\n凱依倫的研究？
+say	[Bill Thayer]\nListen, I told you...\nThere's nothing I can do.\n^333333I'm utterly helpless here.^000000	[比協伊歐]\n聽著，我說過了……\n我什麼也做不了。\n^333333我在這裡完全無能為力。^000000
+say	[Bill Thayer]\nThere's no point in asking me to do anything. Ever since my sons passed away, I haven't been able to function. Please leave me alone.	[比協伊歐]\n叫我做什麼都沒用。\n自從兒子們過世後，我就一蹶不振。\n請別管我。
+say	[Bill Thayer]\nLeave me alone...\nI'm just a broken old man.	[比協伊歐]\n別管我……\n我只是個心碎的老頭子。
+say	[Bill Thayer]\nI don't make weapons anymore for anyone. Maybe I was a well known weaponsmith once, but I just can't bring myself to do any work ever since my sons passed away...	[比協伊歐]\n我已經不幫任何人打造武器了。\n也許我曾是知名的武器匠，\n但自從兒子們過世後，我就再也提不起勁工作了……
+say	[Citizen]\nThere was a skillful\nweaponsmith in Al De Baran\nwho had 4 sons. All of them were known throughout the land for their skill in weapon crafting.	[居民]\n艾爾帕蘭曾有一位技藝高超的武器匠，\n他有4個兒子。\n他們打造武器的手藝遠近馳名。
+say	[Citizen]\nTragically, all of the sons died in their attempt to create a powerful weapon. Only the father survived the accident.	[居民]\n不幸的是，兒子們都在打造一把強大武器時喪命了。\n只有父親在那場意外中倖存。
+say	[Citizen]\nBecause of that incident, the weaponsmith retired and went into hiding. No one ever saw the weapon he and his sons were developing.	[居民]\n因為那起事件，武器匠退休隱居了。\n從來沒有人見過他和兒子們研發的那把武器。
+say	[Citizen]\nI don't think his sons\nwere able to peacefully enter the afterlife after sacrificing so much and having to leave their goal unfulfilled...	[居民]\n我想他的兒子們犧牲了那麼多，\n目標卻沒能達成，\n恐怕無法安心前往另一個世界吧……
+say	[Citizen]\nMeeting a person in the realm of the dead is impossible. But I've heard that if you were able to meet a dead person, you'd find that he wouldn't have all of his memories.	[居民]\n要在死者的國度與人相見是不可能的。\n不過我聽說，就算真的見到死者，\n他也不會擁有全部的記憶。
+say	[Citizen]\nBut if you brought him something that reminded him of his life, he'd get his memories back for a little while. Of course, you'd have to actually meet someone in the netherworld to find out for sure.	[居民]\n但只要帶給他能讓他想起生前的東西，\n他就能暫時恢復記憶。\n當然，得真的在冥界遇到人才能確認。
+say	[Citizen]\nHuh...\nI know what I'm talking about might be a little morbid, but even the most trivial information might come in handy someday, right?	[居民]\n唉……\n我知道我說的有點陰森，\n但再瑣碎的情報，說不定哪天也派得上用場，對吧？
+say	[Kayron]\nHey...\nHow did somebody like\nyou get all the way over here?	[凱依倫]\n嘿……\n像你這樣的人\n怎麼會跑到這種地方來？
+say	[Kayron]\nJust by looking at that tender face of yours, I can tell you're a little weak. You better get out of here and get real strong in a hurry before you even think of coming back.	[凱依倫]\n光看你那張稚嫩的臉，就知道你還有點弱。\n你最好趕快離開，\n先變得夠強再考慮回來吧。
+say	[Kayron]\nIn life, I was known as Kayron.\nBut now I'm just another ghost wandering around this realm of\nthe dead. Without a body, I feel\nso useless.	[凱依倫]\n我生前叫凱依倫。\n但現在只是個在死者國度遊蕩的幽魂。\n沒有身體，我覺得自己好沒用。
+menu	Show interest.	表示興趣。
+say	[Kayron]\nHuh...?\nI can't remember what I was going to say. M-my memories! I... I can't seem to recollect...	[凱依倫]\n咦……？\n我忘了我要說什麼。\n我、我的記憶！我……我想不起來……
+say	[Kayron]\nUseless...\nAbsolutely useless...	[凱依倫]\n沒用……\n完全沒用……
+say	[Kayron]\nI sense something from\nyou. Almost as if you were\nhere with some sort of goal.	[凱依倫]\n我從你身上感覺到某種東西。\n你好像是帶著某個目標來這裡的。
+say	[Kayron]\nI'm surprised...\nAnd a little envious.\nIt can be said that most\nin Niflheim come here with\nlittle or no purpose.	[凱依倫]\n真意外……\n也有點羨慕。\n可以說，來到尼芙菲姆的大多數人\n幾乎都沒有什麼目的。
+say	[Kayron]\nHeh heh heh...\nYou're just in time.\nThe time has come for\nme to reveal the results\nof my work...	[凱依倫]\n嘿嘿嘿……\n你來得正好。\n揭曉我研究成果的時候到了……
+say	[Kayron]\nIt's a success!\nI completed the experiment\nthat got me killed! I almost\ncan't believe it! I created	[凱依倫]\n成功了！\n我完成了害死我的那個實驗！\n真不敢相信！我做出了
+say	this... Great Axe!	這個……克萊伊特斧！
+say	this... Longinus's Spear!	這個……龍戚弩斯長矛！
+say	[Kayron]\nI'm so glad that my years of research haven't been wasted.\nIf only Father were able to see this, he'd be really happy for me.	[凱依倫]\n真高興我多年的研究沒有白費。\n要是父親能看到這個，他一定會替我高興。
+say	[Kayron]\nOh no...\n^333333*Sigh*^000000 I can feel my memories beginning to fade again. If you ever see me, please let me\nremember my past again.\nThank you...	[凱依倫]\n喔不……\n^333333*唉*^000000 我感覺記憶又開始淡去了。\n如果你再見到我，請讓我再次想起過去。\n謝謝你……
+say	this... Guillotine!	這個……斬首之斧！
+say	this... Brionac!	這個……聖光之戟！
+say	[Kayron]\nWhat's this?\nThe stuff you're carrying\naround looks awfully familiar.\nHm, let me take a look, please...	[凱依倫]\n這是什麼？\n你帶著的東西看起來好眼熟。\n嗯，請讓我看看……
+say	[Kayron]\nYes, I was right!\nI can use these to smith a weapon! How did you know these were the materials I need? In any case, this is great!	[凱依倫]\n沒錯，我猜對了！\n可以用這些打造武器！\n你怎麼知道這些就是我需要的材料？\n總之，太好了！
+say	[Kayron]\nOh, but first, we need to test your luck. No matter how good my skills may be, we need to make sure your luck is good today, or else we can't proceed.	[凱依倫]\n喔，不過得先測測你的運氣。\n不管我的手藝多好，\n都得確定你今天運氣不錯，否則就沒辦法進行。
+say	[Kayron]\nWe're gonna play '^660000Rock, Paper, Scissors^000000.' We can go ahead and\nmake the item if you win 2 out of 3 matches.	[凱依倫]\n我們來玩「^660000剪刀、石頭、布^000000」。\n三戰兩勝的話，我們就可以製作道具。
+say	[Kayron]\nBut if you lose 2 out of 3, your luck isn't strong enough for me to even attempt smithing. We'll need to dump a huge amount of one of the materials you brought to repel your bad luck.	[凱依倫]\n但如果三戰兩敗，\n就表示你的運氣不夠旺，我連打造都不能試。\n得丟掉你帶來的某種材料一大堆，來驅除你的厄運。
+say	[Kayron]\nHere's a piece of paper.\nYou'll write 'Rock,' 'Paper,' or 'Scissors,' and I'll do the same. Then we'll compare our results and see what happens. Alright, let's do the first match!	[凱依倫]\n這張紙給你。\n你寫上「石頭」、「布」或「剪刀」，我也一樣。\n然後比對結果看看會怎樣。\n好，第一回合開始！
+menu	Scissors	剪刀
+menu	Rock	石頭
+menu	Paper	布
+say	[Kayron]\nNow...\nLet's play\nthe second match~	[凱依倫]\n那麼……\n來比第二回合吧～
+say	[Kayron]\nAlright...\nOne last time.\nWrite down 'Rock,'\n'Paper' or 'Scissors.'	[凱依倫]\n好……\n最後一次。\n寫下「石頭」、\n「布」或「剪刀」。
+say	[Kayron]\nWe're done!\nNow, I wrote down...	[凱依倫]\n結束了！\n我寫的是……
+say	Scissors	剪刀
+say	Rock	石頭
+say	Paper	布
+say	[Kayron]\nYou wrote down...	[凱依倫]\n你寫的是……
+say	[Kayron]\nLet's see...\nYou won {*} times.\nYou must be really\nWithout a doubt, you've\ngot some pretty good luck~	[凱依倫]\n我看看……\n你贏了{*}次。\n你一定真的很\n毫無疑問，你的運氣相當不錯～
+say	[Kayron]\nAlright, I'll keep my end of the bargain. Give me the materials\nand some time to finish preparing. I'll talk to you later, okay?	[凱依倫]\n好，我會遵守約定。\n把材料給我，再給我一點時間準備。\n待會再聊，好嗎？
+say	[Kayron]\nWell, I'm sorry to say that you lost. We have no choice but to drive away your bad luck with\nsome of the ore you brought!	[凱依倫]\n嗯，很遺憾，你輸了。\n我們只好用你帶來的一些礦石\n驅除你的厄運了！
+say	[Kayron]\nAlright, let's try this again. Go and get the materials we need\nand come back to me.	[凱依倫]\n好，再試一次吧。\n去把需要的材料拿來再回來找我。
+say	[Kayron]\nI can't seem to recall the rest\nof the materials I need. This is beginning to get really frustrating.	[凱依倫]\n我想不起來還需要哪些材料。\n這實在越來越讓人沮喪了。
+say	[Kayron]\nI mean, me and my father used to know this stuff like it was second nature. What's wrong with me...?	[凱依倫]\n我是說，我和父親以前對這些東西熟得不得了。\n我到底是怎麼了……？
+say	[Kayron]\nOh...!\nI had no idea you were such a reliable person! You brought the things I've asked for pretty quickly!	[凱依倫]\n喔……！\n沒想到你這麼可靠！\n我要的東西你很快就帶來了！
+say	[Kayron]\nBut I still can't remember the rest of the things that I'll be needing. I'm really sorry...	[凱依倫]\n可是我還是想不起來\n還需要哪些東西。真的很抱歉……
+say	[Kayron]\nIs there any way to get more of my memory back? In the meantime, let me keep these materials. I promise they'll be used to make a good weapon for you.	[凱依倫]\n有沒有什麼辦法能讓我找回更多記憶？\n在那之前，這些材料先放我這裡吧。\n我保證會用它們幫你打造一把好武器。
+say	[Kayron]\nI'll need a lot of materials, but let me remind you of some of\nthe necessary things that I can actually remember.	[凱依倫]\n需要的材料很多，\n不過我先提醒你幾樣我真的記得的必需品。
+say	[Kayron]\nSo far, I know I'll need\n2 Hammer of Blacksmith\n1 Emperium Anvil\n1 Illusion Flower and\n20 Gold.	[凱依倫]\n目前我知道需要\n高級鐵砧2個、\n華麗金屬鐵砧1個、\n幻想花1朵，\n以及黃金20個。
+say	[Kayron]\nI know there were a few more\nthings that are crucial to this weapon's construction, but...\nI can't seem to concentrate hard enough to remember.	[凱依倫]\n我知道還有幾樣\n對打造這把武器很關鍵的東西，但……\n我就是無法集中精神想起來。
+say	[Kayron]\nAlright...\nI just remembered\nmost of the things\nI need to make you\na great weapon.	[凱依倫]\n好……\n我剛想起幫你打造好武器\n所需要的大部分東西了。
+say	[Kayron]\nI believe it's fair to let you know that I can't guarantee what weapon will be produced from this work since, quite frankly, I can't remember.	[凱依倫]\n我想應該先跟你說清楚，\n我無法保證這次會做出什麼武器，\n因為老實說，我不記得了。
+say	[Kayron]\nBring those items to me first. I'm pretty sure there was something else I'll be needing, but I can't seem to remember. This memory\nof mine is beginning to worry me a little bit...	[凱依倫]\n先把那些東西帶來給我。\n我很確定還需要別的東西，\n但就是想不起來。\n我這記性開始讓我有點擔心了……
+say	[Kayron]\nAnyway, I'll be waiting for you here while you go out and collect those things. Be careful, alright?	[凱依倫]\n總之，你去收集那些東西的時候，\n我會在這裡等你。小心點喔？
+say	[Kayron]\nThere's nothing I can do.\nI'm... Um... I'm...?	[凱依倫]\n我什麼也做不了。\n我……呃……我……？
+say	[Kayron]\nI'm utterly helpless here.\nRight, right! My father always used to say that! I guess my brothers and I take after our father in a lot of ways.	[凱依倫]\n我在這裡完全無能為力。\n對、對！我父親以前常這麼說！\n看來我和兄弟們很多地方都像父親。
+say	[Kayron]\nMy mind's been so hazy.\nI forgot that I even used\nto be a living human.\n^333333*Sigh...*^000000	[凱依倫]\n我的腦袋一直昏昏沉沉的。\n連自己曾經是活生生的人都忘了。\n^333333*唉……*^000000
+say	[Kayron]\nStill, that little memory has brought me a little peace of\nmind. I really appreciate that.	[凱依倫]\n不過，那一點點回憶讓我稍微安心了些。\n真的很感謝你。
+say	[Kayron]\nI used to be a weaponsmith\nwhen I was alive, so if you like, I can forge something nice for you. You'll have to bring me the materials, though.	[凱依倫]\n我生前是個武器匠，\n你願意的話，我可以幫你打造好東西。\n不過材料得由你帶來。
+say	[Kayron]\nYou understand that being\ndead sort of restricts my mobility. Still, it's actually useful to be stuck in Niflheim. This place is filled with some strange energy that will help in my smithing.	[凱依倫]\n你也知道，死了之後行動有點受限。\n不過被困在尼芙菲姆其實也有好處。\n這裡充滿奇異的能量，對打造很有幫助。
+say	[Kayron]\nEven though experimental\nsmithing got me killed, I won't have to worry about it this time. After all, I'm already dead! Hahahah~	[凱依倫]\n雖然我是因為實驗性的打造而喪命，\n但這次不用擔心了。\n畢竟我早就死了嘛！哈哈哈～
+say	[Kayron]\nAlright, just give me a little time so that I can try to remember the things that I'll need, alright?	[凱依倫]\n好，給我一點時間，\n讓我試著想起需要哪些東西，好嗎？
+say	[Kayron]\nHuh...?\nWhat did you just say?\nI'm sorry, I'm trying to remember something my father always used\nto say...	[凱依倫]\n咦……？\n你剛剛說什麼？\n抱歉，我正在試著想起父親以前常說的一句話……
+say	[Reyghema]\nHow...\nthe hell...?	[雷伊克麻]\n你到底……\n怎麼搞的……？
+say	[Reyghema]\nWhat's a living person doing here? Stick around and I guarantee that you won't be alive much longer. Come on, you don't want to end up like me. Hurry and get out of here!	[雷伊克麻]\n活人跑來這裡做什麼？\n待久了，保證你活不了多久。\n拜託，你不會想變得跟我一樣吧。\n快離開這裡！
+say	[Reyghema]\nDamn it...\nI didn't want to die!	[雷伊克麻]\n可惡……\n我不想死啊！
+say	[Reyghema]\nWell, nothing that's alive really wants to die, but I was so close to finishing what I wanted to do. Ah, youth...	[雷伊克麻]\n唉，活著的東西沒有誰真的想死，\n可是我就差那麼一點，\n就能完成我想做的事了。啊，青春……
+say	[Reyghema]\nYouth...\nEnjoy your youth...\nI remember hearing\nsomething like that,\nbut there was more to it...	[雷伊克麻]\n青春……\n享受青春吧……\n我記得聽過類似的話，\n但後面還有……
+say	[Reyghema]\nEnjoy your youth...\nEnjoy your youth...\n...What came after that?	[雷伊克麻]\n享受青春吧……\n享受青春吧……\n……後面是什麼來著？
+say	[Reyghema]\nArgh!\nI can't remember!\nEverything in my\nhead is so cloudy!	[雷伊克麻]\n啊啊！\n我想不起來！\n腦袋裡的一切都好模糊！
+say	[Reyghema]\nHey...\nIt feels like you came\nhere to finish something.\nYeah, there's a complete difference between someone who's aimless and someone with a purpose.	[雷伊克麻]\n嘿……\n感覺你是來這裡完成某件事的。\n沒錯，漫無目的的人\n和有目標的人完全不一樣。
+say	[Reyghema]\nI almost feel sorry for you though, if you have business to finish in a place like Niflheim.	[雷伊克麻]\n不過，如果你得在尼芙菲姆這種地方辦事，\n我還真有點同情你。
+say	[Reyghema]\n...\n...Finally.	[雷伊克麻]\n……\n……終於。
+say	[Reyghema]\nI did it!\nI died trying to make this,\nbut I finally finished it!	[雷伊克麻]\n我辦到了！\n我為了做這個而死，\n但終於完成了！
+say	This is... Berserk!	這是……秘拳套 閃光！
+say	This is... Tjungkuletti!	這是……邪靈之矛！
+say	[Reyghema]\n^333333*Sigh*^000000 I can feel it happening again. My memories are starting to slip away. Can't I be allowed to hold on to this memory?	[雷伊克麻]\n^333333*唉*^000000 我感覺又來了。\n我的記憶開始流失了。\n難道就不能讓我留住這段記憶嗎？
+say	[Reyghema]\nI guess the dead aren't supposed to remember their past. But thank you for letting achieve my life long desire, even if this moment is short lived.	[雷伊克麻]\n看來死人本來就不該記得過去。\n但謝謝你讓我實現了畢生的心願，\n就算這一刻很短暫。
+say	[Reyghema]\nIf you ever get the chance, come back and help me remember my\npast so that I can experience the joy of weapon crafting again. Farewell, adventurer...	[雷伊克麻]\n有機會的話，回來幫我想起過去，\n讓我能再次體會打造武器的喜悅。\n再會了，冒險者……
+say	This is... the Rudra Bow!	這是……熾天使之弓！
+say	This is... Brocca! Weee~ I made it!	這是……魔力之矛！耶～我做到了！
+say	[Reyghema]\nWait...\nThe stuff that you have. Those are things I'll need for my creation! Let me take a look...	[雷伊克麻]\n等等……\n你身上的東西，正是我製作需要的！\n讓我看看……
+say	[Reyghema]\nYes, this is perfect!\nBut how did you know exactly what materials I needed? Oh, it doesn't matter, I guess.	[雷伊克麻]\n沒錯，太完美了！\n不過你怎麼會確切知道我需要哪些材料？\n喔，算了，大概無所謂吧。
+say	[Reyghema]\nNow it's time for the hardest,\nor easiest, part. It's time to test your luck. We can't go through with this if your luck is too weak.	[雷伊克麻]\n接下來是最難、\n也可能是最簡單的部分。\n要來測你的運氣了。\n你的運氣太差的話，就沒辦法進行。
+say	[Reyghema]\nAlright, we're going to play '^660000Rock, Paper, Scissors^000000.' You've gotta win 2 out of 3 for us to go ahead with the forging.	[雷伊克麻]\n好，我們來玩「^660000剪刀、石頭、布^000000」。\n你得三戰兩勝，我們才能繼續打造。
+say	[Reyghema]\nIf your luck is bad and you lose, we'll need to dump a bunch of one of the ores your brought to get rid of your bad luck. That's how it works.	[雷伊克麻]\n如果你運氣差輸了，\n就得丟掉你帶來的某種礦石一大堆，\n來擺脫你的厄運。規矩就是這樣。
+say	[Reyghema]\nAlright, here's a piece of paper. When I say so, you write down 'Rock,' 'Paper' or 'Scissors.' Alright? Let's start.	[雷伊克麻]\n好，這張紙給你。\n我一說，你就寫下「石頭」、「布」或「剪刀」。\n懂了嗎？開始吧。
+say	[Reyghema]\nOkay, now let's\ntry this again.	[雷伊克麻]\n好，再來一次。
+say	[Reyghema]\nLast time.\nWrite down 'Rock,'\n'Paper' or 'Scissors.'	[雷伊克麻]\n最後一次。\n寫下「石頭」、\n「布」或「剪刀」。
+say	[Reyghema]\nAlright, now\nI wrote down...	[雷伊克麻]\n好，我寫的是……
+say	[Reyghema]\nYou wrote down...	[雷伊克麻]\n你寫的是……
+say	[Reyghema]\nNice. You won {*} times. Your luck is really good, so now we're finally finished with this nonsense.	[雷伊克麻]\n不錯。你贏了{*}次。\n你的運氣真的很好，\n這種無聊事總算結束了。
+say	[Reyghema]\nGive me some time to get some things ready. Hand me the ores\nnow, and talk to me a little later, alright?	[雷伊克麻]\n給我一點時間準備一些東西。\n現在把礦石交給我，\n待會再來找我，好嗎？
+say	[Reyghema]\nDamn...\nI should be happy I won, but that just means your luck is bad and\nwe need to do this again.	[雷伊克麻]\n可惡……\n我贏了應該高興才對，\n但這表示你運氣很差，我們得再來一次。
+say	[Reyghema]\nI'm sorry, but I'll need to take a bunch of one of your ores to get rid of your bad luck. Come back with all of the ore we'll need so we can test your luck again, alright?	[雷伊克麻]\n抱歉，我得拿走你某種礦石一大堆，\n來擺脫你的厄運。\n把需要的礦石全部帶齊再回來，\n我們再測一次運氣，好嗎？
+say	[Reyghema]\nArrrgh!\nI still can't\nremember what\nI need yet! I swear,\nthis is killing me!	[雷伊克麻]\n啊啊啊！\n我還是想不起來需要什麼！\n我發誓，這真是要了我的命！
+say	[Reyghema]\n...	[雷伊克麻]\n……
+say	[Reyghema]\n...\n......	[雷伊克麻]\n……\n…………
+say	[Reyghema]\nDamn.\nDamn, damn, damn!\n'Killing me?!' I'm already dead!	[雷伊克麻]\n可惡。\n可惡、可惡、可惡！\n「要了我的命」？！我早就死了！
+say	[Reyghema]\nGood work, you've brought everything I asked for. However, there's been a bit of a snafu in the plans...	[雷伊克麻]\n幹得好，我要的東西你全帶來了。\n不過，計畫出了點小差錯……
+say	[Reyghema]\nThe original plan was that I'd remember everything else I need once you came back with this stuff. But I didn't.	[雷伊克麻]\n原本的計畫是，等你帶這些東西回來，\n我就會想起其他需要的東西。\n但我沒想起來。
+say	[Reyghema]\nJust give me some time to think about it some more. For now, let\nme hold on to the things you've brought. You've got my word that I'll be using these to make a weapon for you.	[雷伊克麻]\n再給我一點時間想想。\n你帶來的東西先放我這裡。\n我保證會用這些幫你做一把武器。
+say	[Reyghema]\nI better remind\nyou what things I'll\nbe needing. If you need\nto, write it all down.	[雷伊克麻]\n我最好提醒你一下我需要哪些東西。\n需要的話，就全部寫下來。
+say	[Reyghema]\n1 Emperium Anvil,\n2 Hammer of Blacksmith,\n1 Illusion Flower\nand 20 Gold...	[雷伊克麻]\n華麗金屬鐵砧1個、\n高級鐵砧2個、\n幻想花1朵，\n以及黃金20個……
+say	[Reyghema]\nThere were a few more critically important things, but I can't seem to recall them right now...	[雷伊克麻]\n還有幾樣非常重要的東西，\n但我現在就是想不起來……
+say	[Reyghema]\nAlright, you're back. I remember most of the things I'll be needing. Go ahead and note this down.	[雷伊克麻]\n好，你回來了。\n我已經想起大部分需要的東西了。\n記下來吧。
+say	[Reyghema]\nThere were a few other\nimportant things, but I can't seem to remember what they were. Hopefully, by the time you come back with the items I'll know by then.	[雷伊克麻]\n還有幾樣重要的東西，\n但我就是想不起來是什麼。\n希望你帶東西回來時，我已經想起來了。
+say	[Reyghema]\nFor now, just go and bring back the things I asked for. The sooner, the better. Hurry, I don't know how long my memories will last...	[雷伊克麻]\n現在先去把我要的東西帶回來。\n越快越好。快點，\n我不知道我的記憶能維持多久……
+say	[Reyghema]\n...\n.......\nEnjoy your youth.\nLive without regret.	[雷伊克麻]\n……\n…………\n享受青春吧。\n活得無怨無悔。
+say	[Reyghema]\nOf course...\nMy father, Bill Thayer used to say that all the time! That's right!	[雷伊克麻]\n沒錯……\n我父親比協伊歐以前老是這麼說！\n就是這樣！
+say	[Reyghema]\nHey you, thanks for refreshing my memory. It's all coming back to me. I used to be a weaponsmith, but I regret never finishing my final project...	[雷伊克麻]\n嘿，你，謝謝你喚醒我的記憶。\n我全都想起來了。\n我以前是武器匠，\n但很遺憾沒能完成最後的作品……
+say	[Reyghema]\nYou just gotta help me realize\nmy final goal. Even if I am dead,\nI really wanna complete the experiment that got me killed.	[雷伊克麻]\n你一定要幫我實現最後的目標。\n就算我已經死了，\n我還是很想完成害死我的那個實驗。
+say	[Reyghema]\nAll you need to do for now is bring me the things I need. I don't think I'll be able to gather much, being here in Niflheim and all.	[雷伊克麻]\n你現在只要把我需要的東西帶來就好。\n待在尼芙菲姆這種地方，\n我想我沒辦法自己收集多少。
+say	[Reyghema]\nCome back a little later.\nBy then, I should remember what kinds of things I'll need.	[雷伊克麻]\n晚點再來吧。\n到時候我應該就會想起需要哪些東西了。
+say	[Reyghema]\nWhat...?\nYou playin' games\nwith me or what?\nGet outta my face~	[雷伊克麻]\n什麼……？\n你在耍我嗎？\n給我滾開～
+say	[Hein]\nIt looks like you want to ask me something. Heh, my customers used to have that look on that faces too when I worked as a weaponsmith...	[黑英]\n看來你有事想問我。\n嘿，我當武器匠的時候，\n客人也常露出那種表情……
+say	[Hein]\nBack during those days,\nI never accepted money for my work. Father always used to say, 'Never accept payment to forge a good weapon. It... It...'	[黑英]\n那時候，我工作從不收錢。\n父親總是說：\n「打造好武器絕不能收錢。會……會……」
+say	[Hein]\nWhat was the rest of it?\nWhy can't I remember the\nrest of that saying?!	[黑英]\n後面是什麼？\n為什麼我想不起來那句話的後半段？！
+say	[Hein]\nIt's so weird.\nHow could I forget\nsomething I used to\nsay all the time? I...\nI hate being dead!	[黑英]\n真奇怪。\n我以前老是掛在嘴邊的話，怎麼會忘記？\n我……\n我討厭當死人！
+say	[Hein]\nNuts! Why can't I remember\nthe rest of that saying?!	[黑英]\n可惡！為什麼我想不起來那句話的後半段？！
+say	[Hein]\nMm? I can tell you've here because you've got something to do. It's weird enough to see a living being here, and weirder still to see one who's here for a good reason.	[黑英]\n嗯？看得出來你是有事才來這裡的。\n在這裡看到活人已經夠怪了，\n看到有正當理由來的活人更是稀奇。
+say	[Hein]\nDo me a favor\nand stay alive.\nTake it from me,\nthere's no pleasure\nat all in being dead.	[黑英]\n幫我個忙，好好活著。\n聽我的，\n當死人一點樂趣也沒有。
+say	[Hein]\nYou're here!\nI just finished my work!\nYou want to see it, don't you?\nNow, take a deep breath...	[黑英]\n你來了！\n我剛完成作品！\n你想看吧？\n來，深呼吸……
+say	[Hein]\nHaha~!\nThis is great!\nFinally, my life's\nwork is complete!\nThis weapon's name	[黑英]\n哈哈～！\n太棒了！\n我畢生的作品終於完成了！\n這把武器的名字
+say	is Edge!	是秘劍 慕戀！
+say	is Dragon Slayer!	是龍牙劍！
+say	is Excalibur!	是石中劍！
+say	is Schweizersabel!	是風靈之劍！
+say	[Hein]\nWell...\nIt looks like this is goodbye for now. I can already feel my memory getting hazier. Haha, being dead is definitely not good.	[黑英]\n唉……\n看來暫時得說再見了。\n我已經感覺到記憶越來越模糊。\n哈哈，當死人果然不好。
+say	[Hein]\nThank you for your help. If you come back and help me retrieve\nmy memories again, I'll try to help you as well. So long, adventurer...	[黑英]\n謝謝你的幫忙。\n如果你回來再幫我找回記憶，\n我也會盡力幫你。再見了，冒險者……
+say	[Hein]\nMm...?\nThe stuff you brought seems to be just what I need to finish my work. Let me have a look at them...	[黑英]\n嗯……？\n你帶來的東西好像正是我完成作品需要的。\n讓我看看……
+say	[Hein]\nWow...\nHow did you know the materials\nI needed? It's almost too good to be true! Alright, we're that much closer to finishing my life's work!	[黑英]\n哇……\n你怎麼知道我需要哪些材料？\n簡直好得不像真的！\n好，離完成我的畢生之作又更近一步了！
+say	[Hein]\nOh, that's right. Skill alone isn't enough to create this. We'll also need your luck. First of all, we need to test if your luck is good today.	[黑英]\n喔，對了。光靠技術做不出這東西，\n還需要你的運氣。\n首先，得測測你今天運氣好不好。
+say	[Hein]\nWe're going to play '^660000Rock, Paper, Scissors^000000.' If you win at least 2 out of 3, we'll go ahead and start crafting this thing!	[黑英]\n我們來玩「^660000剪刀、石頭、布^000000」。\n三戰至少贏兩場，我們就開始打造！
+say	[Hein]\nBut if you fail in this game, I'll have to expel your negative luck by throwing out a lot of one of the ores you've brought along.	[黑英]\n但如果你輸了，\n我就得丟掉你帶來的某種礦石一大堆，\n來驅除你的霉運。
+say	[Hein]\nHere's a piece of paper.\nWhen I tell you to, write down 'Rock,' 'Paper' or 'Scissors.' I'll do the same thing, and we'll compare our results at the end, okay? Let's begin!	[黑英]\n這張紙給你。\n我說的時候，就寫下「石頭」、「布」或「剪刀」。\n我也會寫，最後再比對結果，好嗎？開始吧！
+say	[Hein]\nOkay, let's play\nthe second round!	[黑英]\n好，來比第二回合！
+say	[Hein]\nOkay...\nLast round.\nAfter this, we\ncompare our results.	[黑英]\n好……\n最後一回合。\n比完就來對結果。
+say	[Hein]\nReady? This is\nwhat I wrote down...	[黑英]\n準備好了嗎？\n我寫的是……
+say	[Hein]\nYou wrote down\nthese answers in\nthis order...	[黑英]\n你依序寫下的答案是……
+say	[Hein]\nLet's see...\nYou won {*} times.\nYou're really good at game!\nYes, your luck is at its highest!	[黑英]\n我看看……\n你贏了{*}次。\n你真會玩！\n沒錯，你的運氣正處於巔峰！
+say	[Hein]\nAs promised, I will craft a weapon for you. Give me the materials now, and come back when I'm finished preparing.	[黑英]\n照約定，我會幫你打造一把武器。\n現在把材料給我，等我準備好再回來。
+say	[Hein]\nWell, you lost.\nI'm sorry, but we\nneed to expel the\nmisfortune around you\nwith the ore you've brought...	[黑英]\n唉，你輸了。\n抱歉，我們得用你帶來的礦石\n驅除你身邊的厄運……
+say	[Hein]\nOkay, I'll wait here.\nCome back with the materials\nI need and we'll try this again.	[黑英]\n好，我在這裡等。\n把我需要的材料帶回來，我們再試一次。
+say	[Hein]\nWould you give me more time to remember the materials? I can't seem to focus very well. It might have to do with the fact that I'm dead...	[黑英]\n可以再給我一點時間想想材料嗎？\n我好像沒辦法好好集中精神。\n可能跟我已經死了有關吧……
+say	[Hein]\nI had a much better memory when I was alive I'm sure. My father would quiz me on this stuff all the time...	[黑英]\n我活著的時候記性一定好得多。\n父親以前老是考我這些東西……
+say	[Hein]\nHey, you brought everything I asked for already. You must be ready to get started!	[黑英]\n嘿，我要的東西你都帶來了。\n你一定準備好要開始了吧！
+say	[Hein]\nSadly, we can't begin until\nI remember the rest of the things we need. I can't for the life of me remember the most important materials...	[黑英]\n可惜在我想起其他需要的東西之前，\n我們還不能開始。\n我怎麼樣都想不起最重要的材料……
+say	[Hein]\nWell, for now, let me keep the things you've brought to me. I promise that I'll use this stuff to make you a good weapon once everything is ready.	[黑英]\n好吧，你帶來的東西先放我這裡。\n我保證一切就緒後，\n會用這些幫你打造一把好武器。
+say	[Hein]\nFor sure I'll need\n2 Hammer of Blacksmith,\n1 Emperium Anvil,\n1 Illusion Flower and\n20 Gold...	[黑英]\n我確定需要\n高級鐵砧2個、\n華麗金屬鐵砧1個、\n幻想花1朵，\n以及黃金20個……
+say	[Hein]\nSo for now,\ngo ahead and\nbring that stuff\nto me, please.	[黑英]\n所以現在，\n請先把那些東西帶來給我。
+say	[Hein]\nI take it that you\nreally want me to make\nyou a weapon. For a former\nweaponsmith like me, that in\nitself is a great compliment.	[黑英]\n看來你真的很想要我幫你做武器。\n對我這個前武器匠來說，\n這本身就是很大的讚美了。
+say	[Hein]\nAlright, I'll need...\n1 Emperium Anvil,\n2 Hammer of Blacksmith,\n1 Illusion Flower and\n20 Gold...	[黑英]\n好，我需要……\n華麗金屬鐵砧1個、\n高級鐵砧2個、\n幻想花1朵，\n以及黃金20個……
+say	[Hein]\nThere were 3 other things,\nbut I'm not too sure what they were. I guess a bunch of memories from my life are still missing.	[黑英]\n還有另外3樣東西，\n但我不太確定是什麼。\n看來我生前的很多記憶還是沒找回來。
+say	[Hein]\n^333333*Sigh*^000000 I'm sorry to ask this of you, but would you please go out and figure out what those things are? I'm sure you can find some clue in the land of the living.	[黑英]\n^333333*唉*^000000 很抱歉要拜託你，\n能不能請你出去查查那些是什麼東西？\n在活人的世界一定找得到線索。
+say	[Hein]\nWhile you do that, I'll try my best to remember what else I need to make this weapon.	[黑英]\n你去查的時候，\n我也會盡力想起打造這把武器還需要什麼。
+say	[Hein]\nThat's right!\nAnd you need luck when you're creating high quality weapons!	[黑英]\n沒錯！\n打造高品質的武器是需要運氣的！
+say	[Hein]\nOh... crap.\nI'm a dead man.\nI just realized.\nOr remembered.\nPerhaps I'm brain\ndead too, huh?	[黑英]\n喔……糟了。\n我是個死人。\n我剛剛才發現。\n還是說想起來？\n說不定我連腦袋也死了，是吧？
+say	[Hein]\nWell, I must be a lucky dead man for remembering some of my past, right? Hahahaha!	[黑英]\n唉，能想起一些過去，\n我一定是個幸運的死人吧？哈哈哈哈！
+say	[Hein]\nRight, I died while trying to finish my weapon research. Maybe this is fate's way of allowing me to finish my uncompleted work?	[黑英]\n對，我是在試著完成武器研究時死的。\n說不定這是命運\n讓我完成未竟之業的安排？
+say	[Hein]\nHey, let me ask you a favor. Would you bring the materials I need to finish my research? If I succeed, the finished product is yours to keep. All yours!	[黑英]\n嘿，拜託你一件事。\n可以幫我帶來完成研究需要的材料嗎？\n如果成功了，成品就歸你。\n全都是你的！
+say	[Hein]\nTake your time\nand think about it.\nIt can't be that bad\nof a deal... Right?	[黑英]\n慢慢考慮吧。\n這筆交易應該不算差……\n對吧？
+say	[Hein]\nWha...?\nWhat are you talking about?\nWhat was I going to say?\nOww... My head hurts!	[黑英]\n什……？\n你在說什麼？\n我剛才要說什麼來著？\n嗚……頭好痛！
+say	[Waltboughst]\nHah...!\nA living person!\nBut not for long!	[勃特伯司特]\n哈……！\n是活人！\n不過很快就不是了！
+say	[Waltboughst]\nI hope you came here with some strong allies. Judging from your strength, there's no way you'll survive in this kind of place on\nyour own, you know.	[勃特伯司特]\n希望你是帶著強大的夥伴來的。\n照你的實力看，\n一個人在這種地方是不可能活下來的。
+say	[Waltboughst]\nIt's so frustrating being dead.\nI can't do anything without a body, no matter how hard I try.	[勃特伯司特]\n當死人真讓人沮喪。\n沒有身體，不管多努力都什麼也做不了。
+say	[Waltboughst]\nIt's funny, you know. My father always used to say, 'Trying your best won't always result in success...' Um, that's ... Huh? There was more, I think.	[勃特伯司特]\n說來好笑。\n我父親以前常說：\n「盡力了也不一定會成功……」\n呃，那是……咦？我想後面還有。
+say	[Waltboughst]\nLet me try it again.\n'Trying your best won't\nalways result in success...'\nI'm sure that's not all of it...	[勃特伯司特]\n我再試一次。\n「盡力了也不一定會成功……」\n我確定不只這樣……
+say	[Waltboughst]\nI...\nI can't think!\nWhat was supposed\nto come after that part?	[勃特伯司特]\n我……\n我想不起來！\n那句話後面應該接什麼？
+say	[Waltboughst]\nIt doesn't look like you're just wandering around. You're here for something specific, aren't you? But what does the realm of the dead have to offer the living?	[勃特伯司特]\n你看起來不像是隨便晃晃。\n你是為了特定目的而來的吧？\n可是死者的國度能給活人什麼呢？
+say	[Waltboughst]\nTake a look at this!\nIn just a short time, I made something with the materials you've given me. You're curious what the result is, aren't you?	[勃特伯司特]\n你看這個！\n我用你給的材料，\n沒多久就做出了一樣東西。\n你很好奇結果吧？
+say	[Waltboughst]\nWaltboughst never fails!	[勃特伯司特]\n勃特伯司特從不失敗！
+say	With my skill and your luck, there was zero probability for failure. Behold... Byeollungum!	有我的技術加上你的運氣，失敗的機率是零。\n看吧……首領之劍！
+say	With my skill and your luck, there was zero probability for failure. Behold... Exorcise!	有我的技術加上你的運氣，失敗的機率是零。\n看吧……除靈短劍！
+say	[Waltboughst]\nI'm a genius!\nHahahahahahahaha!\nI succeeded where my brothers\ncould not! Mwahahahaha ha ha ...ha?	[勃特伯司特]\n我是天才！\n哈哈哈哈哈哈哈！\n兄弟們辦不到的事，我辦到了！\n哇哈哈哈哈 哈 哈……哈？
+say	[Waltboughst]\nDamn, I can feel that fuzziness in my head again. This can't be good. But still, I was able to prove my genius even after I died.	[勃特伯司特]\n可惡，我又感覺到腦袋一片模糊了。\n這可不妙。\n不過，就算死了，我還是證明了自己是天才。
+say	[Waltboughst]\nI'm sure that if you come back and help me retrieve my memories, I can be of service to you again. But for now, I must thank you, even if I do end up forgetting everything...	[勃特伯司特]\n我確定只要你回來幫我找回記憶，\n我就能再為你效勞。\n不過現在，就算我最後會全部忘光，\n還是要謝謝你……
+say	[Waltboughst]\nYes...\nIt will be your job to remember the accomplishments of Waltboughst, and that he was a weaponsmith ahead of his time. Good bye for now, adventurer...	[勃特伯司特]\n沒錯……\n記住勃特伯司特的成就，\n記住他是個走在時代前端的武器匠，\n這就是你的任務了。暫時再見了，冒險者……
+say	With my skill and your luck, there was zero probability for failure. Behold... Combat Knife!	有我的技術加上你的運氣，失敗的機率是零。\n看吧……戰鬥短劍！
+say	With my skill and your luck, there was zero probability for failure. Behold...Grand Cross!!	有我的技術加上你的運氣，失敗的機率是零。\n看吧……聖錘 十字星！！
+say	[Waltboughst]\nWait, what's that you're holding?\nI think those are the exact things we need for me to make you a weapon...	[勃特伯司特]\n等等，你拿著的是什麼？\n我想那正是我幫你做武器需要的東西……
+say	[Waltboughst]\nYes...!\nThis is perfect.\nIt looks like I'll\nbe able to start work\non this really soon.	[勃特伯司特]\n沒錯……！\n太完美了。\n看來我很快就能開工了。
+say	[Waltboughst]\nNow we need to test your luck. And to do that, we need to play '^660000Rock, Paper, Scissors^000000.' I'm serious about this...	[勃特伯司特]\n現在要測你的運氣。\n為此，我們得玩「^660000剪刀、石頭、布^000000」。\n我可是認真的……
+say	[Waltboughst]\nIf your luck is strong today, there'll be less risk of failing the weapon creation process. You need to win 2 out of 3 times for us to begin.	[勃特伯司特]\n如果你今天運氣旺，\n打造武器失敗的風險就比較低。\n你得三戰兩勝，我們才能開始。
+say	[Waltboughst]\nBut if you lose...\nWe'll need to expel your bad luck by getting rid of a good amount of one of the ores you brought.	[勃特伯司特]\n但如果你輸了……\n就得丟掉你帶來的某種礦石不少數量，\n來驅除你的厄運。
+say	[Waltboughst]\nTake this piece of paper.\nNow, when I tell you to, write down 'Rock,' 'Paper' or 'Scissors.' Let's begin...!	[勃特伯司特]\n拿著這張紙。\n我說的時候，就寫下「石頭」、「布」或「剪刀」。\n開始吧……！
+say	[Waltboughst]\nAlright...\nNow, let's play\na second time.	[勃特伯司特]\n好……\n來玩第二次。
+say	[Waltboughst]\nOne last time.\nAfter this, we\ncompare results\nand check your luck.	[勃特伯司特]\n最後一次。\n比完就來對結果，\n看看你的運氣。
+say	[Waltboughst]\nOkay...\nI wrote down...	[勃特伯司特]\n好……\n我寫的是……
+say	[Waltboughst]\nNow, you wrote...	[勃特伯司特]\n那你寫的是……
+say	[Waltboughst]\nExcellent. You won {*} times,\nso your luck must be really high.\nThat means we can begin~!	[勃特伯司特]\n太好了。你贏了{*}次，\n你的運氣一定非常旺。\n也就是說我們可以開始了～！
+say	[Waltboughst]\nLeave the ores here and give\nme some time to complete my preparations. Come back later, and I should be finished.	[勃特伯司特]\n把礦石留在這裡，\n給我一點時間完成準備。\n晚點再來，我應該就做好了。
+say	[Waltboughst]\nYou lost...\nI'm sorry, but we\nneed to repel the bad\nluck by throwing away\nsome of your ores...	[勃特伯司特]\n你輸了……\n抱歉，我們得丟掉你的一些礦石\n來驅除厄運……
+say	[Waltboughst]\nGather the required ores again,\nand come back to me so we can test your luck. I'll be waiting right here.	[勃特伯司特]\n再去收集需要的礦石，\n回來找我，我們再測你的運氣。\n我會在這裡等你。
+say	[Waltboughst]\nWhy can't I remember...?!\nA good weaponsmith is supposed\nto know these things by heart!\nWhen I was alive, I had no such recall problems...	[勃特伯司特]\n為什麼我想不起來……？！\n好的武器匠應該把這些記得滾瓜爛熟才對！\n我活著的時候，記性可沒這種問題……
+say	[Waltboughst]\nIf Father were\nto see me now, I'm\nsure he'd be ashamed...	[勃特伯司特]\n要是父親看到我現在這樣，\n一定會覺得丟臉……
+say	[Waltboughst]\nYou brought everything I needed already? That's great, but somehow, I can't still remember the other materials I need...	[勃特伯司特]\n我需要的東西你都帶來了？\n太好了，可是不知怎麼的，\n我還是想不起其他需要的材料……
+say	[Waltboughst]\nTell you what. Let me hold on to these things, and I promise you that I'll use them to create a weapon for you. In the meantime, we need to figure out the rest of the necessary materials...	[勃特伯司特]\n這樣吧。這些東西先放我這裡，\n我保證會用它們幫你打造武器。\n在那之前，我們得弄清楚其他必要的材料……
+say	[Waltboughst]\nFor now, bring\nthe basic things...\n1 Emperium Anvil,\n2 Hammer of Blacksmith,\n1 Illusion Flower and\n20 Gold...	[勃特伯司特]\n現在先把基本的東西帶來……\n華麗金屬鐵砧1個、\n高級鐵砧2個、\n幻想花1朵，\n以及黃金20個……
+say	[Waltboughst]\nI just remembered some of the most basic materials we need for me to make a weapon for you.	[勃特伯司特]\n我剛想起幫你打造武器\n所需的一些最基本材料。
+say	[Waltboughst]\nThere were a few other necessary materials, but I need some time to focus and remember what they were.	[勃特伯司特]\n還有其他幾樣必要的材料，\n但我需要一點時間集中精神想起來。
+say	[Waltboughst]\nYes! That was it!\nBut that's no excuse!\nEvery successful man in\nhistory has tried his best!	[勃特伯司特]\n對！就是這句！\n但那不是藉口！\n歷史上每個成功的人都是盡了全力的！
+say	[Waltboughst]\nI remember now...\nI got myself killed trying to make some kind of special weapon.\nHeh heh, but not this time!	[勃特伯司特]\n我想起來了……\n我是在試著打造某種特殊武器時喪命的。\n嘿嘿，不過這次不會了！
+say	[Waltboughst]\nWe must have been fated to meet. Yes, adventurers of great strength and men of genius naturally attract each other.	[勃特伯司特]\n我們一定是命中注定要相遇。\n沒錯，強大的冒險者和天才自然會互相吸引。
+say	[Waltboughst]\nLend me your power.\nHelp me complete the experiment\nI left unfinished in life, and I will let you keep the finished product. All I wish to do is complete my life's work.	[勃特伯司特]\n借我你的力量吧。\n幫我完成生前未竟的實驗，\n成品就歸你。\n我只想完成我畢生的志業。
+say	[Waltboughst]\nIt seems that being deceased has impaired my rententive faculties. Give me some time to remember the things I'll need to conduct my experiment. We shall talk later.	[勃特伯司特]\n看來死亡損害了我的記憶力。\n給我一點時間想起進行實驗需要的東西。\n我們晚點再談。
+say	[Waltboughst]\nWhat...?\nNo, no. That\nwasn't it at all...\nHmmm.	[勃特伯司特]\n什麼……？\n不不，\n完全不是那樣……\n嗯……
+say	[Mage Guildsman]\nYou want a Solution? Hmm, give me 50 Zeny and at least 1 Empty Test Tube.	[公會服務人員]\n你要水溶液嗎？\n嗯，給我50 Zeny和至少1個空試管。
+menu	Alright, Deal.	好，成交。
+menu	Nah, forget it.	不了，算了。
+say	Hey! You don't have enough money to cover my 50 Zeny charge.	喂！你的錢不夠付我50 Zeny的費用。
+say	You can't carry solutions without a bottle! Bring me an Empty Test Tube.	沒有瓶子是裝不了水溶液的！\n帶個空試管來。
+say	[Mage Guildsman]\nWould you like a Solution? Then please give me 50 Zeny and at least 1 Empty Test Tube.	[公會服務人員]\n您需要水溶液嗎？\n那麼請給我50 Zeny和至少1個空試管。
+say	I'm sorry, but you don't have enough money to cover the 50 Zeny fee.	很抱歉，您的錢不夠支付50 Zeny的費用。
+say	You can't carry liquids without using a bottle. Bring an Empty Test Tube the next time you see me.	沒有瓶子是裝不了液體的。\n下次來找我時，請帶個空試管。
+say	[Iwado]\nThis is the height of the era of Monster Taming! Don't you feel the need to gather monster items to be able to connect and to communicate with the Cute Monsters!?	[伊瓦多]\n現在正是魔物認養的全盛時代！\n你不覺得需要收集魔物道具，\n好跟可愛的魔物交流溝通嗎！？
+menu	^3355FF' Monster Taming '^000000 ?	^3355FF「魔物認養」^000000？
+menu	Order ^3355FF' Monster Juice '^000000	訂購^3355FF「魔物飲料」^000000
+menu	Order ^3355FF' Singing Flower '^000000	訂購^3355FF「呢喃花」^000000
+menu	Order ^3355FF' Wild Flower '^000000	訂購^3355FF「野生花」^000000
+say	[Iwado]\nThese monster items, necessary to communicate with monsters, are a must have! We, the members of the Monster Tamer Guild, have a very reasonable offer.	[伊瓦多]\n這些魔物道具是跟魔物溝通的必備品！\n我們魔物馴養師公會的成員\n提供非常划算的方案。
+say	[Iwado]\nWe have a system that allows you\nto get your hands on these\ncool items without burden!\nMonster Juice !\nSinging Flower !\nAaand....Wild Flower !	[伊瓦多]\n我們有一套制度，\n讓你輕鬆入手這些很酷的道具！\n魔物飲料！\n呢喃花！\n還有……野生花！
+say	[Iwado]\nTo make\nMonster Juice, you need\n^3355FF1 Animal Gore^000000 and\n^3355FF2 Apple^000000.	[伊瓦多]\n要做魔物飲料，需要\n^3355FF家畜血1個^000000和\n^3355FF蘋果2個^000000。
+say	[Iwado]\nFor 1 Singing Flower,\nyou will need\n^3355FF1 Singing Plant^000000.	[伊瓦多]\n1朵呢喃花需要\n^3355FF哀唱草1個^000000。
+say	[Iwado]\nIf you want me to make\n1 Wild Flower,\njust give me\n^3355FF1 Fancy Flower^000000 and\n^3355FF1 Clover^000000.	[伊瓦多]\n如果要我做1朵野生花，\n只要給我\n^3355FF花朵頭飾1個^000000和\n^3355FF三葉幸運草1個^000000。
+say	[Iwado]\nThis is an item that is far beyond\nanything we humans can drink!\nIts name? ^3355FFMonster Juice^000000 !!\nThe extremely sour taste\nis perfect for monsters. . .	[伊瓦多]\n這是人類絕對喝不下去的東西！\n它的名字？^3355FF魔物飲料^000000！！\n那極度酸澀的味道，\n對魔物來說剛剛好……
+say	[Iwado]\nOh ! You have all the items to make 1 Monster Juice! Good, good! With all my pride as a monster tamer, I will make one for you right now.	[伊瓦多]\n喔！你帶齊了做1瓶魔物飲料的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做一瓶。
+say	[Iwado]\nGot to twist these apples...\nJust right...	[伊瓦多]\n得把這些蘋果擰一擰……\n剛剛好……
+say	^3355FF*Splash splash swoosh swhoosh splash splash*^000000	^3355FF*嘩啦嘩啦 咻咻 嘩啦嘩啦*^000000
+say	[Iwado]\nOkay. All done!\nPlease take it for the\ncute monster you\nare raising.\nMonster Juice!	[伊瓦多]\n好，完成了！\n請拿去給你養的可愛魔物吧。\n魔物飲料！
+say	[Iwado]\nFor the monster owner\nthat loves to use monster juice...\nI have mastered the recipe for Monster Juice!	[伊瓦多]\n獻給喜愛使用魔物飲料的魔物主人……\n我已經精通魔物飲料的配方了！
+say	[Iwado]\nIf you bring me\n^3355FF1 Animal Gore^000000 and\n^3355FF2 Apple^000000\nWith all my pride as a monster tamer, I will make it for you!	[伊瓦多]\n只要帶來\n^3355FF家畜血1個^000000和\n^3355FF蘋果2個^000000，\n我就以魔物馴養師的榮譽幫你做！
+say	[Iwado]\nA flower with a song that is\nfar beyond human comprehension!\nIts name? ^3355FFSinging Flower^000000!!\nA scent that makes you dizzy with pleasure. A perfect item for monsters...	[伊瓦多]\n這是一朵歌聲遠超人類理解的花！\n它的名字？^3355FF呢喃花^000000！！\n香氣讓人陶醉暈眩，\n是給魔物的完美道具……
+say	[Iwado]\nOh! You have all the items necessary to make 1 Singing Flower!! Good, good! With all my pride as a monster tamer, I will make it for you right away.	[伊瓦多]\n喔！你帶齊了做1朵呢喃花的材料！！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做。
+say	[Iwado]\nGot to...\nTwist this...\nJust right...	[伊瓦多]\n得把……\n這個擰一擰……\n剛剛好……
+say	^3355FF*Crumble crumble scratch scratch*^000000	^3355FF*窸窣窸窣 沙沙沙沙*^000000
+say	[Iwado]\nOkay. All done!\nPlease take it for the\ncute monster you\nare raising.\nSinging Flower!	[伊瓦多]\n好，完成了！\n請拿去給你養的可愛魔物吧。\n呢喃花！
+say	[Iwado]\nFor the monster owner\nthat loves to use Singing Flower...\nI provide a way to make\n1 Singing Flower!	[伊瓦多]\n獻給喜愛使用呢喃花的魔物主人……\n我提供製作1朵呢喃花的服務！
+say	[Iwado]\nIf you bring me\n^3355FF1 Singing Plant ^000000,\nWith all my pride as a monster tamer, I will make one for you right away!	[伊瓦多]\n只要帶來\n^3355FF哀唱草1個^000000，\n我就以魔物馴養師的榮譽，馬上幫你做一朵！
+say	[Iwado]\nThis is a flower that is far beyond what humans can gaze at! Its name? ^3355FFWild Flower^000000 !! A troublesome design, but perfect for monsters!	[伊瓦多]\n這是一朵人類無法直視的花！\n它的名字？^3355FF野生花^000000！！\n造型很麻煩，但對魔物來說完美極了！
+say	[Iwado]\nOh! You have all the items necessary to make 1 Wild Flower! Good! Good! With all my pride as a monster tamer, I will make one for you right away.	[伊瓦多]\n喔！你帶齊了做1朵野生花的材料！\n很好！很好！\n我以魔物馴養師的榮譽，馬上幫你做一朵。
+say	[IWado]\nGot to twist this...\nJust right...	[伊瓦多]\n得把這個擰一擰……\n剛剛好……
+say	^3355FF*Crumble crumble rip rip*^000000	^3355FF*窸窣窸窣 嘶啦嘶啦*^000000
+say	[Iwado]\nOkay. All done!\nPlease take it for the\ncute monsters you\nare raising.\nWild Flower!	[伊瓦多]\n好，完成了！\n請拿去給你養的可愛魔物吧。\n野生花！
+say	[Iwado]\nFor the monster owner\nthat loves to use Wild Flower...\nI provide a way to make\n1 Wild Flower!	[伊瓦多]\n獻給喜愛使用野生花的魔物主人……\n我提供製作1朵野生花的服務！
+say	[Iwado]\n^3355FF1 Fancy Flower^000000 and\n^3355FF1 Clover^000000\nis all I need! If you bring those to me, I will make one for you with all my pride as a monster tamer!	[伊瓦多]\n我只需要\n^3355FF花朵頭飾1個^000000和\n^3355FF三葉幸運草1個^000000！\n帶來的話，我就以魔物馴養師的榮譽幫你做一朵！
+say	[Iwado]\nAh...!\nYou must have not decided which Monster you want to raise.	[伊瓦多]\n啊……！\n你一定還沒決定要養哪隻魔物吧。
+say	[Iwado]\nDefinitely not a decision to be made carelessly! Your pet monster will accompany you throughout your life. Please take your time and return when you have decided.	[伊瓦多]\n這可不是能隨便做的決定！\n你的寵物魔物會陪伴你一輩子。\n請慢慢考慮，決定好了再回來。
+say	[YuU]\nYou must be looking for monster items! In making monster items, there is no monster tamer in Rune-Midgarts that's better than me.	[優優]\n你一定是在找魔物道具吧！\n說到製作魔物道具，\n盧恩-米德加茲王國沒有哪個魔物馴養師比我更強。
+say	[YuU]\nI can make all sorts of neat things for your Cute Pet monster.\nJust ask~	[優優]\n我能幫你的可愛寵物魔物\n做各式各樣好玩的東西。\n儘管開口～
+menu	^3355FF' Monster Taming '^000000?	^3355FF「魔物認養」^000000？
+menu	Order ^3355FF' Skull Helm '^000000	訂購^3355FF「牛角骨盔」^000000
+menu	Order ^3355FF' Monster Oxygen Mask '^000000	訂購^3355FF「寵物防毒面具」^000000
+menu	Order ^3355FF' Silk Ribbon '^000000	訂購^3355FF「寵物髮帶」^000000
+menu	Order ^3355FF' Stellar Hairpin '^000000	訂購^3355FF「寵物髮夾」^000000
+menu	Order ^3355FF' Tiny Egg Shell '^000000	訂購^3355FF「寵物蛋殼帽」^000000
+menu	Order ^3355FF' Rocker Glasses '^000000	訂購^3355FF「蝗蟲眼鏡」^000000
+say	[YuU]\nThe monster items that are\nnecessary to communicate\nwith monsters...\nThese are a must have!\nWe Monster Tamer guild members'\nhave a very reasonable offer.	[優優]\n跟魔物溝通\n必備的魔物道具……\n這些絕對少不了！\n我們魔物馴養師公會的成員\n提供非常划算的方案。
+say	[YuU]\nWe provide a system that allows you to get your hands on these cool items with less of the hassle!\nSilk Ribbon !\nMonster Oxygen Mask !\nSkull Helm !	[優優]\n我們有一套制度，\n讓你更省事地入手這些很酷的道具！\n寵物髮帶！\n寵物防毒面具！\n牛角骨盔！
+say	[YuU]\nStellar Hairpin !\nTiny Egg Shell !!\nRocker Glasses !!!	[優優]\n寵物髮夾！\n寵物蛋殼帽！！\n蝗蟲眼鏡！！！
+say	[YuU]\n1 Skull Helm requires\n1 ^3355FFBone Helm^000000	[優優]\n1個牛角骨盔需要\n^3355FF骨製頭盔^0000001個。
+say	[YuU]\n1 Monster Oxygen Mask requires\n1 ^3355FFOxygen Mask^000000.	[優優]\n1個寵物防毒面具需要\n^3355FF氧氣罩^0000001個。
+say	[YuU]\n1 Silk Ribbon requires\n1 ^3355FFRibbon^000000.	[優優]\n1個寵物髮帶需要\n^3355FF紫蝶髮帶^0000001個。
+say	[YuU]\n1 Stellar Hairpin requires\n1 ^3355FFStellar^000000.	[優優]\n1個寵物髮夾需要\n^3355FF星星髮夾^0000001個。
+say	[YuU]\n1 Tiny Egg Shell requires\n1 ^3355FFEgg Shell^000000.	[優優]\n1個寵物蛋殼帽需要\n^3355FF蛋殼帽^0000001個。
+say	[YuU]\n1 Rocker Glassess requires\n^3355FF400 Zeny^000000,\n2 ^3355FFZargon^000000 and\n1 ^3355FFRibbon^000000. 	[優優]\n1副蝗蟲眼鏡需要\n^3355FF400 Zeny^000000、\n^3355FF剎勒空結晶^0000002個和\n^3355FF紫蝶髮帶^0000001個。
+say	[YuU]\nTry your best to find these items so that you can raise a Cute Monster! Good luck!	[優優]\n努力找齊這些道具，\n好好養育可愛的魔物吧！祝你好運！
+say	[YuU]\nThis is an item far beyond what humans can wear! Its name? ^3355FFSkull Helm^000000! Disgusting on humans, but cute on monsters.	[優優]\n這是人類根本戴不了的道具！\n它的名字？^3355FF牛角骨盔^000000！\n人戴起來很噁心，魔物戴起來卻很可愛。
+say	[YuU]\nOh! You have all the items necessary to make Skull Helm! Good, good! With all my pride as a monster tamer, I will make it for you right away.	[優優]\n喔！你帶齊了做牛角骨盔的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做。
+say	[YuU]\nGot to rub\nthis Bone Helm\njust right...	[優優]\n得把這頂骨製頭盔\n磨得剛剛好……
+say	[YuU]\nOkay. All done!\nPlease take this for\nthe cute monster you\nare raising.\nSkull Helm!	[優優]\n好，完成了！\n請拿去給你養的可愛魔物吧。\n牛角骨盔！
+say	[YuU]\nFor the monster owner that loves to spoil his or her monster, we provide one way to make a Skull Helm.	[優優]\n獻給喜歡寵愛自家魔物的主人，\n我們提供製作牛角骨盔的服務。
+say	[YuU]\nJust bring me...\n^3355FF1 Bone Helm^000000!\nWith all my pride as a monster tamer, I will make it for you!	[優優]\n只要帶來……\n^3355FF骨製頭盔1個^000000！\n我就以魔物馴養師的榮譽幫你做！
+say	[YuU]\nThis item is far beyond what humans can wear. Its name? ^3355FFMonster Oxygen Mask^000000! Show your monster that you care with this special gift.	[優優]\n這是人類戴不了的道具。\n它的名字？^3355FF寵物防毒面具^000000！\n用這份特別的禮物，讓你的魔物知道你有多在乎牠。
+say	[YuU]\nOh! You have all the items necessary to make 1 Monster Oxygen Mask! Good, Good! With all my pride as a monster tamer, I will make it for you right away.	[優優]\n喔！你帶齊了做1個寵物防毒面具的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做。
+say	[YuU]\nGot to pull apart\nthis Oxygen Mask\njust right...	[優優]\n得把這個氧氣罩\n拆得剛剛好……
+say	^3355FF*Flip flop... Zowie!*^000000	^3355FF*啪嗒啪嗒……鏘！*^000000
+say	[YuU]\nOkay. All done.\nPlease take it for\nthe cute monster you\nare raising...\nMonster Oxygen Mask!	[優優]\n好，完成了。\n請拿去給你養的可愛魔物吧……\n寵物防毒面具！
+say	[YuU]\nFor the monster owner that wants to pamper his or her monster with its very own breathing apparatus, we provide a way to create 1 Monster Oxygen Mask!	[優優]\n獻給想讓自家魔物擁有專屬呼吸器的主人，\n我們提供製作1個寵物防毒面具的服務！
+say	[YuU]\nBring me...\n^3355FF1 Oxygen Mask^000000.\nWith all my pride as a monster tamer, I will make it for you right away!	[優優]\n帶來……\n^3355FF氧氣罩1個^000000。\n我就以魔物馴養師的榮譽，馬上幫你做！
+say	[YuU]\nThis is not an item that a normal human would dare to wear! Its name? ^3355FFSilk Ribbon^000000! Its perfect for monsters!	[優優]\n這可不是普通人敢戴的道具！\n它的名字？^3355FF寵物髮帶^000000！\n對魔物來說完美極了！
+say	[YuU]\nOh! You have all the items necessary to make 1 Silk Ribbon! Good, good! With all my pride as a monster tamer, I will make it for you right away!	[優優]\n喔！你帶齊了做1個寵物髮帶的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做！
+say	[YuU]\nGot to unravel\nthis ribbon\njust right...	[優優]\n得把這條髮帶\n拆得剛剛好……
+say	[YuU]\nOkay. All done.\nPlease take it for\nthe cute monster you\nare raising.\nSilk Ribbon!	[優優]\n好，完成了。\n請拿去給你養的可愛魔物吧。\n寵物髮帶！
+say	[YuU]\nFor the monster owner that is fond of elegantly dressing their pets, we provide a way to create 1 Silk Ribbon!	[優優]\n獻給喜歡把寵物打扮得優雅的主人，\n我們提供製作1個寵物髮帶的服務！
+say	[YuU]\nJust bring me...\n^3355FF1 Ribbon^000000!\nwith all my pride as a monster tamer, I will make it for you!	[優優]\n只要帶來……\n^3355FF紫蝶髮帶1個^000000！\n我就以魔物馴養師的榮譽幫你做！
+say	[YuU]\nThis is an item far beyond the fashion sense of humans! Its name? ^3355FFStellar Hairpin^000000! It's dangerous for humans to wear, but fashionable of monsters.	[優優]\n這是遠超人類時尚感的道具！\n它的名字？^3355FF寵物髮夾^000000！\n人戴很危險，魔物戴卻很時髦。
+say	[YuU]\nOh! You have all the items necessary to make 1 Stellar! Good, good! With all my pride as a monster tamer, I will make it for you right away.	[優優]\n喔！你帶齊了做1個寵物髮夾的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做。
+say	[YuU]\nNow, if I can\nonly peel this\nwithout breaking it...	[優優]\n好，只要能把這個剝下來\n又不弄壞的話……
+say	^3355FF*Shine shine*^000000	^3355FF*閃亮閃亮*^000000
+say	[YuU]\nOkay. All done.\nPlease take it for\nthe cute monster you\nare raising\nStellar Hairpin!	[優優]\n好，完成了。\n請拿去給你養的可愛魔物吧。\n寵物髮夾！
+say	[YuU]\nFor the monster owner that want the best for their cute pet, we provide a wait to create 1 Stellar Hairpin!	[優優]\n獻給想給可愛寵物最好東西的主人，\n我們提供製作1個寵物髮夾的服務！
+say	[YuU]\nJust bring me...\n^3355FF 1 Stellar !^000000\nwith all my pride as a monster tamer, I will make it for you!	[優優]\n只要帶來……\n^3355FF星星髮夾1個！^000000\n我就以魔物馴養師的榮譽幫你做！
+say	[YuU]\nThis is far beyond what the headwear that humans can don. Its name? ^3355FFTiny Egg Shell^000000! It has the shine of marble and the glow of youth!	[優優]\n這是人類戴不了的頭飾。\n它的名字？^3355FF寵物蛋殼帽^000000！\n有大理石般的光澤和青春的光彩！
+say	[YuU]\nOh! You have all the items necessary to make 1 Tiny Egg Shell! Good, good! With all my pride as a monster tamer, I will make it for you right away!	[優優]\n喔！你帶齊了做1個寵物蛋殼帽的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做！
+say	[YuU]\nGot to\nshatter this\njust right...	[優優]\n得把這個\n敲得剛剛好……
+say	^3355FF*Scrub scrub squeeze squeeze*^000000	^3355FF*刷刷 擠擠*^000000
+say	[YuU]\nOkay. All done.\nPlease take it for\nthe cute monster you\nare raising\nTiny Egg Shell!	[優優]\n好，完成了。\n請拿去給你養的可愛魔物吧。\n寵物蛋殼帽！
+say	[YuU]\nFor the monster owner that is fond of eggs and fonder of egg shells, we provide a way to create 1 Tiny Egg Shell!	[優優]\n獻給喜歡蛋、更喜歡蛋殼的魔物主人，\n我們提供製作1個寵物蛋殼帽的服務！
+say	[YuU]\nJust bring me...\n^3355FF1 Tiny Egg Shell^000000!\nwith all my pride as a monster tamer, I will make it for you!	[優優]\n只要帶來……\n^3355FF寵物蛋殼帽1個^000000！\n我就以魔物馴養師的榮譽幫你做！
+say	[YuU]\nAh yes, this is eyewear far beyond the glasses of normal humans. Its name? ^3355FFRocker Glasses^000000! Suave eyewear for suave monsters~	[優優]\n啊對，這是遠超一般人類眼鏡的眼鏡。\n它的名字？^3355FF蝗蟲眼鏡^000000！\n給瀟灑魔物戴的瀟灑眼鏡～
+say	[YuU]\nOh! You have all the items necessary to make 1 Rocker Glasses! Good, good! With all my pride as a monster tamer, I will make it for you right away!	[優優]\n喔！你帶齊了做1副蝗蟲眼鏡的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做！
+say	[YuU]\nOkay, now all I gotta do is take this Zargon and, um, make glasses lenses out of them. Somehow.	[優優]\n好，現在只要把這個剎勒空結晶，\n呃，做成眼鏡鏡片就行了。\n總會有辦法的。
+say	^3355FF*Squeak squeak crush snap*^000000	^3355FF*嘰嘰 喀嚓 啪*^000000
+say	[YuU]\nWhew! Lucky!\nSomehow I did it.\nPlease take this for\nthe cute monster you\nare raising.\nRocker Glasses!	[優優]\n呼！好險！\n總算做出來了。\n請拿去給你養的可愛魔物吧。\n蝗蟲眼鏡！
+say	[YuU]\nFor the monster owner that likes monster glasses, we provide a way to make Rocker Glasses!	[優優]\n獻給喜歡魔物眼鏡的主人，\n我們提供製作蝗蟲眼鏡的服務！
+say	[YuU]\nJust bring me...\n^3355FF2 Zargon^000000\n^3355FF1 Ribbon^000000 and\n^3355FF400 zeny^000000. \nI will make it for you, with all my pride as a monster tamer!	[優優]\n只要帶來……\n^3355FF剎勒空結晶2個^000000、\n^3355FF紫蝶髮帶1個^000000和\n^3355FF400 Zeny^000000。\n我就以魔物馴養師的榮譽幫你做！
+say	[YuU]\nAh...!\nYou must have not decided which Monster you want to raise.	[優優]\n啊……！\n你一定還沒決定要養哪隻魔物吧。
+say	[YuU]\nDefinitely not a decision to be made carelessly! Your pet monster will accompany you throughout your life. Please take your time and return when you have decided.	[優優]\n這可不是能隨便做的決定！\n你的寵物魔物會陪伴你一輩子。\n請慢慢考慮，決定好了再回來。
+say	[Shogo]\nAre you pre-occupied with\ngathering items for monsters\nand want a break? \nWe will gather items\nfor your Cute Pets.	[翔吾]\n忙著收集魔物道具，想喘口氣嗎？\n我們可以幫你收集可愛寵物需要的道具。
+menu	Order ^3355FF' Book of Devil '^000000	訂購^3355FF「惡魔召喚書」^000000
+menu	Order ^3355FF' No Recipient '^000000	訂購^3355FF「魔物信件」^000000
+menu	Order ^3355FF' Orc Trophy '^000000	訂購^3355FF「魔物之證」^000000
+say	[Shogo]\nThe monster taming items are necessary to communicate with the monster of your choice! We Monster Tamer guild members have a very reasonable offer...	[翔吾]\n魔物認養道具是跟你選的魔物溝通的必備品！\n我們魔物馴養師公會的成員\n提供非常划算的方案……
+say	[Shogo]\nWe provide a system that allows you to get your hands on these cool items with less of the hassle!\nBook of Devil!\nNo Recipient!\nOrc Trophy!	[翔吾]\n我們有一套制度，\n讓你更省事地入手這些很酷的道具！\n惡魔召喚書！\n魔物信件！\n魔物之證！
+say	[Shogo]\nFor 1 Book of Devil, you can exchange:\n^3355FF1 Old Magic Book^000000\n^3355FF2 Horrendous Mouth^000000.	[翔吾]\n1本惡魔召喚書可以用以下道具兌換：\n^3355FF古魔法書1本^000000\n^3355FF亡者牙齒2個^000000。
+say	[Shogo]\nFor 1 No Recipient, you can exchange ^3355FF1 Old Portrait^000000.	[翔吾]\n1封魔物信件可以用\n^3355FF破舊畫像1個^000000兌換。
+say	[Shogo]\nLastly, you can exchange\n^3355FF1 Chivalry Emblem^000000 and\n^3355FF1 Scorpion Tail^000000\nfor 1 Orc Trophy.\nTry these fantastic items!	[翔吾]\n最後，可以用\n^3355FF忠誠之證1個^000000和\n^3355FF蠍子尾巴1個^000000\n兌換1個魔物之證。\n試試這些很棒的道具吧！
+say	[Shogo]\nThis is an item far beyond what humans can read! Its name? ^3355FFBook of Devil^000000! A very mysterious item that can supposedly summon demons...	[翔吾]\n這是人類讀不懂的道具！\n它的名字？^3355FF惡魔召喚書^000000！\n據說能召喚惡魔的神秘道具……
+say	[Shogo]\nOh! You have all the items necessary to make 1 Book of Devil! Good, good! With all my pride as a monster tamer, I will make one for you right away.	[翔吾]\n喔！你帶齊了做1本惡魔召喚書的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做一本。
+say	[Shogo]\nLet's see...\nHmm, this is going to be hard.	[翔吾]\n我看看……\n嗯，這可不容易。
+say	^3355FF*Knock knock scrape scrape*^000000	^3355FF*叩叩 刮刮*^000000
+say	[Shogo]\nOkay. All done.\nPlease take it for\nthe cute monster you\nare raising.\nBook of Devil!	[翔吾]\n好，完成了。\n請拿去給你養的可愛魔物吧。\n惡魔召喚書！
+say	[Shogo]\nFor the owner that wishes to raise a monster that can be summoned using the Book of Devil, we provide a way to create 1 Book of Devil!	[翔吾]\n獻給想養能用惡魔召喚書召喚的魔物的主人，\n我們提供製作1本惡魔召喚書的服務！
+say	[Shogo]\nJust bring me...\n^3355FF1 Old Magicbook^000000 and\n^3355FF2 Horrendous Mouth^000000!\nIf you bring me these items, with all my pride as a monster tamer, I will make it for you!	[翔吾]\n只要帶來……\n^3355FF古魔法書1本^000000和\n^3355FF亡者牙齒2個^000000！\n帶來這些道具，\n我就以魔物馴養師的榮譽幫你做！
+say	[Shogo]\nThis is an item which expresses feelings beyond what a human can feel. Its name? ^3355FFNo Recipient^000000! Who sent this letter, and who was supposed to receive it?	[翔吾]\n這是表達了超越人類情感的道具。\n它的名字？^3355FF魔物信件^000000！\n是誰寄出這封信，又是要寄給誰的呢？
+say	[Shogo]\nOh! You have all the items necessary to make No Recipient! Good, good! With all my pride as a monster tamer, I will make one for you right away.	[翔吾]\n喔！你帶齊了做魔物信件的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做一封。
+say	[Shogo]\nGot to fold this Old Portrait just right...	[翔吾]\n得把這幅破舊畫像摺得剛剛好……
+say	^3355FF*Scrape scrape brush brush*^000000	^3355FF*沙沙 刷刷*^000000
+say	[Shogo]\nOkay. All done.\nPlease take this item\nfor the cute monster\nyou are raising.\nNo Recipient!	[翔吾]\n好，完成了。\n請拿去給你養的可愛魔物吧。\n魔物信件！
+say	[Shogo]\nFor the monster owner that is fond of No Recipient, we provide a way to create to special item!	[翔吾]\n獻給喜愛魔物信件的魔物主人，\n我們提供製作這件特殊道具的服務！
+say	[Shogo]\nJust bring me...\n^3355FF1 Old Portrait^000000!\nIf you bring this to me, with all my pride as a monster tamer, I will make it for you!	[翔吾]\n只要帶來……\n^3355FF破舊畫像1個^000000！\n帶來的話，我就以魔物馴養師的榮譽幫你做！
+say	[Shogo]\nThis is an item far beyond the pride of humans!\nIts name?\n^3355FFOrc Trophy^000000!	[翔吾]\n這是遠超人類榮耀的道具！\n它的名字？\n^3355FF魔物之證^000000！
+say	[Shogo]\nOh! You have all the items necessary to make an Orc Trophy! Good, good! With all my pride as a monster tamer, let me make one for you right away!	[翔吾]\n喔！你帶齊了做魔物之證的材料！\n很好很好！\n我以魔物馴養師的榮譽，馬上幫你做一個！
+say	[Shogo]\nGot to...\nFit this Scorpion Tail...\nJust right...	[翔吾]\n得把……\n這條蠍子尾巴……\n裝得剛剛好……
+say	^3355FF*Clang clang Boong*^000000	^3355FF*鏗鏗 咚*^000000
+say	[Shogo]\nOkay. All done.\nPlease take this for\nthe cute monster\nyou are raising...\nOrc Trophy!	[翔吾]\n好，完成了。\n請拿去給你養的可愛魔物吧……\n魔物之證！
+say	[Shogo]\nFor the monster owner\nwho is fond of Horror of Tribe...\nOne way to make Horror of Tribe !\n^3355FF 1 Chivalry Emblem^000000!\n^3355FF 1 Scorpion Tail^000000!	[翔吾]\n獻給喜愛魔物之證的魔物主人……\n製作魔物之證的方法！\n^3355FF忠誠之證1個^000000！\n^3355FF蠍子尾巴1個^000000！
+say	[Shogo]\nIf you bring these items to me,\nwith all my pride as a monster\ntamer, I will make it for you!	[翔吾]\n帶來這些道具的話，\n我就以魔物馴養師的榮譽幫你做！
+say	[Shogo]\nAh...!\nYou must have not decided which Monster you want to raise.	[翔吾]\n啊……！\n你一定還沒決定要養哪隻魔物吧。
+say	[Shogo]\nDefinitely not a decision to be made carelessly! Your pet monster will accompany you throughout your life. Please take your time and return when you have decided.	[翔吾]\n這可不是能隨便做的決定！\n你的寵物魔物會陪伴你一輩子。\n請慢慢考慮，決定好了再回來。
+say	[Munak's grandma]\nOh my...\nHave you seen my granddaughter,	[殭屍婆婆]\n哎呀……\n你有沒有看到我的孫女啊，
+say	boy? My poor granddaughter	小夥子？我那可憐的孫女
+say	young lady? My poor granddaughter	小姑娘？我那可憐的孫女
+say	has been missing...	一直下落不明……
+say	[Munak's Grandma]\nI can't remember exactly when it\nwas, but when I lived in Payon, I\nhad a cute granddaughter. She\nwas really happy when I made her\nhair like ^000077Danggie^000000...	[殭屍 婆婆]\n我記不清楚是什麼時候了，\n我住在斐揚的時候，有個可愛的孫女。\n我幫她把頭髮綁成^000077辮子^000000時，\n她總是好開心……
+say	[Munak's Grandma]\nShe was alwaying working with the\nvillage chief... She was such a sweet\ngirl, and always got along with\nchief's son...	[殭屍 婆婆]\n她總是在村長身邊幫忙……\n她是個那麼貼心的孩子，\n跟村長的兒子也一直處得很好……
+say	[Munak's Grandma]\nBut one day our deity became angry\nand cursed the chief's son with a\nsickness! The village had to offer\nmy granddaughter to him as a\ncompanion to lift the curse...	[殭屍 婆婆]\n可是有一天，我們的神明發怒了，\n降下疾病詛咒村長的兒子！\n村子只好把我的孫女獻給他當伴，\n好解除詛咒……
+say	[Munak's Grandma]\nThe chief's son regained his\nhealth, but I lost my\ngranddaughter! I can't look at him\nand not think of her, so I tried to\nleave my misery behind and came\nhere to Comodo...	[殭屍 婆婆]\n村長的兒子恢復了健康，\n我卻失去了孫女！\n我一看到他就會想起她，\n所以想拋下這份痛苦，\n就來到了克魔島……
+menu	Oh come on! Cheer up!	哎呀，別這樣！打起精神來！
+menu	Um, is this diary...?	呃，這本日記是……？
+say	[Munak's Grandma]\nIt seems my granddaughter haunts my\ndreams every night. I believe I've\nbeen trying to cheer up for years\nnow...	[殭屍 婆婆]\n我的孫女好像每晚都出現在我夢裡。\n這些年來，我一直努力想打起精神……
+say	[Munak's Grandma]\nOh god!\nIt's my granddaughter's diary!\nTh-This is her writing! Oh my...!	[殭屍 婆婆]\n天啊！\n是我孫女的日記！\n這、這是她的字跡！哎呀……！
+say	[Munak's Grandma]	[殭屍 婆婆]
+say	Young man... I'll read this to you if	小夥子……如果你把這本日記
+say	Young lady... I'll read this to you if	小姑娘……如果你把這本日記
+say	you give it to me with a Danggie,\nplease. I no longer have anything\nthat belonged to her now...	和一條辮子一起給我，我就念給你聽。\n拜託了。\n我已經沒有任何屬於她的東西了……
+menu	Ok, I will.	好，我給您。
+say	[Munak's Grandma]\nOh...?	[殭屍 婆婆]\n喔……？
+say	Alright, young man.\nThank you anyway.	好吧，小夥子。\n還是謝謝你。
+say	Thank you anyway,\nyoung lady	還是謝謝你，\n小姑娘
+say	[Munak's Grandma]\nIt's alright...\nI can only hope that the deity is\ntaking good care of her!	[殭屍 婆婆]\n沒關係……\n我只能祈求神明好好照顧她了！
+say	Oh!\nThank you,\nyoung man~!	喔！\n謝謝你，\n小夥子～！
+say	Goodness!\nThank you,\nyoung lady...	哎呀！\n謝謝你，\n小姑娘……
+say	[Munak's Grandma]\nAlright...\nI'll read this.\nLet me see...	[殭屍 婆婆]\n好……\n我來念念看。\n我看看……
+say	[Munak's Grandma]\nIt seems that my granddaughter was\ntreated by the chief like his own\nchild! There are so many happy\nmemories in this book!	[殭屍 婆婆]\n看來村長把我的孫女當成自己的孩子一樣疼愛！\n這本日記裡有好多快樂的回憶！
+say	[Munak's Grandma]\nOh, thank you. I now have a good\nkeepsake of my granddaughter. Thank\nyou so much! May God-Poing bless\nyou!	[殭屍 婆婆]\n喔，謝謝你。\n現在我有了孫女的珍貴紀念品。\n真的非常感謝你！\n願波伊神保佑你！
+say	[Munak's Grandma]\nWhat? A diary? What's that diary...?\nI don't... I can't remember, oh my...	[殭屍 婆婆]\n什麼？日記？什麼日記……？\n我不……我想不起來，哎呀……
+say	[Munak's Grandma]\nI really wish I could make her hair\ninto a ^000077Danggie^000000 again. I really\nwish... Oh, oh my granddaughter...	[殭屍 婆婆]\n我真希望能再幫她把頭髮綁成^000077辮子^000000。\n真希望……\n喔，喔，我的孫女啊……
+say	[Munak's Grandma]\nMy own granddaughter...\nWhy did she have to leave...?	[殭屍 婆婆]\n我的親孫女……\n她為什麼非走不可……？
+say	[Smile Girl]\nHi ~ Hi ~\nThis is Smile Assistance.\nHow may I help you ?	[微笑小姐]\n嗨～嗨～\n這裡是微笑服務處。\n有什麼可以為您服務的嗎？
+menu	^3355FFMr. Smile^000000 ?	^3355FF笑臉面具^000000？
+menu	Construct ^3355FFMr. Smile^000000	製作^3355FF笑臉面具^000000
+say	[Smile Girl]\nNational Event held by the command of ^5577FFHis majesty Tristram the 3rd^000000,\nthat intends to encourage the nation of the Rune-Midgarts Kingdom\n to play in more enjoyable atmosphere!\nI am ^3355FF' Smile Assistance '^000000,\n.. who leads the national event under the name of \n^3355FFSmile throughout the Rune-Midgarts Kingdom~^000000	[微笑小姐]\n這是奉^5577FF特力斯坦三世陛下^000000之命舉辦的全國活動，\n希望讓盧恩-米德加茲王國的人民\n在更愉快的氣氛中遊玩！\n我是^3355FF「微笑服務處」^000000，\n以^3355FF「讓微笑傳遍盧恩-米德加茲王國～」^000000\n之名主辦這項全國活動。
+say	[Smile Girl]\nWith simple and easy-to-get items,\nI can provide you\n^3355FF' Mr. Smile '^000000.\nThe requirements are followings.	[微笑小姐]\n只要用簡單好取得的道具，\n我就能提供您\n^3355FF「笑臉面具」^000000。\n所需道具如下。
+say	[Smile Girl]\n^3355FF10 Jellopy^000000\n^3355FF10 Fluff^000000\n^3355FF10 Clover^000000	[微笑小姐]\n^3355FF傑勒比結晶10個^000000\n^3355FF毛10個^000000\n^3355FF三葉幸運草10個^000000
+say	[Smile Girl]\nWith this event\nEverybody will be happy and smile,\ngetting together with other people,\nAnd will try to make Ragnarok the most enjoyable game in the world.	[微笑小姐]\n透過這項活動，\n大家都能開心微笑、與他人相聚，\n一起努力讓仙境傳說成為全世界最好玩的遊戲。
+say	[Smile Girl]\nCongratulations !\nNow please take this Mr.Smile.	[微笑小姐]\n恭喜您！\n請收下這個笑臉面具。
+say	[Smile Girl]\nHis majesty,Tristram the 3rd\nhas promised to try his best to make Ragnarok better and more enjoyable.	[微笑小姐]\n特力斯坦三世陛下\n承諾會盡全力讓仙境傳說變得更好、更好玩。
+say	The fact mentioned above\nwas announced by\nthe Public Information Bureau of the Rune-Midgarts Kingom.	以上事項由\n盧恩-米德加茲王國公共資訊局公告。
+say	[Smile Girl]\nOh - unfortunately\nYou have not brought\nenough items for Mr. Smile.\n^3355FF10 Jellopy^000000\n^3355FF10 Fluff^000000\n^3355FF10 Clover^000000\nPlease check the requirements above.	[微笑小姐]\n喔～很可惜，\n您帶來的道具不足以製作笑臉面具。\n^3355FF傑勒比結晶10個^000000\n^3355FF毛10個^000000\n^3355FF三葉幸運草10個^000000\n請確認以上所需道具。
+say	[Smile Girl]\nThank you for visiting us.\nWe ..\nThe Rune-Midgarts Kingdom\nalways try to make Ragnarok\nbetter and more enjoyable game.	[微笑小姐]\n感謝您的光臨。\n我們……\n盧恩-米德加茲王國\n永遠致力讓仙境傳說變得更好、更好玩。
+say	[Smile Girl]\nWe sincerely ask you\nto cooperate.\nThe fact mentioned above\nwas announced by the Public Information Bureau of the Rune-Midgarts Kingom.	[微笑小姐]\n誠摯地請您多多配合。\n以上事項由\n盧恩-米德加茲王國公共資訊局公告。
+say	[Boshuu]\nI'm the best craftsman out of what people call the Three Craftsmen of Ninja Tools.\nThey call me Murata Boshuu.	[保秀]\n我是人稱「忍具三名匠」之中最厲害的工匠。\n大家都叫我村田保秀。
+say	[Boshuu]\nI know how to create any armor and shield of the eastern world, and my shields are considered the best there is.	[保秀]\n東方世界的鎧甲和盾牌我樣樣會做，\n我做的盾牌更是公認的天下第一。
+say	[Boshuu]\nBut seeing how you are an outsider...\nLooks like I have no business with you.\nEhem~	[保秀]\n不過看你是個外地人……\n看來跟你沒什麼好談的。\n咳咳～
+say	[Boshuu]\nI make the best shields for Ninjas of all ages,\nBut even I have some minimum requirements	[保秀]\n我為各個年齡的忍者打造最好的盾牌，\n不過就算是我，也有最低門檻。
+say	[Boshuu]\nIt looks like what you need isn't a shield, but more levels.\nCome back after you've grown a bit more.	[保秀]\n看來你需要的不是盾牌，而是等級。\n再成長一點再來吧。
+say	[Boshuu]\nThey say it's three craftsmen, but the other two are probably scammers.\nThere's not a single craftsman better than I for ninjas in this world.	[保秀]\n說是三名匠，另外兩個大概是騙子吧。\n這世上沒有哪個忍者工匠比我更強。
+say	[Boshuu]\nI know how to make all the eastern armor and shield.	[保秀]\n東方的鎧甲和盾牌我全都會做。
+say	[Boshuu]\nBecause the armor I'd create was so superior and defensive, when two people battle wearing armor made by me, no one can win!	[保秀]\n我做的鎧甲防禦力實在太強了，\n兩個穿著我做的鎧甲的人對打，\n誰也贏不了！
+say	[Boshuu]\nFor that reason, I no longer make any armor.\nI'm only collecting armors nowadays, just to make sure my skills do not go to waste..	[保秀]\n因此，我已經不再做鎧甲了。\n現在只收集鎧甲，\n好讓我的手藝不至於荒廢……
+say	[Boshuu]\nBut I feel so bored nowadays.	[保秀]\n不過最近我覺得好無聊。
+say	[Boshuu]\nNow that I only collect armor, I feel like the creative flame within me is dying out.	[保秀]\n現在只收集鎧甲，\n我覺得心中的創作之火快要熄滅了。
+say	[Boshuu]\nFrom what I heard, there's an armor overseas which I haven't even heard of.\nIt was called a... hmm.. what was it called?	[保秀]\n聽說海外有一種我從沒聽過的防具。\n叫做……嗯……叫什麼來著？
+say	[Boshuu]\n^ff0000Guard[1]^000000? Well, it's a name like that.\nI wish to see the real thing myself.	[保秀]\n^ff0000鐵盾[1]^000000？嗯，好像是這種名字。\n真想親眼看看實物。
+say	[Boshuu]\nBut obviously, it's probably worthless compared to the armor I make.	[保秀]\n不過，跟我做的防具比起來，\n想必一文不值吧。
+say	[Boshuu]\nDo me a favor and I'll make you something special.	[保秀]\n幫我個忙，我就幫你做件特別的東西。
+say	[Boshuu]\nI'm not sure what I'll do, but I get the feeling I'll feel inspired once I see that armor.\nHow 'bout it~ Will you find me a ^ff0000Guard[1]^000000?	[保秀]\n我還不確定要做什麼，\n但總覺得看到那件防具就會有靈感。\n怎麼樣～幫我找個^ff0000鐵盾[1]^000000來好嗎？
+menu	Hmm.. I don't feel like it.	嗯……我沒興趣。
+menu	Very well.	好吧。
+say	[Boshuu]\nAh~ What a shame..\nYou're missing out on an opportunity to get your hands on something made by a genius craftsman like myself...	[保秀]\n啊～真可惜……\n你錯過了入手我這種天才工匠作品的機會……
+say	[Boshuu]\nOh, Very well.\nGet a move on.\nFind the shield called ^ff0000Guard[1]^000000 and bring it to me.	[保秀]\n喔，很好。\n快去吧。\n找到叫做^ff0000鐵盾[1]^000000的盾牌，帶來給我。
+say	[Boshuu]\nOh.. so did you bring it?\nShow it to me...\nHmmmmm...	[保秀]\n喔……你帶來了嗎？\n給我看看……\n嗯嗯嗯嗯……
+say	[Boshuu]\nOh~ ! I see, it's even possible to slot armor!	[保秀]\n喔～！原來如此，防具也能打洞啊！
+say	[Boshuu]\nAhh, Now I'm just itching to imitating this armor and making a slot on other armors.	[保秀]\n啊，我現在手癢得很，\n好想仿照這件防具，幫其他防具打洞。
+say	[Boshuu]\nIf you have a regular non-slotted Arm Guard and a slotted Guard, I'll make the non-slotted one slotted at the cost of 10,000 Zeny.	[保秀]\n如果你有一般沒洞的手臂護腕\n和有洞的鐵盾，\n我收10,000 Zeny幫你把沒洞的那個打上洞。
+say	[Boshuu]\nHow 'bout it? Want to try?	[保秀]\n怎麼樣？要試試嗎？
+menu	Ok, sounds good.	好，聽起來不錯。
+say	[Boshuu]\nHmm, Ok.\nI'm so grateful that I was able to see such a rare thing from overseas.\nThanks for everything.	[保秀]\n嗯，好吧。\n能看到這麼稀有的海外珍品，我非常感激。\n謝謝你做的一切。
+say	[Boshuu]\nOh ok.\nI can't wait to begin.\nIf you bring me 1 Arm Guard\n1 Slotted Guard, and\n10,000 Zeny..	[保秀]\n喔，好。\n我等不及要開始了。\n只要帶來手臂護腕1個、\n有洞的鐵盾1個，\n以及10,000 Zeny……
+say	[Boshuu]\nThen I'll slot your slotless Arm Guard.\nCome back when you have all the required materials.	[保秀]\n我就幫你的手臂護腕打洞。\n材料都準備好了再來吧。
+say	[Boshuu]\nHmm... It looks like you didn't bring me enough materials.\nIn order to create a Slotted Arm Guard, I need 1 Slotted Guard\n1 Arm Guard, and 10,000 Zeny\nCome back when you're sure you have everything.	[保秀]\n嗯……看來你帶的材料不夠。\n要做有洞的手臂護腕，\n我需要有洞的鐵盾1個、\n手臂護腕1個，以及10,000 Zeny。\n確定全帶齊了再來吧。
+say	[Boshuu]\nHmm.. You brought plenty of materials, but you're short on zeny.	[保秀]\n嗯……材料是帶夠了，但Zeny不夠。
+say	[Boshuu]\nIn order to create a Slotted Arm Guard, I need 1 Guard[1]\n1 Arm Guard, and 10,000 Zeny.\nCome back when you're sure you have everything.	[保秀]\n要做有洞的手臂護腕，\n我需要鐵盾[1]1個、\n手臂護腕1個，以及10,000 Zeny。\n確定全帶齊了再來吧。
+say	[Boshuu]\nOh, I see you're back with all the required materials.\nBut before I start, I must ask you one more time.\nDo you want to give me the materials you've brought and receive a Slotted Arm Guard instead?	[保秀]\n喔，看來你帶齊所有材料回來了。\n不過開始之前，我得再問你一次。\n你要把帶來的材料交給我，\n換一個有洞的手臂護腕嗎？
+say	[Boshuu]\nOk\nWell, if you make up your mind again, come and see me.	[保秀]\n好吧。\n如果你又改變主意，再來找我。
+say	[Boshuu]\nAll right!\nThis should only take a second\nBang Clang~  Bang Clang~	[保秀]\n好！\n一下子就好。\n鏗鏘～鏗鏘～
+say	HACK DETECTED	偵測到作弊行為！
+say	[Boshuu]\nHere, it's finally complete.\nI present to you a Slotted Arm Guard.\nCome and find me whenever you're ready to request more.	[保秀]\n來，終於完成了。\n送你一個有洞的手臂護腕。\n想再委託時，隨時來找我。
+say	[Boshuu]\nOh~ I see you've come back.\nIs it because you need another slotted Arm Guard?	[保秀]\n喔～你又回來啦。\n是因為還需要一個有洞的手臂護腕嗎？
+menu	Nope, not really.	不，不是。
+menu	Yes, make me another one.	對，再幫我做一個。
+say	[Boshuu]\nHmmph~ You sure a weird one.\nWell, I'll see you later~	[保秀]\n哼～你這人真怪。\n好吧，下次見～
+say	[Boshuu]\nHmm... It looks like you didn't bring me enough materials.\nIn order to make a Slotted Arm Guard,\nI need 1 Slotted Guard\n1 Arm Guard, and\n10,000 Zeny.\nCome back when you're sure you have everything.	[保秀]\n嗯……看來你帶的材料不夠。\n要做有洞的手臂護腕，\n我需要有洞的鐵盾1個、\n手臂護腕1個，\n以及10,000 Zeny。\n確定全帶齊了再來吧。
+say	[Boshuu]\nIn order to create one Slotted Arm Guard,\nI need 1 Slotted Guard, 1 Arm Guard, and 10,000 Zeny.\nCome back when you're sure you have everything.	[保秀]\n要做1個有洞的手臂護腕，\n我需要有洞的鐵盾1個、手臂護腕1個和10,000 Zeny。\n確定全帶齊了再來吧。
+say	[Boshuu]\nOh, You've brought me the needed materials.\nBefore I begin, let me ask one final time...\nWill you give me the materials you've gathered, and in turn, receive a slotted Arm Guard?	[保秀]\n喔，你帶來需要的材料了。\n開始之前，讓我最後再問一次……\n你要把收集來的材料交給我，\n換一個有洞的手臂護腕嗎？
+say	[Boshuu]\nOk\nIf you ever make up your mind\ncome and find me again.	[保秀]\n好吧。\n如果你改變主意了，\n再來找我。
+say	[Boshuu]\nAll right!\nThis should only take a second\nBang Clang ~Bang Clang ~	[保秀]\n好！\n一下子就好。\n鏗鏘～鏗鏘～
+say	[Boshuu]\nHere, it's finally complete.\nI present to you a Slotted Arm Guard.	[保秀]\n來，終於完成了。\n送你一個有洞的手臂護腕。
+say	[Boshuu]\nIf you ever want to ask me to make you more items, feel free to come back anytime.	[保秀]\n如果還想委託我做東西，隨時歡迎回來。
+say	[Boshuu]\nOh~ You~!\nIs what you have there the shield from overseas called a Guard? Let me take a look.	[保秀]\n喔～你～！\n你拿的那個是叫做鐵盾的海外盾牌嗎？\n讓我看看。
+say	[Boshuu]\nUnbelievable!! It is~!\nIf all shields had a slot, they could become more effective than ever.\nHow is it that I've only realised this now?	[保秀]\n真不敢相信！！果然是～！\n要是所有盾牌都有洞，就能比以往更有效了。\n我怎麼到現在才想到？
+say	[Boshuu]\nI'm the best out of the three craftsmen of Ninja tools called Murata Boshuu.\nI know how to create all the armor and shields of the eastern world.	[保秀]\n我是忍具三名匠中最厲害的村田保秀。\n東方世界的鎧甲和盾牌我全都會做。
+say	[Boshuu]\nBut because the armor I would create was so refined and high in defense, when people wearing my armor would fight again each other, neither side could win.	[保秀]\n不過我做的防具實在太精良、防禦力太高，\n穿著我防具的人彼此交戰時，\n雙方都贏不了。
+say	[Boshuu]\nFor that reason, I no longer make shields and armor.	[保秀]\n因此，我已經不再做盾牌和鎧甲了。
+say	[Boshuu]\nNowadays, all I do is collect shields and armor.	[保秀]\n現在我只收集盾牌和鎧甲。
+say	[Boshuu]\nBut life is kind of boring without crafting things.	[保秀]\n不過不做東西的日子有點無聊。
+say	[Boshuu]\nSince all I do is collect now, I feel like the creative spirit within me is disappearing.	[保秀]\n現在只收集東西，\n我覺得心中的創作精神正在消失。
+say	[Boshuu]\nBut at the sight of your shield, I feel like my sleeping spirit of creativity has awoken.	[保秀]\n可是一看到你的盾牌，\n我感覺沉睡的創作精神甦醒了。
+say	[Boshuu]\nI you want to, bring me an Arm Guard, a Slotted Guard, and 10,000 Zeny, and I'll make you a Slotted Arm Guard.\nHow 'bout it? Would you like to obtain a Slotted Arm Guard?	[保秀]\n你願意的話，帶手臂護腕、有洞的鐵盾\n和10,000 Zeny來，\n我就幫你做一個有洞的手臂護腕。\n怎麼樣？想要有洞的手臂護腕嗎？
+menu	No, I'd rather not.	不，還是算了。
+menu	Yes~!! Please make it for me!	要～！！請幫我做！
+say	[Boshuu]\nHmm, is that so?\nWhat a shame...\nWell, if you change your mind later, come back and see me.	[保秀]\n嗯，這樣啊？\n真可惜……\n好吧，如果之後改變主意，再回來找我。
+say	[Boshuu]\nHmm... It looks like you didn't bring me enough materials.	[保秀]\n嗯……看來你帶的材料不夠。
+say	[Boshuu]\nIn order to make a Slotted Arm Guard,\nI need 1 Slotted Guard\n1 Arm Guard, and\n10,000 Zeny.\nCome back when you're sure you have everything.	[保秀]\n要做有洞的手臂護腕，\n我需要有洞的鐵盾1個、\n手臂護腕1個，\n以及10,000 Zeny。\n確定全帶齊了再來吧。
+say	[Boshuu]\nOh, You've brought me the needed materials.\nBefore I begin, let me ask one final time...\nWill you give me the materials you've gathered,\nand in turn, receive a Slotted Arm Guard?	[保秀]\n喔，你帶來需要的材料了。\n開始之前，讓我最後再問一次……\n你要把收集來的材料交給我，\n換一個有洞的手臂護腕嗎？
+say	[Boshuu]\nHere, it's finally complete.\nI present to you a Slotted Arm Guard.\nIf you ever want to ask me to make you more items, feel free to come back anytime.	[保秀]\n來，終於完成了。\n送你一個有洞的手臂護腕。\n如果還想委託我做東西，隨時歡迎回來。
+say	[Basshu]\nI am one of the brothers of the three brothers in charge of crafting shields in the east named Murata Basshu	[霸秀]\n我是負責打造東方盾牌的三兄弟之一，\n名叫村田霸秀。
+say	[Basshu]\nPeople normally call us the Three Craftsmen, but the other two craftsmen are my brothers.	[霸秀]\n大家通常稱我們為三名匠，\n另外兩位名匠就是我的哥哥們。
+say	[Basshu]\nBut It looks like you're not my usual customer type, so I cannot make you any shields.\nSorry.	[霸秀]\n不過看來你不是我平常的客人，\n所以我沒辦法幫你做盾牌。\n抱歉。
+say	[Basshu]\nUnfortunately, many of my shields have minimum requirements, and I'm afraid you would not meet them.	[霸秀]\n可惜我的盾牌很多都有最低門檻，\n恐怕你還達不到。
+say	[Basshu]\nCome back when you're stronger.	[霸秀]\n等你變強了再來吧。
+say	[Basshu]\nI am one of the brothers of the three craftsmen in charge of crafting shields in the east named Murata Basshu	[霸秀]\n我是負責打造東方盾牌的三名匠兄弟之一，\n名叫村田霸秀。
+say	[Basshu]\nWe are called the Three Craftsmen, but the other two craftsmen are my brothers.\nI've learned my craft by sneaking looks over my brothers, so my skill is a little less than them, but many people praise me highly.	[霸秀]\n大家稱我們為三名匠，\n另外兩位名匠是我的哥哥們。\n我的手藝是偷看哥哥們學來的，\n所以比他們差了一點，\n但很多人都對我讚譽有加。
+say	[Basshu]\nAs of now, I've given up making shields and am currently running an antique shop for shields.\nI'm researching to see if shields can be enchanted with magic.	[霸秀]\n現在我已經不做盾牌了，\n目前經營一家盾牌古董店。\n我正在研究盾牌能不能附上魔法。
+say	[Basshu]\nDo you happen to know a shield called the Mirror shield from overseas?\nI'd love to see that item, but I can't get my hands on one.	[霸秀]\n你知道海外有一種叫做鏡盾的盾牌嗎？\n我很想看看那件東西，但一直弄不到手。
+say	[Basshu]\nIt'd help me greatly if I could see that shield up close.\nCan you help me?	[霸秀]\n如果能近距離看看那面盾牌，\n對我會有很大的幫助。\n你能幫我嗎？
+menu	Hmm...I don't feel like it.	嗯……我沒興趣。
+say	[Basshu]\nAh~ I guess it was an impossible request.\nI'm sorry.\nIf you ever find a Mirror shield and want to get rid of it, please come and see me.	[霸秀]\n啊～看來是強人所難了。\n抱歉。\n如果你找到鏡盾又想脫手，請來找我。
+say	[Basshu]\nOh, thank you.\nIf you could really find me a Mirror Shield, I might get some really good ideas.	[霸秀]\n喔，謝謝你。\n如果你真能幫我找到鏡盾，\n說不定我能想到很棒的點子。
+say	[Basshu]\nOh. You have it?\nLet me see...\nHmm ...	[霸秀]\n喔，你有啊？\n讓我看看……\n嗯……
+say	[Basshu]\nOh! That's it! This proves it's not impossible to make a shield resistant to magical attacks.\nWhew...	[霸秀]\n喔！就是這個！\n這證明了做出能抵抗魔法攻擊的盾牌並非不可能。\n呼……
+say	[Basshu]\nThis sure gets me excited.\nIf you have a normal Arm Guard, bring me your Arm Guard, and...	[霸秀]\n這真讓我興奮。\n如果你有普通的手臂護腕，\n就把手臂護腕帶來，再加上……
+say	[Basshu]\n1 Mirror Shield, and\n20,000 Zeny, and I'll improve your Arm Guard into an Improved Arm Guard.	[霸秀]\n鏡盾1面\n和20,000 Zeny，\n我就把你的手臂護腕\n強化成改良型手臂護腕。
+say	[Basshu]\nHow about it? Would you like that?	[霸秀]\n怎麼樣？你要嗎？
+menu	No, I wouldn't.	不，我不要。
+menu	Yes, I would.	好，我要。
+say	[Basshu]\nHmm, Very Well.\nI'm so grateful you showed me that rare shield from overseas.	[霸秀]\n嗯，好吧。\n你讓我看了那面稀有的海外盾牌，\n我非常感激。
+say	[Basshu]\nThanks for everything.	[霸秀]\n謝謝你做的一切。
+say	[Basshu]\nVery Well.\nI'm looking forward to this.	[霸秀]\n很好。\n我很期待。
+say	[Basshu]\nBring me 1 Arm Guard,\n1 Mirror Shield, and\n20,000 Zeny,\nand I'll make you an Improved Arm Guard.	[霸秀]\n帶來手臂護腕1個、\n鏡盾1面\n和20,000 Zeny，\n我就幫你做改良型手臂護腕。
+say	[Basshu]\nCome and see me when you have everything ready.	[霸秀]\n全部準備好了再來找我。
+say	[Basshu]\nHmm.. It looks like there aren't enough materials.\nFor an Improved Arm Guard, I require...\n1 Mirror Shield, 1 Arm Guard\nand 20,000 Zeny.\nCome again when you have these materials.	[霸秀]\n嗯……看來材料不夠。\n改良型手臂護腕需要……\n鏡盾1面、手臂護腕1個\n和20,000 Zeny。\n材料齊了再來吧。
+say	[Basshu]\nHmm.. You brought plenty of materials, but you're short on zeny.\nIn order to create an Improved Arm Guard, I require...\n1 Mirror Shield, 1 Arm Guard\nand 20,000 Zeny.\nCome again when you have these materials.	[霸秀]\n嗯……材料是帶夠了，但Zeny不夠。\n做改良型手臂護腕需要……\n鏡盾1面、手臂護腕1個\n和20,000 Zeny。\n材料齊了再來吧。
+say	[Basshu]\nThe proper ingredients\nhave been gathered.\nBefore I begin,\nI'll ask one last time.	[霸秀]\n需要的材料都到齊了。\n開始之前，\n我最後再問一次。
+say	[Basshu]\nIn trade of the magical defence of the Arm Guard increasing, the shield's ability to block physical attacks may inevitably decrease.	[霸秀]\n手臂護腕的魔法防禦提升了，\n相對地，盾牌阻擋物理攻擊的能力\n難免可能會下降。
+say	[Basshu]\nWill you give me the materials you've gathered\nand in trade, receive an Improved Arm Guard?	[霸秀]\n你要把收集來的材料交給我，\n換一個改良型手臂護腕嗎？
+say	[Basshu]\nVery Well.\nIf you ever make up your mind\ncome and find me again.	[霸秀]\n好吧。\n如果你改變主意了，\n再來找我。
+say	[Basshu]\nHmm~ Well then~\nShall we begin?\nBang Clang ~Bang Clang ~\nSweep Sweep~ Saw Saw~	[霸秀]\n嗯～那麼～\n我們開始吧？\n鏗鏘～鏗鏘～\n刷刷～鋸鋸～
+say	[Basshu]\nHere it is -- it's complete.\nI've made you an Improved Arm Guard.\nIf you ever want me to create more items, come and ask me anytime.	[霸秀]\n來，完成了。\n我幫你做好了改良型手臂護腕。\n如果還想要我做東西，隨時來找我。
+say	[Basshu]\nOh~ I see you've come back.\nAre you here because you need an Improved Arm Guard?	[霸秀]\n喔～你又回來啦。\n是因為需要改良型手臂護腕嗎？
+say	[Basshu]\nAha~ I see~.\nCome back and talk to me anytime.	[霸秀]\n啊哈～原來如此～\n隨時再來找我聊。
+say	[Basshu]\nHmm.. It looks like there aren't enough materials.\nIn order to make an Improved Arm Guard, I require...\n1 Mirror Shield, 1 Arm Guard,\nAnd 20,000 Zeny.\nCome again when you have these materials.	[霸秀]\n嗯……看來材料不夠。\n要做改良型手臂護腕，我需要……\n鏡盾1面、手臂護腕1個\n和20,000 Zeny。\n材料齊了再來吧。
+say	[Basshu]\nHmm.. You brought plenty of materials, but you're short on zeny.\nIn order to make an Improved Arm Guard, I require...\n1 Mirror Shield, 1 Arm Guard,\nand 20,000 Zeny.\nCome again when you have these materials.	[霸秀]\n嗯……材料是帶夠了，但Zeny不夠。\n要做改良型手臂護腕，我需要……\n鏡盾1面、手臂護腕1個\n和20,000 Zeny。\n材料齊了再來吧。
+say	[Basshu]\nLooks like you brought me the correct ingredients.\nBefore I begin,\nI'll ask one last time.	[霸秀]\n看來你帶來了正確的材料。\n開始之前，\n我最後再問一次。
+say	[Basshu]\nWill you give me the materials you've gathered to receive an Improved Arm Guard?	[霸秀]\n你要把收集來的材料交給我，\n換一個改良型手臂護腕嗎？
+say	[Basshu]\nVery Well.\nIf you make up your mind\ncome and find me again.	[霸秀]\n好吧。\n如果你決定了，\n再來找我。
+say	[Basshu]\nHere it is -- it's complete.\nI've made you an Improved Arm Guard	[霸秀]\n來，完成了。\n我幫你做好了改良型手臂護腕。
+say	[Basshu]\nIf you ever want me to create more items, come and ask me anytime.	[霸秀]\n如果還想要我做東西，隨時來找我。
+say	[Basshu]\nWhy~ That's~!\nIs what you have there that shield which is called a 'Mirror Shield' overseas?	[霸秀]\n哎呀～那是～！\n你拿的那個，就是海外稱為「鏡盾」的盾牌嗎？
+say	[Basshu]\nExcuse me, but may I take a look?	[霸秀]\n不好意思，可以讓我看看嗎？
+say	[Basshu]\nI knew it!! It is a Mirror Shield~!\nThere must be a way any shield can posess magical powers!!	[霸秀]\n果然沒錯！！是鏡盾～！\n一定有辦法讓任何盾牌都擁有魔力！！
+say	[Basshu]\nShields could be much more useful than now.\nWhy didn't I think of this before?	[霸秀]\n盾牌可以比現在有用得多。\n我之前怎麼沒想到呢？
+say	[Basshu]\nI have two brothers, and together we are the Three Craftsmen of the East.\nI learned my crafting skill by watching my older brothers.	[霸秀]\n我有兩個哥哥，\n我們三人合稱東方三名匠。\n我的手藝是看哥哥們做學來的。
+say	[Basshu]\nDue to that, my skill is not as good as theirs, but many people say I am skilled...	[霸秀]\n所以我的手藝不如他們，\n但很多人都說我很厲害……
+say	[Basshu]\nAs of now, I have also given up making shields and am currently running an antique shop for shields.	[霸秀]\n現在我也已經不做盾牌了，\n目前經營一家盾牌古董店。
+say	[Basshu]\nI'm researching to see if shields can be enchanted with magic.	[霸秀]\n我正在研究盾牌能不能附上魔法。
+say	[Basshu]\nTherefore, I wanted to get an idea of how magic works on shields by studying a shield from overseas called the Mirror Shield, but I couldn't get my hands on one.\nWhat stress that had caused me.	[霸秀]\n所以我想研究海外叫做鏡盾的盾牌，\n了解魔法如何作用在盾牌上，\n但一直弄不到手。\n真是讓我壓力好大。
+say	[Basshu]\nBut luckily, you, a traveller, happened to have a mirror shield, and now I feel my creative spirit burning lively inside.	[霸秀]\n幸好旅人你正好有一面鏡盾，\n現在我感覺創作精神在心中熊熊燃燒。
+say	[Basshu]\nIf you want, I will make you an Improved Arm Guard if you bring me 1 Arm Guard, 1 Mirror Shield, And 20,000 Zeny.\nWould you like to try using one?	[霸秀]\n你願意的話，帶來手臂護腕1個、\n鏡盾1面和20,000 Zeny，\n我就幫你做改良型手臂護腕。\n要試試看嗎？
+menu	No, I don't wanna!	不，我不要！
+menu	Yeah~!! Hurry and make it for me!	要～！！快幫我做！
+say	[Basshu]\nHmm, is that so.\nWhat a shame.\nCome and find me if you change your mind.	[霸秀]\n嗯，這樣啊。\n真可惜。\n如果改變主意，再來找我。
+say	[Basshu]\nHmm.. It looks like there aren't enough materials.\nIn order to create an Improved Arm Guard, I require...\n1 Mirror Shield, 1 Arm Guard\nAnd 20,000 Zeny\nCome again when you have these materials.	[霸秀]\n嗯……看來材料不夠。\n要做改良型手臂護腕，我需要……\n鏡盾1面、手臂護腕1個\n和20,000 Zeny。\n材料齊了再來吧。
+say	[Basshu]\nHmm.. You brought plenty of materials, but you're short on zeny.\nIn order to make an Improved Arm Guard, I require...\n1 Mirror Shield, 1 Arm Guard,\nAnd 20,000 Zeny.\nCome again when you have these materials.	[霸秀]\n嗯……材料是帶夠了，但Zeny不夠。\n要做改良型手臂護腕，我需要……\n鏡盾1面、手臂護腕1個\n和20,000 Zeny。\n材料齊了再來吧。
+say	[Basshu]\nWill you give me the materials you've gathered\nto receive an Improved Arm Guard?	[霸秀]\n你要把收集來的材料交給我，\n換一個改良型手臂護腕嗎？
+say	[Basshu]\nHere it is -- it's complete.\nI've made you an Improved Arm Guard\nIf you ever want me to create more items, come and ask me anytime.	[霸秀]\n來，完成了。\n我幫你做好了改良型手臂護腕。\n如果還想要我做東西，隨時來找我。
+say	[Toshu]\nHow are you~\nMy young friend~\nI am one of the three brothers of the eastern world who craft armor. The name is Murata Toshu.	[涂秀]\n你好啊～\n年輕的朋友～\n我是東方世界打造防具的三兄弟之一，\n名叫村田涂秀。
+say	[Toshu]\nI've learned how to slot things from a land overseas.\nI'm thinking about earning some money using this ability.	[涂秀]\n我從海外學會了打洞的技術。\n正在想用這本事賺點錢。
+say	[Toshu]\nBut you don't seem like the kind of customer which I can do business with...	[涂秀]\n不過你看起來不像是我能做生意的客人……
+say	[Toshu]\nHow are you, my young friend~\nI'm the middle brother of the three brothers in charge of crafting shields in the east.\nThey call me Murata Toshu.	[涂秀]\n你好啊，年輕的朋友～\n我是負責打造東方盾牌的三兄弟中的老二。\n大家叫我村田涂秀。
+say	[Toshu]\nI learned how to slot things from overseas, so I'm thinking about earning some money with that ability part time.	[涂秀]\n我從海外學會了打洞的技術，\n所以正在想用這本事兼差賺點錢。
+say	[Toshu]\nIf you want, I can create a Slotted Improved Arm Guard if you bring me\n1 Improved Arm Guard, 1 Slotted Buckler\nand 40,000 Zeny.	[涂秀]\n你願意的話，帶來\n改良型手臂護腕1個、圓盾[1]1個\n和40,000 Zeny，\n我就幫你做改良型手臂護腕[1]。
+say	[Toshu]\nBy the way, I'm sorry to say this, but there's a chance I might break your materials and fail slotting the Improved Arm Guard, so you might want to think about it.\nHow 'bout it? Do we have a deal?	[涂秀]\n順帶一提，雖然不好意思，\n但我有可能弄壞你的材料、\n讓改良型手臂護腕打洞失敗，\n你最好考慮清楚。\n怎麼樣？成交嗎？
+menu	No. I don't want to do this.	不，我不想做。
+menu	Yes! Let's do this!	好！就這麼辦！
+say	[Toshu]\nOk.\nOf course, the shields are important to you.\nIf you decide to go foward with this afterwards, come and find me.	[涂秀]\n好吧。\n當然，盾牌對你來說很重要。\n之後如果決定要做，再來找我。
+say	[Toshu]\nIt doesn't look like you brought me enough materials.\nThe required materials are 1 Slotted Buckler\n1 Improved Arm Guard, and\n40,000 Zeny.\nYou must bring me the right number of materials and Zeny.\nDon't forget that.	[涂秀]\n看來你帶的材料不夠。\n需要的材料是圓盾[1]1個、\n改良型手臂護腕1個，\n以及40,000 Zeny。\n材料和Zeny都得帶足才行，\n別忘了。
+say	[Toshu]\nIt looks like you brought the right amount of materials.\nHowever.. you didn't bring enough Zeny.\nThe required materials are 1 Slotted Buckler\n1 Improved Arm Guard, and 40,000 Zeny.\nYou must bring me the right number of materials and Zeny.\nDon't forget that.	[涂秀]\n看來材料數量帶對了。\n不過……Zeny不夠。\n需要的材料是圓盾[1]1個、\n改良型手臂護腕1個和40,000 Zeny。\n材料和Zeny都得帶足才行，\n別忘了。
+say	[Toshu]\nHmm. materials and zeny checked!\nTime to begin my part.\nJust to warn you..	[涂秀]\n嗯，材料和Zeny都確認了！\n輪到我上場了。\n先警告你……
+say	[Toshu]\nWhile I am in production, I may fail to create your gear, so you may want to think it over.	[涂秀]\n製作過程中，我有可能做失敗，\n你最好再考慮一下。
+say	[Toshu]\nDo you want me to produce your gear, even if there's a chance I may fail?	[涂秀]\n就算有可能失敗，\n你還是要我幫你製作嗎？
+menu	I think I better back off. Sob..	我看還是算了。嗚嗚……
+menu	Yes! Let's try anyway!	好！還是試試看吧！
+say	[Toshu]\nOk.\nWell, come back later when you've got the guts to try.\nErherherherher~	[涂秀]\n好吧。\n等你有膽量試的時候再來吧。\n嘿嘿嘿嘿嘿～
+say	[Toshu]\nOK! I have your order!\nJust wait 3 seconds!!\nClink Clank~!Clink Clank~!!\nSweep Sweep~ Saw Saw~	[涂秀]\n好！收到你的訂單了！\n等我3秒就好！！\n鏗鏘～！鏗鏘～！！\n刷刷～鋸鋸～
+say	[Toshu]\nAaah!!!\nAh.. this\nis bad news.\nSlotting the shield has failed\nas I feared.\nI'm very sorry about this.\nEat this and cheer up.	[涂秀]\n啊啊啊！！！\n啊……這下糟了。\n果然跟我擔心的一樣，盾牌打洞失敗了。\n真的很抱歉。\n吃了這個打起精神吧。
+say	[Toshu]\nHmm~~ Looks like everything went all right.\nHere is your completed Slotted\nImproved Arm Guard.\nI was nervous that it might fail, but hey, there's a reason why I'm called a Craftsman, right?\nIf you need me again, come and seek me.	[涂秀]\n嗯～～看來一切順利。\n這是做好的改良型手臂護腕[1]。\n我還擔心會失敗呢，\n不過嘿，我被稱為名匠可不是沒道理的，對吧？\n需要我的話，再來找我。
+say	[Kaibara]\nI am a Craftsman called Kaibara\nI create weapons for Ninjas.\nHowever, It doesn't look like you are a ninja.	[貝原]\n我是名叫貝原的工匠，\n專門為忍者打造武器。\n不過，你看起來不是忍者。
+say	[Kaibara]\nEven if I created a sword for you, I doubt you would be able to appreciate it. What a shame...	[貝原]\n就算我幫你打造了刀，\n我想你也不懂得欣賞。真可惜……
+say	[Kaibara]\nI am the last Craftsman who knows how to make a sword out of a Black Dragon's scales. They call me Kaibara.\nYou look like a Ninja.\nIf you're interested, take a look at my goods while you decide what you want.	[貝原]\n我是最後一位懂得用黑龍鱗片打造刀劍的工匠。\n大家叫我貝原。\n你看起來是個忍者。\n有興趣的話，邊想要什麼邊看看我的貨吧。
+menu	Gokurin	黑龍短劍
+menu	Jitte	破刃劍
+menu	Ashura[3]	匕首[3]
+menu	Murasame	利劍
+menu	Hakujin	白骨劍
+say	[Kaibara]\nHmm~ I see you've picked the Gokurin.\nGokurin is made with various materials, one of them being Dragon's Scale.	[貝原]\n嗯～你挑了黑龍短劍。\n黑龍短劍是用各種材料打造的，\n其中之一就是龍鱗。
+say	[Kaibara]\nThe required material for this sword is 400 Dragon Scales,\n5 Oridecons, and 30 Dragon Skins.\nand 200,000 Zeny.\nDo you want me to create this item for you?	[貝原]\n這把刀需要的材料是龍鱗400個、\n神之金屬5個、龍皮30個，\n以及200,000 Zeny。\n要我幫你打造嗎？
+menu	No thanks. It's too expensive.	不用了，太貴了。
+menu	Yes! I want one!	好！我要一把！
+say	[Kaibara]\nHrm. I understand. These are materials that are difficult to attain...\nIf you ever happen to gather all these materials one day, feel free to come back.	[貝原]\n嗯，我明白。這些材料很難取得……\n如果哪天你湊齊了所有材料，隨時歡迎回來。
+say	[Kaibara]\nIt looks like there are not enough ingredients for me to make you a Gokurin.	[貝原]\n看來材料不夠，我沒辦法幫你打造黑龍短劍。
+say	[Kaibara]\nIn order to make the Gokurin,\nI require ^ff0000 400 Dragon's Scale,^000000\n^ff00005 Oridecons^000000, ^ff000030 Dragon Skins^000000\nand ^ff0000200000 Zeny^000000.\nMake sure you have those items when you return to me.	[貝原]\n要打造黑龍短劍，\n我需要^ff0000龍鱗400個、^000000\n^ff0000神之金屬5個^000000、^ff0000龍皮30個^000000\n以及^ff0000200000 Zeny^000000。\n回來找我時請確認這些東西都帶齊了。
+say	[Kaibara]\nHmm, it looks like you have enough materials, but you're short on Zeny.	[貝原]\n嗯，看來材料夠了，但Zeny不夠。
+say	[Kaibara]\nIn order to make the Gokurin,\nI require ^ff0000 400 Dragon Scales,^000000\n^ff00005 Oridecons^000000, ^ff000030 Dragon Skins^000000\nand ^ff0000200,000 Zeny^000000.\nMake sure you have those items when you return to me.	[貝原]\n要打造黑龍短劍，\n我需要^ff0000龍鱗400個、^000000\n^ff0000神之金屬5個^000000、^ff0000龍皮30個^000000\n以及^ff0000200,000 Zeny^000000。\n回來找我時請確認這些東西都帶齊了。
+say	[Kaibara]\nHmm, looks good.\nI've checked your ingredients and fees.\nHere is your completed Gokurin.	[貝原]\n嗯，看起來沒問題。\n材料和費用我都確認過了。\n這是做好的黑龍短劍。
+say	[Kaibara]\nHmm~ You've picked the ^ff0000Jitte^000000.\nThis sword has a legend that the more enemies you slay with it, the stronger it gets.	[貝原]\n嗯～你挑了^ff0000破刃劍^000000。\n傳說這把刀斬殺的敵人越多，就會變得越強。
+say	[Kaibara]\nThe required materials are 30 Steel, one Old Hilt\nand 20,000 Zeny.\nDo you want me to create this item for you?	[貝原]\n需要的材料是鋼鐵30個、老舊劍柄1個\n以及20,000 Zeny。\n要我幫你打造嗎？
+say	[Kaibara]\nIt looks like you need more materials before I can make you a Jitte.	[貝原]\n看來還需要更多材料，我才能幫你打造破刃劍。
+say	[Kaibara]\nIn order to create a Jitte, I require\n^ff000030 Steel^000000, \n^f00001 Old Hilt^000000,\nand ^ff000020,000 Zeny^000000.\nRemember these needed materials, and come back after you're positive you have them all.	[貝原]\n要打造破刃劍，我需要\n^ff0000鋼鐵30個^000000、\n^f00001老舊劍柄1個^000000，\n以及^ff000020,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Kaibara]\nHmm.. You brought plenty of materials, but you're short on zeny.	[貝原]\n嗯……材料是帶夠了，但Zeny不夠。
+say	[Kaibara]\nIn order to create the Jitte, I require\n^ff000030 Steel,^000000\n^f00001 Old Hilt^000000,\nand ^ff000020,000 Zeny^000000.\nRemember these needed materials, and come back after you're positive you have them all.	[貝原]\n要打造破刃劍，我需要\n^ff0000鋼鐵30個、^000000\n^f00001老舊劍柄1個^000000，\n以及^ff000020,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Kaibara]\nHmm, very well.\nI've checked your ingredients and fees.\nHere is your completed Jitte.	[貝原]\n嗯，很好。\n材料和費用我都確認過了。\n這是做好的破刃劍。
+say	[Kaibara]\nHmm~ You've chose the ^ff0000Ashura[3]^000000.\nIn order to create an Ashura[3], I require \n25 Steel, 5 Worn-out Magic Scrolls\nAnd 32,000 Zeny.\nDo you want me to create this item for you?	[貝原]\n嗯～你選了^ff0000匕首[3]^000000。\n要打造匕首[3]，我需要\n鋼鐵25個、老舊魔法圖5個\n以及32,000 Zeny。\n要我幫你打造嗎？
+say	[Kaibara]\nIt looks like you don't have all the materials I need to create an Ashura[3] for you.	[貝原]\n看來你沒帶齊打造匕首[3]需要的所有材料。
+say	[Kaibara]\nI require ^ff000025 Steel,^000000\n^ff0000Five Worn-out Magic Scrolls,^000000\nand ^ff0000 32,000 Zeny^000000 in order to create an Ashura[3].\nRemember these needed materials, and come back after you're positive you have them all.	[貝原]\n要打造匕首[3]，我需要^ff0000鋼鐵25個、^000000\n^ff0000老舊魔法圖5個、^000000\n以及^ff000032,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Kaibara]\nIn order to create an Ashura[3], I require the following materials - \n^ff000025 Steel,^000000\n^ff00005 Worn-out Magic Scrolls^000000,\nand ^ff0000 32,000 Zeny^000000\nRemember these needed materials, and come back after you're positive you have them all.	[貝原]\n要打造匕首[3]，我需要以下材料：\n^ff0000鋼鐵25個、^000000\n^ff0000老舊魔法圖5個^000000，\n以及^ff000032,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Kaibara]\nHmm, very well.\nI've checked your ingredients and fees.\nHere is your completed Ashura[3].	[貝原]\n嗯，很好。\n材料和費用我都確認過了。\n這是做好的匕首[3]。
+say	[Kaibara]\nHmm~ You've chose the ^ff0000Murasame^000000.\nTo create the Murasame, I require\n30 Steel, 10 Aquamarines\nAnd 48,000 Zeny.\nDo you want me to create this item for you?	[貝原]\n嗯～你選了^ff0000利劍^000000。\n要打造利劍，我需要\n鋼鐵30個、天藍寶石10個\n以及48,000 Zeny。\n要我幫你打造嗎？
+say	[Kaibara]\nIt looks like your short on materials for me to create you a Murasame.	[貝原]\n看來材料不夠，我沒辦法幫你打造利劍。
+say	[Kaibara]\nI require ^ff000030 Steel^000000, \n^ff000010 Aquamarines^000000,\nand ^ff000048,000 Zeny^000000\nin order to create a Murasame.\nRemember these needed materials, and come back after you're positive you have them all.	[貝原]\n要打造利劍，我需要\n^ff0000鋼鐵30個^000000、\n^ff0000天藍寶石10個^000000，\n以及^ff000048,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Kaibara]\nIn order to create a Murasame, I require..\n^ff000030 Steel^000000, \n^ff000010 Aquamarines^000000,\nand ^ff000048,000 Zeny^000000.\nRemember these needed materials, and come back after you're positive you have them all.	[貝原]\n要打造利劍，我需要……\n^ff0000鋼鐵30個^000000、\n^ff0000天藍寶石10個^000000，\n以及^ff000048,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Kaibara]\nHmm, very well.\nI've checked your ingredients and fees.\nHere is your completed Murasame.	[貝原]\n嗯，很好。\n材料和費用我都確認過了。\n這是做好的利劍。
+say	[Kaibara]\nHmm~ You've chose the ^ff0000Hakujin^000000.\nIn order to create a Hakujin, I require...\n500 Skel-Bones, 5 Pearls\n10 Level 3 Heal Scrolls\nand 120,000 Zeny.\nDo you want me to create this item for you?	[貝原]\n嗯～你選了^ff0000白骨劍^000000。\n要打造白骨劍，我需要……\n死人遺骨500個、珍珠5個、\n治癒術等級3卷軸10張，\n以及120,000 Zeny。\n要我幫你打造嗎？
+say	[Kaibara]\nIt looks like you're short on raw materials for me to be able to make you a Hakujin.	[貝原]\n看來原料不夠，我沒辦法幫你打造白骨劍。
+say	[Kaibara]\nIn order to create a Hakujin, I require...\n500 Skel-Bones, 5 Pearls\n10 Level 3 Heal Scrolls\nand 120,000 Zeny.\nRemember these needed materials, and come back after you're positive you have them all.	[貝原]\n要打造白骨劍，我需要……\n死人遺骨500個、珍珠5個、\n治癒術等級3卷軸10張，\n以及120,000 Zeny。\n記好需要的材料，確定都帶齊了再回來。
+say	[Kaibara]\nHmm, very well.\nI've double checked the materials and Zeny you've brought.\nHere is your completed Hakujin.	[貝原]\n嗯，很好。\n你帶來的材料和Zeny我都再三確認過了。\n這是做好的白骨劍。
+say	[Kaibara]\nHmm, Very well.\nCome and look for me again.	[貝原]\n嗯，好吧。\n再來找我吧。
+say	[Tetsu]	[泰]
+say	I'm The Craftman of Fuuma Ninjas called Tetsu.	我是風魔忍者的工匠，名叫泰。
+say	[Tetsu]\nMy living is getting tough because of my gambling, so I've started to make weapons part time.	[泰]\n因為好賭，我的日子越來越難過，\n所以開始兼差打造武器。
+say	[Tetsu]\nHowever, it looks like you're not a ninja.\nThere's no point of me explaining any further then.	[泰]\n不過，你看起來不是忍者。\n那我也就沒必要再多解釋了。
+say	[Tetsu]\nPerhaps when I have some money to spare, we could play a game of Mah-jong together.	[泰]\n等我手頭寬裕一點，\n或許我們可以一起打一圈麻將。
+say	I am the Craftman of the Fuuma Ninja. I am called Tetsu.	我是風魔忍者的工匠，大家叫我泰。
+say	[Tetsu]\nThings have become tough for me due to my habit of gambling... So, here I am making weapons again, at long last.	[泰]\n因為我好賭的毛病，日子變得很難過……\n所以，我終於又開始打造武器了。
+say	[Tetsu]\nI may not look it, but if it's about any items related to Fuuma, there's none who come close to my craftsmenship.\nWell, look around, look around.	[泰]\n別看我這樣，說到跟風魔有關的道具，\n沒有人的手藝比得上我。\n來，隨便看看，隨便看看。
+menu	Fuuma Shuriken Beneki	風魔翼飛鏢
+menu	Fuuma Shuriken Daisharin	風魔輪飛鏢
+menu	Fuuma Shuriken Daisharin[4]	風魔輪飛鏢[4]
+menu	Fuuma Shuriken Rekka	風魔熱火飛鏢
+say	[Tetsu]\nHmm~ You've chose the ^ff0000Fuuma Beneki^000000.\nIn order to make the Fuuma Beneki, I need\n50 Steel, 20 Harpy Feather\n5 Oridecon, and 90,000 Zeny.\nDo you want me to create this item for you?	[泰]\n嗯～你選了^ff0000風魔翼飛鏢^000000。\n要做風魔翼飛鏢，我需要\n鋼鐵50個、哈比的羽毛20個、\n神之金屬5個，以及90,000 Zeny。\n要我幫你打造嗎？
+menu	Well .. erm .. it's kind of pricey.	這個嘛……呃……有點貴。
+menu	Yes! Make it for me!	好！幫我做！
+say	[Tetsu]\nIt looks like you haven't brought me enough materials to make you a Fuuma Shuriken Beneki.	[泰]\n看來你帶的材料不夠，\n我沒辦法幫你做風魔翼飛鏢。
+say	[Tetsu]\nIn order to create a Fuuma shuriken Beneki, I require...\n^ff000050 Steel,^000000\n^ff000020 Harpy Feathers^000000,\n^ff00005 Oridecons^000000,\nand ^ff000090,000 Zeny^000000.\nRemember these needed materials, and come back after you're positive you have them all.	[泰]\n要做風魔翼飛鏢，我需要……\n^ff0000鋼鐵50個、^000000\n^ff0000哈比的羽毛20個^000000、\n^ff0000神之金屬5個^000000，\n以及^ff000090,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Tetsu]\nHmm.. You brought plenty of materials, but you're short on zeny.	[泰]\n嗯……材料是帶夠了，但Zeny不夠。
+say	[Tetsu]\nIn order to create a Fuuma Shuriken Beneki, I require...\n^ff000050 Steel,^000000\n^ff000020 Harpy Feathers^000000,\n^ff00005 Oridecons^000000,\nand ^ff000090,000 Zeny^000000.\nRemember these needed materials, and come back after you're positive you have them all.	[泰]\n要做風魔翼飛鏢，我需要……\n^ff0000鋼鐵50個、^000000\n^ff0000哈比的羽毛20個^000000、\n^ff0000神之金屬5個^000000，\n以及^ff000090,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Tetsu]\nHmm, very well.\nLooks like you've brought me the correct amount of materials and Zeny\nHere is your completed Fuuma Shuriken Beneki	[泰]\n嗯，很好。\n看來你帶來的材料和Zeny數量都對。\n這是做好的風魔翼飛鏢。
+say	[Tetsu]\nHmm~ I see you've chose the ^ff0000Fuuma Shuriken Daisharin^000000.\nFuuma Shuriken Daisharin In order to create Fuuma Shuriken Daisharin, I require...\n30 Steel, 100 Tassels\n2 Oridecons, and 40,000 Zeny.\nDo you want me to create this item for you?	[泰]\n嗯～看來你選了^ff0000風魔輪飛鏢^000000。\n要做風魔輪飛鏢，我需要……\n鋼鐵30個、紅色流蘇100個、\n神之金屬2個，以及40,000 Zeny。\n要我幫你打造嗎？
+say	[Tetsu]\nIt looks like you haven't brought me enough materials to make you a Fuuma Shuriken Daisharin.	[泰]\n看來你帶的材料不夠，\n我沒辦法幫你做風魔輪飛鏢。
+say	[Tetsu]\nFuuma Shuriken Daisharin, I require...\n^ff000030 Steel^000000, \n^ff0000100 Tassels^000000,\n^ff00002 Oridecons^000000,\nand ^ff000040,000 Zeny^000000.\nRemember these needed materials, and come back after you're positive you have them all.	[泰]\n風魔輪飛鏢需要……\n^ff0000鋼鐵30個^000000、\n^ff0000紅色流蘇100個^000000、\n^ff0000神之金屬2個^000000，\n以及^ff000040,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Tetsu]\nHmm, very well.\nLooks like you've brought me the correct amount of materials and Zeny\nHere is your completed Fuuma Shuriken Daisharin	[泰]\n嗯，很好。\n看來你帶來的材料和Zeny數量都對。\n這是做好的風魔輪飛鏢。
+say	[Tetsu]\nHmm~ I see you've chose the ^ff0000Fuuma Shuriken Daisharin[4]^000000.\nIn order to create Fuuma Shuriken Daisharin[4], I require...\n20 Cracked Diamonds, 1 Fuuma Shuriken Daisharin\n3 Oridecons, and 40,000 Zeny.\nDo you want me to create this item for you?	[泰]\n嗯～看來你選了^ff0000風魔輪飛鏢[4]^000000。\n要做風魔輪飛鏢[4]，我需要……\n受損的鑽石20個、風魔輪飛鏢1個、\n神之金屬3個，以及40,000 Zeny。\n要我幫你打造嗎？
+say	[Tetsu]\nAnd in case you don't know...\nIn the process of slotting a weapon, your weapon will lose any refine points and slotted cards, if any.\nThink this over with caution, and then decide if you really want to do this or not.	[泰]\n還有，以防你不知道……\n武器打洞的過程中，\n武器上的精煉值和插好的卡片都會消失。\n請謹慎考慮，再決定是否真的要做。
+menu	No thanks.. It's a little pricey..	不用了……有點貴……
+say	[Tetsu]\nIt looks like you haven't brought me enough materials to make you a Fuuma Shuriken Daisharin[4].	[泰]\n看來你帶的材料不夠，\n我沒辦法幫你做風魔輪飛鏢[4]。
+say	[Tetsu]\nIn order to create a Fuuma Shuriken Daisharin[4], I require...\n^ff000020 Cracked Diamonds^000000,\n^ff00003 Oridecons^000000,\n1 Fuuma Shuriken Daisharin, and\n^ff000040,000 Zeny^000000.\nRemember these needed materials, and come back after you're positive you have them all.	[泰]\n要做風魔輪飛鏢[4]，我需要……\n^ff0000受損的鑽石20個^000000、\n^ff0000神之金屬3個^000000、\n風魔輪飛鏢1個，以及\n^ff000040,000 Zeny^000000。\n記好需要的材料，確定都帶齊了再回來。
+say	[Tetsu]\nHmm, very well.\nLooks like you've brought me the correct amount of materials and Zeny\nHere is your completed Fuuma Shuriken Daisharin[4].	[泰]\n嗯，很好。\n看來你帶來的材料和Zeny數量都對。\n這是做好的風魔輪飛鏢[4]。
+say	[Tetsu]\nHmm~ I see you've chose the ^ff0000Fuuma Shuriken Rekka^000000.\nIn order to create a Fuuma Shuriken Rekka, I require\n50 Steel, 100 Live Coal\n100 Burning Hearts, 50 Burning Stones\nand 78,000 Zeny.\nDo you want me to create this item for you?	[泰]\n嗯～看來你選了^ff0000風魔熱火飛鏢^000000。\n要做風魔熱火飛鏢，我需要\n鋼鐵50個、火種100個、\n燃燒的心臟100個、熱火石50個，\n以及78,000 Zeny。\n要我幫你打造嗎？
+menu	Well .. erm .. it's kind of pricey	這個嘛……呃……有點貴
+say	[Tetsu]\nIt looks like you haven't brought me enough materials to make you a Fuuma Shuriken Rekka.	[泰]\n看來你帶的材料不夠，\n我沒辦法幫你做風魔熱火飛鏢。
+say	[Tetsu]\nIn order to create a Fuuma Shuriken Rekka, I require...\n^ff000050 Steel^000000,^ff000050 Burning Stones^000000,\n^ff0000100 Burning Hearts^000000,^ff0000100 Live Coal^000000,\nand ^ff000078,000 Zeny^000000\nRemember these needed materials, and come back after you're positive you have them all.	[泰]\n要做風魔熱火飛鏢，我需要……\n^ff0000鋼鐵50個^000000、^ff0000熱火石50個^000000、\n^ff0000燃燒的心臟100個^000000、^ff0000火種100個^000000，\n以及^ff000078,000 Zeny^000000\n記好需要的材料，確定都帶齊了再回來。
+say	[Tetsu]\nHmm, very well.\nLooks like you've brought me the correct amount of materials and Zeny\nHere is your completed Fuuma Shuriken Rekka.	[泰]\n嗯，很好。\n看來你帶來的材料和Zeny數量都對。\n這是做好的風魔熱火飛鏢。
+say	[Tetsu]\nHmm. The cost to create this item is kind of expensive...\nAll right. If you do gather all the required materials one day, come back and see me.	[泰]\n嗯，這件道具的製作費用是有點貴……\n好吧。如果哪天你湊齊了所有材料，再來找我。
+say	[Tetsu]\nWhat a shame.\nI wanted to show you the weapons I put my heart and soul into making them.\nIf you ever have second thoughts, it's never too late to come back and ask.	[泰]\n真可惜。\n我本來想讓你看看我傾注心血打造的武器。\n如果你改變主意，隨時回來問都不嫌晚。

@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_malaya.txt
+say	Cannot proceed with the quest. You are carrying too many items. -	無法進行任務。身上攜帶的物品太多了。 -
+say	[Rodel the Guard]\nTraveling at such confusing times?\nVillagers have been feeling more threatened by evil spirits recently.\nVillagers are scared and trembling with fear.	[警備隊員 羅德]\n在這麼混亂的時期來旅行？\n最近村民們越來越覺得受到惡靈的威脅，\n大家都怕得渾身發抖。
+say	[Rodel the Guard]\nSo... the citizens of Port Malaya will feel uncomfortable around you even though there are no hard feelings toward you.\nInns and stops may be closed to outsiders.	[警備隊員 羅德]\n所以……就算對你沒有惡意，馬來港的居民跟你相處也會覺得不自在。\n旅館和商店可能也不會招待外地人。
+say	[Rodel the Guard]\nThere is no definite solution to this, but you might want to meet Phong in Mumbaki first.\nIf the village leader gives his confirmation, other people might be less worried.	[警備隊員 羅德]\n這件事沒有確切的解決辦法，不過你可以先去見見首領 夢巴奇 峰。\n只要村子的首領認可你，其他人應該就不會那麼擔心了。
+say	[Rodel the Guard]\nI will mark on the map the location of Phong in Mumbaki.\nI welcome your visit though the times are harsh.	[警備隊員 羅德]\n我在地圖上幫你標出首領 夢巴奇 峰的位置。\n雖然時局艱難，還是歡迎你來。
+say	[Rodel the Guard]\nMeet with Phong in Mumbaki first.\nIf you are proven to have a pure soul, other villagers will not avoid you.\nIf you are not sure of the location, I will mark it on your map.	[警備隊員 羅德]\n先去見首領 夢巴奇 峰吧。\n只要證明你擁有純淨的靈魂，其他村民就不會躲著你了。\n不確定位置的話，我幫你標在地圖上。
+say	[Rodel the Guard]\nHow is the life here?\nPeople aren't so bad are they?\nIf you were a little more skillful, there might be a job for you. Right now, you are little bit below the standard.	[警備隊員 羅德]\n在這裡過得怎麼樣？\n大家人都不壞吧？\n要是你再厲害一點，就有工作可以交給你了。現在的你還差那麼一點。
+say	[Rodel the Guard]\nIf you become stronger,\nI was thinking of giving you the extermination mission that's being carried out in the city. What a shame. 	[警備隊員 羅德]\n本來想說等你變強了，\n就把城裡正在進行的討伐任務交給你。真可惜。
+say	[Rodel the Guard]\nWhew, thanks to you, I have one less thing to worry about.\nI will lose less of my things.\nJob well done.	[警備隊員 羅德]\n呼，多虧有你，我少了一件煩惱。\n我的東西也比較不會再被偷了。\n做得好。
+say	[Rodel the Guard]\nYou can come back if you want.\nYou understand what I mean right?	[警備隊員 羅德]\n想再來的話隨時都可以回來。\n你懂我的意思吧？
+say	[Rodel the Guard]\nOh, about Jejeling that you hunted down before.\nPeople traveling in and out of Baryo are happy about it.\nIf it's not much too much trouble, I'd like to ask for your help one more time.	[警備隊員 羅德]\n喔，對了，關於你之前討伐的食人波利。\n進出巴勒攸的人們都很高興。\n如果不會太麻煩的話，想再請你幫一次忙。
+say	[Rodel the Guard]\nYou don't have to do it now, just whenever you are comfortable.\nCome and find me when you decide.	[警備隊員 羅德]\n不用現在馬上做，等你方便的時候再說。\n決定好了就來找我。
+say	[Rodel the Guard]	[警備隊員 羅德]
+say	Recently, there have been a few that gained recognition for their bravery among the villagers.{*}, {*}, {*}... Isn't that amazing?	最近有幾個人因為勇敢而在村民之間出了名。{*}、{*}、{*}……很厲害吧？
+say	Yesterday, I saw someone who was carried off to the hospital after rolling down the stairs at the park. That person went by the name of {*}. I wonder if that person is alright.	昨天我看到有人在公園從樓梯上滾下去，被抬去醫院了。那個人好像叫做{*}。不知道他現在還好嗎。
+say	The one who contributed the most in the Jejeling hunt was {*}.	在食人波利討伐中貢獻最大的是{*}。
+say	If you are bored, how about you stand guard for me? This is a heck of a job. You have to keep standing like a statue even till the sun rises up above your head.	無聊的話，要不要幫我站崗啊？這工作可真累人。就算太陽升到頭頂上，也得像雕像一樣一直站著。
+say	Have you been alone with a woman inside a Jeepney? Wow that was awkward...  I'm never going to get married at this rate...	你有沒有跟女生單獨待在吉普尼車裡過？哇，那還真尷尬……照這樣下去我一輩子都結不了婚了……
+say	Recently among visitors, one became a close friend to me. Do you know {*}? Oh, of course you are a good friend as well.	最近來訪的人當中，有一個跟我變成了好朋友。你認識{*}嗎？啊，當然你也是我的好朋友啦。
+say	Oh yes, there is a job for you if you are not too busy. Are you interested?	喔對了，如果你不太忙的話，有件工作可以給你。有興趣嗎？
+say	[Rodel the Guard]\nWe are going to organize an extensive Jejeling hunt this time.\nPeddlers going in and out of Baryo are always complaining about Jejelings.	[警備隊員 羅德]\n這次我們要大規模討伐食人波利。\n進出巴勒攸的小販總是在抱怨食人波利。
+menu	Join the Jejeling hunt.	參加食人波利討伐。
+say	[Rodel the Guard]\nIs that so? I'm sorry to hear that.\nThings would be so much simpler if we had a person like you around.	[警備隊員 羅德]\n這樣啊？真遺憾。\n要是有你這樣的人在，事情就簡單多了。
+say	[Rodel the Guard]\nYou just have to hunt 20 jejelings each.\nIt would be a simple task for you.	[警備隊員 羅德]\n每個人只要討伐20隻食人波利就行了。\n對你來說應該很簡單吧。
+say	[Rodel the Guard]\nYou have to get rid of 20 Jejelings.\n20 should be enough to give those Jejelings a good scare.	[警備隊員 羅德]\n你要消滅20隻食人波利。\n20隻應該足夠讓那些食人波利嚇一大跳了。
+say	[Rodel the Guard]\nOh, the hunt is over, but you haven't killed all the Jejelings.\nCome again if you want another try.	[警備隊員 羅德]\n喔，討伐已經結束了，但你還沒把食人波利全部解決。\n想再挑戰的話再來吧。
+say	[Rodel the Guard]\nOh, I have confirmed you got rid of 20 Jejelings.\nHere, this is a reward for people who participated in the Jejeling hunt.	[警備隊員 羅德]\n喔，確認你已經消滅了20隻食人波利。\n來，這是給參加食人波利討伐的人的獎勵。
+say	[Rodel the Guard]\nI think there will be more Jejeling hunts in the future. Please join us again next time.	[警備隊員 羅德]\n以後應該還會再舉辦食人波利討伐。下次也請再來參加。
+say	[Rodel the Guard]\nPlease understand even if people look at you warily.\nThe ghost have been haunting the people around here.	[警備隊員 羅德]\n就算大家用警戒的眼神看你，也請你諒解。\n這附近的人一直被亡靈糾纏。
+say	- Cannot proceed with the quest. You are carrying too many items. -	- 無法進行任務。身上攜帶的物品太多了。 -
+say	[Phong in Mumbaki]\nLooks like this soul came across a big body of water.\nYoung friend.\nThe reason you found me... yes... I see.	[首領 夢巴奇 峰]\n看來這個靈魂是渡過了一大片水而來的。\n年輕的朋友。\n你來找我的理由……是的……我明白了。
+say	[Phong in Mumbaki]\nYou don't have to say it in words.\nThe people are overly cautious of you.\nRodel was probably concerned about it, so he sent you here.	[首領 夢巴奇 峰]\n你不用說出口。\n村民們對你太過戒備了。\n羅德大概是擔心這件事，才叫你來這裡的吧。
+say	[Phong in Mumbaki]\nNo?\nWell then maybe there was some kind of a Spiritual bond between us.	[首領 夢巴奇 峰]\n不是嗎？\n那麼也許是我們之間有某種靈性的緣分吧。
+say	[Phong in Mumbaki]\nNonetheless, good to meet you, young friend.\nDon't blame the villagers too much for their attitudes toward you.	[首領 夢巴奇 峰]\n總之，很高興見到你，年輕的朋友。\n村民們對你的態度，請不要太責怪他們。
+say	[Phong in Mumbaki]\nWe are always surrounded by spirits.\nWe live with them, praying for peace.\nBut recently, there has been a problem.	[首領 夢巴奇 峰]\n我們總是被靈魂圍繞著。\n我們和它們一起生活，祈求和平。\n但是最近出了問題。
+say	[Phong in Mumbaki]\nFor some unknown reason,\nSpirits have been running amok, and evil sprits have been haunting the villagers.	[首領 夢巴奇 峰]\n不知道什麼原因，\n靈魂開始失控作亂，惡靈也開始糾纏村民。
+say	[Phong in Mumbaki]\nThis is the shadow that is cast on this beautiful town.\nThey are cautious because they don't know when the dark shadow will fall on them.\nThey visit without warning.	[首領 夢巴奇 峰]\n這就是籠罩在這座美麗城鎮上的陰影。\n大家不知道黑暗的陰影什麼時候會降臨到自己身上，所以才這麼戒備。\n它們總是毫無預警地出現。
+say	^4d4dffPhong in Mumbaki turns his head and dark shadows appear.\nPeople are in panic, everyone trembling with fear.^000000	^4d4dff首領 夢巴奇 峰一轉頭，黑色的影子就出現了。\n人們陷入恐慌，每個人都怕得發抖。^000000
+menu	Step toward the shadow.	走向影子。
+menu	Draw weapon.	拔出武器。
+say	[Phong in Mumbaki]\nThey have followed the trace of the outsider. \nDon't get to close too them.\nYour soul can get absorbed.	[首領 夢巴奇 峰]\n它們是追著外地人的氣息來的。\n不要太靠近它們。\n你的靈魂可能會被吸走。
+say	[Phong in Mumbaki]\nHmm? They are responding.\nI don't understand? They look scared as if facing a powerful soul.\nThis feeling... it can't be...	[首領 夢巴奇 峰]\n嗯？它們有反應了。\n怎麼回事？它們看起來很害怕，好像面對著強大的靈魂一樣。\n這種感覺……不可能……
+say	^4d4dffLike words of Phong in Mumbaki, spirits are responding to something, hesitating.\nObserving their reaction, you get closer. The spirits are flustered.^000000	^4d4dff正如首領 夢巴奇 峰所說，靈魂們對某種東西起了反應，猶豫不前。\n你一邊觀察它們的反應一邊靠近，靈魂們慌了起來。^000000
+say	[Phong in Mumbaki]\nAmazing. Holder of a soul so strong and pure...!\nThe dark spirits have disappeared because of your presence.	[首領 夢巴奇 峰]\n太驚人了。竟然擁有如此強大又純淨的靈魂……！\n黑暗的靈魂因為你的存在而消失了。
+say	[Phong in Mumbaki]\nI think other villagers would treat you differently now...\nHaven't we all witnessed this miracle?	[首領 夢巴奇 峰]\n我想其他村民現在對你的態度會不一樣了……\n我們不是都親眼見證了這個奇蹟嗎？
+say	[Phong in Mumbaki]\nYoung friend. Your presence is welcomed anywhere.\nThe light from your pure soul will protect you from the darkness.	[首領 夢巴奇 峰]\n年輕的朋友。無論到哪裡你都會受到歡迎。\n你純淨靈魂的光芒會保護你遠離黑暗。
+say	[Phong in Mumbaki]\nEveryone in the village witnessed how strong and pure your soul is.\nDo not be afraid of the dark.	[首領 夢巴奇 峰]\n村裡的每個人都親眼看到你的靈魂有多麼強大純淨。\n不要害怕黑暗。
+say	[Phong in Mumbaki]\nIs there something wrong?\nYou look disturbed.\nYour clothes also look messed up. Was there some kind of trouble?	[首領 夢巴奇 峰]\n怎麼了嗎？\n你看起來心神不寧。\n衣服也亂糟糟的。是遇到什麼麻煩了嗎？
+menu	Explain what happened.	說明發生的事。
+menu	There is nothing to talk about.	沒什麼好說的。
+say	[Phong in Mumbaki]\nIs that so?\nHa ha... that is a big problem. \nYou must've been concerned.	[首領 夢巴奇 峰]\n是這樣嗎？\n哈哈……這可是個大問題。\n你一定很擔心吧。
+say	[Phong in Mumbaki]\nYou know, we were preparing a spiritual protection for \nvillagers who are afraid of evil spirits...\nbut preparation is not going well.	[首領 夢巴奇 峰]\n其實，我們一直在為害怕惡靈的村民準備靈性的護身物……\n但是準備得不太順利。
+say	[Phong in Mumbaki]\nAs a temporary solution, how about giving them what they want?\nJust pick among the items you have that are unimportant and give them to them.	[首領 夢巴奇 峰]\n作為權宜之計，不如就給他們想要的東西吧？\n從你身上的東西挑一些不重要的給他們就行了。
+say	[Phong in Mumbaki]\nAll they want is inner peace anyways.\nThey give meaning to little things and find peace within that behavior.	[首領 夢巴奇 峰]\n反正他們想要的只是內心的平靜。\n他們會替小東西賦予意義，並從這樣的行為中找到安心。
+say	[Phong in Mumbaki]\nWhat is really important is the belief that you will be safe as long as you carry that item.\nIf people can stop being afraid by holding on to your old shirt button, then that button is a Spiritual Protection.	[首領 夢巴奇 峰]\n真正重要的，是相信只要帶著那樣東西就會平安。\n如果人們握著你舊襯衫的鈕扣就能不再害怕，那顆鈕扣就是靈性護身符。
+say	^4d4dffAs Mumbaki said, giving out some items to serve as a Spiritual Protection would be a good idea.\nWhat would be adequate as a Spiritual Protection..^000000	^4d4dff就像夢巴奇說的，送出一些物品當作靈性護身符應該是個好主意。\n什麼東西適合當靈性護身符呢……^000000
+menu	Holy Water!	聖水！
+menu	Holy magical item Blue Gemstone?!	神聖的魔法物品藍色魔力礦石？！
+menu	Writing utensils or school supplies	文具或學校用品
+say	[Phong in Mumbaki]\nThe name itself suggests holiness.\nIt was blessed by the Holy Water, yes?\nNot bad.\nIs there another? Something more persuading would be nice.	[首領 夢巴奇 峰]\n光聽名字就覺得很神聖。\n是用聖水祝福過的東西，對吧？\n還不錯。\n還有別的嗎？要是有更有說服力的東西就好了。
+menu	Talk about Blue Gemstone.	談談藍色魔力礦石。
+say	[Phong in Mumbaki]\nAha... a stone that disappears after absorbing the curse or magical affect instead of the holder.\nUsed in holy magic?\nSounds good.	[首領 夢巴奇 峰]\n啊哈……會代替持有者吸收詛咒或魔法效果然後消失的石頭。\n用在神聖魔法上？\n聽起來不錯。
+say	[Phong in Mumbaki]\nAha... a stone that disappears after absorbing the curse or magical affect instead of the holder.\nUsed in holy magic?\nBut it does not sound so holy though.	[首領 夢巴奇 峰]\n啊哈……會代替持有者吸收詛咒或魔法效果然後消失的石頭。\n用在神聖魔法上？\n不過聽起來不太神聖就是了。
+menu	Talk about the Holy Water.	談談聖水。
+say	[Phong in Mumbaki]\nThe name itself suggests holiness.\nIt was blessed by the Holy Water, yes?\nSounds good.	[首領 夢巴奇 峰]\n光聽名字就覺得很神聖。\n是用聖水祝福過的東西，對吧？\n聽起來不錯。
+say	[Phong in Mumbaki]\nHmm? It isn't too bad if you are always going to carry it around.\nBut I think something that looks more persuading would be better.	[首領 夢巴奇 峰]\n嗯？如果是要一直帶在身上的話，倒也不算太差。\n不過我覺得看起來更有說服力的東西會比較好。
+say	[Phong in Mumbaki]\nIt would be better is there is a holy feel to it...\nDo you have something that was blessed by your god?	[首領 夢巴奇 峰]\n要是有一點神聖的感覺就更好了……\n你有沒有受過你的神祝福的東西？
+menu	Holy Water or Blue Gemstone?	聖水還是藍色魔力礦石？
+say	[Phong in Mumbaki]\nThe name itself suggests holiness.\nIt was blessed by the Holy Water, yes?\nStone that protects the bearer...\nSounds perfect.	[首領 夢巴奇 峰]\n光聽名字就覺得很神聖。\n是用聖水祝福過的東西，對吧？\n能保護持有者的石頭……\n聽起來太完美了。
+say	[Phong in Mumbaki]\nCan you find Holy Water and Blue Gemstone that you spoke of?\nWhile I'm working on the Spiritual Protection, you can give out the Holy Artifacts.	[首領 夢巴奇 峰]\n你說的聖水和藍色魔力礦石，你找得到嗎？\n在我準備驅魔十字架的這段時間，你可以先把聖物分給大家。
+say	[Phong in Mumbaki]\nPeople's trust toward you will grow stronger if you do that.\nThey will trust and listen to you.\nYes, because you will become their heart's savior.	[首領 夢巴奇 峰]\n這麼做的話，大家對你的信任會更加深厚。\n他們會信任你、聽你的話。\n是的，因為你將成為他們心靈的救星。
+say	^4d4dffListening to Phong in Mumbaki, you decided to give out Holy Water and Blue Gemstone to the villagers.	^4d4dff聽了首領 夢巴奇 峰的話，你決定把聖水和藍色魔力礦石分給村民們。
+say	[Phong in Mumbaki]\nIs that so?\nTell me if anything happens.\nFor you, it'll be my pleasure to lend you a hand	[首領 夢巴奇 峰]\n是嗎？\n有什麼事就告訴我。\n能幫上你的忙，是我的榮幸。
+say	[Phong in Mumbaki]\nHoly Water and Blue Gemstone you spoke of will function well. \nI hope they can set aside their fear and worries this way...	[首領 夢巴奇 峰]\n你說的聖水和藍色魔力礦石應該會很有效。\n希望大家能藉此放下恐懼和擔憂……
+say	[Phong in Mumbaki]\nDid you give out your present to everyone?\nBy doing this, you made friends with everyone in the town.	[首領 夢巴奇 峰]\n禮物都分給大家了嗎？\n這麼一來，你就和鎮上的每個人都成為朋友了。
+say	[Phong in Mumbaki]\nI found ways to build Spiritual Protection.\nMy grandchild Imelda will create it.\nSo don't worry. You don't have to give out any more of your things.	[首領 夢巴奇 峰]\n我找到製作驅魔十字架的方法了。\n我的孫女宜美達會負責製作。\n所以別擔心，你不用再把自己的東西送出去了。
+say	[Phong in Mumbaki]	[首領 夢巴奇 峰]
+say	There was a traveler who is as brave as you. The traveler went by the name of {*}. Do you know that person?	曾經有個跟你一樣勇敢的旅行者，名字叫做{*}。你認識那個人嗎？
+say	There is a traveler recently that has been gaining popularity in the village. The traveler's name was {*}. Outsiders seem to be very vigorous.	最近有個旅行者在村裡很受歡迎，名字叫做{*}。外地人好像都很有活力呢。
+say	I have never in my life living as a Mumbaki seen a soul as pure and as strong as that of {*}'s. Yes, even stronger and purer than yours.	我當夢巴奇這麼多年，從來沒見過像{*}那樣純淨又強大的靈魂。是的，比你的還要強大純淨。
+say	I witnessed a traveler who flipped backward after stepping on a fruit peel. {*}. He cried out 'Ouch! Somebody please help~'. We all had a good laugh.	我看到一個旅行者踩到果皮往後翻了一圈。是{*}。他大叫「好痛！誰來救救我～」，大家都笑翻了。
+say	Welcome! Welcome! You are always welcome around here.	歡迎！歡迎！這裡永遠歡迎你。
+say	I don't know if you are aware of this, but {*} even aided Baryo. I feel good to know that there is a one more good soul around.	不知道你知不知道，{*}還幫助過巴勒攸呢。知道身邊又多了一個善良的靈魂，我很高興。
+menu	Ask for advice.	請教意見。
+menu	Bless flowers...	祝福花朵……
+say	[Phong in Mumbaki]\nFerry at the Port?\nSo that has happened...\nImportant thing is to first find out why that child is so upset.	[首領 夢巴奇 峰]\n港口的渡船？\n原來發生了這種事……\n重要的是先查出那孩子為什麼這麼難過。
+say	[Phong in Mumbaki]\nIn this case, a bribe would work perfectly.\nFlowers are always the best choice for seducing woman, right?	[首領 夢巴奇 峰]\n這種時候，送點禮物最有效了。\n要討女孩子歡心，送花永遠是最好的選擇，對吧？
+menu	This is not a love consulting.	這又不是戀愛諮詢。
+say	[Phong in Mumbaki]\nI'm just saying.\nDead or alive, that poor soul is just a little girl.	[首領 夢巴奇 峰]\n我只是說說而已。\n不管是死是活，那個可憐的靈魂也只是個小女孩。
+say	[Phong in Mumbaki]\nGirls that age will smile even at the falling leaves.\nOpen her heart with an armful of flowers. 	[首領 夢巴奇 峰]\n那個年紀的女孩，連看到落葉都會笑。\n用一大把花打開她的心房吧。
+say	[Phong in Mumbaki]\nLet's see...\n^4d4dff3 Mystic Flowers, 3 Elegant Flowers, 3 Pretty Flowers^000000 would be enough to make a Bouquet.	[首領 夢巴奇 峰]\n我看看……\n有^4d4dff神秘花朵3個、典雅花朵3個、美麗花朵3個^000000就夠做一束花束了。
+say	[Phong in Mumbaki]\nGather these flowers, and I'll make a Bouquet out of it and bless it.\nFlowers can be found out side the village.	[首領 夢巴奇 峰]\n把這些花收集來，我會把它們做成花束並加以祝福。\n花在村子外面就找得到。
+say	[Phong in Mumbaki]\nThere are ^4d4dff3 Mystic Flowers, 3 Elegant Flowers, 3 Pretty Flowers^000000.\nDo you understand?	[首領 夢巴奇 峰]\n要^4d4dff神秘花朵3個、典雅花朵3個、美麗花朵3個^000000。\n明白了嗎？
+say	[Phong in Mumbaki]\nOh... I can smell the scent of flowers from here.\nI'll gather these and bless them.	[首領 夢巴奇 峰]\n喔……從這裡就聞得到花香了。\n我把這些收起來祝福一下。
+say	-Phong in Mumbaki carries out a blessing ceremony after carefully tying flowers into a Bouquet.-\n-Just by watching it, holiness overwhelms you.-	-首領 夢巴奇 峰小心翼翼地把花紮成花束，然後舉行祝福儀式。-\n-光是看著，就能感受到滿滿的神聖氣息。-
+say	[Phong in Mumbaki]\nIsn't it a beauty?\nNot bad for a old man huh?\nI made so many Offering Bouquets in the past that I can make one with my eyes closed now.	[首領 夢巴奇 峰]\n很漂亮吧？\n以一個老頭子來說還不錯吧？\n以前做過太多悼念花圈了，現在閉著眼睛都做得出來。
+say	[Phong in Mumbaki]\nNow, deliver this to that child.\nI hope she opens her heart with this and becomes willing to talk to you.	[首領 夢巴奇 峰]\n好了，把這個送去給那孩子吧。\n希望她能因此敞開心房，願意跟你說話。
+say	[Phong in Mumbaki]\nTake this Bouquet and talk to the spirit that has nested in the boat.	[首領 夢巴奇 峰]\n帶著這束花束，去跟棲息在船上的靈魂說話吧。
+say	[Phong in Mumbaki]\nIt is a pity to see a misfortunate spirit... just as with that Ferry incident.\nIf you are going to offer a Bouquet for a spirit, I'm always willing to help.	[首領 夢巴奇 峰]\n看到不幸的靈魂真讓人難過……就像那次渡船事件一樣。\n如果你要獻花束給靈魂，我隨時都樂意幫忙。
+say	[Phong in Mumbaki]\nThere is nothing this old man can tell you.\nNothing can beat staying healthy, right?	[首領 夢巴奇 峰]\n我這個老頭子沒什麼可以告訴你的。\n沒有什麼比保持健康更重要了，對吧？
+say	[Phong in Mumbaki]\nWho is the floral tribute for?\nDon't tell me you're making one in advance cause you're lazy?\nA tribute must be sincere. Don't forget that.	[首領 夢巴奇 峰]\n這花圈是要獻給誰的？\n該不會是因為懶，所以先做起來放吧？\n獻花一定要誠心誠意。可別忘了。
+say	[Phong in Mumbaki]\nIsn't it already made?\nWhat is that in your hand?\nWhy are you standing around here? Go and give out those flowers.	[首領 夢巴奇 峰]\n不是已經做好了嗎？\n你手上拿的是什麼？\n還站在這裡幹嘛？快去把花送出去。
+say	[Phong in Mumbaki]\nGoing to Diwata?\nYou need Mysterious Flowers, Elegant Flowers and Beautiful Flowers, 3 of each, okay?\nI'll make it when the flowers are ready.	[首領 夢巴奇 峰]\n要去找狄瓦泰？\n神秘花朵、典雅花朵、美麗花朵各需要3個，知道嗎？\n花準備好了我就幫你做。
+say	[Phong in Mumbaki]\nDiwata is some woman.\nAnd you going to her every day is something too.	[首領 夢巴奇 峰]\n狄瓦泰真是個了不起的女人。\n而你每天都去找她，也真是了不起。
+say	[Phong in Mumbaki]\nHey, here's the Bouquet.\nMake offerings with your soul and wish for a fruitful day.	[首領 夢巴奇 峰]\n來，這是花束。\n用你的靈魂獻上供品，祈求充實的一天吧。
+say	[Imelda]\n.... Hmm.	[宜美達]\n……哼。
+say	[Imelda]\n..........\nNot bad.\nI have my eyes on you. Let's see how you do in this town.. *chuckle*	[宜美達]\n…………\n還不錯嘛。\n我會盯著你的。看看你在這個鎮上表現得怎麼樣……呵呵。
+say	- She is a rather annoying little girl. -	- 真是個有點討人厭的小女孩。 -
+say	[Imelda]\nAren't you the hero who recently got on the villagers good side with the cheap foreign Holy Artifact?\nWhat's up?	[宜美達]\n你不就是最近靠著廉價的外國聖物討好村民的那個英雄嗎？\n有什麼事？
+menu	You want to make a traditional Spiritual Protection?	你要做傳統的驅魔十字架？
+say	[Imelda]\nYes. My grandfather found a way.\nI'm going to make it.	[宜美達]\n對。我爺爺找到方法了。\n我要來做。
+say	[Imelda]\nThis is my job and nobody else's.\nProtecting traditions is my job.	[宜美達]\n這是我的工作，不是別人的。\n守護傳統是我的工作。
+menu	Good luck on your own!	那你自己加油吧！
+say	[Imelda]\nOf course.\nAnd to get help from someone as... weak as you is not such a good idea.	[宜美達]\n那當然。\n而且找像你這麼……弱的人幫忙也不是什麼好主意。
+say	[Imelda]\nGetting the materials is not as easy as it sounds.\nMaybe when you become stronger, yes, but not now. Never.	[宜美達]\n收集材料可沒有說的那麼簡單。\n等你變強了也許可以，但現在不行。絕對不行。
+say	[Imelda]\nWhat then?\nYou're going to get the materials?\nFine I'll accept your proposal.	[宜美達]\n那又怎樣？\n你要去收集材料？\n好吧，我就接受你的提議。
+say	[Imelda]\nIf you wanted to help me out so much, why didn't you say so from the beginning?\nOr ask my grandfather?	[宜美達]\n既然你這麼想幫我，為什麼不一開始就說？\n或是去問我爺爺啊？
+say	[Imelda]\nIf you are so enthusiastic about making a Spiritual Protection.\nI'd have to give up, won't I?	[宜美達]\n既然你這麼熱衷於做驅魔十字架，\n那我也只好讓步了，不是嗎？
+say	[Imelda]\nNow, the needed materials are ^4d4dff6 Sharpened Bamboos, 6 Salt bags and 6 Silver Crosses^000000.	[宜美達]\n需要的材料是^4d4dff尖頭竹竿6個、海鹽袋6個和銀十字架6個^000000。
+say	[Imelda]\nYou'll have to manufacture the salt yourself at the north western beach.\nYou'll find the pits I've made there.	[宜美達]\n鹽要你自己到西北邊的海灘去製作。\n你會在那裡找到我挖好的鹽坑。
+say	[Imelda]\nGo to Pandoi at the weapon shop for the Silver Crosses.\nHe promised to make me some.	[宜美達]\n銀十字架去武器店找潘朵伊拿。\n他答應過要幫我做一些。
+say	[Imelda]\nSharpened Bamboos you can get at Baryo or from a nearby forest.\nYou got all that?	[宜美達]\n尖頭竹竿可以在巴勒攸或附近的森林取得。\n都記住了嗎？
+say	[Imelda]\nNow's the time to prove your prowess!	[宜美達]\n現在是證明你實力的時候了！
+say	[Imelda]\nIndeed.\nI will protect the village!	[宜美達]\n沒錯。\n我會守護這個村子！
+say	[{*}]\nNow I haven't seen any Spiritual Protections made with those!\nInteresting~\nI'm sure you'll do just fine~\nHa ha ha ha~	[{*}]\n用那些東西做的驅魔十字架，我還真沒看過！\n真有意思～\n我相信你一定沒問題的～\n哈哈哈哈～
+say	[Imelda]\nStop annoying me and go away!	[宜美達]\n不要再煩我了，走開！
+say	[Imelda]\nI'll approve you as worthy if you bring all the materials for the Spiritual Protection!	[宜美達]\n只要你把驅魔十字架的材料全部帶來，我就承認你夠格！
+say	[Imelda]\nManufacture the salt at the north western beach and bamboos grow in Baryo Mahiwaga.\nAsk Pandoi to make the Silver Crosses.\nDon't forget to get 6 of each.	[宜美達]\n鹽在西北邊的海灘製作，竹子長在巴勒攸 馬西瓦哥。\n銀十字架去請潘朵伊做。\n別忘了每樣都要6個。
+say	[Imelda]\n... Oh... My, you really did get them?\nYou're better than I thought.\nThat was not a compliment at all!	[宜美達]\n……喔……天啊，你還真的拿來了？\n比我想像的還厲害嘛。\n這可完全不是在稱讚你喔！
+say	[Imelda]\nNow I'm going through the holy ritual to make a traditional Spiritual Protection.\nGive them to me! And don't bother me during the process!	[宜美達]\n現在我要進行神聖的儀式，製作傳統的驅魔十字架。\n東西給我！過程中不准打擾我！
+say	Imelda is in ritual with a devout aura, compared to when she streamed invectives.\nBetter not disturb her.	宜美達和剛才破口大罵時判若兩人，散發著虔誠的氣息進行儀式。\n最好不要打擾她。
+say	[Imelda]\nStill here?\nOf course, you want to see how much better my Spiritual Protection is compared to that cheap Holy Artifact.	[宜美達]\n還在啊？\n也對，你一定想看看我的驅魔十字架比那個廉價聖物好上多少吧。
+say	[Imelda]\nFine.\nNow go and give these Spiritual Protections to the people!\nYou have all the rights to do so!\n*Giggles*	[宜美達]\n好了。\n現在去把這些驅魔十字架發給大家吧！\n你完全有資格這麼做！\n呵呵呵。
+say	Took the Spiritual Protection, despite her ridiculous logic and vigor.\nLet's give them to the villagers.	雖然她的邏輯和氣勢讓人哭笑不得，還是收下了驅魔十字架。\n拿去發給村民吧。
+say	[Imelda]\nDon't disturb the ritual and go away.\nPlease wait while I make the Spiritual Protection.	[宜美達]\n不要打擾儀式，走開。\n我在做驅魔十字架，請等一下。
+say	[Imelda]\nThe ones who gets the Spiritual Protections are on the list.\nGo and give them the new Spiritual Protections	[宜美達]\n要拿驅魔十字架的人都在名單上。\n去把新的驅魔十字架發給他們吧。
+say	[Imelda]\nSuch a kind person like yourself  will surely do it, won't you? \n*Smirk*	[宜美達]\n像你這麼善良的人一定會去做的，對吧？\n（壞笑）
+say	[Imelda]\n... You really did what I asked you?\nYou know what? I give up.\nI thought you'd leave after getting something from this town with sweet talk...	[宜美達]\n……你真的照我說的做了？\n你知道嗎？我認輸了。\n我還以為你只是靠花言巧語從這個鎮上撈點好處就會走了……
+say	[Imelda]\nI apologize for my rude behavior.\n....This is something to go with the apology.	[宜美達]\n我為我無禮的態度道歉。\n……這是賠罪的一點心意。
+say	[Imelda]\nI'd be happy if you could help me, because the Spiritual Protections needs to be made every day.	[宜美達]\n驅魔十字架每天都得做，如果你能幫忙我會很高興。
+say	[Imelda]\nHello there.\nDid you enjoy the scenery of Malaya?\nIt's nice to have a chat with friends on a Jeepney.	[宜美達]\n你好啊。\n馬來港的風景你喜歡嗎？\n在吉普尼車上跟朋友聊天真不錯。
+menu	I'll help you making Spiritual Protections.	我來幫你做驅魔十字架。
+menu	Love and Spiritual Protection for all.	把愛與驅魔十字架獻給所有人。
+say	[Imelda]\nMaterials for making a Spiritual Protection are\nSalt Bags, Silver Crosses and Sharpened Bamboos, 6 of each.	[宜美達]\n製作驅魔十字架的材料是\n海鹽袋、銀十字架和尖頭竹竿，各6個。
+say	[Imelda]\nSalt form the north western beach, Silver Crosses from Pandoi, and Sharpened Bamboos from near Baryo.	[宜美達]\n鹽在西北邊的海灘，銀十字架找潘朵伊，尖頭竹竿在巴勒攸附近。
+say	[Imelda]\nYes, you got everything precisely.\nThanks for the help.	[宜美達]\n對，東西都準確帶來了。\n謝謝你的幫忙。
+say	[Imelda]\nIt'll be nice if you could help again tomorrow.\nHere's something for your trouble.	[宜美達]\n如果明天也能來幫忙就好了。\n這是給你的辛苦費。
+say	[Imelda]\nI appreciate your kindness, but we have enough for today.\nI'll ask for you when I need more materials.	[宜美達]\n謝謝你的好意，不過今天的已經夠了。\n需要更多材料的時候我會再找你。
+say	[Imelda]\nVery good timing.\nI ran out of materials for today's Spiritual Protections.\nCould you go for them now?	[宜美達]\n來得正好。\n今天做驅魔十字架的材料剛好用完了。\n你現在可以去拿嗎？
+menu	I need some preparations.	我需要準備一下。
+say	[Imelda]\nAs usual then.\n6 Salt Bags. Silver Crosses and Sharpened Bamboos, please.	[宜美達]\n那就照老樣子。\n海鹽袋、銀十字架和尖頭竹竿各6個，麻煩你了。
+say	[Imelda]\n.......I see.\nI'll be waiting then.	[宜美達]\n…………這樣啊。\n那我等你。
+say	[Imelda]\nThat is great news indeed.\nYou know what you need for making Spiritual Protections?\nOf course, it's not your first time...	[宜美達]\n真是好消息。\n你知道做驅魔十字架需要什麼吧？\n當然，你又不是第一次了……
+say	[Imelda]\nI'll leave you to it then.\n6 Salt Bags. Silver Crosses and Sharpened Bamboos, please.	[宜美達]\n那就交給你了。\n海鹽袋、銀十字架和尖頭竹竿各6個，麻煩你了。
+say	[Imelda]\nPlease deliver these new Spiritual Protections to the villagers.\nYou know them, right?	[宜美達]\n請把這些新的驅魔十字架送給村民們。\n你知道是哪些人吧？
+say	[Imelda]\nThey cannot rely on these Spiritual Protections forever...\nIt would be much better to have a strong mind such as yours.	[宜美達]\n大家不能永遠依賴這些驅魔十字架……\n要是能有像你一樣堅強的心就好多了。
+say	[Imelda]\nStrong spirits are full of light.\nThose of the dark cannot approach due the blinding light	[宜美達]\n強大的靈魂充滿了光芒。\n黑暗的東西會因為那耀眼的光而無法靠近。
+say	[Imelda]\nI guess that's it for today.\nThank you very much.	[宜美達]\n今天大概就這樣了。\n非常謝謝你。
+say	[Imelda]\nThe Spiritual Protections given before will still be in effect\nIt's okay for now.	[宜美達]\n之前發出去的驅魔十字架還有效。\n目前沒問題。
+say	[Imelda]\nI was wondering when you would drop by.\nCould you deliver Spiritual Protections to the folks today?	[宜美達]\n我正想說你什麼時候會來呢。\n今天可以幫我把驅魔十字架送給大家嗎？
+menu	Not today.	今天不行。
+say	[Imelda]\nYes.\nWhy not take a stroll in Malaya today?\nOf course, you'll still encounter ghosts here and there.	[宜美達]\n好。\n今天要不要到馬來港散散步？\n當然，到處還是會碰到亡靈就是了。
+say	[Imelda]\nThank you very much.\nCome back when you've given them all out.	[宜美達]\n非常謝謝你。\n全部送完之後再回來吧。
+say	[Imelda]\nThanks for your concern, but I couldn't make any because I ran out of materials.\nShame, is it not?\nI do hope there's somebody willing to get them for me.	[宜美達]\n謝謝你的關心，不過材料用完了，我什麼也做不了。\n很可惜吧？\n真希望有人願意幫我去拿材料。
+say	[Imelda]\nAre you at peace? I could feel your serenity all the way from here.\nYou want to spend that extra time for me?	[宜美達]\n你心情平靜嗎？我在這裡都能感受到你的沉穩。\n願意把多出來的時間分給我嗎？
+say	[Imelda]\nCould you give out these Spiritual Protections to the villagers for me?	[宜美達]\n可以幫我把這些驅魔十字架送給村民們嗎？
+say	[Old Man Nardo]\n.......\nNot from around here, I see. I have nothing to say.	[老人 那勒德]\n…………\n看來你不是本地人。我沒什麼好說的。
+say	[Old Man Nardo]\nHow about lending a hand for a poor old man?\nI don't care if it's just a sleeve of your shirt, just give me something with your vigor.	[老人 那勒德]\n要不要幫幫可憐的老頭子啊？\n就算只是你襯衫的一截袖子也好，給我一點沾有你活力的東西吧。
+say	[Old Man Nardo]\nYou know, I've not long to go now...\nHelp me be at peace along the way.	[老人 那勒德]\n你知道嗎，我已經沒剩多少日子了……\n讓我走得安心一點吧。
+say	[Old Man Nardo]\nY... You!!\nYou're the young one with such strong spirit to fend off ghosts of darkness?!\nWould it be... Possible to share some of your spirit with me?	[老人 那勒德]\n你……你！！\n你就是那個靈魂強大到能趕走黑暗亡靈的年輕人？！\n能不能……分一點你的靈魂給我？
+say	[Old Man Nardo]\nI have trouble sleeping because of the mischievous ghosts around town, and my back hurts when it rains.	[老人 那勒德]\n鎮上淘氣的亡靈害我睡不好，下雨的時候背還會痛。
+say	[Old Man Nardo]\nPlease share that miraculous spirit of yours with me.\nHow about just a button of yours?	[老人 那勒德]\n請把你那神奇的靈魂分一點給我吧。\n給我一顆你的鈕扣怎麼樣？
+say	-The troubled villagers desire your belongings because you fend off the ghosts. -	-因為你能趕走亡靈，煩惱的村民們都想要你身上的東西。-
+say	-So many have already asked you for this. Perhaps it will be better to speak with Phong in Mumbaki.-	-已經有太多人向你要過了。也許先去找首領 夢巴奇 峰談談比較好。-
+say	[{*}]\nHe'll rake off all my buttons if I talk to him now.\nMust counsel with Mumbaki first!	[{*}]\n現在跟他說話的話，我的鈕扣會被他全部拔光。\n得先去找夢巴奇商量！
+say	[Old Man Nardo]\nTo be honest, I do not believe that this Holy Artifact has any abilities.\nIt's just for the peace of mind.	[老人 那勒德]\n老實說，我不相信這個聖物有什麼力量。\n只是求個心安而已。
+say	[Old Man Nardo]\nNevertheless, I see you differently now\nTo exclude just because someone's an outsider doesn't seem like a good idea anymore.\nI'm sorry I ignored you.	[老人 那勒德]\n不過，我現在對你另眼相看了。\n只因為是外地人就排斥，好像已經不是什麼好主意了。\n抱歉之前不理你。
+say	^4d4dffPrepare and give Blue Gemstone and Holy Water. ^000000	^4d4dff準備好藍色魔力礦石和聖水送給他吧。^000000
+say	[Old Man Nardo]\nSo, changed your mind about sharing your spirit?	[老人 那勒德]\n怎麼樣，改變主意要分一點靈魂給我了嗎？
+menu	Hand over the prepared items.	交出準備好的物品。
+say	[Old Man Nardo]\nAhh... Thank you.\nNow I can be at peace for some time...\n...Peace is always good. Yes.	[老人 那勒德]\n啊……謝謝你。\n這下可以安心一陣子了……\n……平安總是好事。是啊。
+say	- Gave Holy Water and Blue Gemstone to Old Man Nardo.-	- 把聖水和藍色魔力礦石交給了老人 那勒德。-
+say	-With the Old Man as last, enough Holy Artifacts have been given out.-	-送到老人這裡為止，已經發出足夠的聖物了。-
+say	[Old Man Nardo]\nWhen you have the time, could you help me out with something?\nI'm fine now... I mean later.	[老人 那勒德]\n你有空的時候，可以幫我一個忙嗎？\n現在沒事……我是說之後。
+say	[Old Man Nardo]	[老人 那勒德]
+say	Do you know Capre? I hear {*} travelers are helping out Capre... Anyhow...	你知道卡普雷嗎？聽說{*}這些旅行者在幫卡普雷的忙……總之……
+say	There are plenty of Spiritual Protection these days. {*} was keen at giving out Spiritual Protections. Is it a tradition where you come from?	最近驅魔十字架到處都是。{*}很熱心地在發驅魔十字架。這是你們家鄉的傳統嗎？
+say	I hear that, between merchants, {*}? The name seems to pop up a lot. He seems to be talented in the business.	聽說在商人之間，{*}？這名字常常被提起。好像很有做生意的天分。
+say	Once, I saw a traveler who slipped on a piece of fruit. 'Someone help {*}~' he shouted, which gave me a good laugh.	我曾經看過一個旅行者踩到水果滑倒。他大喊「誰來救救{*}～」，讓我笑了好久。
+say	Ah, you again? Thanks for the help back then.	啊，又是你？上次謝謝你的幫忙了。
+say	I hear that {*} is famous in Baryo. Why don't you try for some fame?	聽說{*}在巴勒攸很有名。你要不要也試著出點名？
+say	What is it?	什麼事？
+menu	Speak.	說話。
+menu	Give Spiritual Protection.	交給他驅魔十字架。
+menu	The Old Man and the Cast Iron Cauldron	老人與鑄鐵鍋
+say	[Old Man Nardo]\nPort Malaya is a beautiful city.\nThe old and new are in perfect harmony.	[老人 那勒德]\n馬來港是座美麗的城市。\n新舊事物在這裡完美地融合在一起。
+say	[Old Man Nardo]\nOf course there's the recent problem with ghosts wondering about...\nIt relieves me that you and other young people are working hard on it.\nThank you.	[老人 那勒德]\n當然最近有亡靈四處遊蕩的問題……\n看到你和其他年輕人都在努力解決，我就放心了。\n謝謝你們。
+say	^4d4dffThere's no Spiritual Protection to give to the Old Man.^000000	^4d4dff沒有可以給老人的驅魔十字架。^000000
+say	[Old Man Nardo]\nIs this a new Spiritual Protection made from traditional methods?\nI am grateful that you'd replace mine with a new one.\nI am always in your and Imelda's debt.	[老人 那勒德]\n這是用傳統方法做的新驅魔十字架嗎？\n謝謝你幫我換了個新的。\n我一直都欠你和宜美達人情啊。
+say	-Delivered the Spiritual Protection to Old Man Nardo.-	-把驅魔十字架交給了老人 那勒德。-
+say	- With the Old Man as last, all Spiritual Protections have been delivered. Head back to Imelda.-	- 送到老人這裡為止，驅魔十字架已經全部送完了。回去找宜美達吧。-
+say	[Old Man Nardo]\nWhat? A new Spiritual Protection?\nI'm okay. I still have the one you gave me before.\nCould you give me a new one when this one wears out?	[老人 那勒德]\n什麼？新的驅魔十字架？\n我不用。你之前給我的那個還在。\n等這個用舊了再給我新的好嗎？
+say	[Old Man Nardo]\nHmm... You don't look strong enough to travel to Baryo.\nI'm sorry but I can't let you carry the precious Cast Iron Cauldron.	[老人 那勒德]\n嗯……你看起來還沒強到能去巴勒攸。\n抱歉，我不能讓你搬這個珍貴的鑄鐵鍋。
+say	[Old Man Nardo]\nYou've delivered the Cast Iron Cauldron to Baryo, so that's enough for today.\nNo matter how strong a cauldron is, even with the toughest cast iron, it only lasts a day.	[老人 那勒德]\n你已經把鑄鐵鍋送到巴勒攸了，今天這樣就夠了。\n就算是用最堅固的鑄鐵打造的鍋，也只能撐一天。
+say	[Old Man Nardo]\nHelp me out again tomorrow if you can.	[老人 那勒德]\n可以的話，明天再來幫我吧。
+say	[Old Man Nardo]\nHey there!\nSo, are you well and well fed?\nCome back again when you have the time.	[老人 那勒德]\n嘿！\n怎麼樣，過得好、吃得飽嗎？\n有空再來吧。
+say	[Old Man Nardo]\nIt's about the Cast Iron Cauldron, but it can wait for after your current errand.	[老人 那勒德]\n是鑄鐵鍋的事，不過等你辦完手上的事再說也行。
+say	[Old Man Nardo]\nDid you deliver the cauldron in one piece?\nKiko in Mumbaki should have given you a Spiritual Protection. Do you have it?\nYou must have left it somewhere. Go fetch it please.	[老人 那勒德]\n鍋子有完好地送到嗎？\n夢巴奇 其克應該有給你驅魔十字架才對。你有帶著嗎？\n一定是忘在哪裡了。請去拿回來。
+say	[Old Man Nardo]\nGood. It's the Spiritual Protection promised by Kiko in Mumbaki in return.\nI know Imelda makes them and you bring them every day, but more the Spiritual Protections, the better.	[老人 那勒德]\n很好。這是夢巴奇 其克答應作為回禮的驅魔十字架。\n我知道宜美達每天都在做，你也每天都會送來，不過驅魔十字架是越多越好。
+say	[Old Man Nardo]\nPlease stop by again.\nI always prepare the Cast Iron Cauldron needed at Baryo.	[老人 那勒德]\n請再來坐坐。\n巴勒攸需要的鑄鐵鍋我隨時都會準備好。
+say	[Old Man Nardo]\nGo to Kiko in Mumbaki at Baryo Mahiwaga and deliver the Cast Iron Cauldron.\nThis should help against the Bakonawa troubles.	[老人 那勒德]\n去巴勒攸 馬西瓦哥找夢巴奇 其克，把鑄鐵鍋交給他。\n這應該能幫忙對付食月暴龍的麻煩。
+say	[Old Man Nardo]\nYes, the Cast Iron Cauldron.\nGo to Kiko in Mumbaki at Baryo Mahiwaga and deliver the Cast Iron Cauldron.\nI'd like you to do it for me...	[老人 那勒德]\n對，就是鑄鐵鍋。\n去巴勒攸 馬西瓦哥找夢巴奇 其克，把鑄鐵鍋交給他。\n希望你能幫我這個忙……
+menu	Cast Iron Cauldron??	鑄鐵鍋？？
+say	[Old Man Nardo]\nIt's because of the Bakonawa.\nBeat the cauldron and the surprised Bakonawa spits back out the moon.	[老人 那勒德]\n都是因為食月暴龍。\n只要敲鍋子，受到驚嚇的食月暴龍就會把月亮吐出來。
+say	[Old Man Nardo]\nBaryo Mahiwaga is close to where Bakonawa lives, so they are always prepared for trouble.	[老人 那勒德]\n巴勒攸 馬西瓦哥離食月暴龍住的地方很近，所以他們隨時都在防範。
+say	[Old Man Nardo]\nEnough Cast Iron Cauldrons must be prepared for beating.\nBut the forge is better here.\nSo I deliver them every day.	[老人 那勒德]\n必須準備足夠的鑄鐵鍋來敲。\n但這裡的鍛造爐比較好。\n所以我每天都會送過去。
+say	[Old Man Nardo]\nThis is the Cast Iron Cauldron. They have fine blacksmiths in Malaya.\nDeliver this to Kiko in Mumbaki at the nearby town of Baryo Mahiwaga.	[老人 那勒德]\n這就是鑄鐵鍋。馬來港有很棒的鐵匠。\n把這個送去附近的巴勒攸 馬西瓦哥，交給夢巴奇 其克。
+say	[Old Man Nardo]\nIs that so.\nI'm sorry, you must be very busy.	[老人 那勒德]\n這樣啊。\n抱歉，你一定很忙吧。
+say	[Romel]\n.........\n \n(He evades your gaze and ignores you.)	[羅梅]\n…………\n \n（他避開你的視線，不理你。）
+say	[Romel]\n....So cold-hearted.\nAnd here we are, always trembling in anxiety...	[羅梅]\n……真冷漠。\n我們可是一直都活在不安和恐懼之中……
+say	[Romel]\nNot even allowed the peace of mind...	[羅梅]\n連一點安心都不給……
+say	[Romel]\nAhh....\n... You..\nI'm sorry I ignored you.\nBut... you must be the one they're talking about...	[羅梅]\n啊……\n……你……\n抱歉剛才不理你。\n不過……你一定就是大家在說的那個人吧……
+say	[Romel]\nAre you the one who fends off the ghosts?\nIf it's okay with you, can I have one of your belongings or some hair?	[羅梅]\n你就是那個能趕走亡靈的人嗎？\n如果你不介意的話，可以給我一樣你的東西或幾根頭髮嗎？
+say	[Romel]\nI want to carry it... Like a charm of sort.	[羅梅]\n我想帶在身上……當作護身符之類的。
+say	- So many have already asked you for this. Perhaps it will be better to speak with Phong in Mumbaki.-	- 已經有太多人向你要過了。也許先去找首領 夢巴奇 峰談談比較好。-
+say	Romel looks in your way with a sad look.\nHe'll surely take a hair or pull a sleeve if he had his way!	羅梅用哀傷的表情看著你。\n要是讓他得逞，他一定會拔你的頭髮或扯你的袖子！
+say	[Romel]\nFrankly speaking, it's for the peace of mind.\nWith it, I could face them with more boldness.	[羅梅]\n說實話，這只是求個心安。\n有了它，我就能更有勇氣面對它們。
+say	[Romel]\nI mean, I'm relying on such items,\nbut I am braver with them.	[羅梅]\n我是說，我是在依賴這種東西沒錯，\n但有了它們我會更勇敢。
+say	[Romel]\n...What is it?	[羅梅]\n……什麼事？
+menu	Hand him the prepared items	交給他準備好的物品
+say	[Romel]\nOh... Thank you.\nI can feel your spirit.\nThis will keep me safe.	[羅梅]\n喔……謝謝你。\n我能感受到你的靈魂。\n這會保護我平安的。
+say	[Romel]\nHey... Could you give some for my daughter as well?	[羅梅]\n那個……可以也給我女兒一些嗎？
+say	- Gave Romel the prepared Holy Water and Blue Gemstone.-	- 把準備好的聖水和藍色魔力礦石交給了羅梅。-
+say	-With Romel as last, I think enough Holy Artifacts have been given.-	-送到羅梅這裡為止，聖物應該已經發得夠多了。-
+say	[Romel]\nThe Holy Artifact is in good hands.\nSame with my daughter.	[羅梅]\n聖物我會好好保管的。\n我女兒也是。
+say	[Romel]\nHello there.	[羅梅]\n你好啊。
+say	Ha ha, I had a dream last night, you see, and there was {*} in the dream. Ha ha... Strange indeed...	哈哈，我昨晚做了個夢，你知道嗎，夢裡出現了{*}。哈哈……真奇怪……
+say	Sometimes, my wife makes these sounds in her sleep. {*}... {*}... she says. Who is it? Do you know?! Is she possessed by a ghost?	我老婆有時候睡覺會發出聲音。她會說「{*}……{*}……」。那是誰啊？你知道嗎？！她是被亡靈附身了嗎？
+say	It's all thanks to {*} for changing the atmosphere of the house. It seems like we were saved by the Holy Artifact and Spiritual Protection.	家裡的氣氛能改變，全都多虧了{*}。我們好像是被聖物和驅魔十字架救了。
+say	The people of the neighboring Baryo Mahiwaga are so strong. Even their children play in the forest. I can't imagine myself doing that.	隔壁巴勒攸 馬西瓦哥的人真是強悍。連小孩都在森林裡玩。我完全無法想像自己那樣做。
+say	Without the slightest doubt, the most famous person in town is {*}. Even famous in Baryo they say.	毫無疑問，鎮上最有名的人就是{*}。聽說在巴勒攸也很有名。
+say	Merchant Woeon says 'Our {*} sir/ma'am' 'we {*} sir/ma'am' during drinking. I wonder what happened between the two of them?	商人衛恩喝酒的時候總是說「我們家{*}大人」、「我們{*}大人」。他們兩個之間到底發生了什麼事？
+menu	Give Spiritual Protection	交給他驅魔十字架
+menu	How are things?	最近怎麼樣？
+say	[Romel]\nI am at peace these days.	[羅梅]\n我最近過得很安穩。
+say	[Romel]\nA new Spiritual Protection?\nThe one you gave me before still works fine.\nI'm okay for now.	[羅梅]\n新的驅魔十字架？\n你之前給我的那個還很有效。\n我現在還不需要。
+say	^4d4dffThere are no Spiritual Protections to give to Romel.^000000	^4d4dff沒有可以給羅梅的驅魔十字架。^000000
+say	[Romel]\nA new Spiritual Protection.\nI was thinking this one had worn out... Thanks for coming.\nThis Spiritual Protection will also protect us.	[羅梅]\n新的驅魔十字架。\n我正覺得這個好像沒效了……謝謝你過來。\n這個驅魔十字架也會保護我們的。
+say	- Delivered Romel his Spiritual Protection.-	- 把驅魔十字架交給了羅梅。-
+say	- With Romel as last, all Spiritual Protections have been delivered. Head back to Imelda.-	- 送到羅梅這裡為止，驅魔十字架已經全部送完了。回去找宜美達吧。-
+say	[Talah]\n..........gasp!\n \n(When your eyes met with hers, she ran and hid behind her father.)	[托拉]\n…………啊！\n \n（她一和你對上眼，就跑去躲在爸爸身後。）
+say	[Talah]\nTalah might be taken away tonight.\nScary kids might come to Talah.	[托拉]\n托拉今天晚上可能會被抓走。\n可怕的小孩可能會來找托拉。
+say	When Talah tugs at Romel's shirt, Romel looks at you with a sad gaze.\nBetter do something before they take a button from you...	托拉拉了拉羅梅的衣服，羅梅用哀傷的眼神看著你。\n最好在他們拔走你的鈕扣之前想想辦法……
+say	[Talah]\n....I..umm... that.....\n.........oh... Daddy....	[托拉]\n……我……嗯……那個……\n…………喔……爸爸……
+say	[Romel]\nHey, could you give my daughter a button or some hair of yours?\nShe has trouble sleeping at night .......	[羅梅]\n那個，可以給我女兒一顆你的鈕扣或幾根頭髮嗎？\n她晚上都睡不好……
+say	[Romel]\nWouldn't she be able to sleep well if she had something from you as a lucky charm?	[羅梅]\n如果她身上有你的東西當作幸運符，不就能睡得好了嗎？
+say	- The troubled villagers desire your belongings because you fend off the ghosts. -	- 因為你能趕走亡靈，煩惱的村民們都想要你身上的東西。-
+say	- So many have already asked you for this. Perhaps it will be better to speak with Phong in Mumbaki. -	- 已經有太多人向你要過了。也許先去找首領 夢巴奇 峰談談比較好。 -
+say	Talah looks from you to her father with inquisitive eyes.	托拉用好奇的眼神看看你，又看看她爸爸。
+say	[Talah]\nI dont know for sure\nbut I get a warm feel from them.\nDaddy's braver now and that makes Talah stronger too.	[托拉]\n我也不太清楚，\n可是它們讓我覺得暖暖的。\n爸爸現在變勇敢了，托拉也跟著變堅強了。
+say	[Talah]\n.... Can I say hello?\nHello... there...	[托拉]\n……我可以打招呼嗎？\n你……好……
+menu	Give the prepared items.	交給她準備好的物品。
+say	[Talah]\nPretty blue stones...!\nOooooh~ They're beautiful!\nIs this stone going to keep Talah safe?	[托拉]\n好漂亮的藍色石頭……！\n哇～好漂亮喔！\n這顆石頭會保護托拉嗎？
+say	- Delivered the Holy Water and Blue Gemstone to Talah. -	- 把聖水和藍色魔力礦石交給了托拉。 -
+say	-With Talah as last, I think enough Holy Artifacts have been given.-	-送到托拉這裡為止，聖物應該已經發得夠多了。-
+say	[Talah]\nDaddy told me to hold on to the Holy Artifact really tight.\nSo it keeps away bad ghosts...	[托拉]\n爸爸叫我要緊緊抓著聖物。\n這樣壞亡靈就不會靠近了……
+say	[Talah]\nHello...	[托拉]\n你好……
+menu	Hi there?	你好啊？
+say	[Talah]\n...Hey...Thank you.\nYou're keeping us safe aren't you?	[托拉]\n……那個……謝謝你。\n是你在保護我們，對不對？
+say	^4d4dffThere is no Spiritual Protection to give to Talah.^000000	^4d4dff沒有可以給托拉的驅魔十字架。^000000
+say	[Talah]\nIs this a new Spiritual Protection?\nThank you.\nTalah can sleep well now with the Spiritual Protection.\nDaddy likes it too.	[托拉]\n這是新的驅魔十字架嗎？\n謝謝你。\n有了驅魔十字架，托拉現在可以好好睡覺了。\n爸爸也很喜歡。
+say	- Delivered new Spiritual Protection to Talah.-	- 把新的驅魔十字架交給了托拉。-
+say	- With Talah as last, all Spiritual Protections have been delivered. Head back to Imelda. -	- 送到托拉這裡為止，驅魔十字架已經全部送完了。回去找宜美達吧。 -
+say	[Talah]\nUmm...\nThe one you gave before still keeps Talah safe.\nI'm okay.	[托拉]\n嗯……\n你之前給的那個還在保護托拉。\n我不用。
+say	A device to evaporate sea water is buried in the sand...	沙子裡埋著蒸發海水的裝置……
+say	There's enough salt.	鹽已經夠了。
+say	A device to evaporate sea water is installed in the Sand Trap.	沙坑裡裝著蒸發海水用的裝置。
+say	Salt can be scraped off the dried leaves\nsomeone scattered on the sea water.	有人把乾葉子灑在海水上，\n可以從葉子上刮下鹽來。
+say	[{*}]\nThis should be enough.	[{*}]\n這樣應該夠了。
+say	There's a short and black bamboo tree.	這裡有一棵又矮又黑的竹子。
+say	There's enough Sharpened Bamboos...	尖頭竹竿已經夠了……
+say	There's bamboo here with black cane and leaves.\nIf some of it is cut off and sharpened, I think it will suffice for the Sharpened Bamboo Imelda wanted.	這裡有莖和葉子都是黑色的竹子。\n砍一些下來削尖的話，應該就能當宜美達要的尖頭竹竿了。
+say	[{*}]\nI knew I could do this!	[{*}]\n我就知道我做得到！
+say	[Woeon]\nUrghh... Urgh... I got a headache...\nMy headache must have been brought to me by you from out of town!\nGo away. Shoo, leave!	[衛恩]\n嗚……嗚……頭好痛……\n我的頭痛一定是你這個外地人帶來的！\n走開。去去去，快走！
+say	[Woeon]\nNow, look here my friend...\nThis can all be solved by giving me a button.\nIt doesn't look so expensive either.	[衛恩]\n聽我說，朋友……\n只要給我一顆鈕扣，一切就都解決了。\n看起來也不怎麼值錢嘛。
+say	[Woeon]\nAha! You're the one they're all talking about!\nI was kinda rude right? Forget about it!\nYes, do forget...	[衛恩]\n啊哈！你就是大家在說的那個人！\n我剛才有點失禮對吧？忘了吧！\n對，忘掉吧……
+say	[Woeon]\nIf you're in dire need, I could get you a job around here you know..\n.... Could you give me some of your things?	[衛恩]\n如果你真的很缺錢，我可以在這附近幫你找份工作喔……\n……可以給我一些你的東西嗎？
+say	[Woeon]\nI heard the rumors about you shooing away the ghosts!\nCan't you see my shaking hands from fear of them ghosts?\nI'll feel much better if you could just give me a button off your sleeve...	[衛恩]\n我聽說你能把亡靈趕走的傳聞了！\n你沒看到我的手怕亡靈怕到在發抖嗎？\n只要你給我一顆袖子上的鈕扣，我就會舒服多了……
+say	[Woeon]\nSigh... Life is so tough these days.\nWhy did ghosts come along to bother me so.\nI wish I had a lucky charm or something...	[衛恩]\n唉……最近日子真難過。\n為什麼亡靈偏偏要來煩我。\n真希望我有個幸運符什麼的……
+say	[Woeon]\nWhy won't you give me one of your belongings so I could keep as a charm?\nCome on, one sock could save a man's life, you know.\nCold hearted son of a...	[衛恩]\n為什麼不肯給我一樣你的東西讓我當護身符？\n拜託，一隻襪子就能救一條人命耶。\n冷血的傢伙……
+say	[Woeon]\nHmm. Look at my hands.\nLess shaky, eh?\nIsn't that so?	[衛恩]\n嗯。你看看我的手。\n比較不抖了吧？\n是不是？
+say	[Woeon]\nHumph! What do you want?	[衛恩]\n哼！你要幹嘛？
+say	[Woeon]\nOh dear... Forget about the thing back there.\nYou see, I was haunted by another ghost after you left...\nNo hard feelings..	[衛恩]\n哎呀……剛才的事就忘了吧。\n你知道嗎，你走了之後我又被別的亡靈纏上了……\n別放在心上啦……
+say	[Woeon]\nIs this the source of your spirit?\nIt feels kinda cool!\nPerhaps this will fend off some of them...	[衛恩]\n這就是你靈魂的力量來源嗎？\n感覺還挺酷的！\n說不定能趕走一些亡靈……
+say	[Woeon]\nAnyway, thanks a lot.\nI'll call for you first when a job opens up for you.	[衛恩]\n總之，非常感謝你。\n有適合你的工作時，我會第一個找你。
+say	- Gave Woeon the Holy Water and Blue Gemstone.-	- 把聖水和藍色魔力礦石交給了衛恩。-
+say	-With Woeon as last, I think enough Holy Artifacts have been given.-	-送到衛恩這裡為止，聖物應該已經發得夠多了。-
+say	[Woeon]\nNow... Let's get back to business.\nThanks to you, I don't see any of those darn ghosts.\nHa ha ha ha ha	[衛恩]\n好啦……回到正事吧。\n多虧了你，那些該死的亡靈都不見了。\n哈哈哈哈哈
+say	[Woeon]\nOh, hi there!	[衛恩]\n喔，你好啊！
+menu	The Dealer and his Collection	商人與他的蒐集品
+say	^4d4dffThere is no Spiritual Protection to give to Woeon.^000000	^4d4dff沒有可以給衛恩的驅魔十字架。^000000
+say	[Woeon]\nPhew~ A new Spiritual Protection?\nIs it an officially made protective charm? Imelda does some fine work.\nI'm thankful to you as well, of course.	[衛恩]\n呼～新的驅魔十字架？\n這是正式做出來的護身符嗎？宜美達的手藝真好。\n當然，也很感謝你。
+say	-Delivered Spiritual Protection to Woeon.-	-把驅魔十字架交給了衛恩。-
+say	-With Woeon as last, all Spiritual Protections have been delivered.-	-送到衛恩這裡為止，驅魔十字架已經全部送完了。-
+say	[Woeon]\nSpiritual Protection?\nMine still works fine.\nVery effective indeed.	[衛恩]\n驅魔十字架？\n我的還很有效。\n真的非常有效。
+say	[Woeon]\nYes, I collect various by-products from monsters.\nIn fact, I'm collecting Jejellopys here...	[衛恩]\n對，我在蒐集各種魔物的掉落物。\n其實，我在這裡收購光澤傑勒比結晶……
+say	[Woeon]\nIt's too much for you.\nThings can get pretty ugly around here, you see.\nI'll let you have at it once you're stronger, my friend!	[衛恩]\n這對你來說太難了。\n你知道的，這附近的狀況可能會變得很糟。\n等你變強了再讓你來做吧，朋友！
+say	[Woeon]\nOh, the Jejellopy collecting?\nI have enough for today.\nCome back again tomorrow.	[衛恩]\n喔，蒐集光澤傑勒比結晶的事嗎？\n今天的量已經夠了。\n明天再來吧。
+say	[Woeon]\nOh, yes yes.\nYou're going to collect Jejellopy today as well?\nI know it's a difficult job... But you do it so well.	[衛恩]\n喔，對對對。\n你今天也要去蒐集光澤傑勒比結晶嗎？\n我知道這工作很辛苦……不過你做得真好。
+menu	I'm too busy today.	我今天太忙了。
+say	[Woeon]\nIs that so? So it is then.\nCome stop by when you need some work.	[衛恩]\n這樣啊？那就算了。\n需要工作的時候再來坐坐吧。
+say	[Woeon]\nAs usual, bring me 30 Jejellopys, please.\nYou can get them from the Jejelings.	[衛恩]\n跟往常一樣，請帶30個光澤傑勒比結晶來。\n可以從食人波利身上取得。
+say	[Woeon]\nHmm? I don't think you have enough.\nI asked you for 30 Jejellopys. Business is business I'm afraid.	[衛恩]\n嗯？我看數量好像不夠喔。\n我要的是30個光澤傑勒比結晶。生意就是生意，抱歉啦。
+say	[Woeon]\nOh, you have the requested numbers?\nI'll take them from here.\nYou have no need for them, right?	[衛恩]\n喔，數量都帶齊了？\n那我就收下了。\n你也用不到這些吧？
+say	[Woeon]\nSo I have all the Jejellopys...\nCome back again!	[衛恩]\n光澤傑勒比結晶都收齊了……\n歡迎再來！
+say	[Woeon]\nAs you can see, I'm a Collection Dealer.\nI trade all kinds of monster or animal by-products.	[衛恩]\n你也看到了，我是蒐集品商人。\n各種魔物或動物的掉落物我都有在買賣。
+say	[Woeon]\nThey're used as materials for manufactured goods.\nOf course, the most preferred in Port Malaya is from the monster Jejeling..	[衛恩]\n這些東西會拿去當作製品的材料。\n當然，在馬來港最受歡迎的是食人波利身上的東西……
+say	[Woeon]\nJejellopy can be acquired from the Jejeling.\nCan you get me 30 Jejellopys?	[衛恩]\n光澤傑勒比結晶可以從食人波利身上取得。\n你能幫我收集30個光澤傑勒比結晶嗎？
+menu	Yeah, sure.	好啊，沒問題。
+say	[Woeon]\nIs that so. Such a shame.\nCome back when you need some work.	[衛恩]\n這樣啊。真可惜。\n需要工作的時候再來吧。
+say	[Woeon]\nGood, I trust you can do it.\nRemember, 30 Jejellopys.	[衛恩]\n好，我相信你辦得到。\n記住，30個光澤傑勒比結晶。
+say	[Pandoi]\n...Gasp!\nGo... Go away!	[潘朵伊]\n……啊！\n走……走開！
+say	[Pandoi]\nPlease..\nCouldn't you help a guy out here, just for the sake of it?\nDo you really think ignoring me is the best option?!	[潘朵伊]\n拜託……\n就當作做好事，幫幫我不行嗎？\n你真的覺得不理我是最好的選擇嗎？！
+say	[Pandoi]\nNow look here.\nPlease give me just a peek..\nIt's just a button...	[潘朵伊]\n喂，聽我說。\n拜託讓我看一眼就好……\n只是一顆鈕扣而已……
+say	[Pandoi]\nHello there!\nI've heard of your prestige.\nI was wondering if I could receive something to prove that I've met you in person...	[潘朵伊]\n你好啊！\n我久仰你的大名了。\n不知道能不能給我一樣東西，證明我親眼見過你……
+say	[Pandoi]\nOh... You're surprised because I'm suddenly so nice to you.\nI heard the news you fought off the ghosts.\nThat's brilliant!	[潘朵伊]\n喔……你很驚訝我突然對你這麼好吧。\n我聽說你把亡靈打跑的消息了。\n太了不起了！
+say	[Pandoi]\nWith an item of your spirit, it would scare away the ghosts, wouldn't it?\nPlease, be generous, I beg you...	[潘朵伊]\n只要有一樣帶著你靈魂力量的東西，就能把亡靈嚇跑吧？\n拜託你大方一點，求求你……
+say	[Pandoi]\nPhew... Life is so tough these days.\nWhy did ghosts come along to bother me so.\nI wish I had a lucky charm or something...	[潘朵伊]\n呼……最近日子真難過。\n為什麼亡靈偏偏要來煩我。\n真希望我有個幸運符什麼的……
+say	[Pandoi]\nPlease...\nCouldn't you help a guy out here, just for the sake of it?\nDo you really think ignoring me is the best option?!	[潘朵伊]\n拜託……\n就當作做好事，幫幫我不行嗎？\n你真的覺得不理我是最好的選擇嗎？！
+say	[Pandoi]\nNow that I have confidence, the only thing left for me to do is charge to the hospital or field for material!\nBu... But, I'm too scared...	[潘朵伊]\n現在我有信心了，接下來只要衝去醫院或原野找材料就行了！\n可……可是，我好怕……
+say	[Pandoi]\nWh, what, you've finally decided to help me?!\nYou're going to give Pandoi a gift of peace?!	[潘朵伊]\n什、什麼，你終於決定要幫我了？！\n你要送潘朵伊平安的禮物了？！
+say	[Pandoi]\nGreat! I knew you'd come back!\nYes... Now that I have some of your spirit, I can rest well at night.	[潘朵伊]\n太好了！我就知道你會回來！\n對……現在有了你的靈魂力量，我晚上可以好好睡覺了。
+say	- Gave Pandoi the Holy Water and Blue Gemstone.-	- 把聖水和藍色魔力礦石交給了潘朵伊。-
+say	-With Pandoi as last, I think I've given enough Holy Artifacts.-	-送到潘朵伊這裡為止，聖物應該已經發得夠多了。-
+say	[Pandoi]\nSil... Silver. I need silver, please.\nI thought I could get the silver once the ghosts are gone, but I can't...	[潘朵伊]\n銀……銀。拜託，我需要銀。\n我本來以為亡靈不見了就能拿到銀，結果還是拿不到……
+say	[Pandoi]	[潘朵伊]
+say	You know. {*}. You are my hero for becoming stronger. I look up to you!	你知道嗎，{*}。你變得那麼強，是我的英雄。我好崇拜你！
+say	I've seen you, {*} beating those Jejelings outside the town. The energy... I... I was so impressed!	我看到{*}在城外打那些食人波利了。那股氣勢……我……我好佩服！
+say	You, {*}, lit up my soul. It sparkles, you know. No? You don't?	{*}，你點亮了我的靈魂。它在閃閃發光喔，你知道嗎？不知道？你不知道嗎？
+say	As far as I can see, recently, {*} is the most diligent person around. He's like a god of hard work.	依我看，最近最勤勞的人就是{*}了。簡直就像努力之神。
+say	{*}made a huge discovery. A dragon, they say.	{*}有了重大發現。聽說是一條龍。
+say	Hello there?!	你好啊？！
+menu	Silver Blade.	銀之刃。
+menu	Silver Cross	銀十字架
+say	[Pandoi]\nI appreciate you taking care of the expiration dates of my Spiritual Protection.\nI think mine's good for now. \nWhen it wear's out, I'll ask you for another one!	[潘朵伊]\n謝謝你幫我注意驅魔十字架的有效期限。\n我的應該還能用。\n等它失效了，我再跟你要一個新的！
+say	^4d4dffThere is no Spiritual Protection to give to Pandoi.^000000	^4d4dff沒有可以給潘朵伊的驅魔十字架。^000000
+say	[Pandoi]\nGood. A new Spiritual Protection.\nIt's always good to know that you won't see those black things again!	[潘朵伊]\n太好了，新的驅魔十字架。\n知道不會再看到那些黑色的東西，真讓人安心！
+say	-Delivered Spiritual Protection to Pandoi.-	-把驅魔十字架交給了潘朵伊。-
+say	-With Pandoi as last, all Spiritual Protections have been delivered.-	-送到潘朵伊這裡為止，驅魔十字架已經全部送完了。-
+say	[Pandoi]\nHmm... To make a Silver Blade, you need silver.\nI could melt Silver Bracelets to get silver.\nSilver Bracelets can be acquired at the hospital.	[潘朵伊]\n嗯……要做銀之刃需要銀。\n我可以把純銀手環熔掉取得銀。\n純銀手環可以在醫院裡取得。
+say	[Pandoi]\nHowever, I don't think you can make it right now. I'm sorry, it's just too much for you!\nIf you go in there like that... You'll never make it out alive!	[潘朵伊]\n不過，我覺得你現在還辦不到。抱歉，這對你來說實在太難了！\n要是你就這樣進去……一定沒辦法活著出來的！
+say	[Pandoi]\nWhere are the Silver Bracelets?\nI know you're invincible...\nBut I must have a Silver Bracelet to make a Silver Blade.	[潘朵伊]\n純銀手環在哪裡？\n我知道你天下無敵……\n但要做銀之刃，我一定要有純銀手環。
+say	[Pandoi]\n10 Silver Bracelets!\nRegardless of how many of them you hinder, I need 10 Silver Bracelets!!\nNow it is in your hands!	[潘朵伊]\n10個純銀手環！\n不管你打倒多少隻，我都需要10個純銀手環！！\n現在就看你的了！
+say	[Pandoi]\nRespect, all the way!\nYou fought them off and brought the Silver Bracelets as well.	[潘朵伊]\n真是太佩服你了！\n你把它們打跑，還帶回了純銀手環。
+say	[Pandoi]\nFrom this day on, I shall try to smelt a new silver weapon..!!\nI will pound and beat at them until I am left with a fine silver blade in my hands...!!	[潘朵伊]\n從今天起，我要試著打造新的銀製武器……！！\n我會一直敲、一直打，直到手上出現一把精良的銀之刃為止……！！
+say	[Pandoi]\nIt's not much, but here's something for the troubles you went through to get the Silver Bracelets.\nIf I fail... I'll ask of you the task again!	[潘朵伊]\n雖然不多，這是謝謝你辛苦幫我拿純銀手環的。\n如果我失敗了……再拜託你一次！
+say	[Pandoi]\nThe village hospital holds the most hideous things inside.\nI'm not sure what exactly... Whatever's in there, I'm not willing to go near it...	[潘朵伊]\n村裡的醫院裡面有最可怕的東西。\n我也不確定到底是什麼……不管裡面是什麼，我都不想靠近……
+say	[Pandoi]\nPlease get rid of those rumored monsters and get those Silver Bracelets.\nYou're the only one I can trust!	[潘朵伊]\n拜託你去消滅傳聞中的那些魔物，把純銀手環拿回來。\n我能相信的只有你了！
+say	[Pandoi]\nI still have some silver to smelt.\nI'll request more if I fail again.	[潘朵伊]\n我還有一些銀要熔煉。\n如果又失敗了，我會再拜託你的。
+say	[Pandoi]\nOh... what am I to do?\nI've wasted the precious materials you brought back for me...	[潘朵伊]\n喔……我該怎麼辦？\n你幫我帶回來的珍貴材料都被我浪費掉了……
+say	[Pandoi]\nMaybe I'm not supposed to be a blacksmith!\nI'm good with crafting silver, though!	[潘朵伊]\n也許我根本不適合當鐵匠！\n不過我做銀飾倒是很拿手！
+menu	I'll get you the materials. Cheer up.	我會幫你拿材料的。打起精神來。
+menu	Give up. It's a lot easier when you do.	放棄吧。放棄會輕鬆很多。
+say	[Pandoi]\n... You're right...\nI'll never be able to make a Silver Blade...\nGive up... I thought you'd cheer me up.. I'm a little disappointed in you.	[潘朵伊]\n……你說得對……\n我永遠做不出銀之刃的……\n叫我放棄……我還以為你會鼓勵我……對你有點失望。
+say	[Pandoi]\nI knew I could count on you!\nI knew I could count on you!\n10 Silver Bracelets, please.	[潘朵伊]\n我就知道可以靠你！\n我就知道可以靠你！\n麻煩你帶10個純銀手環來。
+say	[Pandoi]\nPandoi will always smile at you~\n*Grin*	[潘朵伊]\n潘朵伊永遠都會對你微笑～\n（嘻嘻）
+say	[Pandoi]\nSilver Blade!\nIt's great. Wonderful! The holy blade to carve all evil with one stroke...!	[潘朵伊]\n銀之刃！\n太棒了。太完美了！能一刀斬盡所有邪惡的神聖之刃……！
+say	[Pandoi]\nI want to be a noted blacksmith by making a Silver Blade.\nHowever, I cannot get the materials.	[潘朵伊]\n我想做出銀之刃，成為知名的鐵匠。\n可是我拿不到材料。
+say	[Pandoi]\nI heard that they wore silver bracelets as recognition at the hospital.\nBut when I got there, it was not the hospital that I used to know.	[潘朵伊]\n聽說醫院裡的人都戴著純銀手環當作識別。\n可是我到了那裡，那已經不是我以前認識的醫院了。
+say	[Pandoi]\nCould you slay the horrible creepers and get me the Silver Bracelets?	[潘朵伊]\n你能幫我消滅那些可怕的怪物，把純銀手環拿回來嗎？
+menu	Indeed!	當然！
+menu	No. Way.	不要。絕對不要。
+say	[Pandoi]\n... You're right...\nI'll never make a Silver Blade...\nSuch plain expression of disgust. You know what? I hate the idea now.	[潘朵伊]\n……你說得對……\n我永遠做不出銀之刃的……\n這麼直接地表現出厭惡。你知道嗎？我現在也討厭這個主意了。
+say	[Pandoi]\nI knew it!\nTeach those things at the hospital some manners...\nAnd bring back 10 Silver Bracelets, please.	[潘朵伊]\n我就知道！\n去教教醫院裡那些東西什麼叫禮貌……\n然後麻煩你帶10個純銀手環回來。
+say	[Pandoi]\nYou need Silver Crosses?\nPandoi will make them for you!\nStill, I cannot create something out of the blue, so I'll be needing some silver.	[潘朵伊]\n你需要銀十字架？\n潘朵伊幫你做！\n不過我也不能憑空變出來，所以需要一些銀。
+say	[Pandoi]\nI could make one Silver Cross for ^4d4dff2 Silver Bracelets^000000 the monsters hold there...\nIf you have Silver Bracelets, I could make Silver Crosses with them.	[潘朵伊]\n那裡的魔物身上帶的^4d4dff純銀手環2個^000000，我可以做成1個銀十字架……\n如果你有純銀手環，我就能用它們做銀十字架。
+menu	Make 1 Silver Cross	製作1個銀十字架
+menu	Make 6 Silver Crosses	製作6個銀十字架
+menu	Input Number	輸入數量
+say	[Pandoi]\nYou need at least {*} Silver Bracelets to make {*} Silver {*}.	[潘朵伊]\n至少需要{*}個純銀手環，才能做出{*}個銀十字架（Silver {*}）。
+say	[Pandoi]\nHow many Silver Crosses do you need?\nI can make up to 50 at a time.	[潘朵伊]\n你需要幾個銀十字架？\n我一次最多可以做50個。
+say	[Pandoi]\nDon't need Silver Crosses?\nWell, I can take a rest then. Ha ha ha ha~	[潘朵伊]\n不需要銀十字架？\n那我可以休息了。哈哈哈哈～
+say	[Pandoi]\nA maximum of 50 at a time!	[潘朵伊]\n一次最多50個！
+say	[Pandoi]\nTo make {*} Silver {*}, I need at least {*} Silver Bracelets.	[潘朵伊]\n要做{*}個銀十字架（Silver {*}），至少需要{*}個純銀手環。
+say	[Pandoi]\nI'll be here if you need me!	[潘朵伊]\n需要我的話，我就在這裡！
+say	[Pandoi]\nIt'll take just a second.\nPandoi can do it in a jiffy!	[潘朵伊]\n一下子就好。\n潘朵伊馬上就能做好！
+say	[Pandoi]\nLook at this!\nVery nice indeed.\nI should've been a craftsman, not a blacksmith!	[潘朵伊]\n你看！\n做得真不錯。\n我應該去當工匠，而不是當鐵匠的！
+say	[Pedro the Sailor]\nOh... This ship's not in service.\nOr rather, it can't set sail. *Snigger*\nI'm seeing ghosts. I think it's my time to die.	[船員 裴多樂]\n喔……這艘船沒有在營運。\n應該說是沒辦法出航啦。（竊笑）\n我看到亡靈了。我大概命不久矣了。
+say	- Pedro the Sailor seems to have given up, but he can't take his gaze off of me.-	- 船員 裴多樂好像已經放棄了，但他的視線一直離不開我。-
+say	[Pedro the Sailor]\nOh, you're th... The one who fends off ghosts at the wave of a hand?!\nCould you stay for a bit and hear me out?!	[船員 裴多樂]\n喔，你、你就是那個揮揮手就能把亡靈趕走的人？！\n可以留下來聽我說幾句嗎？！
+say	[Pedro the Sailor]\nOh, a solid denial.\nYou just impaled my last glimpse of hope.\nMaybe I wasn't persuasive enough...	[船員 裴多樂]\n喔，斬釘截鐵地拒絕了。\n你剛剛刺穿了我最後一絲希望。\n也許是我說得不夠有說服力……
+say	[Pedro the Sailor]\nStraight to the point, this town is a den of ghosts!\nSigh... I've been a sailor for quite a while and went to a lot of places, but this I never experienced before.	[船員 裴多樂]\n開門見山地說，這個鎮根本就是亡靈的巢穴！\n唉……我當船員很久了，去過很多地方，但這種事還是頭一遭。
+say	[Pedro the Sailor]\nYou see that ship there?\nIt's a small ferry, but it also stopped service because of these darn ghosts!	[船員 裴多樂]\n看到那邊那艘船了嗎？\n那是一艘小渡船，也因為這些該死的亡靈停駛了！
+say	[Pedro the Sailor]\nIt looks okay from the outside, but it's full of ghost, I tell ya.\nBut the way I heard it, they're afraid of you, right?	[船員 裴多樂]\n從外面看起來沒什麼，但我跟你說，裡面全是亡靈。\n不過我聽說，它們很怕你，對吧？
+menu	Oh no, you too...	喔不，連你也……
+menu	Not my buttons!	別打我鈕扣的主意！
+say	[Pedro the Sailor]\nI see many have already asked you for some of your stuff for charms, huh.\nCan I budge in that line too?	[船員 裴多樂]\n看來已經有很多人跟你要東西當護身符了啊。\n我也可以插個隊嗎？
+say	[Pedro the Sailor]\nI need to have some sincere conversations with that ghost over there.\nBut the spirit is too strong for me to approach.	[船員 裴多樂]\n我得跟那邊的亡靈好好談一談。\n但它的靈力太強了，我靠近不了。
+say	[Pedro the Sailor]\n...........That was a lame story.\nAnd it's not easy to give away your stuff to someone else.	[船員 裴多樂]\n…………這故事真遜。\n而且要把自己的東西送給別人也不容易。
+say	[Pedro the Sailor]\nSigh...\nThis is so awkward.	[船員 裴多樂]\n唉……\n真尷尬。
+say	[Pedro the Sailor]\nAnyway, now that I have what they hate...\nNow's the time to charge into my ship...!	[船員 裴多樂]\n總之，現在我有它們討厭的東西了……\n是時候衝進我的船裡了……！
+say	^4d4dffPrepare and give Blue Gemstone and Holy Water.^000000	^4d4dff準備好藍色魔力礦石和聖水送給他吧。^000000
+say	[Pedro the Sailor]\nWhat? I can sense something refreshing in your hands. What is it?	[船員 裴多樂]\n咦？我感覺到你手上有種清新的東西。那是什麼？
+say	[Pedro the Sailor]\nYou're giving it to me?\nGhosts will hate it?\nThat's wonderful news!	[船員 裴多樂]\n要給我嗎？\n亡靈會討厭這個？\n真是太好了！
+say	[Pedro the Sailor]\nPedro, at your service!\nAfter you're finished with the ghosts here, I'll take on my ship to the end of the world!	[船員 裴多樂]\n裴多樂隨時為你效勞！\n等你解決了這裡的亡靈，我就開著我的船帶你到天涯海角！
+say	- Gave Pedro the Sailor the Holy Water and Blue Gemstone. -	- 把聖水和藍色魔力礦石交給了船員 裴多樂。 -
+say	-With Pedro the Sailor as last, I think I gave enough Holy Artifacts.-	-送到船員 裴多樂這裡為止，聖物應該已經發得夠多了。-
+say	-Pedro the Sailor looks determined.-	-船員 裴多樂看起來下定了決心。-
+say	[Pedro the Sailor]\nWhoa... Did you see that?\nThose black souls just came up and disappeared.\nWell, living the dream, eh?	[船員 裴多樂]\n哇……你看到了嗎？\n那些黑色的靈魂一冒出來就消失了。\n真像在做夢一樣啊，對吧？
+menu	About the Ferry Ride	關於搭乘渡船
+say	[Pedro the Sailor]\nThe Spiritual Protection you gave me before works fine.\nI'm good for now.\nIt's still up for the fight!	[船員 裴多樂]\n你之前給我的驅魔十字架還很有效。\n我現在還不需要。\n它還能繼續奮戰呢！
+say	^4d4dffThere is no Spiritual Protection to give to Pedro the Sailor.^000000	^4d4dff沒有可以給船員 裴多樂的驅魔十字架。^000000
+say	[Pedro the Sailor]\nA newly made Spiritual Protection.\nAlright. I'll go at them with this one today.	[船員 裴多樂]\n新做好的驅魔十字架。\n好。今天我就帶著這個去對付它們。
+say	-Delivered the Spiritual Protection to Pedro the Sailor.-	-把驅魔十字架交給了船員 裴多樂。-
+say	-With Pedro the Sailor as last, all Spiritual Protections have been delivered.-	-送到船員 裴多樂這裡為止，驅魔十字架已經全部送完了。-
+say	[Pedro the Sailor]\nHmm... Don't you remember me talking about ghosts?\nThe Ferry is full of ghosts.\nWait, was it one or many?	[船員 裴多樂]\n嗯……你不記得我說過亡靈的事嗎？\n渡船上全是亡靈。\n等等，是一隻還是很多隻來著？
+say	[Pedro the Sailor]\nWhatever. For you and your current condition, it's out of the question.\nYes. You can't do it. You'll be dragged out in a body bag.	[船員 裴多樂]\n不管了。以你現在的狀況，想都別想。\n對，你辦不到的。你會被裝在屍袋裡拖出來。
+say	[Pedro the Sailor]\nNow I'm not going to stand here and wait for that to happen. No way.	[船員 裴多樂]\n我可不打算站在這裡等著那種事發生。絕對不要。
+say	[Pedro the Sailor]\nI'm sorry, but didn't I say something about ghosts over there?\nIt can't set sail because of that.	[船員 裴多樂]\n不好意思，我不是說過那邊有亡靈嗎？\n就是因為這樣才沒辦法出航。
+say	[Pedro the Sailor]\nSo what's this whole ghost story about?\nHmmm..........\nIt's a long story...	[船員 裴多樂]\n你問這整個亡靈的故事是怎麼回事？\n嗯…………\n說來話長……
+say	[Pedro the Sailor]\nI knew it.\nThough, it's not such a boring story.\nAfter all, it is a ghost story.	[船員 裴多樂]\n我就知道。\n不過，這故事並不無聊。\n畢竟是個鬼故事嘛。
+say	[Pedro the Sailor]\nThe story goes back to when I first made port here.\nIt was a nerve racking first time as a liner manager.	[船員 裴多樂]\n故事要從我第一次在這裡靠港說起。\n那是我第一次當定期船的負責人，緊張得要命。
+say	[Pedro the Sailor]\nI was ready to disembark when I saw something I simply could not believe.\nBlack haze was swarming to the port from all over town.	[船員 裴多樂]\n我正準備下船的時候，看到了一個完全無法置信的景象。\n黑色的霧氣從鎮上的四面八方湧向港口。
+say	[Pedro the Sailor]\nAt first, I thought it was just a very thick smog.\nAs the days went by, it became clear as to what it was.\nIt was a swarm of souls.	[船員 裴多樂]\n一開始，我還以為只是很濃的煙霧。\n過了幾天，才搞清楚那到底是什麼。\n那是一大群靈魂。
+say	[Pedro the Sailor]\nA very unpleasant group of souls indeed.\nSome were wailing some horrible cries around the Ferry about to set sail...	[船員 裴多樂]\n真的是一群非常討厭的靈魂。\n有些在準備出航的渡船周圍發出可怕的哀號……
+say	[Pedro the Sailor]\nAfter that incident, that ship stayed on that spot until this day.\nWhy? Because they took over the ship! It's haunted!	[船員 裴多樂]\n那件事之後，那艘船就一直停在那裡直到今天。\n為什麼？因為它們佔領了那艘船！船鬧鬼了！
+say	[Pedro the Sailor]\nIf you don't believe me, see for yourself.\nThen you'll believe me.	[船員 裴多樂]\n不相信的話，你自己去看看。\n看了你就會相信了。
+say	[Pedro the Sailor]\nIf you want to know, go and see for yourself and get on it.	[船員 裴多樂]\n想知道的話，就自己去看看，上船去吧。
+say	[Pedro the Sailor]\nSoul of a Little Girl?\nWhat about all them bullying ones?\nThey came and went?	[船員 裴多樂]\n小女孩的靈魂？\n那些欺負人的傢伙呢？\n來了又走了？
+say	[Pedro the Sailor]\nI don't understand.\nMaybe the Leader Mumbaki will know what to do.	[船員 裴多樂]\n我搞不懂。\n也許首領夢巴奇會知道該怎麼辦。
+say	[Pedro the Sailor]\nHmm... A floral tribute to soothe the soul....\nYou want to hear its story after it calms down?\nWell... Good luck.	[船員 裴多樂]\n嗯……用獻花來安撫靈魂……\n你想等它平靜下來再聽它的故事？\n這個嘛……祝你好運。
+say	[Pedro the Sailor]\nIt can't be helped for the Ferry to set sail again.\nI can't go near it because of those mean ones.	[船員 裴多樂]\n渡船要再次出航是不可能了。\n因為那些兇惡的傢伙，我根本靠近不了。
+say	[Pedro the Sailor]\nNow I'm asking you to do this not because I can't be bothered,\nbut because I simply can't do it myself.	[船員 裴多樂]\n我拜託你做這件事，不是因為我懶得做，\n而是因為我自己真的做不到。
+say	[Pedro the Sailor]\nDid Mumbaki bless the flower?\nI hope this works...\nI wish you all the luck!!	[船員 裴多樂]\n夢巴奇祝福過花了嗎？\n希望這樣有效……\n祝你好運！！
+say	[Pedro the Sailor]\nI hope you can negotiate with success!\nI'll take care of those rude ones outside the ship the best I can.	[船員 裴多樂]\n希望你能談判成功！\n船外那些沒禮貌的傢伙，我會盡力對付的。
+say	[Pedro the Sailor]\nI see.\nPerhaps the Ferry can move again...\nThank you for all you've done for us.	[船員 裴多樂]\n原來如此。\n也許渡船又能動了……\n謝謝你為我們做的一切。
+say	[Pedro the Sailor]\nI'd better get ready to set sail then.\nIt's not much, but this is for you.\nIf we can get back in business, I'll take you to Izlude for just 1000z.	[船員 裴多樂]\n那我最好準備出航了。\n雖然不多，這個給你。\n等我們恢復營業，只要1000z就載你去依斯魯得島。
+say	[Pedro the Sailor]\nIf you want to go to Alberta, use the big ship over there.\nThis little one goes to Izlude.\nThat will be 1000z.	[船員 裴多樂]\n要去艾爾貝塔的話，請搭那邊的大船。\n這艘小船是開往依斯魯得島的。\n船費是1000z。
+menu	That's a rip off!	這是坑錢吧！
+say	[Pedro the Sailor]\nWhat?!\nHow much do you pay for the Alberta Liner to get here!?\nCall this a rip off... You think I'm doing charity?	[船員 裴多樂]\n什麼？！\n你搭艾爾貝塔的定期船來這裡付了多少錢！？\n說這是坑錢……你以為我在做慈善嗎？
+say	[Pedro the Sailor]\nThe price is 1000 zeny.\nI can't help you there~	[船員 裴多樂]\n價錢是1000 Zeny。\n這我也沒辦法～
+say	[Pedro the Sailor]\nThank you~\nLet's go before the ghosts come back!	[船員 裴多樂]\n謝謝～\n趁亡靈回來之前出發吧！
+say	[Pedro the Sailor]\nYou know what to do.\nGather the flowers and take it to Mumbaki to get an Offering Bouquet made.	[船員 裴多樂]\n你知道該怎麼做。\n把花收集好，拿去給夢巴奇做成悼念花圈。
+say	[Pedro the Sailor]\nGive the Bouquet to Miss Diwata to cheer her up.\n....Thank you.	[船員 裴多樂]\n把花束送給狄瓦泰小姐，讓她開心一點吧。\n……謝謝你。
+say	[Pedro the Sailor]\nDiwata is calm!\nI can even feel the difference out here.\nI am always in your debt.	[船員 裴多樂]\n狄瓦泰平靜下來了！\n我在外面都能感覺到不一樣。\n我永遠欠你一份人情。
+say	[Pedro the Sailor]\nYou know what? Why don't you do this on a more regular basis?\nI think you kind of like doing it.	[船員 裴多樂]\n你知道嗎？你乾脆定期來做這件事怎麼樣？\n我覺得你好像還挺喜歡的。
+say	[Pedro the Sailor]\nAh, the thing is...\nWe can't go right now..\nYou see, the ghosts are back...\nI'm fed up with nuisance.	[船員 裴多樂]\n啊，事情是這樣的……\n我們現在沒辦法出發……\n你也知道，亡靈又回來了……\n我真是受夠這些麻煩了。
+say	[Pedro the Sailor]\nI mean... Miss Diwata... Isn't feeling very well and, even with the Spiritual Protection\na normal person can't stand it.	[船員 裴多樂]\n我是說……狄瓦泰小姐……心情不太好，就算有驅魔十字架，\n普通人也受不了。
+menu	I see. Take care then.	原來如此。那你保重。
+menu	How about a Floral Tribute?	要不要獻花呢？
+say	[Pedro the Sailor]\nI'm glad you understand.\nSigh...	[船員 裴多樂]\n謝謝你的諒解。\n唉……
+say	[Pedro the Sailor]\nHmmm. That would be nice.\nIf she can be soothed with flowers...!\nGood luck.	[船員 裴多樂]\n嗯。那樣很好。\n如果用花就能安撫她的話……！\n祝你好運。
+say	- A creepy Little Girl is standing.\nAs our eyes meet, a chill runs down my spine with goose bumps all over. -	- 一個詭異的小女孩站在那裡。\n和她四目相交的瞬間，一股寒意竄上背脊，全身起滿雞皮疙瘩。 -
+say	[Diwata]\nAre you here to bully Diwata too?\nI won't have it!	[狄瓦泰]\n你也是來欺負狄瓦泰的嗎？\n我才不會讓你得逞！
+say	-I was thrown out after the Little Girl's low creepy voice and flash from her eyes.-	-小女孩用低沉詭異的聲音說完，眼睛一閃，我就被趕了出去。-
+menu	Wait! I just want to talk!	等等！我只是想跟你說話！
+say	[Diwata]\nThen who are they behind you?\nYou're one of them!	[狄瓦泰]\n那你背後那些是誰？\n你跟它們是一夥的！
+say	- Familiar souls are approaching Diwata. -	- 熟悉的靈魂們正在靠近狄瓦泰。 -
+menu	You're from that..!	你們是那時候的……！
+say	[{*}]\nJust as I thought! You're afraid of me?!\nStand aside!\nI need to talk to her.	[{*}]\n果然沒錯！你們怕我吧？！\n讓開！\n我要跟她說話。
+say	[Diwata]\nI don't know why they're backing away...\nYou get out of my sight too!	[狄瓦泰]\n我不知道它們為什麼要退開……\n你也給我滾！
+say	-I was thrown out after the Little Girl's annoyed cry and flash from her eyes.-	-小女孩不耐煩地大叫，眼睛一閃，我就被趕了出去。-
+say	[Diwata]\nEnough!	[狄瓦泰]\n夠了！
+say	-I was thrown out after the Little Girl's resolute cry and flash from her eyes.-	-小女孩堅決地大叫，眼睛一閃，我就被趕了出去。-
+say	[Diwata]\nYou crawled back in?\nGet out-!!!!!	[狄瓦泰]\n你又爬回來了？\n滾出去－！！！！！
+say	-I was thrown out after the Little Girl's screeching cry and flash from her eyes.-	-小女孩尖聲大叫，眼睛一閃，我就被趕了出去。-
+say	- The soul of Little Girl Diwata is looking at me fiercely.\nNo Offering Bouquet...!!!	- 小女孩狄瓦泰的靈魂兇狠地瞪著我。\n沒有悼念花圈……！！！
+say	-I was thrown out with a remote look from her.-	-她用冷淡的眼神一看，我就被趕了出去。-
+say	- The soul of Little Girl Diwata is looking at me fiercely. -\n- The Offering Bouquet... -	- 小女孩狄瓦泰的靈魂兇狠地瞪著我。 -\n- 悼念花圈…… -
+menu	Throw it to the Little Girl.	把花丟給小女孩。
+menu	Slide it across on the floor.	把花從地上滑過去。
+say	- I threw the bouquet before she could toss me out, and she catches in surprise...\nShe won't toss me... far, now that she has the flower.-	- 在她把我趕出去之前，我先把花束丟了過去，她吃驚地接住了……\n既然她拿到花了，應該不會……把我趕太遠了吧。-
+say	- I slid the flower across the floor to her. She looks puzzled. -	- 我把花從地上滑過去給她。她一臉疑惑。 -
+say	[Diwata]\nWhat is the meaning of this?\nYou're not an enemy?	[狄瓦泰]\n這是什麼意思？\n你不是敵人？
+say	[Diwata]\nWhat? You're an outsider too?\nHa, so live ones are allowed and I'm not?	[狄瓦泰]\n什麼？你也是外地人？\n哈，所以活人就可以，我就不行？
+say	[Diwata]\nNow there's the stereotype of countryside people over outsiders.\nI am so annoyed. I feel like wiping them off the map.	[狄瓦泰]\n又來了，鄉下人對外地人的刻板印象。\n真是氣死我了。好想把他們從地圖上抹掉。
+say	[Diwata]\nWhat? I shouldn't?\nWhy should I not?\nI'm stalling the ship?	[狄瓦泰]\n什麼？我不應該這樣？\n為什麼不行？\n是我害船開不了？
+say	[Diwata]\nI was going to hear you out because of the flowers\nbut you're telling me lies?!	[狄瓦泰]\n看在花的份上我本來想聽你說的，\n結果你在騙我？！
+say	[Diwata]\nSo you're saying that I brought these hillbillies on this ship\nand that fighting with them is causing the stall?	[狄瓦泰]\n你是說，是我把這些鄉巴佬引到這艘船上，\n然後跟他們打架才害船開不了？
+say	[Diwata]\n... Hmm... Humph. It wasn't what I was intending to do.\nBut they're the ones who're getting on my nerves!	[狄瓦泰]\n……嗯……哼。我又不是故意的。\n是他們先惹我生氣的！
+say	[Diwata]\n... I can't get off anyway.\nWhich means that I could feel bad again. Got it?	[狄瓦泰]\n……反正我也下不了船。\n也就是說我可能又會不高興。懂了嗎？
+say	[Diwata]\n... I'll try to keep it in today.\nIt's not because I like the flowers or because I like having company!\nIt's because I was treated the same way as those cheap ghosts!	[狄瓦泰]\n……今天我會試著忍住。\n才不是因為我喜歡花，也不是因為喜歡有人陪！\n是因為我被當成跟那些廉價亡靈一樣！
+say	[Diwata]\nNow if you'll excuse me.\nAnd I'll be clear. I'm not going to hold my temper for so long.	[狄瓦泰]\n好了，你可以走了。\n我先說清楚，我可沒辦法一直忍著不發脾氣。
+say	[Diwata]\nNow, g... go away!	[狄瓦泰]\n好了，走……走開啦！
+say	[Diwata]\nI promise I'll be a good little girl if those hillbillies leave me alone.\nIf they bother me again, however, I won't be.	[狄瓦泰]\n只要那些鄉巴佬不來煩我，我保證會當個乖小孩。\n不過，要是他們又來煩我，我可就不保證了。
+say	[Diwata]\nSurprisingly enough, I'm doing fine.\nOf course I'm tense for when they return,\nbut, as always, I'll win.	[狄瓦泰]\n說來意外，我過得還不錯。\n當然，我還是很緊張他們什麼時候會回來，\n不過跟往常一樣，我會贏的。
+say	[Diwata]\nThen the poor crew will cry again\nI just can't calm myself down after a fight.	[狄瓦泰]\n然後那些可憐的船員又要哭了。\n打完架之後我就是沒辦法冷靜下來。
+say	[Diwata]\nThe flowers you bring makes me calm down.\n....\n.. It's not because I miss people or I like the flowers. Don't take it the wrong way.	[狄瓦泰]\n你帶來的花讓我平靜下來。\n……\n……才不是因為我想念人群或是喜歡花喔。不要誤會了。
+say	[Diwata]\nGet lost!\nWhat? Oh, it's you.\nThose hillbillies came back again!\nI'm going to kill them!	[狄瓦泰]\n滾開！\n什麼？喔，是你啊。\n那些鄉巴佬又回來了！\n我要殺了他們！
+say	[Diwata]\nIt's good to look at flowers from abroad~\nDo all flowers from the warm parts of the world smell so nice?	[狄瓦泰]\n看看外地的花真好～\n溫暖地方的花都這麼香嗎？
+say	[Diwata]\nDarn it! Have you come for more?!\nWhat?\nOh. It's you?\nI'm really depressed right now.	[狄瓦泰]\n可惡！你們又來了嗎？！\n什麼？\n喔，是你啊？\n我現在心情真的很差。
+say	- Diwata reached her hands out as if expecting something. -	- 狄瓦泰伸出雙手，好像在期待什麼。 -
+menu	Give the Bouquet.	給她花束。
+menu	Hold her hand.	牽她的手。
+say	[Diwata]\nWhat do you think you're doing?!!??!?!!\nArghhhh - I have enough creeps around here, thank you!!	[狄瓦泰]\n你以為你在幹什麼？！！？？！？！！\n啊啊啊－這裡的怪人已經夠多了，謝謝喔！！
+say	-I was tossed out with Diwata's thunderous cry.-	-狄瓦泰一聲怒吼，我就被丟了出去。-
+say	[Diwata]\nWhat? You want me to wave?\nYou didn't bring it?\nYou didn't?!?\nArghhh you just can't trust anybody! Anybody!	[狄瓦泰]\n什麼？你要我揮手？\n你沒帶來？\n你沒帶來？！？\n啊啊啊，果然誰都不能相信！誰都不能！
+say	[Diwata]\n... Oh... Just as I thought!\nMy only happiness, my only peace of mind..!\nFlowers from abroad~!	[狄瓦泰]\n……喔……我就知道！\n我唯一的幸福，我唯一的慰藉……！\n外地來的花～！
+say	-Diwata seems to feel better. The atmosphere shifts to a more refreshing ambience.-	-狄瓦泰的心情好像變好了。周圍的氣氛也變得清爽起來。-
+say	[Diwata]\nTell Pedro the Sailor!\nDiwata will be a goddess of sea, so set sail in my generosity.	[狄瓦泰]\n去告訴船員 裴多樂！\n狄瓦泰會成為海之女神，就在我的寬容下出航吧。
+say	[Kiko in Mumbaki]\nWelcome to Baryo, stranger.\nI am the soul guidance, protector of people and souls here at Baryo.\nSo, I'm a good leader Kiko in Mumbaki.	[夢巴奇 其克]\n歡迎來到巴勒攸，陌生人。\n我是靈魂的引導者，守護巴勒攸的人們與靈魂。\n也就是說，我是個好首領夢巴奇 其克。
+menu	Give Cast-Iron Caldron.	交給他鑄鐵鍋。
+menu	Request Purification Ritual.	請求淨化儀式。
+menu	Exchange Jellopy for gold.	用傑勒比結晶換金子。
+say	[Kiko in Mumbaki]\nWhat cauldron?\nAs far as I know, you're not the one bringing it.	[夢巴奇 其克]\n什麼鍋子？\n據我所知，負責送鍋子來的人不是你。
+say	[Kiko in Mumbaki]\nPoor thing.\ndo not live a life of lies.	[夢巴奇 其克]\n可憐的傢伙。\n不要過著說謊的人生。
+say	[Kiko in Mumbaki]\nBaryo is not a great place for smithy work.\nSo we always ask a favor to the forge of Malaya.	[夢巴奇 其克]\n巴勒攸不太適合打鐵。\n所以我們總是拜託馬來港的鍛造爐幫忙。
+say	[Kiko in Mumbaki]\nBakonawa does not like loud noises.\nThat's why we beat the sturdy Cast Iron Cauldrons.	[夢巴奇 其克]\n食月暴龍不喜歡吵雜的聲音。\n所以我們才敲堅固的鑄鐵鍋。
+say	[Kiko in Mumbaki]\nThe Spiritual Protection is proof that I've got my cauldron,\nso deliver it well. Okay? Good.	[夢巴奇 其克]\n驅魔十字架是我收到鍋子的證明，\n要好好送到喔。好嗎？很好。
+say	[Kiko in Mumbaki]\nOh, must be the cauldron I ordered.\nBut, where is it?\nAre you mocking me?!	[夢巴奇 其克]\n喔，一定是我訂的鍋子。\n不過，東西在哪？\n你在耍我嗎？！
+say	[Kiko in Mumbaki]\nYes, excellent!\nVery Good.\nWe can aggravate the Bakonawa more with this.	[夢巴奇 其克]\n對，太好了！\n非常好。\n有了這個，我們就能更加激怒食月暴龍了。
+say	[Kiko in Mumbaki]\nI'll give you this for the cauldron.\nI hear you're having some trouble with souls?\nTake this. It will help you.	[夢巴奇 其克]\n鍋子的回禮就給你這個。\n聽說你被靈魂纏上了？\n拿著吧。會幫上你的。
+say	[Kiko in Mumbaki]\nThe only purification needed in this village is Vantai's food.\nThere are no rituals where an outsider, like yourself, can take part in.	[夢巴奇 其克]\n這個村子唯一需要淨化的，就是仔仔的食物。\n沒有什麼儀式是像你這樣的外地人可以參加的。
+say	[Kiko in Mumbaki]\nVantai must be hungry.\nGo give it to him.\nQuickly now.	[夢巴奇 其克]\n仔仔一定餓了。\n快拿去給牠吧。\n快點。
+say	[Kiko in Mumbaki]\nPurification of the bones the Guard Dog Vantai needs to gnaw on?\nMy work here just gets better and better.	[夢巴奇 其克]\n淨化警備犬仔仔要啃的骨頭？\n我這份工作真是越來越有意思了。
+say	[Kiko in Mumbaki]\nGo into the forest and fetch me ^4d4dff10 Evil Spirit Bones^000000 and ^4d4dff10 Holy Waters^000000 for the purification ritual.\nI'll do the ritual myself.	[夢巴奇 其克]\n到森林去，幫我拿淨化儀式要用的^4d4dff邪惡獸骨10個^000000和^4d4dff聖水10個^000000來。\n儀式由我親自進行。
+say	[Kiko in Mumbaki]\nBones from the animals of this forest all have bad spirits within.\nOf course it cannot be helped due to the malignant spirits flailing about...	[夢巴奇 其克]\n這片森林裡的動物骨頭都帶有惡靈。\n當然，惡靈到處作亂，這也是沒辦法的事……
+say	[Kiko in Mumbaki]\nYou do this and do this here and there and...\nThere. The evil spirit has left and the bone is so pure that you can just chew on it.	[夢巴奇 其克]\n這邊這樣弄一弄，那邊那樣弄一弄……\n好了。邪靈已經離開，骨頭乾淨到可以直接啃了。
+say	[Kiko in Mumbaki]\nNow, take this back to Dong the Guard.\nVantai will become stronger after eating this purified Evil Spirit Bone.	[夢巴奇 其克]\n好了，把這個拿回去給警備隊員 東。\n仔仔吃了這些淨化過的骨頭會變得更強。
+say	[Kiko in Mumbaki]\nMoreover, holding on to Evil Spirit Bones will only do you harm,\nso I'll take them all to purify.	[夢巴奇 其克]\n還有，拿著邪惡獸骨只會對你有害，\n所以我全部收下來淨化。
+say	[Kiko in Mumbaki]\nOh no you don't!\nDon't you dare!	[夢巴奇 其克]\n喔不，你不准！\n你敢！
+say	[Dhong the Guard]\nHi there!\nWelcome to Baryo.	[警備隊員 東]\n你好啊！\n歡迎來到巴勒攸。
+menu	You're job seems so hard~	你的工作好像很辛苦～
+menu	Guard Dog Vantai	警備犬仔仔
+say	[Dhong the Guard]\nNot at all. I just watch who comes and goes from here.\nTravelers are the ones who go through more hardship.	[警備隊員 東]\n一點也不。我只是在看守這裡的人來人往。\n旅行者才是比較辛苦的人。
+say	[Dhong the Guard]\nVantai is a nice dog.\nHe's probably stronger than you.	[警備隊員 東]\n仔仔是隻好狗。\n牠大概比你還強吧。
+say	[Dhong the Guard]\nNo offense, but\nyou look weaker than the original owners of the bones Vantai chews on.	[警備隊員 東]\n無意冒犯，不過\n你看起來比仔仔啃的那些骨頭的原主人還弱。
+say	[Dhong the Guard]\nThat means just about as strong as me!\nHa ha ha ha ha ha ha!	[警備隊員 東]\n也就是說差不多跟我一樣強！\n哈哈哈哈哈哈哈！
+say	[Dhong the Guard]\nThe bones you brought Vantai gave him a feast.\nHe'll be full and merry for a while now.\nNobody can beat Vantai in recon around here.	[警備隊員 東]\n你帶來的骨頭讓仔仔大吃了一頓。\n牠會飽飽的、開心好一陣子。\n這附近論偵察，沒有誰比得上仔仔。
+say	[Dhong the Guard]\nThough it is not nice to say a person is lesser than a dog,\nbut there are some who are lesser.	[警備隊員 東]\n雖然說人比狗差不太好聽，\n但有些人就是比不上。
+say	[Dhong the Guard]\nVantai?\nAlways the same.\nNow that you mention it, it's almost time for him to get hungry.	[警備隊員 東]\n仔仔？\n老樣子。\n你這麼一說，牠差不多又要餓了。
+say	[Dhong the Guard]\nOf course, he eats normal dog food, but he can't go without those.\nYou know what I mean, right?\nSmirk...	[警備隊員 東]\n當然，牠也吃一般的狗食，但少了那個可不行。\n你懂我的意思吧？\n（壞笑）
+say	[Dhong the Guard]\nMe and Vantai are always waiting\nfor the hero to get us some Evil Spirit Bones from the forest.	[警備隊員 東]\n我和仔仔一直在等待，\n等哪位英雄幫我們從森林裡拿邪惡獸骨回來。
+say	[Dhong the Guard]\nWhat I'm saying is that, to be a good guard dog, he must be able to stand ground against evil spirits.\nFor that he needs to eat Evil Spirit Bones, but it must be purified before he can eat them.	[警備隊員 東]\n我的意思是，要當一隻好的警備犬，就必須能對抗惡靈。\n為此牠得吃邪惡獸骨，但骨頭一定要先淨化過才能吃。
+say	[Dhong the Guard]\nYou can get Evil Spirit Bones from monsters or animals in the forest.\nKiko in Mumbaki will purify them for you.	[警備隊員 東]\n邪惡獸骨可以從森林裡的魔物或動物身上取得。\n夢巴奇 其克會幫你淨化。
+say	[Dhong the Guard]\nKiko in Mumbaki asked for 10 Purified Spirit Bones.\nHe needs to have at least 10 at a time. Which of course does not last a day...	[警備隊員 東]\n夢巴奇 其克要你拿10個惡靈獸骨。\n他一次至少要有10個。當然那也撐不了一天……
+say	[Dhong the Guard]\nHey, Vantai will love these!\nIt's all in good condition...\nAn evil bone purified through holy ritual...	[警備隊員 東]\n嘿，仔仔一定會喜歡這些！\n狀況都很好……\n經過神聖儀式淨化的邪惡骨頭……
+say	[Dhong the Guard]\nThis is the perfect dog food!!\nNow he can sense and detect evil spirits,\nand since he ate purified ones, he'll get the ability to eradicate them.	[警備隊員 東]\n這是最完美的狗食！！\n現在牠能感應、偵測到惡靈，\n而且因為吃了淨化過的骨頭，還會有消滅惡靈的能力。
+say	[Dhong the Guard]\nI bet he's the strongest living thing in the village now.\nOf course not me. I mean Vantai.	[警備隊員 東]\n我敢說牠現在是村裡最強的生物了。\n當然不是我。我是說仔仔。
+say	[Dhong the Guard]\nThis is your reward.\nIt would be very nice if you could help us again tomorrow.	[警備隊員 東]\n這是你的報酬。\n如果明天也能再幫我們就太好了。
+say	[Dhong the Guard]\nVantai is not only a guard dog, but he's also a great detector and recon scout.\nBut for him to do so, he needs to eat Purified Spirit Bones.	[警備隊員 東]\n仔仔不只是警備犬，還是很厲害的偵測犬和偵察兵。\n但要做到這些，牠得吃惡靈獸骨才行。
+say	[Dhong the Guard]\nAs you can see, I can't move from here,\nso I was wondering if you can get the bones for Vantai...	[警備隊員 東]\n你也看到了，我不能離開這裡，\n所以我在想你能不能幫仔仔拿骨頭……
+say	[Dhong the Guard]\nI see.\nVantai!\nNo treat for you today..!!	[警備隊員 東]\n這樣啊。\n仔仔！\n今天沒有點心吃了……！！
+say	- It seems like Vantai's eyes are more moist today. -	- 仔仔今天的眼睛好像特別濕潤。 -
+say	[Dhong the Guard]\nBones can be acquired from animals or monsters around here.\nTake them to Kiko in Mumbaki for purification, which, in turn, can be given to Vantai to eat.	[警備隊員 東]\n骨頭可以從這附近的動物或魔物身上取得。\n拿去給夢巴奇 其克淨化，然後就能給仔仔吃了。
+say	[Dhong the Guard]\nBring us 10 Purified Spirit Bones.\nThat reminds me. You'll need Holy Water for the purification ritual.	[警備隊員 東]\n帶10個惡靈獸骨來給我們。\n對了，淨化儀式會需要聖水。
+say	[Dhong the Guard]\nTake your time.\nLook here. Vantai likes it too.	[警備隊員 東]\n慢慢來。\n你看。仔仔也很喜歡。
+say	[Vantai]\nGrrrrrrr...\n \n(He is intimidated by you.)	[仔仔]\n吼嚕嚕嚕嚕……\n \n（牠被你的氣勢震懾住了。）
+say	[Maries]\nUmm... Hey...\nOh, no, sorry. You don't look so strong or bold.\nI'm sorry. I'm just not quite myself...	[莫利斯]\n嗯……那個……\n喔，不，抱歉。你看起來不怎麼強，也不怎麼勇敢。\n抱歉。我只是有點不太對勁……
+say	An anxious looking woman is stands.	一位看起來很焦急的女子站在那裡。
+say	[Maries]\nNow that the children know that they can get back home with an Inside-out Shirt,\nthey play out in the forest recklessly and timelessly.	[莫利斯]\n自從孩子們知道穿上翻面襯衫就能回家之後，\n就在森林裡玩得毫無顧忌，連時間都忘了。
+say	[Maries]\nThe children will surely get lost again in these conditions.\nIf it happens again, I'll seek your help again.	[莫利斯]\n照這樣下去，孩子們一定又會迷路的。\n要是又發生這種事，我會再請你幫忙。
+say	[Maries]\nI'm missing a child... again.\nOh my goodness...	[莫利斯]\n我的孩子……又不見了。\n天啊……
+say	[Maries]\nYou came back.\nThanks to you, the child has returned home safely.	[莫利斯]\n你回來了。\n多虧有你，孩子平安回家了。
+say	[Maries]\nAlthough the shirt is inside-out, it miraculously brings them back to where they should be.\nThank you for delivering those precious shirts to my children.	[莫利斯]\n雖然襯衫是翻過來穿的，卻能神奇地把他們帶回該回的地方。\n謝謝你把那些珍貴的襯衫送去給我的孩子。
+say	[Maries]\nI'm sure they're lost in the woods because of mischievous spirits.\nPlease give the child the ^4d4dffInside-out Shirt^000000 when found.	[莫利斯]\n他們一定是被調皮的靈魂捉弄，才在森林裡迷路的。\n找到孩子的話，請把^4d4dff翻面襯衫^000000交給他。
+say	[Maries]\nThe Inside-out Shirts...\nYou can probably get them from the demons, since they ran away with them.	[莫利斯]\n翻面襯衫……\n應該可以從惡魔身上拿到，因為是牠們拿走的。
+say	[Maries]\nHello... I'm looking for my child...\nMy daughter did not return.\nPlease help, I think she's lost in the forest.	[莫利斯]\n你好……我在找我的孩子……\n我女兒沒有回來。\n請幫幫我，我想她是在森林裡迷路了。
+menu	I'm too busy right now.	我現在太忙了。
+menu	You have so many children.	你的孩子真多。
+say	[Maries]\nI'm sure she's lost in the woods because of mischievous spirits.	[莫利斯]\n她一定是被調皮的靈魂捉弄，才在森林裡迷路的。
+say	[Maries]\nIf she's cursed, it will be difficult to get her out of there.\nShe'll drift around in the maze so mesmerizing, even for you, in fact.	[莫利斯]\n如果她被詛咒了，要把她帶出來就很難了。\n她會在讓人眼花撩亂的迷宮裡打轉，就連你也一樣。
+say	[Maries]\nAcquire an ^4d4dffInside-out Shirt^000000 and give it to my daughter.\nAlthough the shirt is inside-out, it miraculously brings them back to where they should be.	[莫利斯]\n請拿到^4d4dff翻面襯衫^000000交給我女兒。\n雖然襯衫是翻過來穿的，卻能神奇地把他們帶回該回的地方。
+say	[Maries]\n... Yes... I see.\nI'll have to ask someone else.\nAlright.\nSigh...	[莫利斯]\n……是嗎……我明白了。\n只好去拜託別人了。\n好吧。\n唉……
+say	[Maries]\n...I ended up having triplets.\nEven I sometimes get confused. *Chuckle*	[莫利斯]\n……我生了三胞胎。\n連我自己有時候都會搞混。（呵呵）
+say	[Maries]\nThey seem to be under a curse because one of them always get's lost in the woods..\nSigh...	[莫利斯]\n她們好像被詛咒了，總是有一個會在森林裡迷路……\n唉……
+say	[Little Girl]\nHe he, the forest is scary, but it's so much fun so I go there often to play~\nStrange, how we always get lost.	[小女生]\n嘿嘿，森林雖然很可怕，但是很好玩，所以我常常去那裡玩～\n奇怪，我們怎麼老是迷路呢。
+say	[Little Girl]\nBut it's okay because I'm not the only one getting lost~\nWe're triplets~ And we're missing the other two~ Giggle~	[小女生]\n不過沒關係，因為迷路的又不只我一個～\n我們是三胞胎～另外兩個也不見了～嘻嘻～
+say	[Little Kid]\nSigh. Are you lost too?\nThey are so naughty.	[小朋友]\n唉。你也迷路了嗎？\n它們真的好調皮。
+say	[Little Kid]\nAn Inside-out Shirt is just what I need.\n*Chuckle*...	[小朋友]\n我現在最需要的就是翻面襯衫了。\n（呵呵）……
+say	[Little Kid]\nOh, darn them.\nThey must have tricked me into getting lost again!	[小朋友]\n喔，可惡。\n一定又是它們害我迷路的！
+menu	Do you want to go home?	你想回家嗎？
+say	[Little Kid]\nIf I don't get back soon, my mom will be worried sick.\nSigh... I wish I had an Inside-out Shirt to go back.	[小朋友]\n要是不快點回去，媽媽會擔心死的。\n唉……真希望有件翻面襯衫可以回去。
+say	[Little Kid]\nReally?\nIt really is the shirt!\nThis will take me straight home!	[小朋友]\n真的嗎？\n真的是那件襯衫！\n有了這個就能直接回家了！
+say	[Little Kid]\nDid mom send you?\nShe must be worried..!\nI'll go home now!\nThanks' a lot!	[小朋友]\n是媽媽叫你來的嗎？\n她一定很擔心……！\n我現在就回家！\n非常謝謝你！
+say	[Little Kid]\nI want to play some more.\nI can always go back with this shirt.\nMom won't be concerned.	[小朋友]\n我還想再玩一下。\n有這件襯衫隨時都能回去。\n媽媽不會擔心的。
+say	[Little Kid]\nHmmm. Am I lost again?\nWhere am I...\nI'm sure I have to head in the direction of sunrise from the third tree to get home... Huh?	[小朋友]\n嗯。我又迷路了嗎？\n這裡是哪裡……\n我記得從第三棵樹往太陽升起的方向走就能回家啊……咦？
+say	[Little Kid]\nWhy~ Do I always go in circles here?\nDo you why, {*}?\nWhat's with this road?\nIs somebody trying to trick me?	[小朋友]\n為什麼～我老是在這裡繞圈圈？\n你知道為什麼嗎，{*}？\n這條路是怎麼回事？\n是有人在捉弄我嗎？
+say	[Budidai]\nHey hey hey~\nI am such a nice Capre~ Hey!\nI am going to a fine cafe~YO!\nI am better than yesterday~Hey!\nI'm a fine rhyming Capre~Oh?	[布帝兌]\n嘿嘿嘿～\n我是好心的卡普雷～嘿！\n我要去好咖啡廳～喲！\n我比昨天更棒～嘿！\n我是押韻的卡普雷～喔？
+say	[Budidai]\nHey buddy, You here to hear Budidai singing?	[布帝兌]\n嘿，老兄，你是來聽布帝兌唱歌的嗎？
+menu	You like songs?	你喜歡唱歌？
+menu	A profound study of one eyed monsters.	深入研究獨眼怪。
+menu	See ya!	再見啦！
+say	[Budidai]\nYup, Budidai loves singing.\nCows, horses, goats, roosters, boars all love my songs.\nThey're all friends.	[布帝兌]\n對呀，布帝兌最愛唱歌了。\n牛、馬、山羊、公雞、野豬都愛聽我唱歌。\n大家都是好朋友。
+say	[Budidai]\nExcept for that one eyed Bongisungisu.\nHe picks on my friends.\nI am annoyed, but Budidai is weak.	[布帝兌]\n只有那隻獨眼怪除外。\n牠老是欺負我的朋友。\n我很生氣，可是布帝兌很弱。
+say	[Budidai]\nI fear it's single gaze, but I fear more the club he flails.\nI have to sing my friends some songs, but they don't come because of him.	[布帝兌]\n我怕牠那隻獨眼的瞪視，更怕牠揮舞的棍棒。\n我得唱歌給朋友們聽，可是因為牠，大家都不來了。
+say	[Budidai]\nSo Budidai, sings here.\nLots of travelers pass by.\nCapre is a wanderer's buddy.\nYou're a buddy too.	[布帝兌]\n所以布帝兌在這裡唱歌。\n很多旅行者會經過這裡。\n卡普雷是流浪者的好夥伴。\n你也是好夥伴。
+say	[Budidai]\nYou interested in that fiend, my friend?\nIt's just a bully of the forest!\nIt picks on my animal friends!	[布帝兌]\n朋友，你對那個惡棍有興趣？\n牠只是森林裡的惡霸！\n老是欺負我的動物朋友！
+say	[Budidai]\nSadly, singing is all that Budidai is skilled at.\nI can't do anything about the scary gaze and the flailing club.	[布帝兌]\n可惜布帝兌只會唱歌。\n對那可怕的瞪視和揮舞的棍棒，我一點辦法也沒有。
+say	[Budidai]\nBongisungisu! I get the chills just by being in the same forest with it...\nBut Budidai is weak.	[布帝兌]\n獨眼怪！光是跟牠待在同一座森林，我就全身發冷……\n可是布帝兌很弱。
+say	[Budidai]\nYou and me, wanderer.\nWe'll never make it.	[布帝兌]\n你和我，流浪者。\n我們永遠辦不到的。
+say	[Budidai]\nTraveler, my friend!\nBongisungisu ran far far away.\nDogs, cows, horse, goat and rooster will come back to me, won't they?	[布帝兌]\n旅行者，我的朋友！\n獨眼怪跑得遠遠的了。\n狗、牛、馬、山羊和公雞都會回到我身邊了，對吧？
+say	[Budidai]\nBut Budidai is worried.\nThe one eyed bully will return eventually.\nWill you help me out again?	[布帝兌]\n可是布帝兌很擔心。\n那個獨眼惡霸遲早會回來的。\n你還會再幫我嗎？
+say	[Budidai]\nYou, friend of Budidai\nYou won't turn you're back on a good Capre?	[布帝兌]\n你，布帝兌的朋友，\n不會對好心的卡普雷見死不救吧？
+say	[Budidai]\nAstonishing, wanderer!\nI could hear the pitiful wails of Bongisungisu all the way from here!\nBudidai can sing again for his friends, yes?	[布帝兌]\n太驚人了，流浪者！\n我在這裡都能聽到獨眼怪可憐的哀號！\n布帝兌又能為朋友們唱歌了，對吧？
+say	[Budidai]\nNow, what can Budidai do for the kind wanderer, slayer of the one eyed monster?\nAha! Here's a talisman.\nIt will be good for you travelers.	[布帝兌]\n那麼，布帝兌能為打倒獨眼怪的好心流浪者做什麼呢？\n啊哈！這裡有個護身符。\n對你們旅行者很有用喔。
+say	[Budidai]\nKind Capre is a friend of travelers.\nI hope to see you again, wanderer.\nThis is a blessing for friends. Hey hey hey~	[布帝兌]\n好心的卡普雷是旅行者的朋友。\n希望還能再見到你，流浪者。\n這是給朋友的祝福。嘿嘿嘿～
+say	[Budidai]\nPlease slay the destructive libertine Bongisungisu.\nFor me, a Capre to sing again for one's friends.	[布帝兌]\n請打倒那個搞破壞的放蕩傢伙獨眼怪。\n讓我這個卡普雷能再為朋友們唱歌。
+say	[Budidai]\nHey, kind wanderer.\nBongisungisu, the one eyed debauchee is back!\nWhat do I do? What should I do?	[布帝兌]\n嘿，好心的流浪者。\n那個獨眼的無賴獨眼怪又回來了！\n我該怎麼辦？該怎麼辦才好？
+say	[Budidai]\nHe gets angry when I sing.\nBut the horse, cow, goat, dog and boars love it.\nIt gives Budidai such a hard time.	[布帝兌]\n我一唱歌牠就生氣。\n可是馬、牛、山羊、狗和野豬都很愛聽。\n布帝兌真是傷透腦筋了。
+menu	Shall I take care of it?	要我去解決牠嗎？
+menu	That does give the chills.	那還真讓人發毛。
+say	[Budidai]\nDon't remind me.\nMy friends can't come and listen to my songs because of that behemoth.\nIt is so frustrating.	[布帝兌]\n別讓我想起來。\n因為那個龐然大物，我的朋友們都沒辦法來聽我唱歌。\n真讓人沮喪。
+say	[Budidai]\nYou'd teach Bongisungisu a lesson?!\nKind wanderer!!\nKick some libertine butt!!	[布帝兌]\n你要去教訓獨眼怪？！\n好心的流浪者！！\n去狠狠修理那個放蕩傢伙吧！！
+say	[Budidai]\nLeave me wanderer~\nCapre Budidai will sing of wonders~\nYou best everyone else~\nYou bring all them beasts~\nJust go back to Kafra~	[布帝兌]\n去吧流浪者～\n卡普雷布帝兌會歌頌奇蹟～\n你比誰都強～\n野獸全打光～\n回到卡普拉旁～
+say	[Budidai]\nHey hey hey~\nBlessing of the Kind and Good Capre~\nA wanderer's friend the gift of Capre~\nHey hey hey~	[布帝兌]\n嘿嘿嘿～\n好心善良卡普雷的祝福～\n卡普雷送給流浪者朋友的禮物～\n嘿嘿嘿～
+say	Cannot proceed because you have too many items in your possession.	身上攜帶的物品太多，無法進行。
+say	[Old Man in Dilemma]\nOh! Demons are gaining more and more power in this world.	[煩惱的老人]\n喔！這個世界上的惡魔力量越來越強了。
+menu	We need to gather items to fight them off.	我們得收集道具來對抗牠們。
+say	[Old Man in Dilemma]\nYou don't seem to be strong enough to fight off demons.	[煩惱的老人]\n你看起來還沒強到能對抗惡魔。
+say	[Old Man in Dilemma]\nWill you create a Greater Agimat of Ancient Spirit with 3 Lesser Agimats and 1,000 Zeny?	[煩惱的老人]\n要用3個平安符(小)和1,000 Zeny製作古代神靈平安符嗎？
+menu	Create.	製作。
+say	[Old Man in Dilemma]\nShort on materials.	[煩惱的老人]\n材料不夠。
+say	[Old Man in Dilemma]\nHope you win the fight with the demon.	[煩惱的老人]\n祝你在和惡魔的戰鬥中獲勝。
+say	[Old Man in Dilemma]\nCan't make it now but there is an old way of making it handed down by generations.	[煩惱的老人]\n現在做不出來，不過有一種世代相傳的古老做法。
+say	[Old Man in Dilemma]\nYou need to call upon the power of Ancient Spirits. But you'll need several important materials first.	[煩惱的老人]\n必須召喚古代神靈的力量。不過首先需要幾樣重要的材料。
+menu	What are they?	是什麼材料？
+say	[Old Man in Dilemma]\n3 Lesser Agimats to hold the power of Ancient Spirits here and another special material handed down for generations.	[煩惱的老人]\n要3個平安符(小)來承載古代神靈的力量，還有另一樣世代相傳的特殊材料。
+say	[Old Man in Dilemma]\nBut nobody can get this special item anymore.	[煩惱的老人]\n可是現在已經沒有人能拿到這樣特殊的東西了。
+menu	Something money cannot buy?	是錢買不到的東西嗎？
+say	[Old Man in Dilemma]\nNo, no... It's this round little thing, you see?	[煩惱的老人]\n不，不是……是這種圓圓的小東西，你知道嗎？
+menu	Are you talking about Zeny?	你是說Zeny嗎？
+say	[Old Man in Dilemma]\nLooks similar to the special items handed down from generations.	[煩惱的老人]\n看起來跟那世代相傳的特殊東西很像。
+say	[Old Man in Dilemma]\nAs long as we have enough of that, we could make the Greater Agimat of Ancient Spirit to fight against the demons.	[煩惱的老人]\n只要有足夠的那種東西，我們就能做出古代神靈平安符來對抗惡魔。
+say	[Old Man in Dilemma]\nIn case you are too weary to take on the demons...	[煩惱的老人]\n萬一你累得沒辦法對付惡魔……
+say	[Old Man in Dilemma]\nCome by with 3 Lesser Agimats and 1,000 of those so-called Zeny.	[煩惱的老人]\n就帶3個平安符(小)和1,000個那個叫Zeny的東西過來。
+say	[Old Man in Dilemma]\nI will make a Greater Agimat of Ancient Spirit that will increase your attacks against demons by 10% for 20 min.	[煩惱的老人]\n我會幫你做古代神靈平安符，能在20分鐘內讓你對惡魔的攻擊力提升10%。
+say	[Tikbalang Expert]\nI spent 90% of my life studying Tikbalang.	[邪魔馬專家]\n我這輩子有90%的時間都在研究邪魔馬。
+menu	But you look young?	可是你看起來很年輕啊？
+menu	What is Tikbalang?	邪魔馬是什麼？
+menu	Teach me how to catch a Tikbalang.	教我怎麼抓邪魔馬。
+say	[Tikbalang Expert]\nWhat! I might be imagining things.	[邪魔馬專家]\n什麼！可能是我的錯覺吧。
+say	[Tikbalang Expert]\nI look younger than I am because of my baby face. Ha ha ha~	[邪魔馬專家]\n因為我有張娃娃臉，所以看起來比實際年輕。哈哈哈～
+say	[Tikbalang Expert]\nTrust!! They say faith will bring you luck.	[邪魔馬專家]\n要相信！！人家說信念會帶來好運。
+say	[Tikbalang Expert]\nHa ha... You ask the right question.\nI'm a specialist in that field. Ask me anything.	[邪魔馬專家]\n哈哈……你問對問題了。\n我可是這方面的專家。儘管問吧。
+menu	Why won't you answer me?	你為什麼不回答我？
+say	[Tikbalang Expert]\nHave you... ever been fooled by anyone around you? Why can't you believe someone's word for it? Really, ask me anything.	[邪魔馬專家]\n你……曾經被身邊的人騙過嗎？為什麼不能相信別人說的話呢？真的，儘管問吧。
+menu	I don't have any questions.	我沒有問題。
+menu	Characteristics?	特性？
+menu	Features?	特徵？
+menu	Rumors?	傳聞？
+menu	Habitat?	棲息地？
+say	[Tikbalang Expert]\nI think this is enough explanation for now. You wouldn't understand other highly sophisticated topics with specific terminology and all anyway.	[邪魔馬專家]\n我想目前解釋到這裡就夠了。反正其他那些充滿專業術語的高深話題，你也聽不懂。
+say	[Tikbalang Expert]\nOh! Do you have any other questions?	[邪魔馬專家]\n喔！你還有別的問題嗎？
+say	[Tikbalang Expert]\nWhat do you think? Impressed at how much I know? Come by anytime when you have any more questions.	[邪魔馬專家]\n怎麼樣？對我的博學感到佩服吧？還有問題的話隨時來找我。
+say	[Tikbalang Expert]\nTikbalangs have a way to confuse travelers when they meet them by making them turn in circles regardless of wherever and how far they travel.	[邪魔馬專家]\n邪魔馬碰到旅行者時，會讓他們不管走到哪裡、走多遠都在原地繞圈圈，把人搞得暈頭轉向。
+say	[Tikbalang Expert]\nThey are mischievous creatures.	[邪魔馬專家]\n牠們是很調皮的生物。
+say	[Tikbalang Expert]\nBut of course there is a way to stop their pranks. You know about the Inside-out Shirt? You can either wear your top inside-out.	[邪魔馬專家]\n不過當然有辦法阻止牠們的惡作劇。你知道翻面襯衫吧？你可以把上衣翻過來穿。
+say	[Tikbalang Expert]\nOr go on your way quietly without disrupting the Tikbalangs.	[邪魔馬專家]\n或是安安靜靜地趕路，不要打擾到邪魔馬。
+say	[Tikbalang Expert]\nHa ha ha ha~ But everyone knows adventurers are never quiet while they travel, right?	[邪魔馬專家]\n哈哈哈哈～不過大家都知道，冒險者旅行的時候從來不會安靜的，對吧？
+say	[Tikbalang Expert]\nNever...	[邪魔馬專家]\n從來不會……
+say	[Tikbalang Expert]\nThey say Tikbalangs have several distinctions.	[邪魔馬專家]\n據說邪魔馬有幾個特點。
+say	[Tikbalang Expert]\nFirst, they are very tall ^AAAAAA(tsk... wish I were tall)^000000 and have skinny, imbalanced legs and arms. Looks almost like a human but their knees are higher than their upper body when they sit down.	[邪魔馬專家]\n第一，牠們非常高^AAAAAA（嘖……真希望我也這麼高）^000000，手腳又細又不協調。看起來幾乎像人類，但坐下來的時候膝蓋會比上半身還高。
+say	[Tikbalang Expert]\nSecond, is the standard characteristics acknowledged by the association. They have heads and feet like a horse.	[邪魔馬專家]\n第二，是協會公認的標準特徵。牠們有像馬一樣的頭和腳。
+say	[Tikbalang Expert]\nSo with all these appearance traits, Tikbalang is sometimes called the creature from hell.	[邪魔馬專家]\n就因為這些外貌特徵，邪魔馬有時候被稱為來自地獄的生物。
+say	[Tikbalang Expert]\nThere are several fun rumors about Tikbalangs.	[邪魔馬專家]\n關於邪魔馬有幾個有趣的傳聞。
+say	[Tikbalang Expert]\nOne of them is about Tikbalangs being the guardians of some kingdom that worships nature.	[邪魔馬專家]\n其中一個是說，邪魔馬是某個崇拜大自然的王國的守護者。
+say	[Tikbalang Expert]\nSo the Tikbalangs will trick travelers who come with bad intentions to the kingdom by making them travel in circles.	[邪魔馬專家]\n所以邪魔馬會捉弄懷著惡意前往那個王國的旅行者，讓他們一直繞圈圈。
+say	[Tikbalang Expert]\nAnother rumor is that people around here say that 'if it rains on a clear day, then it must be Tikbalang's wedding day'.	[邪魔馬專家]\n另一個傳聞是，這附近的人說「晴天下雨，一定是邪魔馬在辦婚禮」。
+say	[Tikbalang Expert]\nThe association speculates that sayings like 'it rains on Bathory's wedding day' or 'it rains on Moonlight Flower's wedding day' might have derived from the Tikbalang's saying.	[邪魔馬專家]\n協會推測，「巫婆結婚的日子會下雨」或「月夜貓結婚的日子會下雨」這類說法，可能都是從邪魔馬的說法衍生出來的。
+say	[Tikbalang Expert]\nLastly, ancient fairy tales say that Tikbalangs can transform into human form or even make themselves transparen't but nobody has verified this yet.	[邪魔馬專家]\n最後，古老的童話裡說邪魔馬能變成人形，甚至能讓自己變透明，不過到現在還沒有人證實過。
+say	[Tikbalang Expert]\nTikbalangs usually live in dark, busy places where there aren't many people around.	[邪魔馬專家]\n邪魔馬通常住在陰暗、雜亂又沒什麼人的地方。
+say	[Tikbalang Expert]\nHmm... For example, they are known to live beneath bridges, in banana and bamboo forests and beneath large trees.	[邪魔馬專家]\n嗯……比如說，已知牠們會住在橋下、香蕉林和竹林裡，還有大樹底下。
+say	[Tikbalang Expert]\nAnd this is just my opinion but wouldn't you agree that they are living in dark places because it is easier to play pranks on people?	[邪魔馬專家]\n這只是我個人的看法，牠們住在陰暗的地方，是因為比較容易捉弄人，你不覺得嗎？
+say	[Tikbalang Expert]\nHa ha ha. Do you now know how great I am?	[邪魔馬專家]\n哈哈哈。現在知道我有多厲害了吧？
+say	[Tikbalang Expert]\nOh! Isn't this material to make 'Tikbalang Belt' used to tame Tikbalangs?	[邪魔馬專家]\n喔！這不就是製作馴服邪魔馬用的「邪魔馬皮帶」的材料嗎？
+say	[Tikbalang Expert]\nThe '^F80835Tikbalang Belt^000000' is used to capture Tikbalangs without the hassle. But that doesn't mean it's 100% successful. Interested? Do you want me to make one for you?	[邪魔馬專家]\n「^F80835邪魔馬皮帶^000000」可以讓你輕鬆捕捉邪魔馬。不過這不代表100%會成功。有興趣嗎？要我幫你做一條嗎？
+menu	Yes, I'm interested.	好，我有興趣。
+menu	No, I can capture one myself.	不用，我自己抓得到。
+say	[Tikbalang Expert]\nYiiiiiiiiiiii! Yap!	[邪魔馬專家]\n咿咿咿咿咿咿咿！呀！
+say	[Tikbalang Expert]\nThe '^F80835Tikbalang Belt^000000' is already created.	[邪魔馬專家]\n「^F80835邪魔馬皮帶^000000」已經做好了。
+say	[Tikbalang Expert]\nYou? Ha... You can try if you want to.	[邪魔馬專家]\n你？哈……想試的話就試試看吧。
+say	[Tikbalang Expert]\nThere is the easy way and the hard way to capture Tikbalangs. Which one do you prefer?	[邪魔馬專家]\n捕捉邪魔馬有簡單的方法和困難的方法。你想用哪一種？
+menu	Easy way.	簡單的方法。
+menu	Hard way.	困難的方法。
+say	[Tikbalang Expert]\nHa ha. I've come up with the easy way myself.	[邪魔馬專家]\n哈哈。簡單的方法是我自己想出來的。
+say	[Tikbalang Expert]\nBring me 3 Tikbalang's Thick Spines and 5 Lesser Agimats to make a '^F80835Tikbalang Belt^000000' to help you easily capture Tikbalangs.	[邪魔馬專家]\n帶3個邪魔馬厚脊椎骨和5個平安符(小)來，我就幫你做一條「^F80835邪魔馬皮帶^000000」，讓你輕鬆捕捉邪魔馬。
+say	[Tikbalang Expert]\nHa ha ha ha ha!\nI will say it again.\nIt's 3 Tikbalang's Thick Spines and 5 Lesser Agimats. Understood?	[邪魔馬專家]\n哈哈哈哈哈！\n我再說一次。\n是3個邪魔馬厚脊椎骨和5個平安符(小)。懂了嗎？
+say	[Tikbalang Expert]\nIt's easy for me but I don't know about you.	[邪魔馬專家]\n對我來說很簡單，對你來說就不知道了。
+say	[Tikbalang Expert]\nTikbalangs have a sharp, pointy mane behind their neck.	[邪魔馬專家]\n邪魔馬的脖子後面有尖尖的鬃毛。
+say	[Tikbalang Expert]\nOf course! There are several of them but you must get the three thickest ones.	[邪魔馬專家]\n當然！鬃毛有好幾根，但你一定要拔最粗的那三根。
+say	[Tikbalang Expert]\nThese three manes are the weak point. You can tame a Tikbalang by pulling the manes out.	[邪魔馬專家]\n這三根鬃毛就是牠的弱點。只要把鬃毛拔下來，就能馴服邪魔馬。
+say	[Tikbalang Expert]\nNow let me explain how to pull these manes out.	[邪魔馬專家]\n現在我來說明怎麼拔這些鬃毛。
+say	[Tikbalang Expert]\nYou must fly like a butterfly and land like a bee on the back of a Tikbalang.	[邪魔馬專家]\n你必須像蝴蝶一樣飛舞，像蜜蜂一樣降落在邪魔馬的背上。
+say	[Tikbalang Expert]\nOf course! The Tikbalang will get mad and try to shake you off with all its might.	[邪魔馬專家]\n當然！邪魔馬會發怒，用盡全力想把你甩下來。
+say	[Tikbalang Expert]\nAll you have to do is hold on until the Tikbalang gets exhausted.	[邪魔馬專家]\n你只要一直抓著，直到邪魔馬累垮為止。
+say	[Tikbalang Expert]\nThen again, itll take 4 days and 3 nights for Tikbalangs to get tired since they are strong creatures. But let's not focus on too much details.	[邪魔馬專家]\n話說回來，邪魔馬是很強壯的生物，要4天3夜才會累。不過細節就別太在意了。
+say	[Tikbalang Expert]\nWhich means!! The Tikbalang is already tamed.	[邪魔馬專家]\n也就是說！！邪魔馬已經被馴服了。
+say	[Bayani]\nI will upgrade your armor if you bring one that holds enormous power.	[巴亞尼]\n只要你帶來蘊含強大力量的防具，我就幫你強化。
+menu	What kind of equipment do upgrade?	可以強化哪些裝備？
+menu	What are the required materials?	需要什麼材料？
+menu	What will it become after an upgrade?	強化之後會變成什麼？
+menu	Please upgrade this.	請幫我強化這個。
+say	[Bayani]\nYour questions are too simple, but!	[巴亞尼]\n你的問題太簡單了，但是！
+say	[Bayani]\nAre also important.	[巴亞尼]\n也很重要。
+say	[Bayani]\n^7B4772Bakonawa Scale Armor^000000 made from the scales of the Bakonawa monster known to swallow the moon.	[巴亞尼]\n用傳說會吞下月亮的魔物食月暴龍的鱗片做成的^7B4772巴庫暴龍鱗片鎧甲^000000。
+say	[Bayani]\nLight but sturdy ^7B4772Kalasag^000000 made from rattan that grows wild around Port Malaya.	[巴亞尼]\n用馬來港周邊野生的藤蔓做成，輕巧又堅固的^7B4772魔幻紫藤盾^000000。
+say	[Bayani]\n^7B4772Buwaya Sack Cloth^000000 made from the sack of the man-eating alligator Buwaya.	[巴亞尼]\n用吃人的鱷魚寶箱巨鱷的皮囊做成的^7B4772寶箱巨鱷披風^000000。
+say	[Bayani]\n^7B4772Bangungot Boots of Nightmare^000000 imbued with the hatred and vengeance of the monster Bangungot.	[巴亞尼]\n灌注了魔物噩夢死神的憎恨與復仇之心的^7B4772噩夢死神長靴^000000。
+say	[Bayani]\nAs just mentioned.	[巴亞尼]\n就像剛剛說的。
+say	[Bayani]\nI will make powerful armor out of ONLY the strongest armor dropped from fearful monsters.	[巴亞尼]\n我「只」用可怕魔物掉落的最強防具，打造出強大的防具。
+say	[Bayani]\nLearned well.\nSeems you learned that there is no such thing as free in life.	[巴亞尼]\n學得很好。\n看來你已經明白人生沒有白吃的午餐了。
+say	[Bayani]\nFirst thing to remember is that the object to upgrade must be strong itself. At least strong enough to endure ^FF0000+9 Refinement^000000.	[巴亞尼]\n首先要記住，要強化的東西本身必須夠強。至少要強到能承受^FF0000+9精煉^000000。
+say	[Bayani]\nNext is true strength that only comes out of power obtained naturally. I need ^FF000020 Ancient Grudges^000000 for protection from evil while Im refining.	[巴亞尼]\n接下來是只有自然取得的力量才能帶來的真正強大。我在精煉的時候需要^FF000020個御守平安符^000000來抵擋邪惡。
+say	[Bayani]\nWhen a ^FF0000+9 Refined Strong armor^000000 is combined with ^FF000020 Ancient Grudges^000000 for protection!!	[巴亞尼]\n當^FF0000精煉到+9的堅固防具^000000，再加上用來保護的^FF000020個御守平安符^000000！！
+say	[Bayani]\nYou get a completely new and improved armor from old scraps.	[巴亞尼]\n就能從舊破爛變成全新強化的防具。
+say	[Bayani]\nAlways look forward to this.	[巴亞尼]\n敬請期待。
+say	[Bayani]\nListen, because this is a very important question.	[巴亞尼]\n仔細聽好，因為這是非常重要的問題。
+say	[Bayani]\nIt won't matter if I say it more than a 100 times that upgraded armor is powerful.	[巴亞尼]\n強化後的防具很強大，這句話我說一百遍以上都不為過。
+say	[Bayani]\nUnless the one that holds it doesn't believe it is! Ask about what has changed and decide for yourself!	[巴亞尼]\n除非拿著它的人自己不相信！問問看有什麼改變，自己決定吧！
+menu	There is no more.	沒有了。
+menu	Bakonawa Scale Armor	巴庫暴龍鱗片鎧甲
+menu	Kalasag	魔幻紫藤盾
+menu	Buwaya Sack Cloth	寶箱巨鱷披風
+menu	Bangungot Boots of Nightmare	噩夢死神長靴
+say	[Bayani]\nLooks like you ran out of questions.\nDon't forget. You'll have to give up something to gain something.	[巴亞尼]\n看來你沒有問題了。\n別忘了，有得必有失。
+say	[Bayani]\nThe Bakonawa Scale Armor adds +1 to all stats for all jobs which is overall great armor for everyone.	[巴亞尼]\n巴庫暴龍鱗片鎧甲能讓所有職業的全能力值+1，對每個人來說都是很棒的防具。
+say	[Bayani]\nBut I'm sure the inner you thinks this isn't enough.	[巴亞尼]\n不過我相信你內心一定覺得這樣還不夠。
+say	[Bayani]\nThat is why +2 can be added to all stats and an extra slot for a card to your socket if upgraded.	[巴亞尼]\n所以強化之後，全能力值可以變成+2，還會多一個能插卡片的插槽。
+say	[Bayani]\nKalasag is a good shield to reduce damage from boss monsters by 1% per 3 refinements.	[巴亞尼]\n魔幻紫藤盾是很好的盾牌，每精煉3次就能讓受到首領魔物的傷害減少1%。
+say	[Bayani]\nBut not enough. Can't believe that a shield doesnt have a place to equip a card.	[巴亞尼]\n但是還不夠。真不敢相信一面盾牌竟然沒有能插卡片的地方。
+say	[Bayani]\nThat is why I can add an extra slot for a card to your socket if upgraded.	[巴亞尼]\n所以強化之後，我可以幫你多加一個能插卡片的插槽。
+say	[Bayani]\nThe Buwaya Sack Cloth offers healing capacity and healing item effect increase by 1% per 3 refinements. Not to mention it reduces 10% damage from Water, Earth, Fire, and Wind elemental monsters.	[巴亞尼]\n寶箱巨鱷披風每精煉3次，就能讓治癒量和治癒道具的效果提升1%。更別說還能讓受到水、地、火、風屬性魔物的傷害減少10%。
+say	[Bayani]\nBut not enough. Can't believe that these clothes don't come with a place to equip a card. Everyone knows that clothes should have Raydric on them!	[巴亞尼]\n但是還不夠。真不敢相信這件衣服竟然沒有能插卡片的地方。大家都知道披風就是要插幽靈劍士卡片啊！
+say	[Bayani]\nDon't worry! I can add an extra slot for a card to your socket if upgraded.	[巴亞尼]\n別擔心！強化之後，我可以幫你多加一個能插卡片的插槽。
+say	[Bayani]\nThe Bangungot Boots of Nightmare increases +1 MDEF per 1 refinement and speed increases starting at 14 refinement and above.	[巴亞尼]\n噩夢死神長靴每精煉1次魔法防禦力+1，精煉到14以上還會提升移動速度。
+say	[Bayani]\nThe speed increase effect from shoes like Moonlight Flower Shoes and Sleipnir items are out of reach for ordinary people.	[巴亞尼]\n月夜貓卡片的鞋子或史雷普尼爾之靴這類提升移動速度的道具，可不是一般人拿得到的。
+say	[Bayani]\nBut of course, +14 refinement isn't easy but there is an easy way to get it.	[巴亞尼]\n當然，要精煉到+14並不容易，不過有個簡單的方法。
+say	[Bayani]\nBy upgrading your shoes, you can get speed increase starting from +12 refinement!	[巴亞尼]\n只要強化你的鞋子，從精煉+12開始就能提升移動速度！
+say	[Bayani]\nAnd it doesn't end there!!\nI will also put in an extra slot in your socket to add a card.	[巴亞尼]\n而且還不只這樣！！\n我還會多加一個插槽讓你插卡片。
+say	[Bayani]\nHowever, you'll have to give up something to gain something.	[巴亞尼]\n不過，有得必有失。
+say	[Bayani]\n^0000FFEquipping the Kalasag, Buwaya Sack Cloth, Bakonawa Scale Armor, and Bangungot Boots of Nightmare all at once will lose the ^FF0000Set Effects^0000FF.^000000	[巴亞尼]\n^0000FF同時裝備魔幻紫藤盾、寶箱巨鱷披風、巴庫暴龍鱗片鎧甲和噩夢死神長靴時，將會失去^FF0000套裝效果^0000FF。^000000
+say	[Bayani]\nThink it through. Next question?	[巴亞尼]\n好好考慮一下。下一個問題？
+say	[Bayani]\nHa ha ha ha ha ha ha! Good!\nYou've brought the materials, right?	[巴亞尼]\n哈哈哈哈哈哈哈！很好！\n材料都帶來了吧？
+menu	Oh... sorry...	喔……抱歉……
+menu	Preparations are complete!!	準備好了！！
+say	[Bayani]\nOh no!!\nI will need an light but sturdy armor with an refinement of +9 or greater and 20 Ancient Grudges!!	[巴亞尼]\n喔不！！\n我需要精煉+9以上、輕巧又堅固的防具，還有20個御守平安符！！
+say	[Bayani]\nYou said all preparations are done and you give me this?! I need at least 20 Ancient Grudges to refine your item.	[巴亞尼]\n你說都準備好了，結果拿這個給我？！要精煉你的道具，至少需要20個御守平安符。
+say	[Bayani]\nSo what armor will it be?	[巴亞尼]\n那麼，要強化哪件防具？
+say	[Bayani]\nYou should wear the equipment to upgrade and not come without it on you.	[巴亞尼]\n要強化的裝備必須穿在身上，不要沒穿就來。
+say	[Bayani]\nWhat is this! You said you wanted to upgrade {*} but why are you giving me this? You should be wearing {*}.	[巴亞尼]\n這是什麼！你說要強化{*}，為什麼拿這個給我？你應該要穿著{*}才對。
+say	[Bayani]\nNo, the sturdiness of this item has not been tested yet. It'll have to be at least +9 refined for me to say, 'Oh this is pretty sturdy armor.	[巴亞尼]\n不行，這件道具的堅固程度還沒經過考驗。至少要精煉到+9，我才會說「喔，這件防具挺堅固的」。
+say	[Bayani]\nLooks like you did your homework! Don't see a flaw! Then I have one question to ask before I start refinement.	[巴亞尼]\n看來你有做功課！找不到缺點！那麼在開始精煉之前，我有一個問題要問你。
+say	[Bayani]\n^0000FFOnce your item is refined, the refinement level will be ^FF00000^0000FF and the item will be upgraded.^000000 You get this part?	[巴亞尼]\n^0000FF道具精煉完成後，精煉值會變成^FF00000^0000FF，道具也會升級。^000000這部分你明白嗎？
+say	[Bayani]\nWhat? You didn't know this? Then, read through my instructions and come back again.	[巴亞尼]\n什麼？你不知道？那就先把我的說明看一遍再來吧。
+say	[Bayani]\nGood. Next question. Once refinement is done,\n^0000FFEquipping the Kalasag, Buwaya Sack Cloth, Bakonawa Scale Armor, and Bangungot Boots of Nightmare all at once will lose the ^FF0000Set Effects^0000FF.^000000\nDo you understand this point?	[巴亞尼]\n很好。下一個問題。精煉完成後，\n^0000FF同時裝備魔幻紫藤盾、寶箱巨鱷披風、巴庫暴龍鱗片鎧甲和噩夢死神長靴時，將會失去^FF0000套裝效果^0000FF。^000000\n這一點你明白嗎？
+say	[Bayani]\nAwesome! Then let's start refining {*}.	[巴亞尼]\n太棒了！那就開始精煉{*}吧。
+say	[Bayani]\nPow!! Wow!! Flip... flop!	[巴亞尼]\n砰！！哇！！叮……咚！
+say	[Bayani]\nBAM!!	[巴亞尼]\n碰！！
+say	[Bayani]\nHa ha. Perfect.\nCongratulations. Your armor is better than ever.	[巴亞尼]\n哈哈。完美。\n恭喜你。你的防具比以前更強了。
+say	- From the wary looks on the guard's face, it is obvious he is at alert at the sight of you. He won't intimidate you but seems he won't even deal with you either. -	- 從警衛警戒的表情看來，他一看到你就提高了警覺。他不會威嚇你，但看起來也不打算理你。 -
+say	- Would there be anyone to talk to in the village? -	- 村子裡有沒有可以說話的人呢？ -
+say	[Guard]\nThere is a small area called ^3131FFBaryo Mahiwaga^000000 outside of Port Malaya.\nThe place is closer to mother nature than what we have here.	[警衛]\n馬來港外面有個叫^3131FF巴勒攸 馬西瓦哥^000000的小地方。\n那裡比這裡更貼近大自然。
+say	[Guard]\nOn the other hand, the area is full of fierce monsters. Take care of yourself while you're traveling there.	[警衛]\n不過，那一帶到處都是兇猛的魔物。去那裡旅行的時候要小心。
+say	[Guard]\nThere are more people leaving the village secretly these days. Are you also heading for the woods to look for the mysterious treasure?	[警衛]\n最近偷偷離開村子的人越來越多了。你也是要去森林裡找神秘寶藏的嗎？
+say	[Guard]\nI take that back. On second thought, I don't think a weakling like you would even dare to go there.	[警衛]\n我收回剛才的話。仔細想想，像你這種弱小的傢伙應該連去都不敢去吧。
+say	[Guard]\nYou'd better hold tight to your mommy's hand if you want to go outside of Port Malaya or else the monsters will eat you alive. Ha ha.	[警衛]\n如果你想離開馬來港，最好緊緊牽著媽媽的手，不然會被魔物活活吃掉喔。哈哈。
+say	[Guard]\nIs that why there are more outsiders here these days? Now don't be sneaky and a know-it-all. How would you know if I'd offered to take you around?	[警衛]\n所以最近外地人才變多了嗎？好了，別偷偷摸摸地裝作什麼都知道。你怎麼知道我會不會主動帶你四處看看？
+menu	Treasure?	寶藏？
+say	[Guard]\nAre you ignoring me? Bah.	[警衛]\n你在無視我嗎？哼。
+say	[Guard]\nOh, so you aren't here to look for treasure?	[警衛]\n喔，所以你不是來找寶藏的？
+say	[Guard]\nI hear people are talking about a mysterious treasure hidden deep in the woods.	[警衛]\n我聽說大家在談論藏在森林深處的神秘寶藏。
+say	[Guard]\nDo you see that group of people over there? They always gather and talk about it every day.\nTry talking to them if you are interested, too.	[警衛]\n看到那邊那群人了嗎？他們每天都聚在一起聊這件事。\n有興趣的話，你也去跟他們聊聊吧。
+say	[Guard]\nSo the talk about treasure was just a rumor? I'm not asking because I want to be rich overnight. Ha ha.	[警衛]\n所以寶藏的事只是謠言嗎？我可不是因為想一夜致富才問的喔。哈哈。
+say	- Look at you warily while whispering to each other. -	- 他們一邊交頭接耳，一邊用警戒的眼神看著你。 -
+say	[Port Malaya Villager]\nNo, I heard they got lost in the woods.\nWho would hide such a treasure from a small village like ours?	[馬來港居民]\n不對，我聽說他們在森林裡迷路了。\n誰會從我們這種小村子藏那種寶藏啊？
+say	[Port Malaya Villager]\nCould it been a monster? My grandma said there is a dragon with a huge head living deep inside the woods.	[馬來港居民]\n會不會是魔物？我奶奶說森林深處住著一條頭很大的龍。
+say	[Port Malaya Villager]\nNo. Listen to me.	[馬來港居民]\n不對。聽我說。
+say	[Port Malaya Villager]\nYou all know ^3131FFTotoy^000000? The kid living at the ^3131FFInn^000000.\nWell, did you know Totoy came back from the woods recently?	[馬來港居民]\n你們都知道^3131FF土豆^000000吧？就是住在^3131FF旅館^000000的那個孩子。\n你們知道土豆最近從森林回來了嗎？
+say	[Port Malaya Villager]\nReally??? He came back alive?	[馬來港居民]\n真的嗎？？？他活著回來了？
+say	[Port Malaya Villager]\nYeah. But the strange part is that the troublemaker ^3131FFTotoy^000000 now quietly stays home and never comes out.	[馬來港居民]\n對啊。不過奇怪的是，那個搗蛋鬼^3131FF土豆^000000現在都乖乖待在家裡，一步也不出門。
+say	[Port Malaya Villager]\nWhy?	[馬來港居民]\n為什麼？
+say	[Port Malaya Villager]\nDon't you get it? Totoy must have found the treasure.	[馬來港居民]\n你還不懂嗎？土豆一定是找到寶藏了。
+say	[Port Malaya Villager]\nWhat!!!! Then ^3131FFTotoy^000000 is rich now?	[馬來港居民]\n什麼！！！！那^3131FF土豆^000000現在發財了？
+say	[Port Malaya Villager]\nI don't think so.\nI saw ^3131FFTotoy^000000 come back home, but Totoy wasn't carrying anything.\nBut then, I must have missed it because I ran back home right away.	[馬來港居民]\n我不這麼覺得。\n我有看到^3131FF土豆^000000回家，可是土豆身上什麼都沒帶。\n不過，我馬上就跑回家了，說不定是我漏看了。
+say	[Port Malaya Villager]\nThen what is ^3131FFTotoy^000000 doing at home?	[馬來港居民]\n那^3131FF土豆^000000在家裡做什麼？
+say	[Port Malaya Villager]\nI think Totoy is making a plan to bring the treasure back without us knowing it.\nTo have the whole treasure for himself, that greedy kid.	[馬來港居民]\n我想土豆是在計畫怎麼神不知鬼不覺地把寶藏帶回來。\n想把寶藏全部據為己有，那個貪心的小鬼。
+say	[Port Malaya Villager]\nIs that true?	[馬來港居民]\n真的嗎？
+say	[Port Malaya Villager]\nThe treasure would be in better hands with me ~\nI would clean it every day so it shined and would use it as a beautiful ornament. Ah~~~	[馬來港居民]\n寶藏在我手上會比較好～\n我會每天把它擦得亮晶晶的，當成漂亮的裝飾品。啊～～～
+say	[Port Malaya Villager]\nThen how about we talk to ^3131FFTotoy^000000 to spill the beans on where the treasure is?	[馬來港居民]\n那我們去找^3131FF土豆^000000，叫他說出寶藏在哪裡怎麼樣？
+say	[Port Malaya Villager]\nWow. That is an awesome idea. No wonder you're the leader!	[馬來港居民]\n哇。好主意。難怪你是老大！
+say	[Port Malaya Villager]\nBut will ^3131FFTotoy^000000 give up the information easily?\nBecause Totoy was sneaky enough to think of getting away with taking the whole treasure.	[馬來港居民]\n可是^3131FF土豆^000000會乖乖說出來嗎？\n他可是狡猾到想把寶藏全部獨吞的人。
+say	[Port Malaya Villager]\nThen we should convince ^3131FFTotoy^000000 to tell us where the treasure is instead of looking for it ourselves.	[馬來港居民]\n那我們與其自己去找，不如說服^3131FF土豆^000000告訴我們寶藏在哪裡。
+say	[Port Malaya Villager]\nAh~~~ it is so hard to get something pretty these days ~~~!!!!	[馬來港居民]\n啊～～～最近要弄到漂亮的東西真難啊～～～！！！！
+say	- Better pay a visit to this Totoy to get more information about the treasure. -	- 最好去拜訪一下這個土豆，打聽更多寶藏的消息。 -
+say	- People are talking with serious faces. -	- 大家表情嚴肅地在談話。 -
+say	- See someone shaky with dopey eyes. -	- 看到一個眼神呆滯、渾身發抖的人。 -
+menu	Tap him on the shoulder.	拍拍他的肩膀。
+say	[Totoy]\nWah! No! Go away! Leave me alone!	[土豆]\n哇！不要！走開！不要管我！
+say	[{*}]\nHey, are you alright?	[{*}]\n喂，你還好嗎？
+say	[Totoy]\nHuh... you're a person? Who are you?	[土豆]\n咦……你是人嗎？你是誰？
+say	- He looks you straight in the face but doesn't seem to recognize you. -	- 他直直地看著你的臉，卻好像認不出你。 -
+say	[Totoy]\nWho's there?	[土豆]\n是誰在那裡？
+say	[{*}]\nI am {*}. You are Totoy, right? People say you've found a treasure. Is it true?	[{*}]\n我是{*}。你是土豆吧？大家都說你找到寶藏了。是真的嗎？
+say	[Totoy]\nWhat treasure?\nI can't see. I'm blinded. Please help me. I'm tired and frustrated.	[土豆]\n什麼寶藏？\n我看不見。我的眼睛瞎了。請幫幫我。我好累又好煩。
+say	[{*}]\nWhat happened?	[{*}]\n發生什麼事了？
+say	[Totoy]\nCan't talk long. I need to heal my eyes first.\nThere should be some ^3131FFGreen Potion^000000 left inside the drawer. Will you take it out for me?	[土豆]\n我沒辦法說太久。得先治好我的眼睛。\n抽屜裡應該還剩一些^3131FF綠色藥水^000000。你可以幫我拿出來嗎？
+say	[Totoy]\nCan't talk long. I need to heal my eyes first.\nThere should be some ^3131FFGreen Potion^000000 left inside the drawer. Will you get it for me?	[土豆]\n我沒辦法說太久。得先治好我的眼睛。\n抽屜裡應該還剩一些^3131FF綠色藥水^000000。你可以幫我拿來嗎？
+say	[Totoy]\nHello? Hey, are you still there? What happened to the Green Potion? Jeez, this is driving me crazy.	[土豆]\n喂？嘿，你還在嗎？綠色藥水怎麼了？天啊，快把我逼瘋了。
+menu	Hand over the Green Potion.	把綠色藥水交給他。
+menu	Do not hand over the potion.	不把藥水交給他。
+say	[Totoy]\nDid you really leave? Hey! Darn!	[土豆]\n你真的走了？喂！可惡！
+say	[Totoy]\nGulp, gulp...	[土豆]\n咕嚕，咕嚕……
+say	[Totoy]\nI can see!! My eyes work!!!\nYay! I feel better now!	[土豆]\n我看得見了！！我的眼睛好了！！！\n耶！我感覺好多了！
+say	[Totoy]\nWow! You look better than you sounded. Ha ha.	[土豆]\n哇！你本人比聲音聽起來好看多了。哈哈。
+say	[Totoy]\nBut what did you say? Something about a treasure?\nDid you say I found a treasure?\nWhat is that about?	[土豆]\n不過你剛剛說什麼？寶藏什麼的？\n你說我找到寶藏了？\n那是怎麼回事？
+menu	Tell him what the people are talking about.	告訴他大家在說什麼。
+say	[Totoy]\nWHAT?\nPuhaha! Totoy is rich! Became rich overnight! Chief Ed!	[土豆]\n什麼？\n噗哈哈！土豆發財了！一夜致富了！艾德老大！
+say	[Totoy]\nSorry but I went to the woods to collect bugs. Wish I saw a treasure while I was at it. Hmph!	[土豆]\n抱歉，我去森林是為了抓蟲子。要是順便看到寶藏就好了。哼！
+say	[Totoy]\nI did go deep in the woods because I wasn't getting anywhere with collecting bugs. But who would have thought I'd get into this mess?	[土豆]\n我蟲子一直抓不到，所以才往森林深處走。可是誰想得到會惹上這種麻煩呢？
+menu	What Totoy saw	土豆看到了什麼
+menu	About bugs	關於蟲子
+say	[Totoy]\nI only wanted to show people my collection of cute bugs. Ha ha.	[土豆]\n我只是想讓大家看看我收集的可愛蟲子而已。哈哈。
+say	[Totoy]\nDropping ice or bugs down peoples clothes is just like a daily greeting, isn't it?	[土豆]\n把冰塊或蟲子丟進別人衣服裡，就跟每天打招呼一樣嘛，不是嗎？
+say	[Totoy]\nI love to see people run around the village like they are in a marathon. He he.	[土豆]\n我最喜歡看大家像跑馬拉松一樣在村子裡跑來跑去了。嘿嘿。
+say	[Totoy]\nI thought people wouldn't run away because of an ordinary bug so I went in the woods with Ed.	[土豆]\n我想說普通的蟲子大家應該不會跑了，所以就跟艾德一起去森林。
+say	[Totoy]\nAh, Ed is my cute puppy. He's very nice and cuddly. My best friend in the whole wide world.	[土豆]\n啊，艾德是我可愛的小狗。牠非常乖，抱起來軟綿綿的。是我全世界最好的朋友。
+say	[Totoy]\nEd usually barks a lot but I should have looked around when he barked and pulled on my sleeves.	[土豆]\n艾德平常就很愛叫，可是牠叫著扯我袖子的時候，我應該要回頭看看的。
+say	[Totoy]\n- Totoy bends over and whispers to you as if walls have ears. -	[土豆]\n- 土豆彎下身，好像隔牆有耳似的，在你耳邊悄悄地說。 -
+say	[Totoy]\nThere was a monster with a mouth the size of a house right behind me.	[土豆]\n就在我正後方，有一隻嘴巴跟房子一樣大的怪物。
+menu	A monster?!	怪物？！
+say	[Totoy]\nShssh! Be quiet. I've never seen a mouth that big before. It was full of a river of saliva flowing out of spiky teeth. Just the thought of it makes me want to hide.	[土豆]\n噓！小聲點。我從來沒看過那麼大的嘴巴。尖尖的牙齒間流出像河一樣多的口水。光想到就讓我想躲起來。
+say	[Totoy]\nThe scariest part is that the monster has two heads. You won't believe it till you see it.	[土豆]\n最可怕的是，那隻怪物有兩顆頭。沒親眼看到你不會相信的。
+say	[Totoy]\nEd bit the monsters leg with all his might to let me get away. But I don't know what happened to him afterwards. Sniff~	[土豆]\n艾德用盡全力咬住怪物的腳，讓我逃走。可是我不知道牠後來怎麼了。嗚嗚～
+say	[Totoy]\nThat's when I hurt my eye. To tell you the truth I don't even remember how I came back.	[土豆]\n我的眼睛就是那時候受傷的。老實說，我連自己是怎麼回來的都不記得了。
+menu	About the monster	關於那隻怪物
+say	[Totoy]\nDon't know. It was the first time I saw a monster like that. Who could live to tell the story?	[土豆]\n不知道。我第一次看到那種怪物。誰能活著回來講這個故事啊？
+say	[Totoy]\nWait, maybe the ^FF0000Master of Hunting^000000 might know about the monster. They say he fought with all sorts of monsters.	[土豆]\n等等，說不定^FF0000狩獵高手^000000知道那隻怪物的事。聽說他跟各式各樣的魔物都打過。
+say	[Totoy]\nI need some time alone. I need to make a tombstone for Ed. If you want to meet the ^FF0000Master of Hunting^000000, you'll find him near the Weapon Store.	[土豆]\n我需要一個人靜一靜。我得幫艾德做一塊墓碑。如果你想見^FF0000狩獵高手^000000，他就在武器店附近。
+say	[Totoy]\nAnd tell everyone else to stop spreading rumors about treasure. They don't know what I went through. Sniff! I'm going to put Ancient Worms in everyones clothes!	[土豆]\n還有，叫其他人不要再亂傳寶藏的謠言了。他們根本不知道我經歷了什麼。嗚！我要把狂暴蜈蚣丟進每個人的衣服裡！
+say	[Totoy]\nI have to make a grave for Ed. My loyal friend, Ed...\nIf you want to meet the ^FF0000Master of Hunting^000000, you'll find him near the Weapon Store.	[土豆]\n我得幫艾德做一座墳。我忠實的朋友，艾德……\n如果你想見^FF0000狩獵高手^000000，他就在武器店附近。
+say	[Totoy]\nEd!! Eeeeeddddddd!!!\nCan't believe you gave your life to save me. Wail!!!	[土豆]\n艾德！！艾～～～～德！！！\n真不敢相信你為了救我犧牲了自己的生命。哇啊啊！！！
+say	- Totoy can't be lying when he's crying his heart out like this. -	- 哭得這麼傷心，土豆不可能是在說謊。 -
+say	[Totoy]\nWhere I saw the monster?	[土豆]\n我在哪裡看到那隻怪物的？
+say	[Totoy]\nUm... Hmm...\nI was so busy running away...	[土豆]\n嗯……這個嘛……\n我那時候只顧著逃命……
+say	[Totoy]\nIt was really deep in the woods. Probably even past Baryo Mahiwaga.\nI think I heard the sound of ^3131FFFlowing Water^000000. A large whooshing sound. This is all I remember.	[土豆]\n是在森林非常深的地方。大概還過了巴勒攸 馬西瓦哥。\n我好像有聽到^3131FF流水^000000的聲音。很大的嘩啦嘩啦聲。我只記得這些。
+say	[Totoy]\nPoor Ed. I miss Ed. Wail!!!!	[土豆]\n可憐的艾德。我好想艾德。哇啊啊啊！！！！
+say	[Dog]\nBark bark!!	[狗]\n汪汪！！
+say	[Totoy]\nEd!!\nEd!!! You're alive!!!\nYou've come back!!! I'm so happy!!!!	[土豆]\n艾德！！\n艾德！！！你還活著！！！\n你回來了！！！我好開心！！！！
+say	[Totoy]\nDid you bring Ed back?\nThank you so much!\nYou didn't see the monster, did you?	[土豆]\n是你把艾德帶回來的嗎？\n太謝謝你了！\n你沒看到那隻怪物吧？
+say	[{*}]\nThe monster is called Buwaya. I told the Guard about the monster. You better not go near the place again.	[{*}]\n那隻怪物叫寶箱巨鱷。我已經把怪物的事告訴警衛了。你最好別再靠近那個地方。
+say	[Totoy]\nOkay!\nHe he. Ed, the woods are too dangerous so we can't go there for bugs anymore.	[土豆]\n好！\n嘿嘿。艾德，森林太危險了，我們不能再去那裡抓蟲子了。
+say	[Dog]\nWhimper...	[狗]\n嗚嗚……
+say	[Totoy]\nBut I'm sure we can find a way to keep our reputation with other creepy stuff!	[土豆]\n不過我相信我們一定能用其他噁心的東西保住我們的名聲！
+say	[Totoy]\nAnyway, thanks for bringing my best friend back.\nI don't have much but would like to thank you. Wait, let me see what's inside my drawer. He he-	[土豆]\n總之，謝謝你把我最好的朋友帶回來。\n我沒什麼東西，不過想謝謝你。等等，我看看抽屜裡有什麼。嘿嘿－
+say	- Wait!! -\n- You have too many items on you. -\n- Cannot receive the item. -\n- Clean up your items -\n- And please try again. -	- 等一下！！ -\n- 你身上的物品太多了。 -\n- 無法領取物品。 -\n- 請整理一下物品 -\n- 再試一次。 -
+say	- Totoy goes through the drawer, turning it upside down. Making a mess of the room. -	- 土豆把抽屜翻得底朝天，房間被弄得一團亂。 -
+say	[Totoy]\nFound it!	[土豆]\n找到了！
+say	[Totoy]\nHere. My mom gave it to me but I don't know how to use it... He he.\nI hope you can use it.	[土豆]\n給你。這是我媽媽給我的，可是我不知道怎麼用……嘿嘿。\n希望對你有用。
+say	[Totoy]\nVisit me when you get bored!\nJust don't ask about the treasure again~!	[土豆]\n無聊的時候來找我玩！\n只是別再問寶藏的事了～！
+say	[Dog]\nWoof woof woof!!!!	[狗]\n汪汪汪！！！！
+say	[Totoy]\nEd went out to play so I'm alone.\nWould there be something awesome to surprise people with?	[土豆]\n艾德出去玩了，所以只剩我一個人。\n有沒有什麼厲害的東西可以嚇嚇大家呢？
+say	- You look for the Green Potion in Totoys drawer. -	- 你在土豆的抽屜裡找綠色藥水。 -
+say	- Rummaging, fumbling. -	- 翻來翻去，摸來摸去。 -
+say	- Rummaging, fumbling. -\n- Rummaging, fumbling. -	- 翻來翻去，摸來摸去。 -\n- 翻來翻去，摸來摸去。 -
+say	- Clunk, clank, crunch. -	- 喀啦、鏗鏘、嘎吱。 -
+say	[{*}]\nWhat? I only see an empty potion bottle.\nDoes this mean I have to get the potion myself? That Totoy is really a troublemaker.	[{*}]\n什麼？只有一個空的藥水瓶。\n意思是要我自己去拿藥水嗎？土豆那傢伙真是個麻煩精。
+say	[Master of Hunting]\nOh! Ho! Ho!\nI am the Master of Hunting! I'm not afraid of anything with just one exception! I'm afraid of outsiders...	[狩獵高手]\n喔！吼！吼！\n我是狩獵高手！我天不怕地不怕，只有一個例外！我怕外地人……
+say	[Master of Hunting]\nYo! Ho! Ho!\nI went all the way to Rune-Midgarts Kingdom to defeat the Angry Minorous.	[狩獵高手]\n喲！吼！吼！\n我曾經一路遠征到盧恩-米德加茲王國，去打倒憤怒的米洛斯。
+say	[Master of Hunting]\nAnd I succeeded in killing Muka, the one with the voice of a demon that disturbs the peace of the world.\nWow! He was really tough. I'm starting to sweat just thinking of him.	[狩獵高手]\n我還成功殺死了摩卡，就是那個用惡魔般的聲音擾亂世界和平的傢伙。\n哇！牠真的很難纏。光想到牠我就開始冒汗了。
+say	[Master of Hunting]\nYo! You look like you have a few battle stories yourself. Have you ever seen a Minorous? Ha ha ha!	[狩獵高手]\n喲！看你的樣子，好像也有幾段戰鬥故事嘛。你看過米洛斯嗎？哈哈哈！
+say	[Master of Hunting]\nSo you came here to learn all about my excellent hunting skills? Or to ask me to publish an essay on Master of Hunting? Ho!	[狩獵高手]\n所以你是來學我高超的狩獵技巧的嗎？還是來請我發表一篇狩獵高手的論文？吼！
+menu	About Totoys monster	關於土豆說的怪物
+menu	Interrupt.	打斷他。
+say	[Master of Hunting]\nOh? Hey! Where are you going?!	[狩獵高手]\n喔？喂！你要去哪裡？！
+say	[Master of Hunting]\nYou say someone saw the monster?	[狩獵高手]\n你說有人看到怪物了？
+say	[Master of Hunting]\nThere are many monsters in and out of Port Malaya. What is so special about this one?	[狩獵高手]\n馬來港內外有很多魔物。這隻有什麼特別的？
+menu	About a monster with two heads	關於有兩顆頭的怪物
+say	[Master of Hunting]\nHo! A monster with two heads, you say? Are you kidding? Where on earth is there a monster with two heads?!	[狩獵高手]\n吼！你說有兩顆頭的怪物？開什麼玩笑？世界上哪有兩顆頭的怪物？！
+say	[Master of Hunting]\nThe kid must have been scared by a Condor or something.\nThere's a saying that someone surprised to see a Permeter, will also be surprised to see a peach tree. Ha ha!	[狩獵高手]\n那孩子一定是被禿鷹之類的嚇到了吧。\n俗話說，看到果樹龜嚇一跳的人，看到桃樹也會嚇一跳。哈哈！
+say	[Master of Hunting]\nYou shouldn't lie to an adult. I understand you want the Master of Huntings attention. Ha ha!	[狩獵高手]\n不可以對大人說謊喔。我明白你想引起狩獵高手的注意。哈哈！
+menu	I will prove it.	我會證明給你看。
+menu	Suspicious of Totoy.	懷疑土豆。
+say	[Master of Hunting]\nKids tell stories for their own reasons. I'm sure Totoy is the same.	[狩獵高手]\n小孩子說故事都有他們自己的理由。我相信土豆也一樣。
+say	[Master of Hunting]\nOh! Really? Bring proof if you really think the kid is telling the truth.	[狩獵高手]\n喔！是嗎？如果你真的覺得那孩子說的是實話，就把證據帶來。
+say	[Master of Hunting]\nEvery living thing leaves some kind of trace behind. You also leave behind traces and scents wherever you go. Especially in private places, I mean. He he!	[狩獵高手]\n所有生物都會留下某種痕跡。你走到哪裡也都會留下痕跡和氣味。尤其是在私密的地方，我是說。嘿嘿！
+say	[Master of Hunting]\nTry collecting 10 Animal Samples from where the kid saw the monster. I will look for traces of that monster from the samples.	[狩獵高手]\n去那孩子看到怪物的地方收集10個動物樣本。我會從樣本裡找那隻怪物的痕跡。
+say	[Master of Hunting]	[狩獵高手]
+say	[Master of Hunting]\nOh, you're back!	[狩獵高手]\n喔，你回來啦！
+menu	Let's see if we have a monster in it!	來看看裡面有沒有怪物吧！
+menu	I don't think there is a monster.	我覺得沒有什麼怪物。
+say	[Master of Hunting]\nIt was a kid's joke. Ha ha.	[狩獵高手]\n那是小孩子的玩笑。哈哈。
+say	[Master of Hunting]\nBring me back samples if you want to prove there is a monster with two heads.	[狩獵高手]\n如果想證明有兩顆頭的怪物，就把樣本帶回來。
+say	[Master of Hunting]\nArgh! That's so foul.\nYou've really brought back the samples.\nHo! Leave it there and come back after washing your hands. Even god won't smile down at you with that stench.	[狩獵高手]\n呃！好臭。\n你還真的把樣本帶回來了。\n吼！放在那裡，洗完手再回來。這股臭味連神都不會對你微笑的。
+say	[Master of Hunting]\nHo! Shall I?	[狩獵高手]\n吼！那我來看看吧？
+say	- Rummaging, fumbling. -\n- Wriggling, wiggling. -	- 翻來翻去，摸來摸去。 -\n- 蠕動，扭動。 -
+say	- Rummaging, fumbling. -\n- Wriggling, wiggling. -\n- Sway, swag. -	- 翻來翻去，摸來摸去。 -\n- 蠕動，扭動。 -\n- 搖搖，晃晃。 -
+say	[Master of Hunting]\nHo! This is!!	[狩獵高手]\n吼！這是！！
+say	[Master of Hunting]\nWow! Ho! Ho! Ho! Awesome!!!!!!	[狩獵高手]\n哇！吼！吼！吼！太厲害了！！！！！！
+say	[Master of Hunting]\nYou! Come here and feel this!	[狩獵高手]\n你！過來摸摸看這個！
+say	[Master of Hunting]\nDon't just stand there. Touch the sample!	[狩獵高手]\n別光站著。摸摸看樣本！
+say	[Master of Hunting]\nHurry and tell the Guard Leader that Buwaya is active again. Hurry! You'll find the Guard Leader at the north of the village.	[狩獵高手]\n快去告訴警衛隊長寶箱巨鱷又開始活動了。快！警衛隊長在村子北邊。
+say	[Master of Hunting]\nSnooze...	[狩獵高手]\n呼嚕……
+say	[Master of Hunting]\nIt can't be! Look closer!	[狩獵高手]\n不可能！再看仔細一點！
+say	- Felt something pointy with the end of your fingers. -	- 指尖摸到了某個尖尖的東西。 -
+say	[{*}]\nOuch!\nWhat is this?	[{*}]\n好痛！\n這是什麼？
+say	[Master of Hunting]\nHo! This is huge! And so dense that it can easily scratch steel!	[狩獵高手]\n吼！好大！而且硬到輕易就能刮傷鋼鐵！
+say	[Master of Hunting]\nThis is ^3131FFBuwaya^000000's tooth!\nHow could this be!	[狩獵高手]\n這是^3131FF寶箱巨鱷^000000的牙齒！\n怎麼會這樣！
+menu	Buwaya?	寶箱巨鱷？
+say	[Master of Hunting]\nAh! Yes! Stop holding it up. It stinks. Go wash your hands.	[狩獵高手]\n啊！對！別一直舉著它。很臭。去洗手。

@@ -1,0 +1,857 @@
+# source: rathena/npc/re/quests/quests_18.txt
+# source: rathena/npc/re/quests/quests_aldebaran.txt
+# source: rathena/npc/re/quests/quests_dewata.txt
+say	[Dahil]\nI really like adventurers!\nI once dreamed of being an adventurer myself. But then I took an arrow to the knee and now I'm stuck in the city.	[達西]\n我真的很喜歡冒險家！\n我以前也夢想過當冒險家，可是後來膝蓋中了一箭，現在只能困在城裡。
+say	[Dahil]\nIf you're okay with it, could you browse some items while telling me your adventure stories?	[達西]\n不介意的話，可以一邊逛逛商品，一邊跟我聊聊你的冒險故事嗎？
+menu	I came for a different story.	我是為了別的事來的。
+say	[Dahil]\nA different story?\nHmm, about Amodipin's salary? Did Amodipin ask you to talk about it?	[達西]\n別的事？\n嗯，是亞莫迪品薪水的事嗎？是亞莫迪品叫你來說的嗎？
+say	[Dahil]\nWell, Amodipin may know about it, but the shop's situation isn't good.\nI promised to pay it all at once next month, but using my favorite adventurer.	[達西]\n唉，亞莫迪品也許知道，店裡的狀況並不好。\n我答應下個月會一次付清，結果居然找我最喜歡的冒險家來說情。
+say	[Dahil]\nIs it fair to hide behind someone else's back like that?\nYou seemed to be good at your job so I hired you, but maybe I should reconsider hiring natives.	[達西]\n躲在別人背後做這種事，算公平嗎？\n我看他工作能幹才雇用他，看來雇用原住民這件事得重新考慮了。
+menu	What do you mean by that?	這話是什麼意思？
+say	[Dahil]\nOh, don't worry about it, adventurer. It's an old ritual problem with the natives.\nThey're weak and like to hide behind others.	[達西]\n啊，別在意，冒險家。這是原住民一直以來的老毛病了。\n他們軟弱，又喜歡躲在別人背後。
+menu	Still, withholding wages is wrong	就算這樣，拖欠薪水也是不對的
+menu	Isn't that discrimination?	這不是歧視嗎？
+say	[Dahil]\nWho doesn't know that? Even if you know, if there's no money, what can you do?\nWell, Amodipin's salary is the last to be paid. But that can't be helped.	[達西]\n誰不知道這個道理？可是知道又怎樣，沒有錢能怎麼辦？\n總之，亞莫迪品的薪水排在最後發，這也是沒辦法的事。
+say	[Dahil]\nIt's not discrimination against the natives.\nIt's just that he's the last one to come in, so the order goes like that.	[達西]\n這不是歧視原住民。\n只是他最晚進來，順序就是這樣排的。
+say	[Dahil]\nAh, why do I have to talk only about this with adventurers?\nTell Amodipin to put the salary in tomorrow and stop this nonsense.	[達西]\n唉，為什麼我非得跟冒險家講這種事不可？\n叫亞莫迪品明天照常上班，別再胡鬧了。
+say	[Dahil]\nI won't discipline you for this incident, but please tell <NAVI>[Amodipin]<INFO>rachel,181,51,0,101,0</INFO></NAVI> to come to work properly.\nI'm not someone who discriminates against natives, but they lack responsibility, so if I scold them, I might just leave it at that.	[達西]\n這次的事我就不追究了，不過請轉告<NAVI>[亞莫迪品]<INFO>rachel,181,51,0,101,0</INFO></NAVI>好好來上班。\n我不是會歧視原住民的人，只是他們缺乏責任感，我要是罵了他們，搞不好他們就直接不幹了。
+say	[Dahil]\nI am currently running the shop, but I really like adventurers!\nI once dreamed of being an adventurer myself. But then I took an arrow to the knee and got stuck in the city.	[達西]\n我現在在經營這家店，不過我真的很喜歡冒險家！\n我以前也夢想過當冒險家，可是後來膝蓋中了一箭，就困在城裡了。
+say	[Junok]\nI hope the situation calms down soon. Let's talk after you've organize some of your belongings.	[朱洛]\n希望情勢能早點平靜下來。等你整理好隨身物品後我們再談吧。
+say	[Junok]\nHello. It seems you may lack the experience to undertake my request at the moment.	[朱洛]\n你好。看來你目前的經驗還不足以接下我的委託。
+say	[Junok]\nPlease come back to me after gaining a bit more training.	[朱洛]\n請再多累積一些修練後再來找我。
+say	- This quest is available for those level 170 and above. -	- 本任務限基本等級170以上的玩家進行。-
+say	[Junok]\nHello, my name is Priest Junok.	[朱洛]\n你好，我是祭司朱洛。
+say	[Junok]\nThis village has been divided into two factions, the natives and the immigrants, for some time now, leading to a state of confrontation.	[朱洛]\n這個村子從一段時間以前，就分成原住民與移民兩個派系，彼此對立。
+say	[Junok]\nEfforts to resolve the conflict between the two factions are ongoing, but clear results have not been achieved.	[朱洛]\n雖然一直在努力化解兩派之間的衝突，卻始終沒有明顯的成果。
+say	[Junok]\nTherefore, I would like you to approach each of them directly and find out what the issues are.	[朱洛]\n所以我想請你直接去找雙方的人，了解問題出在哪裡。
+say	[Junok]\nWould you be able to have a conversation with them on my behalf? I find it difficult to leave my post.	[朱洛]\n你能代替我去跟他們談談嗎？我很難離開崗位。
+menu	Next Time.	下次吧。
+say	[Junok]\nI'm disappointed that you rejected me. My heart is in so much pain.	[朱洛]\n被你拒絕真令人失望，我的心好痛啊。
+say	[Junok]\nPlease talk to the specified 3 natives and 3 immigrants, and let me know the results afterward.	[朱洛]\n請去跟指定的3位原住民和3位移民談話，之後再告訴我結果。
+say	[Junok]\nThe list of people to talk to can be found in the quest window or mini-map.	[朱洛]\n要談話的對象可以在任務視窗或小地圖上確認。
+say	[Junok]\nToday, I have gathered enough information. If you need assistance again, please come back tomorrow.	[朱洛]\n今天收集到的情報已經足夠了。如果還願意幫忙，請明天再來。
+say	[Junok]\nSure, I'll check the atmosphere between the indigenous people and the immigrants today. If there's anything specific you need assistance with, feel free to let me know.	[朱洛]\n好的，今天我就來了解一下原住民和移民之間的氣氛。如果有什麼需要幫忙的，儘管跟我說。
+say	[Junok]\nThen, I'll leave it to you. If you need any assistance, feel free to ask. Have a great day!.	[朱洛]\n那就交給你了。需要協助的話隨時開口，祝你有美好的一天！
+say	[Junok]\nPlease come back after talking to the 3 natives and the 3 immigrants.	[朱洛]\n跟3位原住民和3位移民談完之後再回來吧。
+say	[Junok]\nThe list of people to talk to can be found in the quest window or on the mini-map.	[朱洛]\n要談話的對象可以在任務視窗或小地圖上確認。
+say	[Junok]\nPlease have conversations with all 6 citizens and return afterward.	[朱洛]\n請跟6位居民都談過之後再回來。
+say	[Junok]\nIs that so...	[朱洛]\n是這樣啊……
+say	[Junok]\nIt seems there is still a lot of resentment between them.	[朱洛]\n看來他們之間的積怨還很深。
+say	[Junok]\nIt's worse than I expected. Hm... I wonder what can be done about this.	[朱洛]\n比我想像的還糟糕。嗯……該怎麼辦才好呢？
+say	[Junok]\nIt was helpful guidance..	[朱洛]\n這真是很有幫助的指引。
+say	[Junok]\nThank you for your help. Please come again if you can assist tomorrow.	[朱洛]\n謝謝你的幫忙。明天如果還能協助，請再過來。
+say	[Jarad]\nHello.	[賈拉德]\n你好。
+say	[Jarad]\nThere was a big disturbance in the village not too long ago.	[賈拉德]\n不久前村子裡發生了一場大騷動。
+say	[Jarad]\nA speaker was giving a speech on the theme of respecting the dignity of an ideal human, but it seems to have stirred up some of the audience instead.	[賈拉德]\n有位演講者以「尊重理想人類的尊嚴」為題發表演說，結果反而激怒了一部分聽眾。
+say	[Jarad]\nI also felt that the speech was not received as favorably as one would hope.	[賈拉德]\n我也覺得那場演講並不如預期中受歡迎。
+say	[Jarad]\nIt was merely an idealistic narrative, detached from reality.	[賈拉德]\n那不過是脫離現實的理想論罷了。
+say	[Jarad]\nA loud exchange of words occurred, and even physical confrontation seemed imminent, but bystanders managed to prevent it.	[賈拉德]\n當時雙方大聲爭吵，眼看就要動手，幸好旁人及時把他們攔了下來。
+say	[Jarad]\nWell, if it doesn't affect me personally, I don't really mind.	[賈拉德]\n嘛，只要不影響到我，我是無所謂啦。
+say	[Jarad]\nHave a good day!	[賈拉德]\n祝你有美好的一天！
+say	 - You have completed the conversation with Jarad. - 	 - 已經和賈拉德談完了。- 
+say	 - Let's find the next person - 	 - 去找下一個人吧。- 
+say	 - You have completed conversations with all 6 individuals. Let's return to Junok -	 - 已經和6個人都談完了，回去找朱洛吧。-
+say	[Jarad]\nQuietly...	[賈拉德]\n安安靜靜地……
+say	[Jarad]\nI want to live without any trouble..	[賈拉德]\n我只想平平安安地過日子……
+say	[Rohi]\nHello, My name is Rohi.	[羅熙]\n你好，我叫羅熙。
+say	[Rohi]\nI was living in poverty without any suitable work until recently...	[羅熙]\n直到不久前，我都找不到合適的工作，過著貧困的生活……
+say	[Rohi]\nThanks to Dina, I was able work on building management work recently, allowing me to put food on the table.	[羅熙]\n多虧吉娜，我最近才能在大樓管理的工作上幫忙，總算有飯吃了。
+say	[Rohi]\nHowever, from some point onward, the given working hours have increased, but there has been no increase in compensation for that.	[羅熙]\n可是從某個時候開始，分配給我的工作時數變長了，報酬卻完全沒有增加。
+say	[Rohi]\nWhy is that happening? Even among immigrants, Dina is considered wealthy, so it doesn't seem like she would lack the funds to pay.	[羅熙]\n為什麼會這樣呢？吉娜在移民之中也算是有錢人，應該不至於付不出錢才對。
+say	[Rohi]\nI talked directly to Dina about the unfair aspect, but it was in vain.	[羅熙]\n我直接去跟吉娜反映這件不公平的事，結果也是白費工夫。
+say	[Rohi]\nEven if they offer a lower salary, many people are willing to take the job, you know...	[羅熙]\n畢竟就算薪水再低，願意做這份工作的人還是很多……
+say	[Rohi]\nI've decided to wait for now, as Maram and other senior members are currently discussing ways to address this issue and find a solution.	[羅熙]\n馬藍和其他長輩們正在商量怎麼解決這個問題，所以我決定先等等看。
+say	[Rohi]\nThank you, I wish you a peaceful day as well!.	[羅熙]\n謝謝你，也祝你有平靜的一天！
+say	 - You concluded the conversation with Rohi - 	 - 已經和羅熙談完了。- 
+say	[Rohi]\nWith so much work given today, I'm not sure if I can finish everything on time..	[羅熙]\n今天分配到這麼多工作，不知道能不能準時做完……
+say	[Jeojin]\nHello, I'm called Jeojin.	[小甄]\n你好，大家都叫我小甄。
+say	[Jeojin]\nYou could say I'm a native, having lived in this area since my ancestors' time.	[小甄]\n我家從祖先那一代就住在這一帶，算是原住民吧。
+say	[Jeojin]\nThese days, there's been some noise due to friction with immigrants.	[小甄]\n最近因為跟移民之間的摩擦，鬧得有點不安寧。
+say	[Jeojin]\nSome of them are wealthy, and among them, Dina, in particular, holds significant economic power.	[小甄]\n他們之中有些人很有錢，特別是吉娜，掌握了相當大的經濟力量。
+say	[Jeojin]\nEven among the native, I, who have a considerable amount of property, can't really compare with that person.	[小甄]\n就算是在原住民之中擁有不少財產的我，也完全比不上那個人。
+say	[Jeojin]\nThey've begun to influence the native business district, and policies are being shaped in their favor, making my business gradually more difficult.	[小甄]\n他們開始對原住民的商圈產生影響，政策也朝對他們有利的方向制定，我的生意越來越難做了。
+say	[Jeojin]\nAt that time, Dina proposed to purchase some of the buildings I own. I'm not sure what to do.	[小甄]\n就在這時候，吉娜提議要買下我名下的幾棟建築物。我真不知道該怎麼辦才好。
+say	[Jeojin]\nWell then, have a nice day.	[小甄]\n那麼，祝你有美好的一天。
+say	 - You've finished the conversation with Jeojin. - 	 - 已經和小甄談完了。- 
+say	[Jeojin]\nHmm... What should I do	[小甄]\n嗯……該怎麼辦才好呢？
+say	[Squain]\nHello~~	[斯奎因]\n你好～～
+say	[Squain]\nThank you so much for the job.	[斯奎因]\n真的很感謝你給我這份工作。
+say	[Squain]\nYou don't have to depend on others anymore!	[斯奎因]\n再也不用依靠別人了！
+say	[Squain]\nIf I get paid, I'd like to change the clothes I'm wearing first.	[斯奎因]\n領到薪水的話，我想先把身上這套衣服換掉。
+say	[Squain]\nThere have been many people's help...	[斯奎因]\n受過很多人的幫助……
+say	[Squain]\nNow I will become a person who can help others.	[斯奎因]\n現在換我成為能幫助別人的人了。
+say	[Squain]\nThen enter carefully.	[斯奎因]\n那麼，路上小心。
+say	 - Finished the conversation with Squain. - 	 - 已經和斯奎因談完了。- 
+say	 - Let's find the next contact. - 	 - 去找下一個談話對象吧。- 
+say	[Senado]\nHello.	[賽娜得]\n你好。
+say	[Senado]\nSenado is someone who has trained in martial arts for over 20 years.	[賽娜得]\n我賽娜得已經修練武術超過20年了。
+say	[Senado]\nI've been traveling to various villages to test the strength of my accumulated martial arts skills. After breaking many dojos, I settled here in Rachel quite a while ago.	[賽娜得]\n為了試試自己累積的武藝有多強，我走遍各個村莊，踢了許多道場，很久以前就在這拉赫定居下來了。
+say	[Senado]\nHowever, lately, I've sensed that the atmosphere in this village is not quite right.	[賽娜得]\n不過最近，我感覺這村子的氣氛不太對勁。
+say	[Senado]\nIt seems that people are divided into two factions and engaged in a confrontation, a conflict between the natives and immigrants...	[賽娜得]\n人們似乎分成兩派互相對立，也就是原住民和移民之間的衝突……
+say	[Senado]\nIn a strict sense, I belong to the natives. However, I don't want to be part of this confrontation.	[賽娜得]\n嚴格說起來，我算是原住民，但我不想被捲進這場對立。
+say	[Senado]\nI have no interest in their power struggle.	[賽娜得]\n我對他們的權力鬥爭沒有興趣。
+say	[Senado]\nThen let's meet again next time.	[賽娜得]\n那麼，下次再見吧。
+say	 - I have finished the conversation with Senado. - 	 - 已經和賽娜得談完了。- 
+say	[Senado]\nWhether native or immigrant...	[賽娜得]\n不管是原住民還是移民……
+say	[Senado]\nI don't know why they are so divided and arguing.	[賽娜得]\n真不懂他們為什麼要這樣分裂、爭吵。
+say	[Japer]\nHello, they call me Trader Japer..	[賈博]\n你好，大家都叫我商人賈博。
+say	[Japer]\nI believe I have exceptional business skills compared to anyone else. That's how I've reached my current position.	[賈博]\n我相信自己的生意手腕比誰都出色，所以才能爬到今天這個位置。
+say	[Japer]\nCertainly, the prosperity of the nation is not possible without dedicated individuals like me fulfilling their roles diligently, don't you think?	[賈博]\n國家要繁榮，當然少不了像我這樣盡心盡力、做好本分的人，你說是不是？
+say	[Japer]\nMoreover, by establishing a significant merchants' association, I've been able to provide employment opportunities for many indigenous residents living in Rachel..	[賈博]\n而且我成立了規模不小的商人公會，為許多住在拉赫的原住民提供了工作機會。
+say	[Japer]\nI see, it seems that there's currently a lot of tension and conflict between the immigrants and the native, especially with growing dissatisfaction towards me.	[賈博]\n我知道，現在移民和原住民之間關係很緊張、衝突不斷，對我的不滿尤其越來越多。
+say	[Japer]\nIt seems that the current working conditions are not satisfactory, and there's a sense of dissatisfaction, thinking that without me, they might not have had those job opportunities in the first place.	[賈博]\n他們似乎不滿意現在的工作條件，可是他們也不想想，要不是我，他們根本連這份工作都沒有。
+say	[Japer]\nI am trembling because of the native people who are not only ungrateful but also filled with a sense of victimhood	[賈博]\n那些原住民不但不知感恩，還滿腦子受害者心態，真是氣得我發抖。
+say	[Japer]\nSo, until next time then..	[賈博]\n那麼，下次見了。
+say	 - You've finished talking to Japer - 	 - 已經和賈博談完了。- 
+say	[Japer]\nI was able to accumulate wealth by sticking to my own methods	[賈博]\n我是靠堅持自己的方法才累積起財富的。
+say	[Japer]\nThey are misunderstanding me.	[賈博]\n他們都誤會我了。
+say	[Shiroan]\nHello.	[施蘿安]\n你好。
+say	[Shiroan]\nI am Japer disciple, Shiroan.	[施蘿安]\n我是賈博的弟子，施蘿安。
+say	[Shiroan]\nI have always followed Japer.	[施蘿安]\n我一直都跟隨著賈博。
+say	[Shiroan]\nHis excellent business skills are truly something to learn from.	[施蘿安]\n他出色的生意手腕真的很值得學習。
+say	[Shiroan]\nHowever, sometimes he forces things too much.	[施蘿安]\n不過，他有時候太過強硬了。
+say	[Shiroan]\nAs a result, conflicts with the native he employed increased	[施蘿安]\n結果他和雇用的原住民之間衝突越來越多。
+say	[Shiroan]\nHe is so stubborn that he doesn't listen to me... It's worrisome.	[施蘿安]\n他太固執了，根本不聽我的話……真讓人擔心。
+say	[Shiroan]\nThen I hope you have a peaceful day.	[施蘿安]\n那麼，祝你有平靜的一天。
+say	 - I have finished the conversation with Shiroan. - 	 - 已經和施蘿安談完了。- 
+say	[Shiroan]\nI hope Japer stops arguing.	[施蘿安]\n希望賈博別再跟人爭吵了。
+say	[Isira]\nHello, nice to meet you. I'm Isira. How can I help you?	[李詩蘿]\n你好，很高興認識你，我是李詩蘿。有什麼需要幫忙的嗎？
+say	[Isira]\nI am a faithful follower of Freyja.	[李詩蘿]\n我是菲依雅虔誠的信徒。
+say	[Isira]\nIs the atmosphere among the believers tense lately?	[李詩蘿]\n最近信徒之間的氣氛很緊張嗎？
+say	[Isira]\nI wasn't aware of it, but it seems that the tension between the native and immigrants has escalated recently, judging by the current situation.	[李詩蘿]\n我之前都沒察覺，不過看現在的情況，原住民和移民之間的緊張關係最近似乎升高了。
+say	[Isira]\nThe land, already rugged, was transformed into a fertile field through the grace of the goddess, providing a path for sustenance and life...	[李詩蘿]\n原本荒蕪的土地，在女神的恩典下變成了肥沃的田地，給了大家維生的出路……
+say	[Isira]\nShouldn't we be grateful instead??	[李詩蘿]\n難道不是應該心懷感激嗎？
+say	[Isira]\nDespite that, the recent disturbance that occurred a while ago... sigh...	[李詩蘿]\n儘管如此，前陣子還是發生了那場騷動……唉……
+say	[Isira]\nI'm not sure what exactly is causing the dissatisfaction.	[李詩蘿]\n我真不明白他們到底在不滿什麼。
+say	[Isira]\nThen, have a peaceful day.	[李詩蘿]\n那麼，祝你有平靜的一天。
+say	 - The conversation with Isira has concluded. - 	 - 已經和李詩蘿談完了。- 
+say	[Isira]\nThanks to the immigrants, the benefits received by the natives must be significant...	[李詩蘿]\n多虧了移民，原住民得到的好處應該也不少才對……
+say	[Isira]\nI don't really understand why they're acting like that.	[李詩蘿]\n我實在不懂他們為什麼要那樣。
+say	[Dina]\nHello, what brings you here??	[吉娜]\n你好，有什麼事嗎？
+say	[Dina]\nAh~ It seems there are various rumors circulating about me in a negative light, right?	[吉娜]\n啊～外面好像流傳著不少關於我的負面傳聞吧？
+say	[Dina]\nI hope you don't only think about the parts you heard from.	[吉娜]\n希望你不要只聽一面之詞。
+say	[Dina]\nTo accumulate the wealth I have now, I have always acted strategically and pragmatically.	[吉娜]\n為了累積現在的財富，我一直都是講求策略、實事求是地在做事。
+say	[Dina]\nIt's regrettable to hear various negative stories recently, considering that we have a contractual relationship based on mutual understanding..	[吉娜]\n我們明明是在彼此同意之下訂下契約的，最近卻聽到各種難聽的話，真是遺憾。
+say	[Dina]\nIf it's about the building acquisition, I plan to maintain the current position..	[吉娜]\n如果是收購建築物的事，我打算維持現在的立場。
+say	[Dina]\nIt's a process of rightfully gaining profit. Saying anything against this would be unreasonable..	[吉娜]\n這是正當獲取利潤的過程，對此說三道四才是不講理。
+say	[Dina]\nWishing you a good day!.	[吉娜]\n祝你有美好的一天！
+say	 - I have finished the conversation with Dina. - 	 - 已經和吉娜談完了。- 
+say	[Dina]\nOh well, I don't know why I'm the only one dealing with this.	[吉娜]\n唉，真不知道為什麼只有我要處理這種事。
+say	[Hari]\nHello, this is Jafer's wife Hari.	[荷莉]\n你好，我是賈博的妻子荷莉。
+say	[Hari]\nBecause of his fiery nature, sometimes when an accident occurs, I take care of the rearrangement.a person who does.	[荷莉]\n他脾氣火爆，有時候出了事，都是由我出面收拾善後。
+say	[Hari]\nI suffered a lot because there was no compromise on the wage increase for the natives.	[荷莉]\n因為原住民加薪的事一直談不攏，我吃了不少苦頭。
+say	[Hari]\nActually, I didn't think there was any need for a raise, but I hated fighting with my husband more.	[荷莉]\n其實我本來覺得沒必要加薪，但我更討厭跟丈夫吵架。
+say	[Hari]\nAnyway, I'm glad there seems to be some compromise.	[荷莉]\n總之，看起來好像有點妥協了，真是太好了。
+say	[Hari]\nI want you to be quiet now.	[荷莉]\n希望現在能安靜一點了。
+say	[Hari]\nThen just go inside~	[荷莉]\n那就請進吧～
+say	 - Conversation with Hari is over. - 	 - 已經和荷莉談完了。- 
+say	[Hari]\nHello, this is Hari.	[荷莉]\n你好，我是荷莉。
+say	[Hari]\nShe is the stubborn and unyielding lady in front of me.	[荷莉]\n在我面前的，是個固執又不肯讓步的女士。
+say	- A man who appears to be greedy\n- Is yelling at a child.	- 一個看起來很貪心的男人\n- 正在對一個孩子大吼大叫。
+menu	Listen to what's happening.	聽聽看發生了什麼事。
+say	- You have too many items to proceed. -	- 你身上的物品太多，無法繼續進行。-
+say	[Kid]\nAh.. unlucky, isn't it? Dealing with a mere native.	[小孩]\n啊……真倒楣，不過是對付一個原住民而已嘛。
+say	[Kid]\nAh.. I gave him some freedom with the money, but I didn't give him too much freedom, so it was quite satisfying. I thought it would last.	[小孩]\n啊……錢的事我稍微放了點手腳，但也沒拿太多，還挺滿意的，本來以為能撐久一點。
+menu	Are you okay?	你還好嗎？
+say	[Kid]\nUncle What?	[小孩]\n大叔，幹嘛？
+say	[Kid]\nMister You seem like an outsider, so spare me your shallow sympathy. This kind of treatment is common for natives.	[小孩]\n大叔看起來是外地人，就省省你那廉價的同情吧。原住民受這種待遇是家常便飯。
+say	[Kid]\nThen Mister can continue on their way. It wasn't nice meeting you, and let's not meet again~	[小孩]\n那大叔就繼續趕你的路吧。見到你一點都不開心，以後別再見了～
+say	[Kid]\nHa... I knew I'd get caught.	[小孩]\n哈……我就知道會被抓包。
+say	[Kid]\nEven the boss is stupid. What I stole wasn't the guest's wallet.	[小孩]\n老闆也真笨，我偷的根本不是客人的錢包。
+say	[Kid]\nOh! But then, who stole the guest's wallet? If I stole that too, I'd feel more fair.	[小孩]\n喔！不過，那到底是誰偷了客人的錢包？要是連那個也是我偷的，我還比較甘願。
+say	[Kid]\nLet's see... How much did I take?	[小孩]\n來看看……我拿了多少呢？
+say	[Kid]\nOne. Two... Three, four, five, squid, spicy beef stew, seven, octopus, cross screwdriver.	[小孩]\n一、二……三、四、五、魷魚、辣牛肉湯、七、章魚、十字起子。
+say	[Kid]\nOh my, salty. It's salty.	[小孩]\n哎呀，好鹹，真是鹹啊。
+say	[Kid]\nHaha? Mister.. You're still here? Did you see me counting money? Planning to twist the boss's arm?	[小孩]\n哈？大叔……你還在啊？看到我在數錢了？打算去跟老闆告狀嗎？
+menu	How about returning it since you won't use it?	反正你也不會用，不如還回去吧？
+say	[Kid]\nHa.. This Mister! You're still talking nice words, haven't you seen just now?	[小孩]\n哈……這大叔！剛才那一幕你沒看到嗎？還在講這種好聽話？
+say	[Kid]\nI haven't even received a proper salary for months of hard work?	[小孩]\n我辛辛苦苦做了好幾個月，連一份像樣的薪水都沒領到耶？
+say	[Kid]\nEven if I can't, at least taking the boss's wallet will provide some comfort for the unpaid salary.	[小孩]\n就算拿不到薪水，至少拿走老闆的錢包，也算是對欠薪的一點安慰。
+say	[Kid]\nOh, whatever! If you're gonna twist, just twist. Now, my father has recovered enough to move around on his own.	[小孩]\n哎，隨便啦！要告狀就去告吧。現在我爸爸已經恢復到能自己走動了。
+say	[Kid]\nWe were also slowly gathering business funds to start up.	[小孩]\n我們也一點一點在存創業的資金。
+menu	What kind of business? Nothing illegal, right?	什麼生意？不是違法的吧？
+say	[Kid]\nHehe.. You, Mister! You're up to something big, Mister.	[小孩]\n嘿嘿……大叔你啊！大叔你可真不簡單。
+say	[Kid]\nAre you trying to snatch other people's business ideas with your sharp tongue?	[小孩]\n你是想用那張利嘴，搶走別人的生意點子嗎？
+say	[Kid]\nIt's not easy for me to do it alone, and you don't seem like a bad adult, so I'll make an exception.	[小孩]\n我一個人做也不容易，你看起來也不像壞大人，就破例一次吧。
+say	[Kid]\nI'll give you a rough sketch of the spot I've set aside for my business. If you're really interested in my business, come find me.	[小孩]\n我把預定做生意的地點大概畫給你。如果你真的對我的生意有興趣，就來找我吧。
+say	[Kid]\nOh! And my name is Mejai. See you again.	[小孩]\n喔！還有，我叫梅傑。下次見。
+say	[Mejai]\nWell, well, well. So this Mister is really here. The fact that you're here means you're interested in my business, right?	[梅傑]\n哎呀呀，這位大叔還真的來了。你會來這裡，就表示你對我的生意有興趣吧？
+say	[Mejai]\nHm... What should I do..	[梅傑]\n嗯……該怎麼辦呢……
+say	[Mejai]\nAh, hiding things doesn't suit my nature, so I'll just be honest.	[梅傑]\n唉，藏東藏西不是我的個性，我就老實說吧。
+say	[Mejai]\nThere have been a few people who came to listen to my business plan, but as soon as they heard it, they all just left.	[梅傑]\n之前也有幾個人來聽我的生意計畫，可是一聽完就全都走了。
+say	[Mejai]\nHmph!\nUncle Why bother coming here and wasting time if you're not even interested?	[梅傑]\n哼！\n大叔，如果你根本沒興趣，又何必特地跑來浪費時間？
+say	[Mejai]\nHuh! Don't be surprised to hear this, I'll be selling flowers in this desert.	[梅傑]\n哼！聽了可別嚇到，我要在這片沙漠裡賣花。
+say	[Mejai]\nWhy? What? Look at this, look. This is why outsiders say it's not possible. Do you know how precious flowers are in the desert?	[梅傑]\n幹嘛？怎樣？你看你看，就是這樣，外地人才會說不可能。你知道花在沙漠裡有多珍貴嗎？
+say	[Mejai]\nMisterHave you seen a flower shop in Rachel?	[梅傑]\n大叔，你在拉赫看過花店嗎？
+say	[Mejai]\nWell, of course you've seen it. There must be a flower shop in Rachel, right?	[梅傑]\n嘛，你當然看過。拉赫一定有花店的，對吧？
+say	[Mejai]\nIf a shop that only sells arrangements, not living flowers, can be called a flower shop, that is.	[梅傑]\n前提是，只賣插花、不賣活花的店也能叫花店的話。
+say	[{*}]\nBut where can you get flowers then?	[{*}]\n可是那要去哪裡弄到花呢？
+say	[Mejai]\nThat's the problem, exactly. You're quite sharp, Mister. I like that.	[梅傑]\n問題就在這裡。大叔你挺敏銳的嘛，我喜歡。
+say	[Mejai]\nIt's not impossible to get fresh flowers around here. It's rare, but there are ways to obtain them.	[梅傑]\n在這附近要弄到鮮花也不是不可能。雖然很少見，但還是有辦法取得的。
+say	[Mejai]\nHave you heard of Half Flowers? Outsiders probably aren't familiar with them. Have you asked the locals on Aldebaran?	[梅傑]\n你聽過神奇雙色花嗎？外地人大概不太熟悉吧。你有問過艾爾帕蘭的當地人嗎？
+say	[Mejai]\nIt's a beautiful and mysterious flower that only blooms in the Grey Wolf Forest. My dad said he picked one to propose to my mom.	[梅傑]\n那是一種只在灰狼叢林綻放、美麗又神秘的花。我爸說，他就是摘了一朵向我媽求婚的。
+say	[Mejai]\nAnd ever since Mom passed away, Dad would only talk about the method of gathering Half Flowers when he drank.	[梅傑]\n自從媽媽過世之後，爸爸只要一喝酒，就只會講採集神奇雙色花的方法。
+say	[Mejai]\nThey say Half Flowers bloom under trees, near rocks, or beside grass.	[梅傑]\n聽說神奇雙色花會開在樹下、岩石附近，或是草叢旁邊。
+say	[Mejai]\nYou have to consider the humidity around the flower and cut it at angles of 10, 20, and 30 degrees.	[梅傑]\n要考慮花周圍的濕度，以10度、20度、30度的角度剪下來。
+say	[Mejai]\nAh... I got a little excited. Whenever my dad talks about this, it stresses me out.	[梅傑]\n啊……我有點太激動了。每次我爸講到這個，我壓力就好大。
+say	[Mejai]\nWell, in the end, it became my business, so all his lectures about it turned out to be worthwhile..	[梅傑]\n嘛，結果這成了我的生意，他那些長篇大論總算沒白聽。
+say	[{*}]\nSo, what can I help you with?	[{*}]\n那麼，我能幫上什麼忙？
+say	[Mejai]\nI believe that maintaining an ample supply of Half Flowers is crucial for the stable operation of the business I'm planning.	[梅傑]\n我認為，要讓我計畫的生意穩定經營，最重要的就是確保神奇雙色花的供貨充足。
+say	[Mejai]\nSo, I plan to contract with numerous adventurers. Of course, you, Mister, will be one of those adventurers, right?	[梅傑]\n所以我打算跟很多冒險家簽約。當然，大叔你也是其中一位冒險家，對吧？
+say	[Mejai]\nUncle will be tasked with gathering Half Flowers in the Gray Wolf Forest.	[梅傑]\n大叔負責的工作，是到灰狼叢林採集神奇雙色花。
+say	[Mejai]\nOf course, there are additional ventures I plan to pursue once this business stabilizes, but let's save that discussion for when the business is truly stable.	[梅傑]\n當然，等這門生意穩定下來之後，我還打算做其他的事業，不過那些等生意真的穩定了再說吧。
+say	[Mejai]\nWhat do you say, Mister? Will you work with me?	[梅傑]\n大叔，你覺得呢？要跟我一起工作嗎？
+menu	It's a bit inconvenient right now.	現在有點不方便。
+say	[Mejai]\nWell, if it's inconvenient, there's nothing we can do.	[梅傑]\n嘛，不方便的話也沒辦法。
+say	[Mejai]\nIn life, there may come a day when we can work together again, right? If you ever reconsider, let's give working together a try.	[梅傑]\n人生嘛，總有一天還會有機會一起合作的，對吧？如果你改變主意，我們再試著一起工作吧。
+say	[Mejai]\nOkay. I think mutual respect between the boss and employees is important. You can guess why I say this.	[梅傑]\n好。我認為老闆和員工之間互相尊重很重要。你應該猜得到我為什麼這麼說吧。
+say	[Mejai]\nNow that we are working together, please call me President Mejai from now on. I will respect you as well as the staff.	[梅傑]\n既然我們要一起工作了，從現在起請叫我梅傑社長。我也會像對待員工一樣尊重你。
+say	[Mejai]\nI'm not going to treat you badly. I'm tired of that kind of thing...	[梅傑]\n我不會虧待你的。那種事我已經受夠了……
+say	[Mejai]\nFirst of all, I would like to educate you on the most important task, how to gather Half Flowers.	[梅傑]\n首先，我想先教你最重要的工作，也就是採集神奇雙色花的方法。
+say	[Mejai]\nTalk to me when you're ready.	[梅傑]\n準備好了就跟我說。
+say	[Mejai]\nBack again? I'm quite busy preparing for the business, so please refrain from bothering me unless you have something important?	[梅傑]\n又來了？我正忙著準備生意，沒什麼重要的事的話，請別來打擾我好嗎？
+menu	Sorry, maybe later.	抱歉，下次再說吧。
+menu	Can I participate in the business?	我可以參與這門生意嗎？
+say	[Mejai]\nBe cautious. I have a lot on my mind, so I can be sharp.	[梅傑]\n小心點。我現在心事很多，說話可能比較衝。
+say	[Mejai]\nReally? Hm!\nUnderstood. I believe mutual respect between the employer and employees is crucial. You might guess why I'm saying this.	[梅傑]\n真的嗎？嗯！\n知道了。我認為雇主和員工之間互相尊重非常重要。你應該猜得到我為什麼這麼說吧。
+say	[Mejai]\nNow that we're working together, please address me as Manager Mejai from now on. I'll also ensure to respect you as a member of the team rather than just Mister.	[梅傑]\n既然我們要一起工作了，從現在起請叫我梅傑經理。我也會把你當成團隊的一員來尊重，而不只是叫你大叔。
+say	[Mejai]\nYou won't find me acting recklessly. I've grown tired of such behavior...	[梅傑]\n我不會胡來的。那種行為我已經受夠了……
+say	[Mejai]\nFirst and foremost, it would be wise to educate on the most crucial task, which is the method of harvesting Half Flowers.	[梅傑]\n首先，最好先教你最重要的工作，也就是採收神奇雙色花的方法。
+say	[Mejai]\nAre you ready to begin the Half Flower harvesting education?	[梅傑]\n準備好開始神奇雙色花的採收教學了嗎？
+menu	Manager, please proceed.	經理，請開始吧。
+say	[Mejai]\nTake your time.	[梅傑]\n慢慢來沒關係。
+say	[Mejai]\nHmm, welcome to the Half Flower harvesting education.	[梅傑]\n嗯，歡迎參加神奇雙色花採收教學。
+say	[Mejai]\nThe harvesting process is divided into four main steps. First, you'll cut the stems.	[梅傑]\n採收的過程主要分成四個步驟。第一步，剪下花莖。
+say	[Mejai]\nSecond, you'll remove the leaves from the cut stems.	[梅傑]\n第二步，把剪下的花莖上的葉子摘掉。
+say	[Mejai]\nThird, you'll dip the stem ends into a small container filled with water and secret powder, mixing them well.	[梅傑]\n第三步，把花莖末端浸到裝有水和祕密粉末的小容器裡，充分攪拌均勻。
+say	[Mejai]\nLastly, you'll package the stem ends carefully in a small container to prevent the flowers from wilting.	[梅傑]\n最後，把花莖末端小心包裝在小容器裡，避免花朵枯萎。
+say	[Mejai]\nLooking at it simply in terms of the method, it shouldn't be too difficult, right?	[梅傑]\n單看方法的話，應該不會太難吧？
+say	[Mejai]\nIn the advanced stages, however, the angle at which the stems are cut, the number of leaves removed depending on the location where the Half Flowers are blooming, and the amount of water and secret powder in the container may vary...	[梅傑]\n不過到了進階階段，剪花莖的角度、依神奇雙色花開花地點不同而要摘掉的葉子數量，還有容器裡的水和祕密粉末的份量，都可能會有所不同……
+say	[Mejai]\nDon't worry. I'll make sure to provide detailed instructions when you take on the task, so you won't forget anything.	[梅傑]\n別擔心。你接下工作的時候，我會給你詳細的說明，讓你什麼都不會忘記。
+say	[Mejai]\nCan you see the practice Half Flower next to you?	[梅傑]\n有看到你旁邊那朵練習用的神奇雙色花嗎？
+say	[Mejai]\nI think I invested half of my money into making this practice Half Flower when I started my business.	[梅傑]\n我剛開始做生意的時候，為了做這朵練習用的神奇雙色花，大概花掉了一半的錢。
+say	[Mejai]\nWell, I don't regret it since it made it easier to train employees. Shall we practice as if it were the real thing?	[梅傑]\n嘛，訓練員工變得輕鬆多了，所以我不後悔。我們就當作是真的來練習吧？
+say	[Mejai]\nWhat do you think? Shall we assume that the Half Flowers are blooming under the trees and practice with the practice Half Flower next to me?	[梅傑]\n你覺得呢？假設神奇雙色花開在樹下，用我旁邊這朵練習用的神奇雙色花來練習看看吧？
+say	[Mejai]\nPlease pay attention to the practice Half Flower next to me.	[梅傑]\n請注意看我旁邊那朵練習用的神奇雙色花。
+say	[Mejai]\nWell done. The future Half Flower collection will proceed in the same manner as just now.	[梅傑]\n做得好。之後採集神奇雙色花，就照剛才的方式進行。
+say	[Mejai]\nIt will be your task to deliver the collected flowers to me.	[梅傑]\n你的工作就是把採集到的花交給我。
+say	[Mejai]\nAs you, as a staff member, are engaged in various other tasks simultaneously...	[梅傑]\n身為員工的你，同時還要忙很多其他的事……
+say	[Mejai]\nI would appreciate it if you could bring them to me before the Half Flowers wilt while you are working.	[梅傑]\n所以希望你在工作途中，能趁神奇雙色花枯萎之前拿來給我。
+say	[Mejai]\nOh! One tip I should mention is that the longer you collect the flowers using the method I provided, the longer they will last.	[梅傑]\n喔！還有一個訣竅要告訴你：越是照我教的方法採集，花就能保存得越久。
+menu	When shall we start our work?	我們什麼時候開始工作？
+say	[Mejai]\nToday, I'm also busy preparing for the shop opening, so how about starting from tomorrow?	[梅傑]\n今天我也忙著準備開店，從明天開始如何？
+menu	Sure. See you tomorrow.	好啊，明天見。
+say	[Mejai]\nOh dear, I need to give you this.	[梅傑]\n哎呀，這個得給你才行。
+say	[Mejai]\nI've done my fair share of work, but during the training period, I can't just let you off the hook for this and that.	[梅傑]\n我該做的都做了，但在訓練期間，總不能什麼都不給你就放你走。
+say	[Mejai]\nWhat I'm giving you now is a reward for today's training. Rest well and see you tomorrow.	[梅傑]\n現在給你的是今天訓練的報酬。好好休息，明天見。
+say	[Mejai]\nRest well, and I'll see you tomorrow.	[梅傑]\n好好休息，明天見。
+say	This is a practice Half Flower.	這是一朵練習用的神奇雙色花。
+menu	Cut at 10�� angle.	以10度角剪下。
+menu	Cut at 20�� angle.	以20度角剪下。
+menu	Cut at 30�� angle.	以30度角剪下。
+menu	Cut at 40�� angle.	以40度角剪下。
+menu	Leave 2 leaves.	留下2片葉子。
+menu	Leave 4 leaves.	留下4片葉子。
+menu	Leave 6 leaves.	留下6片葉子。
+menu	Leave 8 leaves.	留下8片葉子。
+menu	Pour 20 ml.	倒入20毫升。
+menu	Pour 30 ml.	倒入30毫升。
+menu	Pour 40 ml.	倒入40毫升。
+menu	Pour 50 ml.	倒入50毫升。
+menu	Add 2 grams.	加入2公克。
+menu	Add 4 grams.	加入4公克。
+menu	Add 6 grams.	加入6公克。
+menu	Add 8 grams.	加入8公克。
+say	[Mejai]\nWelcome. We were just about to hold a modest opening ceremony for the 'Flower Room'.	[梅傑]\n歡迎。我們正準備為「花之屋」舉辦一場簡單的開幕典禮。
+say	[Mejai]\nHm...	[梅傑]\n嗯……
+say	[Mejai]\nAlthough not everyone could attend this gathering, I am truly grateful to those who could join us and illuminate this occasion.	[梅傑]\n雖然不是每個人都能出席這次的聚會，但我真心感謝能來參加、為這個場合增添光彩的各位。
+say	[Mejai]\nI must succeed here.	[梅傑]\n我一定要在這裡成功。
+say	[Mejai]\nI know it's not ideal, but this business was started with every last penny I could gather.	[梅傑]\n我知道這樣不太理想，但這門生意是我把能湊到的每一分錢都投進去才開始的。
+say	[Mejai]\nThere's no safety net. So, I'll do my best, and I hope you, my employees, will do the same.	[梅傑]\n我沒有退路。所以我會盡全力，也希望身為員工的各位能一樣努力。
+say	[Mejai]\nI'll strive to be a boss who repays your best efforts with my own.	[梅傑]\n我會努力成為一個用自己的全力，回報各位付出的老闆。
+say	[Mejai]\nGrand opening over! Shall we now put our hearts into our work?	[梅傑]\n開幕典禮結束！現在就讓我們全心投入工作吧？
+menu	I'm currently busy..	我現在很忙……
+menu	Harvesting Half Flowers	採收神奇雙色花
+menu	Delivering Half Flowers	交付神奇雙色花
+menu	I'll go collect them.	我去採集。
+menu	I'll skip today.	今天先跳過。
+say	- the Half Flower is more\n- not necessary, before wither\n- Bring it to Mejai.	- 已經不需要更多神奇雙色花了，\n- 趁花還沒枯萎，\n- 拿去交給梅傑吧。
+say	- The Half Flower is in bloom. Let's\n- gather the required materials from the\n- harvesting tool provided by Mejai.	- 神奇雙色花正在綻放。\n- 用梅傑給的採收工具，\n- 採集需要的材料吧。
+menu	Cut at 10�� angle	以10度角剪下
+menu	Cut at 20�� angle	以20度角剪下
+menu	Cut at 30�� angle	以30度角剪下
+menu	Cut at 40�� angle	以40度角剪下
+menu	Leave 2 leaves	留下2片葉子
+menu	Leave 4 leaves	留下4片葉子
+menu	Leave 6 leaves	留下6片葉子
+menu	Leave 8 leaves	留下8片葉子
+menu	Put in 20 ml	放入20毫升
+menu	Put in 30 ml	放入30毫升
+menu	Put in 40 ml	放入40毫升
+menu	Put in 50 ml	放入50毫升
+menu	Put in 2 grams.	放入2公克。
+menu	Put in 4 grams.	放入4公克。
+menu	Put in 6 grams.	放入6公克。
+menu	Put in 8 grams.	放入8公克。
+say	- You have harvested the Half Flower.\n- Let's deliver it to Mejai before it withers.	- 你採收了神奇雙色花。\n- 趁它枯萎之前交給梅傑吧。
+menu	EP18_R	EP18_R
+menu	EP18_L	EP18_L
+menu	EP18_T	EP18_T
+menu	EP18_W	EP18_W
+say	[Camper]\nI couldn't find a job, and I kept failing my exams, so I left home in a fit of rage...\nThen I stumbled upon a place like this.\nI'm planning to stay here for a little while.	[肯沛]\n工作找不到，考試又一直落榜，我一氣之下就離家出走了……\n結果誤打誤撞來到這種地方。\n我打算在這裡待一陣子。
+say	[Camper]\nAren't you scared?\nThe old timers who asked me when I was going to get a job and everytime I meet them are way scarier.\n...	[肯沛]\n你不怕嗎？\n每次見面就問我什麼時候要找工作的長輩們可怕多了。\n……
+say	[Gatekeeper]\nOh, I heard you said it was peaceful, so you did my favor.\nThank you.\nCome on, I'll give you what I have.	[守門員]\n喔，聽說你說這裡已經平靜下來了，你幫了我的忙啊。\n謝謝你。\n來，我把我有的東西給你。
+say	[Gatekeeper]\nAre you going to the village?	[守門員]\n你要去村子嗎？
+menu	To the Grey Wolf Village	前往灰狼村
+menu	Make Grey Wolf Forest safer	讓灰狼叢林更安全
+say	[Gatekeeper]\nAlright. You need to go through the gap between those trees.\nFollow me.	[守門員]\n好。你要從那些樹之間的縫隙穿過去。\n跟我來。
+say	[Gatekeeper]\nOkay then. How about hunting some monsters nearby?\nThey were too noisy when I was trying to sleep.	[守門員]\n那好吧。去附近獵些魔物如何？\n我想睡覺的時候牠們吵得要命。
+say	[Gatekeeper]\nAs you can see, I'm the gate keeper.\nI also drive away any unwanted visitors.\nUsually, I disguise myself as a vagabond, but I'm not actually one.\nDon't you dare think of me as one!	[守門員]\n如你所見，我是守門員。\n我也負責趕走不速之客。\n平常我會打扮成流浪漢，但我其實不是。\n你可別把我當成流浪漢！
+say	[Gatekeeper]\nNo, no. I wouldn't ask for a favor right after meeting you.\nThe forest may be a bit dangerous, but it's alright.	[守門員]\n不不，我才不會一見面就拜託你幫忙。\n森林雖然有點危險，但沒關係的。
+say	[Gatekeeper]\nUm... it'll be fine for a while.\nIt's been a threat to some extent, so if they think about it, they won't attack.	[守門員]\n嗯……暫時應該沒問題。\n已經給了牠們一定程度的威脅，牠們想一想應該就不會來攻擊了。
+say	[Gatekeeper]\nAs you can see, I'm guarding the entrance here.\nSometimes monsters come all the way here and bother me even though I'm tired.	[守門員]\n如你所見，我在這裡守著入口。\n有時候魔物會一路跑到這裡來，在我累的時候煩我。
+say	[Gatekeeper]\nWould you clear about thirty monsters in the nearby forest regardless of the type?\nI have some beautiful amethyst fragments I found lying around. I'll give them to you.	[守門員]\n可以幫我清掉附近森林裡大約三十隻魔物嗎？種類不限。\n我有一些在路邊撿到的漂亮紫水晶碎片，就送給你吧。
+menu	Accept the request	接受委託
+say	[Gatekeeper]\nI see... You're someone who doesn't care about the safety of a poor gatekeeper's life...\nGot it. I'll sincerely remember this deep in my heart.	[守門員]\n原來如此……你是個不在乎可憐守門員死活的人啊……\n知道了，我會把這件事深深記在心底的。
+say	[Gatekeeper]\nThank you!\nNow I can relax and unwind a bit!\nI'll leave it to you then.	[守門員]\n謝謝你！\n這下我總算可以放鬆一下了！\n那就交給你了。
+say	[Gatekeeper]\nAnything's fine. Just hunt some monsters nearby.\nThat way, I can stand guard more safely too, right?	[守門員]\n什麼魔物都可以，只要獵一些附近的魔物就好。\n這樣我也能更安全地站崗，對吧？
+say	Looks like you can climb using a rope.	看來可以用繩子爬上去。
+menu	Use the rope to ascend.	用繩子爬上去。
+menu	Don't use.	不使用。
+say	It seems there's a cave beneath the gap in the rock,\nand looks like you can slip through using a rope.	岩石縫隙底下似乎有個洞窟，\n看來可以用繩子溜下去。
+menu	Use the rope to descend.	用繩子降下去。
+say	Only traces of a broken bridge over the cliff are visible.\nThis path is not currently in use.	懸崖上只看得到一座斷橋的殘跡。\n這條路目前無法通行。
+say	[Syeil]\nI was frustrated and came to this deserted place, and yet, there's still someone here.	[薛莉]\n我心煩意亂才跑到這種荒涼的地方，沒想到這裡還是有人。
+say	[Seil]\nOh-ho! Welcome to the Grey Wolf Village.	[許莉]\n喔呵！歡迎來到灰狼村。
+say	[Sarana]\nWe usually plant corn or soybeans here.\nYou can plant them anywhere and they'll thrive, just make sure you fertilize them well.	[薛瑞娜]\n我們這裡通常種玉米或黃豆。\n種在哪裡都長得很好，只要記得好好施肥就行了。
+say	[Sarana]\nPotatoes grow consistently well, but other than that...\nHa... I want to eat something made with wheat flour.	[薛瑞娜]\n馬鈴薯一直都長得不錯，但除此之外……\n唉……好想吃用小麥粉做的東西。
+say	[Oha]\nDoes this make 35 servings? I'm always boiling it, but I can't get the right amount.	[吳夏]\n這樣有35人份嗎？我一直在煮，卻總是抓不準份量。
+say	[Zen]\nJust keep it safe so that the primordial fire does not devour this village and forest...	[老禪]\n只要守護好，別讓原初之火吞噬這座村莊和森林就好……
+say	[Cassoulet]\nHiya... What a delicious smell.\nI'll wait here until everything is cooked.	[卡瑟雷]\n嘿呀……好香的味道。\n我就在這裡等到全部煮好吧。
+say	[Hiyares]\nThis is a precious fermentation container. Please don't touch it yet, as it's still fermenting.	[希雅蕾斯]\n這是很珍貴的發酵容器。還在發酵中，請先別碰。
+say	[Hiyares]\nIt's a fermented food made with a starter culture passed down since my great-great-grandfather's time.\nHonestly, I'm not a big fan because it has a strong smell.	[希雅蕾斯]\n這是用從我曾曾祖父那一代傳下來的菌種做成的發酵食品。\n老實說，因為味道很重，我不太喜歡。
+say	[Director]\nYou can't go into the water? Why?	[研究所長]\n不能下水？為什麼？
+say	[Director]\nYou look so warm and comfortable... I want to play in the water.\nIf you're playing with the wind, you'll soon be full of ash.	[研究所長]\n看起來好溫暖、好舒服……我好想玩水。\n要是跟風玩耍，很快就會滿身是灰了。
+say	[Asad]\nSir, it's been a while since I've seen you.\nOnce you get somewhat familiar with the village, come find me.\nI'll offer you some conveniences.	[亞薩德]\n先生，好久不見了。\n等你對村子稍微熟悉一點，就來找我吧。\n我會提供你一些方便。
+say	[Asad]\nBut that's only if you're ^4d4dffgoing to participate in the tournament^000000.\nI don't just do favors for anyone.	[亞薩德]\n不過前提是你^4d4dff要參加比賽^000000。\n我可不是對誰都這麼好的。
+say	[Asad]\nIf you look closely, there will be places where a helping hand is needed.\nBy lending a hand, you'll earn some goodwill among the people, I reckon.\nGive it your best shot.	[亞薩德]\n只要仔細看看，就會發現有地方需要人幫忙。\n我想，伸出援手就能在大家之間累積一些好感。\n好好加油吧。
+say	[Asad]\nWelcome, my wolf-like {*}.\nWhat do you need?\nOh, I've been looking for a better smelting box.\nWould you like to exchange it for amethyst?	[亞薩德]\n歡迎，像狼一般的{*}。\n需要什麼嗎？\n喔，我一直在找更好的冶煉箱。\n要用紫水晶來交換嗎？
+say	[Asad]\nWelcome, Sir.\nWould you like to tidy up some things?\nOr would you like to browse through some items I have for sale?	[亞薩德]\n歡迎，先生。\n要整理一下東西嗎？\n還是要看看我在賣的商品？
+menu	Use the Storage.	使用倉庫。
+menu	Use the store.	使用商店。
+say	[Asad]\nThe Storage fee is 200z.\nWhich Storage would you like to open?	[亞薩德]\n倉庫使用費是200z。\n要開哪一個倉庫？
+menu	Storage 1	倉庫1
+say	[Asad]\nAlright, I'll open the Storage.\nUse it well.	[亞薩德]\n好，我幫你打開倉庫。\n好好利用吧。
+say	[Asad]\nAre you going to sell items?\nAre you going to buy what you need?	[亞薩德]\n要賣東西嗎？\n還是要買需要的東西？
+menu	Buy items.	購買物品。
+say	[Asad]\nI'm not sure if I have everything you need.\nBut whatever it is, you can count on me.	[亞薩德]\n不知道有沒有你需要的所有東西。\n不過不管是什麼，交給我就對了。
+say	[Asad]\nAlright. I'll sell you anything at a reasonable price.	[亞薩德]\n好。什麼東西我都會用合理的價格賣給你。
+say	[Asad]\nDo you want to teleport to Rachel for 1 {*} ?	[亞薩德]\n要用1個{*}傳送到拉赫嗎？
+say	[Asad]\nYou don't have enough material.	[亞薩德]\n你的材料不夠。
+say	[Asad]\nAmethyst shop?\nYou can exchange them for a smelting box..	[亞薩德]\n紫水晶商店？\n可以拿來換冶煉箱喔。
+say	[Emmet]\nHello there!\nI see you've recently received some <ITEM>[Amethyst Fragment]<INFO>1000405</INFO></ITEM> in the village, right?\nI've noticed that people often exchange them, considering them symbols of luck or something.	[艾美特]\n你好啊！\n看來你最近在村子裡拿到了一些<ITEM>[紫水晶碎片]<INFO>1000405</INFO></ITEM>對吧？\n我發現大家常常拿它來交換，好像把它當成幸運的象徵之類的。
+say	[Emmet]\nWe're collecting crystals.\nWould you mind giving them to me later if you happen to gather a large amount?	[艾美特]\n我們正在收集水晶。\n如果你剛好收集到很多，之後可以交給我嗎？
+say	[Emmet]\nOf course, I won't just take the crystal pieces for nothing.\nI'll exchange them for equipment or other items that adventurers like yourself might need.	[艾美特]\n當然，我不會白拿你的水晶碎片。\n我會用像你這樣的冒險家可能需要的裝備或其他物品跟你交換。
+say	[Emmet]\nWhen you gather a large amount, please come to me.\nYou understand, right?	[艾美特]\n等你收集到很多的時候，請來找我。\n你明白吧？
+say	[Emmet]\nHello.\nDo you happen to have <ITEM>[Amethyst Fragment]<INFO>1000405</INFO></ITEM>?\nWe are collecting crystals.	[艾美特]\n你好。\n你身上有<ITEM>[紫水晶碎片]<INFO>1000405</INFO></ITEM>嗎？\n我們正在收集水晶。
+say	[Emmet]\nWe offer carefully crafted ^4d4dffarmor and enchantments^000000 in exchange for crystals.\nWhat would you like to do?	[艾美特]\n我們提供用心打造的^4d4dff防具和附魔^000000來交換水晶。\n你想做什麼呢？
+menu	Exchange Armor	交換防具
+menu	Gray Wolf Enchantment	灰狼附魔
+say	[Emmet]\nAs promised, you've brought many Amethyst Fragment?\nTake your time and have a look around.	[艾美特]\n你照約定帶了很多紫水晶碎片來了嗎？\n慢慢看吧。
+say	[Emmet]\nDo you have enough equipment and materials for enchanting?\nI mean, the Amethyst Fragment.\nPlease select the part you want to enchant.	[艾美特]\n附魔用的裝備和材料都夠了嗎？\n我是說紫水晶碎片。\n請選擇要附魔的部位。
+menu	Right(R) Accessory	右(R)飾品
+menu	Left(L) Accessory	左(L)飾品
+say	[Emmet]\nYou're enchanting the armor, I see.	[艾美特]\n你要附魔鎧甲啊。
+say	[Emmet]\nYou're enchanting the garment, I see.	[艾美特]\n你要附魔披肩啊。
+say	[Emmet]\nYou're enchanting the shoes, I see.	[艾美特]\n你要附魔鞋子啊。
+say	[Emmet]\nYou're enchanting the right accessory, I see.	[艾美特]\n你要附魔右邊的飾品啊。
+say	[Emmet]\nYou're enchanting the left accessory, I see.	[艾美特]\n你要附魔左邊的飾品啊。
+say	[Bamdatt]\nI used to be a recognized technician in the past.\nNow it's hard to find any work...\nBut if there ever comes a time when my skills are needed, I'll be ready to help.	[班達特]\n我以前也是個受人肯定的技術人員。\n現在卻很難找到工作……\n不過如果哪天需要我的技術，我隨時願意幫忙。
+say	[Bamdatt]\nI heard the shrine's villa has changed in a very strange way, right?\nIt's where the fallen god passed by....\nThe loot obtained from there must also be filled with false beliefs.	[班達特]\n聽說神殿的別院變得非常奇怪，是吧？\n那裡是墮落之神經過的地方……\n從那裡拿到的戰利品，想必也充滿了虛假的信仰。
+say	[Bamdatt]\nIf you wish, I can perform a purification ritual to transform them into weapons filled with true faith.\nMy sorcerous skills will also be put to good use.	[班達特]\n如果你願意，我可以進行淨化儀式，把它們變成充滿真正信仰的武器。\n我的法術技藝也能派上用場。
+say	[Bamdatt]\nYou have a choice between a basic purification ritual, which significantly reduces refining power, and an advanced purification ritual, which maintains most of the refining power.	[班達特]\n你可以選擇精煉值會大幅下降的基本淨化儀式，或是能保留大部分精煉值的高級淨化儀式。
+say	You can reform the +9 refined Adulter Pides weapon series into the Vibtus Pides series.\nThe refining power dropped varies depending on the purification ritual chosen.	可以把精煉+9的阿杜特皮德斯系列武器，改造成維布圖斯皮德斯系列。\n下降的精煉值依選擇的淨化儀式而定。
+menu	Basic Purification Ritual	基本淨化儀式
+menu	Advanced Purification Ritual	高級淨化儀式
+say	[Bamdatt]\nMay the blessings of the gods be with you.	[班達特]\n願眾神的祝福與你同在。
+say	[Bamdatt]\nHmm? You seem to possess skills comparable to researchers from other countries.	[班達特]\n嗯？你的技術似乎不輸給其他國家的研究員呢。
+say	[Belljamin Button]\nThe monsters here are able to control time.	[本傑明 巴頓]\n這裡的魔物能夠操控時間。
+say	Come back when you've reached ^0000FFLevel 150^000000.	等你達到^0000FF基本等級150^000000再來吧。
+say	Time, memories, environments... all can become warped here.	時間、記憶、環境……在這裡一切都可能扭曲。
+say	[Belljamin Button]\nI'm begging you not to ask more about it. It might put your life in danger.	[本傑明 巴頓]\n求求你別再多問了，那可能會讓你有生命危險。
+menu	Don't ask	不問了
+menu	Go to 2nd floor of warped tower	前往扭曲之塔2樓
+menu	Go to 3rd floor of warped tower	前往扭曲之塔3樓
+say	[Belljamin Button]\nBe careful with your choice.	[本傑明 巴頓]\n請謹慎選擇。
+say	[Belljamin Button]\nI need ^0000FF10,000z^000000 to let you in. It's a pretty dangerous place to be.	[本傑明 巴頓]\n要讓你進去，我需要^0000FF10,000z^000000。那可是個相當危險的地方。
+menu	Pay 10,000z	支付10,000z
+menu	Why do you need money?	為什麼需要錢？
+say	[Belljamin Button]\nReally? You don't have the money and asked me to take you there?	[本傑明 巴頓]\n真的假的？你沒錢還叫我帶你去？
+say	[Belljamin Button]\nI'm not sure how you'll keep track of time in there but be as careful as you can.	[本傑明 巴頓]\n不知道你在裡面要怎麼掌握時間，總之盡可能小心點。
+say	[Belljamin Button]\nI am here all day for the safety of adventurers. I always alert them about the danger. That's why I need some form of payment.	[本傑明 巴頓]\n我整天待在這裡，是為了冒險家們的安全。我總是提醒他們有危險，所以才需要一點報酬。
+say	[Belljamin Button]\nPhew...You've made a good choice. This place is brutal so you should probably get back to a safe area.	[本傑明 巴頓]\n呼……你做了正確的選擇。這地方很殘酷，你最好回到安全的地方。
+say	[Belljamin Button]\nPerhaps you've seen me before?	[本傑明 巴頓]\n你是不是在哪裡見過我？
+say	[Belljamin Button]\nYou saw me in a different place, with a different look.	[本傑明 巴頓]\n你在別的地方見過我，那時我是另一副模樣。
+menu	Get me out of here!	帶我離開這裡！
+say	[Belljamin Button]\nCan you explain to me what you've seen, what you've done?	[本傑明 巴頓]\n你能告訴我，你看到了什麼、做了什麼嗎？
+say	[Belljamin Button]\nMe too. You might also be a missing one. Unaware, with no purpose nor idea.	[本傑明 巴頓]\n我也是。你或許也是迷失的人之一。毫無自覺，沒有目的，也沒有頭緒。
+say	[Belljamin Button]\nIt's time to go back. Please cherish your time some more.	[本傑明 巴頓]\n該回去了。請更加珍惜你的時間吧。
+menu	Stay a little bit more	再待一下
+menu	Please take me back	請帶我回去
+say	[Belljamin Button]\nYou must really like this place. Well, do whatever you want.	[本傑明 巴頓]\n你一定很喜歡這地方吧。嘛，隨你高興。
+say	[Belljamin Button]\nIt's time to move on. Do you have a favorite drink?	[本傑明 巴頓]\n該往前走了。你有喜歡的飲料嗎？
+say	[Belljamin Button]\nThink about the drink in a cup. Slowly stir the cup with a spoon and peer through as the drink changes color.	[本傑明 巴頓]\n想像杯子裡的飲料。用湯匙慢慢攪拌，看著飲料的顏色逐漸改變。
+say	- You hear a faint conversation going on inside. -	- 你聽到裡面隱約傳來說話聲。-
+say	[Tribal Chief Paiko]\nOnce again, I have failed to\nmake the ^8B4513Jaty Crown^000000...\nI was sure that I could do it this time.\nWhy won't it work?	[部落酋長 帕伊庫]\n我又失敗了，\n還是做不出^8B4513賈提王冠^000000……\n我還以為這次一定能成功。\n為什麼就是不行呢？
+say	[Sage Kasyapa]\nThe ^006400Jaty Crown^000000 has been known to have miraculous power since the time of the ancients.\nBut it's been said only those who've earned a tribal honor\nwould be able to use it.	[賢者 卡錫亞帕]\n自古以來，^006400賈提王冠^000000就以擁有奇蹟般的力量而聞名。\n但據說只有獲得部族榮耀的人\n才能使用它。
+say	[Tribal Chief Paiko]\n^0000FFKasyapa^000000!!\nAre you saying that even though I am the leader of our tribe, I have not yet received that honor?	[部落酋長 帕伊庫]\n^0000FF卡錫亞帕^000000！！\n你是說，就算我是部族的首領，也還沒獲得那份榮耀嗎？
+say	[Sage Kasyapa]\nCalm down ^0000FFChief Paiko^000000...\nAs the Great and Powerful Chief, you should be more than enough to qualify.	[賢者 卡錫亞帕]\n請冷靜，^0000FF帕伊庫酋長^000000……\n身為偉大強盛的酋長，您的資格絕對綽綽有餘。
+say	[Sage Kasyapa]\nIn my younger years I could have easily solved the problem but this old man's mind cannot figure out what's missing.	[賢者 卡錫亞帕]\n要是在我年輕的時候，這問題輕易就能解決，但我這老頭的腦袋實在想不出到底缺了什麼。
+say	The conversation trails off and you don't hear any more.	對話聲漸漸變小，什麼也聽不到了。
+say	Kasyapa and Chief Paiko begin talking as you are about to leave...	你正要離開時，卡錫亞帕和帕伊庫酋長又開始交談……
+say	[Sage Kasyapa]\nI am unsure of what is missing but that traveler could be big help in creating the ^006400Jaty Crown^000000.\nOf this I am certain.\nThe reason is...	[賢者 卡錫亞帕]\n雖然還不知道缺了什麼，但那位旅人或許能在製作^006400賈提王冠^000000上幫上大忙。\n這點我可以肯定。\n理由是……
+say	[Tribal Chief Paiko]\nWhat is the reason?	[部落酋長 帕伊庫]\n理由是什麼？
+say	[Sage Kasyapa]\nThis ^8B4513Cendrawasih Feather^000000 was owned by our first tribe leader when the crown was originally created.\nIt was stored as a treasured heirloom of our tribe.	[賢者 卡錫亞帕]\n這根^8B4513天堂鳥羽毛^000000，是當初製作王冠時，我們第一代族長所擁有的。\n它一直被當作部族的傳家之寶保存著。
+say	[Sage Kasyapa]\nBut when the traveler came near, this feather started to shine, and I kept thinking that this is not just a coincidence.\nThis person will be the key to assisting us to make the crown.	[賢者 卡錫亞帕]\n可是那位旅人一靠近，這根羽毛就開始發光，我一直覺得這不只是巧合。\n這個人將會是幫助我們做出王冠的關鍵。
+say	[Tribal Chief Paiko]\nCould it happen for sure?\nIf so, I will give everything\nto support them...	[部落酋長 帕伊庫]\n真的能成功嗎？\n如果是這樣，我願意傾盡一切\n支持那個人……
+say	[Sage Kasyapa]\nAh, a stranger to our land.\nAre you lost?\nI hope you did not encounter much danger on your journey here.	[賢者 卡錫亞帕]\n啊，來自異鄉的人。\n你迷路了嗎？\n希望你一路來到這裡沒有遇上太多危險。
+say	[Sage Kasyapa]\nYour earnest expression tells me\nthat you have something to say\nyou might as well tell me what it is.	[賢者 卡錫亞帕]\n看你一臉認真的樣子，\n應該是有話要說吧，\n不妨說出來聽聽。
+menu	I overheard talk about a crown?	我好像聽到你們在談王冠的事？
+menu	Just looking for the gift shop.	我只是在找紀念品店。
+say	[Tribal Chief Paiko]\nReally?\nIt looked as if your eyes\nwanted to say something.	[部落酋長 帕伊庫]\n真的嗎？\n你的眼神看起來\n明明像是有話要說。
+say	[Sage Kasyapa]\nOh, you heard about the crown, eh?\nAh, this old man's got loose lips\nwe should have used a little more discretion...	[賢者 卡錫亞帕]\n喔，你聽到王冠的事了啊？\n唉，都怪我這老頭口風不緊，\n我們應該更謹慎一點才對……
+menu	Anything I can do to help?	有什麼我能幫忙的嗎？
+say	[Sage Kasyapa]\nI can see in your eyes\nthat you are a trustworthy sort... but...	[賢者 卡錫亞帕]\n從你的眼神看得出來，\n你是個值得信任的人……但是……
+say	There is a brief twinkling of light ^0000FFKasyapa^000000 all of sudden seems to be taken aback.	一道微光閃過，^0000FF卡錫亞帕^000000突然吃了一驚。
+say	[Sage Kasyapa]\nAh, the feather......!\nInstead of talking to me, why don't you talk to our tribe's leader, ^0000FFPaiko^000000.	[賢者 卡錫亞帕]\n啊，羽毛……！\n與其跟我談，不如去跟我們部族的首領^0000FF帕伊庫^000000談談吧。
+say	[Sage Kasyapa]\nInstead of talking to me, why don't you talk to our tribe's leader, ^0000FFChief Paiko^000000.	[賢者 卡錫亞帕]\n與其跟我談，不如去跟我們部族的首領^0000FF帕伊庫酋長^000000談談吧。
+say	[Sage Kasyapa]\nIf that's what Chief ^0000FFPaiko^000000 wants\nI don't have any more to say.\nHmm....\nbut...... this....	[賢者 卡錫亞帕]\n如果這是^0000FF帕伊庫^000000酋長的意思，\n我也沒什麼好說的了。\n嗯……\n可是……這個……
+say	[Sage Kasyapa]\nNever mind, please have a good trip.	[賢者 卡錫亞帕]\n沒什麼，祝你旅途愉快。
+say	[Sage Kasyapa]\nI've been waiting for you traveler.\nOur tribe's leader has a favor\nto ask of you.\nPlease talk to Chief ^0000FFPaiko^000000.	[賢者 卡錫亞帕]\n旅人，我一直在等你。\n我們部族的首領有事想拜託你。\n請去跟^0000FF帕伊庫^000000酋長談談。
+say	[Sage Kasyapa]\nI heard you could help making a crown\nfor our tribe leader.\nYou will certainly be\na big help to us...\nI trust my own eyes!\nAnd also the sparkling light...	[賢者 卡錫亞帕]\n聽說你能幫忙為我們的族長製作王冠。\n你一定會\n成為我們的一大助力……\n我相信自己的眼光！\n也相信那閃爍的光芒……
+say	[Sage Kasyapa]\nThe symbol of Dayak Tribe\nand a famous mystical creature.\nFind 15 of ^006400Cendrawasih Feather^000000\nand bring them to Chief ^0000FFPaiko^000000.	[賢者 卡錫亞帕]\n那是賈提族的象徵，\n也是著名的神秘生物。\n請找來15根^006400天堂鳥羽毛^000000，\n交給^0000FF帕伊庫^000000酋長。
+say	[Sage Kasyapa]\nWith the feathers that you have brought creating a ^006400Jaty Crown^000000 is going much more smoothly.\nGo see Chief ^0000FFPaiko^000000.	[賢者 卡錫亞帕]\n有了你帶來的羽毛，^006400賈提王冠^000000的製作順利多了。\n去見^0000FF帕伊庫^000000酋長吧。
+say	[Sage Kasyapa]\nThere is something\nI wish to give to you\nas a reward for your help.\nPlease, it would honor us if you would take it.	[賢者 卡錫亞帕]\n為了答謝你的幫忙，\n我有樣東西想送給你。\n如果你願意收下，\n將是我們的榮幸。
+say	[Sage Kasyapa]\nYou are carrying too much weight over the limit.\nI cannot get you your reward unless you reduce the amount of weighty items you are carrying.	[賢者 卡錫亞帕]\n你身上的東西太重，超過負重上限了。\n不減輕身上物品的重量，我沒辦法把報酬交給你。
+say	[Sage Kasyapa]\nYou are carrying too much in your inventory.\nI will give you the reward once you unburden yourself and return.	[賢者 卡錫亞帕]\n你的背包裝太多東西了。\n等你清空一些再回來，我就把報酬給你。
+say	[Sage Kasyapa]\nThe reason I asked you to embark on this important mission is because of this feather.\nHanded down from generation to generation the legendary origin of the crown is this feather...	[賢者 卡錫亞帕]\n我之所以請你執行這項重要的任務，是因為這根羽毛。\n這根世代相傳的羽毛，正是王冠傳說的起源……
+say	[Sage Kasyapa]\nI saw this feather begin to shine when you came here.\nI knew you were a person who\nwould endeavour to help us.\nOn behalf of my people\nI give my thanks.	[賢者 卡錫亞帕]\n你來到這裡時，我看見這根羽毛開始發光。\n我就知道你是個\n會盡力幫助我們的人。\n我代表族人\n向你致謝。
+say	[Sage Kasyapa]\nAlso, the feather you received isn't just valuable on its own, it also is an acknowledgment from our tribe.	[賢者 卡錫亞帕]\n還有，你收到的羽毛不只本身很珍貴，也代表我們部族對你的認可。
+say	[Sage Kasyapa]\nLike ^8B4513Krakatau^000000 Volcano, when you venture into dangerous areas like that, if you display this feather, you can get help from the tribe.\nAnyway, I really thank you.	[賢者 卡錫亞帕]\n當你前往像^8B4513喀拉喀托^000000火山那樣危險的地方時，只要出示這根羽毛，就能得到部族的幫助。\n總之，真的很感謝你。
+say	[Tribal Chief Paiko]\nI am the leader of this tribe\n^0000FFPaiko^000000	[部落酋長 帕伊庫]\n我是這個部族的首領\n^0000FF帕伊庫^000000
+say	[Tribal Chief Paiko]\nI can see you are a traveler,\nfrom another land.\nWhat brings you here?	[部落酋長 帕伊庫]\n看得出來你是\n來自異鄉的旅人。\n有什麼事嗎？
+menu	I overheard the story by accident	我不小心聽到了你們的談話
+menu	I have nothing to say.	我沒什麼要說的。
+say	[Tribal Chief Paiko]\nYou are wasting your time here.\nThere are many other attractions around our village.	[部落酋長 帕伊庫]\n你在這裡只是浪費時間。\n我們村子附近還有很多其他景點。
+say	[Tribal Chief Paiko]\nWhat do you mean?\nYou heard the story about a crown?\nYou must have heard incorrectly.\nI have nothing to say to you\nregarding such things.	[部落酋長 帕伊庫]\n你說什麼？\n你聽到了王冠的事？\n一定是你聽錯了。\n這種事\n我跟你沒什麼好說的。
+menu	Kasyapa was talking about a crown...	卡錫亞帕說了王冠的事……
+say	[Tribal Chief Paiko]\nIt seems that ^0000FFKasyapa^000000 has told you a tall tale and I appreciate your concern about our affairs.	[部落酋長 帕伊庫]\n看來是^0000FF卡錫亞帕^000000跟你說了些天花亂墜的故事，不過還是謝謝你關心我們的事。
+say	[Tribal Chief Paiko]\nIt's not something that a stranger like you could understand so make like a tree, and get out of here.	[部落酋長 帕伊庫]\n這不是你這種外人能理解的事，識相的話就快點離開吧。
+say	[Tribal Chief Paiko]\nThere are many other attractions around our village.	[部落酋長 帕伊庫]\n我們村子附近還有很多其他景點。
+say	[Tribal Chief Paiko]\nIf it's about the crown I want you to stop asking about it.\nPlease leave.	[部落酋長 帕伊庫]\n如果是王冠的事，請你別再問了。\n請離開吧。
+say	[Tribal Chief Paiko]\nI've been waiting for you, traveler\naccording to sage ^0000FFKasyapa^000000\nYou are willing to help us make a crown for our tribe.	[部落酋長 帕伊庫]\n旅人，我一直在等你。\n聽賢者^0000FF卡錫亞帕^000000說，\n你願意幫我們為部族製作王冠。
+menu	Crown-a-whatsis?	王、王冠什麼的？
+say	[Tribal Chief Paiko]\nThe Tribe leader has the duty of making and protecting the ^006400Jaty Crown^000000 to uphold the tribe's pride and honor.	[部落酋長 帕伊庫]\n族長有責任製作並守護^006400賈提王冠^000000，以維護部族的驕傲與榮譽。
+say	[Tribal Chief Paiko]\nBut, ever since I became the tribe leader there have been difficulties making it.	[部落酋長 帕伊庫]\n可是自從我當上族長以來，製作王冠就一直困難重重。
+say	[Tribal Chief Paiko]\nAccording to Sage ^0000FFKasyapa^000000, you can help us create a ^006400Jaty Crown^000000.	[部落酋長 帕伊庫]\n根據賢者^0000FF卡錫亞帕^000000的說法，你能幫我們做出^006400賈提王冠^000000。
+say	[Tribal Chief Paiko]\nDo you think you can help?\nYour efforts will not go unrewarded.	[部落酋長 帕伊庫]\n你願意幫忙嗎？\n你的付出一定會得到回報。
+menu	Ok, I will help	好，我來幫忙
+menu	I am sorry, I cannot help now.	抱歉，我現在沒辦法幫忙。
+say	[Tribal Chief Paiko]\nThat's really sad.\nIf you ever change\nyour mind, please\ncome again.\nI will be waiting.	[部落酋長 帕伊庫]\n真是遺憾。\n如果你改變主意，\n請再來找我。\n我會等你的。
+say	[Tribal Chief Paiko]\nMany thanks to you, stranger\nIf Kasyapa trusts you then I know that you can help us make a\n^006400Jaty Crown^000000\nWhat you can do to\nhelp us is very simple.	[部落酋長 帕伊庫]\n異鄉人，非常感謝你。\n既然卡錫亞帕信任你，我相信你能幫我們做出\n^006400賈提王冠^000000。\n你能幫的忙\n非常簡單。
+say	[Tribal Chief Paiko]\nThe symbol of the Jaty Tribe is also a famous mystical creature.\nFind 15 ^006400Cendrawasih Feather^000000s and bring them to me.\nOur faith is in you, stranger.	[部落酋長 帕伊庫]\n我們賈提族的象徵，同時也是著名的神秘生物。\n請找來15根^006400天堂鳥羽毛^000000交給我。\n異鄉人，我們把信任交給你了。
+say	[Tribal Chief Paiko]\nIt seems that you have yet to find the materials to make the ^006400Jaty Crown^000000.	[部落酋長 帕伊庫]\n看來你還沒找到製作^006400賈提王冠^000000的材料。
+say	[Tribal Chief Paiko]\nThe symbol of the Dayak Tribe is also a famous mystical creature.\nFind 15 ^006400Cendrawasih Feather^000000s and bring them to me.	[部落酋長 帕伊庫]\n賈提族的象徵，同時也是著名的神秘生物。\n請找來15根^006400天堂鳥羽毛^000000交給我。
+say	[Tribal Chief Paiko]\nOh! You've found all of them. Look! The feathers you have found are sparkling. Aren't they?\nAlright, let me begin crafting the ^006400Jaty Crown^000000 I feel that I am ready.	[部落酋長 帕伊庫]\n喔！你全部找齊了。你看！你找來的羽毛正閃閃發光呢，對吧？\n好，我現在就開始製作^006400賈提王冠^000000，我覺得我已經準備好了。
+say	Suddenly, a large noise begins to boom as you and ^0000FFPaiko^000000 are surrounded by warm and bright sparkling energy like a thousand tinkling fireflies.	突然一陣巨響傳來，你和^0000FF帕伊庫^000000被一股溫暖明亮、宛如千隻螢火蟲閃爍般的能量包圍。
+say	[Tribal Chief Paiko]\nWith your help the ^006400Jaty Crown^000000 is coming along nicely.\nIt will take some time until the task is finished so please wait a little.	[部落酋長 帕伊庫]\n有了你的幫忙，^006400賈提王冠^000000的製作很順利。\n完成還需要一點時間，請稍等一下。
+say	[Tribal Chief Paiko]\nAfter the ^006400Jaty Crown^000000 is complete, there is a gift that I want to give to you.	[部落酋長 帕伊庫]\n等^006400賈提王冠^000000完成之後，我有份禮物想送給你。
+say	[Tribal Chief Paiko]\nAh, also you should go see Sage ^0000FFKasyapa^000000 who really wants to reward you with something.	[部落酋長 帕伊庫]\n啊，還有，你也去見見賢者^0000FF卡錫亞帕^000000吧，他很想給你一些謝禮。
+say	[Tribal Chief Paiko]\nAh, you should talk to Sage ^0000FFKasyapa^000000 who really wants to reward you with something.	[部落酋長 帕伊庫]\n啊，你該去跟賢者^0000FF卡錫亞帕^000000談談，他很想給你一些謝禮。
+say	[Tribal Chief Paiko]\nWith your support I am not worrying about creating the ^006400Jaty Crown^000000.\nI really appreciate it.	[部落酋長 帕伊庫]\n有了你的支持，我對製作^006400賈提王冠^000000已經不再擔心了。\n真的很感謝你。
+say	[Tribal Chief Paiko]\nA delightful day like today should be celebrated. Don't you think?\nSo I prepared to sample the special food of our tribe, called ^006400Satay^000000	[部落酋長 帕伊庫]\n像今天這樣值得高興的日子就該好好慶祝，你說是吧？\n所以我準備了我們部族的特色料理，叫做^006400沙嗲^000000。
+say	[Tribal Chief Paiko]\nBut, this ^006400Satay^000000 is too tasty for just the two of us to share so we would like to share it with people out in the village.	[部落酋長 帕伊庫]\n不過這^006400沙嗲^000000太好吃了，只有我們兩個分享太可惜，我們想跟村子裡的人一起分享。
+say	[Tribal Chief Paiko]\nWhat do you think?\nIn order to share news that\nthe ^006400Jaty Crown^000000 is being successfully crafted and to share the delicious ^006400Satay^000000 with our friends, I need your help.	[部落酋長 帕伊庫]\n你覺得如何？\n為了告訴大家^006400賈提王冠^000000製作順利的消息，也為了跟朋友們分享美味的^006400沙嗲^000000，我需要你的幫忙。
+say	[Tribal Chief Paiko]\nAre you up for a short delivery job?	[部落酋長 帕伊庫]\n願意幫忙跑個腿送點東西嗎？
+menu	Of course, I can help	當然，我來幫忙
+menu	Sorry, I am too busy to help.	抱歉，我太忙了沒辦法幫忙。
+say	[Tribal Chief Paiko]\nI believed you would definitely help me...\nIt's a little disappointing.\nIf you ever change your mind\ncome speak with me again.	[部落酋長 帕伊庫]\n我還以為你一定會幫我……\n真有點失望。\n如果你改變主意，\n再來跟我說吧。
+say	[Tribal Chief Paiko]\nOh!, I knew you'd help.\nOur tribe's warriors come to my mind before we share with anyone else.\nPlease share Satay with the warriors in the village.	[部落酋長 帕伊庫]\n喔！我就知道你會幫忙。\n要分享給大家之前，我第一個想到的就是我們部族的戰士。\n請把沙嗲分給村子裡的戰士們。
+say	[Tribal Chief Paiko]\nFor the moment I will give you 2 ^006400Satay^000000.	[部落酋長 帕伊庫]\n我先給你2份^006400沙嗲^000000。
+say	[Tribal Chief Paiko]\nYou may be tempted by the aroma of our ^006400Satay^000000 and you may eat one but, if you eat more than that you won't be able to share the ^006400Satay^000000\nwith our village friends.	[部落酋長 帕伊庫]\n你可能會被我們^006400沙嗲^000000的香味吸引，吃一份是沒關係，但要是吃得更多，就沒辦法把^006400沙嗲^000000\n分給村子裡的朋友們了。
+say	[Tribal Chief Paiko]\nOur tribe warriors come to my mind to deliver the food to share Satay with warriors in the village.	[部落酋長 帕伊庫]\n我第一個想到要送去分享沙嗲的，就是村子裡我們部族的戰士們。
+say	[Tribal Chief Paiko]\nAh, the next person whom I want the ^006400Satay^000000 delivered to is someone who stays across from the river, the ^0000FFTribe Manager^000000.	[部落酋長 帕伊庫]\n啊，下一位我想送^006400沙嗲^000000過去的人，住在河的對岸，是^0000FF部族寺院的管理員^000000。
+say	[Tribal Chief Paiko]\nTo this end, I will give you 2 more servings of ^006400Satay^000000.	[部落酋長 帕伊庫]\n為此，我再給你2份^006400沙嗲^000000。
+say	[Tribal Chief Paiko]\nIf you are attracted by the aroma of the ^006400Satay^000000, you may eat one but, if you eat more you won't be able to share ^006400Satay^000000 with our friends.	[部落酋長 帕伊庫]\n如果你被^006400沙嗲^000000的香味吸引，吃一份是沒關係，但要是吃得更多，就沒辦法跟朋友們分享^006400沙嗲^000000了。
+say	[Tribal Chief Paiko]\nSecond person to be delivered ^006400Satay^000000 is someone who stays across the river.	[部落酋長 帕伊庫]\n第二位要送^006400沙嗲^000000的人，住在河的對岸。
+say	That is the ^0000FFTribe Manager^000000.\nPlease deliver it to them before it cools down.	就是^0000FF部族寺院的管理員^000000。\n請趁還沒涼掉之前送過去。
+say	[Tribal Chief Paiko]\nOh, you have delivered it already?\nThe third person to deliver the ^006400Satay^000000 to is the ^0000FFGatekeeper of Krakatau Volcano^000000.	[部落酋長 帕伊庫]\n喔，你已經送到了啊？\n第三位要送^006400沙嗲^000000的人，是^0000FF喀拉喀托火山的守門員^000000。
+say	[Tribal Chief Paiko]\nI'll give you 2 more servings of ^006400Satay^000000 for this delivery.	[部落酋長 帕伊庫]\n這次的外送，我再給你2份^006400沙嗲^000000。
+say	[Tribal Chief Paiko]\nAnd just like before, don't give into the smell and try not to eat the ^006400Satay^000000.	[部落酋長 帕伊庫]\n還有，跟之前一樣，別被香味誘惑，盡量別吃掉^006400沙嗲^000000喔。
+say	[Tribal Chief Paiko]\nThe third person to deliver the ^006400Satay^000000 to is the ^0000FFGatekeeper of Krakatau Volcano^000000.\nPlease deliver it before it cools down.	[部落酋長 帕伊庫]\n第三位要送^006400沙嗲^000000的人，是^0000FF喀拉喀托火山的守門員^000000。\n請趁還沒涼掉之前送過去。
+say	[Tribal Chief Paiko]\nOh, You have delivered it\nLast person to deliver ^006400Satay^000000 to is the ^0000FFBorobudur Temple Manager^000000 who is on ^8B4513Dewata Island^000000.	[部落酋長 帕伊庫]\n喔，你送到了啊。\n最後一位要送^006400沙嗲^000000的人，是在^8B4513德瓦他島^000000的^0000FF婆羅浮屠佛塔的管理員^000000。
+say	[Tribal Chief Paiko]\nI will give you 2 more ^006400Satay^000000	[部落酋長 帕伊庫]\n我再給你2份^006400沙嗲^000000。
+say	[Tribal Chief Paiko]\nThe last person to be delivered ^006400Satay^000000 is\n^0000FFBorobudur Temple Manager^000000 who is in\n^8B4513Dewata Island^000000.\nPlease deliver it before it cools down.	[部落酋長 帕伊庫]\n最後一位要送^006400沙嗲^000000的人，\n是在^8B4513德瓦他島^000000的\n^0000FF婆羅浮屠佛塔的管理員^000000。\n請趁還沒涼掉之前送過去。
+say	[Tribal Chief Paiko]\nOh, you have delivered it.\nYou've done good work.\nIt has been a good time for all of us to share and enjoy this happy occasion together. Thank you.	[部落酋長 帕伊庫]\n喔，你送到了啊。\n辛苦你了。\n大家能一起分享、享受這個喜事，真是段美好的時光。謝謝你。
+say	[Tribal Chief Paiko]\nWhile you were on the way back from delivering the ^006400Satay^000000,\nthe Jaty Crown has been made. Its ambience and radiance make it a truly flawless crown.	[部落酋長 帕伊庫]\n就在你送完^006400沙嗲^000000回來的路上，\n賈提王冠已經做好了。它的氣韻與光芒，真是一頂完美無瑕的王冠。
+say	[Tribal Chief Paiko]\nAlso, you brought more than enough materials so after making the ^006400Jaty Crown^000000, we were able to craft a similar one for you to keep.	[部落酋長 帕伊庫]\n而且你帶來的材料綽綽有餘，所以做完^006400賈提王冠^000000之後，我們還另外做了一頂相似的王冠讓你收藏。
+say	[Tribal Chief Paiko]\nIt's not the same as the original, but it has its own specialty. It is my reward to thank you for what you have done.	[部落酋長 帕伊庫]\n它跟原本那頂不一樣，但也有它獨到之處。這是我為了答謝你所做的一切而送你的謝禮。
+say	[Tribal Chief Paiko]\nYou are carrying too much weight to receive your reward.\nPlease reduce your carried weight and come back again.	[部落酋長 帕伊庫]\n你身上太重了，沒辦法領取報酬。\n請減輕負重後再回來。
+say	[Tribal Chief Paiko]\nMade with our tribe's secret marinade try the ^006400Satay^000000.\nIt was made with all our heart, especially for you, but don't forget to share it with friends.	[部落酋長 帕伊庫]\n嚐嚐用我們部族祕傳醃醬做的^006400沙嗲^000000吧。\n這是我們特地為你用心做的，不過別忘了跟朋友們分享喔。
+say	[Tribal Chief Paiko]\nYou've done good work.\nWhatever you do in the future, I wish for you to have a life which is full of fortune and joy.\nAs Chief of the ^8B4513Jaty Tribe^000000, I wish you the best of luck!!	[部落酋長 帕伊庫]\n你做得很好。\n不管你將來做什麼，都希望你的人生充滿幸運與喜悅。\n身為^8B4513賈提族^000000的酋長，祝你好運！！
+say	[Tribal Chief Paiko]	[部落酋長 帕伊庫]
+say	It seems that you have yet to deliver the ^006400Satay^000000.\nDid you run into any problems?	看來你還沒把^006400沙嗲^000000送到。\n是遇到什麼問題了嗎？
+say	Haven't you delivered the ^006400Satay^000000 yet?\nAnything go wrong?	你還沒把^006400沙嗲^000000送到嗎？\n出了什麼差錯嗎？
+menu	I ate them all.	我全部吃掉了。
+menu	Deliver to whom.	要送給誰？
+say	[Tribal Chief Paiko]\nHuh... so you couldn't resist yourself, eh?\nDon't blame yourself too much. It is difficult to resist the ^006400Satay^000000's addicting aroma.	[部落酋長 帕伊庫]\n呵……你終究還是忍不住啊？\n別太自責了，^006400沙嗲^000000那讓人上癮的香味確實很難抗拒。
+say	[Tribal Chief Paiko]\nOur tribe is short on food supplies so we can't give out more of our ^006400Satay^000000, but there's a rumor that the restaurant owner in Dewata Island is making and selling their own ^006400Satay^000000.	[部落酋長 帕伊庫]\n我們部族的糧食不多，沒辦法再多給你^006400沙嗲^000000了，不過聽說德瓦他島的餐廳老闆有自己做^006400沙嗲^000000在賣。
+say	[Tribal Chief Paiko]\nIt is not as tasty as our tribe's recipe, but this is an urgent task so just find it and deliver it.	[部落酋長 帕伊庫]\n雖然沒有我們部族的做法好吃，但這是急事，就去找來送過去吧。
+say	[Tribal Chief Paiko]\nAlright! Deliver it right now!	[部落酋長 帕伊庫]\n好！現在馬上送過去！
+say	[Jaty Tribe Warrior]\nWe revere strength and bravery.\nWe are ^FF0000Jaty^000000 Tribe.	[賈提族戰士]\n我們崇尚力量與勇氣。\n我們是^FF0000賈提^000000族。
+say	[Jaty Tribe Warrior]\nMy trained eyes see that\nyou seem about to say something.\nSpeak, and state your business.	[賈提族戰士]\n我訓練有素的雙眼看得出來，\n你似乎有話要說。\n說吧，有什麼事？
+menu	^0000FFTribal Chief Paiko^000000	^0000FF部落酋長 帕伊庫^000000
+say	[Jaty Tribe Warrior]\nI've heard about your\nhelpful deeds...\nAs a representative of my tribe\nI express my thanks to you.	[賈提族戰士]\n我已經聽說了\n你幫忙的事蹟……\n我代表我的部族\n向你致上謝意。
+say	[Jaty Tribe Warrior]\nAlso, thank you for the ^006400Satay^000000\nMy mouth is already watering thank you.\nThere is something I would like to share with you regarding our tribe.	[賈提族戰士]\n還有，謝謝你送來的^006400沙嗲^000000，\n我已經口水直流了，謝謝。\n有些關於我們部族的事，我想跟你分享。
+say	[Jaty Tribe Warrior]\nUnlike the ancient times when our tribe's warriors fought and shed their blood the world has become more peaceful nowadays but our tribe's territory has shrunk drastically.	[賈提族戰士]\n不同於古時候部族戰士們浴血奮戰的年代，現在世界變得和平多了，但我們部族的領土也大幅縮小了。
+say	[Jaty Tribe Warrior]\nNevertheless we will continue keeping the warrior tradition of our tribe alive and we will preserve the pride we have earned through the sacrifice of those past warriors.	[賈提族戰士]\n儘管如此，我們仍會讓部族的戰士傳統延續下去，守護過去戰士們犧牲換來的驕傲。
+say	[Jaty Tribe Warrior]\nI hope that your perseverance and pride remain with you in your travels.	[賈提族戰士]\n希望你在旅途中，也能一直保有你的毅力與驕傲。
+say	[Tribe Manager]\nKeeping our culture and tradition is very important.	[部族寺院的管理員]\n守護我們的文化和傳統是非常重要的。
+say	Although it is a little boring...	雖然有點無聊就是了……
+say	[Tribe Manager]\nIt seems to me that you have something\nto say, don't you?	[部族寺院的管理員]\n你看起來好像\n有話要說，對吧？
+say	[Tribe Manager]\nI didn't know that there was\nsuch an effort being put forth\nand that you took a key role in the effort...\nYou are the hero of the^8B4513Jaty Tribe^000000.	[部族寺院的管理員]\n我都不知道大家\n付出了這樣的努力，\n而且你在其中扮演了關鍵角色……\n你是^8B4513賈提族^000000的英雄。
+say	[Tribe Manager]\nWow~ the savory scent of\ndelicious homemade ^006400Satay^000000!!\nThank you for the meal.\nPlease give my regards\nto our Tribe Leader.	[部族寺院的管理員]\n哇～是美味家常\n^006400沙嗲^000000的香味！！\n謝謝你送來的料理。\n請代我向族長\n問好。
+say	[Tribe Manager]\nThere are few contacts between\n^8B4513Dewata Island^000000 and ^8B4513Jaty tribe^000000.\nWe used to have a stronger bond\nin older times.	[部族寺院的管理員]\n^8B4513德瓦他島^000000和^8B4513賈提族^000000\n之間很少往來。\n以前我們的關係\n可是很緊密的。
+say	[Tribe Manager]\nBut with new culture and foreigners flowing in\n^8B4513Dewata Island^000000 has became a tourist attraction and we have lost touch with them.	[部族寺院的管理員]\n但隨著新文化和外地人湧入，\n^8B4513德瓦他島^000000成了觀光勝地，我們也就跟他們斷了聯繫。
+say	[Tribe Manager]\nThe tourist attraction has expanded continuously but the reason it hasn't influenced us here is due to this small temple which I am managing.	[部族寺院的管理員]\n觀光區不斷擴大，之所以沒有影響到我們這裡，都是因為我管理的這座小寺院。
+say	[Tribe Manager]\nI couldn't let our tradition fade away like that easily.\nI hope keeping our tradition and culture alive lets people know how important these things are to us.	[部族寺院的管理員]\n我不能讓我們的傳統就這樣輕易消失。\n希望守護傳統和文化，能讓大家知道這些對我們有多重要。
+say	[Tribe Manager]\nFrom now on, I hope people from ^8B4513Dewata Island^000000 and ^8B4513Jaty Tribe^000000 can get along and interact more often.	[部族寺院的管理員]\n希望從今以後，^8B4513德瓦他島^000000和^8B4513賈提族^000000的人能好好相處，多多往來。
+say	[Gatekeeper of Krakatau Volcano]\n^8B4513Krakatau Volcano^000000 is\na very dangerous area\nI cannot allow anyone to go in there.	[喀拉喀托火山的守門員]\n^8B4513喀拉喀托火山^000000是\n非常危險的地區，\n我不能讓任何人進去。
+menu	Allow me through	請讓我通過
+menu	I don't want to go in	我不想進去
+say	[Gatekeeper of Krakatau Volcano]\n^8B4513Krakatau Volcano^000000 is\na very dangerous area\nso I can't allow you in\nunless you qualify for entry.	[喀拉喀托火山的守門員]\n^8B4513喀拉喀托火山^000000是\n非常危險的地區，\n除非你有進入的資格，\n否則我不能讓你進去。
+say	[Gatekeeper of Krakatau Volcano]\nYou are the traveler who was acknowledged by tribe leader as a friend of the tribe and received a ^006400Shining Cendrawasih Feather^000000.	[喀拉喀托火山的守門員]\n你就是那位被族長認可為部族朋友、獲得^006400華麗天堂鳥羽毛^000000的旅人啊。
+say	[Gatekeeper of Krakatau Volcano]\nWell, I will let you pass but ^8B4513Krakatau Volcano^000000 is dangerous so please take care.	[喀拉喀托火山的守門員]\n好吧，我讓你通過，不過^8B4513喀拉喀托火山^000000很危險，請多加小心。
+say	[Gatekeeper of Krakatau Volcano]\nYou have chosen wisely.\n^8B4513Krakatau Volcano^000000 is\nan extremely dangerous area.	[喀拉喀托火山的守門員]\n你的選擇很明智。\n^8B4513喀拉喀托火山^000000是\n極為危險的地區。
+say	[Gatekeeper of Krakatau Volcano]\nOh! I didn't know about that!\nThis is some of the best news\nI have heard recently.	[喀拉喀托火山的守門員]\n喔！我都不知道這件事！\n這是我最近聽到\n最棒的消息之一了。
+say	[Gatekeeper of Krakatau Volcano]\nUm, what is this wonderful smell?\nOf course, it's our ^006400Satay^000000!\nI was slightly hungry\nso this should fill me up.	[喀拉喀托火山的守門員]\n嗯，這美妙的香味是什麼？\n當然是我們的^006400沙嗲^000000啦！\n我剛好有點餓了，\n這下可以吃飽了。
+say	[Gatekeeper of Krakatau Volcano]\nSince you came all the way here\nI will share you an interesting story.	[喀拉喀托火山的守門員]\n既然你大老遠跑來這裡，\n我就跟你分享一個有趣的故事吧。
+say	[Gatekeeper of Krakatau Volcano]\nIt has become a lost tradition in recent years but until 10 or more years ago in order to become a ^8B4513Jaty Tribe^000000 warrior you had to climb Krakatau Volcano to prove your endurance.	[喀拉喀托火山的守門員]\n這幾年已經成了失傳的傳統，但直到10多年前，想成為^8B4513賈提族^000000的戰士，都必須爬上喀拉喀托火山來證明自己的耐力。
+say	[Gatekeeper of Krakatau Volcano]\nThe eyes of those warriors were anxious yet determined before going up ^8B4513Krakatau Volcano^000000.	[喀拉喀托火山的守門員]\n那些戰士在登上^8B4513喀拉喀托火山^000000之前，眼神既不安又堅決。
+say	[Gatekeeper of Krakatau Volcano]\nI still cannot forget that look in their eyes I feel a little bit the same emotion from you Adventurer.	[喀拉喀托火山的守門員]\n我至今仍忘不了他們的眼神，冒險家，我在你身上也感受到了一點同樣的情緒。
+say	[Gatekeeper of Krakatau Volcano]\nI want you to live long and prosper.\nBe healthy and safe, traveler so you can live to tell the tale of your adventures.	[喀拉喀托火山的守門員]\n祝你長命百歲、事事順利。\n旅人，要保重身體、注意安全，才能活著把你的冒險故事說給別人聽。
+say	[Gatekeeper of Krakatau Volcano]\nWant to go back\nto Dewata?	[喀拉喀托火山的守門員]\n要回\n德瓦他嗎？
+say	[Gatekeeper of Krakatau Volcano]\n^8B4513Krakatau Volcano^000000 is\na dangerous place.\nYou should go back now.	[喀拉喀托火山的守門員]\n^8B4513喀拉喀托火山^000000是\n很危險的地方。\n你現在最好回去。
+say	[Borobudur Temple Manager]\nThe weather today is so beautiful.	[婆羅浮屠佛塔的管理員]\n今天天氣真好。
+say	[Borobudur Temple Manager]\nBy the way, do you have\nsomething to tell me...?	[婆羅浮屠佛塔的管理員]\n對了，你是不是\n有話要跟我說……？
+say	[Borobudur Temple Manager]\nI never knew such a thing had happened.\nIf you had told me in advance, I could have helped at least a little bit.\nStill things have gone well with your help.	[婆羅浮屠佛塔的管理員]\n我都不知道發生過這樣的事。\n要是你早點告訴我，我至少也能幫上一點忙。\n不過有你的幫忙，事情還是很順利。
+say	[Borobudur Temple Manager]\nAh, it is the ^006400Satay^000000 that I sampled when the tribe invited me some time ago.	[婆羅浮屠佛塔的管理員]\n啊，這是之前部族邀請我的時候，我嚐過的^006400沙嗲^000000。
+say	[Borobudur Temple Manager]\nGood~~ This is the same taste I remember.\nTo give my thanks I will pass along a story that may interest you	[婆羅浮屠佛塔的管理員]\n好吃～～就是我記憶中的味道。\n為了表達謝意，我告訴你一個你可能會感興趣的故事吧。
+say	[Borobudur Temple Manager]\nLegend tells of a strange bird called ^FF0000Garuda^000000.\nIt has the torso, arms and legs of a human but has the head and beak of an eagle.	[婆羅浮屠佛塔的管理員]\n傳說中有一種叫做^FF0000迦樓羅^000000的怪鳥。\n牠有人類的身軀和手腳，卻長著老鷹的頭和嘴喙。
+say	[Borobudur Temple Manager]\nThe Story of this bird describes it helping the gods exterminate wicked demons and snakes.	[婆羅浮屠佛塔的管理員]\n故事裡說，這隻鳥幫助眾神消滅了邪惡的惡魔與蛇。
+say	[Borobudur Temple Manager]\nThe tale has been passed down from generation to generation.\nQuite interesting, isn't it?	[婆羅浮屠佛塔的管理員]\n這個故事一代一代流傳下來。\n很有意思吧？
+say	[Borobudur Temple Manager]\nI am sure in the village of the ^8B4513Jaty Tribe^000000 there are many legendary stories.\nWhen I get to meet the Chief, I will hear many such stories for sure.	[婆羅浮屠佛塔的管理員]\n我相信^8B4513賈提族^000000的村子裡一定有很多傳說故事。\n等我見到酋長時，一定要聽他說說這些故事。
+say	[Borobudur Temple Manager]\nI am not certain of when we will cross paths again but I hope we will meet again someday.\nI wish you a pleasant journey, young traveler.	[婆羅浮屠佛塔的管理員]\n雖然不確定什麼時候還會再相遇，但希望有一天我們能再見面。\n年輕的旅人，祝你旅途愉快。
+say	[Memo]\nWhy are you carrying so much? Doesn't that hurt your back?	[梅墨]\n你怎麼揹這麼多東西？腰不會痛嗎？
+say	[Memo]\nIs it a trend for youngsters to carry heavy things?	[梅墨]\n現在年輕人流行揹重物嗎？
+say	[Memo]\nWill you help me again tomorrow?\nPoby still has a back pain.\nBackaches don't just go away after one day.	[梅墨]\n明天還能再幫我嗎？\n保必的腰還在痛。\n腰痛可不是過一天就會好的。
+say	[Memo]\nDewata is always crowded but today is quiet.	[梅墨]\n德瓦他總是很熱鬧，今天卻很安靜。
+say	[Memo]\nOh god! We don't have a message from the Jaty tribe yet.	[梅墨]\n天啊！賈提族那邊還沒傳消息來。
+say	[Memo]\nThey have never broken a promise for 10 years, I do not know the reason. What's happening?	[梅墨]\n他們10年來從沒失約過，我不知道是什麼原因。到底發生什麼事了？
+say	[Memo]\nI might spoil all the liquid if it is going on like this.	[梅墨]\n再這樣下去，酒可能會全部壞掉。
+say	[Memo]\nWhat should I do? I still don't have any news from the Jaty tribe.	[梅墨]\n怎麼辦？賈提族那邊還是沒有消息。
+say	[Memo]\nOh no~ All the liquid is going to spoil...	[梅墨]\n糟了～酒全都要壞掉了……
+say	[Memo]\nWho are you?	[梅墨]\n你是誰？
+say	[Memo]\nYou are an adventurer, right?\nAs you can see from the jars around me, I am making ^0000FFtraditional wine^000000 for a living.	[梅墨]\n你是冒險家吧？\n就像你看到我身邊這些酒甕，我是靠釀^0000FF傳統酒^000000維生的。
+say	[Memo]\nEveryone knows about this, so ^0000FFDewata island^000000 attracts many tourists.	[梅墨]\n這是大家都知道的事，所以^0000FF德瓦他島^000000才會吸引很多觀光客。
+say	[Memo]\nEspecially this traditional wine, which has been made for four generations! But ^FF0000Ark^000000 is short of supply.\nArk needs ^0000FFPalm Oils^000000, made from Oil Palm Fruit.	[梅墨]\n尤其是這種傳了四代的傳統酒！可是^FF0000亞克酒^000000的貨不夠了。\n亞克酒需要用棕櫚果實做成的^0000FF棕櫚油^000000。
+say	[Memo]\nUnfortunately, we haven't been getting ^0000FFPalm Oil^000000 from the Jaty tribe village lately.\nThe ingredients might be useless if it is delivered too late.	[梅墨]\n不巧的是，最近一直沒從賈提族的村子拿到^0000FF棕櫚油^000000。\n要是送得太晚，材料可能就沒用了。
+menu	Sounds like a big problem.	聽起來是個大問題。
+say	[Memo]\nIt is more of a problem than you think. Sales are credit, but if we do not make due today, we'll lose the credit, the ingredients, and the tourists who do not get the Ark. So it's quite damaging.	[梅墨]\n問題比你想的還大。生意講的是信用，今天要是交不出貨，信用、材料，還有買不到亞克酒的觀光客，全都會失去，損失可大了。
+say	[Memo]\n... ...	[梅墨]\n……
+say	[Memo]\nAh, right! Are you busy now?	[梅墨]\n啊，對了！你現在忙嗎？
+menu	Sorry, I am busy.	抱歉，我很忙。
+menu	No, I am not busy.	不，我不忙。
+say	[Memo]\nHmm, I have no choice.\nYou don't care that others are in trouble. What has this world come to?	[梅墨]\n唉，那也沒辦法。\n別人有困難都不管，這世道是怎麼了？
+say	[Memo]\nThat's good to hear.\nSo since you are wandering here...	[梅墨]\n那太好了。\n既然你在這附近閒晃……
+say	[Memo]\nDo you mind if I ask you a favor~? Actually I have to visit the Jaty Tribe, but this unmatured ^FF0000Ark^000000 won't let me leave.	[梅墨]\n能不能拜託你幫個忙～？其實我得去賈提族一趟，可是這些還沒釀好的^FF0000亞克酒^000000讓我走不開。
+say	[Memo]\nWill you go to Jaty village and ask ^0000FFLero^000000 what happened?	[梅墨]\n你可以去賈提族的村子，問問^0000FF雷洛^000000發生了什麼事嗎？
+say	[Memo]\nThis guy has never broken a promise for 10 years, so he must have a really good reason not to come.	[梅墨]\n那傢伙10年來從沒失約過，沒來一定有很重要的理由。
+say	[Memo]\nFind the best oil master.\nHis name again is ^0000FFLero^000000.	[梅墨]\n去找最厲害的製油師傅。\n再說一次，他的名字是^0000FF雷洛^000000。
+say	[Memo]\nSo, what did Lero say?	[梅墨]\n那麼，雷洛怎麼說？
+say	[Memo]\n... ... ... ...	[梅墨]\n……
+say	[Memo]\nYou didn't find out what happened?	[梅墨]\n你還沒查出發生什麼事嗎？
+say	[Memo]\nFind the best oil master. His name is ^0000FFLero^000000.	[梅墨]\n去找最厲害的製油師傅，他的名字是^0000FF雷洛^000000。
+menu	Palm tree... became.	棕櫚樹……的事是這樣的。
+say	- You explain the situation to Mr. Memo -	- 你向梅墨先生說明了情況 -
+say	[Memo]\nLero said sorry?\nHmm, it's okay.	[梅墨]\n雷洛說他很抱歉？\n嗯，沒關係。
+say	[Memo]\nThat must be ^0000FFPoby^000000. If he has been hurt, that's why there wasn't any message. Lero actually cares about him a lot...	[梅墨]\n那一定是^0000FF保必^000000吧。他要是受傷了，難怪沒有任何消息。雷洛其實很照顧他的……
+say	[Memo]\nHe might be troublesome, but please visit the Jaty village. Lero must complete the oil.	[梅墨]\n可能有點麻煩，但請你再跑一趟賈提族的村子。雷洛一定得把油做出來。
+say	[Memo]\nIf it is not, wait there and bring ^FF000030 bottles of oil^000000 to me.	[梅墨]\n如果還沒做好，就在那裡等，然後帶^FF000030瓶油^000000回來給我。
+say	[Memo]\nOh, didn't I tell you to bring 30 bottles of oil? Did you forget?	[梅墨]\n咦，我不是叫你帶30瓶油來嗎？你忘了嗎？
+say	[Memo]\nGo back to Lero and get more, he will give you more if it was your mistake.	[梅墨]\n回去找雷洛多拿一些吧，如果是你的失誤，他會再多給你的。
+say	[Memo]\nYou brought the oil. Good job, and thank you.	[梅墨]\n你把油帶來了。做得好，謝謝你。
+say	[Memo]\nExcuse me, but I have an urgent matter to attend to. Can you wait for a while and talk to me when I'm done?	[梅墨]\n不好意思，我有件急事得處理。你可以稍等一下，等我忙完再跟我說話嗎？
+say	[Memo]\n... ... ...	[梅墨]\n……
+say	- Memo is making an ark. -	- 梅墨正在釀亞克酒。-
+say	- There is error in the quest. -	- 任務發生錯誤。-
+say	[Memo]\nDid I make you wait too long?	[梅墨]\n讓你久等了嗎？
+say	[Memo]\nMy family has been making Arks for four generations.	[梅墨]\n我家已經釀了四代的亞克酒。
+say	[Memo]\nGrandfather had a hard living since he didn't get many good sales.	[梅墨]\n爺爺那時候酒賣得不好，生活過得很辛苦。
+say	[Memo]\nDewata island people do not drink much in the hot weather.	[梅墨]\n德瓦他島的人在炎熱的天氣裡不太喝酒。
+say	[Memo]\nWhen I was young, Dewata developed as a tourist attraction and that's when the ^FF00FFtour package^000000 Ark started selling well.	[梅墨]\n我小時候，德瓦他發展成了觀光勝地，亞克酒也是從那時候開始，作為^FF00FF旅遊套裝^000000的一部分賣得很好。
+say	[Memo]\nGood liquid needs fresh oil. I was able to make liquid for ten years and deliver it all on time.	[梅墨]\n好酒需要新鮮的油。這十年來我都能把酒釀好，每次都準時交貨。
+say	[Memo]\nBecause today's oil has not arrived on time, I think I might have a hard time.	[梅墨]\n今天的油沒有準時送到，我想我可能會有點麻煩。
+say	[Memo]\nYou helped me to make the liquid correctly.	[梅墨]\n多虧你的幫忙，我才能把酒好好釀出來。
+say	[Memo]\nThis proverb ^0000FF'Mengatakan mudah, mengerjakan susah.'^000000 means it is easy to say something but hard to do anything.	[梅墨]\n有句諺語叫^0000FF「Mengatakan mudah, mengerjakan susah.」^000000，意思是說起來容易，做起來難。
+say	[Memo]\nIn other words, it's easy to say that we'll help others but it's hard to actually do the action.	[梅墨]\n換句話說，說要幫助別人很簡單，真正付諸行動卻很難。
+say	[Memo]\nYou really did a great job. I like you because you are different from today's youngins.	[梅墨]\n你真的做得很好。你跟現在的年輕人不一樣，我很欣賞你。
+say	[Memo]\nWill you help me with my work from time to time?\nI will pay you for what you do for me.	[梅墨]\n以後偶爾也來幫我工作好嗎？\n你幫我做事，我會付你報酬的。
+say	[Memo]\n{*}, to what do I owe the pleasure?	[梅墨]\n{*}，什麼風把你吹來了？
+menu	Just came by to say hello.	只是來打聲招呼。
+say	[Memo]\nI guess you are busy.\nIf possible, will you get the oil from Lero? I will appreciate it...	[梅墨]\n看來你很忙。\n可以的話，能幫我去雷洛那裡拿油嗎？我會很感激的……
+say	[Memo]\nThank you. I know that you're busy and helping me can be a chore.	[梅墨]\n謝謝你。我知道你很忙，幫我做這些事可能很麻煩。
+say	[Memo]\nCan you help Lero and bring back palm tree oil...?	[梅墨]\n可以去幫雷洛，把棕櫚油帶回來嗎……？
+say	[Memo]\nYou haven't brought enough oil.	[梅墨]\n你帶來的油不夠。
+say	[Memo]\nPoby owes me a few things, he'll give you some.	[梅墨]\n保必欠我一些東西，他會分一些給你的。
+say	[Memo]\nOh you brought the oil, good job.	[梅墨]\n喔，你把油帶來了，做得好。
+say	[Memo]\nYou must've had a hard time bringing the oil so here take this drink.	[梅墨]\n把油帶來一定很辛苦吧，來，這杯飲料給你。
+say	[Memo]\nArk is famous for tourists, a guy bought many bottles by himself.	[梅墨]\n亞克酒在觀光客之間很有名，有個傢伙一個人就買了好多瓶。
+say	[Memo]\nWorrying that he'll drink alone? Too much drink always becomes poisonous.	[梅墨]\n擔心他一個人喝嗎？酒喝多了總是會變成毒藥的。
+say	[Memo]\nThe sun always rises in the East. The well known laziness wakes up early in the morning.	[梅墨]\n太陽總是從東邊升起。出了名的懶人也會一大早就起床。
+say	[Memo]\nDoes he come to reality? He is good but lazy.	[梅墨]\n他會回到現實嗎？他人是不錯，就是很懶。
+say	[Memo]\nThe first blow is half the battle.	[梅墨]\n好的開始是成功的一半。
+say	[Memo]\nI think that you're destined to do great things.	[梅墨]\n我覺得你注定會成就大事。
+say	[Memo]\nThere's a man saying blow hot and cold, it seems that a word is easy but it is not.	[梅墨]\n有人說話反覆無常，看來說話容易，做到卻不容易。
+say	[Memo]\nI believe that you will hold true to your promise.	[梅墨]\n我相信你會信守承諾的。
+say	[Memo]\nI want you to help me this time.	[梅墨]\n這次希望你能幫我。
+say	[Memo]\nPoby still has back pains and it will take some days for him to recover.	[梅墨]\n保必的腰還在痛，要恢復還得花上好幾天。
+say	[Memo]\nDewata island is always crowded but today is quiet.	[梅墨]\n德瓦他島總是很熱鬧，今天卻很安靜。
+say	[Lero]\nYou're carrying too many things...	[雷洛]\n你身上帶太多東西了……
+say	[Lero]\nOh no! I have so many orders and I'm running out of ingredients.\nNot yet? What's going on, Poby? Where did he go?	[雷洛]\n糟了！訂單這麼多，材料卻快用完了。\n還沒回來？保必到底怎麼了？他跑去哪裡了？
+menu	Excuse me, but are you Lero?	不好意思，請問你是雷洛嗎？
+say	[Lero]\nWhen Poby gets back here, I'm gonna give him a beating he'll never forget!	[雷洛]\n等保必回來，我一定要好好教訓他一頓，讓他一輩子忘不了！
+say	- Lero seems pretty mad at someone and ignores you -	- 雷洛好像在生某人的氣，完全不理你 -
+say	[Lero]\nOops. Who are you?	[雷洛]\n哎呀。你是誰？
+menu	Memo sent me here.	是梅墨叫我來的。
+say	[Lero]\nAh, right! I forgot about Memo because the workers who gather nuts have not come yet. Sorry.	[雷洛]\n啊，對了！採果實的工人還沒回來，害我把梅墨的事給忘了，抱歉。
+say	[Lero]\nTo make fresh palm oils, I need fresh Palm Oil Fruit. Then I'll be able to get more fresh oil from its fresh fruit.	[雷洛]\n要做新鮮的棕櫚油，就需要新鮮的棕櫚果實。用新鮮的果實，才能榨出更多新鮮的油。
+say	[Lero]\nBetween you and me, Mr. Memo is so fussy that he will not use any unfresh oil.	[雷洛]\n偷偷跟你說，梅墨先生很挑剔，不新鮮的油他一律不用。
+say	[Lero]\nTo make fresh oil, he always sends the workers to palm tree forest, but... the guys sent at dawn have not come back yet.	[雷洛]\n為了做新鮮的油，我總是派工人去棕櫚林，可是……天一亮就出發的那些傢伙到現在還沒回來。
+say	[Lero]\nFirst, I thought that he was lazy and it made me very uneasy.\nCan you find the workers in the palm forest?	[雷洛]\n一開始我以為他在偷懶，心裡很不是滋味。\n你可以去棕櫚林找找那些工人嗎？
+menu	Yes, I will find them.	好，我去找他們。
+say	[Lero]\nThank you so much.\nFind Poby.	[雷洛]\n太感謝你了。\n去找保必吧。
+say	[Lero]\nPoby might in ^0000FFPalm Forest^000000. The crop is best at the southern part of the forest.	[雷洛]\n保必可能在^0000FF棕櫚林^000000裡。森林南邊的收成最好。
+say	[Lero]\nDid you find Poby?	[雷洛]\n找到保必了嗎？
+say	[Lero]\n... ... ...	[雷洛]\n……
+say	[Lero]\nOh, you haven't visited the east of ^0000FFPalm Forest^000000 yet. I'm pretty worried.	[雷洛]\n喔，你還沒去過^0000FF棕櫚林^000000的東邊啊。我真的很擔心。
+say	[Lero]\nYou're back... and... Poby...\nHow is Poby?	[雷洛]\n你回來了……那……保必……\n保必怎麼樣了？
+menu	Poby.....	保必他……
+say	[Lero]\nAh! I didn't know that. I always tell Poby ^0000FF'Kemarau setahun rusak sehari.'^000000	[雷洛]\n啊！我都不知道。我總是跟保必說^0000FF「Kemarau setahun rusak sehari.」^000000
+say	[Lero]\nHe climbed the tree without any safety equipment, so he might've fallen down and gotten injured.	[雷洛]\n他沒帶任何安全裝備就爬上樹，大概是摔下來受傷了。
+say	[Lero]\nHmm... Sorry I couldn't get the Palm Oil right now.	[雷洛]\n唉……抱歉，現在沒辦法給你棕櫚油。
+say	[Lero]\nWill you deliver the message to Mr. Memo that it is impossible to get the oil due do to a lack of ingredients?\nNo artisans can create anything without ingredients.	[雷洛]\n能幫我轉告梅墨先生，因為材料不夠，沒辦法做出油來嗎？\n沒有材料，再厲害的師傅也做不出東西。
+menu	Why don't I get the ingredients?	我去收集材料怎麼樣？
+say	[Lero]\nAh, that can be a good way, but it will be hard to gather nuts as a starter.	[雷洛]\n啊，這也是個好辦法，不過新手要採果實可不容易。
+say	[Lero]\nHmm!!!\nI have a good idea.	[雷洛]\n嗯！！！\n我有個好主意。
+say	[Lero]\nYou can ask Poby about the best method of gathering nuts where you met him in the forest. He should be able to teach you the technique.	[雷洛]\n你可以到森林裡你遇見保必的地方，問他採果實的最好方法。他應該能教你訣竅。
+say	[Lero]\nAlthough he is lazy and rather careless, he is the best worker.	[雷洛]\n他雖然懶惰又有點粗心，卻是最優秀的工人。
+say	[Lero]\nDid you gather the nuts already?	[雷洛]\n果實已經採好了嗎？
+say	[Lero]\nOne, two...	[雷洛]\n一、二……
+say	[Lero]\nThis isn't the number I ordered from Poby.	[雷洛]\n這不是我跟保必訂的數量。
+say	[Lero]\nIt's going to be difficult if it is delayed more, so hurry up and bring me 60.	[雷洛]\n再拖下去就麻煩了，快點拿60個來給我。
+say	[Lero]\nOne, two, three, four, . . . .	[雷洛]\n一、二、三、四……
+say	[Lero]\n60 pieces of nuts, exactly. I will press the oil right now.	[雷洛]\n剛好60個果實。我現在馬上來榨油。
+say	[Lero]\nIt takes some time, so go back to Mr. Memo and tell him the situation. Also tell him that I'm sorry for the delay.	[雷洛]\n要花點時間，你先回去找梅墨先生說明情況，也替我跟他說聲抱歉，拖延了這麼久。
+say	[Lero]\nYou are carrying too much right now to continue.	[雷洛]\n你現在身上東西太多，無法繼續。
+say	[Lero]\nYou've come at the right time. I just finished making the palm tree oil.	[雷洛]\n你來得正是時候，我剛做好棕櫚油。
+say	[Lero]\nIt is heavier than you might think, so be careful when carrying it.	[雷洛]\n它比你想的還重，搬的時候要小心。
+say	[Lero]\nOh, tell Mr. Memo that I'm sorry for the late delivery, and explain that it wasn't my fault.	[雷洛]\n喔，跟梅墨先生說，很抱歉這麼晚才送到，也跟他解釋這不是我的錯。
+say	[Lero]\nI clearly remembered giving you 30 bottles of palm tree oil, did you lose it all?	[雷洛]\n我清楚記得給了你30瓶棕櫚油，你全弄丟了嗎？
+menu	Sorry, it's my fault...	抱歉，都是我的錯……
+say	[Lero]\nThis is the palm tree oil which was in short supply. Be careful please. It was really hard to get this...	[雷洛]\n這是現在很缺的棕櫚油，請小心點。這可是費了好大工夫才弄到的……
+say	[Lero]\nWhat did Mr. Memo say?	[雷洛]\n梅墨先生怎麼說？
+say	[Lero]\nAh... I understand...	[雷洛]\n啊……我明白了……
+say	[Lero]\nWhat happened? I didn't get a memo from Mr. Memo that he was going to send someone here.	[雷洛]\n怎麼回事？我沒收到梅墨先生說要派人過來的消息啊。
+say	[Lero]\nHey, I've been waiting for you. I didn't know that Poby's injury would make my life so difficult.	[雷洛]\n嘿，我一直在等你。沒想到保必受傷會讓我的日子這麼難過。
+say	[Lero]\nI'm ashamed to ask you this, but can you bring ^0000FF{*} pieces of oil palm nuts^000000 please?	[雷洛]\n真不好意思開口，不過你能幫我帶^0000FF{*}個棕櫚果實^000000來嗎？
+say	[Lero]\nOnce you bring the oil palm nuts, Mr. Memo will exchange them with oil.	[雷洛]\n只要你把棕櫚果實帶來，梅墨先生就會拿油跟你交換。
+say	[Lero]\nOnce you bring the {*} pieces of oil palm nuts, Mr. Memo will exchange them with oil.	[雷洛]\n只要你把{*}個棕櫚果實帶來，梅墨先生就會拿油跟你交換。
+say	[Lero]\nYou're carrying too much right now to continue.	[雷洛]\n你現在身上東西太多，無法繼續。
+say	[Lero]\nExactly {*} pieces of oil palm nuts. Let you exchange them with oil right now.	[雷洛]\n剛好{*}個棕櫚果實。我現在就讓你換成油。
+say	[Lero]\nAs I told you before, it is heavier than you might think, so be careful when carrying this.	[雷洛]\n我之前說過，它比你想的還重，搬的時候要小心。
+say	[Lero]\nWhat's going on with Poby...? Why hasn't he come back...?	[雷洛]\n保必到底怎麼了……？為什麼還不回來……？
+say	- Seems that he is waiting for someone-	- 他好像在等什麼人 -
+say	[Poby]\nWhy are you carrying so much?	[保必]\n你怎麼帶這麼多東西？
+say	[Poby]\nYou're going to regret it if you are carrying so much.	[保必]\n帶這麼多東西，你會後悔的。
+say	[Poby]\nAh~ backache...	[保必]\n啊～我的腰……
+menu	Are you Poby?	你是保必嗎？
+say	[Poby]\nWho are you?	[保必]\n你是誰？
+say	[Poby]\nI do not know you, but\nare you a fan of mine?\nI'm Poby, the best fruit hunter in the Jaty tribe.	[保必]\n我不認識你耶，\n你是我的粉絲嗎？\n我是保必，賈提族最厲害的採果高手。
+say	[Poby]\nYou here for my autograph?	[保必]\n你是來要簽名的嗎？
+menu	Lero made me come here.	是雷洛叫我來的。
+say	[Poby]\nAh! Mr. Lero made you come here. I can't move because I hurt my back while climbing a tree.	[保必]\n啊！是雷洛先生叫你來的啊。我爬樹的時候閃到腰，動不了了。
+say	[Poby]\n!#@$*&%!@$&!$%!$#*&!@#$	[保必]\n!#@$*&%!@$&!$%!$#*&!@#$
+say	[Poby]\nAnd I've still never had a girlfriend...	[保必]\n而且我到現在都還沒交過女朋友……
+say	[Poby]\nAh! Sorry. Tell Mr. Lero that I will go back if I can find a way to move.	[保必]\n啊！抱歉。跟雷洛先生說，我只要想到辦法能動，就會回去。
+say	[Poby]\nI can't move at all 'cuz of this backache...	[保必]\n腰痛成這樣，我完全動不了……
+say	[Poby]\nYou got all the fruits. Bring them to Mr. Lero.	[保必]\n果實你都採齊了，拿去給雷洛先生吧。
+say	[Poby]\nIt's easiest for beginners like you to shake or kick the tree.	[保必]\n像你這樣的新手，最簡單的方法就是搖樹或踢樹。
+say	[Poby]\nIt might be dangerous, so always wear a ^0000FFSafety Helmet^000000.	[保必]\n可能會有危險，記得一定要戴上^0000FF安全帽^000000。
+say	[Poby]\nGather ^FF000060 ^0000FFPalm Oil Fruit^000000 and bring them to Mr. Lero.	[保必]\n採集^FF000060個^0000FF棕櫚果實^000000，拿去給雷洛先生。
+say	[Poby]\nOh!! You're-- Let me guess...	[保必]\n喔！！你是——讓我猜猜看……
+say	[Poby]\n... ... ... ...	[保必]\n……
+say	[Poby]\n...you're back! You plan to catch ^0000FFPalm Oil Fruit^000000 instead of me, right?	[保必]\n……你又來了！你打算代替我去採^0000FF棕櫚果實^000000，對吧？
+say	[Poby]\nIt is hard for beginners to catch the fruit like me. No it's impossible.	[保必]\n新手要像我這樣採果實很難的。不，根本不可能。
+say	[Poby]\nMasters usually climb the tree to catch the fruit, but you're a beginner...	[保必]\n高手通常都是爬到樹上採果實，可是你是新手……
+say	[Poby]\nIt's easiest for beginners to shake or kick the tree. It might be dangerous, so remember to wear a ^0000FFSafety Helmet^000000.	[保必]\n新手最簡單的方法就是搖樹或踢樹。可能會有危險，記得戴上^0000FF安全帽^000000。
+say	[Poby]\nOk! Gather ^FF000060^0000FF ^0000FFPalm Oil Fruit^000000 and bring that amount to Mr. Lero.	[保必]\n好！採集^FF000060個^0000FF^0000FF棕櫚果實^000000，把這些數量拿去給雷洛先生。
+say	[Poby]\nOh! {*}, we meet again. What's going on?	[保必]\n喔！{*}，我們又見面了。怎麼了？
+say	[Poby]\nGood work! Be careful while delivering them~	[保必]\n做得好！送過去的時候要小心喔～
+say	- You explain the situation. -	- 你說明了情況。-
+say	[Poby]\nRight... I owed Memo's grandfather. Wait, I hid some oil around here.	[保必]\n對喔……我欠梅墨的爺爺人情。等等，我在這附近藏了一些油。
+say	[Poby]\nI have some, but you seem to have too much stuff with you.	[保必]\n我是有一些啦，可是你身上東西好像太多了。
+say	- rummaging... rummaging... -	- 翻找……翻找…… -
+say	[Poby]\nAh! Here is another one. Take care not to lose it again. And keep it a secret from Mr. Lero.	[保必]\n啊！這裡還有一個。小心別再弄丟了，還有要對雷洛先生保密喔。
+say	[Poby]\nPlease~ {*}.	[保必]\n拜託了～{*}。
+menu	Why'd you come here?	你怎麼會來這裡？
+menu	I want to know how to get fruit.	我想知道怎麼採果實。
+say	[Poby]\nI'm taking a walk because I think it will make my back ache less.	[保必]\n我在散步，想說這樣腰會比較不痛。
+say	[Poby]\nIt's easiest for beginners to shake or kick the tree.	[保必]\n新手最簡單的方法就是搖樹或踢樹。
+say	[Poby]\nAh~ my freakin' back is killing me.	[保必]\n啊～我這該死的腰痛死了。
+say	You are carrying too much.	你身上帶太多東西了。
+say	There's a palm tree\nfacing the cool wind.	有一棵棕櫚樹\n迎著涼爽的風。
+say	The palm tree denies\nyour greedy hands.	棕櫚樹拒絕了\n你貪婪的手。
+say	There's a palm tree with fruits and flowers hanging from its branches.\nBe sure to wear a Safety Helmet while trying to pick the fruit.	有一棵枝頭掛著果實和花朵的棕櫚樹。\n採果實的時候一定要戴上安全帽。
+say	There's a palm tree.\nYou can kick or shake it.\nWhat do you want to do?	有一棵棕櫚樹。\n可以踢它或搖它。\n你要怎麼做？
+menu	Shake the tree	搖樹
+menu	Kick the tree	踢樹
+say	You shake the palm tree.	你搖了搖棕櫚樹。
+say	You kick the palm tree swiftly with all you might.	你使出全力，迅速踢了棕櫚樹一腳。
+say	a ^FF0000stone^000000 falls out.	掉下了一顆^FF0000石頭^000000。
+say	a ^FF0000Great Leaf^000000 falls out.	掉下了一片^FF0000巨大葉子^000000。
+say	a ^FF0000Worm Peeling^000000 falls out.	掉下了一個^FF0000昆蟲外殼^000000。
+say	an ^0000FFOil Palm Fruit^000000 falls out.	掉下了一個^0000FF棕櫚果實^000000。
+say	something falls on your head, but since you're wearing a Safety Helmet you're safe and sound.	有東西掉到你頭上，不過你戴著安全帽，毫髮無傷。
+say	something smashes down on your head, right where that soft spot is, $#*@! that's a one in a million shot.	有東西重重砸在你頭頂最軟的地方，$#*@!真是百萬分之一的機率。
+say	tons of ^0000FFOil Palm Fruit^000000 crashes down from the tree.	大量的^0000FF棕櫚果實^000000從樹上嘩啦啦掉了下來。
+say	but nothing happens.	但什麼事也沒發生。
+say	- Hold it right there!! -\n- You're carrying too many items and don't have enough inventory space to receive any rewards. -\n- Please make more inventory space available and come back to take this challenge. -	- 等一下！！-\n- 你身上的物品太多，背包空間不足，無法領取任何獎勵。-\n- 請空出更多背包空間後，再來挑戰。-
+say	[Gatti]\nWhere in the hell am I? Everybody here is avoiding me.	[卡提]\n這到底是什麼鬼地方？這裡的人全都在躲我。
+say	[Gatti]\nHey there, young {*}~ Are you from around here?	[卡提]\n喂，年輕的{*}～你是這附近的人嗎？
+say	[Gatti]\nI'd like to ask\nyou a question.\nWhere is this place?	[卡提]\n我想問你\n一個問題。\n這裡是哪裡？
+say	- He seems to be asking for the Island name. -	- 他好像在問島的名字。-
+say	[{*}]\nIt's called {*}. What's wrong?	[{*}]\n這裡叫{*}。怎麼了嗎？
+say	[Gatti]\nThis is Dewata Island? You're sure this is Dewata Island?	[卡提]\n這裡是德瓦他島？你確定這裡是德瓦他島？
+say	[Gatti]\nHahahahahahahahaha...!!!	[卡提]\n哈哈哈哈哈哈哈哈哈哈……！！！
+say	- The old man started to laugh like a crazy person after hearing the name of the Island. You decide to ask a little bit later. -	- 老人一聽到島的名字，就像瘋了似地大笑起來。你決定晚一點再問。-
+say	[Gatti]\nIs that so... {*}? {*}... {*}... {*}...	[卡提]\n是這樣嗎……{*}？{*}……{*}……{*}……
+say	- The old man gave a deep sigh of resignation and continued speaking. -	- 老人無奈地深深嘆了一口氣，繼續說下去。-
+say	[Gatti]\nDamn... My plan is ruined. I invested all my fortunes to get there, but I failed. I can't do anything now, my boat has been wrecked.	[卡提]\n可惡……我的計畫全毀了。我把全部財產都投進去想去那裡，結果失敗了。現在我什麼也做不了，我的船也毀了。
+say	- The old man starts to cry. -\n- Feeling awkward, you quickly leave. -	- 老人開始哭了起來。-\n- 你覺得很尷尬，趕緊離開了。-
+menu	Well... Sir...	那個……老先生……
+say	[Gatti]\nCough... cough...	[卡提]\n咳……咳……
+say	[Gatti]\nOh... Sorry~ Sorry. I was so happy that I finally arrived at Dewata Island.	[卡提]\n喔……抱歉～抱歉。我終於來到德瓦他島，實在太高興了。
+say	[Gatti]\nThis is not a short story. Oh! I have to introduce myself first. I am Mastersmith Gatti, also an Adventurer.	[卡提]\n這說來話長。喔！我得先自我介紹。我是鍛造大師卡提，同時也是個冒險家。
+say	[Gatti]\nI found a mysterious Weapon blueprint, but I don't remember exactly when I acquired it.	[卡提]\n我找到了一張神秘的武器設計圖，不過我已經不太記得是什麼時候拿到的了。
+say	[{*}]\nWeapon Blueprint?	[{*}]\n武器設計圖？
+say	[Gatti]\nYes! I traveled all around to find the materials for the weapon, but...	[卡提]\n沒錯！為了找這把武器的材料，我走遍了各地，可是……
+say	[Gatti]\nI couldn't find the last material anywhere.	[卡提]\n最後一樣材料我怎麼找都找不到。
+say	[Gatti]\nI was about to give up, but there was some fine print on the blueprint saying that it could be found on the Dewata Island.	[卡提]\n我差點就要放棄了，結果發現設計圖上有一行小字，寫著可以在德瓦他島上找到。
+say	[Gatti]\nI don't know why somebody put such an important thing in fine print. Anyway, after reading that, I invested all my fortunes to find that Island.	[卡提]\n真不知道是誰把這麼重要的事寫得這麼小。總之，看到那行字之後，我就把全部財產都投進去找這座島了。
+say	[{*}]\nOh... Is that so?	[{*}]\n喔……是這樣啊？
+say	[Gatti]\nThis island is strange. I arrived here a week ago, and everybody here has been avoiding me.	[卡提]\n這座島很奇怪。我一個禮拜前就到了，可是這裡的人全都在躲我。
+say	[Gatti]\nLast week was so hard, but you saved me by telling me this is Dewata Island.\nThank you for telling me, and thank you for passing here at just the right time.	[卡提]\n上個禮拜真的很難熬，不過你告訴我這裡是德瓦他島，等於救了我。\n謝謝你告訴我，也謝謝你剛好在這時候經過這裡。
+say	[{*}]\nUh... No problem.	[{*}]\n呃……不客氣。
+say	[Gatti]\nWell... There was a little problem of my ship getting wrecked, but that's neither here nor there.	[卡提]\n嘛……雖然出了點船毀了的小問題，不過那不重要。
+say	[Gatti]\nNow that I found out this is Dewata Island, I should find the material for this great weapon.	[卡提]\n既然知道這裡就是德瓦他島，我得去找這把偉大武器的材料了。
+say	[Gatti]\n... ... ... ... ...	[卡提]\n……
+say	[Gatti]\nAh! the material that I am looking for is Comodo Leather.	[卡提]\n啊！我要找的材料是科摩多龍皮。
+say	[{*}]\nComodo Leather?	[{*}]\n科摩多龍皮？
+say	[Gatti]\nYes. In the blueprint, it's written that only the recognized few of the Dewata Natives are worthy enough to fight against the Comodo Dragon.	[卡提]\n對。設計圖上寫著，只有少數獲得德瓦他原住民認可的人，才有資格跟科摩多龍戰鬥。
+say	[Gatti]\nIn order to fight the Comodo Dragon, you have to get recognized by the natives. I assume it'll be hard to get the recognition.	[卡提]\n要跟科摩多龍戰鬥，就得先得到原住民的認可。我想要得到認可應該很難。
+say	[{*}]\nOf course, it must be...	[{*}]\n當然，一定很難……
+say	[Gatti]\nLet me ask you a favor. If you get the recognition first, please don't forget to visit me.	[卡提]\n拜託你一件事。如果你先得到認可，請別忘了來找我。
+say	[Gatti]	[卡提]
+say	Lady, you possess a strong energy.	小姐，你擁有強大的力量。
+say	You possess a strong energy.\nHave you seen a monster called a Comodo Dragon on this Island?	你擁有強大的力量。\n你在這座島上見過一種叫科摩多龍的魔物嗎？
+say	[Gatti]\nOh! Really?\nI'm so lucky to have met you. This is going so well.	[卡提]\n喔！真的嗎？\n能遇見你真是太幸運了，一切都好順利啊。
+say	[Gatti]\nWould you please help me?	[卡提]\n你願意幫我嗎？
+say	[Gatti]\nThe weapon material that I was looking for is ^0000FFComodo Leather^000000. Bring me 100 of them, and I will make you a fancy weapon.	[卡提]\n我在找的武器材料是^0000FF科摩多龍皮^000000。帶100張來給我，我就幫你打造一把華麗的武器。
+say	[Gatti]\nI heard Comodo Dragons are very powerful monsters. Please be careful.	[卡提]\n聽說科摩多龍是非常強大的魔物，請多加小心。
+say	[Gatti]\nDid you get recognized by the natives?	[卡提]\n你得到原住民的認可了嗎？
+say	[Gatti]\n... .... ...	[卡提]\n……
+say	[Gatti]\nI guess not yet. I'm asking around everywhere, but I couldn't find a way to get recognized from natives. I don't know when I could finish making this weapon.	[卡提]\n看來還沒有啊。我到處打聽，也找不到得到原住民認可的方法。真不知道什麼時候才能把這把武器做完。
+say	[Gatti]\nIf you get the recognition before me, please DON'T forget to visit me.	[卡提]\n如果你比我先得到認可，千萬「別忘了」來找我。
+say	[Gatti]\nSo, did you get recognized by the natives?	[卡提]\n那麼，你得到原住民的認可了嗎？
+say	[Gatti]\nOh yes! Finally.	[卡提]\n喔，太好了！終於。
+say	Lady, you also possess a strong energy.	小姐，你也擁有強大的力量。
+say	You also possess a strong energy.\nDid you finally get the recognition from natives?	你也擁有強大的力量。\n你終於得到原住民的認可了嗎？
+say	[Gatti]\nOh! Just as I expected!\nI was so lucky to meet you. Everything is going so well.	[卡提]\n喔！果然沒錯！\n能遇見你真是太幸運了，一切都好順利啊。
+say	[Gatti]\nI know I have no right to ask you for this, but meeting like this is a destiny...	[卡提]\n我知道我沒資格拜託你這種事，但我們會這樣相遇也是命運……
+say	- Gatti mumbles. -	- 卡提喃喃自語。-
+say	[Gatti]\nThe weapon material that I so longed for is ^0000FFComodo Leather^000000. Please get me 100 of them.	[卡提]\n我朝思暮想的武器材料是^0000FF科摩多龍皮^000000。請幫我弄100張來。
+say	[Gatti]\nI'm so eager to make the weapon in the weapon blueprint.	[卡提]\n我好想趕快做出設計圖上的那把武器。
+say	[Gatti]\nPlease, before my passion fades out.	[卡提]\n拜託了，趁我的熱情還沒消退之前。
+say	[Gatti]\nOh! And Comodo Dragon is a very powerful monster, so please be careful.	[卡提]\n喔！還有，科摩多龍是非常強大的魔物，請多加小心。
+say	[Gatti]\nBy the looks of your walk, you must have brought me 100 Comodo Leather. Hand it over to me.	[卡提]\n看你走路的樣子，一定是帶了100張科摩多龍皮來吧。交給我吧。
+say	- Gatti takes the Comodo Leather from you. -	- 卡提從你手上拿走了科摩多龍皮。-
+say	[Gatti]\nSo, that is the Comodo Leather. But not enough.	[卡提]\n這就是科摩多龍皮啊。可是還不夠。
+say	[Gatti]\nI know I'm asking you a favor, but I need 100 of them.	[卡提]\n我知道是我在拜託你，但我需要100張。
+say	[Gatti]\nPlease be careful because Comodo Dragon is very powerful monster. And don't forget to bring me 100 Comodo Leather on your way back.	[卡提]\n科摩多龍是非常強大的魔物，請多加小心。回來的時候別忘了帶100張科摩多龍皮給我。
+say	[Gatti]\nOh~ Look at this. How resilient... So soft.	[卡提]\n喔～你看看這個。多有彈性……多柔軟啊。
+say	[Gatti]\nComodo Leather is the best material ever.	[卡提]\n科摩多龍皮真是最棒的材料了。
+say	[Gatti]\nYes, how should I process this?	[卡提]\n好，該怎麼加工呢？
+say	[Gatti]\nHmm... Like this?	[卡提]\n嗯……這樣嗎？
+say	[Gatti]\nOr like that? Yes! This is the way!	[卡提]\n還是那樣？對了！就是這樣！
+say	- Mastersmith Gatti is enjoying to process the Leathers you've brought to make the weapon. -\n- You should wait a little while. -	- 鍛造大師卡提正樂在其中地加工你帶來的龍皮，準備打造武器。-\n- 你最好稍等一下。-
+say	[{*}]\nWell... Gatti?	[{*}]\n那個……卡提？
+say	[Gatti]\nOh! Sorry, sorry! This leather is so interesting.	[卡提]\n喔！抱歉、抱歉！這塊皮實在太有意思了。
+say	[Gatti]\nI made a hilt out of the leather you brought me.	[卡提]\n我用你帶來的皮做了一個劍柄。
+say	[Gatti]\n.... .... .... ....	[卡提]\n……
+say	[{*}]\nHilt?	[{*}]\n劍柄？
+say	[Gatti]\nYou don't know what a hilt is? That's what you call the handle of a weapon.	[卡提]\n你不知道什麼是劍柄？就是武器的握把啊。
+say	- Gatti shows a thing that looks like a handle of a weapon. -	- 卡提拿出一個看起來像武器握把的東西。-
+say	[Gatti]\nI tried making it like what's written in the blueprint, but I need more material.	[卡提]\n我試著照設計圖上寫的去做，但還需要更多材料。
+say	[{*}]\nReally?	[{*}]\n真的嗎？
+say	[Gatti]\n... ... ... ...	[卡提]\n……
+say	[Gatti]\nYes... To be frank with you, I ruined a lot of them trying different things.	[卡提]\n是啊……老實跟你說，我試了很多方法，結果糟蹋了不少。
+say	[Gatti]\nI know this is a lot to ask, but can you get me 100 more Comodo Leather, 20 Steel, and 10 Oridecon?	[卡提]\n我知道這要求很過分，但你能再幫我弄100張科摩多龍皮、20個鋼鐵和10個神之金屬嗎？
+say	[Gatti]\nI'll make you a best weapon ever.	[卡提]\n我會幫你打造一把史上最棒的武器。
+say	[Gatti]\nOh! I almost forgot. Don't forget to bring the hilt that I just made you.	[卡提]\n喔！我差點忘了。別忘了把我剛剛做給你的劍柄帶來。
+say	[Gatti]\nA weapon must have a handle.	[卡提]\n武器一定要有握把才行。
+say	[Gatti]\nYou brought all the material already?\nYou were also curious about the finished weapon? Haha.	[卡提]\n你已經把材料都帶來了？\n你也很好奇完成的武器長什麼樣子吧？哈哈。
+say	[Gatti]\n.... .... ....	[卡提]\n……
+say	[Gatti]\nHmm... I need more of those. If my ship didn't get wrecked, I could made it on my own, but...	[卡提]\n嗯……那些還需要更多。要不是我的船毀了，我自己就能做出來，可是……
+say	- Gatti mumbles to himself. -	- 卡提自言自語。-
+say	[Gatti]\n100 Comodo Leather, 20 Steel, and 10 Oridecon are what I need.	[卡提]\n我需要的是100張科摩多龍皮、20個鋼鐵和10個神之金屬。
+say	[Gatti]\nIf you bring them all, I'll make the best weapon ever.	[卡提]\n你全部帶來的話，我就幫你打造史上最棒的武器。
+say	[Gatti]\nGreat! We have enough. Wait a little.	[卡提]\n太好了！材料夠了。稍等一下。
+say	[Gatti]\nI finished making the weapon. This is called Caress according to the blueprint.	[卡提]\n武器做好了。根據設計圖，這把武器叫做印尼短劍。
+say	[Gatti]\nI keep finding new stuffs when I lay my eyes on this blueprint.	[卡提]\n每次看這張設計圖，我都會發現新東西。
+say	[Gatti]\nNow, I learned how to make the weapon, ask me any time if you need it.	[卡提]\n現在我已經學會這把武器的做法了，需要的話隨時來找我。
+say	[Gatti]\nYou're {*},\nSo, how's the Caress that I made you?	[卡提]\n你是{*}啊，\n我幫你做的印尼短劍怎麼樣？
+menu	It's great!	很棒！
+menu	I need another Caress.	我還需要一把印尼短劍。
+menu	Can I make it stronger?	可以把它變得更強嗎？
+say	[Gatti]\nYes, yes of course it's great.\nI made that weapon so it should be good.	[卡提]\n是啊是啊，當然很棒。\n那可是我親手做的武器，當然好。
+say	[Gatti]\nYou only have a Hilt. You'll need to bring me 10 Oridecon, 20 Steel, and 70 Comodo Leather.	[卡提]\n你只有印尼短劍柄。你需要帶10個神之金屬、20個鋼鐵和70張科摩多龍皮來給我。
+say	[Gatti]\nIf you bring them, I'll make a brand new Caress.	[卡提]\n你把材料帶來，我就幫你做一把全新的印尼短劍。
+say	[Gatti]\nYou have all the materials. Wait just a little.	[卡提]\n材料都齊了，稍等一下。
+say	[Gatti]\nHere is the Caress! Ask me any time.	[卡提]\n印尼短劍做好了！隨時來找我吧。
+say	[Gatti]\nYou want me to make one more Caress for you? In that case I need a Hilt. 50 Comodo Leather, and 1 Log. These are what I need to make a Hilt.	[卡提]\n你要我再幫你做一把印尼短劍？那樣的話我需要印尼短劍柄。做印尼短劍柄需要50張科摩多龍皮和1個木塊。
+say	[Gatti]\nYou brought the material for the Hilt. I'll make it right away.	[卡提]\n你把做劍柄的材料帶來了。我馬上來做。
+say	[Gatti]\nPut this here, and process it like this...	[卡提]\n把這個放這裡，再這樣加工……
+say	[Gatti]\nHere you go. I can make a Caress if you bring me 10 Oridecon, 20 Steel, and 70 Comodo Leather.	[卡提]\n拿去吧。你只要帶10個神之金屬、20個鋼鐵和70張科摩多龍皮來，我就能做印尼短劍。
+say	[Gatti]\nSo, you want to reinforce your weapon? The weapon gets broken from time to time during the process, but it doesn't happen that often.	[卡提]\n所以你想強化武器？強化過程中武器偶爾會損壞，不過不常發生。
+menu	Please reinforce the weapon.	請幫我強化武器。
+menu	May be next time.	下次再說吧。
+say	[Gatti]\nWhenever you want to reinforce the Caress, just bring me the Caress and 100,000 zeny.	[卡提]\n想強化印尼短劍的話，隨時帶印尼短劍和100,000 Zeny來找我。
+say	[Gatti]\nIf you want to do it, I'll have to tell you some cautionary things before reinforcing the Caress.	[卡提]\n如果你要強化，在強化印尼短劍之前，我得先告訴你一些注意事項。
+say	[Gatti]\n^FF0000First!^009977 I need 1 Caress and 100,000 zeny to reinforce the Caress. As you know, I don't have any money right now because my ship got wrecked.^000000	[卡提]\n^FF0000第一！^009977強化印尼短劍需要1把印尼短劍和100,000 Zeny。你也知道，我的船毀了，現在身上一毛錢也沒有。^000000
+say	[Gatti]\n^FF0000Second!^009977 If you have a Caress that is refined or inserted with cards in your inventory which you don't want to reinforce, it could get destroyed or it's upgrades can get changed during the reinforcing process.	[卡提]\n^FF0000第二！^009977如果你的背包裡有精煉過或插了卡片、但你不想強化的印尼短劍，在強化過程中它可能會損毀，或是強化效果會改變。
+say	[Gatti]\nIf you don't want that to happen, put the refined Caress elsewhere before the reinforcing.^000000	[卡提]\n如果不希望這種事發生，強化前請把精煉過的印尼短劍放到別的地方。^000000
+say	[Gatti]\n^FF0000Third!^009977 Sometimes reinforcing fails. The weapon doesn't get destroyed every time you fail. However you should know that the weapon gets destroyed from time to time if you fail.^000000	[卡提]\n^FF0000第三！^009977強化有時會失敗。不是每次失敗武器都會損毀，不過你要知道，失敗時武器偶爾會損毀。^000000
+say	[Gatti]\nYou don't have all the materials. It's impossible to reinforce if you don't have them all. If you want to reinforce, bring 100,000 zeny and 1 Caress.	[卡提]\n你的材料不齊。材料不齊就沒辦法強化。想強化的話，請帶100,000 Zeny和1把印尼短劍來。
+say	[Gatti]\nOh my~~ Almost succeeded... But failed. Sorry, sorry...	[卡提]\n哎呀～～差一點就成功了……結果失敗了。抱歉、抱歉……
+say	[Gatti]\nReinforcing the Caress has been successful. See you later.	[卡提]\n印尼短劍強化成功了。下次見。

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared code of the ro_server tools (ro_proxy, ro_bot, ro_diff): packet framing, the server MCP client, CLI
+       arguments (docs/2-dev/22-server/227-csharp-server-prd.md §4.4). -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Protocol/RoServer.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="RoServer.Proxy.Tests" />
+  </ItemGroup>
+</Project>

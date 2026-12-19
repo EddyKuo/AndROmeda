@@ -1,0 +1,129 @@
+{
+  "_note": "Local gate baselines (ro_server/tools/gate/gate.ps1, PRD §9.6). scriptCheck: G-S1 strict counts, may only go down; refresh with -UpdateBaseline after review. f10Allow / secretAllow: reviewed exceptions with a reason.",
+  "scriptCheck": {
+    "recordedAt": "2026-12-12",
+    "rathena": "1c3305835",
+    "fileCount": 836,
+    "filesParsed": 836,
+    "scriptErrors": 0,
+    "npcsChecked": 19663,
+    "npcsDisabled": 0,
+    "commandsUsed": 361,
+    "commandsUsedNotAdapted": 0,
+    "doneLoading": {
+      "npcs": 24186,
+      "warps": 4149,
+      "shops": 374,
+      "scripts": 19663,
+      "spawnSets": 3889
+    }
+  },
+  "disabledAllow": [
+    {
+      "exName": "kaf_izlu2dun",
+      "file": "npc/kafras/kafras.txt",
+      "reason": "calls F_MercKafra, which rathena defines only in npc/pre-re/jobs/1-1/merchant.txt:1060; kafras.txt:606 calls it only under !checkre(0), so it never runs on a RENEWAL server and the function is not loaded here"
+    }
+  ],
+  "f10Allow": [],
+  "secretAllow": [
+    {
+      "fingerprint": "connection-string-password:ro_server/conf/ro_server.json:7a9ef747ac76",
+      "path": "ro_server/conf/ro_server.json",
+      "reason": "local development PostgreSQL (docker/compose.yml, bound to 127.0.0.1:5440 only), password ro"
+    },
+    {
+      "fingerprint": "connection-string-password:ro_server/src/RoServer.Bootstrap/ServerConfig.cs:7a9ef747ac76",
+      "path": "ro_server/src/RoServer.Bootstrap/ServerConfig.cs",
+      "reason": "default connection string, same local development PostgreSQL as conf/ro_server.json"
+    },
+    {
+      "fingerprint": "literal-secret:ro_server/tests/golden/rathena-proxy-skilltest3.jsonl:a8bafa626255",
+      "path": "ro_server/tests/golden/rathena-proxy-skilltest3.jsonl",
+      "reason": "AC_ACCEPT_LOGIN token field recorded from the local rAthena test server; a one-time session value, not a credential"
+    }
+  ],
+  "scriptCoverage": {
+    "recorded": "2026-12-12",
+    "commands": 361,
+    "conformance": 30,
+    "unit": 295,
+    "either": 295,
+    "neither": 66,
+    "usesConformancePct": 90.8,
+    "usesEitherPct": 98.0
+  },
+  "g6": {
+    "recorded": "2026-12-12",
+    "bots": 50,
+    "load_seconds": 120,
+    "chaos_seconds": 90,
+    "load_p95_ms": 1.093,
+    "load_p99_ms": 2.882,
+    "chaos_p95_ms": 1.156,
+    "chaos_p99_ms": 3.043,
+    "memory_growth_pct": 2.8,
+    "working_set_mb_max": 547.3,
+    "settle_seconds": 0.8
+  },
+  "g6_500": {
+    "recorded": "2026-12-12",
+    "bots": 500,
+    "load_seconds": 120,
+    "chaos_seconds": 90,
+    "load_p95_ms": 16.595,
+    "load_p99_ms": 26.363,
+    "chaos_p95_ms": 22.634,
+    "chaos_p99_ms": 43.402,
+    "memory_growth_pct": 52.6,
+    "live_growth_pct": 2.3,
+    "working_set_mb_max": 932.3,
+    "settle_seconds": 1.3,
+    "enter_p95_ms": 1925.96
+  },
+  "g6_200": {
+    "recorded": "2026-12-12",
+    "bots": 200,
+    "load_seconds": 120,
+    "chaos_seconds": 90,
+    "load_p95_ms": 4.605,
+    "load_p99_ms": 8.127,
+    "chaos_p95_ms": 5.813,
+    "chaos_p99_ms": 12.187,
+    "memory_growth_pct": 24.3,
+    "live_growth_pct": 1.8,
+    "working_set_mb_max": 709.2,
+    "settle_seconds": 0.8,
+    "enter_p95_ms": 201.82
+  },
+  "unitCoverage": {
+    "recorded": "2026-12-12",
+    "units": 184,
+    "handled": 57,
+    "placed": 87,
+    "missing": 40
+  },
+  "branchCoverage": {
+    "recorded": "2026-12-18",
+    "interpreter": 74.1,
+    "commands": 87.8,
+    "coreApi": 76.0,
+    "contentHost": 83.2
+  },
+  "npcCoverage": {
+    "recorded": "2026-12-18",
+    "statementPct": 97.2,
+    "branchPct": 91.0,
+    "scripts": 310
+  },
+  "bonusCoverage": {
+    "recorded": "2026-12-14",
+    "bonuses": 264,
+    "read": 264,
+    "partial": 0,
+    "unread": 0,
+    "missing": 0,
+    "usesRead": 25459,
+    "usesAll": 25459
+  }
+}

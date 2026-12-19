@@ -1,0 +1,22 @@
+//! command: delitem
+//! forms: delitem <id>,<amount> with enough (choice 1) and with too few (choice 2: rathena reports a script error, ends the script and closes the dialog, src/map/script.cpp:8646-8650)
+//! npc: c_delitem
+//! choices: 1 | 2
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena); ends with close so the dialog is closed with its own button.
+prontera,156,196,4	script	c_delitem	86,{
+	mes "[c_delitem]";
+	switch (select("enough:not enough")) {
+	case 1:
+		getitem 909,2;
+		delitem 909,1;
+		mes "jellopy " + countitem(909);
+		close;
+	case 2:
+		mes "jellopy " + countitem(909);
+		next;
+		delitem 909,5;
+		mes "not reached";
+		close;
+	}
+}

@@ -1,0 +1,15 @@
+//! command: set, character / account / scope variables
+//! forms: char var, account var (#), string var ($), scope var (.@) with arithmetic
+//! npc: c_variables
+//! choices: 
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena); ends with close so the dialog is closed with its own button.
+prontera,162,196,4	script	c_variables	86,{
+	mes "[c_variables]";
+	c_var = 7;
+	#c_acc = 3;
+	c_str$ = "abc";
+	set .@t, c_var * 2 + #c_acc;
+	mes c_var + " " + #c_acc + " " + c_str$ + " " + .@t;
+	close;
+}

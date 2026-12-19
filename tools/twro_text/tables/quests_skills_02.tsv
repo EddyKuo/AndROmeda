@@ -1,0 +1,585 @@
+# source: rathena/npc/quests/skills/merchant_skills.txt
+# source: rathena/npc/quests/skills/monk_skills.txt
+# source: rathena/npc/quests/skills/priest_skills.txt
+# source: rathena/npc/quests/skills/rogue_skills.txt
+# source: rathena/npc/quests/skills/sage_skills.txt
+# source: rathena/npc/quests/skills/swordman_skills.txt
+# source: rathena/npc/quests/skills/thief_skills.txt
+# source: rathena/npc/quests/skills/wizard_skills.txt
+say	[Necko]\nI'm sorry. Necko's store is...\nOh? Who's this?\nPukakakakakakakakakaka!!!\nLong time no see!\nHow are you?\nNice to see you again!!\nAnything new?\nWow~ I'm so glad to see you!\nYou! Stop by once in a while!\nI might forget what you look like!\nPukakakakakakakakaka!!!\nVery very nice to see you!!\nIt's so nice to see you like this!\nCome to Alberta often!\nKilling two birds with one stone!!\nI get to see you, and shout also!!\nHow much better can it get!!!\nKeuhahahahahahahaha!!\nPukakakakakakakakakaka!!!\nPpyakikakikakakakakakakaka!!	[內寇]\n抱歉，內寇的店現在……\n喔？這是誰啊？\n噗卡卡卡卡卡卡卡卡卡！！！\n好久不見！你好嗎？\n能再見到你真是太好了！！\n最近有什麼新鮮事嗎？\n哇～見到你我好高興啊！\n你啊！偶爾也要來坐坐嘛！\n不然我都要忘記你長什麼樣子了！\n噗卡卡卡卡卡卡卡卡！！！\n見到你真的真的好開心！！\n能像這樣見到你真是太棒了！\n要常來艾爾貝塔喔！\n一石二鳥啊！！\n既能見到你，又能大聲吼叫！！\n還有比這更棒的事嗎！！！\n克哈哈哈哈哈哈哈哈！！\n噗卡卡卡卡卡卡卡卡卡！！！\n噗呀奇卡奇卡卡卡卡卡卡卡！！
+say	[Necko]\nOh, did you come because\nyou are infatuated with my voice?\nMy voice is loud, isn't it!\nconsidering you can hear it from a distance.\nAnd also.\n(looks around)	[內寇]\n喔，你是被我的嗓音迷住才來的嗎？\n我的聲音很大吧！\n大到隔老遠都聽得見。\n還有啊。\n（四處張望）
+say	[Necko]\nMy voice isn't just loud!\n!\nOnce you are about a level 15 merchant\nI will tell you the secret!\nThen, come again!!!	[內寇]\n我的聲音可不只是大而已！\n！\n等你成為 15 級左右的商人，\n我就告訴你這個祕密！\n到時候再來吧！！！
+say	[Necko]\nUahahahahahahahahahahahaha!\nKyukwakakakakakakakakakaka!	[內寇]\n嗚啊哈哈哈哈哈哈哈哈哈哈哈！\n吼哇卡卡卡卡卡卡卡卡卡卡！
+say	[Necko]\nOh! You!\nYou are qualified to learn how to shout!\nLearn how to shout with my help.\nWould you like to learn Crazy Uproar?	[內寇]\n喔！是你！\n你已經有資格學習吶喊了！\n讓我來教你怎麼吶喊吧。\n要學「大聲吶喊」嗎？
+menu	Yes!!!!	要！！！！
+say	[Necko]\nAhahahahaha!! Good!!!\nThat's the spirit!\nHere we go!	[內寇]\n啊哈哈哈哈哈！！很好！！！\n就是要有這種氣勢！\n開始囉！
+say	[Necko]\nYou have learned Crazy Uproar!!\nShout as much as you wish!\nHahahahahahaha!	[內寇]\n你學會「大聲吶喊」了！！\n想喊多大聲就喊多大聲吧！\n哈哈哈哈哈哈哈！
+say	[Necko]\nEh... ok.\nPooooh...	[內寇]\n呃……好吧。\n噗～～～……
+say	[Necko]\nCrazy Uproar uses your loud voice\nto boost battle spirit\nWith 8 SP, you get an additional\n4 STR for 5 minutes!!!!!\nIf you use it repeatedly\nit is 5 minutes from that point on.	[內寇]\n「大聲吶喊」是用你的大嗓門來提升鬥志的技能。\n消耗 8 SP，5 分鐘內 STR 增加 4 點！！！！！\n重複使用的話，就從那時起再重新計算 5 分鐘。
+say	[Necko]\nStay casual in everyday life,\nand when you need to fight\nit will gather your spirit.\nVery useful, I must say!!!!	[內寇]\n平常輕鬆過日子，\n需要戰鬥時就能凝聚鬥志。\n我得說，這招真的很好用！！！！
+say	[Necko]\nOh, were you charmed \nby my voice?\nIndeed, my voice is loud!\nYou can hear it from so far away.\nAnd also.\n(looks around)	[內寇]\n喔，你是被我的嗓音迷住了嗎？\n沒錯，我的聲音很大！\n大到很遠的地方都聽得到。\n還有啊。\n（四處張望）
+say	[Necko]\nMy voice isn't JUST loud!\nI have learned the skill\nthat lets me shout..\nThe Crazy Uproar skill!	[內寇]\n我的聲音可不「只是」大而已！\n我學會了能夠吶喊的技能……\n那就是「大聲吶喊」！
+say	[Necko]\nCrazy Uproar uses your loud voice\nto boost battle spirit\nWith 8 sp, you get an additional\n4 STR for 5 minutes!!!!!\nIf you use it repeatedly\nit is 5 minutes from that point.	[內寇]\n「大聲吶喊」是用你的大嗓門來提升鬥志的技能。\n消耗 8 SP，5 分鐘內 STR 增加 4 點！！！！！\n重複使用的話，就從那時起再算 5 分鐘。
+say	[Necko]\nStay casual in everyday life,\nbut shout to gather more\nstrength when you fight.\nIt is very useful!!!!\nTo learn this skill, you first need\nto learn the essentials of sound!!!	[內寇]\n平常輕鬆過日子，\n戰鬥時就大吼一聲凝聚力量。\n非常好用喔！！！！\n要學這個技能，你得先學會聲音的基本功！！！
+say	[Necko]\nYou can learn this in Payon\nfrom a singer with just a loud voice\nYou can take lessons from him!	[內寇]\n你可以在斐揚找一位嗓門很大的歌手，\n跟他上課學習！
+say	[Necko]\nBut that person died!\nSo you can't learn it anymore!\nHahahahahahahaha!!!!\n..............................\n...Aww you look disappointed?\nDo you want to learn Crazy Uproar?	[內寇]\n可是那個人已經死了！\n所以你再也學不到了！\n哈哈哈哈哈哈哈！！！！\n……………………\n……哎呀，你看起來好失望？\n你想學「大聲吶喊」嗎？
+say	[Necko]\nHmm... Shall I teach you?\nIf you really want it, that is.\nFirst, I must scorch the vocal cords.\nThere are some things needed to do so.	[內寇]\n嗯……要我教你嗎？\n前提是你真的很想學。\n首先，我得先把你的聲帶燒一燒。\n為此需要準備一些東西。
+say	[Necko]\n7 Pearls, 1 bottle of Banana Juice,\nand 50 mushroom spores!\nThen I'll scorch your vocal chord!	[內寇]\n7 個珍珠、1 瓶香蕉汁，\n還有 50 個香菇芽孢！\n有了這些我就來燒你的聲帶！
+say	[Necko]\nSee you when you are ready!\nI shall prepare my throat for then as well!!\nBboowuuuuuuuuuuuuuuuuh~~~!!	[內寇]\n準備好了再來找我！\n到時候我也會把喉嚨準備好的！！\n噗嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚～～～！！
+say	[Necko]\nNecko's store is closed right now.\ncome again later. Hehe~	[內寇]\n內寇的店現在休息中。\n晚點再來吧。嘿嘿～
+say	[!?]\nMuahahahahahahahahahahahaha!!\nPukakakakakakakakakakakakaka!	[!?]\n嗚哇哈哈哈哈哈哈哈哈哈哈哈！！\n噗卡卡卡卡卡卡卡卡卡卡卡卡！
+say	[Charlron]\nMmm? I was wondering who was making all\nthe raucus carrying around a cart.\nIt was you.\nYes, I remember you.\nwhat do you think? The new cart..good, yeah?	[廈爾倫]\n嗯？我還在想是誰推著手推車這麼吵，\n原來是你。\n對，我記得你。\n覺得如何？新的手推車……不錯吧？
+say	[Charlron]\nEnjoy life.\nLife isn't just simply moving\nforward..Slowly, looking around,\ndragging a heavy cart is\nthe way us merchants live.\nThen see you next time.	[廈爾倫]\n好好享受人生吧。\n人生不是只有一直往前衝……\n慢慢地、四處看看，\n拖著沉重的手推車前進，\n這就是我們商人的生活方式。\n那麼下次見了。
+say	[Charlron]\nBe healthy~	[廈爾倫]\n保重身體～
+say	[Charlron]\nNice to see you fellow merchant\nIf I remember correctly,\nyou're that famous merchant\nthese days.	[廈爾倫]\n很高興見到你，商人同業。\n如果我沒記錯，\n你就是最近很有名的那位商人吧。
+say	But your cart doesn't\nseem to fit your fame.\nHow pitiful.	不過你的手推車\n好像配不上你的名氣。\n真可惜啊。
+menu	That's why I came here.	我就是為了這個來的。
+menu	What about my cart?	我的手推車怎麼了？
+menu	Two pairs is pitiful?	兩對很可惜嗎？
+say	[Charlron]\nHaha! Ok, ok!\nWith the things you brought\nI will change your cart.	[廈爾倫]\n哈哈！好啦好啦！\n就用你帶來的東西\n幫你改裝手推車吧。
+say	[Charlron]\nCongratulations.\nYou can choose a cart\naccording to your taste.\nAnd now you don't even need\nme to help you. All you\nneed is some SP.	[廈爾倫]\n恭喜你。\n現在你可以依自己的喜好選擇手推車了。\n而且以後也不需要我幫忙，\n只要有一些 SP 就行了。
+say	[Charlron]\nConvenient, don't you think?\nOh and one more thing!\nEach time you level, you can\nhave a new different cart\nSo work hard.	[廈爾倫]\n很方便吧？\n喔，還有一件事！\n每次等級提升，\n你就能換上不同的新手推車，\n所以要努力喔。
+say	[Charlron]\nBut anyways, it looks very nice on you!\nHahaha! Have a nice day!	[廈爾倫]\n不管怎樣，跟你很配呢！\n哈哈哈！祝你有美好的一天！
+say	[Charlron]\nMmm... It's true that I\nchange carts but...\nIn order to do so, I need\nsome materials to use.	[廈爾倫]\n嗯……我是會改裝手推車沒錯……\n但要改裝的話，\n需要一些材料。
+say	[Charlron]\n50 Trunks.\n10 Iron.\n20 Animal Skins.\nI need at least these things\nto change your cart.	[廈爾倫]\n50 個瑪哪樹枝。\n10 個鐵。\n20 個動物外皮。\n至少要有這些東西\n才能改裝你的手推車。
+say	[Charlron]\nSo come see me when you\nhave prepared everything.	[廈爾倫]\n等你全部準備好了再來找我吧。
+say	[Charlron]\nOh no, you don't know at all?(changes tone)\nA new way to show off a merchant's ego!\nAn expression of an excellent brain!\nChange Cart is a skill that\nmakes a merchant stand out!	[廈爾倫]\n喔不，你完全不知道嗎？（語氣一變）\n展現商人自尊的新方法！\n優秀頭腦的表現！\n「改裝手推車」就是讓商人脫穎而出的技能！
+say	[Charlron]\nA fun skill that allows you to\nuse a cart according to your\nlevel with only 40 SP!	[廈爾倫]\n只要 40 SP，\n就能依照你的等級使用不同手推車，\n很有趣的技能喔！
+say	[Charlron]\nThat is Change Cart!\nA basic skill for any merchant.\nI'll teach you how to make\none so watch carefully, and\ndo exactly what I do to make\nyour own in the future!	[廈爾倫]\n這就是「改裝手推車」！\n每個商人都該會的基本技能。\n我會教你怎麼做一台，仔細看好，\n以後照著我的做法自己做吧！
+say	[Charlron]\nBut, since it's the first time\nyou need to prepare some materials.\n50 Trunks!\n10 Iron!\n20 Animal skins!\n-bring these please!	[廈爾倫]\n不過，因為是第一次，\n你得準備一些材料。\n50 個瑪哪樹枝！\n10 個鐵！\n20 個動物外皮！\n請把這些帶來！
+say	[Charlron]\nAll we have to do is\nmake one using those materials,\nso come back when you are ready.\nOk?	[廈爾倫]\n我們只要用那些材料做一台就好，\n準備好了就回來吧。\n好嗎？
+say	[Charlron]\n...it's not 'CARD'!	[廈爾倫]\n……不是「卡片」（CARD）啦！
+say	[Charlron]\nWelcome young one.\nIs selling fun? I am the\nmerchant Charlron. I have been\ndoing some research about.\ncarts recently.	[廈爾倫]\n歡迎，年輕人。\n做買賣有趣嗎？我是商人廈爾倫。\n最近在研究手推車。
+say	[Charlron]\nAren't you tired of that cart?\nCome to me if you want to\nchange your cart. I'll do a good job.\nBut, there are some conditions.	[廈爾倫]\n你不覺得那台手推車看膩了嗎？\n想換手推車就來找我，\n我會幫你弄得好好的。\n不過，有一些條件。
+say	[Charlron]\nI'm a pretty famous merchant,\nso I don't really deal with beginners.\nOnce you are level 30\nI may consider establishing\na deal with you.	[廈爾倫]\n我可是相當有名的商人，\n不太跟新手打交道。\n等你到 30 級，\n我或許會考慮跟你做生意。
+say	[Charlron]\nI am a merchant that\ndeals with many things, Charlron.\nIf you ever find anything interesting\ncome back and try to \nnegotiate a deal with me.	[廈爾倫]\n我是經手各種貨物的商人，廈爾倫。\n如果你找到什麼有趣的東西，\n就回來跟我談談生意吧。
+say	[Gershaun]\nAh, long time no see!\nOhh, the red marks on your cart.\nThey must be the marks of 'it'...\nSeems like I have taught you the skill correctly!	[克商斯]\n啊，好久不見！\n喔喔，你手推車上的紅色痕跡……\n那一定是「那招」留下的……\n看來我教你的技能沒有錯！
+say	[Gershaun]\nYou have blood like mine in you!\nMmm! After all!!\nI'm happy! Scratch my back!\nHere! Hurry!	[克商斯]\n你身上流著跟我一樣的血！\n嗯！果然！！\n我好開心！幫我抓抓背！\n來！快點！
+say	[Gershaun]\nOoh. You have a firm body\nfor a merchant. You must be\nvery good a carrying things!?\nMmm you should be able to learn\nCart Revolution!	[克商斯]\n喔喔。以商人來說你的身體挺結實的。\n一定很會搬東西吧！？\n嗯，你應該可以學「手推車攻擊」了！
+menu	Hey~ that's why I came.	嘿～我就是為此而來的。
+say	[Gershaun]\nHoho!\nGot it! I shall teach you\nCart Revolution!	[克商斯]\n呵呵！\n了解！就讓我來教你\n「手推車攻擊」吧！
+say	[Gershaun]\nAh, such a nice day!\nI shall reward those who\neagerly swing their carts!	[克商斯]\n啊，今天天氣真好！\n我要獎勵那些熱情揮舞手推車的人！
+say	Now you can use Cart Revolution\nI expect you to make merchants\nfamous by using this amazing\ndestruction power. Muahahahahaha!!!	現在你可以使用「手推車攻擊」了。\n希望你用這驚人的破壞力\n讓商人名揚天下。嗚哇哈哈哈哈哈哈！！！
+say	[Gershaun]\nHave a great day!!	[克商斯]\n祝你有美好的一天！！
+say	[Gershaun]\nOoh!\nIt's banana juice!\nThank you very much!\n...............Kaah!	[克商斯]\n喔喔！\n是香蕉汁！\n太感謝了！\n……………咖啊！
+say	Very refreshing! Thank you! Goodbye!	好清爽！謝謝你！再見！
+say	[Gershaun]\nHmm?\nYou didn't leave yet?\nAh! You are still attached\nto Cart Revolution!\nOk then. Considering you brought\nthe Banana Juice, I'll teach you.	[克商斯]\n嗯？\n你還沒走啊？\n啊！你還是放不下「手推車攻擊」！\n好吧，看在你帶香蕉汁來的份上，我就教你。
+say	[Gershaun]\nIt's not hard to teach you\nCart Revolution, but I need you to prepare\nthe materials to modify your cart.\nThe items I need are..	[克商斯]\n教你「手推車攻擊」並不難，\n但你得準備改造手推車用的材料。\n我需要的東西是……
+say	[Gershaun]\nFirst I need 20 Irons to make the cart\ndurable. Then 30 Sticky Mucus to absorb\nthe shock.\nAnd about 20 Fly Wings and 5 Tentacles?\nAnd 2 bottles of Grape Juice for me!	[克商斯]\n首先要 20 個鐵讓手推車更堅固。\n再來 30 個粘稠液體用來吸收衝擊。\n還有大概 20 個蒼蠅翅膀跟 5 個觸鬚吧？\n另外再給我 2 瓶葡萄汁！
+say	[Gershaun]\nJust bring those.\nI'm not saying ONLY 30 or 20.\nIt depends on my condition!\nHahahaha!\nI'll be waiting. Then byebye~	[克商斯]\n把那些帶來就好。\n我可沒說「只要」30 個或 20 個喔。\n要看我的心情！\n哈哈哈哈！\n我會等你的。那就掰掰～
+say	[Gershaun]\nMmm!\nNothing can be done without a refreshing drink!\nHow about starting a conversation\nwith at least a bottle of Banana Juice?	[克商斯]\n嗯！\n沒有清涼的飲料什麼都做不成！\n要不要先拿一瓶香蕉汁\n來開啟話題啊？
+say	[Gershaun]\nMmm that's good!\nGreat! I shall teach you\n...Cart Revolution!	[克商斯]\n嗯，真好喝！\n太好了！就讓我來教你\n……「手推車攻擊」！
+say	Now you can use Cart Revolution\nI expect you to make merchants\nfamous by using its amazing\ndestruction power. Muahahahahaha!!!	現在你可以使用「手推車攻擊」了。\n希望你用它驚人的破壞力\n讓商人名揚天下。嗚哇哈哈哈哈哈哈！！！
+say	[Gershaun]\nHave a good day!!	[克商斯]\n祝你有美好的一天！！
+say	[Gershaun]\nOoh!\nIt's banana juice!\nThanks a lot!\n...............Kaaah!	[克商斯]\n喔喔！\n是香蕉汁！\n太感謝了！\n……………咖啊啊！
+say	Very good! Thank you! Good-bye!	真好喝！謝謝你！再見！
+say	[Gershaun]\nMmm?\nYou didn't leave yet?\nAh! You're still attached\nto Cart Revolution!\nOk then. Considering you brought\nthe banana juice, I'll teach you.	[克商斯]\n嗯？\n你還沒走啊？\n啊！你還是放不下「手推車攻擊」！\n好吧，看在你帶香蕉汁來的份上，我就教你。
+say	[Gershaun]\nBring these to me.\nBut that doesn't mean I want only 30 and 20.\nIt all depends on my condition!\nJust bring me these for now.\nHahahaha!\nI'm looking forward to it. Good bye then~	[克商斯]\n把這些帶來給我。\n但這可不代表我只要 30 個跟 20 個。\n全看我的心情！\n總之先把這些帶來吧。\n哈哈哈哈！\n我很期待喔。那就再見啦～
+say	[Gershaun]\nMmm!\nNothing's free nowadays!\nHow about trying to start a conversation\nby offering a bottle of Banana Juice or something?	[克商斯]\n嗯！\n這年頭沒有免費的東西！\n要不要先拿一瓶香蕉汁之類的\n來開啟話題啊？
+say	[Gershaun]\nOoh!\nIt's Banana Juice!\nThanks a lot!\n...............Kaaah!	[克商斯]\n喔喔！\n是香蕉汁！\n太感謝了！\n……………咖啊啊！
+say	[Gershaun]\n... you don't seem to know\nabout Cart Revolution.\nOk, I'll tell you a story\nI've never told anyone before.\nListen carefully.	[克商斯]\n……你好像不知道「手推車攻擊」。\n好吧，我來講一個\n從沒跟別人說過的故事。\n仔細聽好。
+say	[Gershaun]\nI did research about a different\nway to use the cart.\nI tried cooking ramen\nand even tried jump-roping.\nBut none of them were able\nto satisfy me.	[克商斯]\n我研究過手推車的其他用法。\n試過用它煮拉麵，\n甚至試過拿來跳繩。\n但沒有一樣能讓我滿意。
+say	[Gershaun]\nIn despair, I wandered\nthrough the fields with my cart.\nAfter wandering dazed day after day..\nI met a very strong monster.\nLife was in danger!\nWhy me - a weaponless, armor-less merchant!	[克商斯]\n絕望之下，我推著手推車在原野上遊蕩。\n日復一日恍恍惚惚地走著……\n然後遇上了一隻非常強的魔物。\n性命危在旦夕！\n為什麼是我？一個沒武器、沒盔甲的商人！
+say	[Gershaun]\nI was scared to death.. thinking\nand hoping that this wasn't the\nlast of me. With little hope left\nI tried the last thing possible.\nI used my cart to hit the monster!	[克商斯]\n我怕得要死……心想、也祈禱著\n這不會是我的最後一刻。\n抱著僅存的一絲希望，\n我做了最後能做的事。\n我用手推車砸向那隻魔物！
+say	[Gershaun]\nThe monster died in one hit.\nIt was then that I realized something.\nCarts can become weapons, too!\nI finally realized that we can\nattack with carts!	[克商斯]\n那隻魔物一擊就死了。\n就在那時，我領悟到一件事。\n手推車也能成為武器！\n我終於明白，我們可以用手推車攻擊！
+say	[Gershaun]\nCart Revolution!\nThat's the new attack skill I developed.\nUsing 12 SP you lift your cart\nto hit your opponent..\nright in the head!	[克商斯]\n「手推車攻擊」！\n這就是我開發的新攻擊技能。\n消耗 12 SP，舉起手推車\n往對手的腦袋……\n狠狠砸下去！
+say	[Gershaun]\nThe heavier your cart is, the\nstronger you can attack! With one hit,\nyour opponent will be hurt and\nforced to back off!\nThis is Cart Revolution!	[克商斯]\n手推車越重，攻擊力就越強！\n只要一擊，對手就會受傷，\n並且被擊退！\n這就是「手推車攻擊」！
+say	[Gershaun]\nMmm, a young merchant.\nYou must use carts, too.\nSince you need to do business.\nBut is that all?	[克商斯]\n嗯，年輕的商人啊。\n你一定也在用手推車吧。\n畢竟要做生意嘛。\n但就只有這樣嗎？
+menu	I know, I know.	我知道、我知道啦。
+say	[Gershaun]\n...no, what I'm saying is.	[克商斯]\n……不，我的意思是。
+say	[Gershaun]\nI was scared to death.. thinking\nand hoping that this wasn't the\nlast of me. With little hope left\nI tried the last thing possible.\nI used my cart to hit the monster!\nAnd then! And then!	[克商斯]\n我怕得要死……心想、也祈禱著\n這不會是我的最後一刻。\n抱著僅存的一絲希望，\n我做了最後能做的事。\n我用手推車砸向那隻魔物！\n然後！然後！
+say	[Gershaun]\nThe heavier your cart is, the\nstronger you can attack! With one hit,\nyour opponent will be hurt and\nforced to back off!	[克商斯]\n手推車越重，攻擊力就越強！\n只要一擊，對手就會受傷，\n並且被擊退！
+say	[Gershaun]\nWould you like to learn this skill?	[克商斯]\n你想學這個技能嗎？
+menu	Yes!!	想！！
+menu	I want to learn sushi skills...	我想學做壽司的技術……
+say	[Gershaun]\nOk!\nI'll give you special training!\nFirst you need health!\nGet yourself to merchant\nlevel 35!\nWe'll talk after that!	[克商斯]\n好！\n我來給你特訓！\n首先你需要健康的身體！\n先把商人職業等級練到 35！\n之後我們再談！
+say	[Sushi King Gershaun]	[壽司王 克商斯]
+say	Stupid girl!	笨丫頭！
+say	Stupid boy!	笨小子！
+say	It's way to early for you to\neven put your hands on sushi!	你想碰壽司還早得很！
+say	[Gershaun]\nIf it doesn't work, make it work.\nIf it doesn't work, make it work.\nIf it doesn't work, make it work.	[克商斯]\n做不到，就給我做到。\n做不到，就給我做到。\n做不到，就給我做到。
+say	[Monk]\nTo take the time to\ncomtemplate on your most\nimportant goal, your highest\npriority, is never a waste.\nNever confuse your means\nto the end you wish to achieve.	[僧侶]\n花時間思索自己最重要的目標、\n最優先的事，從來不是浪費。\n千萬別把手段和你想達成的目的混為一談。
+say	[Monk]\nYou've forgotten the\nbasics behind performing\nSpiritual Bestowment?\nHow can this be...?	[僧侶]\n你忘了施展「振氣注入」的基本功？\n怎麼會這樣……？
+say	[Monk]\nAh, now I understand.\nYou've transcended the\nlimitations that used to\nhold you back, and have\nbecome a Champion. I'm\nsorry for underestimating you.	[僧侶]\n啊，我明白了。\n你已經超越了過去束縛你的極限，\n成為武術宗師了。\n抱歉，是我小看你了。
+say	[Monk]\nVery well. It will be an honor\nfor me to help you relearn the\nSpiritual Bestowment skill. As\na side effect, you will probably relearn Excruciating Palm as well.	[僧侶]\n好吧。能幫你重新學會「振氣注入」是我的榮幸。\n連帶地，你大概也會重新學會「發勁」。
+say	[Monk]\nNow be still and relax\nas I perform my special\naccupressure treatment that\nwill commit these skills to\nyour nervous system and \nmotor memory...	[僧侶]\n現在請保持不動、放輕鬆，\n我要施行特殊的指壓療法，\n把這些技能刻進你的神經系統\n與肌肉記憶裡……
+say	^3355FF*Tap-tap-tap-tap-tap-tap-tap-tap- tap-tap-tap-tap-tap-tap-tap-tap-\ntap-tap-tap-tap-tap-tap-tap-tap- tap-tap-tap-tap-tap-tap-tap-tap-\ntap-tap-tap-tap-tap-tap-tap-tap- tap-tap-tap-tap-tap-tap-tap-tap-\ntap-tap-tap-tap-tap-tap* *POKE*^000000	^3355FF＊咚咚咚咚咚咚咚咚 咚咚咚咚咚咚咚咚\n咚咚咚咚咚咚咚咚 咚咚咚咚咚咚咚咚\n咚咚咚咚咚咚咚咚 咚咚咚咚咚咚咚咚\n咚咚咚咚咚咚＊ ＊戳＊^000000
+say	[Monk]\nIt is done. Please\ncontinue to use these\nspecial skills to promote\npeace and harmony in this\nworld. Farewell, my friend.	[僧侶]\n完成了。\n請繼續用這些特殊技能，\n為這個世界促進和平與和諧。\n再會了，我的朋友。
+say	[Monk]\nAh, I have a favor to ask.\nPlease do not tell others that\nI have taught you Spiritual\nBestowment. I don't wish to\nspend my time teaching too\nmany people this skill...	[僧侶]\n啊，我有件事想拜託你。\n請別告訴別人是我教你「振氣注入」的。\n我不想把時間花在教太多人這個技能上……
+say	[Monk]\nAh. Well done. I see\nthat you managed to learn\nthe most important thing,\nselflessness, on your own.\nNow I trust that you won't\nabuse what I have to teach you.	[僧侶]\n啊，做得好。\n看來你靠自己學會了最重要的事——無私。\n現在我相信你不會濫用我所傳授的東西。
+say	[Monk]\nMy test may seem too strict,\nbut it is impossible to learn\nSpiritual Bestowment without the right discipline. As with all\nthings, readiness and preparation precede all forms of realization.	[僧侶]\n我的試煉或許太嚴格，\n但沒有適當的修行，是不可能學會「振氣注入」的。\n萬事皆然，準備與歷練總是先於一切領悟。
+say	[Monk]\nNow just relax for a moment.\nI will use accupressure to\ntrain your nervous system to\nphysically memorize the energy\nflow and movements required\nfor Spiritual Bestowment.	[僧侶]\n現在先放鬆一下。\n我會用指壓訓練你的神經系統，\n讓身體記住施展「振氣注入」\n所需的氣息流動與動作。
+say	^3355FF*Tap... tap*\n*Tap... Tap*\n*Tap tap tap*^000000	^3355FF＊咚……咚＊\n＊咚……咚＊\n＊咚咚咚＊^000000
+say	^3355FF*Tap tap tap*\n*Tap tap tap*\n*Tap... Tap tap*^000000	^3355FF＊咚咚咚＊\n＊咚咚咚＊\n＊咚……咚咚＊^000000
+say	[Monk]\nIt is done. You are now\ncapable of using Spiritual\nBestowment. Ah, yes. I've never\nreally named this skill, but that is what it is usually called by\nother Monks who have seen it.	[僧侶]\n完成了。你現在可以使用「振氣注入」了。\n啊，對了。我其實從沒替這個技能取名，\n不過看過它的其他武道家通常都這樣稱呼它。
+say	[Monk]\nRemember that this skill has a\nlong Cast Time and Skill Delay,\nso use it very carefully. This\nskill will let you give a Spirit Sphere to one of your Party\nMembers by consuming 40 SP.	[僧侶]\n記住，這個技能的詠唱時間和技能延遲都很長，\n使用時要非常小心。\n它可以消耗 40 SP，\n把一顆氣彈分給一位隊伍成員。
+say	[Monk]\nYou will better understand\nthe use of this skill if you\npractice. Keep in mind that\nfighting may be necessary at\ntimes, but it is a means to an\nend, and not an end in itself.	[僧侶]\n多加練習，你會更了解這個技能的用法。\n要記住，有時戰鬥是必要的，\n但它只是手段，而非目的本身。
+say	[Monk]\nOur skills should not be\nused to shed blood. If you\ncan transcend conflict, you\nwill know that fighting has\nno worth, no value. Peace\nbe with you, my friend.	[僧侶]\n我們的技能不該用來讓人流血。\n若你能超越紛爭，\n就會明白戰鬥毫無意義、毫無價值。\n願你平安，我的朋友。
+say	[Monk]\nHave you learned the\nmeaning of selflessness?\nWhen you abandon greed\nand the desires of the world,\nyou will be ready for my teaching.	[僧侶]\n你明白無私的意義了嗎？\n當你捨棄貪念與世間的慾望，\n就準備好接受我的教導了。
+say	[Monk]\nFighting is meaningless.\nTranscend conflict and\ndifference through the\nrealization that all are\none. Discipline your mind\nand the truth will be revealed.	[僧侶]\n戰鬥是沒有意義的。\n領悟萬物為一，便能超越紛爭與差異。\n鍛鍊你的心，真理自會顯現。
+say	[Monk]\nHm? To what purpose have\nyou come to visit me? Ah, so\nyou wish to learn the skill that I have developed. My colleague\nwas right: more and more people have been wanting to learn this.	[僧侶]\n嗯？你來找我有何目的？\n啊，原來你想學我所開發的技能。\n我的同伴說得沒錯：\n想學這個技能的人越來越多了。
+say	[Monk]\nDo not misunderstand me.\nIt is true that power and\njustice, wisdom and action\nmust be balanced. However,\nI have been visited by too many power hungry, bloodthirsty people.	[僧侶]\n別誤會我的意思。\n力量與正義、智慧與行動，\n確實必須保持平衡。\n然而，來找我的人當中，\n有太多渴求力量、嗜血成性之輩。
+say	[Monk]\nIn all fairness, I shall\ngive you a chance. Prove\nto me that you would use\nthe skills I teach you for\npeace and justice. Prove that\nyou are free from selfishness.	[僧侶]\n公平起見，我會給你一個機會。\n向我證明，你會將我傳授的技能\n用於和平與正義。\n證明你沒有私心。
+say	[Monk]\nHow did you convince\nthat monk to teach you\nSpiritual Bestowment? It'd\nbe nice to popularize both\nof our specialty skills, but the world may not be ready yet.	[僧侶]\n你是怎麼說服那位僧侶教你「振氣注入」的？\n能把我們兩人的獨門技能都推廣出去是很好，\n但這世界或許還沒準備好。
+say	[Monk]\nTo begin, Excruciating Palm\nis performed by taking your\ninner strength and making it\ninto outer strength. Then, you\nfocus all of that into your palm. You'll explode if you do it wrong.	[僧侶]\n首先，「發勁」是將你的內在力量轉化為外在力量，\n然後全部集中到手掌上施展。\n要是做錯了，你可是會爆炸的。
+say	[Monk]\nThis skill truly causes\nexcruciating pain, consuming\n20 SP and even 10 HP. It will\nknock back monsters with the\nchance of stunning them, but only the targeted monster is damaged.	[僧侶]\n這個技能真的會帶來劇痛，\n要消耗 20 SP，甚至還有 10 HP。\n它能擊退魔物並有機率使其暈眩，\n但只有被鎖定的魔物會受到傷害。
+say	[Monk]\nIf you use this skill on\nother players, it will cause\na certain amount of damage,\nbut it won't knock back other\nplayers near the original target. Does that make sense?	[僧侶]\n如果對其他玩家使用這個技能，\n會造成一定的傷害，\n但不會擊退原目標附近的其他玩家。\n這樣懂嗎？
+say	[Monk]\nAnyway, keep practicing\nthese principles and you'll\nmaster Excruciating Palm.\nYou should definitely be able\nto do it since you've learned\nSpiritual Endowment.	[僧侶]\n總之，持續練習這些要領，\n你就能精通「發勁」。\n既然你已經學會了「振氣注入」，\n一定做得到的。
+say	[Monk]\nWell, we've completed\nthe lesson. I hope you\nuse your new skills to\nfight for justice and\ncombat evil. Goodbye\nfor now, my friend.	[僧侶]\n好了，課程結束了。\n希望你用新學會的技能\n為正義而戰、對抗邪惡。\n暫時再見了，我的朋友。
+say	[Monk]\nWhat's that...?\nYou've learned the\nSpiritual Bestowment\nskill? I assume that you\nwish to learn Excruciating\nPalm next. Am I correct?	[僧侶]\n那是什麼……？\n你學會「振氣注入」了？\n我猜你接下來想學「發勁」。\n我說得對嗎？
+say	[Monk]\nHm. Well, you are strong\nenough to handily defeat a\ngood number of Mandragoras.\nAll right. You seem to be ready. Come back in a little while so\nthat I can finish preparations.	[僧侶]\n嗯。你的實力足以輕鬆打倒\n不少曼陀羅魔花。\n好吧，看來你已經準備好了。\n過一會兒再來，讓我把準備工作做完。
+say	[Monk]\nAs I mentioned to you\nbefore, you must subjugate\nMandragoras to prove that\nyou are qualified, in terms\nof strength and compassion,\nto learn Excruciating Palm.	[僧侶]\n我之前跟你說過，\n你必須討伐曼陀羅魔花，\n證明你在力量與慈悲上\n都有資格學習「發勁」。
+say	[Monk]\nFight to protect those\ninnocents terrorized by\nthe aggressive Mandragoras.\nIf you bring me ^FF000020 Stems^000000 and\n^FF00003 Shoots^000000, I will be satisfied with this proof of your ability.	[僧侶]\n為了保護被兇惡的曼陀羅魔花\n威脅的無辜百姓而戰吧。\n如果你帶來 ^FF000020 個植物梗^000000 和\n^FF00003 個芽苗^000000，我就認同這是你實力的證明。
+say	[Monk]\nDo you understand now?	[僧侶]\n現在明白了嗎？
+say	[Monk]\nHave you come to learn\nExcruciating Palm? If only\nthat were possible. There\nare two obstacles we face\nin fulfilling your request.	[僧侶]\n你是來學「發勁」的嗎？\n要是能教就好了。\n要實現你的請求，\n我們面前有兩個障礙。
+say	[Monk]\nFirstly, you must learn\nthe Spiritual Bestowment\nskill beforehand. It will be\ndifficult to get that monk\nto teach it to you, if not\noutright impossible.	[僧侶]\n第一，你必須先學會「振氣注入」。\n要讓那位僧侶教你可不容易，\n甚至根本不可能。
+say	[Monk]\nSecondly, you will need\nto pass my little test of\nstrength, so that I can be\nuse that your body can endure\nthe awesome power involved\nin using Excruciating Palm.	[僧侶]\n第二，你必須通過我的小小力量測驗，\n好讓我確定你的身體\n承受得住施展「發勁」時的強大力量。
+say	[Monk]\nMm. I know that Mandragoras\nhave been menacing travelers,\nso if you can prove to me that\nyou've been hunting them, you\nwill prove worthy of learning\nExcruciating Palm.	[僧侶]\n嗯。我知道曼陀羅魔花一直在威脅旅人，\n所以只要你能證明自己在獵殺牠們，\n就證明你有資格學「發勁」。
+say	[Monk]\nIf you can somehow convince\nthat monk to teach you how to\nperform Spiritual Bestowment,\nI shall then ask you to bring\n^FF000020 Stems^000000 and ^FF00003 Shoots^000000 from\nhunting Mandragoras.	[僧侶]\n如果你能設法說服那位僧侶\n教你施展「振氣注入」，\n我就會請你獵殺曼陀羅魔花，\n帶來 ^FF000020 個植物梗^000000 和 ^FF00003 個芽苗^000000。
+say	[Monk]\nOf course, completing\nmy test is meaningless\nif you do not first learn the\nSpiritual Bestowment skill.\nI wish you luck with that...	[僧侶]\n當然，如果你沒有先學會「振氣注入」，\n完成我的試煉也沒有意義。\n祝你在那邊好運……
+say	[Monk]\nThere is a pacifist monk\nliving in seclusion that\ncan teach the Spiritual\nBestowment skill. However,\nhe is stubborn, and has refused many who wish to learn from him.	[僧侶]\n有一位隱居的和平主義僧侶\n能教你「振氣注入」。\n不過他很固執，\n已經拒絕了許多想跟他學的人。
+say	[Monk]\nIt would be good if\nyou can convince him\nto teach it to you, as it is\nimpossible to learn how\nto perform this skill alone.\nIt's really quite a pity...	[僧侶]\n要是你能說服他教你就好了，\n因為這個技能是不可能自己學會的。\n真的很可惜……
+say	[Monk]\nPower without justice will\nnot last. Justice without\npower cannot be upheld.\nPower does not equate to\njustice, but true justice can\nbe the means to power.	[僧侶]\n沒有正義的力量不會長久。\n沒有力量的正義無法維護。\n力量不等於正義，\n但真正的正義可以成為獲得力量的途徑。
+say	[Monk]\nAlways remember this truth.\nJustice and power, compassion\nand strength, wisdom and action. These are all complements that\ngo hand in hand and must always\nbe harmoniousy balanced.	[僧侶]\n要永遠記住這個道理。\n正義與力量、慈悲與實力、智慧與行動，\n全都是相輔相成、密不可分的，\n必須時時保持和諧的平衡。
+say	[Monk]\nSo it is with some skills.\nI have developed a skill\nthat is the pure manifestation\nof power, Excruciating Palm!\nHowever, it is useless without\nits complement to balance it.	[僧侶]\n技能也是如此。\n我開發了一個純粹展現力量的技能——「發勁」！\n然而，若沒有與之互補、取得平衡的技能，它就毫無用處。
+say	[Monk]\nThe complement to my skill\nis a skill known as Spiritual\nBestowment, which can only\nbe taught by one Monk. However,\nhe refuses to teach it to others, believing they are unworthy.	[僧侶]\n與我的技能互補的，是名為「振氣注入」的技能，\n只有一位武道家能夠傳授。\n然而他認為別人都不配，拒絕教給任何人。
+say	[Monk]\nAlthough I've let him know\nthat he should popularize his\nteaching of that skill, I must respect his decision. Still, you\nmay try talking to him if you wish to try to learn some new skills.	[僧侶]\n雖然我曾告訴他應該推廣那項技能，\n但我必須尊重他的決定。\n不過，如果你想學些新技能，\n可以試著去找他談談。
+say	[Monk]\nTo find him, simply seek\nout the monk who always\npreaches the empty meaning\nof fighting. That will be him.	[僧侶]\n要找他，只要去找那位\n總在宣揚戰鬥毫無意義的僧侶就對了。
+say	[Sister Linus]\nHm? We've met before,\nhaven't we? Then again,\nall Priests begin to look\nthe same after a while. Ah,\nwere you one of the ones\nto whom I taught Redemptio?	[萊依娜斯 修女]\n嗯？我們見過面吧？\n不過話說回來，祭司們看久了都長得差不多。\n啊，你是我教過「捨身取義」的人之一嗎？
+say	[Sister Linus]\nAh, you've forgotten, have\nyou? Well, it's no problem for\nme to teach you again. This skill enables you to revive your fallen\nParty Members by sacrificing\nyour own life for them.	[萊依娜斯 修女]\n啊，你忘記了嗎？\n沒關係，我可以再教你一次。\n這個技能能犧牲你自己的生命，\n讓倒下的隊伍成員復活。
+say	[Sister Linus]\n^3131FFOh holy and venerable one,\nwe pray to you. Please show\nus your mercy and guide us\nwith your light. Give us the\nstrength to walk the path of\nlove and sacrifice. Redemptio!^000000	[萊依娜斯 修女]\n^3131FF神聖崇高的主啊，我們向您祈禱。\n請向我們展現您的慈悲，以您的光引導我們。\n賜給我們走上愛與犧牲之路的力量。捨身取義！^000000
+say	[Sister Linus]\nThere...\nYou should be able\nto perform Redemptio\nnow. I hope you use it\nwell on your adventures~	[萊依娜斯 修女]\n好了……\n你現在應該能施展「捨身取義」了。\n希望你在冒險中善用它～
+say	[Sister Linus]\nI'll always be praying\nfor your safety. Be careful,\nand I hope that you can bring\nlove and compassion to all\nwhom you meet in your travels.	[萊依娜斯 修女]\n我會一直為你的平安祈禱。\n請多小心，也希望你能把愛與慈悲\n帶給旅途中遇見的每一個人。
+say	[Sister Linus]\nPlease have mercy and\nspread your light through\nthe world. Guide her with\nyour benevolent wisdom...\nBless her, and may she\nbe protected by your grace.	[萊依娜斯 修女]\n請垂憐，將您的光灑遍世界。\n以您仁慈的智慧引導她……\n祝福她，願她受您的恩典庇護。
+menu	Whom are you praying for, sister?	修女，您在為誰祈禱呢？
+say	[Sister Linus]\nOh! You startled me!\nWhom am I praying for?\nWell, I once knew a young,\nplayful and merry nun who was\nalso a bit brazen. But I have\nmany joyful memories of her.	[萊依娜斯 修女]\n喔！嚇了我一跳！\n我在為誰祈禱？\n這個嘛，我曾認識一位年輕、\n愛玩又開朗的修女，雖然有點冒失，\n但她留給我許多快樂的回憶。
+say	[Sister Linus]\nOne day, a group of adventurers\ncame to Prontera Church in hopes of hiring a Priest to accompany\nthem to ^3131DDGlast Heim^000000. It must have been fate that she was the only\nPriest that was available.	[萊依娜斯 修女]\n有一天，一群冒險者來到普隆德拉大聖堂，\n想僱一位祭司陪他們前往 ^3131DD克雷斯特漢姆古城^000000。\n當時剛好只有她一位祭司有空，\n這一定是命運吧。
+say	[Sister Linus]\nI remember that she was\nso determined to join those\nadventurers, and we had no\nchoice but to let her go.\nStill, many of us believed\nthat it was too dangerous...	[萊依娜斯 修女]\n我還記得她非常堅決要加入那些冒險者，\n我們也只好讓她去。\n不過，我們很多人都覺得那太危險了……
+say	[Sister Linus]\nI hear that, at first, their\nragtag team was able to\nsuccessfully exterminate\na great number of monsters.\nBut supporting them as a Priest\nmust have been tough for her...	[萊依娜斯 修女]\n聽說一開始，他們那支雜牌隊伍\n成功消滅了大量魔物。\n但要以祭司身分支援他們，\n對她來說一定很辛苦……
+say	[Sister Linus]\nThen, tragedy struck.\nSurrounded by Wanderers,\nthe adventurers quickly fell\nin defeat, one by one. Soon,\nthe young nun was the only one of the group still standing.	[萊依娜斯 修女]\n接著，悲劇發生了。\n被徬徨者包圍的冒險者們一個接一個倒下。\n很快地，整支隊伍只剩下那位年輕修女還站著。
+say	[Sister Linus]\nAlone against impossible\nodds, that poor girl had no\nchoice but to try a desperate\ngamble. She began to chant\nthe ancient holy spell...	[萊依娜斯 修女]\n孤身面對毫無勝算的局面，\n那可憐的女孩只能放手一搏。\n她開始詠唱古老的神聖咒文……
+menu	Ancient spell...?	古老的咒文……？
+say	[Sister Linus]\nYes! ^FF0000Redemptio^000000!\nA skill that only the\nmost talented Priests\ncan perform! And here she\nwas, a young nun with very\nlittle experience, trying it!	[萊依娜斯 修女]\n沒錯！^FF0000捨身取義^000000！\n只有最有天分的祭司才能施展的技能！\n而她，一個沒什麼經驗的年輕修女，竟然要嘗試它！
+say	[Sister Linus]\nRedemptio is the last\nresort skill that can be\nused to nobly save the\nlives of others at the cost\nof ^3131FFsacrificing your own life^000000.	[萊依娜斯 修女]\n「捨身取義」是最後的手段，\n以^3131FF犧牲自己的生命^000000為代價，\n高尚地拯救他人的性命。
+say	[Sister Linus]\nYes, I remember the days\nshe wasn't very interested\nin studying the Priest and\nAcolyte skills. Surprisingly,\nshe had learned enough to\nattempt to cast Redemptio...	[萊依娜斯 修女]\n是啊，我還記得她以前\n對學習祭司和服事的技能不太有興趣。\n沒想到她竟然學到了\n足以嘗試施展「捨身取義」的程度……
+say	[Sister Linus]\nMiraculously, she succeeded\nin reviving her party members.\nThey quickly used a Yggdrasil\nLeaf to restore her life, and they defeated the Wanderers and\nreturned home safely.	[萊依娜斯 修女]\n奇蹟般地，她成功讓隊友們復活了。\n他們立刻用天地樹葉子讓她起死回生，\n接著打倒了徬徨者，平安回到家。
+say	[Sister Linus]\nBecause of this success, she\nwas promoted to High Priest\ndespite the many mistakes she\nmade in the past. Now she travels the world, helping adventurers\nin any way that she can.	[萊依娜斯 修女]\n因為這次的功績，\n儘管她過去犯過許多錯，還是晉升為神官。\n現在她周遊世界，\n盡她所能地幫助冒險者。
+say	[Sister Linus]\nBut, well, she'll\nalways be that spunky\nand joyful girl to me.	[萊依娜斯 修女]\n不過呢，對我來說，\n她永遠是那個活潑又開朗的女孩。
+say	[{*}]\nWait, you still haven't\nanswered my question.\nAre you praying for this\nnun? And if so, is she\nin some kind of danger?	[{*}]\n等等，您還沒回答我的問題。\n您是在為這位修女祈禱嗎？\n如果是，她現在有什麼危險嗎？
+say	[Sister Linus]\nWell, a few months ago,\nshe went on a mission to\n^3131FFLighthalzen^000000, a city in the\nSchwarzwald Republic. I was\njust worried since I haven't\nheard from her in a while.	[萊依娜斯 修女]\n嗯，幾個月前，\n她出任務去了秀發茲發德共和國的城市\n^3131FF里希塔樂鎮^000000。\n我好一陣子沒有她的消息，所以有點擔心。
+say	[Sister Linus]\nI come here to pray for\nher everyday, and hope that\nshe'll come back safely and\nshare stories of her adventures\nwith me. Ooh, we'll talk all night long! It'll be so much fun!	[萊依娜斯 修女]\n我每天都來這裡為她祈禱，\n希望她能平安回來，\n跟我分享她冒險的故事。\n喔，我們一定會聊個通宵！一定很好玩！
+say	[Sister Linus]\nGoodness, I've been\nrunning my mouth! I'm\nsorry to keep you, did you\nhave somewhere to go? Well,\nI'll be praying for your safety~	[萊依娜斯 修女]\n天啊，我一直講個不停！\n抱歉耽誤你了，你還有別的地方要去嗎？\n那麼，我會為你的平安祈禱～
+say	[{*}]\nBefore I go, would you\nplease tell me the name\nof that High Priest you were\ntalking about? If I see her,\nI'll ask her to contact you.	[{*}]\n我走之前，能請您告訴我\n您說的那位神官叫什麼名字嗎？\n如果我遇到她，會請她跟您聯絡。
+say	[Sister Linus]\nOh, thank you! Her name\nis High Priest Sorin. Um,\n^3131FFMargaretha Sorin^000000. If you\nhappen to find her, please\nlet her know that I am\npraying for her safety.	[萊依娜斯 修女]\n喔，謝謝你！她的名字是繡靈神官。\n嗯，^3131FF瑪格麗塔 繡靈^000000。\n如果你剛好遇到她，\n請告訴她我在為她的平安祈禱。
+say	[Sister Linus]\nOh, hello~\nHow are you\ndoing today?	[萊依娜斯 修女]\n喔，你好～\n今天過得好嗎？
+menu	Please teach me ^3131FFRedemptio^000000.	請教我^3131FF捨身取義^000000。
+say	[Sister Linus]\nOoh, Redemptio would be\na good skill for you to learn~\nIt's difficult to cast, but when you succeed, you can revive all\nof your defeated Party Members.	[萊依娜斯 修女]\n喔，「捨身取義」是很適合你學的技能～\n雖然很難施展，\n但成功的話就能讓所有倒下的隊伍成員復活。
+say	[Sister Linus]\nOf course, the drawback\nis that you must ^3131FFsacrifice\nyour own life^000000 in order to\nuse the skill. Now, to learn\nRedemptio, you must first\nlearn ^3131FFLevel 1 Resurrection^000000.	[萊依娜斯 修女]\n當然，缺點就是你必須\n^3131FF犧牲自己的生命^000000才能使用。\n要學「捨身取義」，\n你得先學會^3131FF1 級復活術^000000。
+say	[Sister Linus]\nAh, you must\nalso bring me\n^3131FF30 Holy Waters and\n20 Blue Gemstones^000000\nso you can attempt\nto learn the skill.	[萊依娜斯 修女]\n啊，你還要帶給我\n^3131FF30 瓶聖水和 20 個藍色魔力礦石^000000，\n才能嘗試學習這個技能。
+say	[Sister Linus]\nUm, but if you fail to\nlearn Redemptio, you'll\nlose 1 Holy Water and\n1 Blue Gemstone and\nyou'll have to try it again...	[萊依娜斯 修女]\n嗯，不過要是你學「捨身取義」失敗，\n會損失 1 瓶聖水和 1 個藍色魔力礦石，\n然後得再試一次……
+say	[Sister Linus]\nPraying gives me a\nsense of peace and\ncomfort. Perhaps that\nis one of the reasons\nwhy I chose this job...	[萊依娜斯 修女]\n祈禱讓我感到平靜和安慰。\n也許這就是我選擇這份工作的原因之一吧……
+say	[Sister Linus]\nOoh, it seems like you've\nbrought everything that you\nneed to learn Redemptio.\nAre you ready to try it? If you\nfail, you'll lose 1 Holy Water\nand 1 Blue Gemstone, okay?	[萊依娜斯 修女]\n喔，看來你已經帶齊學「捨身取義」需要的東西了。\n準備好要試試看了嗎？\n失敗的話，會損失 1 瓶聖水和 1 個藍色魔力礦石喔，好嗎？
+say	[Sister Linus]\nNow, please\nconcentrate and\nrepeat this special\nprayer after me.	[萊依娜斯 修女]\n現在，請集中精神，\n跟著我唸這段特別的禱詞。
+say	[Sister Linus]\nCongratulations!\nYou successfully\nlearned Redemptio!\nPlease remember to only\nuse this skill in the most\ncritical situations.	[萊依娜斯 修女]\n恭喜！\n你成功學會「捨身取義」了！\n請記得，只在最危急的時候使用這個技能。
+say	[Sister Linus]\nOh no! I'm sorry,\nbut you failed to\nlearn Redemptio. Well,\nI'll be waiting right here,\nso we can try again when\nyou're ready, okay?	[萊依娜斯 修女]\n喔不！很抱歉，你學「捨身取義」失敗了。\n嗯，我會一直在這裡等你，\n等你準備好我們再試一次，好嗎？
+say	[Sister Linus]\nIf you want to try to learn\nRedemptio, please bring\n^3131FF20 Blue Gemstones^000000 and\n^3131FF30 Holy Waters^000000. Ah, and\nyou need to learn ^3131FFLevel 1\nResurrection^000000 beforehand.	[萊依娜斯 修女]\n如果你想試著學「捨身取義」，\n請帶 ^3131FF20 個藍色魔力礦石^000000和\n^3131FF30 瓶聖水^000000來。啊，\n你還要先學會^3131FF1 級復活術^000000。
+say	[Killer]\nWh-what have\nyou done to me?!\nC-can't... move!	[刺客]\n你、你對我做了什麼？！\n動、動不了……！
+say	[Haijara Greg]\nOh? I didn't expect\nyou to be able to cast\nClose Confine so soon!\nAmazing, just amazing!\nNow, this is a good chance\nfor you to master the skill...	[哈伊加拉葛雷]\n喔？沒想到你這麼快就能施展「緊密的約束」！\n厲害，真是厲害！\n這可是讓你精通這個技能的好機會……
+say	[Haijara Greg]\nNow pay attention.\nI want you to practice\npredicting your opponent's\nmovement intent on this killer.\nYou should be able to see which way he plans to move by his aura.	[哈伊加拉葛雷]\n仔細聽好。\n我要你拿這個刺客練習預判對手的移動意圖。\n從他的氣場應該就能看出他打算往哪邊移動。
+say	[Haijara Greg]\nIf he plans to move to left,\nhis aura will be white. If he\nmoves to the right, it will be\nyellow. If he intends to go\nbackward, it will be pale red.	[哈伊加拉葛雷]\n他打算往左移動時，氣場會是白色的。\n往右移動時，會是黃色的。\n打算往後退時，會是淡紅色的。
+menu	Block him to the Left	封住左邊
+menu	Block him to the Right	封住右邊
+menu	Block his Retreat	封住退路
+say	^3355FFThe killer remains\nunable to move and looks\nincredibly confused! Right\nnow, you're using the Close\nConfine skill perfectly!^000000	^3355FF刺客依然無法動彈，一臉困惑！\n你現在把「緊密的約束」用得完美無缺！^000000
+say	^3355FFWait--!\nFor some reason,\nyou sense that's not\nthe direction the killer\nis moving at this moment.\nYou naturally correct yourself.^000000	^3355FF等等——！\n不知為何，你感覺刺客此刻\n並不是往那個方向移動。\n你自然地修正了動作。^000000
+say	^3355FFYou successfully\nretrieved the priceless\nskill book written by the\nlegendary Chae Takbae.^000000	^3355FF你成功取回了傳說中的蔡卓倍\n所寫的珍貴技能書。^000000
+say	[Killer]\nGrrrrr...\nS-still...\nC-can't... Move!	[刺客]\n咕嚕嚕嚕……\n還、還是……\n動、動不了……！
+say	[Haijara Greg]\nHm? Ah, amnesia as\nresulting from transcending,\neh? Then I will teach you the\nClose Confine skill once again.	[哈伊加拉葛雷]\n嗯？啊，因為轉生而失憶了是吧？\n那我就再教你一次「緊密的約束」。
+say	[Haijara Greg]\nA Stalker, eh?\nMake sure that you\nuse your abilities to\nmalign foes that deserve\nto be stalked. Best of\nluck to you, adventurer.	[哈伊加拉葛雷]\n神行太保是吧？\n記得把你的能力用在\n值得被追蹤的惡徒身上。\n祝你好運，冒險者。
+say	[Haijara Greg]\nH-how did you find this\nplace? I thought this panic\nroom was supposed to be\nimpenetrable, even by Rogues!	[哈伊加拉葛雷]\n你、你怎麼找到這裡的？\n我還以為這間避難室\n連流氓都闖不進來！
+say	[Haijara Greg]\nThis can't be good!\nIt will only be a matter of\ntime before they find me...	[哈伊加拉葛雷]\n這下不妙了！\n他們找到我只是時間問題……
+say	[Haijara Greg]\nWh-who are you,\nand how did you get\nin here? Identify yourself!	[哈伊加拉葛雷]\n你、你是誰？\n怎麼進來的？報上名來！
+menu	I don't mean you any harm!	我沒有惡意！
+menu	Give us what we want!	把我們要的東西交出來！
+say	[Haijara Greg]\nNo...?\nThen... Then\nwhy have you come?\nIt is no accident that\nyou have found me.	[哈伊加拉葛雷]\n沒有……？\n那……那你為什麼來？\n你找到我絕不是偶然。
+menu	I came to help you.	我是來幫你的。
+menu	Oh, actually, I wasn't looking for you.	喔，其實我不是來找你的。
+say	[Haijara Greg]\nHmm... Well, I suppose	[哈伊加拉葛雷]\n嗯……好吧，我想
+say	I can trust a fellow Stalker	我可以信任同為神行太保的你，
+say	I can trust a fellow Rogue\nwith my predictament. Honor\namong thieves and all that.\nAlright. Have you ever heard\nthe legend of Chae Takbae?	我可以把我的困境告訴同為流氓的你。\n盜亦有道嘛。\n好吧。你聽過蔡卓倍的傳說嗎？
+say	[Haijara Greg]\n100 years ago, Chae Takbae\nwas the very first person to\ntranscend his limits. He was\nalso the very person to choose\na different path, rather than the job order he previously had.	[哈伊加拉葛雷]\n100 年前，蔡卓倍是第一個突破自身極限、完成轉生的人。\n他也是第一個不走原本職業路線、\n改選另一條道路的人。
+say	[Haijara Greg]\nHe was originally a Monk,\nbut after transcending, he\nsomehow became a Stalker.\nRetaining his knowledge of\nthe Monk's Root skill, he adapted it for the purposes of the Rogues.	[哈伊加拉葛雷]\n他原本是武道家，\n但轉生後不知怎地成了神行太保。\n他保留了武道家「真劍百破道」技能的知識，\n並將它改造成適合流氓使用的技能。
+say	[Haijara Greg]\nChae Takbae recorded the\nfundamentals for this new\nRogue skill in a book that\nI was fortunate enough to\nobtain. But as soon as I got\nit, the blackmailing begain...	[哈伊加拉葛雷]\n蔡卓倍把這個流氓新技能的要領\n記錄在一本書裡，而我有幸得到了它。\n但我一拿到書，勒索就開始了……
+say	[Haijara Greg]\nThere are unscrupulous\nparties that will use any\nmeans to take the book away\nfrom me. I can understand, as\nmy sons and I have learned new\nskills from Takbae's writings.	[哈伊加拉葛雷]\n有些無恥之徒會不擇手段要從我這裡奪走那本書。\n我能理解，\n因為我和兒子們都從卓倍的著作中學到了新技能。
+say	[Haijara Greg]\nHowever, I am running\nout of time and those men\nwill inevitably find me.\nWill you help me save\nmyself and my sons?	[哈伊加拉葛雷]\n然而，我的時間不多了，\n那些人遲早會找到我。\n你願意幫我救我自己和我的兒子們嗎？
+menu	Sorry, but I'm busy.	抱歉，我很忙。
+say	[Haijara Greg]\nOh, thank you so much!\nListen, I can't risk being\nfound, so would you take\nthis letter to my youngest\nson, ^FF0000Louis Greg^000000? Hurry,\nthere's not much time left!	[哈伊加拉葛雷]\n喔，太感謝你了！\n聽著，我不能冒險被人發現，\n可以請你把這封信交給我最小的兒子\n^FF0000呂葛雷^000000嗎？快點，時間不多了！
+say	[Haijara Greg]\nI... I see.\nBut please realize\nthat, if not you, who\ncan I trust to help me?	[哈伊加拉葛雷]\n我……我明白了。\n但請你想想，如果不是你，\n我還能信任誰來幫我呢？
+say	[Haijara Greg]\nThen you would know the\nvalue of the skill book he has\nwritten that I now possess.\nHowever, I'm hounded by men\nwho will do anything to get it.\nWould you please help me?	[哈伊加拉葛雷]\n那你應該知道我手上\n那本他寫的技能書有多珍貴。\n然而，有一群為了得到它不擇手段的人在追殺我。\n你願意幫我嗎？
+say	[Haijara Greg]\nHm...?\nThat seems unlikely, but\nI suppose I better give you\nthe benefit of the doubt.\nWell then, I hope that you\ncan find your way out of here.	[哈伊加拉葛雷]\n嗯……？\n聽起來不太可能，\n不過我想還是姑且相信你吧。\n那麼，希望你能找到出去的路。
+say	[Haijara Greg]\nI see. So be it.\nI'll show you the skill\nthat you covet so much...\n^FF0000Close Confine^000000!	[哈伊加拉葛雷]\n原來如此。那就這樣吧。\n我就讓你見識一下你那麼渴望的技能……\n^FF0000緊密的約束^000000！
+say	[Haijara Greg]\nHmpf. Now you are\nhelpless, allowing\nme to do this: ^FF0000Back Stab^000000!	[哈伊加拉葛雷]\n哼。現在你毫無抵抗之力，\n我就可以這樣做：^FF0000背刺^000000！
+say	[Haijara Greg]\nNow get out of here.\nNever show your greedy\nface in front of me again.\nAnd just be happy that\nI haven't killed you!	[哈伊加拉葛雷]\n給我滾出去。\n別再讓我看到你那張貪婪的臉。\n我沒殺你，你就該偷笑了！
+say	[Haijara Greg]\nWe're running out of\ntime... Please bring this\nletter to my youngest son,\n^FF0000Louis^000000, as soon as you can!\nYou can find him in the Rogue\nGuild near ^FF0000Hollgrehenn Junior^000000.	[哈伊加拉葛雷]\n我們的時間不多了……\n請盡快把這封信交給我最小的兒子 ^FF0000呂^000000！\n他在流氓公會裡，\n^FF0000豪格藍Jr.^000000附近。
+say	[Haijara Greg]\nLouis sent you to find\n^FF0000Thor^000000? He's in the Rogue\nGuild near ^FF0000Hermanthorn Jr.^000000,\nisn't he? I'm sorry that you\nhave to visit my sons one by\none... I know it's impractical.	[哈伊加拉葛雷]\n呂要你去找 ^FF0000托盧^000000？\n他在流氓公會裡，^FF0000海勒曼梭 Jr^000000附近，對吧？\n抱歉讓你一個一個去找我的兒子們……\n我知道這樣很不方便。
+say	[Haijara Greg]\nAh, looking for ^FF0000Jay^000000, eh?\nHe's near ^FF0000Antonio Jr.^000000 here\nin the Rogue Guild. Or at\nleast, he's usually there.	[哈伊加拉葛雷]\n啊，你在找 ^FF0000傑^000000是吧？\n他就在流氓公會這裡的 ^FF0000安童尼奧Jr.^000000附近。\n至少他平常都在那裡。
+say	[Haijara Greg]\nOh, you're back!\nAnd you've brought\na letter from Jay.\nGood, good, let me\nread what he has to say...	[哈伊加拉葛雷]\n喔，你回來了！\n還帶了傑寫的信。\n很好很好，讓我看看他說了什麼……
+say	[Haijara Greg]\nAh, great news! He's\ncontacted the Rogue Guild\nto request extra protection\nand to alert their guard. I can\nfinally relax just a little now. No one messes with Rogues.	[哈伊加拉葛雷]\n啊，好消息！\n他已經聯絡流氓公會請求額外保護，\n並通知了他們的守衛。\n我終於可以稍微放鬆一下了。沒人敢惹流氓。
+say	[Haijara Greg]\nThank you very much for\nyour help. I would be in\nhiding forever if it weren't\nfor you. In return, let me\noffer you the chance to learn\nChae Takbae's secret skill.	[哈伊加拉葛雷]\n非常感謝你的幫忙。\n要不是你，我可能一輩子都得躲起來。\n作為回報，就讓你有機會學習蔡卓倍的祕技吧。
+say	[Haijara Greg]\nPlease speak to ^FF0000Thor^000000\nand tell him that I've\npermitted you to learn\nthe skill I have taught\nall of my sons. He'll\ncomply, I'm sure of it.	[哈伊加拉葛雷]\n請去找 ^FF0000托盧^000000，\n告訴他我允許你學習\n我教給所有兒子的那個技能。\n我相信他會照辦的。
+say	[Haijara Greg]\nPlease ask Thor to teach\nyou Chae Takbae's secret\nRogue skill. Understand that\nI can't teach you this skill\nwith the equipment here in\nthis sloven panic room.	[哈伊加拉葛雷]\n請托盧教你蔡卓倍的流氓祕技。\n要知道，在這間簡陋的避難室裡，\n我沒有教你這個技能所需的設備。
+say	[Haijara Greg]\nHm...? Aren't you\nsupposed to be in the\nmiddle of training to learn\nthat skill? Please speak to\nThor and complete your training.	[哈伊加拉葛雷]\n嗯……？\n你不是應該正在接受那個技能的訓練嗎？\n請去找托盧，把訓練完成。
+say	[Haijara Greg]\nYou've completed the\ntraining? Ah, that's quite\nexceptional. However, you\nshould speak to Thor first...	[哈伊加拉葛雷]\n你完成訓練了？\n啊，真是了不起。\n不過，你應該先去找托盧……
+say	[Haijara Greg]\nOh, you've come back!\nI hear that you've completed\nthe training and are ready\nto hear about the applications\nfor the Close Confine skill.	[哈伊加拉葛雷]\n喔，你回來了！\n聽說你已經完成訓練，\n準備好聽「緊密的約束」的應用方法了。
+say	[Haijara Greg]\nWah! What th--?!\nStop! P-please, stop\nthat man! We can't let\nhim steal that book!	[哈伊加拉葛雷]\n哇！怎、怎麼回事——？！\n站住！拜、拜託攔住那個人！\n不能讓他把那本書偷走！
+say	[Haijara Greg]\nThat man just stole the\nClose Confine skill book!\nPlease! Don't let him get\naway! That book is priceless!	[哈伊加拉葛雷]\n那個人剛偷走了「緊密的約束」的技能書！\n拜託！別讓他跑了！\n那本書是無價之寶！
+say	^3355FFYou returned the\nskill book written by\nChae Takbae to Haijara.^000000	^3355FF你把蔡卓倍所寫的技能書\n還給了哈伊加拉。^000000
+say	[Haijara Greg]\nThanks so much for your\nassistance. Now, if you'd\nlike to know some detailed\ninformation about Close\nConfine, I can tell you more\nabout the skill if you like.	[哈伊加拉葛雷]\n非常感謝你的協助。\n如果你想知道「緊密的約束」的詳細資訊，\n我可以再多告訴你一些。
+say	[Haijara Greg]\nAs you must know,\nClose Confine immobilizes\nan enemy that is very close\nto you. However, there are\na few nuances regarding its\nuse on players or monsters.	[哈伊加拉葛雷]\n你應該知道，「緊密的約束」\n能讓緊貼在你身邊的敵人無法移動。\n不過，用在玩家或魔物身上時\n有些細微的差別。
+say	[Haijara Greg]\nNow, Close Confine is\nsimilar to the Monk's skill,\nRoot, but it only inhibits the\nenemy's movement, not\nits attack capabilities.	[哈伊加拉葛雷]\n「緊密的約束」和武道家的「真劍百破道」很像，\n但它只限制敵人的移動，\n不會限制對方的攻擊能力。
+say	[Haijara Greg]\nWith the exception of\nBack Stab, which we can\nonly use once during Close\nConfine's duration, we can\nuse any skill during the\nClose Confine status.	[哈伊加拉葛雷]\n除了在「緊密的約束」持續期間\n只能用一次的「背刺」之外，\n在「緊密的約束」狀態下可以使用任何技能。
+say	[Haijara Greg]\nEnemies affected by\nClose Confine can escape\nby using Fly Wing, Butterfly\nWings, or the Teleport or\nHiding skills. However, only\nHiding is active during WoE.	[哈伊加拉葛雷]\n中了「緊密的約束」的敵人，\n可以用蒼蠅翅膀、蝴蝶翅膀，\n或「瞬間移動」、「隱匿」技能脫身。\n不過攻城戰中只有「隱匿」有效。
+say	[Haijara Greg]\nTherefore, Close Confine\ncan be a very useful skill\nduring Guild War sieges, given\nthat the target doesn't use the\nthe Hiding skill to get away.	[哈伊加拉葛雷]\n所以只要目標不用「隱匿」逃走，\n「緊密的約束」在公會攻城戰中\n會是非常有用的技能。
+say	[Haijara Greg]\nWith the exception of Boss\nmonsters, Close Confine\nwill immobilize monsters for\n10 seconds, giving Rogues\nnew possibilities when\nhunting in a party.	[哈伊加拉葛雷]\n除了 Boss 魔物以外，\n「緊密的約束」能讓魔物 10 秒內無法移動，\n讓流氓在組隊狩獵時有了新的戰術可能。
+say	[Haijara Greg]\nWell, that's all I can tell\nyou about Close Confine.\nI hope that you can learn\nmore about this skill through\npractice, and that you become as great a legend as Chae Takbae.	[哈伊加拉葛雷]\n好了，關於「緊密的約束」我能告訴你的就這些。\n希望你能透過練習對這個技能有更多了解，\n成為像蔡卓倍一樣偉大的傳奇。
+say	[Haijara Greg]\nAll right then...\nI hope that you can\nlearn more about Close\nConfine through diligent\npractice. Good luck, and\nthanks again for your help.	[哈伊加拉葛雷]\n那麼……\n希望你勤加練習，\n對「緊密的約束」有更多了解。\n祝你好運，再次感謝你的幫忙。
+say	[Haijara Greg]\nThank you for helping\nme protect this priceless\nskill book. I hope that the\nnext time we meet, we'll be\ncomrades on the battlefield...	[哈伊加拉葛雷]\n謝謝你幫我保住這本珍貴的技能書。\n希望下次見面時，\n我們能成為戰場上的同伴……
+say	[Haijara Greg]\nPlease...\nFind me a Stalker\nor a Rogue that I can\ntrust and send him to\nhelp me! I don't have \nmuch time left...	[哈伊加拉葛雷]\n拜託……\n幫我找一位值得信任的\n神行太保或流氓來幫我！\n我的時間不多了……
+say	[Louis Greg]\nMy father just...\nHe just vanished!\nHe was teaching me and\nmy brothers a new skill,\nbut lately he began acting\nparanoid for some reason...	[呂葛雷]\n我爸爸他……\n他就這樣不見了！\n他原本在教我和哥哥們新技能，\n但最近不知道為什麼變得疑神疑鬼……
+say	[Louis Greg]\nMaybe he went into hiding?\nI know there's a hidden panic\nroom in the Rogue Guild, but\neven I don't know where to find\nit. I hope everything's okay...	[呂葛雷]\n也許他躲起來了？\n我知道流氓公會裡有一間隱藏的避難室，\n但連我都不知道在哪裡。\n希望一切都沒事……
+say	[Louis Greg]\nFather did warn that\npeople might come after us\nif they're learned about the\nnew skill we were learning.\nMaybe he went into hiding in\nthe Rogue Guild's panic room...	[呂葛雷]\n爸爸確實警告過，\n要是有人知道我們在學的新技能，\n可能會找上我們。\n也許他躲進流氓公會的避難室了……
+say	[Louis Greg]\nWhat's this...?\nA letter from my\nfather? Oh, he must\nbe alright! Quick, let\nme read it right away!	[呂葛雷]\n這是什麼……？\n我爸爸寫的信？\n喔，他一定平安無事！\n快，讓我馬上看看！
+say	[Louis Greg]\nOh no, he may be safe for\nnow, but father is being hunted\nby some dangerous people? My\nbrother Thor will want to know\nabout this. Let me write him\na letter really quickly...	[呂葛雷]\n喔不，他現在也許安全，\n但爸爸正被一群危險的人追殺？\n托盧哥哥一定也想知道這件事。\n我馬上寫封信給他……
+say	[Louis Greg]\nI know that I'm in no\nposition to ask any favors,\nbut I guess my father must\ntrust you. Please, would you\ntake my letter and deliver it\nto my older brother, Thor?	[呂葛雷]\n我知道我沒有立場拜託你，\n但我想我爸爸一定很信任你。\n拜託，能請你把我的信\n交給我哥哥托盧嗎？
+say	[Louis Greg]\nYou can find Thor\nnext to Hermanthorn Jr.\ninside the Rogue Guild.\nI'd really appreciate it if\nyou could help my family.	[呂葛雷]\n托盧就在流氓公會裡的\n海勒曼梭 Jr旁邊。\n如果你能幫幫我們家，我會非常感激。
+say	[Louis Greg]\nMy elder brother, ^FF0000Thor^000000,\nmust know about this right\naway! Please bring him this\nletter for me. He should be\nnear ^FF0000Hermanthorn Jr.^000000 here\ninside the Rogue Guild.	[呂葛雷]\n我哥哥 ^FF0000托盧^000000必須馬上知道這件事！\n請幫我把這封信交給他。\n他應該就在流氓公會裡的\n^FF0000海勒曼梭 Jr^000000附近。
+say	[Louis Greg]\nYou're looking for my\nbrother, Jay? He's usually\nhanging out here in the\nRogue Guild with Antonio Jr.	[呂葛雷]\n你在找我哥哥傑？\n他平常都跟安童尼奧Jr.一起待在流氓公會這裡。
+say	[Louis Greg]\nIf you need to speak\nto my father, he's still\nprobably in the hidden panic\nroom inside the Rogue Guild.\nI still don't know where that\nplace could possibly be...	[呂葛雷]\n如果你要找我爸爸，\n他大概還躲在流氓公會裡的隱藏避難室。\n我到現在還是不知道那個地方在哪……
+say	[Louis Greg]\nYou want to learn the\nsecret Rogue skill? Oh,\nyou should probably talk\nto ^FF0000Thor^000000 about that. I...\nI'm really bad at explaining\nthings to people. Really bad.	[呂葛雷]\n你想學流氓祕技？\n喔，那你最好去問 ^FF0000托盧^000000。\n我……我真的很不會跟人解釋事情。\n真的很不會。
+say	[Louis Greg]\nHm? You're in the middle\nof learning the secret Rogue\nskill, aren't you? Ooh, then\nyou're not supposed to be here\njust yet. Please go back and\ntalk to ^FF0000Thor^000000 again, okay?	[呂葛雷]\n嗯？你正在學流氓祕技對吧？\n喔，那你現在還不該來這裡。\n請回去再找 ^FF0000托盧^000000談談，好嗎？
+say	[Louis Greg]\nOh, oh!\nYou're done with\nthe training? Ah,\nthen you need to\ntalk to Thor again!	[呂葛雷]\n喔，喔！\n你完成訓練了？\n啊，那你得再去找托盧！
+say	[Louis Greg]\nYou wanted to learn\nmore about Close Confine?\nUgh, then you better speak\nto my father. I just learned\nthat skill myself, you know.	[呂葛雷]\n你想多了解「緊密的約束」？\n唉，那你最好去問我爸爸。\n我也才剛學會這個技能而已。
+say	[Louis Greg]\nI just heard from my\nbrothers that Chae Takbae\ndeveloped Close Confine\nas a way to brutally beat his\nenemies, keeping them from\nrunning away. Is that true?	[呂葛雷]\n我剛聽哥哥們說，\n蔡卓倍發明「緊密的約束」是為了\n讓敵人逃不掉，好把他們痛扁一頓。\n是真的嗎？
+say	[Louis Greg]\nWow, you're really\ngreat! I wish I were\nas powerful as you.\nI hate being a kid!	[呂葛雷]\n哇，你真的好厲害！\n真希望我也能像你一樣強。\n我討厭當小孩！
+say	[Louis Greg]\nWhy'd I become a Rogue?\nI guess I just like being\nsneaky. That, and being\nmoral and law abiding is\njust too tough, you know?	[呂葛雷]\n我為什麼當流氓？\n大概是因為我喜歡偷偷摸摸的吧。\n還有，要當個有道德又守法的人實在太難了，你懂嗎？
+say	[Thor Greg]\nWhere did father go?\nI hope those weird men\ndidn't get to him. With\nany luck, he's hidden in\nthe panic room, but still...	[托盧葛雷]\n爸爸去哪了？\n希望那些怪人沒有抓到他。\n運氣好的話，他躲在避難室裡，可是……
+say	[Thor Greg]\nHm... My father might\nbe hiding in the panic\nroom. I've never been able\nto find it, but Markie says\nthat the entrance is cleverly\nhidden to her left. Hmmm...	[托盧葛雷]\n嗯……我爸爸可能躲在避難室裡。\n我一直找不到那裡，\n但瑪姬說入口巧妙地藏在她的左邊。\n嗯……
+say	[Thor Greg]\nAre you looking for\nmy little brother, ^FF0000Louis^000000?\nOh, he's always hanging\naround that ^FF0000Hollgrehenn Jr.^000000\nhere in the Rogue Guild.\nWhat did you need him for?	[托盧葛雷]\n你在找我弟弟 ^FF0000呂^000000嗎？\n喔，他總是在流氓公會這裡的\n^FF0000豪格藍Jr.^000000附近晃。\n你找他有什麼事？
+say	[Thor Greg]\nWhat's this you're\ngiving me? A letter\nfrom Louis? Let's see...	[托盧葛雷]\n你給我的這是什麼？\n呂寫的信？我看看……
+say	[Thor Greg]\nOh God, father's in\nserious trouble! I better\ntell my older brother, Jay,\nright away! Quick, find ^FF0000Jay^000000\nnext to ^FF0000Antonio Jr.^000000 here in\nthe guild! P-please hurry!	[托盧葛雷]\n天啊，爸爸有大麻煩了！\n我得馬上告訴我哥哥傑！\n快，去公會裡的 ^FF0000安童尼奧Jr.^000000旁邊\n找 ^FF0000傑^000000！拜、拜託快點！
+say	[Thor Greg]\nYou can find Jay hanging\nout with Antonio Jr. here\ninside the Rogue Guild. \nPlease bring him the letter\nI've written as soon as possible!	[托盧葛雷]\n傑都跟安童尼奧Jr.一起待在流氓公會裡。\n請盡快把我寫的信交給他！
+say	[Thor Greg]\nHopefully, father hasn't\ngone outside of the Rogue\nGuild's panic room. That\nmay be the only place\nwhere he's safe...	[托盧葛雷]\n希望爸爸沒有離開流氓公會的避難室。\n那裡可能是他唯一安全的地方……
+say	[Thor Greg]\nWhat's that? Father\nwanted me to teach you\nthe secret Rogue skill?\nAlright, I'll train you in the\nsame way father did. Would\nyou like an explanation first?	[托盧葛雷]\n什麼？爸爸要我教你流氓祕技？\n好吧，我就用爸爸的方法訓練你。\n你要先聽說明嗎？
+say	[Thor Greg]\nIf you don't want an\nexplanation, I'll just\nsend you to the training\nground right away so that\nyou can learn ^FF0000Close Confine^000000.	[托盧葛雷]\n如果你不想聽說明，\n我就直接送你去訓練場，\n讓你學習 ^FF0000緊密的約束^000000。
+menu	Listen to Explanation	聽說明
+menu	Go to Training Ground	前往訓練場
+say	[Thor Greg]\nAlright, the very first step\nto learning ^FF0000Close Confine^000000\nis to master blocking your\nenemy's movement. I'll send\nyou to a special training\nground so you can practice.	[托盧葛雷]\n好，學習 ^FF0000緊密的約束^000000的第一步，\n就是精通如何封住敵人的行動。\n我會送你去特別的訓練場練習。
+say	[Thor Greg]\nThere, you'll encounter our\ntraining partner. Approach her\nclosely and make sure that you\npredict and block her movements\nto the left, right or backward. Get ready, I'm sending you now...	[托盧葛雷]\n在那裡你會遇到我們的訓練夥伴。\n靠近她，預判她要往左、往右或往後移動，\n然後封住她的行動。\n準備好，我現在就送你過去……
+say	[Thor Greg]\nAlright, I'm going to break\nthe fourth wall here and assume\nyou were disconnected from the\ngame. Would you like to return\nto the training ground in order\nto learn ^FF0000Close Confine^000000?	[托盧葛雷]\n好吧，我就打破第四面牆，\n假設你剛才跟遊戲斷線了。\n你要回訓練場學習 ^FF0000緊密的約束^000000嗎？
+say	[Thor Greg]\nAlright, alright.\nWhen you feel ready\nto resume training,\njust let me know.	[托盧葛雷]\n好啦好啦。\n等你準備好要繼續訓練，\n再跟我說一聲。
+say	[Thor Greg]\nAh, I hear from Kienna\nthat you've completed your\ntraining. Congratulations!\nNow, please speak to my\nfather so that he can explain the Close Confine skill in detail.	[托盧葛雷]\n啊，我聽琪安娜說你完成訓練了。\n恭喜！\n現在請去找我爸爸，\n讓他詳細解說「緊密的約束」。
+say	[Thor Greg]\nPlease talk to my father\nso that he can explain the\nnuances of the Close Confine\nskill to you. He should still be in the Rogue Guild's panic room.	[托盧葛雷]\n請去找我爸爸，\n讓他跟你解說「緊密的約束」的細節。\n他應該還在流氓公會的避難室裡。
+say	[Thor Greg]\nYou know, Chae Takbae\nwould say, ''I'm Chae\nTakbae. And you are...?''\nto opponents, and right\nbefore they could answer,\nhe'd beat them to a pulp.	[托盧葛雷]\n你知道嗎，蔡卓倍總會對敵人說：\n「我是蔡卓倍。你是……？」\n然後在對方開口回答之前，\n就把他們揍得稀巴爛。
+say	[Thor Greg]\nHe really is\na legendary hero\namongst Rogues...!	[托盧葛雷]\n他真的是流氓之間的傳奇英雄……！
+say	[Thor Greg]\nHm...?\nIt seems that\nyou're much stronger\nthan even me. There's\nprobably not too many\npeople who'd mess with you...	[托盧葛雷]\n嗯……？\n看來你比我還強得多。\n大概沒幾個人敢惹你吧……
+say	[Thor Greg]\nHmm, gank this, gank\nthat. *Sigh* It's my most\nshameful fault: I spend zeny\nalmost as quickly as I can\nsteal it. It's irresponsible...	[托盧葛雷]\n嗯，搶這個、搶那個。\n＊嘆氣＊這是我最丟臉的毛病：\n我花 Zeny 的速度幾乎跟偷的速度一樣快。\n真是不負責任……
+say	[Jay Greg]\nMy father must be hidden\nin the Rogue Guild's panic\nroom. Strangely, my brothers\nand I can never find it and\nfigure out whether he's safe...	[傑葛雷]\n我爸爸一定是躲在流氓公會的避難室裡。\n奇怪的是，我和弟弟們一直找不到那裡，\n也沒辦法確認他是否平安……
+say	[Jay Greg]\nRecently, he's been pursued\nby these strange men who've\nbeen threatening our family.\nWell, he did just teach us\na new skill, so he can use\nthat to protect himself...	[傑葛雷]\n最近，他被一群威脅我們家的怪人追著跑。\n不過，他才剛教我們新技能，\n應該能用那招保護自己……
+say	[Jay Greg]\nI'm guessing my father\nhid himself in the Rogue\nGuild's panic room. We can\nnever find it, but supposedly\nthe entrance is hidden close\nto Markie somewhere.	[傑葛雷]\n我猜我爸爸躲進了流氓公會的避難室。\n我們一直找不到，\n但聽說入口就藏在瑪姬附近的某個地方。
+say	[Jay Greg]\nYou're looking for\nLouis, my little brother?\nHe's here in the Rouge Guild,\nso it shouldn't be too hard to\nfind him. He's probably just\nstanding near Hollgrehen Jr.	[傑葛雷]\n你在找我弟弟呂？\n他就在流氓公會這裡，應該不難找。\n他大概就站在豪格藍Jr.附近。
+say	[Jay Greg]\nThor? He should be\naround the Rogue Guild\nsomewhere. Have you tried\nlooking around Hermathorn Jr.?	[傑葛雷]\n托盧？他應該在流氓公會的某個地方。\n你有去海勒曼梭 Jr附近找過嗎？
+say	[Jay Greg]\nA letter for me...?\nAh, it's from Thor, so\nI guess I better read\nit right away. Hmmm...	[傑葛雷]\n給我的信……？\n啊，是托盧寫的，\n看來我最好馬上看看。嗯……
+say	[Jay Greg]\nI see... I must report\nthis to the Rogue Guild\nright away, and send a reply\nto my father. Hmm. Let me\nwrite him a letter right now.\nPlease give me a moment...	[傑葛雷]\n原來如此……\n我得馬上向流氓公會報告這件事，\n並回信給我爸爸。\n嗯，我現在就寫信給他。\n請稍等一下……
+say	[Jay Greg]\nThere, it's done. Please\ngive this to my father with\nall the haste you can muster.\nI know it's much to ask, but\nI cannot find the way to the\nhidden panic room myself...	[傑葛雷]\n好，寫好了。\n請盡快把這個交給我爸爸。\n我知道這要求很過分，\n但我自己找不到通往隱藏避難室的路……
+say	[Jay Greg]\nPlease give my reply\nto my father as soon as\nyou can. He's still hidden\nin the Rogue Guild's panic\nroom. That is, if our enemies\nstill haven't found him yet.	[傑葛雷]\n請盡快把我的回信交給我爸爸。\n他還躲在流氓公會的避難室裡。\n前提是我們的敵人還沒找到他。
+say	[Jay Greg]\nYou need to train for\nthe Close Confine skill?\nI think Thor is the only\none with access to the\ntraining ground, so\ntalk to him first.	[傑葛雷]\n你要接受「緊密的約束」的訓練？\n我想只有托盧能進訓練場，\n所以先去找他吧。
+say	[Jay Greg]\nAh, you finished the\ntraining for Close Confine,\ndid you? Great, now go and\ntell my brother, Thor.	[傑葛雷]\n啊，你完成「緊密的約束」的訓練了？\n很好，現在去告訴我弟弟托盧吧。
+say	[Jay Greg]\nHm. You should probably\ntalk to my father to learn\nmore of the nuances about\nthe Close Confine skill.\nHave you seen him in the\nRogue Guild's panic room?	[傑葛雷]\n嗯。你最好去找我爸爸，\n多了解「緊密的約束」的細節。\n你在流氓公會的避難室裡見過他嗎？
+say	[Jay Greg]\nChae Takbae sure\nseemed like a stubborn,\nthuggish guy. But he must\nhave been pretty smart to\ninvent some of his own skills.	[傑葛雷]\n蔡卓倍看起來真是個固執又粗暴的傢伙。\n但他能發明自己的技能，\n想必也相當聰明。
+say	[Jay Greg]\nI get the feeling\nthat you're going to\nbe one of the best Rogues\naround, if you already aren't.	[傑葛雷]\n我感覺你會成為頂尖的流氓之一，\n如果你現在還不是的話。
+say	[Jay Greg]\nEver since I learned\nIntimdate, I've gotten\nreal punchy, maybe even\nmasochistic. I mean, if they\nhit you with a skill, you can\nhit them back with it!	[傑葛雷]\n自從學會「脅持」之後，\n我就變得很愛打架，說不定還有點被虐狂。\n我是說，別人用技能打你，\n你就能用同一招打回去啊！
+say	[Kienna]\nAlright, in this\nexercise, you'll need\nto predict which way I'm\ngoing to move and block\nme from moving, essentially\nimmobilizing me. Get ready~	[琪安娜]\n好，在這個練習裡，\n你要預判我會往哪邊移動，\n然後封住我的行動，讓我動彈不得。\n準備好囉～
+menu	Block her to the Left	封住她的左邊
+menu	Block her to the Right	封住她的右邊
+menu	Block her retreat	封住她的退路
+say	[Kienna]\nHuh...?\nYou blocked me!\nVery nice work~	[琪安娜]\n咦……？\n你封住我了！\n做得很好～
+say	[Kienna]\nSorry, but I wasn't\nmoving in that direction.\nYour block attempt failed...	[琪安娜]\n抱歉，我不是往那個方向移動。\n你的封鎖失敗了……
+say	[Kienna]\nAlright, we're done\nhere. You earned a	[琪安娜]\n好，這裡結束了。\n你得到的
+say	training grade of ''^0000FFS^000000.''\nThat's a perfect score!	訓練評等是「^0000FFS^000000」。\n這是滿分喔！
+say	training grade of ''^0000FFA^000000.''\nYou're really good at this!	訓練評等是「^0000FFA^000000」。\n你真的很厲害！
+say	training grade of ''^0000FFB +^000000.''\nThat's very commendable!	訓練評等是「^0000FFB +^000000」。\n非常值得嘉許！
+say	training grade of ''^0000FFB^000000.''\nThat's very nice work~	訓練評等是「^0000FFB^000000」。\n做得很好～
+say	training grade of ''^0000FFC +^000000.''\nNot too bad, but you\njust barely passed!	訓練評等是「^0000FFC +^000000」。\n還不錯，但只是勉強及格！
+say	training grade of ''^FF0000C^000000.''	訓練評等是「^FF0000C^000000」。
+say	training grade of ''^FF0000D+^000000.''	訓練評等是「^FF0000D+^000000」。
+say	training grade of ''^FF0000D^000000.''	訓練評等是「^FF0000D^000000」。
+say	training grade of ''^FF0000F^000000.''	訓練評等是「^FF0000F^000000」。
+say	training grade of ''^FF0000F -^000000.''	訓練評等是「^FF0000F -^000000」。
+say	training grade of...\nActually, I'm not able\nto calculate it. What\ncould have happened?!	訓練評等是……\n其實我算不出來。\n到底發生了什麼事？！
+say	[Kienna]\nI'm happy to say that\nyou've completed your\ntraining! Let me send\nyou back to Thor Greg\nnow so that you can finish\nlearning ^FF0000Close Confine^000000.	[琪安娜]\n很高興告訴你，你完成訓練了！\n我現在送你回托盧葛雷那裡，\n讓你把 ^FF0000緊密的約束^000000學完。
+say	[Kienna]\nHm. With this grade,\nI don't think you're\nquite ready to finish\nlearning Close Confine.\nWould you like to try the\ntraining exercise again?	[琪安娜]\n嗯。以這個評等來看，\n我覺得你還沒準備好學完「緊密的約束」。\n要再試一次訓練嗎？
+say	[Kienna]\nYou must have canceled\nyour training in the middle\nof the exercise. I'm sorry,\nbut you'll have to start\nfrom the very beginning\nof this training.	[琪安娜]\n你一定是在練習途中取消了訓練。\n很抱歉，你得從頭開始這項訓練。
+say	[Kienna]\nYou've already completed\nthe training exercise for\nthe Close Confine skill.\nYou no longer have need\nfor my assistance.	[琪安娜]\n你已經完成「緊密的約束」的訓練了。\n不再需要我的協助囉。
+say	[Kienna]\nI'm sorry, but I don't\nthink you belong here.\nLet me send you to the\nRogue Guild if you're lost...	[琪安娜]\n抱歉，我覺得你不屬於這裡。\n如果你迷路了，我送你回流氓公會吧……
+say	[Mishuna]\nGood day, I'm Mishuna, one\nof the instructors here in the\nSchweicherbil Magic Academy.\nBy any chance, are you a Sage\nor Scholar? Oh... You're not?	[米修納]\n你好，我是米修納，\n斯韋徹比爾魔法學院的講師之一。\n請問你是賢者或智者嗎？\n喔……不是嗎？
+say	[Mishuna]\nOh, that's too bad.\nMy apologies. But if you\nhappen to know any, or meet\nany in your journeys, please\ndirect them to me if they haven't heard of the lessons I provide.	[米修納]\n喔，真可惜。\n不好意思。不過如果你認識，\n或在旅途中遇到還沒聽說過我課程的人，\n請介紹他們來找我。
+say	[Mishuna]\nI'm sorry to bother\nyou, and I thank you\nfor your time. Good\nday to you, adventurer.	[米修納]\n抱歉打擾你了，\n謝謝你撥空。\n祝你有美好的一天，冒險者。
+say	[Mishuna]\nIf you have any Sage or\nScholar friends who haven't\nlearned the skills from Sir\nBarmundt's scrolls, then\nplease refer them to me.	[米修納]\n如果你有賢者或智者朋友\n還沒學過霸肋門德大人卷軸上的技能，\n請介紹他們來找我。
+say	[Mishuna]\nI trust that you are\nfinding that these\nelement based skills\nare very useful in battle.\nKnowledge truly equates\nto power in the long run...	[米修納]\n相信你已經發現，\n這些元素系技能在戰鬥中非常有用。\n長遠來看，知識確實就是力量……
+say	[Mishuna]\nAh, you must have\nforgotten what I taught\nyou somehow. Perhaps\nyou lost your copy of the\nskill scroll I gave you? No\nmatter, I'll help you remember.	[米修納]\n啊，你一定是不知怎地\n忘了我教你的東西。\n也許你弄丟了我給你的技能卷軸？\n沒關係，我來幫你回想。
+say	[Mishuna]\nYou'll be given the chance to\nchoose which kind of ^FF0000Elemental\nChange^000000 skill that you want, even one that you didn't previously\nlearn, so long as you fulfill\nthe skill's requirements.	[米修納]\n只要符合技能的條件，\n你可以選擇想要哪一種 ^FF0000元素更換^000000技能，\n即使是你之前沒學過的也行。
+say	[Mishuna]\nKeep in mind that once\nyou learn your Elemental\nChange skill, you won't be\nable to change it. Now, which\nskill would you like to learn?	[米修納]\n記住，一旦學了元素更換技能，\n就不能再更改了。\n那麼，你想學哪一個技能？
+menu	Quake	地屬性附加
+menu	Tornado	風屬性附加
+menu	Tsunami	水屬性附加
+menu	Fire Elemental Change	元素更換(火)
+menu	Earth Elemental Change	元素更換(地)
+menu	Wind Elemental Change	元素更換(風)
+menu	Water Elemental Change	元素更換(水)
+say	[Mishuna]\nI'm sorry, but you haven't\nlearned ^FF0000Endow {*}^000000, the skill\nrequired for ^FF0000{*} Elemental\nChange^000000. You'll need to learn\nEndow {*} or select another\nElemental Change skill.	[米修納]\n抱歉，你還沒學會 ^FF0000屬性附加（{*}）^000000，\n這是學習 ^FF0000元素更換（{*}）^000000所需的技能。\n你得先學會屬性附加（{*}），\n或選擇其他元素更換技能。
+say	[Mishuna]\nVery well, I shall\nteach you the ^FF0000{*}\nElemental Change^000000 skill\nand the ^FF0000Elemental Converter\nCreation skill^000000. Please remain\nstill while I chant this spell.	[米修納]\n好的，我就教你\n^FF0000元素更換（{*}）^000000技能\n和 ^FF0000元素肯貝特製作^000000技能。\n我詠唱咒文時請不要動。
+say	[Mishuna]\n%$#@!#$% Yap~~	[米修納]\n%$#@!#$% 呀～～
+say	[Mishuna]\nYap!	[米修納]\n呀！
+say	^3355FFYou've successfully\nlearned the {*} Elemental\nChange skill and the Elemental\nConverter Creation skill.^000000	^3355FF你成功學會了元素更換（{*}）\n和元素肯貝特製作技能。^000000
+say	[Mishuna]\nAlright, I'm going\nto cast a spell that\nwill help you remember\nthe skills you forgot.\nDon't move, and try to\nstay as still as possible...	[米修納]\n好，我要施展一個咒文，\n幫你想起忘掉的技能。\n不要動，盡量保持靜止……
+say	^3355FFYou successfully recalled\nthe Elemental Coverter\nCreation skill and are\nable to use it again.^000000	^3355FF你成功想起了元素肯貝特製作技能，\n可以再次使用了。^000000
+say	[Mishuna]\nAh, you've learned these\nskills as quickly as I thought\nyou would. Very well then,\nI hope you adeptly use these\ntalents for the right purposes.\nFarewell for now, {*}.	[米修納]\n啊，你果然如我所料學得很快。\n那麼，希望你把這些才能\n巧妙地用在正確的地方。\n暫時再見了，{*}。
+say	[Mishuna]\nGood day, I'm Mishuna, one\nof the instructors here in the\nSchweicherbil Magic Academy.\nHow may I be of service?	[米修納]\n你好，我是米修納，\n斯韋徹比爾魔法學院的講師之一。\n有什麼我能為你效勞的嗎？
+menu	I seek new knowledge.	我在追求新的知識。
+say	[Mishuna]\nAh, you must be {*}.\nI've looked forward to meeting\nyou. In the noble pursuit of\nknowledge, might I suggest\nreading the recently restored\nscrolls of Sir Barmundt?	[米修納]\n啊，你一定就是 {*} 吧。\n我一直很期待見到你。\n在追求知識的崇高道路上，\n我建議你讀讀霸肋門德大人\n最近修復好的卷軸，如何？
+say	[Mishuna]\nSir Barmundt's scrolls contain\nknowledge about the 4 elements,\nwhich are Fire, Water, Earth, and Wind. The knowledge of these\nscrolls can be applied in the\nuse of 2 new Sage skills.	[米修納]\n霸肋門德大人的卷軸記載了\n火、水、地、風四大元素的知識。\n這些知識可以應用在\n2 個新的賢者技能上。
+say	[Mishuna]\nThe first is called ^FF0000Elemental\nChange^000000, which enables you\nto change a monster's attribute\naccording to the specific element of the Elemental Change skill\nthat you have learned.	[米修納]\n第一個叫做 ^FF0000元素更換^000000，\n能依照你所學的元素更換技能的屬性，\n改變魔物的屬性。
+say	[Mishuna]\nThe second is called\nElemental Converter Creation,\nwhich enables you to create\nconverter items that are required to use the Elemental Change skill.	[米修納]\n第二個叫做元素肯貝特製作，\n能製作使用元素更換技能時\n所需的肯貝特道具。
+say	[Mishuna]\nAlthough the knowledge of\nthese two skills has been\nlost for years, we've finally\nbeen able to recover most\nof it. So, do you think you're\nready to learn these skills?	[米修納]\n雖然這兩個技能的知識失傳多年，\n但我們終於找回了大部分。\n那麼，你覺得你準備好學這些技能了嗎？
+say	[Mishuna]\nAh, you must be busy right\nnow. No problem, just come\nback when you think you're\nready to learn. Well then,\nfarewell and have a good day~	[米修納]\n啊，你現在一定很忙吧。\n沒關係，等你覺得準備好了再來學。\n那麼，再見，祝你有美好的一天～
+say	[Mishuna]\nVery well, then. First, you\nmust learn the Elemental\nCoverter Creation skill, which\nis essential to learning the\nElemental Change skill.	[米修納]\n好的。首先，你必須學會元素肯貝特製作技能，\n這是學習元素更換技能的基礎。
+say	[Mishuna]\nPlease bring the required\nmaterials so that we can\nconstruct a basic elemental\nconverter in order for you to\nlearn the skill. Let's see,\nyou will need to bring...	[米修納]\n請帶來必要的材料，\n我們要做出一個基本的元素肯貝特，\n讓你學會這個技能。\n我看看，你需要帶來……
+say	[Mishuna]\n^ff00007 Horns^000000,\n^ff000012 Rainbow Shells^000000,\n^ff000010 Snail's Shells^000000,\n^ff00004 Blank Scrolls^000000 and\n^ff000010 Scorpion Tails^000000.^000000	[米修納]\n^ff00007 個硬角^000000、\n^ff000012 個彩色昆蟲外殼^000000、\n^ff000010 個蝸牛殼^000000、\n^ff00004 個大卷軸^000000和\n^ff000010 個蠍子尾巴^000000。^000000
+say	[Mishuna]\nAlright, I shall be\nnexting here for your\nreturn. Remember that we\nneed these items to create\na converter so that you can learn the skill from my example...	[米修納]\n好，我會在這裡等你回來。\n記住，我們需要這些道具來製作肯貝特，\n讓你看著我的示範學會這個技能……
+say	[Mishuna]\nHm, you still haven't\ngathered all of the materials\nrequired to create an elemental\ncoverter. Let me remind you\nwhat to bring so that you\ndon't forget next time...	[米修納]\n嗯，你還沒收集齊\n製作元素肯貝特所需的材料。\n我再提醒你一次要帶什麼，\n免得你下次又忘了……
+say	[Mishuna]\nDon't forget that we need\nall of these items to create\na converter so that you can\nlearn the Elemental Converter\nCreation skill by watching\nme demonstrate it for you.	[米修納]\n別忘了，我們需要所有這些道具來製作肯貝特，\n你才能看著我示範，\n學會元素肯貝特製作技能。
+say	[Mishuna]\nGreat, you brought everything.\nNow, let me explain the skill.\nThe skills you learn as a Sage\ndetermine what kind of elemental converters that you can craft.	[米修納]\n太好了，你全都帶來了。\n現在讓我解說這個技能。\n你身為賢者所學的技能，\n決定了你能製作哪種元素肯貝特。
+say	[Mishuna]\nThe ^FF0000Endow Blaze^000000 skill enables\nyou to create Fire elemental\nconverters. The ^FF0000Endow Quake^000000\nskill enables the creation\nof Earth elemental converters.	[米修納]\n^FF0000火屬性附加^000000技能\n能讓你製作火屬性的肯貝特。\n^FF0000地屬性附加^000000技能\n能製作地屬性的肯貝特。
+say	[Mishuna]\n^FF0000Endow Tornado^000000 enables\nthe creation of Wind elemental\nconverters, and ^FF0000Endow Tsunami^000000\nenables the creation of Water\nelemental converters. That\nall makes sense, right?	[米修納]\n^FF0000風屬性附加^000000能製作風屬性的肯貝特，\n^FF0000水屬性附加^000000能製作水屬性的肯貝特。\n這樣都懂了吧？
+say	[Mishuna]\nNow, your elemental coverter\ncreation success rate depends\non the level of the Endow Blaze, Endow Quake, Endow Tornado,\nor Endow Tsunami skills, and\nyour abilities.	[米修納]\n另外，製作元素肯貝特的成功率，\n取決於火屬性附加、地屬性附加、\n風屬性附加或水屬性附加的技能等級，\n以及你的能力。
+say	[Mishuna]\nNow, please take this copy\nof Barmundt's scroll, and use\nit as a reference when you try\nto craft elemental converters\nwhen you use the Elemental\nConverter Creation skill.	[米修納]\n現在，請收下這份霸肋門德卷軸的抄本，\n使用元素肯貝特製作技能\n製作元素肯貝特時，可以拿來參考。
+say	^3355FFYou have learned the\nElemental Converter\nCreation skill by reviewing\nyour copy of Barmundt's scroll.^000000	^3355FF你研讀霸肋門德卷軸的抄本，\n學會了元素肯貝特製作技能。^000000
+say	[Mishuna]\nWow, {*}!\nYou learned that skill\nreally quickly! No wonder\npeople say that you're one\nof the best Sages around!	[米修納]\n哇，{*}！\n你學得好快！\n難怪大家都說你是\n數一數二的賢者！
+say	[Mishuna]\nNow you're ready to\nlearn the other skill,\nElemental Change. Alright,\nI need to prepare a few things\nfor this lesson, so we'll meet\nand discuss this later, okay?	[米修納]\n現在你可以學另一個技能——元素更換了。\n好，這堂課我需要準備一些東西，\n我們晚點再碰面討論，好嗎？
+say	- I recalled ^ff0000Elemental Converter Creation skill^000000 While I talk to Mishuna! -	－和米修納說話時，我想起了 ^ff0000元素肯貝特製作技能^000000！－
+menu	Red Bloods	火靈礦石
+menu	Green Lives	地靈礦石
+menu	Crystal Blues	水靈礦石
+say	[Mishuna]\nI'm sorry, but you have not\nlearned ^FF0000Endow {*}^000000, the skill\nrequired for the {*} Elemental Change skill. Please learn Endow\n{*} or select another Elemental Change skill for me to teach you.	[米修納]\n抱歉，你還沒學會 ^FF0000屬性附加（{*}）^000000，\n這是學習元素更換（{*}）所需的技能。\n請先學會屬性附加（{*}），\n或選擇其他要我教你的元素更換技能。
+say	[Mishuna]\nVery well, then. Please\nbring the following items\nso that you can learn the\n{*} Elemental Change skill.	[米修納]\n好的。請帶來以下道具，\n讓你學習元素更換（{*}）技能。
+say	[Mishuna]\n^FF000020 {*}^000000,\n^FF00001 Payon Solution^000000 and\n^FF00001 Morocc Solution^000000. Please\nreturn to me once you have\nall the materials ready.	[米修納]\n^FF000020 個 {*}^000000、\n^FF00001 個斐揚水溶液試管^000000和\n^FF00001 個夢羅克水溶液試管^000000。\n材料都準備好了再回來找我。
+say	[Mishuna]\nAre you having trouble\ngathering all the required\nitems? Just in case, let me\nremind you of what you need\nto bring me to learn the {*}\nElemental Change skill.	[米修納]\n收集需要的道具遇到困難了嗎？\n以防萬一，我再提醒你一次，\n學習元素更換（{*}）技能要帶什麼來。
+say	[Mishuna]\n^ff000020 {*}^000000,\n^ff00001 Payon Solution^000000 and\n^ff00001 Morocc Solution^000000. Please\ndon't forget and have the\nmaterials ready for the next\ntime you see me, alright?	[米修納]\n^ff000020 個 {*}^000000、\n^ff00001 個斐揚水溶液試管^000000和\n^ff00001 個夢羅克水溶液試管^000000。\n別忘了，下次見面時把材料準備好，好嗎？
+say	[Mishuna]\nAh, you're back. I can now\nfinally teach you about the\n{*} Elemental Change skill.\nThis skill has the chance to\npermanently change a targeted\nmonster's attribute to {*}.	[米修納]\n啊，你回來了。\n我終於可以教你元素更換（{*}）技能了。\n這個技能有機率把目標魔物的屬性\n永久改變為 {*}。
+say	[Mishuna]\nRemember that you must\nuse an elemental converter to\ncast this skill, and that it has a success rate, similarly to the\nElemental Converter Creation\nskill. So be aware of that.	[米修納]\n記住，施展這個技能必須使用元素肯貝特，\n而且和元素肯貝特製作技能一樣有成功率。\n要注意這點。
+say	[Mishuna]\nNow, {*},\nI'm going to cast a spell\nthat will help you memorize\nthe {*} Elemental Change\nskill. Try to stay still...	[米修納]\n那麼，{*}，\n我要施展一個咒文，\n幫你記住元素更換（{*}）技能。\n盡量保持不動……
+say	^3355FFMishuna begins to chant\na strange incantation as\na soft blue glow surrounds\nhis body and slowly grows\nbrighter and more intense.^000000	^3355FF米修納開始詠唱奇異的咒文，\n他的身體被柔和的藍光包圍，\n光芒慢慢變得越來越強烈。^000000
+say	[Mishuna]\n@#$%^~ Yap!	[米修納]\n@#$%^～ 呀！
+say	[Mishuna]\n{*}...\nI'm happy to say that you've\nsuccessfully memorized the\n{*} Elemental Change skill.\nI hope that it serves you well\nin battle. Farewell for now~	[米修納]\n{*}……\n很高興告訴你，\n你已經成功記住了元素更換（{*}）技能。\n希望它在戰鬥中派上用場。暫時再見了～
+say	[De Thomas]\nOh, it's you?\nLong time no see!\nYou seem healthier than before.\nHahahaha!\nTake care! See you again!	[第托馬索]\n喔，是你啊？\n好久不見！\n你看起來比以前更健康了。\n哈哈哈哈！\n保重！下次見！
+say	[De Thomas]\nWelcome back...\nAre you ready to learn Body Movin'?	[第托馬索]\n歡迎回來……\n準備好學「移動時恢復HP」了嗎？
+menu	No, I'm not ready yet.	不，我還沒準備好。
+say	[De Thomas]\nLet's see.....	[第托馬索]\n我看看……
+say	[De Thomas]\nOk! I shall now teach you...\n...The Body Movin' skill!	[第托馬索]\n好！我現在就教你……\n……「移動時恢復HP」技能！
+say	[De Thomas]\nThere you go!\nTry it yourself.\nBut don't overdo it.	[第托馬索]\n好了！\n自己試試看吧。\n不過別太勉強。
+say	[De Thomas]\nOh yeah, I won't be needing your\narmor so you can keep it.\nGood luck now!	[第托馬索]\n對了，我用不到你的盔甲，\n你就留著吧。\n祝你好運！
+say	[De Thomas]\nIs that so?\nThen come when you are prepared.	[第托馬索]\n是嗎？\n那就準備好了再來吧。
+say	[De Thomas]\nHmmm... He's a swordsman...\nYou know that I am De Thomas Carlos, right?\nKnight of Prontera's 3rd Calvary.\nDe Thomas Carlos!	[第托馬索]\n嗯……是個劍士啊……\n你知道我是第托馬索．卡洛斯吧？\n普隆德拉第 3 騎兵隊的騎士。\n第托馬索．卡洛斯！
+say	[De Thomas]\nYou do not have all the items I asked for.	[第托馬索]\n我要的東西你還沒全部帶齊。
+say	[De Thomas]\nRemember, I need ^008800200 empty bottles^000000, your armor, and a ^008800Moth Wing^000000. Come back when you have it all.	[第托馬索]\n記住，我需要 ^008800200 個空瓶^000000、你的盔甲，還有 1 個 ^008800飛蛾翅膀^000000。全部帶齊了再回來。
+say	[De Thomas]\nMy name is De Thomas Carlos.\nKnight of Prontera's 3rd Calvary.\nI have a certain duty these days.\nEhem! Need I say more.	[第托馬索]\n我叫第托馬索．卡洛斯。\n普隆德拉第 3 騎兵隊的騎士。\n最近負責某項任務。\n咳咳！不用我多說了吧。
+say	[De Thomas]\nOh, no! You must have been hurt! Are you ok?\nYou must have fought hard to get such serious injuries..\nBeing a swordsman must come with a lot of responsibility and sacrifice.	[第托馬索]\n喔不！你一定受傷了！還好嗎？\n能受這麼重的傷，你一定打得很辛苦……\n當劍士想必要承擔許多責任和犧牲。
+say	[De Thomas]	[第托馬索]
+say	For these swordsmen and knights, there is a wonderful skill.	對這些劍士和騎士來說，有個很棒的技能。
+say	For these swordswomen and knights, there is a wonderful skill young lady.\nI present to you - HP Recovery While Moving!\nBody moving is a splendid skill\nthat allows you to regain strength(HP)\nwhile you are moving!	對這些女劍士和騎士來說，有個很棒的技能喔，小姐。\n我向你介紹——「移動時恢復HP」！\n這是個很棒的技能，\n能讓你在移動的同時恢復體力（HP）！
+say	[De Thomas]\nIt is currently under development\nso it may not recover that much,\nbut it will help a little.\nWhat do you think? Would you like to learn this skill?	[第托馬索]\n這個技能還在開發中，\n所以恢復量可能不多，\n但多少會有點幫助。\n如何？你想學這個技能嗎？
+menu	What a nice skill! I want to learn it!	好棒的技能！我想學！
+say	[De Thomas]\nVery well. I will tell you what you need to learn this skill.\nFirst, your job level must be higher than ^00880035^000000.\nYou will also need ^008800200 empty bottles^000000.\nWhy? Because it is proof that you fought fiercely to have used that many potions.	[第托馬索]\n很好。我告訴你學這個技能需要什麼。\n首先，你的職業等級必須高於 ^00880035^000000。\n還需要 ^008800200 個空瓶^000000。\n為什麼？因為那證明你激烈地戰鬥過，喝了那麼多藥水。
+say	[De Thomas]\nAlso, the armor you used in battle.\nThis is also proof of an experienced fighter.\nFor the armor... your armor is perfect!\nBring your armor!\nLast but not least... bring me one ^008800Moth Wing^000000.	[第托馬索]\n還有，你在戰鬥中穿過的盔甲。\n這也是身經百戰的戰士的證明。\n至於盔甲……你的盔甲就很完美！\n把你的盔甲帶來！\n最後……再帶 1 個 ^008800飛蛾翅膀^000000給我。
+menu	Eh? You need that, too?	咦？那個也要嗎？
+say	[De Thomas]\nNot really.. I don't really NEED it.\nIt's just that my niece has gotten a bug hunting as a holiday task during the summer vacation.\nOf course! It would be much easier for me to get it myself.\nbut I must work here all the time so I don't exactly have the time to go out and get it.	[第托馬索]\n也不是啦……我並不是真的「需要」。\n只是我姪女的暑假作業是抓昆蟲。\n當然！我自己去抓會簡單得多。\n但我一直得在這裡工作，實在沒時間出去抓。
+say	[De Thomas]\nDon't you think it is pitiful that I have to stay in once place everyday, not being able to go outside?\nPlease, find me one...*sniffsniff*\nIf you don't...	[第托馬索]\n每天都得待在同一個地方，不能出去，你不覺得很可憐嗎？\n拜託，幫我找一個嘛……＊吸鼻子＊\n如果你不幫……
+say	[De Thomas]\n...	[第托馬索]\n……
+say	[Leon]\nEh?\nI was wondering who that was!\nWhy it's you from before!\nNice to see you again! How are you?\nBe careful! Hahaha!	[雷文]\n咦？\n我還在想是誰呢！\n原來是之前的你啊！\n很高興再見到你！你好嗎？\n要小心喔！哈哈哈！
+say	[Leon]\nOoh! You are more than ready\nto learn Fatal Blow!\nSo how about it? Would you like to learn?	[雷文]\n喔！你完全準備好學「攻擊弱點」了！\n怎麼樣？想學嗎？
+menu	No, I don't want to.	不，我不想學。
+menu	But, what is Fatal Blow?	可是，「攻擊弱點」是什麼？
+say	[Leon]\nOK, lets begin!	[雷文]\n好，我們開始吧！
+say	[Leon]\nSuccess!\nGo use your new skill to its full potential.\nHahahahahahahaha!	[雷文]\n成功！\n去把你的新技能發揮到極致吧。\n哈哈哈哈哈哈哈哈！
+say	[Leon]\nI don't like you!!!	[雷文]\n我不喜歡你！！！
+say	[Leon]\nI developed this skill recently.\nWhen you use bash, depending \non your level, you can stun \nyour opponent. .\nYou have learned bash, haven't you?	[雷文]\n這是我最近開發的技能。\n使用狂擊時，依照你的等級，\n能讓對手暈眩。\n你已經學會狂擊了吧？
+say	[Leon]\nWhat do you think. Stun is\na very useful technique. Don't you find this skill attractive?\nWhen you think you do, just come right back to me!	[雷文]\n你覺得如何？暈眩是非常有用的招式。\n你不覺得這個技能很吸引人嗎？\n等你覺得心動了，就馬上回來找我！
+say	[Leon]\nOoh! A young and strong swordsman!	[雷文]\n喔！真是年輕又強壯的劍士！
+say	[Leon]\nWow, seeing your arm, you must enjoy using bash?	[雷文]\n哇，看你的手臂，你一定很喜歡用狂擊吧？
+menu	Eh, I... just...	呃，我……只是……
+say	[Leon]	[雷文]
+say	No need to be surprised.\nIf you use a sword, of course you ought to have a good arm!	不用驚訝。\n用劍的人，手臂當然要夠強壯！
+say	Nothing to be embarrassed about.\nEven if you are a female you need a strong arm to use a sword!	沒什麼好害羞的。\n就算是女生，要用劍也得有強壯的手臂！
+say	In times of only useless and lazy youngsters,\nI'm glad I met someone strong like you.	在這個年輕人都沒用又懶惰的時代，\n很高興能遇到像你這麼強的人。
+say	[Leon]\nYes, I would like to give a present to an awesome swordsman like you.	[雷文]\n對，我想送個禮物給你這麼了不起的劍士。
+menu	What present?	什麼禮物？
+menu	It's ok.	不用了。
+say	[Leon]\nHaha nothing special, but a skill to attack the vital point!	[雷文]\n哈哈，也沒什麼特別的，就是一個攻擊要害的技能！
+say	[Leon]\n...Haha nothing special, just a skill that aims at the vital spot!	[雷文]\n……哈哈，也沒什麼特別的，只是一個瞄準要害的技能！
+say	[Leon]\nIt's a skill I developed recently.\nWhen you use bash, depending on\nyour level, your opponent can\nbecome stunned.\nYou have learned bash, haven't you?	[雷文]\n這是我最近開發的技能。\n使用狂擊時，依照你的等級，\n對手有可能會暈眩。\n你已經學會狂擊了吧？
+say	[Leon]\nWhen I was a swordsman like you,\nI used to enjoy using Bash. Every time, I thought\n- maybe the attack would be more powerful\nif I use stun at the same time.	[雷文]\n我以前跟你一樣是劍士的時候，\n很喜歡用狂擊。每次都在想\n——如果同時讓對方暈眩，攻擊會不會更強呢？
+say	[Leon]\nI drew back from the battlefield to do research\nand finally, I developed this wonderful new skill!\nWould you like to learn this skill?	[雷文]\n我從戰場上退下來做研究，\n終於開發出這個很棒的新技能！\n你想學這個技能嗎？
+menu	Do you have any advice on how to eat sushi?	你有什麼吃壽司的建議嗎？
+say	[Leon]\nOk. I'll tell you the requirements.\nFirst you need to have level 5 Bash.\nYou will also need to prepare 10 Fire Arrows, 10 Silver Arrows, 1 bottle of Banana Juice, 30 Tentacles, and 5 bottles of Royal Jelly.\nThey are.. somewhat like ingredients.	[雷文]\n好，我告訴你條件。\n首先，你要有 5 級狂擊。\n還要準備 10 支火箭矢、10 支銀箭矢、1 瓶香蕉汁、30 個觸鬚和 5 瓶蜂膠。\n它們……有點像是材料啦。
+say	[Leon]\ncome to me again once you have all the materials.\nWe shall talk then.	[雷文]\n材料都準備好了再來找我。\n到時候再談吧。
+say	[Leon]\nHahahahahahahahahaha!\n... \n ... \n ...\nI'm at a loss of words!?	[雷文]\n哈哈哈哈哈哈哈哈哈哈！\n……\n……\n……\n我竟然無言了！？
+say	[Sushi King Leon]\nThe best way to eat sushi is\nwith your hands.\nThat is the basic.\nAnd dip the fish, not the rice,\nin the soy sauce.	[壽司王 雷文]\n吃壽司最好的方式就是用手。\n這是基本。\n還有，沾醬油時要沾魚肉，不是飯。
+say	[Sushi King Leon]\nThat way you get a richer flavor.\nAlso, always eat the kind that is in season.\nEating in the order of white fish then\nblue fish will make it taste better!\nMmm! I like sushi~~!	[壽司王 雷文]\n這樣味道更濃郁。\n另外，一定要吃當季的。\n先吃白肉魚再吃青皮魚，會更好吃！\n嗯！我愛壽司～～！
+say	[Leon]\nOh, no! I have nothing to offer you!\nI can't say nice and fun things to anyone\nother than swordsmen!\nSee you in a better world!	[雷文]\n喔不！我沒有東西能給你！\n除了劍士以外，\n我沒辦法對別人說好聽又有趣的話！\n來世再見吧！
+say	[Leon]\nHahahahahahaha!\nHahahahahahaha!	[雷文]\n哈哈哈哈哈哈哈！\n哈哈哈哈哈哈哈！
+say	[Juan]\nMmm? Long time no see!\nHow are you?\nYou got stronger than before.\nMany expect great things from you.\nYou can do it.	[后安]\n嗯？好久不見！\n你好嗎？\n你比以前更強了。\n很多人都對你寄予厚望。\n你做得到的。
+say	[?]\nWhat are you?\nEh, still a beginner.\nI'm busy, so go train a little more\nbefore coming back.	[？]\n你是什麼人？\n呃，還是個新手啊。\n我很忙，去多練練再回來吧。
+say	[Juan]\nOh, nice to meet you.\nYou can be on your way. (smiley~)	[后安]\n喔，幸會。\n你可以走了。（微笑～）
+say	[Juan]\nOoh. Young swordsman!\nYou are ready to learn the\nnewest skill, Auto Berserk?!	[后安]\n喔喔，年輕的劍士！\n你已經準備好學最新的技能「狂暴狀態」了？！
+menu	Hoho, I would like to learn it now.	呵呵，我現在就想學。
+say	[Juan]\nOk. Then...	[后安]\n好。那麼……
+say	[Juan]\nYou have just become a swordsman\nthat can use Auto Berserk.\nYou can go about \nand achieve great things!	[后安]\n你已經成為能使用「狂暴狀態」的劍士了。\n去成就一番大事吧！
+say	[Juan]\nGood luck!	[后安]\n祝你好運！
+say	[Juan]\n....................................oh yeah.\nI forgot to say something.\nThere are some things you must keep in mind.	[后安]\n……………………喔對了。\n我忘了說一件事。\n有些事你必須記住。
+say	[Juan]\nOnce you regain health,\nthis skill will subside.\nAlso, there isn't really a time limit\nbut it can still disappear when\nit is attacked with a skill that can\nnullify provoke.	[后安]\n一旦恢復體力，這個技能就會消失。\n另外，雖然沒有時間限制，\n但如果被能解除挑釁的技能攻擊，\n它還是會消失。
+say	[Juan]\nIf you don't remember these characteristics,\nyou may run into some problems on the battlefield\nwhen the skill disappears all of a sudden.	[后安]\n要是不記得這些特性，\n技能突然消失時，\n你在戰場上可能會遇到麻煩。
+say	[Juan]\nThen... bye for real~	[后安]\n那麼……這次真的再見了～
+say	[Juan]\nAuto Berserk?\nIt's a skill crucial on the battlefield.\nWhen your health is in red,\nyour hidden potential provokes yourself\nto help you in battle.	[后安]\n「狂暴狀態」？\n那是在戰場上非常關鍵的技能。\n當你的體力變成紅色時，\n你潛藏的力量會挑釁你自己，\n幫助你作戰。
+say	[Juan]\nIt is perfect for those that\nfight on the battlefield like fire!\nWith your ability, you can learn\nthis skill right now.\nThen, I shall tell you the necessary materials.	[后安]\n它最適合那些在戰場上如烈火般戰鬥的人！\n以你的能力，現在就能學這個技能。\n那麼，我來告訴你需要的材料。
+say	[Juan]\nYou need 35 Powder of Butterfly.\nThe energy from the magnificent\nwings of a butterfly will\nhelp you gather your strength!\nAnd 10 Horrendous Mouth.\n10 Decayed Nail.\nand last but not least...\n10 Honey!	[后安]\n你需要 35 個蝴蝶翅膀粉末。\n蝴蝶華麗翅膀的能量\n會幫你凝聚力量！\n還有 10 個亡者牙齒。\n10 個亡者指甲。\n最後……\n10 個蜂蜜！
+say	[Juan]\nDid you get all that down?\nAs always, please come back\nwhen you are ready.\nI look forward to seeing you again.	[后安]\n都記下來了嗎？\n老樣子，準備好了再回來吧。\n期待再見到你。
+say	[Juan]\nOh no, you have more injuries\nsince the last time I saw you.\nYou went into battle like this?\nSeems like you are straining yourself.	[后安]\n喔不，你的傷比上次見面時更多了。\n你就這樣上戰場？\n看來你太勉強自己了。
+say	[Juan]\nEven though you may have a lot of strength\nyou can't do much when you reach your limits so\ndon't overestimate your powers.\nOf course you could always use the\nskill we developed to overcome these limits.	[后安]\n就算你力氣很大，\n到了極限也做不了什麼，\n所以別高估自己的力量。\n當然，你也可以用我們開發的技能\n來突破這些極限。
+menu	Eh! What are you talking about?	咦！你在說什麼？
+menu	Haha, there can't be such a thing.	哈哈，哪有那種東西。
+menu	Keuuuuuuuh!	克嗚嗚嗚嗚嗚！
+say	[Juan]\nThe skill is called Berserk.\nIt is deemed the flower of a battlefield.\nWhen your health is red,\nyour hidden potential is provokes yourself\nto help you in battle.	[后安]\n這個技能叫做「狂暴狀態」。\n它被譽為戰場之花。\n當你的體力變成紅色時，\n你潛藏的力量會挑釁你自己，\n幫助你作戰。
+say	[Juan]\nYou need 35 Powder of Butterfly.\nThe energy from the magnificent\nwings of a butterfly will\nhelp you gather your strength!\nAnd 10 Horrendous Mouth.\n10 Decayed Nail.\nand last but not least...\n10 Honeys!	[后安]\n你需要 35 個蝴蝶翅膀粉末。\n蝴蝶華麗翅膀的能量\n會幫你凝聚力量！\n還有 10 個亡者牙齒。\n10 個亡者指甲。\n最後……\n10 個蜂蜜！
+say	[Juan]\nBleh, were you fooled all your life.\nI don't know. Don't talk to me.	[后安]\n呸，你一輩子都被騙了吧。\n我不知道。別跟我說話。
+say	[Juan]\nKeuuuuuuuuuuuuuh!\nOoowwwwwuuuuuuuuuuuuuhhh!\nKeuaaaaaaaaaaah!	[后安]\n克嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚！\n喔嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚！\n克啊啊啊啊啊啊啊啊啊啊！
+say	[Juan]\nAre you enjoying your trip?\nI hope you have nice days ahead of you.\nAh, I am just a kind knight Juan.\nDon't worry about me too much. Hahaha...	[后安]\n旅途愉快嗎？\n希望你往後的日子都順順利利。\n啊，我只是個親切的騎士后安。\n不用太在意我。哈哈哈……
+say	[Alcouskou]\nAs you live life you will encounter\nmany things. Sometimes you will\nnot understand and wonder why some\nthings are so important. You may consider it\nas useless knowledge, but it isn't\nLet me explain.	[爾克斯庫]\n人活著會遇到很多事。\n有時你會搞不懂，\n為什麼有些事情那麼重要。\n你可能覺得那是沒用的知識，但其實不然。\n讓我來解釋。
+menu	Find Stone	撿石頭
+menu	Stone Fling	投擲石頭
+menu	I will be back later.	我晚點再來。
+say	[Alcouskou]\nLuckily, you have brought some\nsand with you. It is very important\nto a thief to have a small quantity at\nall times. Most people do not\nrealize the value of such a common\nsubstance.	[爾克斯庫]\n幸好你帶了一些沙子來。\n對盜賊來說，隨時帶著一點沙子非常重要。\n大多數人都不了解\n這種普通東西的價值。
+say	[Alcouskou]\nIn case you meet a powerful\nmonster in a dungeon with no\nsand, you could use this sand to\nblind the monster and flee.\nYou should have a special sand pocket.	[爾克斯庫]\n萬一你在沒有沙子的地下城裡\n遇上強大的魔物，\n就能用這些沙子讓魔物失明，趁機逃走。\n你應該準備一個專門裝沙子的口袋。
+say	[Alcouskou]\nWhat? You don't expect me to\ndo that for you as well do you?\nYou must be very lazy! ! !\nVery well, find the one named\nRuRumuni. He will make you a\nsturdy leather pocket.	[爾克斯庫]\n什麼？你該不會連這個都要我幫你做吧？\n你也太懶了吧！！！\n好吧，去找一個叫魯魯穆尼的人。\n他會幫你做一個堅固的皮袋。
+say	[Alcouskou]\nI will be preparing for your\nreturn. Find RuRumuni in\nwest Payon. That is where I\nheard he is these days.	[爾克斯庫]\n我會準備好等你回來。\n去斐揚西邊找魯魯穆尼。\n聽說他最近在那裡。
+say	[Alcouskou]\nThe most important part\nof being a good thief is stealth.\nA thief should never be seen or\ntouched unless he wants to.\nSome consider this cowardly\nbut I think differently.	[爾克斯庫]\n當個好盜賊最重要的是隱密。\n除非自己願意，\n盜賊絕不該被人看見或碰到。\n有些人認為這很懦弱，\n但我不這麼想。
+say	[Alcouskou]\nThe way I see it, we live in a\nworld where survival of the fittest\nrules our lives. \nThey may think less of me for use\nthis special skill. . . What is this skill?\nThis is the sand blinding skill.	[爾克斯庫]\n在我看來，我們活在一個\n適者生存的世界裡。\n他們或許會因為我用這個特殊技能而看不起我……\n這是什麼技能？\n就是用沙子讓人失明的技能。
+say	[Alcouskou]\nIf you can throw or kick sand\nin the eyes of your opponent,\nnot only does their defense decrease,\nbut their ability to attack is impaired.\nIt is so effective, you may even stun them.	[爾克斯庫]\n只要把沙子撒進或踢進對手的眼睛，\n不但能降低對方的防禦，\n還能削弱對方的攻擊能力。\n效果好到甚至可能讓對方暈眩。
+say	[Alcouskou]\nWell, we have to survive too.\nIts either us or them. . .\nI think it is important and vital\nthat we prepare a little sand.\nWhat do you think? If you like it \ngo and get five Fine Grit.	[爾克斯庫]\n唉，我們也得活下去啊。\n不是我們死就是他們亡……\n我認為準備一點沙子是很重要、很必要的。\n你覺得如何？如果喜歡的話，\n就去拿 5 個黃晶沙的一角來。
+say	[Alcouskou]\nI am sure you eager to learn this\nskill, but you must first gather five Fine Grit\nUntil you have gathered them,\nI cannot teach you this skill.\nDon't be disappointed, hurry and gather them.	[爾克斯庫]\n我知道你很想學這個技能，\n但你得先收集 5 個黃晶沙的一角。\n在你收集到之前，我沒辦法教你。\n別失望，快去收集吧。
+say	[Alcouskou]\nOh, I almost forgot! ! !\nIf you want to learn this \nspecial skill, be sure that\nyou are sufficiently experienced\nto use this properly. This means\nyou should be at least job level 25.	[爾克斯庫]\n喔，我差點忘了！！！\n如果你想學這個特殊技能，\n要確定你有足夠的經驗能正確使用它。\n也就是說，你的職業等級至少要 25。
+say	[Alcouskou]\nGo to west payon and find\nRuRumuni. He will make you\nfine durable pouch for your\nsand.	[爾克斯庫]\n去斐揚西邊找魯魯穆尼。\n他會幫你做一個\n裝沙子用的精緻耐用小袋。
+say	[Alcouskou]\nI will take these five Fine Grit\nand prepare them for you while I wait.	[爾克斯庫]\n這 5 個黃晶沙的一角我先收下，\n等你的時候幫你準備好。
+say	[Alcouskou]\nOkay! Great !!\nWhat a fine pouch indeed!\nSmall and easy to carry, with enough\ncapacity for enough sand. \nThis is a perfect ^3355FFLeather Bag of Infinity^000000 !!\nfor you to use with this skill.	[爾克斯庫]\n好！太棒了！！\n真是個好袋子！\n又小又好帶，容量足夠裝下沙子。\n這是一個完美的 ^3355FF神奇皮革袋子^000000！！\n正適合讓你用這個技能。
+say	[Alcouskou]\nWell let's see what your skill\nis like -\nTry it out ! !	[爾克斯庫]\n那麼來看看你的技能如何——\n試試看吧！！
+say	[Alcouskou]\nAHhh, watch out for my eyes !!\n^5533FF- *throwing sand* -^000000	[爾克斯庫]\n啊啊，小心我的眼睛！！\n^5533FF－＊撒沙子＊－^000000
+say	^5533FF- *tossing sand* -^000000	^5533FF－＊揚起沙子＊－^000000
+say	[Alcouskou]\nHoo Hoo Hoo... You are a\nnatural! ! ! Excellent !\nI guess I have nothing more\nthat I can teach you.\nI hope that this skill will\naid you in the future. -	[爾克斯庫]\n呼呼呼……你真是天生的料！！！\n太棒了！\n看來我沒有什麼能再教你的了。\n希望這個技能將來能幫上你的忙。－
+say	[Alcouskou]\nOkay! Let's practice!	[爾克斯庫]\n好！我們來練習吧！
+say	[Alcouskou]\nSuuu Suuu uk -	[爾克斯庫]\n咻～咻～咻 －
+say	[Alcouskou]\nSuuuuk - -	[爾克斯庫]\n咻咻～ －－
+say	[Alcouskou]\nSuk - Suuuk - - -	[爾克斯庫]\n咻－ 咻咻－ －－
+say	[Alcouskou]\nGreat! -At this level,\nI am sure you can increase\nyour skill on your own.	[爾克斯庫]\n很好！－到了這個程度，\n我相信你可以自己提升技能了。
+say	[Alcouskou]\nUsually we like to think about\nattacking and damage, but\nit is important to realize that\nfleeing is just as important\nas attacking!\nWe pride ourselves in our	[爾克斯庫]\n我們平常總想著攻擊和傷害，\n但要明白，逃跑跟攻擊一樣重要！\n我們向來自豪於自己的
+say	[Alcouskou]\nspeed and quick dodges,\nbut I am sure that at times you\nhave realized while fighting that\ndespite the fact that our dodging\nis superior, if we are hit once we are\nserious danger.	[爾克斯庫]\n速度和敏捷的閃避，\n但我相信你在戰鬥中也曾發現，\n就算我們閃避能力過人，\n只要被打中一次，就會陷入嚴重的危險。
+say	[Alcouskou]\nIt is true that at times we\ncan view others as humorous as\nwe easily dodge their attacks.\nBut if we are attacked by many at\nonce, you must remember that we\nmay not even have room to doge.	[爾克斯庫]\n確實，有時我們輕鬆閃過別人的攻擊，\n會覺得對方很可笑。\n但要記住，如果同時被很多人攻擊，\n我們可能連閃避的空間都沒有。
+say	[Alcouskou]\nYou must make a quick decision\nto flee. Most would flee immediately,\nbut we don't need to.\nEven if we don't see an opening,\nour skill can allow us to slip out\nof a very serious predicament.	[爾克斯庫]\n你必須當機立斷選擇逃跑。\n大多數人會立刻逃走，但我們不必。\n就算看不到破綻，\n我們的技能也能讓我們從險境中溜出去。
+say	[Alcouskou]\nThis skill uses our energies in\nallowing us to slip out unnoticed.\nIn a short amount of time we can use\nthis skill to put a large amount of \ndistance between us and our opponent.\nThis skill requires endless hours of	[爾克斯庫]\n這個技能會運用我們的力量，\n讓我們神不知鬼不覺地溜走。\n只要一瞬間，就能用這個技能\n和對手拉開一大段距離。\n這個技能需要花上無數小時
+say	[Alcouskou]\npractice for us to master.\nIf you wish to learn and practice,\nyou will need to prepare some items.\nPrepare ^3355FF20 Grasshopper's Leg^\nto begin your training.	[爾克斯庫]\n練習才能精通。\n如果你想學習和練習，\n需要準備一些道具。\n準備 ^3355FF20 個蝗蟲後腿^\n就能開始訓練。
+say	[Alcouskou]\nOh, by the way. . .\nYou need to have some background\nin the skills of a thief to properly master\nthis skill. This means you require at\nleast the experience of job level ^3355FF35^000000 .\nIf not, I cannot teach you.	[爾克斯庫]\n喔，對了……\n要真正精通這個技能，\n你得具備一些盜賊技能的基礎。\n也就是說，你至少要有職業等級 ^3355FF35^000000 的經驗。\n不然我沒辦法教你。
+say	[Alcouskou]\nWow, you have already prepared?\nGreat, I see promise in you. -\nYour zeal is truly sincere.\nOkay, Shall we begin your training?\nStone throwing . . . . .\nFind a smoot stone with a good weight.	[爾克斯庫]\n哇，你已經準備好了？\n很好，我看得出你很有前途。－\n你的熱忱是真心的。\n好，我們開始訓練吧？\n丟石頭……\n要找一顆光滑、重量剛好的石頭。
+say	[Alcouskou]\nPicking the right stone is \nvery important in being successful.\nWell I could tell you a million\ntimes but it is better to see for yourself.\nOkay why don't you try the skill out\nright here where I can watch you.	[爾克斯庫]\n挑對石頭是成功的關鍵。\n我說一百萬遍也不如你親眼看看。\n好，就在這裡試試這個技能，\n讓我看看吧。
+say	^3355FF- Shweeput ! -^000000	^3355FF－咻噗！－^000000
+say	^3355FF- Cheeeguk! -^000000	^3355FF－唧咕！－^000000
+say	^3355FF- Shyaaaakkk ! -^000000	^3355FF－咻啊啊啊！－^000000
+say	[Alcouskou]\nVery nice. You seem to take up -\nthe skill easily.\nYou can improve your skill with\npractice on your own time.\nI hope it aids you in the future.\n. . . . . Hope to see you soon	[爾克斯庫]\n很好。你似乎很快就學會了這個技能。\n你可以在空閒時自己練習精進。\n希望它將來能幫上你的忙。\n……希望很快再見到你
+say	[Alcouskou]\nThe skilled and experienced\nmembers of our guild are usually very handy!\nThey can pick up a small stone\nby the road and use it to hit an\nopponent accurately and quickly from\na distance.	[爾克斯庫]\n我們公會裡技術純熟、經驗豐富的成員\n通常都很靈巧！\n他們能撿起路邊的小石頭，\n從遠處又快又準地擊中對手。
+say	[Alcouskou]\nThey realized what a waste it was\nto not teach this skill to others. -\nThey founded a group to train\nothers in this skill. . .\nThat is how the ^3355FF' Find Stone '^000000 and\n^3355FF' Stone Fling '^000000 skills came to be.	[爾克斯庫]\n他們覺得不把這個技能教給別人太可惜了。－\n於是成立了一個團體，\n訓練其他人學習這個技能……\n^3355FF「撿石頭」^000000和 ^3355FF「投擲石頭」^000000\n就是這樣誕生的。
+say	[Alcouskou]\nIt is handy to be able to find a stone\nin most any place and have the\nability to hurl it into a distanced enemy.\nA very valuable skill indeed. -\nWithout costing you a zeny, you\ncan have this skill at your disposal.	[爾克斯庫]\n幾乎在任何地方都能找到石頭，\n還能把它擲向遠處的敵人，非常方便。\n真是非常寶貴的技能。－\n不花你 1 Zeny，\n就能隨心所欲地使用這個技能。
+say	[Alcouskou]\nI really think of this as a great skill.\nWhat do you think of it?\n. . . . . Hah Hah Hah . . . . . .	[爾克斯庫]\n我真心認為這是個很棒的技能。\n你覺得呢？\n……哈哈哈……
+say	[Alcouskou]\n^3355FF' Find Stone ! '^000000 skill\ncan be used in just about any location.\nPicking stones off the ground that\nare smooth and well weighted for\nthrowing. It does take some familiarity\nand skill to learn this skill well.	[爾克斯庫]\n^3355FF「撿石頭！」^000000技能\n幾乎在任何地方都能使用。\n從地上撿起光滑、重量適合投擲的石頭。\n要學好這個技能，需要一些熟練度和技巧。
+say	[Alcouskou]\nThe small amount of training required\ndoes require that you put in a full\neffort . . .-\n. . . . . *Ahem* . . . . .\nLet first begin by practicing how to pick up\none ^3355FFBear's Footskin^000000 to familiarize the action.	[爾克斯庫]\n這點小小的訓練，\n也需要你全力以赴……－\n……＊咳咳＊……\n首先，練習撿起 1 個 ^3355FF熊掌^000000\n來熟悉動作吧。
+say	[Alcouskou]\nAnd in lieu of a stone, try picking up\n a ^3355FFZargon^000000 !\nWould that be too little ?\nLets add ^3355FF5 Spawn^000000 !!\nShow me your skill !\nRetrieve these items by any means you see fit.	[爾克斯庫]\n然後用來代替石頭，試著撿起\n1 個 ^3355FF剎勒空結晶^000000！\n這樣會不會太少？\n再加上 ^3355FF5 個青蛙蛋^000000！！\n讓我看看你的本事！\n用你覺得合適的任何方法把這些東西找來。
+say	[Alcouskou]\nWow! Have you already gathered the items!\nVery well, do you wish to begin?\nPrepare the items you have gathered ..	[爾克斯庫]\n哇！你已經把東西收集好了！\n很好，要開始了嗎？\n把你收集的道具準備好……
+say	^3355FF- Shyuuk ! -^000000	^3355FF－咻！－^000000
+say	^3355FF- Shyuuuk Tuk. . -^000000	^3355FF－咻咻 咚……－^000000
+say	^3355FF- Shyupattt !! - Tauk !! -^000000	^3355FF－咻啪！！－ 咚！！－^000000
+say	[Alcouskou]\nStrike~~~!!\nThat was excellent !\nYou know have sufficient\npower and skill.	[爾克斯庫]\n命中～～～！！\n太精彩了！\n你現在已經有足夠的力量和技巧了。
+say	[Alcouskou]\nOkay, that is all there is\nto it. How you use it in\nthe future is up to you ..\nI wish you luck!	[爾克斯庫]\n好，就這麼簡單。\n將來要怎麼用就看你了……\n祝你好運！
+say	[Alcouskou]\n^3355FFStone Fling !!^000000\nThis skill can be used so\nreadily and does not take any\nextra money if you can pick up\nstones well . . .\nIf you don't know how to choose	[爾克斯庫]\n^3355FF投擲石頭！！^000000\n只要你會撿石頭，\n這個技能隨時都能用，\n也不用多花錢……\n如果你不會挑
+say	[Alcouskou]\nstones well, you can always buy\nthem from those who can.\nAnd if you can choose stones well,\nit could be very profitable for you.\nWhat do you think? Do you like the idea?	[爾克斯庫]\n石頭，隨時也可以向會挑的人買。\n而如果你很會挑石頭，\n說不定還能賺上一筆。\n你覺得怎麼樣？喜歡這個點子嗎？
+say	[Alcouskou]\nIf you wish to master this skill,\nyou will have to train quite a bit.\nThe training also requires some items\nthat won't be easy to find. . .\nOf course, I am sure it won't be\nimpossible with your skill . .	[爾克斯庫]\n如果你想精通這個技能，\n得接受相當多的訓練。\n訓練還需要一些不容易找到的道具……\n當然，以你的本事，\n我相信不會是不可能的事……
+say	[Alcouskou]\nYou will need two ^3355FF' Garlet '^000000\nand two ^3355FF' Scell '^000000 to start with.\nMake sure they are similar to stones\nand able to be thrown. When you\nhave gathered these items, I will be\nhappy to teach you.	[爾克斯庫]\n一開始你需要 2 個 ^3355FF「加勒結晶」^000000\n和 2 個 ^3355FF「雪勒結晶」^000000。\n要確定它們跟石頭差不多、可以投擲。\n收集到這些道具後，我很樂意教你。
+say	[Alcouskou]\nIt seems you are not very experienced. . .\nWe may need some more time to consider you.	[爾克斯庫]\n看來你的經驗還不太夠……\n我們可能需要多一點時間考慮你。
+say	[Alcouskou]\nMost thieves and assassins\nhave the basic skills to do\nwell at their job. However,\nthe skills that I can teach them\ncannot be learned anywhere else.\nIf you every decide to	[爾克斯庫]\n大多數盜賊和刺客\n都具備做好本行的基本技能。\n但是，我能教的技能\n在其他地方都學不到。\n如果你哪天決定
+say	[Alcouskou]\nbecome a thief or assassin,\nor know someone who is,\ncome to me or send them to me.\nThese new skills should be\ntaught to all who want to learn them.	[爾克斯庫]\n成為盜賊或刺客，\n或認識這樣的人，\n就來找我，或叫他們來找我。\n這些新技能應該教給所有想學的人。
+say	[RuRumuni]\nI am a humble merchant here\nin Payon. I buy the leather\nhides of animals brought in by\nthe hunters and make leather\npouches to sell. I grew up\naround leather working and am quite good at it.	[魯魯穆尼]\n我是斐揚這裡的一個小商人。\n我向獵人收購動物的皮，\n做成皮袋來賣。\n我從小就跟皮革工藝為伍，手藝相當不錯。
+say	[RuRumuni]\nThere is a thief guild in the\narea of Morocc. I know one there\nthat sends me thieves in need\nof items I make such as a\n^3355FF' Leather Bag of Infinity '^000000.\nThey visit my store often.	[魯魯穆尼]\n夢羅克一帶有個盜賊公會。\n那裡有個人會介紹需要我做的東西，\n像是 ^3355FF「神奇皮革袋子」^000000的盜賊來找我。\n他們常來我的店。
+say	[RuRumuni]\nAhhh... You have come for a leather bag.\nVery good, very good.\nI will make you the leather bag\nright away if you wait just a bit.\nTuTak TuTak Shyuku Shyuku Shyuku\n- - - - -	[魯魯穆尼]\n啊啊……你是來拿皮袋的吧。\n很好，很好。\n稍等一下，我馬上幫你做皮袋。\n嘟嗒嘟嗒 咻咕咻咕咻咕\n－－－－－
+say	[RuRumuni]\nOkay, here it is all done.\nTake this leather bag\nto the Thief guild's Alcouskou\nIf you take him this, he will\nteach you the skill that you \nwish to learn.	[魯魯穆尼]\n好，做好了。\n把這個皮袋拿去給盜賊公會的爾克斯庫。\n只要把這個交給他，\n他就會教你想學的技能。
+say	[RuRumuni]\nFind Alcouskou of the thief guild\nto place and order for a leather bag of infinity.\nYou should know that the leather bag of infinity\ntakes much time and skill to make.\nIn order to make such an item, you\nmust provide me with the materials.	[魯魯穆尼]\n要訂神奇皮革袋子，\n先去找盜賊公會的爾克斯庫。\n你要知道，神奇皮革袋子\n需要花很多時間和技術才做得出來。\n要做這種東西，你得提供我材料。
+say	The items needed as materials are\nthese items. ..\n^3355FF' Earthworm Peeling '^000000\n^3355FF' Cobweb '^000000\n^3355FF' Cactus Needle '^000000\nI need one of each.	需要的材料是這些東西……\n^3355FF「蚯蚓皮」^000000\n^3355FF「蜘蛛絲」^000000\n^3355FF「仙人掌刺」^000000\n各需要 1 個。
+say	[RuRumuni]\nHere is your leather bag of infinity.\nTake this to the Thief guilds\nAlcouskou and let him know \nthat you are now ready to learn\nthe skill.	[魯魯穆尼]\n這是你的神奇皮革袋子。\n把它拿去給盜賊公會的爾克斯庫，\n告訴他你已經準備好學技能了。
+say	[Meow]\nWhat...?! You forgot the\nawesome skill I taught you?\nTranscending's no excuse\nfor forgetting! Alright, so you\nwant me to teach you, eh?\nAlright, here's your lesson!	[喵嗚]\n什麼……？！你忘了我教你的厲害技能？\n轉生可不是忘記的藉口！\n好啦，你要我教你是吧？\n好，這就是你的課！
+say	^3355FF*BAM! BOOM! CRASH!*^000000	^3355FF＊砰！轟！嘩啦！＊^000000
+say	[Meow]\nDon't you dare get\nhoity-toity with me, just\nbecause you've been reborn!\nYou better remember how to\ndo that skill before I give\nyou another whupping!	[喵嗚]\n別以為轉生了\n就可以在我面前擺架子！\n在我再揍你一頓之前，\n你最好想起那招怎麼用！
+say	^3355FFYou miraculously recall\nthe Sight Blaster skill before\nMeow can administer another\nvicious beating to you.	^3355FF在喵嗚再狠狠修理你一頓之前，\n你奇蹟般地想起了火狩芽技能。
+say	[Meow]\nRemember now?\nGreat. Now I'm going\nback to taking a nap.\nIf you even think about\nbothering me, I'll make\nyou regret it. Mark my word!	[喵嗚]\n想起來了吧？\n很好。我要回去睡午覺了。\n你要是敢來吵我，\n我一定讓你後悔。記住我的話！
+say	[Meow]\nZzz... Zzz...\nCatherine... I'll\nmake you sorry for\nturning me into a kitty...\nI'm gonna... Gonna... Zzz...	[喵嗚]\n呼……呼……\n凱瑟琳……你把我變成小貓……\n我一定要讓你後悔……\n我要……要……呼……
+say	[Meow]\n*Yaaawn~*\nSo sleeepy...\nHm? Did you want\nto talk to me? Don't\nbother me if you've\ngot nothing to say!	[喵嗚]\n＊呵啊～＊\n好睏喔……\n嗯？你要跟我說話？\n沒事的話就別來煩我！
+menu	A cat?	一隻貓？
+menu	Now I'm sleepy, too...	我也開始想睡了……
+say	[Meow]\nYeah. Yeah, I'm a cat.\nFor now, anyway. Damn that\nCatherine! She turned me into\nthis form when I borrowed some\ngemstones without her consent.\nI was gonna tell her!	[喵嗚]\n對。對啦，我是貓。\n至少現在是。可惡的凱瑟琳！\n我只是沒經她同意借了一些魔力礦石，\n她就把我變成這副模樣。\n我本來就要跟她說的啊！
+say	[Meow]\nOnce I become human\nagain and regain my powers,\nI'm gonna go freakin' buck\nwild. Catherine, you, everyone.\nYou're all turning into cats!	[喵嗚]\n等我變回人、\n找回我的力量，\n我一定要大鬧一場。\n凱瑟琳、你，還有所有人。\n通通都給我變成貓！
+say	[Meow]\nHah! Yeah...\nTaking a nap sounds like\nthe best idea I've hear--oh.\nWait. You're a Wizard, right?\nI was so sleepy, I didn't even\nnotice. Ah, this is good~	[喵嗚]\n哈！是啊……\n睡個午覺聽起來是我聽過最好的點——喔。\n等等。你是巫師對吧？\n我太睏了，都沒注意到。\n啊，這樣正好～
+say	[Meow]\nNow, I'm supposed to be\nteaching Wizards this new\nskill on behalf of the Wizard\nGuild. Although I don't really\nwant to, I pretty much don't have a choice. So what do you say?	[喵嗚]\n我現在應該要代表巫師公會\n教巫師們這個新技能。\n雖然我不太想教，\n但我幾乎沒有選擇。\n你覺得怎麼樣？
+menu	Nah, I'm too sleepy...	不了，我太睏了……
+menu	Sure, I'd like to learn a new skill.	好啊，我想學新技能。
+say	[Meow]\n^333333*Yaaaawn*^000000\nAlright. If you wanna\nlearn it later, then come\nback and remind me about\nthe skill. Well then, back to\nnapping... Zzz... Zzz...	[喵嗚]\n^333333＊呵啊～＊^000000\n好吧。如果你之後想學，\n再回來提醒我這個技能。\n那麼，繼續睡午覺……\n呼……呼……
+say	[Meow]\nReally? Fine, fine.\nJust so you know, I'm\nonly teaching this skill so\nthat Catherine will return me\nto my human form. It's too\nhumiliating to just be a cat!	[喵嗚]\n真的？好啦好啦。\n先跟你說清楚，\n我教這個技能只是為了讓凱瑟琳把我變回人形。\n只當一隻貓實在太丟臉了！
+say	[Meow]\nWait, now that I think\nabout it, that dog Maria has\nbeen hanging about Catherine\nfor the longest time, but she's\nnever regained her human form.\nN-no! I can't lose hope now!	[喵嗚]\n等等，現在想想，\n那隻狗瑪莉亞已經跟在凱瑟琳身邊好久了，\n卻一直沒變回人形。\n不、不行！我現在不能放棄希望！
+say	[Meow]\nOh, let's just get this over\nwith. Now, you're aware that we\nWizards have great long range\nattack skills, but we're weak\nin short range battles, right?	[喵嗚]\n喔，趕快把這件事解決吧。\n你知道我們巫師擁有強大的遠距離攻擊技能，\n但不擅長近身戰，對吧？
+say	[Meow]\nThis new skill that I am\ngoing to teach you has been\ndesigned to compensate the\nWizard class's weakness in\nclose range combat. First,\nyou chant the spell...	[喵嗚]\n我要教你的這個新技能，\n是為了彌補巫師在近身戰上的弱點而設計的。\n首先，你要詠唱咒文……
+say	[Meow]\nThen, for the skill's duration,\nyou will be protected by a shield that will push back and damage\nenemies that approach too closely. Doesn't that sound really useful\nin heated battle situations?	[喵嗚]\n然後，在技能持續期間，\n你會受到一層護盾保護，\n把靠得太近的敵人擊退並造成傷害。\n在激烈的戰鬥中，聽起來是不是很有用？
+menu	I can push enemies away?	我能把敵人推開？
+say	[Meow]\nSure you can, well, once you\nlearn the skill. Hmm, but you\nneed to have a good grasp on\npush back theory before you can\nlearn the skill. Hmm, you might\nneed a better explanation...	[喵嗚]\n當然可以，只要學會這個技能的話。\n嗯，不過要學這個技能，\n你得先充分理解擊退的原理。\n嗯，你可能需要更好的說明……
+say	[Meow]\nYou know what? Knights are\npretty much experts with skills\nthat push enemies back, so go\nand find one who'll explain Push Back theory to you in Prontera.	[喵嗚]\n你知道嗎？騎士幾乎都是擊退技能的專家，\n去普隆德拉找個騎士\n跟你解釋擊退的原理吧。
+say	[Meow]\nCheck the 11 o' clock\ndirection on your Mini-Map\nin Prontera to find the Knight\nChivalry. Someone there should\nbe willing to teach you more\nabout Push Backs in skills...	[喵嗚]\n在普隆德拉看看小地圖上的 11 點鐘方向，\n就能找到騎士團。\n那裡應該有人願意教你\n更多關於技能擊退的知識……
+say	[Meow]\nWhat are you still doing\nhere? Didn't I tell you to go\nto the Prontera Chivalry and\nask someone there to teach\nyou about Push Back theory?	[喵嗚]\n你還在這裡幹嘛？\n我不是叫你去普隆德拉騎士團，\n請那裡的人教你擊退的原理嗎？
+say	[Meow]\nHm? Oh good, you learned\nthe basics for pushing back\nenemies. Now you're almost\nready to learn the skill that\nI'm supposed to teach you.	[喵嗚]\n嗯？喔很好，你學會擊退敵人的基礎了。\n現在你差不多準備好\n學我要教你的技能了。
+say	[Meow]\nI'm no philanthropist, so\nI expect some tuition for all\nof my instruction and effort!\nMmm, what would be good for\nmy payment? Ah, I'm low on\nenchanted stones right now~	[喵嗚]\n我可不是慈善家，\n我的教導和辛勞可是要收學費的！\n嗯，要收什麼當報酬好呢？\n啊，我現在剛好缺魔力礦石～
+say	[Meow]\nGo and bring me\n^FF000010 Crystal Blues^000000,\n^FF000010 Green Lives^000000,\n^FF000010 Red Bloods^000000 and\n^FF000010 Winds of Verdure^000000.	[喵嗚]\n去帶來\n^FF000010 個水靈礦石^000000、\n^FF000010 個地靈礦石^000000、\n^FF000010 個火靈礦石^000000和\n^FF000010 個風靈礦石^000000。
+say	[Meow]\nIt's not that much,\nso don't complain and\ncome back as soon as you\ncan. While you're out there,\nI'm going to take another nap~	[喵嗚]\n又不是很多，\n別抱怨，盡快回來。\n你出去的時候，我要再睡個午覺～
+say	[Meow]\n^333333*Yaaaaaawn~*^000000 Hm?\nH-how dare you come\nback without everything\nI asked you for?! You\nforgot what to bring,\ndidn't you? Grrrr...	[喵嗚]\n^333333＊呵啊啊啊～＊^000000嗯？\n你、你竟敢沒帶齊我要的東西就回來？！\n你忘了要帶什麼對吧？\n咕嚕嚕……
+say	[Meow]\nI said to bring\n^ff000010 Crystal Blues^000000,\n^ff000010 Green Lives^000000,\n^ff000010 Red Bloods^000000 and\n^ff000010 Winds of Verdure^000000!	[喵嗚]\n我說要帶\n^ff000010 個水靈礦石^000000、\n^ff000010 個地靈礦石^000000、\n^ff000010 個火靈礦石^000000和\n^ff000010 個風靈礦石^000000！
+say	[Meow]\nDon't forget this time!\nAnd don't even think of\nwaking me up until you\nfind everything I asked for!	[喵嗚]\n這次別再忘了！\n在找齊我要的東西之前，\n想都別想叫醒我！
+say	[Meow]\n*Yaaaawn~* Wh-wha?\nOh, it's you. So did you\nbring the stones I wanted?\nMmm. Good, let me see if\nyou brought them all...\nOne, two, three...	[喵嗚]\n＊呵啊～＊什、什麼？\n喔，是你啊。我要的礦石帶來了嗎？\n嗯。很好，讓我看看有沒有帶齊……\n一、二、三……
+say	[Meow]\n.................\nScrew it. I don't feel\nlike counting this all.\nLet me just take these,\nand teach you the skill\nso I can go back to sleep.	[喵嗚]\n………………\n算了。我懶得全部數完。\n我就直接收下，\n教你技能，然後回去睡覺。
+say	[Meow]\nThis skill is called,\n''^FF0000Sight Blaster^000000.'' Pretty\ncool, eh? Anyway, it's a Fire\nattribute skill that requires\nyou to cast Sight before you\ncan activate it. Now try it.	[喵嗚]\n這個技能叫做「^FF0000火狩芽^000000」。\n很酷吧？總之，\n這是火屬性的技能，\n必須先施展火狩才能發動。\n現在試試看。
+say	^3355FF*BAM! BOOM!*^000000	^3355FF＊砰！轟！＊^000000
+say	[Meow]\n......\nHuh. Not exactly right,\nbut not too bad for a first\ntry. Remember to will the\npush back to happen. Ergh,\nlet's try it once again, okay?	[喵嗚]\n……\n嗯。不太對，\n但以第一次來說還不錯。\n記得要用意念讓它擊退。\n唉，我們再試一次，好嗎？
+say	[Meow]\nYou gotta will it.\nPush! Push with\nyour freakin' mind!\nWell, push the flames\nyou summoned with Sight\nwith your mind. Not that hard!	[喵嗚]\n你要用意念。\n推！用你的腦袋給我推！\n就是用意念推動你用火狩召喚出來的火焰。\n沒那麼難！
+say	[Meow]\nFinally...!\nYou actually learned it!\nThat took way too much effort,\nbut at least we're done here.	[喵嗚]\n終於……！\n你真的學會了！\n費了我太多力氣，\n不過至少我們結束了。
+say	[Meow]\nI'm so tired from all of\nthis teaching. I think I'll\ntake a well deserved nap\nright now. Go on your way,\nand if you know any Wizards,\nsend 'em to me, I guess.	[喵嗚]\n教了這麼久，我好累。\n我想現在就來睡個應得的午覺。\n你走吧，如果你認識其他巫師，\n就叫他們來找我吧，大概。
+say	[Meow]\nHah! Yeah...\nTaking a nap sounds like\nthe best idea I've heard\nall day. Hm. ^333333*Yaaawwn~*^000000\nThere we go, time to sleep...\nZzzzzzzZZZzzz... ZzZzzzz...	[喵嗚]\n哈！是啊……\n睡個午覺聽起來是我今天聽過最好的點子。\n嗯。^333333＊呵啊～＊^000000\n好了，該睡了……\n呼呼呼呼呼……呼呼呼……
+say	[Simon]\nAh, you must be a skilled\npractitioner of magic. Mmm,\nyou must one of those Wizards.\nHigh Wizards? I can't really\ntell the difference. Ah, may\nI be of service to you?	[賽蒙]\n啊，你一定是個技藝高超的魔法使用者。\n嗯，你一定是那種巫師吧。\n超魔導師？我分不太出來。\n啊，有什麼我能為你效勞的嗎？
+menu	I'm fine, thank you.	我沒事，謝謝。
+menu	I want to learn about push backs.	我想學擊退的知識。
+say	[Simon]\nI'm surprised that you chose\nto practice magic: judging\nfrom your build, I'd say that\nyou'd be well suited to wielding a sword. Haha, but that's just\na humble Knight's opinion.	[賽蒙]\n真意外你選了學魔法：\n從你的體格來看，我會說你很適合用劍。\n哈哈，不過這只是一介騎士的淺見。
+say	[Simon]\nWait, are you asking me\nto teach you a Push-Back\nattack technique? You can\ndefend yourself using spells\nlike Fire Wall or Fire Bolt\nmuch more effectively, right?	[賽蒙]\n等等，你是要我教你擊退的攻擊技巧？\n你用火焰之壁或火箭術這類法術\n來保護自己有效多了，不是嗎？
+menu	But at close range...	可是在近距離時……
+say	[Simon]\nOh, I see. Yeah, Wizards\naren't very effective in close\nrange battles. Okay, I can see\nwhy you'd want to learn some\nPush-Back technique. Alright,\nI can teach you a few basics.	[賽蒙]\n喔，我懂了。對啊，\n巫師在近身戰中不太吃香。\n好，我明白你為什麼想學擊退的技巧了。\n好吧，我可以教你一些基礎。
+say	[Simon]\nNow, every adventurer knows\nthe fundamentals of attacking.\nYou strike, and then ready your\nnext action, which is either\nanother strike, a dodge or a\nguard. Simple stuff, right?	[賽蒙]\n每個冒險者都懂攻擊的基本功。\n出擊，然後準備下一個動作，\n可能是再攻擊、閃避或防禦。\n很簡單，對吧？
+say	[Simon]\nTo push an enemy back, you've\ngot to attack using a strike\nwith continuous force. It's all\nin the follow through. Now, if\nyou strike the head, the push\ndistance will be too short.	[賽蒙]\n要把敵人擊退，\n你得用持續施力的打擊來攻擊。\n關鍵在於順勢送出去。\n如果打頭部，擊退的距離會太短。
+say	[Simon]\nIf you deliver a pushing\nstrike to the legs, your\nenemy will fall towards you.\nThe best target for pushing\nattacks is the torso since it\nallows more control of the push.	[賽蒙]\n如果用推擊打腿，\n敵人會往你這邊倒過來。\n擊退攻擊最好的目標是軀幹，\n因為那樣最能控制擊退的方向。
+say	[Simon]\nWell, I've explained\npushing as best as I can.\nConcentrate and practice the\ntheory on your own, and you\nshould be able to do it. Good luck on your travels, adventurer~	[賽蒙]\n好了，擊退我已經盡我所能解釋了。\n集中精神，自己練習這個原理，\n應該就做得到。\n祝你旅途順利，冒險者～
+say	[Simon]\nMake no mistake:\nswordplay is an art.\nThe techniques may seem\nbrutish at first glance, but\nthere's a keen strategy that\nKnights innately understand.	[賽蒙]\n別誤會：劍術是一門藝術。\n那些技巧乍看之下或許很粗暴，\n但其中有騎士與生俱來就懂的敏銳策略。

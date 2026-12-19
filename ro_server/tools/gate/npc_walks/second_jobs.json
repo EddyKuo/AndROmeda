@@ -1,0 +1,1454 @@
+{
+  // Second-job change quests (upstream/rathena/npc/jobs/2-1, jobs/2-2; the renewal crusader NPC placement in
+  // npc/re/jobs/2-2/crusader.txt). Every walk starts from the crawl character (a novice, base 99, job 50, 10M zeny,
+  // npc_coverage.py prepare): "@job N" to the first job, "@jlvl 49" (or 39) and "@allskill", which leaves SkillPoint
+  // at 0 as the guilds require. Answers, items and variables come from the rathena scripts (file:line in comments).
+  // Arenas that start from a waiting room (the walker cannot join a chat room) are skipped by setting the quest
+  // variable and quest log the arena would leave (@set, @setquest, @erasequest). rand() quizzes rely on
+  // RO_SCRIPT_RAND=cycle and the walk order in this file; keep the order.
+  "walks": [
+    // ---- Knight (upstream/rathena/npc/jobs/2-1/knight.txt) ----
+    // KNIGHT_Q runs 0..14 through six NPCs in prt_in. The two arenas start from waiting rooms (Windsor Benedict#knt
+    // knight.txt:1226-1247, the 5-minute Warp#knt touch at :1993-2001), which the walker cannot join, so the walk sets
+    // the state those arenas leave (KNIGHT_Q and the quest log) with GM commands and goes on.
+    // "@job 1" + "@jlvl 49" + "@allskill" leaves SkillPoint at 0 (checked by the parent run).
+    {
+      "name": "knight-job50",
+      "sources": ["upstream/rathena/npc/jobs/2-1/knight.txt:45-466", "upstream/rathena/npc/jobs/2-1/knight.txt:469-2500"],
+      "start": ["@job 1", "@jlvl 49", "@allskill", "@str 99", "@item 999 1"],
+      "steps": [
+        // "I want to change my job to a Knight.", "Yes, I would like to apply." -> KNIGHT_Q 1, quest 9000 (knight.txt:102-139)
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [1, 1] },
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101 },
+        // "I would like to take the test."; JobLevel 50 skips the item test: KNIGHT_Q 4 (knight.txt:527-566)
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107, "answers": [1] },
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107 },
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101 },
+        // quiz with a wrong first answer -> KNIGHT_Q 5 (knight.txt:809, :866-869)
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91, "answers": [1, 1] },
+        // "I wish to take the test again." then the right answers 4,3,3,1,2,1,1,1 -> KNIGHT_Q 6, quest 9004 (knight.txt:841-1000)
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91, "answers": [1, 4, 3, 3, 1, 2, 1, 1, 1] },
+        // "Sir Siracuse sent me to you." -> KNIGHT_Q 7, quests 9005/9006, warp to job_knt (knight.txt:1099-1133)
+        { "npc": "Sir Windsor", "map": "prt_in", "x": 79, "y": 94, "answers": [1], "expectWarp": true },
+        // the arena host: "What kind of test is this?", then "I'd like to leave." (knight.txt:1153-1224)
+        { "npc": "Knight Windsor", "map": "job_knt", "x": 89, "y": 106, "answers": [1] },
+        { "npc": "Knight Windsor", "map": "job_knt", "x": 89, "y": 106, "answers": [3], "expectWarp": true },
+        // KNIGHT_Q 7: "I want to try again!" (knight.txt:1105-1132), and out again
+        { "npc": "Sir Windsor", "map": "prt_in", "x": 79, "y": 94, "answers": [1], "expectWarp": true },
+        { "npc": "Knight Windsor", "map": "job_knt", "x": 89, "y": 106, "answers": [3], "expectWarp": true },
+        // the arena (waiting room) would set KNIGHT_Q 8 and change quest 9006 to 9007 (knight.txt:1408-1428)
+        { "commands": ["@set KNIGHT_Q 8", "@erasequest 9006", "@setquest 9007"] },
+        // "Sir Windsor told me to--", then the etiquette quiz all wrong: KNIGHT_Q 9 (knight.txt:1543-1740)
+        { "npc": "Lady Amy", "map": "prt_in", "x": 69, "y": 107, "answers": [1, 1, 2, 3, 2, 2, 1, 1, 3, 2, 1] },
+        // KNIGHT_Q 9: retry with one point missing (90): KNIGHT_Q 10, quest 9009 (knight.txt:1588, :1619-1729)
+        { "npc": "Lady Amy", "map": "prt_in", "x": 69, "y": 107, "answers": [1, 1, 1, 1, 1, 1, 2, 3, 1, 1, 2] },
+        // "Lady Amy sent me." -> KNIGHT_Q 11, warp into the patience room (knight.txt:1858-1891)
+        { "npc": "Sir Edmond", "map": "prt_in", "x": 70, "y": 99, "answers": [1], "expectWarp": true },
+        // KNIGHT_Q 11: "I'm sorry, I didn't mean to..." warps back in (knight.txt:1899-1917)
+        { "npc": "Sir Edmond", "map": "prt_in", "x": 70, "y": 99, "answers": [1], "expectWarp": true },
+        // the room's exit opens after 5 minutes (Timer#knt OnTimer300000, Warp#knt OnTouch knight.txt:1993-2001)
+        { "commands": ["@set KNIGHT_Q 12", "@erasequest 9010", "@setquest 9011"] },
+        // "I would like to take the test..." then answers worth 20 points: KNIGHT_Q 13 (knight.txt:2127, :2190-2455)
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92, "answers": [1, 1, 1, 1, 1] },
+        // "I've been thinking a lot." then 5 points (+5 -5 +5): KNIGHT_Q 14, quest 9012 (knight.txt:2163, :2425-2427)
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92, "answers": [1, 3, 2, 3, 1] },
+        // KNIGHT_Q 14, JobLevel 50: job change (knight.txt:304-441)
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101 },
+        // as a Knight: every examiner's BaseJob == Job_Knight branch; Sir Gray sells a Claymore for Steel + 74000z (knight.txt:2009-2088)
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101 },
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107 },
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91 },
+        { "npc": "Sir Windsor", "map": "prt_in", "x": 79, "y": 94 },
+        { "npc": "Lady Amy", "map": "prt_in", "x": 69, "y": 107 },
+        { "npc": "Sir Edmond", "map": "prt_in", "x": 70, "y": 99 },
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92, "answers": [1] },
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92, "answers": [2] }
+      ]
+    },
+    {
+      "name": "knight-job40",
+      "sources": ["upstream/rathena/npc/jobs/2-1/knight.txt:45-2500"],
+      // both item lists of Sir Andrew's rand(1,2) (knight.txt:576-581), 5 each
+      "start": ["@job 1", "@jlvl 39", "@allskill", "@str 99",
+                "@item 1040 5", "@item 7006 5", "@item 931 5", "@item 1057 5", "@item 903 5", "@item 1028 5",
+                "@item 1042 5", "@item 950 5", "@item 1032 5", "@item 966 5", "@item 7031 5", "@item 946 5"],
+      "steps": [
+        // KNIGHT_Q 0 as a Swordman: the other examiners' "not yet" lines
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107 },
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91 },
+        { "npc": "Sir Windsor", "map": "prt_in", "x": 79, "y": 94 },
+        { "npc": "Lady Amy", "map": "prt_in", "x": 69, "y": 107 },
+        { "npc": "Sir Edmond", "map": "prt_in", "x": 70, "y": 99 },
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92 },
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [1, 1] },
+        // KNIGHT_Q 1 at the later examiners: "I would like to take the test..." (knight.txt:742-776, :1080-1098, :1515-1542, :1829-1857)
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91, "answers": [1] },
+        { "npc": "Sir Windsor", "map": "prt_in", "x": 79, "y": 94, "answers": [1] },
+        { "npc": "Lady Amy", "map": "prt_in", "x": 69, "y": 107, "answers": [1] },
+        { "npc": "Sir Edmond", "map": "prt_in", "x": 70, "y": 99, "answers": [1] },
+        // JobLevel 40: the item test, KNIGHT_Q 2 or 3 by rand (knight.txt:576-584)
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107, "answers": [1] },
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101 },
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91, "answers": [1] },
+        // items handed in: KNIGHT_Q 4, quest 9003 (knight.txt:607-631)
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107 },
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107 },
+        // "Sir Andrew sent me..." then the right answers: KNIGHT_Q 6 (knight.txt:809, :866-1000)
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91, "answers": [1, 4, 3, 3, 1, 2, 1, 1, 1] },
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91 },
+        { "npc": "Sir Windsor", "map": "prt_in", "x": 79, "y": 94, "answers": [1], "expectWarp": true },
+        { "npc": "Knight Windsor", "map": "job_knt", "x": 89, "y": 106, "answers": [2] },
+        { "npc": "Knight Windsor", "map": "job_knt", "x": 89, "y": 106, "answers": [3], "expectWarp": true },
+        { "commands": ["@set KNIGHT_Q 8", "@erasequest 9006", "@setquest 9007"] },
+        // the full-score etiquette answers (100): 2,1,1,1,1,2,3,1,1,2 (knight.txt:1619-1726)
+        { "npc": "Lady Amy", "map": "prt_in", "x": 69, "y": 107, "answers": [1, 2, 1, 1, 1, 1, 2, 3, 1, 1, 2] },
+        { "npc": "Lady Amy", "map": "prt_in", "x": 69, "y": 107 },
+        { "npc": "Sir Edmond", "map": "prt_in", "x": 70, "y": 99, "answers": [1], "expectWarp": true },
+        { "commands": ["@set KNIGHT_Q 12", "@erasequest 9010", "@setquest 9011"] },
+        { "npc": "Sir Edmond", "map": "prt_in", "x": 70, "y": 99 },
+        // 0 points (case 1 / "I can protect myself.", case 2 / "My friends.") passes at once (knight.txt:2411-2424)
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92, "answers": [1, 1, 2, 2, 1] },
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92 },
+        // KNIGHT_Q 14 with JobLevel 40: the JobLevel != 50 line (knight.txt:326-337)
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101 }
+      ]
+    },
+    {
+      "name": "knight-refused",
+      "sources": ["upstream/rathena/npc/jobs/2-1/knight.txt:45-140"],
+      "start": [],
+      "steps": [
+        // a Novice: the three entries of the Novice menu (knight.txt:66-91)
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [1] },
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [2] },
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [3] },
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107 },
+        { "npc": "Sir Siracuse", "map": "prt_in", "x": 71, "y": 91 },
+        { "npc": "Lady Amy", "map": "prt_in", "x": 69, "y": 107 },
+        { "npc": "Sir Edmond", "map": "prt_in", "x": 70, "y": 99 },
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92 },
+        // another class (Mage): the else branches
+        { "commands": ["@job 2"], "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101 },
+        { "npc": "Sir Andrew", "map": "prt_in", "x": 75, "y": 107 },
+        { "npc": "Sir Gray", "map": "prt_in", "x": 87, "y": 92 },
+        // a Swordman at job 29: JobLevel < 40 (knight.txt:125-131); "Just visiting." (knight.txt:102)
+        { "commands": ["@job 1", "@jlvl 28", "@allskill"], "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [1, 1] },
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [2] },
+        { "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [1, 2] },
+        // job 40 with skill points left (knight.txt:132-137)
+        { "commands": ["@jlvl 11", "@skpoint 5"], "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101, "answers": [1, 1] },
+        // Swordman High (Upper 1) is turned away (knight.txt:47-53)
+        { "commands": ["@job 4002"], "npc": "Chivalry Captain", "map": "prt_in", "x": 88, "y": 101 }
+      ]
+    },
+    // ---- Priest (upstream/rathena/npc/jobs/2-1/priest.txt) ----
+    // PRIEST_Q: 1..4 the pilgrimage to the three Ascetics (F_FatherRub/F_MotherMart/F_FatherYos, priest.txt:1727-1860,
+    // called by re/jobs/1-1/acolyte.txt:113-330), 5..6 the job_prist test, 7..8 Sister Cecilia's quiz, 9 the change.
+    // In job_prist the zombie hall needs 13 kills of script-labelled monsters and the exits are OnTouch warps (prst1_1,
+    // prst3_1): a touch step cannot be used on a warp that changes map or moves the character far, so the walks @warp
+    // past the halls and set what prst3_1 sets (priest.txt:1708-1721).
+    // Peter S. Alberto's "I'm ready." disables him and enables Peter S. Alberto#2 until prst1_1 or the 5-minute timer
+    // puts it back (priest.txt:948-954, :1139-1155); NPC state is not restored between walks, so only the last priest
+    // walk takes that entry.
+    {
+      "name": "priest-job40",
+      "sources": ["upstream/rathena/npc/jobs/2-1/priest.txt:35-1030", "upstream/rathena/npc/re/jobs/1-1/acolyte.txt:113-330"],
+      "start": ["@job 4", "@jlvl 39", "@allskill"],
+      "steps": [
+        // "I want to be a Priest.", "Yes, I do." -> PRIEST_Q 1, quests 8009 -> 8010 (priest.txt:214-316)
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1, 1] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1] },
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24 },
+        // the pilgrimage, in order: PRIEST_Q 2, 3, 4
+        { "npc": "Ascetic", "map": "prt_fild03", "x": 365, "y": 255 },
+        { "npc": "Ascetic", "map": "prt_fild03", "x": 365, "y": 255 },
+        { "npc": "Ascetic", "map": "moc_fild07", "x": 41, "y": 355 },
+        { "npc": "Ascetic", "map": "moc_fild07", "x": 41, "y": 355 },
+        { "npc": "Ascetic", "map": "prt_fild00", "x": 208, "y": 218 },
+        { "npc": "Ascetic", "map": "prt_fild00", "x": 208, "y": 218 },
+        // PRIEST_Q 4 -> 5, quest 8011; "Give me a minute." (priest.txt:394-426)
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [2] },
+        // PRIEST_Q 5: "I'm ready." warps to job_prist (priest.txt:427-445)
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1], "expectWarp": true },
+        // "Yes, I do." then "Please hold on." -> PRIEST_Q 6 (priest.txt:912-962)
+        { "npc": "Peter S. Alberto", "map": "job_prist", "x": 24, "y": 187, "answers": [1, 2] },
+        // PRIEST_Q 6: "Please hold on." (priest.txt:976-1007)
+        { "npc": "Peter S. Alberto", "map": "job_prist", "x": 24, "y": 187, "answers": [2] },
+        // past the zombie hall: the demon temptations (OnTouch, 8x1 areas), each refused (priest.txt:1312-1600)
+        { "commands": ["@warp job_prist 168 17"] },
+        // the demon temptations (Deviruchi#prst ... Baphomet#prst, priest.txt:1312-1600) use monster sprites (1109, 1046,
+        // 1272, 736): the walker does not find them as NPCs at their cells, so they are left out
+        // what prst3_1 sets at the end of the mummy hall (priest.txt:1714-1719), from quest 8011 (no zombie hall entered)
+        { "commands": ["@set PRIEST_Q 7", "@erasequest 8011", "@setquest 8013", "@warp prt_church 16 37"] },
+        // PRIEST_Q 7 -> quest 8014; first answer wrong: PRIEST_Q 8 (priest.txt:691-726)
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24, "answers": [2] },
+        // PRIEST_Q 8: all right but "No." at the end (priest.txt:811-829)
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24, "answers": [1, 2, 1, 1, 2, 2, 1, 2] },
+        // right answers: PRIEST_Q 9, quest 8015 (priest.txt:721-814)
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24, "answers": [1, 2, 1, 1, 2, 2, 1, 1] },
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24 },
+        // job change, JobLevel < 50 gets a Book (priest.txt:492-527)
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41 },
+        // as a Priest: health, help an Acolyte without a Rosary, a heal (priest.txt:60-114)
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [2, 1] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [2, 2] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [3] },
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24 },
+        { "npc": "Ascetic", "map": "prt_fild03", "x": 365, "y": 255 },
+        // Gloomy Wizard's Priest branch (wizard.txt:475-484)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24 }
+      ]
+    },
+    {
+      "name": "priest-refused",
+      "sources": ["upstream/rathena/npc/jobs/2-1/priest.txt:35-345", "upstream/rathena/npc/jobs/2-1/priest.txt:535-611"],
+      "start": [],
+      "steps": [
+        // a Novice (priest.txt:116-148, :540-558)
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [2] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [3] },
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24 },
+        // another class: "Information about Priests." / "Nothing." (priest.txt:149-200, :559-575)
+        { "commands": ["@job 1"], "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [2] },
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24, "answers": [1] },
+        // an Acolyte at job 29 (priest.txt:230-237), "How are you, Father?" (:324)
+        { "commands": ["@job 4", "@jlvl 28", "@allskill"], "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1, 1] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [2] },
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1, 2] },
+        // skill points left (priest.txt:238-243)
+        { "commands": ["@jlvl 11", "@skpoint 5"], "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1, 1] },
+        // Sister Cecilia at PRIEST_Q 0: "I wish to become a Priest." / "Nothing." (priest.txt:586-610)
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24, "answers": [1] },
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24, "answers": [2] },
+        { "npc": "Ascetic", "map": "prt_fild03", "x": 365, "y": 255 },
+        // Acolyte High (Upper 1) (priest.txt:39-47)
+        { "commands": ["@job 4005"], "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41 }
+      ]
+    },
+    {
+      "name": "priest-job50",
+      "sources": ["upstream/rathena/npc/jobs/2-1/priest.txt:204-290", "upstream/rathena/npc/jobs/2-1/priest.txt:847-1192", "upstream/rathena/npc/jobs/2-1/priest.txt:1312-1600"],
+      "start": ["@job 4", "@jlvl 49", "@allskill"],
+      "steps": [
+        // JobLevel 50 skips the pilgrimage: PRIEST_Q 5, quest 8011, "I am ready." warps to job_prist (priest.txt:264-284)
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41, "answers": [1, 1, 1], "expectWarp": true },
+        // "Yes, I do.", "I'm ready." -> quest 8012, warp into the zombie hall (lands on Zombie Info's OnTouch, priest.txt:1166-1191)
+        { "npc": "Peter S. Alberto", "map": "job_prist", "x": 24, "y": 187, "answers": [1, 1], "expectWarp": true },
+        // Peter S. Alberto#2 stands in for him while the hall runs (priest.txt:1036-1076)
+        { "npc": "Peter S. Alberto#2", "map": "job_prist", "x": 23, "y": 187 },
+        { "commands": ["@warp job_prist 168 17"] },
+        // the demon temptations (Deviruchi#prst ... Baphomet#prst, priest.txt:1312-1600) use monster sprites (1109, 1046,
+        // 1272, 736): the walker does not find them as NPCs at their cells, so they are left out
+        { "commands": ["@set PRIEST_Q 7", "@erasequest 8012", "@setquest 8013", "@warp prt_church 16 37"] },
+        { "npc": "Sister Cecilia", "map": "prt_church", "x": 27, "y": 24, "answers": [1, 2, 1, 1, 2, 2, 1, 1] },
+        // JobLevel 50: a Bible (priest.txt:520-526)
+        { "npc": "High Bishop", "map": "prt_church", "x": 16, "y": 41 }
+      ]
+    },
+    // ---- Wizard (upstream/rathena/npc/jobs/2-1/wizard.txt) ----
+    // WIZ_Q: 1/2 the gem or crystal hand-in (rand, wizard.txt:157-170), 3..5 Gloomy Wizard's quiz (one of three sets by
+    // rand(1,3), wizard.txt:587-742), 6 the job_wiz arena (waiting room Arena Assistant, wizard.txt:1058-1111; the walk
+    // cannot join a waiting room), 7 the change. The arena's end state is reached by WIZ_Q2 > 6 plus a Worn Out Scroll
+    // (wizard.txt:908-930).
+    // Under RO_SCRIPT_RAND=cycle the quiz set follows the calls of wizard.txt:587 in the run: 1, 3, 2, 1 (ScriptRand.Cycle),
+    // and wizard.txt:160 rand(2) gives 0 then 1. The three wizard walks are written for that order (job50, job40, refused,
+    // nothing else talking to Gloomy Wizard before them); in another order the quiz answers do not fit and the walk
+    // still runs but stops passing the quiz.
+    // Right answers: set 1 4,1,2,4,3,2,2,3,2,1; set 2 3,1,2,4,1,2,4,4,3,3; set 3 1,2,3,4,2,4,4,2,1,2 (wizard.txt:592-741).
+    {
+      "name": "wizard-job50",
+      "sources": ["upstream/rathena/npc/jobs/2-1/wizard.txt:32-1056"],
+      "start": ["@job 2", "@jlvl 49", "@allskill"],
+      "steps": [
+        // "I want to become a Wizard.", "Yes, I do."; JobLevel 50: WIZ_Q 3, quest 9015 (wizard.txt:81-150)
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [1, 1] },
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        // "I would like to continue with the tests." then quiz set 1 (first rand(1,3) call): WIZ_Q 5 (wizard.txt:519-805)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2, 4, 1, 2, 4, 3, 2, 2, 3, 2, 1] },
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        // "I would like to listen.", then "butterflies": WIZ_Q 6, back to geffen (wizard.txt:826-888)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2, 2], "expectWarp": true },
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        // WIZ_Q 6: monster quiz all right (100), "Can I get another explanation?", "I'm too scared" -> geffen (wizard.txt:950-1044)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2, 4, 1, 3, 4, 2, 2], "expectWarp": true },
+        // 80 points, "Begin the test please." -> job_wiz (wizard.txt:981-1003)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [1, 4, 1, 3, 4, 1], "expectWarp": true },
+        { "npc": "Arena Assistant", "map": "job_wiz", "x": 50, "y": 165 },
+        // WIZ_Q2 == 6 (one room short): back into the arena (wizard.txt:891-906)
+        { "commands": ["@set WIZ_Q2 6"], "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "expectWarp": true },
+        // WIZ_Q2 7, "Worn Out Scroll..." without the scroll falls into the quiz; all wrong closes (wizard.txt:908-990)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2, 1, 1, 2, 1, 1] },
+        // with the scroll: WIZ_Q 7 (wizard.txt:922-930)
+        { "commands": ["@item 618 1"], "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2] },
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24 },
+        // job change (wizard.txt:396-441)
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24 }
+      ]
+    },
+    {
+      "name": "wizard-job40",
+      "sources": ["upstream/rathena/npc/jobs/2-1/wizard.txt:76-270", "upstream/rathena/npc/jobs/2-1/wizard.txt:396-441"],
+      // both hand-in lists of wizard.txt:157-170: Red/Blue/Yellow Gemstone 10 each, the four elemental crystals 5 each
+      "start": ["@job 2", "@jlvl 39", "@allskill", "@str 99",
+                "@item 716 10", "@item 717 10", "@item 715 10", "@item 991 5", "@item 993 5", "@item 990 5", "@item 992 5"],
+      "steps": [
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24 },
+        // JobLevel 40: WIZ_Q 1 or 2 by rand(2) (first call 0: WIZ_Q 2, quest 9014)
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [1, 1] },
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24 },
+        // the hand-in: WIZ_Q 3, quest 9015 (wizard.txt:192-269)
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        // quiz set 3 (second rand(1,3) call)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2, 1, 2, 3, 4, 2, 4, 4, 2, 1, 2] },
+        // WIZ_Q 5: "No, it's ok, I'm ready." -> WIZ_Q 6, job_wiz (wizard.txt:834-846)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [1], "expectWarp": true },
+        { "commands": ["@set WIZ_Q2 7", "@item 618 1"], "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2] },
+        // job change with JobLevel 40
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 }
+      ]
+    },
+    {
+      "name": "wizard-refused",
+      "sources": ["upstream/rathena/npc/jobs/2-1/wizard.txt:32-360", "upstream/rathena/npc/jobs/2-1/wizard.txt:451-890"],
+      "start": [],
+      "steps": [
+        // a Novice; Gloomy Wizard sends Novices out to geffen (wizard.txt:485-491)
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "expectWarp": true },
+        { "commands": ["@job 1"], "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24 },
+        // a Mage at job 29 (wizard.txt:103-112), "...nothing.", "On second thought"
+        { "commands": ["@job 2", "@jlvl 28", "@allskill"], "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [1, 1] },
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [2] },
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [1, 2] },
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24 },
+        // job 40, skill points left (wizard.txt:113-118)
+        { "commands": ["@jlvl 11", "@skpoint 5"], "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [1, 1] },
+        // second rand(2) call: WIZ_Q 1, quest 9013 (spending the 5 points on nothing: @skpoint -5)
+        { "commands": ["@skpoint -5"], "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [1, 1] },
+        // WIZ_Q 1 without the gems, then with them (wizard.txt:192-229)
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24 },
+        { "commands": ["@item 716 10", "@item 717 10", "@item 715 10"], "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        // "I want to live as a normal Mage." (wizard.txt:531)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [1] },
+        // quiz set 2 (third call) answered all 1: 10 points, WIZ_Q 4 (wizard.txt:816-818)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+        // WIZ_Q 4 at the Guildsman: hints without and with Apple Juice, "try again" (wizard.txt:280-357)
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [1] },
+        { "commands": ["@item 531 1"], "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [1] },
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37, "answers": [2] },
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [1] },
+        // WIZ_Q 4 retry, set 1 (fourth call) with the last two wrong: 80 passes on a retry (wizard.txt:745-782)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2, 4, 1, 2, 4, 3, 2, 2, 3, 1, 2] },
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        // WIZ_Q 5: "I would like to listen.", "Continue testing." -> job_wiz (wizard.txt:872-880)
+        { "npc": "Gloomy Wizard", "map": "gef_tower", "x": 102, "y": 24, "answers": [2, 1] },
+        { "npc": "Arena Assistant", "map": "job_wiz", "x": 50, "y": 165 },
+        // WIZ_Q 6 at the Guildsman, then Mage High (Upper 1, wizard.txt:33-42)
+        { "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 },
+        { "commands": ["@job 4003"], "npc": "Wizard Guildsman", "map": "gef_tower", "x": 111, "y": 37 }
+      ]
+    },
+    // ---- Blacksmith (upstream/rathena/npc/jobs/2-1/blacksmith.txt) ----
+    // Altiregen (Guildsman#BLS) gives the test, Geschupenschte (Guildsman#alberta) asks a merchant quiz picked by rand(2)
+    // and then a delivery picked by rand(1,5), the receiver (one of five towns) gives a voucher, Mitehmaeeuh (Blacksmith
+    // Guildsman#moc) asks a final quiz picked by rand(1,3), Altiregen changes the job.
+    // rand() answers in turn per call site (RO_SCRIPT_RAND=cycle), so the walk answers each quiz more than once with the
+    // answers of one question set: a period-2 (or period-3) cycle gives that set within 2 (or 3) talks. A talk that comes
+    // after the quiz was already passed lands in the next quest state, where that state's dialog has no menu (or one the
+    // answers fit), so the extra talks do no harm. Every delivery set's items are given up front and all five receivers
+    // are visited: only the one rand chose takes the item, the others answer their "not for me" branch.
+    {
+      "name": "blacksmith",
+      "sources": ["upstream/rathena/npc/jobs/2-1/blacksmith.txt:46-1644"],
+      "start": ["@job 5", "@jlvl 49", "@allskill", "@str 99",
+        // delivery sets of Geschupenschte's rand(1,5) (blacksmith.txt:584-595)
+        "@item 999 1", "@item 930 1", "@item 717 2", "@item 1610 1",
+        "@item 1001 2", "@item 932 1", "@item 912 1", "@item 1219 1",
+        "@item 1003 1", "@item 935 2", "@item 990 2", "@item 1119 1",
+        "@item 1002 1", "@item 2212 1", "@item 1713 1",
+        "@item 998 1", "@item 511 1", "@item 919 2", "@item 1122 1"],
+      "steps": [
+        // "What are the requirements?" then "Fill out Application." (blacksmith.txt:154, :161-178: BSMITH_Q 1, quest 2000)
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "answers": [2] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "answers": [1] },
+        // Geschupenschte: "Yes." (:344), then the rand(2) == 0 question set (:430-494): 4,3,1,1,4,2,2,3,4, any
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27, "answers": [1, 4, 3, 1, 1, 4, 2, 2, 3, 4, 1] },
+        // BSMITH_Q 2 (failed once) asks again without the "Yes." menu (:346-361); the same set again
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27, "answers": [4, 3, 1, 1, 4, 2, 2, 3, 4, 1] },
+        // BSMITH_Q 3 picks the delivery (:564-612); BSMITH_Q 4-8 takes the items: "Oh, I brought what you asked for." (:643)
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27, "answers": [2] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27, "answers": [2] },
+        // the five receivers; "I'm sure it's new" is entry 2 in each (:963, :1037, :1139, :1215, :1292)
+        { "npc": "Baisulist", "map": "geffen", "x": 46, "y": 164, "answers": [2] },
+        { "npc": "Wickebine", "map": "morocc", "x": 27, "y": 112, "answers": [2] },
+        { "npc": "Krongast", "map": "lighthalzen", "x": 209, "y": 80, "answers": [2] },
+        { "npc": "Talpiz", "map": "payon", "x": 214, "y": 79, "answers": [2] },
+        { "npc": "Bismarc", "map": "hugel", "x": 168, "y": 183, "answers": [2] },
+        // the voucher back to Geschupenschte: "Yes sir, here it is." (:866-883, BSMITH_Q 15)
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27, "answers": [1] },
+        // Altiregen at 15: "Grrr! Enough is enough!" first, then the other answer (:231-233, BSMITH_Q 16)
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "answers": [2] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "answers": [1] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28 },
+        // Mitehmaeeuh: "Yes", then rand(1,3) set 1 (:1401-1442): 4,1,2,4,3; three tries cover the period-3 cycle
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41, "answers": [1, 4, 1, 2, 4, 3] },
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41, "answers": [1, 4, 1, 2, 4, 3] },
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41, "answers": [1, 4, 1, 2, 4, 3] },
+        // BSMITH_Q 17 with the Hammer of Blacksmith: the job change (:260-291), then talks as a Blacksmith
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28 },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28 },
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41 },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27 }
+      ]
+    },
+    {
+      // the quiz sets the walk above may not reach: rand(2) == 1 set (:364-428) and Mitehmaeeuh's sets 2 and 3
+      // (:1444-1526), answered in turn after the state each needs is put in place by @set and the quest log commands
+      "name": "blacksmith-quizzes",
+      "sources": ["upstream/rathena/npc/jobs/2-1/blacksmith.txt:324-530", "upstream/rathena/npc/jobs/2-1/blacksmith.txt:1376-1563"],
+      "start": ["@job 5", "@jlvl 49", "@allskill"],
+      "steps": [
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "answers": [1] },
+        // rand(2) == 1 set: 4,1,4,3,1,4,2,3,1, any
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27, "answers": [1, 4, 1, 4, 3, 1, 4, 2, 3, 1, 1] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27, "answers": [4, 1, 4, 3, 1, 4, 2, 3, 1, 1] },
+        // straight to the final quiz (BSMITH_Q 16, quest 2014)
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41, "answers": [1, 3, 1, 1, 2, 1],
+          "commands": ["@set BSMITH_Q 16", "@setquest 2014"] },
+        // set 2: 3,1,any,2,1; set 3: 1,2,2,4,2 (the first question has two right answers, :1489-1492)
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41, "answers": [1, 1, 2, 2, 4, 2] },
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41, "answers": [1, 3, 1, 1, 2, 1] },
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41, "answers": [1, 1, 2, 2, 4, 2] },
+        // "No, not yet~" on a later talk if the quiz is still open
+        { "npc": "Blacksmith Guildsman", "map": "ein_in01", "x": 24, "y": 41, "answers": [2] }
+      ]
+    },
+    {
+      // job level under 40 (:184-190), then skill points left (:141-145)
+      "name": "blacksmith-requirements",
+      "sources": ["upstream/rathena/npc/jobs/2-1/blacksmith.txt:140-206"],
+      "start": ["@job 5", "@jlvl 29", "@allskill"],
+      "steps": [
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "answers": [1] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "answers": [3] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "commands": ["@skpoint 5"] }
+      ]
+    },
+    {
+      // the other classes at Altiregen and Geschupenschte (:47-139, :940), the Geffen guildsman's warp (:1598-1644)
+      "name": "blacksmith-other-classes",
+      "sources": ["upstream/rathena/npc/jobs/2-1/blacksmith.txt:47-139", "upstream/rathena/npc/jobs/2-1/blacksmith.txt:1598-1644"],
+      "start": [],
+      "steps": [
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28 },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 201, "y": 27 },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "commands": ["@job 1"] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "commands": ["@job 3"] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "commands": ["@job 2"] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "commands": ["@job 4"] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "commands": ["@job 6"] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "commands": ["@job 18"] },
+        { "npc": "Guildsman", "map": "ein_in01", "x": 18, "y": 28, "commands": ["@job 4001"] },
+        // "How to go to Einbroch", then "Yes!" pays 600 zeny and warps to izlude (:1611-1637)
+        { "npc": "Blacksmith Guildsman", "map": "geffen_in", "x": 109, "y": 170, "answers": [1] },
+        { "npc": "Blacksmith Guildsman", "map": "geffen_in", "x": 109, "y": 170, "answers": [2], "expectWarp": true }
+      ]
+    },
+    // ---- Hunter (upstream/rathena/npc/jobs/2-1/hunter.txt) ----
+    // The Hunter Guildsman asks a fixed quiz (no rand), the Guild Receptionist a delivery picked by rand(1,7) (all sets
+    // given up front, renewal and pre-renewal item ids both, checkre at :479-480), one of the two Hunters in Payon sends
+    // the character to job_hunte. The arena starts from a waiting room (Waiting Room#hnt, :1021-1037) the walk cannot
+    // join, and its switch and exit are enabled only by the arena manager, so the walk puts HNTR_Q 16 and quest 4012 in
+    // place, as the exit would (:1250-1259).
+    {
+      "name": "hunter",
+      "sources": ["upstream/rathena/npc/jobs/2-1/hunter.txt:81-1259"],
+      "start": ["@job 3", "@jlvl 49", "@allskill", "@str 99",
+        "@item 928 5", "@item 7030 5", "@item 1019 5", "@item 509 3",
+        "@item 925 3", "@item 932 5", "@item 511 3",
+        "@item 1013 3", "@item 937 3", "@item 919 3", "@item 507 5",
+        "@item 947 3", "@item 1021 3", "@item 7033 3", "@item 7032 3", "@item 914 10",
+        "@item 935 9", "@item 955 9", "@item 508 9",
+        "@item 913 3", "@item 938 1", "@item 948 1",
+        "@item 1027 2", "@item 942 1", "@item 1026 1"],
+      "steps": [
+        // "What are the requirements" first (:237-256)
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "answers": [2] },
+        // "Yes. That's what I'm here for.", "Yes~ Let's start now.", then a failing quiz (all first entries: 30 points,
+        // HNTR_Q 1, :407) and the retake with the scoring answers (:277-386): 2,2,2,2,1,2,1,1,1,2
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "answers": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "answers": [2, 2, 2, 2, 1, 2, 1, 1, 1, 2] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373 },
+        // HNTR_Q 2: "Yes, that is correct." picks the items (:456-533), the next talk hands them in (:534-608)
+        { "npc": "Guild Receptionist", "map": "hu_in01", "x": 382, "y": 382, "answers": [1] },
+        { "npc": "Guild Receptionist", "map": "hu_in01", "x": 382, "y": 382 },
+        { "npc": "Guild Receptionist", "map": "hu_in01", "x": 382, "y": 382 },
+        // HNTR_Q 10 goes to Hunter#htnGM, 11 to Hunter#htnGM2: "Begin test." at either (:631-677, :789-839); at HNTR_Q 12
+        // the second one offers the test again ("Begin test.", "Yes, let's start.", :876-923)
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7, "answers": [4] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31, "answers": [4, 1] },
+        // the arena guide (OnTouch 5x2): HNTR_Q 12 sets the save point (:968-985)
+        { "npc": "Guide", "map": "job_hunte", "x": 178, "y": 32, "touch": true },
+        // HNTR_Q 13 (failed once): "Resign." warps out (:986-1010)
+        { "npc": "Guide", "map": "job_hunte", "x": 178, "y": 32, "touch": true, "answers": [2],
+          "commands": ["@set HNTR_Q 13", "@warp job_hunte 176 22"] },
+        // arena passed (exit#hnttest, :1250-1254): HNTR_Q 16, quest 4011 -> 4012; the Hunter gives the Penetration (:933-940)
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31,
+          "commands": ["@set HNTR_Q 16", "@erasequest 4011", "@setquest 4012"] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31 },
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7 },
+        // HNTR_Q 17 with the Penetration: the job change (:164-195), then talks as a Hunter
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373 },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373 },
+        { "npc": "Guild Receptionist", "map": "hu_in01", "x": 382, "y": 382 },
+        { "npc": "Hunter Info", "map": "in_hunter", "x": 99, "y": 99 },
+        { "npc": "Job Change Location", "map": "pay_fild10", "x": 148, "y": 252 }
+      ]
+    },
+    {
+      // a 90-point quiz (:397-405), the receptionist's "Nope~~" twice (warp to hugel, :460-470), the test-giver menus
+      "name": "hunter-branches",
+      "sources": ["upstream/rathena/npc/jobs/2-1/hunter.txt:196-470", "upstream/rathena/npc/jobs/2-1/hunter.txt:626-960"],
+      "start": ["@job 3", "@jlvl 39", "@allskill"],
+      "steps": [
+        // 90 points: the last answer is wrong
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "answers": [1, 1, 2, 2, 2, 2, 1, 2, 1, 1, 1, 1] },
+        { "npc": "Guild Receptionist", "map": "hu_in01", "x": 382, "y": 382, "answers": [2, 2], "expectWarp": true },
+        // the test-givers' menu entries 1-3 at HNTR_Q 10 / 11 (:631-655, :789-813)
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7, "answers": [1], "commands": ["@set HNTR_Q 10"] },
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7, "answers": [2] },
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7, "answers": [3] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31 },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31, "answers": [1], "commands": ["@set HNTR_Q 11"] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31, "answers": [2] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31, "answers": [3] },
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7 },
+        // HNTR_Q 13: the menus of the retest (:698-750, :867-930), "Ah, wait" at the end
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7, "answers": [1], "commands": ["@set HNTR_Q 13"] },
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7, "answers": [2] },
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7, "answers": [3] },
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7, "answers": [4, 2] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31, "answers": [1] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31, "answers": [2] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31, "answers": [3] },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31, "answers": [4, 2] },
+        // HNTR_Q 17 without the Penetration (:156-163)
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@set HNTR_Q 17"] },
+        { "npc": "Hunter", "map": "payon_in03", "x": 131, "y": 7 },
+        { "npc": "Hunter", "map": "payon_in02", "x": 21, "y": 31 }
+      ]
+    },
+    {
+      // job level under 40 (:91-101), skill points left (:102-106), the other classes (:82-154)
+      "name": "hunter-requirements",
+      "sources": ["upstream/rathena/npc/jobs/2-1/hunter.txt:81-154"],
+      "start": [],
+      "steps": [
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373 },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@job 3", "@jlvl 29", "@allskill"] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@jlvl 20", "@skpoint 5"] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@job 1"] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@job 2"] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@job 4"] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@job 5"] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@job 6"] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@job 19"] },
+        { "npc": "Hunter Guildsman", "map": "hu_in01", "x": 386, "y": 373, "commands": ["@job 4001"] }
+      ]
+    },
+    // ---- Assassin (upstream/rathena/npc/jobs/2-1/assassin.txt) ----
+    // Most of this quest is OnTouch areas in in_moc_16. The quiz giver nameless_one has no sprite (-1, :664), so the walk
+    // cannot find it in view (Walk.cs asks for an NPC unit next to the cell): the main walk puts the quiz result in place
+    // (ASSIN_Q2 5, quest 8003, :1023-1025), and "assassin-quiz" tries the touch on its own. The Beholder arena starts from
+    // a waiting room (Standby Room#ASNTEST, :1099-1124), so the walk sets ASSIN_Q 3 and quest 8004 as the arena's last
+    // kill does (:1266-1276).
+    {
+      "name": "assassin",
+      "sources": ["upstream/rathena/npc/jobs/2-1/assassin.txt:50-2183"],
+      "start": ["@job 6", "@jlvl 49", "@allskill", "@str 99"],
+      "steps": [
+        // "Yes. I've picked my last pocket." (:249-261): quest 8001, into the guild
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [1] },
+        // Guildsman#ASN2 (OnTouch 2x2): "Yes, I am." with job level 50 (:530-556): ASSIN_Q 1, ASSIN_Q3 1, quest 8002
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 25, "y": 90, "touch": true, "answers": [1] },
+        // quiz passed (see above); Test Guide#ASN (OnTouch 4x4) explains the arena (:1138-1172)
+        { "npc": "Test Guide", "map": "in_moc_16", "x": 21, "y": 165, "touch": true,
+          "commands": ["@set ASSIN_Q2 5", "@erasequest 8002", "@setquest 8003"] },
+        // arena passed; Thomas (OnTouch 5x1) at ASSIN_Q 3 opens the maze and sets 4 (:1532-1578)
+        { "npc": "Thomas", "map": "in_moc_16", "x": 89, "y": 98, "touch": true,
+          "commands": ["@set ASSIN_Q 3", "@erasequest 8003", "@setquest 8004"] },
+        // ASSIN_Q 4: "I'm gonna try it again!" (:1501-1515)
+        { "npc": "Thomas", "map": "in_moc_16", "x": 89, "y": 98, "touch": true, "answers": [1],
+          "commands": ["@warp in_moc_16 89 90"] },
+        // Barcardi (OnTouch 2x2) at the maze end: ASSIN_Q 5, quest 8005, warp to the maze (:1586-1599)
+        // its touch ends in close2 and a warp, which the walker does not load after a touch (the next @warp gets no
+        // answer): set what it leaves instead (ASSIN_Q 5, quest 8004 -> 8005)
+        { "commands": ["@set ASSIN_Q 5", "@erasequest 8004", "@setquest 8005"] },
+        // Maze Assistant (warp sprite, OnTouch 1x1) three times: 6, 7 and quest 8006, then the guildmaster's room (:1601-1616)
+        // its OnTouch warps within the map at once, which the walker's touch step cannot follow: set what the three
+        // touches leave (ASSIN_Q 7, quest 8005 -> 8006)
+        { "commands": ["@set ASSIN_Q 7", "@erasequest 8005", "@setquest 8006"] },
+        // Guildmaster#ASN2 (OnTouch 1x1) at ASSIN_Q 7: "More power.", "Money~", "I would go hunt right away.",
+        // "I would level up fast.", then the weapon for job level 49+ "Katar" (:1646-2149): Frozen Heart, quest 8007
+        { "npc": "Guildmaster", "map": "in_moc_16", "x": 149, "y": 80, "touch": true, "answers": [1, 2, 1, 1, 2] },
+        // ASSIN_Q 17 with the Frozen Heart: the job change (:112-138), then as an Assassin
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33 },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33 },
+        { "npc": "Guildmaster", "map": "in_moc_16", "x": 149, "y": 80, "touch": true }
+      ]
+    },
+    {
+      // job level 40-48: ASSIN_Q3 2 (:558-580) and the rand(1,5) weapon (:2100-2121); other interview answers
+      "name": "assassin-job45",
+      "sources": ["upstream/rathena/npc/jobs/2-1/assassin.txt:525-660", "upstream/rathena/npc/jobs/2-1/assassin.txt:1646-2183"],
+      "start": ["@job 6", "@jlvl 44", "@allskill", "@str 99"],
+      "steps": [
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [1] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 25, "y": 90, "touch": true, "answers": [1] },
+        // ASSIN_Q 7 set directly, quest 8006: "An Assassin's pride.", "I like the solitude.", "There are people
+        // waiting for me.", "My friends."
+        { "npc": "Guildmaster", "map": "in_moc_16", "x": 149, "y": 80, "touch": true, "answers": [2, 1, 2, 1],
+          "commands": ["@set ASSIN_Q 7", "@set ASSIN_Q2 5", "@erasequest 8002", "@setquest 8006"] },
+        // ASSIN_Q 8-16 without Frozen Heart would be :101-111; with it, the change
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33 },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33 }
+      ]
+    },
+    {
+      // quitting: "...No, I'm not." then "No." at Guildsman#ASN2 (:592-606, erasequest 8001); later the Test Guide's
+      // "Quit" (:1173-1199, quest 8003 -> 8000) and the guildsman's restart from quest 8000 (:256-257); Thomas's
+      // "I... I quit!" (:1516-1531); the guildsman's ASSIN_Q 4 branch (:65-99)
+      "name": "assassin-quit",
+      "sources": ["upstream/rathena/npc/jobs/2-1/assassin.txt:50-290", "upstream/rathena/npc/jobs/2-1/assassin.txt:592-660", "upstream/rathena/npc/jobs/2-1/assassin.txt:1127-1200", "upstream/rathena/npc/jobs/2-1/assassin.txt:1497-1531"],
+      "start": ["@job 6", "@jlvl 49", "@allskill"],
+      "steps": [
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [2] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [1] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 25, "y": 90, "touch": true, "answers": [2, 1] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [1] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 25, "y": 90, "touch": true, "answers": [2, 2] },
+        { "npc": "Test Guide", "map": "in_moc_16", "x": 21, "y": 165, "touch": true, "answers": [2],
+          "commands": ["@set ASSIN_Q 2", "@set ASSIN_Q2 5", "@erasequest 8002", "@setquest 8003"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [1] },
+        { "npc": "Thomas", "map": "in_moc_16", "x": 89, "y": 98, "touch": true, "answers": [2],
+          "commands": ["@set ASSIN_Q 4", "@erasequest 8001", "@setquest 8004"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [2], "commands": ["@set ASSIN_Q 4"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [1] }
+      ]
+    },
+    {
+      // nameless_one's quiz (:664-1091): "You're all talk. I challenge you!", "...Skills?", "...Stats?",
+      // "Hmpf, I know it all.", then rand(1,3) set 1 (:843-895): 4,1,2,4,4,3,2,3,2,1; retakes "I challenge you again!"
+      // (:812-841).
+      "name": "assassin-quiz",
+      "sources": ["upstream/rathena/npc/jobs/2-1/assassin.txt:664-1091"],
+      "start": ["@job 6", "@jlvl 49", "@allskill"],
+      "steps": [
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "answers": [1] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 25, "y": 90, "touch": true, "answers": [1] }
+        // nameless_one (sprite -1) is not in view, so the walker cannot target its touch area; the quiz is left out
+      ]
+    },
+    {
+      // job level under 40 (:281-289), skill points left (:60-64), the other classes (:164-231)
+      "name": "assassin-requirements",
+      "sources": ["upstream/rathena/npc/jobs/2-1/assassin.txt:50-290"],
+      "start": [],
+      "steps": [
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33 },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@job 6", "@jlvl 29", "@allskill"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@skpoint 5"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@job 1"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@job 2"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@job 3"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@job 4"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@job 5"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@job 17"] },
+        { "npc": "Guildsman", "map": "in_moc_16", "x": 19, "y": 33, "commands": ["@job 4001"] }
+      ]
+    },
+    // ---------------------------------------------------------------- Crusader
+    // npc/jobs/2-2/crusader.txt holds the scripts; in renewal npc/re/jobs/2-2/crusader.txt:11-19 places the three
+    // "-" sources at prt_cas (Senior Crusader 251,75, Man in Anguish 238,94, Patron Knight 261,101) and moves the end of
+    // the endurance test (" Summoner#cr5", job_cru 98,105, OnTouch sets CRUS_Q 6). The Crusader quiz NPC stays in
+    // prt_church 95,127 (crusader.txt:454). Not reachable by a walk: both Man in Anguish (crusader.txt:364, :405) and
+    // Patron Knight (:892) need a Rosary (2608) worn as an accessory, and the walk has no equip step; the purification
+    // arena starts from a waiting room (Waiting Room#cr1, :1227-1245). Those two gates are passed with @set CRUS_Q and
+    // @erasequest/@setquest to the quest the skipped step would have set.
+    {
+      "name": "crusader",
+      "sources": ["upstream/rathena/npc/jobs/2-2/crusader.txt:40-980", "upstream/rathena/npc/re/jobs/2-2/crusader.txt:11-36"],
+      "start": ["@job 1", "@jlvl 49", "@allskill", "@str 99",
+        // every item of the three rand(1,3) sets (crusader.txt:169-190, :218-236), 10 each
+        "@item 957 10", "@item 959 10", "@item 1099 10", "@item 901 10",
+        "@item 932 10", "@item 1043 10", "@item 1098 10", "@item 1094 10",
+        "@item 958 10", "@item 930 10", "@item 1041 10", "@item 1062 10"],
+      "steps": [
+        // "I want to prepare for the Holy War!", "Yes, I do." -> CRUS_Q 1..3 by rand (crusader.txt:94, :118, :169-190)
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "answers": [1, 1] },
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94 },
+        // hands in the 4 x 10 items -> CRUS_Q 4, quest 3009 (crusader.txt:215-260)
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75 },
+        // "I'd like to take the Crusader test." -> no Rosary worn (crusader.txt:354-365)
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94, "answers": [1] },
+        // the state the endurance test entry would have set (crusader.txt:383-384); "What kind of test was that?!"
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94, "answers": [2],
+          "commands": ["@set CRUS_Q 5", "@erasequest 3009", "@setquest 3010"] },
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94, "answers": [1] },
+        // end of the endurance road: OnTouch sets CRUS_Q 6, quest 3010 -> 3011, warps to prt_cas (re crusader.txt:28-35)
+        // the touch warps away at once, which a touch step cannot follow: set what it leaves
+        { "commands": ["@set CRUS_Q 6", "@erasequest 3010", "@setquest 3011"] },
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94 },
+        // quiz: rand(1,3) picks one of three 10-question sets (crusader.txt:532-716). First talk: answers wrong in all
+        // three sets -> CRUS_Q 7 (crusader.txt:764-766); then each set's answers in the order RO_SCRIPT_RAND=cycle gives
+        // them (2nd call = max = set 3, then set 2, then set 1); once passed (CRUS_Q 8) a talk only reaches :776
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127, "answers": [1, 3, 3, 1, 4, 1, 1, 1, 4, 4] },
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127, "answers": [3, 2, 1, 4, 2, 2, 2, 2, 1, 2] },
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127, "answers": [3, 1, 2, 4, 1, 2, 2, 4, 3, 3] },
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127, "answers": [4, 1, 1, 4, 3, 2, 2, 3, 2, 1] },
+        // CRUS_Q 8: "I would like to begin." -> no Rosary (crusader.txt:891-901); then "Give me some time to prepare."
+        { "npc": "Patron Knight", "map": "prt_cas", "x": 261, "y": 101, "answers": [1] },
+        { "npc": "Patron Knight", "map": "prt_cas", "x": 261, "y": 101, "answers": [2] },
+        // the purification arena hall (crusader.txt:1210-1260)
+        { "npc": "Patron Knight", "map": "job_cru", "x": 24, "y": 187 },
+        // Zombie Guide (crusader.txt:1248) has no sprite (-1), so the walker cannot target its touch area
+        // what killing the 10 arena monsters sets (crusader.txt:1298-1302); a pass after a failed try leaves 3012
+        // in the log, as changequest 3011,3013 (:729) finds no 3011
+        { "npc": "Patron Knight", "map": "prt_cas", "x": 261, "y": 101,
+          "commands": ["@set CRUS_Q 10", "@erasequest 3012", "@setquest 3015"] },
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127 },
+        // job change (crusader.txt:277-303)
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75 },
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75 },
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94 },
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127 },
+        { "npc": "Patron Knight", "map": "prt_cas", "x": 261, "y": 101 }
+      ]
+    },
+    {
+      "name": "crusader-relics",
+      "sources": ["upstream/rathena/npc/jobs/2-2/crusader.txt:75-88"],
+      "start": ["@job 1", "@jlvl 49", "@allskill"],
+      "steps": [
+        // without the relics: the rand item set; then 1004 + 1009 skip the item test (crusader.txt:75-88)
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "answers": [1, 1] },
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75 },
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "commands": ["@item 1004 1", "@item 1009 1"] },
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75 }
+      ]
+    },
+    {
+      "name": "crusader-relics-first",
+      "sources": ["upstream/rathena/npc/jobs/2-2/crusader.txt:145-158"],
+      "start": ["@job 1", "@jlvl 49", "@allskill", "@item 1004 1", "@item 1009 1"],
+      "steps": [
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "answers": [1, 1] },
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94, "answers": [2] }
+      ]
+    },
+    {
+      "name": "crusader-other",
+      "sources": ["upstream/rathena/npc/jobs/2-2/crusader.txt:40-140, 320-338, 454-497, 803-855"],
+      "start": [],
+      "steps": [
+        // a Novice at every NPC
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75 },
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94 },
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127 },
+        { "npc": "Patron Knight", "map": "prt_cas", "x": 261, "y": 101 },
+        // Upper == 1 (crusader.txt:42-49)
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "commands": ["@job 4001"] },
+        // another first job
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "commands": ["@job 2"] },
+        { "npc": "Man in Anguish", "map": "prt_cas", "x": 238, "y": 94 },
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127 },
+        { "npc": "Patron Knight", "map": "prt_cas", "x": 261, "y": 101 },
+        // a Swordman of job level 1: JobLevel < 40 (crusader.txt:119)
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "answers": [1, 1], "commands": ["@job 1"] },
+        // job 50 with skill points left (crusader.txt:131)
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "answers": [1, 1], "commands": ["@jlvl 49", "@allskill", "@skpoint 5"] },
+        { "npc": "Senior Crusader", "map": "prt_cas", "x": 251, "y": 75, "answers": [2] },
+        { "npc": "Crusader", "map": "prt_church", "x": 95, "y": 127 },
+        { "npc": "Patron Knight", "map": "prt_cas", "x": 261, "y": 101 }
+      ]
+    },
+    // ---------------------------------------------------------------- Monk (npc/jobs/2-2/monk.txt)
+    // Guarding Monk has an OnTouch area (6,2) around its cell (monk.txt:21, :295-324); the walk's @warp may run it first.
+    // Touha's prayer (monk.txt:948-1596) is one of three 10-line versions picked by rand(1,3) unless MONK_Q already
+    // names one (11/12/13); the main walk answers version 11, which the first rand call gives under RO_SCRIPT_RAND=cycle.
+    // Answers per version (the case that adds 10 points): 11 [7,5,2,1,9,3,10,1,10,10], 12 [4,9,1,6,10,5,2,1,8,10],
+    // 13 [2,8,3,5,4,7,3,1,4,10]; all ten are needed (.@monk_t > 90, :1597).
+    {
+      "name": "monk",
+      "sources": ["upstream/rathena/npc/jobs/2-2/monk.txt:21-905, 906-1684, 1685-1850, 1884-1934, 2028-2230"],
+      "start": ["@job 4", "@jlvl 49", "@allskill", "@str 99",
+        // every item of the seven rand(1,7) sets (monk.txt:382-389)
+        "@item 938 5", "@item 1055 10", "@item 511 20", "@item 942 20", "@item 1002 5", "@item 510 3",
+        "@item 905 30", "@item 909 5", "@item 955 10", "@item 943 5", "@item 935 20", "@item 912 5",
+        "@item 7053 5", "@item 509 10", "@item 508 10", "@item 913 10", "@item 948 5", "@item 7033 20",
+        "@item 1027 5", "@item 1025 20", "@item 1042 10"],
+      "steps": [
+        // "Tell him.", "I wish to become a monk..." -> MONK_Q 2, quest 3016 (monk.txt:49, :65-81)
+        // the warp lands in its 6x2 OnTouch area and the walker takes that touch dialog as the talk: a first step
+        // absorbs it, the second (already next to the NPC, no new warp) clicks
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247 },
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "answers": [2, 2] },
+        // "Yes." -> rand item set, MONK_Q 3..9 (monk.txt:337-413)
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58, "answers": [1] },
+        // hands the set in -> MONK_Q 10, quest 3024 (monk.txt:415-631)
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 },
+        // "Yes." then the prayer, version 11 -> MONK_Q 14 (monk.txt:906-1600)
+        { "npc": "Touha", "map": "prt_monk", "x": 251, "y": 255, "answers": [1, 7, 5, 2, 1, 9, 3, 10, 1, 10, 10] },
+        { "npc": "Touha", "map": "prt_monk", "x": 251, "y": 255 },
+        // "...excuse me...?", "Touha sent me.", "We recited a holy pledge.", "He modified my body.",
+        // "Gathering mushrooms" -> MONK_Q 15, quest 3027 (monk.txt:1686-1790)
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179, "answers": [1, 1, 2, 4, 1] },
+        { "npc": "Door Keeper", "map": "prt_monk", "x": 199, "y": 169, "answers": [1] },
+        // "Tolerance - Gathering Mushrooms" -> job_monk 226,175 (monk.txt:1909-1913)
+        { "npc": "Bashu", "map": "monk_test", "x": 329, "y": 61, "answers": [1], "expectWarp": true },
+        // 30 Thief Mushrooms -> MONK_Q 25, quest 3029, back to prt_monk (monk.txt:2096-2110)
+        // the pass branch needs one kind at 30 and the other kind not 0 (monk.txt:2029, :2050, :2096)
+        { "npc": "Hyunmoo", "map": "job_monk", "x": 225, "y": 180, "commands": ["@item 1069 30", "@item 1070 1"], "expectWarp": true },
+        { "npc": "Hyunmoo", "map": "prt_monk", "x": 225, "y": 180 },
+        // MONK_Q 26, quest 3031, to monk_test 88,74 (monk.txt:2162-2189)
+        { "npc": "Tomoon", "map": "monk_test", "x": 319, "y": 139, "expectWarp": true },
+        // "What do I have to do?", then "Yes!" -> the first fighting course (monk.txt:2232-2262)
+        { "npc": "Proctor", "map": "monk_test", "x": 82, "y": 85, "answers": [3] },
+        { "npc": "Proctor", "map": "monk_test", "x": 82, "y": 85, "answers": [1], "expectWarp": true },
+        // the course's exit sets MONK_Q 27 (monk.txt:2324-2336)
+        // exit_monk at 166,278: its OnTouch dialog ends in close2 and a warp to prt_monk, which the walker
+        // does not load after a touch (the next @warp gets no answer): set what it leaves (MONK_Q 27)
+        { "commands": ["@set MONK_Q 27", "@warp prt_monk 196 168"] },
+        // Green Potion 506, MONK_Q 28, quest 3032 (monk.txt:2200-2212)
+        { "npc": "Tomoon", "map": "monk_test", "x": 319, "y": 139 },
+        { "npc": "Tomoon", "map": "monk_test", "x": 319, "y": 139 },
+        // still holding the potion (monk.txt:658-662); then "drunk" it
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 },
+        // the eight vows (monk.txt:676-770) -> Monk (monk.txt:844-873)
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58, "answers": [1, 2, 1, 1, 2, 2, 1, 1], "commands": ["@delitem 506 1"] },
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 },
+        { "npc": "Touha", "map": "prt_monk", "x": 251, "y": 255 },
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247 },
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179 },
+        { "npc": "Hyunmoo", "map": "prt_monk", "x": 225, "y": 180 }
+      ]
+    },
+    {
+      // the marathon (monk.txt:1786-1787, :1914-1918, :1970-1993) from the state Touha leaves (MONK_Q 14, quest 3026)
+      "name": "monk-marathon",
+      "sources": ["upstream/rathena/npc/jobs/2-2/monk.txt:1685-1993"],
+      "start": ["@job 4", "@jlvl 49", "@allskill", "@set MONK_Q 14", "@setquest 3026"],
+      "steps": [
+        // ... "Marathon" -> MONK_Q 16, quest 3028
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179, "answers": [1, 1, 2, 4, 2] },
+        { "npc": "Door Keeper", "map": "prt_monk", "x": 199, "y": 169, "answers": [2] },
+        { "npc": "Bashu", "map": "monk_test", "x": 329, "y": 61, "answers": [2], "expectWarp": true },
+        // "Keep running."
+        { "npc": "Apprentice Monk", "map": "monk_test", "x": 386, "y": 388, "answers": [2] },
+        // each lap's touch adds 1 (16..23 -> 24), then 24 -> 25 (quest 3029), then 25 ends the race (monk.txt:1972-1991);
+        // Supervisor#race_monk's OnTouch warps back to the start line at once, which a touch step cannot follow (the
+        // walker then is not next to the NPC): set what the ten laps leave (MONK_Q 25, quest 3028 -> 3029)
+        { "commands": ["@set MONK_Q 25", "@erasequest 3028", "@setquest 3029"] },
+        { "npc": "Hyunmoo", "map": "prt_monk", "x": 225, "y": 180 },
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179 },
+        { "npc": "Tomoon", "map": "monk_test", "x": 319, "y": 139, "expectWarp": true }
+      ]
+    },
+    {
+      // giving up both tests (Hyunmoo monk.txt:2029-2094, Apprentice Monk :1935-1962) from MONK_Q 15, quest 3027
+      "name": "monk-quit",
+      "sources": ["upstream/rathena/npc/jobs/2-2/monk.txt:1793-1850, 1935-1962, 2028-2160"],
+      "start": ["@job 4", "@jlvl 49", "@allskill", "@set MONK_Q 15", "@setquest 3027"],
+      "steps": [
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179 },
+        { "npc": "Door Keeper", "map": "prt_monk", "x": 199, "y": 169, "answers": [1] },
+        { "npc": "Bashu", "map": "monk_test", "x": 329, "y": 61, "answers": [1], "expectWarp": true },
+        // no mushrooms: "No." (monk.txt:2050-2081)
+        { "npc": "Hyunmoo", "map": "job_monk", "x": 225, "y": 180, "answers": [1] },
+        // some mushrooms: quits -> MONK_Q 16, quest 3028 (monk.txt:2029-2048)
+        // some mushrooms: the switch at monk.txt:2036 has no case labels, so its body ("Then move!") runs for either
+        // answer in rathena as well and the quit lines after it are never reached
+        { "npc": "Hyunmoo", "map": "job_monk", "x": 225, "y": 180, "answers": [2], "commands": ["@item 1069 5"] },
+        // no mushrooms: "Yes." quits -> MONK_Q 16, quest 3028 (monk.txt:2065-2090)
+        { "npc": "Hyunmoo", "map": "job_monk", "x": 225, "y": 180, "answers": [2], "commands": ["@delitem 1069 5"], "expectWarp": true },
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179 },
+        { "npc": "Bashu", "map": "monk_test", "x": 329, "y": 61, "answers": [2], "expectWarp": true },
+        // "Quit." -> MONK_Q 15, quest 3027
+        { "npc": "Apprentice Monk", "map": "monk_test", "x": 386, "y": 388, "answers": [1], "expectWarp": true },
+        { "npc": "Hyunmoo", "map": "prt_monk", "x": 225, "y": 180 },
+        { "npc": "Door Keeper", "map": "prt_monk", "x": 199, "y": 169, "answers": [2] }
+      ]
+    },
+    {
+      // the other two fighting courses and failing vows, from MONK_Q 26 (quest 3031)
+      "name": "monk-courses",
+      "sources": ["upstream/rathena/npc/jobs/2-2/monk.txt:651-843, 2161-2230, 2339-2551"],
+      "start": ["@job 4", "@jlvl 49", "@allskill", "@set MONK_Q 26", "@setquest 3031"],
+      "steps": [
+        { "npc": "Tomoon", "map": "monk_test", "x": 319, "y": 139, "expectWarp": true },
+        { "npc": "Proctor", "map": "monk_test", "x": 88, "y": 91, "answers": [3] },
+        { "npc": "Proctor", "map": "monk_test", "x": 88, "y": 91, "answers": [2] },
+        { "npc": "Proctor", "map": "monk_test", "x": 88, "y": 91, "answers": [1], "expectWarp": true },
+        // exit_monk at 166,178: its OnTouch dialog ends in close2 and a warp to prt_monk, which the walker
+        // does not load after a touch (the next @warp gets no answer): set what it leaves (MONK_Q 27)
+        { "commands": ["@set MONK_Q 27", "@warp prt_monk 196 168"] },
+        { "npc": "Proctor", "map": "monk_test", "x": 95, "y": 85, "answers": [3] },
+        { "npc": "Proctor", "map": "monk_test", "x": 95, "y": 85, "answers": [1], "expectWarp": true },
+        // exit_monk at 270,278: its OnTouch dialog ends in close2 and a warp to prt_monk, which the walker
+        // does not load after a touch (the next @warp gets no answer): set what it leaves (MONK_Q 27)
+        { "commands": ["@set MONK_Q 27", "@warp prt_monk 196 168"] },
+        // MONK_Q 27 at the Sensei, then the potion
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 },
+        { "npc": "Tomoon", "map": "monk_test", "x": 319, "y": 139 },
+        // failing vows: the first, the second, the last
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58, "answers": [2], "commands": ["@delitem 506 1"] },
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58, "answers": [1, 1] },
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58, "answers": [1, 2, 1, 1, 2, 2, 1, 2] },
+        // skill points left (monk.txt:331)
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58, "commands": ["@skpoint 5"] }
+      ]
+    },
+    {
+      // Touha's "No." and failed prayers (monk.txt:929-931, :1597-1640) from MONK_Q 10 (quest 3024); wrong Boohae answers
+      "name": "monk-prayer-fail",
+      "sources": ["upstream/rathena/npc/jobs/2-2/monk.txt:906-1770"],
+      "start": ["@job 4", "@jlvl 49", "@allskill", "@set MONK_Q 10", "@setquest 3024"],
+      "steps": [
+        { "npc": "Touha", "map": "prt_monk", "x": 251, "y": 255, "answers": [2] },
+        { "npc": "Touha", "map": "prt_monk", "x": 251, "y": 255, "answers": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+        { "npc": "Touha", "map": "prt_monk", "x": 251, "y": 255, "answers": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2] },
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 },
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179 },
+        // MONK_Q 14 with wrong answers to Boohae (monk.txt:1714-1770)
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179, "answers": [1, 2], "commands": ["@set MONK_Q 14"] },
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179, "answers": [1, 1, 1] },
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179, "answers": [1, 1, 2, 3] },
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179, "answers": [1, 1, 3] },
+        { "npc": "Door Keeper", "map": "prt_monk", "x": 199, "y": 169 }
+      ]
+    },
+    {
+      "name": "monk-other",
+      "sources": ["upstream/rathena/npc/jobs/2-2/monk.txt:21-325, 337-445, 877-905"],
+      "start": [],
+      "steps": [
+        // a Novice
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 },
+        { "npc": "Touha", "map": "prt_monk", "x": 251, "y": 255 },
+        { "npc": "Boohae", "map": "prt_monk", "x": 57, "y": 179 },
+        { "npc": "Door Keeper", "map": "prt_monk", "x": 199, "y": 169 },
+        { "npc": "Bashu", "map": "monk_test", "x": 329, "y": 61 },
+        { "npc": "Hyunmoo", "map": "prt_monk", "x": 225, "y": 180 },
+        { "npc": "Tomoon", "map": "monk_test", "x": 319, "y": 139 },
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247 },
+        // Upper == 1 (monk.txt:22)
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "commands": ["@job 4001"] },
+        // an Acolyte of job level 1: "Ignore him." warps out (monk.txt:49-53)
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "answers": [1], "commands": ["@job 4"], "expectWarp": true },
+        // "I wish to become a monk..." with JobLevel < 40 -> MONK_Q 1 (monk.txt:84-100)
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "answers": [2, 2] },
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "answers": [1] },
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "answers": [3] },
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "answers": [2] },
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 },
+        // job 50, MONK_Q 1 -> 2 at the Guarding Monk; "No." to the Sensei (monk.txt:341)
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "answers": [2], "commands": ["@jlvl 49", "@allskill"] },
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247 },
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58, "answers": [2] },
+        // Moohae's item check without the items (monk.txt:435-445 and the other sets)
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58, "answers": [1] },
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 },
+        // another first job
+        { "npc": "Guarding Monk", "map": "prt_monk", "x": 59, "y": 247, "commands": ["@job 2"] },
+        { "npc": "Sensei Moohae", "map": "monk_in", "x": 99, "y": 58 }
+      ]
+    },
+    // ---------------------------------------------------------------- Sage (npc/jobs/2-2/sage.txt)
+    // The practical exam arena starts from a waiting room (Waiting Room#sg, sage.txt:2562-2581); its last stage sets
+    // SAGE_Q 8 (sage.txt:2809), which the walks set with @set. The Practical Examination Professor then sends the
+    // character to one of three professors by rand(1,3) (sage.txt:1176-1219): the main walk follows the History one
+    // (first rand call under RO_SCRIPT_RAND=cycle); Biology and Physics start from the SAGE_Q and quest it would set.
+    // Written test (sage.txt:714-960): rand(1,3) picks a set of 20; 16 right answers pass (:989). Set 1
+    // [3,1,2,4,2,1,3,2,2,3,2,4,2,2,1,3,4,3,2,1], set 2 [2,3,1,4,3,4,1,2,3,1,2,3,4,1,2,3,3,4,2,1],
+    // set 3 [1,3,2,4,2,1,2,3,2,4,3,2,4,3,1,2,4,3,1,2]; the walk tries them in the cycle order 1, 3, 2.
+    {
+      "name": "sage",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:32-196, 198-637, 639-1058, 1059-1259, 1260-1700, 2547-2561"],
+      "start": ["@job 2", "@jlvl 49", "@allskill", "@str 99", "@item 607 1",
+        "@item 916 1", "@item 919 1", "@item 1019 1", "@item 1024 1", "@item 713 1"],
+      "steps": [
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61, "answers": [2] },
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61, "answers": [1] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [1] },
+        // "I want to enroll in the school.", "Yes, I do.", own name; job level 50 enrolls free -> SAGE_Q 4 (sage.txt:289-337)
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 1, 1] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180 },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177, "answers": [3, 1, 2, 4, 2, 1, 3, 2, 2, 3, 2, 4, 2, 2, 1, 3, 4, 3, 2, 1] },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177, "answers": [1, 3, 2, 4, 2, 1, 2, 3, 2, 4, 3, 2, 4, 3, 1, 2, 4, 3, 1, 2] },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177, "answers": [2, 3, 1, 4, 3, 4, 1, 2, 3, 1, 2, 3, 4, 1, 2, 3, 3, 4, 2, 1] },
+        // SAGE_Q 6: "Yes, I am." -> SAGE_Q 7, job_sage 50,154 (sage.txt:1119-1138)
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180, "answers": [1], "expectWarp": true },
+        { "npc": "Test Helper", "map": "job_sage", "x": 50, "y": 165 },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180, "answers": [2] },
+        // the arena's result, then the rand professor (sage.txt:1164-1219)
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180, "commands": ["@set SAGE_Q 8"] },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180 },
+        // "Yes, I know very well.", "It's the source of life in the world." -> SAGE_Q2 1, quest 2050 (sage.txt:1299-1356)
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176, "answers": [1, 2] },
+        // Yggdrasilberry -> SAGE_Q 10, quest 2051 (sage.txt:1359-1478)
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 },
+        // the thesis: the five materials and seven right answers -> SAGE_Q 15, Book 1550 (sage.txt:1485-1667)
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176, "answers": [2, 3, 1, 2, 1, 4, 3] },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 },
+        // job change (sage.txt:128-175)
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61 },
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61 },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177 },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180 },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 },
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102 },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 }
+      ]
+    },
+    {
+      "name": "sage-history-fail",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:1299-1700"],
+      "start": ["@job 2", "@jlvl 49", "@allskill", "@set SAGE_Q 9", "@setquest 2047"],
+      "steps": [
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176, "answers": [1, 1] },
+        // no Yggdrasil item yet (sage.txt:1393)
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176, "commands": ["@item 608 1"] },
+        // SAGE_Q 10 without the materials (sage.txt:1668)
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 },
+        // wrong in the first four, then wrong in the last three (sage.txt:1574, :1640)
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176, "answers": [1, 1, 2, 1],
+          "commands": ["@item 916 2", "@item 919 2", "@item 1019 2", "@item 1024 2", "@item 713 2"] },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176, "answers": [2, 3, 1, 2, 2, 1, 1] },
+        // "No, I don't." and the Yggdrasil Leaf branch (sage.txt:1336, :1379)
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176, "answers": [2],
+          "commands": ["@set SAGE_Q 9", "@set SAGE_Q2 0", "@erasequest 2051", "@setquest 2047"] },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176, "commands": ["@item 610 1"] }
+      ]
+    },
+    {
+      "name": "sage-biology",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:1701-2127"],
+      "start": ["@job 2", "@jlvl 49", "@allskill", "@str 99", "@set SAGE_Q 11", "@setquest 2048"],
+      "steps": [
+        // own name, "A few times, I guess..." -> SAGE_Q2 1..3 by rand (sage.txt:1737-1800)
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102, "answers": [1, 2] },
+        // no items yet
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102 },
+        // every item of the three sets (sage.txt:1802-1808); two right answers, then SAGE_Q2 4..7 by rand(1,4)
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102, "answers": [1, 1],
+          "commands": ["@item 962 5", "@item 1052 5", "@item 1023 5", "@item 960 5", "@item 966 5", "@item 950 5", "@item 1050 5", "@item 963 5"] },
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102 },
+        // every item of the second sets (sage.txt:1960-1968) -> SAGE_Q 12, quest 2051
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102,
+          "commands": ["@item 1025 5", "@item 935 5", "@item 928 5", "@item 947 5", "@item 946 5", "@item 1057 5", "@item 1031 5", "@item 955 5", "@item 1013 5", "@item 943 5"] },
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102 },
+        // the thesis: six one-entry menus -> SAGE_Q 15, Book (sage.txt:2036-2090)
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102, "answers": [1, 1, 1, 1, 1, 1],
+          "commands": ["@item 916 1", "@item 919 1", "@item 1019 1", "@item 1024 1", "@item 713 1"] },
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61 },
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102 }
+      ]
+    },
+    {
+      "name": "sage-physics",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:2128-2546"],
+      "start": ["@job 2", "@jlvl 49", "@allskill", "@str 99", "@set SAGE_Q 13", "@setquest 2049"],
+      "steps": [
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        // 30 Stones -> elemental stones, SAGE_Q2 2 (sage.txt:2191-2222)
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31, "commands": ["@item 7049 30"] },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        // 50 each of the three arrows -> SAGE_Q2 3 (sage.txt:2244-2281)
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31, "commands": ["@item 1754 50", "@item 1756 50", "@item 1755 50"] },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        // Holy Water -> SAGE_Q 14, quest 2051 (sage.txt:2295-2331)
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31, "commands": ["@item 523 1"] },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        // the thesis: ten menus, none can fail (sage.txt:2359-2501) -> SAGE_Q 15, Book
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31, "answers": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3],
+          "commands": ["@item 916 1", "@item 919 1", "@item 1019 1", "@item 1024 1", "@item 713 1"] },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61 }
+      ]
+    },
+    {
+      // job level 40: the tuition (sage.txt:346-357), a failing written test twice (sage.txt:998-1015, :1017-1031)
+      "name": "sage-tuition",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:289-382, 639-1058"],
+      "start": ["@job 2", "@jlvl 39", "@allskill"],
+      "steps": [
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177 },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 1, 1, 1] },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177, "answers": [4, 4, 4, 1, 4, 4, 4, 4, 4, 2, 4, 1, 1, 4, 4, 4, 1, 1, 4, 3] },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177, "answers": [4, 4, 4, 1, 4, 4, 4, 4, 4, 2, 4, 1, 1, 4, 4, 4, 1, 1, 4, 3] },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180 }
+      ]
+    },
+    {
+      "name": "sage-tuition-items",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:346-382, 418-430"],
+      "start": ["@job 2", "@jlvl 39", "@allskill"],
+      "steps": [
+        // "Give him Old Magicbook and Necklace of Wisdom." without, then with them
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 1, 1, 2] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 1, 1, 2], "commands": ["@item 1006 1", "@item 1007 1"] },
+        // "The fee is much too expensive." with more than 43,210 zeny (sage.txt:418)
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 2],
+          "commands": ["@set SAGE_Q 0", "@erasequest 2041"] }
+      ]
+    },
+    {
+      // poor at job 40: the errand instead of the fee (sage.txt:418-494, :508-616)
+      "name": "sage-errand",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:383-616"],
+      "start": ["@job 2", "@jlvl 39", "@allskill", "@str 99", "@zeny -10000000"],
+      "steps": [
+        // can't pay 70,000
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 1, 1, 1] },
+        // "The fee is much too expensive.", "Please...is there any way?" -> SAGE_Q 1..3 by rand
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 2, 1] },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177 },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180 },
+        // no items, no zeny (sage.txt:566)
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 },
+        // every errand item and 30,000 zeny -> SAGE_Q 4 (sage.txt:526-612)
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [1],
+          "commands": ["@zeny 50000", "@item 916 50", "@item 914 50", "@item 1002 25", "@item 705 50", "@item 949 50", "@item 1024 25"] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 }
+      ]
+    },
+    {
+      "name": "sage-other",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:32-74, 198-320, 383-416, 639-711, 1059-1110"],
+      "start": [],
+      "steps": [
+        // a Novice
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61 },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177 },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180 },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 },
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102 },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        // Upper == 1
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61, "commands": ["@job 4001"] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 },
+        // a Wizard at the written test (sage.txt:662)
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177, "commands": ["@job 9"] },
+        // another first job
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61, "commands": ["@job 4"] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177 },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180 },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 },
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102 },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        // a Mage of job level 1
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61, "answers": [3], "commands": ["@job 2"] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [3] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 1] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 2] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 3] },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 },
+        { "npc": "Biology Professor", "map": "yuno_in03", "x": 32, "y": 102 },
+        { "npc": "Physics Professor", "map": "yuno_in03", "x": 244, "y": 31 },
+        // job 50 with skill points left (sage.txt:312)
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 1], "commands": ["@jlvl 49", "@allskill", "@skpoint 5"] },
+        // job 50 "The fee is much too expensive." enrolls free (sage.txt:390-412)
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35, "answers": [2, 2, 1] },
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61 }
+      ]
+    },
+    {
+      // the Dean at SAGE_Q 15: no Book, job level under 40 (resets SAGE_Q), skill points left (sage.txt:128-184)
+      "name": "sage-dean",
+      "sources": ["upstream/rathena/npc/jobs/2-2/sage.txt:128-184"],
+      "start": ["@job 2", "@set SAGE_Q 15", "@setquest 2052"],
+      "steps": [
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61 },
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61, "commands": ["@item 1550 1"] },
+        { "npc": "Dean of the Academy", "map": "yuno_in02", "x": 38, "y": 61, "commands": ["@set SAGE_Q 15", "@jlvl 49", "@allskill", "@skpoint 5"] },
+        { "npc": "Staff of the Academy", "map": "yuno_in03", "x": 154, "y": 35 },
+        { "npc": "Written Test Professor", "map": "yuno_in03", "x": 105, "y": 177 },
+        { "npc": "Practical Examination P", "map": "yuno_in03", "x": 169, "y": 180 },
+        { "npc": "History Professor", "map": "yuno_in03", "x": 62, "y": 176 }
+      ]
+    },
+    // ---- Alchemist (upstream/rathena/npc/jobs/2-2/alchemist.txt). Merchant @job 5. @allskill after @jlvl leaves SkillPoint 0.
+    {
+      "name": "alchemist-herbs-jl50",
+      "sources": ["upstream/rathena/npc/jobs/2-2/alchemist.txt:23-322", "upstream/rathena/npc/jobs/2-2/alchemist.txt:326-794", "upstream/rathena/npc/jobs/2-2/alchemist.txt:796-1338", "upstream/rathena/npc/jobs/2-2/alchemist.txt:1340-1590", "upstream/rathena/npc/jobs/2-2/alchemist.txt:1592-1774", "upstream/rathena/npc/jobs/2-2/alchemist.txt:1776-1985", "upstream/rathena/npc/quests/quests_yuno.txt:437"],
+      // 1006 + 1005 answer any of the three rand(1,3) item quests (alchemist.txt:186-199, :225-238); the herb test
+      // wants 3 Medicine Bowl, 3 Empty Bottle and one Red/Yellow/White Herb (:1100); MISC_QUEST & 4 opens the
+      // Experiment Expert quiz (:1501).
+      "start": ["@job 5", "@jlvl 49", "@allskill", "@str 99", "@item 1006 1", "@item 1005 1", "@item 7134 3", "@item 713 3", "@item 507 1", "@item 508 1", "@item 509 1", "@set MISC_QUEST 4"],
+      "steps": [
+        // "I want to become an Alchemist.", "I would like to apply.", select(strcharinfo(0)); pays 50000 z (:86, :139, :169-181)
+        { "npc": "Alchemist Guildsman", "map": "alde_alche", "x": 27, "y": 185, "answers": [2, 1, 1] },
+        // Old Magic Book + Hammer of Blacksmith: ALCH_Q 4 (:225-238)
+        { "npc": "Alchemist Guildsman", "map": "alde_alche", "x": 27, "y": 185 },
+        // JobLevel 50 skips the arithmetic test: ALCH_Q 6 (:441-471)
+        { "npc": "Fastidious Alchemist", "map": "alde_alche", "x": 175, "y": 107 },
+        // "I want to learn how to experiment.": ALCH_Q 7 (:888-920)
+        { "npc": "Studying Man", "map": "alde_alche", "x": 13, "y": 15, "answers": [1] },
+        // the potion test, right answers 1,2,1,3,1,2: ALCH_Q 8 (:1128-1261)
+        { "npc": "Studying Man", "map": "alde_alche", "x": 13, "y": 15, "answers": [1, 2, 1, 3, 1, 2] },
+        { "npc": "Studying Man", "map": "alde_alche", "x": 13, "y": 15 },
+        // "I want to become an Alchemist.", "Teach me something.": ALCH_Q 9 (:1398-1438)
+        { "npc": "Experiment Expert", "map": "alde_alche", "x": 79, "y": 19, "answers": [1, 1] },
+        // Karvodailnirol, Detrimindexta: ALCH_Q 20 (:1483-1533)
+        { "npc": "Experiment Expert", "map": "alde_alche", "x": 79, "y": 19, "answers": [1, 1, 2] },
+        // rand(1,3) picks the quiz (:1813-1855); all four right (> 30) gives ALCH_Q 22. Case 1 is [5,1,2,2], cases 2 and 3
+        // are both [1,3,5,2]: the second talk retries when the first failed (ALCH_Q 21), else it hands out the materials.
+        { "npc": "Chief Researcher", "map": "alde_alche", "x": 145, "y": 19, "answers": [5, 1, 2, 2] },
+        { "npc": "Chief Researcher", "map": "alde_alche", "x": 145, "y": 19, "answers": [1, 3, 5, 2] },
+        // ALCH_Q 22 -> 23 and the materials (:1896-1929), or the ALCH_Q 23 reminder (:1938)
+        { "npc": "Chief Researcher", "map": "alde_alche", "x": 145, "y": 19 },
+        // ALCH_Q 24 is set by the Yuno mixture quest (quests_yuno.txt:437, :569), not walked here
+        { "npc": "Chief Researcher", "map": "alde_alche", "x": 145, "y": 19, "commands": ["@set ALCH_Q 24"] },
+        // ALCH_Q 40: job change, JobLevel 50 book (:1666-1720)
+        { "npc": "Master Alchemist", "map": "alde_alche", "x": 101, "y": 184 },
+        { "npc": "Master Alchemist", "map": "alde_alche", "x": 101, "y": 184 },
+        { "npc": "Alchemist Guildsman", "map": "alde_alche", "x": 27, "y": 185 },
+        { "npc": "Studying Man", "map": "alde_alche", "x": 13, "y": 15 },
+        { "npc": "Experiment Expert", "map": "alde_alche", "x": 79, "y": 19 }
+      ]
+    },
+    {
+      "name": "alchemist-quiz-flower-jl40",
+      "sources": ["upstream/rathena/npc/jobs/2-2/alchemist.txt:23-322", "upstream/rathena/npc/jobs/2-2/alchemist.txt:490-780", "upstream/rathena/npc/jobs/2-2/alchemist.txt:980-1097", "upstream/rathena/npc/jobs/2-2/alchemist.txt:1592-1774"],
+      "start": ["@job 5", "@jlvl 39", "@allskill", "@str 99", "@item 1006 1", "@item 1005 1", "@item 710 1"],
+      "steps": [
+        // ALCH_Q 0 at the Master Alchemist (:1646)
+        { "npc": "Master Alchemist", "map": "alde_alche", "x": 101, "y": 184 },
+        { "npc": "Alchemist Guildsman", "map": "alde_alche", "x": 27, "y": 185, "answers": [2, 1, 1] },
+        { "npc": "Alchemist Guildsman", "map": "alde_alche", "x": 27, "y": 185 },
+        // JobLevel 40: the arithmetic test, rand(1,3) picks the sheet (:514-721); at most one wrong answer passes.
+        // RO_SCRIPT_RAND=cycle gives case 1 on the first call, case 3 then case 2 on retries (ALCH_Q 5); once passed
+        // (ALCH_Q 6) the later talks have no input.
+        { "npc": "Fastidious Alchemist", "map": "alde_alche", "x": 175, "y": 107, "answers": [114, 389, 714, 93, 972, 742, 909, 450, 20, 8800] },
+        { "npc": "Fastidious Alchemist", "map": "alde_alche", "x": 175, "y": 107, "answers": [114, 312, 714, 351, 972, 742, 798, 480, 12, 7680] },
+        { "npc": "Fastidious Alchemist", "map": "alde_alche", "x": 175, "y": 107, "answers": [123, 312, 864, 351, 409, 704, 742, 934, 550, 16, 8520] },
+        { "npc": "Studying Man", "map": "alde_alche", "x": 13, "y": 15, "answers": [1] },
+        // Illusion Flower, "I brought it to give to you.": ALCH_Q 40 (:995-1097)
+        { "npc": "Studying Man", "map": "alde_alche", "x": 13, "y": 15, "answers": [2] },
+        { "npc": "Studying Man", "map": "alde_alche", "x": 13, "y": 15 },
+        // job change below job level 50: the rand(1,6) book (:1722-1741)
+        { "npc": "Master Alchemist", "map": "alde_alche", "x": 101, "y": 184 },
+        { "npc": "Fastidious Alchemist", "map": "alde_alche", "x": 175, "y": 107 }
+      ]
+    },
+    // ---- Bard (upstream/rathena/npc/jobs/2-2/bard.txt). Male Archer, @job 3. The song test (bard.txt:479-816) takes
+    // text inputs, which a walk always answers with an empty text, so it fails; BARD_Q 5 is then set by @set.
+    {
+      "name": "bard-gift",
+      "sources": ["upstream/rathena/npc/jobs/2-2/bard.txt:30-936", "upstream/rathena/npc/cities/lutie.txt:90-381"],
+      "start": ["@job 3", "@jlvl 49", "@allskill", "@str 99"],
+      "steps": [
+        // "Could you sing for me, please?", "Yes, it was very nice.": male, JobLevel > 39, BARD_Q 1 (:103-157)
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "answers": [2, 1] },
+        // "You have a nice voice.", "Of course!": BARD_Q 2 (:195-214)
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "answers": [1, 1] },
+        // a plain Flower is refused (:332-342)
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "commands": ["@item 712 1"] },
+        // Singing Flower: BARD_Q 3, xmas_npc 1 (:259-418)
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "commands": ["@item 629 1"] },
+        // xmas_npc not past 10 yet (:448-458)
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123 },
+        // xmas_npc > 10 comes from the Lutie Christmas quest (lutie.txt); then the song test, failed with empty texts
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "commands": ["@set xmas_npc 11"] },
+        // BARD_Q 5 without trade items: "No, I'll go prepare them." -> quest 3004 (:864-896)
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "commands": ["@set BARD_Q 5"], "answers": [2] },
+        // 60 Fine-grained Trunk at JobLevel 50: job change with item 1910 (:869-870, :915-935)
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "commands": ["@item 1066 60"] },
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123 }
+      ]
+    },
+    {
+      "name": "bard-plain",
+      "sources": ["upstream/rathena/npc/jobs/2-2/bard.txt:30-936"],
+      "start": ["@job 3", "@jlvl 49", "@allskill", "@str 99", "@item 629 1"],
+      "steps": [
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "answers": [2, 1] },
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "answers": [1, 1] },
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123 },
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "commands": ["@set xmas_npc 11"] },
+        // "Yes, just change my job already.": the default case, completequest 3003 (:878-890)
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123, "commands": ["@set BARD_Q 5"], "answers": [1] },
+        { "npc": "Wandering Bard", "map": "comodo", "x": 226, "y": 123 }
+      ]
+    },
+    // ---- Dancer (upstream/rathena/npc/jobs/2-2/dancer.txt). The quest is for female Archers (dancer.txt:136, :212) and
+    // ro_server has no GM command that changes Sex, so the walk character (male) gets Aile's male branch only; the
+    // steps from DANC_Q 5 on are seeded with @set/@setquest (Bijou does not check Sex). The arena (waiting room
+    // OnStartArena, :898-1300) needs a chat room join, which a walk cannot do, so DANC_Q 9 is set too.
+    {
+      "name": "dancer-male",
+      "sources": ["upstream/rathena/npc/jobs/2-2/dancer.txt:26-410", "upstream/rathena/npc/jobs/2-2/dancer.txt:413-896"],
+      "start": ["@job 3", "@jlvl 49", "@allskill", "@str 99"],
+      "steps": [
+        { "npc": "Sonotora", "map": "comodo", "x": 180, "y": 153 },
+        // "Go to the Job Change Area" (:63-68)
+        { "npc": "Bor Robin", "map": "comodo", "x": 193, "y": 151, "answers": [1], "expectWarp": true },
+        // Sex == SEX_MALE (:212-222)
+        { "npc": "Aile", "map": "job_duncer", "x": 43, "y": 93 },
+        // DANC_Q < 5 (:451)
+        { "npc": "Bijou", "map": "job_duncer", "x": 95, "y": 93 },
+        // the quiz, rand(1,3) (:502-772); case 1 (the first call under RO_SCRIPT_RAND=cycle), all ten right: DANC_Q 7
+        { "npc": "Bijou", "map": "job_duncer", "x": 95, "y": 93, "commands": ["@set DANC_Q 5", "@setquest 7004"], "answers": [4, 5, 3, 5, 3, 2, 2, 4, 2, 2] },
+        // "Listen to instructions." (:809)
+        { "npc": "Bijou", "map": "job_duncer", "x": 95, "y": 93, "answers": [1] },
+        // "Go to the testing area.": DANC_Q 8, quest 7005 (:809-838)
+        { "npc": "Bijou", "map": "job_duncer", "x": 95, "y": 93, "answers": [2], "expectWarp": true },
+        // DANC_Q 8 sends you back to the arena (:841-849); same map, so no expectWarp
+        { "npc": "Bijou", "map": "job_duncer", "x": 95, "y": 93 },
+        // DANC_Q 9 is what dance#return sets after the dance (:1238-1243)
+        { "npc": "Bijou", "map": "job_duncer", "x": 95, "y": 93, "commands": ["@set DANC_Q 9", "@erasequest 7005", "@setquest 7006"] },
+        { "npc": "Bijou", "map": "job_duncer", "x": 95, "y": 93 },
+        { "npc": "Aile", "map": "job_duncer", "x": 43, "y": 93 }
+      ]
+    },
+    {
+      "name": "dancer-skillpoint",
+      "sources": ["upstream/rathena/npc/jobs/2-2/dancer.txt:413-421"],
+      "start": ["@job 3", "@jlvl 49", "@allskill", "@skpoint 5"],
+      "steps": [
+        { "npc": "Bijou", "map": "job_duncer", "x": 95, "y": 93 }
+      ]
+    },
+    // ---- Rogue (upstream/rathena/npc/jobs/2-2/rogue.txt). Thief, @job 6. Mr. Smith's rand(1,15) (rogue.txt:511-519) and
+    // rand(1,3) (:759-842) and the Guildsman's quiz rand(1,3) (:211) decide the path; under RO_SCRIPT_RAND=cycle the
+    // first walk gets the minimum (ROGUE_Q 3, then 9: Aragham) and the second the maximum (ROGUE_Q 6 -> 8: Hermanthorn).
+    {
+      "name": "rogue-aragham-jl50",
+      "sources": ["upstream/rathena/npc/jobs/2-2/rogue.txt:26-490", "upstream/rathena/npc/jobs/2-2/rogue.txt:492-1000", "upstream/rathena/npc/jobs/2-2/rogue.txt:1018-1086", "upstream/rathena/npc/jobs/2-2/rogue.txt:1399-1483", "upstream/rathena/npc/jobs/2-2/rogue.txt:1391-1397", "upstream/rathena/npc/jobs/2-2/rogue.txt:1663-1683"],
+      // the three item lists of ROGUE_Q 3, 4 and 5 (S_CheckItems, :655-657)
+      "start": ["@job 6", "@jlvl 49", "@allskill", "@str 99",
+                "@item 510 6", "@item 932 10", "@item 957 10", "@item 958 10",
+                "@item 511 10", "@item 910 10", "@item 926 10", "@item 964 10",
+                "@item 508 10", "@item 948 10", "@item 935 10", "@item 940 10"],
+      "steps": [
+        { "npc": "Thug", "map": "moc_ruins", "x": 86, "y": 103, "answers": [1] },
+        { "npc": "Thug", "map": "moc_ruins", "x": 86, "y": 103, "answers": [2] },
+        // "I'm ready." then quiz case 1, all ten right (> 80): ROGUE_Q 2, quest 2017 (:194-425)
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122, "answers": [1, 1, 3, 3, 4, 4, 3, 3, 3, 2, 1] },
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122 },
+        // rand(1,15) picks the item list: 1..5 -> ROGUE_Q 3 (:511-512, S_Req :936-958)
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 },
+        // items handed in: ROGUE_Q 7 (S_CheckItems :976-994)
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 },
+        // rand(1,3) -> 1: ROGUE_Q 9, quest 2022 (:759-769)
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 },
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 },
+        // Aragham's door: Aragham, never, hoarded, upgrade items. (40 > 30) -> in_rogue 246,25 (:1018-1077)
+        { "npc": "Warp", "map": "cmd_fild09", "x": 106, "y": 195, "touch": true, "answers": [2, 3, 2, 1], "expectWarp": true },
+        // "Yes, let's go.": ROGUE_Q 13, quest 2026, into the maze (:1426-1433)
+        { "npc": "Aragham Junior", "map": "in_rogue", "x": 244, "y": 39, "answers": [1], "expectWarp": true },
+        // ROGUE_Q 13: "Re-Test" offered, cancel (:1443-1452)
+        { "npc": "Aragham Junior", "map": "in_rogue", "x": 244, "y": 39, "answers": [2] },
+        // the first maze trigger spawns six Zombies for a Thief (mob_rogue#1, :1663-1671)
+        { "commands": ["@warp in_rogue 15 184"] },
+        // the maze exit: ROGUE_Q 17 and back to the guild (:1391-1395)
+        // oneway_to_gu's OnTouch warps away at once: neither a touch step (not next to the NPC afterwards) nor a @warp
+        // onto the cell (the second map move is not loaded, the next @warp gets no answer) gets past it, so set
+        // what it leaves (rogue.txt:1391-1395)
+        { "commands": ["@set ROGUE_Q 17"] },
+        // ROGUE_Q 17: job change, JobLevel 50 Gladius (:149-190)
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122 },
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122 },
+        { "npc": "Aragham Junior", "map": "in_rogue", "x": 244, "y": 39 },
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 }
+      ]
+    },
+    {
+      "name": "rogue-hermanthorn-jl40",
+      "sources": ["upstream/rathena/npc/jobs/2-2/rogue.txt:492-700", "upstream/rathena/npc/jobs/2-2/rogue.txt:1228-1312", "upstream/rathena/npc/jobs/2-2/rogue.txt:1656-1661", "upstream/rathena/npc/jobs/2-2/rogue.txt:149-190"],
+      // the quiz is walked in rogue-aragham-jl50; here ROGUE_Q 2 and quest 2017 are seeded. The ROGUE_Q 6 list (:659-663)
+      "start": ["@job 6", "@jlvl 39", "@allskill", "@str 99", "@set ROGUE_Q 2", "@setquest 2017",
+                "@item 915 5", "@item 713 5", "@item 1002 5", "@item 953 5", "@item 507 5", "@item 919 5", "@item 715 5",
+                "@item 913 5", "@item 904 5", "@item 942 5", "@item 528 5", "@item 914 5", "@item 705 5", "@item 916 5",
+                "@item 917 5", "@item 908 5", "@item 945 5"],
+      "steps": [
+        // second rand(1,15) call under cycle = 15: ROGUE_Q 6, quest 2021 (:515-519)
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 },
+        // the 17 items and 10000 z: ROGUE_Q 8, quest 2025, Worn Out Page (:658-699)
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 },
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 },
+        // ROGUE_Q 12, quest 2026 (:1229-1260)
+        { "npc": "Hermanthorn Jr", "map": "in_rogue", "x": 272, "y": 135 },
+        { "npc": "Hermanthorn Jr", "map": "in_rogue", "x": 272, "y": 135 },
+        // the door code 3019 (:1278-1296)
+        { "npc": "he_to_rogue", "map": "in_rogue", "x": 270, "y": 130, "touch": true, "answers": [3019], "expectWarp": true },
+        // the maze end: ROGUE_Q 16 (:1656-1659)
+        // quest_out warps away at once (see oneway_to_gu above): set what it leaves (rogue.txt:1656-1660)
+        { "commands": ["@set ROGUE_Q 16"] },
+        // ROGUE_Q 16: job change below job level 50, plain Gladius (:149-190)
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122 },
+        { "npc": "Hermanthorn Jr", "map": "in_rogue", "x": 272, "y": 135 }
+      ]
+    },
+    {
+      "name": "rogue-antonio",
+      "sources": ["upstream/rathena/npc/jobs/2-2/rogue.txt:1088-1226", "upstream/rathena/npc/jobs/2-2/rogue.txt:1485-1655"],
+      "start": ["@job 6", "@jlvl 49", "@allskill", "@str 99", "@set ROGUE_Q 10", "@setquest 2023"],
+      "steps": [
+        // Antonio's door: Antonio, doesn't enjoy, destroying, upgrade items. -> in_rogue 164,106 (:1158-1218)
+        { "npc": "Warp", "map": "cmd_fild04", "x": 304, "y": 180, "touch": true, "answers": [3, 2, 2, 3], "expectWarp": true },
+        // "Let's go!": ROGUE_Q 14 (:1592-1601)
+        { "npc": "Antonio junior", "map": "in_rogue", "x": 177, "y": 109, "answers": [1], "expectWarp": true },
+        { "npc": "Antonio junior", "map": "in_rogue", "x": 177, "y": 109, "answers": [2] },
+        // Hollgrehenn's door: My father, never, hoarded, upgrade items. -> in_rogue 169,34 (:1088-1147)
+        { "npc": "Warp", "map": "cmd_fild09", "x": 335, "y": 143, "touch": true, "answers": [1, 3, 5, 1], "expectWarp": true },
+        { "npc": "Hollgrehenn junior", "map": "in_rogue", "x": 160, "y": 34 },
+        { "npc": "Aragham Junior", "map": "in_rogue", "x": 244, "y": 39 }
+      ]
+    },
+    {
+      "name": "rogue-hollgrehenn",
+      "sources": ["upstream/rathena/npc/jobs/2-2/rogue.txt:1485-1540", "upstream/rathena/npc/jobs/2-2/rogue.txt:1018-1086"],
+      "start": ["@job 6", "@jlvl 49", "@allskill", "@str 99", "@set ROGUE_Q 11", "@setquest 2024"],
+      "steps": [
+        // "Yes, I am.": ROGUE_Q 15 (:1508-1514)
+        { "npc": "Hollgrehenn junior", "map": "in_rogue", "x": 160, "y": 34, "answers": [1], "expectWarp": true },
+        { "npc": "Hollgrehenn junior", "map": "in_rogue", "x": 160, "y": 34, "answers": [2] },
+        { "npc": "Antonio junior", "map": "in_rogue", "x": 177, "y": 109 },
+        // wrong answers at Aragham's door: "Get lost!" (:1080-1085)
+        { "npc": "Warp", "map": "cmd_fild09", "x": 106, "y": 195, "touch": true, "answers": [1, 1, 1, 1] }
+      ]
+    },
+    {
+      "name": "rogue-guild-fail",
+      "sources": ["upstream/rathena/npc/jobs/2-2/rogue.txt:57-490"],
+      "start": ["@job 6", "@allskill"],
+      "steps": [
+        // JobLevel < 40 (:453)
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122 },
+        // answering 4 everywhere scores at most 50 in each of the three quiz sets: ROGUE_Q 1 (:438-439)
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122, "commands": ["@jlvl 49", "@allskill"], "answers": [1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+        // ROGUE_Q 1: "Hold on, I need to get ready!" (:122, :194)
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122, "answers": [2] },
+        // Mr. Smith before the guild test (:635)
+        { "npc": "Mr. Smith", "map": "in_rogue", "x": 376, "y": 23 },
+        // unspent skill points (:76)
+        { "npc": "Rogue Guildsman", "map": "in_rogue", "x": 363, "y": 122, "commands": ["@skpoint 5"] }
+      ]
+    }
+  ]
+}

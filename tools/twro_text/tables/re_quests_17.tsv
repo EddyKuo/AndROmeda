@@ -1,0 +1,901 @@
+# source: rathena/npc/re/quests/quests_17_1.txt
+say	[Nihil]\nI came here because I wanted to express my gratitude.\nThanks to you, things have gotten better...	[尼西]\n我來這裡是想向你表達謝意。\n多虧了你，情況好轉了許多……
+say	[Nihil]\nHowever, not everything is going as expected.\nI think I may have to take Peter's place instead.	[尼西]\n不過，並不是每件事都照預期進行。\n看來我可能得接替派特的位置了。
+say	[Nihil]\nIt appears I'm next in line to the throne.\nThis is not what I wanted.	[尼西]\n我似乎成了下一位王位繼承人。\n這並不是我想要的。
+say	[Nihil]\nEveryone else has a better right to the throne, they're natural and qualified for it.\nThis is quite strange and unfamiliar to me.	[尼西]\n其他人都比我更有資格繼承王位，他們天生就適合。\n對我來說，這一切既奇怪又陌生。
+say	[Nihil]\nI've been in some discussions with the Schwarz's government, so I'll be busy for a while...	[尼西]\n我已經和秀發茲發德政府展開了幾次協商，所以接下來會忙上一陣子……
+say	[Nihil]\nIt seems to me they like this arrangement.\nI believe the relationship between our two countries will be maintained in the future thanks to our efforts.	[尼西]\n看來他們很滿意這樣的安排。\n我相信靠著我們的努力，兩國之間的關係今後也能維持下去。
+say	[Nihil]\nIf you still plan on attacking other enterprise facilities, you may want to rest first.\nFor the time being, you will need strength.	[尼西]\n如果你還打算攻打其他企業設施，最好先休息一下。\n接下來你會需要體力的。
+say	[Nihil]\nI hope you'll keep on going.\nThank you again for all the help.\nI have to go now.	[尼西]\n希望你能繼續前進。\n再次感謝你的幫忙。\n我得走了。
+say	[Rebellion Crew]\nHold on!\nWe have recently expanded the field of operations.\nDue to this expansion, we've been able to set up a new base in Einbroch.	[叛亂者隊員]\n等一下！\n我們最近擴大了行動範圍。\n因為這次擴編，我們在艾音布羅克設立了新的據點。
+say	[Rebellion Crew]\nLet me revel to you the new bases location.\nnot far from the Einbroch railway station... there's a small bar called <NAVI>[Cat on Bullet]<INFO>einbroch,302,329,0,101,0</INFO></NAVI>, the next operation will be carried out there.	[叛亂者隊員]\n讓我告訴你新據點的位置。\n就在艾音布羅克火車站附近……有一間叫<NAVI>[子彈上的貓]<INFO>einbroch,302,329,0,101,0</INFO></NAVI>的小酒吧，下一次行動就在那裡進行。
+say	[Rebellion Crew]\nI've delivered the information!	[叛亂者隊員]\n消息已經傳達到了！
+say	[Rebellion Crew]\nIt's a small bar next to the train station of Einbroch.\n<NAVI>[Cat on Bullet]<INFO>einbroch,302,329,0,101,0</INFO></NAVI>. Don't you think it's a cute name for a pub?	[叛亂者隊員]\n就是艾音布羅克火車站旁邊的小酒吧。\n<NAVI>[子彈上的貓]<INFO>einbroch,302,329,0,101,0</INFO></NAVI>。你不覺得這個酒吧名字很可愛嗎？
+say	[Rebellion Crew]\nOh! Welcome back!\nHow are you doing lately?	[叛亂者隊員]\n喔！歡迎回來！\n最近過得怎麼樣？
+menu	We found an entry.	我們找到入口了。
+say	[Rebellion Crew]\nI see... There was an entrance...\nSorry for the trouble.\nI'm heading back to Cat on Bullet and I'll be resting a bit.	[叛亂者隊員]\n原來如此……真的有入口啊……\n辛苦你了。\n我要回子彈上的貓休息一下。
+menu	About Dien.	關於狄恩。
+say	[Rebellion Crew]\nDien is having a cup of tea on the second floor, in her room.	[叛亂者隊員]\n狄恩正在二樓她的房間裡喝茶。
+say	[Rebellion Crew]\nWhat? I'm busy right now!	[叛亂者隊員]\n什麼？我現在很忙！
+say	- It contains an envelope. -	- 裡面有一個信封。 -
+menu	Take a look.	看一看。
+menu	Just take it.	直接拿走。
+say	- It's an old picture with people you've met before. -	- 是一張老照片，上面有你見過的人。 -
+say	- I took the picture with me, let's give it back to Dien. -	- 我把照片帶走了，拿去還給狄恩吧。 -
+say	- Carefully closed the box again. -	- 小心地把箱子重新關好。 -
+say	- It's locked. -	- 上鎖了。 -
+say	[Lazy]\nHooray, finally some air, huh.\nLet's go to Yuno. Huh?	[雷基]\n萬歲，終於可以透透氣了。\n我們去朱諾吧。嗯？
+say	[Lazy]\nHere, come. Here it is, Come over here.	[雷基]\n這邊，過來。就在這裡，快過來。
+menu	Where are we going?	我們要去哪裡？
+say	[Lazy]\nThat's what I'm trying to define adventurer. How can I set a destination when we have a VIP with us?	[雷基]\n我就是想跟冒險家你確認這件事啊。有貴賓同行，我怎麼能自己決定目的地呢？
+say	[Lazy]\nWhere do we go? The VIP will decide. I will follow wherever you choose.	[雷基]\n要去哪裡？由貴賓決定。你選哪裡我就跟到哪裡。
+say	[Kaya]\nDon't you have to go the headquarters to investigate?	[卡亞托斯]\n你不是應該去總部調查嗎？
+say	[Lazy]\nI don't have to go to the headquarters to investigates~\nLet's first look at the situation and the background information we have.\nThen we'll look at the circumstances surrounding it.	[雷基]\n調查不一定要去總部啦～\n先看看現況和我們手上的背景資料，\n再來研究周邊的狀況。
+say	[Lazy]\nDo you know how to investigate, set yourself a concrete goal with a detailed plan? I know a thing or two~	[雷基]\n你知道怎麼調查嗎？先訂一個具體目標，再擬一份詳細計畫。這方面我可是略懂略懂～
+say	[Lazy]\nAhahaha! Courtesy, courtesy! Let's be polite to our VIP!	[雷基]\n啊哈哈哈！禮貌，禮貌！對貴賓要有禮貌！
+say	[Lazy]\nHow about we start with something a little less difficult, how about we start this investigation differently? How about we let the VIP choose.	[雷基]\n要不要從簡單一點的開始？這次調查換個方式吧，就讓貴賓來選。
+say	[Kaya]\nWell, what am I supposed to choose?	[卡亞托斯]\n那麼，我要選什麼？
+say	[Lazy]\nPick on of the names on the list randomly. If I select one, you'd say I manipulated the results later otherwise.	[雷基]\n從名單上隨便挑一個名字吧。要是我來選，你以後一定會說是我動了手腳。
+say	[Kaya]\n.....	[卡亞托斯]\n……
+say	[Lazy]\nWhy are you looking at me like that? Don't you believe my heart?	[雷基]\n幹嘛用那種眼神看我？你不相信我的真心嗎？
+say	[Kaya]\nHere, I choose that one. What are we going to do next?	[卡亞托斯]\n好，我選這個。接下來要做什麼？
+say	[Lazy]\nLet me see... ^0000CDPatrick Kaufmann^000000.\nWell... that name is long, let's call him ^0000CDPat^000000 instead.	[雷基]\n我看看……^0000CD派屈克克夫曼^000000。\n嗯……這名字太長了，就叫他^0000CD派克^000000吧。
+menu	Don't change his name!	不要亂改人家的名字！
+say	[Lazy]\nOh? Is it not economical? What's wrong, we'll save time using the name.\nAlso this will be a codename we can use among ourselves when refer to this scientist.	[雷基]\n喔？這樣不是很省事嗎？有什麼不好，用這個名字可以省時間。\n而且以後我們之間提到這位科學家，也可以拿它當代號。
+say	[Lazy]\nI've been an agent for a long time, I know these things. There's an official way to handle these, but I can't tell you that information.	[雷基]\n我當探員很久了，這些事我很清楚。處理這類事情有正式的做法，不過那個資訊我不能告訴你。
+say	[Lazy]\nNow, can we all go together and find Pat? Lighthalzen is to the east. It is often said to be a ^0000CDslum^000000. Of course, our VIP knows all about this already, right?\nYou'd have read this in your paperwork.	[雷基]\n好啦，大家一起去找派克吧？里希塔樂鎮在東邊，常被說是^0000CD貧民窟^000000。當然，我們的貴賓早就知道了吧？\n你應該在文件上讀過了。
+say	[Kaya]\nWhat's your plan?	[卡亞托斯]\n你有什麼計畫？
+say	[Lazy]\nSince he was a child, he would pick things up and fix them, and then resell. It's a talent that's been lost nowadays.	[雷基]\n他從小就會撿東西回來修好再轉賣。這種才能現在已經很少見了。
+say	[Lazy]\nAt the age 21, he received a special award for low-income families. It caused a lot of envy from the people around him.	[雷基]\n21歲那年，他拿到了低收入戶的特別獎，引起周圍很多人眼紅。
+say	[Lazy]\nHe was moved to another Rekenber facility after 5 months, and then there is no record after that.\nThat's all the information about Pat.	[雷基]\n5個月後他被調到雷根貝勒的另一個設施，之後就再也沒有任何紀錄了。\n派克的資料就只有這些。
+say	[Lazy]\nOur VIP has chosen a very suitable candidate for our investigation. I applaud you. It was a good idea.\nIt's not a common person on the list.	[雷基]\n我們的貴賓挑了一個非常適合調查的對象。我要為你鼓掌，真是好主意。\n他在名單上可不是個普通人物。
+say	[Kaya]\nAre we only going to investigate him? What about the others?	[卡亞托斯]\n我們只調查他一個人嗎？其他人呢？
+say	[Lazy]\nHow do you want to investigate so many people with only so few of us?\nWe focus on one person, don't you know how it works?	[雷基]\n就我們這幾個人，你要怎麼調查那麼多人？\n先集中在一個人身上，你不懂這種做法嗎？
+say	[Lazy]\nAfter all, they all disappeared in a similar fashion. So once we figure out what happened to one of them, we'll know what happened to the rest too.	[雷基]\n反正他們都是用差不多的方式失蹤的。只要弄清楚其中一個人發生了什麼事，其他人的下落也就知道了。
+menu	What am I going to do here?	我在這裡要做什麼？
+say	[Lazy]\nGood morning~ From now on VIP's, the journey of Pat from his work to Rekenber to the present is for us to figure out~ with Lazy and his team~	[雷基]\n早安～各位貴賓，從現在起，派克從進雷根貝勒工作到現在的這段旅程，就由雷基和他的團隊來查清楚～
+say	[Kaya]\nSo what? When you do your investigations, do you think it's a game?	[卡亞托斯]\n所以呢？你調查的時候，都當成在玩遊戲嗎？
+say	[Lazy]\nDo I seem like a joke to you VIP?\nI'm quite serious, don't you believe me VIP?	[雷基]\n貴賓覺得我在開玩笑嗎？\n我可是很認真的，貴賓不相信我嗎？
+say	[Lazy]\nWe'll follow Pat's work schedule. We can follow his traces and understand a bit more about what happened as to why he's missing.	[雷基]\n我們就照著派克的工作行程走。追著他的足跡，就能多了解一點他為什麼會失蹤。
+say	[Lazy]\nYou've never taken a good look at the Lighthalzen village. I'm from a big city and I know a few places I can recommend to start with.	[雷基]\n你從來沒好好看過里希塔樂這個村子吧。我是大城市出身的，知道幾個很適合當起點的地方。
+say	[Aas]\nWhen you say Lighthalzen is a village, what do you mean?	[亞斯]\n你說里希塔樂鎮是村子，是什麼意思？
+say	[Lazy]\nGuard, are you tired? Compared to Yuno, Lighthalzen is a small village.\nYuno is a really nice place. I often say this. Yuno is the city of Sages. Well, I would say it differently.	[雷基]\n守衛，你累了嗎？跟朱諾比起來，里希塔樂鎮只是個小村子。\n朱諾真的是個好地方，我常這麼說。朱諾是賢者之城。嗯，不過我會換個說法。
+say	[Lazy]\nThe jewel of Rune-Midgard, the heart of the country, is Yuno. Everyone should visit at least once.\nIf anyone would ask me about the future of Rune-Midgard, I'd bet my life it would be the brilliant city of Yuno.	[雷基]\n盧恩-米德加茲的寶石、國家的心臟，就是朱諾。每個人都該去看一次。\n要是有人問我盧恩-米德加茲的未來，我敢用性命打賭，一定是那座耀眼的城市朱諾。
+say	[Lazy]\nAnyway, there's nothing as good as traveling around here and there.\nIt's also very good to deceive others. Why would suspect a tourist? Right?	[雷基]\n總之，沒有什麼比到處走走看看更好的了。\n而且這也很適合騙過別人。誰會懷疑觀光客呢？對吧？
+say	[Kaya]\nShould we really do that? Go to the headquarters and investigate?	[卡亞托斯]\n真的要這樣做嗎？不是該去總部調查嗎？
+say	[Lazy]\nThere are some things you can't learn from paperwork. Can a VIP explain what the yellow color is someone who doesn't know yellow?	[雷基]\n有些事是從文件上學不到的。貴賓能跟不知道黃色的人解釋黃色是什麼嗎？
+say	[Lazy]\nWouldn't it be quicker to just show the person yellow flowers and explain it?	[雷基]\n直接拿一朵黃花給他看再說明，不是比較快嗎？
+say	[Kaya]\nThere are many things I don't know outside my papers. That's partly why I came along with you.	[卡亞托斯]\n文件以外的事，我確實有很多不知道。這也是我跟你們一起來的原因之一。
+say	[Lazy]\nThat's right. Do you feel bad? It's the truth though. Only mouth to mouth reveal true facts.	[雷基]\n沒錯。你覺得不舒服嗎？不過這是事實。真相只有靠人與人之間口耳相傳才會浮現。
+say	[Kaya]\nI understand. If we don't go over there, there will be only controversy with our reports.	[卡亞托斯]\n我明白了。如果不親自過去，我們的報告只會引來爭議。
+say	[Lazy]\nThat's the purpose of this tour. Now let's go, we don't have much time.\nLet's head over there with a non-fair First Class seat, it will be more comfortable.	[雷基]\n這就是這趟行程的目的。好了，出發吧，我們時間不多。\n就搭不用自己付錢的頭等艙過去吧，比較舒服。
+menu	First Class? Last time we traveled...	頭等艙？上次我們搭的是……
+say	[Lazy]\nHey!! I'm on official duty now! I'm also going to take First Class.\nDoes the adventurer not have a First Class fake pass?	[雷基]\n喂！！我現在可是在執行公務！我也要搭頭等艙。\n冒險家沒有頭等艙的假通行證嗎？
+say	[Lazy]\nNobody has the money to pay First Class except the VIP. He can just bring us along.	[雷基]\n除了貴賓，誰有錢付頭等艙啊。他帶我們一起去就好啦。
+say	[Kaya]\nHmm!	[卡亞托斯]\n哼！
+say	[Lazy]\nThank you! Courtesy, courtesy! Now, let's all go to <NAVI>[Lighthalzen]<INFO>lighthalzen,259,215,0,101,0</INFO></NAVI>?	[雷基]\n謝謝！禮貌，禮貌！那麼，大家一起去<NAVI>[里希塔樂鎮]<INFO>lighthalzen,259,215,0,101,0</INFO></NAVI>吧？
+say	[Lazy]\nNow, let's all go to <NAVI>[Lighthalzen]<INFO>lighthalzen,259,215,0,101,0</INFO></NAVI>.	[雷基]\n好，大家一起去<NAVI>[里希塔樂鎮]<INFO>lighthalzen,259,215,0,101,0</INFO></NAVI>吧。
+say	[Lazy]\nAren't you supposed to be working right now?	[雷基]\n你現在不是應該在工作嗎？
+say	[Kaya]\nShouldn't we listen to what Daisy have to say?	[卡亞托斯]\n我們不是該聽聽黛西怎麼說嗎？
+say	[Aas]\nDo you know where Daisy is trying to bring us? Can we trust you?	[亞斯]\n你知道黛西要帶我們去哪裡嗎？我們能相信你嗎？
+say	[Kaya]\nHere we are, Sector 01 - Section 95-146 in the Einbroch Mountains.\nThis is the new laboratory.	[卡亞托斯]\n到了，艾音布羅克山區 01區－95-146區段。\n這裡就是新的研究所。
+menu	There's nothing here.	這裡什麼都沒有啊。
+say	[Kaya]\nI thought it was here. Lazy must be wondering ^0000FFwhat this means.^000000 I only saw the world from sitting at my desk. I believed my view was true.	[卡亞托斯]\n我以為就在這裡。雷基大概在想^0000FF這代表什麼意思^000000吧。我一直只是坐在辦公桌前看世界，還以為自己看到的就是真相。
+say	[Kaya]\nEverything I've heard and saw... I feel as if there was an invisible person manipulating everything. This is not a scenario I thought could be possible.	[卡亞托斯]\n我聽到、看到的一切……感覺就像有個看不見的人在背後操縱著所有事。我從沒想過會有這種情況。
+say	[Kaya]\nEven if everything looks fine on the surface, there are so many lies within. I've been deceived.	[卡亞托斯]\n就算表面上一切看起來都沒問題，底下卻藏著那麼多謊言。我被騙了。
+say	[{*}]\nIf you don't investigate with suspicious, you won't see any problems on the surface.	[{*}]\n如果不抱著懷疑去調查，光看表面是看不出任何問題的。
+say	[Aas]\nBut that's so... not trusting...	[亞斯]\n可是這樣……也太不信任人了……
+say	[Aas]\nYes... that's true.	[亞斯]\n是啊……說得也是。
+say	[Lazy]\nHey, you're there already. How is it? What have you found out with your own two eyes?	[雷基]\n嘿，你們已經到啦。怎麼樣？親眼看過之後發現了什麼？
+say	[Kaya]\nI realized that papers are easy tools to deceive someone who's only sitting at a desk and doing their own thing.	[卡亞托斯]\n我發現，文件是很容易拿來欺騙那些只坐在辦公桌前、做自己事情的人的工具。
+say	[Aas]\nThere is no lab here. There was nothing on our end either.\nAbsolutely nothing.	[亞斯]\n這裡沒有研究所。我們那邊也什麼都沒有。\n完全沒有。
+say	[Kaya]\nIf everything on that document is false, then we can't find any more information.	[卡亞托斯]\n如果那份文件上寫的全是假的，我們就找不到更多資訊了。
+say	[Aas]\nWhat do we do now?	[亞斯]\n現在該怎麼辦？
+say	[Lazy]\nWell. We have to keep looking for the location of this new laboratory. When we find it, we'll have to research it from the inside.	[雷基]\n嗯，我們得繼續找這間新研究所的位置。找到之後，就得從內部展開調查。
+menu	You don't have anything else Lazy?	雷基，你沒有別的線索了嗎？
+say	[Lazy]\nDear adventurer, have you forgotten who's been helping you now? The Rebellion has been roaming these areas.	[雷基]\n親愛的冒險家，你忘了現在是誰在幫你嗎？叛亂者一直在這一帶活動。
+say	[Lazy]\nThe laboratory that I discovered a while, and the waste site. I'm sure it's only a matter of time before it's revealed. It must be nearby.	[雷基]\n我之前發現的研究所，還有那個廢棄物處理場。我相信它曝光只是時間問題，一定就在附近。
+menu	How do you know?	你怎麼知道？
+say	[Kaya]\nIt requires a large workforce and a lot of materials to build a research facility. Even after its construction, materials should still be constantly coming in.\nWouldn't it be too hard for such supplies to pass through the borders?	[卡亞托斯]\n要蓋一座研究設施，需要大量人力和物資。就算蓋好了，物資也應該會持續不斷地運進去。\n這麼多補給要通過國境，不是太困難了嗎？
+say	[Kaya]\nSo the laboratory is probably still in Schwarzwald. The materials can't be transported in the open,\nso we have to look for a secret location, I guess it's going to be in one of those locations.	[卡亞托斯]\n所以研究所應該還在秀發茲發德境內。物資不可能公開運送，\n我們得找個隱密的地點，我猜應該就在那些地方之一。
+say	[Lazy]\nDid you hear that? That's smart.	[雷基]\n聽到了嗎？真聰明。
+say	[Kaya]\nAs of now, Rekenber will now ^0000FFdedicate itself to cooperate with the investigation.^000000 Please tell me everything you need. We'll support you anyway we can.	[卡亞托斯]\n從現在起，雷根貝勒將^0000FF全力配合這次調查^000000。需要什麼請儘管告訴我，我們會盡一切所能支援你們。
+say	[Lazy]\nAlright, I'm glad to hear it, and I will gladly accept your cooperation.	[雷基]\n好，聽你這麼說我很高興，我就欣然接受你的協助了。
+say	[Kaya]\nI would like to personally apologize to Daisy. I'm sorry I didn't believe you. Thank you for coming to us.	[卡亞托斯]\n我想親自向黛西道歉。對不起，我當初沒有相信你。謝謝你來找我們。
+say	[Kaya]\nDaisy, if you need anything, please come and visit me at anytime.\nYou'll always be welcome.	[卡亞托斯]\n黛西，如果需要什麼，隨時都可以來找我。\n我永遠歡迎你。
+say	[Lazy]\nIn the future, please call me Lazy. Let's go with me for another adventurer one day. Come to Yuno every now and then.	[雷基]\n以後請叫我雷基。改天再跟我一起去冒險吧，有空常來朱諾坐坐。
+say	[Lazy]\nBut that's for another day. Let's focus on the mission at hand.	[雷基]\n不過那是以後的事了。先專心處理眼前的任務吧。
+menu	Should I investigate further?	我要再繼續調查嗎？
+say	[Lazy]\nWhy not? What more can you do here, Hmm. I'm a little hungry. My legs hurt too. I need to get back to work. I'll have to deal with the VIP as well.	[雷基]\n為什麼不？在這裡還能做什麼呢，嗯。我有點餓了，腳也好痠。我得回去工作了，還得應付貴賓。
+say	[Lazy]\nAs such, I'm going to report the investigation regarding Pat's journey.\nEveryone, let's go back to <NAVI>[Cat on Bullet]<INFO>pub_cat,93,105,0,000,0</INFO></NAVI>~	[雷基]\n所以，我要去報告派克之旅的調查結果。\n各位，我們回<NAVI>[子彈上的貓]<INFO>pub_cat,93,105,0,000,0</INFO></NAVI>吧～
+say	[Kaya]\nDid you go to <NAVI>[Cat on Bullet]<INFO>pub_cat,93,105,0,000,0</INFO></NAVI> yet?\nLet's hurry. There's still a lot to do.	[卡亞托斯]\n你去過<NAVI>[子彈上的貓]<INFO>pub_cat,93,105,0,000,0</INFO></NAVI>了嗎？\n快一點吧，還有很多事要做。
+say	[Aas]\nLet's go back to <NAVI>[Cat on Bullet]<INFO>pub_cat,93,105,0,000,0</INFO></NAVI>.\nI think we should hurry.	[亞斯]\n我們回<NAVI>[子彈上的貓]<INFO>pub_cat,93,105,0,000,0</INFO></NAVI>吧。\n我覺得得快點才行。
+say	[Lazy]\nLet's go to <NAVI>[Cat on Bullet]<INFO>pub_cat,93,105,0,000,0</INFO></NAVI>.\nI'm already hungry.	[雷基]\n我們去<NAVI>[子彈上的貓]<INFO>pub_cat,93,105,0,000,0</INFO></NAVI>吧。\n我已經餓了。
+say	[Rebellion Crew]\nHehe?...\nI can't believe this area is disguised as an abandoned mine.\nSuch a clumsy tricks~ He~ Boring~	[叛亂者隊員]\n嘿嘿？……\n真不敢相信這一帶居然偽裝成廢棄礦坑。\n這麼拙劣的手法～哼～真無聊～
+menu	Please talk.	請說吧。
+say	[Rebellion Crew]\nShh!\nNot so loud!!\nIf we get caught, we're done for!!	[叛亂者隊員]\n噓！\n小聲一點！！\n要是被發現，我們就完蛋了！！
+say	[Rebellion Crew]\nOh... I thought you were a rebellion member too.	[叛亂者隊員]\n喔……我還以為你也是叛亂者的成員。
+say	[Rebellion Crew]\nDo you see the ^FF0000mine entrance^000000 blocked by wire mesh?\nI think it's the entrance to their main base.	[叛亂者隊員]\n看到那個被鐵絲網擋住的^FF0000礦坑入口^000000了嗎？\n我想那應該是他們主要基地的入口。
+say	[Rebellion Crew]\nI tried to get in a while ago, but it was blocked by wire mesh. I could see suspicious movements from the outside.	[叛亂者隊員]\n我剛才想進去，但被鐵絲網擋住了。從外面可以看到可疑的動靜。
+say	[Rebellion Crew]\nIf you go in by force, you will get chased down by dogs. You should ^FF0000scout nearby^000000 and wait for more support.	[叛亂者隊員]\n如果硬闖進去，會被狗追殺的。你最好先^FF0000在附近偵察^000000，等更多支援到來。
+say	[Rebellion Crew]\nI've never seen anyone go onside...\nI don't really know what's going to happen, so why don't you go have a look around?	[叛亂者隊員]\n我從來沒看過有人進去……\n我也不太清楚會發生什麼事，不如你先去四處看看吧？
+say	[Rebellion Crew]\nHmmm.\nThere are no signs of people around...	[叛亂者隊員]\n嗯……\n附近沒有人的跡象……
+menu	I'm going inside.	我要進去了。
+say	[Rebellion Crew]\nI'm not joking, it's dangerous.\nYou're just going in to look right?\nTell me again when you're ^FF0000ready to go inside.^000000	[叛亂者隊員]\n我不是在開玩笑，很危險的。\n你只是要進去看看對吧？\n等你^FF0000準備好要進去^000000的時候再跟我說。
+say	[Rebellion Crew]\nAre you all set?	[叛亂者隊員]\n都準備好了嗎？
+menu	Open the gate.	打開大門。
+say	[Rebellion Crew]\nIt's dangerous to go alone.\nWouldn't it be nice to go in with a ^FF0000party^000000?	[叛亂者隊員]\n一個人去太危險了。\n跟^FF0000隊伍^000000一起進去不是比較好嗎？
+say	[Rebellion Crew]\nThat's weird~\nWait a minute.\nMaybe the ^FF0000party leader^000000 hasn't opened the gate yet?	[叛亂者隊員]\n奇怪了～\n等一下。\n會不會是^FF0000隊長^000000還沒打開大門？
+say	[Rebellion Crew]\nPlease wait a minute.	[叛亂者隊員]\n請稍等一下。
+say	[Rebellion Crew]\nThat's weird~\nWait a minute.\nI don't think the gate is open, right?	[叛亂者隊員]\n奇怪了～\n等一下。\n大門好像還沒打開吧？
+say	[Rebellion Crew]\nWhat?!\nHave you forgotten the road to Clana Nemieri?	[叛亂者隊員]\n什麼？！\n你忘了去克萊納 奈米艾利的路嗎？
+say	[Rebellion Crew]\nWhat happened to you?	[叛亂者隊員]\n你怎麼了？
+say	[Rebellion Crew]\nWhat?!\nDien's room?\nIt's on the second floor of Clana Nemieri.	[叛亂者隊員]\n什麼？！\n狄恩的房間？\n在克萊納 奈米艾利的二樓。
+say	[Rebellion Crew]\nHuh...\nIt used to be great...\nIt was great...	[叛亂者隊員]\n唉……\n以前很棒的……\n真的很棒……
+say	- Nothing special here. -	- 這裡沒什麼特別的。 -
+say	- Let's go back to the Rebellion. -	- 回叛亂者那裡吧。 -
+say	- Let's look somewhere else. -	- 去別的地方找找吧。 -
+say	[Republic Guard]\nI've been contacted by Tes.\nDon't worry I belong to the Secret Wing.\nAas and Est went to look around this area.	[共和國警備兵]\n泰斯已經跟我聯絡過了。\n別擔心，我是秘密之翼的人。\n亞斯和艾絲特去這一帶查看了。
+say	[Republic Guard]\nOh, there they are.	[共和國警備兵]\n喔，他們來了。
+say	[Est]\nYou've arrived at a good time.\nI was just about to enter.\nI've already used all the guys I brought along, so I needed some back up.	[艾絲特]\n你來得正是時候。\n我正準備要進去。\n我帶來的人手都已經派出去了，正需要支援。
+say	[Est]\nIt looks like there aren't enough to go inside...	[艾絲特]\n看來要進去的人手不太夠……
+say	[Aas]\nThat was the plan. I told our soldiers to not harm anyone, and to keep a lookout. They won't fight carelessly.	[亞斯]\n這本來就是計畫的一部分。我交代過士兵們不要傷人，負責警戒就好。他們不會輕率開打的。
+say	[Aas]\nI need to know more about the current situation.\nSo first things first, this operation is meant to gather more information, and then we'll launch a full attack later...	[亞斯]\n我需要更了解目前的狀況。\n所以首先，這次行動的目的是蒐集更多情報，之後再發動全面攻擊……
+say	[Est]\nHehe. Right. So me and Aas will go first.\nThe rest will be waiting, and they'll come in and when we give the signal.	[艾絲特]\n嘿嘿，沒錯。所以我和亞斯先進去。\n其他人在外面待命，等我們發出信號再進來。
+say	[Est]\nIt's more important to block out all the exits so that nobody escapes.\nEveryone else, you know what to do right?	[艾絲特]\n更重要的是封鎖所有出口，不讓任何人逃走。\n其他人都知道該怎麼做吧？
+say	[Est]\nI'll go using another route, I'll leave it up to Aas and the adventurer.\nLet's meet inside.	[艾絲特]\n我會走另一條路，這邊就交給亞斯和冒險家了。\n裡面見。
+say	[Aas]\nYes I understand.\nWell then, I'll tell Oscar to open the door. We have to do this!	[亞斯]\n好，我明白了。\n那我去叫奧斯卡開門。這件事非做不可！
+say	[Republic Guard]\nThe entrance is secured by Oscar who is standing up ahead the front gate.\nMe and the Rebellions will stay outside. Aas will be inside.\nGood luck!	[共和國警備兵]\n入口由站在正門前方的奧斯卡負責守住。\n我和叛亂者們會留在外面，亞斯會在裡面。\n祝你好運！
+say	[Aas]\nWe have to open the main gate.\nLet's open the door with Oscar.	[亞斯]\n我們得打開正門。\n跟奧斯卡一起開門吧。
+say	[Oscar]\nThe entrance for the lab has double locks.\nIt's closed from the inside.\nIt will be difficult to get it.	[奧斯卡]\n研究所的入口有兩道鎖，\n是從裡面鎖上的。\n要進去會很困難。
+say	[Oscar]\nI'm not too sure about the locks on the inside, so I don't know yet.\nLet's secure 'Regenschirm' and find out.\nAre you ready?	[奧斯卡]\n裡面的鎖是什麼狀況我也不太確定，所以還不知道。\n我們先拿下「雷根貝勒」再查清楚吧。\n準備好了嗎？
+say	^4D4DFFThis place is a memorial dungeon.\nPlease form a party and try again.^000000\nTo create a party with the following command ^4D4DFF'/organize PARTY NAME'.^000000	^4D4DFF這裡是記憶迷宮。\n請組成隊伍後再試一次。^000000\n可以用以下指令建立隊伍：^4D4DFF「/organize 隊伍名稱」^000000。
+menu	Create '	建立「
+say	[Oscar]\nThe route hasn't been secured yet. Why don't you ask your party leader to prepare the route?	[奧斯卡]\n路線還沒確保好。要不要請你的隊長先準備好路線？
+say	[Oscar]\nIf you're ready, please enter.\nThe locks on the inside will be handled by Aas.	[奧斯卡]\n準備好了就請進。\n裡面的鎖會由亞斯處理。
+say	[Oscar]\nThey already secured the route.\nLet's quietly move inside.	[奧斯卡]\n他們已經確保好路線了。\n我們悄悄進去吧。
+say	[Oscar]\nThere was a movement detected on the route that we've secured.\nLet's wait a bit.	[奧斯卡]\n我們確保的路線上偵測到動靜。\n先等一下吧。
+say	[Oscar]\nYou have a message from Tes back at the Cat on Bullet.\nPlease return back soon.	[奧斯卡]\n泰斯在子彈上的貓留了訊息給你。\n請盡快回去。
+say	[Lazy]\nThe Rekenber roads are wide and gleaming~ everyone knows about the Schwarzwald Republic~	[雷基]\n雷根貝勒的大道寬又亮～秀發茲發德共和國人人都知道～
+say	[Lazy]\nPlease gather around~ Let's check the number of people! Kaya Tos! Kaya Tos?	[雷基]\n大家集合～來點名囉！卡亞托斯！卡亞托斯？
+say	[Lazy]\nOh, there you are! Gather around!\nThere we're all together now!	[雷基]\n喔，你在這裡啊！集合！\n好，大家都到齊了！
+say	[Kaya]\nThe investigation is looking good, but could you stop this ridiculous behavior.	[卡亞托斯]\n調查進展得不錯，但能不能請你停止這種荒唐的行為。
+say	[Lazy]\nI thought the VIP said there were only two conditions? Besides, everyone has already heard me.	[雷基]\n貴賓不是說只有兩個條件嗎？再說，大家都已經聽到我說的了。
+say	[Lazy]\nWe're now officially travelers from the Schwarzwald Republic. It would be hard to look around while hiding everywhere we went to anyway.	[雷基]\n我們現在正式成為秀發茲發德共和國的旅客了。反正走到哪裡都躲躲藏藏的，也很難好好查看。
+say	[Lazy]\nTraveling here is truly awesome~ I can feel this excitement. How do you think historians will write this day?	[雷基]\n來這裡旅行真是太棒了～我能感受到這份興奮。你覺得歷史學家會怎麼記載今天呢？
+say	[Lazy]\nKaya, relax. Leave your problems behind and just pretend you're on a holiday. You'll get a clearer perspective.	[雷基]\n卡亞托斯，放輕鬆。把煩惱拋到腦後，就當作是在度假吧。這樣看事情會更清楚。
+say	[Lazy]\nFirst, try to look around on this trip. See how you feel about it.\nWhat should you do if you feel something? You should act upon it.	[雷基]\n首先，這趟旅程中試著多看看四周，感受一下。\n有所感覺的話該怎麼做？就該付諸行動。
+say	[Lazy]\nA small report~ It's not just to admire and do nothing, right?\nSurely... there's a reason why you're traveling with us.	[雷基]\n小小的報告～可不是光欣賞什麼都不做吧？\n你跟我們一起旅行……一定是有原因的。
+say	[Lazy]\nBy the way, did the VIP feel uncomfortable with non-fair use of the First Class? The start is uncomfortable, but the rest of the journey will be smooth.	[雷基]\n對了，貴賓對不用自己付錢搭頭等艙覺得不自在嗎？開始雖然不太舒服，不過接下來的旅程會很順利的。
+say	[Lazy]\nWhen I went by train, that felt like more First Class. Was it a good experience?	[雷基]\n我搭火車的時候，那感覺比較像頭等艙。這次的體驗還不錯吧？
+say	[Lazy]\nThe VIP is getting familiar with us, it will give him some inspiration. Ahahaha.	[雷基]\n貴賓漸漸跟我們熟起來了，應該能給他一些靈感吧。啊哈哈哈。
+say	[Kaya]\nWe should hurry up.	[卡亞托斯]\n我們得快一點。
+say	[Lazy]\nThe VIP wants to be economical. I understand. Let me explain our plan as economically as possible.	[雷基]\n貴賓想節省時間，我懂。那我就盡量簡潔地說明我們的計畫。
+say	[Lazy]\nHere at Lighthalzen, the downtown and the slums coexist with one another. Both sides has structures that make it hard to easily cross the railway from the side to the other.	[雷基]\n在里希塔樂鎮這裡，市中心和貧民窟是並存的。兩邊的建築結構都讓人很難輕易從一側穿越鐵路到另一側。
+say	[Lazy]\nNormally, we'd all be issued a pass to go around freely, but we don't have time for now this is the best I've managed to prepare.	[雷基]\n一般來說，我們都會拿到可以自由通行的通行證，但現在沒時間了，這已經是我能準備的最好的東西了。
+say	[Kaya]\nWhat is that?	[卡亞托斯]\n那是什麼？
+say	[Lazy]\nOh, don't worry it's kind of a free pass for our agents. Of course, you don't need to know more.	[雷基]\n喔，別擔心，算是我們探員用的通行證啦。當然，你不需要知道更多。
+say	[Lazy]\nNow we should go to the <NAVI>[slums]<INFO>lighthalzen,336,266,0,101,0</INFO></NAVI> next.	[雷基]\n那接下來我們去<NAVI>[貧民窟]<INFO>lighthalzen,336,266,0,101,0</INFO></NAVI>吧。
+say	[Lazy]\nI've found where to go next. Let's go over to the<NAVI>[slums]<INFO>lighthalzen,336,266,0,101,0</INFO></NAVI> next.	[雷基]\n我找到下一個目的地了。接下來去<NAVI>[貧民窟]<INFO>lighthalzen,336,266,0,101,0</INFO></NAVI>吧。
+say	[Lazy]\nLet's go to the headquarters. The Rekenber roads are wide and gleaming~ everyone knows about the Schwarzwald Republic~	[雷基]\n我們去總部吧。雷根貝勒的大道寬又亮～秀發茲發德共和國人人都知道～
+say	[Lazy]\nThis is Pat's home. This is where Pat first got into contact with Rekenber and met a staff member.	[雷基]\n這裡是派克的家。派克就是在這裡第一次跟雷根貝勒接觸，見到了職員。
+say	[Lazy]\nPat probably worked hard to get a chance out of poverty and live a better life. He wanted to start anew.	[雷基]\n派克大概是拚命想抓住脫離貧窮、過上更好生活的機會吧。他想重新開始。
+say	[Lazy]\nHeyo! There you are. Mom, Dad, how are you?	[雷基]\n嘿呦！你們在啊。伯母、伯父，你們好嗎？
+say	[Mother]\nWho...?	[媽媽]\n是誰……？
+say	[Father]\nOh, he's the one who's been searching for Patrick a while ago.	[爸爸]\n喔，他就是前陣子在找派崔克的那個人。
+say	[Mother]\nAah, that's you! Did you meet... with Pat?	[媽媽]\n啊，是你啊！你見到……派克了嗎？
+say	[Father]\nWhy'd you think they lose someone who was doing well in the Enterprise?	[爸爸]\n在企業裡做得好好的人，他們怎麼會把他弄丟呢？
+say	[Mother]\nNo, something is definitely not right! He's not the type of person that would ^0000FFjust stop contacting us.^000000	[媽媽]\n不，一定有什麼不對勁！他不是那種會^0000FF突然不跟我們聯絡^000000的孩子。
+say	[Father]\nIf you're not too busy, perhaps you could keep looking! I'm doing everything to send the paychecks all the way!	[爸爸]\n如果你不太忙，也許可以繼續幫忙找！我也在盡全力，薪水都有好好寄過去啊！
+say	[Mother]\nEh? Of course that's important!\nIt's how we're able to provide for Pat. But it's strange we haven't heard back from him yet.	[媽媽]\n咦？那當然很重要！\n我們就是靠那個才能養活派克的。可是到現在都沒有他的消息，太奇怪了。
+say	[Lazy]\nHeeey~ Mom, don't fight with Dad.	[雷基]\n嘿～伯母，別跟伯父吵架嘛。
+say	[Lazy]\nI came here with a very high ^0000FFimportant^000000 member of your son's company. What did I tell you the other day? He's came to see the welfare of the families who have hired special talent.	[雷基]\n我這次帶了你們兒子公司裡一位非常^0000FF重要^000000的人物來。我前幾天怎麼說的？他是來關心有特殊人才受僱的家庭過得好不好的。
+say	[Father]\nHello~ Is this him?	[爸爸]\n您好～就是這位嗎？
+say	[Lazy]\nYes, that's him. You can ask him questions as much as you'd like. He came here for this sole reason.	[雷基]\n對，就是他。你們想問什麼都可以盡量問，他就是為了這個專程來的。
+say	[Father]\nHello~ I don't really know where to begin... Thank you for taking in my son, my family isn't worried having enough food to survive anymore. Thank you, thank you.	[爸爸]\n您好～我也不知道該從何說起……謝謝您們收留我兒子，我們家再也不用擔心吃不飽了。謝謝，謝謝。
+say	[Father]\nYou may think my son isn't worthy but he's very good at fixing things.	[爸爸]\n您可能覺得我兒子沒什麼了不起，但他修東西可是很厲害的。
+say	[Father]\nThanks to the employment, I have a job and can feed my family now. I take pride in it.	[爸爸]\n多虧了這份工作，我也有了工作，現在養得起家人了。我為此感到驕傲。
+say	[Mother]\nBut, we don't even know if he's alive or not.	[媽媽]\n可是，我們連他是生是死都不知道。
+say	[Father]\nI wonder whether or not I should go to the company and ask for him directly, I'm busy at work and I can't contact him.	[爸爸]\n我也在想要不要直接去公司問問他的事，可是我工作很忙，又聯絡不上他。
+say	[Father]\nI don't want to get in trouble with the company, I told my son to follow orders and not complain.	[爸爸]\n我不想給公司添麻煩，所以我叫兒子要聽從命令，不要抱怨。
+say	[Father]\nIf there's a problem on how things are going, please let us know. From his childhood, he's always been listening closely and he can fix anything.	[爸爸]\n如果工作上有什麼問題，請告訴我們。他從小就很會聽人說話，什麼東西都修得好。
+say	[Mother]\nPlease honey! You're not asking the important questions. Is there any regulation prohibiting my son from contacting us? I haven't contacted since the day my child was hired, I can't even contact him myself...	[媽媽]\n拜託，老公！你都沒問到重點。有規定禁止我兒子跟我們聯絡嗎？自從孩子被錄用那天起就沒聯絡過，我也聯絡不上他……
+say	[Kaya]\nThere are no regulations to restrict personal contact. We also pay holidays based on the government's recommendation... Your son says he's on vacation.	[卡亞托斯]\n公司沒有限制私人聯絡的規定。我們也依照政府的建議給予休假……您的兒子說他正在休假。
+say	[Father]\nSo you mean to say Patrick wouldn't even come visit us?	[爸爸]\n所以你的意思是，派崔克連回來看我們都不肯？
+say	[Mother]\nMaybe he doesn't like us anymore... ^0000FFOn my first vacation^000000, I just came back to my family and talked to them.	[媽媽]\n也許他已經不喜歡我們了……^0000FF我第一次放假的時候^000000，可是馬上就回家跟家人聊天了。
+say	[Father]\nOh, I can do that when I'm at work!\nWhat the hell are you doing with the Enterprise people! How come it's gone this far!	[爸爸]\n喔，那種事我工作時也能做啊！\n你們企業的人到底在搞什麼！怎麼會弄到這種地步！
+say	[Lazy]\nGosh! Mom, Dad! Thank you! So you can't even contact him, aren't you curious what's happening with him? I'm sure you are.	[雷基]\n哎呀！伯母、伯父！謝謝你們！所以你們連聯絡都聯絡不上，難道不好奇他現在怎麼樣了嗎？一定很好奇吧。
+say	[Lazy]\nWe'll meet with your son, keep going with our investigation and then contact you. You can both trust me and wait. You believe me right?	[雷基]\n我們會去見你們的兒子，繼續調查，然後再跟你們聯絡。你們就相信我，等消息吧。你們相信我吧？
+say	[Mother]\nOh my~ I can't believe it. Thank you so much. I'm afraid it will be hard for us to contact you...	[媽媽]\n哎呀～真不敢相信。太謝謝你了。只怕我們很難聯絡到你……
+say	[Father]\nAaah~ how to contact you! No matter what! Please contact us again, even if we're busy!	[爸爸]\n啊～要怎麼聯絡你！不管怎樣！就算我們再忙，也請再跟我們聯絡！
+say	[Lazy]\nOkay. Then we'll get going!	[雷基]\n好的，那我們先走了！
+say	[Father]\nTake care!	[爸爸]\n路上小心！
+say	[Lazy]\nDid you hear all of that? As stated in the documents, they never even got a call after he joined the Enterprise. Well, I don't like seeing them like that, but I have to keep my first tourist promise.	[雷基]\n都聽到了吧？就像文件上寫的，他進企業之後，家裡連一通聯絡都沒接到過。唉，我不喜歡看到他們那樣，但我得遵守身為觀光客的第一個承諾。
+say	[Kaya]\nI'm sure the employees don't come visit their home during their vacations. Isn't it a ^0000FFprivacy matter^000000 that is none of our business?	[卡亞托斯]\n我想員工放假時不回家也是有的。這難道不是跟我們無關的^0000FF私人問題^000000嗎？
+say	[Lazy]\nAnd you think it's like that for everyone in these documents? No way? Pat is a family person, do you really think he wouldn't come back home when he's on vacation because of personal problems? Do you really believe that?	[雷基]\n你覺得這份文件上的每個人都是這樣嗎？怎麼可能？派克是個顧家的人，你真的覺得他放假時會因為私人問題就不回家嗎？你真的相信嗎？
+say	[Lazy]\nHow about you, guard?	[雷基]\n守衛，你覺得呢？
+say	[Aas]\nAre you asking me?	[亞斯]\n你在問我嗎？
+say	[Lazy]\nYes, you. Your guard doesn't look like someone who enjoys sitting in a hotel, so how about you? Don't you meet with the people you know during your vacations?	[雷基]\n對，就是你。你這位守衛看起來不像是喜歡窩在旅館裡的人，你呢？放假的時候不會去見認識的人嗎？
+say	[Aas]\nYes, I often meet with my family during my vacations, sometimes even my friends.	[亞斯]\n會，我放假時常去看家人，有時候也會見朋友。
+say	[Lazy]\nSee? I knew it. Who wouldn't do that? Okay sure. Maybe one guy out of ten.	[雷基]\n看吧？我就知道。誰不會這樣呢？好啦，或許十個人裡會有一個例外吧。
+say	[Kaya]\nThe company doesn't investigate private matters. It's private for a reason. Ask yourself if you'd want someone else to look into your private matters.	[卡亞托斯]\n公司不會調查私事。私事之所以是私事，是有原因的。你自己想想，你會希望別人調查你的私事嗎？
+say	[Lazy]\nAah~ Do you want to meet with them for a few more minutes~ Will the VIP come here again?	[雷基]\n啊～要不要再跟他們多聊幾分鐘～貴賓還會再來這裡嗎？
+say	[Kaya]\nI think I heard as much as I need to here. We'll find the rest of the information in the headquarters.	[卡亞托斯]\n我想在這裡該聽的都聽到了。剩下的資訊我們會在總部找到。
+say	[Lazy]\nThe people who made these documents don't know anything about Pat. It's not just one or two persons on this list. Should you really listen to one person?	[雷基]\n做這些文件的人根本不了解派克。名單上可不只一兩個人。你真的要只聽一個人的說法嗎？
+say	[Lazy]\nAren't you tired of walking this path narrow, steep path?	[雷基]\n走這條又窄又陡的路，你不累嗎？
+say	[Lazy]\nAre you tired already? There are people like this everyday. As your people suffer, more people suffer, so much that you can't even recognize pain.	[雷基]\n已經累了嗎？這裡每天都有這樣的人。你的人民在受苦，受苦的人越來越多，多到連痛苦都感覺不到了。
+say	[Kaya]\nAre you giving me orders?	[卡亞托斯]\n你是在命令我嗎？
+say	[Lazy]\nHello~ I'm just a tourist guide, how can I give you orders. The judgment is done by the VIP's intellect, reasoning and conscience~	[雷基]\n哈囉～我只是個導遊，怎麼敢命令你。判斷要交給貴賓的智慧、理性和良心～
+say	[Lazy]\nAlright! We're going to follow up with Pat, so the tour's next location will be at the <NAVI>[Headquarters]<INFO>lighthalzen,107,165,0,101,0</INFO></NAVI>.	[雷基]\n好！我們要繼續追查派克，所以導覽的下一站是<NAVI>[總部]<INFO>lighthalzen,107,165,0,101,0</INFO></NAVI>。
+say	[Lazy]\nAlright! We're going to follow up with Pat, so the tour's next place will be at the <NAVI>[Headquarters]<INFO>lighthalzen,107,165,0,101,0</INFO></NAVI>.	[雷基]\n好！我們要繼續追查派克，所以導覽的下一個地點是<NAVI>[總部]<INFO>lighthalzen,107,165,0,101,0</INFO></NAVI>。
+say	[Lazy]\nAdventurer! You're here! Who else would it be?	[雷基]\n冒險家！你來了！還會有誰呢？
+say	[Lazy]\nYou're finally here. Am I too fast for you? Or do you think perhaps it's because the VIP's shoes are not suited for long distances?	[雷基]\n你終於到了。是我走太快了嗎？還是因為貴賓的鞋子不適合走遠路？
+say	[Lazy]\nWe're finally here at Rekenber.	[雷基]\n我們終於來到雷根貝勒了。
+say	[Lazy]\nWhen Pat stood in front of the building, he was probably relieved.\nThe job in the slums wasn't that much different than the one at Rekenber.	[雷基]\n派克站在這棟建築前面時，大概鬆了一口氣吧。\n在貧民窟的工作，其實跟在雷根貝勒的工作也差不了多少。
+say	[Protester]\nRekenber, ^0000FFexplain!^000000	[示威者]\n雷根貝勒，^0000FF給個交代！^000000
+say	[Kaya]\nExplanation?	[卡亞托斯]\n交代？
+say	[Lazy]\nAh! Well done. I wanted to introduce her to you. She's the fiance of ^0000FFanother missing person^000000 on the list.	[雷基]\n啊！來得正好。我正想介紹她給你認識。她是名單上^0000FF另一位失蹤者^000000的未婚妻。
+say	[Lazy]\nHer fiance was hired by the Rekenber, and then she wasn't able to contact him anymore. Of course, she tried to contact the company and asked what was going on, but what did they tell her?	[雷基]\n她的未婚夫被雷根貝勒僱用之後，她就再也聯絡不上他了。她當然也試著聯絡公司，問到底發生什麼事，結果你猜公司怎麼回她？
+say	[Lazy]\nHey Eva! Hello! Come over here, over here!	[雷基]\n嘿，伊娃！你好！過來這邊，這邊！
+say	[Protester]\nDaisy? Hi. Do you have more information on what happened?	[示威者]\n黛西？你好。你有查到更多消息了嗎？
+say	[Lazy]\nOh, that? I don't know yet, but I came here with the Vice President to find out.	[雷基]\n喔，那個啊？我還不知道，不過我跟副會長一起來查了。
+say	[Protester]\nThe Vice... President? This person?	[示威者]\n副……會長？就是這個人？
+say	[Lazy]\nYeah, that's right. You have something to tell him? Go ahead!\nThis will be good, I don't regret getting out of bed today!	[雷基]\n對，沒錯。你有話要跟他說嗎？說吧！\n這下有好戲看了，今天起床真是值得！
+say	[Eva]\nWhat happened to Marcus? Give me my Marcus back! It's been 2 years since I haven't heard from Marcus!	[伊娃]\n馬可斯到底怎麼了？把我的馬可斯還給我！我已經2年沒有馬可斯的消息了！
+say	[Kaya]\nYou're looking for Marcus? Mar...cus... Holzman. He's from the East of Lighthalzen...	[卡亞托斯]\n你在找馬可斯？馬……可斯……霍茲曼。他是里希塔樂鎮東邊的人……
+say	[Lazy]\nOh, what a coincidence. He's also from the Lighthalzen slums!	[雷基]\n喔，真巧。他也是里希塔樂鎮貧民窟出身的！
+say	[Kaya]\nMaybe he doesn't want to contact you anymore?	[卡亞托斯]\n會不會是他不想再跟你聯絡了？
+say	[Eva]\nMarcus would never do that to me! My Marcus... Marcus...	[伊娃]\n馬可斯絕對不會這樣對我！我的馬可斯……馬可斯……
+say	[Kaya]\nNo matter what the truth is, I don't know a third person with the same issue as yours.	[卡亞托斯]\n不管真相是什麼，我不知道還有第三個人遇到跟你一樣的問題。
+say	[Eva]\nEven if Marcus's thoughts about me had changed, he's not the only one!\nMost of the people from the slums that are hired by the Rekenber ^0000FFcannot be reached anymore.^000000	[伊娃]\n就算馬可斯對我變了心，失聯的也不只他一個！\n被雷根貝勒僱用的貧民窟居民，大部分都^0000FF聯絡不上了。^000000
+say	[Eva]\nDo you really think everyone would change their minds like that? To their family? Their friends? Even lovers? It's a bigger issue!\nWhat the hell did Rekenber do with their employees?!	[伊娃]\n你真的認為每個人都會這樣變心嗎？對家人？對朋友？甚至對戀人？這是更嚴重的問題！\n雷根貝勒到底對員工做了什麼？！
+say	[Kaya]\nI would like to know more details about this. Let's go back. If we make a disturbance here, they'll call the police.	[卡亞托斯]\n我想知道這件事的詳細情況。我們先回去吧。在這裡鬧下去，他們會叫警察的。
+say	[Eva]\nWhat? Do you want to throw me out?\nAm I a problem to you? Do you think I'll give up easily? I will keep coming until I find Marcus!	[伊娃]\n什麼？你想把我趕走嗎？\n我是你的麻煩嗎？你以為我會輕易放棄嗎？在找到馬可斯之前，我會一直來的！
+say	[Lazy]\nShe said he saw the VIP...	[雷基]\n她說她見過貴賓了……
+say	[Kaya]\nWhat are you trying to say?	[卡亞托斯]\n你到底想說什麼？
+say	[Lazy]\nYou're a VIP. You're so beautiful, I'm very impressed. Tsk. Tsk. Tsk.	[雷基]\n你可是貴賓呢。真是天真得美麗，令人佩服。嘖，嘖，嘖。
+say	[Lazy]\nListen carefully. As I said before, joining Rekenber is the envy of most people in the slums. If you can't imagine how excited it is for them, then maybe you can't think.	[雷基]\n仔細聽好。我之前說過，能進雷根貝勒是貧民窟大多數人羨慕的事。如果你無法想像他們有多興奮，那你大概是根本沒在思考。
+say	[Lazy]\nFor such people, Rekenber has been giving out special gifts as part of social welfare, don't you know about it. Rekenber is tricking people.	[雷基]\n雷根貝勒一直以社會福利的名義送這些人特別的禮物，你不知道嗎？雷根貝勒在欺騙大家。
+say	[Kaya]\nAre you disrespecting the company's welfare business? I get the same treatment as those who have been specially selected.	[卡亞托斯]\n你是在汙衊公司的福利事業嗎？那些特別錄取的人，跟我享有一樣的待遇。
+say	[Lazy]\nThat's not what I'm saying VIP. The secretary here knows too. Do you really not know? Are you pretending?	[雷基]\n貴賓，我不是這個意思。這位秘書也知道。你真的不知道嗎？還是在裝傻？
+say	[Lazy]\nHave you seen Rekenber's criteria for their special offer?\nPeople who have healthy body and no families. Among them, why would they only pick the poorest?	[雷基]\n你看過雷根貝勒特別錄取的條件嗎？\n身體健康、沒有家累的人。在這些人裡面，為什麼偏偏只挑最窮的？
+say	[Lazy]\nWhat do you think this means? Why only people with good health~ or no money~ then they disappear only to get paychecks to their house~	[雷基]\n你覺得這代表什麼？為什麼只挑身體健康～又沒錢的人～然後他們就消失了，只剩薪水寄回家裡～
+say	[Aas]\nBut there's a single missing person around me.	[亞斯]\n可是我身邊也有一個人失蹤了。
+say	[Lazy]\nWoah, is that really surprising?\nYou're a guard? Your guard is from the borders of Rune-Midgard, right?	[雷基]\n哇，這有什麼好驚訝的？\n你是守衛吧？你們這些守衛是盧恩-米德加茲邊境出身的，對吧？
+say	[Aas]\nHow did you know that?	[亞斯]\n你怎麼知道？
+say	[Lazy]\nIt's easy to recognize a person from their personality and their tone of voice. It's easy for anyone to know, but I can see it just by looking at your face.	[雷基]\n從個性和說話的語氣很容易認出一個人。誰都看得出來，不過我光看你的臉就知道了。
+say	[Lazy]\nSpeaking of personalities, I'm like a guard myself and our spirits can't be broken. You can't break me like a wheel, I'll fight back.	[雷基]\n說到個性，我自己也跟守衛差不多，我們的精神是打不倒的。你沒辦法像折輪子一樣折斷我，我會反擊的。
+say	[Aas]\nI would rather use force than make compromises.	[亞斯]\n我寧可動用武力，也不願妥協。
+say	[Lazy]\nHah! That's it, that's the spirit. The type that day to day! You would have never allowed your friends to have gone missing just like that. Your personality is what saved our guard, for now anyway.	[雷基]\n哈！就是這樣，就是這股氣勢。每天都這樣過日子的類型！你絕不會讓朋友就這樣失蹤。至少到目前為止，是你的個性救了我們的守衛。
+say	[Lazy]\nAnyway do you have a special unit in your guard? I know the answer already.	[雷基]\n話說回來，你們守衛裡有特別部隊吧？答案我早就知道了。
+say	[Aas]\nYes... we do.	[亞斯]\n是……有的。
+say	[Lazy]\nI knew it. The VIP says you all get the same treatment. But he won't give security to the people of the slums.\nThe people in your team are the kind of people who don't go missing.	[雷基]\n我就知道。貴賓說大家都享有一樣的待遇，但他卻不給貧民窟的人安全保障。\n你們隊上的人，都是那種不會失蹤的人。
+say	[Lazy]\nSimply because it's more troublesome to make a guard disappear. It makes more noises.	[雷基]\n理由很簡單，讓守衛消失比較麻煩，會鬧出比較大的動靜。
+say	[Lazy]\nWith the money and the welfare paychecks, isn't it easier to just make someone disappear from a vulnerable family and then make their voices unheard?	[雷基]\n有錢又有福利薪水，從弱勢家庭裡讓一個人消失，再讓他們的聲音沒人聽見，不是簡單多了嗎？
+say	[Kaya]\nDo you even know what you're insinuating now? It's all speculations!	[卡亞托斯]\n你知道自己現在在暗示什麼嗎？這全都只是臆測！
+say	[Lazy]\nDo you really know what I'm thinking?	[雷基]\n你真的知道我在想什麼嗎？
+say	[Kaya]\nCome in and check it out yourself!\nLet's see why they never made contact. I don't know what they did during their vacations, but we can see where they are now.	[卡亞托斯]\n那你就進來自己確認吧！\n看看他們為什麼從來不聯絡。我不知道他們放假時做了什麼，但我們可以查出他們現在在哪裡。
+say	[Lazy]\nHah, this guy, he's still all about privacy. Are statistics and odds not part of the economy? Why do all of these people go and never contact their house again?	[雷基]\n哈，這傢伙還是滿口隱私。統計和機率不算經濟學的一部分嗎？為什麼這些人一去之後，就再也不跟家裡聯絡了？
+menu	Why are they giving their salaries?	他們為什麼要把薪水寄回家？
+say	[Lazy]\nOur adventurer asked a good question. They are almost all from the slums. In Rekenber, they offer you accommodations, with meals and lodging, you hardly have to spend any money at all.	[雷基]\n我們的冒險家問了個好問題。他們幾乎都是貧民窟出身的。在雷根貝勒包吃包住，幾乎不用花什麼錢。
+say	[Lazy]\nIf the adventurer is from a poor family, and you have to support it, would you spare money for your meals?	[雷基]\n如果冒險家出身窮苦人家，又得養家，你會把錢省下來吃飯嗎？
+menu	I would send everything.	我會全部寄回家。
+say	[Kaya]\nThese accommodations for the low-income classes is Rekenber's contribution to society. We do our best!	[卡亞托斯]\n為低收入階層提供的這些食宿，是雷根貝勒對社會的貢獻。我們已經盡力了！
+say	[Lazy]\nAhah! Was I not polite enough? Our VIP is getting angry~ But the adventurer and I have gone to many places before, we know these things.	[雷基]\n啊哈！是我不夠禮貌嗎？我們的貴賓生氣了～不過冒險家和我以前去過很多地方，這種事我們很清楚。
+say	[Lazy]\nIt's an illegal laboratory. You know what an illegal laboratory is?\nIt would be used for illegal experiments with human life? Used like a lab rats?	[雷基]\n是非法研究所。你知道非法研究所是什麼嗎？\n就是拿人命做非法實驗的地方啊？把人當成實驗用的白老鼠？
+say	[Aas]\nAren't you imagining too much now.	[亞斯]\n你是不是想太多了。
+say	[Lazy]\nOur guard here and the VIP are not imaginative? I know you don't see to look at what's in front of you, but look at the reality of the situation here.	[雷基]\n我們的守衛跟貴賓都沒有想像力嗎？我知道你們不想看眼前的東西，但請正視這裡的現實。
+say	[Lazy]\nDo you know what your colleagues ate and what they were doing before the day was over?	[雷基]\n你知道你的同事那天結束前吃了什麼、做了什麼嗎？
+say	[Lazy]\nDid the VIP know about the disappearance of his employees until I pushed to investigate about it?	[雷基]\n在我逼他調查之前，貴賓知道自己的員工失蹤了嗎？
+say	[Kaya]\nI still cannot conclude that they're missing.	[卡亞托斯]\n我還是無法斷定他們失蹤了。
+say	[Lazy]\nAlright, I see. Let's call it a problem, not a missing person. Do you feel better then? If it makes it easier for you, I'll call it that. Do you even want to solve this problem in a positive light?	[雷基]\n好吧，我懂了。那就不叫失蹤者，叫它「問題」吧。這樣你舒服一點了嗎？如果這樣你比較好接受，我就這麼叫。你到底想不想用正面的態度解決這個問題？
+say	[Kaya]\nOf course.	[卡亞托斯]\n當然想。
+say	[Lazy]\nPerfect, I had hoped you'd say that. I'm glad to see you're not angry anymore. So open your mind~ don't get angry~ breath slowly~ exhale~	[雷基]\n太好了，我就希望你這麼說。很高興看到你不生氣了。所以敞開心胸～別生氣～慢慢吸氣～吐氣～
+say	[Lazy]\nIf you're right, then let's check it out at the <NAVI>[Headquarters]<INFO>lhz_in01,107,137,0,101,0</INFO></NAVI>.	[雷基]\n如果你是對的，那我們就去<NAVI>[總部]<INFO>lhz_in01,107,137,0,101,0</INFO></NAVI>確認吧。
+say	[Lazy]\nCome on, get inside the <NAVI>[Headquarters]<INFO>lhz_in01,107,137,0,101,0</INFO></NAVI>!	[雷基]\n快點，進<NAVI>[總部]<INFO>lhz_in01,107,137,0,101,0</INFO></NAVI>吧！
+say	[Staff]\nHello, how may I help you?	[職員]\n您好，有什麼需要幫忙的嗎？
+say	[Lazy]\nWe've finally enter the Rekenber's headquarters. I wonder if Pat was relieved when he first passed through this door. Where did he go next?	[雷基]\n我們終於進到雷根貝勒總部了。不知道派克第一次走進這扇門時有沒有鬆一口氣。他接下來去了哪裡呢？
+say	[Kaya]\nDo all employees go through OT?\nI thought they would assign them to their department directly.	[卡亞托斯]\n所有員工都要參加新人培訓（OT）嗎？\n我還以為會直接分派到各部門。
+say	[Staff]\nAh yes, you're right. For the special talented people, they must go through OT first and then they are assigned to their own respective department.	[職員]\n啊，是的，您說得沒錯。特別錄取的人才必須先參加新人培訓，之後才會分派到各自的部門。
+say	[Kaya]\nWhy is that?	[卡亞托斯]\n為什麼？
+say	[Staff]\nIt's a system based on their ^0000FFplace of origin^000000. There are many people who are not familiar with the corporate culture. After many trials and errors, the new employees are now required to go through OT.	[職員]\n這是依照他們的^0000FF出身地^000000而設的制度。有很多人不熟悉企業文化，經過多次嘗試與修正，現在新進員工都必須先參加新人培訓。
+say	[Lazy]\nLet's go the <NAVI>[Conference Room]<INFO>lhz_in01,162,257,0,101,0</INFO></NAVI> where Pat started his life at Rekenber.	[雷基]\n我們去派克在雷根貝勒展開新生活的<NAVI>[會議室]<INFO>lhz_in01,162,257,0,101,0</INFO></NAVI>吧。
+say	[Staff]\nI think the others went to the <NAVI>[Conference Room]<INFO>lhz_in01,162,257,0,000,0</INFO></NAVI>, where the meetings are held. Shouldn't you be going?	[職員]\n其他人好像去了開會用的<NAVI>[會議室]<INFO>lhz_in01,162,257,0,000,0</INFO></NAVI>。您不過去嗎？
+say	[Staff]\nDo you need an assistance with something?	[職員]\n有什麼需要協助的嗎？
+say	[Lazy]\nLet's ask this guy for information.	[雷基]\n跟這傢伙打聽一下消息吧。
+say	[Lazy]\nDo you know Kaufmann? Patrick Kaufmann.	[雷基]\n你認識考夫曼嗎？派屈克克夫曼。
+say	[Staff]\nWho are you?	[職員]\n你是誰？
+say	[Lazy]\nThe Vice President is looking for Kaufmann.	[雷基]\n副會長在找考夫曼。
+say	[Staff]\nI see, what is the purpose. And... who are you again?	[職員]\n原來如此，請問有什麼目的嗎？還有……你又是哪位？
+say	[Lazy]\nAre you the secretary of the Vice President?	[雷基]\n你是副會長的秘書嗎？
+say	[Staff]\nWhat are you talking about? Did your secretary get hit on the head? You sound like an outsider?	[職員]\n你在說什麼？你家秘書是撞到頭了嗎？聽起來像個外人？
+say	[Kaya]\nI'm looking for Patrick Kaufmann.	[卡亞托斯]\n我在找派屈克克夫曼。
+say	[Staff]\nYou, who are you... ? I've seen that face before... are you...?	[職員]\n你、你是誰……？這張臉我好像在哪裡見過……你該不會是……？
+say	[Lazy]\nHe is your Vice President.	[雷基]\n他是你們的副會長。
+say	[Staff]\nAaah! Yes, right, right!!! ...Vice President? Oh, hello!	[職員]\n啊啊！對、對、沒錯！！！……副會長？喔，您好！
+say	[Kaya]\nDo you know anything about Patrick Kaufmann?	[卡亞托斯]\n你知道派屈克克夫曼的事嗎？
+say	[Staff]\nPatrick Kaufmann... I know him. He's a good friend of mine. He has rough hands but his work is fast and accurate.\nI tried to keep him around longer, but they took him to the lab.	[職員]\n派崔克 考夫曼……我認識他，是我的好朋友。他的手很粗，但做事又快又準。\n我本來想多留他一陣子，結果他被帶去研究所了。
+say	[Kaya]\nThe laboratory? Was it Regenschirm?	[卡亞托斯]\n研究所？是雷根貝勒嗎？
+say	[Staff]\nYes, there. The newcomers must be in the company for ^0000FFat least a whole year^000000 before they can be sent to another department or a new workplace, unless they are given a ^0000FFspecial request.^000000	[職員]\n對，就是那裡。新人必須在公司待滿^0000FF至少一整年^000000，才能調到其他部門或新的工作地點，除非有^0000FF特別申請^000000。
+say	[Staff]\nBut why would I send newcomers in the first place? I ignored the requests even though it came from above. But even so, some of the newcomers here were sent elsewhere anyway.	[職員]\n可是我一開始幹嘛要把新人送走？就算是上面來的申請，我也沒理會。但即使如此，這裡還是有些新人被調到別的地方去了。
+say	[Kaya]\nWhy?	[卡亞托斯]\n為什麼？
+say	[Staff]\nWell you see... I need more people for repairs. There's always something broken, so I always need more manpower. But recently,\nThere's been ^0000FFa  lot more workforce requested.^000000	[職員]\n這個嘛……我需要更多人手來修繕。這裡總是有東西壞掉，人手永遠不夠。可是最近，\n^0000FF申請調用的人力多了很多。^000000
+say	[Lazy]\nDo you know why so many people were drafted?	[雷基]\n你知道為什麼要調走那麼多人嗎？
+say	[Staff]\nI don't know for sure. Many people in our department get injured while working, and our newcomers are all very strong.\nThey only take those who are ^0000FFvery good at their job.^000000	[職員]\n我也不太確定。我們部門很多人工作時會受傷，而我們的新人都很強壯。\n他們只挑那些^0000FF工作能力很好的人^000000。
+say	[Staff]\nBut if you are pressured from above, you have to abide and give them the workforce, right?	[職員]\n可是上面施壓的話，也只能照辦，把人力交出去，對吧？
+say	[Kaya]\nWhich laboratory were they sent to?	[卡亞托斯]\n他們被送到哪間研究所？
+say	[Staff]\nThe annex one. Oh, do you want to go? I haven't been there in a while, it's quite hard to get inside. If you don't mind, could you send people back here?\nAnyway, please be careful, it is a dangerous place.	[職員]\n附屬的那一間。喔，你們想去嗎？我好一陣子沒去了，那裡很難進去。如果方便的話，能不能幫我把人送回來？\n總之請小心，那是個危險的地方。
+say	[Lazy]\nOoh.. You cannot be transferred at least until a whole year, unless you are given ^0000FFan unusual request.^000000\nBut Pat didn't get neither one of these reasons. Is it really a laboratory?	[雷基]\n喔～除非有^0000FF特殊的申請^000000，否則至少一整年都不能調動。\n可是派克兩個條件都不符合。那裡真的是研究所嗎？
+say	[Lazy]\nDid you know this VIP? was there anything about this in your documents? Why did the lab only take healthy and you people?	[雷基]\n貴賓你知道這件事嗎？你的文件上有寫嗎？為什麼研究所只挑身體健康的人跟你們這些人？
+say	[Kaya]\nI need to know why they broke the contract rules.	[卡亞托斯]\n我得知道他們為什麼違反合約規定。
+say	[Aas]\nI was in charge of Regenschirm, but I've never seen Patrick Kaufmann.	[亞斯]\n我負責過雷根貝勒，但從來沒見過派屈克克夫曼。
+say	[Lazy]\nYeah? You're getting curious too now, aren't you! Is that right?	[雷基]\n是嗎？你現在也開始好奇了吧！對不對？
+say	[Aas]\nI will guide you, follow me. Let's go to <NAVI>[Regenschirm]<INFO>rgsr_in,157,84,0,101,0</INFO></NAVI>.	[亞斯]\n我來帶路，跟我來。我們去<NAVI>[雷根貝勒]<INFO>rgsr_in,157,84,0,101,0</INFO></NAVI>吧。
+say	[Staff]\nThey are waiting for you at the <NAVI>[laboratory]<INFO>rgsr_in,157,84,0,000,0</INFO></NAVI>, shouldn't you go as well?	[職員]\n他們在<NAVI>[研究所]<INFO>rgsr_in,157,84,0,000,0</INFO></NAVI>等您，您不過去嗎？
+say	[Staff]\nThere doesn't seem to be any room left.	[職員]\n好像已經沒有空位了。
+say	[Secretary]\nHey, where are you going!	[秘書]\n喂，你們要去哪裡！
+menu	Are you talking to us?	你是在跟我們說話嗎？
+say	[Lazy]\nAdventurer, let's go quickly? Let's go together.	[雷基]\n冒險家，我們快走吧？一起走。
+say	[Secretary]\nYou came all the way to the office, what's going in? You left me alone in here and then just disappeared.\nWhy are you sneaking in?	[秘書]\n您特地跑來辦公室，到底怎麼回事？把我一個人丟在這裡就消失了。\n為什麼要偷偷摸摸進來？
+say	[Lazy]\nDo you know who's the gentlemen next to me?	[雷基]\n你知道我旁邊這位紳士是誰嗎？
+say	[Kaya]\nYes, he is my secretary.	[卡亞托斯]\n知道，他是我的秘書。
+say	[Lazy]\nAh! Nice to meet you. My name is Daisy. I'm an old friend of the Vice President.	[雷基]\n啊！幸會幸會。我叫黛西，是副會長的老朋友。
+say	[Gray]\nHello there. I'm called Gray Earl.\nI'm usually not in these places, we should continue this meeting in the Vice President's office.	[葛雷]\n您好，我叫葛雷 爾。\n我平常不太來這種地方，我們到副會長辦公室再繼續談吧。
+say	[Kaya]\nYou don't have to. Here will be just fine. What are you doing in this place anyway? Were you waiting for someone?	[卡亞托斯]\n不用了，在這裡就好。你來這裡做什麼？在等人嗎？
+say	[Gray]\nYes, I noticed something odd about the Vice President's absence, so I went out to see what was going on.	[葛雷]\n是的，我察覺副會長不在有點不對勁，所以出來看看是怎麼回事。
+say	[Kaya]\nIf you keep waiting outside like that, don't you think it looks even more suspicious?	[卡亞托斯]\n你一直在外面這樣等，不覺得看起來更可疑嗎？
+say	[Gray]\nSo you were hiding on purpose. Can you tell what this was all about?\nWhy all the secrecy?	[葛雷]\n所以您是故意躲起來的。能告訴我這到底是怎麼回事嗎？\n為什麼要這麼神祕？
+say	[Kaya]\nThat was our plan. I'm cooperating with these people.	[卡亞托斯]\n這是我們的計畫。我正在跟這些人合作。
+say	[Gray]\nCooperating.. with them..?!\nI didn't think we'd be friends with these people again.	[葛雷]\n合作……跟他們……？！\n我沒想到我們還會再跟這些人當朋友。
+say	[Lazy]\nWhy? Can't we be friends? You! You'll have to explain yourself!	[雷基]\n為什麼？不能當朋友嗎？你！你得好好解釋一下！
+say	[Gray]\nYou don't seem that old.	[葛雷]\n您看起來年紀不大。
+say	[Kaya]\nYou don't need to know more about this. The less you know, the better. When we finish the investigation, we'll let you know.	[卡亞托斯]\n這件事你不需要知道更多，知道得越少越好。等調查結束，我們會告訴你的。
+say	[Gray]\nYes, sir.	[葛雷]\n是，副會長。
+say	[Kaya]\nSo, do you know who's in charge of moving the workforce from one department to another? Is it someone you trust?	[卡亞托斯]\n那麼，你知道是誰負責把人力從一個部門調到另一個部門嗎？是你信得過的人嗎？
+say	[Gray]\nDo you want the employee transfer logs? They are kept in the document storage room.	[葛雷]\n您要員工調動紀錄嗎？那些都保管在文件保管室。
+say	[Gray]\nIf you want to uncover secrets, it would wiser to straight to the document storage room and search for the documents yourself than going through the Human Resource department.	[葛雷]\n如果您想揭開祕密，與其透過人事部，不如直接去文件保管室親自找文件比較明智。
+say	[Gray]\nLet me tell you where you can find these trustworthy documents.	[葛雷]\n我告訴您哪裡可以找到這些可靠的文件吧。
+say	[Kaya]\nI know already.	[卡亞托斯]\n我已經知道了。
+say	[Gray]\nAlright, then please be careful.\nThere are many eyes around here. You know what I mean, right?	[葛雷]\n好的，那請您小心。\n這附近耳目眾多，您懂我的意思吧？
+say	[Kaya]\nLet's go the <NAVI>[Document Storage Room]<INFO>lhz_in01,32,264,0,101,0</INFO></NAVI>.	[卡亞托斯]\n我們去<NAVI>[文件保管室]<INFO>lhz_in01,32,264,0,101,0</INFO></NAVI>吧。
+say	[Gray]\nGo to the <NAVI>[Document Storage Room]<INFO>lhz_in01,32,264,0,000,0</INFO></NAVI>, go quickly before someone notice you.	[葛雷]\n請去<NAVI>[文件保管室]<INFO>lhz_in01,32,264,0,000,0</INFO></NAVI>，趁還沒被人發現快去吧。
+say	[Gray]\nDon't you have something else to do.	[葛雷]\n您不是還有別的事要做嗎？
+say	[Staff]\nHello, this is the document storage room.	[職員]\n您好，這裡是文件保管室。
+say	[Staff]\nAh! I see. You're looking for Patrick Kaufmann's transfer logs?	[職員]\n啊！我明白了。您在找派屈克克夫曼的調動紀錄嗎？
+say	[Kaya]\nYes, that's why we're here. Have you found what we're looking for?	[卡亞托斯]\n對，我們就是為此而來。找到我們要的東西了嗎？
+say	[Staff]\nPatrick Kaufmann. Transfer Code 12-4332.	[職員]\n派崔克 考夫曼。調動代碼12-4332。
+say	[Staff]\nHe was working as part of the facility maintenance department and then transferred to a new facility.\nIt says the director, McDonald, came here directly and gave a list of people to transfer.	[職員]\n他原本在設施維護部門工作，後來被調到新的設施。\n上面寫著，是麥克唐納所長親自來這裡，交了一份調動人員名單。
+say	[Kaya]\nDo you still have that list?	[卡亞托斯]\n那份名單還在嗎？
+say	[Staff]\nOh, that? Wait a minute...	[職員]\n喔，那個嗎？請稍等……
+say	[Staff]\nOh, there it is. I found it.	[職員]\n喔，在這裡，找到了。
+say	[Kaya]\nDaisy, can you compare the list please.	[卡亞托斯]\n黛西，請你比對一下名單。
+say	[Lazy]\nHmm.. there are many overlap with the names from both lists. I expected as such... but I'm confused.	[雷基]\n嗯……兩份名單上重複的名字很多。我早料到了……不過還是搞不懂。
+say	[Kaya]\nDoes Kaufmann still work at McDonald's laboratory?	[卡亞托斯]\n考夫曼現在還在麥克唐納的研究所工作嗎？
+say	[Staff]\nWell... the fact is, some of the facility maintenance employees work outside of the labs.\nPatrick was from the same department, so maybe it was the same for him.	[職員]\n這個嘛……事實上，有些設施維護部門的員工是在研究所外面工作的。\n派崔克也是同一個部門的，所以他可能也是這樣。
+say	[Kaya]\nI've been told we are not allowed to transfer people until at least a whole year, but what is the reason why Kaufmann was transferred?	[卡亞托斯]\n我聽說至少要滿一整年才能調動，考夫曼是因為什麼理由被調走的？
+say	[Staff]\nWell... there's reason to do that here. Once a request is received from the lab, we approve it. It's a top priority.	[職員]\n這個嘛……這裡有這麼做的理由。只要收到研究所的申請，我們就會核准，那是最優先處理的事項。
+say	[Kaya]\nSo where is Kaufmann right now?	[卡亞托斯]\n那考夫曼現在在哪裡？
+say	[Staff]\nAs I told you before, I work around the clock... there are many laboratories here and there, I'm not sure which ones are still operational or not.	[職員]\n我剛才說過了，我日夜都在工作……研究所到處都有，我也不確定哪些還在運作。
+say	[Staff]\nWe don't keep track of all the trips and movements inside the headquarters. I hear a lot, though.\nThe detailed records can be found inside the lab he is in, or another lab perhaps.	[職員]\n總部不會記錄內部所有的出差和移動。不過我倒是聽說了不少。\n詳細紀錄應該在他所在的研究所，或者別的研究所吧。
+say	[Lazy]\nHow was his vacations? Did he rest well?	[雷基]\n他的休假呢？有好好休息嗎？
+say	[Staff]\nOn vacation... he has already used all of his days. Well... he drove out at the end of the year.	[職員]\n休假……他已經把假都用完了。嗯……他在年底就請完了。
+say	[Lazy]\nAnd where did he go during his vacations? I already know the answer, but there is someone here who doesn't believe me.	[雷基]\n那他休假時去了哪裡？答案我早就知道了，不過這裡有個人不相信我。
+say	[Staff]\nWe do not control how and where the employees spend their private time.	[職員]\n員工的私人時間要怎麼過、去哪裡，我們不會管。
+say	[Kaya]\nJust one more check. Marcus Holzman is on the list. Where is he working now?	[卡亞托斯]\n再確認一件事就好。名單上有馬可斯 霍茲曼，他現在在哪裡工作？
+say	[Staff]\nLet's see, Marcus Holzman? Wait...	[職員]\n我看看，馬可斯 霍茲曼？請稍等……
+say	[Staff]\nWell, Holzman went to Sinclair's laboratory.	[職員]\n嗯，霍茲曼去了辛克萊的研究所。
+say	[Lazy]\nDid he use all of his vacations as well?	[雷基]\n他也把假都用完了嗎？
+say	[Staff]\nYes... He drove out at the end of the year and use all of his vacations days...	[職員]\n是的……他也在年底把休假全部請完了……
+say	[Kaya]\nWhere is the laboratory?	[卡亞托斯]\n那間研究所在哪裡？
+say	[Staff]\nLet's see... the lab is on the outside of Einbroch's outer zone.\nMcDonald lab is located at ^0000FFSector 01 - Section 95-146 in the Einbroch Mountains^000000 and Sinclair's lab is located at Zone 11 - Sector 45-156 in the Einbroch Mountains.	[職員]\n我看看……研究所在艾音布羅克外圍區域的外面。\n麥克唐納研究所位於^0000FF艾音布羅克山區 01區－95-146區段^000000，辛克萊的研究所位於艾音布羅克山區 11區－45-156區段。
+say	[Lazy]\nAnd there it goes. Of course. I also know the answer, but I'll ask you anyway, are Patrick and Marcus still working at Rekenber?	[雷基]\n果然如此，當然了。答案我也知道，不過還是問你一下，派崔克和馬可斯現在還在雷根貝勒工作嗎？
+say	[Staff]\nOf course. They are being paid for work. If you leave, you wouldn't get paid anymore, right?	[職員]\n當然。他們有在領工作的薪水。如果離職了，就不會再拿到薪水了，對吧？
+say	[Lazy]\nOf course, that's common sense~	[雷基]\n當然，這是常識嘛～
+say	[Lazy]\nNow let's head to these new laboratories. There's probably a lot more we can find out over there.	[雷基]\n那我們就去這些新的研究所吧。在那裡應該能查到更多東西。
+menu	How are we doing this?	我們要怎麼做？
+say	[Lazy]\nWe can all go together. We came here for this reason.	[雷基]\n大家可以一起去。我們就是為了這個來的。
+say	[Aas]\nHow about we save some time and share information afterwards? Let's split and meet again at a specific location.	[亞斯]\n要不要省點時間，事後再交換情報？我們分頭行動，再到指定地點會合。
+say	[Lazy]\nThat's a good idea. Then me and you will go to Sinclair's laboratory together.\nThe adventurer will go to McDonald's laboratory with the VIP. When we finish the investigation, we'll meet you back over at McDonald's lab.	[雷基]\n好主意。那我跟你一起去辛克萊的研究所。\n冒險家跟貴賓一起去麥克唐納的研究所。調查結束後，我們再到麥克唐納的研究所跟你們會合。
+say	[Aas]\nWhy? Why am I going with you? Isn't it better for me to go back with the Vice President?	[亞斯]\n為什麼？為什麼是我跟你一起？我跟副會長一起回去不是比較好嗎？
+say	[Lazy]\nHave you forgotten? The Vice PResident wants to do this operation as unbiased as possible.\nWould you believe the findings of me and the adventurer?	[雷基]\n你忘了嗎？副會長希望這次行動盡可能保持公正。\n你會相信我跟冒險家查到的結果嗎？
+say	[Lazy]\nDo you want to give the Vice President a reason to be suspicious? We can't allow that?	[雷基]\n你想給副會長懷疑的理由嗎？我們可不能讓這種事發生吧？
+say	[Kaya]\nI'm fine with Daisy's idea. It makes the most sense.	[卡亞托斯]\n我同意黛西的主意，這樣最合理。
+say	[Aas]\nVice President! The reason I'm here is to protect you!	[亞斯]\n副會長！我在這裡就是為了保護您啊！
+say	[Kaya]\nI won't say it twice.	[卡亞托斯]\n我不會說第二次。
+say	[Lazy]\nLet's go now. You're heading for the <NAVI>[McDonald Laboratory]<INFO>ein_fild01,95,146,0,000,0</INFO></NAVI>, wait for us when you're done.	[雷基]\n現在出發吧。你們去<NAVI>[麥克唐納研究所]<INFO>ein_fild01,95,146,0,000,0</INFO></NAVI>，辦完了就等我們。
+say	[Staff]\nPlease have a look. If you need anything, let me know!	[職員]\n請看看吧。需要什麼再跟我說！
+say	[Staff]\n<NAVI>[McDonald Laboratory]<INFO>ein_fild01,95,146,0,000,0</INFO></NAVI> is located in Einbroch, at the outer zone. Please be careful, it is a dangerous area.	[職員]\n<NAVI>[麥克唐納研究所]<INFO>ein_fild01,95,146,0,000,0</INFO></NAVI>位於艾音布羅克的外圍區域。那是個危險的地方，請多加小心。
+say	[Staff]\nIf you have a document or a book to find, please go see the staff member at the reception.	[職員]\n如果要找文件或書，請去找櫃台的職員。
+say	[Staff]\nThis place is restricted from outsiders, please leave.	[職員]\n這裡禁止外人進入，請離開。
+say	[Lazy]\nHello. Okay, you're busy so that you don't know when someone died? So what happened? Don't you think its a big deal?	[雷基]\n你好。好啦，你忙到連有人死了都不知道？所以到底發生什麼事了？你不覺得這是大事嗎？
+say	[Staff]\nEveryone, please come out.	[職員]\n各位，請出來一下。
+say	[Aas]\nHello, Med. I've been looking forward to meeting you again.	[亞斯]\n你好，梅德。我一直很期待再見到你。
+say	[Med]\nAas? Oh my, is it really you Aas? Are you okay? What are you doing here? Are you go to question someone who's betrayed us and changed sides?	[梅德]\n亞斯？天啊，真的是亞斯嗎？你還好嗎？你在這裡做什麼？你是來審問背叛我們、投靠敵營的人嗎？
+say	[Med]\nAre you going to arrest these traitors, cruelly torture them, and make them reveal all their sins?\nThis is like a spy novel!	[梅德]\n你是要逮捕這些叛徒，殘忍地拷問他們，讓他們供出所有罪行嗎？\n這簡直就像間諜小說！
+say	[Aas]\nI didn't come for that. Have you seen a facility maintenance employee by the name of Patrick Kaufmann? Where is he now?	[亞斯]\n我不是為了那個來的。你有沒有見過一個叫派屈克克夫曼的設施維護員工？他現在在哪裡？
+say	[Med]\nPa... who? Patrick Kaufmann? Who is that? I don't know... oh! have you asked <NAVI>[Sammy]<INFO>rgsr_in,12,46,0,000,0</INFO></NAVI>?\nSammy would know more. He manages the workforce here. You should go meet him.	[梅德]\n派……誰？派屈克克夫曼？那是誰？我不知道……喔！你問過<NAVI>[小花]<INFO>rgsr_in,12,46,0,000,0</INFO></NAVI>了嗎？\n小花應該知道得比較多，這裡的人力都是他在管。你該去找他。
+say	[Kaya]\nThank you for your help. Keep on rebuilding this lab.	[卡亞托斯]\n謝謝你的幫忙。請繼續重建這間研究所。
+say	[Med]\nAnd would you like to tell me who you are?	[梅德]\n那麼，可以告訴我您是哪位嗎？
+say	[Lazy]\nThese people don't even know the face of the Vice President they work for.	[雷基]\n這些人連自己上司副會長的臉都不認得。
+say	[Med]\nAh!! That's you, I'm so sorry! I'll do my best!	[梅德]\n啊！！原來是您，真是非常抱歉！我會盡力的！
+say	[Lazy]\nWe should go <NAVI>[here]<INFO>rgsr_in,12,46,0,000,0</INFO></NAVI> now~	[雷基]\n我們現在該去<NAVI>[這裡]<INFO>rgsr_in,12,46,0,000,0</INFO></NAVI>了～
+say	[Med]\nIf you want more information, you should ask <NAVI>[Sammy]<INFO>rgsr_in,12,46,0,101,0</INFO></NAVI> at the entrance.	[梅德]\n想知道更多的話，可以去問入口處的<NAVI>[小花]<INFO>rgsr_in,12,46,0,101,0</INFO></NAVI>。
+say	[Staff]\nWhat are you doing here? You can't be here unless you have an appointment.	[職員]\n你們在這裡做什麼？沒有預約是不能進來的。
+say	[Aas]\nHey, Sammy. Could I ask you a few questions?	[亞斯]\n嘿，小花。可以問你幾個問題嗎？
+say	[Sammy]\nAas? What are you doing here...?	[小花]\n亞斯？你怎麼會在這裡……？
+say	[Lazy]\nGood afternoon. We want to ask you a few questions.	[雷基]\n午安。我們想問你幾個問題。
+say	[Sammy]\nWhat do you want to ask me?	[小花]\n你們想問什麼？
+say	[Lazy]\nThis is the Vice President, here with us.	[雷基]\n這位是副會長，跟我們一起來的。
+say	[Sammy]\nVice President?	[小花]\n副會長？
+say	[Aas]\nYes, this is the Vice President, Kaya Tos.	[亞斯]\n對，這位是副會長卡亞托斯。
+say	[Kaya]\nNice to meet you, I'm Kaya Tos.	[卡亞托斯]\n幸會，我是卡亞托斯。
+say	[Sammy]\nOh my, Vice President. What are you doing in such a place... oh, what do you want to know?	[小花]\n天啊，副會長。您怎麼會來這種地方……喔，您想知道什麼？
+say	[Lazy]\nOh wow, look at the attitude change. All we had to do was say the magic words : Vice President.\nThat was too easy.	[雷基]\n哇，態度變得真快。只要說出魔法咒語「副會長」就行了。\n實在太簡單了。
+say	[Lazy]\nI should probably use it more often from now on?	[雷基]\n以後我是不是該多用用這招？
+say	[Kaya]\nI'd like to know where Patrick Kaufmann is. He is a facility maintenance employee who was sent here.	[卡亞托斯]\n我想知道派屈克克夫曼在哪裡。他是被派到這裡的設施維護員工。
+say	[Sammy]\nPa... Patrick Kaufmann... Patrick... Well... Ah! I remember!	[小花]\n派……派屈克克夫曼……派崔克……嗯……啊！我想起來了！
+say	[Sammy]\n... and then he was sent to another laboratory.	[小花]\n……後來他又被派到別的研究所去了。
+say	[Kaya]\nYou aren't supposed to relocate new employees for at least a whole year, why are you constantly asking for more workforce?	[卡亞托斯]\n新進員工至少一整年內不能調動，為什麼你們一直申請更多人力？
+say	[Sammy]\nYeah...? Why are we being sent so many? I have ^0000FFnever asked or more manpower in the building^000000. When new people arrive here, I assume they're simply a transfer.	[小花]\n是嗎……？為什麼會送這麼多人過來？我^0000FF從來沒有申請過要增加這棟建築的人手^000000。新人來的時候，我還以為只是單純的調動。
+say	[Sammy]\nSo when Pat came here, I thought he was also a transfer. Especially at the time, because of the new research facility, the maintenance and logistic department teams...\n^0000FFwere transferring people a lot.^000000	[小花]\n所以派克來的時候，我也以為他是調過來的。尤其那段時間因為新的研究設施，維護部門和後勤部門……\n^0000FF調動了很多人。^000000
+say	[Kaya]\nWhere is the location of the transfer laboratory?	[卡亞托斯]\n調動過去的研究所在哪裡？
+say	[Sammy]\nI don't know the exact location.\nIt's somewhere at the ^0000FFEinbroch's outer zone.^000000 I've heard many new facilities involve dangerous experiments that can't be done in the city, so workforce is sent outside.	[小花]\n確切位置我不知道。\n在^0000FF艾音布羅克外圍區域^000000的某個地方。我聽說很多新設施要做一些在城裡不能做的危險實驗，所以人力都被派到外面去了。
+say	[Sammy]\nBut... maybe... was there another reason for the transfers? What...\nWhat happened to the people?	[小花]\n可是……難道……調動還有別的原因嗎？那些人……\n那些人到底怎麼了？
+say	[Lazy]\nA new laboratory... I couldn't investigate it. It's a new laboratory that needs a lot of people, but I wasn't able to find it. What do you think? Can you smell us getting closer?	[雷基]\n新的研究所……那裡我還沒調查到。明明是需要大量人力的新研究所，我卻找不到。你覺得呢？有沒有聞到越來越接近的味道？
+say	[Kaya]\nThis is certainly not in the papers I've received. There were only mentions of departures and few transfers. All the details were missing.	[卡亞托斯]\n我收到的文件上確實沒有這些。上面只提到離職和少數調動，細節全都不見了。
+say	[Lazy]\nThey wrote it like that on purpose,\nsomeone with enough suspicious would have figured out the truth.	[雷基]\n他們是故意那樣寫的，\n只要夠多疑的人，早就看穿真相了。
+say	[Lazy]\nPerhaps someone didn't want you to learn the truth and deliberately removed those details. Otherwise it would have been shown in the original documents.	[雷基]\n也許是有人不想讓你知道真相，故意把細節刪掉了。不然原始文件上應該會寫出來的。
+say	[Kaya]\nA new facility... I must find out where it is. There might be more things we don't know about.	[卡亞托斯]\n新的設施……我一定要查出它在哪裡。也許還有更多我們不知道的事。
+say	[Lazy]\nYou keep going on and on and on. If someone dies, I have to confirm it with my own eyes.	[雷基]\n你一直說個不停耶。如果有人死了，我得親眼確認才行。
+say	[Kaya]\nLet's get more information from the <NAVI>[Office]<INFO>lhz_in01,80,210,0,000,0</INFO></NAVI>.	[卡亞托斯]\n我們去<NAVI>[辦公室]<INFO>lhz_in01,80,210,0,000,0</INFO></NAVI>打聽更多消息吧。
+say	[Lazy]\nAre you going to the Human Resources?\nI've already been there.	[雷基]\n你要去人事部嗎？\n我已經去過了。
+say	[Aas]\nHow deeply did you investigate the Enterprise?	[亞斯]\n你對企業調查到什麼程度了？
+say	[Lazy]\nOh no~ you still think I'm a liar.\nWhere else will you find someone as trustworthy as I am?	[雷基]\n哎呀～你還是覺得我是騙子。\n還有哪裡能找到像我這麼值得信賴的人呢？
+menu	What did you just say?	你剛才說什麼？
+say	[Lazy]\nOne of the employee here said that one of my very distant relative passed away and left a big legacy.\nI wasn't able to reach him, and then I came here looking for what was left for me.	[雷基]\n這裡有個員工說，我一個八竿子打不著的遠房親戚過世了，留下一大筆遺產。\n我聯絡不上他，所以就來這裡找留給我的東西。
+menu	You believed him?	你相信他？
+say	[Lazy]\nWhy not? Does the adventurer have any relatives? I don't know...\nRomance and thrills, hehe. We've always waited for this dream to happen.	[雷基]\n為什麼不信？冒險家有親戚嗎？我是不知道啦……\n浪漫和刺激，嘿嘿。我們一直在等這種夢想成真啊。
+say	[Aas]\nOh...	[亞斯]\n喔……
+say	[Lazy]\nDoes your guard know some romance?	[雷基]\n我們的守衛懂浪漫嗎？
+say	[Kaya]\nThere's no time for this, let's go.	[卡亞托斯]\n沒時間搞這些了，走吧。
+say	[Sammy]\nI didn't mean to cover up anything, it's just what I heard. Did everyone else went to the <NAVI>[Office]<INFO>lhz_in01,80,210,0,000,0</INFO></NAVI>?	[小花]\n我不是有意隱瞞什麼，那只是我聽來的。其他人都去<NAVI>[辦公室]<INFO>lhz_in01,80,210,0,000,0</INFO></NAVI>了嗎？
+say	[Kaya]\nDo you know why we're here?\nDaisy, what are you thinking?	[卡亞托斯]\n你知道我們為什麼在這裡嗎？\n黛西，你在想什麼？
+say	[Aas]\nThis place is inappropriate for the Vice President. It's hard to guard. People can easily flock together.	[亞斯]\n這個地方不適合副會長。很難護衛，人群又容易聚集。
+say	[Tes]\nWho knew that there was such a place.\nIt's more amazing than you think.	[泰斯]\n誰會想到有這種地方。\n比你想像的還要厲害。
+say	[Tes]\nI've been waiting for you.\nThis place is a bit chaotic, but the Rebellions rather like it here.	[泰斯]\n我一直在等你。\n這裡有點亂，不過叛亂者們倒是挺喜歡的。
+say	[Tes]\nThis place will be used as a base while you carry out your other duties.	[泰斯]\n你去執行其他任務的期間，這裡會當作據點使用。
+say	[Tes]\nAnyhow, I've analyzed all the information gathered from the last operation.\nIt turns out there are more facilities with secret laboratories.	[泰斯]\n總之，我已經分析完上次行動蒐集到的所有情報。\n結果發現還有更多設施藏著祕密研究所。
+say	[Tes]\nWe already expected as much when we started our research.\nIt's not just speculation this time, the evidence is clear now.	[泰斯]\n我們開始調查時就預料到了。\n這次不只是臆測，證據已經很明確了。
+say	[Tes]\nElena Volkova is organizing an recon team for investigating the suspected areas.\nI think it would greatly help if you joined her team too..	[泰斯]\n埃琳娜 博克巴正在組織偵察隊，調查那些可疑的地區。\n如果你也能加入她的隊伍，應該會幫上很大的忙……
+say	[Elena Volkova]\nHey~ Tes!\nWe sent a recon team to investigate the areas you spoke about.	[埃琳娜 博克巴]\n嘿～泰斯！\n我們已經派偵察隊去調查你說的那些地區了。
+menu	Where is it?	在哪裡？
+say	[Elena Volkova]\nOh you're the adventurer? Did Tes call you?\nIt really help if someone as strong as you joined us.	[埃琳娜 博克巴]\n喔，你就是那位冒險家？是泰斯叫你來的嗎？\n有像你這麼強的人加入，真的幫了大忙。
+say	[Elena Volkova]\nAre you really sure about this place?\nLucky said it's just an abandoned smelting plant after a mine close.	[埃琳娜 博克巴]\n你真的確定是這個地方嗎？\n拉奇說那裡只是礦坑關閉後廢棄的冶煉廠而已。
+say	[Tes]\nI know it doesn't look like much,\nbut thanks to the previous data collected by the Werner Institute...\nWe found an entry to the ^4D4DFFAbandoned Waste of Rudus^000000.	[泰斯]\n我知道那裡看起來不起眼，\n但多虧了維爾納研究所先前蒐集的資料……\n我們找到了進入^4D4DFF魯杜斯廢棄物處理場^000000的入口。
+say	[Tes]\nWe figured out a path or a location to get inside, so I'd like you to investigate it further.	[泰斯]\n我們已經找出進入的路線和位置，希望你能進一步調查。
+say	[Elena Volkova]\nAnyway, so this area with all the experiments?\nThen I'll go to the field.\nThe adventurer should come after me.	[埃琳娜 博克巴]\n總之，就是那個做了一堆實驗的地方嗎？\n那我先去現場了。\n冒險家隨後跟上吧。
+say	[Tes]\nThen I'll inform the adventurer of your location separately.	[泰斯]\n那我會另外通知冒險家你的位置。
+say	[Elena Volkova]\nLeave it to me.	[埃琳娜 博克巴]\n交給我吧。
+say	[Tes]\nWhy not join us and see the situation for yourself?\nThe location is Einbroch North-East field. The code name for the operating system is Rudus.	[泰斯]\n要不要加入我們，親眼看看狀況？\n地點在艾音布羅克東北方的原野。這個行動的代號是魯杜斯。
+say	[Tes]\nI'll call this location <NAVI>[Rudus]<INFO>ein_fild05,158,284,0,101,0</INFO></NAVI> from now on.\nI would be grateful if you joined.	[泰斯]\n從現在起，我會把這個地點叫做<NAVI>[魯杜斯]<INFO>ein_fild05,158,284,0,101,0</INFO></NAVI>。\n如果你願意加入，我會很感激的。
+say	[Tes]\nIn the meantime, I will try and learn more about Lighthalzen.\nYou should received enough information to start investigating now.	[泰斯]\n這段期間，我會試著多了解里希塔樂鎮的情況。\n你現在應該已經拿到足夠開始調查的情報了。
+say	[Tes]\n<NAVI>[Rudus]<INFO>ein_fild05,158,284,0,101,0</INFO></NAVI> is at Einbroch North-East field.\nIf you join the recon team, it will definitely help.	[泰斯]\n<NAVI>[魯杜斯]<INFO>ein_fild05,158,284,0,101,0</INFO></NAVI>在艾音布羅克東北方的原野。\n如果你加入偵察隊，一定能幫上忙。
+say	[Tes]\nYou went there?\nHmm, so you've found in the barrier in the closed mine, and there are monsters behind it?	[泰斯]\n你去過了？\n嗯，所以你在關閉的礦坑裡發現了屏障，後面還有魔物？
+say	[Tes]\nI don't think it's a research facility, even by looking at the other member's report.\nIt seems to be a place to cover up unsuccessful experiments.	[泰斯]\n就算看了其他成員的報告，我也不認為那是研究設施。\n看起來比較像是掩蓋失敗實驗的地方。
+say	[Tes]\nFor some reason, there's been no accident on the outside. Tsk.\nFor the time being, I think I'm going to split from the rebellions.	[泰斯]\n不知為何，外面一直沒有發生事故。嘖。\n暫時我打算先跟叛亂者們分頭行動。
+say	[Tes]\nUnfortunately, Rudus didn't bring out great results. Volkova has been quite helpful.	[泰斯]\n很可惜，魯杜斯沒有帶來什麼好結果。博克巴倒是幫了不少忙。
+say	[Tes]\nI'll have to go to the backdoor now room now.\nIt seems I've picked up bad customers, but with the adventurer's help it shouldn't be a problem.	[泰斯]\n我現在得去後門那個房間了。\n好像惹上了難纏的客人，不過有冒險家幫忙應該沒問題。
+say	[Tes]\nIt's that room over there. It's a place where only rebellions leaders can go in or out.\nAll the captains are inside.	[泰斯]\n就是那邊那個房間。只有叛亂者的領導層才能進出。\n所有隊長都在裡面。
+say	[Tes]\nIt's the building at the top left of our Headquarters, in <NAVI>[Lighthalzen]<INFO>lighthalzen,56,270,0,101,0</INFO></NAVI>.\nThere will be Rekenber guards sent by Aas and troop dispatched by the republic.	[泰斯]\n就在<NAVI>[里希塔樂鎮]<INFO>lighthalzen,56,270,0,101,0</INFO></NAVI>我們總部左上方的那棟建築。\n那裡會有亞斯派來的雷根貝勒守衛，以及共和國派遣的部隊。
+say	[Tes]\nEst will also be there, you'll find the location easily.\nI hope this mission goes well.	[泰斯]\n艾絲特也會在那裡，你應該很容易找到地點。\n希望這次任務順利。
+say	[Tes]\nYou're back.\nEst came back first and I wasn't sure something had happened to you.	[泰斯]\n你回來了。\n艾絲特先回來了，我還擔心你是不是出了什麼事。
+say	[Tes]\nThe information I got from Est was incredible.\nAnd it seems Lazy has something to tell you.	[泰斯]\n從艾絲特那裡得到的情報實在驚人。\n而且雷基好像有話要跟你說。
+say	[Tes]\nKaya should be there too.\nI have to analyze the data everyone is giving me, it's piling up.\nYou have enough to do already.	[泰斯]\n卡亞托斯應該也在那裡。\n我得分析大家交給我的資料，都堆成山了。\n你手上的事已經夠多了。
+say	[Tes]\nIs it related to the laboratory's security.\nAas told me you had something to deliver.	[泰斯]\n是跟研究所的保全有關嗎？\n亞斯說你有東西要交給我。
+say	[Tes]\nI think it's a conscious decision from Schlein to have left these documents.\nTsk, that Schlein.	[泰斯]\n我想施萊恩是有意留下這些文件的。\n嘖，那個施萊恩。
+say	[Tes]\nI understand.\nI will analyze this along with the other materials.	[泰斯]\n我明白了。\n我會把這個跟其他資料一起分析。
+say	[Tes]\nLazy seems to be up to something.\nHe's somewhere here in the pub, go and find him.	[泰斯]\n雷基好像在打什麼主意。\n他就在這間酒吧的某個地方，去找他吧。
+say	[Tes]\nI thought you were investigating with Lazy, it looks like you didn't get great results.	[泰斯]\n我以為你在跟雷基一起調查，看來沒什麼好結果。
+say	[Tes]\nI finished analyzing the information you gathered from Regenschirm earlier, there were traces of supplies and research data.	[泰斯]\n我分析完你之前從雷根貝勒蒐集到的情報了，裡面有物資和研究資料的痕跡。
+say	[Tes]\nSo far, I believe it was a trick from the Enterprise, from those who sit back at the company.\nHuh...	[泰斯]\n目前為止，我認為這是企業裡那些坐在公司裡的人搞的把戲。\n唉……
+say	[Kaya]\nI agree with your assessment.\nThe more I learn about the truth, the less I understand what's going on.	[卡亞托斯]\n我同意你的判斷。\n我越了解真相，就越搞不懂到底發生了什麼事。
+say	[Kaya]\nWhat I've seen so far was only the tip of the iceberg.\nMy eyes are now wide opened.	[卡亞托斯]\n我目前看到的只是冰山一角。\n現在我的眼睛終於睜開了。
+say	[Tes]\nIt seems it was from the group that pretended to be part of the security personnel and then attacked the laboratory.\nWhat could their motives be?	[泰斯]\n看來是那群假扮成保全人員、攻擊研究所的人幹的。\n他們的動機會是什麼？
+say	[Kaya]\nTsk, I think I know who's behind all of this.\nThere have only been a few people who have ran unreasonable experiments at the laboratory.	[卡亞托斯]\n嘖，我想我知道幕後黑手是誰了。\n在研究所裡進行過不合理實驗的人，就只有那幾個。
+say	[Kaya]\nWe had fired them because of their unethical experiments, I'm guessing it's them.	[卡亞托斯]\n我們曾因為他們做違反倫理的實驗而開除了他們，我猜就是那些人。
+say	[Tes]\nHmm... That part of the investigation still needs more clarity.\nI'm going to try and find more information about the new laboratories.	[泰斯]\n嗯……這部分的調查還需要釐清。\n我會試著找出更多關於新研究所的情報。
+say	[Kaya]\nI will leave this part to you.\nI'm going back to my laboratory and do some research.	[卡亞托斯]\n這部分就交給你了。\n我要回我的研究所做些研究。
+say	[Kaya]\nPlease excuse me.	[卡亞托斯]\n失陪了。
+say	[Tes]\n... then I'll keep you informed about the next operation.	[泰斯]\n……那下一次行動我會再通知你。
+say	[Tes]\nThere is another closed mine at Einbroch, in the North-West region.\nThere are many abandoned mines in the area...	[泰斯]\n艾音布羅克西北方還有另一座關閉的礦坑。\n那一帶有很多廢棄礦坑……
+say	[Tes]\nI should have looked at them more, but I don't have enough resources...	[泰斯]\n我應該多調查一下的，可是資源不夠……
+say	[Tes]\nAnyway, this time around, the elders of the Rebellion are going to participate in the operation.\nThey are very strong supporters.	[泰斯]\n總之，這次叛亂者的元老們也會參與行動。\n他們是非常強力的支持者。
+say	[Tes]\nMeet with a <NAVI>[Rebellion Crew]<INFO>ein_fild03,278,269,0,101,0</INFO></NAVI> member at the North-West region of Einbroch.	[泰斯]\n去艾音布羅克西北方跟<NAVI>[叛亂者隊員]<INFO>ein_fild03,278,269,0,101,0</INFO></NAVI>會合吧。
+say	[Tes]\nI'm a bit tired. There are tons of documents to analyze.	[泰斯]\n我有點累了。要分析的文件多到數不清。
+say	[Est]\nIt's your operation. Do you have no support available?\nHow the hell you become a government without an army?	[艾絲特]\n這是你們的行動，沒有可用的支援嗎？\n沒有軍隊，你們到底是怎麼當政府的？
+say	[Tes]\nI can't say anything about that.\nI don't have the authority to create and grow my own army.	[泰斯]\n這點我無可奉告。\n我沒有權限建立和擴編自己的軍隊。
+say	[Est]\nI know. I can't ask that to a general soldier.\nYou don't have the power to change that.	[艾絲特]\n我知道。我也不能要求一個普通士兵做這種事。\n你沒有能力改變這一點。
+menu	Why are you all here?!	你們怎麼全都在這裡？！
+say	[Est]\nRight? Isn't it weird for you too?\nIt's really strange for us as well, are you aware of what's going on adventurer?	[艾絲特]\n對吧？你也覺得很奇怪吧？\n我們也覺得很不可思議，冒險家，你知道發生什麼事了嗎？
+say	[Est]\nIt's impressive how they've managed to make this meeting inside the pub will all of us, and now a Rebellion unit is helping out the Enterprise.	[艾絲特]\n真厲害，他們居然能讓我們所有人在酒吧裡開這場會，而且現在叛亂者部隊還在幫企業的忙。
+say	[Est]\nIsn't it truly wonderful and amazing? I've seen many things, but I never thought that this day would come.\nBut why are you here?	[艾絲特]\n這不是很奇妙、很驚人嗎？我見過很多事，但從沒想過會有這一天。\n不過你為什麼會在這裡？
+say	[Middle-Aged Man]\nSigh.. I don't know why we're so hostile with each other.\nStill, there are only few organizations that contribute to the people...	[中年叔叔]\n唉……我不懂我們為什麼要這麼敵視彼此。\n畢竟，真正對人民有貢獻的組織也沒幾個……
+say	[Est]\nDo you really believe so?\nDon't you know why we're called the Rebellion in the first place?\nYou're only thinking about what you want.	[艾絲特]\n你真的這麼認為？\n你不知道我們當初為什麼會被叫做叛亂者嗎？\n你只想著自己想要的東西。
+say	[Est]\nYeah. That's a corporation. How many companies do you have now?\nYour president always look down on us.	[艾絲特]\n是啊，那就是企業。你們現在有幾家公司了？\n你們的會長總是瞧不起我們。
+say	[Tes]\nThat's not it, Est.\nYou do know there's a reason for that, right?	[泰斯]\n不是那樣的，艾絲特。\n你也知道那是有原因的吧？
+say	[Est]\nI've already decided to send a support unit.\nEven so, is that really going to be enough?	[艾絲特]\n我已經決定派支援部隊了。\n即使如此，這樣真的夠嗎？
+menu	So what's going on?	所以現在是什麼狀況？
+say	[Est]\nI'm a little too excited. I'll shut up. Tes, explain it please.	[艾絲特]\n我有點太激動了，我閉嘴。泰斯，請你說明吧。
+say	[Tes]\nTo put it simply, our affiliated Enterprise research institute, Regenschirm, is occupied by a large group of enemies.\nA special unit under Est's command will be dispatched for the recapture.	[泰斯]\n簡單來說，我們企業旗下的研究所「雷根貝勒」被一大群敵人占領了。\n艾絲特指揮的特別部隊將出動奪回那裡。
+say	[Tes]\nSo that's why Est was so nervous.	[泰斯]\n所以艾絲特才會那麼緊張。
+menu	Why aren't the Enterprise guards helping?	企業的守衛為什麼不幫忙？
+say	[Tes]\nWell you see...	[泰斯]\n這個嘛……
+say	[Aas]\nIt all started because of the traitor within the guards.\nOh, sorry, I'm senior Rekenber security officer, Aas.	[亞斯]\n一切都要從守衛裡出了叛徒開始說起。\n喔，抱歉，我是雷根貝勒高級保全官亞斯。
+say	[Aas]\nThe traitor is the chief security officer, Schlein, who has substantial support within the guard forces.	[亞斯]\n叛徒就是保全主任施萊恩，他在守衛部隊裡有相當多的支持者。
+say	[Aas]\nIt's these guards, let by Schlein,\nWho currently occupies the Regenschirm.\nMost of the armed forced join with Schlein, and they started calling themselves Heart Hunters.	[亞斯]\n就是施萊恩率領的這些守衛，\n目前占領了雷根貝勒。\n大部分武裝部隊都投靠了施萊恩，開始自稱為邪心獵人。
+say	[Aas]\nYes. It was the Heart Hunters.\nOn the day of the incident, at midnight, the guards changed uniform for something unusual.	[亞斯]\n沒錯，就是邪心獵人。\n事發當天的午夜，守衛們換上了一套很不尋常的制服。
+say	[Aas]\nIn the daytime, our team is in charge of patrols and security. At nighttime, the security guards of Schlein take over.	[亞斯]\n白天由我們的隊伍負責巡邏和警備，晚上則由施萊恩的保全接手。
+say	[Aas]\nThe shifts scheduled for that day came in wearing new uniforms, it was a mistake for me to believe it was an experimental outfit.	[亞斯]\n那天排班的人穿著新制服進來，我以為那只是實驗用的服裝，這是我的失誤。
+say	[Aas]\nThey seized the daytime crew in an instant.\nWith their deception, they took all over the security guards simultaneously.	[亞斯]\n他們一瞬間就制伏了白天的值班人員。\n靠著這種偽裝，他們同時拿下了所有保全守衛。
+say	[Aas]\nI tried to send an emergency request to get a response team, but they are extraordinarily strong...\nOnly more guards ended up being sacrificed and we didn't have any success.	[亞斯]\n我試著發出緊急請求，要求應變小組支援，可是他們強得不尋常……\n結果只是讓更多守衛犧牲，我們毫無斬獲。
+say	[Aas]\nAnd the one responsible for this was Schlein, showing up in a new uniform.\nHe asked me if I wanted to become stronger. If I accepted his offer, I would become a Heart Hunter too.	[亞斯]\n而這一切的主謀，就是穿著新制服現身的施萊恩。\n他問我想不想變得更強。如果我接受他的提議，我也會成為邪心獵人。
+say	[Aas]\nI refused and left, only to watch more guards suffering.\nMost of my crew suffered huge casualties, as I just stood by in shame...	[亞斯]\n我拒絕後離開了，卻只能眼睜睜看著更多守衛受苦。\n我的隊員大多傷亡慘重，而我只能羞愧地站在一旁……
+say	[Aas]\nThe guards wearing the new uniform, who followed Schlein, may not have all been Heart Hunters.\nSchlein only gathers the strongest people after all.	[亞斯]\n穿著新制服跟隨施萊恩的守衛，或許不全都是邪心獵人。\n畢竟施萊恩只會召集最強的人。
+menu	I've met Heart Hunters too...	我也遇過邪心獵人……
+say	[Est]\nDid you see any more Heart Hunters?\nWeren't those guards we fought in the battlefield some time ago?	[艾絲特]\n你也見過其他邪心獵人？\n那不就是我們前陣子在戰場上交手的那些守衛嗎？
+say	[Est]\nIf our opponents are Heart Hunters, that's interesting.\nI should be able to handle them quickly.\nI'll go first.	[艾絲特]\n如果對手是邪心獵人，那就有意思了。\n我應該能很快解決他們。\n我先走一步。
+say	[Est]\nThere, what do you say Aas?	[艾絲特]\n好了，亞斯你怎麼說？
+say	[Aas]\nYes? Yes! How can I help you with that?	[亞斯]\n是？是的！這件事我能幫上什麼忙？
+say	[Est]\nCouldn't you just have said that?\nAre you afraid of these guards?\nDon't you think we should go now, after you tell us the way?\nCome on? Like the first operation we did.	[艾絲特]\n你直接說不就好了？\n你是在怕那些守衛嗎？\n你告訴我們路線之後，我們是不是該出發了？\n來吧？就像我們第一次行動那樣。
+say	[Aas]\nYes. I see. You're right.\nI should go and explain the situation in more details...	[亞斯]\n是，我明白了。你說得對。\n我該去更詳細地說明一下狀況……
+say	[Middle-Aged Man]\nDon't worry about me.\nIs it safe for me to stay here?\nI have something I must do. You do what you have to do on your end.	[中年叔叔]\n不用擔心我。\n我留在這裡安全嗎？\n我有必須要做的事。你們就做你們該做的吧。
+say	[Aas]\nRoger. Then I will discuss strategies with Est.	[亞斯]\n收到。那我去跟艾絲特討論作戰策略。
+say	[Est]\nTes, watch out your back. Haha, you'll be alright.	[艾絲特]\n泰斯，小心背後喔。哈哈，你不會有事的。
+say	[Middle-Aged Man]\nIt all went so fast.\nI wish we could talk more in-depth about this operation.	[中年叔叔]\n一切發生得太快了。\n真希望能更深入討論這次的行動。
+say	[Middle-Aged Man]\nI don't think I should be starting this conversation, so why do not you speak with Tes instead?	[中年叔叔]\n我想這話題不該由我開頭，你何不去跟泰斯談談？
+say	[Kaya]\nNow I can formally introduce myself.\nMy name is Kaya. I work with the Rekenber Division.	[卡亞托斯]\n現在我可以正式自我介紹了。\n我叫卡亞托斯，在雷根貝勒部門工作。
+say	[Kaya]\nThere aren't a lot of security personal remaining in the Enterprise, because most of them betrayed Rekenber.	[卡亞托斯]\n企業裡剩下的保全人員不多，因為大部分都背叛了雷根貝勒。
+say	[Kaya]\nSo now, the rest of us are doing our best to shutdown Regenschirm...\nI've sent help requests here and there, but I haven't gotten a good replies yet.	[卡亞托斯]\n所以現在，剩下的人正盡全力封鎖雷根貝勒……\n我已經到處發出求援請求，但還沒收到什麼好的回音。
+say	[Tes]\nAn unusually large number of companies have contacted the Rekenber directly for support.	[泰斯]\n有異常多的公司直接聯絡雷根貝勒要求支援。
+say	[Tes]\nBut as a general soldier in the Schwartz Republic, it was too difficult to handle it ourselves and eventually we took advantage of the Rebellion and the adventurer's strength.	[泰斯]\n但我們只是秀發茲發德共和國的普通士兵，要自己處理實在太困難了，最後只好借助叛亂者和冒險家的力量。
+say	[Kaya]\nI can understand why Est was so angry.\nThere are many people who are blind to the corrupt management and others who work on their own accord.	[卡亞托斯]\n我能理解艾絲特為什麼那麼生氣。\n有很多人對腐敗的經營視而不見，也有人只顧自己行事。
+say	[Kaya]\nI've came here to purge the evil from the Enterprise.\nHowever, I hadn't realize these rotten people were so deeply connected in politics.	[卡亞托斯]\n我來這裡是為了清除企業裡的邪惡。\n不過，我沒想到這些腐敗的人和政界的關係這麼深。
+say	[Kaya]\nThe citizen's safety is threatened,\nthey don't know what the enterprise is thinking. Neither can they officially seek and request help.	[卡亞托斯]\n市民的安全受到威脅，\n他們不知道企業在打什麼主意，也沒辦法正式尋求協助。
+say	[Tes]\nSigh, wait.\nYou're not wrong, of course, but there are separate reasons for this.\nIt look like your sister has made some kind of deal with the president.	[泰斯]\n唉，等等。\n你說得當然沒錯，但這件事另有原因。\n看來你姊姊好像跟總統做了某種交易。
+say	[Kaya]\nNo, it wouldn't have been necessary to make such a deal if the right people were governing in the first place!	[卡亞托斯]\n不，如果一開始就由對的人來治理，根本就不需要做那種交易！
+say	[Tes]\nDon't you think if the Enterprise had managed its properly to begin with, we wouldn't be in this situation right now?	[泰斯]\n如果企業一開始就好好管理自己，我們現在也不會落到這種地步，你不覺得嗎？
+say	[Kaya]\n.....\nI'm sorry, I got worked up.\nWith our plan in action, I believe we have a better future ahead of us.	[卡亞托斯]\n……\n抱歉，我太激動了。\n只要我們的計畫順利執行，我相信未來會更好。
+say	[Tes]\nI agree, we have to act quickly though.\nSo {*},\nIf possible, could you join Est and do some planning?	[泰斯]\n我同意，不過我們得盡快行動。\n所以{*}，\n可以的話，你能不能跟艾絲特一起擬定計畫？
+say	[Tes]\nAs said they were called 'Heart Hunters'.\nMaybe there is a connection with the previous incident. There maybe additional information we can send to Rune-Midgard.	[泰斯]\n就像剛才說的，他們被稱為「邪心獵人」。\n或許跟先前的事件有關。說不定還有其他情報可以傳回盧恩-米德加茲。
+say	[Tes]\nKaya and I will stay here to process and relay the incoming information.\nI will leave the battle side of things to you and Est.	[泰斯]\n卡亞托斯和我會留在這裡處理和轉達傳來的情報。\n戰鬥方面就交給你和艾絲特了。
+say	[Kaya]\nPlease take care.	[卡亞托斯]\n請多保重。
+say	[Tes]\nI'll see you outside.	[泰斯]\n外面見。
+say	[Kaya]\nI'm sorry I can't help you anymore.\nI think it may turn into a messy fight.	[卡亞托斯]\n抱歉，我沒辦法再幫你了。\n我想這可能會變成一場混戰。
+say	[Aas]\nOh, hello there! My name is Aas from the Rekenber Security.\nI'm currently here as Kaya Tos's bodyguard	[亞斯]\n喔，你好！我是雷根貝勒保全的亞斯。\n目前在這裡擔任卡亞托斯的貼身護衛。
+say	[Est]\nWhy should we help them?\nCan you explain why we have to cooperate with them?	[艾絲特]\n我們為什麼要幫他們？\n你能解釋一下為什麼我們得跟他們合作嗎？
+say	[Lazy]\nLook, that's all nice and good to have ^0000CDfacts^000000. But this is not even something you can use as a firepower.	[雷基]\n聽著，有^0000CD事實^000000當然很好。但這種東西根本不能拿來當火力用。
+say	[Kaya]\nI've said it a few times already.\nThis is it, those are all the ^0000CDfacts.^000000	[卡亞托斯]\n我已經說過好幾次了。\n就是這樣，這些就是全部的^0000CD事實。^000000
+say	[Lazy]\nTruth be told, it doesn't sound convincing. If I look at the front page of your report, it does not at all align with my investigation results.	[雷基]\n老實說，聽起來沒什麼說服力。光看你報告的封面，就跟我的調查結果完全對不上。
+say	[Kaya]\nIf that's the case, then we should review the investigation methods and the credibility of the source.	[卡亞托斯]\n如果是這樣，那我們應該檢討調查方法和消息來源的可信度。
+say	[Lazy]\nOh sure, I have a lunch menu survey from the people in the neighborhood... is that what you want to use as facts?	[雷基]\n喔，好啊，我手上有一份附近居民的午餐菜單問卷……你是想拿那個當事實嗎？
+say	[Kaya]\nThat's not what I said at all...	[卡亞托斯]\n我完全不是那個意思……
+say	[Lazy]\nWhat, you don't believe me? Yeah? Is that it? You don't think it's a reliable source of information?	[雷基]\n什麼，你不相信我？是嗎？就是這樣？你覺得那不是可靠的消息來源？
+say	[Kaya]\nIsn't it common sense that ^0000CDpeople inside the Enterprise know more?^000000\nNot only would we have access to more data, but the quality would be much higher than what's available to an outsider.	[卡亞托斯]\n^0000CD企業內部的人知道得更多^000000，這不是常識嗎？\n我們不但能取得更多資料，品質也比外人能拿到的高得多。
+say	[Lazy]\nDon't you think the Vice President would only share with us ^0000CDwhat he want us to know?^000000\nAm I supposed to suspend all critical thinking and unquestioningly believe you?	[雷基]\n你不覺得副會長只會告訴我們^0000CD他想讓我們知道的事^000000嗎？\n難道要我放棄所有批判思考，毫不懷疑地相信你？
+say	[Lazy]\nWon't that mean you can just report to the President and hide a plan from us? Yeah? Right?	[雷基]\n這樣不就代表你可以只向會長報告，然後瞞著我們搞計畫嗎？是吧？對吧？
+say	[Kaya]\nI never said that.	[卡亞托斯]\n我從來沒那樣說過。
+menu	Lazy, what's wrong?	雷基，怎麼了？
+say	[Lazy]\nAdventurer? Adventurer!! Hey, I haven't died yet!! Never been better!!\nListen to me.	[雷基]\n冒險家？冒險家！！嘿，我還沒死呢！！狀況好得很！！\n聽我說。
+say	[Kaya]\nLazy? Is your name Lazy? Didn't you introduce yourself as Daisy?	[卡亞托斯]\n雷基？你的名字叫雷基？你不是自我介紹說叫黛西嗎？
+say	[Lazy]\nOh, that? Don't worry about it, it's the name I use to distract people. There, now you know me. Oh by the way... never mind, you don't need to know that.	[雷基]\n喔，那個啊？別在意，那是我用來掩人耳目的名字。好啦，現在你認識我了。喔對了……算了，那個你不需要知道。
+menu	If it's Daisy... are you a flower?	黛西（Daisy）……難道你是雛菊花？
+say	[Lazy]\nLook, although it may be true in my case, it doesn't mean it applies to me.\nDon't take it too personal. Who in the world only has one name?	[雷基]\n聽著，就算我是這樣，也不代表那適用在我身上。\n別太往心裡去。這世上誰只有一個名字啊？
+say	[Kaya]\nIf you don't have anything else to say, then please explain why your name is different.	[卡亞托斯]\n如果你沒別的話要說，那就請解釋一下為什麼你的名字不一樣。
+say	[Lazy]\nI was born to talk about it, but who are you talking about?\nI have so many things to talk about. I can talk about them all day long.	[雷基]\n我天生就愛聊這個，可是你在說誰啊？\n我要聊的事情可多了，能聊上一整天。
+say	[Lazy]\nNow, as you know, this conversation is business meeting, aren't the Vice President's underlings standing right behind you?	[雷基]\n好了，你也知道，這段談話是正式會談，副會長的手下不就站在你後面嗎？
+say	[Lazy]\nIt's already known to our neighbors that Rekenber was performing illegal experiments. Maybe the people on this list could have also been involved.	[雷基]\n雷根貝勒在進行非法實驗這件事，鄰居們早就知道了。說不定這份名單上的人也被捲進去了。
+say	[Lazy]\nDon't you want to clear their suspicions? Get their cooperation to know what's in your backyard?\nIf it were up to me, I'd have done that already. When else would we get such an opportunity?	[雷基]\n你不想洗清他們的嫌疑嗎？取得他們的協助，搞清楚你家後院藏了什麼？\n換作是我，早就這麼做了。還有什麼時候能遇到這種機會？
+say	[Lazy]\nWhat more are you hiding in your backyard? Are you not here for asking our help? If there's anything hidden over there,\nwouldn't the Vice President be in trouble?	[雷基]\n你家後院還藏了什麼？你不是來請我們幫忙的嗎？如果那邊藏了什麼東西，\n副會長不就麻煩大了？
+say	[Kaya]\nRequesting help and analyzing paperwork are separate matters.	[卡亞托斯]\n請求協助和分析文件是兩回事。
+say	[Lazy]\nIs it a separate matter because you said so? When did you decide that?	[雷基]\n是兩回事是因為你這麼說嗎？你什麼時候決定的？
+say	[Lazy]\nNow this has turned into a matter of trust, not merely a question about people missing!	[雷基]\n現在這已經變成信任的問題了，不只是有人失蹤的問題！
+say	[Lazy]\nUntil we deal with these documents, how do you expect us to trust you?\nWhy would you assume so? Nobody here believe you?	[雷基]\n在處理好這些文件之前，你要我們怎麼相信你？\n你憑什麼這麼以為？這裡沒有人相信你耶？
+say	[Lazy]\nSo here's the real question! How can we really cooperate with you if we don't have trust between us?	[雷基]\n所以真正的問題來了！我們之間沒有信任，要怎麼真正合作？
+say	[Kaya]\nThese are the official documents from the Rekenber investigation.\nWhether you believe it or not, Daisy, I don't know how else to clear your doubts.	[卡亞托斯]\n這些是雷根貝勒調查的正式文件。\n黛西，不管你信不信，我不知道還能怎麼消除你的疑慮。
+say	[Lazy]\nSo you searched into the Enterprise very thoroughly and your information is ^0000CD100% reliable.^000000\nSo we have to believe it unconditionally. Isn't that strange? Do you have no evidence?	[雷基]\n所以你把企業徹底查過一遍，你的資訊^0000CD百分之百可靠^000000。\n所以我們就得無條件相信？這不是很奇怪嗎？你沒有證據嗎？
+say	[Lazy]\nI mean, if this document is credible at anyway, then you're calling me a liar, Vice President!	[雷基]\n我是說，如果這份文件真的可信，那你就是在說我是騙子囉，副會長！
+say	[Lazy]\nOh... this is sudden. Should I seek the cooperation of the Vice President after I've been called a liar?	[雷基]\n喔……這也太突然了。被說成騙子之後，我還要去尋求副會長的合作嗎？
+say	[Kaya]\nI never called you a liar...	[卡亞托斯]\n我從來沒說你是騙子……
+say	[Lazy]\nNo that's not it. You're requesting our cooperation, and asking us to trust you completely without any real evidence. How can we believe you?	[雷基]\n不，不是那樣。你要求我們合作，又要我們在沒有任何真憑實據的情況下完全相信你。我們要怎麼相信你？
+say	[Lazy]\nNow, even if you actively cooperate with me, it's hard for me to like trust this arrangement.	[雷基]\n現在就算你積極配合我，我也很難信任這種安排。
+say	[Kaya]\nYou're repeating yourself now. I assure you, you can trust the documents.	[卡亞托斯]\n你在重複同樣的話了。我向你保證，這些文件是可以信任的。
+say	[Lazy]\nWhy would I believe in you if you don't believe in me? I'm a compassionate person, patient and very humane.\nAre your eyes so shut that you can't see what's in front of you?	[雷基]\n你都不相信我，我為什麼要相信你？我可是個有同情心、有耐心、又很有人情味的人。\n你的眼睛閉得那麼緊，連眼前的東西都看不到嗎？
+say	[Aas]\nNow you're going too far!	[亞斯]\n你現在太過分了！
+say	[Lazy]\nDon't worry, it's alright. You know it's all true.	[雷基]\n別擔心，沒關係的。你知道這些全都是真的。
+say	[Aas]\nWhy, what's the matter with you?	[亞斯]\n你到底是怎麼了？
+say	[Lazy]\nVice President, do you think that's right?	[雷基]\n副會長，你覺得這樣對嗎？
+say	[Kaya]\n........	[卡亞托斯]\n……
+say	[Lazy]\nNo? Well that's alright with me.\nI'm fine.\nI'm not blind. Even in my position, I've noticed the Enterprise is hiding something from us!	[雷基]\n不對？好吧，我無所謂。\n我沒事。\n我又不是瞎子。就算是我這種立場，也看得出企業有事瞞著我們！
+say	[Lazy]\nAnyway, Vice President, I know how people like you are, I'll give my report and I'll do things my own way.	[雷基]\n總之，副會長，我很清楚你們這種人是怎樣的，我會交我的報告，然後照我自己的方式做事。
+say	[{*}]\nEh? Lazy? Where are you going!	[{*}]\n咦？雷基？你要去哪裡！
+say	[Lazy]\nAh, this is frustrating!\nAdventurer! Listen to me! Listen to me and you'll be the judge of who's right. You know what these guys have been saying?	[雷基]\n啊，真是氣死人了！\n冒險家！聽我說！聽完我說的，你來判斷誰才是對的。你知道這些傢伙說了什麼嗎？
+say	[Lazy]\nNow, look at this ^0000CDpile of documents^000000 over here. You don't have to read it too carefully. Just look at the cover.	[雷基]\n來，看看這邊這^0000CD一疊文件^000000。不用仔細讀，看封面就好。
+menu	Rekenber... missing list..?	雷根貝勒……失蹤者名單……？
+say	[Lazy]\nYeah. It's a list of ^0000CDmissing people^000000 who used to work at Rekenber. I've investigated everything as much as I could.	[雷基]\n對，這是以前在雷根貝勒工作的^0000CD失蹤者^000000名單。我已經盡我所能把一切都調查過了。
+say	[Lazy]\nEven though I'm acquainted with the information, it's impossible to go deeper inside the Enterprise.	[雷基]\n就算我掌握了這些資訊，也不可能再深入企業內部。
+say	[Lazy]\nIf I wanted to do this, I was cautioned to proceed legally to avoid causing more frictions.	[雷基]\n如果我要這麼做，有人警告我必須依法行事，避免引起更多摩擦。
+say	[Lazy]\nI believe the president has a relationship with the government and its businesses. So they have think carefully about this matters.	[雷基]\n我認為會長跟政府和它的事業有關係。所以他們對這種事必須謹慎考慮。
+say	[Lazy]\nSo when I met Kaya, I asked him to cooperate with me. You can help us in the yard, right?	[雷基]\n所以我見到卡亞托斯的時候，就請他跟我合作。你可以在後院幫我們一把，對吧？
+say	[Lazy]\nBecause he's a Rekenber official, it should be easy for him to find this information right?	[雷基]\n他是雷根貝勒的高層，要找到這些資訊應該很容易吧？
+say	[Lazy]\nBut, well, I need you to check this out and cooperate with the investigation. You know how I get when I get thrown paper from the head office.	[雷基]\n不過呢，我需要你確認這件事並協助調查。你也知道總部丟文件給我的時候我會變成什麼樣子。
+say	[Lazy]\nThe employees on the list are assigned to another work station and they're in constant rotation.\nPayments are also confirmed to be monthly basis.	[雷基]\n名單上的員工都被分派到別的工作地點，而且一直在輪調。\n薪水也確認是每月發放。
+say	[Lazy]\nIt's just common sense, why would a company go out their way to pay a salary to an unemployed person?	[雷基]\n這是常識嘛，公司為什麼要特地付薪水給沒在工作的人？
+say	[Lazy]\nI'm telling you it's common sense~\nI can say common sense in front of people who have studied hard~	[雷基]\n我說的是常識喔～\n在那些認真讀過書的人面前，我也敢講常識～
+say	[Lazy]\nWait, did I misunderstand the meaning of common sense?\nDid I change the definition without knowing about it?	[雷基]\n等等，是我誤會常識的意思了嗎？\n難道我在不知不覺中改了它的定義？
+say	[Lazy]\nSo either you're lying here, or I'm the one lying. Adventurer, am I the one lying?	[雷基]\n所以要嘛是你在說謊，要嘛是我在說謊。冒險家，是我在說謊嗎？
+say	[Lazy]\nTo sum it all up, we've lost many contacts to Rekenber's employees. Nobody really knows what happened to them.	[雷基]\n總結一下，我們跟很多雷根貝勒員工都失去了聯絡。沒有人知道他們到底怎麼了。
+say	[Lazy]\nBut they have such a long history?\nThe government just now realized about this issue. There's definitely a connection between that and the missing people. That's why I decided to investigate further.	[雷基]\n可是他們的歷史這麼悠久？\n政府到現在才發現這個問題。這跟那些失蹤者之間一定有關聯，所以我才決定進一步調查。
+say	[Lazy]\nWho else would do the job if not me? That's why I have to investigate.\nI have to do it in very legitimate way, Because I told him I would do it without causing friction.	[雷基]\n不是我的話，還有誰會做這件事？所以我非調查不可。\n而且我得用非常正當的方式來做，因為我答應過他，不會引起摩擦。
+menu	Are your results any different?	你的調查結果有什麼不同嗎？
+say	[Lazy]\nIf you spend a long time as an adventurer, you can add 1 and 1 together. I see the scheme.\nYes, it's real.	[雷基]\n當冒險家當久了，自然會一加一等於二。我看穿這個陰謀了。\n沒錯，是真的。
+say	[Lazy]\nYes, that's it. I'd like you to check again to figure out this mystery one and for all.	[雷基]\n對，就是這樣。我希望你再確認一次，把這個謎團徹底解開。
+say	[Lazy]\nThat's why ^0000CDI don't do desk jobs^000000.\nWhen I look at papers, I don't know how the world outside is doing.\nI prefer going outside on the field and learn with my own eyes.	[雷基]\n所以^0000CD我才不做坐辦公桌的工作^000000。\n光看文件，根本不知道外面的世界是什麼樣子。\n我比較喜歡親自到現場，用自己的眼睛去了解。
+menu	Do you want to go along with the investigation?	你要一起去調查嗎？
+say	[Lazy]\nDo you think these guys who won't listen will go? Will you accompany me to search for the truth?	[雷基]\n你覺得這些講不聽的傢伙會去嗎？你願意陪我去追查真相嗎？
+menu	I'll be back as soon as possible.	我會盡快回來。
+say	[Lazy]\nNo, no, Adventurer. You don't have to do such a thing. You just need to report the situation to me and do it the way I told you.	[雷基]\n不不，冒險家，你不用做到那種地步。你只要把狀況報告給我，照我說的方式做就好。
+menu	Let me speak with them	讓我跟他們談談
+say	[Lazy]\nYeah, well, if you want to talk, come to me anytime, but don't be too hard on yourself~ the energy and time of the adventurer is important.	[雷基]\n嗯，好吧，想談的話隨時來找我，不過別太勉強自己～冒險家的精力和時間可是很寶貴的。
+say	[Lazy]\nI really like it here. Don't forget about the adventure, there's nothing to worry about.	[雷基]\n我真的很喜歡這裡。別忘了冒險，沒什麼好擔心的。
+say	[Lazy]\nWhat did he say? No, right?\nSee I told you. Persuading him is a waste of time. If you don't cooperate with me, there's no way I can report back to the President.	[雷基]\n他怎麼說？不行，對吧？\n看吧，我就說了。說服他根本是浪費時間。你不跟我合作的話，我根本沒辦法向會長回報。
+say	[Lazy]\nHis stiffness is stronger than bamboo. He's so rigid that his knees wouldn't bend.	[雷基]\n他比竹子還硬，硬到膝蓋都彎不下去。
+say	[Lazy]\nIf you don't cooperate with him and do it my way from now on,\nThe President will give you permission.	[雷基]\n如果你從現在起不跟他合作，照我的方式來，\n會長會給你許可的。
+say	[Lazy]\nIf you asked the enterprise to cooperate with us, but what are you going to do if they refused?	[雷基]\n就算你要求企業跟我們合作，要是他們拒絕了，你打算怎麼辦？
+say	[Kaya]\nHmm. Excuse me.	[卡亞托斯]\n嗯。打擾一下。
+say	[Lazy]\nHave you thought about it?	[雷基]\n你考慮過了嗎？
+say	[Aas]\nPlease think it over, Vice President!	[亞斯]\n請您三思，副會長！
+say	[Kaya]\nThis is a waste of time, no matter how I look at it. Even if you told me a hundred times, it's not economical for me to go. But I accept your proposal anyway.	[卡亞托斯]\n不管怎麼看，這都是在浪費時間。就算你跟我說一百次，我親自去也不划算。不過我還是接受你的提議。
+say	[Lazy]\nEconomical? Of course it's economical. I also like being economical. So, I can do this economically on my own terms? Yeah?\nDear Vice President?	[雷基]\n划算？當然划算。我也喜歡划算。那我可以用我自己的方式划算地進行囉？對吧？\n親愛的副會長？
+say	[Kaya]\nListen to me. I asked the government for help. I do agree that for us to trust each other, we must fully cooperate with one another.	[卡亞托斯]\n聽我說。是我向政府求助的。我也同意，我們要互相信任，就必須全力合作。
+say	[Kaya]\nIf the only way to achieve that is by reviewing the people on the list, I will accept the condition.\n^0000CDI will accompany you and actively cooperate.^000000	[卡亞托斯]\n如果唯一的方法是重新查核名單上的人，我接受這個條件。\n^0000CD我會跟你同行，並積極配合。^000000
+say	[Aas]\nPlease reconsider, Vice President.\nYou do not have to do that. I should go instead of you, no?	[亞斯]\n請您重新考慮，副會長。\n您不必這麼做。應該由我代替您去才對吧？
+say	[Kaya]\nThere is a limit to what you can do. This is my responsibility and mine alone.	[卡亞托斯]\n你能做的事有限。這是我的責任，只屬於我一個人。
+say	[Lazy]\nDo you even know how to travel and cooperate?	[雷基]\n你知道要怎麼一起旅行、一起合作嗎？
+say	[Lazy]\nGood. Let's forget about the past altercation and focus on the future. Thank you Vice President.	[雷基]\n很好。忘掉之前的爭執，專注在未來吧。謝謝你，副會長。
+say	[Lazy]\nWhile the rest are analyzing what they've brought from the lab, the Vice President and I will go deal with the list.	[雷基]\n其他人在分析從研究所帶回來的東西時，副會長和我就去處理名單的事。
+say	[Kaya]\nBefore we go on, there are two ^0000CDtwo conditions^000000 for this joint investigation.\nFirst, please have at least ^0000CDa minimum amount of courtesy.^000000	[卡亞托斯]\n在出發之前，這次聯合調查有^0000CD兩個條件^000000。\n第一，請至少保持^0000CD最基本的禮貌^000000。
+say	[Lazy]\nOh, aren't you a ^0000CDVIP^000000?\nOkay, thank you very much, VIP.	[雷基]\n喔，你不是^0000CD貴賓^000000嗎？\n好的，非常感謝您，貴賓。
+say	[Kaya]\nIs it a hobby of yours to provoke other people?	[卡亞托斯]\n挑釁別人是你的興趣嗎？
+say	[Lazy]\nIf you don't like being called a VIP, then which title do you prefer?	[雷基]\n如果你不喜歡被叫貴賓，那你比較喜歡什麼稱呼？
+say	[Kaya]\n... and second, I want a ^0000CDreliable person^000000 in your party.	[卡亞托斯]\n……第二，我要你們的隊伍裡有一位^0000CD可靠的人^000000。
+say	[Lazy]\nWhy?	[雷基]\n為什麼？
+say	[Kaya]\nI will need a witness in the future.	[卡亞托斯]\n日後我會需要一位證人。
+say	[Lazy]\nOh I see, so you don't believe me?	[雷基]\n喔，原來如此，所以你不相信我？
+say	[Aas]\nIf that's the requirement, I'll go!	[亞斯]\n如果是這個條件，我去！
+say	[Kaya]\nYou're already a witness on our side. You can't be a witness.	[卡亞托斯]\n你本來就是我們這邊的人，不能當證人。
+menu	Then I'll go.	那我去吧。
+say	[Lazy]\nEh? Why the adventurer? If you're coming along, then you'll get to do all the fun parts...!	[雷基]\n咦？為什麼是冒險家？你來的話，好玩的部分不就全被你包了……！
+say	[Kaya]\nIf me, {*} and Daisy are going, it will be a fair investigation.\nWill both of our determinations combined, nothing can stop us.	[卡亞托斯]\n如果我、{*}和黛西一起去，就會是公正的調查。\n只要我們雙方的決心合而為一，什麼都擋不住我們。
+say	[Lazy]\nWait, but what about your guard?	[雷基]\n等等，那你的護衛呢？
+say	[Kaya]\nI do not need a guard. I came here by myself the first time around. I will be just fine this time too.	[卡亞托斯]\n我不需要護衛。我第一次就是自己一個人來的，這次也不會有問題。
+say	[Lazy]\nVery thoughtful. But you need to have a guard. It shouldn't be needed, but in case something goes wrong.	[雷基]\n真是深思熟慮。不過你還是需要一個護衛。雖然應該用不上，但以防萬一出了什麼差錯。
+say	[Lazy]\nEven though I'm a very talented person, I have to prioritize my own safety first.\nLook, I can take care of myself, and If I have to, I can tag along with the adventurer, but what about a VIP?	[雷基]\n就算我是個非常有才能的人，也得先顧好自己的安全。\n你看，我能照顧好自己，必要時還能跟著冒險家，可是貴賓怎麼辦？
+say	[Lazy]\nIf you get hurt it will only cause a scandal. It would be bad! You know what I mean, right?\nPlus we might not be able to get back right away, so it might get complicated.	[雷基]\n你要是受傷了，只會鬧出醜聞。那可就糟了！你懂我的意思吧？\n而且我們可能沒辦法馬上回來，事情可能會變得很複雜。
+say	[Aas]\nYes, I'm definitely going!	[亞斯]\n對，我一定要去！
+say	[Kaya]\nWell then I'll bring Aas with me...	[卡亞托斯]\n那好吧，我帶亞斯一起去……
+say	[Lazy]\nAlso, it's really economical. Quick decision making, I like it.\nSo let's start with ^0000CDEinbroch^000000 at the <NAVI>[Airport]<INFO>einbroch,42,208,0,101,0</INFO></NAVI>.	[雷基]\n而且這樣真的很划算。決策又快，我喜歡。\n那我們就從^0000CD艾音布羅克^000000的<NAVI>[飛空艇機場]<INFO>einbroch,42,208,0,101,0</INFO></NAVI>開始吧。
+say	[Lazy]\nWhat are you doing here?.\nLet's go to the <NAVI>[Einbroch Airport]<INFO>einbroch,42,208,0,101,0</INFO></NAVI>.	[雷基]\n你在這裡做什麼？\n我們去<NAVI>[艾音布羅克飛空艇機場]<INFO>einbroch,42,208,0,101,0</INFO></NAVI>吧。
+say	[{*}]\nHello. I'm back is everything fine?	[{*}]\n你好，我回來了，一切都還好嗎？
+say	[Kaya]\nOf course I can spare some time for someone who helped get back the laboratory. I really appreciate it.\nBut why have you come to see me?	[卡亞托斯]\n對於幫忙奪回研究所的人，我當然撥得出時間。真的很感謝你。\n不過你為什麼來找我？
+say	- You explain to Kaya, about what you and Lazy discussed. -	- 你向卡亞托斯說明你和雷基討論過的事。 -
+say	[Kaya]\nI understand what you mean, But Daisy's logic ^0000CDis too much^000000. I cannot doubt the ^0000CDcredibility of official documents,^000000 that's not just possible.	[卡亞托斯]\n我明白你的意思，但黛西的邏輯^0000CD太過分了^000000。我不能懷疑^0000CD官方文件的可信度^000000，這根本不可能。
+say	[Kaya]\nI have no intention of debating this further with you, so I'll talk to the person in charge.	[卡亞托斯]\n我不打算再跟你爭論下去，我會跟負責人談。
+say	[Lazy]\nWho's the responsible one?\nThe person in front of me?	[雷基]\n誰是負責人？\n就是我眼前這位嗎？
+say	[Lazy]\nThe president gave me his full authority on this matter.	[雷基]\n會長已經把這件事的全權交給我了。
+say	[Kaya]\nAnd who are you exactly?	[卡亞托斯]\n那你到底是誰？
+say	[Lazy]\nI already told you before, didn't I? Does the Vice President have a bad memory?	[雷基]\n我之前不是說過了嗎？副會長記性不好嗎？
+say	[Kaya]\nWhy would I believe a man who gave me a fake name?	[卡亞托斯]\n我為什麼要相信一個報假名給我的人？
+say	[Lazy]\nA name is just a name. If I was called Shit, would I become Shit when talking to the Vice President?	[雷基]\n名字就只是名字。如果我叫「大便」，那我跟副會長說話的時候就會變成大便嗎？
+menu	Is it your hobby to eavesdrop?	偷聽是你的興趣嗎？
+say	[Lazy]\nWhy? Isn't this where I should be?\nIs it bad to listen? Don't bother with them it's not worth your time.	[雷基]\n為什麼？我不是應該在這裡嗎？\n聽一下不行嗎？別理他們了，不值得浪費你的時間。
+say	[{*}]\nAs Lazy was saying... Even if you called Lazy by Shit, Lazy would still be Lazy.	[{*}]\n就像雷基說的……就算你叫雷基「大便」，雷基還是雷基。
+say	[{*}]\nEven if there is someone introduced Lazy as Shit, would you always view him as Shit for the rest of his life?	[{*}]\n就算有人介紹雷基時說他叫「大便」，你難道一輩子都把他當成大便嗎？
+say	[{*}]\nNow here's what really matters. If you do not tell the truth about what really happened, you'll not be able to get their cooperation.	[{*}]\n現在重要的是這個。如果你不說出事情的真相，就沒辦法得到他們的合作。
+say	[{*}]\nVice President, this is all about the Enterprise. Wouldn't it be nice to clear these doubts at once and for all, and show a better image of the Enterprise?	[{*}]\n副會長，這全都關係到企業。一次把這些疑慮全部釐清，讓企業展現更好的形象，不是很好嗎？
+say	[Kaya]\nI understand what you're saying, but you're wrong. We are telling you the truth and you're assuming we are lying.	[卡亞托斯]\n我明白你的意思，但你錯了。我們說的是實話，是你們認定我們在說謊。
+say	[{*}]\nI don't know everything that Lazy knows, but he seems to have better grasp at the situation than you do, Vice President.	[{*}]\n雷基知道的事我並不全都清楚，但他似乎比副會長你更了解狀況。
+say	[{*}]\nLazy isn't the type of person that would spend time investigating these matter for no reason.	[{*}]\n雷基不是那種會無緣無故花時間調查這種事的人。
+say	[{*}]\nLazy says he cannot believe the results the Vice President has provided, but do you not believe the results Reiji provided either, correct?	[{*}]\n雷基說他不能相信副會長提出的結果，但你也不相信雷基提出的結果，對吧？
+say	[Kaya]\nWe'd rather trust our results than those of Daisy.	[卡亞托斯]\n比起黛西的結果，我們寧可相信自己的。
+say	[{*}]\nHow about this then? Why don't you two, who don't trust each other, see it for yourselves, together?	[{*}]\n那這樣如何？你們兩個互不信任的人，何不一起親眼去看看？
+say	[Kaya]\nInvestigate, together?	[卡亞托斯]\n一起……調查？
+say	[{*}]\nAs Lazy said, he doesn't trust your findings.\nIf you can't believe in each other results, why don't you guys start from the beginning?	[{*}]\n就像雷基說的，他不相信你的調查結果。\n既然你們都不相信彼此的結果，何不從頭開始？
+say	[{*}]\nIf you both investigate the differences between the reports, you'll know for sure which is accurate. A compromise must be done here.	[{*}]\n如果你們一起調查兩份報告的差異，就能確定哪一份才是正確的。這裡必須各退一步。
+say	[Kaya]\nThat's valid argument. But do I need to go too? I would prefer talking to you.	[卡亞托斯]\n這話有道理。可是我也得去嗎？我比較想跟你談。
+say	[Lazy]\nCan you believe what I've investigated so far? You still can't believe my findings, because you're assuming your documents are correct.	[雷基]\n你能相信我到目前為止調查的東西嗎？你還是沒辦法相信我的結果，因為你認定你的文件才是正確的。
+say	[Lazy]\nYeah, no. I didn't think so.	[雷基]\n是啊，不行吧。我就知道。
+menu	Do you mind?	你介意嗎？
+say	[Lazy]\nI can't help it. We're wasting our time with them, why bother? What's wrong? Do you have nothing to say?	[雷基]\n我也沒辦法。跟他們耗只是浪費時間，何必呢？怎麼了？你沒話好說了嗎？
+menu	Please wait a moment, Lazy	雷基，請等一下
+say	[Lazy]\nI don't have much time to wait for this silliness.	[雷基]\n我可沒那麼多時間等這種無聊事。
+say	[Kaya]\nThe results will be the same no matter how many times we check them. We have a lot of other work to do.	[卡亞托斯]\n不管確認幾次，結果都會一樣。我們還有很多別的工作要做。
+say	[{*}]\nVice President, you believe all the people in the Enterprise, right? But what will happen now?\nWith the current situation, nobody will believe your findings.	[{*}]\n副會長，你相信企業裡的每個人，對吧？但接下來會怎麼樣呢？\n照現在的情況，沒有人會相信你的調查結果。
+say	[{*}]\nIf Lazy was wrong after the joint investigation, then you'd simply have wasted a bit of your time, but for the Vice President, it's a huge issue.	[{*}]\n如果聯合調查後證明雷基錯了，你只是浪費了一點時間，但對副會長來說，這可是天大的問題。
+say	[Kaya]\n... Please give me a few minutes to consider my options.	[卡亞托斯]\n……請給我幾分鐘考慮一下。
+say	[Kaya]\nDaisy's opinion is hard to accept, but the logic behind it... is correct. I think I'll give it a try.	[卡亞托斯]\n黛西的意見很難接受，但背後的邏輯……是對的。我想我就試試看吧。
+say	[Kaya]\nDidn't you come here to find Daisy?	[卡亞托斯]\n你不是來找黛西的嗎？
+say	[Elena Volkova]\nOh, this place is so peaceful.\nYou look pale.\n...\nIt's a joke, I think I need more time to properly investigate this area.	[埃琳娜 博克巴]\n喔，這裡好平靜。\n你臉色很蒼白喔。\n……\n開玩笑的啦，我想我需要多一點時間好好調查這一帶。
+say	[Elena Volkova]\nThey said barriers were built because the factory closed.\nSomething doesn't feel right here though.	[埃琳娜 博克巴]\n聽說是因為工廠關閉才築起屏障的。\n不過總覺得這裡有點不對勁。
+say	[Elena Volkova]\nAnyway, I should go beyond the barrier to get satisfying information for Tes?\nMy crew is working on securing the doorway first. If you open it, go check out the other side.	[埃琳娜 博克巴]\n總之，我得越過屏障，才能拿到讓泰斯滿意的情報吧？\n我的隊員正在先確保出入口。如果你打開了，就去另一邊看看。
+say	[Elena Volkova]\nYou remember Lucky? I brought him along, so go ahead and ask him about the progress.	[埃琳娜 博克巴]\n你還記得拉奇嗎？我把他帶來了，進度的事就去問他吧。
+say	[Elena Volkova]\nI need to find out what's beyond the barrier.\nIf there's nothing special, I'll just leave. But if there is something there at all, Should I use my full strength?\nOf course, I like the latter.	[埃琳娜 博克巴]\n我得查清楚屏障後面有什麼。\n如果沒什麼特別的，我就直接離開。但要是有什麼東西，我是不是該使出全力呢？\n當然，我比較喜歡後者。
+say	[Elena Volkova]\nHave you investigated beyond the barrier?\nIf something suspicious comes up, Leave it to me!	[埃琳娜 博克巴]\n你調查過屏障後面了嗎？\n如果出現什麼可疑的東西，就交給我吧！
+say	[Elena Volkova]\nNow, it's finally Elena Volkova's time to shine!\nAdventurer, return to Cat on Bullet and tell Tes what happened here.	[埃琳娜 博克巴]\n現在，終於輪到埃琳娜 博克巴大顯身手了！\n冒險家，回子彈上的貓把這裡發生的事告訴泰斯吧。
+say	[Elena Volkova]\nThere is no difference whether you report it or someone else does.\nThis place is just a dump.	[埃琳娜 博克巴]\n由你報告還是別人報告都沒差。\n這裡就只是個垃圾場。
+say	[Elena Volkova]\nThe USU will manage somehow, go ahead and report back to Tes about the situation.\nIn the meantime, I have to help out my team.	[埃琳娜 博克巴]\nUSU會想辦法處理的，你先回去向泰斯報告這裡的狀況吧。\n這段期間我得去幫我的隊員。
+say	[Elena Volkova]\nThis area is nothing but a disposal facility.\nIt's where they throw away their failed experiments.	[埃琳娜 博克巴]\n這一帶不過是個處理設施。\n是他們丟棄失敗實驗品的地方。
+say	[Elena Volkova]\nIt would be great if those guys went outside the barrier.\nI haven't trained today!	[埃琳娜 博克巴]\n要是那些傢伙跑到屏障外面就好了。\n我今天還沒練過身手呢！
+say	[Rookie]\nAre you an adventurer?\nDid Tes send you? If you want more information, you'll have to find it yourself.	[小蟲]\n你是冒險家嗎？\n是泰斯派你來的嗎？如果你想知道更多情報，就得自己去找。
+say	[Rookie]\nWould you look at this place?\nIt's a triple-edged door. I'm having a hard time opening it up.	[小蟲]\n你看看這個地方？\n這是一道三重門，我怎麼開都開不了。
+say	[Rookie]\nOf course, if you use magic like Teleport or Fly Wings, you can get past it.\nWe have a lot of people with us though... *laughs*\nWouldn't you prefer to go in directly with your own two legs?	[小蟲]\n當然，如果用瞬間移動之類的魔法或蒼蠅翅膀，就能過去了。\n不過我們這裡人很多……*笑*\n你不覺得用自己的雙腿直接走進去比較好嗎？
+say	[Rookie]\nOther rebellion members are already looking for an entry point. If you don't mind, can you check on them?\nMaybe you'll find something out.	[小蟲]\n其他叛亂者成員已經在找入口了。如果你不介意，能不能去看看他們的狀況？\n說不定你會發現什麼。
+say	[Rookie]\nThe abandoned mine is beyond this barrier. Be careful.	[小蟲]\n廢棄礦坑就在這道屏障後面。請小心。
+say	[Rookie]\nOther rebellion members are already looking for an entry point. If you don't mind, look for them adventurer.\nMaybe you'll find something out.	[小蟲]\n其他叛亂者成員已經在找入口了。冒險家，如果你不介意，就去找找他們吧。\n說不定你會發現什麼。
+say	[Rookie]\nHey... So you found a watchtower and Small Hole?\nA Small Hole so small, that a human couldn't have pass it? Ahaha...\nThat's too bad.	[小蟲]\n嘿……所以你找到了瞭望塔和小洞？\n那個小洞小到人根本過不去？啊哈哈……\n真可惜。
+say	[Rookie]\nIf I could use that Small Hole, my efforts would be in vain wouldn't they?\nDon't be disappointed!\nI finally unlocked this door.	[小蟲]\n如果那個小洞能用，我的努力不就白費了嗎？\n別失望！\n我終於把這扇門打開了。
+say	[Rookie]\nThis button right here opens the door, but the moment you release it, the door closes.\nDoes that mean there's no way for a single person to cross on the other side?	[小蟲]\n這裡這個按鈕可以打開門，但手一放開，門就會關上。\n這是不是代表一個人沒辦法過到另一邊去？
+say	[Rookie]\nEven if you come with 2 people...\nThis is awkward.\nIt seems to have been made with the intention of 'throwing in'.	[小蟲]\n就算兩個人一起來……\n也很尷尬。\n這看起來像是為了「把東西丟進去」而做的。
+menu	Throwing in?	丟進去？
+say	[Rookie]\nThere is a place like this with similar devices.\nA prison. A jail. It's for prisoners... What is this place?!\nWhat is it? Are we in a criminal camp?	[小蟲]\n有個地方也有類似的裝置。\n監獄，牢房。那是給囚犯用的……這裡到底是什麼地方？！\n這是什麼？我們在罪犯營地裡嗎？
+say	[Rookie]\nNo that's not it. If it was such a facility, Tes wouldn't have known about it.\nWell, for now, you should just go in.	[小蟲]\n不，不是那樣。如果是那種設施，泰斯不可能不知道。\n總之，你現在先進去吧。
+menu	I hear suspicious sounds...	我聽到可疑的聲音……
+say	[Rookie]\nWell? Aaah! I heard that. These are strange screams? So the other members went in.\nI'll stay here to manage the switch while you go on the other side.	[小蟲]\n嗯？啊啊！我也聽到了。是奇怪的慘叫聲？看來其他成員已經進去了。\n我留在這裡顧開關，你到另一邊去吧。
+say	[Rookie]\nAre you going to join the others too?\nIf you find the sources of the noises, see monsters, or anything else out of ordinary, please let me know!	[小蟲]\n你也要去跟其他人會合嗎？\n如果找到聲音的來源、看到魔物，或其他不尋常的東西，請告訴我！
+say	[Rookie]\nWhen you want to come out, do 'tock-tock-tock' on the other side and knock on the iron door three times.\nI'll open the door from my end.\nOf course you can also use magic to get out... Ahaha.	[小蟲]\n想出來的時候，就在另一邊「叩、叩、叩」敲三下鐵門。\n我會從這邊幫你開門。\n當然，你也可以用魔法出來……啊哈哈。
+say	[Rookie]\nOther rebellion members have already entered.\nWe can't just leave them alone.\nBe careful.	[小蟲]\n其他叛亂者成員已經進去了。\n我們不能丟下他們不管。\n請小心。
+say	[Rookie]\nWoah... what happened in there?\nYou look exhausted...	[小蟲]\n哇……裡面發生什麼事了？\n你看起來累壞了……
+menu	The monsters came out.	魔物跑出來了。
+say	[Rookie]\nThe monsters!?\nLet's report to Elena! Then, return to Cat on Bullet and report back to Tes!	[小蟲]\n魔物！？\n快去向埃琳娜報告！然後回子彈上的貓向泰斯報告！
+say	[Rookie]\nDo you think the monsters can get out from the small gap?\nI'll stay here and return with Elena in a bit!	[小蟲]\n你覺得魔物會從那個小縫跑出來嗎？\n我留在這裡，等一下再跟埃琳娜一起回去！
+say	[Rookie]\nIt's nice to suddenly have so much work to do... But I won't be able to do everything on my own...	[小蟲]\n突然有這麼多工作要做是很好啦……可是我一個人沒辦法全部搞定……
+say	[Rebellion Crew]\nWell? Are you involved with the operation?\nEven though I live in Einbroch,\nThis is the first time I've seen it.	[叛亂者隊員]\n嗯？你也參與了這次行動嗎？\n雖然我住在艾音布羅克，\n這還是我第一次看到這個。
+say	[Rebellion Crew]\nLook over here, is it not strange?\nIt's a railway to carry minerals, but they've built a barrier on top.\nIt doesn't even have a door.	[叛亂者隊員]\n你看這邊，不覺得奇怪嗎？\n這是運送礦石的鐵路，上面卻築了一道屏障。\n連一扇門都沒有。
+say	[Rebellion Crew]\nAt first I thought this wall was meant to separate the smelting factory and the mine...\nBut I don't think it is?	[叛亂者隊員]\n一開始我以為這道牆是用來隔開冶煉廠和礦坑的……\n但好像不是？
+menu	Was the barrier created afterwards?	屏障是後來才建的嗎？
+say	[Rebellion Crew]\nFor sure.\nBut why do you need a barrier to an already closed mine and factory?\nAnd this type of structure is what's used in prisons.	[叛亂者隊員]\n肯定是。\n可是礦坑和工廠都已經關閉了，為什麼還需要屏障？\n而且這種結構是監獄在用的。
+say	[Rebellion Crew]\nI don't know the purpose of this wall, but it was not built while the factory was still running.	[叛亂者隊員]\n我不知道這道牆的用途，但它不是在工廠還在運作的時候建的。
+say	[Rebellion Crew]\nI'll have a closer look and join you later.\nPlease tell Lucky.	[叛亂者隊員]\n我再仔細看看，晚點跟你會合。\n請轉告拉奇。
+say	[Rebellion Crew]\nI have to look a bit more.	[叛亂者隊員]\n我還得再看一下。
+say	[Rebellion Crew]\nWell? What is the adventurer doing here?\nAre you part of the operation too?	[叛亂者隊員]\n嗯？冒險家在這裡做什麼？\n你也參與了這次行動嗎？
+say	[Rebellion Crew]\nOh! I'll let you know what I found here.\nDo you see this big column?\nI went on top of it, the watchtower!	[叛亂者隊員]\n喔！我告訴你我在這裡發現了什麼。\n看到這根大柱子了嗎？\n我爬上去了，是瞭望塔！
+say	[Rebellion Crew]\nIt looks better than the barrier.\nI don't know why there's a watchtower in smelting facility, but it's definitely a watchtower!\nThis is the discovery of the century. Ahaha!	[叛亂者隊員]\n看起來比那道屏障還厲害。\n我不知道冶煉設施為什麼會有瞭望塔，但那絕對是瞭望塔！\n這可是世紀大發現。啊哈哈！
+say	[Rebellion Crew]\nWhen I was looking up there, I think I saw something move.\nI'm going to make sure of what I saw by going back up!	[叛亂者隊員]\n我在上面張望的時候，好像看到有東西在動。\n我要再爬上去確認我看到的東西！
+say	[Rebellion Crew]\nI will learn everything I can about the watchtower! You can report back to Lucky!	[叛亂者隊員]\n我會把瞭望塔的事全部查清楚！你可以先回去向拉奇報告！
+say	There is a small enough hole just barely enough for a child to go through.\nIt seems like an animal has dug this hole and made a little cave.\nLet's have another look around.	這裡有一個小洞，大小勉強只夠一個小孩通過。\n看起來像是動物挖的洞，形成了一個小小的洞穴。\n再到附近看看吧。
+say	[Dien]\nOh!\nAre you back already?\nDid you find it?	[狄恩]\n喔！\n你已經回來了？\n找到了嗎？
+menu	Hand over the picture	交出照片
+say	[Dien]\nThank you.\nYou may think it's not worth much, but it means a lot to me...	[狄恩]\n謝謝你。\n你可能覺得這不值什麼，但對我來說意義重大……
+say	[Dien]\nWhat's with that expression...?	[狄恩]\n你那是什麼表情……？
+say	[Ridsh]\nI've never seen that in the room.	[莉德希]\n我從沒在房間裡看過那個。
+say	[Dien]\nAhah...\nIt's a souvenir of us when we were children.\nWas it always like that?	[狄恩]\n啊哈……\n這是我們小時候的紀念品。\n以前一直都是那樣嗎？
+say	[Ridsh]\nWere we really so loud?\nAnyway, we've opened the door, let's go.\nI think people are coming.	[莉德希]\n我們以前真的那麼吵嗎？\n總之，門已經開了，走吧。\n好像有人來了。
+say	[Dien]\nIt's been a while since I have been this excited.	[狄恩]\n好久沒這麼興奮了。
+menu	Chat with Morning.	跟晨光聊天。
+menu	Find a meal for Morning.	幫晨光找食物。
+menu	I'll bring it.	我去拿來。
+menu	Something urgent happened.	發生緊急的事了。
+menu	Roots	樹根
+menu	Legs	腳
+menu	Clovers	幸運草
+menu	Feathers	羽毛
+menu	Tails	尾巴
+menu	Canines	犬齒
+menu	Tooth	牙齒
+menu	Footskins	腳掌皮
+say	\nA lot of garbage is piled up around this rock. It seems to have been there for a while too. Let's dig the ground.	\n這塊岩石周圍堆了很多垃圾，看起來也已經放了好一陣子。挖挖看地面吧。
+menu	Dig.	挖掘。
+say	\nI searched the ground and found a note someone buried.	\n我翻找地面，找到一張有人埋起來的紙條。
+say	\nSomeone seems to have already dug this place.	\n這裡好像已經有人挖過了。
+say	[Advance Squad]\nIt's dangerous for you to be in a place like this. Even for experienced people. Please come back next time.	[先發部隊]\n你待在這種地方很危險。就算是經驗豐富的人也一樣。請下次再來吧。
+say	[Worker]\nShow me the way out!	[工人]\n告訴我出口在哪裡！
+say	[Worker]\nSo these gunmen think they can just come here and suddenly start a commotion!	[工人]\n這些持槍的傢伙以為可以就這樣跑來這裡大鬧一場嗎！
+say	[Advance Squad]\nGentlemen, please don't do this. We didn't come here to harm you.	[先發部隊]\n各位，請不要這樣。我們不是來傷害你們的。
+say	[Worker]\nOf course not. We're just getting attacked by you, rebellions.	[工人]\n當然不是囉。我們只是被你們這些叛亂者攻擊而已。
+say	[Advance Squad]\nBeing emotional doesn't help resolve problems.	[先發部隊]\n意氣用事解決不了問題。
+say	[Worker]\nAre you threatening us now?	[工人]\n你現在是在威脅我們嗎？
+menu	What's going in?	發生什麼事了？
+say	[Advance Squad]\nAah! You're alive! Adventurer! Is anyone with you?	[先發部隊]\n啊！你還活著！冒險家！有人跟你一起來嗎？
+menu	I'm the first to arrive...	我是第一個到的……
+say	[Advance Squad]\nI sent a person to pick the person in charge. We are the Advance Squad who was sent here to search and recon this place, but as you can see...	[先發部隊]\n我已經派人去接負責人了。我們是被派來搜索和偵察這裡的先發部隊，但如你所見……
+menu	Who are these people?	這些人是誰？
+say	[Worker]\nIs this the person responsible for all of this?	[工人]\n這傢伙就是這一切的負責人嗎？
+say	[Worker]\nI don't think so? That person looks dumb.	[工人]\n不是吧？這個人看起來呆呆的。
+say	[Advance Squad]\nThey are the ^0000CDpeople who's working here^000000.\nAs you can see, we didn't harm them...	[先發部隊]\n他們是^0000CD在這裡工作的人^000000。\n如你所見，我們沒有傷害他們……
+say	[Advance Squad]\nWe really don't know what to do.\nThere are ^0000FFthe lab workers^000000\nwho does chores around here, and when we tried to enter they stopped us.	[先發部隊]\n我們真的不知道該怎麼辦。\n這些是在這裡打雜的\n^0000FF研究所員工^000000，我們想進去時被他們擋下來了。
+say	[Worker]\nWhat are you saying does chores?	[工人]\n你說誰在打雜？
+say	[Worker]\nWhy do you guys judge the work of others? You aren't in charge, are you?	[工人]\n你們憑什麼評斷別人的工作？你們又不是負責人，對吧？
+say	[Worker]\nI think you're just ignorant people who don't know anything.	[工人]\n我看你們只是一群什麼都不懂的無知傢伙。
+say	[Worker]\nCome on, they're all gunmen!	[工人]\n得了吧，他們全都是帶槍的！
+say	[Advance Squad]\nThat's not it! We want to protect the civilians and make things right!	[先發部隊]\n不是那樣的！我們是想保護平民，讓一切回到正軌！
+say	[Worker]\nIf we refuse to comply, what's gonna happen? Are you going to shoot us?	[工人]\n如果我們拒絕配合，會怎麼樣？你們要開槍打我們嗎？
+menu	Why are you blocking the road?	你們為什麼要擋路？
+say	[Worker]\nWhy not? If someone came into your home, would you just let them in?\nThese people are out of their minds and are making a mess.	[工人]\n為什麼不行？如果有人闖進你家，你會就這樣讓他進去嗎？\n這些人瘋了，在這裡亂搞一通。
+say	[Worker]\nSee! Why are you sticking your nose into other people's business?\nThat's it! Get out! Get out now!	[工人]\n看吧！你們幹嘛插手別人的事？\n夠了！出去！現在就出去！
+say	[Advance Squad]\nPerhaps you don't know, but this ^0000FFlab was doing illegal experiments.^000000\nWe have came to arrest the people responsible in cooperation with the Government and Rekenber.	[先發部隊]\n也許你們不知道，但這間^0000FF研究所一直在進行非法實驗。^000000\n我們是跟政府和雷根貝勒合作，來逮捕相關負責人的。
+say	[Worker]\nWhat? What do you mean illegal experiments? Can you tell us where these illegal experiments were done?	[工人]\n什麼？非法實驗是什麼意思？你倒是說說看，非法實驗是在哪裡做的？
+say	[Advance Squad]\nI know it's hard to believe, I'm having a hard time to believe it myself, but this is the place that was used to run illegal experiments.	[先發部隊]\n我知道這很難相信，連我自己都很難相信，但這裡就是被用來進行非法實驗的地方。
+menu	Who owns this mansion?	這座宅邸的主人是誰？
+menu	I don't see any researchers here.	這裡一個研究員都沒看到。
+say	[Advance Squad]\nPerhaps they ^0000FFescaped to the mansion.^000000	[先發部隊]\n他們可能^0000FF逃進宅邸裡了。^000000
+say	[Advance Squad]\nThese people look like the manual workforce, they are not researchers.	[先發部隊]\n這些人看起來是勞動人力，不是研究員。
+say	[Advance Squad]\nThe people and the materials that are left behind in the rush of escaping are likely the good people left.	[先發部隊]\n匆忙逃走時被丟下的人和物資，大概就是剩下的這些好人了。
+say	[Worker]\nWhat are you saying about us?	[工人]\n你們在說我們什麼？
+say	[Worker]\nWhat? Are we just garbage you can just throw away?	[工人]\n什麼？我們只是可以隨手丟掉的垃圾嗎？
+say	[Worker]\nHow many researcher are like us!\nThey can't keep this place running without us!	[工人]\n有幾個研究員像我們一樣！\n沒有我們，這裡根本運作不下去！
+say	[Worker]\nGet out now! This is Rekenber's laboratory! You're trespassing on private property!	[工人]\n現在就出去！這裡是雷根貝勒的研究所！你們這是擅闖私人土地！
+say	[Advance Squad]\nWhat? What are we supposed to do now. We can't use force against unarmed civilians.	[先發部隊]\n什麼？那我們現在該怎麼辦。我們不能對手無寸鐵的平民動武。
+menu	I would never hurt you guys.	我絕對不會傷害你們。
+say	[Worker]\nWhy should we stand back? You're the invaders!	[工人]\n我們為什麼要退開？你們才是入侵者！
+say	[Worker]\nI don't want anybody to get hurt, you will hurt us with your weapons!	[工人]\n我不想看到任何人受傷，你們會用武器傷害我們的！
+say	[Advance Squad]\nShould we charge in?	[先發部隊]\n我們要衝進去嗎？
+say	[Tes]\nWhy would you charge in without orders?	[泰斯]\n沒有命令，為什麼要衝進去？
+menu	Vice President! Tes!	副會長！泰斯！
+say	[Worker]\nWhy do you keep coming? Get out! Get out!	[工人]\n你們怎麼一直來？出去！出去！
+say	[Advance Squad]\nThese are employees who help the laboratory run, but they do not believe when I tell them they've been conducting illegal experiments.	[先發部隊]\n這些是協助研究所運作的員工，可是我跟他們說這裡在進行非法實驗，他們都不相信。
+say	[Kaya]\nAlright. Let me talk to them.	[卡亞托斯]\n好，讓我跟他們談談。
+say	[Worker]\nWho are you now?!	[工人]\n這次又是誰？！
+say	[Advance Squad]\nThe Vice President wants to talk to them.	[先發部隊]\n副會長想跟他們談話。
+say	[Advance Squad]\nHead to the safe location, hurry!	[先發部隊]\n快去安全的地方！
+say	[Advanced Team]\nAdventurer, it's dangerous here. Proceed to the safe location.	[先發部隊]\n冒險家，這裡很危險，請到安全的地方去。
+say	[Kaya]\nHello everyone, I'm Kaya Tos, Rekenber's Vice President.	[卡亞托斯]\n大家好，我是雷根貝勒的副會長卡亞托斯。
+say	[Worker]\nVice President? The Vice President?\nIsn't that another one of your lies?	[工人]\n副會長？那個副會長？\n這該不會又是你們的謊言吧？
+say	[Worker]\nHuh? I know him! That is indeed Kaya, The Vice President.\nWhen I was at the headquarters, I saw him a few times.	[工人]\n咦？我認得他！那確實是副會長卡亞托斯。\n我在總部的時候見過他幾次。
+say	[Worker]\nOh, really? I didn't know because I had never seen your face before.	[工人]\n喔，真的嗎？我從沒見過您的臉，所以不知道。
+say	[Worker]\nWhy is the Vice President here?	[工人]\n副會長為什麼會在這裡？
+say	[Kaya]\nWere you all hired by the Rekenber institute to work on constructing and maintenance in this new lab?	[卡亞托斯]\n你們都是被雷根貝勒研究所僱來，負責這間新研究所的建設和維護工作的嗎？
+say	[Worker]\nThat's correct.	[工人]\n沒錯。
+say	[Worker]\nYes, I've been hired by Rekenber.	[工人]\n對，我是被雷根貝勒僱用的。
+say	[Kaya]\nWhat did the person wearing blue clothes over here do here?	[卡亞托斯]\n這邊這位穿藍色衣服的，在這裡負責什麼？
+say	[Worker]\nMe? Well... I'm responsible for making and delivering foods to the people working here.	[工人]\n我嗎？嗯……我負責做飯，送給在這裡工作的人吃。
+say	[Kaya]\nAnd what about the person next to you?	[卡亞托斯]\n那你旁邊這位呢？
+say	[Worker]\nI carry waste materials and laboratory equipment.	[工人]\n我負責搬運廢棄物和研究所的器材。
+say	[Kaya]\nIf you know what this place is studying, please raise your hand.	[卡亞托斯]\n知道這裡在研究什麼的人，請舉手。
+say	[Worker]\nWell... renewable energy?	[工人]\n呃……再生能源？
+say	[Worker]\nOh I know! Wasn't it agricultural research?	[工人]\n喔，我知道！不是農業研究嗎？
+say	[Worker]\nIt looks like livestock study.\nSometimes strange beasts roam by.	[工人]\n看起來像是畜牧研究。\n有時候會有奇怪的野獸跑來跑去。
+say	[Kaya]\nWhile you do your own work, you don't know what this place is really for. in fact, I'm glad it's like that.	[卡亞托斯]\n你們只做自己的工作，並不知道這裡真正的用途。其實，這樣反而讓我鬆了一口氣。
+say	[Kaya]\nThis facility is doing illegal experiments that are strictly forbidden by the government and Rekenber.	[卡亞托斯]\n這座設施正在進行政府和雷根貝勒嚴格禁止的非法實驗。
+say	[Worker]\nYou mean, our researchers...? No way.	[工人]\n你是說，我們的研究員……？不可能。
+say	[Worker]\nThose people were doing experiments outside of the law?	[工人]\n那些人在做違法的實驗？
+say	[Worker]\nWhat illegal experiments?	[工人]\n什麼非法實驗？
+say	[Kaya]\nThat, I don't know in details yet.	[卡亞托斯]\n詳細情況我還不清楚。
+say	[Worker]\nCan't you tell us more about what they've been doing?	[工人]\n你不能多告訴我們一些他們在做什麼嗎？
+say	[Worker]\nYou guys are supposed to be the good guys, then why do you call us the bad guys?	[工人]\n你們應該是好人才對，那為什麼要把我們說成壞人？
+say	[Worker]\nExactly! That means these people have done bad things? Are the high members of Rekenber just going to come in and take the results of our scientists' research?	[工人]\n就是說啊！意思是這些人做了壞事？雷根貝勒的高層是不是想直接闖進來，把我們科學家的研究成果搶走？
+say	[Worker]\nRight? Otherwise, the Vice President wouldn't have brought the Rebellions, but the guards instead.	[工人]\n對吧？不然副會長怎麼會帶叛亂者來，而不是帶守衛？
+say	[Worker]\nAre they really from the Enterprise? Why did the Vice President come here without the operatives?	[工人]\n他們真的是企業的人嗎？副會長為什麼沒帶手下就來了？
+say	[Worker]\nAre you acting alone?	[工人]\n你是單獨行動嗎？
+say	[Worker]\nHe does look like the Vice President though.	[工人]\n不過他看起來確實像副會長。
+say	[Aas]\nThis is a big problem. They don't believe us at all.	[亞斯]\n這下麻煩大了。他們完全不相信我們。
+say	[Advance Squad]\nI mean, how do you think the researchers have brainwashed these people over the years?	[先發部隊]\n我是說，你覺得這些年來研究員是怎麼替這些人洗腦的？
+say	[Tes]\nI'll talk to them, let me try.	[泰斯]\n我來跟他們談，讓我試試看。
+say	[Tes]\nHello everyone. My name is Tes, I'm fron the office of the President of Schwarzwald.	[泰斯]\n大家好。我叫泰斯，來自秀發茲發德總統辦公室。
+say	[Tes]\nSome time ago, the Rekenber's laboratories have been under investigation because of their illegal experiments.\nWe've been cooperating with the Vice President over here.	[泰斯]\n前陣子，雷根貝勒的研究所因為非法實驗而受到調查。\n我們一直在跟這邊這位副會長合作。
+say	[Tes]\nThe Regenschirm lab, back at Rekenber, was involved with similar experiments and it caused a turmoil.\nIf you refuse to cooperate, you will be charged with illegal acts and  your refusal to cooperate.	[泰斯]\n雷根貝勒那邊的雷根貝勒研究所也涉及類似的實驗，還引發了一場動亂。\n如果你們拒絕配合，將會以違法行為和拒絕配合被起訴。
+say	[Worker]\nNo way! have we done anything wrong?	[工人]\n怎麼會！我們做錯了什麼嗎？
+say	[Worker]\nThis is our only job!	[工人]\n這是我們唯一的工作啊！
+say	[Worker]\nWhat gives you the right to just come here and charge us? We've been living her quietly for years. Did we sin?	[工人]\n你們憑什麼跑來這裡起訴我們？我們這些年來一直在這裡安分過日子。我們有罪嗎？
+say	[Tes]\nLook around you. Even though you're having a hard time here, can you see any researcher trying to explain themselves?	[泰斯]\n看看你們四周。就算你們在這裡這麼辛苦，有看到哪個研究員出來解釋嗎？
+say	[Worker]\nOh, they're just busy!	[工人]\n喔，他們只是很忙而已！
+say	[Worker]\nThey aren't as free as you are, they have work to do!	[工人]\n他們可不像你們那麼閒，他們有工作要做！
+say	[Kaya]\nThere are no words to convince them.	[卡亞托斯]\n不管說什麼都說服不了他們。
+say	[Tes]\nHmmm... I won't be able to conclude this easily, let's take a moment to discuss.	[泰斯]\n嗯……這件事沒辦法輕易解決，我們先商量一下吧。
+say	[Kaya]\nNo matter how much I tried to persuade them, they didn't listen. It's not easy to change someone's mind. I should discuss it with Tes.	[卡亞托斯]\n不管我怎麼勸，他們都聽不進去。要改變一個人的想法真不容易。我該跟泰斯商量一下。
+say	[Tes]\nThe Vice President, Kaya Tos, is going to persuade them. Let's listen to him.	[泰斯]\n副會長卡亞托斯要來說服他們，我們聽聽他怎麼說吧。
+say	[Tes]\nI can't get through to them just with words.	[泰斯]\n光靠言語是說不動他們的。
+say	[Kaya]\nYou cannot use force against innocent people.	[卡亞托斯]\n不能對無辜的人動武。
+say	[Tes]\nEven so, we might have to. We split in two teams, one of them keeps them from pursuing, and the rest enter and keep investigating.	[泰斯]\n即使如此，我們可能還是得這麼做。我們分成兩隊，一隊負責阻止他們追上來，其他人進去繼續調查。
+say	[Kaya]\nThat sounds like a good idea.	[卡亞托斯]\n聽起來是個好主意。
+say	[????]\nDon't move!	[？？？？]\n不准動！
+say	[????]\nEverything here is mine! I won't let you harm my friends! I'm not messing around!	[？？？？]\n這裡的一切都是我的！我不會讓你們傷害我的朋友！我可不是在開玩笑！
+say	[Worker]\nHuh, senior researcher?	[工人]\n咦，資深研究員？

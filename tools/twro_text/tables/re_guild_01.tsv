@@ -1,0 +1,308 @@
+# source: rathena/npc/re/guild/invest_main.txt
+# source: rathena/npc/re/guild/mission_main.txt
+say	There are 2 ways to invest, by Zeny or the Investment Certificate given out by the Cat Paw Merchant Guild.\nWhich way would you like to make your investment?	投資有兩種方式：用 Zeny，或用貓咪手商隊發放的投資證明。\n你想用哪一種方式投資呢？
+menu	Invest with Zeny.	用 Zeny 投資。
+menu	Invest with Investment Certificates.	用投資證明投資。
+say	So you've decided to invest in Zeny.\nMinimum investment unit is ^4d4dff10,000 Zeny^000000.\nYou can invest a maximum of 50 units which is ^4d4dff500,000 Zeny^000000.	你決定用 Zeny 投資了。\n最低投資單位是^4d4dff10,000 Zeny^000000。\n最多可投資 50 單位，也就是^4d4dff500,000 Zeny^000000。
+menu	1 unit 10,000 Zeny	1 單位 10,000 Zeny
+menu	10 units 100,000 Zeny	10 單位 100,000 Zeny
+menu	50 units 500,000 Zeny	50 單位 500,000 Zeny
+menu	Another amount	其他金額
+say	Please enter the amount you want to invest.\nPlease choose between 1 to 200.\nPlease enter 0 to cancel.	請輸入你要投資的數量。\n請輸入 1 到 200 之間的數字。\n輸入 0 即取消。
+say	You've exceeded the amount per investment.\nPlease try again.	超過單次投資的上限了。\n請重新輸入。
+say	You do not have enough money.	你的錢不夠。
+say	You've invested {*} {*} Zeny{*}.\nNot much but this is a small gift. You can exchange it with items in Malangdo.	你投資了{*}，共 {*} Zeny{*}。\n小小謝禮不成敬意，可以拿到綿綿島兌換物品。
+say	Wow, you've brought Investment Certificates.\nHow many certificates will you submit?	哇，你帶了投資證明來啊。\n要繳交幾張呢？
+menu	1 Investment Certificate	1 張投資證明
+menu	5 Investment Certificates	5 張投資證明
+say	Please enter the number of Investment Certificates you want to submit.\nPlease choose between 1 to 20.\nPlease enter 0 to cancel.	請輸入你要繳交的投資證明張數。\n請輸入 1 到 20 之間的數字。\n輸入 0 即取消。
+say	Looks like you have fewer Investment Certificates than you want to submit.	你身上的投資證明好像比想繳交的數量還少。
+say	{*} Investment Certificate{*} the same as an investment of {*} units ({*}0,000z){*}.\nNot much but this is a small gift. You can exchange it with items in Malangdo.	{*} 張投資證明{*}相當於投資 {*} 單位（{*}0,000z）{*}。\n小小謝禮不成敬意，可以拿到綿綿島兌換物品。
+menu	prt	{keep}
+menu	pay	{keep}
+menu	gef	{keep}
+menu	alde	{keep}
+say	Is this not working properly?	是不是運作不正常？
+say	If you think the investment timer is dead, please adjust the timer.	如果你覺得投資計時器停了，請調整計時器。
+menu	Turn on the timer	啟動計時器
+say	You've turned on the timer.	計時器已啟動。
+say	I don't need to adjust anything now.	現在不需要調整任何東西。
+say	[Revoting Manager]\nWe are not accepting additional votes.\nPlease wait for our results announcement.	[再投票擔當]\n目前不再接受追加投票。\n請等待結果公布。
+say	[Revoting Manager]\nNo! This is not the time to take a revote.	[再投票擔當]\n不行！現在不是重新投票的時候。
+say	[Revoting Manager]\nYou've already participated in the vote.\nPlease relax and wait for the results.	[再投票擔當]\n你已經投過票了。\n請放輕鬆，等待結果吧。
+say	[Revoting Manager]\nWould you like to participate in the vote for choosing where to connect the 'Abyss Gate'?	[再投票擔當]\n要參加「深淵之門」連接地區的投票嗎？
+menu	Participate in the vote.	參加投票。
+menu	Skip for now.	下次再說。
+say	[Revoting Manager]\nYou've canceled the vote.	[再投票擔當]\n已取消投票。
+say	[Revoting Manager]\nYou can vote once and won't need to invest for your choice.\nPlesae choose one WOE area.	[再投票擔當]\n每人限投一票，投票不需要另外投資。\n請選擇一個攻城戰區域。
+say	[Revoting Manager]\nYou've voted for {*}.\nThanks for voting.	[再投票擔當]\n你投給了{*}。\n感謝你的投票。
+say	I'm {*}, the {*} of the Cat Paw Merchant Guild.\nI consult about investments for the Abyss Gate development.\nHow may I help you?	我是貓咪手商隊的{*}，職位是{*}。\n負責深淵之門開發的投資諮詢。\n有什麼需要幫忙的嗎？
+menu	What is the Abyss Gate?	深淵之門是什麼？
+menu	Investing in the gate development?	投資開發傳送門？
+menu	I want to invest in this area.	我想投資這個地區。
+say	It is only called the Abyss Gate for convenience but it's simply a ^4d4dffgap to another dimension^000000.	叫它深淵之門只是方便稱呼，其實它就只是一道^4d4dff通往其他次元的縫隙^000000。
+say	More of these gaps are found here and there after Morocc created the Crack of Dimension.\nI personally think that the Abyss Gate found recently is part of the past or even from the future.	自從夢羅克造成次元裂縫之後，到處都出現了這種縫隙。\n我個人認為，最近發現的深淵之門可能通往過去，甚至是未來。
+say	It is said that the Abyss Gate forcefully connects to another dimension beyond our world.\nProbably because there are those that follow the Emperium's power.	據說深淵之門會強行連接到我們世界之外的其他次元。\n大概是因為有些東西會追隨華麗金屬的力量吧。
+say	There are a total of 4 Abyss Gates found so far. They all connect to the Agit region overflowing with the Emperium's force.	到目前為止總共發現了 4 道深淵之門。它們都連接到充滿華麗金屬之力的攻城戰區域。
+say	We named each by dimension beyond the gap.\n^4d4dffWay of the Warrior, Hill of the Dead, Winds of the Ancient, and the Hero's Tears.^000000\nAnd all these four gaps are called the ^4d4dffAbyss Gate^000000.	我們依照縫隙另一頭的次元替它們命名：\n^4d4dff戰士之道、亡者之丘、古代之風、英雄之淚。^000000\n這四道縫隙合稱為^4d4dff深淵之門^000000。
+say	The gap may lead to the past, future or even an unknown world.\nThe power the Abyss Gate holds is both fearful but sweet	縫隙可能通往過去、未來，甚至是未知的世界。\n深淵之門蘊藏的力量既可怕又誘人
+say	Are you also interested in exploring the Abyss Gate?\nHa ha. You'll need to go through several steps before exploring.	你也對探索深淵之門有興趣嗎？\n哈哈，在探索之前，還得先經過好幾道手續呢。
+say	If you are interested,\nwill you take the time to sit down and talk about investing in maintaining the Abyss Gate?	有興趣的話，\n要不要坐下來，花點時間談談投資維護深淵之門的事？
+say	Are you curious about investing in the Gate development?\nWhat do you want to know about?	你對投資傳送門開發有興趣嗎？\n想了解哪方面呢？
+menu	About the Gate?	關於傳送門？
+menu	About investments?	關於投資？
+menu	How to invest?	怎麼投資？
+menu	Benefits from investing?	投資有什麼好處？
+say	The Gate is what it is named after, a door.\nA dimensional passageway that connects here to there.	傳送門就如其名，是一道門。\n是連接這裡與那裡的次元通道。
+say	The Abyss Gate was created as a very unstable path from beyond the dimensional gap,\ntherefore traveling through the Gate will need an artificial dimension connection.	深淵之門是從次元縫隙另一頭形成的通道，非常不穩定，\n所以要穿越它，必須以人工方式連接次元。
+say	Humans are far from having the advanced technology that's needed\nbut our Cat Paw Merchant Guild holds the high technology to use the Crack of Dimension.	人類離那種先進技術還差得遠，\n但我們貓咪手商隊擁有運用次元裂縫的高科技。
+say	So we made a proposal.\nWith the promise of support the Cat Paw Merchant Guild and paying for the immense expense for maintaining the connection with the Gate,\nwe will make the connection to the Crack of Dimension.	所以我們提出了一個方案：\n只要承諾支持貓咪手商隊，並負擔維持傳送門連線的龐大費用，\n我們就負責連接次元裂縫。
+say	Of course working on the Crack of Dimension is no easy job and it does come with risks.\nThere are cases where people go missing from traveling between.	當然，處理次元裂縫可不是簡單的工作，也伴隨著風險。\n也曾有人在穿越途中失蹤。
+say	The best maintaining duration is about 4 days\nYou invest in us and we create the door that connects to the dimensional gap.	最理想的維持時間大約是 4 天。\n你們投資我們，我們就打造連接次元縫隙的門。
+say	Doesn't this sound like the perfect win-win proposal?	這聽起來不就是完美的雙贏方案嗎？
+say	Forcing through the unstable dimensional gap and creating a passageway is very dangerous.\nNot to mention the huge resources needed.	硬是穿過不穩定的次元縫隙打造通道，非常危險。\n更別說還需要龐大的資源。
+say	If you take care of the charges and also the danger pay by investing in the Cat Paw Merchant Guild,\nwe'll create and maintain the gate regardless of the risks.	只要你們投資貓咪手商隊，負擔費用和危險津貼，\n我們就不顧風險，打造並維護傳送門。
+say	But then of course the money involved for the gate costs will be extreme.\nIt will be easy if you can find investors to share the amount.	不過，傳送門的開銷當然會非常驚人。\n如果能找到投資人一起分攤，就容易多了。
+say	There is a basic charge to start connecting the gate.\nResults depend on the how much investment money is collected.	開始連接傳送門需要一筆基本費用。\n結果取決於募集到多少投資金額。
+say	The Abyss Gate exists in each Agit region.\nCan you imagine how much money and sacrifice our guild will have to go through to develop in all areas?	每個攻城戰區域都有深淵之門。\n你能想像我們商隊要在所有地區開發，得付出多少金錢和犧牲嗎？
+say	This explains the regional competition in investments.\nIf not enough gate maintenance costs are collected then it is obvious the region with the most investments will receive the benefits	所以才會有各地區之間的投資競爭。\n如果募集到的傳送門維護費不夠，當然就由投資最多的地區獲得好處
+say	If ^4d4dffthe Abyss Gate is successfully connected then the dungeon of the hideout area\nwill be open to others instead of being guild exclusive^000000 which will be very attractive for investment.	如果^4d4dff深淵之門順利連接，據點區域的地下城\n就不再由公會獨佔，而會開放給其他人^000000，這對投資來說非常有吸引力。
+say	But then again, this is only for when the gate is connected.	不過話說回來，這只限於傳送門連接成功的時候。
+say	It's simple.\nVisit the branch manager of the ^4d4dffregion you want to invest in during the investment duration^000000 and make your investment.	很簡單。\n在投資期間內，^4d4dff到你想投資的地區^000000找分店經理投資就行了。
+say	We usually receive ^4d4dffthe common currency here, Zeny^000000.\nBut since we're talking about supporting our Cat Paw Merchant Guild, you can also invest with items in demand in Malangdo.	我們通常收的是^4d4dff這裡的通用貨幣 Zeny^000000。\n不過既然是支持我們貓咪手商隊，也可以用綿綿島需要的物品來投資。
+say	Provide the items in need to Namis in Malangdo who is in charge of general affairs in our guild.\nBring back your Investment Certificate to add it to the investment tribute.	把需要的物品交給在綿綿島負責我們商隊總務的納米斯。\n再把拿到的投資證明帶回來，就能計入投資貢獻。
+say	You must visit and invest at the region you want in order for your investment to be counted as a tribute.	你必須親自到想投資的地區投資，投資才會計入該地區的貢獻。
+say	The Abyss Gate is basically contracting and connecting with the castle that owns the Agit;\ntherefore, we will provide all we have once the costs for connecting and maintaining the gate are sufficient.	深淵之門基本上是與擁有該攻城戰區域的城堡簽約並連接，\n所以只要連接與維護傳送門的費用足夠，我們就會傾全力提供。
+say	In terms of the minimum and maximum costs for the whole work,\nif the collected investment ^4d4dffexceeds the minimum costs^000000, we can connect you to the ^4d4dffdeepest layer of an unknown guild dungeon^000000.	整個工程有最低與最高費用。\n如果募集的投資^4d4dff超過最低費用^000000，我們就能把你們連接到^4d4dff未知公會地下城的最深層^000000。
+say	If investments exceed the maximum costs, that region will be connected to the\n^4d4dffAbyss Gate^000000 regardless of the investment rank which includes the deepest layer of the guild dungeon.	如果投資超過最高費用，不論投資排名，該地區都會連接到\n^4d4dff深淵之門^000000，其中也包含公會地下城的最深層。
+say	^ff0000If there is no Agit region that reached the maximum investment, then the region with the\nhighest investment participation will get the Abyss Gate connected with the investment collected from all regions.^000000	^ff0000如果沒有任何攻城戰區域達到最高投資額，\n就由投資參與度最高的地區，用所有地區募集到的投資連接深淵之門。^000000
+say	Once the Abyss Gate is connected, the deepest layer (2F) of the guild dungeon\nwill be open to all adventurers that participated in the regional investment.	深淵之門連接後，公會地下城的最深層（2樓）\n會開放給所有參與該地區投資的冒險家。
+say	Visits to the dungeon will be counted for the next investment for the Agit region\nso being in good terms with the guild that claims the Agit castle will be a bonus.	造訪地下城的次數會計入該攻城戰區域的下一次投資，\n所以和佔領該城堡的公會打好關係會有額外好處。
+say	By the way, it isn't easy to maintain the connection with the Abyss Gate and investments and reconnection is needed weekly\nso please continue your support and investment if you want the power of the unknown.	對了，維持與深淵之門的連線可不容易，每週都需要投資和重新連接，\n如果你想要未知的力量，請繼續支持並投資我們。
+say	- Currently you're carrying -\n- too many items with you. -\n- Please try again after you -\n- lose some weight. -	- 你目前身上 -\n- 攜帶的物品太多了。 -\n- 請減輕一些負重 -\n- 之後再試一次。 -
+say	You have too many Thank You Tickets to receive any more.\nCannot give you any more tickets. Please use your ticket and come back.\nThe ticket can be exchanged with various items in Malangdo.	你的投資感謝券太多了，不能再領取。\n無法再發給你更多感謝券。請先用掉再來吧。\n感謝券可以在綿綿島兌換各種物品。
+say	We do not receive investments now.\nPlease come back during the investment duration.	我們現在不接受投資。\n請在投資期間內再來。
+say	Would you like to invest in the ^4d4dff{*}^000000 region?\nIf there is a castle occupied already, you will invest in the castle and the guild that is occupying it.	要投資^4d4dff{*}^000000地區嗎？\n如果已經有城堡被佔領，你的投資會給該城堡和佔領它的公會。
+say	The guild that is occupying {*} is {*}.\nDoesn't look like your guild.	佔領{*}的公會是{*}。\n看起來不是你的公會。
+say	Invest under {*}'s{*} guild name.	以{*}的{*}公會名義投資。
+say	Is that so?\nPlease come back whenever you are interested in investing in the Abyss Gate development.	這樣啊？\n想投資深淵之門開發的時候，隨時歡迎再來。
+say	There are currently no connected dungeon gates.	目前沒有已連接的地下城傳送門。
+say	We've successfully connected the Abyss Gate [{*}] with the help from your investment.\nThe Agit dungeon will be open to everyone with a small entrance fee in {*}.	在各位的投資協助下，我們成功連接了深淵之門[{*}]。\n攻城戰地下城將開放給所有人，只需支付少許入場費，地點在{*}。
+say	Please visit as often as possible since the entrance fee is saved as an investment for the region.\nDo you want to enter the Agit dungeon?	入場費會存作該地區的投資，請盡量常來。\n要進入攻城戰地下城嗎？
+menu	Dungeon 1F - 10000z	地下城 1樓 - 10000z
+menu	Dungeon 2F - 10000z	地下城 2樓 - 10000z
+say	I'm collecting a small entrance fee.\nYour contribution will be saved for the next investment.\nEntrance fee is 10000z.	我會收取少許入場費。\n你付的錢會存作下一次的投資。\n入場費是 10000z。
+say	I'm sending you to the {*} Agit Dungeon {*}F.	現在送你到{*}攻城戰地下城 {*}樓。
+say	The {*} Agit Dungeon 2F is now available but since it is not connected with the Abyss Gate,\nthe Agit dungeon is only accessible to the Agit guild.	{*}攻城戰地下城 2樓目前可以進入，但因為沒有連接深淵之門，\n只有佔領城堡的公會可以進入。
+say	{*} was not chosen to be connected with a gate this time.\nPlease wait for the next investment duration.	這次{*}沒有被選為傳送門連接地區。\n請等待下一次投資期間。
+say	There are currently no investment sums available.	目前沒有可查看的投資總額。
+say	{*} total (unit in 10,000z)	{*} 總計（單位：10,000z）
+say	{*} {*} Guild: {*}	{*} {*}公會：{*}
+say	{*} normal: {*}\n{*} Investment Grand Total: {*}	{*} 一般：{*}\n{*} 投資總額：{*}
+say	!- Notice -!\nNo sums are available because the total investment amount is currently being calculated.\nPlease wait for the announcement of the results.	!- 公告 -!\n投資總額目前正在統計中，暫時無法查看。\n請等待結果公布。
+menu	Valkyrie Realm	巴基力雷恩
+menu	Greenwood Lake	青林湖
+menu	Britoniah	怖立特離亞
+menu	Luina	露依納
+say	!- Investment Results of All Agit Regions -!	!- 各攻城戰區域投資結果 -!
+say	^aaaaaa[{*}] below minimum^000000	^aaaaaa[{*}] 未達最低標準^000000
+say	[{*}] minimum achieved\n-> Guild Dungeon Deepest Layer (2F) available	[{*}] 達到最低標準\n-> 開放公會地下城最深層（2樓）
+say	^4d4dff[{*}] maximum achieved^000000\n-> Abyss Gate available	^4d4dff[{*}] 達到最高標準^000000\n-> 開放深淵之門
+say	No data for [{*}].	沒有 [{*}] 的資料。
+say	!- Notice -!\nNo investment information will be announced now.	!- 公告 -!\n目前不公布投資資訊。
+say	[Gate Manager]\nYou don't seem to be the member of guild owning this castle.\nIf you need any help, please visit any of our guild members at {*} Square.	[大門管理者]\n你似乎不是擁有這座城堡的公會成員。\n需要幫忙的話，請到{*}廣場找我們商隊的任何一位成員。
+say	[Gate Manager]\nHello, I am the Gate Manager from Cat Paw Merchant Guild warp department.\nHow may I help you today?	[大門管理者]\n你好，我是貓咪手商隊傳送部門的傳送門管理員。\n今天有什麼需要幫忙的嗎？
+menu	Invest for gate connection	投資傳送門連接
+menu	Deepest Layer Dungeon Access	進入最深層地下城
+menu	Abyss Gate Access	進入深淵之門
+say	[Gate Manager]\nYou have too many items to receive the Thank You Ticket as a small gift for your investment.\nPlease come back after making room in your inventory.	[大門管理者]\n你身上的物品太多，無法領取投資謝禮「投資感謝券」。\n請先整理出背包空間再來。
+say	[Gate Manager]\nYou have too many Thank You Tickets to receive any more.\nCannot give you any more tickets. Please use your ticket and come back.\nThe ticket can be exchanged with various items in Malangdo.	[大門管理者]\n你的投資感謝券太多了，不能再領取。\n無法再發給你更多感謝券。請先用掉再來吧。\n感謝券可以在綿綿島兌換各種物品。
+say	[Gate Manager]\nWe do not receive investments now.\nPlease come back during the investment duration.	[大門管理者]\n我們現在不接受投資。\n請在投資期間內再來。
+say	[Gate Manager]\nYou don't seem to be the member of the guild owning this castle.\nPlease use the normal investment from {*} Square.	[大門管理者]\n你似乎不是擁有這座城堡的公會成員。\n請到{*}廣場進行一般投資。
+say	[Gate Manager]\nProceed investing under your guild name.	[大門管理者]\n請以你的公會名義進行投資。
+say	[Gate Manager]\nYou are interested in exploring the {*} Guild Dungeon Deepest Layer (2F).\nLet me guide you. Good luck.	[大門管理者]\n你想探索{*}公會地下城最深層（2樓）啊。\n我來帶你過去，祝你好運。
+say	[Gate Manager]\nLet me guide you to the Abyss Gap connected with {*}, the Abyss Gate 'Way of the Warrior'.	[大門管理者]\n我帶你到與{*}連接的深淵縫隙──深淵之門「戰士之道」。
+say	[Gate Manager]\nCanceled.	[大門管理者]\n已取消。
+say	[Gate Manager]\n{*} was not chosen to be connected with a gate this time.\nPlease wait for the next investment duration.	[大門管理者]\n這次{*}沒有被選為傳送門連接地區。\n請等待下一次投資期間。
+say	[Gate Manager]\nThere are currently no connected dungeon gates.\nA gate will be connected as soon as the investment results are available.\nPlease wait.	[大門管理者]\n目前沒有已連接的地下城傳送門。\n投資結果出爐後，就會立刻連接傳送門。\n請稍候。
+say	[Gate Manager]\nThe gate will disappear soon.\nThe dungeon is no longer accessible.\nPlease try again next time.	[大門管理者]\n傳送門即將消失。\n地下城已無法進入。\n請下次再試。
+say	<< Cat Paw Merchants Notice >>\n'^C379CEInvest Unused Items for Prizes!^000000'	<< 貓咪手商隊公告 >>\n「^C379CE投資閒置物品換獎品！^000000」
+menu	Read Notice	閱讀公告
+menu	Check Event 1	查看活動 1
+menu	Check Event 2	查看活動 2
+say	- Notice -\nHello all Cat Paw Merchants customers! With your love, we Cat Paw Merchants are growing every day. All executives and staff members promise to do our best to further our frontier and development.	- 公告 -\n各位貓咪手商隊的顧客大家好！承蒙各位愛護，我們貓咪手商隊每天都在成長。全體幹部與員工承諾，會盡最大努力繼續開拓與發展。
+say	- Event Notice! -\n An Event called '^C379CEInvest Unused Items for Prizes!^000000' is under way, where you could exchange unused items in your storage for Investment Certificate of the Cat Paw Merchants.	- 活動公告！ -\n「^C379CE投資閒置物品換獎品！^000000」活動正在舉辦中，可以用倉庫裡用不到的物品兌換貓咪手商隊投資證明。
+say	Exchangeable items will be announced on a separate sheet. Thank you for your time.\n- From all the employees of Cat Paw Merchants -	可兌換的物品另行公告。感謝您撥空閱讀。\n- 貓咪手商隊全體員工敬上 -
+say	There is a small warning at the bottom.\n \n^FF0000This event could be changed or repealed due to the Merchants' situation.^000000	最下面有一行小小的警語。\n \n^FF0000本活動可能因商隊狀況而變更或取消。^000000
+say	'^C379CEInvest Unused Items for Prizes!^000000'\nThere are details of Event 1.	「^C379CE投資閒置物品換獎品！^000000」\n以下是活動 1 的詳細內容。
+menu	Wings of the Insect Queen	昆蟲女王的翅膀
+menu	Crown of the Fly King	蒼蠅王的王冠
+menu	I hear Dragon Scales are tough 01	聽說龍鱗很堅硬 01
+menu	The Meaning of the Mother's Nightmare	母親的惡夢之意義
+menu	To refine ore	精煉礦石
+menu	Hekekek Orcs, Orcs!!	嘿嘿嘿獸人，獸人！！
+menu	Study of Yin-Yang	陰陽研究
+menu	Secrets of the Pyramid King	金字塔之王的秘密
+menu	Tick-tock the time goes	滴答滴答時光流逝
+menu	Planting trees on Mellow Island	在綿綿島種樹
+menu	Ancient language research	古代語言研究
+menu	Weapons made of sharp teeth	用尖牙打造的武器
+menu	Toy boss doll 01	玩具頭目娃娃 01
+menu	A tiger is just a cat after all	老虎說到底也只是貓
+menu	The shattered spear and shield?	碎裂的長矛與盾牌？
+menu	Toy boss doll 02	玩具頭目娃娃 02
+menu	Best in summer! Cold scales	夏天最棒！冰涼鱗片
+menu	Piece of Thanatos' armor	塔納托斯的鎧甲碎片
+menu	I hear Dragon Scales are tough 02	聽說龍鱗很堅硬 02
+menu	The identity of the creepy eye	詭異眼睛的真面目
+menu	If only I could see!	要是我看得見就好了！
+say	[{*}]\n{*} for one Cat Paw Merchants Investment Certificate.	[{*}]\n{*}可兌換 1 張貓咪手商隊投資證明。
+say	Look out for the next '^C379CEInvest Unused Items for Prizes!^000000' Event 2!! Coming up real soon!	敬請期待下一波「^C379CE投資閒置物品換獎品！^000000」活動 2！！即將登場！
+say	[Namis]\nPurr-Purr-Purrr-Purrrr-Pur~ Meow!!\nWh-- What? How rude. You scared me.	[納米斯]\n呼嚕─呼嚕嚕─呼嚕嚕嚕─呼嚕嚕嚕嚕─呼～喵！！\n幹、幹嘛？真沒禮貌，嚇我一跳。
+menu	What do you need? I'll invest!	你需要什麼？我來投資！
+menu	What's the purpose of this event?	這個活動的目的是什麼？
+menu	Were you asleep?	你剛剛在睡覺嗎？
+say	[Namis]\nSo, another pushover in contract with the Cat Paw Merchants?	[納米斯]\n又一個跟貓咪手商隊簽約的冤大頭？
+menu	Huh? What! You calling me a pushover?	咦？什麼！你說我是冤大頭？
+say	[Namis]\nI'll say this just once, so you listen good!\nWe, the Cat Paw Merchants have planned an event for loyal workers like yourself.	[納米斯]\n我只說一次，給我聽好了！\n我們貓咪手商隊替你這種忠心的工作者準備了一個活動。
+say	[Namis]\nRun along to your storage and bring back rotting antiques to us and we'll exchange them for the oh-so valuable 'Cat Paw Merchants Investment Certificate'.	[納米斯]\n快去你的倉庫，把那些發霉的老古董帶來，我們就換給你珍貴無比的「貓咪手商隊投資證明」。
+say	[Namis]\nIt will be wise for you to do so because the Cat Paw Merchants are doing this at a loss!	[納米斯]\n你最好照做，因為貓咪手商隊辦這個活動可是虧本的！
+say	[Namis]\nDetails are on the notice.	[納米斯]\n詳細內容在公告上。
+say	[Namis]\nHick- Slurp-\nRemember, human! There's no other cat who works as hard as I do.	[納米斯]\n嗝─ 咕嚕─\n記住了，人類！沒有哪隻貓比我更勤勞了。
+say	[Namis]\nYou must be here to participate in the '^C379CEInvest Unused Items for Prizes!^000000' event of the Cat Paw Merchants.	[納米斯]\n你一定是來參加貓咪手商隊「^C379CE投資閒置物品換獎品！^000000」活動的吧。
+say	[Namis]\nSo, which event do you wish to participate in?	[納米斯]\n那麼，你想參加哪個活動？
+menu	Not interested	沒興趣
+menu	Event 1 Items	活動 1 物品
+menu	Event 2 Items	活動 2 物品
+say	[Namis]\nDon't you mess with a busy cat!	[納米斯]\n別來煩一隻忙碌的貓！
+say	[Namis]\nSo you're in for Event 1.\nChoose from the shown list.	[納米斯]\n你要參加活動 1 啊。\n從列表裡選吧。
+say	[Namis]\nParticipate in Event 2?\nIt is not yet in motion. Wait for it!	[納米斯]\n參加活動 2？\n那個還沒開始，等著吧！
+say	[Namis]\nYou don't have the items?\n{*} exchange for one Cat Paw Merchants Investment Certificate.	[納米斯]\n你沒有那些物品？\n{*}可兌換 1 張貓咪手商隊投資證明。
+say	[Namis]\nDon't bother me and look up the details on the board over there!	[納米斯]\n別煩我，自己去看那邊的公告欄！
+say	[Namis]\n'^8E5601{*} Event^000000'\nSeems to be the right items.\nOh! Almost forgot. Will you invest?	[納米斯]\n「^8E5601{*}活動^000000」\n物品看起來沒錯。\n喔！差點忘了，你要投資嗎？
+menu	Invest	投資
+menu	Don't Invest	不投資
+say	[Namis]\nHere's your Certificate. Always be grateful to the Merchants for these events!	[納米斯]\n這是你的證明。商隊辦這些活動，你可要永遠心懷感激！
+say	[Vending Machine Notice]\n^6815EA1. Don't kick the machine please. @_@\n2. You can only insert Invest Thanks Ticket.\n3. About the Jelly Box, if you open it, it gives you a random item.\n4. Hope you enjoy~^000000\n- Mr. Cat, the Machine Owner -	[販賣機注意事項]\n^6815EA1. 請不要踢販賣機。@_@\n2. 只能投入投資感謝券。\n3. 果凍袋打開後會隨機獲得一樣物品。\n4. 祝您使用愉快～^000000\n- 販賣機主人 貓先生 -
+menu	Finish	結束
+menu	Red Paw Jelly Bag (5 Tickets)	紅貓掌果凍袋（5 張券）
+menu	Black Paw Jelly Bag (50 Tickets)	黑貓掌果凍袋（50 張券）
+say	The Vending Machine is selling items in the following list.	販賣機販售以下物品。
+menu	1 Siege Arrow Quiver A (2 Tickets)	城戰箭矢筒A 1 個（2 張券）
+menu	1 Siege Arrow Quiver S (2 Tickets)	城戰箭矢筒S 1 個（2 張券）
+menu	30 White Potion (12 Tickets)	白色藥水 30 個（12 張券）
+menu	30 White Slim Potion (14 Tickets)	白色纖細藥水 30 個（14 張券）
+menu	10 Dark Water (20 Tickets)	黑暗之水 10 個（20 張券）
+menu	20 Siege_Violet_Potion (30 Tickets)	城戰紫色藥水 20 個（30 張券）
+menu	10 Coldproof Potion (30 Tickets)	水抵抗藥 10 個（30 張券）
+menu	10 Thunderproof Potion (30 Tickets)	風抵抗藥 10 個（30 張券）
+menu	10 Earthproof Potion (30 Tickets)	地抵抗藥 10 個（30 張券）
+menu	10 Fireproof Potion (30 Tickets)	火抵抗藥 10 個（30 張券）
+menu	10 Elemental Converter[Fire] (30 Tickets)	火 肯貝特 10 個（30 張券）
+menu	10 Elemental Converter[Water] (30 Tickets)	水 肯貝特 10 個（30 張券）
+menu	10 Elemental Converter[Wind] (30 Tickets)	風 肯貝特 10 個（30 張券）
+menu	10 Elemental Converter[Earth] (30 Tickets)	地 肯貝特 10 個（30 張券）
+say	Red Paw Jelly Bag Button chosen. Need to insert 5 ^FF0000Invest Thanks Ticket^000000 and a random item will appear.	選擇了紅貓掌果凍袋按鈕。需要投入 5 張^FF0000投資感謝券^000000，就會隨機掉出一樣物品。
+say	You don't have enough ^FF0000Invest Thanks Ticket^000000 to proceed.	你的^FF0000投資感謝券^000000不夠，無法繼續。
+say	Black Paw Jelly Bag Button chosen. Need to insert 50 ^FF0000Invest Thanks Ticket^000000 and a random item will appear.	選擇了黑貓掌果凍袋按鈕。需要投入 50 張^FF0000投資感謝券^000000，就會隨機掉出一樣物品。
+say	- Done! -	- 完成！ -
+say	The item ^0000FF{*}^000000 has been obtained.	獲得了物品^0000FF{*}^000000。
+say	You have too many items to proceed with the quest.\nPlease lighten your load and try again.	你身上的物品太多，無法進行任務。\n請減輕負重後再試一次。
+say	We provide missions and daily quests that you can complete in the region of {*}.\nThere are simple daily quests as well as missions that you have to complete within the siege hours only. So, think about it~	我們提供可在{*}地區完成的任務與每日任務。\n有簡單的每日任務，也有只能在攻城戰時間內完成的任務。好好考慮一下吧～
+menu	Conquering	攻佔任務
+menu	Guild Dungeon Daily Quests	公會地下城每日任務
+menu	About quests	關於任務
+menu	I don't need it.	不需要。
+say	It's been less than an hour since the last time we've checked!\nCome back when the waiting time is over.	距離上次確認還不到一小時！\n等待時間結束後再來吧。
+say	If you have luck on your side, you'll have good results.	運氣站在你這邊的話，就會有好結果。
+say	I have confirmed that the waiting time for conquering missions has ended.\nI'll delete unnecessary records for you.	我確認過了，攻佔任務的等待時間已經結束。\n我會幫你刪除不需要的紀錄。
+say	According to ^4d4dffthe number of fortresses that your guild has conquered at this very moment,^000000 I'll give you a reward.\nDo you want to check right now? You're aware that ^4d4dffthe number can change even as we speak,^000000 right?	我會依照^4d4dff你的公會此刻佔領的城堡數量^000000給予獎勵。\n要現在確認嗎？你知道^4d4dff這個數字隨時都可能改變^000000吧？
+menu	Let's check right now!	現在就確認！
+say	Right. Life is all about timing.\nCome back when it's shining the most.	沒錯，人生就是時機。\n等到最輝煌的時候再來吧。
+say	Unfortunately, there is no fortress that your guild has conquered.\nTry again!	很可惜，你的公會沒有佔領任何城堡。\n再接再厲吧！
+say	Incredible.	太厲害了。
+say	Currently, the total number of fortresses that your guild has conquered	目前你的公會佔領的城堡總數
+say	Your guild has conquered {*}!	你的公會佔領了{*}！
+say	is {*}!	是 {*} 座！
+say	I'll give you a reward accordingly. I hope you make good use of it.\nYou have an hour of waiting time until the next report. Keep that in mind and try again.	我會依此給你獎勵，希望你好好利用。\n距離下一次回報有一小時的等待時間，記住之後再來試試。
+say	I'm sorry but you can complete this mission only during the siege hours. I'm afraid I can't do anything here.	很抱歉，這個任務只能在攻城戰時間內完成，現在我也無能為力。
+say	I'm sorry but conquering missions are for guild masters only.\nMembers should try guild dungeon daily quests instead.	很抱歉，攻佔任務只限公會會長。\n公會成員請改接公會地下城每日任務。
+say	These are missions that you can complete in guild dungeons of {*} area.\nYou can cancel them if you want to. Feel free to challenge yourself.	這些是可以在{*}地區公會地下城完成的任務。\n想取消也可以，儘管挑戰看看吧。
+say	You don't need to rush since these missions take place in guild dungeons.\nFeel free to give it a try whenever you want to.	這些任務在公會地下城進行，不用急。\n想挑戰的時候隨時都可以。
+say	Hmm, unfortunately, this mission is limited to users with ^4d4dfflevel {*}^000000 or higher only.\nYour level is not high enough.	嗯，很可惜，這個任務只限^4d4dff等級 {*}^000000以上的玩家。\n你的等級還不夠。
+say	Oh, you've done a good job.\nIt isn't much, but hopefully it will be helpful.	喔，你做得很好。\n雖然不多，希望對你有幫助。
+say	Hmm? It seems like you haven't completed the mission yet..\nIs there any problem?	嗯？你好像還沒完成任務……\n有什麼問題嗎？
+menu	Give up the quest.	放棄任務。
+say	I'm not sure how long you can use the guild dungeon, but good luck.	我不確定你能使用公會地下城多久，不過祝你好運。
+say	Well, no one's forcing you.\nDo whatever you like to do.\nI'll cancel the mission then.	好吧，沒人逼你。\n你想怎麼做就怎麼做。\n那我就取消任務了。
+say	The rule is set here so that you're only allowed to complete one mission each day.\nI would like you to come back when the waiting time is over.	這裡規定每天只能完成一個任務。\n請等待時間結束後再來。
+say	I have confirmed that the waiting time for this mission is over.\nI'll delete the records used for confirmation.\nNow, give it a try to complete the quest!	我確認過了，這個任務的等待時間已經結束。\n我會刪除確認用的紀錄。\n好了，去挑戰任務吧！
+say	This is the {*} mission in {*}.	這是第{*}項任務，地點在{*}。
+say	I'll reward you accordingly upon completing this mission.	完成任務後，我會給你相應的獎勵。
+say	I'll give you experience points in return.	我會給你經驗值作為回報。
+menu	Accept it.	接受。
+menu	Reject it.	拒絕。
+say	Entrance to the guild dungeon is restricted. But it's not like you can't find a way to go there, either.\nI'll pray for your success in fighting those monsters.	公會地下城的入場有限制，但也不是找不到辦法進去。\n祝你與魔物戰鬥順利。
+say	Well, do as you wish.	好吧，隨你便。
+say	It's not difficult at all.\nI give a reward ^4d4dffdepending on how many fortresses you have conquered.^000000\n^4d4dffThe type and quality of the reward depend on the number of conquered fortresses at the very moment I check.^000000	一點都不難。\n我會^4d4dff依照你佔領的城堡數量^000000給予獎勵。\n^4d4dff獎勵的種類與品質，取決於我確認當下佔領的城堡數量。^000000
+say	And of course, I check during the siege hours only.\n^4d4dffReceiving a reward is followed by an hour of waiting time. So you'd better figure out the right timing as well.^000000	當然，我只在攻城戰時間內確認。\n^4d4dff領取獎勵後有一小時的等待時間，所以時機也要算準。^000000
+say	If you are a master of a guild that is currently participating in siege battles, you should give it a try.	如果你是正在參加攻城戰的公會會長，不妨試試看。
+say	Guild dungeon daily quests consist of combat quests that you can complete in guild dungeons.\nIt's simple.	公會地下城每日任務是可在公會地下城完成的戰鬥任務。\n很簡單。
+say	You're really something else~!	你真是了不起～！
+menu	arug_cas01	{keep}
+menu	arug_cas02	{keep}
+menu	arug_cas03	{keep}
+menu	arug_cas04	{keep}
+menu	arug_cas05	{keep}
+menu	schg_cas01	{keep}
+menu	schg_cas02	{keep}
+menu	schg_cas03	{keep}
+menu	schg_cas04	{keep}
+menu	schg_cas05	{keep}
+menu	te_aldecas1	{keep}
+menu	te_aldecas2	{keep}
+menu	te_aldecas3	{keep}
+menu	te_aldecas4	{keep}
+menu	te_aldecas5	{keep}
+menu	te_prtcas01	{keep}
+menu	te_prtcas02	{keep}
+menu	te_prtcas03	{keep}
+menu	te_prtcas04	{keep}
+menu	te_prtcas05	{keep}
+menu	[Altir]	[阿爾提爾]
+menu	[Alshine]	[阿爾夏恩]
+menu	[Denev]	[德涅布]
+menu	[Tarazed]	[塔拉澤德]
+menu	[Mirah]	[米拉]
+menu	[Almark]	[阿爾馬克]
+menu	[Becrux]	[貝克魯克斯]
+menu	[Acrux]	[亞克魯克斯]
+menu	Britoria	怖立特離亞
+menu	Valfreyja	發菲依雅
+menu	Nidhoggur	尼它堆
+menu	Kafragarten	卡普拉賈登
+menu	first	一
+menu	second	二
+menu	third	三
+say	It is to deal with the powerful creatures that appear in the Corridor of the Abyss.	是為了對付出現在深淵迴廊的強大生物。
+say	It is to eliminate the monsters that appear in the guild dungeon.	是為了消滅出現在公會地下城的魔物。
+say	You should hunt 50 or more Caterpillars and Creamy Fear monsters..	你要獵殺 50 隻以上的狂暴綠綿蟲和克瑞米菲爾。
+say	Hunt down 30 or more of all 3 types of Abyss Kobolds.	獵殺 3 種深淵犬妖各 30 隻以上。
+say	^4d4dffYou should kill furious 'Pyuriel' and warrior 'Lora'.^000000	^4d4dff你要擊敗狂怒的「皮尤里耶爾」和戰士「蘿拉」。^000000
+say	^4d4dffHunt 50 or more of Giant Hornets and Ancient Worms, respectively.^000000	^4d4dff分別獵殺巨型蜂兵和狂暴蜈蚣各 50 隻以上。^000000
+say	^4d4dffHunt 40 or more of Killer Mantises and 50 or more of Angra Mantises.^000000	^4d4dff獵殺狂暴螳螂 40 隻以上、瘋狂螳螂 50 隻以上。^000000
+say	They are ^4d4dff'Elvira' and 'Gioia,' which is a strange mechanical creature of heroes' tears.^000000	^4d4dff是「艾爾薇拉」和「喬雅」，它們是英雄之淚中奇特的機械生物。^000000
+say	^4d4dffHunt 50 or more Zombie Masters and Wraith Deads, respectively.^000000	^4d4dff分別獵殺殭屍大師和狂暴惡靈各 50 隻以上。^000000
+say	^4d4dffHunt 50 GLD_DARK_SHADOW, 20 GLD_DARK_FRAME, and 20 GLD_DARK_PRIEST monsters.^000000	^4d4dff獵殺黑暗之影 50 隻、鏡妖 20 隻、暗黑祭司 20 隻。^000000
+say	They are ^4d4dff'Kades' and 'Rudo' who wander around the dead's hill.^000000	^4d4dff是在亡者之丘徘徊的「卡德斯」和「魯多」。^000000
+say	^4d4dffHunt 50 or more Gullinbursti and Leib Olmai, respectively.^000000	^4d4dff分別獵殺狂暴野豬和狂暴大腳熊各 50 隻以上。^000000
+say	^4d4dffHunt 45 or more Skeleton General, 20 or more Am Mut and 25 or more Gajomart, respectively.^000000	^4d4dff分別獵殺邪骸戰士長 45 隻以上、狂暴小土人 20 隻以上、狂暴鬼火 25 隻以上。^000000
+say	^4d4dffThey are Old Empire's General 'Daehyon' and Guard 'Soheon'.^000000	^4d4dff是古帝國的將軍「大玄」與護衛「素軒」。^000000
+say	^4d4dffHunt 50 or more Hell Apocalypse and Zakudam, respectively.^000000	^4d4dff分別獵殺地獄阿修羅機械戰士和扎古丹各 50 隻以上。^000000
+say	^4d4dffHunt 35 or more Heavy Metaling and Cobalt Mineral, respectively.^000000	^4d4dff分別獵殺重金屬波利和鈷礦石怪各 35 隻以上。^000000
+say	^4d4dffHunt more than 50 Banshee Masters and 30 Beholder Masters.^000000	^4d4dff獵殺惡耗女妖之主 50 隻以上、惡魔之眼之主 30 隻以上。^000000
+say	^4d4dffHunt 50 Aunoes, and 20 Fanats.^000000	^4d4dff獵殺奧努伊 50 隻、法納特 20 隻。^000000
+say	^4d4dffHunt 30 or more Knight, Blacksmith, Assassin, respectively.^000000	^4d4dff分別獵殺騎士、鐵匠、刺客各 30 隻以上。^000000
+say	^4d4dffHunt 30 or more Wizard, Priest, Hunter respectively.^000000	^4d4dff分別獵殺巫師、祭司、獵人各 30 隻以上。^000000
+say	^4d4dffHunt 30 or more, Crusader, Rogue, Alchemist, respectively.^000000	^4d4dff分別獵殺十字軍、流氓、鍊金術師各 30 隻以上。^000000
+say	^4d4dffHunt 30 or more Sage, Monk, Bard, respectively.^000000	^4d4dff分別獵殺賢者、武道家、吟遊詩人各 30 隻以上。^000000

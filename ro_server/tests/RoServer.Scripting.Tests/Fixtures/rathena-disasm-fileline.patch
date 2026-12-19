@@ -1,0 +1,27 @@
+M0-9 (docs/2-dev/22-server/227-csharp-server-prd.md §9.4 V2), applied only inside
+ro_server/docker/rathena-disasm.Dockerfile; upstream/rathena is never modified.
+Base: rathena 1c33058.
+1. Print the script file and line before each DEBUG_DISASM block so every block
+   can be matched to its script/function definition.
+2. Cast for strlen: the DEBUG_DISASM block does not compile as shipped
+   (invalid conversion from 'unsigned char*' to 'const char*'). The printed
+   text is unchanged.
+--- a/src/map/script.cpp
++++ b/src/map/script.cpp
+@@ -2622,6 +2622,7 @@
+ #endif
+ #ifdef DEBUG_DISASM
+ 	{
++		ShowMessage("@@DISASM %s:%d\n", file, line);
+ 		int32 i = 0,j;
+ 		while(i < script_pos) {
+ 			c_op op = get_com(script_buf,&i);
+@@ -2642,7 +2643,7 @@
+ 				i += 3;
+ 				break;
+ 			case C_STR:
+-				j = strlen(script_buf + i);
++				j = strlen((const char*)(script_buf + i));
+ 				ShowMessage(" %s", script_buf + i);
+ 				i += j+1;
+ 				break;

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The server collections start eight servers at once in this process (ServerFixture.cs); with the workstation GC
+         their data loads wait on each other's collections (about 50 s to start instead of 27 s, 2026-12-18). -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Host/RoServer.Host.csproj" />
+    <ProjectReference Include="../../src/RoServer.Bootstrap/RoServer.Bootstrap.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Gm/RoServer.Modules.Gm.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Network/RoServer.Modules.Network.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Mcp/RoServer.Modules.Mcp.csproj" />
+    <ProjectReference Include="../../src/RoServer.Modules.Persistence/RoServer.Modules.Persistence.csproj" />
+    <ProjectReference Include="../../tools/RoServer.Bot/RoServer.Bot.csproj" />
+    <!-- PluginAdminTests copy its DLL into a plugin folder; the tests never use its types (it must not load here) -->
+    <ProjectReference Include="../RoServer.SamplePlugin/RoServer.SamplePlugin.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+</Project>

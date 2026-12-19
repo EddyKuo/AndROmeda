@@ -1,0 +1,901 @@
+# source: rathena/npc/re/custom/lasagna/lasagna_npcs.txt
+say	[Vigilante Ajegna]\nHuh? I doubt you're from Far-Star.\nI get it! You're from the New Continent, aren't you?	[巡守隊員 雅潔娜]\n咦？你看起來不像是遠星來的。\n我懂了！你是從新大陸來的吧？
+say	[Vigilante Ajegna]\nIf you're planning to cross that ridge, I wouldn't recommend it.\nWhy don't you just return to your village from here?	[巡守隊員 雅潔娜]\n如果你打算翻過那道山脊，我勸你最好不要。\n何不直接從這裡回你的村子去呢？
+say	[Vigilante Ajegna]\nOh, there you go!\nYou can talk to others in the same way you just spoke to me.	[巡守隊員 雅潔娜]\n喔，就是這樣！\n你可以用剛才跟我說話的方式和其他人交談。
+say	!- Notice -!\n^4d4dffBasically, you talk by left-clicking the mouse button while hovering the cursor over an NPC.\nLeft-click the mouse button to talk with an NPC, move about and attack a target.^000000	!- 提醒 -!\n^4d4dff基本上，把滑鼠游標移到NPC身上，按滑鼠左鍵就能交談。\n按滑鼠左鍵可以和NPC交談、移動以及攻擊目標。^000000
+say	[Vigilante Ajegna]\nGood work crossing over the mountain, newbie.\nJust like yourself, there are a bunch of people who are crossing this mountain range these days to reach the ^4d4dffNew Continent^000000.	[巡守隊員 雅潔娜]\n辛苦你翻過這座山了，新人。\n最近有很多人跟你一樣，翻越這片山脈要前往^4d4dff新大陸^000000。
+say	[Vigilante Ajegna]\nHonestly, I was surprised, too.\nI never imagined even in my wildest dreams that there would be any other continent other than ^4d4dffMidgard^000000 or ^4d4dffFar-Star,^000000 which we live in.	[巡守隊員 雅潔娜]\n老實說，我也很驚訝。\n我做夢也沒想到，除了^4d4dff米德加德^000000和我們居住的^4d4dff遠星^000000之外，竟然還有其他大陸。
+say	[Vigilante Ajegna]\nThat explains the slew of Dorams, who simply wander about, in ^4d4dffLasagna^000000, which was nothing but a fishing village in the border area.	[巡守隊員 雅潔娜]\n所以原本只是邊境小漁村的^4d4dff羅札納^000000，才會有一大堆喵族到處閒晃。
+say	[Vigilante Ajegna]\nWhat's worse is that the Dorams who come from outside of Lasagna would often cause problems. This is really causing a headache for the Vigilante Corp.\nA Vigilante's job is to assist the Dorams who are in the New Continent expedition, in addition to maintaining public order, so please help.	[巡守隊員 雅潔娜]\n更糟的是，從羅札納外地來的喵族常常惹麻煩，讓巡守隊非常頭痛。\n巡守隊員的工作除了維持治安，還要協助參加新大陸遠征的喵族，所以請你幫幫忙。
+say	[Vigilante Ajegna]\nDo you see the Doram over there? He's ^4d4dffAglio^000000. He'll let you in on some useful stuff. Go meet the guy.	[巡守隊員 雅潔娜]\n有看到那邊那位喵族嗎？他是^4d4dff雅里歐^000000，會告訴你一些有用的事。去找他吧。
+say	[Vigilante Ajegna]\nI should welcome the new Dorams coming in here.\n^4d4dffAglio^000000 will let you in on more details. He's right over there.	[巡守隊員 雅潔娜]\n我得在這裡迎接新來的喵族。\n^4d4dff雅里歐^000000會告訴你更多細節，他就在那邊。
+say	[Vigilante Ajegna]\nAglio is one of the very, I mean, very good Doram in the Farfalle Vigilante Corp, so watch and learn!	[巡守隊員 雅潔娜]\n雅里歐是法法蕾巡守隊裡非常、非常優秀的喵族，好好看著學吧！
+say	[Vigilante Ajegna]\nIf you have any questions, don't hesitate to ask him.\nDon't be a stranger even when you're out on the New Continent!	[巡守隊員 雅潔娜]\n有任何問題儘管問他。\n就算到了新大陸也別見外喔！
+say	[Vigilante Ajegna]\nThe Lasagna Port is over that way!\nDon't tell me you're here because you didn't know that.	[巡守隊員 雅潔娜]\n羅札納港在那個方向！\n你該不會是不知道才跑來這裡的吧。
+say	[Paul]\n~Shrieks~ You startled me!\nA human? Wow, what an odd-looking one!	[保羅]\n～尖叫～嚇我一跳！\n人類？哇，長得好奇怪！
+say	[Paul]\nSo, you're that adventurer Doram, eh?\nHey, what do you think?\nYou agree with me about damage, right? STR comes first!	[保羅]\n所以你就是那個冒險家喵族囉？\n嘿，你覺得怎麼樣？\n說到傷害，你也同意吧？力量（STR）最優先！
+say	[Paul]\nYou need to be on the offense to win the battle.\n^4d4dffThe quickest way to boost ATK is to boost STR^000000!	[保羅]\n要打贏仗就得主動進攻。\n^4d4dff提升攻擊力最快的方法就是點力量（STR）^000000！
+say	[MacCarnie]\n...Reckless attacks are of no use!\nNo attack will work if you miss the target!	[麥卡尼]\n……亂打一通根本沒用！\n打不中目標，什麼攻擊都沒用！
+say	[MacCarnie]\nSo, ^4d4dffyou need to boost DEX first to increase Accuracy^000000.\nIt doesn't matter how strong you are. You need to hit the target first!	[麥卡尼]\n所以^4d4dff要先點靈巧（DEX）來提高命中率^000000。\n不管你多強，都得先打中目標才行！
+say	[MacCarnie]\nI refuse to use martial arts willy-nilly as you do!\n^4d4dffI'm using the summoning skill by boosting INT for magical attacks!^000000	[麥卡尼]\n我才不像你那樣亂用武術！\n^4d4dff我是點智力（INT），用召喚技能來做魔法攻擊！^000000
+say	[Paul]\nPfff! What's wrong with using the summoning skills to complement the physical skills?\nAre you implying that I haven't got a clue?	[保羅]\n噗！用召喚技能來輔助物理技能有什麼不對？\n你是說我什麼都不懂嗎？
+say	[MacCarnie]\n...That's not what I meant! This cat's brains must be full of fat!	[麥卡尼]\n……我不是那個意思！這隻貓的腦袋裡一定全是肥油！
+say	[Vigilante Gnocchi]\n...Stop fighting, you two!\nHey, there. Newcomer.\nYou can ask me if there is something you'd like to know.	[巡守隊員 老齊]\n……你們兩個別吵了！\n嘿，那邊的新人。\n有什麼想知道的可以問我。
+say	[Paul]\nHe might tell you What's good about being a Vigilante, so go ahead and ask him.\nHe'll prove that I was right, after all.	[保羅]\n他也許會告訴你當巡守隊員有什麼好處，去問問他吧。\n他一定會證明我才是對的。
+say	[Paul]\nSo, is this all about boosting your abilities based on your competencies?	[保羅]\n所以說，就是依照自己的專長來提升能力值囉？
+say	[Paul]\nCome to think of it, there is a ^4d4dffhypnotist^000000 in the village.\n^4d4dffYou can reset skills and statuses through a hypnotist^000000. Just so you know that you can.	[保羅]\n說到這個，村子裡有一位^4d4dff催眠師^000000。\n^4d4dff透過催眠師可以重置技能和能力值^000000。讓你知道一下有這回事。
+say	[Vigilante Gnocchi]\nAhem! This is like a gateway to the Far-Star Continent.\nNo more humans are allowed!	[巡守隊員 老齊]\n咳咳！這裡等於是遠星大陸的門戶。\n人類不准再進來了！
+say	[Vigilante Gnocchi]\nSo they were having an animated discussion over status.	[巡守隊員 老齊]\n原來他們在為了能力值吵得那麼激烈啊。
+say	[Vigilante Gnocchi]\nDo you need more explanation on the status?	[巡守隊員 老齊]\n需要我再多解釋一下能力值嗎？
+say	[Vigilante Gnocchi]\nUp to level 49, the village hypnotist will reset your stats and skills.\nThis will let you practice and experiment which will help find the path that works for you.	[巡守隊員 老齊]\n在49級以前，村裡的催眠師可以幫你重置能力值和技能。\n你可以藉此練習、嘗試，找出適合自己的路。
+say	[Vigilante Gnocchi]\nPress the ^4d4dffAlt+Q^000000 keys to view your physical stats.\nCalibration is also available depending on your equipment.	[巡守隊員 老齊]\n按^4d4dffAlt+Q^000000可以查看你的身體能力值。\n能力值也會依照裝備而有所調整。
+say	[Vigilante Gnocchi]\nLet me explain the statuses in detail.\n^4d4dffSTR means strength^000000. It ^4d4dffboosts physical attacks^000000.	[巡守隊員 老齊]\n我來詳細說明各項能力值。\n^4d4dffSTR是力量^000000，可以^4d4dff提升物理攻擊^000000。
+say	[Vigilante Gnocchi]\n^4d4dffVIT is vitality which indicates health^000000. This is what ^4d4dffboosts your overall HP^000000.\n^4d4dffAGI means agility^000000. It affects ^4d4dffevasion and attack speed^000000.	[巡守隊員 老齊]\n^4d4dffVIT是體力，代表健康^000000，可以^4d4dff提升你的整體HP^000000。\n^4d4dffAGI是敏捷^000000，會影響^4d4dff迴避率和攻擊速度^000000。
+say	[Vigilante Gnocchi]\n^4d4dffINT refers to intelligence and MATK means magical attack^000000. If your skills are centered on magic, you must boost INT first and foremost.	[巡守隊員 老齊]\n^4d4dffINT是智力，MATK是魔法攻擊力^000000。如果你的技能以魔法為主，首先就要點INT。
+say	[Vigilante Gnocchi]\n^4d4dffDEX is related with dexterity and accuracy^000000.\nYou can both quicken casting speed and boost the accuracy of your attacks.	[巡守隊員 老齊]\n^4d4dffDEX和靈巧度、命中率有關^000000。\n能加快詠唱速度，也能提高攻擊的命中率。
+say	[Vigilante Gnocchi]\n^4d4dffLUK means luck; the more luck you have, the higher your critical hit rate (CRI) becomes^000000.\nIt also means you can dodge an enemy's attack more easily.	[巡守隊員 老齊]\n^4d4dffLUK是幸運，幸運越高，爆擊率（CRI）就越高^000000。\n也能更容易躲開敵人的攻擊。
+say	[Vigilante Gnocchi]\nIf you want to boost your physical attacks, focus on STR. If what you want is magical attacks, go for INT. Got it?	[巡守隊員 老齊]\n想提升物理攻擊就專心點STR，想要魔法攻擊就點INT。懂了嗎？
+say	[Vigilante Gnocchi]\nDEX is highly crucial in the early stages because it is what boosts Accuracy.\nThis can be a difficult concept to get, so you should try boosting this and that to find your own way.	[巡守隊員 老齊]\nDEX能提升命中率，在初期非常重要。\n這個觀念可能不太好懂，你可以多方嘗試，找出自己的路。
+say	[Vigilante Gnocchi]\nI wish you godspeed!	[巡守隊員 老齊]\n祝你一路順風！
+say	[Vigilante Aglio]\nOh! You must be the famous strangers from the New Continent, eh?\nOut-of-towner Dorams abound in this place, I definitely don't want any more of them.	[巡守隊員 雅里歐]\n喔！你們就是從新大陸來的那群有名的陌生人吧？\n這裡已經滿是外地來的喵族了，我可不想再多。
+say	[Vigilante Aglio]\nWouldn't they be surprised to see you guys?\nMoreover, it's dangerous to cross the mountain ridge.\nThis is for your own good. Just go back to where you come from.	[巡守隊員 雅里歐]\n他們看到你們不會嚇一跳嗎？\n而且翻越山脊很危險。\n這是為你好，回你原本的地方去吧。
+say	- Hold on a second here!! -\n- You have too many items. -\n- That means you can no longer receive any items. -\n- Free up some space -\n- and try again. -	- 等一下！！ -\n- 你身上的物品太多了。 -\n- 已經無法再拿任何物品。 -\n- 請先空出一些空間 -\n- 再試一次。 -
+say	[Vigilante Aglio]\nOh, hello?\nI'm Aglio. I'm going to be your attendant from this point on.\nConsider it a privilege.\nBecause I'm one of the ace members of the Farfalle Vigilante Corp.	[巡守隊員 雅里歐]\n喔，你好？\n我是雅里歐，從現在起由我負責照顧你。\n這可是你的榮幸。\n因為我可是法法蕾巡守隊的王牌隊員之一。
+say	[Vigilante Aglio]\nI'm sure I can be of help for just about anything.\nFirst off, let's see what you've got.	[巡守隊員 雅里歐]\n不管什麼事，我應該都幫得上忙。\n首先，讓我看看你的本事。
+say	[Vigilante Aglio]\nHang on. Let me check if you are properly equipped first.\nYou don't want to fight with bare hands, now do you?\n^4d4dffYou should equip your weapons.^000000	[巡守隊員 雅里歐]\n等等，我先看看你的裝備齊不齊全。\n你總不想赤手空拳去戰鬥吧？\n^4d4dff你應該裝備武器。^000000
+say	!- Notice -!\n^4d4dffYou can use or equip an item by double-clicking it.\nOpen or close the item window with the shortcut key [Alt+E].	!- 提醒 -!\n^4d4dff在物品上點兩下就能使用或裝備。\n用快捷鍵[Alt+E]可以開關物品視窗。
+say	!- Notice -!\n^4d4dffCheck out your equipped items easily by pressing the shortcut key [Alt+Q].\nSimply drag the appropriate items to the area you'd like to equip.^000000	!- 提醒 -!\n^4d4dff按快捷鍵[Alt+Q]就能輕鬆查看身上的裝備。\n只要把物品拖曳到想裝備的位置就可以了。^000000
+say	[Vigilante Aglio]\nNow that we've checked your weapons, why don't we take a look at a target to hunt?\nDo you see those ^4d4dffEggring^000000 wandering around over there?	[巡守隊員 雅里歐]\n既然檢查過武器了，我們來看看要獵捕的目標吧？\n有看到那邊晃來晃去的^4d4dff蛋黃波利^000000嗎？
+say	[Vigilante Aglio]\nThey may look dumb but they can be a real pain in the butt. They will pick up and eat anything they come across.\nThey are a dime a dozen around here, so they're a great target for the novice Dorams to test their worth on.	[巡守隊員 雅里歐]\n牠們看起來呆呆的，其實超級煩人，碰到什麼就撿起來吃。\n這附近到處都是，很適合新手喵族試試身手。
+say	[Vigilante Aglio]\nGo ahead and get rid of some ^4d4dffEggring^000000, will you? ^4d4dffThree^000000 should do for now.	[巡守隊員 雅里歐]\n去收拾幾隻^4d4dff蛋黃波利^000000好嗎？先打^4d4dff3隻^000000就夠了。
+say	^4d4dff!- Notice -!^000000\nYou have accepted a quest from an NPC.\n^4d4dffCheck out the quest details by pressing the shortcut key [Alt+U],^000000 or through the Quest icon found in the menu tray.^000000	^4d4dff!- 提醒 -!^000000\n你接受了NPC的任務。\n^4d4dff按快捷鍵[Alt+U]^000000或是點選單列裡的任務圖示，就能查看任務內容。^000000
+say	[Vigilante Aglio]\nAlright, to warm up, go and eliminate ^4d4dffthree Eggrings^000000.	[巡守隊員 雅里歐]\n好，先熱熱身，去消滅^4d4dff3隻蛋黃波利^000000。
+say	[Vigilante Aglio]\nWhat do they look like? You'll see just by glancing at them right away. You can't miss them!\nThey abound around here. Go get them, tiger!	[巡守隊員 雅里歐]\n長什麼樣子？你看一眼就知道了，絕對不會認錯！\n這附近到處都是，衝吧，小老虎！
+say	^4d4dff!- Notice -!^000000\n^4d4dffCheck out the quest details by pressing the shortcut key [Alt+U],^000000 or through the Quest icon found in the menu tray.^000000	^4d4dff!- 提醒 -!^000000\n^4d4dff按快捷鍵[Alt+U]^000000或是點選單列裡的任務圖示，就能查看任務內容。^000000
+say	[Vigilante Aglio]\nWhoa, you're good!\nI should've seen that in you because crossing the mountains is never easy.	[巡守隊員 雅里歐]\n哇，你很厲害嘛！\n我早該看出來的，畢竟翻山越嶺可不容易。
+say	[Vigilante Aglio]\nI believe you can do very well, even in a new location.\nHere, take this.	[巡守隊員 雅里歐]\n我相信就算到了新的地方，你也能表現得很好。\n來，這個給你。
+say	[Vigilante Aglio]\nI brought some snacks for you.\nIt's cool apple juice!	[巡守隊員 雅里歐]\n我帶了點心給你。\n是冰涼的蘋果汁喔！
+say	[Vigilante Aglio]\nClick the 'Item' icon in the basic information window found in the upper left-hand side to open the item window.	[巡守隊員 雅里歐]\n點左上方基本資訊視窗裡的「物品」圖示，就能打開物品視窗。
+say	[Vigilante Aglio]\nThe item window comes with four tabs.\nItems are automatically placed into the Item, Gear and Etc tabs, depending on their type.	[巡守隊員 雅里歐]\n物品視窗有4個分頁。\n物品會依種類自動放進物品、裝備和其他分頁。
+say	[Vigilante Aglio]\nTo use or equip an item, ^4d4dffdouble-click that item^000000, or\n^4d4dffdrag it to the Equipment window^000000 to use.	[巡守隊員 雅里歐]\n要使用或裝備物品，可以^4d4dff在物品上點兩下^000000，或是\n^4d4dff把它拖曳到裝備視窗^000000。
+say	!- Notice -!\n^4d4dffCheck out your equipped items easily by pressing the shortcut key [Alt+Q].\nOr, simply drag the appropriate items to the area you'd like to equip.^000000	!- 提醒 -!\n^4d4dff按快捷鍵[Alt+Q]就能輕鬆查看身上的裝備。\n或是直接把物品拖曳到想裝備的位置。^000000
+say	[Vigilante Aglio]\nIf you want to ^4d4dffsee a detailed description for each item, right-click that item.^000000\nThis shows the detailed description of the selected item.	[巡守隊員 雅里歐]\n如果想^4d4dff看每個物品的詳細說明，就在物品上按右鍵。^000000\n就會顯示所選物品的詳細說明。
+say	!- Notice -!\n^4d4dffRight-click an item to view its detailed description.^000000	!- 提醒 -!\n^4d4dff在物品上按右鍵可以查看詳細說明。^000000
+say	!- Notice -!\n^4d4dffIf a player wishes, they can use the social options such as Booking, Party, or Guild. Here, they join a party or request transactions.^000000	!- 提醒 -!\n^4d4dff玩家可以視需要使用招募、隊伍、公會等社交功能，在這裡加入隊伍或是請求交易。^000000
+say	[Vigilante Aglio]\nWell, then. ^4d4dffGo ahead and drink the apple juice that I gave you.^000000	[巡守隊員 雅里歐]\n那麼，^4d4dff把我給你的蘋果汁喝了吧。^000000
+say	[Vigilante Aglio]\nHow do you like it? It's cool, sweet, and just good, right?\nI would've given you more if I had any, but...no.	[巡守隊員 雅里歐]\n覺得怎麼樣？冰冰涼涼、甜甜的，很好喝吧？\n要是還有的話我會多給你一點，可惜……沒了。
+say	[Vigilante Aglio]\nOh, right! I'll give you this, too.\nIt'll restore your stamina if you take it when you're tired.	[巡守隊員 雅里歐]\n喔，對了！這個也給你。\n累的時候吃下去可以恢復體力。
+say	[Vigilante Aglio]\nAlso, I'll give you a new staff.\nIt should be better than that sprout you brought with you.\nNow you know how to equip an item because I already explained it to you, don't you?	[巡守隊員 雅里歐]\n另外，我再給你一把新法杖。\n應該比你帶來的那根嫩芽好用。\n我剛才已經解釋過了，你應該知道怎麼裝備物品了吧？
+say	[Vigilante Aglio]\nI'll direct you to the village, now.	[巡守隊員 雅里歐]\n現在我帶你去村子。
+say	[Vigilante Aglio]\nWhat's up?\nOh, you're the youngest kitten of the tool merchant!\nit's dangerous around here. What brought you all this way?	[巡守隊員 雅里歐]\n怎麼了？\n喔，你是道具商人家的小么貓！\n這附近很危險，你怎麼跑到這裡來了？
+say	[The Youngest Kitten of the Tool Merchant]\nOh, actually...I lost it!\nThere was a box!\nI was supposed to give it to Haru.\nI was just trying to hang out for a while, but I fell down!	[道具商人家的小么貓]\n喔，其實……我弄丟了！\n有一個箱子！\n本來要交給哈魯的。\n我只是想在外面玩一下，結果跌倒了！
+say	[The Youngest Kitten of the Tool Merchant]\nPlease find it, Aglio!\nOr, I'm going to be in trouble!	[道具商人家的小么貓]\n雅里歐，拜託幫我找回來！\n不然我就慘了！
+say	[Vigilante Aglio]\nSo, you were running an errand to deliver a box to Healer Haru.\nBut you fell down while hanging out for a while and lost the box. Is that it?	[巡守隊員 雅里歐]\n所以你是跑腿要送箱子給治療師哈魯，\n結果在外面玩的時候跌倒，把箱子弄丟了，是這樣嗎？
+say	[The Youngest Child of the Tool Merchant]\nYes, sir!\nYou're so good at summing it up!	[道具商人家的小么兒]\n是的，大哥！\n你整理得好清楚喔！
+say	[Vigilante Aglio]\nAlright. You just return to your village.\nI'll see what I can do. You return home and wait.	[巡守隊員 雅里歐]\n好吧，你先回村子去。\n我會想辦法的。你回家等著。
+say	[Vigilante Aglio]\nOne more thing. Just drop that habit of acting like you're naive in front of the strangers!	[巡守隊員 雅里歐]\n還有一件事，別再在陌生人面前裝天真了！
+say	[The Youngest Kitten of the Tool Merchant]\nCome on...I'm the cutest, youngest kitten from Lasagna!\nAnyway, I hope you help me by finding that box. Please.	[道具商人家的小么貓]\n拜託……我可是羅札納最可愛的小么貓耶！\n總之，希望你幫我找到那個箱子。拜託了。
+say	[Vigilante Aglio]\n.....\n........~Sighs deeply~...	[巡守隊員 雅里歐]\n……\n……～深深嘆了一口氣～……
+say	[Vigilante Aglio]\nWell, there's no choice, then.\n{*}\nI think you can step up and handle it this time.	[巡守隊員 雅里歐]\n看來沒辦法了。\n{*}\n我想這次就由你出馬處理吧。
+say	[Vigilante Aglio]\nit's a relief to have a competent Doram with me.\nMy guess is that an ^4d4dffEggring must've eaten that box.^000000	[巡守隊員 雅里歐]\n有個能幹的喵族在身邊真讓人放心。\n我猜那個箱子一定是被^4d4dff蛋黃波利吃掉了。^000000
+say	[Vigilante Aglio]\nKeep hunting Eggrings until you find that box...\nLet's go!	[巡守隊員 雅里歐]\n繼續獵捕蛋黃波利，直到找到那個箱子為止……\n出發吧！
+say	!- Notice -!\n^4d4dffYou accepted a new quest from Vigilante Aglio.\nCheck out the details of the quest in the Quest Information Window.	!- 提醒 -!\n^4d4dff你接受了巡守隊員 雅里歐的新任務。\n可以在任務資訊視窗查看任務內容。
+say	!- Notice -!\nPress the ^4d4dffAlt + U^000000 shortcut key to open the Quest Information Window.	!- 提醒 -!\n按快捷鍵^4d4dffAlt + U^000000可以打開任務資訊視窗。
+say	[Vigilante Aglio]\nYou must remember Eggrings, you've hunted them before, haven't you?\nThey are easily spotted around here.	[巡守隊員 雅里歐]\n你還記得蛋黃波利吧？之前打過的那個。\n這附近很容易找到。
+say	[Vigilante Aglio]\nI have no idea which Eggring swallowed the box, but, you'll find it once you start hunting them.	[巡守隊員 雅里歐]\n我不知道是哪隻蛋黃波利吞了箱子，不過開始獵捕後總會找到的。
+say	[Vigilante Aglio]\nWell, then. I'm counting on you.	[巡守隊員 雅里歐]\n那麼，就拜託你了。
+say	[Vigilante Aglio]\nOhh...! This is the box!\nYou can bring this when you visit the village!	[巡守隊員 雅里歐]\n喔喔……！就是這個箱子！\n你去村子的時候可以順便帶過去！
+say	[Vigilante Aglio]\n^4d4dffWhen you arrive in the village, find the tool shop first and deliver this box.^000000	[巡守隊員 雅里歐]\n^4d4dff到了村子以後，先去道具店把這個箱子交出去。^000000
+say	[Vigilante Aglio]\nI'll let you know how to reach the village.\nFollow the arrows that just appeared on the ground.	[巡守隊員 雅里歐]\n我告訴你怎麼去村子。\n跟著地上剛出現的箭頭走就行了。
+say	!- Notice -!\n^4d4dffSometimes NPCs will help you find your destination through the Navigation tool.\nLinks can be created if there is a need for it. If you see the [Target], click it for pathfinding.^000000	!- 提醒 -!\n^4d4dff有時NPC會透過導航功能幫你找到目的地。\n需要時會產生連結，看到[目標]時點一下就能尋路。^000000
+say	!- Notice -!\n^4d4dffCall up the Navigation panel by clicking the appropriate menu icon.\nSearch for the target, set the goal, and click Pathfinding.\nArrows will be generated pointing toward the location of the target.^000000	!- 提醒 -!\n^4d4dff點選對應的選單圖示可以叫出導航面板。\n搜尋目標、設定目的地，再按尋路。\n地上就會出現指向目標位置的箭頭。^000000
+say	[Vigilante Aglio]\nWhat's in front of you is Lasagna, the harbor village.\nYou should bring that box to the tool shop first, right?	[巡守隊員 雅里歐]\n你前面就是港口村落羅札納。\n你應該先把那個箱子送到道具店，對吧？
+say	[Vigilante Aglio]\nI'll be right behind you!\nDon't worry about me. Just keep going.	[巡守隊員 雅里歐]\n我馬上就跟過去！\n不用擔心我，你繼續走吧。
+say	[Vigilante Aglio]\nHaven't you left for Midgard yet?\nWell, problems do occur at the harbor from time to time, but I thought it wouldn't be an issue for you.	[巡守隊員 雅里歐]\n你還沒出發去米德加德啊？\n港口那邊是偶爾會出點問題，不過我想對你來說應該不成問題。
+say	[Sloth]\nHmm...You look energetic.\nYou see, I have an upset stomach.	[懶懶喵]\n嗯……你看起來很有精神。\n你看，我肚子不舒服。
+say	[Sloth]\nThe weather is sunny and warm, but...\nI think I'm having a very bad day...	[懶懶喵]\n天氣晴朗又暖和，可是……\n我覺得今天真是倒楣透了……
+say	[Sloth]\nI should pluck all the Red Grass in this herb field...	[懶懶喵]\n我得把這片藥草田裡的紅草全部拔掉……
+say	[Sloth]\nBut I'm pleasantly full in this fine sunny weather...\nAnd there's a good breeze blowing...	[懶懶喵]\n可是天氣這麼好，我又吃得飽飽的……\n還吹著舒服的微風……
+say	[Sloth]\nI don't think I can ever drag myself up.\nBut I'm supposed to pluck the Red Grass...\nIf you do it I'll give you anchovies, okay?	[懶懶喵]\n我想我是爬不起來了。\n可是我又得去拔紅草……\n如果你幫我拔，我就給你小魚乾，好不好？
+menu	I'll pluck the Red Grass for you.	我幫你拔紅草。
+menu	Move your butt, you lazy sloth!	快起來動一動，你這隻懶貓！
+say	[Sloth]\n^4d4dffPluck 3 Red Grass and then collect 2 Red Herbs^000000 around here!	[懶懶喵]\n^4d4dff拔3株紅草，再收集2個紅色藥草^000000，就在這附近！
+say	[Sloth]\nThis may be of great help to you!\nWell, then. I'm counting on you.	[懶懶喵]\n這對你也許很有幫助喔！\n那麼，就拜託你了。
+say	[Sloth]\nI'll rest here to make my upset stomach feel better.	[懶懶喵]\n我在這裡休息，讓肚子舒服一點。
+say	[Sloth]\nMeeow....\n....Meeowww....	[懶懶喵]\n喵～……\n……喵嗚～～……
+say	[Sloth]\nWhat I want isn't too much.\nJust ^4d4dffpluck the Red Grass and collect 2 Red Herbs^000000 around here. That's all.	[懶懶喵]\n我的要求不多。\n只要在這附近^4d4dff拔紅草，再收集2個紅色藥草^000000就好，就這樣。
+say	[Sloth]\nThey grow too fast and keep growing no matter how many times I pluck them. I've had it...	[懶懶喵]\n它們長得太快了，不管拔幾次都會一直長出來。我受夠了……
+say	[Sloth]\nOh...This aroma!\nYou plucked the Red Herbs just right.	[懶懶喵]\n喔……這個香味！\n你拔的紅色藥草恰到好處。
+say	[Sloth]\nI'll munch on them like twigs and digest them just like that. Meow!	[懶懶喵]\n我要像嚼樹枝一樣把它們嚼一嚼，就這樣消化掉。喵！
+say	[Sloth]\nI'll give you the left-over herbs as a reward.\nChew them up and ^4d4dffyour HP will be restored.^000000	[懶懶喵]\n剩下的藥草就當作謝禮送你。\n嚼一嚼就能^4d4dff恢復HP。^000000
+say	[Sloth]\nIf you ask Haru, she'll tell you how to turn them into a potion with more effects.	[懶懶喵]\n如果去問哈魯，她會教你怎麼把這些做成效果更好的藥水。
+say	[Sloth]\nAnyway, I'm the cat who knows how to return the favor.\nThis is for you.\nStay out of trouble, now.	[懶懶喵]\n總之，我可是知恩圖報的貓。\n這個給你。\n可別惹麻煩喔。
+say	[Sloth]\nI'm feeling... so tired...	[懶懶喵]\n我覺得……好累……
+say	[Well-known Troublemaker]\nWhat brought you all the way up here, human?\nBe gone! Be gone, meeow!	[壞壞小流氓]\n人類，你跑到這上面來幹嘛？\n滾開！滾開，喵！
+say	[Well-known Troublemaker]\nThis is like a gateway. It cannot and should not be tainted by humans!	[壞壞小流氓]\n這裡等於是門戶，不能也不該被人類弄髒！
+say	[Well-known Kittie]\nHey, buddy!\nNyo-hoho! Nyo-hoho! You look so hectic. Where are you going?\nTo me, you look like a newbie adventurer who has just crossed the mountain ridge, meeow.	[有名的貓咪]\n嘿，老兄！\n喵呵呵！喵呵呵！你看起來好忙喔，要去哪裡？\n在我看來，你就是個剛翻過山脊的新手冒險家，喵。
+say	[Well-known Kittie]\nAren't you too weak to handle the Dorams in Lasagna?	[有名的貓咪]\n你這麼弱，應付得了羅札納的喵族嗎？
+say	[Well-known Kittie]\nDo you even know how to use skills?\nTo me, you look like a greenhorn who's simply acting out.	[有名的貓咪]\n你到底會不會用技能啊？\n在我看來，你只是個在裝模作樣的菜鳥。
+menu	I'm a better fighter than you are!	我比你還會打！
+menu	Whoa, is that so?	哇，是這樣嗎？
+say	[Well-known Kittie]\nNyo-ho! Nyo-ho! How dare you disrespect me?\nHow about making a bet with me?	[有名的貓咪]\n喵呵！喵呵！竟敢瞧不起我？\n要不要跟我打個賭？
+say	[Well-known Kittie]\nI'll give you 10 full minutes while you hunt ^4d4dff3 Leaf Lunatics and 2 Grass Fabres^000000 around here!	[有名的貓咪]\n給你整整10分鐘，在這附近獵捕^4d4dff3隻群葉瘋兔和2隻草地綠棉蟲^000000！
+say	[Well-known Kittie]\nIf you show me what you're made of, I'll get out of your way.	[有名的貓咪]\n只要你拿出真本事，我就不擋你的路。
+menu	Accept.	接受。
+menu	Decline.	拒絕。
+say	[Well-known Kittie]\nYou've got 10 minutes. No more, no less!\n^4d4dff3 Leaf Lunatics and 2 Grass Fabres!^000000	[有名的貓咪]\n你有10分鐘，不多不少！\n^4d4dff3隻群葉瘋兔和2隻草地綠棉蟲！^000000
+say	[Well-known Kittie]\nAre you running away?!\nNo adventurer with a faint heart ever survived on the New Continent!	[有名的貓咪]\n你要逃跑嗎？！\n膽小的冒險家在新大陸是活不下去的！
+say	[Well-known Kittie]\nEliminate ^4d4dff3 Leaf Lunatics and 2 Grass Fabres^000000 swarming around here within ^4d4dff10 minutes^000000!	[有名的貓咪]\n在^4d4dff10分鐘^000000內消滅這附近成群的^4d4dff3隻群葉瘋兔和2隻草地綠棉蟲^000000！
+say	[Well-known Kittie]\nNyo-hoho!! Nyo-hoho!!\nWas it too tough for you to handle?\nWhat do you think? Want to give it another try?	[有名的貓咪]\n喵呵呵！！喵呵呵！！\n對你來說太難了嗎？\n怎麼樣？要不要再試一次？
+say	[Well-known Kittie]\nWas it too hard for you?\nAre you using your ^4d4dffskills^000000 well while hunting?	[有名的貓咪]\n太難了嗎？\n你打獵的時候有好好運用^4d4dff技能^000000嗎？
+say	[Well-known Kittie]\nYou can ^4d4dffbring up the Skill Tree by pressing the [Alt+S] shortcut key or clicking the corresponding skill icon.^000000	[有名的貓咪]\n^4d4dff按快捷鍵[Alt+S]或點對應的技能圖示，就能叫出技能樹。^000000
+say	[Well-known Kittie]\nSetup the skill you'd like to use so that you can use it while in battle.	[有名的貓咪]\n把想用的技能設定好，戰鬥時就能使用。
+say	[Well-known Kittie]\n^4d4dffSkills that are activated manually ^000000 can be ^4d4dffplaced on the quickbar^000000 for fast use.	[有名的貓咪]\n^4d4dff需要手動發動的技能^000000可以^4d4dff放到快捷列^000000上，方便快速使用。
+say	[Well-known Kittie]\n...Now you know how to use skills.\nSo, what are you going to do?	[有名的貓咪]\n……現在你知道怎麼用技能了。\n那麼，你打算怎麼做？
+menu	I'll quit right now!	我現在就不玩了！
+say	[Well-known Kittie]\nYou have moxie and I like that!\nAlright, then. Give it another go!	[有名的貓咪]\n你很有膽量，我欣賞！\n好吧，那就再挑戰一次！
+say	[Well-known Kittie]\nHow can you hope to survive the New Continent with that weak mindset?\nNyo-hoho! Nyo-hoho! I'm the strongest Doram in this domain!	[有名的貓咪]\n心態這麼軟弱，還想在新大陸活下去？\n喵呵呵！喵呵呵！我可是這一帶最強的喵族！
+say	[Well-known Kittie]\nHmm...You are good.\nI feel challenged whenever I stumble upon a competent Doram such as you.	[有名的貓咪]\n嗯……你很不錯嘛。\n每次碰到像你這麼能幹的喵族，我都覺得被激起了鬥志。
+say	[Well-known Kittie]\nTime is already up! Nyo-hoho!!\nSo that again proves that I'm the best in this domain!	[有名的貓咪]\n時間已經到了！喵呵呵！！\n這又再次證明我是這一帶最強的！
+say	[Well-known Kittie]\nYou finished the job on a high note so I'd like to help you in return.	[有名的貓咪]\n你漂亮地完成了任務，所以我也想回報你一下。
+say	[Well-known Kittie]\nBy the way, do you know what a ^4d4dffSkill Tree^000000 is?\nDid I teach you about that?\nDo you remember anything about it?	[有名的貓咪]\n對了，你知道什麼是^4d4dff技能樹^000000嗎？\n我教過你嗎？\n你還記得什麼嗎？
+say	[Well-known Kittie]\n...Now you know how to use skills.\nYou should thank me. Nyo-hoho!	[有名的貓咪]\n……現在你知道怎麼用技能了。\n你該好好謝謝我。喵呵呵！
+say	[Well-known Kittie]\nDo you need to be enlightened again?	[有名的貓咪]\n還需要我再開導你一次嗎？
+say	[Well-known Kittie]\nThere's nothing special about life in this world.\nYou'd better make yourself familiar with the skill tree. It is accessed when you click the Skill icon.	[有名的貓咪]\n在這世界生活沒什麼特別的。\n你最好熟悉一下技能樹，點技能圖示就能打開。
+say	[Well-known Kittie]\nBattle Dorams are specialized in summoning.\nFocus on using the summoning skills so that you can win battles.	[有名的貓咪]\n戰鬥型喵族擅長召喚。\n專心運用召喚技能，就能打贏戰鬥。
+say	[Kitten]\nThis is it!!	[小貓]\n就是這個！！
+say	The kitten hoisted the box given to him up high, screaming out in joy	小貓把拿到的箱子高高舉起，開心地大叫。
+say	[Tool Merchant]\nWait. This box looks familiar...\nHey! Isn't this the box that I told you to deliver to Haru?	[道具商人]\n等一下，這個箱子看起來很眼熟……\n喂！這不是我叫你送去給哈魯的箱子嗎？
+say	[Kitten]\n~Gulps~\nI'm leaving! Right now!\nThank you for finding the box!	[小貓]\n～咕嘟～\n我出發了！馬上去！\n謝謝你幫我找到箱子！
+say	[Tool Merchant]\nAnyway, thank you for finding the box.\nIf you have the time, sit down and talk with me.	[道具商人]\n總之，謝謝你找到箱子。\n有空的話，坐下來跟我聊聊吧。
+say	[Kitten]\nWhy is he taking so long...?\nI'm worried.	[小貓]\n他怎麼去那麼久……？\n好擔心喔。
+menu	Is there anything that troubles you?	有什麼煩惱嗎？
+say	[Kitten]\nNo, it's nothing.\nI'm not one of the Dorams who would randomly give up on their errands!	[小貓]\n沒有，沒什麼。\n我才不是那種會隨便放棄跑腿的喵族！
+say	The little Doram starts whining, secretly being conscious of the adult Doram next to him.	小喵族一邊偷偷在意旁邊的大人喵族，一邊開始鬧脾氣。
+say	[Kitten]\nI was told you're headed to the New Continent.\nI want to go there myself, too!	[小貓]\n聽說你要去新大陸。\n我也好想去喔！
+say	[Tool Merchant]\nYou must be here to apply for the expedition to the New Continent.\nIt looks like my son caused some trouble for you.\nThank you for your help.	[道具商人]\n你一定是來報名新大陸遠征隊的吧。\n看來我兒子給你添麻煩了。\n謝謝你的幫忙。
+say	[Tool Merchant]\nThis is not much, but please take it. It's a token of my appreciation.\nI also gave you ^4d4dffa new set of clothes^000000 so that you can change out of your dirty ones.	[道具商人]\n一點小意思，請收下，算是我的謝禮。\n我也給了你^4d4dff一套新衣服^000000，讓你換掉身上的髒衣服。
+say	[Tool Merchant]\nYou can find other tool merchants like me in each village.\nYou can buy and sell the items through those merchants.	[道具商人]\n每個村子都有像我這樣的道具商人。\n你可以透過他們買賣物品。
+say	[Tool Merchant]\nAsk ^4d4dffHealer Haru about the Combination Kit^000000 and she'll help you use it effectively.\nJust take this with you.	[道具商人]\n去問^4d4dff治療師 哈魯關於組合專用工具的事^000000，她會教你有效地使用。\n這個你就帶著吧。
+say	[Tool Merchant]\nIf you want to dispose of any items, you should see me.\nDo you understand?	[道具商人]\n如果想處理掉什麼物品，就來找我。\n懂了嗎？
+say	[Tool Merchant]\n^4d4dffHealer Haru's house^000000 is straight ^4d4dffto the east^000000 from here.	[道具商人]\n^4d4dff治療師 哈魯的家^000000就在這裡^4d4dff往東^000000直走。
+say	[Tool Merchant]\nPlants and grasses are packed in front of her house because she's busy testing medicinal herbs.\n^4d4dffIt's the house where lots of flowerpots are aligned.^000000 You can't miss it.	[道具商人]\n她正忙著試驗藥草，所以家門前堆滿了植物和草。\n^4d4dff就是門口排了很多花盆的那間房子。^000000一看就知道。
+say	[Tool Merchant]\nHaru is a very smart girl, so every sick person goes to her place.	[道具商人]\n哈魯是個很聰明的女孩，所以生病的人都會去找她。
+say	[Tool Merchant]\nYou're about to go on a journey and she's going to be a lot of help.\nBe sure to meet her.	[道具商人]\n你就要踏上旅程了，她會幫上你很多忙。\n一定要去見她。
+say	[Tool Merchant]\nIs there anything you need?	[道具商人]\n需要什麼嗎？
+say	[Tool Merchant]\nWelcome.	[道具商人]\n歡迎光臨。
+menu	Buy an item.	購買物品。
+menu	Sell your belongings.	賣掉身上的東西。
+say	[Tool Merchant]\nDo you need anything? I have basic potions, traps, magnifiers...You name it!	[道具商人]\n需要什麼嗎？基本藥水、陷阱、放大鏡……應有盡有！
+say	[Tool Merchant]\nGood thinking! I knew you would. you'd better sell away items that you no longer need!	[道具商人]\n好主意！我就知道你會這麼做。用不到的物品最好賣掉！
+say	[Healer Haru]\nI see a lot of out-of-towners these days.\nWhat do you need?	[治療師 哈魯]\n最近看到好多外地人。\n你需要什麼？
+say	[Healer Haru]\nWhat's up?	[治療師 哈魯]\n怎麼了？
+menu	Somebody, help me!	誰來救救我！
+menu	About First Aid	關於急救
+menu	About Medical Botany	關於藥用植物學
+say	[Healer Haru]\nOh, no...\nIt's going to be fine.	[治療師 哈魯]\n喔，不……\n不會有事的。
+say	[Healer Haru]\nOh, dear...\nDoes it hurt a lot?\nYou need 5,000 Zeny to heal it all. Do you want me to do it?	[治療師 哈魯]\n哎呀……\n很痛嗎？\n全部治好要5,000 Zeny，要我幫你治療嗎？
+menu	Say yes.	好。
+menu	It's too expensive.	太貴了。
+say	[Healer Haru]\nTake your time and get some rest.	[治療師 哈魯]\n慢慢來，好好休息吧。
+say	[Healer Haru]\nThank you for using our service.	[治療師 哈魯]\n謝謝你的光臨。
+say	[Healer Haru]\nYou already know what First Aid is...\nPlease. I don't have all day.	[治療師 哈魯]\n你已經知道急救是什麼了……\n拜託，我可沒那麼多閒工夫。
+say	[Healer Haru]\nOh, you'd like to learn about First Aid! How admirable of you!\nFirst Aid is a skill converting your SP into HP in an emergency.	[治療師 哈魯]\n喔，你想學急救啊！真了不起！\n急救是在緊急時把SP轉換成HP的技能。
+say	[Healer Haru]\nThe healing amount can be minimal...\nBut you can at least avoid getting stunned by a critical hit.	[治療師 哈魯]\n恢復量可能很少……\n不過至少可以避免被爆擊打到暈眩。
+say	[Healer Haru]\nClick the ^4d4dffSkill^000000 button to open the Skill Window.\nFYI, the shortcut key is ^4d4dffAlt+S^000000.	[治療師 哈魯]\n點^4d4dff技能^000000按鈕就能打開技能視窗。\n順便告訴你，快捷鍵是^4d4dffAlt+S^000000。
+say	[Healer Haru]\nWell, then. I'll let you in on something juicy while I'm at it.\nPress the ^4d4dffF12 key^000000, will you?\nSurprise! It brings up the shortcut key window where nine small slots are arranged in a row.	[治療師 哈魯]\n那麼，順便告訴你一個好康的。\n按一下^4d4dffF12鍵^000000好嗎？\n驚喜吧！會跳出一排9個小格子的快捷鍵視窗。
+say	[Healer Haru]\nDrag the corner area in the right-hand side of the shortcut key window to view other pages.	[治療師 哈魯]\n拖曳快捷鍵視窗右側的角落，就能看到其他頁面。
+say	[Healer Haru]\nIt's easy to use. ^4d4dffEach slot corresponds to the keys from F1 through F9.^000000\nDrag your skill or item to use in the slot and press the corresponding key to activate it instantly.	[治療師 哈魯]\n用法很簡單。^4d4dff每一格分別對應F1到F9鍵。^000000\n把要用的技能或物品拖到格子裡，按對應的鍵就能立刻使用。
+say	!- Notice -!\n^4d4dffTo place an item or skill icon to use, drag it to the shortcut key slot.^000000	!- 提醒 -!\n^4d4dff要放入想使用的物品或技能圖示，就把它拖到快捷鍵格子裡。^000000
+say	!- Notice -!\n^4d4dffTo use or equip an item or equipment registered in the slot, press the key that corresponds to each slot from F1 to F9.^000000	!- 提醒 -!\n^4d4dff要使用或裝備登錄在格子裡的物品或裝備，請按各格子對應的F1到F9鍵。^000000
+say	!- Notice -!\n^4d4dffIn the shortcut key settings, you can select the corresponding shortcut keys as you desire.^000000	!- 提醒 -!\n^4d4dff在快捷鍵設定裡，可以自由選擇對應的快捷鍵。^000000
+say	!- Notice -!\n^4d4dffPlace an item and/or skill that you often use for quick usage.^000000	!- 提醒 -!\n^4d4dff把常用的物品或技能放進去，就能快速使用。^000000
+say	[Healer Haru]\nWell, now. Open the Skill Window and place the First Aid skill in a shortcut key slot to use.\nIt's going to be a lot easier to use it.	[治療師 哈魯]\n好了，打開技能視窗，把急救技能放進快捷鍵格子裡使用吧。\n這樣用起來會方便很多。
+say	[Healer Haru]\nOh, so you're here to learn the potion combination?\nThen, you need a combination scroll first.\nAbove all, the most important out of all the combination items should be a potion.	[治療師 哈魯]\n喔，所以你是來學藥水調配的？\n那你首先需要一張調配書。\n而在所有調配物品裡，最重要的就是藥水。
+say	[Healer Haru]\nHave you ever seen the grass growing in the field while you're traveling?\n^4d4dffRed Grass, Blue Grass, Green Grass, White Grass...^000000etc...	[治療師 哈魯]\n旅行的時候，有沒有看過田野裡長的草？\n^4d4dff紅草、藍草、綠草、白草……^000000等等……
+say	[Healer Haru]\nYou can obtain herbs from these grasses.\nEach herb is a good source to be processed into various kinds of medicine.	[治療師 哈魯]\n從這些草可以取得藥草。\n每種藥草都是製作各種藥品的好材料。
+say	[Healer Haru]\nRed Herbs are running out.\nI think you should go pick some now.	[治療師 哈魯]\n紅色藥草快用完了。\n我想你現在就該去採一些。
+say	[Healer Haru]\nThe herbs are growing in the entrance of the village. Did you see them?\n^4d4dffGo and collect 1 Red Herb in the entrance of the village.^000000 This should be a good practice.	[治療師 哈魯]\n村子入口那邊長著藥草，你看到了嗎？\n^4d4dff去村子入口收集1個紅色藥草。^000000這應該是很好的練習。
+say	[Healer Haru]\nCome on. Hurry!	[治療師 哈魯]\n快點，動作快！
+say	[Healer Haru]\nYou've got them, perfect.\nThis ^4d4dffherb is effective even when eaten as it is, but, it is far more effective when it is made into a potion.^000000	[治療師 哈魯]\n你拿到了，太好了。\n這種^4d4dff藥草直接吃也有效，但做成藥水的話效果會好得多。^000000
+say	[Healer Haru]\nEffects vary for the herbs, depending on their colors.\n^4d4dffGreen Herbs are known for detoxification.^000000\n^4d4dff Blue Herbs restore SP^000000.	[治療師 哈魯]\n藥草的效果會依顏色而不同。\n^4d4dff綠色藥草以解毒聞名。^000000\n^4d4dff藍色藥草能恢復SP^000000。
+say	[Healer Haru]\nAnything else?\nWell, now. Your HP is being restored as the Red Herb does it's work.\nPress juice out of it and put them in a bottle...	[治療師 哈魯]\n還有嗎？\n好了，紅色藥草正在發揮作用，你的HP慢慢恢復了。\n把它榨成汁裝進瓶子裡……
+say	[Healer Haru]\nThis is what we call a potion that you can take anytime, anywhere!\nThis is for you on this special encounter.	[治療師 哈魯]\n就成了隨時隨地都能喝的藥水！\n難得相遇，這個送你。
+say	[Healer Haru]\nPrepare the materials written in the combination scroll.\nThen, ^4d4dffuse the Combination Kit or cooking utensils^000000 to make an item you want.	[治療師 哈魯]\n準備好調配書上寫的材料，\n再^4d4dff使用組合專用工具或料理用具^000000，就能做出你想要的物品。
+say	[Healer Haru]\nYou can also make various other types of tools, other than potions, with the materials you pick up, so use them well.	[治療師 哈魯]\n除了藥水，你撿到的材料還能做出各式各樣的道具，好好利用吧。
+say	[Healer Haru]\nI gave you Red Herbs and apples.\nSo give it a try and craft something with the Combination Kit.	[治療師 哈魯]\n我給了你紅色藥草和蘋果。\n用組合專用工具做點東西試試看吧。
+say	[Healer Haru]\nHere's the directions. To read the combination scroll,\n^4d4dffRight-click the scroll,^000000 and then, click the ^4d4dffbook-shaped icon^000000 found in the description window.	[治療師 哈魯]\n說明如下。要閱讀調配書，\n^4d4dff在調配書上按右鍵，^000000再點說明視窗裡的^4d4dff書本形狀圖示^000000。
+say	[Healer Haru]\nThere is a place near the entrance of the village where herbs grow.\n^4d4dffBeat the Red Grass and get 1 Red Herb^000000.	[治療師 哈魯]\n村子入口附近有個長藥草的地方。\n^4d4dff打倒紅草，取得1個紅色藥草^000000。
+say	[Healer Haru]\nYou should know what the herbs look like.	[治療師 哈魯]\n你應該知道藥草長什麼樣子吧。
+say	[Healer Haru]\nI've given you all the details about the basics of medicinal botany.\nBy the way, there is ^4d4dffShining Grass^000000 in this world.	[治療師 哈魯]\n藥用植物學的基礎我都告訴你了。\n對了，這世界上有一種^4d4dff光芒草^000000。
+say	[Healer Haru]\nYou have no idea what kind of herb the Shining Grass will produce.\nI was lucky enough to obtain Igdrasil's Fruit once.	[治療師 哈魯]\n誰也不知道光芒草會掉出什麼藥草。\n我曾經很幸運地得到過天地樹果實。
+say	[Healer Haru]\nRumor has it that, among humans, ^4d4dffAlchemist^000000, ^4d4dffCreator^000000, or the upper-level ^4d4dffGeneric^000000\nare highly specialized in crafting potions.	[治療師 哈魯]\n聽說在人類當中，^4d4dff鍊金術師^000000、^4d4dff創造者^000000或更高階的^4d4dff基因學者^000000\n都非常擅長製作藥水。
+say	[Healer Haru]\nIf you happen to meet a human in the Midgard Continent, why don't you ask them?	[治療師 哈魯]\n如果你在米德加德大陸遇到人類，何不問問他們呢？
+say	[Hypnotist]\nOh! So you're that famous human everyone is talking about!\nBut why is your hair uneven?	[催眠師]\n喔！原來你就是大家在說的那個有名的人類！\n可是你的毛怎麼長得坑坑疤疤的？
+say	[Hypnotist]\nHave you come down with a skin disease or something?\nThis healer next to me is really good. You should ask her to take a look at it!	[催眠師]\n是得了皮膚病還是什麼嗎？\n我旁邊這位治療師很厲害，你該請她幫你看看！
+say	[Hypnotist]\nYou're really big and that type of poor hair just doesn't go well with you...\nIt must've been a lot of work.	[催眠師]\n你個子這麼大，那種稀疏的毛一點都不適合你……\n一定吃了不少苦吧。
+say	[Hypnotist]\nI'm casting hypnosis on the young lads for their future.	[催眠師]\n我在為年輕人的將來施展催眠術。
+say	[Hypnotist]\nYou must have been over with wandering by now.	[催眠師]\n你現在應該已經不再迷惘了吧。
+say	[Hypnotist]\nIf you don't like a skill you just learned, I can reset it for you.	[催眠師]\n如果不喜歡剛學的技能，我可以幫你重置。
+say	[Hypnotist]\n^4d4dffUp to level 49, your skills and status can be reset anytime you want.^000000	[催眠師]\n^4d4dff在49級以前，隨時都可以重置技能和能力值。^000000
+menu	Reset the status.	重置能力值。
+menu	Reset the skill.	重置技能。
+say	[Hypnotist]\nYour items can be lost, so be sure to make yourself weigh ^FF00000^000000.	[催眠師]\n你的物品可能會遺失，請務必讓負重變成^FF00000^000000。
+say	[Hypnotist]\nThe Cat Paw Commerce Group is responsible for the warehouse, so leave your items to them.	[催眠師]\n倉庫是由貓咪手商隊負責的，把物品寄放在他們那裡吧。
+say	[Hypnotist]\nYour status has been reset successfully!	[催眠師]\n能力值已經重置成功！
+say	[Hypnotist]\nI don't do it for the experienced. So you should figure out your own status well beforehand.	[催眠師]\n有經驗的人我是不幫忙的。所以你最好事先想清楚自己的能力值。
+say	[Hypnotist]\nYour skill has been reset successfully!	[催眠師]\n技能已經重置成功！
+say	[Hypnotist]\nI reset skills and statuses without charge only when your level stays at 49 or below.\nBefore that, I advise you to practice with many skills in diverse ways, to help you decide what you like.	[催眠師]\n只有等級在49級以下時，我才會免費重置技能和能力值。\n在那之前，建議你用各種方式多試試不同的技能，找出自己喜歡的。
+say	[Vigilante Aglio]\nI was looking for you at the tool shop and they said you headed here.	[巡守隊員 雅里歐]\n我去道具店找你，他們說你往這邊來了。
+say	[Vigilante Aglio]\nFirst off, we should meet up with our leader to make decisions about the schedule.\nWe'd better head to the square.	[巡守隊員 雅里歐]\n首先，我們得去見隊長，決定行程。\n最好往廣場去。
+say	[Vigilante Aglio]\nI think you can find another Vigilante like myself in the square...	[巡守隊員 雅里歐]\n我想在廣場可以找到其他像我一樣的巡守隊員……
+say	[Con-Chliina Crewman]\nFrom the continent of Midgard to Far-Star!	[康-奇麗娜號船員]\n從米德加德大陸前往遠星！
+say	[Con-Chliina Crewman]	[康-奇麗娜號船員]
+say	Only ^0000cd{*} Zenies^000000 to the port city Lasagna.	只要^0000cd{*} Zeny^000000就能到港口都市羅札納。
+menu	To Lasagna -	前往羅札納 -
+say	[Con-Chliina Crewman]\nI see.	[康-奇麗娜號船員]\n我知道了。
+say	[Con-Chliina Crewman]\nNot enough? How about checking how much he has?	[康-奇麗娜號船員]\n錢不夠？要不要看看他身上有多少？
+say	[Vigilante Penne]\nHiya! Isn't it delightful to see the Farfalle Vigilante even here?	[巡守隊員 彭內]\n嗨！在這裡也能看到法法蕾巡守隊，很開心吧？
+say	[Vigilante Penne]\nBy the way, how's your settlement in this land coming along?\nHave you been to ^4d4dffProntera^000000 or ^4d4dffPayon^000000 near here?	[巡守隊員 彭內]\n對了，你在這片土地上安頓得怎麼樣？\n去過這附近的^4d4dff普隆德拉^000000或^4d4dff斐揚^000000了嗎？
+say	[Vigilante Penne]\nThere is a Paradise Group you might want to visit.\nIt doesn't hurt to go visit there.	[巡守隊員 彭內]\n有個伊甸園團你可以去看看。\n去一趟也沒什麼損失。
+say	[Vigilante Penne]\nHumans always intrigue me with their peculiar look.\nLike a big, hairless cat!	[巡守隊員 彭內]\n人類長得好奇特，總是讓我很好奇。\n就像一隻沒有毛的大貓！
+say	[Vigilante Penne]\nMe? Let me explain. I'm the proud member of the Farfalle Vigilante from the great Far-Star Continent.	[巡守隊員 彭內]\n我嗎？我來介紹一下。我是來自偉大遠星大陸、驕傲的法法蕾巡守隊隊員。
+menu	Far-Star Continent?	遠星大陸？
+menu	Farfalle Vigilante?	法法蕾巡守隊？
+menu	Are you from the Cat Paw Commerce Group?	你是貓咪手商隊的嗎？
+say	[Vigilante Penne]\nThere are more continents other than Midgard.\nThe land we crossed from is called Far-Star.	[巡守隊員 彭內]\n除了米德加德，還有其他大陸。\n我們渡海過來的那片土地叫做遠星。
+say	[Vigilante Penne]\nWell, we're no different because we thought there was only the Far-Star Continent under the sun.\nThe world sure is wide...	[巡守隊員 彭內]\n嗯，我們也一樣，以為天底下只有遠星大陸。\n世界真是遼闊啊……
+say	[Vigilante Penne]\nSo, do you see this ribbon that goes perfectly well with this cool uniform?\n(Show the below-neck area.)	[巡守隊員 彭內]\n那麼，你看到這條和帥氣制服超搭的緞帶了嗎？\n（亮出脖子下方的部位。）
+say	[Vigilante Penne]\nThis is the symbol of our Farfalle Vigilante.\nWe are the legendary Vigilante Corp that protects Lasagna!	[巡守隊員 彭內]\n這是我們法法蕾巡守隊的象徵。\n我們就是守護羅札納的傳奇巡守隊！
+say	[Vigilante Penne]\nYou have no idea how cool our leader Peperoncino can be...\nWe do all kinds of chores from handling the urchins at the port to maintaining the security of the village.	[巡守隊員 彭內]\n你不知道我們的佩佩羅奇諾隊長有多帥……\n從處理港口的小鬼到維護村子治安，各種雜事我們都做。
+say	[Vigilante Penne]\nMoreover, you can come to this...Mid...Midgur...Midgar...\nAnyway! You're allowed to come here only when the Farfalle Vigilante accepts.	[巡守隊員 彭內]\n而且你能來到這個……米德……米德古……米德加……\n總之！只有法法蕾巡守隊同意，你才能來這裡。
+say	This proud cat is getting really talkative...	這隻驕傲的貓話越來越多了……
+say	[Vigilante Penne]\nNo, That's not it!!\nThe Cat Paw Commerce Group is led by Captain Tomei-Tomas!	[巡守隊員 彭內]\n不，不是那樣！！\n貓咪手商隊的首領是湯瑪斯船長！
+say	[Vigilante Penne]\nI'm with the Farfalle Vigilante commanded by Leader Peperoncino!	[巡守隊員 彭內]\n我是佩佩羅奇諾隊長率領的法法蕾巡守隊的一員！
+say	[Vigilante Penne]\nOh, my days! So you haven't even been to Lasagna, have you?\nOur great Captain Gamberri ventured here in person!	[巡守隊員 彭內]\n天哪！所以你連羅札納都沒去過嗎？\n我們偉大的甘貝瑞船長可是親自冒險來到這裡的！
+say	[Vigilante Penne]\nWe are gracious enough to give humans like you a chance to go to the land of Lasagna.\nBefore long, this Midgur...Midgarr...?? This land will soon be controlled by us, the Dorams!	[巡守隊員 彭內]\n我們很寬宏大量，給你們這些人類機會去羅札納。\n不久之後，這片米德古……米德加爾……？？這片土地很快就會由我們喵族來掌控！
+say	[Vigilante Penne]\nYou'd better earn our favor. If you do, we might give you a job to clean anchovies in Lasagna!	[巡守隊員 彭內]\n你最好討我們歡心。這樣的話，說不定會讓你在羅札納找到清洗小魚乾的工作喔！
+say	[Mustachi]\nWe trim your beards. We comb your tails. Be sure to groom yourselves before setting out to the new world.\nThere's a hair designer in downtown, so make sure you drop by.	[武斯托]\n我們幫你修鬍子，幫你梳尾巴。前往新世界之前，一定要好好打扮一下。\n市中心有一位髮型設計師，記得去一趟。
+say	[Linguina]\nThis is a pub but also an adventurers' club where adventurers stop by. They come from all over the place and share their stories as well as find companions for adventures.	[林圭紐]\n這裡是酒館，也是冒險家會來的冒險家俱樂部。冒險家從各地來到這裡，分享彼此的故事，也尋找一起冒險的夥伴。
+say	[Linguina]\nThese days, many people come to seek information before heading off to the new world.	[林圭紐]\n最近有很多人在前往新世界之前，來這裡打聽消息。
+say	[Linguina]\nAbout ten years ago, it was a conciliating place to rehab hoodlum dorams and recruit them as vigilantes. Before that, rough sailors came to relax after a hard day's work.	[林圭紐]\n大約十年前，這裡是讓不良喵族改過自新、招募他們成為巡守隊員的地方。再更早以前，是粗魯的水手辛苦工作一天後來放鬆的地方。
+say	[Linguina]\nChief Peperoncino and Captain Gamberry first met here as well. The three became sworn brothers and became legends after their endeavors proved to be successful.	[林圭紐]\n佩佩羅奇諾隊長和甘貝瑞船長也是在這裡初次相遇的。他們三個結拜為兄弟，在事業成功之後成了傳奇。
+say	[Linguina]\nSo people who wish to succeed or adventurers who wish to become just like them come here a lot.	[林圭紐]\n所以想要成功的人，或是想成為像他們那樣的冒險家，常常會來這裡。
+say	[Vongolo]\nDid you decide what you'll have?	[奉谷陸]\n決定好要點什麼了嗎？
+say	[Vongolo]\nEveryone orders kaluna milk here because of the oven resolution by Peperoncino, Gamberry, and Thomas. But Pub-Oven's real specialty menu is the fish cake.	[奉谷陸]\n因為佩佩羅奇諾、甘貝瑞和湯瑪斯的爐邊結義，大家來這裡都點卡魯納牛奶。不過爐邊酒館真正的招牌菜其實是魚餅。
+say	[Vongolo]\nFish cake is a white fish fillet mashed with boiled beans that is shaped and fried. It's really delicious but no one asks for it.	[奉谷陸]\n魚餅是把白肉魚片和煮過的豆子搗在一起，捏成形狀再下鍋炸。真的很好吃，可是都沒人點。
+say	[Vongolo]\nSo we don't even have the ingredients prepared these days. When there's an order once in a while, we run to the fish store to buy a cod and start cooking then.	[奉谷陸]\n所以最近我們連材料都沒準備。偶爾有人點的時候，才跑去魚店買一條鱈魚回來開始煮。
+say	[Vongolo]\nOh, It's really good...	[奉谷陸]\n喔，真的很好吃的說……
+say	[Property Cat]\nEvery life in this world comes with a property.\nThere are numerous kinds of elements from neutral to four major natural elements, alongside the holy and dark elements.	[屬性貓]\n這世上所有生命都帶有屬性。\n屬性種類繁多，從無屬性到四大自然屬性，還有聖屬性和暗屬性。
+say	[Property Cat]\nMost representative elements are the natural ones.\nPut simply, these are the elements of Water, Wind, Earth, and Fire.\nBesides, there are elements of Undead, Holiness and Darkness.	[屬性貓]\n最具代表性的是自然屬性。\n簡單來說，就是水、風、地、火屬性。\n此外還有不死、聖和暗屬性。
+say	[Property Cat]\nEach element is intertwined with each other. So be smart and use the opposing elements.	[屬性貓]\n各屬性之間互相牽制，所以要聰明地運用相剋的屬性。
+say	[Property Cat]\nThat way, you can get the upper hand of a battle.\nLet me give you a brief example on their correlation.	[屬性貓]\n這樣就能在戰鬥中佔上風。\n我簡單舉個例子說明它們的關係。
+say	[Property Cat]\nFire element is highly resistant to Earth element.\nMeanwhile, Earth element definitely outperforms Wind element.	[屬性貓]\n火屬性對地屬性有很強的抗性。\n而地屬性絕對勝過風屬性。
+say	[Property Cat]\nWind element beats Water element.\nYet, Water element defeats Fire element.	[屬性貓]\n風屬性剋水屬性。\n水屬性則能打敗火屬性。
+say	[Property Cat]\nHoly element and Dark element directly oppose each other, and you should keep that in mind.	[屬性貓]\n聖屬性和暗屬性互相對立，這點要記住。
+say	[Property Cat]\nOther than that, there are also Neutral and Undead elements. You'll soon know what they are about.\nYou will have to see it for yourself.	[屬性貓]\n除此之外，還有無屬性和不死屬性，你很快就會知道是怎麼回事。\n你得親眼見識才行。
+say	[Cat Paw Commerce Group]\nHey, little fellow!\nAre you headed to the Midgard Continent?\nThen, you'd better listen to me!	[貓咪手商隊]\n嘿，小傢伙！\n你要去米德加德大陸嗎？\n那你最好聽我說！
+say	[Cat Paw Commerce Group]\nLike our Cat Paw Commerce Group, there are other groups who provide the ^4d4dffLocation sharing service^000000 and the ^4d4dffWarehouse service^000000.	[貓咪手商隊]\n跟我們貓咪手商隊一樣，也有其他團體提供^4d4dff位置儲存服務^000000和^4d4dff倉庫服務^000000。
+say	[Cat Paw Commerce Group]\nThey are: ^4d4dffKafra^000000 and ^4d4dffZonda^000000.\nOf course, don't forget about the Cat Paw Commerce Group!	[貓咪手商隊]\n就是：^4d4dff卡普拉^000000和^4d4dff准它^000000。\n當然，也別忘了我們貓咪手商隊！
+say	[Cat Paw Commerce Group]\n^4d4dffLocation sharing^000000 is to save the location for you to return to.\nIf you fall down due to fatigue during an adventure, you should return to the village. That's what you can do with this service.	[貓咪手商隊]\n^4d4dff位置儲存^000000就是記錄一個可以回去的地點。\n冒險途中如果因為疲勞倒下，就應該回到村子。這項服務就是做這個用的。
+say	[Cat Paw Commerce Group]\nUse the ^4d4dffButterfly Wings^000000 item to fly straight to that location.	[貓咪手商隊]\n使用^4d4dff蝴蝶翅膀^000000這個物品，就能直接飛回那個地點。
+say	[Cat Paw Commerce Group]\nMost of the locations shared are the safe village or city.	[貓咪手商隊]\n能儲存的地點大多是安全的村子或城市。
+say	[Cat Paw Commerce Group]\nThe ^4d4dffWarehouse service^000000 is also similar.\nYou pay a little service fee to deposit your items safely.	[貓咪手商隊]\n^4d4dff倉庫服務^000000也差不多。\n付一點服務費，就能把物品安全地寄放起來。
+say	[Cat Paw Commerce Group]\nYou can't just carry around every item with you, can you?\nThis is where the warehouse comes in handy.	[貓咪手商隊]\n你總不能把所有物品都帶在身上吧？\n這時候倉庫就派上用場了。
+say	[Cat Paw Commerce Group]\nYou can deposit and take out your item in the warehouse anytime, anywhere if you pay the service fee!\nNow do you get it?	[貓咪手商隊]\n只要付服務費，隨時隨地都能在倉庫存取物品！\n現在懂了嗎？
+say	[Cat Paw Commerce Group]\nOh, do you want me to explain it again?	[貓咪手商隊]\n喔，要我再解釋一次嗎？
+menu	Please.	麻煩你了。
+say	[Cat Paw Commerce Group]\nThen, what do you want me to help you with?	[貓咪手商隊]\n那麼，你需要我幫什麼忙？
+say	[Cat Paw Commerce Group]\nCome on! Welcome!\nWhat do you want me to help you?	[貓咪手商隊]\n來來來！歡迎光臨！\n需要我幫你什麼？
+menu	Location sharing service	位置儲存服務
+menu	Warehouse service	倉庫服務
+say	[Cat Paw Commerce Group]\nSaved, meow!	[貓咪手商隊]\n儲存好了，喵！
+say	[Cat Paw Commerce Group]\nI'm sorry, but...	[貓咪手商隊]\n很抱歉，可是……
+say	You should learn the new basic skill first.\nGo and learn the skill if you want to use the warehouse.	你得先學會新基本技能。\n想用倉庫的話，先去學技能吧。
+say	You should learn some basic skills first if you want to use the warehouse.\nGo and learn the skills until you reach the level to use the warehouse.\nI believe it should be ^4d4dffbasic level 6^000000 for humans.	想用倉庫的話，得先學一些基本技能。\n去把技能學到可以使用倉庫的等級吧。\n人類的話，應該是^4d4dff基本技能等級6^000000。
+say	[Cat Paw Commerce Group]\nIf you don't have cheese, I'll gladly take Zeny.\nThe Warehouse Service costs 50 Zeny.	[貓咪手商隊]\n沒有起士的話，收Zeny我也很樂意。\n倉庫服務要50 Zeny。
+say	[Cat Paw Commerce Group]\nI'll get the warehouse open.\nCome back again!	[貓咪手商隊]\n我幫你打開倉庫。\n歡迎再來！
+say	[Cat Paw Commerce Group]\nCome again then.	[貓咪手商隊]\n那就下次再來吧。
+say	[Recruiter]\nGo for a chance to win a cruise trip and annual salary of one hundred million with a price of three anchovies! Chances are in favor of those who don't doubt!	[面試官]\n只要3條小魚乾，就有機會贏得郵輪之旅和一億年薪！機會是留給不懷疑的人的！
+say	[Gomae]\nVigilantes! Over here! there's someone here tricking people to get on board!	[高麥]\n巡守隊！這邊！有人在這裡騙人上船！
+say	[Recruiter]\nBlah! No luck here!	[面試官]\n可惡！這裡不好騙！
+say	[Boarding Attendant]\nWe wish you a pleasant day on Con-Chliina!	[登船服務員]\n祝您在康-奇麗娜號上度過愉快的一天！
+say	[Boarding Attendant]\nHello, adventurer!	[登船服務員]\n你好，冒險家！
+say	[Boarding Attendant]\nI assist those who finished their training from Farfalle Vigilantes with boarding on Con-Chliina.	[登船服務員]\n我負責協助完成法法蕾巡守隊訓練的人登上康-奇麗娜號。
+say	[Boarding Attendant]\nThose heading to the new world should follow the red yarn and go to the ^0000cddock^000000.	[登船服務員]\n要前往新世界的人，請跟著紅色毛線走到^0000cd碼頭^000000。
+say	[Boarding Attendant]\nPlease check to see if you have the boarding pass with you before boarding!	[登船服務員]\n上船前請確認是否帶著登船證！
+say	[Kittie]\n^4d4dffPress the F12 key and it will bring up the shortcut key slots.^000000	[寵物商人]\n^4d4dff按F12鍵就會叫出快捷鍵格子。^000000
+say	!- Notice -!\n^4d4dffTo prepare an item or skill icon to use, drag it to the shortcut key slot.	!- 提醒 -!\n^4d4dff要準備好想使用的物品或技能圖示，就把它拖到快捷鍵格子裡。
+say	!- Notice -!\n^4d4dffTo use or equip an item or equipment registered in the slot, press the key that corresponds to each slot from F1 to F9.	!- 提醒 -!\n^4d4dff要使用或裝備登錄在格子裡的物品或裝備，請按各格子對應的F1到F9鍵。
+say	!- Notice -!\n^4d4dffIn the shortcut key settings, you can select the corresponding shortcut key as you desire.	!- 提醒 -!\n^4d4dff在快捷鍵設定裡，可以自由選擇對應的快捷鍵。
+say	!- Notice -!\n^4d4dffPrepare an item and/or skill that you often use for faster use.	!- 提醒 -!\n^4d4dff把常用的物品或技能準備好，就能更快使用。
+say	[Meow goon]\nIf you run into a problem, ask them for help. You know, the twins in the vigilante corps. Aglio... Ali... Ol...	[大喵]\n遇到麻煩的話就找他們幫忙。你知道的，巡守隊的那對雙胞胎。雅里歐……雅里……爾……
+say	[Meow goon]\nRight! They're Aglio and Oligo!	[大喵]\n對了！是雅里歐和寡糖歐！
+say	[Goon meow]\nHey, That's not it... No...	[小喵]\n喂，不是那樣……不對……
+say	[Meow goon]\nNo?	[大喵]\n不對？
+say	[Goon meow]\nThey're Aglio and Olio. Not Aglio and Oligo. You made them sound like a sugar.	[小喵]\n是雅里歐和爾利歐，不是雅里歐和寡糖歐。你講得好像是什麼糖一樣。
+say	[Meow goon]\nWhichever.	[大喵]\n都可以啦。
+say	[Goon meow]\nIt's dangerous to put yourself out into the world. Take these tri-colored anchovies.	[小喵]\n出門在外很危險。把這些三色小魚乾帶著吧。
+say	[Meow goon]\nEveryone keep away! I'm dangerous. Krahh! How long can the tri-colored anchovies hold off?!	[大喵]\n大家閃開！我很危險。嘎啊！三色小魚乾能撐多久？！
+say	[Goon meow]\nI'm... finished... You go ahead...	[小喵]\n我……不行了……你先走……
+say	[Meow goon]\nKah... The poltergeist that had been sleeping inside my bag is raging!	[大喵]\n可惡……一直睡在我包包裡的騷靈暴走了！
+say	[Goon meow]\nGood! This should be enough to keep me from getting snubbed in the new world.	[小喵]\n很好！有這個應該就不會在新世界被瞧不起了。
+say	[Fettuccina]\nI've worked here for a while, but I'm still the youngest so I do all the dishes.	[佩突其亞]\n我在這裡工作一陣子了，可是我還是最小的，所以碗盤全是我在洗。
+say	[Fettuccina]\nA glass before sailing out, a glass on land after a long voyage, a glass for everyone who came from out of town to make an oven resolution, a glass for every regular customers, a glass for everyone who drinks because others drink it..	[佩突其亞]\n出航前一杯，長途航行回到陸地一杯，外地來做爐邊結義的每個人一杯，每位常客一杯，看別人喝就跟著喝的每個人也一杯……
+say	[Fettuccina]\nSo basically, It's beyond your imagination how many glasses I have to wash each day. Not only that, I have to listen to vigilance corps and merchants' low-ranking dorams whine, and counsel rookie adventurers.	[佩突其亞]\n總之，我每天要洗多少杯子，你根本想像不到。不只這樣，我還得聽巡守隊和商人那些基層喵族發牢騷，還要開導菜鳥冒險家。
+say	[Fettuccina]\nReally, 24 hours are too short. We should hire one more person!	[佩突其亞]\n真的，一天24小時根本不夠用。應該再請一個人才對！
+say	[Yota Chara]\nFather, mother. Please come back home safely.\n(He's making something, mumbling.)	[約塔．查拉]\n爸爸、媽媽，請平安回家。\n（他一邊喃喃自語，一邊在做東西。）
+menu	Craft Amulet	製作護身符
+menu	About the Family	關於家人
+say	[Yota Chara]\n...My parents keep going out into the dangerous areas. I'm still a child to help them, so what I do is to make these amulets for them.	[約塔．查拉]\n……我爸媽一直往危險的地方跑。我還太小幫不上忙，所以我能做的就是幫他們做這些護身符。
+say	[Yota Chara]\nWhat if some bad news reach us even if I try hard making these amulets for their safety?	[約塔．查拉]\n我這麼努力做護身符保佑他們平安，要是還是傳來壞消息怎麼辦？
+say	[Yota Chara]\nI get startled each time some mail arrives...	[約塔．查拉]\n每次有信寄來，我都會嚇一跳……
+say	[Dandi Chara]\nWhatever happened to our parents? ~Bursting into crying~	[丹迪．查拉]\n爸爸媽媽到底怎麼了？～放聲大哭～
+say	[Jogi Chara]\nWell, then. I'll be your dad!!	[喬吉．查拉]\n那好，我來當你爸爸！！
+say	[Dandi Chara]\n~Keeps crying uncontrollably~ No way!! Mom!! Dad!!	[丹迪．查拉]\n～哭個不停～才不要！！媽媽！！爸爸！！
+say	[Goma Chara]	[戈瑪．查拉]
+say	Both will be totally fine and return to us soon. So quit it! Did you really have to make him cry, huh?!	他們兩個一定都會平安無事，很快就回來的。所以別哭了！你非得把他弄哭不可嗎？！
+say	- Yota became disheartened and started making another amulet, quietly. -	- 約塔垂頭喪氣，又默默地開始做另一個護身符。 -
+say	[Yota Chara]\n...Do you have someone you're close to and whom you wish for their wellness?\nIf you want an amulet, you can exchange it with the Doram tokens. I have a bunch of amulets with me.	[約塔．查拉]\n……你有沒有親近的人，希望他平安健康？\n如果想要護身符，可以用喵族代幣來換。我這裡有一大堆護身符。
+menu	Low-grade Horse Mackerel Amulet	低級竹筴魚護身符
+menu	Low-grade Leaf Amulet	低級葉子護身符
+menu	Low-grade Rabbit Amulet	低級兔子護身符
+menu	Shining Twig Charm	閃亮樹枝護身符
+menu	Fresh Tuna Amulet	新鮮鮪魚護身符
+menu	Plump Earthworm Amulet	肥美蚯蚓護身符
+say	[Yota Chara]	[約塔．查拉]
+say	{*} is for my father who is far out to the sea.	{*}是送給在遙遠海上的爸爸的。
+say	{*} is for my mother who should be wandering about the deep side of the forest.	{*}是送給應該在森林深處徘徊的媽媽的。
+say	{*} is for my brothers' health and wellness.	{*}是祈求我兄弟姊妹健康平安的。
+say	{*} is to wish for my mother to return home safely from anywhere in the world.	{*}是祈求媽媽不管在世界哪個角落都能平安回家。
+say	{*} is to wish for my father to return home quick with his ship full of tunas.	{*}是祈求爸爸的船裝滿鮪魚，早點回家。
+say	{*} is to wish for easy fishing so that my family won't be starved.	{*}是祈求捕魚順利，讓家人不會餓肚子。
+say	Will you exchange it for {*} {*}?	要用{*} {*}來換嗎？
+say	[Yota Chara]\nDid...did I misspeak, or what?\nI'm not an expert but I did my best.	[約塔．查拉]\n我……我說錯什麼了嗎？\n我不是專家，可是我已經盡力了。
+say	[Yota Chara]\nI'm sorry. My sister will get pretty mad if I don't sell it for the proper money. Will you come back with 10 Doram Tokens?	[約塔．查拉]\n對不起。如果不照合理的價錢賣，姊姊會很生氣的。可以帶10個喵族代幣再來嗎？
+say	[Yota Chara]\nThanks you. I hope my amulet will be of good use to you...	[約塔．查拉]\n謝謝你。希望我的護身符能幫上你的忙……
+say	[Jogi Chara]\n~Whirring~\nHere is Jogi, the bomber from Lasagna!\nDrop your weapons and surrender!	[喬吉．查拉]\n～咻咻咻～\n羅札納的轟炸機喬吉駕到！\n放下武器投降吧！
+menu	Act as if you surrender.	假裝投降。
+say	[Jogi Chara]\n~Makes a whiffing sound~\n~Thumping sound~\nHuh? Where do you think you're going?	[喬吉．查拉]\n～咻地一聲～\n～咚～\n咦？你想去哪裡？
+say	[Jogi Chara]\nWahaha! Another victory for me! What a rewarding day!\nWhat should we do next?	[喬吉．查拉]\n哇哈哈！我又贏了！今天真是收穫滿滿！\n接下來要做什麼呢？
+menu	Exchange tokens for a weapon.	用代幣換武器。
+say	[Jogi Chara]\nMy sister told me my parents are warriors! They left for a huge adventure!!	[喬吉．查拉]\n姊姊說我爸媽是戰士！他們出發去進行一場超大的冒險了！！
+say	[Jogi Chara]\nI'll join the Militia and become great like my parents!\nI'm still too young to join the Militia, but, I'm positive that I can be the ace of the band once I join it because I'm committed to training myself.	[喬吉．查拉]\n我要加入民兵團，成為像爸媽一樣厲害的人！\n我現在年紀還太小，不能加入民兵團，可是我每天都在鍛鍊自己，加入以後一定能成為團裡的王牌。
+say	[Jogi Chara]\nMy family members are very lazy. Unless I train them based on my strong belief, they can never become warriors.\nMost notoriously, my elder and younger brother can be a real pain in my neck!	[喬吉．查拉]\n我家的人都很懶。要是不照我堅定的信念訓練他們，他們永遠當不了戰士。\n最讓人頭痛的就是我哥哥和弟弟！
+say	[Jogi Chara]\nDandi! Today's training is to <put 10 earthworms on the head!> Get over here!	[喬吉．查拉]\n丹迪！今天的訓練是<在頭上放10隻蚯蚓！>給我過來！
+say	[Dandi Chara]\n~Bursting into crying~ Goma Chara!!	[丹迪．查拉]\n～放聲大哭～戈瑪姊姊！！
+say	[Jogi Chara]\nWhoa, a new weapon! New power!\nWhat are you going to give me? Do you have a lot of weapons? Can I search into them? Will you exchange it for {*}?	[喬吉．查拉]\n哇，新武器！新力量！\n你要給我什麼？你有很多武器嗎？我可以翻翻看嗎？要用{*}來換嗎？
+menu	Search	翻翻看
+say	[Jogi Chara]\nThat's it?	[喬吉．查拉]\n就這樣？
+menu	Search again.	再翻一次。
+menu	Stop.	不翻了。
+say	[Jogi Chara]\nWhoa! This is ^3131FF{*}^000000!\nExchange it for {*} {*}! Please? Will you do it, please?	[喬吉．查拉]\n哇！這是^3131FF{*}^000000！\n用{*} {*}來換！拜託？你願意換嗎，拜託嘛？
+menu	Quit exchanging	不換了
+say	[Jogi Chara]\n~Giggles~ We should see each other more often!	[喬吉．查拉]\n～咯咯笑～我們以後要常常見面喔！
+say	[Jogi Chara]\nYay!! Thanks a mil!\nCan I look for something else?	[喬吉．查拉]\n耶！！太感謝了！\n我可以再找找別的嗎？
+say	[Jogi Chara]\n~Scoffs~ Alright, then.	[喬吉．查拉]\n～哼～好吧，算了。
+say	[Dandi Chara]\n~Shrieks~ Hi...Hiya...\nYou really startled me...I thought it was Jogi.	[丹迪．查拉]\n～尖叫～嗨……嗨……\n嚇死我了……我還以為是喬吉。
+menu	Exchange tokens for armor.	用代幣換防具。
+say	[Dandi Chara]\nShe gets angry easily but makes new clothes for me, saying I deserve pretty ones.\nI like her...	[丹迪．查拉]\n她很容易生氣，可是會幫我做新衣服，說我就該穿漂亮的。\n我喜歡她……
+say	[Dandi Chara]\nMy brothers can be pretty mean. So I try my best to obey what Dandi tells me to.\nStill, Yota would never show his smiles, while Jogi would bring me hideous stuff like an earthworm, saying I should be tougher. ~Makes a sobbing sound~	[丹迪．查拉]\n我的兄弟姊妹有時候很壞。所以我盡量照丹迪說的去做。\n可是約塔從來都不笑，喬吉又老是拿蚯蚓那種噁心的東西給我，說我應該堅強一點。～嗚咽～
+say	[Dandi Chara]\nWhat's more, Jogi keeps wandering near the forest, saying He's going for the Militia. Mom said it's dangerous...	[丹迪．查拉]\n而且喬吉一直在森林附近晃來晃去，說他要加入民兵團。媽媽說那裡很危險……
+say	[Dandi Chara]\nWhat if a monster takes my brother away? That monster's gotta hurt a lot...	[丹迪．查拉]\n要是魔物把哥哥抓走怎麼辦？那隻魔物一定會很痛的……
+say	[Dandi Chara]\nDo you happen to have any piece of armor to spare for my brother? Would you give it to me? I'll pay for it...	[丹迪．查拉]\n你有沒有多的防具可以給我哥哥？可以給我嗎？我會付錢的……
+say	[Dandi Chara]\nDo you mind if I search you to see the items you have with you?\nIf I find an item suitable for Jogi, I'll pay {*}....	[丹迪．查拉]\n我可以翻翻看你身上帶的物品嗎？\n如果找到適合喬吉的物品，我會付{*}……
+say	[Dandi Chara]\n...I think That's just it. Should I look over it again, or stop right here?	[丹迪．查拉]\n……我想就這些了。要再看一次，還是到此為止？
+say	[Dandi Chara]\nWhoa, this must be ^3131FF{*}^000000!!\nDon't you want to exchange this with {*} {*}?	[丹迪．查拉]\n哇，這一定是^3131FF{*}^000000！！\n你不想用它換{*} {*}嗎？
+say	[Dandi Chara]\nI know. I searched into your inventory too much. Sorry...	[丹迪．查拉]\n我知道，我翻你的物品欄翻太久了。對不起……
+say	[Dandi Chara]\nThank you.\nCan I look for something else?	[丹迪．查拉]\n謝謝你。\n我可以再找找別的嗎？
+say	[Dandi Chara]\nAlright...Thank you for your...help, I guess...	[丹迪．查拉]\n好吧……謝謝你的……幫忙吧，大概……
+say	[Goma Chara]\nI'm Goma Chara, the eldest daughter of the Charas. These brats are who quicken my ageing process...\nIf you happen to have the amulet that my brother Yota made, I can polish it for you.	[戈瑪．查拉]\n我是戈瑪．查拉，查拉家的大女兒。就是這幾個小鬼讓我老得特別快……\n如果你剛好有我弟弟約塔做的護身符，我可以幫你打磨。
+menu	Upgrade Amulet	強化護身符
+say	[Goma Chara]\nMy father was a born seaman so went out into the sea a long time ago, saying he'll catch the world's largest tuna.	[戈瑪．查拉]\n我爸爸是天生的水手，很久以前就出海了，說要去抓世界上最大的鮪魚。
+say	[Goma Chara]\nMy mother can be a collector so she would go into the deepmost side of the forest, looking for the odd fruits. She would come and go even before I know it.	[戈瑪．查拉]\n我媽媽是個收集狂，會跑到森林最深處找奇怪的果實。常常我還沒注意到，她就來了又走了。
+say	[Goma Chara]\nSo taking care of these bratty brothers has become my responsibility! I wonder why I was born the eldest! I've almost had it!	[戈瑪．查拉]\n所以照顧這些調皮的弟弟就變成我的責任了！為什麼我偏偏是老大！我快受不了了！
+say	[Goma Chara]\nYota! Tidy up your place after making amulets! Pick up the scales of horse mackerels there. Oh, my days...	[戈瑪．查拉]\n約塔！做完護身符要把你的地方收拾乾淨！把那邊的竹筴魚鱗片撿起來。真是的……
+say	[Goma Chara]\nJogi, Dandi is about to burst into crying. Please behave yourself, will you?	[戈瑪．查拉]\n喬吉，丹迪快哭出來了。拜託你乖一點好嗎？
+say	[Goma Chara]\n~Signs deeply~ My head is spinning!\nI'm sorry but our chit-chat ends here. Time flies when you're busy taking care of little brothers.	[戈瑪．查拉]\n～深深嘆氣～我頭好暈！\n不好意思，我們就聊到這裡吧。忙著照顧弟弟，時間過得好快。
+say	[Goma Chara]\nYota often makes quality amulets, but he still needs more polishing.\nIf he pays attention to details, his amulets will be even greater. But he just doesn't care.	[戈瑪．查拉]\n約塔常常做出品質不錯的護身符，不過還需要多打磨。\n只要他注意細節，護身符會更棒，可是他就是不在意。
+menu	Polish the Horse Mackerel Amulet.	打磨竹筴魚護身符。
+menu	Polish the Leaf Amulet.	打磨葉子護身符。
+menu	Polish the Rabbit Amulet.	打磨兔子護身符。
+say	[Goma Chara]\nThis amulet is already perfect!	[戈瑪．查拉]\n這個護身符已經很完美了！
+say	[Goma Chara]\nShow me your amulet, will you? I can't seem to find it in your inventory.	[戈瑪．查拉]\n讓我看看你的護身符好嗎？你的物品欄裡好像找不到。
+say	[Goma Chara]\nLet me. Hmm... {*}, it is.\n...I knew this was going to happen again. Worse, this one must require a lot more time to polish!	[戈瑪．查拉]\n我來看看。嗯……是{*}啊。\n……我就知道又會這樣。更糟的是，這個要花更多時間打磨！
+say	[Goma Chara]\nHey, if you give me {*} {*}, I'll fix this for you.\nThis should produce {*}, I guess. How do you like it?	[戈瑪．查拉]\n嘿，如果你給我{*} {*}，我就幫你修好。\n應該可以變成{*}吧。你覺得怎麼樣？
+menu	Upgrade	強化
+say	[Goma Chara]\nAs you please.	[戈瑪．查拉]\n隨你高興。
+say	[Goma Chara]\nInsufficient materials, can not be repaired free.	[戈瑪．查拉]\n材料不足，沒辦法免費修理。
+say	[Goma Chara]\nThe inside of this amulet seems pretty tough.\nBut my dexterity is tougher. Tada! Put my brother's amulet to good use.	[戈瑪．查拉]\n這個護身符的內部好像很硬。\n不過我的手藝更硬。登登！好好利用我弟弟做的護身符吧。
+say	[Shepherd]\nI'm sorry to say this when you're working so hard to help us, but how about searching for some other work? I think It's a shame to let your skills go to waste.	[牧羊人]\n你這麼努力幫我們，我卻這樣說很不好意思，不過要不要找找別的工作？讓你的本事白白浪費，我覺得太可惜了。
+say	[Shepherd]	[牧羊人]
+say	I heard that honey collect is in need of help, so you should go see ^4D4DFF[Florin]^000000. Thank you for helping us.	聽說採蜂蜜那邊需要幫手，你去找^4D4DFF[弗洛林]^000000看看吧。謝謝你幫我們。
+say	I heard that Prok needs some help right now. Why don't you go see ^4D4DFF[Prok]^000000? Thank you for helping us.	聽說普洛現在需要幫忙，何不去找^4D4DFF[普洛]^000000呢？謝謝你幫我們。
+say	Speaking of which, ^4D4DFF[Fisher]^000000 said he needed some help. Would you like to give it a try? Thank you for helping us.	說到這個，^4D4DFF[費舍]^000000說他需要幫手。要不要試試看？謝謝你幫我們。
+say	^4D4DFF[Sleepy meow]^000000, who lives over there at the mouth of the cave where basilisks live, is desperately seeking for a strong individual. Perhaps you should give it a try for the experience. Thank you for helping us.	住在那邊巴西利斯克棲息的洞窟口的^4D4DFF[愛睏喵]^000000正急著找一個強者。當作累積經驗，你也許可以試試看。謝謝你幫我們。
+say	Taking a ship from the ^4D4DFF[dock]^000000 in search of a bigger adventure is also a good idea. Thank you for helping us.	從^4D4DFF[碼頭]^000000搭船去尋找更大的冒險也是個好主意。謝謝你幫我們。
+say	[Shepherd]\nThank you. Now our cows can enjoy delicious meal.	[牧羊人]\n謝謝你。這下我們的牛可以享用美味的大餐了。
+say	[Shepherd]\nBut you seem too skilled to do this kind of work. There are many other jobs that require physical strength, so perhaps you should go seek them.	[牧羊人]\n不過你的本事好像太好了，不適合做這種工作。還有很多需要體力的工作，也許你該去找找看。
+say	[Shepherd]\nNot today. Maybe tomorrow? Let me see... Who said needed some help?	[牧羊人]\n今天不行，也許明天吧？我想想……是誰說需要幫忙來著？
+say	[Shepherd]\nHey cows- eat a lot and relax a lot- I'll sing you a song-	[牧羊人]\n牛兒們～多吃一點～好好休息～我來唱首歌給你們聽～
+say	[Shepherd]\nHello, are you the person who's here to help us? Then you can start now.	[牧羊人]\n你好，你是來幫我們的人嗎？那現在就可以開始了。
+menu	What is going on?	發生什麼事了？
+menu	I'm not working.	我不是來工作的。
+say	[{*}]\nWork? That's out of the blue. No, I won't do it!	[{*}]\n工作？也太突然了吧。不要，我不做！
+say	[{*}]\nIf you need help, then you should at least tell me what I should do.	[{*}]\n如果需要幫忙，至少要告訴我該做什麼吧。
+say	[Shepherd]\nOh, didn't the Chef tell you? I'm sorry, most people come here after hearing the details from him.	[牧羊人]\n喔，廚師沒跟你說嗎？抱歉，大部分的人都是聽他講完細節才來的。
+say	[Shepherd]\nThose Grass Fabres and Leaf Lunatics are eating away the entire grass. But they shouldn't because they're leaving my cute cows here with no food.	[牧羊人]\n那些草地綠棉蟲和群葉瘋兔把草全都吃光了。牠們不該這樣，害我可愛的牛沒東西吃。
+say	[Shepherd]\nOur cows have nothing to eat then.	[牧羊人]\n這樣我們的牛就沒東西吃了。
+say	[Shepherd]\nIf our cows can't eat grass, then we can't milk them. If we have no fresh milk, then we can't make kaluna milk.	[牧羊人]\n牛沒草吃，我們就擠不了奶。沒有新鮮牛奶，就做不出卡魯納牛奶。
+say	[Shepherd]\nAnd... Oh, I don't even want to imagine after that.	[牧羊人]\n然後……喔，接下來的事我連想都不敢想。
+say	[Shepherd]\nSo I need you to catch Grass Fabres and Leaf Lunatics. Five each. Okay, then start!	[牧羊人]\n所以我需要你去抓草地綠棉蟲和群葉瘋兔，各5隻。好，開始吧！
+say	[Shepherd]\nYou're still not done yet. Please catch five Grass Fabres and five Leaf Lunatics.	[牧羊人]\n你還沒完成喔。請抓5隻草地綠棉蟲和5隻群葉瘋兔。
+say	[Shepherd]\nMm...good. This area is settled now. You're really good at this.	[牧羊人]\n嗯……很好，這一帶都搞定了。你真的很厲害。
+say	[Shepherd]\nThank you so much. I hope you can help us again next time. So what'd you say? Please give it a thought.	[牧羊人]\n真的很謝謝你。希望下次你還能來幫我們。你覺得怎麼樣？請考慮一下。
+say	[Shepherd]\nthere's nothing threatening around here right now. Our cows are satisfied with their meals, too.	[牧羊人]\n現在這附近沒有什麼威脅了。我們的牛也吃得很滿足。
+say	[Shepherd]\nGet some good rest and come back tomorrow.	[牧羊人]\n好好休息，明天再來吧。
+say	[Shepherd]\nAdventurer, please help! Packs of Grass Fabres and Leaf Lunatics are coming this way!	[牧羊人]\n冒險家，請幫幫忙！一群群的草地綠棉蟲和群葉瘋兔往這邊來了！
+say	[Shepherd]\nPlease catch five from each pack! I'll do whatever I can with the rest!	[牧羊人]\n請每一群各抓5隻！剩下的我會盡力處理！
+say	[Florin]\nAdventurer, I know you're helping us right now but I think you are better off working not in this field, but in a different one.	[弗洛林]\n冒險家，我知道你現在正在幫我們，不過我覺得你比較適合去別的領域工作，而不是這裡。
+say	[Florin]	[弗洛林]
+say	[Florin]\nThanks to you, we were able to collect so much honey. Thank you!	[弗洛林]\n多虧有你，我們才能收集到這麼多蜂蜜。謝謝你！
+say	[Florin]\nBut I think you are better off working not in this field, but in a different one.	[弗洛林]\n不過我覺得你比較適合去別的領域工作，而不是這裡。
+say	[Florin]\nIf It's all right with you, may I find you work? You've done a lot today, so please get some good rest and see you tomorrow.	[弗洛林]\n如果你不介意，我可以幫你找工作嗎？你今天做了很多事，請好好休息，明天見。
+say	[Florin]\nI really like this job! I can smell sweet flowers and also get some honey!	[弗洛林]\n我真的很喜歡這份工作！可以聞到甜甜的花香，還能拿到蜂蜜！
+say	[Florin]\nYou're not taking my honey!	[弗洛林]\n休想搶我的蜂蜜！
+say	[{*}]\nOuch! Why are you hitting me all of a sudden?	[{*}]\n好痛！你為什麼突然打我？
+say	[Florin]\nOh! I'm sorry. I thought it was the hornets again.	[弗洛林]\n喔！對不起，我以為又是蜂兵。
+menu	You look like you need help.	你看起來需要幫忙。
+menu	Be careful next time.	下次小心點。
+say	[{*}]\nI almost got hurt. Please be careful next time.	[{*}]\n我差點受傷了。下次請小心點。
+say	[{*}]\nYou look like you need help. Want me to help?	[{*}]\n你看起來需要幫忙，要我幫你嗎？
+say	[Florin]\nReally... you'll help me? Even after I had hit you? Well, I'm so grateful if you can because I need some help right now.	[弗洛林]\n真的……你願意幫我？就算我打了你？如果可以的話我真的很感激，因為我現在正需要幫忙。
+say	[Florin]\nI'm collecting honey needed to ferment kaluna from the blooming flowers here, but our biggest rivals, the hornets, are taking everything before we even get a chance.	[弗洛林]\n我在這裡從盛開的花朵採集釀造卡魯納用的蜂蜜，可是我們最大的對手蜂兵，總是在我們動手之前就把所有東西搶走。
+say	[Florin]\nAt this rate, I won't have enough honey and won't be able to make kaluna milk. If people can't drink kaluna milk, then there will be a riot and...	[弗洛林]\n這樣下去蜂蜜會不夠，就做不出卡魯納牛奶了。要是大家喝不到卡魯納牛奶，就會發生暴動，然後……
+say	[Florin]\nAdventurer, I beg you. We must stop Lasagna from going back to its dark ages. Everything is in your hands!	[弗洛林]\n冒險家，求求你。我們一定要阻止羅札納回到黑暗時代。一切都靠你了！
+say	[Florin]\nPlease defeat our rivals, the wild hornets. Around ten would do.	[弗洛林]\n請打倒我們的對手狂野蜂兵，大概10隻就夠了。
+say	[Florin]\nIf you can defeat them, then I'll do whatever I can with the rest. Thank you.	[弗洛林]\n如果你能打倒牠們，剩下的我會盡力處理。謝謝你。
+say	[Florin]\nOh, you're not done yet. Have you forgotten what you were supposed to catch?	[弗洛林]\n喔，你還沒完成喔。你忘了要抓什麼了嗎？
+say	[Florin]\nYou need to catch ten wild hornets. Good luck!	[弗洛林]\n你要抓10隻狂野蜂兵。祝你好運！
+say	[Florin]\nI heard that Prok needs some help right now. Why don't you go see ^4D4DFF[Prok]^000000? Thank you for helping us.	[弗洛林]\n聽說普洛現在需要幫忙，何不去找^4D4DFF[普洛]^000000呢？謝謝你幫我們。
+say	[Florin]\nThe wild hornets are quiet right now. At this number, I can take care of them myself.	[弗洛林]\n狂野蜂兵現在很安靜。這個數量我自己就能應付。
+say	[Florin]\nOnce the sun is up, they'll be back again. Could you come back then and help me?	[弗洛林]\n等太陽出來，牠們又會回來了。到時候你可以再來幫我嗎？
+say	[Nedsoli]\nYou look like you still need help today as well. Want me to help?	[奈德索利]\n你今天看起來還是需要幫忙，要我幫你嗎？
+say	[Florin]\nAh, adventurer, I'm so glad you're here!	[弗洛林]\n啊，冒險家，你來了真是太好了！
+say	[Florin]\nI need you to defeat our rival wild hornet today as well. Around ten hornets. Thank you!	[弗洛林]\n今天也要麻煩你打倒我們的對手狂野蜂兵，大概10隻。謝謝你！
+say	[Prok]\nAfter observing you, I get a feeling that you might better off working not in this field, but in a different one.	[普洛]\n觀察你一陣子之後，我覺得你比較適合去別的領域工作，而不是這裡。
+say	[Prok]	[普洛]
+say	[Prok]\nWow, thank you! That was quick.	[普洛]\n哇，謝謝你！好快喔。
+say	[Prok]\nBut rather than working on this side, I think you should seek out for an adventure.	[普洛]\n不過與其在這邊工作，我覺得你應該去找找冒險的機會。
+say	[Prok]\nIf you wish, I can find something for you. But not today. Perhaps tomorrow. Today you should get some rest.	[普洛]\n如果你願意，我可以幫你找點事做。不過不是今天，也許明天吧。今天你該好好休息。
+say	[Prok]\nSlippery- sticky- It's amazing such creatures exist.	[普洛]\n滑溜溜～黏答答～居然有這種生物，真神奇。
+say	[Prok]\nCan you by any chance help me? If you have time, that is.	[普洛]\n你可以幫我一個忙嗎？如果你有空的話。
+menu	I'll help you.	我來幫你。
+menu	I'm busy right now.	我現在很忙。
+say	[{*}]\nI'm busy right now. I'll help you next time. Sorry!	[{*}]\n我現在很忙，下次再幫你吧。抱歉！
+say	[Prok]\nWow! Thank you! I need to take sticky webfeet but That's a bit hard to do alone.	[普洛]\n哇！謝謝你！我需要拿粘糊的蹼，可是一個人有點難辦。
+say	[Prok]\nThis sticky webfoot is the main ingredient of pudding, but it goes bad quickly after a day. And smells awful, too.	[普洛]\n這種粘糊的蹼是布丁的主要材料，可是放一天就會壞掉，而且很臭。
+say	[Prok]\nSo every day, I must only collect how much I need for the day. But I still haven't collected enough for today.	[普洛]\n所以我每天只能收集當天需要的量，可是今天的量還不夠。
+say	[Prok]\nChef must be waiting... It's such a relief that you're helping me.	[普洛]\n廚師一定在等了……有你幫我真是太好了。
+say	[Prok]\nCould you catch Sweet Roda Frogs and bring me sticky webfeet? Around five of them. Thank you!	[普洛]\n可以抓甜心羅達蛙，幫我帶粘糊的蹼回來嗎？大概5個就好。謝謝你！
+say	[Prok]\nUm, did you really catch Sweet Roda Frog?	[普洛]\n呃，你真的抓到甜心羅達蛙了嗎？
+say	[Prok]\nYou need to catch ten... I also need five sticky webfeet.	[普洛]\n你要抓10隻……我還需要5個粘糊的蹼。
+say	[Prok]\nI asked for five sticky webfeet but I still need a bit more. I don't have enough time to collect them alone.	[普洛]\n我請你拿5個粘糊的蹼，可是還差一點。我沒時間一個人收集。
+say	[{*}]\nCan I ask for a favor again next time? I need to take fresh ones every day.	[{*}]\n下次可以再拜託你嗎？我每天都需要新鮮的。
+say	[Prok]\nYou're here again. But I don't need sticky webfeet yet. What you sent yesterday is enough.	[普洛]\n你又來了。不過我還不需要粘糊的蹼，你昨天送來的已經夠了。
+say	[Prok]\nBut you never know, so can you come back tomorrow?	[普洛]\n不過誰也說不準，你明天可以再來嗎？
+say	[Prok]\nYou're here. Can you help me today as well?	[普洛]\n你來了。今天也可以幫我嗎？
+say	[Prok]\nCould you catch ten Sweet Roda Frogs and bring me sticky webfeet? Around five of them. Thank you!	[普洛]\n可以抓10隻甜心羅達蛙，幫我帶粘糊的蹼回來嗎？大概5個就好。謝謝你！
+say	[Fisher]\nAdventurer, stop what you're doing just for a minute. I think I can handle it alone from here. You seem too strong for this type of work, you know.	[費舍]\n冒險家，先停一下手邊的事。我想接下來我一個人應付得來。你也知道，你對這種工作來說好像太強了。
+say	[Fisher]	[費舍]
+say	[Fisher]\nThank you so much. I bet they'll be scared to show up for a while.	[費舍]\n真的很謝謝你。我敢說牠們有好一陣子不敢出現了。
+say	[Fisher]\nBut I think you should seek for bigger adventures. don't let your skills go to waste in this boondocks and go out to a bigger place.	[費舍]\n不過我覺得你應該去追尋更大的冒險。別讓你的本事浪費在這種鄉下地方，到更大的地方去吧。
+say	[Fisher]\nRight. There was someone who needed help. You had a long day today, so perhaps you should go see him tomorrow.	[費舍]\n對了，有個人需要幫忙。你今天辛苦了一整天，也許明天再去找他吧。
+say	[Fisher]\nToday's wind is good! The fish will dry nicely.	[費舍]\n今天的風真好！魚可以曬得很漂亮。
+say	[Fisher]\nOh, what am I going to do. Hey you, adventurer! Hold on a second!	[費舍]\n喔，這下該怎麼辦。喂，那邊的冒險家！等一下！
+say	[Fisher]\nYeah? Then I guess there's nothing I can do.	[費舍]\n是嗎？那我也沒辦法了。
+say	[Fisher]\nTake a look at those Desert Wolves. What do you think?	[費舍]\n你看看那些沙漠之狼。你覺得怎麼樣？
+say	[Fisher]\nThose monsters steal all the fish I'm drying right now!	[費舍]\n那些魔物把我正在曬的魚全偷走了！
+say	[Fisher]\nWhat Hunter Desert Wolf in the world eats fish? A dried one, too!	[費舍]\n這世上哪有狩獵沙漠之狼會吃魚的？還是曬乾的魚！
+say	[Fisher]\nThen again...It's hard to forget this fish once you get a taste of it since the flavors are concentrated.	[費舍]\n不過話說回來……這種魚味道很濃郁，吃過一次就很難忘記。
+say	[Fisher]\nBut this is Chef's favorite snack. It's the only snack that picky eater likes.	[費舍]\n而且這是廚師最愛的零嘴，是那個挑嘴的傢伙唯一喜歡的零嘴。
+say	[Fisher]\nWithout it, we have to endure a very difficult time.	[費舍]\n沒有它的話，我們的日子會非常難熬。
+say	[Fisher]\nOh, there they are again! Adventurer, please keep them from coming here. Catch ten of them.	[費舍]\n喔，牠們又來了！冒險家，請阻止牠們過來，抓10隻。
+say	[Fisher]\nThose Hunter Desert Wolves are rampaging still.	[費舍]\n那些狩獵沙漠之狼還在橫行霸道。
+say	[Fisher]\nAt least ten should be caught.	[費舍]\n至少要抓10隻才行。
+say	[Fisher]\nAdventurer, I was so desperate back then that I just grabbed anybody who passed by, but I think I hit the jackpot!	[費舍]\n冒險家，我那時候急得隨便抓個路人幫忙，沒想到竟然中了大獎！
+say	[Fisher]\nOh, don't take it the wrong way. Despite what it may seem, I'm really grateful from deep down. Thank you!	[費舍]\n喔，別誤會。雖然看起來不像，我是打從心底感謝你的。謝謝你！
+say	[Fisher]\nI hope you can help me tomorrow as well!	[費舍]\n希望你明天也能來幫我！
+say	[Fisher]\nThe Hunter Desert Wolves are quiet right now. They must've been shocked to see you in action.	[費舍]\n狩獵沙漠之狼現在很安靜。看到你出手，牠們一定嚇壞了。
+say	[Fisher]\nSo I hope you come back tomorrow!	[費舍]\n所以希望你明天再來！
+say	[Fisher]\nAdventurer, good to see you! They're fiercely coming at us. I guess they're real furious about not having any fish yesterday.	[費舍]\n冒險家，見到你真好！牠們來勢洶洶，大概是昨天沒魚吃氣壞了。
+say	[Fisher]\nWhoa! There they are again! Adventure, please keep those Hunter Desert Wolves away from here. Catch ten of them.	[費舍]\n哇！牠們又來了！冒險家，請把那些狩獵沙漠之狼趕離這裡，抓10隻。
+say	[Sleepy meow]\nDon't block the sunlight meow...	[愛睏喵]\n別擋住陽光啦喵……
+say	[Sleepy meow]\nAdventurer. I had a dream. You were heading off to the new world meow.	[愛睏喵]\n冒險家，我做了一個夢。夢到你要前往新世界喵。
+say	[Sleepy meow]\nMy dream is almost prophetic. So stop what you were doing and go to the ^4D4DFF[dock]^000000 to board on a ship heading to the new world. A bigger adventure will be waiting for you there meow.	[愛睏喵]\n我的夢幾乎是預言。所以別再做現在的事了，去^4D4DFF[碼頭]^000000搭前往新世界的船吧。更大的冒險在那裡等著你喵。
+say	[Sleepy meow]\nWherever go you, I wish you well. Thank you meow.	[愛睏喵]\n不管你去哪裡，都祝你一切順利。謝謝你喵。
+say	[Sleepy meow]\nAdventurer. You're kind... You saved my life.	[愛睏喵]\n冒險家，你人真好……你救了我一命。
+say	[Sleepy meow]\nBut what are you doing in such a rustic place? Isn't it better that you go and search for a bigger world? Like the new world, for example.	[愛睏喵]\n可是你在這種鄉下地方做什麼呢？去尋找更大的世界不是比較好嗎？像是新世界之類的。
+say	[Sleepy meow]\nIf I were you, I would've left long ago. You're not here because you don't know how to get there, right? If That's the case, then I'll tell you. I can do that much for my life's savior.	[愛睏喵]\n如果我是你，早就出發了。你該不會是不知道怎麼去才留在這裡吧？如果是這樣，我就告訴你。對救命恩人，這點小事我還做得到。
+say	[Sleepy meow]\nIf you go to Lasagna, there is a ^4D4DFF[dock]^000000 there. Take a ship that goes to the new world from there. Wherever you go, I wish you the best. Thanks for everything meow.	[愛睏喵]\n羅札納有個^4D4DFF[碼頭]^000000，從那裡搭前往新世界的船。不管你去哪裡，都祝你一切順利。謝謝你為我做的一切喵。
+say	[Sleepy meow]\nAdventurer...please save me...	[愛睏喵]\n冒險家……救救我……
+menu	Why? What's wrong?	為什麼？怎麼了？
+menu	What do you mean, save you?	救你？什麼意思？
+say	[{*}]\nI think someone with more experience should take care of this. I'm still a rookie.	[{*}]\n我想這件事應該交給更有經驗的人處理，我還只是個菜鳥。
+say	[Sleepy meow]\nSo cold-hearted...	[愛睏喵]\n好冷淡……
+say	[Sleepy meow]\nI think I'm going to die at this rate...	[愛睏喵]\n再這樣下去，我覺得我會死掉……
+say	[{*}]\nSo what's the matter?	[{*}]\n所以到底怎麼了？
+say	[Sleepy meow]\nMy dad, I mean, Chef, told me to get mushroom spores or something...	[愛睏喵]\n我爸，不對，是廚師，叫我去拿香菇芽孢還是什麼的……
+say	[Sleepy meow]\nBut look. The sunlight.	[愛睏喵]\n可是你看，這陽光。
+say	[Sleepy meow]\nI must bathe in the sunlight and sleep on days like this...	[愛睏喵]\n這種天氣就是要曬太陽睡覺才對……
+say	[Sleepy meow]\nThis sunlight is putting me to sleep meow...	[愛睏喵]\n這陽光曬得我好想睡喵……
+say	[Sleepy meow]\nI was here, desperately fighting against the sunlight and waiting for someone to pass by meow.	[愛睏喵]\n我在這裡拚命跟陽光對抗，等著有人經過喵。
+say	[Sleepy meow]\nI think I'm going to die, trying to fight sleepiness meow.	[愛睏喵]\n我覺得我會在跟睡意奮戰的時候死掉喵。
+say	[Sleepy meow]\nSo please get those mushroom spores for me cuz I'm dying meow.	[愛睏喵]\n所以拜託幫我拿那些香菇芽孢，我快死了喵。
+say	[Sleepy meow]\nAnd while you're at it, beat those Trans Spores, too. I hate them meow.	[愛睏喵]\n順便把那些變形魔菇也打一打，我討厭牠們喵。
+say	[Sleepy meow]\nMy dad, I mean, Chef, gave me a training on entering caves so he can use me for such tasks meow.	[愛睏喵]\n我爸，不對，是廚師，訓練我進洞窟，就是為了叫我做這種事喵。
+say	[Sleepy meow]\nSo just the thought of them makes me all furious meow.	[愛睏喵]\n所以光是想到牠們我就一肚子火喵。
+say	[Sleepy meow]\nWhat is that look in your eyes? Do you think I'm pathetic meow?	[愛睏喵]\n你那是什麼眼神？覺得我很可悲喵？
+say	[Sleepy meow]\nThat's rude but It's okay. You're not the only one meow.	[愛睏喵]\n很沒禮貌，不過沒關係。又不是只有你這樣想喵。
+say	[Sleepy meow]\nIt's okay if you decide not to help meow.	[愛睏喵]\n你決定不幫忙也沒關係喵。
+say	[Sleepy meow]\nEven if I don't die here fighting against sleep, my dad, I mean, Chef, will kill me. Merely over mushroom spores meow.	[愛睏喵]\n就算我沒在這裡因為跟睡意奮戰而死，我爸，不對，是廚師也會殺了我。只為了香菇芽孢喵。
+say	[Sleepy meow]\nThat's okay, too. I came back to life many times already. Long and deep sleep is all I need to revive meow.	[愛睏喵]\n那樣也沒關係。我已經死而復生好多次了。只要好好睡一大覺就能復活喵。
+say	[Sleepy meow]\nSo, please think of it as... saving someone's life...and help meeee...	[愛睏喵]\n所以，就當作……救人一命……幫幫我吧～～……
+say	[Sleepy meow]\nAdventurer...? Are you waking me up cuz you're done? Let me see...	[愛睏喵]\n冒險家……？你叫醒我是因為做完了嗎？我看看……
+say	[Sleepy meow]\nWow, you're really done! That was so quick of you that I am wide awake. You really are a wonder!	[愛睏喵]\n哇，你真的做完了！快到我整個都醒了。你真是太神奇了！
+say	[Sleepy meow]\nWhy don't you work at Pub-Oven instead of me? Then again, I'm sure you'd hate that, too.	[愛睏喵]\n要不要換你去爐邊酒館工作，代替我啊？不過我想你一定也討厭吧。
+say	[Sleepy meow]\nI might need to get some mushroom spores or something tomorrow as well, so drop by again. I'm going to bring these quickly and relax. Thanks! I owe you.	[愛睏喵]\n明天我可能也要去拿香菇芽孢之類的，所以再來一趟吧。我要趕快把這些拿回去然後休息。謝啦！欠你一次。
+say	[Sleepy meow]\nHave you finished it already meow?	[愛睏喵]\n你已經做完了喵？
+say	[Sleepy meow]\nOf course not. This is not it. Did you forget already meow?	[愛睏喵]\n當然還沒。不是這個。你已經忘了喵？
+say	[Sleepy meow]\nCatch ten Trans Spores and bring five mushroom spores meow.	[愛睏喵]\n抓10隻變形魔菇，帶5個香菇芽孢回來喵。
+say	[Sleepy meow]\nCall me when you're done. Don't wake me up for no reason meow.	[愛睏喵]\n做完再叫我。沒事別吵醒我喵。
+say	[Sleepy meow]\nthere's no more for today, so can go...	[愛睏喵]\n今天沒有了，你可以走了……
+say	[Sleepy meow]\ndon't disturb my... sleep...	[愛睏喵]\n別打擾我……睡覺……
+say	[Sleepy meow]\nAn adventurer. The adventurer from yesterday. Great, please save me today as well meow.	[愛睏喵]\n冒險家。昨天那個冒險家。太好了，今天也拜託你救救我喵。
+say	[Sleepy meow]\nThere seems to be another bothersome fish cake order that came in. So please get the ingredients for me. I'm busy today as well, desperately fighting against the sunlight meow.	[愛睏喵]\n好像又有人點了麻煩的魚餅。所以請幫我拿材料。我今天也很忙，正在拚命跟陽光對抗喵。
+say	[Sleepy meow]\nCatch ten Trans Spores and bring them five mushroom spores meow.	[愛睏喵]\n抓10隻變形魔菇，帶5個香菇芽孢回來喵。
+say	[Sleepy meow]\nPlease...help me...	[愛睏喵]\n拜託……幫幫我……
+say	[Chef]\nYou finished the job safe and sound. Thank you.	[廚師]\n你平安完成工作了。謝謝你。
+say	[Chef]\nBut you're still skilled to be stuck here working. How about you look for something else?	[廚師]\n不過以你的本事，困在這裡工作太可惜了。要不要找點別的事做？
+say	[Chef]\nGoing on an adventure to the new world would be nice, too. If it weren't for my job, I would've left long ago.	[廚師]\n去新世界冒險也很不錯。要不是有這份工作，我早就出發了。
+say	[Chef]\nAnyway, thanks for your help. It helped a lot.	[廚師]\n總之，謝謝你的幫忙，幫了大忙。
+say	[Chef]\nI see that you were taking care of the favor I had asked.	[廚師]\n看來你在處理我拜託你的事了。
+say	[Chef]\nI am not shameless enough to tie down a young person with such potential.	[廚師]\n我還沒厚臉皮到把這麼有潛力的年輕人綁在這裡。
+say	[Chef]\nI'm busy! So busy!	[廚師]\n好忙！好忙啊！
+say	[Chef]\nAdventurer, can you do me a small favor? There are things I must do right now but as you can see, I am shorthanded. What'd you say?	[廚師]\n冒險家，可以幫我一個小忙嗎？我現在有些事非做不可，可是你也看到了，我人手不足。你覺得呢？
+say	[Chef]\nThink of it as a continuation of your training and please help me. I'll give you a hefty wage, so what'd you say?	[廚師]\n就當作是訓練的延續，請幫幫我吧。我會付你豐厚的工錢，怎麼樣？
+menu	I'll give it a try.	我試試看。
+say	[{*}]\nI'm busy right now. I'll do it later.	[{*}]\n我現在很忙，晚點再做。
+say	[Chef]\nOh, thanks a bunch. What a relief, really!	[廚師]\n喔，太感謝了。真是鬆了一口氣！
+say	[Chef]\nThen Let's cut to the chase.	[廚師]\n那我們就直接進入正題吧。
+say	[Chef]	[廚師]
+say	All people from Lasagna love kaluna milk, but do you know what It's made of? Kaluna made from well-fermented kalunyak and fresh milk.	羅札納的人都愛喝卡魯納牛奶，可是你知道它是用什麼做的嗎？就是用充分發酵的卡魯納克做成的卡魯納，加上新鮮牛奶。
+say	[Chef]\nAs the recipe is simple, it takes good ingredients to come up with the best taste. So we get milk from our own cow that we raised.	[廚師]\n因為做法很簡單，要有好材料才能做出最棒的味道。所以我們用的是自己養的牛擠的奶。
+say	[Chef]\nI'm sure you've been to Raviol Plains. You must come from there.	[廚師]\n你一定去過羅比奧平原吧，你應該就是從那裡來的。
+say	[Chef]\nWhere you must go is not the guard post. If you go south straight down, you'll see crossroads. Then go straight down underneath.	[廚師]\n你要去的不是崗哨。往南直走會看到十字路口，然後繼續往下直走。
+say	[Chef]\nThat's where our cows are grazing. Grass there is fresh and clean, so the milk tastes superb.	[廚師]\n我們的牛就在那裡吃草。那裡的草新鮮又乾淨，所以牛奶的味道一流。
+say	[Chef]\nBut the Grass Fabres and Leaf Lunatics are devouring the grasses.	[廚師]\n可是草地綠棉蟲和群葉瘋兔把草都吃光了。
+say	[Chef]\nSo please go and get rid of them. Five from each group should be enough.	[廚師]\n所以請去把牠們解決掉，每一種各5隻應該就夠了。
+say	[Chef]\nYou may come to me after catching all of them, or you can talk to the ^4D4DFF[shepherd]^000000 there.	[廚師]\n全部抓完之後可以來找我，也可以跟那邊的^4D4DFF[牧羊人]^000000說。
+say	[Chef]\nPay is same anywhere. You ready?	[廚師]\n在哪裡領工錢都一樣。準備好了嗎？
+say	Do you know what the important things are when making kaluna milk? They're well-fermented kaluna and fresh milk.	你知道做卡魯納牛奶最重要的是什麼嗎？就是充分發酵的卡魯納和新鮮牛奶。
+say	[Chef]\nKaluna is made by a kaluna master near the south bridge. I can't tell you what exactly goes in there because It's a trade secret, but I can tell you one thing.	[廚師]\n卡魯納是南橋附近的卡魯納師傅做的。裡面到底加了什麼是商業機密，不能告訴你，不過有一樣可以說。
+say	[Chef]\nIt's honey. Lasagna fields are covered with sweet flowers, so we can collect a lot of quality honey.	[廚師]\n就是蜂蜜。羅札納的原野開滿了香甜的花，所以可以採到很多優質蜂蜜。
+say	[Chef]\nBut do you know what the greatest enemy is when collecting that honey? It's the wild hornet.	[廚師]\n可是你知道採蜂蜜時最大的敵人是什麼嗎？就是狂野蜂兵。
+say	[Chef]\nThey're honey-crazy creatures who are masters when it comes to collecting honey... We can't get rid of them entirely since the flowers need to be pollenated, but there's a need to control their number.	[廚師]\n牠們是愛蜂蜜成痴的生物，採蜜可是一把好手……花需要授粉，所以不能把牠們全部消滅，但還是得控制數量。
+say	[Chef]\nSo when the time comes, we hire adventurers to hunt the wild hornets.	[廚師]\n所以時候到了，我們就會僱冒險家去獵捕狂野蜂兵。
+say	[Chef]\nYou should give it a try. Ten hornets Aren't too much of a burden.	[廚師]\n你也試試看吧。10隻蜂兵不算太大的負擔。
+say	[Chef]\nYou may come to me when you're done, or you may report to ^4D4DFF[Florin]^000000 who is collecting honey there.	[廚師]\n完成後可以來找我，也可以向在那裡採蜂蜜的^4D4DFF[弗洛林]^000000回報。
+say	I beg you. Please catch Roda Frogs and bring me five sticky webfeet! Without them, I can't make any pudding!	求求你，請抓羅達蛙，帶5個粘糊的蹼給我！沒有那個就做不出布丁！
+say	[Chef]\nI beg you, please.	[廚師]\n拜託你了。
+say	[Chef]\nPlease catch ten Roda Frogs. I always hated their slippery skin.	[廚師]\n請抓10隻羅達蛙。我一直很討厭牠們滑溜溜的皮。
+say	[Chef]\nYou may bring sticky webfeet to me if you get them, or you may take them to ^4D4DFF[Prok]^000000. He agreed to bring them here anyway.	[廚師]\n拿到粘糊的蹼可以帶來給我，也可以交給^4D4DFF[普洛]^000000。反正他答應會把東西送過來。
+say	My strings still Aren't here. It must be those Desert Wolves again.	我的魚串還沒送來。一定又是那些沙漠之狼。
+say	[Chef]\nHey adventurer, so what'd you say? won't you take care of those wolves and save our strings?	[廚師]\n嘿，冒險家，怎麼樣？要不要去收拾那些狼，救救我們的魚串？
+say	[{*}]\nWhat are the strings?	[{*}]\n魚串是什麼？
+say	[Chef]\nDried fish. They are tied one after the other on a string, so we call them strings for short. But those Desert Wolves are a headache because they constantly finish them off.	[廚師]\n就是魚乾。一條一條綁在繩子上，所以簡稱魚串。可是那些沙漠之狼一直把它們吃光，真讓人頭痛。
+say	[Chef]\nPlease take care of those Desert Wolves and save our strings. They're my favorite snack. Catch ten wolves and they won't come near anymore.	[廚師]\n請收拾那些沙漠之狼，救救我們的魚串。那是我最愛的零嘴。抓10隻狼，牠們就不會再靠近了。
+say	[Chef]\nYou may come to me when you're done, or you may report to ^4D4DFF[Fisher]^000000 who is drying fish there.	[廚師]\n完成後可以來找我，也可以向在那裡曬魚的^4D4DFF[費舍]^000000回報。
+say	Do you know what Pub-Oven's signature menu is?	你知道爐邊酒館的招牌菜是什麼嗎？
+say	[{*}]\nKaluna milk?	[{*}]\n卡魯納牛奶？
+say	[Chef]\nNo, no. That's the most popular menu. What I mean is... right! Chef's specialty menu is what I meant.	[廚師]\n不不不，那是最受歡迎的菜。我說的是……對了！我說的是主廚的拿手菜。
+say	[Chef]\nIt's the fish cake, there Aren't too many who ask for it. So we don't even have the ingredients in store.	[廚師]\n就是魚餅，點的人不多，所以我們連材料都沒有庫存。
+say	[Chef]\nSo we get the ingredients immediately when there's an order.	[廚師]\n所以有人點的時候才馬上去拿材料。
+say	[Chef]\nPub-Oven has its own special network where it receives ingredients within ten minutes. So customers don't need to wait infinitely.	[廚師]\n爐邊酒館有自己的特殊管道，10分鐘內就能拿到材料，所以客人不用一直等下去。
+say	[Chef]\nBut as you know, there's no such thing as ����never���� in life. Yet, we always make the effort to achieve ����never.����	[廚師]\n不過你也知道，人生沒有「絕對」這回事。即使如此，我們還是一直努力做到「絕對」。
+say	[Chef]\nAnd right now, that effort is being challenged.	[廚師]\n而現在，這份努力正面臨考驗。
+say	[{*}]\nWhat is going on?	[{*}]\n發生什麼事了？
+say	[Chef]\nYou must've heard about the cave in Raviol Forest. There are unspeakable things as well as creatures that are delicious food ingredients.	[廚師]\n你一定聽說過羅比奧森林的洞窟吧。那裡有說不出口的東西，也有可以當美味食材的生物。
+say	[Chef]\nYou know the Trans Spores? Their ����mushroom spores���� are an essential ingredient for our fish cake.	[廚師]\n你知道變形魔菇嗎？牠們的「香菇芽孢」是我們魚餅不可缺少的材料。
+say	[Chef]\nBut for some reason, they live with the basilisks, but so this is a serious problem for us.	[廚師]\n可是不知為何，牠們跟巴西利斯克住在一起，這對我們來說是個大問題。
+say	[Chef]\nWe sent someone in a hurry to find some mushroom spores, but nothing. No news at all.	[廚師]\n我們急忙派人去找香菇芽孢，結果什麼都沒有，一點消息都沒有。
+say	[Chef]\nIt's been 15 minutes since we sent a message but still no news. This must mean that he's probably sleeping nearby again.	[廚師]\n傳話過去已經15分鐘了，還是沒有消息。這表示他八成又在附近睡著了。
+say	[Chef]\nI didn't want to ask that sleepyhead for help, but he was the only person who was available.	[廚師]\n我本來不想拜託那個瞌睡蟲，可是當時只有他有空。
+say	[{*}]\nSo you want me to get some mushroom spores, right?	[{*}]\n所以你要我去拿香菇芽孢，對吧？
+say	[Chef]\nMy friend, you're quick and sensible. Yes, please get some mushroom spores.	[廚師]\n朋友，你反應很快又很懂事。沒錯，請去拿香菇芽孢。
+say	[Chef]\nOn your way, perhaps you can beat down Trans Spore for training purposes. Catch about ten Trans Spores as well.	[廚師]\n途中順便打打變形魔菇當作訓練吧。也抓大約10隻變形魔菇。
+say	[{*}]\nAnd why is that?	[{*}]\n為什麼？
+say	[Chef]\nYou must get used to the job so that I can make you work again!	[廚師]\n你得習慣這份工作，我才能再叫你來做啊！
+say	[Chef]\nHow can you force me to say such a thing?! You're so dense! Go, get going!	[廚師]\n你怎麼可以逼我說出這種話？！真是遲鈍！快去，出發！
+say	[Chef]\nYou may bring them to me when you're done, or you may give them to ^4D4DFF[Sleepy meow]^000000. Also, don't forget to kick his behinds!	[廚師]\n完成後可以拿來給我，也可以交給^4D4DFF[愛睏喵]^000000。還有，別忘了踹他屁股一腳！
+say	[Chef]\nOur cow...should eat lots of tasty stuff... Please take care of five Leaf Lunatics and five Grass Fabres.	[廚師]\n我們的牛……應該吃很多好吃的東西……請解決5隻群葉瘋兔和5隻草地綠棉蟲。
+say	[Chef]\nYou must hurry. We're almost done with the honey we have. Ten wild hornets!	[廚師]\n你得快一點。我們的蜂蜜快用完了。10隻狂野蜂兵！
+say	[Chef]\nPlease help me make some pudding today. Catch ten Sweet Roda Frogs and bring me five sticky webfeet!	[廚師]\n今天請幫我做布丁。抓10隻甜心羅達蛙，帶5個粘糊的蹼給我！
+say	[Chef]\nPlease guard my strings. Catch ten Hunter Desert Wolves. That should be enough to keep them away from my strings.	[廚師]\n請守護我的魚串。抓10隻狩獵沙漠之狼，這樣應該就能讓牠們遠離我的魚串。
+say	[Chef]\nCan we make some fish cake today? I beg you. Please don't make me send my customers home empty handed. They came after a long time for fish cakes.	[廚師]\n今天能做魚餅嗎？求求你。別讓我叫客人空手回家，他們可是隔了好久才來吃魚餅的。
+say	[Chef]\nPlease catch ten Trans Spores and bring me five mushroom spores. Hurry!	[廚師]\n請抓10隻變形魔菇，帶5個香菇芽孢給我。快一點！
+say	[Chef]\nNow our cows can have lots of tasty grasses. Thank you.	[廚師]\n這下我們的牛有很多好吃的草了。謝謝你。
+say	[Chef]\nOur cows liked you very much. That's surprising because they're usually very shy.	[廚師]\n我們的牛很喜歡你。真令人意外，牠們平常很怕生的。
+say	[Chef]\nSo can you do me another favor tomorrow? Oh, no need to answer right away. Get some good rest tonight and come back tomorrow.	[廚師]\n所以明天可以再幫我一個忙嗎？喔，不用馬上回答。今晚好好休息，明天再來吧。
+say	[Chef]\nYou took care of those wild hornets safely. Just amazing.	[廚師]\n你平安解決了那些狂野蜂兵，真了不起。
+say	[Chef]\nSo amazing that I want to ask for another favor tomorrow. Florin's been having a lot of difficulties lately.	[廚師]\n了不起到我明天還想再拜託你。弗洛林最近遇到很多困難。
+say	[Chef]\nThen see you again tomorrow!	[廚師]\n那就明天見了！
+say	[Chef]\nFive sticky webfeet. Perfect.	[廚師]\n5個粘糊的蹼，太完美了。
+say	[Chef]\nOh, thank you! You saved me! I wish you can get a taste of the pudding made with this, but I'm so busy at the moment.	[廚師]\n喔，謝謝你！你救了我！真希望讓你嚐嚐用這個做的布丁，可是我現在實在太忙了。
+say	[Chef]\nBy the way, we're going to see each other again tomorrow, right?	[廚師]\n對了，我們明天還會再見面吧？
+say	[Chef]\nAdventurer, I heard about your feats. Thanks to you, my strings are safe.	[廚師]\n冒險家，我聽說你的事蹟了。多虧有你，我的魚串平安無事。
+say	[Chef]\nI must repay you for saving my strings. Thank you so much.	[廚師]\n你救了我的魚串，我一定要報答你。真的很謝謝你。
+say	[Chef]\nAnd can you help me again tomorrow? I want to entrust my strings with someone reliable.	[廚師]\n明天也可以再幫我嗎？我想把魚串交給可靠的人。
+say	[Chef]\nFive mushroom spores. Perfect. It was wise to ask an adventurer for help.	[廚師]\n5個香菇芽孢，太完美了。拜託冒險家幫忙果然是明智之舉。
+say	[Chef]\nWe almost lost all our customers who wanted fish cake. Thanks a lot!	[廚師]\n我們差點就失去所有想吃魚餅的客人了。太感謝了！
+say	[Chef]\nWhat, you're here already to help?	[廚師]\n什麼，你已經來幫忙了？
+say	[Chef]\nIt's too early right now. Pushing won't solve anything.	[廚師]\n現在還太早了。急也沒有用。
+say	[Chef]\nHave a nice rest and come back again tomorrow.	[廚師]\n好好休息，明天再來吧。
+say	[Chef]\nYou here? Right when I needed some help.	[廚師]\n你來了？正好我需要幫手。
+say	[Chef]\nWill you help today as well?	[廚師]\n今天也要幫忙嗎？
+menu	I'll try.	我試試看。
+say	[Chef]\nPlease guard the grasses from Grass Fabre and Leaf Lunatic. They are food for our cows.	[廚師]\n請保護草地，別讓草地綠棉蟲和群葉瘋兔吃掉。那是我們牛的食物。
+say	[Chef]\nGrass Fabre and Leaf Lunatic, five each. That should scare the rest nearby and keep them at bay.	[廚師]\n草地綠棉蟲和群葉瘋兔各5隻。這樣應該能嚇跑附近其他的，讓牠們不敢靠近。
+say	[Chef]\nOnce you cross the south bridge, you'll see crossroads. Take the road right underneath and go straight to the Raviol Plains where the shepherd is.	[廚師]\n過了南橋會看到十字路口。走正下方那條路，一直走到牧羊人所在的羅比奧平原。
+say	[Chef]\nYou may come to me after catching all of them, or you can talk to the <NAVI>^4D4DFF[shepherd]^000000<INFO>lasa_fild01,353,370,000,1,</INFO></NAVI>.	[廚師]\n全部抓完之後可以來找我，也可以跟<NAVI>^4D4DFF[牧羊人]^000000<INFO>lasa_fild01,353,370,000,1,</INFO></NAVI>說。
+say	[Chef]\nA new day has just begun, and so will the wild hornets with their activities.	[廚師]\n新的一天才剛開始，狂野蜂兵也要開始活動了。
+say	[Chef]\nOur honey is in danger!	[廚師]\n我們的蜂蜜有危險！
+say	[Chef]\nPlease go to Raviol Forest and catch ten wild hornets.	[廚師]\n請去羅比奧森林抓10隻狂野蜂兵。
+say	[Chef]\nYou may come to me when you're done, or you may report to <NAVI>^4D4DFF[Florin]^000000<INFO>lasa_fild02,102,372,000,1,</INFO></NAVI> who is collecting honey there.	[廚師]\n完成後可以來找我，也可以向在那裡採蜂蜜的<NAVI>^4D4DFF[弗洛林]^000000<INFO>lasa_fild02,102,372,000,1,</INFO></NAVI>回報。
+say	[Chef]\nYou should go to Ravioli Forest. Please bring five sticky webfeet.	[廚師]\n你該去羅比奧森林。請帶5個粘糊的蹼回來。
+say	[Chef]\nWhile you're there, catch ten Sweet Roda Frogs. Their population has increased too much recently.	[廚師]\n到了那裡順便抓10隻甜心羅達蛙。最近牠們的數量增加太多了。
+say	[Chef]\nYou may bring sticky webfeet to me if you get them, or you may take them to <NAVI>^4D4DFF[Prok]^000000<INFO>lasa_fild02,177,241,000,1,</INFO></NAVI>. He agreed to bring them here anyway.	[廚師]\n拿到粘糊的蹼可以帶來給我，也可以交給<NAVI>^4D4DFF[普洛]^000000<INFO>lasa_fild02,177,241,000,1,</INFO></NAVI>。反正他答應會把東西送過來。
+say	[Chef]\nListen carefully, because this is the most important request.	[廚師]\n仔細聽好，這是最重要的委託。
+say	[Chef]\nPlease keep the Hunter Desert Wolves away from my strings. Catch ten wolves and they won't go after my strings anymore.	[廚師]\n請讓狩獵沙漠之狼遠離我的魚串。抓10隻狼，牠們就不會再來搶我的魚串了。
+say	[Chef]\nYou may come to me when you're done, or you may report to <NAVI>^4D4DFF[Fisher]^000000<INFO>lasa_fild02,326,170,000,1,</INFO></NAVI> who is drying fish in Raviol Forest.	[廚師]\n完成後可以來找我，也可以向在羅比奧森林曬魚的<NAVI>^4D4DFF[費舍]^000000<INFO>lasa_fild02,326,170,000,1,</INFO></NAVI>回報。
+say	[Chef]\nGood. An order for fish cake just came in.	[廚師]\n很好，剛進來一張魚餅的訂單。
+say	[Chef]\nWe didn't get orders for this menu that often, so It's strange that there's so many requests. Did the word spread finally that It's good?	[廚師]\n這道菜平常很少有人點，最近卻有這麼多訂單，真奇怪。終於有人傳開說它好吃了嗎？
+say	[Chef]\nAnyhow, we're in a hurry down to the minute and seconds but that sleepyhead is probably sleeping again. So I hope that you, adventurer, can help us again.	[廚師]\n總之，我們現在分秒必爭，可是那個瞌睡蟲八成又在睡了。所以冒險家，希望你能再幫我們一次。
+say	[Chef]\nPlease bring five mushroom spores and catch ten Trans Spores.	[廚師]\n請帶5個香菇芽孢回來，再抓10隻變形魔菇。
+say	[Chef]\nYou may come to me when you're done, or you may report to <NAVI>^4D4DFF[Sleepy meow]^000000<INFO>lasa_fild02,331,251,000,1,</INFO></NAVI> who is dozing off in the forest.	[廚師]\n完成後可以來找我，也可以向在森林裡打瞌睡的<NAVI>^4D4DFF[愛睏喵]^000000<INFO>lasa_fild02,331,251,000,1,</INFO></NAVI>回報。
+say	[Shaman meow]\nToday won't be boring? I wonder who'll visit me today. Who is it?	[巫師瞄]\n今天應該不會無聊吧？不知道今天誰會來找我。是誰呀？
+say	[{*}]\nIs anybody here?	[{*}]\n有人在嗎？
+say	[Shaman meow]\nAh! You're here. Come in. This is a magical place of miraculous elderly lady. It's a shrine.	[巫師瞄]\n啊！你來了，進來吧。這裡是神奇老奶奶的神奇之地，是一座神壇。
+say	[{*}]\nElderly lady? She doesn't look like one. Like a very... young doram.	[{*}]\n老奶奶？看起來不像啊，倒像是個非常……年輕的喵族。
+say	[Shaman meow]\nNot me!	[巫師瞄]\n不是我啦！
+say	[{*}]\nWho else?	[{*}]\n那是誰？
+say	[Shaman meow]\nGrandma will be sad to hear that. This world is full of things that exist but cannot be seen. For instance, Let's talk about your case.	[巫師瞄]\n奶奶聽到會傷心的。這世上充滿了存在卻看不見的東西。舉例來說，就拿你來說吧。
+say	[Shaman meow]\nBefore the discovery of the new world, we dorams thought that Lasagna was the end of the world. The new world was invisible and so were the countless people who lived there.	[巫師瞄]\n在發現新世界之前，我們喵族以為羅札納就是世界的盡頭。新世界是看不見的，住在那裡的無數人們也一樣。
+say	[Shaman meow]\nBut didn't the new world and human really exist?	[巫師瞄]\n可是新世界和人類不是真的存在嗎？
+say	[{*}]\nI get what you're saying.	[{*}]\n我懂你的意思了。
+say	[Shaman meow]\nSo what brings you here?	[巫師瞄]\n那你來這裡有什麼事？
+say	[{*}]\nThere is a sufferer and I'm here for that person.	[{*}]\n有個人很痛苦，我是為了他來的。
+say	[Shaman meow]\nWhat pain is that? If grandma and I can take care of it, we will. One shouldn't turn away from a sufferer.	[巫師瞄]\n是什麼樣的痛苦？如果奶奶和我能處理，我們會幫忙的。不能對受苦的人視而不見。
+say	[{*}]\nWell, he's in denial but I think he's been possessed by an evil spirit. He opened a sealed jar on an uninhabited island.	[{*}]\n嗯，他自己不承認，不過我想他是被惡靈附身了。他在無人島上打開了一個封印的罈子。
+say	[Shaman meow]\nOh my. Who would've thought that there would be another idiot like the ^0000cdboatswain of Con-Chliina^000000.	[巫師瞄]\n天哪，誰想得到還有跟^0000cd康-奇麗娜號水手長^000000一樣的笨蛋。
+say	[{*}]\nUh, that boatswain is the person who had asked for my help.	[{*}]\n呃，拜託我幫忙的就是那個水手長。
+say	[Shaman meow]\nIndeed, who else would do such an idiotic thing? I can't help him, so please leave.	[巫師瞄]\n果然，還有誰會做這種蠢事？我幫不了他，請回吧。
+say	[{*}]\nIs there really no way to help him?	[{*}]\n真的沒有辦法幫他嗎？
+say	[Shaman meow]\nThose evil spirits usually try to take over the host by absorbing his energy and leave when he dies. For some reason, they can't take over the host's body.	[巫師瞄]\n那些惡靈通常會吸取宿主的能量，想要佔據宿主，等宿主死了才離開。不知為什麼，牠們沒辦法佔據宿主的身體。
+say	[Shaman meow]\nSo they move on to another person nearby. That's why when the host dies, it is specially sealed in a jar by a shaman and discarded in a place where no one can find it.	[巫師瞄]\n所以牠們會轉移到附近的另一個人身上。因此宿主死後，巫師會把惡靈特別封印在罈子裡，丟到沒人找得到的地方。
+say	[Shaman meow]\nBut if someone opens the jar, those evil spirits cling onto that idiot and repeat the same process. there's no way to detach them until the host dies. In other words, there's no solution that would make the boatswain happy.	[巫師瞄]\n可是如果有人打開罈子，那些惡靈就會纏上那個笨蛋，重複同樣的過程。在宿主死掉之前都甩不掉。換句話說，沒有能讓水手長滿意的解決辦法。
+say	[Shaman meow]\nWhen I told him that ��a noble person from a new place solves the problem,�� I meant that the problem will move onto ^0000cda new person^000000. Seems like he misunderstood me and sent you.	[巫師瞄]\n我跟他說「來自新地方的貴人會解決問題」，意思是問題會轉移到^0000cd新的人^000000身上。看來他誤會了，才派你來。
+say	[{*}]\nT-then, you've also...	[{*}]\n那、那麼，你也……
+say	[Shaman meow]\nI opened the jar. It was an unfortunate accident.	[巫師瞄]\n是我打開罈子的。那是一場不幸的意外。
+say	[Shaman meow]\nI-I don't mean that I dislike grandma. Yes, yes. I'll be careful.	[巫師瞄]\n我、我不是說我討厭奶奶。是是是，我會小心的。
+say	[Shaman meow]\nAnyway, the boatswain has no choice. Live rest of his life, tormented, or become a shaman cat and live somewhat comfortably. Life of a shaman cat Isn't so bad.	[巫師瞄]\n總之，水手長沒有選擇。要嘛下半輩子受盡折磨，要嘛成為巫師貓，過得還算舒服。巫師貓的生活其實沒那麼糟。
+say	[Shaman meow]\nThose with much knowledge have a bit more options.	[巫師瞄]\n知道得越多，選擇就越多一點。
+say	[Shaman meow]\nIf he chooses not to become a shaman meow, then he must live every day ^0000cddependent on a new talisman^000000. But if he chooses to become a shaman meow, then tell him to come see me.	[巫師瞄]\n如果他選擇不當巫師瞄，那就得每天^0000cd依靠新的護符^000000過日子。如果他選擇當巫師瞄，就叫他來找我。
+say	[Shaman meow]\nBut becoming a shaman meow will be better in many ways. Evil spirits will wear him down more and more to take over his body.	[巫師瞄]\n不過當巫師瞄在很多方面都比較好。惡靈為了佔據他的身體，會讓他越來越虛弱。
+say	[Shaman meow]\nI heard that the boatswain had visited previous shaman meow with Captain Gamberry in the past. But he stormed out in the middle of explanation and never came back.	[巫師瞄]\n聽說水手長以前曾經跟甘貝瑞船長一起去找過上一任巫師瞄。可是他話聽到一半就氣沖沖地走了，再也沒回來。
+say	[Shaman meow]\nHe should be counting his days by now after suffering so much.	[巫師瞄]\n受了那麼多苦，他現在應該只剩沒幾天好活了吧。
+say	[{*}]\nNot really. He seemed really energetic.	[{*}]\n倒也不是，他看起來精神很好。
+say	[Shaman meow]\nI guess not everyone has what it takes to become the boatswain of Con-Chliina. How did he survive all this time?	[巫師瞄]\n看來康-奇麗娜號的水手長果然不是誰都能當的。他到底是怎麼撐到現在的？
+say	[{*}]\nWell... He seems to be living off on one superstition to another. Like dolls and salts.	[{*}]\n嗯……他好像靠著一個又一個的迷信過活，像是人偶和鹽巴之類的。
+say	[Shaman meow]\nOh my, he really is an idiot. Had he come to me earlier, I would have told him about a less painful path.	[巫師瞄]\n天哪，他真是個笨蛋。要是早點來找我，我就能告訴他一條比較不痛苦的路。
+say	[{*}]\nAt any rate, if he must depend on a new talisman every day, what's today's talisman? I'm sure the boatswain needs some time to think things over, so until then, he'll need talisman.	[{*}]\n不管怎樣，如果他每天都得依靠新的護符，那今天的護符是什麼？水手長應該需要一點時間考慮，在那之前他會需要護符。
+say	[Shaman meow]\nToday's talisman... Let me see.	[巫師瞄]\n今天的護符……我看看。
+say	[Shaman meow]\nOh, that? Really? Ooh, That's awful... Seriously, how would that...ugh.	[巫師瞄]\n喔，那個？真的嗎？嗚，太噁心了……說真的，那要怎麼……唉。
+say	[Shaman meow]\nToday's talisman is ^0000cd20 basils and 5 basil locks^000000. Tie them firmly and carry them around. Then he'll be safe today.	[巫師瞄]\n今天的護符是^0000cd20個巴西爾和5個巴西爾髮束^000000。把它們綁緊帶在身上，他今天就會平安。
+say	[{*}]\nBasil and basil lock?	[{*}]\n巴西爾和巴西爾髮束？
+say	[Shaman meow]\nThey both are obtained from those dirty ^0000cdbasilisks^000000. Basilisks received energy from Lord Imuk that lived over 2,000 years, so evil spirits can't stand even being near a piece of them.	[巫師瞄]\n兩樣都是從那些骯髒的^0000cd巴西利斯克^000000身上取得的。巴西利斯克得到活了2,000多年的螭龍的力量，所以惡靈連靠近牠們的碎片都受不了。
+say	[Shaman meow]\nBut they really are way too filthy. I bet the boatswain will ask you for a favor since he won't want to catch one with his own hands.	[巫師瞄]\n可是牠們實在太髒了。我敢說水手長不想親手去抓，一定會拜託你。
+say	[{*}]\nSure. I'll tell him.	[{*}]\n好，我會轉告他。
+say	[Shaman meow]\nThen see you again soon.	[巫師瞄]\n那就改天見了。
+say	[Shaman meow]\nMake sure you deliver my message to the boatswain. And today's talisman is 20 basils and 5 basil locks.	[巫師瞄]\n一定要把我的話轉告水手長。還有，今天的護符是20個巴西爾和5個巴西爾髮束。
+say	[Shaman meow]	[巫師瞄]
+say	Today's talisman is ^0000cd5 basil locks and 1 holy water^000000. In the new world, the holy water drives the evil spirits away. It must've worked when the boatswain came in contact with the people of the new world.	今天的護符是^0000cd5個巴西爾髮束和1個聖水^000000。在新世界，聖水能驅趕惡靈。水手長接觸新世界的人時，一定就是它發揮了作用。
+say	Today's talisman is ^0000cd20 basil locks^000000. You'll get your hands very dirty today. I'm sorry. But grandma has spoken so That's the bottom line.	今天的護符是^0000cd20個巴西爾髮束^000000。今天你的手會弄得很髒，對不起。不過這是奶奶說的，就是這樣。
+say	[Shaman meow]\nThat thing clinging onto the boatswain is also a doram. It especially hates basil locks. That is the reason why basil locks are used.	[巫師瞄]\n纏著水手長的那東西也是喵族，牠特別討厭巴西爾髮束，所以才會用巴西爾髮束。
+say	Today's talisman is ^0000cd20 basils and 5 basil locks^000000. Same as the first. The most basic is the most useful.	今天的護符是^0000cd20個巴西爾和5個巴西爾髮束^000000。跟第一次一樣。最基本的最有用。
+say	[Shaman meow]\nI pray for your peace and safety. Tell the boatswain to come back anytime he changes his mind.	[巫師瞄]\n我為你祈求平安。告訴水手長，改變主意的話隨時可以回來。
+say	[Shaman meow]\nThe boatswain must've sent you. I'll tell you about the talisman that'll help you get through today safely.	[巫師瞄]\n一定是水手長派你來的。我來告訴你今天能保你平安度過的護符。
+say	[Shaman meow]\nWhere... yes, yeah... today is that one? Got it.	[巫師瞄]\n在哪……是，是……今天是那個嗎？知道了。
+say	[Shaman meow]\nI'll tell you today's talisman. It is...	[巫師瞄]\n我告訴你今天的護符，就是……
+say	^0000cd5 basil locks and 1 holy water^000000. In the new world, the holy water drives the evil spirits away. It must've worked when the boatswain came in contact with the people of the new world.	^0000cd5個巴西爾髮束和1個聖水^000000。在新世界，聖水能驅趕惡靈。水手長接觸新世界的人時，一定就是它發揮了作用。
+say	^0000cd20 basil locks^000000. You'll get your hands very dirty today. I'm sorry. But grandma has spoken so That's the bottom line.	^0000cd20個巴西爾髮束^000000。今天你的手會弄得很髒，對不起。不過這是奶奶說的，就是這樣。
+say	^0000cd20 basils and 5 basil locks^000000. Same as the first. The most basic is the most useful.	^0000cd20個巴西爾和5個巴西爾髮束^000000。跟第一次一樣。最基本的最有用。
+say	[Shaman meow]\nYou want to know the future? The past? If you know where you're standing, then you can see the past, future, everything.	[巫師瞄]\n想知道未來嗎？過去呢？只要知道自己站在哪裡，過去、未來，一切都看得見。
+say	[Shaman meow]\nIf you need to curse someone, break a curse, or need a bit of luck, then come see me.	[巫師瞄]\n如果需要詛咒別人、解除詛咒，或是需要一點好運，就來找我吧。
+say	[Vigilante Guide]\nHello.\nThe weather is good today, isn't it?\nWhat can I do for you?	[巡守隊解說員]\n你好。\n今天天氣很好，對吧？\n有什麼需要幫忙的嗎？
+menu	Talk about the weather.	聊聊天氣。
+menu	Ask about the Vigilante.	詢問巡守隊的事。
+menu	Ask about Lasagna.	詢問羅札納的事。
+menu	End dialogue.	結束對話。
+say	[Vigilante Guide]\nIn Lasagna, a fresh sea breeze always tickle your whiskers.\nAnd thanks to this moist air, our cheese ripen deliciously.	[巡守隊解說員]\n在羅札納，清新的海風總是搔著你的鬍鬚。\n多虧這濕潤的空氣，我們的起士才能熟成得那麼美味。
+say	[Vigilante Guide]\nOh! You haven't met our chief yet?	[巡守隊解說員]\n喔！你還沒見過我們的隊長嗎？
+say	[Vigilante Guide]\nHmm...\nI think it'd be best for you to see the chief first.	[巡守隊解說員]\n嗯……\n我想你最好先去見隊長。
+say	[Vigilante Guide]\nHe should be at the Adventurers' Club around now...\nThe Adventurers' Club is to the east from here, so it shouldn't be difficult to find.	[巡守隊解說員]\n這個時間他應該在冒險家俱樂部……\n冒險家俱樂部就在這裡的東邊，應該不難找。
+say	[Vigilante Guide]\nThe Vigilante Corp not only maintain public order in the town, but also play the main role in running the town.\nMaybe our chief should be called the mayor instead.	[巡守隊解說員]\n巡守隊不只維持鎮上的治安，也在鎮的營運上扮演主要角色。\n我們的隊長或許應該叫鎮長才對。
+say	[Vigilante Guide]\nLasagna is a port town located at the end of the Far-Star continent.\nit's a small but a thriving town thanks to the efforts of Chief Peperoncino, Captain Gamberi, and Captain Tomatomas!	[巡守隊解說員]\n羅札納是位於遠星大陸盡頭的港口小鎮。\n多虧佩佩羅奇諾隊長、甘貝瑞船長和湯瑪斯船長的努力，這裡雖小卻很繁榮！
+say	[Vigilante Guide]\nGood bye.	[巡守隊解說員]\n再見。
+say	Yo!\nHeya!	喲！\n嗨！
+say	[Vigilante Olio]\nHe is Chief Peperoncino, the boss of the Vigilante Corp!	[巡守隊爾利歐]\n他是佩佩羅奇諾隊長，巡守隊的老大！
+say	[Vigilante Olio]\nYo!\nIf you need anything, just say the word!\nI'll help you with what I can!	[巡守隊爾利歐]\n喲！\n需要什麼儘管說！\n我能幫的一定幫！
+say	[Vigilante Olio]\nLet me tell you something about our Vigilante Corp!\nYou can say that we play a key role in this town!\nAll the young Doram want to join us too!	[巡守隊爾利歐]\n我來跟你說說我們巡守隊的事！\n可以說我們在這個鎮上扮演關鍵角色！\n年輕的喵族也都想加入我們！
+say	[Vigilante Olio]\nThe Vigilante haven't been around for long, but Lasagna was a failing town before we showed up and it's thanks to us that the town is thriving now!	[巡守隊爾利歐]\n巡守隊成立沒多久，可是在我們出現之前，羅札納是個沒落的小鎮，現在這麼繁榮都是多虧了我們！
+say	[Vigilante Olio]\nWhen I was a kid, it was so... so tough around here...	[巡守隊爾利歐]\n我小時候，這附近真的……真的很艱苦……
+say	[Vigilante Olio]\nThere were none of these savory and comfy streets of cheese... Instead, we had mushy anchovy guts... everywhere you go...	[巡守隊爾利歐]\n那時候沒有這些香噴噴又舒適的起士街道……反而走到哪裡都是……爛糊糊的小魚乾內臟……
+say	[Vigilante Olio]\nAnd don't talk about the smell...	[巡守隊爾利歐]\n更別提那個味道了……
+say	[Vigilante Olio]\n...\n...\n......	[巡守隊爾利歐]\n……\n……\n…………
+say	[Vigilante Olio]\nAnyway! Enough of the depressing stuff!	[巡守隊爾利歐]\n總之！沉重的話題就到此為止！
+say	[Vigilante Olio]\nThe future looked bleak for Lasagna, but they discussed and decided that Chief Peperoncino would take charge of the Vigilante to protect the town, while the captains Gamberi and Tomatomas lead the merchant band.	[巡守隊爾利歐]\n羅札納的未來看起來一片黯淡，於是他們商量後決定，由佩佩羅奇諾隊長負責巡守隊保護小鎮，甘貝瑞和湯瑪斯兩位船長則帶領商隊。
+menu	Ask about merchant band.	詢問商隊的事。
+say	[Vigilante Olio]\nWell... I don't know much about the merchant band!\nBut I heard that it was started with the little seed money pooled by the three leaders, and now it has grown into a huge organization that makes most of this town's income.	[巡守隊爾利歐]\n嗯……商隊的事我不太清楚！\n不過聽說是三位首領湊了一點本錢開始的，現在已經變成支撐這個鎮大部分收入的大組織了。
+say	[Vigilante Olio]\nIn the beginning, they only had a single trading ship that leaked and was half sinking.	[巡守隊爾利歐]\n一開始他們只有一艘會漏水、半沉的貿易船。
+say	[Vigilante Olio]\nBut now, they have a massive fleet!	[巡守隊爾利歐]\n可是現在他們擁有一支龐大的船隊！
+say	[Vigilante Olio]\nA few years ago, Captain Tomatomas embarked on a journey to discover a new trading route, but he went missing when his ship was caught up in a storm.	[巡守隊爾利歐]\n幾年前，湯瑪斯船長出發去開拓新的貿易航線，結果船遇上暴風雨，就此失蹤了。
+say	[Vigilante Olio]\nIt was terrible back then!\nEven our chief and Captain Gamberi had lost their calm.\nThey dropped everything and put all their efforts into finding Captain Tomatomas.	[巡守隊爾利歐]\n那時候真的很慘！\n連我們隊長和甘貝瑞船長都失去冷靜了。\n他們拋下一切，全力尋找湯瑪斯船長。
+say	[Vigilante Olio]\nAnd...\nTheir efforts finally paid off, as Captain Tomatomas was recently found on an island called Malangdo off the coast of Midgard.	[巡守隊爾利歐]\n然後……\n他們的努力終於有了回報，最近在米德加德外海一座叫綿綿島的島上找到了湯瑪斯船長。
+say	[Vigilante Olio]\nOn top of that, they also discovered a new sea route to the continent of Midgard!	[巡守隊爾利歐]\n不只這樣，他們還發現了通往米德加德大陸的新航線！
+menu	Ask about reaching the continent of Midgard.	詢問前往米德加德大陸的方法。
+say	[Vigilante Olio]	[巡守隊爾利歐]
+say	From here, the Con-Chliina is the only ship that can reach Midgard. So the only people who can board the ship are the Con-Chliina's sailors and members of the Vigilante Corp.	從這裡能到米德加德的船只有康-奇麗娜號。所以能搭船的只有康-奇麗娜號的船員和巡守隊的成員。
+say	[Vigilante Olio]\nBecause of that, even people from other towns are flooding in to join the Vigilante and because of that, we had to turn a sentry post in the southern part of the Ravioli Plain into a waiting area.	[巡守隊爾利歐]\n因為這樣，連其他鎮的人都湧進來想加入巡守隊，害我們只好把羅比奧平原南邊的崗哨改成候客區。
+menu	Ask about joining the Vigilante.	詢問加入巡守隊的事。
+say	[Vigilante Olio]\nHuh?\nyou're interested too?	[巡守隊爾利歐]\n咦？\n你也有興趣？
+say	[Vigilante Olio]\nNo surprise there!\nThe Doram are nothing if not curious!	[巡守隊爾利歐]\n一點都不意外！\n喵族最大的特色就是好奇心！
+say	[Vigilante Olio]\nYou need the chief's permission to join the Vigilante, so you'd better ask him.	[巡守隊爾利歐]\n加入巡守隊需要隊長的許可，你最好去問他。
+say	Huh? aren't you from Midgard?\nHow did you get here in the first place?\ncan't you just go back the same way you came here?	咦？你不是從米德加德來的嗎？\n你一開始是怎麼來這裡的？\n照原路回去不就好了？
+menu	Ask about boarding the Con-Chliina.	詢問搭乘康-奇麗娜號的事。
+say	[Vigilante Olio]\nHmm...\nI don't really know myself!	[巡守隊爾利歐]\n嗯……\n我自己也不太清楚！
+say	[Vigilante Olio]\nWhat can people from Midgard do...?	[巡守隊爾利歐]\n米德加德的人能做什麼呢……？
+say	[Vigilante Olio]\nGo talk to the chief first.	[巡守隊爾利歐]\n先去跟隊長談談吧。
+say	[Chief Peperoncino]\nNice to meet you.\nI'm Chief Peperoncino of the Vigilante Corp.	[佩佩羅奇諾隊長]\n很高興見到你。\n我是巡守隊的佩佩羅奇諾隊長。
+say	[Chief Peperoncino]\nThis is of little importance...\nBut did our vigilante member at the town's central plaza tell you something?	[佩佩羅奇諾隊長]\n這不是什麼重要的事……\n不過鎮中央廣場的巡守隊員有跟你說什麼嗎？
+say	[Chief Peperoncino]\nIs it your first time here?\nWith the discovery of the new sea route, we've had a sudden influx of foreigners visiting our town...	[佩佩羅奇諾隊長]\n你是第一次來這裡嗎？\n自從發現新航線以後，突然有大批外地人來我們鎮上……
+say	[Chief Peperoncino]\nHmm...\nIn any case, please enjoy your stay and don't cause any trouble.	[佩佩羅奇諾隊長]\n嗯……\n總之，請好好享受在這裡的時光，別惹麻煩。
+say	[Chief Peperoncino]\nOlio!	[佩佩羅奇諾隊長]\n爾利歐！
+say	[Vigilante Olio]\nYes, Chief!!!	[巡守隊爾利歐]\n是，隊長！！！
+say	[Chief Peperoncino]\nIf you need anything, talk to Olio here.\nI've urgent matters to take care of and will take my leave.\nLater, then.	[佩佩羅奇諾隊長]\n有什麼需要就跟爾利歐說。\n我有急事要處理，先告辭了。\n回頭見。
+say	[Chief Peperoncino]\nWhat is it?	[佩佩羅奇諾隊長]\n什麼事？
+say	[Chief Peperoncino]\nWith the way things are, you only need to pass a simple test if you want to join the Vigilante and take part in the 'Midgard Expedition'.	[佩佩羅奇諾隊長]\n照現在的情況，想加入巡守隊、參加「米德加德遠征」，只要通過簡單的測試就行了。
+say	[Chief Peperoncino]\nBut I'm a bit busy with urgent matters to give you the test now, so perhaps later...	[佩佩羅奇諾隊長]\n不過我現在忙著處理急事，沒空幫你測試，也許晚一點……
+say	[Chief Peperoncino]\nHmm...\nNo, wait!	[佩佩羅奇諾隊長]\n嗯……\n不，等等！
+say	[Chief Peperoncino]\nPlease follow me, this way.	[佩佩羅奇諾隊長]\n請跟我來，這邊走。
+say	[Chief Peperoncino]\nThis way, please.	[佩佩羅奇諾隊長]\n這邊請。
+say	[Chief Peperoncino]\nThere was Jindou's intervention, but I didn't think you'd complete the first test so easily...	[佩佩羅奇諾隊長]\n雖然有珍島狐插手，但我沒想到你這麼輕鬆就完成第一項測試……
+say	[Chief Peperoncino]\nWe'll move right on to the next test.	[佩佩羅奇諾隊長]\n我們直接進行下一項測試。
+say	[Chief Peperoncino]\nThis time, Tali at the northwestern tip of Lasagna will give you a hand.\nGo see her.	[佩佩羅奇諾隊長]\n這次由羅札納西北角的塔麗協助你。\n去找她吧。
+say	[Chief Peperoncino]\nYou're back.\nIt wouldn't have been... easy to deal with her, so well done.\nAnd Tali brought these, saying there was a lot of cloths left over.	[佩佩羅奇諾隊長]\n你回來了。\n要應付她……應該不容易吧，做得好。\n還有，塔麗說布料剩很多，就把這些帶來了。
+say	[Chief Peperoncino]\nRight... That concludes the test.\nI'd rather not be picky with the young people who are raring to go on an adventure, so this should be enough.	[佩佩羅奇諾隊長]\n好……測試就到此結束。\n對躍躍欲試想去冒險的年輕人，我不想太挑剔，這樣就夠了。
+say	[Chief Peperoncino]\nAlright, congratulations on becoming a member of the Vigilante Corp.\nThe new adventures are yours to challenge.	[佩佩羅奇諾隊長]\n好，恭喜你成為巡守隊的一員。\n新的冒險等著你去挑戰。
+say	[Chief Peperoncino]\nTake this boarding pass to the port at the northern part of the town and they'll let you board the ship.\nHurry over to the port now.	[佩佩羅奇諾隊長]\n把這張登船證帶到鎮北邊的港口，他們就會讓你上船。\n快去港口吧。
+say	[Chief Peperoncino]\nHuu...\nWhen I was younger, I also wanted to become someone great.\nBut there were too many things here that I had to protect...	[佩佩羅奇諾隊長]\n呼……\n我年輕的時候，也想成為了不起的人物。\n可是這裡有太多我必須守護的東西……
+say	[Chief Peperoncino]\nI suffered too much from seasickness to leave on an adventure.	[佩佩羅奇諾隊長]\n我暈船暈得太厲害，沒辦法出去冒險。
+say	[Basilisk Prisoner]\n............	[巴西利斯克俘虜]\n…………
+say	[Basilisk Prisoner]\n.....................	[巴西利斯克俘虜]\n………………
+say	[Basilisk Prisoner]\n...........................	[巴西利斯克俘虜]\n…………………
+say	[Jindou]\nJust glaring at him won't loosen his tongue.	[珍島狐]\n光是瞪著他，他是不會開口的。
+say	[Jindou]\nYou need a 'solution' that suits the likes of him.\nEven if that requires a bit of force.	[珍島狐]\n你需要一個適合對付他這種傢伙的「辦法」。\n就算得用上一點武力。
+say	[Chief Peperoncino]\nJindou.\nThis isn't your test.\nWe can't call it a test if you intervene, can we?	[佩佩羅奇諾隊長]\n珍島狐。\n這不是你的測試。\n你插手的話就不叫測試了吧？
+say	[Jindou]\naren't you a mischievous man.\nHow can someone who's never faced a Basilisk before pass that test?	[珍島狐]\n你這人還真壞心眼。\n從沒對付過巴西利斯克的人，怎麼可能通過那種測試？
+say	[Jindou]\nWe aren't as laid-back as you people.	[珍島狐]\n我們可不像你們那麼悠哉。
+say	[Chief Peperoncino]\nOh dear...\nI guess there's no helping it.	[佩佩羅奇諾隊長]\n唉呀……\n看來也沒辦法了。
+say	[Jindou]\nHead out east from the town to the Ravioli Forest, and keeping going 'east' until you find huge thorny vines.	[珍島狐]\n從鎮上往東走到羅比奧森林，再繼續往「東」走，直到看見巨大的荊棘藤。
+say	[Jindou]\nBring back 5 branches of those thorny vines.	[珍島狐]\n帶5根荊棘藤的枝條回來。
+say	[Jindou]\nWe'll continue after you get back.	[珍島狐]\n等你回來我們再繼續。
+menu	Use a Thorny Vine Flute	用荊棘藤笛
+menu	to hit him.	打他。
+menu	Peep-peep-pweep-peep	嗶～嗶～咻嗶～嗶
+say	[Basilisk Prisoner]\nHiss!!!!!!!!!!!!!!!	[巴西利斯克俘虜]\n嘶！！！！！！！！！！！！！！！
+menu	Pweep-peep-peep-pweep	咻嗶～嗶～嗶～咻嗶
+say	[Basilisk Prisoner]\nHISSSSSSSSSS!!!!!!!!!!!!!!!!!	[巴西利斯克俘虜]\n嘶嘶嘶嘶嘶嘶嘶嘶嘶嘶！！！！！！！！！！！！！！！！！
+menu	Pweeeep--peep-peep-pweep	咻嗶嗶嗶～～嗶～嗶～咻嗶
+say	[Basilisk Prisoner]\nHiss!!!\nYou think I'd give in to that?	[巴西利斯克俘虜]\n嘶！！！\n你以為我會屈服嗎？
+menu	To hit him.	打他。
+say	[Basilisk Prisoner]\nI know nothing! I won't tell you that our king commanded it!	[巴西利斯克俘虜]\n我什麼都不知道！我才不會告訴你這是我們國王下的命令！
+menu	Pweep-pweep-pweep-peep	咻嗶～咻嗶～咻嗶～嗶
+say	[Basilisk Prisoner]\nHiss!\nI'll never tell you that what we're after isn't Lasagna but that yellow thing living inside the cave!!!	[巴西利斯克俘虜]\n嘶！\n我絕對不會告訴你，我們的目標不是羅札納，而是住在洞窟裡的那個黃色的東西！！！
+say	Pweep-peep-peep-peep---	咻嗶～嗶～嗶～嗶～～～
+say	[Chief Peperoncino]\nStop!\nThat's more than enough.\nExcellent work.	[佩佩羅奇諾隊長]\n住手！\n這樣就綽綽有餘了。\n做得非常好。
+say	[Chief Peperoncino]\nJindou, I'll leave the rest to you.	[佩佩羅奇諾隊長]\n珍島狐，剩下的就交給你了。
+say	[Jindou]\nWell, I don't think we can get anything more out of him, but I'll let you know if there's something new.	[珍島狐]\n嗯，我想從他身上應該問不出更多了，不過有新消息我會通知你。
+say	[Chief Peperoncino]\nGood.\nyou're as dependable as ever.	[佩佩羅奇諾隊長]\n很好。\n你還是一樣可靠。
+say	[Chief Peperoncino]\nAlright, let's go outside and discuss your next test.	[佩佩羅奇諾隊長]\n好，我們到外面討論你的下一項測試吧。
+say	[Jindou]\nOh, wait! You were a big help this time, so I'll give you this as a token of my gratitude.	[珍島狐]\n喔，等等！這次你幫了大忙，這個就當作我的謝禮吧。
+say	[Enriched Foxtail]\nMATK + 70, MSP + 50.\n[Long Foxtail]\nRanged physical ATK +5%, MHP + 200.	[營養狐尾草]\nMATK + 70，MSP + 50。\n[長狐尾草]\n遠距離物理攻擊力+5%，MHP + 200。
+menu	Enriched Foxtail	營養狐尾草
+menu	Long Foxtail	長狐尾草
+say	[Jindou]\nIs it difficult to choose?	[珍島狐]\n很難選嗎？
+say	[Jindou]\nHmm...	[珍島狐]\n嗯……
+say	[Jindou]\nWhat a splendid thorn.\nIf I do this to the thorn...	[珍島狐]\n多麼漂亮的荊棘。\n如果把荊棘這樣做……
+say	[Jindou]\nRight. If we use this, he won't be able to keep his mouth shut for much longer!	[珍島狐]\n對了，用這個的話，他就沒辦法再閉著嘴了！
+say	[Jindou]\nHead out east from the town to the 'Ravioli Forest', and keeping going 'east' until you find huge thorny vines.	[珍島狐]\n從鎮上往東走到「羅比奧森林」，再繼續往「東」走，直到看見巨大的荊棘藤。
+say	[Chief Peperoncino]\nI'm not sure if you know, but this is a Basilisk, a race that lives not very far from here.	[佩佩羅奇諾隊長]\n不知道你曉不曉得，這是巴西利斯克，住在離這裡不遠的種族。
+say	[Chief Peperoncino]\nwe've gotten along pretty well, but recently, they've started causing trouble around Lasagna.	[佩佩羅奇諾隊長]\n我們一直相處得還不錯，可是最近牠們開始在羅札納附近惹麻煩。
+say	[Chief Peperoncino]\nThis one in particular even came into the town and wreaked havoc yesterday. We had to detain him, but he wouldn't talk why he did it.	[佩佩羅奇諾隊長]\n特別是這傢伙，昨天甚至跑進鎮裡大鬧一場。我們只好把他關起來，可是他不肯說為什麼這麼做。
+say	[Chief Peperoncino]\nSince it's come to this, We'll use what force necessary to loosen his tongue...	[佩佩羅奇諾隊長]\n既然事情到了這個地步，我們就用必要的手段讓他開口……
+say	[Chief Peperoncino]\nThis is your first test.	[佩佩羅奇諾隊長]\n這是你的第一項測試。
+say	[Chief Peperoncino]\nMake him talk.	[佩佩羅奇諾隊長]\n讓他開口。
+say	[Chief Peperoncino]\nGo have a talk with Jindou.	[佩佩羅奇諾隊長]\n去跟珍島狐談談。
+say	[Chief Peperoncino]\nTry make him talk again.	[佩佩羅奇諾隊長]\n再試著讓他開口吧。
+say	- You have obtained a Hard Thorny Vine. -	- 你獲得了堅硬的荊棘藤。 -
+say	- You have obtained enough Hard Thorny Vines.\nReturn to the town. -	- 你已經獲得足夠的堅硬的荊棘藤。\n回鎮上去吧。 -
+say	- You might hurt yourself if you touch it.\nBe careful. -	- 碰到的話可能會受傷。\n小心一點。 -
+say	[Tali]\nI've got to finish this quickly and go see him at the port!\nWuaah!	[塔麗]\n我得趕快把這個做完，去港口找他！\n嗚哇！
+say	[Tali]\nWhat do you want?	[塔麗]\n你要幹嘛？
+say	[Tali]\nOh! Did the chief send you?	[塔麗]\n喔！是隊長派你來的嗎？
+say	[Tali]\nCome!\nCome over here.	[塔麗]\n來！\n過來這邊。
+say	[Tali]\nHmm... Hmm... Hmm! OK!	[塔麗]\n嗯……嗯……嗯！好！
+say	[Tali]\nYou've been to the Ravioli Forest, right?\nYeah, that forest to the east of here.	[塔麗]\n你去過羅比奧森林吧？\n對，就是這裡東邊那座森林。
+say	[Tali]\nGo and teach Sweet Roda Frogs over there a lesson, and bring 'Luxurious Cloth' to me.	[塔麗]\n去教訓一下那邊的甜心羅達蛙，把「華麗的布」帶來給我。
+say	[Tali]\nLet me see... Hum hum... Hmm...\nWell... two should be enough.	[塔麗]\n我看看……嗯嗯……嗯……\n這個嘛……2塊應該就夠了。
+say	[Tali]\nHmm...\nYou've brought pretty good ones.	[塔麗]\n嗯……\n你帶來的還不錯嘛。
+say	[Tali]\n......	[塔麗]\n……
+say	[Tali]\n.........	[塔麗]\n………
+say	[Tali]\n..................	[塔麗]\n…………
+say	[Tali]\nWhy do you keep looking at me?	[塔麗]\n你幹嘛一直盯著我看？
+say	[Tali]\nI'm going to make a bow tie with these.\nWell, it's not particularly important, but it's like the symbols of the Vigilante Corp...	[塔麗]\n我要用這些做領結。\n嗯，也不是什麼特別重要的東西，不過算是巡守隊的象徵……
+say	[Tali]\nWhen the bow tie is made, It'll be embroidered with your name and hung on the wall of the Vigilante office.\nit's like a register of Vigilante members.	[塔麗]\n領結做好以後，會繡上你的名字，掛在巡守隊辦公室的牆上。\n就像巡守隊員的名冊一樣。
+say	[Tali]\nWhat's your name?	[塔麗]\n你叫什麼名字？
+say	[Tali]\n{*}... That's a nice name.\nIt takes a while to embroider the name.\nI'll take it to the chief when it's finished, so you can go first.	[塔麗]\n{*}……真是好名字。\n繡名字要花一點時間。\n做好了我會拿去給隊長，你先過去吧。
+say	[Tali]\nIt takes a while to embroider the name.\nI'll take it to the chief when it's finished, so you can go first.	[塔麗]\n繡名字要花一點時間。\n做好了我會拿去給隊長，你先過去吧。
+say	[Eggling]\nIt looks a lot and large. How about cutting down some?	[艾格葛凌]\n看起來好多又好大。要不要減少一點？
+say	[Eggling]\nAren't you being trained in the vigilante corps? How can you get on the ship when you are not good enough to finish the training? Go back and finish your training!	[艾格葛凌]\n你不是在巡守隊受訓嗎？連訓練都完成不了，怎麼能上船？回去把訓練完成！
+say	[Eggling]\nThe ticket.	[艾格葛凌]\n票呢。
+say	[{*}]\nThe ticket?	[{*}]\n票？
+say	[Eggling]\ndon't you have the ^0000cdBoarding Permission^000000? You need it to get on the ship! Hold yourself together! Go back and get one!	[艾格葛凌]\n你沒有^0000cd登船許可證^000000嗎？上船要用的！振作一點！回去拿一張來！
+say	[Eggling]\nAre you going to get on the ship?	[艾格葛凌]\n你要上船嗎？
+menu	You have a business in the ship.	我在船上有事要辦。
+say	[Eggling]\nWell then.	[艾格葛凌]\n那好吧。
+say	[Eggling]\nGet on now. If it is your first time, meet the purser and listen to the boarding instructions.	[艾格葛凌]\n現在上船吧。如果是第一次，去找總管事聽一下登船須知。
+say	[Eggling]\nHey, adventurer! Is it your first voyage?	[艾格葛凌]\n嘿，冒險家！這是你第一次出航嗎？
+say	[{*}]\nYes.	[{*}]\n是的。
+say	[Eggling]\nWell, don't bring dishonor to the name of Doram, OK? However, since you have been trained here, you will be able to play your part wherever you are. Good luck.	[艾格葛凌]\n那麼，可別丟了喵族的臉，懂嗎？不過你在這裡受過訓練，不管到哪裡都能發揮所長。祝你好運。
+say	[Eggling]\nOh, I have a favor to ask you. Would you bring it to the ^0000cdSous Chef^000000. Can you do this for me? You will keep sailing on this ship from time to time, you know, right?	[艾格葛凌]\n喔，我有事想拜託你。可以把這個拿給^0000cd二廚^000000嗎？你能幫我這個忙嗎？反正你以後也會常常搭這艘船，對吧？
+say	[Eggling]\nWell, well. You seem to know how things work around here. You can bring it to the Sous Chef. However, the Sous Chef is kind of eccentric. You have to say something when you hand over things to him.	[艾格葛凌]\n好好好，你好像很懂這裡的規矩嘛。你可以把它拿給二廚。不過二廚有點古怪，把東西交給他的時候得說句話才行。
+say	[Eggling]\nYou should toss this to him, saying ��^0000cd[Here comes the newbie!]^000000 He believes that a Doram should say this on his or her first voyage for good luck. Anyways, he seems to think that it is the right way to do.	[艾格葛凌]\n你要一邊把這個丟給他，一邊說「^0000cd[菜鳥來啦！]^000000他相信喵族第一次出航時說這句話會帶來好運。總之，他好像認為這樣做才對。
+say	[Eggling]\nYou know what I mean, right?	[艾格葛凌]\n你懂我的意思吧？
+say	[Eggling]\nYou seem to understand it so well. I like it. What is your name, by the way? Haha...	[艾格葛凌]\n你好像很懂嘛，我喜歡。對了，你叫什麼名字？哈哈……
+say	[Eggling]\nI see. Let's say hi when we run into each other. Well, make sure to follow my instructions when you hand it over to the Sous Chef, OK?	[艾格葛凌]\n這樣啊。以後碰到了打聲招呼吧。對了，把東西交給二廚的時候，一定要照我說的做喔，知道嗎？
+say	[Eggling]\nIf, there's anything you want to know, don't hesitate to come and see me. And when you get on, make sure to say hi to the ^0000cdpurser^000000.	[艾格葛凌]\n如果有什麼想知道的，儘管來找我。還有，上船之後一定要跟^0000cd總管事^000000打聲招呼。
+say	[{*}]\nYes. Thank you.	[{*}]\n好的，謝謝你。
+say	[Eggling]\nOK. Get on there now.	[艾格葛凌]\n好，現在上船吧。
+say	[Eggling]\nAre you back already? What about your mission?	[艾格葛凌]\n你已經回來了？你的任務呢？
+say	[Eggling]\nCome back after finishing the mission!	[艾格葛凌]\n完成任務再回來！
+say	[Eggling]\nJust in time. Since the fog is gone, we can set off soon.	[艾格葛凌]\n來得正好。霧散了，我們很快就可以出發了。
+say	[Eggling]\nWhoa, the punk never dies and returns.	[艾格葛凌]\n哇，壞人果然死不了，又回來了。
+say	[{*}]\nYou wanted me dead?	[{*}]\n你希望我死嗎？
+say	[Eggling]\nNo. don't you know? It is a lyric from this latest hit. Oh, please, don't act like you are from some rural town. What would they think of us all? Anyways, what about the thing you are supposed to bring? Do you have it?	[艾格葛凌]\n不是啦。你不知道嗎？這是最近流行歌的歌詞。喔，拜託，別一副鄉下來的樣子。別人會怎麼看我們？總之，你該帶來的東西呢？帶來了嗎？
+say	[{*}]\nNot yet. How many did you ask?	[{*}]\n還沒。你要幾個？
+say	[Eggling]\nHow stupid... I told you to bring ^0000cd3^000000. I said 3! You can get them from the ^0000cdBasilisks^000000. How many times I have to tell you that? I think I said it about 100 times!	[艾格葛凌]\n真笨……我說要帶^0000cd3^000000個。我說3個！可以從^0000cd巴西利斯克^000000身上拿到。到底要我說幾次？我大概說了100次了吧！
+say	[Eggling]\nYou wouldn't get on the ship until you bring it to me!	[艾格葛凌]\n沒把東西帶來，你就別想上船！
+say	[{*}]\nHere they are. The Basilrocks.	[{*}]\n在這裡，巴西岩。
+say	[Eggling]\nHa. You are pretty good. How about retiring from the adventures and becoming an apprentice of mine? I'll be nice.	[艾格葛凌]\n哈，你還挺行的嘛。要不要退出冒險，來當我的徒弟？我會對你很好的。
+say	[{*}]\nI have to say no. I don't want to spend the eternity as a sailor boy.	[{*}]\n我得拒絕。我可不想一輩子當個跑腿小水手。
+say	[Eggling]\nWhat? What did you say? A sailor boy? Hey! I am not just a sailor boy, but an invaluable asset who takes care of miscellaneous businesses of Con-Chliina! This ship cannot sail without me!	[艾格葛凌]\n什麼？你說什麼？跑腿小水手？喂！我可不只是跑腿小水手，我是負責康-奇麗娜號大小雜務的寶貴人才！沒有我，這艘船就開不了！
+say	[{*}]\nOh, I see. Please excuse me.	[{*}]\n喔，這樣啊。請原諒我。
+say	[Eggling]\nYou almost got me mad.	[艾格葛凌]\n你差點惹毛我了。
+say	[{*}]\nOh, I see. I am sorry.	[{*}]\n喔，這樣啊。對不起。
+say	[Eggling]\nWell, thanks anyway. I didn't really expect you to bring it for me. I have nothing else to offer you. Since there is a dangerous world out there, take this.	[艾格葛凌]\n不管怎樣，謝了。我本來沒指望你真的會幫我帶來。我也沒什麼別的可以給你。外面的世界很危險，這個拿著吧。
+say	[{*}]\nAnchovy?	[{*}]\n小魚乾？
+say	[Eggling]\nYou know, the anchovy from Lasagna is the best. You cannot buy this with money out there. Take it when I offer it to you. And give me all the Basilrocks you have.	[艾格葛凌]\n你知道嗎，羅札納的小魚乾是最棒的，在外面用錢也買不到。我給你就收下吧。還有，把你身上的巴西岩全部給我。
+say	[{*}]\nOh, I see. Thank you.	[{*}]\n喔，這樣啊。謝謝你。
+say	[Eggling]\nGet in there.	[艾格葛凌]\n進去吧。
+say	[Eggling]\nNo. don't you know? It is a lyric from this latest hit. Oh, please, don't act like you are from some rural town. What would they think of us all?	[艾格葛凌]\n不是啦。你不知道嗎？這是最近流行歌的歌詞。喔，拜託，別一副鄉下來的樣子。別人會怎麼看我們？

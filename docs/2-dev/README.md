@@ -1,0 +1,43 @@
+# 2 開發
+
+要改程式或加內容時看這裡。兩邊都會動到的功能，先看 [201](201-client-server-co-development.md)。
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 201 | [Client 與 Server 共同開發](201-client-server-co-development.md) | 加新封包、兩邊一起啟動、判斷問題在哪一邊 |
+
+## 21 Client
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 211 | [Client 開發指南](21-client/211-client-development.md) | 從這裡開始：程式位置、建置、測試、常見修改 |
+| 212 | [程式碼目錄結構](21-client/212-source-layout.md) | 每個資料夾放什麼 |
+| 213 | [封包表與產生的編解碼](21-client/213-packet-table.md) | `protocol/packets.yaml` 怎麼寫、怎麼產生程式 |
+| 214 | [控制介面與 MCP](21-client/214-mcp-control.md) | client MCP 的工具、欄位、事件和限制 |
+| 215 | － | MCP 做完的項目與後續可加的 |
+
+## 22 Server
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 221 | [Server 開發指南](22-server/221-server-development.md) | 從這裡開始：架構概要、規則、測試、查問題的工具 |
+| 222 | [系統架構](22-server/222-architecture.md) | 專案分層、啟動流程、地圖執行緒、資料庫 |
+| 223 | [API 設計](22-server/223-api-design.md) | Game API、封包層、server MCP、GM 指令 |
+| 224 | [Script 設計](22-server/224-script-design.md) | rAthena 腳本怎麼編譯和執行 |
+| 225 | [擴充操作手冊](22-server/225-how-to-extend.md) | 加封包、腳本指令、GM 指令、技能、資料庫遷移的步驟 |
+| 226 | [ro_server 自己的封包](22-server/226-custom-packets.md) | rAthena 沒有、只有 ro_server 會送的封包 |
+| 227 | － | 需求、決定、目錄結構（§4.4）、驗證方法與進度 |
+
+## 23 劇情與內容
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 231 | [新增劇情流程](23-story/231-adding-story-quests.md) | 從這裡開始：參考網站、寫 NPC、任務視窗、測試，附範例 |
+| 232 | [C# NPC 操作參考](23-story/232-content-npc-howto.md) | `Talk` 的所有操作、變數、事件、熱重載 |
+| 233 | [內容製作指南](23-story/233-content-pipeline.md) | 新任務、物品、魔物、技能、特效和圖檔打包 |
+| 234 | [從腳本反推任務流程](23-story/234-deriving-quest-flow.md) | 找不到攻略時，從 rAthena 腳本看出流程 |
+| 235 | [NPC 任務走查測試](23-story/235-npc-quest-walkthrough-tests.md) | 自動走完任務，量腳本涵蓋率 |
+| 236 | [任務攻略的線上來源](23-story/236-quest-sources.md) | 每個網站有什麼、哪類任務先看哪裡 |
+| 237 | [版本與任務年表](23-story/237-quest-history.md) | EP1.0 到 CH1 的日期、主線順序和對應腳本 |
+
+[回文件總索引](../README.md)

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ApplicationIcon>ro_diff.ico</ApplicationIcon>
+    <AssemblyName>ro_diff</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Protocol/RoServer.Protocol.csproj" />
+    <ProjectReference Include="../RoServer.Tooling/RoServer.Tooling.csproj" />
+  </ItemGroup>
+</Project>

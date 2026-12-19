@@ -1,0 +1,21 @@
+# PostgreSQL for ro_server (docs/2-dev/22-server/227-csharp-server-prd.md §4.4).
+# Bound to 127.0.0.1 only; rathena's MariaDB (server/docker-compose.yml) keeps running beside it.
+name: ro-server
+services:
+  pg:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ro
+      POSTGRES_PASSWORD: ro
+      POSTGRES_DB: ro
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ro -d ro"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pg-data:

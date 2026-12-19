@@ -1,0 +1,13 @@
+//! command: mes, next, close
+//! forms: mes "<text>" with a colour code; next; close
+//! npc: c_mes
+//! choices: 
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena); ends with close so the dialog is closed with its own button.
+prontera,150,196,4	script	c_mes	86,{
+	mes "[c_mes]";
+	mes "^FF0000red^000000 and plain";
+	next;
+	mes "second page";
+	close;
+}

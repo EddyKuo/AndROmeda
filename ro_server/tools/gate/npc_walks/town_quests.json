@@ -1,0 +1,561 @@
+{
+  // Town NPCs of the six-town gate (prontera, izlude, geffen, payon, morocc, alberta) that the crawler does not get
+  // far into: an item a script reads through callsub arguments, a stage gated by two things the seeds do not combine,
+  // or a rand() branch that needs the click repeated. Every walk starts from the crawl character (a novice, base 99,
+  // job 50, 10M zeny, npc_coverage.py prepare). Answers and items come from the rathena scripts (file:line in the
+  // comments). rand() branches rely on RO_SCRIPT_RAND=cycle (each call site returns min, max, min+1, ...) and on the
+  // walk order in this file; keep the order.
+  "walks": [
+    // ---- Gatan#payon::RelayGatan, payon 83,327 (upstream/rathena/npc/quests/partyrelay.txt:386-1810) ----
+    // Party relay: Ledrion's ticket (7738) as a swordman at each level band sets party_relay 24, 25 or 26 and
+    // party_relay_lv (:550-696; the else if at :698-844 repeats the same test and never runs). Each later stage at
+    // the hours it wants (14-17, 18-21) and at another hour (:404-548), and the stages 4, 3, 99 at 11-14, 0-3 and
+    // another hour (:1335-1488). party_relay_lv 1 meets "BaseLevel > party_relay_lv + 2". The crawler carries the
+    // other tickets that turn the player away (:395-401) in only one variant now (npc_seeds.py refused_items).
+    {
+      "name": "party-relay-gatan-lv90",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:550-696"],
+      "start": ["@job 1", "@blvl -9", "@item 7738 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327 }
+      ]
+    },
+    {
+      "name": "party-relay-gatan-lv80",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:550-696"],
+      "start": ["@job 1", "@blvl -19", "@item 7738 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327 }
+      ]
+    },
+    {
+      "name": "party-relay-gatan-lv70",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:550-696"],
+      "start": ["@job 1", "@blvl -29", "@item 7738 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327 }
+      ]
+    },
+    {
+      "name": "party-relay-gatan-lv60",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:550-696"],
+      "start": ["@job 1", "@blvl -39", "@item 7738 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327 }
+      ]
+    },
+    {
+      "name": "party-relay-gatan-lv50",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:550-696"],
+      "start": ["@job 1", "@blvl -49", "@item 7738 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327 }
+      ]
+    },
+    {
+      "name": "party-relay-gatan-lv40",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:550-696"],
+      "start": ["@job 1", "@blvl -59", "@item 7738 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327 }
+      ]
+    },
+    {
+      "name": "party-relay-gatan-stages",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:404-548", "upstream/rathena/npc/quests/partyrelay.txt:1335-1488"],
+      "start": [],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 15, "commands": ["@set party_relay 24", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 19, "commands": ["@set party_relay 24", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 10, "commands": ["@set party_relay 24", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 15, "commands": ["@set party_relay 25", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 19, "commands": ["@set party_relay 25", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 10, "commands": ["@set party_relay 25", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 15, "commands": ["@set party_relay 26", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 19, "commands": ["@set party_relay 26", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 10, "commands": ["@set party_relay 26", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 12, "commands": ["@set party_relay 4", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 1, "commands": ["@set party_relay 4", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 5, "commands": ["@set party_relay 4", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 12, "commands": ["@set party_relay 3", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 1, "commands": ["@set party_relay 3", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 5, "commands": ["@set party_relay 3", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 12, "commands": ["@set party_relay 99", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 1, "commands": ["@set party_relay 99", "@set party_relay_lv 1"] },
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 5, "commands": ["@set party_relay 99", "@set party_relay_lv 1"] }
+      ]
+    },
+    {
+      "name": "party-relay-gatan-mage-off-hours",
+      "sources": ["upstream/rathena/npc/quests/partyrelay.txt:1311-1334"],
+      "start": ["@job 2", "@item 7734 1"],
+      "steps": [
+        { "npc": "Gatan", "map": "payon", "x": 83, "y": 327, "hour": 15 }
+      ]
+    },
+
+    // ---- Chungwolmang, payon 135,320 (upstream/rathena/npc/quests/newgears/2006_headgears.txt:570-800) ----
+    // moza_tal 1 with 500 Logs and 10 Flexible Strings: pick a mask (:615-694, moza_tal 2), then hand over the
+    // items of the masks (:576-582 callsub S_MakeMask, :763-800)
+    {
+      "name": "chungwolmang-masks",
+      "sources": ["upstream/rathena/npc/quests/newgears/2006_headgears.txt:570-800"],
+      "start": ["@str 99", "@item 7201 500", "@item 7200 10", "@set moza_tal 1"],
+      "steps": [
+        { "npc": "Chungwolmang", "map": "payon", "x": 135, "y": 320, "answers": [1] },
+        // Guardian Lion Mask: 500 Slender Snakes, 2 Teeth of Ancient Fish, 1 Orange Dyestuffs (:576-579)
+        { "npc": "Chungwolmang", "map": "payon", "x": 135, "y": 320, "answers": [1],
+          "commands": ["@item 1048 500", "@item 1053 2", "@item 980 1"] },
+        // Bride Mask: 20 Skirts of Virgin, 500 Transparent Cloths, 2 Lips of Ancient Fish, 100 Chinese Inks (:580-583)
+        { "npc": "Chungwolmang", "map": "payon", "x": 135, "y": 320, "answers": [1],
+          "commands": ["@set moza_tal 2", "@item 1049 20", "@item 1059 500", "@item 1054 2", "@item 1024 100"] }
+      ]
+    },
+    {
+      "name": "chungwolmang-bride",
+      "sources": ["upstream/rathena/npc/quests/newgears/2006_headgears.txt:647-671"],
+      "start": ["@str 99", "@item 7201 500", "@item 7200 10", "@set moza_tal 1"],
+      "steps": [
+        { "npc": "Chungwolmang", "map": "payon", "x": 135, "y": 320, "answers": [2] }
+      ]
+    },
+    {
+      "name": "chungwolmang-lion",
+      "sources": ["upstream/rathena/npc/quests/newgears/2006_headgears.txt:647-671"],
+      "start": ["@str 99", "@item 7201 500", "@item 7200 10", "@set moza_tal 1"],
+      "steps": [
+        { "npc": "Chungwolmang", "map": "payon", "x": 135, "y": 320, "answers": [3] }
+      ]
+    },
+
+    // ---- Jade#pay, payon 173,238 (upstream/rathena/npc/merchants/gemstone.txt:22-118) ----
+    // S_TradeGems reads the gem ids from its callsub arguments (:29-31, :34-35), which the seeds do not see.
+    {
+      "name": "jade-gemstones",
+      "sources": ["upstream/rathena/npc/merchants/gemstone.txt:22-118"],
+      "start": ["@item 717 20", "@item 716 20", "@item 715 20"],
+      "steps": [
+        // Blue -> Red, as many as possible (:61-64)
+        { "npc": "Jade", "map": "payon", "x": 173, "y": 238, "answers": [1, 1] },
+        // Red -> Yellow, set the amount: 101 (over 100, :72-74), 50 (more than the gems, :75-78), then 3 (:80-82)
+        { "npc": "Jade", "map": "payon", "x": 173, "y": 238, "answers": [2, 2, 101, 50, 3] },
+        // Yellow -> Blue, set the amount, 0 closes (:69-71)
+        { "npc": "Jade", "map": "payon", "x": 173, "y": 238, "answers": [3, 2, 0] },
+        // I quit (:84-85)
+        { "npc": "Jade", "map": "payon", "x": 173, "y": 238, "answers": [3, 3] }
+      ]
+    },
+
+    // ---- Dashia, payon 179,66 (upstream/rathena/npc/re/quests/eden/26-40.txt:463-676) ----
+    // "I have a gathering mission." then one of six missions; L_Quest wants the mission's quest active (:653-663).
+    // Each mission once without the items (:501-514 and the like) and once with them (reward, erasequest).
+    {
+      "name": "eden-dashia",
+      "sources": ["upstream/rathena/npc/re/quests/eden/26-40.txt:463-676"],
+      "start": ["@str 99"],
+      "steps": [
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 1], "commands": ["@setquest 8274"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 1], "commands": ["@item 932 10"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 2], "commands": ["@setquest 8275"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 2], "commands": ["@item 948 10", "@item 919 5"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 3], "commands": ["@setquest 8276"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 3], "commands": ["@item 955 20", "@item 910 20"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 4], "commands": ["@setquest 8277"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 4], "commands": ["@item 942 10", "@item 1026 10", "@item 945 10"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 5], "commands": ["@setquest 8278"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 5], "commands": ["@item 538 5", "@item 539 1"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 6], "commands": ["@setquest 8279"] },
+        { "npc": "Dashia", "map": "payon", "x": 179, "y": 66, "answers": [2, 6], "commands": ["@item 1017 5", "@item 1018 3"] }
+      ]
+    },
+
+    // ---- Friar#G5, payon 79,171 (upstream/rathena/npc/quests/seals/sleipnir_seal.txt:1413-1821) ----
+    // Sleipnir's story at god_sl_1 21 and god_sl_2 1: eight menus deep (:1423-1781), past the crawler's depth 5.
+    // The answers take each later menu's other choices once.
+    {
+      "name": "sleipnir-seal-friar",
+      "sources": ["upstream/rathena/npc/quests/seals/sleipnir_seal.txt:1413-1821"],
+      "start": ["@set god_sl_1 21"],
+      "steps": [
+        // notes, then "Let me take down some notes.", "Yes, please." (:1530-1566, :1693-1732): god_sl_2 1 -> 2
+        { "npc": "Friar", "map": "payon", "x": 79, "y": 171, "answers": [1, 2, 2, 1, 1, 2, 2, 1, 1], "commands": ["@set god_sl_2 1"] },
+        // "See you later." (:1733-1740)
+        { "npc": "Friar", "map": "payon", "x": 79, "y": 171, "answers": [1, 2, 2, 3, 2, 2, 2], "commands": ["@set god_sl_2 1"] },
+        // "No, please go ahead." to the end (:1741-1781)
+        { "npc": "Friar", "map": "payon", "x": 79, "y": 171, "answers": [1, 2, 2, 3, 2, 2, 3], "commands": ["@set god_sl_2 3"] },
+        // "I'm so bored~" (:1658-1664)
+        { "npc": "Friar", "map": "payon", "x": 79, "y": 171, "answers": [1, 2, 2, 3, 2, 1], "commands": ["@set god_sl_2 1"] }
+      ]
+    },
+
+    // ---- Old Man#magum1, payon 248,159 (upstream/rathena/npc/quests/doomed_swords_quest.txt:350-794) ----
+    // dmdswrd_Q 36 and 37 without the items (:438-445, :564-577), then 38 ten times: switch (rand(1,10)) tells one
+    // of five stories (:579-744), and the cycle reaches every case in ten clicks
+    {
+      "name": "doomed-swords-old-man",
+      "sources": ["upstream/rathena/npc/quests/doomed_swords_quest.txt:350-794"],
+      "start": [],
+      "steps": [
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 36"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 37"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] },
+        { "npc": "Old Man", "map": "payon", "x": 248, "y": 159, "commands": ["@set dmdswrd_Q 38"] }
+      ]
+    },
+
+    // ---- Necko, alberta 83,96 (upstream/rathena/npc/quests/skills/merchant_skills.txt:18-180) ----
+    // Crazy Uproar: a merchant below job level 15 (:44-63), without the items (:109-168), with them (:65-87, learns
+    // MC_LOUD), then with the skill (:20-42). Clicked from outside its 7x7 OnTouch area.
+    {
+      "name": "merchant-skill-necko",
+      "sources": ["upstream/rathena/npc/quests/skills/merchant_skills.txt:18-180"],
+      "start": ["@job 5"],
+      "steps": [
+        { "npc": "Necko", "map": "alberta", "x": 83, "y": 96, "area": [7, 7] },
+        { "npc": "Necko", "map": "alberta", "x": 83, "y": 96, "area": [7, 7], "commands": ["@jlvl 49"] },
+        { "npc": "Necko", "map": "alberta", "x": 83, "y": 96, "area": [7, 7], "answers": [1],
+          "commands": ["@str 99", "@item 722 7", "@item 532 1", "@item 921 50"] },
+        { "npc": "Necko", "map": "alberta", "x": 83, "y": 96, "area": [7, 7] }
+      ]
+    },
+
+    // ---- Charlron, alberta 119,221 (upstream/rathena/npc/quests/skills/merchant_skills.txt:182-333) ----
+    // Change Cart: a merchant below job level 30 (:304-324), at 30 without the items (:246-263), with them (learns
+    // MC_CHANGECART, :217-245), then with the skill (:184-202)
+    {
+      "name": "merchant-skill-charlron",
+      "sources": ["upstream/rathena/npc/quests/skills/merchant_skills.txt:182-333"],
+      "start": ["@job 5"],
+      "steps": [
+        { "npc": "Charlron", "map": "alberta", "x": 119, "y": 221 },
+        { "npc": "Charlron", "map": "alberta", "x": 119, "y": 221, "answers": [1], "commands": ["@jlvl 30"] },
+        { "npc": "Charlron", "map": "alberta", "x": 119, "y": 221, "answers": [1],
+          "commands": ["@str 99", "@item 1019 50", "@item 998 10", "@item 919 20"] },
+        { "npc": "Charlron", "map": "alberta", "x": 119, "y": 221 }
+      ]
+    },
+
+    // ---- Voyage log#tur, alberta 246,117 (upstream/rathena/npc/quests/quests_alberta.txt:1349-1534) ----
+    // rand(2) picks the story (:1350-1383) or the quest (:1384-1533); with TURTLE 1, rand(1,3) picks one of three
+    // logs (:1388-1529). Two clicks per walk meet the quest half once (rand(2) alternates), three walks meet each log.
+    {
+      "name": "voyage-log-1",
+      "sources": ["upstream/rathena/npc/quests/quests_alberta.txt:1349-1534"],
+      "start": ["@setquest 11029", "@set TURTLE 1"],
+      "steps": [
+        { "npc": "Voyage log", "map": "alberta", "x": 246, "y": 117 },
+        { "npc": "Voyage log", "map": "alberta", "x": 246, "y": 117, "commands": ["@set TURTLE 1"] }
+      ]
+    },
+    {
+      "name": "voyage-log-2",
+      "sources": ["upstream/rathena/npc/quests/quests_alberta.txt:1349-1534"],
+      "start": ["@setquest 11029", "@set TURTLE 1"],
+      "steps": [
+        { "npc": "Voyage log", "map": "alberta", "x": 246, "y": 117 },
+        { "npc": "Voyage log", "map": "alberta", "x": 246, "y": 117, "commands": ["@set TURTLE 1"] }
+      ]
+    },
+    {
+      "name": "voyage-log-3",
+      "sources": ["upstream/rathena/npc/quests/quests_alberta.txt:1349-1534"],
+      "start": ["@setquest 11029", "@set TURTLE 1"],
+      "steps": [
+        { "npc": "Voyage log", "map": "alberta", "x": 246, "y": 117 },
+        { "npc": "Voyage log", "map": "alberta", "x": 246, "y": 117, "commands": ["@set TURTLE 1"] }
+      ]
+    },
+    // ---- Geffenia Warp, geffen 119,55 (upstream/rathena/npc/quests/the_sign_quest.txt:12236-12270) ----
+    // Disabled at start (OnInit); The Sign's last NPC enables it for 45 s. Shown with @shownpc and touched four times:
+    // rand(1,4) under RO_SCRIPT_RAND=cycle gives 1, 4, 2, 3, one Geffenia map each. The last else is dead code (the
+    // script says so). Hidden again at the end, as the scripts left it.
+    {
+      "name": "geffenia-warp",
+      "sources": ["upstream/rathena/npc/quests/the_sign_quest.txt:12236-12270"],
+      "start": ["@shownpc Geffenia Warp"],
+      "steps": [
+        { "npc": "Geffenia Warp", "map": "geffen", "x": 119, "y": 55, "touch": true },
+        { "npc": "Geffenia Warp", "map": "geffen", "x": 119, "y": 55, "touch": true },
+        { "npc": "Geffenia Warp", "map": "geffen", "x": 119, "y": 55, "touch": true },
+        { "npc": "Geffenia Warp", "map": "geffen", "x": 119, "y": 55, "touch": true },
+        { "commands": ["@hidenpc Geffenia Warp"] }
+      ]
+    },
+    // ---- Tialfi, prontera 124,297 (upstream/rathena/npc/quests/seals/mjolnir_seal.txt:27-300) ----
+    // The Mjolnir seal's reward: $God3 at $@god_check1 or more (25 on renewal, seals/god_global.txt:103-111), the four
+    // god_mjo_1..4 parts done, god_mjo_0 10 and 50 Oridecon and Elunium Stones. "An item that I can use" picks the gift
+    // by BaseJob (one step per job; a Novice takes the rand(1,13) of the else), "for my friend" rolls rand(1,13):
+    // thirteen rolls under RO_SCRIPT_RAND=cycle give every gift. Then no stones, and the $God4 count of the 4th seal
+    // (god_mjo_0 not 10): to 25 (announce), to 50 with and without the other three seals at 50, already 50. The seals
+    // are put back to 0 at the end: the server keeps them for the other walks.
+    {
+      "name": "tialfi-reward",
+      "sources": ["upstream/rathena/npc/quests/seals/mjolnir_seal.txt:27-300", "upstream/rathena/npc/quests/seals/god_global.txt:103-111"],
+      "start": ["@str 99", "@set $God3 30", "@set god_mjo_1 2", "@set god_mjo_2 2", "@set god_mjo_3 2", "@set god_mjo_4 2"],
+      "steps": [
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 7", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 8", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 9", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 10", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 11", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 12", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 14", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 15", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 16", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 18", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 17", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 19", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@job 0", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [1]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@itemreset", "@set god_mjo_0 10", "@item 756 50", "@item 757 50"], "answers": [2]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@set god_mjo_0 10"]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@set god_mjo_0 0", "@set $God4 24"]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@set god_mjo_0 0", "@set $God4 49", "@set $God1 50", "@set $God2 50", "@set $God3 50"]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@set god_mjo_0 0", "@set $God4 49", "@set $God1 0"]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@set god_mjo_0 0", "@set $God4 50"]},
+        {"npc": "Tialfi", "map": "prontera", "x": 124, "y": 297, "commands": ["@set god_mjo_0 0", "@set $God4 0", "@set $God3 30"]},
+        {"commands": ["@set $God1 0", "@set $God2 0", "@set $God3 0", "@set $God4 0"]}
+      ]
+    },
+    // ---- Chief Balrog, morocc 159,113 (upstream/rathena/npc/quests/quests_morocc.txt:1278-1830) ----
+    // The Continental Guard quest by rebirth_moc_edq: 0, then 1 at base level 79 (turned away) and 99 with every way
+    // out of the four menus, 2 to 5 without and with the Live Coals and Ice Hearts, 6 without and with the Morocc
+    // Skin, 7 with each of the three rewards refused and taken. The steps follow on: each answer leaves the state the
+    // next one needs.
+    {
+      "name": "chief-balrog",
+      "sources": ["upstream/rathena/npc/quests/quests_morocc.txt:1278-1830"],
+      "start": ["@set rebirth_moc_edq 0"],
+      "steps": [
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 0"]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 1", "@blvl -20"], "answers": [2]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@blvl 20"], "answers": [1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [3]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [2, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [2, 2, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [2, 2, 2, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [2, 2, 2, 2, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [2, 2, 2, 2, 2]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": []},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@item 7098 30"], "answers": [1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [2]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": []},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@item 7561 50"], "answers": []},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [2]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": []},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 6"], "answers": []},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@item 7820 1"], "answers": [1, 2]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [1, 2]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [2, 2]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [3, 2]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": [1, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "answers": []},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 7"], "answers": [2, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 7"], "answers": [3, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 6", "@item 7820 1"], "answers": [2, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 6", "@item 7820 1"], "answers": [3, 1]},
+        {"npc": "Chief Balrog", "map": "morocc", "x": 159, "y": 113, "commands": ["@set rebirth_moc_edq 6", "@item 7820 1"], "answers": [1, 1]}
+      ]
+    },
+    // ---- Hat store girl#new30, alberta 136,79 (upstream/rathena/npc/quests/quests_alberta.txt:649-960) ----
+    // A Yellow Potion each talk, then each of the three hats with its materials, refused (the materials taken back
+    // with @itemreset) and made, and each hat without them. 1,200 Solid Shells are past the 1,000 a seed variant
+    // hands over.
+    {
+      "name": "hat-store-girl",
+      "sources": ["upstream/rathena/npc/quests/quests_alberta.txt:649-960"],
+      "start": [],
+      "steps": [
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "answers": [1]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1", "@item 1059 250", "@item 2221 1", "@item 2227 1", "@item 7063 600"], "answers": [1, 1, 1, 2]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@itemreset"]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1", "@item 1059 250", "@item 2221 1", "@item 2227 1", "@item 7063 600"], "answers": [1, 1, 1, 1]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1", "@item 2252 1", "@item 1036 400", "@item 4052 1", "@item 7001 50"], "answers": [1, 1, 2, 2]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@itemreset"]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1", "@item 2252 1", "@item 1036 400", "@item 4052 1", "@item 7001 50"], "answers": [1, 1, 2, 1]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1", "@item 2252 1", "@item 1054 450", "@item 943 1200"], "answers": [1, 1, 3, 2]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@itemreset"]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1", "@item 2252 1", "@item 1054 450", "@item 943 1200"], "answers": [1, 1, 3, 1]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1"], "answers": [1, 1, 1]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1"], "answers": [1, 1, 2]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1"], "answers": [1, 1, 3]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "commands": ["@item 503 1"], "answers": [1, 2]},
+        {"npc": "Hat store girl#new30", "map": "alberta", "x": 136, "y": 79, "answers": [2]}
+      ]
+    },
+    // ---- Tourist#thai, alberta 43,244 (upstream/rathena/npc/quests/obb_quest.txt:25-600) ----
+    // The Thai headgear quest by thai_head: 0 below job level 36 (@job starts a Swordman at job level 1) and at 50 (a Novice stops at 10)
+    // with each answer, 1 until rand(1,100) lands
+    // in 7..19 (RO_SCRIPT_RAND=cycle reaches 7 on the 13th roll of that site; fourteen talks), 2 with each answer, 3
+    // with 5 to 41 Meat against the 10, 20 or 40 that rand(1,100) asks (thirty talks: the middle range 12..79 comes
+    // only after about twenty rolls) and a few Well-Baked Cookies to take, 4 without and with the 20 Cookies, 5
+    // overweight and not, 6 three times for its rand(1,3).
+    {
+      "name": "tourist-thai",
+      "sources": ["upstream/rathena/npc/quests/obb_quest.txt:25-600"],
+      "start": [],
+      "steps": [
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 0", "@job 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@jlvl 20"], "answers": [1]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "answers": [2]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 0"], "answers": [3, 1]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 0"], "answers": [3, 2]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 1"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 2"], "answers": [1, 1]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 2"], "answers": [1, 2]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 2"], "answers": [2, 1]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 2"], "answers": [2, 2]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 2"], "answers": [3]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 10", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 5", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 15", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 40", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 39", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 41", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 20", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 19", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 21", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 10", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 5", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 15", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 40", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 39", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 41", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 20", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 19", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 21", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 10", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 5", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 15", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 40", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 39", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 41", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 20", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 19", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 21", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 10", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 5", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 3", "@itemreset", "@item 517 15", "@item 538 3"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 4", "@itemreset"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@item 538 20"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 5", "!fill"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@itemreset"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 6"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 6"]},
+        {"npc": "Tourist#thai", "map": "alberta", "x": 43, "y": 244, "commands": ["@set thai_head 6"]}
+      ]
+    },
+    // ---- Contribution Certificate Vending Machine#ep14_3, morocc 52,197 (upstream/rathena/npc/re/quests/quests_15_1.txt:6270-6430) ----
+    // The base and job EXP exchanges pay by base level bracket (80-90, 91-100, ... 141-150, above): two exchanges at
+    // 80, 91 and 101 to 160 (a Dragon Knight past 99). The crawler's level variants stop short of them: the 16-entry
+    // menu takes their few paths. Then each item exchange, all the exchanges without certificates, overweight, and
+    // below base level 80.
+    {
+      "name": "contribution-vending-machine",
+      "sources": ["upstream/rathena/npc/re/quests/quests_15_1.txt:6270-6430"],
+      "start": ["@str 99", "@item 6685 1000"],
+      "steps": [
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@blvl -19"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@blvl 11"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@job 4252", "@blvl 2"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@blvl 10"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@blvl 10"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@blvl 10"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@blvl 10"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@blvl 10"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@blvl 9"], "answers": [2, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [4, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [5, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [6, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [7, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [8, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [9, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [10, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [11, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [12, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [13, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [14, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [15, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [16, 1, 2]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [1]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@itemreset"], "answers": [16, 1]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [2, 1]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "answers": [3, 1]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["!fill"]},
+        {"npc": "Contribution Certificate Vending Machine#ep14_3", "map": "morocc", "x": 52, "y": 197, "commands": ["@itemreset", "@blvl -98"]}
+      ]
+    },
+    // ---- Goodman#qsk_bs and Akkie#qsk_bs, geffen (upstream/rathena/npc/quests/skills/blacksmith_skills.txt:16-560) ----
+    // The Whitesmith's (Upper 1) side of the two Blacksmith skill quests. Goodman's Greed: refused, taken, then talked
+    // to nearly full (it wants less than 500 weight free) and again at BLACK_SK2 2 and 3; the crawler's Whitesmith
+    // variant is never that heavy. Akkie's Unfair Trick below job level 30 (@job starts at job level 1), then at
+    // BLACK_SK 7 and 8.
+    {
+      "name": "blacksmith-skill-goodman-high",
+      "sources": ["upstream/rathena/npc/quests/skills/blacksmith_skills.txt:471-560"],
+      "start": ["@job 4011"],
+      "steps": [
+        {"npc": "Goodman#qsk_bs", "map": "geffen", "x": 172, "y": 52, "commands": ["@set BLACK_SK2 0"], "answers": [2]},
+        {"npc": "Goodman#qsk_bs", "map": "geffen", "x": 172, "y": 52, "answers": [1]},
+        {"npc": "Goodman#qsk_bs", "map": "geffen", "x": 172, "y": 52, "commands": ["!fill"]},
+        {"npc": "Goodman#qsk_bs", "map": "geffen", "x": 172, "y": 52, "commands": ["@itemreset"]},
+        {"npc": "Goodman#qsk_bs", "map": "geffen", "x": 172, "y": 52, "commands": ["@set BLACK_SK2 2"]},
+        {"npc": "Goodman#qsk_bs", "map": "geffen", "x": 172, "y": 52}
+      ]
+    },
+    // ---- Akkie#qsk_bs as a Whitesmith (see above) ----
+    {
+      "name": "blacksmith-skill-akkie-high",
+      "sources": ["upstream/rathena/npc/quests/skills/blacksmith_skills.txt:16-80"],
+      "start": ["@job 4011"],
+      "steps": [
+        {"npc": "Akkie#qsk_bs", "map": "geffen", "x": 178, "y": 72},
+        {"npc": "Akkie#qsk_bs", "map": "geffen", "x": 178, "y": 72, "commands": ["@jlvl 49", "@set BLACK_SK 7"]},
+        {"npc": "Akkie#qsk_bs", "map": "geffen", "x": 178, "y": 72}
+      ]
+    }
+  ]
+}

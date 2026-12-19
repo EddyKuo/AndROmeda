@@ -1,0 +1,901 @@
+# source: rathena/npc/quests/quests_lighthalzen.txt
+say	[Guard]\nHold it right th--!\nOh. I'm sorry. I didn't\nrealize you were carrying\na pass and had authorization.	[警備兵]\n站住──！\n喔，抱歉。\n我沒注意到你有通行證，是獲准進入的。
+say	[Guard]\nRecently too many people\nhave been traveling between\nUptown and the ghetto, so\nwe've heightened security\naround here. But how can\nso many sneak through us?	[警備兵]\n最近太多人在上城區和貧民區之間來來去去，\n所以我們加強了這一帶的警戒。\n可是怎麼還是有那麼多人偷溜過去呢？
+say	[Guard]\nZzzz... Zzz...\nZZZzzzzzzzzzz...	[警備兵]\n呼……呼……\n呼嚕嚕嚕嚕嚕……
+say	^3355FFThis guard is\ndozing off, so this is\nthe perfect opportunity\nto sneak past him.^000000	^3355FF這個警備兵正在打瞌睡，\n現在正是偷溜過去的好機會。^000000
+say	^3355FFThe guard seems distracted\nand is looking elsewhere. Now's\nyour chance to sneak past him!^000000	^3355FF警備兵好像分心了，正看著別的地方。\n趁現在偷溜過去吧！^000000
+say	[Guard]\nHold it right there!\nI can't permit anyone\nto enter the slums.\nGo back to where you\ncame from, adventurer!	[警備兵]\n站住！\n任何人都不准進入貧民區。\n冒險家，從哪裡來就回哪裡去！
+say	[Guard]\nHold it right there!\nI can't permit anyone to\nenter Uptown Lighthalzen!\nIf you don't have a pass,\nthen move on out of here!	[警備兵]\n站住！\n任何人都不准進入里希塔樂鎮上城區！\n沒有通行證的話就快離開這裡！
+say	[Fishbone]\nOh hey, it's you!\nNow, listen. If you wanna\nget into Regenschirm again,\nyou gotta enter that Sewer Pipe\nthat's like, northeast from me.\nIt's gross, but you gotta...	[彼士本]\n喔，嘿，是你啊！\n聽好，如果你想再進雷根貝勒，\n就得從我東北邊那根下水道管子進去。\n雖然很噁心，但你非進去不可……
+say	[Fishbone]\nAnyway, good luck in\nwhatever it is you're doing\nhere in Lighthalzen. Oh, and\nbe real careful! Something\nshadier than me is going\non in this big city~	[彼士本]\n總之，不管你在里希塔樂鎮做什麼，祝你好運。\n喔，還有，千萬要小心！\n這座大城市裡有比我還要見不得人的事正在發生～
+say	[Fishbone]\nWhat...?\nIs there something\non my face? Quit looking\nat me and let me do my work.	[彼士本]\n幹嘛……？\n我臉上有東西嗎？\n別看了，讓我好好做事。
+say	[Fishbone]\nHey. Hey you.\nYou're still looking\nat me. Quit it. I'm busy\nhere and you're bothering me.	[彼士本]\n喂，喂，就是你。\n你還在看我。別看了。\n我在忙，你很煩耶。
+say	[Fishbone]\nSeriously, you are\nstarting to really get\non my nerves! What could\nyou possibly want from me?!	[彼士本]\n說真的，你開始讓我很火大了！\n你到底想從我這裡得到什麼？！
+say	[{*}]\nNothing really.\nI just feel like\nwatching you work.\nWhat exactly are you\ndoing anyway, huh?	[{*}]\n沒什麼啊。\n我只是想看你工作。\n話說你到底在做什麼啊？
+say	[Fishbone]\nHey! If I could just show\nyou what I'm doing, I wouldn't\nbe so uptight about you looking\nat what I'm doing, now would I?	[彼士本]\n喂！如果我做的事可以給你看，\n我還會這麼在意你盯著我嗎？\n你說是不是？
+say	[{*}]\nNah...\nI just think\nyou're uptight\nin general.	[{*}]\n不是啦……\n我只是覺得你本來就很神經質。
+say	[Fishbone]\nMuthafruit!\nSo you're just\ngonna sit and watch\nme all day?! Fine! Then\nI'll just ignore you, jerk!	[彼士本]\n去你的！\n你就打算整天坐在這裡盯著我看？！\n好啊！那我就不理你，混蛋！
+say	[Fishbone]\n...\n......\nDamn it!\nThis is really\nticking me off! Why\ndon't you go away?!	[彼士本]\n……\n…………\n可惡！\n真的快把我氣死了！\n你怎麼還不走開啊？！
+say	[{*}]\nWell, I was also\nwondering why you're\nworking in a place that's\nso, um... depressing.	[{*}]\n嗯，我也很好奇，\n你為什麼要在這麼……\n呃……陰沉的地方工作。
+say	[Fishbone]\nAlright, fine!\nBut once I tell you\nwhat I do here, you're\noutta here! Okay? Now,\nyour lips are frickin' sealed.\nSee, what I do is kinda illegal.	[彼士本]\n好啦，好啦！\n但我告訴你我在做什麼之後，你就給我滾！懂嗎？\n還有，你的嘴巴給我閉緊。\n因為我做的事有點不合法。
+say	[Fishbone]\nI provide routes that let\npeople enter Lighthalzen,\nor even go anywhere in this\ncity, without authorization.\nHell, I could even get you\ninto that Laboratory...	[彼士本]\n我負責提供門路，\n讓人不用許可就能進入里希塔樂鎮，\n甚至是城裡的任何地方。\n真要說的話，我連那個研究所都能把你弄進去……
+say	[{*}]\nW-wait!\nLaboratory?!\nAre you serious?\nCan you get me\ninto that place?	[{*}]\n等、等一下！\n研究所？！\n你是說真的嗎？\n你能帶我進那個地方？
+say	[Fishbone]\nSonuva--You're not\ngonna leave me alone,\nare you? Look, you seem\nokay, even if you are kinda\nstubborn, kid. But I don't trust\nor serve strangers, period.	[彼士本]\n可惡──你是不打算放過我了是吧？\n聽著，小鬼，你雖然有點固執，\n但看起來還算不錯。\n可是我不信任陌生人，也不幫陌生人，就這樣。
+say	[{*}]\nBut isn't there\nanything I can do\nso you can help me\nget into the Laboratory?	[{*}]\n難道就沒有什麼事是我能做的，\n讓你幫我進研究所嗎？
+say	[Fishbone]\nNo way, no how.\nNo matter how much you\nbeg, I can't take a chance\nand just trust anyone who\nwants to know a secret\nroute. Now get outta here!	[彼士本]\n不行，門都沒有。\n不管你怎麼求，我都不能冒險\n隨便相信想知道祕密通道的人。\n現在給我滾！
+say	[{*}]\nPlease...\nPlease tell me\nhow I can get inside\nthe Laboratory. I'm...\nI'm begging you!	[{*}]\n拜託……\n拜託告訴我怎麼進研究所。\n我……我求求你了！
+say	[Fishbone]\nNo! Now shaddup\nand stop begging, okay?\nYou're only embarassing\nyourself! Good grief...	[彼士本]\n不行！給我閉嘴，別再求了好嗎？\n你只是在丟自己的臉！\n真受不了……
+say	[{*}]\nWhy won't you\nheeeeelp meee?\nPleeeeeeeease~\nYou're the only one\nwho knoooooows~	[{*}]\n你為什麼不肯幫我嘛～？\n拜託拜託拜託～\n只有你知道嘛～
+say	[Fishbone]\nYeesh, you're a nutty\nkid. Look, ''no'' means\n''no.'' That's it. That's\nfinal. How many times do\nyou gotta make me spell it out?	[彼士本]\n唉唷，你這小鬼真是瘋了。\n聽好，「不行」就是「不行」。\n就這樣，沒得商量。\n你到底要我講幾次？
+say	[{*}]\nBut there's gotta\nbe something I can\ndo so you'll help me?\nTh-that's the way i-it\nalways w-works. You\ncan't just-- You c-can't...	[{*}]\n可、可是一定有什麼事是我能做的，\n讓你願意幫我吧？\n一、一向都是這樣的啊。\n你、你不能就這樣……你不能……
+say	[Fishbone]\nAlright, you got me.\nBut if I'm gonna risk\nmy life to help you get\ninto that Laboratory I want\nsomething in return. Okay?	[彼士本]\n好啦，算你厲害。\n不過既然我要冒著生命危險幫你進研究所，\n我總得拿點回報吧？懂嗎？
+say	[Fishbone]\nAll you need to do is\ncome back here with\n^FF000071,381,305,294,921,000 zeny^000000.\nThen I'll give you all the help\nyou need. Alright, good luck\nto you, brave adventurer.	[彼士本]\n你只要帶著\n^FF000071,381,305,294,921,000 Zeny^000000\n回來這裡就行了。\n到時候你需要什麼幫助我都給你。\n好啦，勇敢的冒險家，祝你好運。
+say	[{*}]\nYou're joking right?!\nThere's no way I can ever\nget that much zeny! I'd...\nI'd have to at least take\nover the world or, or...	[{*}]\n你在開玩笑吧？！\n我怎麼可能弄到那麼多Zeny！\n我……我至少得先征服世界，或者，或者……
+say	[Fishbone]\nGood point.\nFine, maybe that\nprice is a little high.\nI'll just cut it in half,\nthen. Still want my\nhelp? Then bring me...	[彼士本]\n說得也是。\n好吧，這價錢可能是高了點。\n那我就砍一半好了。\n還想要我幫忙嗎？那就帶……
+say	[Fishbone]\n \n \n...^FF000020 Jellopy^000000.	[彼士本]\n \n \n……^FF000020個傑勒比結晶^000000來。
+say	[Fishbone]\nGosh.\nIt's like I'm\ndoing this for free...	[彼士本]\n天啊。\n這跟免費幫你有什麼兩樣……
+menu	No! It's impossible!	不要！這不可能！
+say	[Fishbone]\nAlright, then\nbring me back a\ntotal of 20 Jellopy.\nBut you gotta have\nexactly 20 Jellopy on\nyou, okay? Seeya pal~	[彼士本]\n好吧，那就帶20個傑勒比結晶回來。\n不過你身上要剛好帶20個傑勒比結晶，\n知道嗎？待會見啦，朋友～
+say	[Fishbone]\nWhat are you--\nOkay, now you're the\none who's joking around.\nLook, it's either bring me\n20 Jellopy or 71,381,3--\nwhatever number I said-- zeny!	[彼士本]\n你在說什麼──\n好啦，現在換你在開玩笑了。\n聽好，要嘛帶20個傑勒比結晶來，\n要嘛帶71,381,3──\n我剛剛說的那個數字的──Zeny來！
+say	[Fishbone]\nSo...\nDid you bring\nthe stuff?	[彼士本]\n所以……\n東西帶來了嗎？
+menu	I'm still working on it.	我還在準備。
+menu	Here you go!	拿去吧！
+menu	Um... Stuff?	呃……東西？
+say	[Fishbone]\nStill working on it?\nOkay, I know I didn't\nask you for very much,\nbut gimme some respect\nand get serious about it!\nIt's 20 friggin' Jellopies!	[彼士本]\n還在準備？\n好啦，我知道我要的東西不多，\n但你也給我一點尊重，認真一點好嗎！\n才20個傑勒比結晶而已啊！
+say	[Fishbone]\nUh...\nI said 20 Jellopies,\ndidn't I? This ain't\nenough pal, so go out\nand get some more!	[彼士本]\n呃……\n我說的是20個傑勒比結晶吧？\n朋友，這樣不夠，\n再去多弄一些來！
+say	[Fishbone]\nOoh. Hey, good work.\nOkay, I can see you're\nthe reliable type. A deal\nis a deal, so I'll tell you\nhow you can get inside\nthat Laboratory.	[彼士本]\n喔，嘿，做得好。\n好，看得出來你是可靠的人。\n說好的就是說好的，\n我就告訴你怎麼進那個研究所。
+say	[Fishbone]\nNow, if you're wondering\nwhy I don't got much qualm\nagainst helping you, it's\nbecause I used to work in\nthe Laboratory... But then\nthey laid me off unfairly.	[彼士本]\n如果你在想我為什麼這麼爽快就幫你，\n那是因為我以前在研究所工作……\n後來他們很不公平地把我解雇了。
+say	[Fishbone]\nAnyway, anything I can\ndo to cause them trouble\nis good in my book. Let me\nget some stuff ready and\nthen I'll tell you what you\nreally need to know.	[彼士本]\n總之，只要能給他們找麻煩，\n我都覺得是好事。\n讓我準備一下東西，\n再告訴你真正需要知道的事。
+say	[Fishbone]\nWhat the...?\nHow could you forget\nsomething like that?\nAnyway, I asked you to\nbring 20 Jellopies.	[彼士本]\n搞什麼……？\n這種事你怎麼會忘記？\n總之，我叫你帶20個傑勒比結晶來。
+say	[Fishbone]	[彼士本]
+say	way to get into Regenschrim\nLab. However, I do know of\nthis secret maze that should\nget you there. Still, if you're\nwilling and ready to go...	進雷根貝勒研究所的正規門路我是不知道。\n不過我知道一個祕密迷宮，應該能讓你到那裡。\n如果你願意，也準備好出發的話……
+say	Okay...\nAre you ready now?\nI'm gonna send you\nsomeplace where you\ncan find the Lab entrance.	好……\n你準備好了嗎？\n我要把你送到一個能找到研究所入口的地方。
+say	[Fishbone]\nEh...?\nAlright, it's\nnot a problem.\nJust take your time.	[彼士本]\n誒……？\n好吧，沒問題。\n你慢慢來。
+say	[Fishbone]\nGreat!\nOkay then,\nhere we go!	[彼士本]\n太好了！\n好，那我們出發吧！
+say	[Fishbone]\nHm, you must not have\naccomplished whatever	[彼士本]\n嗯，看來你還沒完成
+say	it is you need to do in the\nRegenschirm Laboratory yet.	你在雷根貝勒研究所要做的事吧。
+say	it was you were doing\nin the Laboratory. Do	你在研究所裡要做的事吧。
+say	you want me to send\nyou there again?	要我再送你過去嗎？
+say	[Fishbone]\nGeez, you must have\nreally had a hard time\nthere. Okay, well, when\nyou're ready to go there,\njust let me know, got it?	[彼士本]\n唉，你在那裡一定吃了不少苦頭。\n好吧，等你準備好要去的時候，\n跟我說一聲，知道嗎？
+say	[Fishbone]\nGot a lot of\nspirit in you,\ndon't you? Heh!\nI like you style~\nGet ready, 'cuz\nhere we go...!	[彼士本]\n你還真有幹勁啊？嘿！\n我欣賞你的作風～\n準備好，因為我們要出發囉……！
+say	[Fishbone]\nHey, you came back!\nGood, I was starting\nto get a little worried\nabout what happened to\nyou. So did you get what\nyou wanted over there?	[彼士本]\n嘿，你回來了！\n太好了，我還有點擔心你出了什麼事。\n那你在那裡拿到你想要的東西了嗎？
+say	[{*}]\nYeah...\nI hope so,\nanyway.	[{*}]\n嗯……\n至少我希望是這樣。
+say	[Fishbone]\nGood! Whatever you did,\nI hope it messes them up big\ntime! I usedta be a respected\nscientist for Regenschirm till\nthey laid me off! Serves those\nungrateful jerkoffs right!	[彼士本]\n太好了！不管你做了什麼，\n希望能讓他們吃個大虧！\n我以前可是雷根貝勒受人尊敬的科學家，\n直到被他們解雇！\n那些忘恩負義的混蛋活該！
+say	[Fishbone]\nThen again, my current\nline of work seems to suit\nme much better. And I don't\ngotta worry about formulas\nand algorithms anymore.	[彼士本]\n話說回來，我現在這份工作好像更適合我。\n而且再也不用煩惱什麼公式和演算法了。
+say	[Fishbone]\nOh yeah, the place you\njust went to? There's a\nsecret path the Laboratory\nthere. If you want, I can\nsend you back there. So\nwhat do you say?	[彼士本]\n喔對了，你剛剛去的那個地方？\n那裡有條通往研究所的祕密通道。\n你想要的話，我可以再送你過去。\n怎麼樣？
+menu	No thanks~	不用了，謝謝～
+say	[Fishbone]\nOkay then, here\nwe go! Good luck\nto you, buddy.	[彼士本]\n好，那我們出發吧！\n祝你好運，老兄。
+say	[Fishbone]\nAlright, it's your\nchoice. Oh, and that\npass you have should\nlet you into the Laboratory\nanyway. Good luck to you, pal.	[彼士本]\n好吧，你自己決定。\n喔，還有，反正你那張通行證應該也能讓你進研究所。\n祝你好運，朋友。
+say	[Fishbone]\nHeya pal!\nIt's been a while.\nYou doin' good? I'm\njust peachy, thanks~	[彼士本]\n嘿，朋友！\n好久不見。\n你過得好嗎？我好得很，謝啦～
+say	Hey kid, get\noutta here! Can't\nyou tell I'm dealin'\nin something shady\nhere? This is no place\nfor baby faced guys like you!	喂，小鬼，滾出去！\n你看不出來我在這裡做見不得人的買賣嗎？\n這裡不是你這種娃娃臉該來的地方！
+say	^3355FFThere are a bunch\nof files scattered\non the ground.^000000	^3355FF地上散落著一堆文件。^000000
+say	^3355FFThere are a bunch\nof files scattered\non the ground. They\nseem to contain all\nsorts of information,\nbut they're all mixed up.^000000	^3355FF地上散落著一堆文件。\n裡面似乎有各式各樣的資料，\n但全都混在一起。^000000
+menu	Rummage through the files.	翻找文件。
+say	^3355FFWhile you are\nrummaging through\nthe files, a Red Key\ndrops to the ground\nwith a clink. You decide\nto keep this ^000000Red Key^3355FF.^000000	^3355FF你翻找文件的時候，\n一把紅色鑰匙「鏘」的一聲掉在地上。\n你決定收下這把^000000紅色鑰匙^3355FF。^000000
+say	^3355FFThis is the place\nwhere you found the\n^000000Red Key^3355FF while you were\nlooking through the files\nscattered on the ground.^000000	^3355FF這裡就是你翻找地上散落的文件時，\n找到^000000紅色鑰匙^3355FF的地方。^000000
+say	^3355FFThis picture hanging\non the wall catches\nyour attention for some\ninexplicably strange reason.^000000	^3355FF不知為何，\n牆上掛的這幅畫莫名吸引了你的注意。^000000
+menu	Look behind picture.	看看畫的後面。
+say	^3355FFYou push and pull\nwith all your strength,\nbut the picture won't\nbudge. If it's too hard\nto move, there must be\nsomething hidden behind it.^000000	^3355FF你使盡全力又推又拉，\n但畫還是紋風不動。\n這麼難移動，\n後面一定藏著什麼東西。^000000
+say	^3355FFYou push and pull\nwith all your strength,\nbut this picture is too\nhard to move with just\nbrute strength alone.^000000	^3355FF你使盡全力又推又拉，\n但光靠蠻力實在很難移動這幅畫。^000000
+say	^3355FFYou take the\nJackknife, thrust\nit under the picture\nand twist it in order to\npry the picture off the wall.^000000	^3355FF你拿出折疊刀，插進畫的下緣，\n用力一扭，想把畫從牆上撬下來。^000000
+say	^3355FFBehind the picture, you\nfind that the following\nnumbers are written:^000000\n 	^3355FF你發現畫的後面寫著以下數字：^000000\n 
+say	4 3 2 9 1 6 8 2 7	4 3 2 9 1 6 8 2 7
+say	3 6 4 1 2 8 7 1 5	3 6 4 1 2 8 7 1 5
+say	4 9 3 7 6 2 8 6 6	4 9 3 7 6 2 8 6 6
+say	^3355FFUnfortunately,\ndoing that apparently\nwasn't enough to move\nthe picture. Perhaps you\nshould try something else.^000000	^3355FF可惜這樣似乎不足以移動這幅畫。\n或許該試試別的方法。^000000
+say	^3355FFThe following numbers\nwere written behind the\npicture. If they were hidden,\nthese numbers must have\nsome kind of importance.^000000\n 	^3355FF畫的後面寫著以下數字。\n既然特地藏起來，\n這些數字一定有什麼重要的意義。^000000\n 
+say	^3355FFThere is a picture\nhanging on the wall.^000000	^3355FF牆上掛著一幅畫。^000000
+menu	Look beneath picture.	看看畫的下面。
+say	^3355FFThere are some\nnumbers behind the\npicture, but now there is\nno need to memorize them.^000000	^3355FF畫的後面有一些數字，\n不過現在已經不需要記住了。^000000
+say	^3355FFThe drawer here\nlooks interesting,\nbut it's locked and\nyou can't open it.^000000	^3355FF這裡的抽屜看起來很有意思，\n但上了鎖，打不開。^000000
+say	^3355FF The drawer here\nlooks interesting, but\nit's locked. Hopefully, you\ncan figure how to open it.^000000	^3355FF這裡的抽屜看起來很有意思，\n但上了鎖。\n希望你能想出打開它的辦法。^000000
+say	^3355FFYou insert the Red Key\ninto the lock and open the\ndrawer. Inside, you find a\n^000000Jackknife^3355FF that you decide\nto take. After all, it might\nbe handy sometime.^000000	^3355FF你把紅色鑰匙插進鎖孔，打開了抽屜。\n你在裡面找到一把^000000折疊刀^3355FF，決定帶走。\n說不定哪天會派上用場。^000000
+say	^3355FFUnfortunately, you\ncan't open or break\nthe lock on the drawer\nby doing that. You need\nto try something else.^000000	^3355FF可惜這樣做沒辦法打開或破壞抽屜的鎖。\n你得試試別的方法。^000000
+say	^3355FFThis is the drawer\nin which you found the\n^000000Jackknife^3355FF. It is now empty\nand devoid of purpose.^000000	^3355FF這就是你找到^000000折疊刀^3355FF的抽屜。\n現在裡面空空如也，毫無用處。^000000
+say	^3355FFYou've found a chest\nwith an axe laid on\ntop. The axe's purpose\nis completely utilitarian\nand isn't suited for battle.^000000	^3355FF你發現一個箱子，上面放著一把斧頭。\n這把斧頭純粹是工具，\n不適合拿來戰鬥。^000000
+say	^3355FFYou've found a chest,\nbut more importantly,\nthere is a utility Axe\nlaid on top of it.^000000	^3355FF你發現一個箱子，\n更重要的是，上面放著一把工具斧。^000000
+menu	Take the utility Axe.	拿走工具斧。
+say	^3355FFWithout shame or\nan ounce of guilt, you\npick up the utility ^000000Axe^3355FF\nand claim it as your own.^000000	^3355FF你毫不害臊、毫無罪惡感地\n拿起那把工具^000000斧頭^3355FF，\n據為己有。^000000
+say	^3355FFThis is just a normal\nchest. There used to be\na utility ^000000Axe^3355FF on top of\nit until you picked it up.^000000	^3355FF這只是個普通的箱子。\n在你拿走之前，\n上面原本放著一把工具^000000斧頭^3355FF。^000000
+say	^3355FFYou have\nfound a shabbily\nconstructed barrel.^000000	^3355FF你發現一個做工粗糙的木桶。^000000
+say	^3355FFYou have\nfound a shabbily\nconstructed barrel.\nYou sense that there's\nsomething inside, but\nyou need something to\nsmash the barrel open.^000000	^3355FF你發現一個做工粗糙的木桶。\n你感覺裡面好像有東西，\n但需要工具才能把木桶砸開。^000000
+say	^3355FFAxe in hand, you lift\nit above your head and\nswing it downwards,\nsmashing off the top of\nthe barrel. Inside, you find a\nbox topped with a metal plate.^000000	^3355FF你手握斧頭高舉過頭，用力往下一揮，\n砸開了木桶的頂蓋。\n你在裡面發現一個蓋著金屬板的盒子。^000000
+say	^3355FFThe numbers one\nthrough nine are\netched on the surface\nof the metal plate on\ntop of the box you found,\nlike some kind of keypad...^000000	^3355FF你找到的盒子上蓋著一塊金屬板，\n表面刻著1到9的數字，\n就像某種密碼鍵盤……^000000
+say	^3355FFDoing that probably won't\nbreak open this keg. You'll\nneed to try something else.^000000	^3355FF這樣做大概砸不開這個木桶。\n你得試試別的方法。^000000
+say	^3355FFYou decide to enter\nsome numbers into the\nmetallic keypad. Remember,\nyou can only enter single\ndigit numbers at one time...^000000	^3355FF你決定在金屬鍵盤上輸入數字。\n記住，一次只能輸入一位數……^000000
+say	^3355FFNothing happened...^000000	^3355FF什麼事都沒發生……^000000
+say	^3355FFYou decide to enter\nsome numbers into the\nnumberpad etched on the\nmetal plate on top of the box\nyou found inside the keg.^000000	^3355FF你決定在木桶裡那個盒子的金屬板上，\n用刻在上面的數字鍵盤輸入數字。^000000
+say	^3355FFThe metal plate slides\nopen and you find a key\nKey inside the box. You\nto keep this ^000000Yellow Key^3355FF.^000000	^3355FF金屬板滑開，你在盒子裡發現一把鑰匙。\n你決定收下這把^000000黃色鑰匙^3355FF。^000000
+say	^3355FFNothing happened.\nIt's likely that you did not\nenter the correct numbers.^000000	^3355FF什麼事都沒發生。\n你輸入的數字可能不對。^000000
+say	^3355FFThis is the box with\nthe keypad in which you\nfound the ^000000Yellow Key^3355FF.\nThe box is now empty.^000000	^3355FF這就是你找到^000000黃色鑰匙^3355FF的密碼盒。\n盒子現在已經空了。^000000
+say	^3355FFThis is a box\ntopped with a metal\nplate that looks like\na crudely made keypad.^000000	^3355FF這是一個蓋著金屬板的盒子，\n看起來像是做工粗糙的密碼鍵盤。^000000
+say	^3355FFThis is a noisily\noperating huge machine\nwith a front panel that has\na strange mark. There is a\nkeyhole on the machine\nright next to this panel.^000000	^3355FF這是一台運轉中、噪音很大的巨型機器，\n前方面板上有個奇怪的標記。\n面板旁邊的機器上有一個鑰匙孔。^000000
+say	^3355FFNothing happened.\nYou probably need\nto find the right key to\ninsert into the keyhole.^000000	^3355FF什麼事都沒發生。\n你大概得找到正確的鑰匙插進鑰匙孔。^000000
+say	^3355FFYou insert the\nYellow Key into the\nkeyhole and turn it,\ncausing the machine\nto sputter and deactivate.^000000	^3355FF你把黃色鑰匙插進鑰匙孔一轉，\n機器發出幾聲噗噗聲後停了下來。^000000
+say	^3355FFYou notice that the\n^000000Status Light ^3355FFnext to the\nbed has now turned off.^000000	^3355FF你注意到床邊的^000000狀態燈^3355FF已經熄滅了。^000000
+say	^3355FFIt's a giant machine.^000000	^3355FF這是一台巨型機器。^000000
+say	^3355FFThe Status Light is\non. It looks like there's\nsomething inside the\nbulb, but you can't get\nnear it since it generates\nincredibly scorching heat.^000000	^3355FF狀態燈亮著。\n燈泡裡好像有什麼東西，\n但它散發出驚人的高熱，你根本無法靠近。^000000
+say	^3355FFNow, if you could\nsomehow shut down the\nPower Generator in this\nroom, the bulb would be\ncool enough for you to touch...^000000	^3355FF如果能想辦法關掉這個房間的發電機，\n燈泡應該就會冷卻到可以碰觸了……^000000
+say	The Status Light\nis now off and the\nbulb has cooled down.	狀態燈已經熄滅，燈泡也冷卻了。
+menu	Smash the light bulb.	砸破燈泡。
+say	^3355FFYou smash the\nStatus Light's bulb\nand discover another key.\nYou obtained a ^000000Black Key^3355FF.^000000	^3355FF你砸破狀態燈的燈泡，發現了另一把鑰匙。\n你獲得了^000000黑色鑰匙^3355FF。^000000
+say	^3355FFYou find the remains\nof a broken light bulb.^000000	^3355FF你發現一個破燈泡的殘骸。^000000
+say	^3355FFYou've found\na completely\ncluttered desk.^000000	^3355FF你發現一張亂七八糟的書桌。^000000
+menu	On the desk	書桌上
+menu	Under the desk	書桌底下
+menu	Desk drawer	書桌抽屜
+say	^3355FFVarious documents,\nbooks and lab equipment\nare scattered on the desk.\nBut none of them seem\nall that useful right now.^000000	^3355FF書桌上散落著各種文件、書籍和實驗器材。\n但現在看起來都沒什麼用。^000000
+say	^3355FFUnder this desk, of\nall conceivable places,\nyou find a ^000000Short Stick^3355FF\nthat you decide to keep.\nYou never know when\nyou'll need one of those.^000000	^3355FF在這張書桌底下，\n這個誰也想不到的地方，\n你找到一根^000000短棍^3355FF，決定收下。\n誰知道什麼時候會用得上呢。^000000
+say	^3355FFThis is where you\nfound your ^000000Short Stick^3355FF.\nSadly, there are no more\nhidden treasures for you to\ndiscover beneath this desk.^000000	^3355FF這就是你找到^000000短棍^3355FF的地方。\n可惜這張書桌底下\n已經沒有其他寶物等你發掘了。^000000
+say	^3355FFThe desk drawer is\nlocked and probably\nwith good reason. After all,\nyou just tried to invade this\nprivate and intimate space.^000000	^3355FF書桌抽屜上了鎖，\n而且大概有充分的理由。\n畢竟你剛剛可是想闖進別人私密的空間。^000000
+say	^3355FFYou're back at the\nmessy desk which\nis probably used by\na high ranking executive\nwho has someone else\ndo his desk tidying for him.^000000	^3355FF你回到那張凌亂的書桌前。\n這張桌子的主人大概是個高層主管，\n平常都叫別人幫他整理桌子。^000000
+say	^3355FFAlas, no matter how much\nyou rummage through it,\nthe clutter on the desk\nproves to be useless to you.^000000	^3355FF唉，不管你怎麼翻，\n桌上那堆雜物對你都毫無用處。^000000
+say	^3355FFAn issue of the\nDancer magazine,\n''Harmonic Lick'' catches\nyour eye, but you really\nshouldn't be interested\nin that publication just\nbecause of the pictures.^000000	^3355FF一本舞孃雜誌《和弦挑逗》吸引了你的目光，\n但你真的不該只因為裡面的照片\n就對這本刊物感興趣。^000000
+say	^3355FFAn issue of the female\nentertainment magazine,\n''Magnum Break'' catches\nyour eye, but adventurers\nhave no time to look at\npictures of beautiful men.^000000	^3355FF一本女性娛樂雜誌《怒爆》吸引了你的目光，\n但冒險家可沒時間看美男子的照片。^000000
+say	^3355FFUnder the desk, you\ndiscover another Short\nStick which happens to\nfit perfectly into the other\nShort Stick you found earlier.	^3355FF你在書桌底下又發現一根短棍，\n剛好能和你之前找到的短棍完美接合。
+say	^3355FFYou combine the two\nlesser sticks to create\na stick that is superior\nto the sum of its parts.\nYou are now the proud\nbearer of a ^000000Long Stick^3355FF.^000000	^3355FF你把兩根小棍子接在一起，\n做出一根比兩者加起來還要厲害的棍子。\n你現在是一根^000000長棍^3355FF的驕傲主人了。^000000
+say	^3355FFThis desk drawer is\nlocked shut and probably\nalways will be. It's likely\nthat nothing really valuable\nis inside, aside from perhaps\na hip flask or a candy stash.	^3355FF這個書桌抽屜鎖得死緊，\n大概永遠都打不開了。\n裡面應該也沒什麼值錢的東西，\n頂多是個隨身酒壺或藏起來的糖果。
+say	^3355FFThis desk is cluttered\nwith all sorts of random\nobjects, but such is its\ndestiny as office equipment.^000000	^3355FF這張書桌上堆滿了各種雜物，\n不過身為辦公用品，這就是它的宿命。^000000
+say	^3355FFThere's part of a newspaper\nhere, but it's only the Comics\nsection which, of course, isn't\ninformative enough for world\nsavvy adventurers like you.^000000	^3355FF這裡有一部分報紙，\n但只有漫畫版，\n對你這種見多識廣的冒險家來說\n當然沒什麼參考價值。^000000
+say	^3355FFThis is where you found\none of two Short Sticks\nto make your ^000000Long Stick^3355FF.\nThere isn't anything else\nunder here, so it's impossible\nto make your stick any longer.^000000	^3355FF這就是你找到兩根短棍之一、\n做出^000000長棍^3355FF的地方。\n這底下已經沒有別的東西了，\n你的棍子不可能再更長了。^000000
+say	^3355FFThis desk drawer is\nlocked very securely.\nThe owner of this desk\nwas wise to provide a\nmeasure of drawer security.\nBut why put sticks under the\ndesk? This is most curious...^000000	^3355FF這個書桌抽屜鎖得非常牢固。\n桌子的主人很聰明，懂得替抽屜做好防護。\n但為什麼要把棍子放在桌子底下？\n真是太奇怪了……^000000
+say	^3355FFYou've found a bed\nin which the sheets\nare slovenly arranged.^000000	^3355FF你發現一張床，床單亂七八糟的。^000000
+menu	On the bed	床上
+menu	Under the bed	床底下
+say	^3355FFNo one's in the bed\nand if you climbed in,\nyou'd just be alone. For\nsome people, this may\nbe an immutable truth.^000000	^3355FF床上沒有人，\n就算你爬上去，也只會是一個人。\n對某些人來說，這或許是不變的真理。^000000
+say	^3355FFUnder the bed, you\ndiscover a ^000000Short Stick^3355FF\nwhich you decide to\nkeep. You never know\nwhen certain, seemingly\nuseless objects will save you.^000000	^3355FF你在床底下發現一根^000000短棍^3355FF，決定收下。\n誰知道某些看似沒用的東西，\n什麼時候會救你一命。^000000
+say	^3355FFUnder the bed, you\ndiscover another Short\nStick which happens to\nfit perfectly into the other\nShort Stick you found earlier.	^3355FF你在床底下又發現一根短棍，\n剛好能和你之前找到的短棍完美接合。
+say	^3355FFIn a distant and\ndusty corner beneath\nthe bed, you manage to\nspot an object. If only you\ncould reach it somehow...^000000	^3355FF在床底下遙遠又滿是灰塵的角落，\n你瞥見了一樣東西。\n要是能想辦法搆到就好了……^000000
+say	^3355FFYou try to reach\nthe object by using\nyour Short Stick. After\na few attempts, you had no\nchoice but to admit that your\nstick just wasn't long enough.^000000	^3355FF你試著用短棍去搆那樣東西。\n試了幾次之後，\n你不得不承認你的棍子就是不夠長。^000000
+say	^3355FFUnfortunately,\nwhatever you used to\ntry to reach the object\ndidn't work. You'll have\nto think of something else.^000000	^3355FF可惜，不管你用什麼去搆那樣東西都沒用。\n你得想想別的辦法。^000000
+say	^3355FFYou find a messy\nbed that may be more\nthan meets the eye.^000000	^3355FF你發現一張凌亂的床，\n它可能沒有表面上那麼簡單。^000000
+say	^3355FFWith Long Stick in\nhand, you manage to\nreach the object and drag\nit under the bed towards you.\nYou now possess the ^000000Cube^3355FF\nthat was under the bed.^000000	^3355FF你拿著長棍，成功搆到那樣東西，\n把它從床底下拖了出來。\n你現在擁有床底下那個^000000立方體^3355FF了。^000000
+say	^3355FFThis is where you\nmanaged to find some\nsort of strange ^000000Cube^3355FF.^000000	^3355FF這就是你找到那個奇怪^000000立方體^3355FF的地方。^000000
+say	^3355FFYou see an empty\nbottle and a goblet.\nIt looks like you\nmissed the party.^000000	^3355FF你看到一個空瓶子和一個高腳杯。\n看來你錯過了派對。^000000
+menu	Examine the goblet.	檢查高腳杯。
+say	^3355FFInside the goblet,\nyou find a ^000000Rusty Key^3355FF\nwhich you decide to keep.\nHowever, you'll need to get\nrid of that rust somehow.\nPerhaps you can dip the key\nin some corrosive chemical?^000000	^3355FF你在高腳杯裡發現一把^000000生鏽的鑰匙^3355FF，決定收下。\n不過你得想辦法除掉上面的鏽。\n或許可以把鑰匙泡進某種腐蝕性的藥劑裡？^000000
+say	^3355FFThis is the goblet where\nyou found that ^000000Rusty Key^3355FF.^000000	^3355FF這就是你找到^000000生鏽的鑰匙^3355FF的高腳杯。^000000
+say	^3355FFThis is goblet cup where\nyou found that ^000000Rusty Key^3355FF.^000000	^3355FF這就是你找到^000000生鏽的鑰匙^3355FF的高腳杯。^000000
+say	^3355FFThere is a bottle\ncontaining slightly\ncorrosive chemicals\nthat is sitting on the ledge.^000000	^3355FF窗台上放著一瓶帶有輕微腐蝕性的藥劑。^000000
+say	^3355FFWhatever you tried to\npour the chemicals on\nwasn't affected at all.\nYou should try pouring the\nchemicals on something else.^000000	^3355FF不管你把藥劑倒在什麼東西上，\n都完全沒有反應。\n你應該試著倒在別的東西上。^000000
+say	^3355FFPouring the chemicals\non the Rusty Key removes\nthe rust, making it usable\nagain. Now that it is clean,\nthe Rusty Key has become\na sparkling ^000000Green Key^3355FF.^000000	^3355FF你把藥劑倒在生鏽的鑰匙上，鏽被除掉了，\n鑰匙又能用了。\n清乾淨之後，生鏽的鑰匙變成了\n一把閃閃發亮的^000000綠色鑰匙^3355FF。^000000
+say	^3355FFThese are the chemicals\nthat you used to clean the\nRusty Key so that it was\nrestored to its original glory,\nbecoming the ^000000Green Key^3355FF.^000000	^3355FF這就是你用來清洗生鏽鑰匙的藥劑，\n它讓鑰匙恢復原本的光彩，\n變成了^000000綠色鑰匙^3355FF。^000000
+say	^3355FFYou've found a\ncabinet that contains\nmany drawers. Perhaps\nsomething useful is inside?	^3355FF你發現一個有很多抽屜的櫃子。\n裡面會不會有什麼有用的東西？
+say	^3355FFUnfortunately, the\ncabinet has been locked.\nYou'll need the right key\nin order to open the drawers.^000000	^3355FF可惜櫃子上了鎖。\n你需要正確的鑰匙才能打開抽屜。^000000
+say	^3355FFYou take the Green Key\nand finds that it fits into\none of the drawer keyholes.\nYou open the drawer and\nobtain a strange ^000000Polygon^3355FF.^000000	^3355FF你拿出綠色鑰匙，\n發現它剛好能插進其中一個抽屜的鑰匙孔。\n你打開抽屜，得到一個奇怪的^000000多邊形^3355FF。^000000
+say	^3355FFWhatever you tried\ndid not succeed in\nopening this cabinet.\nThink. Think of how\nlocks are unlocked...\nThen you'll find the\nanswer you seek.^000000	^3355FF你剛才試的方法沒能打開這個櫃子。\n想一想，想想鎖是怎麼打開的……\n你就會找到想要的答案。^000000
+say	^3355FFThis is the locker\nwhere you used the\nGreen Key to open one\nof the Drawers and obtained\na ^000000Polygon^3355FF. You're pretty happy\nwith your Polygon and don't\nneed to open the other drawers.^000000	^3355FF這就是你用綠色鑰匙打開其中一個抽屜、\n得到^000000多邊形^3355FF的櫃子。\n你對這個多邊形相當滿意，\n不需要再打開其他抽屜了。^000000
+say	^3355FFYou find a strange\ntube that seems to\ncontain something.\nUnderneath the tube is\na thin plate with a keyhole\nand a card insertion slot.^000000	^3355FF你發現一根奇怪的管子，\n裡面好像裝著什麼東西。\n管子下方有一塊薄板，\n上面有一個鑰匙孔和一個插卡槽。^000000
+say	^3355FFNothing happened.\nYou'll probably need\nto find the right key for\nthe keyhole and the correct\ncard to insert into the slot.^000000	^3355FF什麼事都沒發生。\n你大概得找到能插進鑰匙孔的正確鑰匙，\n以及能插進卡槽的正確卡片。^000000
+say	^3355FFYou insert the Black Key\ninto the keyhole, causing\nthe experiment tube to open\nand reveal an ^000000Oval^3355FF which you\nyou choose to take with you.^000000	^3355FF你把黑色鑰匙插進鑰匙孔，\n實驗管隨之打開，露出一個^000000橢圓體^3355FF，\n你決定把它帶走。^000000
+say	^3355FFThis is where you\nobtained the ^000000Oval^3355FF.\nAs you look around\nthe tube's location,\nyou notice an artificial\nground fissure which\ncan probably open up...^000000	^3355FF這就是你得到^000000橢圓體^3355FF的地方。\n你在管子周圍查看時，\n發現地面有一道人工的裂縫，\n好像可以打開……^000000
+say	^3355FFThere is a narrow,\nrectangular card slot\nin front of the tube.^000000	^3355FF管子前方有一個狹長的長方形插卡槽。^000000
+say	^3355FFYou insert the\nLaboratory Permit\ninto the slot and the\nman made fissure in the\nground splits open, revealing\nan underground staircase.^000000	^3355FF你把研究所進出卡片插進卡槽，\n地面那道人工裂縫隨即裂開，\n露出一道通往地下的樓梯。^000000
+menu	Go downstairs	走下樓梯
+say	^3355FFYou walk down\nthe long flight\nof winding stairs...^000000	^3355FF你走下那道又長又曲折的樓梯……^000000
+say	^3355FF..............\nNothing happened.^000000	^3355FF…………\n什麼事都沒發生。^000000
+say	^3355FFThis is where you\nobtained the ^000000Oval^3355FF.\nAs you look around\nthe tube's location,\nyou notice an articial\nground fissure which\ncan probably open up...^000000	^3355FF這就是你得到^000000橢圓體^3355FF的地方。\n你在管子周圍查看時，\n發現地面有一道人工的裂縫，\n好像可以打開……^000000
+say	^3355FFYou find a box with\nthree distinctively\nshaped holes.^000000	^3355FF你發現一個盒子，\n上面有三個形狀各不相同的洞。^000000
+menu	Oval Hole	橢圓形的洞
+menu	Cubic Hole	立方形的洞
+menu	Polygon Hole	多邊形的洞
+menu	Cube Hole	立方體的洞
+say	^3355FFYou insert the Oval\ninto the Oval shaped\nhole where it fits perfectly.^000000	^3355FF你把橢圓體放進橢圓形的洞，剛好完美吻合。^000000
+say	^3355FFThe Oval shaped hole\nalready has an Oval in it.\nBesides, it's not you have\nany Ovals to spare, anyway.^000000	^3355FF橢圓形的洞裡已經放了橢圓體。\n再說，你也沒有多餘的橢圓體了。^000000
+say	^3355FFYou insert the Cube\ninto the Cubic hole\nand it clicks into place.\nYour formal Kindergarten\ntraining is finally justified.^000000	^3355FF你把立方體放進立方形的洞，\n「喀」的一聲卡進去了。\n你在幼稚園受過的正規訓練終於派上用場了。^000000
+say	^3355FFYou already placed\na Cube into the hole.\nYou could take it back\nout and put it in again,\nbut that would just be\na total waste of time.^000000	^3355FF你已經把立方體放進洞裡了。\n你可以拿出來再放一次，\n但那完全是浪費時間。^000000
+say	^3355FFFortunately, the\nnondescript Polygon\nthat you have is exactly\nthe same shape as this\nnondescript Polygonal hole.\nThe Polygon fits perfectly,\nalmost as if it were destiny.^000000	^3355FF幸運的是，\n你那個平凡無奇的多邊形，\n和這個平凡無奇的多邊形洞形狀一模一樣。\n多邊形完美吻合，簡直就像命中注定。^000000
+say	^3355FFThe Polygon is already\ninserted into the hole.\nTrust that this is as much\nas this Polygon can do for you.^000000	^3355FF多邊形已經放進洞裡了。\n相信它能為你做的就只有這麼多了。^000000
+say	^3355FFYou find a box with\nthree distinctively\nshaped holes that\nare now filled with the\nobjects you've inserted.^000000	^3355FF你發現一個盒子，\n上面三個形狀各不相同的洞，\n現在都放滿了你放進去的東西。^000000
+menu	Open the box.	打開盒子。
+say	^3355FFYou open the box\nand find that there's\na small card labeled\n''Laboratory Permit'' inside.\nYou pocket this ^000000Laboratory\nPermit^3355FF, knowing that you\nwill be needing it later.	^3355FF你打開盒子，\n發現裡面有一張寫著「研究所進出卡片」的小卡。\n你把這張^000000研究所進出卡片^3355FF收進口袋，\n你知道之後一定會用到。
+say	^3355FFYou find the open box\nwhich used to contain\nthe ^000000Laboratory Permit^3355FF.\nThis box is no longer\nuseful to you now, but\nonce upon a time, its\nmysteries were a challenge.^000000	^3355FF你發現那個原本裝著\n^000000研究所進出卡片^3355FF的盒子已經打開了。\n這個盒子現在對你已經沒有用處，\n但它的謎題曾經也是一大挑戰。^000000
+say	^3355FFYou've come upon a\ndoor that leads outside.^000000	^3355FF你來到一扇通往外面的門前。^000000
+menu	Exit	離開
+say	^3355FFYou found a passage that\nseems to lead somewhere,\nbut you get the feeling that\nyou shouldn't enter it for now.^000000	^3355FF你發現一條好像通往某處的通道，\n但你覺得現在還不該進去。^000000
+say	^3355FF*SHHHHHHUK!*^000000	^3355FF*咻──！*^000000
+say	[{*}]\nHuh...?\nI sense something...\nNo. It might just\nbe my imagination.	[{*}]\n咦……？\n好像有什麼……\n不，大概只是我的錯覺。
+say	[?????]\n^333333Heh heh heh heh...^000000	[？？？？？]\n^333333嘿嘿嘿嘿……^000000
+say	[{*}]\nHuh...?\nI could have sworn\nthat these pockets full\nof zeny were heavier\njust a second ago...	[{*}]\n咦……？\n我發誓剛剛裝滿Zeny的口袋還比較重的……
+say	[{*}]\nHuh...?\nWhat the?!\nThat guy, did he just...?\nHe did! Hey! That guy\nstole some of my money!	[{*}]\n咦……？\n搞什麼？！\n那傢伙，他剛剛是……？\n沒錯！喂！那傢伙偷了我的錢！
+say	[Suspicious Guy]\nOh crap!\nGotta scram!\nEat my dust, good guy!	[可疑男子]\n糟了！\n快溜！\n吃我的灰吧，好人！
+say	[Suspicious Guy]\nOh crap!\nGotta scram!\nEat my dust, good gu--!	[可疑男子]\n糟了！\n快溜！\n吃我的灰吧，好──！
+say	[{*}]\nOh no, you don't!\nI'm turning you in,\nyou pickpocket!	[{*}]\n休想跑！\n我要把你這個扒手送去警備隊！
+say	[Suspicious Guy]\nNo...! I'm sorry!\nI'll give you back\nyour money, just \nlet me go! Crap!	[可疑男子]\n不……！對不起！\n我把錢還你，放我走吧！可惡！
+say	[{*}]\nAlright, fine,\nbut you better quit\nthis life of crime!	[{*}]\n好吧，\n不過你最好別再幹這種犯罪勾當了！
+say	[Suspicious Guy]\nYou're right, that was\nwrong of me. Thanks\nfor letting me go. Since\nyou did me a favor, I'll\nsell you some tonic that\nI use to run really fast.	[可疑男子]\n你說得對，是我不好。\n謝謝你放我一馬。\n既然你幫了我，\n我就賣你一些讓我跑超快的補藥吧。
+say	[Suspicious Guy]\nI can only sell up to\nthree of my secret tonic\nto you since that's all\nI have. Each one will\ncost 15,000 zeny. So\nwhat do you say?	[可疑男子]\n我的祕製補藥最多只能賣你三瓶，\n因為我手上就只有這些。\n一瓶15,000 Zeny。\n怎麼樣？
+menu	Give me 1.	給我1瓶。
+menu	Give me 2.	給我2瓶。
+menu	Give me 3.	給我3瓶。
+say	[Suspicious Guy]\nWell...\nYou're just gonna\nlet me go, then?\nThat's awful generous.\nThanks, I appreciate it.	[可疑男子]\n這個嘛……\n那你就這樣放我走囉？\n你還真大方。\n謝啦，感激不盡。
+say	[Suspicious Guy]\nAnyway, I'm gonna\nget back to work.\nHeh heh heh~	[可疑男子]\n總之，我要回去工作了。\n嘿嘿嘿～
+say	[Suspicious Guy]\nEr, since I'm quitting\npickpocketing, I need\nto make cash legitimately\nas a business person. I'm\nreal sorry pal, but I can't just\ngive these tonics away!	[可疑男子]\n呃，既然我不當扒手了，\n就得像個生意人一樣正正當當賺錢。\n真的很抱歉啦，朋友，\n這些補藥我不能白白送你！
+say	[Suspicious Guy]\nEh, I'm sorry, but you\ndon't have enough room\nin your inventory to even\nhold these tonics. Sorry\npal, but this deal's off.	[可疑男子]\n呃，抱歉，\n你的道具欄已經沒有空間放這些補藥了。\n抱歉啦，朋友，這筆交易取消。
+say	Only one? Alright, you\nmight be a cheapskate,\nbut I do owe you. Just\ntake this and I hope we never\nbump into each other again!	只要一瓶？好吧，\n你或許是個小氣鬼，但我欠你一份人情。\n拿去吧，希望我們以後別再碰面了！
+say	Two, huh? I can dig it.\nNow take these and I hope\nwe never see each other\never again! Ciao, baby~	兩瓶啊？我懂我懂。\n拿去吧，希望我們以後再也別見面了！\n再會啦，寶貝～
+say	You want all three?\nHeh, you're much smarter\nthan I thought! Alright, take\nthese with my compliments,\nbut I hope we never bump\ninto each other ever again!	三瓶全要？\n嘿，你比我想的還聰明嘛！\n好，這些就當我送你的，\n不過希望我們以後再也別碰面了！
+say	[Digotz]\nOh, an adventurer?\nWelcome to Uptown\nLighthalzen. However,\nI'm afraid this area won't\nhave much to offer you\nin the way of excitement.	[達伊戈次]\n喔，冒險家嗎？\n歡迎來到里希塔樂鎮上城區。\n不過這一帶恐怕沒什麼刺激的事能讓你玩。
+say	[Digotz]\nNot to be rude or\nanything, but this town\nshould be safe enough for\nyou to explore. I mean, you\njust seem to be kind of new\nat this adventurer thing...	[達伊戈次]\n我沒有失禮的意思，\n但這個城鎮應該夠安全，讓你四處探索。\n我是說，你看起來好像才剛當冒險家沒多久……
+say	^3355FFDigotz has passed\naway, but the look on\nhis face seems very\npeaceful and content.^000000	^3355FF達伊戈次已經過世了，\n但他臉上的神情看起來非常安詳、滿足。^000000
+say	^3355FFDigotz is seriously\ninjured from a wound\nby a knife that is still\nembedded in his belly.^000000	^3355FF達伊戈次受了重傷，\n一把刀還插在他的肚子上。^000000
+say	[{*}]\nDigotz...?\nOh no, let me\nget you some help!	[{*}]\n達伊戈次……？\n糟了，我去找人來救你！
+say	[Digotz]\nH-hey... It's the\nadventurer... Man,\nthat Maku. He always\ndid bring me bad luck...\nIt's too late for me and\nI don't have much time...	[達伊戈次]\n嘿、嘿……是那個冒險家啊……\n唉，那個麻庫，\n他總是帶給我霉運……\n我已經來不及了，沒剩多少時間了……
+say	[Digotz]\nThose guards I told you\nabout... The ones who don't\nwant the poor and the rich to\nmingle? I... Guess they found\nI was gonna meet my old pal.\nI just wanted to see him...	[達伊戈次]\n我跟你說過的那些警衛……\n就是不想讓窮人跟有錢人來往的那些人？\n我……我猜他們發現我要去見我的老朋友了。\n我只是想見他一面……
+say	[Digotz]\nThis guy... In a black\nsuit... He just... He just\nstabbed me! I... God. It's\nbeen so long since I've talked\nto him. We'll hang out and have\nfun, just like the good old days.	[達伊戈次]\n這傢伙……穿著黑西裝……\n他就……他就這樣刺了我！\n我……天啊。\n好久沒跟他說話了。\n我們會一起出去玩，就像以前那樣。
+say	[Digotz]\nI missed my buddies, but now...\nNow I can hear them calling me.\nNow we can all be together just\nlike we all promised. Yeah...\nI was wrong. Life's too short\nto be angry with your frie--	[達伊戈次]\n我好想念我的夥伴們，但現在……\n現在我聽得到他們在呼喚我。\n現在我們可以像當初約定的那樣在一起了。\n是啊……我錯了。\n人生太短，不該跟朋友賭氣──
+say	[Digotz]\n..............	[達伊戈次]\n…………
+say	[Digotz]\n..............\n.......................	[達伊戈次]\n…………\n………………
+say	[Digotz]\n..............\n.......................\n...............................	[達伊戈次]\n…………\n………………\n……………………
+say	^3355FFDigotz stopped breathing.\nYou remove the Knife from\nhis lifeless body as a final\ncourtesy to a man who\ndearly loved his friends.^000000	^3355FF達伊戈次停止了呼吸。\n你從他冰冷的身體上拔出那把刀，\n當作對這位深愛朋友的人\n最後的敬意。^000000
+say	[Digotz]\nWh-whoa, I need to\nget ready! That Maku's\ngonna make fun of me if\nI look too rich and pampered.\nDamn! Where did I put all of\nmy fashionable street clothes?	[達伊戈次]\n哇、哇，我得準備一下！\n要是我看起來太有錢、太嬌生慣養，\n麻庫一定會笑我。\n可惡！我那些時髦的街頭服裝都放到哪去了？
+say	[Digotz]\nEven if Benkaistein\ndid come back, I don't\nthink I could forgive Maku.\nIn fact, you know what?\nI think I'd even be madder!	[達伊戈次]\n就算班卡依史丁真的回來了，\n我想我還是沒辦法原諒麻庫。\n其實啊，你知道嗎？\n我覺得我反而會更生氣！
+menu	Show Benkaistein's Journal.	給他看班卡依史丁的日記本。
+menu	Don't show Benkaistein's Journal.	不給他看班卡依史丁的日記本。
+say	[Digotz]\nWhy am I so ticked off?\n^3355FF*Sigh*^000000 You have something\nto show me? Huh? Benkaistein\nwanted me to read this diary\nof his? Sure, why not? I do\nowe him a lot over the years...	[達伊戈次]\n我為什麼這麼火大？\n^3355FF*唉*^000000 你有東西要給我看？\n嗯？班卡依史丁想要我讀他的日記？\n好啊，有何不可？\n這些年來我欠他很多……
+say	[Benkaistein's Journal]\n^856363Today, me, Digotz and\nMaku played this crazy flying\ngame. Basically, we make\nthese wings out of wood and\npaper, jump off these hills\nand try to fly. Dumb, I know.^000000	[班卡依史丁的日記本]\n^856363今天我、達伊戈次和麻庫玩了一個瘋狂的飛行遊戲。\n簡單來說，就是用木頭和紙做成翅膀，\n從山丘上跳下去，試著飛起來。\n我知道，很蠢。^000000
+say	[Benkaistein's Journal]\n^856363Today it was my turn to\njump and flap my arms with\nthese fake, badly made wings.\nIt's not really a fun game when\nI think about it. Boy, I hope\nwe don't do that again.^000000	[班卡依史丁的日記本]\n^856363今天輪到我戴著那對做得很爛的假翅膀，\n跳下去拼命拍手臂。\n仔細想想，這個遊戲其實一點都不好玩。\n天啊，希望我們別再玩了。^000000
+say	[Digotz]\nOh yeah, I remember that!\nMaku wore the wings most\nof the time, but I still hold\nthe record for staying in the\nair the longest! Yeah, I was\na regular Kid Pegasus~	[達伊戈次]\n喔對，我記得這件事！\n大部分時間都是麻庫戴翅膀，\n但滯空最久的紀錄還是我保持的！\n是啊，我那時可是個小飛馬～
+say	[Benkaistein's Journal]\n^856363Maku, Digotz and me went\noutside of town. Of course,\nwe didn't tell anyone or else\nwe'd get in trouble. It was\na really exciting day. But\nthen, we ran into a monster!^000000	[班卡依史丁的日記本]\n^856363麻庫、達伊戈次和我跑到城外去了。\n當然，我們沒告訴任何人，\n不然會被罵。\n那天真的很刺激。\n但後來我們碰到了一隻魔物！^000000
+say	[Benkaistein's Journal]\n^856363I wanted to run away but Maku\nand Digotz wanted to beat it so\nthat we could become heroes.\nOf course, we got hurt pretty\nbad and the monster got away.\nBoy, mom was not happy...^000000	[班卡依史丁的日記本]\n^856363我想逃跑，可是麻庫和達伊戈次想打倒牠，\n這樣我們就能變成英雄。\n結果我們當然都傷得很重，魔物也跑掉了。\n天啊，媽媽氣壞了……^000000
+say	[Digotz]\nHuh. I don't remember\nthat so well. But I know that\nBenkaistein, me and Maku\nweren't afraid of anything back\nthen. We must have been totally\nnuts to fight a monster, though.	[達伊戈次]\n嗯，這件事我記不太清楚了。\n不過我知道那時候本凱斯坦、我和麻庫天不怕地不怕。\n但敢去跟魔物打架，我們當時一定是瘋了。
+say	[Benkaistein's Journal]\n^856363Digotz's been sick for three\ndays now. It's just a normal\ncold and Maku keeps saying\nit's Digotz's fault he got sick.^FFFFFF ^856363 But he's always asking me to\ngo visit him and see if he's okay.^000000	[班卡依史丁的日記本]\n^856363達伊戈次已經病了三天。\n只是普通的感冒，\n麻庫一直說是達伊戈次自己不好才會生病。^FFFFFF ^856363可是他老是叫我去探望達伊戈次，看他好不好。^000000
+say	[Digotz]\nI think I remember being\npretty sick. Maku was worried?\nI... I must have had a horrible\nlife threatening disease like,\num, Gonorrhitis. You know.\nThat might have been it.	[達伊戈次]\n我好像記得那時病得很重。\n麻庫很擔心？\n我……我那時一定是得了什麼要命的重病，\n像是，呃，淋漓炎之類的。你知道的。\n大概就是那個吧。
+say	[Benkaistein's Journal]\n^856363Mom and dad keep telling\nme not to hang out with Maku\nanymore. Their reason is really\ndumb, and I don't care if he is\npoor. He's one of the best guys\nthat I'll ever know.^000000	[班卡依史丁的日記本]\n^856363爸媽一直叫我別再跟麻庫玩了。\n他們的理由超蠢，\n就算他很窮我也不在乎。\n他是我這輩子認識最好的人之一。^000000
+say	[Benkaistein's Journal]\n^856363Digotz's family is really\nrich and they don't want him\nto see Maku anymore either.\nBut Digotz doesn't care.\nI know he likes Maku a lot.^000000	[班卡依史丁的日記本]\n^856363達伊戈次家裡很有錢，\n他們也不准他再跟麻庫見面。\n可是達伊戈次一點都不在乎。\n我知道他很喜歡麻庫。^000000
+say	[Digotz]\nWell, we were a lot\nyounger and closer back\nthen, so... ^333333*Ahem!*^000000 Why did\nBenkaistein even write that?!	[達伊戈次]\n那個嘛，那時我們年紀小，感情也比較好，所以……\n^333333*咳咳！*^000000\n本凱斯坦幹嘛寫這種東西啊？！
+say	[Benkaistein's Journal]\n^856363Today, the three of us\nmade an oath of brotherhood,\njust like we read in the comic\nbook. We swore we'd always\nbe friends no matter what.\nFor always and for always.^000000	[班卡依史丁的日記本]\n^856363今天我們三個人學漫畫書裡那樣，\n結拜成了兄弟。\n我們發誓不管發生什麼事，\n都永遠是朋友。\n永永遠遠。^000000
+say	[Digotz]\nI... I was forced to make\nthat oath! And people do\nchange, you know! I mean,\nwe were basically just kids,\nit's not like that oath really\nmeans anything now, does it?	[達伊戈次]\n我……我是被逼著發誓的！\n而且人是會變的，你懂嗎！\n我是說，我們那時根本只是小孩，\n那個誓言現在也沒什麼意義了，不是嗎？
+say	[Digotz]\nThat does it. I'm gonna\ngo see that Maku. I don't\nmiss him or anything, but\nI gotta get him to cancel\nthat oath. And maybe I'll\nbeat up him a little bit.	[達伊戈次]\n夠了，我要去見那個麻庫。\n我才不是想他什麼的，\n但我得叫他取消那個誓言。\n說不定順便揍他一頓。
+say	[Digotz]\nI don't understand\nwhy I'm so angry!\nI'm starting to act\nmore like Maku, though,\ndon't get me wrong, it's\nnot like I care about the guy.	[達伊戈次]\n我不懂自己為什麼這麼生氣！\n我開始越來越像麻庫了。\n不過你可別誤會，\n我才不在乎那傢伙。
+say	[Digotz]\nEven if Benkaistein came\nback from wherever he was\nstudying, I don't think he'd be\nable to get Maku to apologize\nto me. That guy is just way\ntoo stubborn for his own good!	[達伊戈次]\n就算班卡依史丁從他唸書的地方回來，\n我想他也沒辦法讓麻庫跟我道歉。\n那傢伙實在固執過頭了！
+say	[Digotz]\nOh, it's been a while.\nWhat are you doing back\nover here? And, um, did\nyou deliver that message\nto Maku? Now when I think\nabout it, I was kind of--	[達伊戈次]\n喔，好久不見。\n你怎麼又回來這裡了？\n還有，呃，你有把那些話轉達給麻庫嗎？\n現在想想，我那時有點──
+say	[{*}]\nI delivered your message\nword for word, and Maku\ngot angry, called you names\nand has been threatening to\nbeat you up pretty badly.	[{*}]\n我把你的話一字不漏地轉達了。\n麻庫氣炸了，把你罵了一頓，\n還一直嚷著要把你痛扁一頓。
+say	[Digotz]\nThat no-good, dirty\nlying rotten scoundrel!\nIf it weren't for those\nguards, I'd head over to\nthe ghetto and beat Maku\nup myself! That stupid guy!	[達伊戈次]\n那個沒用、卑鄙、滿嘴謊話的爛人！\n要不是有那些警衛，\n我早就自己跑去貧民區揍麻庫了！\n那個笨蛋！
+say	[Digotz]\nDuring times like this,\nI really miss ^FF0000Benkaistein^000000.\nThat guy would always have\nan answer for this kind of\nsituation. Yeah, I think he's\nin some far off town, studying.	[達伊戈次]\n每到這種時候，\n我就好想念^FF0000班卡依史丁^000000。\n那傢伙碰到這種情況總是有辦法。\n對了，我想他好像在某個遙遠的城鎮唸書。
+say	[Digotz]\nSupposedly he's in that\nplace, whatever it's called,\nsince there's a ton of books\nthere that he can use. But\nyeah, Benkaistein would\nalways be the mediator...	[達伊戈次]\n聽說他在那個叫什麼來著的地方，\n因為那裡有一大堆他能用的書。\n總之啊，以前都是班卡依史丁在當和事佬……
+say	[Digotz]\nEven back then, when\nme, him and Maku used to\nhang out, Benkaistein would\nmediate if we got into some\nargument. Still, he couldn't\ndo anything about Maku now...	[達伊戈次]\n就連以前我、他和麻庫常混在一起的時候，\n只要我們吵架，都是班卡依史丁出面調停。\n不過現在他也拿麻庫沒辦法吧……
+say	[Digotz]\nI don't know why,\nbut I'm so angry!\nWhy am I stressing\nout so much over this?!	[達伊戈次]\n不知道為什麼，我就是好生氣！\n我幹嘛為了這件事這麼煩躁啊？！
+say	[Digotz]\nStill checking out\nUptown Lighthalzen?\nNot like I'd care, but if you\ndo happen to see Maku,\ndeliver this little message\nfor me, sentence by sentence.	[達伊戈次]\n還在逛里希塔樂鎮上城區？\n我是不在乎啦，\n但如果你剛好碰到麻庫，\n幫我轉達幾句話，一句一句講給他聽。
+say	[Digotz]\n^FF0000Hopeless bastard!\n^FF0000You're still a stubborn jerk!\n^FF0000You owe me at least 3 lunches!\n^FF0000Not to mention an apology!\n^FF0000But who cares what you think?!\nI'm so goddamn happy without you!^000000	[達伊戈次]\n^FF0000沒救的混蛋！\n^FF0000你還是一樣是個頑固的混帳！\n^FF0000你至少欠我3頓午餐！\n^FF0000更別說還欠我一句道歉！\n^FF0000不過誰管你怎麼想啊？！\n沒有你我過得超開心的！^000000
+say	[Digotz]\nI know that the\nopulence of Uptown\nseems rather attractive,\nbut trust me. This place\nis colorless. Now, have\nyou visited the poor district?	[達伊戈次]\n我知道上城區的富麗堂皇看起來很吸引人，\n但相信我，這地方一點色彩也沒有。\n對了，你去過貧民區了嗎？
+menu	Yes, I did already...	嗯，我已經去過了……
+say	[{*}]\nYes, I did already...\nAnd I met someone\nnamed Maku there.	[{*}]\n嗯，我已經去過了……\n還在那裡遇到一個叫麻庫的人。
+say	[Digotz]\nMaku?! Oh, he must have\nmentioned something about\nme. But I don't care what he\nsays, unless it's an apology\nfor being a fully blown jerk.\nEver since we were kids...	[達伊戈次]\n麻庫？！喔，他一定提到我了吧。\n不過我才不在乎他說什麼，\n除非是為了他這個徹頭徹尾的混帳道歉。\n打從我們小時候開始……
+say	[Digotz]\nAnyway, we used to be close,\nbut that guy was never a true\nfriend of mine! Like that one\ntime he cheated to beat me at\narm wrestling! Or when he never\nthanked me for buying us lunch!	[達伊戈次]\n總之，我們以前感情很好，\n但那傢伙從來就不是我真正的朋友！\n像是有一次他作弊才在比腕力時贏我！\n還有我請大家吃午餐，他從來都沒道謝！
+say	[Digotz]\nSure, he might have helped\nme a little in meeting my first\ngirlfriend, but I'll never ever\nforgive him for fixing me up\non the worst blind dates a\nman can possibly experience!	[達伊戈次]\n好吧，我認識第一個女朋友時，\n他或許幫了我一點忙，\n但他害我去參加男人可能經歷過最慘的聯誼，\n這件事我永遠永遠不會原諒他！
+say	[Digotz]\nMaku doesn't know a damn\nabout friendship! Even if I did\nwant to see him, there are these\npeople who don't want the rich\nto ever meet with the poor.	[達伊戈次]\n麻庫根本不懂什麼叫友情！\n就算我真的想見他，\n這裡也有一群人根本不准有錢人跟窮人見面。
+say	[Digotz]\nIf Maku's fine, that's\ngood enough to hear for\nme! There's no need for me\nto go all the way over there\nand check up on him! I only\nhave one regret though...	[達伊戈次]\n只要麻庫過得好，\n我聽到就夠了！\n我沒必要特地跑過去看他！\n不過我只有一個遺憾……
+say	[Digotz]\nI only wish I had one\nlast chance to see Maku...\nSo that I could kick his sorry\nass myself! Yeah, that's right!\nArrogant bastard! But still,\nI'm not able to do that...	[達伊戈次]\n我只希望能再見麻庫最後一面……\n好讓我親手踹他那個可憐的屁股！\n對，沒錯！\n傲慢的混蛋！\n可是，我就是辦不到……
+say	[Digotz]\nThe security guards here\nwill never allow the rich and\npoor to meet, fearing that\nthe poor will disturb the peace\nand order of the city. It's a dumb rule made for dumb people.	[達伊戈次]\n這裡的保全警衛絕對不准有錢人跟窮人見面，\n他們怕窮人會擾亂城市的安寧與秩序。\n這是笨蛋為笨蛋定的笨規矩。
+say	[Digotz]\nStill, it's pretty scary that\nsomeone can get punished\nfor violating such a stupid\ntaboo, actually. Anyway, if\nyou see Maku again, tell\nhim this for me, got it?	[達伊戈次]\n不過說真的，\n有人會因為違反這麼蠢的禁忌而受罰，\n想想還滿可怕的。\n總之，如果你又碰到麻庫，\n幫我這樣告訴他，懂嗎？
+say	[Digotz]\nWhat are you still\ndoing hanging around\nhere? There's nothing\ninteresting in Uptown\nfor you to see, adventurer.	[達伊戈次]\n你怎麼還在這裡晃來晃去？\n冒險家，上城區沒什麼好看的東西。
+say	[Digotz]\nGosh...!\nJust hearing about\nMaku makes me so feel\nso upset for some reason!	[達伊戈次]\n天啊……！\n不知道為什麼，\n光是聽到麻庫的事我就好煩！
+say	[Digotz]\nMy name is Digotz,\njust another citizen\nof Upper Lighthalzen.\nI hope that you enjoy\nyour stay in my hometown.	[達伊戈次]\n我叫達伊戈次，\n只是里希塔樂鎮上城區的一個普通市民。\n希望你在我的家鄉玩得愉快。
+menu	Do you know someone named Maku?	你認識一個叫麻庫的人嗎？
+say	[Digotz]\nMaku? Maku. Yes, he's my\nchildhood friend. Or he was,\nanyway. Now he's just a jerk.\nIn any case, we can't hang\nout, even if we wanted to,\nfor several reasons.	[達伊戈次]\n麻庫？麻庫啊。對，他是我的兒時玩伴。\n或者說，曾經是。現在他只是個混帳。\n總之，就算我們想，\n也因為種種原因沒辦法在一起玩了。
+say	[Digotz]\nHey, why am I even\ntalking about this? It's\nnot like I'm bothered by\nthe fact me and Maku aren't\npals anymore. You know what?\nJust forget everything I said.	[達伊戈次]\n嘿，我幹嘛講這些？\n我跟麻庫不再是朋友這件事，\n又不會讓我困擾。\n你知道嗎？就當我剛剛什麼都沒說吧。
+say	[Digotz]\nFeel free to take\na look around if you\nso wish. I'm actually\nglad to see somebody\naside from the stuck up\nrich people who live here.	[達伊戈次]\n想到處看看的話請便。\n其實我很高興能看到住在這裡的\n那些勢利有錢人以外的人。
+say	[Maku]	[麻庫]
+say	Why is this guy so\nlate? Once he shows\nup, I swear, I'm gonna...!	這傢伙怎麼這麼晚還不來？\n等他一出現，我發誓一定要……！
+say	[Maku]\nEh, he might have\nsome kinda reason for\nbeing late, but if he don't,\nI've been saving a whole\nsix pack of kickass to open,\njust for him. Heh heh heh~	[麻庫]\n誒，他遲到或許有什麼理由啦，\n但如果沒有，\n我可是準備了整整一手的拳頭要招待他。\n嘿嘿嘿～
+say	Why is Digotz\nso late? This isn't\nlike him at all. Maybe\nsomething's wrong?	達伊戈次怎麼這麼晚還不來？\n這一點都不像他。\n該不會出什麼事了吧？
+say	Hey, what is that? You want\nI should read this journal?\nEr, okay, but I'm none too\ncomfortable going through\nsomebody's diary. It's just\nkinda... creepy, you know?	喂，那是什麼？你要我讀這本日記？\n呃，好吧，可是翻別人的日記\n讓我渾身不自在。\n就是有點……毛毛的，你懂吧？
+say	[Maku]\nHey, this thing is\nBenkaistein's. I haven't\nseen that guy in a long while.\nAh, so he gave it to you for me\nto read? Alright, I owe him a\nfavor or two, so I oughta...	[麻庫]\n嘿，這是本凱斯坦的東西。\n我好久沒見到那傢伙了。\n啊，所以是他交給你，要拿來給我看的？\n好吧，我欠他一兩份人情，所以我應該……
+say	[Maku]\nWhat is he talking about?!\nThat game was real fun!\nYeah, I usually wore the\nwings and Digotz always\nwanted to wear them too.	[麻庫]\n他在說什麼啊？！\n那個遊戲明明超好玩！\n對啊，通常都是我戴翅膀，\n達伊戈次也老是想戴。
+say	[Maku]\nThat's right! Back then,\nthe three of us weren't\nafraid of anything! Of course,\nDigotz got beat up the most.\nBut I gotta say, he was also\nthe most fearless of us.	[麻庫]\n沒錯！那時候我們三個天不怕地不怕！\n當然，被打得最慘的是達伊戈次。\n不過我得說，他也是我們之中最勇敢的。
+say	[Benkaistein's Journal]\n^856363Digot's been sick for three\ndays now. It's just a normal\ncold and Maku keeps saying\nit's Digotz's fault he got sick.^FFFFFF ^856363 But he's always asking me to\ngo visit him and see if he's okay.^000000	[班卡依史丁的日記本]\n^856363達伊戈次已經病了三天。\n只是普通的感冒，\n麻庫一直說是達伊戈次自己不好才會生病。^FFFFFF ^856363可是他老是叫我去探望達伊戈次，看他好不好。^000000
+say	[Maku]\nWh-what?! No, I wasn't\nworried at all! That must\nhave been the time Digot\ncaught Clymonia. You know,\nthat, uh, horrible disease. No\none should have that one!	[麻庫]\n什、什麼？！不，我一點都不擔心！\n那一定是達伊戈次得了克萊肺炎的那次。\n你知道的，呃，就是那個很可怕的病。\n誰都不該得那種病！
+say	[Maku]\n...\n......	[麻庫]\n……\n…………
+say	[Maku]\nWell, that's true,\nI guess, but people\nchange! Besides, we got\nthat idea from a comic book!\nWell, if he apologizes first,\nI guess I better forgive him.	[麻庫]\n好吧，我想那是真的，\n可是人是會變的！\n而且那個點子是我們從漫畫書裡學來的！\n好吧，如果他先道歉，\n我想我就原諒他吧。
+say	[{*}]\nGood...\nBecause Digotz said\nthat he'll be coming\nby in a few days.	[{*}]\n太好了……\n因為達伊戈次說他過幾天會過來。
+say	[Maku]\nWhat?! He's really coming\nhere? What for? It's too late\nto patch things up! Still, I'd be\na real prick if I didn't see him. Alright, fine! I'll teach that guy\na lesson once he's here!	[麻庫]\n什麼？！他真的要來這裡？\n來幹嘛？現在和好也太遲了！\n不過不見他的話我也太不夠意思了。\n好啦，好啦！等他來了我就好好教訓他一頓！
+say	[Maku]\nAnd, um, gimme that\njournal! I'm gonna read\nmore of it so I can make\nfun of Digotz. Bwahahaha!\nBut yeah, um, thanks. Not\nthat I'm grateful or anything.	[麻庫]\n還有，呃，那本日記給我！\n我要多讀一點，好拿來笑達伊戈次。\n哇哈哈哈！\n不過，嗯，謝啦。\n我可沒有很感激你喔。
+say	[Maku]\nSo, uh, I guess\nI'll see you later.\nUm, now I gotta get\nready for something.\n^333333(But not to see Digotz!)^000000	[麻庫]\n那，呃，下次見啦。\n嗯，我現在得去準備一些事。\n^333333（才不是為了見達伊戈次！）^000000
+say	Arrrrgh! Whenever I hear\nabout that Digotz, I get so\npeeved! Is that guy giving\nme the brushoff just because\nI'm not a rich guy like he is?!	啊啊啊！每次聽到達伊戈次的事我就超火大！\n那傢伙是因為我不像他一樣有錢，\n才不理我的嗎？！
+say	[Maku]\nI can't...\nI can't even beat him up\nall properly because of\nall those freakin' guards!\nArrrrrrrgh! Man, where's\nBenkaistein when I need him?	[麻庫]\n我……\n都是那些該死的警衛，\n害我連好好揍他一頓都辦不到！\n啊啊啊啊啊！\n可惡，我需要本凱斯坦的時候他跑哪去了？
+say	RrrrRrrrr....\nRrrrrRRRrrRR....\nGGGGGRRRRR...	咕嚕嚕……\n咕嚕嚕嚕嚕……\n吼吼吼吼……
+say	^3355FFUh oh...\nIt looks like Maku\nis starting to rage\njust a bit too much.^000000	^3355FF糟了……\n麻庫好像有點氣過頭了。^000000
+say	[Maku]\nGggrrrr...	[麻庫]\n咕嚕嚕……
+say	[Maku]\nGRAAAAAAAAH~!\nWho the hell does he\nthink he is, telling me\nall sorts of crap!? Digotz,\nyou're not getting away\nwith this! Gonna wreck you!!	[麻庫]\n吼啊啊啊啊啊～！\n他以為他是誰啊，\n居然跟我講一堆鬼話！？\n達伊戈次，我不會放過你的！\n我要把你打爛！！
+say	^3355FFMaku's seething quickly\nexplodes into pure, violent\nrage. You manage to calm\nhim down after a while, but\nbarely keep yourself from\ngetting killed in this outburst.^000000	^3355FF麻庫的滿腔怒火瞬間爆發成狂暴的怒氣。\n過了好一陣子你才讓他冷靜下來，\n差一點就在這場爆發中送命。^000000
+say	[Maku]\n^333333*Pant pant* *Whew~*^000000\nD-don't worry, I've got\na grip on myself now.\nThanks for not letting me\nget too crazy. Times like\nthis, I really miss ^FF0000Benkaistein^000000.	[麻庫]\n^333333*呼哈呼哈* *呼～*^000000\n別、別擔心，我已經冷靜下來了。\n謝謝你沒讓我太抓狂。\n每到這種時候，我就好想念^FF0000班卡依史丁^000000。
+say	[Maku]\nBenkaistein would always\nmake sure that I'd stay out\nof fights. I really miss that\nguy. Still, he ain't around...	[麻庫]\n以前本凱斯坦總會確保我不跟人打架。\n我真的很想念那傢伙。\n可是他不在……
+say	[Maku]\nDamn those guards!\nIf they weren't there,\nI could just go over and\nkick Digotz's ass! I swear,\nif it weren't for them...!	[麻庫]\n那些該死的警衛！\n要不是有他們在，\n我早就過去把達伊戈次揍扁了！\n我發誓，要不是他們……！
+say	What the hell are you\nstill doing around here?\nYou must have better things\nto do than talk to a ruffian\nlike me or that snobby and\ntotally prickish Digotz.	你到底還在這裡幹嘛？\n你應該有比跟我這種流氓，\n或是那個勢利又討人厭的達伊戈次說話\n更重要的事要做吧。
+menu	Speaking of which...	說到這個……
+say	[{*}]\nSpeaking of which...\nI spoke to Digotz again.\nHe told me to give you a\nmessage, but I'm not sure th--	[{*}]\n說到這個……\n我又跟達伊戈次聊過了。\n他要我轉達幾句話給你，\n不過我不確定──
+say	[Maku]\nThat no-good bastard\nhas a message for me?!\nOh, I'm soooo honored~\nTell me what that fink\nhas to say, line by line!	[麻庫]\n那個沒用的混蛋有話要跟我說？！\n喔，我真是太～榮幸了～\n把那個叛徒說的話一句一句告訴我！
+say	[Maku]\n''Hopeless bastard?!''\nWell, at least he had\nthe stomach to say that.\nThrough somebody else\nanyway! What else'd he say?!	[麻庫]\n「沒救的混蛋？！」\n哼，至少他還有膽說出口。\n雖然是透過別人說的啦！\n他還說了什麼？！
+say	[Maku]\n''Stubborn jerk?!''\nTakes one to know one,\nbastard! Why I oughta--\nGrrr! What'd he say next?!	[麻庫]\n「頑固的混帳？！」\n他自己才是吧，混蛋！\n我真想──\n咕嚕嚕！他接下來說什麼？！
+say	[Maku]\nThree lunches?!\nI treated that guy to\nlunch, like, fifteen times!\nI tell you, the guy does not\nknow the meaning of friendship!\nWhat else did that moron say?!	[麻庫]\n三頓午餐？！\n我請那傢伙吃午餐少說也有十五次了！\n我跟你說，那傢伙根本不懂友情是什麼！\n那個白癡還說了什麼？！
+say	[Maku]\nMe, apologize?!\nHe should be on his hands\nand knees begging for my\nfrickin' forgiveness! That...\nThat selfish no-good stupid...\nW-what else did he tell you?!	[麻庫]\n要我道歉？！\n他才該跪在地上求我原諒！\n那個……那個自私、沒用的笨蛋……\n他、他還跟你說了什麼？！
+say	[Maku]\n''Who cares what I think?!''\nGRRRAAAH~!! Who cares\nwhat he thinks!! ^333333*Pant Pant*^000000\nI'm gonna murderlize that\ndumb creep! He can't possibly\nmake me angrier than I am now!	[麻庫]\n「誰管我怎麼想？！」\n吼啊啊啊～！！誰管他怎麼想啊！！\n^333333*呼哈呼哈*^000000\n我要宰了那個蠢蛋！\n他不可能讓我比現在更火大了！
+say	[Maku]\nThat's it.\nIt's decided. The\nnext time I see Digotz,\nI'm gonna plaster his\nface all over the floor.	[麻庫]\n夠了，就這麼決定了。\n下次見到達伊戈次，\n我要把他的臉整個貼在地板上。
+say	[Maku]\nWha...? I dunno if Digotz\nwould say something like\nthat. You sure you heard\nhim carefully enough? It's\nbeen a while, but I know\nhow Digotz talks, man.	[麻庫]\n什……？\n達伊戈次會說這種話嗎？我不太確定。\n你確定你有聽清楚嗎？\n雖然很久沒見了，\n但我知道達伊戈次講話是什麼樣子。
+say	Man, I need to blow off some\nsteam! Sure, me and Digotz\nwere buds before and maybe\nwe might seem like friends now,\nbut not anymore, though we used\nto be closer than this. Argh!	可惡，我得發洩一下！\n是啦，我跟達伊戈次以前是好兄弟，\n現在看起來或許也像朋友，\n但已經不是了，\n雖然我們以前比現在要好得多。啊啊！
+say	[Maku]\nDon't get me wrong, I don't\nmiss the guy or anything like\nthat and I don't feel sorry about\nwhat happened. But if he ever\ncame to apologize to me, I'd\nprobably accept, you know.	[麻庫]\n你別誤會，\n我才沒有想那傢伙什麼的，\n對那件事也不覺得抱歉。\n不過如果他哪天來跟我道歉，\n我大概會接受吧，你懂的。
+say	[Maku]\nWell, after thinking\nabout it, of course.\nI mean, I'm not the one\nholding a grudge. It's all\nthat guy's fault! Sheeeesh!	[麻庫]\n當然，是在我考慮過之後。\n我是說，記仇的人又不是我。\n全都是那傢伙的錯！\n真是受不了！
+say	Hey, what are you\ndoing back over here?\nI thought I recommended\ngoing over to check out\nUptown Lighthalzen. This\nplace is pretty run-down...	嘿，你怎麼又回來這裡？\n我不是建議你去逛逛里希塔樂鎮上城區嗎？\n這個地方很破舊……
+menu	I actually met Digotz and...	其實我見到達伊戈次了，而且……
+say	[Maku]\nYou what...?!\nYou saw my old pal,\nDigotz?! Er, I mean,\nMister Alexander Digotz,\nwho usedta be my buddy,\nbut obviously not anymore.	[麻庫]\n你說什麼……？！\n你見到我的老朋友達伊戈次了？！\n呃，我是說，亞歷山大．達伊戈次先生，\n他以前是我的哥們，\n不過現在顯然不是了。
+say	[Maku]\nSure, we were real close\nat one time, but that was\ntoo long ago. It's been a\nlong time since we hung\nout and he probably hates\nmy penniless guts and...	[麻庫]\n是啦，我們曾經很要好，\n但那是很久以前的事了。\n我們好久沒混在一起了，\n他大概很討厭我這個窮光蛋……
+say	[Maku]\nCrud, just listen to\nme, I sound like a wuss.\nI don't miss Digotz! In fact,\nI hate the guy, one hundred\npercent! The next time I see\nhim, I'll beat him to a pulp!	[麻庫]\n可惡，聽聽我在說什麼，\n聽起來像個軟腳蝦。\n我才不想達伊戈次！\n其實我百分之百討厭那傢伙！\n下次見到他，我一定把他揍扁！
+say	Hey, you're one of\nthose adventurers, eh?\nWelcome to the ghetto.\nNothing too adventurous\nhere, but hey, you can\nexplore all you want.	嘿，你是那種冒險家吧？\n歡迎來到貧民區。\n這裡沒什麼好冒險的，\n不過嘿，你想怎麼探索都行。
+say	[Maku]\nI don't know if you know,\nbut actually, the people who\nlive here ain't allowed to\nexplore this whole city. It's\nkind of taboo to talk about,\nbut what do I care, right?	[麻庫]\n不知道你知不知道，\n其實住在這裡的人\n是不准到這座城市各處走動的。\n這件事有點算是禁忌，\n不過我才不管呢，對吧？
+say	[Maku]\nYeah, basically the rich\npeople here are too afraid\nof the poor people comin' to\nsee them, so the security in\nthis city is pretty tight! Those\nupper class guys are trash...	[麻庫]\n對啊，簡單來說，\n這裡的有錢人超怕窮人跑去找他們，\n所以這座城市的警備非常森嚴！\n那些上流社會的傢伙都是垃圾……
+say	[Maku]\nI didn't used to think\nthis way. I actually used\nto have a pretty rich friend\ntill I found out he's not all\nI thought he was. That\nmoron! Why's he like that?!	[麻庫]\n我以前不是這麼想的。\n其實我以前有個很有錢的朋友，\n直到我發現他根本不是我以為的那樣。\n那個白癡！他幹嘛變成那樣？！
+say	[Maku]\nEh, forget about it.\nWhy am I even talking\nabout my personal life\nto someone I just met\nanyway? Sure, we all\ndo it, but still...	[麻庫]\n誒，算了。\n我幹嘛跟剛認識的人講我的私事？\n是啦，大家都會這樣，可是……
+say	[Maku]\nWell, when you get\nbored of the ghetto,\nyou really oughta check\nout the rich section of town.\nI'm bitter, but I'll also admit\nit's way nicer than this place.	[麻庫]\n總之，等你逛膩了貧民區，\n真的應該去鎮上有錢人那一區看看。\n我是很不爽啦，\n但我也承認那裡比這裡好太多了。
+say	[Joey Choryee]\nThis is a study area where\nyou're not supposed to speak,\nwalk or even breathe loudly.\nStill, students like Benkaistein can tune out the whole world\nwhen they study hard enough...	[喬伊．丘里]\n這裡是自習區，\n不准說話、不准走動，連呼吸都不能太大聲。\n不過像班卡依史丁那樣的學生，\n只要認真起來，就能把整個世界都隔絕在外……
+say	[Joey Choryee]\nBenkaistein...?\nHe's in the north part\nof this room. He's a real\nnice guy, but a little anal.\nWell, he's too organized\nand he labels everything!	[喬伊．丘里]\n本凱斯坦……？\n他在這個房間的北邊。\n他人真的很好，就是有點龜毛。\n嗯，他太有條理了，什麼東西都要貼標籤！
+say	[Joey Choryee]\nProperty damage. Huh.\nIt has to do with lightning\nand fire and water and stuff\nlike that? Here I thought it\nmeant, I dunno, buildings\ngetting wrecked or something.	[喬伊．丘里]\n屬性傷害。嗯。\n跟閃電、火、水那些東西有關？\n我還以為是指，不知道，\n建築物被弄壞之類的。
+say	[Benkaistein]\nWere you able to bring\nmy journal to Digotz and\nMaku? I'm pretty sure it'd\nremind them of all the good\ntimes we had. I know they\nsure can be stubborn...	[班卡依史丁]\n你有把我的日記帶給達伊戈次和麻庫嗎？\n我很確定那會讓他們想起\n我們一起度過的美好時光。\n我知道他們有時真的很固執……
+say	[Benkaistein]\nAnyway, I really\nappreciate all your\nhelp. When I go back\nhome, I look forward to\nseeing the two of them again.	[班卡依史丁]\n總之，真的很感謝你的幫忙。\n等我回家的時候，\n很期待能再見到他們兩個。
+say	[Benkaistein]\nUntil then, I need to research,\nfinish my thesis and accomplish\nmy academic goals. Oh, please\ntake this pass which will let you\ngo back and forth between the\nrich and poor areas as my thanks.	[班卡依史丁]\n在那之前，我得做研究、\n完成論文、達成我的學業目標。\n喔，這張通行證請你收下，當作我的謝禮。\n有了它，你就能在富人區和貧民區之間自由往來。
+say	[Benkaistein]\nAnyway, I wish you\nsafety in your travels,\nadventurer. When the three\nof us get together, I'll be\nsure to let you know~	[班卡依史丁]\n總之，冒險家，祝你旅途平安。\n等我們三個人聚在一起的時候，\n我一定會通知你的～
+say	[Benkaistein]\nAw nuts, this is\ntaking much longer\nthan I had expected.\nNow where did I put\nthat thing? Hmmmm...	[班卡依史丁]\n啊，糟糕，\n這比我預期的花了更多時間。\n我到底把那個東西放哪去了？\n嗯……
+say	[Benkaistein]\nOh, is that it?\nDid you find my\njournal? Quick, let\nme check. Yes, yes...\nThis is it! Thank you\nfor finding this for me!	[班卡依史丁]\n喔，是那個嗎？\n你找到我的日記了？\n快，讓我看看。\n對，對……就是這個！\n謝謝你幫我找到！
+say	[Benkaistein]\nWould you mind doing\na favor for me? It'd be\nbetter if I talk to them\nmyself, but I'm too busy\nworking on this thesis...	[班卡依史丁]\n可以請你幫我一個忙嗎？\n其實我親自跟他們談會比較好，\n但我忙著寫論文……
+say	[Benkaistein]\nWould you please give this\njournal to Digotz and Maku?\nI wrote in it when we were\nreally young, so it should\nremind them of all the good\ntimes we used to share.	[班卡依史丁]\n可以請你把這本日記交給達伊戈次和麻庫嗎？\n這是我小時候寫的，\n應該能讓他們想起\n我們以前一起度過的美好時光。
+say	[Benkaistein]\nAnyway, this should at\nleast help them realize\nhow stupid they've been\nacting. Thanks in advance,\nand please take care of\nMaku and Digotz for me.	[班卡依史丁]\n總之，這至少應該能讓他們發現\n自己的行為有多蠢。\n先謝謝你了，\n麻庫和達伊戈次就拜託你照顧了。
+say	^3355FFPerhaps it would\nbe best if you help\nBenkaistein look for\nhe is searching for.^000000	^3355FF也許你最好幫本凱斯坦\n找找他在找的東西。^000000
+say	[Passionate Student]\nOh, you startled me!\nStill, I'm aware that it's\nhard to get my attention\nonce I immerse myself\nin a book. So, how can\nI help you, adventurer?	[熱血學生]\n喔，你嚇到我了！\n不過我也知道，\n我一旦埋首書中就很難注意到別人。\n那麼，冒險家，有什麼能幫你的嗎？
+menu	Tell him about Maku and Digotz.	告訴他麻庫和達伊戈次的事。
+say	[Benkaistein]\nOh, how are my friends\ndoing? Oh, what? They're\nhaving a huge fight just\nbecause one's rich and\nthe other one's poor?\nThat's pretty childish!	[班卡依史丁]\n喔，我的朋友們還好嗎？\n喔，什麼？\n他們只因為一個有錢、一個沒錢，\n就吵得不可開交？\n真是太幼稚了！
+say	[Benkaistein]\nBut then again, that's just\nlike them. *Sigh* I really want\nto go back home and get those\ntwo to make up, but I also need\nto finish this thesis. Let's see... What can I possibly do from here?	[班卡依史丁]\n不過話說回來，這就是他們的作風。\n*唉* 我真的很想回家讓他們兩個和好，\n但我也得完成這篇論文。\n我想想……\n我在這裡能做些什麼呢？
+say	[Benkaistein]\nOh, I know what I can do!\nWait, but where did I put it?\nOh, how could I lose something\nso important? Wait! Would you\nplease wait a second while\nI look for something?	[班卡依史丁]\n喔，我知道我能做什麼了！\n等等，可是我把它放哪了？\n喔，我怎麼會把這麼重要的東西弄丟？\n等等！可以請你稍等一下，\n讓我找個東西嗎？
+say	[Passionate Student]\nLet's see, now.\nWind Magic, Black Magic,\nPorings, ah, there it is.\nMonster race properties.\nHopefully this contains\nthe information I need...	[熱血學生]\n我看看。\n風屬性魔法、黑魔法、波利，\n啊，在這裡。\n魔物的種族屬性。\n希望這裡面有我需要的資料……
+say	^3355FFUpon briefly glancing at\nthis student's belongings,\nyou notice that the name\n''Benkaistein'' is printed\non them. This is the friend\nmentioned by Maku and Digotz!^000000	^3355FF你稍微瞄了一下這個學生的隨身物品，\n發現上面印著「班卡依史丁」這個名字。\n他就是麻庫和達伊戈次提到的那個朋友！^000000
+say	[{*}]\nExcuse me...\nBenkaistein?	[{*}]\n不好意思……\n是本凱斯坦嗎？
+say	[Passionate Student]\n...The world of humans\nand the world of demons,\nyes, yes... No, what I'm\nlooking for is a reference\nto the heavens or Asgard.\nHmm, this here might help...	[熱血學生]\n……人類的世界與惡魔的世界，\n對，對……\n不，我要找的是關於天界或阿斯嘉特的資料。\n嗯，這個或許有幫助……
+menu	Hey...	喂……
+say	[{*}]\nHey...\nOver here.\nBenkaistein!	[{*}]\n喂……\n這裡啦。\n本凱斯坦！
+say	[Passionate Student]\n...Oh, now that's a very\ninteresting observation.\nIf I can incorporate that\ninto my thesis without too\nmuch trouble, my standpoint\nwould look much more solid...	[熱血學生]\n……喔，這真是個非常有意思的觀點。\n如果能不費太多工夫把它寫進我的論文，\n我的論點看起來就會更有說服力……
+menu	HEY YOU...!	喂！你啊……！
+say	[{*}]\nHEY YOU...!\nBENKAISTEIN~!	[{*}]\n喂！你啊……！\n本凱斯坦～！
+say	[Passionate Student]\nOh, good heavens!\nC-can't you keep\nyour voice down?\nI-I'm trying to study!\nNo, wait. Have you been\ncalling me all this time?	[熱血學生]\n喔，我的天啊！\n你、你不能小聲一點嗎？\n我、我在唸書耶！\n不，等等。\n你該不會一直在叫我吧？
+say	^3355FFThis student seems to\nbe dilligently conducting\nintensive research on some\nacademic subject. For now,\nit would be best to leave him\nalone so that he can study.^000000	^3355FF這個學生似乎正勤奮地針對某個學術主題\n進行深入研究。\n現在最好別打擾他，讓他好好唸書。^000000
+say	^3355FFThere's nothing\nover here that you\nreally need anymore.^000000	^3355FF這裡已經沒有你真正需要的東西了。^000000
+say	^3355FFThis book is labeled,\n''Benkaistein's Journal\nVol. 6.'' This is probably\nwhat Benkaistein was trying\nto find, so it might be best to\nbring this and show it to him.^000000	^3355FF這本書上貼著標籤：\n「班卡依史丁的日記本 第6冊」。\n這大概就是班卡依史丁在找的東西，\n最好把它帶去給他看。^000000
+say	^3355FFThere's nothing of\nany real interest\nover here for now.^000000	^3355FF這裡目前沒什麼值得注意的東西。^000000
+say	[??????]\n...................	[？？？？？？]\n……………………
+say	[??????]\n...elp....help...	[？？？？？？]\n……救……救命……
+say	[??????]\nI...\nI despise the living.	[？？？？？？]\n我……\n我憎恨活著的人。
+say	[?????]\nHoney, I'm sorry,\nbut I... We know how\nhungry you are, but we\nhave nothing to feed you.	[？？？？？]\n寶貝，對不起，可是我……\n我們知道你很餓，\n但我們沒有東西可以給你吃。
+say	[?????]\n*Sniff* I know, I know,\nbut somehow, that tragic\ntruth eats away at me just\na little bit more everyday...	[？？？？？]\n*抽泣* 我知道，我知道，\n可是這個悲慘的事實，\n每天都一點一點啃噬著我……
+say	[?????]\nD-damn it...!\nWhy do we have\nto live like this?!\nIt's like we're less\nthan animals. I hate this!	[？？？？？]\n可、可惡……！\n為什麼我們非得過這種日子？！\n我們簡直連畜生都不如。\n我恨透了！
+say	[{*}]\nThose voices weren't\njust in my head, were they?\nHello...? Anybody there...?	[{*}]\n那些聲音不只是在我腦袋裡，對吧？\n哈囉……？有人在嗎……？
+say	[?????]\nHey, you won't\nbelieve it! Rekenber\ndecided to hire us!	[？？？？？]\n嘿，你一定不敢相信！\n雷根貝勒決定僱用我們了！
+say	[???????]\nYou sure that's so great?\nThose big corporations\nalways take advantage\nof the little guy. We're\nprobably gonna end up\nslavin' away for our wages...	[???????]\n你確定這是好事嗎？\n那些大企業總是在剝削小人物。\n我們大概最後只會為了那點薪水做牛做馬……
+say	[?????]\nNo, that's not the\ncase at all. I mean,\nsure, we won't start off\nwith much responsibility,\nbut they'll pay us well!	[？？？？？]\n不，完全不是那樣。\n我是說，一開始當然不會讓我們負責太多事，\n但他們給的薪水很高！
+say	[?????]\nWell, we do need to eat.\nIf they're true to their word,\nthat'll be even better!	[？？？？？]\n也是，我們總得吃飯。\n如果他們說話算話，那就更好了！
+say	[???]\nWaaaah!\nWaaaaaaah~!	[？？？]\n哇啊啊！\n哇啊啊啊啊～！
+say	[????]\nWoman, shut this\nbaby up! Shut up, kid!	[？？？？]\n女人，叫這孩子閉嘴！\n閉嘴，小鬼！
+say	[?????]\nHoney, please...\nHe's just a baby!	[？？？？？]\n親愛的，拜託……\n他還只是個嬰兒啊！
+say	[????]\nI don't care how\ncrummy this house is!\nIt's mine and I want quiet!	[？？？？]\n我才不管這房子有多破爛！\n這是我的房子，我要安靜！
+say	[{*}]\nI'm hearing things\nagain! Where are all of\nthese voices coming from?	[{*}]\n我又聽到聲音了！\n這些聲音到底是從哪裡來的？
+say	[?????]\nMommy, why don't those\ndirty people get new clothes?\nDon't they know it's gross?\nThey're scaring me...	[？？？？？]\n媽咪，那些髒兮兮的人為什麼不換新衣服？\n他們不知道很噁心嗎？\n他們好可怕……
+say	[???????]\nHoney, don't look at\nthem and hurry up!	[???????]\n寶貝，別看他們，快走！
+say	[????]\nPlease, do you have\nany spare change? I...\nI need something to eat...	[？？？？]\n拜託，你有沒有零錢？\n我……我需要吃點東西……
+say	[{*}]\nThis is...\nThis is insane!\nI must be hallucinating!	[{*}]\n這……\n這太瘋狂了！\n我一定是產生幻覺了！
+say	[?????]\nListen, I know you're\nthe newest hire, but you've\nshown us a lot of potential.\nI think you'd be a perfect\nfit for this new position.	[？？？？？]\n聽著，我知道你是最新進的員工，\n但你展現了很大的潛力。\n我想你非常適合這個新職位。
+say	[???????]\nAre you really serious?	[???????]\n您是說真的嗎？
+say	[?????]\nI'll tell it to you straight.\nThis new position will require\nyou to be away from home once\nin a while, but that comes with\nthe new responsibilities.	[？？？？？]\n我就直說了。\n這個新職位偶爾需要你離家一段時間，\n不過這是新職責的一部分。
+say	[?????]\nBut you'll receive\nmany new benefits that\nI'm sure your family would\nappreciate and you'll be\ngenerously compensated.	[？？？？？]\n但你會得到很多新的福利，\n我相信你的家人一定會很感激，\n而且你也會拿到優渥的報酬。
+say	[???????]\n.............	[???????]\n…………
+say	[???????]\n...Alright, I'm in.	[???????]\n……好，我加入。
+say	[?????]\nSo, what exactly did you\nwant me to do? I'm sorry,\nI wasn't able to gather my\nactual job function from\nthe presentation...	[？？？？？]\n那麼，您到底要我做什麼呢？\n不好意思，聽完簡報\n我還是搞不清楚我實際的工作內容……
+say	[???]\nHee hee hee~\nDon't worry about it.\nJust relax and stay\nright where you are.	[？？？]\n嘻嘻嘻～\n別擔心。\n放輕鬆，待在原地就好。
+say	[?????]\nMmm. Alright.\nI just thought that I was\nsupposed to go somewhere,\nthat's all. Um, shouldn't\nI be getting ready...?	[？？？？？]\n嗯，好吧。\n我只是以為我得去某個地方，就這樣。\n呃，我是不是該先準備一下……？
+say	[???]\nOh, don't worry about\nthat, either. All of the\narrangements will be\ntaken care of. You'll\nbe taken to that far\noff place very soon...	[？？？]\n喔，這個也不用擔心。\n所有的安排都會幫你處理好。\n你很快就會被帶到那個遙遠的地方……
+say	[????]\nOh, I'm so sorry to\nhear that you want to\nquit. Are you sure there\nisn't anything we can do\nto change your mind?	[？？？？]\n喔，聽到你想辭職真是太遺憾了。\n你確定沒有什麼能讓你改變心意的嗎？
+say	[???]\nWell, I'm thinking of\nretiring early and just\nspending more time\nwith my family. But I won't\never talk about the company\nor any of its, well, secrets.	[？？？]\n這個嘛，我想提早退休，\n多花點時間陪家人。\n但我絕對不會談論公司或它的，嗯，祕密。
+say	[????]\nI really appreciate\nyour honesty and sincerity.\nYou've really done a great\njob for us and I can't thank\nyou enough for your years of\ndedication to this company.	[？？？？]\n我真的很感謝你的誠實與真誠。\n你為我們做得非常好，\n你這些年來對公司的奉獻，\n我真是感激不盡。
+say	[???]\nThank you, sir.	[？？？]\n謝謝您，先生。
+say	[????]\nIt would be a great loss\nfor this company to let you\ngo now. But I guess we have\nno choice, since you've had\nthat horrible accident.	[？？？？]\n現在讓你離開，對公司來說是很大的損失。\n不過既然你遭遇了那場可怕的意外，\n我想我們也別無選擇。
+say	[???]\nSir...?\nAccident...?\nI don't understand\nwhat you're talking ab--	[？？？]\n先生……？\n意外……？\n我不懂您在說什──
+say	[???]\nN-no! Please...!\nI didn't, I swear on\nmy life that I won't ever\nsay anything about this\nplace! I'm begging you,\nfor the love of god!	[？？？]\n不、不！拜託……！\n我沒有，我拿性命發誓，\n絕對不會說出這個地方的任何事！\n看在老天的份上，我求求您！
+say	[????]\nYour life...?\nSorry, not good enough.\nYou should have known.	[？？？？]\n你的性命……？\n抱歉，這還不夠。\n你早該知道的。
+say	[???]\nSsstop! I have chil--\nMY LEEEEGS!! OH MY GOD\nWHAT HAVE YOU DONE TO\nMY LEGS?! HELP ME, OH MY G--	[？？？]\n住、住手！我還有孩──\n我的腿啊啊啊！！天啊！\n你們對我的腿做了什麼？！\n救命啊，天──
+say	[??]\nDoctor Varmunt,\nyou've finally agreed\nto join us. Welcome!	[？？]\n瓦爾蒙特博士，\n您終於答應加入我們了。歡迎！
+say	[Varmunt]\nWell, I don't know if I agree\nwith this company's policies,\nbut the project you're offering\nseems to be an opportunity that\ncomes once in a lifetime, so...	[瓦爾蒙特]\n這個嘛，我不確定我是否認同貴公司的方針，\n但你們提出的計畫，\n似乎是一生只有一次的機會，所以……
+say	[??]\nTo be honest, this project\ncan only be a success with\nyour cooperation. We need\nyour genius and will provide\nwhatever you require.	[？？]\n老實說，這個計畫只有在您的協助下才能成功。\n我們需要您的天才，\n您需要什麼我們都會提供。
+say	[Varmunt]\nI'm flattered.\nAnd of course, I'll\ndo my best. It's just\nthat this deal sounds\ntoo good to be true...	[瓦爾蒙特]\n您過獎了。\n當然，我會盡力而為。\n只是這筆交易聽起來好得令人難以置信……
+say	.................	……………………
+say	...................	………………………
+say	.....................	…………………………
+say	.......................	……………………………
+say	[??]\nAmazing. You've accomplished\nwhat most have thought to be\nimpossible ahead of schedule.\nAn imitation of Ymir's Heart!\nThis will surely spur Airship\nand Guardian development~!	[？？]\n太驚人了。您提前完成了\n大多數人認為不可能的事。\n伊美樂心臟的仿製品！\n這一定能大大推進飛空艇和守護者的開發～！
+say	[Varmunt]\nI still don't believe that\nwere able to do it. This is\na huge leap for science, even\nif this imitation isn't as powerful as the real Ymir's Heart.	[瓦爾蒙特]\n我到現在還不敢相信我們真的做到了。\n就算這個仿製品沒有真正的伊美樂心臟那麼強大，\n這也是科學的一大躍進。
+say	[??]\nCome, we must celebrate!\nLet's go outside and have\na toast in your honor! Ha ha~	[？？]\n來，我們得好好慶祝一下！\n我們出去為您乾一杯吧！哈哈～
+say	......................	………………………
+say	[??]\nBut why, Doctor Varmunt?\nIf you're unhappy with the\nRekenber Corporation for\nany reason whatsoever...	[？？]\n可是為什麼呢，瓦爾蒙特博士？\n如果您對雷根貝勒有任何不滿的話……
+say	[Varmunt]\nWell, I don't really\nhave a reason to remain\nnow that we've accomplished\nwhat I've agreed to do. It's time for me to return and work on\nmy personal research.	[瓦爾蒙特]\n這個嘛，既然我們已經完成了我答應要做的事，\n我其實也沒什麼理由留下來了。\n是時候回去做我個人的研究了。
+say	[??]\nPlease, Doctor Varmunt,\nreconsider! You may have\nfull use of our facilities to\nconduct your research. I'm\nwilling to make you an offer.	[？？]\n瓦爾蒙特博士，拜託您再考慮一下！\n您可以盡情使用我們的設施進行研究。\n我願意給您開個條件。
+say	[Varmunt]\nNo, I can't...\nIf I continue to work\nhere, I'm afraid I might\nmake a lot of people\nunhappy. But, thank\nyou for everything.	[瓦爾蒙特]\n不，我不行……\n如果我繼續在這裡工作，\n恐怕會讓很多人不開心。\n不過，謝謝你們所做的一切。
+say	[??]\nWait...\nDoctor Varmunt.\nYou forgot your cane.	[？？]\n等等……\n瓦爾蒙特博士。\n您忘了您的手杖。
+say	[Varmunt]\nSince when have you\nseen me use a cane?\nAnd even if I did,\nthat one isn't mi--	[瓦爾蒙特]\n你什麼時候看過我拄手杖了？\n就算有，那根也不是我的──
+say	Doctor Varmunt,\nyou've finally agreed\nto join us. Welcome!	瓦爾蒙特博士，\n您終於答應加入我們了。歡迎！
+say	^3355FFThere's something on\nthe floor, but you can't\nreally take a good look at\nwhat it is right now. Perhaps\nif you freed up more space\nin your inventory...	^3355FF地上有個東西，\n但你現在沒辦法好好看清楚那是什麼。\n或許該先清出一些道具欄的空間……
+say	[???]\nIt's over.\nI really want\nto quit. This is\nthe end for me.	[？？？]\n完了。\n我真的好想辭職。\n我這下完蛋了。
+say	[Peco Peco]\n^3131FFThis is the end!\nThis is the end!^000000	[大嘴鳥]\n^3131FF完蛋了！\n完蛋了！^000000
+say	[???]\nHe was right to say that\nwe'd be paid well, but going\nthrough this much torture isn't\nworth any sum of money in the\nworld to me. *Sigh* Money...	[？？？]\n他說得沒錯，薪水確實很高，\n可是對我來說，受這麼多折磨，\n世上再多的錢都不值得。\n*唉* 錢啊……
+say	[???]\nShe must be so worried\nabout me by now. And her\nhealth is so bad. I'm such\na fool for leaving her behind.	[？？？]\n她現在一定很擔心我。\n而且她的身體那麼差。\n我真是個笨蛋，竟然丟下她一個人。
+say	[Peco Peco]\nSuch a fool!\nSuch a fool!\n*Squaaawk~*	[大嘴鳥]\n真是個笨蛋！\n真是個笨蛋！\n*嘎啊啊～*
+say	[???]\nDamn it!\nShut up, you stupid bird!\nBe quiet for just a minute!	[？？？]\n可惡！\n閉嘴，你這隻笨鳥！\n安靜一下下行不行！
+say	[Peco Peco]\n*Squaaaawk!*\nDeath Penalty!\nDeath Penalty!	[大嘴鳥]\n*嘎啊啊啊！*\n死刑！\n死刑！
+say	[???]\nDeath penalty?\nWhere'd you learn\nto say something weird\nlike that? Huh. That's...	[？？？]\n死刑？\n你從哪學來這種怪話的？\n嗯，這是……
+say	[???]\nI'm the only one still\nin this room. Everyone\nelse left and never came\nback. If they were... And\nI were to go out... Then...\nMaybe I better not leave.	[？？？]\n這個房間只剩我一個人了。\n其他人都出去了，再也沒回來。\n如果他們是……\n而我要是出去的話……那……\n我還是別出去比較好。
+say	[???]\nIf I could only give\nthis pendant back to\nher, she wouldn't have\nto worry about me that\nmuch. But I might not\nbe able to get back...	[？？？]\n要是能把這個墜子還給她，\n她就不用那麼擔心我了。\n可是我可能回不去了……
+say	[???]\n........	[？？？]\n……
+say	[?????]\nHey there, been\nwaiting long? It's\ntime for you to finish\nup your contract.	[？？？？？]\n嘿，等很久了嗎？\n該是你履行合約的時候了。
+say	[???]\nFinish up my...?\nN-no! I've decided!\nI'm not leaving this room!	[？？？]\n履行我的……？\n不、不要！我決定了！\n我不要離開這個房間！
+say	[?????]\nHey hey, what the hell\nare you talking about?\nYou came here to work,\ndidn't you? And now it's\ntime for you to collect, so...	[？？？？？]\n喂喂，你在胡說什麼啊？\n你是來這裡工作的吧？\n現在該是你領報酬的時候了，所以……
+say	[???]\nN-no, l-let go of me!\nPlease let me go!\nI want to see her again,\nplease let me see her...!	[？？？]\n不、不要，放、放開我！\n求求你放開我！\n我想再見她一面，\n求求你讓我見她……！
+say	^3355FF*Clink*^000000	^3355FF*鏘*^000000
+say	[??]\nHm? Who the hell\nbrought in this cheap\njewery? Someone must\nhave forgotten to throw\naway their trash...	[？？]\n嗯？是誰把這種廉價首飾帶進來的？\n一定是有人忘了把垃圾丟掉……
+say	[????]\nYeah, it's just a\ncheap trinket. That\npendant isn't even\nworth picking up.	[？？？？]\n對啊，只是個便宜的小玩意。\n那個墜子連撿起來都不值得。
+say	^3131FFYou pick up an old\npendant from the ground.\nNo matter how hard you try,\nyou can't open its clasp to see\nwhat this pendant contains.^000000	^3131FF你從地上撿起一個舊墜子。\n不管你怎麼試，\n都打不開它的扣環，看不到裡面裝了什麼。^000000
+say	[Peco Peco]\nYou're a fool!\nYou're a fool!\nYou're a fool!	[大嘴鳥]\n你是笨蛋！\n你是笨蛋！\n你是笨蛋！
+say	[Elder]\nNo wonder you look\nso weary. Come, let\nme help relieve you\nof the burden that\nyou are carrying.	[長老]\n難怪你看起來這麼疲憊。\n來，讓我幫你卸下你背負的重擔吧。
+menu	Um, burden...?	呃，重擔……？
+menu	Crazy old woman!	瘋老太婆！
+say	[Elder]\nAh yes, they may not\nbe apparent to you, but\nmy eyes can clearly see\nthem. Yes. You're being\nfollowed by those things.	[長老]\n是啊，你或許看不見，\n但我的眼睛看得清清楚楚。\n沒錯，有那些東西在跟著你。
+menu	Things?	東西？
+say	[Elder]\nYes. The best way I can\ndescribe them is as evil\nthoughts left in the world\nwhen someone dies in\nsuch a way that his grudge\nsurvives to menace the living.	[長老]\n是的。我能形容的最好說法，\n就是有人死時怨念不散，\n殘留在世上威脅活人的邪惡思念。
+say	[Elder]\nSometimes, these lingering\nthoughts are created when\nsomeone is broken hearted\nor clings to this plane for the\nsake of a loved one. Yes, those\nthoughts are following you.	[長老]\n有時候，這些殘留的思念\n是因為有人傷心欲絕，\n或是為了心愛的人而執著於這個世界。\n是的，這些思念正跟著你。
+say	[Elder]\nI don't know why they\nare following you, but I'm\ncertain they're there. Have\nyou been experiencing chills\ndown your spine, cold sweats,\nmaybe even hearing voices?	[長老]\n我不知道它們為什麼跟著你，\n但我確定它們就在那裡。\n你最近有沒有背脊發涼、冒冷汗，\n甚至聽到什麼聲音？
+menu	Yes! How do I get rid of them?	有！我要怎麼擺脫它們？
+say	[Elder]\nWell, usually these lingering\nthoughts have some sort of\nphysical anchor, an object\nthat has feelings attached\nto it, something important\nto its late owner.	[長老]\n嗯，通常這些殘留的思念\n會依附在某種實體上，\n一件寄託了感情的物品，\n對它已故的主人來說很重要的東西。
+say	[Elder]\nThe rage they're directing\nat you seems to be growing\nand I can see the angry spirits\npulling at the hems of your\nclothes. Tell me, have you\nwronged anyone recently?!	[長老]\n它們對你的怒氣似乎越來越強，\n我看得到那些憤怒的靈魂正拉扯著你的衣角。\n告訴我，你最近有對不起誰嗎？！
+menu	I don't... think so.	我……應該沒有吧。
+menu	I can't remember every bad thing I've done!	我做過的壞事那麼多，哪記得每一件！
+say	[Elder]\nWell, you better do\nsomething soon, before\nthe evil taints your mind\nand drives you to insanity!\nNow, I need to know for sure\nif you've been hearing voices.	[長老]\n嗯，你最好趕快想辦法，\n免得邪氣侵蝕你的心智，把你逼瘋！\n現在我得確認一下，\n你是不是真的有聽到聲音。
+menu	Y-yes, I have.	有、有的，我有聽到。
+say	[Elder]\nThere's still hope.\nThe spirits are trying\nto reach you for now, but\nif you wait too long, you may\nbecome a victim of their wrath.\nHurry, there is much to do!	[長老]\n還有希望。\n那些靈魂目前只是試著接觸你，\n但如果拖太久，你可能會成為它們怒火下的犧牲者。\n快，有很多事要做！
+say	[Elder]\nYou must appease these\nforces by finding out what\nhappened to them in life.\nNow, I don't possess great\npower, but I can encourage\nthe spirits to guide you.	[長老]\n你必須查出它們生前發生了什麼事，\n才能平息這股力量。\n我的力量並不強大，\n但我可以請那些靈魂為你引路。
+say	[Elder]\nI can only have the spirits\nreveal the places they wish\nfor you to search only once.\nYou must remember the\nlocations that I am about\nto show you. Get ready...	[長老]\n我只能讓那些靈魂指出一次\n它們希望你去搜尋的地點。\n你一定要記住我接下來給你看的地點。\n準備好……
+say	[Elder]\nYaaaaappp ---!	[長老]\n呀啊啊啊啊──！
+say	[Elder]\nThere! The locations\nyou must search should\nbe clear to you now! Don't\nforget these placemarks!	[長老]\n好了！\n你現在應該清楚知道該去哪裡搜尋了！\n別忘了這些標記！
+say	[Elder]\nGood luck, youngster.\nI hope you can appease\nthe wrath of these spirits...\nBut as long as you let them guide you, you ought to be safe.	[長老]\n年輕人，祝你好運。\n希望你能平息這些靈魂的怒火……\n不過只要你讓它們引路，應該就會平安無事。
+say	[Elder]\nCrazy...? Hm, you must\nnot quite understand what's\nhappening to you. Please do\nnot hesitate to come back to\nme when you realize that you\nneed my help, youngster.	[長老]\n瘋……？嗯，\n看來你還不太明白自己身上發生了什麼事。\n年輕人，等你發現需要我幫忙的時候，\n請別猶豫，儘管回來找我。
+say	[Elder]\nI'm sorry, but there's\nnothing more I can do for\nyou right now. But if you\nfind anything related to the\nspirits that torment you,\nplease let me know.	[長老]\n抱歉，我現在已經幫不上你什麼了。\n不過如果你找到和那些折磨你的靈魂\n有關的東西，請告訴我。
+say	[Elder]\nGreetings, adventurer.\nHow goes your search for\nthe remains of the spirits\nthat still cling to this plane?	[長老]\n你好，冒險家。\n那些仍執著於這個世界的靈魂，\n它們的遺物你找得怎麼樣了？
+menu	Show him the Pendant.	給他看墜子。
+say	[Elder]\nOh my... There are some\nincredibly powerful emotions\nclinging to this pendant. If we\ndon't do anything about this,\nyou'll be cursed very soon.\nThis is what you must do.	[長老]\n喔，天啊……\n這個墜子上依附著非常強烈的情感。\n如果我們不做點什麼，\n你很快就會被詛咒。\n你必須這麼做。
+say	[Elder]\nHurry and bring\n^3131FF5 Holy Water^000000 and\n^3131FF1 Bouquet^000000. The Holy Water\nwill purify this Pendant and\nthe Bouquet will comfort\nthe spirit of its owner.	[長老]\n快去帶^3131FF5個聖水^000000和\n^3131FF1個花束^000000來。\n聖水能淨化這個墜子，\n花束則能撫慰它主人的靈魂。
+say	[Elder]\nYou don't have much\ntime, so return to me\nas soon as possible!\nIt won't be long until\nthe spirits are consumed\nby their supernatural rage...	[長老]\n你的時間不多了，\n盡快回來找我！\n那些靈魂很快就會被\n它們超自然的怒火吞噬……
+say	[Elder]\nWait...\nWhy do I sense\nthat you've found\nsomething, but have\nnot brought it with you?\nYou must retrace your steps!	[長老]\n等等……\n為什麼我感覺得到你找到了什麼東西，\n卻沒有帶在身上？\n你得回頭去找！
+say	[Elder]\nGood, good.\nAll is in readiness.\nPlease be silent as\nI focus my spirit for the\ngreat task before me.	[長老]\n好，好。\n一切都準備好了。\n我要集中精神進行這項重大的任務，\n請保持安靜。
+say	[Elder]\n...\n......\n.........\nHooooooo...	[長老]\n……\n…………\n………………\n呼喔喔喔喔……
+say	[Elder]\nYaaaaapp ---!	[長老]\n呀啊啊啊──！
+say	[Elder]\nWhew! I've managed\nto nullify this curse for you.\nThat still doesn't change the\nfact that what happened to this\npendant's owner was tragic...	[長老]\n呼！我成功替你化解了這個詛咒。\n但這仍然改變不了\n這個墜子的主人遭遇悲慘的事實……
+say	[Elder]\nWhy don't you bring\nthis pendant to the place\nwhere it really belongs?\nI'm sure that would bring\ngreat comfort to its owner.	[長老]\n何不把這個墜子帶到它真正該去的地方呢？\n我相信那會給它的主人帶來莫大的安慰。
+say	^3355FFSuddenly, the clasp on\nthe pendant pops open,\nrevealing a picture of a happy\ncouple. Somehow, the girl in\nthe picture, sitting uncomfortably^FFFFFF^3355FF in an old chair, looks familiar...^000000	^3355FF突然間，墜子的扣環「啪」的一聲彈開，\n裡面是一對幸福夫妻的照片。\n不知為何，照片中那個女孩不太自在地坐在^FFFFFF^3355FF一張舊椅子上，看起來很眼熟……^000000
+say	[Elder]\nHurry and bring\n^3131FF5 Holy Water^000000 and\n^3131FF1 Bouquet^000000 in order\nfor me to nullify this\ncurse. Do not forget to\nbring the Pendant as well.	[長老]\n快去帶^3131FF5個聖水^000000和\n^3131FF1個花束^000000來，\n好讓我化解這個詛咒。\n別忘了把墜子也一起帶來。
+say	[Elder]\nPredators are always\non the lookout for easy\nprey. Be careful, youngster!\nYou look innocent enough\nto become a victim in the city.	[長老]\n獵食者總是在尋找容易下手的獵物。\n年輕人，你要小心！\n你看起來這麼單純，\n在這座城市很容易成為受害者。
+menu	About Lighthalzen	關於里希塔樂鎮
+menu	About the Slum	關於貧民區
+say	[Elder]\nLighthalzen might seem\nlike a splendid city at first,\nbut you'll quickly learn that\nthe poor are segregated from\nthe rich and treated as less\nthan second class citizens.	[長老]\n里希塔樂鎮乍看之下也許是個華麗的城市，\n但你很快就會發現，\n窮人被和有錢人隔離開來，\n受到的待遇連二等公民都不如。
+say	[Elder]\nAt first, separation between\nthe rich and poor districts was\nsubtly enforced. They built the\nrailroad right between the two\ndistricts to make it easier for\nthe rich to ignore the poor.	[長老]\n一開始，富人區和貧民區的隔離還很隱晦。\n他們把鐵路蓋在兩區正中間，\n讓有錢人更容易對窮人視而不見。
+say	[Elder]\nBut now they even have\nguards to make sure that\nthe poor can't bother the\nrich. I'm pretty sure that\nthis segregation won't be\nending anytime soon...	[長老]\n但現在他們甚至派了警衛，\n確保窮人沒辦法去打擾有錢人。\n我很確定這種隔離短時間內不會結束……
+say	[Elder]\nNow, I've heard that the\nRekenber Corporation is\nactually providing jobs for\npeople in the slums. Beggars\ncan't be choosers, so I'm sure\nthese jobs aren't that great.	[長老]\n對了，我聽說雷根貝勒其實有提供工作\n給貧民區的人。\n乞丐沒有挑剔的權利，\n所以我想那些工作應該不怎麼好。
+say	[Elder]\nTo live in the slum is to\nbe familiar with poverty,\ndisease, condemnation\nand contempt. But we're all\nstill people, you know, so let\ngo of any of your misgivings.	[長老]\n住在貧民區，就得習慣貧窮、疾病、\n責難和輕蔑。\n但你要知道，我們也都是人，\n所以請放下你的成見吧。
+say	[Elder]\nWe're struggling just\nto survive here. At the\nvery least, please respect\nthat. It's a fact that the\npeople in the rich district\nseem to keep forgetting.	[長老]\n我們在這裡光是活下去就很辛苦了。\n至少，請尊重這一點。\n這是富人區的人似乎老是忘記的事實。
+say	[Elder]\nWell, if you need any\nhelp around here or have\nany questions, come back\nand ask me. I get the feeling\nthat we'll probably meet again.	[長老]\n好了，如果你在這附近需要幫忙，\n或有什麼問題，再回來問我吧。\n我有預感我們應該還會再見面。
+say	[{*}]\nHey there, are\nyou feeling alright?	[{*}]\n嘿，你還好嗎？
+say	[Crippled Girl]\nOh, thanks,\nI'm fine. But...\nHave we met before?	[瘸腿的女孩]\n喔，謝謝，我很好。\n不過……我們以前見過嗎？
+say	[{*}]\nYeah, we did.\nYou should know who\nI am by now. Hey, you\ndidn't forget, did you?	[{*}]\n對啊，見過。\n你現在應該知道我是誰了吧。\n嘿，你該不會忘了吧？
+say	[Lady]\nOh, how do I put this?\nThe fever she had for the\nlast few days. She's gotten\nbetter, but she's forgotten\neverything that's happened\nin the past few weeks...	[太太]\n喔，該怎麼說呢？\n她前幾天發了高燒。\n現在雖然好多了，\n卻把過去幾個星期發生的事全忘了……
+say	[{*}]\nOh... Oh. I'm so\nsorry. But maybe this\nis for the best? Here,\nI think you should keep\nthis pendant, though.	[{*}]\n喔……喔，真是抱歉。\n不過說不定這樣反而比較好？\n來，我想這個墜子還是給你保管吧。
+say	^3131ffYou place the\nold pendant\ninto her hands.^000000	^3131ff你把舊墜子放進她的手裡。^000000
+say	...............	……………………
+say	[Possessed {*}]\n^3131FFSetsu, please remember\nthat I'd never do anything\nto hurt you. Forgive me for\nleaving you behind. I hope\nthat one day we'll meet\nagain, little princess.^000000	[被附身的{*}]\n^3131FF瀨津，請記住，\n我絕對不會做任何傷害你的事。\n原諒我丟下你一個人。\n希望有一天我們能再相見，\n我的小公主。^000000
+say	[Possessed {*}]\n^3131FFUntil then, I want\nyou to be happy, okay?\nYour brother's always\ngonna be looking out for\nyou, one way or another...^000000	[被附身的{*}]\n^3131FF在那之前，我要你過得幸福，好嗎？\n不管用什麼方式，\n哥哥都會一直守護著你……^000000
+say	[Setsu]\nMy brother's...\nThat's my brother's\nvoice! Brother!	[瀨津]\n是哥哥的……\n那是哥哥的聲音！\n哥哥！
+say	[{*}]\nEh? What? Whoa...\nWhat came over me?\nThe last thing I reme--	[{*}]\n咦？什麼？哇……\n我剛剛是怎麼了？\n我最後記得的是──
+say	[Setsu]\n...\n......	[瀨津]\n……\n…………
+say	[{*}]\nWell...\nThis is awkward.	[{*}]\n嗯……\n這下尷尬了。
+say	^3131ffThis would be a good\nopportunity to give her the...^000000	^3131ff這正是把那個……交給她的好機會。^000000
+say	[Setsu]\nExcuse me, I can't still\nwalk but I don't cry\nanymore. I'm doing my best!	[瀨津]\n不好意思，我還是不能走路，\n但我已經不哭了。\n我會努力的！
+say	[Crippled Girl]\n...\n......\n*Sigh...*	[瘸腿的女孩]\n……\n…………\n*唉……*
+menu	Hello, how are you?	你好，你還好嗎？
+say	[Crippled Girl]\nOh, I'm fine,\nthanks for asking.\nI'm just waiting for\nsomebody, that's all.	[瘸腿的女孩]\n喔，我很好，謝謝你的關心。\n我只是在等人而已。
+menu	Show her the Pendant.	給她看墜子。
+menu	Okay, have a good day.	好，祝你有美好的一天。
+say	[Crippled Girl]\nOkay,\nbye-bye...	[瘸腿的女孩]\n好，掰掰……
+say	[{*}]\nUm, would you have\nany idea who might\nhave owned this pendant?	[{*}]\n呃，你知道這個墜子\n可能是誰的嗎？
+say	[Crippled Girl]\nWhat are you talking about?	[瘸腿的女孩]\n你在說什麼？
+say	[Crippled Girl]\nOh, that's mine!\nI gave it to my big brother\nbefore he went away on some\nsort of business trip. You must\nbe his friend, is that right?	[瘸腿的女孩]\n喔，那是我的！\n哥哥出差之前我送給他的。\n你一定是他的朋友吧，對不對？
+say	[{*}]\nActually, um,\nyou know what...?	[{*}]\n其實，呃，\n你知道嗎……？
+menu	Brutal Truth	說出殘酷的真相
+menu	Break it to her gently	委婉地告訴她
+say	[{*}]\n...So basically, your\nbrother's @lhz_ghost, oh right,\ndid I mention he was dead?\nAnyway, so he's not alive\nanymore, but his spirit or\nwhatever is still around and--	[{*}]\n……所以簡單來說，你哥哥@lhz_ghost，\n喔對，我有說他死了嗎？\n總之他已經不在人世了，\n不過他的靈魂還是什麼的還在附近，而且──
+say	[Crippled Girl]\n...\n......	[瘸腿的女孩]\n……\n…………
+say	[Crippled Girl]\n...Dead?\nNo! I don't believe you!\nHe can't die! He was the\nbravest and the sweetest\nand the-- Leave me alone!\nOh god, get the hell away!	[瘸腿的女孩]\n……死了？\n不！我不相信你！\n他不可能會死！\n他是最勇敢、最溫柔、最──\n別管我！\n天啊，給我滾開！
+say	[{*}]\n...\n......\nSheesh.\nDon't kill the\nmessenger.	[{*}]\n……\n…………\n唉唷。\n我只是傳話的而已啊。
+say	[Crippled Girl]\nDid you meet my\nbig brother...?	[瘸腿的女孩]\n你見到我哥哥了嗎……？
+say	[Crippled Girl]\nMy brother is a strong\nperson, and I should be\nhappy of that, because\nnothing could happen\nto him.	[瘸腿的女孩]\n我哥哥是個堅強的人，\n我應該為此感到高興，\n因為他不會出什麼事的。
+say	[{*}]\nUm... yes. So...	[{*}]\n呃……對。所以……
+say	[{*}]\nSure, your big brother must be happy.\nHe'll come back sometime.\nYou should sleep to be healthy\nonce your brother returns.	[{*}]\n是啊，你哥哥一定過得很好。\n他總有一天會回來的。\n你要好好睡覺，\n等哥哥回來時才會健健康康的。
+say	[Crippled Girl]\nYes! I must be okay\nand be able to walk when my\nbrother come.	[瘸腿的女孩]\n嗯！等哥哥回來的時候，\n我一定要健健康康、能走路才行。
+say	^FF0000Tears fall from the\ngirl's face, then you...^000000	^FF0000女孩的臉上流下淚來，於是你……^000000
+menu	Distract her	轉移她的注意力
+menu	Comfort her	安慰她
+say	[{*}]\nOh, all of this was a play...\nY-yes a play, I was practising.\nHa ha~ Is it okay, isn't it?	[{*}]\n喔，剛才那些都是在演戲啦……\n對、對，演戲，我在排練。\n哈哈～演得還不錯吧？
+say	[Setsu]\nOh, you surprised me!\nEven though I didn't think\nit was really my brother, you know?	[瀨津]\n喔，你嚇了我一跳！\n雖然我也不覺得那真的是我哥哥啦，你知道嗎？
+say	[Setsu]\nI'll do my best!\nI must be okay when my brother return.\nHe'll be very proud of me.\nHeh heh~	[瀨津]\n我會努力的！\n等哥哥回來時，我一定要好好的。\n他一定會以我為榮。\n嘿嘿～
+say	[{*}]\nYes, I'm sure of that.	[{*}]\n嗯，我相信一定會的。
+say	[{*}]\nCrying have no use!\nYou're a very pretty\ngirl to be ruining your\nface with useless tears.	[{*}]\n哭是沒有用的！\n你是個這麼漂亮的女孩，\n別讓沒用的眼淚弄花了你的臉。
+say	[Setsu]\n............	[瀨津]\n…………
+say	[{*}]\nYou should do your best\nto be healthy for the time\nyour big brother return.	[{*}]\n在你哥哥回來之前，\n你要努力讓身體健康起來。
+say	[Setsu]\nYes...	[瀨津]\n嗯……
+say	[{*}]\nListen, when your brother\nreturn you'll celebrate in\na beautiful place.	[{*}]\n聽好，等你哥哥回來，\n你們要去一個漂亮的地方慶祝。
+say	[Setsu]\nReally?\nIt's a promise then! Heh heh~	[瀨津]\n真的嗎？\n那就說好囉！嘿嘿～
+say	[{*}]\nI hope it'll be soon!\nWhen I return I want you to be\nable to walk. See you soon, then!	[{*}]\n希望那一天快點到來！\n等我回來的時候，我希望你已經能走路了。\n那就下次見囉！
+say	[Setsu]\nI'll try hard!	[瀨津]\n我會努力的！
+say	[Citizen]\nI'm sorry, but another\nepidemic is starting to\nspread around the slums.\nWe're not going outside and we're keeping our children safe!	[住民]\n抱歉，貧民區又開始流行另一場傳染病了。\n我們不出門，也要保護好我們的孩子！
+say	[Citizen]\nNot to be unfriendly,\nbut you should be careful\ntoo. The living conditions\nof this area aren't exactly\nsanitary, you know?	[住民]\n我不是不友善，\n但你也該小心一點。\n這一帶的生活環境不太衛生，你知道吧？
+say	*Shhhzzzzzzz!*	*嘶嘶嘶嘶嘶──！*
+say	[????]\n...........	[？？？？]\n…………
+say	[????]\n^FF0000...I'm sorry...\n......I appreciate\nthat you.............^000000	[？？？？]\n^FF0000……對不起……\n…………謝謝你…………^000000
+say	[{*}]\nH-huh?!\nWhat was that?\nThat can't be the\nwind, I must be\nhearing things again...	[{*}]\n咦、咦？！\n剛剛那是什麼？\n不可能是風聲，\n我一定又聽到幻聽了……
+say	[{*}]\nWait. I thought I was\nrid of those thoughts\nor spirits, whatever was\nhaunting me before. Maybe\nthey still want me to do\nsomething for them. Hmmm...	[{*}]\n等等。我以為我已經擺脫那些思念\n還是靈魂了，總之就是之前纏著我的東西。\n也許它們還想要我替它們做些什麼。\n嗯……
+say	[{*}]\nI get the feeling that\nall of their suffering\nis tied to the ^FF0000Rekenber\nCorporation^000000 and that\n^FF0000Regenschirm Laboratory^000000.	[{*}]\n我有種感覺，\n它們所有的苦難都和^FF0000雷根貝勒^000000\n以及那個^FF0000雷根貝勒研究所^000000有關。
+say	[Representative]\nGreetings, and welcome\nto the Rekenber Corporation.\nHow may I be of service today?	[服務人員]\n您好，歡迎來到雷根貝勒。\n今天有什麼能為您服務的嗎？
+menu	Building Information	建築物介紹
+menu	Corporation History	公司沿革
+say	[Representative]\nPlease tell me\nwhich floor you'd like\nto know more about.	[服務人員]\n請告訴我您想了解哪一層樓。
+menu	B1	B1
+say	[Representative]\nThe ^3131FFRekenber Library^000000 can\nbe found at the end of the\nleft hallway. Our library is\na great resource of innovative\nideas and information for our\nsystem development employees.	[服務人員]\n左側走廊的盡頭是^3131FF雷根貝勒圖書館^000000。\n我們的圖書館是系統開發部員工\n獲取創新點子與資料的重要來源。
+say	[Representative]\nThe ^3131FFBall Room^000000, where\nvarious official events are\nusually held, can be accessed\nthrough the right hallway.	[服務人員]\n經由右側走廊可以前往^3131FF宴會廳^000000，\n各種正式活動通常都在那裡舉行。
+say	[Representative]\nPlease use the stairs\nlocated on both sides of\nthe Help Desk to go to the\nSecond Floor. The Second\nFloor is mostly used for\nadministrative purposes.	[服務人員]\n要前往2樓，請使用服務台兩側的樓梯。\n2樓主要作為行政用途。
+say	[Representative]\nThere, you can find\nthe ^3131FFConference Room^000000,\n^3131FFSecretary's Office^000000, the\n^3131FFAuditorium^000000 and the\n^3131FFChairman's Office^000000.	[服務人員]\n那裡有^3131FF會議室^000000、\n^3131FF祕書室^000000、\n^3131FF禮堂^000000以及\n^3131FF會長室^000000。
+say	[Representative]\nThe first underground floor\nis used by ^3131FFRegenschirm^000000,\nour laboratory affiliate. For\nsecurity reasons, this floor\nis not accessible to visitors.	[服務人員]\n地下1樓由我們的研究所關係企業\n^3131FF雷根貝勒研究所^000000使用。\n基於安全考量，這一層不開放訪客進入。
+say	[Representative]\nWe are always doing our\nbest to provide the best\nservices to our customers.\nRemember that Rekenber\nis the name you can trust.\nThank you and have a nice day.	[服務人員]\n我們隨時都盡全力為顧客提供最好的服務。\n請記住，雷根貝勒是您可以信賴的名字。\n謝謝您，祝您有美好的一天。
+say	[Representative]\nIf you're interested in\nlearning the history of\nour corporation, please\nspeak to the representative\ninside our Library. Thank you.	[服務人員]\n如果您有興趣了解本公司的沿革，\n請洽詢圖書館內的服務人員。謝謝您。
+say	[Representative]\nPlease head down\nthe hallway to the left in\norder to find our Library.\nThank you and have a nice day.	[服務人員]\n請沿著左側走廊前往圖書館。\n謝謝您，祝您有美好的一天。
+menu	Building Information.	建築物介紹。
+say	[Representative]\nWelcome to the\nRekenber Corporation.\nHow may I help you?	[服務人員]\n歡迎來到雷根貝勒。\n有什麼能為您服務的嗎？
+menu	Rekenber's Businesses	雷根貝勒的事業
+say	[Representative]\nRekenber was established\n400 years ago, around the\nsame time as the foundation\nof the Schwarzwald Republic.	[服務人員]\n雷根貝勒創立於400年前，\n和秀發茲發德共和國建國的時間差不多。
+say	[Representative]\nWe began as the ''Zent Zerter\nLighthal Research Center,''\nnamed after our first chairman.\nIn 560 A.W. (After War), our\norganization was renamed after\nour new chairman, Mr. Rekenber.	[服務人員]\n我們最初以首任會長的名字命名，\n叫作「森特．澤特．里希塔研究中心」。\n戰後560年（A.W.），\n我們的組織改以新任會長雷根貝勒先生的名字命名。
+say	[Representative]\nMr. Rekenber expanded the\nCorporation's purposes, but\nalso founded the Regenschirm\nLaboratory to continue this\ncompany's original goal of\nscientific research.	[服務人員]\n雷根貝勒先生擴大了公司的經營範圍，\n同時也創立了雷根貝勒研究所，\n延續公司科學研究的初衷。
+say	[Representative]\nIn the year 700 A.W.,\n^FF0000Doctor Varmunt^000000 joined\nRegenschirm. It was his work\nin science that enabled the\nRekenber Corporation to grow into the nation's biggest company.	[服務人員]\n戰後700年，\n^FF0000瓦爾蒙特博士^000000加入了雷根貝勒研究所。\n正是他在科學上的成就，\n讓雷根貝勒成長為全國最大的企業。
+say	[Representative]\nIn addition to merchandising,\nfreight transport and trading,\nthe Rekenber Corporation is\nalso heavily involved with\nproviding the Airship service,\none of our major projects.	[服務人員]\n除了商品販售、貨物運輸和貿易之外，\n雷根貝勒也大力投入飛空艇服務，\n這是我們的主要事業之一。
+say	[Representative]\nRekenber is involved in\nalmost any business that\nyou can imagine. Remember\nthat Rekenber is the name\nthat you can trust.	[服務人員]\n雷根貝勒幾乎涉足所有你想像得到的事業。\n請記住，雷根貝勒是您可以信賴的名字。
+say	[Representative]\nIf you'd like to know more\nabout our mission statement,\nplease refer to the Rekenber\nGuidebook located to my side.\nThank you and have a nice day.	[服務人員]\n如果您想進一步了解我們的企業理念，\n請參閱我旁邊的雷根貝勒指南。\n謝謝您，祝您有美好的一天。
+say	^3131FF#The Vision^000000\nIn the pursuit of knowledge,\nRekenber will search the\nRune-Midgarts continent for\nancient relics. We hope to make\nsignificant scientific progress by learning the secrets of the past.	^3131FF#願景^000000\n為了追求知識，\n雷根貝勒將在盧恩-米德加茲大陸上搜尋古代遺物。\n我們希望透過了解過去的祕密，\n在科學上取得重大進展。
+say	By making scientific\nheadway, we hope we can\nimprove current technologies\nto provide more convenient\nand affordable services in\nthe Schwarzwald Republic.	藉由科學上的突破，\n我們希望能改良現有技術，\n在秀發茲發德共和國提供更便利、更實惠的服務。
+say	^3131FF#The Commitment^000000\nAlthough magic and the\npower of the gods has always\nmaintained an aura of mystery\nand superstition, Rekenber hopes^FFFFFF ^3131FF to understand these forces from\na more logical standpoint.	^3131FF#承諾^000000\n雖然魔法與眾神的力量一直籠罩著\n神祕與迷信的色彩，但雷根貝勒希望^FFFFFF ^3131FF能以更合乎邏輯的角度來理解這些力量。
+say	^FF0000Our goal is to make\nthe lives of our customers\neasier and more enjoyable\nby making the ancient power\nof the gods more accessible\nby means of new technologies.	^FF0000我們的目標是透過新技術，\n讓眾神的古老力量更容易取得，\n使顧客的生活更便利、更愉快。
+say	[Wolfchev]\nNo one shall\ninterrupt my\nresearch! If you\ndare, I'll simply...\nEat you. Eat you alive.	[保羅協夫]\n誰都不准打擾我的研究！\n你敢的話，我就……\n吃了你。把你活活吃掉。
+menu	No... N-no!	不……不、不要！
+menu	Do you need any help?	需要幫忙嗎？
+say	[Wolfchev]\nOut of my sight,\nmicrocephalic fool!	[保羅協夫]\n滾出我的視線，你這個小腦袋的蠢貨！
+say	[Wolfchev]\nHuh? You think I have\nthe luxury of remembering\nthe face of every part-timer\nI've fired? Get lost, or I'll\ntreat you to the pain of\nbeing eaten alive!	[保羅協夫]\n嗯？你以為我有閒工夫記住\n每個被我開除的工讀生長什麼樣子？\n快滾，不然我就讓你嘗嘗被活活吃掉的痛苦！
+say	[Wolfchev]\nYou again?!\nWhat the hell do\nyou want from me?!	[保羅協夫]\n又是你？！\n你到底想從我這裡得到什麼？！
+menu	Let me speak with you.	讓我跟你談談。
+menu	Sorry for bothering you.	抱歉打擾你了。
+say	[Wolfchev]\nI don't have time to\nwaste with drivel! I'm\ntoo busy with my research!	[保羅協夫]\n我沒時間浪費在廢話上！\n我的研究忙得很！
+say	[Wolfchev]\n...........!	[保羅協夫]\n…………！
+say	[Wolfchev]\nAh, but wait! I am collecting\nsomething. Yes, bring me the\nthing I must collect. Yes, yes.\nHere's a hint... It's round...\nShiny... Kids love playing games with them! Oh, I said too much!	[保羅協夫]\n啊，等等！我在收集某樣東西。\n對，把我要收集的東西帶來。對，對。\n給你個提示……圓圓的……亮晶晶的……\n小孩子最喜歡拿來玩遊戲！\n喔，我說太多了！
+say	[Wolfchev]\n''Sorry?!'' Do you\nthink ''sorry'' will\nget back that precious\nminute I've lost yelling\nat you?! Get the hell out!	[保羅協夫]\n「抱歉？！」\n你以為一句「抱歉」，\n就能還我罵你浪費掉的寶貴一分鐘嗎？！\n給我滾出去！
+say	[Wolfchev]\nYes...! Beads!\nYou brought them!\nYou're not as dumb\nas I thought you'd be!	[保羅協夫]\n對……！珠子！\n你帶來了！\n你沒有我想的那麼笨嘛！
+menu	Why do you want Glass Beads?	你為什麼要玻璃珠？
+say	[Wolfchev]\n..................\nI take that back!\nYou should know by\nnow that I would never\ntell you why I neeeeed\nthese Beads. Bweh-heh!	[保羅協夫]\n…………………\n我收回剛才的話！\n你現在應該知道，\n我絕對不會告訴你\n我為什麼需～要這些珠子。\n噗嘿嘿！
+say	[Wolfchev]\nThis favor you've done\nis worth a small chat and\nI can spare a minute or two\nfor you inane questions. So\nwhat is it you want to know?!	[保羅協夫]\n看在你幫了這個忙的份上，\n我可以陪你聊個一兩分鐘，\n回答你那些無聊的問題。\n所以你想知道什麼？！
+menu	Ask about hobbies	問他的興趣
+menu	Ask about work	問他的工作
+say	[Wolfchev]\nHyuu~ I think you're\njust a little too innocent\nto know about my secret\nhobby. Yes, yes, I couldn't\ntell you possibly, it'd be\nso weird, so strange...	[保羅協夫]\n呼～我想你太單純了，\n不適合知道我的祕密嗜好。\n對，對，我不可能告訴你，\n那太詭異了，太奇怪了……
+say	[Wolfchev]\nOh. Oh no, oh no,\nI couldn't possibly...\nIt's a-- I-It's a secret.\nYou wouldn't want to know\nanyway. Bweh-heh-heh-heh!	[保羅協夫]\n喔。喔不，喔不，\n我不可能……\n那是──那、那是祕密。\n反正你也不會想知道的。\n噗嘿嘿嘿嘿！
+say	[Wolfchev]\nOh, I don't know if you\ncan call it work. After all,\nI do research whatever it is\nI want. And they pay me to\ndo it! This is the best place\nfor a scientist like me, yes.	[保羅協夫]\n喔，我不知道這能不能叫作工作。\n畢竟我想研究什麼就研究什麼，\n而且他們還付錢給我！\n對，這裡是最適合我這種科學家的地方。
+say	[Wolfchev]\nNow, in a perfect world,\nmy test subjects would be\nmuch more cooperative, but\nI suppose I cannot blame\nthem. Not that I cause them\nundue suffering or anything...	[保羅協夫]\n當然，在完美的世界裡，\n我的實驗對象應該要更配合才對，\n不過我想也不能怪他們。\n我又沒有讓他們受到不必要的痛苦什麼的……
+menu	What kind of research?	什麼樣的研究？
+say	[Wolfchev]\nWell, I couldn't tell you\nexactly. But don't you\nworry, the discovery I'm\nworking on will benefit the\nentire world, you'll see.	[保羅協夫]\n這個嘛，我沒辦法說得很清楚。\n不過別擔心，\n我正在研究的發現將會造福全世界，\n你等著瞧吧。
+say	[Wolfchev]\nLet's just say that once\nI'm successful, I'll satisfy\none of mankind's most primal\ninstincts, the desire to become\npowerful and gain dominance\nover those that are weaker.	[保羅協夫]\n這麼說吧，一旦我成功了，\n就能滿足人類最原始的本能之一，\n那就是變得強大、\n支配比自己弱小者的慾望。
+say	[Wolfchev]\nI haven't made as much\nprogress as I'd like, but\nno matter. It's only a matter\nof experimentation! Yes, to\nmake mankind stronger and\nbetter and more powerful and--	[保羅協夫]\n雖然進展沒有我希望的那麼多，\n但無所謂。只是實驗的問題罷了！\n對，讓人類變得更強、更好、更有力量，還有──
+menu	Um, what are you testing on?	呃，你是用什麼做實驗的？
+say	[Wolfchev]\nWhat do you know?\nI better get back to\nwork if I wish to keep\non schedule. I can't afford\nthe leisure of speaking with\nyou any longer. Bweh heh heh!	[保羅協夫]\n你懂什麼？\n如果想照進度來，我最好回去工作了。\n我沒那個閒工夫再跟你聊下去了。\n噗嘿嘿嘿！
+say	[Sueii Slierre]\nExcuse me, but you are\nnot allowed to be in here.\nIf you have questions regarding\nthe Rekenber Corporation, I can\ndirect you to someone qualified\nto give you an answer.	[雪伊．斯利爾]\n不好意思，您不能待在這裡。\n如果您有關於雷根貝勒的問題，\n我可以替您轉介能回答您的人。
+menu	About the Slums	關於貧民區
+menu	About Secretary Slierre	關於斯利爾祕書
+say	[Sueii Slierre]\nThe slums? All I know\nis that this corporation\nspecifically targeted that\narea in order to provide ample\nopportunity for employment.	[雪伊．斯利爾]\n貧民區？我只知道\n本公司是特地以那個地區為對象，\n提供充足的就業機會。
+say	[Sueii Slierre]\nI'm Sueii Slierre,\nthe personal secretary\nfor the chairman of the\nRekenber Corporation.	[雪伊．斯利爾]\n我是雪伊．斯利爾，\n雷根貝勒會長的私人祕書。
+say	[Sueii Slierre]\nDid you have something\nelse to ask? I can only\ndivulge information that is\npublic knowledge, but I can\ntell you who to contact for\nmore specific inquiries.	[雪伊．斯利爾]\n您還有其他問題嗎？\n我只能透露公開的資訊，\n但更具體的問題，\n我可以告訴您該找誰。
+menu	About the Laboratory	關於研究所
+menu	About the Corporation	關於公司
+say	[Sueii Slierre]\nRekenber is perhaps the\nbiggest contributer of the\nRegenschirm Laboratory.\nTheir work will benefit the\nentire Midgard continent, hence our highly involved support.	[雪伊．斯利爾]\n雷根貝勒大概是雷根貝勒研究所最大的贊助者。\n他們的研究將造福整個米德加爾特大陸，\n所以我們才會如此積極地支持。
+say	[Sueii Slierre]\nA representative at the\nHelp Desk will be happy\nto assist you if you have\nmore inquiries regarding\nthe Regenschirm Laboratory.	[雪伊．斯利爾]\n如果您對雷根貝勒研究所還有其他疑問，\n服務台的服務人員會很樂意協助您。
+say	[Sueii Slierre]\nI'm sorry, but I don't have\nany special information\nregarding our corporation.\nWhy don't you ask one of\nour representatives at the\nHelp Desk to learn more?	[雪伊．斯利爾]\n很抱歉，我沒有關於本公司的特別資訊。\n何不問問服務台的服務人員，\n了解更多呢？
+say	[Sueii Slierre]\nYou're back? I really\ndoubt that I can be of\nany assistance to you.	[雪伊．斯利爾]\n您又來了？\n我真的很懷疑我能幫上您什麼忙。
+menu	Wolfchev's Research	保羅協夫的研究
+say	[Sueii Slierre]\n.............!	[雪伊．斯利爾]\n…………！
+say	[Sueii Slierre]\nHow do you know\nWolfchev? Are you an\nacquaintance of his or...?	[雪伊．斯利爾]\n您怎麼會認識保羅協夫？\n您是他的熟人，還是……？
+menu	I'm a friend of his.	我是他的朋友。
+menu	Oh, we're family, you know...	喔，我們是一家人，你知道的……
+menu	I've heard about him before, so...	我以前聽說過他，所以……
+say	[Sueii Slierre]\nWell, Wolfchev is not\nonly brilliant, he's also\na respected professional.\nHe should be doing just fine.	[雪伊．斯利爾]\n這個嘛，保羅協夫不只才華洋溢，\n也是一位受人尊敬的專業人士。\n他應該過得很好。
+say	[Sueii Slierre]\nAh, you should be\nvery proud of Wolfchev.\nIn addition to being a\ngenius, Wolfchev is also\nquite the professional,\ntruly a model scientist.	[雪伊．斯利爾]\n啊，您應該以保羅協夫為榮。\n保羅協夫除了是個天才，\n也非常專業，\n是一位真正的模範科學家。
+say	[Sueii Slierre]\nAh yes, Wolfchev has\nquite the reputation. In\nfact, he's in such high\ndemand that Regenschirm\nwants him on their staff.	[雪伊．斯利爾]\n啊，是的，保羅協夫可是相當有名。\n事實上，他炙手可熱到\n雷根貝勒研究所都想延攬他。
+say	[Sueii Slierre]\nNow if you'll excuse me,\nI have many task to perform,\nso please visit our Help Desk\nif you have further inquiries.	[雪伊．斯利爾]\n那麼恕我失陪，\n我還有很多工作要處理，\n如果您還有其他問題，請到服務台詢問。
+menu	Alright, I understand.	好，我明白了。
+say	[Sueii Slierre]\n...\n......	[雪伊．斯利爾]\n……\n…………
+say	[Sueii Slierre]\nThank you for your\ncooperation. As you well\nknow, the Help Desk is there\nto answer any of your questions regarding the Rekenber Corporation.	[雪伊．斯利爾]\n感謝您的配合。\n如您所知，關於雷根貝勒的任何問題，\n服務台都能為您解答。
+say	[Sueii Slierre]\nI'm sorry, but please\nunderstand that my office\nisn't the place for visitors to\nsubmit their general inquiries.\nPlease visit the Help Desk if\nyou have any more questions.	[雪伊．斯利爾]\n很抱歉，但請您諒解，\n我的辦公室不是讓訪客提出一般詢問的地方。\n如果您還有其他問題，請到服務台。
+menu	About Wolfchev's Research	關於保羅協夫的研究
+say	[Sueii Slierre]\nI couldn't tell you any\nmore about Wolfchev.\nBut is there anything you\nneed to tell me about him?\nWell, if you have something\nto ask, be quick about it.	[雪伊．斯利爾]\n關於保羅協夫，我沒辦法再告訴您更多了。\n不過您有什麼關於他的事要告訴我嗎？\n好吧，有什麼要問的話請快一點。
+menu	Wolfchev's Past	保羅協夫的過去
+menu	Wolfchev's Test Subjects	保羅協夫的實驗對象
+say	[Sueii Slierre]\nI remember hearing that he\nreceived a high recommendation\nto work here, but specifics elude me since I don't work in Human\nResources. There's a rumor that\nhe had a troubled love life...	[雪伊．斯利爾]\n我記得聽說他是經過大力推薦才來這裡工作的，\n不過我不在人事部門，所以不清楚細節。\n有傳言說他的感情生活很坎坷……
+say	[Sueii Slierre]\nBut aside from a few\nrumors, we really don't\nknow much about Wolfchev's\npersonal life. But then again,\nit may be unethical to pry too\nmuch into our employee's lives.	[雪伊．斯利爾]\n不過除了幾個傳言之外，\n我們對保羅協夫的私生活其實所知不多。\n話說回來，過度打探員工的生活\n可能也不太合乎道德。
+say	[Sueii Slierre]\nWolfchev's test subjects?\nWell, I know we have a policy\nof using the most humane\nmethods depending on the\nexperiment. And of course, he should only be testing on animals.	[雪伊．斯利爾]\n保羅協夫的實驗對象？\n嗯，我知道我們的政策是\n依照實驗內容採用最人道的方法。\n而且當然，他應該只會用動物做實驗。
+menu	Wolfchev's research is great!	保羅協夫的研究真了不起！
+menu	His experiments are suspicious...	他的實驗很可疑……
+say	[Sueii Slierre]\nYes, yes, I'd agree if\nI understood science a\nlittle bit better. Now, you'll\nhave to excuse me. I've been distracted long enough as it is...	[雪伊．斯利爾]\n是的，是的，\n如果我多懂一點科學，我也會同意的。\n那麼，恕我失陪。\n我已經分心太久了……
+say	[Sueii Slierre]\nWhat exactly do you mean?\nAre you sure that you haven't\nmisunderstood anything about\nWolfchev's work? You'll need\nto illustrate your claim for us\nto be on the same page...	[雪伊．斯利爾]\n您到底是什麼意思？\n您確定您沒有誤會保羅協夫的工作嗎？\n您得拿出證據，\n我們才能有共識……
+menu	Show Evidence	出示證據
+say	^3355FFYou reveal the Handcuffs\nyou found in the laboratory,\nand Secretary Slierre's face\nis instantly shadowed by a\ndeeply troubled look.^000000	^3355FF你拿出在研究所找到的犯人的手鍊，\n斯利爾祕書的臉色瞬間蒙上一層深深的憂慮。^000000
+menu	What's Regenschirm up to?	雷根貝勒研究所在打什麼主意？
+menu	What's Wolfchev up to?	保羅協夫在打什麼主意？
+say	[Sueii Slierre]\nSo... You're\nsuspicious about\nWolfchev's research in\nthe Regenschirm Laboratory?	[雪伊．斯利爾]\n所以……\n您懷疑保羅協夫在雷根貝勒研究所的研究？
+say	[Sueii Slierre]\nWait, what exactly\ndo you feel suspicious\nabout? Basically, which\nparty do you feel is most\nat fault in this situation?	[雪伊．斯利爾]\n等等，您到底在懷疑什麼？\n簡單來說，\n您覺得這件事主要是哪一方的錯？
+menu	Regenschirm	雷根貝勒研究所
+menu	Mr. Wolfchev	保羅協夫先生
+say	[Sueii Slierre]\nLet me assure you that\nRegenschirm has a strict set\nof protocals and procedures\nto ensure safety and the\nprevention of unnecessary\ncruelty in experimentation.	[雪伊．斯利爾]\n我向您保證，\n雷根貝勒研究所有一套嚴格的規範與程序，\n確保實驗安全，並防止不必要的殘忍行為。
+menu	What about the creatures in Regenschirm?	那雷根貝勒研究所裡的那些生物呢？
+say	[Sueii Slierre]\nCreatures? I would\nguess that they're the\nresult of experimentation.\nBut I wouldn't know for sure.	[雪伊．斯利爾]\n生物？\n我猜那些是實驗的產物。\n不過我也不太確定。
+say	[Sueii Slierre]\nI can't be sure right\nnow, but this looks like\nfairly concrete evidence.\nWe'll send some people over\nto Regenschirm right away!	[雪伊．斯利爾]\n我現在還無法確定，\n但這看起來是相當確切的證據。\n我們會立刻派人去雷根貝勒研究所！
+say	[Sueii Slierre]\nFor now, your claim\nmerits an investigation.\nI'll let you know if we\nfind anything significant...	[雪伊．斯利爾]\n目前看來，您的說法值得調查。\n如果我們發現什麼重大的事，會通知您的……
+say	[Sueii Slierre]\nEvidence...?\nI'm sorry, but you don't\nseem to be carrying anything\nthat can be construed as proof.\nI suggest you bring something that actually supports your claim.	[雪伊．斯利爾]\n證據……？\n很抱歉，您身上似乎沒有任何能當作證據的東西。\n建議您帶真正能證明您說法的東西來。
+say	[Sueii Slierre]\nIf you're finished,\nI'd like to get back on\ntask. Please excuse me.	[雪伊．斯利爾]\n如果您說完了，我想回去工作了。\n恕我失陪。
+say	[Sueii Slierre]\nHmm, have you come back\nto address your claim about\nWolfchev's work? If you don't\nhave any evidence, then you\nshouldn't be making rumors...	[雪伊．斯利爾]\n嗯，您是回來說明您對保羅協夫工作的指控嗎？\n如果沒有任何證據，\n您就不該散播謠言……
+say	[Sueii Slierre]\nHmm. I can't consider\nwhatever you brought this\ntime as evidence that would\nallay my doubts about your\nclaim. Now, if you'll excuse\nme, I need to get back on task.	[雪伊．斯利爾]\n嗯，您這次帶來的東西，\n不足以讓我消除對您說法的疑慮。\n那麼恕我失陪，我得回去工作了。
+say	[Sueii Slierre]\nOh, I'd like to have\na word with you. Would\nyou please come back after\nreducing the weight of the\nitems you are carrying please?	[雪伊．斯利爾]\n喔，我想跟您談一下。\n可以請您減輕身上物品的重量之後再過來嗎？
+say	[Sueii Slierre]\nOh good, you're here.\nYou were right all along.\nIn our investigation, we found\nthat Wolfchev was conducting\nunauthorized and very dangerous\nresearch. I owe you our thanks.	[雪伊．斯利爾]\n喔，太好了，您來了。\n您一直都是對的。\n我們在調查中發現，\n保羅協夫一直在進行未經授權、非常危險的研究。\n我們欠您一聲謝謝。
+menu	What was he doing...?	他到底在做什麼……？
+say	[Sueii Slierre]\nIt turns out that Wolfchev\nwas kidnapping weak and sick\npeople from the slums and\nusing them as his guinea pigs.\nRest assured, he'll be punished\nfor his behavior, if not fired.	[雪伊．斯利爾]\n原來保羅協夫一直從貧民區綁架\n體弱和生病的人，拿他們當白老鼠。\n請放心，就算不開除他，\n他也會為自己的行為受到懲罰。
+say	[Sueii Slierre]\nI think you deserve an\napology. Without your\nreport, our corporation's\nreputation could have been\npotentially damaged. Thank you.	[雪伊．斯利爾]\n我想我們應該向您道歉。\n要不是有您的舉報，\n本公司的名譽可能會受損。謝謝您。
+say	[Sueii Slierre]\nYes, there's nothing so\ntaboo as trying to perform\nHomunculus experiments\non people! Anyway, please\naccept this as a token of\nour gratitude, adventurer.	[雪伊．斯利爾]\n是的，沒有什麼比拿人來做\n人工生命體實驗更犯忌諱的了！\n總之，冒險家，\n請收下這個，聊表我們的謝意。
+say	[Sueii Slierre]\nLet me promise you\nthat Rekenber will ensure\nthat this kind of incident\nwill not be repeated and\nwe'll do everything in our\npower to compensate for this...	[雪伊．斯利爾]\n我向您保證，\n雷根貝勒一定會確保這類事件不再發生，\n並且盡一切力量彌補……
+say	[Sueii Slierre]\nOh, our investigation\nof your claim is still in\nprogress. However, we\nwill let you know when any\nnew developments arise.	[雪伊．斯利爾]\n喔，我們對您舉報的調查還在進行中。\n不過有任何新進展時，我們會通知您。
+say	[Sueii Slierre]\nI'm glad to know that\nwe have such proactive\nand concerned customers\nsuch as yourself to support\nthe Rekenber Corporation.	[雪伊．斯利爾]\n很高興知道有像您這樣\n積極又關心的顧客支持雷根貝勒。
+say	[Sueii Slierre]\nExcuse me, but you are\nnot allowed to be in here.\nPlease visit the Help Desk\nif you have any questions about\nthe Rekenber Corporation.\nThank you for cooperating.	[雪伊．斯利爾]\n不好意思，您不能待在這裡。\n如果您有關於雷根貝勒的問題，\n請到服務台詢問。\n感謝您的配合。
+say	^3131FFThere's no trace of\nthat mad scientist. Only\nhis stacks of well organized\nfiles remain here in the lab.^000000	^3131FF那個瘋狂科學家已經不見蹤影。\n研究室裡只剩下他那一疊疊整理得井井有條的檔案。^000000
+say	Name: Engeod\nAge: XX\nHeight: XXX\nWeight: XX	姓名：恩捷歐德\n年齡：XX\n身高：XXX\n體重：XX
+say	Name: Kashutii\nAge: XX\nHeight: XXX\nWeight: XX	姓名：卡修堤\n年齡：XX\n身高：XXX\n體重：XX
+say	Name: Prufoz\nAge: XX\nHeight: XXX\nWeight: XX	姓名：普魯佛茲\n年齡：XX\n身高：XXX\n體重：XX
+say	[Ghalstein]\nHello there~\nIsn't Lighthalzen such\na wonder to behold with\nall of its splendor and\nmagnificent beauty?	[加爾斯坦]\n你好啊～\n里希塔樂鎮這麼富麗堂皇、美不勝收，\n是不是很令人讚嘆呢？
+menu	Yes, it is.	是啊，沒錯。
+menu	Well, I don't know.	這個嘛，我不知道耶。
+say	[Ghalstein]\nOh, and the weather is\nso nice today, perfect\nfor a stroll in the park\nor a lovely picnic. Ah~	[加爾斯坦]\n喔，而且今天天氣這麼好，\n最適合去公園散步，\n或是來場愉快的野餐了。啊～
+say	[Ghalstein]\nOh, I'm so glad you\nagree. The people who\nlive here are so kind and\nso happy, you can literally\nfeel everyone's gentle warmth.	[加爾斯坦]\n喔，真高興你也這麼覺得。\n住在這裡的人都那麼親切、那麼快樂，\n你真的能感受到每個人溫柔的溫暖。
+say	[Ghalstein]\nWell, maybe if you\ndon't see it right this\nmoment, I'm sure you'll\ndiscover something to\nlove about this city soon.	[加爾斯坦]\n嗯，就算你現在還沒感覺到，\n我相信你很快就會發現\n這座城市值得喜愛的地方。
+say	[Ghalstein]\nHa ha ha!\nAnyway, I hope you\nhave a good day today~	[加爾斯坦]\n哈哈哈！\n總之，祝你今天過得愉快～
+say	[Ghalstein]\nYes, Lighthalzen\ncouldn't be perfecter.\nAhahahaha... But still...\nHm. Um. Oh, never mind.	[加爾斯坦]\n是啊，里希塔樂鎮再完美不過了。\n啊哈哈哈哈……可是……\n嗯。呃。喔，沒什麼。
+say	[Ghalstein]\nHm? It's a little\ncloudy today, isn't it?\nIt would be nice to stay\ninside, listening to some\nnice music while enjoying\na hot cup of tea, wouldn't it?	[加爾斯坦]\n嗯？今天有點陰陰的，對吧？\n待在室內聽點好音樂，\n享受一杯熱茶，應該不錯吧？
+say	[Ghalstein]\nAhhh!\nSuch pleasant weather~\nI'm so glad I'm outside\nand enjoying the sunlight.\nFeel it. It's so warm and\nnice on your face, isn't it?	[加爾斯坦]\n啊～！\n天氣真舒服～\n真高興我在外面享受陽光。\n感受一下吧。\n照在臉上暖暖的，很舒服對吧？
+say	[Ghalstein]\nThe sun is gently\nshining, the breeze is\ngently blowing. Oh, this\nweather could not be better!	[加爾斯坦]\n陽光柔和地照耀著，\n微風輕輕地吹拂著。\n喔，這天氣再好不過了！
+menu	Yes, you're right.	是啊，你說得對。
+menu	Uh, what were you doing just now?	呃，你剛剛在做什麼？
+say	[Ghalstein]\nYes, right now is the\nbest time to be outside\nand to enjoy all of this\nfresh, wonderful air. Come,\ntake a deep breath with me.\nOoooh. Ahhhhhh~ Excellent!	[加爾斯坦]\n是啊，現在正是出門\n享受這清新美妙空氣的最佳時機。\n來，跟我一起深呼吸。\n呼～～吸～～太棒了！
+say	[Ghalstein]\n...\n......\nI don't quite follow what\nyou're saying. I was merely\nenjoying the sunny perfection\nof Lighthalzen as usual...	[加爾斯坦]\n……\n…………\n我不太懂你在說什麼。\n我只是像平常一樣，\n享受里希塔樂鎮完美的晴天而已……
+menu	But I heard you talking about something...	可是我聽到你在談什麼事……
+say	[Ghalstein]\nNo! You must\nhave mistaken me\nfor somebody else!\nNow, if you'll excuse me...	[加爾斯坦]\n沒有！\n你一定是把我跟別人搞錯了！\n好了，恕我失陪……
+say	^3355FFEven if it wasn't\nGhalstein that you\njust heard, he reacted\npretty strongly to what\nyou said to him. Almost\nas if he had something to hide... ^000000	^3355FF就算你剛剛聽到的不是加爾斯坦，\n他對你說的話反應也太激烈了。\n簡直就像在隱瞞什麼似的……^000000
+say	[Ghalstein]\nHm? Judging from the\nlook on your face, you\napparently still believe\nthat I was involved in some\nkind of clandestine meeting.	[加爾斯坦]\n嗯？看你臉上的表情，\n你似乎還是認為我參與了什麼祕密會面。
+menu	Yes, I'm sure of it!	對，我很確定！
+say	[{*}]\nYes, I'm sure of it!\nThat was definitely you!\nYour voice, your way of\nspeaking is unmistakable!	[{*}]\n對，我很確定！\n那絕對是你！\n你的聲音、你說話的方式，絕對不會錯！
+say	[Ghalstein]\n......\n..........\n...............	[加爾斯坦]\n……\n………\n…………
+say	[Ghalstein]\nAlright. Yes, it's\ntrue that I did meet\nsomeone in secret. But\nwhat gives you the right\nto interrogate me in this\nrather aggressive fashion?	[加爾斯坦]\n好吧。沒錯，\n我的確私下跟某個人見過面。\n但你有什麼權利\n用這麼咄咄逼人的方式質問我？
+menu	I'm not interrogating...	我不是在質問……
+menu	Sorry about that.	對不起。
+say	[{*}]\nI'm not interrogating\nyou. No, not at all.\nIt's, um, it's just...	[{*}]\n我不是在質問你。\n不，完全不是。\n只是，呃，只是……
+menu	Who are you dealing with?	你在跟誰打交道？
+menu	I was just curious.	我只是好奇。
+say	[{*}]\nWho are you dealing\nwith? I heard something\nabout some organization\nthat's supposedly very\npowerful and I'm starting\nto get really concerned.	[{*}]\n你在跟誰打交道？\n我聽到一些關於某個\n據說非常有勢力的組織的事，\n開始有點擔心了。
+say	[{*}]\nI don't think I can\nignore hearing about\nany kind of dangerous\ncorporation, even if\nI wanted to. Turning my\nback to this seems wrong...	[{*}]\n聽到有什麼危險的企業，\n我就算想裝作沒聽到也辦不到。\n對這件事視而不見，感覺不太對……
+say	[Ghalstein]\nHm...\nYou really\nfeel that way?	[加爾斯坦]\n嗯……\n你真的這麼覺得？
+say	[Ghalstein]\nPlease give me\na moment. I need\nsome time to think\nabout how I can best\nhandle this situation.	[加爾斯坦]\n請給我一點時間。\n我需要想想該怎麼處理這個情況最好。
+say	[Ghalstein]\nJust curious...?\nWell, I hope that\nyou don't interfere\ntoo much with other\npeople's lives just\nout of curiosity.	[加爾斯坦]\n只是好奇……？\n嗯，希望你不要只因為好奇，\n就過度干涉別人的生活。
+say	[Ghalstein]\nYou really shouldn't\nmake something your\nbusiness if you're not\ninterested or willing\nto commit. Now, if you\nwould excuse me...	[加爾斯坦]\n如果你沒興趣，或不打算投入，\n就真的不該插手別人的事。\n好了，恕我失陪……
+say	[{*}]\nSorry about that.\nI didn't mean to\nstick my nose into\nyour personal business.	[{*}]\n對不起。\n我不是故意要插手你的私事。
+say	[Ghalstein]\nWell, that's quite\nalright. I accept\nyour apology, but\nI must warn you\nnot to pry into my\npersonal affairs.	[加爾斯坦]\n嗯，沒關係。\n我接受你的道歉，\n但我必須警告你，\n別打探我的私事。
+say	[{*}]\nWell...\nNow I don't know.\nI suppose I could\nbe wrong, I guess.	[{*}]\n這個嘛……\n現在我也不確定了。\n我想我可能弄錯了吧。
+say	[Ghalstein]\n.......\nYes, I wouldn't\nrecommend running\naround, indiscriminately\naccusing random people\nof doing strange things.	[加爾斯坦]\n……\n是的，我不建議你到處亂跑，\n隨便指控別人在做奇怪的事。
+say	[Ghalstein]\nI've come into a\ndecision and found\na way that I can let\nyou into my confidence\nwithout putting the efforts\nof my organization at risk.	[加爾斯坦]\n我已經做出決定，\n也找到一個方法，\n能讓你知道我的祕密，\n又不會讓我們組織的努力陷入危險。
+say	[Ghalstein]\nAs you may have already\nguessed, I'm a member of an\norganization whose ultimate\ngoal is to put an end to the\nRekenber Corporation.	[加爾斯坦]\n你可能已經猜到了，\n我是某個組織的成員，\n我們的最終目標是讓雷根貝勒垮台。
+say	[Ghalstein]\nHowever, before I relate\nmore information regarding\nmy organization and its work, I shall require your cooperation.	[加爾斯坦]\n不過，在我透露更多關於我們組織\n和其行動的資訊之前，我需要你的配合。
+menu	How can I cooperate?	我要怎麼配合？
+say	[{*}]\nHow can I cooperate?\nUm, what exactly is it\nthat you want me to do?	[{*}]\n我要怎麼配合？\n呃，你到底要我做什麼？
+say	[Ghalstein]\nYou do seem interested\nin knowing more about us,\nand we can also use your\nexpertise as an adventurer.\nBut first you must decide if\nyou will commit to cooperation.	[加爾斯坦]\n你似乎很有興趣多了解我們，\n我們也用得上你身為冒險家的本事。\n但首先，你必須決定是否願意配合。
+menu	I still don't get it...	我還是不懂……
+menu	Sure, I'll cooperate.	好，我願意配合。
+say	[Ghalstein]\nAlright, let me make this \nclearer for you. You have\ntwo choices.	[加爾斯坦]\n好吧，讓我說得更清楚一點。\n你有兩個選擇。
+menu	Two choices?	兩個選擇？
+say	[Ghalstein]\n If you choose\nto cooperate with us, you'll\nneed to periodically drink\nthis red magic tonic.	[加爾斯坦]\n如果你選擇和我們合作，\n你就得定期喝下這瓶紅色魔法藥水。
+say	[Ghalstein]\nThe red tonic will allow\nus to monitor your every\nmove so that we know you\nwon't betray us. You'll have to\ncontinue cooperating or else\nwe won't give you the cure.	[加爾斯坦]\n紅色藥水能讓我們監視你的一舉一動，\n確保你不會背叛我們。\n你得一直配合下去，\n否則我們就不會給你解藥。
+say	[Ghalstein]\nThroughout our mission,\nyou'll need to take a red\ntonic every so often to avoid\nsuffering fron unpleasant\nconsequences. When we\nfinish, you get the antidote.	[加爾斯坦]\n在整個任務期間，\n你每隔一段時間都得喝一瓶紅色藥水，\n以免承受不愉快的後果。\n等任務結束，你就能拿到解藥。
+say	[Ghalstein]\nIf you choose not to\ncooperate, simply drink\nthis blue tonic, which will\nerase every fragment of your\nmemory regarding our meeting.	[加爾斯坦]\n如果你選擇不合作，\n只要喝下這瓶藍色藥水，\n它就會抹去你關於我們這次會面的所有記憶。
+say	[Ghalstein]\nSo, what have\nyou decided to do?	[加爾斯坦]\n那麼，你決定怎麼做？
+menu	Don't cooperate	不合作
+menu	Cooperate	合作
+say	[Ghalstein]\nAh, good choice.\nSo will you take\nthis red tonic?	[加爾斯坦]\n啊，明智的選擇。\n那你要喝下這瓶紅色藥水嗎？
+menu	Do not take it.	不喝。
+menu	Take it.	喝下去。
+say	[Ghalstein]\nVery good.\nThen please,\ndrink this right away.	[加爾斯坦]\n很好。\n那麼請馬上喝下去。
+say	^3355FFYou drink the red tonic.\nIt doesn't feel any different\nfrom a Red Potion, but it\nwould be wise to cooperate\nwith Ghalstein until this\nmission is accomplished.^000000	^3355FF你喝下了紅色藥水。\n感覺跟一般的紅色藥水沒什麼兩樣，\n不過在任務完成之前，\n最好還是乖乖配合加爾斯坦。^000000
+say	[Ghalstein]\nYou may feel a little\ndisoriented after drinking\nthis tonic for the first time.\nI'll give you a moment to\nsteady yourself before we\ntalk about our mission.	[加爾斯坦]\n第一次喝這種藥水，可能會有點頭暈。\n我先讓你緩一緩，\n再來談我們的任務。
+say	[Ghalstein]\nYou really feel\nthat way? Well, that's\na shame. Pity, really...	[加爾斯坦]\n你真的這麼想？\n嗯，那太可惜了。\n真的很遺憾……
+say	^3355FFYou suddenly get the\nweird feeling that someone\nhas been behind you this\nentire time. As you slowly\nturn around to look, you\nwere knocked unconscious...^000000	^3355FF你突然有種奇怪的感覺，\n好像一直有人站在你身後。\n當你慢慢轉身去看時，\n就被人打昏了……^000000
+say	..........\n........\n.....\n..	……\n…………\n……\n…
+say	[??????]\n^666666Now...^000000	[？？？？？？]\n^666666好了……^000000
+say	^666666Make him^000000	^666666讓他^000000
+say	^666666Make her^000000\n^666666swallow this pill.^000000	^666666讓她^000000\n^666666把這顆藥吞下去。^000000
+say	^3355FFYou're forced to swallow\nsome strange pill which\nimmediately makes all your\nthoughts hazier until it begins\nto feel like your entire mind\nis getting bleached somehow.^000000	^3355FF你被迫吞下一顆奇怪的藥丸，\n思緒立刻變得一片模糊，\n到最後，就像整個腦袋都被漂白了一樣。^000000
+say	[Ghalstein]\nSo how are you feeling?\nAny nausea that you may\nbe experiencing should\nbe going away very soon.\nAnyway, let's get started.	[加爾斯坦]\n感覺怎麼樣？\n如果有點想吐，應該很快就會好了。\n總之，我們開始吧。
+say	[Ghalstein]\nRekenber Corporation\nis closely affiliated with\nRegenschirm, an underground\nlaboratory inhabited by strange\nand suspicious creatures.	[加爾斯坦]\n雷根貝勒集團和雷根貝勒研究所關係密切，\n那是一座地下研究所，\n裡面住著奇怪又可疑的生物。
+say	[Ghalstein]\nYour mission will be to\ninfiltrate this underground lab\nand bring back evidence which\nproves the existence of these\ncreatures. You must gather\nvarious kinds of proof.	[加爾斯坦]\n你的任務是潛入這座地下研究所，\n帶回能證明這些生物存在的證據。\n你必須收集各種證據。
+say	[Ghalstein]\nBut more importantly,\nthere is ^FF0000something there\nthat you have to bring\nback to me^000000. I can't tell\nyou exactly what it is,\nbut trust me. You'll know.	[加爾斯坦]\n不過更重要的是，\n那裡有^FF0000一樣東西，你必須帶回來給我^000000。\n我不能明說那是什麼，\n但相信我，你看到就會知道。
+say	[Ghalstein]\nIf you search the\nLaboratory enough,\nyou'll find what I'm\ntalking about. In any\ncase, you'll need to find\na way to get inside the lab.	[加爾斯坦]\n只要仔細搜查研究所，\n就會找到我說的東西。\n總之，你得先想辦法進入研究所。
+say	[Ghalstein]\nIt might be helpful to\nknow that we've received\nreports about disappearances\nof people from the ^FF0000eastside\nslums^000000. We believe they are\nperhaps traveling illegally...	[加爾斯坦]\n也許對你有幫助：\n我們接到報告，\n說^FF0000東邊的貧民窟^000000常有人失蹤。\n我們認為他們可能是被非法偷運出去的……
+say	[Ghalstein]\nIf someone there is\ntransporting people\nwithout authorization,\nmaybe you can find a\ncontact who can sneak\nyou inside the Laboratory.	[加爾斯坦]\n如果那裡有人在私自運送人口，\n也許你能找到門路，\n讓你偷偷混進研究所。
+say	[Ghalstein]\nFor now, it may be best\nto start investigating the\neastside slums to see if you\ncan find somebody who can\nget you inside the Laboratory.	[加爾斯坦]\n目前最好的做法，\n是先從東邊的貧民窟開始調查，\n看看能不能找到能帶你進研究所的人。
+say	[Ghalstein]\nAn error occurred.	[加爾斯坦]\n發生錯誤。
+say	[Ghalstein]\nAh, this looks like a\nsufficient amount of\nevidence for us to be\nable to effectively attack\nour enemy. I believe you're\nready for the next mission.	[加爾斯坦]\n啊，有了這些證據，\n應該足以讓我們有效打擊敵人了。\n我想你已經準備好接下一個任務了。
+say	[Ghalstein]\nBut first, I believe it's\ntime for another red tonic\ndose so that we can keep\nmonitoring you. Oh, and\ndon't worry, it's not addictive\nor anything strange like that.	[加爾斯坦]\n不過首先，我想該再喝一瓶紅色藥水了，\n這樣我們才能繼續監視你。\n喔，別擔心，這不會上癮，\n也沒有其他奇怪的副作用。
+say	[Ghalstein]\nNow, find ^FF0000Gusharr^000000, one of\nour members, ^FF0000near Juno^000000.\nHe will tell you about your\nnext mission. Show this to\nhim to prove that you are\nworking with us. Don't forget.	[加爾斯坦]\n現在，去^FF0000朱諾附近^000000找我們的成員^FF0000古夏爾^000000。\n他會告訴你下一個任務。\n把這個給他看，證明你是我們的人。\n別忘了。
+say	[Ghalstein]\nWhen you get inside the\nLaboratory, make sure that\nyou search around for any\nrecords and get any sort of\nconcrete evidence we can\nuse. I'll be counting on you.	[加爾斯坦]\n進了研究所之後，\n一定要四處搜尋任何紀錄，\n拿到我們用得上的具體證據。\n就靠你了。
+say	[Ghalstein]\nWe'll need more evidence\nthan this from the Laboratory\nto make any impact against our\nenemy. I know what we need is\ndifficult to find, but I'm sure\nthat you can pull this off.	[加爾斯坦]\n要打擊敵人，\n光靠這些研究所的證據還不夠。\n我知道我們需要的東西很難找，\n但我相信你辦得到。
+say	[Ghalstein]\nPlease find Gushaar\nin the vicinity of Juno.\nHe will give you all the\ndetails for your next mission.	[加爾斯坦]\n請到朱諾附近找古斯哈爾。\n他會告訴你下一個任務的所有細節。
+say	[Ghalstein]\nYou've made the decision\nto help us in order to learn\nmore about our organzation.\nWe appreciate all the help we\ncan get, but I hope you don't\nregret getting in this deep.	[加爾斯坦]\n你為了更了解我們的組織，決定幫助我們。\n我們很感謝任何人的協助，\n但希望你不會後悔陷得這麼深。
+say	[Ghalstein]\nThere's a certain price\nfor knowledge. I believe\nyou're capable of paying it,\nbut whether or not this ordeal\nwill be worthwhile to you is\ndifficult to determine.	[加爾斯坦]\n知識是有代價的。\n我相信你付得起，\n但這番磨難對你來說值不值得，\n就很難說了。
+say	[Ghalstein]\nYou're so close to\naccomplishing your\nmission. If all goes as\nplanned, we can do some\nreal damage to our enemy.\nAnd you'll finally be free.	[加爾斯坦]\n你的任務就快完成了。\n只要一切照計畫進行，\n我們就能給敵人重重一擊。\n你也終於能自由了。
+say	[Ghalstein]\nI can't believe what\nhappened. I just heard\nthat the president was\nbetrayed! This is horrible!\nWe'll have to start all over.\nWas it all for nothing?!	[加爾斯坦]\n真不敢相信會發生這種事。\n我剛聽說總統遭到背叛！\n太可怕了！\n我們得從頭來過了。\n難道一切都白費了嗎？！
+say	[Ghalstein]\nNo. No, Jargeah would be\nso disappointed in me if\nI just gave up. I'll have to\nfollow our dream, no matter\nwhat the obstacles are.\nJargeah, give me strength!	[加爾斯坦]\n不。不，要是我就這樣放棄，\n賈爾吉亞一定會對我很失望。\n不管有什麼阻礙，我都要追尋我們的夢想。\n賈爾吉亞，請給我力量！
+say	[Ghalstein]\nAlso, you've done a great\nservice for us. Although we\nfailed, you carried out your\nmissions perfectly. Here,\ntake this antidote so that\nyou'll finally be free of us.	[加爾斯坦]\n還有，你幫了我們很大的忙。\n雖然我們失敗了，\n但你完美地完成了每個任務。\n來，喝下這瓶解藥，\n你就終於能擺脫我們了。
+say	[Ghalstein]\nI'd like you to take\nthis small gift, as way\nof apology. We asked you\nto do so much, but ultimately,\nwe weren't able to accomplish\nwhat we set out to do. Still...	[加爾斯坦]\n這份小禮物請收下，就當是我們的歉意。\n我們要你做了這麼多事，\n最後卻沒能達成目標。\n不過……
+say	[Ghalstein]\nI'd like to thank you\nfor everything. Hopefully,\nyou found the answers\nthat you were looking for\nwhen you decided to help\nus. Farewell, faithful friend.	[加爾斯坦]\n我還是要謝謝你所做的一切。\n希望你決定幫我們的時候，\n也找到了你想要的答案。\n再會了，忠實的朋友。
+say	[Ghalstein]\nI hate being patient,\nbut the old adage is\ntrue. He who runs away,\nlives to fight another day.\nBut that day seems so\nfar off into the future...	[加爾斯坦]\n我最討厭等待，\n但老話說得沒錯。\n留得青山在，不怕沒柴燒。\n只是那一天，似乎還非常遙遠……
+say	[??????]\n^666666Come on.\nThis way.^000000	[？？？？？？]\n^666666快點。\n這邊走。^000000
+say	[??????]\n^333333Hurry up, before\nthe others see you...^000000	[？？？？？？]\n^333333快點，趁其他人還沒看到你……^000000
+say	[{*}]\n(Wait a second...\nThat voice is\nawfully familiar.)	[{*}]\n（等等……\n這聲音好耳熟。）
+menu	Keep listening.	繼續聽下去。
+say	[{*}]\n(That voice is\nawfully familiar...\nBut what do I care?)	[{*}]\n（這聲音好耳熟……\n不過關我什麼事？）
+say	[{*}]\n(This is too weird.\nI guess I better keep\nlistening to see what\nI can learn about this...)	[{*}]\n（太奇怪了。\n我還是繼續聽下去，\n看能不能查出什麼……）
+say	[??????]\n^333333So why did you tell\nme to come to such\na dangerous place...?^000000	[？？？？？？]\n^333333你為什麼要我來這麼危險的地方……？^000000
+say	^3355FFThat's...^000000\nThat's ^660000Ghalstein's^3355FF voice!^000000	^3355FF那是……^000000\n那是^660000加爾斯坦^3355FF的聲音！^000000
+say	[????]\n^666666Something unexpected\ncame up. Hence the sudden\nchange in plans. Now listen...^000000	[？？？？]\n^666666出了點意外。\n所以計畫臨時有變。聽好……^000000
+say	^3355FFSuddenly, both of the\nvoices grew much quieter\nas the two men spoke to each\nother in low, hoarse whispers\nthat are almost inaudible.^000000	^3355FF忽然間，兩人的聲音都低了下來，\n他們用沙啞的聲音低聲交談，\n幾乎聽不清楚。^000000
+say	[????]\n^666666....\n...Relate.....\n...Business.....Kafr...^000000	[？？？？]\n^666666……\n……關係……\n……生意……卡普……^000000
+say	[Ghalstein]\n^333333Oh. That does\nsound very urgent.\nBut it's not safe to\ntalk about this here.\nLet's move somewhere\na little more secure.^000000	[加爾斯坦]\n^333333喔，聽起來的確很緊急。\n不過在這裡談不安全。\n我們換個安全一點的地方吧。^000000
+say	[????]\n^666666No problem.\n........................^000000	[？？？？]\n^666666沒問題。\n…………………^000000
+say	........................\n.....................\n..................	…………………\n………………\n……………
+say	^3355FFThat other voice...\nWhoever it belonged\nto is gone! What's\ngoing on here?^000000	^3355FF另一個聲音……\n不管那是誰，人已經不見了！\n這到底是怎麼回事？^000000
+say	[Gushaar]\nDecisions, decisions.\nSometimes it's hard to\nmake a choice when it\nisn't clear which one will\ngive you the most benefit.	[古斯哈爾]\n選擇啊，選擇。\n不知道哪個選項對自己最有利的時候，\n有時真的很難下決定。
+say	[Gushaar]\nI think most of the good\nthings in life have some\nkind of cost, but they're\nusually worth it. I mean,\nnothing would have any\nworth without any cost, right?	[古斯哈爾]\n我覺得人生中大多數的好東西都有代價，\n但通常都很值得。\n我是說，沒有代價的東西，\n也就沒有價值了，對吧？
+say	[Gushaar]\nAlright. Choose\nyour poison. I got\ntwo different kinds of\ntonics for you, red and blue.\nSo which one will you drink?	[古斯哈爾]\n好啦，自己選吧。\n我這裡有兩種藥水，紅色跟藍色。\n你要喝哪一瓶？
+menu	Red Tonic	紅色藥水
+menu	Blue Tonic	藍色藥水
+say	[Gushaar]\nWell, when you don't\nmake a decision, you\ndon't take action. And\nwhen you don't take any\naction, nothing happens.\nCome on, don't be boring~	[古斯哈爾]\n嗯，不做決定，就不會行動。\n不行動，就什麼事都不會發生。\n拜託，別這麼無趣嘛～
+say	[Gushaar]\nRed, huh? I like\nyour style. But, eh,\nisn't there something\nyou want to show me first?	[古斯哈爾]\n紅色，是嗎？我喜歡你的作風。\n不過，呃，你是不是有什麼東西要先給我看？
+menu	Oh, right!	喔，對喔！
+say	[Gushaar]\nHey... Umm...\nAren't you supposed\nto be carrying some\nsort of secret something?\nI'd tell you want it was if we\nweren't so, well, secretive.	[古斯哈爾]\n嘿……呃……\n你不是應該帶著某種祕密的東西嗎？\n要不是我們這麼，嗯，神祕，\n我早就直接告訴你是什麼了。
+say	^3355FFYou suavely flash\nyour Membership Card\nto Gushaar, who gives\nyou an approving nod.^000000	^3355FF你瀟灑地向古斯哈爾亮出你的組織員之證，\n他贊許地點了點頭。^000000
+say	[Gushaar]\nYeah, that's what\nI wanted to see. Good,\nyou're the one I've been\nwaiting here for. Alright,\njust give me a second...	[古斯哈爾]\n對，我就是想看這個。\n很好，你就是我在這裡等的人。\n好，等我一下……
+say	[Gushaar]\nHuh?! Oh geez, I almost\nnever make this mistake.\nI'm sorry, I thought you might\nhave been someone else.	[古斯哈爾]\n咦？！喔天啊，我幾乎不會犯這種錯的。\n抱歉，我以為你是別人。
+say	[Gushaar]\nBlue...? Huh.\nThat shouldn't be\nthe one you want.\nWell, if you're who\nI think you are... Are you?	[古斯哈爾]\n藍色……？咦。\n你要的應該不是這瓶才對。\n嗯，如果你就是我想的那個人……\n你是嗎？
+say	[Gushaar]\nAlright, first of all,\nyou should know why the\nRekenber Corporation is\nour sworn enemy. Did you\nknow that it basically controls\nthe Schwarzwald Republic?	[古斯哈爾]\n好，首先，\n你該知道為什麼雷根貝勒集團是我們的死敵。\n你知道它幾乎掌控了整個秀發茲發德共和國嗎？
+say	[Gushaar]\nThey're so powerful, they\nmanipulate everything in the\neconomy, media and even the\npolitics of this nation. There are other corporations, sure, but\nthey're nothing in comparsion.	[古斯哈爾]\n他們勢力龐大，\n操控著這個國家的經濟、媒體，甚至政治。\n當然也有其他企業，\n但跟它比起來根本不算什麼。
+say	[Gushaar]\nRekenber Corporation...\nThey've even got a hold on\nall the other companies, simply\nby bribing politicians to pass\nthe bills they want passed.\nThis isn't a real republic...	[古斯哈爾]\n雷根貝勒集團……\n他們只要賄賂政客，\n通過他們想要的法案，\n就連其他公司也都在他們掌握之中。\n這根本不是真正的共和國……
+say	[Gushaar]\nThe ultimate goal of our\ngroup, ''Secret Wing,'' is to\nestablish true independence\nin the Schwarzwald Republic\nby destroying Rekenber Corporation.	[古斯哈爾]\n我們「秘密之翼」的最終目標，\n就是摧毀雷根貝勒集團，\n讓秀發茲發德共和國真正獨立。
+say	[Gushaar]\nFortunately, the new president\nof the Schwarzwald Republic,\nMr. Weierstrass, is sympathetic\nto our cause. He is working with us to bring about a revolution and\noverthrow Rekenber Corporation.	[古斯哈爾]\n幸好，秀發茲發德共和國的新總統\n魏爾斯特拉斯先生支持我們的理念。\n他正和我們合作，\n要發動革命，推翻雷根貝勒集團。
+say	[Gushaar]\nYour mission will be to\nvisit with the president and\nbring back any information\nhe may have for us. Remember,\nbecause of his position, you can only see him during certain hours.	[古斯哈爾]\n你的任務是去拜見總統，\n把他要給我們的情報帶回來。\n記住，因為他的身分，\n你只能在特定的時段見他。
+say	[Gushaar]\nI hope you understand\n''Secret Wing's'' ultimate\ngoal now. In any case, you've\ngot to meet our president,\nKarl Theodor Weierstrass.	[古斯哈爾]\n希望你現在明白「秘密之翼」的最終目標了。\n總之，你得去見我們的總統，\n卡爾．西奧多．魏爾斯特拉斯。
+say	[Gushaar]\nIt won't be easy to see\nsuch an important man,\nso show your Secret Wing\nMembership Card to his\nsecretary and there should\nbe very little hassle.	[古斯哈爾]\n要見這麼重要的人物並不容易，\n所以把你的秘密之翼組織員之證拿給他的祕書看，\n應該就不會有什麼麻煩。
+say	[Gushaar]\nBecause of his schedule,\nyou'll only be allowed to see\nhim from ^FF00008:00 PM to 11:00 PM^000000,\nand from ^FF000011:00 AM to 2:00PM PST^000000.Good luck on this mission, friend.	[古斯哈爾]\n因為他的行程，\n你只能在^FF0000晚上8:00到11:00^000000，\n以及^FF0000上午11:00到下午2:00（PST）^000000見他。\n朋友，祝你任務順利。
+say	[Gushaar]\nRekenber...\nI shall see your\ndestruction if it's the\nvery last thing I do!	[古斯哈爾]\n雷根貝勒……\n就算賭上我的性命，\n我也要親眼看著你毀滅！
+say	[Hes O'Neil]\nGood day, how\nmay I help you?	[赫絲．歐尼爾]\n您好，\n有什麼需要幫忙的嗎？
+menu	Oh. I'm fine, thanks.	喔，沒事，謝謝。
+menu	I want to meet the president~	我想見總統～
+menu	W-who are you...?	你、你是誰……？
+say	[Hes O'Neil]\nSince this is an\nimportant government\nbuilding, please keep\nin mind that certain areas,\nmonitored by guards, are\noff limits to visitors.	[赫絲．歐尼爾]\n這裡是重要的政府建築，\n請注意，部分有警衛看守的區域\n訪客是不能進入的。
+say	[Hes O'Neil]\nPresident Weierstrass?\nDo you have an appointment\nto meet with him today?	[赫絲．歐尼爾]\n魏爾斯特拉斯總統？\n您今天有預約要見他嗎？
+say	[Hes O'Neil]\nAlright, let me see.\nMay I please have your\nname so that I can look\nit up in today's schedule?	[赫絲．歐尼爾]\n好的，我看看。\n請問您的大名？\n我查一下今天的行程表。
+say	[Hes O'Neil]\n{*}?\nI'm sorry, but I can't find\nyour name on the list. You\ncan only visit the president\nif you have an appointment.\nThank you for your cooperation.	[赫絲．歐尼爾]\n{*}？\n抱歉，名單上找不到您的名字。\n只有預約過的人才能見總統。\n謝謝您的配合。
+say	[Hes O'Neil]\nI'm so sorry, but because\nthe president is an incredibly\nbusy man, he can only make\ntime to see the people who\nhave an appointment.	[赫絲．歐尼爾]\n非常抱歉，\n總統非常忙碌，\n只能撥時間接見有預約的人。
+say	[Hes O'Neil]\nHmm...?\nI'm the personal\nsecretary to the\npresident of the\nSchwarzwald Republic,\nif that's what you mean.	[赫絲．歐尼爾]\n嗯……？\n如果您是問這個的話，\n我是秀發茲發德共和國總統的私人祕書。
+menu	Show Secret Wing Card.	出示秘密之翼組織員之證。
+menu	I'm here to see the president.	我是來見總統的。
+say	^3355FFWait a second...\nYou don't seem to\nbe carrying your\n''Secret Wing''\nMembership Card.^000000	^3355FF等等……\n你身上好像沒有帶著\n「秘密之翼」組織員之證。^000000
+say	^3355FFYou suavely flash\nyour ''Secret Wing''\nMembership Card.^000000	^3355FF你瀟灑地亮出\n「秘密之翼」組織員之證。^000000
+say	[Hes O'Neil]\nOh... I see.\nThe president has\nbeen expecting you.\nPlease, right this way.	[赫絲．歐尼爾]\n喔……原來如此。\n總統一直在等您。\n請往這邊走。
+say	[Hes O'Neil]\nOh... I see.\nI'm sorry, but you've\ncome too early for your\nappointment. Would you\ncome back to see the\npresident later?	[赫絲．歐尼爾]\n喔……原來如此。\n抱歉，您比預約的時間來得太早了。\n能請您晚點再來見總統嗎？
+say	[Hes O'Neil]\nHm? I thought the\npresident was supposed\nto give you some kind of\nfile, but perhaps I was\nmistaken? Let me think...	[赫絲．歐尼爾]\n嗯？我以為總統應該要交給您某份文件，\n還是我記錯了？\n我想想……
+say	[Hes O'Neil]\nHello, may I be\nof any assistance?	[赫絲．歐尼爾]\n您好，\n有什麼我能幫忙的嗎？
+menu	I brought this.	我把這個帶來了。
+say	[Hes O'Neil]\nAh, the file folder\nI needed. I'm so sorry\nto trouble you. Thank\nyou so much for your help.	[赫絲．歐尼爾]\n啊，正是我需要的文件夾。\n真不好意思麻煩您了。\n非常謝謝您的幫忙。
+say	[Hes O'Neil]\nI'm sorry, but the\npresident is currently\noutside on business.\nPlease come back to\nvisit him another time.	[赫絲．歐尼爾]\n抱歉，總統目前外出洽公。\n請改天再來拜訪他。
+say	[Hes O'Neil]\nOh, the president\nis expecting you.\nPlease, go right	[赫絲．歐尼爾]\n喔，總統正在等您。\n請直接
+say	on ahead, sir.	往前走，先生。
+say	on ahead, ma'am.	往前走，女士。
+say	[Hes O'Neil]\nThe President has given the order that \nnobody is allowed to enter this place.	[赫絲．歐尼爾]\n總統下令，\n任何人都不准進入這裡。
+say	[{*}]\nHowever, you will change your mind after listening to my explanation.	[{*}]\n不過，聽完我的解釋，你就會改變主意了。
+say	[Hes O'Neil]\n...............\nIs it something very important?	[赫絲．歐尼爾]\n……\n是非常重要的事嗎？
+say	[{*}]\nIt is the most important thing.	[{*}]\n是最重要的事。
+say	[Hes O'Neil]\nAlright then, there you go.\n(Whisper) I hope you will become his source of strength.	[赫絲．歐尼爾]\n好吧，請進。\n（小聲）希望您能成為他的力量。
+say	[Hes O'Neil]\nThe president said that you're welcome to visit him anytime.	[赫絲．歐尼爾]\n總統說，您隨時都可以來拜訪他。
+say	[Hes O'Neil]\nI'm sorry...\nIt seems that the\npresident would like\nto have some privacy now.	[赫絲．歐尼爾]\n抱歉……\n總統現在似乎想一個人靜一靜。
+say	[Guard]\nYou are in the\nPresident's House.\nArms are prohibited\nwithout authorization in\nthis government building.\nThank you for your cooperation.	[警衛]\n這裡是總統官邸。\n未經許可，不得在這棟政府建築內攜帶武器。\n謝謝您的配合。
+say	[?????]\nI see.\nThen...	[？？？？？]\n我明白了。\n那麼……
+say	[????????]\nUmmm....\nUnderstood...\n......	[????????]\n嗯……\n了解……\n……
+say	[?????]\n..........	[？？？？？]\n……
+say	[Guard]\nAh, Mr. Keshnaar.\nAre you leaving?	[警衛]\n啊，克修納爾先生。\n您要走了嗎？
+say	[Keshnaar]\nYes, it's about time\nfor me to depart. Ah,\nand may I ask who this	[克修納爾]\n是的，我差不多該告辭了。\n啊，請問這位
+say	young gentleman here is?	年輕的先生是哪位？
+say	lovely young lady is?	可愛的小姐是哪位？
+say	[Guard]\nMr. Keshnaar,\nI present {*}.\n{*}, allow me\nto introduce Eridan Keshnaar.	[警衛]\n克修納爾先生，這位是{*}。\n{*}，容我介紹，\n這位是艾瑞丹．克修納爾先生。
+say	[Keshnaar]\nA pleasure to meet you.\nNow, if you would excuse\nme, I have some business\nto attend to. Good day~	[克修納爾]\n很高興認識您。\n那麼，恕我失陪，\n我還有事要處理。再會～
+say	[Guard]\nTake care,\nMr. Keshnaar.	[警衛]\n克修納爾先生，\n請慢走。
+say	[Guard]\nPlease wait a moment.\nCurrently, the president\nis seeing another guest.\nThank you for your patience.	[警衛]\n請稍等一下。\n總統目前正在接見其他客人。\n謝謝您的耐心。
+say	[Guard]\nNow you may enter\nand speak with the\npresident. Thank you\nfor waiting all this time.	[警衛]\n現在您可以進去和總統談話了。\n謝謝您等了這麼久。
+menu	Thank you.	謝謝。
+menu	Who was that gentleman...?	剛才那位先生是……？
+say	A Mister {*}	{*}先生
+say	A Missis {*}	{*}太太
+say	A Miss {*}	{*}小姐
+say	has arrived to see you now.	現在已經到了，前來拜見您。
+say	.....	……
+say	[Mr. President]\nOh, you're early!\nI'm sorry, but would you\nplease wait one minute?	[總統]\n喔，你來得真早！\n抱歉，能不能請你稍等一下？
+say	[Guard]\nYes, sir.\nMy apologies, but would\nyou please wait until the\npresident is ready?	[警衛]\n是的，總統。\n很抱歉，能請您等到總統準備好嗎？
+say	[Guard]\nOh, Mr. Keshnaar is the\ngovernment negotiator from\nthe Rekenber Corporation.\nHe often visits the president\nto discuss various issues.	[警衛]\n喔，克修納爾先生是雷根貝勒集團派來的政府交涉代表。\n他常來拜訪總統，商討各種事務。
+say	[Guard]\nGreetings.\nYou may enter to\nsee the president.	[警衛]\n您好。\n您可以進去見總統了。
+say	[Karl]\nHow did you get in here?\nPlease leave this place\nimmediately! Security...!	[卡爾]\n你是怎麼進來的？\n請立刻離開這裡！警衛……！
+say	[Karl]\nAh, welcome~\nI understand that you\nmust have had a lot of\ntrouble coming here.\nIt's a pleasure to\nfinally meet you.	[卡爾]\n啊，歡迎～\n我知道你一路來這裡一定很辛苦。\n很高興終於見到你了。
+say	[Karl]\nAs I'm sure Ghalstein\nhas told you, ''Secret Wing''\nwas formed to overthrow the\nevil Rekenber Corporation.\nNow, I'm sure that you must\nhave some questions for me...	[卡爾]\n我想加爾斯坦已經告訴過你，\n「秘密之翼」是為了推翻邪惡的雷根貝勒集團而成立的。\n現在，你一定有些問題想問我吧……
+menu	Secret Wing's Background	秘密之翼的來歷
+menu	Rekenber's Purpose	雷根貝勒的目的
+menu	Secret Wing's Goal	秘密之翼的目標
+menu	Details about my mission	我的任務細節
+menu	I'm ready for my mission.	我準備好接任務了。
+say	[Karl]\nRekenber has been\nunopposed for a very long\ntime. Our nation is unhappy\nwith their rule, but since our\ncountry lacks solidarity, the\npeople can do nothing.	[卡爾]\n雷根貝勒長久以來都沒有人能與之抗衡。\n我們的國民不滿他們的統治，\n但因為國家缺乏團結，\n人民什麼也做不了。
+say	[Karl]\nBut one day, I was contacted\nby some people who claimed to\nshare my sentiments against\nthe Rekenber Corporation.\nLater, I learned that they were\nfrom the Kafra Corporation.	[卡爾]\n但有一天，有些人跟我聯絡，\n說他們跟我一樣反對雷根貝勒集團。\n後來我才知道，\n他們是卡普拉公司的人。
+say	[Karl]\nApparently, they were\nfacing some aggressive\ncompetition from Cool\nEvent Corp, which is\nactually backed by the\nRekenber Corporation.	[卡爾]\n看來，他們正面臨准它企劃公司的激烈競爭，\n而准它企劃公司背後的金主，\n其實就是雷根貝勒集團。
+say	[Karl]\nWe decided to pool our\nresources to deal with what\nwe perceived as a common\nenemy. Before long, we gathered\nmore devotees to our cause and\nformed the ''Secret Wing.''	[卡爾]\n我們決定集結彼此的資源，\n對付我們眼中共同的敵人。\n沒多久，就有更多人投入我們的理念，\n於是成立了「秘密之翼」。
+say	[Karl]\nIt may be helpful for\nyou to know that our\ndirect contact to the\nKafra Corporation is the\n^FF00003rd Security Team^000000. Oh, did\nyou have any other questions?	[卡爾]\n也許對你有幫助：\n我們在卡普拉公司的直接聯絡窗口是\n^FF0000第3保安組^000000。\n喔，你還有其他問題嗎？
+say	[Karl]\nIt's true that companies\nexist to create money, but\nthe Rekenber Corporation\nis much more nefarious.\nThey actually want to dominate the entire Midgard continent.	[卡爾]\n公司存在的確是為了賺錢，\n但雷根貝勒集團邪惡得多。\n他們其實想要支配整個米德加爾特大陸。
+say	[Karl]\nIn fact, the chairman of\nthat company is shrouded\nin mystery. Although I'm\nthe president, I go through\nmany difficulties just to\nsend a message to him.	[卡爾]\n事實上，那家公司的會長一直籠罩在謎團之中。\n就算我是總統，\n光是要傳個話給他都困難重重。
+say	[Karl]\nIt's disheartening,\nbut we really have no\nidea what their true goals\nand plans might be. Now, did\nyou have any other questions?	[卡爾]\n很令人沮喪，\n但我們完全不知道他們真正的目的和計畫是什麼。\n那麼，你還有其他問題嗎？
+say	[Karl]\n''Secret Wing's'' only\ngoal is to destroy the\nRekenber Corporation in\norder to break the Schwarzwald Republic free from its oppression.	[卡爾]\n「秘密之翼」唯一的目標，\n就是摧毀雷根貝勒集團，\n讓秀發茲發德共和國擺脫它的壓迫。
+say	[Karl]\nOf course, we realize\nthat it will take time and\na lot of sacrifice to make\nthis a reality. Now, do you\nhave anything else to ask?	[卡爾]\n當然，我們也明白，\n要實現這個目標需要時間，也需要許多犧牲。\n那麼，你還有什麼要問的嗎？
+say	[Karl]\nAh, your next mission.\nI'm ready to give you\nsome of the details if\nyou no longer have any\nquestions to ask. Let me\nknow when you are ready.	[卡爾]\n啊，你的下一個任務。\n如果你沒有其他問題了，\n我可以告訴你一些細節。\n準備好了就跟我說。
+say	[Karl]\nVery well, then.\nYour mission will not\nbe too difficult, but it does\nhave great urgency so you\nmust accomplish it as soon\nas you can. Understood?	[卡爾]\n很好。\n你的任務不算太難，但非常緊急，\n所以你必須盡快完成。明白了嗎？
+menu	Wait, I have one more question!	等等，我還有一個問題！
+menu	Yes sir, Mr. President.	是的，總統先生。
+say	[Karl]\nHm? I thought you\ndidn't have any more\nquestions. However, I still\nhave the luxury to give you\nany answers that I can provide.	[卡爾]\n嗯？我以為你沒有問題了。\n不過，我還有時間，\n能回答的我都會盡量回答。
+say	[Karl]\nI'm glad to hear that.\nAlright, give me a second\nto search for this file before\nI explain the mission.	[卡爾]\n很高興聽你這麼說。\n好，在說明任務之前，\n先讓我找一下這份文件。
+say	[Karl]\nNow, you must first visit\nthe Kafra Headquarters in\nAl De Baran and meet someone\nnamed ^FF0000Benith^000000. She will tell you\nall about your next mission.	[卡爾]\n首先，你要去艾爾帕蘭的卡普拉總部，\n找一位叫^FF0000威尼斯^000000的人。\n她會把下一個任務的一切告訴你。
+say	[Karl]\nBe careful and do not\nfreely mention anything\nabout ''Secret Wing'' or\nyour cooperation with us as\nit may jeopardize our goals.\nHurry, time is of the essence.	[卡爾]\n要小心，別隨便提起「秘密之翼」\n或你跟我們合作的事，\n這可能會危及我們的目標。\n快去吧，時間緊迫。
+say	[Karl]\nAh, before I forget,\nplease bring this file\nfolder to ^FF0000Ms. Hes O'Neil^000000\nfor me before you leave.\nThank you very much.	[卡爾]\n啊，趁我還沒忘記，\n離開前請幫我把這個文件夾\n交給^FF0000赫絲．歐尼爾小姐^000000。\n非常謝謝你。
+say	[Karl]\nHurry and complete\nthe mission given to\nyou by Benith, who is\nin the Kafra Headquarters\nin Al De Baran. It is a very\nurgent, high priority task...	[卡爾]\n快去完成威尼斯交給你的任務，\n她在艾爾帕蘭的卡普拉總部。\n這是非常緊急、優先度極高的任務……
+say	[Karl]\nHm? I was expecting\nfor you to bring me\nback an important file.\nPlease hurry, our entire\norganization is at stake!	[卡爾]\n嗯？我還在等你把一份重要的文件帶回來。\n請快一點，我們整個組織的存亡都繫於此！
+say	[Karl]\nAh, you're here.\nGood work, I hear that\nthe mission was a success.\nAn official success anyway.\n...............................	[卡爾]\n啊，你來了。\n做得好，聽說任務成功了。\n至少表面上是成功了。\n…………………
+say	[Karl]\nPoor, dear sweet\nJargeah. Why him?\nMust fate be so cruel\nand harsh? I still can't\nbelieve he's gone. Just\nlast week, we were...	[卡爾]\n可憐的、親愛的賈爾吉亞。\n為什麼偏偏是他？\n命運非得這麼殘酷無情嗎？\n我還是不敢相信他已經走了。\n上週我們才……
+say	[Karl]\nI'm sorry. You didn't\nknow him that well, but\nall those who did know\nhim, loved him. And I can\nsay that with pride. L-let\nme check the files a minute...	[卡爾]\n抱歉。你跟他不算熟，\n但所有認識他的人都很愛他。\n這點我可以驕傲地說。\n讓、讓我看一下文件……
+say	[Karl]\nHm. After completely\nreviewing this file, I've\nfound that it offers some\ngreat leads, but it's still not\nenough hard evidence to\nreally hurt Rekenber.	[卡爾]\n嗯。仔細看完這份文件後，\n我發現裡面有不少很好的線索，\n但還不足以成為真正能打擊雷根貝勒的鐵證。
+say	[Karl]\nHowever, according to\nthis, there's a researcher\nfrom Rekenber named\nShinokas who vanished all\nof a sudden. Apparently, he\nknew some kind of secret.	[卡爾]\n不過，根據這份文件，\n雷根貝勒有個叫西怒卡斯的研究員突然失蹤了。\n看來，他知道某個祕密。
+say	[Karl]\nLuckily, my men have\nreported sightings of\nShinokas somewhere in\nEinbroch. He's certainly\nout there. But what does\nhe have to hide?	[卡爾]\n幸好，我的手下回報，\n有人在艾音布羅克一帶看到西怒卡斯。\n他一定就在那裡。\n可是，他到底在隱瞞什麼？
+say	[Karl]\nWe must learn his\nsecret if we hope to\ndo any lasting damage to\nthe Rekenber Corporation.\nYour next mission is to\nfind Shinokas. Good luck.	[卡爾]\n如果我們想給雷根貝勒集團造成長久的打擊，\n就必須知道他的祕密。\n你的下一個任務就是找到西怒卡斯。\n祝你好運。
+say	[Karl]\nAnd please hurry.\nI don't want our enemies\nto discover Shinokas before\nwe can get him to talk.	[卡爾]\n還有，請快一點。\n我不希望在我們讓西怒卡斯開口之前，\n就被敵人先找到他。
+say	[Karl]\nI'm sorry, but it's\ntaking me a long time\nto analyze the information\nin this file. A-and Jargeah\nsacrificed himself to get\nit for us. ^333333*Sigh*^000000 Jargeah...	[卡爾]\n抱歉，分析這份文件裡的情報\n花了我很多時間。\n而、而且賈爾吉亞為了幫我們拿到它，\n犧牲了自己。^333333＊嘆氣＊^000000賈爾吉亞……
+say	[Karl]\nWhy don't you relax\nwhile I peruse this\nfile? I should be done\nwith this soon, hopefully...	[卡爾]\n我看這份文件的時候，\n你何不先休息一下？\n希望我很快就能看完……
+say	[Karl]\nYmir's Heart Pieces?\nIs that what they're\ntrying to collect?\nWhat are they going\nto do with something\nso incredibly dangerous?!	[卡爾]\n伊美樂心臟堆積物？\n他們想收集的是這個？\n他們要拿這麼危險的東西做什麼？！
+say	[Karl]\nHuh. This new information\nraises some new questions.\nFortunately, we have a new\nlead from the spy who got\nus the info on Shinokas.	[卡爾]\n嗯，這個新情報又帶出了新的疑問。\n幸好，幫我們查到西怒卡斯情報的那名間諜，\n又給了我們新的線索。
+say	[Karl]\nWe've recently learned that\nShinokas managed to access\nthe Regenschirm Secret Archive, a lab affiliated with Rekenber.\nThat's how Shinokas was able\nto learn so much about them.	[卡爾]\n我們最近得知，\n西怒卡斯曾設法進入雷根貝勒的關係研究所\n──雷根貝勒研究所的秘密資料室。\n西怒卡斯就是這樣才知道他們那麼多事。
+say	[Karl]\nIt will be difficult\nand very dangerous to\naccess this archive, so\nI want you to meet with\nsomeone from the Kafra\nCorporation near Lighthalzen.	[卡爾]\n要進入那個資料室既困難又非常危險，\n所以我要你去里希塔樂鎮附近，\n跟卡普拉公司的某個人見面。
+say	[Karl]\nAnd don't worry...\nShe'll know exactly\nwho you are and\nhow to help you.	[卡爾]\n別擔心……\n她很清楚你是誰，\n也知道該怎麼幫你。
+say	[Karl]\nWe don't know how\nhelpful Shinokas's\ninformation may be for\nus, but we must learn\nanything we can about\nthe Rekenber Corporation.	[卡爾]\n我們不知道西怒卡斯的情報對我們有多大幫助，\n但我們必須盡可能多了解雷根貝勒集團。
+say	[Karl]\nThere is so much we\ndon't know about them.\nTheir motives, their methods,\nalmost all of the important\ndetails are still in the dark.	[卡爾]\n關於他們，我們不知道的事太多了。\n他們的動機、他們的手段，\n幾乎所有重要的細節都還是一團謎。
+say	[Karl]\nBy all means, you\nmust find Shinokas and\nsee what you can learn!\nYour efforts will not go\nunrecognized, {*}.	[卡爾]\n無論如何，\n你一定要找到西怒卡斯，看看能查出什麼！\n{*}，你的努力不會被埋沒的。
+say	[Karl]\nHm? What's wrong?\nNow that I think about\nit, you reacted as if you\nrecognized his name back\nwhen I mentioned Shinokas.	[卡爾]\n嗯？怎麼了？\n現在想想，剛才我提到西怒卡斯的時候，\n你的反應好像認得這個名字。

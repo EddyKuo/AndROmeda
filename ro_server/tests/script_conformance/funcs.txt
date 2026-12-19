@@ -1,0 +1,20 @@
+//! command: callfunc, getarg, return
+//! forms: callfunc as a function with two arguments and with a default getarg; callfunc as a statement; return with and without a value
+//! npc: c_funcs
+//! choices: 
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena). Ends with close (or close2 and end) so the dialog is closed with its own button.
+prontera,154,199,4	script	c_funcs	86,{
+	mes "[c_funcs]";
+	mes "sum " + callfunc("F_c_conf_sum", 3, 4);
+	mes "default " + callfunc("F_c_conf_sum", 5);
+	callfunc "F_c_conf_say", "hi";
+	close;
+}
+function	script	F_c_conf_sum	{
+	return getarg(0) + getarg(1, 100);
+}
+function	script	F_c_conf_say	{
+	mes "say " + getarg(0);
+	return;
+}

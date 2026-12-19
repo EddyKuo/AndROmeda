@@ -1,0 +1,171 @@
+# source: rathena/npc/guild2/agit_main_se.txt
+menu	$agit_	{keep}
+say	[ Steward ]\nI await for the master\nwhom destiny will choose\nfor me. Do you think you\nhave to courage and strength\nto conquer this stronghold?	[ 管家 ]\n我在等待命運替我選定的主人。\n你認為自己有足夠的勇氣與力量，\n攻下這座要塞嗎？
+say	[ Steward ]\nHmpf. Your threats don't\nscare me! Guardians, drive\nthis infidel away from here!\nI will always be loyal to the\nmaster of this stronghold,\nthe one and only ^FF0000{*}^000000.	[ 管家 ]\n哼，你的威脅嚇不倒我！\n守衛們，把這個無禮之徒趕出去！\n我永遠只效忠這座要塞的主人，\n也就是獨一無二的 ^FF0000{*}^000000。
+say	[ Steward ]\nAh, Master ^FF0000{*}^000000...\nHow shall I serve you today?\nWas there an aspect of this\nstronghold's maintenance\nyou wanted to discuss?	[ 管家 ]\n啊，^FF0000{*}^000000 主人……\n今天有什麼吩咐嗎？\n是要談談要塞的經營事務嗎？
+menu	Stronghold Briefing	要塞現況報告
+menu	Invest in Commercial Growth	投資商業發展
+menu	Invest in Defense growth	投資防禦發展
+menu	Hire/Fire Storage Staff	僱用／解僱倉庫職員
+menu	Go to Master's room	前往主人房間
+say	[ Steward ]\nThe Commercial Growth\nLevel of the stronghold is ^0000ff{*}.	[ 管家 ]\n要塞目前的商業發展等級是 ^0000ff{*}。
+say	Last time, you invested in\nCommercial Growth {*}.	上次您投資了商業發展 {*}。
+say	[ Steward ]\nOur stronghold's\nsafeguard level is {*}.	[ 管家 ]\n要塞目前的防禦等級是 {*}。
+say	Last time, you invested\nin defense {*} times.	上次您投資了防禦 {*} 次。
+say	 \nThat is all, master.	 \n以上就是全部了，主人。
+say	[ Steward ]\nRaising the stronghold's\ncommercial growth will\nincrease the quantity of\ngoods produced for the guild.\nInvesting in commercial growth\nwill help the guild's future.	[ 管家 ]\n提升要塞的商業發展，\n可以增加公會產出的物資數量。\n投資商業發展對公會的將來很有幫助。
+say	[ Steward ]\nYou can make one investment\neach day, but if you can make\ntwo investments if you pay\nmore Zeny: this will speed\nup commercial development,\nbut can be quite expensive.	[ 管家 ]\n每天可以投資一次，\n如果多付一些 Zeny，一天就能投資兩次。\n這樣能加快商業發展，\n不過費用相當可觀。
+say	[ Steward ]\nHowever, our stronghold's\ncommerical growth level is\nat 100%. It's not possible to\ndevelop commercial growth\nany further than that.	[ 管家 ]\n不過要塞的商業發展已經達到 100%，\n無法再提升了。
+say	[ Steward ]\nYou've already made two\ninvestments today, so you'll\nhave to wait until tomorrow\nto make another investment.	[ 管家 ]\n您今天已經投資兩次了，\n得等到明天才能再投資。
+say	[ Steward ]\nYou must pay ^FF0000{*}^000000 Zeny\nto make an investment\nWill you invest in this\nstronghold's commerical\ndevelopment now?	[ 管家 ]\n投資一次需要支付 ^FF0000{*}^000000 Zeny。\n現在要投資要塞的商業發展嗎？
+say	[ Steward ]\nYou must pay ^FF0000{*}^000000\nmore Zeny to make a second\ninvestment today. Will you\ninvest one more time?	[ 管家 ]\n今天第二次投資需要再支付 ^FF0000{*}^000000 Zeny。\n要再投資一次嗎？
+say	[ Steward ]\nI'm sorry, Master, but\nyou do not have enough\nZeny to make an investment\nfor the guild today.	[ 管家 ]\n很抱歉，主人，\n您的 Zeny 不夠，今天無法替公會投資。
+say	[ Steward ]\nA wise use of the guild's\nfunds, Master. We can expect\nto see the results of this\ninvestment by tomorrow.	[ 管家 ]\n主人，這筆公會資金用得很明智。\n明天就能看到這次投資的成果了。
+say	[ Steward ]\nAs you command, Master.	[ 管家 ]\n遵命，主人。
+say	[ Steward ]\nInvesting in our stronghold's\ndefense will enhance the\ndurability of our Guardians\nand the Emperium. We'll need\nevery advantage to protect\nourselves from our enemies.	[ 管家 ]\n投資要塞的防禦，\n可以強化守衛與華麗金屬的耐久度。\n我們需要一切優勢來抵禦敵人。
+say	[ Steward ]\nYou can invest in defense\nonce per day, but if you pay\nmore Zeny, you can invest\na maximum of two times daily.	[ 管家 ]\n防禦每天可以投資一次，\n多付一些 Zeny 的話，\n一天最多可以投資兩次。
+say	[ Steward ]	[ 管家 ]
+say	The Defense Level of this\nstronghold is 100%, and\ncannot be increased further.	要塞的防禦等級已經達到 100%，\n無法再提升了。
+say	Master, you've already\ninvested in Defense twice\ntoday. You'll need to wait\nuntil tomorrow if you really\nwant to increase our defenses.	主人，您今天已經投資兩次防禦了。\n如果真的想加強防禦，\n請等到明天再來。
+say	We need ^FF0000{*}^000000\nZeny to invest in our\nstronghold's defenses.\nWill you invest now?	投資要塞防禦需要 ^FF0000{*}^000000 Zeny。\n現在要投資嗎？
+say	We need ^FF0000{*}^000000\nZeny to invest in our\nstronghold's defenses\na second time today.\nWill you invest now?	今天第二次投資要塞防禦\n需要 ^FF0000{*}^000000 Zeny。\n現在要投資嗎？
+menu	Invest in Defense	投資防禦
+say	[ Steward ]\nMaster, you've already\ninvested in Defense twice\ntoday. You'll need to wait\nuntil tomorrow if you really\nwant to increase our defenses.	[ 管家 ]\n主人，您今天已經投資兩次防禦了。\n如果真的想加強防禦，\n請等到明天再來。
+say	[ Steward ]\nA wise use of the guild's\nfunds, Master. Increasing\nthe frequency of treasure\nprocured by the guild will\ndefinitely help us all.	[ 管家 ]\n主人，這筆公會資金用得很明智。\n提高公會取得寶物的頻率，\n一定對大家都有幫助。
+say	[ Steward ]\nDo you wish to dismiss\nthe Kafra Employee that\nwe've hired for the guild?	[ 管家 ]\n您要解僱公會僱用的卡普拉職員嗎？
+menu	Dismiss	解僱
+say	[ Hired Kafra Employee ]\nMaster, please reconsider!\nI've been working very hard\nfor the success of the guild!\nI'll try harder to serve the\nguild members of this\nstronghold, I promise!	[ 受僱的卡普拉職員 ]\n主人，請您再考慮一下！\n我一直為了公會努力工作！\n我保證會更用心服務要塞的公會成員！
+say	[ Hired Kafra Employee ]\nWhy?! What have I done\nto deserve this? Waaah~!	[ 受僱的卡普拉職員 ]\n為什麼？！我做錯了什麼？\n嗚哇～！
+say	[ Hired Kafra Employee ]\nThank you, Master!\nI'll obey your every\ncommand as best I can!\nYou won't regret this!	[ 受僱的卡普拉職員 ]\n謝謝您，主人！\n我會盡全力聽從您的每一個命令！\n您不會後悔的！
+say	[ Steward ]\nShe works very hard,\nin my opinion. It was in\nall of our best interests to\nallow her to stay with us.	[ 管家 ]\n我認為她工作非常認真。\n讓她留下來，對大家都比較好。
+say	[ Steward ]\nThat Kafra Employee\nhas been dismissed.\nWere really dissatisfied\nby the quality of her service?	[ 管家 ]\n那位卡普拉職員已經解僱了。\n您真的那麼不滿意她的服務嗎？
+say	[ Steward ]\nWill you hire a\nKafra Employee to serve\nour stronghold? You must\npay ^FF000010,000 Zeny^000000 to hire one.	[ 管家 ]\n要僱用一位卡普拉職員為要塞服務嗎？\n僱用一位需要支付 ^FF000010,000 Zeny^000000。
+menu	Hire	僱用
+say	[ Steward ]\nMaster, we cannot hire a\nKafra Employee because\nyou have not yet attained\nthe ^FF0000Contract with Kafra^000000\nguild skill.	[ 管家 ]\n主人，您還沒學會\n^FF0000和卡普拉訂契約^000000 這個公會技能，\n所以無法僱用卡普拉職員。
+say	[ Steward ]\nMaster, we cannot hire a\nKafra Employee because\nwe do not have enough\nfunds to pay the contract fee.	[ 管家 ]\n主人，我們的資金不足以支付契約費用，\n所以無法僱用卡普拉職員。
+say	[ Steward ]\nVery well. We have formed\na contract with the Kafra\nHead Office, and hired a\nKafra Employee for our\nstronghold. Here she is~	[ 管家 ]\n好的，我們已經和卡普拉總公司簽約，\n為要塞僱用了一位卡普拉職員。\n她來了～
+say	[ Hired Kafra Employee ]\nHow do you do? I've\nbeen dispatched by the\nKafra Head Office to\nserve your guild's needs.\nI'll do my best to follow\nyour every command, Master.	[ 受僱的卡普拉職員 ]\n您好！我是卡普拉總公司派來\n為貴公會服務的職員。\n主人，我會盡力完成您的每一個命令。
+say	[ Steward ]\nOur contract will expire\nafter one month, so we must\npay additional fees to keep\nthis Kafra Employee in\nthe service of our guild.	[ 管家 ]\n契約一個月後到期，\n要讓這位卡普拉職員繼續為公會服務，\n就得再支付費用。
+say	[ Steward ]\nAs you command, Master.\nHowever, I suggest hiring\na Kafra Employee as soon\nas possible since our guild\nwould greatly benefit from\nthe convenient Kafra services.	[ 管家 ]\n遵命，主人。\n不過我建議盡快僱用一位卡普拉職員，\n方便的卡普拉服務對公會大有好處。
+say	[ Steward ]\nDo you wish to enter the\nGuild Treasure Room?\nOnly you, the Guild Master,\nare permitted to enter.	[ 管家 ]\n您要進入公會寶物室嗎？\n只有身為公會會長的您才能進入。
+say	[ Steward ]\nPlease remember to open\nthe Treasure Boxes at the\nproper time. Otherwise, the\ntreasure may disappear if\nsomething unexpected happens.	[ 管家 ]\n請記得在適當的時候打開寶箱，\n否則萬一發生意外，寶物可能會消失。
+menu	Go to Treasure Room	前往寶物室
+say	[ Steward ]\nAllow me to guide you\non the secret path to\nthe Treasure Room.\nPress the secret switch\nwhen you wish to return here.	[ 管家 ]\n請讓我為您引路，走秘密通道前往寶物室。\n想回到這裡時，請按下秘密開關。
+say	[ Steward ]\nItems in the Treasure Room\nare produced once each day.\nTherefore, you must obtain\nthe treasure items everyday.\nFor the sake of the guild,\nprioritize treasure harvesting!	[ 管家 ]\n寶物室的物品每天產出一次，\n所以您每天都要去領取寶物。\n為了公會，請優先收取寶物！
+say	Great job. Now, all you\nneed to do is destroy this\nEmperium to gain ownership\nover this stronghold.	做得好。現在只要打破這個華麗金屬，\n就能取得這座要塞的所有權。
+say	As guardian of this\nstronghold, I answer only\nto the master of the guild\nthat controls this place.	身為這座要塞的守護者，\n我只聽命於掌控此地的公會會長。
+say	I am {*}, guardian of\nthis stronghold. For now,\nall is quiet in this place.	我是這座要塞的守護者 {*}。\n目前這裡一切平靜。
+menu	Converse	交談
+say	Do you have any questions\nabout this stronghold?	關於這座要塞，你有什麼問題嗎？
+menu	Guardian Stones	守護石
+menu	Fortress Gates	要塞城門
+menu	Link Flags	傳送旗幟
+menu	Battle Strategy	作戰策略
+say	There is one Emperium\nand two Guardian Stones in\neach fortress. These stones\nare the first line of defense,\nand must be destroyed before\nenemies can even enter.	每座要塞都有一個華麗金屬和兩顆守護石。\n守護石是第一道防線，\n敵人必須先摧毀它們才能進入。
+say	The stones are located in\n^4D4DFFGate Houses^000000 which must be\nprotected to prevent enemies\nfrom reaching the Emperium.\nGuardian Stones can ^4D4DFFrecall\nyour Guardians^000000 for protection.	守護石位於 ^4D4DFF門樓^000000 裡，\n必須守住門樓，才能阻止敵人接近華麗金屬。\n守護石可以 ^4D4DFF召喚守衛^000000 前來防守。
+say	Fortresses with higher levels\nof defense can summon more\nGuardians: this is why it is\nso important for guilds to\ninvest in Defense Growth.	防禦等級越高的要塞，能召喚的守衛越多，\n所以公會投資防禦發展非常重要。
+say	Guardian Stones that have\nbeen destroyed can be revived\nafter a certain time, but one of the guild members must give\nme the order. I can also report the status of the Guardian Stones.	被摧毀的守護石經過一段時間後可以修復，\n但必須由公會成員向我下令。\n我也可以回報守護石的狀況。
+say	^4D4DFFFortress Gates^000000 are the second line of guild stronghold defense,\nand are protected by extra barricades activated by the Guardian Stones.\nThese gates are located in three different parts of the fortress.	^4D4DFF要塞城門^000000 是公會要塞的第二道防線，\n由守護石啟動的路障額外保護。\n城門分布在要塞的三個不同位置。
+say	Barricades are protected by\nGuardian Stones, and are\nrestored when the Guardian\nStones are retrieved. However,\nit is not as easy to restore\ndestroyed Fortress Gates.	路障受守護石保護，\n守護石修復後路障也會恢復。\n但被摧毀的要塞城門可就沒那麼容易修復了。
+say	Fortress Gates can only be\nrestored when the ^4D4DFFguild\nmaster of a stronghold\nchanges^000000, or if ^4D4DFFrestoration\nis requested by the guild\nmaster of the stronghold^000000.	要塞城門只有在 ^4D4DFF要塞的公會會長易主^000000 時，\n或是 ^4D4DFF要塞的公會會長要求修復^000000 時，\n才能恢復原狀。
+say	Strongholds have many\nLink Flags that allow you\nto access vital areas within\nrestrictions placed by the\nBarricades. Usually, ^4D4DFFFlag 1\nlinks to the Gate House^000000.	要塞裡有許多傳送旗幟，\n讓你在路障的限制下也能前往重要地點。\n通常 ^4D4DFF1 號旗幟會連到門樓^000000。
+say	Many flags link directly to\nthe flag near the Emperium.\nThe final numbered flag is\nlinked to the Convenience\nFacility of the stronghold's\nowner. Keep this in mind.	許多旗幟直接連到華麗金屬附近的旗幟。\n編號最後的旗幟則連到要塞主人的便利設施。\n請記住這一點。
+say	Strategy? It would be better\nto develop your battle plan to\nexploit your guild's advantages\nand your enemies' weaknesses.\nUse the Gate Houses and Barricades, and rebuild as quickly as you can!	策略？最好依照公會的優勢\n和敵人的弱點來擬定作戰計畫。\n善用門樓和路障，被破壞了就盡快重建！
+say	You have no questions\nto ask of me? Well, I'm\nhere to serve your needs.	沒有問題要問我嗎？\n沒關係，我會在這裡為你服務。
+say	I'm always here, so\nfeel free to request my\nassistance whenever\nthe need arises.	我一直都在這裡，\n需要協助時儘管找我。
+say	Greetings, {*}.\nWhat are your orders?	{*}，您好。\n請問有什麼命令？
+menu	Increase Stronghold Defense	加強要塞防禦
+menu	Situational Briefing	戰況報告
+say	I'm sorry, but the Guardian\nStones aren't powerful enough\nto summon Guardians yet. We\nneed to accumulate more\nknowledge before they can\nsummon any Guardians.	很抱歉，守護石的力量還不夠，\n還無法召喚守衛。\n要累積更多知識才能召喚守衛。
+say	I shall endeavor to summon\na Guardian through a Guardian\nStone. However, keep in mind\nthat this will not work if the\nGuardian Stone is destroyed.	我會試著透過守護石召喚一名守衛。\n不過請注意，守護石被摧毀時就無法召喚。
+say	You've already commanded\nme to summon a Guardian\nto defend the stronghold.	您已經命令我召喚守衛來防守要塞了。
+say	Our defense status is...	我們的防禦狀況是……
+menu	^4D4DFFOperational	^4D4DFF正常運作
+menu	^FF0000Destroyed	^FF0000已摧毀
+menu	^008000Repairing	^008000修復中
+say	1st Guardian Stone: {*}^000000\n2nd Guardian Stone: {*}^000000\n1st Fortress Gate: {*}^000000\n2nd Fortress Gate: {*}^000000\n3rd Fortress Gate: {*}^000000	第 1 守護石：{*}^000000\n第 2 守護石：{*}^000000\n第 1 要塞城門：{*}^000000\n第 2 要塞城門：{*}^000000\n第 3 要塞城門：{*}^000000
+say	I'll be standing by,\nawaiting your orders.	我會在這裡待命，等候您的命令。
+say	Who are you? Scoundrel!\nLeave this stronghold now!	你是誰？無賴！\n馬上離開這座要塞！
+say	[Kafra Employee]\nWelcome, proud member\nof the ^FF0000{*}^000000 Guild!\nThe Kafra Corporation is ready\nto assist you wherever you go!	[卡普拉職員]\n歡迎，引以為傲的\n^FF0000{*}^000000 公會成員！\n無論您到哪裡，卡普拉公司都隨時為您服務！
+menu	Use Warp Service	使用傳送服務
+menu	Rent Pushcart	租用手推車
+say	[Kafra Employee]\nI'm so sorry, but you must\nhave at least Novice Skill\nLv.6 to use the Storage.	[卡普拉職員]\n非常抱歉，\n初學者基本技能必須達到 6 級才能使用倉庫。
+say	[Kafra Employee]\nPlease tell me your\nWarp destination.	[卡普拉職員]\n請告訴我您要傳送的目的地。
+menu	Rachel -> 200 z	拉赫 -> 200 z
+say	[Kafra Employee]\nI'm sorry, but you don't\nhave enough Zeny to pay\nthe warp fee. Would you\nplease check your funds again?	[卡普拉職員]\n很抱歉，您的 Zeny 不夠支付傳送費用。\n請再確認一下您的金額好嗎？
+say	[Kafra Employee]\nI'm sorry, but the Pushcart\nrental service can only be\nused by Merchant, Blacksmith,\nand Alchemist class characters.	[卡普拉職員]\n很抱歉，手推車租用服務\n只提供商人、鐵匠和鍊金術師系的角色使用。
+say	[Kafra Employee]\nHm? You've already\nrented a Pushcart.	[卡普拉職員]\n嗯？您已經租用手推車了。
+say	[Kafra Employee]\nThe Pushcart rental fee\nis 800 Zeny. Would you\nlike to rent a Pushcart?	[卡普拉職員]\n手推車的租金是 800 Zeny。\n您要租用手推車嗎？
+say	[Kafra Employee]\nI'm sorry, but you don't\nhave enough Zeny to rent\none of our Pushcarts.	[卡普拉職員]\n很抱歉，您的 Zeny 不夠租用手推車。
+say	[Kafra Employee]\nThank you for using the\nKafra Service. Wherever\nyou go, Kafra will be\nthere to support you!	[卡普拉職員]\n感謝您使用卡普拉服務。\n無論您到哪裡，卡普拉都會在那裡支援您！
+say	[Kafra Employee]\nI'm sorry, but I've been\nexclusively contracted\nto the members of the\n^FF0000{*}^000000 Guild.\nYou'll have to ask another\nKafra Employee to help you...	[卡普拉職員]\n很抱歉，我只和\n^FF0000{*}^000000 公會的成員簽約。\n請您找其他卡普拉職員協助……
+say	^3355FFYou will need the\nfollowing materials to\nrebuild a destroyed\nGuardian Stone.^000000	^3355FF要重建被摧毀的守護石，\n需要以下材料。^000000
+say	1 Oridecon\n1 Elunium\n30 Stones\n5 Blue Gemstones\n5 Yellow Gemstones\n5 Red Gemstones	神之金屬 1 個\n鋁 1 個\n石頭 30 個\n藍色魔力礦石 5 個\n黃色魔力礦石 5 個\n紅色魔力礦石 5 個
+say	^3355FFDo you want to continue?^000000	^3355FF要繼續嗎？^000000
+say	^3355FFWork canceled.^000000	^3355FF已取消作業。^000000
+say	^3355FFArrange Stones, Elunium, and\nOridecon, in that order, in the\ncenter. Then you must arrange\nthe enchanted Gemstones to\nrebuild the Guardian Stone.^000000	^3355FF請依序將石頭、鋁、神之金屬放在中央，\n接著排好附有魔力的魔力礦石，\n就能重建守護石。^000000
+menu	Elunium	鋁
+menu	Oridecon	神之金屬
+menu	Stones	石頭
+menu	Stone	石頭
+say	^3355FF{*} has been\nplaced in the center.^000000	^3355FF{*} 已放在中央。^000000
+say	^3355FFYou have lined the\noutside of the center\nwith some {*}.^000000	^3355FF你用一些 {*}\n圍住了中央的外側。^000000
+say	^3355FFYou covered the\nrest of the materials\nwith some {*}.^000000	^3355FF你用一些 {*}\n蓋住了其餘的材料。^000000
+say	^3355FFNow you need to arrange\nthe enchanted Gemstones\naccordingly. You can identify\ntheir Magic properties by\ntheir casting effect.^000000	^3355FF現在要將附有魔力的魔力礦石依序排好。\n可以從施放時的效果\n辨別它們的魔法屬性。^000000
+menu	Red	紅色
+menu	Yellow	黃色
+menu	Blue	藍色
+say	^3355FFThe Gemstones must\nbe arranged in the correct\norder according to their\nmagic properties and power.^000000	^3355FF魔力礦石必須依照魔法屬性與力量，\n以正確的順序排列。^000000
+say	^3355FFYou placed the {*} Gemstone.^000000	^3355FF你放上了{*}魔力礦石。^000000
+say	^3355FFHowever, the Guardian Stone\nRepair System failed because\nof a magic power conflict.^000000	^3355FF但是魔力互相衝突，\n守護石修復系統失敗了。^000000
+say	^3355FFThe Guardian Stone\nRepair System has\nalready completed.^000000	^3355FF守護石修復系統已經完成了。^000000
+say	^3355FFIt is impossible to\nrebuild the Guardian\nStone because the\nEmperium is not present.^000000	^3355FF華麗金屬不在，\n無法重建守護石。^000000
+say	^3355FFThe Gemstones have been\narranged, and the Guardian\nStone is successfully repaired.^000000	^3355FF魔力礦石已排好，\n守護石成功修復了。^000000
+say	^3355FFAfter all of that work...\nIt looks like you failed\nto fix the Guardian Stone,\nand lost some materials.^000000	^3355FF忙了半天……\n看來守護石沒修好，\n還損失了一些材料。^000000
+say	^3355FFYou don't have enough\nmaterials to repair\nthe Guardian Stone.^000000	^3355FF你的材料不夠修復守護石。^000000
+say	^3355FFDemolished Fortress\nGates can be repaired,\nbut you will need to gather\nthe following materials.^000000	^3355FF被摧毀的要塞城門可以修復，\n但需要收集以下材料。^000000
+say	^4D4DFF10 Steel^000000,\n^4D4DFF30 Trunks^000000,\n^4D4DFF5 Oridecon^000000, and\n^4D4DFF10 Emveretarcon^000000.	^4D4DFF鋼鐵 10 個^000000、\n^4D4DFF瑪哪樹枝 30 個^000000、\n^4D4DFF神之金屬 5 個^000000，以及\n^4D4DFF強化武器金屬-級數二 10 個^000000。
+say	^3355FFYou will need Trunks to\nrepair the support frame,\nOridecon to enhance the\ngate's endurance, and\nEmveretarcon to basically\nhold everything together.^000000	^3355FF瑪哪樹枝用來修補支撐骨架，\n神之金屬用來強化城門的耐久度，\n強化武器金屬-級數二則是把整體固定起來。^000000
+say	^3355FFThe support frame\nis badly damaged:\nfixing this part\nis a top priority.^000000	^3355FF支撐骨架損壞得很嚴重，\n要最優先修好這個部分。^000000
+menu	Trunk	瑪哪樹枝
+menu	Steel	鋼鐵
+menu	Emveretarcon	強化武器金屬-級數二
+say	^3355FFThe frame has been\nreinforced with wood.^000000	^3355FF骨架已經用木材補強了。^000000
+say	^3355FFYou tried using steel,\nbut it's not working very\nwell. You'll have to try\nsomething else.^000000	^3355FF你試著用鋼鐵，\n但效果不太好。\n得試試別的東西。^000000
+say	^3355FFYou tried using emveretarcon\nto reinforce the gate, but it's\nnot working well at all.\nYou'll have to start over.^000000	^3355FF你試著用強化武器金屬-級數二補強城門，\n但完全沒有效果。\n只好重頭來過。^000000
+say	^3355FFYou tried using oridecon,\nbut it's not working very\nwell. You'll have to try\nsomething else.^000000	^3355FF你試著用神之金屬，\n但效果不太好。\n得試試別的東西。^000000
+say	^3355FFIt looks like the gate's\noverall endurance needs to\nbe reinforced with something.^000000	^3355FF看來城門整體的耐久度\n需要用某種東西來強化。^000000
+say	^3355FFYou tried using wood\nto reinforce the gate.^000000	^3355FF你試著用木材補強城門。^000000
+say	^3355FFYou tried using steel\nto reinforce the gate, but\nit's not working well at all.\nYou'll have to start over.^000000	^3355FF你試著用鋼鐵補強城門，\n但完全沒有效果。\n只好重頭來過。^000000
+say	^3355FFYou hammered the\noridecon: it looks\nlike this will work.^000000	^3355FF你敲打神之金屬，\n看起來這樣行得通。^000000
+say	^3355FFThe damage to the gate\nhas caused all these\ncracks. You'll have to\nweld them solid somehow.^000000	^3355FF城門受損，到處都是裂縫。\n得想辦法把它們焊牢。^000000
+say	^3355FFYou tried using wood to fix\nthis problem, but it seems\nto have made it worse.\nYou'll have to start all over.^000000	^3355FF你試著用木材處理，\n結果好像更糟了。\n只好全部重頭來過。^000000
+say	^3355FFYou used steel to weld\nall the cracks: the gate is\nis starting to look more solid.^000000	^3355FF你用鋼鐵焊好了所有裂縫，\n城門開始變得穩固了。^000000
+say	^3355FFNow you need to make\nsure that the gate is held\ntogether pretty solidly.^000000	^3355FF現在要確認城門\n整體牢牢固定住。^000000
+say	^3355FFYou successfully used\nthe emveretarcon to repair\nmuch of the gate's damage.^000000	^3355FF你成功用強化武器金屬-級數二\n修好了城門大部分的損傷。^000000
+say	^3355FFWell, it looks like\nyou're just about done\nwith repairing the gate.^000000	^3355FF嗯，城門差不多快修好了。^000000
+say	^3355FFUnfortunately, the Fortress\nGate can't be reconstructed:\nthe Emperium is no longer here.^000000	^3355FF可惜華麗金屬已經不在了，\n要塞城門無法重建。^000000
+say	^3355FFThe Fortress Gate has\nbeen successfully repaired!^000000	^3355FF要塞城門修復成功！^000000
+say	^3355FFThe wall has been breached,\nand the attempt to repair the\nFortress Gate has failed.\nYou lost some of your\nrepair resources...^000000	^3355FF城牆被突破了，\n要塞城門修復失敗。\n你損失了一些修復材料……^000000
+say	^3355FFYou can't attempt to repair\nthe Fortress Gate if you don't\nhave all the needed materials.^000000	^3355FF材料不齊全，\n無法嘗試修復要塞城門。^000000
+menu	1st	第 1
+menu	2nd	第 2
+menu	3rd	第 3
+menu	4th	第 4
+menu	5th	第 5
+say	^3355FFThis is the Stronghold\nTeleport Service. Would\nyou like to teleport to the\nConvenience Facility for\nguild members?^000000	^3355FF這裡是要塞傳送服務。\n要傳送到公會成員專用的便利設施嗎？^000000
+menu	Go to Convenience Facility	前往便利設施
+say	^3355FFThis is the Stronghold\nTeleport Service. Would\nyou like to teleport to\nthe Emperium Center?^000000	^3355FF這裡是要塞傳送服務。\n要傳送到華麗金屬中心嗎？^000000
+menu	Teleport	傳送
+say	^3355FFThis is the Stronghold\nTeleport Service. Please\nchoose a destination\nwithin the stronghold.^000000	^3355FF這裡是要塞傳送服務。\n請選擇要塞內的目的地。^000000
+say	[ {*} Royal Edict ]\nThe Holy Kingdom of\n{*} declares that\none has yet to claim lordship\nover this stronghold. The one\nthat breaks the Emperium will\nbe recognized as its new owner.	[ {*} 皇家詔書 ]\n{*} 神聖王國宣告：\n這座要塞目前尚無領主。\n打破華麗金屬的人，\n將被承認為新的主人。
+say	[ Ringing Voice ]\nCourageous one,\ndo you wish to return\nto your stronghold?	[ 響亮的聲音 ]\n勇敢的人啊，\n你要回到自己的要塞嗎？
+menu	Return to the Stronghold	回到要塞
+say	[ {*} Royal Edict ]\nThe Holy Kingdom of\n{*} decrees that\nthis stronghold is owned\nby the ^FF0000{*}^000000 Guild.	[ {*} 皇家詔書 ]\n{*} 神聖王國頒令：\n這座要塞歸 ^FF0000{*}^000000 公會所有。
+say	[ {*} Royal Edict ]\n^FF0000{*}^000000 is\nGuild Master of ^FF0000{*}^000000.\nAny that object must claim this\nstronghold through strength of\nsteel and magic during the\nappointed Guild Siege times.	[ {*} 皇家詔書 ]\n^FF0000{*}^000000 是 ^FF0000{*}^000000 公會的會長。\n若有異議，就在指定的公會攻城戰時間，\n以刀劍與魔法的力量奪取這座要塞。
+say	 \n^3355FFWill you pull\nthis small lever?^000000	 \n^3355FF要拉下這根小拉桿嗎？^000000
+menu	Pull Lever	拉下拉桿
+say	- It's an amazingly huge sunflower; as big as a human! ... You feel something mysterious emanating from the flower. -	－這是一朵大得驚人的向日葵，跟人一樣高！……你感覺到花朵散發出某種神祕的氣息。－
+menu	Hold the stem.	握住花莖。
+menu	Do nothing.	什麼都不做。
+say	It's too scary to touch unknown things.	不明的東西太可怕了，還是別碰比較好。

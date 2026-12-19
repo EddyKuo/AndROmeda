@@ -1,0 +1,19 @@
+//! command: setr, setarray, getelementofarray
+//! forms: setarray on a scope array and from an index; element assignment (setr) and set on an element; reading elements, an unset one and a string array; setarray on a character array (saved)
+//! npc: c_arrays
+//! choices: 
+// V3 conformance test (docs/2-dev/22-server/227-csharp-server-prd.md §9.4); clicked from prontera 160,191.
+// Written for ro_server (not from rathena). Ends with close (or close2 and end) so the dialog is closed with its own button.
+prontera,152,199,4	script	c_arrays	86,{
+	mes "[c_arrays]";
+	setarray .@a, 10, 20, 30;
+	setarray .@a[3], 40;
+	.@s$[1] = "b";
+	set .@a[1], .@a[1] + 5;
+	mes "a " + .@a[0] + " " + .@a[1] + " " + .@a[2] + " " + .@a[3] + " unset " + .@a[9];
+	mes "s [" + .@s$[0] + "][" + .@s$[1] + "]";
+	setarray c_conf_arr, 7, 8;
+	c_conf_arr[2] = c_conf_arr[0] + c_conf_arr[1];
+	mes "c " + c_conf_arr[2];
+	close;
+}

@@ -1,0 +1,5 @@
+// V3 reference run (docs/2-dev/22-server/227-csharp-server-prd.md §9.4): rathena's conf/import/map_conf.txt in
+// compose.conformance.yml. Same as server/conf/map_conf.txt, plus the test NPCs of
+// ro_server/tests/script_conformance (mounted read-only at npc/custom/conformance).
+map_ip: 127.0.0.1
+import: npc/custom/conformance/scripts_conformance.conf

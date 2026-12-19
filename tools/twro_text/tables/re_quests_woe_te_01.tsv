@@ -1,0 +1,168 @@
+# source: rathena/npc/re/quests/woe_te/te_goditem_alde1.txt
+# source: rathena/npc/re/quests/woe_te/te_goditem_prt01.txt
+# source: rathena/npc/re/quests/woe_te/te_mission_main.txt
+say	You... don't look familiar to me... ?\nAre you going to threaten me?\nNo, right?	你……我好像沒見過你……？\n你該不會是要來威脅我的吧？\n不是吧？
+say	[{*}]\nI have my reasons.\nPlease, pretend not to see me.	[{*}]\n我有我的苦衷。\n拜託，就當作沒看到我吧。
+say	From now on, I'll stay here quietly and not interrupt anyone until the siege ends.\nDon't worry about me.	從現在開始，我會安安靜靜待在這裡，直到攻城戰結束都不會打擾任何人。\n不用擔心我。
+say	I feel so grateful all the time about you letting me stay here.\nIt's nothing special... but if you want, I'll make you tools that could be of use.	你肯讓我待在這裡，我一直都很感激。\n雖然沒什麼了不起的……如果你願意，我可以幫你做些用得上的工具。
+say	[{*}]\nI mean if the guild master wants it.\nI'm also a master who pursues the ultimate way.\nI hope I can find that way here.	[{*}]\n我是說，如果公會會長需要的話。\n我也是個追求極致之道的匠師。\n希望我能在這裡找到那條路。
+say	Ah... Master.\nI feel so thankful all the time.\nSince I owe you big time, I'll help you with anything anytime.	啊……會長。\n我一直都很感謝你。\n我欠你一份大人情，不管什麼時候、什麼事，我都會幫忙。
+menu	Make Jormungand.	製作耶夢加得法杖。
+menu	Fuse materials.	合成材料。
+menu	Relax.	休息。
+say	^ff0000Wizardry staff is needed in the process of making Jormungand.\nYou should not possess any other items except for Wizardry Staffs in order to proceed with the quest.^ff0000	^ff0000製作耶夢加得法杖的過程需要大巫師之杖。\n要進行這個任務，身上除了大巫師之杖以外，不能帶有其他同類物品。^ff0000
+say	^ff0000Even if the refinement level and cards have been applied, the process requires any one of the Wizardry Staffs you may have.\nPlease try again after organizing your possessions.^000000	^ff0000就算已經精煉或插了卡片，過程中也會用掉你身上任意一把大巫師之杖。\n請整理好身上的物品後再試一次。^000000
+menu	Organize possessions.	整理物品。
+menu	Continue as it is.	就這樣繼續。
+say	You've decided to keep Wizardry Staffs only.	你決定只留下大巫師之杖。
+say	[{*}]\nI see that you've developed the fortress as you promised.\nMoreover, you've found Twilight of Trail...	[{*}]\n看來你照約定把要塞發展起來了。\n而且你還找到了黃昏的痕跡……
+say	[{*}]\n... so..let's get the work done.\nBefore the girls find us...	[{*}]\n……那麼……我們開工吧。\n趁那些女孩還沒找到我們之前……
+say	[{*}]\nThe girls... ?	[{*}]\n女孩……？
+say	[{*}]\n... yeah, there were some girls..\nI had to run away because of them...	[{*}]\n……對，有一群女孩……\n我就是因為她們才逃出來的……
+say	[{*}]\nOh, no... !\nThey're here..!!	[{*}]\n糟了……！\n她們來了……！！
+say	[{*}]\nLeave it to me.	[{*}]\n交給我吧。
+say	^4d4dff!- Instruction -!\nSoon, 7 girls that are after {*} will try to invade the fortress.\nYou have to protect {*} for 1 hour.^000000	^4d4dff！－ 說明 －！\n不久之後，追著{*}的7個女孩會試圖入侵要塞。\n你必須保護{*}1小時。^000000
+say	^4d4dff!- Instruction -!\nWhen the actual attack starts, the doorway of Emperium region will be blocked up for protection.^000000	^4d4dff！－ 說明 －！\n正式進攻開始後，華麗金屬區域的出入口會被封鎖保護起來。^000000
+say	[{*}]\nJormungand is a staff that is modeled on Jormungand, the son of god who embraces the world.\nIt also refers to Ragnarok, the twilight of the gods.	[{*}]\n耶夢加得法杖是以擁抱世界的神之子耶夢加得為原型做成的法杖。\n它同時也代表著諸神的黃昏──Ragnarok。
+say	[{*}]\nBut, here we have items that symbolize the twilight of the gods...\nand I can't believe I'm going to use them to make Jormungand myself... with my own hands!	[{*}]\n可是，這裡竟然有象徵諸神黃昏的物品……\n我真不敢相信，我要親手用它們做出耶夢加得法杖……用我自己的雙手！
+say	[{*}]\nHowever, it seems like we need more materials.\nCould you check again? I'll give you the list of what we need.	[{*}]\n不過，材料好像還不夠。\n你能再確認一次嗎？我把需要的清單給你。
+say	[{*}]\nHowever, would it be okay if I said something?\nJormungand is one of the most powerful battlegears I make and you deserve to receive something like that from me...	[{*}]\n不過，我可以說句話嗎？\n耶夢加得法杖是我做過最強大的裝備之一，你當然有資格從我這裡得到它……
+say	[{*}]\nbut I would like you to have the minimum qualification at least.\nManage this fortress well and raise ^4d4dffits commerce level by 30 or more^000000.	[{*}]\n但我希望你至少具備最基本的資格。\n好好經營這座要塞，把^4d4dff商業發展度提升到30以上^000000。
+say	[{*}]\nWith great power comes great responsibility and duty.\nI would like you to master the basics first.	[{*}]\n力量越大，責任與義務也越大。\n希望你先把基本功練好。
+say	[{*}]\nI'll make Jormungand afterward.\nLet me give you the list of materials if you want.	[{*}]\n之後我就幫你做耶夢加得法杖。\n需要的話，我先把材料清單給你。
+say	[{*}]\nThat is so nice of you to say that.\nBy the way, I wonder how my older brother Kai is doing?	[{*}]\n你這麼說真是太好心了。\n對了，不知道我哥哥凱伊過得怎麼樣？
+say	[{*}]\nI'm sure he's doing fine just like I am.\n... I hope things stay as peaceful as they are now.	[{*}]\n我想他應該跟我一樣過得不錯吧。\n……希望一切能一直像現在這樣平靜。
+say	Did you hear the news?\nThe girls are coming.\nThe merciless girls!!!	你聽說了嗎？\n那些女孩要來了。\n那些冷酷無情的女孩！！！
+say	[{*}]\nThey'll get here any minute since they've declared war already.\nI'm sure they're coming to get Jormungand.	[{*}]\n她們已經宣戰了，隨時都會到。\n我敢肯定她們是衝著耶夢加得法杖來的。
+say	[{*}]\nStop them. Please!	[{*}]\n拜託，阻止她們！
+menu	What do you mean 'the girls?'	你說的「女孩」是什麼意思？
+say	[{*}]\nThank you...\nI'm sorry that I'm causing you troubles, but my hands are tied.	[{*}]\n謝謝你……\n很抱歉給你添麻煩，但我真的束手無策。
+say	[{*}]\nPlease, stop them for me!	[{*}]\n拜託，幫我阻止她們！
+say	[{*}]\n... They are the girls who want to be Valkyries...\nand they always go around in groups of seven.	[{*}]\n……她們是一群想成為女武神的女孩……\n總是七個人一起行動。
+say	[{*}]\nWhat they want is a powerful battlegear...\nThey always threatened my older brother Kai and me.	[{*}]\n她們想要的是強大的裝備……\n一直以來都在威脅我和我哥哥凱伊。
+say	[{*}]\nThey were satisfied with basic weapons at first, but\nsoon they started threatening us saying that they need something more powerful in order to become Valkyries.	[{*}]\n一開始她們拿到普通武器就滿足了，\n可是沒多久就開始威脅我們，說要成為女武神就需要更強的東西。
+say	[{*}]\nI couldn't stand it, so I ran away... but they're here...\nYou have to be careful since they found out that materials for Jormungand are here.	[{*}]\n我受不了就逃走了……可是她們追到這裡來了……\n她們已經知道耶夢加得法杖的材料在這裡，你要小心。
+say	Ah stop following me around!\nIf you could just get rid of them... Jormungand, that's right! I'll make you Jormungand!	啊，不要再跟著我了！\n只要你能把她們趕走……耶夢加得法杖，對！我就幫你做耶夢加得法杖！
+say	[{*}]\nWhen will they ever stop following me...\nNow I'm scared of girls in general... and I'm too scared to do anything...	[{*}]\n她們到底要跟到什麼時候……\n現在我連看到女生都怕……怕到什麼事都做不了……
+say	He's babbling now.\nJust wait and he'll calm down.\nYou have to get rid of those girls first.	他開始語無倫次了。\n等一下他就會冷靜下來。\n你得先把那些女孩解決掉。
+say	... Although I managed to escape from them again...\nit's hard.\nlife is... just so hard.	……雖然又從她們手中逃過一劫……\n好累。\n人生……真的好累。
+say	[{*}]\nI'm so exhausted that I can't do anything.\n... I don't think I can do anything for a while, whether it's producing or smithing or whatever it is.\nI'm sorry. I'll take a break.	[{*}]\n我累到什麼都做不了。\n……接下來一陣子，不管是生產、打鐵還是其他什麼，我大概都做不了了。\n抱歉，我要休息一下。
+say	I can finally breathe now.\nI'll start making Jormungand as promised.	我終於可以喘口氣了。\n我會照約定開始製作耶夢加得法杖。
+say	[{*}]\nOh... thank you.\nI can't believe I'm finally touching these materials myself...	[{*}]\n喔……謝謝你。\n真不敢相信我終於能親手碰到這些材料……
+say	[{*}]\nHere it is.\nWasn't it fast although we had to go through many steps?\nI was so overwhelmed that it felt as short as a moment.	[{*}]\n做好了。\n明明要經過那麼多道工序，是不是很快？\n我太激動了，感覺就像一眨眼而已。
+say	Jormungand, a powerful weapon and collection of all traces in myths, is finally made\nat the hands of {*}.	集結神話中所有痕跡的強大武器──耶夢加得法杖，\n終於在{*}的手中完成了。
+say	[{*}]\nWhew.. I don't think I can work for a while.\nI'm all exhausted. Hahaha...	[{*}]\n呼……我看我有一陣子沒辦法工作了。\n累壞了。哈哈哈……
+say	[{*}]\nNow is actually the right time to make it.\nBy the time next Emperium appears, there won't be any chances left.	[{*}]\n現在其實正是製作的好時機。\n等到下一個華麗金屬出現時，就沒有機會了。
+say	[{*}]\nAlso, keep in mind the fact that I can only do this once a week.	[{*}]\n還有，記住我一週只能做一次。
+say	I'm tired a little bit.\nI think I should rest for a few days.\nI may look just fine, but I was mentally very tired.	我有點累了。\n我想我該休息個幾天。\n別看我好像沒事，其實精神上很疲憊。
+say	It's strange.\nI can't tell how I feel.\nAm I having some kind of a health problem?\nIs it something uncurable?	好奇怪。\n我說不出自己現在是什麼感覺。\n我是不是身體出了什麼問題？\n該不會是什麼治不好的病吧？
+say	[{*}]\n^4d4dff4 Presberk's Leather\n1 Spirit of Hugin\n1 Spirit of Munin\n4 Giant's Chisel\n1 Jormungand's Rib\n1 Wizardry Staff\n1 Muspellium and Essence of Rune, respectively^000000	[{*}]\n^4d4dff巨鷹赫拉斯之皮4個\n福金之魂1個\n霧尼之魂1個\n巨人之鑿4個\n耶夢加得的肋骨1個\n大巫師之杖1把\n神奇金屬與盧恩魔力精髓各1個^000000
+say	[{*}]\nWe need as many materials as these\nBy the way, Muspellium and Essence of Rune need to be made separately with additional materials.	[{*}]\n需要的材料就是這些。\n對了，神奇金屬和盧恩魔力精髓要另外用其他材料製作。
+say	[{*}]\nIn order to make Muspellium, you need to ^4d4dffcombine 50 Eluniums and 50 Oridecons^000000.\nFor Essence of Rune, you need to ^4d4dffcombine 200 Ancient Rough Runestones and 100 Mystic Rough Runestones^000000.	[{*}]\n要製作神奇金屬，需要^4d4dff把50個鋁和50個神之金屬合成^000000。\n盧恩魔力精髓則需要^4d4dff把200個古代盧恩原石和100個神秘盧恩原石合成^000000。
+say	[{*}]\nI'll make Muspellium and Essence of Rune anytime upon your request,\nand of course, I'll make Jormungand as soon as we gather all the materials needed.	[{*}]\n只要你開口，我隨時都可以幫你做神奇金屬和盧恩魔力精髓，\n當然，材料一湊齊，我就馬上幫你做耶夢加得法杖。
+say	What I'm doing is never enough compared to what you've done for me.	比起你為我做的，我做的這些根本不算什麼。
+say	However, you won't be able to find Twilight of Trail.\n... but people say it definitely appears to those who truly want it. I wish you all the luck.	不過，你是找不到黃昏的痕跡的。\n……但大家說，真心想要的人一定會遇到它。祝你好運。
+say	[{*}]\nWhich material do you want to make?	[{*}]\n你想製作哪種材料？
+menu	Muspellium	神奇金屬
+menu	Essence of Rune	盧恩魔力精髓
+say	I'll make Muspellium with the materials you've prepared.	我會用你準備的材料製作神奇金屬。
+say	[{*}]\nIt shouldn't take long.\nHere it is.\nIt is an essential material for making Hervor and Jormungand.	[{*}]\n不會花太久時間。\n做好了。\n這是製作海爾伯樂神盾和耶夢加得法杖必備的材料。
+say	In order to make Muspellium,\n^4d4dffyou need 50 Eluniums and 50 Oridecons.^000000	要製作神奇金屬，\n^4d4dff需要50個鋁和50個神之金屬。^000000
+say	[{*}]\nWe should have all the materials ready, right?	[{*}]\n材料應該都準備好了吧？
+say	I'll make Essence of Rune with the materials you've prepared.	我會用你準備的材料製作盧恩魔力精髓。
+say	For Essence of Rune,\n^4d4dffyou need 200 Ancient Rough Runestones and 100 Mystic Rough Runestones.^000000	盧恩魔力精髓\n^4d4dff需要200個古代盧恩原石和100個神秘盧恩原石。^000000
+say	[{*}]\nSurely, it takes a lot...	[{*}]\n果然需要很多……
+say	[{*}]\nTell me whenever you need it.\nI'm glad I can at least do this for you.	[{*}]\n需要的時候隨時跟我說。\n能幫你做點事，我很開心。
+say	[{*}]\nAlso, a place where you can find materials for {*}...\nthis is like a dream place for me, too.	[{*}]\n而且，這裡還是能找到{*}材料的地方……\n對我來說也像夢一樣。
+say	password?	密碼？
+say	Go away	走開
+say	Current Status: {*}\n0: Able to proceed with the quest\n1: Proceed with the quest. 10-minute wait\n2: Quest in progress\n3: Quest failed\n4: Able to produce items , 5: Items produced successfully.	目前狀態：{*}\n0：可進行任務\n1：進行任務，等待10分鐘\n2：任務進行中\n3：任務失敗\n4：可製作物品，5：物品製作成功。
+say	Princess Status: {*}\nCurrent Commerce Level of the Fortress:{*}	公主狀態：{*}\n要塞目前的商業發展度：{*}
+menu	Do not proceed	不進行
+menu	Raise Commerce Level	提升商業發展度
+menu	Lower Commerce Level	降低商業發展度
+say	Initialize	初始化
+say	Raise Commerce Level by 30\nModified Commerce Level:{*}	商業發展度提升30\n修改後的商業發展度：{*}
+say	Lower Commerce Level by 30	商業發展度降低30
+say	Commerce Level gets decreased to 0 since current level is lower than 30.	目前的發展度低於30，商業發展度降為0。
+say	Modified Commerce Level:{*}	修改後的商業發展度：{*}
+menu	Make Hervor.	製作海爾伯樂神盾。
+say	^ff0000Valkyrja's Shield is needed in the process of making Hervor.\nYou should not possess any other items except for Valkyrja's Shields in order to proceed with the quest.^ff0000	^ff0000製作海爾伯樂神盾的過程需要巴基力亞鋼盾。\n要進行這個任務，身上除了巴基力亞鋼盾以外，不能帶有其他同類物品。^ff0000
+say	^ff0000Even if the refinement level and cards have been applied, the process requires any one of the Valkyrja's Shields you may have.\nPlease try again after organizing your possessions.^000000	^ff0000就算已經精煉或插了卡片，過程中也會用掉你身上任意一面巴基力亞鋼盾。\n請整理好身上的物品後再試一次。^000000
+say	You've decided to keep Valkyrja's Shields only.	你決定只留下巴基力亞鋼盾。
+say	[{*}]\nI see that you've developed the fortress as you promised.\nMoreover, you've found Velund's items...	[{*}]\n看來你照約定把要塞發展起來了。\n而且你還找到了貝恩德的遺物……
+say	[{*}]\nHervor is a shield named after Hervor the Valkyrie.\nI didn't know this fortress would have the items that used to belong to Velund, a husband of Hervor...	[{*}]\n海爾伯樂神盾是以女武神海爾伯樂命名的盾牌。\n我沒想到這座要塞裡，竟然有海爾伯樂的丈夫貝恩德用過的東西……
+say	[{*}]\nIf we use them, we could make Hervor.\nIt's like a dream come true for me... my hands are shaking.	[{*}]\n用這些東西，就能做出海爾伯樂神盾。\n這對我來說簡直是美夢成真……我的手都在發抖了。
+say	[{*}]\nHowever, would it be okay if I said something?\nHervor is one of the most powerful battlegears I make and you deserve to receive something like that from me...	[{*}]\n不過，我可以說句話嗎？\n海爾伯樂神盾是我做過最強大的裝備之一，你當然有資格從我這裡得到它……
+say	[{*}]\nI'll make you Hervor afterward.\nLet me give you the list of materials if you want.	[{*}]\n之後我就幫你做海爾伯樂神盾。\n需要的話，我先把材料清單給你。
+say	[{*}]\nThat is so nice of you to say that.\nBy the way, I wonder how my younger brother Cano is doing?	[{*}]\n你這麼說真是太好心了。\n對了，不知道我弟弟卡諾過得怎麼樣？
+say	[{*}]\nThey'll get here any minute since they've declared war already.\nI'm sure they're coming to get Hervor.	[{*}]\n她們已經宣戰了，隨時都會到。\n我敢肯定她們是衝著海爾伯樂神盾來的。
+say	[{*}]\nWhat they want is a powerful battlegear...\nThey always threatened my younger brother Cano and me.	[{*}]\n她們想要的是強大的裝備……\n一直以來都在威脅我和我弟弟卡諾。
+say	[{*}]\nI couldn't stand it, so I ran away... but they're here...\nYou have to be careful since they found out that materials for Hervor are here.	[{*}]\n我受不了就逃走了……可是她們追到這裡來了……\n她們已經知道海爾伯樂神盾的材料在這裡，你要小心。
+say	Ah stop following me around!\nIf you could just get rid of them... Hervor, that's right! I'll make you Hervor!	啊，不要再跟著我了！\n只要你能把她們趕走……海爾伯樂神盾，對！我就幫你做海爾伯樂神盾！
+say	I can finally breathe now.\nI'll start making Hervor as promised.	我終於可以喘口氣了。\n我會照約定開始製作海爾伯樂神盾。
+say	Hervor, a shield that Blacksmith Velund made for his wife Hervor, is finally made\nat the hands of {*}.	鐵匠貝恩德為妻子海爾伯樂打造的盾牌──海爾伯樂神盾，\n終於在{*}的手中完成了。
+say	[{*}]\n^4d4dff2 of Velund's Hammer\n1 Velund's Anvil\n4 Bronze bars with magical power\n3 of Velund's Bracelet\n1 Rune characters' Secret\n1 Valkyrja's Shield\n1 Muspellium and Essence of Rune, respectively^000000	[{*}]\n^4d4dff貝恩德的鐵鎚2個\n貝恩德的鐵砧1個\n附魔青銅片4個\n貝恩德的手鐲3個\n盧恩魔書1本\n巴基力亞鋼盾1面\n神奇金屬與盧恩魔力精髓各1個^000000
+say	[{*}]\nWe need as many materials as these.\nBy the way, Muspellium and Essence of Rune need to be made separately with additional materials.	[{*}]\n需要的材料就是這些。\n對了，神奇金屬和盧恩魔力精髓要另外用其他材料製作。
+say	However, you won't be able to find Velund's items.\n... but people say they definitely appear to those who truly want it. I wish you all the luck.	不過，你是找不到貝恩德的遺物的。\n……但大家說，真心想要的人一定會遇到它們。祝你好運。
+say	Ah... you...\nbased on TE rules, I won't be ordering you or asking you favors unfortunately.	啊……你……\n依照TE的規定，很遺憾我不能向你下達命令或拜託你什麼。
+say	[{*}]\nHey now, since this place is just for primary and secondary job classes as well as users without expanded levels, could you leave if you got nothing else to do here?	[{*}]\n喂，這裡只開放給一轉、二轉職業以及沒有擴充等級的玩家，如果你在這裡沒別的事，可以請你離開嗎？
+say	There are missions you can complete in TE region.\nLet's see, what do you want?	在TE區域有些任務可以完成。\n我看看，你想做什麼？
+menu	Accept/Conform Missions	接受／確認任務
+menu	What do you mean a mission?	你說的任務是什麼？
+say	Mm, I'm sorry but missions are for users with ^4d4dff70 level^000000 or higher.\nHonestly, it's hard to complete a mission if your level is too low.	嗯，很抱歉，任務只開放給^4d4dff等級70^000000以上的玩家。\n老實說，等級太低的話很難完成任務。
+say	You already know that you have to accept a mission in a certain period of time, right?	你應該知道任務要在特定時段內接取吧？
+say	Moreover, you have to keep in mind that you can't accept both high-level and low-level missions simultaneously if they are of the same content.	另外你要記住，同樣內容的任務，高等級和低等級不能同時接取。
+say	Unfortunately, you can't accept missions right now.	很遺憾，你現在不能接取任務。
+say	Mm, you were taking a break?\nWell, it doesn't matter anymore.	嗯，你剛剛在休息嗎？\n算了，已經無所謂了。
+say	You can only check the results of the missions you've already accepted.	你只能確認已經接取的任務結果。
+say	See you later then.	那下次見囉。
+menu	te_alde_gld	{keep}
+menu	Porings	波利
+menu	suspicious Porings	可疑的波利
+menu	Orc Babies	獸人嬰兒
+menu	suspicious creatures	可疑的生物
+say	You did it in time.\nI don't understand why {*} appear at that time of the day.\nAnyway, good job.	你及時完成了。\n真搞不懂為什麼{*}會在那個時段出現。\n總之，做得好。
+say	[{*}]\nSince you've done a good job, I'll let you open my tool box {*} times.\nAlthough you won't find anything mostly...\nIt's a bonus, so don't complaint even if you don't find anything.	[{*}]\n既然你做得這麼好，就讓你打開我的工具箱{*}次。\n雖然大多時候什麼都找不到……\n這是額外獎勵，就算什麼都沒找到也別抱怨喔。
+say	Just like {*} said, you went through the box in front, and...	就像{*}說的，你翻了翻前面的箱子，然後……
+say	Time's up.\nUnfortunately, mission failed!\nMaybe next time!	時間到了。\n很遺憾，任務失敗！\n下次再加油吧！
+say	You're not on this mission currently.\nCould you check again?	你目前沒有在進行這個任務。\n可以再確認一次嗎？
+say	You are already on a high-level mission!\nYou cannot accept a low-level mission if you're already on a high-level mission of the same content!	你已經在進行高等級任務了！\n已經在進行高等級任務時，不能再接取同樣內容的低等級任務！
+say	You're already on a elimination mission!\nI would like you to take care of what you already have unless you want to cancel it.	你已經在進行討伐任務了！\n除非你想取消，不然請先把手上的任務完成。
+say	[{*}]\nIt only makes sense that way, doesn't it?\nDon't you think so?	[{*}]\n這樣才合理嘛，不是嗎？\n你不覺得嗎？
+say	I've been told that {*} appear during the busy siege hours at the fortress in {*}.\nI would like you to ^4d4dffeliminate {*} or more of {*}^000000.	聽說{*}會在攻城戰最忙的時段，出現在{*}的要塞裡。\n請你^4d4dff消滅{*}隻以上的{*}^000000。
+say	Incredible!\nBreaking Emperiums is definitely not an easy job.\nYou must be contributing a lot to your guild. Good job!	太厲害了！\n破壞華麗金屬絕對不是件簡單的事。\n你一定為公會出了不少力。做得好！
+say	You're already on a mission of the same content,\nthe level is different though\nI would like you to take care of what you already have unless you want to cancel it.	你已經在進行同樣內容的任務了，\n雖然等級不同，\n除非你想取消，不然請先把手上的任務完成。
+say	There is something called 'commercial development level' in each fortress.\nIt increases as much as each guild invests.	每座要塞都有所謂的「商業發展度」。\n公會投資多少，它就會提升多少。
+say	[{*}]\nHowever, this is closely related to Emperiums.\nDestroying Emperiums repeatedly staggers commercial development level.	[{*}]\n不過，這和華麗金屬息息相關。\n一再破壞華麗金屬，會讓商業發展度停滯不前。
+say	[{*}]\nSo, now we take a break in order to prevent an excessive decrease in commercial development level.\nSee you in a bit.	[{*}]\n所以，為了避免商業發展度下降太多，我們現在要休息一下。\n待會見。
+say	The break for commercial development of the fortress is over now.\nGood. Think about what kind of missions you want and come back again.	要塞的商業發展休息時間結束了。\n很好，想想你要接什麼任務再回來吧。
+say	What is the most important thing in siege battles?\nIt's destroying Emperiums! Let me give you that exact mission of destroying Emperiums!	攻城戰最重要的是什麼？\n就是破壞華麗金屬！我就給你一個破壞華麗金屬的任務吧！
+say	[{*}]\nGloria or Kafragarten, wherever it is! Right now, at this very hour, ^4d4dffdestroy Emperiums!^000000\n^4d4dffTarget number is {*} or more!^000000	[{*}]\n不管是葛洛麗雅還是卡普拉賈登都行！現在，就在這個時段，^4d4dff去破壞華麗金屬！^000000\n^4d4dff目標數量是{*}個以上！^000000
+menu	paychecks	薪資袋
+menu	I don't understand why Porings would steal Kafra's Paychecks	真搞不懂為什麼波利會偷卡普拉的薪資袋
+menu	Kafra's stolen paychecks	卡普拉被偷走的薪資袋
+menu	wooden boxes	小木箱
+menu	So, those Orc Babies were after this, huh?	原來那些獸人嬰兒是衝著這個來的啊？
+say	{*} or more of {*} let's see you've done it right.\nAnyway, good job.	{*}個以上的{*}，我看看，你確實辦到了。\n總之，做得好。
+say	[{*}]\nLet me take the rest of the {*}.\nI'll return it to its original owner.	[{*}]\n剩下的{*}就交給我吧。\n我會還給原本的主人。
+say	Hmm you wouldn't believe it, but this mission is related to a theft.\nThey told me a bunch of {*} is missing from the fortress in {*}.	嗯，說了你可能不信，這個任務跟竊案有關。\n聽說{*}在{*}的要塞裡少了一大堆。
+say	[{*}]\nThe thief probably took advantage of the siege hours.\nIt's a request to find ^4d4dff{*} or more of {*}^000000.	[{*}]\n小偷大概是趁攻城戰的時候下手的。\n委託內容是找回^4d4dff{*}個以上的{*}^000000。
+say	[{*}]\nSince TE Region has more of a casual atmosphere,\nit's not fun doing just siege battles, right?\nSo, I brought ^4d4dffsome works you can do during the siege hours^000000~	[{*}]\n既然TE區域的氣氛比較輕鬆，\n光打攻城戰也沒什麼意思吧？\n所以我準備了^4d4dff一些可以在攻城戰期間做的工作^000000～
+say	[{*}]\nYou can accept missions ^4d4dffstarting from 1 hour before the beginning of the siege and until the end of the siege battle TE^000000,\nand every mission has ^4d4dffa 4-hour time limit^000000 for completion.	[{*}]\n^4d4dff從攻城戰開始前1小時起，到攻城戰TE結束為止^000000都可以接取任務，\n而且每個任務都有^4d4dff4小時的完成時限^000000。
+say	[{*}]\nSimply put, you accept a mission from me during the siege hours and\n^4d4dffcome back to give me a report within the time limit^000000.	[{*}]\n簡單來說，就是在攻城戰期間向我接任務，\n然後^4d4dff在時限內回來向我回報^000000。
+say	[{*}]\nTry it for fun.	[{*}]\n就當作好玩試試看吧。
+say	[{*}]\nI see.\nCome back anytime if you change your mind.\nI might not be available, though. Hehehe.	[{*}]\n這樣啊。\n改變心意的話隨時回來。\n不過我可能不在就是了。嘿嘿嘿。
+say	It seems like you haven't accomplished the mission yet?	你好像還沒完成任務？
+say	[{*}]\nDo you want to cancel by any chance?	[{*}]\n你該不會想取消吧？
+say	[{*}]\nGood luck!	[{*}]\n祝你好運！
+say	[{*}]\nAs you wanted, this mission is canceled.	[{*}]\n照你的意思，這個任務取消了。
+say	Hmm you still have some time left, but it's not the siege hour yet\nI don't think you should go on.\nYou should cancel this mission. I would say it's failed.	嗯，雖然你還有時間，但現在還不是攻城戰時段，\n我覺得你不該繼續下去。\n你應該取消這個任務，我就當作失敗了。
+menu	I would like to go on.	我想繼續。
+menu	Yes, I'll cancel it.	好，我要取消。
+say	[{*}]\nI don't think it's worth it. Well, good luck!	[{*}]\n我覺得不值得。好吧，祝你好運！
+menu	Do not accept it.	不接。
+say	[{*}]\n^4d4dffThe time limit is 4 hours.^000000\nAccomplish the mission with in that time and report to me.	[{*}]\n^4d4dff時限是4小時。^000000\n請在時限內完成任務，再來向我回報。
+say	[{*}]\nTry another mission then.	[{*}]\n那就試試別的任務吧。
+say	You didn't find anything.	你什麼都沒找到。
+say	You found '{*} !'	你找到了「{*}」！

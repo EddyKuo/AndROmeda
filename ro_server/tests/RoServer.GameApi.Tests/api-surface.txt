@@ -1,0 +1,2061 @@
+version 0.57
+class RoServer.GameApi.AchievementProgress
+  Boolean Completed
+  Boolean Equals(AchievementProgress)
+  Boolean Equals(Object)
+  Boolean Rewarded
+  IReadOnlyList`1 Counts
+  Int32 GetHashCode()
+  Int32 Id
+  Int32 Score
+  Int64 CompletedAt
+  Int64 RewardedAt
+  String ToString()
+  Void Deconstruct(Int32&, IReadOnlyList`1&, Int64&, Int64&, Int32&)
+  ctor(Int32, IReadOnlyList`1, Int64, Int64, Int32)
+class RoServer.GameApi.AchievementSummary
+  Boolean Equals(AchievementSummary)
+  Boolean Equals(Object)
+  IReadOnlyList`1 Achievements
+  IReadOnlyList`1 Titles
+  Int32 GetHashCode()
+  Int32 Level
+  Int32 LevelPoints
+  Int32 LevelPointsNeeded
+  Int32 TitleId
+  Int32 TotalScore
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Int32&, IReadOnlyList`1&, IReadOnlyList`1&, Int32&)
+  ctor(Int32, Int32, Int32, Int32, IReadOnlyList`1, IReadOnlyList`1, Int32)
+struct RoServer.GameApi.ApiResult
+  ApiResult Success
+  Boolean Equals(ApiResult)
+  Boolean Equals(Object)
+  Boolean Ok
+  Int32 GetHashCode()
+  ResultCode Code
+  String ToString()
+  Void Deconstruct(ResultCode&)
+  ctor(ResultCode)
+struct RoServer.GameApi.ApiResult`1
+  ApiResult`1 Success(T)
+  Boolean Equals(ApiResult`1)
+  Boolean Equals(Object)
+  Boolean Ok
+  Int32 GetHashCode()
+  ResultCode Code
+  String ToString()
+  T Value
+  Void Deconstruct(ResultCode&, T&)
+  ctor(ResultCode, T)
+class RoServer.GameApi.ApiVersion
+  String Current
+  field Int32 Major
+  field Int32 Minor
+enum RoServer.GameApi.AutolootChange
+  Done
+  Already
+  NotListed
+  Full
+class RoServer.GameApi.AutolootSettings
+  Boolean Equals(AutolootSettings)
+  Boolean Equals(Object)
+  IReadOnlyList`1 Items
+  Int32 GetHashCode()
+  Int32 Rate
+  Int32 Types
+  String ToString()
+  Void Deconstruct(Int32&, IReadOnlyList`1&, Int32&)
+  ctor(Int32, IReadOnlyList`1, Int32)
+class RoServer.GameApi.BattlegroundInfo
+  Boolean Equals(BattlegroundInfo)
+  Boolean Equals(Object)
+  IReadOnlyList`1 Maps
+  Int32 DeserterTime
+  Int32 GetHashCode()
+  Int32 Id
+  Int32 MaxLevel
+  Int32 MaxPlayers
+  Int32 MinLevel
+  Int32 RequiredPlayers
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&, Int32&, Int32&, Int32&, IReadOnlyList`1&, Int32&)
+  ctor(Int32, String, Int32, Int32, Int32, Int32, IReadOnlyList`1, Int32)
+class RoServer.GameApi.BattlegroundQueueStarted
+  Boolean Equals(BattlegroundQueueStarted)
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Int32 GetHashCode()
+  Int32 Team1Id
+  Int32 Team2Id
+  String StartEvent
+  String Team1Var
+  String Team2Var
+  String ToString()
+  Void Deconstruct(String&, Int32&, String&, Int32&, String&)
+  ctor(String, Int32, String, Int32, String)
+class RoServer.GameApi.BroadcastMessage
+  Boolean Equals(BroadcastMessage)
+  Boolean Equals(Object)
+  Int16 FontAlign
+  Int16 FontSize
+  Int16 FontType
+  Int16 FontY
+  Int32 GetHashCode()
+  Int32 Type
+  Nullable`1 FontColor
+  String ToString()
+  TextBytes Text
+  Void Deconstruct(TextBytes&, Int32&, Nullable`1&, Int16&, Int16&, Int16&, Int16&)
+  ctor(TextBytes, Int32, Nullable`1, Int16, Int16, Int16, Int16)
+enum RoServer.GameApi.BroadcastTarget
+  All
+  Map
+  Area
+  Self
+class RoServer.GameApi.BuySlot
+  Boolean Equals(BuySlot)
+  Boolean Equals(Object)
+  Int32 Amount
+  Int32 GetHashCode()
+  Int32 ItemId
+  Int32 Price
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&)
+  ctor(Int32, Int32, Int32)
+class RoServer.GameApi.BuyingStoreInfo
+  Boolean Equals(BuyingStoreInfo)
+  Boolean Equals(Object)
+  IReadOnlyList`1 Items
+  Int32 BuyerId
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 ZenyLimit
+  String Title
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, Int32&, IReadOnlyList`1&)
+  ctor(Int32, Int32, String, Int32, IReadOnlyList`1)
+class RoServer.GameApi.CallContext
+  Boolean Equals(CallContext)
+  Boolean Equals(Object)
+  Caller Caller
+  Int32 GetHashCode()
+  Int32 Subject
+  Int64 Session
+  String ApiVersion
+  String ToString()
+  Void Deconstruct(Caller&, Int32&, Int64&, String&)
+  ctor(Caller, Int32, Int64, String)
+class RoServer.GameApi.Caller
+  Boolean Equals(Caller)
+  Boolean Equals(Object)
+  Caller Gm(Int32, Int32)
+  Caller McpTool(McpLevel)
+  Caller Npc(Int32)
+  Caller Plugin(String, IReadOnlyList`1, Int32, Int32, Int32)
+  Caller System
+  CallerKind Kind
+  IReadOnlyList`1 PluginGrants
+  Int32 AccountId
+  Int32 GetHashCode()
+  Int32 GmLevel
+  Int32 NpcId
+  McpLevel Mcp
+  String PluginId
+  String ToString()
+  Void Deconstruct(CallerKind&, Int32&, Int32&, Int32&, McpLevel&)
+  ctor(CallerKind, Int32, Int32, Int32, McpLevel)
+enum RoServer.GameApi.CallerKind
+  System
+  NpcScript
+  Content
+  Gm
+  Mcp
+  Plugin
+class RoServer.GameApi.CartInfo
+  Boolean Equals(CartInfo)
+  Boolean Equals(Object)
+  IReadOnlyList`1 Items
+  Int32 GetHashCode()
+  Int32 MaxWeight
+  Int32 Type
+  Int32 Weight
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, IReadOnlyList`1&)
+  ctor(Int32, Int32, Int32, IReadOnlyList`1)
+class RoServer.GameApi.CashPoints
+  Boolean Equals(CashPoints)
+  Boolean Equals(Object)
+  Int32 Cash
+  Int32 GetHashCode()
+  Int32 Kafra
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.CashShopPurchase
+  Boolean Equals(CashShopPurchase)
+  Boolean Equals(Object)
+  Int32 Amount
+  Int32 GetHashCode()
+  Int32 ItemId
+  Int32 Tab
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&)
+  ctor(Int32, Int32, Int32)
+class RoServer.GameApi.CastleSummary
+  Boolean Equals(CastleSummary)
+  Boolean Equals(Object)
+  Boolean Kafra
+  Int32 CastleId
+  Int32 Defense
+  Int32 Economy
+  Int32 GetHashCode()
+  Int32 GuildId
+  Int32 WoeType
+  String Event
+  String Map
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, String&, String&, Int32&, Int32&, Int32&, Int32&, Boolean&)
+  ctor(Int32, String, String, String, Int32, Int32, Int32, Int32, Boolean)
+class RoServer.GameApi.ClanInfo
+  Boolean Equals(ClanInfo)
+  Boolean Equals(Object)
+  IReadOnlyList`1 Allies
+  IReadOnlyList`1 Antagonists
+  Int32 GetHashCode()
+  Int32 Id
+  Int32 MaxMember
+  Int32 Online
+  String Map
+  String Master
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, String&, String&, Int32&, Int32&, IReadOnlyList`1&, IReadOnlyList`1&)
+  ctor(Int32, String, String, String, Int32, Int32, IReadOnlyList`1, IReadOnlyList`1)
+enum RoServer.GameApi.ClassMount
+  NoRidingSkill
+  DragonOn
+  DragonOff
+  WargOn
+  WargOff
+  MadogearOn
+  MadogearOff
+  PecoOn
+  PecoOff
+  Disguised
+class RoServer.GameApi.CommandResult
+  Boolean Equals(CommandResult)
+  Boolean Equals(Object)
+  Boolean Success
+  CommandResult Done(String)
+  CommandResult Fail(String)
+  CommandResult Ok
+  Int32 GetHashCode()
+  String Message
+  String ToString()
+  Void Deconstruct(Boolean&, String&)
+  ctor(Boolean, String)
+class RoServer.GameApi.CommandSpec
+  Boolean Equals(CommandSpec)
+  Boolean Equals(Object)
+  IReadOnlyList`1 CharGroups
+  IReadOnlyList`1 DefaultGroups
+  Int32 GetHashCode()
+  String Help
+  String Name
+  String ToString()
+  Void Deconstruct(String&, IReadOnlyList`1&, String&)
+  ctor(String, IReadOnlyList`1, String)
+class RoServer.GameApi.ContentClick
+  Boolean Equals(ContentClick)
+  Boolean Equals(Object)
+  CallContext Context
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 NpcId
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, CallContext&)
+  ctor(Int32, Int32, CallContext)
+class RoServer.GameApi.ContentNpcSpec
+  Boolean Equals(ContentNpcSpec)
+  Boolean Equals(Object)
+  Int32 Dir
+  Int32 GetHashCode()
+  Int32 Sprite
+  Int32 X
+  Int32 Y
+  String Map
+  String Name
+  String ToString()
+  Void Deconstruct(String&, String&, Int32&, Int32&, Int32&, Int32&)
+  ctor(String, String, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.DialogEndedException
+  ResultCode Code
+  ctor(ResultCode)
+enum RoServer.GameApi.DisguiseResult
+  Done
+  Mounted
+  Transformed
+enum RoServer.GameApi.DuelCommand
+  Duel
+  Invite
+  Leave
+  Accept
+  Reject
+class RoServer.GameApi.DuelReply
+  Boolean Equals(DuelReply)
+  Boolean Equals(Object)
+  Boolean Ok
+  IReadOnlyList`1 Lines
+  Int32 GetHashCode()
+  String ToString()
+  Void Deconstruct(Boolean&, IReadOnlyList`1&)
+  ctor(Boolean, IReadOnlyList`1)
+class RoServer.GameApi.EnchantResult
+  Boolean Equals(EnchantResult)
+  Boolean Equals(Object)
+  Boolean Success
+  Int32 EnchantItemId
+  Int32 GetHashCode()
+  String ToString()
+  Void Deconstruct(Boolean&, Int32&)
+  ctor(Boolean, Int32)
+class RoServer.GameApi.EquipSlotInfo
+  Boolean Equals(EquipSlotInfo)
+  Boolean Equals(Object)
+  Boolean Refineable
+  Int32 GetHashCode()
+  Int32 ItemId
+  Int32 Refine
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&, Boolean&)
+  ctor(Int32, String, Int32, Boolean)
+class RoServer.GameApi.FamilyInfo
+  Boolean Equals(FamilyInfo)
+  Boolean Equals(Object)
+  Boolean PartnerOnline
+  Int32 ChildId
+  Int32 FatherId
+  Int32 GetHashCode()
+  Int32 MotherId
+  Int32 PartnerId
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Int32&, Boolean&)
+  ctor(Int32, Int32, Int32, Int32, Boolean)
+class RoServer.GameApi.FloorItemSpec
+  Boolean AppraiseByType
+  Boolean CanShowEffect
+  Boolean Equals(FloorItemSpec)
+  Boolean Equals(Object)
+  Int32 Amount
+  Int32 GetHashCode()
+  Int32 ItemId
+  Int32 X
+  Int32 Y
+  ItemDetails Details
+  String Map
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, Int32&, Int32&, Boolean&)
+  ctor(Int32, Int32, String, Int32, Int32, Boolean)
+class RoServer.GameApi.FriendInfo
+  Boolean Equals(FriendInfo)
+  Boolean Equals(Object)
+  Boolean Online
+  Int32 AccountId
+  Int32 CharId
+  Int32 GetHashCode()
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, Boolean&)
+  ctor(Int32, Int32, String, Boolean)
+class RoServer.GameApi.GameEvent
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Int32 GetHashCode()
+  Int64 Seq
+  String ToString()
+class RoServer.GameApi.GradeEnchantResult
+  Boolean Equals(GradeEnchantResult)
+  Boolean Equals(Object)
+  GradeEnchantStatus Status
+  Int32 GetHashCode()
+  Int32 Grade
+  Int32 Refine
+  String ToString()
+  Void Deconstruct(GradeEnchantStatus&, Int32&, Int32&)
+  ctor(GradeEnchantStatus, Int32, Int32)
+enum RoServer.GameApi.GradeEnchantStatus
+  Success
+  Failed
+  Downgraded
+  Broken
+class RoServer.GameApi.GuildInfo
+  Boolean Equals(GuildInfo)
+  Boolean Equals(Object)
+  Int32 AverageLevel
+  Int32 EmblemId
+  Int32 GetHashCode()
+  Int32 GuildId
+  Int32 Level
+  Int32 MasterCharId
+  Int32 MaxMembers
+  Int32 Members
+  Int32 OnlineMembers
+  Int32 SkillPoints
+  Int64 Exp
+  Int64 NextExp
+  String Master
+  String Name
+  String Notice
+  String NoticeSubject
+  String ToString()
+  Void Deconstruct(Int32&, String&, String&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int64&, Int64&, Int32&, Int32&, String&, String&)
+  ctor(Int32, String, String, Int32, Int32, Int32, Int32, Int32, Int32, Int64, Int64, Int32, Int32, String, String)
+class RoServer.GameApi.GuildMemberSummary
+  Boolean Equals(GuildMemberSummary)
+  Boolean Equals(Object)
+  Boolean Online
+  Int32 AccountId
+  Int32 CharId
+  Int32 Class
+  Int32 GetHashCode()
+  Int32 Level
+  Int32 Position
+  Int64 Exp
+  String Name
+  String PositionName
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, Int32&, String&, Boolean&, Int32&, Int32&, Int64&)
+  ctor(Int32, Int32, String, Int32, String, Boolean, Int32, Int32, Int64)
+class RoServer.GameApi.HomunculusInfo
+  Boolean Alive
+  Boolean Equals(HomunculusInfo)
+  Boolean Equals(Object)
+  Boolean Renamed
+  HomunculusState State
+  Int32 Class
+  Int32 GetHashCode()
+  Int32 HomunId
+  Int32 Hp
+  Int32 Hunger
+  Int32 Intimacy
+  Int32 Level
+  Int32 MaxHp
+  Int32 MaxSp
+  Int32 Sp
+  Int32 UnitId
+  Int64 Exp
+  Int64 ExpNext
+  MapPosition Position
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, String&, Int32&, Int64&, Int64&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, HomunculusState&, Boolean&, Boolean&, MapPosition&)
+  ctor(Int32, Int32, Int32, String, Int32, Int64, Int64, Int32, Int32, Int32, Int32, Int32, Int32, HomunculusState, Boolean, Boolean, MapPosition)
+enum RoServer.GameApi.HomunculusState
+  Active
+  Rest
+  Morph
+interface RoServer.GameApi.IAchievementApi
+  ApiResult Add(CallContext, Int32)
+  ApiResult Complete(CallContext, Int32)
+  ApiResult Remove(CallContext, Int32)
+  ApiResult Update(CallContext, Int32, Int32, Int32)
+  ApiResult`1 Exists(CallContext, Int32)
+  ApiResult`1 Get(CallContext, Int32)
+  ApiResult`1 Info(CallContext, Int32, Int32)
+interface RoServer.GameApi.IAdminApi
+  ApiResult Jail(CallContext, Int32, Int32)
+  ApiResult Kick(CallContext, Int32)
+  ApiResult Mute(CallContext, Int32, Int32)
+  ApiResult Refresh(CallContext)
+  ApiResult StartMacroDetector(CallContext)
+  ApiResult Trade(CallContext, Int32)
+  ApiResult Unmute(CallContext, Int32)
+  ApiResult`1 CommandList(CallContext, Boolean)
+  ApiResult`1 Hide(CallContext, String, String)
+  ApiResult`1 JailTime(CallContext, Int32)
+  ApiResult`1 MacroChecker(CallContext, String)
+  ApiResult`1 MuteArea(CallContext, Int32)
+  ApiResult`1 RefreshAll(CallContext)
+  ApiResult`1 Who(CallContext)
+interface RoServer.GameApi.IApiTransport
+  ValueTask`1 Call(TRequest, Func`2)
+interface RoServer.GameApi.IBankApi
+  ApiResult`1 Balance(CallContext)
+  ApiResult`1 Deposit(CallContext, Int32)
+  ApiResult`1 Withdraw(CallContext, Int32)
+interface RoServer.GameApi.IBattlegroundApi
+  ApiResult Destroy(CallContext, Int32)
+  ApiResult Leave(CallContext, Int32, Boolean)
+  ApiResult SetMonsterTeam(CallContext, Int32, Int32)
+  ApiResult SetRespawn(CallContext, Int32, Int32, Int32)
+  ApiResult UpdateScore(CallContext, String, Int32, Int32)
+  ApiResult Warp(CallContext, Int32, String, Int32, Int32)
+  ApiResult`1 AreaUsers(CallContext, Int32, String, Int32, Int32, Int32, Int32)
+  ApiResult`1 Create(CallContext, String, Int32, Int32, String, String)
+  ApiResult`1 FromWaitingRoom(CallContext, Int32, String, Int32, Int32, String, String)
+  ApiResult`1 Info(CallContext, String)
+  ApiResult`1 Join(CallContext, Int32, Int32, String, Int32, Int32)
+  ApiResult`1 JoinFirstWaiting(CallContext, Int32, Int32, String, Int32, Int32)
+  ApiResult`1 Members(CallContext, Int32)
+  ApiResult`1 Reserve(CallContext, String, Boolean, Boolean)
+  ApiResult`1 SpawnMonster(CallContext, Int32, String, Int32, Int32, String, Int32, String)
+  ApiResult`1 TeamOf(CallContext, Int32)
+interface RoServer.GameApi.IBroadcastApi
+  ApiResult Announce(CallContext, BroadcastMessage, BroadcastTarget, Int32)
+  ApiResult AreaAnnounce(CallContext, String, Int32, Int32, Int32, Int32, BroadcastMessage)
+  ApiResult MapAnnounce(CallContext, String, BroadcastMessage)
+interface RoServer.GameApi.ICashShopApi
+  ApiResult`1 AddPoints(CallContext, Int32, Int32)
+  ApiResult`1 Buy(CallContext, IReadOnlyList`1, Int32)
+  ApiResult`1 GetPoints(CallContext)
+interface RoServer.GameApi.ICastleApi
+  ApiResult FlagEmblem(CallContext, Int32, Int32)
+  ApiResult RespawnGuild(CallContext, String, Int32, Int32)
+  ApiResult SetData(CallContext, String, Int32, Int32)
+  ApiResult`1 AgitActive(CallContext, Int32)
+  ApiResult`1 AgitEnd(CallContext, Int32)
+  ApiResult`1 AgitStart(CallContext, Int32)
+  ApiResult`1 Get(CallContext, String)
+  ApiResult`1 GetData(CallContext, String, Int32)
+  ApiResult`1 GuardianInfo(CallContext, String, Int32, Int32)
+  ApiResult`1 Name(CallContext, String)
+  ApiResult`1 SpawnGuardian(CallContext, String, Int32, Int32, String, Int32, String, Nullable`1)
+interface RoServer.GameApi.IClanApi
+  ApiResult Join(CallContext, Int32)
+  ApiResult Leave(CallContext)
+  ApiResult`1 Get(CallContext, Int32)
+  ApiResult`1 Of(CallContext)
+interface RoServer.GameApi.IContentModule
+  Void Register(IContentRegistry)
+interface RoServer.GameApi.IContentRegistry
+  IGameApi Api
+  Void Every(TimeSpan, Func`1)
+  Void Log(String)
+  Void Npc(ContentNpcSpec, Func`2)
+  Void On(Action`1)
+interface RoServer.GameApi.IDialogApi
+  ApiResult Cutin(CallContext, TextBytes, Int32)
+  ApiResult End(CallContext)
+  ApiResult Release(CallContext)
+  ApiResult Say(CallContext, TextBytes)
+  ApiResult`1 Open(CallContext, Int32)
+  ValueTask`1 Choose(CallContext, TextBytes)
+  ValueTask`1 Close(CallContext)
+  ValueTask`1 CloseButton(CallContext)
+  ValueTask`1 InputNumber(CallContext)
+  ValueTask`1 InputText(CallContext)
+  ValueTask`1 Next(CallContext)
+interface RoServer.GameApi.IDuelApi
+  ApiResult`1 Command(CallContext, DuelCommand, String, String)
+  ApiResult`1 DuelOf(CallContext, Int32)
+interface RoServer.GameApi.IEconomyApi
+interface RoServer.GameApi.IEnchantApi
+  ApiResult CloseEnchant(CallContext)
+  ApiResult CloseEnchantGrade(CallContext)
+  ApiResult OpenEnchant(CallContext, Int64)
+  ApiResult OpenEnchantGrade(CallContext)
+  ApiResult`1 Enchant(CallContext, Int64, Int32)
+  ApiResult`1 GradeEnchant(CallContext, Int32, Int32, Int32)
+  ApiResult`1 OpenEnchantGroup(CallContext)
+  ApiResult`1 PerfectEnchant(CallContext, Int64, Int32, Int32)
+  ApiResult`1 ResetEnchant(CallContext, Int64, Int32)
+  ApiResult`1 UpgradeEnchant(CallContext, Int64, Int32, Int32)
+interface RoServer.GameApi.IFamilyApi
+  ApiResult Marry(CallContext, String)
+  ApiResult WeddingEffect(CallContext, Int32)
+  ApiResult`1 Adopt(CallContext, Int32, Int32)
+  ApiResult`1 Get(CallContext)
+  ValueTask`1 Divorce(CallContext)
+interface RoServer.GameApi.IFriendApi
+  ApiResult`1 List(CallContext, Int32)
+interface RoServer.GameApi.IGameApi
+  IAchievementApi Achievement
+  IAdminApi Admin
+  IBankApi Bank
+  IBattlegroundApi Battleground
+  IBroadcastApi Broadcast
+  ICashShopApi CashShop
+  ICastleApi Castle
+  IClanApi Clan
+  IDialogApi Dialog
+  IDuelApi Duel
+  IEconomyApi Economy
+  IFamilyApi Family
+  IFriendApi Friend
+  IGameEvents Events
+  IGuildApi Guild
+  IHomunculusApi Homunculus
+  IInstanceApi Instance
+  IInventoryApi Inventory
+  IItemUiApi ItemUi
+  IMarketApi Market
+  IMercenaryApi Mercenary
+  IMonsterApi Monster
+  IMovementApi Movement
+  INpcApi Npc
+  IPartyApi Party
+  IPetApi Pet
+  IPlayerApi Player
+  IQuestApi Quest
+  ISkillApi Skill
+  ISocialApi Social
+  IStatusApi Status
+  IStorageApi Storage
+  IUnitApi Unit
+  IVariablesApi Variables
+  IWaitingRoomApi WaitingRoom
+  IWorldApi World
+interface RoServer.GameApi.IGameEvents
+  IDisposable Subscribe(Action`1)
+interface RoServer.GameApi.IGuildApi
+  ApiResult Break(CallContext, String)
+  ApiResult Create(CallContext, String, Boolean)
+  ApiResult RequestInfo(CallContext, Int32, String)
+  ApiResult`1 Alliance(CallContext, Int32, Int32)
+  ApiResult`1 ChangeGm(CallContext, String)
+  ApiResult`1 ChangeLevel(CallContext, Int32, String)
+  ApiResult`1 Find(CallContext, String)
+  ApiResult`1 Get(CallContext, Int32)
+  ApiResult`1 HasPermission(CallContext, Int32)
+  ApiResult`1 IdOf(CallContext, Int32)
+  ApiResult`1 Members(CallContext, Int32)
+  ApiResult`1 OpenStorage(CallContext, Boolean)
+  ApiResult`1 SkillLevel(CallContext, Int32, Int32)
+  ApiResult`1 SkillUp(CallContext, Int32, Int32)
+  ApiResult`1 StorageItems(CallContext, Int32)
+  ApiResult`1 StorageLog(CallContext)
+interface RoServer.GameApi.IHomunculusApi
+  ApiResult Evolve(CallContext, Boolean)
+  ApiResult GainExp(CallContext, Int64)
+  ApiResult Resurrect(CallContext, Int32)
+  ApiResult SetHunger(CallContext, Int32)
+  ApiResult SetIntimacy(CallContext, Int32)
+  ApiResult Vaporize(CallContext)
+  ApiResult`1 Call(CallContext)
+  ApiResult`1 Create(CallContext, Int32)
+  ApiResult`1 Get(CallContext, Int32)
+  ApiResult`1 LevelUp(CallContext, Int32)
+interface RoServer.GameApi.IInstanceApi
+  ApiResult Destroy(CallContext, Int32)
+  ApiResult`1 CheckClan(CallContext, Int32, Int32, Int32, Int32)
+  ApiResult`1 CheckGuild(CallContext, Int32, Int32, Int32, Int32)
+  ApiResult`1 CheckParty(CallContext, Int32, Int32, Int32, Int32)
+  ApiResult`1 Create(CallContext, String, InstanceMode, Int32)
+  ApiResult`1 Enter(CallContext, String, Int32, Int32, Int32)
+  ApiResult`1 Info(CallContext, String)
+  ApiResult`1 List(CallContext, String, Nullable`1)
+  ApiResult`1 LiveInfo(CallContext, Int32)
+  ApiResult`1 MapName(CallContext, String, Int32)
+  ApiResult`1 NpcName(CallContext, String, Int32)
+  ApiResult`1 OfNpc(CallContext, Int32)
+  ApiResult`1 OfSubject(CallContext, InstanceMode)
+  ApiResult`1 WarpAll(CallContext, String, Int32, Int32, Int32, Boolean)
+interface RoServer.GameApi.IInventoryApi
+  ApiResult Give(CallContext, ItemAmount)
+  ApiResult Take(CallContext, ItemAmount)
+  ApiResult`1 CheckWeight(CallContext, IReadOnlyList`1)
+  ApiResult`1 Count(CallContext, Int32)
+  ApiResult`1 FindItem(CallContext, String)
+  ApiResult`1 ItemInfo(CallContext, Int32)
+  ApiResult`1 ItemLink(CallContext, Int32)
+interface RoServer.GameApi.IItemReformApi
+  ApiResult CloseReform(CallContext)
+  ApiResult OpenReform(CallContext, Int32)
+  ApiResult Reform(CallContext, Int32, Int32)
+interface RoServer.GameApi.IItemUiApi
+interface RoServer.GameApi.ILaphineApi
+  ApiResult CloseLaphineSynthesis(CallContext)
+  ApiResult CloseLaphineUpgrade(CallContext)
+  ApiResult LaphineSynthesize(CallContext, Int32, IReadOnlyList`1)
+  ApiResult LaphineUpgrade(CallContext, Int32, Int32)
+  ApiResult OpenLaphineSynthesis(CallContext, Int32)
+  ApiResult OpenLaphineUpgrade(CallContext)
+interface RoServer.GameApi.IMarketApi
+  ApiResult CloseBuyingStore(CallContext)
+  ApiResult CloseVending(CallContext)
+  ApiResult OpenRefineUi(CallContext)
+  ApiResult OpenSearchStore(CallContext, Int32, Int32, String)
+  ApiResult PutInCart(CallContext, Int32, Int32)
+  ApiResult RefineFail(CallContext, Int32)
+  ApiResult SetCart(CallContext, Int32, Boolean)
+  ApiResult TakeFromCart(CallContext, Int32, Int32)
+  ApiResult`1 Autotrade(CallContext, Int32)
+  ApiResult`1 GetBuyingStore(CallContext, Int32)
+  ApiResult`1 GetCart(CallContext)
+  ApiResult`1 GetEquip(CallContext, Int32)
+  ApiResult`1 GetVending(CallContext, Int32)
+  ApiResult`1 Inbox(CallContext)
+  ApiResult`1 OpenBuyingStore(CallContext, String, Int32, IReadOnlyList`1)
+  ApiResult`1 OpenVending(CallContext, String, IReadOnlyList`1)
+  ApiResult`1 RefineChance(CallContext, Int32, Boolean)
+  ApiResult`1 RefineDowngrade(CallContext, Int32, Int32)
+  ApiResult`1 RefineSuccess(CallContext, Int32, Int32)
+  ApiResult`1 SetupBuyingStore(CallContext, Int32)
+interface RoServer.GameApi.IMercenaryApi
+  ApiResult Dismiss(CallContext, Int32)
+  ApiResult`1 Create(CallContext, Int32, Int32)
+  ApiResult`1 Get(CallContext, Int32)
+interface RoServer.GameApi.IMonsterApi
+  ApiResult`1 Clone(CallContext, MonsterClone)
+  ApiResult`1 CountByEvent(CallContext, String, String)
+  ApiResult`1 CountSlaves(CallContext, Int32)
+  ApiResult`1 Find(CallContext, String)
+  ApiResult`1 KillAll(CallContext, String, Boolean)
+  ApiResult`1 KillEverything(CallContext, String, Boolean)
+  ApiResult`1 KillScripted(CallContext, String, String, Boolean)
+  ApiResult`1 List(CallContext, String)
+  ApiResult`1 SearchName(CallContext, String)
+  ApiResult`1 ShowOnMinimap(CallContext, Int32)
+  ApiResult`1 Spawn(CallContext, MonsterSpawn)
+  ApiResult`1 Template(CallContext, Int32, String)
+  ValueTask`1 CountByEventAsync(CallContext, String, String)
+interface RoServer.GameApi.IMovementApi
+  ApiResult SetSavePoint(CallContext, MapPosition)
+  ApiResult`1 MapWarp(CallContext, String, String, Int32, Int32, Int32, Int32)
+  ValueTask`1 Warp(CallContext, MapPosition)
+  ValueTask`1 WarpPlayer(CallContext, Int32, MapPosition, Int32)
+interface RoServer.GameApi.INpcApi
+  ApiResult ClassChange(CallContext, Int32, Int32, Boolean)
+  ApiResult Effect(CallContext, Int32, Int32, NpcTalkTarget)
+  ApiResult Emotion(CallContext, Int32, Int32)
+  ApiResult SetView(CallContext, Int32, NpcView, Int32)
+  ApiResult Talk(CallContext, Int32, TextBytes, NpcTalkTarget, Int32)
+  ApiResult`1 Find(CallContext, String)
+  ApiResult`1 Get(CallContext, Int32)
+  ValueTask`1 GetAsync(CallContext, Int32)
+interface RoServer.GameApi.IPartyApi
+  ApiResult ChangeLeader(CallContext, Int32)
+  ApiResult Leave(CallContext)
+  ApiResult SetOptions(CallContext, Boolean, Boolean, Boolean)
+  ApiResult`1 AddMember(CallContext, Int32, Int32)
+  ApiResult`1 ChangeOption(CallContext, Int32, Int32, Int32)
+  ApiResult`1 Destroy(CallContext, Int32)
+  ApiResult`1 Find(CallContext, String)
+  ApiResult`1 Get(CallContext, Int32)
+  ApiResult`1 IsLeader(CallContext, Int32)
+  ApiResult`1 Of(CallContext, Int32)
+  ApiResult`1 RemoveMember(CallContext, Int32, Int32)
+  ApiResult`1 SetLeader(CallContext, Int32, Int32)
+  Task`1 Create(CallContext, String, Boolean, Boolean)
+interface RoServer.GameApi.IPetApi
+  ApiResult Command(CallContext, PetCommand)
+  ApiResult CreateEgg(CallContext, Int32)
+  ApiResult Make(CallContext, Int32)
+  ApiResult OpenEggList(CallContext)
+  ApiResult SetHunger(CallContext, Int32)
+  ApiResult SetIntimacy(CallContext, Int32)
+  ApiResult StartCapture(CallContext, Int32, PetCatchMode)
+  ApiResult`1 GetInfo(CallContext, Int32)
+interface RoServer.GameApi.IPlayerApi
+  ApiResult AddFame(CallContext, Int32)
+  ApiResult Kill(CallContext)
+  ApiResult ResetFeelHate(CallContext, Boolean)
+  ApiResult Revive(CallContext, Int32, Int32)
+  ApiResult SetPermission(CallContext, Int32, Int32, Boolean)
+  ApiResult`1 AddZeny(CallContext, Int32)
+  ApiResult`1 AdjustAllStats(CallContext, Int32)
+  ApiResult`1 AdjustAllTraits(CallContext, Int32)
+  ApiResult`1 AdjustStat(CallContext, Int32, Int32)
+  ApiResult`1 CharOfAccount(CallContext, Int32)
+  ApiResult`1 CloneStats(CallContext, Int32)
+  ApiResult`1 FameRank(CallContext)
+  ApiResult`1 Get(CallContext, Int32)
+  ApiResult`1 GetByName(CallContext, String)
+  ApiResult`1 GetDetail(CallContext, Int32)
+  ApiResult`1 HasPermission(CallContext, Int32, Int32)
+  ApiResult`1 Heal(CallContext, Int32, Int32)
+  ApiResult`1 HealAp(CallContext, Int32)
+  ApiResult`1 HealAsCommand(CallContext, Int32, Int32)
+  ApiResult`1 IdleSeconds(CallContext, Int32)
+  ApiResult`1 IdleSeconds(CallContext, Int32, IdleClock)
+  ApiResult`1 Online(CallContext)
+  ApiResult`1 ReadParam(CallContext, Int32, Int32)
+  ApiResult`1 ResetItems(CallContext)
+  ApiResult`1 SetBaseLevel(CallContext, Int32, String)
+  ApiResult`1 SetJobLevel(CallContext, Int32, String)
+  ApiResult`1 ToggleKillable(CallContext)
+  ApiResult`1 ToggleNoAsk(CallContext)
+interface RoServer.GameApi.IPluginContext
+  IPluginStore Store
+  IReadOnlyDictionary`2 Config
+  String PluginId
+  Void Background(Func`2)
+  Void Command(CommandSpec, Func`2)
+  Void HookItemUse(Int32, Func`2)
+  Void HookSkill(Int32, SkillHook)
+  Void OnMapUnit(Action`1, Action`1)
+interface RoServer.GameApi.IPluginStore
+  Task SetAsync(PluginStoreScope, Int32, String, String)
+  Task`1 DeleteAsync(PluginStoreScope, Int32, String)
+  Task`1 GetAsync(PluginStoreScope, Int32, String)
+  Task`1 ListAsync(PluginStoreScope, Int32)
+interface RoServer.GameApi.IQuestApi
+  ApiResult Change(CallContext, Int32, Int32)
+  ApiResult Complete(CallContext, Int32)
+  ApiResult Erase(CallContext, Int32)
+  ApiResult Info(CallContext, Int32, Int32, String)
+  ApiResult Refresh(CallContext)
+  ApiResult Set(CallContext, Int32)
+  ApiResult SetProgress(CallContext, Int32, QuestStateValue, Boolean, Boolean)
+  ApiResult ShowEvent(CallContext, Int32, Int32)
+  ApiResult`1 Exists(CallContext, Int32)
+  ApiResult`1 Get(CallContext, Int32)
+  ApiResult`1 State(CallContext, Int32, QuestCheckType)
+interface RoServer.GameApi.IRandomOptionApi
+  ApiResult SetEquipOption(CallContext, Int32, Int32, RandomOptionValue)
+  ApiResult`1 ApplyGroup(CallContext, Int32, Int32)
+  ApiResult`1 GetEquipOptions(CallContext, Int32)
+  ApiResult`1 RollGroup(CallContext, Int32)
+interface RoServer.GameApi.IRoPlugin
+  PluginMetadata Meta
+  Void Load(IPluginContext)
+  Void Unload()
+interface RoServer.GameApi.IRouletteApi
+  ApiResult OpenRoulette(CallContext)
+  ApiResult`1 AddRoulettePoints(CallContext, Int32, Int32, Int32)
+  ApiResult`1 ClaimRoulette(CallContext)
+  ApiResult`1 GetRoulettePoints(CallContext)
+  ApiResult`1 SpinRoulette(CallContext)
+interface RoServer.GameApi.ISkillApi
+  ApiResult AddTemporarySkill(CallContext, Int32, Int32, Boolean)
+  ApiResult AllSkills(CallContext)
+  ApiResult ItemSkill(CallContext, String, Int32, Boolean)
+  ApiResult JobChange(CallContext, Int32, Int32)
+  ApiResult LearnQuestSkill(CallContext, Int32)
+  ApiResult SetOptionBits(CallContext, Int32, Int32, Int32)
+  ApiResult SetSkill(CallContext, Int32, Int32)
+  ApiResult SetSoulBalls(CallContext, Int32)
+  ApiResult SetSpiritBalls(CallContext, Int32)
+  ApiResult`1 AddSkillPoints(CallContext, Int32)
+  ApiResult`1 EndStatus(CallContext, Int32)
+  ApiResult`1 GetSkills(CallContext)
+  ApiResult`1 GetStatuses(CallContext)
+  ApiResult`1 HealAp(CallContext, Int32)
+  ApiResult`1 IsGroundSkill(CallContext, Int32)
+  ApiResult`1 ResetCooldowns(CallContext)
+  ApiResult`1 ResetSkills(CallContext)
+  ApiResult`1 StartStatus(CallContext, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)
+  ApiResult`1 ToggleCashMount(CallContext, Func`2)
+  ApiResult`1 ToggleClassMount(CallContext, Int32, Func`2)
+interface RoServer.GameApi.ISocialApi
+interface RoServer.GameApi.IStatusApi
+  ApiResult AddAutoBonus(CallContext, Int32, String, Int32, Int64, Int32, String)
+  ApiResult AddModifier(CallContext, StatusModifier)
+  ApiResult AddPetAutoBonus(CallContext, Int32, String, Int32, Int64, Int32, String)
+  ApiResult AreaPercentHeal(CallContext, String, Int32, Int32, Int32, Int32, Int32, Int32)
+  ApiResult`1 ItemHeal(CallContext, Int32, Int32, Int32)
+  ApiResult`1 PercentHeal(CallContext, Int32, Int32)
+interface RoServer.GameApi.IStorageApi
+  ApiResult Open(CallContext, Boolean)
+  ApiResult`1 Items(CallContext, Int32)
+interface RoServer.GameApi.IUnitApi
+  ApiResult AddMercenaryFaith(CallContext, Int32, Int32)
+  ApiResult AreaWarp(CallContext, String, Int32, Int32, Int32, Int32, String, Int32, Int32, Int32, Int32)
+  ApiResult ChangeBase(CallContext, Int32)
+  ApiResult ChangeExp(CallContext, Int64, Int64)
+  ApiResult ConsumeItem(CallContext, Int32)
+  ApiResult DeleteItemExact(CallContext, Int32, Int32, ItemDetails)
+  ApiResult DisplayMessage(CallContext, String, String)
+  ApiResult EndClassStatuses(CallContext, Int32)
+  ApiResult EndStatus(CallContext, Int32, Int32)
+  ApiResult GainExp(CallContext, Int64, Int64)
+  ApiResult GiveItem(CallContext, ItemGrant)
+  ApiResult GiveItemGroup(CallContext, Int32, Boolean)
+  ApiResult HatEffect(CallContext, Int32, Int32, Boolean)
+  ApiResult Kill(CallContext, Int32)
+  ApiResult LogNpc(CallContext, TextBytes)
+  ApiResult MakeItem(CallContext, FloorItemSpec)
+  ApiResult MoveNpc(CallContext, String, Int32, Int32, Int32)
+  ApiResult NavigateTo(CallContext, String, Int32, Int32, Int32, Boolean, Int32)
+  ApiResult NpcDisplay(CallContext, Int32, String, Int32, Int32)
+  ApiResult NpcProgressBar(CallContext, Int32, Int32, Int32)
+  ApiResult NpcProgressBarEnd(CallContext, Int32)
+  ApiResult NpcSkill(CallContext, String, Int32, Int32, Int32)
+  ApiResult NpcSpeed(CallContext, Int32, Int32)
+  ApiResult NpcStop(CallContext, Int32, Int32)
+  ApiResult NpcWalkTo(CallContext, Int32, Int32, Int32)
+  ApiResult Nude(CallContext)
+  ApiResult OpenAuction(CallContext)
+  ApiResult OpenBank(CallContext)
+  ApiResult OpenProduceList(CallContext, Int32)
+  ApiResult OpenRuneList(CallContext, Int32)
+  ApiResult OpenStylist(CallContext)
+  ApiResult PlayBgm(CallContext, String)
+  ApiResult PlayBgmAll(CallContext, String, String, Int32, Int32, Int32, Int32)
+  ApiResult Push(CallContext, Int32, Int32)
+  ApiResult ReadBook(CallContext, Int32, Int32)
+  ApiResult RemoveEffect(CallContext, Int32, Int32, NpcTalkTarget)
+  ApiResult RemoveWall(CallContext, String)
+  ApiResult Repair(CallContext, Int32)
+  ApiResult ResetAutoloot(CallContext, Boolean)
+  ApiResult ResetLevel(CallContext, Int32)
+  ApiResult ResetStats(CallContext)
+  ApiResult RunAtCommand(CallContext, String)
+  ApiResult SavePoint(CallContext, String, Int32, Int32, Int32, Int32)
+  ApiResult SetAutolootRate(CallContext, Int32)
+  ApiResult SetBattleFlag(CallContext, String, String, Boolean)
+  ApiResult SetCell(CallContext, String, Int32, Int32, Int32, Int32, Int32, Boolean)
+  ApiResult SetData(CallContext, Int32, Int32, Int32, String)
+  ApiResult SetItemUse(CallContext, Boolean)
+  ApiResult SetLook(CallContext, Int32, Int32)
+  ApiResult SetOption(CallContext, Int32, Nullable`1)
+  ApiResult SetPcBlock(CallContext, Int32, Boolean)
+  ApiResult SetTitle(CallContext, Int32, String)
+  ApiResult SetWall(CallContext, String, Int32, Int32, Int32, Int32, Boolean, String)
+  ApiResult ShopDelete(CallContext, String, IReadOnlyList`1)
+  ApiResult ShopUpdate(CallContext, String, Int32, Int32, Int32)
+  ApiResult ShowDigit(CallContext, Int32, Int32)
+  ApiResult ShowMessage(CallContext, TextBytes, Boolean, Int32)
+  ApiResult ShowScript(CallContext, Int32, TextBytes, Int32)
+  ApiResult SkillEffect(CallContext, Int32, String, Int32)
+  ApiResult SkillUseId(CallContext, Int32, String, Int32, Int32, Int32, Int32)
+  ApiResult SkillUsePos(CallContext, Int32, String, Int32, Int32, Int32, Int32, Int32)
+  ApiResult Sound(CallContext, String, Int32)
+  ApiResult SoundAll(CallContext, String, Int32, String, Int32, Int32, Int32, Int32)
+  ApiResult SpecialPopup(CallContext, Int32)
+  ApiResult Talk(CallContext, Int32, TextBytes, Boolean)
+  ApiResult Transform(CallContext, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Boolean)
+  ApiResult ViewPoint(CallContext, String, Int32, Int32, Int32, Int32, Int32)
+  ApiResult WarpGuild(CallContext, Int32, String, Int32, Int32)
+  ApiResult WarpParty(CallContext, Int32, String, Int32, Int32, String, Int32, Int32)
+  ApiResult`1 AddBonusScript(CallContext, String, Int64, Int32, Int32, Int32)
+  ApiResult`1 AddReputationPoints(CallContext, Int64, Int64)
+  ApiResult`1 AreaMobUseSkill(CallContext, String, Int32, Int32, Int32, String, String, Int32, Int32, Boolean, Int32, Int32)
+  ApiResult`1 BaseExpRatio(CallContext, Int32, Int32)
+  ApiResult`1 BrokenItem(CallContext, Int32)
+  ApiResult`1 CallShop(CallContext, String, Int32)
+  ApiResult`1 ChangeAutolootItem(CallContext, Int32, Boolean)
+  ApiResult`1 ChangeAutolootType(CallContext, Int32, Boolean)
+  ApiResult`1 CheckSkill(CallContext, String)
+  ApiResult`1 ClearBonusScripts(CallContext, Boolean)
+  ApiResult`1 CountItemExact(CallContext, Int32, ItemDetails)
+  ApiResult`1 CountRental(CallContext, Int32)
+  ApiResult`1 DeleteEquip(CallContext, Int32)
+  ApiResult`1 Disguise(CallContext, Int32)
+  ApiResult`1 DuplicateNpc(CallContext, NpcDuplicateSpec)
+  ApiResult`1 DuplicateNpcForPlayer(CallContext, String)
+  ApiResult`1 EquipCard(CallContext, Int32, Int32)
+  ApiResult`1 EquipRefineCost(CallContext, Int32, Int32, Int32)
+  ApiResult`1 EquippedCount(CallContext, IReadOnlyList`1)
+  ApiResult`1 FindDisguise(CallContext, String)
+  ApiResult`1 FreeCell(CallContext, String, Int32, Int32, Int32, Int32, Int32)
+  ApiResult`1 GetAutoloot(CallContext)
+  ApiResult`1 GetCell(CallContext, String, Int32, Int32, Int32)
+  ApiResult`1 GetData(CallContext, Int32)
+  ApiResult`1 GetLook(CallContext, Int32)
+  ApiResult`1 GetPcBlock(CallContext)
+  ApiResult`1 GroupLevel(CallContext)
+  ApiResult`1 HasHatEffect(CallContext, Int32, Int32)
+  ApiResult`1 Identify(CallContext, Int32)
+  ApiResult`1 InventoryList(CallContext)
+  ApiResult`1 IsEquipped(CallContext, IReadOnlyList`1)
+  ApiResult`1 IsNpcCloaked(CallContext, Int32)
+  ApiResult`1 ItemDetail(CallContext, Int32)
+  ApiResult`1 JobName(CallContext, Int32)
+  ApiResult`1 JobOfMapId(CallContext, Int64, Int32)
+  ApiResult`1 MercenaryFaith(CallContext, Int32)
+  ApiResult`1 MorphEmbryo(CallContext)
+  ApiResult`1 MutateHomunculus(CallContext, Int32)
+  ApiResult`1 NeededStatusPoints(CallContext, Int32, Int32)
+  ApiResult`1 OpenMergeItem(CallContext)
+  ApiResult`1 OpenQuestUi(CallContext, Int32)
+  ApiResult`1 OpenRefineUiCommand(CallContext)
+  ApiResult`1 OpenStylistCommand(CallContext)
+  ApiResult`1 Options(CallContext)
+  ApiResult`1 RepairAll(CallContext)
+  ApiResult`1 ReputationPoints(CallContext, Int64)
+  ApiResult`1 SetDisguise(CallContext, Int32, Boolean)
+  ApiResult`1 SetMount(CallContext, Mount, Boolean, Int32)
+  ApiResult`1 SkillId(CallContext, String)
+  ApiResult`1 StartStatus(CallContext, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)
+  ApiResult`1 StatusUp(CallContext, Int32, Int32, Boolean)
+  ApiResult`1 StopWalk(CallContext, Int32, Int32)
+  ApiResult`1 Undisguise(CallContext)
+  ApiResult`1 UnloadNpc(CallContext, String)
+  ApiResult`1 Walk(CallContext, Int32, Int32, Int32, Int32, String)
+  ApiResult`1 WallExists(CallContext, String)
+  ApiResult`1 Warp(CallContext, Int32, String, Int32, Int32)
+  ValueTask`1 GetDataAsync(CallContext, Int32)
+  ValueTask`1 ProgressBar(CallContext, Int32, Int32)
+interface RoServer.GameApi.IVariablesApi
+  ApiResult Set(CallContext, String, Int64, Int32)
+  ApiResult SetArray(CallContext, String, Int32, IReadOnlyList`1)
+  ApiResult SetText(CallContext, String, TextBytes, Int32)
+  ApiResult`1 Get(CallContext, String, Int32)
+  ApiResult`1 GetArray(CallContext, String)
+  ApiResult`1 GetText(CallContext, String, Int32)
+interface RoServer.GameApi.IWaitingRoomApi
+  ApiResult Create(CallContext, Int32, Byte[], Int32, String, Int32, Int32, Int32, Int32)
+  ApiResult Delete(CallContext, Int32)
+  ApiResult Kick(CallContext, Int32, Byte[])
+  ApiResult KickAll(CallContext, Int32)
+  ApiResult SetEvent(CallContext, Int32, Boolean)
+  ApiResult`1 State(CallContext, Int32)
+  ApiResult`1 Users(CallContext, Int32)
+  ApiResult`1 WarpUsers(CallContext, Int32, String, Int32, Int32, Nullable`1)
+interface RoServer.GameApi.IWorldApi
+  ApiResult SetMapFlag(CallContext, String, Int32, Int32)
+  ApiResult`1 BattleFlag(CallContext, String)
+  ApiResult`1 GetMap(CallContext, String)
+  ApiResult`1 GetMapFlag(CallContext, String, Int32)
+  ApiResult`1 GetSkillDamageMapFlag(CallContext, String, Int32)
+  ApiResult`1 Info(CallContext)
+  ApiResult`1 JobCanEnterMap(CallContext, String, Int32, Int32)
+  ApiResult`1 JobMapId(CallContext, Int32)
+  ApiResult`1 UsersInArea(CallContext, String, Int32, Int32, Int32, Int32)
+  Task`1 ReloadBarterDbAsync(CallContext)
+  ValueTask`1 MapReportAsync(CallContext, String)
+  ValueTask`1 UsersInAreaAsync(CallContext, String, Int32, Int32, Int32, Int32)
+enum RoServer.GameApi.IdleClock
+  Player
+  Homunculus
+  Mercenary
+class RoServer.GameApi.InMemoryTransport
+  ValueTask`1 Call(TRequest, Func`2)
+  ctor()
+class RoServer.GameApi.InstanceDbInfo
+  Boolean Destroyable
+  Boolean Equals(InstanceDbInfo)
+  Boolean Equals(Object)
+  IReadOnlyList`1 AdditionalMaps
+  Int32 EnterX
+  Int32 EnterY
+  Int32 GetHashCode()
+  Int32 Id
+  Int64 IdleTimeout
+  Int64 TimeLimit
+  String EnterMap
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int64&, Int64&, Boolean&, String&, Int32&, Int32&, IReadOnlyList`1&)
+  ctor(Int32, String, Int64, Int64, Boolean, String, Int32, Int32, IReadOnlyList`1)
+enum RoServer.GameApi.InstanceEnterResult
+  Ok
+  NoMember
+  NoInstance
+  Other
+class RoServer.GameApi.InstanceLiveInfo
+  Boolean Busy
+  Boolean Equals(InstanceLiveInfo)
+  Boolean Equals(Object)
+  IReadOnlyList`1 Maps
+  InstanceMode Mode
+  Int32 DbId
+  Int32 GetHashCode()
+  Int32 InstanceId
+  Int32 OwnerId
+  Int32 Players
+  Int64 IdleLimit
+  Int64 KeepLimit
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&, InstanceMode&, Int32&, Boolean&, Int64&, Int64&, IReadOnlyList`1&, Int32&)
+  ctor(Int32, String, Int32, InstanceMode, Int32, Boolean, Int64, Int64, IReadOnlyList`1, Int32)
+class RoServer.GameApi.InstanceMapName
+  Boolean Equals(InstanceMapName)
+  Boolean Equals(Object)
+  Int32 GetHashCode()
+  String Map
+  String SourceMap
+  String ToString()
+  Void Deconstruct(String&, String&)
+  ctor(String, String)
+enum RoServer.GameApi.InstanceMode
+  None
+  Char
+  Party
+  Guild
+  Clan
+class RoServer.GameApi.InventoryEntry
+  Boolean Equals(InventoryEntry)
+  Boolean Equals(Object)
+  Int32 Amount
+  Int32 Equip
+  Int32 GetHashCode()
+  Int32 Index
+  Int32 ItemId
+  Int32 Refine
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Int32&, Int32&)
+  ctor(Int32, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.InventoryRow
+  Boolean Equals(InventoryRow)
+  Boolean Equals(Object)
+  Boolean Favorite
+  Boolean Identify
+  Boolean Tradable
+  IReadOnlyList`1 Cards
+  IReadOnlyList`1 Options
+  Int32 Amount
+  Int32 Attribute
+  Int32 Bound
+  Int32 EnchantGrade
+  Int32 Equip
+  Int32 GetHashCode()
+  Int32 Index
+  Int32 ItemId
+  Int32 Refine
+  Int64 Expire
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Int32&, Int32&, Boolean&, Int32&, IReadOnlyList`1&, Int64&, Int32&, Int32&, IReadOnlyList`1&, Boolean&, Boolean&)
+  ctor(Int32, Int32, Int32, Int32, Int32, Boolean, Int32, IReadOnlyList`1, Int64, Int32, Int32, IReadOnlyList`1, Boolean, Boolean)
+class RoServer.GameApi.ItemAmount
+  Boolean Equals(ItemAmount)
+  Boolean Equals(Object)
+  Int32 Amount
+  Int32 GetHashCode()
+  Int32 ItemId
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.ItemDetail
+  Boolean Equals(ItemDetail)
+  Boolean Equals(Object)
+  Int32 ArmorLevel
+  Int32 Attack
+  Int32 Buy
+  Int32 Defense
+  Int32 EquipLevelMax
+  Int32 EquipLevelMin
+  Int32 Gender
+  Int32 GetHashCode()
+  Int32 Id
+  Int32 Locations
+  Int32 MagicAttack
+  Int32 MaxChance
+  Int32 Range
+  Int32 Sell
+  Int32 Slots
+  Int32 SubType
+  Int32 Type
+  Int32 View
+  Int32 ViewId
+  Int32 WeaponLevel
+  Int32 Weight
+  String AegisName
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, String&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&)
+  ctor(Int32, String, String, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.ItemDetails
+  Boolean Equals(ItemDetails)
+  Boolean Equals(Object)
+  Int32 Attribute
+  Int32 Card0
+  Int32 Card1
+  Int32 Card2
+  Int32 Card3
+  Int32 GetHashCode()
+  Int32 Identify
+  Int32 Refine
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&)
+  ctor(Int32, Int32, Int32, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.ItemGrant
+  Boolean Equals(ItemGrant)
+  Boolean Equals(Object)
+  Int32 Amount
+  Int32 Bound
+  Int32 GetHashCode()
+  Int32 ItemId
+  ItemDetails Details
+  Nullable`1 RentSeconds
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, ItemDetails&, Int32&, Nullable`1&)
+  ctor(Int32, Int32, ItemDetails, Int32, Nullable`1)
+class RoServer.GameApi.ItemInfo
+  Boolean Equals(ItemInfo)
+  Boolean Equals(Object)
+  Boolean Stackable
+  Int32 GetHashCode()
+  Int32 Id
+  Int32 Slots
+  Int32 Type
+  Int32 Weight
+  String AegisName
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, String&, Int32&, Boolean&, Int32&, Int32&)
+  ctor(Int32, String, String, Int32, Boolean, Int32, Int32)
+class RoServer.GameApi.ItemUseCall
+  Boolean Equals(ItemUseCall)
+  Boolean Equals(Object)
+  CallContext Context
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 ItemId
+  String Map
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, CallContext&)
+  ctor(Int32, Int32, String, CallContext)
+class RoServer.GameApi.JsonRoundTripTransport
+  JsonSerializerOptions Options
+  ValueTask`1 Call(TRequest, Func`2)
+  ctor()
+class RoServer.GameApi.LaphineMaterial
+  Boolean Equals(LaphineMaterial)
+  Boolean Equals(Object)
+  Int32 Count
+  Int32 GetHashCode()
+  Int32 Index
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.MacroCheckerResult
+  Boolean Equals(MacroCheckerResult)
+  Boolean Equals(Object)
+  Int32 Count
+  Int32 GetHashCode()
+  Int32 Result
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.MailSummary
+  Boolean Equals(MailSummary)
+  Boolean Equals(Object)
+  IReadOnlyList`1 Items
+  Int32 GetHashCode()
+  Int32 Status
+  Int32 Zeny
+  Int64 Id
+  String Sender
+  String Title
+  String ToString()
+  Void Deconstruct(Int64&, String&, String&, Int32&, Int32&, IReadOnlyList`1&)
+  ctor(Int64, String, String, Int32, Int32, IReadOnlyList`1)
+class RoServer.GameApi.MapFlagIds
+  field Int32 Max
+  field Int32 Min
+  field Int32 NoCommand
+  field Int32 SkillDamage
+  field Int32 SkillDamageTypeMax
+class RoServer.GameApi.MapInfo
+  Boolean Equals(MapInfo)
+  Boolean Equals(Object)
+  Boolean Loaded
+  Int32 GetHashCode()
+  Int32 Height
+  Int32 Monsters
+  Int32 Players
+  Int32 Width
+  String Name
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&, Boolean&, Int32&, Int32&)
+  ctor(String, Int32, Int32, Boolean, Int32, Int32)
+class RoServer.GameApi.MapPosition
+  Boolean Equals(MapPosition)
+  Boolean Equals(Object)
+  Int32 GetHashCode()
+  Int32 X
+  Int32 Y
+  String Map
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&)
+  ctor(String, Int32, Int32)
+class RoServer.GameApi.MapReport
+  Boolean Equals(MapReport)
+  Boolean Equals(Object)
+  IReadOnlyList`1 ChatRooms
+  IReadOnlyList`1 Npcs
+  IReadOnlyList`1 Players
+  IReadOnlyList`1 SkillDamage
+  Int32 Chats
+  Int32 GetHashCode()
+  Int32 NoSaveX
+  Int32 NoSaveY
+  Int32 NpcCount
+  Int32 Users
+  Int32 Vendings
+  String Name
+  String NoSaveMap
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&, Int32&, Int32&, IReadOnlyList`1&, String&, Int32&, Int32&, IReadOnlyList`1&, IReadOnlyList`1&, IReadOnlyList`1&)
+  ctor(String, Int32, Int32, Int32, Int32, IReadOnlyList`1, String, Int32, Int32, IReadOnlyList`1, IReadOnlyList`1, IReadOnlyList`1)
+class RoServer.GameApi.MapReportChat
+  Boolean Equals(MapReportChat)
+  Boolean Equals(Object)
+  Boolean Public
+  Int32 GetHashCode()
+  Int32 Limit
+  Int32 Users
+  Int32 X
+  Int32 Y
+  String Owner
+  String Password
+  String Title
+  String ToString()
+  Void Deconstruct(String&, String&, Int32&, Int32&, Int32&, Int32&, String&, Boolean&)
+  ctor(String, String, Int32, Int32, Int32, Int32, String, Boolean)
+class RoServer.GameApi.MapReportNpc
+  Boolean Equals(MapReportNpc)
+  Boolean Equals(Object)
+  Int32 Class
+  Int32 Dir
+  Int32 GetHashCode()
+  Int32 X
+  Int32 Y
+  String ExName
+  String Name
+  String ToString()
+  Void Deconstruct(String&, String&, Int32&, Int32&, Int32&, Int32&)
+  ctor(String, String, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.MapReportPlayer
+  Boolean Equals(MapReportPlayer)
+  Boolean Equals(Object)
+  Int32 GetHashCode()
+  Int32 Session
+  Int32 X
+  Int32 Y
+  String Name
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&, Int32&)
+  ctor(String, Int32, Int32, Int32)
+class RoServer.GameApi.MapReportSkillDamage
+  Boolean Equals(MapReportSkillDamage)
+  Boolean Equals(Object)
+  Int32 Boss
+  Int32 Caster
+  Int32 GetHashCode()
+  Int32 Mob
+  Int32 Other
+  Int32 Pc
+  String SkillName
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&, Int32&, Int32&, Int32&)
+  ctor(String, Int32, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.MapUnitEvent
+  Boolean Equals(MapUnitEvent)
+  Boolean Equals(Object)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 UnitId
+  MapUnitKind Kind
+  String Map
+  String ToString()
+  Void Deconstruct(String&, Int32&, MapUnitKind&, Int32&)
+  ctor(String, Int32, MapUnitKind, Int32)
+enum RoServer.GameApi.MapUnitKind
+  Player
+  Mob
+  Npc
+  Pet
+  Companion
+  Item
+  SkillUnit
+  Other
+enum RoServer.GameApi.McpLevel
+  Observe
+  Control
+  Admin
+class RoServer.GameApi.MercenaryInfo
+  Boolean Equals(MercenaryInfo)
+  Boolean Equals(Object)
+  Int32 Calls
+  Int32 Class
+  Int32 Faith
+  Int32 GetHashCode()
+  Int32 Hp
+  Int32 KillCount
+  Int32 Level
+  Int32 MaxHp
+  Int32 MaxSp
+  Int32 MercId
+  Int32 Sp
+  Int32 UnitId
+  Int64 LifetimeMs
+  MapPosition Position
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, String&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int64&, Int32&, Int32&, MapPosition&)
+  ctor(Int32, Int32, Int32, String, Int32, Int32, Int32, Int32, Int32, Int32, Int64, Int32, Int32, MapPosition)
+class RoServer.GameApi.MonsterClone
+  Boolean Equals(MonsterClone)
+  Boolean Equals(Object)
+  Int32 CharId
+  Int32 DurationMs
+  Int32 Flag
+  Int32 GetHashCode()
+  Int32 MasterCharId
+  Int32 Mode
+  Int32 X
+  Int32 Y
+  String Event
+  String Map
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&, Int32&, String&, Int32&, Int32&, Int32&, Int32&)
+  ctor(String, Int32, Int32, Int32, String, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.MonsterEventDied
+  Boolean Equals(GameEvent)
+  Boolean Equals(MonsterEventDied)
+  Boolean Equals(Object)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 KillerId
+  Int32 MobId
+  Int32 MonsterUnitId
+  String Event
+  String Map
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&, Int32&, Int32&, String&)
+  ctor(String, Int32, Int32, Int32, Int32, String)
+class RoServer.GameApi.MonsterInfo
+  Boolean Equals(MonsterInfo)
+  Boolean Equals(Object)
+  Boolean OneTime
+  Int32 GetHashCode()
+  Int32 Hp
+  Int32 Level
+  Int32 MaxHp
+  Int32 MobId
+  Int32 UnitId
+  Int32 X
+  Int32 Y
+  String Map
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, String&, Int32&, Int32&, Int32&, Int32&, Int32&, Boolean&)
+  ctor(Int32, Int32, String, String, Int32, Int32, Int32, Int32, Int32, Boolean)
+class RoServer.GameApi.MonsterSpawn
+  Boolean Equals(MonsterSpawn)
+  Boolean Equals(Object)
+  Int32 Ai
+  Int32 Amount
+  Int32 GetHashCode()
+  Int32 Range
+  Int32 Size
+  Int32 X
+  Int32 X1
+  Int32 Y
+  Int32 Y1
+  String Event
+  String Map
+  String Monster
+  String Name
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&, String&, Int32&, String&, Int32&, String&, Int32&, Int32&, Int32&, Int32&)
+  ctor(String, Int32, Int32, String, Int32, String, Int32, String, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.MonsterTemplate
+  Boolean Equals(MonsterTemplate)
+  Boolean Equals(Object)
+  Int32 Agi
+  Int32 AtkMax
+  Int32 AtkMin
+  Int32 AttackRange
+  Int32 ChaseRange
+  Int32 Def
+  Int32 Dex
+  Int32 Element
+  Int32 ElementLevel
+  Int32 GetHashCode()
+  Int32 Id
+  Int32 Int
+  Int32 Level
+  Int32 Luk
+  Int32 MaxHp
+  Int32 MaxSp
+  Int32 Mdef
+  Int32 Mode
+  Int32 Mres
+  Int32 Race
+  Int32 Res
+  Int32 Size
+  Int32 SkillRange
+  Int32 Speed
+  Int32 Str
+  Int32 Vit
+  Int64 BaseExp
+  Int64 JobExp
+  Int64 MvpExp
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&, Int32&, Int32&, Int64&, Int64&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int64&)
+  ctor(Int32, String, Int32, Int32, Int32, Int64, Int64, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int64)
+enum RoServer.GameApi.Mount
+  Falcon
+  Riding
+  Madogear
+  Dragon
+class RoServer.GameApi.NpcCopy
+  Boolean Equals(NpcCopy)
+  Boolean Equals(Object)
+  Int32 GetHashCode()
+  Int32 NpcId
+  Int32 SourceNpcId
+  String ExName
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&)
+  ctor(Int32, String, Int32)
+class RoServer.GameApi.NpcDuplicateSpec
+  Boolean Equals(NpcDuplicateSpec)
+  Boolean Equals(Object)
+  Int32 GetHashCode()
+  Int32 X
+  Int32 Y
+  Nullable`1 Class
+  Nullable`1 Dir
+  Nullable`1 Xs
+  Nullable`1 Ys
+  String Map
+  String Name
+  String Npc
+  String ToString()
+  Void Deconstruct(String&, String&, Int32&, Int32&, String&, Nullable`1&, Nullable`1&, Nullable`1&, Nullable`1&)
+  ctor(String, String, Int32, Int32, String, Nullable`1, Nullable`1, Nullable`1, Nullable`1)
+class RoServer.GameApi.NpcInfo
+  Boolean Cloaked
+  Boolean Enabled
+  Boolean Equals(NpcInfo)
+  Boolean Equals(Object)
+  Boolean Hidden
+  Int32 Class
+  Int32 Dir
+  Int32 GetHashCode()
+  Int32 Id
+  Int32 SpanX
+  Int32 SpanY
+  Int32 X
+  Int32 Y
+  String ExName
+  String Map
+  String ToString()
+  TextBytes Name
+  Void Deconstruct(Int32&, TextBytes&, String&, String&, Int32&, Int32&, Int32&, Int32&, Boolean&, Boolean&, Boolean&, Int32&, Int32&)
+  ctor(Int32, TextBytes, String, String, Int32, Int32, Int32, Int32, Boolean, Boolean, Boolean, Int32, Int32)
+enum RoServer.GameApi.NpcTalkTarget
+  Area
+  Map
+  All
+  Self
+enum RoServer.GameApi.NpcView
+  Disable
+  Enable
+  HideOff
+  HideOn
+  CloakOff
+  CloakOn
+class RoServer.GameApi.PartyInfo
+  Boolean Equals(Object)
+  Boolean Equals(PartyInfo)
+  IReadOnlyList`1 Members
+  Int32 ExpShare
+  Int32 GetHashCode()
+  Int32 ItemShare
+  Int32 PartyId
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&, Int32&, IReadOnlyList`1&)
+  ctor(Int32, String, Int32, Int32, IReadOnlyList`1)
+class RoServer.GameApi.PartyMemberInfo
+  Boolean Equals(Object)
+  Boolean Equals(PartyMemberInfo)
+  Boolean Leader
+  Boolean Online
+  Int32 AccountId
+  Int32 BaseLevel
+  Int32 CharId
+  Int32 Class
+  Int32 GetHashCode()
+  String Map
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, Int32&, Int32&, String&, Boolean&, Boolean&)
+  ctor(Int32, Int32, String, Int32, Int32, String, Boolean, Boolean)
+class RoServer.GameApi.PermissionIds
+  field Int32 Max
+class RoServer.GameApi.Permissions
+  Boolean Allowed(Caller, String)
+  Boolean Declares(IReadOnlyList`1, String)
+  IReadOnlyCollection`1 Operations
+  IReadOnlySet`1 Groups
+  String CheckGrant(String)
+enum RoServer.GameApi.PetCatchMode
+  Normal
+  UniversalNoBoss
+  UniversalAll
+enum RoServer.GameApi.PetCommand
+  Status
+  Feed
+  Performance
+  ReturnToEgg
+  Unequip
+class RoServer.GameApi.PetInfo
+  Boolean Autofeed
+  Boolean Equals(Object)
+  Boolean Equals(PetInfo)
+  Boolean Renamed
+  Int32 BlockId
+  Int32 Class
+  Int32 EggId
+  Int32 Equip
+  Int32 FoodId
+  Int32 GetHashCode()
+  Int32 Hunger
+  Int32 Intimacy
+  Int32 Level
+  Int32 PetId
+  MapPosition Position
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, Int32&, Int32&, Boolean&, Int32&, Int32&, Int32&, Int32&, Int32&, Boolean&, MapPosition&)
+  ctor(Int32, Int32, String, Int32, Int32, Boolean, Int32, Int32, Int32, Int32, Int32, Boolean, MapPosition)
+class RoServer.GameApi.PlayerBaseLevelUp
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerBaseLevelUp)
+  Int32 BaseLevel
+  Int32 CharId
+  Int32 GetHashCode()
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.PlayerDetail
+  Boolean Dead
+  Boolean Equals(Object)
+  Boolean Equals(PlayerDetail)
+  IReadOnlyList`1 Items
+  Int32 Agi
+  Int32 Dex
+  Int32 GetHashCode()
+  Int32 Int
+  Int32 Luk
+  Int32 MaxWeight
+  Int32 SkillPoint
+  Int32 StatusPoint
+  Int32 Str
+  Int32 TraitPoint
+  Int32 Vit
+  Int32 Weight
+  PlayerInfo Info
+  String ToString()
+  Void Deconstruct(PlayerInfo&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Boolean&, Int32&, Int32&, IReadOnlyList`1&)
+  ctor(PlayerInfo, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Boolean, Int32, Int32, IReadOnlyList`1)
+class RoServer.GameApi.PlayerDied
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerDied)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 KillerId
+  Int32 X
+  Int32 Y
+  String Map
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&, Int32&, Int32&)
+  ctor(Int32, String, Int32, Int32, Int32)
+class RoServer.GameApi.PlayerIdentifiedItem
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerIdentifiedItem)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 InventoryIndex
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.PlayerInfo
+  Boolean Equals(Object)
+  Boolean Equals(PlayerInfo)
+  Boolean Invisible
+  Int32 AccountId
+  Int32 BaseLevel
+  Int32 CharId
+  Int32 Class
+  Int32 GetHashCode()
+  Int32 GmLevel
+  Int32 GroupLevel
+  Int32 Hp
+  Int32 JobLevel
+  Int32 MaxHp
+  Int32 MaxSp
+  Int32 Sp
+  Int32 Zeny
+  Int64 BaseExp
+  Int64 JobExp
+  MapPosition Position
+  MapPosition SavePoint
+  String GroupName
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, Int32&, Int32&, Int32&, Int64&, Int64&, Int32&, Int32&, Int32&, Int32&, Int32&, MapPosition&, MapPosition&, Int32&, Int32&, String&, Boolean&)
+  ctor(Int32, Int32, String, Int32, Int32, Int32, Int64, Int64, Int32, Int32, Int32, Int32, Int32, MapPosition, MapPosition, Int32, Int32, String, Boolean)
+class RoServer.GameApi.PlayerJobLevelUp
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerJobLevelUp)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 JobLevel
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.PlayerKilledMonster
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerKilledMonster)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 MobId
+  Int32 MonsterUnitId
+  String Map
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, String&)
+  ctor(Int32, Int32, Int32, String)
+class RoServer.GameApi.PlayerKilledPlayer
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerKilledPlayer)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 VictimCharId
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.PlayerLogin
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerLogin)
+  Int32 AccountId
+  Int32 CharId
+  Int32 GetHashCode()
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&)
+  ctor(Int32, Int32, String)
+class RoServer.GameApi.PlayerLogout
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerLogout)
+  Int32 AccountId
+  Int32 CharId
+  Int32 GetHashCode()
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&)
+  ctor(Int32, Int32, String)
+class RoServer.GameApi.PlayerMapLoaded
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerMapLoaded)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 X
+  Int32 Y
+  String Map
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&, Int32&)
+  ctor(Int32, String, Int32, Int32)
+class RoServer.GameApi.PlayerNpcEvent
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(PlayerNpcEvent)
+  Int32 CharId
+  Int32 GetHashCode()
+  String Event
+  String ToString()
+  Void Deconstruct(String&, Int32&)
+  ctor(String, Int32)
+class RoServer.GameApi.PlayerOptions
+  Boolean Cart
+  Boolean Equals(Object)
+  Boolean Equals(PlayerOptions)
+  Boolean Mounting
+  Int32 GetHashCode()
+  Int32 Option
+  String ToString()
+  Void Deconstruct(Int32&, Boolean&, Boolean&)
+  ctor(Int32, Boolean, Boolean)
+class RoServer.GameApi.PluginCommand
+  Boolean Equals(Object)
+  Boolean Equals(PluginCommand)
+  CallContext Context
+  IReadOnlyList`1 Args
+  Int32 CharId
+  Int32 GetHashCode()
+  String Name
+  String TargetName
+  String Text
+  String ToString()
+  Void Deconstruct(String&, Int32&, String&, IReadOnlyList`1&, String&, CallContext&)
+  ctor(String, Int32, String, IReadOnlyList`1, String, CallContext)
+class RoServer.GameApi.PluginMetadata
+  Boolean Equals(Object)
+  Boolean Equals(PluginMetadata)
+  IReadOnlyList`1 Permissions
+  Int32 GetHashCode()
+  String Description
+  String Id
+  String ToString()
+  Version Version
+  Void Deconstruct(String&, Version&, String&)
+  ctor(String, Version, String)
+enum RoServer.GameApi.PluginStoreScope
+  Server
+  Account
+  Character
+enum RoServer.GameApi.QuestCheckType
+  HaveQuest
+  PlayTime
+  Hunting
+class RoServer.GameApi.QuestProgress
+  Boolean Equals(Object)
+  Boolean Equals(QuestProgress)
+  IReadOnlyList`1 Counts
+  Int32 GetHashCode()
+  Int32 QuestId
+  Int64 Time
+  QuestStateValue State
+  String ToString()
+  Void Deconstruct(Int32&, QuestStateValue&, Int64&, IReadOnlyList`1&)
+  ctor(Int32, QuestStateValue, Int64, IReadOnlyList`1)
+enum RoServer.GameApi.QuestStateValue
+  Inactive
+  Active
+  Complete
+class RoServer.GameApi.RandomOptionValue
+  Boolean Equals(Object)
+  Boolean Equals(RandomOptionValue)
+  Int32 GetHashCode()
+  Int32 Id
+  Int32 Param
+  Int32 Value
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&)
+  ctor(Int32, Int32, Int32)
+enum RoServer.GameApi.ResultCode
+  Ok
+  NotEnoughItems
+  NotEnoughZeny
+  Overweight
+  InventoryFull
+  NoSubject
+  SessionClosed
+  Cancelled
+  NotFound
+  InvalidArgument
+  NotPermitted
+  Unavailable
+class RoServer.GameApi.RouletteOutcome
+  Boolean Equals(Object)
+  Boolean Equals(RouletteOutcome)
+  Int32 Amount
+  Int32 BonusItemId
+  Int32 GetHashCode()
+  Int32 Index
+  Int32 ItemId
+  Int32 Result
+  Int32 Stage
+  RoulettePoints Points
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, RoulettePoints&)
+  ctor(Int32, Int32, Int32, Int32, Int32, Int32, RoulettePoints)
+class RoServer.GameApi.RoulettePoints
+  Boolean Equals(Object)
+  Boolean Equals(RoulettePoints)
+  Int32 Bronze
+  Int32 GetHashCode()
+  Int32 Gold
+  Int32 Silver
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&)
+  ctor(Int32, Int32, Int32)
+class RoServer.GameApi.ServerInfo
+  Boolean Equals(Object)
+  Boolean Equals(ServerInfo)
+  Int32 GetHashCode()
+  Int32 Items
+  Int32 LoadedMaps
+  Int32 Monsters
+  Int32 Online
+  Int64 NowMs
+  String ApiVersion
+  String ToString()
+  Void Deconstruct(String&, Int64&, Int32&, Int32&, Int32&, Int32&)
+  ctor(String, Int64, Int32, Int32, Int32, Int32)
+class RoServer.GameApi.SkillCast
+  Boolean Equals(Object)
+  Boolean Equals(SkillCast)
+  CallContext Context
+  Int32 CasterCharId
+  Int32 CasterId
+  Int32 Flag
+  Int32 GetHashCode()
+  Int32 Level
+  Int32 SkillId
+  Int32 TargetId
+  Int32 X
+  Int32 Y
+  String Map
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, Int32&, String&, Int32&, CallContext&)
+  ctor(Int32, Int32, Int32, Int32, Int32, Int32, Int32, String, Int32, CallContext)
+class RoServer.GameApi.SkillEntry
+  Boolean Equals(Object)
+  Boolean Equals(SkillEntry)
+  Int32 GetHashCode()
+  Int32 Level
+  Int32 MaxLevel
+  Int32 SkillId
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&, Int32&, Int32&)
+  ctor(Int32, String, Int32, Int32)
+class RoServer.GameApi.SkillHook
+  Action`1 After
+  Boolean Equals(Object)
+  Boolean Equals(SkillHook)
+  Func`2 Before
+  Int32 GetHashCode()
+  String ToString()
+  Void Deconstruct(Func`2&, Action`1&)
+  ctor(Func`2, Action`1)
+class RoServer.GameApi.StatCloneLimit
+  Boolean Equals(Object)
+  Boolean Equals(StatCloneLimit)
+  Int32 GetHashCode()
+  Int32 Limit
+  Int32 Value
+  String Stat
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&)
+  ctor(String, Int32, Int32)
+class RoServer.GameApi.StatusEntry
+  Boolean Equals(Object)
+  Boolean Equals(StatusEntry)
+  Int32 GetHashCode()
+  Int32 Type
+  Int32 Val1
+  Int32 Val2
+  Int32 Val3
+  Int32 Val4
+  Int64 RemainingMs
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Int32&, Int32&, Int64&)
+  ctor(Int32, Int32, Int32, Int32, Int32, Int64)
+class RoServer.GameApi.StatusModifier
+  Boolean Equals(Object)
+  Boolean Equals(StatusModifier)
+  IReadOnlyList`1 Values
+  Int32 GetHashCode()
+  Int32 Type
+  String Skill
+  String ToString()
+  Void Deconstruct(Int32&, IReadOnlyList`1&, String&)
+  ctor(Int32, IReadOnlyList`1, String)
+class RoServer.GameApi.TextBytes
+  Boolean Equals(Object)
+  Boolean Equals(TextBytes)
+  Byte[] Bytes
+  Int32 GetHashCode()
+  String ToString()
+  TextBytes From(String)
+  Void Deconstruct(Byte[]&)
+  ctor(Byte[])
+enum RoServer.GameApi.UiWindowOpen
+  Opened
+  Disabled
+  AlreadyOpen
+class RoServer.GameApi.UnitData
+  Boolean Equals(Object)
+  Boolean Equals(UnitData)
+  IReadOnlyList`1 Fields
+  Int32 GetHashCode()
+  String ToString()
+  UnitKind Kind
+  Void Deconstruct(UnitKind&, IReadOnlyList`1&)
+  ctor(UnitKind, IReadOnlyList`1)
+class RoServer.GameApi.UnitField
+  Boolean Equals(Object)
+  Boolean Equals(UnitField)
+  Int32 GetHashCode()
+  Int32 Index
+  Int32 Value
+  String ToString()
+  Void Deconstruct(Int32&, Int32&)
+  ctor(Int32, Int32)
+class RoServer.GameApi.UnitIdentity
+  Boolean Equals(Object)
+  Boolean Equals(UnitIdentity)
+  Int32 GetHashCode()
+  Int32 Type
+  String Name
+  String ToString()
+  Void Deconstruct(Int32&, String&)
+  ctor(Int32, String)
+enum RoServer.GameApi.UnitKind
+  None
+  Player
+  Monster
+  Npc
+  Homunculus
+  Pet
+  Mercenary
+  Elemental
+class RoServer.GameApi.UnitWalkDone
+  Boolean Equals(GameEvent)
+  Boolean Equals(Object)
+  Boolean Equals(UnitWalkDone)
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 UnitId
+  String Event
+  String ToString()
+  Void Deconstruct(String&, Int32&, Int32&)
+  ctor(String, Int32, Int32)
+class RoServer.GameApi.VendSlot
+  Boolean Equals(Object)
+  Boolean Equals(VendSlot)
+  Int32 Amount
+  Int32 CartIndex
+  Int32 GetHashCode()
+  Int32 Price
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&)
+  ctor(Int32, Int32, Int32)
+class RoServer.GameApi.VendingInfo
+  Boolean Equals(Object)
+  Boolean Equals(VendingInfo)
+  IReadOnlyList`1 Items
+  Int32 CharId
+  Int32 GetHashCode()
+  Int32 VenderId
+  String Title
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, String&, IReadOnlyList`1&)
+  ctor(Int32, Int32, String, IReadOnlyList`1)
+class RoServer.GameApi.WaitingRoomState
+  Boolean Equals(Object)
+  Boolean Equals(WaitingRoomState)
+  Byte[] Password
+  Byte[] Title
+  Int32 GetHashCode()
+  Int32 Limit
+  Int32 Trigger
+  Int32 Users
+  String Event
+  String ToString()
+  Void Deconstruct(Int32&, Int32&, Int32&, Byte[]&, Byte[]&, String&)
+  ctor(Int32, Int32, Int32, Byte[], Byte[], String)
+class RoServer.GameApi.WaitingRoomTeam
+  Boolean Equals(Object)
+  Boolean Equals(WaitingRoomTeam)
+  IReadOnlyList`1 Joined
+  Int32 BgId
+  Int32 GetHashCode()
+  String ToString()
+  Void Deconstruct(Int32&, IReadOnlyList`1&)
+  ctor(Int32, IReadOnlyList`1)
+class RoServer.GameApi.WeightCheck
+  Boolean Equals(Object)
+  Boolean Equals(WeightCheck)
+  Boolean Fits
+  Int32 FreeSlots
+  Int32 GetHashCode()
+  Int32 MaxWeight
+  Int32 Weight
+  String ToString()
+  Void Deconstruct(Boolean&, Int32&, Int32&, Int32&)
+  ctor(Boolean, Int32, Int32, Int32)

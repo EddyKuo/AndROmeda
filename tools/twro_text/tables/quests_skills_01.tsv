@@ -1,0 +1,905 @@
+# source: rathena/npc/quests/skills/acolyte_skills.txt
+# source: rathena/npc/quests/skills/alchemist_skills.txt
+# source: rathena/npc/quests/skills/archer_skills.txt
+# source: rathena/npc/quests/skills/assassin_skills.txt
+# source: rathena/npc/quests/skills/bard_skills.txt
+# source: rathena/npc/quests/skills/blacksmith_skills.txt
+# source: rathena/npc/quests/skills/crusader_skills.txt
+# source: rathena/npc/quests/skills/dancer_skills.txt
+# source: rathena/npc/quests/skills/hunter_skills.txt
+# source: rathena/npc/quests/skills/knight_skills.txt
+# source: rathena/npc/quests/skills/mage_skills.txt
+say	[Acolyte Klift]\nAhh . Brothers ! Does the task of\ncaring for out lost sheep burden\nand tire you ?\nI am here to assist you.	[服事 克利夫特]\n啊，弟兄們！\n照顧迷途羔羊的工作，是否讓你們感到沉重又疲憊呢？\n我在這裡就是為了協助你們。
+menu	^3355FF' About acolyte's hidden ability '^000000 ..	^3355FF「關於服事的隱藏能力」^000000……
+menu	^3355FF' Holy light '^000000 training	^3355FF「神聖之光」^000000修練
+say	[Acolyte Klift]\nOur members of the clergy\nnaturally learn a skill as\nas they mature. As they approach \ntheir senior years as an acolyte\nthis special skill.	[服事 克利夫特]\n我們神職人員隨著成長，\n自然會學會一項技能。\n當服事修行到資深階段時，\n便能領悟這項特別的技能。
+say	[Acolyte Klift]\nFaced with great danger and\nan endless struggle with evil,\nour brethren are much in need of assistance.\n^3355FF' Holy Light '^000000 is that skill.\nTo gain this ability for yourself,\ntakes some work.	[服事 克利夫特]\n面對重重危險，\n以及與邪惡無止盡的鬥爭，\n我們的弟兄非常需要援助。\n^3355FF「神聖之光」^000000就是那項技能。\n想要親自習得這項能力，\n得付出一些努力才行。
+say	[Acolyte Klift]\nTo gain the skill, you must find these items.\n^FF33551 Opal^000000\n^FF33551 Crystal Blue^000000\n^FF33551 Rosary^000000 	[服事 克利夫特]\n想習得這項技能，你必須找來以下物品。\n^FF33551個 白寶石^000000\n^FF33551個 水靈礦石^000000\n^FF33551個 幸運珠鏈^000000
+say	[Acolyte Klift]\nIn order to be able to even use this skill,\none must be have sufficient experience.\n^FF3355 Job Level 30^000000\nis required to learn this skill.	[服事 克利夫特]\n就算只是要能使用這項技能，\n也必須具備足夠的經驗。\n學習這項技能需要\n^FF3355職業等級 30^000000。
+say	[Acolyte Klift]\nAs for a priest, because of their\nalready vast amount of experience,\nthey are able to gain this skill at any\njob level.	[服事 克利夫特]\n至於祭司，因為他們已經累積了\n非常豐富的經驗，\n所以不論職業等級多少，\n都能習得這項技能。
+say	[Acolyte Klift]\nBrother, you already possess\nthe skill of ` Holy Light '.\nYou cannot gain a skill you\nalready possess ..\nI pray that you are using\nthis skill for the work of good . .	[服事 克利夫特]\n弟兄，你已經擁有\n「神聖之光」這項技能了。\n已經會的技能是無法再學一次的……\n我祈禱你是將這項技能\n用在行善之上……
+say	[Acolyte Klift]\nYour faith has proven worthy\nfor you to gain the ' Holy Light ' skill.\nYour skill is adequate\nto use this skill.\nUse it wisely. . .	[服事 克利夫特]\n你的信仰已證明你有資格\n習得「神聖之光」。\n你的能力也足以使用這項技能。\n請明智地運用它……
+say	[Acolyte Klift]\nYou now know ' Holy Light '\nMay you use this skill only in the\nbest conduct . . . . .	[服事 克利夫特]\n你已經學會「神聖之光」了。\n願你只將這項技能用於\n最正當的行為上……
+say	[Acolyte Klift]\nOh, it is clear. . .\nYou are not yet ready to\nreceive the ' Holy Light ' skill.	[服事 克利夫特]\n喔，很明顯……\n你還沒有準備好\n接受「神聖之光」這項技能。
+say	[Acolyte Klift]\nYou should listen carefully to what\nis necessary for this skill.\nIf you listen closely,\nyou may learn what you lack.\nSo that you may improve upon yourself.	[服事 克利夫特]\n你應該仔細聽清楚\n學習這項技能需要什麼。\n只要用心聆聽，\n就能知道自己缺少什麼，\n進而讓自己更加精進。
+say	[Acolyte Klift]\n. . . . .\nI understand your zeal.\nYou have much time yet to\npractice and gain experience.\nBlessings upon you . . . . .	[服事 克利夫特]\n……\n我了解你的熱忱。\n你還有很多時間可以\n修練並累積經驗。\n願你蒙受祝福……
+say	[Pisruik]\n^333333*Cough cough*^000000\nDamn, if only I had\na little more money\nto buy some medicine.\nI should have stayed\nhome today, but...	[皮斯力克]\n^333333*咳咳*^000000\n可惡，要是我再多一點錢\n能買點藥就好了。\n今天真該待在家裡休息的，可是……
+say	[Pisruik]\n^333333*Cough cough*^000000\nUgh, there's nothing\nworse than working when\nyou're supposed to be resting.\nH-hey! Um, what are you doing?	[皮斯力克]\n^333333*咳咳*^000000\n唉，沒有什麼比該休息的時候\n還得工作更痛苦的了。\n喂、喂！嗯，你在幹嘛？
+say	[Pisruik]\nQ-quit looking at\nmy test results right\nthis inst--oh. Wait.\nYou're not one of the\nresearchers here. Huh.	[皮斯力克]\n不、不准偷看我的實驗結果，\n馬上給我——喔，等等。\n你不是這裡的研究員啊。咦？
+say	[Pisruik]\nUh... Don't you have\nanything better to do\nthan to breathe down my\nback? I'm trying to finish\nsomething here! Oh, never\nmind, I'm just cranky...	[皮斯力克]\n呃……你沒有更重要的事好做，\n非得在我背後盯著嗎？\n我正在趕工耶！\n喔，算了，我只是心情不好……
+say	[Pisruik]\nYou again? You don't seem\nto be doing any research here.\nIs there something you need?\nThough, I'm afraid I can't be\nof very much help to you.	[皮斯力克]\n又是你？你看起來\n也不像在這裡做研究的。\n有什麼需要嗎？\n不過我恐怕幫不上你什麼忙。
+menu	What are you working on?	你在研究什麼？
+menu	I don't need anything, thanks.	我沒什麼事，謝謝。
+say	[Pisruik]\nWell, I'm not sure if I can\ngive you all of the details.\nYou see, everyone here is\na researcher that can't afford\nto rent a lab for himself. So we all ended up sharing this one.	[皮斯力克]\n嗯，我不確定能不能把細節全告訴你。\n你也知道，這裡每個人都是\n租不起自己實驗室的研究員，\n所以大家最後只好合租這一間。
+say	[Pisruik]\nEven though we all pitched\nin to rent this lab, we're all\ngetting pretty desperate. In\nfact, a few of us have even\nstolen work from each other.\nThat's pretty pathetic, huh?	[皮斯力克]\n雖然我們一起出錢租了這間實驗室，\n但大家都越來越走投無路了。\n事實上，有幾個人甚至還互相偷研究成果。\n很可悲吧？
+say	[Pisruik]\nI guess that's what happens\nwhen you're poor and don't\nhave a day job. Things are\nso bad right now, I can't even\nafford to get new materials!\nWhat can I possibly do?	[皮斯力克]\n大概這就是又窮又沒正職的下場吧。\n現在情況糟到我連新材料都買不起！\n我到底該怎麼辦才好？
+say	[Pisruik]\nAh, I've got it! You're\nan adventurer, right?\nIf you're still curious about\nmy research, I'll tell you more\nabout it if you help me out by\ngathering some supplies for me.	[皮斯力克]\n啊，有了！你是冒險家對吧？\n如果你還對我的研究有興趣，\n只要幫我收集一些材料，\n我就多告訴你一些。
+say	[Pisruik]\nI guess it couldn't do\nmuch harm if you knew what\nI was working on, anyway.\nI mean, we'd have to be working\non the same project for you to\nbenefit. So, what's your name?	[皮斯力克]\n反正讓你知道我在研究什麼，\n大概也沒什麼壞處。\n畢竟除非我們研究同一個題目，\n不然你也撈不到好處。\n那麼，你叫什麼名字？
+say	[{*}]\nI am called {*}.	[{*}]\n我叫{*}。
+say	[Pisruik]\nAh, {*}.\nWould you please bring\n^6600005 Yellow Gemstones^000000,\n^6600004 Empty Potion Bottles^000000,\n^66000010 Hearts of Mermaids^000000,\nand ^66000010 Moth Dust^000000?	[皮斯力克]\n啊，{*}。\n可以請你幫我帶來\n^6600005個 黃色魔力礦石^000000、\n^6600004個 空藥瓶^000000、\n^66000010個 人魚之心^000000，\n還有^66000010個 蛾蝶蟲翅膀粉末^000000嗎？
+say	[Pisruik]\nIf you came here to buy\nPotion Manuals or something\nlike that, you've come to the\nwrong guy. Everything you see\nhere is for the completion\nof a personal project.	[皮斯力克]\n如果你是來買藥水製造書之類的東西，\n那你就找錯人了。\n你在這裡看到的所有東西，\n都是為了完成我個人的研究。
+say	[Pisruik]\nGreat you're back!\nLet's see, you were\nsupposed to bring me\n4 Empty Potion Bottles...\nAnd... And... What else\ndid I ask you to get?	[皮斯力克]\n太好了，你回來了！\n我看看，你應該要帶\n4個空藥瓶給我……\n還有……還有……\n我還請你帶什麼來著？
+menu	5 Yellow Gemstones	5個黃色魔力礦石
+menu	5 Blue Gemstones	5個藍色魔力礦石
+menu	5 Red Gemstones	5個紅色魔力礦石
+say	[Pisruik]\nRight, right!\n5 Yellow Gemstones.\nThat's what I needed.\nI'm sure there was more,\nbut what I can't recall exactly...	[皮斯力克]\n對、對！\n5個黃色魔力礦石。\n我需要的就是那個。\n我記得還有別的，\n可是想不太起來……
+menu	10 Hearts of Mermaid	10個人魚之心
+menu	10 Large Jellopies	10個巨大傑勒比結晶
+say	[Pisruik]\nOf course!\n10 Hearts of Mermaid!\nHow could I forget that?\nAnd then, the last thing\nI asked you for was, um...	[皮斯力克]\n當然！\n10個人魚之心！\n我怎麼會忘了呢？\n然後，我最後請你帶的東西是，嗯……
+menu	10 Frill	10個傘蜥頸
+menu	10 Moth Dust	10個蛾蝶蟲翅膀粉末
+say	[Pisruik]\nNo, that can't have\nbeen it. I already have\nplenty of Frills. Hmmm...\nWhat am I missing now?	[皮斯力克]\n不，不可能是那個。\n傘蜥頸我已經有一大堆了。\n嗯……我到底還缺什麼呢？
+say	[Pisruik]\nRight. I was just\nabout to say that.\nSo did you remember\nto bring me everything?	[皮斯力克]\n對，我正要這麼說。\n那麼，東西你都記得帶來了嗎？
+say	[Pisruik]\nYou didn't...?\nOh, just admit it.\nYou don't want to\ndo this for me, right?\nDon't go wasting your\ntime just for my sake.	[皮斯力克]\n沒帶……？\n喔，你就承認吧。\n你根本不想幫我做這件事，對吧？\n別為了我浪費你的時間了。
+say	[Pisruik]\nNot yet, huh?\nThough I hope you can\nbring me that stuff as\nsoon as possible, you\ndon't have to do it, you\nknow. Yeah, no big deal.	[皮斯力克]\n還沒好啊？\n雖然我希望你能盡快把東西帶來，\n但你也不一定要幫忙啦。\n嗯，沒什麼大不了的。
+say	[Pisruik]\nReally now?\nWell, let me check\nwhat you brought to\nmake sure you didn't\nforget anything. Hm...	[皮斯力克]\n真的嗎？\n那我來檢查一下你帶來的東西，\n確定你沒漏掉什麼。嗯……
+say	[Pisruik]\nGreat, it looks like\neverything is here.\nAlright, let me take\nthose. Now, guess what\nI'll be making with the\nmaterials you've brought.	[皮斯力克]\n太好了，看來東西都齊了。\n好，那些就交給我吧。\n來，猜猜看我要用你帶來的材料\n做出什麼東西？
+menu	Medicine?	藥？
+menu	Bomb?	炸彈？
+say	[Pisruik]\nHahahah, that's right!\nI'm working on making\na new form of medicine.	[皮斯力克]\n哈哈哈，答對了！\n我正在研發一種新藥。
+say	[Pisruik]\nA bomb? Do I look like\na nutcase to you? No, no...\nI'm developing a new form of\nmedicine. Sure, bombs make\ngood money, but where would\nI test them? Here? No way!	[皮斯力克]\n炸彈？我看起來像瘋子嗎？\n不不不……我是在研發新藥。\n當然，炸彈是很好賺，\n可是我要去哪裡試爆？\n這裡嗎？門都沒有！
+say	[Pisruik]\nAnyway, this medicine\nreacts with the human body's\ndigestive enzymes to initiate\ntemporary metabolic changes\nthat artificially stop heat\nabsorption into the body.	[皮斯力克]\n總之，這種藥會和人體的消化酵素起反應，\n引發暫時性的代謝變化，\n以人為的方式阻止身體吸收熱能。
+say	[Pisruik]\nThe actual effect of this\nmedicine is that it greatly\nincreases the body's resistance\nto most forms of heat! However,\nit will also reduce resistance\nto cold as a side effect.	[皮斯力克]\n這種藥實際的效果，\n是能大幅提升身體對大部分熱的抗性！\n不過副作用是，\n對寒冷的抗性也會跟著下降。
+say	[Pisruik]\nI know my medicine sounds\na little weird, but think of\nthe applications! If used in\nthe right situations, this\nmedicine may be quite handy.	[皮斯力克]\n我知道我的藥聽起來有點怪，\n但想想它的用途吧！\n只要用在對的場合，\n這種藥說不定會非常好用。
+say	[Pisruik]\nAh, seeing as you're still\nhere, would you mind helping\nme again? I need about, hmm,\n20 Maneater Blossoms. If you\ncould bring them to me, it'd\nreally help me out a lot.	[皮斯力克]\n啊，既然你還在，\n可以再幫我一次嗎？\n我需要大概，嗯，20個噬人樹花。\n如果你能幫我帶來，\n真的會幫我很大的忙。
+menu	Nope, I'm too busy!	不要，我太忙了！
+menu	What's in it for me?	對我有什麼好處？
+say	[Pisruik]\nI guess I'll have to gather\nthose on my own. Alright, well,\nseeing as we've both gotten\nwhat we wanted, I'll suppose\nyour business with me is done.	[皮斯力克]\n看來只好我自己去採了。\n好吧，既然我們都各取所需，\n我想你跟我之間的事也算了結了。
+say	[Pisruik]\nThanks, I really\nappreciate it. While\nI'm waiting for you,\nI can start boiling\nthe Clover extract.	[皮斯力克]\n謝了，真的很感激你。\n等你回來的這段時間，\n我可以先開始熬幸運草萃取液。
+menu	Clover extract? What's that for?	幸運草萃取液？那是做什麼用的？
+say	[Pisruik]\nWell, I need the Clover\nextract for a compound\nthat I'm going to make with\nthe Maneater Blossoms. I'm\nkind of weak, so I try not to\ntravel too far when I can.	[皮斯力克]\n嗯，我需要幸運草萃取液\n來和噬人樹花做成一種化合物。\n我身體有點虛弱，\n所以能不出遠門就盡量不出遠門。
+say	[Pisruik]\nYeah, ever since I was\nlittle, I've had a weak\nheart and bad eyesight.\nThe doctor tells me to avoid\nstress and hard work, but\nresearching is my life.	[皮斯力克]\n是啊，我從小就心臟不好，\n視力也差。\n醫生叫我要避免壓力和勞累，\n可是研究就是我的生命。
+say	[Pisruik]\nI wonder...\nIf you understand\nthe way I feel, how\nmuch I've had to sacrifice\nfor my dream. Heh, anyway...	[皮斯力克]\n真不知道……\n你能不能體會我的心情，\n為了夢想我犧牲了多少。\n呵，算了……
+say	[Pisruik]\nI hope you understand that\nit's too dangerous for me to\ngather Maneater Blossoms on\nmy own, so if I'm going to get\nas much help as I can. Thanks\nagain for being cooperative.	[皮斯力克]\n希望你能理解，\n要我自己去採噬人樹花實在太危險了，\n所以我能找多少人幫忙就找多少人。\n再次謝謝你願意配合。
+say	[Pisruik]\nHa ha ha ha!\nThat's real business\nlike of you! Alright,\nI may be poor, but if\nyou help me, I'll give you\nthe results of my research.	[皮斯力克]\n哈哈哈哈！\n你還真有生意頭腦！\n好吧，我雖然窮，\n但只要你幫我，\n我就把研究成果送給你。
+menu	Nah, I'm too busy.	算了，我太忙了。
+menu	Alright, I'll help you.	好吧，我幫你。
+say	[Pisruik]\nSo you knew what\nyou had to bring, came\nto remind me what I had\nforgotten, but didn't bring\nanything? Weird. Ah well.\nCome with the stuff next time.	[皮斯力克]\n所以你明明知道要帶什麼，\n還特地來提醒我忘了什麼，\n結果卻什麼都沒帶？真怪。\n唉，算了。\n下次記得把東西帶來。
+say	[Pisruik]\nOh, this isn't good, some\nof the items I asked for are\nmissing. I'm sorry, but Alchemy\ngets dangerously unpredictable\nwhen things aren't used in just\nthe right amounts. Hmmm...	[皮斯力克]\n喔，這可不妙，\n我要的東西少了幾樣。\n抱歉，鍊金術的材料用量只要不精準，\n就會變得危險又難以預測。嗯……
+say	[Pisruik]\nWell, I can afford to\npush my deadlines back\nif you promise to return\nwith the materials I need\nas soon as you possibly can.	[皮斯力克]\n好吧，只要你答應\n盡快把我需要的材料帶回來，\n我可以把期限往後延。
+say	[Pisruik]\nLarge Jellopy?\nYes, Large--no.\nWait, that doesn't\nsound right at all.\nNo, it was something\nelse I need you to get.	[皮斯力克]\n巨大傑勒比結晶？\n對，巨大——不對。\n等等，聽起來完全不對。\n不，我要你帶的是別的東西。
+say	[Pisruik]\nBlue Gemstones...?\nNo, that was for the\npotion that increases\ntolerance to the Water\nproperty, I think. What's\nwrong with my memory?!	[皮斯力克]\n藍色魔力礦石……？\n不，那應該是用來做\n提升水屬性抗性的藥水吧。\n我的記性到底怎麼了？！
+say	[Pisruik]\nRed Gemstones...?\nNo, that was for the\npotion that increases\ntolerance to the Earth\nproperty, I think. What's\nwrong with my memory?!	[皮斯力克]\n紅色魔力礦石……？\n不，那應該是用來做\n提升地屬性抗性的藥水吧。\n我的記性到底怎麼了？！
+say	[Pisruik]\nWhy did you just leave?\nYou didn't even let me\nfinish talking! Oh well,\nmaybe it's not your fault.\nAnyway, just so you know,\nI'm developing a new medicine.	[皮斯力克]\n你怎麼就這樣走掉了？\n我話都還沒說完耶！\n唉，算了，也許不是你的錯。\n總之跟你說一聲，\n我正在研發一種新藥。
+say	[Pisruik]\nAlright, did you\nwant to learn more\nabout the medicine that\nI'm developing? I mean,\nthat's why you came, right?	[皮斯力克]\n好，你想多了解一點\n我正在研發的藥嗎？\n我是說，你就是為這個來的吧？
+say	[Pisruik]\nAlright then.\nReally? Well, I'm\nwilling to spend the\ntime to explain it to\nyou. After all, you did\nhelp me out just then.	[皮斯力克]\n那好吧。\n真的嗎？嗯，我願意花點時間\n解釋給你聽。\n畢竟你剛才也幫了我的忙。
+say	[Pisruik]\nI'm working on a new\nform of medicine that,\nhopefully, will be used\nfor the betterment and\nprotection of mankind!	[皮斯力克]\n我正在研發一種新藥，\n希望將來能用來\n造福並保護人類！
+say	[Pisruik]\nI'm busy right now.\nYou didn't forget\nanything did you?\nIf not, you better\nget going and let\nme do my work.	[皮斯力克]\n我現在很忙。\n你沒忘記什麼東西吧？\n沒有的話，你最好快走，\n讓我好好工作。
+menu	Alright, sorry to bother you.	好，抱歉打擾了。
+menu	Can I still help you?	我還能幫你什麼嗎？
+say	[Pisruik]\nYeah, whatever.\nJust hurry up and leave\nso that I can concentrate.	[皮斯力克]\n是是是。\n快點走吧，\n讓我能專心。
+say	[Pisruik]\nHuh? What made you\nchange your mind? Well,\nI can't afford not to accept\nany help, so I guess that's\na "Yes." Yeah, you can help.	[皮斯力克]\n咦？你怎麼改變主意了？\n好吧，我可沒本錢拒絕任何幫助，\n就當你是答應了。\n對，你可以幫我。
+say	[Pisruik]\nAlright, go and get me\n20 Maneater Blossoms.\nIf I weren't so sickly, I'd get\nthem myself, but--*Cough* as\nyou can see, I don't feel so well.	[皮斯力克]\n好，去幫我帶20個噬人樹花來。\n要不是我身體這麼差，\n我就自己去採了，可是——*咳*\n你也看到了，我現在不太舒服。
+say	[Pisruik]	[皮斯力克]
+say	I... I really\nappreciate your\nwillingness to help\nme in my research...	我……我真的很感謝\n你願意幫忙我的研究……
+say	I hope you get those\nitems to me as soon as\nyou can. And don't flake\nout on me this time!	希望你能盡快\n把那些東西帶給我。\n這次可別半途落跑啊！
+say	[Pisruik]\nThanks so much for\nbringing me these\nManeater Blossoms.	[皮斯力克]\n真的非常謝謝你\n幫我帶來這些噬人樹花。
+say	You don't know how\nmuch this means to me~	你不知道這對我有多重要～
+say	Now all I have to do\nis mix these with the\nClover extract I prepared.	現在只要把這些\n跟我準備好的幸運草萃取液\n混在一起就行了。
+say	[Pisruik]\nAh!\nM-my face!	[皮斯力克]\n啊！\n我、我的臉！
+say	[Pisruik]\nHey...\nAre you alright?\nThat was a pretty\nbig explosion...	[皮斯力克]\n喂……\n你沒事吧？\n剛才爆炸滿大的……
+say	[{*}]\nYour glasses...\nThey're broken...	[{*}]\n你的眼鏡……\n破掉了……
+say	^3355FFThe explosion destroyed\nPisruik's glasses, revealing\nthe beautiful face of a\ngorgeous, gorgeous man.^000000	^3355FF爆炸震碎了皮斯力克的眼鏡，\n露出了一張帥到不行的俊美臉龐。^000000
+say	^3355FFThe explosion blew off\nPisruik's glasses. Without\nthem, he looks more like\na male model than a dorky\nscientific researcher.^000000	^3355FF爆炸把皮斯力克的眼鏡炸飛了。\n少了眼鏡的他，\n看起來不像書呆子研究員，\n反而更像男模特兒。^000000
+say	[{*}]\nHoly crap!\nYou're one\ngood looking guy!	[{*}]\n我的天啊！\n你長得也太帥了吧！
+say	[Pisruik]\nI c-can't see too\nwell without my glasses.\nWell, at least I can tell\nthat you're not bleeding.\nBut are you alright?	[皮斯力克]\n沒、沒有眼鏡我看不太清楚。\n嗯，至少看得出你沒有流血。\n不過你還好嗎？
+say	[{*}]\nOh, I'm fine.\nBut what are you\ngoing to do about\nyour glasses?	[{*}]\n喔，我沒事。\n可是你的眼鏡要怎麼辦？
+say	[Pisruik]\nShoot, you're right.\nI don't happen to have\nan extra pair. Hey, can\nyou get me a pair of glasses,\nthe same kind I used to wear?	[皮斯力克]\n糟糕，你說得對。\n我剛好沒有備用的。\n喂，可以幫我找一副\n跟我之前戴的一樣的眼鏡嗎？
+say	[Pisruik]\nI know it's too much\nto ask you for, but I'm\nalmost blind without them.\nI can't do very much if I can't\neven see. I'm really sorry\nabout this, {*}.	[皮斯力克]\n我知道這樣要求太過分了，\n可是沒有眼鏡我幾乎跟瞎了一樣。\n連看都看不到，我什麼也做不了。\n真的很抱歉，{*}。
+say	[Pisruik]\nWould you come back with\n20 Maneater Blossoms\nso that I can finish this\nmedicine I'm working on?\nThanks, thanks, I've got\nto hustle with this project...	[皮斯力克]\n可以請你帶20個噬人樹花回來，\n讓我把正在研發的藥完成嗎？\n謝謝、謝謝，這個研究我得加緊趕工……
+say	[Pisruik]\nHmmm...\nActually, I miscalculated\nthe number of Maneater\nBlossoms that I need. Would\nyou bring me one more? Sorry, I know it's kind of troublesome...	[皮斯力克]\n嗯……\n其實我算錯了需要的噬人樹花數量。\n可以再幫我多帶1個來嗎？\n抱歉，我知道有點麻煩……
+say	[Pisruik]\nThanks so much!\nNow I finally have the\nexact amount of Maneater\nBlossoms that I'll need.	[皮斯力克]\n太感謝你了！\n現在噬人樹花終於\n剛好是我需要的數量了。
+say	I'm really sorry for putting\nyour through all this trouble.	真的很抱歉\n讓你這麼麻煩。
+say	Finally, I begin the most\nexciting part of this project!	終於要開始這個研究\n最令人興奮的部分了！
+say	^3355FFPisruik is holding his\nbroken glasses, squinting\nhis eyes. It seems he like\nhe really does need them,\neven if he looks much less\ndorky without them.^000000	^3355FF皮斯力克拿著破掉的眼鏡，\n瞇著眼睛。\n雖然不戴眼鏡看起來\n沒那麼呆，但他似乎真的很需要眼鏡。^000000
+menu	Let him try a pair of your glasses	讓他試戴你的眼鏡
+menu	Don't give him anything	什麼都不給他
+say	[{*}]\nHere, why don't you\ncheck I'm carrying and\nsee if there's a pair of\nglasses that you can use?	[{*}]\n來，看看我身上帶的東西，\n有沒有你能用的眼鏡吧？
+say	[Pisruik]\nHuh? Oh, is that you?\nAh, this pair of glasses\nworks! Thanks a lot, now\nI can see again! Now, let\nme check the results of the\nexperiment we conducted.	[皮斯力克]\n咦？喔，是你嗎？\n啊，這副眼鏡可以用！\n太感謝了，我又看得見了！\n好，讓我檢查一下\n我們剛才的實驗結果。
+say	[Pisruik]\nOkay, the test tube wasn't\ndamaged. Yes, according to\nthese readings, this medicine\nshould be fully functional!\nI think it was a success!\nWell, theoretically anyway.	[皮斯力克]\n好，試管沒有破損。\n沒錯，根據這些數據，\n這種藥應該能完全發揮效果！\n我想是成功了！\n嗯，至少理論上是這樣。
+say	[Pisruik]\nHmm, changing the attributes\nof the human body for certain\neffects may cause controversy\nlater, but hopefully this thing\nI've invented will be used for\ngood. Ah, that's right!	[皮斯力克]\n嗯，為了某些效果去改變人體的屬性，\n以後可能會引起爭議，\n但希望我發明的這東西\n能用在好的地方。啊，對了！
+say	[Pisruik]\nWould you like me to\nteach you everything I've\nlearned in my research? You\nshould be able to create a new\ntype of potion by making use of\nthe knowledge I can teach you.	[皮斯力克]\n你想不想讓我把研究中學到的一切\n都教給你？\n只要運用我教你的知識，\n你應該就能做出新種類的藥水。
+say	[Pisruik]\nGreat, {*}!\nI know I can trust you\nto use this research for\ngood and noble ends. Now,\nplease read this thesis and\nall of my additional notes...	[皮斯力克]\n太好了，{*}！\n我知道你會把這份研究\n用在正當高尚的目的上。\n來，請讀讀這篇論文\n還有我所有的補充筆記……
+say	^3355FFPisruik thoroughly\nexplains the properties\nof his medicine, the reaction\nof the human organs to it, as\nwell as a few warnings about\nthe medicine's side effects.^000000	^3355FF皮斯力克詳細說明了這種藥的特性、\n人體器官對它的反應，\n以及一些關於副作用的注意事項。^000000
+say	[Pisruik]\nWell, you should be\nready to make your own\npotions that are a variation\nof my medicine. But you'll\nprobably need to keep that\nthesis as a ready reference.	[皮斯力克]\n好，你應該已經能自己做出\n從我的藥改良而來的藥水了。\n不過你最好還是把那篇論文\n留在身邊隨時參考。
+say	Hopefully, we'll\nmeet again sometime\nin the future. Good luck on\nyour journeys, adventurer.\n*Cough cough* Now... What\nwill be my next project?	希望將來有一天\n我們還能再見面。\n祝你旅途順利，冒險家。\n*咳咳* 那麼……\n我下一個研究要做什麼呢？
+say	Anyway, I need to be\nworking on a new project\nsoon, so I suppose this is\nwhere we part ways for now.\nBut I must say, it was truly\na great pleasure to meet you...	總之，我得趕快\n開始新的研究了，\n我們就暫時在這裡道別吧。\n不過說真的，\n能認識你真的很開心……
+say	[Pisruik]\nR-Really...?\nWell, if you ever change\nyour mind, feel free to come\nback for me to teach you.	[皮斯力克]\n真、真的嗎……？\n好吧，如果你改變主意，\n隨時都可以回來找我教你。
+say	And it's no trouble at all!\nI really enjoy your company...	而且一點都不麻煩！\n我真的很喜歡有你陪著……
+say	^3355FFUnfortunately, there\nis nothing in your inventory\nthat seems like a suitable\nreplacement for Pisruik's\nbroken glasses.^000000	^3355FF很遺憾，你的物品欄裡\n似乎沒有能代替\n皮斯力克破眼鏡的東西。^000000
+say	[{*}]\nListen, you look so\nmuch better when you're\nnot wearing glasses.	[{*}]\n我跟你說，\n你不戴眼鏡好看多了。
+say	[Pisruik]\nExcuse me,\ncome again?	[皮斯力克]\n不好意思，\n你說什麼？
+say	[{*}]\nHahahahhaha~!\nNo-nothing at all!	[{*}]\n哈哈哈哈哈～！\n沒、沒什麼啦！
+say	[Pisruik]\nSo, {*},\nWould you like me to\nteach you the results\nof the research I've''\nbeen conducting?	[皮斯力克]\n那麼，{*}，\n你想讓我把一直在進行的\n研究成果教給你嗎？
+say	[Pisruik]\nUh oh...\nYou lost the thesis\nI wrote for you? I don't\nhave the time to write\nanother one for you now...	[皮斯力克]\n糟了……\n你把我寫給你的論文弄丟了？\n我現在沒時間\n再幫你寫一份……
+say	[Pisruik]\nSo, how have you been\nusing the potions that\nI've taught you to make?\nHopefully, they'll come\nin handy in your adventures.	[皮斯力克]\n怎麼樣，我教你做的藥水\n用起來如何？\n希望在你的冒險中派得上用場。
+say	[Pisruik]\nHuh, so copies of my\nthesis are circulating\naround in public? Well,\nI'm sorry, but I don't have\ntime to autograph your copy...	[皮斯力克]\n咦，我的論文副本\n在外面到處流傳？\n嗯，抱歉，\n我沒空幫你的那份簽名……
+say	[Pisruik]\nMmm...?\nDid you need anything\nin particular? Though,\nI'm afraid someone in\nmy position won't be\nmuch help to you.	[皮斯力克]\n嗯……？\n你有什麼特別需要的嗎？\n不過像我這種處境的人，\n恐怕幫不上你什麼忙。
+say	[Irache]\nHeh heh heh...!\nIt's done! With this\nformula, I can melt any\nsubstance in the world!\nHahahaha! Nothing stands\nbetween me and world domi--	[李樂海]\n嘿嘿嘿……！\n完成了！有了這個配方，\n世上任何物質我都能溶解！\n哈哈哈哈！再也沒有東西\n能阻止我統治世——
+say	[Irache]\nOWWWW!\nThe secret formula!\nIt's burning through\nthe test tube! I've made\nit too powerful! Confound it!	[李樂海]\n好痛痛痛！\n秘密配方！\n它把試管燒穿了！\n我做得太強了！可惡！
+say	[Degas]\nIt's such a pain working\nso close to these other\nscientists. The guy next\ntime is always cackling\nabout taking over the\nworld and whatnot.	[德卡斯]\n跟這些科學家擠在一起工作\n真是痛苦。\n隔壁那傢伙老是在那邊怪笑，\n說什麼要統治世界之類的。
+say	[Degas]\nAnd this other geek is\nalways coughing. Between\nthe two of them, it's far too\nnoisy to focus on my research!\nIf only I could work in my very own private, secret laboratory...	[德卡斯]\n還有另一個書呆子老是在咳嗽。\n被他們兩個夾在中間，\n吵得我根本沒辦法專心研究！\n要是我能在自己專屬的秘密實驗室\n工作就好了……
+say	^3355FFIt's simply a pile\nof scattered documents.\nAlthough it seems unorganized,\nit doesn't look like the people\nhere have any trouble finding^FFFFFF ^3355FF what they need when they need it.	^3355FF只是一堆散亂的文件。\n雖然看起來亂七八糟，\n但這裡的人似乎總能在需要時\n輕易找到^FFFFFF ^3355FF要用的東西。
+say	[Kellasus]\nKeep up the\ngood work. I get\nthe feeling that\nour future might\nbe depending on you...	[凱拉薩斯]\n繼續加油。\n我總覺得\n我們的未來\n說不定就靠你了……
+say	[Kellasus]\nAlright then, I'll begin\nby teaching you ^FF0000Bioethics^000000,\nthe fundamental skill for\ncreating Homunculi.	[凱拉薩斯]\n好，那我就先教你\n^FF0000生命倫理^000000，\n這是創造生命體的基礎技能。
+say	[Kellasus]\nIn order to master Bioethics,\nyou've got to appreciate the\nsweetness of life and genuinely\ncare about living creatures.\nAnd so, you must always take\ncare of your Homunculus.	[凱拉薩斯]\n想精通生命倫理，\n你必須懂得生命的美好，\n真心關懷每一個生物。\n所以，你一定要好好照顧\n你的生命體。
+say	[Kellasus]\nYou must constantly check\nto see if your Homunculus\nis tired or hungry, or if it's\nbeen hurt. You must also take\ninto account your Homunculus's feelings towards you, its owner.	[凱拉薩斯]\n你必須時常留意\n你的生命體是不是累了、餓了，\n或者受傷了。\n也要顧及生命體\n對你這個主人的感情。
+say	[Kellasus]\nWhen that nurturing attitude\nbecomes second nature to you,\nyou will have mastered Bioethics. It sounds simple, but you can only\nunderstand a relationship with a Homunculus through experience.	[凱拉薩斯]\n等這種呵護的態度成為你的本能，\n你就算精通生命倫理了。\n聽起來很簡單，但你和生命體之間的關係，\n只有親身經歷才能真正明白。
+say	[Kellasus]\nWell, you should know enough\nby now to create and care for\nyour own Homunculus. I trust\nthat you will be responsible\nin your search for discoveries\nthat may benefit mankind.	[凱拉薩斯]\n好了，你現在應該已經懂得\n怎麼創造並照顧自己的生命體了。\n我相信你在追尋能造福人類的發現時，\n會負起應有的責任。
+say	[Kellasus]\nBefore we part\nways, would you\ntell me your name?	[凱拉薩斯]\n在我們道別之前，\n可以告訴我你的名字嗎？
+say	[{*}]\nMy name is...\n{*}.	[{*}]\n我的名字是……\n{*}。
+say	[Kellasus]\nAh...\n{*}.\nI'll remember that. Goodbye\nfor now, and I hope that you\nmake a great contribution to\nthe world of Alchemy someday.	[凱拉薩斯]\n啊……\n{*}。\n我會記住的。暫時再見了，\n希望有一天你能對\n鍊金術界做出偉大的貢獻。
+say	[Kellasus]\nOur viewpoints may be\ndifferent, but I'll agree that\nthere's too much potential in\nstudying Homunculi that I can\nno longer ignore as a scientist\nand as a humanitarian.	[凱拉薩斯]\n我們的觀點也許不同，\n但我承認生命體研究的潛力太大，\n身為科學家，也身為人道主義者，\n我再也無法忽視了。
+say	[Kellasus]\nIf I teach you these skills,\nyou may be treading a moral\nline. But I believe it should\nbe alright if you work to learn\nsomething that will benefit\nthe greater good.	[凱拉薩斯]\n如果我教你這些技能，\n你也許會遊走在道德的邊緣。\n但我相信，只要你是為了\n學習對眾人有益的事物，\n應該就沒關係。
+say	[{*}]\nDoes...\nDoes that mean\nyou'll teach me?	[{*}]\n這……\n這表示你願意教我了嗎？
+say	[Kellasus]\nNow don't get too excited.\nI'm still unsure if Homunculus\nStudy should be open to all\nAlchemists, but for now,\nI believe I can trust you.	[凱拉薩斯]\n先別太興奮。\n我還不確定生命體研究\n是否該對所有鍊金術師公開，\n不過現在，我想我可以信任你。
+say	[Kellasus]\nHowever, you've got to\nuse the skills I teach you\nto ultimately benefit other\npeople. It's not like I can force you to forget once you know how\nto make Homunculi, understand?	[凱拉薩斯]\n不過，你教到的技能\n最終一定要用來造福他人。\n一旦你學會怎麼創造生命體，\n我也不可能逼你忘掉，懂嗎？
+say	[Kellasus]\nPlease give me a little\ntime to prepare my lesson\nfor you. It's been a very long\ntime since I've done this...	[凱拉薩斯]\n請給我一點時間\n準備要教你的課程。\n我已經很久很久沒教過人了……
+say	[Kellasus]\n^333333*Sigh*^000000\nI'm so confused...\nThere's no denying that\neverything you said is right.\nBut now I don't know what\nI should believe...	[凱拉薩斯]\n^333333*嘆氣*^000000\n我好困惑……\n不可否認，你說的都是對的。\n可是現在我不知道\n該相信什麼了……
+say	[Kellasus]\nHave you come to\nask me again to teach\nyou Homunculus skills?\nYou're awfully persistent,\nbut I suppose that might be\nhow you became an Alchemist...	[凱拉薩斯]\n你又來拜託我\n教你生命體技能了嗎？\n你還真是執著，\n不過或許你就是這樣\n才當上鍊金術師的吧……
+say	[{*}]\nWell, I sort of came\nhere to ask about that.\nBut first, I heard a rumor\nthat your son was really\nsick for a while...	[{*}]\n嗯，我算是為了這件事來的。\n不過在那之前，我聽說\n你兒子之前病得很重……
+say	[Kellasus]\nY-yes. It's really\ndifficult for me to\ntalk about that time.\nThe thought of losing\nmy boy is too much to bear.\nHe means the world to me...	[凱拉薩斯]\n是、是啊。\n那段日子我實在很難說出口。\n一想到可能失去我的孩子，\n我就無法承受。\n他就是我的全世界……
+say	[Kellasus]\nI was so desperate to\nkeep my boy alive that\nI would have sold my soul\nwithout any regret. I'm more\nthan willing to sacrifice my\nown life for his sake.	[凱拉薩斯]\n那時我為了讓孩子活下去，\n就算出賣靈魂也毫不後悔。\n為了他，\n我甚至願意犧牲自己的性命。
+say	[Kellasus]\nLuckily, my son\nrecovered from his\ndisease and he is very\nhealthy nowadays. But\nwhy are you reminding\nme of something like this?	[凱拉薩斯]\n幸好我兒子的病好了，\n現在非常健康。\n可是你為什麼要\n讓我想起這種事？
+say	[{*}]\nYou're right that the creation\nof Homunculi brings up a moral\nissue. But instead of morals,\nI want to appeal to your sense\nof humanitarianism if I can.	[{*}]\n你說得沒錯，\n創造生命體確實牽涉到道德問題。\n但如果可以，我想訴諸的\n不是道德，而是你的人道精神。
+say	[Kellasus]\nI don't follow.\nWhat exactly\ndo you mean by\nhumanitarianism?	[凱拉薩斯]\n我不懂。\n你說的人道精神\n到底是什麼意思？
+say	[{*}]\nI believe that the\nstudy of Homunculi\ncould help us discover\nthe secret of life. There\nis just too much\npotential to do good to ignore.	[{*}]\n我相信生命體研究\n能幫助我們發現生命的奧秘。\n它能行善的潛力實在太大，\n不能視而不見。
+say	[{*}]\nI'm not interested in\ncreating new creatures or\nplaying God. What I do want\nis the knowledge to cure people\nregardless of the disease. No\nmatter how desperate it may be.	[{*}]\n我對創造新生物、\n扮演神的角色沒有興趣。\n我想要的是不論什麼疾病\n都能治好人的知識。\n不管情況有多絕望都一樣。
+say	[{*}]\nIt may be immoral to\ncreate experimental life\nforms and to sacrifice them,\nbut I'm willing to do that for\nthe people who may need\nthat cure I might discover...	[{*}]\n創造實驗用的生命再犧牲牠們，\n或許是不道德的，\n但為了那些可能需要\n我所發現的療法的人，\n我願意這麼做……
+say	[{*}]\nWhen your son was\nsick, you were willing\nto make sacrifices to see\nthat he recover. But still,\nthere are other people in the\nworld with worse ailments...	[{*}]\n你兒子生病的時候，\n你願意為了他康復\n做出任何犧牲。\n但世上還有其他人\n得了更嚴重的病……
+say	[{*}]\nI want to study\nHomunculi because\nthere's a chance that\nI might be able to bring\nhope to someone's\nhopeless situation...	[{*}]\n我想研究生命體，\n是因為這樣我或許有機會\n為身陷絕境的人\n帶來希望……
+say	[Kellasus]\nI've never...\nI never thought...\nI'm sorry. I need\nsome time alone...	[凱拉薩斯]\n我從來沒……\n我從來沒想過……\n抱歉，我需要一個人靜一靜……
+say	[Kellasus]\nAlthough I admit that\nyou're capabile of learning\nwhat I might be able to teach\nyou about Homunculi, I can't\nin good conscience do it. I'm\nsorry, but please give up.	[凱拉薩斯]\n雖然我承認你有能力\n學會我能教你的生命體知識，\n但我的良心不允許我這麼做。\n很抱歉，請你放棄吧。
+say	[Kellasus]\nHow many times must I tell\nyou? I'm sorry, but I can't teach you anything related to Homunculi.\nIt especially bothers me that you know nothing at all about them...	[凱拉薩斯]\n要我說幾次你才懂？\n很抱歉，跟生命體有關的事\n我什麼都不能教你。\n尤其你對生命體根本一無所知，\n更讓我在意……
+say	[{*}]\nBut while I was gone,\nI spent so much time\nstudying about Homunculi\nfrom these Alchemy experts.\nI guarantee that I'm qualified\nto learn the fundamentals!	[{*}]\n可是我離開的這段時間，\n花了很多心力\n向這些鍊金術專家學習生命體的知識。\n我保證我有資格學習基礎！
+say	[Kellasus]\nExperts...? Ah, you mean\nSkrajjad, Keshibien and\nBroncher. My old colleages.\nAlright. But I'll be the judge\nof whether or not you learned\nanything about Homunculi.	[凱拉薩斯]\n專家……？啊，你是說\n蘇格拉撒德、凱西貝安和布陵澈。\n我以前的同事。\n好吧。不過你到底有沒有學到\n生命體的知識，由我來判斷。
+say	[Kellasus]\nI'm going to give you\nseveral questions, so\nI hope you answer all\nof these correctly.\nAre you ready?	[凱拉薩斯]\n我要問你幾個問題，\n希望你全部都能答對。\n準備好了嗎？
+say	[Kellasus]\nFirst question.\nWhat skill, mastered\nat Skill Level 1, allows\nthe caster to retreat a\nHomunculus, putting it in\nan inert state of hibernation?	[凱拉薩斯]\n第一題。\n哪個技能在技能等級1就能學滿，\n可以讓施展者收回生命體，\n使牠進入休眠般的靜止狀態？
+say	[Kellasus]\nHmm, not bad. So you've\nbeen studying. Now, the second\nquestion. What is the item, whose name indicates a very early stage\nof Homunculus development, used for the Call Homunculus skill?	[凱拉薩斯]\n嗯，不錯嘛。看來你有在用功。\n那麼第二題。\n施展生命體召喚技能時使用的物品，\n名字代表生命體發育的極早期階段，\n那是什麼？
+say	[Kellasus]\nHuh. You got that one\nright too. Alright, third\nquestion. What is the\nname of the skill, mastered\nat Skill Level 5, which allows\nyou to resurrect Homunculi?	[凱拉薩斯]\n咦，這題你也答對了。\n好，第三題。\n能讓生命體復活、\n技能等級5學滿的技能\n叫什麼名字？
+say	[Kellasus]\nSo you have been putting\na lot of effort in studying\nthis. I really admire your\ndedication and it looks like\nyou've got the potential to\nbe a really great Alchemist.	[凱拉薩斯]\n看來你真的花了很多心力研究。\n我非常欣賞你的投入，\n你似乎很有潛力\n成為一位了不起的鍊金術師。
+say	[Kellasus]\nStill, even though you're\nqualified to learn all the\nHomunculus skills, I choose\nnot to teach them based on\nmy own personal principles.\nNothing can change my mind.	[凱拉薩斯]\n不過，即使你有資格\n學習所有生命體技能，\n基於我個人的原則，\n我還是選擇不教。\n什麼都改變不了我的決定。
+say	[Kellasus]\nI admit that I'm proud\nof the progress you've\nmade, but I just can't\nbring myself to be a part\nof what I believe to be an\nabuse of the gift of life.	[凱拉薩斯]\n我承認你的進步讓我很驕傲，\n但我實在無法說服自己\n去參與我認為\n是在濫用生命恩賜的事。
+say	[Kellasus]\nThere's just so much\nrisk! I don't think I can\nbear to be responsible for\nany of the consequences that\nmay come with the existence\nof artificially created life.	[凱拉薩斯]\n風險實在太大了！\n人工創造出來的生命\n可能帶來的任何後果，\n我都承擔不起。
+say	[Kellasus]\nI'm disappointed...\nI really thought you\nhad learned everything\nyou could about Homunculi,\nbut it looks like there are a\nfew gaps in your knowledge.	[凱拉薩斯]\n真令人失望……\n我還以為你已經學會\n生命體的一切知識了，\n看來你的知識還有些缺漏。
+say	[Kellasus]\nHmm... It looks like\nyou still haven't learned\nenough about Homunculi.\nEven if I wanted to teach\nyou, it looks like you're\nnot quite ready to learn...	[凱拉薩斯]\n嗯……看來你對生命體\n還了解得不夠。\n就算我想教你，\n你似乎也還沒準備好……
+say	[Kellasus]\nYou'd be able to get\nthe first question right\nif you were really serious\nabout studying Homunculi.\nYou'd better just give up and\nfind a new alchemic interest.	[凱拉薩斯]\n如果你真的認真研究過生命體，\n第一題應該答得出來才對。\n你還是放棄吧，\n去找別的鍊金術題目研究。
+say	[Kellasus]\nI'm sorry, but\nI refuse to teach\nyou anything related\nto the Homunculus skills.	[凱拉薩斯]\n很抱歉，\n生命體技能相關的任何事，\n我都拒絕教你。
+say	[Kellasus]\nI should feel insulted that\nyou asked me, but once there\nwas a time when I was more\nlike you, so I can understand\nhow you feel. However, my\nviews are much different now...	[凱拉薩斯]\n你這樣問我，我應該覺得被冒犯才對，\n但我以前也曾經跟你很像，\n所以能理解你的心情。\n不過，我現在的想法已經大不相同了……
+say	[Kellasus]\nOh, hello, what\nbrings you this way?\nAs your senior in the\nfield of Alchemy, I can\ngive you some advice if you're stumped by a particular problem...	[凱拉薩斯]\n喔，你好，\n什麼風把你吹來了？\n身為鍊金術界的前輩，\n如果你被什麼問題難倒了，\n我可以給你一些建議……
+menu	Teach me the Homunculus Skills.	請教我生命體技能。
+menu	No, nothing.	不，沒什麼事。
+say	[{*}]\nI want you to\nteach me how to\ncreate a Homunculus.	[{*}]\n我想請你教我\n怎麼創造生命體。
+say	[Kellasus]\n...\nCome again?\nI don't think I heard\nwhat you said quite right.	[凱拉薩斯]\n……\n你說什麼？\n我好像沒聽清楚你剛才說的話。
+say	[{*}]\nI said...\nI want you to\nteach me the skills\nfor Homunculus creation.	[{*}]\n我說……\n我想請你教我\n創造生命體的技能。
+say	[Kellasus]\nAfter all of my talk...\nMy warnings about knowledge\nthat should be forbidden to\nAlchemists, you want to go\nand create a Homunculus?!	[凱拉薩斯]\n我說了那麼多……\n警告你那些鍊金術師不該碰的禁忌知識，\n結果你竟然想去創造生命體？！
+say	[Kellasus]\nPerhaps I never should\nhave mentioned that subject.\nBut I still don't understand why you would suddenly want to \nlearn those skills. Yes, it's\ntrue that I could teach you...	[凱拉薩斯]\n也許我根本不該提起這個話題。\n可是我還是不懂，\n你為什麼突然想學那些技能。\n沒錯，我確實能教你……
+say	[Kellasus]\nBut I refuse to pass down\nmy knowledge of Homunculi\nto anyone for any reason.\nSurely, you must know that\nby now. I'm stupefied that you\neven had the audacity to ask!	[凱拉薩斯]\n但不論任何理由，\n我都拒絕把生命體的知識傳給任何人。\n你現在應該早就知道了吧。\n真不敢相信你竟然有膽開口！
+say	[Kellasus]\nNo? Well, I suppose\nlearning something on\nyour own is good, but\nsometimes it's good to ask\nfor help from those who are\nmore experienced than you.	[凱拉薩斯]\n沒有？嗯，自己摸索學習是好事，\n但有時候向比你有經驗的人\n請教也不錯。
+say	[Kellasus]\nAh, you've returned...\nNow, you must be wondering\nwhy I have been warning you\nabout the dangers of using\nAlchemy to obtain knowledge\nthat should be forbidden.	[凱拉薩斯]\n啊，你回來了……\n你一定在想，\n為什麼我一直警告你\n利用鍊金術取得禁忌知識的危險。
+say	[Kellasus]\nIt is better that you know now\nthan to find out later and not\nbe prepared. There is a skill\nin Alchemy that transgresses\nthe natural laws by creating\nlife not intended by God.	[凱拉薩斯]\n現在知道總比以後毫無準備時\n才發現來得好。\n鍊金術中有一項技能，\n違背了自然法則，\n創造出神不曾安排的生命。
+say	[Kellasus]\nIt is an extremely\ndangerous skill that was\ndeveloped out of human\narrogance. Life is a beautiful\nthing, a precious gift, that\nwe dare not tamper with.	[凱拉薩斯]\n那是出於人類的傲慢\n而發展出來的極度危險技能。\n生命是美麗的事物，\n是珍貴的恩賜，\n我們不該擅自干涉。
+say	[Kellasus]\nMy greatest shame in\nlife is my contribution to\nthat field of knowledge. At\nthat time I was young and\nheadstrong, too proud to\nadmit I was playing God.	[凱拉薩斯]\n我這輩子最大的恥辱，\n就是曾對那個領域有所貢獻。\n那時的我年輕氣盛，\n驕傲得不肯承認\n自己是在扮演神。
+say	[Kellasus]\nI even went so far as to\nbecome the most skilled\nAlchemist in the creation\nof ^FF0000Homunculi^000000. But I've\nchanged my ways. I don't...\nI'll never create one again.	[凱拉薩斯]\n我甚至一度成為\n創造^FF0000生命體^000000最厲害的鍊金術師。\n但我已經改過了。我不……\n我再也不會創造生命體了。
+say	[Kellasus]\nAlchemy is an incredible\nfield of study, and it's great\nthat you've dedicated yourself\nto it, but always remember that\nthis science has great potential for abuse, as well as for good.	[凱拉薩斯]\n鍊金術是很了不起的學問，\n你願意投身其中是好事，\n但要永遠記得，\n這門科學能行善，\n也極可能遭到濫用。
+say	[Kellasus]\nI only fear that your quest\nfor knowledge, your insatiable\ncuriosity to reveal the unknown, may lead you on the path of the\nHomunculus. For your own sake, don't bother considering the idea.	[凱拉薩斯]\n我只怕你對知識的追求、\n想揭開未知的無盡好奇心，\n會把你引上生命體之路。\n為了你自己好，\n連想都別去想。
+say	[Kellasus]\nRemember that all life is\nprecious. If your motives\nare good, and untainted by\nthe desire for fame or fortune,\nand if you work for the greater good of mankind, you'll be fine.	[凱拉薩斯]\n記住，所有生命都很珍貴。\n只要你的動機良善，\n不受名利的慾望污染，\n並且為了全人類的福祉努力，\n就不會有問題。
+say	[Kellasus]\nAh, it's you again.\nSince you're here, let\nme ask you a question.\nWhat exactly do you\nthink of Alchemy?	[凱拉薩斯]\n啊，又是你。\n既然你來了，\n我問你一個問題。\n你覺得鍊金術到底是什麼？
+say	[Kellasus]\nWait. Don't answer\nthat. As someone more\nexperienced in this field,\nI believe that the answer\nto that question is more\ncomplicated than you think.	[凱拉薩斯]\n等等，先別回答。\n身為在這個領域經驗較多的人，\n我認為這個問題的答案\n比你想的還要複雜。
+say	[Kellasus]\nMost people see Alchemists\nas greedy scientists, assuming\nthat we use our skills exclusively for^FFFFFF.^000000the transmutation of gold. Of\ncourse, learning how to do that\nis part of our basic training.	[凱拉薩斯]\n大多數人把鍊金術師\n看成貪婪的科學家，\n以為我們的技術只用在^FFFFFF。^000000點石成金上。\n當然，學習怎麼做到這點\n也是我們基礎訓練的一部分。
+say	[Kellasus]\nBut learning transmutation\nis part of something bigger.\nAll Alchemists must strive to\nharness nature for the good\nof mankind. To do this requires\nthe study of every science.	[凱拉薩斯]\n但學習物質轉化\n只是更大目標的一部分。\n所有鍊金術師都必須\n努力駕馭自然來造福人類。\n要做到這點，就得研究各門科學。
+say	[Kellasus]\nThe fields of Medicine,\nChemistry, Biology, Geology,\nAstronomy, Astrology, Geomancy,\nMathematics, Physics and even\nPhilosophy must all be learned\nby the competent Alchemist.	[凱拉薩斯]\n醫學、化學、生物學、地質學、\n天文學、占星術、風水、\n數學、物理，甚至哲學，\n都是稱職的鍊金術師必須學習的。
+say	[Kellasus]\nOnce you've entered the\nexciting vastness of Alchemy,\nthere is no turning back. Do\nyour best to learn all that you\ncan, and never forget that you have responsibilities to mankind.	[凱拉薩斯]\n一旦踏入鍊金術這片\n令人興奮的浩瀚領域，\n就沒有回頭路了。\n盡你所能去學習，\n永遠別忘了你對人類負有責任。
+say	[Kellasus]\nYou're another\npractitioner of\nAlchemy, aren't you?\nIt's been a long time\nsince I've spoken to\nsuch a young colleague...	[凱拉薩斯]\n你也是鍊金術的修習者吧？\n好久沒跟這麼年輕的同行\n說過話了……
+say	[Kellasus]\nAs your elder colleague,\nI encourage you to focus\non your training. Enlighten\nyourself and satisfy your\ncuriosity by solving the\nriddles of science.	[凱拉薩斯]\n身為你的前輩，\n我鼓勵你專心修練。\n透過解開科學之謎\n來啟發自己、滿足你的好奇心。
+say	[Kellasus]\nBut heed my words...\nThere are secrets of\nscience that must never\nbe discovered by humans.\nDo not be so proud as to\nseek out forbidden truths.	[凱拉薩斯]\n但要記住我的話……\n科學中有些秘密\n是人類永遠不該發現的。\n千萬別驕傲到\n去追尋禁忌的真理。
+say	[Kellasus]\nGood luck in your\nstudies, and I hope\nyou never use your\nsearch for answers as\nan excuse to give in to\ngreed and obsession.	[凱拉薩斯]\n祝你研究順利，\n希望你永遠不要拿追尋答案當藉口，\n向貪婪和執念低頭。
+say	[Kellasus]\nHmm. Who decides what\nis right and wrong? What is\nmeant to be known and what\nsecrets were never intended\nfor mankind to understand?	[凱拉薩斯]\n嗯。是誰來決定對與錯？\n什麼是人類該知道的，\n什麼又是從來就不打算\n讓人類理解的秘密？
+say	[Kellasus]\nThere are many who would\nagree that God alone wields\nauthority over life and death.\nBut Alchemy does provide\na way for the audacious...	[凱拉薩斯]\n很多人都同意\n只有神才握有生死的權柄。\n但鍊金術確實為大膽的人\n提供了一條路……
+say	[Skrajjad]\nI've taught you everything\nI can about the Homunculi.\nI hope that I've been of some\nhelp in your quest for knowledge and understanding of our universe.	[蘇格拉撒德]\n我能教你的生命體知識\n都已經教給你了。\n希望在你追求知識、\n探索這個世界的路上，\n我多少幫上了一點忙。
+say	[Skrajjad]\nIf you haven't already done\nso, please visit Keshibien,\nmaster of the Call Homunculus\nskill. He's a kind person who's\nalways willing to go out of his\nway to help young scientists.	[蘇格拉撒德]\n如果你還沒去過，\n請去找凱西貝安，\n他是生命體召喚技能的大師。\n他人很好，總是很樂意\n幫助年輕的科學家。
+say	[Skrajjad]\nAh, you're the one\nwho had the courage\nto ask Kellasus to teach\nyou Alchemy. I must say\nthat I admire your attitude,	[蘇格拉撒德]\n啊，你就是那個\n有勇氣拜託凱拉薩斯\n教你鍊金術的人。\n我得說，我很欣賞你的態度，
+say	young lad. Now, don't worry...	年輕人。好了，別擔心……
+say	young lass. Now, don't worry...	小姑娘。好了，別擔心……
+say	[Skrajjad]\nI understand how you\nmust feel after Kellasus\nrefused to teach you his\nmethods, but that does not\nmean that you'll never learn\nhow to create a Homunculus.	[蘇格拉撒德]\n凱拉薩斯拒絕教你他的方法，\n我能理解你的心情，\n但這不代表你永遠學不會\n怎麼創造生命體。
+say	[Skrajjad]\nI believe you'll be able to learn what you desire if you manage to\ntrain under all of the Homunculus experts. When you show how serious\nyou are about this, then Kellasus might change his mind about you.	[蘇格拉撒德]\n我相信只要你能跟著\n所有生命體專家修練，\n就能學到你想學的。\n等你展現出你有多認真，\n凱拉薩斯說不定就會改變主意。
+say	[Skrajjad]\nLet give teach you my\nHomunculus specialty,\nthe ^FF0000Vaporize^000000 skill. Actually,\nit's useless without Kellasus's\ntechnique, but it should be a\ngood enough starting point.	[蘇格拉撒德]\n讓我來教你我的生命體專長，\n^FF0000安息^000000技能。\n其實沒有凱拉薩斯的技術，\n這技能根本沒用，\n不過當作起點應該夠了。
+say	[Skrajjad]\nThe Vaporize skill\nis an Alchemist skill\nthat deals solely with\nHomunculi. Vaporize is\nmastered at Skill Level 1.	[蘇格拉撒德]\n安息是專門用在生命體上的\n鍊金術師技能。\n安息在技能等級1就能學滿。
+say	[Skrajjad]\nThis skill allows you to\nreduce your Homunculus\nto vapor so that it is in an\ninert chemical state. It's\nvery similar to hibernation\nwhen you think about it.	[蘇格拉撒德]\n這個技能能把你的生命體\n化為氣體，\n讓牠處於靜止的化學狀態。\n仔細想想，\n其實跟冬眠非常相似。
+say	[Skrajjad]\nNow, if you want to\nbring back a vaporized\nHomunculus, you will need\nto know the ^FF0000Call Homunculus^000000\nwhich you can learn from\nKeshibien. Just remember...	[蘇格拉撒德]\n如果想把化為氣體的生命體叫回來，\n你就得會^FF0000生命體召喚^000000，\n這可以跟凱西貝安學。\n只是要記住……
+say	[Skrajjad]\nHomunculi are living\ncreatures, so don't go\nand vaporize and recall\nthem recklessly. That sort\nof behavior would be inhumane.	[蘇格拉撒德]\n生命體是活生生的生物，\n別隨隨便便就把牠們\n收起來又叫出來。\n那樣做太不人道了。
+say	[Skrajjad]\n''Show respect for all life\nforms.'' That's the creed\nfor the Homuculus expert.\nNow go and find ^FF0000Keshibien^000000\nso that he can teach you\nthe Call Homunculus skill.	[蘇格拉撒德]\n「尊重一切生命。」\n這是生命體專家的信條。\n好了，去找^FF0000凱西貝安^000000，\n讓他教你生命體召喚技能吧。
+say	[Skrajjad]\nGood luck in\nyour studies\nand I hope you\nfind the answers\nthat you are seeking.	[蘇格拉撒德]\n祝你研究順利，\n希望你能找到\n你所追尋的答案。
+say	[Skrajjad]\nAlchemy is wondrous...\nIt incorporates every\nscience and many other\nfields of knowledge that\nit's not enough to be jack\nof all trades... No...	[蘇格拉撒德]\n鍊金術真是奇妙……\n它融合了每一門科學\n以及其他許多領域的知識，\n光是樣樣通還不夠……不……
+say	[Skrajjad]\nIn a sense, you must\nbe a master of all trades\nto be proficient in Alchemy.\nBut it's incredibly rewarding to those of us who never stop asking\nhow and why our world works.	[蘇格拉撒德]\n某種意義上，\n想精通鍊金術就得樣樣精。\n不過對我們這些\n不斷追問世界如何運作、為何運作的人來說，\n這是非常值得的。
+say	[Keshibien]\nI hope that you\ncan make good use\nof what I've taught you.\nI'm glad that I was able\nto contribute something to\nyour learning of Alchemy.	[凱西貝安]\n希望你能好好運用\n我教你的東西。\n很高興我能為你學習鍊金術\n盡一點心力。
+say	[Keshibien]\nNow, the only person qualified\nto teach you the Homunculus\nResurrection skill is Brocher.\nHe's... He's a character, but\nhe's also a great teacher.	[凱西貝安]\n接下來，唯一有資格\n教你復活生命體技能的人是布陵澈。\n他這個人……很有個性，\n但也是很棒的老師。
+say	[Keshibien]\nNow...\nWhere could he be?\nI know he likes to drink,\nso maybe you can find him\nsome place where they serve\nalcohol in Lighthalzen?	[凱西貝安]\n那麼……\n他會在哪裡呢？\n我知道他愛喝酒，\n也許你可以在里希塔樂鎮\n有賣酒的地方找到他？
+say	[Keshibien]\nOh! You must be the\none Skrajjad told me\nabout. So you've come\nso I can teach you the\nCall Homunculus skill?	[凱西貝安]\n喔！你一定就是\n蘇格拉撒德跟我提過的那個人。\n你是來讓我教你\n生命體召喚技能的吧？
+say	[Keshibien]\nFirst of all, it's always\na pleasure to meet another\ncolleague. I'm Keshibien, and\nalthough I'm an expert on this\nparticular skill, overall I'm just a run of the mill Alchemist.	[凱西貝安]\n首先，能認識另一位同行\n總是很令人開心。\n我是凱西貝安，\n雖然我是這個技能的專家，\n但整體來說只是個普通的鍊金術師。
+say	[Keshibien]\nAnyway, the Call Homunculus\nskill requires knowledge of the\nVaporize skill and is mastered\nat Skill Level 1. This skill allows you to summon a Homunculus.\nPretty simple so far, right?	[凱西貝安]\n總之，生命體召喚技能\n需要先學會安息技能，\n在技能等級1就能學滿。\n這個技能能讓你召喚生命體。\n到目前為止很簡單吧？
+say	[Keshibien]\nNow, you can summon a\nvaporized Homunculus if\nyou happen to have one.\nOtherwise, you can just\ncreate one through using\nthis skill and these items...	[凱西貝安]\n如果你剛好有化為氣體的生命體，\n就可以把牠召喚出來。\n不然的話，你也可以用這個技能\n加上這些物品創造一隻……
+say	[Keshibien]\n^FF00001 Embryo^000000,\n^FF00001 Glass Tube^000000,\n^FF00001 Seed of Life^000000 and\n^FF00001 Morning Dew of Yggdrasil^000000.	[凱西貝安]\n^FF00001個 艾普理歐^000000、\n^FF00001個 生化試管^000000、\n^FF00001個 生命的種子^000000和\n^FF00001個 天地樹露水^000000。
+say	[Keshibien]\nWell, that's all the\ntechnical information\nI have to share with you.\nAlways remember to treat\nyour Homunculus well. Eh,\nonce you summon one, anyway.	[凱西貝安]\n好，我能分享的技術資訊\n就這些了。\n要永遠記得好好對待你的生命體。\n呃，等你召喚出來以後啦。
+say	[Keshibien]\nBut before you can do\nthat, you need to learn\nthe techniques that only\nKellasus can teach you.\nFor now, go to ^FF0000Broncher^000000\nand learn from him, okay?	[凱西貝安]\n不過在那之前，\n你得先學會只有凱拉薩斯\n才能教你的技術。\n現在，先去找^FF0000布陵澈^000000\n跟他學習，好嗎？
+say	[Keshibien]\nBroncher happens\nto specialize in the\nHomunculus Resurrection\nskill. You should be able to\nfind him somewhere in town,\nthough I'm unsure where...	[凱西貝安]\n布陵澈剛好專精\n復活生命體技能。\n你應該能在鎮上某處找到他，\n不過我不確定在哪裡……
+say	[Keshibien]\nAnyway, it was really\nnice to meet you. Hopefully,\nyou'll be able to learn how\nto fully use a Homunculus\nsomeday soon. Still, you'll\nneed to convince Kellasus...	[凱西貝安]\n總之，很高興認識你。\n希望你不久後就能學會\n完全駕馭生命體。\n不過，你還得先說服凱拉薩斯……
+say	[Keshibien]\nHello there~\nYou must be from\nRune-Midgarts, right?\nIt's nice to meet you.	[凱西貝安]\n你好～\n你一定是從\n盧恩-米德加茲來的吧？\n很高興認識你。
+say	[Keshibien]\nI hear that the\nAlchemists from\nover there are pretty\nskilled. I wonder if I'll\never get the chance to\ncollaborate with any of them...	[凱西貝安]\n聽說那邊的鍊金術師\n都很厲害。\n不知道我有沒有機會\n跟他們合作……
+say	[Broncher]\nYou again? Didn't I already\nteach you the Homunculus\nResurrection skill? Come\non, there's nothing else\nI can do for you. Lemme\nenjoy myself here...	[布陵澈]\n又是你？我不是已經\n教過你復活生命體技能了嗎？\n拜託，我已經沒別的能幫你了。\n讓我在這裡好好享受……
+say	[Broncher]\nIf you didn't already,\ngo and bother Kellasus\nand get him to teach you the\nbasic Homunculus techniques.\nNow go away, you're sobering\nme up! Go on, get outta here!	[布陵澈]\n你要是還沒去，\n就去煩凱拉薩斯，\n讓他教你生命體的基礎技術。\n快走開，你害我都醒酒了！\n快點，滾出去！
+say	[Broncher]\n^333333*Hiccup!*^000000\nOh man...\nOh man, this stuff\nis great! Yeah. Yeah,\nthis really hits the spot.	[布陵澈]\n^333333*嗝！*^000000\n喔天啊……\n喔天啊，這玩意兒真棒！\n對，對，\n就是這個味道。
+say	[Brocher]\nHoly crap! Y-you're that\nAlchemist that Skrajjad\ntold me to expect! Wha--?\nYou already visited Keshibien?\nCrap! I thought you wouldn't\nget here for another... Hour!	[布陵澈]\n糟了！你、你就是蘇格拉撒德\n叫我等的那個鍊金術師！\n什——？\n你已經去找過凱西貝安了？\n糟糕！我還以為你\n還要再……一個小時才會到！
+say	[Broncher]\nOh, forget sobering.\nI'll just teach you the\n^FF0000Homunculus Resurrection^000000\nskill. It's one of the last\nskills you need to learn\nfor Homunculi, anyway.	[布陵澈]\n喔，醒酒就算了。\n我直接教你\n^FF0000復活生命體^000000技能吧。\n反正這也是生命體\n你最後要學的技能之一。
+say	[Broncher]\nYes, you can literally\nbring Homunculi back\nfrom the dead. Oh, and you\nshould know that this skill is\nmastered at Skill Level 5.	[布陵澈]\n對，你真的可以\n讓生命體起死回生。\n喔，還有你要知道，\n這個技能在技能等級5學滿。
+say	[Broncher]\nTo bring your\nHomunculus back from\nthe dead, you just push\nthis button, the one that's\nlabeled, ''Homunculus\nResurrection.'' Easy, right?	[布陵澈]\n要讓你的生命體起死回生，\n只要按下這個按鈕，\n上面寫著「復活生命體」那個。\n簡單吧？
+say	[Broncher]\nWell, lesson's over.\nYou know everything you\nneed to know about using\nHomunculus Resurrection.\nBut you still need Kellasus\nto teach you the fundamentals.	[布陵澈]\n好，下課。\n使用復活生命體\n需要知道的你都知道了。\n不過你還是得讓凱拉薩斯\n教你基礎才行。
+say	[Broncher]\nWithout those basic\ntechiques, everything\nyou've studied from us\nwill be for nothing. So...\nLots of luck convincing\nKellasus to teach you.	[布陵澈]\n沒有那些基礎技術，\n你跟我們學的一切\n都會白費。所以……\n祝你好運，\n希望你說服得了凱拉薩斯。
+say	[Broncher]\nNow leave alone\nand let me enjoy\nall of this alcohol\nin solitude, alright?	[布陵澈]\n好了，別煩我，\n讓我一個人\n好好享受這些酒，行吧？
+say	[Broncher]\n^333333*Hiccup~*^000000\nOh yeah, this is\nthe stuff! I call it...\nMy ''Anti-Sobriety''\nformula! Can't think\nof a finer thing created...	[布陵澈]\n^333333*嗝～*^000000\n喔耶，就是這個！\n我叫它……\n我的「反清醒」配方！\n想不到還有更棒的發明了……
+say	[Koring]\nMy daddy is the bestest\nAlchemist! He's sooooo\nsmart, and I never heard\nhim be wrong before!	[寇凌]\n我爸爸是最最最棒的鍊金術師！\n他超～～級聰明，\n我從來沒聽過他說錯話！
+say	[Koring]\nDaddy's been thinking\na lot lately and I don't\nknow why. Daddy gets \nreally serious when he's \nworried about something.	[寇凌]\n爸爸最近一直在想事情，\n我也不知道為什麼。\n爸爸擔心什麼的時候\n就會變得好嚴肅。
+say	[Koring]\nHe's always trying hard\nto make me happy and to \nhelp me when I have problems.\nLike the time I was really sick...	[寇凌]\n爸爸總是很努力讓我開心，\n我有困難的時候也會幫我。\n像我生了重病那一次……
+say	[Koring]\nDaddy did his best to make\nsome medicine to help me, \nand he looked all over for any\ndoctor who could cure me. For\na while, I was really scared,\nbut my Daddy never gave up.	[寇凌]\n爸爸拚命做藥想幫我，\n還到處去找能治好我的醫生。\n有一陣子我真的好害怕，\n可是爸爸從來沒有放棄。
+say	[Koring]\nHe might be a little\ngrumpy now, but my \nDaddy is still the best!\nI hope he feels better soon.	[寇凌]\n雖然爸爸現在有點不開心，\n可是爸爸還是最棒的！\n希望他快點好起來。
+say	[Koring]\nHow did my Daddy get\nso smart? I wish I could\nlearn things as fast as\nhim so that I can be an\nAlchemist too when I grow up!	[寇凌]\n爸爸怎麼會那麼聰明呢？\n真希望我也能像他一樣學得那麼快，\n這樣長大以後\n我也能當鍊金術師！
+say	[Beninne]\nYou've met my husband,\nKellasus? He's either a\nvery stubborn or determined\nman, depending on how you\nwant to look at it. Once his\nmind's made up, he won't budge!	[貝妮內]\n你見過我先生凱拉薩斯了？\n看你怎麼想，\n他這個人不是非常固執，\n就是非常有決心。\n一旦下定決心，就絕不動搖！
+say	[Beninne]\nHe's a very good husband\nand father, but I feel like it\ntakes the entire world to\nchange his mind once he's \nconvinced that he's right\nabout something.	[貝妮內]\n他是很好的丈夫和父親，\n可是一旦他認定自己是對的，\n我覺得就算全世界出馬\n也很難改變他的想法。
+say	[Beninne]\nOf course, if you manage\nto prove him wrong, he will\ndo everything he can to make\nup for it. Kellasus has been\nlike that since I first met him.	[貝妮內]\n當然，如果你能證明他錯了，\n他就會竭盡所能去彌補。\n從我第一次認識凱拉薩斯起，\n他就是這樣的人。
+say	[Beninne]\nIt feels so nice to\nhave someone like that\nto be protective of you.\nKellasus loves his work,\nbut he loves his family even\nmore. Amazing, isn't it?	[貝妮內]\n有這樣一個人保護自己，\n感覺真的很好。\n凱拉薩斯熱愛他的工作，\n但他更愛他的家人。\n很了不起吧？
+say	[Beninne]\nMost people think that\nbeing a scientist's wife\nwould be so difficult. I must\nbe lucky that my husband is\nsuch a good family man, even\nthough he may be an Alchemist.	[貝妮內]\n大多數人都覺得\n當科學家的太太一定很辛苦。\n我先生雖然是鍊金術師，\n卻是個很顧家的好男人，\n我一定是很幸運吧。
+say	[Nannan]\nYou know, I always thought that all Alchemists were bookish,\nscholarly types, their faces always buried in books and studying. But\nI managed to find one who doesn't fit that nerdy stereotype at all.	[村民]\n你知道嗎，我一直以為\n鍊金術師都是書呆子學者，\n整天把臉埋在書裡用功。\n不過我還真的找到一個\n完全不符合這種書呆子印象的人。
+say	[Nannan]\nThis guy, what's-his-face,\nBroncher, is always wasting\nhis time drinking. I guess he discovered the secret of turning\nwater into Grade A booze. But at least he's not the stuffy type.	[村民]\n那傢伙，叫什麼來著，布陵澈，\n老是把時間浪費在喝酒上。\n我猜他大概發現了\n把水變成頂級好酒的秘密。\n不過至少他不是那種古板的人。
+say	[Nannan]\nI don't know how much\nhelp he'd be to an aspiring\nAlchemist, but in my opinion,\nthe man is a fully fledged\ngenius! At least, compared\nto a street guy like me...	[村民]\n我不知道他對想當鍊金術師的人\n能幫上多少忙，\n但在我看來，\n那傢伙根本就是個十足的天才！\n至少跟我這種市井小民比起來……
+say	[Alchemist]\nOut of all humans,\nI believe Kellasus is\nthe one who has come\nclosest to discovering\nthe secrets of life. He\nnever fails to amaze me...	[鍊金術師]\n在所有人類當中，\n我相信凱拉薩斯是最接近\n揭開生命奧秘的人。\n他總是讓我驚嘆不已……
+say	[Alchemist]\nI'm also impressed by the\nfact that he doesn't let his\nwork keep him from being the\nbest father and husband that\nhe can for his family. He's\nan example for all of us.	[鍊金術師]\n更讓我佩服的是，\n他從不讓工作妨礙他\n為家人當個最好的父親和丈夫。\n他是我們所有人的榜樣。
+say	[Alchemist]\nKellasus really is\nan amazing person.\nThere isn't one Alchemist\nthat I know who doesn't look\nup to him in the realms of\nboth science and personal life.	[鍊金術師]\n凱拉薩斯真的是很了不起的人。\n在我認識的鍊金術師當中，\n不論是在科學上還是為人處世上，\n沒有一個人不敬仰他。
+say	[Roberto]\nOoh, you're from my home town!\nNice to see you!\nHow are you?\nAh! That arrow!\nYou made it, didn't you!	[羅伯托]\n喔喔，你是從我故鄉來的！\n很高興見到你！\n你好嗎？\n啊！那支箭！\n是你自己做的吧！
+say	[Roberto]\nHaha...!\nDo you think it's a lot better?\nHaha... anyways, I am glad.\nCome back with once in a while\nwith news from home.\nThen byebye~	[羅伯托]\n哈哈……！\n你覺得有好很多嗎？\n哈哈……總之，我很高興。\n有空要常回來，\n帶點故鄉的消息給我。\n那就掰掰囉～
+say	[Roberto]\nEh!\n \nYou are...	[羅伯托]\n咦！\n \n你是……
+say	[Roberto]\nYou brought them!\nThank you very much.\nThen, as I promised, I will teach you the skill.	[羅伯托]\n你帶來了！\n真是太感謝了。\n那麼，就照約定教你技能吧。
+say	[Roberto]\nNo need to worry about arrows now.\nOh, and did you happen to see\nsomeone called Jason in Payon?\nBe careful. He is a\nferocious one.	[羅伯托]\n以後不用再為箭煩惱了。\n喔，對了，你在斐揚有沒有遇到\n一個叫葛豪的人？\n要小心，\n他是個兇狠的傢伙。
+say	[Roberto]\nYou just have to be careful of Jason in Payon.\nRemember.\nThen bubye~ Thank you for the presents~	[羅伯托]\n你只要小心斐揚的葛豪就好。\n記住喔。\n那就掰掰～謝謝你的禮物～
+say	[Roberto]\nAn archer in Morocc!?\nNice to see you! Meeting a fellow\narcher in a place like this! *sniffsniff*!\nI came alone to Morocc..\nbut I was a newcomer, and the pressure... waaah~\nI was very lonely~	[羅伯托]\n夢羅克的弓箭手！？\n很高興見到你！\n竟然能在這種地方遇到弓箭手同伴！*吸吸鼻子*！\n我一個人來到夢羅克……\n可是我是新來的，壓力好大……哇啊～\n我好寂寞喔～
+menu	It must be hard. It's ok have faith.	一定很辛苦吧。沒關係，要有信心。
+menu	Keep suffering.	繼續受苦吧。
+say	[Roberto]\nYes. Thank you...\nYou must be having a hard\ntime in a place like this.\nIsn't it hard to find arrows?\nThat's why I make my own.	[羅伯托]\n嗯。謝謝你……\n待在這種地方，\n你一定也過得很辛苦吧。\n箭是不是很難找？\n所以我都自己做箭。
+menu	Eh, really?!	咦，真的嗎？！
+say	[Roberto]\nYeah! I gather different items\nand make arrows using them.\nIt is a useful skill to help me\nsurvive alone in this tough world.\nIf you'd like, I can teach you.	[羅伯托]\n對啊！我會收集各種物品，\n用它們來做箭。\n要在這個嚴苛的世界獨自生存，\n這是很實用的技能。\n你想學的話，我可以教你。
+menu	That would be wonderful.	那就太好了。
+say	[Roberto]\nBut.. I can't do it for free.\nNothing is free in this world~\nMmm... How about this?\nYou bring me what I ask for.\nThen I will teach you the skill.	[羅伯托]\n不過……我不能免費教。\n這世界上沒有白吃的午餐～\n嗯……這樣吧？\n你把我要的東西帶來，\n我就教你這個技能。
+say	[Roberto]\nI've been very lonely since I left my hometown.\nI would like to treat my homesickness\nwith things from there.\nBring me 20 Resins from the trees in the \nPayon forest, and 1 Red Potion\nsold in the store.	[羅伯托]\n離開故鄉以後，我一直很寂寞。\n我想用故鄉的東西\n來治治我的思鄉病。\n幫我帶20個斐揚森林樹上的枯木汁，\n還有1瓶商店賣的紅色藥水來。
+say	[Roberto]\nAlso, 13 Trunks from the Willows that\nlive near the Payon Forest,\n41 Pointed Scale,\n7 Mushroom Spores.\nIf you bring me all of these,	[羅伯托]\n另外，還要13個\n住在斐揚森林附近的樹精的瑪哪樹枝、\n41個鱗片梗、\n7個香菇芽孢。\n只要你把這些全部帶來，
+say	[Roberto]\nI will teach you the skill.\nThen.. I'll be waiting.\nFor news from our home.	[羅伯托]\n我就教你這個技能。\n那麼……我會等你的。\n等你帶來故鄉的消息。
+say	[Roberto]\n...hey {*}.\n...be careful at night.	[羅伯托]\n……嘿，{*}。\n……晚上要小心喔。
+say	[Roberto]\nHmm... Do you\nhave something to say?\nI have nothing.\nDifference in levels\ncuts off conversations.	[羅伯托]\n嗯……你有話要說嗎？\n我沒什麼好說的。\n等級差太多，\n話就聊不下去了。
+say	[?]\nEh... First time seeing an archer or something?\nJust go where you were going.\nI only talk to high level archers.\nWon't open my mouth otherwise!	[？]\n呃……第一次看到弓箭手還是怎樣？\n你要去哪就去哪吧。\n我只跟高等級的弓箭手說話。\n不然我一句話都不會說！
+say	[Jason]\nEh, we meet again.\nEhhhh so weird.\nWhenever I see someone again\nI start eh-ing a lot.\nEhhh... anyways nice to see you again.\nEhhhh... don't come any more ehh...	[葛豪]\n呃，我們又見面了。\n呃～～好奇怪。\n每次再見到別人，\n我就會一直「呃」。\n呃～～總之很高興又見到你。\n呃～～別再來了呃……
+say	[Jason]\nDarn... my wound isn't healing.\nBleh.. I was too careless... \nto become like this.. err...\nBut still, hurting me like this\ngiving me so many injuries...	[葛豪]\n可惡……傷口一直好不了。\n呸……我太大意了……\n才會變成這樣……呃……\n可是，竟然把我傷成這樣，\n害我受了這麼多傷……
+say	What should I do about Roberto.\nMmmm... Ah!\nYou? How long have you been there?\nMmm... very high level.\nSomeone like you would definitely be\nable to know how to use Arrow Repel.	羅伯托那傢伙該怎麼辦才好。\n嗯……啊！\n你？你在那裡多久了？\n嗯……等級很高嘛。\n像你這樣的人，一定\n知道怎麼使用衝鋒箭吧。
+menu	Teach me.	教我吧。
+say	[Jason]\n...you're kidding, right?\nOh my, you don't even know\nArrow Repel at that level?\nYou're a strange person.	[葛豪]\n……你在開玩笑吧？\n天啊，都這個等級了\n竟然還不會衝鋒箭？\n你真是個怪人。
+say	[Jason]\n(Jason was in the lala land.)	[葛豪]\n（葛豪正在神遊中。）
+say	[Jason]\nWell, ok. I'll teach you what\nArrow Repel is.	[葛豪]\n好吧，好吧。\n我就教你什麼是衝鋒箭。
+say	[Jason]\nArrow Repel is a skill that allows you to\npush the opponent away as soon as you attack.\nYou can only use it when you aim exactly\nat the target. But unlike magic, \nit doesn't de-spell.	[葛豪]\n衝鋒箭這個技能，\n能在攻擊的同時把對手擊退。\n只有在準確瞄準目標時才能使用。\n不過它跟魔法不同，\n不會被解除。
+say	[Jason]\nIt is very useful for an archer\nthat is weak in close ranges.\nIf you would like to learn,\ncome find me again.\nThere are some necessary materials.	[葛豪]\n對近距離作戰較弱的弓箭手來說，\n這招非常有用。\n想學的話，再來找我吧。\n需要準備一些材料。
+say	[Jason]\nFirst, because you must modify a bow\nbring a crossbow you do not use.\n10 Tentacles, 10 Bill of Birds,\n3 Yoyo Tails.. these are very elastic.\nAlso, 2 Emeralds. And last but not least...\n36 bottles of Banana Juice that I love!	[葛豪]\n首先，因為必須改造弓，\n帶一把你沒在用的十字弓來。\n10個觸鬚、10個鳥嘴、\n3個猴子尾巴……這些都很有彈性。\n還有2個綠寶石。最後也是最重要的……\n36瓶我最愛的香蕉汁！
+say	[Jason]\n......Ehem!\nIf you bring all of these,\nI shall teach you Arrow Repel.\nThen, see you again.\n(I'm going to be mad if you don't bring the Banana Juice.)	[葛豪]\n……咳咳！\n只要你把這些都帶來，\n我就教你衝鋒箭。\n那就下次見了。\n（你要是沒帶香蕉汁來，我會生氣喔。）
+say	[Jason]\nOk! Perfect!\nI shall teach you the nationally\nrenowned skill, Arrow Repel!	[葛豪]\n好！完美！\n我就來教你這個\n全國聞名的技能，衝鋒箭！
+say	[Jason]\nOh, works better than I expected!\nWon't be needing to modify the bow!\nYou can take this back~\nAnd enjoy using your newly inherited\nskill in fields and dungeons!\nHe~heh~!	[葛豪]\n喔，比我想的還要順利！\n不需要改造弓了！\n這個還你～\n好好在原野和地下城裡\n享受你剛傳承到的技能吧！\n嘿～嘿～！
+say	[Jason]\nMmm... too bad.\nYou are missing some things.\nOnce again, you need 2 Emeralds,\n3 Yoyo Tails, 10 Tentacles,\n10 Bill of Birds, and last but\nnot least 36 bottles of Banana juice!	[葛豪]\n嗯……真可惜。\n你少了一些東西。\n再說一次，你需要2個綠寶石、\n3個猴子尾巴、10個觸鬚、\n10個鳥嘴，最後也是最重要的，\n36瓶香蕉汁！
+say	[Jason]\nMake sure you have all of them and come again!	[葛豪]\n確認東西都帶齊了再來吧！
+say	[Jason]\nOoh... you are an archer.\nIf you try a little more\nyou will have a great\nreputation as an archer!\nExert yourself!	[葛豪]\n喔……你是弓箭手啊。\n再加把勁的話，\n你就會成為很有名望的弓箭手！\n努力吧！
+say	[?]\nWhat does life need from\na lonely lad like me?	[？]\n像我這種寂寞的小伙子，\n人生還需要什麼呢？
+say	[???]\nErrrrrrr...	[？？？]\n呃呃呃呃呃……
+say	[Killtin]\nAh yes, that's why you\nlook so familiar. You're\nof those to whom I've taught\nthe ^990099Venom Knife^000000 skill. So, what\nbrings you to me this time?	[基爾汀]\n啊，對了，難怪你看起來這麼眼熟。\n你是我教過^990099毒刃^000000技能的人之一。\n那麼，這次又是什麼事找我？
+say	[Killtin]\nWhat's that...?!\nYou want me to teach\nit to you once again?\nIt's a shame you've forgotten,\nbut I suppose it can't be helped. Alright, alright, I'll teach you.	[基爾汀]\n什麼……？！\n你要我再教你一次？\n你竟然忘了，真可惜，\n不過大概也沒辦法。\n好啦好啦，我教你。
+say	[Killtin]\nFirst, you need to equip\na Knife class weapon, and\nthen cast Envenom on your\nknife. Throwing the blade?\nThat's all in the wrist. Now,\nwatch me closely and take note.	[基爾汀]\n首先，你要裝備短劍類武器，\n然後對短劍施展施毒。\n投擲刀刃？\n全靠手腕的力道。\n好，仔細看我做，記清楚。
+say	[Killtin]\nYou see? Having\ngood form is essential\nto performing flawless\ntechnique. Always basics\nbefore the specifics. Now,\nwhy don't you give it a try?	[基爾汀]\n看到了嗎？\n要施展完美的技巧，\n正確的姿勢是關鍵。\n先打好基礎，再談細節。\n來，你試試看吧？
+say	[Killtin]\nGood... Very good...\nPerfect form. Yes...\nHmm. Are you sure that\nyou forgot how to do this\nskill? I suppose that all you\nneeded was a quick refresher.	[基爾汀]\n好……非常好……\n姿勢完美。沒錯……\n嗯。你確定你真的忘了\n怎麼用這個技能？\n看來你只是需要稍微複習一下。
+say	[Killtin]\nAlright, I think it's\nsafe to say that you've\nmastered the Venom Knife\nskill. Leave me now, and\nalways fight for the honor\nof the Assassin Guild!	[基爾汀]\n好，我想可以說\n你已經精通毒刃技能了。\n去吧，永遠要為了\n刺客公會的榮譽而戰！
+say	[Killtin]\nSo how has that\n^990099Venom Knife^000000 skill\nbeen working for you?\nBe careful, and make sure\nthat your victims always\ndeserve what you give them!	[基爾汀]\n那麼，^990099毒刃^000000技能\n用起來怎麼樣？\n小心點，並且確保\n你的目標都是罪有應得！
+say	[Killtin]\nSo you've learned all of\nthe specialized Assassin\nskills, eh? Don't let yourself\nbecome overconfident. Strive\nfor even greater strength for\nthe Assassin Guild's honor.	[基爾汀]\n看來你已經學會\n所有刺客專屬技能了是吧？\n別讓自己過度自信。\n為了刺客公會的榮譽，\n努力追求更強大的力量吧。
+say	[Killtin]\nHm? Ah, you're definitely\na member of the Assassin\nGuild. Great, you've come\njust at the right time.	[基爾汀]\n嗯？啊，你肯定是\n刺客公會的成員。\n太好了，你來得正是時候。
+say	[Killtin]\nOur guildmaster recently\nsucceeded in developing two\nnew skills for Assassins. I've\nbeen charged with the task of\nteaching these new skills to\nall the members of our guild.	[基爾汀]\n我們的公會會長最近\n成功開發出兩項刺客新技能。\n我奉命負責\n把這些新技能\n教給公會的所有成員。
+menu	New skills?	新技能？
+say	[Killtin]\nThat's right, {*}.\nThe first skill specifically\nenhances the Sonic Blow\nskill, and the second skill\nis a long range attack that's\nnamed ''^990099Venom Knife^000000.''	[基爾汀]\n沒錯，{*}。\n第一項技能專門強化音速投擲，\n第二項技能則是\n名為「^990099毒刃^000000」的遠距離攻擊。
+say	[Killtin]\nIf you have any questions,\nfeel free to ask me about\nany of these new skills. It's\nmy job to teach you as much\nas I can about them.	[基爾汀]\n如果你有任何問題，\n儘管問我這些新技能的事。\n盡可能把它們教給你\n就是我的工作。
+menu	^0000FFSonic Blow Enhancement^000000	^0000FF音速投擲強化^000000
+menu	^990099Venom Knife^000000	^990099毒刃^000000
+menu	Continue Conversation	繼續對話
+say	[Killtin]\nIf you've been an Assassin\nfor a while, then you must\nbe familiar with the Sonic\nBlow skill, which inflicts 8\npowerful strikes at an enemy\nin one blindingly fast attack.	[基爾汀]\n如果你當刺客有一段時間了，\n一定很熟悉音速投擲這個技能，\n它能以快到看不清的一擊，\n對敵人造成8次強力打擊。
+say	[Killtin]\nHowever, due to the speed\ninvolved in that skill, Sonic\nBlow isn't as accurate as it\ncan be. After years of testing\nand research, our guildmaster\ndeveloped a way to fix this.	[基爾汀]\n不過，由於這個技能速度太快，\n音速投擲的命中率\n不如理想中那麼高。\n經過多年的測試與研究，\n我們的公會會長找到了解決方法。
+say	[Killtin]\nHe created a new skill\nnamed ''Sonic Acceleration''\nthat Assassins can cast on\nthemselves in order to quickly\ndetect and accurately strike\nthe target's fatal points.	[基爾汀]\n他創造了一項名為\n「超音速投擲」的新技能，\n刺客可以對自己施展，\n迅速察覺並準確打擊\n目標的要害。
+say	[Killtin]\nIn effect, Sonic Acceleration\nroughly doubles the damage\nthat you can inflict with the\nSonic Blow. If you use Sonic\nBlow pretty often, then this\nskill will be pretty useful.	[基爾汀]\n實際上，超音速投擲\n大約能讓音速投擲的傷害加倍。\n如果你很常用音速投擲，\n這個技能會非常有用。
+say	[Killtin]\nI suggest that you learn\nthe Venom Knife skill from\nme first. Then, you can talk\nto Esmille, the beautiful\nAssassin Cross right next to me, to learn Sonic Acceleration.	[基爾汀]\n我建議你先跟我學毒刃技能。\n然後再去找我旁邊那位\n美麗的十字刺客艾斯米爾，\n學習超音速投擲。
+say	[Killtin]\nAs you may well know, our\njob isn't really known for its\nlong range attacks. Sure, we\ncan use Bows, and we've got\na few long distance skills, but\ntheir uses are kind of limited.	[基爾汀]\n你應該也知道，\n我們這個職業並不以遠距離攻擊聞名。\n當然，我們能用弓，\n也有幾個遠距離技能，\n但用途都有點受限。
+say	[Killtin]\nThis Venom Knife skill was\ndeveloped with this weakness\nin long range attacking in mind. Basically, we use the Envenom\nskill on a knife and throw it at a distant enemy to poison them.	[基爾汀]\n毒刃技能就是\n針對遠距離攻擊這個弱點開發的。\n基本上，就是對短劍施展施毒，\n再擲向遠處的敵人使牠中毒。
+say	[Killtin]\nNow, if you like, I can\nteach you the ^009900Venom Knife^000000\nskill right now. It won't take\nthat much time, so what do\nyou say? You ready to learn?	[基爾汀]\n好，如果你願意，\n我現在就可以教你^009900毒刃^000000技能。\n不會花太多時間，\n你覺得怎樣？準備好學了嗎？
+menu	Learn Venom Knife	學習毒刃
+menu	I d-don't wanna learn!	我、我才不要學！
+say	[Killtin]\nHey, that's pretty good.\nYou're catching on really\nquick. Heh heh, but still,\nI guess I can take a little\nbit of credit for my excellent\ninstruction. Ah, very nice.	[基爾汀]\n嘿，很不錯嘛。\n你學得真快。\n嘿嘿，不過我想\n我的優秀教學也有一點功勞啦。\n啊，非常好。
+say	[Killtin]\nAlright, you may need\nto practice a bit more\nof this skill, but for the most\npart, you can use Venom\nKnife pretty easily in battle.	[基爾汀]\n好，這個技能你可能\n還需要多練習一下，\n不過大致上，\n你在戰鬥中已經能\n輕鬆使用毒刃了。
+say	[Killtin]\nWell, that's all I can\nteach you. Use this skill\nexpertly, and bring woe to\nyour enemies for the honor\nof the Assassin Guild!	[基爾汀]\n好，我能教你的就這些了。\n熟練地運用這個技能，\n為了刺客公會的榮譽\n讓你的敵人吃盡苦頭吧！
+say	[Killtin]\nY-you don't want to\nlearn? Tough! It's my\njob to teach this Venom\nKnife skill to every member\nof the Assassin Guild! You're^FFFFFFaaaaa^000000 not leaving until I tell you to!	[基爾汀]\n你、你不想學？\n由不得你！\n把毒刃技能教給刺客公會的\n每一位成員是我的工作！\n在我說可以之前，你^FFFFFFaaaaa^000000哪裡都不准去！
+say	[Killtin]\nYou can't refuse an\norder from our guildmaster...\nLike it or not, this skill will\nmake you a better Assassin.\nTrust me on this and just agree\nto learn the skill, will you?	[基爾汀]\n公會會長的命令\n是不能拒絕的……\n不管你喜不喜歡，\n這個技能都會讓你成為更好的刺客。\n相信我，乖乖答應學吧，好嗎？
+say	[Killtin]\nA Thief...? Huh.\nThat's a respectable\njob. But listen, if you\nwant me to be able to\nteach you anything, you'll\nneed to get stronger first.	[基爾汀]\n盜賊……？嗯。\n那是個值得尊敬的職業。\n不過聽好，\n如果你想讓我教你東西，\n得先變得更強才行。
+say	[Assassin]\n...............................\nJust keep moving.	[刺客]\n……\n繼續走你的路。
+say	[Esmille]\nMm? Ah, you've transcended\nand become an Assassin Cross\nas well. I understand the trouble that you must have gone through\nto be reborn with new strength.	[艾斯米爾]\n嗯？啊，你也已經轉生\n成為十字刺客了。\n我明白你為了重生\n獲得新的力量，一定吃了不少苦。
+say	[Esmille]\nYou probably need to learn\nthe Sonic Acceleration skill\nagain after having lost some\nof your memories. I truly\nsympathize, and am willing\nto teach it to you again.	[艾斯米爾]\n失去了部分記憶之後，\n你大概需要重新學習\n超音速投擲技能吧。\n我真的很同情你，\n也願意再教你一次。
+say	[Esmille]\nFirst, go and learn the\nSonic Blow skill. The skill\nI will teach you is completely\nuseless unless you learn how\nto perform a Sonic Blow. I shall be waiting right here till then.	[艾斯米爾]\n首先，去學會音速投擲技能。\n除非你會施展音速投擲，\n否則我要教你的技能完全沒用。\n在那之前，我會一直在這裡等你。
+say	[Esmille]\nNow, right before you\nperform Sonic Blow, make\nsure your feet are positioned\nlike this. Then, as smoothly\nand quickly as possible, shift\nyour weight over to this side.	[艾斯米爾]\n好，在施展音速投擲之前，\n確保你的雙腳像這樣站好。\n然後盡可能流暢、迅速地\n把重心移到這一側。
+say	[Esmille]\nWatch carefully, this\nis the most important\npart. See where my hands\nare and the angle of my\narms? This is the form that\nyou've got to memorize.	[艾斯米爾]\n仔細看，這是最重要的部分。\n看到我雙手的位置\n和手臂的角度了嗎？\n這就是你必須記住的姿勢。
+say	[Esmille]\nAlright, that's all\nyou need to know. Now,\nplease try it so I can give\nyou feedback on your form.	[艾斯米爾]\n好，你需要知道的就這些。\n現在請你試試看，\n我再針對你的姿勢給你建議。
+say	[Esmille]\nHmm, you're shifting\nyour weight kind of\nunsteadily. It might\nhelp if your center of\ngravity was like this...	[艾斯米爾]\n嗯，你移動重心的時候\n有點不穩。\n如果你的重心像這樣，\n或許會比較好……
+say	[Esmille]\nAh, you're so very\nclose to perfection.\nFocus more on smoothly\ntransitioning from your\nstance to executed action.	[艾斯米爾]\n啊，你已經非常接近完美了。\n把注意力放在從架式\n流暢地轉換到出手動作上。
+say	[Esmille]\nYes, that's it...!\nVery well executed.\nGood work, {*}.	[艾斯米爾]\n對，就是這樣……！\n施展得非常好。\n做得好，{*}。
+say	[Esmille]\nDo you understand now?\nYou should have no problem\nremembering this skill now.\nI can teach you nothing more,\nso all I can do now is wish\nyou luck on your journeys.	[艾斯米爾]\n現在懂了嗎？\n你現在應該不會再忘記這個技能了。\n我已經沒有什麼能教你的，\n只能祝你旅途順利了。
+say	[Esmille]\nI trust that using\nSonic Acceleration in\nbattle has given you an\nedge over the enemy. Bring\nswift defeat to your foes for\nthe Assassin Guild's honor.	[艾斯米爾]\n相信在戰鬥中使用超音速投擲，\n已經讓你佔了敵人上風。\n為了刺客公會的榮譽，\n迅速擊敗你的敵人吧。
+say	[Esmille]\nPlease focus on the\ntraining... If we continue to\nbe interrupted, you'll never\nbe able to learn anything.\nNow, please listen closely.	[艾斯米爾]\n請專心修練……\n要是一直被打斷，\n你永遠也學不會任何東西。\n好，請仔細聽好。
+say	[Esmille]\nThat's a little better.\nHmmm. Try to think of\nthe enemy's weak point\nand follow through with\nthe stabbing motion.	[艾斯米爾]\n好一點了。\n嗯。試著想像敵人的弱點，\n把刺擊的動作做到底。
+say	[Esmille]\nSo how is your little\nmission coming along?\nI trust that you've completed\nthat task I assigned for you.	[艾斯米爾]\n你的小任務進行得怎麼樣了？\n相信你已經完成\n我交代給你的工作了吧。
+menu	How's this for treasure?	這個寶物怎麼樣？
+say	[Esmille]\nOh, that jewel...!\nIt's so captivating~\nI haven't seen anything\nso beautiful in such a long\ntime. You've done very well...	[艾斯米爾]\n喔，那顆寶石……！\n真是迷人～\n我已經好久沒看過\n這麼美的東西了。\n你做得非常好……
+say	[Esmille]\nThat jewel is yours\nto keep. In truth, I don't\nreally need any treasure, just some proof of your qualification.\nIt looks like you're ready for me to teach you Sonic Acceleration.	[艾斯米爾]\n那顆寶石你就留著吧。\n其實我並不需要什麼寶物，\n只是要證明你夠資格而已。\n看來你已經準備好\n讓我教你超音速投擲了。
+say	[Esmille]\nHmmm...	[艾斯米爾]\n嗯……
+say	[Esmille]\nSo how is your little\nmission coming along?\nIf you've forgotten the\nlocation I've asked you to\nsearch for treasure, then\nI can briefly remind you.	[艾斯米爾]\n你的小任務進行得怎麼樣了？\n如果你忘了我要你\n去哪裡找寶物，\n我可以簡單再提醒你一次。
+say	[Esmille]\nFind something valuable	[艾斯米爾]\n幫我找件有價值的東西，
+say	for me by searching the\n^FF0000Coffins^000000 in the Sphinx.	到人面獅身像的\n^FF0000棺材^000000裡搜索看看。
+say	for me by searching the\n^FF0000Stone Statues^000000 in the Sphinx.	到人面獅身像的\n^FF0000石像^000000那裡搜索看看。
+say	in the ^FF0000flooded crypt in the\nbottom floor^000000 of the Pyramids.	就在金字塔^FF0000最底層\n淹水的墓室^000000裡。
+say	Only the strong can explore\nthat area, so doing this will\nprove your competency to me.	只有強者才能探索那個地方，\n所以這麼做能向我證明你的實力。
+say	[Esmille]\nAh. Hello, comrade.\nHave you heard about\nthe latest news from\nthe Assassin Guild?\nAh, you've spoken to\nKilltin. Good, good...	[艾斯米爾]\n啊。你好，同志。\n你聽說刺客公會的\n最新消息了嗎？\n啊，你已經跟基爾汀談過了。\n很好，很好……
+say	[Esmille]\nNow, I've been charged\nwith the responsibility of\nteaching the Sonic Acceleration skill to all interested Assassins.\nI can tell you more about it if\nKilltin didn't fully explain.	[艾斯米爾]\n我奉命負責\n把超音速投擲技能\n教給所有有興趣的刺客。\n如果基爾汀沒有解釋清楚，\n我可以再多告訴你一些。
+menu	Please tell me more...	請再多告訴我一些……
+menu	I want to learn Sonic Acceleration!	我想學超音速投擲！
+say	[Esmille]\nSonic Acceleration is\na ^FF0000support skill used in\nconjunction with Sonic Blow^000000.\nAssassins can only cast this\nskill on themselves for their\nown personal benefit.	[艾斯米爾]\n超音速投擲是\n^FF0000搭配音速投擲使用的輔助技能^000000。\n刺客只能對自己施展，\n用來提升自身的能力。
+say	[Esmille]\nIf you're familiar with\nSonic Blow, you'll know\nthat it's difficult to inflict\nfatal damage with that skill.\nIt's far too fast to be able\nto attack very accurately...	[艾斯米爾]\n如果你熟悉音速投擲，\n就會知道用這個技能\n很難造成致命傷害。\n它實在太快了，\n很難打得精準……
+say	[Esmille]\nHowever, by learning\nSonic Acceleration, you\ncan overcome this accuracy\ndrawback and fulfill the full\ndamage potential of the\nSonic Blow skill.	[艾斯米爾]\n不過，只要學會超音速投擲，\n就能克服命中率的缺點，\n完全發揮音速投擲\n應有的傷害。
+say	[Esmille]\nThis skill is truly great.\nAnd our guildmaster,\nthe one who invented this\nskill, is also... He's a man\namongst men, I must say.	[艾斯米爾]\n這個技能真的很了不起。\n而發明這個技能的\n公會會長也是……\n我得說，他真是男人中的男人。
+say	[Esmille]\nAh, I'm glad to see\nthat you're so enthusiastic\nabout learning this skill.\nBut first, there we need to\ntake care of the prerequisites...	[艾斯米爾]\n啊，很高興看到你\n這麼熱衷學習這個技能。\n不過首先，\n我們得先處理一些前提條件……
+say	[Esmille]\nYour task will be to bring	[艾斯米爾]\n你的任務是帶回
+say	treasure from the Sphinx.\nSearch the ^FF0000Coffins^000000 that\nare there for precious\nvaluables. Consider this\na test of your strength.	人面獅身像裡的寶物。\n去搜索那裡的^FF0000棺材^000000，\n找出珍貴的財寶。\n就當作是對你實力的考驗。
+say	[Esmille]\nWhether you can complete\nthis task will determine\nif you are worthy enough\nfor me to teach you the\nSonic Acceleration skill.\nBest of luck, and please hurry.	[艾斯米爾]\n能否完成這個任務，\n將決定你是否有資格\n讓我教你超音速投擲技能。\n祝你好運，請盡快。
+say	treasure from the Sphinx.\nSearch the ^FF0000Stone Statues^000000\nthere for precious valuables.\nConsider this excursion as\na test of your strength.	人面獅身像裡的寶物。\n去搜索那裡的^FF0000石像^000000，\n找出珍貴的財寶。\n就把這趟探險當作是對你實力的考驗。
+say	treasure from the Pyramids.\nSearch the ^FF0000flooded crypt at\nthe bottom floor for precious\nvaluables^000000. Consider this as\na test of your strength.	金字塔裡的寶物。\n去搜索^FF0000最底層淹水的墓室，\n找出珍貴的財寶^000000。\n就當作是對你實力的考驗。
+say	[Assassin]\nAh. Hello, comrade.\nHave you heard about\nthe latest news from\nthe Assassin Guild?	[刺客]\n啊。你好，同志。\n你聽說刺客公會的\n最新消息了嗎？
+menu	News from the Assassin Guild?	刺客公會的消息？
+say	[Assassin]\nHm. You must not have\nheard it, then. If you want\nto know more about it, you\nshould speak to Killtin, who\nis right next to me. He will\nexplain everything clearly.	[刺客]\n嗯。看來你還沒聽說。\n想知道更多的話，\n就去跟我旁邊的基爾汀談談吧。\n他會解釋得清清楚楚。
+say	[Assassin]\nHm. Do you know any\nAssassins? Tell them\nto come here if they\nhaven't already.	[刺客]\n嗯。你認識其他刺客嗎？\n如果他們還沒來過，\n叫他們來這裡吧。
+say	^3355FFIt's an ancient coffin\nwith a broken lid that\nis slightly ajar. You\nmomentarily catch a glint\nof something shining inside.^000000	^3355FF這是一具古老的棺材，\n棺蓋已經破損，微微掀開。\n你瞬間瞥見裡面\n有東西在閃閃發光。^000000
+menu	Put your hand inside	把手伸進去
+menu	Inspect the coffin's opening	檢查棺材的開口
+menu	Lift the lid	掀開棺蓋
+menu	Turn the coffin upside down	把棺材翻過來
+say	^3355FFYou carefully put your\nhand inside the coffin\nand try to retrieve the\nshining object that\nyou had glimpsed.\n...............................^000000	^3355FF你小心翼翼地把手伸進棺材，\n想拿出剛才瞥見的\n那個發光的東西。\n……^000000
+say	^3355FFSomething inside\nthe coffin bit your\nhand really hard!^000000	^3355FF棺材裡有東西\n狠狠咬了你的手一口！^000000
+say	^3355FFYou try to peek\ninside the coffin\nthrough the gap\nbetween the coffin's\nedge and the lid.\n...............................^000000	^3355FF你試著從棺材邊緣\n和棺蓋之間的縫隙\n往裡面偷看。\n……^000000
+say	^3355FFYou're barely able to\nperceive that something\nis squirming inside the\ncoffin, but it's far too dark\nto see anything else.^000000	^3355FF你勉強察覺到\n棺材裡有東西在蠕動，\n但裡面太暗了，\n其他什麼也看不見。^000000
+say	^3355FFYou don't have the\nstrength to move\nsomething as heavy\nas this coffin's lid...^000000	^3355FF你沒有足夠的力氣\n移動這麼重的棺蓋……^000000
+say	^3355FFYou don't have the\nstrength to turn this\ncoffin upside down.^000000	^3355FF你沒有足夠的力氣\n把這具棺材翻過來。^000000
+say	^3355FFYour fingers manage\nto find a solid object\nthat you pull out of the\ncoffin. You have obtained\na Sapphire for Esmille.^000000	^3355FF你的手指摸到一個堅硬的東西，\n把它從棺材裡拿了出來。\n你為艾斯米爾取得了藍寶石。^000000
+say	^3355FFThis ancient stone statue\nis covered with cracks and\nlooks close to falling apart.\nThe glimmer of a shining object\npeers out from beneath one of\nthe feet. The ground appears\nsoft enough to dig through...^000000	^3355FF這座古老的石像佈滿裂痕，\n看起來快要崩塌了。\n其中一隻腳底下\n透出某個東西的閃光。\n地面看起來夠軟，應該挖得動……^000000
+menu	Dig to retrieve the shining object	挖出那個發光的東西
+say	^3355FFAs your fingers dig into\nthe soft ground, it emits^000000	^3355FF你的手指挖進柔軟的土裡，\n地面隨即冒出^000000
+say	^3355FFa yellow gas that clouds\nyour senses and briefly\nknocks you unconscious.^000000	^3355FF一股黃色氣體，\n矇蔽了你的感官，\n讓你短暫失去了意識。^000000
+say	^3355FFa yellow gas. However, you\nhold your breath in and expel\nall gas in your lungs in time\nto escape its effects. You've\nretrieved a Ruby for Esmille.^000000	^3355FF一股黃色氣體。不過你及時屏住呼吸，\n把肺裡的氣全部吐出，\n躲過了它的效果。\n你為艾斯米爾取得了紅寶石。^000000
+say	^3355FFa yellow gas. However, you\nhold your breath in and expel\nall gas in your lungs in time\nto escape its effects. Sadly,\nall you found was broken glass.^000000	^3355FF一股黃色氣體。不過你及時屏住呼吸，\n把肺裡的氣全部吐出，\n躲過了它的效果。\n可惜你找到的只是碎玻璃。^000000
+say	^3355FFThere's something\nglimmering beneath\nthe surface of the water...^000000	^3355FF水面下有東西\n在閃閃發光……^000000
+say	^3355FFAs soon as you dip your\nhand into the water, the\nwater's freezing chill shoots\nup through your arm. You \nbetter hurry before you freeze!^000000	^3355FF你的手一伸進水裡，\n刺骨的寒意就竄上你的手臂。\n最好在凍僵之前趕快！^000000
+say	^3355FFIt's too late!\nYour body has just\nbeen frozen solid.^000000	^3355FF太遲了！\n你的身體已經\n被凍得結結實實。^000000
+say	^3355FFYou quickly pick up\nthe glimmering object\nbefore the water can\nfreeze you. You obtained\nan Aquamarine for Esmille.^000000	^3355FF你趕在被水凍住之前，\n迅速撿起那個發光的東西。\n你為艾斯米爾取得了天藍寶石。^000000
+say	[Timid Young Man]\nEh? Wwwaaaah--!\nY-you're--it's-it's--	[害羞的青年]\n咦？哇啊啊啊——！\n你、你是——是、是——
+say	It's a freakin' Bard!	是該死的吟遊詩人！
+say	It's a freakin' Minstrel!\nD-don't come any closer!\nI... I don't like you guys!	是該死的搞笑藝人！\n不、不要再靠近了！\n我……我討厭你們這些人！
+menu	Wha--? Why the heck not?	什——？到底為什麼啊？
+menu	Hey, take it easy, man.	喂，放輕鬆點，老兄。
+say	[Timid Young Man]\nN-no! Don't look at me!\nI know what you're trying\nto do! Please, I haven't\ndone anything to you!\nJ-just s-stay away!	[害羞的青年]\n不、不要！不要看我！\n我知道你想幹什麼！\n拜託，我又沒對你做什麼！\n你、你離我遠一點！
+say	[{*}]\nUm...\nI'm not really trying\nto do anything. Why\ndon't you relax, and--	[{*}]\n呃……\n我真的沒有要做什麼。\n你何不放輕鬆，然後——
+say	[Timid Young Man]\nRelax?! Nobody believes me\nwhen I tell them how dangerous\nyou guys are. You think you're\nso smug with your funny jokes\nand lovely songs, but I know\nwhat kind of powers you have!	[害羞的青年]\n放輕鬆？！\n我跟大家說你們有多危險，\n都沒人相信。\n你們仗著好笑的笑話\n和動聽的歌就得意洋洋，\n但我知道你們有什麼樣的力量！
+menu	Offer him a drink.	請他喝一杯。
+menu	Reassure him that you're safe.	讓他放心，你不危險。
+say	[{*}]\nLook, I don't know what\nyou've got against me, but\nyou really need to relax.\nHere, have a drink on me.	[{*}]\n聽著，我不知道\n你對我有什麼意見，\n但你真的需要放輕鬆。\n來，這杯我請你。
+say	[Timid Young Man]\nOh~! Isn't that\na Tropical Sograt?\nThat's my favorite\ndrink in all the world!	[害羞的青年]\n喔～！這不是\n熱帶蘇格拉特飲料嗎？\n這是全世界我最愛的飲料！
+say	Thanks so--waitaminute.	太謝謝你——等一下。
+say	[Timid Young Man]\nThis is some sort\nof weird trick, isn't it?\nAnd to think I almost\nf-f-fell for it! P-please\nj-just leave me alone!	[害羞的青年]\n這是某種奇怪的詭計吧？\n我差、差、差點就上當了！\n拜、拜託你\n別、別來煩我！
+say	[Timid Young Man]\nWait, I've seen you before.\nAnd you brought me a drink\njust like this one. You...\nYou d-didn't learn th-that\nw-w-weird skill, d-did you?\nWait, no. You couldn't have...	[害羞的青年]\n等等，我之前見過你。\n你也帶過一杯\n一模一樣的飲料給我。你……\n你沒、沒學會那、那個\n怪、怪、怪技能吧？\n不對，你不可能會……
+say	[{*}]\nOh, please~\nYou know, I think\nthat maybe you\nworry too much.	[{*}]\n喔，拜託～\n我覺得，\n你大概是想太多了。
+say	[Timid Young Man]\n^333333*Gulp Gulp*^000000\nAhhhh~ Oh, you don't\nunderstand how long I've\nbeen wanting this drink!\nIt tastes so good, and\nnow I feel sooo relaxed...	[害羞的青年]\n^333333*咕嚕咕嚕*^000000\n啊～～喔，你不知道\n我想喝這個想了多久！\n真好喝，\n我現在覺得好放鬆～～
+menu	See? I'm not dangerous at all~	看吧？我一點都不危險～
+menu	So what makes someone like me so scary?	那像我這樣的人到底哪裡可怕？
+say	[Timid Young Man]\nHmmm... Maybe.\nMaybe all of you Bards\nand Minstrels aren't that\nbad. But I can never forget\nwhat that Bard did to me...	[害羞的青年]\n嗯……也許吧。\n也許你們這些吟遊詩人和搞笑藝人\n沒那麼壞。\n可是那個吟遊詩人對我做的事，\n我永遠也忘不了……
+say	[Timid Young Man]\nIt all started when I was\ntraveling through Umbala and\nmet a strange Bard who was\nstudying under the tutelage\nof Puchuchartan, the Utan\nShaman of the village.	[害羞的青年]\n一切都是從我在汶巴拉旅行時開始的。\n我遇到一個奇怪的吟遊詩人，\n他正在跟村裡的雨檀族薩滿\n普丘查坦學習。
+say	[Timid Young Man]\nThat Bard and I got along fairly well until he took me to Umbala's\nBungee Jump. He insisted that I jump at least once for the ''full\nUmbala experience.'' I refused, seeing as they don't use bungees.	[害羞的青年]\n我跟那個吟遊詩人本來處得還不錯，\n直到他帶我去汶巴拉的高空彈跳。\n他堅持我至少要跳一次，\n才算「完整體驗汶巴拉」。\n我拒絕了，因為他們根本沒用彈跳繩。
+say	[Timid Young Man]\nThe Bard seemed offended\nand claimed it was perfectly\nsafe, and that only a few people\nhave died by jumping. Then, he\njust... He gave me this intense look.	[害羞的青年]\n那個吟遊詩人好像被冒犯了，\n說那絕對安全，\n跳下去死掉的也只有幾個人而已。\n然後他就……\n他就狠狠地瞪著我。
+say	[Timid Young Man]\nHis eyes seemed so full\nof rage! I remember him\nmumbling something, and\nall of a sudden, I lost control\nof my body! My arms and legs\nwere just moving on their own!	[害羞的青年]\n他的眼神充滿了怒火！\n我記得他嘴裡唸唸有詞，\n突然間我的身體就不聽使喚了！\n我的手腳自己動了起來！
+say	[Timid Young Man]\nBefore long, I found myself\nstruggling to keep myself from\nleaping off that Bungee Jump.\nBut the more I resisted, the\nmore violently I'd flail toward\nthe edge. It was horrible!	[害羞的青年]\n沒多久，我就發現自己\n拚命忍住不要從高空彈跳台跳下去。\n可是我越抵抗，\n就越是猛烈地往邊緣撲過去。\n太可怕了！
+say	[Timid Young Man]\nThat was the most terrifying\nexperience of my life! It was\nbad enough that I risked my\nlife, but that feeling of not\nhaving any control over your\nbody is so overwhelming!	[害羞的青年]\n那是我這輩子最恐怖的經驗！\n拿命去冒險已經夠糟了，\n那種完全控制不了自己身體的感覺\n更是讓人崩潰！
+say	[{*}]\nWait, you're saying\na Bard did this to you?\nI've never heard of a song\nor skill with that sort of effect before. That's really strange...	[{*}]\n等等，你是說\n這是吟遊詩人對你做的？\n我從來沒聽過有歌曲或技能\n會有那種效果。真的很奇怪……
+say	[Timid Young Man]\nWell, I've never heard\nof that sort of power up\nuntil I had to experience\nit for myself. Oh, I can still\nsee that evil smile of his\nin my nightmares...	[害羞的青年]\n嗯，在我親身經歷之前，\n我也從來沒聽過那種力量。\n喔，我到現在還會在惡夢裡\n看到他那邪惡的笑容……
+say	[Timid Young Man]\nAnyway, thanks for that\ndrink, it really helped me\nsettle my nerves. But I must\nwarn you not to look for that\nstrange Bard. I'm sure he's really some sort of demon or something...	[害羞的青年]\n總之，謝謝你那杯飲料，\n真的讓我冷靜了不少。\n不過我得警告你，\n不要去找那個奇怪的吟遊詩人。\n我敢說他一定是某種惡魔之類的……
+say	[Timid Young Man]\nBut... If you really\nwant to attain that sort\nof power, I can't really\nstop you. Thankfully, nobody\nhas any idea of where he is~	[害羞的青年]\n不過……如果你真的\n想得到那種力量，\n我也阻止不了你。\n還好沒有人知道他在哪裡～
+say	[Timid Young Man]\nEven if you could find that\nBard to get him to teach you\nhow he did that to me, I'm sure\nhe mentioned something about\nbeing at least ^660000Job Level 40^000000 to\nbe able to handle that power...	[害羞的青年]\n就算你找到那個詩人，\n要他教你怎麼對我做那種事，\n我記得他好像說過，\n至少要^660000職業等級 40^000000\n才能駕馭那種力量……
+say	[Timid Young Man]\n^333333*Sigh*^000000 Well, maybe all Bards\nand Minstrels aren't terrifying. But any Bard will remind me\nof the one that I met during my\ntravels. Just thinking about\nthat time gives me goosebumps.	[害羞的青年]\n^333333*嘆氣*^000000 好吧，\n也許不是所有吟遊詩人和搞笑藝人都很可怕。\n可是只要看到吟遊詩人，\n我就會想起旅途中遇到的那個人。\n光是想到那時候我就起雞皮疙瘩。
+say	[Timid Young Man]\nThe Bard seemed offended\nand claimed it was perfectly\nthat a few people have died\nby jumping. Then, he just...\nHe gave me this intense look.	[害羞的青年]\n那個吟遊詩人好像被冒犯了，\n說那絕對安全，\n跳下去死掉的也只有幾個人而已。\n然後他就……\n他就狠狠地瞪著我。
+say	[Timid Young Man]\nEh...?! Um, th-that's\nnice of y-you to offer,\nbut I'm p-pretty picky\nabout what I d-drink.\nP-plus, I don't k-know\nif I can t-trust you.	[害羞的青年]\n咦……？！呃，你、你願意請我\n真、真是好心，\n可是我對喝的東西很、很挑。\n而、而且，我不、不知道\n能不能相、相信你。
+say	[Timid Young Man]\nI don't think there's\nmuch that could get m-me\nto ch-change my m-mind!\nWell... Maybe if you brought\nmy favorite drink, Tropical\nSograt, I would reconsider...	[害羞的青年]\n我想應該沒、沒什麼\n能讓我改、改變主、主意！\n嗯……除非你帶我最愛的飲料\n熱帶蘇格拉特飲料來，\n我也許會再考慮看看……
+say	[{*}]\nDon't worry,\nI won't hurt you.	[{*}]\n別擔心，\n我不會傷害你的。
+say	[Timid Young Man]\nTh-that's what th-they\nall say, right before they\nget into your mind and then\ntwist it as hard as they can!	[害羞的青年]\n他、他們每個人都、都這麼說，\n然後就鑽進你的腦袋裡，\n用盡全力把它攪得一團亂！
+say	J-just don't t-touch me!\n...Ack! And stay away!	不、不要碰我！\n……啊！離我遠一點！
+say	E-even if you d-don't have\nthat p-power, l-leave me alone!	就、就算你沒、沒有那種力、力量，\n也、也別來煩我！
+say	[Timid Young Man]\nOh... Oh goodness.\nWas that a Bard just\nover there? Oh, I'm so\nafraid of those guys!\nAnd those Minstrels\nare even worse!	[害羞的青年]\n喔……喔天啊。\n剛才那邊是不是有個吟遊詩人？\n喔，我好怕那些人！\n那些搞笑藝人更可怕！
+say	[Timid Young Man]\nDon't get me wrong, I love\nsongs and entertainment,\nbut you've got to understand!\nSome of them have powers\nthat you wouldn't believe!\nI... I've seen them myself!	[害羞的青年]\n別誤會，我很喜歡唱歌和表演，\n可是你得明白！\n他們有些人擁有\n你無法想像的力量！\n我……我親眼見過！
+say	[Riott]\nGeh heh heh~\nBeen making good use of\nwhat I taught you? Just be\ncareful and don't use that skill recklessly. Otherwise, people\nwill hate you as they hate me.	[萊奧特]\n嘎嘿嘿嘿～\n我教你的東西有好好用嗎？\n只是要小心，\n別亂用那個技能。\n不然大家會像討厭我一樣討厭你。
+say	[Riott]\nYour enemies, and the\noccasional drunkard, on\nthe other hand, are different\nmatters entirely! Bwah hah hah!	[萊奧特]\n不過敵人，還有偶爾遇到的醉漢，\n那就另當別論了！\n噗哈哈哈！
+say	[Riott]\nImpossible! You forgot\neverything I've taught you?\nHow can that be? Oh well, it's\nno trouble for me to teach that\nto you again if you'd like.	[萊奧特]\n不可能！\n你把我教你的全忘了？\n怎麼會這樣？唉，算了，\n你想學的話，\n再教你一次也不麻煩。
+menu	Thanks, I'd appreciate that.	謝謝，那就麻煩你了。
+say	[Riott]\nWhat...?\nYou really don't\nwant to learn it?\nI assure you there's\nno strings attached.\nIf you change your mind...	[萊奧特]\n什麼……？\n你真的不想學？\n我保證沒有附帶任何條件。\n如果你改變主意的話……
+say	[Riott]\nFirst, you must stare\nfiercely into the eyes of\nyour target, and focus on\nthoughts of dominance. This\nis the basis for mesmerization. Now listen to this incantation...	[萊奧特]\n首先，你要狠狠盯著\n目標的眼睛，\n專心想著要支配對方。\n這是催眠的基礎。\n好，聽好這段咒語……
+say	[Riott]\nUuuummm Baaalaaaa\nUuuummmm Baaalaaa~\nKkkkuuurrirrreeee\nKkkkuuurrirrreeee\nOooumm guandlejdl\nWoooo Ei ei ei ei......	[萊奧特]\n嗚～～姆 巴～～拉～～\n嗚～～～姆 巴～～拉～\n庫～～嚕哩嚕咧～～\n庫～～嚕哩嚕咧～～\n喔～嗚姆 關德勒吉德勒\n嗚～～ 欸 欸 欸 欸……
+say	[Riott]\nPang's Voice is used to\nconfuse people and disrupt\ncontrol of their bodies. It's not a fatal skill, but it is effective\nin mentally upsetting your enemy. Make very wise use of this skill.	[萊奧特]\n陣痛之聲是用來\n讓人混亂、使其無法控制身體的技能。\n雖然不會致命，\n但能有效擾亂敵人的心神。\n請非常明智地使用這個技能。
+say	[Riott]\nAh, you've brought me\na Munak Doll made by\nYao Jun, just like you said\nyou would. Ah yes, this is her\ncraftsmanship, impeccable\nas always. You've done well~	[萊奧特]\n啊，你照你說的，\n把妖君做的殭屍娃娃帶來了。\n啊，沒錯，這是她的手藝，\n一如往常完美無瑕。\n你做得很好～
+say	[Riott]\nTo fulfill my part of this\nbargain, I shall now teach\nyou my special skill. Now,\nI developed this by listening\nto incantations by the Utan\nShaman in Umbala.	[萊奧特]\n為了履行我這邊的約定，\n現在我就來教你我的獨門技能。\n這是我聽了汶巴拉\n雨檀族薩滿的咒語之後\n開發出來的。
+say	[Riott]\n''Toad's leg, Verit's heart,\nspinning stars, spilling zeny,\nhands and feet tied. Is this\nvoices yours, is this voice\nmine. Head spinning, head\nspinning, head spinning...!''	[萊奧特]\n「蟾蜍的腿、畢萊特的心，\n星星轉呀轉、Zeny撒滿地，\n手腳都綁起。這聲音是你的，\n還是我的。頭暈呀暈，\n頭暈呀暈，頭暈呀暈……！」
+say	[Riott]\nRemember, it doesn't matter\nwhat you say, but how you say\nit. Hypnotically induce your\ntarget with a forbiddenly\nseductive rhythm and your\ngrasp will be inescapable!	[萊奧特]\n記住，說什麼不重要，\n重要的是怎麼說。\n用帶著禁忌誘惑的節奏\n催眠你的目標，\n對方就絕對逃不出你的掌心！
+say	[Riott]\nAh, and use sleight of\nhand to distract your target\nfrom your true motive! I find\nthat casting Unbarring Octave\nwith this skill works best. This skill's name is ''Pang Voice!''	[萊奧特]\n啊，還要用障眼法\n讓目標察覺不到你的真正意圖！\n我發現搭配冷笑話一起施展\n效果最好。\n這個技能的名字就叫「陣痛之聲」！
+say	[Riott]\n''Pang Voice'' will mentally\nshock your target and disrupt\ncontrol of his own body for\na while. You can't exert control\nover victims with this skill, but they usually assume otherwise...	[萊奧特]\n「陣痛之聲」會在精神上\n震撼你的目標，\n讓他一段時間內無法控制自己的身體。\n你沒辦法用這個技能操控受害者，\n不過他們通常都以為你可以……
+say	[Riott]\nYou need to be judicious in\nyour use of this skill! Don't\nuse it recklessly, or people\nwill come to hate you as they\nhate me. But ''Pang Voice'' can be welcome is certain situations.	[萊奧特]\n使用這個技能一定要謹慎！\n別亂用，不然大家會\n像討厭我一樣討厭你。\n不過在某些場合，\n「陣痛之聲」還是很受歡迎的。
+say	[Riott]\nSubject your enemies to\nPang Voice as much as you\nlike, and no one will blame\nyou for it. And you can get away with casting Pang Voice on bullies\nand drunkards occasionally...	[萊奧特]\n對敵人儘管用陣痛之聲，\n沒人會怪你。\n偶爾對惡霸和醉漢施展陣痛之聲，\n也不會被追究……
+say	[Riott]\nHmpf. Weren't able\nto find me a Munak Doll\nyet? Well, don't worry, I'm\na patient man. Just try to get\none for me as soon as you can.	[萊奧特]\n哼。還沒找到殭屍娃娃嗎？\n嗯，別擔心，我是很有耐心的人。\n盡快幫我弄一個來就好。
+say	[Riott]\nAh, you've brought me\nsome fresh eggs laid by\nYhelle, just like I asked.\nI'm sure it was dangerous\ngoing to Niflheim, but the flavor of these eggs is worth it.	[萊奧特]\n啊，你照我說的，\n把依西雷剛生的新鮮雞蛋帶來了。\n去尼芙菲姆一定很危險吧，\n不過這些蛋的美味值得。
+say	[Riott]\nHmm... You didn't\nbring enough Eggs...\nThis will not do. It'll\nbe a while until Yhelle\nwill be able to lay more\neggs. Yes, this isn't enough...	[萊奧特]\n嗯……你帶來的雞蛋不夠……\n這樣不行。\n依西雷要再過一陣子\n才能再下蛋。\n沒錯，這樣不夠……
+say	[Riott]\nWell, to make up for the\nmissing eggs, go and get \nme ^4D4DFF1 Munak Doll^000000. I know that\nYao Jun's Munak Dolls are\nmasterpieces, and I am an\nan avid collector of her work.	[萊奧特]\n好吧，為了彌補少掉的蛋，\n去幫我帶^4D4DFF1個 殭屍娃娃^000000來。\n我知道妖君做的殭屍娃娃\n都是傑作，\n而我正熱衷收藏她的作品。
+say	[Riott]	[萊奧特]
+say	In the meanwhile,\nI'll enjoy the few\neggs that you do have!\nBweh heh heh heh heh!	在那之前，\n我就先享用\n你帶來的這幾顆蛋吧！\n噗嘿嘿嘿嘿嘿！
+say	[Riott]\nSo have you been\nhaving trouble gathering\neggs from Yhelle? I know\nshe can be one fast running\nchicken. But to survive where\nshe roosts, she has to be.	[萊奧特]\n怎麼樣，從依西雷那裡\n收集雞蛋很困難吧？\n我知道牠是一隻跑得飛快的母雞。\n不過要在牠棲息的地方活下去，\n也只能跑得快。
+say	[Riott]\nHmmrmpf!\nEh heh heh heh!	[萊奧特]\n哼哼噗！\n欸嘿嘿嘿嘿！
+say	[{*}]\nUm...\nWhat's so funny?	[{*}]\n呃……\n有什麼好笑的？
+say	[Riott]\nHm? Ah! That's one of the	[萊奧特]\n嗯？啊！那是
+say	Black Seals that can only\nbe given by Kino Kitty. You\nmust be a person of great\nemotional depth if he favors\nyou enough to give you that.	只有奇諾凱蒂才會給的\n黑色印記。\n他會喜歡你到把那個給你，\n你一定是個感情很深刻的人。
+say	Silver Seals that can only\nbe given by Errende. You\nmust be truly kind at heart\nif he has offered to be your\nfriend. How about that?	只有艾倫德才會給的\n銀色印記。\n他會主動想跟你做朋友，\n你的心地一定真的很善良。\n真不錯吧？
+say	[Riott]\nGeh heh heh~\nHey, take a look\nat those two drunks\nall the way over there.	[萊奧特]\n嘎嘿嘿嘿～\n喂，你看看\n那邊那兩個醉鬼。
+say	[{*}]\nYeah, I can see them.\nBut what's so special\nabout those two guys?	[{*}]\n嗯，我看到了。\n可是那兩個人\n有什麼特別的嗎？
+say	[Riott]\nJust...\nKeep watching.	[萊奧特]\n你就……\n繼續看下去。
+say	^3355FFRiott stared intensely\nat one of the drunken men\nand began to harshly murmur\nsome indistinct words in a\nlow, hoarse voice. One of the\nmen starts slightly convulsing.^000000	^3355FF萊奧特緊緊盯著其中一個醉漢，\n開始用低沉沙啞的聲音\n狠狠地唸起含糊不清的話。\n其中一個人開始微微抽搐。^000000
+say	[Little Bit Drunken Guy]\nH-hey...! ^333333*Hiccup!*^000000\nWhat are you doing?!\nK-keep your hands to\nyourself! Do I look\nlike a woman to you?	[有點醉的男子]\n喂、喂……！^333333*嗝！*^000000\n你在幹嘛？！\n手、手給我放規矩點！\n我看起來像女人嗎？
+say	[More Drunken Guy]\nWhat are you talking\nabout? Wh-what?! Why\nare my arms all wrapped\naround you? S-sorry, I was\ntrying to just go that w--\nI wasn't trying to hug you!	[更醉的男子]\n你在說什麼啊？\n什、什麼？！為什麼我的手\n整個抱住你了？\n抱、抱歉，我只是想往那邊——\n我沒有要抱你啦！
+say	[Little Bit Drunken Guy]\nBumping into me,\nI understand. But a full\nblown hug? Come on, now!\nThat was totally on purpose!\nWh-what? My h-hand! It's...\nIt's moving my itself?!	[有點醉的男子]\n撞到我也就算了。\n可是整個抱上來？拜託喔！\n這絕對是故意的！\n什、什麼？我的手、手！它……\n它自己在動？！
+say	[More Drunken Guy]\nAck! Wh-what are\nyou doing! S-stop\ntouching my butt!	[更醉的男子]\n啊！你、你在幹嘛！\n不、不要摸我的屁股！
+say	^3355FFThe two men continued\nto gesticulate and move\nwildly without direction.	^3355FF那兩個人繼續胡亂比手畫腳，\n毫無章法地亂動。
+say	[{*}]\nThose two...\nThose two probably\nhad way too much to drink.	[{*}]\n那兩個人……\n那兩個人大概是喝太多了。
+say	[Riott]\nNah, they just lost\ncontrol of their bodies\nfor a bit. It's the result\nof my skill which sort of\nscrambles their minds.	[萊奧特]\n不是啦，他們只是\n暫時失去身體的控制。\n這是我的技能造成的，\n可以說是把他們的腦袋攪亂了。
+say	[{*}]\nMind scrambling?\nWait, are you the same\nBard who made someone\njump off Umbala's Bungee\nJump against his will?	[{*}]\n攪亂腦袋？\n等等，你就是那個\n讓人違反自己意願\n從汶巴拉高空彈跳跳下去的詩人？
+say	[Riott]\nHuh? How did you\nlearn about that?\nI'm not proud of that,\n(even though it was\nhilarious at the time)\nbut yeah, that was me.	[萊奧特]\n咦？你怎麼知道的？\n我並不以那件事為榮，\n（雖然當時真的超好笑）\n不過沒錯，那就是我。
+menu	Please teach me that skill!	請教我那個技能！
+menu	Oh, alright. Just checking.	喔，好吧。我只是確認一下。
+say	[Riott]\nHm? You want to learn\nhow to scramble minds\nlike I did just now? Well,\nI invented this skill, though\nI did have a lot of help from\nthe Utan Shaman. Let's see...	[萊奧特]\n嗯？你想學像我剛才那樣\n攪亂別人腦袋的方法？\n嗯，這技能是我發明的，\n不過雨檀族薩滿也幫了我很多。\n我想想……
+say	[Riott]\nAlright. If you want me\nto teach you, then bring me\n5 Eggs from a chicken named\nYhelle. Yhelle lays the highest\nquality eggs: they're delicious\nand great for a Bard's voice~	[萊奧特]\n好吧。想要我教你的話，\n就帶5個一隻叫依西雷的母雞\n生的蛋來。\n依西雷生的蛋品質最好：\n不但好吃，還對吟遊詩人的嗓子很好～
+say	[Riott]\nHowever, this chicken roosts\nin a strange, dangerous place.\nYou'll need to explore this huge, mysterious tree in Umbala in order\nto get there. Last time I went,\nI pretty much almost died.	[萊奧特]\n不過，這隻母雞棲息在\n一個奇怪又危險的地方。\n你得探索汶巴拉那棵\n神秘的巨樹才能到那裡。\n我上次去的時候，差點就沒命了。
+say	[Riott]\nAlright...\nSo don't forget\nto come back here\nand bring me back\n^4D4DFF5 Yhelle's Eggs^000000, alright?	[萊奧特]\n好……\n別忘了回來這裡，\n幫我帶\n^4D4DFF5個 依西雷的蛋^000000喔，好嗎？
+say	[Riott]\nBoy, you're a curious one.\nBut if you know about that\nand you bumped into me, you\nmust certainly travel around\na lot. I can respect a good,\nseasoned adventurer like you.	[萊奧特]\n哎呀，你還真好奇。\n不過你既然知道那件事，\n又剛好遇到我，\n一定到處旅行過很多地方。\n像你這樣老練的好冒險家，我很欣賞。
+say	[{*}]\nWha...?\nI can't believe you.\nMind scrambling? That\ndoesn't make any sense!\nThey're just really drunk...	[{*}]\n什……？\n我才不信。\n攪亂腦袋？\n根本說不通嘛！\n他們只是喝得很醉而已……
+say	[Riott]\nHow dare you question my\npower? Oh well, I suppose\nI really can't be too angry.\nMost people who do believe\nme usually claim that I'm\nan axis of evil about now...	[萊奧特]\n你竟敢質疑我的力量？\n唉，算了，我想我也不能太生氣。\n大部分相信我的人，\n這時候通常都會說我是邪惡軸心……
+say	[Riott]\nEh, nothing much. Say,\nyou don't have any Bard\nSeals? That's a sure sign\nthat you haven't been really\nconnecting with the Bard\ncommunity. That's a shame...	[萊奧特]\n欸，沒什麼。\n我說，你身上沒有吟遊詩人的印記嗎？\n這表示你跟吟遊詩人圈子\n根本沒什麼交流。\n真可惜……
+say	[Riott]\n*Sigh* Alright, I know\nhow you can meet more Bards.\nWhy don't you try making friends with Errende? Look for a Bard\ndressed in green in Geffen and\nyou should be able to find him.	[萊奧特]\n*嘆氣* 好吧，我知道\n你要怎麼認識更多吟遊詩人。\n何不試著跟艾倫德交朋友？\n去吉芬找一個穿綠衣服的吟遊詩人，\n應該就能找到他了。
+say	[{*}]\nYeah, I can see\ntogether. But what\nabout them?	[{*}]\n嗯，我看到\n他們在一起。\n可是他們怎麼了？
+say	[Riott]\nEh, nothing much. Say,\nI notice you don't have\nany Bard seals. That tells\nme that you don't really\nmeet that many Bards. You\nshould really change that.	[萊奧特]\n欸，沒什麼。\n我說，我發現你身上\n沒有任何吟遊詩人的印記。\n這表示你不太常\n跟吟遊詩人來往。\n你真的該改變一下。
+say	[Riott]\nBards and Minstrels can\nmake some pretty handy\nfriends if you give them\na chance. Here, why don't\nyou find Errende in Geffen?\nHe's a pretty popular guy...	[萊奧特]\n只要給詩人和搞笑藝人一個機會，\n他們會是很好用的朋友。\n來，你何不去吉芬找艾倫德？\n他是個很受歡迎的人……
+say	[Hen Yhelle]\nCluck-Cluuuck?\nCluck cluck cluck!	[母雞 依西雷]\n咕咕～咕？\n咕咕咕！
+say	^3355FFUpon sensing your\npresense, the hen\nquickly ran away.^000000	^3355FF母雞一察覺到你的存在，\n就飛快地逃走了。^000000
+say	[Little Bit Drunken Guy]\nWhat do you think\nis the best drink in\nall the world? I think\nthe Tri-- Tristan? What\nwas it called again?	[有點醉的男子]\n你覺得全世界最好喝的酒\n是哪一種？\n我覺得是特力——特力斯坦？\n那叫什麼來著？
+say	[More Drunken Guy]\nOh! 13 Year Old Tristan?\nThat's a great drink, sure,\nbut it's way too expensive for\nanything less than a special\noccasion. ^333333*Hiccup*^000000 Personally,\nI really like Ver... Uh, Ver...	[更醉的男子]\n喔！特力斯坦12年產？\n那確實是好酒，\n可是太貴了，\n不是特別的日子根本喝不起。\n^333333*嗝*^000000 我個人啊，\n很喜歡朱……呃，朱……
+say	[Little Bit Drunken Guy]\nVermilion on the Beach?\nYeah, that's really good,\nyou'll pass out after just\nhaving one shot! Yeah...\nTro... Tropical! People say\nthat's good too. Wait, what?	[有點醉的男子]\n朱紅色海灘飲料？\n對啊，那真的很讚，\n只要一杯就會醉倒！對……\n熱……熱帶！\n聽說那個也很好喝。等等，什麼？
+say	^3355FFA Bard in the room\nwatches the two drunk\nmen intently and giggles\nat their stupor. Remember:\ndrinking too much isn't good!^000000	^3355FF屋裡有個吟遊詩人專注地看著\n那兩個醉漢，\n對他們的醉態偷笑。\n記住：喝太多酒對身體不好！^000000
+say	[Bartender]\nSo what would\nyou like to order?	[調酒師]\n要點些什麼呢？
+say	[Bartender]\nYou sure you can carry\nany more stuff with you?\nDamn, it doesn't look that\nway to me. Take a load off,\nand put some stuff with in\nyour Kafra Storage, alright?	[調酒師]\n你確定你還拿得動東西嗎？\n可惡，在我看來可不像。\n先放下來休息一下，\n把一些東西放進卡普拉倉庫吧，好嗎？
+say	[Bartender]\n You sure you can afford\nthis now? This drink's\n1,000 zeny, so you better\ncheck the cash you have\nonhand. Eh, just come back\nlater when you have the money.	[調酒師]\n你確定你現在付得起嗎？\n這杯酒要1,000 Zeny，\n最好先確認一下身上的現金。\n欸，等你有錢再來吧。
+say	[Bartender]\nHere you are,\n1 Tropical Sograt.\nIt tastes sweet and\nmild, but if you're not\ncareful, you'll pass out\nin no time flat. Take it easy.	[調酒師]\n來，1杯熱帶蘇格拉特飲料。\n喝起來甜甜的很順口，\n可是一不小心，\n很快就會醉倒喔。\n慢慢喝。
+say	[Bartender]\nYou sure you can afford\nthis now? This drink's\n1,000 zeny, so you better\ncheck the cash you have\nonhand. Eh, just come back\nlater when you have the money.	[調酒師]\n你確定你現在付得起嗎？\n這杯酒要1,000 Zeny，\n最好先確認一下身上的現金。\n欸，等你有錢再來吧。
+say	[Bartender]\nHere you go.\nBe sure that you\nenjoy your drinking\nwithout going crazy.	[調酒師]\n請用。\n好好享受，\n可別喝到發酒瘋喔。
+say	[Bartender]\nAlright, then.\nI'll see you around.	[調酒師]\n好吧。\n下次見。
+say	^3355FFYou found ^3333331 Egg^3355FF in the\nplace where Yhelle the\nHen was roosting.^000000	^3355FF你在母雞依西雷棲息的地方\n找到了^3333331個 蛋^3355FF。^000000
+say	[Akkie]\nAh, today seems like\na perfect day for forging.\nI just feel like going behind\na beautiful waterfall, getting\nsome high quality materials,\nand just hammering things.	[亞齊]\n啊，今天真是鍛造的好日子。\n好想到美麗的瀑布後面，\n弄些高品質的材料，\n然後盡情地敲敲打打。
+say	[Akkie]\nI see that you've\ntranscended since the\nlast time we've met. Oh...\nYou must have forgotten\neverything I've taught you.\nWell, let me teach you again~	[亞齊]\n我看得出來，\n從上次見面到現在你已經轉生了。\n喔……你一定把我教你的\n全都忘光了吧。\n好，我再教你一次～
+say	[Akkie]\nActually, let me jog your\nmemory with this counterfeit\nzeny that we made the last time. Do you remember how to perform\nDubious Salesmanship? You\nshould be able to use it now...	[亞齊]\n其實，我用上次做的假Zeny\n來喚起你的記憶吧。\n你還記得怎麼施展\n詭計的商術嗎？\n你現在應該能用了……
+say	[Akkie]\nHi again~\nHow has the smithing\nbeen coming along? Anyway,\nit was really nice of you to\ndrop by and talk to me~	[亞齊]\n又見面了～\n最近鍛造得怎麼樣？\n總之，謝謝你特地\n過來跟我聊天～
+say	[Akkie]\nIt can get a little boring\nteaching Dubious Salesmanship\nto Blacksmiths and Master Smiths, but somebody from our guild has\nto do this job. Anyway, farewell and be safe in your travels, okay?	[亞齊]\n教鐵匠和神工匠詭計的商術\n有時候有點無聊，\n但公會總得有人做這份工作。\n總之，再見囉，旅途上要小心喔，好嗎？
+say	[Akkie]	[亞齊]
+say	Hello, {*},\nI'm here on behalf of the\nBlacksmith Guild to teach you\na new skill. However, your Job\nLevel is a little low right now\nfor me to teach you anything...	你好，{*}，\n我代表鐵匠公會\n來教你一項新技能。\n不過你現在的職業等級\n有點太低，我還沒辦法教你……
+say	[Akkie]\nBut practice smithing\na little bit more, and\nonce you qualify, I'll be\nsure to teach you my skill!\nGoodbye and good luck~	[亞齊]\n不過只要再多練習鍛造，\n等你符合資格，\n我一定會教你我的技能！\n再見，祝你好運～
+say	Hello, I'm Akkie from\nthe Blacksmith Guild. I'm\nhere to teach this new skill\nto all interested Blacksmiths\nand Master Smiths, but it looks\nlike your Job Level is too low...	你好，我是鐵匠公會的亞齊。\n我來這裡是要把這項新技能\n教給所有有興趣的鐵匠和神工匠，\n不過你的職業等級好像太低了……
+say	[Akkie]\nI'm sorry, {*},\nBut you'll qualify for the\nskill I teach after you\nraise your Job Level.\nIn the meantime, keep\ntraining, alright?	[亞齊]\n很抱歉，{*}，\n等你提升職業等級之後，\n就有資格學我教的技能了。\n在那之前，繼續修練吧，好嗎？
+say	[Akkie]\nHello there~\nIsn't it such a\nwonderful day today?\nIt's perfect for hunting!	[亞齊]\n你好～\n今天天氣是不是很棒？\n最適合打獵了！
+say	[Akkie]\nUm, let me introduce myself.\nI'm Akkie, a representative of\nthe Blacksmith Guild that has\nbeen dispatched to teach the\nDubious Salesmanship skill to\nBlacksmiths and Master Smiths.	[亞齊]\n呃，我先自我介紹。\n我是亞齊，是鐵匠公會派來的代表，\n負責教鐵匠和神工匠\n詭計的商術這項技能。
+say	[Akkie]\nThis additional class\nskill enables you to reduce\nthe amount of zeny spent to\ncast Mammonite by 10%. This\nPassive skill might come in\nhandy for you, {*}.	[亞齊]\n這項職業追加技能\n能讓你施展金錢攻擊時\n花費的Zeny減少10%。\n{*}，這個被動技能\n說不定對你很有用喔。
+say	[Akkie]\nAlthough I'm new at\nthis, would you like\nfor me to teach you\nDubious Salesmanship?	[亞齊]\n雖然我是新手，\n不過你想讓我教你\n詭計的商術嗎？
+say	[{*}]\nSure. I'll try learning this\nnew skill. Who knows?\nIt might be really useful.	[{*}]\n好啊。我就試著學學這個新技能。\n誰知道呢？\n說不定真的很有用。
+say	[Akkie]\nOh, that's great!\nYou won't regret this!\nNow, let me explain how\nthis skill works. Um, now\nwhere did I put that-- Ah.\nLet me read these guidelines.	[亞齊]\n喔，太好了！\n你不會後悔的！\n好，我來說明這個技能的原理。\n呃，我把那個放到哪裡了——啊。\n我來唸一下這份指南。
+say	[Akkie]\nUsing Dubious Salesmanship,\nwe can reduce Mammonite's\nzeny cost by 10% by forging\nfake zeny to use in the skill.\nSince it's against enemies,\nwe can let the forgery slide.	[亞齊]\n使用詭計的商術，\n就是偽造假Zeny用在技能上，\n讓金錢攻擊的Zeny花費減少10%。\n反正是對付敵人用的，\n偽造這件事就睜一隻眼閉一隻眼吧。
+say	[Akkie]\nNow, I need you to bring\nsome materials so that I can\ndemonstrate the forging of\ncounterfeit zeny. Please\nbring me 1 Steel, 5 Coal,\n1 Iron Hammer and... and...	[亞齊]\n好，我需要你帶一些材料來，\n讓我示範怎麼鍛造假Zeny。\n請帶1個鋼鐵、5個煤礦、\n1把鋼鐵錘子，還有……還有……
+say	[Akkie]\nUm, would you give\nme a minute to look\nup the information?\nI'm sorry about th-this...\n^333333(I thought I highlighted this\nin the manual. Where is it?)^000000	[亞齊]\n呃，可以給我一點時間\n查一下資料嗎？\n真、真是不好意思……\n^333333（我記得我在手冊上畫了重點啊。在哪裡呢？）^000000
+say	[Akkie]\nOh! Oh, I found it!\nL-let me start all\nover again. Uh...	[亞齊]\n喔！喔，找到了！\n我、我從頭再說一次。呃……
+say	[Akkie]\n^0000FF1 Steel^000000,\n^0000FF5 Coal^000000,\n^0000FF1 Iron Hammer^000000,\n^0000FF500 zeny^000000 and\n^0000FF1 Detrimindexta^000000. Would\nyou bring those, please?	[亞齊]\n^0000FF1個 鋼鐵^000000、\n^0000FF5個 煤礦^000000、\n^0000FF1把 鋼鐵錘子^000000、\n^0000FF500 Zeny^000000和\n^0000FF1瓶 帝特立米藥水^000000。\n可以請你帶這些來嗎？
+say	[{*}]\nSure, sure.\nBut are you actually\nable to teach me this\nskill? I mean...	[{*}]\n好啦好啦。\n不過你真的有辦法\n教我這個技能嗎？\n我是說……
+say	[Akkie]\nOh no, I knew this was going to\nhappen! I mean, um, it should\nbe fine! I've been working here\nfor 3 months a-and-- Just bring\nme the materials and I'll prove\nyou can learn it e-easily!	[亞齊]\n喔不，我就知道會這樣！\n我是說，呃，應該沒問題的！\n我在這裡已經工作3個月了，而、而且——\n你只要把材料帶來，\n我就證明你可以輕、輕鬆學會！
+say	[Akkie]\nYou've gotta trust me!\nYou won't be disappointed,\nI promise! This skill is sooo\nuseful! So just bring me those\nmaterials soon, alright?	[亞齊]\n你一定要相信我！\n我保證你不會失望的！\n這個技能超～有用的！\n所以趕快把那些材料帶來吧，好嗎？
+say	[Akkie]\nWh-what?! But why not?\nA-am I not good enough\nfor you? Please, I promise\nto do my best to teach you.\nBesides, I've got to reach\nmy quota for the guild...	[亞齊]\n什、什麼？！為什麼不要？\n是、是我不夠好嗎？\n拜託，我保證會盡全力教你。\n而且，我還得達成公會的業績……
+say	[Akkie]\nOh, you came back~\nNow let me see if you\nbrought everything we\nneed to make counterfeit\nzeny so that I can teach\nyou Dubious Salesmanship.	[亞齊]\n喔，你回來了～\n我來看看你有沒有\n把做假Zeny需要的東西都帶來，\n好教你詭計的商術。
+say	[Akkie]\nHmm, you're still\nmissing a few things.\nLet me tell you what you\nneed to bring me once again\nso that we can start training\nyou in the skill right away.	[亞齊]\n嗯，你還少了幾樣東西。\n我再跟你說一次要帶什麼，\n這樣我們就能馬上\n開始練習這個技能了。
+say	[Akkie]\n^0000FF1 Steel^000000,\n^0000FF5 Coal^000000,\n^0000FF1 Iron Hammer^000000,\n^0000FF500 zeny^000000 and\n^0000FF1 Detrimindexta^000000.\nDon't forget, okay?	[亞齊]\n^0000FF1個 鋼鐵^000000、\n^0000FF5個 煤礦^000000、\n^0000FF1把 鋼鐵錘子^000000、\n^0000FF500 Zeny^000000和\n^0000FF1瓶 帝特立米藥水^000000。\n別忘了喔，好嗎？
+say	[Akkie]\nHmm, you have all the\nforging materials, but\nI still need 500 zeny.\nWe need that zeny to copy,\nor we won't be able to make\nconvincing counterfeit money.	[亞齊]\n嗯，鍛造材料都齊了，\n不過我還需要500 Zeny。\n我們需要那些Zeny來仿造，\n不然做不出以假亂真的錢。
+say	[Akkie]\nGood job, it looks like\nyou've got what we need.\nAlright, now please wait\nwhile I get these materials\nready for forging, okay?	[亞齊]\n做得好，看來你需要的東西都帶來了。\n好，請稍等一下，\n我來把這些材料準備好開始鍛造，好嗎？
+say	[Akkie]\nA-ah! You came\nback sooner than\nI thought. Um, gee.\nHmm. How should\nI tell you this?	[亞齊]\n啊、啊！你比我想的\n還早回來。呃，這個嘛。\n嗯。我該怎麼跟你說呢？
+say	[Akkie]\nI'm so sorry! I messed\nsomething up while I was\nmaking a counterfeit sample!\nI'm so sorry, please d-don't\nreport me to the Blacksmith\nGuild! Give me one more chance!	[亞齊]\n真的很對不起！\n我在做假幣樣品的時候\n搞砸了！\n真的很抱歉，拜託不、不要\n跟鐵匠公會告狀！\n再給我一次機會！
+say	[Akkie]\nI promise that next time\nI won't mess up! All I need\nis 1 Steel and 3 more Coals!\nPlease d-don't be angry with\nme, it was just an accident!	[亞齊]\n我保證下次不會再搞砸了！\n我只需要1個鋼鐵\n和3個煤礦就好！\n拜託不、不要生我的氣，\n那只是意外！
+say	[{*}]\nOkay, okay...\nAre you sure that's\nall you need me to get?	[{*}]\n好啦好啦……\n你確定只需要\n我去拿這些嗎？
+say	[Akkie]\nYes, yes! Oh, thank\nyou for being so generous!\nJust bring me ^FF00001 Steel^000000 and\n^FF00003 Coals^000000 and we'll try again!	[亞齊]\n對、對！喔，\n謝謝你這麼寬宏大量！\n只要帶^FF00001個 鋼鐵^000000和\n^FF00003個 煤礦^000000來，我們再試一次！
+say	[Akkie]\nAll I need you to do\nis bring me 1 Steel and\n3 Coals. Then I should\nbe able to teach you the\nDubious Salesmanship skill~	[亞齊]\n你只要帶1個鋼鐵\n和3個煤礦來就好。\n然後我應該就能教你\n詭計的商術技能了～
+say	[Akkie]\nOh, thank you so\nmuch for bringing these\nmaterials. Alright, I'll try\nreally hard to succeed\nthis time. Just give me\na minute to prepare...	[亞齊]\n喔，非常謝謝你\n把這些材料帶來。\n好，這次我會非常努力，\n一定要成功。\n給我一點時間準備……
+say	[Akkie]\n......\n.........\n............	[亞齊]\n……\n………\n…………
+say	[{*}]\nOh no...\nDid... Did you...\nDid something happen?	[{*}]\n喔不……\n妳……妳該不會……\n發生什麼事了嗎？
+say	[Akkie]\n*Sniff* I b-broke the\nIron Hammer you gave\nme! I c-can't finish forging\nthis without one! Waaah~	[亞齊]\n*吸鼻子* 我、我把你給我的\n鋼鐵錘子弄壞了！\n沒有錘子我就沒、沒辦法\n完成鍛造了！哇啊～
+say	[{*}]\n^333333(I guess I should\nreally bring her a new\n^FF0000Iron Hammer^333333, or else\nI'll never learn this skill!)^000000	[{*}]\n^333333（看來我真的得再帶一把\n新的^FF0000鋼鐵錘子^333333給她，\n不然我永遠也學不會這個技能！）^000000
+say	[Akkie]\nWaah~! I can't believe\nI broke the Iron Hammer!\nWould you please bring me\nanother one so that I can\nfinish this counterfeit zeny and teach you Dubious Salesmanship?	[亞齊]\n哇～！真不敢相信\n我把鋼鐵錘子弄壞了！\n可以請你再帶一把來嗎？\n這樣我才能做完假Zeny，\n教你詭計的商術。
+say	[Akkie]\n^333333*Sniff*^000000 Did you\nr-really bring this\nIron Hammer for me?\nTh-thank you for being so\npatient with my screwups...	[亞齊]\n^333333*吸鼻子*^000000\n你真、真的幫我\n帶鋼鐵錘子來了？\n謝、謝謝你這麼有耐心\n包容我一再出包……
+say	[Akkie]\nOkay, would you\ngive me a moment?\nI'm going to try\none more time.	[亞齊]\n好，可以給我一點時間嗎？\n我要再試一次。
+say	[Akkie]\nOh, you're back!\nYaaaay, I finally did it!\nI finished making a sample\nof counterfeit zeny and even\ntested it with Mammonite!	[亞齊]\n喔，你回來了！\n耶～我終於成功了！\n我做好假Zeny的樣品，\n還用金錢攻擊試過了！
+say	[Akkie]\nOh, before you learn my\nskill, I'm supposed to tell you\nthat my colleague, Goodman,\ncan teach you another additional skill known as Greed. So you\nmay want to look for him later.	[亞齊]\n喔，在你學我的技能之前，\n我應該先告訴你，\n我的同事固特伊\n可以教你另一項叫貪婪的追加技能。\n所以你之後可以去找他。
+say	[Akkie]\nOkay, now the first part to\nlearning Dubious Salesmanship\nis making this fake zeny. Watch\nthis... Isn't it easy? Of course, you can only use this in battle to\nreduce Mammonite's zeny cost...	[亞齊]\n好，學習詭計的商術的第一步\n就是做出這種假Zeny。\n你看……很簡單吧？\n當然，這只能在戰鬥中\n用來減少金錢攻擊的Zeny花費……
+say	[Akkie]\nAlso, 90% of the cost of\nMammonite has to be real\nzeny or the skill will begin\nto lose effectiveness. Well,\nthat's all for the lesson. Now you can use Dubious Salesmanship!	[亞齊]\n還有，金錢攻擊花費的90%\n一定要是真的Zeny，\n不然技能就會開始失效。\n好，課程就到這裡。\n現在你可以使用詭計的商術了！
+say	[Akkie]\nThanks once again for\nputting up with my mistakes,\nI know it must have been really\nannoying. Anyway, I hope this\nskill is really useful for you.\nDrop again sometime, okay?	[亞齊]\n再次謝謝你\n包容我犯的錯，\n我知道一定很煩人。\n總之，希望這個技能\n對你真的很有用。\n有空再來喔，好嗎？
+say	[Akkie]\nOh, have you spoken with\nGoodman in Einbroch yet?\nHe's the representative of\nthe Blacksmith Guild that\nteaches the Greed skill.	[亞齊]\n喔，你跟艾音布羅克的\n固特伊談過了嗎？\n他是鐵匠公會負責\n教貪婪技能的代表。
+say	[Akkie]\nIf you're serious about\nsmithing goods, the Greed\nskill might be very convenient.\nThough, I have to say that the\nskill's name is a little... Um.\nHmm... It sounds pretty bad~	[亞齊]\n如果你是認真想鍛造好東西，\n貪婪這個技能可能會很方便。\n不過我得說，\n這技能的名字有點……呃。\n嗯……聽起來滿糟的～
+say	[Akkie]\nIt can get a little boring\nteaching Dubious Salesmanship\nto Blacksmiths, Master Smiths and Mechanics, but somebody from our guild has\nto do this job. Anyway, farewell and be safe in your travels, okay?	[亞齊]\n教鐵匠、神工匠和機械工匠\n詭計的商術有時候有點無聊，\n但公會總得有人做這份工作。\n總之，再見囉，旅途上要小心喔，好嗎？
+say	[Goodman]\nI feel like exploring\nthe mountains to look for\nrare and interesting items\nthat I can use in forging.\nFor me, that's the greatest\npleasure of being a Blacksmith.	[固特伊]\n真想去山裡探險，\n找些能用來鍛造的\n稀有又有趣的物品。\n對我來說，那是當鐵匠\n最大的樂趣。
+say	[Goodman]\nAh, I see that you have\ntranscended. It gladdens me\nto see Blacksmiths become\nMaster Smiths for the sake\nof improving their craft.	[固特伊]\n啊，看來你已經轉生了。\n看到鐵匠為了精進技藝\n成為神工匠，我很高興。
+say	[Goodman]\nHm? You've forgotten the\nGreed skill? You should\nremember how to use it now:\njust looking at me should\njog the memories you require\nto use this skill once again~	[固特伊]\n嗯？你把貪婪技能忘了？\n你現在應該記得怎麼用了：\n光是看著我，\n就該喚起你再次使用這個技能\n所需要的記憶～
+say	[Goodman]\nHow is your forging\ntechnique coming along?\nWhen the craft frustrates you,\ntraveling will offer a good\nopportunity to relax, think,\nand collect materials.	[固特伊]\n你的鍛造技術進步得如何？\n當技藝讓你感到挫折時，\n旅行是放鬆、思考\n和收集材料的好機會。
+say	[Goodman]\nHey. I'm a Blacksmith\nskill master sent from the\nBlacksmith Guild. Everyone\ncalls me Goodman. You're	[固特伊]\n嘿。我是鐵匠公會派來的\n鐵匠技能大師。\n大家都叫我固特伊。你是
+say	a Master Smith, aren't you?	神工匠吧？
+say	a Blackmith, aren't you?\nPffft, rhetorical question.	鐵匠吧？\n噗，明知故問。
+say	[Goodman]\nGood news. I'm in charge of\nteaching the skill, developed\nby the Blacksmith and Merchant\nGuilds, called ^FF0000Greed^000000. It's your\nchoice whether you learn it,\nbut I recommend that you do.	[固特伊]\n好消息。我負責教\n鐵匠公會和商人公會\n共同開發的技能，\n叫做^FF0000貪婪^000000。\n學不學由你決定，\n不過我建議你學。
+say	[Goodman]\nIf you want, I can start\nteaching you the Greed\nskill right now. So what\ndo you say, kid?	[固特伊]\n如果你想學，\n我現在就可以開始教你\n貪婪技能。\n怎麼樣，小子？
+menu	Maybe later~	以後再說吧～
+say	[Goodman]\nHeh! Good choice. Now,\nthe Greed skill automatically\npicks up all items in a 5*5\ncell area around the caster.\nIt's handy for picking up clumps of goods from looting monsters.	[固特伊]\n嘿！選得好。\n貪婪技能會自動撿起\n施展者周圍5*5格範圍內的所有物品。\n打倒魔物後撿一大堆戰利品時很方便。
+say	[Goodman]\nFirst thing's first. I need to\ntest you and see if you qualify\nto learn this skill. Go fill your Inventory with any items until\nit's so full, you can't put an\nitem of 500 Weight in it.	[固特伊]\n首先，我得測驗你，\n看你有沒有資格學這個技能。\n去把你的物品欄塞滿任何物品，\n塞到連一個重量500的物品\n都放不進去為止。
+say	[Goodman]\nWhen you finish that\ntask, come back and\ntalk to me. Alright\nthen, good luck~	[固特伊]\n完成這項任務後，\n回來跟我說。\n好啦，祝你好運～
+say	[Goodman]\nI see. It's good to be\nbusy with other things,\nbut remember that time is \na commodity, and you should\nalways spend it doing the most\nworthwhile stuff. Understand?	[固特伊]\n這樣啊。有別的事要忙是好事，\n但要記住時間是很寶貴的，\n應該永遠花在最有價值的事情上。\n懂嗎？
+say	[Goodman]\nHm. You've come back\ntoo early. And you didn't\ncomplete the objective that\nI set for you. Listen carefully.	[固特伊]\n嗯。你回來得太早了。\n而且你還沒完成\n我給你的目標。\n仔細聽好。
+say	[Goodman]\nGo fill your Inventory\nwith any items until it\nbecomes too full to place\nan item of 500 weight into it.\nWhen you finish this task,\ncome back and report to me.	[固特伊]\n去把你的物品欄\n塞滿任何物品，\n塞到連一個重量500的物品\n都放不進去為止。\n完成這項任務後，回來向我報告。
+say	[Goodman]\nBack already, eh?\nAlright, let me check\nthe things you're carrying.\nLet's see, Inventory, Inventory...	[固特伊]\n已經回來啦？\n好，讓我檢查一下\n你身上帶的東西。\n我看看，物品欄、物品欄……
+say	[Goodman]\nGood work: you pass.\nDo you realize now that the\ntime and experience spent in\ngathering these items is worth\nmore than their prices in zeny?	[固特伊]\n做得好：你合格了。\n你現在明白了嗎？\n收集這些物品所花的時間和經驗，\n比它們值多少Zeny還要寶貴。
+say	[Goodman]	[固特伊]
+say	I believe that Master Smiths	我認為神工匠
+say	I believe that Blacksmiths\nshould first and foremost be\nartisans. Being rich and famous\nis merely a side effect of that.	我認為鐵匠\n首先應該是一名工匠。\n名利雙收\n只不過是附帶的結果。
+say	Honorable Master Smiths know value is in the craftsmanship...	可敬的神工匠都明白，\n價值在於工藝本身……
+say	Honorable Blacksmiths know value is in the craftsmanship...	可敬的鐵匠都明白，\n價值在於工藝本身……
+say	[Goodman]\nNow, if you don't place too\nmuch importance on an item's\nworth in terms of zeny, you'll\nbe able to let go of them much\nmore easily. Watch me do this.\nSee? Now you can do it too.	[固特伊]\n只要你不太在乎\n物品值多少Zeny，\n就能更輕易地放手。\n看我怎麼做。\n看到了嗎？現在你也會了。
+say	[Goodman]\nThe skill you learned is\ncalled Greed, but I hope\nyou use it in a manner that\nis different than its name.\nDon't forget that, and I hope\nyou craft true masterpieces.	[固特伊]\n你學到的技能叫做貪婪，\n但我希望你使用它的方式\n跟它的名字不一樣。\n別忘了這點，\n希望你能打造出真正的傑作。
+say	[Goodman]\nHow have you been using\nthe Greed skill? Hopefully,\nit has been convenient in\nyour efforts to forge goods\nof greater quality for all\nof your comrades.	[固特伊]\n貪婪技能用得怎麼樣？\n希望它在你為所有同伴\n打造更高品質物品的過程中，\n帶來了便利。
+say	[Ford]\nHey, it's been a while~\nAnd you even managed to\nbecome a Paladin. You must\nhave forgotten how to perform\nthe Shrink skill, so I'll teach\nit to you real quick... There!	[福特]\n嘿，好久不見～\n你竟然還成為了聖殿十字軍。\n你一定忘了怎麼施展\n退縮技能了，\n我馬上教你……好了！
+say	[Ford]\nDamn! Why is it\ntaking so long?\nAh, finally, you've\narrived! Quick, show me\nthe ^FF0000report^000000 you've brought!	[福特]\n可惡！怎麼這麼久？\n啊，你終於到了！\n快，把你帶來的\n^FF0000報告^000000給我看！
+say	[{*}]\nExcuse me...?\nOh, you must have\nmistaken me for someone\nelse. I really don't know\nwhat you're talking about.	[{*}]\n不好意思……？\n喔，你一定是認錯人了。\n我真的不知道你在說什麼。
+say	[Ford]\nWhat?! You're not one\nof the guards stationed\nat South Geffen? Oh, this\nis horrible. I apologize,\nI just assumed since you	[福特]\n什麼？！你不是\n駐守在吉芬南邊的衛兵？\n喔，這下糟了。\n抱歉，我還以為\n因為你
+say	were dressed like a Paladin...	穿得像聖殿十字軍……
+say	were dressed like a Crusader...	穿得像十字軍……
+say	[{*}]\nI'm sorry...\nWhat's happening?\nIs something the matter?\nI'm an adventurer that\ngoes by the name, {*}.	[{*}]\n不好意思……\n發生了什麼事？\n出了什麼問題嗎？\n我是個冒險家，\n名叫{*}。
+say	[Ford]\nWell, I'm Leslie Ford,\ncommander of the Prontera\nCrusader Guardians. We're\ncharged with the duty of\nprotecting adventurers and\ncitizens from evil monsters.	[福特]\n嗯，我是雷斯里．福特，\n普隆德拉十字軍守衛隊的指揮官。\n我們負責保護冒險家和市民\n不受邪惡魔物侵害。
+say	[Ford]\nThere's been a recent surge\nin unprovoked violence from\nGoblins and they're making\nquite a bit of trouble for us.\nOur patrols are supposed to\nreport on their activity to me.	[福特]\n最近哥布靈無故施暴的事件暴增，\n給我們添了不少麻煩。\n我們的巡邏隊應該要\n向我回報牠們的動向。
+say	[Ford]\nHowever, today's report\nhasn't arrived yet, so I'm\nstarting to fear that something\nhas happened to the patrol.\nUnfortunately, my duties don't\nallow me to leave my post.	[福特]\n可是今天的報告還沒送到，\n我開始擔心巡邏隊\n是不是出了什麼事。\n可惜我的職責\n不允許我離開崗位。
+say	[Ford]\nI'm getting desperate,\nand I don't have any choice\nbut to ask for outside help.\nSince you're a fellow Crusader,\nI want to ask you if you would\nplease lend me your aid.	[福特]\n我越來越著急，\n只好向外界求援。\n既然你也是十字軍同袍，\n我想請你\n助我一臂之力。
+menu	I'm sorry, but I'm busy...	很抱歉，我很忙……
+say	[Ford]\nGreat, thank you so much!\nNow, please go and seek\nout ^0000FFSloutii^000000 who should be\nstationed south of Geffen,\nand deliver his report to me.\nYour help is a great relief...	[福特]\n太好了，真是太感謝你了！\n請去找駐守在吉芬南邊的\n^0000FF斯洛提^000000，\n把他的報告送來給我。\n有你幫忙，我放心多了……
+say	[Ford]\nHm. I understand.\nI do not know what\nobligations that you\nhave right now, but if\nyour current task isn't\nurgent, please reconsider...	[福特]\n嗯。我明白。\n我不知道你現在\n有什麼要務在身，\n但如果你手上的事不急，\n請再考慮一下……
+say	[Ford]\nPlease search for\n^0000FFSloutii^000000 in the area south\nof Geffen, and he should\ngive you his report on\nhis patrol of the Goblins\nfor you to deliver to me.	[福特]\n請到吉芬南邊的地區\n找^0000FF斯洛提^000000，\n他應該會把巡邏哥布靈的報告\n交給你轉交給我。
+say	[Ford]\nWait, you've met with\nSloutii, but haven't\nreceived his report?\nPlease go back to him\nand bring it to me, it's\nimperative that I read it!	[福特]\n等等，你見到斯洛提了，\n卻沒拿到他的報告？\n請回去找他，\n把報告帶來給我，\n我非看不可！
+say	[Ford]\nAh, you've returned!\nSo how is Sloutii?\nIs everything all right?	[福特]\n啊，你回來了！\n斯洛提怎麼樣？\n一切都還好嗎？
+say	[{*}]\nHere, I've brought\nthis report as soon as\nI could! You better read\nit, quick! Things seemed\npretty bad when I left...	[{*}]\n來，我盡快把這份報告\n帶來了！你最好快點看！\n我離開的時候\n情況看起來很糟……
+say	[Ford]\nGoodness, there's blood all\nover the paper! Let's see...\nOh no. This is an emergency\nsituation! I need to report this to Sir Arga and request for\nbackup immediately!	[福特]\n天啊，紙上沾滿了血！\n我看看……\n喔不。這是緊急狀況！\n我得馬上向阿爾加大人報告，\n請求支援！
+say	[{*}]\nWait, we need to do\nsomething about Sloutii.\nHe was wounded by the\nGoblins, and I think he's\nin serious trouble.	[{*}]\n等等，我們得為斯洛提\n做點什麼。\n他被哥布靈打傷了，\n我覺得他的情況很危急。
+say	[Ford]\nThe Goblins...?\nOh no, you'll need the\nspecial antidote that you\ncan get from Father Arthur\nto treat the poison in the\nknives these Goblins use.	[福特]\n哥布靈……？\n喔不，要治療哥布靈刀上的毒，\n你需要亞瑟神父\n那裡才有的特製解毒劑。
+say	[Ford]\nWhile I request for backup,\nplease go to ^0000FFProntera Church^000000\nand ask Father ^0000FFArthur^000000 for his\nantidote for Goblin Poison.\nIf you don't hurry, it might\nbe too late for Sloutii--!	[福特]\n我去請求支援的時候，\n請你到^0000FF普隆德拉大聖堂^000000，\n向^0000FF亞瑟^000000神父要哥布靈毒的解毒劑。\n再不快點，斯洛提恐怕就來不及了——！
+say	[Ford]\nPlease hurry and obtain\nthe antidote for Goblin's\npoison from ^0000FFFather Arthur^000000\nin ^0000FFProntera Church^000000. Sloutii's\nlife depends on you now.	[福特]\n請趕快到^0000FF普隆德拉大聖堂^000000，\n向^0000FF亞瑟神父^000000\n拿哥布靈毒的解毒劑。\n斯洛提的性命現在就靠你了。
+say	[Ford]\nYou've already met\nFather Arthur? Good,\nnow please hurry and\nget the antidote from him.\nWithout it, Sloutii will slowly\nand excruciatingly perish!	[福特]\n你已經見過亞瑟神父了？\n很好，請趕快\n向他拿解毒劑。\n沒有解毒劑，\n斯洛提會在劇痛中慢慢死去！
+say	[Ford]\nGreat, you've received\nthe antidote from Father\nArthur! Now, make haste\nand administer it to Sloutii\nstationed south of Geffen.\nHurry, every second counts!	[福特]\n太好了，你拿到\n亞瑟神父的解毒劑了！\n快，趕緊拿去給\n駐守在吉芬南邊的斯洛提服用。\n快，分秒必爭！
+say	[Ford]\nI hear that you were\nable to save Sloutii.\nFor that, I am eternally\ngrateful. We could use more\npeople like you to serve in the\nProntera Crusader Guardians...	[福特]\n聽說你救了斯洛提。\n為此我永遠感激你。\n普隆德拉十字軍守衛隊\n真需要更多像你這樣的人……
+say	[Ford]\nI know that you adventurers\nprefer not to commit to these\nkinds of organizations, but\nyour help will always be\nwelcome here. I hope to\nsee you again someday.	[福特]\n我知道你們冒險家\n不喜歡被這種組織綁住，\n不過這裡永遠歡迎你。\n希望有一天能再見到你。
+say	[Ford]\nThanks once again,\nand I hope to that you\ntravel in safety. For now,\nthis is farewell, {*}.	[福特]\n再次謝謝你，\n祝你旅途平安。\n那麼，就此告別了，{*}。
+say	[Ford]\nHey, it's been a while~\nYou should come by more\noften, and if you're really\ninterested, you can enlist in\nmy troops. We can really use\nsomebody with your expertise.	[福特]\n嘿，好久不見～\n你應該常來走走，\n如果你真的有興趣，\n也可以加入我的部隊。\n我們真的很需要你這樣的專才。
+say	[Ford]\nAh, greetings.\nI'm sorry that I cannot\nassist you, adventurer,\nbut I have something\nrather urgent to take care\nof. Now if you'll excuse me...	[福特]\n啊，你好。\n抱歉，冒險家，\n我沒辦法幫你，\n我有件相當緊急的事要處理。\n恕我失陪了……
+say	[Sloutii]\nHey pal, it's been\na while. I still need\nto recuperate from my\nwounds, so if you want\nto learn Shrink, speak\nto Sir Ford, alright?	[斯洛提]\n嘿，朋友，好久不見。\n我的傷還得再養一陣子，\n如果你想學退縮，\n去找福特大人吧，好嗎？
+say	[Sloutii]\nSo how's that Shrink\nskill working out for you?\nHopefully, it's saved your\nlife as many times as it's\nsaved mine. Anyway, I'll\nsee you around, {*}~	[斯洛提]\n那個退縮技能用得怎麼樣？\n希望它救了你的命\n就跟救了我的命一樣多次。\n總之，下次見了，{*}～
+say	[Soldier]\nArrrrrghhh!\nM-my legs!\nWhat the hell\nhave they done\nto my legs?!	[士兵]\n啊啊啊啊啊！\n我、我的腿！\n他們到底對我的腿\n做了什麼？！
+say	[{*}]\nWh-what happened?\nWere you attacked?	[{*}]\n發、發生什麼事了？\n你被攻擊了嗎？
+say	[Soldier]\nY-yeah, I was on my way\nto report to Sir Ford on my\nregular patrol when I was\nattacked by these Goblins!\nI've got to warn my superiors!\nThey're going to raid Geffen!	[士兵]\n對、對，我在例行巡邏後\n要去向福特大人報告的路上，\n被這些哥布靈攻擊了！\n我得警告我的上司！\n牠們要突襲吉芬了！
+say	[{*}]\nI actually spoke to\nSir Ford! You must be\nSloutii, right? He sent me\nto see what happened to you!	[{*}]\n我剛好跟福特大人談過！\n你一定就是斯洛提吧？\n是他派我來看看\n你發生了什麼事！
+say	[Sloutii]\nGreat, p-perfect timing!\nListen, you've got to send\nhim this report. I-it contains\ndetails of my patrol and an\nurgent request for backup.\nU-ugh! We don't have time!	[斯洛提]\n太好了，來、來得正好！\n聽著，你得把這份報告交給他。\n裡、裡面有我巡邏的詳細內容\n和緊急支援的請求。\n呃、呃！沒時間了！
+say	[{*}]\nWait...!\nBut what about\nyou? You're hurt...	[{*}]\n等等……！\n可是你怎麼辦？\n你受傷了……
+say	[Sloutii]\nI'll be damned if help\nis delayed on my account!\nJust hurry and get that\nreport to Sir Ford! Now go!\nNow, if I can just get that\nreport out of my-- OW! N-no...	[斯洛提]\n要是因為我耽誤了救援，\n我死也不甘心！\n快把報告交給福特大人！快去！\n好，只要我把報告\n從我的——好痛！不、不行……
+say	[{*}]\n^333333(He's writhing in pain\nso much that he can't even\ngive me his report. I better\nbring him a Red Potion to\nalleviate his suffering...)^000000	[{*}]\n^333333（他痛得一直扭動，\n連報告都沒辦法交給我。\n我最好帶瓶紅色藥水給他，\n減輕他的痛苦……）^000000
+say	[{*}]\nHere, please take\nthis Red Potion.\nIt just might help...	[{*}]\n來，請喝下\n這瓶紅色藥水。\n說不定會有幫助……
+say	[Sloutii]\nOh, thank goodness!\nArrrgh! Just pour it\ninto the wound! I-it...\nIt burns so much! Those\nGoblins must've cut me with\nsomething coated in poison!	[斯洛提]\n喔，謝天謝地！\n啊啊！直接倒在傷口上！\n好……好燙啊！\n那些哥布靈一定是用\n塗了毒的東西砍我的！
+say	[Sloutii]\nAh... Ahh...\nThe bleeding hasn't\nstopped, but at least\nit's better. Here, take\nthis report now and get it\nto Sir Ford. Hurry and go!	[斯洛提]\n啊……啊……\n血還沒止住，\n不過至少好多了。\n來，把這份報告拿去\n交給福特大人。快去！
+say	^3355FFYou received Sloutii's\npatrol report. Some of the\npages are smudged with\nthe blood from his wound.^000000	^3355FF你收下了斯洛提的巡邏報告。\n有幾頁沾上了\n他傷口流出的血。^000000
+say	[Sloutii]\nHurry and t-take this\nreport! L-let me just\nhand it to you and th--\nArrrrgh! I-I can't move!\nIt... It just hurts so much!	[斯洛提]\n快把這份報告拿、拿去！\n讓、讓我交給你，然後——\n啊啊啊啊！我、我動不了！\n好……好痛啊！
+say	[{*}]\n^333333(I better bring him\na Red Potion, otherwise\nI have no hope of getting\nthat report without hurting him!)	[{*}]\n^333333（我最好帶瓶紅色藥水給他，\n不然不弄痛他\n根本拿不到那份報告！）
+say	[Sloutii]\nWe're running out\nof time! Hurry and get\nmy report to Sir Ford as\nsoon as you possibly can!	[斯洛提]\n時間不多了！\n盡快把我的報告\n交給福特大人！
+say	[Sloutii]\nEeearrrgh--!\nMy l-legs! Everything\nis starting to h-hurt!	[斯洛提]\n咿啊啊啊——！\n我的腿、腿！\n全身都開始痛、痛起來了！
+say	^3355FFSloutii fell unconscious,\nand it seems that the wounds\nin his legs are causing him\nmuch more suffering.^000000	^3355FF斯洛提昏了過去，\n他腿上的傷似乎\n讓他更加痛苦了。^000000
+say	[Sloutii]	[斯洛提]
+say	Eeearrrgh--!\nMy l-legs! Everything\nis starting to h-hurt!	咿啊啊啊——！\n我的腿、腿！\n全身都開始痛、痛起來了！
+say	........\n.........	……\n………
+say	^3355FFSloutii is still\nunconscious. He'll\ndie if his injuries aren't\ntreated immediately.\nYou'll have to help him\nas quickly as you can.^000000	^3355FF斯洛提依然昏迷不醒。\n傷勢再不立刻治療，\n他就會死。\n你得盡快救他。^000000
+say	[Sloutii]\n........\n.........	[斯洛提]\n……\n………
+say	^3355FFYou carefully pour the\nGoblin poison antidote\ninto Sloutii's mouth.\nHis throat struggles to\nswallow the antidote, but\nhe manages to ingest it.^000000	^3355FF你小心地把哥布靈毒的解毒劑\n倒進斯洛提的嘴裡。\n他的喉嚨艱難地吞嚥著，\n總算把解毒劑喝了下去。^000000
+say	^3355FFMiraculously, the wounds\ninflicted by the Goblins\nbegin to rapidly heal.^000000	^3355FF奇蹟般地，\n哥布靈造成的傷口\n開始迅速癒合。^000000
+say	[Sloutii]\nOh, wh-what happened?\nAm... Am I really still alive?\nHey, it's you! You must've\nsaved my life! I thought\nI was going to die for sure!	[斯洛提]\n喔，發、發生什麼事了？\n我……我真的還活著嗎？\n嘿，是你！一定是你救了我！\n我還以為我死定了！
+say	[{*}]\nWell, it's a good thing\nI came in time. Sir Ford\nhad me visit Father Arthur to\nmake an antidote to save you.\nAh, and I already delivered\nyour report to Sir Ford.	[{*}]\n嗯，還好我及時趕到。\n福特大人要我去找亞瑟神父\n做解毒劑來救你。\n啊，還有你的報告\n我已經交給福特大人了。
+say	[Sloutii]\nGreat! Now, let me repay you\nby teaching you a special skill\ndeveloped by the Prontera Crusader Guardians. Using this skill helped\nme survive the attack by those\nGoblins. You ready to learn?	[斯洛提]\n太好了！讓我來報答你，\n教你普隆德拉十字軍守衛隊\n開發的特殊技能。\n多虧這個技能，\n我才能從哥布靈的攻擊中活下來。\n準備好學了嗎？
+say	[Sloutii]\nThis skill is called\n''^0000FFShrink^000000,'' and it will\nknock enemies backwards\nwhen you successfully\nguard their attacks.	[斯洛提]\n這個技能叫做\n「^0000FF退縮^000000」，\n當你成功擋下敵人的攻擊時，\n就能把敵人擊退。
+say	[Sloutii]\nNow listen closely...\nTo execute it, you've got\nto be able to concentrate\nand repel enemies using\nthe right stance and mindset...	[斯洛提]\n好，仔細聽……\n要施展這招，\n你得集中精神，\n用正確的架式和心態\n把敵人擊退……
+say	[Sloutii]\nGreat! You learned the\nskill! Now, I hope you use\nthis ability to combat evil\nand protect the weak. Ah, and\nif I learn any new skills, I'll be sure to teach you right away.	[斯洛提]\n太好了！你學會這個技能了！\n希望你用這個能力\n對抗邪惡、保護弱者。\n啊，如果我學到什麼新技能，\n一定會馬上教你。
+say	^3355FFUnfortunately, nothing\nhappened. The antidote\nproabably lost its effect\nwhile you were traveling\nfrom Father Arthur to Sloutii.\nYou've got to return to Father\nArthur and make another one.^000000	^3355FF很遺憾，什麼也沒發生。\n解毒劑大概在你從亞瑟神父那裡\n趕到斯洛提身邊的途中\n失效了。\n你得回去找亞瑟神父\n再做一份。^000000
+say	[Sloutii]\nHey, it's you~\nSo how have you been?\nIf you ever get some free\ntime, come by and maybe\nwe can practice our swordplay.	[斯洛提]\n嘿，是你啊～\n最近過得怎麼樣？\n有空的話來找我，\n我們可以一起練練劍。
+say	^3355FFThe antidote you\npreviously administered\nhad no effect. You've got\nto try again by returning to\nFather Arthur and making\na new antidote for Sloutii.^000000	^3355FF你之前給他服下的解毒劑\n沒有效果。\n你得回去找亞瑟神父，\n幫斯洛提重新做一份解毒劑。^000000
+say	[Sloutii]\nPlease be careful around\nthis area. Goblins are known\nto attack any humans that\nthey encounter. And lately,\nthey've been getting even more violent, so stay on the lookout.	[斯洛提]\n在這一帶請小心。\n哥布靈會攻擊\n牠們遇到的任何人類。\n而且最近牠們越來越兇暴了，\n所以要提高警覺。
+say	[Father Arthur]\nOh, a Paladin now,\nare you? Ah, I'm quite\nproud of you. After all, I've\nknown you back when you\nwere a brave Crusader.	[亞瑟神父]\n喔，你現在是聖殿十字軍了啊？\n啊，我真為你驕傲。\n畢竟我從你還是\n英勇的十字軍時就認識你了。
+say	[Father Arthur]\nI hope that you continue to\nuse your power to combat\nthe forces of evil and to\nprotect the weak. May your\nheart guide your actions.	[亞瑟神父]\n希望你繼續用你的力量\n對抗邪惡勢力、保護弱者。\n願你的心引導你的行動。
+say	[Father Arthur]\nAh, have you been well?\nIt is good to see you under\nmore pleasant circumstances.\nNonetheless, if you think that\nI can be of service to you, then please let me know right away.	[亞瑟神父]\n啊，你最近好嗎？\n能在比較愉快的情況下見到你真好。\n不過，如果你覺得\n有什麼我幫得上忙的，\n請馬上告訴我。
+say	[Father Arthur]\nGreetings.\nHow may I be of\nservice to you today?	[亞瑟神父]\n你好。\n今天有什麼\n我能為你效勞的嗎？
+say	[{*}]\nSomeone was wounded\nby Goblins, and I was told\nby Sir Ford that you're the\nonly one who can make the\nGoblin Poison Antidote.	[{*}]\n有人被哥布靈打傷了，\n福特大人跟我說，\n只有你能做出\n哥布靈毒的解毒劑。
+say	[Father Arthur]\nSaints preserve us,\nthe Goblins are indeed\ncruel and merciless!\nUnfortunately, I'm fresh\nout of Goblin Poison Antidote\nand must make it from scratch.	[亞瑟神父]\n願聖者庇佑我們，\n哥布靈果然殘忍無情！\n可惜我手邊的哥布靈毒解毒劑\n剛好用完了，得從頭開始做。
+say	[{*}]\nTell me what you\nneed to make it, and\nI'll bring you all of the\nmaterials right away!	[{*}]\n請告訴我做解毒劑需要什麼，\n我馬上把材料\n全部帶來給你！
+say	[Father Arthur]\nAh, yes. Bring me\n^0000FF20 Sticky Mucus^000000,\n^0000FF3 Empty Bottles^000000,\n^0000FF5 Jellopies^000000...	[亞瑟神父]\n啊，好的。請帶來\n^0000FF20個 粘稠液體^000000、\n^0000FF3個 空瓶^000000、\n^0000FF5個 傑勒比結晶^000000……
+say	[Father Arthur]\n...^0000FF1 Coal^000000,\n^0000FF1 Grape^000000,\n^0000FF3 Cyfar^000000 and\n^0000FF1 Unripe Apple^000000.\nNow hurry, he won't\nlast long if he's poisoned!	[亞瑟神父]\n……^0000FF1個 煤礦^000000、\n^0000FF1個 葡萄^000000、\n^0000FF3個 賽依伐^000000和\n^0000FF1個 青蘋果^000000。\n快去吧，他中了毒\n撐不了多久的！
+say	[Father Arthur]\nAh, you've returned.\nNow let me check to\nsee if you've brought\neverything needed to\ncreate the antidote.	[亞瑟神父]\n啊，你回來了。\n讓我檢查一下\n你是不是把做解毒劑\n需要的東西都帶來了。
+say	[Father Arthur]\nGood, good. It looks\nlike everything is ready.\nNow, before I begin, I should\ntell you that the antidote has\na time limit of effectiveness.	[亞瑟神父]\n很好，很好。\n看來一切都準備好了。\n在開始之前，我得先告訴你，\n這種解毒劑的效力有時間限制。
+say	[Father Arthur]\nHowever, there's no way\nto accurately predict when\nthe antidote will become\nineffective until you try it.\nTherefore, you may have to\nreturn to me for a new batch.	[亞瑟神父]\n不過，在你實際使用之前，\n沒辦法準確預測\n解毒劑什麼時候會失效。\n所以你可能得\n回來找我拿新的一份。
+say	[Father Arthur]\nThese materials should\nbe enough for multiple\ndosages, so you won't have\nto worry about collecting\nmaterials again. Now, give\nme a moment to distill this...	[亞瑟神父]\n這些材料應該夠做好幾份，\n所以你不用擔心\n還要再收集材料。\n好，給我一點時間蒸餾……
+say	[Father Arthur]\nI'm sorry, but these\naren't enough materials\nin order for me to distill the\nantidote. Hmm, what were\nthe required materials again?	[亞瑟神父]\n很抱歉，\n這些材料不夠\n蒸餾出解毒劑。\n嗯，需要的材料是哪些來著？
+say	[Father Arthur]\nYour timing must be\ndivinely inspired: I've\njust completed the Goblin\nPoison Antidote. Now please\nlisten very carefully to me...	[亞瑟神父]\n你來的時機簡直是神的旨意：\n我剛做好哥布靈毒的解毒劑。\n現在請仔細聽我說……
+say	[Father Arthur]\nI can't guarantee if this\nantidote will work. If it\nloses its effectiveness before\nyou arrive, you'll have to come\nback and get a fresh new dose.	[亞瑟神父]\n我不能保證這解毒劑一定有效。\n如果在你趕到之前就失效了，\n你就得回來\n拿一份新的。
+say	[Father Arthur]\nYou've got to hurry over\nto the wounded as quickly\nas possible. Now, as soon as\nI hand this to you, you've got\nto run there as fast as you\ncan: a man's life is at stake!	[亞瑟神父]\n你得盡快趕到傷者那裡。\n我一把這個交給你，\n你就要用最快的速度跑過去：\n這攸關一個人的性命！
+say	[Father Arthur]\nHere, take the\nantidote. Now go!\nGodspeed, adventurer!	[亞瑟神父]\n來，拿著解毒劑。\n快去吧！\n願神保佑你，冒險家！
+say	[Father Arthur]\nYou haven't left yet?!\nHurry over to the wounded\nand administer the antidote!\nYou'll have to come back for\na fresh batch of antidote if\nyou arrive there too late!	[亞瑟神父]\n你還沒走嗎？！\n快趕到傷者那裡\n讓他服下解毒劑！\n要是太晚趕到，\n你就得回來拿新的解毒劑！
+say	[Father Arthur]\nAh, so the antidote\nworked and that man is\nexpected to fully recover?\nGood, good. It does my heart\ngood to hear he's much better.	[亞瑟神父]\n啊，所以解毒劑有效，\n那個人可望完全康復了？\n很好，很好。\n聽到他好多了，\n我真是由衷欣慰。
+say	[Father Arthur]\nThe antidote failed?!\nWe have no choice, but\nto try it again. Here, let\nme quickly distill a new\ndosage for you. Wait, wait...\nAh! There! I've finished it!	[亞瑟神父]\n解毒劑沒效？！\n沒辦法，只能再試一次了。\n來，我馬上幫你蒸餾一份新的。\n等等，等等……\n啊！好了！做好了！
+say	[Father Arthur]\nNow take this fresh\nantidote and run as\nfast as you can to\nthe wounded! Go!	[亞瑟神父]\n快拿著這份新的解毒劑，\n用最快的速度\n跑去傷者那裡！快去！
+say	[Father Arthur]\nAh, hello there~\nWelcome to Prontera\nChurch. Please relax here,\nenjoy the silence, and invite\nspiritual calm into your heart.	[亞瑟神父]\n啊，你好～\n歡迎來到普隆德拉大聖堂。\n請在這裡放鬆，享受寧靜，\n讓心靈獲得平靜。
+say	[Canell]\nIt's well known that we must\nbe beautiful to captivate those\nwho watch us dance. But to rely\non just our outward appearance\nis a ghastly waste of our full\npotential as performers.	[香奈兒]\n大家都知道，要迷住觀賞舞蹈的人，\n我們必須美麗動人。\n但若只靠外表，\n那就是白白浪費了\n我們身為表演者的全部潛力。
+say	[Canell]\nYes, I can tell that you\ndon't quite understand that\nthe correct frame of mind is\nan essential element to true\nbeauty. Now tell me, are you\nconfident in your dancing...?	[香奈兒]\n是的，我看得出來，\n你還不太明白\n正確的心態\n是真正美麗不可或缺的要素。\n告訴我，你對自己的舞蹈有自信嗎……？
+menu	Of course, old crone!	當然有，老太婆！
+menu	I... I'm not sure...	我……我不確定……
+say	[Canell]\nHo-ho~ I believe you've\nconfused confidence with\narrogance! The naive cannot\ntell there's a vitally important distinction between the two.\nNow... Prepare for punishment!	[香奈兒]\n呵呵～我看你是\n把自信跟傲慢搞混了！\n天真的人分不出\n這兩者之間極其重要的差別。\n那麼……準備受罰吧！
+say	[{*}]\nOw...!\nTh-that whip!\nI-i-it huuuurts!	[{*}]\n好痛……！\n那、那條鞭子！\n好、好、好痛啊啊啊！
+say	[Canell]\nAwareness of your own flaws\nand faults is the first crucial\nstep towards improvement.\nYet your obvious neglect of\nyour gift of dancing is...\ngrounds for punishment!	[香奈兒]\n察覺自己的缺點和錯誤，\n是進步至關重要的第一步。\n可是你明顯荒廢了\n自己的舞蹈天分……\n這就該受罰！
+say	[{*}]\nWhat the...? Ack!\nS-stop wh-whipping\nme! It... It stiiings!	[{*}]\n搞什麼……？啊！\n不、不要再鞭\n我了！好……好刺痛！
+say	[Canell]\nHo-ho~! Fortunately for\nyou, I will teach you what\nyou must learn to rise above\nyour current limitations. When\nI'm finished with you, angels and demons won't resist your charms~	[香奈兒]\n呵呵～算你走運，\n我會教你超越現有極限\n所必須學會的東西。\n等我教完你，\n天使和惡魔都抵擋不了你的魅力～
+menu	No way, you're not teaching me!	不要，我才不讓你教！
+menu	Alright, I'll see what I can learn.	好吧，我看看能學到什麼。
+say	[Canell]\nSo... You still haven't\nmastered the fine art of\nexuding charm and humility!\nThere must be consequences\nfor this blatant affront to our\nprofession! Prepare yourself!	[香奈兒]\n所以……你還沒有精通\n散發魅力與謙遜的精妙藝術！\n這是對我們這一行明目張膽的侮辱，\n一定要付出代價！\n做好覺悟吧！
+say	[{*}]\nNooooo--!\nNot that whip\nagain! Arrgh, it's--\nIt hurts so much!	[{*}]\n不要啊啊啊——！\n別再用那條鞭子了！\n啊，好——\n好痛啊！
+say	[Canell]\nHo-ho~ It's good that you\nrecognize that you have much\nto learn. Well, let's not waste\nany time. Your first lesson will be on image training and self\nvisualization. Now, for that...	[香奈兒]\n呵呵～你知道自己\n還有很多要學，這很好。\n那麼，我們別浪費時間了。\n你的第一堂課是\n形象訓練和自我觀想。\n為此……
+say	[Canell]\n...You must bring\nme ^FF00001 Crystal Mirror^000000!\nThis tool is imperative\nto the lesson, so fetch it\nand bring it to me quickly!	[香奈兒]\n……你必須帶\n^FF00001個 水晶鏡子^000000來給我！\n這是上課不可或缺的工具，\n快去拿來給我！
+say	[Canell]\nFinally, you've come\nwith the mirror. Now,\nlook deeply and scrutinize\nyour reflection. Gaze upon\neach blemish and fault, each\ncharming trait of your face.	[香奈兒]\n你終於把鏡子帶來了。\n好，仔細凝視、\n端詳你的倒影。\n看清楚你臉上的每個瑕疵、\n每個缺點、每個迷人之處。
+say	[Canell]\nNo face is perfect, but\nknow that your face is yours\nalone, and that it is what gives you a beauty that can be no\none else's. Now, repeat\nthese truisms after me...	[香奈兒]\n沒有一張臉是完美的，\n但要知道你的臉獨一無二，\n正是它賦予了你\n別人無法擁有的美。\n好，跟著我唸這些真理……
+say	[Canell]\n''I am beautiful...\nI am irresistable...''	[香奈兒]\n「我很美……\n我令人無法抗拒……」
+say	[{*}]\nI am beautiful...\nI am irresistable...	[{*}]\n我很美……\n我令人無法抗拒……
+say	[Intoxicated Canell]\nLouder!\nMore feeling!\n''I am beautiful!\nI am irresistable!\nI am the most attractive\nwoman in the whole world!''	[陶醉的香奈兒]\n大聲一點！\n多放點感情！\n「我很美！\n我令人無法抗拒！\n我是全世界\n最有魅力的女人！」
+say	[{*}]\nI am beautiful!\nI am irresistable!\nI am the most attractive\nwoman in the whole world!	[{*}]\n我很美！\n我令人無法抗拒！\n我是全世界\n最有魅力的女人！
+say	^3355FFYour self esteem has\nsky rocketed. Fortunately,\nyou've managed to avoid\nbecoming a prima donna.^000000	^3355FF你的自尊心一飛沖天。\n幸好你還沒有\n變成自以為是的大明星。^000000
+say	[Frustrated Canell]\nDid I tell you to come\nback here without bringing\n^FF00001 Crystal Mirror^000000!? Now go\nand get it before I find\nreason to punish you!	[不耐煩的香奈兒]\n我有叫你沒帶\n^FF00001個 水晶鏡子^000000就回來嗎！？\n快去拿來，\n免得我找理由處罰你！
+say	[Canell]\nYes, the first and most\nimportant step to becoming\nbeautiful is to realize and\naccept your gorgeousness.\nConfidence first, then beauty.\nNever the other way around.	[香奈兒]\n沒錯，變美的第一步，\n也是最重要的一步，\n就是察覺並接受自己的美麗。\n先有自信，才有美麗。\n絕對不能反過來。
+say	[Canell]\nNow that you've established\nthe proper attitude on beauty,\nit's time for you to learn an\nadvanced technique of- shall\nwe say- enticement. I know an\nexpert that I highly recommend.	[香奈兒]\n既然你已經建立了\n對美麗的正確態度，\n是時候學習進階技巧了，\n就稱之為——誘惑吧。\n我認識一位專家，強力推薦。
+say	[Canell]\nGo and find my sister\nin Prontera Chruch. If you\nmention me by name, she\nshould be willing to teach\nyou. I'd do it myself, but I need to enjoy my new Crystal Mirror~	[香奈兒]\n去普隆德拉大聖堂\n找我妹妹吧。\n只要提到我的名字，\n她應該就願意教你。\n我本來可以自己教，\n但我得好好欣賞我的新水晶鏡子～
+say	^3355FFIt figures that she'd\nkeep your mirror.^000000	^3355FF果然，她把你的鏡子留下來了。^000000
+say	[Canell]\nAh, such a glamorous\nface and figure. My\nbeauty is incompara--\nOh! It's you. So did my\nsister in Prontera Church\nteach you anything yet?	[香奈兒]\n啊，多麼迷人的臉蛋和身材。\n我的美貌無人能——\n喔！是你啊。\n我在普隆德拉大聖堂的妹妹\n教了你什麼沒有？
+say	[Canell]\nAh, so were you\nable to find Aelle?\nWere you able to learn\nanything from her?	[香奈兒]\n啊，你找到艾奈兒了嗎？\n有從她那裡\n學到什麼嗎？
+say	[{*}]\nActually, I only learned\nabout winks, but not so\nmuch as how to do them.\nShe... She got drunk and\ncouldn't teach me more.	[{*}]\n其實，我只學到\n眨眼這件事，\n但沒學到該怎麼眨。\n她……她喝醉了，\n沒辦法再教我。
+say	[Canell]\nOh, I should have known\nthis would happen. Oh,\nwell, I guess there's no way\naround it now. But you should\nknow that gettng my sister\ndrunk... is punishable.	[香奈兒]\n喔，我早該知道會這樣。\n唉，算了，\n看來現在也沒辦法了。\n不過你要知道，\n把我妹妹灌醉……是要受罰的。
+say	[Canell]\nBam!	[香奈兒]\n啪！
+say	[{*}]\n?!\nWhat the\nhell was that?	[{*}]\n？！\n剛才那是\n什麼鬼？
+say	[Canell]\nNow, a true Dancer should\nbe able to figure out the\nsecret to winking on her\nown. But since I'm such\na kind woman, I will deign\nto explain it to you. Ho-ho~	[香奈兒]\n好了，真正的舞孃\n應該能自己參透\n眨眼的秘訣。\n不過既然我是這麼和善的女人，\n就屈尊為你解說吧。呵呵～
+say	^3355FFKind woman...?\nBut she just hit you!\nLightly, of course, but\nstill, a smack is a smack.^000000	^3355FF和善的女人……？\n她剛剛才打了你耶！\n當然是輕輕地，\n但打就是打。^000000
+say	[Canell]\nAlright, the secret to\nproper winking is to allow\nyour eyelid to seductively\nmove to a natural rhythm.\nClose your eye for a second, then open it slowly to this count.	[香奈兒]\n好，正確眨眼的秘訣\n就是讓你的眼皮\n隨著自然的節奏\n誘人地擺動。\n閉上眼睛一秒，\n然後照著這個節拍慢慢睜開。
+say	[Canell]\nUn, deux, trois~\nLook at me, do it\nlike this. Un, deux, trois~\nNow, let me see you try it.	[香奈兒]\nUn, deux, trois～\n看著我，像這樣做。\nUn, deux, trois～\n好，讓我看你試試看。
+menu	Un deux trois~-	Un deux trois～-
+menu	Un, doux trois~	Un, doux trois～
+menu	Un, deux, trois~	Un, deux, trois～
+say	[Canell]\nNo, no!\nThat's wrong,\ncompletely wrong!\nCan't you do it right?!	[香奈兒]\n不對，不對！\n錯了，完全錯了！\n你就不能做對嗎？！
+say	[{*}]\nO-ow!\nP-please...!\nNot the whip again!	[{*}]\n好、好痛！\n拜、拜託……！\n別再用鞭子了！
+say	[{*}]\nUn, deux, trois~	[{*}]\nUn, deux, trois～
+say	[Canell]\nGreat, that's exactly\nhow you do it. Now,\ndon't forget, the elements\nof rhythm and naturalness\nare absolutely essential to\nthis technique of enticement.	[香奈兒]\n很好，就是這樣做。\n好，別忘了，\n節奏和自然\n是這種誘惑技巧\n絕對不可或缺的要素。
+say	[Canell]\nNow that you've mastered\nthe art of winking, you.\nshould know that you cannot\nallure those who are much\nstronger than you. So your\nwinks won't work on everyone.	[香奈兒]\n既然你已經精通了\n眨眼的藝術，\n你要知道，你無法魅惑\n比你強太多的對象。\n所以你的眨眼\n不是對每個人都有效。
+say	[Canell]\nOf course, my winks don't\nhave that drawback. Ho-ho~\nAnyway, it's time for us to part now. I hope that you grow to\nbecome a more glamorous and charming dancer in days to come.	[香奈兒]\n當然，我的眨眼\n可沒有這個缺點。呵呵～\n總之，我們該道別了。\n希望你在未來的日子裡，\n成為更迷人、更有魅力的舞孃。
+say	^3355FFYou have finally learned\nthe Charming Wink skill.^000000	^3355FF你終於學會了\n眨眼之誘技能。^000000
+say	[Canell]\nHm...?\nIs there anything\nmore you wanted to\nask me? Ah, you must\nbe mesmerized by my\nbeauty, aren't you?	[香奈兒]\n嗯……？\n還有什麼想問我的嗎？\n啊，你一定是\n被我的美貌迷住了吧？
+say	[Canell]\nOh, to be so beautiful\nmust be a sin! I should\nwork in Prontera Church,\njust like my sister, to\npray for forgiveness~	[香奈兒]\n喔，美成這樣一定是種罪過！\n我應該像我妹妹一樣\n去普隆德拉大聖堂工作，\n祈求寬恕～
+say	[Canell]\nHm? Oh, I remember you!\nA Gypsy now, I see~ That\nlook suits you. Now, I'm\nsure you've forgotten a few\nthings since transcending,\nam I right? Watch this wink...	[香奈兒]\n嗯？喔，我記得你！\n原來你現在是冷豔舞姬了～\n這樣子很適合你。\n你轉生之後\n一定忘了一些事吧，\n我說得對嗎？看好這個眨眼……
+say	[Canell]\nRemember now? It's all\nin the natural, seductive\nand rhythmic movement of\nthe eyelid. I hope you use\nyour Charming Wink to let\nyour inner beauty shine~	[香奈兒]\n想起來了嗎？\n關鍵全在眼皮\n自然、誘人又有節奏的擺動。\n希望你用眨眼之誘\n讓你的內在美閃閃發光～
+say	^3355FFYou have learned the\nCharming Wink skill.^000000	^3355FF你學會了\n眨眼之誘技能。^000000
+say	[Canell]\nOh, you're such an\nadorable little girl! Ah,\nI'm sorry, but when you\nbecome a lady at, oh, I don't\nknow, Job Level 40, then I'll\nbe able to teach you something~	[香奈兒]\n喔，妳真是個可愛的小女孩！\n啊，抱歉，\n等妳長成淑女，\n喔，我也說不準，\n大概職業等級40的時候吧，\n我就能教妳一些東西了～
+say	[Canell]\nOh, what a cute\nlittle girl~! Such\na chubby lil' belly,\nso cuuuuuuuuuuute~	[香奈兒]\n喔，好可愛的小女孩～！\n肉肉的小肚子，\n好～～～可～～愛～\n
+say	[Canell]\nHey there,\nhandsome~\n^333333*Wink~*^000000	[香奈兒]\n嗨，\n帥哥～\n^333333*眨眼～*^000000
+say	^3355FFStrangely enough,\nher wink has made\nyour heart throb.^000000	^3355FF說也奇怪，\n她的眨眼\n讓你心跳加速。^000000
+say	[Aelle]\nPssst, hey! I got\nsome cheap, but slightly\nillegal, warps to the Orc\nDungeon, Glast Heim\nand the Dead Pit. So\nyou want in on this?	[艾奈兒]\n噓，喂！我這裡有\n便宜但有點違法的傳送，\n可以去獸人洞窟、克雷斯特漢姆\n和妙勒尼礦坑。\n你要不要來一份？
+say	[{*}]\nActually, um, I'm here\nto look for somebody.\nYou wouldn't happen\nto know Canelle's\nsister, would you?	[{*}]\n其實，呃，我是來\n找人的。\n你該不會剛好認識\n香奈兒的妹妹吧？
+say	[Aelle]\nAh, so my stuck up\nsister sent you, huh?\nI should have known,\njudging from your clothes.\nSo you want to become a\nmore alluring performer, eh?	[艾奈兒]\n啊，所以是我那個\n自命清高的姊姊派你來的啊？\n看你的穿著我就該知道了。\n所以你想成為\n更有魅力的表演者，是吧？
+say	[Aelle]\nAwww...\nThat's disappointing.\nSo... You didn't come\nhere to buy these warps?\nYou sure you don't want any?	[艾奈兒]\n唉唷……\n真令人失望。\n所以……你不是來\n買這些傳送的？\n你確定一個都不要？
+say	[Aelle]\nOkay, okay...\nSo you came for me to\nteach you some enticement\ntechnique or something, right?\nHuh. Well, this lecture I give?\nIt's long and complicated.	[艾奈兒]\n好啦，好啦……\n所以你是來讓我教你\n什麼誘惑技巧的，對吧？\n哼。嗯，我上的這堂課啊？\n又長又複雜喔。
+say	[Aelle]\nTalking and explaining\nall of the intricate details\nfor so long will definitely\nparch my throat. So first, you\ngotta bring me a refreshing\ndrink before we can begin...	[艾奈兒]\n要講解那麼多\n錯綜複雜的細節，\n講那麼久喉嚨一定會乾。\n所以在開始之前，\n你得先帶杯清涼的飲料給我……
+say	[{*}]\nOh... Okay.\nAlright, I guess\nI can spare a potion\nor two, or maybe bring\nback a bottle of juic--	[{*}]\n喔……好吧。\n嗯，我想我可以分一兩瓶藥水，\n或是帶瓶果汁回——
+say	[Aelle]\nWhoa, whoa, none of\nthat junk! I want to\nhave a real drink.\nYou know, something\nmore... ^FF0000Alcohol^000000ic.	[艾奈兒]\n哇哇哇，那種垃圾不要！\n我要喝真正的酒。\n你知道的，\n更……^FF0000酒精^000000一點的東西。
+say	[Aelle]\nOh, and I need some\nsnacks to sustain all of\nmy teaching energy! Yeah,\nsome yummy fruit on a plate\nand some cookies too!	[艾奈兒]\n喔，還有我需要點零食\n來維持我教學的體力！\n對，一盤好吃的水果，\n還有一些餅乾！
+say	[Aelle]\nSoooo, I wanna eat\n^FF00001 Apple^000000, ^FF00003 Bananas^000000 and\n^FF00005 Well-Baked Cookies^000000. Ah,\nmake sure you bring ^FF0000China^000000\nto serve them on, and don't\nforget the ^FF0000Alcohol^000000, okay?	[艾奈兒]\n所～以，我想吃\n^FF00001個 蘋果^000000、^FF00003個 香蕉^000000和\n^FF00005個 薑餅^000000。\n啊，記得帶^FF0000白色盤子^000000來裝，\n也別忘了^FF0000酒精^000000喔，好嗎？
+say	[Aelle]\nOne last thing...!\nDon't let anyone here\nin the church know what\nwe're doing. I don't wanna\nget in too much trouble!	[艾奈兒]\n最後一件事……！\n別讓教堂裡的任何人\n知道我們在做什麼。\n我可不想惹上太多麻煩！
+say	[Aelle]\nGreat, you've brought\nthe food! It's a good thing\nI'm famished because\nI'm going to finish it all!	[艾奈兒]\n太好了，你把食物帶來了！\n還好我快餓扁了，\n因為我要把它全部吃光！
+say	^3355FFAelle devoured the\nfood like a ravenous,\nhungry beast that had\nbeen deprived for too long.^000000	^3355FF艾奈兒像一頭餓了太久、\n飢腸轆轆的野獸一樣，\n狼吞虎嚥地吃光了食物。^000000
+say	[Aelle]\nThat was sooo good!\nI haven't eaten so much\nin such a long time! Then\nagain, you don't get many\nchances to pig out in church.\nAh, that's right, the lesson!	[艾奈兒]\n太好吃了！\n我好久沒吃這麼多了！\n話說回來，\n在教堂裡本來就很少有機會大吃大喝。\n啊，對了，上課！
+say	[Aelle]\nNow, the easiest, most\nsubtle and most appealing\ngesture of all time is the\n^FF0000wink^000000. It's saved me in times\nof crisis, and mastering it\nwill enhance your charms.	[艾奈兒]\n好，史上最簡單、\n最含蓄也最迷人的動作，\n就是^FF0000眨眼^000000。\n它曾經在危急時刻救過我，\n學會它能讓你的魅力加倍。
+say	[Aelle]\nTo the untrained eye,\nthe wink only looks like\na simple movement, right?\nYou close one eye, and then\nyou reopen that eye. But if\nyou do it right... If you...	[艾奈兒]\n在外行人眼中，\n眨眼看起來只是個簡單的動作，\n對吧？\n閉上一隻眼，再把它睜開。\n可是如果你做對了……\n如果你……
+say	[Aelle]\nOh, it's been so long\nsince I've had so much\nto drink! Ugh, f-feeling\nkinda--anyway, j-just close\nand yer-- ^333333*burp*^000000 winking\nis so so so so eeeeeasy~	[艾奈兒]\n喔，好久沒喝這麼多了！\n呃，覺、覺得\n有點——總之，就、就閉上\n然後你的——^333333*嗝*^000000\n眨眼真的真的真的超～簡單的～
+say	[Drunken Aelle]\nDo it! Copy me as\nI do it! Wink, j-just\nlike this, okay? Y' see?\n^333333*Wiiiiiiiiiiiiiink*^000000	[酒醉的艾奈兒]\n來啊！跟著我做！\n眨眼，就、就像\n這樣，懂嗎？看到沒？\n^333333*眨～～～～～眼*^000000
+say	[{*}]\nWh-whoa...\nThat was...\nIt's so beautiful!\nAnd all with just\na simple wink!	[{*}]\n哇、哇……\n剛才那個……\n好美！\n只是簡單的眨個眼\n就這麼美！
+say	[Totally Drunk Aelle]\nY-yea... The...\nThe secret ish...\n*Urp* It'sh in the--\nBwahahahaahah!\nIt's all spinning!	[爛醉的艾奈兒]\n對、對啊……那個……\n秘訣就係……\n*嗝* 就在那個——\n噗哈哈哈哈哈！\n全部都在轉！
+say	^3355FFIn her drunken stupor,\nAelle pummels you with\nher fists and laughs\nmaniacally to herself.^000000	^3355FF艾奈兒在醉醺醺的恍惚中\n用拳頭猛捶你，\n一個人瘋狂地大笑。^000000
+say	[Aelle]\nHow can you expect\nme to teach you anything\nif I faint in the middle of\nthe lesson? That's right,\nI'll need some nourishing,\nyet delicious, snacks to eat~	[艾奈兒]\n要是我上到一半昏倒了，\n你還指望我教你什麼？\n沒錯，我需要一些\n營養又美味的零食來吃～
+say	[{*}]\nYou still haven't told\nme the secret to making\na simple wink have so\nmuch provocative charm.\nI really need to--	[{*}]\n你還沒告訴我\n秘訣是什麼，\n怎麼讓簡單的眨眼\n充滿那麼撩人的魅力。\n我真的需要——
+say	[Totally Hammered Aelle]\nZzzZzz... Huh?\nYesh, I know, I'm...\nI'm a geeenius, yeah...\n...ZzzzZzzzZzZzzzZZZzz...	[醉得不省人事的艾奈兒]\n呼呼呼……嗯？\n係啦，我知道，我……\n我是天～才，對啦……\n……呼呼呼呼呼……
+say	[{*}]\nW-wake up!\nI went through\nall this trouble to\nlearn this technique!	[{*}]\n醒、醒醒啊！\n我費了這麼大功夫\n就是為了學這個技巧！
+say	[Annoyed Aelle]\nSHADDUP!\nI'M SHLEEEEEPY!\nG-go away. Talk to\nCanell, my sister...\n...ZzzzzZzZZZzzzZZ....	[被吵醒的艾奈兒]\n閉嘴啦！\n我很～睏～啦！\n走、走開。去找\n我姊姊香奈兒……\n……呼呼呼呼……
+say	[{*}]\nAelle, I really\nneed you to teach\nme everything else\nI need to know about\nwinking and--	[{*}]\n艾奈兒，我真的需要你\n把眨眼剩下該知道的\n全部教給我，還有——
+say	[Aelle]\n^333333*Hiccup*^000000 Zzz--wha?\nI need ta teach you\nto go'way. Talk to my\nsister, too tired now.\nGo lemme alone girl!	[艾奈兒]\n^333333*嗝*^000000 呼呼——什麼？\n我要教你的就是\n滾開啦。去找我\n姊姊，我現在好累。\n別煩我啦，小妞！
+say	[Sober Aelle]\nOhhh...\nH-headache...	[清醒的艾奈兒]\n喔……\n頭、頭好痛……
+say	[Aelle]\nOh, wow, look at you!\nI can tell that you've\nbecome much more\nbeautiful. Yes, you're\nmore elegant and refined\nthan I can remember.	[艾奈兒]\n喔，哇，看看你！\n我看得出來你變得\n漂亮多了。\n沒錯，你比我記憶中\n更優雅、更有氣質了。
+say	[Aelle]\nAlways believe in your\nbeauty, wield your charm\nlike a weapon... And anything\nyou desire in this world can\nbe yours! Bwahahahahaha!	[艾奈兒]\n永遠要相信自己的美，\n把魅力當成武器來揮舞……\n這世上你想要的一切\n都會是你的！噗哈哈哈哈哈！
+say	[??????]\nSister Aelle...\nAre you still trying\nto sell illegal warps\nagain? Sister Aelle?	[？？？？？？]\n艾奈兒修女……\n你是不是又在賣\n違法的傳送了？\n艾奈兒修女？
+say	[Aelle]\nOh crap, it's the pastor!\nShhh, if anybody asks you,\nI wasn't doing anything!	[艾奈兒]\n喔糟了，是牧師！\n噓，要是有人問你，\n我什麼都沒做！
+say	[Aelle]\nThanks, hon...\nI know you can\nkeep my contraband\nour little secret. ^333333*Wink*^000000	[艾奈兒]\n謝啦，親愛的……\n我知道你會幫我\n把走私的事當成\n我們的小秘密。^333333*眨眼*^000000
+say	[Arpesto]\nHm, I'm sorry if I made\na big scene when you grazed\nme with that attack accidentally. It's just that I was training so\ndiligently and blood sugar was incredibly low and the fatigue...	[亞勒貝斯妥]\n嗯，你不小心用攻擊擦到我的時候，\n我那樣大驚小怪真是抱歉。\n只是我那時修練得太認真，\n血糖低得要命，又累得……
+say	[Reidin Corse]\nHah! Admit it,\nold man! You were\njust scared! Me, on\nthe other hand...	[雷丁 寇斯]\n哈！承認吧，老頭！\n你只是被嚇到了！\n我就不一樣了……
+say	[Arpesto]\nYou little\nwhippersnapper!\nI don't know what\nyou're talking about!	[亞勒貝斯妥]\n你這個臭小子！\n我不知道你在說什麼！
+say	[Arpesto]\nI recognize you\nfrom somewhere,\nI think. Reidin, do you\nremember this guy?	[亞勒貝斯妥]\n我好像在哪裡\n見過你。\n雷丁，你記得這傢伙嗎？
+say	[Reidin Corse]\nOh come on, we see\nhundreds of Archers and\nHunters and Snipers and...\nI can't remember them all.\nBut I guess this guy's up\nto snuff. Trust me on this!	[雷丁 寇斯]\n喔，拜託，我們看過\n好幾百個弓箭手、獵人\n還有神射手……\n我哪記得那麼多。\n不過我想這傢伙夠格。\n相信我！
+say	[Arpesto]\nAlright, alright.\nIf Reidin thinks you're\nworthy, then you're probably\nare. In that case, I'd like to\noffer to teach you my secret\nskill, ''Phantasmic Arrow.''	[亞勒貝斯妥]\n好啦，好啦。\n既然雷丁覺得你夠格，\n那你大概真的夠格。\n這樣的話，我願意\n教你我的秘密技能「幻影箭」。
+say	[Reidin Corse]\nWait, wait. This guy\nonly needs a refresher.\nYeah, I'm pretty sure you\nwere here to learn this\nskill before. Yeah, I've\ngot a gut feeling about it.	[雷丁 寇斯]\n等等，等等。\n這傢伙只是需要複習一下。\n對，我很確定你之前\n來這裡學過這個技能。\n嗯，我的直覺是這麼說的。
+say	[Arpesto]\nDamn. Only a refresher?\nThat means you'll learn\nthis free of charge. Alright...\nYou should be able to use the\nPhantasmic Arrow skill now.\nTravel safely now, you hear?	[亞勒貝斯妥]\n可惡。只是複習？\n那表示你可以免費學了。\n好吧……\n你現在應該能使用\n幻影箭技能了。\n路上小心，聽到了嗎？
+say	[Arpesto]\nHm? You're back?\nOh, did you bring\neverything? Ah, you did.\nGood! Now I shall reveal\nmy super secret skill...\nThe 1st Arpesto Form!	[亞勒貝斯妥]\n嗯？你回來了？\n喔，東西都帶來了嗎？\n啊，帶來了。\n很好！現在我就要揭曉\n我的超級秘密技能……\n亞勒貝斯妥第1式！
+say	[Reidin Corse]\nWait! Wait...\nDidn't you call it\nArpesto's 3rd Form\nor something at first?	[雷丁 寇斯]\n等等！等等……\n你一開始不是叫它\n亞勒貝斯妥第3式\n還是什麼的嗎？
+say	[Arpesto]\nEr, yes, Arpesto's\n3rd Form, that's right.\nIt's just there's just so\nmany of them, that... \nAnyway, let me teach you\nthe ''Emergency Arrow'' skill.	[亞勒貝斯妥]\n呃，對，亞勒貝斯妥第3式，\n沒錯。\n只是招式實在太多了，\n所以……\n總之，讓我來教你\n「緊急之箭」技能。
+say	[Reidin Corse]\nWhoa, hold on!\n''Emergency Arrow?!''\nThat's the old name you\ngave that skill, right?\nDidn't you change it?	[雷丁 寇斯]\n哇，等一下！\n「緊急之箭？！」\n那是你以前幫那招取的\n舊名字吧？\n你不是改名了嗎？
+say	[Arpesto]\nWhat the hell\nare you talkin--	[亞勒貝斯妥]\n你到底在\n胡說什——
+say	[Arpesto]\nOh, you're right.\nWe agreed that name\nwas too cheesy. What\ndid we call it now? Um...\n''Phantasmic Arrow?''	[亞勒貝斯妥]\n喔，你說得對。\n我們說好那個名字太俗了。\n現在叫什麼來著？呃……\n「幻影箭？」
+say	[Arpesto]\n...\n......	[亞勒貝斯妥]\n……\n………
+say	[Reidin Corse]\nUmm....\nUmmm........	[雷丁 寇斯]\n嗯……\n嗯嗯……
+say	[Reidin Corse]\nYeah, that was the one!\n''^3131FFPhantasmic Arrow^000000'' sounds\nsoooo much cooler than that\nother name you came up with!	[雷丁 寇斯]\n對，就是那個！\n「^3131FF幻影箭^000000」聽起來\n比你想的那個名字\n帥太～多了！
+say	[Arpesto]\nYou can be pretty handy\nsometimes, Reidin. Now,\nback to the matter at hand.\nI shall teach you my awesome\nskill, Phantasmic Arrow. Now...\nReady your mind and body!	[亞勒貝斯妥]\n雷丁，你有時候還挺管用的。\n好，回到正題。\n我要教你我超厲害的技能，\n幻影箭。那麼……\n做好身心的準備吧！
+say	[Arpesto]\nPhan-!\nTa-!\nSsssss-!\nMic-!	[亞勒貝斯妥]\n幻——！\n影——！\n嘶嘶嘶——！\n之——！
+say	[Arpesto]\nARRRRRRRROOOOOOW~!	[亞勒貝斯妥]\n箭箭箭箭箭箭箭～！
+say	[Arpesto]\n^333333*Pant Pant*^000000\nAlright, I used a special\ntechnique to teach you the\nskill-- directly into your brain. You should be able to use it\nnow. Why don't give it a try?	[亞勒貝斯妥]\n^333333*喘氣喘氣*^000000\n好，我用了特殊技巧，\n把技能直接灌進你的腦袋裡。\n你現在應該能用了。\n何不試試看？
+say	^3355FF*Swwwwwww!*\n*Bang!*^000000	^3355FF*咻～～～！*\n*砰！*^000000
+say	[Arpesto]\n^333333*Pant Pant*\n*Cough Cough*\n*Cough Cough*^000000	[亞勒貝斯妥]\n^333333*喘氣喘氣*\n*咳咳*\n*咳咳*^000000
+say	[Arpesto]\nWHHHHHHHY MEEEEE?!	[亞勒貝斯妥]\n為～～～什麼是我～～～？！
+say	^3355FF*Thump*^000000	^3355FF*咚*^000000
+say	[Reidin Corse]\nAr-Arpesto, no!\n...........................\nOh. Oh, come on! The arrow\njust glanced you! You'll be\nalright. Quit being a baby.	[雷丁 寇斯]\n亞、亞勒貝斯妥，不！\n……\n喔。喔，拜託！\n那支箭只是擦過你而已！\n你不會有事的。\n別像個小孩一樣。
+say	[Reidin Corse]\nEh, don't worry about\nArpesto. He's just being\na crazy old man. I'll take\ncare of him, so just make\nsure you make good use\nof that new skill. Take care~	[雷丁 寇斯]\n欸，別擔心亞勒貝斯妥。\n他只是個瘋老頭。\n我會照顧他，\n你只要好好運用\n那個新技能就好。保重～
+say	[Arpesto]\nHurry up and bring\n^3131FF5 Cursed Rubies^000000,\n^3131FF30 Pet Foods^000000 and\n^3131FF5 Harpy Feathers^000000.\nThen, I can teach you\nthe Emergency Arrow skill.	[亞勒貝斯妥]\n快去帶\n^3131FF5個 詛咒紅寶石^000000、\n^3131FF30個 寵物飼料^000000和\n^3131FF5個 哈比的羽毛^000000來。\n然後我就能教你\n緊急之箭技能。
+say	[Arpesto]\nAh, very nice.\nUm, as you demonstrated\nearlier, my teaching technique\nwas perfect. But next time, use\nthe skill on foes that deserve\nto be beaten, alright? Good.	[亞勒貝斯妥]\n啊，非常好。\n呃，就像你剛才示範的，\n我的教學技巧很完美。\n不過下次，\n要對該打的敵人用這個技能，\n好嗎？很好。
+say	[Arpesto]\nDid the master send you\nto me? Hmm... You're still\npretty green from the looks\nof it. Yeah, I don't think there's anything I can teach quite yet.	[亞勒貝斯妥]\n是師父派你來找我的嗎？\n嗯……從外表看來\n你還很嫩。\n對，我想我現在\n還沒什麼能教你的。
+say	[Arpesto]\nTrain a little more and get\nsome more experience in\nyour job. When you become\nmore adept at hunting, you'll\nbe able to grasp what I've been\nteaching Hunters and Snipers.	[亞勒貝斯妥]\n再多修練一下，\n累積更多職業經驗吧。\n等你狩獵更熟練之後，\n就能領會我教給\n獵人和神射手的東西了。
+say	[Arpesto]\nHas the master sent you?\nAh, you definitely have the\nkeen, vulture like eyes of a\ntrue Hunter. You should be\ncapable of learning my secret\nskill, the 3rd Arpesto Form...	[亞勒貝斯妥]\n是師父派你來的嗎？\n啊，你確實擁有\n真正獵人那種\n如禿鷹般銳利的眼神。\n你應該有能力學習\n我的秘密技能，亞勒貝斯妥第3式……
+say	[Arpesto]\nIt's a handy skill that\nI developed while battling\nMedusas and running out\nof arrows. I simply call it,\n''^3131FFEmergency Arrow^000000.'' Would you\nbe interested in learning it?	[亞勒貝斯妥]\n這是我在跟米杜沙戰鬥、\n箭用光的時候\n開發出來的好用技能。\n我就簡單叫它\n「^3131FF緊急之箭^000000」。\n你有興趣學嗎？
+menu	Ummm...	嗯……
+say	[Arpesto]\nGreat, great. Of course,\nyou can't resist this offer\nif you recognize this skill's\nvalue. However, I'd like to\nask for a little tuition in return for me teaching this to you.	[亞勒貝斯妥]\n很好，很好。\n當然，只要你明白這個技能的價值，\n就不可能拒絕這個提議。\n不過，我教你這個技能，\n想跟你收一點學費。
+say	[Arpesto]\nAlthough I feel guilt at\nasking for payment from\na fellow Hunter, creating\nthis skill required much\nsacrifice and unimaginable\nbloodshed on my part...	[亞勒貝斯妥]\n雖然跟獵人同伴收費\n讓我有點愧疚，\n但創造這個技能\n讓我付出了極大的犧牲，\n流了難以想像的血……
+say	[Reidin Corse]\nHey! You liar!\nI was there when you\naccidently made up that\nskill when you were bored\nand just messing around\nwith one of the Bows!	[雷丁 寇斯]\n喂！騙子！\n你那招是無聊的時候\n拿弓亂玩\n不小心弄出來的，\n我當時就在場！
+say	[Arpesto]\n^333333*Ahem*^000000 Please Reidin,\ndon't entertain unfounded\nrumors. It was only after\ncountless battles with Eddga\nthat I managed to invent and\nperfect Emergency Arrow.	[亞勒貝斯妥]\n^333333*咳咳*^000000 拜託，雷丁，\n別散播沒根據的謠言。\n我是經過跟虎王的無數次戰鬥，\n才發明並完善了緊急之箭。
+say	[Reidin Corse]\n^333333*Tsk tsk*^000000 Huh.\nI thought you said\nyou developed it while\nyou were fighting Medusas.	[雷丁 寇斯]\n^333333*嘖嘖*^000000 咦。\n我記得你說\n是在跟米杜沙戰鬥的時候\n開發出來的。
+say	[Arpesto]\nA-anyway, please bring\nme the following items\nas tuition in exchange for\nme teaching you this skill.	[亞勒貝斯妥]\n總、總之，\n請帶以下物品來\n當作學費，\n我就教你這個技能。
+say	[Arpesto]\nPlease bring me\n^3131FF5 Cursed Rubies^000000,\n^3131FF30 Pet Foods^000000 and\n^3131FF5 Harpy Feathers^000000.\nThen I can teach\nyou this skill.	[亞勒貝斯妥]\n請帶\n^3131FF5個 詛咒紅寶石^000000、\n^3131FF30個 寵物飼料^000000和\n^3131FF5個 哈比的羽毛^000000來。\n然後我就能\n教你這個技能。
+say	[Reidin Corse]\n30 Pet Foods?\nWhat the heck do\nyou need all that for?	[雷丁 寇斯]\n30個寵物飼料？\n你要那麼多\n到底要幹嘛？
+say	[Arpesto]\nI...\nI'm going to\nuse it to feed\nmy pet Falcon.	[亞勒貝斯妥]\n我……\n我要拿來\n餵我養的獵鷹。
+say	[Reidin Corse]\n...\n......\n.........\n......Riiiight.	[雷丁 寇斯]\n……\n………\n…………\n……是～喔。
+say	[Arpesto]\nAlright, it's your\ndecision. However, I'm\nsure that you may have\ngreat need of my skill\nsooner or later, so return\nto me if you change your mind.	[亞勒貝斯妥]\n好吧，由你決定。\n不過我相信你遲早\n會非常需要我的技能，\n如果你改變主意了，\n就回來找我吧。
+say	[Arpesto]\nThe sky still looks clear, but recently the winds that have been blowing through the land seem to carry with them an air of misfortune.	[亞勒貝斯妥]\n天空看起來還是很晴朗，\n但最近吹過這片土地的風，\n似乎帶著一股不祥的氣息。
+say	[Reidin Corse]\nSo...\nDanger's coming?\nHeh! Chill, gramps~\nI got it covered!	[雷丁 寇斯]\n所以……\n危險要來了？\n嘿！放輕鬆啦，老爺爺～\n有我在！
+say	[Arpesto]\nHo ho...\nEnergetic, but\ncocky. Kids nowadays...	[亞勒貝斯妥]\n呵呵……\n有活力是好，\n就是太自大了。現在的年輕人啊……
+say	[Essofeit]\nAh, it must be grand to\nbe an adventuring Knight\nin this world. You must have\nencountered all sorts of\ndangerous monsters and\nfearsome enemies, right?	[艾索菲特]\n啊，在這個世界上\n當個四處冒險的騎士一定很棒。\n你一定遇過各式各樣\n危險的魔物\n和可怕的敵人吧？
+say	[Essofeit]\nI'm almost jealous of\nall the great experiences\nthat you must be having.\nSomeday, you'll have to tell\nme your own stories of bravery.	[艾索菲特]\n我幾乎要嫉妒\n你一定擁有的那些\n精彩經歷了。\n總有一天，你得跟我說說\n你自己的英勇事蹟。
+say	[Essofeit]\nAh, I see that you've\nmade tremendous progress\nin your pursuit of strength.\nTranscendance is no small\nfeat, and it is a great honor\nto achieve Lord Knight rank.	[艾索菲特]\n啊，看來你在追求力量的路上\n有了長足的進步。\n轉生可不是件小事，\n能晉升為騎士領主\n是莫大的榮耀。
+say	[Essofeit]\nHowever, I'm aware of the\ndrawback of memory erasure.\nTherefore, I assume you're\nhere to learn the Charge Attack\nskill once more. It will be my\npleasure to instruct you again.	[艾索菲特]\n不過，我知道轉生\n有失去記憶的缺點。\n所以我想你是來\n重新學習衝鋒攻擊技能的吧。\n我很樂意再教你一次。
+say	[Essofeit]\nCharge Attack is an active skill that consumes 40 SP to damage\none target. If you're further from the target, you'll increase the\nskill's damage and the delay\nbefore damage is inflicted.	[艾索菲特]\n衝鋒攻擊是主動技能，\n消耗40 SP對一個目標造成傷害。\n離目標越遠，\n技能的傷害越高，\n造成傷害前的延遲也越長。
+say	[Essofeit]\nDuring this delay, you will\nbe immobilized. Therefore,\nthe cost of increased damage\nis greater risk to yourself.\nFor now, it would be best to practice this skill on your own.	[艾索菲特]\n在延遲期間，你會無法行動。\n所以傷害提高的代價，\n就是自身要承擔更大的風險。\n現在，你最好先\n自己練習這個技能。
+say	[Essofeit]\nGood luck on your\nadventures, Lord Knight.\nI'm sure you'll make good\nuse of the Charge Attack\nand bring pride to the\nProntera Chivalry.	[艾索菲特]\n祝你冒險順利，騎士領主。\n我相信你會好好運用衝鋒攻擊，\n為普隆德拉騎士團爭光。
+say	[Essofeit]\nI've named this skill,\n''Charge Attack.'' It's not\na fancy name, but it's simple\nand direct enough for you to\nunderstand how it works.\nNow let me teach it to you...	[艾索菲特]\n我把這個技能取名為\n「衝鋒攻擊」。\n這名字不花俏，\n但簡單直接，\n讓你一聽就懂它怎麼運作。\n好，讓我來教你……
+say	[Essofeit]\nI hope you make good\nuse of the Charge Attack\nskill. Just like you, I will be\ndoing my best to bring honor\nto the Knighthood with my\nstrength and courage!	[艾索菲特]\n希望你好好運用\n衝鋒攻擊技能。\n我也會跟你一樣，\n用我的力量和勇氣\n努力為騎士團爭取榮耀！
+say	[Essofeit]\nThe concept of honor\nseems to be lost on today's\nKnights. No longer do they\nappreciate the meaning of\nthe word ''chivalry'' or the\nnoble pursuit for strength...	[艾索菲特]\n現在的騎士似乎\n已經忘了榮譽的意義。\n他們不再珍惜\n「騎士精神」這個詞的意涵，\n也不再高尚地追求力量……
+say	[Essofeit]\nBack in my day, Knights\nwere strong enough to get\nat least 5 Candy Canes and\n3 Witherless Roses through\nhunting alone! But Knights\nthese days have grown soft...	[艾索菲特]\n在我那個年代，\n騎士的實力強到光靠狩獵\n就能拿到至少5個柺杖糖\n和3個永恆玫瑰！\n可是現在的騎士都變軟弱了……
+menu	Give him Candy Canes and Witherless Roses	給他柺杖糖和永恆玫瑰
+say	[{*}]\nThere are still Knights\nout there who believe in\nhonorably risking our lives\nto achieve true strength...	[{*}]\n外面還是有騎士\n相信要光榮地賭上性命\n去追求真正的力量……
+say	[Essofeit]\nYou...\nYou really understand.\nYou truly know the value\nof hardship. It makes me\nglad to see that a true\nKnight like you still exists.	[艾索菲特]\n你……\n你真的懂。\n你真正明白\n艱苦的價值。\n看到像你這樣真正的騎士\n還存在，我很高興。
+say	[Essofeit]\nHahaha, finally, I've\nfound someone I can call\na true comrade. We're the\nlast of a dying breed if you\nhadn't noticed, my friend. But\nthere is hope for Knights...	[艾索菲特]\n哈哈哈，我終於找到\n能稱為真正同志的人了。\n朋友，你可能沒注意到，\n我們是即將絕跡的最後一群人。\n不過騎士還是有希望的……
+say	[Essofeit]\nIt's decided, then.\nAs long as we live,\nchivalry will never die!\nThanks to you, my faith\nin the Knighthood has\nbeen rekindled.	[艾索菲特]\n那就這麼說定了。\n只要我們還活著，\n騎士精神就永遠不死！\n多虧了你，\n我對騎士團的信念\n又重新燃起了。
+say	[Essofeit]\nIn my recognition of you\nas a true Knight, I will teach\nyou a special skill that I've\nbeen researching recently. Why\ndon't you come back after I've\ncompleted the preparations?	[艾索菲特]\n為了表示我認同你是\n真正的騎士，\n我要教你一項\n我最近在研究的特殊技能。\n等我準備好之後，\n你再回來找我吧？
+say	[Essofeit]\nIt's shameful...\nMost new recruits into\nthe Prontera Chivalry are\nmore concerned about their\npensions than their honor!	[艾索菲特]\n真丟臉……\n普隆德拉騎士團的新兵\n大多比起榮譽，\n更在乎自己的退休金！
+say	[Essofeit]\nMaybe I'm romanticizing\nthe past, but I don't agree\nwith all the bureaucracy\nthat is present today in\nthe Prontera Chivalry.	[艾索菲特]\n也許是我把過去美化了，\n但我不認同普隆德拉騎士團\n現在這種官僚作風。
+say	[Essofeit]\nAlthough, I admit\nthat I was a lot happier\nback when honor was all\nyou needed. Nowadays, it \nseems like anyone can be\na Knight. Er, no offense~	[艾索菲特]\n不過我承認，\n以前只要有榮譽就夠了的時候，\n我快樂得多。\n現在好像誰都能當騎士。\n呃，我不是在說你～
+say	[Essofeit]\nSo you've seen the Knights\nof the 7th Division for what\nthey really are, eh? As a fellow Knight, you may understand my\nfeelings of disappointment.	[艾索菲特]\n所以你已經看清\n第七騎士團的真面目了，是吧？\n身為騎士同伴，\n你應該能體會我的失望。
+say	[Essofeit]\nIt's so disheartening...\nI don't why we're Knights\nor what we're training for.\nWhen I was your age, well,\nI wanted to risk my life and\nachieve true strength.	[艾索菲特]\n真令人灰心……\n我不知道我們為什麼當騎士，\n也不知道在為什麼修練。\n我在你這個年紀的時候，\n嗯，我想賭上性命\n去追求真正的力量。
+say	[Essofeit]\nBut... I'm sure that you\ndon't want to hear an old\nman's tall tales. All those\nwonderful battles, that glorious camaraderie forged between\nrivals... It's all in the past.	[艾索菲特]\n不過……我想你應該\n不想聽老人家吹牛。\n那些精彩的戰鬥、\n在對手之間建立起的光榮情誼……\n全都是過去的事了。
+say	[Essofeit]\nMaybe it's better that\nI forget all about my old\nfashioned ideals. I guess\ntimes have changed, and that\nmy idea of chivalry may be dead.	[艾索菲特]\n也許我最好把那些\n老派的理想全部忘掉。\n大概是時代變了，\n我心目中的騎士精神\n或許已經死了。
+say	[Essofeit]\nHm, why don't take a\ntour of the 7th Division\nand see the attitude of my\ncomrades for yourself? You'll\nsee Grand Master Maroujje\ntraining the recruits outside.	[艾索菲特]\n嗯，你何不去\n第七騎士團參觀一下，\n親眼看看我同袍們的態度？\n你會看到馬魯傑騎士團長\n在外面訓練新兵。
+say	[Essofeit]\nGreetings. I am Essofeit\nLageiya of the 7th Division\nof the Prontera Chivalry.\nAs a proud Knight upholding\nthe principles of honor and\nchivalry, I am at your service.	[艾索菲特]\n你好。我是普隆德拉騎士團\n第七騎士團的\n艾索菲特．拉蓋亞。\n身為秉持榮譽與騎士精神的\n驕傲騎士，願為你效勞。
+say	[Essofeit]\nMay I ask which division\nyou are from? Ah, you're\na Knight that's been granted\nroyal permisson to journey\nas you please. That must be\ngreat, the freedom you have.	[艾索菲特]\n可以請問你是\n哪個騎士團的嗎？\n啊，你是獲得王室許可、\n可以自由旅行的騎士。\n那一定很棒，\n你擁有那樣的自由。
+say	[Essofeit]\nSadly, the Division of\nwhich I am member is too\nbureaucratic. I believe that my\ncomrades are more concerned\nwith their pensions than with chivalry, or defending the weak.	[艾索菲特]\n可惜我所屬的騎士團\n太過官僚了。\n我認為我的同袍們\n比起騎士精神或保護弱者，\n更在乎自己的退休金。
+say	[Essofeit]\nEven if we wanted to be\nmore active, there are too\nmany regulations that hamper\nthe good we can do. Over time,\nthe situation has grown much worse. But don't take my word...	[艾索菲特]\n就算我們想更積極一點，\n也有太多規定\n妨礙我們行善。\n日子久了，情況變得更糟。\n不過別光聽我說……
+say	[Essofeit]\nPerhaps it will be better\nif you visited the 7th Division\nfor yourself and speak to the\nother Knights that are training. Hopefully, you will see what\nI have seen for a long time...	[艾索菲特]\n也許你親自去\n第七騎士團看看，\n跟其他正在訓練的騎士談談\n會比較好。\n希望你能看到\n我長久以來看到的……
+say	[Essofeit]\nI only wish the others in\nmy division would appreciate\nmy values, and the true value\nof spilled blood. They may be\nmy comrades, but I find it\ndifficult to trust them.	[艾索菲特]\n我只希望騎士團的其他人\n能理解我的價值觀，\n以及流血奮戰的真正價值。\n他們也許是我的同袍，\n但我很難信任他們。
+say	[?]\nKiiiiiiai~!\nYaaaaaaaaap!\nHoo! Haa! Haiyah!	[？]\n喝啊啊啊啊～！\n呀啊啊啊啊啊！\n呼！哈！嘿呀！
+say	[?]\nSi-Aiyah!\nRowr rowr rowr\nGrrrrrrrraaAAHH!	[？]\n嘶——啊呀！\n吼吼吼\n嘎啊啊啊啊啊啊！
+say	^3355FFThese Knights appear to be\nputting themselves through\nsome gruelingly difficult\ntraining. But as you listen\na little more closely, their\nscreams seem a bit dramatized.^000000	^3355FF這些騎士看起來\n正在進行非常艱苦的訓練。\n不過仔細一聽，\n他們的吶喊似乎\n有點太浮誇了。^000000
+say	^3355FFThis group of Knights\nappear to be undergoing\nso pretty grueling training,\njudging from the wailing pitch\nof their battle screams.^000000	^3355FF從他們戰吼的淒厲音調來判斷，\n這群騎士似乎\n正在進行相當艱苦的訓練。^000000
+say	[Grand Master]	[騎士團長]
+say	Alright men, you don't\nneed to put ^333333that^000000 much effort\ninto your training. You have\nto do this everyday, so make\nsure that you don't exhaust\nyourselves unnecessarily.	好了，各位，\n訓練不用^333333那麼^000000賣力。\n你們每天都得做，\n所以別把自己\n累壞了。
+say	[Grand Master]\nThe most important thing\nis that you don't injure\nyourselves. Take it easy\nand make sure that you\ndon't pull a muscle.\nUm, that's an order!	[騎士團長]\n最重要的是\n不要讓自己受傷。\n放輕鬆，\n別拉傷肌肉了。\n呃，這是命令！
+say	Put your backs into it,\nmen! I know training can\nbe tough, but it'll make\nyou harder, better, faster and\nstronger! Prontera's safety is your responsibility, Knights!	給我用力，各位！\n我知道訓練很辛苦，\n但它會讓你們更堅韌、更優秀、\n更迅速、更強大！\n普隆德拉的安全就靠你們了，騎士們！
+say	[Grand Master]\n...\nOh, I'm just kidding around.\nLet's go take a break, guys.	[騎士團長]\n……\n喔，我只是開玩笑的。\n我們去休息一下吧，各位。
+say	[Zabi]\nI guess we're more like\ngovernment employees\nthan actual Knights. We're\noverpaid, and don't really\nhave to do anything other\nthan pretend to train.	[薩比]\n我看我們比較像公務員，\n不像真正的騎士。\n我們薪水領太多，\n除了假裝訓練以外\n根本不用做什麼事。
+say	[Zabi]\nMe? I plan on milking\nthe system for all it's\nworth. Work here a few\nyears, then live the rest\nof my life on a fat pension.\nYeah, that's gonna be great.	[薩比]\n我？我打算把這套制度\n榨乾到最後一滴。\n在這裡工作個幾年，\n然後靠豐厚的退休金過完下半輩子。\n對，那一定很棒。
+say	[Zabi]\nWhoa-whoa-whoa,\nthe Grand Master's\nlooking this way! Quit\ntalkin' to me and let me\ngrunt like I've got a hernia.\nHooooo-AH! BWAH! HAI-YAH!	[薩比]\n哇哇哇，\n騎士團長往這邊看了！\n別跟我說話了，\n讓我叫得像疝氣發作一樣。\n呼～～喝！哇！嘿呀！
+say	[A Knight]\nHooooo-AH!\nBWAH! HAI-YAH!\nOh man, I can barely\nbreathe from all of this\narduous training. Ugh,\nso incredibly enervated...	[騎士]\n呼～～喝！\n哇！嘿呀！\n喔天啊，這麼艱苦的訓練\n讓我快喘不過氣了。\n呃，真是累斃了……
+say	[Gon]\nWhat'll I get with\nmy next paycheck?\nAh~ I should get a nice\nnecklace for my wife.\nI just know she'll love it!	[剛]\n下次領薪水要買什麼呢？\n啊～應該幫我老婆\n買條漂亮的項鍊。\n她一定會很喜歡！
+say	[Gon]\nLet's see, how many\nmore days until payday?\nOne, two... Hmm. For some\nreason it never seems to\ncome soon enough, you know?	[剛]\n我看看，\n還要幾天才發薪水？\n一、二……嗯。\n不知道為什麼，\n發薪日總是來得不夠快，\n你懂吧？
+say	[A Knight]\nMaybe I'm not not so good\nat fighting or defending the\nweak, but this Knight position\nis a pretty good job. Working\nhere really lets me save up\ncash to invest in my future.	[騎士]\n也許我不太會打仗\n或保護弱者，\n不過騎士這份工作還挺不錯的。\n在這裡工作\n真的能存錢投資我的未來。
+say	[A Knight]\nWe may never get to see\nany action, but at least\nI can take some pride\nin being a Knight.	[騎士]\n我們也許永遠\n沒機會上戰場，\n但至少我能以\n身為騎士為傲。
+say	[Jiya]	[吉亞]
+say	Man, this division of\nthe chivalry doesn't seem\nto have too much potential.\nMost of us here are pretty\nsecond rate, except maybe\nfor that one guy, Essofeit.	唉，騎士團這個團\n看起來沒什麼前途。\n我們這裡大部分人\n都很二流，\n大概只有艾索菲特那傢伙例外。
+say	[Jiya]\nAs for me, I don't have too\nmuch in the way of ambition.\nAs long as I do what I'm told,\nthey'll pay me. And as long\nas I get paid, I'm happy.	[吉亞]\n至於我，\n我沒什麼野心。\n只要照吩咐做事，\n他們就會付我錢。\n只要有錢領，我就開心。
+say	D-don't talk to me!\nGotta... muster up the...\nStrength to... f-finish all\nthese... training exercises!\nAlright man, c-concentrate...	別、別跟我說話！\n我得……鼓起……\n力氣……完、完成\n這些……訓練項目！\n好，老兄，專、專心……
+say	[Gatack]	[加塔克]
+say	Wait, where's\nEssofeit? He can't\njust skip daily training,\neven if he has the distinction\nof killing countless ^FF0000Mystcases^000000\nand ^FF0000Obeaunes^000000 in his time.	等等，艾索菲特呢？\n就算他當年殺過無數\n^FF0000邪惡禮盒^000000和^FF0000人魚^000000，\n也不能就這樣\n翹掉每天的訓練啊。
+say	[Gatack]\nGosh, I'm sick and tired of\nhim talking about Knighthood.\nEssofeit insists that all Knights, even complete rookies, should be\nable to obtain 5 Candy Canes and 3 Witherless Roses from hunting.	[加塔克]\n天啊，我受夠他\n一直講騎士精神了。\n艾索菲特堅持所有騎士，\n就算是菜鳥，\n也要能靠狩獵拿到\n5個柺杖糖和3個永恆玫瑰。
+say	[Gatack]\nHell, I just hate to hear\nhis preaching about his great\nexperiences fighting monsters.\nBut now Essofeit just researches stuff inside the building and\ndoesn't do much else...	[加塔克]\n真是的，我最討厭聽他\n說教講自己跟魔物戰鬥的\n偉大經歷。\n可是現在艾索菲特\n只會待在建築物裡做研究，\n其他什麼也不做……
+say	Man, Knight training\nis pretty rough. Don't\nthey know that I'm far\ntoo delicate for all this\nstrenuous activity?	唉，騎士訓練\n真的很辛苦。\n他們難道不知道\n我太嬌弱了，\n承受不了這麼激烈的活動嗎？
+say	[Gatack]\nAh well, if I ever go\ndown in battle, I won't\nbe too surprised, seeing\nas I'm one of the weakest\nguys here. But when it happens,\nI'll be too busy looking good.	[加塔克]\n唉，要是我哪天\n戰死沙場，\n我也不會太驚訝，\n畢竟我是這裡最弱的人之一。\n不過真到那時候，\n我會忙著讓自己看起來很帥。
+say	[BLIZZARDRISS]\nHey ! My friend !\nI see that you are a mage.\nLook into yourself to discover\nyour hidden abilities !	[布利薩德莉絲]\n嘿！我的朋友！\n我看得出你是魔法師。\n審視你自己，\n發掘你隱藏的能力吧！
+menu	About mage's hidden ability	關於魔法師的隱藏能力
+menu	About skill ^3355FF' Energy Coat '^000000	關於技能^3355FF「能量外套」^000000
+say	[BLIZZARDRISS]\nFor many years\nI have studied the ancient\nmagic's of Geffen.\nRecently, I discovered\na very good forgotten skill! ! !\nIsn't that fortunate?	[布利薩德莉絲]\n多年來，\n我一直在研究\n吉芬的古代魔法。\n最近，我發現了\n一個被遺忘的非常棒的技能！！！\n是不是很幸運？
+say	[BLIZZARDRISS]\nThe skill uses your mental\nenergy to block attacks against you.\nIt is like a magical shield, or armor.\nOnly the most special of persons can\nuse this amazing skills.	[布利薩德莉絲]\n這個技能會用你的精神力\n來抵擋對你的攻擊。\n就像魔法盾牌或鎧甲一樣。\n只有最特別的人\n才能使用這個驚人的技能。
+say	[BLIZZARDRISS]\nBut the most amazing part is that I\ncan use the skill! ! !\nI can use this to protect myself !\nPu hah hah hah !!	[布利薩德莉絲]\n不過最驚人的是，\n我會用這個技能！！！\n我能用它來保護自己！\n噗哈哈哈！！
+say	[BLIZZARDRISS]\nOk Ok, don't get too excited.\nListen carefully to what I can tell you.\nThose who use this spell must tap\nthe hidden energies and abilities\nlocked within themselves !	[布利薩德莉絲]\n好啦好啦，別太興奮。\n仔細聽我說。\n使用這個法術的人，\n必須汲取封印在自己體內\n隱藏的能量與能力！
+say	[BLIZZARDRISS]\nIf you wish to learn this skill, you\nmust first have a few items to\nbe used during the process.	[布利薩德莉絲]\n如果你想學這個技能，\n首先必須準備\n過程中要用到的幾樣物品。
+say	[BLIZZARDRISS]\nthree ^3355FFGlass Bead^000000 \none ^3355FF1 carat Diamond^000000 \nfive ^3355FFShell^000000 \none ^3355FFSolid Shell^000000 \nBring me these items.	[布利薩德莉絲]\n3個^3355FF玻璃珠^000000\n1個^3355FF1克拉鑽石^000000\n5個^3355FF堅硬外殼^000000\n1個^3355FF堅硬外皮^000000\n把這些物品帶來給我。
+say	[BLIZZARDRISS]\nAlso, one more thing. . .\nYou must be sufficiently experienced\nin the magical arts. This means you must\neither be a wizard or mage job level 35+.	[布利薩德莉絲]\n還有一件事……\n你必須在魔法上\n有足夠的經驗。\n也就是說，你必須是巫師，\n或是職業等級35以上的魔法師。
+say	[BLIZZARDRISS]\nWizards already have already\nexperienced the role of a mage\nand so do not require a job level.\nIn any case, one who wishes to\nbe trained in this art must be in a\nhealthy and strong mental state.	[布利薩德莉絲]\n巫師已經經歷過\n魔法師的階段，\n所以不需要職業等級。\n不論如何，想學習這門技藝的人，\n都必須擁有健全堅強的精神狀態。
+say	[BLIZZARDRISS]\nOkay . .\nThere is nothing more to say, are you interested?	[布利薩德莉絲]\n好……\n我沒有其他要說的了，你有興趣嗎？
+say	[BLIZZARDRISS]\nIt seems that you have \nalready mastered this skill.\nYour skill in 'Energy Coat' \nis evident.\nI am sorry, \nI have nothing more to teach you ...	[布利薩德莉絲]\n看來你已經\n精通這個技能了。\n你的「能量外套」\n已經很純熟。\n很抱歉，\n我沒有什麼能再教你的了……
+say	[BLIZZARDRISS]\nOkay, I have received your request.\nI will now awaken your hidden energies . .\n. . . . . .\n. . . . . . . . . . . . .\n. . . . . . . . . . . . . . . . . . . . . . . . . .	[布利薩德莉絲]\n好，我接受你的請求。\n現在我要喚醒你隱藏的能量……\n……\n…………\n………………
+say	[BLIZZARDRISS]\nAncient powers of\nGeffen! I seek the enlightenment\nand honor of your presence. \nI am humbled in your presence!\n ...	[布利薩德莉絲]\n吉芬的古代力量啊！\n我祈求祢的啟示\n與祢降臨的榮耀。\n在祢面前我謙卑無比！\n ……
+say	[BLIZZARDRISS]\nGrant me your power!\nRelease your spirit\nMana Shield! Metal Armor!\n. . . . . . . . . . . .\nENERGY COAT! ! !	[布利薩德莉絲]\n賜予我祢的力量吧！\n釋放祢的靈魂！\n魔力之盾！金屬之鎧！\n…………\n能量外套！！！
+say	[BLIZZARDRISS]\n. . . . .\nIt is done. . .\nYou know have the \nelite skill of ^3355FF' Energy Coat '^000000 .\nUse it well.	[布利薩德莉絲]\n……\n完成了……\n你現在已經擁有\n菁英技能^3355FF「能量外套」^000000了。\n好好運用它。
+say	[BLIZZARDRISS]\nDo not shame our\nclass with disgraceful\nuse of this or any skill.\nYour new power calls for new responsibility.	[布利薩德莉絲]\n不要以可恥的方式\n使用這個或任何技能，\n讓我們這個職業蒙羞。\n新的力量伴隨著新的責任。
+say	[BLIZZARDRISS]\nLook!!\nDidn't you listen to my explanation ? !\nYou have not prepared fully\nfor me to assist you.\nCheck that you have all the requirements.	[布利薩德莉絲]\n喂！！\n你沒聽我的說明嗎？！\n你還沒準備齊全，\n我沒辦法幫你。\n確認一下你是否符合所有條件。
+say	[BLIZZARDRISS]\nIf you need me to explain\nall this again, then ask me.\nI would be happy to explain again\nif only you would listen. . .	[布利薩德莉絲]\n如果需要我再解釋一次，\n就問我吧。\n只要你肯聽，\n我很樂意再解釋一次……
+say	[BLIZZARDRISS]\nThe wise man must have patience !\nPrepare yourself again,\nand return when you are ready.	[布利薩德莉絲]\n智者必須有耐心！\n重新準備好，\n準備好了再回來。
