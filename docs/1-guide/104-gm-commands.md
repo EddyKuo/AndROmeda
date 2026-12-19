@@ -39,11 +39,12 @@
 | 轉職與成長 | `@jobchange 1`、`@baselevelup`、`@joblevelup`、`@statuspoint`、`@skillpoint`、`@stat_all`、`@trait_all`、`@resetstat`、`@resetskill`、`@reset`、`@zeny`、`@cash`、`@points`。 |
 | 戰鬥、技能、生死 | `@heal`、`@healap`、`@die`、`@alive`、`@raise`、`@raisemap`、`@allskill`、`@useskill`、`@displayskill`、`@displayskillcast`、`@displayskillunit`、`@resetcooltime`、`@monsterignore`。 |
 | 生怪、清場、掉寶 | `@mobinfo 1002`、`@monster 1002 5`、`@mobsearch`、`@showmobs`、`@whodrops`、`@whereis`、`@killmonster <地圖>`（有掉落）、`@killmonster2`（無掉落）、`@cleanmap`、`@cleanarea`、`@autoloot`、`@autolootitem`。驗證地面掉落時先關自動拾取。 |
+| 全服倍率（只有 `ro_server` 有） | `@exprate 100` 讓經驗變 100 倍（魔物、MVP、任務），`@droprate 100` 讓掉寶變 100 倍。範圍 1～1000，`1` 是原本的倍率，不加數字會顯示目前倍率。馬上生效，不寫入設定檔，server 重開後回到原本倍率。每種物品的掉落率最高 100%。 |
 | 經驗、倍率、地圖規則 | `@showexp`、`@showrate`、`@rates`、`@mapflag`、`@mapinfo`、`@setbattleflag`、`@reloadmobdb`。比對全服倍率、每圖規則、角色加成與實測結果。變更倍率後要確認是否重載魔物資料。 |
 | 移動與存檔 | `@warp prontera 156 191`、`@where`、`@jump`、`@jumpto`、`@tonpc`、`@recall`、`@save`、`@load`、`@speed`、`@addwarp`。 |
 | 外觀、特效與音效 | `@model`、`@dye`、`@changelook`、`@changedress`、`@bodystyle`、`@costume`、`@disguise`、`@undisguise`、`@size`、`@effect`、`@misceffect`、`@sound`、`@snow`、`@fog`、`@clearweather`。 |
 | NPC、任務、活動 | `@shownpc`、`@hidenpc`、`@npcmove`、`@npctalk`、`@loadnpc`、`@unloadnpc`、`@reloadnpcfile`、`@reloadscript`、`@setquest`、`@checkquest`、`@completequest`、`@erasequest`、`@agitstart`、`@agitend` 及 SE／TE 版本。 |
-| 多人與寵物 | `@who`、`@whomap`、`@stats`、`@trade`、`@invite`、`@changeleader`、`@changegm`、`@partyrecall`、`@guildrecall`、`@clone`、`@makehomun`、`@homlevel`、`@homfriendly`、`@homhungry`、`@homevolution`、`@pettalk`。 |
+| 多人與寵物 | `@who`、`@whomap`、`@stats`、`@trade`、`@invite`、`@changeleader`、`@changegm`、`@partyrecall`、`@guildrecall`、`@clone`、`@makehomun`、`@homlevel`、`@homfriendly`、`@homhungry`、`@homevolution`、`@pettalk`、`@makeegg`、`@hatch`、`@petfriendly <0-1000>`（寵物親密度）、`@pethungry <0-100>`（寵物飽足度）。 |
 | 營運與管理 | `@broadcast`、`@localbroadcast`、`@kick`、`@kickall`、`@mute`、`@unmute`、`@jail`、`@unjail`、`@ban`、`@unban`、`@accinfo`、`@adjgroup`、`@addperm`、`@rmvperm`、`@reloadatcommand`、`@reloadbattleconf`。 |
 
 完整註冊清單與別名（未公開） · [道具參數](../../upstream/rathena/conf/atcommands.yml#L622) · [清怪參數](../../upstream/rathena/conf/atcommands.yml#L795) · [精煉參數](../../upstream/rathena/conf/atcommands.yml#L1114) · [倍率變更參數](../../upstream/rathena/conf/atcommands.yml#L1257)

@@ -18,8 +18,10 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
     // no VIP or billing slots, so MIN_CHARS is the same.
     public const int MaxChars = 15;
 
-    // Renewal start items (upstream/rathena/conf/char_athena.conf:124): Knife, Cotton Shirt, a novice item.
-    private static readonly StartItem[] StartItems = [new(1201, 1, 2), new(2301, 1, 16), new(23484, 1, 0)];
+    // Renewal start items (upstream/rathena/conf/char_athena.conf:124): Knife and Cotton Shirt. Deliberately without
+    // rathena's third one, 23484 (First aid Box (5)): twRO's item table does not have it, nor 11518 and 11614 that come
+    // out of it. A twRO novice gets the starter gear and potions from the Academy Receptionist (academy.txt:2632-2640).
+    private static readonly StartItem[] StartItems = [new(1201, 1, 2), new(2301, 1, 16)];
 
     // rathena char_del_delay (conf/char_athena.conf:176).
     private static readonly TimeSpan DeleteDelay = TimeSpan.FromSeconds(86400);

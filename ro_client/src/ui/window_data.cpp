@@ -224,6 +224,12 @@ bool WindowData::handle(std::span<const std::uint8_t> packet) {
         // 3 accessory, 4 performance, 5 hairstyle, 6 egg update.
         const std::uint8_t type = in.u8(2);
         const std::uint32_t gid = in.u32(3), data = in.u32(7);
+        if (type == 4 && data) pet_performances.push_back({gid, data});
+        if (type == 3) { // anybody's pet: its look (Pet.js case 3)
+            if (data) pet_accessories[gid] = data;
+            else pet_accessories.erase(gid);
+            pet_looks_changed.push_back(gid);
+        }
         if (type == 0) {
             pet.gid = gid;
         } else if (gid == pet.gid && pet.gid) {

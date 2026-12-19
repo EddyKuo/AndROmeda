@@ -58,6 +58,11 @@ public sealed class Player(PacketLengths lengths, TextWriter log) : IAsyncDispos
     /// <summary>Weight and MaxWeight as the client last got them (ZC_PAR_CHANGE SP_WEIGHT 24 / SP_MAXWEIGHT 25), in tenths.</summary>
     public int Weight { get; private set; }
     public int MaxWeight { get; private set; }
+    /// <summary>The character's job, base level and job level as the client last got them (ZC_SPRITE_CHANGE2 LOOK_BASE,
+    /// ZC_PAR_CHANGE SP_BASELEVEL 11 / SP_JOBLEVEL 55); a Novice and -1 until a packet names them. A walk's "expect" reads them.</summary>
+    public int Job { get; private set; }
+    public int BaseLevel { get; private set; } = -1;
+    public int JobLevel { get; private set; } = -1;
     /// <summary>The waiting rooms (chat rooms) in view: owner id -> room id (ZC_ROOM_NEWENTRY).</summary>
     public Dictionary<uint, uint> Rooms { get; } = [];
     /// <summary>The party id of the last party invitation (ZC_PARTY_JOIN_REQ), for the "partyok" step.</summary>
@@ -285,6 +290,20 @@ public sealed class Player(PacketLengths lengths, TextWriter log) : IAsyncDispos
                 var c = ZcParChange.Decode(p);
                 if (c.VarId == 24) Weight = c.Count; // SP_WEIGHT (map.hpp enum _sp)
                 else if (c.VarId == 25) MaxWeight = c.Count; // SP_MAXWEIGHT
+                else if (c.VarId == 11) BaseLevel = c.Count; // SP_BASELEVEL
+                else if (c.VarId == 55) JobLevel = c.Count; // SP_JOBLEVEL
+                break;
+            }
+            case ZcSpriteChange2.PacketId:
+            {
+                var c = ZcSpriteChange2.Decode(p);
+                if (c.Aid == Aid && c.Type == 0) Job = (int)c.Val; // LOOK_BASE
+                break;
+            }
+            case ZcReqTakeoffEquipAck.PacketId: // also what a job change takes off (an Acolyte's knife)
+            {
+                var off = ZcReqTakeoffEquipAck.Decode(p);
+                if (off.Flag == 0) Worn.Remove(off.Index);
                 break;
             }
             case ZcPartyJoinReq.PacketId:

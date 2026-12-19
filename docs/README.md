@@ -87,6 +87,7 @@
 | 235 | [NPC 任務走查測試](2-dev/23-story/235-npc-quest-walkthrough-tests.md) |
 | 236 | [twRO 任務攻略的線上來源](2-dev/23-story/236-quest-sources.md) |
 | 237 | [twRO 版本與任務年表](2-dev/23-story/237-quest-history.md) |
+| 238 | [每個職業從初心者到四轉的流程與測試](2-dev/23-story/238-job-paths.md) |
 
 ### 3 功能說明
 

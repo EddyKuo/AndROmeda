@@ -78,11 +78,13 @@ void companion_attack() {
 // client#38: CRLF and a field that is not a number skip their line.
 void pet_db() {
     const auto path = temp_file("ro_gameplay_fix_pet_db.tsv",
-                                "egg\t9001\t1002\r\negg\t\t1031\r\negg\t99999999999999999999\t1\r\nautofeed\t9001\r\n");
+                                "egg\t9001\t1002\r\negg\t\t1031\r\negg\t99999999999999999999\t1\r\nautofeed\t9001\r\n"
+                                "accessory\t10016\tSOHEE_x.act\r\naccessory\tbad\ty.act\r\naccessory\t10017\r\n");
     PetDb db;
     db.load(path);
     check(db.job_of_egg.size() == 1 && db.job_of_egg[9001] == 1002, "client#38: the good egg line");
     check(db.autofeed_eggs.contains(9001), "client#38: the line after bad ones");
+    check(db.accessory_acts.size() == 1 && db.accessory_acts[10016].ends_with("/SOHEE_x.act"), "pet accessory act");
     std::filesystem::remove(path);
 }
 

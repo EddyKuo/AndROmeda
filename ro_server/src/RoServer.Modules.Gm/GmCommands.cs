@@ -302,6 +302,8 @@ public sealed partial class GmCommands(IGameApi api, int spawnQuantityLimit = 10
             case "makehomun": return MakeHomun(ctx, message);
             case "makeegg": return MakeEgg(ctx, message);
             case "hatch": return Hatch(ctx);
+            case "petfriendly": return PetSet(ctx, message, hunger: false);
+            case "pethungry": return PetSet(ctx, message, hunger: true);
             case "homlevel": return HomLevel(ctx, message);
             case "homevolution": return HomEvolution(ctx);
             case "homfriendly": return HomSet(ctx, message, hunger: false);
@@ -340,6 +342,7 @@ public sealed partial class GmCommands(IGameApi api, int spawnQuantityLimit = 10
             case "item2": return Item2(ctx, message, bound: false);
             case "itembound2": return Item2(ctx, message, bound: true);
             case "useskill": return UseSkill(ctx, message);
+            case "exprate" or "droprate": return RateCommand(ctx, command, typed, message); // GmCommands.Rates.cs
             case "setbattleflag": return SetBattleFlag(ctx, message);
             case "str" or "agi" or "vit" or "int" or "dex" or "luk": return Param(ctx, command, message);
             case "pow" or "sta" or "wis" or "spl" or "con" or "crt": return Param(ctx, command, message);
@@ -480,6 +483,21 @@ public sealed partial class GmCommands(IGameApi api, int spawnQuantityLimit = 10
         var r = api.Pet.OpenEggList(ctx);
         if (r.Ok) return new(true, "");
         return r.Code == ResultCode.Unavailable ? new(false, M(181)) : Failed(new(r.Code)); // You already have a pet.
+    }
+
+    // Ported from rathena src/map/atcommand.cpp:3281-3346 ACMD_FUNC(petfriendly), ACMD_FUNC(pethungry) (commit 1c33058), GPL-3.0
+    /// <summary>@petfriendly &lt;0-1000&gt; and @pethungry &lt;0-100&gt;: the intimacy and the hunger of the pet that is out.</summary>
+    private Result PetSet(CallContext ctx, string message, bool hunger)
+    {
+        var value = Scan.Atoi(message);
+        if (message.Length == 0 || value < 0) return new(false, hunger ? M(1017) : M(1016)); // Please enter a valid value / number (usage: ...).
+        var pet = api.Pet.GetInfo(ctx, ctx.Subject);
+        if (!pet.Ok) return pet.Code == ResultCode.NotFound ? new(false, M(184)) : Failed(new(pet.Code)); // Sorry, but you have no pet.
+        if (value > (hunger ? 100 : 1000)) return new(false, M(37)); // An invalid number was specified.
+        if (value == (hunger ? pet.Value!.Hunger : pet.Value!.Intimacy)) return new(false, hunger ? M(186) : M(183)); // already at maximum
+        var r = hunger ? api.Pet.SetHunger(ctx, value) : api.Pet.SetIntimacy(ctx, value);
+        if (r.Code == ResultCode.NotFound) return new(false, M(184));
+        return r.Ok ? new(true, hunger ? M(185) : M(182)) : Failed(r); // Pet hunger / intimacy changed.
     }
 
     // Ported from rathena src/map/atcommand.cpp:8388-8410 ACMD_FUNC(makehomun) (commit 1c33058), GPL-3.0

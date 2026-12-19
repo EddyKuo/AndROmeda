@@ -34,7 +34,8 @@ internal sealed partial class MovementApiService : ApiServiceBase, IMovementApi
         if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
         var map = _world.Map(to.Map);
         if (map is null) return ResultCode.NotFound;
-        if (to.X != 0 && !map.Cells.Walkable(to.X, to.Y)) return ResultCode.Unavailable;
+        // pc_setpos places the player on the cell a script names even when it cannot be walked on; the others are refused
+        if (ctx.Caller.Kind != CallerKind.NpcScript && to.X != 0 && !map.Cells.Walkable(to.X, to.Y)) return ResultCode.Unavailable;
         // rathena pc_setpos (src/map/pc.cpp:7039-7083, commit 1c33058) ends the player's script only when the player
         // moves to another map-server; a script that warps its own player goes on with the same dialog, so the
         // "close2; warp ...; end;" pattern still sends ZC_CLOSE_DIALOG from end (V3 case warp.txt). Other callers
@@ -57,8 +58,7 @@ internal sealed partial class MovementApiService : ApiServiceBase, IMovementApi
     // Ported from rathena src/map/pc.cpp:6930-7104 pc_setpos (commit 1c33058), GPL-3.0: the SETPOS_AUTOTRADE refusal
     // (sd->state.autotrade with a shop open), a cell outside the map made random, and the clear type the player leaves
     // with. Since 0.39 (@go, @load, @recall, @recallall, @guildrecall, @partyrecall; local batch 26).
-    // ro_server's GameWorld.WarpAsync refuses a cell that cannot be walked on, where pc_setpos places the player anyway;
-    // that answer is SETPOS_MAPINDEX here.
+    // A cell that cannot be walked on is used as it is, as in pc_setpos.
     public async ValueTask<ApiResult<int>> WarpPlayer(CallContext ctx, int charId, MapPosition to, int clearType)
     {
         if (Denied(ctx, "Movement.WarpPlayer")) return ResultCode.NotPermitted;

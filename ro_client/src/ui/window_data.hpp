@@ -155,6 +155,11 @@ public:
     std::map<std::uint32_t, QuestEntry> quests;
     unsigned quest_version = 0;
     PetState pet;
+    // Every pet in view: unit -> worn accessory (ZC_CHANGESTATE_PET type 3), and the units whose look to rebuild.
+    std::map<std::uint32_t, std::uint32_t> pet_accessories;
+    std::vector<std::uint32_t> pet_looks_changed;
+    // Performances to play (type 4): unit, 1..3 normal, 4 special.
+    std::vector<std::pair<std::uint32_t, std::uint32_t>> pet_performances;
     std::vector<std::uint16_t> eggs; // ZC_PETEGG_LIST, until one is picked
     unsigned pet_version = 0;
     HomunState homun;

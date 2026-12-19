@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
+#include <charconv>
 #include <fstream>
 #include <sstream>
 
@@ -85,6 +86,17 @@ void PetDb::load(const std::filesystem::path& file) {
         std::stringstream fields(line);
         std::string kind;
         std::getline(fields, kind, '\t');
+        if (kind == "accessory") { // item <TAB> act file name
+            std::string item, act;
+            std::getline(fields, item, '\t');
+            std::getline(fields, act, '\t');
+            std::uint32_t id = 0;
+            const auto parsed = std::from_chars(item.data(), item.data() + item.size(), id);
+            if (parsed.ec == std::errc{} && parsed.ptr == item.data() + item.size() && !act.empty()) {
+                accessory_acts[id] = "data/sprite/\xeb\xaa\xac\xec\x8a\xa4\xed\x84\xb0/" + act; // 몬스터
+            }
+            continue;
+        }
         std::vector<std::uint32_t> values;
         bool bad = false;
         for (std::string field; !bad && std::getline(fields, field, '\t');) {

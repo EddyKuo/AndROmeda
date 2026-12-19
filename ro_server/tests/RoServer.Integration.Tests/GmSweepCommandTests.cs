@@ -99,6 +99,39 @@ public sealed class GmSweepCommandTests(ServerFixture f)
     }
 
     [Fact]
+    public async Task ExpRateAndDropRateChangeTheServersRates()
+    {
+        var (c, cid, _) = await EnterAsync();
+        await using var _c = c;
+        var data = f.Server.World.Data;
+        var poring = data.Mobs.Get(1002)!;
+        var card = poring.Drops.Single(d => data.Items.Get(d.ItemId)!.Type == Core.Data.ItemType.Card);
+        int CardRate() => Core.Items.MobRewards.AdjustedDropRate(poring, card, data.Items.Get(card.ItemId)!, data.Battle);
+        var (exp, job) = (poring.BaseExp, poring.JobExp);
+        try
+        {
+            Assert.StartsWith("Experience rate: x1.", (await Gm(cid, "@exprate")).Message);
+            Assert.Equal("Experience rate: x100 until the server restarts.", (await Gm(cid, "@exprate 100")).Message);
+            Assert.Equal((exp * 100, job * 100), (poring.BaseExp, poring.JobExp));
+            Assert.Equal(10000, data.Battle["quest_exp_rate"]);
+            Assert.Equal(card.Rate, CardRate()); // the drops are their own command
+            Assert.Equal("Drop rate: x100 until the server restarts.", (await Gm(cid, "@droprate 100")).Message);
+            Assert.Equal(card.Rate * 100, CardRate());
+            Assert.StartsWith("Drop rate: x100.", (await Gm(cid, "@droprate")).Message);
+            foreach (var bad in new[] { "0", "-5", "1001", "abc" })
+                Assert.StartsWith("Usage: @exprate", (await Gm(cid, $"@exprate {bad}")).Message);
+            Assert.False((await f.Server.Gm.RunAsync(Caller.Gm(1, 0), cid, "@exprate 5")).Ok); // not a GM
+            Assert.Equal(exp * 100, poring.BaseExp);
+        }
+        finally
+        {
+            await Gm(cid, "@exprate 1");
+            await Gm(cid, "@droprate 1");
+        }
+        Assert.Equal((exp, job, card.Rate), (poring.BaseExp, poring.JobExp, CardRate()));
+    }
+
+    [Fact]
     public async Task KillableMakesThePlayerAnEnemy()
     {
         var (a, aid, pa) = await EnterAsync(156);

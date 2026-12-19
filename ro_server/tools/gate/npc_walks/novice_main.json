@@ -19,6 +19,33 @@
   // rachel) have no NPC in the six gate towns apart from the secret bar door in morocc (que_job01#01, below); the
   // finale NPCs are not in rathena either.
   "walks": [
+    // ---- The first steps of a new character: cabin -> novice island -> izlude -> academy ---------------------------
+    // A character made in the client starts at iz_int 18,26 (CharServer.cs). The last step checks that the
+    // sailor and the receptionist handed out everything the script says.
+    {
+      "name": "novice-start-to-academy",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/academy.txt:21-380", "upstream/rathena/npc/re/jobs/novice/academy.txt:2584-2660",
+                  "upstream/rathena/npc/re/warps/cities/izlude.txt:57-117", "upstream/rathena/db/re/quest_db.yml:12538-12543"],
+      "start": ["@blvl -98", "@itemreset"],
+      "steps": [
+        // the first click swaps the lying swordsman for the sitting one, the second click gives 21001
+        { "npc": "Wounded Swordsman", "map": "iz_int", "x": 56, "y": 32, "commands": ["@warp iz_int 56 30"] },
+        { "npc": "Wounded Swordsman", "map": "iz_int", "x": 56, "y": 32 },
+        // the cabin's way out
+        { "npc": "#ship_out", "map": "iz_int", "x": 56, "y": 15, "touch": true, "expectWarp": true },
+        // 21001 done, 21008 begun; Lumin; the sailor without the 2 Wood
+        { "npc": "Captain Carocc", "map": "int_land", "x": 78, "y": 103, "answers": [1] },
+        { "npc": "Lumin", "map": "int_land", "x": 73, "y": 100 },
+        { "npc": "Sailor", "map": "int_land", "x": 58, "y": 69 },
+        // Wood is a quest drop of the island's Poring (2401): no @item here on purpose
+        { "npc": "Sailor", "map": "int_land", "x": 58, "y": 69, "kill": [2401, 2401] },
+        { "npc": "#intro_to_izlude", "map": "int_land", "x": 49, "y": 57, "touch": true, "expectWarp": true },
+        // the academy door, then "Register for the Academy"
+        { "npc": "#to_ac01", "map": "izlude", "x": 125, "y": 257, "touch": true, "expectWarp": true },
+        { "npc": "Academy Receptionist", "map": "iz_ac01", "x": 100, "y": 39, "answers": [1] },
+        { "have": [[611, 5], [2352, 1], [2510, 1], [2414, 1], [5055, 1], [1243, 1], [2112, 1], [18730, 1], [6593, 1], [569, 300]] }
+      ]
+    },
     // ---- Criatura Academy, izlude part --------------------------------------------------------------------------
     // Quest chain (academy.txt questinfo lines): 7472 Captain Carocc -> 7473 Academy Staff -> 7474 Information Staff
     // -> 7475/7476/7477 Airship, Arena, Bulletin Board (each sign branches on how many of the three are done: 0, 1, 2+).
@@ -1104,6 +1131,16 @@
       "steps": [
         // Time-Space Gap Guard
         { "npc": "Time-Space Gap Guard", "map": "moc_ruins", "x": 137, "y": 89, "answers": [1, 1, 1, 1, 1, 1], "commands": ["@set ep13_ryu 100"] }
+      ]
+    },
+    // The rebirth of a Hunter at job level 50: the script sends the new High Novice to payon 69,100, a cell nobody can
+    // walk on, so the move fails when the server refuses such a cell (rathena pc_setpos does not).
+    {
+      "name": "rebirth-hunter",
+      "sources": ["upstream/rathena/npc/jobs/valkyrie.txt"],
+      "start": ["@job 11", "@jlvl 49", "@allskill", "@set valkyrie_Q 2", "@itemreset", "!unequip", "@itemreset", "@zeny -10000000"],
+      "steps": [
+        { "npc": "Valkyrie", "map": "valkyrie", "x": 48, "y": 86, "expectWarp": true }
       ]
     }
   ]

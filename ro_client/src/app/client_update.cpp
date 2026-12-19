@@ -188,6 +188,9 @@ void ClientApp::update_online() {
             }
         }
         if (db) {
+            auto& pet_looks = online->window_data.pet_looks_changed;
+            online->resolve_pending_.insert(online->resolve_pending_.end(), pet_looks.begin(), pet_looks.end());
+            pet_looks.clear();
             for (const auto id : online->resolve_pending_) {
                 const auto it = online->actors().find(id);
                 if (it == online->actors().end()) continue;
@@ -199,11 +202,29 @@ void ClientApp::update_online() {
                         actor.doll = std::make_shared<const ro::ResolvedAppearance>(std::move(*doll));
                     }
                 } else {
-                    actor.doll = actor_sprites.get(*db, files, actor.info.look.job);
+                    // A pet with its accessory on is drawn with another .act (Pet.js onPetInformationUpdate case 3).
+                    std::string act;
+                    const auto& worn = online->window_data.pet_accessories;
+                    if (const auto item = worn.find(id); item != worn.end() && int(actor.info.kind) == 7) {
+                        const auto& acts = online->companions.pets.accessory_acts;
+                        if (const auto found = acts.find(item->second); found != acts.end()) act = found->second;
+                    }
+                    actor.doll = actor_sprites.get(*db, files, actor.info.look.job, act);
                 }
             }
         }
         online->resolve_pending_.clear();
+        for (const auto& [id, number] : online->window_data.pet_performances) {
+            const auto it = online->actors().find(id);
+            if (it == online->actors().end() || it->second.motion.dead()) continue;
+            // Pet.js onPetInformationUpdate case 4: PERF1..3 and SPECIAL (EntityAction.js TYPE_PET: 6, 7, 8, 5), then IDLE.
+            constexpr std::size_t groups[]{6, 7, 8, 5};
+            actor_motion::Step act, stand;
+            act.other_action = groups[(number - 1) % 4];
+            stand.idle = true;
+            it->second.motion.play({act, stand});
+        }
+        online->window_data.pet_performances.clear();
         for (const auto id : online->item_pending_) {
             const auto it = online->items().find(id);
             if (it == online->items().end()) continue;

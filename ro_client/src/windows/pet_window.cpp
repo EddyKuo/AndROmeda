@@ -81,8 +81,14 @@ void PetWindow::refresh(const WindowContext& ctx) {
         // PetInformations.js: the auto-feed box (CZ_CONFIG type 2) and, when
         // PetEvolutionCln.lub has a recipe for the pet, "Evolution".
         const bool on = companions->pet_autofeed.value_or(false);
-        panel.button(ctx.text, pad, y + 56, bw, 22, on ? "自動餵食：開" : "自動餵食：關", autofeed, 0, true, on);
         const auto egg = companions->pets.egg_of_job.find(pet->job);
+        // rathena drops the request for a pet whose pet_db entry has no AllowAutoFeed
+        // (clif_parse_configuration); the client's own list is InsertPetAutoFeeding. Without the table: not greyed.
+        const bool can_autofeed = companions->pets.autofeed_eggs.empty() ||
+                                  (egg != companions->pets.egg_of_job.end() &&
+                                   companions->pets.autofeed_eggs.contains(egg->second));
+        panel.button(ctx.text, pad, y + 56, bw, 22,
+                     !can_autofeed ? "自動餵食：不支援" : on ? "自動餵食：開" : "自動餵食：關", autofeed, 0, can_autofeed, on);
         const bool can_evolve =
             egg != companions->pets.egg_of_job.end() && companions->pets.evolutions.contains(egg->second);
         panel.button(ctx.text, pad + bw + 6, y + 56, bw, 22, "進化", evolve, 0, can_evolve);

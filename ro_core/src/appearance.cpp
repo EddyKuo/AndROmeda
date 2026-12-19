@@ -653,12 +653,12 @@ std::string AppearanceDb::actor_sprite(std::uint32_t job) const {
     return found == index_->actors.end() ? std::string{} : found->second.spr;
 }
 
-ResolvedAppearance AppearanceDb::resolve_actor(const Vfs& files, std::uint32_t job) const {
+ResolvedAppearance AppearanceDb::resolve_actor(const Vfs& files, std::uint32_t job, const std::string& act) const {
     const auto found = index_->actors.find(job);
     if (found == index_->actors.end()) throw std::runtime_error("No actor sprite for job " + std::to_string(job));
     ResolvedAppearance result;
     result.assets.push_back({read_spr(read_required(files, found->second.spr)),
-                             read_act(read_required(files, found->second.act))});
+                             read_act(read_required(files, act.empty() ? found->second.act : act))});
     result.slots_[static_cast<std::size_t>(DollSlot::body)] = ResolvedAppearance::Part{0, 0};
     return result;
 }

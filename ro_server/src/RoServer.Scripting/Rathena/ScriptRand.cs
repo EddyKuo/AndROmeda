@@ -56,6 +56,9 @@ public static class ScriptRand
         return q.Count;
     }
 
+    /// <summary>rand_next restart: every call site starts its cycle again, so a walk does not depend on what ran before it.</summary>
+    public static void Restart() => Calls.Clear();
+
     /// <summary>The k-th number (0-based) of the sequence min, max, min + 1, max - 1, ... over [minimum, maximum].</summary>
     public static long Cycle(long k, long minimum, long maximum)
     {

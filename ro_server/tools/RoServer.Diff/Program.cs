@@ -15,7 +15,7 @@
 //       (tools/gate/crash_test.py, Economy.cs). One JSON line per finished step on stdout.
 //   ro_diff crawl --user U --targets FILE [--depth 3] [--max-paths 20] [--seconds 1800] [--mcp-info FILE] [--female-user F] [--vars]
 //       The dialog crawler of PRD §9.4 V4 (Crawl.cs, tools/gate/npc_coverage.py).
-//   ro_diff walk --user U --walks FILE [--seconds 1800] [--mcp-info FILE] [--female-user F] [--vars]
+//   ro_diff walk --user U --walks FILE [--seconds 1800] [--mcp-info FILE] [--female-user F] [--vars] [--fresh-rand]
 //       Scripted quest walkthroughs for the same coverage (Walk.cs, tools/gate/npc_walks/).
 //   ro_diff list
 //       The scenario names.
@@ -124,7 +124,7 @@ if (verb == "walk")
             return p;
         }
         var last = await Walk.RunAsync(Connect, walks, mcp, cancel.Token, PartyUsers(), Helper, FemaleUser(), cli.Has("--vars"),
-            cli.Get("--crowd-users", "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+            cli.Get("--crowd-users", "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries), cli.Has("--fresh-rand"));
         if (last is not null)
         {
             await last.QuitAsync(CancellationToken.None);

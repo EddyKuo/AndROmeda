@@ -591,7 +591,7 @@ public interface IClient
 | 31 | `quest_progress` | `admin` + `McpDbTools` | 測試 DB | 測試專用：直接設定玩家任務狀態（0/1/2）、狩獵計數與逾時狀態 |
 | 32 | `fault_clear` | `admin` + `McpDbTools` | 測試 DB | 清除已注入的故障 |
 | 33 | `clock` | `admin` + `McpDbTools` | 測試 DB | 調整 NPC 時鐘偏移分鐘數（影響 `OnClock`/`OnHour`/`OnDay` 與 `gettime`；`0` 重設） |
-| 34 | `rand_next` | `admin` + `McpDbTools` | 測試 DB | 測試專用：替一名玩家排好接下來 `rand` 要回傳的值（最多 1000 個，空陣列清除）。只在設了 `RO_SCRIPT_RAND` 時可用，值會限制在呼叫的範圍內（`Scripting/Rathena/ScriptRand.cs`） |
+| 34 | `rand_next` | `admin` + `McpDbTools` | 測試 DB | 測試專用：替一名玩家排好接下來 `rand` 要回傳的值（最多 1000 個，空陣列清除）；`restart` 讓每個呼叫點的輪替從頭開始。只在設了 `RO_SCRIPT_RAND` 時可用，值會限制在呼叫的範圍內（`Scripting/Rathena/ScriptRand.cs`） |
 | 35 | `item_option` | `admin` + `McpDbTools` | 測試 DB | 測試專用：在玩家某個裝備位置（`EQI_*`）穿著的物品第 0～4 格放一個隨機選項，走 Game API 的 `ItemUi.SetEquipOption`（同 `setrandomoption`）。rAthena 沒有對應的 GM 指令，NPC 覆蓋走查的 `options` 用它（第 35 批） |
 | 36 | `plugin_list` | `observe` | 外掛 | 外掛資料夾和已載入的外掛（資料夾 → `id 版本`）；伺服器沒有載入外掛資料夾時回 `unavailable`（0.55） |
 | 37 | `plugin_load` | `admin` | 外掛 | 載入或重新載入 `plugins/<folder>`；新版本有錯時保留舊版本，回傳錯誤清單。`folder` 只能是名稱（0.55） |

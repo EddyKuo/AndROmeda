@@ -277,6 +277,7 @@ public sealed partial class GameWorld(GameData data, IGameClock clock)
     {
         var target = Map(mapName);
         if (target is null) return Task.FromResult(false);
+        if (!target.Cells.InBounds(x, y)) x = y = 0; // pc_setpos: invalid coordinates, make it random (pc.cpp:7086-7090)
         if (x == 0 && y == 0)
         {
             random ??= new SeededRandom(Environment.TickCount);
@@ -289,7 +290,8 @@ public sealed partial class GameWorld(GameData data, IGameClock clock)
             }
             if (!found) return Task.FromResult(false);
         }
-        else if (!target.Cells.Walkable(x, y)) return Task.FromResult(false);
+        // A given cell is used even when nobody can walk on it, as pc_setpos does: the rebirth NPC sends archers to
+        // payon 69,100 (npc/jobs/valkyrie.txt). Callers that refuse such a cell (@warp) check it themselves.
         var from = p.Map ?? p.PendingMap;
         if (from is null) return Task.FromResult(false);
         Func<bool> job = () =>

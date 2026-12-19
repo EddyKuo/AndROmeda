@@ -11,6 +11,8 @@ public static partial class Crawl
     internal static Unit? NpcAt(Player me, Target t, int range = 1) =>
         me.Units.Values.Where(Player.IsNpc)
             .OrderBy(u => Math.Max(Math.Abs(u.X - t.X), Math.Abs(u.Y - t.Y)))
+            // two NPCs on one cell (Knight Windsor and the hidden Windsor Benedict, job_knt 89,106): the one asked for
+            .ThenBy(u => me.UnitNames.TryGetValue(u.Id, out var n) && n.Split('#')[0] == t.Name.Split('#')[0] ? 0 : 1)
             .FirstOrDefault(u => Math.Max(Math.Abs(u.X - t.X), Math.Abs(u.Y - t.Y)) <= range);
 
     /// <summary>

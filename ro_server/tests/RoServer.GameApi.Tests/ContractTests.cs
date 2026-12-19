@@ -32,7 +32,10 @@ public sealed class ContractTests : IDisposable
         Assert.Equal(ResultCode.NotFound, (await _w.Api.Movement.Warp(ctx, new("no_such_map", 1, 1))).Code);
         Assert.Equal(ResultCode.InvalidArgument, (await _w.Api.Movement.Warp(ctx, new("izlude", -1, 5))).Code);
         Assert.Equal(ResultCode.InvalidArgument, (await _w.Api.Movement.Warp(ctx, new("izlude", 5, 0))).Code);
-        Assert.Equal(ResultCode.Unavailable, (await _w.Api.Movement.Warp(ctx, new("prontera", 158, 195))).Code); // wall
+        var asGm = new CallContext(Caller.Gm(p.AccountId, 99), p.CharId);
+        Assert.Equal(ResultCode.Unavailable, (await _w.Api.Movement.Warp(asGm, new("prontera", 158, 195))).Code); // wall
+        Assert.Equal(ResultCode.Ok, (await _w.Api.Movement.Warp(ctx, new("prontera", 158, 195))).Code); // a script's cell is used as it is (pc_setpos)
+        Assert.Equal(new MapPosition("prontera", 158, 195), _w.Api.Player.Get(ctx, p.CharId).Value!.Position);
         Assert.Equal(ResultCode.Ok, (await _w.Api.Movement.Warp(ctx, new("izlude", 128, 114))).Code);
         Assert.Equal(new MapPosition("izlude", 128, 114), _w.Api.Player.Get(ctx, p.CharId).Value!.Position);
         Assert.Equal(ResultCode.Ok, (await _w.Api.Movement.Warp(ctx, new("prontera", 0, 0))).Code); // random free cell

@@ -10,7 +10,14 @@
 //   {"npc", "map", "x", "y", "answers": [n, ...], "commands": [GM command, ...], "kill": [mob id, ...], "hour": null,
 //    "quests": [{"id", "state", "hunted", "expired"}, ...], "touch": false, "expectWarp": false, "chat": false,
 //    "area": [xs, ys], "texts": [text, ...], "wait": seconds, "move": "unique name", "rand": [n, ...], "crowd": n,
-//    "options": [[slot, index, id, value, param], ...], "during": {"after": n, "commands": [GM command, ...]}}.
+//    "options": [[slot, index, id, value, param], ...], "during": {"after": n, "commands": [GM command, ...]},
+//    "have": [[item id, count], ...], "expect": {"job", "base", "joblv", "map"}}.
+// "expect" fails the step when, after its talk, the client was not told that job (the sprite of ZC_SPRITE_CHANGE2, so
+// a mounted class has its own number), base level, job level or map: what proves a job change went through.
+// In the npc_walks files a step may also be {"use": "<walk name>", "from", "to", ...}; npc_coverage.py load_walks
+// replaces it by those steps before this program reads the file.
+// "have" fails the step when the bag holds fewer than count of an item, before the step's commands run: what the
+// earlier steps handed out.
 // "options" puts random options on worn items before the talk with the server MCP's item_option (test tooling, admin:
 // setrandomoption through the Game API; rAthena has no GM command for it): the item at EQI_* slot gets option id
 // with value and param in option slot index (the Illusion Enchanter refuses such an item, enchan_illusion_dungeons.txt:363-368).
@@ -49,7 +56,8 @@
 //
 // The answers come from the rathena script in upstream/rathena/npc (menu indexes, variables, items); sources lists
 // that script and, when a walkthrough page told which NPC comes next, that page (read only for the order; no text of
-// it is copied). One JSON line per walk on stdout: {"walk","steps","done","errors"}.
+// it is copied). One JSON line per walk on stdout: {"walk","steps","done","jobs","errors"}; "jobs" lists [steps done, job]
+// every time the character's job was another one.
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using RoServer.Protocol;
@@ -64,7 +72,22 @@ public static class Walk
         IReadOnlyList<int>? Answers = null, IReadOnlyList<string>? Commands = null, bool Touch = false, bool ExpectWarp = false,
         IReadOnlyList<int>? Kill = null, int? Hour = null, IReadOnlyList<Crawl.QuestSeed>? Quests = null, bool Chat = false,
         IReadOnlyList<int>? Area = null, IReadOnlyList<string>? Texts = null, double? Wait = null, string? Move = null,
-        IReadOnlyList<long>? Rand = null, int Crowd = 0, IReadOnlyList<IReadOnlyList<int>>? Options = null, During? During = null);
+        IReadOnlyList<long>? Rand = null, int Crowd = 0, IReadOnlyList<IReadOnlyList<int>>? Options = null, During? During = null,
+        IReadOnlyList<IReadOnlyList<int>>? Have = null, Expected? Expect = null);
+
+    /// <summary>What the client must have been told after the step; null: not checked.</summary>
+    public sealed record Expected(int? Job = null, int? Base = null, int? Joblv = null, string? Map = null)
+    {
+        public void Check(Player me, string step)
+        {
+            var wrong = new List<string>();
+            if (Job is { } job && me.Job != job) wrong.Add($"job {me.Job}, not {job}");
+            if (Base is { } b && me.BaseLevel != b) wrong.Add($"base level {me.BaseLevel}, not {b}");
+            if (Joblv is { } j && me.JobLevel != j) wrong.Add($"job level {me.JobLevel}, not {j}");
+            if (Map is { } map && me.MapName != map) wrong.Add($"map {me.MapName}, not {map}");
+            if (wrong.Count > 0) throw new ScenarioException($"{step}: {string.Join("; ", wrong)}");
+        }
+    }
 
     /// <summary>GM commands run once in the middle of a talk, at the first prompt after After answers.</summary>
     public sealed record During(int After, IReadOnlyList<string> Commands);
@@ -77,10 +100,11 @@ public static class Walk
     public static IReadOnlyList<Plan> Load(string file) =>
         JsonSerializer.Deserialize<WalkFile>(File.ReadAllText(file), new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip })?.Walks ?? [];
 
-    /// <summary>Plays the walks in order, each from "crawl_base" when mcp is given. Returns the last session.</summary>
+    /// <summary>Plays the walks in order, each from "crawl_base" when mcp is given. freshRand also starts the rand cycle again
+    /// for each, so a walk plays the same whatever ran before it. Returns the last session.</summary>
     public static async Task<Player?> RunAsync(Func<CancellationToken, Task<Player>> connect, IReadOnlyList<Plan> walks, McpJsonRpcClient? mcp, CancellationToken ct,
         IReadOnlyList<string>? partyUsers = null, Func<string, CancellationToken, Task<Player>>? helpers = null, string? femaleUser = null,
-        bool vars = false, IReadOnlyList<string>? crowdUsers = null)
+        bool vars = false, IReadOnlyList<string>? crowdUsers = null, bool freshRand = false)
     {
         var s = new Crawl.State(connect, new Crawl.Options(0, 0, mcp, partyUsers, helpers, femaleUser, vars));
         if (mcp is not null) await s.DbAsync("db_snapshot", Crawl.State.Base, ct);
@@ -89,15 +113,25 @@ public static class Walk
             if (ct.IsCancellationRequested) break;
             var errors = new List<string>();
             var done = 0;
+            var job = -1;
+            var changes = new List<int[]>();
             (string?, string?)? lastTouch = null;
             try
             {
                 if (mcp is not null) await s.ResetAsync(w.Party, ct);
                 var me = await s.OnlineAsync(ct, w.Female);
                 s.Dirty = true;
+                if (freshRand && mcp is not null) await mcp.CallAsync("rand_next", "admin", new { player = me.CharName, values = Array.Empty<long>(), restart = true }, ct);
                 await Crawl.SeedAsync(me, new Crawl.Variant("start", w.Start ?? []), errors, ct);
                 foreach (var step in w.Steps)
                 {
+                    if (me.Job != job) changes.Add([done, job = me.Job]); // changed by the steps before this one
+                    foreach (var h in step.Have ?? [])
+                    {
+                        if (h is not [var item, var count]) throw new ScenarioException($"step {done + 1}: \"have\" is [item id, count]");
+                        var held = me.Inventory.Values.Where(i => i.Nameid == item).Sum(i => (int)i.Count);
+                        if (held < count) throw new ScenarioException($"step {done + 1}: the bag has {held} of item {item}, not {count}");
+                    }
                     if (step.Commands is { Count: > 0 } c) await Crawl.SeedAsync(me, new Crawl.Variant($"step {done + 1}", c), errors, ct);
                     if (step.Quests is { Count: > 0 } q) await s.QuestsAsync(me, new Crawl.Variant($"step {done + 1}", [], Quests: q), errors, ct);
                     foreach (var mob in step.Kill ?? []) await KillAsync(me, mob, $"step {done + 1}", ct);
@@ -110,7 +144,7 @@ public static class Walk
                         if (waited.Any(p => Player.IdOf(p) == ZcNpcackMapmove.PacketId))
                             await me.SendAsync("actorinit", new CzNotifyActorinit(), p => Player.IdOf(p) == ZcMappropertyR2.PacketId, timeoutMs: 15000, quietMs: 300, ct: ct);
                     }
-                    if (step.Npc is null) { done++; continue; }
+                    if (step.Npc is null) { step.Expect?.Check(me, $"step {done + 1}"); done++; continue; }
                     var t = new Crawl.Target(step.Map!, step.X, step.Y, step.Npc, [], step.Touch, Move: step.Move);
                     // an NPC on a cell nobody reaches (a GM helper at the map's edge): @npcmove brings it near first
                     if (step.Move is not null) t = await Crawl.MoveNpcAsync(me, t, errors, ct);
@@ -170,15 +204,17 @@ public static class Walk
                     var r = await Crawl.TalkAsync(me, npc, [.. step.Answers ?? []], arrived, ct, literal: true, texts: step.Texts, onPrompt: onPrompt);
                     if (step.ExpectWarp && !r.Warped && me.MapName == map)
                         throw new ScenarioException($"step {done + 1} {step.Npc}: no warp after [{string.Join(",", r.Taken)}]");
+                    step.Expect?.Check(me, $"step {done + 1} {step.Npc}");
                     done++;
                 }
+                if (me.Job != job) changes.Add([done, me.Job]);
             }
             catch (Exception e) when (e is ScenarioException or InvalidDataException or ProtocolException or IOException or EndOfStreamException)
             {
                 errors.Add(e.Message);
                 if (s.Me is not null) { await s.Me.DisposeAsync(); s.Me = null; }
             }
-            Console.WriteLine(JsonSerializer.Serialize(new { walk = w.Name, steps = w.Steps.Count, done, errors = errors.Take(8) }));
+            Console.WriteLine(JsonSerializer.Serialize(new { walk = w.Name, steps = w.Steps.Count, done, jobs = changes, errors = errors.Take(8) }));
         }
         if (mcp is not null) await s.LeaveAsync();
         return s.Me;

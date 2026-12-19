@@ -1066,13 +1066,17 @@ public:
         if (item.location) return item.location;
         return item.type == ro::protocol::ItemType::it_ammo ? std::uint32_t(ro::protocol::equip::ammo) : 0;
     }
+    // A pet accessory has no location (item_db gives IT_PETARMOR none), yet it is worn with the same request:
+    // rathena clif_parse_EquipItem hands it to pet_equipitem, InventoryCommon.js sends it through onEquipItem.
+    [[nodiscard]] static bool can_wear(const ro::protocol::InventoryItem& item) {
+        return wear_location(item) || item.type == ro::protocol::ItemType::it_petarmor;
+    }
     // Equipment: wear or take off by inventory index, drop part of a stack.
     void equip(std::uint16_t index) {
         const auto it = inventory_.find(index);
         if (!link_ || !initialized_ || dead_ || it == inventory_.end()) return;
-        const auto location = wear_location(it->second);
-        if (!location) return;
-        send(ro::protocol::encode_wear_equip(index, location));
+        if (!can_wear(it->second)) return;
+        send(ro::protocol::encode_wear_equip(index, wear_location(it->second)));
     }
     void unequip(std::uint16_t index) {
         if (!link_ || !initialized_ || !inventory_.contains(index)) return;

@@ -97,7 +97,7 @@ public static partial class Crawl
     private static readonly int[] NumberAnswers = [1, 0, 1000];
     private const int TalkQuietMs = 60;
     /// <summary>Prompts answered in one talk before it counts as stuck.</summary>
-    private const int MaxTurns = 120;
+    private const int MaxTurns = 400; // forging a weapon in the Kagerou test takes more than 200 (kagerou_oboro.txt:2266-2403)
     /// <summary>One-entry menus a crawl answers by itself in one talk (a loop of them is then cancelled as usual).</summary>
     private const int MaxSingleMenus = 24;
     /// <summary>

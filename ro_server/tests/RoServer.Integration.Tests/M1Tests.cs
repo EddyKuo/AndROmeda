@@ -49,6 +49,9 @@ public sealed class M1Tests(ServerFixture f)
             Assert.Equal((18, 26), (accept.PosDir.X, accept.PosDir.Y)); // iz_int start point
             var inv = again.Map!.Received.Where(p => Id(p) == ZcInventoryItemlistEquip.PacketId).Select(p => ZcInventoryItemlistEquip.Decode(p)).Single();
             Assert.Contains(inv.Items, i => i.Itid == 1201 && i.WearState == 2); // knife in the right hand
+            Assert.Equal([1201u, 2301u], inv.Items.Select(i => (uint)i.Itid).Order());
+            Assert.DoesNotContain(again.Map.Received.Where(p => Id(p) == ZcInventoryItemlistNormal.PacketId)
+                .SelectMany(p => ZcInventoryItemlistNormal.Decode(p).Items), i => i.Itid == 23484); // not a twRO item
         }
     }
 

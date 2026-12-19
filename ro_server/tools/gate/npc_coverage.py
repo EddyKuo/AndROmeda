@@ -305,6 +305,9 @@ class Server:
             self.out.close()
 
 
+WALK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "npc_walks")
+
+
 def walk_files(spec):
     out = []
     for part in spec.split(","):
@@ -341,9 +344,40 @@ def strip_comments(text):
 
 def load_walks(spec):
     """(file, walk) of every walk in the --walks files (// and /* */ comments allowed, as ro_diff walk reads them)."""
+    def read(path):
+        return json.loads(strip_comments(open(path, encoding="utf-8").read()))["walks"]
+
+    out = [(path, w) for path in walk_files(spec) for w in read(path)]
+    if any("use" in st for _, w in out for st in w["steps"]):
+        known = {w["name"]: w for path in sorted(glob.glob(os.path.join(WALK_DIR, "*.json"))) for w in read(path)}
+        known.update((w["name"], w) for _, w in out)
+        for _, w in out:
+            w["steps"] = expand_steps(w, known)
+    return out
+
+
+def expand_steps(walk, known):
+    """The walk's steps with every {"use": name} replaced by the steps of that walk, so a quest is written once and a
+    longer walk (job_paths.json) only strings the quests together. "from"/"to" take a slice of the steps (0-based, "to"
+    exclusive), "skip" drops single ones, "patch" ({"<index>": {field: value}}) changes some. The used walk's "start" commands run first,
+    without its "@job": a longer walk reaches the job by the quests."""
     out = []
-    for path in walk_files(spec):
-        out += [(path, w) for w in json.loads(strip_comments(open(path, encoding="utf-8").read()))["walks"]]
+    for st in walk["steps"]:
+        if "use" not in st:
+            out.append(st)
+            continue
+        src = known.get(st["use"])
+        if src is None:
+            raise SystemExit(f"walk {walk['name']}: no walk {st['use']!r} to use")
+        if any("use" in s for s in src["steps"]):
+            raise SystemExit(f"walk {walk['name']}: {st['use']!r} itself uses another walk")
+        start = [c for c in src.get("start") or [] if not c.startswith("@job ")]
+        if start and st.get("start", True):
+            out.append({"commands": start})
+        skip = set(st.get("skip", []))
+        for i, s in list(enumerate(src["steps"]))[st.get("from", 0):st.get("to")]:
+            if i not in skip:
+                out.append({**s, **st.get("patch", {}).get(str(i), {})})
     return out
 
 
@@ -430,6 +464,8 @@ def main():
     ap.add_argument("--batch", type=int, default=4, help="NPCs a crawler takes from the shared queue at a time")
     ap.add_argument("--walks", help="files of scripted quest walkthroughs (npc_walks/*.json, comma-separated, or a folder for "
                     "all of them) played on the first server after the crawl")
+    ap.add_argument("--split-walks", action="store_true", help="share the walks out one by one instead of file by file "
+                    "(only for files whose walks do not count on the walk before them, as job_paths.json)")
     ap.add_argument("--no-crawl", action="store_true", help="play only --walks; the report lists only the NPCs the walks talk to")
     ap.add_argument("--merge", help="comma-separated work dirs of earlier runs whose dumps are merged into this report "
                     "(the gain of --walks over a full crawl: --no-crawl --walks F --merge FULL_RUN_DIR)")
@@ -559,6 +595,8 @@ def main():
                 files.setdefault(path, []).append(w)
             load = {s.index: 0 for s in servers}
             plan = {s.index: [] for s in servers}
+            if args.split_walks:
+                files = {(path, i): [w] for path, ws in files.items() for i, w in enumerate(ws)}
             for path, ws in sorted(files.items(), key=lambda kv: -sum(len(w["steps"]) for w in kv[1])):
                 to = min(load, key=lambda i: (load[i], i))
                 plan[to] += ws
@@ -576,6 +614,8 @@ def main():
                     cmd += ["--mcp-info", s.mcp_info]
                     if not args.no_vars:
                         cmd += ["--vars"]
+                if args.split_walks:
+                    cmd += ["--fresh-rand"]
                 if args.party > 0:
                     cmd += ["--party-users", ",".join(party_users(args.party))]
                 cmd += ["--female-user", FEMALE_USER, "--crowd-users", ",".join(crowd_users(CROWD))]

@@ -476,6 +476,7 @@ server 端怎麼加進 Claude Code、每一級能做什麼，見 [用 MCP 操作
 | 改 server：規則、技能、資料庫 | [Server 開發指南](docs/2-dev/22-server/221-server-development.md) |
 | 兩邊一起改：新封包、同時測試 | [Client 與 Server 共同開發](docs/2-dev/201-client-server-co-development.md) |
 | 加新的 NPC、任務、劇情 | [新增劇情流程](docs/2-dev/23-story/231-adding-story-quests.md) |
+| 查每個職業怎麼從初心者轉到四轉、怎麼自動測試 | [轉職流程與測試](docs/2-dev/23-story/238-job-paths.md) |
 | 加新物品、魔物、圖檔 | [內容製作指南](docs/2-dev/23-story/233-content-pipeline.md) |
 | 送 PR | [CONTRIBUTING.md](CONTRIBUTING.md) |
 

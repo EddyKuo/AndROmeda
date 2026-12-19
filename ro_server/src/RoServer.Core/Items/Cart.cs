@@ -18,6 +18,7 @@
 // pc_istrading / pc_cant_act2 of the client packets: PutRequestBlocked, TakeRequestBlocked (rules47a).
 // Left out: hatched eggs,
 // bound items (only the account/guild/party check of trade restrictions applies), logging.
+using RoServer.Core.Primitives;
 using System.Text;
 using RoServer.Core.Data;
 using RoServer.Core.Units;
@@ -337,8 +338,16 @@ public static class Cart
         return ok;
     }
 
-    /// <summary>clif_parse_RemoveOption for a cart: pc_setcart(sd, 0).</summary>
-    public static bool Remove(GameWorld world, Player p) => CartState.Of(p).On && Set(world, p, 0);
+    private const int Mounts = UnitOption.OptionRiding | UnitOption.OptionFalcon | UnitOption.OptionDragon | UnitOption.OptionMadogear;
+
+    /// <summary>clif_parse_RemoveOption: a mount, falcon or Madogear goes first; without one, the cart (pc_setcart(sd, 0)).</summary>
+    // Ported from rathena src/map/clif.cpp:12622-12634 (commit 1c33058), GPL-3.0
+    public static bool Remove(GameWorld world, Player p)
+    {
+        if ((p.Character.Option & Mounts) == 0) return CartState.Of(p).On && Set(world, p, 0);
+        ScriptUnits.SetOption(p, world.Data, p.Character.Option & ~Mounts);
+        return true;
+    }
 
     public const int SkillChangeCart = 154; // MC_CHANGECART
 

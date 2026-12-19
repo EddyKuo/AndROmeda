@@ -1,6 +1,7 @@
 // Cart, vending, buying store, mail and refining (Items/Cart.cs, Vending.cs, BuyingStore.cs, Mail.cs, Refine.cs)
 // on a test map with the in-memory market store: the moves, the zeny with the vending tax, the packets, and that a
 // failed write (MemoryMarketStore.BeforeCommit throwing, the M4-2 seam) leaves every player as before.
+using RoServer.Core.Primitives;
 using System.Text;
 using RoServer.Core.Data;
 using RoServer.Core.Items;
@@ -120,6 +121,21 @@ public sealed class MarketTests
         Assert.True(env.Run(() => Cart.Remove(env.World, p)));
         Assert.Single(client.Of<ZcCartoff>());
         Assert.Equal(0, env.Store.LoadCart(p.CharId).Type);
+    }
+
+    // clif_parse_RemoveOption (clif.cpp:12622-12634): the falcon goes first, the cart with the next press
+    [Fact]
+    public void TheOffButtonReleasesTheFalconBeforeTheCart()
+    {
+        var env = new MarketEnv();
+        var p = env.AddPlayer(5, 5, out _);
+        Assert.True(env.Run(() => Cart.Set(env.World, p, 1, requireSkill: false)));
+        p.Character.Option |= UnitOption.OptionFalcon;
+        Assert.True(env.Run(() => Cart.Remove(env.World, p)));
+        Assert.Equal(0, p.Character.Option & UnitOption.OptionFalcon);
+        Assert.True(p.Sc.Has(Status.Sc.PushCart));
+        Assert.True(env.Run(() => Cart.Remove(env.World, p)));
+        Assert.False(p.Sc.Has(Status.Sc.PushCart));
     }
 
     [Fact]

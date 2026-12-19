@@ -376,7 +376,7 @@ void ClientApp::run_test_step() {
         if (step->kind == Kind::use && online) {
             for (const auto& [index, item] : online->inventory()) {
                 if (item.item_id == step->item) {
-                    if (item.location && !item.wear_state) online->equip(index); // entity-fx: wear equipment
+                    if (Online::can_wear(item) && !item.wear_state) online->equip(index); // entity-fx: wear equipment
                     else online->use_item(index);
                     break;
                 }

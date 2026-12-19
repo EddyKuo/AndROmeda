@@ -294,8 +294,10 @@ public:
     // (table "actors" [{id, spr, act}], from the client's jobname.lub).
     [[nodiscard]] bool has_actor(std::uint32_t job) const;
     // A body-only doll for the actor; throws when it has no mapping or the
-    // files cannot be read.
-    [[nodiscard]] ResolvedAppearance resolve_actor(const Vfs& files, std::uint32_t job) const;
+    // files cannot be read. act: an animation to use instead of the actor's own
+    // (a pet with its accessory on; same .spr).
+    [[nodiscard]] ResolvedAppearance resolve_actor(const Vfs& files, std::uint32_t job,
+                                                   const std::string& act = {}) const;
     [[nodiscard]] std::size_t actor_count() const;
     // The actor's body sprite path ("" when unknown); final-polish uses its
     // file name as roBrowserLegacy MonsterTable.js's name for pet talk.

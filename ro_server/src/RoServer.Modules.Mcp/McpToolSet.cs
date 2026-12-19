@@ -160,7 +160,7 @@ public sealed class McpToolSet(McpTools tools, IHttpContextAccessor http)
         bool hunted = false, bool expired = false) => J(tools.QuestProgress(Level, player, quest, state, hunted, expired));
 
     [McpServerTool(Name = "rand_next", Destructive = true), Description("admin, test database (test tooling, not in rAthena): the numbers the next rand(...) calls of the player's scripts return, in order, clamped into each call's range; only with RO_SCRIPT_RAND set. An empty list drops the queued ones. Returns how many are queued.")]
-    public string RandNext(string player, long[] values) => J(tools.RandNext(Level, player, values));
+    public string RandNext(string player, long[] values, bool restart = false) => J(tools.RandNext(Level, player, values, restart));
 
     [McpServerTool(Name = "item_option", Destructive = true), Description("admin, test database (test tooling, not in rAthena): puts a random option (id, value, param) into slot index 0..4 of the item the player wears at slot (EQI_*: 0 ACC_L, 1 ACC_R, 2 SHOES, 3 GARMENT, 4 HEAD_LOW, 5 HEAD_MID, 6 HEAD_TOP, 7 ARMOR, 8 HAND_L, 9 HAND_R, ...), as setrandomoption does. Returns the five option slots.")]
     public string ItemOption(string player, [Description("EQI_* equip index.")] int slot, [Description("Option slot 0..4.")] int index, int id, int value, int param = 0) =>

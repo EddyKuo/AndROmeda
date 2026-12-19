@@ -889,7 +889,7 @@ bool ClientApp::use_hotkey(int slot) {
         if (item.type == ItemType::it_healing || item.type == ItemType::it_usable ||
             item.type == ItemType::it_cash) {
             online->use_item(at);
-        } else if (Online::wear_location(item)) { // ammo too
+        } else if (Online::can_wear(item)) { // ammo and pet accessories too
             if (item.wear_state) online->unequip(at);
             else online->equip(at);
         }

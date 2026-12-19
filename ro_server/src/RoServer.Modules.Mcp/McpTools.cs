@@ -499,15 +499,17 @@ public sealed class McpTools(IGameApi api, IGmCommandRunner gm, McpEventLog even
     /// rand_next (test tooling, not in rAthena; admin with the db tools on): numbers the next rand calls of the
     /// player's scripts return, in order (RoServer.Scripting.Rathena.ScriptRand.Queue), so a walkthrough can play a
     /// game of chance to a known end. Only on a server started with RO_SCRIPT_RAND (a coverage run); an empty list
-    /// drops what is still queued. Value = how many numbers are queued for the player.
+    /// drops what is still queued. restart also starts every call site's cycle again (ScriptRand.Restart).
+    /// Value = how many numbers are queued for the player.
     /// </summary>
-    public ToolResult RandNext(McpLevel level, string player, IReadOnlyList<long> values)
+    public ToolResult RandNext(McpLevel level, string player, IReadOnlyList<long> values, bool restart = false)
     {
         if (DbDenied(level, McpLevel.Admin) is { } denied) return denied;
         if (!RoServer.Scripting.Rathena.ScriptRand.On) return new(ResultCode.NotPermitted, null, "RO_SCRIPT_RAND is not set");
         if (values.Count > 1000) return new(ResultCode.InvalidArgument, null, "values: at most 1000");
         var p = Find(level, player);
         if (!p.Ok) return new(p.Code);
+        if (restart) RoServer.Scripting.Rathena.ScriptRand.Restart();
         return new(ResultCode.Ok, RoServer.Scripting.Rathena.ScriptRand.Queue(p.Value!.CharId, values));
     }
 

@@ -65,7 +65,7 @@ $srv = 'build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe'
 # 2. 建立 GM 帳號：--add-account USER PASS M|F [GROUP]（GROUP >= 10 可使用 @ GM 指令）
 & $srv --add-account myname mypass M 99
 
-# 3. 建立初心者角色（預設出生於 prontera 156,191，也可直接進 client 創角畫面建立）
+# 3. 建立初心者角色（--add-char 預設出生於 prontera 156,191；用 client 創角畫面建立的從船艙 iz_int 18,26 開始）
 & $srv --add-char myname MyHero
 ```
 

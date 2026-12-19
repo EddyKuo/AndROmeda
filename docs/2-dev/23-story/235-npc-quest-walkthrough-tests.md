@@ -111,7 +111,10 @@ python ro_server/tools/gate/npc_coverage.py --work <work>\npccov\try1 --config R
 | `expectWarp` | 這一步一定要換地圖，沒換就算失敗 |
 | `rand` | 這一步之前排好的 `rand` 回傳值，例如 `[1, 2, 3]`。用 server MCP 的 `rand_next`（測試工具，要 admin、`McpDbTools` 和 `RO_SCRIPT_RAND`）排進這個角色的佇列，這個角色的腳本呼叫 `rand` 時先從佇列拿，拿到的值會限制在呼叫的範圍內，不影響 `cycle` 的輪替；佇列用完才回到輪替。Nia 的數字遊戲要三個不同的數字，Bard#2 要 28～36，都靠它 |
 | `options` | `[[裝備位置, 格, 選項編號, 值, 參數], ...]`：點 NPC 前，用 server MCP 的 `item_option`（測試工具，要 admin 和 `McpDbTools`）在身上某個位置（`EQI_*`，例如 7 是身體）的裝備加隨機選項，跟 `setrandomoption` 一樣。rAthena 沒有能加隨機選項的 GM 指令。Illusion Enchanter 拒收有隨機選項的裝備（`enchan_illusion_dungeons.txt:363-368`）要靠它（第 35 批） |
+| `have` | `[[物品編號, 數量], ...]`：這一步開始前（`commands` 之前）檢查背包，少於這個數量就算失敗。用來確認前面的步驟真的給了東西。`@delitem` 不能代替：身上沒有那個物品時它也不算失敗 |
 | `during` | `{"after": n, "commands": [...]}`：對話進行中，回答完第 n 個答案之後的第一個提示（下一步、選單、輸入）先跑這些 GM 指令，只跑一次。給「對話中途材料不見」這種分支用，例如 Bebete 在第二次檢查材料之前丟掉一個（`2010_headgears.txt:404`）。GM 在對話中也能下指令，rAthena 只在角色沒有 `PC_PERM_ENABLE_COMMAND` 時才擋（`atcommand.cpp:11961`、`script.cpp:4364`）（第 35 批） |
+| `use` | 引用另一條走查的步驟：`{"use": "走查名稱", "from": 0, "to": 5, "skip": [2], "patch": {"3": {...}}, "start": false}`。序號從 0 起算，不含 `to`。`start: false` 表示不跑那條走查的起始指令。任務只寫一次，長路線用它接起來（見 [238](238-job-paths.md)） |
+| `expect` | 這一步之後檢查角色：`{"job": 4001, "base": 1, "joblv": 1, "map": "iz_ac01"}`，只寫要查的欄位，不符就算失敗。`stage` 是這一段的名稱，給報表用 |
 
 `commands` 裡另有幾種模擬玩家操作的寫法，它們不是 GM 指令：
 
@@ -317,7 +320,7 @@ python ro_server/tools/gate/npc_gaps.py --work <work>\npc7\total --list
 | `first_jobs.json` | 一轉、轉生一轉 | 一轉 8 個腳本，和 crawl 合併 87.7%／82.7% |
 | `eden.json` | 伊甸園看板任務（moc_para01），19 條 | 55 個腳本 95.1%／85.1% |
 | `second_jobs.json` | 二轉 51 條，含考場打怪（`kill`）；順序有關係，因為 `rand` 依呼叫次數輪替 | 84 個腳本 62.8%／45.8% |
-| `novice_main.json` | 新手主線 53 條 | izlude 87.7%／72.4% |
+| `novice_main.json` | 新手主線 54 條、獵人轉生 1 條 | izlude 87.7%／72.4% |
 | `third_jobs.json` | 三轉 30 條（13 個職業），全部走完沒有錯 | 三轉 13 個檔案、273 個腳本 78.7%／69.9% |
 | `town_quests.json` | 六城鎮裡 crawler 走不深的 NPC，29 條：payon 的 Gatan（接力任務各等級帶與時段）、Chungwolmang、Jade、Dashia、Friar#G5、Old Man#magum1，alberta 的 Necko、Charlron、Voyage log、Hat store girl、Tourist#thai，geffen 的 Geffenia Warp、Goodman、Akkie，prontera 的 Tialfi，morocc 的 Chief Balrog、Contribution Certificate Vending Machine | 2026-12-15 的 9 個腳本只跑走查 53.8%／55.0%，跟第四輪全量合併後這 9 個多 1,149 行；2026-12-16 加的 9 條見本地閘門〈2026-12-16 第六輪〉（未公開） |
 | `town_gaps.json` | 2026-12-17 依 `npc_gaps.py` 的缺口清單補的 15 條：Nia#yagu 的數字遊戲（練習、連錯五次、破紀錄，用 `rand` 排數字）、Ledrion 的 6 人隊伍與公會（`!guild`）和不在隊伍時的回答、Gatan 接力任務 13～17 階段的時段與等級分段、Bard#2 的 `rand(1,50)` 落在 28～36 和 `.@num` 3、4 的委託（含女性角色）、Reward Coordinator 清掉舊任務、Shorty#fgtg01 的「Give me strength!」與「Break up now」、Pet Trader#1 的寵物券、Hypnotist#novice 的重置（`!unequip`）、Dequ'ee 的四組密碼（`texts`）、Young Man#magum1 的三把劍（`rand`） | － |

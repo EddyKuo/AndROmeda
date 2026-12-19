@@ -29,6 +29,16 @@ public sealed class ScriptRandTests
     }
 
     [Fact]
+    public void RestartBeginsEveryCycleAgain()
+    {
+        const int pos = 990003; // a call site no other test uses
+        var code = new ScriptCode { Code = [], File = "", Line = 0, LineNumbers = [], LinePositions = [] };
+        Assert.Equal([1L, 9, 2], Enumerable.Range(0, 3).Select(_ => ScriptRand.Next(code, pos, 1, 9)));
+        ScriptRand.Restart();
+        Assert.Equal(1, ScriptRand.Next(code, pos, 1, 9));
+    }
+
+    [Fact]
     public void OffByDefault()
     {
         if (Environment.GetEnvironmentVariable("RO_SCRIPT_RAND") is null) Assert.False(ScriptRand.On);

@@ -52,10 +52,10 @@ public static class AtCommandNames
 
     /// <summary>
     /// ro_server's own commands (not rAthena's, written for ro_server): the L2 plugin folders (Game API 0.55,
-    /// Modules.Gm/GmCommands.Plugins.cs). They exist for groups.yml and is_atcommand like rAthena's names, so a group can
+    /// Modules.Gm/GmCommands.Plugins.cs) and the rates (GmCommands.Rates.cs). They exist for groups.yml and is_atcommand like rAthena's names, so a group can
     /// be given them, a plugin cannot take them and nobody chats them by mistake; @commands does not list them.
     /// </summary>
-    public static IReadOnlyList<string> RoServerOnly { get; } = ["plugins", "loadplugin", "reloadplugin", "unloadplugin"];
+    public static IReadOnlyList<string> RoServerOnly { get; } = ["plugins", "loadplugin", "reloadplugin", "unloadplugin", "exprate", "droprate"];
 
     private static readonly HashSet<string> OwnNames = new(RoServerOnly, StringComparer.OrdinalIgnoreCase);
 

@@ -39,5 +39,6 @@
 | 235 | [NPC 任務走查測試](23-story/235-npc-quest-walkthrough-tests.md) | 自動走完任務，量腳本涵蓋率 |
 | 236 | [任務攻略的線上來源](23-story/236-quest-sources.md) | 每個網站有什麼、哪類任務先看哪裡 |
 | 237 | [版本與任務年表](23-story/237-quest-history.md) | EP1.0 到 CH1 的日期、主線順序和對應腳本 |
+| 238 | [每個職業從初心者到四轉](23-story/238-job-paths.md) | 20 條轉職路線、條件、怎麼自動測試 |
 
 [回文件總索引](../README.md)

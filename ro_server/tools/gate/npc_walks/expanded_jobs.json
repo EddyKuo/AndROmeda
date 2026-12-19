@@ -1,0 +1,191 @@
+{
+  // The job changes of the expanded classes: Super Novice, Taekwon, Star Gladiator, Soul Linker, Ninja, Kagerou /
+  // Oboro, Gunslinger, Rebellion and Spirit Handler. Each walk starts as first_jobs.json and second_jobs.json do;
+  // job_paths.json strings them together. Answers, items and variables come from the rathena scripts in "sources".
+  "walks": [
+    // Super Novice: a Novice of base level 45 with 30 Sticky Mucus and 30 Resin (supernovice.txt:34-174).
+    {
+      "name": "super-novice",
+      "sources": ["upstream/rathena/npc/jobs/novice/supernovice.txt:23-200"],
+      "start": ["@allskill"],
+      "steps": [
+        {"npc": "Tzerero", "map": "aldeba_in", "x": 223, "y": 167, "answers": [1]},
+        {"npc": "Tzerero", "map": "aldeba_in", "x": 223, "y": 167, "answers": [1], "commands": ["@item 938 30", "@item 907 30"], "expect": {"job": 23}}
+      ]
+    },
+    // Ex. Super Novice: base 99, job 99. The 1,000 kills of quest 5094-5097 are put in the log as done ("quests");
+    // which monster it is comes from rand(4), the one-in-ten talk from rand(10).
+    {
+      "name": "ex-super-novice",
+      "sources": ["upstream/rathena/npc/re/jobs/novice/supernovice_ex.txt:18-691"],
+      "start": ["@job 23", "@jlvl 98", "@allskill"],
+      "steps": [
+        {"npc": "Esseray", "map": "aldeba_in", "x": 216, "y": 169, "answers": [2]},
+        {"npc": "Fishing Novice", "map": "beach_dun2", "x": 119, "y": 92, "answers": [1, 1, 2, 1]},
+        {"npc": "Fishing Novice", "map": "beach_dun2", "x": 119, "y": 92, "answers": [1, 1, 2, 1, 2, 1], "rand": [0]},
+        {"npc": "Fishing Novice", "map": "beach_dun2", "x": 119, "y": 92, "answers": [1], "quests": [{"id": 5094, "state": 1, "hunted": true}]},
+        {"npc": "Fishing Novice", "map": "beach_dun2", "x": 119, "y": 92, "answers": [1], "rand": [1]},
+        {"npc": "Nudor", "map": "airplane", "x": 33, "y": 47, "answers": [1, 2]},
+        {"npc": "Fishing Novice", "map": "beach_dun2", "x": 119, "y": 92, "answers": [1, 1, 1, 1, 1, 2, 1, 1, 2], "expect": {"job": 4190}}
+      ]
+    },
+    // Taekwon: a Novice above base level 19 (taekwon.txt:96).
+    {
+      "name": "taekwon",
+      "sources": ["upstream/rathena/npc/jobs/1-1e/taekwon.txt:15-418", "upstream/rathena/npc/re/jobs/1-1e/taekwon.txt:9"],
+      "start": ["@allskill"],
+      "steps": [
+        {"npc": "Phoenix", "map": "payon_in01", "x": 62, "y": 10, "answers": [1]},
+        {"npc": "Phoenix", "map": "payon_in01", "x": 62, "y": 10, "answers": [1, 3]},
+        {"npc": "Phoenix", "map": "payon_in01", "x": 62, "y": 10, "answers": [1], "expect": {"job": 4046}}
+      ]
+    },
+    // Star Gladiator: Taekwon job level 40 (StarGladiator.txt:70). The three rooms of job_star ask for the right
+    // answers; rand(1,5) == 3 lets Cheehee go on.
+    {
+      "name": "star-gladiator",
+      "sources": ["upstream/rathena/npc/jobs/2-1e/StarGladiator.txt:22-1646"],
+      "start": ["@job 4046", "@jlvl 49", "@allskill"],
+      "steps": [
+        {"npc": "Moohyun", "map": "payon", "x": 215, "y": 102, "answers": [1, 1, 1], "area": [3, 3]},
+        {"npc": "Wandering Master", "map": "comodo", "x": 172, "y": 230, "answers": [1]},
+        {"npc": "Wandering Master", "map": "comodo", "x": 172, "y": 230, "commands": ["@item 994 1", "@item 995 1", "@item 996 1", "@item 997 1"]},
+        {"npc": "Wandering Master", "map": "comodo", "x": 172, "y": 230, "answers": [2], "expectWarp": true},
+        {"npc": "Daru", "map": "job_star", "x": 29, "y": 33, "answers": [1, 1, 2]},
+        {"npc": "Beeryu", "map": "job_star", "x": 95, "y": 33, "answers": [2, 1, 4]},
+        {"npc": "Cheehee", "map": "job_star", "x": 161, "y": 33},
+        {"npc": "Cheehee", "map": "job_star", "x": 161, "y": 33, "rand": [3]},
+        {"npc": "Cheehee", "map": "job_star", "x": 161, "y": 33, "commands": ["@item 1000 1", "@item 1001 1"]},
+        {"npc": "Cheehee", "map": "job_star", "x": 161, "y": 33, "answers": [3]},
+        {"npc": "Wandering Master", "map": "comodo", "x": 172, "y": 230, "expect": {"job": 4047}}
+      ]
+    },
+    // Soul Linker: Taekwon job level 40 (SoulLinker.txt:72). The ghost room job_soul takes one player at a time.
+    {
+      "name": "soul-linker",
+      "sources": ["upstream/rathena/npc/jobs/2-2e/SoulLinker.txt:26-665"],
+      "start": ["@job 4046", "@jlvl 49", "@allskill"],
+      "steps": [
+        {"npc": "Kid", "map": "morocc_in", "x": 174, "y": 30, "answers": [1, 2, 2]},
+        {"npc": "Kid", "map": "morocc_in", "x": 174, "y": 30, "answers": [1], "commands": ["@item 732 1", "@item 929 1", "@item 748 1"]},
+        {"npc": "Kid", "map": "morocc_in", "x": 174, "y": 30, "expectWarp": true},
+        {"npc": "Maia", "map": "job_soul", "x": 35, "y": 30},
+        {"npc": "Monk Spirit", "map": "job_soul", "x": 30, "y": 35},
+        {"npc": "Maia", "map": "job_soul", "x": 35, "y": 30, "answers": [2], "expect": {"job": 4049}}
+      ]
+    },
+    // Ninja: Novice job level 10 (ninja.txt:88). 5 Cyfar and 1 Phracon twice: for the Suspicious Man and for Kuuga
+    // Gai.
+    {
+      "name": "ninja",
+      "sources": ["upstream/rathena/npc/jobs/1-1e/ninja.txt:77-589"],
+      "start": ["@allskill"],
+      "steps": [
+        {"npc": "Kuuga Gai", "map": "que_ng", "x": 30, "y": 65, "answers": [1]},
+        {"npc": "Suspicious Man", "map": "einbroch", "x": 184, "y": 194, "answers": [2]},
+        {"npc": "Suspicious Man", "map": "einbroch", "x": 184, "y": 194, "commands": ["@item 7053 5", "@item 1010 1"], "expectWarp": true},
+        {"npc": "Kuuga Gai", "map": "que_ng", "x": 30, "y": 65},
+        {"npc": "Kuuga Gai", "map": "que_ng", "x": 30, "y": 65, "commands": ["@item 7053 5", "@item 1010 1"], "expect": {"job": 25}}
+      ]
+    },
+    // Kagerou / Oboro: Ninja base 99, job 70 (kagerou_oboro.txt:22); a woman becomes an Oboro (job_paths.json plays it
+    // with the female character). Knowledge: 50 questions are shuffled by rand(0,i), i = 49..1; rolling i every time
+    // leaves them in order, so the first ten come. Survival: the board game starts at field 0 and the step to field 40
+    // is a warp. Weaponry: 17 Steel, the dagger mold, 25 changes between grinding and tempering, then seven refines
+    // (rand 1 of 100). Battle: the one "Clan Secret" monster walks among 105 look-alikes, so the walk sets what its
+    // death sets (job_kagero 8, :2707-2711).
+    {
+      "name": "kagerou",
+      "sources": ["upstream/rathena/npc/re/jobs/2e/kagerou_oboro.txt:19-2657"],
+      "start": ["@job 25", "@jlvl 69", "@allskill", "@str 99"],
+      "steps": [
+        {"npc": "Start", "map": "que_ng", "x": 28, "y": 156, "touch": true},
+        {"npc": "Wall with a Drawing", "map": "que_ng", "x": 21, "y": 76, "answers": [2], "expectWarp": true},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "answers": [2, 1, 1, 1]},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "answers": [1, 1]},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "answers": [1, 2]},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "answers": [1, 1, 2, 3, 4]},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "answers": [1, 1, 1]},
+        {"npc": "Kuuga Gai", "map": "job_ko", "x": 81, "y": 124, "answers": [1, 1]},
+        {"npc": "Kuuga Gai", "map": "job_ko", "x": 81, "y": 124, "answers": [1, 2, 1, 3, 4, 1, 2, 3, 4, 4, 2], "rand": [49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "answers": [1, 1]},
+        {"npc": "Sight", "map": "job_ko", "x": 57, "y": 16, "answers": [2], "touch": true},
+        {"npc": "Sight", "map": "job_ko", "x": 46, "y": 41, "touch": true},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "answers": [1]},
+        {"npc": "Red Leopard Joe", "map": "job_ko", "x": 127, "y": 125, "answers": [1, 1]},
+        {"npc": "Crafting Tools", "map": "job_ko", "x": 131, "y": 124, "answers": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 3], "commands": ["@item 999 17"], "rand": [1]},
+        {"npc": "Red Leopard Joe", "map": "job_ko", "x": 127, "y": 125, "answers": [4]},
+        {"npc": "Refinement Tools", "map": "job_ko", "x": 121, "y": 121, "answers": [1], "commands": ["!equip 13074"]},
+        {"npc": "Refinement Tools", "map": "job_ko", "x": 121, "y": 121, "answers": [1]},
+        {"npc": "Refinement Tools", "map": "job_ko", "x": 121, "y": 121, "answers": [1]},
+        {"npc": "Refinement Tools", "map": "job_ko", "x": 121, "y": 121, "answers": [1]},
+        {"npc": "Refinement Tools", "map": "job_ko", "x": 121, "y": 121, "answers": [1]},
+        {"npc": "Refinement Tools", "map": "job_ko", "x": 121, "y": 121, "answers": [1, 1], "rand": [1]},
+        {"npc": "Refinement Tools", "map": "job_ko", "x": 121, "y": 121, "answers": [1, 1], "rand": [1]},
+        {"npc": "Red Leopard Joe", "map": "job_ko", "x": 127, "y": 125, "answers": [2, 1]},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "answers": [1, 1, 1]},
+        {"npc": "Old Man", "map": "job_ko", "x": 25, "y": 115, "texts": ["training"]},
+        {"commands": ["@set job_kagero 8"]},
+        {"npc": "Leader Gion", "map": "job_ko", "x": 148, "y": 46}
+      ]
+    },
+    // Gunslinger: a Novice (gunslinger.txt:36). The letter between Master Miller and Wise Bull Horn, the six
+    // materials, then 1 Milk.
+    {
+      "name": "gunslinger",
+      "sources": ["upstream/rathena/npc/jobs/1-1e/gunslinger.txt:30-428"],
+      "start": ["@allskill"],
+      "steps": [
+        {"npc": "Master Miller", "map": "que_ng", "x": 152, "y": 167, "answers": [2, 2]},
+        {"npc": "Wise Bull Horn", "map": "payon", "x": 184, "y": 65},
+        {"npc": "Wise Bull Horn", "map": "payon", "x": 184, "y": 65, "commands": ["@item 912 3", "@item 914 3", "@item 1019 1", "@item 935 10", "@item 511 3", "@item 1013 3"]},
+        {"npc": "Wise Bull Horn", "map": "payon", "x": 184, "y": 65},
+        {"npc": "Wise Bull Horn", "map": "payon", "x": 184, "y": 65, "commands": ["@item 519 1"]},
+        {"npc": "Master Miller", "map": "que_ng", "x": 152, "y": 167, "expect": {"job": 24}}
+      ]
+    },
+    // Rebellion: Gunslinger base 99, job 70 (rebellion.txt:14). The furnace drops its articles on the floor at random,
+    // so the Tiny Flame they are made into is given; the 10 targets of quest 12343 are put in the log as hit.
+    {
+      "name": "rebellion",
+      "sources": ["upstream/rathena/npc/re/jobs/2e/rebellion.txt:11-791"],
+      "start": ["@job 24", "@jlvl 69", "@allskill"],
+      "steps": [
+        {"npc": "Suspicious Man", "map": "moc_fild12", "x": 261, "y": 318, "answers": [1, 1, 1], "touch": true},
+        {"npc": "Bouncer", "map": "einbroch", "x": 54, "y": 97, "answers": [1, 1], "expectWarp": true},
+        {"npc": "Kulbertinov", "map": "job_gun", "x": 86, "y": 29, "answers": [1, 1, 1, 1, 2]},
+        {"npc": "Elwin Conick", "map": "job_gun", "x": 19, "y": 24, "answers": [1, 2]},
+        {"npc": "Elwin Conick", "map": "job_gun", "x": 117, "y": 46, "answers": [1]},
+        {"npc": "Elwin Conick", "map": "job_gun", "x": 198, "y": 39, "commands": ["@item 13118 1"]},
+        {"npc": "Ivan Sidorenko", "map": "job_gun", "x": 120, "y": 138},
+        {"npc": "Ivan Sidorenko", "map": "job_gun", "x": 120, "y": 138, "quests": [{"id": 12343, "state": 1, "hunted": true}]},
+        {"npc": "Ivan Sidorenko", "map": "job_gun", "x": 220, "y": 132, "expect": {"job": 4215}}
+      ]
+    },
+    // Spirit Handler, the only fourth job with a change script: Summoner base 200, job 60 (spirit_handler.txt:30).
+    // Step 14 is the party instance Deep Forest (npc/re/instances/DeepForest.txt); the walk puts the quest it leaves
+    // (11769) in the log.
+    {
+      "name": "spirit-handler",
+      "sources": ["upstream/rathena/npc/re/jobs/doram/spirit_handler.txt:13-1240"],
+      "start": ["@job 4218", "@blvl 101", "@jlvl 59", "@allskill"],
+      "steps": [
+        {"npc": "Request Board", "map": "payon", "x": 165, "y": 116},
+        {"npc": "Woodworker", "map": "payon", "x": 252, "y": 297, "answers": [1, 1]},
+        {"npc": "Carpenter Firewood", "map": "pay_fild08", "x": 157, "y": 129, "answers": [1, 1]},
+        {"npc": "Broken Tools", "map": "pay_fild08", "x": 155, "y": 128, "answers": [1]},
+        {"npc": "Clutter Traces", "map": "pay_fild08", "x": 153, "y": 116},
+        {"npc": "Clutter Traces", "map": "pay_fild08", "x": 137, "y": 88},
+        {"npc": "Clutter Traces", "map": "pay_fild08", "x": 165, "y": 68},
+        {"npc": "Clutter Traces", "map": "pay_fild08", "x": 214, "y": 89},
+        {"npc": "Clutter Traces", "map": "pay_fild09", "x": 31, "y": 87, "answers": [1]},
+        {"npc": "Carpenter Firewood", "map": "pay_fild08", "x": 157, "y": 129, "answers": [1, 1, 1]},
+        {"npc": "Broken Tools", "map": "pay_fild08", "x": 155, "y": 128, "answers": [1, 1], "commands": ["@item 578 1"]},
+        {"npc": "Food Pile", "map": "payon", "x": 233, "y": 159, "touch": true},
+        {"npc": "Suspicious Light", "map": "pay_fild09", "x": 108, "y": 346},
+        {"commands": ["@erasequest 11782", "@setquest 11769"]},
+        {"npc": "Suspicious Light", "map": "pay_fild09", "x": 108, "y": 346, "answers": [1, 1], "expect": {"job": 4308}}
+      ]
+    }
+  ]
+}

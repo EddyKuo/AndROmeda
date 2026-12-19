@@ -231,6 +231,7 @@ xychart-beta
 
 | 項目 | 理由 |
 | --- | --- |
+| 創角不送急救箱 23484（rAthena `conf/char_athena.conf:124` 會送） | 使用者 2026-12-19 決定照 twRO 的新手流程。twRO 的物品表沒有 23484，也沒有它開出來的 11518、11614；新手裝備和藥水由學院櫃台發（`Network/Char/CharServer.cs`） |
 | 同一 tick 到期的計時器取出順序 | 內部實作。rAthena 整台伺服器共用一個二元堆積；我們每張地圖一個 actor、各自一個堆積（order46 已改用同樣的堆積演算法），要完全一樣得放棄每張地圖一個 actor 的設計 |
 | 登入時生命體、傭兵、元素的封包和 `LoadEndDirection` 排在 `ChangeMapConfig` 之後 | 只是先後順序，client 不受影響（推論）；除非實測發現畫面有問題才改（handoff〈2026-12-18 order46〉） |
 | 每張地圖一個 actor、跨 actor 用訊息溝通 | 內部實作，見 §3「行程與並發模型」 |

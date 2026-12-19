@@ -55,6 +55,8 @@ struct PetDb {
     // base egg -> target egg -> materials (PetEvolutionCln.lub order)
     std::map<std::uint32_t, std::map<std::uint32_t, std::vector<Material>>> evolutions;
     std::set<std::uint32_t> autofeed_eggs;
+    // Worn accessory -> the animation that replaces the pet's own (petinfo.lub PetAccActNameTable), full path.
+    std::map<std::uint32_t, std::string> accessory_acts;
 
     void load(const std::filesystem::path& file);
     [[nodiscard]] bool empty() const { return job_of_egg.empty(); }

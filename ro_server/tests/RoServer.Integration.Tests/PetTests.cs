@@ -235,5 +235,17 @@ public sealed class PetTests(ServerFixture f)
         Assert.True((await gm.RunAsync(Caller.Gm(1, 99), cid, "@hatch")).Ok);
         var list = await Expect(c.Map!, ZcPeteggList.PacketId, b => ZcPeteggList.Decode(b));
         Assert.NotNull(list);
+        // ACMD_FUNC(petfriendly) / ACMD_FUNC(pethungry) (atcommand.cpp:3281-3346): no pet, then one is out
+        Assert.StartsWith("Sorry, but you have no pet", (await gm.RunAsync(Caller.Gm(1, 99), cid, "@petfriendly 1000")).Message);
+        var egg = await live.Map!.Actor.Ask(() => live.Inventory.First(i => i.NameId == PoringEgg).Index);
+        await c.Map!.SendAsync(new CzSelectPetegg { Index = (ushort)(egg + 2) });
+        await TestWait.Until(async () => await live.Map!.Actor.Ask(() => PetPort.PetOf(live) is not null));
+        Assert.False((await gm.RunAsync(Caller.Gm(1, 99), cid, "@petfriendly 1001")).Ok);
+        Assert.False((await gm.RunAsync(Caller.Gm(1, 99), cid, "@petfriendly")).Ok);
+        Assert.True((await gm.RunAsync(Caller.Gm(1, 99), cid, "@petfriendly 1000")).Ok);
+        Assert.Equal(1000, await live.Map!.Actor.Ask(() => PetPort.PetOf(live)!.Record.Intimate));
+        Assert.StartsWith("Pet intimacy is already", (await gm.RunAsync(Caller.Gm(1, 99), cid, "@petfriendly 1000")).Message);
+        Assert.True((await gm.RunAsync(Caller.Gm(1, 99), cid, "@pethungry 50")).Ok);
+        Assert.Equal(50, await live.Map!.Actor.Ask(() => PetPort.PetOf(live)!.Record.Hungry));
     }
 }

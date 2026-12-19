@@ -771,7 +771,7 @@ void ClientApp::handle_events() {
                                 type == ItemType::it_cash || type == ItemType::it_card) {
                                 // Cards: use_item asks for the card dialog (window_data).
                                 online->use_item(picked.index);
-                            } else if (Online::wear_location(entry->item)) { // ammo too
+                            } else if (Online::can_wear(entry->item)) { // ammo and pet accessories too
                                 if (entry->item.wear_state) online->unequip(picked.index);
                                 else online->equip(picked.index);
                             }

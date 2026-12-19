@@ -49,7 +49,10 @@ $srv = 'build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe'
 ```
 
 - 群組 10 以上的帳號可以在聊天框用 `@` GM 指令。一般玩家帳號省略最後的群組參數就好。
-- 也可以直接用 client 的創角畫面建角色。
+- 也可以直接用 client 的創角畫面建角色，會照 twRO 的新手流程走：
+  1. 在船艙 `iz_int` 醒來，身上有短劍和棉襯衫。跟受傷的人講兩次話，再從出口走到新手島 `int_land`。
+  2. 跟船長接任務，打島上的波利拿 2 個木材，交給水手換 5 個放大鏡。從旁邊的傳送點搭船到依斯魯德。
+  3. 從 `izlude` (125,257) 進學院，找櫃台 (100,39) 報到，領整套初學者裝備和 300 個初學者專用藥水。只有初心者能報到，轉職後就不能領。
 - 要一次建很多測試帳號，用 `--add-accounts 前綴 數量 密碼`。
 - 要把 rAthena 上的角色搬過來，先用 `--add-account` 建好帳號，再執行 `python ro_server/tools/copy_rathena_char.py <rAthena 帳號> <ro_server 帳號>`。工具只讀 rAthena，會複製角色、背包、手推車、倉庫（含卡片和隨機屬性）、技能、快捷列、任務、成就和腳本變數；隊伍、公會、寵物、生命體、傭兵、郵件、好友不複製。執行時 ro_server 要先關掉，rAthena 上的角色也要離線。
 
@@ -93,7 +96,7 @@ $grfs += 'assets/twro/data.grf'
 | `BindIp`／`PublicIp` | `127.0.0.1` | 要讓區網其他電腦連，`BindIp` 設 `0.0.0.0`，`PublicIp` 設本機的區網 IP |
 | `ServerName` | `ro_server` | 選伺服器畫面顯示的名稱 |
 | `Database` | `Host=127.0.0.1;Port=5440;...;Database=ro` | PostgreSQL 連線字串 |
-| `StartMap`／`StartX`／`StartY` | `prontera` 156,191 | 新角色的出生點 |
+| `StartMap`／`StartX`／`StartY` | `prontera` 156,191 | `--add-char` 建立的角色從哪裡開始。用 client 創角的不看這裡，固定從船艙 `iz_int` 開始 |
 | `AutosaveSeconds` | 60 | 自動存檔間隔（秒） |
 | `McpEnabled` | false | 開 server MCP，讓 AI 工具查伺服器狀態（也可以加 `--mcp` 參數） |
 

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Builds pet_db.tsv for ro_client's pet window (evolution and auto-feed).
+"""Builds pet_db.tsv for ro_client's pets (evolution, auto-feed, accessory looks).
 
 roBrowserLegacy src/DB/Pets/PetDatabase.js reads two client tables:
 
 * data/luafiles514/lua files/datainfo/petinfo.lub (PetEggItemID_PetJobID: egg
   item -> pet monster), which needs npcidentity.lub and jobidentity.lub first
-  for jobtbl;
+  for jobtbl; PetAccActNameTable: accessory -> the .act that replaces the
+  pet's own while it wears it;
 * System/PetEvolutionCln.lub, whose main() calls
   InsertEvolutionRecipeLGU(base egg, target egg, material, amount) and
   InsertPetAutoFeeding(egg).
@@ -15,6 +16,7 @@ ro_lub_dump --record runs main() and returns those calls. Output lines:
     egg <TAB> egg item <TAB> pet job
     evolution <TAB> base egg <TAB> target egg <TAB> material item <TAB> amount
     autofeed <TAB> egg item
+    accessory <TAB> accessory item <TAB> act file in data/sprite/몬스터 (UTF-8)
 
 usage: build_pet_db.py --lub-tool ro_lub_dump.exe --grf data.grf --evolution PetEvolutionCln.lub > pet_db.tsv
 (--lub-tool needs an absolute path on Windows.)
@@ -52,6 +54,11 @@ def main():
     for call in evolution.get("InsertPetAutoFeeding", []):
         if call and isinstance(call[0], (int, float)):
             lines.append(f"autofeed\t{int(call[0])}")
+    for item, act in info.get("PetAccActNameTable", []):
+        # ro_lub_dump gives a string that is not UTF-8 as hex; these are cp949 file names.
+        name = bytes.fromhex(act["bytes_hex"]).decode("cp949", "replace") if isinstance(act, dict) else act
+        if name.lower().endswith(".act") and "\ufffd" not in name:
+            lines.append(f"accessory\t{int(item)}\t{name}")
     sys.stdout.buffer.write(("\n".join(lines) + "\n").encode("utf-8"))
     print(f"{len(lines)} lines", file=sys.stderr)
 
