@@ -1086,6 +1086,7 @@ void ClientApp::update_online() {
                 online->dialog_close(dialog.npc);
                 continue;
             }
+            twro_text.own_name = hero_name;
             npc_window.apply(dialog);
             gps_dialog(dialog); // gps: the Kafra pages it answers
             using Wait = NpcWindow::Wait;

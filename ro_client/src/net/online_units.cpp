@@ -263,7 +263,8 @@ void Online::localize_name(const World& world, Actor& actor) const {
         actor.info.name = *chinese;
     } else if (kind == UnitKind::monster) {
         twro_text->note_missing("mob", std::to_string(actor.info.look.job) + " " + actor.info.name, world.name);
-    } else if (kind == UnitKind::npc || kind == UnitKind::npc2) {
+    } else if ((kind == UnitKind::npc || kind == UnitKind::npc2) && actor.info.look.job != 45) {
+        // 45: a warp portal (rathena JT_WARPNPC), whose name nobody sees.
         twro_text->note_missing("name", actor.info.name, world.name);
     }
 }

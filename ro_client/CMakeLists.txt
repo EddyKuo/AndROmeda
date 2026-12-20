@@ -207,6 +207,13 @@ if(BUILD_TESTING)
         target_compile_options(ro_twro_text_test PRIVATE /utf-8)
     endif()
     add_test(NAME ro_twro_text_test COMMAND ro_twro_text_test)
+    # Recorded NPC dialogue through the table: what stays English (run by hand).
+    add_executable(ro_twro_text_replay tests/twro_text_replay.cpp src/locale/twro_text.cpp)
+    target_compile_features(ro_twro_text_replay PRIVATE cxx_std_20)
+    target_include_directories(ro_twro_text_replay PRIVATE src)
+    if(MSVC)
+        target_compile_options(ro_twro_text_replay PRIVATE /utf-8)
+    endif()
     # window-alpha: window backgrounds see-through, text and frames opaque (ui.hpp).
     add_executable(ro_window_alpha_test tests/window_alpha_test.cpp src/ui/ui_scale.cpp src/ui/ui.cpp src/render/text.cpp)
     target_include_directories(ro_window_alpha_test SYSTEM PRIVATE ${stb_SOURCE_DIR})

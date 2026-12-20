@@ -167,7 +167,7 @@ python tools/twro_text/twro_text_prepare.py --rathena upstream/rathena --table b
 python tools/twro_text/twro_text_check.py --strict tools/twro_text/talk_*.tsv tools/twro_text/tables/sys_map_msg.tsv \
   tools/twro_text/tables/npc_names.tsv tools/twro_text/tables/mob_names.tsv
 python tools/twro_text/build_twro_text.py --lub-tool "$PWD/build/tools/Release/ro_lub_dump.exe" \
-  --grf assets/twro/data.grf --grf assets/twro/data0.grf --rathena upstream/rathena --out build/twro_text.tsv
+  --grf assets/twro/data.grf --grf assets/twro/data0.grf --rathena upstream/rathena --appearance build/appearance_db.json --out build/twro_text.tsv
 cmake --install build --config Release --prefix dist
 ```
 
@@ -234,3 +234,51 @@ cmake --install build --config Release --prefix dist
 只記含英文單字的行，也就是至少連續 3 個英文字母；純數字和表情符號不記。
 
 玩一段時間後，把這個檔交給翻譯流程（§4），就能補上靜態統計漏掉的部分。實機用 skilltest1 在普隆德拉和摩洛克來回傳送，只記到上面那筆截斷名稱，修好後重跑是 0 筆。
+
+## 9. 腳本拼出來的句子（2026-12-20）
+
+使用者回報還有很多 NPC 對話是英文。§8 的靜態統計全是 0，因為它只看寫在 `mes` 後面的字面文字。實際漏掉的有這幾種：
+
+| 原因 | 例子 | 修法 |
+| --- | --- | --- |
+| 文字先存進變數、傳給函式或用 `? :` 選，之後才說出來 | `.@menu$ = "Register for the Academy:…"` | `twro_text_parts.py` 抽出這些片段，翻在 `tables/zz_parts.tsv` |
+| 句子裡填進物品名、怪物名 | `getitemname()`、`getmonsterinfo()` | `build_twro_text.py --appearance` 產生 `noun` 列（英文名→twRO 名） |
+| 填進去的字只查 `term` 列 | 「Enter the Endless Tower」 | `TwroText::fill` 也查 `say`、`menu`、`noun` 和 NPC 名，並處理 `[名字]`、色碼、物品連結、前面的數量、複數 s |
+| 一頁中間有一行只有變數，抽取時被略過，前後黏成一列 | `mes .@npc_name$;` | `extract_npc_text.py` 遇到這種行就切開 |
+| `{*}` 跨行，吞掉上一行的說話者 | 「[Kafra Employee]」接「Kafra Services proudly…」 | `{*}` 只能落在同一行 |
+| 從最長的列開始配，配完剩下幾行落單 | 旅館員工的「I hope you / enjoy your rest~」 | 改選留下英文最少的切法 |
+| MVP 墓碑走對話視窗，文字卻在 `sys` 列 | 「Has met its demise」 | 對話行最後也查 `sys` 列 |
+
+自己的角色名不翻（`TwroText::own_name`）。角色叫 Cardinal 時，`[Cardinal]` 照樣顯示 Cardinal，不會變成「樞機主教」。
+
+### 9.1 用真的對話檢查
+
+靜態統計看不到執行時的結果，所以改用伺服器的 NPC 爬行工具錄下對話，再用 client 的查表程式重播：
+
+```sh
+RO_CRAWL_TEXT=<資料夾> python ro_server/tools/gate/npc_coverage.py --work <工作資料夾> --db ro_twrotext --port-base 8400 --shards 8 --no-variants --no-click --party 0 --max-paths 8 --towns prontera,izlude,…
+build/ro_client/Release/ro_twro_text_replay.exe build/twro_text.tsv left.tsv <資料夾>/said_*.tsv
+```
+
+`left.tsv` 列出還有英文的行，三欄是種類、伺服器送的原文、畫面上的樣子。
+
+2026-12-20 的結果（城鎮和室內地圖的 235 個 NPC，1,205 頁不重複的對話。爬行沒有跑完 2,481 個 NPC 就停了）：
+
+| 項目 | 舊表 | 新表 |
+| --- | --- | --- |
+| 還夾著英文的對話行 | 124 / 3,527 | 44 / 3,526 |
+| 還夾著英文的選項 | 80 / 450 | 7 / 450 |
+
+新表剩下的是 Zeny、DEX、BBQ、酒名、Zzz 這類刻意保留的字，以及測試角色的名字。
+
+沒爬到的部分改用靜態方式補查：837 個腳本的每段台詞把變數代入數字後重播，共 99,306 段。跟原文一字不差的剩 419 種，列出來看過的前 70 種都是魔怒克語、巫布拉語這類虛構語言、暗號和代號。查一頁平均 0.4 毫秒。
+
+實機用 `dist/ro_client.exe` 連測試伺服器，角色取名 Cardinal，跟學院接待員、艾爾貝塔卡普拉職員、初學者自動販賣機對話，文字和選項都是中文，`twro_text_missing.tsv` 沒有新增任何一行。
+
+找新缺口的步驟：
+
+```sh
+python tools/twro_text/twro_text_parts.py --rathena upstream/rathena --custom server/npc --out parts.tsv --context ctx.tsv
+```
+
+`parts.tsv` 只列表裡沒有的片段。翻好後加進 `tables/zz_parts.tsv`，再照 §5 重建。

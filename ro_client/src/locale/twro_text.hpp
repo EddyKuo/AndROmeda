@@ -28,9 +28,11 @@
 class TwroText {
 public:
     bool load(const std::filesystem::path& file);
-    // Rows: "mob", "npc", "name", "say", "menu", "term", "talk" or "sys"
+    // Rows: "mob", "npc", "name", "say", "menu", "term", "noun", "talk" or "sys"
     // (see build_twro_text.py).
     void add_row(std::string_view line);
+    // The player's character: a name like "Cardinal" is not an NPC or an item.
+    std::string own_name;
 
     [[nodiscard]] const std::string* monster(std::uint32_t class_id) const;
     // `name` as the server sends it (anything after '#' is ignored).
@@ -74,17 +76,18 @@ private:
         std::string chinese;
         Kind kind = Kind::say;
     };
-    [[nodiscard]] std::optional<std::string> match(const std::string& english, Kind kind) const;
+    [[nodiscard]] std::optional<std::string> match(const std::string& english, Kind kind, int depth = 0) const;
     [[nodiscard]] std::string chat_text(const std::string& text) const;
     [[nodiscard]] std::optional<std::string> line(const std::string& english) const;
-    // What filled a {*}: a term row, also inside "[...]" (a guide's <NAVI>
-    // link, shown as "[Tool Shop]") or a ^RRGGBB...^000000 colour; else as is.
-    [[nodiscard]] std::string fill(const std::string& captured) const;
+    // What filled a {*}: a term, an item or monster name, in a `dialogue` also
+    // an NPC name or any row; looked for inside "[...]", a <NAVI> or item
+    // link, a ^RRGGBB...^000000 colour and after a count too; else as is.
+    [[nodiscard]] std::string fill(const std::string& captured, bool dialogue, int depth) const;
 
     std::map<std::uint32_t, std::string> monsters_;
     std::map<std::tuple<std::string, int, int, std::string>, std::string> npcs_;
     std::map<std::string, std::string> npc_by_name_; // first Chinese name per English name
-    std::map<std::string, std::string> says_, menus_, terms_, talks_, syss_, names_;
+    std::map<std::string, std::string> says_, menus_, terms_, talks_, syss_, names_, nouns_;
     std::vector<Pattern> patterns_;
     std::size_t chat_patterns_ = 0;
     std::filesystem::path missing_file_;

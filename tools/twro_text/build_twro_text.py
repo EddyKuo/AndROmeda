@@ -10,6 +10,7 @@ written beside appearance_db.json:
     say <TAB> English lines (joined by \\n) <TAB> Chinese lines (joined by \\n)
     menu <TAB> English option <TAB> Chinese option
     term <TAB> English term <TAB> Chinese term (what fills a {*}, e.g. a place)
+    noun <TAB> English item or monster name <TAB> Chinese name (what fills a {*})
 
 Sources:
 
@@ -21,6 +22,8 @@ Sources:
   7 x, 8 y) joined to the NPCs in rathena's npc/ scripts by map and the
   nearest cell (at most --npc-distance cells away). The key keeps rathena's
   map, cell and visible name (before '#'), which is what the client gets.
+* Item names (--appearance): twRO's names in appearance_db.json, joined to
+  rathena's item_db by ID; the monster names above by mob_db's English name.
 * Dialogue: hand-made translations in tools/twro_text/tables/*.tsv (say / menu
   rows, same format as above), copied as they are.
 
@@ -84,6 +87,20 @@ NPC_LINE = re.compile(
     r"duplicate\([^)]*\))\t([^\t]+)\t", re.M)
 
 
+def english_names(rathena: str, files: str) -> list[tuple[int, str]]:
+    """(id, English name) of every row in rathena's db/re files, in ID order."""
+    found: dict[int, str] = {}
+    for path in sorted(glob.glob(os.path.join(rathena, "db/re", files))):
+        row_id = 0
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if m := re.match(r"  - Id: (\d+)", line):
+                    row_id = int(m.group(1))
+                elif m := re.match(r"    Name: (.*?)(?:\s+#.*)?$", line):
+                    found.setdefault(row_id, re.sub(r"^([\"'])(.*)\1$", r"\2", m.group(1).strip()).replace("''", "'"))
+    return sorted(found.items())
+
+
 def rathena_npcs(rathena: str):
     seen = set()
     for path in glob.glob(os.path.join(rathena, "npc", "**", "*.txt"), recursive=True):
@@ -106,6 +123,7 @@ def main():
     ap.add_argument("--rathena", required=True)
     ap.add_argument("--dialogue", default=os.path.join(HERE, "tables"))
     ap.add_argument("--npc-distance", type=int, default=3)
+    ap.add_argument("--appearance", help="appearance_db.json: item names for `noun` rows")
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", help="TSV of the rathena monsters and NPCs without a twRO name")
     args = ap.parse_args()
@@ -141,7 +159,9 @@ def main():
             missing.append(f"npc\t{m}\t{x}\t{y}\t{name}")
 
     dialogue = 0
+    speakers: dict[str, dict[str, int]] = {}
     extra_mobs = 0
+    mobs_zh = dict(mobs)
     for path in sorted(glob.glob(os.path.join(args.dialogue, "*.tsv"))):
         with open(path, encoding="utf-8") as f:
             for line in f:
@@ -155,11 +175,34 @@ def main():
                         line.count("\t") == 2 and line.split("\t")[2] not in ("", "{keep}"):
                     out.append(line)
                     dialogue += 1
+                    # "[Alberta Guide]\\n...": how the tables write a speaker who is no
+                    # NPC by that name, for a page that is translated line by line.
+                    kind, english, zh = line.split("\t")
+                    who, said = (cell.split("\\n")[0] for cell in (english, zh))
+                    if kind == "say" and "{*}" not in who and re.fullmatch(r"\[[^\[\]]+\]", who) and \
+                            re.fullmatch(r"\[[^\[\]]+\]", said):
+                        count = speakers.setdefault(who[1:-1], {})
+                        count[said[1:-1]] = count.get(said[1:-1], 0) + 1
                 elif line.startswith("mobname\t") and line.count("\t") == 3:
                     _, mob_id, _, zh = line.split("\t")
                     if zh and zh != "{keep}" and int(mob_id) not in mobs:
                         out.append(f"mob\t{mob_id}\t{zh}")
+                        mobs_zh[int(mob_id)] = zh
                         extra_mobs += 1
+
+    nouns: dict[str, str] = {}
+    if args.appearance:
+        with open(args.appearance, encoding="utf-8") as f:
+            items = {i["id"]: i["name"] for i in json.load(f)["items"]}
+        for names, files in ((items, "item_db_*.yml"), (mobs_zh, "mob_db.yml")):
+            for row_id, english in english_names(args.rathena, files):
+                # "藍色藥水[活動專用]": a copy for an event, named as the plain item in English.
+                zh = re.sub(r"\s*\[[^\]]*專用\]$", "", names.get(row_id, "").strip())
+                if re.search("[\u4e00-\u9fff]", zh) and re.search("[A-Za-z]", english):
+                    nouns.setdefault(english, zh)
+    for english, count in speakers.items():
+        nouns.setdefault(english, max(count, key=count.get))
+    out.extend(f"noun\t{english}\t{zh}" for english, zh in nouns.items())
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
@@ -167,7 +210,7 @@ def main():
     if args.report:
         with open(args.report, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(missing) + "\n")
-    print(f"{args.out}: {len(mobs)} + {extra_mobs} monsters, {npcs} NPCs, {dialogue} dialogue rows "
+    print(f"{args.out}: {len(mobs)} + {extra_mobs} monsters, {npcs} NPCs, {dialogue} dialogue rows, {len(nouns)} item and monster names "
           f"({len(missing)} without a twRO name)", file=sys.stderr)
 
 

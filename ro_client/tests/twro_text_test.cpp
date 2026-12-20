@@ -118,5 +118,43 @@ int main() {
         require(all == "chat\tNot in the table.\tprontera\nsay\tTwo lines\tnpc dialogue\n");
     }
     std::filesystem::remove(log);
+    // What a script puts together: items, monsters, pieces kept in variables.
+    TwroText p;
+    p.own_name = "Cardinal";
+    p.add_row("npc\tprontera\t1\t1\tCardinal\t樞機主教");
+    p.add_row("npc\tprontera\t2\t2\tDietrich\t迪特里希");
+    p.add_row("noun\tNovice Fly Wing\t初學者蒼蠅翅膀");
+    p.add_row("noun\tPoring\t波利");
+    p.add_row("say\tBring me {*}.\t請帶{*}給我。");
+    p.add_row("say\tThe smell {*}.\t味道{*}。");
+    p.add_row("say\thas changed a little\t有一點變了");
+    p.add_row("say\t{*} - Pending^000000\t{*} - 進行中^000000");
+    p.add_row("say\tWarehouse Clearance\t清理倉庫");
+    p.add_row("menu\t{*} -> {*} z\t{*} -> {*} z"); // no word: ignored, the parts still count
+    p.add_row("menu\tEnter the {*}\t進入{*}");
+    p.add_row("term\tEndless Tower\t無限之塔");
+    p.add_row("sys\tHas met its demise\t已經死亡");
+    require(p.dialogue({"Bring me Novice Fly Wing."}) == std::vector<std::string>{"請帶初學者蒼蠅翅膀給我。"});
+    require(p.dialogue({"Bring me ^0000FFPoring^000000."}) == std::vector<std::string>{"請帶^0000FF波利^000000給我。"});
+    require(p.dialogue({"Bring me <ITEMLINK>Novice Fly Wing<INFO>12323</INFO></ITEMLINK>."}) ==
+            std::vector<std::string>{"請帶<ITEMLINK>初學者蒼蠅翅膀<INFO>12323</INFO></ITEMLINK>給我。"});
+    require(p.dialogue({"The smell has changed a little."}) == std::vector<std::string>{"味道有一點變了。"});
+    require(p.menu_option("15 Novice Fly Wing") == "15 初學者蒼蠅翅膀");
+    require(p.menu_option("^999999Warehouse Clearance - Pending^000000") == "^999999清理倉庫 - 進行中^000000");
+    require(p.menu_option("Enter the Endless Tower") == "進入無限之塔");
+    require(p.dialogue({"Has met its demise"}) == std::vector<std::string>{"已經死亡"});
+    // The player's own name stays, another speaker's does not.
+    require(p.dialogue({"[Cardinal]", "[Dietrich]"}) == std::vector<std::string>{"[Cardinal]", "[迪特里希]"});
+    require(p.dialogue({"Bring me Cardinal."}) == std::vector<std::string>{"請帶Cardinal給我。"});
+    p.add_row("say\t{*} proudly presents:\\nA password.\t{*}隆重推出：\\n密碼。");
+    require(p.dialogue({"[Dietrich]", "Poring proudly presents:", "A password."}) ==
+            std::vector<std::string>{"[迪特里希]", "波利隆重推出：", "密碼。"});
+    // The blocks are cut so that the least stays English, not longest first.
+    p.add_row("say\t[{*}]\\nThank you.\t[{*}]\\n謝謝。");
+    p.add_row("say\tThank you.\\nEnjoy your rest~\t謝謝您，請好好休息～");
+    require(p.dialogue({"[Dietrich]", "Thank you.", "Enjoy your rest~"}) ==
+            std::vector<std::string>{"[迪特里希]", "謝謝您，請好好休息～"});
+    require(p.dialogue({"Bring me 3 Porings."}) == std::vector<std::string>{"請帶3 波利給我。"});
+    require(p.dialogue({"Bring me something."}) == std::vector<std::string>{"請帶something給我。"});
     return failures ? EXIT_FAILURE : EXIT_SUCCESS;
 }

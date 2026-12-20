@@ -45,6 +45,36 @@ public static partial class Crawl
     /// <summary>RO_DIFF_SIGS=2: the bytes a talk's signature hashed, for reading a cross-server difference.</summary>
     private static readonly AsyncLocal<StringBuilder?> SigDump = new();
 
+    /// <summary>RO_CRAWL_TEXT: a folder that gets what the NPCs said, one file per process, for
+    /// ro_client/tests/twro_text_replay.cpp. Each line is one part of a dialog: the lines said (joined by \n), a TAB and
+    /// the menu after them.</summary>
+    private static readonly string? TextDir = Environment.GetEnvironmentVariable("RO_CRAWL_TEXT");
+
+    private static readonly HashSet<string> TextSeen = [];
+
+    private static void RecordText(List<byte[]> packets, List<string> page)
+    {
+        if (TextDir is null) return;
+        static string Flat(string s) => s.TrimEnd('\0').Replace("\r", "").Replace("\t", " ").Replace("\n", "\\n");
+        foreach (var p in packets)
+        {
+            if (Player.IdOf(p) == ZcSayDialog.PacketId)
+            {
+                page.Add(Flat(Encoding.UTF8.GetString(p.AsSpan(8))));
+                continue;
+            }
+            if (!Step(p)) continue;
+            var menu = Player.IdOf(p) == ZcMenuList.PacketId ? Flat(Encoding.UTF8.GetString(p.AsSpan(8))) : "";
+            var line = string.Join("\\n", page) + "\t" + menu;
+            page.Clear();
+            lock (TextSeen)
+            {
+                if (line.Length > 1 && TextSeen.Add(line))
+                    File.AppendAllText(Path.Combine(TextDir, $"said_{Environment.ProcessId}.tsv"), line + "\n");
+            }
+        }
+    }
+
     /// <summary>One talk along path.</summary>
     /// <param name="literal">Number inputs take the path's entry as the number itself (a walkthrough, Walk.cs), not as
     /// an index into NumberAnswers; past the path's end the input answers 0.</param>
@@ -125,6 +155,7 @@ public static partial class Crawl
                 }
             }
         }
+        var page = new List<string>();
         var warped = false;
         // a marketshop or barter window (callshop after close2) stays open until the client closes it, and rathena
         // refuses NPC clicks while it is (pc_cant_act2: sd->npc_shopid): close it as a player would
@@ -146,6 +177,7 @@ public static partial class Crawl
         {
             await CloseMarket(got);
             Sig(got);
+            RecordText(got, page);
             if (got.Any(p => Player.IdOf(p) == ZcNpcackMapmove.PacketId))
             {
                 // a warp in the middle of the script (warp "...",x,y; ...; close;): pc_setpos sends the move first and

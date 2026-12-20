@@ -10,7 +10,8 @@ in a script, one row each, for a translator to fill in:
     menu <TAB> English option <TAB> Chinese
 
 * A block is a run of `mes` statements with nothing else between them; any
-  other statement (next, close, if, a label, a case...) ends it. At run time
+  other statement (next, close, if, a label, a case...) ends it, and so
+  does a line that is only a variable (`mes .@text$;`). At run time
   blocks that follow each other without a page break are found one after
   the other (TwroText::dialogue), so a block cut by an `if` still matches.
 * A part of a line that is not a string literal (a player name, a number, a
@@ -164,6 +165,8 @@ def extract(path: str):
                 line = template(arg)
                 if line is not None:
                     block.append(line)
+                else:
+                    flush()  # only a variable: the lines around it are looked up on their own
             continue
         if stmt == ";":
             continue  # the end of a mes statement keeps the block going
