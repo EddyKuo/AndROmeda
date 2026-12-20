@@ -1,4 +1,4 @@
-version 0.57
+version 0.58
 class RoServer.GameApi.AchievementProgress
   Boolean Completed
   Boolean Equals(AchievementProgress)
@@ -838,6 +838,7 @@ interface RoServer.GameApi.ISkillApi
   ApiResult`1 IsGroundSkill(CallContext, Int32)
   ApiResult`1 ResetCooldowns(CallContext)
   ApiResult`1 ResetSkills(CallContext)
+  ApiResult`1 SetMounting(CallContext)
   ApiResult`1 StartStatus(CallContext, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)
   ApiResult`1 ToggleCashMount(CallContext, Func`2)
   ApiResult`1 ToggleClassMount(CallContext, Int32, Func`2)

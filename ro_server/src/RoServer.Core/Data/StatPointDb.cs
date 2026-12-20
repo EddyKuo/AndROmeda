@@ -48,7 +48,7 @@ public sealed class StatPointDb
             else if (!exists) e.Trait = 0;
             defined[level] = e;
         }
-        return Build(defined, bc, StartStatusPoints(paths));
+        return Build(defined, bc, CharConf.Load(paths).StartStatusPoints);
     }
 
     /// <summary>The table rathena builds when statpoint.yml is missing (formula only).</summary>
@@ -74,24 +74,5 @@ public sealed class StatPointDb
                 db._trait[level] = level > TraitStartLevel ? (uint)((level - TraitStartLevel) * 3 + (level - TraitStartLevel) / 5 * 4) : 0;
         }
         return db;
-    }
-
-    /// <summary>start_status_points from conf/inter_athena.conf and its import.</summary>
-    private static int StartStatusPoints(RathenaPaths paths)
-    {
-        var value = 48;
-        foreach (var path in new[] { "conf/inter_athena.conf", "conf/import/inter_conf.txt" })
-        {
-            var file = paths.Resolve(path);
-            if (!File.Exists(file)) continue;
-            foreach (var raw in File.ReadLines(file))
-            {
-                var line = raw.Trim();
-                if (!line.StartsWith("start_status_points", StringComparison.OrdinalIgnoreCase)) continue;
-                var colon = line.IndexOf(':');
-                if (colon > 0 && int.TryParse(line[(colon + 1)..].Trim(), out var v)) value = v;
-            }
-        }
-        return value;
     }
 }

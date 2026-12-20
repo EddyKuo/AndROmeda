@@ -137,7 +137,7 @@ public sealed class MemoryGuildStorageStore : IGuildStorageStore
 
 public static class GuildStorage
 {
-    public const int MaxGuildStorage = 600;    // mmo.hpp MAX_GUILD_STORAGE
+    private const int BaseSize = 100, MaxSkillLevel = 5; // GD_GUILD_STORAGE, guild_skill_tree.yml
     public const string Name = "Guild Storage"; // storage_guild_storageopen's clif_storagelist name
     public const int GdGuildStorage = GuildDb.SkillBase + 16; // mmo.hpp GD_GUILD_STORAGE
     /// <summary>packets.hpp MAX_GUILD_STORAGE_LOG_PACKET: (INT16_MAX - 8) / 93.</summary>
@@ -154,11 +154,12 @@ public static class GuildStorage
 
     private static void SetFlag(Player p, int guildId) => Volatile.Write(ref Flags.GetValue(p, _ => new Flag()).GuildId, guildId);
 
-    /// <summary>inter_guild_storagemax (OFFICIAL_GUILD_STORAGE): 0 without GD_GUILD_STORAGE, else 100 + level * 100.</summary>
-    public static int MaxFor(Guild g)
+    /// <summary>inter_guild_storagemax (OFFICIAL_GUILD_STORAGE): 0 without GD_GUILD_STORAGE, else 100 and an equal
+    /// part of the rest for each level: 100 + level * 100 with MAX_GUILD_STORAGE (600).</summary>
+    public static int MaxFor(Guild g, int maxGuildStorage = 600)
     {
         var lv = g.SkillLevel(GdGuildStorage);
-        return lv == 0 ? 0 : 100 + lv * 100;
+        return lv == 0 ? 0 : BaseSize + Math.Min(lv, MaxSkillLevel) * (maxGuildStorage - BaseSize) / MaxSkillLevel;
     }
 
     /// <summary>storage_guild_storageopen. Call on the player's map queue.</summary>
@@ -171,7 +172,7 @@ public static class GuildStorage
         {
             guildId = sd.Character.GuildId ?? 0;
             if (guildId <= 0 || sd.GuildState.Guild is not { } g) return GuildStorageOpen.NoGuild;
-            max = MaxFor(g);
+            max = MaxFor(g, data.Limits.MaxGuildStorage);
             if (max == 0) return GuildStorageOpen.NoStorage; // Can't open storage if the guild has not learned the skill
             if (IsOpen(sd)) return GuildStorageOpen.AlreadyOpen; // Guild storage already open.
             if (StorageState.Of(sd).Open) return GuildStorageOpen.StorageAlreadyOpen; // Can't open both storages at a time.
@@ -275,7 +276,7 @@ public static class GuildStorage
         lock (stor)
         {
             var index = clientIndex - 1;
-            if (index < 0 || index >= stor.MaxAmount) return;
+            if (index < 0) return;
             var it = stor.Items.FirstOrDefault(i => i.Index == index);
             if (it is null || it.NameId == 0) return;
             if (amount < 1 || amount > it.Amount) return;
@@ -630,8 +631,7 @@ public static class GuildStorage
                     Flag = (byte)((it.Identify ? 1 : 0) | (it.Favorite ? 2 : 0)),
                 });
         }
-        if (normal.Count > 0) p.Send(new ZcInventoryItemlistNormal { InvType = InvTypeStorage, Items = normal });
-        if (equip.Count > 0) p.Send(new ZcInventoryItemlistEquip { InvType = InvTypeStorage, Items = equip });
+        Storage.SendItems(p, normal, equip);
         p.Send(new ZcInventoryEnd { InvType = InvTypeStorage, Flag = 0 });
     }
 }

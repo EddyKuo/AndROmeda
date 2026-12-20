@@ -14,7 +14,6 @@
 | 212 | [程式碼目錄結構](21-client/212-source-layout.md) | 每個資料夾放什麼 |
 | 213 | [封包表與產生的編解碼](21-client/213-packet-table.md) | `protocol/packets.yaml` 怎麼寫、怎麼產生程式 |
 | 214 | [控制介面與 MCP](21-client/214-mcp-control.md) | client MCP 的工具、欄位、事件和限制 |
-| 215 | － | MCP 做完的項目與後續可加的 |
 
 ## 22 Server
 
@@ -26,7 +25,6 @@
 | 224 | [Script 設計](22-server/224-script-design.md) | rAthena 腳本怎麼編譯和執行 |
 | 225 | [擴充操作手冊](22-server/225-how-to-extend.md) | 加封包、腳本指令、GM 指令、技能、資料庫遷移的步驟 |
 | 226 | [ro_server 自己的封包](22-server/226-custom-packets.md) | rAthena 沒有、只有 ro_server 會送的封包 |
-| 227 | － | 需求、決定、目錄結構（§4.4）、驗證方法與進度 |
 
 ## 23 劇情與內容
 

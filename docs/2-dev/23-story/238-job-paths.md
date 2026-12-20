@@ -5,6 +5,7 @@
 - 流程檔：`ro_server/tools/gate/npc_walks/job_paths.json`
 - 走查工具的欄位說明：[235](235-npc-quest-walkthrough-tests.md)
 - 任務攻略的網站：[236](236-quest-sources.md)
+- 給玩家看的步驟與截圖：[111](../../1-guide/11-job-change/111-job-change-basics.md)
 
 ## 1. 先看這裡：哪些是真的任務，哪些是 GM 指令
 
@@ -14,9 +15,9 @@
 | 中間的等級、技能點、材料 | GM 指令（`@blvl`、`@jlvl`、`@allskill`、`@item`）。**沒有測練功** |
 | 部分試煉的打怪、等待室、任務進度 | 用測試工具直接設成完成，細節在各走查檔的註解 |
 | 拳皇（4239）、獵靈士（4240） | `@job`。rAthena 沒有轉職腳本 |
-| 四轉 | 契靈士有任務。其他 19 個都用 `@job`，因為 rAthena 沒有四轉的轉職腳本 |
+| 四轉 | 魂靈師用 rAthena 的任務，生命締造者用我們自己寫的（239 §7.3（未公開））。其他 18 個都用 `@job`，因為 rAthena 沒有四轉的轉職腳本 |
 
-所以「通過」的意思是：任務對話走得完、條件檢查會放行、轉出來的職業正確，而且前一個任務留下的狀態不會卡住下一個。它不代表四轉任務已經做好。四轉要有任務，得自己寫 NPC，做法見 [231](231-adding-story-quests.md)。
+所以「通過」的意思是：任務對話走得完、條件檢查會放行、轉出來的職業正確，而且前一個任務留下的狀態不會卡住下一個。用 `@job` 的 18 個四轉還沒有任務，要自己寫 NPC，做法見 [231](231-adding-story-quests.md)。
 
 ## 2. 怎麼跑
 
@@ -54,7 +55,7 @@ python tools/docs/build_job_paths.py
 | 進階初學者 → 進階一轉 | 跟一轉同一個公會，只要對話 | `@jlvl 9`、`@allskill` |
 | 進階一轉 → 進階二轉 | 職業等級 40 以上，到瓦爾基里找對應的 NPC | 等級調滿 |
 | 進階二轉 → 三轉 | 基本 99、職業 50 以上，多數要技能點用完 | `!unequip`、`@itemreset`、`@jlvl 69`、`@allskill` |
-| 三轉 → 四轉 | 伺服器沒有轉職任務 | 基本 200、職業 70 後用 `@job` |
+| 三轉 → 四轉 | 生命締造者：基本 200、職業 70，技能點用完，不能騎乘。魂靈師：基本 200、職業 60。其他沒有轉職任務 | 等級調滿後走任務，沒有任務的用 `@job` |
 
 擴充職業（超級初學者、跆拳、忍者、神槍手、召喚師）不轉生，直接從一轉往後走。
 
@@ -219,7 +220,7 @@ python tools/docs/build_job_paths.py
 
 ### 4.11 生命締造者
 
-走查：`path-biolo`，115 步。
+走查：`path-biolo`，131 步。
 
 | 階段 | 職業（代號） | 依序要找的 NPC |
 | --- | --- | --- |
@@ -230,7 +231,7 @@ python tools/docs/build_job_paths.py
 | 進階一轉 | 進階商人（4006） | 商人公會會員（alberta_in 53,43） |
 | 進階二轉 | 創造者（4019） | Biochemist（valkyrie 53,50） |
 | 三轉 | 基因學者（4078） | 德布梨絲（job3_gen01 25,58）、黛米凱柏林（job3_gen01 91,48）、Delivery Box（job3_gen01 83,72）、Testing Table（job3_gen01 7,50）、警告（job3_gen01 18,39）、鍊金術師公會人員（alde_alche 35,186）、Bigibigi Grass（job3_gen01 36,55）、Plant Guide（job3_gen01 12,56）、Muka Tree（job3_gen01 36,45）、Bogi Vine（job3_gen01 42,55）、Aolatura（job3_gen01 30,58）、Congra（job3_gen01 30,63）、Sticky Grass（job3_gen01 32,38）、Scattered Stuff（job3_gen01 84,45）、Scattered Stuff（job3_gen01 77,41）、Scattered Stuff（job3_gen01 78,57）、Scattered Stuff（job3_gen01 89,59）、Scattered Stuff（job3_gen01 90,51）、Scattered Stuff（job3_gen01 83,27）、Scattered Stuff（job3_gen01 74,45）、The gaze of Devries（job3_gen01 24,32） |
-| 四轉 | 生命締造者（4259） | `@job 4259`（沒有轉職腳本） |
+| 四轉 | 生命締造者（4259） | 阿爾迪納（verus04 157,165）、垃圾堆（verus04 28,115）、沒有門牌的門（verus04 53,263）、克雷爾（job4_bio 31,30）、滿是灰塵的書（job4_bio 22,33）、滿是灰塵的書（job4_bio 16,36）、滿是灰塵的書（job4_bio 27,23）、乾淨的書桌（job4_bio 27,37） |
 
 ### 4.12 十字影武
 
@@ -285,7 +286,7 @@ python tools/docs/build_job_paths.py
 | 三轉 | 拳皇（4239） | `@job 4239`（沒有轉職腳本） |
 | 四轉 | 天帝（4302） | `@job 4302`（沒有轉職腳本） |
 
-### 4.16 魂靈師
+### 4.16 契靈士
 
 走查：`path-soul-ascetic`，29 步。
 
@@ -295,7 +296,7 @@ python tools/docs/build_job_paths.py
 | 一轉 | 跆拳少年少女（4046） | 鳳凰（payon_in01 62,10） |
 | 二轉 | 悟靈士（4049） | 小孩（morocc_in 174,30）、Maia（job_soul 35,30）、Monk Spirit（job_soul 30,35） |
 | 三轉 | 獵靈士（4240） | `@job 4240`（沒有轉職腳本） |
-| 四轉 | 魂靈師（4303） | `@job 4303`（沒有轉職腳本） |
+| 四轉 | 契靈士（4303） | `@job 4303`（沒有轉職腳本） |
 
 ### 4.17 流浪忍者
 
@@ -330,14 +331,14 @@ python tools/docs/build_job_paths.py
 | 二轉 | 叛亂者（4215） | 可疑的男子（moc_fild12 261,318）、酒店門衛（einbroch 54,97）、Kulbertinov（job_gun 86,29）、Elwin Conick（job_gun 19,24）、Elwin Conick（job_gun 117,46）、Elwin Conick（job_gun 198,39）、Ivan Sidorenko（job_gun 120,138）、Ivan Sidorenko（job_gun 220,132） |
 | 四轉 | 夜行使（4306） | `@job 4306`（沒有轉職腳本） |
 
-### 4.20 契靈士
+### 4.20 魂靈師
 
 走查：`path-spirit-handler`，18 步。
 
 | 階段 | 職業（代號） | 依序要找的 NPC |
 | --- | --- | --- |
 | 一轉 | 召喚師（4218） | 創角就是這個職業（走查用 `@job` 代替創角） |
-| 四轉 | 契靈士（4308） | 委託佈告欄（payon 165,116）、木工廠職員（payon 252,297）、木匠張木柴（pay_fild08 157,129）、壞掉的工具（pay_fild08 155,128）、凌亂的蹤跡（pay_fild08 153,116）、凌亂的蹤跡（pay_fild08 137,88）、凌亂的蹤跡（pay_fild08 165,68）、凌亂的蹤跡（pay_fild08 214,89）、凌亂的蹤跡（pay_fild09 31,87）、一堆食物（payon 233,159）、可疑的晃動（pay_fild09 108,346） |
+| 四轉 | 魂靈師（4308） | 委託佈告欄（payon 165,116）、木工廠職員（payon 252,297）、木匠張木柴（pay_fild08 157,129）、壞掉的工具（pay_fild08 155,128）、凌亂的蹤跡（pay_fild08 153,116）、凌亂的蹤跡（pay_fild08 137,88）、凌亂的蹤跡（pay_fild08 165,68）、凌亂的蹤跡（pay_fild08 214,89）、凌亂的蹤跡（pay_fild09 31,87）、一堆食物（payon 233,159）、可疑的晃動（pay_fild09 108,346） |
 
 <!-- job-paths:end -->
 
@@ -380,6 +381,32 @@ python tools/docs/build_job_paths.py
 | 全部一起跑 | 18 條通過。風鷹狩獵者、樞機主教沒過，兩條都是流程寫錯：神射手少一個獵人才有的選項；樞機主教停在試煉開頭，沒有接完轉職 |
 | 修正後只重跑這兩條 | 都通過（88 步、96 步） |
 
-這一輪只在 `ro_server` 上跑，沒有拿去跟 rAthena 實機比對，也沒有用遊戲畫面檢查。
+這一輪只在 `ro_server` 上跑，沒有拿去跟 rAthena 實機比對。
+
+### 用 client 走一遍（2026-12-19）
+
+同樣的 20 條路線再用真的 `ro_client` 走一遍，一邊走一邊截圖，給 [111](../../1-guide/11-job-change/111-job-change-basics.md) 那組文件用。20 條最後都走到四轉。走查程式是 `tools/mcp/scenarios/job_paths_case.py`：
+
+```
+python tools/mcp/scenarios/job_paths_case.py --client <client 資料夾> --work <work> --shards 6
+python tools/docs/build_job_guide.py --work <work>
+```
+
+第一次有 7 條沒走完，原因如下：
+
+| 路線 | 原因 | 處理 |
+| --- | --- | --- |
+| 十字影武 | client 的錯。NPC 先傳送、再送「關閉」按鈕時，client 已經收掉視窗，沒有回應，伺服器一直等，之後點別的 NPC 都沒反應 | client 收到沒有視窗的關閉按鈕時直接回應，測試在 `npc_markup_test.cpp` |
+| 樞機主教 | 伺服器的錯。透過 MCP 執行 `@shownpc` 會被權限擋下 | `Npc.SetView` 開放給 MCP 的 Control 以上，測試在 `PermissionTests.cs` |
+| 帝國聖衛軍 | 走查程式沒等轉職前的 7 秒讀條 | 檢查最多等 15 秒 |
+| 契靈士 | 旁邊的隱形觸發區先說話，走查程式當成目標 NPC 的回答 | 先關掉別人的對話再點目標 |
+| 風鷹狩獵者、疾風忍者、夜行使 | 召喚出來的波利跑到打不到的地方 | 換一隻再打，最多四次 |
+
+第一次的截圖字太小，看不清楚，2026-12-20 改用 2 倍介面（`--ui-scale 2`）和不透明視窗重錄。走查程式現在預設就是 2 倍，螢幕要放得下 2560×1600 的視窗。這次有 2 條沒走完，修好後重錄：
+
+| 路線 | 原因 | 處理 |
+| --- | --- | --- |
+| 帝國聖衛軍 | client 的錯。NPC 讀條中走路或被打，伺服器會取消讀條並等 client 回覆 `CZ_PROGRESS`，client 只收掉讀條、沒有回，之後所有 NPC 都說你在忙 | 取消時也回覆，測試在 `coverage_extras_test.cpp` |
+| 樞機主教 | 走查程式把最後一段女武神的對話當成別人的，關掉後人已經被送走 | 關掉對話後目標 NPC 不見了，就當作這一步已經談完 |
 
 [回開發索引](../README.md)

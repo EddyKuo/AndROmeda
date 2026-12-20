@@ -29,7 +29,7 @@ public sealed class StorageState
 
     public static StorageState Of(Player p) => States.GetValue(p, _ => new StorageState());
 
-    /// <summary>Items; InventoryItem.Index is the storage slot (0..MaxStorage-1).</summary>
+    /// <summary>Items; InventoryItem.Index is the storage slot (from 0).</summary>
     public List<InventoryItem> Items { get; } = [];
 
     /// <summary>storage_flag == 1.</summary>
@@ -48,7 +48,6 @@ public sealed class StorageState
 
 public static class Storage
 {
-    public const int MaxStorage = 600;     // mmo.hpp MAX_STORAGE; conf/inter_server.yml storage 0 Max
     public const string Name = "Storage";  // conf/inter_server.yml storage 0 Name
     private const byte InvTypeStorage = 2; // e_inventory_type INVTYPE_STORAGE
 
@@ -64,7 +63,7 @@ public static class Storage
         }
         st.Open = true;
         SendList(p, data, st);
-        p.Send(new ZcNotifyStoreitemCountinfo { Amount = (ushort)st.Items.Count, MaxAmount = MaxStorage });
+        p.Send(new ZcNotifyStoreitemCountinfo { Amount = (ushort)st.Items.Count, MaxAmount = (ushort)data.Limits.MaxStorage });
         return 0;
     }
 
@@ -117,7 +116,7 @@ public static class Storage
         if (!st.Open) return;
         var index = clientIndex - 1;
         // storage_canGetItem
-        if (index < 0 || index >= MaxStorage) return;
+        if (index < 0) return;
         var it = st.Items.FirstOrDefault(i => i.Index == index);
         if (it is null || it.NameId <= 0 || amount < 1 || amount > it.Amount) return;
 
@@ -126,7 +125,7 @@ public static class Storage
         {
             flag = InventoryOps.Add(p, data, it, amount);
             if (flag != AddItemResult.Success) return false;
-            DelItem(p, st, index, amount);
+            DelItem(p, data, st, index, amount);
             return true;
         });
         if (!ok)
@@ -147,7 +146,7 @@ public static class Storage
         var st = StorageState.Of(p);
         if (!st.Open) return;
         SendList(p, data, st);
-        p.Send(new ZcNotifyStoreitemCountinfo { Amount = (ushort)st.Items.Count, MaxAmount = MaxStorage });
+        p.Send(new ZcNotifyStoreitemCountinfo { Amount = (ushort)st.Items.Count, MaxAmount = (ushort)data.Limits.MaxStorage });
     }
 
     /// <summary>storage_storageclose (CZ_CLOSE_STORE). Nothing to save: every move was written already.</summary>
@@ -185,11 +184,10 @@ public static class Storage
                 return 0;
             }
         }
-        if (st.Items.Count >= MaxStorage) return 2;
+        if (st.Items.Count >= data.Limits.MaxStorage) return 2;
         var used = st.Items.Select(s => s.Index).ToHashSet();
         var i = 0;
-        while (i < MaxStorage && used.Contains(i)) i++;
-        if (i >= MaxStorage) return 2;
+        while (used.Contains(i)) i++; // ends: fewer items than slots
         var copy = it.Clone();
         copy.DbId = 0;
         copy.Index = i;
@@ -198,12 +196,12 @@ public static class Storage
         copy.Amount = amount;
         st.Items.Add(copy);
         p.Send(ItemAdded(copy, d, i, amount));
-        p.Send(new ZcNotifyStoreitemCountinfo { Amount = (ushort)st.Items.Count, MaxAmount = MaxStorage });
+        p.Send(new ZcNotifyStoreitemCountinfo { Amount = (ushort)st.Items.Count, MaxAmount = (ushort)data.Limits.MaxStorage });
         return 0;
     }
 
     /// <summary>storage_delitem.</summary>
-    internal static bool DelItem(Player p, StorageState st, int index, int amount) // also Cart.FromStorage
+    internal static bool DelItem(Player p, GameData data, StorageState st, int index, int amount) // also Cart.FromStorage
     {
         var it = st.Items.FirstOrDefault(i => i.Index == index);
         if (it is null || it.Amount < amount) return false;
@@ -211,7 +209,7 @@ public static class Storage
         if (it.Amount == 0)
         {
             st.Items.Remove(it);
-            if (st.Open) p.Send(new ZcNotifyStoreitemCountinfo { Amount = (ushort)st.Items.Count, MaxAmount = MaxStorage });
+            if (st.Open) p.Send(new ZcNotifyStoreitemCountinfo { Amount = (ushort)st.Items.Count, MaxAmount = (ushort)data.Limits.MaxStorage });
         }
         if (st.Open) p.Send(new ZcDeleteItemFromStore { Index = (ushort)(index + 1), Amount = (uint)amount });
         return true;
@@ -252,9 +250,19 @@ public static class Storage
                     Flag = (byte)((it.Identify ? 1 : 0) | (it.Favorite ? 2 : 0)),
                 });
         }
-        if (normal.Count > 0) p.Send(new ZcInventoryItemlistNormal { InvType = InvTypeStorage, Items = normal });
-        if (equip.Count > 0) p.Send(new ZcInventoryItemlistEquip { InvType = InvTypeStorage, Items = equip });
+        SendItems(p, normal, equip);
         p.Send(new ZcInventoryEnd { InvType = InvTypeStorage, Flag = 0 });
+    }
+
+    /// <summary>
+    /// The two item lists, in parts: a packet's length is 16 bits, so one holds 963 equipment entries. The client adds
+    /// them up until ZC_INVENTORY_END. Up to MAX_STORAGE (600) it is one packet each, as in rathena.
+    /// </summary>
+    internal static void SendItems(Player p, List<NormalitemInfo> normal, List<EquipitemInfo> equip)
+    {
+        const int part = 900;
+        foreach (var items in normal.Chunk(part)) p.Send(new ZcInventoryItemlistNormal { InvType = InvTypeStorage, Items = [.. items] });
+        foreach (var items in equip.Chunk(part)) p.Send(new ZcInventoryItemlistEquip { InvType = InvTypeStorage, Items = [.. items] });
     }
 
     internal static Equipslotinfo Slot(InventoryItem it) =>

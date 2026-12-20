@@ -19,7 +19,7 @@ public sealed class FakeContentWorld(FakeDialog dialog) : IContentWorld
     /// <summary>PlaceNpc throws for these unique names (a failure while the content starts).</summary>
     public HashSet<string> FailPlace { get; } = new(StringComparer.Ordinal);
 
-    public string? CheckPlacement(ContentNpcSpec npc) => npc.Map == "prontera" ? null : $"unknown map '{npc.Map}'";
+    public string? CheckPlacement(ContentNpcSpec npc) => npc.Map is "prontera" or "verus04" or "job4_bio" ? null : $"unknown map '{npc.Map}'";
     public string? LegacyNpc(string uniqueName) => Legacy.GetValueOrDefault(uniqueName);
 
     public int PlaceNpc(ContentNpcSpec npc, byte[] displayName, string uniqueName, string source)

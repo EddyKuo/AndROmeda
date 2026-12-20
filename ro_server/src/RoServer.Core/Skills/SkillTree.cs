@@ -461,8 +461,8 @@ public static class SkillTree
     {
         if (job < 0 || data.Jobs.Get(job) is not { } info) return false;
         var bClass = info.MapId;
-        if (upper == -1) bClass |= MapId(data, p.Character.Class) & (JoblUpper | JoblBaby); // keep the current upper (pc.cpp:10148)
-        else if (upper == 1) bClass |= JoblUpper;
+        // -1, the jobchange buildin's default, takes the job as given: nothing of the old job is kept (pc.cpp:10855-10866)
+        if (upper == 1) bClass |= JoblUpper;
         else if (upper == 2) bClass |= JoblBaby;
         // pc_mapid2jobid(b_class, sd->status.sex): Bard / Dancer, Kagerou / Oboro and the like follow the sex (pc.cpp:10867-10869)
         job = Data.JobNames.JobOfMapId(data.Jobs, bClass, p.Character.Sex == "F" ? 0 : 1);

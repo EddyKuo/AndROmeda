@@ -70,7 +70,25 @@ zeny、銀行、點數的上限都是 `INT_MAX`（`upstream/rathena/src/common/m
 - **NPC 商店**：`skilltest1` 點免費頭上1 → 購買，清單價格都是 0 z。買 (服飾)巴基利羽翼髮箍（5909）一件，聊天框顯示「購買完成」，資料庫裡物品進了背包、zeny 沒變。測完刪掉物品、角色移回 prt_fild05 200,198。
 - **商城**：`@reloadcashdb` 後 log 是「Done reading '5' entries in 'db/import/item_cash.yml'」，沒有警告。`/cashshop` 打開後新品分頁有 101 頁，每件「1 點」。沒有實際購買，因為 `skilltest1` 沒有點數。
 
-## 6. 還沒做
+## 6. ro_server 的商城
+
+第 3 節的清單只放進 rAthena，所以 ro_server 的商城原本是空的。2026-12-20 補上 `ro_server/data/import/db/item_cash.yml`，共 2304 件，每件 1 點。改完要重啟伺服器，玩家重新登入後才會拿到新的清單。
+
+| 分頁 | 件數 | 內容 |
+| --- | --- | --- |
+| 新品、熱門、限時、永久、其他 | 2181 | 跟第 3 節相同的服飾 |
+| 租借 | 35 | 限時武器、頭飾、戒指的箱子，還有坐騎用韁繩箱子 |
+| 卷軸 | 28 | 天使之賜福、加速術、隕石術、洞穴瞬間移動等 |
+| 消耗品 | 60 | 經驗值倍增書、掉寶率倍增糖、原地復活之證、料理、藥水、精煉材料等 |
+| 特賣 | 0 | ro_server 沒有做特賣 |
+
+- **怎麼選的**：後三類主要參考 rAthena 的 Kafra 商城 NPC（`upstream/rathena/npc/merchants/cash_trader.txt`、`upstream/rathena/npc/re/merchants/cashmall.txt`），再加上同類的道具。只放 twRO 物品表有的；抽獎類的箱子也確認過，可能開出的東西 twRO 都有。
+- **坐騎**：在「租借」分頁買「坐騎用韁繩箱子」（16682），打開會拿到沒有期限的「坐騎用韁繩」（12622）。點兩下韁繩就騎上去，再點兩下下來，韁繩不會消耗。騎著時移動速度加快 25%（走路間隔從 150 變 112，數字越小越快；設定是 `rental_mount_speed_boost`），實測走 14 格從 1.95 秒變 1.45 秒。已經騎著職業坐騎（大嘴鳥、龍、狼、魔導機甲）時不能用。2026-12-20 用真的 client 測過初心者和 4256 兩個職業。
+- **自己增減**：在檔案裡照 `- Item: 英文代號`、`Price: 點數` 的格式改，價格最低 1。每一行後面的註解是道具編號（公開的版本沒有附中文名稱）。代號寫錯時，啟動畫面會出現 `cash shop:` 開頭的訊息。
+- **點數**：存在資料庫 `account_var` 的 `#CASHPOINTS`。ro_server 還沒有加點數的 GM 指令（rAthena 的 `@cash`），新帳號是 0 點。
+- **驗證**：用測試伺服器和真的 client，從新品、租借、卷軸、消耗品各買一件，東西都進背包，扣了 4 點。35 個租借箱由整合測試逐一打開（`M5Tests.EveryRentalBoxOfTheCashShopOpens`）。其他商品沒有逐一使用。
+
+## 7. 還沒做
 
 - NPC 商店買裝備時，數量框預設 30000（價格 0 時上限算成 30000），要自己改成 1。裝備伺服器本來就只給 1 件（`npc_buylist`）。
 - `server/db/import/item_cash.yml` 沒有掛進容器，重建容器就要重新複製。要固定下來，得在 `server/docker-compose.yml` 加一行掛載，再重建 rathena 容器。

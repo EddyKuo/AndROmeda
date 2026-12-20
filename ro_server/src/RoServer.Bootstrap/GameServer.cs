@@ -38,6 +38,7 @@ public sealed class GameServer
         Players = persistence.Players;
         World = new GameWorld(data, new SystemClock());
         data.CompanionServerAi = config.CompanionServerAi; // the fallback companion AI (Core/Units/CompanionAi.cs)
+        data.Limits = config.Limits;
         data.MinimapBossMarks = config.MinimapBossMarks; // map-wide boss marks (Core/World/MapInstance.BossMarks.cs)
         // the homunculus and mercenary a load attaches; trade, storage and NPC shop changes: one transaction each (PRD
         // §3.2 #8); cart, vending, buying store, mail; guilds (M4) with their storage and castles; parties and friends;

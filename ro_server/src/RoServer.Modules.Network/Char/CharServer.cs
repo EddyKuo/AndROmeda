@@ -7,24 +7,22 @@ using System.Buffers.Binary;
 using System.Text;
 using RoServer.Bootstrap;
 using RoServer.Modules.Network;
+using RoServer.Core.Data;
+using RoServer.Core.World;
 using RoServer.Core.Units;
 using RoServer.Protocol;
 
 namespace RoServer.Modules.Network.Char;
 
-public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegistry auth)
+public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegistry auth, GameData data)
 {
-    // MAX_CHARS for PACKETVER >= 20180124 (upstream/rathena/src/common/mmo.hpp:66-73);
-    // no VIP or billing slots, so MIN_CHARS is the same.
-    public const int MaxChars = 15;
+    // MAX_CHARS (upstream/rathena/src/common/mmo.hpp:66-73), a setting here; no VIP or billing slots, so MIN_CHARS is the same.
+    private byte MaxChars => (byte)config.MaxCharacters;
 
-    // Renewal start items (upstream/rathena/conf/char_athena.conf:124): Knife and Cotton Shirt. Deliberately without
-    // rathena's third one, 23484 (First aid Box (5)): twRO's item table does not have it, nor 11518 and 11614 that come
-    // out of it. A twRO novice gets the starter gear and potions from the Academy Receptionist (academy.txt:2632-2640).
-    private static readonly StartItem[] StartItems = [new(1201, 1, 2), new(2301, 1, 16)];
+    private CharConf Conf => data.Char;
 
-    // rathena char_del_delay (conf/char_athena.conf:176).
-    private static readonly TimeSpan DeleteDelay = TimeSpan.FromSeconds(86400);
+    // char_del_delay
+    private TimeSpan DeleteDelay => TimeSpan.FromSeconds(Conf.DeleteDelaySeconds);
 
     private sealed class Session
     {
@@ -78,7 +76,7 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
             Total = MaxChars, PremiumStart = MaxChars, PremiumEnd = MaxChars, Extension = new byte[20],
             Characters = s.Chars.Select(c => ToInfo(c, Now)).ToList(),
         });
-        conn.Send(new HcCharlistNotify { Total = MaxChars / 3 });
+        conn.Send(new HcCharlistNotify { Total = (uint)Math.Max(MaxChars / 3, 1) });
         conn.Send(new HcBlockCharacter());
         // Pincode disabled: state 0 (chclif_pincode_sendstate PINCODE_OK).
         conn.Send(new HcSecondPasswdLogin { Seed = (uint)Random.Shared.Next(0xFFFF), Aid = p.Aid, Result = 0 });
@@ -125,7 +123,7 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
         // (chclif_createnewchar_refuse, char_clif.cpp:1208-1232). The name is the client's bytes (Latin-1 here);
         // remove_control_chars uses iscntrl((unsigned char)c) in the C locale (strlib.cpp:14-26, cbasetypes.hpp:318),
         // so only 0x00-0x1F and 0x7F are control characters: the bytes of a UTF-8 or Big5 name are allowed.
-        if (name.Length < 4 || name.Length > 23 || name.Any(c => c < 0x20 || c == 0x7F) || name[0] == '#') refuse = 0xFF;
+        if (name.Length < Conf.NameMinLength || name.Length > 23 || name.Any(c => c < 0x20 || c == 0x7F) || name[0] == '#') refuse = 0xFF;
         else if (string.Equals(name, "Server", StringComparison.OrdinalIgnoreCase)) refuse = 0; // wisp_server_name
         else if (await chars.NameTakenAsync(name)) refuse = 0;
         else if (p.Slot >= MaxChars || s.Chars.Any(c => c.CharNum == p.Slot) || s.Chars.Count >= MaxChars) refuse = 3;
@@ -137,17 +135,17 @@ public sealed class CharServer(ServerConfig config, ICharStore chars, AuthRegist
             return;
         }
         var doram = p.Job == 4218;
-        // Renewal start point (conf/char_athena.conf:115, 117); all stats 1, 48 status points
-        // (start_status_points), HP/SP from char_make_new_char (char.cpp:1504-1509).
-        var (map, x, y) = doram ? ("lasa_fild01", (short)48, (short)297) : ("iz_int", (short)18, (short)26);
+        // start_point, start_items, start_zeny, start_status_points (Core/Data/CharConf.cs); all stats 1, HP/SP from char_make_new_char (char.cpp:1504-1509).
+        var points = doram ? Conf.StartPointsDoram : Conf.StartPoints;
+        var (map, x, y) = points[Random.Shared.Next(points.Count)];
         var ch = new CharacterRow
         {
             AccountId = s.Ticket!.AccountId, CharNum = p.Slot, Name = name, Class = (short)p.Job,
-            StatusPoint = 48, MaxHp = 40 * 101 / 100, Hp = 40 * 101 / 100, MaxSp = 11 * 101 / 100, Sp = 11 * 101 / 100,
+            StatusPoint = Conf.StartStatusPoints, Zeny = Conf.StartZeny, MaxHp = 40 * 101 / 100, Hp = 40 * 101 / 100, MaxSp = 11 * 101 / 100, Sp = 11 * 101 / 100,
             Hair = (short)p.HairStyle, HairColor = (short)p.HairColor, Body = (short)p.Job,
             LastMap = map, LastX = x, LastY = y, SaveMap = map, SaveX = x, SaveY = y, Sex = p.Sex == 0 ? "F" : "M",
         };
-        var items = doram ? [new StartItem(1681, 1, 2), new StartItem(2301, 1, 16)] : StartItems;
+        var items = (doram ? Conf.StartItemsDoram : Conf.StartItems).Select(i => new StartItem(i.NameId, i.Amount, i.EquipPos));
         ch.CharId = await chars.CreateAsync(ch, items);
         s.Chars.Add(ch);
         conn.Send(new HcAcceptMakechar { Character = ToInfo(ch, Now) });

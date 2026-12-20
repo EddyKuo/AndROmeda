@@ -495,9 +495,9 @@ public static class UnitSkill
             st.ItemIndex = -1;
             var itemId = st.ItemId;
             st.ItemId = 0;
-            if (i < 0 || it is null || it.NameId != itemId || it.Amount < 1 || data.Items.Get(it.NameId) is not { Type: ItemType.DelayConsume })
+            if (i < 0 || it is null || it.NameId != itemId || it.Amount < 1 || data.Items.Get(it.NameId) is not { IsDelayConsume: true } used)
                 return false; // something went wrong, item exploit?
-            if (it.ExpireTime is null) Items.InventoryOps.Delete(p, data, i, 1); // rental items are not consumed until expiration
+            if (it.ExpireTime is null && !used.NoConsume) Items.InventoryOps.Delete(p, data, i, 1); // rental items are not consumed until expiration
             if (!st.SkillItemKeepRequirement) return true;
         }
         if (p.Sc.Has(Status.Sc.Weight90)) { Fail(p, s.Id, SkillFail.WeightOver); return false; } // skill.cpp:8312-8315

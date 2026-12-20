@@ -117,10 +117,10 @@ public sealed class MarketStore(Db db, PlayerStore players) : IMarketStore
 
     /// <summary>mail_timer_sub for mail_return_timer and mail_delete_timer; each mail in its own transaction.</summary>
     // Ported from rathena src/char/int_mail.cpp:248-323 + 508-578 (commit 1c33058), GPL-3.0
-    public IReadOnlyList<MailExpiry> ExpireMails(long nowSeconds) => Run(async c =>
+    public IReadOnlyList<MailExpiry> ExpireMails(long nowSeconds, int returnDays = Mail.ReturnDays, int deleteDays = Mail.DeleteDays) => Run(async c =>
     {
         var result = new List<MailExpiry>();
-        foreach (var (type, limit) in new[] { (Mail.InboxNormal, Mail.ReturnDays), (Mail.InboxReturned, Mail.DeleteDays) })
+        foreach (var (type, limit) in new[] { (Mail.InboxNormal, returnDays), (Mail.InboxReturned, deleteDays) })
         {
             if (limit == 0) continue; // Server is configured to never delete or return mails
             var cutoff = nowSeconds - limit * 24L * 60 * 60;

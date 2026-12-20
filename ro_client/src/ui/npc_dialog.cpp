@@ -97,7 +97,17 @@ void NpcWindow::apply(const ro::protocol::NpcDialog& packet) {
         move_selection(1);
         break;
     }
+    if (wait_ != Wait::none && packet.kind != Kind::say && packet.kind != Kind::clear) ++prompts_;
     dirty_ = true;
+}
+
+std::string NpcWindow::plain_text() const {
+    std::string out;
+    for (const auto& line : lines_) {
+        if (!out.empty()) out += '\n';
+        out += npc_markup::plain(line);
+    }
+    return out;
 }
 
 void NpcWindow::translate_block() {

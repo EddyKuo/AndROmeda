@@ -352,7 +352,7 @@ _ov("KO_JYUMONJIKIRI", weapon_items=[("Dagger", 1201)])
 for _a in ("BA_DISSONANCE", "BD_ENCORE", "CG_HERMODE", "TR_RETROSPECTION"):
     _ov(_a, weapon_items=[("Musical", 1901)], models="樂器 1900 要 Lv160 且限男性，改用 Violin 1901", src="db/re/item_db_equip.yml:18668")
 _ov("BD_ENCORE", setup=["#skill 317", W, W], models="要先演奏過歌曲（skill_id_dance）", src="unit.cpp:2241；skill.cpp:4347")
-_ov("TR_RETROSPECTION", setup=['#heal "SkillAlly"', "@item 11513 3", "#skill 5364", W, W],
+_ov("TR_RETROSPECTION", setup=['#heal "SkillAlly"', "@item 11513 3"], pre_cast=5364,
     models="重放上一首歌，要有組隊時唱過的歌（skill_id_song）", src="skills/*/pronmarch.cpp:16-22")
 _ov("ASC_EDP", weapon_items=[("Katar", 1250)], setup=["@item 678 2"], models="要拿武器、要毒瓶", src="skill.cpp:8484,9481")
 _ov("SHC_POTENT_VENOM", weapon_items=[("Katar", 1250)], setup=["@item 678 2", "#skill 378", W],
@@ -476,6 +476,8 @@ _ov("SG_HATE", expect_extra="ok")
 # Dragon Knight: Demolition only hits a target with the caster's Servant Sign.
 _ov("DK_SERVANT_W_DEMOL", setup=["@useskill 5201 5 self", W, "#pre_skill 5203 mob"],
     models="要 servant，目標身上要有施放者的 SC_SERVANT_SIGN", src="skills/swordman/servantweapondemolition.cpp")
+_ov("DK_SERVANT_W_PHANTOM", setup=["@useskill 5201 5 self", W, "#pre_skill 5203 mob"],
+    models="要 servant，目標身上要有施放者的 SC_SERVANT_SIGN 才有傷害", src="skills/swordman/servantweaponphantom.cpp")
 # The case casts the top level, 4: rathena then only deletes the elemental
 # and sends nothing (skills/mage/spiritcontrol.cpp: elemental_delete, return).
 _ov("SO_EL_CONTROL", expect_extra="ok", server_rule="最高等級 4 只把精靈刪掉，rathena 不送 clif_skill_nodamage（skills/mage/spiritcontrol.cpp），client 收不到 ZC_USE_SKILL；1～3 級才會回")
@@ -803,7 +805,15 @@ def main():
                 link = sl.SOUL_LINK_ID.get(sl.JOB_KEY.get(job, ""), 0)
                 pre = {"skill": link, "aegis": rskills.get(link, {}).get("Name", ""), "status": "Spirit",
                        "by": "ally"}
+            if ov.get("pre_cast"):
+                # cast on the hero after the weapon is worn (skill_sweep.cpp equip_needs): the song needs the instrument
+                pre = {"skill": ov["pre_cast"], "aegis": rskills[ov["pre_cast"]]["Name"], "status": ""}
             setup = list(ov.get("setup", []))
+            # The pre-cast skill pays its own spirit spheres (MO_EXPLOSIONSPIRITS 5). Both used to work only because
+            # ro_server let the GM accounts skip the conditions, or because an earlier case had left them.
+            pre_spheres = ((rskills.get(pre.get("skill"), {}).get("Requires") or {}).get("SpiritSphereCost") or 0) if pre else 0
+            if isinstance(pre_spheres, int) and pre_spheres > 0 and not any(c.startswith("@spiritball") for c in setup):
+                setup.append(f"@spiritball {pre_spheres}")
             cleanup = list(ov.get("cleanup", []))
             if state in ("Elementalspirit", "Elementalspirit2"):
                 # SO_SUMMON_AGNI (skill_db ItemCost Scarlet_Pts) gives sd->ed.

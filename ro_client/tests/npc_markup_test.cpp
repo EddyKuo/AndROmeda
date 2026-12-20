@@ -2,6 +2,7 @@
 // text in angle brackets that is not markup. With a path to twro_text.tsv as
 // the first argument it also checks that no line of the table keeps a tag
 // after parsing.
+#include "ui/npc_dialog.hpp"
 #include "ui/npc_markup.hpp"
 #include "ui/text_colour.hpp"
 
@@ -253,7 +254,18 @@ void readable_colours() {
     check(page.size() == 1 && page[0].color == raw(0x0000FF), "light page keeps the colour");
 }
 
+// "warp ...; close;": the close button without a window is answered, nothing else is.
+void orphan_close() {
+    ro::protocol::NpcDialog packet{};
+    packet.kind = ro::protocol::NpcDialog::Kind::close;
+    check(NpcWindow::orphan_close(packet, false), "a close without a window is answered");
+    check(!NpcWindow::orphan_close(packet, true), "a close with a window waits for the player");
+    packet.kind = ro::protocol::NpcDialog::Kind::say;
+    check(!NpcWindow::orphan_close(packet, false), "a line opens the window");
+}
+
 int main(int argc, char** argv) {
+    orphan_close();
     readable_colours();
     soda_machine();
     links_and_literals();

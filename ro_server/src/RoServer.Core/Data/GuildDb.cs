@@ -101,10 +101,10 @@ public sealed class GuildDb
             var (sname, inf, sp, range) = info.TryGetValue(id, out var i) ? i : (name, 0, Array.Empty<int>(), Array.Empty<int>());
             db._skills[id] = new GuildSkillInfo(id, sname, max, inf, need, sp, range);
         }
-        db.ExpRate = ReadConf(paths, CharConf, "guild_exp_rate") is { } rate && int.TryParse(rate, out var r) ? r : 100;
-        db.NameOption = ReadConf(paths, CharConf, "char_name_option") is { } o && int.TryParse(o, out var opt) ? opt : 0;
-        db.NameLetters = ReadConf(paths, CharConf, "char_name_letters") ?? "";
-        db.EmblemTransparencyLimit = ReadConf(paths, InterConf, "emblem_transparency_limit") is { } l && int.TryParse(l, out var lim) ? lim : 80;
+        db.ExpRate = CharConf.Read(paths, CharFiles, "guild_exp_rate") is { } rate && int.TryParse(rate, out var r) ? r : 100;
+        db.NameOption = CharConf.Read(paths, CharFiles, "char_name_option") is { } o && int.TryParse(o, out var opt) ? opt : 0;
+        db.NameLetters = CharConf.Read(paths, CharFiles, "char_name_letters") ?? "";
+        db.EmblemTransparencyLimit = CharConf.Read(paths, InterFiles, "emblem_transparency_limit") is { } l && int.TryParse(l, out var lim) ? lim : 80;
         return db;
     }
 
@@ -165,26 +165,6 @@ public sealed class GuildDb
         return arr;
     }
 
-    private static readonly string[] CharConf = ["conf/char_athena.conf", "conf/import/char_conf.txt"];
-    private static readonly string[] InterConf = ["conf/inter_athena.conf", "conf/import/inter_conf.txt"];
-
-    /// <summary>
-    /// A "key: value" setting of a rathena conf file and its import (the last one wins). Like config_read's
-    /// sscanf("%[^:]: %[^\r\n]"): spaces after the colon are skipped, the rest of the line is the value.
-    /// </summary>
-    private static string? ReadConf(RathenaPaths paths, string[] files, string key)
-    {
-        string? value = null;
-        foreach (var file in files)
-        {
-            var path = paths.Resolve(file);
-            if (!File.Exists(path)) continue;
-            foreach (var line in File.ReadLines(path))
-            {
-                var m = Regex.Match(line, @"^" + Regex.Escape(key) + @":\s*([^\r\n]*)$");
-                if (m.Success) value = m.Groups[1].Value;
-            }
-        }
-        return value;
-    }
+    private static readonly string[] CharFiles = ["conf/char_athena.conf", "conf/import/char_conf.txt"];
+    private static readonly string[] InterFiles = ["conf/inter_athena.conf", "conf/import/inter_conf.txt"];
 }

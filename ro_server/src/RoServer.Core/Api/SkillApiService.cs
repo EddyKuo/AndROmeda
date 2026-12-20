@@ -197,6 +197,34 @@ internal sealed partial class SkillApiService : ApiServiceBase, ISkillApi
         });
     }
 
+    // Ported from rathena src/map/script.cpp:22869-22896 (BUILDIN_FUNC(setmounting)) (commit 1c33058), GPL-3.0
+    public ApiResult<bool> SetMounting(CallContext ctx)
+    {
+        if (Denied(ctx, "Skill.SetMounting")) return ResultCode.NotPermitted;
+        if (Subject(ctx) is not { } p) return ResultCode.NoSubject;
+        var data = _world.Data;
+        var allRiding = data.StatusChanges.IdOf("SC_ALL_RIDING");
+        if (allRiding < 0) return ResultCode.Unavailable;
+        return OnMapSync(p, () =>
+        {
+            if (!p.OnMap || p.Map is not { } map) return new ApiResult<bool>(ResultCode.Unavailable, false);
+            if ((p.Character.Option & (UnitOption.OptionWugRider | UnitOption.OptionRiding | UnitOption.OptionDragon | UnitOption.OptionMadogear)) != 0)
+            {
+                p.Send(new ZcMsg { MsgId = MsiFailedRidingOverlapped }); // can't mount with one of these
+                return ApiResult<bool>.Success(false);
+            }
+            // SC_HIDING, SC__INVISIBILITY, SC__SHADOWFORM, SC_SUHIDE already disable item usage
+            if (MountBlockers.Any(n => data.StatusChanges.IdOf(n) is var sc and >= 0 && p.Sc.Has(sc))) return ApiResult<bool>.Success(false);
+            if (p.Sc.Has(allRiding)) StatusChange.End(map, p, allRiding); // release mount
+            else StatusChange.Start(map, null, p, allRiding, 10000, 1, StatusChange.Infinite); // mount
+            return ApiResult<bool>.Success(true); // in both cases, return 1
+        });
+    }
+
+    private const ushort MsiFailedRidingOverlapped = 1931; // MSI_FAIELD_RIDING_OVERLAPPED (clif.hpp:625)
+    private static readonly string[] MountBlockers =
+        ["SC_CLOAKING", "SC_CHASEWALK", "SC_CLOAKINGEXCEED", "SC_CAMOUFLAGE", "SC_STEALTHFIELD", "SC__FEINTBOMB"];
+
     public ApiResult<bool> HealAp(CallContext ctx, int ap)
     {
         if (Denied(ctx, "Skill.HealAp")) return ResultCode.NotPermitted;

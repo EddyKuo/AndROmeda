@@ -882,6 +882,10 @@ erDiagram
 | `StartMap` / `StartX` / `StartY` | `prontera` / `156` / `191` | `--add-char` 與無法復原座標時的預設起點 |
 | `PasswordIterations` | `600000` | PBKDF2 迭代次數 |
 | `AutosaveSeconds` | `60` | 角色與 `$` 伺服器變數自動存檔間隔（秒） |
+| `MaxCharacters` | `15` | 每個帳號的角色格數（1–255），rAthena 的 `MAX_CHARS` |
+| `MaxStorage` / `MaxGuildStorage` | `600` / `600` | 個人倉庫（1–3000）與公會倉庫技能 5 級的格數（100–3000），rAthena 的 `MAX_STORAGE`、`MAX_GUILD_STORAGE`；清單超過 900 筆時分成多個封包（`Storage.SendItems`） |
+| `MaxFriends` | `40` | 好友人數（1–200），rAthena 的 `MAX_FRIENDS` |
+| `MaxRateCommand` | `1000` | `@exprate`、`@droprate` 的最大倍數（1–100000） |
 | `LoadNpcs` | `true` | 啟動時載入並放置 NPC 腳本 |
 | `ScriptMode` | `dev` | `dev`（未轉接指令的 NPC 停用放置）或 `strict`（有未轉接即拒絕啟動） |
 | `ContentEnabled` | `true` | 啟動時載入 `RoServer.Content` 新內容 NPC |
@@ -891,6 +895,8 @@ erDiagram
 | `McpDbTools` | `false` | 開放資料庫快照/還原/比對、變數快照、錯誤注入與任務進度等測試用 MCP 工具 |
 | `CompanionServerAi` | `false` | 生命體/傭兵伺服器端後備 AI（預設關，與 rAthena 同由 client AI 控制） |
 | `MinimapBossMarks` | `true` | 同地圖所有 MVP 與 Boss 送到小地圖（`ZC_ROSERVER_BOSS_MARKS` 0x7f00，`Core/World/MapInstance.BossMarks.cs`）；`false` 與 rAthena 相同 |
+
+遊戲數值不放在這裡，沿用 rAthena 的設定檔，自己的值寫在 `data/import/conf/`：`char_conf.txt` 與 `inter_conf.txt` 由 `Core/Data/CharConf.cs` 讀（創角、刪角、信件天數、組隊均分），`battle_conf.txt` 由 `Core/Data/BattleConfig.cs` 讀。各項說明見 [102 §7.1](../../1-guide/102-ro-server-quickstart.md)。
 
 ### 7.2 命令列參數（`Program.cs:1-117`）
 

@@ -175,7 +175,7 @@ public sealed class GmLocalBatch26Tests(ServerFixture f)
 
         Assert.Equal("Character not found.\n@where failed.", (await Run(pid, $"@where {lename}")).Message);
         Assert.Equal($"{pname} prontera 156 191", (await Run(pid, $"@where {pname}")).Message);
-        Assert.Equal("Character not found.\n@where failed.", (await Run(pid, $"@where {pname.ToUpperInvariant()}")).Message); // strncmp
+        Assert.Equal("Character not found.\n@where failed.", (await Run(pid, $"@where {pname.ToLowerInvariant()}")).Message); // strncmp; the name starts with "C", the rest may be digits only
         Assert.Equal($"{adname} prontera 150 150", (await Run(leid, $"@where {adname}")).Message); // who_display_aid
 
         Assert.Equal("No player found.", (await Run(pid, $"@who {lename}")).Message);

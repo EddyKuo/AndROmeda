@@ -66,8 +66,6 @@ public static class ItemUse
         if (!Use(world, map, p, index)) Ack(map, p, index, 0, false); // send an empty ack or the client gets stuck
     }
 
-    private static bool IsDelayConsume(ItemData d) => d.Type == ItemType.DelayConsume;
-
     // Ported from rathena src/map/pc.cpp:6276-6440 (commit 1c33058), GPL-3.0
     /// <summary>pc_isUseitem (the checks this server has data for).</summary>
     public static bool IsUsable(MapInstance map, Player p, ItemData d)
@@ -112,6 +110,8 @@ public static class ItemUse
         !p.Sc.Empty && map.Data is { } data && (p.Sc.All.Any(e => data.StatusChanges.Get(e.Type)?.States.Contains("NoConsumeItem") == true)
             || Status.Manner.Blocks(p, Status.Manner.NoItem));
 
+    private const int ReinsOfMount = 12622; // ITEMID_REINS_OF_MOUNT
+
     // Ported from rathena src/map/pc.cpp:6450-6560 (commit 1c33058), GPL-3.0
     /// <summary>pc_useitem: false when the item cannot be used (the caller acks with failure).</summary>
     public static bool Use(GameWorld world, MapInstance map, Player p, int index)
@@ -128,6 +128,9 @@ public static class ItemUse
         if (it is null || it.NameId == 0 || it.Amount <= 0) return false;
         if (data.Items.Get(it.NameId) is not { } d) return false;
         if (!IsUsable(map, p, d)) return false;
+        // Items with delayed consume are not meant to work while in mounts except reins of mount(12622) (pc.cpp:6492-6504)
+        if (d.IsDelayConsume && (d.Id != ReinsOfMount && ScriptUnits.Options(p, data).Mounting || Sitting.IsSitting(p) || p.Cast.Casting))
+            return false;
 
         var nameId = d.Id;
         var amount = it.Amount;
@@ -135,7 +138,7 @@ public static class ItemUse
         p.SkillState.ItemId = nameId; // sd->itemid / sd->itemindex: itemskill takes a delay-consume item when its skill is cast
         p.SkillState.ItemIndex = index;
         // Check if the item is to be consumed immediately
-        if (IsDelayConsume(d))
+        if (d.IsDelayConsume)
             Ack(map, p, index, amount, true);
         else if (it.ExpireTime is null)
         {

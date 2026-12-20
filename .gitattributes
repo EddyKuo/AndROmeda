@@ -10,8 +10,11 @@ server/*.sh text eol=lf
 /tools/release export-ignore
 # Development process: finished plans, reviews, work logs, test records, build reports.
 /docs/9-archive export-ignore
-/docs/4-status/43-testing/43*.md export-ignore
-/docs/4-status/43-testing/*.tsv export-ignore
+/docs/4-status/41-progress export-ignore
+/docs/4-status/43-testing export-ignore
+/docs/4-status/42-coverage/427-script-disassembly.md export-ignore
+/docs/5-research/52-client/529-client-gap-review.md export-ignore
+/docs/2-dev/23-story/239-fourth-job-quests.md export-ignore
 /docs/3-features/31-render/314-hd-texture-pack-report.md export-ignore
 /docs/3-features/31-render/315-hd-camera-check.md export-ignore
 /docs/2-dev/21-client/215-mcp-checklist.md export-ignore

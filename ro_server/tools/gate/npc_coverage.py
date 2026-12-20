@@ -489,7 +489,7 @@ def main():
     args = ap.parse_args()
     towns = args.towns.split(",")
     base = os.environ.get("RO_GATE_WORK") or os.path.join(dr.ROOT, "build", "gate")
-    work = args.work or os.path.join(base, "npc-coverage", datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    work = os.path.abspath(args.work or os.path.join(base, "npc-coverage", datetime.datetime.now().strftime("%Y%m%d-%H%M%S")))  # the server starts in another folder
     os.makedirs(work, exist_ok=True)
     if not dr.port_open(5440):
         print("SKIP ro_server's PostgreSQL is not running")

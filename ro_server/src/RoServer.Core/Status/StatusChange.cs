@@ -33,6 +33,7 @@ namespace RoServer.Core.Status;
 /// <summary>sc_type values (status.hpp) the server code names; StatusChangeTests checks them against rathena.</summary>
 public static class Sc
 {
+    public const int AllRiding = 592; // SC_ALL_RIDING: the Reins of Mount
     public const int None = -1, Stone = 0, Freeze = 1, Stun = 2, Sleep = 3, Poison = 4, Curse = 5, Silence = 6, Confusion = 7, Blind = 8,
         Bleeding = 9, DPoison = 10, StoneWait = 11, Provoke = 20, Endure = 21, TwoHandQuicken = 22, Concentrate = 23, Hiding = 24, Cloaking = 25,
         EncPoison = 26, PoisonReact = 27, Quagmire = 28, Angelus = 29, Blessing = 30, SignumCrucis = 31, IncreaseAgi = 32, DecreaseAgi = 33,

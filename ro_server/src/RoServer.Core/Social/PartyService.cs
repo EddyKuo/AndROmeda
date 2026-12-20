@@ -75,7 +75,7 @@ public sealed record PartyMemberView(int AccountId, int CharId, string Name, int
 public sealed class PartyService
 {
     /// <summary>inter_athena.conf party_share_level (char server, not a battle setting).</summary>
-    public const int ShareLevel = 15;
+    public int ShareLevel => World.Data.Char.PartyShareLevel;
     /// <summary>MSI_PARTY_MASTER_CHANGE_SAME_MAP for PACKETVER outside 20130807..20130814 (clif.hpp:628).</summary>
     public const ushort MsiPartyMasterChangeSameMap = 2094;
 
@@ -310,7 +310,7 @@ public sealed class PartyService
     }
 
     /// <summary>party_check_exp_share (family share left out).</summary>
-    private static bool CheckExpShare(Party p) => p.Count < 2 || p.MaxLv - p.MinLv <= ShareLevel;
+    private bool CheckExpShare(Party p) => p.Count < 2 || p.MaxLv - p.MinLv <= ShareLevel;
 
     /// <summary>int_party_check_lv: recompute the range; turn even share off when it is broken.</summary>
     private bool CheckLv(Party p)
@@ -921,7 +921,7 @@ public sealed class PartyService
     }
 
     /// <summary>inter_party_fromsql (+ int_party_calc_state). Every member starts offline.</summary>
-    private static Party FromStore(StoredParty s)
+    private Party FromStore(StoredParty s)
     {
         var p = new Party(s.PartyId, s.Name) { Exp = s.Exp != 0 ? 1 : 0, Item = s.Item };
         var i = 0;

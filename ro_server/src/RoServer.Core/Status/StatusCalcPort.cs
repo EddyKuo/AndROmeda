@@ -528,8 +528,12 @@ public sealed class StatusCalcPort(JobDb jobs, ItemDb items, RefineDb refine, Ba
         // GetSpeed(): pc_iscarton slows by (50 - 5 * MC_PUSHCART)% before the status rates (status.cpp:8209-8210)
         if (p.Sc.Has(Sc.PushCart))
             s.Speed += s.Speed * (50 - 5 * Skills.SkillTree.Check(p, Skills.SkillIds.MC_PUSHCART)) / 100;
+        // GetMoveHasteValue2() (status.cpp:8049-8060)
+        var mountHaste = p.Sc.Has(Skills.TaekwonSc.Fusion) || riding || ridingDragon ? 25
+            : Skills.RangerSkills.IsRidingWug(p) ? 15 + 5 * Skills.SkillTree.Check(p, Skills.RangerSkills.RA_WUGRIDER)
+            : p.Sc.Has(Sc.AllRiding) ? conf.Get("rental_mount_speed_boost", 25) : 0;
         var madoSpeed = Skills.MechanicSkills.MadoSpeed(p, s.Speed); // status.cpp:8028-8039: other statuses do not change it
-        s.Speed = StatusChangeCalc.Speed(p.Sc, s.Speed, riding || ridingDragon ? 25 : 0, Skills.SkillTree.Check(p, Skills.SkillIds.RG_TUNNELDRIVE),
+        s.Speed = StatusChangeCalc.Speed(p.Sc, s.Speed, mountHaste, Skills.SkillTree.Check(p, Skills.SkillIds.RG_TUNNELDRIVE),
             castRate: Skills.SageSkills.CastSpeedRate(p), itemSpeed: b.SpeedRate + b.SpeedAddRate); // status_calc_speed
         if (madoSpeed > 0) s.Speed = madoSpeed;
 

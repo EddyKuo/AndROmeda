@@ -1080,6 +1080,12 @@ void ClientApp::update_online() {
                 // shows a link as its name (npc_markup.hpp).
                 (void)game_windows.world_info.npc_line(dialog.message);
             }
+            // "warp ...; close;": the close button comes after the map move took the window away. The script waits for
+            // it (rathena sd->npc_id stays set, so no other NPC answers): press it, there is nothing left to read.
+            if (NpcWindow::orphan_close(dialog, npc_window.place.visible)) {
+                online->dialog_close(dialog.npc);
+                continue;
+            }
             npc_window.apply(dialog);
             gps_dialog(dialog); // gps: the Kafra pages it answers
             using Wait = NpcWindow::Wait;

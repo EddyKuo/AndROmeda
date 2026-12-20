@@ -365,6 +365,10 @@ public sealed class GameData
     public required Status.StatusCalcPort Status { get; init; }
     public AttrFixDb AttrFix { get; init; } = new();
     public SizeFixDb SizeFix { get; init; } = new();
+    /// <summary>conf/char_athena.conf and inter_athena.conf: new characters, deletion, mail days, party share range.</summary>
+    public CharConf Char { get; set; } = CharConf.Default;
+    /// <summary>ServerConfig's sizes (storage, friends, ...), set when the server starts.</summary>
+    public ServerLimits Limits { get; set; } = new();
     public StatPointDb StatPoints { get; init; } = StatPointDb.Formula();
     public LevelPenaltyDb LevelPenalty { get; init; } = LevelPenaltyDb.Empty;
     public MobDb Mobs { get; init; } = new();
@@ -483,6 +487,7 @@ public sealed class GameData
             Status = new Status.StatusCalcPort(jobs, items, refine, battle) { WeaponTypes = weaponTypes, SizeFix = sizeFix, RandomOptions = itemUi.RandomOptions, EnchantGrades = itemUi.EnchantGrades },
             AttrFix = AttrFixDb.Load(paths),
             SizeFix = sizeFix,
+            Char = CharConf.Load(paths, maps.ContainsKey, id => items.Get(id) is not null, m => Console.Error.WriteLine($"char settings: {m}")),
             StatPoints = StatPointDb.Load(paths, battle),
             LevelPenalty = LevelPenaltyDb.Load(paths),
             Mobs = mobs,
@@ -509,7 +514,7 @@ public sealed class GameData
             ItemUi = itemUi,
             ItemGroups = itemGroups,
             Achievements = RoServer.Core.Achievements.AchievementDb.Load(paths, items, mobs),
-            CashShop = RoServer.Core.Economy.CashShopDb.Load(paths, items),
+            CashShop = RoServer.Core.Economy.CashShopDb.Load(paths, items, m => Console.Error.WriteLine($"cash shop: {m}")),
             Skills = skills,
             SkillTree = SkillTreeDb.Load(paths, skills, jobs),
             StatusChanges = StatusDb.Load(paths, skills),

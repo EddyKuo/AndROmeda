@@ -71,12 +71,15 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 `ro_server/` 是用 C#（.NET 10）寫的伺服器，login、char、map 跑在同一個程式裡，資料存在 PostgreSQL。遊戲規則以 rAthena Renewal 為準。遊戲資料和 NPC 腳本直接讀 `upstream/rathena`，協定同樣是 PACKETVER 20260219 Main，所以 `ro_client` 不用改就能連。目前還在開發，正式遊玩請用 rAthena。
 
-目前進度（2026-12-19）：
+目前進度（2026-12-20）：
 
 - 一轉到四轉的技能都做了，其中一部分和 rAthena 同時開起來比對過；做不到的記成可接受的差異並寫明原因（[技能涵蓋](docs/4-status/42-coverage/423-server-skills-coverage.md)）。
 - 普隆德拉、依斯魯得、吉芬、斐揚、夢羅克、艾爾貝塔六個城鎮的 NPC 腳本，自動爬行對話後語句涵蓋率 84.8%、分支 73.2%。
 - 和 rAthena 並排比對過封包，刻意不同的地方列在 [ro_server 和 rAthena 的差異](docs/4-status/42-coverage/426-rathena-diff.md)。還沒比完的是收養（family）情境和幾項要改 rAthena 設定才能比的規則。
-- 自動測試約 6,180 個（Core、Integration、GameApi、Scripting、Protocol 等專案），都在本機跑。
+- 每個職業從初心者到四轉的流程都能自動走一遍，步驟和截圖在 [轉職總覽](docs/1-guide/11-job-change/111-job-change-basics.md)。四轉多半還沒有劇情任務，用 GM 指令轉職；生命締造者的任務是本專案自己寫的。
+- 商城有 2,304 件商品（服飾、租借箱、卷軸、消耗品、坐騎用韁繩），每件 1 點，清單可以自己改，見 [測試商店](docs/1-guide/105-test-shops.md) §6。
+- 角色欄位數、起始道具、倉庫大小、經驗與掉寶倍率等都是設定值，不用改程式，見 [使用說明](docs/1-guide/102-ro-server-quickstart.md) §7。
+- 自動測試約 6,210 個（Core、Integration、GameApi、Scripting、Protocol 等專案），都在本機跑。
 
 啟動方式（先做完[安裝與建置](#安裝與建置)的 1～3，另外要 .NET SDK 10.0.405 以上和 Docker Desktop）：
 
@@ -97,7 +100,7 @@ $srv = 'build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe'
 dist/ro_client.exe --online --host 127.0.0.1 --port 7900
 ```
 
-完整說明見 [ro_server 使用說明](docs/1-guide/102-ro-server-quickstart.md)，怎麼改見 [Server 開發指南](docs/2-dev/22-server/221-server-development.md)，目前做到哪裡見 [開發狀態](docs/4-status/41-progress/411-ro-server-status.md)。
+完整說明見 [ro_server 使用說明](docs/1-guide/102-ro-server-quickstart.md)，怎麼改見 [Server 開發指南](docs/2-dev/22-server/221-server-development.md)。
 
 ## 畫面與特效的改進
 
@@ -476,7 +479,8 @@ server 端怎麼加進 Claude Code、每一級能做什麼，見 [用 MCP 操作
 | 改 server：規則、技能、資料庫 | [Server 開發指南](docs/2-dev/22-server/221-server-development.md) |
 | 兩邊一起改：新封包、同時測試 | [Client 與 Server 共同開發](docs/2-dev/201-client-server-co-development.md) |
 | 加新的 NPC、任務、劇情 | [新增劇情流程](docs/2-dev/23-story/231-adding-story-quests.md) |
-| 查每個職業怎麼從初心者轉到四轉、怎麼自動測試 | [轉職流程與測試](docs/2-dev/23-story/238-job-paths.md) |
+| 查每個職業怎麼轉職，有截圖 | [轉職總覽](docs/1-guide/11-job-change/111-job-change-basics.md) |
+| 自動測試每個職業的轉職流程 | [轉職流程與測試](docs/2-dev/23-story/238-job-paths.md) |
 | 加新物品、魔物、圖檔 | [內容製作指南](docs/2-dev/23-story/233-content-pipeline.md) |
 | 送 PR | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
@@ -494,7 +498,7 @@ flowchart LR
 **隔一段時間再回來開發**，照這個順序：
 
 1. `git pull`，再 `git submodule update --init --recursive`。
-2. 看還有什麼沒做：client 看 [功能索引](docs/3-features/README.md) 和 [覆蓋率](docs/4-status/42-coverage/421-client-coverage.md)，server 看 [現況](docs/4-status/41-progress/411-ro-server-status.md) §6。
+2. 看還有什麼沒做：client 看 [功能索引](docs/3-features/README.md) 和 [覆蓋率](docs/4-status/42-coverage/421-client-coverage.md)，server 看 [技能涵蓋](docs/4-status/42-coverage/423-server-skills-coverage.md) 和 [跟 rAthena 的差異](docs/4-status/42-coverage/426-rathena-diff.md)。
 3. 兩邊都建置一次，跑 `ctest --test-dir build -C Release` 和 `dotnet test ro_server/RoServer.slnx -c Debug`。全部通過再開始改。
 4. 改完再跑一次同樣的測試，並更新文件。GitHub 上的 workflow 只能手動觸發，測試都在自己電腦跑。
 

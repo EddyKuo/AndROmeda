@@ -145,4 +145,20 @@ public sealed class LiveCompare27Tests
         Assert.True(pow > 0, "no POW job bonus at job level 1");
         Assert.Contains(Couples(p, 219), c => c.Plus == pow);
     }
+
+    // pc_jobchange with upper -1, the jobchange buildin's default, keeps nothing of the old job (pc.cpp:10855-10870): a
+    // transcendent third job becomes the fourth job, which has no transcendent form, and can go back to the plain third job.
+    [Theory]
+    [InlineData(4078, 4259)] // JOB_GENETIC_T -> JOB_BIOLO
+    [InlineData(4060, 4252)] // JOB_RUNE_KNIGHT_T -> JOB_DRAGON_KNIGHT
+    [InlineData(4078, 4071)] // JOB_GENETIC_T -> JOB_GENETIC
+    public void AScriptJobChangeTakesTheJobAsGiven(int from, int to)
+    {
+        using var w = new TestWorld();
+        var p = w.AddPlayer("Ju" + Guid.NewGuid().ToString("N")[..6]);
+        var ctx = TestWorld.Npc(p);
+        Assert.True(w.Api.Skill.JobChange(ctx, from).Ok);
+        Assert.True(w.Api.Skill.JobChange(ctx, to).Ok);
+        Assert.Equal(to, (int)p.Character.Class);
+    }
 }

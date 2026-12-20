@@ -1,7 +1,9 @@
 {
-  // Defaults live in src/RoServer.Host/ServerConfig.cs; list only what differs here.
+  // Defaults live in src/RoServer.Bootstrap/ServerConfig.cs; list only what differs here.
+  // Game values (start items, rates, ...) are in data/import/conf/*.txt. All of them: docs/1-guide/102-ro-server-quickstart.md §7.
   "LoginPort": 7900,
   "CharPort": 7121,
   "MapPort": 7122,
+  "MaxCharacters": 30, // character slots of an account; the default is 15, as in rathena
   "Database": "Host=127.0.0.1;Port=5440;Username=ro;Password=ro;Database=ro"
 }

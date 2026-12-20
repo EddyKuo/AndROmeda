@@ -22,7 +22,6 @@
 | [526-gaps-and-research-directions.md](526-gaps-and-research-directions.md) | 目前沒人解開的部分、需要實測確認的矛盾，以及可以往下研究的方向 |
 | [527-localization.md](527-localization.md) | kRO、iRO、tRO 的翻譯方式，以及私服用的 WARP 翻譯 patch、社群翻譯包和伺服器端多語系 |
 | [528-paper-doll.md](528-paper-doll.md) | 紙娃娃系統：角色由哪些 sprite 圖層組成、錨點對齊、繪製順序、調色盤換色，以及做新遊戲時能沿用的部分 |
-| [529-client-gap-review.md](529-client-gap-review.md) | 本專案與其他客戶端的實作差距、證據和 13 項接手驗收 |
 
 ## 一頁結論
 

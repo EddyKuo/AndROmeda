@@ -81,8 +81,10 @@ public sealed class ItemData
     /// <summary>Flags.Container: item->flag.group, a box that hands out an item group (itemdb.cpp:658-669); pc_isUseitem
     /// checks weight and free slots before one is opened (pc.cpp:6392-6415).</summary>
     public bool Container { get; init; }
-    /// <summary>Flags.NoConsume: a DelayConsume item is not taken when used (DELAYCONSUME_NOCONSUME, itemdb.cpp:712-726).</summary>
+    /// <summary>Flags.NoConsume: using the item never takes it (DELAYCONSUME_NOCONSUME, itemdb.cpp:712-726).</summary>
     public bool NoConsume { get; init; }
+    /// <summary>flag.delay_consume > 0 (DELAYCONSUME_TEMP or DELAYCONSUME_NOCONSUME): using the item does not take it at once.</summary>
+    public bool IsDelayConsume => Type == ItemType.DelayConsume || NoConsume;
     /// <summary>Flags.DropAnnounce: item->flag.broadcast, the special item announcement (itemdb.cpp:700-710, Items/SpecialItemBroadcast.cs).</summary>
     public bool DropAnnounce { get; init; }
     /// <summary>Flags.UniqueId: item->flag.guid, each one gets a unique id; dropped for a non-stackable item (itemdb.cpp:671-686).</summary>

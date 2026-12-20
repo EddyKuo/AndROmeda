@@ -9,7 +9,7 @@ namespace RoServer.GameApi;
 public static class ApiVersion
 {
     public const int Major = 0;
-    public const int Minor = 57;
+    public const int Minor = 58;
     public static string Current => $"{Major}.{Minor}";
 }
 

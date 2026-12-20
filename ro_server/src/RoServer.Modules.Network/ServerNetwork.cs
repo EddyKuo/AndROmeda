@@ -20,7 +20,7 @@ public sealed class ServerNetwork : IServerNetwork
         _lengths = PacketLengths.Load(config.Resolve(config.PacketLengths));
         Auth = new AuthRegistry(server.World.WallClock);
         Login = new LoginServer(config, server.Accounts, Auth);
-        Char = new CharServer(config, server.Chars, Auth);
+        Char = new CharServer(config, server.Chars, Auth, server.World.Data);
         Map = new MapServer(config, server.World, Auth, server.Chars, server.Players, server.Gm, server.Api);
         server.World.SaveThen = Map.SaveInBackground; // intif_storage_save before the vending window (Core/Items/Vending.cs)
         // chrif_req_login_operation (the macro detector's ban)

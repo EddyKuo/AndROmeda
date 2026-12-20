@@ -39,7 +39,6 @@
 | 526 | [缺口與研究方向](52-client/526-gaps-and-research-directions.md) | 待驗證的事 |
 | 527 | [在地化](52-client/527-localization.md) | kRO、iRO、tRO 的翻譯方式 |
 | 528 | [紙娃娃系統](52-client/528-paper-doll.md) | 角色外觀怎麼組成 |
-| 529 | [跨客戶端差距](52-client/529-client-gap-review.md) | 各專案做了什麼、我們缺什麼 |
 
 ## 53 Server 研究
 
@@ -52,17 +51,6 @@
 | 533 | [資料、設定與腳本](53-server/533-data-config-scripting.md) | 兩個模擬器的做法 |
 | 534 | [缺口與研究方向](53-server/534-gaps-and-research-directions.md) | 不一致的地方 |
 | 535 | [M1B 封包表](53-server/535-m1b-packets-20260219.md) | 登入到進地圖，PACKETVER 20260219 |
-
-## 54 C# 伺服器研究
-
-| 編號 | 文件 | 內容 |
-| --- | --- | --- |
-| 541 | － | 工作量拆解 |
-| 542 | － | 由 client 反推要做哪些封包 |
-| 543 | － | 相近的專案 |
-| 544 | － | 資料表與遷移 |
-| 545 | － | 方案比較 |
-| 546 | － | 測試方案與 MCP |
 
 ## 55 參考專案筆記
 

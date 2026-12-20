@@ -387,7 +387,10 @@ Json ClientApp::control_state(const Json& request) {
             Json options = Json(Json::Array{});
             for (const auto& option : npc_window.options()) options.push(option);
             out.set("npc", Json(Json::Object{{"id", int(npc_window.npc())}, {"wait", waits[int(npc_window.wait())]},
-                                             {"selected", npc_window.selected()}, {"options", options}}));
+                                             {"selected", npc_window.selected()}, {"options", options},
+                                             {"text", npc_window.plain_text()}, {"prompts", int(npc_window.prompts())},
+                                             {"frame", Json(Json::Array{double(npc_window.place.x), double(npc_window.place.y),
+                                                                        double(npc_window.width()), double(npc_window.height())})}}));
         }
         // npc-links: the clickable link labels of the NPC window, with the
         // point to click (logical pixels).

@@ -80,6 +80,95 @@ public sealed class M5Tests(ServerFixture f)
         Assert.Equal(1, await ScalarAsync<int>("SELECT count1 FROM achievement WHERE char_id = @cid AND id = 128001", new { cid }));
     }
 
+    // data/import/db/item_cash.yml: rathena's own list is empty
+    [Fact]
+    public void TheShippedCashShopFillsEveryTabWithItemsThatExist()
+    {
+        var data = f.Server.World.Data;
+        var warnings = new List<string>();
+        var shop = CashShopDb.Load(data.Paths!, data.Items, warnings.Add);
+        Assert.Empty(warnings);
+        Assert.Equal(Enumerable.Range(0, (int)CashShopTab.Sale).Select(t => (CashShopTab)t), shop.Tabs.Select(t => t.Tab));
+        Assert.True(shop.Tabs.Sum(t => t.Items.Count) > 2300);
+    }
+
+    [Fact]
+    public async Task EveryRentalBoxOfTheCashShopOpens()
+    {
+        var (c, cid, _) = await EnterAsync();
+        await using var close = c;
+        var ctx = new CallContext(Caller.System, cid);
+        var data = f.Server.World.Data;
+        await f.Server.Gm.RunAsync(Caller.Gm(1, 99), cid, "@blvl 200");
+        var closed = new List<string>();
+        foreach (var (box, _) in CashShopDb.Load(data.Paths!, data.Items).Tabs.Single(t => t.Tab == CashShopTab.Rental).Items)
+        {
+            await f.Server.Gm.RunAsync(Caller.Gm(1, 99), cid, "@clearitem");
+            await f.Server.Gm.RunAsync(Caller.Gm(1, 99), cid, $"@item {box}");
+            var index = f.Server.Api.Player.GetDetail(ctx, cid).Value!.Items.Single(i => i.ItemId == box).Index;
+            var got = false;
+            for (var i = 0; i < 60 && !got; i++)
+            {
+                if (i % 5 == 0) await c.Map!.SendAsync(new CzUseItem2 { Index = (ushort)(index + 2), Aid = c.Aid }); // again: item_use_interval refuses quick uses
+                await Task.Delay(50);
+                var items = f.Server.Api.Player.GetDetail(ctx, cid).Value!.Items;
+                got = items.Count > 0 && items.All(x => x.ItemId != box);
+            }
+            if (!got) closed.Add(data.Items.Get(box)!.AegisName);
+        }
+        Assert.Empty(closed);
+    }
+
+    [Fact]
+    public async Task TheReinsOfMountStayAndMountAndDismount()
+    {
+        const int reins = 12622; // Boarding_Halter: Flags.NoConsume, "setmounting();"
+        var (c, cid, live) = await EnterAsync();
+        await using var close = c;
+        var ctx = new CallContext(Caller.System, cid);
+        Task Gm(string command) => f.Server.Gm.RunAsync(Caller.Gm(1, 99), cid, command);
+        bool Mounted() => f.Server.Api.Unit.Options(ctx).Value!.Mounting;
+        int Index(int id) => f.Server.Api.Player.GetDetail(ctx, cid).Value!.Items.Single(i => i.ItemId == id).Index;
+        async Task<bool> Use(int id, Func<bool> done)
+        {
+            await c.Map!.SendAsync(new CzUseItem2 { Index = (ushort)(Index(id) + 2), Aid = c.Aid });
+            for (var i = 0; i < 20 && !done(); i++) await Task.Delay(50);
+            await Task.Delay(150); // item_use_interval
+            return done();
+        }
+        await Gm($"@item {reins}");
+        Assert.Equal(Core.Status.Sc.AllRiding, f.Server.World.Data.StatusChanges.IdOf("SC_ALL_RIDING"));
+        var onFoot = live.Status.Speed;
+        Assert.True(await Use(reins, Mounted));
+        Assert.Equal(onFoot * 75 / 100, live.Status.Speed); // rental_mount_speed_boost 25
+        Assert.Equal(1, f.Server.Api.Player.GetDetail(ctx, cid).Value!.Items.Single(i => i.ItemId == reins).Amount);
+        Assert.True(await Use(reins, () => !Mounted()));
+        Assert.Equal(onFoot, live.Status.Speed);
+        Index(reins); // still there
+
+        live.SkillState.Sitting = true; // pc_useitem: not while sitting
+        Assert.False(await Use(reins, Mounted));
+        live.SkillState.Sitting = false;
+
+        // an item whose skill takes it (12887 Infinite Flywing, itemskill AL_TELEPORT): never taken either
+        await Gm("@item 12887");
+        var from = (live.X, live.Y);
+        await c.Map!.SendAsync(new CzUseItem2 { Index = (ushort)(Index(12887) + 2), Aid = c.Aid });
+        var run = ZcAutorunSkill.Decode(await c.Map.ExpectAsync(ZcAutorunSkill.PacketId)); // the client casts it at once
+        await c.Map.SendAsync(new CzUseSkill2 { SkillId = run.SkillId, SkillLv = run.SkillLv, TargetId = c.Aid });
+        for (var i = 0; i < 60 && (live.X, live.Y) == from; i++) await Task.Delay(50);
+        Assert.NotEqual(from, (live.X, live.Y));
+        Index(12887);
+
+        live.Character.Option |= 0x00200000; // OPTION_WUGRIDER: 15 + 5 * RA_WUGRIDER
+        Assert.Equal(onFoot * 85 / 100, f.Server.World.Data.Status.Calc(live).Speed);
+        live.Character.Option &= ~0x00200000;
+
+        live.Character.Option |= 0x20; // OPTION_RIDING: no second mount
+        Assert.False(f.Server.Api.Skill.SetMounting(ctx).Value);
+        Assert.False(Mounted());
+    }
+
     [Fact]
     public async Task CashShopPurchaseIsOneWrite()
     {
@@ -94,7 +183,9 @@ public sealed class M5Tests(ServerFixture f)
         var open = ZcSeCashshopOpen.Decode(await c.Map.ExpectAsync(ZcSeCashshopOpen.PacketId));
         Assert.Equal(100u, open.CashPoints);
         await c.Map.SendAsync(new CzReqSchedulerCashitem());
-        var list = ZcAckSchedulerCashitem.Decode(await c.Map.ExpectAsync(ZcAckSchedulerCashitem.PacketId));
+        ZcAckSchedulerCashitem list; // one packet a tab
+        do list = ZcAckSchedulerCashitem.Decode(await c.Map.ExpectAsync(ZcAckSchedulerCashitem.PacketId));
+        while (list.TabNum != (short)CashShopTab.Scrolls);
         Assert.Contains(list.Items, i => i.ItemId == (uint)potion);
 
         await c.Map.SendAsync(new CzSePcBuyCashitemList

@@ -227,6 +227,24 @@ public sealed class PartyTests
         Assert.Equal(2u, opt.ExpOption); // the leader sees the refusal (exp field 2)
     }
 
+    [Fact]
+    public async Task ThePartyShareRangeAndTheFriendLimitAreSettings()
+    {
+        var s = new SocialEnv();
+        s.Env.Data.Char = new CharConf { PartyShareLevel = 16 };
+        s.Env.Data.Limits = new ServerLimits { MaxFriends = 1 };
+        var a = s.Add(30, 30, out _);
+        var b = s.Add(31, 30, out _, baseLevel: 17);
+        var c = s.Add(31, 31, out _);
+        var id = await s.Party(a, b);
+        s.Parties.ChangeOption(a, 1, null);
+        Assert.Equal(1, s.Parties.Get(id)!.Exp); // 16 levels apart
+        Assert.True(s.Hub.Friends.Add(a, b.Character.Name));
+        Assert.True(s.Hub.Friends.Reply(b, a.AccountId, 1));
+        Assert.False(s.Hub.Friends.Add(a, c.Character.Name));
+        Assert.Equal([b.CharId], s.Hub.Friends.List(a).Select(f => f.CharId));
+    }
+
     private static FloorItem Drop(RewardEnv env, int x, int y, int first) =>
         env.Run(() => FloorItems.Add(env.Map, env.Data, new InventoryItem { NameId = 909, Amount = 1 }, 1, x, y,
             first, 0, 0, 0, null, true, Dir.Center, BlType.Pc, new ScriptedRandom()))!;

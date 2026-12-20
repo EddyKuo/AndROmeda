@@ -18,8 +18,8 @@ namespace RoServer.Core.Social;
 
 public sealed class FriendService
 {
-    /// <summary>MAX_FRIENDS (src/common/mmo.hpp).</summary>
-    public const int MaxFriends = 40;
+    /// <summary>MAX_FRIENDS (src/common/mmo.hpp), a setting here. It only stops new friends: a longer list stays.</summary>
+    private int MaxFriends => _hub.World.Data.Limits.MaxFriends;
 
     private readonly Lock _gate = new();
     private readonly SocialHub _hub;
@@ -44,7 +44,7 @@ public sealed class FriendService
         {
             var friends = SocialState.Of(p).Friends;
             friends.Clear();
-            friends.AddRange(list.Take(MaxFriends));
+            friends.AddRange(list);
         }
     }
 

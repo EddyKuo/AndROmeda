@@ -23,7 +23,7 @@
 | 改 server | [221](2-dev/22-server/221-server-development.md) |
 | 新增劇情 | [231](2-dev/23-story/231-adding-story-quests.md) |
 | 劇情參考的網站 | [236](2-dev/23-story/236-quest-sources.md) |
-| 看還有什麼沒做 | [411](4-status/41-progress/411-ro-server-status.md)、[421](4-status/42-coverage/421-client-coverage.md) |
+| 看還有什麼沒做 | [421](4-status/42-coverage/421-client-coverage.md) |
 
 ## 編號規則
 
@@ -49,6 +49,20 @@
 | 105 | [本機伺服器的免費服飾商店與商城](1-guide/105-test-shops.md) |
 | 106 | [Server／Client 版本對照表](1-guide/106-version-matrix.md) |
 | 107 | [用 MCP 操作 client 與 server](1-guide/107-mcp.md) |
+
+**11 job-change**
+
+| 編號 | 文件 |
+| --- | --- |
+| 111 | [轉職總覽、新手與轉生](1-guide/11-job-change/111-job-change-basics.md) |
+| 112 | [劍士系的轉職流程](1-guide/11-job-change/112-swordman.md) |
+| 113 | [魔法師系的轉職流程](1-guide/11-job-change/113-mage.md) |
+| 114 | [弓箭手系的轉職流程](1-guide/11-job-change/114-archer.md) |
+| 115 | [服事系的轉職流程](1-guide/11-job-change/115-acolyte.md) |
+| 116 | [商人系的轉職流程](1-guide/11-job-change/116-merchant.md) |
+| 117 | [盜賊系的轉職流程](1-guide/11-job-change/117-thief.md) |
+| 118 | [跆拳系的轉職流程](1-guide/11-job-change/118-taekwon.md) |
+| 119 | [其他擴充職業的轉職流程](1-guide/11-job-change/119-expanded.md) |
 
 ### 2 開發
 
@@ -148,13 +162,6 @@
 
 ### 4 現況與測試
 
-**41 progress**
-
-| 編號 | 文件 |
-| --- | --- |
-| 411 | [ro_server 現況：建置、執行、測試與待辦](4-status/41-progress/411-ro-server-status.md) |
-| 412 | [ro_client 已完成的系統總表](4-status/41-progress/412-client-systems.md) |
-
 **42 coverage**
 
 | 編號 | 文件 |
@@ -165,7 +172,6 @@
 | 424 | [ro_server 技能單元涵蓋表](4-status/42-coverage/424-server-skill-units-coverage.md) |
 | 425 | [ro_server 物品加成（bonus）涵蓋表](4-status/42-coverage/425-server-item-bonus-coverage.md) |
 | 426 | [ro_server 與上游 rAthena 差異分析](4-status/42-coverage/426-rathena-diff.md) |
-| 427 | [V2 腳本反組譯比對（M0-9）](4-status/42-coverage/427-script-disassembly.md) |
 
 ### 5 研究
 
@@ -200,7 +206,6 @@
 | 526 | [缺口、待驗證事項與可能的研究方向](5-research/52-client/526-gaps-and-research-directions.md) |
 | 527 | [在地化：kRO、iRO、tRO 的翻譯方式](5-research/52-client/527-localization.md) |
 | 528 | [紙娃娃系統：角色外觀怎麼由多層 sprite 組成](5-research/52-client/528-paper-doll.md) |
-| 529 | [跨客戶端實作差距與接手清單](5-research/52-client/529-client-gap-review.md) |
 
 **53 server**
 

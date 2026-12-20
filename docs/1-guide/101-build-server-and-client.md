@@ -241,7 +241,7 @@ Move-Item -LiteralPath build/appearance_db.json.tmp -Destination build/appearanc
 | 背景音樂 | 把合法取得的音樂資料放進 `assets/twro/BGM/`，啟動加 `--bgm-dir assets/twro/BGM`。 BGM 操作（未公開） |
 | twRO 怪物名、NPC 名稱及對話 | 產生 `build/twro_text.tsv`。 [twRO 文字產生流程](../3-features/34-text/341-twro-text.md) |
 | 物品冷卻提示 | 產生 `build/item_delay_db.tsv`，放在外觀表旁。 [物品延遲資料](../3-features/32-skills/327-cooldown-fan.md) |
-| 任務、寵物、附魔、導航等視窗資料 | 依功能產生對應 TSV。 [工具手冊](103-tools-usage.md) · [客戶端系統](../4-status/41-progress/412-client-systems.md) |
+| 任務、寵物、附魔、導航等視窗資料 | 依功能產生對應 TSV。 [工具手冊](103-tools-usage.md) |
 
 ## 5. 確認 Client 與 Server 能正常運作
 

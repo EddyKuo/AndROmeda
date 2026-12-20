@@ -98,8 +98,7 @@ public static class Permissions
         ["Npc.Get"] = _ => true,
         ["Npc.Find"] = _ => true,
         // @shownpc / @hidenpc (atcommand.cpp:5302-5352) call npc_enable like enablenpc / disablenpc
-        ["Npc.SetView"] = c => c.Kind is CallerKind.System or CallerKind.NpcScript or CallerKind.Content
-                               || (c.Kind == CallerKind.Gm && c.GmLevel >= 10),
+        ["Npc.SetView"] = c => c.Kind == CallerKind.System || ScriptGmOrControl(c),
         ["Admin.Kick"] = c => c.Kind == CallerKind.System || (c.Kind == CallerKind.Gm && c.GmLevel >= 10) || (c.Kind == CallerKind.Mcp && c.Mcp == McpLevel.Admin),
         ["Admin.Who"] = c => c.Kind is CallerKind.System or CallerKind.Gm or CallerKind.Mcp,
         ["Admin.CommandList"] = c => c.Kind is CallerKind.System or CallerKind.Gm or CallerKind.Mcp,

@@ -19,6 +19,7 @@ public sealed class PermissionTests
     [InlineData("Player.Online",         "YYYYYYYYY")]
     [InlineData("Movement.Warp",         "YYY.YY.YY")]
     [InlineData("Movement.SetSavePoint", "YYY.YY.YY")]
+    [InlineData("Npc.SetView",           "YYY.YY.YY")] // @shownpc / @hidenpc from chat and from MCP gm_command
     [InlineData("Player.GetDetail",      "YYYYYYYYY")]
     [InlineData("Player.ReadParam",      "YYYYYYYYY")]
     [InlineData("Player.HasPermission",  "YYYYYYYYY")]

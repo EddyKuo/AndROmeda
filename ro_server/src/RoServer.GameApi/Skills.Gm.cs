@@ -54,6 +54,12 @@ public partial interface ISkillApi
     ApiResult<bool> ToggleCashMount(CallContext ctx, Func<bool, string?>? notice = null);
 
     /// <summary>
+    /// setmounting (script.cpp:22869-22896), the Reins of Mount: SC_ALL_RIDING on, or off when it is on. Value false: the
+    /// subject rides its job's own mount (the client gets a message) or is cloaked or camouflaged (0.58).
+    /// </summary>
+    ApiResult<bool> SetMounting(CallContext ctx);
+
+    /// <summary>
     /// @healap (atcommand.cpp:1429-1455): 0 fills AP (status_percent_heal 100), above 0 heals that much, below 0 takes it.
     /// Value: AP changed (false: already full, msg 823).
     /// </summary>

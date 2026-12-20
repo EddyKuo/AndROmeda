@@ -36,6 +36,11 @@ public:
     [[nodiscard]] const std::string& input() const { return input_; }
     // Applies a server packet.
     void apply(const ro::protocol::NpcDialog& packet);
+    // A close button without a window: a script that warps first and closes
+    // then. apply() ignores it, but the server still waits for the answer.
+    [[nodiscard]] static bool orphan_close(const ro::protocol::NpcDialog& packet, bool window_shown) {
+        return packet.kind == ro::protocol::NpcDialog::Kind::close && !window_shown;
+    }
     // The player answered (next, menu choice or input): hide the buttons
     // until the server says more; after "next" the page is cleared.
     void answered();
@@ -46,6 +51,11 @@ public:
     void move_selection(int step);
     [[nodiscard]] int selected() const { return selected_; }
     [[nodiscard]] const std::vector<std::string>& options() const { return options_; } // clientfix E: control state
+    // job-path-shots (control state): the lines of the page without markup, and
+    // how many prompts (next, close, menu, input) came since the start, so a
+    // script can tell a new page from the one it has answered.
+    [[nodiscard]] std::string plain_text() const;
+    [[nodiscard]] std::uint32_t prompts() const { return prompts_; }
 
     [[nodiscard]] int width() const;
     [[nodiscard]] int height() const;
@@ -72,6 +82,7 @@ private:
     std::size_t block_start_ = 0;
     std::string input_;
     int selected_ = 0;
+    std::uint32_t prompts_ = 0; // kept by reset()
     bool clear_on_say_ = false;
     bool dirty_ = true;
     ro::RasterImage image_;

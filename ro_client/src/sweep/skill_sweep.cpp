@@ -567,6 +567,8 @@ void Driver::equip_needs(Frame& frame, const PlanRow& row) {
         online.skills().contains(std::uint16_t(row.pre_skill)) &&
         !(row.pre_status > 0 && online.statuses.contains(std::uint32_t(row.pre_status)))) {
         queue("#skill " + std::to_string(row.pre_skill), 1500);
+        // No status to show that it worked (a song, a summon): wait out its cast time.
+        if (row.pre_status == 0) queue("@heal", 1200), queue("@heal", 1200);
         // The pre-cast can spend the spheres the row needs: MO_EXPLOSIONSPIRITS
         // takes all 5 before MO_EXTREMITYFIST (skill_consume_requirement).
         if (row.spheres > 0) {

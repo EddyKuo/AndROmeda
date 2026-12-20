@@ -119,7 +119,7 @@ NPC 對話、NPC 名、怪物名在 `tools/twro_text/tables/*.tsv`，格式見 [
 ## 7. 隔一段時間再回來
 
 1. 看 [客戶端功能索引](../../3-features/README.md)：每個功能怎麼做、還缺什麼。
-2. 看 [覆蓋率](../../4-status/42-coverage/421-client-coverage.md) 和 [審查與接手](../../4-status/README.md) 找沒做完的項目。
+2. 看 [覆蓋率](../../4-status/42-coverage/421-client-coverage.md) 找沒做完的項目。
 3. 照 §2 完整建置、跑一次測試，確認手上的環境是好的，再開始改。
 
 [回操作手冊](../../1-guide/README.md)

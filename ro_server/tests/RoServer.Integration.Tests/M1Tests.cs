@@ -55,6 +55,70 @@ public sealed class M1Tests(ServerFixture f)
         }
     }
 
+    [Fact] // MaxCharacters: the slots the client is told, the last one it may fill, and a list longer than its page of 15
+    public async Task TheNumberOfCharacterSlotsIsASetting()
+    {
+        var before = f.Config.MaxCharacters;
+        f.Config.MaxCharacters = 17;
+        try
+        {
+            var user = await f.NewEmptyAccountAsync();
+            await using (var c = new TestClient(f))
+            {
+                Assert.Null(await c.LoginAsync(user, "secret"));
+                await c.EnterCharAsync();
+                Assert.Equal((byte)17, c.CharList!.Total);
+                for (byte slot = 0; slot < 17; slot++)
+                {
+                    await c.Char!.SendAsync(new ChMakeChar { CharName = TestClient.Str($"S{slot:d2}{user[1..8]}"), Slot = slot, HairStyle = 1, Job = 0, Sex = 0 });
+                    Assert.Equal(slot, HcAcceptMakechar.Decode(await c.Char.ExpectAsync(HcAcceptMakechar.PacketId)).Character.CharNum);
+                }
+                await c.Char!.SendAsync(new ChMakeChar { CharName = TestClient.Str("S17" + user[1..8]), Slot = 17, HairStyle = 1, Job = 0, Sex = 0 });
+                Assert.Equal((byte)3, HcRefuseMakechar.Decode(await c.Char.ExpectAsync(HcRefuseMakechar.PacketId)).Error);
+            }
+            f.Config.MaxCharacters = 15; // lowered again: the characters past it are still there and can be played
+            await using var again = new TestClient(f);
+            await again.EnterMapAsync(user, slot: 16);
+            Assert.Equal(17, again.CharList!.Characters.Count);
+        }
+        finally { f.Config.MaxCharacters = before; }
+    }
+
+    // Core/Data/CharConf.cs (conf/char_athena.conf and its import)
+    [Fact]
+    public async Task WhatANewCharacterStartsWithIsASetting()
+    {
+        var data = f.Server.World.Data;
+        var before = data.Char;
+        data.Char = new RoServer.Core.Data.CharConf
+        {
+            StartPoints = [new("prontera", 150, 150)], StartItems = [new(501, 7, 0)], StartZeny = 1234, StartStatusPoints = 60,
+            NameMinLength = 6, DeleteDelaySeconds = 0,
+        };
+        try
+        {
+            var user = await f.NewEmptyAccountAsync();
+            await using var c = new TestClient(f);
+            Assert.Null(await c.LoginAsync(user, "secret"));
+            await c.EnterCharAsync();
+            await c.Char!.SendAsync(new ChMakeChar { CharName = TestClient.Str("Abcd5"), Slot = 0, HairStyle = 1, Job = 0, Sex = 0 });
+            Assert.Equal((byte)0xFF, HcRefuseMakechar.Decode(await c.Char.ExpectAsync(HcRefuseMakechar.PacketId)).Error);
+            await c.Char.SendAsync(new ChMakeChar { CharName = TestClient.Str("Set" + user[1..8]), Slot = 0, HairStyle = 1, Job = 0, Sex = 0 });
+            var made = HcAcceptMakechar.Decode(await c.Char.ExpectAsync(HcAcceptMakechar.PacketId)).Character;
+            Assert.Equal((1234, (short)60), (made.Money, made.Jobpoint));
+            var row = (await f.Server.Chars.GetAsync((int)made.Gid))!;
+            Assert.Equal(("prontera", (short)150, (short)150), (row.LastMap, row.LastX, row.LastY));
+            await using (var db = await f.Db.OpenAsync())
+                Assert.Equal((501, 7), await Dapper.SqlMapper.QuerySingleAsync<(int, int)>(db, "SELECT nameid, amount FROM item WHERE char_id = @id", new { id = (int)made.Gid }));
+            // no waiting time: it can be deleted at once
+            await c.Char.SendAsync(new ChDeleteChar3Reserved { Cid = made.Gid });
+            Assert.Equal(0u, HcDeleteChar3Reserved.Decode(await c.Char.ExpectAsync(HcDeleteChar3Reserved.PacketId)).Date);
+            await c.Char.SendAsync(new ChDeleteChar3 { Cid = made.Gid });
+            Assert.Equal(1u, (uint)HcDeleteChar3.Decode(await c.Char.ExpectAsync(HcDeleteChar3.PacketId)).Result);
+        }
+        finally { data.Char = before; }
+    }
+
     // char_check_char_name (char.cpp:1334-1390) + chclif_createnewchar_refuse (char_clif.cpp:1208-1232): a name in
     // UTF-8 (bytes 0x80-0xBF are not control characters for iscntrl in the C locale) is accepted; a control
     // character or a leading '#' is refused with 0xFF. ro_server used to refuse every Chinese name with 1, which the

@@ -92,7 +92,7 @@ public interface IMarketStore
     /// older than mail_delete_days are deleted; at most MAIL_ITERATION_SIZE of each per run, each one atomically.
     /// Returns what happened so the online players can be told.
     /// </summary>
-    IReadOnlyList<MailExpiry> ExpireMails(long nowSeconds);
+    IReadOnlyList<MailExpiry> ExpireMails(long nowSeconds, int returnDays = Mail.ReturnDays, int deleteDays = Mail.DeleteDays);
 }
 
 /// <summary>
@@ -143,13 +143,13 @@ public sealed class MemoryMarketStore(Func<string, Player?>? online = null) : IM
     /// <summary>Characters that exist (the JOINs on `char` in mail_timer_sub); null: every id.</summary>
     public Func<int, bool>? CharacterExists { get; set; }
 
-    public IReadOnlyList<MailExpiry> ExpireMails(long nowSeconds)
+    public IReadOnlyList<MailExpiry> ExpireMails(long nowSeconds, int returnDays = Mail.ReturnDays, int deleteDays = Mail.DeleteDays)
     {
         // Ported from rathena src/char/int_mail.cpp:248-323 + 508-578 (commit 1c33058), GPL-3.0
         var result = new List<MailExpiry>();
         lock (_mails)
         {
-            foreach (var (type, limit) in new[] { (Mail.InboxNormal, Mail.ReturnDays), (Mail.InboxReturned, Mail.DeleteDays) })
+            foreach (var (type, limit) in new[] { (Mail.InboxNormal, returnDays), (Mail.InboxReturned, deleteDays) })
             {
                 if (limit == 0) continue; // never delete or return mails
                 var cutoff = nowSeconds - limit * 24L * 60 * 60;

@@ -227,7 +227,7 @@ public static class StatusChangeCalc
         + Skills.HomunSSkills.MaxHpRate(sc); // SC_ANGRIFFS_MODUS, SC_EQC (3224-3225, 3254-3255)
 
     /// <summary>status_calc_speed for these statuses and the item speed bonus (no cart, no Madogear here).</summary>
-    /// <param name="mountHaste">GetMoveHasteValue2 for a player: 25 on a Peco or dragon (status.cpp:8052-8053).</param>
+    /// <param name="mountHaste">GetMoveHasteValue2 for a player: 25 on a Peco or dragon, the warg, the Reins of Mount (status.cpp:8049-8060).</param>
     /// <param name="tunnelDrive">RG_TUNNELDRIVE level: hidden, the slow value is 120 - 6 * lv (status.cpp:8062-8063).</param>
     /// <param name="freeCast">SA_FREECAST level while casting: the rate is 175 - 5 * lv (status.cpp:8040-8044).</param>
     /// <param name="castRate">The rate while casting (SageSkills.CastSpeedRate: Free Cast or LG_EXEEDBREAK), 0 = not casting;

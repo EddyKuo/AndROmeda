@@ -1,6 +1,6 @@
 # 102 自研伺服器 ro_server 使用說明
 
-這份說明 ro_server 怎麼建置、怎麼啟動、怎麼建帳號，以及怎麼用 `ro_client` 連上去玩。ro_server 是用 C# 寫的 RO 伺服器，login、char、map 三個服務跑在同一個程式裡。資料存在 PostgreSQL，遊戲資料和 NPC 腳本直接讀 `upstream/rathena`（Renewal），協定是 `PACKETVER 20260219` Main。開發細節見 [ro_server 現況](../4-status/41-progress/411-ro-server-status.md)，目前做到哪裡見 交接紀錄（未公開）。
+這份說明 ro_server 怎麼建置、怎麼啟動、怎麼建帳號，以及怎麼用 `ro_client` 連上去玩。ro_server 是用 C# 寫的 RO 伺服器，login、char、map 三個服務跑在同一個程式裡。資料存在 PostgreSQL，遊戲資料和 NPC 腳本直接讀 `upstream/rathena`（Renewal），協定是 `PACKETVER 20260219` Main。怎麼改程式見 [Server 開發指南](../2-dev/22-server/221-server-development.md)，做到哪裡見 [技能涵蓋](../4-status/42-coverage/423-server-skills-coverage.md)。
 
 以下指令都在 repo 根目錄（`<repo>`）用 PowerShell 執行。
 
@@ -88,7 +88,7 @@ $grfs += 'assets/twro/data.grf'
 
 ## 7. 設定檔
 
-預設讀 `ro_server/conf/ro_server.json`，只需要寫跟預設值不同的項目。完整的預設值在 `ro_server/src/RoServer.Host/ServerConfig.cs`。
+預設讀 `ro_server/conf/ro_server.json`，只需要寫跟預設值不同的項目。完整的預設值在 `ro_server/src/RoServer.Bootstrap/ServerConfig.cs`。
 
 | 欄位 | 預設 | 說明 |
 | --- | --- | --- |
@@ -96,11 +96,39 @@ $grfs += 'assets/twro/data.grf'
 | `BindIp`／`PublicIp` | `127.0.0.1` | 要讓區網其他電腦連，`BindIp` 設 `0.0.0.0`，`PublicIp` 設本機的區網 IP |
 | `ServerName` | `ro_server` | 選伺服器畫面顯示的名稱 |
 | `Database` | `Host=127.0.0.1;Port=5440;...;Database=ro` | PostgreSQL 連線字串 |
-| `StartMap`／`StartX`／`StartY` | `prontera` 156,191 | `--add-char` 建立的角色從哪裡開始。用 client 創角的不看這裡，固定從船艙 `iz_int` 開始 |
+| `StartMap`／`StartX`／`StartY` | `prontera` 156,191 | `--add-char` 建立的角色從哪裡開始。用 client 創角的看 7.1 的 `start_point` |
 | `AutosaveSeconds` | 60 | 自動存檔間隔（秒） |
+| `MaxCharacters` | 15 | 每個帳號的角色格數，1–255。`conf/ro_server.json` 設成 30，選角畫面每 15 格一頁。改完要重啟伺服器 |
+| `MaxStorage` | 600 | 個人倉庫可以放幾種道具，1–3000 |
+| `MaxGuildStorage` | 600 | 公會倉庫技能 5 級時的格數，100–3000。基本 100 格，其餘分成 5 份，每升一級多一份 |
+| `MaxFriends` | 40 | 好友人數，1–200。好友視窗沒有捲軸，人數多時會超出畫面 |
+| `MaxRateCommand` | 1000 | `@exprate`、`@droprate` 可以輸入的最大倍數，1–100000 |
 | `McpEnabled` | false | 開 server MCP，讓 AI 工具查伺服器狀態（也可以加 `--mcp` 參數） |
 
 要同時跑另一份設定（例如測試用的資料庫），用 `--config 檔案路徑`。
+
+倉庫或好友上限調低時，已經存在的道具和好友都會保留，只是不能再增加。
+
+### 7.1 遊戲數值
+
+這些設定沿用 rAthena 的名稱和格式，放在 `ro_server/data/import/conf/`。每行寫一個 `名稱: 數值`，沒寫的就用 rAthena 的值。改完要重啟伺服器。**不要去改 `rathena` 資料夾裡的原始檔。**
+
+| 檔案 | 設定 | 目前的值 | 說明 |
+| --- | --- | --- | --- |
+| `char_conf.txt` | `start_point` | `iz_int,18,26` | 新角色的起點：地圖,x,y。用 `:` 隔開可以寫好幾個，會隨機選一個 |
+| | `start_point_doram` | `lasa_fild01,48,297` | 貓族新角色的起點 |
+| | `start_items` | `1201,1,2:2301,1,16` | 起始道具：編號,數量,裝備位置。放背包就寫 0。這裡是穿在身上的短劍和棉襯衫 |
+| | `start_items_doram` | `1681,1,2:2301,1,16` | 貓族的起始道具 |
+| | `start_zeny` | 0 | 起始金錢 |
+| | `char_name_min_length` | 4 | 角色名稱最短幾個位元組。中文一個字是 3 個位元組 |
+| | `char_del_delay` | 86400 | 申請刪除角色後要等幾秒才能刪，0 是不用等 |
+| | `mail_return_days` | 15 | 信件放幾天後退回給寄件人，0 是不退回 |
+| | `mail_delete_days` | 15 | 退回的信件放幾天後刪除，0 是不刪除 |
+| `inter_conf.txt` | `start_status_points` | 48 | 新角色的能力點數 |
+| | `party_share_level` | 15 | 隊伍均分經驗時，最高和最低等級可以差幾級 |
+| `battle_conf.txt` | rAthena `conf/battle/*.conf` 的設定 | rAthena 的值 | 經驗、掉寶、死亡懲罰、攻速上限、寵物、公會等。`base_exp_rate: 1000` 就是 10 倍經驗。ro_server 還沒有用到全部的設定，改了沒有作用時，可以在 `ro_server/src` 搜尋那個名稱 |
+
+格式寫錯，或地圖、道具不存在時，啟動畫面會出現 `char settings:` 開頭的訊息，那一項不會生效。
 
 ## 8. 常見問題
 
@@ -118,6 +146,5 @@ ro_server 已經可以正常遊玩：打怪、組隊、公會、交易、商店�
 
 - 魔物技能 2026-12-14 起照 `mob_skill_db` 施放，MVP 會召喚手下，Fabre 會變身，Poring 會撿地上的東西。還沒跟 rAthena 逐一比對過封包，個別 NPC 技能的細節可能不一樣，見 [技能移植範圍](../4-status/42-coverage/423-server-skills-coverage.md)〈魔物技能〉。
 - 鐵匠、鍊金、跆拳道沒有名聲排行，排行加成不會生效。
-- 少數技能和特效還跟 rAthena 不一樣，清單見 ro_server 技能全測（未公開） §2。
-
-其他待辦見 [ro_server 現況](../4-status/41-progress/411-ro-server-status.md) §6。
+- 少數技能和特效還跟 rAthena 不一樣，見 [跟 rAthena 的差異](../4-status/42-coverage/426-rathena-diff.md)。
+- 道具還沒有冷卻時間，例如坐騎用韁繩（3 秒）、伊甸園徽章（20 分鐘）、蒲公英戒指（1 小時）可以連續使用。

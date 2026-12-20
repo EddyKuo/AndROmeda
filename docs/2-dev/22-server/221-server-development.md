@@ -102,7 +102,7 @@ pwsh ro_server/tools/gate/gate.ps1 -Quick                             # 送出�
 
 ## 7. 隔一段時間再回來
 
-1. 看 [ro_server 現況](../../4-status/41-progress/411-ro-server-status.md) §6 的待辦，還有 [技能涵蓋](../../4-status/42-coverage/423-server-skills-coverage.md)。
+1. 看 [技能涵蓋](../../4-status/42-coverage/423-server-skills-coverage.md)。
 2. 更新 `upstream/rathena` 前先讀 [上游版本](../../5-research/501-repos.md)。換版本會影響封包長度表、資料和一部分測試的預期值，要當成獨立的工作做。
 3. 跑一次 `dotnet test`，全部通過再開始改。
 

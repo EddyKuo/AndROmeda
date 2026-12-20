@@ -43,7 +43,7 @@ public sealed partial class GuildService
                 if (items is null || MapSearch(guildId) is not { } g) return;
                 if (!_storages.ContainsKey(guildId))
                 {
-                    var box = new GuildStorageBox { GuildId = guildId, MaxAmount = GuildStorage.MaxFor(g) };
+                    var box = new GuildStorageBox { GuildId = guildId, MaxAmount = GuildStorage.MaxFor(g, world.Data.Limits.MaxGuildStorage) };
                     for (var i = 0; i < items.Count; i++) items[i].Index = i;
                     box.Items.AddRange(items);
                     _storages[guildId] = box;
@@ -74,7 +74,7 @@ public sealed partial class GuildService
         {
             if (MapSearch(guildId) is not { } g) return null;
             if (_storages.TryGetValue(guildId, out var loaded)) return loaded; // loaded meanwhile (LoadStorage)
-            var box = new GuildStorageBox { GuildId = guildId, MaxAmount = GuildStorage.MaxFor(g) };
+            var box = new GuildStorageBox { GuildId = guildId, MaxAmount = GuildStorage.MaxFor(g, world.Data.Limits.MaxGuildStorage) };
             for (var i = 0; i < items.Count; i++) items[i].Index = i;
             box.Items.AddRange(items);
             _storages[guildId] = box;

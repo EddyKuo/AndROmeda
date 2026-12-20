@@ -1,6 +1,7 @@
 // Settings from conf/ro_server.json (docs/2-dev/22-server/227-csharp-server-prd.md §4.4).
 // Every field has a default, so the file only lists what differs.
 using System.Text.Json;
+using RoServer.Core.Data;
 
 namespace RoServer.Bootstrap;
 
@@ -22,6 +23,33 @@ public sealed class ServerConfig
     public int StartY { get; set; } = 191;
     public int PasswordIterations { get; set; } = 600_000;
     public int AutosaveSeconds { get; set; } = 60;
+    /// <summary>
+    /// Character slots of an account, 1..255 (the packets carry one byte). The default is rathena's MAX_CHARS for this
+    /// PACKETVER (src/common/mmo.hpp:66-73); the client shows 15 a page. Lowering it hides no character that exists.
+    /// </summary>
+    public int MaxCharacters { get => _maxCharacters; set => _maxCharacters = Math.Clamp(value, 1, byte.MaxValue); }
+    private int _maxCharacters = 15;
+    /// <summary>
+    /// Kinds of items in the account storage, 1..3000 (rathena MAX_STORAGE, 600). Lowered, the items that are already
+    /// there stay and can be taken out.
+    /// </summary>
+    public int MaxStorage { get => _maxStorage; set => _maxStorage = Math.Clamp(value, 1, ServerLimits.StorageCap); }
+    private int _maxStorage = 600;
+    /// <summary>The guild storage at skill level 5, 100..3000 (rathena MAX_GUILD_STORAGE, 600); each level gives a fifth of what is above 100.</summary>
+    public int MaxGuildStorage { get => _maxGuildStorage; set => _maxGuildStorage = Math.Clamp(value, 100, ServerLimits.StorageCap); }
+    private int _maxGuildStorage = 600;
+    /// <summary>Friends of a character, 1..200 (rathena MAX_FRIENDS, 40). Lowered, nobody is removed.</summary>
+    public int MaxFriends { get => _maxFriends; set => _maxFriends = Math.Clamp(value, 1, 200); }
+    private int _maxFriends = 40;
+    /// <summary>The highest number @exprate and @droprate take, 1..100000.</summary>
+    public int MaxRateCommand { get => _maxRateCommand; set => _maxRateCommand = Math.Clamp(value, 1, 100_000); }
+    private int _maxRateCommand = 1000;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public ServerLimits Limits => new()
+    {
+        MaxStorage = MaxStorage, MaxGuildStorage = MaxGuildStorage, MaxFriends = MaxFriends, MaxRateCommand = MaxRateCommand,
+    };
     /// <summary>Load and place the NPC files at start (M3).</summary>
     public bool LoadNpcs { get; set; } = true;
     /// <summary>§6.5: "dev" places NPCs that use commands without an adapter disabled; "strict" refuses to start.</summary>
@@ -81,8 +109,14 @@ public sealed class ServerConfig
 
     public string Resolve(string path) => Path.GetFullPath(Path.Combine(BaseDir, path));
 
+    /// <summary>
+    /// Reads path, or conf/ro_server.json when it is null. A path that was asked for and is not there is an error: the
+    /// built-in defaults would quietly run the tool or the server on the live database "ro".
+    /// </summary>
     public static ServerConfig Load(string? path)
     {
+        if (path is not null && !File.Exists(path))
+            throw new FileNotFoundException($"configuration file not found: {Path.GetFullPath(path)}", path);
         var baseDir = FindServerRoot();
         path ??= Path.Combine(baseDir, "conf", "ro_server.json");
         var config = File.Exists(path)

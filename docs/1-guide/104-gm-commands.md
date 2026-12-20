@@ -39,7 +39,7 @@
 | 轉職與成長 | `@jobchange 1`、`@baselevelup`、`@joblevelup`、`@statuspoint`、`@skillpoint`、`@stat_all`、`@trait_all`、`@resetstat`、`@resetskill`、`@reset`、`@zeny`、`@cash`、`@points`。 |
 | 戰鬥、技能、生死 | `@heal`、`@healap`、`@die`、`@alive`、`@raise`、`@raisemap`、`@allskill`、`@useskill`、`@displayskill`、`@displayskillcast`、`@displayskillunit`、`@resetcooltime`、`@monsterignore`。 |
 | 生怪、清場、掉寶 | `@mobinfo 1002`、`@monster 1002 5`、`@mobsearch`、`@showmobs`、`@whodrops`、`@whereis`、`@killmonster <地圖>`（有掉落）、`@killmonster2`（無掉落）、`@cleanmap`、`@cleanarea`、`@autoloot`、`@autolootitem`。驗證地面掉落時先關自動拾取。 |
-| 全服倍率（只有 `ro_server` 有） | `@exprate 100` 讓經驗變 100 倍（魔物、MVP、任務），`@droprate 100` 讓掉寶變 100 倍。範圍 1～1000，`1` 是原本的倍率，不加數字會顯示目前倍率。馬上生效，不寫入設定檔，server 重開後回到原本倍率。每種物品的掉落率最高 100%。 |
+| 全服倍率（只有 `ro_server` 有） | `@exprate 100` 讓經驗變 100 倍（魔物、MVP、任務），`@droprate 100` 讓掉寶變 100 倍。範圍 1～1000（上限可以用設定檔的 `MaxRateCommand` 改），`1` 是原本的倍率，不加數字會顯示目前倍率。馬上生效，不寫入設定檔，server 重開後回到原本倍率。每種物品的掉落率最高 100%。 |
 | 經驗、倍率、地圖規則 | `@showexp`、`@showrate`、`@rates`、`@mapflag`、`@mapinfo`、`@setbattleflag`、`@reloadmobdb`。比對全服倍率、每圖規則、角色加成與實測結果。變更倍率後要確認是否重載魔物資料。 |
 | 移動與存檔 | `@warp prontera 156 191`、`@where`、`@jump`、`@jumpto`、`@tonpc`、`@recall`、`@save`、`@load`、`@speed`、`@addwarp`。 |
 | 外觀、特效與音效 | `@model`、`@dye`、`@changelook`、`@changedress`、`@bodystyle`、`@costume`、`@disguise`、`@undisguise`、`@size`、`@effect`、`@misceffect`、`@sound`、`@snow`、`@fog`、`@clearweather`。 |

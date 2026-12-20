@@ -104,7 +104,7 @@ if (addChar >= 0)
     var y = (short)(args.Length > addChar + 5 ? int.Parse(args[addChar + 5]) : config.StartY);
     var row = new CharacterRow
     {
-        AccountId = account.AccountId, CharNum = (short)Enumerable.Range(0, 15).First(n => existing.All(c => c.CharNum != n)),
+        AccountId = account.AccountId, CharNum = (short)Enumerable.Range(0, config.MaxCharacters).First(n => existing.All(c => c.CharNum != n)),
         Name = args[addChar + 2], Str = 5, Agi = 5, Vit = 5, Int = 5, Dex = 5, Luk = 5,
         MaxHp = 40, Hp = 40, MaxSp = 11, Sp = 11, Hair = 1,
         LastMap = map, LastX = x, LastY = y, SaveMap = map, SaveX = x, SaveY = y, Sex = account.Sex == "F" ? "F" : "M",

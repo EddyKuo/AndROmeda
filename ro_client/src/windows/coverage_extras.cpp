@@ -430,6 +430,9 @@ bool CoverageExtras::handle(std::span<const std::uint8_t> p, double now_ms) {
         return true;
     }
     case zc_progress_cancel: // onProgressBarStop
+        // The server waits for CZ_PROGRESS here too (clif_parse_progressbar, "Check if the progress was canceled"):
+        // without it the script never ends and every NPC answers "busy".
+        if (progress_on_) outbox_.push_back(only(cz_progress));
         progress_on_ = false;
         return true;
     case zc_ack_status_gm: { // Main.js onGMCheckStatus (stats of /check NAME)

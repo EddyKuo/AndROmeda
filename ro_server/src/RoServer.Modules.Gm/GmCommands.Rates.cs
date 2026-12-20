@@ -8,7 +8,8 @@ namespace RoServer.Modules.Gm;
 
 public sealed partial class GmCommands
 {
-    private const int MaxRate = 1000;
+    /// <summary>The highest rate the commands take (ServerConfig.MaxRateCommand).</summary>
+    public int MaxRate { get; init; } = 1000;
 
     private static readonly string[] ExpFlags = ["base_exp_rate", "job_exp_rate", "mvp_exp_rate", "quest_exp_rate"];
 
@@ -20,7 +21,7 @@ public sealed partial class GmCommands
         "item_rate_mvp",
     ];
 
-    /// <summary>@exprate / @droprate {&lt;1-1000&gt;}; without a number it shows the rate.</summary>
+    /// <summary>@exprate / @droprate {&lt;1-MaxRate&gt;}; without a number it shows the rate.</summary>
     private Result RateCommand(CallContext ctx, string command, string typed, string message)
     {
         if (!NpcFileAllowed(ctx, command, typed)) return new(false, M(246)); // Your GM level doesn't authorize you to perform this action.
@@ -33,7 +34,7 @@ public sealed partial class GmCommands
             if (!now.Ok) return Failed(new(now.Code));
             return new(true, $"{what} rate: x{(now.Value / 100.0).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}. Change it with @{command} <1-{MaxRate}>.");
         }
-        if (!int.TryParse(text, System.Globalization.NumberStyles.None, null, out var times) || times is < 1 or > MaxRate)
+        if (!int.TryParse(text, System.Globalization.NumberStyles.None, null, out var times) || times < 1 || times > MaxRate)
             return new(false, $"Usage: @{command} <1-{MaxRate}> (1 is the normal rate)");
         for (var i = 0; i < flags.Length; i++)
         {

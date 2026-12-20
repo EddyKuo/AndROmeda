@@ -1,6 +1,6 @@
 // Ported from rathena src/map/script.cpp (commit 1c33058), GPL-3.0: BUILDIN_FUNC(consumeitem) 23351-23411,
 // checkoption 10526-10539, checkcart 10623-10635, checkfalcon 10668-10680, checkriding 10708-10720, checkwug 10746-10758,
-// checkmadogear 10765-10777, checkdragon 22803-22813, ismounting 22857-22867 (the pc_is* macros of pc.hpp:1181-1212 and
+// checkmadogear 10765-10777, checkdragon 22803-22813, ismounting 22857-22867, setmounting 22869-22896 (the pc_is* macros of pc.hpp:1181-1212 and
 // e_option of status.hpp:3023-3063), setunittitle 19944-19964 and unitwarp 20075-20101.
 // These run in item scripts too (the subject is the item's player), so they use the host's Game API, not an NPC host.
 using RoServer.GameApi;
@@ -63,6 +63,19 @@ public sealed class Checkoption : IScriptCommand
             _ => o.Mounting, // ismounting: SC_ALL_RIDING
         };
         st.PushInt(on ? 1 : 0);
+        return true;
+    }
+}
+
+/// <summary>setmounting({&lt;char id&gt;}): the all-jobs mount on or off; 1, or 0 when the player cannot mount.</summary>
+public sealed class Setmounting : IScriptCommand
+{
+    public IReadOnlyList<string> Names { get; } = ["setmounting"];
+
+    public bool Run(ScriptState st)
+    {
+        if (!st.Vm.CharId2Sd(st, 2, "buildin_setmounting", out var cid) || CommandApi.Api(st) is not { } api) return false;
+        st.PushInt(api.Skill.SetMounting(CommandApi.Context(st, cid)) is { Ok: true, Value: true } ? 1 : 0);
         return true;
     }
 }

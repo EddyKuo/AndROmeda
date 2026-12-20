@@ -1,0 +1,12 @@
+// ro_server's own values for rAthena's conf/char_athena.conf (read after it, the last value of a key wins).
+// Restart the server after a change. Keys ro_server reads: start_point, start_point_doram, start_items,
+// start_items_doram, start_zeny, char_name_min_length, char_del_delay, mail_return_days, mail_delete_days,
+// guild_exp_rate, char_name_option, char_name_letters. start_status_points and party_share_level go in inter_conf.txt.
+
+// Where a new character starts: map,x,y (several, separated by ':', are picked at random).
+start_point: iz_int,18,26
+
+// What a new character gets: item,amount,equip position (0 = in the bag), separated by ':'.
+// Without rAthena's third one, 23484 (First aid Box): twRO's item table does not have it. A twRO novice gets the
+// starter gear and potions from the Academy Receptionist.
+start_items: 1201,1,2:2301,1,16

@@ -68,7 +68,7 @@ public static class Mail
     /// <summary>mail_inbox_type (mmo.hpp:642-646).</summary>
     public const byte InboxNormal = 0, InboxAccount = 1, InboxReturned = 2;
     // char_athena.conf defaults (char.cpp:2821-2823, conf/char_athena.conf:287-303): the char server's mail timers
-    public const int ReturnDays = 15, DeleteDays = 15;
+    public const int ReturnDays = 15, DeleteDays = 15; // the defaults; the settings are GameData.Char
     public const bool ReturnEmpty = true;
     /// <summary>MAIL_ITERATION_SIZE (mmo.hpp:202-204): mails returned or deleted per timer run.</summary>
     public const int IterationSize = 100;
@@ -163,11 +163,12 @@ public static class Mail
     {
         var st = MailState.Of(p);
         var now = nowSeconds ?? WallClock.Of(p).UnixSeconds();
+        var conf = (p.Map ?? p.PendingMap)?.Data?.Char ?? CharConf.Default;
         var entries = new List<ZcAckMailList3Sub>();
         foreach (var msg in st.Inbox.AsEnumerable().Reverse())
         {
             if (msg.Id < 1) continue;
-            var deletion = ScheduledDeletion(msg);
+            var deletion = ScheduledDeletion(msg, conf.MailReturnDays, conf.MailDeleteDays);
             if (deletion > 0 && deletion <= now) continue;
             var mailType = TypeText; // Normal letter
             if (msg.Zeny > 0) mailType |= TypeZeny; // Mail contains zeny
@@ -194,10 +195,10 @@ public static class Mail
     /// mail_delete_days after it came back; 0 when neither applies.
     /// </summary>
     // Ported from rathena src/char/int_mail.cpp:187-193 (commit 1c33058), GPL-3.0
-    public static long ScheduledDeletion(MailMessage msg) => msg.Type switch
+    public static long ScheduledDeletion(MailMessage msg, int returnDays = ReturnDays, int deleteDays = DeleteDays) => msg.Type switch
     {
-        InboxNormal when ReturnDays > 0 => msg.Time + ReturnDays * 24L * 60 * 60,
-        InboxReturned when DeleteDays > 0 => msg.Time + DeleteDays * 24L * 60 * 60,
+        InboxNormal when returnDays > 0 => msg.Time + returnDays * 24L * 60 * 60,
+        InboxReturned when deleteDays > 0 => msg.Time + deleteDays * 24L * 60 * 60,
         _ => 0,
     };
 
@@ -248,7 +249,7 @@ public static class Mail
     // Ported from rathena src/map/intif.cpp:2477-2567 (commit 1c33058), GPL-3.0
     public static IReadOnlyList<MailExpiry> RunExpiry(GameWorld world, long nowSeconds)
     {
-        var done = world.Market.ExpireMails(nowSeconds);
+        var done = world.Market.ExpireMails(nowSeconds, world.Data.Char.MailReturnDays, world.Data.Char.MailDeleteDays);
         foreach (var e in done)
         {
             if (world.OnlineByChar(e.ReceiverId) is { } rp && (rp.Map ?? rp.PendingMap) is { } map)

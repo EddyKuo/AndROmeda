@@ -136,6 +136,12 @@ int main() {
     extras.tick(3000);
     const auto done = extras.take_outbox();
     check(done.size() == 1 && done[0][0] == 0xf1 && !extras.progress(3000), "CZ_PROGRESS when finished");
+    const std::uint8_t cancel[]{0xf2, 0x02};
+    extras.handle(progress, 4000);
+    check(extras.handle(cancel, 4500), "ZC_PROGRESS_CANCEL handled");
+    extras.tick(9000);
+    const auto stopped = extras.take_outbox();
+    check(stopped.size() == 1 && stopped[0][0] == 0xf1 && !extras.progress(4600), "one CZ_PROGRESS when cancelled");
 
     // /bangbang turns the sprite direction clockwise and sends the server's direction.
     check(extras.command("/bangbang", {"Me", "prontera", 1, 2, 0}), "/bangbang consumed");

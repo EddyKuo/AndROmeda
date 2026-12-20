@@ -16,7 +16,7 @@ public partial interface ISkillApi
     /// <summary>The subject's skill tree. NoSubject when the subject is offline.</summary>
     ApiResult<IReadOnlyList<SkillEntry>> GetSkills(CallContext ctx);
     /// <summary>
-    /// pc_jobchange (@jobchange, jobchange buildin): job is a JOB_* id, upper 0 normal / 1 trans / 2 baby (-1 keeps it).
+    /// pc_jobchange (@jobchange, jobchange buildin): job is a JOB_* id, upper 1 makes it trans, 2 baby; 0 and -1 take it as given.
     /// InvalidArgument for an unknown job, Unavailable when the change is refused (same job, job not allowed).
     /// </summary>
     ApiResult JobChange(CallContext ctx, int job, int upper = -1);

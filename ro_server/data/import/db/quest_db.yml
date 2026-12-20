@@ -1,0 +1,45 @@
+# ro_server's own quests (PRD §3.2 #30), read in place of rAthena's db/import/quest_db.yml.
+# Format: upstream/rathena/db/re/quest_db.yml. The client shows its own text for an id (quest_db.tsv); Title is for us.
+#
+# 8606-8623: Genetic -> Biolo (src/RoServer.Content/Npcs/BioloJobQuest.cs), twRO's own quest ids.
+Header:
+  Type: QUEST_DB
+  Version: 3
+
+Body:
+  - Id: 8606
+    Title: "Search the Dump"
+  - Id: 8607
+    Title: "Report to Ardina"
+  - Id: 8608
+    Title: "Ardina's New Request (1)"
+  - Id: 8609
+    Title: "Ardina's New Request (2)"
+  - Id: 8610
+    Title: "The Litterer"
+  - Id: 8611
+    Title: "Gregor's Question"
+  - Id: 8612
+    Title: "Mandragora Incubator (1)"
+  - Id: 8613
+    Title: "Plant Design"
+  - Id: 8614
+    Title: "Plant Design"
+  - Id: 8615
+    Title: "Plant Design"
+  - Id: 8616
+    Title: "Answer of Volume 1"
+  - Id: 8617
+    Title: "Answer of Volume 2"
+  - Id: 8618
+    Title: "Answer of Volume 3"
+  - Id: 8619
+    Title: "Answer of Volume 4"
+  - Id: 8620
+    Title: "Answer of Volume 5"
+  - Id: 8621
+    Title: "The Boundary"
+  - Id: 8622
+    Title: "Mandragora Incubator (2)"
+  - Id: 8623
+    Title: "Ardina Again"

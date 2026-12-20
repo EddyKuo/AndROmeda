@@ -15,6 +15,7 @@ public sealed class GmModule : IGmCommands
         {
             StatusId = name => data.StatusChanges.IdOf(name),
             CanUseCommand = data.Groups.Loaded ? data.Groups.CanUseCommand : null, // groups.yml by command name
+            MaxRate = data.Limits.MaxRateCommand, // @exprate, @droprate
             WallClock = world.WallClock, // @jailfor / @jailtime (GmCommands.Jail.cs)
         };
         Router = new PluginCommandRouter(data.Groups, api, Commands, data.Messages); // L2 plugin commands first (none: GmCommands)

@@ -406,7 +406,7 @@ public static class Cart
         if (VendingState.Of(p).Prevend > 0) return;
         var index = storageClientIndex - 1;
         // storage_canGetItem
-        if (index < 0 || index >= Storage.MaxStorage) return;
+        if (index < 0) return;
         var it = sst.Items.FirstOrDefault(i => i.Index == index);
         if (it is null || it.NameId <= 0 || amount < 1 || amount > it.Amount) return;
 
@@ -415,7 +415,7 @@ public static class Cart
         {
             flag = Add(p, data, it, amount);
             if (flag != AddItemResult.Success) return false;
-            Storage.DelItem(p, sst, index, amount);
+            Storage.DelItem(p, data, sst, index, amount);
             return true;
         });
         if (!ok)

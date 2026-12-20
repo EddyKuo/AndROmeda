@@ -594,7 +594,7 @@ def main():
         print(f"SKIP docker rAthena is not running (127.0.0.1:{RATHENA['login']}/{RATHENA['map']}); start it with docker compose -f server/docker-compose.yml up -d")
         return SKIP
     base = os.environ.get("RO_GATE_WORK") or os.path.join(ROOT, "build", "gate")
-    work = args.work or os.path.join(base, "diff", datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    work = os.path.abspath(args.work or os.path.join(base, "diff", datetime.datetime.now().strftime("%Y%m%d-%H%M%S")))  # the server starts in another folder
     os.makedirs(work, exist_ok=True)
     bins, why = stage(work)
     if bins is None:

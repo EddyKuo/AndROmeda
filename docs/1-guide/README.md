@@ -12,4 +12,20 @@
 | 106 | [版本對照表](106-version-matrix.md) | 伺服器、client、封包版本與實測紀錄 |
 | 107 | [用 MCP 操作 client 與 server](107-mcp.md) | 讓 Claude Code 等 AI 工具看遊戲狀態、操作 client、管理伺服器 |
 
+## 11 轉職流程
+
+每個職業從初學者到四轉的步驟，附遊戲截圖。
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 111 | [轉職總覽、新手與轉生](11-job-change/111-job-change-basics.md) | 20 條路線的總表、每一段的條件、轉生怎麼做 |
+| 112 | [劍士系](11-job-change/112-swordman.md) | 盧恩龍爵、帝國聖衛軍 |
+| 113 | [魔法師系](11-job-change/113-mage.md) | 禁咒魔導士、元素支配者 |
+| 114 | [弓箭手系](11-job-change/114-archer.md) | 風鷹狩獵者、天籟頌者、樂之舞靈 |
+| 115 | [服事系](11-job-change/115-acolyte.md) | 樞機主教、聖裁者 |
+| 116 | [商人系](11-job-change/116-merchant.md) | 機甲神匠、生命締造者 |
+| 117 | [盜賊系](11-job-change/117-thief.md) | 十字影武、深淵追跡者 |
+| 118 | [跆拳系](11-job-change/118-taekwon.md) | 天帝、契靈士 |
+| 119 | [其他擴充職業](11-job-change/119-expanded.md) | 流浪忍者、疾風忍者、夜行使、終極初學者、魂靈師 |
+
 [回文件總索引](../README.md)

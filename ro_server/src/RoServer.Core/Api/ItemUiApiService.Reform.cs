@@ -19,7 +19,7 @@ internal sealed partial class ItemUiApiService
         if (id == 0) return null; // Called outside of an item script without item id
         var index = ItemUse.CurrentItemIndex(p);
         var it = p.Inventory.FirstOrDefault(i => i.Index == index);
-        if (it is null || _world.Data.Items.Get(it.NameId) is not { Type: ItemType.DelayConsume }) return null;
+        if (it is null || _world.Data.Items.Get(it.NameId) is not { IsDelayConsume: true }) return null;
         return (id, index);
     }
 
