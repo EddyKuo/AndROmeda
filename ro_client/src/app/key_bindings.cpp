@@ -174,6 +174,8 @@ const std::vector<ShortcutDef>& KeyBindings::defs() {
         // smooth58: unit sprite smoothing on / off (graphics_option::toggle_smooth_sprites);
         // Alt+F10 is in neither ShortCutControls.js nor ScreenShot.js.
         {"SmoothSprites", "人物平滑切換（本專案）", alt(SDLK_F10)},
+        // Element icons over monsters (graphics_option::toggle_mob_elements); free in the same two files.
+        {"MobElements", "魔物屬性圖示切換（本專案）", alt(SDLK_F9)},
     };
     return list;
 }

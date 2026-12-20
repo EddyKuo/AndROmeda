@@ -23,6 +23,7 @@ struct GraphicsOptions {
     // smooth58: shown as 「人物平滑」 (on = !pixel_perfect), flipped by
     // Alt+F10 and /smooth (toggle_smooth_sprites); the key stays pixelPerfectSprites.
     bool pixel_perfect = true;
+    bool mob_elements = true; // this client's own: element icons over monsters (339-mob-elements.md), Alt+F9, /element
     bool performance = false; // performanceMode: scene at 75 %, units and effects past view_area cells skipped
     int view_area = 14;       // 4..20
     bool bloom = false;
@@ -104,6 +105,8 @@ bool apply_command(const std::string& line, GraphicsOptions& g, std::string& rep
 // smooth58: unit sprite smoothing on <-> off (pixel_perfect flipped, version
 // bumped); reply is the chat line 「人物平滑：開」 / 「人物平滑：關」. Always true.
 bool toggle_smooth_sprites(GraphicsOptions& g, std::string& reply);
+// Element icons over monsters on <-> off, as toggle_smooth_sprites; also "/element", "/element on", "/element off".
+bool toggle_mob_elements(GraphicsOptions& g, std::string& reply);
 // The chat line for the current state.
 [[nodiscard]] std::string smooth_sprites_line(const GraphicsOptions& g);
 } // namespace graphics_option
@@ -120,7 +123,8 @@ public:
         hd2d, vignette, vignette_strength, grading, warm_cool, tone_map, bloom_mips, smooth_camera, dialog_camera,
         camera_shake, fov,
         // hd2d phase 2
-        dof, dof_strength, dof_aperture, dof_tilt, ambient_dust, ambient_beams, ambient_auto
+        dof, dof_strength, dof_aperture, dof_tilt, ambient_dust, ambient_beams, ambient_auto,
+        mob_elements
     };
     ui::Panel panel;
     GraphicsOptions options;

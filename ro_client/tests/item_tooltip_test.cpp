@@ -84,6 +84,24 @@ int main() {
     require(shown.size() == 3 && shown[1] == "卡片：波利卡片、卡片 4002", "card names");
     require(shown.size() == 3 && shown[2] == "隨機屬性 2 項", "random options");
 
+    // Enchants lie past the item's own card slots; each comes with its effect.
+    const auto effect = [](std::uint32_t id) {
+        return id == 4001   ? std::string("LUK+1，完全迴避+1。\n_\n系列 : 卡片\n裝置 : 鎧甲\n重量 : 1")
+               : id == 4714 ? std::string("INT+5。\n^ffffff_^000000")
+                            : std::string("^32CD32MATK+10^000000\n\n精煉+7時，MATK再+10。");
+    };
+    const auto enchant_name = [](std::uint32_t id) {
+        return id == 4001 ? std::string("波利卡片") : id == 4714 ? std::string("INT+5。") : std::string("魔法力量");
+    };
+    const auto in = sockets({4001, 0, 313093, 4714}, 1, enchant_name, effect);
+    require(in.size() == 3 && !in[0].enchant && in[1].enchant && in[2].enchant, "one card, two enchants");
+    require(in.size() == 3 && socket_title(in[0]) == "卡片：波利卡片" && socket_title(in[1]) == "附魔：魔法力量", "titles");
+    require(in.size() == 3 && in[0].effects == std::vector<std::string>{"LUK+1，完全迴避+1。"}, "a card's effect only");
+    require(in.size() == 3 && in[1].effects == std::vector<std::string>{"MATK+10", "精煉+7時，MATK再+10。"},
+            "an enchant's effect, no colours or blank rows");
+    require(in.size() == 3 && in[2].effects.empty(), "an effect that repeats the name is left out");
+    require(sockets({0x00ff, 1, 2, 3}, 0, enchant_name, effect).empty(), "forged: no sockets");
+
     Source stack;
     stack.item_id = 501;
     stack.amount = 5;

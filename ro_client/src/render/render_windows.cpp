@@ -25,13 +25,34 @@ void ClientApp::render_windows() {
             return info ? info->display_name : std::string{};
         };
         // The box itself: head lines, then the iteminfo description of item_id.
-        const auto draw_tip = [&](std::vector<std::string> lines, std::uint32_t item_id, bool identified) {
-            if (const auto* info = game_windows.partials.db.item(item_id)) {
+        // Its cards and enchants come between them, each with what it does.
+        const auto draw_tip = [&](item_tooltip::Item tip, const item_tooltip::Source& source) {
+            const auto item_id = source.item_id;
+            const bool identified = source.identified;
+            const auto* own = game_windows.partials.db.item(item_id);
+            tip.cards.clear(); // listed below with their effects
+            auto lines = item_tooltip::head_lines(tip);
+            for (const auto& socket : item_tooltip::sockets(source.cards, own ? own->slots : 0, item_name,
+                                                            [&](std::uint32_t id) {
+                                                                const auto* card = game_windows.partials.db.item(id);
+                                                                return card ? card->description : std::string{};
+                                                            })) {
+                lines.emplace_back(" ");
+                lines.push_back(item_tooltip::socket_title(socket));
+                for (const auto& effect : socket.effects) {
+                    for (auto& piece : ui::Panel::wrap(*text, effect, 260, 13)) lines.push_back("  " + std::move(piece));
+                }
+            }
+            if (const auto* info = own) {
                 const auto& description = identified ? info->description : info->unid_description;
                 // 260 px wide, 16 rows: own choice, the box stays beside the
                 // bag; the ItemInfo window (right click) shows the rest.
                 constexpr int wrap_w = 260;
-                constexpr std::size_t max_rows = 16;
+                // Fewer when the enchants above already fill the screen (about
+                // 18 px a row).
+                const std::size_t fits = std::size_t(std::max(height / 18, 0));
+                const std::size_t max_rows = std::clamp(fits > lines.size() + 2 ? fits - lines.size() - 2 : 0,
+                                                        std::size_t(3), std::size_t(16));
                 std::vector<std::string> rows;
                 for (const auto& line : item_tooltip::description_lines(description, 0)) {
                     if (line.empty()) {
@@ -68,14 +89,13 @@ void ClientApp::render_windows() {
                          item.type == ItemType::it_cash;
             tip.card = item.type == ItemType::it_card;
             tip.in_equip_window = in_equip_window;
-            draw_tip(item_tooltip::head_lines(tip), item.item_id, item.identified);
+            draw_tip(std::move(tip), item_tooltip::source_of(item));
         };
         // shoptip56: an item in a shop list (shop_window.hpp, shops_inv,
         // the cash shop), the same box as the bag's.
         const auto draw_source_tip = [&](const item_tooltip::Source& source) {
             ui_stack::recorder().tag(ui_stack::over);
-            draw_tip(item_tooltip::head_lines(item_tooltip::item_of(source, item_name)), source.item_id,
-                     source.identified);
+            draw_tip(item_tooltip::item_of(source, item_name), source);
         };
         game_cursor::probe::begin(mouse_x, mouse_y); // cursor: the windows under the mouse
         // Minimap in the top-right corner, under the other windows (final-polish:

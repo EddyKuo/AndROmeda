@@ -62,6 +62,13 @@ bool graphics_option::toggle_smooth_sprites(GraphicsOptions& g, std::string& rep
     return true;
 }
 
+bool graphics_option::toggle_mob_elements(GraphicsOptions& g, std::string& reply) {
+    g.mob_elements = !g.mob_elements;
+    ++g.version;
+    reply = g.mob_elements ? "魔物屬性圖示：開" : "魔物屬性圖示：關";
+    return true;
+}
+
 bool graphics_option::apply_command(const std::string& line, GraphicsOptions& g, std::string& reply) {
     std::istringstream in(line);
     std::string verb, key, value;
@@ -74,6 +81,11 @@ bool graphics_option::apply_command(const std::string& line, GraphicsOptions& g,
         ++g.version;
         reply = smooth_sprites_line(g);
         return true;
+    }
+    if (verb == "/element") { // this project's own command
+        if (!value.empty() || (!key.empty() && key != "on" && key != "off")) return false;
+        if (!key.empty()) g.mob_elements = key == "off"; // flipped below
+        return toggle_mob_elements(g, reply);
     }
     if (verb != "/graphics" || key.empty()) return false;
     const bool on = value == "on" || value == "1" || value == "true";

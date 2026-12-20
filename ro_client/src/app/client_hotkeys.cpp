@@ -33,6 +33,15 @@ bool ClientApp::hotkey_by_name(std::size_t index) {
         std::cerr << "hotkeys: SmoothSprites " << (g.pixel_perfect ? "off" : "on") << '\n';
         return true;
     }
+    if (name == "MobElements") {
+        auto& g = game_windows.graphics.options;
+        std::string line;
+        graphics_option::toggle_mob_elements(g, line);
+        ++game_windows.settings.version; // saved with the preferences (GraphicsModule)
+        if (online) online->chat_lines.push_back({line, ro::Rgba{200, 220, 255, 255}});
+        std::cerr << "hotkeys: MobElements " << (g.mob_elements ? "on" : "off") << '\n';
+        return true;
+    }
     if (!online || !text) return false;
     const auto number = [&](std::size_t prefix) { return std::stoi(std::string(name.substr(prefix))); };
     if (name == "ShortCuts") {

@@ -272,6 +272,11 @@ WindowContext ClientApp::window_context() {
                 std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
                 "item_delay_db.tsv");
             if (options.trace) std::cerr << "item_delay_db.tsv: " << delays << " item delays\n";
+            // mob_element_db.tsv (tools/datagen/build_mob_elements.py; world/mob_elements.hpp).
+            const auto elements = mob_element_table.load(
+                std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
+                "mob_element_db.tsv");
+            if (options.trace) std::cerr << "mob_element_db.tsv: " << elements << " monsters\n";
         }
     }
     if (online && !online->companions.skill_name) {

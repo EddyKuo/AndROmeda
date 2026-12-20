@@ -191,6 +191,7 @@ constexpr const char* help_lines[]{
     "/aura 光環簡化切換　/aura2 光環開關　/fog 霧開關",
     "/snap 攻擊自動鎖定開關　/itemsnap 撿拾自動鎖定開關",
     "/smooth 人物平滑開關（同 Alt+F10）",
+    "/element 魔物頭上的屬性圖示開關（同 Alt+F9）",
     "",
     "【視窗指令】",
     "/quest 任務　/pet 寵物　/homun 生命體　/merc 傭兵",

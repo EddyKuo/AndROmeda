@@ -139,6 +139,35 @@ std::vector<std::uint32_t> card_ids(const std::array<std::uint32_t, 4>& cards) {
     return out;
 }
 
+std::vector<Socket> sockets(const std::array<std::uint32_t, 4>& cards, int card_slots,
+                            const std::function<std::string(std::uint32_t)>& name,
+                            const std::function<std::string(std::uint32_t)>& description) {
+    std::vector<Socket> out;
+    if (card_ids(cards).empty()) return out;
+    for (std::size_t slot = 0; slot < cards.size(); ++slot) {
+        const auto id = cards[slot];
+        if (!id) continue;
+        Socket socket;
+        socket.enchant = int(slot) >= card_slots;
+        if (name) socket.name = name(id);
+        if (socket.name.empty()) socket.name = "item " + std::to_string(id);
+        if (description) {
+            for (auto& line : description_lines(description(id), 0)) {
+                if (blank(line) || line == socket.name || line == socket.name + "。" || line + "。" == socket.name) continue;
+                const auto row = [&](std::string_view label) { return line.starts_with(label); };
+                if (row("系列") || row("裝備 :") || row("裝備:") || row("裝備：") || row("裝備於") || row("裝備位置") || row("裝置 :") ||
+                    row("重量"))
+                    continue;
+                socket.effects.push_back(std::move(line));
+            }
+        }
+        out.push_back(std::move(socket));
+    }
+    return out;
+}
+
+std::string socket_title(const Socket& socket) { return (socket.enchant ? "附魔：" : "卡片：") + socket.name; }
+
 Item item_of(const Source& source, const std::function<std::string(std::uint32_t)>& name) {
     Item item;
     item.name = name ? name(source.item_id) : std::string{};

@@ -160,7 +160,7 @@ ro_studio.exe --tab 2 --item-filter 天使
 
 操作：
 
-完整的快捷鍵對照表（84 項，全部可在 Alt+O 設定裡改鍵，含 Alt+M 巨集、Alt+V、F10、Alt+P 截圖、聊天 ↑↓ 歷史）見 [ro-client-features/hotkeys.md](../3-features/35-movement/354-hotkeys.md)；下表只列常用的。
+完整的快捷鍵對照表（87 項，全部可在 Alt+O 設定裡改鍵，含 Alt+M 巨集、Alt+V、F10、Alt+P 截圖、聊天 ↑↓ 歷史）見 [ro-client-features/hotkeys.md](../3-features/35-movement/354-hotkeys.md)；下表只列常用的。
 
 | 操作 | 作用 |
 | --- | --- |

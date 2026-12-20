@@ -75,7 +75,13 @@ RO_ONLINE_HANDLER(Online::on_zc_item_pickup_ack) {
                           ro::Rgba{170, 255, 170, 255}, 0});
     } else {
         status_ = got.result == 2 ? "too heavy to pick up" : "cannot pick up (" + std::to_string(got.result) + ")";
-        popups.push_back({self, got.result == 2 ? "Too heavy" : "Can't pick up", ro::Rgba{255, 160, 120, 255}, 0});
+        // rathena pc.hpp e_additem_result; 6 is also clif_parse_TakeItem's answer
+        // to anything else (too far, another player's loot, cannot act).
+        const char* why = got.result == 2   ? "太重了，撿不起來"
+                          : got.result == 4 ? "背包滿了，撿不起來"
+                          : got.result == 5 || got.result == 7 ? "這種物品已達持有上限"
+                                                               : "現在撿不起來";
+        popups.push_back({self, why, ro::Rgba{255, 160, 120, 255}, 0});
         if (last_pickup_) {
             refused.insert(last_pickup_);
             requested_.erase(last_pickup_); // a click may try again

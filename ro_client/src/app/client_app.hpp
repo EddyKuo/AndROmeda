@@ -19,6 +19,7 @@
 #include "render/gpu_timer.hpp" // hd2d
 #include "render/supersample.hpp" // hd-render
 #include "ui/minimap_marks.hpp" // minimap-markers
+#include "world/mob_elements.hpp"
 #include "ui/minimap_npcs.hpp"  // minimap-markers: map_npcs.tsv, town icons
 
 #include <SDL3/SDL.h>
@@ -724,7 +725,12 @@ public:
         bool item = false;
         bool npc = false;
         const unit_model::Prepared* model = nullptr; // 318-gr2.md: drawn instead of art / image
+        std::uint32_t element_of = 0; // monster ID for the element icon (mob_elements.hpp), 0: none
     };
+    mob_elements::Table mob_element_table; // mob_element_db.tsv
+    const ro::RasterImage& element_icon(mob_elements::Element element); // cached per scale
+    std::map<int, ro::RasterImage> element_icons;
+    float element_icon_scale = 0;
     // Pushcarts: each trails its owner as roBrowserLegacy's cart entity
     // does (cart_follow.hpp: Entity.setCart, EntityWalk.js).
     struct CartDraw {

@@ -96,6 +96,7 @@ target_sources(ro_client PRIVATE src/windows/gps.cpp src/windows/gps.hpp src/ui/
                src/app/client_gps.cpp)
 # minimap-markers: NPC, warp, MVP and mini-boss marks and their names under the mouse.
 target_sources(ro_client PRIVATE src/ui/minimap_marks.cpp src/ui/minimap_marks.hpp src/app/client_minimap.cpp)
+target_sources(ro_client PRIVATE src/world/mob_elements.cpp src/world/mob_elements.hpp) # element icons over monsters (339-mob-elements.md)
 target_sources(ro_client PRIVATE src/ui/boss_radar.cpp src/ui/boss_radar.hpp) # boss55: ro_server's map-wide boss marks
 # minimap-markers: the NPC / warp list from the NPC scripts and the Towninfo.lub town icons.
 target_sources(ro_client PRIVATE src/ui/minimap_npcs.cpp src/ui/minimap_npcs.hpp)
@@ -807,6 +808,11 @@ if(BUILD_TESTING)
     add_executable(ro_cooldowns_test tests/cooldowns_test.cpp src/skills/cooldowns.cpp)
     target_compile_features(ro_cooldowns_test PRIVATE cxx_std_20)
     add_test(NAME ro_cooldowns_test COMMAND ro_cooldowns_test)
+    # element icons over monsters: the table and the pictures.
+    add_executable(ro_mob_elements_test tests/mob_elements_test.cpp src/world/mob_elements.cpp)
+    target_compile_features(ro_mob_elements_test PRIVATE cxx_std_20)
+    target_link_libraries(ro_mob_elements_test PRIVATE ro_core)
+    add_test(NAME ro_mob_elements_test COMMAND ro_mob_elements_test ${CMAKE_BINARY_DIR}/mob_element_db.tsv)
     # window-chrome: close box place and the neon outline.
     # npc-markup: <b>, <i>, <font>, link tags in NPC lines; the whole twRO table when built.
     add_executable(ro_npc_markup_test tests/npc_markup_test.cpp src/ui/npc_markup.cpp)

@@ -91,6 +91,7 @@ void GraphicsOptionWindow::refresh(const TextRenderer& text) {
     // smooth58: shown the other way round from the stored pixelPerfectSprites,
     // so 開 means smooth; the button still flips pixel_perfect.
     toggle_row("人物平滑（Alt+F10）", !g.pixel_perfect, pixel_perfect);
+    toggle_row("魔物屬性圖示（Alt+F9）", g.mob_elements, mob_elements);
     toggle_row("Bloom 光暈", g.bloom, bloom);
     slider_row(bloom_intensity, g.bloom);
     toggle_row("Blur 周邊模糊", g.blur, blur);

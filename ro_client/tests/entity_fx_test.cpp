@@ -264,6 +264,23 @@ int main() {
         graphics_option::load(prefs, back);
         check(back.fxaa && back.quality == 50 && back.performance && back.occluder == 2, "preferences round trip");
     }
+    // Element icons over monsters: on by default, /element, saved, Alt+F9.
+    {
+        GraphicsOptions g;
+        std::string reply;
+        check(g.mob_elements, "element icons are on by default");
+        check(graphics_option::apply_command("/element", g, reply) && !g.mob_elements && reply == "魔物屬性圖示：關", "/element toggles");
+        check(graphics_option::apply_command("/element off", g, reply) && !g.mob_elements, "/element off stays off");
+        Preferences prefs;
+        graphics_option::store(prefs, g);
+        GraphicsOptions back;
+        graphics_option::load(prefs, back);
+        check(!back.mob_elements, "the switch survives a restart");
+        check(graphics_option::apply_command("/element on", g, reply) && g.mob_elements && reply == "魔物屬性圖示：開", "/element on");
+        check(!graphics_option::apply_command("/element maybe", g, reply) && g.mob_elements, "other words pass");
+        const auto matched = KeyBindings{}.match({SDLK_F9, true, false, false});
+        check(matched && matched == KeyBindings::find("MobElements"), "Alt+F9");
+    }
     // smooth58: the unit sprite smoothing switch (pixel_perfect off = smooth).
     {
         GraphicsOptions g;

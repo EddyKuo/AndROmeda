@@ -123,6 +123,21 @@ void ItemInfoWindow::refresh(const WindowContext& ctx, const PartialsDb& db) {
     // item tooltip: <NAVI>/<URL> link markup shown as its label (item_tooltip.hpp).
     description = item_tooltip::strip_links(description);
     if (description.empty()) description = "（沒有說明）";
+    // The cards and enchants with what they do, above the item's own text: a
+    // long description would push them out of sight below it.
+    if (known && equip) {
+        std::string sockets;
+        for (const auto& socket : item_tooltip::sockets(item_.cards, info ? info->slots : 0, ctx.item_name,
+                                                        [&](std::uint32_t id) {
+                                                            const auto* card = db.item(id);
+                                                            return card ? card->description : std::string{};
+                                                        })) {
+            sockets += "^ffd070" + item_tooltip::socket_title(socket) + "^000000\n";
+            for (const auto& effect : socket.effects) sockets += effect + "\n";
+            sockets += "\n";
+        }
+        description = sockets + description;
+    }
     // HireExpireDate: msg 1255 ("%s" the end time) above the description.
     if (item_.expire_time > 0) {
         const std::time_t t = std::time_t(item_.expire_time);

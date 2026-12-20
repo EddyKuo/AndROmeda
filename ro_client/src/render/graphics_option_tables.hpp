@@ -72,6 +72,7 @@ inline constexpr Toggle toggles[]{
     {A::ambient_dust, &GraphicsOptions::ambient_dust, "ambientDust"},
     {A::ambient_beams, &GraphicsOptions::ambient_beams, "ambientSunbeams"},
     {A::ambient_auto, &GraphicsOptions::ambient_auto, "ambientByMap"},
+    {A::mob_elements, &GraphicsOptions::mob_elements, "monsterElements"},
 };
 
 inline std::string number(float v) {

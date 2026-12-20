@@ -390,6 +390,10 @@ ro::RasterImage tooltip(const TextRenderer& text, const std::vector<std::string>
     }
     ro::RasterImage box;
     canvas(box.image, w + 12, h, ro::Rgba{16, 18, 26, 235}); // dpi-scale
+    // Not see-through like the windows (window-alpha): a box full of small
+    // text has to stay readable over bright ground.
+    box.image.detail.opacity = 0;
+    fill(box.image, 0, 0, int(box.image.width), int(box.image.height), ro::Rgba{16, 18, 26, 235});
     frame(box.image, 0, 0, int(box.image.width), int(box.image.height), border);
     int y = 3;
     for (const auto& line : rendered) {

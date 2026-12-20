@@ -2,6 +2,7 @@
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
 #include "skills/status_icons.hpp"
+#include "ui/ui_scale.hpp"
 #include "world/emotion_anchor.hpp"
 
 #include <algorithm>
@@ -154,6 +155,16 @@ void ClientApp::render_labels() {
                         world.renderer->draw_overlay(placed, sx, sy, width, height);
                     }
                     sy -= float(image.image.height) - 2;
+                }
+            }
+            // The monster's element left of its name, or alone until the name is known.
+            if (board.element_of && game_windows.graphics.options.mob_elements) {
+                if (const auto element = mob_element_table.find(board.element_of)) {
+                    const float left = board.name.empty()
+                                           ? 0.0f
+                                           : float(name_image(board.name, board.name_color).image.width) / 2 +
+                                                 float(mob_elements::icon_w) / 2 + 1;
+                    world.renderer->draw_overlay(element_icon(*element), sx - left, sy + 3, width, height); // 3: level with the text
                 }
             }
             if (!board.name.empty()) {
@@ -549,6 +560,17 @@ const ro::RasterImage& ClientApp::name_image(const std::string& name, ro::Rgba c
                                 size};
     auto found = name_images.find(key);
     if (found == name_images.end()) found = name_images.emplace(key, text->render(name, float(size), color)).first;
+    return found->second;
+}
+
+const ro::RasterImage& ClientApp::element_icon(mob_elements::Element element) {
+    if (const float scale = ui_scale::current(); scale != element_icon_scale) {
+        element_icons.clear();
+        element_icon_scale = scale;
+    }
+    const int key = element.level * mob_elements::element_count + element.element;
+    auto found = element_icons.find(key);
+    if (found == element_icons.end()) found = element_icons.emplace(key, mob_elements::icon(element, element_icon_scale)).first;
     return found->second;
 }
 

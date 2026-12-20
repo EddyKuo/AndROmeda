@@ -82,6 +82,26 @@ private:
 // is in the item information window).
 [[nodiscard]] std::vector<std::string> description_lines(const std::string& description, std::size_t max_lines);
 
+// One card or enchant of an item with what it does.
+struct Socket {
+    bool enchant = false; // in a slot past the item's card slots
+    std::string name;
+    std::vector<std::string> effects;
+};
+
+// What sits in the card slots, for showing the effects with the item.
+// Enchants lie in the slots the item has no card hole for (item_enchant.yml
+// slots 3, 2, 1 of an item with fewer holes), so card_slots tells them from
+// cards. name and description give an item's iteminfo texts. An effect line
+// that only repeats the name ("INT+5") is left out, and so are a card's
+// "series / worn on / weight" rows.
+[[nodiscard]] std::vector<Socket> sockets(const std::array<std::uint32_t, 4>& cards, int card_slots,
+                                          const std::function<std::string(std::uint32_t)>& name,
+                                          const std::function<std::string(std::uint32_t)>& description);
+
+// "附魔：name" or "卡片：name".
+[[nodiscard]] std::string socket_title(const Socket& socket);
+
 // The name line and notes. The description follows them (render code wraps
 // it to the box width).
 [[nodiscard]] std::vector<std::string> head_lines(const Item& item);

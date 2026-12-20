@@ -137,7 +137,7 @@ void ClientApp::collect_billboards() {
                                   labels ? actor.info.hp : 0, labels ? actor.info.max_hp : 0, false, id,
                                   kind == UnitKind::monster, false,
                                   kind == UnitKind::npc || kind == UnitKind::npc2, // live-verify2: npc2 talks too
-                                  model});
+                                  model, labels && kind == UnitKind::monster ? std::uint32_t(job) : 0u});
         }
         // Items: name and amount above them; no sprite draws a marker.
         const ro::Rgba item_color{255, 235, 160, 255};

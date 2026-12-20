@@ -28,7 +28,9 @@ public sealed class BotTests(ServerFixture f)
         {
             using var metrics = ServerMetrics.FromInfoFile(info)!;
             var stats = new Latency();
-            var options = new BotOptions("127.0.0.1", f.Config.LoginPort, "secret", "prt_fild08", ActionMs: 300,
+            // a fixed cell far from every portal: without one @warp picks a random cell, and a bot that lands beside a
+            // portal walks through it, one map change too many (2026-12-20; 3 of 6 runs when started beside izlude's)
+            var options = new BotOptions("127.0.0.1", f.Config.LoginPort, "secret", "prt_fild08 200 200", ActionMs: 300,
                 PendingTimeoutMs: 3000, Gm: true, Seed: 7);
             var lengths = PacketLengths.Load(f.LengthsFile);
             var bots = Enumerable.Range(1, 3).Select(i => new BotClient(i, $"{prefix}{i}", options, lengths, stats)).ToList();

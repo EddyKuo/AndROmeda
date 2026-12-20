@@ -417,6 +417,12 @@ void ClientApp::handle_events() {
                     }
                 }
             }
+            // A worn item in the equipment window: its ItemInfo window, as in the bag.
+            if (event.button.button == SDL_BUTTON_RIGHT && online && text && pressed_on(MainLayer::equip) &&
+                equip_window.place.visible) {
+                const auto index = equip_window.item_at(event.button.x, event.button.y);
+                if (index && game_windows.partials.bag_right_click(*index, window_context())) break;
+            }
             // ui-finish: MapControl.js onMouseDown returns while the mouse is
             // over a window (Mouse.intersect false): no camera turn there.
             if (event.button.button == SDL_BUTTON_RIGHT && pressed_top) break;

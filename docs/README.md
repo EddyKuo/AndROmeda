@@ -142,6 +142,7 @@
 | 336 | [世界地圖的魔物與建議等級](3-features/33-ui/336-world-map-monsters.md) |
 | 337 | [記憶迷宮（副本）視窗](3-features/33-ui/337-memorial.md) |
 | 338 | [表情泡泡的位置（2026-12-08）](3-features/33-ui/338-emotion-anchor.md) |
+| 339 | [魔物頭上的屬性圖示（2026-12-20）](3-features/33-ui/339-mob-elements.md) |
 
 **34 text**
 

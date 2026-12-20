@@ -382,12 +382,12 @@ bool CoverageExtras::handle(std::span<const std::uint8_t> p, double now_ms) {
         menu(starplace_menu_id, msg(1028, "被指定一次的話再也不能更改了! 請問你要把這張地圖做為指定嗎?"), {"是", "否"});
         return true;
     }
-    case zc_notify_exp2: { // Entity.js onNotifyExp, msg 1613 / 1614.
+    case zc_notify_exp2: { // Entity.js onNotifyExp uses msg 1613 / 1614, half a sentence in twRO ("%d'經驗值"); 487 / 488 are whole.
         const auto amount = i64(p, 6);
         const auto var = u16(p, 14);
         const auto type = u16(p, 16);
         if (type == 0 && (var == 1 || var == 2)) {
-            say(replace(msg(var == 1 ? 1613 : 1614, var == 1 ? "%d 經驗值" : "%d 職業經驗值"), "%d", std::to_string(amount)),
+            say(replace(msg(var == 1 ? 487 : 488, var == 1 ? "取得%d經驗值" : "取得%d職業經驗值"), "%d", std::to_string(amount)),
                 info);
         } else if (type == 1 && (var == 1 || var == 2)) {
             say(std::string(var == 1 ? "任務獲得 Base 經驗值：" : "任務獲得 Job 經驗值：") + std::to_string(amount),
