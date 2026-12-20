@@ -28,6 +28,7 @@ void ClientApp::init_window_stack() {
     for (const auto layer : main_layer_draw_order) order.emplace_back(layer_name(layer));
     for (auto& key : GameWindows::layer_keys()) order.push_back(std::move(key));
     ui_stack::stack().reset(std::move(order));
+    ui_stack::stack().keep_on_top(layer_name(MainLayer::amount));
     ui_stack::recorder().reset();
     game_windows.top_window = [this](float x, float y) { return top_window_at(x, y); };
 }

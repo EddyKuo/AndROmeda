@@ -51,6 +51,16 @@ void stack_tests() {
           "order after raising inventory: " + join(stack.order()));
     check(!stack.raise("inventory"), "raising the top one changes nothing");
     check(!stack.raise("nothing"), "unknown key");
+    {
+        ui_stack::WindowStack s;
+        s.reset({"shop", "amount", "npc", "social"});
+        s.keep_on_top("amount");
+        check(join(s.order()) == "shop npc social amount", "kept on top: " + join(s.order()));
+        check(s.raise("shop") && join(s.order()) == "npc social shop amount", "raised below it: " + join(s.order()));
+        check(!s.raise("shop") && !s.raise("amount"), "both already as high as they go");
+        s.reset({"amount", "shop"});
+        check(s.raise("amount") && s.raise("shop"), "reset lets go of it");
+    }
     check(stack.rank("inventory") == 5 && stack.rank("basic_info") == 0 && stack.rank("x") == -1, "rank");
 
     // The inventory overlapping the mail window: before, the mail window

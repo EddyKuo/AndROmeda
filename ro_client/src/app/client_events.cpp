@@ -628,7 +628,8 @@ void ClientApp::handle_events() {
                         if (vend_role == 1 || vend_role == 3) {
                             amount_prompt.open(std::uint16_t(picked.row), row.max,
                                                (vend_role == 3 ? "收幾個 " : "賣幾個 ") + row.name,
-                                               shop.place.x + 60, shop.place.y + 80, 8);
+                                               shop.place.x + 60, shop.place.y + 80, 8,
+                                               row.cart > 0 ? row.cart : vend_role == 3 ? 1 : 0);
                             SDL_StartTextInput(window);
                             break;
                         }
@@ -639,7 +640,10 @@ void ClientApp::handle_events() {
                         }
                         amount_prompt.open(std::uint16_t(picked.row), max,
                                            (shop.mode() == ShopWindow::Mode::buy ? "買 " : "賣 ") + row.name,
-                                           shop.place.x + 60, shop.place.y + 80, 1);
+                                           shop.place.x + 60, shop.place.y + 80, 1,
+                                           // Buying starts at one (NpcStore.js transferItemDialog),
+                                           // selling at all of them.
+                                           row.cart > 0 ? row.cart : shop.mode() == ShopWindow::Mode::buy ? 1 : 0);
                         SDL_StartTextInput(window);
                         break;
                     }

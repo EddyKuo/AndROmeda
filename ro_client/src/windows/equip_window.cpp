@@ -242,14 +242,16 @@ constexpr int prompt_w = 240, prompt_h = title_h + 74;
 constexpr int button_w = 80, button_h = 22;
 } // namespace
 
-void AmountPrompt::open(std::uint16_t index, int max, std::string title, float at_x, float at_y, int purpose) {
+void AmountPrompt::open(std::uint16_t index, int max, std::string title, float at_x, float at_y, int purpose,
+                        int start) {
     visible = true;
     ++serial_;
     purpose_ = purpose;
     index_ = index;
     max_ = std::max(1, max);
     title_ = std::move(title);
-    input_ = std::to_string(max_);
+    input_ = std::to_string(start > 0 ? std::min(start, max_) : max_);
+    selected_ = true;
     x = at_x;
     y = at_y;
     dirty_ = true;
@@ -263,13 +265,16 @@ int AmountPrompt::value() const {
 
 void AmountPrompt::type(std::string_view utf8) {
     for (const char c : utf8) {
-        if (!std::isdigit(static_cast<unsigned char>(c)) || input_.size() >= 7) return;
+        if (!std::isdigit(static_cast<unsigned char>(c))) return;
+        if (selected_) input_.clear(), selected_ = false;
+        if (input_.size() >= 7) return;
         input_ += c;
     }
     dirty_ = true;
 }
 
 void AmountPrompt::backspace() {
+    if (selected_) input_.clear(), selected_ = false;
     if (!input_.empty()) input_.pop_back();
     dirty_ = true;
 }
@@ -297,7 +302,9 @@ const ro::RasterImage& AmountPrompt::image(const TextRenderer& text) {
     const int iy = title_h + 8;
     fill(out, pad, iy, prompt_w - 2 * pad, 22, slot_bg);
     frame(out, pad, iy, prompt_w - 2 * pad, 22, slot_edge);
-    text_left(out, text.render(input_ + "|", 14, white), 2 * pad, iy + 17);
+    const auto typed = text.render(selected_ ? input_ : input_ + "|", 14, white);
+    if (selected_) fill(out, 2 * pad - 2, iy + 3, int(typed.image.width) + 4, 16, button);
+    text_left(out, typed, 2 * pad, iy + 17);
     text_right(out, text.render("最多 " + std::to_string(max_), 12, dim), prompt_w - 2 * pad, iy + 16);
     const int by = prompt_h - pad - button_h;
     const auto button_at = [&](int bx, const char* label) {

@@ -60,7 +60,10 @@ public:
     float x = 0, y = 0;
 
     // purpose tells the caller what the amount is for (0 drop, 1 shop cart).
-    void open(std::uint16_t index, int max, std::string title, float at_x, float at_y, int purpose = 0);
+    // start is the amount shown first, 0 for max. It is selected, as in
+    // roBrowserLegacy InputBox.js setType: the first digit typed replaces it.
+    void open(std::uint16_t index, int max, std::string title, float at_x, float at_y, int purpose = 0,
+              int start = 0);
     [[nodiscard]] int purpose() const { return purpose_; }
     // Counts open() calls, so a caller can tell a new question from the
     // last one (review cr-1205 P1, ClientApp::note_amount_item).
@@ -81,6 +84,7 @@ private:
     int max_ = 1, purpose_ = 0;
     unsigned serial_ = 0;
     std::string title_, input_;
+    bool selected_ = false; // input_ is still the start amount
     bool dirty_ = true;
     ro::RasterImage image_;
 };

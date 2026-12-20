@@ -7,10 +7,18 @@ namespace ui_stack {
 
 bool WindowStack::raise(std::string_view key) {
     const auto it = std::ranges::find(order_, key);
-    if (it == order_.end() || std::next(it) == order_.end()) return false;
+    // The place on top: below the window that is kept there.
+    const auto top = !pinned_.empty() && key != pinned_ && rank(pinned_) >= 0 ? std::prev(order_.end()) : order_.end();
+    if (it == order_.end() || std::next(it) == top) return false;
     // GUIComponent.focus(): the others keep their order, this one goes on top.
-    std::rotate(it, std::next(it), order_.end());
+    std::rotate(it, std::next(it), top);
     return true;
+}
+
+void WindowStack::keep_on_top(std::string_view key) {
+    pinned_.clear();
+    raise(key);
+    if (rank(key) >= 0) pinned_ = key;
 }
 
 int WindowStack::rank(std::string_view key) const {

@@ -41,12 +41,16 @@ inline constexpr std::string_view under = "#under", over = "#over";
 class WindowStack {
 public:
     // Bottom first.
-    void reset(std::vector<std::string> order) { order_ = std::move(order); }
+    void reset(std::vector<std::string> order) { order_ = std::move(order), pinned_.clear(); }
     [[nodiscard]] const std::vector<std::string>& order() const { return order_; }
     [[nodiscard]] bool empty() const { return order_.empty(); }
     // Puts key on top (GUIComponent.focus). False for an unknown key or one
     // already on top.
     bool raise(std::string_view key);
+    // key stays above every other window, whatever is raised (the amount
+    // prompt: roBrowserLegacy InputBox.js is MouseMode.FREEZE, so nothing
+    // comes in front of it). Lasts until the next reset().
+    void keep_on_top(std::string_view key);
     // Position from the bottom, or -1.
     [[nodiscard]] int rank(std::string_view key) const;
     // The highest key for which contains() is true.
@@ -54,6 +58,7 @@ public:
 
 private:
     std::vector<std::string> order_;
+    std::string pinned_; // keep_on_top
 };
 
 class LayerRecorder {

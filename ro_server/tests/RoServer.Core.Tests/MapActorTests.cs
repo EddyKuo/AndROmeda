@@ -4,6 +4,10 @@ namespace RoServer.Core.Tests;
 
 public sealed class MapActorTests
 {
+    // An upper bound only. The loop answers within 1 ms by itself, but beside the other tests any thread pool work item
+    // waits for a free thread (1.7 s measured with this project alone, over 5 s once with all seven, 2026-12-20).
+    private static readonly TimeSpan LoopTimeout = TimeSpan.FromSeconds(30);
+
     private sealed class Counter(MapActor actor)
     {
         private int _value;
@@ -230,10 +234,10 @@ public sealed class MapActorTests
         var actor = new MapActor("prontera", new SystemClock());
         using var stop = new CancellationTokenSource();
         var loop = actor.RunAsync(stop.Token);
-        var result = await actor.Ask(() => actor.IsCurrent).WaitAsync(TimeSpan.FromSeconds(5));
+        var result = await actor.Ask(() => actor.IsCurrent).WaitAsync(LoopTimeout);
         Assert.True(result);
         stop.Cancel();
-        await loop.WaitAsync(TimeSpan.FromSeconds(5));
+        await loop.WaitAsync(LoopTimeout);
     }
 
     // Batch 12: the loop waits for work and timers without a CancelAfter per wake-up (it threw an
@@ -249,9 +253,9 @@ public sealed class MapActorTests
         var loop = actor.RunAsync(stop.Token);
         await TestWait.Until(() => Volatile.Read(ref ticks) >= 10);
         for (var i = 0; i < 20; i++) // work posted between timer wake-ups is not lost behind the kept wait
-            Assert.True(await actor.Ask(() => actor.IsCurrent).WaitAsync(TimeSpan.FromSeconds(5)));
+            Assert.True(await actor.Ask(() => actor.IsCurrent).WaitAsync(LoopTimeout));
         stop.Cancel();
-        await loop.WaitAsync(TimeSpan.FromSeconds(5));
+        await loop.WaitAsync(LoopTimeout);
     }
 
     // 2026-12-18 load run: the loop waits only on its queue; the next timer and the stop queue a wake-up that is not a
@@ -264,15 +268,15 @@ public sealed class MapActorTests
         using var stop = new CancellationTokenSource();
         var fired = 0;
         var loop = actor.RunAsync(stop.Token);
-        await actor.Ask(() => actor.AddTimer(clock.NowMs + 30, _ => Interlocked.Increment(ref fired))).WaitAsync(TimeSpan.FromSeconds(5));
-        var until = DateTime.UtcNow.AddSeconds(5);
+        await actor.Ask(() => actor.AddTimer(clock.NowMs + 30, _ => Interlocked.Increment(ref fired))).WaitAsync(LoopTimeout);
+        var until = DateTime.UtcNow + LoopTimeout;
         while (Volatile.Read(ref fired) == 0 && DateTime.UtcNow < until) await Task.Delay(5);
         Assert.Equal(1, Volatile.Read(ref fired));
         await Task.Delay(100); // a late wake-up from the timer would land here
         var stats = actor.LoopStats.Take(reset: false);
         Assert.Equal(2, stats.Jobs); // the Ask's job and the timer; no wake-up counted
         stop.Cancel(); // no timer left: the loop sleeps on the queue until the stop wakes it
-        await loop.WaitAsync(TimeSpan.FromSeconds(5));
+        await loop.WaitAsync(LoopTimeout);
         Assert.False(actor.IsRunning);
     }
 
@@ -375,11 +379,11 @@ public sealed class MapActorTests
         var loop = actor.RunAsync(stop.Token);
         actor.Post(() => throw new InvalidOperationException("posted job failed"));
         var failed = actor.Ask<int>(() => throw new ArgumentException("asked job failed"));
-        await Assert.ThrowsAsync<ArgumentException>(() => failed.WaitAsync(TimeSpan.FromSeconds(5)));
-        Assert.True(await actor.Ask(() => actor.IsCurrent).WaitAsync(TimeSpan.FromSeconds(5)));
+        await Assert.ThrowsAsync<ArgumentException>(() => failed.WaitAsync(LoopTimeout));
+        Assert.True(await actor.Ask(() => actor.IsCurrent).WaitAsync(LoopTimeout));
         Assert.False(loop.IsCompleted);
         Assert.True(actor.FaultCount >= 1);
         stop.Cancel();
-        await loop.WaitAsync(TimeSpan.FromSeconds(5));
+        await loop.WaitAsync(LoopTimeout);
     }
 }
