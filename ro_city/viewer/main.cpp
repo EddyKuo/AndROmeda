@@ -5,6 +5,8 @@
 #include "ro_city/walk_grid.hpp"
 #include "viewer_math.hpp"
 
+#include "ro/grf.hpp"
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3/SDL_opengl.h>
@@ -17,6 +19,7 @@
 #include <stb_image_write.h>
 
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <filesystem>
 #include <iostream>
@@ -51,7 +54,20 @@ struct Options {
     bool ui = true, show_original = false, grid = false, person = true, shadows = true, fade = true;
 };
 
+// CITY may be a .glb inside a packed archive: city.grf/payon.glb.
+ro_city::City load_any(const fs::path& path) {
+    const auto archive = path.parent_path();
+    std::error_code error;
+    auto extension = utf8(archive.extension());
+    std::ranges::transform(extension, extension.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+    if (extension != ".grf" || !fs::is_regular_file(archive, error)) return ro_city::load_city(path);
+    const auto bytes = ro::GrfArchive(archive).read(utf8(path.filename()));
+    if (!bytes) throw std::runtime_error(utf8(path.filename()) + " is not in " + utf8(archive));
+    return ro_city::load_city(std::string(reinterpret_cast<const char*>(bytes->data()), bytes->size()), path);
+}
+
 const char* usage = R"(Usage: ro_city_viewer CITY.glb [options]
+       ro_city_viewer ARCHIVE.grf/MAP.glb [options]   a map out of a packed city.grf
   --original FILE   the original map, to compare with (Tab switches)
   --walk FILE       the map's walk cells (ro_city_export)
   --view game|top|free
@@ -311,7 +327,7 @@ struct Shown {
     void load() {
         std::error_code ignored;
         written = fs::last_write_time(path, ignored);
-        auto read = ro_city::load_city(path);
+        auto read = load_any(path);
         renderer = std::make_unique<ro_city::Renderer>(
             read, [](const char* name) { return reinterpret_cast<void*>(SDL_GL_GetProcAddress(name)); });
         city = std::move(read);

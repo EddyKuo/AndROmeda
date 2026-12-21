@@ -135,14 +135,41 @@ public sealed partial class MapInstance
             PlayerEntered(); // mapdata->users++ before map_addblock(sd) (MapInstance.DynamicMobs.cs)
             _pcChars[ep.CharId] = _pcChars.GetValueOrDefault(ep.CharId) + 1;
         }
+        Place(unit);
+        Lifecycle.OnAdded(this, unit, spawned);
+        BossMarksAdded(unit); // not rathena: map-wide boss marks (MapInstance.BossMarks.cs)
+        if (unit is Player) MobAi.Wake(this); // a player on the map: the hard AI runs again (mob_ai_hard, map_foreachpc)
+    }
+
+    /// <summary>map_addblock (+ map_addiddb): on the map and in its block, so map_id2bl and clif_getareachar find it.</summary>
+    private void Place(Unit unit)
+    {
         unit.Map = this;
         _units[unit.Id] = unit;
         unit.Listed = true;
         AddBlock(unit); // map_addblock: the head of its block's list (a disabled NPC coming back keeps its place)
         World?.UnitPlaced(unit, this); // map_id2bl from any thread (GameWorld.UnitAt)
-        Lifecycle.OnAdded(this, unit, spawned);
-        BossMarksAdded(unit); // not rathena: map-wide boss marks (MapInstance.BossMarks.cs)
-        if (unit is Player) MobAi.Wake(this); // a player on the map: the hard AI runs again (mob_ai_hard, map_foreachpc)
+    }
+
+    /// <summary>
+    /// map_addblock without clif_spawn: players who come into sight see the unit (clif_getareachar_unit), the ones around
+    /// are told later with <see cref="ShowSpawned"/>. For a unit that is not a player (MvP tombs, mob.cpp:224-229).
+    /// </summary>
+    internal void AddUnshown(Unit unit)
+    {
+        Actor.CheckAccess();
+        if (unit is Player) throw new ArgumentException("players are added with Add", nameof(unit));
+        if (!Cells.InBounds(unit.X, unit.Y)) throw new ArgumentOutOfRangeException(nameof(unit), $"{unit.X},{unit.Y} outside {Name}");
+        Place(unit);
+    }
+
+    /// <summary>clif_spawn for a unit placed with <see cref="AddUnshown"/> (the plugin listeners are told now).</summary>
+    internal void ShowSpawned(Unit unit)
+    {
+        Actor.CheckAccess();
+        if (unit.Map != this || !_units.ContainsKey(unit.Id)) return;
+        Lifecycle.OnAdded(this, unit, spawned: true);
+        BossMarksAdded(unit);
     }
 
     /// <summary>clif_clearunit_single / clif_clearflooritem: floor items leave sight with ZC_ITEM_DISAPPEAR.</summary>

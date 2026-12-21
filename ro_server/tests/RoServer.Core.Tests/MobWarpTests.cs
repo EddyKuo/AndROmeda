@@ -18,7 +18,7 @@ public sealed class MobWarpTests
     {
         private int _nextMob = 140_000_000;
 
-        public Env(int mobWarp, int monsterAi = 0, int slaveStick = 0, IReadOnlyList<SpawnData>? spawns = null)
+        public Env(int mobWarp, int monsterAi = 0, int slaveStick = 0, IReadOnlyList<SpawnData>? spawns = null, MsgTable? messages = null)
         {
             var open = Enumerable.Repeat(new string('.', 40), 40).ToArray();
             var grid = TestData.Grid(open);
@@ -37,6 +37,7 @@ public sealed class MobWarpTests
                 Items = s.Items, Maps = maps, Jobs = s.Jobs, Refine = s.Refine, Battle = battle, Status = s.Status,
                 AttrFix = s.AttrFix, SizeFix = s.SizeFix, StatPoints = s.StatPoints, LevelPenalty = s.LevelPenalty, Mobs = s.Mobs,
                 Skills = s.Skills, SkillTree = s.SkillTree, StatusChanges = s.StatusChanges, Spawns = spawns ?? [],
+                Messages = messages ?? MsgTable.Empty,
             };
             World = new GameWorld(Data, Clock) { RunActors = false, SpawnMobs = false };
             Src = World.Map("src")!;

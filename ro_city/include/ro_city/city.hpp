@@ -158,5 +158,8 @@ struct City {
 
 // Throws std::runtime_error with the reason when the file cannot be used.
 [[nodiscard]] City load_city(const std::filesystem::path& path);
+// The same for a .glb already in memory, for example read out of a GRF. name is
+// only used in messages and to find files the .glb points to (a .glb we write has none).
+[[nodiscard]] City load_city(std::string bytes, const std::filesystem::path& name);
 
 } // namespace ro_city

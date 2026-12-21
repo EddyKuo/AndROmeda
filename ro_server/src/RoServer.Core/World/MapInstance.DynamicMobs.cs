@@ -123,6 +123,7 @@ public sealed partial class MapInstance
         Skills.SkillUnits.ClearOwner(this, md.Id); // skill_clear_unitgroup
         Status.StatusChange.ClearOnQuit(this, md); // status_change_clear(bl, 1)
         Remove(md, VanishType.OutOfSight);
+        MvpTomb.Destroy(md); // unit_free (unit.cpp:4130-4131)
         if (md.Spawn is null) return;
         md.LineFreed = true;
         if (md.SpawnMap is not { } home || home == this) LineMobList.Remove(md);

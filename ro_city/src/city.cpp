@@ -319,8 +319,9 @@ Mat4 pose(const Motion& motion, double seconds, float hour) {
     return m;
 }
 
-City load_city(const std::filesystem::path& path) {
-    auto bytes = read_file(path); // cgltf points into it
+City load_city(const std::filesystem::path& path) { return load_city(read_file(path), path); }
+
+City load_city(std::string bytes, const std::filesystem::path& path) { // cgltf points into bytes
     cgltf_options options{};
     cgltf_data* raw = nullptr;
     if (cgltf_parse(&options, bytes.data(), bytes.size(), &raw) != cgltf_result_success)

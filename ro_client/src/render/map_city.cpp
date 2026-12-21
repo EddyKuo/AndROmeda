@@ -1,5 +1,6 @@
 #include "render/map_city.hpp"
 
+#include "ro/grf.hpp"
 #include "ro/sprite_raster.hpp"
 #include "ro_city/casters.hpp"
 #include "ro_city/city.hpp"
@@ -10,7 +11,12 @@
 
 #include <chrono>
 #include <future>
+#include <algorithm>
+#include <cctype>
 #include <iostream>
+#include <memory>
+#include <stdexcept>
+#include <unordered_set>
 #include <utility>
 
 namespace {
@@ -20,6 +26,22 @@ using Loading = std::future<ro_city::City>;
 std::filesystem::path& folder() {
     static std::filesystem::path instance;
     return instance;
+}
+
+// --city-dir may name a .grf holding the <map>.glb files at its root instead
+// of a folder (ro_grf_tool pack city.grf FOLDER). Opened once, then only read.
+struct Archive {
+    std::unique_ptr<ro::GrfArchive> grf;
+    std::unordered_set<std::string> names; // lower case
+};
+Archive& archive() {
+    static Archive instance;
+    return instance;
+}
+
+std::string lower(std::string text) {
+    std::ranges::transform(text, text.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+    return text;
 }
 
 // A city still being read when its map is left: waiting for it would hold up
@@ -40,15 +62,42 @@ std::string utf8(const std::filesystem::path& path) {
     return {text.begin(), text.end()};
 }
 
+ro_city::City load(const std::filesystem::path& file) {
+    const auto& pack = archive();
+    if (!pack.grf) return ro_city::load_city(file);
+    auto bytes = pack.grf->read(utf8(file.filename()));
+    if (!bytes) throw std::runtime_error("not in the archive");
+    return ro_city::load_city(std::string(reinterpret_cast<const char*>(bytes->data()), bytes->size()), file);
+}
+
 void* get_proc(const char* name) { return reinterpret_cast<void*>(SDL_GL_GetProcAddress(name)); }
 
 } // namespace
 
-void MapCity::set_folder(std::filesystem::path path) { folder() = std::move(path); }
+void MapCity::set_folder(std::filesystem::path path) {
+    folder() = std::move(path);
+    auto& pack = archive();
+    pack = {};
+    std::error_code error;
+    if (folder().empty() || !std::filesystem::is_regular_file(folder(), error)) return;
+    try {
+        pack.grf = std::make_unique<ro::GrfArchive>(folder());
+        for (const auto& name : pack.grf->paths())
+            if (name.ends_with(".glb")) pack.names.insert(lower(name));
+        std::cerr << "City: " << utf8(folder()) << ", " << pack.names.size() << " maps\n";
+    } catch (const std::exception& failure) {
+        pack = {};
+        std::cerr << "City: " << utf8(folder()) << ": " << failure.what() << " (original maps only)\n";
+    }
+}
 
 std::optional<std::filesystem::path> MapCity::file_of(const std::string& map) {
     if (folder().empty()) return std::nullopt;
     auto file = folder() / (map + ".glb");
+    if (const auto& pack = archive(); pack.grf) {
+        if (!pack.names.contains(lower(map + ".glb"))) return std::nullopt;
+        return file; // read out of the archive by load()
+    }
     std::error_code error;
     if (!std::filesystem::is_regular_file(file, error)) return std::nullopt;
     return file;
@@ -66,7 +115,7 @@ struct MapCity::Impl {
     void start() {
         started = std::chrono::steady_clock::now();
         if (auto& old = left(); old.city.valid() && old.file == file) loading = std::move(old.city);
-        else loading = std::async(std::launch::async, [path = file] { return ro_city::load_city(path); });
+        else loading = std::async(std::launch::async, [path = file] { return load(path); });
     }
 
     [[nodiscard]] double seconds() const {

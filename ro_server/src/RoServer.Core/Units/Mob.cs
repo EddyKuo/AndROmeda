@@ -153,6 +153,8 @@ public sealed class Mob : Unit
     internal long? FarLinkPostedAt { get; set; }
     public int MoveFailCount { get; internal set; }
     internal TimerHandle? SpawnTimer;
+    /// <summary>md-&gt;tomb_nid: the MvP tomb this monster left where it last died (Units/MvpTomb.cs); map actor of the tomb.</summary>
+    internal Npc? TombNpc;
     public bool SpawnPending => SpawnTimer is { IsCancelled: false };
 
     public List<MobDamageLogEntry> DamageLog { get; } = [];

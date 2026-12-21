@@ -102,6 +102,29 @@ public sealed partial class MapInstance
     }
 
     /// <summary>
+    /// mvptomb_create's map_addnpc + map_addblock (mob.cpp:224-226): in map_data.npc[] and its block, not shown to the
+    /// players around until <see cref="MapInstance.ShowSpawned"/> (Units/MvpTomb.cs).
+    /// </summary>
+    internal void PlaceTomb(Npc nd)
+    {
+        Actor.CheckAccess();
+        nd.Mobs = Data?.Mobs;
+        AddInOrder(_npcs, ref _npcNumWarp, ref _npcNumArea, nd);
+        AddUnshown(nd);
+    }
+
+    /// <summary>
+    /// mvptomb_destroy (mob.cpp:236-257): clif_clearunit_area(CLR_OUTSIGHT), map_delblock, out of map_data.npc[].
+    /// </summary>
+    internal void RemoveTomb(Npc nd)
+    {
+        Actor.CheckAccess();
+        if (!RemoveInOrder(_npcs, ref _npcNumWarp, ref _npcNumArea, nd)) return;
+        if (Find(nd.Id) == nd) Remove(nd, VanishType.OutOfSight);
+        nd.Map = null;
+    }
+
+    /// <summary>
     /// map_addnpc (src/map/map.cpp:2759-2814, rathena 1c33058, GPL-3.0): NPCs with a trigger area are grouped, warps
     /// first, by swapping, so the order inside each group is not the load order. @mapinfo 2 lists map_data.npc[] as it
     /// is (live batch 32: prt_fild08 showed the six warps first on rathena, the load order here).

@@ -1136,7 +1136,12 @@ public static class Combat
             map.Actor.AddTimer(tick + 3000, _ => map.SendArea(x, y, new ZcNotifyVanish { Gid = (uint)id, Type = (byte)VanishType.OutOfSight }));
         }
         else map.Actor.AddTimer(tick + 250, _ => map.SendArea(x, y, new ZcNotifyVanish { Gid = (uint)id, Type = (byte)VanishType.Dead }));
-        if (md.Spawn is not null) Spawner.SetDelaySpawn(map, md);
+        if (md.Spawn is not null)
+        {
+            // MvP tomb [GreenBox] (mob.cpp:3647-3649): mvp_sd's name, else first_sd's; mvp_sd is mob_data::get_mvp_player(first_sd) (mob.cpp:3071)
+            MvpTomb.OnDead(map, md, map.Data is { } tdata ? MobRewards.MvpPlayer(map, md.Data, log, tanked, firstSd, tdata.Battle) : null, firstSd);
+            Spawner.SetDelaySpawn(map, md);
+        }
         // unit_remove_map(CLR_DEAD) for a dead monster: stop everything, no vanish packet here
         StopWalking(map, md, StopFlag.ReleaseTarget);
         StopAttack(map, md);

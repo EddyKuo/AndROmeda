@@ -115,6 +115,12 @@ void test_city(const std::filesystem::path& folder) {
                              R"({"mesh":0,"rotation":[0,0.70710678,0,0.70710678],"extras":{"ro_layer":"water"}}])"));
     const auto city = ro_city::load_city(file);
     check(city.instances.size() == 2 && city.triangles() == 2, "two objects of one triangle");
+    {
+        std::ifstream in(file, std::ios::binary);
+        const auto again = ro_city::load_city(std::string(std::istreambuf_iterator<char>(in), {}), "in_memory.glb");
+        check(again.instances.size() == 2 && again.triangles() == 2 && again.lamps.size() == city.lamps.size(),
+              "the same city from bytes already read (a GRF)");
+    }
     const auto& a = city.instances[0];
     check(a.layer == ro_city::Layer::foliage && a.source == "data/model/x.rsm", "layer and source from the extras");
     check(city.instances[1].layer == ro_city::Layer::water, "water layer");

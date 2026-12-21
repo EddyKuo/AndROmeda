@@ -20,8 +20,11 @@ using static RoServer.Core.Primitives.UnitOption;
 
 namespace RoServer.Core.Units;
 
-/// <summary>npc_subtype for the kinds the server places so far (Barter: NPCTYPE_BARTER, made from npc/barters.yml).</summary>
-public enum NpcSubtype { Warp, Shop, Script, Barter }
+/// <summary>
+/// npc_subtype for the kinds the server places so far (Barter: NPCTYPE_BARTER, made from npc/barters.yml; Tomb:
+/// NPCTYPE_TOMB, the MvP tombs of Units/MvpTomb.cs).
+/// </summary>
+public enum NpcSubtype { Warp, Shop, Script, Barter, Tomb }
 
 /// <summary>NPCTYPE_SHOP, NPCTYPE_CASHSHOP, NPCTYPE_ITEMSHOP, NPCTYPE_POINTSHOP, NPCTYPE_MARKETSHOP (src/map/npc.hpp) for a Shop NPC.</summary>
 public enum NpcShopType { Shop, CashShop, ItemShop, PointShop, MarketShop }
@@ -218,6 +221,9 @@ public sealed class Npc : Unit
 
     /// <summary>npc_is_cloaked for one player (npc.cpp:1003-1009).</summary>
     public bool IsCloakedFor(Player p) => ((Option & OptionCloak) != 0) != CloakListed(p);
+
+    /// <summary>nd-&gt;u.tomb of an NPCTYPE_TOMB NPC (Units/MvpTomb.cs); null for every other NPC.</summary>
+    public MvpTomb.TombData? Tomb { get; internal set; }
 
     /// <summary>nd->u.scr.guild_id (flagemblem): the guild whose emblem the NPC shows, 0 for none.</summary>
     public int GuildId { get; internal set; }

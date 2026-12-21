@@ -47,7 +47,7 @@ add_executable(ro_city_viewer viewer/main.cpp viewer/viewer_math.hpp
                ${imgui_SOURCE_DIR}/imgui_widgets.cpp ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp
                ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp)
 target_include_directories(ro_city_viewer SYSTEM PRIVATE ${imgui_SOURCE_DIR} ${stb_SOURCE_DIR})
-target_link_libraries(ro_city_viewer PRIVATE ro_city SDL3::SDL3 OpenGL::GL)
+target_link_libraries(ro_city_viewer PRIVATE ro_city ro_core SDL3::SDL3 OpenGL::GL) # ro_core: maps in a .grf
 ro_install_program(ro_city_viewer)
 
 add_executable(ro_city_export export/main.cpp)

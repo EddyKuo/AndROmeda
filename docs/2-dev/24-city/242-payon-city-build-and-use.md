@@ -14,6 +14,15 @@ client 進地圖時會找 `assets/city/<地圖名>.glb`，或是 `--city-dir` �
 dist/ro_client.exe --online --host 127.0.0.1 --port 7900 --city-dir <輸出資料夾>
 ```
 
+944 個地圖檔可以打包成一個 `.grf`，`--city-dir` 直接指向這個檔案就行，不用解開：
+
+```powershell
+ro_grf_tool pack city.grf <輸出資料夾> --version 0x300 --level 6
+dist/ro_client.exe --online --host 127.0.0.1 --port 7900 --city-dir city.grf
+```
+
+檢視器也能直接開打包檔裡的地圖，路徑寫成 `city.grf/payon.glb`。`.glb` 要放在 `.grf` 的最上層，檔名就是地圖名。裡面的貼圖本來就壓縮過，打包只會小一點：本專案的 944 張地圖從 44.0 GB 變成 37.1 GB，打包花了 24 分鐘。單一地圖不能超過 256 MB，目前最大的 `comodo` 是 218 MB。
+
 | 操作 | 作用 |
 | --- | --- |
 | `/city` | 切換 3D 版和原版 |

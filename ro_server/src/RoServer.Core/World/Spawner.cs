@@ -8,8 +8,8 @@
 // not fit the list, or every line with dynamic_mobs off, are spawned when the map starts and stay.
 // @reloadnpcfile frees a file's line monsters and spawns its new lines (ReloadFile, npc.cpp npc_remove_mob_spawns).
 // Left out: mob_count_rate is applied by NpcFiles; spawn events (npc_event names), boss "fixed cell"
-// skipping keeps rathena's condition; no_spawn_on_player above 99, MvP tombs, guardians, clones,
-// and the mob-option (cart/falcon) view data. MSC_SPAWN skills: Units/MobSkills.cs.
+// skipping keeps rathena's condition; no_spawn_on_player above 99, guardians, clones,
+// and the mob-option (cart/falcon) view data. MSC_SPAWN skills: Units/MobSkills.cs; MvP tombs: Units/MvpTomb.cs.
 using RoServer.Core.Data;
 using RoServer.Core.Units;
 
@@ -122,6 +122,7 @@ public static class Spawner
                     md.SpawnTimer?.Cancel();
                     md.SpawnTimer = null;
                     md.LineFreed = true; // a warp in progress drops it on arrival; a death elsewhere does not respawn it
+                    MvpTomb.Destroy(md); // unit_free (unit.cpp:4130-4131)
                     if (md.Map == map)
                     {
                         Battle.Combat.StopAttack(map, md);
@@ -263,6 +264,7 @@ public static class Spawner
         md.AttackedCount = 0;
         MobSkills.ResetOnSpawn(md); // trickcasting, skilldelay, lootitems (mob.cpp:1194-1205)
         if (md.Data.Option != 0) md.Sc.Option = md.Data.Option; // carts, falcons and pecos of clones and mob_avail (mob.cpp:1209-1211)
+        MvpTomb.Destroy(md); // MvP tomb [GreenBox] (mob.cpp:1213-1215)
         map.Add(md, spawned: true); // map_addblock + clif_spawn
         MobSkills.Use(map, md, tick, (int)MobSkillCond.Spawn); // mob.cpp:1222
         return 0;

@@ -481,7 +481,7 @@ public static class MobRewards
 
     /// <summary>mob_data::get_mvp_player: highest damage among living players on the map (MVPs only).</summary>
     /// <remarks>mob_data::get_mvp_player (mob.cpp:2910-2926) compares dmg + dmg_tanked of each entry (review M8).</remarks>
-    private static Player? MvpPlayer(MapInstance map, MobData mob, IReadOnlyList<(Player Player, long Damage)> log, IReadOnlyList<long>? tanked,
+    internal static Player? MvpPlayer(MapInstance map, MobData mob, IReadOnlyList<(Player Player, long Damage)> log, IReadOnlyList<long>? tanked,
         Player? first, BattleConfig bc)
     {
         if (!mob.IsMvp) return null;

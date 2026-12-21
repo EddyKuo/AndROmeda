@@ -34,6 +34,8 @@ public sealed class MapFlags
     /// (party.cpp:401-404, 701-704, 761-769, 953-956; clif.cpp:13803-13806, 13826-13829). Since local batch 31.
     /// </summary>
     public const int PartyLock = 14;
+    /// <summary>MF_NOTOMB (map.hpp:676): a boss_monster line's monster leaves no MvP tomb here (mob.cpp:3648).</summary>
+    public const int NoTomb = 59;
     /// <summary>MF_NOICEWALL (map.hpp:632): Ice Wall fails here (skill_isNotOk).</summary>
     public const int NoIceWall = 15;
     public const int NoTeleport = 1, Pvp = 6, PvpNoParty = 7, PvpNoGuild = 8, Gvg = 9, GvgNoParty = 10, NoWarp = 13,
