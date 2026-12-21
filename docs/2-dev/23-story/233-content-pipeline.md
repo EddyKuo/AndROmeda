@@ -20,7 +20,7 @@
 
 #### 建立 `ro_server/rathena` 目錄連結（必做）
 
-`ro_server` 依 F10 規範不複製 `upstream/rathena`，啟動時直接經由 `ro_server/rathena` 唯讀存取上游資料庫與 NPC 腳本（預設見 `ro_server/src/RoServer.Host/ServerConfig.cs:18` 的 `RathenaPath = "rathena"`）。若工作區尚未建立此連結，請依作業系統執行：
+`ro_server` 依 F10 規範不複製 `upstream/rathena`，啟動時直接經由 `ro_server/rathena` 唯讀存取上游資料庫與 NPC 腳本（預設見 `ro_server/src/RoServer.Bootstrap/ServerConfig.cs` 的 `RathenaPath = "rathena"`）。若工作區尚未建立此連結，請依作業系統執行：
 
 - **Windows（PowerShell / CMD，不需系統管理員權限）**：
   ```powershell
@@ -69,7 +69,7 @@ $srv = 'build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe'
 & $srv --add-char myname MyHero
 ```
 
-> 預設設定位於 `ro_server/conf/ro_server.json`，未列出的欄位沿用 `ro_server/src/RoServer.Host/ServerConfig.cs` 預設值：`LoginPort = 7900`、`CharPort = 7121`、`MapPort = 7122`、`StartMap = "prontera"`（156, 191）。這些埠號與 rAthena（6900 / 6121 / 5121）錯開，可同時執行。
+> 預設設定位於 `ro_server/conf/ro_server.json`，未列出的欄位沿用 `ro_server/src/RoServer.Bootstrap/ServerConfig.cs` 預設值：`LoginPort = 7900`、`CharPort = 7121`、`MapPort = 7122`、`StartMap = "prontera"`（156, 191）。這些埠號與 rAthena（6900 / 6121 / 5121）錯開，可同時執行。
 
 #### 步驟 3：啟動 `ro_server`
 

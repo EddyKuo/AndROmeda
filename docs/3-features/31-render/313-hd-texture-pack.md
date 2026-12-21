@@ -1,10 +1,20 @@
 # 313 HD 材質包
 
-> 2026-12-09 開始，分支 `feat/grf-pack`。之後又修了四項（材質包預設關、換地圖時的記憶體、調色盤不足的 BMP、沒有 MSAA 時的 mipmap 門檻），再處理細線變細和地面水彩感兩項（鏤空邊緣補暗邊 `--rim`、地面改用 DAT2 模型 `--model-ground`，包重做一次），見 報告的修正紀錄（未公開）。三個步驟都做完了：GRF 寫入、client 載入、普隆德拉 AI 放大試做。第三步找到的四個問題（欄杆變淡、載入時間、每張地圖的顯示卡記憶體、移動時閃爍）也處理了，見 [第三步的修正](#第三步的修正)。之後做了全部地圖的包（10,942 張材質，2.19 GB，約 43 分鐘）並抽查 8 張高低差大的地圖，見 全部地圖建置與抽查報告（未公開）。
->
-> 2026-12-09 再補：設定視窗的「HD 材質」開關改成馬上套用到目前的地圖，不用等換地圖（分支 `feat/hd-toggle`），見 [設定視窗即時切換](#設定視窗即時切換2026-12-09)。
+把 twRO 的地圖材質用 AI 放大後，另外打包成 GRF 放進 `assets/hd/`。client 讀地圖材質時先找它，原本的 `data.grf` 不動。
 
-把 twRO 的材質用 AI 放大後，另外打包成 GRF 放進 `assets/hd/`，讓 client 讀地圖材質時先找它，原本的 `data.grf` 不動。分三步做。
+**現在的行為**
+
+| 項目 | 內容 |
+| --- | --- |
+| 預設 | 關閉。在設定視窗「畫面」區打開「HD 材質」，或啟動時加 `--hd-pack on` |
+| 切換 | 馬上套用到目前的地圖 |
+| 放大倍數 | 4 倍；結果超過 2048 像素的改做 2 倍，2 倍仍超過就不放大。每張地圖的預算是 1 GB |
+| 模型 | 建築和水面用 `4x-PBRify_RPLKSRd_V3`，地面用 `4x-PBRify_UpscalerDAT2_V1`（要用 `--model-ground` 指定） |
+| 全部地圖的包 | 10,942 張材質、2.19 GB，RTX 3090 約 43 分鐘 |
+
+製作指令見 [工具使用說明 §6.4](../../1-guide/103-tools-usage.md#64-toolshdbuild_hd_packpy用-ai-放大做-hd-材質包)，全部參數見 [257 §5](../../2-dev/25-programs/257-data-generators-design.md#5-toolshd)。
+
+以下依製作順序記錄設計理由和量測，日期是 2026-12-09。後面的步驟改掉前面的做法時，會在原處註明。
 
 ## 授權與檔案去向
 
@@ -94,7 +104,7 @@ client 也試過：用一支暫存的 Python 腳本（沒進 repo）產生普隆
 | 地方 | 寫法 |
 | --- | --- |
 | 命令列 | `--hd-pack on\|off`；`--hd-pack-dir DIR` |
-| 偏好設定 | `Client.hdTextures=true\|false`，預設關（2026-12-09 使用者要求改成預設關，見 報告的修正紀錄（未公開））。給了 `--hd-pack` 時，命令列優先，也不會寫回檔案（跟 `--no-fog` 等選項一樣，`ro_client/src/app/preferences.cpp`） |
+| 偏好設定 | `Client.hdTextures=true\|false`，預設關。給了 `--hd-pack` 時，命令列優先，也不會寫回檔案（跟 `--no-fog` 等選項一樣，`ro_client/src/app/preferences.cpp`） |
 | 設定視窗（Alt+O）「畫面」區 | 「HD 材質」開／關，預設關，切換後目前的地圖馬上換圖；找不到材質包時那一列變灰，按鈕顯示「沒有材質包」（`ro_client/src/windows/settings_window.cpp`）。2026-12-09 以前列名是「HD 材質（換地圖生效）」 |
 | 控制指令 `settings` | `{"cmd":"settings","hd_textures":true}`，效果等於按設定視窗那一列，給測試用（設定視窗只有連線模式才有）；只在 `--control-mode input` 下可用，見 [MCP 控制介面](../../2-dev/21-client/214-mcp-control.md) §3.2 |
 | MCP `state` | 欄位 `hd_textures`：`enabled`（目前設定）、`packs`（掛上的檔名）、`map_uses_pack`（目前這張地圖是否讀材質包，切換後馬上跟著變）、`textures_from_pack`（這張地圖目前有幾張材質來自包裡） |
@@ -105,7 +115,7 @@ client 也試過：用一支暫存的 Python 腳本（沒進 repo）產生普隆
 
 #### 設定視窗即時切換（2026-12-09）
 
-使用者要求：在設定視窗切換「HD 材質」要馬上套用到目前的地圖，不必等換地圖。做法是只重讀這張地圖的材質，不重新載入地圖，所以角色、特效、鏡頭、霧都不受影響，也不必重新連線。
+在設定視窗切換「HD 材質」會馬上套用到目前的地圖，不必等換地圖。做法是只重讀這張地圖的材質，不重新載入地圖，所以角色、特效、鏡頭、霧都不受影響，也不必重新連線。
 
 **怎麼換**（`MapRenderer::switch_hd_layer`，`ro_client/src/render/map_renderer.cpp`）：
 
@@ -128,9 +138,9 @@ client 也試過：用一支暫存的 Python 腳本（沒進 repo）產生普隆
 | `prontera` | 連線，切 9 次 | 218 | 523–539 ms | 70–81 ms | 512 MB | 1,330–1,360 MB | 1,306–1,343 MB | 1,426 MB |
 | `veins` | 連線（接在 `prontera` 後），切 9 次 | 194（開時另有 2 張包裡沒有，保留原圖） | 680–706 ms | 78–97 ms | 897 MB | 1,564–1,710 MB | 1,561–1,598 MB | 1,813 MB |
 
-- 切到開比載入整張地圖快：`veins` 用材質包載入要 3.35–3.57 s（報告 §5（未公開）），切換只要 0.7 s。切到關不到 0.1 s。
+- 切到開比載入整張地圖快：`veins` 用材質包載入要 3.35–3.57 s，切換只要 0.7 s。切到關不到 0.1 s。
 - `MapRenderer` 自己算的材質大小每次都一樣（`veins` 開 874 MiB、關 59 MiB），GL 材質都有刪掉。
-- 私有記憶體在第一次切到開之後就停在 1.4–1.7 GB 之間，切到關也不會回到 0.5 GB。離線連切 23 次，開之後的值在第 4 次以後就停在 1,590–1,650 MB，沒有一直往上長。推論原因跟換地圖時一樣（報告 §11.2（未公開））：GL 驅動把釋放的記憶體留著重用，working set 只在 340–470 MB 之間。比剛用材質包載入的 `veins`（1,232–1,300 MB）多約 300 MB，切換中最高的 1.7–1.8 GB 跟修正後換地圖的最高值（1,639–1,701 MB）差不多。
+- 私有記憶體在第一次切到開之後就停在 1.4–1.7 GB 之間，切到關也不會回到 0.5 GB。離線連切 23 次，開之後的值在第 4 次以後就停在 1,590–1,650 MB，沒有一直往上長。推論原因跟換地圖時一樣：GL 驅動把釋放的記憶體留著重用，working set 只在 340–470 MB 之間。比剛用材質包載入的 `veins`（1,232–1,300 MB）多約 300 MB，切換中最高的 1.7–1.8 GB 跟修正後換地圖的最高值（1,639–1,701 MB）差不多。
 
 **畫面**：
 
@@ -271,7 +281,7 @@ PBRify 系列是為了把 2000 年代遊戲的材質放大給 RTX Remix 用而�
 | PBRify RPLKSRd V3 | 0.38–0.39 s | 最銳利，草地顆粒留得住，欄杆、窗格線條乾淨 |
 | GTAV rgt-s dither | 4.3–4.8 s | 偏軟，石塊亮部有點過曝 |
 
-選 RPLKSRd V3：畫面是這五種裡最好的，速度又是 V4 的 12 倍。對照圖在暫存資料夾 `…/scratchpad/hd3/ab2/ab_0.png`～`ab_4.png`（`ab/` 是沒先去背的版本，可看到 V4 在洋紅邊緣的暈染）。
+選 RPLKSRd V3：畫面是這五種裡最好的，速度又是 V4 的 12 倍。沒先去背的版本，V4 會在洋紅邊緣暈染。對照圖含有遊戲素材，沒有進 repo。
 
 #### 安裝（repo 外）
 
@@ -290,12 +300,12 @@ PBRify 系列是為了把 2000 年代遊戲的材質放大給 RTX Remix 用而�
 1. **列出與解出**：`ro_grf_tool map-textures`（這次新增，[§6.3](../../1-guide/103-tools-usage.md#63-map-textures列出並解出地圖材質)）用 `ro::load_map_scene` 列出 client 實際會讀的材質。普隆德拉是 250 張：地面 12、模型 206、水面 32。第二步用正規式掃字串只找到 90 張，漏掉的多半是模型材質。
 2. **洋紅色轉 alpha**：BMP 照 `read_bmp` 的規則（R > 230、G < 20、B > 230）設成透明，透明處換成最近實色（scipy `distance_transform_edt`）。TGA 用自己的 alpha，JPG 沒有 alpha。
 3. **補邊後放大**：四周補 8 個原圖像素再放大，放大後裁掉。地面、水面用 `wrap`（材質在地圖上會接著自己），模型用 `reflect`。大於 512 的圖分塊（重疊 16 像素）；拿 1024² 的 `ver_h_17` 比對分塊和整張，平均差 1.08／255，差異不在分塊邊界上。
-4. **alpha**：灰階 alpha 也交給模型放大（`--alpha model`）。比較過 LANCZOS：LANCZOS 的邊緣是 4 像素寬的漸層，欄杆周圍會透出一圈補色的亮邊；交給模型的邊緣俐落，樹葉的鏤空也變成圓滑的形狀（`…/hd3/cmp/fence.png`、`tree.png`）。代價是有透明的材質要跑兩次模型，普隆德拉整體多花約 20% GPU 時間。2026-12-09 起，顏色校正之後再給有色鍵的 BMP 補一圈暗邊（`--rim 0.5`），原因見 報告 §11.6（未公開）。
-5. **顏色校正**：PBRify 會把顏色調亮、偏粉紅。`prt_도시01` 的平均 RGB 從 219.0, 212.1, 204.0 變成 225.9, 216.4, 211.4，遊戲裡石板路明顯偏粉。現在把「原圖模糊」減「放大結果縮回原尺寸再模糊」的差（半徑 2 個原圖像素）放大後加回去，平均色回到 218.9, 212.1, 203.8，細節不受影響（`--color-fix`）。地面材質 2026-12-09 起改用 `4x-PBRify_UpscalerDAT2_V1`（`--model-ground`，報告 §11.7（未公開）），模型和水面仍用 RPLKSRd V3。
+4. **alpha**：灰階 alpha 也交給模型放大（`--alpha model`）。比較過 LANCZOS：LANCZOS 的邊緣是 4 像素寬的漸層，欄杆周圍會透出一圈補色的亮邊；交給模型的邊緣俐落，樹葉的鏤空也變成圓滑的形狀（`…/hd3/cmp/fence.png`、`tree.png`）。代價是有透明的材質要跑兩次模型，普隆德拉整體多花約 20% GPU 時間。2026-12-09 起，顏色校正之後再給有色鍵的 BMP 補一圈暗邊（`--rim 0.5`），避免細線和樹葉邊緣看起來變細。
+5. **顏色校正**：PBRify 會把顏色調亮、偏粉紅。`prt_도시01` 的平均 RGB 從 219.0, 212.1, 204.0 變成 225.9, 216.4, 211.4，遊戲裡石板路明顯偏粉。現在把「原圖模糊」減「放大結果縮回原尺寸再模糊」的差（半徑 2 個原圖像素）放大後加回去，平均色回到 218.9, 212.1, 203.8，細節不受影響（`--color-fix`）。地面材質 2026-12-09 起改用 `4x-PBRify_UpscalerDAT2_V1`（`--model-ground`），減輕地面的水彩感，模型和水面仍用 RPLKSRd V3。
 6. **WebP**：quality 90，`alpha_quality=100`。無損版 143.7 MB，quality 90 是 24.4 MB（約 1/6）。樹和欄杆的 alpha 邊緣放大看分不出差別（`…/hd3/cmp/tree.png`、`fence.png`），所以用 quality 90。
 7. **打包**：`ro_grf_tool pack --list … --level 0`，GRF 內路徑沿用原本的 `.bmp`／`.tga`／`.jpg`。先寫 `.part` 再改名。
 
-快取鍵是原圖內容、模型檔和各項設定的 SHA-1，中斷後重跑只做沒做完的。邊長放大後超過 4096 的材質不做（client 解碼上限 16M 像素），全部地圖裡只有 `ilus_h_37.bmp`（2048²）一張。修正時這條改成 `--max-side 2048` 加每圖預算，見 [問題 3](#3-每張地圖的顯示卡記憶體)。
+快取鍵是原圖內容、模型檔和各項設定的 SHA-1，中斷後重跑只做沒做完的。放大後邊長超過 2048（`--max-side`）的材質改做 2 倍，2 倍仍超過就不放大；每張地圖另有 1 GB 預算（`--budget-mb`），見 [問題 3](#3-每張地圖的顯示卡記憶體)。第一次試做時的上限是 4096，下面普隆德拉的數字是那時量的。
 
 試過但沒採用：bfloat16 autocast 在 3090 上比 fp32 慢（GPU 34.9 s 對 27.5 s），拿掉了。
 
@@ -369,9 +379,9 @@ client 載入（`--map prontera --no-prefs --map-time 1000 --no-hud --screenshot
 1. ~~欄杆變淡~~（已修正）
 2. ~~載入時間~~（已修正）
 3. ~~每張地圖的顯示記憶體~~（已訂規則）
-4. ~~地面水彩感~~（2026-12-09 地面改用 DAT2 V1 模型，報告 §11.7（未公開））
+4. ~~地面水彩感~~（地面改用 DAT2 V1 模型）
 5. ~~移動中檢查閃爍~~（離線檢查過）；第二步沒截到的設定視窗那一列還沒截。
-6. ~~都處理好再跑 `--all-maps`~~（2026-12-09 跑完，報告（未公開））。
+6. ~~都處理好再跑 `--all-maps`~~（已跑完，2.19 GB）。
 
 試做用的包留在 `<repo>/assets/hd/prontera-hd.grf`（Git 已忽略，`git check-ignore -v` 回報 `.gitignore:2:/assets/`），各種設定的包在 `<hd-tools>/packs/*/prontera-hd.grf`。不要時刪掉 `assets/hd/prontera-hd.grf` 就回到原本的畫面。
 
@@ -403,7 +413,7 @@ client 載入（`--map prontera --no-prefs --map-time 1000 --no-hud --screenshot
 
 - `ro::read_hd_texture()` 讀完後把 alpha 為 0 的像素 RGB 清成黑色（`ro::clear_transparent`，`ro_core/src/texture_hd.cpp`），跟 `read_bmp` 相同。`bleed_transparent` 拿掉了。放大管線（`tools/hd/build_hd_pack.py`）放大前仍然補色，模型不會看到洋紅色，這點沒變。
 - 有透明的 HD 材質改在 CPU 上做整串 mipmap（`ro::build_mipmaps`）。每層從上一層「未調整的版本」用 2×2 平均縮小（`ro::half_texture`，`fit_texture` 也改用它），覆蓋率掉到第 0 層以下的層才把 alpha 乘上一個倍數拉回來；覆蓋率持平或變高的層不動。做法參考 Ignacio Castaño〈Computing Alpha Mipmaps〉（2010，<http://the-witness.net/news/2010/09/computing-alpha-mipmaps/>）和 NVIDIA Texture Tools 的 `FloatImage::scaleAlphaToCoverage`（`src/nvimage/FloatImage.cpp`，2026-12-09 讀過 GitHub `castano/nvidia-texture-tools` master 版：倍數在 0～4 之間二分搜尋 10 次，覆蓋率用每格 4×4 個雙線性子取樣估）。程式是自己寫的：覆蓋率直接數像素，倍數由 alpha 直方圖算出來（取 C ÷ (v − 0.5)，C 是門檻 × 255，正好讓 alpha ≥ v 的像素通過），上限一樣是 4。
-- 門檻用 0.5：地圖著色器開 alpha-to-coverage 時把 alpha 以 0.5 為中心銳化（`ro_client/src/render/map_renderer.cpp` `fragment_body`，`(a − 0.5) / fwidth(a) + 0.5`），定在 `hd_pack::coverage_centre`。沒有 MSAA 時，alpha-to-coverage 沒作用，實際門檻是原本的 0.1。2026-12-09 起 `hd_pack::coverage_cutoff` 依當時畫場景的緩衝區有幾個取樣來選 0.5 或 0.1，見 報告的修正紀錄（未公開） 第 6 項。
+- 門檻用 0.5：地圖著色器開 alpha-to-coverage 時把 alpha 以 0.5 為中心銳化（`ro_client/src/render/map_renderer.cpp` `fragment_body`，`(a − 0.5) / fwidth(a) + 0.5`），定在 `hd_pack::coverage_centre`。沒有 MSAA 時，alpha-to-coverage 沒作用，實際門檻是原本的 0.1。2026-12-09 起 `hd_pack::coverage_cutoff` 依當時畫場景的緩衝區有幾個取樣來選 0.5 或 0.1。
 - 單元測試：`ro_core/tests/texture_hd_test.cpp` 的 `mipmaps()`（尺寸規則、直方圖選倍數、超過 4 倍不調、1／5 機率散布的「樹葉」圖：不調整時第 3 層覆蓋率 < 0.05，調整後第 1～4 層都在 ±0.03 內），`decode()` 改成檢查透明像素是黑色。
 
 **結果**（`…/fix/final/`）：

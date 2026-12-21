@@ -14,7 +14,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 **想玩**：[最快的開始方式](#最快的開始方式) · [安裝與建置](#安裝與建置) · [使用方法](#使用方法) · [畫面與特效](#畫面與特效的改進) · [3D 重製地圖](#3d-重製地圖)
 
-**找文件**：[文件總索引](docs/README.md)
+**找文件**：[文件總索引](docs/README.md) · [從研究到執行檔](docs/2-dev/202-from-research-to-programs.md) · [建出全部執行檔](docs/2-dev/25-programs/251-programs-overview-and-build.md) · [命令列參數](docs/1-guide/108-command-line-reference.md) · [每支程式的設計](docs/2-dev/README.md#25-程式設計文件)
 
 **想開發**：[開發文件](#開發) · [新增劇情](#新增劇情) · [劇情參考的網站](#劇情參考的網站) · [參考的專案](#參考的專案) · [參與翻譯](#參與翻譯) · [授權](#授權)
 
@@ -283,7 +283,7 @@ ctest --test-dir build -C Release
 cmake --install build --config Release --prefix dist
 ```
 
-`<vcpkg>`、`<Qt>` 換成你的安裝位置。裝好後執行檔、DLL 和封包長度表都在 `dist/`，不用設定 `PATH`。Linux 也能建置（GCC 13、Qt 6.5 以上）。每個選項和常見錯誤見 [建置指南](docs/1-guide/101-build-server-and-client.md)。
+`<vcpkg>`、`<Qt>` 換成你的安裝位置。裝好後執行檔、DLL 和封包長度表都在 `dist/`，不用設定 `PATH`。Linux 也能建置（GCC 13、Qt 6.5 以上）。每個選項和常見錯誤見 [建置指南](docs/1-guide/101-build-server-and-client.md)。上面的指令只建主要程式；連 3D 地圖檢視器、地圖普查工具和 C# 伺服器一起建，見 [建出全部執行檔](docs/2-dev/25-programs/251-programs-overview-and-build.md)。
 
 `upstream/` 是九個參考專案的 Git submodule（rAthena、roBrowserLegacy 等），產生資料表和架伺服器時會用到，只讀不改。
 

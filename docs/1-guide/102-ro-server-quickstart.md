@@ -1,6 +1,6 @@
 # 102 自研伺服器 ro_server 使用說明
 
-這份說明 ro_server 怎麼建置、怎麼啟動、怎麼建帳號，以及怎麼用 `ro_client` 連上去玩。ro_server 是用 C# 寫的 RO 伺服器，login、char、map 三個服務跑在同一個程式裡。資料存在 PostgreSQL，遊戲資料和 NPC 腳本直接讀 `upstream/rathena`（Renewal），協定是 `PACKETVER 20260219` Main。怎麼改程式見 [Server 開發指南](../2-dev/22-server/221-server-development.md)，做到哪裡見 [技能涵蓋](../4-status/42-coverage/423-server-skills-coverage.md)。
+這份說明 ro_server 怎麼建置、怎麼啟動、怎麼建帳號，以及怎麼用 `ro_client` 連上去玩。ro_server 是用 C# 寫的 RO 伺服器，login、char、map 三個服務跑在同一個程式裡。資料存在 PostgreSQL，遊戲資料和 NPC 腳本直接讀 `upstream/rathena`（Renewal），協定是 `PACKETVER 20260219` Main。所有參數和設定見 [109 命令列參考](109-server-command-line-reference.md)，怎麼改程式見 [Server 開發指南](../2-dev/22-server/221-server-development.md)，做到哪裡見 [技能涵蓋](../4-status/42-coverage/423-server-skills-coverage.md)。
 
 以下指令都在 repo 根目錄（`<repo>`）用 PowerShell 執行。
 
@@ -27,7 +27,7 @@ cmd /c mklink /J ro_server\rathena upstream\rathena
 dotnet build ro_server/RoServer.slnx -c Release
 ```
 
-看到「建置成功」和「0 個錯誤」就好了，執行檔是 `build\ro_server\bin\RoServer.Host\Release\net10.0\ro_server.exe`。2026-12-12 用 `afd89e5` 建置，0 個錯誤。
+看到「建置成功」和「0 個錯誤」就好了，執行檔是 `build\ro_server\bin\RoServer.Host\Release\net10.0\ro_server.exe`。要搬到別的資料夾或別台電腦，看 [第 11 節](#11-發佈到別的資料夾或電腦)。
 
 ## 3. 啟動資料庫
 
@@ -48,12 +48,12 @@ $srv = 'build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe'
 & $srv --add-char myname MyHero                   # 建一個初心者，預設在 prontera 156,191
 ```
 
-- 群組 10 以上的帳號可以在聊天框用 `@` GM 指令。一般玩家帳號省略最後的群組參數就好。
+- 最後的數字是 rAthena `conf/groups.yml` 的群組，決定能在聊天框用哪些 `@` 指令。99 可以用全部，一般玩家省略就好（等於 0）。
 - 也可以直接用 client 的創角畫面建角色，會照 twRO 的新手流程走：
   1. 在船艙 `iz_int` 醒來，身上有短劍和棉襯衫。跟受傷的人講兩次話，再從出口走到新手島 `int_land`。
   2. 跟船長接任務，打島上的波利拿 2 個木材，交給水手換 5 個放大鏡。從旁邊的傳送點搭船到依斯魯德。
   3. 從 `izlude` (125,257) 進學院，找櫃台 (100,39) 報到，領整套初學者裝備和 300 個初學者專用藥水。只有初心者能報到，轉職後就不能領。
-- 要一次建很多測試帳號，用 `--add-accounts 前綴 數量 密碼`。
+- 要一次建很多測試帳號，用 `--add-accounts 前綴 數量 密碼`，見 [109 §2](109-server-command-line-reference.md#2-ro_server)。
 - 要把 rAthena 上的角色搬過來，先用 `--add-account` 建好帳號，再執行 `python ro_server/tools/copy_rathena_char.py <rAthena 帳號> <ro_server 帳號>`。工具只讀 rAthena，會複製角色、背包、手推車、倉庫（含卡片和隨機屬性）、技能、快捷列、任務、成就和腳本變數；隊伍、公會、寵物、生命體、傭兵、郵件、好友不複製。執行時 ro_server 要先關掉，rAthena 上的角色也要離線。
 
 ## 5. 啟動伺服器
@@ -84,11 +84,11 @@ $grfs += 'assets/twro/data.grf'
 & ./dist/ro_client.exe --online --host 127.0.0.1 --port 7900 --appearance dist/appearance_db.json @grfs
 ```
 
-在登入畫面輸入第 4 節建的帳號密碼，選伺服器 `ro_server`，再選角色就能進遊戲。重點是 `--port 7900`；連 rAthena 時才用 6900。遊戲操作見 951 使用手冊（未公開），GM 指令見 [104 GM 測試手冊](104-gm-commands.md)。
+在登入畫面輸入第 4 節建的帳號密碼，選伺服器 `ro_server`，再選角色就能進遊戲。重點是 `--port 7900`；連 rAthena 時才用 6900。`ro_client` 的其他參數見 [108](108-command-line-reference.md#2-ro_client)，GM 指令見 [104 GM 測試手冊](104-gm-commands.md)。
 
 ## 7. 設定檔
 
-預設讀 `ro_server/conf/ro_server.json`，只需要寫跟預設值不同的項目。完整的預設值在 `ro_server/src/RoServer.Bootstrap/ServerConfig.cs`。
+預設讀 `ro_server/conf/ro_server.json`，只需要寫跟預設值不同的項目。常改的是這幾個，全部的鍵、預設值和範圍見 [109 §3](109-server-command-line-reference.md#3-ro_server-的設定檔)。
 
 | 欄位 | 預設 | 說明 |
 | --- | --- | --- |
@@ -96,14 +96,13 @@ $grfs += 'assets/twro/data.grf'
 | `BindIp`／`PublicIp` | `127.0.0.1` | 要讓區網其他電腦連，`BindIp` 設 `0.0.0.0`，`PublicIp` 設本機的區網 IP |
 | `ServerName` | `ro_server` | 選伺服器畫面顯示的名稱 |
 | `Database` | `Host=127.0.0.1;Port=5440;...;Database=ro` | PostgreSQL 連線字串 |
-| `StartMap`／`StartX`／`StartY` | `prontera` 156,191 | `--add-char` 建立的角色從哪裡開始。用 client 創角的看 7.1 的 `start_point` |
 | `AutosaveSeconds` | 60 | 自動存檔間隔（秒） |
-| `MaxCharacters` | 15 | 每個帳號的角色格數，1–255。`conf/ro_server.json` 設成 30，選角畫面每 15 格一頁。改完要重啟伺服器 |
-| `MaxStorage` | 600 | 個人倉庫可以放幾種道具，1–32767。本專案的 `conf/ro_server.json` 設成 32767 |
-| `MaxGuildStorage` | 600 | 公會倉庫技能 5 級時的格數，100–32767。基本 100 格，其餘分成 5 份，每升一級多一份。上限 32767 |
-| `MaxFriends` | 40 | 好友人數，1–200。好友視窗沒有捲軸，人數多時會超出畫面 |
-| `MaxRateCommand` | 1000 | `@exprate`、`@droprate` 可以輸入的最大倍數，1–100000 |
-| `McpEnabled` | false | 開 server MCP，讓 AI 工具查伺服器狀態（也可以加 `--mcp` 參數） |
+| `MaxCharacters` | 15 | 每個帳號的角色格數，1–255。附的 `conf/ro_server.json` 設成 30，選角畫面每 15 格一頁 |
+| `MaxStorage` | 600 | 個人倉庫可以放幾種道具，1–32767。附的 `conf/ro_server.json` 設成 32767 |
+| `MaxGuildStorage` | 600 | 公會倉庫技能 5 級時的格數，100–32767 |
+| `McpEnabled` | false | 打開 server MCP，讓 AI 工具查伺服器狀態。也可以啟動時加 `--mcp`，見 [107](107-mcp.md) |
+
+改完都要重啟伺服器。
 
 要同時跑另一份設定（例如測試用的資料庫），用 `--config 檔案路徑`。
 
@@ -138,14 +137,13 @@ $grfs += 'assets/twro/data.grf'
 | 連接埠被占用 | 用 `Test-NetConnection 127.0.0.1 -Port 7900` 檢查，或在設定檔改連接埠 |
 | 找不到 rAthena 資料 | 確認 `ro_server\rathena` junction 存在，而且指向 `upstream\rathena` |
 | client 登入後選角或進地圖失敗 | 確認 7121、7122 也能連。改過 `PublicIp` 的話，要跟 client 連的位址一致 |
-| GM 指令沒反應 | 帳號群組要 10 以上；改完群組要重新登入 |
+| GM 指令沒反應 | 打出來變成一般聊天，表示帳號的群組不能用這個指令。要用全部指令就把帳號設成群組 99，改完重新登入 |
 
 ## 9. 目前的限制
 
-ro_server 已經可以正常遊玩：打怪、組隊、公會、交易、商店、副本、戰場都能用。技能全測 975 個案例通過 949 個，rAthena 是 960 個。還沒做完的部分會影響玩法，使用前要知道：
+ro_server 已經可以正常遊玩：打怪、組隊、公會、交易、商店、副本、戰場都能用。還沒做完的部分會影響玩法，使用前要知道：
 
-- 魔物技能 2026-12-14 起照 `mob_skill_db` 施放，MVP 會召喚手下，Fabre 會變身，Poring 會撿地上的東西。還沒跟 rAthena 逐一比對過封包，個別 NPC 技能的細節可能不一樣，見 [技能移植範圍](../4-status/42-coverage/423-server-skills-coverage.md)〈魔物技能〉。
-- 鐵匠、鍊金、跆拳道沒有名聲排行，排行加成不會生效。
+- 魔物技能照 `mob_skill_db` 施放，MVP 會召喚手下，Fabre 會變身，Poring 會撿地上的東西。還沒跟 rAthena 逐一比對過封包，個別 NPC 技能的細節可能不一樣，見 [技能移植範圍](../4-status/42-coverage/423-server-skills-coverage.md)〈魔物技能〉。
 - 少數技能和特效還跟 rAthena 不一樣，見 [跟 rAthena 的差異](../4-status/42-coverage/426-rathena-diff.md)。
 - 道具還沒有冷卻時間，例如坐騎用韁繩（3 秒）、伊甸園徽章（20 分鐘）、蒲公英戒指（1 小時）可以連續使用。
 
@@ -167,4 +165,85 @@ ro_server 在普隆德拉南門外放了一位「免費傳送師」。從南門�
 python tools/datagen/build_warper_npc.py --world-info dist/world_info.tsv --report
 ```
 
-改完重開 ro_server 才會生效。跟 rAthena 不同的地方記在 PRD §14.2（未公開）。
+改完重開 ro_server 才會生效。跟 rAthena 不同的地方記在 [差異清單](../4-status/42-coverage/426-rathena-diff.md)。
+
+## 11. 發佈到別的資料夾或電腦
+
+`dotnet build` 的產物在 `build/` 底下，平常在 repo 裡用就好。要拿到別台電腦執行，用 `dotnet publish`。
+
+### 11.1 產生執行檔
+
+目標電腦不想裝 .NET 時，把執行環境一起包進去：
+
+```powershell
+$out = 'dist/ro_server_deploy/ro_server/bin'
+dotnet publish ro_server/src/RoServer.Host -c Release -r win-x64 --self-contained true -o $out
+```
+
+三支測試工具（一般不用帶）：
+
+```powershell
+foreach ($tool in 'Bot', 'Diff', 'Proxy') {
+    dotnet publish "ro_server/tools/RoServer.$tool" -c Release -r win-x64 --self-contained true -o "dist/ro_server_tools/$tool"
+}
+```
+
+- 目標電腦有 .NET 10 的話，拿掉 `-r win-x64 --self-contained true`，檔案會小很多。伺服器需要的是 ASP.NET Core Runtime 10，工具只要 .NET Runtime 10。
+- 不需要 server MCP 時加 `-p:EnableMcp=false`，就不用 ASP.NET Core。
+- 整個輸出資料夾都要帶走，只有 `ro_server.exe` 不能執行。也不要加 `-p:PublishSingleFile=true`：伺服器啟動時會在程式資料夾裡找 `RoServer.Modules.*.dll`，包成單檔就找不到 MCP 模組。
+
+### 11.2 要一起帶的檔案
+
+執行檔裡只有程式和資料庫遷移。遊戲資料要放成下面的樣子，這樣設定檔的相對路徑不用改：
+
+```text
+ro_server_deploy/
+  protocol/
+    packet_lengths_20260219.txt
+  ro_server/
+    RoServer.slnx              用來認出 ro_server 資料夾，一定要有
+    conf/ro_server.json
+    data/import/               自己的物品、NPC、數值設定
+    rathena/                   rAthena 的資料，見下表
+    plugins/                   有用外掛才需要
+    bin/                       上一步的輸出
+```
+
+`RoServer.slnx` 只看檔案在不在，內容不重要。沒有它的話，程式會把目前資料夾當成 `ro_server/`，換個地方啟動就找不到檔案。
+
+`rathena/` 在同一台電腦用 junction 就好（第 1 節的做法）。換電腦要帶這些：
+
+| 路徑 | 內容 |
+| --- | --- |
+| `db/`、`conf/`、`npc/` | 遊戲資料、設定、NPC 腳本 |
+| `sql-files/roulette_default_data.sql` | 幸運輪盤的預設獎品 |
+| `src/`（用到 `map/`、`common/`、`config/`、`custom/`） | 伺服器從 rAthena 的原始碼讀指令名稱和常數，不是拿來編譯 |
+
+```powershell
+$to = 'dist/ro_server_deploy'
+New-Item -ItemType Directory -Force "$to/protocol", "$to/ro_server/data", "$to/ro_server/rathena" | Out-Null
+Copy-Item protocol/packet_lengths_20260219.txt "$to/protocol/"
+Copy-Item ro_server/RoServer.slnx "$to/ro_server/"
+Copy-Item -Recurse ro_server/conf "$to/ro_server/"
+Copy-Item -Recurse ro_server/data/import "$to/ro_server/data/"
+foreach ($d in 'db', 'conf', 'npc', 'sql-files', 'src') {
+    Copy-Item -Recurse "upstream/rathena/$d" "$to/ro_server/rathena/$d"
+}
+```
+
+rAthena 的檔案有自己的授權，要給別人之前先看 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
+
+### 11.3 資料庫
+
+目標電腦也要有 PostgreSQL 17。用 Docker 的話，把 `ro_server/docker/compose.yml` 一起帶過去，照第 3 節啟動。用自己裝的，就改 `conf/ro_server.json` 的 `Database`。資料表由伺服器啟動時自己建，資料庫不存在也會先建立，帳號要有建資料庫的權限。
+
+資料庫第一次啟動要建立檔案，大約 20 秒後才接受連線，太早執行會看到 `NpgsqlException`。先用 `docker compose ps` 確認狀態是 healthy，再照這個順序檢查：
+
+```powershell
+cd dist/ro_server_deploy/ro_server
+./bin/ro_server.exe --script-check      # 不用資料庫，確認 rathena 和 data 都讀得到
+./bin/ro_server.exe --migrate           # 確認連得到資料庫
+./bin/ro_server.exe
+```
+
+[回使用說明](README.md)

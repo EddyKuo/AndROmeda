@@ -151,6 +151,6 @@ rathena 的**預設值** 20211103 只是原始碼裡寫的預設，**不是它�
 | **D（採用）** | 20260219 Main | rathena（行為等同 20250402），加上 [rodecomp](https://github.com/rodecomp/rodecomp)（這版官方 x86 Ragexe 的反編譯，Docker 設定為 rathena master＋`--enable-packetver=20260219`）與 rust-athena issue #7 的協定整理 | 2025-04 以後的新封包沒有處理（表情、倉庫「我的最愛」等，§2.1） | 近，約 8 個月 |
 | E | 約 20260327（twRO exe 時間戳） | 沒有現成實作 | 同 D | 最近 |
 
-**選 D 的理由**（使用者決定）：日期新、和 twRO 2026 的 Main 線資料較接近，又有 rodecomp 可以參考官方 client 這一版的實際行為。代價是可對照的伺服器實作只剩 rathena；Hercules 的 `packets_struct.h` 只能對照 2022-10 以前就沒變的封包。
+**選 D 的理由**：日期新、和 twRO 2026 的 Main 線資料較接近，又有 rodecomp 可以參考官方 client 這一版的實際行為。代價是可對照的伺服器實作只剩 rathena；Hercules 的 `packets_struct.h` 只能對照 2022-10 以前就沒變的封包。
 
 M1B 需要的封包與格式整理在 [server-research/m1b-packets-20260219.md](../5-research/53-server/535-m1b-packets-20260219.md)。實際連線後把結果記到 §6。

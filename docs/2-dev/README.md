@@ -5,6 +5,7 @@
 | 編號 | 文件 | 內容 |
 | --- | --- | --- |
 | 201 | [Client 與 Server 共同開發](201-client-server-co-development.md) | 加新封包、兩邊一起啟動、判斷問題在哪一邊 |
+| 202 | [從研究到執行檔](202-from-research-to-programs.md) | 整個專案從無到有的順序：研究、決定、每個階段做出哪支程式 |
 
 ## 21 Client
 
@@ -45,5 +46,21 @@
 | --- | --- | --- |
 | 242 | [3D 重製地圖：使用、建置與驗證](24-city/242-payon-city-build-and-use.md) | `/city`、檢視器按鍵、自己建出地圖檔的指令、測試結果 |
 | 243 | [3D 城市的日夜、天氣、水面和反鋸齒](24-city/243-sky-and-weather.md) | `/sky` 指令、一天 30 分鐘、效能 |
+
+## 25 程式設計文件
+
+每支執行檔的設計：需求、架構、流程、錯誤處理、測試，以及從零重做的步驟。
+
+| 編號 | 文件 | 內容 |
+| --- | --- | --- |
+| 251 | [全部執行檔：總覽與從零建置](25-programs/251-programs-overview-and-build.md) | 從這裡開始：17 支執行檔的一覽表和建出全部的指令 |
+| 252 | [ro_core](25-programs/252-ro-core-design.md) | 讀檔、封包、連線的共用函式庫 |
+| 253 | [ro_client](25-programs/253-ro-client-design.md) | 遊戲 client |
+| 254 | [ro_studio](25-programs/254-ro-studio-design.md) | 資源檢視器與紙娃娃 |
+| 255 | [ro_city_viewer、ro_city_export](25-programs/255-ro-city-design.md) | 3D 地圖的匯出、繪製和打包 |
+| 256 | [命令列工具](25-programs/256-command-line-tools-design.md) | GRF、LUB、外觀稽核、連線測試、地圖普查等小工具 |
+| 257 | [資料產生器](25-programs/257-data-generators-design.md) | `tools/datagen` 等 Python 腳本 |
+| 258 | [ro_server](25-programs/258-ro-server-design.md) | C# 遊戲伺服器 |
+| 259 | [ro_bot、ro_diff、ro_proxy](25-programs/259-server-test-tools-design.md) | 伺服器的驗證工具 |
 
 [回文件總索引](../README.md)

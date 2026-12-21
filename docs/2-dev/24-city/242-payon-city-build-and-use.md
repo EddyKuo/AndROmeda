@@ -14,7 +14,7 @@ client 進地圖時會找 `assets/city/<地圖名>.glb`，或是 `--city-dir` �
 dist/ro_client.exe --online --host 127.0.0.1 --port 7900 --city-dir <輸出資料夾>
 ```
 
-944 個地圖檔可以打包成一個 `.grf`，`--city-dir` 直接指向這個檔案就行，不用解開：
+944 個地圖檔可以打包成一個 `.grf`，`--city-dir` 直接指向這個檔案就行，不用解開。`assets/city/` 的自動尋找只認 `.glb`，打包檔一定要用 `--city-dir` 指定：
 
 ```powershell
 ro_grf_tool pack city.grf <輸出資料夾> --version 0x300 --level 6
@@ -73,7 +73,8 @@ cmake -S . -B build -DRO_BUILD_CLIENT=ON -DRO_BUILD_CITY=ON
 cmake --build build --config Release
 
 # 2. 從 GRF 匯出原版地圖和可走格，最後一個參數可以省略，是 HD 材質包
-ro_city_export assets/twro payon <來源資料夾> [HD 材質包.grf]
+#    ro_city_export 不會安裝到 dist，要從建置資料夾執行
+build/ro_city/Release/ro_city_export.exe assets/twro payon <來源資料夾> [HD 材質包.grf]
 
 # 3. 照片貼圖：下載 CC0 照片、調色、畫出網路上找不到的
 $env:PYTHONUTF8 = 1
@@ -96,10 +97,10 @@ python make_textures.py <貼圖資料夾>/made
 
 ### 其他地圖
 
-其他地圖用 `build_town.py` 自動加工，要先準備一個「貼圖資料夾」`PICTURES`：
+其他地圖用 `build_town.py` 自動加工，要先準備一個放原版貼圖的資料夾 `PICTURES`。下面的指令在 `ro_city/blender` 裡執行，`<repo>` 是專案根目錄的絕對路徑，`$blender ...` 代表 `& $blender --background --factory-startup`：
 
 ```text
-ro_city_export assets/twro geffen <來源資料夾>
+<repo>/build/ro_city/Release/ro_city_export.exe <repo>/assets/twro geffen <來源資料夾>
 python extract_pictures.py <來源資料夾> PICTURES
 $blender ... --python refine_pictures.py -- PICTURES <貼圖資料夾>/made REFINED 0 10
 $blender ... --python build_town.py -- <來源資料夾>\geffen_original.glb PICTURES REFINED <貼圖資料夾>/made <輸出資料夾>\geffen.glb --made prontera=<來源資料夾>\prontera_source.json --made payon=<來源資料夾>\payon_source.json --walk <來源資料夾>\geffen.walk
@@ -117,6 +118,35 @@ $blender ... --python check_city.py -- <來源資料夾>\geffen_original.glb <�
 材質和窗戶的位置沒辦法靠程式可靠地判斷，這些標記是逐張看圖標出來的。標記裡只有路徑和種類，沒有圖片本身；`extract_pictures.py` 會從你自己匯出的 `<地圖>_original.glb` 取出每張圖，存成 `編號.png`，並把三個標記檔複製過去。所以要先用 `ro_city_export` 匯出要做的地圖，缺哪些地圖它會列出來。匯出時加了 HD 材質包，取出的圖會比較大，框是百分比，所以照樣對得上。拿本專案自己的 945 個匯出檔驗證過：9,964 張全部取得到，其中 9,884 張跟標記時用的圖逐位元組相同，另外 80 張是同一張圖、只差在有沒有用 HD 材質包。
 
 `refine_pictures.py` 最後兩個數字是「第幾份、共幾份」，可以同時開好幾個程序分攤。`--made` 讓這張地圖借用斐揚和普隆德拉手工做好的模型，例如路燈和長椅。
+
+### 戶外地圖：拿掉室內光源
+
+`ro_city_export` 會把每張地圖的 RSW 光源寫進 `.glb`（場景的 `ro_sun`、`ro_lights`），Blender 腳本照樣帶到成品。client 看到 `ro_sun` 就把地圖當成室內：固定燈光、黑色天空、沒有日夜和天氣。目前沒有參數可以關掉，所以斐揚、普隆德拉、野外這類戶外地圖做好後，要再移除這兩個欄位；室內和迷宮則保留。
+
+把下面存成 `strip_sun.py`：
+
+```python
+import json, struct, sys
+
+source, target = sys.argv[1:3]
+data = open(source, "rb").read()
+size = struct.unpack_from("<I", data, 12)[0]
+doc = json.loads(data[20:20 + size])
+for scene in doc["scenes"]:
+    for name in ("ro_sun", "ro_lights"):
+        scene.get("extras", {}).pop(name, None)
+text = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+text += b" " * (-len(text) % 4)
+rest = data[20 + size:]
+with open(target, "wb") as out:
+    out.write(data[:8] + struct.pack("<II", 20 + len(text) + len(rest), len(text)) + b"JSON" + text + rest)
+```
+
+```powershell
+python strip_sun.py <輸出資料夾>/payon.glb <完成資料夾>/payon.glb
+```
+
+輸入和輸出要用不同的檔名。用 `/sky 22:00` 確認：畫面變暗、路燈亮起，就是戶外地圖；完全沒變代表還留著 `ro_sun`。這支腳本只用自己造的小型 `.glb` 測過。
 
 ### 改一個模型
 

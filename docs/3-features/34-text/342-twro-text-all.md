@@ -164,18 +164,18 @@ rathena 本身有多語系功能，但 `LANG_ENABLE` 是編譯期開關（`upstr
 python tools/twro_text/twro_text_gaps.py --rathena upstream/rathena --table build/twro_text.tsv --custom server/npc --out build/twro_gaps
 python tools/twro_text/twro_text_prepare.py --rathena upstream/rathena --table build/twro_text.tsv \
   --appearance build/appearance_db.json --gaps build/twro_gaps --custom server/npc
-python tools/twro_text/twro_text_check.py --strict tools/twro_text/talk_*.tsv tools/twro_text/tables/sys_map_msg.tsv \
+python tools/twro_text/twro_text_check.py --strict tools/twro_text/tables/talk_*.tsv tools/twro_text/tables/sys_map_msg.tsv \
   tools/twro_text/tables/npc_names.tsv tools/twro_text/tables/mob_names.tsv
 python tools/twro_text/build_twro_text.py --lub-tool "$PWD/build/tools/Release/ro_lub_dump.exe" \
   --grf assets/twro/data.grf --grf assets/twro/data0.grf --rathena upstream/rathena --appearance build/appearance_db.json --out build/twro_text.tsv
-cmake --install build --config Release --prefix dist
+cp build/twro_text.tsv dist/      # cmake --install 不會複製這份表
 ```
 
 腳本更新後重跑 `twro_text_prepare.py`，只會多出新的英文列（中文欄空白），翻好再跑 `twro_text_check.py`。
 
 ## 6. 還沒定案的
 
-這些是 agent 回報、需要使用者決定的：
+目前的選擇和理由：
 
 - **沒有官方寫法、取多數的名字**（使用者 2026-12-08 同意）：Croix 克洛伊、Valkyrie 巴基力、Gergath 傑爾高斯、Koshei 不死之神科雪伊。
 - **官方和慣用不同，兩種都還在用**：Ebel（艾貝爾／官方艾貝樂）、Vincent（文森特／官方賓珊特）、Minstrel（舊的搞笑藝人／三轉的宮廷樂師）。

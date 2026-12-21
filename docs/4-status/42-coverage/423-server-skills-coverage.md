@@ -345,7 +345,7 @@ Game API 從 0.31 升到 0.32（新增 `IWorldApi.GetSkillDamageMapFlag`、`IPla
 
 測試工具：
 
-- `ro_diff` 的 fixture：rAthena 端多清 `homunculus`、`skill_homunculus`，ro_server 端多清 `sc_data`、`homunculus`，前一段的生命體和狀態不會帶到下一段（`tools/RoServer.Diff/diff_run.py`）。
+- `ro_diff` 的 fixture：rAthena 端多清 `homunculus`、`skill_homunculus`，ro_server 端多清 `sc_data`、`homunculus`，前一段的生命體和狀態不會帶到下一段（`ro_server/tools/RoServer.Diff/diff_run.py`）。
 - `GameApi:UnitApiTests.ConsumeOptionsTitleAndUnitWarp` 偶爾失敗，有兩個原因。一是 `GameWorld.AddNpc` 只把放置 NPC 的工作排進地圖 actor，測試緊接著呼叫 `Unit.SetTitle` 時 NPC 可能還沒放上地圖，回 NotFound；測試的 `AddShop`（`NpcMarketShopTests`、`QuestInfoRestrictionTests` 的同類 helper 也一起改）現在會等 actor 處理完。二是玩家的 `WarpAsync` 會讓玩家離開地圖（FakeClient 不送 LoadEndAck），之後對同一個角色的 `Unit.Warp` 就找不到人；在測試裡先強制跑完地圖 actor，確認這個失敗會穩定重現，改成先做 NPC 的傳送與 MF_NOTELEPORT 檢查，最後才傳送玩家。
 - `Integration:ItemUseEffectTests` 偶爾失敗：在 Windows 上，`TestConnection.NextAsync` 逾時取消讀取時，有時丟的是 `IOException`（作業已中止），不是 `OperationCanceledException`，`DrainAsync` 收尾時就整個失敗。現在取消後的 `IOException` 也當逾時處理（`tests/RoServer.Integration.Tests/TestClient.cs`）。
 

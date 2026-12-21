@@ -124,7 +124,7 @@ protected override void Setup(IContentRegistry content)
 
 ## 熱重載（只在開發時）
 
-設定 `ro_server/conf/ro_server.json`（預設值在 `ro_server/src/RoServer.Host/ServerConfig.cs`）：
+設定 `ro_server/conf/ro_server.json`（預設值在 `ro_server/src/RoServer.Bootstrap/ServerConfig.cs`）：
 
 | 鍵 | 預設 | 說明 |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ dotnet run --project src/RoServer.Host -- --content-reload
 dotnet build src/RoServer.Content
 ```
 
-`ContentPath` 裡的 DLL 一變動（等 500 ms 讓建置寫完），server 就做以下幾步（`ro_server/src/RoServer.Scripting/ContentHost/ContentRuntime.cs`）：
+`ContentPath` 裡的 DLL 一變動（等 500 ms 讓建置寫完），server 就做以下幾步（`ro_server/src/RoServer.Scripting/ContentHost/PluginHost.cs`）：
 
 1. 把新的 DLL 讀進記憶體，載入新的可卸載 `AssemblyLoadContext`（檔案不會被鎖住，可以繼續建置）。`RoServer.GameApi` 一律用 server 自己的那份，兩邊的型別才對得上。
 2. 建立所有模組、做上面的名稱與位置檢查。**有錯就保留原本的內容**，log 印出錯誤，等下一次變動再試。

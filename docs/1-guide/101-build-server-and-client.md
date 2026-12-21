@@ -1,6 +1,6 @@
 # 101 從零建置本機 RO Server 與 C++ Client
 
-本指南以 **Windows x64＋PowerShell 7.4 以上**操作。Server 指本專案 Docker Compose 裡的 rAthena 與 MariaDB，Client 指自研的 `ro_client.exe`。預設兩者跑在同一台電腦。只想看地圖時可先建置 Client 並跑離線驗證。完整線上驗收依序確認 Server、無畫面連線、圖形 Client。 [版本矩陣](106-version-matrix.md) · [工具手冊](103-tools-usage.md)
+本指南以 **Windows x64＋PowerShell 7.4 以上**操作。Server 指本專案 Docker Compose 裡的 rAthena 與 MariaDB，Client 指自研的 `ro_client.exe`。預設兩者跑在同一台電腦。只想看地圖時可先建置 Client 並跑離線驗證。完整線上驗收依序確認 Server、無畫面連線、圖形 Client。想一次建出全部執行檔（含 Studio、3D 地圖檢視器和 C# 的 `ro_server`），看 [251](../2-dev/25-programs/251-programs-overview-and-build.md)。 [版本矩陣](106-version-matrix.md) · [工具手冊](103-tools-usage.md)
 
 ## 1. 準備工作區和工具
 
@@ -11,7 +11,7 @@
 | Visual Studio 2026 或其 Build Tools | 安裝「使用 C++ 的桌面開發」、MSVC x64/x86 編譯工具與 Windows SDK。下列命令使用 CMake 的 `Visual Studio 18 2026` x64 generator。2026-12-12 在 VS 2026 Enterprise 18.11（MSVC 14.52）實測過 client、Studio 與全部 ctest。還在用 VS 2022 的話，把 generator 換回 `Visual Studio 17 2022`。 [Visual Studio 下載](https://visualstudio.microsoft.com/downloads/) |
 | CMake 4.2 以上 | 主專案設定、編譯、測試及安裝。`Visual Studio 18 2026` generator 從 CMake 4.2 開始才有；用 VS 2022 時 3.23 以上就夠。 [CMake 下載](https://cmake.org/download/) |
 | vcpkg | 使用 `x64-windows` triplet 安裝 zlib 及 nlohmann-json。 [vcpkg 安裝](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started) |
-| Python 3 | 執行外觀表等資料產生器。此指南的來源資料轉向命令使用 PowerShell 7.4 以上的原生程式輸出。 |
+| Python 3，加 `pyyaml`、`pillow` | 執行外觀表等資料產生器和部分 CTest。套件用 `python -m pip install pyyaml pillow` 安裝。此指南的來源資料轉向命令使用 PowerShell 7.4 以上的原生程式輸出。 |
 | twRO 資源 | 使用自己準備的 GRF 與資料檔，放在 `assets/twro/`。來源和實測格式見資源筆記。 [twRO 資源準備](../5-research/51-foundations/518-grf-extraction-tools.md) |
 
 已有工作區時，從 repo 根目錄執行最後三行。新工作區 clone 後先確認分支包含本指南與 `upstream/` 佈局。若本指南在另一條遠端分支，可在 clone 時加 `--branch 分支名稱`。
@@ -133,7 +133,9 @@ cmake --install build --config Release --prefix dist
 
 確認 `dist/` 至少有 `ro_client.exe`、`ro_connect_test.exe`、`ro_grf_tool.exe`、`ro_lub_dump.exe` 及必要 DLL。若換了 generator、triplet 或工具鏈，選新 build 目錄，並在後續命令中改用該目錄。要沿用原本的 `build/`（例如從 VS 2022 升到 2026），先刪掉 `build/CMakeCache.txt`、`build/CMakeFiles/` 以及 `build/_deps/` 底下的 `*-subbuild`、`*-build`，保留 `*-src` 可以省下重新下載，再重跑 configure。vcpkg 套件和 Qt `msvc2022_64` 跟新版 MSVC 相容，不用重裝。已有同一套設定時，改完程式碼重跑 build、CTest、install 即可。 [安裝規則](../../CMakeLists.txt)
 
-需要 **Studio** 時，把 CMake 選項改成 `-DRO_BUILD_STUDIO=ON`，並加入 `-DCMAKE_PREFIX_PATH=C:/Qt/6.8.1/msvc2022_64`，路徑用實際 Qt MSVC x64 的位置。Studio 的 CMake 要求 Qt 6.5 以上。已知 Windows 基準用 Qt 6.8.1。可加 `-DRO_BUILD_APPEARANCE_AUDIT=ON` 產生外觀稽核工具。 [Studio CMake](../../ro_studio/CMakeLists.txt) · [Studio 使用說明](103-tools-usage.md)
+其他程式的開關：`-DRO_BUILD_CITY=ON` 建 3D 地圖檢視器和匯出工具，`-DRO_BUILD_MAP_SURVEY=ON` 建地圖普查工具，`-DRO_BUILD_APPEARANCE_AUDIT=ON` 建外觀稽核工具。每支程式的說明在 [251](../2-dev/25-programs/251-programs-overview-and-build.md) §1。
+
+需要 **Studio** 時，把 CMake 選項改成 `-DRO_BUILD_STUDIO=ON`，並加入 `-DCMAKE_PREFIX_PATH=C:/Qt/6.8.1/msvc2022_64`，路徑用實際 Qt MSVC x64 的位置。Studio 的 CMake 要求 Qt 6.5 以上。已知 Windows 基準用 Qt 6.8.1。 [Studio CMake](../../ro_studio/CMakeLists.txt) · [Studio 使用說明](103-tools-usage.md)
 
 ### 3.3 在 Linux（WSL）建置 Studio
 
@@ -238,7 +240,7 @@ Move-Item -LiteralPath build/appearance_db.json.tmp -Destination build/appearanc
 
 | 要驗證的功能 | 資料與做法 |
 | --- | --- |
-| 背景音樂 | 把合法取得的音樂資料放進 `assets/twro/BGM/`，啟動加 `--bgm-dir assets/twro/BGM`。 BGM 操作（未公開） |
+| 背景音樂 | 把合法取得的音樂資料放進 `assets/twro/BGM/`，啟動加 `--bgm-dir assets/twro/BGM`。 |
 | twRO 怪物名、NPC 名稱及對話 | 產生 `build/twro_text.tsv`。 [twRO 文字產生流程](../3-features/34-text/341-twro-text.md) |
 | 物品冷卻提示 | 產生 `build/item_delay_db.tsv`，放在外觀表旁。 [物品延遲資料](../3-features/32-skills/327-cooldown-fan.md) |
 | 魔物屬性圖示 | 產生 `build/mob_element_db.tsv`，放在外觀表旁。 [屬性圖示](../3-features/33-ui/339-mob-elements.md) |
@@ -273,6 +275,17 @@ if ($LASTEXITCODE -ne 0) { throw '尚未完成 login、char、map 三段連線' 
 
 在登入畫面輸入 `tester`／`tester`，選伺服器與角色 `Tester`，確認能進地圖、走動和與 NPC 對話。第一台本機 Server 應以第 2 節的預設位置測試。若要驗收技能或地形的 MCP 測試，再依控制介面文件打開測試模式。 [線上模式](103-tools-usage.md#41-線上模式--online) · [MCP 工具與測試](../2-dev/21-client/214-mcp-control.md)
 
+### 5.4 改用自研的 `ro_server`
+
+`ro_server` 是 C# 寫的伺服器，可以取代第 2 節的 rAthena。建置要 .NET SDK 10.0.405 以上的 10.0 版，並用目錄連結讓它找到 rAthena 的資料檔：
+
+```powershell
+cmd /c mklink /J ro_server\rathena upstream\rathena
+dotnet build ro_server/RoServer.slnx -c Release
+```
+
+PostgreSQL、設定檔和啟動方式見 [102](102-ro-server-quickstart.md)。
+
 ## 6. 排查最常見的失敗
 
 | 現象 | 先查的項目 |
@@ -298,4 +311,4 @@ if ($LASTEXITCODE -ne 0) { throw '尚未完成 login、char、map 三段連線' 
 
 回報失敗時保存所用 commit、磁碟路徑、`PACKETVER`、命令及第一個失敗步驟。Server log、截圖、封包錯誤有助於重現。 [版本與實測紀錄](106-version-matrix.md)
 
-**本指南的查核紀錄（2026-12-08）**。在空白 CMake 目錄用既有依賴快取完成 Windows x64 configure。Compose 設定可解析，既有 MariaDB 健康且 rAthena log 顯示 map server 已上線。使用現有工具由本機 GRF 重新產生並驗證外觀 JSON，另外用現有 Release Client 離線擷取 Prontera。這次未重建 Docker 映像、未重啟服務，也未重新登入測試帳號。
+[回使用說明索引](README.md)

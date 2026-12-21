@@ -202,7 +202,7 @@ GM 指令是讓角色進入某個狀態最直接的方法。常用的：
 | 技能 | `@allskill` | 學會目前職業全部技能，Basic Skill 也在內 |
 | 物品 | `@item 909 10` | 太重時拿不到。rAthena 只用物品封包告訴 client，不印「Item created.」，也不算指令失敗（`atcommand.cpp:1534-1541`），ro_server 一樣，所以走查記錄裡看不到錯誤。crawler 會先 `@str 99`，負重才夠 |
 | Zeny | `@zeny -100000000` | 測「錢不夠」的分支 |
-| 腳本變數 | `@set WIZ_Q 3`、`@set #ACC_VAR 1` | 角色變數、帳號變數（`#`、`##`）、陣列 `name[2]`。不能設 NPC 變數（`.`）和副本變數（`'`），規則跟 rAthena `ACMD_FUNC(set)` 一樣（`ro_server/src/RoServer.Host/Gm/GmCommands.Set.cs`） |
+| 腳本變數 | `@set WIZ_Q 3`、`@set #ACC_VAR 1` | 角色變數、帳號變數（`#`、`##`）、陣列 `name[2]`。不能設 NPC 變數（`.`）和副本變數（`'`），規則跟 rAthena `ACMD_FUNC(set)` 一樣（`ro_server/src/RoServer.Modules.Gm/GmCommands.Set.cs`） |
 | 任務記錄 | `@setquest 7471`、`@completequest 7471`、`@erasequest 7471`、`@checkquest 7471` | 照 rAthena 的同名 GM 指令移植（`atcommand.cpp:11117-11219`，`Host/Gm/GmCommands.Quest.cs`）。`@completequest` 沒有這個任務時會先加進來。成功時 rAthena 不回任何訊息，只送任務視窗的封包。任務記錄裡沒有的任務，`@erasequest` 會失敗 |
 | 伺服器變數 | `@set $God3 50` | `$` 開頭的可以設，`$@` 也可以。資料庫還原不會把記憶體裡的值改回來，見下面 |
 | 移動 NPC | `@npcmove 130 110 Shorty#fgtg01` | 照 rAthena `ACMD_FUNC(npcmove)`（`atcommand.cpp:6115-6143`，`Host/Gm/GmCommands.NpcMove.cs`）。名稱用 NPC 的唯一名稱（`::` 後面那段，沒有就是整個名稱） |
@@ -285,7 +285,7 @@ python ro_server/tools/gate/npc_coverage.py --work <work>\npccov\run2 --config R
 python ro_server/tools/gate/npc_gaps.py --work <work>\npc7\total --list
 ```
 
-它讀 `script-coverage.json`，把每個沒看到的結果依條件分成狀態（變數、物品、職業、任務等）、對話和其他，寫出 `npc-gaps.json`、`npc-gaps.md`。結構上走不到的（`select` 最後一個 `case`、`checkre`、`while(1)`、涵蓋整個範圍的 `switch(rand)`）自動扣掉，其餘確定走不到的寫在 `tools/gate/npc_gaps.json`，每條都要附原因和 rAthena 行號，不要為了數字硬加。PRD 的門檻仍用原本的分母。
+它讀 `script-coverage.json`，把每個沒看到的結果依條件分成狀態（變數、物品、職業、任務等）、對話和其他，寫出 `npc-gaps.json`、`npc-gaps.md`。結構上走不到的（`select` 最後一個 `case`、`checkre`、`while(1)`、涵蓋整個範圍的 `switch(rand)`）自動扣掉，其餘確定走不到的寫在 `ro_server/tools/gate/npc_gaps.json`，每條都要附原因和 rAthena 行號，不要為了數字硬加。PRD 的門檻仍用原本的分母。
 
 帶了 `--only`、`--no-crawl` 或 `--merge` 時不會更新基準，因為那幾種只量部分 NPC。低於基準超過 2 個百分點就 FAIL（`SLACK`）。crawl 每次結果不完全一樣，隨機對話、計時器都會影響，所以留了這點空間。基準只寫實際跑到的數字，不要預估。
 

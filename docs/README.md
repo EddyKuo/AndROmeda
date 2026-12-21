@@ -14,9 +14,13 @@
 
 | 想做的事 | 文件 |
 | --- | --- |
-| 建置整個專案 | [101](1-guide/101-build-server-and-client.md) |
+| 看整個專案怎麼從無到有做出來 | [202](2-dev/202-from-research-to-programs.md) |
+| 建出全部執行檔 | [251](2-dev/25-programs/251-programs-overview-and-build.md) |
+| 第一次建置並連線遊玩 | [101](1-guide/101-build-server-and-client.md) |
 | 啟動 ro_server 來玩 | [102](1-guide/102-ro-server-quickstart.md) |
-| 查工具的參數 | [103](1-guide/103-tools-usage.md) |
+| 查命令列參數 | [108 C++ 程式](1-guide/108-command-line-reference.md)、[109 C# 程式](1-guide/109-server-command-line-reference.md) |
+| 看每支程式的設計 | [252～259](2-dev/README.md#25-程式設計文件) |
+| 看工具的操作說明 | [103](1-guide/103-tools-usage.md) |
 | 用 MCP 讓 AI 操作 | [107](1-guide/107-mcp.md) |
 | 兩邊一起開發 | [201](2-dev/201-client-server-co-development.md) |
 | 改 client | [211](2-dev/21-client/211-client-development.md) |
@@ -49,6 +53,8 @@
 | 105 | [本機伺服器的免費服飾商店與商城](1-guide/105-test-shops.md) |
 | 106 | [Server／Client 版本對照表](1-guide/106-version-matrix.md) |
 | 107 | [用 MCP 操作 client 與 server](1-guide/107-mcp.md) |
+| 108 | [命令列參考](1-guide/108-command-line-reference.md) |
+| 109 | [伺服器與測試工具命令列參考](1-guide/109-server-command-line-reference.md) |
 
 **11 job-change**
 
@@ -69,6 +75,7 @@
 | 編號 | 文件 |
 | --- | --- |
 | 201 | [Client 與 Server 共同開發](2-dev/201-client-server-co-development.md) |
+| 202 | [從研究到執行檔：整個專案怎麼一步步做出來](2-dev/202-from-research-to-programs.md) |
 
 **21 client**
 
@@ -109,6 +116,20 @@
 | --- | --- |
 | 242 | [3D 重製地圖：使用、建置與驗證](2-dev/24-city/242-payon-city-build-and-use.md) |
 | 243 | [3D 城市的日夜、天氣、水面和反鋸齒](2-dev/24-city/243-sky-and-weather.md) |
+
+**25 programs**
+
+| 編號 | 文件 |
+| --- | --- |
+| 251 | [全部執行檔：總覽與從零建置](2-dev/25-programs/251-programs-overview-and-build.md) |
+| 252 | [ro_core 設計](2-dev/25-programs/252-ro-core-design.md) |
+| 253 | [ro_client 設計](2-dev/25-programs/253-ro-client-design.md) |
+| 254 | [ro_studio 設計](2-dev/25-programs/254-ro-studio-design.md) |
+| 255 | [ro_city 設計：3D 重製地圖](2-dev/25-programs/255-ro-city-design.md) |
+| 256 | [命令列工具設計](2-dev/25-programs/256-command-line-tools-design.md) |
+| 257 | [資料產生器與輔助腳本設計](2-dev/25-programs/257-data-generators-design.md) |
+| 258 | [ro_server 設計](2-dev/25-programs/258-ro-server-design.md) |
+| 259 | [伺服器測試工具設計：ro_proxy、ro_diff、ro_bot 與閘門](2-dev/25-programs/259-server-test-tools-design.md) |
 
 ### 3 功能說明
 

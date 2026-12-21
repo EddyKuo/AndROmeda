@@ -47,7 +47,7 @@
 | **含生成碼 `src/` 合計** | **824** | **154,516** | 約為 rAthena `src/` 的 **44.4%** |
 | `tests/`（7 個測試專案 `.cs`） | 279 | 50,048 | 共 2,146 個 `[Fact]`/`[Theory]` 測試方法（見 §5） |
 | `tools/`（C#：`Proxy`/`Diff`/`Bot`） | 19 | 3,675 | 錄製代理、無畫面差異測試 client、負載測試 bot |
-| `tools/gate/`（`.py` / `.ps1`） | 19 | 6,317 | 閘門自動化、bonus／unit／NPC 涵蓋率、壓測與當機腳本 |
+| `ro_server/tools/gate/`（`.py` / `.ps1`） | 19 | 6,317 | 閘門自動化、bonus／unit／NPC 涵蓋率、壓測與當機腳本 |
 | `db/migrations/`（`.sql`） | 20 | 746 | PostgreSQL 遷移檔 `0001`～`0020`（建立 43 張資料表） |
 
 **可重跑統計指令（實測來源）**：
@@ -171,7 +171,7 @@ ls ro_server/src/RoServer.Scripting/Commands/*.cs | wc -l
 2. **C# 新內容專案與開發期熱重載**：`RoServer.Content` 透過可卸載 `AssemblyLoadContext` 在不重啟伺服器、不斷線的情況下熱重載 C# NPC（`--content-reload`，`Scripting/ContentHost/`）。
 3. **34 個內建 Server MCP 工具**：涵蓋觀測（`server_info`、`map_loop`、`gc_heap`、`packet_stream`、`log_tail`）、差異錄製（`trace_mark`、`trace_export`）、操控（`inject_packet`、`gm_command`、`warp`、`quest_progress`、`clock`、`rand_next`）與資料庫快照／故障注入（`db_snapshot`/`db_restore`/`db_diff`、`vars_snapshot`/`vars_restore`、`fault_inject`）（`Host/Mcp/McpToolSet.cs`）。
 4. **雙端共用協定單一事實來源**：`protocol/packets.yaml` 透過 `tools/datagen/gen_packets.py` 同時產生 C++（`ro_core`）與 C#（`RoServer.Protocol`）編解碼器，並以 594 組跨語言 `.bin` 向量逐 byte 驗證。
-5. **經濟交易原子寫入與當機驗證（G7）**：結合 PostgreSQL 單一交易提交與 `fault_inject(db_fail)`／硬殺程序當機測試（`tools/gate/crash_test.py`）。
+5. **經濟交易原子寫入與當機驗證（G7）**：結合 PostgreSQL 單一交易提交與 `fault_inject(db_fail)`／硬殺程序當機測試（`ro_server/tools/gate/crash_test.py`）。
 6. **`CompanionServerAi`**：提供伺服器端後備生命體／傭兵 AI，預設關閉（`Host/ServerConfig.cs`）。
 7. **內建驗證工具鏈**：`RoServer.Proxy`（JSONL 錄製代理）、`RoServer.Diff`（無畫面差異對照與 NPC 爬行器）、`RoServer.Bot`（500 人壓測與混沌測試 bot）與自動化閘門 `ro_server/tools/gate/gate.ps1`。
 
@@ -190,7 +190,7 @@ ls ro_server/src/RoServer.Scripting/Commands/*.cs | wc -l
 | **V4 腳本與 NPC 涵蓋率（G-S4）** | `gs4_coverage.py`、`branch_coverage.py`、`npc_coverage.py` | 指令測試涵蓋（加權）**98.0%**（295/361 指令有測試）；C# 分支涵蓋：直譯器 **72.6%** / 指令轉接 **55.5%** / Core API **54.4%**；六城鎮 310 個 NPC bytecode：語句 **84.8%** / 分支 **73.2%** | 既有紀錄：`baseline.json`（`scriptCoverage` & `branchCoverage` 2026-12-12；`npcCoverage` **2026-12-16**） |
 | **Live Compare（G5 / M4-3 / 技能全測）** | `ro_diff`（6 情境）、`m43_side_by_side.py`、`skill_case`、`npc_placement_diff.py` | G5 L1 **0 差異**；M4-3 並排 **34 / 34** 通過；技能全測 **964 / 975 PASS**（2026-12-15 重跑 141 案例與 rAthena 0 差異）；六城鎮 NPC 爬行 **295 / 308** 相同；9 件裝備能力值 **86 / 87** 相同（僅差自然回復 HP 時間點） | 既有紀錄：PRD §14.1、§14.6、`docs/4-status/43-testing/438-ro-server-acceptance.md` 第 12、15、16 批（2026-12-12～15） |
 | **負載與混沌測試（G6）** | `g6_load.py` + `RoServer.Bot`（50 / 200 / 500 人，120 秒負載 + 90 秒混沌斷線重登） | 50 人 load p95 **1.093 ms**；200 人 load p95 **4.605 ms**（enter p95 201.82 ms，live heap +1.8%）；500 人 load p95 **16.595 ms**（chaos p95 22.634 ms，live heap +2.3%，全低於 50 ms 門檻） | 既有紀錄：`baseline.json`（2026-12-12） |
-| **當機原子性測試（G7）** | `tools/gate/crash_test.py`（交易、存倉、走路途中硬殺程序 3 次） | 3 次硬殺後藥水總數皆為 **200 / 200**，零複製零遺失 | 既有紀錄：PRD §14.6、`docs/4-status/43-testing/439-ro-server-local-gates.md`（2026-12-12） |
+| **當機原子性測試（G7）** | `ro_server/tools/gate/crash_test.py`（交易、存倉、走路途中硬殺程序 3 次） | 3 次硬殺後藥水總數皆為 **200 / 200**，零複製零遺失 | 既有紀錄：PRD §14.6、`docs/4-status/43-testing/439-ro-server-local-gates.md`（2026-12-12） |
 
 ---
 

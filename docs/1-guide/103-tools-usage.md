@@ -1,12 +1,12 @@
 # 103 工具使用說明
 
-從新工作區開始時，請先依 [101 Server 與 Client 建置指南](101-build-server-and-client.md) 完成環境、建置與首次登入，再查本頁的工具參數和功能細節。
+從新工作區開始時，請先依 [101 Server 與 Client 建置指南](101-build-server-and-client.md) 完成環境、建置與首次登入，再查本頁的操作說明。每個執行檔的完整參數、預設值和結束碼在 [108 命令列參考](108-command-line-reference.md)。
 
 這份文件說明本 repo 建出來的每一個工具怎麼用。所有工具安裝後都在 `dist/`（作法見 §1）；`cmake --install` 也會把這份文件複製成 `dist/README-tools.md`；副本裡指向其他文件的連結要到 repo 的 `docs/` 開。
 
 [建置與安裝](#1-建置與安裝到-dist) · [準備資源](#2-準備資源) · [線上模式](#41-線上模式--online) · [本機測試伺服器](#11-測試伺服器與-ro_connect_test) · [常見問題](#10-常見問題)
 
-功能細節及驗證見 [客戶端功能索引](../3-features/README.md)，各分支涵蓋範圍見 分支與文件狀態（未公開）。
+功能細節及驗證見 [客戶端功能索引](../3-features/README.md)。
 
 | 工具 | 種類 | 用途 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@
 | [`ro_map_survey.exe`](#9-ro_map_survey地圖普查) | 命令列 | 把 GRF 裡所有地圖載一遍，統計解析不了的部分 |
 | [`ro_connect_test.exe`](#11-測試伺服器與-ro_connect_test) | 命令列 | 無畫面連線測試：登入 rathena、選角、進地圖、重連 |
 
-本機資源的位置是固定的：GRF 放在 repo 的 `assets/twro/`（Git 忽略，要自己放），外觀表放在 `build/appearance_db.json`。兩個視窗程式找不到參數時都會去這兩個地方找。
+本機資源的位置是固定的：GRF 放在 repo 的 `assets/twro/`（Git 忽略，要自己放），外觀表放在 `build/appearance_db.json`。兩個視窗程式沒拿到路徑時都會自己找，順序見 [108 §1.3](108-command-line-reference.md#13-自動找檔案)。
 
 ## 1. 建置與安裝到 `dist/`
 
@@ -34,7 +34,7 @@ cmake --install build --config Release --prefix dist
 
 `--prefix dist` 可以省略，預設就是 repo 下的 `dist/`。安裝時會一起複製需要的 DLL，`ro_studio` 另外跑 `windeployqt` 把 Qt 的 DLL 與外掛放進去，所以 `dist/` 裡的程式不需要設定 `PATH` 就能執行。改了程式碼之後要重跑 `cmake --build` 和 `cmake --install`，`dist/` 才會更新。
 
-第一次設定 `build/`（打開哪些工具）的方式見 912-ro-core-progress.md（未公開） 的「重跑核心驗證」。
+第一次設定 `build/`（打開哪些工具）的方式見 [101](101-build-server-and-client.md)，每支程式對應的 CMake 選項見 [108 §1.2](108-command-line-reference.md#12-哪些程式會建出來)。
 
 `ro_client` 的背景音樂用 dr_mp3 解碼，`ro_client/CMakeLists.txt` 以 FetchContent 固定 dr_libs 的 commit `aec2dd20667f54acfdb66031217df6d240f56c52`（tag mp3-0.7.4）。第一次 configure 要能連上 GitHub；若 `build/` 是用 `-DFETCHCONTENT_FULLY_DISCONNECTED=ON` 設定的，那次要改成 `OFF`，或用 `-DFETCHCONTENT_SOURCE_DIR_DR_LIBS=<已下載的 dr_libs>` 指定來源。
 
@@ -52,7 +52,7 @@ GRF 的掛載順序有意義：**後掛的優先**，同一個檔名以後掛的
 直接雙擊 `dist/ro_studio.exe` 即可。不帶參數時它會自動載入：
 
 1. 先用上次載入過的 GRF 與外觀表。路徑記在 Windows 登錄檔 `HKCU\Software\ro-research\ro_studio`；Linux 上是 `~/.config/ro-research/ro_studio.conf`。
-2. 沒有記錄，或記錄的檔案已經不存在時，從執行檔所在資料夾、往上三層、目前工作目錄依序找 `assets/twro/*.grf` 與 `appearance_db.json`（或 `build/appearance_db.json`）。
+2. 沒有記錄，或記錄的檔案已經不存在時，從執行檔所在資料夾、往上三層、目前工作目錄依序找 `assets/twro/` 裡的 `.grf`、`.gpf` 與 `appearance_db.json`（或 `build/appearance_db.json`）。
 
 載入成功後會直接切到「紙娃娃」分頁，狀態列寫出掛了幾個資源檔、用的是哪一份外觀表。
 
@@ -117,22 +117,9 @@ GRF 的掛載順序有意義：**後掛的優先**，同一個檔名以後掛的
 
 ### 3.5 命令列參數
 
-不加參數就是 §3.1 的自動載入。參數主要給批次匯出和截圖用。
+不加參數就是 §3.1 的自動載入。參數主要給批次匯出和截圖用，完整清單見 [108 §3](108-command-line-reference.md#3-ro_studio)。
 
-| 參數 | 說明 |
-| --- | --- |
-| `來源...` | 要掛載的 GRF 或資料夾，先寫的優先順序低。有給來源時不做自動搜尋 |
-| `--appearance 檔案` | 外觀表 JSON |
-| `--no-auto-load` | 不自動載入 |
-| `--tab N` | 開啟時顯示的分頁：0 資源瀏覽、1 紙娃娃、2 物品列表 |
-| `--preview 路徑` | 在資源瀏覽選取並預覽這個 GRF 內路徑 |
-| `--doll 欄位` | 紙娃娃設定，逗號分隔：`職業,髮型,上頭飾,中頭飾,下頭飾,武器,盾,披風,動作,方向`，最後可再加 `female`。頭飾到披風填的是**外觀 ID**，不是物品 ID |
-| `--head-direction N` | 頭部轉向：0 正面、1 右轉、2 左轉 |
-| `--equip ID,ID` | 依**物品 ID** 穿裝備，規則跟在選單裡穿一樣 |
-| `--item-filter 文字` | 物品列表的過濾文字 |
-| `--export-sequence 資料夾` | 把目前動作 8 個方向的每一格匯出成 PNG，然後結束 |
-| `--screenshot 檔案.png` | 存一張視窗截圖，然後結束 |
-| `--help` | 列出參數 |
+只要給了來源、`--appearance` 或 `--no-auto-load` 其中一個，就不會自動載入。
 
 命令列給的 GRF 和外觀表只用這一次，不會蓋掉登錄檔裡記住的路徑。
 
@@ -143,7 +130,7 @@ rem 騎士領主，髮型 5，穿天使髮圈與武器 1163
 ro_studio.exe --doll 4008,5,0,0,0,0,0,0,0,0 --equip 2254,1163
 
 rem 劍士坐下、頭往右轉，匯出 8 方向
-ro_studio.exe --doll 1,5,0,0,0,0,0,0,2,0 --head-direction 1 --export-sequence D:\out\swordman_sit
+ro_studio.exe --doll 1,5,0,0,0,0,0,0,2,0 --head-direction 1 --export-sequence <work>\swordman_sit
 
 rem 女性初心者
 ro_studio.exe --doll 0,1,0,0,0,0,0,0,0,0,female
@@ -160,7 +147,7 @@ ro_studio.exe --tab 2 --item-filter 天使
 
 操作：
 
-完整的快捷鍵對照表（87 項，全部可在 Alt+O 設定裡改鍵，含 Alt+M 巨集、Alt+V、F10、Alt+P 截圖、聊天 ↑↓ 歷史）見 [ro-client-features/hotkeys.md](../3-features/35-movement/354-hotkeys.md)；下表只列常用的。
+完整的快捷鍵對照表（87 項，全部可在 Alt+O 設定裡改鍵，含 Alt+M 巨集、Alt+V、F10、Alt+P 截圖、聊天 ↑↓ 歷史）見 [354-hotkeys.md](../3-features/35-movement/354-hotkeys.md)；下表只列常用的。
 
 | 操作 | 作用 |
 | --- | --- |
@@ -179,77 +166,25 @@ ro_studio.exe --tab 2 --item-filter 天使
 | F1～F9 | 線上模式：使用快捷列該格的物品或技能 |
 | Alt+A | 線上模式：開關能力值視窗，見 §4.1 |
 | Alt+S | 線上模式：開關技能視窗，見 §4.1 |
-| Esc | 打字時取消輸入；選技能目標時取消；交易中取消交易；倉庫或商店開著時關掉它；其他時候關閉程式 |
+| Esc | 打字時取消輸入；選技能目標時取消；交易中取消交易；倉庫、商店或視窗開著時關掉它；其他時候，線上模式開關 Esc 選單，離線時結束程式 |
 | Enter | 線上模式：開始輸入聊天，再按一次送出，見 §4.1。NPC 對話開著時是「下一步／關閉／確定」 |
 | ↑ ↓ | NPC 選單開著時移動選擇 |
 | 右鍵拖曳 | 左右轉動鏡頭 |
-| 滾輪 | 拉近、拉遠（滑鼠在視窗上時不縮放，見 ro-client-features/ui-finish.md（未公開）） |
-| Esc | 結束 |
+| 滾輪 | 拉近、拉遠（滑鼠在視窗上時不縮放） |
 
-命令列參數：
+完整的命令列參數（含所有測試用的選項）見 [108 §2](108-command-line-reference.md#2-ro_client)。手動操作時常用的：
 
-| 參數 | 預設 | 說明 |
-| --- | --- | --- |
-| `來源...` | 自動搜尋 | GRF 或資料夾，先寫的優先順序低 |
-| `--map 名稱` | `prontera` | 地圖名稱，讀 `data/{名稱}.rsw` |
-| `--appearance 檔案` | 自動搜尋 | 外觀表；沒有外觀表就只畫地圖 |
-| `--doll 欄位` | `0,1,0,0,0,0,0,0` | `職業,髮型,上頭飾,中頭飾,下頭飾,武器,盾,披風`，可再加 `female`。填外觀 ID，0 代表不穿 |
-| `--cell X,Y` | 地圖中央 | 起始格；不能走的格子會改到最近的可走格 |
-| `--walk-to X,Y` | 無 | 啟動後自動走到這一格 |
-| `--hover-at X,Y` | 無 | 測試用：滑鼠一開始停在視窗的這個像素（看滑鼠提示用） |
-| `--yaw 角度` | `0` | 鏡頭水平角度 |
-| `--pitch 角度` | `50` | 鏡頭俯角 |
-| `--distance 距離` | `400` | 鏡頭距離，滾輪可調整範圍是 100～1500 |
-| `--screenshot 檔案.bmp` | 無 | 畫到第 60 格（線上模式第 300 格）時存 BMP 截圖並結束 |
-| `--screenshot-frame N` | 60／300 | 改成畫到第 N 格才截圖。格數依顯示卡速度而定，不等於固定秒數 |
-| `--online` | 關 | 連線模式，見 §4.1 |
-| `--host`、`--port` | `127.0.0.1`、`6900` | 線上模式的 login server |
-| `--user`、`--password` | `tester` | 線上模式的帳號密碼 |
-| `--char 名稱` | 第一個角色 | 線上模式要選的角色 |
-| `--packet-lengths 檔案` | 自動尋找 | 封包長度表，同 §11.2 |
-| `--trace` | 關 | 線上模式把每個收送的封包和伺服器給的移動起訖格印到主控台 |
-| `--font 字型檔` | 自動尋找 | 線上模式頭上名字用的字型（`.ttf`／`.ttc`，`.ttc` 用第一個字型） |
-| `--no-labels` | 關 | 不畫頭上的名字和 HP |
-| `--auto-attack` | 關 | 測試用：線上模式自動點畫面上最近的魔物攻擊，死亡 3 秒後自動回儲存點 |
-| `--auto-pickup` | 關 | 測試用：線上模式自動點畫面上最近的物品撿起來；和 `--auto-attack` 一起用時先撿物品再打魔物 |
-| `--inventory` | 關 | 線上模式一進場就打開背包視窗 |
-| `--status` | 關 | 線上模式一進場就打開能力值視窗 |
-| `--skills` | 關 | 線上模式一進場就打開技能視窗 |
-| `--skill-tree` | 關 | 技能視窗一開始就用樹狀檢視 |
-| `--skill-tab-test 分頁` | 無 | 測試用：樹狀檢視的分頁出現時點一次（0 是初心者） |
-| `--skill-toggle-test` | 關 | 測試用：點一次技能視窗底部的清單／技能樹切換按鈕 |
-| `--skill-scroll-test` | 關 | 測試用：在技能視窗上把滾輪往下滾一格 |
-| `--skill-hotkey-test 技能ID` | 無 | 測試用：從技能視窗（清單或樹狀）把技能拖到 F1，1.5 秒後按 F1 |
-| `--skill-up-test 技能ID` | 無 | 測試用：有技能點時，按一次那個技能的「+」 |
-| `--skill-use-test 技能ID` | 無 | 測試用：在技能視窗雙擊那個技能；要選目標的話，再點畫面上第一隻魔物 |
-| `--chat-test 文字` | 無 | 測試用：進場後說話或打指令；多句用 `\|\|` 隔開，每 2 秒送一句 |
-| `--party-test 0\|1` | 無 | 測試用：打開隊伍視窗；收到組隊邀請時自動按「加入」（1）或「拒絕」（0） |
-| `--vend-test 價格` | 無 | 測試用：開店設定出現後，把手推車第一項全部用這個單價上架，按「開店」（要搭配 `--skills --skill-use-test 41` 用技能） |
-| `--vend-buy-test 數量` | 無 | 測試用：商店招牌出現 3 秒後點進去，買第一項這個數量 |
-| `--buystore-test 物品ID,價格` | 無 | 測試用：收購商店設定出現後，要收 2 個這個物品、單價用這個價格，按「開店」（要搭配 `--inventory --use-test 12548` 用執照） |
-| `--buystore-sell-test 數量` | 無 | 測試用：收購商店招牌出現 3 秒後點進去，第一項賣這個數量 |
-| `--store-search-test` | 關 | 測試用：商店搜尋結果出現 1.5 秒後點第一項一次 |
-| `--guild-skill-test 技能ID` | 無 | 測試用：公會視窗裡那個公會技能的「+」出現時點一次 |
-| `--effect-test 效果ID` | 無 | 測試用：在自己身上播放那個效果（外觀表 `effects` 的編號或名稱），播完立刻再播 |
-| `--cart-test 物品ID` | 無 | 測試用：打開手推車視窗，從背包放 1 個那個物品進去，再拿回來 |
-| `--storage-cart-test 物品ID` | 無 | 測試用：先從背包放 1 個進手推車；倉庫打開後把它從手推車拖進倉庫、再從倉庫拖回手推車；關倉庫後拿回背包。倉庫要另外打開（例如 `--chat-test "\|\|\|\|@storage"`） |
-| `--guild-test 0\|1` | 無 | 測試用：收到公會邀請 1.5 秒後回答（1 加入、0 拒絕），並打開公會視窗 |
-| `--friend-test 0\|1` | 無 | 測試用：收到好友邀請 1.5 秒後回答（1 同意、0 拒絕），並打開好友視窗 |
-| `--npc-input 值\|值` | 無 | 測試用：`--npc-test` 遇到數字／文字輸入框時依序填這些值（用 `\|` 分開），沒給就填 1 |
-| `--room-test` | 無 | 測試用：第一個聊天室招牌出現 3 秒後點進去，進去 8 秒後按「離開」 |
-| `--room-pass-test 密碼` | 無 | 測試用：`--room-test` 點到密碼聊天室時用這個密碼 |
-| `--trade-test 物品ID\|0` | 無 | 測試用：收到交易請求就接受；交易視窗開了以後放上 1 個那個物品（0 是不放），再按「確定」，兩邊都確定後按「交易」 |
-| `--whisper-test 名字:文字` | 無 | 測試用：進場後送一則密語 |
-| `--npc-test 名字[:1,2,...]` | 無 | 測試用：點名字含這段文字的 NPC，對話照順序選選單項目（從 1 開始），選完就取消 |
-| `--equip-test 物品ID` | 無 | 測試用：沒穿就從背包雙擊穿上，已穿就從裝備視窗雙擊脫下，共切換兩次 |
-| `--drop-test 物品ID` | 無 | 測試用：把物品從背包拖到地上；整疊時在數量視窗輸入 1 |
-| `--hotkey-test 物品ID` | 無 | 測試用：把物品從背包拖到 F1，再按 F1 |
-| `--shop-test buy\|sell:物品ID:數量` | 無 | 測試用：搭配 `--npc-test` 打開商店後，選買或賣、點那個物品、輸入數量、送出 |
-| `--storage-test 物品ID` | 無 | 測試用：倉庫打開後，從背包雙擊那個物品存入一個、再從倉庫雙擊取出一個，最後關掉倉庫 |
-| `--respawn-test` | 關 | 測試用：死亡視窗出現 1.5 秒後按「回到儲存點」 |
-| `--stat-test 13..18` | 無 | 測試用：有剩餘點數時，按一次那項能力的「+」（13 STR、14 AGI、15 VIT、16 INT、17 DEX、18 LUK） |
-| `--use-test 物品ID` | 無 | 測試用：背包載入後，在視窗裡雙擊那個物品一次 |
-| `--sit-test 秒數` | 關 | 測試用：線上模式進場後按一次 Insert 坐下，過幾秒再按一次站起來；同時給 `--walk-to` 時，站起來後才走 |
+| 要做的事 | 參數 |
+| --- | --- |
+| 離線看某張地圖 | `--map 名稱`、`--cell X,Y`、`--walk-to X,Y` |
+| 換離線角色的外觀 | `--doll 欄位`，填外觀 ID |
+| 調鏡頭 | `--yaw`、`--pitch`、`--distance` |
+| 連線 | `--online`、`--host`、`--port`；要自動登入再加 `--user`、`--password`、`--char` |
+| 截圖後結束 | `--screenshot 檔案.bmp`、`--screenshot-frame N` |
+| 不受個人設定影響 | `--no-prefs` |
+| 看詳細紀錄 | `--trace` |
+
+帶了任何參數但沒有 `--online` 時是離線模式。打錯的選項會被當成資源路徑，程式會因為開不了那個路徑而結束。
 
 範例：
 
@@ -267,7 +202,7 @@ ro_client.exe --online
 ro_client.exe --online --user tester --password tester --char Tester --distance 700
 ```
 
-程式先在主控台完成登入、列角色、選角（流程和 `ro_connect_test` 相同，共用 `ro_core` 的 `ro/net.hpp`），然後開視窗，載入角色所在的地圖，不看 `--map`。進入地圖後的行為：
+沒給 `--user` 和 `--password` 時，視窗會停在空白的登入表單；給了就自動登入並選角色。選好角色後載入角色所在的地圖，不看 `--map`。加 `--pincode-console` 時改成先在主控台登入、選角，再開視窗。登入流程和 `ro_connect_test` 共用 `ro_core` 的 `ro/net.hpp`。進入地圖後的行為：
 
 - **自己**：位置以伺服器為準。左鍵點地面送出移動請求（`CZ_REQUEST_MOVE2` `0x035f`），收到伺服器的移動通知（`0x0087`）後才開始走，路線用 rathena 的找路規則重算一次，速度用角色的移動速度。點太遠時會改成朝那個方向走 30 格，因為 rathena 拒絕超過 32 步的路徑（`MAX_WALKPATH`，`upstream/rathena/src/map/path.hpp`），超過的請求不會有回應。
 - **進場後約 1 秒才能走**：rathena 要等角色資料載完才處理「地圖載入完成」（`clif_parse_LoadEndAck` 的 `pc_loaded` 檢查，`upstream/rathena/src/map/clif.cpp`），在那之前送的移動會被丟掉。程式在送出載入完成後等 1 秒才接受點擊；1 秒是本機實測夠用的值（推論，不是 rathena 規定的數字）。
@@ -284,16 +219,15 @@ ro_client.exe --online --user tester --password tester --char Tester --distance 
   - 2026-12-05 實測：暫時把測試帳號設成 GM 群組 99，用 `--chat-test @die` 讓角色死亡，收到 `0x0080` 類型 1 和「You've died.」，死亡視窗有截圖確認；`--respawn-test` 按下按鈕後送出 `0x00b2`，伺服器回 `0x0091` 傳回儲存點（Prontera 156, 191）。測完已把群組改回 0。被復活（`0x0148`）只有單元測試，沒有實測。
   - 2026-12-04 實測：在 prt_fild08 用 `--auto-attack`（以模擬滑鼠點擊觸發，走的是同一段點擊判定）打 Fabre、Lunatic，追擊、傷害數字、受傷魔物的紅色血條、自己 HP 下降都正常，打倒魔物後角色升級；把 HP 設成 1 讓角色被打死，3 秒後送出 `0x00b2`，伺服器回 `0x0091` 送回儲存點。手動點擊沒有實測。
 - **坐下／站起來**：按 Insert 送 `CZ_REQUEST_ACT2`（`0x0437`，目標 0，動作 2 坐下、3 站起），伺服器同意後回 `0x08c8` 類型 2／3，這時角色才換成坐姿（玩家動作 2，頭部方向的處理和站立相同）。其他玩家坐下也會看到：`0x08c8` 會廣播給周圍，站著進入視野的玩家則看 `0x09ff` 的 `state` 欄位（偏移 68，2＝坐著、1＝死亡，rathena `clif_set_unit_idle` 的 `vd->dead_sit`）。
-  - 坐下需要基本技能（Basic Skill，`NV_BASIC`）3 級，因為 `upstream/rathena/conf/battle/player.conf` 的 `basic_skill_check: yes`。等級不夠時伺服器回 `0x0110`（`ZC_ACK_TOUSESKILL`，技能 1），視窗標題顯示 `Basic Skill level 3 needed`。client 還不能點技能，測試角色是直接改資料庫的 `skill` 表學的。
+  - 坐下需要基本技能（Basic Skill，`NV_BASIC`）3 級，因為 `upstream/rathena/conf/battle/player.conf` 的 `basic_skill_check: yes`。等級不夠時伺服器回 `0x0110`（`ZC_ACK_TOUSESKILL`，技能 1）。技能可以在技能視窗按「+」學。
   - 坐著時點地面或點魔物，程式會先送站起來再送移動／攻擊，因為 rathena 不讓坐著的角色移動（`unit_can_move`，`upstream/rathena/src/map/unit.cpp`）。
   - rathena 收到坐下或站起的請求時會先停下走路（`clif_parse_ActionRequest_sub` 的 `unit_stop_walking`，`upstream/rathena/src/map/clif.cpp`），所以站起的請求在伺服器回覆前只送一次（最多等 2 秒），不然多送的那次會把接著的移動停掉。
   - 2026-12-05 實測：沒有基本技能時收到 `0x0110`；學會後 `--sit-test 4 --walk-to 160,185` 依序坐下、站起，最後走到 (160, 185)。
 - **撿東西**：地上的物品來自 `0x009d`（`ZC_ITEM_ENTRY`，進入視野時已經在地上，19 bytes）和 `0x0add`（`ZC_ITEM_FALL_ENTRY5`，剛掉落，24 bytes），離開視野或被撿走時伺服器送 `0x00a1`（`ZC_ITEM_DISAPPEAR`）。欄位位置一樣是在 rathena 容器裡以 `PACKETVER=20260219` 編譯 `PACKET_ZC_ITEM_ENTRY`、`packet_dropflooritem`、`PACKET_ZC_ITEM_PICKUP_ACK` 算出來的。
   - 圖：`data/sprite/아이템/{identifiedResourceName}.spr/.act`，名稱取自外觀表 `items` 的 `resource` 和 `name`（同 roBrowserLegacy `src/DB/Items/ItemDatabase.js` 的 `getItemPath`）。外觀表只記 identified 的資源名稱，所以未鑑定的物品也畫成已鑑定的樣子。物品在格子裡的位置用封包的 `subX`／`subY`（十二分之一格；rathena `map_addflooritem` 給 3、6、9、12）。物品上方顯示淡黃色名稱，數量大於 1 時加 `x數量`。
   - 左鍵點到物品的圖送 `CZ_ITEM_PICKUP`（`0x0362`，`upstream/rathena/src/map/clif_shuffle.hpp` 的 `PACKETVER > 20180307` 區段）。rathena 只讓角色撿 2 格內的物品，距離算 max(|dx|, |dy|)（`pc_takeitem`、`check_distance`，`upstream/rathena/src/map/pc.cpp`、`path.cpp`），所以太遠時程式先走到物品那一格，停下後再送。同一個物品在伺服器回覆前只送一次。
-  - 結果是 `0x0b41`（`ZC_ITEM_PICKUP_ACK7`）。成功時角色頭上浮出淡綠色的 `+物品名`；失敗時浮出 `Can't pick up`（超重是 `Too heavy`），視窗標題顯示結果代碼。代碼就是 rathena 的 `e_additem_result`（`upstream/rathena/src/map/pc.hpp`），`clif_parse_TakeItem` 不管失敗原因（太遠、別人的戰利品、死亡）都回 6。
+  - 結果是 `0x0b41`（`ZC_ITEM_PICKUP_ACK7`）。成功時角色頭上浮出淡綠色的 `+物品名`；失敗時頭上浮出原因，例如「太重了，撿不起來」「背包滿了，撿不起來」。結果代碼就是 rathena 的 `e_additem_result`（`upstream/rathena/src/map/pc.hpp`），`clif_parse_TakeItem` 不管失敗原因（太遠、別人的戰利品、死亡）都回 6。
   - 撿的時候伺服器送 `0x08c8` 類型 1，角色播撿東西的動作（玩家動作 3）。
-  - 背包還沒有畫面，撿到的東西只顯示在頭上和視窗標題。
   - 2026-12-05 實測（prt_fild08）：`--auto-attack --auto-pickup` 打怪時撿到 7 個掉落物（三葉幸運草、蒼蠅翅膀、柔毛、毛、綠色藥草）；另外讓角色在離物品 7 格的地方進場，只開 `--auto-pickup`，角色走過去把兩個物品都撿起來，每個只送一次請求。手動點擊沒有實測。
 - **基本資訊與能力值**：線上模式左上角固定顯示基本資訊框，Alt+A 開關能力值視窗。兩者的樣式都是本專案自己設計的，背包視窗改到右上角。
   - 基本資訊框：名字、職業、Base／Job 等級和經驗值百分比、HP、SP、Zeny、重量。職業名稱是本專案自己的中文寫法，職業 ID 對照 `upstream/rathena/src/common/mmo.hpp` 的 `e_job`，表外的職業顯示 `Job N`。
@@ -329,7 +263,7 @@ ro_client.exe --online --user tester --password tester --char Tester --distance 
   - 點一列跳出數量視窗（和丟東西共用），數量放進購物車，該列變亮並顯示 `x數量`；下方顯示合計和持有的 Zeny，買的時候錢不夠會變紅。按「購買／賣出」一次送出整個購物車：`CZ_PC_PURCHASE_ITEMLIST`（`0x00c8`，每筆 6 bytes：amount 0、itemId 2）、`CZ_PC_SELL_ITEMLIST`（`0x00c9`，每筆 4 bytes：index 0、amount 2）。
   - 結果 `0x00ca`／`0x00cb`（result 2，0 成功）寫進聊天框後關掉視窗。購買失敗的代碼照 rathena `e_purchase_result`（`upstream/rathena/src/map/clif.hpp`）：1 Zeny 不夠、2 超重、3 種類太多、4 庫存不足。Esc 或「取消」關閉視窗。
   - 2026-12-05 實測（Prontera 的 Chef Assistant，156, 212，`upstream/rathena/npc/re/merchants/shops.txt`）：測試前在資料庫把測試角色移到 156, 205、給 1000 Zeny。`--npc-test "Chef Assistant" --shop-test sell:909:1` 收到 8 種可賣物品，賣出一個 Jellopy 後收到 `0x00cb` 結果 0，Zeny 變 1,003；`--shop-test buy:581:2` 收到 20 種商品（清單有截圖確認），買兩個食用香菇送出 `0x00c8`，收到 `0x0b41`（進背包）和 `0x00ca` 結果 0，資料庫的 Zeny 變 923、多了兩個 581。測完已把位置、Zeny 和物品改回原狀。
-  - 還沒做：NPC 要在視野內（15 格）才能點，client 不會先走過去；買東西後視窗標題的「picked up item 581」還沒換成物品名稱。
+  - 還沒做：NPC 要在視野內（15 格）才能點，client 不會先走過去。
 - **倉庫**：跟 Kafra 對話（或 GM 用 `@storage`）打開倉庫時，伺服器用跟背包一樣的 `ZC_INVENTORY_START`／`ZC_STORE_ITEMLIST_*`／`ZC_INVENTORY_END`，只是 type 是 2（`upstream/rathena/src/map/clif.cpp` 的 `e_inventory_type`、`clif_storagelist`），另外送 `ZC_NOTIFY_STOREITEM_COUNTINFO`（`0x00f2`，6 bytes：amount 2、max_amount 4）。畫面上多一個「倉庫」視窗，外觀和背包視窗相同（同一個 `InventoryWindow`），底下顯示「數量 n / 上限」。
   - 存入：倉庫開著時雙擊背包裡的物品，或把物品拖到倉庫視窗上。送 `CZ_MOVE_ITEM_FROM_BODY_TO_STORE`（`0x0364`，8 bytes：index 2、amount 4），成功時收到 `ZC_ADD_ITEM_TO_STORE`（`0x0b44`，58 bytes：index 2、amount 4、itemId 8、itemType 12、identified 13、refine 56）。
   - 取出：雙擊倉庫裡的物品，送 `CZ_MOVE_ITEM_FROM_STORE_TO_BODY`（`0x0365`，8 bytes），收到 `ZC_DELETE_ITEM_FROM_STORE`（`0x00f6`，8 bytes：index 2、amount 4）。一疊多個時兩邊都會先跳出數量輸入框。
@@ -398,7 +332,7 @@ ro_client.exe --online --user tester --password tester --char Tester --distance 
   - 點一筆結果送 `CZ_SSILIST_ITEM_CLICK`（`0x083c`，14 bytes：AID 2、storeId 6、itemId 10）。effect 0 時收到 `ZC_SSILIST_ITEM_CLICK_ACK`（`0x083d`：x 2、y 4；不在同一張地圖時是 -1），聊天框顯示座標，小地圖上畫一個黃點。effect 1 時伺服器直接送那家店的物品清單（`upstream/rathena/src/map/searchstore.cpp` `searchstore_click`），沿用露天商店和收購商店的視窗。
   - 2026-12-05 實測（Tester 在 158,145 開收購商店收 Jellopy，Tester3 拿一張 12580）：Tester3 用 `--inventory --use-test 12580 --chat-test "||||||/search 傑勒比結晶 收購"`，收到 `0x083a`（effect 0、10 次），送 `0x0835`（31 bytes，名稱比對到 4 個物品編號），收到 `0x0b64`（1 筆「傑勒比結晶 x2　Tester 的收購店」、10 z、剩 9 次），截圖上有搜尋結果視窗。再用 `/search 909 收購` 加 `--store-search-test`，送 `0x083c`、收到 `0x083d`（158, 145）。Tester3 站在 156,145 時，黃點被自己的白點蓋住；移到 156,175 再測，小地圖上自己的白點下方有黃點。再用金色檢索卡 12581（effect 1）：`/search 909 收購 5-10` 找到同一筆，點下去送 `0x083c`，直接收到 `0x0818`，收購商店視窗打開。`/search 909 收購 11-` 送出 11～1000000000，收到 `0x0837`（0 找不到）和沒有結果的 `0x0b64`（伺服器在失敗後還是會送一次，用來更新剩餘次數）。修正前 client 送 11～0，伺服器把它對調成 0～11，結果找到 10 z 那一筆。
   - 卡片條件：在指令裡加 `卡:卡片名稱或編號`（可以加好幾個），會放在封包的卡片清單（物品編號後面，數量寫在 offset 14）。露天商店的結果必須至少插了其中一張卡（`upstream/rathena/src/map/vending.cpp` `vending_searchall`）；收購商店不看卡片（`upstream/rathena/src/map/buyingstore.cpp` `buyingstore_searchall` 註解「there cannot be any」）。完整寫法：`/search 物品 [卡:卡片] [收購] [最低價-最高價]`。
-  - 2026-12-05 實測（Tester3 的手推車暫時放一把插了 Poring Card 4001 的 Knife 1201，用 `--skills --skill-use-test 41 --vend-test 10` 在 156,145 開露天商店；Tester 在 158,145 用 12580）：`/search 1201 卡:4001` 送 `0x0835`（23 bytes，1 個物品、1 張卡），找到 1 筆；`/search 1201 卡:4002` 收到 `0x0837`（0 找不到）。測試時發現 `--chat-test` 裡的空行不會多等 2 秒，所以兩次搜尋要分兩個 client 跑，不然第二次會因為 10 秒的搜尋間隔收到 `0x0837`（3）。測完手推車清空，Zeny、座標改回原狀，檢索卡和執照刪掉，`buyingstores` 表是空的。
+  - 2026-12-05 實測（Tester3 的手推車暫時放一把插了 Poring Card 4001 的 Knife 1201，用 `--skills --skill-use-test 41 --vend-test 10` 在 156,145 開露天商店；Tester 在 158,145 用 12580）：`/search 1201 卡:4001` 送 `0x0835`（23 bytes，1 個物品、1 張卡），找到 1 筆；`/search 1201 卡:4002` 收到 `0x0837`（0 找不到）。兩次搜尋要相隔 10 秒以上，太近的話第二次會收到 `0x0837`（3）。測完手推車清空，Zeny、座標改回原狀，檢索卡和執照刪掉，`buyingstores` 表是空的。
 - **公會**：指令 `/guild 公會名`（建立，背包要有華麗金屬 714，建立時會用掉）和 `/guildinvite 名字` 照 roBrowserLegacy `src/Controls/ProcessCommand.js:493-507`；`/gleave`（離開）、`/breakguild`（會長解散，成員要先都離開）、`$文字`（公會聊天）、Alt+G 公會視窗是本專案自己的。公會視窗（本專案自己的樣式）顯示公會名、等級、人數、會長、經驗條、公告標題，以及成員（線上的排前面）。
   - 送出的封包：建立 `CZ_REQ_MAKE_GUILD`（`0x0165`，30 bytes：CID 2、name 6）；邀請 `CZ_REQ_JOIN_GUILD2`（`0x0916`，26 bytes：name 2）；回覆邀請 `CZ_JOIN_GUILD`（`0x016b`，10 bytes：guild ID 2、answer 6，1 加入）；離開 `CZ_REQ_LEAVE_GUILD`（`0x0159`，54 bytes：guild ID 2、AID 6、CID 10、理由 14）；解散 `CZ_REQ_DISORGANIZE_GUILD`（`0x015d`，42 bytes：key 是公會名）；要資料 `CZ_REQ_GUILD_MENU`（`0x014f`，type 0 基本資料、1 成員）；聊天 `CZ_GUILD_CHAT`（`0x017e`，格式同一般聊天）。
   - 收到的封包（版本差異多，都用 rathena 標頭在 docker 裡以 `PACKETVER=20260219` 編譯確認）：`ZC_RESULT_MAKE_GUILD`（`0x0167`，0 成功、1 已在公會、2 名稱重複、3 沒有華麗金屬）；`ZC_UPDATE_GDID`（`0x02f7`，47 bytes：guild ID 2、會長旗標 14、名稱 19）；`ZC_GUILD_INFO`（`0x0b7b`，118 bytes：等級 6、人數 10、上限 14、經驗 22、經驗上限 26、名稱 46、會長名 94）；`ZC_MEMBERMGR_INFO`（`0x0b7d`，每人 58 bytes：AID 0、CID 4、職業 14、等級 16、狀態 22、職位 26、名字 34；PACKETVER 20200902 起才帶名字）；邀請 `ZC_REQ_JOIN_GUILD`（`0x016a`，30 bytes）；邀請結果 `ZC_ACK_REQ_JOIN_GUILD`（`0x0169`，2 是對方加入）；離開 `ZC_ACK_LEAVE_GUILD2`（`0x0a83`，46 bytes：CID 2、理由 6）；解散結果 `0x015e`；公告 `0x016f`；成員上下線 `ZC_UPDATE_CHARSTAT2`（`0x01f2`）；聊天 `ZC_GUILD_CHAT`（`0x017f`）。
@@ -627,53 +561,52 @@ ro_client.exe --online --user tester --password tester --char Tester --distance 
   - 2026-12-05 實測：`--equip-test 2301`（棉襯衫）收到 `0x0999` 部位 16（鎧甲）、result 0，再脫下收到 `0x099a` 成功；`--equip-test 1201`（+4 短劍）先脫再穿，伺服器依序送 `0x01d7` 武器 `0/0`、`1201/0`，角色手上的短劍跟著消失、出現，裝備視窗的武器列也有截圖確認；`--drop-test 705` 跳出數量視窗輸入 1 後送出 `0x0363`，地上出現一個三葉幸運草（`0x0add`），背包少一個（`0x00af`），再用 `--auto-pickup` 撿回來，背包即時加回，資料庫恢復 5 個。
   - 2026-12-05 實測（Prontera）：背包 5 格正確分頁、重量 17 / 2150；`--use-test 511` 雙擊綠色藥草，伺服器回 `0x01c8`，格子消失、重量變 14，資料庫也少了這筆；滑鼠提示、裝備頁（測試時在資料庫加了 +4 短劍並裝備，另加一件棉襯衫）都有截圖確認。撿東西時背包即時更新，在下面「裝備」的丟棄實測裡用 `--auto-pickup` 確認過。
 - **換地圖**：走進傳送點時伺服器送 `0x0091`，程式重新載入新地圖再回報載入完成。
-- **斷線**：map server 斷線（socket 關閉、讀寫錯誤、被踢線）時會自動重新登入、選同一個角色、回到地圖，畫面中央顯示重連提示；細節與選項見 §4.2 和 ro-client-features/session-hud.md（未公開）。`--no-reconnect` 可關掉，關掉時畫面停在最後狀態，要重開程式才能再連。
+- **斷線**：map server 斷線（socket 關閉、讀寫錯誤、被踢線）時會自動重新登入、選同一個角色、回到地圖，畫面中央顯示重連提示；選項見 [108 §2.10](108-command-line-reference.md#210-連線與帳號)。`--no-reconnect` 可關掉，關掉時畫面停在最後狀態，要重開程式才能再連。
 
-地圖、座標、FPS、視野內單位數和連線狀態畫在畫面左上角（`--no-hud` 可關），視窗標題只留 `ro_client - 角色名`。關掉視窗就是斷線，rathena 會讓角色在原地多留 10 秒（見 §11.2 的 `--reconnect-wait`），太快重開會登入失敗。
+線上時，地圖和座標顯示在小地圖下面，FPS 在畫面設定裡打開「顯示 FPS」。離線時地圖、座標和 FPS 畫在左上角，`--no-hud` 可關。視窗標題是 `ro_client - 角色名`，離線時是地圖名。關掉視窗就是斷線，rathena 會讓角色在原地多留 10 秒（見 §11.2 的 `--reconnect-wait`），太快重開會登入失敗。
 
 ### 4.2 2026-12-05 加入的功能與選項
 
-這一批分十一輪、共三十五條分支平行開發後合併進 `feature/ro-client-systems`，每條的對照來源、數值、測法和實測結果寫在 [客戶端功能紀錄](../3-features/README.md)。這裡只列選項和重點。
+這一批分十一輪、共三十五條分支平行開發後合併進 `feature/ro-client-systems`，每條的對照來源、數值、測法和實測結果寫在 [客戶端功能紀錄](../3-features/README.md)。這裡只列選項和重點，各選項的值、預設和搭配條件見 [108 §2](108-command-line-reference.md#2-ro_client)。
 
 | 功能 | 新增選項 | 重點 | 詳細說明 |
 |------|---------|------|---------|
-| 地圖繪製 | `--map-time MS`、`--no-fog`、`--no-shadows`、`--occluder-fade off\|dither\|alpha` | RSM 模型動畫、水面波動與水紋貼圖、霧（`data/fogparametertable.txt`）、角色腳下陰影（`data/sprite/shadow.spr`）、建築擋住角色時淡出（預設關閉，和 roBrowserLegacy `OccluderFade.js` 相同）。載入地圖時 stderr 會印出 `N animated models, M water regions[, fog]`。 | － |
-| PRIM／WATERFALL／TRAIL／AREA_SPAWN 效果列 | 無（沿用 `--effect-test ID`） | 例如 Magnum Break（17）的火球與環、Grimtooth（123）的石刺、瀑布（349–356）。繪製在 `ro_client/src/effects/prim_effects.cpp`。 | － |
-| FUNC 效果 | 無（沿用 `--effect-test ID`） | 新增 MagicTarget（地面詠唱的方陣，效果 513）、PropertyGround、MagicRing、歌舞地板（FlatColorTile、HoveringTexture）、FlatTexture（蜘蛛網等）、SwirlingAura、GroundAura、RotateLine、CasterStrobe／CasterMarks（角色變色）、Quake（鏡頭晃動）。繪製在 `ro_client/src/effects/func_effects.cpp`。 | － |
-| 背景音樂 | `--bgm-dir DIR`、`--no-bgm`（`--mute` 也會靜音） | 依 GRF 的 `data/mp3nametable.txt` 選曲並循環，換地圖才換曲，同一首不重播；預設資料夾是 `C:/Program Files (x86)/Gravity/RagnarokOnline/BGM`（存在才用）。關視窗時立刻停止並結束行程。 | － |
-| 畫面 HUD | `--no-hud` | 左上角顯示地圖、座標、FPS、單位數、連線狀態。 | － |
-| 斷線自動重連 | `--no-reconnect`、`--disconnect-test SECONDS` | 依序等 3／6／12／24／30／30 秒，最多 6 次；同帳號在別處登入（BAN code 2）不重試；F12 立即再試。重連後重建整個線上狀態。 | － |
-| PIN 碼 | `--pincode NNNN`、`--new-pincode NNNN` | 照 rathena `char_pincode_decrypt` 與 roBrowserLegacy `PincodeWindow.js` 加密；沒給時第一次登入在 console 詢問。2026-12-05 暫時開啟伺服器的 pincode 實測過：設定新 PIN、錯的 PIN、對的 PIN 都照預期。 | － |
-| RSM 效果列（陷阱模型） | `--effect-cell X,Y`（`--effect-test` 改在指定格子播） | `ef_trap_*` 19 列照 `RsmEffect.js` 播 RSM 模型。舊格式 RSM 的關鍵影格照 JS 以每秒 30 格推進，`ef_trap_01` 合上要約 48 秒；地圖模型的換算是 1.44 秒，兩種讀法並列在說明裡，還沒決定用哪一種。 | － |
-| 地圖上的效果物件（瀑布、煙囪的煙等） | `--no-map-effects` | 依 RSW 的效果物件，角色 25 格內開始循環播放、離開就停。全部 1041 張 RSW 用到 67 種效果 ID，本專案效果表有的只有 18 種。**效果現在離線也會播**（原本只在連線時），離線截圖會多出瀑布、煙等。 | － |
-| 角色身體效果 | `--aura 0\|1\|2`、`--effect-shot-ms MS` | 26 列變色、閃爍、淡入淡出、轉向、縮放、殘影；等級 99 光環與 Level99Bubble（預設只顯示泡泡）；CasterMarks 的加亮身體與發光分身；WarlockSphere。 | － |
-| 畫面效果與天氣 | 無 | 中毒（紫色）、黑暗（只看得到中間）、幻覺（畫面上下顛倒）；雨、雪、櫻花、落葉、煙火、雲。觸發來源是狀態、效果列，以及伺服器的天氣效果。關天氣時伺服器不會通知，畫面上的天氣會留到換地圖為止，這點和 rathena 的行為一致。 | － |
-| NPC 指定的音樂與音效 | 無 | `ZC_PLAY_NPC_BGM`（`0x0b8c`，舊版 `0x07fe`）換背景音樂、`ZC_SOUND`（`0x01d3`）播或停音效。測試用 NPC 在 `server/npc/ro_client_bgm_test.txt`，預設不載入。 | － |
-| 視窗內登入與 PIN 數字鍵盤 | `--pincode-ui-test SEED[:STATE[:DIGITS]]`、`--pincode-console` | 先開視窗、畫面顯示「登入中」；伺服器要 PIN 時跳出隨機排列的數字鍵盤。2026-12-05 實機測過在鍵盤上設定新 PIN、輸錯再輸對、PIN 過期改 PIN（`--login-script` 的 `pin:DIGITS`）。 | － |
-| 登入、伺服器選擇、選角畫面 | `--char-select`、`--server-list-test`、`--login-script STEPS` | 登入畫面（GRF 的 `t_login.jpg` 背景、`01.mp3`）、登入失敗時顯示 twRO 的訊息並可重試、多個 char server 的清單、15 格選角畫面（紙娃娃與能力值）、建立角色（名字、髮型、髮色、性別）、預約刪除／取消／正式刪除。**`--online` 沒給帳號時改成顯示空白登入表單**，不再自動用 tester。 | － |
-| 效果補完 | `--blur-test 1\|3\|4\|5`、`--status-test EFST,...`、`--skill-ground-test ID:DX,DY\|...` | 火把（效果 47，`absoluteSpriteName`）等 8 列；修正效果精靈沒套 ACT 圖層位置的錯（影響所有 SPR 列）；殘影 blur 類型 3／4／5 與 ASSUMPTIO 光暈；QuadHorn 的升起、淡出、下沉；AREA_SPAWN 的 `scaleRange`；陷阱技能實機施放。陷阱 RSM 動畫依使用者決定改用地圖模型的毫秒讀法（`ef_trap_01` 約 1.44 秒合上）。 | － |
-| 天空、夜晚、雨的補完 | 無（遊戲內 `/weather` 指令） | `WeatherEffect.js` 表上 12 張地圖的天空與雲，**其他地圖的背景改成黑色**（照 `Sky.js`）；夜晚色調（狀態 149、160 觸發，roBrowserLegacy 沒有自動日夜循環）；雨的閃電與水窪；雨聲、雷聲（照 roBrowserLegacy 用合成的方式，不是 WAV）、煙火聲 `effect/폭죽.wav`；`/weather` 只影響自己的畫面。 | － |
-| 遊戲內視窗補完 | `--ui-test "say /quest;wait 2000;shot q.bmp;quit"` | 任務（Alt+U，需要 `build/quest_db.tsv`）、寵物（Alt+J）、生命體（Alt+R）、傭兵（Ctrl+R）、鑑定／插卡／精煉／修理／選蛋的物品對話框、設定（Alt+O：音量、BGM、效果音、`/aura`、霧、陰影、地圖效果）、表情選單（Alt+L）、指令說明（Alt+/）。背包裡雙擊卡片會開插卡對話框。設定不會存檔。roBrowserLegacy 98 個介面元件的盤點表在說明 §1。 | － |
-
-| 郵件與新式精煉 | 無（遊戲內 `/mail`、Esc；精煉視窗由伺服器開，例如 `@refineui`） | 信箱三個分頁與搜尋、讀信、領取附件與 Zeny、刪信、寫信（收件人檢查、最多 5 件附件、手續費）；新式精煉的材料清單、成功率、鐵匠的祝福，以及成功、失敗、降級、損毀四種結果。`--ui-test` 多了 `type`、`enter`、`backspace`、`bag` 步驟。 | － |
-| 生命體、傭兵、寵物補完 | 無（`/homskill`、`/merskill`；Alt+右鍵指揮生命體、Alt+左鍵指揮傭兵） | 生命體與傭兵的技能清單、升級、使用技能；攻擊、移動、跟隨、待命（client 端 AI，twRO 沒有 AI 腳本）；生命體自動餵食；寵物捕捉、自動餵食、進化。進化配方要 `build/pet_db.tsv`，用 `tools/datagen/build_pet_db.py` 產生。 | － |
-| 喵族、改名、換欄位、設定存檔 | `--prefs FILE`、`--no-prefs`、`--on-disconnect reconnect\|login`、`--on-disconnect-script STEPS` | 建立喵族（召喚師）；改名與換欄位（伺服器的可用次數預設是 0，按鈕平常停用）；**設定、視窗位置、快捷鍵存到 `%APPDATA%\ro-research\ro_client\preferences.ini`**，命令列參數優先；快捷鍵設定視窗；斷線時可選擇回登入畫面（預設仍自動重連）。人類髮型上限改成 23。 | － |
-| 效果收尾 | 無 | 殘影 blur 類型 5 線上確認；`soulStrikePattern`／`drainPattern`、箭的飛行時間；效果表欄位盤點（`tools/datagen/effect_table_keys.py`），補上 `shadowTexture`、`fileList`、`rotateLateDelta` 等欄位；`--auto-attack` 不再點正在倒下的魔物。 | － |
-| Esc 選單、裝備與雜項視窗 | `--resume-script STEPS`；`--ui-test` 多了 `rskill`、`rbag`、`sbag` | Esc 選單（回儲存點、回選角、離開）、看裝備與開放設定、裝備切換、裝備比較與預覽、技能說明、聊天框分頁與 22 種過濾（存進設定檔）、表情圖示、製作箭矢／物品清單、讀書。 | － |
-| 世界地圖、導航、成就等 | 無（`Alt+0`、`/navi`、`/questhelp`、`Alt+K`、`Ctrl+B`、`Ctrl+G`、`/reputation`） | 世界地圖、跨地圖導航與 NPC 的 `<NAVI>` 連結、任務小幫手、成就與領獎、銀行、公會聯盟、聲望、Sense、PvP 排名與計時、防外掛驗證。需要 `build/world_info.tsv`，用 `tools/datagen/build_world_info.py` 產生。 | － |
-| 商城、附魔、手推車 | 無（`/cashshop`、`/changecart`、`/guildcreate`、`/guildbreak`） | 現金商城、輪盤、等級強化、附魔、改造、拉菲因合成與升級、換手推車與外觀、擺攤紀錄、公會建立解散。需要 `build/shop_enchant_db.tsv`，用 `tools/datagen/build_shop_enchant_db.py` 產生。 | － |
-| 技能命中效果、弓、物品欄位 | 無 | `SkillEffect.js` 的命中前、命中、施放者身上等效果；弓的普通攻擊時序（箭飛行後才算命中）；撿到、背包、裝備、倉庫、手推車、交易封包的精煉、卡片、選項等欄位；效果表的淡入、縮放、隨機角度等欄位。 | － |
+| 地圖繪製 | `--map-time MS`、`--no-fog`、`--no-shadows`、`--occluder-fade off\|dither\|alpha` | RSM 模型動畫、水面波動與水紋貼圖、霧（`data/fogparametertable.txt`）、角色腳下陰影（`data/sprite/shadow.spr`）、建築擋住角色時淡出（預設關閉，和 roBrowserLegacy `OccluderFade.js` 相同）。載入地圖時 stderr 會印出 `N animated models, M water regions[, fog]`。 | `ro_client/src/render/` |
+| PRIM／WATERFALL／TRAIL／AREA_SPAWN 效果列 | 無（沿用 `--effect-test ID`） | 例如 Magnum Break（17）的火球與環、Grimtooth（123）的石刺、瀑布（349–356）。繪製在 `ro_client/src/effects/prim_effects.cpp`。 | `ro_client/src/effects/prim_effects.cpp` |
+| FUNC 效果 | 無（沿用 `--effect-test ID`） | 新增 MagicTarget（地面詠唱的方陣，效果 513）、PropertyGround、MagicRing、歌舞地板（FlatColorTile、HoveringTexture）、FlatTexture（蜘蛛網等）、SwirlingAura、GroundAura、RotateLine、CasterStrobe／CasterMarks（角色變色）、Quake（鏡頭晃動）。繪製在 `ro_client/src/effects/func_effects.cpp`。 | [323](../3-features/32-skills/323-fx-func.md) |
+| 背景音樂 | `--bgm-dir DIR`、`--no-bgm`（`--mute` 也會靜音） | 依 GRF 的 `data/mp3nametable.txt` 選曲並循環，換地圖才換曲，同一首不重播；預設資料夾是 `C:/Program Files (x86)/Gravity/RagnarokOnline/BGM`（存在才用）。關視窗時立刻停止並結束行程。 | `ro_client/src/audio/` |
+| 畫面 HUD | `--no-hud` | 離線時左上角顯示地圖、座標、FPS；線上只剩斷線時的橫幅（[351 §8.3](../3-features/35-movement/351-gps.md#83-拿掉左上資訊框)）。 | [108 §2.10](108-command-line-reference.md#210-連線與帳號) |
+| 斷線自動重連 | `--no-reconnect`、`--disconnect-test SECONDS` | 依序等 3／6／12／24／30／30 秒，最多 6 次；同帳號在別處登入（BAN code 2）不重試；F12 立即再試。重連後重建整個線上狀態。 | [108 §2.10](108-command-line-reference.md#210-連線與帳號) |
+| PIN 碼 | `--pincode NNNN`、`--new-pincode NNNN` | 照 rathena `char_pincode_decrypt` 與 roBrowserLegacy `PincodeWindow.js` 加密；沒給時在視窗的數字鍵盤輸入；只有加 `--pincode-console` 才在主控台詢問。2026-12-05 暫時開啟伺服器的 pincode 實測過：設定新 PIN、錯的 PIN、對的 PIN 都照預期。 | [108 §2.10](108-command-line-reference.md#210-連線與帳號) |
+| RSM 效果列（陷阱模型） | `--effect-cell X,Y`（`--effect-test` 改在指定格子播） | `ef_trap_*` 19 列照 `RsmEffect.js` 播 RSM 模型。舊格式 RSM 的關鍵影格照 JS 以每秒 30 格推進，`ef_trap_01` 合上要約 48 秒；地圖模型的換算是 1.44 秒，後來決定用地圖模型的讀法，見下面「效果補完」。 | `ro_client/src/effects/rsm_effects.cpp` |
+| 地圖上的效果物件（瀑布、煙囪的煙等） | `--no-map-effects` | 依 RSW 的效果物件，角色 25 格內開始循環播放、離開就停。全部 1041 張 RSW 用到 67 種效果 ID，本專案效果表有的只有 18 種。**效果現在離線也會播**（原本只在連線時），離線截圖會多出瀑布、煙等。 | `ro_client/src/effects/rsm_effects.cpp` |
+| 角色身體效果 | `--aura 0\|1\|2`、`--effect-shot-ms MS` | 26 列變色、閃爍、淡入淡出、轉向、縮放、殘影；等級 99 光環與 Level99Bubble（`--aura` 預設 1，只顯示泡泡）；CasterMarks 的加亮身體與發光分身；WarlockSphere。 | `ro_client/src/effects/body_effects.cpp` |
+| 畫面效果與天氣 | 無 | 中毒（紫色）、黑暗（只看得到中間）、幻覺（畫面上下顛倒）；雨、雪、櫻花、落葉、煙火、雲。觸發來源是狀態、效果列，以及伺服器的天氣效果。關天氣時伺服器不會通知，畫面上的天氣會留到換地圖為止，這點和 rathena 的行為一致。 | `ro_client/src/effects/screen_effects.cpp` |
+| NPC 指定的音樂與音效 | 無 | `ZC_PLAY_NPC_BGM`（`0x0b8c`，舊版 `0x07fe`）換背景音樂、`ZC_SOUND`（`0x01d3`）播或停音效。測試用 NPC 在 `server/npc/ro_client_bgm_test.txt`，預設不載入。 | `ro_client/src/audio/bgm.hpp` |
+| 視窗內登入與 PIN 數字鍵盤 | `--pincode-ui-test SEED[:STATE[:DIGITS]]`、`--pincode-console` | 先開視窗、畫面顯示「登入中」；伺服器要 PIN 時跳出隨機排列的數字鍵盤。2026-12-05 實機測過在鍵盤上設定新 PIN、輸錯再輸對、PIN 過期改 PIN（`--login-script` 的 `pin:DIGITS`）。 | `ro_client/src/login/` |
+| 登入、伺服器選擇、選角畫面 | `--char-select`、`--server-list-test`、`--login-script STEPS` | 登入畫面（GRF 的 `t_login.jpg` 背景、`01.mp3`）、登入失敗時顯示 twRO 的訊息並可重試、多個 char server 的清單、15 格選角畫面（紙娃娃與能力值）、建立角色（名字、髮型、髮色、性別）、預約刪除／取消／正式刪除。**`--online` 沒給帳號時改成顯示空白登入表單**，不再自動用 tester。 | `ro_client/src/login/login_screen.hpp` |
+| 效果補完 | `--blur-test 1\|3\|4\|5`、`--status-test EFST,...`、`--skill-ground-test ID:DX,DY\|...` | 火把（效果 47，`absoluteSpriteName`）等 8 列；修正效果精靈沒套 ACT 圖層位置的錯（影響所有 SPR 列）；殘影 blur 類型 3／4／5 與 ASSUMPTIO 光暈；QuadHorn 的升起、淡出、下沉；AREA_SPAWN 的 `scaleRange`；陷阱技能實機施放。陷阱 RSM 動畫依使用者決定改用地圖模型的毫秒讀法（`ef_trap_01` 約 1.44 秒合上）。 | `ro_client/src/effects/` |
+| 天空、夜晚、雨的補完 | 無（遊戲內 `/weather` 指令） | `WeatherEffect.js` 表上 12 張地圖的天空與雲，**其他地圖的背景改成黑色**（照 `Sky.js`）；夜晚色調（狀態 149、160 觸發，roBrowserLegacy 沒有自動日夜循環）；雨的閃電與水窪；雨聲、雷聲（照 roBrowserLegacy 用合成的方式，不是 WAV）、煙火聲 `effect/폭죽.wav`；`/weather` 只影響自己的畫面。 | `ro_client/src/weather/` |
+| 遊戲內視窗補完 | `--ui-test "say /quest;wait 2000;shot q.bmp;quit"` | 任務（Alt+U，需要 `build/quest_db.tsv`）、寵物（Alt+J）、生命體（Alt+R）、傭兵（Ctrl+R）、鑑定／插卡／精煉／修理／選蛋的物品對話框、設定（Alt+O：音量、BGM、效果音、`/aura`、霧、陰影、地圖效果）、表情選單（Alt+L）、指令說明（Alt+/）。背包裡雙擊卡片會開插卡對話框。設定會存進 `preferences.ini`。 | `ro_client/src/ui/game_windows.hpp` |
+| 郵件與新式精煉 | 無（遊戲內 `/mail`、Esc；精煉視窗由伺服器開，例如 `@refineui`） | 信箱三個分頁與搜尋、讀信、領取附件與 Zeny、刪信、寫信（收件人檢查、最多 5 件附件、手續費）；新式精煉的材料清單、成功率、鐵匠的祝福，以及成功、失敗、降級、損毀四種結果。`--ui-test` 多了 `type`、`enter`、`backspace`、`bag` 步驟。 | `ro_client/src/windows/mail_refine_windows.hpp` |
+| 生命體、傭兵、寵物補完 | 無（`/homskill`、`/merskill`；Alt+右鍵指揮生命體、Alt+左鍵指揮傭兵） | 生命體與傭兵的技能清單、升級、使用技能；攻擊、移動、跟隨、待命（client 端 AI，twRO 沒有 AI 腳本）；生命體自動餵食；寵物捕捉、自動餵食、進化。進化配方要 `build/pet_db.tsv`，用 `tools/datagen/build_pet_db.py` 產生。 | `ro_client/src/windows/companion_windows.hpp` |
+| 喵族、改名、換欄位、設定存檔 | `--prefs FILE`、`--no-prefs`、`--on-disconnect reconnect\|login`、`--on-disconnect-script STEPS` | 建立喵族（召喚師）；改名與換欄位（伺服器的可用次數預設是 0，按鈕平常停用）；**設定、視窗位置、快捷鍵存到 `%APPDATA%\ro-research\ro_client\preferences.ini`**，命令列參數優先；快捷鍵設定視窗；斷線時可選擇回登入畫面（預設仍自動重連）。人類髮型上限改成 23。 | `ro_client/src/app/preferences.hpp` |
+| 效果收尾 | 無 | 殘影 blur 類型 5 線上確認；`soulStrikePattern`／`drainPattern`、箭的飛行時間；效果表欄位盤點（`tools/datagen/effect_table_keys.py`），補上 `shadowTexture`、`fileList`、`rotateLateDelta` 等欄位；`--auto-attack` 不再點正在倒下的魔物。 | `ro_client/src/effects/` |
+| Esc 選單、裝備與雜項視窗 | `--resume-script STEPS`；`--ui-test` 多了 `rskill`、`rbag`、`sbag` | Esc 選單（回儲存點、回選角、離開）、看裝備與開放設定、裝備切換、裝備比較與預覽、技能說明、聊天框分頁與 22 種過濾（存進設定檔）、表情圖示、製作箭矢／物品清單、讀書。 | `ro_client/src/windows/equip_misc_windows.hpp` |
+| 世界地圖、導航、成就等 | 無（`Alt+0`、`/navi`、`/questhelp`、`Alt+K`、`Ctrl+B`、`Ctrl+G`、`/reputation`） | 世界地圖、跨地圖導航與 NPC 的 `<NAVI>` 連結、任務小幫手、成就與領獎、銀行、公會聯盟、聲望、Sense、PvP 排名與計時、防外掛驗證。需要 `build/world_info.tsv`，用 `tools/datagen/build_world_info.py` 產生。 | `ro_client/src/windows/world_info_windows.hpp` |
+| 商城、附魔、手推車 | 無（`/cashshop`、`/changecart`、`/guildcreate`、`/guildbreak`） | 現金商城、輪盤、等級強化、附魔、改造、拉菲因合成與升級、換手推車與外觀、擺攤紀錄、公會建立解散。需要 `build/shop_enchant_db.tsv`，用 `tools/datagen/build_shop_enchant_db.py` 產生。 | `ro_client/src/windows/shop_enchant_windows.hpp` |
+| 技能命中效果、弓、物品欄位 | 無 | `SkillEffect.js` 的命中前、命中、施放者身上等效果；弓的普通攻擊時序（箭飛行後才算命中）；撿到、背包、裝備、倉庫、手推車、交易封包的精煉、卡片、選項等欄位；效果表的淡入、縮放、隨機角度等欄位。 | [321](../3-features/32-skills/321-skill-flow.md) |
 | 別名地圖 | 無 | `pvp_y_1-1` 等沒有自己地圖檔的地圖，照 `data/resnametable.txt` 讀對應地圖（roBrowserLegacy `MapLoader.js` `getFilePath`）。原本傳送過去會斷線。 | `ro_client/src/world/map_alias.cpp` |
-| 廣播、物品資訊、密語視窗等 | 無（`/iteminfo ID`、`/wbox`、`/leave`、`/unfriend 名字`） | 畫面上方的廣播（顏色照封包）、獲得物品提示、進地圖的地名橫幅、物品詳細資訊視窗、獨立密語視窗、私人飛行船、鍛造第二步（星星角、屬性石）、寵物捕捉拉霸機；商城、輪盤按鈕改畫在其他視窗下面。需要 `build/ui_partials.tsv`，用 `tools/datagen/build_ui_partials.py` 產生。 | － |
-| 武器外觀、手推車、效果順序 | `--effect-cast-ms MS` | 武器的物品 ID 照 roBrowserLegacy 轉成外觀（拿弓看得到弓），攻擊動作照職業與武器選 5／10／11，命中音效照武器類型；商人系角色身後畫手推車並跟著走；效果表的 `zIndex`、`renderBeforeEntities`、`castLoop`、`repeatDelay`、`delayOffset`／`delayLate`、SPR 不疊加。 | － |
-| 生命體自動戰鬥與技能細修 | `--homun-ai 0\|1\|2`；遊戲內 `/homai` | 生命體自動戰鬥（照 Gravity 預設 `AI.lua` 與 openkore，預設關閉，存進設定檔）；取消詠唱時移除 `castLoop` 效果；3D 列的 `renderBeforeEntities`；技能命中照 `SkillAction.js` 選動作；連續攻擊的揮動音效不再被當成重複略過。 | － |
-| 介面細修 | 無（F12 切換快捷列排數） | 物品資訊的預覽／閱讀按鈕；密語提示音與陌生人、好友開視窗設定；背包拖放到郵件、精煉、倉庫、裝備、快捷列；快捷列 4 排（F1–F9、1–9、Q–O、A–L）；記住視窗開關、背包分頁、帳號；BasicInfo 選單；精煉結果動畫與音效。 | － |
-| 商店、社交、角色表現 | `--web-server HOST:PORT`（公會徽章上傳，預設 `127.0.0.1:8888`）；遊戲內 `/graphics`、`/title`、`/guildinfo`、`/chat`、`/emblemweb 檔案` | NPC 市場、以物易物、點數商店、擴充背包、道具清單選擇；隊伍設定、公會邀請與徽章、稱號、右鍵選單、建立聊天室；頭頂文字、頭飾特效、任務圖示等角色表現、畫面設定。頭飾特效需要 `build/hat_effect_db.tsv`，用 `tools/datagen/build_hat_effects.py --lub-tool <ro_lub_dump.exe 絕對路徑> --grf <data.grf> > build/hat_effect_db.tsv` 產生。完整對照見 421-client-coverage.md | shops-inv.md（未公開）、social.md（未公開）、entity-fx.md（未公開）、[421-client-coverage.md](../4-status/42-coverage/421-client-coverage.md) |
+| 廣播、物品資訊、密語視窗等 | 無（`/iteminfo ID`、`/wbox`、`/leave`、`/unfriend 名字`） | 畫面上方的廣播（顏色照封包）、獲得物品提示、進地圖的地名橫幅、物品詳細資訊視窗、獨立密語視窗、私人飛行船、鍛造第二步（星星角、屬性石）、寵物捕捉拉霸機；商城、輪盤按鈕改畫在其他視窗下面。需要 `build/ui_partials.tsv`，用 `tools/datagen/build_ui_partials.py` 產生。 | `ro_client/src/windows/partials_windows.hpp` |
+| 武器外觀、手推車、效果順序 | `--effect-cast-ms MS` | 武器的物品 ID 照 roBrowserLegacy 轉成外觀（拿弓看得到弓），攻擊動作照職業與武器選 5／10／11，命中音效照武器類型；商人系角色身後畫手推車並跟著走；效果表的 `zIndex`、`renderBeforeEntities`、`castLoop`、`repeatDelay`、`delayOffset`／`delayLate`、SPR 不疊加。 | `ro_client/src/effects/effect_order.hpp` |
+| 生命體自動戰鬥與技能細修 | `--homun-ai 0\|1\|2`；遊戲內 `/homai` | 生命體自動戰鬥（照 Gravity 預設 `AI.lua` 與 openkore，預設關閉，存進設定檔）；取消詠唱時移除 `castLoop` 效果；3D 列的 `renderBeforeEntities`；技能命中照 `SkillAction.js` 選動作；連續攻擊的揮動音效不再被當成重複略過。 | [325](../3-features/32-skills/325-skill-motion.md) |
+| 介面細修 | 無（F12 切換快捷列排數） | 物品資訊的預覽／閱讀按鈕；密語提示音與陌生人、好友開視窗設定；背包拖放到郵件、精煉、倉庫、裝備、快捷列；快捷列 4 排（F1–F9、1–9、Q–O、A–L）；記住視窗開關、背包分頁、帳號；BasicInfo 選單；精煉結果動畫與音效。 | `ro_client/src/ui/ui_polish.hpp` |
+| 商店、社交、角色表現 | `--web-server HOST:PORT`（公會徽章上傳，預設 `127.0.0.1:8888`）；遊戲內 `/graphics`、`/title`、`/guildinfo`、`/chat`、`/emblemweb 檔案` | NPC 市場、以物易物、點數商店、擴充背包、道具清單選擇；隊伍設定、公會邀請與徽章、稱號、右鍵選單、建立聊天室；頭頂文字、頭飾特效、任務圖示等角色表現、畫面設定。頭飾特效需要 `build/hat_effect_db.tsv`，用 `tools/datagen/build_hat_effects.py --lub-tool <ro_lub_dump.exe 絕對路徑> --grf <data.grf> > build/hat_effect_db.tsv` 產生。完整對照見 421-client-coverage.md | `ro_client/src/windows/shops_inv_windows.hpp`、`ro_client/src/windows/social_windows.hpp`、`ro_client/src/effects/entity_fx.hpp`、[421-client-coverage.md](../4-status/42-coverage/421-client-coverage.md) |
 | twRO 中文名稱與對話 | 無（啟動時讀 `build/twro_text.tsv`） | 怪物與 NPC 名稱換成 twRO 中文；伺服器載入的 NPC 腳本對話與選單全部改中文（約 10 萬列，含轉職、任務、副本、初學者學院），以及 NPC 頭上的話、廣播與系統訊息。用 `tools/twro_text/build_twro_text.py --lub-tool <ro_lub_dump.exe 絕對路徑> --grf assets/twro/data.grf --grf assets/twro/data0.grf --rathena upstream/rathena --out build/twro_text.tsv` 產生；要翻的列用 `tools/twro_text/extract_npc_text.py` 抽出；NPC 頭上的話、廣播、系統訊息、名稱的待翻檔用 `tools/twro_text/twro_text_prepare.py` 產生，`tools/twro_text/twro_text_fill.py` 填入，`tools/twro_text/twro_text_check.py` 檢查 | [341-twro-text.md](../3-features/34-text/341-twro-text.md) · [342-twro-text-all.md](../3-features/34-text/342-twro-text-all.md) |
 | 小地圖的全圖 NPC、傳送點與城鎮圖示 | 無（啟動時讀 `build/map_npcs.tsv` 與 `build/world_info.tsv` 的 `town` 列） | 小地圖畫出伺服器載入的所有 NPC 與傳送點（不只視野內），城鎮另外畫 twRO `Towninfo.lub` 的道具店、卡普拉等圖示，滑鼠停上去顯示名稱；凸面鏡的聊天訊息改用 twRO 的中文魔物名。`map_npcs.tsv` 由 `tools/datagen/build_map_npcs.py --rathena upstream/rathena --import ro_server/data/import --out build/map_npcs.tsv` 產生；`cmake --build` 在 `upstream/rathena` 有內容時會自動產生，`cmake --install` 一起裝進 `dist/`。`town` 列由 `tools/datagen/build_world_info.py` 讀 `--system` 資料夾的 `Towninfo.lub` 寫出 | [335-minimap-markers.md](../3-features/33-ui/335-minimap-markers.md) |
 | 技能／物品／成長盤點 | `python tools/datagen/audit_mechanics.py`（參數見 422-mechanics-coverage.md）；遊戲內能力值視窗的 3 轉特性 | 從遊戲內容逐項盤點技能、物品、經驗與能力值、職業外觀、狀態圖示，輸出 `build/mechanics_audit/summary.md` 和缺漏 TSV；外觀表產生器多收技能效果與職業名稱，改了產生器後要重跑 `build_appearance.py`（§5） | [422-mechanics-coverage.md](../4-status/42-coverage/422-mechanics-coverage.md) |
-| `main.cpp` 重構的檢查工具 | `python tools/testing/refactor_baseline.py`（用法見 refactor.md §5）；`ro_client --list-handlers [--check 檔案]`；`ro_client --list-modules [--check]` | 改 client 架構時比對行為基準（離線與線上的 trace 和截圖）；列出每個封包由哪個檔案處理、模組的呼叫順序，並對照 `ro_client/tests/` 裡的預期清單。後兩個也在 ctest 裡 | － |
-| 高 DPI 介面縮放 | `--ui-scale auto\|1.25\|150`；遊戲內設定（Alt+O）的「介面縮放」 | 視窗大小、所有介面元件與字型依 Windows 顯示縮放一起放大（自動），也可固定 100%／125%／150%／175%／200%；字用放大後的點數重新產生，3D 畫面用實際像素畫。設定存進 `Client.uiScale`（`--ui-scale` 優先且不寫回；`--no-prefs` 不寫檔）。換到不同縮放的螢幕或改 Windows 縮放會即時更新 | － |
+| `main.cpp` 重構的檢查工具 | `python tools/testing/refactor_baseline.py`；`ro_client --list-handlers [--check 檔案] [--table 長度表]`；`ro_client --list-modules [--check 檔案]` | 改 client 架構時比對行為基準（離線與線上的 trace 和截圖）；列出每個封包由哪個檔案處理、模組的呼叫順序，並對照 `ro_client/tests/` 裡的預期清單。後兩個也在 ctest 裡 | [212](../2-dev/21-client/212-source-layout.md) |
+| 高 DPI 介面縮放 | `--ui-scale auto\|1.25\|150`；遊戲內設定（Alt+O）的「介面縮放」 | 視窗大小、所有介面元件與字型依螢幕顯示縮放一起放大（自動），也可固定 100%／125%／150%／175%／200%；字用放大後的點數重新產生，3D 畫面用實際像素畫。設定存進 `Client.uiScale`（`--ui-scale` 優先且不寫回；`--no-prefs` 不寫檔）。換到不同縮放的螢幕或改 Windows 縮放會即時更新 | `ro_client/src/ui/ui_scale.hpp` |
 | 坐騎身體 | `--mount-check OUT.tsv`（不開視窗，檢查每個職業的坐騎身體都找得到）；回歸腳本 `tools/mcp/scenarios/mount_case.py` | 大嘴鳥、龍、狼、魔導機甲、獅鷲等職業坐騎，坐騎韁繩的通用坐騎（狀態 613），婚紗與節慶服裝，都會換成對應身體；騎通用坐騎時不畫武器。改了 `build_appearance.py` 要重新產生外觀表（§5） | [319-mount-bodies.md](../3-features/31-render/319-mount-bodies.md) |
 | Granny 2 模型 | `--gr2-preview JOB[,JOB...]`、`--gr2-preview-dir N`（離線，在主角南邊放一排單位） | 公會旗、華麗金屬、守護者、寶箱畫成 3D 模型，照方向轉、播待機動畫，守護者走路、攻擊、受擊、死亡換對應的動作庫；檔案缺少或讀不出來時畫色柱。外觀表要重新產生才有 `actor_models`（§5） | [318-gr2.md](../3-features/31-render/318-gr2.md) |
 | 冷卻扇形 | 回歸腳本 `tools/mcp/scenarios/cooldown_case.py`；物品延遲表 `python tools/datagen/build_item_delays.py --rathena upstream/rathena > build/item_delay_db.tsv`（放在 `appearance_db.json` 旁邊，`dist/` 要手動複製） | 技能冷卻、施放後延遲與物品延遲會在快捷列、技能視窗、背包的圖示上蓋一層扇形，從 12 點順時針退開 | [327-cooldown-fan.md](../3-features/32-skills/327-cooldown-fan.md) |
@@ -767,7 +700,7 @@ ro_grf_tool.exe list ..\assets\twro\data.grf > data_list.txt
 ro_grf_tool.exe extract ..\assets\twro\data.grf data/prontera.rsw prontera.rsw
 ```
 
-回傳值：成功 0；`verify` 有失敗、或讀寫出錯是 1；參數錯誤是 2。
+回傳值：成功 0；`verify` 有失敗或略過的項目、`--map` 指定的地圖載不起來、讀寫出錯是 1；參數錯誤是 2。
 
 ### 6.1 `pack`：打包成 GRF
 
@@ -874,7 +807,7 @@ sha256sum <hd-tools>/models/4x-PBRify_UpscalerDAT2_V1.pth
   --assets <repo>/assets/twro --out <repo>/assets/hd/prontera-hd.grf
 ```
 
-`--model-ground` 可以不給（地面也用 `--model`），但地面會比較像一塊塊的色塊，比較見 HD 材質包報告 §11.7（未公開）。DAT2 比 RPLKSRd V3 慢約 17 倍，全部地圖多花約一小時。
+`--model-ground` 可以不給（地面也用 `--model`），但地面會比較像一塊塊的色塊。DAT2 比 RPLKSRd V3 慢約 17 倍，全部地圖多花約一小時。
 
 | 選項 | 預設 | 說明 |
 | --- | --- | --- |
@@ -905,11 +838,11 @@ sha256sum <hd-tools>/models/4x-PBRify_UpscalerDAT2_V1.pth
 ## 7. `ro_lub_dump`：LUB 轉 JSON
 
 ```text
-ro_lub_dump [--stub NAME]... INPUT.lub...
-ro_lub_dump --grf ARCHIVE.grf [--stub NAME]... PATH.lub...
+ro_lub_dump [--stub NAME | --record NAME | --number NAME VALUE]... INPUT.lub...
+ro_lub_dump --grf ARCHIVE.grf [--stub NAME | --record NAME | --number NAME VALUE]... PATH.lub...
 ```
 
-執行一或多個 LUB（twRO 的資料表，例如 `iteminfo_new.lub`、`jobname.lub`），把結果印成一行 JSON 到 stdout。第二種寫法直接從 GRF 裡讀 LUB，不用先解出。多個 LUB 依序在同一個環境執行，所以要先給被依賴的那個（例如 `jobname.lub` 要先載入 `npcidentity.lub`）。
+執行一或多個 LUB（twRO 的資料表，例如 `iteminfo_new.lub`、`jobname.lub`），把結果印成一行 JSON 到 stdout。第二種寫法直接從 GRF 裡讀 LUB，不用先解出，`--grf` 必須是第一個參數。多個 LUB 依序在同一個環境執行，所以要先給被依賴的那個（例如 `jobname.lub` 要先載入 `npcidentity.lub`）。
 
 輸出格式：
 
@@ -917,7 +850,7 @@ ro_lub_dump --grf ARCHIVE.grf [--stub NAME]... PATH.lub...
 - Lua table 輸出成 `[[鍵, 值], ...]` 的陣列，保留原本的鍵型別；數字一律是浮點數（例如 `2197.0`）。
 - 含非 ASCII 的字串輸出成 `{"bytes_hex": "..."}`（原始位元組的十六進位），不轉碼：kRO 資料表多半是 CP949，twRO 2026 的 `iteminfo_new.lub` 是 UTF-8，要由使用的程式依檔案自己解碼（`build_appearance.py` 就是這樣做）。
 
-安全限制：LUB 在只有部分基本函式的環境執行，有指令數與記憶體上限。基本函式庫只留下資料表會用到的 `setmetatable`、`pairs`、`type` 等，能載入程式碼、改環境或輸出的函式（`load`、`loadstring`、`dofile`、`loadfile`、`setfenv`、`getfenv`、`print`、`collectgarbage`、`coroutine` 等）都移除；twRO 的 `jobinheritlist.lub` 需要 `setmetatable`。資料表裡的函式輸出成 `null`，`_G` 不輸出。`--stub NAME` 先定義一個全域表 `NAME`，它的任何欄位都是什麼都不做的函式，給要呼叫遊戲本體函式的 LUB 用（例如 `skilltreeview.lub` 的 `JobSkillTab.ChangeSkillTabName`）；這個表不會輸出。不過 Lua 5.1 不檢查 bytecode，惡意的 LUB 仍可能弄壞記憶體，所以**只能用來讀官方或自己信任的檔案**。
+安全限制：LUB 在只有部分基本函式的環境執行，有指令數與記憶體上限。基本函式庫只留下資料表會用到的 `setmetatable`、`pairs`、`type` 等，能載入程式碼、改環境或輸出的函式（`load`、`loadstring`、`dofile`、`loadfile`、`setfenv`、`getfenv`、`print`、`collectgarbage`、`coroutine` 等）都移除；twRO 的 `jobinheritlist.lub` 需要 `setmetatable`。資料表裡的函式輸出成 `null`，`_G` 不輸出。`--stub NAME` 先定義一個全域表 `NAME`，它的任何欄位都是什麼都不做的函式，給要呼叫遊戲本體函式的 LUB 用（例如 `skilltreeview.lub` 的 `JobSkillTab.ChangeSkillTabName`）；這個表不會輸出。`--record NAME` 定義一個會記下每次呼叫參數的函式，`--number NAME VALUE` 定義一個數字，用法見 [108 §5](108-command-line-reference.md#5-ro_lub_dump)。不過 Lua 5.1 不檢查 bytecode，惡意的 LUB 仍可能弄壞記憶體，所以**只能用來讀官方或自己信任的檔案**。
 
 範例：
 
@@ -951,7 +884,7 @@ dist/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv
 | --- | --- |
 | `item_id`、`name`、`class_num` | 物品 ID、名稱、`ClassNum` |
 | `slot` | 檢查的格子 |
-| `slot_source` | `item_db`（伺服器資料庫登記的）或 `guessed`（查不到部位，先假設上頭飾） |
+| `slot_source` | `item_db`（伺服器資料庫登記的）或 `guessed`（查不到部位，依上頭飾、中頭飾、下頭飾、披風、武器、盾的順序試） |
 | `characters` | 畫得出來的職業 × 性別數 |
 | `status` | 見下表 |
 
@@ -964,7 +897,7 @@ dist/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv
 | `class_num_0` | 有部位但 `ClassNum` 是 0，沒有外觀 |
 | `not_composed`、`error...` | 合成或解析失敗，這是程式要修的問題 |
 
-回傳值：有 `not_composed` 或 `error` 時是 1，否則 0；參數不足是 2。目前的結果見 912-ro-core-progress.md（未公開） 的「已驗證」。
+回傳值：有檔案、角色檢查失敗，或物品有 `not_composed`、`error`，或執行出錯時是 1，否則 0；參數不足是 2。
 
 ## 9. `ro_map_survey`：地圖普查
 
@@ -972,7 +905,7 @@ dist/ro_appearance_audit.exe build/appearance_db.json build/appearance_audit.tsv
 ro_map_survey [ASSET_DIRECTORY]
 ```
 
-掛載資料夾裡的 `data0.grf` 和 `data.grf`，把每個 `.rsw` 地圖（連同 GND、GAT、RSM 模型）都載入一次，最後統計：載入幾張地圖、幾張有缺模型或解析不了的模型、GAT 高度有非數值的有幾張，以及各種錯誤的次數。缺檔的地圖會個別列出來。
+掛載資料夾裡的 `data0.grf` 和 `data.grf`（兩個都要有，`event.grf` 不會掛載），把每個 `.rsw` 地圖（連同 GND、GAT、RSM 模型）都載入一次，最後統計：載入幾張地圖、幾張有缺模型或解析不了的模型、GAT 高度有非數值的有幾張，以及各種錯誤的次數。每種問題只列出前幾個例子。
 
 資料夾預設是相對於目前工作目錄的 `assets/twro`，所以要在 repo 根目錄執行，或把路徑寫出來：
 
@@ -1022,7 +955,7 @@ docker compose down -v    # 停止並清空資料庫，下次啟動會重新建�
 
 #### 不用魔力礦石（No Gemstone，2026-12-08）
 
-使用者決定本機測試伺服器上所有角色施法都不用藍色、黃色、紅色魔力礦石，效果跟裝了 Mistress 卡片一樣。做法沒有動 `server/conf`，也沒有重啟 rathena：`server/npc/ro_client_test.txt` 加了一個隱形 NPC「No Gemstone」，登入時用 `bonus_script "{ bonus bNoGemStone; }", 2147483, 1544;` 給角色 `bNoGemStone`。
+本機測試伺服器設定成所有角色施法都不用藍色、黃色、紅色魔力礦石，效果跟裝了 Mistress 卡片一樣。做法沒有動 `server/conf`，也沒有重啟 rathena：`server/npc/ro_client_test.txt` 加了一個隱形 NPC「No Gemstone」，登入時用 `bonus_script "{ bonus bNoGemStone; }", 2147483, 1544;` 給角色 `bNoGemStone`。
 
 | 項目 | 內容與出處 |
 | --- | --- |
@@ -1047,28 +980,13 @@ docker compose down -v    # 停止並清空資料庫，下次啟動會重新建�
 
 ### 11.2 `ro_connect_test`
 
-```text
-ro_connect_test [--host 127.0.0.1] [--port 6900] [--user tester] [--password tester]
-                [--char NAME] [--stay SECONDS] [--reconnect N] [--reconnect-wait SECONDS]
-                [--packet-lengths FILE] [--verbose]
-```
-
 依 [M1B 封包表](../5-research/53-server/535-m1b-packets-20260219.md) 走完整流程：login 登入 → char 列出角色並選角 → map 進入地圖、送出「地圖載入完成」，然後停留一段時間，每 10 秒送一次時間同步，最後統計收到哪些封包。
 
-| 參數 | 預設 | 說明 |
-| --- | --- | --- |
-| `--host`、`--port` | `127.0.0.1`、`6900` | login server |
-| `--user`、`--password` | `tester` | 帳號密碼（明文，CA_LOGIN `0x0064`） |
-| `--char 名稱` | 第一個角色 | 要選的角色 |
-| `--stay 秒數` | 15 | 進地圖後停留多久 |
-| `--reconnect N` | 0 | 結束後再從登入開始重連 N 次 |
-| `--reconnect-wait 秒數` | 15 | 每次重連前等待。rathena 斷線後角色會留 10 秒（`prevent_logout`），太快重連會收到「仍在線上」 |
-| `--packet-lengths 檔案` | 自動尋找 | 封包長度表，見下 |
-| `--verbose` | 關 | 印出每個收送的封包 ID 與長度 |
+參數和範圍見 [108 §6](108-command-line-reference.md#6-ro_connect_test)。常用的是 `--host`、`--port`、`--user`、`--password`、`--char`、`--stay 秒數`、`--reconnect N`、`--verbose`。重連前預設等 15 秒（`--reconnect-wait`）：rathena 斷線後角色會留 10 秒（`prevent_logout`），太快重連會收到「仍在線上」。
 
 **封包長度表**：map server 會送很多沒有長度欄位的固定長度封包，client 必須查表才能切開。程式讀的是從 rathena 產生的 `packet_lengths_20260219.txt`：`cmake --install` 會把它放在執行檔旁邊，在原始碼樹裡則是 `protocol/` 底下；從執行檔旁邊、往上三層和工作目錄依序找。`--packet-lengths` 可以改用別的表，roBrowserLegacy 的 `packets2025_len_main.js` 和 Hercules 的 `packets*_len_*.h` 也讀得懂。產生方式見 [封包表](../2-dev/21-client/213-packet-table.md) §7。M1B 用到的封包另外有內建長度，以 rathena 的結構為準。收到表裡沒有的 ID 會直接中止，不猜長度。
 
-回傳值：每一輪都進到地圖是 0，有任何一輪失敗是 1，參數錯誤是 2。
+回傳值：每一輪都進到地圖是 0，有任何一輪失敗、缺值或數字超出範圍是 1，不認得的選項或找不到封包長度表是 2。
 
 範例（伺服器啟動後，在 repo 根目錄）：
 

@@ -203,8 +203,8 @@ docker 裡的 rAthena 讀的是：
 | 問題 | 修正 |
 | --- | --- |
 | 魔物、物品名裡的非 ASCII 字元被 Latin-1 編成 `?` | `ro_server/src/RoServer.Core/Data/RathenaYaml.cs` 的 `RawBytes` |
-| 公告 `ZC_BROADCAST`／`ZC_BROADCAST2` 結尾多一個 0（rAthena 的長度是 `strlen + 1`，`upstream/rathena/src/map/clif.cpp` 的 `clif_broadcast`） | `ro_server/src/RoServer.Core/Api/GameApiImpl.Script.cs` 的 `BroadcastPacket` 不再自己補 0，由編碼器補 |
-| 點 NPC、魔物名字的 `CZ_REQNAME` 沒有回應 | `ro_server/src/RoServer.Host/Network/MapServer.cs` 照 `clif_name` 回 `ZC_ACK_REQNAMEALL_NPC`（`show_mob_info` 為 0 時） |
+| 公告 `ZC_BROADCAST`／`ZC_BROADCAST2` 結尾多一個 0（rAthena 的長度是 `strlen + 1`，`upstream/rathena/src/map/clif.cpp` 的 `clif_broadcast`） | `ro_server/src/RoServer.Core/Api/BroadcastApiService.cs` 的 `BroadcastPacket` 不再自己補 0，由編碼器補 |
+| 點 NPC、魔物名字的 `CZ_REQNAME` 沒有回應 | `ro_server/src/RoServer.Modules.Network/MapServer.cs` 照 `clif_name` 回 `ZC_ACK_REQNAMEALL_NPC`（`show_mob_info` 為 0 時） |
 
 驗證：
 
@@ -220,4 +220,4 @@ docker 裡的 rAthena 讀的是：
   - 背包：紅色藥水的名稱和說明是中文。
   - `twro_text_missing.tsv` 沒有新增任何一行。截圖在 `<work>\prd-close\m35\run2\`（`1_npc_dialog.png`、`2_npc_menu.png`、`3_chat_system.png`、`4_item_names.png`）。
   - 登入時的 `Cannot determine SVN/Git version.`、`Welcome to rAthena!` 照英文顯示，rAthena 的 motd 也一樣。`@broadcast` 在 ro_server 是未知指令，rAthena 有這個指令。
-- 還沒對照的：GM 指令回覆。`ro_server/src/RoServer.Host/Gm/GmCommands.cs` 有 17 句不在 `upstream/rathena/conf/msg_conf/map_msg.conf` 裡，例如 `This command needs a character.`、`{名字} kicked.`，`sys_map_msg.tsv` 查不到，client 會照英文顯示。
+- 還沒對照的：GM 指令回覆。`ro_server/src/RoServer.Modules.Gm/GmCommands.cs` 有 17 句不在 `upstream/rathena/conf/msg_conf/map_msg.conf` 裡，例如 `This command needs a character.`、`{名字} kicked.`，`sys_map_msg.tsv` 查不到，client 會照英文顯示。

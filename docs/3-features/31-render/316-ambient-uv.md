@@ -10,7 +10,7 @@
 
 ### 1.2 做法
 
-純邏輯放在 `ro_client/src/audio/ambient_sound.{hpp,cpp}`（`AmbientSounds`），不依賴 GL 和 SDL，可以直接寫單元測試。規則移植自 rustnarok-client `src/ambient.rs` 及其呼叫端 `src/tick.rs`（約 59 行），授權為 MIT OR Apache-2.0，程式中有註明出處：
+純邏輯放在 `ro_client/src/audio/ambient_sound.{hpp,cpp}`（`AmbientSounds`），不依賴 GL 和 SDL，可以直接寫單元測試。規則參考 rustnarok-client `src/ambient.rs` 及其呼叫端 `src/tick.rs`（約 59 行），授權為 MIT OR Apache-2.0，程式中有註明出處：
 
 | 項目 | 規則 |
 | --- | --- |
@@ -50,7 +50,7 @@ ambient se_prtchbell_03.wav source 0 distance 7.12102 cells volume 0.308944 at 3
 ### 2.2 做法
 
 - `ro::ModelTriangle` 新增 `material`，記錄這個面在節點內的材質編號（`RsmFace::material`）。UV 軌道是用這個編號指定材質，不是用全域貼圖編號。
-- 新函式 `ro::apply_uv_tracks(texcoord, material, uv)`（`ro_core/include/ro/rsm_mesh.hpp`）照檔案順序套用同一材質的每條軌道。移植自 rustnarok-client `src/model.rs` 的 `moved_uv` 與 `collect`（約 623 行）：
+- 新函式 `ro::apply_uv_tracks(texcoord, material, uv)`（`ro_core/include/ro/rsm_mesh.hpp`）照檔案順序套用同一材質的每條軌道。參考 rustnarok-client `src/model.rs` 的 `moved_uv` 與 `collect`（約 623 行）：
 
 | 類型 | 作用 |
 | --- | --- |
