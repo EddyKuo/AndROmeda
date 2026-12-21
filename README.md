@@ -225,6 +225,10 @@ client 可以把原版的 2.5D 地圖換成 3D 模型。斐揚和普隆德拉是
 
 ![斐揚的夜晚與雨天](docs/images/city_night_rain.jpg)
 
+影片（64 秒）：女樞機主教走在普隆德拉大街，太陽從中午走到傍晚（用 `/sky fast` 加速），接著下雨、下雪，最後是斐揚的夜晚。點圖片看影片：
+
+[![日照與天氣影片](docs/images/weather_sky.jpg)](docs/videos/weather_sky.mp4)
+
 **repo 裡沒有做好的地圖檔。** 地圖檔含有 twRO 原圖，不能發佈，要用自己的 twRO 資源建出來：
 
 1. 建置時加 `-DRO_BUILD_CITY=ON`，會多出 `ro_city_export`（從 GRF 匯出原版地圖）和 `ro_city_viewer`（檢視器）。
