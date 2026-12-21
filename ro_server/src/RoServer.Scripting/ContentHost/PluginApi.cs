@@ -54,7 +54,9 @@ public class PluginApiProxy : DispatchProxy
 {
     private object _target = null!;
     private PluginCallers _callers = null!;
-    private readonly ConcurrentDictionary<object, object> _wrapped = new(ReferenceEqualityComparer.Instance);
+    // keyed by the interface too: one service can stand behind several groups (Inventory and Storage are one object;
+    // Party and Friend are Social), and a wrapper of one group does not implement the other
+    private readonly ConcurrentDictionary<(Type Group, object Target), object> _wrapped = new(GroupKey.Instance);
 
     internal static IGameApi Wrap(IGameApi api, PluginCallers callers) => (IGameApi)Wrap(typeof(IGameApi), api, callers);
 
@@ -85,7 +87,19 @@ public class PluginApiProxy : DispatchProxy
         }
         // a group of the API (IGameApi.Player, .Inventory, ...): the same wrapper every time
         return result is not null && method.ReturnType.IsInterface && method.ReturnType.Assembly == typeof(IGameApi).Assembly
-            ? _wrapped.GetOrAdd(result, r => Wrap(method.ReturnType, r, _callers))
+            ? _wrapped.GetOrAdd((method.ReturnType, result), k => Wrap(k.Group, k.Target, _callers))
             : result;
+    }
+
+    /// <summary>The group's interface by value, the service object by reference.</summary>
+    private sealed class GroupKey : IEqualityComparer<(Type Group, object Target)>
+    {
+        public static readonly GroupKey Instance = new();
+
+        public bool Equals((Type Group, object Target) x, (Type Group, object Target) y) =>
+            x.Group == y.Group && ReferenceEquals(x.Target, y.Target);
+
+        public int GetHashCode((Type Group, object Target) key) =>
+            HashCode.Combine(key.Group, RuntimeHelpers.GetHashCode(key.Target));
     }
 }

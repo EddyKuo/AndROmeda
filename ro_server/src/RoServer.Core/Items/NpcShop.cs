@@ -135,6 +135,7 @@ public static class NpcShop
         if (items.Count == 0) return PurchaseResult.FailCount;
         var market = nd.Spawn.ShopType == NpcShopType.MarketShop;
         var marketIndex = new List<int>(items.Count);
+        var marketTaken = new Dictionary<int, long>(); // shop entry -> quantity of every line so far
 
         double z = 0;
         long w = 0;
@@ -148,7 +149,12 @@ public static class NpcShop
             for (var k = 0; k < nd.Shop.Count; k++) if (nd.Shop[k].ItemId == itemId) { j = k; break; }
             if (j < 0) return PurchaseResult.FailCount; // no such item in shop
             var shop = nd.Shop[j];
-            if (market && shop.Qty >= 0 && qty > shop.Qty) return PurchaseResult.FailCount;
+            // rathena compares each line with the stock (npc.cpp:2835-2840) and checks again while giving (2898-2905),
+            // after the zeny is paid and earlier lines are given; the lines of one item are added up here so the stock
+            // is known to be enough before anything changes (刻意不同)
+            var taken = marketTaken.GetValueOrDefault(j) + qty;
+            if (market && shop.Qty >= 0 && taken > shop.Qty) return PurchaseResult.FailCount;
+            marketTaken[j] = taken;
             marketIndex.Add(j);
             var amount = (ushort)qty; // uint16 amount
             if (data.Items.Get(shop.ItemId) is not { } d) return PurchaseResult.FailCount; // item no longer in itemdb

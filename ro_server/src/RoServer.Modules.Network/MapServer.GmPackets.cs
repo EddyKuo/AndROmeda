@@ -45,10 +45,13 @@ public sealed partial class MapServer
                 // (clif.cpp:14809-14811); "command" is char[100]
                 var kick = $"/kick {md.Name} ({md.View.Look[Core.Data.MobView.LookBase]})";
                 Core.World.AtCommandLog.Write(world, p, kick.Length > 99 ? kick[..99] : kick);
-                // status_percent_damage(sd, target, 100, 0, true): all of its HP, with the GM as the source
+                // status_percent_damage(sd, target, 100, 0, true): all of its HP, with the GM as the source. Different on
+                // purpose (R6-2): a GM on another map is not the source (no rewards), since mob_dead would change the GM
+                // (mercenary kills, TK mission, hunting quests, achievements) from this map's actor; rathena's map_id2bl is
+                // single-threaded and finds a monster on any map.
                 if (world.UnitAt(id) is { Map: var map }) map.Actor.Post(() =>
                 {
-                    if (md.Map == map && !md.IsDead && md.Hp > 0) Combat.StatusDamage(map, p, md, md.Hp, 0);
+                    if (md.Map == map && !md.IsDead && md.Hp > 0) Combat.StatusDamage(map, p.Map == map ? p : null, md, md.Hp, 0);
                 });
                 return;
             case Npc nd:

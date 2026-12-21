@@ -353,6 +353,53 @@ public sealed class CrossMapTradeTests : IDisposable
         Assert.DoesNotContain(Sent(b), x => x is ZcExecExchangeItem);
     }
 
+    /// <summary>
+    /// A roulette claim while the player's cross-map trade is not settled: EconomyCommit refuses without running the add.
+    /// The prize waits for the next claim (as after a failed write); it used to be reset, the item lost.
+    /// </summary>
+    [Fact]
+    public void ARouletteClaimDuringAnUnsettledTradeKeepsThePrize()
+    {
+        var economy = new HookedEconomy();
+        _w.World.Economy = economy;
+        var (a, b) = Pair("izlude");
+        var ui = ItemUiState.Of(b);
+        var cell = _w.World.Data.ItemUi.Roulette.Level(0)[1];
+        Open(a, b);
+        Do(Izlude, () => Trade.Commit(Izlude, b));
+        var gate2 = new ManualResetEventSlim();
+        Prontera.Actor.Post(() => { Trade.Commit(Prontera, a); });
+        Prontera.Actor.Post(() => gate2.Wait(TimeSpan.FromSeconds(20)));
+        WaitFor(() => Trade.Unsettled(b) is not null); // step 2 changed the partner, step 3 waits
+        var before = Inv(b);
+        var recv = OnMap.Run(Izlude, () =>
+        {
+            ui.RouletteBonusItemId = 0;
+            ui.RoulettePrizeStage = 0;
+            ui.RoulettePrizeIdx = 1;
+            ui.RouletteClaimPrize = true;
+            ui.RouletteTick = 0;
+            return Roulette.Claim(_w.World, b, new FixedRandom());
+        });
+        Assert.Equal(RouletteRecv.OverCount, recv);
+        Assert.Equal((true, 0, 1), (ui.RouletteClaimPrize, ui.RoulettePrizeStage, ui.RoulettePrizeIdx));
+        Assert.Equal(before, Inv(b));
+
+        gate2.Set();
+        Settle();
+        Assert.Null(Trade.Unsettled(b));
+        var count = b.Inventory.Where(i => i.NameId == cell.ItemId).Sum(i => i.Amount);
+        Assert.Equal(RouletteRecv.Success, OnMap.Run(Izlude, () => Roulette.Claim(_w.World, b, new FixedRandom())));
+        Assert.Equal(count + cell.Amount, b.Inventory.Where(i => i.NameId == cell.ItemId).Sum(i => i.Amount));
+        Assert.False(ui.RouletteClaimPrize);
+    }
+
+    private sealed class FixedRandom : RoServer.Core.IRandom
+    {
+        public int Next(int maxExclusive) => 0;
+        public int Between(int min, int max) => min;
+    }
+
     [Fact]
     public void TheInitiatorLeavingAfterThePartnersChangeTakesItBack()
     {

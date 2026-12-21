@@ -34,14 +34,27 @@ public static class ModuleLoader
         IReadOnlyDictionary<string, RoServerModuleAttribute> available, Action<string> log)
     {
         var modules = new List<IRoServerModule>();
-        foreach (var id in enabled)
+        try
+        {
+            foreach (var id in enabled) Add(id);
+        }
+        catch
+        {
+            // R7-5: the ones made before the failing one are disposed (the MCP module installs its console log ring)
+            modules.Reverse();
+            HostLifetime.DisposeAllAsync(modules.Select(m => (m.Id, (IAsyncDisposable)m)), log).GetAwaiter().GetResult();
+            throw;
+        }
+        return modules;
+
+        void Add(string id)
         {
             if (!available.TryGetValue(id, out var a))
             {
                 log(id == "mcp"
                     ? "mcp: not in this build (published with -p:EnableMcp=false)"
                     : $"module {id}: turned on but no assembly declares it");
-                continue;
+                return;
             }
             if (!typeof(IRoServerModule).IsAssignableFrom(a.Type))
                 throw new InvalidOperationException($"module '{id}': {a.Type.FullName} is not an IRoServerModule");
@@ -52,7 +65,6 @@ public static class ModuleLoader
                     ?? throw new InvalidOperationException($"module '{id}': {a.Type.FullName} has no (ServerConfig) or parameterless constructor"));
             modules.Add(module);
         }
-        return modules;
     }
 
     private static IEnumerable<Assembly> Candidates(string baseDirectory, string? extraDirectory, Action<string>? log)

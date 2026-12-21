@@ -30,6 +30,28 @@ public sealed class McpTests(ServerFixture f)
         return (c, (int)c.CharList!.Characters[0].Gid, c.Name!);
     }
 
+    // R7-5: when writing the info file fails, the started app is stopped and disposed: its port can be taken again
+    [Fact]
+    public async Task AFailedStartDoesNotKeepTheAppOrItsPort()
+    {
+        var log = new McpEventLog(f.Server.Api.Events);
+        using var _ = log;
+        var tools = new McpTools(f.Server.Api, f.Server.Gm, log);
+        var notADir = Path.GetTempFileName(); // a file where the info file's folder should be
+        var probe = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        probe.Start();
+        var port = ((System.Net.IPEndPoint)probe.LocalEndpoint).Port;
+        probe.Stop();
+        try
+        {
+            await Assert.ThrowsAnyAsync<IOException>(() => McpServerHost.StartAsync(tools, port, Path.Combine(notADir, "mcp.json")));
+            var again = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, port);
+            again.Start(); // before R7-5 the app kept listening here
+            again.Stop();
+        }
+        finally { File.Delete(notADir); }
+    }
+
     [Fact] // clock (PRD §11.1, part): batch 11 needed OnClock0001 (castle treasure) without waiting for midnight
     public void ClockMovesTheNpcWallClockForAdminsOnATestDatabase()
     {
@@ -91,6 +113,33 @@ public sealed class McpTests(ServerFixture f)
         Assert.True(GC.CollectionCount(2) > before);
         Assert.True(collected.GetProperty("liveMb").GetDouble() > 0);
         Assert.True(collected.GetProperty("gen2Collections").GetInt32() > before);
+    }
+
+    [Fact]
+    public async Task AChineseNameFromAddCharShowsInGameAndInMcp()
+    {
+        // R6-5: --add-char (ToolCharacters) stores the name as the client's UTF-8 bytes like CharServer.OnMake; MCP finds
+        // the player by the name as typed and answers with it as text
+        var user = await f.NewEmptyAccountAsync();
+        var account = (await f.Server.Accounts.FindAsync(user))!;
+        var name = "測試" + Guid.NewGuid().ToString("N")[..6];
+        Assert.NotNull(await ToolCharacters.AddAsync(f.Server.Chars, account, name, "prontera", 156, 191, f.Config.MaxCharacters));
+        await using var c = new TestClient(f);
+        await c.EnterMapAsync(user);
+        Assert.Equal(System.Text.Encoding.UTF8.GetBytes(name), c.CharList!.Characters[0].Name.TakeWhile(b => b != 0).ToArray());
+
+        var tools = Tools(out var log);
+        using var _ = log;
+        var p = tools.GetPlayer(McpLevel.Observe, name);
+        Assert.Equal(ResultCode.Ok, p.Code);
+        Assert.Equal(name, Value(p).GetProperty("info").GetProperty("name").GetString());
+        Assert.Equal(name, JsonDocument.Parse(McpTools.ToJson(p)).RootElement.GetProperty("value").GetProperty("info").GetProperty("name").GetString());
+        Assert.Equal(ResultCode.Ok, tools.GetPlayer(McpLevel.Observe, c.Name!).Code); // the stored form still works
+
+        // every slot taken: null, not an exception
+        for (var i = 1; i < f.Config.MaxCharacters; i++)
+            Assert.NotNull(await ToolCharacters.AddAsync(f.Server.Chars, account, $"r65{Guid.NewGuid():N}"[..20], "prontera", 156, 191, f.Config.MaxCharacters));
+        Assert.Null(await ToolCharacters.AddAsync(f.Server.Chars, account, "r65full" + Guid.NewGuid().ToString("N")[..8], "prontera", 156, 191, f.Config.MaxCharacters));
     }
 
     [Fact]

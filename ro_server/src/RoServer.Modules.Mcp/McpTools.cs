@@ -13,6 +13,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using RoServer.Bootstrap;
+using RoServer.Core.Primitives;
 using RoServer.GameApi;
 using RoServer.Protocol;
 
@@ -44,15 +45,32 @@ public sealed class McpTools(IGameApi api, IGmCommandRunner gm, McpEventLog even
     {
         WriteIndented = false,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        Converters = { new ClientTextJson() },
     };
+
+    /// <summary>Strings in tool answers: the client's UTF-8 bytes (names, chat) as readable text (ClientText, R6-5).</summary>
+    private sealed class ClientTextJson : JsonConverter<string>
+    {
+        public override string? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => reader.GetString();
+
+        public override void Write(Utf8JsonWriter writer, string value, JsonSerializerOptions options) => writer.WriteStringValue(ClientText.ToText(value));
+    }
 
     public static string ToJson(ToolResult r) => JsonSerializer.Serialize(r, Json);
 
     private static CallContext Ctx(McpLevel level, int subject = 0) => new(Caller.McpTool(level), subject);
 
-    /// <summary>A character by id or name, online.</summary>
-    private ApiResult<PlayerInfo> Find(McpLevel level, string player) =>
-        int.TryParse(player, out var id) ? api.Player.Get(Ctx(level), id) : api.Player.GetByName(Ctx(level), player);
+    /// <summary>
+    /// A character by id or name, online. The name is typed as text ("測試") and stored as the client's bytes
+    /// (ClientText, R6-5); the stored form is tried as given too.
+    /// </summary>
+    private ApiResult<PlayerInfo> Find(McpLevel level, string player)
+    {
+        if (int.TryParse(player, out var id)) return api.Player.Get(Ctx(level), id);
+        var stored = ClientText.FromText(player);
+        var found = api.Player.GetByName(Ctx(level), stored);
+        return found.Code == ResultCode.NotFound && stored != player ? api.Player.GetByName(Ctx(level), player) : found;
+    }
 
     // ---- query (observe) ----
 

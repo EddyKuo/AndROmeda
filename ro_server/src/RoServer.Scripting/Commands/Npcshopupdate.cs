@@ -91,8 +91,7 @@ public sealed class Unloadnpc : IScriptCommand
         switch (r.Code)
         {
             case ResultCode.Ok:
-                if (h is NpcRuntime rt) foreach (var id in r.Value!) rt.Unregister(id); // npc_unload + npc_read_event_script
-                return true;
+                return true; // Unit.UnloadNpc told the script runtime (npc_unload + npc_read_event_script)
             case ResultCode.InvalidArgument:
                 h.Log($"buildin_unloadnpc: You cannot self-unload NPC '{name}'.");
                 return false;

@@ -121,4 +121,64 @@ public sealed class DialogWireTests(ServerFixture f)
         await TestWait.Until(() => f.Server.World.OnlineByChar(charId) is null);
         Assert.Null(f.Server.World.OnlineByChar(charId));
     }
+
+    // R7 dialog fix: the client closes the window (CZ_CLOSE_DIALOG) at a menu. npc_scriptcont(closing) ends the script
+    // there (rathena npc.cpp:2343-2349, RERUNLINE -> END); before the fix the answer was dropped and sd->npc_id stayed
+    // set, so every walk request was refused (pc_cant_act) until the player logged out.
+    [Fact]
+    public async Task ClosingAtAMenuEndsTheDialogAndThePlayerWalksAgain()
+    {
+        const int npc = 110_000_126;
+        var user = await f.NewAccountWithCharAsync("prontera", 150, 180);
+        await using var c = new TestClient(f);
+        await c.EnterMapAsync(user);
+        await c.Map!.ExpectAsync(ZcConfigNotify.PacketId);
+        var charId = (int)c.CharList!.Characters[0].Gid;
+        var api = f.Server.Api.Dialog;
+        await NoDialogAsync(charId);
+        var open = api.Open(new CallContext(Caller.System, charId), npc);
+        Assert.True(open.Ok);
+        var ctx = new CallContext(Caller.System, charId, open.Value);
+        var script = Task.Run(async () => (await api.Choose(ctx, TextBytes.From("Yes:No"))).Code);
+
+        await c.Map.ExpectAsync(ZcMenuList.PacketId);
+        await c.Map.SendAsync(new CzCloseDialog { NpcId = npc });
+        Assert.Equal(ResultCode.SessionClosed, await script.WaitAsync(TimeSpan.FromSeconds(5)));
+        await NoDialogAsync(charId);
+        await c.Map.SendAsync(new CzRequestMove2 { Dest = new Pos(152, 180, 0) });
+        await c.Map.ExpectAsync(ZcNotifyPlayermove.PacketId);
+    }
+
+    // pc_dead closes the dialog (pc_close_npc(sd, 2), rathena pc.cpp:9871); respawning drops one opened since, as the
+    // save point warp does not go through Movement.Warp (which cancels with Warped).
+    [Fact]
+    public async Task DyingAndRespawningEndTheDialog()
+    {
+        const int npc = 110_000_127;
+        var user = await f.NewAccountWithCharAsync();
+        await using var c = new TestClient(f);
+        await c.EnterMapAsync(user);
+        await c.Map!.ExpectAsync(ZcConfigNotify.PacketId);
+        var charId = (int)c.CharList!.Characters[0].Gid;
+        var api = f.Server.Api.Dialog;
+        await NoDialogAsync(charId);
+        var open = api.Open(new CallContext(Caller.System, charId), npc);
+        var ctx = new CallContext(Caller.System, charId, open.Value);
+        var script = Task.Run(async () =>
+        {
+            api.Say(ctx, TextBytes.From("[Guide]"));
+            return (await api.Next(ctx)).Code;
+        });
+        await c.Map.ExpectAsync(ZcWaitDialog.PacketId);
+        var live = f.Server.World.OnlineByChar(charId)!;
+        var map = live.Map!;
+        await map.Actor.Ask(() => { RoServer.Core.Battle.Combat.PcDead(map, live, null); return 0; });
+        Assert.Equal(ResultCode.SessionClosed, await script.WaitAsync(TimeSpan.FromSeconds(5)));
+        Assert.Null(f.Server.Api.Dialogs.Current(charId));
+
+        Assert.True(api.Open(new CallContext(Caller.System, charId), npc).Ok); // a dialog the dead player got since
+        await c.Map.SendAsync(new CzRestart { Type = 0 });
+        await TestWait.Until(() => f.Server.Api.Dialogs.Current(charId) is null);
+        Assert.Null(f.Server.Api.Dialogs.Current(charId));
+    }
 }

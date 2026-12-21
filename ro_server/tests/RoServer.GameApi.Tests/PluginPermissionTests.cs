@@ -17,6 +17,16 @@ public sealed class PluginPermissionTests
     [InlineData(new[] { "*" }, "Inventory.Give", true)]
     [InlineData(new string[0], "Dialog.Say", true)] // a plugin NPC's dialog
     [InlineData(new[] { "Pla" }, "Player.Get", false)] // a group is a whole word
+    // R6-4: the groups of IGameApi since 0.45 cover the operations they serve, which keep their old names
+    [InlineData(new[] { "Social" }, "Party.Get", true)]
+    [InlineData(new[] { "Social" }, "Friend.List", true)]
+    [InlineData(new[] { "Social.*" }, "Party.Get", true)]
+    [InlineData(new[] { "Social.Get" }, "Party.Get", true)]
+    [InlineData(new[] { "Social.Get" }, "Friend.List", false)]
+    [InlineData(new[] { "Social" }, "Bank.Balance", false)]
+    [InlineData(new[] { "Economy" }, "Bank.Balance", true)]
+    [InlineData(new[] { "Economy" }, "CashShop.GetPoints", true)]
+    [InlineData(new[] { "Economy" }, "Party.Get", false)]
     public void APluginCallsOnlyWhatItDeclared(string[] grants, string operation, bool allowed) =>
         Assert.Equal(allowed, Permissions.Allowed(Caller.Plugin("p", grants), operation));
 
@@ -41,6 +51,15 @@ public sealed class PluginPermissionTests
     [InlineData("Nothing", "no Game API group")]
     [InlineData("Player.", "expected")]
     [InlineData("Player.Add-Zeny", "expected")]
+    // R6-4: the aliases of 0.45 are groups; an operation must exist
+    [InlineData("Social", null)]
+    [InlineData("Economy.*", null)]
+    [InlineData("Social.Get", null)] // Party.Get
+    [InlineData("Economy.Deposit", null)] // Bank.Deposit
+    [InlineData("Party.Get", null)]
+    [InlineData("Party.Create", null)] // an operation the table has no rule of its own for (Party.*)
+    [InlineData("Inventory.Typo", "no operation 'Typo'")]
+    [InlineData("Social.Balance", "no operation 'Balance'")]
     public void TheDeclarationIsCheckedWhenThePluginLoads(string grant, string? error)
     {
         var why = Permissions.CheckGrant(grant);

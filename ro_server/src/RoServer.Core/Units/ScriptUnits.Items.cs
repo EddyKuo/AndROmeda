@@ -236,6 +236,8 @@ public static partial class ScriptUnits
     /// npc_unload_duplicates + npc_unload: the NPC and the duplicates made from it leave the world. Their ids.
     /// map_foreachnpc walks id_db (map.cpp:2542-2564), an int DBMap: bucket id % HASH_SIZE, then by id inside the bucket
     /// (db.cpp:112, 997-1002, the iterator walks the buckets in turn); the order decides npc_remove_map's swaps.
+    /// The script side forgets each one too (npc_unload_ev, then npc_read_event_script: its OnTimer, player timers and
+    /// event labels stop), for every caller: the unloadnpc command, a GM's /kick on the NPC, a plugin (R6-7).
     /// </summary>
     public static List<int> UnloadNpc(GameWorld world, Npc nd)
     {
@@ -243,7 +245,11 @@ public static partial class ScriptUnits
         var gone = world.Npcs.All.Where(d => d != nd && d.Spawn.SourceExName == nd.ExName)
             .OrderBy(d => (uint)d.Id % HashSize).ThenBy(d => d.Id).ToList();
         gone.Add(nd);
-        foreach (var d in gone) world.UnloadNpc(d);
+        foreach (var d in gone)
+        {
+            world.UnloadNpc(d);
+            world.NpcScripts?.Unloaded(d.Id);
+        }
         return gone.Select(d => d.Id).ToList();
     }
 

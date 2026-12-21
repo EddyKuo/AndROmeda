@@ -38,8 +38,9 @@
 //   params give account ids like rathena.
 //
 // Left out: instance event blocking (npc_event_export for instance maps), OnWhisperGlobal,
-// OnTouchNPC, NPCE_BASELVUP/JOBLVUP/IDENTIFY player events, the secure NPC idle timeout, path events
-// (npc_event_doall_path), npc_event_runall's console count line.
+// OnTouchNPC, NPCE_BASELVUP/JOBLVUP/IDENTIFY player events, path events (npc_event_doall_path),
+// npc_event_runall's console count line. The secure NPC idle timeout belongs to the Game API dialog session
+// (Core/Api/DialogSessions.cs) and ends the script through the step it waits at.
 using System.Runtime.CompilerServices;
 using RoServer.GameApi;
 using RoServer.Scripting.Rathena;
@@ -811,6 +812,30 @@ public sealed partial class NpcRuntime : INpcScriptHost, IScriptClock
         if (r.Dialog is { } d) _api.Dialog.Release(d.Context);
         r.Dialog = null;
         if (mine && dequeue) Dequeue(charId);
+    }
+
+    /// <summary>
+    /// pc_close_npc's script part (pc.cpp:9735-9764): the player's script ends without running further, a sleeping
+    /// one too; a script that is running right now (st->state RUN) is closed 500 ms later (pc_close_npc_timer,
+    /// pc.cpp:9710-9718, 9737-9740). The dialog session itself is ended by the caller (Dialogs.Cancel).
+    /// </summary>
+    public void Close(int charId)
+    {
+        Running? r;
+        lock (_gate) r = _byChar.GetValueOrDefault(charId);
+        if (r is null) return;
+        if (r.InRun)
+        {
+            _scheduler.After(charId, 500, () => Close(charId));
+            return;
+        }
+        lock (_gate)
+        {
+            r.SleepWake = null; // the sleep timer finds SleepWake changed (delete_timer)
+            _sleeping.Remove(r);
+        }
+        r.Ended = true;
+        DetachRid(r, dequeue: false); // script_free_state: no npc_event_dequeue
     }
 
     /// <summary>sd->npc_id != 0: the player runs a script with a player attached.</summary>

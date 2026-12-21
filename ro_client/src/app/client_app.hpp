@@ -539,6 +539,7 @@ public:
     bool equip_test_on = false, equip_test_off = false, drop_test_done = false;
     double equip_test_next = 0;
     NpcWindow npc_window;
+    std::uint32_t npc_raised_prompts = 0; // render_windows.cpp: the dialog was raised for this prompt
     TwroText twro_text; // twro_text.tsv: twRO Chinese names and dialogue
     bool npc_test_started = false;
     std::size_t npc_test_choice = 0;

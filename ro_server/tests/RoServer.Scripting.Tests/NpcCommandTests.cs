@@ -356,6 +356,33 @@ public sealed class NpcCommandTests
         Assert.Equal("close", t.Dialog.Waiting);
     }
 
+    // pc_close_npc (rathena pc.cpp:9726-9766) from death (pc_dead, flag 2): the player's script ends even while it
+    // sleeps, so sd->npc_id is free again; the sleep timer that fires later does nothing.
+    [Fact]
+    public void CloseEndsASleepingScript()
+    {
+        var t = new NpcTestApi();
+        t.Click("""{ mes "wait"; sleep2 300; $@cs_after = 1; close; }""");
+        Assert.True(t.Runtime.IsBusy(NpcTestApi.CharId));
+        t.Runtime.Close(NpcTestApi.CharId);
+        Assert.False(t.Runtime.IsBusy(NpcTestApi.CharId));
+        t.Scheduler.RunAll();
+        Assert.Equal(0, t.Global("$@cs_after"));
+        Assert.Contains("release", t.Dialog.Log);
+    }
+
+    // A server-ended session (death, timeout, the window closed at an input box) answers SessionClosed: the script
+    // ends at a prompt too, which goes on after the player's own cancel (255) only.
+    [Fact]
+    public void SessionClosedAtAPromptEndsTheScript()
+    {
+        var t = new NpcTestApi();
+        t.Click("""{ mes "?"; .@p = prompt("A:B"); $@pc_after = 1; end; }""");
+        t.Answer(ResultCode.SessionClosed);
+        Assert.Equal(0, t.Global("$@pc_after"));
+        Assert.False(t.Runtime.IsBusy(NpcTestApi.CharId));
+    }
+
     [Fact]
     public void MenuCounting()
     {

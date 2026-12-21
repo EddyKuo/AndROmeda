@@ -46,7 +46,7 @@ public sealed class GameApiFacade : IGameApi
     {
         GameWorld = world;
         Random = random ?? new SeededRandom(Environment.TickCount);
-        Dialogs = new DialogSessions(dialogOutput);
+        Dialogs = new DialogSessions(dialogOutput, () => world.Clock.NowMs, (charId, dueMs, job) => AtPlayer(world, charId, dueMs, job));
         _dialog = new(this);
         _player = new(this);
         _movement = new(this);
@@ -78,7 +78,35 @@ public sealed class GameApiFacade : IGameApi
         _battleground = new(this);
         _waitingRoom = new(this);
         world.RaiseEvent = e => Bus.Publish(e); // events raised by map code (PRD §5.5)
+        world.CloseNpc = CloseNpc;
         _instance.InitInstances(); // instance maps copy and drop the map flags of the flag table
+    }
+
+    /// <summary>
+    /// pc_close_npc (pc.cpp:9726-9766): the dialog session ends (a waiting step gets SessionClosed) and the script host
+    /// drops the character's script (sd->st freed, sd->npc_id = 0). closeButton sends ZC_CLOSE_DIALOG (flag 1).
+    /// </summary>
+    public void CloseNpc(int charId, CancelReason reason, bool closeButton)
+    {
+        Dialogs.Cancel(charId, reason, clear: closeButton, code: ResultCode.SessionClosed);
+        GameWorld.NpcScripts?.Close(charId);
+    }
+
+    /// <summary>
+    /// A dialog timer (the idle timeout check): a timer on the map actor of the character at dueMs on the world clock;
+    /// when it fires on a map the character has left, the job goes to the character's map now. Dropped when offline.
+    /// </summary>
+    private static void AtPlayer(GameWorld world, int charId, long dueMs, Action job)
+    {
+        if (world.OnlineByChar(charId) is not { } p || (p.Map ?? p.PendingMap) is not { } map) return;
+        void Fire()
+        {
+            if (world.OnlineByChar(charId) is not { } now || (now.Map ?? now.PendingMap) is not { } at) return;
+            if (at.Actor.IsCurrent) job();
+            else at.Actor.Post(job);
+        }
+        if (map.Actor.IsCurrent) map.Actor.AddTimer(dueMs, _ => Fire());
+        else map.Actor.Post(() => map.Actor.AddTimer(dueMs, _ => Fire()));
     }
 
     internal GameWorld GameWorld { get; }

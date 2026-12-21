@@ -2,6 +2,7 @@
 
 #include "render/text.hpp"
 #include "locale/twro_text.hpp"
+#include "ui/npc_dialog_rules.hpp"
 #include "ui/npc_markup.hpp"
 #include "ui/ui.hpp"
 
@@ -19,7 +20,7 @@
 // text input. The look is this project's own.
 class NpcWindow {
 public:
-    enum class Wait { none, next, close, menu, number, text };
+    using Wait = NpcWait; // npc_dialog_rules.hpp
     struct Pick {
         enum class Part { none, frame, title, button, option, cancel, link } part = Part::none;
         int option = 0; // 1-based menu choice; for a link, its index (link())

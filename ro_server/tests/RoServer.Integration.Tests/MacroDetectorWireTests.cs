@@ -4,6 +4,7 @@
 // through chrif_req_login_operation), chrif.cpp:1047-1104 and char/char_mapif.cpp (the account state and msg 424).
 using System.Buffers.Binary;
 using System.Text;
+using RoServer.Core.Data;
 using RoServer.Core.Units;
 using RoServer.Protocol;
 
@@ -120,5 +121,29 @@ public sealed class MacroDetectorWireTests(ServerFixture f)
         var name = target.Character.Name;
         Assert.Contains(await gm.Map.DrainAsync(1), p => IsChat(p, $"Login-serv has been asked to block the player '{name}'."));
         await pl.DisposeAsync();
+    }
+
+    [Fact]
+    public async Task PermissionsAddedOrRemovedForOneCharacterCount()
+    {
+        // R6-6: pc_has_permission (clif.cpp:25130-25354) reads sd->permissions, the group's with @addperm / @rmvperm
+        // (atcommand.cpp:10274-10365) on top; the macro packets checked the group alone
+        var (pl, player) = await EnterAsync("payon", 160, 230, group: 0);
+        await using var _pl = pl;
+        player.SetPermission(PcPermission.MacroDetect, on: true); // @addperm macro_detect
+        await pl.Map!.SendAsync(new CzReqApplyMacroDetector { Aid = 0 });
+        var got = await pl.Map.DrainAsync(0.5);
+        Assert.Contains(got, p => IsChat(p, "Character not found."));
+        Assert.DoesNotContain(got, p => IsChat(p, "Your GM level doesn't authorize you to perform this action."));
+
+        var (gm, live) = await EnterAsync("payon", 161, 230, group: 99);
+        await using var _gm = gm;
+        live.SetPermission(PcPermission.MacroRegister, on: false); // @rmvperm macro_register
+        await gm.Map!.SendAsync(new CzReqUploadMacroDetector { Answer = Fixed("ragnarok", 16), ImageSize = 100 });
+        got = await gm.Map.DrainAsync(0.5);
+        Assert.Contains(got, p => IsChat(p, "Your GM level doesn't authorize you to perform this action."));
+        Assert.DoesNotContain(got, p => Id(p) == ZcAckUploadMacroDetector.PacketId);
+        await gm.Map.SendAsync(new CzReqPreviewMacroDetector { CaptchaId = 1 });
+        Assert.Contains(await gm.Map.DrainAsync(0.5), p => IsChat(p, "Your GM level doesn't authorize you to perform this action."));
     }
 }

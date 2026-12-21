@@ -74,6 +74,25 @@ public sealed class Wave0ActorSafetyTests
         return held;
     }
 
+    // Code review R6-2: Player.Send from another map's actor (the macro detector's reporter, a GM's Game API notice) or
+    // from the thread pool (the login server's replies, script atcommand lines, CZ_REQUEST_TIME2) went into B's held
+    // list, racing B's own actor and lost when B's commit rolled back. Only B's own actor holds now.
+    [Fact]
+    public async Task OnlyThePlayersOwnActorHoldsItsPackets()
+    {
+        var e = New();
+        var client = (FakeClient)e.B.Client;
+        var held = Hold(e.B);
+        Run(e.Map, () => e.B.Send(new ZcNotifyTime { Time = 1 })); // another map's actor
+        await Task.Run(() => e.B.Send(new ZcNotifyTime { Time = 2 })); // a thread pool thread
+        Assert.Equal([1u, 2u], client.Of<ZcNotifyTime>().Select(t => t.Time));
+        Assert.Empty(held);
+
+        Run(e.Other, () => e.B.Send(new ZcNotifyTime { Time = 3 })); // B's own actor: held until the commit
+        Assert.Equal(3u, Assert.IsType<ZcNotifyTime>(Assert.Single(held)).Time);
+        Assert.Equal(2, client.Of<ZcNotifyTime>().Count());
+    }
+
     [Fact]
     public void ADuelInviteToAPlayerOnAnotherMapGoesToTheirClient()
     {

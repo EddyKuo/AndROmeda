@@ -56,12 +56,14 @@ public sealed class DialogTests : IDisposable
              $"number {c} 1", $"text {c} 1", $"close {c} 1"], _w.DialogOut.Log);
     }
 
+    // User decision 2026-12-21 (R7 dialog fix): the server ends a dialog with ZC_CLOSE_DIALOG like pc_close_npc
+    // (pc.cpp:9753-9757), not with ZC_CLEAR_DIALOG, which only the script `clear` command sends (script.cpp:4975-4988).
     [Fact]
-    public void EndClosesWithoutAButton()
+    public void EndSendsTheCloseButton()
     {
         var (ctx, c) = Open("Ben");
         Assert.True(_w.Api.Dialog.End(ctx).Ok);
-        Assert.Equal([$"clear {c} 1"], _w.DialogOut.Log);
+        Assert.Equal([$"close {c} 1"], _w.DialogOut.Log);
         Assert.True(_w.Api.Dialog.Open(ctx, 1).Ok); // a new session may start
     }
 
@@ -128,5 +130,173 @@ public sealed class DialogTests : IDisposable
         Assert.True(_w.Api.Dialog.Say(ctx, new TextBytes(raw)).Ok);
         Assert.True(_w.Api.Dialog.Say(ctx, new TextBytes([])).Ok);
         Assert.Equal([$"say {c} 1 {Convert.ToHexString(raw)}", $"say {c} 1 "], _w.DialogOut.Log);
+    }
+
+    // ---- CZ_CLOSE_DIALOG at each step: npc_scriptcont(sd, id, closing = true) (rathena npc.cpp:2331-2352) ----
+
+    [Fact] // next waits in STOP: closing runs the script on (STOP -> RUN); the next mes opens the window again
+    public async Task CloseAtNextGoesOn()
+    {
+        var (ctx, c) = Open("Hal");
+        var next = _w.Api.Dialog.Next(ctx).AsTask();
+        Assert.True(_w.Api.Dialogs.AnswerClose(c, 1));
+        Assert.Equal(ResultCode.Ok, (await next).Code);
+        Assert.Equal(DialogStep.Running, _w.Api.Dialogs.Current(c)!.Step);
+        Assert.True(_w.Api.Dialog.Say(ctx, TextBytes.From("more")).Ok);
+    }
+
+    [Fact] // close2 waits in STOP too: the script goes on with the session open
+    public async Task CloseAtClose2GoesOn()
+    {
+        var (ctx, c) = Open("Ian");
+        var close2 = _w.Api.Dialog.CloseButton(ctx).AsTask();
+        Assert.True(_w.Api.Dialogs.AnswerClose(c, 1));
+        Assert.Equal(ResultCode.Ok, (await close2).Code);
+        Assert.NotNull(_w.Api.Dialogs.Current(c));
+    }
+
+    public static TheoryData<int> InputSteps => [0, 1, 2];
+
+    [Theory] // menu and input wait in RERUNLINE: closing ends the script, nothing is sent (the default case)
+    [MemberData(nameof(InputSteps))]
+    public async Task CloseAtAMenuOrAnInputBoxEndsTheScript(int step)
+    {
+        var (ctx, c) = Open("Jo" + step);
+        var d = _w.Api.Dialog;
+        Task<ResultCode> wait = step switch
+        {
+            0 => d.Choose(ctx, TextBytes.From("A:B")).AsTask().ContinueWith(t => t.Result.Code),
+            1 => d.InputNumber(ctx).AsTask().ContinueWith(t => t.Result.Code),
+            _ => d.InputText(ctx).AsTask().ContinueWith(t => t.Result.Code),
+        };
+        _w.DialogOut.Log.Clear();
+        Assert.True(_w.Api.Dialogs.AnswerClose(c, 1));
+        Assert.Equal(ResultCode.SessionClosed, await wait);
+        Assert.Null(_w.Api.Dialogs.Current(c)); // sd->npc_id is free: the player can walk again
+        Assert.Empty(_w.DialogOut.Log);
+    }
+
+    [Fact] // id != sd->npc_id (npc.cpp:2302-2309) and a script that is not waiting: dropped
+    public async Task CloseForAnotherNpcOrWhileRunningIsDropped()
+    {
+        var (ctx, c) = Open("Kim");
+        Assert.False(_w.Api.Dialogs.AnswerClose(c, 1)); // running
+        var next = _w.Api.Dialog.Next(ctx).AsTask();
+        Assert.False(_w.Api.Dialogs.AnswerClose(c, 2));
+        Assert.Equal(DialogStep.WaitNext, _w.Api.Dialogs.Current(c)!.Step);
+        Assert.True(_w.Api.Dialogs.AnswerNext(c, 1));
+        await next;
+    }
+
+    // ---- pc_close_npc on death (pc.cpp:9871, flag 2) ----
+
+    [Fact]
+    public async Task DyingEndsTheDialogWithoutAPacket()
+    {
+        var p = _w.AddPlayer("Lou");
+        var id = _w.Api.Dialog.Open(TestWorld.Npc(p), 1).Value;
+        var ctx = TestWorld.Npc(p, id);
+        var next = _w.Api.Dialog.Next(ctx).AsTask();
+        _w.DialogOut.Log.Clear();
+        var map = p.Map!;
+        await map.Actor.Ask(() => { RoServer.Core.Battle.Combat.PcDead(map, p, null); return 0; });
+        Assert.Null(_w.Api.Dialogs.Current(p.CharId));
+        Assert.Equal(ResultCode.SessionClosed, (await next.WaitAsync(TimeSpan.FromSeconds(5))).Code);
+        Assert.Equal(CancelReason.Died, _w.Api.Dialogs.Current(p.CharId)?.CancelledBy ?? CancelReason.Died);
+        Assert.Empty(_w.DialogOut.Log); // flag 2: no close button
+    }
+}
+
+/// <summary>SECURE_NPCTIMEOUT (rathena src/config/secure.hpp, npc_secure_timeout_timer npc.cpp:1137-1168) on a fake clock.</summary>
+public sealed class DialogTimeoutTests
+{
+    private long _now = 1000;
+    private readonly List<(int Char, long Due, Action Job)> _timers = [];
+    private readonly RecordingDialog _out = new();
+    private readonly DialogSessions _s;
+
+    public DialogTimeoutTests() => _s = new DialogSessions(_out, () => _now, (c, due, job) => _timers.Add((c, due, job)));
+
+    private CallContext Open(int charId)
+    {
+        var id = _s.Open(charId, 1).Value;
+        return new CallContext(Caller.Npc(1), charId, id);
+    }
+
+    /// <summary>Moves the clock to the last timer's due time minus <paramref name="early"/> and runs it.</summary>
+    private void RunLastTimer(long early = 0)
+    {
+        var t = _timers[^1];
+        _timers.RemoveAt(_timers.Count - 1);
+        _now = t.Due - early;
+        t.Job();
+    }
+
+    [Fact] // NPC_SECURE_TIMEOUT_NEXT 60 s: past it, pc_close_npc(sd, 1) sends the close button and ends the script
+    public async Task NextTimesOutAfter60Seconds()
+    {
+        var ctx = Open(7);
+        var next = _s.Next(ctx).AsTask();
+        Assert.Equal(1000 + 60_000 + 1, _timers[^1].Due);
+        RunLastTimer(early: 1); // DIFF_TICK == timeout: not yet
+        Assert.NotNull(_s.Current(7));
+        RunLastTimer(); // armed again for the same time
+        Assert.Null(_s.Current(7));
+        Assert.Equal(ResultCode.SessionClosed, (await next).Code);
+        Assert.Equal(CancelReason.Timeout, _s.Current(7)?.CancelledBy ?? CancelReason.Timeout);
+        Assert.Equal(["next 7 1", "close 7 1"], _out.Log);
+    }
+
+    [Fact] // an answer moves npc_idle_tick: the old timer finds the dialog not idle and checks again later
+    public async Task AnAnswerRestartsTheIdleTime()
+    {
+        var ctx = Open(8);
+        var next = _s.Next(ctx).AsTask();
+        _now = 30_000;
+        Assert.True(_s.AnswerNext(8, 1));
+        await next;
+        var menu = _s.Choose(ctx, "A:B"u8.ToArray()).AsTask(); // NPC_SECURE_TIMEOUT_MENU 60 s
+        _now = 61_002; // past the first timer, not 60 s since the answer
+        Assert.False(_s.CheckTimeout(8, ctx.Session));
+        Assert.NotNull(_s.Current(8));
+        Assert.Equal(30_000 + 60_000 + 1, _timers[^1].Due);
+        RunLastTimer();
+        Assert.Equal(ResultCode.SessionClosed, (await menu).Code);
+    }
+
+    [Fact] // close (st->state CLOSE) stops the timer: the dialog waits for the button
+    public async Task CloseDoesNotTimeOut()
+    {
+        var ctx = Open(9);
+        var close = _s.Close(ctx).AsTask();
+        Assert.Empty(_timers);
+        _now = 10_000_000;
+        Assert.False(_s.CheckTimeout(9, ctx.Session));
+        Assert.True(_s.AnswerClose(9, 1));
+        Assert.Equal(ResultCode.Ok, (await close).Code);
+    }
+
+    [Fact] // close2 cleared mes_active: pc_close_npc(sd, 1) ends the script with nothing sent
+    public async Task Close2TimesOutQuietly()
+    {
+        var ctx = Open(10);
+        var close2 = _s.CloseButton(ctx).AsTask();
+        _out.Log.Clear();
+        RunLastTimer();
+        Assert.Equal(ResultCode.SessionClosed, (await close2).Code);
+        Assert.Null(_s.Current(10));
+        Assert.Empty(_out.Log);
+    }
+
+    [Fact] // a timer of an earlier dialog does nothing to the next one
+    public void AnOldTimerLeavesANewDialogAlone()
+    {
+        var ctx = Open(11);
+        _ = _s.Next(ctx);
+        Assert.True(_s.Cancel(11, CancelReason.Warped, clear: false));
+        var ctx2 = Open(11);
+        RunLastTimer();
+        Assert.NotNull(_s.Current(11));
+        Assert.Equal(ctx2.Session, _s.Current(11)!.Id);
     }
 }

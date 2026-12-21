@@ -212,20 +212,31 @@ public sealed class Player : Unit
 
     public void Send(IPacket packet)
     {
-        if (HeldPackets is { } held) held.Add(packet);
+        if (Held() is { } held) held.Add(packet);
         else Client.Send(packet);
     }
 
     /// <summary>Send for a packet that goes to several players: encoded once (IClient.Send with the shared bytes).</summary>
     internal void Send(IPacket packet, ref byte[]? encoded)
     {
-        if (HeldPackets is { } held) held.Add(packet);
+        if (Held() is { } held) held.Add(packet);
         else Client.Send(packet, ref encoded);
     }
 
     /// <summary>
+    /// HeldPackets when this thread is the player's own map actor, else null. Code review R6-2: Send is also called from
+    /// another map's actor (the macro detector's reporter, a GM's notice from the Game API) and from the thread pool (the
+    /// login server's replies, a script atcommand's lines, the time request); those go straight to the client, so they
+    /// neither race the list nor are dropped by a commit of this player's actor that rolls back. A player on no map (not
+    /// placed yet, or gone: the logout save's trade settlement) has no actor, and the one holding the list keeps it.
+    /// </summary>
+    private List<IPacket>? Held() =>
+        HeldPackets is { } held && ((Map ?? PendingMap) is not { } own || own.Actor.IsCurrent) ? held : null;
+
+    /// <summary>
     /// While set, Send collects packets here instead of sending them: an economy change (Items/EconomyCommit.cs)
-    /// answers the client only after its database transaction succeeded (PRD §5.8). Map actor only.
+    /// answers the client only after its database transaction succeeded (PRD §5.8). Map actor only: Send from any
+    /// other thread does not use it (Held).
     /// </summary>
     internal List<IPacket>? HeldPackets { get; set; }
 

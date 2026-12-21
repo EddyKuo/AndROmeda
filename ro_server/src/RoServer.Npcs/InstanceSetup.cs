@@ -7,7 +7,7 @@ using RoServer.Core.World;
 using RoServer.Scripting.Rathena;
 using RoServer.Scripting.Runtime;
 
-namespace RoServer.Bootstrap;
+namespace RoServer.Npcs;
 
 public static class InstanceSetup
 {

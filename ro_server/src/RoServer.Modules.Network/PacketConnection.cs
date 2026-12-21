@@ -209,14 +209,63 @@ public sealed class PacketConnection : IAsyncDisposable
 /// <summary>Accepts connections on one port and runs a handler per connection.</summary>
 /// <param name="trace">The MCP packet trace (Mcp/PacketTrace.cs); every connection reports to it.</param>
 /// <param name="clock">The wall clock of the connections' wdata_tick.</param>
+/// <remarks>
+/// Code review R7-4: Start binds the port synchronously, so a port that is taken fails before any listener accepts
+/// (StartAll releases the ports already bound). R7-3: when stop comes, accepting ends, every open connection is closed
+/// and its handler (the map server's LeaveAsync with the logout save) is awaited, up to DrainTimeout, before RunAsync
+/// returns; so the final save of GameServer runs after the players' last packets.
+/// </remarks>
 public sealed class PacketListener(string name, string bindIp, int port, PacketLengths lengths, Func<PacketConnection, Task> handle,
     PacketTrace? trace = null, TimeProvider? clock = null)
 {
-    public async Task RunAsync(CancellationToken stop)
+    /// <summary>How long a stop waits for the handlers of the open connections.</summary>
+    public static readonly TimeSpan DefaultDrainTimeout = TimeSpan.FromSeconds(30);
+
+    private TcpListener? _listener;
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<int, (PacketConnection Conn, Task Handler)> _open = new();
+
+    public string Name => name;
+    public TimeSpan DrainTimeout { get; init; } = DefaultDrainTimeout;
+    /// <summary>The bound port (the one asked for, or the one the OS gave for 0); 0 before Start.</summary>
+    public int Port => (_listener?.LocalEndpoint as System.Net.IPEndPoint)?.Port ?? 0;
+    /// <summary>Connections whose handler has not ended.</summary>
+    public int OpenConnections => _open.Count;
+
+    /// <summary>Binds the port; throws (SocketException) when it cannot.</summary>
+    public void Start()
     {
+        if (_listener is not null) return;
         var listener = new TcpListener(System.Net.IPAddress.Parse(bindIp), port);
         listener.Start();
-        Console.WriteLine($"{name} listening on {bindIp}:{port}");
+        _listener = listener;
+        Console.WriteLine($"{name} listening on {bindIp}:{Port}");
+    }
+
+    /// <summary>Releases the port of a listener that was started and will not run.</summary>
+    public void Stop()
+    {
+        _listener?.Stop();
+        _listener = null;
+    }
+
+    /// <summary>Binds every port, or none: on a failure the ones bound are released and the failure is thrown.</summary>
+    public static void StartAll(IReadOnlyList<PacketListener> listeners)
+    {
+        try
+        {
+            foreach (var l in listeners) l.Start();
+        }
+        catch
+        {
+            foreach (var l in listeners) l.Stop();
+            throw;
+        }
+    }
+
+    public async Task RunAsync(CancellationToken stop)
+    {
+        Start();
+        var listener = _listener!;
         try
         {
             while (!stop.IsCancellationRequested)
@@ -224,15 +273,42 @@ public sealed class PacketListener(string name, string bindIp, int port, PacketL
                 var client = await listener.AcceptTcpClientAsync(stop);
                 var conn = new PacketConnection(client, lengths, clock: clock);
                 if (trace is not null) conn.Trace = trace.Tap(name, conn.Id);
-                _ = Task.Run(async () =>
-                {
-                    try { await handle(conn); }
-                    catch (Exception e) { Console.Error.WriteLine($"{name} conn {conn.Id}: {e}"); conn.Close(); }
-                    finally { trace?.Closed(name, conn.Id); }
-                }, stop);
+                // registered before it starts, so the drain below sees it; not tied to stop, so it always runs to its end
+                var run = new Task<Task>(() => HandleOneAsync(conn));
+                _open[conn.Id] = (conn, run.Unwrap());
+                run.Start(TaskScheduler.Default);
             }
         }
         catch (OperationCanceledException) { }
-        finally { listener.Stop(); }
+        finally
+        {
+            listener.Stop();
+            _listener = null;
+            await DrainAsync();
+        }
+    }
+
+    private async Task HandleOneAsync(PacketConnection conn)
+    {
+        try { await handle(conn); }
+        catch (Exception e) { Console.Error.WriteLine($"{name} conn {conn.Id}: {e}"); conn.Close(); }
+        finally
+        {
+            trace?.Closed(name, conn.Id);
+            _open.TryRemove(conn.Id, out _);
+        }
+    }
+
+    /// <summary>Closes every open connection and waits for their handlers, up to DrainTimeout.</summary>
+    private async Task DrainAsync()
+    {
+        var open = _open.Values.ToList();
+        if (open.Count == 0) return;
+        foreach (var (conn, _) in open) conn.Close();
+        try { await Task.WhenAll(open.Select(o => o.Handler)).WaitAsync(DrainTimeout); }
+        catch (TimeoutException)
+        {
+            Console.Error.WriteLine($"{name}: {_open.Count} connections still closing after {DrainTimeout.TotalSeconds:0} s; stopping without them");
+        }
     }
 }

@@ -269,8 +269,49 @@ public static class Permissions
 
     public static IReadOnlyCollection<string> Operations => Rules.Keys;
 
-    /// <summary>The operation groups of the table ("Player", "Inventory", ...): what a plugin can declare.</summary>
-    public static IReadOnlySet<string> Groups { get; } = Rules.Keys.Select(k => k[..k.IndexOf('.')]).ToHashSet(StringComparer.Ordinal);
+    /// <summary>
+    /// The groups of IGameApi that serve the operations of older groups (Game API 0.45): Social has the Party and Friend
+    /// operations, Economy the CashShop and Bank ones. The operations keep their old names, so a declaration of "Social"
+    /// covers "Party.*" and "Friend.*" (R6-4).
+    /// </summary>
+    private static IReadOnlyDictionary<string, string[]> Aliases { get; } = new Dictionary<string, string[]>(StringComparer.Ordinal)
+    {
+        ["Social"] = ["Party", "Friend"],
+        ["Economy"] = ["CashShop", "Bank"],
+    };
+
+    /// <summary>The operation groups of the table ("Player", "Inventory", ...) and the aliases: what a plugin can declare.</summary>
+    public static IReadOnlySet<string> Groups { get; } = Rules.Keys.Select(k => k[..k.IndexOf('.')]).Concat(Aliases.Keys).ToHashSet(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Every "Group.Operation" of IGameApi, by reflection: the methods of each group's interface and of the interfaces it
+    /// extends that take a CallContext first and answer an ApiResult, named after the group that declares the interface
+    /// (Party.Get inside Social), an *Async twin (PRD §5.12) under its blocking twin's name. The same list
+    /// tests/RoServer.GameApi.Tests/ApiOperations.cs walks; the rules of the table are names too.
+    /// </summary>
+    private static IReadOnlySet<string> KnownOperations => KnownOps.Value;
+
+    private static readonly Lazy<HashSet<string>> KnownOps = new(() =>
+    {
+        var groups = typeof(IGameApi).GetProperties().Where(p => p.PropertyType != typeof(IGameEvents)).ToList();
+        var ops = new HashSet<string>(Rules.Keys.Where(k => !k.EndsWith(".*", StringComparison.Ordinal)), StringComparer.Ordinal);
+        foreach (var g in groups)
+            foreach (var m in new[] { g.PropertyType }.Concat(g.PropertyType.GetInterfaces()).SelectMany(t => t.GetMethods()))
+            {
+                var ps = m.GetParameters();
+                if (ps.Length == 0 || ps[0].ParameterType != typeof(CallContext) || !ReturnsResult(m.ReturnType)) continue;
+                var group = groups.FirstOrDefault(p => p.PropertyType == m.DeclaringType)?.Name ?? g.Name;
+                ops.Add($"{group}.{(m.Name.EndsWith("Async", StringComparison.Ordinal) ? m.Name[..^5] : m.Name)}");
+            }
+        return ops;
+    });
+
+    private static bool ReturnsResult(Type t)
+    {
+        if (t.IsGenericType && (t.GetGenericTypeDefinition() == typeof(Task<>) || t.GetGenericTypeDefinition() == typeof(ValueTask<>)))
+            t = t.GetGenericArguments()[0];
+        return t == typeof(ApiResult) || (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(ApiResult<>));
+    }
 
     public static bool Allowed(Caller caller, string operation)
     {
@@ -301,21 +342,37 @@ public static class Permissions
         if (group == "Dialog") return true;
         foreach (var g in grants ?? [])
         {
-            if (g == "*" || g == operation || g == group) return true;
-            if (g.Length == group.Length + 2 && g.EndsWith(".*", StringComparison.Ordinal) && g.StartsWith(group, StringComparison.Ordinal)) return true;
+            if (g == "*" || Covers(g, group, operation)) return true;
+            // "Social", "Social.*" or "Social.Get" for Party.Get (Aliases)
+            var gDot = g.IndexOf('.');
+            if (Aliases.TryGetValue(gDot < 0 ? g : g[..gDot], out var targets) && targets.Contains(group)
+                && Covers(gDot < 0 ? group : group + g[gDot..], group, operation)) return true;
         }
         return false;
     }
 
-    /// <summary>Why a declared entry is not one (null when it is): "*", a group of the table, "Group.*" or "Group.Operation".</summary>
+    private static bool Covers(string grant, string group, string operation) =>
+        grant == operation || grant == group
+        || (grant.Length == group.Length + 2 && grant.EndsWith(".*", StringComparison.Ordinal) && grant.StartsWith(group, StringComparison.Ordinal));
+
+    /// <summary>
+    /// Why a declared entry is not one (null when it is): "*", a group of the table or an alias, "Group.*" or
+    /// "Group.Operation" of an operation the Game API has.
+    /// </summary>
     public static string? CheckGrant(string grant)
     {
         if (grant == "*") return null;
         var dot = grant.IndexOf('.');
         var group = dot < 0 ? grant : grant[..dot];
         if (!Groups.Contains(group)) return $"'{grant}': no Game API group '{group}' (one of {string.Join(", ", Groups.Order(StringComparer.Ordinal))})";
-        if (dot >= 0 && (dot == grant.Length - 1 || !grant[(dot + 1)..].All(c => c == '*' || char.IsAsciiLetterOrDigit(c))))
+        if (dot < 0 || grant[(dot + 1)..] == "*") return null;
+        var op = grant[(dot + 1)..];
+        if (op.Length == 0 || !op.All(char.IsAsciiLetterOrDigit))
             return $"'{grant}': Group, Group.* or Group.Operation expected";
+        // the operation must exist (R6-4): a typo would otherwise declare nothing without a word
+        var targets = Aliases.TryGetValue(group, out var t) ? t : [group];
+        if (!targets.Any(g => KnownOperations.Contains($"{g}.{op}")))
+            return $"'{grant}': no operation '{op}' in the Game API group '{group}'";
         return null;
     }
 }

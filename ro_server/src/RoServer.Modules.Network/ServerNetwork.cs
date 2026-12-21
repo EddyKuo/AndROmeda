@@ -38,7 +38,7 @@ public sealed class ServerNetwork : IServerNetwork
     public LoginRequests LoginRequests { get; }
     public IPacketInjector Injector => Map;
 
-    public Task<int> SaveAllAsync() => Map.SaveAllAsync();
+    public Task<int> SaveAllAsync(bool waitForTrades = false) => Map.SaveAllAsync(waitForTrades);
 
     public async Task RestoreAutotradersAsync()
     {
@@ -51,16 +51,28 @@ public sealed class ServerNetwork : IServerNetwork
         catch (Exception ex) { Console.Error.WriteLine($"autotrade: buying store restore failed: {ex.Message}"); }
     }
 
+    /// <summary>
+    /// Binds the three ports first (R7-4: a taken port throws here, before anything accepts, and the others are released),
+    /// then runs them with the timers; a part that fails stops the rest (RequiredTasks). On stop each listener closes its
+    /// connections and waits for their handlers (R7-3) before this returns.
+    /// </summary>
     public Task RunAsync(CancellationToken stop)
     {
         var (config, packets, clock) = (_server.Config, _server.Packets, _server.World.WallClock);
-        return Task.WhenAll(
-            new PacketListener("login", config.BindIp, config.LoginPort, _lengths, Login.HandleAsync, packets, clock).RunAsync(stop),
-            new PacketListener("char", config.BindIp, config.CharPort, _lengths, Char.HandleAsync, packets, clock).RunAsync(stop),
-            new PacketListener("map", config.BindIp, config.MapPort, _lengths, Map.HandleAsync, packets, clock).RunAsync(stop),
-            Map.AutosaveAsync(TimeSpan.FromSeconds(config.AutosaveSeconds), stop),
-            Map.PingTimerAsync(stop), // clif_ping_timer (ZC_PING_LIVE)
-            AuthPurgeAsync(stop)); // auth_db_cleanup
+        PacketListener[] listeners =
+        [
+            new("login", config.BindIp, config.LoginPort, _lengths, Login.HandleAsync, packets, clock),
+            new("char", config.BindIp, config.CharPort, _lengths, Char.HandleAsync, packets, clock),
+            new("map", config.BindIp, config.MapPort, _lengths, Map.HandleAsync, packets, clock),
+        ];
+        PacketListener.StartAll(listeners);
+        return RequiredTasks.RunAsync(stop,
+            listeners[0].RunAsync,
+            listeners[1].RunAsync,
+            listeners[2].RunAsync,
+            ct => Map.AutosaveAsync(TimeSpan.FromSeconds(config.AutosaveSeconds), ct),
+            Map.PingTimerAsync, // clif_ping_timer (ZC_PING_LIVE)
+            AuthPurgeAsync); // auth_db_cleanup
     }
 
     /// <summary>auth_db_cleanup (src/map/chrif.cpp:766-769, every 30 s from 1968): the tickets nobody took go.</summary>

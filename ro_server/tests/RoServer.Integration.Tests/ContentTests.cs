@@ -149,7 +149,8 @@ public sealed class ContentTests(ServerFixture f)
             Assert.True(Runtime.IsBusy(charId));
 
             Assert.Null(Runtime.Reload());
-            Assert.Equal(before, ZcClearDialog.Decode(await c.Map.ExpectAsync(ZcClearDialog.PacketId)).NpcId);
+            // the server ends the dialog with the close button like pc_close_npc(sd, 1) (user decision 2026-12-21, R7)
+            Assert.Equal(before, ZcCloseDialog.Decode(await c.Map.ExpectAsync(ZcCloseDialog.PacketId)).NpcId);
             Assert.Equal(before, ZcNotifyVanish.Decode(await c.Map.ExpectAsync(ZcNotifyVanish.PacketId)).Gid);
             var after = (uint)Runtime.Npcs[Greeter];
             Assert.NotEqual(before, after);

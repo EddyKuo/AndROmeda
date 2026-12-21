@@ -18,8 +18,8 @@
 // Left out: Hocus-Pocus's abra_flag (Skills/SageSkills.cs casts it as an item skill), ksprotection, ignore_range, SC_CLOAKING
 // and other status ends on cast, skill_keep_using, the RENEWAL_CAST status reductions other than Suffragium, Poem of
 // Bragi and Slow Cast, OFFICIAL_WALKPATH for ground skills, GvG/BG range rules, duel and the rest of skill_isNotOk (noskill,
-// skill_amotion_leniency, riding, the other per-skill map rules; UnitSkill.IsNotOk has the vending / buying store flags
-// and npc_isnear).
+// skill_amotion_leniency, the other per-skill map rules; UnitSkill.IsNotOk has the vending / buying store flags, the rental
+// mount (SC_ALL_RIDING) and npc_isnear).
 using RoServer.Core.Battle;
 using RoServer.Core.Data;
 using RoServer.Core.Status;
@@ -471,6 +471,9 @@ public static class UnitSkill
         }
     }
 
+    /// <summary>pc_isridingwug: OPTION_WUGRIDER (a Ranger riding the warg).</summary>
+    public static bool IsRidingWug(Player p) => (p.Character.Option & UnitOption.OptionWugRider) != 0;
+
     /// <summary>pc_isriding: OPTION_RIDING (Peco Peco and the other second-job mounts).</summary>
     public static bool IsRiding(Player p) => (p.Character.Option & UnitOption.OptionRiding) != 0;
 
@@ -501,6 +504,8 @@ public static class UnitSkill
             if (!st.SkillItemKeepRequirement) return true;
         }
         if (p.Sc.Has(Status.Sc.Weight90)) { Fail(p, s.Id, SkillFail.WeightOver); return false; } // skill.cpp:8312-8315
+        // on a warg only AllowOnWarg skills (skill.cpp:8326-8330); in official there is no message
+        if (IsRidingWug(p) && !s.Inf2.Contains("AllowOnWarg")) return false;
         if (!ThirdJobHooks2.CheckCastBegin(map, p, s, lv)) return false; // Mado Gear rules (skill.cpp:8331-8337, 9108-9113)
         if (SkillImpls.Get(s.Id) is { } impl && !impl.CheckCastBegin(map, p, lv)) return false;
         var req = Requirement(p, s, lv);
@@ -756,6 +761,8 @@ public static class UnitSkill
     private static bool CanUse(Unit src, Unit? target, SkillData s, int flag = 0)
     {
         if (src.IsDead) return false;
+        // You can't use skills while in the new mounts (status.cpp:2093-2095): the client does not let you, cheat-safe
+        if (src.Sc.Has(Sc.AllRiding)) return false;
         // RK_REFRESH and SR_GENTLETOUCH_CURE can be used under any cast block (status.cpp:2107, 2174; clif.cpp:12917)
         if (src.Sc.CantCast > 0 && s.Id is not (RuneKnightSkills.RK_REFRESH or SuraSkills.SR_GENTLETOUCH_CURE)) return false;
         // status.cpp:2204-2208: a hidden player uses only AllowWhenHidden skills (TF_HIDING, AS_GRIMTOOTH, RG_RAID,
@@ -801,9 +808,9 @@ public static class UnitSkill
     public const int AllBuyingStore = 2535; // ALL_BUYING_STORE
 
     /// <summary>
-    /// skill_isNotOk, the parts ported: the admin bypass, Teleport lv3 from an item, item skills skipping the map rules, and
-    /// the MC_VENDING / ALL_BUYING_STORE map flags (msg 276 + USESKILL_FAIL_LEVEL) and npc_isnear
-    /// (USESKILL_FAIL_THERE_ARE_NPC_AROUND). True = the skill cannot be used here.
+    /// skill_isNotOk, the parts ported: the admin bypass, Teleport lv3 from an item, item skills skipping the map rules,
+    /// skill_nocast_db, the rental mount (SC_ALL_RIDING, no message), the MC_VENDING / ALL_BUYING_STORE map flags (msg 276 +
+    /// USESKILL_FAIL_LEVEL) and npc_isnear (USESKILL_FAIL_THERE_ARE_NPC_AROUND). True = the skill cannot be used here.
     /// </summary>
     // Ported from rathena src/map/skill.cpp:819-850, 901-937 (commit 1c33058), GPL-3.0
     public static bool IsNotOk(MapInstance map, Player sd, int skillId)
@@ -813,13 +820,16 @@ public static class UnitSkill
         if (skillId == SkillIds.AL_TELEPORT && st.SkillItem == skillId && st.SkillItemLv > 2) return false; // Teleport lv 3 bypasses this check
         // item-cast skills bypass all mapflag restrictions
         if (st.SkillItem == skillId && !st.SkillItemKeepRequirement) return false;
-        if (map.World is not { } world) return false;
+        var world = map.World;
         // skill.cpp:853-863: skill_nocast_db restrictions
-        if (map.Data?.Skills.Get(skillId) is { NoCast: var nocast and not 0 } && NoCastHere(world, map.Name, nocast))
+        if (world is not null && map.Data?.Skills.Get(skillId) is { NoCast: var nocast and not 0 } && NoCastHere(world, map.Name, nocast))
         {
             sd.Send(new ZcMsgColor { MsgId = MsiImpossibleSkillArea, Color = ColorCyanBgr }); // This skill cannot be used within this area.
             return true;
         }
+        // You can't use skills while in the new mounts (skill.cpp:865-866): the client does not let you, this is cheat-safe
+        if (sd.Sc.Has(Status.Sc.AllRiding)) return true;
+        if (world is null) return false;
         var flag = skillId switch
         {
             SkillIds.MC_VENDING => MapFlags.NoVending,

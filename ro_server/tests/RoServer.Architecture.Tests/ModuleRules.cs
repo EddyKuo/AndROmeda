@@ -78,8 +78,7 @@ public sealed class ModuleRules
     {
         var bootstrap = Path.Combine(ReferenceRules.ServerRoot(), "src", "RoServer.Bootstrap");
         string[] network = ["System.Net.Sockets", "TcpListener", "TcpClient", "NetworkStream", "PacketListener", "PacketConnection", "MapServer"];
-        var bad = Directory.GetFiles(bootstrap, "*.cs", SearchOption.AllDirectories)
-            .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+        var bad = SourceFiles(bootstrap)
             .SelectMany(f => network.Where(n => CrossActorWaitRules.Strip(File.ReadAllText(f)).Contains(n, StringComparison.Ordinal))
                 .Select(n => $"{Path.GetFileName(f)}: {n}"))
             .ToList();
@@ -88,11 +87,35 @@ public sealed class ModuleRules
         Assert.Empty(types);
     }
 
+    /// <summary>The .cs files of a project folder, without what the build writes into its obj/ and bin/.</summary>
+    internal static IEnumerable<string> SourceFiles(string project) =>
+        Directory.GetFiles(project, "*.cs", SearchOption.AllDirectories)
+            .Where(f => !Path.GetRelativePath(project, f).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                .Any(part => part is "obj" or "bin"));
+
+    [Fact] // R6-9: a stray obj/ inside the project (a build without Directory.Build.props) is not counted
+    public void SourceFilesLeaveOutObjAndBin()
+    {
+        var root = Directory.CreateTempSubdirectory("ro-modulerules-");
+        try
+        {
+            foreach (var dir in new[] { "", "Sub", "obj/Debug", "bin/Debug", "Sub/obj" })
+            {
+                Directory.CreateDirectory(Path.Combine(root.FullName, dir));
+                File.WriteAllText(Path.Combine(root.FullName, dir, "A.cs"), "class A {}");
+            }
+            Assert.Equal(["A.cs", Path.Combine("Sub", "A.cs")],
+                SourceFiles(root.FullName).Select(f => Path.GetRelativePath(root.FullName, f)).Order(StringComparer.Ordinal));
+        }
+        finally { root.Delete(true); }
+    }
+
     [Fact]
     public void BootstrapStaysUnderItsLineLimit()
     {
         var bootstrap = Path.Combine(ReferenceRules.ServerRoot(), "src", "RoServer.Bootstrap");
-        var lines = Directory.GetFiles(bootstrap, "*.cs", SearchOption.AllDirectories).Sum(f => File.ReadAllLines(f).Length);
+        // R6-9: generated files under obj/ (or bin/), when the build puts them inside the project, are not Bootstrap's code
+        var lines = SourceFiles(bootstrap).Sum(f => File.ReadAllLines(f).Length);
         Assert.True(lines < BootstrapLineLimit, $"RoServer.Bootstrap has {lines} lines (limit {BootstrapLineLimit}): move the work into a module");
     }
 

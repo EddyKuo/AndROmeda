@@ -7,11 +7,12 @@ using RoServer.Core.Data;
 using RoServer.Core.World;
 using RoServer.GameApi;
 using RoServer.Protocol;
+using RoServer.Npcs;
 using RoServer.Scripting;
 
 namespace RoServer.Bootstrap;
 
-public sealed class GameServer
+public sealed class GameServer : IAsyncDisposable
 {
     private readonly RoServer.Scripting.Rathena.ScriptEnvironment _itemEnv;
     private readonly AchievementScriptRunner _achievementScripts;
@@ -25,7 +26,14 @@ public sealed class GameServer
         Func<GameWorld, IGameApi, IGmCommands> gm, Func<GameServer, IServerNetwork> network)
     {
         var server = new GameServer(config, data, persistence);
-        await server.InitAsync(config, data, persistence, gm, network);
+        try { await server.InitAsync(config, data, persistence, gm, network); }
+        catch
+        {
+            // R7-5: what the start had begun (the world's actors, the NPC event actor, the content) is stopped
+            try { await server.DisposeAsync(); }
+            catch (Exception ex) { Console.Error.WriteLine($"stop after a failed start: {ex}"); }
+            throw;
+        }
         return server;
     }
 
@@ -198,31 +206,51 @@ public sealed class GameServer
             // that OnInit unloads (the Rebellion shops of Barter_Init, the mailboxes of RodexMailBoxInit)
             if (Npcs is not null) await Npcs.Runtime.Initialized.WaitAsync(stop);
             await Network.RestoreAutotradersAsync(); // the stored autotrade shops and buying stores, before players can come in
-            await Task.WhenAll(
-                Network.RunAsync(stop), // the three listeners, autosave, ZC_PING_LIVE, auth_db_cleanup
-                MapregSaveAsync(TimeSpan.FromSeconds(Config.AutosaveSeconds), stop),
-                World.Guilds.RunTimersAsync(stop), // guild_send_xy_timer, guild_payexp_timer
-                Core.Items.Mail.RunTimerAsync(World, stop)); // mail_return_timer, mail_delete_timer
+            // R7-4: one part failing (a port taken) stops the others and its exception comes out here. R7-3: the network
+            // part returns only after its connections were closed and their handlers (the logout saves) ran.
+            await RequiredTasks.RunAsync(stop,
+                Network.RunAsync, // the three listeners, autosave, ZC_PING_LIVE, auth_db_cleanup
+                ct => MapregSaveAsync(TimeSpan.FromSeconds(Config.AutosaveSeconds), ct),
+                World.Guilds.RunTimersAsync, // guild_send_xy_timer, guild_payexp_timer
+                ct => Core.Items.Mail.RunTimerAsync(World, ct)); // mail_return_timer, mail_delete_timer
         }
         finally
         {
-            // A clean stop saves everyone first (§3.2 #8); a killed process loses at most one autosave interval.
-            try { await Network.SaveAllAsync().WaitAsync(TimeSpan.FromSeconds(30)); }
+            await StopAsync();
+        }
+    }
+
+    private int _stopped;
+
+    /// <summary>
+    /// The stop after RunAsync (its finally), or after a start that failed (CreateAsync, the host's cleanup: R7-5): the
+    /// final saves, then the NPCs, instances, guild and command log writes, the content and the world. Runs once.
+    /// </summary>
+    public async ValueTask DisposeAsync() => await StopAsync();
+
+    private async Task StopAsync()
+    {
+        if (Interlocked.Exchange(ref _stopped, 1) != 0) return;
+        // A clean stop saves everyone first (§3.2 #8); a killed process loses at most one autosave interval. Who is
+        // still online here is an autotrader or a player whose connection did not close in time; a cross-map trade
+        // still deciding is waited for (waitForTrades), so its outcome is saved too.
+        if (Network is not null) // null when the start failed before the ports were built
+            try { await Network.SaveAllAsync(waitForTrades: true).WaitAsync(TimeSpan.FromSeconds(30)); }
             catch (Exception ex) { Console.Error.WriteLine($"save on stop: {ex.Message}"); }
+        if (ScriptVars is not null)
             try { await ScriptVars.SaveServerAsync().WaitAsync(TimeSpan.FromSeconds(10)); } // script_save_mapreg on do_final
             catch (Exception ex) { Console.Error.WriteLine($"server variables on stop: {ex.Message}"); }
-            Npcs?.Stop();
-            // do_final_instance (map.cpp:5055, instance.cpp:1317-1321): after the players were saved and the NPC
-            // scripts were unloaded (do_final_npc / do_final_script run first), so no OnInstanceDestroy runs.
-            World.Instances.Scripts = null;
-            World.Instances.DestroyAll();
-            World.Guilds.PayExpTimer(); // the exp cache, then the pending guild writes
-            try { await World.Guilds.FlushAsync().WaitAsync(TimeSpan.FromSeconds(10)); }
-            catch (Exception ex) { Console.Error.WriteLine($"guild save on stop: {ex.Message}"); }
-            try { await Core.World.AtCommandLog.FlushAsync(World).WaitAsync(TimeSpan.FromSeconds(10)); } // the GM command log rows
-            catch (Exception ex) { Console.Error.WriteLine($"command log on stop: {ex.Message}"); }
-            Content?.Dispose();
-            World.Stop();
-        }
+        Npcs?.Stop();
+        // do_final_instance (map.cpp:5055, instance.cpp:1317-1321): after the players were saved and the NPC
+        // scripts were unloaded (do_final_npc / do_final_script run first), so no OnInstanceDestroy runs.
+        World.Instances.Scripts = null;
+        World.Instances.DestroyAll();
+        World.Guilds.PayExpTimer(); // the exp cache, then the pending guild writes
+        try { await World.Guilds.FlushAsync().WaitAsync(TimeSpan.FromSeconds(10)); }
+        catch (Exception ex) { Console.Error.WriteLine($"guild save on stop: {ex.Message}"); }
+        try { await Core.World.AtCommandLog.FlushAsync(World).WaitAsync(TimeSpan.FromSeconds(10)); } // the GM command log rows
+        catch (Exception ex) { Console.Error.WriteLine($"command log on stop: {ex.Message}"); }
+        Content?.Dispose();
+        World.Stop();
     }
 }

@@ -14,8 +14,12 @@ public interface IServerNetwork
     /// <summary>The three listeners and the timers of the connections (autosave, ZC_PING_LIVE, auth_db_cleanup) until stop.</summary>
     Task RunAsync(CancellationToken stop);
 
-    /// <summary>Saves every character in game (a clean stop, §3.2 #8); the number saved.</summary>
-    Task<int> SaveAllAsync();
+    /// <summary>
+    /// Saves every character in game (autosave, a clean stop, §3.2 #8); the number saved. A character in a cross-map trade
+    /// that is still deciding is skipped (the trade writes it), unless waitForTrades: then its outcome is waited for and
+    /// the settled character saved (the stop, R7-3).
+    /// </summary>
+    Task<int> SaveAllAsync(bool waitForTrades = false);
 
     /// <summary>The map server as MCP inject_packet sees it.</summary>
     IPacketInjector Injector { get; }

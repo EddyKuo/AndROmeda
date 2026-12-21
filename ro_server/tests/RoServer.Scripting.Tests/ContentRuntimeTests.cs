@@ -148,6 +148,23 @@ public sealed class ContentRuntimeTests : IDisposable
     }
 
     [Fact]
+    public void AnNpcTheWorldUnloadedIsNoLongerTheHosts()
+    {
+        // R6-7: a GM's /kick on a content NPC (ScriptUnits.UnloadNpc -> INpcScripts.Unloaded) forgets the id, so it is
+        // no longer clicked or listed, and the next unload does not remove it again
+        using var host = NewHost();
+        host.LoadModules([typeof(TickingModule)], "test");
+        var id = host.Npcs["Ticker#test"];
+        host.Unloaded(id);
+        Assert.False(host.Owns(id));
+        Assert.False(host.Npcs.ContainsKey("Ticker#test"));
+        Assert.False(host.Click(id, CharId));
+        host.Unloaded(id); // twice: nothing
+        host.Dispose();
+        Assert.DoesNotContain(id, _world.Removed);
+    }
+
+    [Fact]
     public void ModulesDeclareNpcsThatClicksTalkTo()
     {
         using var host = NewHost();

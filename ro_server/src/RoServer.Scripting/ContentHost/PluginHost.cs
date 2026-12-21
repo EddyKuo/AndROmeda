@@ -133,6 +133,17 @@ public class PluginHost : IDisposable
         lock (_gate) return _slots.Values.Any(g => g.Npcs.ContainsKey(npcId));
     }
 
+    /// <summary>
+    /// The world unloaded the NPC (a GM's /kick on it, unloadnpc): a content or plugin NPC is no longer the host's to
+    /// click or to remove at the next reload (R6-7).
+    /// </summary>
+    public void Unloaded(int npcId)
+    {
+        lock (_gate)
+            foreach (var g in _slots.Values)
+                if (g.Npcs.Remove(npcId)) return;
+    }
+
     /// <summary>The player talks to a content NPC.</summary>
     public bool IsBusy(int charId) { lock (_gate) return _active.ContainsKey(charId); }
 
@@ -466,6 +477,13 @@ public class PluginHost : IDisposable
         if (meta is null || string.IsNullOrWhiteSpace(meta.Id))
         {
             errors.Add($"{t.FullName}: Meta.Id is empty");
+            return;
+        }
+        // plugin_kv.plugin_id is varchar(64) (db/migrations/0022_plugin_kv.sql): a longer id would load and then fail
+        // at its first Store call (R6-4)
+        if (meta.Id.Length > PluginStore.KeyLength)
+        {
+            errors.Add($"{t.FullName}: Meta.Id '{meta.Id[..16]}...' is {meta.Id.Length} characters (at most {PluginStore.KeyLength})");
             return;
         }
         gen.Plugins.Add(new PluginDecl(plugin, meta, t.FullName!));

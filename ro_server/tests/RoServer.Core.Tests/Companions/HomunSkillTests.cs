@@ -322,6 +322,26 @@ public sealed class HomunSkillTests
         Assert.Equal(mob.MaxHp, mob.Hp);
     }
 
+    // skill_isNotOk_hom uses the master's skill_isNotOk (rathena skill.cpp:1086-1088): a master on the rental mount
+    // (SC_ALL_RIDING, skill.cpp:865-866) gets no homunculus skill either (R7 mount fix)
+    [Fact]
+    public void A_master_on_the_rental_mount_gets_no_homunculus_skill()
+    {
+        var env = new Env();
+        var p = env.AddPlayer(20, 20, out _);
+        var hd = env.Homun(p, Filir);
+        hd.Skills[HFLI_MOON] = 1;
+        env.FillSp(hd);
+        var mob = env.AddMob("PORING", 22, 22);
+        env.Run(() => RoServer.Core.Status.StatusChange.Start(env.Map, p, p, RoServer.Core.Status.Sc.AllRiding, 10000, 1, 0, 0, 0,
+            RoServer.Core.Status.StatusChange.Infinite));
+        var sp = hd.Sp;
+        Assert.False(env.Run(() => UnitSkill.RequestId(env.Map, p, HFLI_MOON, 1, mob.Id)));
+        Assert.Equal(sp, hd.Sp);
+        env.Advance(1000);
+        Assert.Equal(mob.MaxHp, mob.Hp);
+    }
+
     [Fact]
     public void A_homunculus_skill_the_homunculus_does_not_know_is_refused()
     {

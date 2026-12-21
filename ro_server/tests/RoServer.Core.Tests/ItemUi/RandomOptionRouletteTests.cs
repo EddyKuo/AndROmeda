@@ -411,4 +411,83 @@ public sealed class RouletteTests
         Assert.Empty(p.Inventory);
         Assert.True(ItemUiState.Of(p).RouletteClaimPrize);
     }
+    /// <summary>
+    /// R7-1: the bonus item doubles the prize, but the first write fails. The bonus used to be spent before the write,
+    /// so the retry gave the single amount; now the prize and the bonus both wait for the retry.
+    /// </summary>
+    [Fact]
+    public void FailedWriteKeepsTheBonusToo()
+    {
+        var (w, p, _, clock, _) = New();
+        Roulette.SetPoints(w, p, bronze: 1);
+        var win = w.Data.ItemUi.Roulette.Level(0)[1]; // Gold_Coin, flag 0
+        ItemUiState.Of(p).RouletteBonusItemId = win.ItemId;
+        Assert.Equal(RouletteGenerate.Success, Roulette.Generate(w, p, new QueueRandom(1)));
+        clock.Advance(10_000);
+
+        w.Economy = new FailingStore();
+        Assert.Equal(RouletteRecv.OverCount, Roulette.Claim(w, p, new LowRandom()));
+        Assert.Empty(p.Inventory);
+        Assert.True(ItemUiState.Of(p).RouletteClaimPrize);
+        Assert.Equal(win.ItemId, ItemUiState.Of(p).RouletteBonusItemId);
+
+        w.Economy = null;
+        Assert.Equal(RouletteRecv.Success, Roulette.Claim(w, p, new LowRandom()));
+        Assert.Equal(2 * win.Amount, p.Inventory.Single(i => i.NameId == win.ItemId).Amount);
+        Assert.False(ItemUiState.Of(p).RouletteClaimPrize);
+    }
+
+    /// <summary>
+    /// R7-2: a spin claims the waiting prize first (clif.cpp:21050-21052). When that write fails the spin stops with
+    /// GENERATE_ROULETTE_FAILED: no point is taken and the prize stays. It used to go on, so the next prize overwrote it
+    /// (a lost prize and a free spin).
+    /// </summary>
+    [Fact]
+    public void FailedAutoClaimStopsTheSpin()
+    {
+        var (w, p, client, clock, _) = New();
+        Roulette.SetPoints(w, p, bronze: 2);
+        Assert.Equal(RouletteGenerate.Success, Roulette.Generate(w, p, new QueueRandom(1)));
+        clock.Advance(10_000);
+        var st = ItemUiState.Of(p);
+        var before = (st.RouletteStage, st.RoulettePrizeStage, st.RoulettePrizeIdx, st.RouletteBronze, st.RouletteBonusItemId);
+
+        w.Economy = new FailingStore();
+        Assert.Equal(RouletteGenerate.Failed, Roulette.Generate(w, p, new QueueRandom(2)));
+        Assert.True(st.RouletteClaimPrize);
+        Assert.Equal(before, (st.RouletteStage, st.RoulettePrizeStage, st.RoulettePrizeIdx, st.RouletteBronze, st.RouletteBonusItemId));
+        Assert.Empty(p.Inventory);
+        Assert.Equal((byte)RouletteGenerate.Failed, client.Sent.OfType<ZcAckGenerateRoulette>().Last().Result);
+
+        w.Economy = null;
+        Assert.Equal(RouletteRecv.Success, Roulette.Claim(w, p, new LowRandom()));
+        var win = w.Data.ItemUi.Roulette.Level(0)[1];
+        Assert.Equal(win.Amount, p.Inventory.Single(i => i.NameId == win.ItemId).Amount);
+    }
+
+    /// <summary>R7-2 at the last level: the waiting prize used to be cleared after the failed claim (the item lost).</summary>
+    [Fact]
+    public void FailedAutoClaimAtTheLastLevelKeepsThePrize()
+    {
+        var (w, p, _, _, _) = New();
+        Roulette.SetPoints(w, p, bronze: 1);
+        var st = ItemUiState.Of(p);
+        var last = RouletteDb.MaxLevel - 1;
+        var cells = w.Data.ItemUi.Roulette.Level(last);
+        var idx = Enumerable.Range(0, cells.Count).First(i => (cells[i].Flag & 1) == 0);
+        var cell = cells[idx];
+        st.RouletteStage = RouletteDb.MaxLevel;
+        st.RoulettePrizeStage = last;
+        st.RoulettePrizeIdx = idx;
+        st.RouletteClaimPrize = true;
+
+        w.Economy = new FailingStore();
+        Assert.Equal(RouletteGenerate.Failed, Roulette.Generate(w, p, new QueueRandom(0)));
+        Assert.Equal((RouletteDb.MaxLevel, last, idx, true, 1), (st.RouletteStage, st.RoulettePrizeStage, st.RoulettePrizeIdx, st.RouletteClaimPrize, st.RouletteBronze));
+        Assert.Empty(p.Inventory);
+
+        w.Economy = null;
+        Assert.Equal(RouletteRecv.Success, Roulette.Claim(w, p, new LowRandom()));
+        Assert.Equal(cell.Amount, p.Inventory.Where(i => i.NameId == cell.ItemId).Sum(i => i.Amount));
+    }
 }

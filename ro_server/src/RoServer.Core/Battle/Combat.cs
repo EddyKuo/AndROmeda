@@ -175,10 +175,10 @@ public static class Combat
         || (src is Player && target is Mob) || (src is Mob && target is Player)
         || (src is Companion && target is Mob) || (src is Mob && target is Companion)); // homunculi and mercenaries fight monsters
 
-    /// <summary>status_check_skilluse(src, target, 0, 0) for a normal attack: both alive, target on the map, not a GM
-    /// under @hide (OPTION_INVISIBLE, status.cpp:2243-2244).</summary>
+    /// <summary>status_check_skilluse(src, target, 0, 0) for a normal attack: both alive, the attacker not on a rental mount
+    /// (SC_ALL_RIDING, status.cpp:2093-2095), target on the map, not a GM under @hide (OPTION_INVISIBLE, status.cpp:2243-2244).</summary>
     public static bool CanTarget(Unit src, Unit target) =>
-        !src.IsDead && !target.IsDead && target.Map is not null && (target is not Player p || (p.OnMap && !Pvp.IsInvisible(p)))
+        !src.IsDead && !src.Sc.Has(Sc.AllRiding) && !target.IsDead && target.Map is not null && (target is not Player p || (p.OnMap && !Pvp.IsInvisible(p)))
         && !HiddenFrom(src, target, null, 0); // hiding, cloaking, Camouflage... (status.cpp:2229-2276 with skill_id 0)
 
     private static (bool Boss, bool Detector) Senses(Unit? src) =>
@@ -1179,6 +1179,7 @@ public static class Combat
         Sitting.Died(map, p); // pc.cpp:9874-9876
         Skills.Devotion.Died(map, p); // pc.cpp:9795-9802
         p.IsDead = true; // pc_setdead
+        map.World?.CloseNpc(p.CharId, Api.CancelReason.Died, false); // pc_close_npc(sd, 2) (pc.cpp:9871): nothing is sent
         if (map.Data is { } data) Experience.DeathPenalty(p, data, src is Player); // death_penalty_type exp loss
         DieCounter.Died(map, p); // pc.cpp:9882 (Status/DieCounter.cs)
         if (map.Data is { } petData) PetPort.OwnerDied(map, p, petData); // pc.cpp:9839-9847 (Units/PetPort.cs)

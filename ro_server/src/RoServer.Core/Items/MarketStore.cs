@@ -256,22 +256,15 @@ public static class Market
 
     /// <summary>
     /// Runs change on the map actor with the players' packets held back, then writes the players and writes in one
-    /// transaction (EconomyCommit.Run). Returns false when change failed (nothing changed) or the write failed (memory,
-    /// cart included, is back as before and no packet of the change was sent).
+    /// transaction (EconomyCommit.Run). Returns false when change failed or the write failed (either way memory, cart
+    /// included, is back as before and no packet of the change was sent).
     /// </summary>
     public static bool Run(World.GameWorld world, IReadOnlyList<Player> players, MarketWrites writes, Func<bool> change)
     {
         var carts = players.Select(p => new SavedCart(p, CartState.Of(p).Items.Select(i => i.Clone()).ToList(),
             CartState.Of(p).Weight, CartState.Of(p).Type)).ToList();
-        var changed = false;
-        var returned = false;
-        var ok = EconomyCommit.Run(new Adapter(world.Market, writes), players, () =>
-        {
-            changed = change();
-            returned = true;
-            return changed;
-        });
-        if (!ok && (changed || !returned)) // the write failed, or change threw half way
+        var ok = EconomyCommit.Run(new Adapter(world.Market, writes), players, change);
+        if (!ok) // change failed, the write failed or change threw half way: EconomyCommit put the rest back
             foreach (var c in carts)
             {
                 var st = CartState.Of(c.Player);

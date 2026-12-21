@@ -15,8 +15,9 @@ public sealed class ReferenceRules
         ["RoServer.Scripting"] = ["RoServer.GameApi"],
         ["RoServer.Content"] = ["RoServer.GameApi"],
         ["RoServer.Core"] = ["RoServer.GameApi", "RoServer.Protocol"],
-        ["RoServer.Bootstrap"] = ["RoServer.Core", "RoServer.GameApi", "RoServer.Protocol", "RoServer.Scripting", "RoServer.Content"],
-        ["RoServer.Modules.Mcp"] = ["RoServer.Bootstrap", "RoServer.Core", "RoServer.GameApi", "RoServer.Protocol", "RoServer.Scripting"],
+        ["RoServer.Npcs"] = ["RoServer.Core", "RoServer.GameApi", "RoServer.Scripting"], // NpcSetup, InstanceSetup (R6-9)
+        ["RoServer.Bootstrap"] = ["RoServer.Core", "RoServer.GameApi", "RoServer.Protocol", "RoServer.Scripting", "RoServer.Content", "RoServer.Npcs"],
+        ["RoServer.Modules.Mcp"] = ["RoServer.Bootstrap", "RoServer.Core", "RoServer.GameApi", "RoServer.Protocol", "RoServer.Scripting", "RoServer.Npcs"], // Npcs: GameServer.Npcs.Runtime (R6-9)
         ["RoServer.Modules.Gm"] = ["RoServer.Bootstrap", "RoServer.Core", "RoServer.GameApi", "RoServer.Protocol"],
         ["RoServer.Modules.Persistence"] = ["RoServer.Bootstrap", "RoServer.Core", "RoServer.GameApi", "RoServer.Scripting"], // GameApi: PluginStoreScope of plugin_kv (0.55)
         ["RoServer.Modules.Network"] = ["RoServer.Bootstrap", "RoServer.Core", "RoServer.GameApi", "RoServer.Protocol"],

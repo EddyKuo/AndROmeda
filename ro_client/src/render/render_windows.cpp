@@ -633,6 +633,10 @@ void ClientApp::render_windows() {
         // Dead: a notice with the way back (CZ_RESTART 0, as R does).
         if (online && online->dead() && !death_notice.visible) {
             death_notice.show("死亡", {"你倒下了。", "可以回到儲存點，或等待復活。"}, "回到儲存點");
+            // pc_dead ends the dialog on the server without a packet (rathena
+            // pc_close_npc(sd, 2), pc.cpp:9871): the window has nothing left to
+            // answer, so it goes too (no packet is sent here).
+            npc_window.reset();
             if (options.respawn_test) respawn_test_at = double(SDL_GetTicks()) + 1500;
             if (options.auto_attack) dead_ms = 0;
         } else if (online && !online->dead()) {
@@ -649,6 +653,14 @@ void ClientApp::render_windows() {
                                          height);
         }
         if (!npc_window.place.visible) npc_window.placed = false;
+        // A new server step (prompts() moved) brings the dialog in front of the
+        // other windows, as a roBrowserLegacy component that opens is focused
+        // (GUIComponent.js append -> focus); a window clicked later still
+        // comes above it (client_events.cpp raise).
+        if (npc_window.place.visible && npc_window.prompts() != npc_raised_prompts) {
+            npc_raised_prompts = npc_window.prompts();
+            ui_stack::stack().raise(layer_name(MainLayer::npc));
+        }
         if (npc_window.place.visible && !npc_window.placed) {
             npc_window.placed = true;
             npc_window.place.x = float(std::max(0, (width - npc_window.width()) / 2));

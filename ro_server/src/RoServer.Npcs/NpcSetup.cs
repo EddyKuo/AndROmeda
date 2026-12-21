@@ -13,7 +13,7 @@ using RoServer.Scripting;
 using RoServer.Scripting.Rathena;
 using RoServer.Scripting.Runtime;
 
-namespace RoServer.Bootstrap;
+namespace RoServer.Npcs;
 
 public sealed class NpcSetup
 {
@@ -23,14 +23,17 @@ public sealed class NpcSetup
     private readonly CommandRegistry _commands;
     private readonly ScriptMode _mode;
     private readonly string _rathenaRoot;
+    /// <summary>ro_server/data/import when given (R6-3): a relative @loadnpc path is looked up here first.</summary>
+    private readonly string? _importRoot;
     private readonly GameWorld _world;
     private readonly IGameApi _api;
     private readonly Action<string> _log;
 
     private NpcSetup(NpcRuntime runtime, ScriptCheckReport report, IReadOnlyList<NpcDefinition> definitions, int placed, int enabled,
-        NpcLoadResult load, CommandRegistry commands, ScriptMode mode, string rathenaRoot, GameWorld world, IGameApi api, Action<string> log)
+        NpcLoadResult load, CommandRegistry commands, ScriptMode mode, string rathenaRoot, string? importRoot, GameWorld world, IGameApi api,
+        Action<string> log)
     {
-        (_load, _commands, _mode, _rathenaRoot, _world, _api, _log) = (load, commands, mode, rathenaRoot, world, api, log);
+        (_load, _commands, _mode, _rathenaRoot, _importRoot, _world, _api, _log) = (load, commands, mode, rathenaRoot, importRoot, world, api, log);
         Definitions = definitions;
         Runtime = runtime;
         Report = report;
@@ -74,7 +77,7 @@ public sealed class NpcSetup
         ApplyMapflags(load, api, log, world);
         world.NpcScripts = new Scripts(runtime, dialogOpen);
         runtime.Interacted = world.NpcInteracted; // a dynamic NPC's last_interaction (close, end, npc_scriptcont)
-        var setup = new NpcSetup(runtime, report, load.Parser.Definitions, placed, enabled, load, commands, mode, rathenaRoot, world, api, log)
+        var setup = new NpcSetup(runtime, report, load.Parser.Definitions, placed, enabled, load, commands, mode, rathenaRoot, importRoot, world, api, log)
         {
             EventActor = actor,
         };
@@ -115,8 +118,11 @@ public sealed class NpcSetup
     /// ACMD_FUNC(reloadnpcfile) (atcommand.cpp:5403-5427) on the NPC event actor: npc_unloadfile (npc.cpp:6155-6179) takes the
     /// file's NPCs and their duplicates off the maps and out of the runtime, then npc_addsrcfile parses the file again,
     /// npc_read_event_script, and npc_event_doall_path runs OnInit of the file's NPCs (npc.cpp:1342-1361).
-    /// Returns (Unloaded, Loaded). The path is used as typed after '\' to '/' (atcommand_normalize_npc_path);
-    /// a relative path is under the rAthena root, or where the file was found at start (data/import).
+    /// Returns (Unloaded, Loaded). The path is used as typed after '\' to '/' (atcommand_normalize_npc_path). A file read
+    /// at start is found where it was read; another relative path is looked up under data/import first, then under the
+    /// rAthena root (R6-3; rathena reads it relative to its working directory). Any other path, absolute or with "..",
+    /// is accepted as rathena does: check_filepath (utils.cpp:182-196) only asks whether it is a file, it does not keep
+    /// the path inside a folder (the user's decision of 2026-12-21).
     /// The file's monster spawn lines go too (npc_remove_mob_spawns, npc.cpp:6181-6254) and its new lines are spawned
     /// (Spawner.ReloadFile).
     /// The same runs @loadnpc (ACMD_FUNC(loadnpc), atcommand.cpp:5354-5375: load only) and
@@ -153,8 +159,8 @@ public sealed class NpcSetup
         else if (_load.FileList.Files.Any(f => f.Path == path))
             return (false, false); // npc_addsrcfile: already in npc_src_files
 
-        // npc_addsrcfile(path, true): check_filepath, then npc_parsesrcfile (0 for a missing file or a UTF-8 BOM)
-        var full = known?.FullPath ?? System.IO.Path.GetFullPath(System.IO.Path.Combine(_rathenaRoot, path));
+        // npc_addsrcfile(path, true): check_filepath (is it a file), then npc_parsesrcfile (0 for a missing file or a UTF-8 BOM)
+        var full = known?.FullPath ?? Locate(path);
         if (!System.IO.File.Exists(full))
         {
             if (unload) unloaded |= ReloadSpawns(path, []); // npc_unloadfile's npc_remove_mob_spawns, nothing new to spawn
@@ -184,6 +190,17 @@ public sealed class NpcSetup
         var count = scripts.Sum(name => Runtime.DoEvent($"{name}::OnInit"));
         _log($"Event 'OnInit' executed with '{count}' NPCs.");
         return (unloaded, true);
+    }
+
+    /// <summary>A path @loadnpc was given that was not read at start: under data/import when the file is there, else under the rAthena root.</summary>
+    private string Locate(string path)
+    {
+        if (_importRoot is not null && !System.IO.Path.IsPathRooted(path))
+        {
+            var imported = System.IO.Path.GetFullPath(System.IO.Path.Combine(_importRoot, path));
+            if (System.IO.File.Exists(imported)) return imported;
+        }
+        return System.IO.Path.GetFullPath(System.IO.Path.Combine(_rathenaRoot, path));
     }
 
     /// <summary>Spawner.ReloadFile; true when rAthena's npc_remove_mob_spawns would have found something.</summary>
@@ -274,6 +291,7 @@ public sealed class NpcSetup
         public IReadOnlyList<(string Command, int Level, int Level2)> AtCommandBindings() => runtime.AtCommandBindings();
         public int TalkingTo(int charId) => runtime.TalkingTo(charId);
         public void Unloaded(int npcId) => runtime.Unregister(npcId); // npc_unload + npc_read_event_script
+        public void Close(int charId) => runtime.Close(charId); // pc_close_npc
     }
 
     /// <summary>

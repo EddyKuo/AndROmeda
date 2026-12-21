@@ -63,6 +63,20 @@ public sealed class McpServerHost : IAsyncDisposable
             await next(ctx);
         });
         app.MapMcp("/mcp");
+        try { return await StartedAsync(app, tokens, infoFile, ct); }
+        catch
+        {
+            // R7-5: a start that fails after the build (the port, the info file) does not keep the app and its port
+            try { await app.StopAsync(CancellationToken.None); }
+            catch (Exception ex) { Console.Error.WriteLine($"mcp: stop after a failed start: {ex.Message}"); }
+            await app.DisposeAsync();
+            throw;
+        }
+    }
+
+    private static async Task<McpServerHost> StartedAsync(WebApplication app, Dictionary<McpLevel, string> tokens, string? infoFile,
+        CancellationToken ct)
+    {
         await app.StartAsync(ct);
 
         var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();

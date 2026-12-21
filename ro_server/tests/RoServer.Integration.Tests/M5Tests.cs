@@ -169,6 +169,29 @@ public sealed class M5Tests(ServerFixture f)
         Assert.False(Mounted());
     }
 
+    // R7 mount fix: pc_useitem refuses a delayed-consume item (a scroll, an itemskill item) on the rental mount, the Reins
+    // of Mount excepted (rathena pc.cpp:6492-6504), so its skill never reaches skill_isNotOk's SC_ALL_RIDING check.
+    [Fact]
+    public async Task AnItemSkillIsNotUsedOnTheRentalMount()
+    {
+        const int reins = 12622, flywing = 12887; // Infinite Flywing: itemskill AL_TELEPORT, DelayConsume
+        var (c, cid, live) = await EnterAsync();
+        await using var close = c;
+        var ctx = new CallContext(Caller.System, cid);
+        Task Gm(string command) => f.Server.Gm.RunAsync(Caller.Gm(1, 99), cid, command);
+        int Index(int id) => f.Server.Api.Player.GetDetail(ctx, cid).Value!.Items.Single(i => i.ItemId == id).Index;
+        await Gm($"@item {reins}");
+        await Gm($"@item {flywing}");
+        Assert.True(f.Server.Api.Skill.SetMounting(ctx).Value);
+        await TestWait.Until(() => live.Sc.Has(Core.Status.Sc.AllRiding));
+        await Task.Delay(150); // item_use_interval
+        await c.Map!.DrainAsync(0.1);
+        await c.Map.SendAsync(new CzUseItem2 { Index = (ushort)(Index(flywing) + 2), Aid = c.Aid });
+        var got = await c.Map.DrainAsync(0.5);
+        Assert.DoesNotContain(got, b => BitConverter.ToUInt16(b, 0) == ZcAutorunSkill.PacketId);
+        Assert.Equal(0, live.SkillState.ItemId);
+    }
+
     [Fact]
     public async Task CashShopPurchaseIsOneWrite()
     {

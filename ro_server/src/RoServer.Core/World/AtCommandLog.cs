@@ -8,7 +8,6 @@
 // Differences: the rows always go to table atcommandlog (rathena's sql_logs: no writes a text file, log_gm_db names the
 // table); the row is written off the map actor, one after another (rathena runs the INSERT on the map thread).
 // The time is the world's wall clock when the command ran (rathena: the database's NOW()).
-using System.Text;
 using RoServer.Core.Units;
 
 namespace RoServer.Core.World;
@@ -81,8 +80,12 @@ public static class AtCommandLog
     /// <summary>Waits for the queued rows (shutdown, tests).</summary>
     public static Task FlushAsync(GameWorld w) => Writers.GetValue(w, _ => new Writer()).Flush();
 
-    /// <summary>At most <paramref name="max"/> bytes of the Latin-1 text (the client's code page), as rathena's strnlen.</summary>
-    private static string Cut(string s, int max) => Encoding.Latin1.GetByteCount(s) <= max ? s : s[..max];
+    /// <summary>
+    /// At most <paramref name="max"/> bytes of the Latin-1 text (the client's code page), as rathena's strnlen; text that
+    /// is not a byte string (a plugin command's) is never cut inside a surrogate pair, which the database's UTF-8 encoder
+    /// refuses (R6-5).
+    /// </summary>
+    private static string Cut(string s, int max) => Primitives.ClientText.Cut(s, max);
 
     private sealed class Writer
     {

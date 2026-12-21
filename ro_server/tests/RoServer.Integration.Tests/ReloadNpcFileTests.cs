@@ -110,6 +110,30 @@ public sealed class ReloadNpcFileTests(ServerFixture f)
         }
     }
 
+    // R6-3: a new file under ro_server/data/import loads by its path relative to that folder (NpcSetup kept only the
+    // rAthena root, so "Can't find source file"); a path under the rAthena root still loads from there.
+    [Fact]
+    public async Task LoadNpcFindsANewFileUnderDataImport()
+    {
+        const string name = "ImportProbe#r63test";
+        var rel = $"r63_loadnpc_{Guid.NewGuid():N}.txt"; // not under npc/: the start does not read it
+        var file = Path.Combine(f.Config.Resolve("data/import"), rel);
+        await File.WriteAllTextAsync(file, $"prontera,152,150,4\tscript\t{name}\t4_F_KAFRA1,{{\n\tend;\n}}\n");
+        try
+        {
+            var admin = Caller.Gm(1, 99);
+            var load = await f.Server.Gm.RunAsync(admin, 0, $"@loadnpc {rel}");
+            Assert.True(load.Ok, load.Message);
+            Assert.Single(f.Server.World.Npcs.All, n => n.ExName == name);
+            Assert.True((await f.Server.Gm.RunAsync(admin, 0, $"@unloadnpcfile {rel}")).Ok);
+            Assert.DoesNotContain(f.Server.World.Npcs.All, n => n.ExName == name);
+        }
+        finally
+        {
+            if (File.Exists(file)) File.Delete(file);
+        }
+    }
+
     [Fact]
     public async Task ReloadingAFileReplacesItsMonsterSpawnLines()
     {

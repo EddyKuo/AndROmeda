@@ -97,20 +97,15 @@ var addChar = Array.IndexOf(args, "--add-char");
 if (addChar >= 0)
 {
     var account = await accounts.FindAsync(args[addChar + 1]) ?? throw new InvalidOperationException("no such account");
-    var store = new CharStore(db);
-    var existing = await store.ListAsync(account.AccountId);
     var map = args.Length > addChar + 5 ? args[addChar + 3] : config.StartMap;
     var x = (short)(args.Length > addChar + 5 ? int.Parse(args[addChar + 4]) : config.StartX);
     var y = (short)(args.Length > addChar + 5 ? int.Parse(args[addChar + 5]) : config.StartY);
-    var row = new CharacterRow
+    if (await ToolCharacters.AddAsync(new CharStore(db), account, args[addChar + 2], map, x, y, config.MaxCharacters) is not { } cid)
     {
-        AccountId = account.AccountId, CharNum = (short)Enumerable.Range(0, config.MaxCharacters).First(n => existing.All(c => c.CharNum != n)),
-        Name = args[addChar + 2], Str = 5, Agi = 5, Vit = 5, Int = 5, Dex = 5, Luk = 5,
-        MaxHp = 40, Hp = 40, MaxSp = 11, Sp = 11, Hair = 1,
-        LastMap = map, LastX = x, LastY = y, SaveMap = map, SaveX = x, SaveY = y, Sex = account.Sex == "F" ? "F" : "M",
-    };
-    var cid = await store.CreateAsync(row, [new StartItem(1201, 1, 2), new StartItem(2301, 1, 16)]);
-    Console.WriteLine($"character {row.Name} created: {cid}");
+        Console.Error.WriteLine($"--add-char: account {args[addChar + 1]} has no free slot (all {config.MaxCharacters} used)");
+        return 1;
+    }
+    Console.WriteLine($"character {args[addChar + 2]} created: {cid}");
     return 0;
 }
 
@@ -126,18 +121,14 @@ Console.WriteLine($"data: {data.Items.Count} items, {data.Maps.Count} maps in {s
 // L1 modules around the server (code review §5 Wave 3): the ones conf/ro_server.json (and --mcp) turn on, found by
 // ModuleLoader; created before the server, so the MCP's log_tail has the console lines from the NPC load on. A build
 // with -p:EnableMcp=false has no MCP module and says so.
-var modules = ModuleLoader.Create(config, config.EnabledModules(args.Contains("--mcp")), Console.Error.WriteLine);
-var server = await GameServer.CreateAsync(config, data, new PostgresPersistence(db), GmModule.Create, ServerNetwork.Create);
+// R7-5: HostLifetime owns each module and the server from when it is made: a failed step still disposes all of them.
 using var stop = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
-try
-{
-    foreach (var module in modules) await module.StartAsync(server, stop.Token);
-    await server.RunAsync(stop.Token);
-}
-finally
-{
-    foreach (var module in modules) await module.DisposeAsync();
-}
+await HostLifetime.RunAsync(
+    () => ModuleLoader.Create(config, config.EnabledModules(args.Contains("--mcp")), Console.Error.WriteLine),
+    () => GameServer.CreateAsync(config, data, new PostgresPersistence(db), GmModule.Create, ServerNetwork.Create),
+    (module, server) => module.StartAsync(server, stop.Token),
+    server => server.RunAsync(stop.Token),
+    Console.Error.WriteLine);
 return 0;
 

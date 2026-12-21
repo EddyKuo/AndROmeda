@@ -498,10 +498,18 @@ void ClientApp::npc_button() {
 
 void ClientApp::npc_cancel() {
     if (!online || !npc_window.place.visible) return;
-    // A menu is cancelled with choice 0xff (rathena clif_parse_NpcSelectMenu
-    // ends the script); otherwise the dialog is closed.
-    if (npc_window.wait() == NpcWindow::Wait::menu) online->dialog_choose(npc_window.npc(), 0xff);
-    else online->dialog_close(npc_window.npc());
+    // Esc (npc_dialog_rules::on_escape): "next" is pressed, an input box or the
+    // close button sends CZ_CLOSE_DIALOG, a menu 0xff (rathena
+    // clif_parse_NpcSelectMenu ends the script); with no step pending the
+    // window waits for the server. Closing the window while the script still
+    // waited left the player unable to walk (R7, user report 2026-12-21).
+    using Escape = npc_dialog_rules::Escape;
+    switch (npc_dialog_rules::on_escape(npc_window.wait())) {
+    case Escape::press_next: npc_button(); return;
+    case Escape::cancel_menu: online->dialog_choose(npc_window.npc(), 0xff); break;
+    case Escape::close: online->dialog_close(npc_window.npc()); break;
+    case Escape::nothing: return;
+    }
     npc_window.reset();
     SDL_StopTextInput(window);
 }

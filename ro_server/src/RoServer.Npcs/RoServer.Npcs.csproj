@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The NPC files of a GameServer (code review R6-9): NpcSetup loads, places and reloads them and InstanceSetup connects
+       the instance manager to their runtime. Moved out of RoServer.Bootstrap to keep it under its line limit; the
+       composition root references this project. Microsoft.NETCore.App only, like Bootstrap. -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoServer.Core/RoServer.Core.csproj" />
+    <ProjectReference Include="../../src/RoServer.GameApi/RoServer.GameApi.csproj" />
+    <ProjectReference Include="../../src/RoServer.Scripting/RoServer.Scripting.csproj" />
+  </ItemGroup>
+</Project>

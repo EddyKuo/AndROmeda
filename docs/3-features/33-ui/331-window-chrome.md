@@ -16,7 +16,7 @@
   - 快捷列：已經有自己的關閉鈕（`ShortCut.html .close`）。
   - 死亡通知：還沒復活的話，關掉下一格又會出現（`ro_client/src/render/render_windows.cpp:557`）。
 - **按下去的效果**：跟按 Esc 或視窗自己的取消鈕一樣（`ro_client/src/app/client_chrome.cpp` `close_layer`）。伺服器在等回應的視窗會照樣送出取消：
-  - NPC 對話：`npc_cancel`
+  - NPC 對話：`npc_cancel`。2026-12-21 起依伺服器正在等的步驟決定（`ro_client/src/ui/npc_dialog_rules.hpp`）：「下一步」頁等於按下一步，視窗留著；輸入框和關閉鈕送 `CZ_CLOSE_DIALOG` 後關窗；選單送 0xff；已經回答、還在等伺服器時什麼都不做。rAthena 在「下一步」收到關閉會讓腳本繼續跑（`npc_scriptcont`），以前直接關窗會讓後面的對話跑在看不到的地方。
   - 交易：`trade_cancel`
   - 倉庫：`storage_close`
   - 商店：`npc_trade_quit`

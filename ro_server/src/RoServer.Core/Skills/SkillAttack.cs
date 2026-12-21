@@ -195,8 +195,8 @@ public static class SkillAttack
     /// stone, sleep...), Trick Dead, its own Gospel, Su Hide, Blade Stop, hiding (a player, unless the skill is
     /// AllowWhenHidden) or Chase Walk; Hermode blocks support skills. The target: Storm Gust, Frost Nova and Hyousyouraku
     /// pass over a frozen one, Lex Aeterna over a frozen or stoned one, Man Hole keeps out all but TargetManHole skills,
-    /// and flag 2's hiding rules (Combat.HiddenFrom). Left out: SC_ALL_RIDING, the SC_VOLCANO / WZ_ICEWALL and
-    /// SC_NOCHAT pairs (no unit skill reaches them).
+    /// and flag 2's hiding rules (Combat.HiddenFrom); a caster on a rental mount (SC_ALL_RIDING) hits nothing. Left out:
+    /// the SC_VOLCANO / WZ_ICEWALL and SC_NOCHAT pairs (no unit skill reaches them).
     /// </summary>
     // Ported from rathena src/map/status.cpp:2040-2283 (commit 1c33058), GPL-3.0
     public static bool AreaUseAllowed(Unit src, Unit target, SkillData? s, bool casterCheck = true)
@@ -208,6 +208,7 @@ public static class SkillAttack
             var sc = src.Sc;
             if (!sc.Empty)
             {
+                if (sc.Has(Status.Sc.AllRiding)) return false; // status.cpp:2093-2095
                 if (skillId > 0 && sc.Opt1 != 0 && sc.Opt1 != Opt1StoneWait && sc.Opt1 != Opt1Burning
                     && skillId is not (RuneKnightSkills.RK_REFRESH or SummonerSkills.SU_GROOMING or SuraSkills.SR_GENTLETOUCH_CURE))
                     return false; // status.cpp:2106-2108: "casted stuff can't damage"

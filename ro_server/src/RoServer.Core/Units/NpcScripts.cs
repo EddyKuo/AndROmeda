@@ -43,6 +43,13 @@ public interface INpcScripts
     /// logged out): its labels and events stop.
     /// </summary>
     void Unloaded(int npcId) { }
+
+    /// <summary>
+    /// pc_close_npc's script part (pc.cpp:9735-9764): the character's running script ends (sd->st freed, npc_id = 0),
+    /// a sleeping one too; a script running right now ends 500 ms later (pc_close_npc_timer). Called on the
+    /// character's map actor.
+    /// </summary>
+    void Close(int charId) { }
 }
 
 /// <summary>Per-player NPC state of map_session_data: npc_shopid, areanpc, npc_ontouch_.</summary>

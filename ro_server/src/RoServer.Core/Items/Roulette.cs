@@ -121,7 +121,8 @@ public static class Roulette
 
     /// <summary>
     /// clif_roulette_getitem: gives the prize (twice the amount when it is the bonus item), then resets the game.
-    /// Returns the pc_additem result; a failed database write keeps the prize waiting.
+    /// Returns the pc_additem result. When the add was not written (the database write failed, or a cross-map trade of
+    /// the player is not settled yet) nothing changes, the bonus included: the prize waits and Invalid is returned.
     /// </summary>
     public static AddItemResult GetItem(GameWorld world, Player p, IRandom rnd)
     {
@@ -129,40 +130,44 @@ public static class Roulette
         var st = Points(world, p);
         if (st.RoulettePrizeIdx < 0) return AddItemResult.Invalid; // RECV_ITEM_FAILED (1) is ADDITEM_INVALID's value
         var cell = data.ItemUi.Roulette.Level(st.RoulettePrizeStage)[st.RoulettePrizeIdx];
+        // clif.cpp:20979-20997, worked out on a copy: the bonus is spent only with the claim
         var factor = 1;
-        if (st.RouletteBonusItemId != 0)
+        var bonus = st.RouletteBonusItemId;
+        if (bonus != 0)
         {
-            if (st.RouletteBonusItemId == cell.ItemId && BonusEnabled(data) && (cell.Flag & 1) == 0)
+            if (bonus == cell.ItemId && BonusEnabled(data) && (cell.Flag & 1) == 0)
             {
                 factor = 2;
-                st.RouletteBonusItemId = 0; // reset the bonus item to trigger a new calculation
+                bonus = 0; // reset the bonus item to trigger a new calculation
             }
             else
             {
-                for (var i = 0; i < RouletteDb.MaxLevel && st.RouletteBonusItemId != 0; i++)
+                for (var i = 0; i < RouletteDb.MaxLevel && bonus != 0; i++)
                 {
                     var level = data.ItemUi.Roulette.Level(i);
-                    for (var j = 0; j < level.Count && st.RouletteBonusItemId != 0; j++)
+                    for (var j = 0; j < level.Count && bonus != 0; j++)
                         // reached a level at or above the first level with the bonus item: the chance is missed
-                        if (level[j].ItemId == st.RouletteBonusItemId && st.RoulettePrizeStage >= i) st.RouletteBonusItemId = 0;
+                        if (level[j].ItemId == bonus && st.RoulettePrizeStage >= i) bonus = 0;
                 }
             }
         }
 
-        var res = AddItemResult.Invalid;
+        AddItemResult? res = null; // null: EconomyCommit refused before the add (an unsettled cross-map trade)
         var committed = EconomyCommit.Run(world.Economy, [p], () =>
         {
             res = InventoryOps.Add(p, data, new InventoryItem { NameId = cell.ItemId, Identify = true }, cell.Amount * factor);
             return res == AddItemResult.Success;
         });
-        if (res == AddItemResult.Success && !committed) return AddItemResult.Invalid; // the write failed: the prize stays
+        if (res is null || (res == AddItemResult.Success && !committed)) return AddItemResult.Invalid; // the prize stays
 
+        // the add was done or refused by a game rule (full, overweight): rathena drops the prize then (clif.cpp:20999-21010)
+        st.RouletteBonusItemId = bonus;
         if (st.RouletteBonusItemId == 0) GenerateBonus(data, st, rnd);
         st.RouletteClaimPrize = false;
         st.RoulettePrizeStage = 0;
         st.RoulettePrizeIdx = -1;
         st.RouletteStage = 0;
-        return res;
+        return res.Value;
     }
 
     /// <summary>clif_roulette_generate.</summary>
@@ -184,7 +189,17 @@ public static class Roulette
         var now = world.Clock.NowMs;
         if (st.RouletteTick != 0 && st.RouletteTick - now > 0) return null;
 
-        if (st.RouletteClaimPrize) GetItem(world, p, rnd); // the player has not claimed his prize yet
+        if (st.RouletteClaimPrize) // the player has not claimed his prize yet
+        {
+            GetItem(world, p, rnd);
+            // the claim was not written (GetItem keeps the prize then): stop before the spin changes anything, so the
+            // prize is neither dropped at the last level nor overwritten by the next one. rathena has no failed write.
+            if (st.RouletteClaimPrize)
+            {
+                SendGenerate(data, p, st, RouletteGenerate.Failed);
+                return RouletteGenerate.Failed;
+            }
+        }
 
         if (st.RouletteStage >= RouletteDb.MaxLevel)
         {

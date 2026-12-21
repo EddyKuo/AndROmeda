@@ -153,7 +153,14 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
     private async Task RespawnAsync(Player p)
     {
         if (p.Map is not { } map) return;
-        if (!await map.Actor.Ask(() => p.Map == map && Combat.PrepareRespawn(map, p))) return;
+        if (!await map.Actor.Ask(() =>
+            {
+                if (p.Map != map) return false;
+                // pc_dead closed the dialog already (pc_close_npc(sd, 2)); one opened since (a script's attachrid onto the
+                // dead player) goes too, before the warp, as the save point warp does not go through Movement.Warp
+                api.CloseNpc(p.CharId, CancelReason.Warped, closeButton: false);
+                return Combat.PrepareRespawn(map, p);
+            })) return;
         var c = p.Character;
         if (!await world.WarpAsync(p, c.SaveMap, c.SaveX, c.SaveY, clrtype: VanishType.OutOfSight)) // pc_respawn(sd, CLR_OUTSIGHT) (clif.cpp:11842)
             Post(p, m => Combat.Resurrection(m, p));
@@ -517,24 +524,43 @@ public sealed partial class MapServer(ServerConfig config, GameWorld world, Auth
         catch (OperationCanceledException) { }
     }
 
-    public async Task<int> SaveAllAsync()
+    /// <summary>
+    /// Saves every player in game; the number saved. waitForTrades (the stop, R7-3): a player in a cross-map trade that
+    /// is still deciding is saved once the trade settled (its outcome, then the settlement posted to the player's map
+    /// queue), instead of being skipped for the next autosave that will not come.
+    /// </summary>
+    public async Task<int> SaveAllAsync(bool waitForTrades = false)
     {
+        const int TradeWaits = 3;
         var saved = 0;
         foreach (var p in world.Online.ToList())
         {
-            // review M16: players between maps are saved too (on the queue that owns them, PendingMap), so the
-            // save on shutdown does not skip someone who was warping.
-            if ((p.Map ?? p.PendingMap) is not { } map) continue;
-            try
+            for (var wait = 0; ; wait++)
             {
-                // a cross-map trade not settled yet is skipped (Core/Items/Trade.Remote.cs): the trade's own write saves it
-                var snap = await map.Actor.Ask(() => (p.Map ?? p.PendingMap) == map && Core.Items.Trade.Unsettled(p) is null ? players.Capture(p) : null);
-                if (snap is null) continue;
-                await players.SaveAsync(snap);
-                (p.Map ?? p.PendingMap ?? map).Actor.Post(snap.Apply);
-                saved++;
+                // review M16: players between maps are saved too (on the queue that owns them, PendingMap), so the
+                // save on shutdown does not skip someone who was warping.
+                if ((p.Map ?? p.PendingMap) is not { } map) break;
+                try
+                {
+                    // a cross-map trade not settled yet is skipped (Core/Items/Trade.Remote.cs): the trade's own write saves it
+                    var (snap, trade) = await map.Actor.Ask(() => (p.Map ?? p.PendingMap) != map ? (null, null)
+                        : Core.Items.Trade.Unsettled(p) is { } unsettled ? (null, unsettled) : (players.Capture(p), (Task<bool>?)null));
+                    if (snap is not null)
+                    {
+                        await players.SaveAsync(snap);
+                        (p.Map ?? p.PendingMap ?? map).Actor.Post(snap.Apply);
+                        saved++;
+                        break;
+                    }
+                    if (!waitForTrades || trade is null || wait >= TradeWaits) break;
+                    await trade.WaitAsync(TimeSpan.FromSeconds(10)); // then the settlement is queued before the next Ask
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"autosave: {p.Character.Name}: {ex.Message}");
+                    break;
+                }
             }
-            catch (Exception ex) { Console.Error.WriteLine($"autosave: {p.Character.Name}: {ex.Message}"); }
         }
         return saved;
     }

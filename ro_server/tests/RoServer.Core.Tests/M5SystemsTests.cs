@@ -329,6 +329,28 @@ public sealed class CashShopTests
         Assert.Equal(5, client.Of<ZcSePcBuyCashitemResult>().Count());
     }
 
+    /// <summary>
+    /// Two lines of one stackable item that fit one by one but not together (MAX_AMOUNT 30000): refused before anything
+    /// is paid. The add of the second line used to fail after the first line's items were given and announced, and only
+    /// the points came back (free items).
+    /// </summary>
+    [Fact]
+    public void LinesOfOneItemOverTheStackChangeNothing()
+    {
+        var (world, db) = Setup(new CountingStore());
+        var p = M5Data.Player(out var client);
+        p.Status.MaxWeight = int.MaxValue;
+        AccountPoints.Of(world, p).Cash = 500;
+        var potion = M5Data.Item("Red_Potion");
+        p.Inventory.Add(new InventoryItem { Index = 0, NameId = potion, Amount = InventoryOps.MaxAmount - 50, Identify = true });
+
+        Assert.Equal(CashShopResult.OverProductTotalCount, CashShop.BuyList(world, db, p, 0, [(potion, 30, 0), (potion, 30, 0)]));
+        Assert.Equal(500, AccountPoints.Of(world, p).Cash);
+        Assert.Equal(InventoryOps.MaxAmount - 50, InventoryOps.Count(p, potion));
+        Assert.Equal(CashShopResult.OverProductTotalCount, client.Of<ZcSePcBuyCashitemResult>().Single().Result);
+        Assert.Empty(client.Of<ZcItemPickupAck>());
+    }
+
     [Fact]
     public void FailedWriteGivesBackPoints()
     {

@@ -63,7 +63,8 @@ void NpcWindow::reset() {
 
 void NpcWindow::apply(const ro::protocol::NpcDialog& packet) {
     if (packet.npc != npc_ || !place.visible) {
-        if (packet.kind == Kind::close && !place.visible) return;
+        // ZC_CLOSE_DIALOG / ZC_CLEAR_DIALOG for a closed window: nothing to show (npc_dialog_rules.hpp)
+        if (!place.visible && !npc_dialog_rules::opens_window(packet.kind)) return;
         reset();
         npc_ = packet.npc;
         place.visible = true;

@@ -75,6 +75,31 @@ public sealed class NpcMarketShopTests : IDisposable
         Assert.DoesNotContain(await store.LoadAllAsync(), r => r.ItemId == 501);
     }
 
+    /// <summary>
+    /// Two lines of one limited item that together exceed the stock: rathena pays, gives the first line and then stops
+    /// (npc.cpp:2898-2905); here the stock is checked for the whole list before anything is paid (刻意不同).
+    /// </summary>
+    [Fact]
+    public void MarketshopLinesOfOneItemOverTheStockChangeNothing()
+    {
+        var p = _w.AddPlayer("Mkt3");
+        p.Character.Zeny = 100_000;
+        var nd = AddShop("para_dup", NpcShopType.MarketShop, "-", new NpcShopItem(501, 50, 5));
+        Assert.True(_w.Api.Unit.CallShop(TestWorld.Npc(p), "para_dup", 0).Ok);
+
+        Assert.Equal(PurchaseResult.FailCount, OnMap(m => NpcShops.MarketPurchase(m, p, [(501, 3), (501, 3)])));
+        Assert.Equal(5, nd.Shop[0].Qty);
+        Assert.Equal(100_000, p.Character.Zeny);
+        Assert.DoesNotContain(p.Inventory, i => i.NameId == 501);
+        Assert.Empty(Sent(p).OfType<ZcItemPickupAck>());
+        Assert.Equal(0xFFFF, Sent(p).OfType<ZcNpcMarketPurchaseResult>().Last().Result);
+
+        // within the stock both lines are sold
+        Assert.Equal(PurchaseResult.Succeed, OnMap(m => NpcShops.MarketPurchase(m, p, [(501, 2), (501, 3)])));
+        Assert.Equal(0, nd.Shop[0].Qty);
+        Assert.Equal(5, p.Inventory.Where(i => i.NameId == 501).Sum(i => i.Amount));
+    }
+
     [Fact]
     public void MarketshopOutOfStockDoesNotOpen()
     {

@@ -3,8 +3,9 @@
 //
 // How: on the map actor, remember the players' items, zeny and storage, run the change in memory with
 // their packets held back (Player.HeldPackets), then write every involved player in one transaction
-// (IEconomyStore, implemented by RoServer.Host). On success the held packets go out; on failure the
-// memory is put back as it was, the held packets are dropped and the caller answers "failed".
+// (IEconomyStore, implemented by RoServer.Host). On success the held packets go out; when the change reports a
+// failure or the write fails, the memory is put back as it was, the held packets are dropped and the caller answers
+// "failed".
 //
 // The write runs synchronously on the map actor: the map waits for one transaction (a few ms) instead
 // of letting other jobs change the same players between the change and the write. rathena saves after
@@ -47,23 +48,38 @@ public sealed class LivePlayer(Player player) : IEconomySnapshot
 
 public static class EconomyCommit
 {
-    private sealed record Saved(Player Player, List<InventoryItem> Inventory, int Zeny, int Weight, List<InventoryItem> Storage, int StorageAmount);
+    /// <summary>An item object and a copy of its fields; the roll-back puts the fields back into the same object.</summary>
+    private sealed record SavedItem(InventoryItem Item, InventoryItem Copy);
+
+    private sealed record Saved(Player Player, List<SavedItem> Inventory, int Zeny, int Weight, List<SavedItem> Storage);
+
+    private static List<SavedItem> Save(List<InventoryItem> items) => items.ConvertAll(i => new SavedItem(i, i.Clone()));
+
+    private static void Put(List<InventoryItem> items, List<SavedItem> saved)
+    {
+        items.Clear();
+        foreach (var s in saved)
+        {
+            s.Item.CopyFrom(s.Copy);
+            items.Add(s.Item);
+        }
+    }
 
     /// <summary>
-    /// Runs change (true = something changed and must be written; false = a game failure, nothing changed) and
-    /// writes the players with store. Returns false when change failed or the write failed (memory restored).
+    /// Runs change (true = something changed and must be written; false = a game failure) and writes the players with
+    /// store. Returns false when change failed or the write failed: either way the memory is put back as it was and the
+    /// packets change sent are dropped, so a change that fails half-way (an add after a pay) leaves nothing behind.
     /// </summary>
     public static bool Run(IEconomyStore? store, IReadOnlyList<Player> players, Func<bool> change) => Run(store, players, [], change);
 
     /// <summary>
     /// Run with snapshots of players on other map actors written in the same transaction (a cross-map trade,
-    /// Items/Trade.Remote.cs). A player whose cross-map trade is not settled yet is not changed: false.
+    /// Items/Trade.Remote.cs). A player whose cross-map trade is not settled yet is not changed: false, change not run.
     /// </summary>
     public static bool Run(IEconomyStore? store, IReadOnlyList<Player> players, IReadOnlyList<IEconomySnapshot> captured, Func<bool> change)
     {
         if (players.Any(p => Trade.Unsettled(p) is not null)) return false;
-        var saved = players.Select(p => new Saved(p, p.Inventory.Select(i => i.Clone()).ToList(), p.Character.Zeny, p.Status.Weight,
-            StorageState.Of(p).Items.Select(i => i.Clone()).ToList(), StorageState.Of(p).Items.Count)).ToList();
+        var saved = players.Select(p => new Saved(p, Save(p.Inventory), p.Character.Zeny, p.Status.Weight, Save(StorageState.Of(p).Items))).ToList();
         foreach (var p in players) p.HeldPackets = [];
         bool ok;
         try
@@ -77,17 +93,17 @@ public static class EconomyCommit
         }
         catch (Exception) when (store is not null)
         {
-            Restore(saved);
-            foreach (var p in players) p.HeldPackets = null;
-            foreach (var p in players) Status.WeightStatus.Resync(p); // the overweight statuses follow the old weight
-            return false;
+            ok = false;
         }
         catch
         {
-            Restore(saved);
-            foreach (var p in players) p.HeldPackets = null;
-            foreach (var p in players) Status.WeightStatus.Resync(p);
+            RollBack(saved);
             throw;
+        }
+        if (!ok)
+        {
+            RollBack(saved);
+            return false;
         }
         foreach (var p in players)
         {
@@ -95,7 +111,15 @@ public static class EconomyCommit
             p.HeldPackets = null;
             foreach (var packet in held) p.Send(packet);
         }
-        return ok;
+        return true;
+    }
+
+    /// <summary>Memory back as it was, the held packets dropped, the overweight statuses following the old weight.</summary>
+    private static void RollBack(List<Saved> saved)
+    {
+        Restore(saved);
+        foreach (var s in saved) s.Player.HeldPackets = null;
+        foreach (var s in saved) Status.WeightStatus.Resync(s.Player);
     }
 
     private static void Restore(List<Saved> saved)
@@ -103,14 +127,12 @@ public static class EconomyCommit
         foreach (var s in saved)
         {
             var p = s.Player;
-            // keep the database ids the write may have handed out to rows that are now rolled back
-            p.Inventory.Clear();
-            p.Inventory.AddRange(s.Inventory);
+            // the copies also put back the database ids a failed write may have handed out to rows now rolled back;
+            // the objects stay the same, so a caller holding one of them sees the old state
+            Put(p.Inventory, s.Inventory);
             p.Character.Zeny = s.Zeny;
             p.Status.Weight = s.Weight;
-            var st = StorageState.Of(p);
-            st.Items.Clear();
-            st.Items.AddRange(s.Storage);
+            Put(StorageState.Of(p).Items, s.Storage);
         }
     }
 

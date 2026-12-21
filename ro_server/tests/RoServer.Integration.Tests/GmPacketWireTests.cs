@@ -52,6 +52,28 @@ public sealed class GmPacketWireTests(ServerFixture f)
         Assert.True(live.Character.BaseExp > 0 || live.Character.JobExp > 0); // the GM killed it: status_damage's src is sd
     }
 
+    // R6-2: map_id2bl finds a monster on any map; a GM on another map is not its killer here (刻意不同, PRD §14.2), so
+    // the monster's map actor does not change the GM: no hunting quest count, no exp.
+    [Fact]
+    public async Task KickOnAMonsterOnAnotherMapKillsItWithoutTheGm()
+    {
+        const int quest = 4276; // 10 PORING
+        var (gm, live) = await EnterAsync("prontera", 118, 120, group: 99);
+        await using var _gm = gm;
+        var ctx = new CallContext(Caller.System, live.CharId);
+        Assert.True(f.Server.Api.Quest.Set(ctx, quest).Ok);
+        var mobs = f.Server.Api.Monster.Spawn(ctx, new MonsterSpawn("geffen", 120, 60, "PORING", 1)).Value!;
+        var md = (Mob)f.Server.World.UnitAt(mobs[0])!.Value.Unit;
+        var (baseExp, jobExp) = (live.Character.BaseExp, live.Character.JobExp);
+
+        await gm.Map!.SendAsync(new CzDisconnectCharacter { Aid = (uint)mobs[0] });
+        await TestWait.Until(() => md.IsDead, what: "the kicked monster");
+        await f.Server.World.Map("geffen")!.Actor.Ask(() => 0); // mob_dead has run to its end
+        var progress = f.Server.Api.Quest.Get(ctx, live.CharId).Value!.Single(q => q.QuestId == quest);
+        Assert.Equal(0, progress.Counts[0]);
+        Assert.Equal((baseExp, jobExp), (live.Character.BaseExp, live.Character.JobExp));
+    }
+
     [Fact]
     public async Task KickOnAPlayerRunsKick()
     {
@@ -80,8 +102,11 @@ public sealed class GmPacketWireTests(ServerFixture f)
             Assert.NotNull(f.Server.World.Npcs.ByExName("KickMe#gm49"));
             var (gm, _) = await EnterAsync("geffen", 189, 120, group: 99);
             await using var _gm = gm;
+            Assert.NotNull(f.Server.Npcs!.Runtime.Npc(nd.Id));
             await gm.Map!.SendAsync(new CzDisconnectCharacter { Aid = (uint)nd.Id });
             await TestWait.Until(() => f.Server.World.Npcs.ByExName("KickMe#gm49") is null, what: "the kicked NPC");
+            // R6-7: npc_unload_ev + npc_read_event_script, as the unloadnpc command: its timers and events stop
+            await TestWait.Until(() => f.Server.Npcs!.Runtime.Npc(nd.Id) is null, what: "the script runtime forgets the NPC");
         }
         finally
         {

@@ -38,4 +38,14 @@ public sealed class InventoryItem
         c.Options = Options.Select(o => new ItemOption { Id = o.Id, Value = o.Value, Param = o.Param }).ToArray();
         return c;
     }
+
+    /// <summary>Puts every field of a Clone back (EconomyCommit's roll-back keeps the objects others hold).</summary>
+    internal void CopyFrom(InventoryItem o)
+    {
+        DbId = o.DbId; Index = o.Index; NameId = o.NameId; Amount = o.Amount; Equip = o.Equip; Identify = o.Identify;
+        Refine = o.Refine; Attribute = o.Attribute; Cards = (int[])o.Cards.Clone(); CrafterCharId = o.CrafterCharId;
+        Options = o.Options.Select(x => new ItemOption { Id = x.Id, Value = x.Value, Param = x.Param }).ToArray();
+        ExpireTime = o.ExpireTime; Favorite = o.Favorite; Bound = o.Bound; UniqueId = o.UniqueId; EquipSwitch = o.EquipSwitch;
+        EnchantGrade = o.EnchantGrade;
+    }
 }

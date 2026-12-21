@@ -203,6 +203,7 @@ public static class CashShop
         if (TradeState.Of(sd).Trading) return Fail(world, sd, 0, CashShopResult.PcState);
         long totalCash = 0, totalWeight = 0;
         var newSlots = 0;
+        var listed = new Dictionary<int, int>(); // item -> quantity of every line so far
         foreach (var (nameid, quantity, tab) in list)
         {
             if (tab < 0 || tab >= (int)CashShopTab.Max) return Fail(world, sd, nameid, CashShopResult.Unknown);
@@ -216,6 +217,12 @@ public static class CashShop
                 case AddCheck.New: newSlots += InventoryOps.IsStackable(id) ? 1 : quantity; break;
                 case AddCheck.OverAmount: return Fail(world, sd, nameid, CashShopResult.OverProductTotalCount);
             }
+            // rathena checks each line alone and finds a stack overflow only while giving, with the points taken
+            // (cashshop.cpp:510, 535, 585); the lines of one item are added up here so it is refused before paying
+            var sum = listed.GetValueOrDefault(nameid) + quantity;
+            listed[nameid] = sum;
+            if (sum > quantity && InventoryOps.IsStackable(id) && CheckAddItem(sd, id, sum) == AddCheck.OverAmount)
+                return Fail(world, sd, nameid, CashShopResult.OverProductTotalCount);
             totalCash += (long)cashItem.Price * quantity;
             totalWeight += (long)id.Weight * quantity;
         }

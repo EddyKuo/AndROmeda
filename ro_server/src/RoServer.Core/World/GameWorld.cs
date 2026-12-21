@@ -103,6 +103,12 @@ public sealed partial class GameWorld(GameData data, IGameClock clock)
     /// <summary>Runs NPC scripts for clicks and OnTouch areas; null until the script host is connected.</summary>
     public Units.INpcScripts? NpcScripts { get; set; }
 
+    /// <summary>
+    /// pc_close_npc (pc.cpp:9726-9766): ends the character's NPC dialog and script. closeButton: flag 1 (the close
+    /// button for an open window); false: flag 2 (nothing is sent). GameApiFacade connects it; a no-op without it.
+    /// </summary>
+    public Action<int, Api.CancelReason, bool> CloseNpc { get; set; } = static (_, _, _) => { };
+
     private RoServer.Core.Social.GuildService? _guilds;
     /// <summary>Guilds of every map (guild.cpp + int_guild.cpp in one world-level service, Social/GuildService.cs).</summary>
     public RoServer.Core.Social.GuildService Guilds => LazyInitializer.EnsureInitialized(ref _guilds, () => new RoServer.Core.Social.GuildService(this));

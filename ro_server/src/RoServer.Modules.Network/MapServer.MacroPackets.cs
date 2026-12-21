@@ -27,7 +27,8 @@ public sealed partial class MapServer
 
     private bool MacroPermitted(Player p, PcPermission permission)
     {
-        if (world.Data.Groups.HasPermission(p.GroupId, permission)) return true;
+        // pc_has_permission (clif.cpp:25130-25354): the group's permissions with @addperm / @rmvperm on top (R6-6)
+        if (p.HasPermission(world.Data.Groups, permission)) return true;
         EnterSequence.DisplayMessage(p, world.Data.Msg(246)); // Your GM level doesn't authorize you to perform this action.
         return false;
     }
@@ -57,7 +58,7 @@ public sealed partial class MapServer
             return _ =>
             {
                 var g = world.Data.Groups;
-                if (!(g.HasPermission(c.Player.GroupId, PcPermission.MacroRegister) && g.HasPermission(c.Player.GroupId, PcPermission.MacroDetect)))
+                if (!(c.Player.HasPermission(g, PcPermission.MacroRegister) && c.Player.HasPermission(g, PcPermission.MacroDetect)))
                 {
                     EnterSequence.DisplayMessage(c.Player, world.Data.Msg(246));
                     return;

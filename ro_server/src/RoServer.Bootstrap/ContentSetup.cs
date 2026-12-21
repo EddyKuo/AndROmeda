@@ -11,6 +11,7 @@ using RoServer.Core.Skills;
 using RoServer.Core.Units;
 using RoServer.Core.World;
 using RoServer.GameApi;
+using RoServer.Npcs;
 using RoServer.Scripting.ContentHost;
 using RoServer.Scripting.Rathena;
 
@@ -146,6 +147,14 @@ public sealed partial class ContentSetup : IPluginWorld, IDisposable
 
         public int TalkingTo(int charId) => legacy?.TalkingTo(charId) ?? 0;
 
-        public void Unloaded(int npcId) => legacy?.Unloaded(npcId);
+        /// <summary>npc_unload of any NPC: the rAthena runtime forgets its events, the content host its id (R6-7).</summary>
+        public void Unloaded(int npcId)
+        {
+            content.Unloaded(npcId);
+            legacy?.Unloaded(npcId);
+        }
+
+        // pc_close_npc: a content click ends through its dialog session (Dialogs.Cancel wakes the handler)
+        public void Close(int charId) => legacy?.Close(charId);
     }
 }

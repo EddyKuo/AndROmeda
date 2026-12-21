@@ -12,6 +12,10 @@ bytes in utf8mb4 columns, so a name is converted with .encode('utf-8').decode('l
 
 Usage: python ro_server/tools/copy_rathena_char.py <rathena userid> <ro_server userid> [--database ro] [--replace]
 Run it while ro_server is stopped (or the account is offline) and the rathena characters are offline.
+
+--replace deletes, on the ro_server account only, the characters that have a copied name or sit in a copied slot,
+with their items and plugin values (plugin_kv scope 2, as CharStore.DeleteAsync); it stops without a change when a
+copied name belongs to a character of another ro_server account (R6-8).
 """
 import argparse
 import subprocess
@@ -88,6 +92,29 @@ def items(rows, owner_sql):
     return sql
 
 
+def replace_sql(aid, existing, names, slots):
+    """The DELETEs of --replace on ro_server account aid.
+
+    existing: (char_id, account_id, name, char_num) of the ro_server characters that have one of the names (stored
+    form) or belong to aid; names: the stored names to be copied; slots: their char_num. Raises SystemExit when a name
+    belongs to another account: deleting it there would take someone else's character.
+    """
+    others = sorted({n for _, acc, n, _ in existing if acc != aid and n in names})
+    if others:
+        shown = ", ".join(n.encode("latin-1").decode("utf-8", "replace") for n in others)
+        sys.exit(f"ro_server: {shown} belong to another account; rename or delete them there first (nothing changed)")
+    gone = sorted({cid for cid, acc, n, num in existing if acc == aid and (n in names or num in slots)})
+    sql = []
+    if gone:
+        ids = ",".join(str(c) for c in gone)
+        sql.append(f"delete from item where char_id in ({ids});")
+        sql.append(f'delete from "char" where account_id={aid} and char_id in ({ids});')
+        sql.append(f"delete from plugin_kv where scope=2 and owner_id in ({ids});")
+    sql.append(f"delete from item where account_id={aid} and container=2;")
+    sql.append(f"delete from account_var where account_id={aid};")
+    return sql
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rathena_user")
@@ -110,12 +137,16 @@ def main():
     aid = int(aid)
 
     sql = ["begin;"]
-    names = [lit(c[3], "name") for c in chars]
-    if a.replace:
-        sql.append(f'delete from item where char_id in (select char_id from "char" where name in ({",".join(names)}));')
-        sql.append(f'delete from "char" where name in ({",".join(names)});')
-        sql.append(f"delete from item where account_id={aid} and container=2;")
-        sql.append(f"delete from account_var where account_id={aid};")
+    if a.replace and chars:
+        names = {c[3].encode("utf-8").decode("latin-1") for c in chars}
+        slots = {int(c[2]) for c in chars}
+        found = psql(a.database, f'select char_id, account_id, encode(convert_to(name, \'LATIN1\'), \'hex\'), char_num from "char" '
+                                 f'where account_id={aid} or name in ({",".join(lit(c[3], "name") for c in chars)})')
+        existing = [(int(cid), int(acc), bytes.fromhex(name).decode("latin-1"), int(num))
+                    for cid, acc, name, num in (line.split("|") for line in found.splitlines() if line)]
+        sql += replace_sql(aid, existing, names, slots)
+    elif a.replace:
+        sql += replace_sql(aid, [], set(), set())
     sql.append(f"update account set sex='{acc[0][1]}' where account_id={aid};")
 
     for c in chars:
