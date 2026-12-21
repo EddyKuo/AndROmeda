@@ -228,7 +228,7 @@ client 可以把原版的 2.5D 地圖換成 3D 模型。斐揚和普隆德拉是
 **repo 裡沒有做好的地圖檔。** 地圖檔含有 twRO 原圖，不能發佈，要用自己的 twRO 資源建出來：
 
 1. 建置時加 `-DRO_BUILD_CITY=ON`，會多出 `ro_city_export`（從 GRF 匯出原版地圖）和 `ro_city_viewer`（檢視器）。
-2. 裝好 Blender 5.3，照 [3D 地圖的使用與建置](docs/2-dev/24-city/242-payon-city-build-and-use.md) §3 跑 `ro_city/blender/` 裡的腳本，輸出 `<地圖名>.glb`。斐揚和普隆德拉可以完整重建；其他地圖需要的貼圖標記檔還沒公開。
+2. 裝好 Blender 5.3，照 [3D 地圖的使用與建置](docs/2-dev/24-city/242-payon-city-build-and-use.md) §3 跑 `ro_city/blender/` 裡的腳本，輸出 `<地圖名>.glb`。斐揚和普隆德拉是手工模型；其他地圖用 `ro_city/blender/labels/` 的貼圖標記（材質種類和晚上會亮的窗、燈）自動加工，`extract_pictures.py` 會從你自己匯出的地圖取出對應的貼圖。
 3. 把 `.glb` 放進 `assets/city/`，或啟動 client 時加 `--city-dir <資料夾>`。
 
 | 操作 | 作用 |

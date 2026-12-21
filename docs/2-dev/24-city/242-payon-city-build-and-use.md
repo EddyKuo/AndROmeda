@@ -87,17 +87,27 @@ python make_textures.py <貼圖資料夾>/made
 
 ### 其他地圖
 
-其他地圖用 `build_town.py` 自動加工：
+其他地圖用 `build_town.py` 自動加工，要先準備一個「貼圖資料夾」`PICTURES`：
 
 ```text
-$blender ... --python refine_pictures.py -- PICTURES TEXTURES REFINED 0 10
-$blender ... --python build_town.py -- <來源資料夾>\geffen_original.glb PICTURES REFINED TEXTURES <輸出資料夾>\geffen.glb --made prontera=<來源資料夾>\prontera_source.json --made payon=<來源資料夾>\payon_source.json --walk <來源資料夾>\geffen.walk
+ro_city_export assets/twro geffen <來源資料夾>
+python extract_pictures.py <來源資料夾> PICTURES
+$blender ... --python refine_pictures.py -- PICTURES <貼圖資料夾>/made REFINED 0 10
+$blender ... --python build_town.py -- <來源資料夾>\geffen_original.glb PICTURES REFINED <貼圖資料夾>/made <輸出資料夾>\geffen.glb --made prontera=<來源資料夾>\prontera_source.json --made payon=<來源資料夾>\payon_source.json --walk <來源資料夾>\geffen.walk
 $blender ... --python check_city.py -- <來源資料夾>\geffen_original.glb <輸出資料夾>\geffen.glb <來源資料夾>\geffen.walk
 ```
 
-`refine_pictures.py` 最後兩個數字是「第幾份、共幾份」，可以同時開好幾個程序分攤。`--made` 讓這張地圖借用斐揚和普隆德拉手工做好的模型，例如路燈和長椅。
+`ro_city/blender/labels/` 是公開的貼圖標記，共 9,964 張：
 
-`PICTURES` 資料夾要放每張貼圖的編號和原版路徑（`index.json`）、材質種類（`marks.json`）和會發光的框（`glow.json`）。材質和窗戶的位置沒辦法靠程式可靠地判斷，這些標記是逐張看圖標出來的，目前還沒有公開，所以這一段暫時沒辦法完整重現。
+| 檔案 | 內容 |
+| --- | --- |
+| `index.json` | 每張貼圖的編號、在 GRF 裡的路徑、是不是地面，以及從哪張地圖取出 |
+| `marks.json` | 材質種類：`stone`、`brick`、`plaster`、`roof`、`wood`、`metal`、`leaf`、`grass`、`water` 等 23 種 |
+| `glow.json` | 晚上會亮的框：左、上、右、下（貼圖寬高的百分比）和種類 `window`、`lamp`、`fire`、`magic`，1,645 張有框 |
+
+材質和窗戶的位置沒辦法靠程式可靠地判斷，這些標記是逐張看圖標出來的。標記裡只有路徑和種類，沒有圖片本身；`extract_pictures.py` 會從你自己匯出的 `<地圖>_original.glb` 取出每張圖，存成 `編號.png`，並把三個標記檔複製過去。所以要先用 `ro_city_export` 匯出要做的地圖，缺哪些地圖它會列出來。匯出時加了 HD 材質包，取出的圖會比較大，框是百分比，所以照樣對得上。拿本專案自己的 945 個匯出檔驗證過：9,964 張全部取得到，其中 9,884 張跟標記時用的圖逐位元組相同，另外 80 張是同一張圖、只差在有沒有用 HD 材質包。
+
+`refine_pictures.py` 最後兩個數字是「第幾份、共幾份」，可以同時開好幾個程序分攤。`--made` 讓這張地圖借用斐揚和普隆德拉手工做好的模型，例如路燈和長椅。
 
 ### 改一個模型
 
