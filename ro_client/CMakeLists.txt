@@ -161,6 +161,10 @@ endif()
 target_include_directories(ro_client SYSTEM PRIVATE ${stb_SOURCE_DIR} ${dr_libs_SOURCE_DIR})
 target_link_libraries(ro_client PRIVATE ro_core SDL3::SDL3 OpenGL::GL)
 target_link_libraries(ro_client PRIVATE ZLIB::ZLIB)
+# Remade 3D cities (../ro_city).
+target_sources(ro_client PRIVATE src/render/map_city.cpp src/render/map_city.hpp
+               src/weather/city_sky.cpp src/weather/city_sky.hpp)
+target_link_libraries(ro_client PRIVATE ro_city)
 if(MSVC)
     target_compile_options(ro_client PRIVATE /utf-8)
 endif()

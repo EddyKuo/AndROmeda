@@ -52,6 +52,10 @@ public:
     bool start(std::string_view kind, int effect, double now_ms);
     // Every weather fades out (the *.stop of ProcessCommand.js /weather off).
     void stop(double now_ms);
+    // city_sky.hpp: whether "Rain" or "Snow" falls (not one fading out), and
+    // the fade out of that one alone.
+    [[nodiscard]] bool running(std::string_view kind) const;
+    void end(std::string_view kind, double now_ms);
     // The map shown; a new name drops all weather (each class keeps _mapName)
     // and starts the map's own one (ScreenEffectManager.startMapflagEffect).
     void enter_map(const std::string& name, double now_ms);

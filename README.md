@@ -12,7 +12,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 > **這是愛好者專案，不是官方產品。** Ragnarok Online 是 Gravity Co., Ltd. 的商標，本專案和 Gravity、twRO 營運商都沒有關係。repo 裡沒有任何遊戲資源（GRF、圖片、音效），要自己從官方下載 twRO。本專案只連自己架的伺服器，**不能也不該拿去連官方伺服器**。截圖裡的遊戲畫面 © Gravity Co., Ltd. & Lee MyoungJin (studio DTDS)。
 
-**想玩**：[最快的開始方式](#最快的開始方式) · [安裝與建置](#安裝與建置) · [使用方法](#使用方法) · [畫面與特效](#畫面與特效的改進)
+**想玩**：[最快的開始方式](#最快的開始方式) · [安裝與建置](#安裝與建置) · [使用方法](#使用方法) · [畫面與特效](#畫面與特效的改進) · [3D 重製地圖](#3d-重製地圖)
 
 **找文件**：[文件總索引](docs/README.md)
 
@@ -23,6 +23,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 | 想做的事 | 需要 | 步驟 |
 | --- | --- | --- |
 | 只逛地圖、看資源 | twRO 資源 | [安裝](#安裝與建置) 1～3，執行 `dist/ro_client.exe --map prontera` |
+| 看 3D 重製地圖 | 再加 Blender 5.3 | 安裝 1～3，再照 [3D 重製地圖](#3d-重製地圖) 自己建出來 |
 | 在自己電腦上玩 | 再加 Docker Desktop | 安裝 1～5，用 rAthena |
 | 試 C# 伺服器、自己寫劇情 | 再加 .NET SDK 10 | 安裝 1～3，再看 [自研伺服器](#自研伺服器-ro_server) |
 
@@ -47,6 +48,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 | 指令按鈕 | 小地圖旁的「指令」按鈕，6 類、50 個 `/` 指令，點一下就送出或填進聊天框 |
 | HD-2D 畫面 | 暗角、冷暖色調、多層光暈、景深、光塵、陽光束、平滑鏡頭、NPC 對話特寫，Alt+F11 一鍵切換 |
 | HD 材質包 | 用 AI 把地圖材質放大 2～4 倍，在自己電腦上產生，遊戲中可以即時開關 |
+| 3D 重製地圖 | 城市、野外、迷宮和室內換成 3D 模型，有日夜、天氣、影子和夜晚的燈光，`/city` 開關。地圖檔要在自己電腦上建，見 [3D 重製地圖](#3d-重製地圖) |
 | 超取樣（SSAA） | 地圖、角色和特效用 1.5、2 或 3 倍解析度畫，再縮回視窗大小，邊緣比較平滑 |
 | 視窗外觀 | 會轉的彩色光框、統一的關閉鈕、可調不透明度、跟著 Windows 顯示縮放 |
 | 冷卻扇形 | 技能冷卻、施放延遲、物品冷卻都畫在快捷列上 |
@@ -72,7 +74,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 `ro_server/` 是用 C#（.NET 10）寫的伺服器，login、char、map 跑在同一個程式裡，資料存在 PostgreSQL。遊戲規則以 rAthena Renewal 為準。遊戲資料和 NPC 腳本直接讀 `upstream/rathena`，協定同樣是 PACKETVER 20260219 Main，所以 `ro_client` 不用改就能連。目前還在開發，正式遊玩請用 rAthena。
 
-目前進度（2026-12-20）：
+目前進度（2026-12-21）：
 
 - 一轉到四轉的技能都做了，其中一部分和 rAthena 同時開起來比對過；做不到的記成可接受的差異並寫明原因（[技能涵蓋](docs/4-status/42-coverage/423-server-skills-coverage.md)）。
 - 普隆德拉、依斯魯得、吉芬、斐揚、夢羅克、艾爾貝塔六個城鎮的 NPC 腳本，自動爬行對話後語句涵蓋率 84.8%、分支 73.2%。
@@ -80,7 +82,11 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 - 每個職業從初心者到四轉的流程都能自動走一遍，步驟和截圖在 [轉職總覽](docs/1-guide/11-job-change/111-job-change-basics.md)。四轉多半還沒有劇情任務，用 GM 指令轉職；生命締造者的任務是本專案自己寫的。
 - 商城有 2,304 件商品（服飾、租借箱、卷軸、消耗品、坐騎用韁繩），每件 1 點，清單可以自己改，見 [測試商店](docs/1-guide/105-test-shops.md) §6。
 - 角色欄位數、起始道具、倉庫大小、經驗與掉寶倍率等都是設定值，不用改程式，見 [使用說明](docs/1-guide/102-ro-server-quickstart.md) §7。
-- 自動測試約 6,210 個（Core、Integration、GameApi、Scripting、Protocol 等專案），都在本機跑。
+- NPC 對話照 rAthena 處理：任何一步按 Esc 或關閉都會結束，死亡、重生和閒置太久也會結束，角色不會卡住不能動。
+- 騎商城坐騎時不能用技能和普通攻擊，騎狼只能用狼的技能，跟 rAthena 相同。
+- 商城、限量商店和輪盤任何一步失敗都整筆還原，不會只扣錢不給東西。
+- 關機時先關掉連線，等玩家最後的動作和跨地圖交易存好，才做最後一次存檔；連接埠被占用時立刻停下並顯示原因。
+- 自動測試約 6,290 個（Core、Integration、GameApi、Scripting、Protocol 等專案），都在本機跑。
 
 啟動方式（先做完[安裝與建置](#安裝與建置)的 1～3，另外要 .NET SDK 10.0.405 以上和 Docker Desktop）：
 
@@ -186,6 +192,52 @@ dist/ro_client.exe --online --host 127.0.0.1 --port 7900
 - **99 級光環**：完整、簡化、關閉三種。
 - **高解析度**：介面跟著 Windows 顯示縮放，文字用 TrueType 畫，高 DPI 螢幕也清楚。
 - **多重取樣抗鋸齒**：模型和地形邊緣比較平滑，開後處理時也保留。
+
+### 3D 重製地圖
+
+client 可以把原版的 2.5D 地圖換成 3D 模型。斐揚和普隆德拉是逐一手工重做的，其他城市、野外、迷宮和室內由程式拿原版模型和貼圖加工：圓的地方變圓、牆面加上凹凸和細紋、樹多長葉子、牆角變暗，晚上窗戶和燈會亮。造型、顏色和招牌都照原版。
+
+換掉的只有畫面，走路、點擊、NPC 和傳點照原本的地圖，伺服器不用改，rAthena 和 ro_server 都能連。
+
+每組圖左邊是原版，右邊是 3D 版，同一個位置、同一個時間，都在 client 裡截的：
+
+斐揚（手工重做）：屋頂瓦片、石牆、樹和籬笆都換成立體模型，地面多了草和泥土的細節。
+
+![斐揚：原版與 3D 版](docs/images/city_payon.jpg)
+
+普隆德拉（手工重做）：噴水池、花圃和路燈重做，石板地面變得較舊、有凹凸。
+
+![普隆德拉：原版與 3D 版](docs/images/city_prontera.jpg)
+
+野外 `prt_fild08`（自動加工）：樹冠變成一整團受光，草地和小路有細紋。
+
+![普隆德拉野外：原版與 3D 版](docs/images/city_field.jpg)
+
+迷宮 `pay_dun00`（自動加工）：岩壁和地面加上凹凸，照原版地圖的光源打光。
+
+![斐揚迷宮：原版與 3D 版](docs/images/city_dungeon.jpg)
+
+室內 `prt_church`（自動加工）：固定燈光、黑色天空，燭台在地上照出光。
+
+![普隆德拉教堂：原版與 3D 版](docs/images/city_church.jpg)
+
+日夜和天氣：左邊是斐揚晚上 9 點，右邊是下午 4 點下雨。
+
+![斐揚的夜晚與雨天](docs/images/city_night_rain.jpg)
+
+**repo 裡沒有做好的地圖檔。** 地圖檔含有 twRO 原圖，不能發佈，要用自己的 twRO 資源建出來：
+
+1. 建置時加 `-DRO_BUILD_CITY=ON`，會多出 `ro_city_export`（從 GRF 匯出原版地圖）和 `ro_city_viewer`（檢視器）。
+2. 裝好 Blender 5.3，照 [3D 地圖的使用與建置](docs/2-dev/24-city/242-payon-city-build-and-use.md) §3 跑 `ro_city/blender/` 裡的腳本，輸出 `<地圖名>.glb`。斐揚和普隆德拉可以完整重建；其他地圖需要的貼圖標記檔還沒公開。
+3. 把 `.glb` 放進 `assets/city/`，或啟動 client 時加 `--city-dir <資料夾>`。
+
+| 操作 | 作用 |
+| --- | --- |
+| `/city`、`/city on`、`/city off` | 切換 3D 版和原版；畫質視窗的「3D 重製城市」是同一個設定，會記住 |
+| `/sky` | 時間和天氣：`/sky fast` 一天縮成 1 分鐘，`/sky 18:30` 停在傍晚，`/sky rain` 下雨。見 [日夜與天氣](docs/2-dev/24-city/243-sky-and-weather.md) |
+| `ro_city_viewer <地圖>.glb --original <地圖>_original.glb` | 單獨看一張地圖，`Tab` 切換原版，`1` `2` `3` 換鏡頭 |
+
+遊戲中一天是 30 分鐘，太陽東升西落，影子跟著轉。室內和迷宮照原版地圖檔的光源，用固定燈光和黑色天空。
 
 ## 安裝與建置
 

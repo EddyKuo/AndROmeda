@@ -269,6 +269,16 @@ void Weather::stop(double now) {
     dust_command_ = beams_command_ = false; // hd2d phase 2: they fade out (options keep theirs)
 }
 
+bool Weather::running(std::string_view kind) const {
+    if (kind == "Snow") return snow_ && snow_->end_ms < 0;
+    return kind == "Rain" && rain_ && rain_->end_ms < 0;
+}
+
+void Weather::end(std::string_view kind, double now) {
+    if (!running(kind)) return;
+    (kind == "Snow" ? snow_->end_ms : rain_->end_ms) = now + fadeout_tail_ms;
+}
+
 void Weather::hold(std::string_view kind, int effect) {
     // One per kind; Sakura keeps the latest look (EF_SAKURA or EF_MAPLE).
     std::erase_if(held_, [&](const auto& h) { return h.first == kind; });

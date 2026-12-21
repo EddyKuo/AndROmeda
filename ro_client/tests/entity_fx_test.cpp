@@ -281,6 +281,20 @@ int main() {
         const auto matched = KeyBindings{}.match({SDLK_F9, true, false, false});
         check(matched && matched == KeyBindings::find("MobElements"), "Alt+F9");
     }
+    // Remade 3D cities: on by default, /city, saved.
+    {
+        GraphicsOptions g;
+        std::string reply;
+        check(g.remade_city, "remade cities are on by default");
+        check(graphics_option::apply_command("/city", g, reply) && !g.remade_city && reply == "3D 重製城市：關", "/city toggles");
+        check(graphics_option::apply_command("/city off", g, reply) && !g.remade_city, "/city off stays off");
+        Preferences prefs;
+        graphics_option::store(prefs, g);
+        GraphicsOptions back;
+        graphics_option::load(prefs, back);
+        check(!back.remade_city, "the city switch survives a restart");
+        check(!graphics_option::apply_command("/city maybe", g, reply), "/city with another word passes");
+    }
     // smooth58: the unit sprite smoothing switch (pixel_perfect off = smooth).
     {
         GraphicsOptions g;

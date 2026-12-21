@@ -24,6 +24,9 @@ struct GraphicsOptions {
     // Alt+F10 and /smooth (toggle_smooth_sprites); the key stays pixelPerfectSprites.
     bool pixel_perfect = true;
     bool mob_elements = true; // this client's own: element icons over monsters (339-mob-elements.md), Alt+F9, /element
+    bool remade_city = true;  // this client's own: a map's remade 3D city when it has one (map_city.hpp), /city
+    bool city_sky = true;     // day, night and weather over those (weather/city_sky.hpp), /sky
+    bool city_smooth = true;  // those maps drawn twice as fine and averaged (supersample.hpp)
     bool performance = false; // performanceMode: scene at 75 %, units and effects past view_area cells skipped
     int view_area = 14;       // 4..20
     bool bloom = false;
@@ -124,11 +127,11 @@ public:
         camera_shake, fov,
         // hd2d phase 2
         dof, dof_strength, dof_aperture, dof_tilt, ambient_dust, ambient_beams, ambient_auto,
-        mob_elements
+        mob_elements, remade_city, city_sky, city_smooth
     };
     ui::Panel panel;
     GraphicsOptions options;
-    GraphicsOptionWindow() { panel.place = {false, 460, 120}; }
+    GraphicsOptionWindow() { panel.place = {false, 460, 50}; }
 
     // game_windows.cpp hooks (as world_info).
     bool command(const std::string& line, std::string& reply);

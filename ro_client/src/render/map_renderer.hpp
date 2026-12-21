@@ -1,6 +1,7 @@
 #pragma once
 
 #include "app/hd_pack.hpp"
+#include "render/map_city.hpp"
 #include "render/map_fog.hpp"
 #include "render/map_occluder_fade.hpp"
 #include "render/map_water.hpp"
@@ -89,9 +90,31 @@ public:
     // hd2d: the placed models' triangles (line_of_sight.hpp).
     [[nodiscard]] const line_of_sight::Scene& line_of_sight() const { return line_of_sight_; }
     void draw_faded(const Mat4& projection, const Mat4& view);
+    // map_city.hpp: the map's remade 3D city, drawn in place of the terrain,
+    // models and water while it is switched on and its file is read.
+    void set_city(const std::filesystem::path& file) { city_ = std::make_unique<MapCity>(file); }
+    void set_city_enabled(bool on) { city_on_ = on; }
+    // The time of day and weather over the city (city_sky.hpp); it must last
+    // until the next call. Null: none.
+    void set_city_sky(const ro_city::Sky* sky) { city_sky_ = sky; }
+    // The light at this place on the sprites and unit models drawn from now
+    // on, so that they fit a dark city; nullopt: as they are.
+    // `casts`: they throw the sun's shadow too, in the next frame: the
+    // shadows are drawn with the city, before the units of this one.
+    void light_units_at(const std::optional<Vec3>& place, bool casts = false) {
+        unit_casts_ = place && casts && city_drawn_;
+        unit_light_ = place && city_drawn_ && city_sky_ ? city_->light_on(*place) : Vec3{1, 1, 1};
+    }
+    // The light of the town's sky now, high over a place; 1 where no town is drawn.
+    [[nodiscard]] Vec3 sky_light(const Vec3& place) const {
+        return city_drawn_ && city_sky_ ? city_->light_on({place[0], place[1] + 300, place[2]}) : Vec3{1, 1, 1};
+    }
+    [[nodiscard]] bool has_city() const { return city_ != nullptr; }
+    [[nodiscard]] bool city_drawn() const { return city_drawn_; } // by the last draw()
     [[nodiscard]] const OccluderFade& occluder_fade() const { return occluder_; }
     // A unit's ground shadow (data/sprite/shadow.spr): like draw_billboard
     // but without depth writes, so the unit drawn next stays on top.
+    // Fainter in a remade city with a sun, whose shadow tells the hour.
     void draw_shadow(const Mat4& projection, const Mat4& view, Vec3 feet, const ro::RasterImage& image, float scale);
     // Character sprite, origin at the feet; scale is world units per sprite pixel.
     // render-gaps (effect_order.hpp): later draws write their depth this many
@@ -238,7 +261,7 @@ private:
     void build_model(std::size_t asset, double time_ms, std::vector<float>& vertices, std::vector<Batch>& batches);
     void update_animated_models();
     void billboard(const Mat4& projection, const Mat4& view, Vec3 feet, const ro::RasterImage& image, float scale,
-                   bool depth_write);
+                   bool depth_write, float strength = 1);
     void apply_fog(bool on);
     // u_model and its normal matrix (review client#9 (1)); program_ in use.
     void set_model(const Mat4& model);
@@ -276,6 +299,12 @@ private:
     std::vector<Mesh> models_;
     std::vector<AnimatedModel> animated_;
     std::unique_ptr<MapWater> water_;
+    std::unique_ptr<MapCity> city_;
+    const ro_city::Sky* city_sky_ = nullptr;
+    bool unit_casts_ = false;
+    Vec3 unit_light_{1, 1, 1};
+    bool city_on_ = true, city_drawn_ = false;
+    MapCity::View city_view(const Mat4& projection, const Mat4& view) const;
     std::optional<MapFog> fog_;
     bool fog_enabled_ = true;
     float fog_shift_ = 0; // hd2d phase 2: set_fog_shift

@@ -153,6 +153,8 @@ struct Options {
     // fills hd_packs.
     std::optional<bool> hd_pack;
     std::string hd_pack_dir;
+    std::vector<std::string> sky; // --sky "18:30;rain": /sky lines (weather/city_sky.hpp)
+    std::string city_dir; // --city-dir DIR, else assets/city: remade 3D cities (render/map_city.hpp)
     std::vector<std::string> hd_packs;
     std::string font;
     ro::net::Account account;

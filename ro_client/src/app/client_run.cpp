@@ -2,6 +2,7 @@
 // game (ClientApp). The part of the old main.cpp run() before the game.
 #include "app/client_app.hpp"
 #include "app/hd_pack.hpp"
+#include "render/map_city.hpp"
 #include "world/mount_check.hpp"
 #include "net/online_dispatch.hpp"
 
@@ -49,6 +50,7 @@ int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char
         hd_pack::mount(packs);
         for (const auto& pack : hd_pack::packs()) std::cerr << "HD pack " << pack << '\n'; // the ones mounted
     }
+    MapCity::set_folder(std::filesystem::path(reinterpret_cast<const char8_t*>(options.city_dir.c_str())));
     if (!options.mount_check.empty()) return mount_check(options.appearance, files, options.mount_check);
 
     // The window opens first: the login runs on its screen (login_screen.hpp)

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "weather/city_sky.hpp"
 #include "weather/night.hpp"
 #include "weather/sky.hpp"
 #include "weather/weather_sound.hpp"
@@ -24,6 +25,7 @@ public:
     explicit WeatherExtra(std::uint32_t device) : sound_(device) {}
 
     Sky sky;
+    CitySky city_sky; // day, night and weather over a remade 3D city
 
     // A typed chat line: when it is /weather, acts on it and returns the
     // reply for the chat; nullopt for other lines.

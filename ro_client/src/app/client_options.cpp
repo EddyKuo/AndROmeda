@@ -54,13 +54,15 @@ void usage() {
                  "                 [--control FILE] [--control-mode observe|input] [--event-log FILE]\n"
                  "                 [--walk-trace FILE] [--walk-test \"down X,Y;wait MS;move X,Y;up;click X,Y;quit\"]\n"
                  "                 [--no-smooth-camera] [--no-msaa] [--graphics \"vignette on;fov 24\"] [--gpu-timing] [--post-bench N]\n"
-                 "                 [--hd-pack on|off] [--hd-pack-dir DIR]\n"
+                 "                 [--hd-pack on|off] [--hd-pack-dir DIR] [--city-dir DIR] [--sky \"18:30;rain\"]\n"
                  "Sources are mounted in increasing priority. Without sources, assets/twro/*.grf and\n"
                  "appearance_db.json (or build/appearance_db.json) are looked up beside the program,\n"
                  "in its parent folders and in the working directory.\n"
                  "HD texture packs (*.grf in assets/hd, or --hd-pack-dir) are read before every other\n"
                  "source for map and model textures when switched on (--hd-pack on, or the settings\n"
                  "window, which switches the shown map at once); they are off by default.\n"
+                 "Remade 3D cities (<map>.glb in assets/city, or --city-dir) are drawn in place of the\n"
+                 "map's own models; /city or the graphics window switches them.\n"
                  "--online logs in to rathena and enters the selected character's map instead of --map;\n"
                  "the packet length table (packet_lengths_20260219.txt, or protocol/ in a source tree)\n"
                  "is looked up the same way. Left click walks, right drag rotates, the wheel zooms,\n"
@@ -285,10 +287,10 @@ std::optional<Options> parse(int argc, char** argv) {
         else if (arg == "--walk-test") options.walk_test = value();   // mouse-walk
         else if (arg == "--no-smooth-camera") options.smooth_camera = false; // mouse-walk
         else if (arg == "--no-msaa") options.msaa = false; // hd_pack.hpp coverage_cutoff checks
-        else if (arg == "--graphics") { // hd2d
+        else if (arg == "--graphics" || arg == "--sky") { // hd2d; city_sky.hpp
             std::stringstream lines(value());
             for (std::string line; std::getline(lines, line, ';');) {
-                if (!line.empty()) options.graphics.push_back(line);
+                if (!line.empty()) (arg == "--sky" ? options.sky : options.graphics).push_back(line);
             }
         } else if (arg == "--gpu-timing" || arg == "--post-bench") { // hd2d
             if (arg == "--post-bench") options.post_bench = std::stoi(value()); // hd2d phase 2
@@ -314,7 +316,8 @@ std::optional<Options> parse(int argc, char** argv) {
             if (mode != "on" && mode != "off") throw std::invalid_argument("--hd-pack: on or off");
             options.hd_pack = mode == "on";
         }
-        else if (arg == "--hd-pack-dir") options.hd_pack_dir = value();
+        // One branch for both: MSVC allows no deeper else-if chain (C1061).
+        else if (arg == "--hd-pack-dir" || arg == "--city-dir") (arg == "--city-dir" ? options.city_dir : options.hd_pack_dir) = value();
         else if (arg == "--help" || arg == "-h") return std::nullopt;
         else options.sources.push_back(arg);
     }
@@ -367,6 +370,9 @@ void discover(Options& options) {
             for (const auto& pack : hd_pack::find_packs(base / std::filesystem::path(hd_pack::folder))) {
                 options.hd_packs.push_back(utf8(pack));
             }
+        }
+        if (options.city_dir.empty() && std::filesystem::is_directory(base / "assets" / "city", error)) {
+            options.city_dir = utf8(base / "assets" / "city");
         }
         if (options.appearance.empty()) {
             for (const auto& candidate : {base / "appearance_db.json", base / "build" / "appearance_db.json"}) {

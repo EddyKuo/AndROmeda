@@ -178,6 +178,7 @@ void Sky::draw(const Mat4& projection, const Mat4& view, MapRenderer& renderer, 
     }
     // SpriteRenderer size 500 pixels (xSize 5: pixel / 35 cells).
     const float half = 500.0f / 35 * cell / 2;
+    const auto light = renderer.sky_light(hero);
     std::array<std::vector<float>, 7> vertices;
     for (auto& c : clouds_) {
         float opacity;
@@ -192,8 +193,9 @@ void Sky::draw(const Mat4& projection, const Mat4& view, MapRenderer& renderer, 
         if (opacity <= 0) continue;
         const auto e = transform(view, {c.pos[0] * cell, c.pos[2] * cell, c.pos[1] * cell, 1});
         auto& out = vertices[std::size_t(std::clamp(c.sprite, 0, 6))];
+        // Not in the original: by night over a remade town its clouds are dark too.
         const auto put = [&](float dx, float dy, float u, float v) {
-            out.insert(out.end(), {e[0] + dx, e[1] + dy, e[2], u, v, cloud_color_[0], cloud_color_[1], cloud_color_[2], opacity});
+            out.insert(out.end(), {e[0] + dx, e[1] + dy, e[2], u, v, cloud_color_[0] * light[0], cloud_color_[1] * light[1], cloud_color_[2] * light[2], opacity});
         };
         put(-half, half, 0, 0);
         put(half, half, 1, 0);

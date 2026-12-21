@@ -23,7 +23,7 @@ void GraphicsOptionWindow::refresh(const TextRenderer& text) {
     drawn_tab_ = tab_;
     const auto& g = options;
     constexpr int w = 340, row = 24;
-    const int rows = tab_ == 0 ? 6 : tab_ == 1 ? 24 : 21;
+    const int rows = tab_ == 0 ? 6 : tab_ == 1 ? 26 : 21;
     panel.begin(text, w, title_h + 8 + 28 + rows * row + 8, "畫面設定", "/graphics");
     int y = title_h + 8;
     panel.button(text, pad, y, 80, 22, "基本", tab, 0, true, tab_ == 0);
@@ -92,6 +92,9 @@ void GraphicsOptionWindow::refresh(const TextRenderer& text) {
     // so 開 means smooth; the button still flips pixel_perfect.
     toggle_row("人物平滑（Alt+F10）", !g.pixel_perfect, pixel_perfect);
     toggle_row("魔物屬性圖示（Alt+F9）", g.mob_elements, mob_elements);
+    toggle_row("3D 重製城市", g.remade_city, remade_city);
+    toggle_row("  日夜與天氣（/sky）", g.city_sky, city_sky);
+    toggle_row("  3D 城市反鋸齒（2x）", g.city_smooth, city_smooth);
     toggle_row("Bloom 光暈", g.bloom, bloom);
     slider_row(bloom_intensity, g.bloom);
     toggle_row("Blur 周邊模糊", g.blur, blur);

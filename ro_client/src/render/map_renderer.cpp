@@ -389,7 +389,12 @@ void MapRenderer::init(const ro::MapScene& map) {
     for (std::size_t i = 0; i < map.scene.models.size(); ++i) {
         const auto asset = i < map.placement_assets.size() ? map.placement_assets[i] : std::nullopt;
         if (!asset || !mesh_of_asset[*asset]) continue;
-        const auto matrix = ro::map_model_transform(map.ground, map.scene.models[i], map.model_assets[*asset]);
+        ro::ModelMatrix matrix;
+        try {
+            matrix = ro::map_model_transform(map.ground, map.scene.models[i], map.model_assets[*asset]);
+        } catch (const std::exception&) {
+            continue; // four ponds of t_garden have a place that is not a number; the rest of the map is fine
+        }
         Mat4 model;
         std::copy(matrix.begin(), matrix.end(), model.begin());
         instances_.push_back({*mesh_of_asset[*asset], model});
@@ -644,18 +649,42 @@ void MapRenderer::apply_fog(bool on) {
 }
 
 std::optional<MapFog> MapRenderer::fog() const {
-    if (!fog_ || fog_shift_ == 0) return fog_;
+    auto shifted = fog_;
+    if (shifted && city_drawn_ && city_sky_) {
+        // The table's colour is one hour's. Here it is the sky's, further off.
+        shifted->color = city_->haze();
+        shifted->start = std::max(shifted->start, 0.6f);
+        shifted->end = std::max(shifted->end, 1.0f) + 0.6f;
+    }
+    if (!shifted || fog_shift_ == 0) return shifted;
     // hd2d phase 2: fog_amount's depth is f (d / 5 - n) / (f - n) with n 1,
     // f 1000 (map_fog.cpp), linear in the eye depth d, so a depth shift S is
     // near and far lowered by S / 5 * 1000 / 999, in the table's fractions
     // divided by 240.
-    auto shifted = *fog_;
     const float k = fog_shift_ / 5 * 1000.0f / 999.0f / 240;
-    shifted.start -= k, shifted.end -= k;
+    shifted->start -= k, shifted->end -= k;
     return shifted;
 }
 
+MapCity::View MapRenderer::city_view(const Mat4& projection, const Mat4& view) const {
+    MapCity::View out{projection, view, time_ms_};
+    for (std::size_t i = 0; i < 3; ++i) { // night.cpp moves env_ from this
+        const float day = 1 - (1 - diffuse_[i]) * (1 - ambient_[i]);
+        if (day > 0) out.light[i] = env_[i] / day;
+    }
+    if (fog_enabled_) out.fog = fog();
+    out.fade = &occluder_;
+    out.models = !hide_models;
+    out.sky = city_sky_;
+    return out;
+}
+
 void MapRenderer::draw_water(const Mat4& projection, const Mat4& view) {
+    if (city_drawn_) {
+        city_->draw_water(city_view(projection, view));
+        glUseProgram(program_);
+        return;
+    }
     if (!water_) return;
     std::optional<MapFog> fog;
     if (fog_enabled_) fog = this->fog();
@@ -686,7 +715,7 @@ void MapRenderer::draw_models() {
 void MapRenderer::draw_faded(const Mat4& projection, const Mat4& view) {
     // Models.js / AnimatedModels.js renderFaded: only the fade capsule,
     // translucent, depth tested without depth writes (OccluderFade.renderBlend).
-    if (!occluder_.needs_blend_pass()) return;
+    if (city_drawn_ || !occluder_.needs_blend_pass()) return; // the city fades in draw()
     glUseProgram(program_);
     apply_fog(true);
     glUniformMatrix4fv(u_projection_, 1, GL_FALSE, projection.data());
@@ -711,6 +740,8 @@ void MapRenderer::draw(const Mat4& projection, const Mat4& view) {
     stats_.draw_calls = 0;
     update_animated_models();
     occluder_.begin_frame(view, steady_ms_);
+    city_drawn_ = city_ && city_on_ && city_->draw(city_view(projection, view));
+    if (city_drawn_) stats_.draw_calls += city_->stats().draw_calls;
     glUseProgram(program_);
     apply_fog(true);
     apply_occluder(occluder_mode::off);
@@ -738,7 +769,7 @@ void MapRenderer::draw(const Mat4& projection, const Mat4& view) {
     glUniform1i(u_use_tile_color_, tile_color_ != 0);
     gl::glActiveTexture(GL_TEXTURE2);
     glBindTexture(GL_TEXTURE_2D, tile_color_ ? tile_color_ : white_);
-    draw_mesh(terrain_);
+    if (!city_drawn_) draw_mesh(terrain_);
 
     glUniform1i(u_use_tile_color_, 0);
     glUniform1i(u_use_lightmap_, 0);
@@ -761,7 +792,7 @@ void MapRenderer::draw(const Mat4& projection, const Mat4& view) {
         glDisable(GL_BLEND);
         glUniform1i(u_coverage_, 1);
     }
-    draw_models();
+    if (!city_drawn_) draw_models();
     if (coverage) {
         glUniform1i(u_coverage_, 0);
         glDisable(GL_SAMPLE_ALPHA_TO_COVERAGE);
@@ -1060,17 +1091,18 @@ void MapRenderer::set_depth_pull(float units) {
 
 void MapRenderer::draw_billboard(const Mat4& projection, const Mat4& view, Vec3 feet, const ro::RasterImage& image,
                                  float scale) {
+    if (unit_casts_) city_->cast_shadow(feet, image, scale);
     billboard(projection, view, feet, image, scale, true);
 }
 
 void MapRenderer::draw_shadow(const Mat4& projection, const Mat4& view, Vec3 feet, const ro::RasterImage& image,
                               float scale) {
     // EntityRender.js: the shadow is depth tested but does not write depth.
-    billboard(projection, view, feet, image, scale, false);
+    billboard(projection, view, feet, image, scale, false, city_drawn_ && city_sky_ ? 0.4f : 1.f);
 }
 
 void MapRenderer::billboard(const Mat4& projection, const Mat4& view, Vec3 feet, const ro::RasterImage& image,
-                            float scale, bool depth_write) {
+                            float scale, bool depth_write, float strength) {
     if (!image.image.width || !image.image.height) return;
     // Build the quad in eye space so it always faces the camera; pull it a few
     // units towards the camera so it does not sink into slopes (the PRD's
@@ -1109,7 +1141,7 @@ void MapRenderer::billboard(const Mat4& projection, const Mat4& view, Vec3 feet,
     set_model(id);
     glUniform1i(u_lit_, 0);
     glUniform1i(u_use_lightmap_, 0);
-    glUniform4f(u_tint_, 1, 1, 1, 1);
+    glUniform4f(u_tint_, unit_light_[0], unit_light_[1], unit_light_[2], strength);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     gl::glActiveTexture(GL_TEXTURE0);

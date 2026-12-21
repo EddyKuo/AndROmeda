@@ -141,6 +141,7 @@ void enter(World& world, const ro::Vfs& files, const std::string& name) {
         [&] {
             auto built = std::make_unique<MapRenderer>(files, *map);
             built->set_map_fog(load_map_fog(files, name));
+            if (const auto city = MapCity::file_of(map_files_of(files, name))) built->set_city(*city); // map_city.hpp
             return built;
         },
         [&](bool with_hd) {
@@ -153,6 +154,7 @@ void enter(World& world, const ro::Vfs& files, const std::string& name) {
             } restore{setting};
             auto built = std::make_unique<MapRenderer>(files, *world.map);
             built->set_map_fog(load_map_fog(files, world.name));
+            if (const auto city = MapCity::file_of(map_files_of(files, world.name))) built->set_city(*city);
             if (!with_hd) std::cerr << "HD pack: " << world.name << " drawn again without the pack\n";
             return built;
         });

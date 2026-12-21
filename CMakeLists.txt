@@ -58,6 +58,14 @@ if(RO_BUILD_CLIENT)
     add_subdirectory(ro_client)
 endif()
 
+# Cities made in Blender (docs/2-dev/24-city/241-payon-city-plan.md): the loader
+# and renderer are part of ro_client; this adds their viewer and the exporter
+# for the original maps.
+option(RO_BUILD_CITY "Build the 3D city viewer (ro_city)" OFF)
+if(RO_BUILD_CITY OR RO_BUILD_CLIENT)
+    add_subdirectory(ro_city)
+endif()
+
 install(PROGRAMS tools/datagen/build_appearance.py DESTINATION .)
 # The packet length table ro_client and ro_connect_test load from beside the
 # program (tools/datagen/gen_packet_lengths.py, docs/2-dev/21-client/213-packet-table.md section 7).

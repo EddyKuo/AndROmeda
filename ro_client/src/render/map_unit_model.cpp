@@ -58,7 +58,7 @@ void MapRenderer::draw_unit_model(const Mat4& projection, const Mat4& view, cons
     glUniform3f(u_diffuse_, diffuse_[0], diffuse_[1], diffuse_[2]);
     glUniform3f(u_ambient_, ambient_[0], ambient_[1], ambient_[2]);
     glUniform3f(u_env_, env_[0], env_[1], env_[2]);
-    glUniform4f(u_tint_, tint[0], tint[1], tint[2], tint[3]);
+    glUniform4f(u_tint_, tint[0] * unit_light_[0], tint[1] * unit_light_[1], tint[2] * unit_light_[2], tint[3]);
     apply_fog(true);
     glEnable(GL_DEPTH_TEST);
     glDepthMask(GL_TRUE);

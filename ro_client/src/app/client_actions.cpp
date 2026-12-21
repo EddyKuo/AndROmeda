@@ -571,6 +571,15 @@ void ClientApp::send_typed(const std::string& line) {
         online->chat_lines.push_back({*reply, ro::Rgba{200, 220, 255, 255}});
         return;
     }
+    if (auto& g = game_windows.graphics.options; line.starts_with("/sky")) {
+        std::string reply;
+        const bool was = g.city_sky;
+        if (weather_extra.city_sky.command(line, g.city_sky, reply)) {
+            if (was != g.city_sky) ++g.version;
+            online->chat_lines.push_back({reply, ro::Rgba{200, 220, 255, 255}});
+            return;
+        }
+    }
     // target-snap: ProcessCommand.js snap / itemsnap (msgstringtable 271 / 276).
     if (auto& s = game_windows.settings; const auto reply = target_snap::command(line, s.snap, s.item_snap, &online->messages)) {
         ++s.version;

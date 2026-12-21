@@ -107,6 +107,11 @@ void ClientApp::init() {
         }
     }
     // hd2d: --graphics "vignette on;fov 24" (client_options.hpp), over the preferences.
+    for (const auto& line : options.sky) {
+        std::string reply;
+        weather_extra.city_sky.command("/sky " + line, game_windows.graphics.options.city_sky, reply);
+        std::cerr << reply << '\n';
+    }
     for (const auto& line : options.graphics) {
         std::string reply;
         if (!graphics_option::apply_command("/graphics " + line, game_windows.graphics.options, reply)) {

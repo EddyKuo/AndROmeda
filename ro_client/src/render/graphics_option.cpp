@@ -87,6 +87,13 @@ bool graphics_option::apply_command(const std::string& line, GraphicsOptions& g,
         if (!key.empty()) g.mob_elements = key == "off"; // flipped below
         return toggle_mob_elements(g, reply);
     }
+    if (verb == "/city") { // this project's own command: the remade 3D city (map_city.hpp)
+        if (!value.empty() || (!key.empty() && key != "on" && key != "off")) return false;
+        g.remade_city = key.empty() ? !g.remade_city : key == "on";
+        ++g.version;
+        reply = g.remade_city ? "3D 重製城市：開" : "3D 重製城市：關";
+        return true;
+    }
     if (verb != "/graphics" || key.empty()) return false;
     const bool on = value == "on" || value == "1" || value == "true";
     bool done = false;

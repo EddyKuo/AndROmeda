@@ -120,6 +120,8 @@ Fetched or found at build time; not stored in this repository.
 | zlib | zlib | <https://zlib.net> |
 | nlohmann/json | MIT | <https://github.com/nlohmann/json> |
 | stb (stb_image, stb_image_write, stb_truetype) | MIT or Public Domain | <https://github.com/nothings/stb> |
+| cgltf (ro_city) | MIT | <https://github.com/jkuhlmann/cgltf> |
+| Dear ImGui (ro_city_viewer) | MIT | <https://github.com/ocornut/imgui> |
 | dr_libs (dr_mp3) | Unlicense or MIT-0 | <https://github.com/mackron/dr_libs> |
 | libwebp (optional) | BSD-3-Clause, with a patent grant | <https://chromium.googlesource.com/webm/libwebp> |
 | Lua 5.1.5 (tools only) | MIT | `lundump.c` is patched at build time (`tools/CMakeLists.txt`) |

@@ -17,6 +17,7 @@
 | --- | --- |
 | `ro_core/` | 檔案格式與通訊協定：GRF、GAT、RSW／RSM、SPR／ACT、外觀表、封包。`include/ro/` 公開標頭、`src/` 實作、`tests/` |
 | `ro_client/` | SDL3 遊戲 client，見 §3 |
+| `ro_city/` | Blender 重製城市的讀檔與繪圖函式庫（client 也用）、檢視器 `viewer/`、匯出工具 `export/`、Blender 腳本 `blender/`，見 [242](../24-city/242-payon-city-build-and-use.md) |
 | `ro_studio/` | Qt 6 資源檢視器與紙娃娃，`src/` |
 | `tools/` | 工具，見 §4 |
 | `server/` | 本機 rathena 的 Docker 設定與自訂 NPC |
@@ -27,7 +28,7 @@
 | --- | --- | --- |
 | `app/` | 35 | 程式進入點 `main.cpp`、`ClientApp`（`client_*.cpp`）、命令列選項、偏好設定、按鍵設定、攝影機、滑鼠走路、模組介面（`client_module.hpp`、`module_check.cpp`） |
 | `net/` | 23 | `Online`（`online.hpp`）與封包處理檔 `online_*.cpp`、封包分派表、伺服器時間 |
-| `render/` | 29 | OpenGL、文字、地圖繪製（`map_*`）、`render_*.cpp`、陰影、後製、畫質選項 |
+| `render/` | 29 | OpenGL、文字、地圖繪製（`map_*`，重製城市在 `map_city.*`）、`render_*.cpp`、陰影、後製、畫質選項 |
 | `world/` | 25 | `World`、角色圖層、動作時間軸、坐騎、武器外觀、手推車、地圖別名、`weapon_action_table.inc` |
 | `effects/` | 45 | 效果佇列與排序、STR／SPR／FUNC 效果、身體效果、`fx_procedural`，以及 `fx_prims/`（程式繪製的效果，移植自 rustnarok-client） |
 | `weather/` | 16 | 天氣、雨、閃電、天空、夜晚、天氣音效、`/weather` 指令 |

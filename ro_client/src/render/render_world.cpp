@@ -8,6 +8,7 @@
 #include "world/unit_labels.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <ctime>
 #include <iostream>
@@ -21,7 +22,12 @@ void ClientApp::render_map() {
     post_process.begin(pixel_w, pixel_h, game_windows.graphics.options); // entity-fx: scene buffer
     // hd-render x hd2d: Supersample::finish() clears the scene's depth, which the
     // depth of field reads (post_process.cpp uDepth), so no supersampling while it is on.
-    supersample.begin(game_windows.graphics.options.dof ? supersample::off : game_windows.settings.render_scale,
+    // A remade city has far finer detail than the original models: twice as
+    // fine at least, unless that is switched off (city_smooth).
+    const int scale = game_windows.graphics.options.city_smooth && world.renderer->city_drawn()
+                          ? std::max(game_windows.settings.render_scale, 200)
+                          : game_windows.settings.render_scale;
+    supersample.begin(game_windows.graphics.options.dof ? supersample::off : scale,
                       options.render_scale_msaa); // hd-render: no-op at 1
     {
         // hd_pack.hpp coverage_cutoff: the next map's HD mipmaps follow the
@@ -43,6 +49,14 @@ void ClientApp::render_map() {
     if (const auto& g = game_windows.graphics.options; true) { // entity-fx: GraphicsOption
         world.renderer->set_occluder_look(g.occluder_opacity, g.occluder_radius);
         world.renderer->set_sprite_smooth(!g.pixel_perfect);
+        world.renderer->set_city_enabled(g.remade_city);
+        const double now = double(SDL_GetTicks());
+        weather.set_enabled(game_windows.settings.weather, now);
+        weather.enter_map(world.name, now); // as render_overlays; before the city's own rain
+        weather_extra.city_sky.update(
+            weather, g.city_sky && g.remade_city && world.renderer->has_city(), world.name,
+            std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count(), now);
+        world.renderer->set_city_sky(weather_extra.city_sky.sky());
     }
     const auto fade_setting = game_windows.graphics.options.occluder == 1   ? OccluderFadeSetting::dither // entity-fx
                               : game_windows.graphics.options.occluder == 2 ? OccluderFadeSetting::alpha
@@ -307,6 +321,9 @@ void ClientApp::render_units() {
                 }
             }
         }
+        world.renderer->light_units_at(
+            Vec3{float(board.who->x), world.map->altitude.height_at(board.who->x, board.who->z).value_or(0) + 5, float(board.who->z)},
+            game_windows.settings.shadows && !board.item);
         const auto drawn = board.model ? draw_unit_model(*board.model, *board.who, tint) // 318-gr2.md
                            : board.art ? draw_doll(*board.art, *board.who, board.head_direction, board.player_body,
                                                    tint, still, body_unit)
@@ -314,6 +331,7 @@ void ClientApp::render_units() {
                                          : Drawn{invisible_units::default_pick.origin_x, invisible_units::default_pick.origin_y,
                                                  invisible_units::default_pick.width,
                                                  invisible_units::default_pick.height}; // nothing drawn, default picking
+        world.renderer->light_units_at(std::nullopt);
         // ui-finish: EntityControl.js onFocus attachment 'lockon' on the attack target.
         // target-snap: while aiming, on the unit the click would hit (lock_on_target).
         if (online && board.id && !board.item && !board.self && board.id == lock_on_target()) draw_lock_on(*board.who);
@@ -594,8 +612,10 @@ void ClientApp::draw_cart(float depth) {
     for (; carts_drawn < cart_draws.size() && cart_draws[carts_drawn].depth < depth; ++carts_drawn) {
         const auto& cart = cart_draws[carts_drawn];
         const float feet_y = world.map->altitude.height_at(cart.x, cart.z).value_or(0);
+        world.renderer->light_units_at(Vec3{cart.x, feet_y + 5, cart.z}, game_windows.settings.shadows);
         world.renderer->draw_billboard(camera.projection, camera.view, {cart.x, feet_y, cart.z}, *cart.image,
                                        sprite_scale);
+        world.renderer->light_units_at(std::nullopt);
     }
 }
 
