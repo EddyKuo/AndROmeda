@@ -225,9 +225,9 @@ client 可以把原版的 2.5D 地圖換成 3D 模型。斐揚和普隆德拉是
 
 ![斐揚的夜晚與雨天](docs/images/city_night_rain.jpg)
 
-影片（64 秒）：女樞機主教走在普隆德拉大街，太陽從中午走到傍晚（用 `/sky fast` 加速），接著下雨、下雪，最後是斐揚的夜晚。點圖片看影片：
+影片（64 秒）：女樞機主教走在普隆德拉大街，太陽從中午走到傍晚（用 `/sky fast` 加速），接著下雨、下雪，最後是斐揚的夜晚。
 
-[![日照與天氣影片](docs/images/weather_sky.jpg)](docs/videos/weather_sky.mp4)
+https://github.com/user-attachments/assets/1faed90e-70b5-433d-b477-cb96cd381d8d
 
 **repo 裡沒有做好的地圖檔。** 地圖檔含有 twRO 原圖，不能發佈，要用自己的 twRO 資源建出來：
 
