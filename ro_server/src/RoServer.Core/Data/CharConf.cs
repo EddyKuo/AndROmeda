@@ -113,8 +113,12 @@ public sealed class CharConf
 /// <summary>Sizes rathena fixes when it is compiled (src/common/mmo.hpp), settings in conf/ro_server.json here.</summary>
 public sealed record ServerLimits
 {
-    /// <summary>The largest storage that can be set: the whole list goes to the client each time the window opens.</summary>
-    public const int StorageCap = 3000;
+    /// <summary>
+    /// The largest storage that can be set. The item packets carry the slot as int16 index = slot + 1
+    /// (rathena packets_struct.hpp NORMALITEM_INFO/EQUIPITEM_INFO "int16 index"), so slot 32766 is the last one
+    /// the client can be told about. The whole list goes to the client each time the window opens.
+    /// </summary>
+    public const int StorageCap = short.MaxValue;
 
     /// <summary>MAX_STORAGE: kinds of items in the account storage.</summary>
     public int MaxStorage { get; init; } = 600;

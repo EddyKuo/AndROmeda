@@ -12,6 +12,15 @@ Sources (the same tables roBrowserLegacy loads, src/DB/Bootstrap/DBLoadPlan.js):
 * System/CheckAttendance.lub (Config, Reward).
 * data/contentdata/repute/reputegroupdata.bson and reputeinfodata.bson.
 * System/Towninfo.lub (mapNPCInfoTable).
+* With --rathena: the warp / warp2 lines of the NPC scripts rathena loads in
+  Renewal (npc/re/scripts_main.conf, the file list of build_map_npcs.py),
+  added as type 200 links where twRO's Navi_Link has no portal between the
+  same two maps within WARP_NEAR cells (rathena_link_rows). twRO's table
+  lacks some walking portals rathena has (ein_fild07 191,42 -> ein_fild10,
+  warps/fields/ein_fild.txt:31; the Juperos and Verus dungeons), so GPS
+  could not plan through them. The files are read at build time.
+  Rows: id from RATHENA_LINK_ID up, sprite 99999 (as twRO's
+  portals), label the warp's name, display "rathena".
 
 Text from the lub files is CP950 (twRO); ro_lub_dump hands it over as hex.
 Output lines (tab separated, text fields with \\t, \\n and \\\\ escaped):
@@ -19,7 +28,9 @@ Output lines (tab separated, text fields with \\t, \\n and \\\\ escaped):
     world   <picture> <name> <ep_from> <ep_to>
     sect    <picture> <map> <name> <left> <top> <width> <height> <ep_from> <ep_to> <type> <index>
     map     <map> <display name> <type> <width> <height>
-    link    <map> <id> <type> <sprite> <label> <display> <x> <y> <to map> <to x> <to y>
+    link    <map> <id> <type> <sprite> <label> <display> <x> <y> <to map> <to x> <to y> [<from area> <to area>]
+            (with --gat-grf: the walkable area of the source and the arrival
+            cell, region_of; -1 unknown. ro_client reads files without them.)
     npc     <map> <id> <type> <sprite> <name> <label> <x> <y>
     mob     <map> <id> <type> <amount<<16|class> <name> <sprite> <level> <element/size/race>
             (rathena src/map/navi.cpp write_spawn; type 301 = MVP)
@@ -35,7 +46,8 @@ Output lines (tab separated, text fields with \\t, \\n and \\\\ escaped):
             MiniMapCommon.js _render, DB/Map/MapLoaders.js loadTownInfoFile)
 
 usage: build_world_info.py --lub-tool ro_lub_dump.exe --grf-tool ro_grf_tool.exe --grf data.grf
-       --system assets/twro/System --robrowser roBrowserLegacy > world_info.tsv
+       --system assets/twro/System --robrowser roBrowserLegacy [--rathena upstream/rathena]
+       [--gat-grf data0.grf --gat-grf event.grf --gat-grf data.grf] > world_info.tsv
 (tool paths need to be absolute on Windows.)
 """
 
@@ -180,6 +192,172 @@ def navigation(args):
     return lines
 
 
+# A rathena warp is "already there" when twRO has a portal between the same
+# maps whose cell is at most this far off (推論: twRO's Navi_Link cells are a
+# few cells off rathena's warp cells, e.g. gef_dun00 105,167 against 107,169;
+# 5 adds 157 of rathena's 4082 Renewal warps, 0 would add 400 near copies).
+WARP_NEAR = 5
+RATHENA_LINK_ID = 1_000_000  # twRO's Navi_Link ids end at 30350 (2026-12 GRF)
+
+
+def rathena_warps(rathena):
+    """(map, x, y, to map, to x, to y, name) of every warp / warp2 line in the
+    scripts rathena loads for Renewal (npc.cpp npc_parse_warp: <map>,<x>,<y>,
+    <dir> TAB warp TAB <name> TAB <xs>,<ys>,<to map>,<to x>,<to y>)."""
+    import build_map_npcs as npcs
+    out = []
+    for path in npcs.npc_files(rathena, None):
+        with open(path, encoding="latin-1") as f:
+            text = f.read()
+        for w1, w2, w3, w4, _ in npcs.top_level(text):
+            if w2.strip().lower() not in ("warp", "warp2"):
+                continue
+            place = npcs.placement(w1)
+            fields = [field.strip() for field in w4.split(",")]
+            if place and len(fields) >= 5 and fields[3].isdigit() and fields[4].isdigit():
+                out.append((*place, fields[2], int(fields[3]), int(fields[4]), npcs.split_name(w3)[0]))
+    return out
+
+
+def rathena_link_rows(nav_lines, warps):
+    """link rows for the rathena warps twRO's Navi_Link lacks: both maps in
+    Navi_Map, and no type 200 link of the same two maps within WARP_NEAR
+    cells (nor an earlier rathena warp of the same two maps there)."""
+    maps, portals = set(), []
+    for line in nav_lines:
+        f = line.split("\t")
+        if f[0] == "map":
+            maps.add(f[1])
+        elif f[0] == "link" and f[3] == "200":
+            portals.append((f[1], num(f[7]), num(f[8]), f[9]))
+    rows = []
+    for m, x, y, to, tx, ty, name in warps:
+        if m not in maps or to not in maps:
+            continue
+        if any(p[0] == m and p[3] == to and max(abs(p[1] - x), abs(p[2] - y)) <= WARP_NEAR for p in portals):
+            continue
+        portals.append((m, x, y, to))
+        rows.append("\t".join(["link", m, str(RATHENA_LINK_ID + len(rows)), "200", "99999", esc(name), "rathena",
+                               str(x), str(y), to, str(tx), str(ty)]))
+    return rows
+
+
+class Gat:
+    """A .gat's size and which cells a walk may enter (ro_core gat.cpp
+    GatTile::walkable: types 0, 2, 3, 4 and 6), with the walkable area of
+    each cell filled in as asked (region_of)."""
+
+    def __init__(self, width, height, walkable):
+        self.width, self.height, self.walkable = width, height, walkable
+        self.area = [-1] * (width * height)
+
+
+def parse_gat(data):
+    """ro_core gat.cpp GatMap::GatMap: an optional zero byte, "GRAT", version
+    1.2 or 1.3, width, height, then 20 bytes a cell (four heights, type)."""
+    if data[:1] == b"\0":
+        data = data[1:]
+    if data[:4] != b"GRAT" or data[4] != 1 or data[5] not in (2, 3):
+        raise ValueError("not a GAT 1.2 / 1.3 file")
+    width, height = int.from_bytes(data[6:10], "little"), int.from_bytes(data[10:14], "little")
+    if width * height * 20 != len(data) - 14:
+        raise ValueError("GAT size does not match its cells")
+    walkable = bytearray(width * height)
+    for i in range(width * height):
+        kind = int.from_bytes(data[14 + i * 20 + 16:14 + i * 20 + 20], "little") & 0x7FFFFFFF
+        walkable[i] = kind in (0, 2, 3, 4, 6)
+    return Gat(width, height, walkable)
+
+
+def approach(gat, x, y):
+    """ro_client navigation.cpp approach(): the cell itself when walkable,
+    else the nearest walkable cell within 3 (first found on a tie), or None."""
+    if not (0 <= x < gat.width and 0 <= y < gat.height):
+        return None
+    if gat.walkable[y * gat.width + x]:
+        return x, y
+    found, nearest = None, None
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            cx, cy = x + dx, y + dy
+            if 0 <= cx < gat.width and 0 <= cy < gat.height and gat.walkable[cy * gat.width + cx]:
+                d = (dx * dx + dy * dy) ** 0.5
+                if nearest is None or d < nearest:
+                    found, nearest = (cx, cy), d
+    return found
+
+
+def region_of(gat, x, y):
+    """The walkable area of the cell near (x, y) (approach): the smallest
+    y * width + x of the cells joined to it by 4-neighbour steps, as
+    ro_client Navigator::walk_region; -1 when there is none."""
+    cell = approach(gat, x, y)
+    if cell is None:
+        return -1
+    w, start = gat.width, cell[1] * gat.width + cell[0]
+    if gat.area[start] < 0:
+        members, stack = [start], [start]
+        gat.area[start] = start  # marks it seen; renumbered below
+        while stack:
+            c = stack.pop()
+            cx = c % w
+            for n in (c - 1 if cx > 0 else -1, c + 1 if cx + 1 < w else -1, c - w, c + w):
+                if 0 <= n < len(gat.area) and gat.area[n] < 0 and gat.walkable[n]:
+                    gat.area[n] = start
+                    members.append(n)
+                    stack.append(n)
+        smallest = min(members)
+        for c in members:
+            gat.area[c] = smallest
+    return gat.area[start]
+
+
+def link_region_rows(nav_lines, gat_of):
+    """The link rows with two fields more: the walkable area of the source
+    cell and of the arrival cell (region_of), -1 without a .gat. GPS plans
+    on (map, area) so it never walks between rooms only a warp joins
+    (s_atelier, npc/re/warps/other/s_workshop.txt; 351-gps.md §10.6)."""
+    def area(map_name, x, y):
+        gat = gat_of(map_name)
+        return -1 if gat is None else region_of(gat, num(x), num(y))
+
+    out = []
+    for line in nav_lines:
+        f = line.split("\t")
+        if f[0] == "link" and len(f) >= 12:
+            line += f"\t{area(f[1], f[7], f[8])}\t{area(f[9], f[10], f[11])}"
+        out.append(line)
+    return out
+
+
+def map_gats(grf_tool, grfs, maps):
+    """data/<map>.gat of each map from the GRFs in mount order (the client's:
+    the last GRF that has the file wins, client_options.cpp), parsed."""
+    from concurrent.futures import ThreadPoolExecutor
+    where = {}
+    for grf in grfs:
+        for path in subprocess.check_output([grf_tool, "list", grf], encoding="utf-8", errors="replace").splitlines():
+            low = path.strip().replace("\\", "/").lower()
+            if low.startswith("data/") and low.endswith(".gat") and "/" not in low[5:]:
+                where[low[5:-4]] = (grf, path.strip())
+
+    def load(map_name):
+        if map_name not in where:
+            return map_name, None
+        grf, path = where[map_name]
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "map.gat"
+            subprocess.check_call([grf_tool, "extract", grf, path, str(target)], stdout=subprocess.DEVNULL)
+            try:
+                return map_name, parse_gat(target.read_bytes())
+            except ValueError as error:
+                print(f"{map_name}.gat: {error}", file=sys.stderr)
+                return map_name, None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return dict(pool.map(load, sorted({m.lower() for m in maps})))
+
+
 def achievements(args):
     data = table(lub(args.lub_tool, str(Path(args.system) / "achievement_list.lub"))).get("achievement_tbl", {})
     lines = []
@@ -261,9 +439,21 @@ def main():
     parser.add_argument("--grf", required=True, help="GRF holding the navigation lub and repute bson files")
     parser.add_argument("--system", required=True, help="client System folder (achievement_list.lub, ...)")
     parser.add_argument("--robrowser", required=True, help="roBrowserLegacy checkout (src/DB/Map/WorldMap.js)")
+    parser.add_argument("--rathena", help="rathena checkout: adds its Renewal warps twRO's Navi_Link lacks")
+    parser.add_argument("--gat-grf", action="append", default=[],
+                        help="GRF with the maps' .gat, in the client's mount order (data0.grf first, data.grf last; "
+                             "the last one with the file wins): adds each link's walkable areas")
     args = parser.parse_args()
 
-    lines = world_maps(args.robrowser) + navigation(args) + achievements(args) + attendance(args) + towninfo(args)
+    nav = navigation(args)
+    if args.rathena:
+        nav += rathena_link_rows(nav, rathena_warps(args.rathena))
+    if args.gat_grf:
+        maps = {f[1] for f in (line.split("\t") for line in nav) if f[0] in ("map", "link")}
+        gats = map_gats(args.grf_tool, args.gat_grf, maps)
+        print(f"gat: {sum(g is not None for g in gats.values())} of {len(gats)} maps", file=sys.stderr)
+        nav = link_region_rows(nav, lambda m: gats.get(m.lower()))
+    lines = world_maps(args.robrowser) + nav + achievements(args) + attendance(args) + towninfo(args)
     with tempfile.TemporaryDirectory() as folder:
         lines += reputation(args, folder)
     sys.stdout.buffer.write(("\n".join(lines) + "\n").encode("utf-8"))

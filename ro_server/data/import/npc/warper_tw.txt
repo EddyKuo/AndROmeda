@@ -1,0 +1,996 @@
+//===== ro_server：普隆德拉南門外的免費傳送師 =====================
+//= 由 tools/datagen/build_warper_npc.py 產生，不要手改；改產生器再重跑。
+//= ro_server 自有的便利 NPC，twRO 與 rAthena 都沒有（227-csharp-server-prd.md「刻意不同」）。
+//= 城鎮 39 個、野外 141 張（32 區）、迷宮 178 張（51 處）。免費。
+//====================================================================
+prt_fild08,166,372,4	script	免費傳送師#tw_warper	4_M_TELEPORTER,{
+	mes "[免費傳送師]";
+	mes "你好，我可以免費把你送到各地的城鎮、野外和迷宮。";
+	mes "要去哪裡呢？";
+L_Main:
+	if (tw_warp_map$ != "") {
+		switch (select("城鎮:野外:迷宮:上次傳送（" + tw_warp_name$ + "）:離開")) {
+		case 1: goto L_Towns;
+		case 2: goto L_Fields;
+		case 3: goto L_Dungeons;
+		case 4: callsub S_Go, tw_warp_map$, tw_warp_name$, tw_warp_x, tw_warp_y; end;
+		default: goto L_Bye;
+		}
+	}
+	switch (select("城鎮:野外:迷宮:離開")) {
+	case 1: goto L_Towns;
+	case 2: goto L_Fields;
+	case 3: goto L_Dungeons;
+	default: goto L_Bye;
+	}
+L_Bye:
+	mes "路上小心。";
+	close;
+
+// getarg(0) map, (1) name shown for 上次傳送, (2) x, (3) y
+S_Go:
+	tw_warp_map$ = getarg(0);
+	tw_warp_name$ = getarg(1);
+	tw_warp_x = getarg(2);
+	tw_warp_y = getarg(3);
+	warp getarg(0), getarg(2), getarg(3);
+	end;
+
+// ---- 城鎮
+L_Towns:
+	.@s = select("盧恩 米德加茲王國 首都普隆德拉（prontera）:沙漠之都 夢羅克（morocc）:魔法之都 吉芬（geffen）:山岳之都 斐揚（payon）:港都 艾爾貝塔（alberta）:衛星都市 依斯魯得島（izlude）:運河之都 艾爾帕蘭（aldebaran）:白雪村落 薑餅城（xmas）:海邊之都 克魔島（comodo）:秀發茲發德共和國首都朱諾（yuno）:天水之國 天津町（amatsu）:神仙之島崑崙（gonryun）:雨檀族村落 汶巴拉（umbala）:亡者國都 尼芙菲姆（niflheim）:古都龍之城（louyang）:蜜月島爪哇（jawaii）:哎喲泰雅（ayothaya）:鋼鐵之都 艾音布羅克（einbroch）:企業之都里希塔樂鎮（lighthalzen）:採礦村艾音貝赫（einbech）:田園都市 毀葛（hugel）:阿盧納貝茲 教國首都 拉赫（rachel）:峽谷村 菲音斯（veins）:莫斯科（moscovia）:米德加爾特聯盟營區（mid_camp）:礦村魔怒克（manuk）:守護精靈前線陣地史波浪壯麗（splendide）:巴西（brasilis）:邪派國都艾爾迪卡斯特（dicastes01）:草精族穆拉村（mora）:德瓦他（dewata）:綿綿島（malangdo）:馬來港（malaya）:守護精靈首都埃克拉珠（eclage）:港口都市 羅札納（lasagna）:下一頁:回上一層:離開");
+	if (.@s == 36) goto L_1;
+	if (.@s == 37) goto L_Main;
+	if (.@s > 35) goto L_Bye;
+	setarray .@m$, "prontera", "morocc", "geffen", "payon", "alberta", "izlude", "aldebaran", "xmas", "comodo", "yuno", "amatsu", "gonryun", "umbala", "niflheim", "louyang", "jawaii", "ayothaya", "einbroch", "lighthalzen", "einbech", "hugel", "rachel", "veins", "moscovia", "mid_camp", "manuk", "splendide", "brasilis", "dicastes01", "mora", "dewata", "malangdo", "malaya", "eclage", "lasagna";
+	setarray .@n$, "盧恩 米德加茲王國 首都普隆德拉", "沙漠之都 夢羅克", "魔法之都 吉芬", "山岳之都 斐揚", "港都 艾爾貝塔", "衛星都市 依斯魯得島", "運河之都 艾爾帕蘭", "白雪村落 薑餅城", "海邊之都 克魔島", "秀發茲發德共和國首都朱諾", "天水之國 天津町", "神仙之島崑崙", "雨檀族村落 汶巴拉", "亡者國都 尼芙菲姆", "古都龍之城", "蜜月島爪哇", "哎喲泰雅", "鋼鐵之都 艾音布羅克", "企業之都里希塔樂鎮", "採礦村艾音貝赫", "田園都市 毀葛", "阿盧納貝茲 教國首都 拉赫", "峽谷村 菲音斯", "莫斯科", "米德加爾特聯盟營區", "礦村魔怒克", "守護精靈前線陣地史波浪壯麗", "巴西", "邪派國都艾爾迪卡斯特", "草精族穆拉村", "德瓦他", "綿綿島", "馬來港", "守護精靈首都埃克拉珠", "港口都市 羅札納";
+	setarray .@x, 156, 100, 119, 162, 192, 128, 143, 149, 209, 157, 198, 160, 89, 21, 217, 249, 151, 64, 158, 70, 96, 130, 216, 223, 180, 282, 201, 182, 198, 44, 200, 140, 242, 110, 193;
+	setarray .@y, 191, 100, 59, 233, 147, 146, 109, 44, 143, 51, 84, 120, 157, 153, 40, 127, 117, 200, 92, 95, 145, 110, 123, 184, 240, 138, 147, 239, 187, 151, 180, 114, 211, 39, 182;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_1:
+	.@s = select("沙漠之都 夢羅克（moc_ruins）:斐揚 弓箭手村（pay_arche）:灰狼村（wolfvill）:洛克理奇岩嶺（harboro1）:上一頁:回上一層:離開");
+	if (.@s == 5) goto L_Towns;
+	if (.@s == 6) goto L_Main;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "moc_ruins", "pay_arche", "wolfvill", "harboro1";
+	setarray .@n$, "沙漠之都 夢羅克", "斐揚 弓箭手村", "灰狼村", "洛克理奇岩嶺";
+	setarray .@x, 79, 49, 153, 156;
+	setarray .@y, 99, 144, 147, 211;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+
+// ---- 野外（依 rAthena npc/re/mobs/fields 的區域）
+L_Fields:
+	switch (select("盧恩 米德加茲王國 首都普隆德拉地區:沙漠之都 夢羅克地區:魔法之都 吉芬地區:山岳之都 斐揚地區:海邊之都 克魔島地區:秀發茲發德共和國首都朱諾地區:天水之國 天津町地區:神仙之島崑崙地區:雨檀族村落 汶巴拉地區:亡者國都 尼芙菲姆地區:古都龍之城地區:哎喲泰雅地區:鋼鐵之都 艾音布羅克地區:企業之都里希塔樂鎮地區:田園都市 毀葛地區:阿盧納貝茲 教國首都 拉赫地區:峽谷村 菲音斯地區:莫斯科地區:礦村魔怒克地區:守護精靈前線陣地史波浪壯麗地區:德瓦他地區:馬來港地區:守護精靈首都埃克拉珠地區:特別警戒區歐斯:優配擂斯東邊廢墟:失落的山谷飼養場:霸肋門德大宅庭院:彩虹橋:卡米達山麓:薑餅城原野:妙勒妙勒尼山脈:契瓦瓦沙漠:回上一層:離開")) {
+	case 1: goto L_2;
+	case 2: goto L_3;
+	case 3: goto L_4;
+	case 4: goto L_5;
+	case 5: goto L_6;
+	case 6: goto L_7;
+	case 7: goto L_8;
+	case 8: goto L_9;
+	case 9: goto L_10;
+	case 10: goto L_11;
+	case 11: goto L_12;
+	case 12: goto L_13;
+	case 13: goto L_14;
+	case 14: goto L_15;
+	case 15: goto L_16;
+	case 16: goto L_17;
+	case 17: goto L_18;
+	case 18: goto L_19;
+	case 19: goto L_20;
+	case 20: goto L_21;
+	case 21: goto L_22;
+	case 22: goto L_23;
+	case 23: goto L_24;
+	case 24: goto L_25;
+	case 25: goto L_26;
+	case 26: goto L_27;
+	case 27: goto L_28;
+	case 28: goto L_29;
+	case 29: goto L_30;
+	case 30: goto L_31;
+	case 31: goto L_32;
+	case 32: goto L_33;
+	case 33: goto L_Main;
+	default: goto L_Bye;
+	}
+L_2:
+	.@s = select("普隆德拉原野（prt_fild00）:普隆德拉原野（prt_fild01）:普隆德拉原野（prt_fild02）:普隆德拉原野（prt_fild03）:普隆德拉原野（prt_fild04）:普隆德拉原野（prt_fild05）:普隆德拉原野（prt_fild06）:普隆德拉原野（prt_fild07）:普隆德拉原野（prt_fild08）:普隆德拉原野（prt_fild09）:普隆德拉原野（prt_fild10）:普隆德拉原野（prt_fild11）:回上一層:離開");
+	if (.@s == 13) goto L_Fields;
+	if (.@s > 12) goto L_Bye;
+	setarray .@m$, "prt_fild00", "prt_fild01", "prt_fild02", "prt_fild03", "prt_fild04", "prt_fild05", "prt_fild06", "prt_fild07", "prt_fild08", "prt_fild09", "prt_fild10", "prt_fild11";
+	setarray .@n$, "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野", "普隆德拉原野";
+	setarray .@x, 24, 199, 305, 23, 374, 17, 27, 380, 233, 95, 263, 194;
+	setarray .@y, 125, 30, 22, 249, 73, 59, 193, 186, 20, 19, 23, 164;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_3:
+	.@s = select("蘇克拉特沙漠（moc_fild01）:蘇克拉特沙漠（moc_fild02）:蘇克拉特沙漠（moc_fild03）:蘇克拉特沙漠（moc_fild07）:蘇克拉特沙漠（moc_fild11）:蘇克拉特沙漠（moc_fild12）:蘇克拉特沙漠（moc_fild13）:蘇克拉特沙漠（moc_fild16）:蘇克拉特沙漠（moc_fild17）:蘇克拉特沙漠（moc_fild18）:蘇克拉特沙漠次元裂縫（moc_fild20）:蘇克拉特沙漠次元裂縫（moc_fild21）:蘇克拉特沙漠次元裂縫（moc_fild22）:回上一層:離開");
+	if (.@s == 14) goto L_Fields;
+	if (.@s > 13) goto L_Bye;
+	setarray .@m$, "moc_fild01", "moc_fild02", "moc_fild03", "moc_fild07", "moc_fild11", "moc_fild12", "moc_fild13", "moc_fild16", "moc_fild17", "moc_fild18", "moc_fild20", "moc_fild21", "moc_fild22";
+	setarray .@n$, "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠", "蘇克拉特沙漠次元裂縫", "蘇克拉特沙漠次元裂縫", "蘇克拉特沙漠次元裂縫";
+	setarray .@x, 56, 374, 70, 198, 189, 26, 32, 125, 199, 55, 209, 200, 36;
+	setarray .@y, 380, 272, 336, 25, 360, 305, 171, 380, 199, 170, 333, 200, 196;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_4:
+	.@s = select("吉芬原野（gef_fild00）:吉芬原野（gef_fild01）:吉芬原野（gef_fild02）:吉芬原野（gef_fild03）:吉芬原野（gef_fild04）:冷豔舞姬村（gef_fild05）:吉芬原野（gef_fild06）:吉芬原野（gef_fild07）:吉芬原野（gef_fild08）:吉芬原野（gef_fild09）:獸人村（gef_fild10）:吉芬原野（gef_fild11）:回上一層:離開");
+	if (.@s == 13) goto L_Fields;
+	if (.@s > 12) goto L_Bye;
+	setarray .@m$, "gef_fild00", "gef_fild01", "gef_fild02", "gef_fild03", "gef_fild04", "gef_fild05", "gef_fild06", "gef_fild07", "gef_fild08", "gef_fild09", "gef_fild10", "gef_fild11";
+	setarray .@n$, "吉芬原野", "吉芬原野", "吉芬原野", "吉芬原野", "吉芬原野", "冷豔舞姬村", "吉芬原野", "吉芬原野", "吉芬原野", "吉芬原野", "獸人村", "吉芬原野";
+	setarray .@x, 46, 375, 375, 200, 190, 179, 27, 40, 215, 27, 31, 207;
+	setarray .@y, 199, 111, 292, 200, 190, 198, 304, 23, 25, 56, 219, 191;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_5:
+	.@s = select("斐揚森林（pay_fild01）:斐揚森林（pay_fild02）:斐揚森林（pay_fild03）:蘇克拉特沙漠（pay_fild04）:斐揚森林（pay_fild06）:斐揚森林（pay_fild07）:斐揚森林（pay_fild08）:斐揚森林（pay_fild09）:斐揚森林（pay_fild10）:回上一層:離開");
+	if (.@s == 10) goto L_Fields;
+	if (.@s > 9) goto L_Bye;
+	setarray .@m$, "pay_fild01", "pay_fild02", "pay_fild03", "pay_fild04", "pay_fild06", "pay_fild07", "pay_fild08", "pay_fild09", "pay_fild10";
+	setarray .@n$, "斐揚森林", "斐揚森林", "斐揚森林", "蘇克拉特沙漠", "斐揚森林", "斐揚森林", "斐揚森林", "斐揚森林", "斐揚森林";
+	setarray .@x, 17, 19, 20, 198, 31, 23, 20, 200, 143;
+	setarray .@y, 152, 175, 110, 202, 288, 207, 74, 200, 250;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_6:
+	.@s = select("克魔島巴不其卡森林（cmd_fild01）:克魔島克克魔海邊（cmd_fild02）:克魔島基乃依沼澤地（cmd_fild03）:克魔島克克魔海邊（cmd_fild04）:要塞都市 山特樂曼西區（cmd_fild06）:發樂斯 燈塔島（cmd_fild07）:要塞都市 山特樂曼東區（cmd_fild08）:要塞都市 山特樂曼南區（cmd_fild09）:回上一層:離開");
+	if (.@s == 9) goto L_Fields;
+	if (.@s > 8) goto L_Bye;
+	setarray .@m$, "cmd_fild01", "cmd_fild02", "cmd_fild03", "cmd_fild04", "cmd_fild06", "cmd_fild07", "cmd_fild08", "cmd_fild09";
+	setarray .@n$, "克魔島巴不其卡森林", "克魔島克克魔海邊", "克魔島基乃依沼澤地", "克魔島克克魔海邊", "要塞都市 山特樂曼西區", "發樂斯 燈塔島", "要塞都市 山特樂曼東區", "要塞都市 山特樂曼南區";
+	setarray .@x, 30, 222, 27, 25, 26, 147, 25, 18;
+	setarray .@y, 317, 372, 68, 275, 288, 370, 102, 170;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_7:
+	.@s = select("秀發茲發德國界檢查站（yuno_fild01）:啟 海伊洛別墅（yuno_fild02）:爾邁斯 瀑雷德（yuno_fild03）:爾邁斯 瀑雷德（yuno_fild04）:爾邁斯 瀑雷德（yuno_fild06）:爾邁斯峽谷(深淵峽谷)（yuno_fild07）:朱諾 啟 海伊洛學院（yuno_fild08）:秀發茲發德 警備隊營地（yuno_fild09）:朱諾原野（yuno_fild11）:秀發茲發德 國界檢查站（yuno_fild12）:回上一層:離開");
+	if (.@s == 11) goto L_Fields;
+	if (.@s > 10) goto L_Bye;
+	setarray .@m$, "yuno_fild01", "yuno_fild02", "yuno_fild03", "yuno_fild04", "yuno_fild06", "yuno_fild07", "yuno_fild08", "yuno_fild09", "yuno_fild11", "yuno_fild12";
+	setarray .@n$, "秀發茲發德國界檢查站", "啟 海伊洛別墅", "爾邁斯 瀑雷德", "爾邁斯 瀑雷德", "爾邁斯 瀑雷德", "爾邁斯峽谷(深淵峽谷)", "朱諾 啟 海伊洛學院", "秀發茲發德 警備隊營地", "朱諾原野", "秀發茲發德 國界檢查站";
+	setarray .@x, 31, 74, 215, 38, 48, 212, 74, 48, 31, 26;
+	setarray .@y, 248, 215, 375, 280, 322, 175, 174, 370, 266, 230;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_8:
+	.@s = select("天津町原野（ama_fild01）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "ama_fild01";
+	setarray .@n$, "天津町原野";
+	setarray .@x, 75;
+	setarray .@y, 33;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_9:
+	.@s = select("崑崙原野（gon_fild01）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "gon_fild01";
+	setarray .@n$, "崑崙原野";
+	setarray .@x, 191;
+	setarray .@y, 261;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_10:
+	.@s = select("汶巴拉嚕嚕卡森林（um_fild01）:汶巴拉滬家森林（um_fild02）:汶巴拉卡拉拉森林（um_fild03）:汶巴拉滬家叢林（um_fild04）:回上一層:離開");
+	if (.@s == 5) goto L_Fields;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "um_fild01", "um_fild02", "um_fild03", "um_fild04";
+	setarray .@n$, "汶巴拉嚕嚕卡森林", "汶巴拉滬家森林", "汶巴拉卡拉拉森林", "汶巴拉滬家叢林";
+	setarray .@x, 35, 25, 23, 182;
+	setarray .@y, 276, 272, 334, 16;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_11:
+	.@s = select("尼芙菲姆 偏遠村落斯凱領頓（nif_fild01）:尼芙菲姆 鬼峽谷（nif_fild02）:回上一層:離開");
+	if (.@s == 3) goto L_Fields;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "nif_fild01", "nif_fild02";
+	setarray .@n$, "尼芙菲姆 偏遠村落斯凱領頓", "尼芙菲姆 鬼峽谷";
+	setarray .@x, 315, 376;
+	setarray .@y, 66, 235;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_12:
+	.@s = select("龍之城原野（lou_fild01）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "lou_fild01";
+	setarray .@n$, "龍之城原野";
+	setarray .@x, 233;
+	setarray .@y, 353;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_13:
+	.@s = select("哎喲泰雅原野（ayo_fild01）:哎喲泰雅原野（ayo_fild02）:回上一層:離開");
+	if (.@s == 3) goto L_Fields;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "ayo_fild01", "ayo_fild02";
+	setarray .@n$, "哎喲泰雅原野", "哎喲泰雅原野";
+	setarray .@x, 37, 279;
+	setarray .@y, 241, 150;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_14:
+	.@s = select("艾音布羅克原野（ein_fild03）:艾音布羅克原野（ein_fild04）:艾音布羅克原野（ein_fild05）:艾音布羅克原野（ein_fild06）:艾音布羅克原野（ein_fild07）:艾音布羅克原野（ein_fild08）:艾音布羅克原野（ein_fild09）:回上一層:離開");
+	if (.@s == 8) goto L_Fields;
+	if (.@s > 7) goto L_Bye;
+	setarray .@m$, "ein_fild03", "ein_fild04", "ein_fild05", "ein_fild06", "ein_fild07", "ein_fild08", "ein_fild09";
+	setarray .@n$, "艾音布羅克原野", "艾音布羅克原野", "艾音布羅克原野", "艾音布羅克原野", "艾音布羅克原野", "艾音布羅克原野", "艾音布羅克原野";
+	setarray .@x, 284, 184, 172, 47, 147, 152, 74;
+	setarray .@y, 267, 31, 366, 166, 359, 95, 350;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_15:
+	.@s = select("里希塔樂鎮原野（lhz_fild01）:里希塔樂鎮原野(死神峽谷)（lhz_fild02）:里希塔樂鎮原野（lhz_fild03）:回上一層:離開");
+	if (.@s == 4) goto L_Fields;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "lhz_fild01", "lhz_fild02", "lhz_fild03";
+	setarray .@n$, "里希塔樂鎮原野", "里希塔樂鎮原野(死神峽谷)", "里希塔樂鎮原野";
+	setarray .@x, 210, 36, 158;
+	setarray .@y, 23, 221, 343;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_16:
+	.@s = select("達納托斯塔台前（hu_fild01）:毀葛原野（hu_fild02）:毀葛原野（hu_fild04）:毀葛深淵湖水（hu_fild05）:毀葛原野（hu_fild06）:回上一層:離開");
+	if (.@s == 6) goto L_Fields;
+	if (.@s > 5) goto L_Bye;
+	setarray .@m$, "hu_fild01", "hu_fild02", "hu_fild04", "hu_fild05", "hu_fild06";
+	setarray .@n$, "達納托斯塔台前", "毀葛原野", "毀葛原野", "毀葛深淵湖水", "毀葛原野";
+	setarray .@x, 135, 22, 34, 177, 34;
+	setarray .@y, 42, 168, 126, 211, 119;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_17:
+	.@s = select("拉赫 阿巫敦拉草原（ra_fild01）:拉赫 伊達平原（ra_fild03）:拉赫 阿巫敦拉草原（ra_fild04）:拉赫 阿巫敦拉草原（ra_fild05）:浦勒吐盧納（ra_fild06）:拉赫 伊達平原（ra_fild08）:拉赫 伊達平原（ra_fild12）:回上一層:離開");
+	if (.@s == 8) goto L_Fields;
+	if (.@s > 7) goto L_Bye;
+	setarray .@m$, "ra_fild01", "ra_fild03", "ra_fild04", "ra_fild05", "ra_fild06", "ra_fild08", "ra_fild12";
+	setarray .@n$, "拉赫 阿巫敦拉草原", "拉赫 伊達平原", "拉赫 阿巫敦拉草原", "拉赫 阿巫敦拉草原", "浦勒吐盧納", "拉赫 伊達平原", "拉赫 伊達平原";
+	setarray .@x, 233, 28, 29, 31, 24, 165, 40;
+	setarray .@y, 327, 294, 176, 17, 277, 36, 226;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_18:
+	.@s = select("菲音斯原野（ve_fild01）:菲音斯原野（ve_fild02）:菲音斯原野（ve_fild03）:菲音斯原野（ve_fild04）:菲音斯原野（ve_fild07）:回上一層:離開");
+	if (.@s == 6) goto L_Fields;
+	if (.@s > 5) goto L_Bye;
+	setarray .@m$, "ve_fild01", "ve_fild02", "ve_fild03", "ve_fild04", "ve_fild07";
+	setarray .@n$, "菲音斯原野", "菲音斯原野", "菲音斯原野", "菲音斯原野", "菲音斯原野";
+	setarray .@x, 184, 36, 168, 49, 147;
+	setarray .@y, 25, 263, 235, 249, 366;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_19:
+	.@s = select("莫斯科原野（mosk_fild02）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "mosk_fild02";
+	setarray .@n$, "莫斯科原野";
+	setarray .@x, 190;
+	setarray .@y, 254;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_20:
+	.@s = select("魔怒克原野（man_fild01）:魔怒克原野（man_fild02）:魔怒克原野（man_fild03）:回上一層:離開");
+	if (.@s == 4) goto L_Fields;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "man_fild01", "man_fild02", "man_fild03";
+	setarray .@n$, "魔怒克原野", "魔怒克原野", "魔怒克原野";
+	setarray .@x, 103, 133, 84;
+	setarray .@y, 58, 47, 366;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_21:
+	.@s = select("史波浪壯麗原野（spl_fild01）:史波浪壯麗原野（spl_fild02）:史波浪壯麗原野（spl_fild03）:回上一層:離開");
+	if (.@s == 4) goto L_Fields;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "spl_fild01", "spl_fild02", "spl_fild03";
+	setarray .@n$, "史波浪壯麗原野", "史波浪壯麗原野", "史波浪壯麗原野";
+	setarray .@x, 201, 51, 99;
+	setarray .@y, 199, 240, 370;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_22:
+	.@s = select("德瓦他原野_賈提族部落（dew_fild01）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "dew_fild01";
+	setarray .@n$, "德瓦他原野_賈提族部落";
+	setarray .@x, 200;
+	setarray .@y, 199;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_23:
+	.@s = select("巴勒攸 馬西瓦哥（ma_fild01）:普勒斯特（ma_fild02）:回上一層:離開");
+	if (.@s == 3) goto L_Fields;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "ma_fild01", "ma_fild02";
+	setarray .@n$, "巴勒攸 馬西瓦哥", "普勒斯特";
+	setarray .@x, 40, 248;
+	setarray .@y, 272, 36;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_24:
+	.@s = select("開枝散葉的大地（ecl_fild01）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "ecl_fild01";
+	setarray .@n$, "開枝散葉的大地";
+	setarray .@x, 99;
+	setarray .@y, 317;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_25:
+	.@s = select("特別警戒區歐斯（sp_os）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "sp_os";
+	setarray .@n$, "特別警戒區歐斯";
+	setarray .@x, 260;
+	setarray .@y, 357;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_26:
+	.@s = select("優配擂斯東邊廢墟（ver_eju）:貝魯茲外圍隧道（ver_tunn）:實驗洞-OPTATIO（verus01）:研究洞-WISH（verus02）:貝魯茲 中央廣場（verus03）:地下碉堡（un_bunker）:回上一層:離開");
+	if (.@s == 7) goto L_Fields;
+	if (.@s > 6) goto L_Bye;
+	setarray .@m$, "ver_eju", "ver_tunn", "verus01", "verus02", "verus03", "un_bunker";
+	setarray .@n$, "優配擂斯東邊廢墟", "貝魯茲外圍隧道", "實驗洞-OPTATIO", "研究洞-WISH", "貝魯茲 中央廣場", "地下碉堡";
+	setarray .@x, 13, 13, 115, 78, 44, 21;
+	setarray .@y, 148, 35, 190, 24, 20, 256;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_27:
+	.@s = select("失落的山谷飼養場（ba_lost）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "ba_lost";
+	setarray .@n$, "失落的山谷飼養場";
+	setarray .@x, 162;
+	setarray .@y, 37;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_28:
+	.@s = select("霸肋門德大宅庭院（ba_maison）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "ba_maison";
+	setarray .@n$, "霸肋門德大宅庭院";
+	setarray .@x, 56;
+	setarray .@y, 130;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_29:
+	.@s = select("彩虹橋南部（bif_fild01）:彩虹橋北部（bif_fild02）:回上一層:離開");
+	if (.@s == 3) goto L_Fields;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "bif_fild01", "bif_fild02";
+	setarray .@n$, "彩虹橋南部", "彩虹橋北部";
+	setarray .@x, 318, 99;
+	setarray .@y, 155, 308;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_30:
+	.@s = select("卡米達山麓（dic_fild01）:卡米達山麓（dic_fild02）:回上一層:離開");
+	if (.@s == 3) goto L_Fields;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "dic_fild01", "dic_fild02";
+	setarray .@n$, "卡米達山麓", "卡米達山麓";
+	setarray .@x, 28, 237;
+	setarray .@y, 79, 32;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_31:
+	.@s = select("薑餅城原野（xmas_fild01）:回上一層:離開");
+	if (.@s == 2) goto L_Fields;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "xmas_fild01";
+	setarray .@n$, "薑餅城原野";
+	setarray .@x, 80;
+	setarray .@y, 248;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_32:
+	.@s = select("妙勒妙勒尼山脈北區（mjolnir_01）:妙勒妙勒尼山脈北區（mjolnir_02）:妙勒妙勒尼山脈北區（mjolnir_03）:妙勒妙勒尼山脈北區（mjolnir_04）:妙勒妙勒尼山脈北區（mjolnir_05）:妙勒妙勒尼山脈南區（mjolnir_06）:妙勒妙勒尼山脈南區（mjolnir_07）:妙勒妙勒尼山脈南區（mjolnir_08）:妙勒妙勒尼山脈 南邊山麓（mjolnir_09）:妙勒妙勒尼山脈南區（mjolnir_10）:妙勒妙勒尼山脈南區（mjolnir_11）:妙勒妙勒尼山脈 北邊山麓（mjolnir_12）:回上一層:離開");
+	if (.@s == 13) goto L_Fields;
+	if (.@s > 12) goto L_Bye;
+	setarray .@m$, "mjolnir_01", "mjolnir_02", "mjolnir_03", "mjolnir_04", "mjolnir_05", "mjolnir_06", "mjolnir_07", "mjolnir_08", "mjolnir_09", "mjolnir_10", "mjolnir_11", "mjolnir_12";
+	setarray .@n$, "妙勒妙勒尼山脈北區", "妙勒妙勒尼山脈北區", "妙勒妙勒尼山脈北區", "妙勒妙勒尼山脈北區", "妙勒妙勒尼山脈北區", "妙勒妙勒尼山脈南區", "妙勒妙勒尼山脈南區", "妙勒妙勒尼山脈南區", "妙勒妙勒尼山脈 南邊山麓", "妙勒妙勒尼山脈南區", "妙勒妙勒尼山脈南區", "妙勒妙勒尼山脈 北邊山麓";
+	setarray .@x, 374, 323, 239, 125, 200, 226, 200, 159, 200, 200, 197, 200;
+	setarray .@y, 256, 289, 204, 208, 200, 174, 200, 370, 200, 200, 202, 200;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_33:
+	.@s = select("契瓦瓦沙漠（rockrdg1）:契瓦瓦沙漠（rockrdg2）:回上一層:離開");
+	if (.@s == 3) goto L_Fields;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "rockrdg1", "rockrdg2";
+	setarray .@n$, "契瓦瓦沙漠", "契瓦瓦沙漠";
+	setarray .@x, 37, 31;
+	setarray .@y, 246, 207;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+
+// ---- 迷宮（依 rAthena npc/re/mobs/dungeons 的迷宮）
+L_Dungeons:
+	switch (select("無名島:毀葛深淵湖水 地下洞穴:艾爾帕蘭鐘塔（alde_dun）:天津町:夢羅克螞蟻地獄密穴:哎喲泰雅 古神殿:塔耳塔羅斯儲藏室:冥想大浴池:圖書館記憶迴廊:第一魔力發電廠:克魔島:艾爾帕蘭鐘塔（c_tower）:喀拉喀托火山島:卡米達隧道:彩虹橋高塔:艾音貝赫礦山:吉芬地下密穴:葛帔尼亞:克雷斯特漢姆古城:崑崙:拉赫冰穴:夢羅克人面獅身像:依斯魯得島 海盜地洞密穴:優配擂斯:機械娃娃工廠:活體實驗研究所:戰死者之墓:龍之城:噩夢醫院:朱諾 諾可羅德:星光珊瑚地區:妙勒尼廢礦:夢羅克金字塔:莫斯科森林:史波浪壯麗粗暴者的傷口:下一頁:回上一層:離開")) {
+	case 1: goto L_34;
+	case 2: goto L_35;
+	case 3: goto L_36;
+	case 4: goto L_37;
+	case 5: goto L_38;
+	case 6: goto L_39;
+	case 7: goto L_40;
+	case 8: goto L_41;
+	case 9: goto L_42;
+	case 10: goto L_43;
+	case 11: goto L_44;
+	case 12: goto L_45;
+	case 13: goto L_46;
+	case 14: goto L_47;
+	case 15: goto L_48;
+	case 16: goto L_49;
+	case 17: goto L_50;
+	case 18: goto L_51;
+	case 19: goto L_52;
+	case 20: goto L_53;
+	case 21: goto L_54;
+	case 22: goto L_55;
+	case 23: goto L_56;
+	case 24: goto L_57;
+	case 25: goto L_58;
+	case 26: goto L_59;
+	case 27: goto L_60;
+	case 28: goto L_61;
+	case 29: goto L_62;
+	case 30: goto L_63;
+	case 31: goto L_64;
+	case 32: goto L_65;
+	case 33: goto L_66;
+	case 34: goto L_67;
+	case 35: goto L_68;
+	case 36: goto L_85;
+	case 37: goto L_Main;
+	default: goto L_Bye;
+	}
+L_85:
+	switch (select("毀葛奧丁神殿:吉芬獸人地下洞穴:斐揚洞穴:普隆德拉迷宮森林:普隆德拉地下監獄:被入侵的普隆德拉:普隆德拉地下水道:拉赫神殿聖域:洛克理奇岩嶺礦山:實驗體廢棄場魯杜斯:達納托斯塔台:菲音斯 托爾火山洞穴:艾爾貝塔沈船:烏龜島:薑餅城玩具:禾貝勒開米勒之泉(天地樹葉樹幹):上一頁:回上一層:離開")) {
+	case 1: goto L_69;
+	case 2: goto L_70;
+	case 3: goto L_71;
+	case 4: goto L_72;
+	case 5: goto L_73;
+	case 6: goto L_74;
+	case 7: goto L_75;
+	case 8: goto L_76;
+	case 9: goto L_77;
+	case 10: goto L_78;
+	case 11: goto L_79;
+	case 12: goto L_80;
+	case 13: goto L_81;
+	case 14: goto L_82;
+	case 15: goto L_83;
+	case 16: goto L_84;
+	case 17: goto L_Dungeons;
+	case 18: goto L_Main;
+	default: goto L_Bye;
+	}
+L_34:
+	.@s = select("無名島（nameless_n）:無名島修道院 1樓（abbey01）:無名島修道院 地下1樓（abbey02）:無名島修道院 地下2樓（abbey03）:回上一層:離開");
+	if (.@s == 5) goto L_Dungeons;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "nameless_n", "abbey01", "abbey02", "abbey03";
+	setarray .@n$, "無名島", "無名島修道院 1樓", "無名島修道院 地下1樓", "無名島修道院 地下2樓";
+	setarray .@x, 160, 13, 149, 119;
+	setarray .@y, 184, 201, 11, 8;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_35:
+	.@s = select("毀葛深淵湖水 地下洞穴 1樓（abyss_01）:毀葛深淵湖水 地下洞穴 2樓（abyss_02）:毀葛深淵湖水 地下洞穴 3樓（abyss_03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "abyss_01", "abyss_02", "abyss_03";
+	setarray .@n$, "毀葛深淵湖水 地下洞穴 1樓", "毀葛深淵湖水 地下洞穴 2樓", "毀葛深淵湖水 地下洞穴 3樓";
+	setarray .@x, 25, 145, 115;
+	setarray .@y, 30, 275, 30;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_36:
+	.@s = select("艾爾帕蘭鐘塔 地下1樓（alde_dun01）:艾爾帕蘭鐘塔 地下 2樓（alde_dun02）:艾爾帕蘭鐘塔 地下 3樓（alde_dun03）:艾爾帕蘭鐘塔 地下 4樓（alde_dun04）:回上一層:離開");
+	if (.@s == 5) goto L_Dungeons;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "alde_dun01", "alde_dun02", "alde_dun03", "alde_dun04";
+	setarray .@n$, "艾爾帕蘭鐘塔 地下1樓", "艾爾帕蘭鐘塔 地下 2樓", "艾爾帕蘭鐘塔 地下 3樓", "艾爾帕蘭鐘塔 地下 4樓";
+	setarray .@x, 171, 43, 276, 204;
+	setarray .@y, 158, 24, 53, 62;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_37:
+	.@s = select("天津町 榻榻米迷宮（ama_dun01）:天津町 地下森林戰場（ama_dun02）:天津町 地下神舍（ama_dun03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "ama_dun01", "ama_dun02", "ama_dun03";
+	setarray .@n$, "天津町 榻榻米迷宮", "天津町 地下森林戰場", "天津町 地下神舍";
+	setarray .@x, 232, 33, 120;
+	setarray .@y, 144, 40, 12;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_38:
+	.@s = select("夢羅克螞蟻地獄密穴 1樓（anthell01）:夢羅克螞蟻地獄密穴 2樓（anthell02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "anthell01", "anthell02";
+	setarray .@n$, "夢羅克螞蟻地獄密穴 1樓", "夢羅克螞蟻地獄密穴 2樓";
+	setarray .@x, 35, 34;
+	setarray .@y, 262, 263;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_39:
+	.@s = select("哎喲泰雅 古神殿迷宮（ayo_dun01）:哎喲泰雅 古神殿內部（ayo_dun02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "ayo_dun01", "ayo_dun02";
+	setarray .@n$, "哎喲泰雅 古神殿迷宮", "哎喲泰雅 古神殿內部";
+	setarray .@x, 24, 150;
+	setarray .@y, 279, 150;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_40:
+	.@s = select("塔耳塔羅斯儲藏室上層（ba_2whs01）:塔耳塔羅斯儲藏室下層（ba_2whs02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "ba_2whs01", "ba_2whs02";
+	setarray .@n$, "塔耳塔羅斯儲藏室上層", "塔耳塔羅斯儲藏室下層";
+	setarray .@x, 156, 338;
+	setarray .@y, 32, 332;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_41:
+	.@s = select("冥想大浴池（ba_bath）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "ba_bath";
+	setarray .@n$, "冥想大浴池";
+	setarray .@x, 159;
+	setarray .@y, 26;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_42:
+	.@s = select("圖書館記憶迴廊（ba_lib）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "ba_lib";
+	setarray .@n$, "圖書館記憶迴廊";
+	setarray .@x, 159;
+	setarray .@y, 12;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_43:
+	.@s = select("第一魔力發電廠（ba_pw01）:污水處理廠（ba_pw02）:第二魔力發電廠（ba_pw03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "ba_pw01", "ba_pw02", "ba_pw03";
+	setarray .@n$, "第一魔力發電廠", "污水處理廠", "第二魔力發電廠";
+	setarray .@x, 91, 10, 13;
+	setarray .@y, 288, 149, 115;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_44:
+	.@s = select("克魔島西邊洞穴加露（beach_dun）:克魔島北邊洞穴盧安達（beach_dun2）:克魔島東邊洞穴馬吾（beach_dun3）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "beach_dun", "beach_dun2", "beach_dun3";
+	setarray .@n$, "克魔島西邊洞穴加露", "克魔島北邊洞穴盧安達", "克魔島東邊洞穴馬吾";
+	setarray .@x, 266, 154, 23;
+	setarray .@y, 67, 25, 260;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_45:
+	.@s = select("艾爾帕蘭鐘塔 地上1樓（c_tower1）:艾爾帕蘭鐘塔 地上2樓（c_tower2）:艾爾帕蘭鐘塔 地上3樓（c_tower3）:艾爾帕蘭鐘塔 地上4樓（c_tower4）:夢魘密穴鐘塔 2樓（c_tower2_）:夢魘密穴鐘塔 3樓（c_tower3_）:回上一層:離開");
+	if (.@s == 7) goto L_Dungeons;
+	if (.@s > 6) goto L_Bye;
+	setarray .@m$, "c_tower1", "c_tower2", "c_tower3", "c_tower4", "c_tower2_", "c_tower3_";
+	setarray .@n$, "艾爾帕蘭鐘塔 地上1樓", "艾爾帕蘭鐘塔 地上2樓", "艾爾帕蘭鐘塔 地上3樓", "艾爾帕蘭鐘塔 地上4樓", "夢魘密穴鐘塔 2樓", "夢魘密穴鐘塔 3樓";
+	setarray .@x, 235, 148, 65, 65, 268, 65;
+	setarray .@y, 223, 283, 147, 77, 26, 147;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_46:
+	.@s = select("喀拉喀托火山島（dew_dun01）:伊斯坦納洞穴（dew_dun02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "dew_dun01", "dew_dun02";
+	setarray .@n$, "喀拉喀托火山島", "伊斯坦納洞穴";
+	setarray .@x, 289, 302;
+	setarray .@y, 160, 30;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_47:
+	.@s = select("卡米達隧道（dic_dun01）:斯卡勒伯熔岩（dic_dun02）:斯卡勒伯熔岩（dic_dun03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "dic_dun01", "dic_dun02", "dic_dun03";
+	setarray .@n$, "卡米達隧道", "斯卡勒伯熔岩", "斯卡勒伯熔岩";
+	setarray .@x, 32, 101, 101;
+	setarray .@y, 100, 142, 142;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_48:
+	.@s = select("彩虹橋高塔 1樓（ecl_tdun01）:彩虹橋高塔 2樓（ecl_tdun02）:彩虹橋高塔 3樓（ecl_tdun03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "ecl_tdun01", "ecl_tdun02", "ecl_tdun03";
+	setarray .@n$, "彩虹橋高塔 1樓", "彩虹橋高塔 2樓", "彩虹橋高塔 3樓";
+	setarray .@x, 70, 43, 37;
+	setarray .@y, 105, 24, 46;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_49:
+	.@s = select("艾音貝赫礦山 1樓（ein_dun01）:艾音貝赫礦山 2樓（ein_dun02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "ein_dun01", "ein_dun02";
+	setarray .@n$, "艾音貝赫礦山 1樓", "艾音貝赫礦山 2樓";
+	setarray .@x, 22, 24;
+	setarray .@y, 14, 250;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_50:
+	.@s = select("吉芬地下密穴 1樓（gef_dun00）:吉芬地下密穴 2樓（gef_dun01）:吉芬地下密穴 3樓（gef_dun02）:葛帔尼亞密穴（gef_dun03）:回上一層:離開");
+	if (.@s == 5) goto L_Dungeons;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "gef_dun00", "gef_dun01", "gef_dun02", "gef_dun03";
+	setarray .@n$, "吉芬地下密穴 1樓", "吉芬地下密穴 2樓", "吉芬地下密穴 3樓", "葛帔尼亞密穴";
+	setarray .@x, 107, 115, 215, 203;
+	setarray .@y, 165, 236, 63, 200;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_51:
+	.@s = select("葛帔尼亞（gefenia01）:葛帔尼亞（gefenia02）:葛帔尼亞（gefenia03）:葛帔尼亞（gefenia04）:回上一層:離開");
+	if (.@s == 5) goto L_Dungeons;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "gefenia01", "gefenia02", "gefenia03", "gefenia04";
+	setarray .@n$, "葛帔尼亞", "葛帔尼亞", "葛帔尼亞", "葛帔尼亞";
+	setarray .@x, 40, 20, 58, 33;
+	setarray .@y, 103, 175, 29, 270;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_52:
+	.@s = select("克雷斯特漢姆古城（glast_01）:克雷斯特漢姆古城 1樓（gl_cas01）:克雷斯特漢姆古城 2樓（gl_cas02）:克雷斯特漢姆古城 修道院（gl_church）:克雷斯特漢姆古城 地下公墓（gl_chyard）:克雷斯特漢姆古城 地下洞穴 1樓（gl_dun01）:克雷斯特漢姆古城 地下洞穴 2樓（gl_dun02）:克雷斯特漢姆古城 室內（gl_in01）:克雷斯特漢姆古城 騎士團 1樓（gl_knt01）:克雷斯特漢姆古城 騎士團 2樓（gl_knt02）:克雷斯特漢姆古城 地下監獄 1樓（gl_prison）:克雷斯特漢姆古城 地下監獄 2樓（gl_prison1）:克雷斯特漢姆古城 地下水道 1樓（gl_sew01）:克雷斯特漢姆古城 地下水道 2樓（gl_sew02）:克雷斯特漢姆古城 地下水道 3樓（gl_sew03）:克雷斯特漢姆古城 地下水道 4樓（gl_sew04）:克雷斯特漢姆古城 樓梯密穴（gl_step）:幻象迴廊2F（gl_cas02_）:修道院公墓（gl_chyard_）:回上一層:離開");
+	if (.@s == 20) goto L_Dungeons;
+	if (.@s > 19) goto L_Bye;
+	setarray .@m$, "glast_01", "gl_cas01", "gl_cas02", "gl_church", "gl_chyard", "gl_dun01", "gl_dun02", "gl_in01", "gl_knt01", "gl_knt02", "gl_prison", "gl_prison1", "gl_sew01", "gl_sew02", "gl_sew03", "gl_sew04", "gl_step", "gl_cas02_", "gl_chyard_";
+	setarray .@n$, "克雷斯特漢姆古城", "克雷斯特漢姆古城 1樓", "克雷斯特漢姆古城 2樓", "克雷斯特漢姆古城 修道院", "克雷斯特漢姆古城 地下公墓", "克雷斯特漢姆古城 地下洞穴 1樓", "克雷斯特漢姆古城 地下洞穴 2樓", "克雷斯特漢姆古城 室內", "克雷斯特漢姆古城 騎士團 1樓", "克雷斯特漢姆古城 騎士團 2樓", "克雷斯特漢姆古城 地下監獄 1樓", "克雷斯特漢姆古城 地下監獄 2樓", "克雷斯特漢姆古城 地下水道 1樓", "克雷斯特漢姆古城 地下水道 2樓", "克雷斯特漢姆古城 地下水道 3樓", "克雷斯特漢姆古城 地下水道 4樓", "克雷斯特漢姆古城 樓梯密穴", "幻象迴廊2F", "修道院公墓";
+	setarray .@x, 54, 144, 104, 16, 15, 133, 224, 77, 7, 15, 14, 61, 19, 29, 64, 68, 12, 104, 148;
+	setarray .@y, 108, 314, 25, 295, 149, 271, 274, 68, 148, 140, 70, 183, 24, 270, 13, 277, 7, 31, 144;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_53:
+	.@s = select("崑崙西王母神殿（gon_dun01）:崑崙神仙的圍棋臺（gon_dun02）:崑崙武陵道院（gon_dun03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "gon_dun01", "gon_dun02", "gon_dun03";
+	setarray .@n$, "崑崙西王母神殿", "崑崙神仙的圍棋臺", "崑崙武陵道院";
+	setarray .@x, 153, 145, 68;
+	setarray .@y, 48, 233, 9;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_54:
+	.@s = select("拉赫冰穴 1樓（ice_dun01）:拉赫冰穴 2樓（ice_dun02）:拉赫冰穴 3樓（ice_dun03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "ice_dun01", "ice_dun02", "ice_dun03";
+	setarray .@n$, "拉赫冰穴 1樓", "拉赫冰穴 2樓", "拉赫冰穴 3樓";
+	setarray .@x, 146, 150, 149;
+	setarray .@y, 157, 280, 24;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_55:
+	.@s = select("夢羅克人面獅身像 地下1樓（in_sphinx1）:夢羅克人面獅身像 地下 2樓（in_sphinx2）:夢羅克人面獅身像 地下 3樓（in_sphinx3）:夢羅克人面獅身像 地下 4樓（in_sphinx4）:夢羅克人面獅身像 地下 5樓（in_sphinx5）:回上一層:離開");
+	if (.@s == 6) goto L_Dungeons;
+	if (.@s > 5) goto L_Bye;
+	setarray .@m$, "in_sphinx1", "in_sphinx2", "in_sphinx3", "in_sphinx4", "in_sphinx5";
+	setarray .@n$, "夢羅克人面獅身像 地下1樓", "夢羅克人面獅身像 地下 2樓", "夢羅克人面獅身像 地下 3樓", "夢羅克人面獅身像 地下 4樓", "夢羅克人面獅身像 地下 5樓";
+	setarray .@x, 288, 149, 210, 120, 100;
+	setarray .@y, 9, 81, 54, 120, 100;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_56:
+	.@s = select("依斯魯得島 海盜地洞密穴 1樓（iz_dun00）:依斯魯得島 海盜地洞密穴 2樓（iz_dun01）:依斯魯得島 海盜地洞密穴 3樓（iz_dun02）:依斯魯得島 海盜地洞密穴 4樓（iz_dun03）:依斯魯得島 海盜地洞密穴 5樓（iz_dun04）:依斯魯得島 海盜地洞密穴 6樓（iz_dun05）:回上一層:離開");
+	if (.@s == 7) goto L_Dungeons;
+	if (.@s > 6) goto L_Bye;
+	setarray .@m$, "iz_dun00", "iz_dun01", "iz_dun02", "iz_dun03", "iz_dun04", "iz_dun05";
+	setarray .@n$, "依斯魯得島 海盜地洞密穴 1樓", "依斯魯得島 海盜地洞密穴 2樓", "依斯魯得島 海盜地洞密穴 3樓", "依斯魯得島 海盜地洞密穴 4樓", "依斯魯得島 海盜地洞密穴 5樓", "依斯魯得島 海盜地洞密穴 6樓";
+	setarray .@x, 39, 41, 236, 261, 129, 137;
+	setarray .@y, 46, 37, 204, 245, 232, 183;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_57:
+	.@s = select("優配擂斯廢墟外部（juperos_01）:優配擂斯廢墟內部（juperos_02）:優配擂斯中心部（jupe_core）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "juperos_01", "juperos_02", "jupe_core";
+	setarray .@n$, "優配擂斯廢墟外部", "優配擂斯廢墟內部", "優配擂斯中心部";
+	setarray .@x, 53, 150, 149;
+	setarray .@y, 247, 150, 286;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_58:
+	.@s = select("機械娃娃工廠 1樓（kh_dun01）:機械娃娃工廠 2樓（kh_dun02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "kh_dun01", "kh_dun02";
+	setarray .@n$, "機械娃娃工廠 1樓", "機械娃娃工廠 2樓";
+	setarray .@x, 13, 120;
+	setarray .@y, 12, 120;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_59:
+	.@s = select("活體實驗研究所 地下1樓（lhz_dun01）:活體實驗研究所 地下 2樓（lhz_dun02）:活體實驗研究所 地下 3樓（lhz_dun03）:活體實驗研究所 地下 4樓（lhz_dun04）:回上一層:離開");
+	if (.@s == 5) goto L_Dungeons;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "lhz_dun01", "lhz_dun02", "lhz_dun03", "lhz_dun04";
+	setarray .@n$, "活體實驗研究所 地下1樓", "活體實驗研究所 地下 2樓", "活體實驗研究所 地下 3樓", "活體實驗研究所 地下 4樓";
+	setarray .@x, 18, 17, 240, 245;
+	setarray .@y, 150, 150, 75, 56;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_60:
+	.@s = select("戰死者之墓（lhz_dun_n）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "lhz_dun_n";
+	setarray .@n$, "戰死者之墓";
+	setarray .@x, 100;
+	setarray .@y, 202;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_61:
+	.@s = select("龍之城王陵（lou_dun01）:龍之城王陵內部（lou_dun02）:龍之城審良宮（lou_dun03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "lou_dun01", "lou_dun02", "lou_dun03";
+	setarray .@n$, "龍之城王陵", "龍之城王陵內部", "龍之城審良宮";
+	setarray .@x, 218, 165, 165;
+	setarray .@y, 195, 266, 38;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_62:
+	.@s = select("噩夢醫院 1樓（ma_dun01）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "ma_dun01";
+	setarray .@n$, "噩夢醫院 1樓";
+	setarray .@x, 150;
+	setarray .@y, 9;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_63:
+	.@s = select("朱諾 諾可羅德 1樓（mag_dun01）:朱諾 諾可羅德 2樓（mag_dun02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "mag_dun01", "mag_dun02";
+	setarray .@n$, "朱諾 諾可羅德 1樓", "朱諾 諾可羅德 2樓";
+	setarray .@x, 125, 243;
+	setarray .@y, 78, 68;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_64:
+	.@s = select("星光珊瑚地區（mal_dun01）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "mal_dun01";
+	setarray .@n$, "星光珊瑚地區";
+	setarray .@x, 33;
+	setarray .@y, 230;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_65:
+	.@s = select("妙勒尼廢礦 1樓（mjo_dun01）:妙勒尼廢礦 2樓（mjo_dun02）:妙勒尼廢礦 3樓（mjo_dun03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "mjo_dun01", "mjo_dun02", "mjo_dun03";
+	setarray .@n$, "妙勒尼廢礦 1樓", "妙勒尼廢礦 2樓", "妙勒尼廢礦 3樓";
+	setarray .@x, 143, 200, 178;
+	setarray .@y, 179, 200, 127;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_66:
+	.@s = select("夢羅克金字塔 1樓（moc_pryd01）:夢羅克金字塔 2樓（moc_pryd02）:夢羅克金字塔 3樓（moc_pryd03）:夢羅克金字塔 4樓（moc_pryd04）:夢羅克金字塔 地下1樓（moc_pryd05）:夢羅克金字塔 地下 2樓（moc_pryd06）:夢羅克金字塔地下1樓 夢魘（moc_prydn1）:夢羅克金字塔地下2樓 夢魘（moc_prydn2）:回上一層:離開");
+	if (.@s == 9) goto L_Dungeons;
+	if (.@s > 8) goto L_Bye;
+	setarray .@m$, "moc_pryd01", "moc_pryd02", "moc_pryd03", "moc_pryd04", "moc_pryd05", "moc_pryd06", "moc_prydn1", "moc_prydn2";
+	setarray .@n$, "夢羅克金字塔 1樓", "夢羅克金字塔 2樓", "夢羅克金字塔 3樓", "夢羅克金字塔 4樓", "夢羅克金字塔 地下1樓", "夢羅克金字塔 地下 2樓", "夢羅克金字塔地下1樓 夢魘", "夢羅克金字塔地下2樓 夢魘";
+	setarray .@x, 90, 100, 100, 116, 117, 192, 93, 102;
+	setarray .@y, 105, 92, 92, 84, 115, 10, 96, 102;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_67:
+	.@s = select("莫斯科森林（mosk_dun01）:莫斯科森林深處（mosk_dun02）:莫斯科森林最深處（mosk_dun03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "mosk_dun01", "mosk_dun02", "mosk_dun03";
+	setarray .@n$, "莫斯科森林", "莫斯科森林深處", "莫斯科森林最深處";
+	setarray .@x, 189, 53, 150;
+	setarray .@y, 45, 217, 150;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_68:
+	.@s = select("史波浪壯麗粗暴者的傷口 1樓（nyd_dun01）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "nyd_dun01";
+	setarray .@n$, "史波浪壯麗粗暴者的傷口 1樓";
+	setarray .@x, 249;
+	setarray .@y, 143;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_69:
+	.@s = select("毀葛奧丁神殿西區（odin_tem01）:毀葛奧丁神殿南區（odin_tem02）:毀葛奧丁神殿北區（odin_tem03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "odin_tem01", "odin_tem02", "odin_tem03";
+	setarray .@n$, "毀葛奧丁神殿西區", "毀葛奧丁神殿南區", "毀葛奧丁神殿北區";
+	setarray .@x, 373, 154, 120;
+	setarray .@y, 182, 345, 54;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_70:
+	.@s = select("吉芬獸人地下洞穴 1樓（orcsdun01）:吉芬獸人地下洞穴 2樓（orcsdun02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "orcsdun01", "orcsdun02";
+	setarray .@n$, "吉芬獸人地下洞穴 1樓", "吉芬獸人地下洞穴 2樓";
+	setarray .@x, 34, 100;
+	setarray .@y, 165, 100;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_71:
+	.@s = select("斐揚洞穴 1樓（pay_dun00）:斐揚洞穴 2樓（pay_dun01）:斐揚洞穴 3樓（pay_dun02）:斐揚洞穴 4樓(廢村)（pay_dun03）:斐揚洞穴 5樓(廢村)（pay_dun04）:月夜貓的惡夢（pay_d03_i）:回上一層:離開");
+	if (.@s == 7) goto L_Dungeons;
+	if (.@s > 6) goto L_Bye;
+	setarray .@m$, "pay_dun00", "pay_dun01", "pay_dun02", "pay_dun03", "pay_dun04", "pay_d03_i";
+	setarray .@n$, "斐揚洞穴 1樓", "斐揚洞穴 2樓", "斐揚洞穴 3樓", "斐揚洞穴 4樓(廢村)", "斐揚洞穴 5樓(廢村)", "月夜貓的惡夢";
+	setarray .@x, 86, 19, 148, 145, 117, 140;
+	setarray .@y, 86, 33, 148, 43, 117, 44;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_72:
+	.@s = select("普隆德拉迷宮森林 1樓（prt_maze01）:普隆德拉迷宮森林 2樓（prt_maze02）:普隆德拉迷宮森林 3樓（prt_maze03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "prt_maze01", "prt_maze02", "prt_maze03";
+	setarray .@n$, "普隆德拉迷宮森林 1樓", "普隆德拉迷宮森林 2樓", "普隆德拉迷宮森林 3樓";
+	setarray .@x, 23, 93, 8;
+	setarray .@y, 128, 20, 58;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_73:
+	.@s = select("普隆德拉地下監獄（prt_prison）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "prt_prison";
+	setarray .@n$, "普隆德拉地下監獄";
+	setarray .@x, 160;
+	setarray .@y, 290;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_74:
+	.@s = select("被入侵的普隆德拉（prt_q）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "prt_q";
+	setarray .@n$, "被入侵的普隆德拉";
+	setarray .@x, 155;
+	setarray .@y, 354;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_75:
+	.@s = select("普隆德拉地下水道 1樓（prt_sewb1）:普隆德拉地下水道 2樓（prt_sewb2）:普隆德拉地下水道 3樓（prt_sewb3）:普隆德拉地下水道 4樓（prt_sewb4）:回上一層:離開");
+	if (.@s == 5) goto L_Dungeons;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "prt_sewb1", "prt_sewb2", "prt_sewb3", "prt_sewb4";
+	setarray .@n$, "普隆德拉地下水道 1樓", "普隆德拉地下水道 2樓", "普隆德拉地下水道 3樓", "普隆德拉地下水道 4樓";
+	setarray .@x, 192, 19, 19, 100;
+	setarray .@y, 247, 19, 180, 92;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_76:
+	.@s = select("拉赫神殿聖域一樓北區（ra_san01）:拉赫神殿聖域一樓西區（ra_san02）:拉赫神殿聖域一樓東區（ra_san03）:拉赫神殿聖域一樓南區（ra_san04）:拉赫神殿聖域二樓中區（ra_san05）:回上一層:離開");
+	if (.@s == 6) goto L_Dungeons;
+	if (.@s > 5) goto L_Bye;
+	setarray .@m$, "ra_san01", "ra_san02", "ra_san03", "ra_san04", "ra_san05";
+	setarray .@n$, "拉赫神殿聖域一樓北區", "拉赫神殿聖域一樓西區", "拉赫神殿聖域一樓東區", "拉赫神殿聖域一樓南區", "拉赫神殿聖域二樓中區";
+	setarray .@x, 140, 213, 10, 35, 14;
+	setarray .@y, 19, 9, 149, 216, 149;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_77:
+	.@s = select("洛克理奇岩嶺礦山（rockmi1）:洛克理奇岩嶺礦山（rockmi2）:地下水道（harboro2）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "rockmi1", "rockmi2", "harboro2";
+	setarray .@n$, "洛克理奇岩嶺礦山", "洛克理奇岩嶺礦山", "地下水道";
+	setarray .@x, 247, 55, 329;
+	setarray .@y, 19, 55, 187;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_78:
+	.@s = select("實驗體廢棄場魯杜斯一樓（sp_rudus）:實驗體廢棄場魯杜斯二樓（sp_rudus2）:實驗體廢棄場魯杜斯三樓（sp_rudus3）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "sp_rudus", "sp_rudus2", "sp_rudus3";
+	setarray .@n$, "實驗體廢棄場魯杜斯一樓", "實驗體廢棄場魯杜斯二樓", "實驗體廢棄場魯杜斯三樓";
+	setarray .@x, 185, 185, 366;
+	setarray .@y, 258, 258, 207;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_79:
+	.@s = select("達納托斯塔台下層部 博物館入口（tha_t01）:達納托斯塔台下層部 博物館（tha_t02）:達納托斯塔台下層部 廢棄空間（tha_t03）:達納托斯塔台下層部 廢棄空間（tha_t04）:達納托斯塔台上層部（tha_t05）:達納托斯塔台上層部（tha_t06）:達納托斯塔台上層部 天使之房（tha_t07）:達納托斯塔台上層部 天使之房（tha_t08）:達納托斯塔台上層部 煩惱之房（tha_t09）:達納托斯塔台上層部 悲傷之房（tha_t10）:達納托斯塔台上層部 絕望之房（tha_t11）:達納托斯塔台上層部 憎恨之房（tha_t12）:回上一層:離開");
+	if (.@s == 13) goto L_Dungeons;
+	if (.@s > 12) goto L_Bye;
+	setarray .@m$, "tha_t01", "tha_t02", "tha_t03", "tha_t04", "tha_t05", "tha_t06", "tha_t07", "tha_t08", "tha_t09", "tha_t10", "tha_t11", "tha_t12";
+	setarray .@n$, "達納托斯塔台下層部 博物館入口", "達納托斯塔台下層部 博物館", "達納托斯塔台下層部 廢棄空間", "達納托斯塔台下層部 廢棄空間", "達納托斯塔台上層部", "達納托斯塔台上層部", "達納托斯塔台上層部 天使之房", "達納托斯塔台上層部 天使之房", "達納托斯塔台上層部 煩惱之房", "達納托斯塔台上層部 悲傷之房", "達納托斯塔台上層部 絕望之房", "達納托斯塔台上層部 憎恨之房";
+	setarray .@x, 149, 149, 59, 60, 62, 206, 30, 28, 20, 155, 50, 115;
+	setarray .@y, 38, 130, 135, 142, 8, 11, 166, 43, 96, 100, 17, 16;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_80:
+	.@s = select("菲音斯 托爾火山洞穴 1樓（thor_v01）:菲音斯 托爾火山洞穴 2樓（thor_v02）:菲音斯 托爾火山洞穴 3樓（thor_v03）:回上一層:離開");
+	if (.@s == 4) goto L_Dungeons;
+	if (.@s > 3) goto L_Bye;
+	setarray .@m$, "thor_v01", "thor_v02", "thor_v03";
+	setarray .@n$, "菲音斯 托爾火山洞穴 1樓", "菲音斯 托爾火山洞穴 2樓", "菲音斯 托爾火山洞穴 3樓";
+	setarray .@x, 21, 78, 35;
+	setarray .@y, 229, 203, 262;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_81:
+	.@s = select("艾爾貝塔沈船 1樓（treasure01）:艾爾貝塔沈船 2樓（treasure02）:依斯魯得島 遇難船 1樓（treasure_n1）:依斯魯得島 遇難船 2樓（treasure_n2）:回上一層:離開");
+	if (.@s == 5) goto L_Dungeons;
+	if (.@s > 4) goto L_Bye;
+	setarray .@m$, "treasure01", "treasure02", "treasure_n1", "treasure_n2";
+	setarray .@n$, "艾爾貝塔沈船 1樓", "艾爾貝塔沈船 2樓", "依斯魯得島 遇難船 1樓", "依斯魯得島 遇難船 2樓";
+	setarray .@x, 61, 102, 25, 49;
+	setarray .@y, 37, 27, 164, 97;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_82:
+	.@s = select("烏龜島（tur_dun01）:烏龜島 密穴（tur_dun02）:良龜村（tur_dun03）:舊良宮（tur_dun04）:地下 沼澤地帶（tur_dun05）:回上一層:離開");
+	if (.@s == 6) goto L_Dungeons;
+	if (.@s > 5) goto L_Bye;
+	setarray .@m$, "tur_dun01", "tur_dun02", "tur_dun03", "tur_dun04", "tur_dun05";
+	setarray .@n$, "烏龜島", "烏龜島 密穴", "良龜村", "舊良宮", "地下 沼澤地帶";
+	setarray .@x, 154, 148, 132, 100, 50;
+	setarray .@y, 237, 264, 189, 192, 50;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_83:
+	.@s = select("薑餅城玩具工廠倉庫（xmas_dun01）:薑餅城玩具分類場（xmas_dun02）:回上一層:離開");
+	if (.@s == 3) goto L_Dungeons;
+	if (.@s > 2) goto L_Bye;
+	setarray .@m$, "xmas_dun01", "xmas_dun02";
+	setarray .@n$, "薑餅城玩具工廠倉庫", "薑餅城玩具分類場";
+	setarray .@x, 132, 132;
+	setarray .@y, 130, 128;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+L_84:
+	.@s = select("禾貝勒開米勒之泉(天地樹葉樹幹)（yggdrasil01）:回上一層:離開");
+	if (.@s == 2) goto L_Dungeons;
+	if (.@s > 1) goto L_Bye;
+	setarray .@m$, "yggdrasil01";
+	setarray .@n$, "禾貝勒開米勒之泉(天地樹葉樹幹)";
+	setarray .@x, 26;
+	setarray .@y, 196;
+	callsub S_Go, .@m$[.@s - 1], .@n$[.@s - 1], .@x[.@s - 1], .@y[.@s - 1];
+	end;
+}

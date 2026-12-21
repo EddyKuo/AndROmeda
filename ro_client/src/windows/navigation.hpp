@@ -7,7 +7,9 @@
 #include <cstdint>
 #include <functional>
 #include <optional>
+#include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 // Map-to-map route planning for the Navigation window, after roBrowserLegacy
@@ -19,6 +21,16 @@
 // inside a map is measured as a straight line between the entry point and
 // the link (推論: MapPathFinder reads Navi_LinkDistance for this; the
 // straight line keeps the table out of the client).
+//
+// gps-regions: a map can be split into areas a walk cannot join (s_atelier:
+// rooms joined only by warps inside the map, rathena
+// npc/re/warps/other/s_workshop.txt). The plan works on (map, area) nodes:
+// a link leaves from the area of its source cell and arrives in the area of
+// its arrival cell (WorldInfoDb::Link from_region / to_region), and a warp
+// back into the same map joins two areas without counting as a map change.
+// Area -1 is unknown and stands for the whole map (old files, maps without
+// a .gat), as before. The steps still list map changes only; walk() goes
+// through the warps inside a map (via_portal).
 class Navigator {
 public:
     struct Step {
@@ -34,6 +46,24 @@ public:
     // re-plans update() makes); empty: every walking link, and every
     // service link when services are on.
     std::function<bool(const WorldInfoDb::Link&)> allow;
+    // gps-regions: the .gat of a map when the caller has it (the client: the
+    // map the hero is on), so start() knows the area of the start cell and
+    // of the goal cell; null or empty: unknown, the whole map.
+    std::function<const ro::GatMap*(const std::string& map)> gat_of;
+
+    // The walkable area of a cell: the smallest y * width + x of the cells
+    // joined to it by 4-neighbour steps (GatMap::find_path cuts no corner,
+    // so two cells have a walk between them exactly when they share it);
+    // -1 for a blocked cell or one outside. tools/datagen/build_world_info.py
+    // region_of computes the same number.
+    [[nodiscard]] static int walk_region(const ro::GatMap& gat, ro::GridPoint cell);
+    // The (map, area) nodes the plan can get to from (map, region), with
+    // the links allow passes (empty: walking links, and service links when
+    // services is set). ro_gps_test --reach counts these.
+    using Node = std::pair<std::string, int>;
+    [[nodiscard]] static std::set<Node> reachable(const WorldInfoDb& db, const std::string& map, int region,
+                                                  const std::function<bool(const WorldInfoDb::Link&)>& allow,
+                                                  bool services = true);
 
     // Plans from (map, cell) to (to_map, to_x, to_y); to_x / to_y 0 or less:
     // anywhere on that map (roBrowserLegacy "/navi map -1 -1" walks to the

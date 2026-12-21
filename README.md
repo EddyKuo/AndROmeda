@@ -44,7 +44,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 | 功能 | 說明 |
 | --- | --- |
-| GPS 自動尋路 | 選好目的地，角色自己走過去，需要時找卡普拉付費傳送，迷宮裡會走同一張地圖的傳點 |
+| GPS 自動尋路 | 選好目的地，角色自己走過去，需要時找卡普拉付費傳送，也會坐船、找伊甸園傳送師和朱諾的飛空艇宣傳人員；迷宮裡會走同一張地圖的傳點，也知道地圖裡哪幾塊彼此走不到 |
 | 指令按鈕 | 小地圖旁的「指令」按鈕，6 類、50 個 `/` 指令，點一下就送出或填進聊天框 |
 | HD-2D 畫面 | 暗角、冷暖色調、多層光暈、景深、光塵、陽光束、平滑鏡頭、NPC 對話特寫，Alt+F11 一鍵切換 |
 | HD 材質包 | 用 AI 把地圖材質放大 2～4 倍，在自己電腦上產生，遊戲中可以即時開關 |
@@ -65,7 +65,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 - 介面的行為參考 [roBrowserLegacy](https://github.com/MrAntares/roBrowserLegacy)，外觀是自己設計的，不是 twRO 的原版介面。
 - 對照 roBrowserLegacy：介面元件做了 92／101 個（其餘 9 個不適用），收封包 393／563 種，送封包 263／276 種，剩下的都不適用（[覆蓋率](docs/4-status/42-coverage/421-client-coverage.md)）。
 - 技能 1,137 個中 897 個驗證完成，其餘被伺服器規則擋下（例如需要特定狀態）。有些特效 twRO 本身就沒有資料。
-- GPS 不會搭飛空艇或船，被攻擊也不會反擊。
+- GPS 不會登上飛空艇、不會用分流移動器和緊急傳送，被攻擊也不會反擊。
 - 環境音沒有左右聲道，地圖是同步載入，沒有錄影重播。
 - client 用的 twRO 地圖和伺服器的地圖可走格不完全一樣，偶爾送出移動伺服器不理；GPS 會自己繞開，手動走的話換個點就好。
 - 大部分功能只對本機 rAthena 驗證過，沒有和官方 client 逐格比對。
@@ -81,12 +81,13 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 - 和 rAthena 並排比對過封包，刻意不同的地方列在 [ro_server 和 rAthena 的差異](docs/4-status/42-coverage/426-rathena-diff.md)。還沒比完的是收養（family）情境和幾項要改 rAthena 設定才能比的規則。
 - 每個職業從初心者到四轉的流程都能自動走一遍，步驟和截圖在 [轉職總覽](docs/1-guide/11-job-change/111-job-change-basics.md)。四轉多半還沒有劇情任務，用 GM 指令轉職；生命締造者的任務是本專案自己寫的。
 - 商城有 2,304 件商品（服飾、租借箱、卷軸、消耗品、坐騎用韁繩），每件 1 點，清單可以自己改，見 [測試商店](docs/1-guide/105-test-shops.md) §6。
-- 角色欄位數、起始道具、倉庫大小、經驗與掉寶倍率等都是設定值，不用改程式，見 [使用說明](docs/1-guide/102-ro-server-quickstart.md) §7。
+- 普隆德拉南門外有一位免費傳送師，用中文選單直接送到各城鎮、野外和迷宮，見 [使用說明](docs/1-guide/102-ro-server-quickstart.md) §10。
+- 角色欄位數、起始道具、倉庫大小（最多 32,767 格）、經驗與掉寶倍率等都是設定值，不用改程式，見 [使用說明](docs/1-guide/102-ro-server-quickstart.md) §7。
 - NPC 對話照 rAthena 處理：任何一步按 Esc 或關閉都會結束，死亡、重生和閒置太久也會結束，角色不會卡住不能動。
 - 騎商城坐騎時不能用技能和普通攻擊，騎狼只能用狼的技能，跟 rAthena 相同。
 - 商城、限量商店和輪盤任何一步失敗都整筆還原，不會只扣錢不給東西。
 - 關機時先關掉連線，等玩家最後的動作和跨地圖交易存好，才做最後一次存檔；連接埠被占用時立刻停下並顯示原因。
-- 自動測試約 6,290 個（Core、Integration、GameApi、Scripting、Protocol 等專案），都在本機跑。
+- 自動測試約 6,300 個（Core、Integration、GameApi、Scripting、Protocol 等專案），都在本機跑。
 
 啟動方式（先做完[安裝與建置](#安裝與建置)的 1～3，另外要 .NET SDK 10.0.405 以上和 Docker Desktop）：
 
@@ -393,7 +394,7 @@ client 會自己往上找 `assets/twro/*.grf`、`build/appearance_db.json` 和�
 ![GPS 帶著角色走](docs/images/gps.jpg)
 
 1. 打開導航視窗（基本資訊下的「導航」或 `/navi`），搜尋地圖、NPC 或魔物，選好目的地。
-2. 按小地圖左邊的「GPS」，角色就自己走。需要跨城時會找卡普拉付費傳送，迷宮裡會走同一張地圖的傳點。
+2. 按小地圖左邊的「GPS」，角色就自己走。需要跨城時會找卡普拉付費傳送，也會坐船或找伊甸園、飛空艇的傳送人員；迷宮裡會走同一張地圖的傳點。
 3. 再按一次「GPS」停止。也可以直接打 `/gps 地圖 x y`。
 
 世界地圖（Alt+0）切到「點擊：傳送」後，點地圖會送出 `@warp`，要有 GM 權限。細節見 [GPS](docs/3-features/35-movement/351-gps.md)。

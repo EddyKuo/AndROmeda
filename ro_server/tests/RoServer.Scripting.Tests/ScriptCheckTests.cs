@@ -29,8 +29,10 @@ public sealed class ScriptCheckTests(ITestOutputHelper output)
         // rAthena's "Done loading" in the reference container is 24186 NPCs: 4149 warps, 374 shops,
         // 19663 scripts, 3889 spawn sets. That includes npc/custom/ro_client_test.txt (14 shops,
         // 3 scripts) from conf/import/map_conf.txt; ro_server loads the same file through
-        // data/import/npc/ro_client_test.conf (M3-5), so the counts are the container's.
-        Assert.Equal(new DoneLoadingCounts(24186, 4149, 374, 19663, 3889), report.DoneLoading);
+        // data/import/npc/ro_client_test.conf (M3-5), so the counts are the container's, plus ro_server's own free
+        // warper outside Prontera's south gate (data/import/npc/warper_tw.conf, 1 script; not in the container on purpose,
+        // 227-csharp-server-prd.md 「刻意不同」).
+        Assert.Equal(new DoneLoadingCounts(24186 + 1, 4149, 374, 19663 + 1, 3889), report.DoneLoading);
     }
 
     [Fact]

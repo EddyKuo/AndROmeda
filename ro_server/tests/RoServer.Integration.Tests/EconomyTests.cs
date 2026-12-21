@@ -116,7 +116,8 @@ public sealed class EconomyTests(ServerFixture f)
         await c.SayAsync("@storage");
         var start = ZcInventoryStart.Decode(await c.Map!.ExpectAsync(ZcInventoryStart.PacketId));
         Assert.Equal(2, start.InvType);
-        Assert.Equal((0, 600), Count(ZcNotifyStoreitemCountinfo.Decode(await c.Map.ExpectAsync(ZcNotifyStoreitemCountinfo.PacketId))));
+        // conf/ro_server.json "MaxStorage": 32767 (rathena MAX_STORAGE is 600)
+        Assert.Equal((0, 32767), Count(ZcNotifyStoreitemCountinfo.Decode(await c.Map.ExpectAsync(ZcNotifyStoreitemCountinfo.PacketId))));
 
         var index = await PotionIndexAsync(cid);
         await c.Map.SendAsync(new CzMoveItemFromBodyToStore2 { Index = (ushort)(index + 2), Amount = 3 });

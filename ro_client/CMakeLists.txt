@@ -92,8 +92,8 @@ target_sources(ro_client PRIVATE src/windows/world_info_db.cpp src/windows/world
                src/windows/info_windows.cpp src/windows/info_windows.hpp src/windows/world_info_windows.cpp src/windows/world_info_windows.hpp
                src/windows/command_table.cpp src/windows/command_table.hpp src/windows/command_menu.cpp src/windows/command_menu.hpp)
 # GPS: the button column left of the minimap and the route follower (351-gps.md).
-target_sources(ro_client PRIVATE src/windows/gps.cpp src/windows/gps.hpp src/ui/minimap_column.cpp src/ui/minimap_column.hpp
-               src/app/client_gps.cpp)
+target_sources(ro_client PRIVATE src/windows/gps.cpp src/windows/gps.hpp src/windows/gps_services.cpp
+               src/windows/gps_services.hpp src/ui/minimap_column.cpp src/ui/minimap_column.hpp src/app/client_gps.cpp)
 # minimap-markers: NPC, warp, MVP and mini-boss marks and their names under the mouse.
 target_sources(ro_client PRIVATE src/ui/minimap_marks.cpp src/ui/minimap_marks.hpp src/app/client_minimap.cpp)
 target_sources(ro_client PRIVATE src/world/mob_elements.cpp src/world/mob_elements.hpp) # element icons over monsters (339-mob-elements.md)
@@ -647,8 +647,9 @@ if(BUILD_TESTING)
     target_compile_features(ro_mouse_walk_test PRIVATE cxx_std_20)
     add_test(NAME ro_mouse_walk_test COMMAND ro_mouse_walk_test)
 
-    # gps: the GPS step machine and its Kafra menu matching (351-gps.md).
-    add_executable(ro_gps_test tests/gps_test.cpp src/windows/gps.cpp src/windows/navigation.cpp src/windows/world_info_db.cpp)
+    # gps: the GPS step machine and its Kafra and service NPC menu matching (351-gps.md).
+    add_executable(ro_gps_test tests/gps_test.cpp src/windows/gps.cpp src/windows/gps_services.cpp src/windows/navigation.cpp
+                   src/windows/world_info_db.cpp)
     target_include_directories(ro_gps_test PRIVATE src)
     target_link_libraries(ro_gps_test PRIVATE ro_core)
     if(MSVC)

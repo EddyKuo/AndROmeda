@@ -5,6 +5,8 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <set>
 #include <string>
@@ -392,9 +394,357 @@ void menus() {
     require(!Gps::usable_link(guide), "only type 204 Kafra links");
 }
 
+// gps-services: the menus of the service NPCs GPS drives, as the rathena
+// Renewal scripts send them (the file:line of each select is in
+// windows/gps_services.cpp).
+void service_menus() {
+    bool dest = false;
+    const auto pick = [&](const std::string& label, const std::string& map, const std::vector<std::string>& options,
+                          const std::string& display = {}, std::vector<std::string> shown = {}) {
+        if (shown.empty()) shown = options;
+        dest = false;
+        return Gps::menu_option(label, map, display, options, shown, &dest);
+    };
+    // Kafra (F_Kafra, F_KafTele) through the same call.
+    require(pick("卡普拉 職員", "izlude", kafra_menu) == 2 && !dest, "Kafra: teleport service first");
+    require(pick("卡普拉 職員", "izlude", prontera_menu) == 0 && dest, "Kafra: then the destination");
+    // Fisk (alberta 189,151) and Sailor_izlude.
+    const std::vector<std::string> fisk{"Sunken Ship -> 250 zeny.", "Izlude Marina -> 500 zeny.", "Never mind."};
+    require(pick("船員", "alb2trea", fisk) == 0 && dest, "Fisk: Sunken Ship");
+    require(pick("船員", "izlude", fisk) == 1 && dest, "Fisk: Izlude Marina");
+    const std::vector<std::string> sailor{"Byalan Island -> 150 Zeny.", "Alberta Marina  -> 500 Zeny.", "Cancel."};
+    require(pick("船員", "izlu2dun", sailor) == 0 && dest, "Izlude sailor: Byalan Island");
+    require(pick("船員", "alberta", sailor) == 1 && dest, "Izlude sailor: Alberta Marina");
+    require(pick("船員", "alberta", {"Yes please.", "I changed my mind."}) == 0, "Fisk#a2t: back to Alberta");
+    require(pick("船員", "izlude", {"Yeah, I'm tired to death.", "Nope, I love this place!"}) == 0,
+            "Sailor#2izlude: back to Izlude");
+    require(pick("船員", "geffen", fisk) == -1, "Fisk does not sail to Geffen");
+    // Zain / Sarumane (cmd_fild07).
+    const std::vector<std::string> zain{"Alberta - 600 Zeny", "Izlude - 800 Zeny", "Cancel"};
+    require(pick("快艇船員", "izlude", zain) == 1 && dest, "Zain: Izlude");
+    // Sea Captain (Amatsu): the place, then All Aboard!.
+    require(pick("貿易船 船長", "amatsu", {"About Amatsu...", "Go to Amatsu", "Cancel"}) == 1 && dest,
+            "Sea Captain: Go to Amatsu");
+    require(pick("貿易船 船長", "amatsu", {"All Aboard!", "Cancel"}) == 0 && !dest, "Sea Captain: All Aboard!");
+    require(pick("貿易船 船長", "alberta", {"Back to Alberta", "Cancel"}) == 0 && dest, "Sea Captain: back");
+    // Brasilis, Dewata, Port Malaya, Lasagna, Odin Shrine.
+    require(pick("布蘭妮號 船員", "brasilis", {"Take me to Brasilis!", "I'll stay here."}) == 0, "Crewman: Brasilis");
+    require(pick("布蘭妮號 船員", "alberta", {"Go back to Alberta.", "Not yet~."}) == 0, "Crewman: back");
+    require(pick("德瓦他方向船員", "dewata", {"Yes!", "No."}) == 0, "Dewata Sailor: Yes!");
+    require(pick("艾爾貝塔方向船員", "alberta", {"Yes.", "No."}) == 0, "Alberta Sailor: Yes.");
+    require(pick("歐巴塔拉馬號船員", "malaya", {"About Port Malaya.", "Go to Port Malaya.", "Cancel."}) == 1,
+            "Optamara Crew: Go to Port Malaya");
+    require(pick("歐巴塔拉馬號船員", "alberta", {"Return.", "Do not return."}) == 0, "Optamara Crew: Return.");
+    require(pick("康-奇麗娜號船員", "lasagna", {"To Lasagna - 2000z", "Cancel"}) == 0, "Con-Chliina: Lasagna");
+    require(pick("船夫", "odin_tem01", {"No, thanks.", "Sure!"}) == 1, "Boatman: Sure!");
+    require(pick("船夫", "hugel", {"I still need to look around...", "Yes, take me back to Hugel."}) == 1,
+            "Boatman: back to Hugel");
+    // Eden Teleport Officer and the Juno Airship Representative.
+    require(pick("伊甸園傳送師", "moc_para01", {"Move to Eden Group.", "Don't want to talk anymore."}) == 0,
+            "Eden: Move to Eden Group");
+    const std::vector<std::string> rep{"Prontera", "Izlude", "Geffen", "Morocc", "Payon", "Alberta", "Comodo", "Cancel"};
+    require(pick("飛空艇 宣傳人員", "payon", rep) == 4 && dest, "Airship Representative: Payon");
+    // The twRO text the window shows also names the place.
+    require(pick("船員", "izlu2dun", {"x", "y"}, "拜蘭島", {"取消", "拜蘭島 -> 150 Zeny"}) == 1,
+            "a ship: the shown twRO map name");
+}
+
+void service_links() {
+    const auto make = [](int type, const std::string& label, const std::string& to) {
+        WorldInfoDb::Link l;
+        l.type = type, l.label = label, l.to_map = to;
+        return l;
+    };
+    require(Gps::usable_link(make(204, "船員", "alb2trea")), "ship to the Sunken Ship");
+    require(Gps::usable_link(make(201, "船員", "izlude")), "ship back to Izlude");
+    require(Gps::usable_link(make(204, "快艇船員", "alberta")), "Comodo boat");
+    require(Gps::usable_link(make(204, "康-奇麗娜號船員", "lasagna")), "Lasagna ship");
+    require(Gps::usable_link(make(201, "伊甸園傳送師", "moc_para01")), "Eden");
+    require(!Gps::usable_link(make(204, "船夫", "tur_dun01")), "Turtle Island needs its quest (TURTLE)");
+    require(!Gps::usable_link(make(201, "分流移動器", "orcsd01a")), "channel maps are twRO's only");
+    require(!Gps::usable_link(make(201, "緊急傳送 職員", "mid_camp")), "no Emergency Transport on rathena");
+    require(!Gps::usable_link(make(205, "登艇機組員", "airplane")), "the airship runs on a timer");
+    require(!Gps::usable_link(make(201, "船員", "nowhere")), "a ship to a place no menu names");
+}
+
+// prontera -> (portal) alberta -> Fisk (船員) -> alb2trea; also a twRO
+// channel mover to alb2trea that GPS must not take.
+WorldInfoDb ship_db() {
+    WorldInfoDb db;
+    db.maps["alb2trea"] = {"沉船", 0, 40, 40};
+    link(db, 1, "prontera", 200, "", 39, 5, "alberta", 1, 1);
+    link(db, 2, "alberta", 204, "船員", 20, 20, "alb2trea", 5, 5);
+    link(db, 3, "prontera", 201, "分流移動器", 6, 6, "alb2trea", 5, 5);
+    link(db, 4, "alberta", 201, "伊甸園傳送師", 30, 30, "moc_para01", 5, 5);
+    return db;
+}
+
+void ship_route() {
+    Rig r;
+    r.db = ship_db();
+    r.view.map = "prontera";
+    r.view.cell = {5, 5};
+    require(r.navi.start(r.db, "prontera", {5, 5}, "alb2trea", -1, -1, true, "沉船"), "ship: target");
+    require(r.gps.start(r.navi, r.db, "prontera", {5, 5}, r.now), "ship: GPS finds a route through the ship");
+    require(r.navi.steps().size() == 3 && r.navi.steps()[1].label == "船員", "ship: portal, then the sailor");
+    r.view.map = "alberta";
+    r.view.cell = {17, 18};
+    r.view.npcs = {{78, "Guard", 19, 19}, {77, "菲斯克 Fisk", 20, 20}};
+    const auto talk = r.until(K::talk);
+    require(talk && talk->npc == 77, "ship: talks to the sailor, not the guard");
+    require(r.gps.status().find("船員") != std::string::npos, "ship: the status names the sailor");
+    r.view.dialog_open = true, r.view.dialog_npc = 77;
+    r.dialog(D::say, {}, "[Fisk]");
+    r.dialog(D::next);
+    require(r.until(K::next).has_value(), "ship: next on the first page");
+    r.dialog(D::menu, {"Sunken Ship -> 250 zeny.", "Izlude Marina -> 500 zeny.", "Never mind."});
+    const auto choose = r.until(K::choose);
+    require(choose && choose->choice == 1, "ship: chooses the Sunken Ship");
+    r.view.map = "alb2trea";
+    r.view.cell = {5, 5};
+    r.view.npcs.clear();
+    r.step();
+    r.view.dialog_open = false;
+    r.step();
+    require(!r.gps.active() && r.said("已抵達"), "ship: arrives");
+}
+
+// Eden Teleport Officer: "Move to Eden Group." -> close2 -> warp
+// (eden_common.txt). GPS answers the close and waits for the warp.
+void close_then_warp() {
+    Rig r;
+    r.db = ship_db();
+    r.view.map = "alberta";
+    r.view.cell = {28, 28};
+    require(r.navi.start(r.db, "alberta", {28, 28}, "moc_para01", -1, -1, true, "伊甸園"), "eden: target");
+    require(r.gps.start(r.navi, r.db, "alberta", {28, 28}, r.now), "eden: GPS starts");
+    r.view.npcs = {{77, "伊甸園傳送師 Eden Teleport Officer", 30, 30}};
+    require(r.until(K::talk).has_value(), "eden: talks");
+    r.view.dialog_open = true, r.view.dialog_npc = 77;
+    r.dialog(D::next);
+    r.until(K::next);
+    r.dialog(D::menu, {"Move to Eden Group.", "Don't want to talk anymore."});
+    const auto choose = r.until(K::choose);
+    require(choose && choose->choice == 1, "eden: Move to Eden Group");
+    r.dialog(D::say, {}, "Let's go to our secret base!");
+    r.dialog(D::close);
+    require(r.until(K::close).has_value(), "eden: answers close2");
+    r.view.dialog_open = false;
+    r.step();
+    require(r.gps.active(), "eden: still waiting for the warp after the close");
+    r.view.map = "moc_para01";
+    r.view.cell = {5, 5};
+    r.step();
+    require(!r.gps.active() && r.said("已抵達"), "eden: arrives");
+}
+
+// A service NPC whose menu has no way to the destination (a quest the hero
+// has not done): GPS leaves the menu, skips that link and plans again.
+void service_fails_and_replans() {
+    Rig r;
+    r.db = ship_db();
+    link(r.db, 5, "alberta", 204, "船員", 35, 35, "alb2trea", 5, 5);
+    r.view.map = "alberta";
+    r.view.cell = {18, 18};
+    r.navi.start(r.db, "alberta", {18, 18}, "alb2trea", -1, -1, true, "沉船");
+    require(r.gps.start(r.navi, r.db, "alberta", {18, 18}, r.now) && r.navi.steps()[0].x == 20, "fail: nearer sailor");
+    r.view.npcs = {{77, "Fisk", 20, 20}};
+    require(r.until(K::talk).has_value(), "fail: talks");
+    r.view.dialog_open = true, r.view.dialog_npc = 77;
+    r.dialog(D::menu, {"Do you know about Turtle Island?", "Stop talking."});
+    const auto cancel = r.until(K::cancel_menu);
+    require(cancel.has_value(), "fail: leaves the menu with its cancel");
+    r.view.dialog_open = false;
+    r.step();
+    require(r.gps.skipped_links().contains(2), "fail: the link is skipped");
+    require(r.gps.active() && r.navi.steps()[0].x == 35, "fail: plans again with the other sailor");
+}
+
+void skipped_services_route() {
+    Rig r;
+    r.db = WorldInfoDb{};
+    link(r.db, 1, "prontera", 201, "分流移動器", 6, 6, "orcsd01a", 5, 5);
+    link(r.db, 2, "prontera", 201, "緊急傳送 職員", 7, 7, "mid_camp", 5, 5);
+    link(r.db, 3, "prontera", 205, "登艇機組員", 8, 8, "airplane", 5, 5);
+    for (const char* to : {"orcsd01a", "mid_camp", "airplane"}) {
+        Rig s;
+        s.db = r.db;
+        s.navi.start(s.db, "prontera", {5, 5}, to, -1, -1, true, to);
+        require(!s.gps.start(s.navi, s.db, "prontera", {5, 5}, s.now), std::string("no GPS route to ") + to);
+    }
+}
+
+// gps-regions: world_info.tsv rows written to a file and loaded as the
+// client does (the two last link fields are the walkable regions of the
+// source and the arrival cell, build_world_info.py link_region_rows).
+WorldInfoDb load_tsv(const std::string& name, const std::string& text) {
+    const auto file = std::filesystem::temp_directory_path() / ("ro_gps_test_" + name + ".tsv");
+    {
+        std::ofstream out(file, std::ios::binary);
+        out << text;
+    }
+    WorldInfoDb db;
+    db.load(file);
+    std::filesystem::remove(file);
+    return db;
+}
+
+std::vector<std::string> route_maps(const Navigator& navi) {
+    std::vector<std::string> maps;
+    for (const auto& s : navi.steps()) maps.push_back(s.map);
+    return maps;
+}
+
+// s_atelier (rathena npc/re/warps/other/s_workshop.txt): the Prontera warp
+// drops you at 13,119 (region 0), the exit to Juno is at 107,122 (region
+// 500). Rooms are joined only by warps inside the map: 31,128 -> 76,125
+// (room 700) and back. The 2-hop route through s_atelier cannot be walked;
+// GPS must take the 3-hop one through mid and mid2.
+const char* split_rows =
+    "map\tprontera\t普隆德拉\t0\t300\t300\n"
+    "map\ts_atelier\t影子工坊\t0\t200\t200\n"
+    "map\tyuno\t朱諾\t0\t300\t300\n"
+    "map\tmid\tmid\t0\t40\t40\n"
+    "map\tmid2\tmid2\t0\t40\t40\n"
+    "link\tprontera\t1\t200\t99999\ts_atelier0005\trathena\t272\t108\ts_atelier\t13\t119\t0\t0\n"
+    "link\ts_atelier\t2\t200\t99999\ts_atelier0016\trathena\t107\t122\tyuno\t274\t66\t500\t0\n"
+    "link\ts_atelier\t3\t200\t99999\ts_atelier0007\trathena\t31\t128\ts_atelier\t76\t125\t0\t700\n"
+    "link\ts_atelier\t4\t200\t99999\ts_atelier0008\trathena\t76\t128\ts_atelier\t28\t128\t700\t0\n"
+    "link\tprontera\t5\t200\t99999\t\t\t10\t10\tmid\t5\t5\t0\t0\n"
+    "link\tmid\t6\t200\t99999\t\t\t30\t30\tmid2\t5\t5\t0\t0\n"
+    "link\tmid2\t7\t200\t99999\t\t\t30\t30\tyuno\t100\t100\t0\t0\n";
+
+void split_map() {
+    {
+        auto db = load_tsv("split", split_rows);
+        require(db.links.size() == 7, "split: the rows load");
+        require(!db.links.empty() && db.links[0].from_region == 0 && db.links[1].from_region == 500 &&
+                    db.links[2].to_region == 700,
+                "split: link regions are read");
+        Navigator navi;
+        require(navi.start(db, "prontera", {150, 150}, "yuno", -1, -1, false, "朱諾"), "split: a route to yuno");
+        require(route_maps(navi) == std::vector<std::string>{"prontera", "mid", "mid2", "yuno"},
+                "split: not through the s_atelier room that has no way to the Juno exit");
+        require(Navigator::reachable(db, "prontera", -1, {}).contains({"yuno", 0}), "split: reach counts regions");
+        require(!Navigator::reachable(db, "prontera", -1, {}).contains({"s_atelier", 500}),
+                "split: the Juno room is not reached from Prontera's");
+    }
+    {
+        // A warp inside the map from room 700 to room 500 joins them: the
+        // route through s_atelier (2 map changes) wins again, and its step
+        // on s_atelier is the Juno exit (walk() goes through the warps).
+        auto db = load_tsv("joined", std::string(split_rows) +
+                                         "link\ts_atelier\t8\t200\t99999\ts_atelier0013\trathena\t80\t130\ts_atelier\t110\t129\t700\t500\n");
+        Navigator navi;
+        require(navi.start(db, "prontera", {150, 150}, "yuno", -1, -1, false, "朱諾"), "joined: a route");
+        require(route_maps(navi) == std::vector<std::string>{"prontera", "s_atelier", "yuno"},
+                "joined: through s_atelier once the rooms are joined");
+        require(navi.steps().size() == 3 && navi.steps()[1].x == 107 && navi.steps()[1].y == 122,
+                "joined: the s_atelier step walks to the Juno exit");
+    }
+    {
+        // Old files have no region fields: every map is one area, as before.
+        auto db = load_tsv("old", "link\ta\t1\t200\t99999\t\t\t5\t5\tb\t6\t6\n");
+        require(db.links.size() == 1 && db.links[0].from_region == -1 && db.links[0].to_region == -1,
+                "old rows: regions unknown");
+    }
+    {
+        // The route comes back to hall in another room: arriving on hall the
+        // first time is step 1, not the later step on hall.
+        auto db = load_tsv("hall",
+                           "link\tprontera\t1\t200\t99999\t\t\t5\t5\thall\t5\t5\t0\t0\n"
+                           "link\thall\t2\t200\t99999\t\t\t6\t6\tside\t5\t5\t0\t0\n"
+                           "link\tside\t3\t200\t99999\t\t\t6\t6\thall\t30\t30\t0\t9\n"
+                           "link\thall\t4\t200\t99999\t\t\t31\t31\tgoal\t5\t5\t9\t0\n");
+        Navigator navi;
+        require(navi.start(db, "prontera", {1, 1}, "goal", -1, -1, false, "goal"), "hall: a route");
+        require(route_maps(navi) == std::vector<std::string>{"prontera", "hall", "side", "hall", "goal"},
+                "hall: through hall twice");
+        navi.update(db, "hall", {5, 5});
+        require(navi.current() == 1, "hall: the first visit is the next step");
+        navi.update(db, "side", {5, 5});
+        navi.update(db, "hall", {30, 30});
+        require(navi.current() == 3, "hall: the second visit is the later step");
+    }
+}
+
+// gps-regions: the start and goal cells' regions come from the map's .gat
+// (Navigator::gat_of; the client hands the loaded map). split: a wall at
+// x == 20 parts the map into region 0 (west) and region 21 (east, its first
+// cell is 21,0).
+void split_start_and_goal() {
+    const auto gat = flat(40, 40, 20);
+    auto db = load_tsv("ends",
+                       "link\tsplit\t1\t200\t99999\t\t\t5\t5\teast\t5\t5\t0\t0\n"
+                       "link\tsplit\t2\t200\t99999\t\t\t30\t5\twest\t5\t5\t21\t0\n"
+                       "link\toutside\t3\t200\t99999\t\t\t1\t1\tsplit\t5\t6\t0\t0\n"
+                       "link\toutside\t4\t200\t99999\t\t\t2\t2\tother\t1\t1\t0\t0\n"
+                       "link\tother\t5\t200\t99999\t\t\t3\t3\tsplit\t35\t6\t0\t21\n");
+    Navigator navi;
+    navi.gat_of = [&](const std::string& map) { return map == "split" ? &gat : nullptr; };
+    require(Navigator::walk_region(gat, {3, 3}) == 0 && Navigator::walk_region(gat, {30, 3}) == 21 &&
+                Navigator::walk_region(gat, {20, 3}) == -1,
+            "walk_region: the smallest cell index of the area");
+    require(!navi.start(db, "split", {3, 3}, "west", -1, -1, false, "west"),
+            "start region: no walk from the west half to the east exit");
+    require(navi.start(db, "split", {30, 3}, "west", -1, -1, false, "west"), "start region: from the east half");
+    require(navi.start(db, "outside", {1, 1}, "split", 30, 30, false, "split"), "goal region: a route");
+    require(route_maps(navi) == std::vector<std::string>{"outside", "other", "split"},
+            "goal region: arrive in the east half, not the west one");
+    navi.gat_of = {};
+    require(navi.start(db, "split", {3, 3}, "west", -1, -1, false, "west"), "no .gat: the start map is one area");
+}
+
+// --reach world_info.tsv [from]: how many Navi_Map maps GPS can reach from
+// a map (prontera) with the links usable_link allows (351-gps.md §5 counts).
+int reach(const char* file, const std::string& from) {
+    WorldInfoDb db;
+    if (db.load(file) == 0) {
+        std::cerr << "cannot read " << file << '\n';
+        return EXIT_FAILURE;
+    }
+    // gps-regions: (map, area) nodes, as the planner sees them; the start
+    // area is unknown (the whole start map).
+    std::set<std::string> seen;
+    for (const auto& node : Navigator::reachable(db, from, -1, [](const WorldInfoDb::Link& l) { return Gps::usable_link(l); }))
+        seen.insert(node.first);
+    int maps = 0;
+    for (const auto& map : seen) maps += db.maps.contains(map) ? 1 : 0;
+    std::cout << "reach from " << from << ": " << maps << " of " << db.maps.size() << " maps\n";
+    for (const auto& map : seen) std::cout << map << '\n';
+    return EXIT_SUCCESS;
+}
+
+// --route world_info.tsv map x y to_map: the route GPS plans (live-test routes).
+int route(const char* file, const std::string& map, int x, int y, const std::string& to) {
+    WorldInfoDb db;
+    if (db.load(file) == 0) return EXIT_FAILURE;
+    Navigator navi;
+    navi.allow = [](const WorldInfoDb::Link& l) { return Gps::usable_link(l); };
+    if (!navi.start(db, map, {std::uint32_t(x), std::uint32_t(y)}, to, -1, -1, true, to)) {
+        std::cout << "no route " << map << " -> " << to << '\n';
+        return EXIT_FAILURE;
+    }
+    for (const auto& s : navi.steps()) {
+        if (s.to_map.empty()) break;
+        std::cout << s.map << ' ' << s.x << ',' << s.y << " [" << s.type << (s.label.empty() ? "" : " " + s.label) << "] -> "
+                  << s.to_map << ' ' << s.to_x << ',' << s.to_y << '\n';
+    }
+    return EXIT_SUCCESS;
+}
+
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc >= 3 && std::string(argv[1]) == "--reach") return reach(argv[2], argc >= 4 ? argv[3] : "prontera");
+    if (argc >= 7 && std::string(argv[1]) == "--route")
+        return route(argv[2], argv[3], std::atoi(argv[4]), std::atoi(argv[5]), argv[6]);
+    service_menus();
+    service_links();
+    ship_route();
+    close_then_warp();
+    service_fails_and_replans();
+    skipped_services_route();
     menus();
     kafra_route();
     not_enough_zeny();
@@ -406,6 +756,8 @@ int main() {
     maze_portals();
     refused_walk();
     blocked_portal();
+    split_map();
+    split_start_and_goal();
     if (failures) {
         std::cerr << failures << " failure(s)\n";
         return EXIT_FAILURE;

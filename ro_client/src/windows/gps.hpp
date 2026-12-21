@@ -17,9 +17,13 @@
 // Employee, talks to her and answers the script's pages and menus
 // (rathena npc/kafras/functions_kafras.txt F_Kafra -> "Use Teleport
 // Service" -> F_KafTele destination menu), so the server warps the hero and
-// takes the fee. The route only uses walking links and the Kafra teleport
+// takes the fee. The route only uses walking links, the Kafra teleport
 // links of Navi_Link (type 204, "卡普拉" in the label) whose destination
-// the Kafra menu names (kafra_menu_name).
+// the Kafra menu names (kafra_menu_name), and the service NPCs of
+// windows/gps_services.hpp (ships, the Eden Teleport Officer, the Juno
+// Airship Representative) whose menus name the destination. A service step
+// that fails (no NPC, a menu without the place, no warp) bans its link and
+// plans again.
 //
 // No GL, SDL or packets here: the client gives a View each frame and the
 // dialog packets (on_dialog) and carries out the Commands tick() returns
@@ -112,17 +116,27 @@ public:
     [[nodiscard]] static bool is_kafra(const std::string& name);
     // Whether GPS may use a Navi_Link (walking, or a Kafra teleport it can drive).
     [[nodiscard]] static bool usable_link(const WorldInfoDb::Link& link);
+    // gps-services: the menu entry (0-based) GPS picks on the service NPC of
+    // a Navi_Link labelled `label` that leads to `map` (Navi_Map name
+    // `display`). *destination is set when the entry names the destination,
+    // cleared when it only goes on (Kafra "Use Teleport Service", a ship's
+    // "All Aboard!"). -1 when no entry fits.
+    [[nodiscard]] static int menu_option(const std::string& label, const std::string& map, const std::string& display,
+                                         const std::vector<std::string>& options, const std::vector<std::string>& shown,
+                                         bool* destination = nullptr);
 
 private:
     bool replan(Navigator& navi, const WorldInfoDb& db, const std::string& map, ro::GridPoint cell);
     void set_status(std::string text);
     static std::optional<ro::GridPoint> side_step(const ro::GatMap& gat, ro::GridPoint hero, ro::GridPoint refused, int n);
     void say(const std::string& text);
-    std::vector<Command> drive_dialog(Navigator& navi, const View& view);
+    std::vector<Command> drive_dialog(Navigator& navi, const WorldInfoDb& db, const View& view);
+    // A service step failed: ban its link, plan again (stop when no route).
+    void skip_link(Navigator& navi, const WorldInfoDb& db, const View& view, const std::string& reason);
 
     Phase phase_ = Phase::off;
     std::string status_, last_message_, map_;
-    std::set<std::uint32_t> banned_; // Navi_Link ids with no Kafra there
+    std::set<std::uint32_t> banned_; // Navi_Link ids whose Kafra / service NPC failed
     // Walking.
     std::optional<ro::GridPoint> sent_;
     double sent_ms_ = -1e12, moved_ms_ = 0, near_ms_ = -1, unreachable_ms_ = -1;
@@ -142,12 +156,13 @@ private:
     // 1 chose the teleport service, 2 chose the destination), the packet
     // waiting for an answer and when it came.
     std::uint32_t talk_npc_ = 0;
-    int stage_ = 0;
+    int stage_ = 0, menus_ = 0;
+    std::string who_, label_; // "卡普拉職員" / "船員"; the step's Navi_Link label
     std::string destination_, destination_display_;
     std::optional<Dialog> pending_;
     std::vector<std::string> said_; // lines of the current page (server text)
-    double talk_ms_ = 0, pending_ms_ = 0, chose_ms_ = 0;
-    bool seen_dialog_ = false;
+    double talk_ms_ = 0, pending_ms_ = 0, answered_ms_ = -1; // answered: the last next / choice / close sent
+    bool seen_dialog_ = false, closed_ = false;            // closed: GPS closed or cancelled the window itself
 };
 
 // The GPS button left of the minimap (WorldInfoWindows::gps_button), four

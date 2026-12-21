@@ -99,8 +99,8 @@ $grfs += 'assets/twro/data.grf'
 | `StartMap`／`StartX`／`StartY` | `prontera` 156,191 | `--add-char` 建立的角色從哪裡開始。用 client 創角的看 7.1 的 `start_point` |
 | `AutosaveSeconds` | 60 | 自動存檔間隔（秒） |
 | `MaxCharacters` | 15 | 每個帳號的角色格數，1–255。`conf/ro_server.json` 設成 30，選角畫面每 15 格一頁。改完要重啟伺服器 |
-| `MaxStorage` | 600 | 個人倉庫可以放幾種道具，1–3000 |
-| `MaxGuildStorage` | 600 | 公會倉庫技能 5 級時的格數，100–3000。基本 100 格，其餘分成 5 份，每升一級多一份 |
+| `MaxStorage` | 600 | 個人倉庫可以放幾種道具，1–32767。本專案的 `conf/ro_server.json` 設成 32767 |
+| `MaxGuildStorage` | 600 | 公會倉庫技能 5 級時的格數，100–32767。基本 100 格，其餘分成 5 份，每升一級多一份。上限 32767 |
 | `MaxFriends` | 40 | 好友人數，1–200。好友視窗沒有捲軸，人數多時會超出畫面 |
 | `MaxRateCommand` | 1000 | `@exprate`、`@droprate` 可以輸入的最大倍數，1–100000 |
 | `McpEnabled` | false | 開 server MCP，讓 AI 工具查伺服器狀態（也可以加 `--mcp` 參數） |
@@ -148,3 +148,23 @@ ro_server 已經可以正常遊玩：打怪、組隊、公會、交易、商店�
 - 鐵匠、鍊金、跆拳道沒有名聲排行，排行加成不會生效。
 - 少數技能和特效還跟 rAthena 不一樣，見 [跟 rAthena 的差異](../4-status/42-coverage/426-rathena-diff.md)。
 - 道具還沒有冷卻時間，例如坐騎用韁繩（3 秒）、伊甸園徽章（20 分鐘）、蒲公英戒指（1 小時）可以連續使用。
+
+## 10. 南門外的免費傳送師
+
+ro_server 在普隆德拉南門外放了一位「免費傳送師」。從南門出城，一出來左手邊就是（`prt_fild08` 166,372）。這是 ro_server 自己加的，twRO 和 rAthena 都沒有。
+
+- **不收錢**：選了地點就直接送過去。
+- **可以去的地方**：城鎮 39 個、野外 141 張（分成 32 區）、迷宮 178 張（51 處）。名稱用 twRO 的中文地圖名，後面括號是地圖代號，例如「普隆德拉原野（prt_fild08）」。
+- **選單**：先選「城鎮／野外／迷宮」，野外再選地區、迷宮再選哪一處，最後選地圖。一頁最多 35 個地點，超過會有「下一頁」「上一頁」。每一層都能「回上一層」或「離開」。
+- **上次傳送**：傳送過一次之後，第一層會多一個「上次傳送」，可以直接回到上次去的地方。
+- **送到哪一格**：城鎮是 `@go` 的位置；野外和迷宮是平常從傳點進來的那一格。每一格都確認過可以走，也不在傳點或觸發範圍內。
+- **沒有列進去的**：副本地圖（名稱有 `@`）、攻城和公會地城、twRO 沒有中文名稱的地圖（`tra_fild01`～`03`、`kh_kiehl01`、`teg_dun01`、`teg_dun02`），以及 ro_server 沒有載入的地圖。
+- **任務地圖**：有些地圖在 rAthena 要先解任務才進得去，這裡可以直接到。
+
+地點清單由 `tools/datagen/build_warper_npc.py` 產生，不要手改 `ro_server/data/import/npc/warper_tw.txt`。twRO 地圖名稱或 rAthena 資料更新後重跑：
+
+```powershell
+python tools/datagen/build_warper_npc.py --world-info dist/world_info.tsv --report
+```
+
+改完重開 ro_server 才會生效。跟 rAthena 不同的地方記在 PRD §14.2（未公開）。

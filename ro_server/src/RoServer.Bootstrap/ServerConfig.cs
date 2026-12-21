@@ -30,7 +30,7 @@ public sealed class ServerConfig
     public int MaxCharacters { get => _maxCharacters; set => _maxCharacters = Math.Clamp(value, 1, byte.MaxValue); }
     private int _maxCharacters = 15;
     /// <summary>
-    /// Kinds of items in the account storage, 1..3000 (rathena MAX_STORAGE, 600). Lowered, the items that are already
+    /// Kinds of items in the account storage, 1..32767 (rathena MAX_STORAGE, 600; ServerLimits.StorageCap). Lowered, the items that are already
     /// there stay and can be taken out.
     /// </summary>
     public int MaxStorage { get => _maxStorage; set => _maxStorage = Math.Clamp(value, 1, ServerLimits.StorageCap); }

@@ -81,6 +81,9 @@ std::size_t WorldInfoDb::load(const std::filesystem::path& file) {
             l.map = get(1), l.id = to_u32(get(2)), l.type = to_int(get(3)), l.sprite = to_int(get(4));
             l.label = get(5), l.display = get(6), l.x = to_int(get(7)), l.y = to_int(get(8));
             l.to_map = get(9), l.to_x = to_int(get(10)), l.to_y = to_int(get(11));
+            // gps-regions: two fields more since 2026-12-21; older files lack them.
+            if (!get(12).empty()) l.from_region = to_int(get(12));
+            if (!get(13).empty()) l.to_region = to_int(get(13));
             links_by_map.emplace(l.map, links.size());
             links.push_back(std::move(l));
         } else if (kind == "npc") {

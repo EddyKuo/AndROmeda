@@ -39,6 +39,11 @@ public:
         std::string map, label, display, to_map;
         std::uint32_t id = 0;
         int type = 0, sprite = 0, x = 0, y = 0, to_x = 0, to_y = 0;
+        // gps-regions: the walkable area of the source cell on map and of the
+        // arrival cell on to_map (Navigator::walk_region, written by
+        // build_world_info.py link_region_rows from the .gat); -1 unknown
+        // (no .gat, no walkable cell within 3, or a file without the fields).
+        int from_region = -1, to_region = -1;
     };
     // Navi_Npc: a named NPC position.
     struct Npc {

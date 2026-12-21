@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <functional>
 #include <limits>
 #include <map>
 #include <optional>
@@ -34,51 +35,151 @@ struct Cost {
     bool operator<(const Cost& o) const { return std::tie(hops, services, walk) < std::tie(o.hops, o.services, o.walk); }
 };
 
+// A portal cell itself is often not walkable: the nearest walkable cell
+// around it (within 3 cells), or nothing.
+std::optional<ro::GridPoint> approach(const ro::GatMap& gat, int gx, int gy) {
+    if (gx < 0 || gy < 0 || gx >= int(gat.width()) || gy >= int(gat.height())) return std::nullopt;
+    const ro::GridPoint goal{std::uint32_t(gx), std::uint32_t(gy)};
+    if (gat.tile(goal).walkable()) return goal;
+    std::optional<ro::GridPoint> target;
+    double nearest = std::numeric_limits<double>::max();
+    for (int dy = -3; dy <= 3; ++dy) {
+        for (int dx = -3; dx <= 3; ++dx) {
+            const int x = gx + dx, y = gy + dy;
+            if (x < 0 || y < 0 || x >= int(gat.width()) || y >= int(gat.height())) continue;
+            if (!gat.tile({std::uint32_t(x), std::uint32_t(y)}).walkable()) continue;
+            const double d = std::hypot(dx, dy);
+            if (d < nearest) nearest = d, target = ro::GridPoint{std::uint32_t(x), std::uint32_t(y)};
+        }
+    }
+    return target;
+}
+
+
+// 推論: a warp inside a map costs as much as walking 10 cells (via_portal's warp_cost).
+constexpr double warp_cost = 10;
+
+// gps-regions: each way out of the (map, region) node: a link to another
+// map arrives in its to_region; a warp back into the same map moves to
+// another area of it. Region -1 (unknown) on either side matches any area.
+template <class Visit>
+void for_each_edge(const WorldInfoDb& db, const std::string& map, int region, bool services,
+                   const std::function<bool(const WorldInfoDb::Link&)>& allow, Visit visit) {
+    const auto [first, last] = db.links_by_map.equal_range(map);
+    for (auto it = first; it != last; ++it) {
+        const auto& link = db.links[it->second];
+        if (link.type != walk_link && !(services && service(link.type))) continue;
+        if (allow && !allow(link)) continue;
+        if (region >= 0 && link.from_region >= 0 && link.from_region != region) continue;
+        const std::string next = normalize_map(link.to_map);
+        if (next.empty()) continue;
+        const bool inside = next == map;
+        // A warp inside the map only helps between two known, different areas.
+        if (inside && (region < 0 || link.to_region < 0 || link.to_region == region)) continue;
+        visit(it->second, link, Navigator::Node{next, link.to_region}, inside);
+    }
+}
+
+// The area of a cell, after approach() (a portal or NPC cell is often blocked).
+int area_of(const ro::GatMap* gat, int x, int y) {
+    if (!gat) return -1;
+    const auto cell = approach(*gat, x, y);
+    return cell ? Navigator::walk_region(*gat, *cell) : -1;
+}
+
 } // namespace
+
+int Navigator::walk_region(const ro::GatMap& gat, ro::GridPoint cell) {
+    const std::size_t w = gat.width(), h = gat.height();
+    if (cell.x >= w || cell.y >= h || !gat.tile(cell).walkable()) return -1;
+    std::vector<bool> seen(w * h, false);
+    std::vector<std::size_t> stack{std::size_t(cell.y) * w + cell.x};
+    seen[stack.back()] = true;
+    std::size_t smallest = stack.back();
+    while (!stack.empty()) {
+        const std::size_t c = stack.back();
+        stack.pop_back();
+        smallest = std::min(smallest, c);
+        const std::size_t x = c % w, y = c / w;
+        const auto visit = [&](std::size_t nx, std::size_t ny) {
+            const std::size_t n = ny * w + nx;
+            if (seen[n] || !gat.tile({std::uint32_t(nx), std::uint32_t(ny)}).walkable()) return;
+            seen[n] = true;
+            stack.push_back(n);
+        };
+        if (x > 0) visit(x - 1, y);
+        if (x + 1 < w) visit(x + 1, y);
+        if (y > 0) visit(x, y - 1);
+        if (y + 1 < h) visit(x, y + 1);
+    }
+    return int(smallest);
+}
+
+std::set<Navigator::Node> Navigator::reachable(const WorldInfoDb& db, const std::string& map, int region,
+                                               const std::function<bool(const WorldInfoDb::Link&)>& allow,
+                                               bool services) {
+    std::set<Node> seen{{normalize_map(map), region}};
+    std::vector<Node> open{*seen.begin()};
+    while (!open.empty()) {
+        const auto node = open.back();
+        open.pop_back();
+        for_each_edge(db, node.first, node.second, services, allow,
+                      [&](std::size_t, const WorldInfoDb::Link&, const Node& next, bool) {
+                          if (seen.insert(next).second) open.push_back(next);
+                      });
+    }
+    return seen;
+}
 
 bool Navigator::start(const WorldInfoDb& db, const std::string& from_map, ro::GridPoint cell, const std::string& raw_to,
                       int to_x, int to_y, bool services, std::string display) {
     const std::string start = normalize_map(from_map), goal = normalize_map(raw_to);
-    struct Node {
+    // gps-regions: the areas of the start and goal cells, when the .gat is at hand.
+    const int start_region = area_of(gat_of ? gat_of(start) : nullptr, int(cell.x), int(cell.y));
+    const int goal_region = to_x > 0 && to_y > 0 ? area_of(gat_of ? gat_of(goal) : nullptr, to_x, to_y) : -1;
+    struct Record {
         Cost cost;
-        int x = 0, y = 0;    // where the map was entered
-        std::string prev;    // the map before
+        int x = 0, y = 0;     // where the area was entered
+        Node prev;            // the node before
         std::size_t link = 0; // the link used to get here
+        bool inside = false;  // a warp inside the same map
     };
-    std::map<std::string, Node> best;
-    using Item = std::tuple<Cost, std::string>;
+    std::map<Node, Record> best;
+    using Item = std::tuple<Cost, Node>;
     const auto later = [](const Item& a, const Item& b) { return std::get<0>(b) < std::get<0>(a); };
     std::priority_queue<Item, std::vector<Item>, decltype(later)> open(later);
-    best[start] = {{}, int(cell.x), int(cell.y), {}, 0};
-    open.push(Item{Cost{}, start});
-    std::set<std::string> done;
+    const Node from{start, start_region};
+    best[from] = {{}, int(cell.x), int(cell.y), {}, 0, false};
+    open.push(Item{Cost{}, from});
+    std::set<Node> done;
+    std::optional<Node> reached;
     while (!open.empty()) {
-        const auto [cost, map] = open.top();
+        const auto [cost, node] = open.top();
         open.pop();
-        if (!done.insert(map).second) continue;
-        if (map == goal) break;
-        const auto here = best[map];
-        const auto [first, last] = db.links_by_map.equal_range(map);
-        for (auto it = first; it != last; ++it) {
-            const auto& link = db.links[it->second];
-            if (link.type != walk_link && !(services && service(link.type))) continue;
-            if (allow && !allow(link)) continue;
-            const std::string next = normalize_map(link.to_map);
-            if (next.empty() || next == map || done.contains(next)) continue;
-            Cost c = cost;
-            c.hops += 1;
-            c.services += service(link.type) ? 1 : 0;
-            c.walk += distance(here.x, here.y, link.x, link.y);
-            const auto found = best.find(next);
-            if (found == best.end() || c < found->second.cost) {
-                best[next] = {c, link.to_x, link.to_y, map, it->second};
-                open.push({c, next});
-            }
+        if (!done.insert(node).second) continue;
+        if (node.first == goal && (goal_region < 0 || node.second < 0 || node.second == goal_region)) {
+            reached = node;
+            break;
         }
+        const auto here = best[node];
+        for_each_edge(db, node.first, node.second, services, allow,
+                      [&](std::size_t index, const WorldInfoDb::Link& link, const Node& next, bool inside) {
+                          if (done.contains(next)) return;
+                          Cost c = cost;
+                          c.hops += inside ? 0 : 1;
+                          c.services += service(link.type) ? 1 : 0;
+                          c.walk += distance(here.x, here.y, link.x, link.y) + (inside ? warp_cost : 0);
+                          const auto found = best.find(next);
+                          if (found == best.end() || c < found->second.cost) {
+                              best[next] = {c, link.to_x, link.to_y, node, index, inside};
+                              open.push({c, next});
+                          }
+                      });
     }
-    if (!best.contains(goal)) return false;
+    if (!reached) return false;
 
-    // Walk back from the goal.
+    // Walk back from the goal; warps inside a map make no step (walk()
+    // finds them again with via_portal).
     std::vector<Step> steps;
     {
         Step last;
@@ -89,22 +190,24 @@ bool Navigator::start(const WorldInfoDb& db, const std::string& from_map, ro::Gr
             // No coordinates: arriving on the map is enough (roBrowserLegacy
             // NavigationEra.js getIncomingNavigationMapPoint takes the
             // incoming link's destination).
-            last.x = best[goal].x, last.y = best[goal].y;
+            last.x = best[*reached].x, last.y = best[*reached].y;
         }
         steps.push_back(last);
     }
-    for (std::string map = goal; map != start;) {
-        const auto& node = best[map];
-        const auto& link = db.links[node.link];
-        Step s;
-        s.map = node.prev;
-        s.x = link.x, s.y = link.y;
-        s.to_map = map, s.to_x = link.to_x, s.to_y = link.to_y;
-        s.type = link.type;
-        if (service(link.type)) s.label = link.label;
-        s.link = int(node.link);
-        steps.push_back(s);
-        map = node.prev;
+    for (Node node = *reached; node != from;) {
+        const auto& record = best[node];
+        if (!record.inside) {
+            const auto& link = db.links[record.link];
+            Step s;
+            s.map = record.prev.first;
+            s.x = link.x, s.y = link.y;
+            s.to_map = node.first, s.to_x = link.to_x, s.to_y = link.to_y;
+            s.type = link.type;
+            if (service(link.type)) s.label = link.label;
+            s.link = int(record.link);
+            steps.push_back(s);
+        }
+        node = record.prev;
     }
     std::ranges::reverse(steps);
     steps_ = std::move(steps);
@@ -135,8 +238,13 @@ void Navigator::update(const WorldInfoDb& db, const std::string& raw_map, ro::Gr
     const std::string map = normalize_map(raw_map);
     if (map != map_) {
         map_ = map;
+        // gps-regions: a route can pass a map twice (two areas of it): the
+        // next step on this map after the current one, else any.
         int index = -1;
-        for (std::size_t i = 0; i < steps_.size(); ++i) {
+        for (std::size_t i = std::size_t(std::max(current_ + 1, 0)); i < steps_.size() && index < 0; ++i) {
+            if (steps_[i].map == map) index = int(i);
+        }
+        for (std::size_t i = 0; i < steps_.size() && index < 0; ++i) {
             if (steps_[i].map == map) index = int(i);
         }
         if (index < 0) {
@@ -166,29 +274,6 @@ void Navigator::update(const WorldInfoDb& db, const std::string& raw_map, ro::Gr
     }
 }
 
-namespace {
-
-// A portal cell itself is often not walkable: the nearest walkable cell
-// around it (within 3 cells), or nothing.
-std::optional<ro::GridPoint> approach(const ro::GatMap& gat, int gx, int gy) {
-    if (gx < 0 || gy < 0 || gx >= int(gat.width()) || gy >= int(gat.height())) return std::nullopt;
-    const ro::GridPoint goal{std::uint32_t(gx), std::uint32_t(gy)};
-    if (gat.tile(goal).walkable()) return goal;
-    std::optional<ro::GridPoint> target;
-    double nearest = std::numeric_limits<double>::max();
-    for (int dy = -3; dy <= 3; ++dy) {
-        for (int dx = -3; dx <= 3; ++dx) {
-            const int x = gx + dx, y = gy + dy;
-            if (x < 0 || y < 0 || x >= int(gat.width()) || y >= int(gat.height())) continue;
-            if (!gat.tile({std::uint32_t(x), std::uint32_t(y)}).walkable()) continue;
-            const double d = std::hypot(dx, dy);
-            if (d < nearest) nearest = d, target = ro::GridPoint{std::uint32_t(x), std::uint32_t(y)};
-        }
-    }
-    return target;
-}
-
-} // namespace
 
 // Walkable areas joined by 4-neighbour steps. GatMap::find_path takes a
 // diagonal only when both straight neighbours are walkable, so two cells have
@@ -204,6 +289,9 @@ void Navigator::label_regions(const ro::GatMap& gat) {
     std::vector<std::size_t> stack;
     for (std::size_t start = 0; start < w * h; ++start) {
         if (regions_[start] >= 0 || !gat.tile({std::uint32_t(start % w), std::uint32_t(start / w)}).walkable()) continue;
+        // The area's number is its first cell in this scan: the smallest
+        // index, as walk_region and the datagen give it.
+        next = int(start);
         regions_[start] = next;
         stack.push_back(start);
         while (!stack.empty()) {
@@ -221,7 +309,6 @@ void Navigator::label_regions(const ro::GatMap& gat) {
             if (y > 0) visit(x, y - 1);
             if (y + 1 < h) visit(x, y + 1);
         }
-        ++next;
     }
 }
 
@@ -255,7 +342,6 @@ std::optional<ro::GridPoint> Navigator::via_portal(const ro::GatMap& gat, const 
         if (enter && leave) portals.push_back({*enter, *leave});
     }
     // Nodes: the hero (index n) and where each portal leaves you (0..n-1).
-    constexpr double warp_cost = 10; // 推論: any warp costs more than a few steps
     const std::size_t n = portals.size();
     std::vector<double> cost(n + 1, std::numeric_limits<double>::max());
     std::vector<int> first_portal(n + 1, -1);

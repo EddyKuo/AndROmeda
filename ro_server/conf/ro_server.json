@@ -5,5 +5,6 @@
   "CharPort": 7121,
   "MapPort": 7122,
   "MaxCharacters": 30, // character slots of an account; the default is 15, as in rathena
+  "MaxStorage": 32767, // kinds of items in the account storage; the most the item packets can carry, rathena: 600
   "Database": "Host=127.0.0.1;Port=5440;Username=ro;Password=ro;Database=ro"
 }

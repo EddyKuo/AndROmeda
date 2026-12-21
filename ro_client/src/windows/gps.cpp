@@ -1,5 +1,7 @@
 #include "windows/gps.hpp"
 
+#include "windows/gps_services.hpp"
+
 #include <algorithm>
 #include <array>
 #include <cctype>
@@ -31,8 +33,12 @@ constexpr int piece_end_cells = 2;
 constexpr int talk_cells = 4, kafra_spot_cells = 6, look_cells = 8;
 constexpr double look_ms = 2000;
 // 推論: answer each page after 300 ms (so the window can be seen); wait 5 s
-// for the first page and 8 s for the warp after choosing.
+// for the first page and 8 s for the next packet or the warp after an answer.
 constexpr double answer_ms = 300, first_page_ms = 5000, warp_ms = 8000;
+// 推論: no service script GPS drives asks more than two menus (Sea Captain:
+// "Go to Amatsu", then "All Aboard!", cities/amatsu.txt:27, :96); a fourth
+// one means GPS is lost in a script it does not know.
+constexpr int max_menus = 3;
 
 int cells_between(int x1, int y1, int x2, int y2) { return std::max(std::abs(x1 - x2), std::abs(y1 - y2)); }
 
@@ -118,7 +124,30 @@ bool Gps::usable_link(const WorldInfoDb::Link& link) {
     if (link.type == 200) return true;
     // Navi_Link type 204 with a Kafra label: the Kafra teleport links
     // (world_info.tsv: "卡普拉 職員" prontera 146,89 -> izlude 128,98, ...).
-    return link.type == 204 && is_kafra(link.label) && !kafra_menu_name(link.to_map).empty();
+    if (is_kafra(link.label)) return link.type == 204 && !kafra_menu_name(link.to_map).empty();
+    // gps-services: a ship, the Eden Teleport Officer, ... whose menu names
+    // the link's destination (windows/gps_services.cpp).
+    if (link.type < 201 || link.type > 205) return false;
+    const auto* service = gps_service(link.label);
+    return service && gps_service_goes_to(*service, normalize_map(link.to_map));
+}
+
+int Gps::menu_option(const std::string& label, const std::string& map, const std::string& display,
+                     const std::vector<std::string>& options, const std::vector<std::string>& shown, bool* destination) {
+    if (destination) *destination = false;
+    int at = -1;
+    if (is_kafra(label)) {
+        // F_KafTele's destination list, else F_Kafra's first menu.
+        at = destination_option(options, shown, map, display);
+        if (at < 0) return teleport_option(options, shown);
+    } else {
+        const auto* service = gps_service(label);
+        if (!service) return -1;
+        at = gps_service_destination(*service, normalize_map(map), display, options, shown);
+        if (at < 0) return gps_service_go_on(*service, options);
+    }
+    if (destination) *destination = true;
+    return at;
 }
 
 void Gps::set_status(std::string text) {
@@ -185,6 +214,29 @@ void Gps::player_moved(Navigator& navi) {
     if (active()) stop(navi, "GPS：你自己移動了，GPS 已停止");
 }
 
+void Gps::skip_link(Navigator& navi, const WorldInfoDb& db, const View& view, const std::string& reason) {
+    // The service failed: leave it out and plan round it (as a missing
+    // Kafra); the dialog was already closed or cancelled by the caller.
+    const int current = navi.current();
+    if (current >= 0 && std::size_t(current) < navi.steps().size()) {
+        const int link = navi.steps()[std::size_t(current)].link;
+        if (link >= 0 && std::size_t(link) < db.links.size()) banned_.insert(db.links[std::size_t(link)].id);
+    }
+    phase_ = Phase::walking;
+    talk_npc_ = 0;
+    stage_ = 0;
+    pending_.reset();
+    sent_.reset();
+    near_ms_ = -1;
+    moved_ms_ = view.now_ms;
+    if (!replan(navi, db, normalize_map(view.map), view.cell)) {
+        stop(navi, "GPS：" + reason + "，也找不到其他路線，GPS 已停止");
+        return;
+    }
+    say("GPS：" + reason + "，改走別的路");
+    ++version;
+}
+
 void Gps::on_dialog(const Dialog& dialog) {
     if ((phase_ != Phase::talking && phase_ != Phase::warping) || dialog.npc != talk_npc_) return;
     seen_dialog_ = true;
@@ -198,20 +250,22 @@ void Gps::on_dialog(const Dialog& dialog) {
     }
 }
 
-std::vector<Gps::Command> Gps::drive_dialog(Navigator& navi, const View& view) {
+std::vector<Gps::Command> Gps::drive_dialog(Navigator& navi, const WorldInfoDb& db, const View& view) {
     std::vector<Command> out;
     const double now = view.now_ms;
     if (pending_ && pending_ms_ < 0) pending_ms_ = now;
     if (!seen_dialog_ && now - talk_ms_ > first_page_ms) {
-        stop(navi, "GPS：卡普拉職員沒有回應，GPS 已停止");
+        skip_link(navi, db, view, who_ + "沒有回應");
         return out;
     }
-    if (seen_dialog_ && !view.dialog_open && !pending_) {
+    if (seen_dialog_ && !view.dialog_open && !pending_ && !closed_) {
         stop(navi, "GPS：對話視窗被關掉，GPS 已停止");
         return out;
     }
-    if (phase_ == Phase::warping && !pending_ && now - chose_ms_ > warp_ms) {
-        stop(navi, "GPS：卡普拉沒有把你傳送過去，GPS 已停止");
+    // Nothing came after the last answer, and no warp: the script ended
+    // without one (a quest it wants, a fee, a script GPS does not know).
+    if (!pending_ && answered_ms_ >= 0 && now - answered_ms_ > warp_ms) {
+        skip_link(navi, db, view, who_ + "沒有把你傳送過去");
         return out;
     }
     if (!pending_ || now - pending_ms_ < answer_ms) return out;
@@ -219,51 +273,58 @@ std::vector<Gps::Command> Gps::drive_dialog(Navigator& navi, const View& view) {
     pending_.reset();
     using Kind = Dialog::Kind;
     switch (d.kind) {
-    case Kind::next: out.push_back({Command::Kind::next, {}, talk_npc_}); break;
+    case Kind::next:
+        out.push_back({Command::Kind::next, {}, talk_npc_});
+        answered_ms_ = now;
+        break;
     case Kind::menu: {
-        if (stage_ == 0) {
-            const int i = teleport_option(d.options, d.shown);
-            if (i < 0) {
-                out.push_back({Command::Kind::cancel_menu, {}, talk_npc_});
-                stop(navi, "GPS：這位卡普拉職員沒有傳送服務，GPS 已停止");
-                break;
-            }
-            out.push_back({Command::Kind::choose, {}, talk_npc_, i + 1});
-            stage_ = 1;
-            set_status("GPS：選擇傳送服務");
-        } else {
-            const int i = destination_option(d.options, d.shown, destination_, destination_display_);
-            if (i < 0) {
-                out.push_back({Command::Kind::cancel_menu, {}, talk_npc_});
-                stop(navi, "GPS：卡普拉的傳送清單沒有 " + destination_display_ + "，GPS 已停止");
-                break;
-            }
-            out.push_back({Command::Kind::choose, {}, talk_npc_, i + 1});
+        bool destination = false;
+        const int i = menus_ < max_menus
+                          ? menu_option(label_, destination_, destination_display_, d.options, d.shown, &destination)
+                          : -1;
+        if (i < 0) {
+            // The script's own cancel (CZ_CHOOSE_MENU 0xff ends a select,
+            // rathena clif_parse_NpcSelectMenu -> npc_scriptcont).
+            out.push_back({Command::Kind::cancel_menu, {}, talk_npc_});
+            closed_ = true;
+            skip_link(navi, db, view, who_ + "的選單沒有" + destination_display_);
+            break;
+        }
+        out.push_back({Command::Kind::choose, {}, talk_npc_, i + 1});
+        ++menus_;
+        answered_ms_ = now;
+        said_.clear(); // a "zeny" page counts only after the last answer
+        if (destination) {
             stage_ = 2;
             phase_ = Phase::warping;
-            chose_ms_ = now;
-            said_.clear();
             set_status("GPS：傳送到" + destination_display_);
+        } else {
+            stage_ = std::max(stage_, 1);
+            set_status(is_kafra(label_) ? "GPS：選擇傳送服務" : "GPS：和" + who_ + "對話");
         }
         break;
     }
     case Kind::close: {
         // ZC_CLOSE_DIALOG: the script waits for CZ_CLOSE_DIALOG (rathena
-        // script.cpp buildin_close / close3 -> state CLOSE). After the
-        // destination this is F_KafTele's "not enough zeny" page.
+        // script.cpp buildin_close / close2 -> state CLOSE). After the
+        // destination it is either a "not enough zeny" page (F_KafTele,
+        // Fisk "I said 250 zeny!", cities/alberta.txt:207) or close2 before
+        // the warp (Eden Teleport Officer, re/quests/eden/eden_common.txt:232;
+        // the ships' "Have a nice trip~", re/cities/dewata.txt:40).
         out.push_back({Command::Kind::close, {}, talk_npc_});
+        closed_ = true;
+        answered_ms_ = now;
         bool zeny = false;
         for (const auto& line : said_) zeny = zeny || lower(line).find("zeny") != std::string::npos;
-        if (stage_ == 2) {
-            stop(navi, zeny ? "GPS：Zeny 不夠，沒辦法用卡普拉傳送，GPS 已停止"
-                            : "GPS：卡普拉沒有把你傳送過去，GPS 已停止");
-        } else {
-            stop(navi, "GPS：卡普拉的對話結束了，GPS 已停止");
+        if (stage_ == 2 && zeny) {
+            stop(navi, "GPS：Zeny 不夠，沒辦法搭" + who_ + "，GPS 已停止");
+        } else if (stage_ != 2) {
+            skip_link(navi, db, view, who_ + "的對話結束了");
         }
-        break;
+        break; // after the destination without "zeny": wait for the warp
     }
     case Kind::input:
-        stop(navi, "GPS：卡普拉要你輸入東西，請自己處理，GPS 已停止");
+        stop(navi, "GPS：" + who_ + "要你輸入東西，請自己處理，GPS 已停止");
         break;
     default: break;
     }
@@ -299,9 +360,9 @@ std::vector<Gps::Command> Gps::tick(Navigator& navi, const WorldInfoDb& db, cons
     const auto map = normalize_map(view.map);
     bool hid = false;
     if (map != map_) {
-        // A new map: the portal or the Kafra's warp worked. A Kafra script
-        // ends with `warp ...; end;` (F_KafTele) and sends no close, so only
-        // the window goes.
+        // A new map: the portal or the Kafra's / service NPC's warp worked.
+        // A Kafra script ends with `warp ...; end;` (F_KafTele) and sends no
+        // close, so only the window goes.
         if (phase_ == Phase::talking || phase_ == Phase::warping) {
             if (view.dialog_open && view.dialog_npc == talk_npc_) {
                 out.push_back({Command::Kind::hide_window, {}, talk_npc_});
@@ -309,7 +370,9 @@ std::vector<Gps::Command> Gps::tick(Navigator& navi, const WorldInfoDb& db, cons
             }
             phase_ = Phase::walking;
             talk_npc_ = 0;
-            stage_ = 0;
+            stage_ = menus_ = 0;
+            answered_ms_ = -1;
+            closed_ = false;
             pending_.reset();
         }
         map_ = map;
@@ -336,7 +399,7 @@ std::vector<Gps::Command> Gps::tick(Navigator& navi, const WorldInfoDb& db, cons
         return out;
     }
     if (talking) {
-        auto more = drive_dialog(navi, view);
+        auto more = drive_dialog(navi, db, view);
         out.insert(out.end(), more.begin(), more.end());
         return out;
     }
@@ -351,12 +414,16 @@ std::vector<Gps::Command> Gps::tick(Navigator& navi, const WorldInfoDb& db, cons
     }
 
     if (step.type >= 201 && step.type <= 205) {
+        // A Kafra Employee or another service NPC (gps_services.hpp).
+        const bool kafra_step = is_kafra(step.label);
+        const auto* service = kafra_step ? nullptr : gps_service(step.label);
+        who_ = kafra_step ? std::string("卡普拉職員") : service ? std::string(service->who) : step.label;
         phase_ = Phase::kafra_walk;
-        set_status("GPS：走向卡普拉職員");
+        set_status("GPS：走向" + who_);
         const Npc* kafra = nullptr;
         int best = kafra_spot_cells + 1;
         for (const auto& npc : view.npcs) {
-            if (!is_kafra(npc.name)) continue;
+            if (kafra_step ? !is_kafra(npc.name) : !(service && gps_service_npc(*service, npc.name))) continue;
             const int d = cells_between(npc.x, npc.y, step.x, step.y);
             if (d < best) best = d, kafra = &npc;
         }
@@ -364,13 +431,16 @@ std::vector<Gps::Command> Gps::tick(Navigator& navi, const WorldInfoDb& db, cons
             phase_ = Phase::talking;
             talk_npc_ = kafra->id;
             stage_ = 0;
+            menus_ = 0;
             pending_.reset();
             said_.clear();
-            seen_dialog_ = false;
+            seen_dialog_ = closed_ = false;
             talk_ms_ = now;
+            answered_ms_ = -1;
+            label_ = step.label;
             destination_ = step.to_map;
             destination_display_ = db.map_name(step.to_map);
-            set_status("GPS：和卡普拉職員對話");
+            set_status("GPS：和" + who_ + "對話");
             out.push_back({Command::Kind::talk, {}, kafra->id});
             return out;
         }
@@ -378,7 +448,7 @@ std::vector<Gps::Command> Gps::tick(Navigator& navi, const WorldInfoDb& db, cons
             if (near_ms_ < 0) near_ms_ = now;
             if (now - near_ms_ > look_ms) {
                 if (step.link >= 0 && std::size_t(step.link) < db.links.size()) banned_.insert(db.links[std::size_t(step.link)].id);
-                say("GPS：這裡沒有卡普拉職員，改走別的路");
+                say("GPS：這裡沒有" + who_ + "，改走別的路");
                 near_ms_ = -1;
                 sent_.reset();
                 if (!replan(navi, db, map, hero)) stop(navi, "GPS：找不到其他路線，GPS 已停止");

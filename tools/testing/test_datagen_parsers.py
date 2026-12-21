@@ -90,6 +90,64 @@ def main() -> int:
         'town\tizlude\t7\t2\t1\tTab\\tName',
         'town\tprontera\t6\t146\t89\t便利服務',
         'town\tprontera\t0\t134\t221\t工具店'])
+    # gps-services: rathena's Renewal warps twRO's Navi_Link lacks become type 200 links.
+    check('rathena warps are merged', hasattr(world, 'rathena_link_rows') and hasattr(world, 'rathena_warps'))
+    if hasattr(world, 'rathena_link_rows'):
+        nav = ['map\tein_fild07\t\t0\t400\t400', 'map\tein_fild10\t\t0\t400\t400', 'map\tein_fild09\t\t0\t400\t400',
+               'link\tein_fild09\t7\t200\t99999\tein007a\t\t327\t346\tein_fild10\t26\t331']
+        warps = [('ein_fild07', 191, 42, 'ein_fild10', 194, 370, 'ein006'),   # twRO lacks it
+                 ('ein_fild09', 329, 346, 'ein_fild10', 26, 331, 'ein007a'),  # twRO has it 2 cells off
+                 ('ein_fild07', 192, 43, 'ein_fild10', 194, 370, 'ein006b'),  # a copy of the first
+                 ('ein_fild07', 5, 5, 'nowhere', 1, 1, 'x'),                   # unknown map
+                 ('ein_fild10', 194, 372, 'ein_fild07', 191, 44, 'ein006a')]
+        rows = world.rathena_link_rows(nav, warps)
+        check('rathena links: only the missing ones', rows == [
+            'link\tein_fild07\t1000000\t200\t99999\tein006\trathena\t191\t42\tein_fild10\t194\t370',
+            'link\tein_fild10\t1000001\t200\t99999\tein006a\trathena\t194\t372\tein_fild07\t191\t44'])
+        with tempfile.TemporaryDirectory() as folder:
+            npc = Path(folder) / 'npc'
+            (npc / 're').mkdir(parents=True)
+            (npc / 'warps').mkdir()
+            (npc / 're' / 'scripts_main.conf').write_text('npc: npc/warps/fields.txt\n// npc: npc/warps/off.txt\n')
+            (npc / 'warps' / 'fields.txt').write_text(
+                '//ein_fild07,1,1,0\twarp\tcommented\t1,1,ein_fild10,1,1\n'
+                'ein_fild07,191,42,0\twarp\tein006\t1,1,ein_fild10,194,370\n'
+                'ein_fild10,10,10,0\tscript\tGuide#x\t4_M_KAFRA,{\n\twarp "ein_fild07",1,1;\n}\n'
+                'ein_fild10,194,372,0\twarp2\tein006a::u\t2,2,ein_fild07,191,44\n')
+            (npc / 'warps' / 'off.txt').write_text('a,1,1,0\twarp\toff\t1,1,b,1,1\n')
+            check('rathena warps read from the Renewal conf', world.rathena_warps(folder) == [
+                ('ein_fild07', 191, 42, 'ein_fild10', 194, 370, 'ein006'),
+                ('ein_fild10', 194, 372, 'ein_fild07', 191, 44, 'ein006a')])
+
+    # gps-regions: a map split into rooms (s_atelier) gets a walkable region
+    # on each link's source and arrival cell, so GPS never plans a walk
+    # between two rooms only a warp joins.
+    check('link regions are written', hasattr(world, 'parse_gat') and hasattr(world, 'link_region_rows'))
+    if hasattr(world, 'parse_gat') and hasattr(world, 'link_region_rows'):
+        # 6 x 3, a wall at x == 2 and at 3,0: two rooms, the left one starts
+        # at cell 0, the right one at 4,0 (index 4, not 3,1 = 9).
+        blocked = {(2, 0), (2, 1), (2, 2), (3, 0)}
+        data = b'GRAT\x01\x02' + (6).to_bytes(4, 'little') + (3).to_bytes(4, 'little')
+        for y in range(3):
+            for x in range(6):
+                data += bytes(16) + (1 if (x, y) in blocked else 0).to_bytes(4, 'little')
+        gat = world.parse_gat(data)
+        check('parse_gat reads the size', (gat.width, gat.height) == (6, 3))
+        check('parse_gat skips a leading zero byte', world.parse_gat(b'\x00' + data).width == 6)
+        check('region: the smallest cell index of the room',
+              [world.region_of(gat, x, 1) for x in range(6)] == [0, 0, 0, 4, 4, 4])
+        nav = ['map\troom\t\t0\t6\t3',
+               'link\troom\t1\t200\t1\ta\t\t1\t1\troom\t4\t1',     # a warp from the left room to the right one
+               'link\tother\t2\t200\t1\tb\t\t5\t5\troom\t2\t2',    # arrives on the wall: the nearest cell, 1,2
+               'link\troom\t3\t200\t1\tc\t\t50\t50\tother\t1\t1',  # outside the map; no .gat for other
+               'npc\troom\t4\t0\t0\tx\t\t1\t1']
+        rows = world.link_region_rows(nav, {'room': gat}.get)
+        check('link regions: source and arrival cells', rows == [
+            'map\troom\t\t0\t6\t3',
+            'link\troom\t1\t200\t1\ta\t\t1\t1\troom\t4\t1\t0\t4',
+            'link\tother\t2\t200\t1\tb\t\t5\t5\troom\t2\t2\t-1\t0',
+            'link\troom\t3\t200\t1\tc\t\t50\t50\tother\t1\t1\t-1\t-1',
+            'npc\troom\t4\t0\t0\tx\t\t1\t1'])
 
     appearance = load('build_appearance')
     strip = appearance.strip_js_comments

@@ -161,6 +161,11 @@ void ClientApp::init() {
             std::filesystem::path(reinterpret_cast<const char8_t*>(options.appearance.c_str())).parent_path() /
             "ui_partials.tsv");
     }
+    // gps-regions: the planner reads the area of the hero's cell from the
+    // loaded map (windows/navigation.hpp gat_of); other maps are unknown.
+    game_windows.world_info.navi.gat_of = [this](const std::string& map) -> const ro::GatMap* {
+        return world.map && normalize_map(world.name) == map ? &world.map->altitude : nullptr;
+    };
     game_windows.set_test_script(options.ui_test);
     storage_window.title = "倉庫";
     storage_window.hint = "Esc 關閉";
