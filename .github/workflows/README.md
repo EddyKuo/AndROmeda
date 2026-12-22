@@ -1,5 +1,7 @@
 # .github/workflows
 
+`.github/` 底下只有這個資料夾。`.github/` 本身刻意不放 README.md：GitHub 會優先把 `.github/README.md` 當成 repo 首頁，蓋掉根目錄的 README。
+
 GitHub Actions 的 workflow。兩個檔案的觸發條件都只有 `workflow_dispatch`，push 和 pull request 不會自動建置，要從 Actions 分頁手動執行。平常的建置和測試在本機用 `cmake` 和 `ctest` 完成。
 
 - `ro-client.yml`：在 Windows 和 Ubuntu 建 `ro_client` 與 `ro_studio`（Qt 6），跑全部 `ctest`。checkout 沒有 `upstream/`，所以會略過和 roBrowserLegacy 比對長度的測試。
