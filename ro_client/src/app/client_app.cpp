@@ -2,6 +2,7 @@
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
 #include "app/hd_pack.hpp"
+#include "ui/window_chrome.hpp" // glow-styles
 
 #include <algorithm>
 #include <cmath>
@@ -81,6 +82,8 @@ void ClientApp::init() {
     if (options.homun_ai >= 0) game_windows.settings.homun_ai = options.homun_ai; // homun_ai.hpp
     game_windows.settings.ui_scale = ui_scale::setting(); // dpi-scale: --ui-scale or the early read
     game_windows.settings.window_opacity = ui::window_opacity(); // window-alpha: --window-opacity or the early read
+    game_windows.settings.window_glow = window_chrome::glow_on(); // glow-styles: the flags or the early read
+    game_windows.settings.glow_style = int(window_chrome::glow_style());
     game_windows.settings.hd_textures = hd_pack::enabled(); // hd_pack.hpp: --hd-pack or the early read
     if (options.render_scale) game_windows.settings.render_scale = *options.render_scale; // hd-render
     supersample.set_timing(options.gpu_timing);

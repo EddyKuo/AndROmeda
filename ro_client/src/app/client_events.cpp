@@ -259,6 +259,12 @@ void ClientApp::handle_events() {
                 shop.scroll(event.wheel.y > 0 ? 1 : -1);
                 break;
             }
+            // npc-menu-scroll: a long NPC menu (the free warper) scrolls.
+            if (top == MainLayer::npc && npc_window.pick(event.wheel.mouse_x, event.wheel.mouse_y).part !=
+                                             NpcWindow::Pick::Part::none) {
+                npc_window.scroll(event.wheel.y > 0 ? 1 : -1);
+                break;
+            }
             if (top == MainLayer::skill && skill_window.pick(event.wheel.mouse_x, event.wheel.mouse_y).part !=
                 SkillWindow::Pick::Part::none) {
                 skill_window.scroll(event.wheel.y > 0 ? 1 : -1);

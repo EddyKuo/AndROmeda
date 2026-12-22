@@ -71,6 +71,8 @@ void store_settings(Preferences& prefs, const ClientSettings& settings, const Gi
 [[nodiscard]] int read_ui_scale(const Preferences& prefs);
 // window-alpha: Client.windowOpacity, one of ui::opacity_choices (else the default).
 [[nodiscard]] int read_window_opacity(const Preferences& prefs);
+// glow-styles: Client.windowGlowStyle, 0 (rainbow) when missing or out of range.
+[[nodiscard]] int read_glow_style(const Preferences& prefs);
 
 // A window position: "Window.<name>.x" / ".y" (roBrowserLegacy stores x and
 // y under each component's own key). Positions are kept on screen when read.

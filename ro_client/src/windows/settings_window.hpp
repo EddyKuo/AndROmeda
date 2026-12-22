@@ -26,6 +26,10 @@ struct ClientSettings {
     int ui_scale = 0;
     // window-alpha: window background opacity, percent (ui::opacity_choices).
     int window_opacity = ui::default_opacity;
+    // glow-styles: the neon outline round the windows, on/off and its style
+    // (window_chrome::Style; 0 the original turning rainbow).
+    bool window_glow = true;
+    int glow_style = 0;
     // hd_pack.hpp: read the HD texture packs (the shown map switches at once).
     // Off by default: only when the user turns it on (user request 2026-12-09).
     bool hd_textures = false;
@@ -53,9 +57,10 @@ class SettingsWindow {
 public:
     enum Action { bgm_toggle = 1, bgm_down, bgm_up, sound_toggle, sound_down, sound_up, aura, fog, shadows,
                   map_effects, shortcuts, homun_ai, merc_ai, whisper_stranger, whisper_friend, whisper_alarm, interface_scale,
-                  window_alpha, hd_textures, render_scale, weather, snap, item_snap };
+                  window_alpha, hd_textures, render_scale, weather, snap, item_snap, glow_toggle, glow_style };
     ui::Panel panel;
-    // 25 rows (692 px) fit a 1280x720 window only from y 20 (sitturn check, 2026-12-18).
+    // 26 rows of 25 px (692 px) fit a 1280x720 window only from y 20 (sitturn check, 2026-12-18;
+    // glow-styles: one row more, 1 px less per row, the same height).
     SettingsWindow() { panel.place = {false, 420, 20}; }
 
     void refresh(const TextRenderer& text, const ClientSettings& settings);

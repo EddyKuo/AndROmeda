@@ -114,7 +114,7 @@ dist/ro_client.exe --map prontera --no-prefs --mute --screenshot $work/prontera.
 
 | 情況 | 結果 |
 | --- | --- |
-| `--no-bgm`、`--aura`、`--no-fog`、`--no-shadows`、`--no-map-effects`、`--no-weather`、`--homun-ai`、`--ui-scale`、`--window-opacity`、`--hd-pack`、`--render-scale`、`--distance` | 蓋過偏好設定，這次的值不寫回去 |
+| `--no-bgm`、`--aura`、`--no-fog`、`--no-shadows`、`--no-map-effects`、`--no-weather`、`--homun-ai`、`--ui-scale`、`--window-opacity`、`--no-window-glow`、`--window-glow`、`--hd-pack`、`--render-scale`、`--distance` | 蓋過偏好設定，這次的值不寫回去 |
 | `--graphics` 的每一項，以及 `--sky` 造成的「日夜與天氣」開或關 | 在偏好設定之後套用，**之後會存進偏好設定**。只想暫時用的話，加 `--no-prefs` |
 | 沒給選項 | 用偏好設定；沒有存過就用下面各表的預設值 |
 
@@ -193,6 +193,8 @@ dist/ro_client.exe --map prontera --no-prefs --mute --screenshot $work/prontera.
 | --- | --- | --- | --- |
 | `--ui-scale auto\|倍數\|百分比` | 偏好設定 `Client.uiScale`，沒存過是 `auto` | 都可 | 介面大小。倍數 0.5～4，或百分比 50～400。`auto` 照螢幕縮放，限制在 1～4 倍。視窗大小是 1280×800 乘上這個倍數，放不下螢幕時會縮小 |
 | `--window-opacity N` | 偏好設定 `Client.windowOpacity`，沒存過是 `70` | 都可 | 視窗底色的不透明度，10～100，超出範圍報錯。見 [332](../3-features/33-ui/332-window-alpha.md) |
+| `--no-window-glow` | 偏好設定 `Client.windowGlow`，沒存過是開 | 都可 | 這次不畫視窗的霓虹光框。見 [331](../3-features/33-ui/331-window-chrome.md) §2 |
+| `--window-glow N` | 偏好設定 `Client.windowGlowStyle`，沒存過是 `0` | 都可 | 光框效果 0～7（0 彩虹旋轉、1 呼吸、2 流星、3 雙色、4 霓虹燈管、5 極光、6 火焰、7 輪替），超出範圍報錯 |
 | `--no-hud` | 畫 | 都可 | 不畫離線時左上角的資訊框，也不畫線上斷線時的橫幅 |
 | `--no-labels` | 畫 | 線上 | 不載入文字，名字、血條、聊天框和需要文字的視窗都不會出現。下面四個選項也會失效 |
 | `--inventory` | 關 | 線上 | 進場就打開背包 |

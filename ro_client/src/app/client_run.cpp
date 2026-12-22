@@ -5,6 +5,7 @@
 #include "render/map_city.hpp"
 #include "world/mount_check.hpp"
 #include "net/online_dispatch.hpp"
+#include "ui/window_chrome.hpp" // glow-styles
 
 #include <fstream>
 #include <iostream>
@@ -103,9 +104,15 @@ int run(const Options& options, std::optional<ro::protocol::LoginAccepted>& char
             early.load();
             ui_scale::set_setting(read_ui_scale(early));
             if (!options.window_opacity) ui::set_window_opacity(read_window_opacity(early)); // window-alpha
+            // glow-styles: the login screen draws the outline too.
+            window_chrome::set_glow(early.get_bool("Client.windowGlow", true), read_glow_style(early));
         }
     }
     if (options.window_opacity) ui::set_window_opacity(*options.window_opacity); // window-alpha
+    if (!options.window_glow || options.window_glow_style) { // glow-styles: the flags win over the preferences
+        window_chrome::set_glow(options.window_glow && window_chrome::glow_on(),
+                                options.window_glow_style.value_or(int(window_chrome::glow_style())));
+    }
     const auto close_window = [&] { guard.close(); };
     LoginScreenOptions login_options;
     if (!options.font.empty()) login_options.font = std::filesystem::path(reinterpret_cast<const char8_t*>(options.font.c_str()));

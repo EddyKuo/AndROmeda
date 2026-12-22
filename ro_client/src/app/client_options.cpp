@@ -5,6 +5,7 @@
 
 #include "render/supersample_plan.hpp"
 #include "ui/ui_scale.hpp"
+#include "ui/window_chrome.hpp"
 
 #include <SDL3/SDL.h>
 
@@ -27,7 +28,7 @@ void usage() {
                  "                  [--pincode NNNN] [--new-pincode NNNN] [--no-reconnect] [--disconnect-test SECONDS]\n"
                  "                  [--on-disconnect reconnect|login] [--on-disconnect-script STEPS]\n"
                  "                  [--prefs FILE] [--no-prefs] [--ui-scale auto|1.25|150]\n"
-                 "                  [--window-opacity 10..100]\n"
+                 "                  [--window-opacity 10..100] [--no-window-glow] [--window-glow 0..7]\n"
                  "                  [--render-scale 1|1.5|2|3] [--render-scale-msaa 0|2|4|8] [--gpu-timing]\n"
                  "                 [--no-hud] [--pincode-console] [--pincode-ui-test SEED[:STATE[:DIGITS]]]\n"
                  "                  [--char-select] [--login-script STEPS] [--resume-script STEPS] [--server-list-test]\n"
@@ -146,6 +147,17 @@ std::optional<Options> parse(int argc, char** argv) {
         }
         if (arg == "--no-weather") { // weather-switch
             options.weather = false;
+            continue;
+        }
+        if (arg == "--no-window-glow") { // glow-styles
+            options.window_glow = false;
+            continue;
+        }
+        if (arg == "--window-glow") {
+            options.window_glow_style = std::stoi(value());
+            if (*options.window_glow_style < 0 || *options.window_glow_style >= window_chrome::style_count) {
+                throw std::invalid_argument("--window-glow: 0..7");
+            }
             continue;
         }
         if (arg == "--render-scale-msaa") {

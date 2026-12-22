@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
+#include <string>
 
 namespace {
 int failures = 0;
@@ -60,6 +61,53 @@ int main() {
     bool opaque = true;
     for (const auto& v : neon_outline(10, 20, 120, 80, 0, Part::line)) opaque = opaque && near(v.rgba[3], 1);
     check(opaque, "the line is opaque");
+
+    // glow-styles: the default is the original rainbow, vertex for vertex.
+    const auto plain = neon_outline(10, 20, 120, 80, 1.7, Part::glow);
+    const auto rainbow = neon_outline(10, 20, 120, 80, 1.7, Part::glow, Style::rainbow);
+    bool same = plain.size() == rainbow.size();
+    for (std::size_t i = 0; same && i < plain.size(); ++i) {
+        for (int c = 0; c < 4; ++c) same = same && plain[i].rgba[std::size_t(c)] == rainbow[i].rgba[std::size_t(c)];
+    }
+    check(same, "default style is rainbow");
+    // Every style: colours in 0..1 at many places and times, and they change
+    // over time somewhere on the outline (none is frozen).
+    for (int st = 0; st < style_count; ++st) {
+        const auto style = Style(st);
+        bool in_range = true, changes = false;
+        for (int i = 0; i < 40; ++i) {
+            const float share = float(i) / 40;
+            for (double t : {0.0, 0.33, 1.1, 2.5, 5.9, 11.0, 13.4, 47.0, 100.25}) {
+                const auto c = style_rgb(style, share, t);
+                for (const float v : c) in_range = in_range && v >= -1e-4f && v <= 1.0001f;
+                const auto later = style_rgb(style, share, t + 0.75);
+                changes = changes || !near(c[0], later[0]) || !near(c[1], later[1]) || !near(c[2], later[2]);
+            }
+        }
+        check(in_range, style_name(st));
+        check(changes, "style changes with time");
+    }
+    // cycle: shows each style in turn, cycle_seconds each, then fades.
+    for (int st = 0; st < style_count - 1; ++st) {
+        const double t = st * cycle_seconds + 1.0;
+        const auto a = style_rgb(Style::cycle, 0.3f, t), b = style_rgb(Style(st), 0.3f, t);
+        check(near(a[0], b[0]) && near(a[1], b[1]) && near(a[2], b[2]), "cycle shows the styles in turn");
+    }
+    {
+        const double end = cycle_seconds - 0.001; // fully faded into the next one
+        const auto a = style_rgb(Style::cycle, 0.3f, end), b = style_rgb(Style::breathe, 0.3f, end);
+        check(std::abs(a[0] - b[0]) < 0.02f && std::abs(a[1] - b[1]) < 0.02f, "cycle fades into the next");
+    }
+    // Names and range.
+    check(style_from(-1) == Style::rainbow && style_from(style_count) == Style::rainbow && style_from(3) == Style::dual,
+          "out of range is rainbow");
+    check(std::string(style_name(0)) == "彩虹旋轉" && std::string(style_name(7)) == "輪替", "names");
+    // The switch.
+    check(glow_on() && glow_style() == Style::rainbow, "on and rainbow by default");
+    set_glow(false, 6);
+    check(!glow_on() && glow_style() == Style::fire, "switch off, fire kept");
+    set_glow(true, 99);
+    check(glow_on() && glow_style() == Style::rainbow, "bad style is rainbow");
 
     if (failures) return EXIT_FAILURE;
     std::cout << "window chrome ok\n";

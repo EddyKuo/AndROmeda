@@ -270,7 +270,11 @@ def main():
                               "|", v["pages"][0]["text"].replace("\n", "")[:40] if v["pages"] else "")
         return 0
     os.makedirs(FOLDER, exist_ok=True)
-    shutil.rmtree(IMAGES, ignore_errors=True)
+    # Old pictures go, the folder READMEs stay (docs/images/jobs/**/README.md).
+    for root, _dirs, files in os.walk(IMAGES):
+        for name in files:
+            if name != "README.md":
+                os.remove(os.path.join(root, name))
     for number, slug, title, intro, shared, paths in FAMILIES:
         with open(os.path.join(FOLDER, f"{number}-{slug}.md"), "w", encoding="utf-8", newline="\n") as f:
             f.write(g.document(number, title, intro, shared, paths))

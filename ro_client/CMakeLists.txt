@@ -724,6 +724,18 @@ if(BUILD_TESTING)
     endif()
     target_compile_features(ro_shop_hover_test PRIVATE cxx_std_20)
     add_test(NAME ro_shop_hover_test COMMAND ro_shop_hover_test)
+    # npc-menu-scroll: a long NPC menu (the free warper) shows 10 rows and scrolls.
+    add_executable(ro_npc_menu_scroll_test tests/npc_menu_scroll_test.cpp src/ui/npc_dialog.cpp src/ui/npc_markup.cpp
+                   src/locale/twro_text.cpp src/ui/ui_panel.cpp src/ui/ui_scale.cpp src/ui/ui.cpp src/ui/scroll_bar.cpp
+                   src/ui/minimap_column.cpp src/render/text.cpp)
+    target_include_directories(ro_npc_menu_scroll_test PRIVATE src)
+    target_include_directories(ro_npc_menu_scroll_test SYSTEM PRIVATE ${stb_SOURCE_DIR})
+    target_link_libraries(ro_npc_menu_scroll_test PRIVATE ro_core SDL3::SDL3)
+    if(MSVC)
+        target_compile_options(ro_npc_menu_scroll_test PRIVATE /utf-8)
+    endif()
+    target_compile_features(ro_npc_menu_scroll_test PRIVATE cxx_std_20)
+    add_test(NAME ro_npc_menu_scroll_test COMMAND ro_npc_menu_scroll_test)
     # Cursor action table, hot spot, frame timing and the setType calls (cursor).
     add_executable(ro_game_cursor_test tests/game_cursor_test.cpp src/ui/game_cursor.cpp)
     target_link_libraries(ro_game_cursor_test PRIVATE ro_core SDL3::SDL3)

@@ -4,6 +4,7 @@
 #include "locale/twro_text.hpp"
 #include "ui/npc_dialog_rules.hpp"
 #include "ui/npc_markup.hpp"
+#include "ui/scroll_bar.hpp"
 #include "ui/ui.hpp"
 
 #include "ro/protocol.hpp"
@@ -48,8 +49,17 @@ public:
     void reset();
     void type(std::string_view utf8);
     void backspace();
-    // Keyboard menu selection (1-based, skipping empty options).
+    // Keyboard menu selection (1-based, skipping empty options); the list
+    // scrolls so the selection stays in view.
     void move_selection(int step);
+    // npc-menu-scroll: a menu longer than menu_rows_shown shows that many
+    // rows and scrolls (wheel, arrows, the bar). scroll(+1) moves up one row
+    // like ShopWindow::scroll; scroll_to sets the first row shown.
+    static constexpr int menu_rows_shown = 10;
+    void scroll(int rows);
+    void scroll_to(int first_row);
+    [[nodiscard]] int scroll_first() const { return scroll_; }
+    [[nodiscard]] ui::ScrollBar scroll_bar() const;
     [[nodiscard]] int selected() const { return selected_; }
     [[nodiscard]] const std::vector<std::string>& options() const { return options_; } // clientfix E: control state
     // job-path-shots (control state): the lines of the page without markup, and
@@ -61,9 +71,10 @@ public:
     [[nodiscard]] int width() const;
     [[nodiscard]] int height() const;
     [[nodiscard]] Pick pick(float mx, float my) const;
-    // Screen centre of the main button or a menu option (for tests).
+    // Screen centre of the main button or a menu option (for tests); an
+    // option out of view is scrolled into view first.
     [[nodiscard]] std::array<float, 2> button_centre() const;
-    [[nodiscard]] std::array<float, 2> option_centre(int option) const;
+    [[nodiscard]] std::array<float, 2> option_centre(int option);
     // npc-links: the clickable link labels as last drawn (image()), in window
     // coordinates; a Pick of Part::link names one by index.
     [[nodiscard]] const npc_markup::LinkBox* link(int index) const;
@@ -74,6 +85,10 @@ public:
 
 private:
     [[nodiscard]] int text_rows() const;
+    // The 1-based numbers of the non-empty options, in order (the menu rows).
+    [[nodiscard]] std::vector<int> menu_rows() const;
+    [[nodiscard]] int menu_shown() const;
+    void keep_in_view(int option);
     std::uint32_t npc_ = 0;
     Wait wait_ = Wait::none;
     // The lines said since the last next, close or menu are translated as
@@ -83,6 +98,7 @@ private:
     std::size_t block_start_ = 0;
     std::string input_;
     int selected_ = 0;
+    int scroll_ = 0; // first menu row shown
     std::uint32_t prompts_ = 0; // kept by reset()
     bool clear_on_say_ = false;
     bool dirty_ = true;

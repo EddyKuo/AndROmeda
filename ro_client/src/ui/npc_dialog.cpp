@@ -12,6 +12,8 @@ namespace {
 constexpr int window_w = 440, line_h = 19, lines_shown = 8, option_h = 22, button_h = 24;
 constexpr int body_top = title_h + 6;
 constexpr int body_h = lines_shown * line_h + 8;
+constexpr int menu_top = body_top + body_h + 8;
+constexpr int bar_room = 10; // right of the rows when the menu scrolls
 constexpr ro::Rgba text_default{235, 235, 235, 255}, paper{24, 27, 36, 235};
 
 using Piece = npc_markup::Piece;
@@ -56,6 +58,7 @@ void NpcWindow::reset() {
     options_.clear();
     input_.clear();
     selected_ = 0;
+    scroll_ = 0;
     clear_on_say_ = false;
     place.visible = false;
     dirty_ = true;
@@ -95,6 +98,7 @@ void NpcWindow::apply(const ro::protocol::NpcDialog& packet) {
             }
         }
         selected_ = 0;
+        scroll_ = 0;
         move_selection(1);
         break;
     }
@@ -131,6 +135,7 @@ void NpcWindow::answered() {
     clear_on_say_ = wait_ == Wait::next;
     wait_ = Wait::none;
     options_.clear();
+    scroll_ = 0;
     input_.clear();
     dirty_ = true;
 }
@@ -162,7 +167,44 @@ void NpcWindow::move_selection(int step) {
         if (!options_[std::size_t(at - 1)].empty()) break;
     }
     selected_ = at;
+    keep_in_view(at);
     dirty_ = true;
+}
+
+std::vector<int> NpcWindow::menu_rows() const {
+    std::vector<int> rows;
+    for (std::size_t i = 0; i < options_.size(); ++i) {
+        if (!options_[i].empty()) rows.push_back(int(i) + 1);
+    }
+    return rows;
+}
+
+int NpcWindow::menu_shown() const { return std::min(int(menu_rows().size()), menu_rows_shown); }
+
+void NpcWindow::keep_in_view(int option) {
+    const auto rows = menu_rows();
+    const auto it = std::find(rows.begin(), rows.end(), option);
+    if (it == rows.end()) return;
+    const int row = int(it - rows.begin());
+    if (row < scroll_) scroll_to(row);
+    else if (row >= scroll_ + menu_rows_shown) scroll_to(row - menu_rows_shown + 1);
+}
+
+void NpcWindow::scroll(int rows) {
+    const int max_first = std::max(0, int(menu_rows().size()) - menu_rows_shown);
+    const int next = std::clamp(scroll_ - rows, 0, max_first);
+    if (next != scroll_) {
+        scroll_ = next;
+        dirty_ = true;
+    }
+}
+
+void NpcWindow::scroll_to(int first_row) { scroll(scroll_ - first_row); }
+
+ui::ScrollBar NpcWindow::scroll_bar() const {
+    if (wait_ != Wait::menu) return {};
+    const int total = int(menu_rows().size());
+    return ui::ScrollBar::make(window_w - pad - 5, menu_top, 3, menu_shown() * option_h, total, menu_rows_shown, scroll_, 16);
 }
 
 int NpcWindow::text_rows() const { return lines_shown; }
@@ -172,8 +214,7 @@ int NpcWindow::width() const { return window_w; }
 int NpcWindow::height() const {
     int h = body_top + body_h + 8;
     if (wait_ == Wait::menu) {
-        const auto shown = std::count_if(options_.begin(), options_.end(), [](const auto& o) { return !o.empty(); });
-        h += int(shown) * option_h + button_h + 6;
+        h += menu_shown() * option_h + button_h + 6;
     } else if (wait_ == Wait::number || wait_ == Wait::text) {
         h += 26 + button_h + 6;
     } else {
@@ -190,11 +231,15 @@ NpcWindow::Pick NpcWindow::pick(float mx, float my) const {
     if (ly < title_h) return {Pick::Part::title, 0};
     // npc-links: a link label in the text (NpcBox.js .item-link / .navi-link).
     if (const auto* box = npc_markup::hit(links_, lx, ly)) return {Pick::Part::link, int(box - links_.data())};
-    int y = body_top + body_h + 8;
+    int y = menu_top;
     if (wait_ == Wait::menu) {
-        for (std::size_t i = 0; i < options_.size(); ++i) {
-            if (options_[i].empty()) continue;
-            if (ly >= y && ly < y + option_h) return {Pick::Part::option, int(i) + 1};
+        const auto rows = menu_rows();
+        const int shown = menu_shown();
+        const bool bar = int(rows.size()) > shown;
+        for (int r = 0; r < shown; ++r) {
+            if (ly >= y && ly < y + option_h && (!bar || lx < window_w - pad - bar_room)) {
+                return {Pick::Part::option, rows[std::size_t(scroll_ + r)]};
+            }
             y += option_h;
         }
         if (ly >= y + 3 && ly < y + 3 + button_h && lx >= window_w - pad - 90) return {Pick::Part::cancel, 0};
@@ -213,12 +258,13 @@ std::array<float, 2> NpcWindow::button_centre() const {
     return {place.x + window_w - pad - 45, place.y + float(y + 3 + button_h / 2)};
 }
 
-std::array<float, 2> NpcWindow::option_centre(int option) const {
-    int y = body_top + body_h + 8;
-    for (int i = 0; i < int(options_.size()) && i < option - 1; ++i) {
-        if (!options_[std::size_t(i)].empty()) y += option_h;
-    }
-    return {place.x + window_w / 2.f, place.y + float(y + option_h / 2)};
+std::array<float, 2> NpcWindow::option_centre(int option) {
+    keep_in_view(option);
+    const auto rows = menu_rows();
+    const auto it = std::find(rows.begin(), rows.end(), option);
+    const int row = it == rows.end() ? 0 : int(it - rows.begin()) - scroll_;
+    const int y = menu_top + row * option_h;
+    return {place.x + (window_w - bar_room) / 2.f, place.y + float(y + option_h / 2)};
 }
 
 const ro::RasterImage& NpcWindow::image(const TextRenderer& text) {
@@ -256,17 +302,24 @@ const ro::RasterImage& NpcWindow::image(const TextRenderer& text) {
         text_at(out, text.render(label, 13, white), bx + 45, at_y + 3 + button_h - 6);
     };
     if (wait_ == Wait::menu) {
-        for (std::size_t i = 0; i < options_.size(); ++i) {
-            if (options_[i].empty()) continue;
-            const bool on = int(i) + 1 == selected_;
-            if (on) fill(out, pad, y, window_w - 2 * pad, option_h, tab_on);
+        const auto rows = menu_rows();
+        const int shown = menu_shown();
+        const auto bar = scroll_bar();
+        const int row_w = window_w - 2 * pad - (bar.active() ? bar_room : 0);
+        for (int r = 0; r < shown; ++r) {
+            const int option = rows[std::size_t(scroll_ + r)];
+            if (option == selected_) fill(out, pad, y, row_w, option_h, tab_on);
             int x = 2 * pad;
-            for (const auto& piece : npc_markup::parse(options_[i], white)) {
+            for (const auto& piece : npc_markup::parse(options_[std::size_t(option - 1)], white)) {
                 const auto image = render_piece(text, piece.text, piece);
                 text_left(out, image, x, y + option_h - 5);
                 x += piece_advance(text, piece.text, piece);
             }
             y += option_h;
+        }
+        if (bar.active()) {
+            fill(out, bar.x, bar.y, bar.w, bar.h, slot_bg);
+            fill(out, bar.x, bar.y + bar.thumb_top(), bar.w, bar.thumb_h(), dim);
         }
         draw_button("取消", y, true);
     } else if (wait_ == Wait::number || wait_ == Wait::text) {

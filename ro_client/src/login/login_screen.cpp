@@ -162,12 +162,13 @@ void main() { color = v_color; })";
     // window-chrome: the neon outline round a window at (x, y), w x h
     // (logical pixels), with added light, as in the game (client_chrome.cpp).
     void neon(float x, float y, float w, float h, int screen_w, int screen_h, double seconds) {
+        if (!window_chrome::glow_on()) return; // glow-styles: the settings window's switch
         neon_part(x, y, w, h, screen_w, screen_h, seconds, window_chrome::Part::glow);
         neon_part(x, y, w, h, screen_w, screen_h, seconds, window_chrome::Part::line);
     }
     void neon_part(float x, float y, float w, float h, int screen_w, int screen_h, double seconds,
                    window_chrome::Part part) {
-        const auto outline = window_chrome::neon_outline(x, y, w, h, seconds, part);
+        const auto outline = window_chrome::neon_outline(x, y, w, h, seconds, part, window_chrome::glow_style());
         if (outline.empty() || screen_w <= 0 || screen_h <= 0) return;
         std::vector<float> data;
         data.reserve(outline.size() * 6);

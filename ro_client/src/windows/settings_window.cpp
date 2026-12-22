@@ -4,6 +4,7 @@
 #include "world/emotions.hpp"
 #include "render/supersample_plan.hpp"
 #include "ui/ui_scale.hpp"
+#include "ui/window_chrome.hpp"
 
 #include <algorithm>
 #include <iterator>
@@ -14,12 +15,15 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
     if (drawn_ == s.version && panel.width()) return;
     drawn_ = s.version;
     constexpr int w = 300;
-    const int h = title_h + 8 + 25 * 26 + 10; // companion-menu: +2 rows (傭兵); window-alpha: +1; hd_pack: +1; hd-render: +1; weather-switch: +1; target-snap: +3
+    // companion-menu: +2 rows (傭兵); window-alpha: +1; hd_pack: +1; hd-render: +1; weather-switch: +1;
+    // target-snap: +3; glow-styles: +1, the rows 25 px apart (buttons are 20 px).
+    constexpr int row = 25;
+    const int h = title_h + 8 + 26 * row + 10;
     panel.begin(text, w, h, "設定", "Alt+O");
     int y = title_h + 8;
     const auto heading = [&](const std::string& value) {
         panel.label(text, pad, y + 3, value, gold);
-        y += 26;
+        y += row;
     };
     const auto volume_row = [&](const std::string& name, bool on, int volume, Action toggle, Action down, Action up) {
         panel.label(text, pad + 8, y + 3, name, white);
@@ -27,12 +31,12 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
         panel.button(text, 144, y, 24, 20, "-", down, 0, volume > 0);
         bar(panel.canvas(), 172, y + 4, 80, 12, volume / 100.0, on ? exp_fill : slot_edge);
         panel.button(text, 256, y, 24, 20, "+", up, 0, volume < 100);
-        y += 26;
+        y += row;
     };
     const auto switch_row = [&](const std::string& name, const std::string& value, bool on, Action action) {
         panel.label(text, pad + 8, y + 3, name, white);
         panel.button(text, 172, y, 108, 20, value, action, 0, true, on);
-        y += 26;
+        y += row;
     };
     heading("音效（SoundOption）");
     volume_row("背景音樂", s.bgm, s.bgm_volume, bgm_toggle, bgm_down, bgm_up);
@@ -50,12 +54,18 @@ void SettingsWindow::refresh(const TextRenderer& text, const ClientSettings& s) 
                interface_scale);
     // window-alpha: 100% (opaque) .. 50%; text and icons stay opaque.
     switch_row("視窗不透明度", std::to_string(s.window_opacity) + "%", s.window_opacity < 100, window_alpha);
+    // glow-styles: the neon outline (window_chrome.hpp): on/off, then the style.
+    panel.label(text, pad + 8, y + 3, "視窗光框", white);
+    panel.button(text, 120, y, 44, 20, s.window_glow ? "開" : "關", glow_toggle, 0, true, s.window_glow);
+    panel.button(text, 172, y, 108, 20, window_chrome::style_name(s.glow_style), glow_style, 0, s.window_glow,
+                 s.window_glow);
+    y += row;
     // hd_pack.hpp: the shown map switches at once (MapRenderer::switch_hd_layer).
     // Greyed out without a pack (nothing in assets/hd, or none opened).
     if (hd_pack::packs().empty()) {
         panel.label(text, pad + 8, y + 3, "HD 材質", white);
         panel.button(text, 172, y, 108, 20, "沒有材質包", hd_textures, 0, false);
-        y += 26;
+        y += row;
     } else {
         switch_row("HD 材質", s.hd_textures ? "開" : "關", s.hd_textures, hd_textures);
     }
@@ -104,6 +114,8 @@ void SettingsWindow::on_hot(const Hot& hot, ClientSettings& s) {
     case whisper_alarm: s.alarm1to1 = !s.alarm1to1; break;
     case interface_scale: s.ui_scale = ui_scale::next(s.ui_scale); break; // dpi-scale
     case window_alpha: s.window_opacity = ui::next_opacity(s.window_opacity); break;
+    case glow_toggle: s.window_glow = !s.window_glow; break; // glow-styles
+    case glow_style: s.glow_style = (int(window_chrome::style_from(s.glow_style)) + 1) % window_chrome::style_count; break;
     case hd_textures: s.hd_textures = !s.hd_textures; break; // hd_pack.hpp
     case render_scale: s.render_scale = supersample::next(s.render_scale); break; // hd-render
     case snap: s.snap = !s.snap; break;           // target-snap

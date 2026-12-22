@@ -139,10 +139,12 @@ void ClientApp::install_window_chrome(int width, int height) {
             // The neon outline under the window: its inner half is covered by
             // the window's own border, the rest glows round it.
             // --chrome-time holds the hues still so screenshots repeat (refactor baseline).
+            // glow-styles: the settings window's switch and style.
+            if (!window_chrome::glow_on()) return;
             const double seconds = options.chrome_time_s ? *options.chrome_time_s : double(SDL_GetTicks()) / 1000.0;
             for (const auto part : {window_chrome::Part::glow, window_chrome::Part::line}) {
                 std::vector<std::array<float, 6>> vertices;
-                for (const auto& v : window_chrome::neon_outline(f.x, f.y, f.w, f.h, seconds, part)) {
+                for (const auto& v : window_chrome::neon_outline(f.x, f.y, f.w, f.h, seconds, part, window_chrome::glow_style())) {
                     vertices.push_back({v.x, v.y, v.rgba[0], v.rgba[1], v.rgba[2], v.rgba[3]});
                 }
                 world.renderer->draw_overlay_triangles(vertices, width, height, part == window_chrome::Part::glow);

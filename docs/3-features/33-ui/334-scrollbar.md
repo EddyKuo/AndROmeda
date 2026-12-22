@@ -12,6 +12,7 @@
 | 商店（NPC 商店、露天商店、收購商店、商店搜尋結果共用 `ShopWindow`） | `ro_client/src/windows/shop_window.cpp` | 清單右邊 3 px |
 | 技能視窗清單頁 | `ro_client/src/windows/skill_window.cpp` | 4 px，含軌道底色 |
 | 技能視窗技能樹頁 | 同上 | 4 px，含軌道底色；這頁放得下時不畫 |
+| NPC 對話的選單（超過 10 項時，見 §7） | `ro_client/src/ui/npc_dialog.cpp` | 選項右邊 3 px，含軌道底色 |
 
 倉庫和手推車原本連滾輪都沒有接，這次一起補上。
 
@@ -49,7 +50,7 @@
 
 ## 4. MCP 狀態
 
-`state` 新增 `scrollbars` 欄位（[214-mcp-control.md](../../2-dev/21-client/214-mcp-control.md) §3）。清單比一頁長的視窗各有一筆，鍵是視窗名稱（`inventory`、`storage`、`cart`、`shop`、`skill`）：
+`state` 新增 `scrollbars` 欄位（[214-mcp-control.md](../../2-dev/21-client/214-mcp-control.md) §3）。清單比一頁長的視窗各有一筆，鍵是視窗名稱（`inventory`、`storage`、`cart`、`shop`、`skill`、`npc`）：
 
 ```json
 "inventory": {"track": [250, 222, 2, 204], "thumb": [250, 248, 2, 153], "hit": [246, 222, 10, 204],
@@ -73,3 +74,21 @@
 
 - 按住軌道不會連續翻頁，roBrowserLegacy 也是這樣。原版 client 按住時會不會連續翻頁，這次沒有查到資料，所以沒做。
 - 沒有畫捲軸的視窗（§1 第二張表）還是只能用滾輪或按鈕，要拖的話得先幫它們畫捲軸。
+
+## 7. NPC 選單捲動（2026-12-22）
+
+分支 `fix/npc-menu-scroll`。使用者回報：普隆德拉南門外的免費傳送師點位太多，視窗拉不到下面，選不到後面的地點。
+
+原因是 NPC 對話視窗會照選項數量往下長。傳送師的城鎮頁有 37 項，每項 22 px，光選單就有 814 px，比 720 px 的畫面還高。
+
+改法：
+
+- 選單最多同時顯示 10 列（`NpcWindow::menu_rows_shown`），超過就捲動。視窗高度不再跟著選項數量長高，37 項的視窗和剛好 10 項的一樣高。
+- 捲動方式有三種：滑鼠滾輪；方向鍵上下移動選取時，清單會跟著捲，讓選取的那項一直看得到（從第 1 項往上會繞到最後一項，清單也跟著跳到底）；拖曳捲軸或點軌道翻頁（和 §2 相同，`client_scrollbars.cpp` 加上 `MainLayer::npc`）。
+- 空的選項（rAthena `select()` 會隱藏空字串）不佔列。
+- 下一個選單從頭開始顯示。
+- 測試和自動點選用的 `option_centre(n)` 會先把第 n 項捲進畫面，再回傳它的位置。
+
+驗證：`ro_npc_menu_scroll_test`（`ro_client/tests/npc_menu_scroll_test.cpp`）測 4 項不捲；37 項的視窗高度和 10 項相同、方向鍵與繞圈、滾輪在頭尾停住、看不到的選項先捲進畫面再點中、點捲軸不會選到選項、空選項不佔列、新選單回到頂端。ctest 121 通過、1 略過（`ro_build_hd_pack_selftest`）。
+
+實機：`tools/mcp/scenarios/npc_menu_scroll_case.py`，本機 ro_server（7900），npccov_gm，11/11 通過。和傳送師說話，選「城鎮」後選單有 38 項（37 個城鎮加上「下一頁／回上一層／離開」），畫面上顯示 10 列。視窗高 448 px，沒有超出畫面。滾輪往下捲 3 列；按上鍵繞到「離開」，清單跟著捲到最後；拖滑塊回到頂端；滾輪捲到底後點「港口都市 羅札納」，角色傳送到 lasagna。結束後角色位置還原。

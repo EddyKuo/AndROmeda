@@ -4,6 +4,7 @@
 #include "windows/item_source.hpp" // shoptip56
 #include "app/hd_pack.hpp"
 #include "app/frame_step.hpp"
+#include "ui/window_chrome.hpp" // glow-styles
 
 #include <algorithm>
 #include <set>
@@ -110,6 +111,7 @@ void ClientApp::update_session() {
         audio.set_volume(s.sound ? float(s.sound_volume) / 100.f : 0.f);
         ui_scale::apply_setting(window, s.ui_scale); // dpi-scale: the settings window's interface scale
         ui::set_window_opacity(s.window_opacity);     // window-alpha: cached windows go stale and redraw
+        window_chrome::set_glow(s.window_glow, s.glow_style); // glow-styles
         hd_pack::set_enabled(s.hd_textures);          // hd_pack.hpp
         // hd_pack.hpp: the shown map switches at once (user request
         // 2026-12-09); a no-op without a pack (active() stays null).

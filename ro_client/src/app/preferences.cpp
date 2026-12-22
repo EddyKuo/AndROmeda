@@ -3,6 +3,7 @@
 #include "render/supersample_plan.hpp"
 #include "ui/ui.hpp"
 #include "ui/ui_scale.hpp"
+#include "ui/window_chrome.hpp"
 
 #include <SDL3/SDL.h>
 
@@ -171,6 +172,8 @@ void load_settings(const Preferences& prefs, ClientSettings& s, const GivenFlags
     s.alarm1to1 = prefs.get_bool("WhisperBox.alarm1to1", s.alarm1to1);
     if (!given.contains("--ui-scale")) s.ui_scale = read_ui_scale(prefs); // dpi-scale
     if (!given.contains("--window-opacity")) s.window_opacity = read_window_opacity(prefs); // window-alpha
+    if (!given.contains("--no-window-glow")) s.window_glow = prefs.get_bool("Client.windowGlow", s.window_glow); // glow-styles
+    if (!given.contains("--window-glow")) s.glow_style = read_glow_style(prefs);
     if (!given.contains("--hd-pack")) s.hd_textures = prefs.get_bool("Client.hdTextures", s.hd_textures); // hd_pack.hpp
     // target-snap: Preferences/Controls.js snap, itemsnap.
     s.snap = prefs.get_bool("Controls.snap", s.snap);
@@ -199,11 +202,18 @@ void store_settings(Preferences& prefs, const ClientSettings& s, const GivenFlag
     prefs.set("WhisperBox.alarm1to1", s.alarm1to1 ? "true" : "false");
     if (!given.contains("--ui-scale")) prefs.set("Client.uiScale", std::to_string(s.ui_scale)); // dpi-scale
     if (!given.contains("--window-opacity")) prefs.set("Client.windowOpacity", std::to_string(s.window_opacity));
+    if (!given.contains("--no-window-glow")) prefs.set("Client.windowGlow", s.window_glow ? "true" : "false"); // glow-styles
+    if (!given.contains("--window-glow")) prefs.set("Client.windowGlowStyle", std::to_string(s.glow_style));
     if (!given.contains("--hd-pack")) prefs.set("Client.hdTextures", s.hd_textures ? "true" : "false"); // hd_pack.hpp
     if (!given.contains("--render-scale")) prefs.set("Client.renderScale", std::to_string(s.render_scale)); // hd-render
     prefs.set("Controls.snap", s.snap ? "true" : "false"); // target-snap
     prefs.set("Controls.itemsnap", s.item_snap ? "true" : "false");
     prefs.set("MiniMap.npcShow", s.minimap_npcs ? "true" : "false"); // minimap-markers
+}
+
+int read_glow_style(const Preferences& prefs) {
+    const int style = prefs.get_int("Client.windowGlowStyle", 0);
+    return style >= 0 && style < window_chrome::style_count ? style : 0;
 }
 
 int read_window_opacity(const Preferences& prefs) {
