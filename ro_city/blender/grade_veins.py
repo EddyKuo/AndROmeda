@@ -3,7 +3,7 @@
 python grade_veins.py PHOTOS MADE FOLDER
 
 PHOTOS holds the Poly Haven CC0 sets clay_plaster and rough_linen (saved as moc_canvas_*), both in textures.json;
-MADE is a copy of E:/ro-city/textures/made (cream_brick, bamboo_green, pron_tree_leaves); FOLDER is where the new
+MADE is a copy of the pictures all towns share, README.md (cream_brick, bamboo_green, pron_tree_leaves); FOLDER is where the new
 pictures go, usually the same copy. Each one is the photograph turned grey and coloured like the original picture it
 replaces, measured on Veins' own pictures (des_min500, des_min05, desert_tent03/04, des_cactus, aru_tr02), then aged
 a little: broad patches, and rain runs on the walls. room() paints the dim room seen through a lit window. Nothing new

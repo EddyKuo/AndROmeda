@@ -3,7 +3,7 @@
 python grade_einbroch.py DOWNLOADS[;DOWNLOADS...] FOLDER
 
 DOWNLOADS holds the sets of textures.json (fetch_textures.py: ein_plate, ein_peel, ein_corrugated, ein_rust, ein_tread,
-and planks_4k from Payon's), FOLDER is where the new pictures go (a copy of E:/ro-city/textures/made). Each photograph
+and planks_4k from Payon's), FOLDER is where the new pictures go (a copy of the pictures all towns share, README.md). Each photograph
 is coloured like the old pictures it stands in for (their mean colour, measured on the map's own pictures), then aged
 with broad patches and rain runs. The hazard stripes, the window panes and the lamp glass have no photograph; they are
 drawn here over the grain of a photograph. Needs Pillow only; the same input gives the same pictures.
@@ -23,7 +23,7 @@ from grade_west import colour
 # the crates st_box2 (68, 53, 47), the iron plates alde-inirn01 (120, 122, 122), the container st_box (60, 70, 80).
 # The walls, iron, rust and roofs are set about 1.25 lighter than those means: the old refined pictures add pale
 # glass and light paint that the new walls show as separate windows, and side by side in the viewer the new
-# factories came out 0.77 as light as the old (shots/ba, 10:00).
+# factories came out 0.77 as light as the old at 10:00.
 PHOTOS = {
     "ein_wall": ("ein_plate", (108, 116, 122), 1.15, 0.75, 2048, 0.16, 0.35),
     "ein_peel": ("ein_peel", (90, 96, 101), 0.75, 0.4, 2048, 0.12, 0.25),

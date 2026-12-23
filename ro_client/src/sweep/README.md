@@ -4,11 +4,13 @@
 
 ## 內容
 
-- `effect_sweep.*`：`--effect-sweep LIST`，離線逐一播放清單上的特效，比對播放前後的像素，寫出 `sweep.tsv` 和截圖。
-- `skill_sweep.*`：`--skill-sweep PLAN.tsv`，連線後用 GM 指令換職業、補道具、生怪，逐一施放技能，寫出 `raw.tsv`、截圖和事件紀錄。
-- `skill_sweep_plan.*`：計畫 TSV（由 `tools/testing/skill_sweep_list.py` 產生）、續跑檔和結果列。
-- `skill_sweep_combo.*`：連技和陷阱類技能施放前的步驟。
-- `combo_window.hpp`：主角何時可以接下一個連技。
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `effect_sweep.*` | `--effect-sweep LIST`：離線逐一播放清單上的特效，比對播放前後的像素，寫出 `sweep.tsv` 和截圖 |
+| `skill_sweep.*` | `--skill-sweep PLAN.tsv`：連線後用 GM 指令換職業、補道具、生怪，逐一施放技能，寫出 `raw.tsv`、截圖和事件紀錄 |
+| `skill_sweep_plan.*` | 讀計畫 TSV（由 `tools/testing/skill_sweep_list.py` 產生）、續跑檔，寫結果列 |
+| `skill_sweep_combo.*` | 連技和陷阱類技能施放前要先做的步驟 |
+| `combo_window.hpp` | 主角何時可以接下一個連技，依 `ZC_COMBODELAY` 計時 |
 
 `ClientApp` 那一側在 `../app/client_skill_sweep.cpp`。結果由 `tools/testing/skill_sweep.py`、`tools/testing/effect_scan.py` 分析。
 

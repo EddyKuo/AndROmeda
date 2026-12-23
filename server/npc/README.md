@@ -2,7 +2,11 @@
 
 只給本機 rAthena 測試 `ro_client` 用的 NPC 腳本，不屬於 rAthena。
 
-- `ro_client_test.txt`：開機就載入。`docker-compose.yml` 把它唯讀掛到 `/rathena/npc/custom/`，由 `server/conf/map_conf.txt` 的 `npc:` 行載入。內容有普隆德拉的輸入測試 NPC「Input Tester」、GM 用的 `@scstart` 指令、讓所有角色施法不用魔力礦石的隱形 NPC「No Gemstone」，以及檔案最後的免費服飾商店。
+- `ro_client_test.txt`：開機就載入。`docker-compose.yml` 把它唯讀掛到 `/rathena/npc/custom/`，由 `server/conf/map_conf.txt` 的 `npc:` 行載入。內容：
+  - 「Input Tester」（普隆德拉 150,186）：測試輸入數字和輸入文字的對話框。
+  - `@scstart 狀態編號 毫秒 [數值]`：GM 指令，在自己身上開始一個狀態，用來看狀態圖示和特效。
+  - 「No Gemstone」：隱形 NPC，讓所有角色施法不用魔力礦石。
+  - 14 個免費服飾商店（普隆德拉 140～158,181 和 184）：頭上、頭中、頭下、披肩、多部位，賣 twRO 有的服飾。
 - `ro_client_bgm_test.txt`：測 NPC 換背景音樂和音效，預設不載入。複製進容器後用 GM 帳號下 `@loadnpc npc/custom/ro_client_bgm_test.txt`，測完 `@unloadnpc BGM Tester#roc`。
 
 ## 怎麼修改

@@ -2,13 +2,19 @@
 
 從開視窗到進地圖之間的畫面：登入、伺服器列表、選角、創角、改名、換位置、PIN 碼。和遊戲畫面在同一個視窗裡，連線動作在工作執行緒上跑。
 
+| 登入 | 選角 |
+| --- | --- |
+| ![登入](../../../docs/images/login.jpg) | ![選角](../../../docs/images/char_select.jpg) |
+
 ## 內容
 
-- `login_screen.hpp`／`.cpp`：各個畫面的流程和繪製（登入背景只讀 JPEG）。
-- `login_ui.hpp`／`.cpp`：這些畫面用的輸入框、按鈕等元件。
-- `login_messages.hpp`／`.cpp`：畫面上的訊息文字，訊息表沒有對應列時用這裡的文字。
-- `char_manage_ui.hpp`／`.cpp`：選角畫面的 Doram 創角、改名、換位置。
-- `pincode_pad.hpp`／`.cpp`：char server 要求 PIN 時的螢幕鍵盤。
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `login_screen.hpp`、`login_screen.cpp` | 登入、伺服器列表、選角、創角、刪角各畫面的流程和繪製（登入背景只讀 JPEG） |
+| `login_ui.hpp`、`login_ui.cpp` | 這些畫面用的輸入框、按鈕等元件 |
+| `login_messages.hpp`、`login_messages.cpp` | 畫面上的訊息文字，訊息表沒有對應列時用這裡的文字 |
+| `char_manage_ui.hpp`、`char_manage_ui.cpp` | 選角畫面的 Doram 創角、改名、換位置 |
+| `pincode_pad.hpp`、`pincode_pad.cpp` | char server 要求 PIN 時的螢幕鍵盤，數字位置依伺服器給的種子打亂 |
 
 連線本身（三段登入、選角封包、PIN 換算）在 `ro_core` 的 `net.hpp`、`char_select.hpp`、`char_manage.hpp`、`pincode.hpp`；登入工作執行緒和主執行緒之間的傳遞在 `../net/login_channel.hpp`。
 

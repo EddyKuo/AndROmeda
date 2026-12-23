@@ -38,7 +38,7 @@ builder.GRIME.update({"moc_plaster": 0.3, "moc_plaster_dark": 0.25, "moc_sandsto
 
 # Pictures whose wall is plain render: (photograph, how much of its colour to take from the original).
 # Walls redrawn with a photograph instead of their picture. None now: the houses' pictures carry their shutters,
-# cracks and patched plaster, and the photograph made them look plainer than the old version (notes.md §2).
+# cracks and patched plaster, and the photograph made them look plainer than the old version.
 PHOTO = {}
 # Doors drawn on a picture: left, top, right, bottom in percent of it (as glow.json), and "arch" for a round head.
 DOORS = {"mo-house-wall1": [(48, 61, 66, 100, "")]}

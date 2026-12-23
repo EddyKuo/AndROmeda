@@ -3,7 +3,7 @@
 MODELS maps the original model's file name to a function that fills a Builder.
 Each stands where the original stood, so its walls, doors, gates and decks
 keep the original's places and heights: the walk cells and the server do not
-change (docs/2-dev/24-city/241-payon-city-plan.md section 4).
+change (docs/2-dev/24-city/242-payon-city-build-and-use.md).
 
 Each is the original's own kind of building with more detail: old tiled halls,
 and homes, shops and walls of mud under straw.

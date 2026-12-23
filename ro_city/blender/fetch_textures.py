@@ -1,4 +1,4 @@
-"""Download the CC0 textures the city uses (docs/2-dev/24-city/241-payon-city-plan.md section 5).
+"""Download the CC0 textures the city uses (docs/2-dev/24-city/242-payon-city-build-and-use.md).
 
 python fetch_textures.py FOLDER            download what is missing, check the rest
 python fetch_textures.py FOLDER --record   also write new checksums into textures.json

@@ -4,12 +4,57 @@
 
 ## 內容
 
-- 進入點：`main.cpp`（參數、找資源、從選角重跑）、`client_run.cpp`（`run()`：掛載檔案、開視窗、登入畫面、載表、建 `ClientApp`）、`client_options.*`（命令列選項與 `parse()`）。
-- `ClientApp`：`client_app.hpp`／`.cpp`（建構、`init()`、`frame()`、`finish()`），其餘依階段拆成 `client_update.cpp`、`client_events.cpp`、`client_actions.cpp`、`client_camera.cpp`、`client_layers.cpp`、`client_stack.cpp`、`client_chrome.cpp`、`client_scrollbars.cpp`、`client_hotkeys.cpp`、`client_minimap.cpp`、`client_gps.cpp`、`client_snap.cpp`、`client_control.cpp`、`client_skill_sweep.cpp`。
-- 模組介面：`client_module.hpp`（`ClientModule`）、`client_modules.cpp`（各模組的轉接和每個階段的順序表）、`module_check.cpp`（`--list-modules [--check FILE]`）。
-- 設定：`preferences.*`（`preferences.ini`）、`key_bindings.*`（自訂快捷鍵）。
-- 輸入與鏡頭：`mouse_walk.*`、`grid_selector*.cpp`、`camera_tilt.hpp`、`lock_on.*`。
-- 其他：`reconnect.*`（斷線重連）、`session_hud.*`（左上角資訊）、`hd_pack.*`（HD 材質包）、`frame_step.hpp`（每格時間步長）、`offline_hero.hpp`（離線時的主角）。
+### 進入點與設定
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `main.cpp` | 解析參數、找遊戲檔與資料表；從遊戲中選「回選角」時重跑一次 |
+| `client_run.cpp` | `run()`：掛載 GRF、開視窗、跑登入畫面、載入表格、建立 `ClientApp` |
+| `client_options.*` | 全部命令列選項與 `parse()`，沒給參數時自動找素材 |
+| `preferences.*` | 讀寫 `preferences.ini`（音量、畫面、視窗位置等） |
+| `key_bindings.*` | 快捷鍵清單、預設組合和玩家自訂的組合 |
+| `hd_pack.*` | 找出並掛載 HD 材質包，只給地圖貼圖用，可以開關 |
+
+### 主迴圈 `ClientApp`
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `client_app.hpp`、`client_app.cpp` | 遊戲狀態、`init()`、`frame()`、`finish()` |
+| `client_update.cpp` | 每格更新：連線與封包、時間、視窗標題、寵物等同伴 |
+| `client_events.cpp` | 鍵盤滑鼠事件：先問視窗，再給聊天列和世界 |
+| `client_actions.cpp` | 替玩家做事：送出視窗指令與輸入的文字、商店、NPC、技能、快捷列、走路與轉向、同伴命令 |
+| `client_camera.cpp` | 每格的鏡頭姿勢：一般跟隨，或 HD-2D 的平滑鏡頭、對話近景、受擊震動 |
+| `client_layers.cpp` | 滑鼠下是哪個視窗，點擊交給它 |
+| `client_stack.cpp` | `ClientApp` 的視窗接上共用的前後順序；選出攻擊目標並畫鎖定箭頭；游標停在按鈕上時換成手形 |
+| `client_chrome.cpp` | `ClientApp` 的視窗加上關閉鈕，所有視窗加上光框 |
+| `client_scrollbars.cpp` | 把滑鼠拖曳接到各視窗的捲軸 |
+| `client_hotkeys.cpp` | 執行快捷鍵與截圖 |
+| `client_minimap.cpp` | 整理小地圖要顯示的標記和滑鼠提示 |
+| `client_gps.cpp` | 執行 GPS 的指令，畫小地圖下的狀態列，也顯示戰場分數 |
+| `client_snap.cpp` | 點擊和技能瞄準時，自動鎖定附近的目標 |
+| `client_control.cpp` | 控制 socket 的主執行緒端：把請求變成輸入事件、回報狀態與截圖 |
+| `client_skill_sweep.cpp` | 技能掃測和主程式之間的接線 |
+
+### 功能模組
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `client_module.hpp` | `ClientModule` 介面：一個功能在連線、輸入、繪製各階段會被呼叫的函式 |
+| `client_modules.cpp` | 17 個模組的轉接，以及每個階段的呼叫順序 |
+| `module_check.cpp` | `--list-modules [--check FILE]`：列出順序並和登記表比對 |
+
+### 輸入、鏡頭與狀態
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `mouse_walk.*` | 按住滑鼠連續走路（每 500 ms 送一次）、目標格、鏡頭跟著角色 |
+| `grid_selector.*`、`grid_selector_draw.cpp` | 滑鼠所在格子的綠色方框：計算位置與繪製 |
+| `camera_tilt.hpp` | Shift+右鍵拖曳或 Shift+滾輪調整俯角，範圍 5～89 度 |
+| `lock_on.*` | 正在攻擊的目標腳下的動畫箭頭 |
+| `reconnect.*` | 斷線後自動重連：最多六次，間隔 3、6、12、24、30、30 秒 |
+| `session_hud.*` | 畫面左上角的資訊條：地圖、格子、FPS、連線狀態 |
+| `frame_step.hpp` | 卡頓後動畫一次最多前進 250 ms，走路仍照實際時間補上 |
+| `offline_hero.hpp` | `--map` 離線逛地圖時的主角 |
 
 ## 從哪裡開始看
 

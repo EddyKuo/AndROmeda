@@ -8,6 +8,7 @@
 - `GoldenTraceTests.cs` — `../golden/*.jsonl` 裡定義過的封包，解碼再編碼要得到相同的位元組。
 - `LengthTableTests.cs` — 每個封包的長度要跟 `PACKETVER 20260219` client 的長度表相同；ro_server 自己的封包除外。
 - `RepoPaths.cs` — 從測試的工作資料夾往上找 repo 裡的檔案。
+- `RoServer.Protocol.Tests.csproj` — 專案檔。
 
 ## 怎麼修改
 

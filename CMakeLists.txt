@@ -58,7 +58,7 @@ if(RO_BUILD_CLIENT)
     add_subdirectory(ro_client)
 endif()
 
-# Cities made in Blender (docs/2-dev/24-city/241-payon-city-plan.md): the loader
+# Cities made in Blender (docs/2-dev/25-programs/255-ro-city-design.md): the loader
 # and renderer are part of ro_client; this adds their viewer and the exporter
 # for the original maps.
 option(RO_BUILD_CITY "Build the 3D city viewer (ro_city)" OFF)

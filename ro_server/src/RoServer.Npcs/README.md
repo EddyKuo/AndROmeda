@@ -6,6 +6,7 @@
 
 - `NpcSetup.cs` — `NpcSetup.Load` 解析 NPC 檔、檢查指令（`strict` 模式下有問題就停止啟動）、放置 NPC；`Start` 觸發 `OnInit` 等事件；`NpcFileAsync` 重新載入單一 NPC 檔。也建立 `npc-events` 佇列：`OnInit`、`OnTimer`、時鐘事件、`donpcevent` 這類沒有玩家的腳本都在這裡跑，它可以等地圖，地圖只能 `Post` 給它。
 - `InstanceSetup.cs` — 把 `Core/Instances` 的副本管理接到 NPC 執行期：複製出的 NPC 執行原 NPC 的腳本、`OnInstanceInit`／`OnInstanceDestroy`、副本變數跟著副本走。
+- `RoServer.Npcs.csproj` — 專案檔：引用 `RoServer.Core`、`RoServer.GameApi`、`RoServer.Scripting`。
 
 ## 從哪裡開始看
 

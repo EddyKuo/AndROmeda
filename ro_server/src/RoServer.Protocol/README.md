@@ -9,6 +9,7 @@
 - `PacketLengths.cs` — 讀 `protocol/packet_lengths_20260219.txt`，再用 `packets.yaml` 的定義覆蓋，得到「封包編號 → 長度」表，用來切 TCP 串流；`-1` 是變動長度，offset 2 是 `u16` 總長。
 - `PacketJson.cs` — 把任意封包解成 JSON，給 proxy 的紀錄檔和 MCP 共用同一種格式。
 - `PacketTrace.cs` — MCP 的 `packet_stream`、`trace_mark`、`trace_export`。
+- `RoServer.Protocol.csproj` — 專案檔，沒有任何引用。
 
 ## 從哪裡開始看
 

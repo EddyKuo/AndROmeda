@@ -4,18 +4,23 @@ ro_server 的測試。七個 xUnit 測試專案、一個測試用外掛，加上
 
 ## 內容
 
-| 名稱 | 測什麼 |
-| --- | --- |
-| `RoServer.Architecture.Tests/` | 專案引用規則、`GameApi` 和 `Content` 的邊界、跨地圖等待、直接讀系統時間 |
-| `RoServer.Protocol.Tests/` | 封包向量來回、golden trace、長度表 |
-| `RoServer.Proxy.Tests/` | `ro_proxy` 的位址改寫和記錄格式，以及 `RoServer.Tooling` |
-| `RoServer.Core.Tests/` | 遊戲規則：地圖佇列、尋路、資料載入、能力值、戰鬥、技能、狀態、經濟、社交、副本 |
-| `RoServer.GameApi.Tests/` | 操作介面、權限、事件、對話、公開介面快照 |
-| `RoServer.Scripting.Tests/` | 腳本解析、反組譯比對、指令、外掛和內容載入、`--script-check` |
-| `RoServer.Integration.Tests/` | 真的 socket 加 Testcontainers 開的 PostgreSQL，走完整的伺服器流程 |
-| `RoServer.SamplePlugin/` | 測試外掛載入用的範例外掛，不是測試專案 |
-| `golden/` | 從 rAthena 錄下的封包記錄 |
-| `script_conformance/` | 在 rAthena 和 ro_server 兩邊跑的小型測試 NPC |
+七個測試專案，由低層排到高層：
+
+| 專案 | 驗證哪一層 | 執行需要什麼 |
+| --- | --- | --- |
+| `RoServer.Architecture.Tests/` | 專案之間的引用規則、`RoServer.GameApi` 和 `RoServer.Content` 的邊界、跨地圖等待、直接讀系統時間 | 只讀建出的 DLL 和原始碼 |
+| `RoServer.Protocol.Tests/` | `src/RoServer.Protocol`：封包向量來回、錄下的封包、長度表 | `protocol/` 和 `golden/` 的檔案 |
+| `RoServer.Proxy.Tests/` | `tools/RoServer.Proxy` 的位址改寫和記錄格式，以及 `tools/RoServer.Tooling` | `protocol/` 和 `golden/` 的檔案 |
+| `RoServer.Core.Tests/` | `src/RoServer.Core` 的遊戲規則：地圖佇列、尋路、資料載入、能力值、戰鬥、技能、狀態、經濟、社交、副本 | 讀 rAthena 資料 |
+| `RoServer.GameApi.Tests/` | `src/RoServer.GameApi` 的操作介面、權限、事件、對話和公開介面快照 | 讀 rAthena 資料 |
+| `RoServer.Scripting.Tests/` | `src/RoServer.Scripting` 的腳本解析、反組譯比對、指令、外掛和內容載入、`--script-check` | 讀 rAthena 資料，並建置 `RoServer.SamplePlugin` |
+| `RoServer.Integration.Tests/` | 整台伺服器：真的 socket 加 PostgreSQL，從登入到存檔的完整流程 | Docker（Testcontainers 開 `postgres:17-alpine`）、讀 rAthena 資料 |
+
+其他資料夾：
+
+- `RoServer.SamplePlugin/` — 測試外掛載入用的範例外掛，不是測試專案。
+- `golden/` — 從 rAthena 錄下的封包記錄。
+- `script_conformance/` — 在 rAthena 和 ro_server 兩邊跑的小型測試 NPC，由 `tools/RoServer.Diff/conformance.py` 執行，`dotnet test` 不會跑到。
 
 ## 從哪裡開始看
 
@@ -32,8 +37,8 @@ dotnet test ro_server/tests/RoServer.Core.Tests --filter "FullyQualifiedName~Par
 ```
 
 - 不要加 `-m:1`，只會變慢。
-- `RoServer.Integration.Tests` 需要 Docker，而且一次會開好幾台 ro_server，記憶體用量大，見 43 測試說明（未公開）。
-- 大部分測試會讀 rAthena 的資料，需要 `ro_server/rathena` 這個 junction。
+- 讀 rAthena 資料的專案需要 `ro_server/rathena` 這個 junction，指到 `upstream/rathena`，沒有就會失敗。
+- `RoServer.Integration.Tests` 要先開 Docker。它一次開九台 ro_server，各有自己的 PostgreSQL 容器，記憶體約要 5～6 GB。
 
 ## 怎麼修改
 

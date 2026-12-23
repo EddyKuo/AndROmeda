@@ -107,6 +107,24 @@ def meadow(tile):
     return step(soft.mean(2), 0.27, 0.34) * step((g - b) / g, 0.36, 0.48) * step(g / (r + 1e-3), 0.94, 1.0)
 
 
+def stony_bank(tile, green, source):
+    """Single stones in dark grass: the drawing's own, with relief and a photograph's grain.
+
+    The rock that lies over the whole world has no single stones: under it only their outlines stayed."""
+    bank = (1 - green)[:, :, None]
+    grey = blur(tile.mean(2), 1)
+    broad = blur(grey, 5)
+    dx, dy = (np.gradient(grey * 0.5 + broad * 0.5, axis=a) for a in (1, 0))
+    normal = np.stack([-dx * 9, -dy * 9, np.ones_like(grey)], 2)
+    normal = normal / np.linalg.norm(normal, axis=2, keepdims=True) + (source["mossy_rock"][1] * 2 - 1) * (0.35, 0.35, 0)
+    normal = normal * bank + np.array((0, 0, 1), np.float32) * (1 - bank)
+    normal = normal / np.linalg.norm(normal, axis=2, keepdims=True) * 0.5 + 0.5
+    grain = source["mossy_rock"][0].mean(2)
+    grain = np.clip(grain / np.maximum(blur(grain, 24), 1e-3), 0.6, 1.5)[:, :, None]
+    dark = np.array((0.76, 0.77, 0.62), np.float32)  # beside the lawn as dark as in the original
+    return tile * (1 + (dark * (1 + (grain - 1) * 0.5) - 1) * bank), normal
+
+
 def material(name, color, normal, roughness=1.0, weights=None):
     made = bpy.data.materials.new(name)
     made.use_nodes = True
@@ -161,7 +179,10 @@ def paved_town(tile, short, source):
     none = np.zeros((SIZE, SIZE), np.float32)
     if "초원" in short:  # a yellow-green meadow; in some pictures it ends at a dark bank of mossy stones
         green = meadow(tile)
-        return tile, None, (green * 0.5, none, 1 - green)  # half the picture, for its colour
+        if green.mean() > 0.9:
+            return tile, None, (green * 0.5, none, 1 - green)  # half the picture, for its colour
+        color, normal = stony_bank(tile, green, source)
+        return color, normal, (green * 0.5, none, none)
     if "흙" in short:
         return tile, None, (none, none + 1, none)
     grey = blur(tile.mean(2), 1)

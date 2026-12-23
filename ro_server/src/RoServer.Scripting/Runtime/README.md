@@ -4,11 +4,19 @@ NPC 腳本的執行期：玩家點擊或踩到觸發區時開始執行腳本，�
 
 ## 內容
 
-- `NpcRuntime.cs` — 實作 `INpcScriptHost`：已登記的 NPC、執行中的腳本、事件表、玩家事件佇列。拆出 `NpcRuntime.Timers.cs`（`OnTimer<毫秒>`）、`.EventTimers.cs`（`addtimer`／`deltimer`）、`.AtCommands.cs`（`bindatcmd`、`addrid`）、`.Instances.cs`（副本）。
-- `NpcDialog.cs` — 一段執行中腳本的對話狀態，以及跨地圖佇列的非同步等待 `NpcCommand.Wait<T>`。
-- `MenuOptions.cs` — `menu`、`select`、`prompt` 共用的選項切分和選擇回寫。
-- `NpcPlacements.cs` — 把解析出的 NPC 行轉成地圖要放的東西（傳點、商店、腳本 NPC），並標記被 `ScriptCheck` 停用的 NPC。
-- `ScriptVariables.cs`、`ScriptVarSnapshots.cs`、`PlayerParams.cs` — 各作用域的變數容器、快照（NPC 涵蓋率閘門用）、角色參數的讀寫。
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `NpcRuntime.cs` | 實作 `INpcScriptHost`：已登記的 NPC、執行中的腳本、事件表、玩家事件佇列，以及點擊與觸發區開始執行 |
+| `NpcRuntime.Timers.cs` | NPC 計時器（`OnTimer<毫秒>` 標籤） |
+| `NpcRuntime.EventTimers.cs` | 玩家的事件計時器（`addtimer`、`deltimer`） |
+| `NpcRuntime.AtCommands.cs` | `bindatcmd` 綁定的 `@` 指令，以及 `addrid` 對多位玩家各跑一次 |
+| `NpcRuntime.Instances.cs` | 副本 NPC 的登記、副本變數與 `OnInstanceInit` |
+| `NpcDialog.cs` | 一段執行中腳本的對話狀態，以及跨地圖佇列的非同步等待 `NpcCommand.Wait<T>` |
+| `MenuOptions.cs` | `menu`、`select`、`prompt` 共用的選項切分和選擇回寫 |
+| `NpcPlacements.cs` | 把解析出的 NPC 行轉成地圖要放的東西（傳點、商店、腳本 NPC），並標記被 `ScriptCheck` 停用的 NPC |
+| `ScriptVariables.cs` | 角色、帳號、伺服器、NPC、暫時變數各自的容器 |
+| `ScriptVarSnapshots.cs` | NPC 變數的快照與還原，給 NPC 涵蓋率閘門用 |
+| `PlayerParams.cs` | 腳本讀寫的角色參數（`BaseLevel`、`Zeny`、`Class` 等） |
 
 ## 從哪裡開始看
 

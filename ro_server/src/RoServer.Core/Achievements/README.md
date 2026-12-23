@@ -20,7 +20,7 @@
 - 測試：
 
 ```bash
-dotnet test ro_server/tests/RoServer.Core.Tests --filter "FullyQualifiedName~AchievementHookTests|FullyQualifiedName~M5SystemsTests"
+dotnet test ro_server/tests/RoServer.Core.Tests --filter "FullyQualifiedName~AchievementHookTests|FullyQualifiedName~AchievementTests"
 dotnet test ro_server/tests/RoServer.Scripting.Tests --filter "FullyQualifiedName~M5CommandTests"
 ```
 

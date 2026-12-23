@@ -4,13 +4,15 @@
 
 ## 內容
 
-- `RoServer.Proxy/` — `ro_proxy`：夾在 client 和伺服器中間轉送封包，同時錄成 JSONL。
-- `RoServer.Diff/` — `ro_diff`：沒有畫面的 client，照劇本操作；也放兩邊比對用的 Python 腳本 `diff_run.py`、`conformance.py`、`side_by_side.py`。
-- `RoServer.Bot/` — `ro_bot`：大量機器人同時上線，量反應時間、製造斷線。
-- `RoServer.Tooling/` — 三支共用的命令列解析、切封包、MCP 用戶端。
-- `gate/` — `gate.ps1` 和各道閘門的 Python 腳本、基準值。
-- `copy_rathena_char.py` — 把本機 rAthena 一個帳號的角色、背包、倉庫、技能、任務等複製到 ro_server 的 PostgreSQL。只讀 rAthena。
-- `test_copy_rathena_char.py` — `copy_rathena_char.py --replace` 的離線測試。
+| 名稱 | 做什麼 | 輸入 | 輸出 |
+| --- | --- | --- | --- |
+| `RoServer.Proxy/` | `ro_proxy`：夾在 client 和伺服器中間轉送封包並錄下來 | client 的連線、目標伺服器的連接埠 | JSONL 記錄，每行一個封包；`check` 用結束碼回報記錄有沒有問題 |
+| `RoServer.Diff/` | `ro_diff`：沒有畫面的 client，照劇本操作；也放兩邊比對用的 `diff_run.py`、`conformance.py`、`side_by_side.py` | 測試帳號、劇本或任務走查檔 | 一行 JSON 結果和結束碼；Python 腳本另外寫出兩邊的記錄和比對報告 |
+| `RoServer.Bot/` | `ro_bot`：大量機器人同時上線，量反應時間、製造斷線 | 事先建好的一批帳號、機器人數、時間 | 主控台報告，可另存 JSON |
+| `RoServer.Tooling/` | 三支程式共用的命令列解析、切封包、MCP 用戶端 | （函式庫） | （函式庫） |
+| `gate/` | `gate.ps1` 和各道閘門的 Python 腳本、基準值 | `gate/baseline.json` | 每道閘門一行 `PASS`／`FAIL`／`SKIP`，記錄在 `build/gate/` |
+| `copy_rathena_char.py` | 把本機 rAthena 一個帳號的角色搬到 ro_server：背包、倉庫、技能、快捷列、任務、成就、變數。不搬隊伍、公會、寵物、生命體、傭兵、信件和好友 | 兩邊的帳號；`--database` 指定資料庫、`--replace` 先刪掉目標帳號原有的角色 | 寫進 ro_server 的 PostgreSQL。rAthena 只讀不寫 |
+| `test_copy_rathena_char.py` | 確認 `copy_rathena_char.py --replace` 只刪目標帳號的角色，不用連資料庫 | 無 | 通過或失敗 |
 
 ## 從哪裡開始看
 

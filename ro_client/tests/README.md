@@ -4,20 +4,149 @@
 
 ## 內容
 
-依測的東西分組（括號內是對應的 `src/` 資料夾）：
+共 88 支 `*_test.cpp`，加上 3 個直接執行 `ro_client` 的登記表檢查，合計 91 個 CTest。CTest 名稱是檔名前面加 `ro_`，例如 `gps_test.cpp` 對應 `ro_gps_test`。
 
-- 規則與幾何（`world/`、`skills/`、`app/`）：`ro_camera_rig_test`、`ro_line_of_sight_test`、`ro_target_snap_test`、`ro_look_to_test`、`ro_pvp_target_test`、`ro_skill_reach_test`、`ro_skill_flow_test`、`ro_skill_motion_test`、`ro_skill_polish_test`、`ro_cooldowns_test`、`ro_mouse_walk_test`、`ro_camera_tilt_test`、`ro_mount_body_test` 等。
-- 介面（`ui/`、`windows/`）：`ro_window_layers_test`、`ro_ui_finish_test`、`ro_window_chrome_test`、`ro_round_corners_test`、`ro_window_alpha_test`、`ro_dpi_scale_test`、`ro_scroll_bar_test`、`ro_hotkeys_test`、`ro_npc_dialog_rules_test`、`ro_npc_markup_test`、`ro_gps_test`、`ro_minimap_marks_test` 等。
-- 特效（`effects/`、`effects/fx_prims/`、`sweep/`）：`ro_fx_procedural_test`、`ro_fx_prims_group_*_test`、`ro_body_effects_test`、`ro_effect_row_fields_test`、`ro_effect_sweep_test`、`ro_entity_fx_test` 等。
-- 繪圖輔助（`render/`）：`ro_render_map_test`、`ro_dof_math_test`、`ro_supersample_test`、`ro_str_layout_test`。
-- 其他：`ro_preferences_test`、`ro_session_test`、`ro_control_test`、`ro_mouse_plan_test`、`ro_audio_result_test`、`ro_ambient_sound_test`、`ro_twro_text_test`、`ro_packet_dispatcher_test`。
+### 移動、選取與鏡頭
 
-登記表檢查（直接執行 `ro_client`，不開視窗）：
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `mouse_walk_test.cpp` | 按住滑鼠走路的間隔、目標格、鏡頭跟隨、滑鼠所在格的方框 |
+| `gps_test.cpp` | GPS 狀態機：卡普拉傳送、傳點、選單、錢不夠、取消、找不到 NPC |
+| `look_to_test.cpp` | 坐著或按 Shift 點地面只轉向 |
+| `target_snap_test.cpp` | 點擊與技能瞄準會鎖定哪個單位，`/snap`、`/itemsnap` |
+| `pvp_target_test.cpp` | 哪些地圖規則下，點玩家算攻擊 |
+| `camera_tilt_test.cpp` | Shift+拖曳、Shift+滾輪調整俯角，範圍 5～89 度 |
+| `camera_rig_test.cpp` | HD-2D 鏡頭：平滑程度和 FPS 無關、換地圖直接到位、對話近景、震動、視角 |
+| `line_of_sight_test.cpp` | 鏡頭與角色之間有沒有模型擋住 |
 
-- `modules_expected.txt`：CTest `ro_module_order`，比對 `ro_client --list-modules` 列出的模組各階段順序。
-- `packet_handlers_expected.txt`：CTest `ro_packet_dispatch`（每個封包都有處理函式、沒有重複登記）和 `ro_packet_lengths_builtin`（內建長度和 `protocol/packet_lengths_20260219.txt` 一致）。
+### 單位的外觀與標示
 
-不進 CTest 的手動程式：`bgm_probe.cpp`（`ro_bgm_probe`，需要音效裝置和 BGM 資料夾）、`twro_text_replay.cpp`（`ro_twro_text_replay`，把錄下的 NPC 對話跑過中文對照表）。
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `mount_body_test.cpp` | 騎乘、換裝、全職業坐騎時用哪個身體 |
+| `doll_look_test.cpp` | 以物品編號送來的盾牌外觀；缺少的部位只記一次 log |
+| `render_gaps_test.cpp` | 武器外觀、手推車跟隨、特效列的前後順序與重播 |
+| `invisible_units_test.cpp` | 傳點、隱藏 NPC 不畫身體 |
+| `unit_model_test.cpp` | GR2 模型的座標軸、轉向、依貼圖分組 |
+| `mob_elements_test.cpp` | 魔物頭上的屬性圖示與對照表 |
+| `emotion_anchor_test.cpp` | 表情泡泡的高度會隨鏡頭縮放 |
+| `head_anchor_test.cpp` | 倒地時名字與傷害數字維持高度，數字和死亡等到打中才出現 |
+| `unit_counters_test.cpp` | 召喚物血條、影痕，以及死亡選單何時出現「原地復活」 |
+
+### 技能與戰鬥
+
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `skill_reach_test.cpp` | 技能超出射程時先走到哪一格 |
+| `skill_flow_test.cpp` | 狀態圖示排列與倒數扇形、傷害與治療數字、失敗訊息 |
+| `skill_hit_effects_test.cpp` | 技能特效相對傷害封包的時間、弓的攻擊時機 |
+| `skill_motion_test.cpp` | 動作時間軸和技能動作的串接 |
+| `skill_polish_test.cpp` | 技能命中動作、取消詠唱、生命體 AI |
+| `three_d_motion_test.cpp` | Soul Strike、吸取粒子的路線和箭的飛行時間 |
+| `cooldowns_test.cpp` | 技能與物品冷卻的記錄 |
+| `guild_skill_test.cpp` | 主動公會技能可從公會視窗或快捷列使用，被動和沒學的不行 |
+| `skill_desc_test.cpp` | 未學技能的清單列與點擊、快捷列的技能說明 |
+
+### 特效
+
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `body_effects_test.cpp` | `/aura` 切換時，99 級光環跟著換 |
+| `effect_row_fields_test.cpp` | 特效列的淡入淡出、脈動、隨機角度、跟著方向轉 |
+| `effect_path_fallback_test.cpp` | 特效檔改找 twRO 的替代路徑 |
+| `str_layout_test.cpp` | STR 特效圖在單位或格子上的位置 |
+| `option_effects_test.cpp` | Sight、Ruwach 開關時的特效 |
+| `entity_fx_test.cpp` | 改變單位外觀與移動的封包、排行榜查名字 |
+| `item_use_effect_test.cpp` | 喝藥水的特效、死亡魔物的血條消失 |
+| `fx_family_test.cpp` | Endure 與 Soul Strike 軌跡、冷笑話台詞表、結婚與領養封包 |
+| `fx_procedural_test.cpp` | 程式繪製的效果、身體光，以及 `group_e` 的卡片、球體、光帶 |
+| `fx_prims_group_a_test.cpp` | 武僧與跆拳系的打擊線、踢技 |
+| `fx_prims_group_b_test.cpp` | 護罩圓頂、圓圈、雷達、磁場 |
+| `fx_prims_group_c_test.cpp` | 靈魂光、緞帶、樂器與歌唱類 |
+| `fx_prims_group_d_test.cpp` | 格子、牆、噴灑、投擲、石頭類 |
+| `fx_prims_group_f_test.cpp` | 跟著狀態顯示的外觀 |
+| `fx_prims_group_g_test.cpp` | Cold Slower 的雪花 |
+| `fx_prims_group_h_test.cpp` | Reverberation 的光環與音符 |
+| `fx_prims_group_i_test.cpp` | Sprinkle Sand、Ki Explosion、Shadow Trampling、Swirling Petal，以及 `group_e` 的部分效果 |
+| `effect_sweep_test.cpp` | `--effect-sweep` 的像素計數與截圖順序 |
+| `skill_sweep_test.cpp` | `--skill-sweep` 的計畫 TSV、續跑檔、連技步驟 |
+
+### 視窗與介面
+
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `window_layers_test.cpp` | 重疊視窗由最上面的收到點擊；順序和 `render_windows.cpp` 一致 |
+| `ui_finish_test.cpp` | 全部視窗共用的前後順序、攻擊目標箭頭的動畫 |
+| `window_chrome_test.cpp` | 關閉鈕位置、霓虹光框 |
+| `round_corners_test.cpp` | 視窗切角 |
+| `window_alpha_test.cpp` | 視窗背景透明度，文字和外框保持不透明 |
+| `dpi_scale_test.cpp` | 介面縮放、滑鼠座標換算 |
+| `scroll_bar_test.cpp` | 捲軸滑塊大小、拖曳、點軌道翻頁 |
+| `hotkeys_test.cpp` | 聊天歷史、聊天框高度、巨集、截圖檔名、快捷鍵比對、文字輸入焦點 |
+| `ui_polish_test.cpp` | 快捷列拖放、標題提示、密語視窗規則、精煉動畫時間 |
+| `game_cursor_test.cpp` | 游標圖案、熱點、動畫、何時換圖 |
+| `item_tooltip_test.cpp` | 物品說明框的文字 |
+| `shop_hover_test.cpp` | 各種商店清單中，滑鼠下是哪個物品 |
+| `command_table_test.cpp` | 指令選單的表：不重複、點了是執行還是填進聊天列 |
+| `npc_dialog_rules_test.cpp` | NPC 對話每一步按 Esc 的結果、不會開出空視窗 |
+| `npc_markup_test.cpp` | 顏色碼、`<b>`、`<i>`、`<font>`、連結標籤 |
+| `npc_menu_scroll_test.cpp` | 長選單只顯示十列並可捲動 |
+
+### 小地圖與世界地圖
+
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `minimap_marks_test.cpp` | 哪些單位要標、和導航表的位置合併、滑鼠下的標記 |
+| `minimap_npcs_test.cpp` | 全圖 NPC 與傳點清單、中文名稱、城鎮圖示、BOSS 名稱 |
+| `boss_radar_test.cpp` | `ro_server` 的全圖 BOSS 標記新增、移動、移除 |
+| `map_monsters_test.cpp` | 每張地圖的魔物清單與建議等級 |
+
+### 視窗的資料與封包
+
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `social_test.cpp` | 隊伍、公會、稱號、寵物等封包 |
+| `shops_inv_test.cpp` | 市場、以物易物、點數商店、背包擴充、常用分頁、材料清單 |
+| `coverage_extras_test.cpp` | 聊天指令的解析和送出的封包 |
+| `memorial_test.cpp` | 副本封包、倒數文字、關閉副本前先詢問 |
+| `bg_queue_test.cpp` | 戰場排隊封包、結果訊息、申請與進場詢問 |
+| `achievement_date_test.cpp` | 成就完成日期換成本地日期 |
+| `final_polish_test.cpp` | 寵物說話、伺服器時間、角色清單分頁 |
+| `gameplay_fix_test.cpp` | 同伴 AI 的命令、`pet_db.tsv`、驗證碼圖的大小上限、世界地圖區塊 |
+
+### 繪圖、天氣與聲音
+
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `render_map_test.cpp` | 霧的參數表、地圖別名、壞字型的處理、法線矩陣 |
+| `renderer_swap_test.cpp` | 換地圖載入失敗時，不會留下空的 renderer |
+| `dof_math_test.cpp` | 景深的計算 |
+| `supersample_test.cpp` | 超取樣倍率、緩衝大小、濾鏡權重 |
+| `hd_pack_test.cpp` | HD 材質包的掛載順序、尋找、開關、讀不到時退回原圖 |
+| `ambient_test.cpp` | 光塵與斜射陽光 |
+| `weather_extra_test.cpp` | `/weather` 指令解析、閃電圖 |
+| `ambient_sound_test.cpp` | 地圖環境音的範圍、音量、循環、換地圖 |
+| `audio_result_test.cpp` | 音效播不出來時回報停在哪一步（不需要音效裝置） |
+
+### 設定、登入、文字與控制介面
+
+| 檔案 | 驗證的功能 |
+| --- | --- |
+| `preferences_test.cpp` | 偏好設定的讀寫、自訂快捷鍵 |
+| `session_test.cpp` | 登入時的 PIN 傳遞、命令列參數檢查、卡頓後的時間步長 |
+| `twro_text_test.cpp` | 伺服器英文名稱與對話換成 twRO 中文 |
+| `packet_dispatcher_test.cpp` | 封包分派表的查詢與重複登記 |
+| `control_test.cpp` | 控制介面的 JSON、事件等待、token、模式與上限 |
+| `mouse_plan_test.cpp` | 控制介面的滑鼠步驟：按鍵、相對移動、雙擊、按住 Shift |
+
+### 登記表檢查與手動程式
+
+| 檔案 | 用途 |
+| --- | --- |
+| `modules_expected.txt` | CTest `ro_module_order`：和 `ro_client --list-modules` 列出的模組各階段順序比對 |
+| `packet_handlers_expected.txt` | CTest `ro_packet_dispatch`：每個封包都有處理函式、沒有重複登記。另一個 CTest `ro_packet_lengths_builtin` 檢查內建長度和 `protocol/packet_lengths_20260219.txt` 一致 |
+| `bgm_probe.cpp` | 手動程式 `ro_bgm_probe`：試播 BGM，需要音效裝置和 BGM 資料夾，不進 CTest |
+| `twro_text_replay.cpp` | 手動程式 `ro_twro_text_replay`：把錄下的 NPC 對話跑過中文對照表，列出還是英文的句子，不進 CTest |
 
 `ro_mob_elements_test` 和 `ro_npc_markup_test` 會讀建置資料夾裡產生的 `mob_element_db.tsv`、`twro_text.tsv`，有檔案時多做一段整表檢查。
 

@@ -268,14 +268,14 @@ python strip_sun.py <輸出資料夾>/payon.glb <完成資料夾>/payon.glb
 
 ### 重做
 
-在 `ro_city/blender` 執行。`<貼圖資料夾>` 先放一份 `E:\ro-city\textures\made` 的複本：
+在 `ro_city/blender` 執行。`<共用貼圖>` 是各城共用的貼圖（[準備步驟](../../../ro_city/blender/README.md#手工城的建置)），`<貼圖資料夾>` 先放一份它的複本，`<匯出>` 是 `ro_city_export` 的輸出：
 
 ```powershell
 $env:PYTHONUTF8 = 1
 python fetch_textures.py <下載資料夾>
-python grade_payon.py <下載資料夾> E:/ro-city/textures/made <貼圖資料夾>
-& $blender --background --factory-startup --python build_city.py -- E:/ro-city/source/payon_original.glb <貼圖資料夾> <輸出>/payon.glb --blend <輸出>/payon.blend
-& $blender --background --factory-startup --python check_city.py -- E:/ro-city/source/payon_original.glb <輸出>/payon.glb E:/ro-city/source/payon.walk --allow 120
+python grade_payon.py <下載資料夾> <共用貼圖> <貼圖資料夾>
+& $blender --background --factory-startup --python build_city.py -- <匯出>/payon_original.glb <貼圖資料夾> <輸出>/payon.glb --blend <輸出>/payon.blend
+& $blender --background --factory-startup --python check_city.py -- <匯出>/payon_original.glb <輸出>/payon.glb <匯出>/payon.walk --allow 120
 ```
 
 組好後照 §3 拿掉 `ro_sun`、`ro_lights` 再打包。

@@ -177,7 +177,7 @@
 | 編號 | 文件 |
 | --- | --- |
 | 341 | [怪物、NPC 名稱與 NPC 對話改成 twRO 中文（2026-12-07）](3-features/34-text/341-twro-text.md) |
-| 342 | [twRO 中文第四輪：對話視窗以外的文字](3-features/34-text/342-twro-text-all.md) |
+| 342 | [twRO 中文：對話視窗以外的文字](3-features/34-text/342-twro-text-all.md) |
 | 343 | [NPC 對話裡的 `<b>`、`<i>`、`<font>` 與連結標籤](3-features/34-text/343-npc-markup.md) |
 
 **35 movement**

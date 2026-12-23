@@ -5,7 +5,7 @@
 ## 內容
 
 - `RewardEnv.cs` — 共用環境：60x60 的空地、手動時鐘、依序給值的亂數、會記錄封包的假玩家。
-- `ExperienceTests.cs` — 經驗表、升級時得到的能力點數、一次升好幾級。
+- `ExperienceTests.cs` — 經驗表、升級時得到的能力點數、一次升好幾級、死亡時扣經驗和防止扣經驗的道具。
 - `MobRewardTests.cs` — Renewal 的等級差懲罰對經驗和掉寶率的影響。
 - `FloorItemTests.cs` — 地上物品的顯示、消失時間、撿取距離和撿取優先權。
 - `AutoLootTests.cs` — `@autoloot` 的自動撿取。

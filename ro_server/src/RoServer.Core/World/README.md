@@ -4,17 +4,48 @@
 
 ## 內容
 
-- `GameWorld.cs` — `GameWorld`（地圖表、線上玩家索引，以及公會、隊伍、副本等服務的所在）和 `GameData`（`GameData.Load` 依固定順序讀所有資料表）。其他主題拆在 `GameWorld.*.cs`：角色變數、動態 NPC、名聲、副本地圖、登入請求、M5 系統、社交、腳本變數。
-- `MapActor.cs` — 一張地圖一個工作佇列加一個計時器堆，一次只執行一件事。`Post`、`Ask`、`Request`、`AddTimer`、`CheckAccess`。
-- `MapInstance.cs` — 一張地圖的即時狀態，只能在自己的 `MapActor` 上碰。拆出 `MapInstance.Blocks.cs`（區塊索引與視野掃描順序）、`.DynamicMobs.cs`（有玩家才有魔物）、`.Npcs.cs`、`.Instances.cs`、`.Social.cs`、`.BossMarks.cs`。
-- `UnitMapLifecycle.cs` — 單位進出地圖的固定步驟。
-- `EnterSequence.cs` — 進入地圖時送給玩家的封包和順序。
-- `PathSearchPort.cs` — 尋路。
-- `Spawner.cs` — 刷怪。
-- `NpcRegistry.cs`、`NpcMapflag.cs` — 已放置的 NPC 索引；NPC 檔裡的 mapflag 行。
-- `MapFlags.cs`、`Walls.cs`、`Weather.cs` — 地圖旗標、看不見的牆、天氣。
-- `MapLoopStats.cs` — 每個地圖迴圈的耗時，給 MCP 的 `map_loop` 查詢。
-- `PlayerConfiguration.cs`、`AtCommandLog.cs` — client 設定勾選項；GM 指令記錄。
+### 世界與資料
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `GameWorld.cs` | `GameWorld` 是所有地圖與線上玩家的索引，也是公會、隊伍、副本等服務的所在；`GameData.Load` 依固定順序讀入所有資料表 |
+| `GameWorld.CharVariables.cs`、`GameWorld.Variables.cs` | 永久角色變數與腳本變數的存取點 |
+| `GameWorld.DynamicNpcs.cs` | 只有一個角色看得到的 NPC 複本（`duplicate_dynamic`） |
+| `GameWorld.Fame.cs` | 名聲排行榜 |
+| `GameWorld.Instances.cs` | 建立與移除副本地圖 |
+| `GameWorld.LoginRequests.cs` | 請登入端封鎖或解除帳號的要求 |
+| `GameWorld.M5.cs` | 成就與氏族服務 |
+| `GameWorld.Social.cs` | 隊伍、好友與聊天室服務 |
+| `AtCommandLog.cs` | GM 指令使用紀錄 |
+| `PlayerConfiguration.cs` | client 設定視窗的勾選項（例如是否公開裝備） |
+
+### 地圖執行與狀態
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `MapActor.cs` | 一張地圖一個工作佇列加計時器，一次只做一件事；提供 `Post`、`Ask`、`Request`、`AddTimer`、`CheckAccess` |
+| `MapInstance.cs` | 一張地圖上的單位、視野與移動，只能在自己的 `MapActor` 上碰 |
+| `MapInstance.Blocks.cs` | 把單位依區塊分組，決定範圍搜尋的順序 |
+| `MapInstance.DynamicMobs.cs` | 有玩家在的地圖才放出魔物 |
+| `MapInstance.Npcs.cs` | 地圖上的 NPC 與踩到就觸發的範圍 |
+| `MapInstance.Instances.cs` | 這張地圖屬於哪個副本 |
+| `MapInstance.Social.cs` | 地圖上的聊天室與隊伍資訊 |
+| `MapInstance.BossMarks.cs` | 在小地圖標出全地圖的 MVP 與 BOSS，這是 ro_server 自己的功能 |
+| `MapLoopStats.cs` | 每個地圖迴圈的耗時統計，供 MCP 的 `map_loop` 查詢 |
+
+### 進出、移動與刷怪
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `EnterSequence.cs` | 進入地圖時送給玩家的封包與順序 |
+| `UnitMapLifecycle.cs` | 單位進入與離開地圖的固定步驟 |
+| `PathSearchPort.cs` | 尋路與直線可達判斷 |
+| `Spawner.cs` | 依刷怪設定放出魔物並安排重生 |
+| `NpcRegistry.cs` | 全伺服器 NPC 的索引（依編號、名稱、地圖） |
+| `NpcMapflag.cs` | 處理 NPC 檔裡的 mapflag 行 |
+| `MapFlags.cs` | 每張地圖的旗標（禁止傳送、PvP、攻城等） |
+| `Walls.cs` | 腳本放的隱形牆 |
+| `Weather.cs` | 地圖天氣特效 |
 
 ## 從哪裡開始看
 

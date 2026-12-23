@@ -5,7 +5,7 @@ python grade_comodo.py DOWNLOADS FOLDER
 
 DOWNLOADS holds the sets of textures.json (fetch_textures.py) named below: old_planks_02 (deck), bark_willow_02
 (bark), rock_boulder_dry (rock), forrest_ground_01 (grass) and sand_01 (moc_sand). FOLDER is where the new pictures
-go (a copy of E:/ro-city/textures/made). Each photograph is coloured like the original picture it stands for (the
+go (a copy of the pictures all towns share, README.md). Each photograph is coloured like the original picture it stands for (the
 means were measured on the twRO pictures, without their cut-out parts), then aged for the sea air: broad sun-bleached
 and darker patches, and on the wood a few dark streaks where the spray runs down. Needs Pillow only; the same input
 gives the same pictures.

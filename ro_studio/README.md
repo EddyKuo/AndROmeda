@@ -2,6 +2,10 @@
 
 用 Qt 6 寫的資源瀏覽器和紙娃娃工具（`ro_studio.exe`）。三個分頁：資源瀏覽（樹狀目錄、預覽 SPR／ACT／BMP／TGA／PAL／GAT／RSM）、紙娃娃（選職業與裝備、播放動作、匯出 PNG）、物品列表。它只讀資源，不改 GRF、不連伺服器；解析和合成都交給 `ro_core`。
 
+| 資源瀏覽 | 紙娃娃 |
+| --- | --- |
+| ![資源瀏覽](../docs/images/studio_browser.jpg) | ![紙娃娃](../docs/images/studio_doll.jpg) |
+
 ## 內容
 
 - `src/`：主程式、主視窗、畫布、物品表格，以及不依賴 Qt 的 `studio_logic`，見 [src/README.md](src/README.md)。

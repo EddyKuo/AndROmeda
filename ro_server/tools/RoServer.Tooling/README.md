@@ -7,6 +7,7 @@
 - `PacketFramer.cs` — 把 TCP 的位元組切成一個個封包：看前兩個位元組的編號查長度表，不夠就等。輸出三種 `Frame`：`Packet`（完整的一個）、`Raw`（char server 開頭那 4 個位元組的帳號編號）、`Unknown`（查不到的編號，後面整段交出去）。緩衝區是環狀的，從 64 KiB 長到最多 1 MiB。
 - `CliArgs.cs` — 讀 `--名稱 值` 形式的參數，也負責從目前資料夾往上找封包長度表等檔案。
 - `McpJsonRpcClient.cs` — 讀伺服器寫出的 MCP 資訊檔，用對應等級的 token 呼叫 server MCP 的工具。
+- `RoServer.Tooling.csproj` — 專案檔。
 
 ## 怎麼修改
 

@@ -649,6 +649,7 @@ dist/ro_city_viewer.exe assets/city/payon.glb --cell 155,180 --time 18:30 --weat
 | `--grid` | 關 | 畫出可走格，配 `--walk` |
 | `--no-person` | 畫 | 不畫站在地圖上的人 |
 | `--no-shadows` | 畫 | 不畫影子 |
+| `--no-lamp-shadows` | 畫 | 不畫路燈照出的影子 |
 | `--no-fade` | 會淡出 | 擋住人的建築不變淡 |
 | `--no-ui` | 顯示 | 不顯示控制面板 |
 
@@ -664,7 +665,7 @@ ro_city_export TWRO_DIR MAP OUT_DIR [HD_PACK.grf]
 | --- | --- |
 | `TWRO_DIR` | 放 GRF 的資料夾 |
 | `MAP` | 地圖名稱 |
-| `OUT_DIR` | 輸出資料夾，寫出 `<MAP>_original.glb`、`<MAP>.walk`、`<MAP>_source.json` |
+| `OUT_DIR` | 輸出資料夾，寫出 `<MAP>_original.glb`、`<MAP>.walk`、`<MAP>_source.json`、`<MAP>_floor.txt`（原版畫在地面上的色光，給 `town_light.py` 用） |
 | `HD_PACK.grf` | 可省略，改用 HD 材質包的貼圖 |
 
 結束碼：0 成功；1 出錯；2 參數不足。輸出含有遊戲原圖，只能留在自己的電腦。

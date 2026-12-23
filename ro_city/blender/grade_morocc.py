@@ -3,7 +3,7 @@
 python grade_morocc.py DOWNLOADS FOLDER [SOURCE.glb REFINED]
 
 DOWNLOADS holds the sets of textures.json (fetch_textures.py): the moc_* ones and the payon/prontera ones named
-below; FOLDER is where the new pictures go (a copy of E:/ro-city/textures/made). Each photograph is coloured like
+below; FOLDER is where the new pictures go (a copy of the pictures all towns share, README.md). Each photograph is coloured like
 the original picture it stands for (the means were measured on the twRO pictures, without windows and joints),
 then aged for the desert: broad sun-bleached and darker patches and a few rain marks (the sand at the foot of
 the walls is builder.GRIME's). With SOURCE.glb (morocc_original.glb of ro_city_export) and REFINED (refine_pictures.py), the refined copy of each

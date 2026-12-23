@@ -1,11 +1,13 @@
 // ro_city_export: an original map as one glTF binary, so Blender and
-// ro_city_viewer can open it (docs/2-dev/24-city/241-payon-city-plan.md C1).
+// ro_city_viewer can open it (docs/2-dev/25-programs/255-ro-city-design.md).
 //
 // Writes into OUT_DIR:
 //   <map>_original.glb  ground, water and every placed model; one node per
 //                       placement, repeated models share a mesh
 //   <map>.walk          the GAT cells (heights and types), see WalkGrid
 //   <map>_source.json   every model with its size, count and placements
+//   <map>_floor.txt     the coloured light painted on the ground and the colour of
+//                       each ground cell, for blender/town_light.py
 //
 // The output holds the game's own models and pictures: keep it on this
 // computer, never publish it.
@@ -439,7 +441,7 @@ int run(int argc, char** argv) {
                       {"extras", {{"ro_layer", layer_of(model.path)}, {"ro_source", model.path}, {"ro_index", i}, {"ro_motion", part.motion}}}});
         ++placed;
     }
-    // The map's own light, for rooms and dungeons that keep it (docs/2-dev/24-city/247-dungeons.md):
+    // The map's own light, for rooms and dungeons that keep it (docs/2-dev/25-programs/255-ro-city-design.md):
     // the sun's angles and colours, and the lights placed in it, in glTF space like the nodes.
     const auto& sky = scene.scene.lighting;
     std::ostringstream lights;

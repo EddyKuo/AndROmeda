@@ -402,8 +402,81 @@ def snow(r):
     r.shot("snow")
 
 
+def glow(r):
+    """The basic information window in each of the 8 outline styles (設定 → 視窗光框), 4 a row."""
+    from PIL import Image
+    r.warp("prontera", (156, 188))
+    r.key("O", ["alt"], 1.0)
+    f, box = r.frames()["game_windows"], around(r.frames()["basic_info"])
+    for n in range(8):
+        r.away()
+        time.sleep(0.6)
+        r.shot(f"glow_{n}", crop=box)
+        r.click(f[0] + 226, f[1] + 30 + 8 + 25 * 11 + 10, 0.4)  # settings_window.cpp: the 12th row's right button
+    r.key("O", ["alt"], 0.5)
+    parts = [Image.open(os.path.join(r.out, f"glow_{n}.png")) for n in range(8)]
+    w, h = parts[0].size
+    sheet = Image.new("RGB", (w * 4, h * 2))
+    for n, im in enumerate(parts):
+        sheet.paste(im, (n % 4 * w, n // 4 * h))
+    sheet.save(os.path.join(r.out, "window_glow.png"))
+
+
+def warper(r):
+    r.warp("prt_fild08", (166, 368))
+    npc = wait_until(lambda: npc_near(r, (166, 372)), 8)
+    click_unit(r, npc, 1.8)
+    r.key("Return", None, 1.5)  # 城鎮
+    r.away()
+    r.shot("warper", crop=around(r.frames()["npc"]))
+    leave_kafra(r)  # 離開 is the last entry here too
+
+
+def opened(r, name, press):
+    before = set(r.windows().get("windows", []))
+    press()
+    time.sleep(1.5)
+    r.away()
+    w = r.windows()
+    frames = [w["window_frames"].get(k) for k in w["windows"] if k not in before]
+    r.shot(name, crop=around(*[f for f in frames if f]) if any(frames) else None)
+    r.clean()
+
+
+def find(r, text):
+    r.say("/navi", 1.0)
+    f = r.frames()["world_info"]
+    r.click(f[0] + 100, f[1] + 40, 0.4)
+    r.c.input([{"kind": "text", "text": text}])
+    r.click(f[0] + 345, f[1] + 40, 0.8)  # 搜尋
+
+
+def more(r):
+    r.warp("prontera", (156, 188))
+    opened(r, "cash_shop", lambda: r.press("cash"))
+    opened(r, "navigation", lambda: find(r, "普隆德拉"))
+    opened(r, "achievement", lambda: r.key("K", ["alt"]))
+    opened(r, "roulette", lambda: r.press("roulette"))
+    r.say("/organize Andromeda", 1.0)
+    opened(r, "party", lambda: r.key("Z", ["alt"]))
+
+
+def city(r):
+    """The game played in the remade 3D towns; needs --city-dir."""
+    for where, cell, sky, name in (("prontera", (156, 178), "10:30", "play_prontera"), ("geffen", (119, 80), "19:30", "play_geffen"),
+                                   ("payon", (160, 170), "16:00", "play_payon"), ("prontera", (156, 178), "rain", "play_rain"),
+                                   ("alberta", (120, 60), "9:00", "play_alberta"), ("comodo", (200, 145), "21:00", "play_comodo")):
+        r.warp(where, cell)
+        r.say(f"/sky {sky}", 0.5)
+        if sky != "rain":
+            r.say("/sky clear", 0.5)
+        r.away()
+        time.sleep(12)  # the town's file is read in the background; the chat lines fade
+        r.shot(name)
+
+
 STEPS = {f.__name__: f for f in (hud, minimap, boss, gps, commands, bag, windows, skills, settings, worldmap, kafra, shop,
-                                storage, camera, field, sprite, hd2d, snow)}
+                                storage, camera, field, sprite, hd2d, snow, glow, warper, more, city)}
 
 
 def to_png(bmp, png):
@@ -459,7 +532,7 @@ def publish(out):
     from PIL import Image
     target = os.path.join(ROOT, "docs", "images")
     for f in sorted(os.listdir(out)):
-        if f.endswith(".png") and not f.startswith(("field_", "skill_fx_")):
+        if f.endswith(".png") and not f.startswith(("field_", "skill_fx_", "glow_")):
             im = Image.open(os.path.join(out, f)).convert("RGB")
             im.thumbnail((1280, 1280), Image.LANCZOS)
             im.save(os.path.join(target, f[:-4] + ".jpg"), quality=88, optimize=True)
@@ -472,7 +545,8 @@ def main():
     ap.add_argument("--client", default=os.path.join(ROOT, "dist", "ro_client" + EXE))
     ap.add_argument("--server", default=os.path.join(ROOT, "build", "ro_server", "bin", "RoServer.Host", "Release", "net10.0", "ro_server" + EXE))
     ap.add_argument("--out", required=True)
-    ap.add_argument("--steps", default="login," + ",".join(STEPS) + ",skill_fx")
+    ap.add_argument("--steps", default="login," + ",".join(n for n in STEPS if n != "city") + ",skill_fx")
+    ap.add_argument("--city-dir", help="folder or .grf with the remade towns, for the step city")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--drop", action="store_true")
     args = ap.parse_args()
@@ -504,7 +578,10 @@ def main():
                 return f"map listening on 127.0.0.1:{PORTS['MapPort']}" in f.read()
         if not wait_until(up, 180):
             raise RuntimeError("ro_server did not start, see server.log")
-        env = ["--no-prefs", "--mute", "--no-bgm", "--appearance", os.path.join(ROOT, "build", "appearance_db.json")]
+        env = ["--no-prefs", "--mute", "--no-bgm", "--appearance", os.path.join(ROOT, "build", "appearance_db.json"),
+               "--window-opacity", "90"]  # the default 70 lets too much of the map through for a picture
+        if args.city_dir:
+            env += ["--city-dir", args.city_dir]
         names = args.steps.split(",")
         steps = [STEPS[n] for n in names if n in STEPS]
         if fresh or "dress" in names:

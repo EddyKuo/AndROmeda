@@ -1,5 +1,5 @@
 // ro_city_viewer: shows a city made in Blender as ro_client will draw it
-// (docs/2-dev/24-city/241-payon-city-plan.md section 7).
+// (docs/2-dev/25-programs/255-ro-city-design.md).
 #include "ro_city/lamp_light.hpp"
 #include "ro_city/renderer.hpp"
 #include "ro_city/sky.hpp"

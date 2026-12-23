@@ -15,6 +15,8 @@
 
 - `examples/`：231 用的完整範例「失蹤的信差」，見 [examples/README.md](examples/README.md)。
 
+![範例劇情：在普隆德拉接任務](../../images/story_accept.jpg)
+
 ## 從哪裡開始看
 
 先讀 231，照著 `examples/courier-story/` 跑一次。寫 NPC 時查 232，要加物品、魔物或圖檔時看 233。

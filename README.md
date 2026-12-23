@@ -4,11 +4,16 @@ AndROmeda（仙女座）是非官方的 Ragnarok Online 專案，包含：
 
 - **`ro_client`**：C++20、SDL3、OpenGL 寫的遊戲客戶端，讀 twRO（台灣仙境傳說）的遊戲資源，介面和 NPC 對話都是繁體中文。
 - **`ro_server`**：C#（.NET 10）寫的伺服器，資料存 PostgreSQL，還在開發中。
+- **`ro_city`**：把城市、野外和迷宮換成 3D 模型的繪圖函式庫，附 Blender 建模腳本、匯出工具和檢視器。
 - **`ro_studio`**：遊戲資源瀏覽器，可以試穿紙娃娃、匯出 PNG。
 
 client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（PACKETVER 20260219）。除了原版的玩法，另外加了 GPS 自動尋路、HD-2D 畫面效果、AI 放大的 HD 材質，還有一套讓程式自動操作 client 的測試介面。名字取自仙女座：「仙女」呼應「仙境傳說」，英文名中間藏著 RO。
 
-![遊戲主畫面](docs/images/hud.jpg)
+![在 3D 重製的普隆德拉裡玩](docs/images/play_prontera.jpg)
+
+| 原版 2.5D 地圖 | 3D 重製地圖，晚上的吉芬 |
+| --- | --- |
+| ![遊戲主畫面](docs/images/hud.jpg) | ![晚上的吉芬](docs/images/play_geffen.jpg) |
 
 > **這是愛好者專案，不是官方產品。** Ragnarok Online 是 Gravity Co., Ltd. 的商標，本專案和 Gravity、twRO 營運商都沒有關係。repo 裡沒有任何遊戲資源（GRF、圖片、音效），要自己從官方下載 twRO。本專案只連自己架的伺服器，**不能也不該拿去連官方伺服器**。截圖裡的遊戲畫面 © Gravity Co., Ltd. & Lee MyoungJin (studio DTDS)。
 
@@ -16,7 +21,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 **找文件**：[文件總索引](docs/README.md) · [從研究到執行檔](docs/2-dev/202-from-research-to-programs.md) · [建出全部執行檔](docs/2-dev/25-programs/251-programs-overview-and-build.md) · [命令列參數](docs/1-guide/108-command-line-reference.md) · [每支程式的設計](docs/2-dev/README.md#25-程式設計文件)
 
-**想開發**：[開發文件](#開發) · [新增劇情](#新增劇情) · [劇情參考的網站](#劇情參考的網站) · [參考的專案](#參考的專案) · [參與翻譯](#參與翻譯) · [授權](#授權)
+**想開發**：[程式碼對照：功能寫在哪裡](#程式碼對照功能寫在哪裡) · [開發文件](#開發) · [新增劇情](#新增劇情) · [劇情參考的網站](#劇情參考的網站) · [參考的專案](#參考的專案) · [參與翻譯](#參與翻譯) · [授權](#授權)
 
 ## 最快的開始方式
 
@@ -50,7 +55,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 | HD 材質包 | 用 AI 把地圖材質放大 2～4 倍，在自己電腦上產生，遊戲中可以即時開關 |
 | 3D 重製地圖 | 城市、野外、迷宮和室內換成 3D 模型，有日夜、天氣、影子和夜晚的燈光，`/city` 開關。地圖檔要在自己電腦上建，見 [3D 重製地圖](#3d-重製地圖) |
 | 超取樣（SSAA） | 地圖、角色和特效用 1.5、2 或 3 倍解析度畫，再縮回視窗大小，邊緣比較平滑 |
-| 視窗外觀 | 會轉的彩色光框、統一的關閉鈕、可調不透明度、跟著 Windows 顯示縮放 |
+| 視窗外觀 | 8 種彩色光框（也可以關掉）、統一的關閉鈕、可調不透明度、跟著 Windows 顯示縮放 |
 | 冷卻扇形 | 技能冷卻、施放延遲、物品冷卻都畫在快捷列上 |
 | 快捷列可以拖曳 | 位置會記住 |
 | 人物平滑 | 角色、NPC、魔物的邊緣可以切換成平滑或原本的像素，Alt+F10 或 `/smooth` |
@@ -74,7 +79,7 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 
 `ro_server/` 是用 C#（.NET 10）寫的伺服器，login、char、map 跑在同一個程式裡，資料存在 PostgreSQL。遊戲規則以 rAthena Renewal 為準。遊戲資料和 NPC 腳本直接讀 `upstream/rathena`，協定同樣是 PACKETVER 20260219 Main，所以 `ro_client` 不用改就能連。目前還在開發，正式遊玩請用 rAthena。
 
-目前進度（2026-12-21）：
+目前進度（2026-12-23）：
 
 - 一轉到四轉的技能都做了，其中一部分和 rAthena 同時開起來比對過；做不到的記成可接受的差異並寫明原因（[技能涵蓋](docs/4-status/42-coverage/423-server-skills-coverage.md)）。
 - 普隆德拉、依斯魯得、吉芬、斐揚、夢羅克、艾爾貝塔六個城鎮的 NPC 腳本，自動爬行對話後語句涵蓋率 84.8%、分支 73.2%。
@@ -87,7 +92,11 @@ client 也可以連自己架的 [rAthena](https://github.com/rathena/rathena)（
 - 騎商城坐騎時不能用技能和普通攻擊，騎狼只能用狼的技能，跟 rAthena 相同。
 - 商城、限量商店和輪盤任何一步失敗都整筆還原，不會只扣錢不給東西。
 - 關機時先關掉連線，等玩家最後的動作和跨地圖交易存好，才做最後一次存檔；連接埠被占用時立刻停下並顯示原因。
-- 自動測試約 6,300 個（Core、Integration、GameApi、Scripting、Protocol 等專案），都在本機跑。
+- 自動測試 6,335 個，分在 7 個測試專案，都在本機跑。每個測試檔驗證什麼，見 [ro_server/tests](ro_server/tests/README.md)。
+
+| 免費傳送師的選單 | 商城 |
+| --- | --- |
+| ![免費傳送師](docs/images/warper.jpg) | ![商城](docs/images/cash_shop.jpg) |
 
 啟動方式（先做完[安裝與建置](#安裝與建置)的 1～3，另外要 .NET SDK 10.0.405 以上和 Docker Desktop）：
 
@@ -200,6 +209,36 @@ client 可以把原版的 2.5D 地圖換成 3D 模型。14 座主城（斐揚、
 
 換掉的只有畫面，走路、點擊、NPC 和傳點照原本的地圖，伺服器不用改，rAthena 和 ro_server 都能連。
 
+#### 14 座主城
+
+都是 client 裡的畫面，在不同時刻拍的。每座城用了哪些模型、怎麼建，見 [ro_city/blender](ro_city/blender/README.md) 底下各城的資料夾。
+
+| 普隆德拉 `prontera` | 斐揚 `payon` |
+| --- | --- |
+| ![普隆德拉](docs/images/town_prontera.jpg) | ![斐揚](docs/images/town_payon.jpg) |
+| **依斯魯得** `izlude` | **吉芬** `geffen` |
+| ![依斯魯得](docs/images/town_izlude.jpg) | ![吉芬](docs/images/town_geffen.jpg) |
+| **夢羅克** `morocc` | **艾爾貝塔** `alberta` |
+| ![夢羅克](docs/images/town_morocc.jpg) | ![艾爾貝塔](docs/images/town_alberta.jpg) |
+| **艾爾帕蘭** `aldebaran` | **朱諾** `yuno` |
+| ![艾爾帕蘭](docs/images/town_aldebaran.jpg) | ![朱諾](docs/images/town_yuno.jpg) |
+| **艾音布羅克** `einbroch` | **里希塔樂鎮** `lighthalzen` |
+| ![艾音布羅克](docs/images/town_einbroch.jpg) | ![里希塔樂鎮](docs/images/town_lighthalzen.jpg) |
+| **拉赫** `rachel` | **菲音斯** `veins` |
+| ![拉赫](docs/images/town_rachel.jpg) | ![菲音斯](docs/images/town_veins.jpg) |
+| **克魔島** `comodo` | **汶巴拉** `umbala` |
+| ![克魔島](docs/images/town_comodo.jpg) | ![汶巴拉](docs/images/town_umbala.jpg) |
+
+地圖換成 3D 之後照樣可以玩，NPC、怪物、技能特效和視窗都在上面：
+
+| 艾爾貝塔，早上 9 點 | 克魔島 |
+| --- | --- |
+| ![在艾爾貝塔](docs/images/play_alberta.jpg) | ![在克魔島](docs/images/play_comodo.jpg) |
+| **斐揚，下午 4 點** | **普隆德拉，下雨** |
+| ![在斐揚](docs/images/play_payon.jpg) | ![普隆德拉下雨](docs/images/play_rain.jpg) |
+
+#### 原版和 3D 版對照
+
 每組圖左邊是原版，右邊是 3D 版，同一個位置、同一個時間，都在 client 裡截的：
 
 斐揚（手工重做）：屋頂瓦片、石牆、樹和籬笆都換成立體模型，地面多了草和泥土的細節。
@@ -209,6 +248,38 @@ client 可以把原版的 2.5D 地圖換成 3D 模型。14 座主城（斐揚、
 普隆德拉（手工重做）：噴水池、花圃和路燈重做，石板地面變得較舊、有凹凸。
 
 ![普隆德拉：原版與 3D 版](docs/images/city_prontera.jpg)
+
+吉芬（手工重做）：屋瓦、石階和煙囪重做，保留原版的紫色調。
+
+![吉芬：原版與 3D 版](docs/images/compare_geffen.jpg)
+
+拉赫（手工重做）：市集、路燈和老樹重做，噴水池的水會流。
+
+![拉赫：原版與 3D 版](docs/images/compare_rachel.jpg)
+
+夢羅克（手工重做）：城堡、公會和民宅的牆面重做，畫在牆上的門窗變成立體的，沙地有沙紋。
+
+![夢羅克：原版與 3D 版](docs/images/compare_morocc.jpg)
+
+艾爾帕蘭（手工重做）：運河欄杆、河邊的咖啡座和樹重做，水面會動。
+
+![艾爾帕蘭：原版與 3D 版](docs/images/compare_aldebaran.jpg)
+
+克魔島（手工重做）：木棧道、海邊的樹和沙灘重做，紫色和粉紅色的光照原版地圖。
+
+![克魔島：原版與 3D 版](docs/images/compare_comodo.jpg)
+
+里希塔樂鎮（手工重做）：街樹、綠籬和石牆重做，地磚有凹凸。
+
+![里希塔樂鎮：原版與 3D 版](docs/images/compare_lighthalzen.jpg)
+
+艾爾貝塔（手工重做）：藍色屋瓦、石板路和棕櫚樹重做。
+
+![艾爾貝塔：原版與 3D 版](docs/images/compare_alberta.jpg)
+
+朱諾（手工重做）：廣場的高架步道、雕花飾帶和石板地重做。
+
+![朱諾：原版與 3D 版](docs/images/compare_yuno.jpg)
 
 野外 `prt_fild08`（自動加工）：樹冠變成一整團受光，草地和小路有細紋。
 
@@ -229,6 +300,8 @@ client 可以把原版的 2.5D 地圖換成 3D 模型。14 座主城（斐揚、
 影片（64 秒）：女樞機主教走在普隆德拉大街，太陽從中午走到傍晚（用 `/sky fast` 加速），接著下雨、下雪，最後是斐揚的夜晚。
 
 https://github.com/user-attachments/assets/1faed90e-70b5-433d-b477-cb96cd381d8d
+
+#### 自己建 3D 地圖
 
 **repo 裡沒有做好的地圖檔。** 地圖檔含有 twRO 原圖，不能發佈，要用自己的 twRO 資源建出來：
 
@@ -362,7 +435,9 @@ client 會自己往上找 `assets/twro/*.grf`、`build/appearance_db.json` 和�
 - **左下聊天框**：Enter 開始打字、再按 Enter 送出，↑↓ 叫出之前的訊息，F10 切換高度。
 - **下方快捷列**：F1～F9，從背包或技能視窗拖上來。F12 增加排數，最多 4 排。拖空格或外框可以移動整條快捷列。
 
-視窗拖標題列移動，位置會記住。
+視窗拖標題列移動，位置會記住。視窗的彩色光框有 8 種樣式，在設定視窗（Alt+O）的「視窗光框」切換或關掉：
+
+![8 種視窗光框](docs/images/window_glow.jpg)
 
 ### 移動、鏡頭與點選
 
@@ -396,6 +471,8 @@ client 會自己往上找 `assets/twro/*.grf`、`build/appearance_db.json` 和�
 1. 打開導航視窗（基本資訊下的「導航」或 `/navi`），搜尋地圖、NPC 或魔物，選好目的地。
 2. 按小地圖左邊的「GPS」，角色就自己走。需要跨城時會找卡普拉付費傳送，也會坐船或找伊甸園、飛空艇的傳送人員；迷宮裡會走同一張地圖的傳點。
 3. 再按一次「GPS」停止。也可以直接打 `/gps 地圖 x y`。
+
+![導航視窗：搜尋地圖、NPC 和魔物](docs/images/navigation.jpg)
 
 世界地圖（Alt+0）切到「點擊：傳送」後，點地圖會送出 `@warp`，要有 GM 權限。細節見 [GPS](docs/3-features/35-movement/351-gps.md)。
 
@@ -441,6 +518,14 @@ client 會自己往上找 `assets/twro/*.grf`、`build/appearance_db.json` 和�
 ![世界地圖](docs/images/world_map.jpg)
 
 **隊伍、好友、公會**：主要用聊天指令，沒加入時視窗上就寫著要打什麼，例如 `/organize 隊名`、`/invite 名字`、`/friend 名字`、`/guild 公會名`。
+
+![隊伍視窗](docs/images/party.jpg)
+
+**成就、輪盤**：成就（Alt+K）列出每一類完成了多少；輪盤按小地圖左邊的「輪盤」打開。
+
+| 成就 | 輪盤 |
+| --- | --- |
+| ![成就視窗](docs/images/achievement.jpg) | ![輪盤](docs/images/roulette.jpg) |
 
 ### NPC、商店、倉庫、交易
 
@@ -528,6 +613,112 @@ server 端怎麼加進 Claude Code、每一級能做什麼，見 [用 MCP 操作
 | 連不上 `ro_server` | 有沒有加 `--port 7900`；PostgreSQL 有沒有啟動 |
 | 建置時說檔案被占用 | 先關掉正在執行的 `ro_client.exe` 或 `ro_server.exe` |
 
+## 程式碼對照：功能寫在哪裡
+
+這一節從「看得到的功能」找到對應的程式。每個資料夾裡的 README.md 再列出底下每個檔案實作什麼。
+
+```mermaid
+flowchart LR
+    GRF["你自己的 twRO GRF"] --> CORE["ro_core<br/>檔案格式、封包、連線"]
+    CORE --> CLIENT["ro_client<br/>遊戲"]
+    CORE --> STUDIO["ro_studio<br/>資源瀏覽"]
+    CORE --> EXPORT["ro_city_export"]
+    EXPORT --> BLENDER["ro_city/blender<br/>建模腳本"]
+    BLENDER --> CITY["ro_city<br/>畫 3D 地圖"]
+    CITY --> CLIENT
+    YAML["protocol/packets.yaml"] --> CORE
+    YAML --> SERVER["ro_server<br/>伺服器"]
+    CLIENT <-->|"PACKETVER 20260219"| SERVER
+    CLIENT <-->|"PACKETVER 20260219"| RATHENA["rAthena"]
+    SERVER --> PG[("PostgreSQL")]
+```
+
+### 共用核心 ro_core
+
+| 功能 | 程式 |
+| --- | --- |
+| 讀 GRF 打包檔、寫入和打包 | [`ro_core/src`](ro_core/src/README.md)：`grf.cpp`、`grf_writer.cpp` |
+| 角色和魔物的圖與動作（SPR／ACT）、紙娃娃組合 | `sprite.cpp`、`appearance.cpp` |
+| 地圖：可走格、地表、模型、場景（GAT、GND、RSM、RSW） | `gat.cpp`、`gnd.cpp`、`terrain.cpp`、`rsm.cpp`、`map_scene.cpp` |
+| 登入、選角、連線、切封包 | `net.cpp`、`char_select.cpp`、`protocol.cpp` |
+| 封包的結構、編碼和解碼 | 由 [`protocol/packets.yaml`](protocol/README.md) 產生：C++ 是 `packets_gen.hpp`，C# 是 [`RoServer.Protocol/Generated`](ro_server/src/RoServer.Protocol/Generated/README.md) |
+
+格式和支援版本的完整對照見 [ro_core](ro_core/README.md)。
+
+### 遊戲 client
+
+程式都在 [`ro_client/src`](ro_client/src/README.md)，那裡有 60 多列的完整對照表。常查的：
+
+| 功能 | 資料夾 | 主要檔案 |
+| --- | --- | --- |
+| 登入、選伺服器、選角、創角 | [`login/`](ro_client/src/login/README.md) | `login_screen.cpp`、`char_manage_ui.cpp`、`pincode_pad.cpp` |
+| 收到封包後更新遊戲狀態 | [`net/`](ro_client/src/net/README.md) | `online_dispatch.cpp`、`online_units.cpp`、`online_skills.cpp`、`online_npc.cpp` |
+| 移動、鏡頭、快捷鍵、主迴圈 | [`app/`](ro_client/src/app/README.md) | `client_events.cpp`、`mouse_walk.cpp`、`client_camera.cpp`、`client_hotkeys.cpp` |
+| GPS 自動尋路 | [`windows/`](ro_client/src/windows/README.md)、`app/` | `gps.cpp`、`gps_services.cpp`、`navigation.cpp`、`client_gps.cpp` |
+| 角色、魔物、名字、表情、屬性圖示 | [`world/`](ro_client/src/world/README.md) | `world.cpp`、`actor_motion.cpp`、`mob_elements.cpp` |
+| 技能施放、冷卻、狀態圖示 | [`skills/`](ro_client/src/skills/README.md) | `skill_action.cpp`、`cooldowns.cpp`、`status_icons.cpp` |
+| 技能特效 | [`effects/`](ro_client/src/effects/README.md) | `func_effects.cpp`、`prim_effects.cpp`、`fx_procedural.cpp`、`fx_prims/` |
+| 背包、裝備、技能、商店、公會等視窗 | [`windows/`](ro_client/src/windows/README.md) | 一個視窗一對檔案，例如 `inventory_window.cpp`、`guild_window.cpp` |
+| 聊天框、快捷列、小地圖、NPC 對話、視窗光框 | [`ui/`](ro_client/src/ui/README.md) | `chat_box.cpp`、`hotkey_bar.cpp`、`minimap.cpp`、`npc_dialog.cpp`、`window_chrome.cpp` |
+| 畫地圖、水、霧；HD-2D、景深、超取樣 | [`render/`](ro_client/src/render/README.md) | `map_renderer.cpp`、`map_water.cpp`、`post_process.cpp`、`supersample.cpp` |
+| 把 3D 重製地圖接進遊戲 | `render/` | `map_city.cpp` |
+| 雨、雪、櫻花；3D 地圖的時刻和天氣 | [`weather/`](ro_client/src/weather/README.md) | `weather.cpp`、`city_sky.cpp` |
+| 音效、背景音樂 | [`audio/`](ro_client/src/audio/README.md) | `audio.cpp`、`bgm.cpp` |
+| 把伺服器送來的英文換成中文 | [`locale/`](ro_client/src/locale/README.md) | `twro_text.cpp`；對照表在 [`tools/twro_text/tables`](tools/twro_text/tables/README.md) |
+| 讓程式操作 client（MCP、自動測試） | [`control/`](ro_client/src/control/README.md)、[`sweep/`](ro_client/src/sweep/README.md) | `control_server.cpp`、`skill_sweep.cpp` |
+
+### 3D 重製地圖 ro_city
+
+| 功能 | 程式 |
+| --- | --- |
+| 從 GRF 匯出原版地圖給 Blender | [`ro_city/export/main.cpp`](ro_city/export/README.md) |
+| 手工建模：每座主城一個資料夾 | [`ro_city/blender/`](ro_city/blender/README.md)，例如 [`prontera/`](ro_city/blender/prontera/README.md)、[`geffen/`](ro_city/blender/geffen/README.md)、[`comodo/`](ro_city/blender/comodo/README.md)；斐揚在 `buildings.py`、`props.py`、`plants.py` |
+| 自動加工野外、迷宮、室內和其他城鎮 | `build_town.py`、`refine.py`、`refine_pictures.py`，配 [`labels/`](ro_city/blender/labels/README.md) 的貼圖標記 |
+| 地面、草和小石頭 | `ground.py`、`scatter.py` |
+| 照原版地圖調整光色 | `town_light.py`、`town_light.txt` |
+| 檢查模型有沒有擋到路 | `check_city.py` |
+| 畫出來：影子、日夜、夜燈、水和河流、雨雪 | [`ro_city/src/`](ro_city/src/README.md)：`renderer.cpp`、`sky.cpp`、`water.cpp`、`river.cpp`、`casters.cpp` |
+| 獨立檢視器 | [`ro_city/viewer/main.cpp`](ro_city/viewer/README.md) |
+
+### 自研伺服器
+
+程式都在 [`ro_server/src`](ro_server/src/README.md)，那裡有每個功能的規則、封包、存檔和測試對照。常查的：
+
+| 功能 | 規則 | 收送封包 |
+| --- | --- | --- |
+| 登入、選角 | [`RoServer.Bootstrap/Login`](ro_server/src/RoServer.Bootstrap/Login/README.md) | [`RoServer.Modules.Network/Login`](ro_server/src/RoServer.Modules.Network/Login/README.md)、[`Char`](ro_server/src/RoServer.Modules.Network/Char/README.md) |
+| 地圖、移動、視野、執行緒模型 | [`RoServer.Core/World`](ro_server/src/RoServer.Core/World/README.md)：`MapActor.cs`、`MapInstance.cs`、`GameWorld.cs` | [`RoServer.Modules.Network`](ro_server/src/RoServer.Modules.Network/README.md) |
+| 玩家、魔物 AI、寵物、生命體、傭兵 | [`RoServer.Core/Units`](ro_server/src/RoServer.Core/Units/README.md) | 同上 |
+| 傷害計算 | [`RoServer.Core/Battle`](ro_server/src/RoServer.Core/Battle/README.md) | 同上 |
+| 技能（初心者到四轉、魔物、傭兵） | [`RoServer.Core/Skills`](ro_server/src/RoServer.Core/Skills/README.md)，一個職業一個檔 | 同上 |
+| 狀態異常 | [`RoServer.Core/Status`](ro_server/src/RoServer.Core/Status/README.md) | 同上 |
+| 道具、裝備、精煉、附魔、交易、露天商店、郵件 | [`RoServer.Core/Items`](ro_server/src/RoServer.Core/Items/README.md) | 同上 |
+| NPC 商店、商城、銀行、點數 | [`RoServer.Core/Economy`](ro_server/src/RoServer.Core/Economy/README.md) | 同上 |
+| 隊伍、好友、公會、公會城 | [`RoServer.Core/Social`](ro_server/src/RoServer.Core/Social/README.md) | 同上 |
+| 任務、成就、副本 | [`Quests`](ro_server/src/RoServer.Core/Quests/README.md)、[`Achievements`](ro_server/src/RoServer.Core/Achievements/README.md)、[`Instances`](ro_server/src/RoServer.Core/Instances/README.md) | 同上 |
+| 讀 rAthena 的 `db/`、`conf/` | [`RoServer.Core/Data`](ro_server/src/RoServer.Core/Data/README.md) | — |
+| 執行 rAthena 的 NPC 腳本 | [`RoServer.Scripting`](ro_server/src/RoServer.Scripting/README.md)：解析在 [`Rathena/`](ro_server/src/RoServer.Scripting/Rathena/README.md)，指令在 [`Commands/`](ro_server/src/RoServer.Scripting/Commands/README.md)（一個指令一個檔） | — |
+| 用 C# 寫的 NPC 和劇情 | [`RoServer.Content`](ro_server/src/RoServer.Content/README.md) | — |
+| GM 指令、server MCP | [`RoServer.Modules.Gm`](ro_server/src/RoServer.Modules.Gm/README.md)、[`RoServer.Modules.Mcp`](ro_server/src/RoServer.Modules.Mcp/README.md) | — |
+| 存檔 | [`RoServer.Modules.Persistence`](ro_server/src/RoServer.Modules.Persistence/README.md)，資料表在 [`db/migrations`](ro_server/db/migrations/README.md) | — |
+
+### 工具、資料與測試
+
+| 用途 | 程式 |
+| --- | --- |
+| 列出、解出、打包、替換 GRF 裡的檔案 | [`tools/src/grf_tool.cpp`](tools/src/README.md) |
+| 產生職業、物品、任務、世界地圖等資料表，以及封包程式碼 | [`tools/datagen`](tools/datagen/README.md) |
+| NPC 對話和名稱的中文 | [`tools/twro_text`](tools/twro_text/README.md) |
+| AI 放大的 HD 材質包 | [`tools/hd`](tools/hd/README.md) |
+| 讓 AI 工具操作 client、實機情境測試 | [`tools/mcp`](tools/mcp/README.md)、[`tools/mcp/scenarios`](tools/mcp/scenarios/README.md) |
+| 資源瀏覽器 | [`ro_studio/src`](ro_studio/src/README.md) |
+| C++ 測試 | [`ro_client/tests`](ro_client/tests/README.md)、[`ro_core/tests`](ro_core/tests/README.md)、[`ro_city/tests`](ro_city/tests/README.md) |
+| C# 測試 | [`ro_server/tests`](ro_server/tests/README.md) |
+| 錄封包、和 rAthena 比對、大量假玩家 | [`ro_server/tools`](ro_server/tools/README.md) |
+| 本機 rAthena 的 Docker 設定 | [`server`](server/README.md) |
+
+每支執行檔的進入點、建置開關和設計文件見 [程式總覽](docs/2-dev/25-programs/251-programs-overview-and-build.md)。
+
 ## 開發
 
 | 想做的事 | 文件 |
@@ -614,17 +805,21 @@ NPC 對話、NPC 名、怪物名和系統訊息的中文都在 `tools/twro_text/
 
 ## 目錄
 
+每個資料夾都有 README.md，說明底下每個檔案實作什麼、從哪裡開始看、改的時候要注意什麼。
+
 | 目錄 | 用途 |
 | --- | --- |
-| `ro_core/` | 共用核心：GRF、SPR／ACT、RSW／GND／RSM、GR2、封包編解碼、連線 |
-| `ro_client/` | SDL3＋OpenGL 遊戲 client |
-| `ro_studio/` | Qt 6 資源瀏覽、紙娃娃、物品列表 |
-| `tools/` | 命令列工具、資料產生器、翻譯表、測試腳本、自動控制介面 |
-| `protocol/` | 封包定義與封包長度表 |
-| `server/` | 本機 rAthena＋MariaDB 的 Docker Compose 設定 |
-| `ro_server/` | C# 自研伺服器（login／char／map、腳本相容層、Game API、測試與比對工具） |
-| `upstream/` | 九個參考專案（Git submodule，唯讀） |
-| `docs/` | 研究筆記、功能文件、驗證紀錄（[總索引](docs/README.md)） |
+| [`ro_core/`](ro_core/README.md) | 共用核心：GRF、SPR／ACT、RSW／GND／RSM、GR2、封包編解碼、連線 |
+| [`ro_client/`](ro_client/README.md) | SDL3＋OpenGL 遊戲 client |
+| [`ro_city/`](ro_city/README.md) | 3D 地圖：讀檔與繪圖函式庫、匯出工具、檢視器、Blender 建模腳本 |
+| [`ro_studio/`](ro_studio/README.md) | Qt 6 資源瀏覽、紙娃娃、物品列表 |
+| [`tools/`](tools/README.md) | 命令列工具、資料產生器、翻譯表、測試腳本、自動控制介面 |
+| [`protocol/`](protocol/README.md) | 封包定義與封包長度表 |
+| [`server/`](server/README.md) | 本機 rAthena＋MariaDB 的 Docker Compose 設定 |
+| [`ro_server/`](ro_server/README.md) | C# 自研伺服器（login／char／map、腳本相容層、Game API、測試與比對工具） |
+| [`upstream/`](upstream/README.md) | 九個參考專案（Git submodule，唯讀） |
+| [`docs/`](docs/README.md) | 使用手冊、開發文件、功能說明、研究筆記 |
+| `CMakeLists.txt` | C++ 部分的建置入口，各程式的開關在這裡 |
 
 ## 授權
 

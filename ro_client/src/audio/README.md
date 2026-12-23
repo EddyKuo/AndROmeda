@@ -4,9 +4,11 @@
 
 ## 內容
 
-- `audio.hpp`／`.cpp`：播 `data/wav/` 的音效。同一個聲音 100 ms 內只開始一次，最多同時 10 份；`play_result()` 回報聲音停在哪一步（找不到檔案、解碼失敗、被限制、沒有裝置）。
-- `bgm.hpp`／`.cpp`：背景音樂，在工作執行緒用 dr_mp3 解 `BGM/*.mp3`，換地圖不卡畫面。
-- `ambient_sound.hpp`／`.cpp`：RSW 裡的定點環境音（範圍、音量、循環、換地圖）。
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `audio.hpp`、`audio.cpp` | 播 `data/wav/` 的音效。同一個聲音 100 ms 內只開始一次，最多同時 10 份；`play_result()` 回報聲音停在哪一步（找不到檔案、解碼失敗、被限制、沒有裝置） |
+| `bgm.hpp`、`bgm.cpp` | 背景音樂，在工作執行緒用 dr_mp3 解 `BGM/*.mp3`，換地圖不卡畫面 |
+| `ambient_sound.hpp`、`ambient_sound.cpp` | 地圖檔裡的定點環境音（例如教堂鐘聲）：範圍、音量、循環、換地圖時停止 |
 
 ## 怎麼修改
 
