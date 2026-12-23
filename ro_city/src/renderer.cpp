@@ -1,7 +1,11 @@
 #include "ro_city/renderer.hpp"
+#include "ro_city/lamp_light.hpp"
+#include "ro_city/river.hpp"
 #include "ro_city/sky.hpp"
+#include "ro_city/water.hpp"
 #include "shader_parts.hpp"
 #include "tufts.hpp"
+#include "water_shaders.hpp"
 
 #include <SDL3/SDL_opengl.h>
 
@@ -13,6 +17,7 @@
 #include <stdexcept>
 #include <string>
 #include <tuple>
+#include <type_traits>
 
 #define RO_CITY_GL(X)                                             \
     X(PFNGLGENVERTEXARRAYSPROC, GenVertexArrays)                  \
@@ -53,7 +58,9 @@
     X(PFNGLBINDFRAMEBUFFERPROC, BindFramebuffer)                  \
     X(PFNGLFRAMEBUFFERTEXTURE2DPROC, FramebufferTexture2D)        \
     X(PFNGLDELETEFRAMEBUFFERSPROC, DeleteFramebuffers)            \
-    X(PFNGLCHECKFRAMEBUFFERSTATUSPROC, CheckFramebufferStatus)
+    X(PFNGLCHECKFRAMEBUFFERSTATUSPROC, CheckFramebufferStatus)    \
+    X(PFNGLTEXIMAGE3DPROC, TexImage3D)                            \
+    X(PFNGLFRAMEBUFFERTEXTURELAYERPROC, FramebufferTextureLayer)
 
 namespace ro_city {
 namespace {
@@ -88,8 +95,14 @@ Vec3 normalize(Vec3 v) {
 }
 float determinant(const Mat4& m) { return dot({m[0], m[1], m[2]}, cross({m[4], m[5], m[6]}, {m[8], m[9], m[10]})); }
 
-constexpr float RO_TINT = 1.6f; // as in shader_parts.hpp
 constexpr int shadow_size = 4096;
+constexpr float ground_cell = 10;       // a .gnd cell in the world
+constexpr float painted_strength = 1.f; // City::floor_light against the sun
+// The lamps nearest the middle of the picture throw shadows (shader_parts.hpp lamp_shadow).
+constexpr int lamp_shadow_size = 1024, lamp_shadow_slots = 8;
+constexpr float lamp_shadow_near = 10; // the lamp's own glass, frame and arms lie closer
+// A lamp holding layer L has kind + (L + 1) * this in its second texel's w (shader_parts.hpp lamp_shadow).
+constexpr float lamp_shadow_tag = 0.05f;
 
 const char* vertex_source = R"(#version 330 core
 layout(location = 0) in vec3 a_position;
@@ -260,11 +273,12 @@ vec3 weathered(vec3 color, vec3 n) {
     vec2 spot = n.y > 0.35 ? v_world.xz : along;
     float broad = cloud(spot * 0.07 + v_own * 50.0), fine = cloud(spot * 0.42 + v_own * 90.0);
     color = mix(color, grey(color) * vec3(1.06, 1.0, 0.90), 0.26 * age);
-    color *= mix(1.0, 0.58 + 0.80 * broad, 0.75 * age);
+    // Roofs and floors keep their own tiles' look: only a light mottle there, walls weather fully.
+    color *= mix(1.0, 0.58 + 0.80 * broad, (n.y > 0.35 ? 0.25 : 0.75) * age);
     if (n.y > 0.35) {
-        // Roofs and floors: soot and lichen in patches, more where water stays.
+        // Roofs and floors: a faint trace of soot and lichen in patches, more where water stays.
         float patch = smoothstep(0.48, 0.74, broad * 0.6 + fine * 0.4);
-        color = mix(color, color * 0.45 + vec3(0.022, 0.024, 0.013), patch * 0.50 * age);
+        color = mix(color, color * 0.45 + vec3(0.022, 0.024, 0.013), patch * 0.15 * age);
     } else {
         float streak = smoothstep(0.45, 0.85, noise(vec2(along.x * 0.9, along.y * 0.035) + v_own * 30.0));
         color *= 1.0 - 0.32 * streak * age;
@@ -323,6 +337,7 @@ void main() {
         }
         if (u_has_normal) n = mapped_normal(n, v_uv, texture(u_normal_map, v_uv).xyz);
     }
+    if (u_surface == 1 || u_surface == 2) color.rgb *= mix(vec3(1.0), tile_tint(v_world), smoothstep(0.3, 0.8, shape.y));
     vec3 view = normalize(u_eye - v_world);
     float roughness = u_roughness, metallic = u_metallic, occlusion = 1.0;
     if (u_has_roughness && u_surface != 1) {
@@ -365,24 +380,34 @@ void main() {
     // Leaves let light through, so their dark side is brighter.
     float diffuse = mix(max(facing, 0.0), facing * 0.35 + 0.55, u_foliage);
     float sun = sun_light() * open_sky(v_world.xz);
-    vec3 ambient = mix(u_ground, u_sky, n.y * 0.5 + 0.5) * occlusion * v_color.a;
-    vec3 lit = color.rgb * (1.0 - metallic) * (ambient + u_sun_color * diffuse * sun + lamplight(v_world, n));
-    vec3 half_way = normalize(view + u_sun_direction);
+    // The sky is brighter on the sun's side, so walls that turn from it are a little darker than
+    // those that turn to it, and the foot of a wall sees less of the sky than its top.
+    vec2 sunward = normalize(u_sun_direction.xz + vec2(1e-5));
+    float skyward = 1.0 + 0.26 * dot(n.xz, sunward) * clamp(grey(u_sun_color) * 0.6, 0.0, 1.0);
+    float foot = 1.0;
+    if ((u_surface == 3 || u_surface == 0) && u_foliage < 0.5) foot = mix(abs(n.y) < 0.6 ? 0.62 : 0.85, 1.0, smoothstep(0.0, 11.0, v_height));
+    vec3 ambient = mix(u_ground, u_sky * skyward, n.y * 0.5 + 0.5) * occlusion * v_color.a * foot;
     float power = 2.0 / (roughness * roughness * roughness * roughness) - 1.0;
+    vec3 lamp_diffuse, lamp_shine;
+    lamps_on(v_world, n, view, roughness < 0.97 ? max(power, 1.0) : 0.0, u_foliage, true, lamp_diffuse, lamp_shine);
+    vec3 lit = color.rgb * (1.0 - metallic) * (ambient + u_sun_color * diffuse * sun + lamp_diffuse * occlusion);
+    vec3 half_way = normalize(view + u_sun_direction);
     float shine = pow(max(dot(n, half_way), 0.0), max(power, 1.0)) * (power + 8.0) / 25.0;
     vec3 base = mix(vec3(0.04), color.rgb, metallic);
     // Rounding can put the dot product over 1, and pow of a negative is no number:
     // one such pixel grows to a black square in the client's bloom.
     vec3 fresnel = base + (1.0 - base) * pow(1.0 - clamp(dot(n, view), 0.0, 1.0), 5.0) * (1.0 - roughness);
-    lit += fresnel * (shine * max(facing, 0.0) * sun * u_sun_color * (1.0 - u_foliage) + ambient * (1.0 - roughness) * 0.6);
+    lit += fresnel * (shine * max(facing, 0.0) * sun * u_sun_color * (1.0 - u_foliage) + ambient * (1.0 - roughness) * 0.6 + lamp_shine * (1.0 - u_foliage));
     lit += u_emissive * (1.0 + 2.5 * u_glow);
     if (u_has_glow) lit += texture(u_glow_map, v_uv).rgb * u_glow * (1.1 + 1.3 * noise(floor(v_world.xz / 18.0) * 3.7));
     // Lit paper behind the lattice; not every room is lived in alike.
     if (u_window > 0.0) {
-        float room = 0.35 + 0.65 * noise(floor(v_world.xz / 18.0) * 3.7);
+        float room = u_window > 1.5 ? 1.5 : 0.35 + 0.65 * noise(floor(v_world.xz / 18.0) * 3.7); // a lantern's panes always burn
         lit += vec3(1.9, 0.95, 0.32) * smoothstep(0.02, 0.30, grey(color.rgb)) * u_glow * room;
     }
     lit = developed(lit, v_world.xz);
+    if (u_floor_over > 0.0 && (u_surface == 1 || u_surface == 2))
+        lit = min(lit + pow(cell_color(v_world.xz, 0.0), vec3(1.0 / 2.2)) * u_floor_over * smoothstep(0.3, 0.8, shape.y), vec3(1.0));
     if (u_use_fog) lit = mix(lit, u_fog_color, smoothstep(u_fog.x, u_fog.y, v_eye_depth));
     frag_color = vec4(lit, alpha);
 }
@@ -400,30 +425,54 @@ void main() {
 // The sky behind everything. The game looks down, so past the edge of the
 // map it shows the sky as if the land floated in it.
 // The glow in the air round a lamp.
+// w of a_place: lamp_light.hpp LampKind. An open flame flickers; glass burns steady; paper
+// spreads a lantern's light into a softer, dimmer glow; coals and candles give only a little.
+// Lit windows get none: a window's light stands for several windows of a wall at once
+// (survey.cpp), so a halo there would shine between them; their glow maps show them.
 const char* halo_vertex_source = R"(#version 330 core
-layout(location = 0) in vec3 a_place;
+layout(location = 0) in vec4 a_place;
 uniform mat4 u_projection, u_view;
 uniform float u_time;
 out vec2 v_at;
-out float v_strength;
+out vec3 v_color;
 void main() {
     v_at = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0;
-    v_strength = 0.86 + 0.09 * sin(u_time * 9.0 + a_place.x) + 0.05 * sin(u_time * 23.0 + a_place.z);
-    vec4 eye = u_view * vec4(a_place, 1.0);
-    eye.xyz -= normalize(eye.xyz) * 9.0; // in front of its own glass and post
-    eye.xy += v_at * 24.0;
+    vec3 at = a_place.xyz;
+    int kind = int(a_place.w + 0.5);
+    float size = 44.0;
+    if (kind == 1) {
+        v_color = vec3(1.0, 0.56, 0.24) * (0.90 + 0.05 * sin(u_time * 2.3 + at.x * 0.7) + 0.035 * sin(u_time * 9.0 + at.z) + 0.02 * sin(u_time * 23.0 + at.x + at.z));
+    } else if (kind == 5) {
+        v_color = vec3(1.0, 0.60, 0.28) * 0.5 * (0.96 + 0.03 * sin(u_time * 1.7 + at.x));
+        size = 32.0;
+    } else if (kind == 6) {
+        v_color = vec3(1.0, 0.34, 0.08) * 0.32 * (0.90 + 0.07 * sin(u_time * 0.8 + at.x * 0.3) + 0.04 * sin(u_time * 2.9 + at.z));
+        size = 22.0;
+    } else if (kind == 7) {
+        v_color = vec3(1.0, 0.56, 0.24) * 0.6 * (0.93 + 0.04 * sin(u_time * 6.3 + at.z) + 0.03 * sin(u_time * 17.0 + at.x));
+        size = 16.0;
+    } else {
+        v_color = vec3(1.0, 0.70, 0.42);
+    }
+    vec4 eye = u_view * vec4(at, 1.0);
+    eye.xyz -= normalize(eye.xyz) * min(9.0, size * 0.21); // in front of its own glass and post
+    eye.xy += v_at * size;
     gl_Position = u_projection * eye;
 }
 )";
 const char* halo_fragment_source = R"(#version 330 core
 in vec2 v_at;
-in float v_strength;
+in vec3 v_color;
 uniform float u_glow, u_mist;
 out vec4 frag_color;
+// Light scattered in the eye and the air round bright glass: a hot core, a
+// soft glare that falls off about as 1/r, wider and stronger in mist and rain.
 void main() {
-    float r = length(v_at), k = max(1.0 - r, 0.0);
-    k = 0.34 * k * k + 0.55 * pow(k, 7.0);
-    frag_color = vec4(vec3(1.0, 0.62, 0.28) * k * v_strength * u_glow * (1.0 + u_mist), 0.0);
+    float r = length(v_at);
+    if (r >= 1.0) discard;
+    float edge = 1.0 - r * r, core = exp(-r * r * 260.0), glare = 0.028 / (r + 0.05) * edge * edge;
+    float k = 0.8 * core + glare * (1.3 + 1.5 * u_mist) + 0.10 * edge * edge * edge * u_mist;
+    frag_color = vec4(v_color * k * u_glow, 0.0);
 }
 )";
 
@@ -469,78 +518,6 @@ in vec2 v_uv;
 uniform sampler2D u_color_map;
 void main() {
     if (texture(u_color_map, v_uv).r < 0.4) discard;
-}
-)";
-
-const char* water_fragment_source = R"(#version 330 core
-in vec3 v_world, v_normal, v_shadow;
-in vec2 v_uv;
-in vec4 v_color;
-in float v_eye_depth;
-uniform sampler2DShadow u_shadow_map;
-uniform sampler2D u_wave_map, u_shore_map; // slope, height; depth, distance to the bank
-uniform vec4 u_color, u_shore;
-uniform vec3 u_eye, u_sun_direction, u_sun_color, u_sky, u_ground, u_fog_color;
-uniform vec2 u_fog;
-uniform bool u_use_fog, u_use_shadow;
-out vec4 frag_color;
-)" RO_CITY_NOISE RO_CITY_SKY R"(
-// One sheet of ripples, `size` units across, drifting; its slope and height.
-vec3 ripples(vec2 p, float size, float turn, vec2 drift) {
-    float c = cos(turn), s = sin(turn);
-    vec3 w = texture(u_wave_map, (mat2(c, s, -s, c) * p + drift * u_time) / size).xyz * 2.0 - 1.0;
-    return vec3(mat2(c, -s, s, c) * w.xy, w.z);
-}
-void main() {
-    vec2 p = v_world.xz, bed = texture(u_shore_map, (p - u_shore.xy) * u_shore.zw).rg;
-    float depth = max(bed.x, 0.0), bank = bed.y;
-    // The current wanders, and is slower along the banks.
-    vec2 bent = p + 9.0 * (vec2(cloud(p * 0.014), cloud(p * 0.014 + 50.0)) - 0.5);
-    float open = smoothstep(0.0, 28.0, bank), gusts = 0.55 + 0.9 * cloud(p * 0.010 + u_time * vec2(0.020, 0.028));
-    vec3 a = ripples(bent, 139.0, 0.30, vec2(1.2, 4.6)), b = ripples(bent, 71.0, -0.55, vec2(-1.6, 4.0));
-    vec3 c = ripples(p, 33.0, 0.95, vec2(1.9, 2.9)), d = ripples(p, 17.0, -1.25, vec2(-1.5, 2.2));
-    float height = a.z * 0.5 + b.z * 0.3 + c.z * 0.2;
-    vec2 slope = (a.xy * 0.50 + b.xy * 0.55 + (c.xy * 0.50 + d.xy * 0.35) * gusts) * mix(0.55, 1.0, open) * (1.0 + 0.5 * u_rain);
-    if (u_rain > 0.01) slope += u_rain * 0.55 * (rings(p, 5.0) + rings(p + 31.0, 8.0));
-    vec3 n = normalize(vec3(-slope.x * 0.42, 1.0, -slope.y * 0.42));
-    vec3 view = normalize(u_eye - v_world);
-    float facing = clamp(dot(n, view), 0.0, 1.0), fresnel = 0.02 + 0.98 * pow(1.0 - facing, 5.0);
-    float sun = open_sky(p);
-    if (u_use_shadow && v_shadow.z < 1.0) {
-        vec2 at = v_shadow.xy + slope * 0.0016; // the surface bends a shadow's edge
-        float lit = 0.0;
-        for (int i = 0; i < 4; ++i)
-            lit += 0.25 * texture(u_shadow_map, vec3(at + (vec2(i & 1, i >> 1) * 4.0 - 2.0) / 4096.0, v_shadow.z - 0.001));
-        sun *= mix(0.25, 1.0, lit);
-    }
-    // Light lost on its way to the bed and back: red first, then blue.
-    vec3 light = u_sky + u_sun_color * 0.45 * sun + lamplight(v_world, n) * 0.6;
-    vec3 thin = vec3(0.105, 0.140, 0.085), thick = mix(vec3(0.016, 0.055, 0.056), vec3(0.030, 0.085, 0.074), cloud(p * 0.018));
-    float through = exp(-depth * 0.16);
-    vec3 color = mix(thick, thin, through) * light * (1.0 + 0.75 * height);
-    // The sky in the water: brighter where its clouds are, and the sun broken into sparks.
-    vec3 back = reflect(-view, n);
-    float clouds = cloud(back.xz / max(back.y, 0.25) * 1.6 + p * 0.004 + u_time * 0.02);
-    color += u_sky * (fresnel * (0.8 + 1.1 * clouds) + 0.060 * smoothstep(0.30, 0.75, clouds));
-    float spark = max(dot(n, normalize(view + u_sun_direction)), 0.0);
-    color += u_sun_color * sun * (pow(spark, 700.0) * 2.2 + pow(spark, 60.0) * 0.06);
-    vec4 lamp, way;
-    vec3 shine;
-    for (int i = 0; i < lamp_slots && lamp_near(v_world, i, lamp, shine, way); ++i) { // lamps leave long streaks
-        vec3 to = lamp.xyz - v_world;
-        float k = 1.0 - dot(to, to) / (lamp.w * lamp.w);
-        if (k > 0.0) color += shine * k * pow(max(dot(n, normalize(view + normalize(to))), 0.0), 120.0) * 0.8;
-    }
-    // Broken foam along the bank, coming and going with the ripples.
-    float lap = 2.2 + 1.5 * sin(u_time * 0.9 + cloud(p * 0.05) * 12.0) + 1.5 * height;
-    float broken = noise(bent * 0.9 + u_time * 0.25) * 0.6 + noise(p * 2.1 - u_time * 0.3) * 0.4;
-    float foam = (1.0 - smoothstep(lap * 0.4, lap + 1.6, bank)) * smoothstep(0.42, 0.72, broken);
-    foam = clamp(foam * 0.55 + 0.35 * smoothstep(0.62, 0.95, height + 0.25 * c.z) * open, 0.0, 1.0);
-    color = mix(color, vec3(0.50, 0.54, 0.50) * light * 0.55, foam);
-    color = developed(color, p);
-    if (u_use_fog) color = mix(color, u_fog_color, smoothstep(u_fog.x, u_fog.y, v_eye_depth));
-    float body = mix(0.30, 0.94, 1.0 - exp(-depth * 0.30));
-    frag_color = vec4(color, clamp(max(body, foam) + fresnel * 0.4, 0.0, 1.0) * smoothstep(-0.2, 0.5, bed.x + 0.35));
 }
 )";
 
@@ -616,10 +593,26 @@ struct Renderer::Impl {
     GLuint caster_map = 0, caster_array = 0, caster_buffer = 0;
     std::vector<Caster> casters;
     int caster_height = 1; // of their sheet, in pixels
-    GLuint wave_map = 0, shore_map = 0, fall_array = 0;
+    GLuint wave_map = 0, shore_map = 0, flow_map = 0, fall_array = 0;
     std::array<float, 4> shore{0, 0, 1, 1}; // its corner, and one over its size
     std::vector<Lamp> lamps;
     GLuint lamp_map = 0, halo_array = 0, halo_buffer = 0;
+    // Where each lamp that may throw a shadow sits in lamp_map (its second texel, in every square
+    // it reaches), so that the layer holding its shadow map can be written beside its kind: a pixel
+    // then finds the layer at once instead of comparing the lamp with every layer's.
+    struct LampWay {
+        std::array<float, 4> way;
+        std::vector<std::array<int, 2>> places;
+    };
+    std::map<int, LampWay> lamp_ways;
+    std::array<int, lamp_shadow_slots> tagged{-1, -1, -1, -1, -1, -1, -1, -1}; // the lamp each layer's tag is on
+    void tag(int lamp, int layer) {
+        const auto found = lamp_ways.find(lamp); // none: crowded out of every square it reaches
+        if (found == lamp_ways.end()) return;
+        auto way = found->second.way;
+        if (layer >= 0) way[3] += lamp_shadow_tag * float(layer + 1);
+        for (const auto& [x, y] : found->second.places) glTexSubImage2D(GL_TEXTURE_2D, 0, x, y, 1, 1, GL_RGBA, GL_FLOAT, way.data());
+    }
     GLsizei halos = 0;
     Vec3 lamp_grid{}; // u_lamps
     GLuint tuft_buffer = 0, tuft_shapes[2]{}, tuft_arrays[2]{};
@@ -627,10 +620,48 @@ struct Renderer::Impl {
     std::vector<TuftChunk> tuft_chunks;
     std::array<int, 6> ground_images{-1, -1, -1, -1, -1, -1}; // grass, earth, rock; then their relief
     Mat4 shadow_matrix{};
+    GLuint lamp_shadow_map = 0, lamp_shadow_target = 0;
+    int lamp_shadow_count = 0; // layers in use this frame (0 or all)
+    ShadowLayers lamp_layers{lamp_shadow_slots};
+    std::array<std::array<float, 4>, lamp_shadow_slots> lamp_shadow_places{};
+    std::array<Mat4, lamp_shadow_slots> lamp_shadow_matrices{};
     Stats stats;
+    // Basins and what falls into them (water.hpp): drawn in draw_water(), left out of every other pass.
+    std::vector<Basin> basins;
+    std::vector<Spill> spills;
+    std::vector<bool> basin_materials, basin_meshes;
+    Program basin, spill, spray, fall_sheet;
+    // Falls from springs (river.hpp): a ribbon each, and spray where it lands.
+    struct FallDraw {
+        GLuint array = 0, buffer = 0;
+        GLsizei vertices = 0;
+        std::array<float, 4> sphere{};
+        Vec3 lands{};
+        float half = 0, splash = 0;
+    };
+    std::vector<FallDraw> fall_draws;
+    GLuint mirror_target = 0, mirror_color = 0, mirror_depth = 0;
+    int mirror_width = 0, mirror_height = 0;
+    bool skip_basins = true;
+    std::optional<float> water_level; // the water layer, when it lies level
+    static constexpr std::initializer_list<const char*> water_uniforms{
+        "u_basins", "u_basin_beds", "u_spills", "u_spill_shapes", "u_view_box", "u_mirror", "u_reflection", "u_spill", "u_spill_shape", "u_drops", "u_scene", "u_refract",
+        "u_flow_map", "u_falls", "u_burst", "u_half", "u_basin_color"};
+    // This frame's mirror (height, there is one, how far waves bend it), copy of the picture
+    // under the water (there is one, how far waves bend it) and viewport.
+    std::array<float, 4> mirror_now{}, refract_now{}, view_box{};
+    PFNGLBLITFRAMEBUFFERPROC blit = nullptr;
+    PFNGLGETFRAMEBUFFERATTACHMENTPARAMETERIVPROC attachment = nullptr;
+    GLuint scene_target = 0, scene_color = 0;
+    GLint scene_format = 0;
+    int scene_width = 0, scene_height = 0;
+    std::optional<std::array<float, 4>> keep_near; // draw_groups(): only what stands within this sphere
     const Program* current = nullptr;
 
-    explicit Impl(GetProc get) : gl(get) {}
+    explicit Impl(GetProc get) : gl(get) {
+        blit = reinterpret_cast<PFNGLBLITFRAMEBUFFERPROC>(get("glBlitFramebuffer"));
+        attachment = reinterpret_cast<PFNGLGETFRAMEBUFFERATTACHMENTPARAMETERIVPROC>(get("glGetFramebufferAttachmentParameteriv"));
+    }
     ~Impl() { release(); }
 
     void release() {
@@ -648,15 +679,28 @@ struct Renderer::Impl {
         gl.DeleteBuffers(1, &caster_buffer);
         gl.DeleteVertexArrays(1, &caster_array);
         glDeleteTextures(1, &shore_map);
+        glDeleteTextures(1, &floor_map);
+        glDeleteTextures(1, &flow_map);
+        for (auto& f : fall_draws) {
+            gl.DeleteVertexArrays(1, &f.array);
+            gl.DeleteBuffers(1, &f.buffer);
+        }
         glDeleteTextures(1, &lamp_map);
         gl.DeleteBuffers(1, &halo_buffer);
         gl.DeleteVertexArrays(1, &halo_array);
         gl.DeleteVertexArrays(1, &fall_array);
         gl.DeleteFramebuffers(1, &shadow_target);
+        glDeleteTextures(1, &lamp_shadow_map);
+        gl.DeleteFramebuffers(1, &lamp_shadow_target);
         gl.DeleteBuffers(1, &tuft_buffer);
         gl.DeleteBuffers(2, tuft_shapes);
         gl.DeleteVertexArrays(2, tuft_arrays);
-        for (const auto* program : {&scene, &shadow, &water, &tuft, &fall, &caster, &backdrop, &halo})
+        gl.DeleteFramebuffers(1, &mirror_target);
+        gl.DeleteFramebuffers(1, &scene_target);
+        glDeleteTextures(1, &scene_color);
+        glDeleteTextures(1, &mirror_color);
+        glDeleteTextures(1, &mirror_depth);
+        for (const auto* program : {&scene, &shadow, &water, &tuft, &fall, &caster, &backdrop, &halo, &basin, &spill, &spray, &fall_sheet})
             if (program->id) gl.DeleteProgram(program->id);
     }
 
@@ -696,8 +740,9 @@ struct Renderer::Impl {
               "u_alpha_cut", "u_exposure", "u_foliage", "u_fog", "u_fade", "u_has_normal", "u_has_roughness",
               "u_use_shadow", "u_use_fog", "u_use_fade", "u_fade_count", "u_dither", "u_surface",
               "u_stone", "u_wave_map", "u_shore_map", "u_shore", "u_window", "u_zenith", "u_horizon", "u_cover", "u_glow", "u_wet", "u_snow", "u_mist",
-              "u_rain", "u_mist_color", "u_tone", "u_lamp_map", "u_lamps", "u_glow_map", "u_has_glow", "u_middle", "u_reach", "u_flakes",
-              "u_grass_map", "u_earth_map", "u_rock_map", "u_grass_relief", "u_earth_relief", "u_rock_relief"})
+              "u_rain", "u_mist_color", "u_tone", "u_vivid", "u_lamp_map", "u_lamps", "u_glow_map", "u_has_glow", "u_middle", "u_reach", "u_flakes",
+              "u_grass_map", "u_earth_map", "u_rock_map", "u_grass_relief", "u_earth_relief", "u_rock_relief",
+              "u_floor_map", "u_floor", "u_floor_over", "u_lamp_shadow_map", "u_lamp_shadows", "u_lamp_shadow_place[0]", "u_lamp_shadow_matrix[0]"})
             program.places[name] = gl.GetUniformLocation(program.id, name);
         return program;
     }
@@ -722,6 +767,9 @@ struct Renderer::Impl {
         gl.Uniform1i(at("u_shore_map"), 11);
         gl.Uniform1i(at("u_lamp_map"), 12);
         gl.Uniform1i(at("u_glow_map"), 13);
+        gl.Uniform1i(at("u_lamp_shadow_map"), 14);
+        gl.Uniform1i(at("u_floor_map"), 16);
+        gl.Uniform1i(at("u_lamp_shadows"), 0);
     }
     void bind(int unit, GLuint texture) {
         gl.ActiveTexture(GLenum(GL_TEXTURE0 + unit));
@@ -746,17 +794,53 @@ struct Renderer::Impl {
 
     // A room or dungeon keeps its own light whatever the sky outside (sky.hpp).
     std::optional<OwnLight> own_light;
+    std::optional<Vec3> tint;
+    float day_dim = 1, day_vivid = 1, floor_over = 0;
+    Vec3 basin_color{1, 1, 1};
+    GLuint floor_map = 0;
+    std::array<float, 4> floor_scale{}; // u_floor
     Frame lit(const Frame& frame) const {
         Frame copy = frame;
-        if (own_light) light_inside(*own_light, copy);
+        if (own_light) {
+            light_inside(*own_light, copy);
+            return copy;
+        }
+        if (tint)
+            for (auto* color : {&copy.sun_color, &copy.sky_color, &copy.ground_color, &copy.zenith, &copy.horizon})
+                for (std::size_t i = 0; i < 3; ++i) (*color)[i] *= (*tint)[i];
+        const float dim = std::lerp(day_dim, 1.f, std::clamp(frame.glow, 0.f, 1.f));
+        for (auto* color : {&copy.sun_color, &copy.sky_color, &copy.ground_color})
+            for (auto& channel : *color) channel *= dim;
         return copy;
     }
 
     void init(const City& city) {
         own_light = city.own_light;
+        tint = city.tint;
+        day_dim = city.day_dim;
+        day_vivid = city.day_vivid;
+        floor_over = city.floor_light.width ? city.floor_over : 0;
+        basin_color = city.basin_color;
+        const auto &light = city.floor_light, &tiles = city.tile_color;
+        if (const auto& floor = light.width ? light : tiles; floor.width) {
+            // One above the other, so that the shaders need one sampler.
+            const auto size = std::size_t(floor.width) * std::size_t(floor.height) * 4;
+            const bool has_tiles = tiles.width == floor.width && tiles.height == floor.height;
+            std::vector<unsigned char> both(size * 2);
+            if (light.width) std::ranges::copy(light.values, both.begin());
+            if (has_tiles) std::ranges::copy(tiles.values, both.begin() + std::ptrdiff_t(size));
+            glGenTextures(1, &floor_map);
+            bind(16, floor_map);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, floor.width, floor.height * 2, 0, GL_RGBA, GL_UNSIGNED_BYTE, both.data());
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+            floor_scale = {1 / (floor.width * ground_cell), 1 / (floor.height * ground_cell), light.width ? painted_strength : 0.f,
+                           has_tiles ? 1.f : 0.f};
+        }
         scene = link(fragment_source);
         shadow = link(shadow_fragment_source);
-        water = link(water_fragment_source);
         white = upload({1, 1, {255, 255, 255, 255}, false});
         for (const auto& image : city.images) textures.push_back(upload(image));
         materials = city.materials;
@@ -768,6 +852,9 @@ struct Renderer::Impl {
                 }
         init_tufts(city);
         init_water(city);
+        water = link_with(water_glsl::layer_fragment, vertex_source, water_uniforms);
+        init_basins(city);
+        init_falls(city);
         init_casters();
         fall = link(fall_fragment_source, fall_vertex_source);
         backdrop = link(backdrop_fragment_source, backdrop_vertex_source);
@@ -852,7 +939,138 @@ struct Renderer::Impl {
         const bool complete = gl.CheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
         gl.BindFramebuffer(GL_FRAMEBUFFER, GLuint(before));
         if (!complete) throw std::runtime_error("Cannot make the city's shadow map");
+        init_lamp_shadows();
         gl.ActiveTexture(GL_TEXTURE0);
+    }
+
+    // One layer a lamp, each a wide view straight down from the lamp.
+    void init_lamp_shadows() {
+        if (std::ranges::none_of(lamps, throws_shadows)) return;
+        glGenTextures(1, &lamp_shadow_map);
+        gl.ActiveTexture(GL_TEXTURE14);
+        glBindTexture(GL_TEXTURE_2D_ARRAY, lamp_shadow_map);
+        gl.TexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT24, lamp_shadow_size, lamp_shadow_size, lamp_shadow_slots, 0,
+                      GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+        glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE);
+        glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_COMPARE_FUNC, GL_LEQUAL);
+        GLint before = 0;
+        glGetIntegerv(GL_FRAMEBUFFER_BINDING, &before);
+        gl.GenFramebuffers(1, &lamp_shadow_target);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, lamp_shadow_target);
+        gl.FramebufferTextureLayer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, lamp_shadow_map, 0, 0);
+        glDrawBuffer(GL_NONE);
+        glReadBuffer(GL_NONE);
+        const bool complete = gl.CheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
+        gl.BindFramebuffer(GL_FRAMEBUFFER, GLuint(before));
+        if (!complete) {
+            // Lamps without shadows rather than no city.
+            glDeleteTextures(1, &lamp_shadow_map);
+            gl.DeleteFramebuffers(1, &lamp_shadow_target);
+            lamp_shadow_map = lamp_shadow_target = 0;
+        }
+    }
+
+    void draw_lamp_shadows(const Frame& frame) {
+        lamp_shadow_count = 0;
+        if (!lamp_shadow_map) return;
+        const auto clip = multiply(frame.projection, frame.view);
+        const auto planes = planes_of(clip);
+        const float limit = std::clamp(frame.shadow_radius, 150.f, 420.f);
+        std::vector<std::pair<float, std::size_t>> nearest;
+        for (std::size_t i = 0; i < lamps.size(); ++i) {
+            const auto& l = lamps[i];
+            if (!throws_shadows(l)) continue;
+            const auto& p = l.position;
+            const float away = std::hypot(p[0] - frame.shadow_center[0], p[2] - frame.shadow_center[2]);
+            if (away >= limit) continue;
+            if (!std::ranges::all_of(planes, [&](const auto& q) { return q[0] * p[0] + q[1] * p[1] + q[2] * p[2] + q[3] > -l.radius; }))
+                continue;
+            nearest.emplace_back(away, i);
+        }
+        std::ranges::sort(nearest);
+        if (nearest.size() > std::size_t(lamp_shadow_slots)) nearest.resize(lamp_shadow_slots);
+        std::vector<int> wanted;
+        for (const auto& [away, index] : nearest) wanted.push_back(int(index));
+        const auto draw = lamp_layers.place(wanted);
+        std::array<int, lamp_shadow_slots> held_lamp{};
+        for (int layer = 0; layer < lamp_shadow_slots; ++layer) {
+            const auto held = std::ranges::find_if(nearest, [&](const auto& n) { return int(n.second) == lamp_layers.lamp(layer); });
+            auto& place = lamp_shadow_places[std::size_t(layer)];
+            held_lamp[std::size_t(layer)] = held == nearest.end() ? -1 : int(held->second);
+            if (held == nearest.end()) {
+                place = {1e9f, 1e9f, 1e9f, 0}; // matches no lamp
+                continue;
+            }
+            const auto& l = lamps[held->second];
+            place = {l.position[0], l.position[1], l.position[2], 1 - std::clamp((held->first - limit * 0.75f) / (limit * 0.25f), 0.f, 1.f)};
+            lamp_shadow_matrices[std::size_t(layer)] = looking_down(l.position, l.radius);
+        }
+        if (held_lamp != tagged) {
+            // Untag the lamps that lost their layer, then tag those new in one.
+            bind(0, lamp_map);
+            for (std::size_t layer = 0; layer < held_lamp.size(); ++layer)
+                if (tagged[layer] >= 0 && tagged[layer] != held_lamp[layer] && std::ranges::find(held_lamp, tagged[layer]) == held_lamp.end())
+                    tag(tagged[layer], -1);
+            for (std::size_t layer = 0; layer < held_lamp.size(); ++layer)
+                if (held_lamp[layer] >= 0 && tagged[layer] != held_lamp[layer]) tag(held_lamp[layer], int(layer));
+            tagged = held_lamp;
+        }
+        if (nearest.empty()) return;
+        lamp_shadow_count = lamp_shadow_slots;
+        if (draw.empty()) return;
+
+        GLint before = 0, viewport[4];
+        glGetIntegerv(GL_FRAMEBUFFER_BINDING, &before);
+        glGetIntegerv(GL_VIEWPORT, viewport);
+        const auto scissor = glIsEnabled(GL_SCISSOR_TEST);
+        glDisable(GL_SCISSOR_TEST);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, lamp_shadow_target);
+        glViewport(0, 0, lamp_shadow_size, lamp_shadow_size);
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LEQUAL);
+        glDepthMask(GL_TRUE);
+        glDisable(GL_CULL_FACE);
+        glEnable(GL_POLYGON_OFFSET_FILL);
+        glPolygonOffset(2.0f, 4);
+        use(shadow);
+        set("u_view", Mat4{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1});
+        set("u_shadow", shadow_matrix);
+        set("u_time", float(frame.time));
+        for (const int layer : draw) {
+            const auto& m = lamp_shadow_matrices[std::size_t(layer)];
+            gl.FramebufferTextureLayer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, lamp_shadow_map, 0, layer);
+            glClear(GL_DEPTH_BUFFER_BIT);
+            set("u_projection", m);
+            // The ground lies below every lamp and throws no shadow of its own on what stands on it.
+            draw_groups(
+                m, [&](const Group& g) { return g.layer != Layer::water && g.layer != Layer::terrain && frame.layers[std::size_t(g.layer)]; },
+                [&](const Group& g, const Material& mat) {
+                    set_wind(g, mat);
+                    set("u_alpha_cut", mat.alpha_cut);
+                    bind_image(0, mat.alpha_cut > 0 ? mat.color_image : -1);
+                },
+                false);
+        }
+        glDisable(GL_POLYGON_OFFSET_FILL);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, GLuint(before));
+        glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+        if (scissor) glEnable(GL_SCISSOR_TEST);
+    }
+
+    // A view straight down from p, 150 degrees wide, out to `reach`; north is up in it.
+    static Mat4 looking_down(const Vec3& p, float reach) {
+        const float f = 1 / std::tan(75.f * 3.14159265f / 180), n = lamp_shadow_near, r = std::max(reach, n + 1);
+        const float a = (r + n) / (n - r), b = 2 * r * n / (n - r);
+        Mat4 m{};
+        m[0] = f, m[12] = -f * p[0];                // x
+        m[9] = f, m[13] = -f * p[2];                // y: north
+        m[6] = a, m[14] = -a * p[1] + b;            // depth
+        m[7] = -1, m[15] = p[1];                    // w: how far below the lamp
+        return m;
     }
 
     // The ripples: many small waves that all fit the sheet, so it repeats
@@ -911,11 +1129,84 @@ struct Renderer::Impl {
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
         if (known) shore = {s.x, s.z, 1 / s.size_x, 1 / s.size_z};
+        // The current: still water where none was worked out.
+        const bool runs = known && !s.flow.empty();
+        const std::vector<float> still{0, 0, 0, 0};
+        glGenTextures(1, &flow_map);
+        bind(0, flow_map);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, runs ? s.flow_width : 1, runs ? s.flow_height : 1, 0, GL_RGBA, GL_FLOAT,
+                     runs ? s.flow.data() : still.data());
+        for (const auto wrap : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T})
+            glTexParameteri(GL_TEXTURE_2D, GLenum(wrap), GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     }
 
-    static Vec3 color_of(const Lamp& lamp) { // as in shader_parts.hpp
-        if (lamp.tint) return {RO_TINT * (*lamp.tint)[0], RO_TINT * (*lamp.tint)[1], RO_TINT * (*lamp.tint)[2]};
-        return lamp.fire ? Vec3{3.10f, 1.67f, 0.66f} : Vec3{1.50f, 0.83f, 0.34f};
+    // Each fall a ribbon down its path, five vertices across, standing a little off the ground.
+    void init_falls(const City& city) {
+        for (const auto& fall : city.falls) {
+            const auto& path = fall.path;
+            if (path.size() < 3) continue;
+            const auto run = run_down(fall);
+            struct Corner {
+                float position[3], normal[3], run[4];
+            };
+            std::vector<std::array<Corner, 5>> rows;
+            float from = 0, widest = 0;
+            Vec3 side{1, 0, 0};
+            for (std::size_t i = 0; i < path.size(); ++i) {
+                if (i > 0) from += std::hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1], path[i][2] - path[i - 1][2]);
+                const auto& a = path[i > 0 ? i - 1 : 0];
+                const auto& b = path[std::min(i + 1, path.size() - 1)];
+                const Vec3 along = normalize({b[0] - a[0], b[1] - a[1], b[2] - a[2]});
+                if (std::hypot(along[0], along[2]) > 1e-3f) side = normalize({-along[2], 0, along[0]});
+                auto up = normalize(cross(side, along));
+                if (up[1] < 0) up = {-up[0], -up[1], -up[2]};
+                const float steep = std::min(run.steep[i], 2.5f);
+                const float width = fall.width * std::clamp(0.35f + from / 12, 0.35f, 1.f) * (1 + 0.1f * steep);
+                widest = std::max(widest, width);
+                std::array<Corner, 5> row{};
+                for (int k = 0; k < 5; ++k) {
+                    const float across = float(k - 2) / 2, lift = 0.7f + 0.5f * steep + 0.35f * (1 - across * across);
+                    auto& c = row[std::size_t(k)];
+                    for (std::size_t r = 0; r < 3; ++r) c.position[r] = path[i][r] + side[r] * across * width / 2 + up[r] * lift, c.normal[r] = up[r];
+                    c.run[0] = across * width, c.run[1] = run.seconds[i], c.run[2] = run.steep[i], c.run[3] = from;
+                }
+                rows.push_back(row);
+            }
+            for (auto& row : rows)
+                for (auto& c : row) c.run[0] /= std::max(widest, 0.1f);
+            std::vector<Corner> corners;
+            for (std::size_t i = 0; i + 1 < rows.size(); ++i)
+                for (std::size_t k = 0; k + 1 < 5; ++k)
+                    for (const auto& [r, q] : {std::pair{i, k}, std::pair{i + 1, k}, std::pair{i + 1, k + 1}, std::pair{i, k}, std::pair{i + 1, k + 1}, std::pair{i, k + 1}})
+                        corners.push_back(rows[r][q]);
+            FallDraw draw;
+            draw.vertices = GLsizei(corners.size());
+            draw.half = widest / 2;
+            draw.lands = path.back();
+            draw.splash = fall.width * 0.45f;
+            Vec3 low = path[0], high = path[0];
+            for (const auto& p : path)
+                for (std::size_t r = 0; r < 3; ++r) low[r] = std::min(low[r], p[r]), high[r] = std::max(high[r], p[r]);
+            draw.sphere = {(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2,
+                           std::hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) / 2 + fall.width + 10};
+            gl.GenVertexArrays(1, &draw.array);
+            gl.BindVertexArray(draw.array);
+            gl.GenBuffers(1, &draw.buffer);
+            gl.BindBuffer(GL_ARRAY_BUFFER, draw.buffer);
+            gl.BufferData(GL_ARRAY_BUFFER, GLsizeiptr(corners.size() * sizeof(Corner)), corners.data(), GL_STATIC_DRAW);
+            for (const auto& [place, size, offset] : {std::tuple{0u, 3, offsetof(Corner, position)}, std::tuple{1u, 3, offsetof(Corner, normal)},
+                                                      std::tuple{2u, 4, offsetof(Corner, run)}}) {
+                gl.EnableVertexAttribArray(place);
+                gl.VertexAttribPointer(place, size, GL_FLOAT, GL_FALSE, sizeof(Corner), reinterpret_cast<void*>(offset));
+            }
+            gl.BindVertexArray(0);
+            fall_draws.push_back(draw);
+        }
+        if (fall_draws.empty()) return;
+        fall_sheet = link_with(water_glsl::fall_sheet_fragment, water_glsl::fall_sheet_vertex, water_uniforms);
+        if (!spray.id) spray = link_with(water_glsl::spray_fragment, water_glsl::spray_vertex, water_uniforms);
     }
 
     void init_lamps(const City& city) {
@@ -931,7 +1222,11 @@ struct Renderer::Impl {
             const std::size_t slot = i / squares, square = i % squares;
             texels[slot * 2 * squares + square] = {p[0], p[1], p[2], lamp.radius};
             texels[(slot * 2 + 1) * squares + square] = lamp.tint ? std::array<float, 4>{(*lamp.tint)[0], (*lamp.tint)[1], (*lamp.tint)[2], 2.f}
-                                                                 : std::array<float, 4>{lamp.facing[0], lamp.facing[1], lamp.facing[2], lamp.fire ? 1.f : 0.f};
+                                                                 : std::array<float, 4>{lamp.facing[0], lamp.facing[1], lamp.facing[2], float(kind_of(lamp))};
+            if (throws_shadows(lamp)) {
+                const auto at = (slot * 2 + 1) * squares + square;
+                lamp_ways.try_emplace(grid.lamps[i], texels[at]).first->second.places.push_back({int(at % std::size_t(across)), int(at / std::size_t(across))});
+            }
         }
         lamp_grid = {grid.x, grid.z, 1 / LampGrid::step};
         glGenTextures(1, &lamp_map);
@@ -940,9 +1235,9 @@ struct Renderer::Impl {
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
-        std::vector<Vec3> places;
+        std::vector<std::array<float, 4>> places; // where each halo shines, and its kind
         for (const auto& lamp : lamps)
-            if (lamp.fire) places.push_back({lamp.position[0], lamp.position[1] - 3, lamp.position[2]});
+            if (lamp.fire && !lamp.tint) places.push_back({lamp.position[0], lamp.position[1] - (lamp.flame ? 3.f : 1.f), lamp.position[2], float(kind_of(lamp))});
         halos = GLsizei(places.size());
         if (places.empty()) return;
         halo = link(halo_fragment_source, halo_vertex_source);
@@ -950,9 +1245,9 @@ struct Renderer::Impl {
         gl.BindVertexArray(halo_array);
         gl.GenBuffers(1, &halo_buffer);
         gl.BindBuffer(GL_ARRAY_BUFFER, halo_buffer);
-        gl.BufferData(GL_ARRAY_BUFFER, GLsizeiptr(places.size() * sizeof(Vec3)), places.data(), GL_STATIC_DRAW);
+        gl.BufferData(GL_ARRAY_BUFFER, GLsizeiptr(places.size() * sizeof(places[0])), places.data(), GL_STATIC_DRAW);
         gl.EnableVertexAttribArray(0);
-        gl.VertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
+        gl.VertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
         gl.VertexAttribDivisor(0, 1);
         gl.BindVertexArray(0);
     }
@@ -1054,6 +1349,7 @@ struct Renderer::Impl {
             const auto first = all.size();
             for (std::size_t i = 0; i < group.matrices.size(); ++i) {
                 const auto& s = group.spheres[i];
+                if (keep_near && std::hypot(s[0] - (*keep_near)[0], s[1] - (*keep_near)[1], s[2] - (*keep_near)[2]) > (*keep_near)[3] + s[3]) continue;
                 if (std::ranges::all_of(planes, [&](const auto& p) {
                         return p[0] * s[0] + p[1] * s[1] + p[2] * s[2] + p[3] > -s[3];
                     }))
@@ -1074,7 +1370,12 @@ struct Renderer::Impl {
             static const Material plain;
             for (const auto& primitive : primitives[mesh]) {
                 const auto& material = primitive.material >= 0 ? materials[std::size_t(primitive.material)] : plain;
-                prepare(*run.group, material);
+                if (skip_basins && primitive.material >= 0 && basin_materials[std::size_t(primitive.material)]) continue;
+                if constexpr (std::is_same_v<std::invoke_result_t<Prepare&, const Group&, const Material&>, bool>) {
+                    if (!prepare(*run.group, material)) continue;
+                } else {
+                    prepare(*run.group, material);
+                }
                 gl.DrawElementsInstanced(GL_TRIANGLES, GLsizei(primitive.count), GL_UNSIGNED_INT,
                                          reinterpret_cast<void*>(std::size_t(primitive.first) * 4), GLsizei(run.count));
                 if (count) ++stats.draw_calls;
@@ -1196,6 +1497,355 @@ struct Renderer::Impl {
         if (scissor) glEnable(GL_SCISSOR_TEST);
     }
 
+    // --- basins, spills and their mirror (water.hpp, water_shaders.hpp) -----
+
+    Program link_with(const char* fragment, const char* vertex, std::initializer_list<const char*> more) {
+        auto program = link(fragment, vertex);
+        for (const auto* name : more) program.places[name] = gl.GetUniformLocation(program.id, name);
+        return program;
+    }
+
+    void init_basins(const City& city) {
+        basin_materials.clear();
+        for (const auto& material : materials) basin_materials.push_back(is_basin_water(material.name));
+        basin_meshes.assign(city.meshes.size(), false);
+        for (std::size_t i = 0; i < city.meshes.size(); ++i)
+            for (const auto& primitive : city.meshes[i].primitives)
+                if (primitive.material >= 0 && basin_materials[std::size_t(primitive.material)]) basin_meshes[i] = true;
+        basins = find_basins(city);
+        spills = find_spills(basins);
+        // The water layer is mirrored when it lies level, as rivers and moats here do.
+        float low = 1e30f, high = -1e30f;
+        for (const auto& instance : city.instances) {
+            if (instance.layer != Layer::water) continue;
+            const auto& m = instance.matrix;
+            for (const auto& v : city.meshes[std::size_t(instance.mesh)].vertices) {
+                const float y = m[1] * v.position[0] + m[5] * v.position[1] + m[9] * v.position[2] + m[13];
+                low = std::min(low, y), high = std::max(high, y);
+            }
+        }
+        if (low <= high && high - low < 0.1f) water_level = (low + high) / 2;
+        if (std::ranges::none_of(basin_meshes, [](bool b) { return b; })) return;
+        basin = link_with(water_glsl::basin_fragment, vertex_source, water_uniforms);
+        if (spills.empty()) return;
+        spill = link_with(water_glsl::spill_fragment, water_glsl::spill_vertex, water_uniforms);
+        spray = link_with(water_glsl::spray_fragment, water_glsl::spray_vertex, water_uniforms);
+    }
+
+    static Vec3 eye_of(const Mat4& v) {
+        Vec3 eye{};
+        for (std::size_t k = 0; k < 3; ++k) eye[k] = -(v[k * 4] * v[12] + v[k * 4 + 1] * v[13] + v[k * 4 + 2] * v[14]);
+        return eye;
+    }
+
+    // The picture seen in the water at height y, drawn from under it at half size.
+    void draw_mirror(const Frame& frame, float y, const std::array<float, 4>& reach, const std::array<GLint, 4>& box) {
+        GLint before = 0;
+        glGetIntegerv(GL_FRAMEBUFFER_BINDING, &before);
+        // Half size, and no wider than about a thousand: the waves bend it anyway.
+        const int shrink = std::max(2, (box[2] + 999) / 1000);
+        const int width = std::max(box[2] / shrink, 1), height = std::max(box[3] / shrink, 1);
+        if (!mirror_target || width != mirror_width || height != mirror_height) {
+            if (!mirror_target) {
+                gl.GenFramebuffers(1, &mirror_target);
+                glGenTextures(1, &mirror_color);
+                glGenTextures(1, &mirror_depth);
+            }
+            bind(14, mirror_color);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+            for (const auto wrap : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D, GLenum(wrap), GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            bind(14, mirror_depth);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, width, height, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            gl.BindFramebuffer(GL_FRAMEBUFFER, mirror_target);
+            gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, mirror_color, 0);
+            gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, mirror_depth, 0);
+            mirror_width = width, mirror_height = height;
+        }
+        const auto scissor = glIsEnabled(GL_SCISSOR_TEST);
+        glDisable(GL_SCISSOR_TEST);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, mirror_target);
+        glDrawBuffer(GL_COLOR_ATTACHMENT0);
+        glViewport(0, 0, width, height);
+        glDisable(GL_BLEND);
+        glDepthMask(GL_TRUE);
+        glClear(GL_DEPTH_BUFFER_BIT);
+        Frame mirror = frame;
+        mirror.view = mirrored_view(frame.view, y);
+        mirror.fade = false;
+        start(backdrop, mirror);
+        set("u_zenith", frame.zenith);
+        set("u_horizon", frame.horizon);
+        glDisable(GL_DEPTH_TEST);
+        glDisable(GL_CULL_FACE);
+        gl.BindVertexArray(fall_array);
+        gl.DrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, 1);
+        gl.BindVertexArray(0);
+        mirror.projection = clipped_projection(frame.projection, mirror.view, y - 0.3f);
+        start(scene, mirror);
+        for (std::size_t i = 0; i < 6; ++i) bind_image(int(4 + i), ground_images[i]);
+        const bool mirrored_view = determinant(mirror.view) < 0;
+        keep_near = reach;
+        draw_groups(
+            multiply(mirror.projection, mirror.view),
+            [&](const Group& g) { return g.layer != Layer::water && frame.layers[std::size_t(g.layer)]; },
+            [&](const Group& g, const Material& m) {
+                set_wind(g, m);
+                const bool laid = m.splat && ground_images[0] >= 0;
+                gl.Uniform1i(at("u_surface"), g.layer == Layer::building ? 3 : g.layer != Layer::terrain ? 0 : laid ? 1 : 2);
+                set("u_foliage", g.layer == Layer::foliage && m.alpha_cut > 0 ? 1.f : 0.f);
+                set("u_use_fade", false);
+                set("u_window", g.layer == Layer::building && m.name.starts_with("lattice_") ? 1.f : 0.f);
+                gl.Uniform4fv(at("u_color"), 1, m.color.data());
+                set("u_emissive", m.emissive);
+                set("u_roughness", m.roughness);
+                set("u_metallic", m.metallic);
+                set("u_normal_scale", m.normal_scale);
+                set("u_alpha_cut", m.alpha_cut);
+                set("u_has_normal", m.normal_image >= 0);
+                set("u_has_glow", m.glow_image >= 0);
+                bind_image(13, m.glow_image);
+                set("u_has_roughness", m.roughness_image >= 0);
+                bind_image(0, m.color_image);
+                bind_image(1, m.normal_image);
+                bind_image(2, m.roughness_image);
+                m.two_sided ? glDisable(GL_CULL_FACE) : glEnable(GL_CULL_FACE);
+                glFrontFace(mirrored_view != g.mirrored ? GL_CW : GL_CCW);
+            },
+            false);
+        keep_near.reset();
+        glDisable(GL_CULL_FACE);
+        glFrontFace(GL_CCW);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, GLuint(before));
+        glViewport(box[0], box[1], box[2], box[3]);
+        if (scissor) glEnable(GL_SCISSOR_TEST);
+    }
+
+    // Uniforms every water surface shares: the mirror and the picture under the water.
+    void share_water() {
+        gl.Uniform4fv(at("u_view_box"), 1, view_box.data());
+        gl.Uniform4fv(at("u_mirror"), 1, mirror_now.data());
+        gl.Uniform4fv(at("u_refract"), 1, refract_now.data());
+        gl.Uniform1i(at("u_reflection"), 14);
+        gl.Uniform1i(at("u_scene"), 15);
+        bind(14, mirror_color);
+        bind(15, scene_color);
+    }
+
+    // Copies what is drawn so far, the bed under the water, so the waves can bend it.
+    // Only from a target whose colour this can match; otherwise the bed is not bent.
+    void copy_scene(const std::array<GLint, 4>& box) {
+        refract_now = {};
+        if (!blit || !attachment) return;
+        GLint before = 0;
+        glGetIntegerv(GL_FRAMEBUFFER_BINDING, &before);
+        if (before == 0) return;
+        GLint kind = 0, red = 0, type = 0, srgb = 0;
+        attachment(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE, &kind);
+        if (kind == GL_NONE) return;
+        attachment(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_FRAMEBUFFER_ATTACHMENT_RED_SIZE, &red);
+        attachment(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE, &type);
+        attachment(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING, &srgb);
+        const GLint format = type == GL_FLOAT ? (red == 32 ? GL_RGBA32F : GL_RGBA16F) : red == 8 ? (srgb == GL_SRGB ? GL_SRGB8_ALPHA8 : GL_RGBA8) : 0;
+        if (!format) return;
+        const int width = box[2], height = box[3];
+        if (!scene_target || width != scene_width || height != scene_height || format != scene_format) {
+            if (!scene_target) {
+                gl.GenFramebuffers(1, &scene_target);
+                glGenTextures(1, &scene_color);
+            }
+            bind(15, scene_color);
+            glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+            for (const auto wrap : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D, GLenum(wrap), GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            gl.BindFramebuffer(GL_FRAMEBUFFER, scene_target);
+            gl.FramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, scene_color, 0);
+            scene_width = width, scene_height = height, scene_format = format;
+        }
+        const auto scissor = glIsEnabled(GL_SCISSOR_TEST);
+        glDisable(GL_SCISSOR_TEST);
+        gl.BindFramebuffer(GL_READ_FRAMEBUFFER, GLuint(before));
+        gl.BindFramebuffer(GL_DRAW_FRAMEBUFFER, scene_target);
+        blit(box[0], box[1], box[0] + width, box[1] + height, 0, 0, width, height, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, GLuint(before));
+        if (scissor) glEnable(GL_SCISSOR_TEST);
+        refract_now = {1, 0.012f, 0, 0};
+    }
+
+    // Before any water is drawn: its mirror, and the copy of what lies under it.
+    void prepare_water(const Frame& frame) {
+        mirror_now = {};
+        refract_now = {};
+        std::array<GLint, 4> box{};
+        glGetIntegerv(GL_VIEWPORT, box.data());
+        view_box = {float(box[0]), float(box[1]), float(box[2]), float(box[3])};
+        const auto planes = planes_of(multiply(frame.projection, frame.view));
+        const auto seen = [&](const std::array<float, 4>& s) {
+            return std::ranges::all_of(planes, [&](const auto& p) { return p[0] * s[0] + p[1] * s[1] + p[2] * s[2] + p[3] > -s[3]; });
+        };
+        const auto eye = eye_of(frame.view);
+        const auto& middle = frame.shadow_center;
+        // The widest near basin, or the level water layer, whichever the picture is about.
+        const Basin* best = nullptr;
+        if (basin.id && frame.layers[std::size_t(Layer::building)])
+            for (const auto& b : basins)
+                if (b.radius >= 8 && seen({b.center[0], b.center[1], b.center[2], b.rim}) &&
+                    std::hypot(b.center[0] - eye[0], b.center[1] - eye[1], b.center[2] - eye[2]) < 900 &&
+                    std::hypot(b.center[0] - middle[0], b.center[2] - middle[2]) < 400 && (!best || b.radius > best->radius))
+                    best = &b;
+        bool water_seen = false;
+        if (frame.layers[std::size_t(Layer::water)])
+            for (const auto& g : groups)
+                if (g.layer == Layer::water)
+                    for (const auto& s : g.spheres) water_seen = water_seen || seen(s);
+        const bool river = !best && water_level && water_seen;
+        const bool basin_seen = basin.id && frame.layers[std::size_t(Layer::building)] &&
+                                std::ranges::any_of(basins, [&](const Basin& b) { return seen({b.center[0], b.center[1], b.center[2], b.rim}); });
+        // Bending the bed costs a copy of the whole (supersampled, multisampled) picture:
+        // about 0.85 ms at 1920x1080 on an RTX 3090, too much for what it shows. Off.
+        constexpr bool bend_bed = false;
+        if (bend_bed && (water_seen || basin_seen)) copy_scene(box);
+        if (best) {
+            draw_mirror(frame, best->center[1], {best->center[0], best->center[1], best->center[2], 260 + best->radius}, box);
+            mirror_now = {best->center[1], 1, 0.018f, 0};
+        } else if (river) {
+            draw_mirror(frame, *water_level, {middle[0], *water_level, middle[2], std::max(frame.shadow_radius * 1.6f, 300.f)}, box);
+            mirror_now = {*water_level, 1, 0.012f, 0};
+        }
+    }
+
+    void draw_basins(const Frame& frame) {
+        if (!basin.id || !frame.layers[std::size_t(Layer::building)]) return;
+        const auto clip = multiply(frame.projection, frame.view);
+        const auto planes = planes_of(clip);
+        const auto eye = eye_of(frame.view);
+        const auto seen = [&](const Vec3& c, float r) {
+            return std::ranges::all_of(planes, [&](const auto& p) { return p[0] * c[0] + p[1] * c[1] + p[2] * c[2] + p[3] > -r; });
+        };
+        const auto away = [&](const Vec3& c) { return std::hypot(c[0] - eye[0], c[1] - eye[1], c[2] - eye[2]); };
+        std::vector<const Basin*> nearby;
+        for (const auto& b : basins)
+            if (seen(b.center, b.rim + 2)) nearby.push_back(&b);
+        std::ranges::sort(nearby, {}, [&](const Basin* b) { return away(b->center); });
+        if (nearby.size() > 8) nearby.resize(8);
+        std::vector<const Spill*> falling;
+        for (const auto& s : spills)
+            if (seen({s.center[0], s.center[1] - s.drop / 2, s.center[2]}, s.lands + s.drop + 3)) falling.push_back(&s);
+        std::ranges::sort(falling, {}, [&](const Spill* s) { return away(s->center); });
+        if (falling.size() > 4) falling.resize(4);
+
+
+        std::array<std::array<float, 4>, 8> places{}, beds{};
+        for (std::size_t i = 0; i < nearby.size(); ++i) {
+            places[i] = {nearby[i]->center[0], nearby[i]->center[1], nearby[i]->center[2], nearby[i]->radius};
+            beds[i] = {nearby[i]->depth, nearby[i]->closed ? 1.f : 0.f, 0, 0};
+        }
+        std::array<std::array<float, 4>, 4> drops{}, shapes{};
+        for (std::size_t i = 0; i < falling.size(); ++i) {
+            const auto& s = *falling[i];
+            drops[i] = {s.center[0], s.center[1] - s.drop, s.center[2], s.lands};
+            shapes[i] = {s.lip, s.drop, s.speed, s.seconds()};
+        }
+        const auto share = [&] {
+            gl.Uniform4fv(at("u_basins"), 8, places[0].data());
+            gl.Uniform4fv(at("u_basin_beds"), 8, beds[0].data());
+            gl.Uniform4fv(at("u_spills"), 4, drops[0].data());
+            gl.Uniform4fv(at("u_spill_shapes"), 4, shapes[0].data());
+            set("u_zenith", frame.zenith);
+            set("u_horizon", frame.horizon);
+        };
+
+        start(basin, frame);
+        set("u_basin_color", basin_color);
+        share();
+        share_water();
+        // The surface hides what lies behind it from the falling water and the spray.
+        glDepthMask(GL_TRUE);
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_ONE, GL_SRC1_COLOR);
+        glDisable(GL_CULL_FACE);
+        skip_basins = false;
+        draw_groups(
+            clip, [&](const Group& g) { return basin_meshes[std::size_t(g.mesh)] && frame.layers[std::size_t(g.layer)]; },
+            [&](const Group&, const Material& m) {
+                set("u_sway", 0.f);
+                const std::array<float, 4> still{0, 1, 0, 0};
+                gl.Uniform4fv(at("u_cloth"), 1, still.data());
+                return is_basin_water(m.name);
+            },
+            true);
+        skip_basins = true;
+        glDepthMask(GL_FALSE);
+
+        if (!falling.empty()) {
+            glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+            gl.BindVertexArray(fall_array);
+            start(spill, frame);
+            share();
+            for (std::size_t i = 0; i < falling.size(); ++i) {
+                gl.Uniform4fv(at("u_spill"), 1, drops[i].data());
+                gl.Uniform4fv(at("u_spill_shape"), 1, shapes[i].data());
+                glDrawArrays(GL_TRIANGLES, 0, 160 * 14 * 6);
+            }
+            start(spray, frame);
+            constexpr int drop_count = 260, mist = 24;
+            gl.Uniform1i(at("u_drops"), drop_count);
+            set("u_burst", 1.f);
+            for (std::size_t i = 0; i < falling.size(); ++i) {
+                gl.Uniform4fv(at("u_spill"), 1, drops[i].data());
+                gl.Uniform4fv(at("u_spill_shape"), 1, shapes[i].data());
+                gl.DrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, drop_count + mist);
+            }
+            gl.BindVertexArray(0);
+        }
+        glDepthMask(GL_TRUE);
+        glDisable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    }
+
+    // Falls over what is drawn, then their spray and mist where they land.
+    void draw_falls(const Frame& frame) {
+        if (fall_draws.empty()) return;
+        const auto planes = planes_of(multiply(frame.projection, frame.view));
+        std::vector<const FallDraw*> seen;
+        for (const auto& f : fall_draws)
+            if (std::ranges::all_of(planes, [&](const auto& p) { return p[0] * f.sphere[0] + p[1] * f.sphere[1] + p[2] * f.sphere[2] + p[3] > -f.sphere[3]; }))
+                seen.push_back(&f);
+        if (seen.empty()) return;
+        glDepthMask(GL_FALSE);
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+        glDisable(GL_CULL_FACE);
+        glEnable(GL_POLYGON_OFFSET_FILL);
+        glPolygonOffset(-1.f, -4);
+        start(fall_sheet, frame);
+        set("u_zenith", frame.zenith);
+        set("u_horizon", frame.horizon);
+        for (const auto* f : seen) {
+            set("u_half", f->half);
+            gl.BindVertexArray(f->array);
+            glDrawArrays(GL_TRIANGLES, 0, f->vertices);
+        }
+        glDisable(GL_POLYGON_OFFSET_FILL);
+        start(spray, frame);
+        constexpr int drop_count = 420, mist = 48;
+        gl.Uniform1i(at("u_drops"), drop_count);
+        set("u_burst", 2.2f);
+        gl.BindVertexArray(fall_array);
+        for (const auto* f : seen) {
+            const std::array<float, 4> where{f->lands[0], f->lands[1], f->lands[2], f->splash};
+            gl.Uniform4fv(at("u_spill"), 1, where.data());
+            gl.DrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, drop_count + mist);
+        }
+        gl.BindVertexArray(0);
+        glDisable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    }
+
     void start(const Program& program, const Frame& frame) {
         use(program);
         set("u_projection", frame.projection);
@@ -1221,8 +1871,13 @@ struct Renderer::Impl {
         set("u_mist_color", frame.mist_color);
         set("u_middle", frame.shadow_center);
         gl.Uniform4fv(at("u_tone"), 1, frame.tone.data());
+        set("u_vivid", own_light ? day_vivid - 1 : (day_vivid - 1) * (1 - std::clamp(frame.glow, 0.f, 1.f)));
         gl.Uniform4fv(at("u_shore"), 1, shore.data());
         set("u_lamps", lamp_grid);
+        if (floor_map) bind(16, floor_map);
+        gl.Uniform4fv(at("u_floor"), 1, floor_scale.data());
+        // By night the lamps that cast the painted light burn themselves.
+        set("u_floor_over", own_light ? floor_over : floor_over * (1 - 0.7f * std::clamp(frame.glow, 0.f, 1.f)));
         bind(12, lamp_map);
         bind(10, wave_map);
         bind(11, shore_map);
@@ -1237,6 +1892,13 @@ struct Renderer::Impl {
         set("u_dither", samples < 2);
         gl.Uniform2f(at("u_fade"), frame.fade_radius, frame.fade_opacity);
         bind(3, shadow_map);
+        gl.ActiveTexture(GL_TEXTURE14);
+        glBindTexture(GL_TEXTURE_2D_ARRAY, lamp_shadow_map);
+        gl.Uniform1i(at("u_lamp_shadows"), frame.shadows && frame.lamp_shadows && frame.glow > 0 ? lamp_shadow_count : 0);
+        if (lamp_shadow_count > 0) {
+            gl.Uniform4fv(at("u_lamp_shadow_place[0]"), lamp_shadow_count, lamp_shadow_places[0].data());
+            gl.UniformMatrix4fv(at("u_lamp_shadow_matrix[0]"), lamp_shadow_count, GL_FALSE, lamp_shadow_matrices[0].data());
+        }
         glEnable(GL_DEPTH_TEST);
         glDepthFunc(GL_LEQUAL);
     }
@@ -1245,6 +1907,7 @@ struct Renderer::Impl {
 Renderer::Renderer(const City& city, GetProc get_proc) : impl_(std::make_unique<Impl>(get_proc)) { impl_->init(city); }
 Renderer::~Renderer() = default;
 const Renderer::Stats& Renderer::stats() const { return impl_->stats; }
+bool Renderer::own_light() const { return impl_->own_light.has_value(); }
 
 void Renderer::draw(const Frame& given) {
     auto& my = *impl_;
@@ -1253,16 +1916,8 @@ void Renderer::draw(const Frame& given) {
     for (auto& group : my.groups)
         if (group.motion.kind != Motion::Kind::none) group.pose = pose(group.motion, frame.time, frame.hour);
     if (frame.shadows) my.draw_shadow_map(frame);
-    my.start(my.backdrop, frame);
-    my.set("u_zenith", frame.zenith);
-    my.set("u_horizon", frame.horizon);
-    glDisable(GL_DEPTH_TEST);
-    glDepthMask(GL_FALSE);
-    glDisable(GL_BLEND);
-    glDisable(GL_CULL_FACE);
-    my.gl.BindVertexArray(my.fall_array);
-    my.gl.DrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, 1);
-    my.gl.BindVertexArray(0);
+    my.lamp_shadow_count = 0;
+    if (frame.shadows && frame.lamp_shadows && frame.glow > 0) my.draw_lamp_shadows(frame);
     glEnable(GL_DEPTH_TEST);
     my.start(my.scene, frame);
     for (std::size_t i = 0; i < 6; ++i) my.bind_image(int(4 + i), my.ground_images[i]);
@@ -1282,7 +1937,7 @@ void Renderer::draw(const Frame& given) {
             my.gl.Uniform1i(my.at("u_surface"), basin ? 4 : g.layer == Layer::building ? 3 : g.layer != Layer::terrain ? 0 : laid ? 1 : 2);
             my.set("u_foliage", foliage && m.alpha_cut > 0 ? 1.f : 0.f);
             my.set("u_use_fade", fade);
-            my.set("u_window", g.layer == Layer::building && m.name.starts_with("lattice_") ? 1.f : 0.f);
+            my.set("u_window", !m.name.starts_with("lattice_") ? 0.f : m.name.find("lamp") != m.name.npos ? 2.f : g.layer == Layer::building ? 1.f : 0.f);
             my.gl.Uniform4fv(my.at("u_color"), 1, m.color.data());
             auto shine = m.emissive;
             if (m.name == "flame" || m.name == "ember")
@@ -1306,6 +1961,18 @@ void Renderer::draw(const Frame& given) {
         true);
     glDisable(GL_SAMPLE_ALPHA_TO_COVERAGE);
     my.draw_tufts(frame);
+    // The sky after the town, at the far plane: drawn only where nothing stands (the depth still
+    // clear), so its pixels are not shaded under every roof and wall first.
+    my.start(my.backdrop, frame);
+    my.set("u_zenith", frame.zenith);
+    my.set("u_horizon", frame.horizon);
+    glDepthMask(GL_FALSE);
+    glDisable(GL_BLEND);
+    glDisable(GL_CULL_FACE);
+    my.gl.BindVertexArray(my.fall_array);
+    my.gl.DrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, 1);
+    my.gl.BindVertexArray(0);
+    glDepthMask(GL_TRUE);
     my.draw_halos(frame);
     glDisable(GL_CULL_FACE);
     glFrontFace(GL_CCW);
@@ -1316,11 +1983,28 @@ void Renderer::draw(const Frame& given) {
 void Renderer::draw_water(const Frame& given) {
     auto& my = *impl_;
     const Frame frame = my.lit(given);
-    if (!frame.layers[std::size_t(Layer::water)]) return;
+    my.prepare_water(frame);
+    my.draw_basins(frame);
+    if (!frame.layers[std::size_t(Layer::water)]) {
+        my.gl.UseProgram(0);
+        my.gl.ActiveTexture(GL_TEXTURE0);
+        return;
+    }
     my.start(my.water, frame);
+    my.share_water();
+    my.set("u_zenith", frame.zenith);
+    my.set("u_horizon", frame.horizon);
+    my.gl.Uniform1i(my.at("u_flow_map"), 9);
+    my.bind(9, my.flow_map);
+    std::array<std::array<float, 4>, 4> lands{};
+    for (std::size_t i = 0; i < std::min<std::size_t>(my.fall_draws.size(), 4); ++i) {
+        const auto& f = my.fall_draws[i];
+        lands[i] = {f.lands[0], f.lands[1], f.lands[2], f.splash};
+    }
+    my.gl.Uniform4fv(my.at("u_falls"), 4, lands[0].data());
     glDepthMask(GL_FALSE);
     glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glBlendFunc(GL_ONE, GL_SRC1_COLOR);
     glDisable(GL_CULL_FACE);
     my.draw_groups(
         multiply(frame.projection, frame.view), [](const Impl::Group& g) { return g.layer == Layer::water; },
@@ -1329,8 +2013,11 @@ void Renderer::draw_water(const Frame& given) {
             my.gl.Uniform4fv(my.at("u_color"), 1, m.color.data());
         },
         true);
+    my.bind_image(9, my.ground_images[5]);
+    my.draw_falls(frame);
     glDepthMask(GL_TRUE);
     glDisable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     my.gl.UseProgram(0);
     my.gl.ActiveTexture(GL_TEXTURE0);
 }
@@ -1383,14 +2070,21 @@ Vec3 Renderer::light_on(const Frame& given, const Vec3& place) const {
         for (const auto& lamp : impl_->lamps) {
             const auto& p = lamp.position;
             const Vec3 d{p[0] - place[0], p[1] - place[1], p[2] - place[2]};
-            const float k = 1 - (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]) / (lamp.radius * lamp.radius);
-            if (k <= 0 || (!lamp.fire && d[0] * lamp.facing[0] + d[1] * lamp.facing[1] + d[2] * lamp.facing[2] > 0)) continue;
-            for (std::size_t c = 0; c < 3; ++c) total[c] += Impl::color_of(lamp)[c] * frame.glow * k * k * k * 0.8f;
+            const float d2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+            float k = lamp_falloff(d2, lamp.radius, size_of(lamp));
+            if (kind_of(lamp) == LampKind::glass) k *= lamp_cone(d[1] / std::max(std::sqrt(d2), 1e-3f));
+            if (kind_of(lamp) == LampKind::paper_window) k *= window_below(place[1] - p[1]);
+            if (k <= 0 || (looks_out(kind_of(lamp)) && d[0] * lamp.facing[0] + d[1] * lamp.facing[1] + d[2] * lamp.facing[2] > 0)) continue;
+            // A standing picture faces the eye: about half of it turns to the lamp.
+            for (std::size_t c = 0; c < 3; ++c) total[c] += light_of(lamp)[c] * frame.glow * k * 0.6f;
         }
     for (std::size_t c = 0; c < 3; ++c) {
         const auto plain = [c](const Frame& f) { return f.sky_color[c] + f.sun_color[c] * 0.5f; };
         total[c] = std::clamp(std::pow((total[c] + plain(frame)) / plain(day), 1 / 2.2f) * 0.92f + 0.08f, 0.f, 1.f);
     }
+    // In a town that keeps the original's coloured dark, people stand out as they do there: it does not dim them.
+    if (impl_->own_light && impl_->floor_scale[2] > 0)
+        for (auto& c : total) c = 0.45f * c + 0.55f;
     return total;
 }
 

@@ -3,14 +3,14 @@
 // char.cpp friends); ro_server runs both halves here. Chat rooms live on their
 // map (ChatRooms.cs). Database writes are queued in order like the char server's
 // single SQL connection does them.
+using RoServer.Core.Primitives;
 using RoServer.Core.World;
 
 namespace RoServer.Core.Social;
 
 public sealed class SocialHub
 {
-    private readonly Lock _writeGate = new();
-    private Task _tail = Task.CompletedTask;
+    private readonly WriteQueue _writes = new();
 
     public SocialHub(GameWorld world)
     {
@@ -29,22 +29,12 @@ public sealed class SocialHub
     /// <summary>Queues a write after the ones before it; failures are logged (the game state stays as it is).</summary>
     internal void Write(Func<ISocialStore, Task> op)
     {
-        lock (_writeGate)
-        {
-            var store = Store;
-            _tail = _tail.ContinueWith(async _ =>
-            {
-                try { await op(store); }
-                catch (Exception ex) { Log($"social: write failed: {ex.Message}"); }
-            }, TaskScheduler.Default).Unwrap();
-        }
+        var store = Store;
+        _writes.Run(() => op(store), ex => Log($"social: write failed: {ex.Message}"));
     }
 
-    /// <summary>Waits for the writes queued so far (tests, shutdown).</summary>
-    public Task Flush()
-    {
-        lock (_writeGate) return _tail;
-    }
+    /// <summary>Waits for the queued writes (shutdown, tests); returns how many were lost since the start.</summary>
+    public Task<long> Flush() => _writes.DrainAsync();
 
     /// <summary>pc_authok: friend list, /refuse setting and party (party_member_joined). Before EnterSequence.Authok.</summary>
     public async Task LoginAsync(Units.Player p)

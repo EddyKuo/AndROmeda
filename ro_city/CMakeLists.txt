@@ -27,7 +27,7 @@ FetchContent_MakeAvailable(stb cgltf)
 find_package(OpenGL REQUIRED)
 
 add_library(ro_city STATIC src/city.cpp src/scatter.cpp src/scatter.hpp src/tufts.hpp src/renderer.cpp
-            src/sky.cpp src/survey.cpp src/survey.hpp src/casters.cpp include/ro_city/casters.hpp src/shader_parts.hpp include/ro_city/sky.hpp src/walk_grid.cpp
+            src/sky.cpp src/survey.cpp src/survey.hpp src/water.cpp src/water_shaders.hpp include/ro_city/water.hpp src/river.cpp include/ro_city/river.hpp src/casters.cpp include/ro_city/casters.hpp src/shader_parts.hpp include/ro_city/sky.hpp src/walk_grid.cpp
             include/ro_city/city.hpp include/ro_city/renderer.hpp include/ro_city/walk_grid.hpp)
 target_compile_features(ro_city PUBLIC cxx_std_20)
 target_include_directories(ro_city PUBLIC include)

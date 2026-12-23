@@ -26,12 +26,17 @@ struct Light {
     float height;
     Vec3 direct, sky, ground;
 };
-constexpr std::array<Light, 5> lights{{
-    {-0.30f, {0.39f, 0.54f, 0.88f}, {0.190f, 0.260f, 0.450f}, {0.110f, 0.135f, 0.195f}}, // the moon's
-    {-0.06f, {0, 0, 0}, {0.380f, 0.400f, 0.580f}, {0.200f, 0.185f, 0.215f}},
-    {0.04f, {0, 0, 0}, {0.640f, 0.590f, 0.680f}, {0.340f, 0.285f, 0.250f}},
+constexpr std::array<Light, 6> lights{{
+    // By night the moon and the sky give about a third of what they gave before the lamps
+    // lit their own pools: dark, but the streets can still be read, and the lamps are the brightest.
+    {-0.30f, {0.17f, 0.23f, 0.38f}, {0.100f, 0.135f, 0.230f}, {0.045f, 0.050f, 0.068f}}, // the moon's
+    // Twilight: a violet sky above, the last warm light of the west reflected from below.
+    {-0.06f, {0, 0, 0}, {0.300f, 0.270f, 0.370f}, {0.200f, 0.150f, 0.130f}},
+    {0.04f, {0, 0, 0}, {0.620f, 0.520f, 0.560f}, {0.400f, 0.290f, 0.210f}},
     {0.22f, {2.35f, 1.40f, 0.68f}, {0.920f, 0.860f, 0.900f}, {0.500f, 0.420f, 0.310f}},
     {0.55f, {2.45f, 2.18f, 1.72f}, {0.800f, 0.860f, 0.920f}, {0.440f, 0.410f, 0.320f}},
+    // Around noon nearly white, so that white paving is white, as on the original maps.
+    {0.85f, {2.30f, 2.21f, 2.08f}, {0.840f, 0.860f, 0.900f}, {0.420f, 0.410f, 0.380f}},
 }};
 
 // Up in the east at 0, highest in the south at 0.5, down in the west at 1.
@@ -75,7 +80,9 @@ void light_by(const Sky& sky, Frame& frame) {
     above = mix(above, times({0.98f, 1.0f, 1.06f}, grey), dull * 0.7f);
     frame.sky_color = times(above, 1 + 0.22f * dull);
     frame.ground_color = times(mix(a.ground, b.ground, t), 1 - 0.15f * dull);
-    frame.tone = {mix(1.05f, 0.80f, night), mix(1.00f, 0.96f, night), mix(0.90f, 1.24f, night), mix(0.16f, 0.34f, night) + 0.10f * dull};
+    const float noon = smooth(0.50f, 0.85f, height);
+    frame.tone = {mix(mix(1.05f, 1.01f, noon), 0.80f, night), mix(1.00f, 0.96f, night), mix(mix(0.90f, 0.99f, noon), 1.24f, night),
+                  mix(0.16f, 0.34f, night) + 0.10f * dull};
     frame.glow = std::clamp(1 - smooth(0.02f, 0.26f, height) + 0.35f * dull * smooth(0.5f, 0.2f, height), 0.f, 1.f);
     // The sky itself: night, dusk, day.
     const float day = smooth(0.05f, 0.35f, height), dark = 1 - smooth(-0.30f, -0.02f, height);
@@ -101,7 +108,7 @@ void light_inside(const OwnLight& own, Frame& frame) {
     frame.sky_color = times(own.ambient, 1.25f);
     frame.ground_color = times(own.ambient, 0.75f);
     frame.tone = {1.0f, 0.98f, 1.02f, 0.14f};
-    frame.glow = 1;
+    frame.glow = own.glow;
     frame.zenith = frame.horizon = {0, 0, 0};
     frame.cover = 0;
     frame.clouds = false;

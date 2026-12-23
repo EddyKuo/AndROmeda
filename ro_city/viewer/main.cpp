@@ -1,5 +1,6 @@
 // ro_city_viewer: shows a city made in Blender as ro_client will draw it
 // (docs/2-dev/24-city/241-payon-city-plan.md section 7).
+#include "ro_city/lamp_light.hpp"
 #include "ro_city/renderer.hpp"
 #include "ro_city/sky.hpp"
 #include "ro_city/walk_grid.hpp"
@@ -19,6 +20,7 @@
 #include <stb_image_write.h>
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <chrono>
 #include <filesystem>
@@ -51,7 +53,7 @@ struct Options {
     int fine = 2; // pixels drawn for one shown, each way
     float at = 0; // seconds on the waves' clock, for a picture
     ro_city::SkyClock sky;
-    bool ui = true, show_original = false, grid = false, person = true, shadows = true, fade = true;
+    bool ui = true, show_original = false, grid = false, person = true, shadows = true, lamp_shadows = true, fade = true;
 };
 
 // CITY may be a .glb inside a packed archive: city.grf/payon.glb.
@@ -76,7 +78,7 @@ const char* usage = R"(Usage: ro_city_viewer CITY.glb [options]
   --size WxH        window or picture size
   --shot FILE.png   draw one picture and leave
   --show-original   start with the original map
-  --grid  --no-person  --no-shadows  --no-fade  --no-ui
+  --grid  --no-person  --no-shadows  --no-lamp-shadows  --no-fade  --no-ui
   --time auto|H:MM  the time of day (auto: a day lasts half an hour; default in a window)
   --weather auto|clear|cloudy|rain|snow|fog
   --aa 1|2          draw twice as fine and average (2, the default)
@@ -134,6 +136,7 @@ Options parse(int argc, char** argv) {
         else if (arg == "--grid") o.grid = true;
         else if (arg == "--no-person") o.person = false;
         else if (arg == "--no-shadows") o.shadows = false;
+        else if (arg == "--no-lamp-shadows") o.lamp_shadows = false;
         else if (arg == "--no-fade") o.fade = false;
         else if (arg == "--no-ui") o.ui = false;
         else if (!arg.starts_with("--") && o.city.empty()) o.city = utf8(arg);
@@ -381,6 +384,7 @@ public:
         }
         settle();
         frame_.shadows = o_.shadows;
+        frame_.lamp_shadows = o_.lamp_shadows;
         frame_.fade = o_.fade;
         look_up(0);
     }
@@ -403,6 +407,16 @@ public:
         std::cout << made_.city.instances.size() << " objects, " << made_.city.meshes.size() << " meshes, "
                   << made_.city.triangles() << " triangles, " << made_.city.images.size() << " pictures ("
                   << made_.renderer->stats().texture_bytes / (1024 * 1024) << " MB)\n";
+        std::array<std::size_t, 8> kinds{};
+        for (const auto& lamp : made_.city.lamps) ++kinds[std::size_t(ro_city::kind_of(lamp))];
+        using enum ro_city::LampKind;
+        const auto of = [&](ro_city::LampKind k) { return kinds[std::size_t(k)]; };
+        std::cout << made_.city.lamps.size() << " lights: " << of(glass) << " lamps, " << of(flame) << " open fires, " << of(window) + of(paper_window)
+                  << " lit windows, " << of(tinted) << " of the map's own";
+        if (of(paper_window) + of(lantern) + of(coals) + of(candle) > 0)
+            std::cout << " (" << of(paper_window) << " windows of paper, " << of(lantern) << " lanterns, " << of(coals) << " beds of coals, "
+                      << of(candle) << " candles)";
+        std::cout << "\n";
         if (!o_.shot.empty()) {
             canvas_.size(o_.width, o_.height, o_.fine);
             draw(o_.width, o_.height, o_.at);
@@ -683,6 +697,7 @@ private:
             ImGui::SeparatorText("光線");
             ImGui::Checkbox("手動調整", &by_hand_);
             ImGui::Checkbox("陰影", &frame_.shadows);
+            ImGui::Checkbox("燈的陰影", &frame_.lamp_shadows);
             ImGui::SameLine(), ImGui::Checkbox("霧", &frame_.fog);
             ImGui::BeginDisabled(!by_hand_);
             bool turned = ImGui::SliderFloat("太陽方位", &sun_yaw_, -180, 180, "%.0f°");

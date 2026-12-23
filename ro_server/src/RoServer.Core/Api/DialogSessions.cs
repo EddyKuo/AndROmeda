@@ -55,6 +55,9 @@ public sealed class DialogSession
     public long IdleTick { get; internal set; }
     /// <summary>The script waits at <c>close</c> (st->state CLOSE): the idle timer stops (npc.cpp:1157-1162).</summary>
     internal bool Closing;
+    /// <summary>When the idle check that is scheduled runs (game clock, 0 for none) and which one it is: one per dialog.</summary>
+    internal long TimerDue;
+    internal int TimerNo;
     internal TaskCompletionSource<(ResultCode Code, int Number, byte[]? Text)>? Waiting;
 }
 
@@ -299,11 +302,23 @@ public sealed class DialogSessions(IDialogOutput output, Func<long>? now = null,
         } * 1000L;
     }
 
+    /// <summary>
+    /// npc_idle_timer: one check for a dialog. The one scheduled stays when it runs no later than this step needs (it looks
+    /// again then); otherwise it is replaced and does nothing. Each step used to add another one (code review R8-4d).
+    /// </summary>
     private void ArmTimeout(DialogSession s)
     {
         if (schedule is null || TimeoutMs(s) is not (> 0 and var ms)) return;
-        var id = s.Id;
-        schedule(s.CharId, s.IdleTick + ms + 1, () => CheckTimeout(s.CharId, id));
+        var due = s.IdleTick + ms + 1;
+        if (s.TimerDue > Now && s.TimerDue <= due) return;
+        s.TimerDue = due;
+        var no = ++s.TimerNo;
+        schedule(s.CharId, due, () =>
+        {
+            if (s.TimerNo != no) return;
+            s.TimerDue = 0;
+            CheckTimeout(s.CharId, s.Id);
+        });
     }
 
     /// <summary>
@@ -326,7 +341,8 @@ public sealed class DialogSessions(IDialogOutput output, Func<long>? now = null,
 
     /// <summary>
     /// Ends the character's session; a waiting script gets <paramref name="code"/>. With <paramref name="clear"/> the
-    /// close button is sent (pc_close_npc(sd, 1) with a mes window open, pc.cpp:9753-9757), never to a player who left.
+    /// close button is sent and the cutin taken away (pc_close_npc(sd, 1) with a mes window open, pc.cpp:9753-9757),
+    /// never to a player who left.
     /// </summary>
     public bool Cancel(int charId, CancelReason reason, bool clear = true, ResultCode code = ResultCode.Cancelled)
     {
@@ -338,7 +354,11 @@ public sealed class DialogSessions(IDialogOutput output, Func<long>? now = null,
         s.CancelledBy = reason;
         s.Step = DialogStep.Closed;
         if (reason is CancelReason.Disconnected) lock (_gate) _idleType.Remove(charId);
-        if (clear && reason is not CancelReason.Disconnected) output.CloseButton(s.CharId, s.NpcId);
+        if (clear && reason is not CancelReason.Disconnected)
+        {
+            output.CloseButton(s.CharId, s.NpcId);
+            output.Cutin(s.CharId, [], 255); // Force to end cutin
+        }
         var w = s.Waiting;
         s.Waiting = null;
         w?.SetResult((code, 0, null));

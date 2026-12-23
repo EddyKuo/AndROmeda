@@ -1,4 +1,5 @@
 #include "ro_city/city.hpp"
+#include "ro_city/lamp_light.hpp"
 #include "scatter.hpp"
 #include "survey.hpp"
 
@@ -15,6 +16,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <charconv>
 #include <cmath>
 #include <fstream>
 #include <iterator>
@@ -61,6 +63,8 @@ void read_own_light(const cgltf_extras& extras, City& city) {
     constexpr float degree = 3.14159265f / 180;
     own.toward_light = {std::sin(latitude * degree) * std::sin(longitude * degree), std::cos(latitude * degree),
                         -std::sin(latitude * degree) * std::cos(longitude * degree)};
+    std::istringstream glow(extra(extras, "ro_own_glow"));
+    if (float k = 0; glow >> k) own.glow = std::clamp(k, 0.f, 1.f);
     city.own_light = own;
     std::istringstream in(extra(extras, "ro_lights"));
     for (std::string one; std::getline(in, one, ';');) {
@@ -74,6 +78,33 @@ void read_own_light(const cgltf_extras& extras, City& city) {
         lamp.tint = c;
         city.lamps.push_back(lamp);
     }
+}
+
+// "width height" with 6 hex digits a cell, as blender/town_light.py writes them.
+CellColors read_cells(const std::string& text) {
+    std::istringstream in(text);
+    CellColors cells;
+    std::string hex;
+    if (!(in >> cells.width >> cells.height >> hex)) return {};
+    if (cells.width < 1 || cells.height < 1 || cells.width > 2048 || cells.height > 2048 ||
+        hex.size() != std::size_t(cells.width) * std::size_t(cells.height) * 6)
+        return {};
+    cells.values.assign(hex.size() / 6 * 4, 255);
+    for (std::size_t i = 0; i < hex.size() / 2; ++i)
+        if (std::from_chars(hex.data() + i * 2, hex.data() + i * 2 + 2, cells.values[i / 3 * 4 + i % 3], 16).ptr != hex.data() + i * 2 + 2) return {};
+    return cells;
+}
+
+void read_painted_light(const cgltf_extras& extras, City& city) {
+    std::istringstream tint(extra(extras, "ro_tint")), dim(extra(extras, "ro_day_dim")), basin(extra(extras, "ro_basin_color")); // "r g b"
+    if (Vec3 c{}; tint >> c[0] >> c[1] >> c[2]) city.tint = c;
+    if (float k = 0; dim >> k && k > 0) city.day_dim = k;
+    if (Vec3 c{}; basin >> c[0] >> c[1] >> c[2]) city.basin_color = c;
+    std::istringstream over(extra(extras, "ro_floor_over")), vivid(extra(extras, "ro_day_vivid"));
+    if (float k = 0; vivid >> k) city.day_vivid = std::clamp(k, 0.f, 2.f);
+    if (float k = 0; over >> k) city.floor_over = std::clamp(k, 0.f, 2.f);
+    city.floor_light = read_cells(extra(extras, "ro_floor_light"));
+    city.tile_color = read_cells(extra(extras, "ro_tile_color"));
 }
 
 Layer layer_named(const std::string& name) {
@@ -182,7 +213,7 @@ Mesh read_mesh(const cgltf_data& data, const cgltf_mesh& source) {
 }
 
 // "window x y z nx ny nz;fire x y z;..." in the mesh's space, Blender's axes and cells.
-void read_lamps(const std::string& text, const Mat4& m, City& city) {
+void read_lamps(const std::string& text, const std::string& source, const Mat4& m, City& city) {
     std::istringstream in(text);
     for (std::string one; std::getline(in, one, ';');) {
         std::istringstream words(one);
@@ -191,7 +222,8 @@ void read_lamps(const std::string& text, const Mat4& m, City& city) {
         if (!(words >> kind >> p[0] >> p[2] >> p[1])) continue;
         Lamp lamp;
         lamp.fire = kind == "fire";
-        lamp.radius = lamp.fire ? Lamp::fire_reach : Lamp::window_reach;
+        lamp.flame = lamp.fire && burns_open(source); // a street lamp or lantern burns behind glass or paper
+        lamp.radius = !lamp.fire ? Lamp::window_reach : lamp.flame ? Lamp::fire_reach : Lamp::glass_reach;
         for (auto& value : p) value *= units_per_cell;
         for (std::size_t row = 0; row < 3; ++row) lamp.position[row] = m[row] * p[0] + m[4 + row] * p[1] + m[8 + row] * p[2] + m[12 + row];
         if (!lamp.fire && words >> n[0] >> n[2] >> n[1]) {
@@ -378,7 +410,16 @@ City load_city(std::string bytes, const std::filesystem::path& path) { // cgltf 
         for (std::size_t k = 0; k < 4; ++k) m[8 + k] = -m[8 + k];
         for (std::size_t k = 0; k < 4; ++k) m[k * 4 + 2] = -m[k * 4 + 2];
         for (std::size_t k = 12; k < 15; ++k) m[k] *= units_per_cell;
-        read_lamps(extra(node, "ro_lamps"), m, city);
+        read_lamps(extra(node, "ro_lamps"), instance.source, m, city);
+        if (instance.layer == Layer::water) {
+            std::istringstream in(extra(node, "ro_springs"));
+            for (std::string one; std::getline(in, one, ';');) {
+                std::istringstream words(one);
+                float x = 0, y = 0, width = 0;
+                if (words >> x >> y >> width && width > 0)
+                    city.springs.push_back({x * units_per_cell, y * units_per_cell, width * units_per_cell});
+            }
+        }
         const auto& mesh = city.meshes[std::size_t(instance.mesh)];
         for (int corner = 0; corner < 8; ++corner) {
             const float p[3]{corner & 1 ? mesh.high[0] : mesh.low[0], corner & 2 ? mesh.high[1] : mesh.low[1],
@@ -392,7 +433,11 @@ City load_city(std::string bytes, const std::filesystem::path& path) { // cgltf 
         city.instances.push_back(std::move(instance));
     }
     if (city.instances.empty()) throw std::runtime_error("Nothing to draw in " + path.string());
-    if (data->scenes_count) read_own_light(data->scene ? data->scene->extras : data->scenes[0].extras, city);
+    if (data->scenes_count) {
+        const auto& extras = data->scene ? data->scene->extras : data->scenes[0].extras;
+        read_own_light(extras, city);
+        read_painted_light(extras, city);
+    }
     scatter(city);
     survey(city);
     spread_crowded_fires(city);

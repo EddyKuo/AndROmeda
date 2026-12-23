@@ -35,6 +35,7 @@ void usage() {
                  "                  [--mount-check OUT.tsv] [--gr2-preview JOB[,JOB...] [--gr2-preview-dir 0..7]]\n"
                  "                  [--mute] [--bgm-dir DIR] [--no-bgm] [--no-models]\n"
                  "                 [--font FILE.ttf|.ttc] [--no-labels] [--auto-attack] [--screenshot-frame N]\n"
+                 "                 [--screenshot-city N]\n"
                  "                 [--sit-test SECONDS] [--auto-pickup] [--inventory] [--use-test ITEM_ID]\n"
                  "                 [--status] [--stat-test 13..18|219..224] [--skills] [--skill-up-test SKILL_ID]\n"
                  "                 [--skill-use-test SKILL_ID] [--chat-test TEXT] [--whisper-test NAME:TEXT]\n"
@@ -312,7 +313,8 @@ std::optional<Options> parse(int argc, char** argv) {
         else if (arg == "--new-pincode") options.account.new_pincode = value();
         else if (arg == "--pincode-ui-test") options.pincode_ui_test = value();
         else if (arg == "--pincode-console") options.pincode_console = true;
-        else if (arg == "--screenshot-frame") options.screenshot_frame = std::stoi(value());
+        else if (arg == "--screenshot-frame" || arg == "--screenshot-city") // one branch: MSVC's nesting limit
+            (arg == "--screenshot-city" ? options.screenshot_city : options.screenshot_frame) = std::stoi(value());
         else if (arg == "--map-time") options.map_time_ms = std::stod(value());
         else if (arg == "--chrome-time") options.chrome_time_s = std::stod(value());
         else if (arg == "--no-fog") options.fog = false;

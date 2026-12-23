@@ -244,7 +244,7 @@ public sealed class DialogTimeoutTests
         Assert.Null(_s.Current(7));
         Assert.Equal(ResultCode.SessionClosed, (await next).Code);
         Assert.Equal(CancelReason.Timeout, _s.Current(7)?.CancelledBy ?? CancelReason.Timeout);
-        Assert.Equal(["next 7 1", "close 7 1"], _out.Log);
+        Assert.Equal(["next 7 1", "close 7 1", "cutin 7  255"], _out.Log); // clif_scriptclose, clif_cutin("", 255)
     }
 
     [Fact] // an answer moves npc_idle_tick: the old timer finds the dialog not idle and checks again later
@@ -286,6 +286,48 @@ public sealed class DialogTimeoutTests
         Assert.Equal(ResultCode.SessionClosed, (await close2).Code);
         Assert.Null(_s.Current(10));
         Assert.Empty(_out.Log);
+    }
+
+    [Fact] // code review R8-4d: a long dialog adds no timer per step (npc_idle_timer is one per player)
+    public async Task ADialogHasOneIdleCheckAtATime()
+    {
+        var ctx = Open(12);
+        for (var i = 0; i < 50; i++) // 50 pages, a second each
+        {
+            var next = _s.Next(ctx).AsTask();
+            _now += 1000;
+            Assert.True(_s.AnswerNext(12, 1));
+            await next;
+        }
+        var last = _s.Next(ctx).AsTask();
+        Assert.Single(_timers);
+        RunLastTimer(); // 60 s after the first page: 11 s since the last answer
+        Assert.NotNull(_s.Current(12));
+        var again = Assert.Single(_timers);
+        Assert.Equal(51_000 + 60_000 + 1, again.Due);
+        RunLastTimer();
+        Assert.Null(_s.Current(12));
+        Assert.Equal(ResultCode.SessionClosed, (await last).Code);
+        Assert.Empty(_timers);
+    }
+
+    [Fact] // a check due later than the step allows is replaced, and does nothing when it runs
+    public async Task AShorterStepReplacesALaterCheck()
+    {
+        var ctx = Open(13);
+        var first = _s.Next(ctx).AsTask();
+        var early = _timers[^1];
+        _now = early.Due + 5; // the check is late: the next step cannot count on it
+        Assert.True(_s.AnswerNext(13, 1));
+        await first;
+        var second = _s.Next(ctx).AsTask();
+        Assert.Equal(2, _timers.Count);
+        early.Job();
+        Assert.Equal(2, _timers.Count); // it added none
+        Assert.NotNull(_s.Current(13));
+        RunLastTimer();
+        Assert.Null(_s.Current(13));
+        Assert.Equal(ResultCode.SessionClosed, (await second).Code);
     }
 
     [Fact] // a timer of an earlier dialog does nothing to the next one

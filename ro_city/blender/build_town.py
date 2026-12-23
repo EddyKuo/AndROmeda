@@ -1,10 +1,17 @@
 """Build a town whose models nobody remade by hand.
 
 blender ... --python build_town.py -- SOURCE.glb PICTURES REFINED TEXTURES OUT.glb [--blend FILE.blend] [--made NAME=SOURCE.json ...]
+        [--walk MAP.walk] [--hand | --ground NAME]
 
 SOURCE.glb comes from ro_city_export, PICTURES and REFINED from refine_pictures.py, TEXTURES are the CC0 pictures of
 the hand-made models. --made lends the hand-made models of another town (its name and its <map>_source.json) to the
-same models here. Everything else goes through refine.py, the ground through ground.remake_town.
+same models here; a town's package may list in KEEP_MOVING the models whose original moving parts stay (to be refined)
+(Einbroch). Everything else goes through refine.py, the ground through ground.remake_town, or through the
+remake_ground(terrain, water, pictures) of a town's package: the one --ground NAME (or --town NAME) names (Morocc,
+Comodo, Alberta), or the map's own town when it is among --made and has one (Einbroch).
+--hand is for a town that is being remade by hand (its own --made comes first): the ground is then remade like the
+hand-made towns' (ground.remake, with the town's own rules) and, if its package says SCATTER = True, tufts and
+pebbles are scattered on it (TUFT_DENSITY candidates a square cell, scatter.DENSITY by default).
 """
 import argparse
 import collections
@@ -35,16 +42,21 @@ def borrow(objects, lent):
         town, source = entry.split("=", 1)
         paths = {e["model"] for e in json.loads(pathlib.Path(source).read_text(encoding="utf-8"))}
         models, plants, symmetric = towns.load(town)
+        # A town may keep the original moving parts of some models (its KEEP_MOVING): they stay to be refined.
+        keep = getattr(sys.modules.get(town), "KEEP_MOVING", set())
         mine = [o for o in left if o.get("ro_source") in paths]
         for makers, start in ((models, builder.Builder), (plants, Plant)):
-            todo = [o for o in mine if build_city.short_name(o) in makers]
-            for part in [o for o in todo if "ro_motion" in o]:  # the new one brings its own moving parts
-                bpy.data.objects.remove(part)
+            todo = [o for o in mine if build_city.maker_name(o, makers) is not None]
+            for part in [o for o in todo if "ro_motion" in o and build_city.short_name(o) not in keep]:
+                bpy.data.objects.remove(part)  # the new one brings its own moving parts
+            todo = [o for o in todo if _alive(o) and "ro_motion" not in o]
             gone = {o.name for o in todo if _alive(o)}
             mine = [o for o in mine if _alive(o) and o.name not in gone]
             placed = build_city.replace_models([bpy.data.objects[n] for n in gone], makers, symmetric, start)
             for n in gone:
                 bpy.data.objects[n]["ro_layer"] = "foliage" if start is Plant else "building"
+                if "ro_lamps" in bpy.data.objects[n].data:  # windows a town's maker lit (morocc/kit.py)
+                    bpy.data.objects[n]["ro_lamps"] = bpy.data.objects[n].data["ro_lamps"]
             print(f"TOWN {len(placed)} models of {town} in {sum(placed.values())} places", flush=True)
             left = [o for o in left if _alive(o) and o.name not in gone]
     return left
@@ -129,6 +141,18 @@ def renew(objects, pictures, walked=frozenset()):
     return made
 
 
+def own_ground(args):
+    """The package whose remake_ground() lays this map's ground: --ground's, else the map's own town's when it lends
+    models here (--made) and has one; None for ground.remake_town."""
+    if args.ground:
+        towns.load(args.ground)
+        return sys.modules[args.ground]
+    town = towns.of_file(args.source)
+    if town in (e.split("=", 1)[0] for e in args.made) and hasattr(sys.modules.get(town), "remake_ground"):
+        return sys.modules[town]
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ("source", "pictures", "refined", "textures", "out"):
@@ -136,6 +160,9 @@ def main():
     parser.add_argument("--blend")
     parser.add_argument("--made", action="append", default=[])
     parser.add_argument("--walk", help="the server's .walk file; models people stand on are never plants")
+    parser.add_argument("--hand", action="store_true", help="the town's ground as the hand-made towns' (see above)")
+    parser.add_argument("--ground", "--town", dest="ground",
+                        help="the town package whose remake_ground(terrain, water, pictures) lays the ground")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     started = time.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -152,7 +179,18 @@ def main():
     print(f"TOWN {len(walked)} models people stand on", flush=True)
     made = renew(left, pictures, walked)
     print(f"TOWN {len(made)} refined meshes, {sum(len(m.polygons) for m, _ in made.values() if m)} faces, {time.time() - started:.0f} s", flush=True)
-    ground.remake_town(by_layer["terrain"], pictures)
+    if args.hand:
+        town = towns.of_file(args.source)
+        ground.remake(by_layer["terrain"], by_layer["water"], town)
+        if getattr(sys.modules.get(town), "SCATTER", False):
+            import scatter
+            scatter.DENSITY = getattr(sys.modules[town], "TUFT_DENSITY", scatter.DENSITY)
+            scatter.scatter(by_layer["terrain"], [o for o in bpy.context.scene.objects if o.type == "MESH" and o.get("ro_layer") == "building"],
+                            by_layer["water"])
+    elif own_ground(args):
+        own_ground(args).remake_ground(by_layer["terrain"], by_layer["water"], pictures)
+    else:
+        ground.remake_town(by_layer["terrain"], pictures)
     print(f"TOWN ground, {time.time() - started:.0f} s", flush=True)
     bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     if args.blend:

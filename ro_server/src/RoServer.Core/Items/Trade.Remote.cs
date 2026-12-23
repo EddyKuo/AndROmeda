@@ -305,7 +305,7 @@ public static partial class Trade
             return;
         }
         s.InFlight = link;
-        var busy = NpcBusy(map, sd) || StorageState.Of(sd).Open;
+        var busy = CannotStart(map, sd);
         var afar = MayTradeFromAfar(map, sd);
         var aid = sd.AccountId;
 
@@ -372,7 +372,7 @@ public static partial class Trade
                 ts.ClearPartner();
                 Reply(AckResult.TooFar);
             }
-            else if (busy || NpcBusy(mb, tsd) || StorageState.Of(tsd).Open) // trade.cpp:152-162
+            else if (busy || CannotStart(mb, tsd)) // trade.cpp:152-162
             {
                 Response(tsd, TradeAck.Failed);
                 ts.DealLocked = 0;
@@ -982,10 +982,29 @@ public static partial class Trade
     /// <summary>
     /// The outcome a partner's changed but not yet settled side waits for (true committed), or null when there is none.
     /// No save of the player may be taken meanwhile: MapServer's autosave skips it, the map change save and the logout
-    /// save wait for it; EconomyCommit.Run refuses it.
+    /// save wait for it; EconomyCommit.Run and GuildStorage.Commit refuse it.
     /// </summary>
     public static Task<bool>? Unsettled(Player p) =>
         TradeState.Of(p).Link is { } l && l.Applied is not null && l.IsPartner(p.AccountId) && !l.PartnerSettled ? l.Outcome.Task : null;
+
+    /// <summary>
+    /// Runs job on the map's actor once no cross-map trade of p waits for its outcome there: at once, or after the trade's
+    /// own step (its post was queued before the outcome is told). A player who left the map meanwhile is not waited for;
+    /// the job looks at that. closed: the map's queue takes no more jobs. Call on the map's actor.
+    /// </summary>
+    internal static void WhenSettled(MapInstance map, Player p, Action job, Action? closed = null)
+    {
+        if (Unsettled(p) is not { } outcome || (p.Map ?? p.PendingMap) != map)
+        {
+            job();
+            return;
+        }
+        outcome.ContinueWith(_ =>
+        {
+            try { map.Actor.Post(() => WhenSettled(map, p, job, closed)); }
+            catch (InvalidOperationException) { closed?.Invoke(); }
+        }, TaskScheduler.Default);
+    }
 
     /// <summary>
     /// After a logout in the middle of a commit (MapServer.LeaveAsync, the player off every map and the outcome known):

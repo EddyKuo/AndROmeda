@@ -28,15 +28,119 @@ builder.PLAIN.update({
 
 TILE = 0.46  # cells a roof tile is wide
 
+# Roofs of real tiles (grade_west.py): a picture made of rows of tiles, each course of a roof shows one row.
+# name: (rows in the picture, its width in rows, tiles in one row across the picture or 0 if not known)
+ROOF_ATLAS = {"roof_clay": (8, 8.0, 12), "roof_slate": (24, 29.06, 0)}
+builder.MATERIALS.update({"roof_clay": (2, 0.95)})
+# The brown and orange roofs are the same clay, tinted (grade_west.py makes it as bright as the brighter of the two).
+# The old tiles were darkened at random, on average to about 0.8 of the picture; so are these. The last factor
+# was measured on screen: the photo's clay looks redder than the old picture at the same mean colour.
+_SCREEN = (0.88, 0.96, 0.98)
+builder.ALIAS.update({"roof_brown": ("roof_clay", tuple(a * b for a, b in zip((0.80 * 116 / 152, 0.80 * 84 / 88, 0.80), _SCREEN))),
+                      "roof_orange": ("roof_clay", tuple(a * b for a, b in zip((0.84, 0.84 * 84 / 88, 0.84 * 46 / 62), _SCREEN)))})
+builder.RELIEF.update({"castle_stone": 0.6})
+# Worn, rounded edges on stone and timber.
+builder.BEVEL.update({"castle_stone": 0.07, "carved": 0.05, "marble": 0.05, "cream_brick": 0.06, "church_stone": 0.07,
+                      "stone": 0.06, "lime_wall": 0.05, "timber": 0.035, "blocks": 0.06})
+
 
 # --- roofs ----------------------------------------------------------------
 
 def tiles(b, mat, corners, width=TILE, course=0.42, thick=0.07, seed=1, under="timber"):
-    """Small flat tiles in staggered courses over one flat slope.
+    """Tiles in courses over one flat slope.
 
     corners: a convex outline, counter-clockwise from outside, its first two
-    points the eave. Every tile is its own, so no two look the same.
+    points the eave. A roof with a picture of real tiles (ROOF_ATLAS) gets one
+    row of them in each course; others get every tile on its own.
     """
+    real = builder.ALIAS.get(mat, (mat,))[0]
+    if real in ROOF_ATLAS:
+        return courses(b, mat, ROOF_ATLAS[real], corners, course, thick * 1.2, seed, under)
+    return tile_by_tile(b, mat, corners, width, course, thick, seed, under)
+
+
+def courses(b, mat, atlas, corners, course, thick, seed, under):
+    """Each course one strip of the picture's rows, its lower edge standing proud of the course below."""
+    rows_in, across, count = atlas
+    p = [Vector(c) for c in corners]
+    side = (p[1] - p[0]).normalized()
+    out = side.cross(p[-1] - p[0]).normalized()
+    up = out.cross(side)
+    flat = [((q - p[0]).dot(side), (q - p[0]).dot(up)) for q in p]
+    top = max(v for _, v in flat)
+    rows = max(1, round(top / course))
+    high = top / rows
+    wide = high * across  # cells one width of the picture covers
+    tile = wide / count if count else 1.2
+    rng = random.Random(seed * 7919 + round(top * 100))
+    first = rng.randrange(rows_in)
+    start = rng.randrange(count) / count if count else rng.random()
+    kept = b.tint
+    saved = b.tint if isinstance(b.tint, tuple) else (b.tint,) * 3
+
+    def reach(v):
+        found = []
+        for (u0, v0), (u1, v1) in zip(flat, flat[1:] + flat[:1]):
+            if abs(v1 - v0) < 1e-6:
+                if abs(v - v0) < 1e-4:
+                    found += [u0, u1]
+            elif min(v0, v1) - 1e-6 <= v <= max(v0, v1) + 1e-6:
+                found.append(u0 + (u1 - u0) * (v - v0) / (v1 - v0))
+        return (min(found), max(found)) if found else (0, 0)
+
+    def at(u, v, lift):
+        return p[0] + side * u + up * v + out * lift
+
+    for row in range(rows):
+        v0, v1 = high * row, high * (row + 1)
+        (a0, c0), (a1, c1) = reach(v0 + 1e-5), reach(v1 - 1e-5)
+        j = (first + row) % rows_in
+        shift = start + (rng.randrange(count) / count if count else 0)  # whole tiles, so the joints stay staggered
+        band = (j / rows_in, (j + 1) / rows_in)
+        lift = thick * rng.uniform(0.9, 1.15)
+        # Cut at tile joints into lengths of about a cell and a half, so that tones can change along the course.
+        inner_low, inner_high = max(a0, a1), min(c0, c1)
+        step = tile * max(1, round(1.5 / tile))
+        cuts = [min(a0, a1)]
+        x = math.floor(inner_low / step) * step + step
+        while x < inner_high - 0.05:
+            if x > inner_low + 0.05:
+                cuts.append(x)
+            x += step
+        cuts.append(max(c0, c1))
+        for x0, x1 in zip(cuts, cuts[1:]):
+            l0, r0, l1, r1 = max(x0, a0), min(x1, c0), max(x0, a1), min(x1, c1)
+            if r0 - l0 < 0.01 and r1 - l1 < 0.01:
+                continue
+            r0, r1 = max(l0, r0), max(l1, r1)
+            # Broad changes of age over the roof, darker patches where soot and lichen sit.
+            soot = noise.noise(Vector((x0 * 0.3, v0 * 0.4, seed * 3.7)))
+            tone = rng.uniform(0.94, 1.04) * (0.94 + 0.16 * soot) * (0.80 if soot > 0.3 else 1.0)
+            b.tint = tuple(t * tone * k for t, k in zip(saved, (1, rng.uniform(0.97, 1.02), rng.uniform(0.95, 1.03))))
+
+            def uv(u, v):
+                return ((u / wide) + shift, band[0] + (band[1] - band[0]) * min(1, max(0, (v - v0) / high)))
+
+            spots = [(l0, v0, lift), (r0, v0, lift), (r1, v1, 0.01), (l1, v1, 0.01)]
+            if r1 - l1 < 0.01:
+                spots = spots[:3]
+            elif r0 - l0 < 0.01:
+                spots = [spots[0], spots[2], spots[3]]
+            b.face(mat, [at(*q) for q in spots], [uv(q[0], q[1]) for q in spots])
+            if r0 - l0 >= 0.01:  # the lower edge of the course, in its own shadow
+                b.tint = tuple(0.5 * t for t in b.tint)
+                b.face(mat, [at(l0, v0, -0.02), at(r0, v0, -0.02), at(r0, v0, lift), at(l0, v0, lift)],
+                       [uv(l0, v0), uv(r0, v0), (r0 / wide + shift, band[0] + 0.04 / rows_in), (l0 / wide + shift, band[0] + 0.04 / rows_in)])
+    b.tint = kept
+    if under:
+        b.face(under, [q - out * 0.1 for q in reversed(p)])
+        # A board along the eave, as thick as the tiles and the boarding under them.
+        a, c = reach(1e-5)
+        b.face(under, [at(a, 0, -0.16), at(c, 0, -0.16), at(c, 0, -0.02), at(a, 0, -0.02)])
+
+
+def tile_by_tile(b, mat, corners, width=TILE, course=0.42, thick=0.07, seed=1, under="timber"):
+    """Small flat tiles in staggered courses; every tile is its own, so no two look the same."""
     p = [Vector(c) for c in corners]
     across = (p[1] - p[0]).normalized()
     out = across.cross(p[-1] - p[0]).normalized()

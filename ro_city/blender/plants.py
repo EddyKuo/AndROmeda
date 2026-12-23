@@ -7,7 +7,7 @@ import math
 import random
 
 import bpy
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 
 import builder
 
@@ -117,42 +117,142 @@ def at_height(path, z):
     return Vector(path[-1])
 
 
-def pine(p, height, reach, pads, trunk, seed, cards=9, mat="pine"):
-    """A Chinese pine: a bent trunk and flat clouds of needles, wide below, small on top."""
-    p.rng = rng = random.Random(seed)
-    path = bent(rng, height * 0.93, height * 0.16, 7)
-    p.limb("pine_bark", path, [trunk * (1.35 if i == 0 else 1 - 0.1 * i) for i in range(8)], 9, 0.7)
-    for k in range(pads):
-        t = (k / max(1, pads - 1)) ** 0.9
-        z = height * (0.42 + 0.53 * t)
-        root = at_height(path, min(z - height * 0.05, height * 0.9))
-        a = k * 2.4 + rng.uniform(-0.3, 0.3)
-        long = reach * (1 - 0.8 * t) * rng.uniform(0.62, 0.86)
-        wide = reach * (0.42 - 0.12 * t)
-        tip = Vector((root.x + long * math.cos(a), root.y + long * math.sin(a), z))
-        p.limb("pine_bark", [root, root.lerp(tip, 0.55) - UP * 0.25, tip], [trunk * 0.42, trunk * 0.28, trunk * 0.1], 6, 0.6)
-        p.crown(mat, tip + UP * 0.25, (wide * 0.8, wide * 0.8, height * 0.04), cards, wide * 1.35, 0.25, 0.8, 0.45)
+def whorl(p, mat, centre, radius, droop, turn, normal, light, segments=10, rings=2):
+    """One layer of a conifer's branches: the leaf sheet bent into a low cone that hangs at its rim.
+
+    normal(point) and light(point) give the crown's own light, not the card's."""
+    rng = p.rng
+    rim = [radius * rng.uniform(0.86, 1.1) for _ in range(segments)]
+    rim.append(rim[0])
+    rows = [[(Vector(centre) + UP * droop * 0.15, (0.5, 0.5))]]
+    for j in range(1, rings + 1):
+        share, row = j / rings, []
+        for k in range(segments + 1):
+            a = turn + 2 * math.pi * k / segments
+            r = rim[k] * share
+            at = Vector(centre) + Vector((math.cos(a) * r, math.sin(a) * r, -droop * share ** 1.6))
+            row.append((at, (0.5 + 0.49 * share * math.cos(a - turn), 0.5 + 0.49 * share * math.sin(a - turn))))
+        rows.append(row)
+    tone = rng.uniform(0.86, 1.0)
+    tint = (tone, tone, tone * rng.uniform(0.9, 1.0))
+
+    def put(corners):
+        middle = sum((c[0] for c in corners), Vector()) / len(corners)
+        p.faces.append((mat, [c[0] for c in corners], [c[1] for c in corners], [normal(c[0]) for c in corners], (*tint, light(middle))))
+    for k in range(segments):
+        put([rows[0][0], rows[1][k], rows[1][k + 1]])
+    for j in range(1, rings):
+        for k in range(segments):
+            put([rows[j][k], rows[j + 1][k], rows[j + 1][k + 1], rows[j][k + 1]])
+
+
+PAD = 3.0  # widest spray of needles, cells: one leaf sheet over more than this looks soft from near by
+
+
+def conifer(p, mat, height, reach, low, layers, trunk, seed, lean=0.12, clumps=3, shape=0.9, belly=0.2, bark="pine_bark", fill=True):
+    """A pine or fir as the original draws it: a bare trunk, then layer over layer of hanging branches up to a point.
+
+    low is where the crown starts (share of the height); belly where it is widest; shape > 1 makes it more pointed.
+    Clumps hang off each layer's rim so that the outline is not a clean cone. Variants differ by seed."""
+    p.rng = rng = random.Random(seed * 7 + getattr(p, "variant", 0) * 131)
+    path = bent(rng, height * 0.97, height * lean, 7)
+    p.limb(bark, path, [trunk * (1.35 if i == 0 else 1 - 0.115 * i) for i in range(8)], 9, 0.7)
+    base, top = height * low, height * 0.98
+
+    def envelope(t):
+        return reach * min(1.0, 0.62 + 0.38 * t / belly) * ((1 - t) / (1 - belly)) ** shape if t > belly else \
+            reach * (0.62 + 0.38 * t / belly)
+
+    def axis(z):
+        return at_height(path, min(z, height * 0.96))
+
+    def normal(at):
+        middle = axis(at.z)
+        out = Vector((at.x - middle.x, at.y - middle.y, 0))
+        t = (at.z - base) / (top - base)
+        return (out.normalized() * 0.85 + UP * (0.45 + 0.6 * t)).normalized() if out.length > 1e-4 else UP
+
+    def light(at):
+        middle = axis(at.z)
+        t = max(0.0, min(1.0, (at.z - base) / (top - base)))
+        out = min(1.0, Vector((at.x - middle.x, at.y - middle.y)).length / max(0.5, envelope(t)))
+        return 0.42 + 0.58 * max(0.0, min(1.0, 0.25 + 0.5 * out + 0.35 * t))
+    for k in range(layers):
+        t = (k + rng.uniform(-0.25, 0.25)) / layers
+        t = max(0.0, min(0.97, t))
+        z = base + (top - base) * t
+        r = max(envelope(t), reach * 0.08)
+        middle = axis(z)
+        turn = rng.uniform(0, 2 * math.pi)
+        if t < 0.7:  # boughs that carry the layer, seen from below and between the layers
+            for i in range(3 if r > 2 else 2):
+                a = turn + 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / 3
+                d = Vector((math.cos(a), math.sin(a), 0))
+                tip = middle + d * r * 0.72 - UP * r * 0.12
+                p.limb(bark, [middle - UP * 0.15, middle.lerp(tip, 0.5) + UP * 0.05, tip], [trunk * 0.32, trunk * 0.2, trunk * 0.06], 5, 0.55)
+        segments = 10 if r > 2.2 else 7
+        if r <= PAD:
+            whorl(p, mat, middle + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)) * r * 0.06, r, r * 0.22, turn, normal, light, segments)
+        else:  # a wide layer is several sprays round the trunk, so the needles keep their size
+            whorl(p, mat, middle, r * 0.5, r * 0.1, turn, normal, light, 8)
+            count = max(3, round(2 * math.pi * r * 0.58 / PAD))
+            for i in range(count):
+                a = turn + 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / count
+                d = Vector((math.cos(a), math.sin(a), 0))
+                size = min(PAD, r * 0.5) * rng.uniform(0.9, 1.1)
+                whorl(p, mat, middle + d * (r - size) - UP * r * 0.1, size, size * 0.3, rng.uniform(0, 6.3), normal, light, 8)
+        if fill and r > 1.2:
+            whorl(p, mat, middle + UP * (top - base) / layers * 0.45, r * 0.72, r * 0.24, turn + 0.9, normal, light, 7, 1)
+        for i in range(clumps if r > 1.5 else 0):
+            a = turn + 2 * math.pi * (i + rng.uniform(0.1, 0.9)) / clumps
+            d = Vector((math.cos(a), math.sin(a), 0))
+            size = r * rng.uniform(0.38, 0.55)
+            whorl(p, mat, middle + d * r * rng.uniform(0.62, 0.82) - UP * r * rng.uniform(0.08, 0.18), size, size * 0.35,
+                  rng.uniform(0, 6.3), normal, light, 6, 1)
+    whorl(p, mat, axis(top) + UP * 0.2, reach * 0.12, reach * 0.12, 0.0, normal, light, 6, 1)
+
+
+def vary(seed):
+    """A turn about the trunk and a little more or less size, the same in every build."""
+    rng = random.Random(seed)
+    return Matrix.Rotation(rng.uniform(0, 2 * math.pi), 4, "Z") @ Matrix.Scale(rng.uniform(0.92, 1.07), 4)
+
+
+def kinds(n, turn=True):
+    """Marks a maker as having n variants and, with turn, a turn and size of its own in each place."""
+    def keep(function):
+        function.variants = n
+        if turn:
+            function.vary = vary
+        return function
+    return keep
 
 
 @stands_for("소나무")
+@kinds(4)
 def tall_pine(p):
-    pine(p, 15.5, 7.2, 12, 0.75, 3)
+    """The tall pine: a dense crown from a third of the way up, widest low down, 16 high and 15 across."""
+    conifer(p, "pine", 16.0, 6.4, 0.4, 12, 0.7, 3, lean=0.08, clumps=4, shape=0.95, belly=0.2)
 
 
 @stands_for("나무")
+@kinds(3)
 def garden_pine(p):
-    pine(p, 10.6, 5.6, 9, 0.6, 8, mat="jade_pine")
+    """The palace's old pines: a leaning trunk and fewer, heavier layers in clumps."""
+    conifer(p, "jade_pine", 10.8, 4.9, 0.36, 6, 0.6, 8, lean=0.25, clumps=5, shape=0.55, belly=0.35, fill=False)
 
 
 @stands_for("묘르닐_침엽수")
+@kinds(3)
 def small_pine(p):
-    pine(p, 7.4, 3.0, 7, 0.3, 5, 8, "jade_pine")
+    conifer(p, "jade_pine", 7.6, 2.7, 0.26, 8, 0.3, 5, lean=0.06, clumps=3, shape=1.0, belly=0.12)
 
 
 @stands_for("나무03")
+@kinds(3)
 def cedar(p):
     """A pointed conifer in tiers."""
-    p.rng = rng = random.Random(4)
+    p.rng = rng = random.Random(4 + 101 * getattr(p, "variant", 0))
     p.limb("bark", [(0, 0, -0.6), (0, 0, 3), (0, 0, 12.2)], [0.55, 0.42, 0.06], 8, 0.6)
     for k in range(9):
         t = k / 8
@@ -169,10 +269,14 @@ def cedar(p):
 
 def broad_tree(p, mat, height, trunk, crowns, seed, bark="bark", size=3.0):
     """A leafy tree. crowns: (x, y, z, radius across, radius up, cards)."""
-    p.rng = rng = random.Random(seed)
+    variant = getattr(p, "variant", 0)
+    p.rng = rng = random.Random(seed + 101 * variant)
     path = bent(rng, height * 0.7, height * 0.08)
     p.limb(bark, path, [trunk * (1.4 if i == 0 else 1 - 0.09 * i) for i in range(7)], 9, 0.65)
     for x, y, z, across, up, cards in crowns:
+        if variant:  # each variant moves its masses a little
+            x, y, z = x + rng.uniform(-0.5, 0.5), y + rng.uniform(-0.5, 0.5), z + rng.uniform(-0.4, 0.3)
+            across *= rng.uniform(0.9, 1.1)
         root = at_height(path, z * 0.62)
         tip = Vector((x, y, z))
         p.limb(bark, [root, root.lerp(tip, 0.6) + UP * 0.3, tip], [trunk * 0.5, trunk * 0.3, trunk * 0.1], 6, 0.5)
@@ -180,6 +284,7 @@ def broad_tree(p, mat, height, trunk, crowns, seed, bark="bark", size=3.0):
 
 
 @stands_for("나무02")
+@kinds(3)
 def round_tree(p):
     broad_tree(p, "broad", 12, 0.5, [(0, 0.2, 9.8, 2.4, 1.9, 18), (-2.6, -0.6, 7.8, 1.9, 1.4, 14), (2.5, 0.9, 7.2, 2.0, 1.3, 14),
                                      (0.4, -2.0, 7.4, 1.7, 1.2, 12), (-0.4, 2.2, 8.0, 1.7, 1.2, 11)], 6, size=3.6)
@@ -231,30 +336,35 @@ def leaf_floor(p):
 
 
 def shrub(p, mat, radius, height, cards, size, seed):
-    p.rng = rng = random.Random(seed)
+    variant = getattr(p, "variant", 0)
+    p.rng = rng = random.Random(seed + 101 * variant)
     for k in range(5):
-        a = 2 * math.pi * k / 5
-        r = radius * 0.5 if k else 0
+        a = 2 * math.pi * k / 5 + (rng.uniform(-0.4, 0.4) if variant else 0)
+        r = radius * (rng.uniform(0.4, 0.6) if variant else 0.5) if k else 0
         p.crown(mat, (r * math.cos(a), r * math.sin(a), height * rng.uniform(0.32, 0.48)), (radius * 0.55, radius * 0.55, height * 0.5),
                 cards // 5, size, 0.5, 0.3, 0.45)
 
 
 @stands_for("덤불02")
+@kinds(3)
 def bush(p):
     shrub(p, "bush", 4.4, 3.0, 65, 2.5, 21)
 
 
 @stands_for("덤불01")
+@kinds(3)
 def low_bush(p):
     shrub(p, "bush", 4.4, 2.4, 55, 2.4, 22)
 
 
 @stands_for("나무06")
+@kinds(3)
 def red_shrub(p):
     shrub(p, "maple", 3.5, 2.9, 60, 2.0, 23)
 
 
 @stands_for("나무05")
+@kinds(3)
 def gold_shrub(p):
     shrub(p, "ginkgo", 3.5, 2.9, 60, 2.0, 24)
 

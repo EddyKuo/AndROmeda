@@ -108,10 +108,15 @@ struct TuftChunk {
 
 // Something that shines by night: a fire, or a few lit windows.
 struct Lamp {
-    static constexpr float fire_reach = 95, window_reach = 55;
+    // A lamp post holds its light high: its pool on the ground reaches further than a brazier's.
+    static constexpr float fire_reach = 95, glass_reach = 115, window_reach = 55;
     Vec3 position{};
     float radius = 48;
-    bool fire = false;
+    bool fire = false;  // shines all round: a lamp or a fire; else a window
+    bool flame = false; // an open flame (brazier, torch, campfire) that flickers; a lamp behind glass burns steady
+    // What the light comes through or from, where it is not glass or a fire's flames (lamp_light.hpp
+    // kind_of): a window or a lantern of paper, a bed of coals, a candle.
+    enum class Source : std::uint8_t { usual, paper, coals, candle } source = Source::usual;
     Vec3 facing{}; // the way a window looks; a fire shines all round
     std::optional<Vec3> tint; // a light the map itself places, in its own colour; it shines all round
 };
@@ -121,6 +126,12 @@ struct Lamp {
 struct OwnLight {
     Vec3 toward_light{0, 1, 0};
     Vec3 diffuse{1, 1, 1}, ambient{0.3f, 0.3f, 0.3f};
+    float glow = 1; // how strongly the lamps burn
+};
+// One colour a ground cell (r, g, b, 255) of the original map, row by row to the north.
+struct CellColors {
+    int width = 0, height = 0;
+    std::vector<unsigned char> values;
 };
 // Which lamps reach each square of the town, so that all of them can shine and
 // a pixel still asks only a few. Slot s of square (x, z) is at
@@ -139,6 +150,17 @@ struct Shore {
     int width = 0, height = 0;
     float x = 0, z = 0, size_x = 1, size_z = 1;
     std::vector<float> values;
+    // The current over the same ground at half the cells (river.hpp current()):
+    // velocity x, z in units a second, white water 0..1, and 0; four a cell.
+    // Empty where the water lies still.
+    int flow_width = 0, flow_height = 0;
+    std::vector<float> flow;
+};
+// Water that springs on high ground and runs down the ground's lowest way into
+// the water layer (river.hpp fall_from()).
+struct Fall {
+    std::vector<Vec3> path; // its middle from the spring to the water, world units
+    float width = 10;
 };
 
 struct City {
@@ -150,7 +172,17 @@ struct City {
     std::vector<TuftChunk> tuft_chunks;
     std::vector<Lamp> lamps;
     std::optional<OwnLight> own_light; // set: no sun, no sky and no weather
+    std::optional<Vec3> tint;          // the colour of the light in the open: a town under smog
+    float day_dim = 1;                 // what its light by day is multiplied with; the night stays
+    float day_vivid = 1;               // how rich its colours are by day: 1 as the hour's tone leaves them, 0 grey
+    Vec3 basin_color{1, 1, 1};         // what the water in basins is multiplied with
+    CellColors floor_light;            // the coloured light painted on the ground (.gnd lightmaps); empty for most
+    float floor_over = 0;              // 1: laid over the finished ground as the original does, so that it shows by day
+    CellColors tile_color;             // what the ground tops are multiplied with, linear over 1.5, as sRGB
     Shore shore;
+    // Where water springs: the water layer's ro_springs, "x y width;..." in cells (x east, y north).
+    std::vector<Vec3> springs; // x, z, width in world units
+    std::vector<Fall> falls;
     Vec3 low{}, high{};
 
     [[nodiscard]] std::size_t triangles() const; // with repeats

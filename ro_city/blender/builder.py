@@ -38,8 +38,21 @@ PLAIN = {  # no picture: colour, roughness, metallic
     "rope": ((0.20, 0.14, 0.07), 1, 0), "cap_blue": ((0.02, 0.028, 0.09), 1, 0),
     "cloth_purple": ((0.16, 0.06, 0.24), 1, 0), "pumpkin": ((0.62, 0.21, 0.025), 0.6, 0), "apple": ((0.55, 0.035, 0.02), 0.4, 0),
     "chili": ((0.50, 0.02, 0.012), 0.45, 0), "sweet_potato": ((0.36, 0.06, 0.07), 0.8, 0),
+    "bright_steel": ((0.55, 0.55, 0.51), 0.45, 0.1), "worn_steel": ((0.30, 0.31, 0.30), 0.55, 0.1),
+    "old_bronze": ((0.12, 0.095, 0.06), 0.5, 0.2), "shaft_orange": ((0.40, 0.15, 0.04), 0.7, 0), "shaft_tan": ((0.36, 0.23, 0.10), 0.8, 0),
+    "shaft_brown": ((0.18, 0.09, 0.035), 0.8, 0),
     "leaf_green": ((0.07, 0.17, 0.035), 0.8, 0), "fish": ((0.34, 0.40, 0.45), 0.3, 0.2), "water_still": ((0.05, 0.13, 0.15), 0.1, 0),
 }
+# A town may show a material as another one under a tint: name -> (the material used, (red, green, blue)).
+ALIAS = {}
+# A town may round the edges of boxes: material -> width of the bevel in cells (none by default).
+BEVEL = {}
+# A town may make a material's relief weaker or stronger: material -> strength (1 by default).
+RELIEF = {}
+# A town may dirty the feet of upright faces: material -> how dark at the ground, 0..1 (none by default).
+# GRIME_COLOUR is the dirt's tint at full strength; it fades out up to GRIME_HEIGHT cells.
+GRIME = {}
+GRIME_COLOUR, GRIME_HEIGHT = (0.58, 0.52, 0.42), 1.6
 CUT_OUT = {"pine", "jade_pine", "cedar", "broad", "ginkgo", "maple", "bamboo_leaf", "bush", "grass", "lily"}
 _folder = pathlib.Path(".")
 
@@ -87,6 +100,7 @@ def material(name):
         links.new(cut.outputs[0], shader.inputs["Alpha"])
     if (_folder / f"{name}_normal.jpg").exists():
         bump = nodes.new("ShaderNodeNormalMap")
+        bump.inputs["Strength"].default_value = RELIEF.get(name, 1.0)
         links.new(picture(_folder / f"{name}_normal.jpg", False).outputs["Color"], bump.inputs["Color"])
         links.new(bump.outputs["Normal"], shader.inputs["Normal"])
     if (_folder / f"{name}_arm.jpg").exists():
@@ -167,7 +181,44 @@ class Builder:
         """Corners run counter-clockwise seen from outside."""
         if uvs is None:
             uvs = self.flat_uvs(mat, points)
-        self.faces.append((mat, [self.at @ Vector(p) for p in points], uvs, self.tint))
+        tint = self.tint
+        dirt = GRIME.get(mat, 0)
+        if mat in ALIAS:
+            mat, by = ALIAS[mat]
+            tint = tuple(t * k for t, k in zip(tint if isinstance(tint, tuple) else (tint,) * 3, by))
+        points = [self.at @ Vector(p) for p in points]
+        if dirt:
+            return self.dirty(mat, points, uvs, tint, dirt)
+        self.faces.append((mat, points, uvs, tint))
+
+    def dirty(self, mat, points, uvs, tint, dirt):
+        """An upright face cut into bands near the ground, each corner darker the lower it is."""
+        normal = (points[1] - points[0]).cross(points[2] - points[0])
+        for k in range(3, len(points)):
+            if normal.length > 1e-9:
+                break
+            normal = (points[1] - points[0]).cross(points[k] - points[0])
+        low = min(p.z for p in points)
+        if normal.length < 1e-9 or abs(normal.normalized().z) > 0.6 or low > GRIME_HEIGHT:
+            self.faces.append((mat, points, uvs, tint))
+            return
+        tone = tint if isinstance(tint, tuple) else (tint,) * 3
+        cuts = [z for z in (0.3, 0.7, 1.1, GRIME_HEIGHT) if low < z < max(p.z for p in points)]
+        pieces = [(points, [Vector(uv) for uv in uvs])]
+        for z in cuts:
+            cut = []
+            for poly, uv in pieces:
+                for keep in (lambda h: h <= z, lambda h: h >= z):
+                    part = clip(poly, uv, z, keep)
+                    if len(part[0]) >= 3:
+                        cut.append(part)
+            pieces = cut
+        for poly, uv in pieces:
+            corners = []
+            for p in poly:
+                k = dirt * (1 - min(1.0, max(0.0, p.z) / GRIME_HEIGHT)) ** 1.6
+                corners.append(tuple(t * (1 - k + k * g) for t, g in zip(tone, GRIME_COLOUR)))
+            self.faces.append((mat, poly, [tuple(v) for v in uv], corners))
 
     @staticmethod
     def flat_uvs(mat, points):
@@ -187,6 +238,9 @@ class Builder:
 
     def box(self, mat, low, high, bottom=False, top=True, grain=None):
         (x0, y0, z0), (x1, y1, z1) = low, high
+        w = BEVEL.get(mat, 0) and min(BEVEL[mat], 0.22 * min(abs(x1 - x0), abs(y1 - y0), abs(z1 - z0)))
+        if w > 0.012:
+            return self.bevelled_box(mat, low, high, bottom, top, grain, w)
         p = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
              (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
         sides = [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
@@ -198,6 +252,40 @@ class Builder:
             points = [p[i] for i in side]
             uvs = self.flat_uvs(mat, points)
             self.face(mat, points, [(v, u) for u, v in uvs] if grain == "turn" else uvs)
+
+    def bevelled_box(self, mat, low, high, bottom, top, grain, w):
+        """box() with its edges cut off at 45 degrees, w wide; the cut faces are a little lighter, as worn edges are."""
+        (x0, y0, z0), (x1, y1, z1) = (min(a, b) for a, b in zip(low, high)), (max(a, b) for a, b in zip(low, high))
+        mid = Vector(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+        za, zb = z0 + (w if bottom else 0), z1 - (w if top else 0)
+        xa, xb, ya, yb = x0 + w, x1 - w, y0 + w, y1 - w
+        faces = [  # the sides, then the caps
+            [(xa, y0, za), (xb, y0, za), (xb, y0, zb), (xa, y0, zb)], [(x1, ya, za), (x1, yb, za), (x1, yb, zb), (x1, ya, zb)],
+            [(xb, y1, za), (xa, y1, za), (xa, y1, zb), (xb, y1, zb)], [(x0, yb, za), (x0, ya, za), (x0, ya, zb), (x0, yb, zb)]]
+        worn = [  # the upright edges
+            [(xb, y0, za), (x1, ya, za), (x1, ya, zb), (xb, y0, zb)], [(x1, yb, za), (xb, y1, za), (xb, y1, zb), (x1, yb, zb)],
+            [(xa, y1, za), (x0, yb, za), (x0, yb, zb), (xa, y1, zb)], [(x0, ya, za), (xa, y0, za), (xa, y0, zb), (x0, ya, zb)]]
+        for cap, z, inner in ((top, z1, zb), (bottom, z0, za)):
+            if not cap:
+                continue
+            faces.append([(xa, ya, z), (xb, ya, z), (xb, yb, z), (xa, yb, z)])
+            ring = [(xa, y0), (xb, y0), (x1, ya), (x1, yb), (xb, y1), (xa, y1), (x0, yb), (x0, ya)]
+            inside = [(xa, ya), (xb, ya), (xb, ya), (xb, yb), (xb, yb), (xa, yb), (xa, yb), (xa, ya)]
+            for i in range(8):
+                j = (i + 1) % 8
+                p, q, r, t = (*ring[i], inner), (*ring[j], inner), (*inside[j], z), (*inside[i], z)
+                worn.append([p, q, r] if inside[i] == inside[j] else [p, q, r, t])
+        saved = self.tint
+        for group, tone in ((faces, 1.0), (worn, 1.1)):
+            self.tint = tuple(t * tone for t in saved) if isinstance(saved, tuple) else saved * tone
+            for points in group:
+                v = [Vector(p) for p in points]
+                normal = (v[1] - v[0]).cross(v[2] - v[0])
+                if normal.dot(sum(v, Vector()) / len(v) - mid) < 0:
+                    points = points[::-1]
+                uvs = self.flat_uvs(mat, points)
+                self.face(mat, points, [(v_, u) for u, v_ in uvs] if grain == "turn" else uvs)
+        self.tint = saved
 
     def beam(self, mat, a, b, width, height):
         """A straight bar between two points, its sides upright."""
@@ -281,8 +369,11 @@ class Builder:
             polygons.append(list(range(first, first + len(corners))))
             indices.append(slots.setdefault(mat, len(slots)))
             uvs.extend(value for pair in uv for value in pair)
-            tone = tint if isinstance(tint, tuple) else (tint, tint, tint)
-            tints.extend(value for _ in corners for value in (*tone, 1.0))
+            if isinstance(tint, list):  # a tint for each corner
+                tints.extend(value for tone in tint for value in (*tone, 1.0))
+            else:
+                tone = tint if isinstance(tint, tuple) else (tint, tint, tint)
+                tints.extend(value for _ in corners for value in (*tone, 1.0))
         mesh.from_pydata(points, [], polygons)
         for mat in slots:
             mesh.materials.append(material(mat))
@@ -300,6 +391,21 @@ class Builder:
         if shade:
             darken_corners(mesh, seed)
         return mesh
+
+
+def clip(points, uvs, z, keep):
+    """The part of a flat polygon where keep(height) holds, cut at height z; uvs follow."""
+    out, out_uv = [], []
+    for i, (p, uv) in enumerate(zip(points, uvs)):
+        q, quv = points[(i + 1) % len(points)], uvs[(i + 1) % len(points)]
+        if keep(p.z):
+            out.append(p)
+            out_uv.append(uv)
+        if (p.z - z) * (q.z - z) < 0:
+            f = (z - p.z) / (q.z - p.z)
+            out.append(p.lerp(q, f))
+            out_uv.append(uv.lerp(quv, f))
+    return out, out_uv
 
 
 def darken_corners(mesh, seed=1, rays=20, reach=3.5, strength=0.85, blocks=lambda polygon: True):

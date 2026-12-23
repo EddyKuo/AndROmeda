@@ -226,7 +226,6 @@ public static class Storage
     /// <summary>clif_storagelist: ZC_INVENTORY_START / ITEMLIST_NORMAL / ITEMLIST_EQUIP / END with type 2.</summary>
     private static void SendList(Player p, GameData data, StorageState st)
     {
-        p.Send(new ZcInventoryStart { InvType = InvTypeStorage, InvName = Encoding.Latin1.GetBytes(Name) });
         var normal = new List<NormalitemInfo>();
         var equip = new List<EquipitemInfo>();
         foreach (var it in st.Items.OrderBy(i => i.Index))
@@ -250,19 +249,25 @@ public static class Storage
                     Flag = (byte)((it.Identify ? 1 : 0) | (it.Favorite ? 2 : 0)),
                 });
         }
-        SendItems(p, normal, equip);
-        p.Send(new ZcInventoryEnd { InvType = InvTypeStorage, Flag = 0 });
+        SendList(p, Name, normal, equip);
     }
 
     /// <summary>
-    /// The two item lists, in parts: a packet's length is 16 bits, so one holds 963 equipment entries. The client adds
-    /// them up until ZC_INVENTORY_END. Up to MAX_STORAGE (600) it is one packet each, as in rathena.
+    /// The window's list from ZC_INVENTORY_START to ZC_INVENTORY_END, the two item lists in parts: a packet's length is 16
+    /// bits, so one holds 963 equipment entries. The client adds them up until the end. Up to MAX_STORAGE (600) it is one
+    /// packet each, as in rathena. Sent as one answer: 20,000 equipments are more than a connection may have waiting
+    /// otherwise (code review R8-1).
     /// </summary>
-    internal static void SendItems(Player p, List<NormalitemInfo> normal, List<EquipitemInfo> equip)
+    internal static void SendList(Player p, string name, List<NormalitemInfo> normal, List<EquipitemInfo> equip)
     {
         const int part = 900;
-        foreach (var items in normal.Chunk(part)) p.Send(new ZcInventoryItemlistNormal { InvType = InvTypeStorage, Items = [.. items] });
-        foreach (var items in equip.Chunk(part)) p.Send(new ZcInventoryItemlistEquip { InvType = InvTypeStorage, Items = [.. items] });
+        p.SendBulk(
+        [
+            new ZcInventoryStart { InvType = InvTypeStorage, InvName = Encoding.Latin1.GetBytes(name) },
+            .. normal.Chunk(part).Select(items => new ZcInventoryItemlistNormal { InvType = InvTypeStorage, Items = [.. items] }),
+            .. equip.Chunk(part).Select(items => new ZcInventoryItemlistEquip { InvType = InvTypeStorage, Items = [.. items] }),
+            new ZcInventoryEnd { InvType = InvTypeStorage, Flag = 0 },
+        ]);
     }
 
     internal static Equipslotinfo Slot(InventoryItem it) =>

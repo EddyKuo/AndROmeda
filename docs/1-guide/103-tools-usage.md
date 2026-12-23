@@ -678,6 +678,8 @@ ro_grf_tool verify  ARCHIVE.grf [VIRTUAL_PATH]
 ro_grf_tool extract ARCHIVE.grf VIRTUAL_PATH OUTPUT
 ro_grf_tool pack    OUTPUT.grf DIRECTORY [--prefix PREFIX] [--version 0x300|0x200] [--level 0-9]
 ro_grf_tool pack    OUTPUT.grf --list FILE [--version 0x300|0x200] [--level 0-9]
+ro_grf_tool replace ARCHIVE.grf DIRECTORY|--list FILE [--prefix PREFIX] [--level 0-9] [--add]
+ro_grf_tool undo    ARCHIVE.grf
 ro_grf_tool map-textures --grf ARCHIVE.grf [--grf ...] (--map NAME [--map ...] | --all-maps) [--extract DIRECTORY] [--per-map FILE]
 ```
 
@@ -685,9 +687,10 @@ ro_grf_tool map-textures --grf ARCHIVE.grf [--grf ...] (--map NAME [--map ...] |
 | --- | --- |
 | `info` | 印出 GRF 版本與檔案數；有格式壞掉而略過的項目、或檔名不是 CP949 的（保留成 `%XX` 跳脫）也會列出數量 |
 | `list` | 每行印一個 GRF 內路徑，可以接 `findstr`／`grep` 過濾 |
-| `verify` | 不給路徑時，把每個檔案都解壓一次，印出「N verified, M failed」，失敗的寫到 stderr；給路徑時只驗那一個並印出大小 |
+| `verify` | 不給路徑時，把每個檔案都解壓一次，印出「N verified, M failed」，失敗的寫到 stderr；給路徑時只驗那一個並印出大小。最多用 8 個執行緒，37 GB 的 `city.grf` 在傳統硬碟上約 8 分鐘（2026-12-22） |
 | `extract` | 把一個檔案解出到 `OUTPUT`。`OUTPUT` 已經存在時會拒絕，不會覆蓋 |
 | `pack` | 把 `DIRECTORY` 底下所有檔案（含子資料夾）打包成 `OUTPUT.grf`，或依 `--list` 清單打包。說明見下方 |
+| `replace`、`undo` | 只換掉 GRF 裡指定的檔案，不重寫其他檔案；`undo` 退回上一次 `replace`。說明見 [§6.1.1](#611-replace只換指定的檔案) |
 | `map-textures` | 列出地圖用到的材質，可順便解出。說明見 [§6.3](#63-map-textures列出並解出地圖材質) |
 
 GRF 內路徑的寫法跟 `list` 印出來的一樣，用正斜線，例如 `data/sprite/인간족/몸통/남/검사_남.spr`。參數可以直接打韓文，程式會用 UTF-8 處理。
@@ -734,6 +737,22 @@ ro_grf_tool.exe pack hd.grf --list hd_list.txt
 ```
 
 格式細節（標頭、檔案表、各欄位依據）寫在 `ro_core/src/grf_writer.cpp` 開頭的註解。
+
+#### 6.1.1 `replace`：只換指定的檔案
+
+2026-12-22 加入。大型 GRF（例如 37 GB 的 `city.grf`）只改幾個檔案時，不用整包重打。`DIRECTORY`、`--list`、`--prefix`、`--level` 的用法跟 `pack` 一樣。
+
+- 新資料和新的檔案表接在檔尾，寫進磁碟後才改檔頭。改檔頭之前中斷的話，原本的 GRF 仍然讀得到；程式自己出錯停下時，會把檔案截回原本的大小。
+- 寫完會把換掉的檔案讀回來，跟磁碟上的來源逐位元組比對。
+- 路徑不在 GRF 裡時拒絕，避免打錯字。真的要新增檔案時加 `--add`。
+- 被換掉的舊資料留在檔案裡佔空間。換過很多次、想縮小時，再用 `pack` 重打一次。
+- 每次會寫一個 `ARCHIVE.grf.undo`（舊檔頭和舊大小），`undo` 靠它還原，只能退回最近一次。GRF 後來又變過時，`undo` 會拒絕。
+- 其他程式開著這個 GRF 時（例如 `ro_client`），Windows 上無法寫入，要先關掉。
+
+```bat
+ro_grf_tool.exe replace city.grf --list changed.txt
+ro_grf_tool.exe undo city.grf
+```
 
 ### 6.2 HD 材質包：打包後給 `ro_client` 讀
 

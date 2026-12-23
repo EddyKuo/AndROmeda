@@ -9,6 +9,7 @@
 //   thread with a blocking query); a failed write is logged and the stock in memory stays.
 // - fromsql + the parse-time writes + checkall run once after the NPCs are registered (Start), in that order
 //   of effect: the script's items are written, then the rows read before were applied back and written.
+using RoServer.Core.Primitives;
 using RoServer.Core.Units;
 using RoServer.Core.World;
 
@@ -53,48 +54,36 @@ public sealed class MemoryMarketShopStore : IMarketShopStore
 
 public static class NpcMarket
 {
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameWorld, Writer> Writers = new();
-
-    private sealed class Writer
-    {
-        private Task _last = Task.CompletedTask;
-        private readonly Lock _gate = new();
-
-        public void Run(Func<Task> write, Action<string> log)
-        {
-            lock (_gate)
-                _last = _last.ContinueWith(async _ =>
-                {
-                    try { await write().ConfigureAwait(false); }
-                    catch (Exception e) { log($"npc_market: write failed: {e.Message}"); }
-                }, TaskScheduler.Default).Unwrap();
-        }
-
-        public Task Flush() { lock (_gate) return _last; }
-    }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameWorld, WriteQueue> Writers = new();
 
     /// <summary>Where market writes are reported when they fail.</summary>
     public static Action<string> Log { get; set; } = static m => Console.Error.WriteLine(m);
 
-    private static Writer Of(GameWorld w) => Writers.GetValue(w, _ => new Writer());
+    private static WriteQueue Of(GameWorld w) => Writers.GetValue(w, _ => new WriteQueue());
+
+    /// <summary>Every write here replaces or deletes a row by its key, so one that failed may run again.</summary>
+    private const int WriteAttempts = 3;
+
+    private static void Queue(GameWorld w, Func<Task> write) =>
+        Of(w).Run(write, e => Log($"npc_market: write failed: {e.Message}"), WriteAttempts);
 
     /// <summary>npc_market_tosql: REPLACE the row of one item.</summary>
     public static void ToSql(GameWorld w, Npc nd, NpcShopItem it)
     {
         if (w.MarketShops is not { } store) return;
         var row = new MarketShopRow(nd.ExName, it.ItemId, it.Price, it.Qty, it.Flag);
-        Of(w).Run(() => store.SaveAsync(row), Log);
+        Queue(w, () => store.SaveAsync(row));
     }
 
     /// <summary>npc_market_delfromsql_.</summary>
     public static void DelFromSql(GameWorld w, string exName, int? itemId)
     {
         if (w.MarketShops is not { } store) return;
-        Of(w).Run(() => store.DeleteAsync(exName, itemId), Log);
+        Queue(w, () => store.DeleteAsync(exName, itemId));
     }
 
-    /// <summary>Waits for the queued writes (shutdown, tests).</summary>
-    public static Task FlushAsync(GameWorld w) => Of(w).Flush();
+    /// <summary>Waits for the queued writes (shutdown, tests); returns how many were lost since the start.</summary>
+    public static Task<long> FlushAsync(GameWorld w) => Of(w).DrainAsync();
 
     /// <summary>
     /// npc_market_fromsql, the writes of npc_parse_shop and npc_market_checkall after the NPCs are registered:

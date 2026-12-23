@@ -76,6 +76,49 @@ public sealed class NpcMarketShopTests : IDisposable
     }
 
     /// <summary>
+    /// pc_close_npc (pc.cpp:9746) clears npc_shopid; the marketshop's trading flag and the barter flags go too, so a player
+    /// raised where they died can talk to an NPC again (code review R8-4b; 426 §7).
+    /// </summary>
+    [Theory]
+    [InlineData("market")]
+    [InlineData("barter")]
+    [InlineData("shop")]
+    public void DyingClosesTheShopWindows(string kind)
+    {
+        var p = _w.AddPlayer("Die" + kind);
+        var st = NpcPlayerState.Of(p);
+        switch (kind)
+        {
+            case "market":
+                AddShop("die_market", NpcShopType.MarketShop, "-", new NpcShopItem(501, 50, 5));
+                Assert.True(_w.Api.Unit.CallShop(TestWorld.Npc(p), "die_market", 0).Ok);
+                Assert.True(TradeState.Of(p).Trading);
+                break;
+            case "barter":
+                (st.ShopId, st.BarterOpen, st.BarterExtendedOpen) = (12345, true, true);
+                break;
+            default:
+                AddShop("die_shop", NpcShopType.Shop, "-", new NpcShopItem(501, 50, -1));
+                Assert.True(_w.Api.Unit.CallShop(TestWorld.Npc(p), "die_shop", 0).Ok);
+                break;
+        }
+        Assert.NotEqual(0, st.ShopId);
+        Assert.True(OnMap(_ => NpcClick.CantAct2(p)));
+        OnMap(m => { Core.Battle.Combat.PcDead(m, p, null); return 0; });
+        Assert.Equal((0, false, false, false), (st.ShopId, st.BarterOpen, st.BarterExtendedOpen, TradeState.Of(p).Trading));
+        Assert.False(OnMap(_ => NpcClick.CantAct2(p)));
+    }
+
+    [Fact] // a trade between players is not a shop window: its flag stays
+    public void ClosingTheShopWindowsLeavesATradeAlone()
+    {
+        var p = _w.AddPlayer("DieTrade");
+        (TradeState.Of(p).Trading, TradeState.Of(p).PartnerId) = (true, 99);
+        OnMap(m => { NpcShops.CloseWindows(m, p); return 0; });
+        Assert.True(TradeState.Of(p).Trading);
+    }
+
+    /// <summary>
     /// Two lines of one limited item that together exceed the stock: rathena pays, gives the first line and then stops
     /// (npc.cpp:2898-2905); here the stock is checked for the whole list before anything is paid (刻意不同).
     /// </summary>

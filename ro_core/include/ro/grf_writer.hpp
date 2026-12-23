@@ -44,9 +44,19 @@ struct GrfWriteSummary {
 // disk as it is added; only the file table is kept in memory. The archive is
 // written to OUTPUT.partial and renamed by finish(); a writer destroyed
 // without finish() removes the partial file. The output must not exist.
+//
+// GrfWriter::append(ARCHIVE) adds to and replaces entries of an archive that
+// exists, without writing the others again: the new data and a new table go
+// after the end of the file, and the header is pointed at them last, so until
+// then the archive is the old one. A writer destroyed without finish() cuts
+// the file back to its old size. The replaced data stays as unused bytes.
+// finish() leaves ARCHIVE.undo for undo_grf_append.
 class GrfWriter {
 public:
     GrfWriter(std::filesystem::path output, GrfWriteOptions options = {});
+    // 0x200 and 0x300. Throws when another program has the archive open (Windows)
+    // or two of its entries have the same key (pack such an archive again).
+    [[nodiscard]] static GrfWriter append(std::filesystem::path archive, int level = 6);
     ~GrfWriter();
     GrfWriter(const GrfWriter&) = delete;
     GrfWriter& operator=(const GrfWriter&) = delete;
@@ -57,6 +67,7 @@ public:
     // in the file as unused bytes.
     bool add(std::string raw_name, std::span<const std::byte> data);
     bool add_file(std::string raw_name, const std::filesystem::path& source);
+    [[nodiscard]] bool contains(std::string_view raw_name) const;
 
     GrfWriteSummary finish();
 
@@ -64,9 +75,13 @@ private:
     struct Entry {
         std::string name;
         std::uint32_t packed;
+        std::uint32_t aligned;
         std::uint32_t decoded;
+        std::uint8_t flags;
         std::uint64_t offset; // relative to the end of the 46-byte header
     };
+    struct Append {};
+    GrfWriter(Append, std::filesystem::path archive, int level);
     template<class Reader>
     bool add_stream(std::string raw_name, Reader&& next_chunk);
 
@@ -77,7 +92,14 @@ private:
     std::vector<Entry> entries_;
     std::unordered_map<std::string, std::size_t> by_key_;
     std::size_t replaced_ = 0;
+    std::string old_header_; // append: the header the archive has until finish()
+    std::uint64_t old_size_ = 0;
     bool finished_ = false;
 };
+
+// Takes the last GrfWriter::append back: the old header is written again and
+// the file cut to its old size. Throws, changing nothing, when ARCHIVE.undo is
+// missing or the archive is not the one that append left.
+void undo_grf_append(const std::filesystem::path& archive);
 
 } // namespace ro

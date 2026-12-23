@@ -30,6 +30,7 @@
 // guild's instance map, @noask, a clan member can't be invited (or create a guild by packet), @changegm
 // (ChangeGmCommand) and the WoE refusal of a master change.
 using RoServer.Core.Data;
+using RoServer.Core.Primitives;
 using RoServer.Core.Units;
 using RoServer.Core.World;
 using RoServer.Protocol;
@@ -48,7 +49,7 @@ public sealed partial class GuildService(GameWorld world)
 
     private readonly Dictionary<int, Guild> _guilds = new();          // int_guild.cpp guild_db (and guild.cpp guild_db: MapKnown)
     private readonly Dictionary<int, (int GuildId, int AccountId, long Exp)> _expCache = new(); // guild_expcache_db by char id
-    private Task _writes = Task.CompletedTask;
+    private readonly WriteQueue _writes = new();
 
     /// <summary>Where guilds are saved; the host sets its PostgreSQL store, tests keep the in-memory one.</summary>
     public IGuildStore Store { get; set; } = new MemoryGuildStore();
@@ -81,32 +82,18 @@ public sealed partial class GuildService(GameWorld world)
         lock (Sync) return read();
     }
 
-    /// <summary>Waits until every write queued so far reached the store.</summary>
-    public Task FlushAsync()
-    {
-        lock (Sync) return _writes;
-    }
+    /// <summary>Waits until every queued write reached the store; returns how many were lost since the start.</summary>
+    public Task<long> FlushAsync() => _writes.DrainAsync();
 
     /// <summary>inter_guild_tosql: a snapshot now, the write later (in order).</summary>
     private void Persist(Guild g)
     {
         var snap = GuildSnapshot.Of(g);
         var store = Store;
-        _writes = _writes.ContinueWith(async _ =>
-        {
-            try { await store.SaveAsync(snap); }
-            catch (Exception e) { OnError(e); }
-        }, TaskScheduler.Default).Unwrap();
+        Background(() => store.SaveAsync(snap));
     }
 
-    private void Background(Func<Task> write)
-    {
-        _writes = _writes.ContinueWith(async _ =>
-        {
-            try { await write(); }
-            catch (Exception e) { OnError(e); }
-        }, TaskScheduler.Default).Unwrap();
-    }
+    private void Background(Func<Task> write) => _writes.Run(write, e => OnError(e));
 
     internal static void OnActor(Player p, Action<MapInstance> job)
     {

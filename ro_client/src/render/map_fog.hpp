@@ -23,6 +23,11 @@ struct MapFog {
 // number, or with near >= far, are skipped (review client#34).
 [[nodiscard]] std::optional<MapFog> parse_map_fog(std::string_view table, std::string_view map_name);
 
+// Whether the haze has a colour of its own: more than white, grey or a hint.
+[[nodiscard]] bool has_color(const MapFog& fog);
+// That colour at another hour: as dark as the sky over the horizon has become since noon.
+[[nodiscard]] Vec3 by_daylight(const Vec3& color, const Vec3& horizon);
+
 // GLSL shared by the map shaders: fog_amount(eye_depth) gives the
 // roBrowserLegacy fog factor for a fragment eye_depth world units in front of
 // the camera (Ground.fs / Water.fs / SpriteRenderer.fs: smoothstep(near, far,

@@ -80,6 +80,19 @@ public static class NpcShops
         TradeState.Of(p).Trading = false;
     }
 
+    /// <summary>
+    /// pc_close_npc's npc_shopid = 0 (pc.cpp:9746): no shop window counts as open any more. The marketshop's trading flag
+    /// and the barter flags go with it; rathena leaves those until the client closes the window or the player warps, and a
+    /// player raised where they died could not click an NPC meanwhile (code review R8-4b, deliberate difference). On the
+    /// player's map actor.
+    /// </summary>
+    public static void CloseWindows(MapInstance? map, Player p)
+    {
+        if (map is not null && ShopOf(map, p) is { Subtype: NpcSubtype.Shop, Spawn.ShopType: NpcShopType.MarketShop }) MarketClosed(p);
+        NpcPlayerState.Of(p).ShopId = 0;
+        NpcBarter.WindowsClosed(p);
+    }
+
     /// <summary>clif_parse_NPCMarketPurchase: npc_buylist, then clif_npc_market_purchase_ack.</summary>
     public static PurchaseResult MarketPurchase(MapInstance map, Player p, IReadOnlyList<(int ItemId, int Amount)> items)
     {

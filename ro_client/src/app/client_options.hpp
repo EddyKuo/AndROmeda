@@ -146,6 +146,8 @@ struct Options {
     // post-process passes N times in a row, GPU ms per run (gpu_timer.hpp measure).
     int post_bench = 0;
     int screenshot_frame = 0; // 0: 60 offline, 300 online
+    int screenshot_city = 0;  // --screenshot-city N: take --screenshot N frames after the 3D city is first drawn
+                              // (--screenshot-frame, if given, still ends the run when the map has no city)
     std::optional<double> map_time_ms; // --map-time MS: start the map clock (model and water animation) here
     std::optional<double> chrome_time_s; // --chrome-time SECONDS: hold the window neon outline at this phase (baselines)
     bool fog = true;                   // --no-fog: ignore fogparametertable.txt

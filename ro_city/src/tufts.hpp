@@ -65,7 +65,7 @@ void main() {
     // Dark between the roots, light coming through at the tips.
     float root = u_stone ? 0.8 : mix(0.42, 1.25, v_lift);
     sun *= open_sky(v_world.xz);
-    vec3 tint = v_tint * mix(1.0, 0.68, u_wet);
+    vec3 tint = v_tint * tile_tint(v_world) * mix(1.0, 0.68, u_wet);
     tint = mix(tint, vec3(0.62, 0.66, 0.72), u_snow * (u_stone ? 0.8 : 0.45));
     vec3 lit = tint * root * (mix(u_ground, u_sky, n.y * 0.5 + 0.5) + u_sun_color * facing * sun + lamplight(v_world, n));
     lit = developed(lit, v_world.xz);

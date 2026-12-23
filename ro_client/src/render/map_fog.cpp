@@ -1,5 +1,6 @@
 #include "render/map_fog.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <string>
@@ -79,6 +80,17 @@ std::optional<MapFog> parse_map_fog(std::string_view data, std::string_view map_
         found = fog;
     }
     return found;
+}
+
+bool has_color(const MapFog& fog) {
+    const auto [low, high] = std::minmax({fog.color[0], fog.color[1], fog.color[2]});
+    return high - low > 0.15f;
+}
+
+Vec3 by_daylight(const Vec3& color, const Vec3& horizon) {
+    constexpr float noon = 0.75f; // ro_city sky.cpp: the horizon of a clear noon, as grey
+    const float grey = 0.3f * horizon[0] + 0.59f * horizon[1] + 0.11f * horizon[2], k = std::clamp(grey / noon, 0.3f, 1.0f);
+    return {color[0] * k, color[1] * k, color[2] * k};
 }
 
 // Ground.fs: depth = gl_FragCoord.z / gl_FragCoord.w with Renderer.js's

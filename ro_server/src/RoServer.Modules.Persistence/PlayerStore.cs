@@ -148,6 +148,7 @@ public sealed class PlayerStore(Db db, CharStore chars) : IPlayerStore
         var (cards, options) = await LoadCardsAndOptionsAsync(c, [.. inventory.Select(i => i.Id), .. storage.Select(i => i.Id)]);
         p.Inventory.AddRange(ToItems(inventory, cards, options));
         StorageState.Of(p).Load(ToItems(storage, cards, options));
+        SaveSnapshot.StorageRead(StorageState.Of(p));
         if (ScriptVars is { } sv) await sv.LoadCharAsync(c, p.CharId, p.AccountId); // pc_reg_received
         await M5Persistence.LoadAsync(c, p);
         await new PetStore(db).LoadActiveAsync(c, p); // intif_request_petdata (PetStore.cs)
@@ -383,7 +384,7 @@ public sealed class PlayerStore(Db db, CharStore chars) : IPlayerStore
         await SaveAsync(s.Character, s.Inventory, s.Skills, s.Hotkeys, c, tx);
         if (ScriptVars is { } sv && await sv.SaveCharAsync(c, tx, s.Character.CharId, s.Character.AccountId) is { } marks) // char and account variables
             afterCommit.Add(marks);
-        if (s.Storage is { } storage) await SaveItemsAsync(c, tx, StorageContainer, "account_id", s.AccountId, storage);
+        if (s.StorageToWrite() is { } storage) await SaveItemsAsync(c, tx, StorageContainer, "account_id", s.AccountId, storage.Items, storage.Unchanged);
         await M5Persistence.WriteAsync(c, tx, s.M5);
         if (s.Pet is { } pet) await PetStore.WriteAsync(c, tx, pet); // chrif_save saves the pet that is out
         await CompanionStore.WriteAsync(c, tx, s.Companions); // the homunculus and mercenary (CompanionStore.cs)
@@ -409,44 +410,70 @@ public sealed class PlayerStore(Db db, CharStore chars) : IPlayerStore
         await tx.CommitAsync();
     }
 
-    /// <summary>Rows of one container owned by ownerColumn = owner: kept rows updated, new rows inserted, the rest deleted.</summary>
-    internal static async Task SaveItemsAsync(NpgsqlConnection c, NpgsqlTransaction tx, short container, string ownerColumn, int owner, IReadOnlyList<InventoryItem> items)
+    /// <summary>
+    /// Rows of one container owned by ownerColumn = owner: kept rows updated, new rows inserted, the rest deleted, one
+    /// statement each whatever the number of items (code review R8-1: one statement per item before). unchanged: ids of
+    /// rows known to be in the database as the items are; they are only looked for, not written.
+    /// </summary>
+    internal static async Task SaveItemsAsync(NpgsqlConnection c, NpgsqlTransaction tx, short container, string ownerColumn, int owner,
+        IReadOnlyList<InventoryItem> items, IReadOnlySet<long>? unchanged = null)
     {
-        var keep = items.Where(i => i.DbId != 0).Select(i => i.DbId).ToArray();
-        await c.ExecuteAsync($"DELETE FROM item WHERE {ownerColumn} = @owner AND container = @container AND NOT (id = ANY(@keep))", new { owner, container, keep }, tx);
+        var stored = (await c.QueryAsync<long>($"SELECT id FROM item WHERE {ownerColumn} = @owner AND container = @container", new { owner, container }, tx)).ToHashSet();
+        var gone = stored.Except(items.Select(i => i.DbId)).ToArray();
+        if (gone.Length > 0) await c.ExecuteAsync("DELETE FROM item WHERE id = ANY(@gone)", new { gone }, tx);
+
+        var changed = new Dictionary<long, InventoryItem>(); // two items on one row id (never expected): the last one wins
         foreach (var it in items)
+            if (stored.Contains(it.DbId) && unchanged?.Contains(it.DbId) != true) changed[it.DbId] = it;
+        if (changed.Count > 0)
         {
-            var args = new
-            {
-                owner, container, it.DbId, it.NameId, it.Amount, Equip = (int)it.Equip, it.Identify, Refine = (short)it.Refine, Attribute = (short)it.Attribute,
-                it.CrafterCharId, it.ExpireTime, it.Favorite, Bound = (short)it.Bound, it.UniqueId, EquipSwitch = (int)it.EquipSwitch, EnchantGrade = (short)it.EnchantGrade,
-            };
-            if (it.DbId == 0)
-                it.DbId = await c.ExecuteScalarAsync<long>(
-                    $"""
-                    INSERT INTO item (container, {ownerColumn}, nameid, amount, equip, identify, refine, attribute, crafter_char_id, expire_time, favorite, bound, unique_id, equip_switch, enchantgrade)
-                    VALUES (@container, @owner, @NameId, @Amount, @Equip, @Identify, @Refine, @Attribute, @CrafterCharId, @ExpireTime, @Favorite, @Bound, @UniqueId, @EquipSwitch, @EnchantGrade)
-                    RETURNING id
-                    """, args, tx);
-            else if (await c.ExecuteAsync(
-                         $"""
-                         UPDATE item SET nameid = @NameId, amount = @Amount, equip = @Equip, identify = @Identify, refine = @Refine, attribute = @Attribute,
-                             crafter_char_id = @CrafterCharId, expire_time = @ExpireTime, favorite = @Favorite, bound = @Bound, unique_id = @UniqueId,
-                             equip_switch = @EquipSwitch, enchantgrade = @EnchantGrade
-                         WHERE id = @DbId AND {ownerColumn} = @owner AND container = @container
-                         """, args, tx) == 0)
-            {
-                // review C2 / IL-4: the row is gone (or belongs elsewhere). Never drop the item silently: insert it again.
-                Console.Error.WriteLine($"save: item row {it.DbId} ({it.NameId}) missing for {ownerColumn} {owner}; inserting a new row");
-                it.DbId = await c.ExecuteScalarAsync<long>(
-                    $"""
-                    INSERT INTO item (container, {ownerColumn}, nameid, amount, equip, identify, refine, attribute, crafter_char_id, expire_time, favorite, bound, unique_id, equip_switch, enchantgrade)
-                    VALUES (@container, @owner, @NameId, @Amount, @Equip, @Identify, @Refine, @Attribute, @CrafterCharId, @ExpireTime, @Favorite, @Bound, @UniqueId, @EquipSwitch, @EnchantGrade)
-                    RETURNING id
-                    """, args, tx);
-            }
+            var updated = (await c.QueryAsync<long>(
+                $"""
+                UPDATE item i SET nameid = n.nameid, amount = n.amount, equip = n.equip, identify = n.identify, refine = n.refine, attribute = n.attribute,
+                    crafter_char_id = n.crafter_char_id, expire_time = n.expire_time, favorite = n.favorite, bound = n.bound, unique_id = n.unique_id,
+                    equip_switch = n.equip_switch, enchantgrade = n.enchantgrade
+                FROM UNNEST({ItemArrays}) AS n(id, {ItemColumns})
+                WHERE i.id = n.id AND i.{ownerColumn} = @owner AND i.container = @container
+                RETURNING i.id
+                """, ItemArgs([.. changed.Values], owner, container), tx)).ToHashSet();
+            stored.IntersectWith(updated.Concat(unchanged ?? (IEnumerable<long>)[]));
         }
-        await SaveCardsAndOptionsAsync(c, tx, items);
+
+        var added = items.Where(it => !stored.Contains(it.DbId)).ToList();
+        if (added.Count > 0)
+        {
+            foreach (var it in added)
+                if (it.DbId != 0) // review C2 / IL-4: the row is gone (or belongs elsewhere). Never drop the item silently: insert it again.
+                    Console.Error.WriteLine($"save: item row {it.DbId} ({it.NameId}) missing for {ownerColumn} {owner}; inserting a new row");
+            // the ids first: RETURNING gives no order to match the rows to the items by
+            var ids = (await c.QueryAsync<long>("SELECT nextval(pg_get_serial_sequence('item', 'id')) FROM generate_series(1, @n)", new { n = added.Count }, tx)).Order().ToList();
+            for (var k = 0; k < ids.Count; k++) added[k].DbId = ids[k];
+            await c.ExecuteAsync(
+                $"""
+                INSERT INTO item (container, {ownerColumn}, id, {ItemColumns}) OVERRIDING SYSTEM VALUE
+                SELECT @container, @owner, * FROM UNNEST({ItemArrays})
+                """, ItemArgs(added, owner, container), tx);
+        }
+        await SaveCardsAndOptionsAsync(c, tx, unchanged is null ? items : [.. changed.Values.Union(added)]);
+    }
+
+    /// <summary>The item columns SaveItemsAsync writes, in the order of ItemArrays (after the id).</summary>
+    private const string ItemColumns =
+        "nameid, amount, equip, identify, refine, attribute, crafter_char_id, expire_time, favorite, bound, unique_id, equip_switch, enchantgrade";
+
+    private const string ItemArrays =
+        "@Ids, @NameIds, @Amounts, @Equips, @Identifies, @Refines, @Attributes, @Crafters, @Expires::timestamptz[], @Favorites, @Bounds, @UniqueIds, @EquipSwitches, @Grades";
+
+    private static object ItemArgs(IReadOnlyList<InventoryItem> items, int owner, short container)
+    {
+        T[] Column<T>(Func<InventoryItem, T> of) => [.. items.Select(of)];
+        return new
+        {
+            owner, container, Ids = Column(i => i.DbId), NameIds = Column(i => i.NameId), Amounts = Column(i => i.Amount), Equips = Column(i => (int)i.Equip),
+            Identifies = Column(i => i.Identify), Refines = Column(i => (short)i.Refine), Attributes = Column(i => (short)i.Attribute),
+            Crafters = Column(i => i.CrafterCharId), Expires = Column(i => i.ExpireTime), Favorites = Column(i => i.Favorite), Bounds = Column(i => (short)i.Bound),
+            UniqueIds = Column(i => i.UniqueId), EquipSwitches = Column(i => (int)i.EquipSwitch), Grades = Column(i => (short)i.EnchantGrade),
+        };
     }
 
     /// <summary>

@@ -29,6 +29,62 @@ def platform(b, w, d, h, mat="blocks", top="paving", lip=0.25):
     b.face(top, [(-hw - lip, -hd - lip, h), (hw + lip, -hd - lip, h), (hw + lip, hd + lip, h), (-hw - lip, hd + lip, h)])
 
 
+def prism(b, mat, outline, front, back, worn=0.05, both=False):
+    """A shape in the x-z plane, solid from y = front to y = back; the edges of its front (or of both its faces)
+    are cut off at 45 degrees, `worn` wide, and a little lighter."""
+    if sum(ax * bz - bx * az for (ax, az), (bx, bz) in zip(outline, outline[1:] + outline[:1])) < 0:
+        outline = outline[::-1]  # counter-clockwise seen from the south
+    inner, n = [], len(outline)
+    for i in range(n):
+        p, q, r = (Vector(outline[k % n]) for k in (i - 1, i, i + 1))
+        d, e = (q - p).normalized(), (r - q).normalized()
+        d, e = Vector((-d.y, d.x)), Vector((-e.y, e.x))
+        move = (d + e) / max(0.35, 1 + d.dot(e)) * worn
+        inner.append((q.x + move.x, q.y + move.y))
+    saved = b.tint
+    b.face(mat, [(x, front, z) for x, z in inner])
+    if both:
+        b.face(mat, [(x, back, z) for x, z in reversed(inner)])
+    end = back - worn if both else back
+    for i in range(n):
+        j = (i + 1) % n
+        (ax, az), (bx, bz), (cx, cz), (dx, dz) = outline[i], outline[j], inner[i], inner[j]
+        b.face(mat, [(ax, front + worn, az), (ax, end, az), (bx, end, bz), (bx, front + worn, bz)])
+        b.tint = tuple(t * 1.1 for t in saved) if isinstance(saved, tuple) else saved * 1.1
+        b.face(mat, [(cx, front, cz), (ax, front + worn, az), (bx, front + worn, bz), (dx, front, dz)])
+        if both:
+            b.face(mat, [(ax, end, az), (cx, back, cz), (dx, back, dz), (bx, end, bz)])
+        b.tint = saved
+
+
+def hewn(x0, x1, z0, z1, rng, cut=0.07):
+    """The outline of a roughly squared stone that fills a rectangle."""
+    a, c, d, e = (rng.uniform(0.5, 1.6) * cut for _ in range(4))
+    f, g, h, i = (rng.uniform(0.5, 1.6) * cut for _ in range(4))
+    return [(x0 + a, z0), (x1 - c, z0), (x1, z0 + f), (x1, z1 - g), (x1 - d, z1), (x0 + e, z1), (x0, z1 - h), (x0, z0 + i)]
+
+
+def stone_courses(b, mat, z0, z1, spans, rng, tone, high=0.5, wide=(0.5, 0.95), joint=0.07, out=0.08, worn=0.045, cut=0.07):
+    """Squared stones laid in courses, standing `out` from the mortar at y = 0 and facing -y.
+
+    spans(low, high)  the (from x, to x) a course at that height may fill
+    tone(rng)         the colour of one stone
+    """
+    count = max(1, round((z1 - z0) / high))
+    marks = [z0 + (z1 - z0) * (k + (rng.uniform(-0.12, 0.12) if 0 < k < count else 0)) / count for k in range(count + 1)]
+    for low, top in zip(marks, marks[1:]):
+        for x, end in spans(low, top):
+            while end - x > 0.12:
+                w = rng.uniform(*wide)
+                if end - x - w < wide[0] * 0.7:
+                    w = end - x
+                b.tint = tone(rng)
+                prism(b, mat, hewn(x + joint / 2, x + w - joint / 2, low + joint / 2, top - joint / 2, rng, cut),
+                      -out * rng.uniform(0.75, 1.15), 0.0, worn)
+                x += w
+    b.tint = 1.0
+
+
 def stairs(b, w, y, h, depth=None, cheeks=True, steps=None):
     """Steps down to the south from (y, h) to the ground; steps: (y of the edge, height) from the top, else even ones."""
     count = max(2, round(h / 0.4))

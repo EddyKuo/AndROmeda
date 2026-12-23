@@ -1,34 +1,5 @@
 server/*.sh text eol=lf
 
-# Kept in the private working repo, left out of the public export
-# (git archive): agent working rules, SOP, the release review.
-/sop export-ignore
-/.claude export-ignore
-/CLAUDE.md export-ignore
-/AGENTS.md export-ignore
-/AGENT.md export-ignore
-/tools/release export-ignore
-# Development process: finished plans, reviews, work logs, test records, build reports.
-/docs/9-archive export-ignore
-/docs/4-status/41-progress export-ignore
-/docs/4-status/43-testing export-ignore
-/docs/4-status/42-coverage/427-script-disassembly.md export-ignore
-/docs/5-research/52-client/529-client-gap-review.md export-ignore
-/docs/2-dev/23-story/239-fourth-job-quests.md export-ignore
-/docs/3-features/31-render/314-hd-texture-pack-report.md export-ignore
-/docs/3-features/31-render/315-hd-camera-check.md export-ignore
-/docs/2-dev/21-client/215-mcp-checklist.md export-ignore
-/docs/2-dev/22-server/227-csharp-server-prd.md export-ignore
-/docs/5-research/54-csharp-port export-ignore
-# Lists of twRO's official names; the generators next to them are public.
-/docs/3-features/34-text/341-twro-quest-names.tsv export-ignore
-/tools/skill_cases/cases.json export-ignore
-
 # Packet test vectors (tools/datagen/gen_packets.py).
 protocol/vectors/*.bin binary
 protocol/vectors/*.json text eol=lf
-/docs/2-dev/24-city/241-payon-city-plan.md export-ignore
-/docs/2-dev/24-city/244-prontera-city.md export-ignore
-/docs/2-dev/24-city/245-all-towns.md export-ignore
-/docs/2-dev/24-city/246-fields.md export-ignore
-/docs/2-dev/24-city/247-dungeons.md export-ignore

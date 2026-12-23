@@ -8,6 +8,7 @@
 // Differences: the rows always go to table atcommandlog (rathena's sql_logs: no writes a text file, log_gm_db names the
 // table); the row is written off the map actor, one after another (rathena runs the INSERT on the map thread).
 // The time is the world's wall clock when the command ran (rathena: the database's NOW()).
+using RoServer.Core.Primitives;
 using RoServer.Core.Units;
 
 namespace RoServer.Core.World;
@@ -42,7 +43,7 @@ public static class AtCommandLog
     /// <summary>Where failed writes are reported.</summary>
     public static Action<string> Log { get; set; } = static m => Console.Error.WriteLine(m);
 
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameWorld, Writer> Writers = new();
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameWorld, WriteQueue> Writers = new();
 
     /// <summary>log_atcommand(sd, message) for a player.</summary>
     public static void Write(GameWorld w, Player sd, string message) =>
@@ -58,7 +59,7 @@ public static class AtCommandLog
         if (w.AtCommandLogStore is not { } store) return;
         var row = new AtCommandLogRow(w.WallClock.GetLocalNow().DateTime, accountId, charId, Cut(charName, NameLength),
             Cut(map, MapNameLength), Cut(message, CommandLength));
-        Writers.GetValue(w, _ => new Writer()).Run(() => store.WriteAsync(row));
+        Writers.GetValue(w, _ => new WriteQueue()).Run(() => store.WriteAsync(row), e => Log($"log_atcommand: write failed: {e.Message}"));
     }
 
     /// <summary>
@@ -78,7 +79,7 @@ public static class AtCommandLog
     }
 
     /// <summary>Waits for the queued rows (shutdown, tests).</summary>
-    public static Task FlushAsync(GameWorld w) => Writers.GetValue(w, _ => new Writer()).Flush();
+    public static Task<long> FlushAsync(GameWorld w) => Writers.GetValue(w, _ => new WriteQueue()).DrainAsync();
 
     /// <summary>
     /// At most <paramref name="max"/> bytes of the Latin-1 text (the client's code page), as rathena's strnlen; text that
@@ -86,22 +87,4 @@ public static class AtCommandLog
     /// refuses (R6-5).
     /// </summary>
     private static string Cut(string s, int max) => Primitives.ClientText.Cut(s, max);
-
-    private sealed class Writer
-    {
-        private Task _last = Task.CompletedTask;
-        private readonly Lock _gate = new();
-
-        public void Run(Func<Task> write)
-        {
-            lock (_gate)
-                _last = _last.ContinueWith(async _ =>
-                {
-                    try { await write().ConfigureAwait(false); }
-                    catch (Exception e) { Log($"log_atcommand: write failed: {e.Message}"); }
-                }, TaskScheduler.Default).Unwrap();
-        }
-
-        public Task Flush() { lock (_gate) return _last; }
-    }
 }

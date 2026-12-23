@@ -156,7 +156,8 @@ public sealed class GuildStorageTests
         s.Store.FailNext = true;
         s.Env.Run(() => GuildStorage.Add(s.Env.Map, s.Master, it.Index + 2, 3));
         Assert.Empty(s.Env.World.Guilds.FindStorage(s.GuildId)!.Items);
-        Assert.Equal(5, s.Master.Inventory.Single(i => i.NameId == Jellopy).Amount);
+        Assert.Same(it, s.Master.Inventory.Single(i => i.NameId == Jellopy)); // the same object with its old fields (R8-3)
+        Assert.Equal(5, it.Amount);
         Assert.Empty(s.MasterClient.Of<ZcAddItemToStore>()); // held packets dropped
         Assert.Single(s.MasterClient.Of<ZcItemThrowAck>(), a => a.Count == 0); // clif_dropitem(index, 0)
         Assert.Empty(await s.Store.ReadLogAsync(s.GuildId, 10));
@@ -187,5 +188,31 @@ public sealed class GuildStorageTests
         g.SkillLv[16] = 5;
         Assert.Equal(600, GuildStorage.MaxFor(g));
         Assert.Equal(352, GuildStorage.MaxLogPacket);
+    }
+
+    private sealed class BulkClient : IClient
+    {
+        public List<IReadOnlyList<IPacket>> Bulks { get; } = [];
+        public void Send(IPacket packet) { }
+        public void SendBulk(IReadOnlyList<IPacket> packets) => Bulks.Add(packets);
+        public void Disconnect() { }
+    }
+
+    [Fact] // code review R8-1: the list goes out as one answer, which a connection takes above its limit
+    public async Task BothStoragesSendTheirListAsOneAnswer()
+    {
+        var s = await New();
+        await Open(s, s.Master);
+        var client = new BulkClient();
+        s.Master.ReplaceClient(client);
+        s.Env.Run(() => GuildStorage.Refresh(s.Master, s.Env.World));
+        s.Env.Run(() => GuildStorage.Close(s.Master, s.Env.World));
+        const int Knife = 1201;
+        for (var i = 0; i < 2000; i++) StorageState.Of(s.Master).Items.Add(new InventoryItem { NameId = i % 2 == 0 ? Knife : Jellopy, Amount = 1, Index = i });
+        s.Env.Run(() => Storage.Open(s.Master, s.Env.Data));
+        Assert.Equal(2, client.Bulks.Count);
+        Assert.All(client.Bulks, b => Assert.True(b[0] is ZcInventoryStart && b[^1] is ZcInventoryEnd));
+        Assert.Equal(1000, client.Bulks[1].OfType<ZcInventoryItemlistNormal>().Sum(x => x.Items.Count));
+        Assert.Equal(1000, client.Bulks[1].OfType<ZcInventoryItemlistEquip>().Sum(x => x.Items.Count));
     }
 }

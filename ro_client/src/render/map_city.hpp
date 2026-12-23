@@ -46,11 +46,15 @@ public:
     // Starts reading at the first call; false while the file is not ready or
     // cannot be used, and then nothing is drawn. Leaves no program in use.
     bool draw(const View& view);
+    // Frames in which any city has been drawn since the program started
+    // (--screenshot-city: take the picture once the city is up).
+    [[nodiscard]] static int frames_drawn();
     void draw_water(const View& view); // only after draw() gave true
     // What a sprite standing at this place is multiplied by, after draw().
     [[nodiscard]] Vec3 light_on(const Vec3& place) const;
     // The colour of the far distance, after draw().
     [[nodiscard]] Vec3 haze() const;
+    [[nodiscard]] bool own_light() const; // the shown map keeps its own light whatever the hour
     // A sprite drawn since draw() throws a shadow in the next one.
     void cast_shadow(const Vec3& feet, const ro::RasterImage& image, float scale);
 

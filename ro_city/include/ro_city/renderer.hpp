@@ -35,6 +35,7 @@ struct Frame {
     std::array<float, 4> tone{1.05f, 1.0f, 0.90f, 0.16f}; // a tint for the picture, and how much
 
     bool shadows = true;
+    bool lamp_shadows = true; // the few lamps nearest shadow_center throw shadows too (needs shadows)
     Vec3 shadow_center{}; // the middle of the part of the city that gets shadows
     float shadow_radius = 400;
 
@@ -79,6 +80,8 @@ public:
         std::size_t texture_bytes = 0;
     };
     [[nodiscard]] const Stats& stats() const;
+    // A room, a dungeon, or a town that keeps its own light whatever the hour.
+    [[nodiscard]] bool own_light() const;
 
 private:
     struct Impl;

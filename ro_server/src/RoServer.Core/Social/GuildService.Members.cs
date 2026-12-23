@@ -389,11 +389,14 @@ public sealed partial class GuildService
         }
         if (map.Actor.IsCurrent)
         {
-            Run();
+            Start();
             return;
         }
-        try { map.Actor.Post(Run); }
-        catch (InvalidOperationException) // the map's queue closed: withdraw now, the retrieval goes its old way
+        try { map.Actor.Post(Start); }
+        catch (InvalidOperationException) { Closed(); }
+
+        void Start() => Items.Trade.WhenSettled(map, tsd, Run, Closed); // the items belong to nobody else's trade by then
+        void Closed() // the map's queue closed: withdraw now, the retrieval goes its old way
         {
             lock (Sync) CharLeave(guildId, accountId, charId, flag, mes);
         }
@@ -558,7 +561,10 @@ public sealed partial class GuildService
         var guildId = g.GuildId;
         if (world.OnlineByChar(charId) is { } sd) // Character is online
         {
-            OnActor(sd, _ => Items.GuildStorage.RetrieveBound(sd, world, guildId));
+            OnActor(sd, map => Items.Trade.WhenSettled(map, sd, () =>
+            {
+                if ((sd.Map ?? sd.PendingMap) == map) Items.GuildStorage.RetrieveBound(sd, world, guildId);
+            }));
             return;
         }
         // Character is offline, ask char server to do the job

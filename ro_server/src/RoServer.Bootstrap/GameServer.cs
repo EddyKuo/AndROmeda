@@ -224,7 +224,7 @@ public sealed class GameServer : IAsyncDisposable
 
     /// <summary>
     /// The stop after RunAsync (its finally), or after a start that failed (CreateAsync, the host's cleanup: R7-5): the
-    /// final saves, then the NPCs, instances, guild and command log writes, the content and the world. Runs once.
+    /// final saves, then the NPCs, instances, the background write queues, the content and the world. Runs once.
     /// </summary>
     public async ValueTask DisposeAsync() => await StopAsync();
 
@@ -246,11 +246,26 @@ public sealed class GameServer : IAsyncDisposable
         World.Instances.Scripts = null;
         World.Instances.DestroyAll();
         World.Guilds.PayExpTimer(); // the exp cache, then the pending guild writes
-        try { await World.Guilds.FlushAsync().WaitAsync(TimeSpan.FromSeconds(10)); }
-        catch (Exception ex) { Console.Error.WriteLine($"guild save on stop: {ex.Message}"); }
-        try { await Core.World.AtCommandLog.FlushAsync(World).WaitAsync(TimeSpan.FromSeconds(10)); } // the GM command log rows
-        catch (Exception ex) { Console.Error.WriteLine($"command log on stop: {ex.Message}"); }
+        // Every background write queue, after what may queue a write has stopped (the connections, the NPC scripts):
+        // code review R8-2. A purchase is committed with the player at once, the shop's stock goes through its queue.
+        await Task.WhenAll(
+            DrainAsync("guild", World.Guilds.FlushAsync()),
+            DrainAsync("party and friend", World.Social.Flush()),
+            DrainAsync("market stock", Core.Economy.NpcMarket.FlushAsync(World)),
+            DrainAsync("barter stock", Core.Economy.NpcBarter.FlushAsync(World)),
+            DrainAsync("command log", Core.World.AtCommandLog.FlushAsync(World)));
         Content?.Dispose();
         World.Stop();
+    }
+
+    /// <summary>Waits up to 10 s for a write queue and reports the writes it lost (R9-2) or did not get to.</summary>
+    private static async Task DrainAsync(string what, Task<long> drain)
+    {
+        try
+        {
+            if (await drain.WaitAsync(TimeSpan.FromSeconds(10)) is > 0 and var lost)
+                Console.Error.WriteLine($"stop: {lost} {what} write(s) failed since the start (see the log above)");
+        }
+        catch (TimeoutException) { Console.Error.WriteLine($"stop: {what} writes not finished after 10 s"); }
     }
 }

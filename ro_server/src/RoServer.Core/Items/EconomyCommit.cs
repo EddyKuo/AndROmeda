@@ -49,13 +49,13 @@ public sealed class LivePlayer(Player player) : IEconomySnapshot
 public static class EconomyCommit
 {
     /// <summary>An item object and a copy of its fields; the roll-back puts the fields back into the same object.</summary>
-    private sealed record SavedItem(InventoryItem Item, InventoryItem Copy);
+    internal sealed record SavedItem(InventoryItem Item, InventoryItem Copy);
 
     private sealed record Saved(Player Player, List<SavedItem> Inventory, int Zeny, int Weight, List<SavedItem> Storage);
 
-    private static List<SavedItem> Save(List<InventoryItem> items) => items.ConvertAll(i => new SavedItem(i, i.Clone()));
+    internal static List<SavedItem> Save(List<InventoryItem> items) => items.ConvertAll(i => new SavedItem(i, i.Clone()));
 
-    private static void Put(List<InventoryItem> items, List<SavedItem> saved)
+    internal static void Put(List<InventoryItem> items, List<SavedItem> saved)
     {
         items.Clear();
         foreach (var s in saved)

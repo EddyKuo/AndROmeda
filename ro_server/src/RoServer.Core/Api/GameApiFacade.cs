@@ -84,12 +84,14 @@ public sealed class GameApiFacade : IGameApi
 
     /// <summary>
     /// pc_close_npc (pc.cpp:9726-9766): the dialog session ends (a waiting step gets SessionClosed) and the script host
-    /// drops the character's script (sd->st freed, sd->npc_id = 0). closeButton sends ZC_CLOSE_DIALOG (flag 1).
+    /// drops the character's script (sd->st freed, sd->npc_id = 0), and the shop windows are closed on the server's side.
+    /// closeButton sends ZC_CLOSE_DIALOG (flag 1). Call on the character's map actor.
     /// </summary>
     public void CloseNpc(int charId, CancelReason reason, bool closeButton)
     {
         Dialogs.Cancel(charId, reason, clear: closeButton, code: ResultCode.SessionClosed);
         GameWorld.NpcScripts?.Close(charId);
+        if (GameWorld.OnlineByChar(charId) is { } p) Core.Economy.NpcShops.CloseWindows(p.Map ?? p.PendingMap, p);
     }
 
     /// <summary>

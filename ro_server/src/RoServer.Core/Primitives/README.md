@@ -11,6 +11,7 @@
 - `UnitOption.cs` — 外觀選項位元 `e_option`。
 - `GameConstants.cs` — 其他被多處使用的單一常數。
 - `ClientText.cs` — client 傳來和顯示的文字以位元組保存，一個位元組存成一個 Latin-1 字元。
+- `WriteQueue.cs` — 背景資料庫寫入的排隊：依序執行、失敗計數，關機時等到排空。
 
 ## 怎麼修改
 

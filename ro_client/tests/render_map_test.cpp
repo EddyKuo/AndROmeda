@@ -42,6 +42,12 @@ void test_fog() {
     require(later && later->start == 0.2f, "the last row wins");
     const auto kept = parse_map_fog("a.rsw#0.1#0.5#0#0#a.rsw#0.7#0.6#0#0#", "a");
     require(kept && kept->start == 0.1f, "a bad later row is skipped");
+    // A remade town keeps the haze of its map only where that has a colour of its own.
+    const auto sand = parse_map_fog("a.rsw#0.1#0.5#0xaa7755#1#", "a"), white = parse_map_fog("a.rsw#0.1#0.5#0xffffff#1#", "a");
+    require(sand && has_color(*sand) && white && !has_color(*white), "a coloured haze and a white one");
+    const auto noon = by_daylight(sand->color, {0.58f, 0.80f, 0.95f}), night = by_daylight(sand->color, {0.01f, 0.02f, 0.04f});
+    require(noon == sand->color, "the haze of noon as the table has it");
+    require(night[0] < noon[0] * 0.5f && night[0] > 0.1f, "darker by night, never black");
 }
 
 void write(const std::filesystem::path& file, const std::string& text) {

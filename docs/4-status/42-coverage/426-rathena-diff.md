@@ -260,6 +260,10 @@ xychart-beta
 | 小地圖隨時顯示同地圖所有 MVP、大王、小王，不用凸面鏡。ro_server 用自己的封包 `ZC_ROSERVER_BOSS_MARKS`（0x7f00）送整張地圖的 Boss 位置：進圖送完整清單，Boss 出現、離開、變身時送變動，移動中的每 1000 毫秒更新一次；玩家看不到的 Boss（隱匿、偽裝、`OPTION_INVISIBLE` 等，`status.cpp:2319-2341`、`clif.cpp:4084-4086`）不列入（`Core/World/MapInstance.BossMarks.cs`，[自己的封包](../../2-dev/22-server/226-custom-packets.md)）。rAthena 只在凸面鏡生效時送 `ZC_BOSS_INFO`，而且只有 `boss_monster` 生出來的那一隻（`status.cpp:11234-11250`、14384-14406，`clif.cpp:17653-17698`） | 遊戲規則的改動。設定 `MinimapBossMarks`（預設 `true`）設成 `false` 就回到 rAthena 的行為，也不送這個封包；跟 rAthena 比對的工具一律關掉（boss55）。凸面鏡照 rAthena 做，設定開關都一樣（`Core/Status/BossMapInfo.cs`）。使用者 2026-12-19 決定。 |
 | 復活術的 `resurrection_exp` 職業經驗乘的是職業等級差 `jlv`。rAthena 判斷用 `jlv`，乘的卻是基本等級差 `lv`（`skills/acolyte/resurrection.cpp:63-68`）（`Core/Skills/AcolyteSkills.cs` 的 `Revive`） | rAthena 的 bug（推論是打錯字）。預設 `resurrection_exp: 0` 時兩邊都不給經驗，碰不到。使用者 2026-12-19 決定；測試 `OneTwoJobWrapUpTests.ResurrectionExpUsesTheJobLevelGapForJobExp`（heal57 發現） |
 | 腳本 `atcommand`／`charcommand` 跑完之前，腳本就繼續往下：client 可能先看到下一句對話，才看到指令的回覆（例如「Base level raised.」）。rAthena 在同一個執行緒裡跑完指令才回到腳本（`script.cpp` 的 `BUILDIN_FUNC(atcommand)` 直接呼叫 `is_atcommand`） | 指令本身的封包順序和結果兩邊相同，只差玩家看到訊息的先後。要一樣得讓腳本暫停等地圖 actor 跑完指令，會動到腳本引擎和執行緒規則。實機第 48 批發現，使用者 2026-12-18 決定記成刻意不同 |
+| 死亡或按復活點離開時，伺服器除了清掉 `npc_shopid`，也把 marketshop 設的 `trading` 和 Barter 的兩個開啟旗標一起清掉。rAthena 的 `pc_close_npc` 只清 `npc_shopid`（`pc.cpp:9746`），Barter 旗標要等換圖（`pc_setpos`）或 client 送關閉封包才清 | 照 rAthena 的話，開著這兩種視窗死掉、又在原地復活的人，client 沒送關閉封包就點不了 NPC。玩家之間的交易不受影響（`NpcShops.CloseWindows`，962 R8-4b） |
+| 腳本正在執行時被要求關閉，500 ms 後只關當時那個腳本。rAthena 的計時器只記角色 id，到期時角色正在跑哪個腳本就關哪個（`pc.cpp:9710-9718`、9737-9740） | rAthena 的作法會誤關這 500 ms 內才開始的新腳本（`NpcRuntime.Close`，962 R8-4c） |
+| 倉庫清單（START 到 END）整份當成一個回答送出，可以超過連線的 1 MiB 待送上限；同一條連線同時只能有一份，第二份超過上限就斷線。其他封包的上限不變 | 帳號倉庫開到 32767 格，20,000 件裝備的清單約 1.4 MB，rAthena 預設 600 格不會遇到。封包內容和順序不變（`PacketConnection.SendBulk`，962 R8-1a） |
+| 存檔時只寫有變動的倉庫列；rAthena 也只寫有變動的列，但每列一句 SQL，ro_server 一次批次寫完 | 內部實作，存進資料庫的內容一樣（`PlayerStore.SaveItemsAsync`，962 R8-1b） |
 
 §3 原有的刻意差異維持不變。其中會影響遊戲規則的是「`@autotrade` 關機行為」（正常關機保留離線掛店）：使用者 2026-12-18 決定維持現狀，視為設計變更。
 

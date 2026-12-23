@@ -34,8 +34,18 @@ PIECES = {
     "wall_panel": ("pe_outerwall", 0.0, 0.105, 1.0, 0.905, 0, 3),
     "wall_corner": ("pe_outerwallco", 0.0, 0.105, 0.665, 0.905, 0, 3),
     "wall_pier": ("pe_outerwallpill", 0.0, 0.075, 1.0, 0.885, 0, 3),
+    "board_gate_whole": ("pay_wa006", 0.004, 0.037, 0.318, 0.266, 0, 2),
+    "lattice_pay_gold": ("pe_kungdoor", 0.058, 0.454, 0.367, 0.758, 0, 2),
+    "lattice_pay_green": ("pe_kungwe02", 0.163, 0.373, 0.472, 0.586, 0, 2),
+    "pay_dancheong_a": ("pe_kungwe01", 0.088, 0.012, 0.912, 0.108, 0, 1),
+    "pay_dancheong_b": ("pe_kungwe01", 0.088, 0.122, 0.912, 0.218, 0, 1),
+    "pay_fret": ("pay_wa003", 0.0, 0.0, 0.6, 0.088, 0, 2),
+    "pay_carved_panel": ("pay_wa004", 0.130, 0.113, 0.468, 0.613, 0, 3),
+    "pay_pillar": ("pay_wa005", 0.545, 0.0, 0.634, 0.388, 0, 1),
     "canvas": ("py_tt1", 0.030, 0.030, 0.570, 0.465, 0, 1),
 }
+# Pictures with the shadow of the eaves painted over their upper part; ours falls there by itself.
+SHADED = {"lattice_pay_green"}
 # The leaf sheets, cut out where they are empty: name: (original picture, gain in red, green and blue)
 LEAVES = {
     "pine": ("sotree_02", (1.05, 1.0, 1.15)), "cedar": ("ma_tree02", (1.0, 1.0, 1.0)), "broad": ("leaf_10", (1.1, 1.05, 1.0)),
@@ -80,6 +90,14 @@ def find(picture):
     return whole[0] if whole else next(i for n, i in names.items() if picture == n.split(".")[0])
 
 
+def evened(pixels):
+    """The picture with its rows as light as its lightest ones."""
+    rows = pixels.mean((1, 2))
+    wide = len(rows) // 6
+    soft = np.convolve(np.pad(rows, wide, mode="edge"), np.ones(2 * wide + 1) / (2 * wide + 1), "valid")
+    return np.clip(pixels * np.clip(np.percentile(soft, 90) / soft, 1, 2.2)[:, None, None], 0, 1)
+
+
 def save(name, pixels, folder, color, alpha=None):
     h, w = pixels.shape[:2]
     image = bpy.data.images.new(name, w, h, alpha=alpha is not None)
@@ -113,6 +131,8 @@ def main():
         image.pixels.foreach_get(pixels)
         pixels = pixels.reshape(h, w, 4)[round(h * (1 - bottom)):round(h * (1 - top)), round(w * left):round(w * right), :3]
         pixels = np.rot90(pixels, turns).copy()  # rows run upwards
+        if name in SHADED:
+            pixels = evened(pixels)
         save(name + "_color", pixels, folder, True)
         grey = pixels.mean(2)
         dx, dy = np.gradient(grey, axis=1), np.gradient(grey, axis=0)

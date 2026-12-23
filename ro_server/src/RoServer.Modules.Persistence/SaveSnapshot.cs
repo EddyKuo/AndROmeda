@@ -26,6 +26,8 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
     /// <summary>Quest log; null when it was never loaded.</summary>
     public IReadOnlyList<QuestEntry>? Quests { get; }
     private readonly bool _storageLoaded;
+    private readonly StorageState _storageState;
+    private bool _storageWritten;
     public IReadOnlyDictionary<int, int> Skills { get; }
     public IReadOnlyList<Hotkey> Hotkeys { get; }
     /// <summary>The pet that is out of its egg (chrif_save -> intif_save_petdata); null without one.</summary>
@@ -57,7 +59,9 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
         _items = p.Inventory.Select(i => (i, i.Clone())).ToList();
         var storage = StorageState.Of(p);
         _storageLoaded = storage.Loaded;
-        _storage = storage.Items.Select(i => (i, i.Clone())).ToList();
+        _storageState = storage;
+        // an item as the database has it keeps the copy of that write: a storage may hold tens of thousands (R8-1)
+        _storage = storage.Items.ConvertAll(i => (i, Committed.TryGetValue(i, out var row) && row.SameSavedFields(i) ? row : i.Clone()));
         Quests = QuestLog.Of(p).Loaded ? QuestLog.Of(p).Snapshot() : null;
         Skills = new Dictionary<int, int>(p.Skills);
         Hotkeys = p.Hotkeys.Select(h => new Hotkey { Slot = h.Slot, IsSkill = h.IsSkill, Id = h.Id, Level = h.Level }).ToList();
@@ -73,12 +77,45 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
     }
 
     /// <summary>
-    /// Row id the database holds for a live item, set when a save commits (review C2). Two snapshots can be
-    /// taken before the first one's Apply runs; the second must reuse the row the first inserted, not
-    /// insert again (and delete the first row). PlayerStore writes one snapshot of a character at a
-    /// time, so the value here is always the row of the newest committed write.
+    /// The row the database holds for a live item (its id and its fields; the copy is not changed any more), set when a
+    /// save commits (review C2). Two snapshots can be taken before the first one's Apply runs; the second must reuse the
+    /// row the first inserted, not insert again (and delete the first row). PlayerStore writes one snapshot of a
+    /// character at a time, so the value here is always the row of the newest committed write.
     /// </summary>
-    private static readonly ConditionalWeakTable<InventoryItem, StrongBox<long>> Committed = new();
+    private static readonly ConditionalWeakTable<InventoryItem, InventoryItem> Committed = new();
+
+    /// <summary>
+    /// The row ids of an account storage as the newest committed write (or the load) left them; none after a write that
+    /// failed, whose outcome is not certain when the connection broke at COMMIT: the next save then writes every row.
+    /// Read and set under the character's save gate. Code review R8-1: a save writes only what differs.
+    /// </summary>
+    private static readonly ConditionalWeakTable<StorageState, HashSet<long>> StorageRows = new();
+
+    /// <summary>The storage was just read from the database into state (PlayerStore.LoadAsync).</summary>
+    internal static void StorageRead(StorageState state)
+    {
+        foreach (var it in state.Items) Committed.AddOrUpdate(it, it.Clone());
+        StorageRows.AddOrUpdate(state, state.Items.Select(i => i.DbId).ToHashSet());
+    }
+
+    /// <summary>
+    /// The storage to write with the ids of the rows that are in the database as they are, or null when there is nothing
+    /// to write: not loaded, or nothing changed since the newest committed write. Under the gate, after ResolveIds.
+    /// </summary>
+    internal (IReadOnlyList<InventoryItem> Items, HashSet<long> Unchanged)? StorageToWrite()
+    {
+        if (!_storageLoaded) return null;
+        var unchanged = new HashSet<long>();
+        if (StorageRows.TryGetValue(_storageState, out var rows))
+        {
+            foreach (var (live, copy) in _storage)
+                if (Committed.TryGetValue(live, out var row) && row.DbId == copy.DbId && rows.Contains(row.DbId)
+                    && (ReferenceEquals(row, copy) || row.SameSavedFields(copy))) unchanged.Add(row.DbId);
+            if (unchanged.Count == rows.Count && unchanged.Count == _storage.Count) return null;
+        }
+        _storageWritten = true;
+        return (_storage.ConvertAll(i => i.Copy), unchanged);
+    }
 
     private IEnumerable<(InventoryItem Live, InventoryItem Copy)> Pairs => _storageLoaded ? _items.Concat(_storage) : _items;
 
@@ -87,7 +124,7 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
     {
         var before = Pairs.Select(x => x.Copy.DbId).ToArray();
         foreach (var (live, copy) in Pairs)
-            if (Committed.TryGetValue(live, out var row)) copy.DbId = row.Value;
+            if (Committed.TryGetValue(live, out var row)) copy.DbId = row.DbId;
         return before;
     }
 
@@ -96,13 +133,15 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
     {
         var i = 0;
         foreach (var (_, copy) in Pairs) copy.DbId = before[i++];
+        StorageRows.Remove(_storageState);
     }
 
     /// <summary>After the commit (still under the gate).</summary>
     internal void Commit()
     {
-        foreach (var (live, copy) in Pairs)
-            if (copy.DbId != 0) Committed.AddOrUpdate(live, new StrongBox<long>(copy.DbId));
+        foreach (var (live, copy) in _storageWritten ? Pairs : _items)
+            if (copy.DbId != 0 && !(Committed.TryGetValue(live, out var row) && ReferenceEquals(row, copy))) Committed.AddOrUpdate(live, copy);
+        if (_storageWritten) StorageRows.AddOrUpdate(_storageState, _storage.Select(x => x.Copy.DbId).ToHashSet());
     }
 
     /// <summary>
@@ -114,7 +153,7 @@ public sealed class SaveSnapshot : IPlayerSnapshot, IEconomySnapshot
         Companions.Apply();
         foreach (var (live, copy) in Pairs)
         {
-            if (Committed.TryGetValue(live, out var row)) live.DbId = row.Value;
+            if (Committed.TryGetValue(live, out var row)) live.DbId = row.DbId;
             else if (live.DbId == 0 && copy.DbId != 0) live.DbId = copy.DbId;
         }
     }

@@ -467,7 +467,7 @@ public static class GuildStorage
     /// its messages and log rows) and leaves the inventory whether it fitted or not (pc_delitem type 0, reason 4), then
     /// storage_guild_storageclose. The inventory and the storage are written in one transaction (Commit); a failed write
     /// changes nothing. The storage is read first when it was not loaded (GuildService.EnsureStorage). Call on the
-    /// member's map actor; guildId is the guild being left. Since local batch 29.
+    /// member's map actor, with no trade waiting for its outcome (Trade.WhenSettled); guildId is the guild being left. Since local batch 29.
     /// </summary>
     public static void RetrieveBound(Player sd, GameWorld world, int guildId)
     {
@@ -564,13 +564,16 @@ public static class GuildStorage
 
     /// <summary>
     /// Runs change with the member's packets held back, then writes the member and the storage in one transaction.
-    /// On a failed write the inventory, weight and storage are put back and the packets dropped.
+    /// When the change reports a failure or the write fails, the inventory, weight and storage are put back (the same item
+    /// objects, as EconomyCommit does) and the packets dropped. A member whose cross-map trade is not settled yet is not
+    /// changed (Trade.Unsettled): this write would store the trade's half before it is decided. Code review R8-3.
     /// </summary>
     private static bool Commit(GameWorld world, Player sd, GuildStorageBox stor, List<GuildStorageLogWrite> log, Func<bool> change)
     {
-        var inventory = sd.Inventory.Select(i => i.Clone()).ToList();
+        if (Trade.Unsettled(sd) is not null) return false;
+        var inventory = EconomyCommit.Save(sd.Inventory);
         var weight = sd.Status.Weight;
-        var items = stor.Items.Select(i => i.Clone()).ToList();
+        var items = EconomyCommit.Save(stor.Items);
         sd.HeldPackets = [];
         bool ok;
         try
@@ -580,20 +583,22 @@ public static class GuildStorage
         }
         catch (Exception e)
         {
-            sd.Inventory.Clear();
-            sd.Inventory.AddRange(inventory);
+            world.Guilds.OnError(e);
+            ok = false;
+        }
+        if (!ok)
+        {
+            EconomyCommit.Put(sd.Inventory, inventory);
             sd.Status.Weight = weight;
-            stor.Items.Clear();
-            stor.Items.AddRange(items);
+            EconomyCommit.Put(stor.Items, items);
             sd.HeldPackets = null;
             Status.WeightStatus.Resync(sd); // the overweight statuses follow the old weight
-            world.Guilds.OnError(e);
             return false;
         }
         var held = sd.HeldPackets!;
         sd.HeldPackets = null;
         foreach (var packet in held) sd.Send(packet);
-        return ok;
+        return true;
     }
 
     /// <summary>clif_storageitemadded.</summary>
@@ -607,7 +612,6 @@ public static class GuildStorage
     /// <summary>clif_storagelist with "Guild Storage" (same packets as the account storage, Storage.cs).</summary>
     private static void SendList(Player p, GameData data, GuildStorageBox stor)
     {
-        p.Send(new ZcInventoryStart { InvType = InvTypeStorage, InvName = Encoding.Latin1.GetBytes(Name) });
         var normal = new List<NormalitemInfo>();
         var equip = new List<EquipitemInfo>();
         foreach (var it in stor.Items.OrderBy(i => i.Index))
@@ -631,7 +635,6 @@ public static class GuildStorage
                     Flag = (byte)((it.Identify ? 1 : 0) | (it.Favorite ? 2 : 0)),
                 });
         }
-        Storage.SendItems(p, normal, equip);
-        p.Send(new ZcInventoryEnd { InvType = InvTypeStorage, Flag = 0 });
+        Storage.SendList(p, Name, normal, equip);
     }
 }

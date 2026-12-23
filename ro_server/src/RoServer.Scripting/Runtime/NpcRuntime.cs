@@ -817,16 +817,22 @@ public sealed partial class NpcRuntime : INpcScriptHost, IScriptClock
     /// <summary>
     /// pc_close_npc's script part (pc.cpp:9735-9764): the player's script ends without running further, a sleeping
     /// one too; a script that is running right now (st->state RUN) is closed 500 ms later (pc_close_npc_timer,
-    /// pc.cpp:9710-9718, 9737-9740). The dialog session itself is ended by the caller (Dialogs.Cancel).
+    /// pc.cpp:9710-9718, 9737-9740), unless it ended meanwhile: rathena's timer then ends whatever script the player runs
+    /// (code review R8-4c, deliberate difference). The dialog session itself is ended by the caller (Dialogs.Cancel).
     /// </summary>
     public void Close(int charId)
     {
         Running? r;
         lock (_gate) r = _byChar.GetValueOrDefault(charId);
-        if (r is null) return;
+        if (r is not null) Close(charId, r);
+    }
+
+    private void Close(int charId, Running r)
+    {
+        lock (_gate) if (_byChar.GetValueOrDefault(charId) != r) return;
         if (r.InRun)
         {
-            _scheduler.After(charId, 500, () => Close(charId));
+            _scheduler.After(charId, 500, () => Close(charId, r));
             return;
         }
         lock (_gate)

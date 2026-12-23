@@ -15,6 +15,7 @@ from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
 
 import builder
+import towns
 
 SIZE = 1024
 ROCK_WALL = ("pe-wall",)                      # rock with mossy stones
@@ -99,6 +100,13 @@ def split(tile):
     return grass, moss
 
 
+def meadow(tile):
+    """How much of each texel is Prontera's yellow-green grass, which split() takes for rock."""
+    soft = blur(tile, 14)
+    r, g, b = soft[:, :, 0], soft[:, :, 1] + 1e-3, soft[:, :, 2]
+    return step(soft.mean(2), 0.27, 0.34) * step((g - b) / g, 0.36, 0.48) * step(g / (r + 1e-3), 0.94, 1.0)
+
+
 def material(name, color, normal, roughness=1.0, weights=None):
     made = bpy.data.materials.new(name)
     made.use_nodes = True
@@ -151,8 +159,9 @@ def paved_town(tile, short, source):
     soft = blur(tile, 5)
     grass = step(soft[:, :, 1] / (soft[:, :, 0] + 1e-3), 1.03, 1.12) if "도시" in short else np.maximum(grass, 0)
     none = np.zeros((SIZE, SIZE), np.float32)
-    if "초원" in short:  # meadow, with mossy stones in some
-        return tile, None, (grass, none, 1 - grass)
+    if "초원" in short:  # a yellow-green meadow; in some pictures it ends at a dark bank of mossy stones
+        green = meadow(tile)
+        return tile, None, (green * 0.5, none, 1 - green)  # half the picture, for its colour
     if "흙" in short:
         return tile, None, (none, none + 1, none)
     grey = blur(tile.mean(2), 1)
@@ -207,11 +216,13 @@ def remake(terrain, water, town="payon"):
                 continue
             tile = pixels(image)
             grass, moss = split(tile)
+            if town == "payon":
+                grass = ragged_edge(grass, sum(map(ord, short)) + slot.slot_index)
             light = blur(tile.mean(2), 3)
             weights = None  # grass, earth, rock; what is left shows the picture
             none = np.zeros((SIZE, SIZE), np.float32)
             if town != "payon":
-                color, normal, weights = paved_town(tile, short, source)
+                color, normal, weights = (towns.ground(town) or paved_town)(tile, short, source)
             elif any(k in short for k in BANK):
                 mossy = step(light, 0.1, 0.25) * 0.3 + 0.2
                 weights = (mossy, none, 1 - mossy)
@@ -322,6 +333,23 @@ def remake_town(terrain, pictures):
     for obj in terrain:
         shade(obj, [o for o in bpy.context.scene.objects if o.type == "MESH" and o.get("ro_layer") == "building" and "ro_motion" not in o])
     print(f"GROUND {len(tiles)} pictures, {len(weights)} with grass")
+
+
+def ragged_edge(grass, seed):
+    """Payon: breaks the original's clean scalloped line between grass and earth or rock.
+
+    A picture spans 8 cells here, 128 texels a cell. Within about a cell of the line, noise of half a cell and
+    less pushes grass out into the earth in tongues and islands and opens bare patches in the grass; away from
+    the line the picture's own mottle stays. The noise fades out at the picture's edges, so that turned
+    neighbours still meet."""
+    near = blur((grass > 0.5).astype(np.float32), 40)
+    band = np.clip(4 * near * (1 - near) * 1.6, 0, 1)  # none inside the grass: there the picture's own straw shows
+    rng = np.random.default_rng(seed)
+    noise = (_spots(SIZE, 16, int(rng.integers(1 << 30))) - 0.5) + 0.6 * (_spots(SIZE, 40, int(rng.integers(1 << 30))) - 0.5)
+    at = np.minimum(np.arange(SIZE), np.arange(SIZE)[::-1]).astype(np.float32)
+    fade = step(at, 4, 48)
+    window = fade[:, None] * fade[None, :]
+    return np.clip(grass + 1.1 * noise * band * window, 0, 1).astype(np.float32)
 
 
 def _spots(size, cells, seed):

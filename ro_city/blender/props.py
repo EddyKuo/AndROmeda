@@ -6,12 +6,12 @@ origin, size and direction. Many are placed at a fraction of their own size.
 import math
 import random
 
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 from buildings import stands_for
 from builder import MATERIALS, turn
 from roofs import Roof
-from walls import railing
+from walls import prism, railing
 
 
 def ball(b, mat, at, radii, n=10, m=6, low=0.0):
@@ -53,19 +53,17 @@ def fish(b, at, long, angle=0.0, pitch=0.0):
         b.face("fish", [(p, -0.01, q) for p, _, q in reversed(tail)])
 
 
-def weapon(b, kind, x, y, z0, z1):
-    """A pole arm standing from z0 to z1, its head the last quarter: spear, glaive or axe."""
-    neck = z0 + (z1 - z0) * 0.76
-    tall = z1 - neck
-    with b.within(Matrix.Translation((x, y, 0))):
-        b.lathe("red_wood" if kind % 2 else "dark_wood", [(0.045, z0), (0.045, neck)], 6, caps=False)
-        b.lathe("cloth_red", [(0.05, neck - 0.1), (0.11, neck - 0.02), (0.05, neck + 0.02)], 6, caps=False)
-        shape = [[(-0.1, 0), (0.1, 0), (0.13, tall * 0.35), (0, tall), (-0.13, tall * 0.35)],
-                 [(-0.06, 0), (0.06, 0), (0.3, tall * 0.5), (0.12, tall), (0.0, tall * 0.6), (-0.08, tall * 0.3)],
-                 [(-0.05, 0), (0.05, 0), (0.05, tall * 0.2), (0.38, tall * 0.05), (0.42, tall * 0.8),
-                  (0.05, tall * 0.6), (0.0, tall), (-0.05, tall * 0.6)]][kind]
-        with b.within(Matrix.Translation((0, 0, neck))):
-            b.extrude("steel", shape, 0.035)
+def leaning(foot, head):
+    """The frame in which z runs from foot towards head and -y still looks to the front."""
+    up = (Vector(head) - Vector(foot)).normalized()
+    side = (Vector((1, 0, 0)) - up * up.x).normalized()
+    back = up.cross(side)
+    return Matrix.Translation(foot) @ Matrix((side, back, up)).transposed().to_4x4()
+
+
+def blade(b, mat, outline, thick=0.07, edge=0.035):
+    """A flat blade, its edges ground down on both sides."""
+    prism(b, mat, outline, -thick / 2, thick / 2, edge, True)
 
 
 def wheel(b, x, y, z, r, width=0.1, spokes=8, mat="brown_wood"):
@@ -496,70 +494,169 @@ def coal_cart(b):
 
 @stands_for("도끼")
 def felling_axe(b):
-    with b.within(lying(0.42)):
-        b.lathe("brown_wood", [(0.055, -0.95), (0.05, 1.08)], 8)
-    b.extrude("steel", [(-1.05, 0.02), (-0.72, 0.3), (-0.72, 0.62), (-1.05, 0.72), (-1.08, 0.4)], 0.12)
+    """Lying down: a heavy worn head, a red-brown handle bound with pale cloth."""
+    with b.within(lying(0.44)):
+        b.lathe("shaft_brown", [(0.11, -0.5), (0.105, 0.15)], 8, caps=False)
+        b.tint = (0.72, 0.68, 0.76)
+        b.lathe("cloth", [(0.11, 0.1), (0.12, 0.14), (0.12, 0.76), (0.11, 0.8)], 8, caps=False)
+        b.tint = 1.0
+        for z in (0.26, 0.4, 0.54, 0.68):
+            b.lathe("rope", [(0.115, z), (0.13, z + 0.02), (0.115, z + 0.04)], 8, caps=False)
+        b.lathe("shaft_brown", [(0.105, 0.78), (0.11, 1.08)], 8)
+    for s in (0, 180):  # the head hangs down and narrows to its edge
+        with b.within(turn(s, -0.77)):
+            x = 1 if s else -1
+            top, waist, edge = (-0.3, 0.3), (-0.22, 0.22), (-0.35, 0.33)
+            rows = [([v * -x for v in top], 0.12, 0.72), ([v * -x for v in waist], 0.10, 0.4), ([v * -x for v in edge], 0.012, 0.0)]
+            for (p, y0, z0), (q, y1, z1) in zip(rows, rows[1:]):
+                p, q = sorted(p), sorted(q)
+                b.face("worn_steel", [(q[0], -y1, z1), (q[1], -y1, z1), (p[1], -y0, z0), (p[0], -y0, z0)])
+            for side in (0, 1):
+                line = [(sorted(p)[side], y, z) for p, y, z in rows]
+                for (px, py, pz), (qx, qy, qz) in zip(line, line[1:]):
+                    points = [(qx, 0, qz), (qx, -qy, qz), (px, -py, pz), (px, 0, pz)]
+                    b.face("worn_steel", points if side == 0 else points[::-1])
+            b.tint = 1.1
+            b.face("worn_steel", [(min(rows[0][0]), -0.12, 0.72), (max(rows[0][0]), -0.12, 0.72), (max(rows[0][0]), 0, 0.72), (min(rows[0][0]), 0, 0.72)])
+            b.tint = 1.0
 
 
 @stands_for("곡괭이")
 def pickaxe(b):
-    b.lathe("brown_wood", [(0.04, 0), (0.05, 1.36)], 8)
-    b.extrude("steel", [(-0.66, 0.92), (-0.3, 1.12), (0, 1.17), (0.3, 1.12), (0.66, 0.92), (0.32, 1.22), (0, 1.3), (-0.32, 1.22)], 0.08)
+    b.lathe("shaft_brown", [(0.05, 0), (0.06, 0.2), (0.045, 0.95), (0.045, 1.42)], 8)
+    b.lathe("worn_steel", [(0.06, 0.98), (0.07, 1.02), (0.07, 1.3), (0.06, 1.33)], 8, caps=False)
+    blade(b, "worn_steel", [(-0.7, 1.03), (-0.2, 1.17), (0.2, 1.17), (0.7, 1.03), (0.2, 1.32), (-0.2, 1.32)], 0.12, 0.05)
 
 
 @stands_for("삽")
 def shovel(b):
-    b.lathe("brown_wood", [(0.028, 0.35), (0.028, 1.5)], 8)
-    b.extrude("steel", [(-0.15, 0.14), (0, 0), (0.15, 0.14), (0.13, 0.4), (-0.13, 0.4)], 0.03)
-    b.beam("brown_wood", (-0.13, 0, 1.6), (0.13, 0, 1.6), 0.05, 0.05)
+    b.lathe("shaft_brown", [(0.03, 0.45), (0.03, 1.4)], 8, caps=False)
+    b.lathe("worn_steel", [(0.035, 0.34), (0.042, 0.46), (0.036, 0.52)], 8, caps=False)
+    blade(b, "worn_steel", [(-0.16, 0.14), (0, 0), (0.16, 0.14), (0.17, 0.36), (0.06, 0.4), (-0.06, 0.4), (-0.17, 0.36)], 0.04, 0.018)
+    b.lathe("worn_steel", [(0.036, 1.32), (0.036, 1.44)], 8, caps=False)
+    b.beam("worn_steel", (-0.12, 0, 1.61), (0.12, 0, 1.61), 0.045, 0.045)
     for s in (-1, 1):
-        b.beam("brown_wood", (0, 0, 1.46), (s * 0.12, 0, 1.6), 0.035, 0.035)
+        b.beam("worn_steel", (0, 0, 1.42), (s * 0.105, 0, 1.61), 0.035, 0.035)
 
 
 @stands_for("오크도끼")
 def battle_axe(b):
-    """Placed at a fifth of its size."""
-    b.lathe("dark_wood", [(0.4, 0), (0.28, 0.4), (0.28, 8.2)], 10)
-    b.lathe("gold", [(0.32, 8.2), (0.4, 8.5), (0, 9.0)], 10)
-    b.lathe("cloth_red", [(0.31, 1.2), (0.33, 1.3), (0.33, 3.0), (0.31, 3.1)], 10, caps=False)
-    b.extrude("steel", [(-2.2, 4.6), (-1.6, 5.6), (-0.3, 5.9), (-0.3, 7.3), (-1.4, 7.6), (-1.9, 8.7), (-2.2, 6.7)], 0.3)
-    b.extrude("steel", [(0.3, 6.0), (1.9, 5.3), (2.15, 6.6), (1.9, 7.9), (0.3, 7.2)], 0.3)
+    """Placed at a fifth of its size: a great notched blade, a hammer behind it, a bound handle."""
+    b.lathe("iron", [(0.0, 0.0), (0.3, 0.3), (0.42, 0.7), (0.36, 0.95)], 10, caps=False)
+    b.lathe("brown_wood", [(0.36, 0.95), (0.33, 5.0)], 10, caps=False)
+    for z, mat in ((1.2, "worn_steel"), (1.75, "cloth"), (2.8, "worn_steel"), (3.4, "cloth"), (4.5, "worn_steel")):
+        b.lathe(mat, [(0.36, z), (0.41, z + 0.06), (0.41, z + 0.3), (0.36, z + 0.36)], 10, caps=False)
+    b.lathe("worn_steel", [(0.36, 5.0), (0.48, 5.15), (0.48, 7.3), (0.34, 7.45), (0, 8.0)], 8)
+    blade(b, "worn_steel", [(-0.55, 5.6), (-0.75, 4.6), (-0.85, 3.7), (-1.55, 4.5), (-1.95, 5.3), (-2.2, 6.3), (-2.05, 7.3), (-1.6, 8.2),
+                            (-0.65, 8.95), (-0.95, 7.9), (-0.55, 7.2)], 0.55, 0.22)
+    blade(b, "worn_steel", [(0.4, 5.75), (1.35, 5.5), (1.7, 5.7), (2.15, 5.55), (1.95, 6.3), (1.5, 7.3), (0.9, 7.35), (0.4, 7.0)], 0.6, 0.2)
 
 
 @stands_for("오크방패")
 def round_shield(b):
-    """A studded shield standing on its rim, facing south; placed at a fifth of its size."""
-    with b.within(Matrix.Translation((0, 0.3, 2.97)) @ Matrix.Rotation(math.radians(90), 4, "X")):
-        b.lathe("iron", [(0, -0.1), (2.8, -0.1), (2.96, 0.1), (2.9, 0.35), (2.45, 0.4)], 20, caps=False)
-        b.lathe("red_wood", [(2.45, 0.36), (1.4, 0.6), (0.9, 0.66)], 20, caps=False)
-        b.lathe("gold", [(0.9, 0.66), (0.8, 0.8), (0.4, 0.95), (0, 1.0)], 16)
-        for k in range(10):
-            a = 2 * math.pi * k / 10
-            ball(b, "gold", (1.75 * math.cos(a), 1.75 * math.sin(a), 0.52), (0.16, 0.16, 0.14), 6, 4)
+    """An eight-sided shield standing on its rim, facing south; placed at a fifth of its size."""
+    with b.within(Matrix.Translation((0, 0.4, 2.97)) @ Matrix.Rotation(math.radians(90), 4, "X")):
+        eighth = math.pi / 8
+        b.tint = (0.50, 0.54, 0.62)
+        b.lathe("stone", [(0, -0.1), (2.9, -0.1), (3.1, 0.05), (3.06, 0.4), (2.2, 0.56)], 8, caps=False, wraps=4, start=eighth)
+        b.tint = 1.0
+        b.lathe("worn_steel", [(2.24, 0.52), (2.2, 0.64), (2.06, 0.6)], 24, caps=False)
+        b.lathe("brown_wood", [(2.08, 0.58), (0.7, 0.92)], 24, caps=False)
+        b.lathe("worn_steel", [(0.72, 0.9), (0.66, 1.02), (0.5, 0.96)], 16, caps=False)
+        b.lathe("clay", [(0.52, 0.95), (0.3, 1.0)], 16, caps=False)
+        b.lathe("bright_steel", [(0.3, 0.98), (0.22, 1.1), (0, 1.14)], 12)
+        for k in range(8):
+            a = 2 * math.pi * (k + 0.5) / 8
+            ball(b, "bright_steel", (1.55 * math.cos(a), 1.55 * math.sin(a), 0.74), (0.15, 0.15, 0.12), 8, 4)
+        with b.within(Matrix.Rotation(math.pi, 4, "X")):  # the back is painted like the front; Payon's lie on their faces
+            b.lathe("worn_steel", [(2.24, 0.09), (2.2, 0.2), (2.06, 0.16)], 24, caps=False)
+            b.lathe("brown_wood", [(2.08, 0.15), (0, 0.16)], 24, caps=False)
+            b.lathe("worn_steel", [(0.72, 0.15), (0.66, 0.26), (0.5, 0.2)], 16, caps=False)
+            b.lathe("bright_steel", [(0.3, 0.15), (0.22, 0.27), (0, 0.31)], 12)
+            for k in range(8):
+                a = 2 * math.pi * (k + 0.5) / 8
+                ball(b, "bright_steel", (1.55 * math.cos(a), 1.55 * math.sin(a), 0.16), (0.15, 0.15, 0.12), 8, 4)
 
 
 @stands_for("대기실무기장")
 def spear_rack(b):
-    b.box("brown_wood", (-1.2, -0.35, 0), (1.2, 0.35, 0.16))
+    """A grey rack with a notched rail and five pole arms leaning in it."""
+    b.tint = (0.70, 0.76, 0.77)
+    b.box("stone", (-1.17, -0.34, 0), (1.17, 0.34, 0.15))
     for s in (-1, 1):
-        b.box("brown_wood", (s * 1.1 - 0.07, -0.07, 0.1), (s * 1.1 + 0.07, 0.07, 2.0))
-    for z in (1.1, 1.9):
-        b.box("brown_wood", (-1.2, -0.06, z), (1.2, 0.02, z + 0.12), bottom=True)
-    for i, kind in enumerate((0, 1, 0, 2, 1)):
-        weapon(b, kind, -0.8 + 0.4 * i, -0.14, 0.12, 2.8)
+        b.box("stone", (s * 1.1 - 0.05, 0.22, 0.15), (s * 1.1 + 0.05, 0.33, 1.78))
+    b.box("stone", (-1.17, 0.1, 1.78), (1.17, 0.34, 1.87), bottom=True)
+    arms = (-0.85, -0.42, 0.03, 0.42, 0.87)
+    teeth = [-1.17] + [x for a in arms for x in (a - 0.075, a + 0.075)] + [1.17]
+    for x0, x1 in zip(teeth[::2], teeth[1::2]):  # each shaft stands in a notch
+        b.box("stone", (x0, -0.12, 1.78), (x1, 0.1, 1.87), bottom=True)
+    b.tint = 1.0
+    for x, wood, kind, long in ((arms[0], "shaft_tan", "dark", 2.52), (arms[1], "brown_wood", "bright", 2.72),
+                                (arms[2], "shaft_orange", "dark", 2.74), (arms[3], "shaft_tan", "glaive", 2.74),
+                                (arms[4], "brown_wood", "bright", 2.74)):
+        with b.within(leaning((x, -0.22, 0.12), (x, 0.2, 2.82))):
+            neck = long - (0.78 if kind == "glaive" else 0.62)
+            b.lathe(wood, [(0.047, 0), (0.05, 0.5), (0.043, neck)], 8, caps=False)
+            if kind == "glaive":
+                b.lathe("shaft_orange", [(0.05, neck - 0.04), (0.085, neck + 0.02), (0.075, neck + 0.1), (0.095, neck + 0.36), (0.06, neck + 0.46)], 8)
+                blade(b, "bright_steel", [(-0.07, neck + 0.4), (0.09, neck + 0.4), (0.17, neck + 0.55), (0.21, long - 0.04), (0.1, long), (-0.04, long - 0.18)], 0.045, 0.02)
+                continue
+            metal = "bright_steel" if kind == "bright" else "old_bronze"
+            b.lathe("rope" if kind == "bright" else metal, [(0.05, neck - 0.08), (0.058, neck - 0.04), (0.05, neck + 0.04)], 8, caps=False)
+            b.lathe(metal, [(0.05, neck + 0.04), (0.035, neck + 0.16)], 8, caps=False)
+            blade(b, metal, [(-0.03, neck + 0.12), (0.03, neck + 0.12), (0.1, neck + 0.26), (0.085, neck + 0.42), (0, long),
+                             (-0.085, neck + 0.42), (-0.1, neck + 0.26)], 0.06, 0.028)
 
 
 @stands_for("중국-무기장02")
 def arms_bench(b):
-    """Three pole arms through a bench."""
-    b.box("planks", (-2.9, -0.4, 2.4), (2.9, 0.4, 2.75), bottom=True)
+    """A bench with four holes; an axe, two glaives and a mace stand slanting through them."""
+    b.tint = (1.0, 1.0, 0.88)
+    b.box("planks", (-2.68, 0.0, 1.7), (2.68, 0.9, 2.0), bottom=True)
     for s in (-1, 1):
-        for y in (-1, 1):
-            b.beam("brown_wood", (s * 2.95, y * 1.25, 0), (s * 2.75, y * 0.25, 2.6), 0.3, 0.3)
-        b.beam("brown_wood", (s * 2.88, -0.85, 0.9), (s * 2.88, 0.85, 0.9), 0.2, 0.2)
-    with b.within(Matrix.Diagonal((1.65, 1.65, 1, 1))):
-        for x, kind in ((-1.15, 2), (0.0, 1), (1.15, 0)):
-            weapon(b, kind, x, 0, 0.5, 4.65)
+        x0, x1 = sorted((s * 2.68, s * 2.98))
+        b.box("brown_wood", (x0, 0.02, 0), (x1, 0.88, 1.7))
+        with b.within(turn(90, (x0 + x1) / 2)):  # the plank that leans against the front
+            prism(b, "brown_wood", [(-1.32, 0), (-1.05, 0), (0.0, 1.62), (0.0, 1.99)], -0.15, 0.15, 0.02, True)
+    b.tint = (0.50, 0.62, 0.72)
+    for s in (-1, 1):
+        x0, x1 = sorted((s * 2.66, s * 3.0))
+        b.box("stone", (x0, -0.03, 1.68), (x1, 0.93, 2.03), bottom=True)
+    b.tint = 1.0
+    arms = (((-1.28, -0.15, 0.2), (-2.33, 1.05, 4.5), "axe"), ((-0.9, 0.7, 0.05), (-0.05, -0.1, 4.58), "glaive"),
+            ((0.8, 0.0, 0.1), (0.04, 1.0, 4.58), "mirrored"), ((1.14, -0.35, 0.35), (2.42, 1.3, 4.35), "mace"))
+    for foot, head, kind in arms:
+        foot, head = Vector(foot), Vector(head)
+        long = (head - foot).length
+        hole = foot.lerp(head, (2.005 - foot.z) / (head.z - foot.z))
+        b.face("dark", [(hole.x + 0.17 * math.cos(a), hole.y + 0.17 * math.sin(a), 2.008) for a in (math.pi * k / 6 for k in range(12))])
+        with b.within(leaning(foot, head)):
+            neck = {"axe": long - 0.75, "mace": long - 1.25}.get(kind, long - 1.95)
+            b.lathe("bright_steel", [(0.05, 0), (0.09, 0.05), (0.085, 0.38), (0.07, 0.42)], 8, caps=False)
+            b.lathe("shaft_orange", [(0.065, 0.4), (0.06, neck)], 8, caps=False)
+            b.lathe("gold", [(0.065, neck - 0.1), (0.1, neck - 0.03), (0.065, neck + 0.04)], 8, caps=False)
+            if kind == "axe":  # a long beard to the left, the broad edge to the right
+                b.lathe("bright_steel", [(0.075, neck), (0.075, neck + 0.45)], 8)
+                blade(b, "bright_steel", [(-0.1, neck + 0.08), (0.12, neck + 0.02), (0.38, neck - 0.32), (0.55, neck - 0.1), (0.6, neck + 0.2),
+                                          (0.5, neck + 0.48), (0.3, long), (0.18, neck + 0.45), (-0.05, neck + 0.42), (-0.45, neck + 0.36),
+                                          (-0.78, neck + 0.02), (-0.5, neck + 0.12), (-0.3, neck + 0.06)], 0.1, 0.045)
+            elif kind == "mace":
+                b.lathe("old_bronze", [(0.08, neck), (0.24, neck + 0.05), (0.36, neck + 0.2), (0.4, neck + 0.5), (0.38, neck + 0.8),
+                                       (0.26, neck + 1.0), (0.1, neck + 1.06), (0.07, neck + 1.12), (0.09, neck + 1.18), (0, neck + 1.26)], 14)
+                b.tint = 1.6
+                for z, r in ((0.16, 0.35), (0.84, 0.375)):
+                    b.lathe("old_bronze", [(r, neck + z), (r + 0.03, neck + z + 0.03), (r, neck + z + 0.06)], 14, caps=False)
+                for k in range(7):
+                    a = 2 * math.pi * k / 7
+                    ball(b, "old_bronze", (0.36 * math.cos(a), 0.36 * math.sin(a), neck + 0.5), (0.1, 0.1, 0.2), 6, 4)
+                b.tint = 1.0
+            else:
+                m = 1 if kind == "glaive" else -1
+                guard = [(-0.09, 0.0), (0.1, 0.0), (0.2, 0.12), (0.24, 0.3), (0.16, 0.42), (0.22, 0.56), (-0.1, 0.56), (-0.26, 0.52), (-0.2, 0.36), (-0.24, 0.2)]
+                edge = [(-0.1, 0.5), (0.2, 0.5), (0.36, 0.85), (0.45, 1.2), (0.42, 1.55), (0.26, 1.85), (0.02, 1.95), (0.12, 1.68), (0.06, 1.4),
+                        (-0.24, 1.34), (-0.04, 1.14), (-0.06, 0.95), (-0.2, 0.82), (-0.08, 0.72)]
+                blade(b, "worn_steel", [(m * x, neck + z) for x, z in guard], 0.16, 0.05)
+                blade(b, "bright_steel", [(m * x, neck + z) for x, z in edge], 0.08, 0.04)
 
 
 # --- wood and stone ----------------------------------------------------------

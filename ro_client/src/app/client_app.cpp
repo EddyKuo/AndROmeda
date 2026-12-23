@@ -2,6 +2,7 @@
 // Moved out of main.cpp run() (refactor stages A and D).
 #include "app/client_app.hpp"
 #include "app/hd_pack.hpp"
+#include "render/map_city.hpp" // --screenshot-city
 #include "ui/window_chrome.hpp" // glow-styles
 
 #include <algorithm>
@@ -407,7 +408,11 @@ void ClientApp::present() {
     const bool shot_due =
         options.effect_shot_ms >= 0
             ? effect_test_started >= 0 && double(SDL_GetTicks()) >= effect_test_started + options.effect_shot_ms
-            : frame_count == (options.screenshot_frame > 0 ? options.screenshot_frame : options.online ? 300 : 60);
+            : (options.screenshot_city > 0 && MapCity::frames_drawn() >= options.screenshot_city) ||
+                  frame_count == (options.screenshot_frame > 0  ? options.screenshot_frame
+                                  : options.screenshot_city > 0 ? 6000
+                                  : options.online              ? 300
+                                                                : 60);
     if (!options.screenshot.empty() && shot_due) {
         if (!save_screenshot(options.screenshot, pixel_w, pixel_h)) {
             std::cerr << "screenshot failed: " << SDL_GetError() << '\n';

@@ -39,6 +39,24 @@ public sealed class InventoryItem
         return c;
     }
 
+    /// <summary>
+    /// The saved fields are equal: every column of item, item_card and item_option. DbId and Index are left out (the row's
+    /// own id; the slot is not stored). A field added to this class belongs here too (SavedFieldsTests).
+    /// </summary>
+    public bool SameSavedFields(InventoryItem o) =>
+        NameId == o.NameId && Amount == o.Amount && Equip == o.Equip && Identify == o.Identify && Refine == o.Refine
+        && Attribute == o.Attribute && CrafterCharId == o.CrafterCharId && ExpireTime == o.ExpireTime && Favorite == o.Favorite
+        && Bound == o.Bound && UniqueId == o.UniqueId && EquipSwitch == o.EquipSwitch && EnchantGrade == o.EnchantGrade
+        && Cards.AsSpan().SequenceEqual(o.Cards) && SameOptions(Options, o.Options);
+
+    private static bool SameOptions(ItemOption[] a, ItemOption[] b)
+    {
+        if (a.Length != b.Length) return false;
+        for (var i = 0; i < a.Length; i++)
+            if (a[i].Id != b[i].Id || a[i].Value != b[i].Value || a[i].Param != b[i].Param) return false;
+        return true;
+    }
+
     /// <summary>Puts every field of a Clone back (EconomyCommit's roll-back keeps the objects others hold).</summary>
     internal void CopyFrom(InventoryItem o)
     {

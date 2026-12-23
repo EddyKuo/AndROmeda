@@ -18,7 +18,7 @@
 
 - 對應的實作在 `../../src/`，新 `.cpp` 要加進 `../../CMakeLists.txt` 的 `add_library(ro_city STATIC ...)`。
 - `city.hpp` 和 `sky.hpp` 保持不含 OpenGL，測試才能不開視窗執行。
-- `.glb` 的自訂欄位（`ro_layer`、`ro_source`、`ro_motion`、`ro_lamps`、`ro_sun`、`ro_lights` 等）由 Blender 腳本寫入、`load_city()` 讀取，改欄位時兩邊一起改。
+- `.glb` 的自訂欄位（`ro_layer`、`ro_source`、`ro_motion`、`ro_lamps`、`ro_sun`、`ro_lights`、`ro_tint`、`ro_floor_light`、`ro_floor_over`、`ro_tile_color`、`ro_day_dim`、`ro_day_vivid`、`ro_own_glow`、`ro_basin_color` 等）由 Blender 腳本寫入、`load_city()` 讀取，改欄位時兩邊一起改。
 - 改完跑 `ctest --test-dir build -C Release -R "^ro_city$"`。
 
 ## 相關文件

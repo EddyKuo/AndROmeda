@@ -2,6 +2,7 @@
 
 python fetch_textures.py FOLDER            download what is missing, check the rest
 python fetch_textures.py FOLDER --record   also write new checksums into textures.json
+python fetch_textures.py FOLDER NAME ...  only those sets
 
 textures.json lists every set: where it comes from, its licence and the
 SHA-256 of each file. A file that does not match its checksum is refused.
@@ -48,14 +49,15 @@ def fetch(name, entry, folder, size, record):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=pathlib.Path)
+    parser.add_argument("names", nargs="*", help="only these sets")
     parser.add_argument("--record", action="store_true")
     args = parser.parse_args()
     manifest_path = HERE / "textures.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     args.folder.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        jobs = [pool.submit(fetch, name, entry, args.folder, manifest["size"], args.record)
-                for name, entry in manifest["sets"].items()]
+        jobs = [pool.submit(fetch, name, entry, args.folder, entry.get("size", manifest["size"]), args.record)
+                for name, entry in manifest["sets"].items() if not args.names or name in args.names]
         for job in concurrent.futures.as_completed(jobs):
             job.result()
     if args.record:

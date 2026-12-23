@@ -184,8 +184,15 @@ MapCity::~MapCity() {
         left() = {my.file, std::move(my.loading)};
 }
 
+namespace {
+int drawn_frames = 0; // main thread only (draw())
+} // namespace
+
+int MapCity::frames_drawn() { return drawn_frames; }
+
 bool MapCity::draw(const View& view) {
     if (!impl_->prepare()) return false;
+    ++drawn_frames;
     impl_->last = Impl::frame(view);
     impl_->renderer->set_casters(impl_->casters);
     impl_->casters.clear();
@@ -209,6 +216,7 @@ Vec3 MapCity::light_on(const Vec3& place) const {
 }
 
 Vec3 MapCity::haze() const { return impl_->last.horizon; }
+bool MapCity::own_light() const { return impl_->renderer && impl_->renderer->own_light(); }
 
 void MapCity::cast_shadow(const Vec3& feet, const ro::RasterImage& image, float scale) {
     static_assert(sizeof(ro::Rgba) == 4);

@@ -223,6 +223,13 @@ public sealed class Player : Unit
         else Client.Send(packet, ref encoded);
     }
 
+    /// <summary>Send for the packets of one answer (IClient.SendBulk).</summary>
+    internal void SendBulk(IReadOnlyList<IPacket> packets)
+    {
+        if (Held() is { } held) held.AddRange(packets);
+        else Client.SendBulk(packets);
+    }
+
     /// <summary>
     /// HeldPackets when this thread is the player's own map actor, else null. Code review R6-2: Send is also called from
     /// another map's actor (the macro detector's reporter, a GM's notice from the Game API) and from the thread pool (the

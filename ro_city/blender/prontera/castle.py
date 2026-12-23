@@ -62,7 +62,7 @@ def mirrored(s, points):
 
 def weathered(mat, points, uvs, tint):
     """One face of castle stone, cut into bands of three courses that are not all equally dark."""
-    uvs, rows = [(u * 5 / HALF, v * 5 / HALF) for u, v in uvs], COURSE * 3
+    uvs, rows = [(u * 5 / (2 * HALF), v * 5 / (2.5 * HALF)) for u, v in uvs], COURSE * 3  # castle_brick_01: about 20 courses a picture
     low, high = points[0].z, points[-1].z
     upright = len(points) == 4 and abs(points[1].z - low) < 1e-4 and abs(points[2].z - high) < 1e-4 and high - low > rows * 1.2
 
@@ -79,7 +79,10 @@ def weathered(mat, points, uvs, tint):
     for z0, z1 in zip(cuts, cuts[1:]):
         s, t = (z0 - low) / (high - low), (z1 - low) / (high - low)
         part, at = ([q[0].lerp(q[3], s), q[1].lerp(q[2], s), q[1].lerp(q[2], t), q[0].lerp(q[3], t)] for q in (points, uvs))
-        yield mat, part, [tuple(uv) for uv in at], shade((z0 + z1) / 2)
+        tint_ = shade((z0 + z1) / 2)
+        if z1 >= high - 1e-4 and high > 2.5:  # rain runs off the ledge above and stains the stones under it
+            tint_ = tuple(t * 0.86 for t in tint_)
+        yield mat, part, [tuple(uv) for uv in at], tint_
 
 
 def aged(function):
@@ -184,10 +187,13 @@ def pane(b, a, c, low, high, glass="lattice_dark", frame="marble", tint=PALE, cr
            [(0, 0), (c - a, 0), (c - a, high - low), (0, high - low)])
     m = (a + c) / 2
     with tone(b, tint):
+        # Jambs, a lintel and a sill that stand well out, so the glass sits deep in its frame.
         for x in (a, c):
-            b.box(frame, (x - size / 2, -0.13, low), (x + size / 2, 0.02, high), top=False)
-        b.box(frame, (a - size, -0.17, high), (c + size, 0.02, high + size), bottom=True)
-        b.box(frame, (a - size, -0.21, low - size), (c + size, 0.02, low), bottom=True)
+            b.box(frame, (x - size / 2, -0.22, low), (x + size / 2, 0.02, high), top=False)
+        b.box(frame, (a - size, -0.27, high), (c + size, 0.02, high + size * 1.3), bottom=True)
+        b.box(frame, (a - size * 1.2, -0.32, low - size), (c + size * 1.2, 0.02, low), bottom=True)
+        with tone(b, 0.35):  # the shadowed reveal round the glass
+            b.face(frame, [(a + size / 2, -0.02, high), (c - size / 2, -0.02, high), (c - size / 2, -0.22, high), (a + size / 2, -0.22, high)])
         b.box("white_wood", (m - 0.03, -0.07, low), (m + 0.03, 0, high), top=False)
         for i in range(1, cross + 1):
             z = low + (high - low) * i / (cross + 1)

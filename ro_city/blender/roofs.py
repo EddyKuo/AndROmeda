@@ -2,7 +2,7 @@
 import math
 import random
 
-from mathutils import Vector
+from mathutils import Vector, noise
 
 from builder import turn
 
@@ -13,6 +13,29 @@ TILE_ROW = [(0, -0.05, 0), (0.17, -0.03, 0.17), (0.27, 0.0, 0.27), (0.31, 0.12, 
 HIP_BAR = [(-0.26, -0.3, 0), (-0.24, 0.12, 0.4), (-0.17, 0.2, 0.5), (0, 0.27, 0.6), (0.17, 0.2, 0.5), (0.24, 0.12, 0.4),
            (0.26, -0.3, 0)]
 COURSE = 0.62  # cells a round tile is long
+COURSES_SHOWN = 6  # courses in one height of the tile picture
+LAP = 0.075  # how high a course's lower end stands on the one below, at a pitch of 0.62
+
+
+def tile_tone(rng, x, y, seed):
+    """The colour of one tile: grey, each a little different, in patches of newer darker tiles,
+    older paler ones and some with lichen."""
+    at = Vector((x * 0.16, y * 0.16, seed * 1.7))
+    grey = rng.uniform(0.84, 1.08) * (1.0 + 0.10 * noise.noise(at * 2.5))
+    age = noise.noise(at)
+    if age > 0.28:  # replaced not long ago: darker, a little blue
+        k = min(1.0, (age - 0.28) * 4)
+        tone = (1 - 0.20 * k, 1 - 0.18 * k, 1 - 0.12 * k)
+    elif age < -0.25:  # old: paler and warmer
+        k = min(1.0, (-0.25 - age) * 4)
+        tone = (1 + 0.10 * k, 1 + 0.07 * k, 1 + 0.01 * k)
+    else:
+        tone = (1.0, 1.0, 1.0)
+    lichen = noise.noise(at * 1.9 + Vector((7.3, 1.1, 0)))
+    if lichen > 0.35:
+        k = min(1.0, (lichen - 0.35) * 3) * rng.uniform(0.4, 1.0)
+        tone = (tone[0] * (1 - 0.08 * k), tone[1] * (1 + 0.02 * k), tone[2] * (1 - 0.20 * k))
+    return tuple(c * grey for c in tone)
 
 
 def hip_bar(pitch):
@@ -29,13 +52,18 @@ class Roof:
     inset     None for a ridge; a number for a skirt roof that deep
     gable     0 hipped; 0..1 hip-and-gable, the share of the slope the end
               roofs climb; None plain gables without hips
+    tone      the colour of one tile, as tile_tone()
+    ridge     what the ridge and the hips are made of
     """
 
-    def __init__(self, w, d, z, rise, inset=None, gable=0.45, curve=0.45, lift=0.9, push=0.35, pitch=0.62, steps=7):
+    def __init__(self, w, d, z, rise, inset=None, gable=0.45, curve=0.45, lift=0.9, push=0.35, pitch=0.62, steps=7,
+                 tone=tile_tone, ridge="ridge"):
         rows = max(4, 2 * round(w / pitch / 2))
         self.pitch = w / rows
         self.hw, self.hd, self.z, self.rise = w / 2, d / 2, z, rise
         self.curve, self.steps = curve, steps
+        self.tone, self.ridge = tone, ridge
+        self.seed, self.faces = round(w * 7 + d * 3 + z * 11 + rise), 0
         self.deep = self.hd if inset is None else inset
         self.skirt, self.plain = inset is not None, inset is None and gable is None
         if self.skirt:
@@ -69,9 +97,19 @@ class Roof:
         def point(x, t):
             return self.place(x, half0 - (end * t / tg if tg else 0), t, out0 - deep * t / (1 if full or not tg else tg))
 
+        self.faces += 1
+        span = 1.0 if full else tg
+        slope_long = sum((point(0, span * (i + 1) / 16) - point(0, span * i / 16)).length for i in range(16))
+        courses = max(2, round(slope_long / COURSE))
+        # Each course of tiles lies on the one below: its lower end stands proud, its upper end tucks under.
+        marks = []  # (t, lift share, v, course)
+        for k in range(courses):
+            marks += [(span * k / courses, 1.0, k / COURSES_SHOWN, k), (span * (k + 0.94) / courses, 0.12, (k + 0.94) / COURSES_SHOWN, k)]
+        marks.append((span, 0.0, courses / COURSES_SHOWN, courses - 1))
         for r in range(rows):
             x0 = -half0 + r * pitch
             inside = abs(x0 + pitch / 2) < half0 - end + 1e-6
+            laps = [LAP * pitch / 0.62 * rng.uniform(0.7, 1.3) for _ in range(courses)]
             lines = []
             for across, up, u in TILE_ROW:
                 x = x0 + across * pitch
@@ -79,23 +117,24 @@ class Roof:
                     top = 1.0 if full else tg
                 else:
                     top = tg * min(1.0, (half0 - abs(x)) / end)
-                line, run, last = [], 0.0, None
-                for j in range(self.steps + 1):
-                    t = top * j / self.steps
+                line = []
+                for t, share, v, k in marks:
+                    if t > top:
+                        t, share = top, 0.0
                     p = point(x, t)
-                    run += (p - last).length if last else 0
-                    last = p
                     ahead = point(x, min(t + 0.02, 1)) - point(x, max(t - 0.02, 0))
                     n = Vector((0, -ahead.z, math.hypot(ahead.x, ahead.y))).normalized()
-                    line.append((p + n * up * pitch, ((u + r % 4) / 4, run / (6 * COURSE))))
+                    line.append((p + n * (up * pitch + laps[k] * share), ((u + r % 4) / 4, v)))
                 lines.append(line)
-            age = [rng.uniform(0.70, 1.12) for _ in range(self.steps)]  # no two tiles alike
+            tones = [self.tone(rng, x0, k * COURSE, self.seed + self.faces * 5.3) for k in range(courses + 1)]
             for left, right in zip(lines, lines[1:]):
-                for j in range(self.steps):
+                for j in range(len(marks) - 1):
                     corners = [left[j], right[j], right[j + 1], left[j + 1]]
                     if (corners[0][0] - corners[3][0]).length < 1e-4 and (corners[1][0] - corners[2][0]).length < 1e-4:
                         continue
-                    b.tint = age[j]
+                    # Even steps are a tile's face; odd ones the butt of the next course up, half in its shadow.
+                    tone = tones[j // 2] if j % 2 == 0 else tuple(c * 0.8 for c in tones[j // 2 + 1])
+                    b.tint = tone
                     b.face("tile", [c[0] for c in corners], [c[1] for c in corners])
             b.tint = 1.0
             # The edge: a disc closes each round tile, a drip plate hangs between.
@@ -138,19 +177,19 @@ class Roof:
                 for sy in (-1, 1):
                     line = self.hip_line(sx, sy)
                     tip = line[0] + (line[0] - line[1]).normalized() * 0.35 + Vector((0, 0, 0.16))
-                    b.sweep("ridge", [tip] + line, hip_bar(self.pitch), cap_mat="tile_plain")
+                    b.sweep(self.ridge, [tip] + line, hip_bar(self.pitch), cap_mat="tile_plain")
                     beast_row(b, line, beasts)
         top = self.z + self.rise
         if self.skirt:
             w, d = self.hw - self.end, self.hd - self.deep
             for p, q in (((-w, -d), (w, -d)), ((w, -d), (w, d)), ((w, d), (-w, d)), ((-w, d), (-w, -d))):
-                b.sweep("ridge", [(*p, top + 0.1), (*q, top + 0.1)], HIP_BAR)
+                b.sweep(self.ridge, [(*p, top + 0.1), (*q, top + 0.1)], HIP_BAR)
             return
         half, h = self.hw - self.end, ridge_height
         block = [(-0.3, -0.35, 0), (-0.26, h * 0.8, 0.85), (-0.34, h * 0.82, 0.87), (-0.3, h, 1),
                  (0.3, h, 1), (0.34, h * 0.82, 0.87), (0.26, h * 0.8, 0.85), (0.3, -0.35, 0)]
         if half > 0.2:
-            b.sweep("ridge", [(-half, 0, top), (half, 0, top)], block, cap_mat="tile_plain")
+            b.sweep(self.ridge, [(-half, 0, top), (half, 0, top)], block, cap_mat="tile_plain")
         if ornaments:
             for side in (-1, 1):
                 owl_tail(b, side * half, top, h * 1.9, side)
@@ -173,7 +212,7 @@ class Roof:
                     down = Vector((0, 0, -0.62))
                     quad = [p + down, q + down, q, p]
                     b.face("red_wood", quad if s * side < 0 else quad[::-1])
-                b.sweep("ridge", [Vector((side * (half - 0.15), p.y, p.z + 0.2)) for p in edge], hip_bar(self.pitch), cap_mat="tile_plain")
+                b.sweep(self.ridge, [Vector((side * (half - 0.15), p.y, p.z + 0.2)) for p in edge], hip_bar(self.pitch), cap_mat="tile_plain")
             top = self.height(1)
             if not self.plain:  # a gold drop under the peak
                 b.lathe("gold", [(0.0, top - 1.5), (0.2, top - 1.2), (0.0, top - 0.8)], 6, side * (half + 0.05), 0)
@@ -271,10 +310,14 @@ def thatch_roof(b, w, d, z, rise, seed=1, corner=0.55, layers=4, thick=0.6, ridg
                 m = (i + 1) % n
                 u0, u1 = shift + around * i / n, shift + around * (i + 1) / n
                 # The hem is in its own shadow; the straw bleaches towards the top of a tier.
-                b.tint = (0.34, 0.50, 0.88, 1.16, 1.02)[j] * rng.uniform(0.90, 1.08) * (0.90 + 0.10 * t1)
+                tone = (0.34, 0.50, 0.88, 1.16, 1.02)[j] * rng.uniform(0.90, 1.08) * (0.90 + 0.10 * t1)
+                b.tint = straw_tone(Vector(a[i]), seed, tone, (1.0, 0.75, 0.45, 0.3)[min(k, 3)] * (1 if j >= 2 else 0.6))
                 b.face("thatch", [a[i], a[m], c[m], c[i]], [(u0, run), (u1, run), (u1, run + step), (u0, run + step)])
             run += step
         b.tint = 1.0
+        hem = [Vector(p).lerp(Vector(q), 0.35) for p, q in zip(rows[1], rows[2])]
+        fringe(b, hem + hem[:1], thick * 0.55 if k == 0 else 0.32, random.Random(seed * 31 + k), seed,
+               (0.95, 0.75, 0.55, 0.4)[min(k, 3)])  # its own numbers, so the vines grow where they did
         climbing.append(rows[2:])
         tie = [Vector(p) + Vector((0, 0, 0.05)) for p in rows[2]]
         for i in range(0, n, 2):
@@ -294,6 +337,41 @@ def thatch_roof(b, w, d, z, rise, seed=1, corner=0.55, layers=4, thick=0.6, ridg
             x = long * (2 * (k + 0.5) / count - 1)
             for s in (-1, 1):
                 b.beam("rope", (x, s * 0.5, -0.2), (x, 0, 0.38), 0.1, 0.1)
+
+
+FRINGE_WIDE = 1.6  # cells across one width of the fringe picture
+
+
+def straw_tone(at, seed, tone, moss_share):
+    """Old straw: greyer in broad patches, moss where it stays damp."""
+    q = at * 0.22 + Vector((seed * 3.1, seed * 1.3, 0))
+    grey = max(0.0, noise.noise(q))
+    colour = (1 - 0.10 * grey, 1 - 0.08 * grey, 1 - 0.02 * grey)
+    moss = max(0.0, min(1.0, (noise.noise(at * 0.38 + Vector((5.7, seed * 0.9, 2.2))) - 0.08) * 2.4)) * moss_share
+    colour = tuple(c * (1 - 0.6 * moss + 0.6 * moss * g) for c, g in zip(colour, (0.62, 0.80, 0.42)))
+    return tuple(c * tone for c in colour)
+
+
+def fringe(b, line, length, rng, seed, moss_share=0.5, out=None):
+    """Straw ends hanging ragged below a hem: a strip of the cut-out fringe picture along a line of points.
+
+    out(point) is the way out from the roof there; by default away from the z axis.
+    """
+    run = rng.random()
+    down = Vector((0, 0, -1))
+    ends = []
+    for p in line:
+        way = out(p) if out else Vector((p.x, p.y, 0)).normalized()
+        ends.append(p + down * length * rng.uniform(0.8, 1.2) + way * length * 0.3)
+    for i in range(len(line) - 1):
+        p, q = line[i], line[i + 1]
+        step = (q - p).length / FRINGE_WIDE
+        if step < 1e-4:
+            continue
+        b.tint = straw_tone(p, seed, rng.uniform(0.85, 1.05), moss_share * 0.5)
+        b.face("thatch_fringe", [ends[i], ends[i + 1], q, p], [(run, 0), (run + step, 0), (run + step, 1), (run, 1)])
+        run += step
+    b.tint = 1.0
 
 
 def leaves(b, climbing, n, vines, rng):

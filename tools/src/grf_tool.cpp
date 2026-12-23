@@ -5,17 +5,21 @@
 #include "utf8_args.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <chrono>
 #include <cstdio>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <mutex>
 #include <optional>
 #include <set>
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -33,6 +37,10 @@ void usage(std::ostream& out) {
            "  ro_grf_tool pack OUTPUT.grf DIRECTORY [--prefix PREFIX] [--version 0x300|0x200] [--level 0-9]\n"
            "  ro_grf_tool pack OUTPUT.grf --list FILE [--version 0x300|0x200] [--level 0-9]\n"
            "    FILE: one \"disk path<TAB>archive path\" per line (UTF-8)\n"
+           "  ro_grf_tool replace ARCHIVE.grf DIRECTORY|--list FILE [--prefix PREFIX] [--level 0-9] [--add]\n"
+           "    writes only these files into the archive and checks them; --add allows new archive paths\n"
+           "  ro_grf_tool undo ARCHIVE.grf\n"
+           "    takes the last replace back\n"
            "  ro_grf_tool map-textures --grf ARCHIVE.grf [--grf ...] (--map NAME [--map ...] | --all-maps)\n"
            "                           [--extract DIRECTORY] [--per-map FILE]\n"
            "    prints \"kind<TAB>archive path<TAB>ok|missing\" for every texture the maps use;\n"
@@ -52,13 +60,23 @@ int verify(const ro::GrfArchive& archive, const std::string* path) {
     }
 
     const auto names = archive.paths();
-    std::size_t failed = 0;
-    for (const auto& name : names) {
-        try {
-            static_cast<void>(read(archive, name));
-        } catch (const std::exception& error) {
-            std::cerr << name << ": " << error.what() << '\n';
-            ++failed;
+    std::atomic<std::size_t> next = 0, failed = 0;
+    std::mutex output;
+    {
+        // Inflating is most of the time. Each thread holds one entry (up to 256 MiB).
+        std::vector<std::jthread> threads;
+        for (unsigned i = 0; i < std::clamp(std::thread::hardware_concurrency(), 1u, 8u); ++i) {
+            threads.emplace_back([&] {
+                for (std::size_t n; (n = next++) < names.size();) {
+                    try {
+                        static_cast<void>(read(archive, names[n]));
+                    } catch (const std::exception& error) {
+                        const std::scoped_lock lock(output);
+                        std::cerr << names[n] << ": " << error.what() << '\n';
+                        ++failed;
+                    }
+                }
+            });
         }
     }
     std::cout << names.size() - failed << " verified, " << failed << " failed";
@@ -154,9 +172,24 @@ std::vector<PackItem> list_items(const std::filesystem::path& list) {
     return items;
 }
 
-int pack(const std::vector<std::string>& argv) {
+// Checks what replace wrote: every entry is read back and compared with its file.
+void compare(const ro::GrfArchive& archive, const std::vector<PackItem>& items) {
+    for (const auto& item : items) {
+        const auto stored = read(archive, item.name);
+        std::ifstream input(item.disk, std::ios::binary);
+        std::vector<char> bytes(stored.size() + 1); // one more: a longer file differs too
+        input.read(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+        if (static_cast<std::size_t>(input.gcount()) != stored.size() ||
+            (!stored.empty() && std::memcmp(bytes.data(), stored.data(), stored.size()) != 0)) {
+            throw std::runtime_error(item.name + " differs from " + display(item.disk) + "; take it back with: undo");
+        }
+    }
+}
+
+// pack writes a new archive, replace changes one that exists.
+int pack(const std::vector<std::string>& argv, bool replace) {
     std::string output, source, prefix;
-    bool from_list = false;
+    bool from_list = false, allow_new = false;
     ro::GrfWriteOptions options;
     for (std::size_t i = 2; i < argv.size(); ++i) {
         const auto& arg = argv[i];
@@ -166,7 +199,9 @@ int pack(const std::vector<std::string>& argv) {
         } else if (arg == "--list" && has_value && source.empty()) {
             source = argv[++i];
             from_list = true;
-        } else if (arg == "--version" && has_value) {
+        } else if (arg == "--add" && replace) {
+            allow_new = true;
+        } else if (arg == "--version" && has_value && !replace) {
             const auto& value = argv[++i];
             if (value != "0x300" && value != "0x200") throw UsageError("--version must be 0x300 or 0x200");
             options.version = value == "0x300" ? 0x300 : 0x200;
@@ -184,7 +219,7 @@ int pack(const std::vector<std::string>& argv) {
             throw UsageError("Unexpected argument: " + arg);
         }
     }
-    if (output.empty() || source.empty()) throw UsageError("pack needs OUTPUT.grf and DIRECTORY or --list FILE");
+    if (output.empty() || source.empty()) throw UsageError(argv[1] + " needs a GRF and DIRECTORY or --list FILE");
     if (from_list && !prefix.empty()) throw UsageError("--prefix applies to DIRECTORY, not --list");
 
     const auto started = std::chrono::steady_clock::now();
@@ -215,12 +250,35 @@ int pack(const std::vector<std::string>& argv) {
         }
     }
 
-    ro::GrfWriter writer(utf8_path(output), options);
-    for (std::size_t i = 0; i < items.size(); ++i) {
-        if (last.at(ro::grf_name_key(raw[i])) != i) continue;
-        writer.add_file(std::move(raw[i]), items[i].disk);
+    if (replace && items.empty()) throw std::runtime_error("No files to replace");
+    std::vector<PackItem> written;
+    const auto summary = [&] {
+        auto writer = replace ? ro::GrfWriter::append(utf8_path(output), options.level)
+                              : ro::GrfWriter(utf8_path(output), options);
+        if (replace && !allow_new) {
+            // A mistyped path would add an entry nothing reads and leave the old one.
+            std::size_t unknown = 0;
+            for (std::size_t i = 0; i < items.size(); ++i) {
+                if (writer.contains(raw[i])) continue;
+                std::cerr << items[i].name << ": not in the archive\n";
+                ++unknown;
+            }
+            if (unknown) throw std::runtime_error(std::to_string(unknown) + " paths are not in the archive (--add allows them)");
+        }
+        for (std::size_t i = 0; i < items.size(); ++i) {
+            if (last.at(ro::grf_name_key(raw[i])) != i) continue;
+            writer.add_file(raw[i], items[i].disk);
+            written.push_back(items[i]);
+        }
+        return writer.finish();
+    }();
+    if (replace) {
+        compare(ro::GrfArchive(utf8_path(output)), written);
+        const auto seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();
+        std::cout << summary.replaced << " replaced, " << written.size() - summary.replaced << " added, all read back; "
+                  << summary.files << " files, " << summary.archive_bytes << " bytes archive, " << seconds << " s\n";
+        return !std::cout;
     }
-    const auto summary = writer.finish();
     const auto seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();
     std::cout << summary.files << " files, " << summary.input_bytes << " bytes in, "
               << summary.archive_bytes << " bytes archive (version 0x" << std::hex << options.version << std::dec
@@ -376,7 +434,12 @@ int main(int raw_argc, char** raw_argv) try {
         return 2;
     }
     const std::string_view command(argv[1]);
-    if (command == "pack") return pack(argv);
+    if (command == "pack" || command == "replace") return pack(argv, command == "replace");
+    if (command == "undo" && argc == 3) {
+        ro::undo_grf_append(utf8_path(argv[2]));
+        std::cout << "undone\n";
+        return 0;
+    }
     if (command == "map-textures") return map_textures(argv);
     const bool list = command == "list";
     const bool info = command == "info";

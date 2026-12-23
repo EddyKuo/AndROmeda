@@ -350,7 +350,7 @@ dotnet build ro_server/RoServer.slnx -c Release
 
 | 套件 | 版本 | 用在 |
 | --- | --- | --- |
-| YamlDotNet | 16.3.0 | 讀 rAthena 的 YAML |
+| YamlDotNet | 18.1.2 | 讀 rAthena 的 YAML |
 | Npgsql | 9.0.3 | PostgreSQL 連線 |
 | Dapper | 2.1.66 | SQL 結果對應 |
 | dbup-postgresql | 6.0.3 | 資料庫遷移 |

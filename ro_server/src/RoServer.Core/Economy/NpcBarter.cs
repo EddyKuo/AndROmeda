@@ -74,45 +74,33 @@ public static class NpcBarter
     /// <summary>e_purchase_result values the exchange answers with (clif.hpp:182-201).</summary>
     public const byte FailStockEmpty = 13, FailGoods = 14, FailExchangeFailed = 11;
 
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameWorld, Writer> Writers = new();
-
-    private sealed class Writer
-    {
-        private Task _last = Task.CompletedTask;
-        private readonly Lock _gate = new();
-
-        public void Run(Func<Task> write, Action<string> log)
-        {
-            lock (_gate)
-                _last = _last.ContinueWith(async _ =>
-                {
-                    try { await write().ConfigureAwait(false); }
-                    catch (Exception e) { log($"npc_barter: write failed: {e.Message}"); }
-                }, TaskScheduler.Default).Unwrap();
-        }
-
-        public Task Flush() { lock (_gate) return _last; }
-    }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameWorld, WriteQueue> Writers = new();
 
     /// <summary>Where failed barter writes are reported.</summary>
     public static Action<string> Log { get; set; } = static m => Console.Error.WriteLine(m);
 
-    private static Writer Of(GameWorld w) => Writers.GetValue(w, _ => new Writer());
+    private static WriteQueue Of(GameWorld w) => Writers.GetValue(w, _ => new WriteQueue());
 
-    /// <summary>Waits for the queued row writes (shutdown, tests).</summary>
-    public static Task FlushAsync(GameWorld w) => Of(w).Flush();
+    /// <summary>Every write here replaces or deletes a row by its key, so one that failed may run again.</summary>
+    private const int WriteAttempts = 3;
+
+    private static void Queue(GameWorld w, Func<Task> write) =>
+        Of(w).Run(write, e => Log($"npc_barter: write failed: {e.Message}"), WriteAttempts);
+
+    /// <summary>Waits for the queued writes (shutdown, tests); returns how many were lost since the start.</summary>
+    public static Task<long> FlushAsync(GameWorld w) => Of(w).DrainAsync();
 
     private static void Save(GameWorld w, string name, int index, uint stock)
     {
         if (w.BarterShops is not { } store) return;
         var row = new BarterStockRow(name, index, (int)Math.Min(stock, int.MaxValue));
-        Of(w).Run(() => store.SaveAsync(row), Log);
+        Queue(w, () => store.SaveAsync(row));
     }
 
     private static void Delete(GameWorld w, string name, int index)
     {
         if (w.BarterShops is not { } store) return;
-        Of(w).Run(() => store.DeleteAsync(name, index), Log);
+        Queue(w, () => store.DeleteAsync(name, index));
     }
 
     /// <summary>

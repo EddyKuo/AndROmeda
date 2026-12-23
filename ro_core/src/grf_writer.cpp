@@ -12,6 +12,8 @@
 #ifdef _WIN32
 #include <windows.h>
 #else
+#include <fcntl.h>
+#include <unistd.h>
 #include <iconv.h>
 #endif
 
@@ -61,6 +63,41 @@ std::string display(const std::filesystem::path& path) {
 
 void put(std::string& out, std::uint64_t value, unsigned size) {
     for (unsigned i = 0; i < size; ++i) out.push_back(static_cast<char>((value >> (8 * i)) & 0xff));
+}
+
+std::uint64_t get(std::string_view bytes, std::size_t at, unsigned size) {
+    if (at > bytes.size() || size > bytes.size() - at) throw std::runtime_error("Truncated GRF file table");
+    std::uint64_t value = 0;
+    for (unsigned i = 0; i < size; ++i) value |= std::uint64_t(static_cast<unsigned char>(bytes[at + i])) << (8 * i);
+    return value;
+}
+
+std::string read_at(std::ifstream& file, std::uint64_t offset, std::size_t size) {
+    std::string bytes(size, '\0');
+    file.seekg(static_cast<std::streamoff>(offset));
+    file.read(bytes.data(), static_cast<std::streamsize>(size));
+    if (!file) throw std::runtime_error("Truncated GRF archive");
+    return bytes;
+}
+
+// The bytes written so far are on the disk, not in a cache, when this returns.
+void sync_to_disk(const std::filesystem::path& path) {
+#ifdef _WIN32
+    const HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+                                    OPEN_EXISTING, 0, nullptr);
+    const bool done = file != INVALID_HANDLE_VALUE && FlushFileBuffers(file);
+    if (file != INVALID_HANDLE_VALUE) CloseHandle(file);
+#else
+    const int file = open(path.c_str(), O_WRONLY);
+    const bool done = file >= 0 && fsync(file) == 0;
+    if (file >= 0) close(file);
+#endif
+    if (!done) throw std::runtime_error("Cannot write " + display(path) + " to the disk");
+}
+
+std::filesystem::path undo_path(std::filesystem::path archive) {
+    archive += ".undo";
+    return archive;
 }
 
 std::string replace_slashes(std::string name) {
@@ -187,10 +224,74 @@ GrfWriter::GrfWriter(std::filesystem::path output, GrfWriteOptions options)
     if (!file_) throw std::runtime_error("Cannot write " + display(partial_));
 }
 
+GrfWriter GrfWriter::append(std::filesystem::path archive, int level) {
+    return GrfWriter(Append{}, std::move(archive), level);
+}
+
+GrfWriter::GrfWriter(Append, std::filesystem::path archive, int level)
+    : output_(std::move(archive)), partial_(output_) {
+    options_.level = level;
+    if (level < 0 || level > 9) throw std::invalid_argument("zlib level must be 0..9");
+    std::ifstream input(output_, std::ios::binary);
+    if (!input) throw std::runtime_error("Cannot open " + display(output_));
+    const auto size = std::filesystem::file_size(output_);
+    auto header = read_at(input, 0, header_size);
+    options_.version = static_cast<std::uint32_t>(get(header, 42, 4));
+    const bool wide = options_.version == 0x300;
+    if ((!header.starts_with("Master of Magic") && !header.starts_with("Event Horizon")) ||
+        (!wide && options_.version != 0x200)) {
+        throw std::runtime_error("Only GRF 0x200 and 0x300 archives can be added to: " + display(output_));
+    }
+    const auto table = header_size + (wide ? get(header, 30, 8) + 4 : get(header, 30, 4));
+    const std::uint64_t count = wide ? get(header, 38, 4) : get(header, 38, 4) - get(header, 34, 4) - 7;
+    const auto sizes = read_at(input, table, 8);
+    const auto packed_size = get(sizes, 0, 4);
+    const auto real_size = get(sizes, 4, 4);
+    if (packed_size > reader_bound || real_size > reader_bound) throw std::runtime_error("GRF index is too large");
+    const auto packed = read_at(input, table + 8, static_cast<std::size_t>(packed_size));
+    std::string records(static_cast<std::size_t>(real_size), '\0');
+    uLongf decoded = static_cast<uLongf>(real_size);
+    if (uncompress(reinterpret_cast<Bytef*>(records.data()), &decoded, reinterpret_cast<const Bytef*>(packed.data()),
+                   static_cast<uLong>(packed.size())) != Z_OK || decoded != real_size) {
+        throw std::runtime_error("Cannot read the GRF file table");
+    }
+    std::size_t at = 0;
+    for (std::uint64_t i = 0; i < count; ++i) {
+        const auto end = records.find('\0', at);
+        if (end == std::string::npos) throw std::runtime_error("Truncated GRF file table");
+        Entry entry{records.substr(at, end - at),
+                    static_cast<std::uint32_t>(get(records, end + 1, 4)),
+                    static_cast<std::uint32_t>(get(records, end + 5, 4)),
+                    static_cast<std::uint32_t>(get(records, end + 9, 4)),
+                    static_cast<std::uint8_t>(get(records, end + 13, 1)),
+                    get(records, end + 14, wide ? 8 : 4)};
+        at = end + (wide ? 22 : 18);
+        if (!by_key_.try_emplace(grf_name_key(entry.name), entries_.size()).second) {
+            throw std::runtime_error("Two entries of the archive have the same name, pack it again: " + entry.name);
+        }
+        entries_.push_back(std::move(entry));
+    }
+    input.close();
+    position_ = size - header_size;
+    file_.open(output_, std::ios::binary | std::ios::in | std::ios::out);
+    file_.seekp(static_cast<std::streamoff>(size));
+    if (!file_) throw std::runtime_error("Cannot write " + display(output_) + " (is it in use?)");
+    old_header_ = std::move(header);
+    old_size_ = size;
+}
+
+bool GrfWriter::contains(std::string_view raw_name) const {
+    return by_key_.contains(grf_name_key(raw_name));
+}
+
 GrfWriter::~GrfWriter() {
     if (finished_) return;
     file_.close();
     std::error_code ignored;
+    if (!old_header_.empty()) {
+        std::filesystem::resize_file(output_, old_size_, ignored);
+        return;
+    }
     std::filesystem::remove(partial_, ignored);
 }
 
@@ -226,7 +327,9 @@ bool GrfWriter::add_stream(std::string raw_name, Reader&& next_chunk) {
         throw std::runtime_error("GRF 0x200 offsets are 32-bit and the data passed 4 GiB; use version 0x300");
     }
 
-    Entry entry{std::move(raw_name), static_cast<std::uint32_t>(packed), static_cast<std::uint32_t>(decoded), start};
+    // GRFFILE_FLAG_FILE, no DES; aligned == packed for plain files
+    Entry entry{std::move(raw_name), static_cast<std::uint32_t>(packed), static_cast<std::uint32_t>(packed),
+                static_cast<std::uint32_t>(decoded), 1, start};
     auto key = grf_name_key(entry.name);
     const auto [it, inserted] = by_key_.try_emplace(std::move(key), entries_.size());
     if (inserted) {
@@ -270,9 +373,9 @@ GrfWriteSummary GrfWriter::finish() {
         records += entry.name;
         records.push_back('\0');
         put(records, entry.packed, 4);
-        put(records, entry.packed, 4); // aligned == packed for plain files
+        put(records, entry.aligned, 4);
         put(records, entry.decoded, 4);
-        records.push_back('\x01');     // GRFFILE_FLAG_FILE, no DES
+        records.push_back(static_cast<char>(entry.flags));
         put(records, entry.offset, wide ? 8 : 4);
         summary.input_bytes += entry.decoded;
     }
@@ -309,6 +412,32 @@ GrfWriteSummary GrfWriter::finish() {
         put(header, entries_.size() + 7, 4);  // rathena grfio.cpp: count - seed - 7
     }
     put(header, options_.version, 4);
+    summary.files = entries_.size();
+    summary.replaced = replaced_;
+    summary.archive_bytes = header_size + table_offset + table.size();
+    if (!old_header_.empty()) {
+        // The data has to be on the disk before the header points at it.
+        file_.flush();
+        if (!file_) throw std::runtime_error("Cannot write " + display(output_));
+        sync_to_disk(output_);
+        std::string undo = old_header_;
+        put(undo, old_size_, 8);
+        undo += header;
+        put(undo, summary.archive_bytes, 8);
+        {
+            std::ofstream out(undo_path(output_), std::ios::binary | std::ios::trunc);
+            out.write(undo.data(), static_cast<std::streamsize>(undo.size()));
+            if (!out.flush()) throw std::runtime_error("Cannot write " + display(undo_path(output_)));
+        }
+        sync_to_disk(undo_path(output_));
+        finished_ = true; // from here on the header may be the new one: nothing is cut off
+        file_.seekp(0);
+        file_.write(header.data(), static_cast<std::streamsize>(header.size()));
+        file_.close();
+        if (!file_) throw std::runtime_error("Cannot write the header of " + display(output_));
+        sync_to_disk(output_);
+        return summary;
+    }
     file_.seekp(0);
     file_.write(header.data(), static_cast<std::streamsize>(header.size()));
     file_.close();
@@ -320,10 +449,33 @@ GrfWriteSummary GrfWriter::finish() {
     }
     std::filesystem::rename(partial_, output_);
     finished_ = true;
-    summary.files = entries_.size();
-    summary.replaced = replaced_;
-    summary.archive_bytes = header_size + table_offset + table.size();
     return summary;
+}
+
+void undo_grf_append(const std::filesystem::path& archive) {
+    const auto undo = undo_path(archive);
+    std::string record, header;
+    {
+        std::ifstream input(undo, std::ios::binary);
+        if (!input) throw std::runtime_error("Nothing to undo: no " + display(undo));
+        record = read_at(input, 0, 2 * (header_size + 8));
+        std::ifstream current(archive, std::ios::binary);
+        if (!current) throw std::runtime_error("Cannot open " + display(archive));
+        header = read_at(current, 0, header_size);
+    }
+    const auto old_size = get(record, header_size, 8);
+    const auto new_size = get(record, 2 * header_size + 8, 8);
+    if (header != record.substr(header_size + 8, header_size) || std::filesystem::file_size(archive) != new_size ||
+        old_size > new_size) {
+        throw std::runtime_error("The archive is not the one " + display(undo) + " was made for");
+    }
+    std::fstream file(archive, std::ios::binary | std::ios::in | std::ios::out);
+    file.write(record.data(), static_cast<std::streamsize>(header_size));
+    file.close();
+    if (!file) throw std::runtime_error("Cannot write " + display(archive) + " (is it in use?)");
+    sync_to_disk(archive);
+    std::filesystem::resize_file(archive, old_size);
+    std::filesystem::remove(undo);
 }
 
 } // namespace ro

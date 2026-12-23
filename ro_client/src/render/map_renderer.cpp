@@ -652,9 +652,14 @@ std::optional<MapFog> MapRenderer::fog() const {
     auto shifted = fog_;
     if (shifted && city_drawn_ && city_sky_) {
         // The table's colour is one hour's. Here it is the sky's, further off.
-        shifted->color = city_->haze();
-        shifted->start = std::max(shifted->start, 0.6f);
-        shifted->end = std::max(shifted->end, 1.0f) + 0.6f;
+        if (!city_->own_light() && has_color(*shifted)) {
+            // But the lilac of Geffen, the sand of Veins, the green of Payon: they make the town.
+            shifted->color = by_daylight(shifted->color, city_->haze());
+        } else {
+            shifted->color = city_->haze();
+            shifted->start = std::max(shifted->start, 0.6f);
+            shifted->end = std::max(shifted->end, 1.0f) + 0.6f;
+        }
     }
     if (!shifted || fog_shift_ == 0) return shifted;
     // hd2d phase 2: fog_amount's depth is f (d / 5 - n) / (f - n) with n 1,

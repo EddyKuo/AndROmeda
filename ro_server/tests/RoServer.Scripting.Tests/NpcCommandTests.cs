@@ -371,6 +371,27 @@ public sealed class NpcCommandTests
         Assert.Contains("release", t.Dialog.Log);
     }
 
+    // pc_close_npc while the script runs (sd->st->state RUN): pc_close_npc_timer ends it 500 ms later. When that script
+    // is over by then and the player runs another one, the other one goes on (rathena ends it; 426 §7, code review R8-4c).
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ACloseWhileTheScriptRunsEndsThatScriptOnly(bool endsItself)
+    {
+        var t = new NpcTestApi();
+        t.Scheduler.Timed = true;
+        t.Inventory.Handlers["Give"] = _ => { t.Runtime.Close(NpcTestApi.CharId); return ApiResult.Success; }; // getitem kills the player
+        t.Click(endsItself ? """{ mes "a"; getitem 501,1; end; }""" : """{ mes "a"; getitem 501,1; next; $@cr_first = 1; close; }""");
+        Assert.Equal(!endsItself, t.Runtime.IsBusy(NpcTestApi.CharId));
+        if (endsItself) t.Click("""{ mes "b"; next; $@cr_second = 1; close; }""");
+        t.Scheduler.Advance(499);
+        Assert.True(t.Runtime.IsBusy(NpcTestApi.CharId));
+        t.Scheduler.Advance(1);
+        Assert.Equal(endsItself, t.Runtime.IsBusy(NpcTestApi.CharId));
+        t.Answer(ApiResult.Success);
+        Assert.Equal((endsItself ? 1 : 0, 0), (t.Global("$@cr_second"), t.Global("$@cr_first")));
+    }
+
     // A server-ended session (death, timeout, the window closed at an input box) answers SessionClosed: the script
     // ends at a prompt too, which goes on after the player's own cancel (255) only.
     [Fact]

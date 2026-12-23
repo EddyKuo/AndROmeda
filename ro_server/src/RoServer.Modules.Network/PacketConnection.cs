@@ -3,7 +3,8 @@
 // time. Sends are queued and written in order by one writer task.
 //
 // Back pressure (Wave 0 P0-2) follows rathena src/common/socket.cpp:866-870 (commit 1c33058, GPL-3.0): a client
-// connection whose unsent data would pass WFIFO_MAX (1 MB, socket.cpp:266) is closed (set_eof).
+// connection whose unsent data would pass WFIFO_MAX (1 MB, socket.cpp:266) is closed (set_eof). One big answer, a storage
+// list, may wait on top of that (SendBulk).
 // Each write has a time limit, and after the connection closes what is still queued (a refusal or a kick packet sent
 // just before Close) gets one more time limit to go out; so a peer that stops reading cannot hold RunAsync's finally
 // (and MapServer's LeaveAsync, the logout save) forever.
@@ -28,7 +29,11 @@ public sealed class PacketConnection : IAsyncDisposable
     private static int _nextId;
     private readonly int _maxQueuedBytes;
     private readonly TimeSpan _writeTimeout;
+    /// <summary>The order of the queue and the byte counts below belong together.</summary>
+    private readonly Lock _sendGate = new();
     private long _queuedBytes;
+    /// <summary>Unsent bytes of the bulk answer in the queue (SendBulk) and of what was queued before it.</summary>
+    private long _bulkBytes, _beforeBulk;
     private readonly TimeProvider _clock;
     private long _wdataTick; // create_session (socket.cpp:740)
 
@@ -79,14 +84,59 @@ public sealed class PacketConnection : IAsyncDisposable
         if (IsClosed) return;
         Trace?.Invoke("s2c", bytes);
         // WFIFOSET: "s->wdata_size+len > WFIFO_MAX" -> set_eof (socket.cpp:866-870)
-        if (Interlocked.Add(ref _queuedBytes, bytes.Length) > _maxQueuedBytes)
+        bool full;
+        lock (_sendGate)
         {
-            Interlocked.Add(ref _queuedBytes, -bytes.Length); // never queued
-            Console.Error.WriteLine($"conn {Id} {Remote}: more than {_maxQueuedBytes} bytes waiting to be sent; closing");
-            Close();
-            return;
+            full = _queuedBytes - _bulkBytes + bytes.Length > _maxQueuedBytes;
+            if (!full && _outbox.Writer.TryWrite(bytes)) _queuedBytes += bytes.Length;
         }
-        if (!_outbox.Writer.TryWrite(bytes)) Interlocked.Add(ref _queuedBytes, -bytes.Length);
+        if (full) CloseFull();
+    }
+
+    /// <summary>
+    /// Queues the packets of one answer with nothing between them. One that does not fit under the limit is taken all the
+    /// same while no other such answer waits, and does not count against the limit for what is sent after it: a storage of
+    /// 20,000 equipments is 1.4 MB, more than WFIFO_MAX (rathena's storage has 600 at most). A second one that does not fit
+    /// closes the connection as SendRaw does, so a peer that stops reading holds one of them at most. Code review R8-1.
+    /// </summary>
+    public void SendBulk(IReadOnlyList<IPacket> packets)
+    {
+        if (IsClosed) return;
+        var parts = packets.Select(p => p.Encode()).ToList();
+        if (Trace is { } trace)
+            foreach (var part in parts) trace("s2c", part);
+        long total = parts.Sum(p => (long)p.Length);
+        bool full;
+        lock (_sendGate)
+        {
+            var over = _queuedBytes - _bulkBytes + total > _maxQueuedBytes;
+            full = over && _bulkBytes > 0;
+            if (!full)
+            {
+                if (over) (_beforeBulk, _bulkBytes) = (_queuedBytes, total);
+                foreach (var part in parts)
+                    if (_outbox.Writer.TryWrite(part)) _queuedBytes += part.Length;
+            }
+        }
+        if (full) CloseFull();
+    }
+
+    private void CloseFull()
+    {
+        Console.Error.WriteLine($"conn {Id} {Remote}: more than {_maxQueuedBytes} bytes waiting to be sent; closing");
+        Close();
+    }
+
+    /// <summary>The first count bytes of the queue went out.</summary>
+    private void Written(long count)
+    {
+        lock (_sendGate)
+        {
+            _queuedBytes -= count;
+            var before = Math.Min(count, _beforeBulk);
+            _beforeBulk -= before;
+            _bulkBytes -= Math.Min(count - before, _bulkBytes);
+        }
     }
 
     public void Close()
@@ -185,7 +235,7 @@ public sealed class PacketConnection : IAsyncDisposable
                 _writeLimit.CancelAfter(_writeTimeout);
                 try { await _stream.WriteAsync(bytes, _writeLimit.Token); }
                 catch (Exception) { _closed.Cancel(); _abort.Cancel(); return; }
-                Interlocked.Add(ref _queuedBytes, -bytes.Length);
+                Written(bytes.Length);
                 if (bytes.Length > 0) Interlocked.Exchange(ref _wdataTick, _clock.GetUtcNow().ToUnixTimeSeconds());
                 // TryReset stops the timer; it fails only once the source was cancelled (the time ran out just after the
                 // write, or _abort), and then a new one is made

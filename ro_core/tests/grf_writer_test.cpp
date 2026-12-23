@@ -146,6 +146,71 @@ void duplicates(const fs::path& folder) {
     require(archive.read("data/same.txt") == text("second"), "last one wins");
 }
 
+// append: only the named entries change, and until finish() the archive is the old one.
+void append(const fs::path& folder, std::uint32_t version) {
+    const auto archive = folder / ("append" + std::to_string(version) + ".grf");
+    const auto undo = fs::path(archive).concat(".undo");
+    {
+        ro::GrfWriter writer(archive, {version, 6});
+        writer.add("data\\keep.bin", noise(5000, 5));
+        writer.add("data\\Town.glb", noise(9000, 6));
+        writer.add(*ro::encode_cp949_path(korean_utf8), text("korean"));
+        writer.finish();
+    }
+    const auto before = file_bytes(archive);
+
+    {
+        auto writer = ro::GrfWriter::append(archive);
+        require(writer.contains("DATA/town.glb") && !writer.contains("data\\other.glb"), "append contains");
+        writer.add("data\\town.glb", noise(20000, 8));
+        const auto during = file_bytes(archive);
+        require(std::equal(before.begin(), before.end(), during.begin()), "the old archive is whole before finish");
+    }
+    require(file_bytes(archive) == before && !fs::exists(undo), "an abandoned append changed the archive");
+
+    ro::GrfWriteSummary summary;
+    {
+        auto writer = ro::GrfWriter::append(archive);
+        require(writer.add("data\\town.glb", noise(20000, 8)), "append replaces");
+        require(!writer.add("data\\new.txt", text("new")), "append adds");
+        summary = writer.finish();
+    }
+    require(summary.files == 4 && summary.replaced == 1 && summary.archive_bytes == fs::file_size(archive), "append summary");
+    const auto after = file_bytes(archive);
+    require(std::equal(before.begin() + 46, before.end(), after.begin() + 46), "append wrote over old data");
+    {
+        const ro::GrfArchive read(archive);
+        require(read.version() == version && read.paths().size() == 4 && read.skipped_entries() == 0, "append index");
+        require(read.read("data/town.glb") == noise(20000, 8), "replaced entry");
+        require(read.read("data/keep.bin") == noise(5000, 5), "kept entry");
+        require(read.read("data/new.txt") == text("new"), "added entry");
+        require(read.read(korean_utf8) == text("korean"), "kept korean entry");
+    }
+
+    ro::undo_grf_append(archive);
+    require(file_bytes(archive) == before && !fs::exists(undo), "undo gives the old archive back");
+    bool threw = false;
+    try { ro::undo_grf_append(archive); } catch (const std::runtime_error&) { threw = true; }
+    require(threw, "undo without a record");
+
+    // The record of another archive is refused.
+    {
+        auto writer = ro::GrfWriter::append(archive);
+        writer.add("data\\town.glb", text("x"));
+        writer.finish();
+    }
+    fs::remove(archive);
+    {
+        ro::GrfWriter writer(archive, {version, 6});
+        writer.add("data\\a.txt", text("a"));
+        writer.finish();
+    }
+    const auto other = file_bytes(archive);
+    threw = false;
+    try { ro::undo_grf_append(archive); } catch (const std::runtime_error&) { threw = true; }
+    require(threw && file_bytes(archive) == other, "undo of another archive");
+}
+
 void empty_archive(const fs::path& folder) {
     for (const std::uint32_t version : {0x200u, 0x300u}) {
         const auto output = folder / ("empty" + std::to_string(version) + ".grf");
@@ -199,6 +264,8 @@ int main() try {
         for (const int level : {0, 6, 9}) round_trip(folder.path, version, level);
     }
     duplicates(folder.path);
+    append(folder.path, 0x200);
+    append(folder.path, 0x300);
     empty_archive(folder.path);
     refusals(folder.path);
     std::cout << "ro_grf_writer_test passed\n";

@@ -11,12 +11,13 @@ and homes, shops and walls of mud under straw.
 import math
 import random
 
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 from builder import MATERIALS, turn
-from roofs import Roof, spire_roof, thatch_roof
-from walls import (arch, around, board, bracket, column, doorway, facade, mud_house, mud_wall, platform, railing, stairs,
-                   stone_railing)
+import payon_look  # noqa: F401  (the photographs and finish Payon's buildings use)
+from roofs import Roof, beast_row, fringe, spire_roof, thatch_roof
+from walls import (around, board, bracket, column, doorway, facade, mud_house, mud_wall, platform, prism, railing, stairs,
+                   stone_courses, stone_railing)
 
 MODELS = {}
 
@@ -44,16 +45,160 @@ def storey(b, w, d, z0, z1, bays, style, door=None, sill=0.0, radius=0.34, brack
 
 # --- palace ---------------------------------------------------------------
 
+GOLD_LATTICE = 15 / 7  # the picture holds 7 of the 15 rows of a leaf's lattice
+
+
+GOLD = (0.95, 0.84, 0.62)  # the yellow of its frames
+
+
+def golden_leaf(b, x0, x1, z0, z1, skirt=0.0):
+    """A leaf of the palace's doors, facing -y at y = 0: a yellow frame with dark blue corners round a lattice, and
+    under it, where `skirt` is above 0 (its height), two blue boards."""
+    side, wide = 0.11 * (x1 - x0), x1 - x0
+    low = z0 + skirt
+    b.tint = GOLD
+    for p, q in ((x0, x0 + side), (x1 - side, x1)):
+        b.box("pay_gold_wood", (p, -0.1, z0), (q, 0, z1))
+    for p, q in ((z1 - 0.24, z1), (low, low + 0.26)):
+        b.box("pay_gold_wood", (x0 + side, -0.09, p), (x1 - side, 0, q), bottom=True)
+    b.tint = (0.80, 0.75, 0.66)
+    b.quad("lattice_pay_gold", (x0 + side, -0.03, low + 0.26), (x1 - side, -0.03, low + 0.26), (x1 - side, -0.03, z1 - 0.24),
+           (x0 + side, -0.03, z1 - 0.24), (0, 1), (0, GOLD_LATTICE))
+    b.tint = (0.42, 0.40, 0.46)
+    k = min(0.3, wide * 0.2)
+    for x, s in ((x0, 1), (x1, -1)):
+        for z, t in ((z1, -1), (low, 1)):
+            prism(b, "pay_blue_wood", [(x, z), (x + s * k, z), (x + s * k * 0.45, z + t * k * 0.45), (x, z + t * k)], -0.125, -0.08, 0.015)
+    b.tint = 1.0
+    if skirt:
+        third = skirt / 7
+        b.tint = GOLD
+        b.face("pay_gold_wood", [(x0, -0.02, z0), (x1, -0.02, z0), (x1, -0.02, low), (x0, -0.02, low)])
+        for z in (z0, z0 + third * 3.25, low - third * 0.6):
+            b.box("pay_gold_wood", (x0 + side, -0.09, z), (x1 - side, 0, z + third * 0.6), bottom=True)
+        b.tint = 0.86
+        for z in (z0 + third * 0.6, z0 + third * 3.85):
+            b.box("pay_blue_wood", (x0 + side + 0.03, -0.07, z + 0.03), (x1 - side - 0.03, 0, z + third * 2.6), bottom=True)
+        b.tint = 1.0
+
+
+def painted_beams(b, x0, x1, z0, z1):
+    """The two painted beams over a bay, facing -y at y = 0."""
+    mid = z0 + (z1 - z0) * 0.48
+    for name, low, high, out in (("pay_dancheong_b", z0, mid - 0.04, 0.1), ("pay_dancheong_a", mid + 0.04, z1, 0.18)):
+        b.box("dark_wood", (x0, -out + 0.02, low), (x1, 0, high), bottom=True)
+        b.quad(name, (x0, -out, low + 0.02), (x1, -out, low + 0.02), (x1, -out, high - 0.02), (x0, -out, high - 0.02))
+
+
+def hall_top(b, x0, x1, boards, z=5.15):
+    """What runs over the doors of the great hall: a red lintel, a row of framed boards, the painted beams."""
+    b.box("red_wood", (x0, -0.16, z), (x1, 0, z + 0.27), bottom=True)
+    b.face("pay_gold_wood", [(x0, -0.02, z + 0.27), (x1, -0.02, z + 0.27), (x1, -0.02, 6.1), (x0, -0.02, 6.1)])
+    for low in (z + 0.27, 5.98):
+        b.box("pay_gold_wood", (x0, -0.1, low), (x1, 0, low + 0.1), bottom=True)
+    step = (x1 - x0) / boards
+    for i in range(boards):
+        p, q = x0 + i * step, x0 + (i + 1) * step
+        b.box("pay_gold_wood", (p, -0.1, z + 0.37), (p + 0.06, 0, 5.98))
+        b.box("pay_gold_wood", (q - 0.06, -0.1, z + 0.37), (q, 0, 5.98))
+        b.tint = (0.95, 0.85, 0.35)
+        b.box("brown_wood", (p + 0.08, -0.06, z + 0.4), (q - 0.08, 0, 5.95))
+        b.tint = 1.0
+    painted_beams(b, x0, x1, 6.12, 7.7)
+
+
+def hall_doors(b, x0, x1, leaves):
+    """Closed doors between two posts of the great hall, facing -y at y = 0, their threshold at 0.4."""
+    b.face("red_wood", [(x0, 0, 0.4), (x1, 0, 0.4), (x1, 0, 7.7), (x0, 0, 7.7)])
+    for low, high, out in ((0.4, 0.74, 0.16), (0.74, 0.95, 0.1), (1.3, 1.5, 0.12)):
+        b.box("red_wood", (x0, -out, low), (x1, 0, high))
+    wide = (x1 - x0) / leaves
+    for i in range(leaves):
+        p, q = x0 + i * wide, x0 + (i + 1) * wide
+        b.box("red_wood", (p - (0.09 if i else 0), -0.1, 0.95), (p + 0.09, 0, 1.3))
+        b.box("pay_blue_wood", (p + 0.13, -0.06, 0.98), (q - 0.13, 0, 1.27), bottom=True)
+        golden_leaf(b, p + 0.02, q - 0.02, 1.5, 5.15)
+    b.box("red_wood", (x1 - 0.09, -0.1, 0.95), (x1, 0, 1.3))
+    hall_top(b, x0, x1, max(2, round((x1 - x0) / 2.1)))
+
+
+def post(b, x, z0, z1, half=0.38, out=0.26):
+    """A square post of the palace's walls, flush with them but for its front."""
+    b.box("red_wood", (x - half, -out, z0), (x + half, 0.05, z1))
+
+
 @stands_for("궁1")
 def palace_hall(b):
-    """The great hall: double eaves, hip-and-gable, seven bays."""
-    platform(b, 28.0, 15.8, 0.6, lip=0.05)
-    b.box("stone", (-4.2, -9.2, -1), (4.2, -7.9, 0.42))  # the step before the door
-    storey(b, 26.8, 15.6, 0.6, 6.6, (7, 4), "palace", {0: 3})
-    Roof(32.4, 21.0, 6.9, 3.1, inset=4.4, lift=1.1).build(b, beasts=5)
-    storey(b, 23.2, 12.0, 9.7, 13.2, (7, 4), "palace", columns=True, radius=0.28)
-    Roof(29.6, 18.2, 13.5, 8.3, gable=0.42, lift=1.2, curve=0.5).build(b, beasts=6, ridge_height=1.2)
-    board(b, "hall", 0, -6.35, 10.4, 3.8, 2.2, 0.4)
+    """The great hall: double eaves, hip-and-gable; four bays of painted doors in front, the middle two open."""
+    w, d, foot = 28.0, 16.0, 0.4
+    b.box("stone", (-14.3, -8.2, -1), (14.3, 8.2, foot - 0.02))
+    b.tint = 0.86
+    for s, long, out in ((0, 29.2, 8.5), (90, 17.0, 14.6), (180, 29.2, 8.5), (270, 17.0, 14.6)):  # the slabs round it
+        n = round(long / 2.9)
+        with b.within(turn(s)):
+            for i in range(n):
+                b.box("stone", (-long / 2 + long * i / n + 0.015, -out, -1), (-long / 2 + long * (i + 1) / n - 0.015, -out + 0.62, foot))
+    for i in range(3):  # and before the doors
+        b.box("stone", (-4.3 + 8.6 * i / 3 + 0.015, -9.4, -1), (-4.3 + 8.6 * (i + 1) / 3 - 0.015, -8.5, foot))
+    b.tint = 1.0
+
+    def lower(side, long):
+        half = long / 2
+        if side % 2:
+            bays = [(-half, -2, 4), (-2, 2, 2), (2, half, 4)]
+        elif side:
+            bays = [(-half, -7, 4), (-7, 0, 4), (0, 7, 4), (7, half, 4)]
+        else:
+            bays = [(-half, -7, 4), (-7, -3.25, 2), (3.25, 7, 2), (7, half, 4)]
+        for x in {x for bay in bays for x in bay[:2]}:
+            post(b, max(-half + 0.3, min(half - 0.3, x)), foot, 7.7, 0.28 if abs(x) == 3.25 else 0.38)
+        for x0, x1, leaves in bays:
+            hall_doors(b, x0 + (0.62 if x0 == -half else 0.28 if x0 == 3.25 else 0.38),
+                       x1 - (0.62 if x1 == half else 0.28 if x1 == -3.25 else 0.38), leaves)
+        if side:
+            return
+        a, c, top, deep = -2.97, 2.97, 5.15, 0.9  # the way in
+        b.quad("dark", (a, deep, foot), (c, deep, foot), (c, deep, top), (a, deep, top))
+        b.box("iron", (-0.03, deep - 0.04, foot), (0.03, deep, top))
+        b.quad("red_wood", (a, 0, foot), (a, deep, foot), (a, deep, top), (a, 0, top))
+        b.quad("red_wood", (c, deep, foot), (c, 0, foot), (c, 0, top), (c, deep, top))
+        b.tint = 0.86
+        b.box("stone", (a, -0.1, 0), (c, deep, foot + 0.03))
+        b.tint = 1.0
+        hall_top(b, a, c, 4)
+        for s in (-1, 1):  # its two leaves stand open, out over the step
+            with b.within(turn(-s * 41, s * 2.9, -0.02)):
+                for face in (0, 180):
+                    with b.within(turn(face, s * 0.8)):
+                        golden_leaf(b, -0.8, 0.8, foot + 0.02, 5.18, 1.05)
+    around(b, w, d, lower)
+    Roof(32.4, 21.0, 6.9, 3.8, inset=4.5, lift=1.1).build(b, beasts=5)
+
+    def upper(side, long):
+        half, z0, z1 = long / 2, 10.4, 15.0
+        bays = [(-half, half)] if side % 2 else [(-half, -4.3), (-4.3, 4.3), (4.3, half)]
+        b.face("red_wood", [(-half, 0, z0), (half, 0, z0), (half, 0, z1), (-half, 0, z1)])
+        for x in {x for bay in bays for x in bay}:
+            post(b, max(-half + 0.3, min(half - 0.3, x)), z0, z1)
+        for x0, x1 in bays:
+            a, c = x0 + (0.62 if x0 == -half else 0.38), x1 - (0.62 if x1 == half else 0.38)
+            b.box("red_wood", (a, -0.14, z0), (c, 0, 11.05))
+            b.box("red_wood", (a, -0.14, 12.6), (c, 0, 12.9), bottom=True)
+            painted_beams(b, a, c, 12.92, 14.95)
+            panes = 3 if side % 2 else 2
+            a, c = a + 0.35, c - 0.35
+            for low in (11.05, 12.48):
+                b.box("pay_gold_wood", (a, -0.1, low), (c, 0, low + 0.12), bottom=True)
+            for i in range(panes + 1):
+                x = a + (c - a - 0.14) * i / panes
+                b.box("pay_gold_wood", (x, -0.1, 11.17), (x + 0.14, 0, 12.48))
+                if i < panes:
+                    q = a + (c - a - 0.14) * (i + 1) / panes
+                    b.quad("lattice_pay_green", (x + 0.14, -0.03, 11.17), (q, -0.03, 11.17), (q, -0.03, 12.48), (x + 0.14, -0.03, 12.48),
+                           (0, 1.5))
+    around(b, 23.4, 12.0, upper)
+    Roof(29.6, 18.2, 14.1, 7.7, gable=0.42, lift=1.2, curve=0.5).build(b, beasts=6, ridge_height=1.2)
+    board(b, "hall", 0, -6.25, 12.15, 4.8, 2.0, 0.5)
 
 
 @stands_for("중앙궁")
@@ -78,33 +223,198 @@ def palace_tower(b):
         Roof(6.0, 3.8, 5.5, 2.1, gable=0.4, lift=0.7, pitch=0.55).build(b, beasts=1, ridge_height=0.6)
 
 
+def ashlar_tone(rng):
+    """The gate's squared stones: tan, some greyer, some greener."""
+    k = rng.uniform(0.64, 0.90)
+    return tuple(k * c for c in rng.choice(((1.0, 0.98, 1.06), (1.0, 0.98, 1.06), (1.0, 0.94, 0.90), (0.97, 0.99, 0.94), (0.92, 0.90, 0.94))))
+
+
+def boulder_tone(rng):
+    k = rng.uniform(0.86, 1.06)
+    return k, k * 0.96, k * 0.90
+
+
+# Half the way through, from the ground to the crown, as the original's arch runs: (from the middle, height).
+GATE_ARCH = [(2.0, -1.0), (2.0, 0.0), (1.95, 2.4), (1.9, 3.0), (1.8, 3.6), (1.55, 4.1), (1.1, 4.6), (0.6, 4.8), (0.0, 4.9)]
+
+
+def gate_half(z):
+    """How far the way through reaches from the middle at a height; 0 above it."""
+    for (x0, z0), (x1, z1) in zip(GATE_ARCH, GATE_ARCH[1:]):
+        if z0 <= z <= z1:
+            return x0 + (x1 - x0) * (z - z0) / (z1 - z0)
+    return 0.0
+
+
+def fret_band(b, x0, x1, z0, z1, out=0.12):
+    """A course of brown moulded bricks, facing -y at y = 0."""
+    b.quad("pay_fret", (x0, -out, z0), (x1, -out, z0), (x1, -out, z1), (x0, -out, z1), (x0 / 4.6, x1 / 4.6))
+    b.face("clay", [(x0, 0, z0), (x1, 0, z0), (x1, -out, z0), (x0, -out, z0)])
+    b.face("clay", [(x0, -out, z1), (x1, -out, z1), (x1, 0, z1), (x0, 0, z1)])
+    for x, ring in ((x0, 1), (x1, -1)):
+        b.face("clay", [(x, 0, z0), (x, -out, z0), (x, -out, z1), (x, 0, z1)][::ring])
+
+
+def carved_panel(b, x0, x1, z0, z1, v=(0, 1), out=0.12):
+    """The brick relief set in the gate's sides and in the way through."""
+    b.box("stone", (x0 - 0.04, -out + 0.02, z0 - 0.04), (x1 + 0.04, 0, z1 + 0.04), bottom=True)
+    b.quad("pay_carved_panel", (x0, -out, z0), (x1, -out, z0), (x1, -out, z1), (x0, -out, z1), (0, 1), v)
+
+
+def gate_stones(b, w, high, long):
+    """The town gate's base, w wide and `long` deep along y: squared tan stones in pale mortar between two brown bands,
+    boulders at its foot and a ring of big stones round the way through."""
+    long -= 0.3  # the mortar lies back, so that the stones' faces and not it stand where walkers pass
+    rng = random.Random(9)
+    ring, foot, low, crown = 0.6, 0.78, 1.14, high - 0.62
+    mortar = (0.90, 0.86, 0.76)
+
+    def face(x):
+        """Outside the ring at a height."""
+        def spans(z0, z1):
+            inner = max(gate_half(z0), gate_half(z1))
+            reach = inner + ring * 0.62 if inner else 1.1 if z0 < 5.35 else 0.0
+            return [(-x, -reach), (reach, x)] if reach else [(-x, x)]
+        return spans
+
+    def stones(x, spans, top):
+        stone_courses(b, "stone", 0.0, foot, spans, rng, boulder_tone, 0.8, (0.85, 1.3), 0.05, 0.16, 0.1, 0.13)
+        stone_courses(b, "pay_ashlar", low, top, spans, rng, ashlar_tone, joint=0.10)
+        b.tint = 1.0
+
+    for s in (0, 180):
+        with b.within(turn(s) @ Matrix.Translation((0, -long / 2, 0))):
+            b.tint = mortar
+            for (x0, z0), (x1, z1) in zip(GATE_ARCH, GATE_ARCH[1:]):
+                for side in (-1, 1):
+                    b.face("white_wall", [(side * x0, 0, z0), (side * w / 2, 0, z0), (side * w / 2, 0, z1), (side * x1, 0, z1)][::side])
+            b.face("white_wall", [(-w / 2, 0, GATE_ARCH[-1][1]), (w / 2, 0, GATE_ARCH[-1][1]), (w / 2, 0, high), (-w / 2, 0, high)])
+            stones(w / 2 + 0.07, face(w / 2 + 0.07), crown)
+            fret_band(b, -w / 2 - 0.12, w / 2 + 0.12, crown, high)
+            for side in (-1, 1):
+                fret_band(b, *sorted((side * (gate_half(1) + ring * 0.7), side * (w / 2 + 0.12))), foot, low)
+            path = [Vector(p) for p in GATE_ARCH[1:]]
+            runs = [0.0]
+            for p, q in zip(path, path[1:]):
+                runs.append(runs[-1] + (q - p).length)
+
+            def along(run, out):
+                i = next((i for i in range(1, len(runs)) if run <= runs[i]), len(runs) - 1)
+                p, q = path[i - 1], path[i]
+                at = p.lerp(q, (run - runs[i - 1]) / (runs[i] - runs[i - 1]))
+                way = (path[min(i + 1, len(path) - 1)] - path[max(i - 2, 0)]).normalized()
+                return at + Vector((way.y, -way.x)) * out
+            count = 7
+            for side in (-1, 1):
+                for k in range(count):
+                    r0, r1 = runs[-1] * k / count + 0.025, runs[-1] * (k + 1) / count - (0.025 if k < count - 1 else 0)
+                    far = ring * rng.uniform(0.92, 1.1)
+                    marks = [r0, (r0 + r1) / 2, r1]
+                    shape = [along(r, -0.03) for r in marks] + [along(r, far * f) for r, f in ((r1 - 0.06, 0.95), (marks[1], 1.04), (r0 + 0.06, 0.95))]
+                    b.tint = boulder_tone(rng)
+                    prism(b, "stone", [(side * p.x, p.y) for p in shape], -0.18, 0.62, 0.07)
+            b.tint = 1.0
+    for s in (0, 180):  # inside the way through
+        with b.within(turn(s)):
+            b.tint = mortar
+            for (x0, z0), (x1, z1) in zip(GATE_ARCH, GATE_ARCH[1:]):
+                b.face("white_wall", [(x0, long / 2, z0), (x0, -long / 2, z0), (x1, -long / 2, z1), (x1, long / 2, z1)])
+            b.tint = 1.0
+        with b.within(turn(s) @ turn(270, 1.98)):
+            half = long / 2 - 0.62
+            stone_courses(b, "stone", 0.0, foot, lambda *_: [(-half, half)], rng, boulder_tone, 0.8, (0.85, 1.3), 0.05, 0.06, 0.05, 0.1)
+            stone_courses(b, "pay_ashlar", foot, 3.2, lambda *_: [(-half, -1.22), (1.22, half)], rng, ashlar_tone, out=0.05)
+            carved_panel(b, -1.16, 1.16, foot + 0.05, 3.15, (0, 0.55), 0.07)
+        with b.within(turn(s) @ turn(90) @ Matrix.Translation((0, -w / 2, 0))):  # the outer sides
+            half = long / 2
+            b.tint = mortar
+            b.face("white_wall", [(-half, 0, -1), (half, 0, -1), (half, 0, high), (-half, 0, high)])
+            low_, top_ = low + 0.32, crown - 0.24
+            stones(half + 0.07, lambda z0, z1: [(-half - 0.07, half + 0.07)] if z1 < low_ or z0 > top_ else
+                   [(-half - 0.07, -1.38), (1.38, half + 0.07)], crown)
+            b.box("stone", (-1.4, -0.06, low), (1.4, 0, crown))
+            carved_panel(b, -1.3, 1.3, low_, top_)
+            fret_band(b, -half - 0.12, half + 0.12, crown, high)
+            fret_band(b, -half - 0.12, half + 0.12, foot, low)
+
+
+def fret_railing(b, a, c, z, h=0.82):
+    """The gate's rail: red frets over a green openwork board, between posts."""
+    a, c = Vector((*a, 0)), Vector((*c, 0))
+    long = (c - a).length
+    n = max(1, round(long / 1.55))
+    way = math.degrees(math.atan2(c.y - a.y, c.x - a.x))
+    with b.within(turn(way, a.x, a.y, z)):
+        b.tint = (1.0, 0.92, 0.85)
+        for low, high, half in ((0.0, 0.07, 0.07), (0.30, 0.36, 0.06), (h - 0.09, h, 0.08)):
+            b.box("red_wood", (0, -half, low), (long, half, high), bottom=True)
+        for i in range(n + 1):
+            x = long * i / n
+            b.box("red_wood", (x - 0.07, -0.07, 0), (x + 0.07, 0.07, h + 0.06))
+        b.tint = 1.0
+        for i in range(n):
+            x0, x1 = long * i / n + 0.07, long * (i + 1) / n - 0.07
+            mid, z0, z1 = (x0 + x1) / 2, 0.36, h - 0.09
+            for k in range(3):  # the board, cut out in arcs
+                p, q = x0 + (x1 - x0) * k / 3, x0 + (x1 - x0) * (k + 1) / 3
+                arc = [(p + (q - p) * (0.5 - 0.42 * math.cos(math.pi * j / 6)), 0.07 + 0.15 * math.sin(math.pi * j / 6)) for j in range(7)]
+                for (ax, az), (bx, bz) in zip([(p, 0.07)] + arc, arc + [(q, 0.07)]):
+                    for y, turned in ((-0.025, 1), (0.025, -1)):
+                        b.face("green_glaze", [(ax, y, az), (bx, y, bz), (bx, y, 0.30), (ax, y, 0.30)][::turned])
+            zs = [z0 + (z1 - z0) * f for f in (0.3, 0.7)]
+            s = 0.17
+            for z_ in zs:
+                b.box("paper_red", (mid - s, -0.03, z_ - 0.03), (mid + s, 0.03, z_ + 0.03), bottom=True)
+            for x in (mid - s, mid + s):
+                b.box("paper_red", (x - 0.03, -0.03, zs[0]), (x + 0.03, 0.03, zs[1]))
+            z_ = z0 + (z1 - z0) * 0.5
+            b.box("paper_red", (x0, -0.03, z_ - 0.03), (mid - s, 0.03, z_ + 0.03), bottom=True)
+            b.box("paper_red", (mid + s, -0.03, z_ - 0.03), (x1, 0.03, z_ + 0.03), bottom=True)
+            for x in ((x0 + mid - s) / 2, mid, (x1 + mid + s) / 2):
+                if x == mid:
+                    b.box("paper_red", (x - 0.03, -0.03, zs[1]), (x + 0.03, 0.03, z1))
+                    b.box("paper_red", (x - 0.03, -0.03, z0), (x + 0.03, 0.03, zs[0]))
+                else:
+                    b.box("paper_red", (x - 0.03, -0.03, z0), (x + 0.03, 0.03, z1))
+
+
+def gate_tile_tone(rng, x, y, seed):
+    """The gate's tiles: blue-grey ones with russet ones and dark ones among them."""
+    k = rng.uniform(0.86, 1.1)
+    kind = rng.random()
+    tone = (1.20, 0.80, 0.68) if kind < 0.27 else (0.64, 0.70, 0.76) if kind < 0.42 else (0.94, 1.10, 1.18)
+    return tuple(k * c for c in tone)
+
+
 @stands_for("폐이욘_건물입구")
 def wall_gate(b):
-    """A gate tower on an arched brick base; the way through runs east to west."""
+    """A gate tower on an arched stone base; the way through runs east to west."""
     with b.within(turn(90)):
-        arch(b, "rubble", 9.3, 6.0, 4.4, 4.0, 4.5)
-        b.box("stone", (-4.9, -2.6, 6.0), (4.9, 2.6, 6.3), bottom=True)
-        for x in (-4.0, -1.5, 1.5, 4.0):
-            for y in (-1.7, 1.7):
-                column(b, "red_wood", x, y, 6.3, 8.8, 0.2)
+        gate_stones(b, 9.2, 6.2, 4.6)
+        b.face("paving", [(-4.6, -2.3, 6.2), (4.6, -2.3, 6.2), (4.6, 2.3, 6.2), (-4.6, 2.3, 6.2)])
+        for x in (-4.2, 4.2):
+            for y in (-1.85, 1.85):
+                b.lathe("pay_pillar", [(0.31, 6.2), (0.31, 8.8)], 12, x, y, False, 5)
         for s in (0, 180):
             with b.within(turn(s)):
-                railing(b, (-4.6, -2.35), (4.6, -2.35), 6.3, 0.8)
-                b.box("beam", (-4.2, -1.85, 8.3), (4.2, -1.55, 8.8), bottom=True)
-                for i in range(7):
-                    bracket(b, -4 + i * 8 / 6, -1.75, 8.8, 0.32)
-                board(b, "gate", 0, -2.62, 4.5, 2.4, 1.6)
-        for s in (-1, 1):
-            railing(b, (s * 4.6, -2.35), (s * 4.6, 2.35), 6.3, 0.8)
-        Roof(11.4, 6.2, 9.2, 4.2, gable=0.42, lift=0.9).build(b, beasts=3, ridge_height=0.8)
+                fret_railing(b, (-4.0, -1.98), (4.0, -1.98), 6.2)
+                b.box("red_wood", (-4.4, -2.05, 8.5), (4.4, -1.65, 8.9), bottom=True)
+                board(b, "gate_whole", 0, -2.5, 4.45, 2.8, 1.7, 0.1)
+            with b.within(turn(90 + s)):
+                fret_railing(b, (-1.55, -4.2), (1.55, -4.2), 6.2)
+                b.box("red_wood", (-2.05, -4.4, 8.5), (2.05, -4.0, 8.9), bottom=True)
+        roof = Roof(11.6, 6.2, 9.1, 4.1, gable=0.38, lift=0.5, tone=gate_tile_tone, ridge="stone")
+        roof.build(b, beasts=3, ridge_height=0.6, ornaments=False)
+        for s in (-1, 1):  # three small beasts at each end of the ridge
+            beast_row(b, [Vector((s * 3.6, 0, 13.6)), Vector((0, 0, 13.6))], 3)
 
 
 @stands_for("폐이욘_건물입구2")
 def gate_base(b):
     """The gate's arched base alone, its top paved at 6.24."""
     with b.within(turn(90)):
-        arch(b, "rubble", 9.0, 5.95, 4.4, 4.0, 4.5)
-        b.box("paving", (-4.55, -2.3, 5.95), (4.55, 2.3, 6.24), bottom=True)
+        gate_stones(b, 9.0, 6.22, 4.6)
+        b.face("paving", [(-4.5, -2.3, 6.24), (4.5, -2.3, 6.24), (4.5, 2.3, 6.24), (-4.5, 2.3, 6.24)])
 
 
 @stands_for("폐이욘_건물2_1")
@@ -697,6 +1007,11 @@ def wall_coping(b, x0, x1, z=3.1):
             b.tint = rng.uniform(0.85, 1.1)
             b.sweep("thatch", [(x0 + (x1 - x0) * (i + j) / n, 0, 0) for j in (0, 1)], shape, caps=i in (0, n - 1))
         b.tint = 1.0
+        n = max(2, round((x1 - x0) / 0.4))
+        for s in (-1, 1):
+            for y, up, long in ((1.49, -0.34, 0.32), (0.95, 0.73, 0.22)):
+                line = [Vector((x0 + (x1 - x0) * i / n, s * y, up)) for i in range(n + 1)]
+                fringe(b, line, long, rng, n, 0.6, lambda p, s=s: Vector((0, s, 0)))
         b.face("dark_wood", [(x0, 1.45, -0.42), (x1, 1.45, -0.42), (x1, -1.45, -0.42), (x0, -1.45, -0.42)])
         for s in (-1, 1):
             for y, up in ((1.44, 0.05), (0.97, 0.86), (0.28, 1.68)):
@@ -757,6 +1072,14 @@ def straw_hut(b):
                    [(i / 2, run), ((i + 1) / 2, run), ((i + 1) / 2, run + step), (i / 2, run + step)])
         run += step
     b.lathe("thatch", [(0.5, 8.3), (0.7, 8.5), (0.35, 8.9)], 12)
+    rng = random.Random(8)
+    for r, z in ((5.0, 2.3), (4.0, 4.3), (2.8, 6.2)):
+        ring = [Vector((r * math.cos(a), r * math.sin(a), z)) for a in (2 * math.pi * i / 48 for i in range(49))]
+        if z < 3.9:  # not over the doorway
+            ring = [p for p in ring if abs(math.degrees(math.atan2(p.y, p.x)) % 360 - 270) > 12]
+            start = next(i for i in range(len(ring)) if math.degrees(math.atan2(ring[i].y, ring[i].x)) % 360 > 270)
+            ring = ring[start:] + ring[1:start]
+        fringe(b, ring, 0.34, rng, 8, 0.7)
     b.quad("dark", (-1.6, -4.4, 0), (1.6, -4.4, 0), (1.6, -4.0, 4.0), (-1.6, -4.0, 4.0))
     for s in (-1, 1):
         b.beam("brown_wood", (s * 1.5, -5.5, 0), (s * 1.3, -4.3, 4.0), 0.3, 0.3)
@@ -1126,6 +1449,11 @@ def fire_bowl(b):
         a, r = rng.uniform(0, 2 * math.pi), 6.6 * rng.random() ** 0.5
         x, y, s = r * math.cos(a), r * math.sin(a), rng.uniform(0.7, 1.3)
         b.lathe("iron", [(s, 19.0), (s * 0.8, 19.0 + s * 1.1)], 5, x, y, start=a)
+
+
+# The waterfall the guardian watches over: water springs at the head of the cleft behind the palace and runs
+# down it into the stream (ro_city/include/ro_city/river.hpp fall_from()). "x y width;..." in cells, y to the north.
+SPRINGS = "140 302 2.4"
 
 
 @stands_for("폭포석상")

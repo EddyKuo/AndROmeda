@@ -196,7 +196,7 @@ dist/ro_client.exe --online --host 127.0.0.1 --port 7900
 
 ### 3D 重製地圖
 
-client 可以把原版的 2.5D 地圖換成 3D 模型。斐揚和普隆德拉是逐一手工重做的，其他城市、野外、迷宮和室內由程式拿原版模型和貼圖加工：圓的地方變圓、牆面加上凹凸和細紋、樹多長葉子、牆角變暗，晚上窗戶和燈會亮。造型、顏色和招牌都照原版。
+client 可以把原版的 2.5D 地圖換成 3D 模型。14 座主城（斐揚、普隆德拉、依斯魯得、吉芬、夢羅克、艾爾貝塔、艾爾帕蘭、朱諾、艾音布羅克、里希塔樂鎮、拉赫、菲音斯、克魔島和汶巴拉）的主要建築、樹和地面是手工重做的，其他城鎮、野外、迷宮和室內由程式拿原版模型和貼圖加工：圓的地方變圓、牆面加上凹凸和細紋、樹多長葉子、牆角變暗，晚上窗戶和燈會亮。造型、顏色和招牌都照原版；52 座城鎮的亮度、飽和度和水色也逐座對著原版調過，原版有彩色光的城鎮（例如克魔島的紫色）白天也看得到。
 
 換掉的只有畫面，走路、點擊、NPC 和傳點照原本的地圖，伺服器不用改，rAthena 和 ro_server 都能連。
 
@@ -233,7 +233,7 @@ https://github.com/user-attachments/assets/1faed90e-70b5-433d-b477-cb96cd381d8d
 **repo 裡沒有做好的地圖檔。** 地圖檔含有 twRO 原圖，不能發佈，要用自己的 twRO 資源建出來：
 
 1. 建置時加 `-DRO_BUILD_CITY=ON`，會多出 `ro_city_export`（從 GRF 匯出原版地圖）和 `ro_city_viewer`（檢視器）。
-2. 裝好 Blender 5.3，照 [3D 地圖的使用與建置](docs/2-dev/24-city/242-payon-city-build-and-use.md) §3 跑 `ro_city/blender/` 裡的腳本，輸出 `<地圖名>.glb`。斐揚和普隆德拉是手工模型；其他地圖用 `ro_city/blender/labels/` 的貼圖標記（材質種類和晚上會亮的窗、燈）自動加工，`extract_pictures.py` 會從你自己匯出的地圖取出對應的貼圖。
+2. 裝好 Blender 5.3，照 [3D 地圖的使用與建置](docs/2-dev/24-city/242-payon-city-build-and-use.md) §3 跑 `ro_city/blender/` 裡的腳本，輸出 `<地圖名>.glb`。14 座主城有手工模型；其他地圖用 `ro_city/blender/labels/` 的貼圖標記（材質種類和晚上會亮的窗、燈）自動加工，`extract_pictures.py` 會從你自己匯出的地圖取出對應的貼圖。城鎮建好後用 `town_light.py` 加上 `town_light.txt` 裡的設定。
 3. 把 `.glb` 放進 `assets/city/`，或啟動 client 時加 `--city-dir <資料夾>`。
 
 | 操作 | 作用 |

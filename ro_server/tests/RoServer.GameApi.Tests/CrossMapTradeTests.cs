@@ -4,6 +4,7 @@
 // (prontera, izlude) and hold one of them where a race needs it. A same-map trade with the same deal is the contract
 // for the packets each client gets.
 using RoServer.Core.Items;
+using RoServer.Core.Social;
 using RoServer.Core.Units;
 using RoServer.Core.World;
 using RoServer.Protocol;
@@ -392,6 +393,119 @@ public sealed class CrossMapTradeTests : IDisposable
         Assert.Equal(RouletteRecv.Success, OnMap.Run(Izlude, () => Roulette.Claim(_w.World, b, new FixedRandom())));
         Assert.Equal(count + cell.Amount, b.Inventory.Where(i => i.NameId == cell.ItemId).Sum(i => i.Amount));
         Assert.False(ui.RouletteClaimPrize);
+    }
+
+    /// <summary>A guild with the storage skill, p its master and member (if any) in it; 5 Jellopy are stored at index 0.</summary>
+    private int GuildWithStorage(Player p, Player? member = null)
+    {
+        Player[] all = member is null ? [p] : [p, member];
+        var store = new MemoryGuildStore
+        {
+            CharLookup = cid => all.FirstOrDefault(x => x.CharId == cid) is { } c ? new GuildLoad.MemberChar(cid, c.Character.Name, 0, 0, 0, 0, 1, 0) : null,
+        };
+        _w.World.Guilds.Store = store;
+        var g = new Guild { Name = "Trade Guild", Master = p.Character.Name };
+        for (var k = 0; k < all.Length; k++)
+            (g.Members[k].AccountId, g.Members[k].CharId, g.Members[k].Position) = (all[k].AccountId, all[k].CharId, (short)k);
+        g.Positions[0].Mode = (int)GuildPermission.All;
+        g.SkillLv[GuildStorage.GdGuildStorage - Core.Data.GuildDb.SkillBase] = 1;
+        var id = store.CreateAsync(GuildSnapshot.Of(g)).GetAwaiter().GetResult();
+        var storage = new MemoryGuildStorageStore();
+        var box = new GuildStorageBox { GuildId = id };
+        box.Items.Add(new InventoryItem { NameId = Jellopy, Amount = 5, Identify = true });
+        storage.Commit(p, box, []);
+        _w.World.Guilds.StorageStore = storage;
+        foreach (var x in all) x.Character.GuildId = id; // before the load: guild_sd_check drops members of another guild
+        foreach (var x in all) _w.World.Guilds.MemberJoinedAsync(x).GetAwaiter().GetResult();
+        return id;
+    }
+
+    /// <summary>storage_guild_storageopen; the first one reads the storage and opens it when it arrived.</summary>
+    private void OpenGuildStorage(Player p)
+    {
+        Do(At(p), () => Assert.Equal(GuildStorageOpen.Open, GuildStorage.Open(p, _w.World)));
+        WaitFor(() => GuildStorage.IsOpen(p));
+    }
+
+    private int GuildLogRows(int id) => _w.World.Guilds.StorageStore.ReadLogAsync(id, 10).GetAwaiter().GetResult().Count;
+
+    private const int Jellopy = 909;
+
+    /// <summary>The deal of Open, committed until b's side is changed and waits for the outcome; the gate lets step 3 run.</summary>
+    private ManualResetEventSlim UntilUnsettled(Player a, Player b)
+    {
+        Do(Izlude, () => Trade.Commit(Izlude, b));
+        var gate = new ManualResetEventSlim();
+        Prontera.Actor.Post(() => { Trade.Commit(Prontera, a); });
+        Prontera.Actor.Post(() => gate.Wait(TimeSpan.FromSeconds(20)));
+        WaitFor(() => Trade.Unsettled(b) is not null);
+        return gate;
+    }
+
+    [Theory] // trade.cpp:152-162: storage_flag is 2 while the guild storage is open. Code review R8-3
+    [InlineData("prontera", true)]
+    [InlineData("prontera", false)]
+    [InlineData("izlude", true)]
+    [InlineData("izlude", false)]
+    public void AnOpenGuildStorageKeepsATradeFromStarting(string mapB, bool asker)
+    {
+        var (a, b) = Pair(mapB);
+        var busy = asker ? a : b;
+        GuildWithStorage(busy);
+        OpenGuildStorage(busy);
+        Do(At(a), () => Trade.Request(At(a), a, b.AccountId));
+        Settle();
+        Do(At(b), () => Trade.Ack(At(b), b, 3));
+        Settle();
+        Assert.False(Trade.IsTrading(a) || Trade.IsTrading(b));
+        Assert.Equal((0, 0), (TradeState.Of(a).PartnerId, TradeState.Of(b).PartnerId));
+        Assert.Equal((byte)TradeAck.Failed, Sent(a).OfType<ZcAckExchangeItem2>().Last().Result);
+        Assert.Equal((byte)TradeAck.Failed, Sent(b).OfType<ZcAckExchangeItem2>().Last().Result);
+    }
+
+    [Fact] // the write would store b's half of a trade that may still be taken back. Code review R8-3
+    public void AGuildStorageMoveDuringAnUnsettledTradeIsRefused()
+    {
+        _w.World.Economy = new HookedEconomy();
+        var (a, b) = Pair("izlude");
+        var id = GuildWithStorage(b);
+        Open(a, b);
+        OpenGuildStorage(b); // a load that arrived late opens it now
+        var gate = UntilUnsettled(a, b);
+        var before = Inv(b);
+        Do(Izlude, () => GuildStorage.Get(Izlude, b, 1, 2));
+        Assert.Equal(before, Inv(b));
+        Assert.Equal(5, _w.World.Guilds.FindStorage(id)!.Items.Single().Amount);
+        Assert.Equal(0, GuildLogRows(id));
+        Assert.Equal((byte)AddItemResult.Invalid, Sent(b).OfType<ZcItemPickupAck>().Last().Result);
+        gate.Set();
+        Settle();
+        Do(Izlude, () => GuildStorage.Get(Izlude, b, 1, 2));
+        Assert.Equal(2, b.Inventory.Single(i => i.NameId == Jellopy).Amount);
+        Assert.Equal(3, _w.World.Guilds.FindStorage(id)!.Items.Single().Amount);
+    }
+
+    [Theory] // the guild-bound items are not lost to the refusal: the withdrawal waits for the outcome
+    [InlineData(true)]
+    [InlineData(false)]
+    public void LeavingTheGuildDuringAnUnsettledTradeStillReturnsTheBoundItems(bool writeWorks)
+    {
+        _w.World.Economy = new HookedEconomy { Fail = !writeWorks };
+        var (a, b) = Pair("izlude");
+        var id = GuildWithStorage(a, b);
+        Do(Izlude, () => b.Inventory.Add(new InventoryItem { Index = 40, NameId = Jellopy, Amount = 2, Bound = 2, Identify = true }));
+        Open(a, b);
+        var gate = UntilUnsettled(a, b);
+        Assert.True(_w.World.Guilds.Leave(b, id, b.AccountId, b.CharId, "bye"));
+        Do(Izlude, () => { });
+        Assert.Contains(b.Inventory, i => i.Bound == 2);
+        Assert.Equal(id, b.Character.GuildId);
+        gate.Set();
+        WaitFor(() => b.Character.GuildId is null);
+        Settle();
+        Assert.Null(Trade.Unsettled(b));
+        Assert.Equal(writeWorks ? "501x7" : "501x3,1201x1", Inv(b));
+        Assert.Contains(_w.World.Guilds.FindStorage(id)!.Items, i => i is { NameId: Jellopy, Amount: 2, Bound: 2 });
     }
 
     private sealed class FixedRandom : RoServer.Core.IRandom

@@ -23,6 +23,32 @@ def load(name):
     return town.MODELS, town.PLANTS, town.SYMMETRIC
 
 
+def springs(name):
+    """Where water springs on the town's high ground, for the water layer's ro_springs; "" for none."""
+    if name == "payon":
+        import buildings
+        return buildings.SPRINGS
+    return getattr(importlib.import_module(name), "SPRINGS", "")
+
+
+def ground(name):
+    """A town's own rule for its floor tiles, (tile, short name, CC0 sources) -> (colour, normal, weights), or None:
+    then ground.paved_town, Prontera's. Only for towns with a package that defines GROUND."""
+    if name == "payon":
+        return None
+    return getattr(importlib.import_module(name), "GROUND", None)
+
+
 def of_file(path):
     """"prontera" for .../prontera_original.glb."""
     return pathlib.Path(path).stem.removesuffix("_original")
+
+
+def remake_ground(name, terrain, water, pictures):
+    """The ground of a town built with build_city.py --refine: the town's own remake_ground() if it has one,
+    else ground.remake_town() over the refined pictures."""
+    own = getattr(importlib.import_module(name), "remake_ground", None)
+    if own:
+        return own(terrain, water, pictures)
+    import ground
+    return ground.remake_town(terrain, pictures)

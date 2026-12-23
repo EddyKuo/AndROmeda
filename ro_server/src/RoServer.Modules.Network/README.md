@@ -5,7 +5,7 @@
 ## 內容
 
 - `Login/`、`Char/` — 登入伺服器、選角伺服器。
-- 連線：`ServerNetwork.cs`（實作 `IServerNetwork`，建立三個服務並一起開連接埠）、`PacketConnection.cs`（`PacketListener` 和單條連線：照長度表切封包、送出佇列、1 MiB 上限與寫入逾時）、`ConnectionClient.cs`（`Core` 的 `IClient` 的 socket 實作）。
+- 連線：`ServerNetwork.cs`（實作 `IServerNetwork`，建立三個服務並一起開連接埠）、`PacketConnection.cs`（`PacketListener` 和單條連線：照長度表切封包、送出佇列、1 MiB 上限（倉庫清單用 `SendBulk` 整份送，可以超過）與寫入逾時）、`ConnectionClient.cs`（`Core` 的 `IClient` 的 socket 實作）。
 - 身分交接：`AuthRegistry.cs`（login → char → map 的一次性票證，30 秒有效）、`LoginRequests.cs`（map 端要求封鎖、停權帳號的處理）。
 - map server：`MapServer.cs`（進場 `OnEnter`、地圖就緒、離場存檔 `LeaveAsync`），以及 `MapServer.Routes.cs`（多數封包的路由）、`.Autotrade.cs`、`.GmPackets.cs`、`.MacroPackets.cs`、`.Inject.cs`（MCP 的 `inject_packet`）。
 - 路由：`MapPacketRouter.cs`。每條路由寫明能否在進地圖前執行（`RouteGate`）、在地圖佇列（`OnMapActor`）還是連線上（`OnConnection`）執行，以及執行前的檢查（`JobGuard`）。

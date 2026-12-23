@@ -459,6 +459,26 @@ int run(int argc, char** argv) {
     // Strings, as the city reader takes them: "longitude latitude diffuse(3) ambient(3)" and "x y z r g b reach;...".
     glb.doc["scenes"][0]["extras"] = {{"ro_sun", sun.str()}, {"ro_lights", lights.str()}};
     glb.save(out / (map + "_original.glb"));
+    // The coloured light painted on the ground and the colour of its tiles, for blender/town_light.py: a line
+    // with the size in cells, then "r g b  r g b" a cell, row by row to the north.
+    if (const auto& ground = scene.ground; ground.lightmap_count && ground.lightmap_width && ground.lightmap_height) {
+        const std::size_t texels = std::size_t(ground.lightmap_width) * ground.lightmap_height;
+        std::ofstream painted(out / (map + "_floor.txt"), std::ios::binary);
+        painted << ground.width << ' ' << ground.height << '\n';
+        for (const auto& tile : ground.cells) {
+            std::size_t sum[3]{};
+            int own[3]{255, 255, 255};
+            if (tile.top >= 0 && std::size_t(tile.top) < ground.surfaces.size()) {
+                for (std::size_t k = 0; k < 3; ++k) own[k] = ground.surfaces[std::size_t(tile.top)].bgra[2 - k];
+                if (const std::size_t id = ground.surfaces[std::size_t(tile.top)].lightmap;
+                    id < ground.lightmap_count && (id + 1) * texels * 4 <= ground.lightmaps.size()) {
+                    const auto* colors = ground.lightmaps.data() + id * texels * 4 + texels; // after the shade
+                    for (std::size_t i = 0; i < texels * 3; ++i) sum[i % 3] += std::to_integer<std::size_t>(colors[i]);
+                }
+            }
+            painted << sum[0] / texels << ' ' << sum[1] / texels << ' ' << sum[2] / texels << "  " << own[0] << ' ' << own[1] << ' ' << own[2] << '\n';
+        }
+    }
     std::ofstream(out / (map + "_source.json"), std::ios::binary) << source.dump(1);
 
     // WalkGrid (include/ro_city/walk_grid.hpp): heights in cells, Y up.

@@ -93,6 +93,13 @@ public static partial class Trade
 
     private static bool NpcBusy(MapInstance map, Player p) => map.World?.NpcScripts?.IsBusy(p.CharId) == true;
 
+    /// <summary>
+    /// "Check if you can start trade" (trade.cpp:152-154): npc_id, vending, buyingstore or storage_flag, which is also set
+    /// (2) while the guild storage is open (storage.cpp:607). Code review R8-3: only the account storage was looked at.
+    /// </summary>
+    private static bool CannotStart(MapInstance map, Player p) =>
+        NpcBusy(map, p) || Vending.IsOpen(p) || BuyingStoreState.Of(p).Open || StorageState.Of(p).Open || GuildStorage.IsOpen(p);
+
     /// <summary>clif_traderesponse.</summary>
     private static void Response(Player p, TradeAck result)
     {
@@ -263,7 +270,7 @@ public static partial class Trade
             ts.ClearPartner();
             return;
         }
-        if (NpcBusy(map, sd) || StorageState.Of(sd).Open || NpcBusy(map, tsd) || StorageState.Of(tsd).Open)
+        if (CannotStart(map, sd) || CannotStart(map, tsd))
         {
             Response(sd, TradeAck.Failed);
             Response(tsd, TradeAck.Failed);
