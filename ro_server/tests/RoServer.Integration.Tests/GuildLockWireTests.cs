@@ -35,12 +35,12 @@ public sealed class GuildLockWireTests(ServerFixture f)
 
     private int GuildOf(int cid) => f.Server.Api.Guild.IdOf(System, cid).Value;
 
-    private async Task<int> GuildAsync(TestClient master, int masterCid, TestClient member, int memberCid, string prefix)
+    /// <summary>Creates a guild with @guild. The inter actor does it; under the parallel full run one second is not
+    /// always enough, so this keeps draining until the guild exists (up to 10 s).</summary>
+    private async Task<int> CreateGuildAsync(TestClient master, int masterCid, string prefix)
     {
         await master.SayAsync("@guild " + prefix + Guid.NewGuid().ToString("N")[..10]);
         await master.Map!.DrainAsync(1);
-        // The guild is created through the inter actor; under the parallel full run one second is not always enough,
-        // so keep draining until it exists (up to 10 s).
         var guildId = GuildOf(masterCid);
         for (var i = 0; guildId <= 0 && i < 18; i++)
         {
@@ -48,7 +48,13 @@ public sealed class GuildLockWireTests(ServerFixture f)
             guildId = GuildOf(masterCid);
         }
         Assert.True(guildId > 0);
-        await master.Map.SendAsync(new CzReqJoinGuild2 { Name = TestClient.Str(member.Name!) });
+        return guildId;
+    }
+
+    private async Task<int> GuildAsync(TestClient master, int masterCid, TestClient member, int memberCid, string prefix)
+    {
+        var guildId = await CreateGuildAsync(master, masterCid, prefix);
+        await master.Map!.SendAsync(new CzReqJoinGuild2 { Name = TestClient.Str(member.Name!) });
         await member.Map!.ExpectAsync(ZcReqJoinGuild.PacketId);
         await member.Map.SendAsync(new CzJoinGuild { GuildId = (uint)guildId, Answer = 1 });
         await member.Map.ExpectAsync(ZcGuildInfo.PacketId);
@@ -77,10 +83,7 @@ public sealed class GuildLockWireTests(ServerFixture f)
             Assert.Equal(0, GuildOf(masterCid));
 
             // @guild calls guild_create directly
-            await master.SayAsync("@guild L" + Guid.NewGuid().ToString("N")[..10]);
-            await master.Map.DrainAsync(1);
-            var guildId = GuildOf(masterCid);
-            Assert.True(guildId > 0);
+            var guildId = await CreateGuildAsync(master, masterCid, "L");
 
             await master.Map.SendAsync(new CzReqJoinGuild2 { Name = TestClient.Str(member.Name!) });
             Assert.Equal([Locked], Lines(await master.Map.DrainAsync(1)));

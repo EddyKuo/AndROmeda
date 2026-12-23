@@ -83,6 +83,7 @@ Blender 看不懂 RSW、GND 和 RSM。寫 Blender 匯入外掛要用 Python 重�
 | `ro_index` | 物件 | 原版地圖上的第幾個擺放，同一個模型的多個零件靠它歸在一起 |
 | `ro_motion` | 物件 | 自己會動的方式 |
 | `ro_lamps` | 物件 | 晚上會亮的位置 |
+| `ro_springs` | 節點 | 水源 `x y 寬;…`，單位是格，水流的方向從這裡算起 |
 | `ro_sun` | 場景 | 經度、緯度、主光源 RGB、環境光 RGB |
 | `ro_lights` | 場景 | 地圖放的光源：`x y z r g b 範圍;…`，座標用 glTF 的格 |
 | `ro_tint` | 場景 | 戶外光線的顏色 RGB，日夜照常 |
@@ -96,7 +97,7 @@ Blender 看不懂 RSW、GND 和 RSM。寫 Blender 匯入外掛要用 Python 重�
 
 從 `ro_tint` 到 `ro_basin_color` 都由 `ro_city/blender/town_light.py` 寫入，各城的設定在同一層的 `town_light.txt`。沒有這些欄位的城，畫面和以前一樣。
 
-**`ro_sun` 會讓地圖變成室內模式。** 讀檔時只要有這個欄位，就固定用原版的光線，背景是黑色，沒有日夜、雲影和天氣。`ro_city_export` 會替每一張地圖寫這兩項，Blender 腳本又會原樣帶進成品，所以戶外地圖建完後必須拿掉，步驟在 [242 §3](../24-city/242-payon-city-build-and-use.md#戶外地圖拿掉室內光源)。目前 repo 裡沒有腳本自動做這件事。
+**`ro_sun` 會讓地圖變成室內模式。** 讀檔時只要有這個欄位，就固定用原版的光線，背景是黑色，沒有日夜、雲影和天氣。`ro_city_export` 會替每一張地圖寫這兩項，Blender 腳本又會原樣帶進成品，所以戶外地圖建完後必須拿掉，做法有兩種：主城和有設定的城鎮跑 `town_light.py`，它會拿掉這兩項，再照原版地圖補上色調；其他戶外地圖照 [242 §3](../24-city/242-payon-city-build-and-use.md#戶外地圖拿掉室內光源) 的小腳本處理。
 
 ## 4. 主要模組與關鍵資料結構
 
@@ -182,12 +183,14 @@ Blender 看不懂 RSW、GND 和 RSM。寫 Blender 匯入外掛要用 Python 重�
 | `extract_pictures.py` | Python | `SOURCE PICTURES` | 依標記檔取出每張原版貼圖，並複製三個標記檔 |
 | `refine_pictures.py` | Blender | `PICTURES TEXTURES OUT [PART OF]` | 加細紋、做法線和夜光圖。`PART OF` 是「第幾份、共幾份」，從 0 開始 |
 | `build_town.py` | Blender | `SOURCE PICTURES REFINED TEXTURES OUT [--blend FILE] [--made NAME=SOURCE.json]… [--walk FILE]` | 自動加工整張地圖。`--made` 借用已經手工做好的模型，`--walk` 找出人會站上去的模型，不當成會搖的植物 |
+| `town_light.py` | Python | `EXPORT_DIR MAP TOWN.glb OUT.glb [選項]` | 把原版地圖的光色和地磚顏色加回成品，並拿掉 `ro_sun`、`ro_lights`（用 `--own` 的地圖保留）。每座城的選項在 `town_light.txt` |
+| `grade_<城>.py` | Python | 看各檔開頭 | 把照片材質調成那座城原版的顏色 |
 | `check_city.py` | Blender | `ORIGINAL NEW WALK [--list 12] [--allow 0]` | 檢查擋路和地板高度，超過 `--allow` 格就回傳 1 |
 | `preview.py` | Blender | `TEXTURES OUT.png NAME…\|all\|plants [--town payon] [--yaw 25] [--tilt 38] [--columns 0] [--size 1800]` | 只畫指定的模型 |
 | `sheet.py` | Blender | `FILE OUT [--match 文字] [--columns 6] [--skip-foliage\|--only-foliage] [--from 0] [--count 36] [--yaw 25]` | 把 `.glb` 裡的模型排成一覽圖 |
 | `originals.py` | Blender | `library`、`describe`、`compare` 三個子命令 | 建立原版模型庫、列出尺寸和貼圖、新舊並排比較 |
 
-零件函式在 `builder.py`、`roofs.py`、`walls.py`；斐揚的模型在 `buildings.py`、`props.py`、`plants.py`；普隆德拉的在 `prontera/`；地面在 `ground.py`；自動加工在 `refine.py`。`towns.py` 決定每座城用哪些模組，設環境變數 `RO_TOWN_MODULES=模組1,模組2` 可以只載入其中幾個。它不影響斐揚，斐揚的模組一律全部載入。
+零件函式在 `builder.py`、`roofs.py`、`walls.py`；斐揚的模型在 `buildings.py`、`props.py`、`plants.py`；其他主城各有自己的套件資料夾（`prontera/`、`izlude/`、`geffen/` 等，見 [ro_city/blender](../../../ro_city/blender/README.md)）；地面在 `ground.py`；自動加工在 `refine.py`。`towns.py` 決定每座城用哪些模組，設環境變數 `RO_TOWN_MODULES=模組1,模組2` 可以只載入其中幾個。它不影響斐揚，斐揚的模組一律全部載入。
 
 `build_town.py` 對每種模型做四件事：把原本想做成圓的地方細分變圓、在牆角和接縫把頂點顏色壓暗、替樹加葉子、把有燈光標記的窗戶和路燈寫成 `ro_lamps`。
 
@@ -261,7 +264,7 @@ Blender 端需要 Blender 5.3 和 Python 加 Pillow。繪製瓦片和木匾時�
 2. 準備 `made/` 貼圖，整個專案只要做一次。
 3. 手工城市執行 `build_city.py`；其他地圖執行 `extract_pictures.py`、`refine_pictures.py`、`build_town.py`。
 4. 執行 `check_city.py`。
-5. 戶外地圖拿掉 `ro_sun` 和 `ro_lights`。
+5. 有設定的城鎮用 `town_light.txt` 的選項跑 `town_light.py`；其他戶外地圖拿掉 `ro_sun` 和 `ro_lights`。
 6. 用檢視器看成品，跟原版切換比較。
 7. 放進 `assets/city/`，或用 `ro_grf_tool pack` 打包後以 `--city-dir` 指定。
 
@@ -298,7 +301,7 @@ ctest --test-dir build -C Release -R "^ro_city$" --output-on-failure
 
 ## 10. 已知限制
 
-- 戶外地圖要另外拿掉 `ro_sun`、`ro_lights`，建置腳本沒有這個選項。
+- 沒有跑 `town_light.py` 的戶外地圖，要另外拿掉 `ro_sun`、`ro_lights`，`build_city.py` 和 `build_town.py` 沒有這個選項。
 - 讀檔在背景，上傳顯示卡在主執行緒，完成那一刻畫面會停頓。
 - 夜燈不投射影子，光會穿過牆。
 - 人物影子比動作晚一格。用 GR2 模型顯示的單位沒有太陽影子。

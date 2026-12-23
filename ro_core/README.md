@@ -9,6 +9,39 @@ C++20 靜態函式庫，負責讀 RO 的資源檔（GRF、SPR／ACT、地圖、�
 - `tests/`：單元測試，每個 `*_test.cpp` 一支執行檔；另有兩支不進 CTest 的手動普查程式。
 - `CMakeLists.txt`：`ro_core` 靜態庫、libwebp 下載、測試登記。
 
+### 檔案格式對照
+
+標頭在 `include/ro/`，實作在 `src/`，測試在 `tests/`。
+
+| 格式 | 支援的版本 | 標頭與入口 | 實作 | 測試（CTest） |
+| --- | --- | --- | --- | --- |
+| GRF 讀取 | 0x1xx、0x200、0x300 | `grf.hpp`：`GrfArchive`、`Vfs` | `grf.cpp`、`grf_cipher.hpp`、`mapped_file.hpp` | `ro_grf`、`ro_grf_cipher` |
+| GRF 寫入、追加、復原 | 0x200、0x300 | `grf_writer.hpp`：`GrfWriter`、`undo_grf_append()` | `grf_writer.cpp` | `ro_grf_writer` |
+| SPR、PAL | SPR 1.1、2.0、2.1 | `sprite.hpp`：`read_spr()`、`read_pal()` | `sprite.cpp` | `ro_sprite` |
+| ACT | 2.0～2.5 | `sprite.hpp`：`read_act()` | `sprite.cpp` | `ro_sprite` |
+| BMP、TGA | BMP 1／4／8／16／24／32 位元；TGA 色盤、全彩、灰階，含 RLE | `texture.hpp`：`read_bmp()`、`read_tga()`、`read_map_texture()` | `texture.cpp` | `ro_texture` |
+| WebP（HD 材質） | 靜態圖，不支援動畫 | `texture_hd.hpp`：`read_webp()`、`read_hd_texture()` | `texture_hd.cpp` | `ro_texture_hd` |
+| STR 特效 | 0x94 | `str.hpp`：`read_str()`、`str_pose()` | `str.cpp` | `ro_str` |
+| GAT 地形格 | 1.2、1.3 | `gat.hpp`：`GatMap`（高度、可走格、尋路） | `gat.cpp` | `ro_map_scene` |
+| GND 地面 | 1.7～1.9 | `gnd.hpp`：`read_gnd()`；`terrain.hpp`：地面網格、光照圖、水面 | `gnd.cpp`、`terrain.cpp` | `ro_map_scene` |
+| RSW 場景 | 1.x、2.0～2.7 | `rsw.hpp`：`read_rsw()` | `rsw.cpp` | `ro_rsw`、`ro_map_scene` |
+| RSM／RSM2 模型 | 1.0～1.6、2.0～2.3 | `rsm.hpp`：`read_rsm()`；`rsm_pose.hpp`、`rsm_mesh.hpp` | `rsm.cpp`、`rsm_pose.cpp`、`rsm_mesh.cpp` | `ro_rsm_pose`、`ro_map_scene` |
+| GR2（Granny 2） | 檔案格式第 6 版，32 位元 | `gr2.hpp`：`read_model()`、`pose()`、`skin()` | `gr2.cpp`、`gr2_oodle0.cpp`、`gr2_bink.cpp`、`gr2_pose.cpp`、`gr2_coder.hpp` | `ro_gr2` |
+| `appearance_db.json` | `version` 1 | `appearance.hpp`：`AppearanceDb` | `appearance.cpp` | `ro_appearance` |
+| `mp3nametable.txt` | － | `mp3_table.hpp`：`parse_mp3_name_table()`、`map_bgm_file()` | `mp3_table.cpp` | `ro_mp3_table` |
+
+### 封包與連線對照
+
+| 功能 | 標頭 | 實作 | 測試（CTest） |
+| --- | --- | --- | --- |
+| 由 `protocol/packets.yaml` 產生的結構與 `encode()`／`decode()` | `packets_gen.hpp` | `packets_gen.cpp`、`packets_gen_io.hpp` | `ro_packets_gen`、`ro_packets_gen_fresh` |
+| 給 client 用的 `encode_*`／`decode_*`，以及把 TCP 資料切成封包的 `PacketReader` | `protocol.hpp` | `protocol.cpp` | `ro_protocol`、`ro_packets_gen` |
+| 封包長度表 `packet_lengths_20260219.txt` | `protocol.hpp`：`PacketLengths`；`net.hpp`：`load_packet_lengths()` | `protocol.cpp`、`net.cpp` | `ro_packet_lengths`、`ro_packet_lengths_vs_robrowser` |
+| TCP 連線、逾時、取消 | `net.hpp`：`Connection` | `net.cpp` | `ro_net` |
+| 登入、角色清單、建角、刪角 | `char_select.hpp`：`login()`、`CharSession` | `char_select.cpp`、`char_list_pages.cpp` | `ro_char_select` |
+| 角色改名、換欄位 | `char_manage.hpp` | `char_manage.cpp` | `ro_char_select` |
+| PIN 碼與數字鍵盤打亂 | `pincode.hpp` | `pincode.cpp` | `ro_protocol` |
+
 ## 從哪裡開始看
 
 1. `include/ro/grf.hpp` 的 `GrfArchive` 和 `Vfs`：所有資源都從這裡讀。

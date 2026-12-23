@@ -10,12 +10,13 @@
 - `Skills/` — 技能，一個技能一個 `SkillImpl` 類別，依職業分檔；詠唱流程 `UnitSkill`；地面技能 `SkillUnits`。
 - `Status/` — 能力值計算、狀態異常、物品 bonus、經驗、自然回復。
 - `Items/` — 背包、倉庫、手推車、交易、擺攤、信件、精煉、各種道具視窗、`EconomyCommit`。
-- `Economy/` — 商城、銀行、NPC 商店（marketshop、barter）。
+- `Economy/` — 商城點數、銀行、限量商店與以物易物商店。
 - `Social/` — 隊伍、好友、公會、城堡、氏族、婚姻、名聲排行、聊天室。
 - `Quests/`、`Instances/`、`Achievements/` — 任務、副本、成就。
 - `Data/` — 讀 rAthena 的 YAML、conf、`map_cache.dat`，一張表一個類別。
 - `Primitives/` — 各子系統共用的 rAthena 常數。
 - `Api/` — `GameApiFacade` 和各組 `*ApiService`，把 Game API 呼叫排進地圖佇列。
+- `RoServer.Core.csproj` — 專案檔：引用 `RoServer.GameApi`、`RoServer.Protocol` 與 YamlDotNet。
 - `IClient.cs` — 對連線的唯一要求：送封包、斷線。
 - `Time.cs` — `IGameClock`（`SystemClock`、測試用的 `ManualClock`）、`WallClock`、亂數介面 `IRandom`。
 

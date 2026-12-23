@@ -12,4 +12,4 @@
 
 - 重新產生：`python tools/skill_cases/gen_skill_cases.py`，加 `--summary` 印出各職業的案例數。其他參數見 [257 §10](../../docs/2-dev/25-programs/257-data-generators-design.md)。
 - 改了某個技能的條件，在 `ledger-setup-notes.tsv` 加一列（`skill_id`、`state`、`area`、`done_at`、`note`），讓總帳把它列為要重測。
-- 案例格式和結果見 434 技能前置條件案例（未公開）。
+- 案例的欄位寫在 `gen_skill_cases.py` 開頭的說明。

@@ -4,9 +4,9 @@
 
 ## 內容
 
-- `char_conf.txt` — 覆寫 `conf/char_athena.conf`：新角色起點、起始道具和金錢、角色名稱長度、刪角等待時間、信件保留天數。檔頭列出 ro_server 會讀的鍵。
-- `inter_conf.txt` — 覆寫 `conf/inter_athena.conf`：`start_status_points`、`party_share_level` 等。
-- `battle_conf.txt` — 覆寫 rAthena `conf/battle/*.conf` 的鍵，例如 `base_exp_rate`、`job_exp_rate`。
+- `char_conf.txt` — 覆寫 `conf/char_athena.conf`：新角色起點、起始道具和金錢、角色名稱長度、刪角等待時間、信件保留天數。目前改了出生點（`iz_int` 18,26）和起始道具（拿掉 23484），檔頭列出 ro_server 會讀的鍵。
+- `inter_conf.txt` — 覆寫 `conf/inter_athena.conf`：起始素質點 `start_status_points`、隊伍平分經驗的等級差 `party_share_level`、公會徽章透明度上限 `emblem_transparency_limit`。目前只有註解列出 rAthena 的值，沒有改動。
+- `battle_conf.txt` — 覆寫 rAthena `conf/battle/*.conf` 的鍵，例如 `base_exp_rate`、`job_exp_rate`。目前只有註解範例，沒有改動。
 
 ## 從哪裡開始看
 

@@ -14,6 +14,7 @@ rAthena 腳本的相容引擎：解析並編譯 NPC 檔、執行位元組碼、�
 - `AchievementScripts.cs` — 成就的條件和獎勵腳本。
 - `ScriptCheck.cs` — `--script-check`：列出 NPC 用到但還沒轉接的指令。`dev` 模式停用用到這些指令的 NPC，`strict` 模式直接判定失敗。
 - `ScriptDisassemblyDump.cs` — `--script-disasm`：輸出所有腳本的反組譯，並跟 rAthena 的輸出比對。
+- `RoServer.Scripting.csproj` — 專案檔：只引用 `RoServer.GameApi`。
 
 ## 從哪裡開始看
 

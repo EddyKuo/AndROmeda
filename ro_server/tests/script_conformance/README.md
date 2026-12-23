@@ -5,7 +5,25 @@
 ## 內容
 
 - `scripts_conformance.conf` — 列出所有測試 NPC。rAthena 透過 `ro_server/docker/conformance/map_conf.txt` 的 `import:` 讀它。
-- 16 個測試檔，檔名就是主題：`mes`、`select`、`input`、`getitem`、`delitem`、`zeny`、`variables`、`charinfo`、`flow`、`arrays`、`funcs`、`show`、`close23`、`sleep`、`warp`、`rand`（都是 `.txt`）。
+- 16 個測試檔：
+
+| 檔案 | 檢查的指令 |
+| --- | --- |
+| `mes.txt` | `mes`、`next`、`close` |
+| `select.txt` | `select` 和選到的 `@menu` |
+| `input.txt` | `input` 輸入數字和文字 |
+| `getitem.txt`、`delitem.txt` | `getitem`、`countitem`；`delitem` |
+| `zeny.txt` | 讀寫玩家的 zeny |
+| `variables.txt` | `set`，以及角色、帳號和暫存變數 |
+| `charinfo.txt` | `strcharinfo`、等級、職業和性別 |
+| `flow.txt` | `goto`、`if`、`callsub`、`getarg`、`return`、`end`、`close2` |
+| `arrays.txt` | `setarray`、`setr`、`getelementofarray` |
+| `funcs.txt` | `callfunc`、`getarg`、`return` |
+| `show.txt` | `cutin`、`emotion`、`npctalk` |
+| `close23.txt` | `close2`、`close3` |
+| `sleep.txt` | `sleep`、`sleep2` |
+| `warp.txt` | `warp` |
+| `rand.txt` | `rand` |
 
 每個檔開頭有四行 `//!` 標頭：
 
@@ -33,6 +51,5 @@ python ro_server/tools/RoServer.Diff/conformance.py --only getitem,zeny
 
 ## 相關文件
 
-- 439 ro_server 本地閘門（未公開）
 - [259 伺服器測試工具設計 §4.3](../../../docs/2-dev/25-programs/259-server-test-tools-design.md)
 - [225 擴充手冊 §2](../../../docs/2-dev/22-server/225-how-to-extend.md)：G-S3 的用法

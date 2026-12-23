@@ -4,12 +4,47 @@
 
 ## 內容
 
-- 世界層級：`SocialHub.cs`（隊伍和好友清單的集中處）、`SocialState.cs`（玩家身上的邀請、隊伍、聊天室狀態）。
-- 隊伍與好友：`Party.cs`、`PartyService.cs`、`PartyRewards.cs`（經驗和掉寶分配）、`FriendService.cs`、`NoAsk.cs`（`@noask` 的拒絕）。
-- 聊天室：`ChatRooms.cs`。
-- 公會：`Guild.cs`（公會資料）、`GuildService.cs` 和 partial 檔 `GuildService.Members.cs`、`.Alliance.cs`、`.Storage.cs`、`.Castles.cs`、`.CastlePackets.cs`、`.Guardians.cs`；`GuildRequests.cs`（client 的公會請求）、`GuildPackets.cs`、`GuildCastle.cs`。
-- 氏族、家庭、名聲：`ClanService.cs`、`Family.cs`、`Fame.cs`、`FameLists.cs`。
-- 儲存介面：`IGuildStore.cs`、`ISocialStore.cs`，由 `RoServer.Modules.Persistence` 實作。
+### 隊伍、好友與聊天室
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `SocialHub.cs` | 隊伍與好友清單的集中處 |
+| `SocialState.cs` | 玩家身上的隊伍、邀請、好友與聊天室狀態 |
+| `Party.cs` | 隊伍與隊員的資料 |
+| `PartyService.cs` | 隊伍規則：建立、邀請、退出、踢人、換隊長、分配設定、隊伍頻道、位置與 HP 同步 |
+| `PartyRewards.cs` | 隊伍平分經驗與撿取道具 |
+| `FriendService.cs` | 好友的加入、刪除與上下線通知 |
+| `NoAsk.cs` | `@noask`：自動拒絕交易與邀請 |
+| `ChatRooms.cs` | 聊天室的建立、進出、踢人、換房主，以及 NPC 的等待室 |
+| `ISocialStore.cs` | 隊伍與好友的存檔介面 |
+
+### 公會與公會城
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `Guild.cs` | 公會、成員、職位的資料 |
+| `GuildService.cs` | 公會服務的主體：載入與儲存、經驗、成員上下線 |
+| `GuildService.Members.cs` | 建立、邀請、退出、除名、職位、公告、徽章、換會長、公會技能、公會頻道、解散 |
+| `GuildService.Alliance.cs` | 同盟與敵對 |
+| `GuildService.Storage.cs` | 公會倉庫的載入與保管 |
+| `GuildService.Castles.cs` | 公會城資料、佔領、攻城戰開關與旗幟 |
+| `GuildService.CastlePackets.cs` | 公會視窗裡的城堡清單與付費傳送 |
+| `GuildService.Guardians.cs` | 公會城的守護者與華麗金屬 |
+| `GuildCastle.cs` | 執行中的一座公會城 |
+| `GuildRequests.cs` | 處理 client 送來的公會封包 |
+| `GuildPackets.cs` | 組出送給 client 的公會封包 |
+| `IGuildStore.cs` | 公會與公會城的存檔介面 |
+
+### 氏族、家庭與名聲
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `ClanService.cs` | 氏族：加入、離開、氏族頻道、同盟與人數 |
+| `Family.cs` | 結婚、離婚、收養與條件檢查 |
+| `Fame.cs` | 增加名聲點數，以及上榜者的加成 |
+| `FameLists.cs` | 鐵匠、鍊金術師、跆拳三種排行榜的前 10 名 |
+
+存檔介面由 `RoServer.Modules.Persistence` 實作。
 
 ## 從哪裡開始看
 

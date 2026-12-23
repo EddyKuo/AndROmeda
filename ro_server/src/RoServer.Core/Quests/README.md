@@ -20,7 +20,7 @@
 - 測試：
 
 ```bash
-dotnet test ro_server/tests/RoServer.GameApi.Tests --filter "FullyQualifiedName~QuestInfoRestrictionTests|FullyQualifiedName~QuestStorageTradeTests"
+dotnet test ro_server/tests/RoServer.GameApi.Tests --filter "FullyQualifiedName~QuestInfoTests|FullyQualifiedName~QuestApiTests"
 dotnet test ro_server/tests/RoServer.Scripting.Tests --filter "FullyQualifiedName~QuestCommandTests"
 dotnet test ro_server/tests/RoServer.Integration.Tests --filter "FullyQualifiedName~GmQuestCommandTests"
 ```

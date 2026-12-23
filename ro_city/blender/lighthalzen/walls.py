@@ -95,7 +95,7 @@ def town_wall_pillar(b):
     pillar(b, -0.6, 6.0, "lhz_wallstone", 0.95)
 
 
-# Not in use: the refined original keeps its carved rosettes, which this plain panel lost (shots/sheet_day.jpg).
+# Not in use: the refined original keeps its carved rosettes, which this plain panel lost.
 def hq_wall(b):
     """The headquarters' wall: a carved panel of pale stone in a frame, a thinner bay beside it, railings on both."""
     ashlar(b, "lhz_hqstone", -1.3, 2.7, -0.46, 0.46, 0.0, 5.85)  # the original's 0.5, less the frame's depth

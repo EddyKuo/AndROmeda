@@ -19,8 +19,9 @@ PICTURES.update({
 })
 builder.MATERIALS.update({"iz_guild_gate": (1, 0.95), "iz_guild_front": (1, 0.95)})
 builder.PLAIN.update({
-    "iz_blade": ((0.66, 0.67, 0.68), 0.38, 0.6), "iz_hilt_gold": ((0.60, 0.40, 0.10), 0.35, 0.8),
-    "iz_grip": ((0.16, 0.08, 0.04), 0.7, 0),
+    "iz_blade": ((0.66, 0.67, 0.68), 0.38, 0.6), "iz_hilt_gold": ((0.44, 0.215, 0.004), 0.6, 0),  # no metal: it would mirror the pale sky
+    "iz_grip": ((0.075, 0.032, 0.028), 0.75, 0), "iz_grip_edge": ((0.17, 0.075, 0.065), 0.7, 0),
+    "iz_rivet": ((0.26, 0.14, 0.05), 0.5, 0.2),
 })
 
 PLASTER = (1.02, 0.95, 0.80)
@@ -87,6 +88,8 @@ def board_slope(b, corners, seed, across):
     rng = random.Random(seed)
     a, c, d, f = (Vector(p) for p in corners)
     normal = (c - a).cross(f - a).normalized()
+    b.tint = toned(BOARDS, 0.35)
+    b.face("planks", [p[:] for p in (a, c, d, f)])  # what shows between the boards is a dark roof, not the sea
     for k in range(across):
         t0, t1 = k / across, (k + 1) / across - 0.004
         lift = normal * (0.05 + 0.035 * (k % 2))
@@ -113,6 +116,33 @@ def smooth(points, n=4):
     return out
 
 
+def slab(b, s, mat, outline, y0, y1, edge):
+    """A plate with its outline in (x, z) between y0 and y1, its edges cut off by `edge` and worn bright; s as in sword()."""
+    o = [Vector(p) for p in outline]
+    if sum(p.x * q.y - q.x * p.y for p, q in zip(o, o[1:] + o[:1])) < 0:
+        o.reverse()
+    n = len(o)
+    inner = []
+    for i in range(n):
+        d0, d1 = (o[i] - o[i - 1]).normalized(), (o[(i + 1) % n] - o[i]).normalized()
+        n0, n1 = Vector((-d0.y, d0.x)), Vector((-d1.y, d1.x))
+        inner.append(o[i] + (n0 + n1) * (edge / max(1 + n0.dot(n1), 0.4)))
+
+    def put(points):
+        b.face(mat, mirrored([tuple(v) for v in points], s))
+    b.tint = 1.0
+    put([(p.x, y0, p.y) for p in inner])
+    put([(p.x, y1, p.y) for p in reversed(inner)])
+    for i in range(n):
+        k = (i + 1) % n
+        put([(o[i].x, y1 - edge, o[i].y), (o[k].x, y1 - edge, o[k].y), (o[k].x, y0 + edge, o[k].y), (o[i].x, y0 + edge, o[i].y)])
+        if edge:
+            b.tint = 1.25
+            put([(o[i].x, y0 + edge, o[i].y), (o[k].x, y0 + edge, o[k].y), (inner[k].x, y0, inner[k].y), (inner[i].x, y0, inner[i].y)])
+            put([(inner[i].x, y1, inner[i].y), (inner[k].x, y1, inner[k].y), (o[k].x, y1 - edge, o[k].y), (o[i].x, y1 - edge, o[i].y)])
+            b.tint = 1.0
+
+
 def sword(b, s):
     """A curved sword leaning out over a wing, its edge inwards; s = 1 east, -1 west. Lines of the original."""
     edge = smooth([(10.88, 2.96), (7.47, 5.02), (4.21, 7.33), (2.27, 10.41), (1.99, 13.17), (2.37, 16.63)])
@@ -131,17 +161,30 @@ def sword(b, s):
             face = [r0[n], r0[m], r1[m], r1[n]]
             b.face("iz_blade", mirrored(face, s))
     guard = [(12.88, 4.64), (12.26, 5.14), (12.01, 4.37), (10.74, 2.81), (10.04, 2.40), (10.66, 1.90), (11.36, 2.31), (12.63, 3.87)]
-    grip = [(14.7, 0.0), (15.5, 1.0), (12.4, 3.6), (11.6, 2.5)]
-    for outline, mat, (y0, y1) in ((guard, "iz_hilt_gold", (-0.38, 1.10)), (grip, "iz_grip", (-0.2, 0.9))):
-        first = len(b.faces)
-        with b.within(Matrix.Translation((0, (y0 + y1) / 2, 0))):
-            b.extrude(mat, outline, y1 - y0)
-        if s < 0:
-            for i in range(first, len(b.faces)):
-                m, points, uvs, tint = b.faces[i]
-                b.faces[i] = (m, [Vector((-p.x, p.y, p.z)) for p in reversed(points)], uvs[::-1], tint)
-    for p, q in (((11.75, 2.95), (12.55, 3.85)), ((14.5, 0.3), (15.2, 1.1))):  # gold bands on the grip
-        b.beam("iz_hilt_gold", (s * p[0], 0.35, p[1]), (s * q[0], 0.35, q[1]), 1.25, 0.32)
+    slab(b, s, "iz_hilt_gold", guard, -0.38, 1.10, 0.09)
+    for x, z in ((12.36, 4.55), (10.62, 2.36)):  # a rivet in each arm of the guard, on both faces
+        ring = [(x + 0.13 * math.cos(k * math.pi / 4), z + 0.13 * math.sin(k * math.pi / 4)) for k in range(8)]
+        slab(b, s, "iz_rivet", ring, -0.44, 1.16, 0.04)
+    # The grip runs from the pommel p up to the guard: dark red wood in planks between lighter edges, gold at both ends.
+    p, q = Vector((15.11, 0.52)), Vector((11.97, 3.065))
+    along = (q - p).normalized()
+    side = Vector((-along.y, along.x)) * 0.665
+
+    def piece(mat, t0, t1, wide, y0, y1, edge, low=-1.0, high=1.0):
+        c0, c1 = p + (q - p) * t0, p + (q - p) * t1
+        slab(b, s, mat, [c0 + side * wide * low, c1 + side * wide * low, c1 + side * wide * high, c0 + side * wide * high],
+             y0, y1, edge)
+    piece("iz_grip", 0.05, 0.85, 0.94, -0.15, 0.89, 0.0)
+    for k in range(4):  # planks on the two broad faces, and on the two narrow ones
+        for y0, y1 in ((-0.185, -0.1), (0.84, 0.925)):
+            piece("iz_grip", 0.08, 0.82, 0.86, y0, y1, 0.02, k / 2 - 0.98, k / 2 - 0.52)
+        for low in (-1.02, 0.90):
+            piece("iz_grip", 0.08, 0.82, 0.97, -0.08 + 0.235 * k, 0.13 + 0.235 * k, 0.02, low, low + 0.12)
+    for low in (-1.03, 0.90):
+        for y0, y1 in ((-0.21, -0.09), (0.83, 0.95)):
+            piece("iz_grip_edge", 0.07, 0.83, 1.0, y0, y1, 0.03, low, low + 0.13)
+    piece("iz_hilt_gold", 0.0, 0.085, 1.08, -0.25, 0.99, 0.05)
+    piece("iz_hilt_gold", 0.80, 1.03, 1.08, -0.25, 0.99, 0.06)
 
 
 def porch(b):
@@ -185,6 +228,9 @@ def swordsman_guild(b):
         wall_run(b, flip(wing), EAVE)
         e, t = flip(eave), flip(top)
         for i in range(len(e) - 1):
+            b.tint = 0.3
+            b.face("roof_brown", [(*e[i], EAVE - 0.06), (*e[i + 1], EAVE - 0.06), (*t[i + 1], 7.82), (*t[i], 7.82)])  # under the tiles
+            b.tint = 1.0
             kit.tiles(b, "roof_brown", [(*e[i], EAVE), (*e[i + 1], EAVE), (*t[i + 1], 7.88), (*t[i], 7.88)], seed=30 + 10 * s + i)
         b.tint = (0.45, 0.33, 0.26)
         b.face("roof_brown", [(*p, 7.9) for p in t])

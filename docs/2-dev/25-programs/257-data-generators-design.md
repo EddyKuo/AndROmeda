@@ -408,6 +408,7 @@ flowchart LR
 | `build_job_paths.py` | 由轉職走查資料 `job_paths.json` 產生 [238](../23-story/238-job-paths.md) 的表 | `--check` |
 | `build_job_guide.py` | 由實機走查紀錄產生轉職圖文指南，入口在 [操作手冊](../../1-guide/README.md) | `--work DIR`（必填，`job_paths_case.py` 的輸出）、`--log` 只列出步驟、`--only 路徑,路徑` 只做部分 |
 | `job_guide_notes.py` | 上一支使用的手寫說明，不能單獨執行 | |
+| `check_readmes.py` | 檢查每個資料夾都有 README.md，而且寫到底下每個檔案 | `[--upstream DIR] [資料夾…]`。有缺就回傳 1 |
 | `check_urls.py` | 檢查外部網址，同一站的請求之間會停頓 | `--all` 加上封存文件。有頁面消失時回傳 1 |
 
 `build_job_paths.py` 讀 `dist/twro_text.tsv`，`build_job_guide.py` 還讀 `dist/ui_partials.tsv`，要先完成 §2.2 並複製到 `dist/`。
@@ -490,6 +491,7 @@ python tools/docs/build_index.py
 | `no_gemstone_case.py` | 免魔力礦石 NPC | `--client` `dist/ro_client.exe`、`--cwd` repo 根目錄、`--user` `skilltest1`、`--char-name` `SkillTest1`、`--char-id` `150008` | `--logins`（`1`）、`--reload`、`--no-hocus` |
 | `npc_links_case.py` | NPC 對話的連結 | `--user` `skilltest9`、`--char-id` `150017` | — |
 | `npc_markup_case.py` | NPC 對話的樣式標籤 | `--user` `skilltest1`、`--char-id` `150008` | — |
+| `npc_menu_scroll_case.py` | 很長的 NPC 選單可以捲動，最後一項點得到 | `--client`、`--cwd`、`--out` 必填 | `--user`、`--password`、`--char-id`、`--port`（`7900`）、`--appearance`（`dist/appearance_db.json`） |
 | `readme_shots_case.py` | README 圖片 | `--client` `dist/ro_client.exe` | `--server`（`build/ro_server` 的 Release 執行檔）、`--steps`（全部步驟）、`--publish`、`--drop` |
 | `scrollbar_case.py` | 捲軸拖曳 | `--user` `skilltest1`、`--char-id` `150008` | `--steps`（`bag,skill,shop`） |
 | `skill_case.py` | 單一技能從按鍵到特效的完整過程 | `--user` 必填、`--password` 必填、`--char-id` 必填 | `--packet-lengths`、`--skills`（`14:10`）、`--job`（`2`）、`--restore-job`（`4046`）、`--mob`（`1002`）、`--watch-s`（`4.0`）、`--mute` |

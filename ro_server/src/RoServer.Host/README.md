@@ -19,7 +19,7 @@ dotnet build ro_server/src/RoServer.Host -p:EnableMcp=false
 dotnet run --project ro_server/src/RoServer.Host -- --script-check --script-mode strict
 ```
 
-- 測試：`dotnet test ro_server/tests/RoServer.Integration.Tests --filter "FullyQualifiedName~ServerLifecycleTests|FullyQualifiedName~ServerStopTests|FullyQualifiedName~HostLifetimeTests"`（需要 Docker）。
+- 測試：`dotnet test ro_server/tests/RoServer.Integration.Tests --filter "FullyQualifiedName~ServerStartTests|FullyQualifiedName~ServerStopTests|FullyQualifiedName~HostLifetimeTests"`（需要 Docker）。
 
 ## 相關文件
 

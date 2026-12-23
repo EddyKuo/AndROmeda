@@ -1,4 +1,4 @@
-"""Small things on Payon's ground: tufts of grass, thickest where grass meets earth, and pebbles on the paths.
+"""Small things on the ground of Payon, Izlude and Rachel: tufts of grass, thickest where grass meets earth, and pebbles on the paths.
 
 Runs after ground.remake(), which leaves each splat material a picture of its weights (grass, earth, rock).
 Every tuft and pebble is its own node over a few shared meshes, so the viewer draws them instanced and the

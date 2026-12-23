@@ -1,4 +1,4 @@
-# 3D cities made in Blender (docs/2-dev/24-city/241-payon-city-plan.md).
+# 3D cities made in Blender (docs/2-dev/25-programs/255-ro-city-design.md).
 #   ro_city          reads a glTF city and draws it with OpenGL 3.3
 #   ro_city_viewer   shows one in a window
 #   ro_city_export   turns an original map into glTF, for Blender

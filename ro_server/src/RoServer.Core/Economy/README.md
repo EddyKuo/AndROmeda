@@ -23,7 +23,7 @@
 - 測試：
 
 ```bash
-dotnet test ro_server/tests/RoServer.Core.Tests --filter "FullyQualifiedName~M5SystemsTests|FullyQualifiedName~BarterTests|FullyQualifiedName~EconomyCommitTests"
+dotnet test ro_server/tests/RoServer.Core.Tests --filter "FullyQualifiedName~BankTests|FullyQualifiedName~CashShopTests|FullyQualifiedName~BarterTests|FullyQualifiedName~EconomyCommitTests"
 dotnet test ro_server/tests/RoServer.GameApi.Tests --filter "FullyQualifiedName~NpcMarketShopTests"
 dotnet test ro_server/tests/RoServer.Integration.Tests --filter "FullyQualifiedName~EconomyTests|FullyQualifiedName~BarterWireTests"
 ```

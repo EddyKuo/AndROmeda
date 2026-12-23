@@ -2,6 +2,8 @@
 
 用 SDL3 和 OpenGL 3.3 寫的 RO 用戶端（`ro_client.exe`）。可以離線逛地圖，也可以連上 rAthena 或 `ro_server` 登入、打怪、施法、交易。讀檔和封包交給 `ro_core`，這裡負責畫面、輸入、遊戲狀態和介面。協定固定為 `PACKETVER` 20260219。
 
+![在 3D 重製的艾爾貝塔裡玩](../docs/images/play_alberta.jpg)
+
 ## 內容
 
 - `src/`：原始碼，依功能分資料夾，見 [src/README.md](src/README.md)。

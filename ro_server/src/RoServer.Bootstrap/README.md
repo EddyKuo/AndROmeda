@@ -14,6 +14,7 @@
 - `ContentSetup.cs`、`ContentSetup.Plugins.cs` — 把 C# 內容和外掛宿主接到遊戲世界。
 - `M5Setup.cs` — 成就、商城、銀行、氏族、婚姻等系統的接線。
 - `ItemScriptBridge.cs`、`CharVariablesBridge.cs`、`VariableStoreBridge.cs` — 讓 `Core` 透過自己的介面用到腳本層（物品腳本、角色變數、Game API 的變數群組）。
+- `RoServer.Bootstrap.csproj` — 專案檔：引用 `RoServer.Core`、`RoServer.GameApi`、`RoServer.Protocol`、`RoServer.Scripting`、`RoServer.Content`、`RoServer.Npcs`，不引用任何模組。
 
 ## 從哪裡開始看
 
@@ -29,7 +30,7 @@
 
 ```bash
 dotnet test ro_server/tests/RoServer.Architecture.Tests
-dotnet test ro_server/tests/RoServer.Integration.Tests --filter "FullyQualifiedName~ServerConfigTests|FullyQualifiedName~ModuleLoaderTests|FullyQualifiedName~HostLifetimeTests|FullyQualifiedName~ServerLifecycleTests"
+dotnet test ro_server/tests/RoServer.Integration.Tests --filter "FullyQualifiedName~ServerConfigTests|FullyQualifiedName~ModuleLoaderTests|FullyQualifiedName~HostLifetimeTests|FullyQualifiedName~RequiredTasksTests|FullyQualifiedName~ServerStartTests"
 ```
 
 整合測試需要 Docker（Testcontainers 會開 PostgreSQL）。

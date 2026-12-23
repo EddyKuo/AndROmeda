@@ -60,7 +60,7 @@ def gable(b, x, profile, facing):
 
 
 # Not in use: next to the refined original (wood bands, white-rimmed barrel gables, grey-blue slate) this one
-# reads plainer and too blue (shots/sheet_day.jpg). Kept to finish later.
+# reads plainer and too blue. Kept to finish later.
 def town_house(b):
     """민가01, 24 by 24 cells and 23 high. The main block runs east-west with a curved mansard; a lower wing reaches
     south on the west; a porch with an open stair on the east; a dormer on the crest and a chimney on the wing."""

@@ -4,12 +4,14 @@
 
 ## 內容
 
-- `grf_tool.cpp`：`ro_grf_tool`，列出、解出、打包 GRF，列出地圖材質。
-- `lub_dump.cpp`：`ro_lub_dump`，把編譯過的 Lua 5.1 資料表轉成 JSON。
-- `connect_test.cpp`：`ro_connect_test`，不開畫面，登入到進地圖，統計收到的封包。
-- `appearance_audit.cpp`：`ro_appearance_audit`，檢查外觀表裡的角色和物品能不能畫出來。
-- `connect_timing.hpp`：`ro_connect_test` 的純函式，獨立出來讓 `tools/tests/` 不需要伺服器也能測。
-- `utf8_args.hpp`：Windows 上用 `GetCommandLineW` 取得原始參數再轉成 UTF-8，避免韓文的 GRF 路徑在進到程式前就遺失。
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `grf_tool.cpp` | `ro_grf_tool` 的子命令：`info`、`list`、`verify`（檢查內容能不能解開）、`extract`、`pack`（資料夾或清單打包成 GRF）、`replace`（只把指定檔案寫進既有 GRF）、`undo`（收回上一次 `replace`）、`map-textures`（列出或解出地圖用到的材質） |
+| `lub_dump.cpp` | `ro_lub_dump`：在限制指令數和記憶體的 Lua 5.1 裡執行 `.lub`，把資料表轉成 JSON。非 ASCII 字串以原始位元組輸出，由讀取的腳本決定編碼。`--record` 記下函式呼叫 |
+| `connect_test.cpp` | `ro_connect_test`：不開畫面，登入、選角、進地圖並停留一段時間，統計收到的封包，可以重複連線 |
+| `appearance_audit.cpp` | `ro_appearance_audit`：確認外觀表用到的 SPR／ACT／PAL 都能解析，每個職業和性別在八個方向都畫得出來，每個物品至少有一個職業能顯示 |
+| `connect_timing.hpp` | `ro_connect_test` 的接收期限和整數參數解析，獨立出來讓 `tools/tests/` 不需要伺服器也能測 |
+| `utf8_args.hpp` | Windows 上用 `GetCommandLineW` 取得原始參數再轉成 UTF-8，避免韓文的 GRF 路徑在進到程式前就遺失 |
 
 `ro_map_survey` 和 `ro_map_media_scan` 不在這裡，它們和 `ro_core` 一起建。
 

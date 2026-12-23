@@ -4,10 +4,43 @@
 
 ## 內容
 
-- 核心：`ApiCore.cs`（`ApiVersion`、`Caller`、`CallerKind`、`McpLevel`、`CallContext`、`ResultCode`、`ApiResult`）、`Values.cs`（`PlayerInfo`、`MapPosition`、`ItemInfo` 等不可變值）、`Permissions.cs`（`"Group.Operation"` 權限表）、`Transport.cs`（呼叫傳輸和 JSON 往返驗證）、`Constants.cs`（呼叫時要傳的 rAthena 編號）。
-- 總入口：`Operations.cs`（`IGameApi` 和對話、玩家、移動、背包、管理、魔物、世界、狀態、NPC、廣播等群組）。
-- 各系統群組：`Units*.cs`、`Skills*.cs`、`Social.cs`、`Guilds.cs`、`Castles.cs`、`Market.cs`、`ItemUi*.cs`、`QuestsStorage.cs`、`Instances.cs`、`Companions.cs`、`Pets.cs`、`PvpBattle.cs`、`M5Systems.cs`、`Variables.cs`、`MonsterTemplate.cs`。
-- 事件與擴充：`Events.cs`（`IGameEvents` 和事件 record）、`Content.cs`（C# 內容的註冊介面 `IContentModule`、`IContentRegistry`）、`Plugins.cs`（L2 外掛 `IRoPlugin`、`IPluginContext`）。
+### 共用
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `ApiCore.cs` | 版本 `ApiVersion`、呼叫者（`Caller`、`CallerKind`、`McpLevel`）、`CallContext`、結果 `ResultCode` 與 `ApiResult` |
+| `Permissions.cs` | `"Group.Operation"` 權限表：哪一種呼叫者可以用哪個操作 |
+| `Values.cs` | `PlayerInfo`、`MapPosition`、`ItemInfo` 等不可變值 |
+| `Constants.cs` | 呼叫時要傳的 rAthena 編號（地圖旗標、權限） |
+| `Transport.cs` | 呼叫傳輸，以及參數能否轉成 JSON 再轉回來的驗證 |
+| `Events.cs` | `IGameEvents` 和事件：登入、登出、進地圖、死亡、擊殺、升級、鑑定道具、單位走到定點、戰場開始等 |
+| `Content.cs` | C# 內容的註冊介面 `IContentModule`、`IContentRegistry` |
+| `Plugins.cs` | 外掛介面 `IRoPlugin`、`IPluginContext` 與鍵值儲存 `IPluginStore` |
+| `RoServer.GameApi.csproj` | 專案檔，沒有任何引用 |
+
+### 操作
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `Operations.cs` | 總入口 `IGameApi`，以及對話、玩家、移動、背包、管理、魔物、世界、狀態、NPC、公告等群組 |
+| `Skills.cs`、`Skills.Gm.cs` | 給技能、轉職、狀態、氣彈；後者是 GM 指令用的任務技能、冷卻、外觀選項、騎乘 |
+| `Units.cs` | 腳本單位指令用的操作：經驗、進度條、單位資料、變身、音效、隊伍傳送、NPC 走動、商店更新等 |
+| `Units.Misc.cs` | 換外觀、造型師、名聲點數、重置、修理、頭飾特效、限時加成等 |
+| `Units.Gm.cs` | GM 指令用的自動撿取、變身與視窗 |
+| `MonsterTemplate.cs` | 一種魔物的資料庫內容 |
+| `QuestsStorage.cs` | 任務與倉庫 |
+| `Instances.cs` | 副本 |
+| `Social.cs` | 隊伍與好友 |
+| `Guilds.cs` | 公會 |
+| `Castles.cs` | 公會城與攻城戰 |
+| `PvpBattle.cs` | 決鬥、戰場、NPC 等待室 |
+| `M5Systems.cs` | 成就、商城、銀行、氏族、結婚與收養 |
+| `Market.cs` | 手推車、擺攤、收購、離線擺攤、商店搜尋、信箱、精煉 |
+| `ItemUi.cs` | 道具視窗群組的總介面 `IItemUiApi` |
+| `ItemUi.Enchant.cs`、`ItemUi.Reform.cs`、`ItemUi.Laphine.cs`、`ItemUi.Roulette.cs`、`ItemUi.RandomOption.cs` | 附魔與品階、改造、拉芬、輪盤、隨機屬性 |
+| `Companions.cs` | 生命體與傭兵 |
+| `Pets.cs` | 寵物 |
+| `Variables.cs` | 腳本變數的讀寫 |
 
 ## 從哪裡開始看
 

@@ -24,13 +24,25 @@ Python：
 
 ## 怎麼用
 
+| 子指令 | 輸入 | 做什麼 |
+| --- | --- | --- |
+| `play <劇本>` | `--host`、`--port`、`--user`、`--password`、`--char`，部分劇本另有 `--npc`、`--choices`、`--say` 等 | 一個角色照劇本玩一次。劇本有 `enter`、`walk`、`chat`、`npc_dialog`、`shop`、`attack_poring`、`npc`、`hold`、`gm`、`steps` |
+| `economy` | `--users A,B`、`--steps trade,storage,vend,mail,walk`、`--kill-in`、`--kill-round`、`--mcp-info` | 兩個角色互相交易、存倉庫、擺攤、寄信，也可以在指定的寫入時讓伺服器當掉 |
+| `crawl` | `--targets` 列出 NPC | 走訪 NPC 的每個選項 |
+| `walk` | `--walks` 指定走查檔；要隊友、旁人或女性角色的任務用 `--party-users`、`--crowd-users`、`--female-user` | 照走查檔走完任務 |
+| `list` | 無 | 列出劇本 |
+
+`play` 在標準輸出印一行 JSON 結果。結束碼 0 是成功，1 是失敗，2 是參數錯誤。
+
+Python 腳本：
+
 ```powershell
 python ro_server/tools/RoServer.Diff/diff_run.py --scenarios enter    # 只比一個劇本
 python ro_server/tools/RoServer.Diff/diff_run.py --compare-only <資料夾>   # 對舊記錄重新比對，不開伺服器
 python ro_server/tools/RoServer.Diff/conformance.py --only getitem
 ```
 
-`diff_run.py` 需要 `server/docker-compose.yml` 的 rAthena 開著，沒開時結束碼是 3（略過）；`conformance.py` 會自己開比對用的 rAthena。`diff_run.py` 和 `conformance.py` 共用資料庫 `ro_diff`，不能同時跑。
+`diff_run.py` 需要 `server/docker-compose.yml` 的 rAthena 開著，沒開時結束碼是 3（略過）；`conformance.py` 會自己開比對用的 rAthena。`diff_run.py` 和 `conformance.py` 共用資料庫 `ro_diff`，不能同時跑。`side_by_side.py` 必填 `--tag`（這次的名稱）和 `--at`（角色的起始地圖、座標和群組），`--names` 是要並排的封包。
 
 ## 怎麼修改
 

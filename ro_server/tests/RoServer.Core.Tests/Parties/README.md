@@ -6,7 +6,7 @@
 
 - `PartyTests.cs` — 隊伍、經驗均分、掉寶分配、好友、聊天室。
 - `PartyInstanceTests.cs` — 隊伍和副本，以及腳本指令背後的隊伍操作。
-- `PartyBoundAndLockTests.cs` — 隊伍綁定道具、禁止改隊伍的地圖、邀請順序。
+- `PartyBoundAndLockTests.cs` — 隊伍綁定道具、禁止改隊伍的地圖、邀請順序，以及寫信時收到交易邀請怎麼回覆。
 
 ## 怎麼修改
 

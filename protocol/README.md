@@ -4,11 +4,11 @@ client 和 server 共用的封包定義，以 PACKETVER 20260219 為準。C++（
 
 ## 內容
 
-- `packets.yaml`：封包的名稱、編號、長度和欄位。欄位型別的寫法在檔案開頭。
+- `packets.yaml`：封包的名稱、編號、長度、方向和欄位，目前 636 個，涵蓋登入、角色、地圖三個伺服器。欄位型別的寫法在檔案開頭。
 - `packet_lengths_20260219.txt`：rAthena 在這個 PACKETVER 用的封包長度，一行一個 `0xID 長度`，`-1` 是變動長度。由 `tools/datagen/gen_packet_lengths.py` 產生，`ro_client`、`ro_connect_test`、`ro_server` 都會讀。
 - `packet_lengths_vs_robrowser.tsv`：上面那份長度表和 roBrowserLegacy 長度表的每一筆差異，以及差異的種類。
 - `diff_rules.yaml`：比對兩個 server 封包紀錄時的規則，由 `ro_server/tools/RoServer.Diff/diff_run.py` 讀取。每條規則都寫了理由。
-- `vectors/`：每個封包的測試向量，見 [vectors/README.md](vectors/README.md)。
+- `vectors/`：每個封包的測試向量（`*.bin`、`*.json`），見 [vectors/README.md](vectors/README.md)。
 
 ## 從哪裡開始看
 

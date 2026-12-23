@@ -4,15 +4,39 @@ client 的技能實測、特效掃描、重構前後比對，以及規則檢查�
 
 ## 內容
 
-- 技能實測：`skill_sweep_list.py`（列出每個職業的技能和前置需求）、`skill_sweep.py`（啟動 client 逐一施放，子命令 `run`、`report`、`case-report`）、`skill_sweep_parallel.py`（多個帳號同時測再合併）、`skill_ledger.py`（合併歷次結果，只列出需要重測的技能）、`skill_cases_compare.py`（列出在 rAthena 通過、在 `ro_server` 沒通過的案例）。
-- 特效：`effect_scan.py`（離線播放每個特效，依畫面變化分類）、`effect_paths_scan.py`（找出特效用到但 GRF 裡沒有的檔案）。
-- 重構前後比對：`refactor_baseline.py`，`record` 保存固定情境的截圖和紀錄，`compare` 比較兩次結果。
-- 規則檢查：`check_packet_lengths.py`（封包長度表格式、和 `packets.yaml` 一致、和 roBrowserLegacy 的差異都已登記）、`check_render_no_send.py`（繪製程式不能送封包）。
-- 自我測試：`test_datagen_parsers.py`、`test_build_map_npcs.py`、`test_build_hd_pack.py`、`test_refactor_baseline.py`、`test_test_backend.py`。
+### 技能與特效實測
+
+| 腳本 | 用途 | 輸出 |
+| --- | --- | --- |
+| `skill_sweep_list.py` | 由外觀表和 rAthena 技能資料庫列出每個職業的技能、目標種類和前置需求，共用技能只測一次 | `skill_list.tsv` |
+| `skill_sweep.py` | 啟動 client 逐一施放並分類結果，中途停掉會接著跑。子命令 `run`、`report`、`case-report` | `raw.tsv`、`results.tsv` 或 `cases.tsv`、截圖 |
+| `skill_sweep_parallel.py` | 用多個帳號同時測，再合併成一份結果 | 同上 |
+| `skill_ledger.py` | 合併歷次結果，`--retest` 只印出沒測過或修過之後要重測的技能 | 總帳 TSV、Markdown |
+| `skill_cases_compare.py` | 列出在 rAthena 通過、在 `ro_server` 沒通過的案例 | 比較 TSV |
+| `effect_scan.py` | 離線播放每個特效，依畫面變化分成畫得出、沒畫出、缺檔、未支援 | 每個特效一列的 TSV |
+| `effect_paths_scan.py` | 找出特效用到但 GRF 裡沒有的檔案 | 缺檔 TSV |
+
+### 比對與規則檢查
+
+| 腳本 | 用途 | CTest 名稱 |
+| --- | --- | --- |
+| `refactor_baseline.py` | `record` 保存固定情境的截圖和紀錄，`compare` 比較兩次結果，確認整理程式沒有改變行為 | － |
+| `check_packet_lengths.py` | `table`：長度表格式，和 `packets.yaml` 一致。`robrowser`：和 roBrowserLegacy 的差異都已登記 | `ro_packet_lengths`、`ro_packet_lengths_vs_robrowser` |
+| `check_render_no_send.py` | `ro_client/src/render/` 的繪製程式不能送封包 | `ro_render_no_send` |
+
+### 自我測試
+
+| 腳本 | 測什麼 | CTest 名稱 |
+| --- | --- | --- |
+| `test_datagen_parsers.py` | `tools/datagen` 的解析函式：非 ASCII 的 Lua 鍵、排序、JavaScript 註解與字串 | `ro_datagen_parsers_selftest` |
+| `test_build_map_npcs.py` | `build_map_npcs.py`：腳本載入順序、傳點、複製與隱藏的 NPC、首領 | `ro_build_map_npcs_selftest` |
+| `test_build_hd_pack.py` | `build_hd_pack.py`：鏤空暗邊、快取鍵、縮成兩倍 | `ro_build_hd_pack_selftest` |
+| `test_refactor_baseline.py` | `refactor_baseline.py compare` 抓得到缺少、當掉、逾時的情境 | `ro_refactor_baseline_selftest` |
+| `test_test_backend.py` | 情境腳本用的資料備份與還原 `test_backend.py` | 沒有登記 |
 
 ## 從哪裡開始看
 
-[257 §9](../../docs/2-dev/25-programs/257-data-generators-design.md) 有流程圖和每支腳本的參數。技能測試的做法和結果在 432 技能自動實測（未公開）。
+[257 §9](../../docs/2-dev/25-programs/257-data-generators-design.md) 有流程圖和每支腳本的參數。技能測試從 `skill_sweep_list.py` 和 `skill_sweep.py` 開頭的說明看起。
 
 ## 怎麼修改
 

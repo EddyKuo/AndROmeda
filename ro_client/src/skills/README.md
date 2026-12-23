@@ -4,14 +4,16 @@
 
 ## 內容
 
-- `skill_reach.hpp`：技能超出射程時先走到哪裡；射程算法和伺服器一致（直線距離減 0.1 再取整數）。
-- `skill_flow.*`：技能封包的傷害、治療數字和失敗訊息。
-- `status_icons.*`：主角的狀態圖示欄。
-- `skill_hit_effects.*`：技能特效相對傷害封包的播放時機，以及弓的普通攻擊時機。
-- `skill_action.*`：單位用技能命中時播的動作；`skill_action_table.inc` 是產生檔。
-- `cast_cancel.*`：被打斷的詠唱。
-- `cooldowns.*`：技能和物品的冷卻，給圖示上的冷卻扇形用。
-- `homun_ai.*`：client 端的簡單生命體 AI。
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `skill_reach.hpp` | 技能超出射程時先走到哪一格；射程算法和伺服器一致（直線距離減 0.1 再取整數） |
+| `skill_flow.*` | 技能封包帶來的傷害與治療數字（顏色、時間、多段顯示）、施法姿勢、失敗訊息 |
+| `skill_hit_effects.*` | 施放、命中前、命中時的特效各在什麼時候播，以及弓的普通攻擊時機 |
+| `skill_action.*`、`skill_action_table.inc` | 單位用技能命中時播的動作；後者是產生檔，每個技能一列 |
+| `cast_cancel.*` | 詠唱被打斷時，移除施法圈、鎖定框等還在播的效果 |
+| `cooldowns.*` | 記錄技能和物品的冷卻，算出圖示上深色扇形要遮多少 |
+| `status_icons.*` | 畫面右上的狀態圖示：排列位置、剩餘時間的扇形、滑鼠停留時的說明 |
+| `homun_ai.*` | client 端的簡單生命體 AI，決定何時攻擊、追哪個目標，預設關 |
 
 封包處理在 `../net/online_skills.cpp`，動作時間軸在 `../world/actor_motion.*`。
 

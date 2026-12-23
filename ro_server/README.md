@@ -2,6 +2,12 @@
 
 用 C# 寫的 RO 伺服器。login、char、map 三個服務在同一個程式裡，資料存在 PostgreSQL，遊戲資料和 NPC 腳本在啟動時直接讀 rAthena 的檔案（Renewal），封包版本是 `PACKETVER 20260219` Main。這個資料夾放伺服器的全部 C# 程式、測試、測試工具、資料庫遷移和設定。
 
+用 `ro_client` 連上去的畫面，左邊是在城裡，右邊是和 NPC 對話：
+
+| 普隆德拉 | NPC 選單 |
+| --- | --- |
+| ![普隆德拉](../docs/images/hud.jpg) | ![NPC 選單](../docs/images/npc_menu.jpg) |
+
 ## 內容
 
 | 名稱 | 用途 |
@@ -10,6 +16,7 @@
 | `Directory.Build.props` | 所有專案共用的設定：`net10.0`、`Nullable`、警告當錯誤、輸出到 `build/ro_server/` |
 | `Directory.Packages.props` | 集中管理 NuGet 套件版本 |
 | `global.json` | 固定 .NET SDK 10.0.405，`rollForward: latestFeature` |
+| `.gitignore` | 不進 git 的建置輸出（`bin/`、`obj/`） |
 | `src/` | 伺服器本體，12 個專案（見下表） |
 | `tests/` | xUnit 測試專案、golden trace、腳本一致性測試用的 NPC |
 | `tools/` | `ro_proxy`、`ro_diff`、`ro_bot`、共用函式庫 `RoServer.Tooling`、閘門腳本 `gate/`、搬角色用的 `copy_rathena_char.py` |
@@ -42,7 +49,8 @@
 1. [258 ro_server 設計](../docs/2-dev/25-programs/258-ro-server-design.md)：為什麼做成這樣、資料怎麼流、重要型別在哪個檔。
 2. `src/RoServer.Host/Program.cs`：命令列和組裝的入口。
 3. `src/RoServer.Core/World/MapActor.cs`、`GameWorld.cs`：一張地圖一個佇列的執行緒模型，其他程式都建立在這上面。
-4. 想改什麼就看 [225 擴充手冊](../docs/2-dev/22-server/225-how-to-extend.md) 對應的那一節。
+4. 找某個遊戲功能的程式：[src/README.md](src/README.md) 的「遊戲功能在哪裡」列出每個功能的規則、封包、存檔和測試檔。
+5. 想改什麼就看 [225 擴充手冊](../docs/2-dev/22-server/225-how-to-extend.md) 對應的那一節。
 
 ## 建置、測試、執行
 

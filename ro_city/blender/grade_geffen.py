@@ -2,7 +2,7 @@
 
 python grade_geffen.py MADE FOLDER
 
-MADE is a copy of E:/ro-city/textures/made, whose photographs (roof_slate, castle_stone, blocks) come from Poly Haven
+MADE is a copy of the pictures all towns share, README.md, whose photographs (roof_slate, castle_stone, blocks) come from Poly Haven
 (textures.json); FOLDER is where the new pictures go, usually the same copy. Each one is the photograph turned grey
 and coloured like the original picture it replaces, measured on Geffen's own pictures, then aged a little:
 broad patches and rain runs. Nothing new is downloaded. Needs Pillow only; the same input gives the same pictures.

@@ -2,13 +2,61 @@
 
 OpenGL 3.3 繪圖：地圖、單位、特效的繪製入口、文字、介面貼圖、後處理和超取樣。
 
+| 關閉 HD-2D | 開啟 HD-2D |
+| --- | --- |
+| ![關閉](../../../docs/images/hd2d_off.jpg) | ![開啟](../../../docs/images/hd2d_on.jpg) |
+
 ## 內容
 
-- 基礎：`gl.hpp`／`.cpp`（建在 `SDL_GL_GetProcAddress` 上的 OpenGL 3.3 core 載入器）、`math.hpp`（4×4 矩陣）、`text.hpp`／`.cpp`（用 stb_truetype 畫 UTF-8 文字）。
-- 地圖：`map_renderer.*`（`ro::MapScene` 的地表、光照圖、模型批次）、`map_model_animation.cpp`、`map_effect_model.cpp`、`map_unit_model.cpp`、`map_water.*`、`map_fog.*`（依 `fogparametertable.txt`）、`map_occluder_fade.*`（淡化擋住角色的模型）、`map_city.*`（有 `.glb` 時改畫 3D 城市，見 `ro_city`）。
-- 每格的繪製：`render_world.cpp`（世界）、`render_effects.cpp`、`render_effects_procedural.cpp`（特效）、`render_overlays.cpp`（名字、HP 等）、`render_windows.cpp`（視窗的繪製順序）。
-- 單位：`entity_shadow.*`（地面影子）、`sprite_filter.hpp`、`sprite_filter_gl.hpp`（人物最近點或平滑取樣）、`str_layout.hpp`（STR 特效圖相對單位或格子的位置）。
-- 畫質：`post_process.*`（景深、光暈、調色等）、`dof_math.hpp`、`supersample.*`、`supersample_plan.hpp`（超取樣的純計算部分）、`graphics_option.*`、`graphics_option_window.cpp`、`graphics_option_tables.hpp`、`gpu_timer.*`（`--gpu-timing`）。
+### 基礎
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `gl.hpp`、`gl.cpp` | 載入 OpenGL 3.3 core 的函式（經由 `SDL_GL_GetProcAddress`） |
+| `math.hpp` | 4×4 矩陣、投影、法線矩陣 |
+| `text.hpp`、`text.cpp` | 用 stb_truetype 把 UTF-8 文字畫成圖 |
+
+### 地圖
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `map_renderer.*` | 地圖的地表、光照圖、模型批次、單位看板圖和介面貼圖 |
+| `map_model_animation.cpp` | RSM 模型的網格；有關鍵影格的模型（例如風車）依地圖時間換姿勢 |
+| `map_water.*` | 水面：波浪起伏、32 張貼圖輪播、多個水域各自設定 |
+| `map_fog.*` | 依 `fogparametertable.txt` 替每張地圖加上遠處的霧 |
+| `map_occluder_fade.*` | 把擋在鏡頭和主角之間的模型變淡 |
+| `map_city.*` | 地圖有對應的 `.glb` 時，在背景讀取 3D 重製城市並取代原本的地表、模型和水 |
+| `map_effect_model.cpp` | 用 RSM 模型做的特效，例如獵人的陷阱 |
+| `map_unit_model.cpp` | 用 GR2 3D 模型顯示的單位 |
+
+### 每格的繪製順序
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `render_world.cpp` | 地圖、看板圖、手推車、單位、水面 |
+| `render_effects.cpp` | 技能特效、光環、氣彈和對應的音效 |
+| `render_effects_procedural.cpp` | 把程式繪製的特效接進特效迴圈和單位繪製 |
+| `render_overlays.cpp` | 天氣與全螢幕狀態效果、名字與血條、左上角資訊、FPS、滑鼠游標 |
+| `render_windows.cpp` | 小地圖、所有視窗、物品說明框 |
+
+### 單位與特效的輔助計算
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `entity_shadow.*` | 單位腳下的影子 |
+| `sprite_filter.hpp`、`sprite_filter_gl.hpp` | 人物圖用最近點還是平滑取樣（Alt+F10）；前者是計算，後者上傳貼圖 |
+| `str_layout.hpp` | STR 特效圖要對在單位腳下或格子上的哪個位置 |
+
+### 畫質選項
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `graphics_option.*` | 全部畫面設定值、存取，以及 `/graphics`、`/smooth`、`/element`、`/city` 指令 |
+| `graphics_option_window.cpp`、`graphics_option_tables.hpp` | 「畫面設定」視窗，以及開關與滑桿的對照表 |
+| `post_process.*` | 後處理：光暈、模糊、FXAA、CAS 銳化、卡通線條、鮮豔度、景深、色調映射、調色、暗角 |
+| `dof_math.hpp` | 景深的模糊量計算 |
+| `supersample.*`、`supersample_plan.hpp` | 超取樣：以 1.5、2、3 倍解析度繪製再縮回；後者是尺寸、濾鏡、何時重建緩衝的純計算 |
+| `gpu_timer.*` | `--gpu-timing`：量場景與後處理的 GPU 時間 |
 
 ## 從哪裡開始看
 

@@ -9,6 +9,8 @@
 | 353 | [自動鎖定](353-target-snap.md) | 技能瞄準與點擊靠近目標時自動吸附（`/snap`、`/itemsnap`） |
 | 354 | [快捷鍵對照表](354-hotkeys.md) | 所有按鍵與自訂方式 |
 
+![GPS 帶著角色走](../../images/gps.jpg)
+
 ## 從哪裡開始看
 
 想知道有哪些按鍵看 354。GPS 用到的地圖連線資料由 `tools/datagen/build_world_info.py` 產生，說明在 351。

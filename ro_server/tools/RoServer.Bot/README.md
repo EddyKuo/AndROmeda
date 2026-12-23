@@ -21,6 +21,22 @@ $srv = 'build/ro_server/bin/RoServer.Host/Release/net10.0/ro_server.exe'
 & 'build/ro_server/bin/RoServer.Bot/Release/net10.0/ro_bot.exe' --port 7900 --bots 50
 ```
 
+常用選項（完整清單看 109 §5）：
+
+| 選項 | 作用 | 預設 |
+| --- | --- | --- |
+| `--host`、`--port`、`--char-port`、`--map-port` | 目標伺服器。後兩個留 0 就用伺服器回答的連接埠 | `--port 7900` |
+| `--bots`、`--prefix`、`--first`、`--password` | 幾個機器人，帳號是前綴加編號 | 50 個，前綴 `bot`，從 1 開始 |
+| `--ramp-ms`、`--duration`、`--action-ms` | 每個登入隔多久、玩幾秒、兩個動作隔多久 | 50、60、1000 |
+| `--warp`、`--no-warp`、`--no-gm` | 進場後傳送到哪張地圖；不傳送；完全不用 GM 指令 | `prt_fild08` |
+| `--chaos-seconds`、`--disconnect-pct`、`--warpkill-pct`、`--storms`、`--settle-seconds` | 混亂階段：隨機斷線、傳送途中斷線、全部同時斷線再重連，以及重連的等待上限 | `--chaos-seconds 0`，不做 |
+| `--hold-seconds` | 有做混亂測試時，在玩完和混亂後各多停幾秒，給外部腳本讀記憶體 | 0 |
+| `--bg-queue`、`--bg-setup` | 讓機器人報名這個戰場；報名前先下的 GM 指令 | 無 |
+| `--mcp-info`、`--sample-seconds` | 從哪個 MCP 資訊檔讀伺服器的數字、多久讀一次 | `build/ro_server_mcp.json`、5 |
+| `--json` | 把報告另存成 JSON | 不存 |
+
+每個機器人都進得去、結束時還在線上，而且混亂後都回得來，結束碼才是 0，其他情況是 1。
+
 用數字門檻判斷有沒有退步的是 `tools/gate/g6_load.py`（閘門 `G6`），它會自己開一台 ro_server、建帳號、跑 `ro_bot`。
 
 ## 怎麼修改

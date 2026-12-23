@@ -4,11 +4,28 @@
 
 ## 內容
 
-- 攻擊流程：`Combat.cs`（普攻請求、攻擊計時器、套用傷害）、`BattleUnits.cs`（把玩家能力值包成戰鬥用的單位）、`BattleContract.cs`（戰鬥各部分共用的型別）。
-- 傷害公式：`WeaponAttack.cs`（普攻與武器技能）、`MagicAttack.cs`（魔法傷害與治癒量）、`MiscAttack.cs`（其他類傷害）、`SkillDamageAdjust.cs`（`skill_damage_db` 與地圖旗標的倍率）、`StatusDamage.cs`（狀態異常對傷害的影響）。
-- 物品與反射：`MagicCardFix.cs`、`ItemDefense.cs`、`ItemDrain.cs`、`ItemVanish.cs`、`MagicReflect.cs`。
-- 死亡與保護：`DeathRevive.cs`（死亡時的復活效果）、`WarpInvincibility.cs`（剛出現在地圖上的短暫無敵）。
-- 戰鬥場合：`Pvp.cs`、`WoeBattle.cs`（攻城地圖和守護者的目標規則）、`Duels.cs`、`Battlegrounds.cs`、`BattlegroundQueue.cs`。
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `Combat.cs` | 普攻：攻擊請求、攻速計時、命中後延遲扣血、死亡 |
+| `BattleUnits.cs` | 把玩家的能力值包成計算用的戰鬥單位 |
+| `BattleContract.cs` | 戰鬥各部分共用的型別 |
+| `WeaponAttack.cs` | 普攻與武器技能的傷害、命中、迴避、爆擊與武器類被動加成 |
+| `MagicAttack.cs` | 魔法技能傷害與治癒量 |
+| `MiscAttack.cs` | 不屬於物理或魔法的傷害（陷阱、獵鷹等） |
+| `MagicCardFix.cs` | 裝備與卡片對魔法傷害的加減 |
+| `SkillDamageAdjust.cs` | 依技能傷害表與地圖旗標調整單一技能的傷害 |
+| `StatusDamage.cs` | 狀態異常對傷害的增減與格擋 |
+| `ItemDefense.cs` | 裝備讓物理、魔法或其他傷害減免或無效 |
+| `ItemDrain.cs` | 裝備攻擊時吸取 HP、SP |
+| `ItemVanish.cs` | 裝備攻擊時讓目標依比例損失 HP、SP |
+| `MagicReflect.cs` | 把單體魔法反射給施放者 |
+| `DeathRevive.cs` | 死亡當下自動復活的狀態（凱易哲、終極犧牲） |
+| `WarpInvincibility.cs` | 換地圖後短暫的無敵時間 |
+| `Pvp.cs` | PvP 地圖的屬性、排名、積分與重生 |
+| `WoeBattle.cs` | 攻城戰地圖上的目標與傷害規則：守護者、華麗金屬、同盟 |
+| `Duels.cs` | `@duel` 決鬥：邀請、接受、離開，只能打同場的人 |
+| `Battlegrounds.cs` | 戰場隊伍：建立、加入、計分、重生點、隊伍頻道與小地圖 |
+| `BattlegroundQueue.cs` | 戰場報名佇列：個人、隊伍、公會報名，等待視窗與開場 |
 
 ## 從哪裡開始看
 

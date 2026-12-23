@@ -4,10 +4,49 @@
 
 ## 內容
 
-- 能力值：`StatusCalcPort.cs`（整合職業、裝備、卡片、精煉、隨機屬性、附魔、狀態異常，算出最終能力值）、`StatusNotify.cs`（重算並通知 client 有變的數值）、`StatPoints.cs`、`ScriptStats.cs`、`ApPort.cs`（四轉的 AP）。
-- 狀態異常：`StatusChange.cs`（`Sc` 編號、`StatusChanges` 容器、開始／計時／結束）、`StatusChangeCalc.cs`（狀態對能力值的影響）、`StatusDisabled.cs`、`StatusMapChange.cs`、`ScDisplay.cs`、`ScData.cs`（登出保存）。
-- 物品 bonus：`BonusPort.cs`（`bonus`～`bonus5` 寫入哪個欄位）、`AutoBonus.cs`、`BonusScripts.cs`（`bonus_script`）、`ItemCombos.cs`。
-- 經驗與其他：`Experience.cs`（經驗、升級、死亡懲罰）、`NaturalHeal.cs`、`WeightStatus.cs`、`Manner.cs`、`Jail.cs`、`DieCounter.cs`、`BossMapInfo.cs`、`PlayerCommands.cs`（GM 指令和腳本對玩家的治療、復活、改等級）、`PlayerParamsPort.cs`。
+### 能力值
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `StatusCalcPort.cs` | 把職業、裝備、卡片、精煉、隨機屬性、附魔、被動技能與狀態異常合起來，算出最終能力值 |
+| `StatusNotify.cs` | 重算能力值，只把有變的數值通知 client |
+| `StatPoints.cs` | 用素質點與特性點加點 |
+| `ScriptStats.cs` | 腳本加素質的指令，以及查詢加點所需點數 |
+| `ApPort.cs` | 四轉的 AP：上限、增加、消耗 |
+| `PlayerParamsPort.cs` | 腳本 `readparam` 能讀的角色參數 |
+
+### 狀態異常
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `StatusChange.cs` | 狀態異常的編號、抗性計算、開始、計時與結束 |
+| `StatusChangeCalc.cs` | 各狀態對能力值的加減 |
+| `StatusDisabled.cs` | 哪些地圖類型不能有某些狀態 |
+| `StatusMapChange.cs` | 換地圖時要解除的狀態 |
+| `ScDisplay.cs` | 讓後來看到的人也看得到的狀態外觀 |
+| `ScData.cs` | 登出時保存、登入時恢復的狀態 |
+| `WeightStatus.cs` | 負重達 70% 與 90% 時的超重狀態 |
+| `Manner.cs` | 禁言 |
+| `Jail.cs` | 監獄：關入、剩餘時間與釋放 |
+| `BossMapInfo.cs` | 凸面鏡：在小地圖上標出 MVP 的位置與重生時間 |
+
+### 道具加成
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `BonusPort.cs` | `bonus`～`bonus5` 各自加到哪個欄位 |
+| `AutoBonus.cs` | `autobonus` 系列：攻擊、被打、用技能時機率觸發的限時加成 |
+| `BonusScripts.cs` | `bonus_script`：掛在玩家身上、有時限的加成腳本 |
+| `ItemCombos.cs` | 判斷身上湊齊哪些套裝 |
+
+### 經驗、回復與指令
+
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `Experience.cs` | 取得經驗、升級、死亡扣經驗 |
+| `DieCounter.cs` | 角色死亡次數 |
+| `NaturalHeal.cs` | HP 與 SP 自然回復，含坐下與回復技能 |
+| `PlayerCommands.cs` | GM 指令與腳本對玩家的治療、殺死、復活、改等級、改素質與重置 |
 
 ## 從哪裡開始看
 

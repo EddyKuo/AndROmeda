@@ -3,7 +3,7 @@
 python grade_lighthalzen.py FOLDER DOWNLOADS ...
 
 DOWNLOADS are folders that hold the 2K sets of textures.json (fetch_textures.py); a set is taken from the first
-that has it. FOLDER is the town's picture folder, a copy of E:/ro-city/textures/made: the new pictures go there,
+that has it. FOLDER is the town's picture folder, a copy of the pictures all towns share, README.md: the new pictures go there,
 and the lamp glass is made from Prontera's (lattice_pron_lamp) found there. Each photograph is coloured like the
 original picture it stands for (the means are measured on the originals), then aged with grade_payon.py's broad
 patches and rain streaks. Needs Pillow only; the same input gives the same pictures.

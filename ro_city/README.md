@@ -2,13 +2,17 @@
 
 3D 重製地圖：把原版 2.5D 地圖換成在 Blender 裡做的細緻 3D 版。這裡有讀 `.glb` 並用 OpenGL 3.3 畫出來的函式庫 `ro_city`（`ro_client` 也連結它）、檢視器、匯出程式和 Blender 腳本。只換畫面，走路、點擊、NPC 和傳點仍用原版 `.gat`。
 
+| 晚上的里希塔樂鎮 | 白天的夢羅克 |
+| --- | --- |
+| ![里希塔樂鎮](../docs/images/town_lighthalzen.jpg) | ![夢羅克](../docs/images/town_morocc.jpg) |
+
 ## 內容
 
-- `include/ro_city/`：函式庫的公開標頭（`city.hpp`、`renderer.hpp`、`sky.hpp`、`casters.hpp`、`walk_grid.hpp`）。
-- `src/`：函式庫實作：讀 glTF、撒草叢、找燈與水岸、天色、人物影子、OpenGL 繪製。
+- `include/ro_city/`：函式庫的公開標頭（`city.hpp`、`renderer.hpp`、`sky.hpp`、`lamp_light.hpp`、`water.hpp`、`river.hpp`、`casters.hpp`、`walk_grid.hpp`）。
+- `src/`：函式庫實作：讀 glTF、撒草叢、找燈與水岸、算河流的流向和瀑布、噴水池和水盆的水、燈光、天色、人物影子、OpenGL 繪製。
 - `viewer/`：`ro_city_viewer`，獨立視窗，用來檢查、截圖和量效能。
-- `export/`：`ro_city_export`，把 GRF 裡的一張地圖寫成 `.glb`、`.walk` 和 `_source.json`。
-- `blender/`：在 Blender 裡建城、加工模型、檢查擋路的 Python 腳本。
+- `export/`：`ro_city_export`，把 GRF 裡的一張地圖寫成 `_original.glb`、`.walk`、`_source.json` 和 `_floor.txt`。
+- `blender/`：在 Blender 裡建城、加工模型、調光色、檢查擋路的 Python 腳本，以及 13 座城的手工模型套件。
 - `tests/`：`ro_city` 的單元測試。
 - `CMakeLists.txt`：下載 SDL3、stb、cgltf（檢視器另外下載 Dear ImGui），建三個目標和測試。
 

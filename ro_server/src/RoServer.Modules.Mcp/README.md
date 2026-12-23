@@ -10,6 +10,19 @@ server MCP：用 MCP over HTTP 查詢和控制執行中的伺服器（看玩家�
 - `McpTools.cs` — 工具的實際邏輯，不經過 HTTP，測試可以直接呼叫。
 - `McpEventLog.cs` — `wait_event` 用的 Game API 事件紀錄。
 - `LogRing.cs` — `log_tail` 用的最近幾行主控台輸出。
+- `RoServer.Modules.Mcp.csproj` — 專案檔：引用 `ModelContextProtocol.AspNetCore` 與 ASP.NET Core。
+
+### 工具清單
+
+| 用途 | 工具 |
+| --- | --- |
+| 查伺服器狀態 | `server_info`、`map_loop`（地圖迴圈耗時）、`gc_heap`、`log_tail` |
+| 查玩家、地圖與單位 | `list_sessions`、`get_player`、`get_map`、`get_monsters`、`get_actor`、`player_skills`（也能改技能等級） |
+| 事件與封包 | `event_cursor`、`wait_event`、`packet_stream`、`trace_mark`、`trace_export`、`inject_packet` |
+| 操作遊戲 | `gm_command`、`warp`、`give_item`、`spawn_monster`、`clear_monsters`、`heal`、`set_level`、`kick` |
+| 外掛 | `plugin_list`、`plugin_load`、`plugin_reload`、`plugin_unload` |
+| 測試資料庫與變數 | `db_snapshot`、`db_restore`、`db_diff`、`vars_snapshot`、`vars_restore` |
+| 測試用的狀況設定 | `fault_inject`、`fault_clear`、`clock`（調 NPC 時鐘）、`rand_next`（指定亂數）、`quest_progress`、`item_option` |
 
 ## 從哪裡開始看
 

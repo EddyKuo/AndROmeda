@@ -2,7 +2,7 @@
 
 python grade_alberta.py FOLDER DOWNLOADS [DOWNLOADS ...]
 
-FOLDER is the picture folder the town is built with (a copy of E:/ro-city/textures/made: the roof is
+FOLDER is the picture folder the town is built with (a copy of the pictures all towns share, README.md: the roof is
 made from the slate rows grade_west.py left there as roof_slate). DOWNLOADS are folders that hold the
 sets of textures.json (fetch_textures.py); each set is looked for in them in turn. Every photograph is
 coloured like the original picture it replaces (the mean colours below were measured on the original

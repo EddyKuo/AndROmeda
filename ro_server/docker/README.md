@@ -36,4 +36,3 @@ docker compose -f $pg down                   # 停止，資料會留著
 - [109 伺服器命令列參考 §10](../../docs/1-guide/109-server-command-line-reference.md)：Docker 指令
 - [102 ro_server 使用說明 §3](../../docs/1-guide/102-ro-server-quickstart.md)：啟動資料庫
 - 427 腳本反組譯比對（未公開）：`compose.disasm.yml` 的完整步驟
-- 439 ro_server 本地閘門（未公開）

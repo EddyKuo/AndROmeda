@@ -4,9 +4,13 @@
 
 ## 內容
 
-- `index.json`：每張貼圖一筆，`id`、`name`（GRF 路徑）、`ground`（是否地面）、`town`（先到哪張地圖找）。
-- `marks.json`：`{id: {"k": 種類}}`，例如 `water`、`stone`、`wood`、`leaf`、`roof`、`grass`。
-- `glow.json`：`{id: [[x0, y0, x1, y1, "window|lamp|fire|magic"], ...]}`，晚上會亮的區域，座標是從左上角起算的百分比。
+- `index.json`：每張貼圖一筆，共 9,964 筆，欄位有 `id`、`name`（GRF 路徑）、`ground`（是否地面）、`town`（先到哪張地圖找）。
+- `marks.json`：`{id: {"k": 種類}}`，每張貼圖一筆，共 23 種，例如 `water`、`stone`、`wood`、`leaf`、`roof`、`grass`。種類決定加哪種細紋、地面怎麼重做，見 `../refine_pictures.py` 的 `KINDS`。
+- `glow.json`：`{id: [[x0, y0, x1, y1, "window|lamp|fire|magic"], ...]}`，1,645 張貼圖上晚上會亮的區域，座標是從左上角起算的百分比。
+
+## 從哪裡開始看
+
+先看 `index.json` 的一筆資料，再看 `../refine.py` 的 `Pictures`，它把三個檔案合起來查。
 
 ## 怎麼修改
 
@@ -17,4 +21,4 @@
 ## 相關文件
 
 - [255 ro_city 設計](../../../docs/2-dev/25-programs/255-ro-city-design.md)
-- 245 其餘主城和村鎮的 3D 重建（未公開）
+- [242 3D 重製地圖：使用、建置與驗證](../../../docs/2-dev/24-city/242-payon-city-build-and-use.md)

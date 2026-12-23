@@ -7,7 +7,11 @@
 - `main.cpp`：命令列、視窗、面板和主迴圈。城市檔可以寫成 `city.grf/payon.glb`，從打包檔裡讀。開啟中的 `.glb` 被重新匯出時會自動重讀。
 - `viewer_math.hpp`：跟 `ro_client` 相同的鏡頭算法，`ro_city_test` 也引用它。
 
-常用參數：`--original`（載入原版，按 `Tab` 切換）、`--walk`（載入可走格，按 `G` 顯示）、`--time`、`--weather`、`--shot`、`--bench`、`--aa`。`--shot` 和 `--bench` 固定在 9:42 晴天、不顯示視窗，結果可以重複。完整參數見 108 §9。
+常用參數：`--original`（載入原版，按 `Tab` 切換）、`--walk`（載入可走格，按 `G` 顯示）、`--view game|top|free`、`--cell`、`--time`、`--weather`、`--shot`、`--bench`、`--aa`；`--no-shadows`、`--no-lamp-shadows` 分別關掉影子和燈的影子，用來比較效能。`--shot` 和 `--bench` 固定在 9:42 晴天、不顯示視窗，結果可以重複。其他參數見 108 §9。
+
+## 從哪裡開始看
+
+`main.cpp` 解析命令列的部分 → 主迴圈；鏡頭看 `viewer_math.hpp`。
 
 ## 怎麼修改
 

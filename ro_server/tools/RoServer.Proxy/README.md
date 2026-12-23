@@ -18,6 +18,14 @@ $proxy = 'build/ro_server/bin/RoServer.Proxy/Release/net10.0/ro_proxy.exe'
 & $proxy check build/trace.jsonl
 ```
 
+| 子指令 | 輸入 | 輸出 |
+| --- | --- | --- |
+| `run`（可省略） | `--listen-login`（預設 7000，連同後面兩個共三個連接埠）、`--target`（預設 `127.0.0.1`）、`--login`、`--char`、`--map` | `--out` 指定的 JSONL，預設 `trace.jsonl` |
+| `check <記錄>` | 錄好的 JSONL | 長度或解碼有問題就列出來，結束碼 1 |
+| `decode <輸入> <輸出>` | 舊的 JSONL | 用現在的封包定義重新解碼的 JSONL |
+
+不認得的子指令結束碼是 2。
+
 不加連接埠時預設對著 Docker 的 rAthena（6900、6121、5121）。`--out` 的檔案已經存在會被蓋掉。記錄裡有登入封包，只能用測試帳號錄，也不要貼出去。
 
 ## 怎麼修改

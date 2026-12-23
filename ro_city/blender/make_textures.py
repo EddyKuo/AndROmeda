@@ -1,5 +1,5 @@
 """Draw the pictures no texture site has: roof tiles, lattice doors, painted
-beams, name boards, leaves (docs/2-dev/24-city/241-payon-city-plan.md section 5).
+beams, name boards, leaves (docs/2-dev/24-city/242-payon-city-build-and-use.md).
 
 python make_textures.py FOLDER [NAME ...]
 

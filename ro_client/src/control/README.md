@@ -4,10 +4,12 @@
 
 ## 內容
 
-- `control_server.hpp`／`.cpp`：socket 執行緒，驗 token、收請求，經有界佇列交給主執行緒。
-- `control_events.hpp`／`.cpp`：有上限的事件紀錄，`wait_event` 從指定的流水號往後等。
-- `control_json.hpp`／`.cpp`：小型 JSON 值與解析。
-- `mouse_plan.hpp`：控制介面的滑鼠動作（點擊、按下、放開、相對移動、按住的修飾鍵）拆成步驟。
+| 檔案 | 實作的功能 |
+| --- | --- |
+| `control_server.hpp`、`control_server.cpp` | socket 執行緒：驗 token、收請求、檢查模式（`observe` 只能看，`input` 可以操作），經有界佇列交給主執行緒 |
+| `control_events.hpp`、`control_events.cpp` | 有上限的事件紀錄，`wait_event` 從指定的流水號往後等 |
+| `control_json.hpp`、`control_json.cpp` | 小型 JSON 值、解析與輸出 |
+| `mouse_plan.hpp` | 把控制介面的滑鼠動作（點擊、按下、放開、相對移動、按住的修飾鍵）拆成步驟 |
 
 主執行緒那一側在 `../app/client_control.cpp`，技能事件在 `../net/online_control.cpp`。
 

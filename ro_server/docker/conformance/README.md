@@ -15,5 +15,4 @@
 
 ## 相關文件
 
-- 439 ro_server 本地閘門（未公開）
 - [259 伺服器測試工具設計](../../../docs/2-dev/25-programs/259-server-test-tools-design.md)

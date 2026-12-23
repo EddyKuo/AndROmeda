@@ -14,6 +14,8 @@
 | 108 | [C++ 程式的命令列參數](108-command-line-reference.md) | 每支 C++ 執行檔的所有參數、預設值和範例 |
 | 109 | [C# 程式的命令列參數](109-server-command-line-reference.md) | `ro_server`、`ro_bot`、`ro_diff`、`ro_proxy` 的參數與設定檔 |
 
+![主畫面](../images/hud.jpg)
+
 ## 11 轉職流程
 
 每個職業從初學者到四轉的步驟，附遊戲截圖。

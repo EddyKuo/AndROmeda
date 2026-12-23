@@ -1,6 +1,6 @@
 // Address the login server hands to clients; the published port is on the host's loopback.
 char_ip: 127.0.0.1
-// The client-side PIN encryption is not implemented yet (docs/5-research/53-server/535-m1b-packets-20260219.md §3.2).
+// Off so that tests log in without it; ro_client has the PIN window (docs/5-research/53-server/535-m1b-packets-20260219.md §3.2).
 pincode_enabled: no
 // Character names in any letters, Chinese too (the default 1 takes only
 // char_name_letters, a-z A-Z 0-9 and space; rathena conf/char_athena.conf).

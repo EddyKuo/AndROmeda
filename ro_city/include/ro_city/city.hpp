@@ -8,7 +8,7 @@
 #include <vector>
 
 // A city made in Blender, read from one glTF binary
-// (docs/2-dev/24-city/241-payon-city-plan.md). No OpenGL here: renderer.hpp
+// (docs/2-dev/25-programs/255-ro-city-design.md). No OpenGL here: renderer.hpp
 // draws it.
 //
 // Space is ro_client's world space: 5 units a walk cell, X east, Y up, Z
@@ -122,7 +122,7 @@ struct Lamp {
 };
 
 // The light a room or dungeon keeps whatever the hour: from the map's .rsw
-// (docs/2-dev/24-city/247-dungeons.md). Directions in the client's world.
+// (docs/2-dev/25-programs/255-ro-city-design.md). Directions in the client's world.
 struct OwnLight {
     Vec3 toward_light{0, 1, 0};
     Vec3 diffuse{1, 1, 1}, ambient{0.3f, 0.3f, 0.3f};
